@@ -35,10 +35,10 @@
 
   0: это один из критических type блоков, 1: это вспомогательный блок (см. стандарт PNG).
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_chunk_ancillary`](../../docs/core_catalog/bindings/image.lm2#L63594):**
 
   ```lm2
-  image\lodepng\lodepng_chunk_ancillary(chunk := input_chunk)
+  image\lodepng\lodepng_chunk_ancillary(input_chunk)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -51,10 +51,10 @@
 
   Добавляет фрагмент к данным на выходе. Данный чанк уже должен иметь заголовок чанка. Переменная out и outsize обновляются, чтобы отразить новый перераспределенный buffer. Возвращает error code (0, если все прошло нормально)
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_chunk_append`](../../docs/core_catalog/bindings/image.lm2#L63938):**
 
   ```lm2
-  image\lodepng\lodepng_chunk_append(out := input_out; outsize := input_outsize; chunk := input_chunk)
+  image\lodepng\lodepng_chunk_append(input_out input_outsize input_chunk)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -67,10 +67,10 @@
 
   возвращает 0, если crc правильный, 1, если он неправильный (0 для OK, как обычно!)
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_chunk_check_crc`](../../docs/core_catalog/bindings/image.lm2#L63616):**
 
   ```lm2
-  image\lodepng\lodepng_chunk_check_crc(chunk := input_chunk)
+  image\lodepng\lodepng_chunk_check_crc(input_chunk)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -83,10 +83,10 @@
 
   Добавляет новый фрагмент в out. Добавляемый фрагмент задается путем отдельного указания его длины, type и данных. type представляет собой буквенную string 4. Переменная out и outsize обновляются, чтобы отразить новый перераспределенный buffer. Возвращает error code (0, если все прошло нормально)
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_chunk_create`](../../docs/core_catalog/bindings/image.lm2#L64019):**
 
   ```lm2
-  image\lodepng\lodepng_chunk_create(out := input_out; outsize := input_outsize; length := input_length; type := input_type; data := input_data)
+  image\lodepng\lodepng_chunk_create(input_out input_outsize input_length input_type input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -99,10 +99,10 @@
 
   получить pointer на данные фрагмента, где входные данные указывают на заголовок фрагмента
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_chunk_data`](../../docs/core_catalog/bindings/image.lm2#L63649):**
 
   ```lm2
-  image\lodepng\lodepng_chunk_data(chunk := input_chunk)
+  image\lodepng\lodepng_chunk_data(input_chunk)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -113,10 +113,10 @@
 
 - [`image\lodepng_chunk_data_const`](../../docs/core_catalog/bindings/image.lm2#L63584)
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_chunk_data_const`](../../docs/core_catalog/bindings/image.lm2#L63584):**
 
   ```lm2
-  image\lodepng\lodepng_chunk_data_const(chunk := input_chunk)
+  image\lodepng\lodepng_chunk_data_const(input_chunk)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -129,10 +129,10 @@
 
   Находит первый чанк заданного type в диапазоне [chunk, end) или возвращает NULL, если не найден.
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_chunk_find`](../../docs/core_catalog/bindings/image.lm2#L63803):**
 
   ```lm2
-  image\lodepng\lodepng_chunk_find(chunk := input_chunk; end := input_end; type := input_type)
+  image\lodepng\lodepng_chunk_find(input_chunk input_end input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -143,10 +143,10 @@
 
 - [`image\lodepng_chunk_find_const`](../../docs/core_catalog/bindings/image.lm2#L63758)
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_chunk_find_const`](../../docs/core_catalog/bindings/image.lm2#L63758):**
 
   ```lm2
-  image\lodepng\lodepng_chunk_find_const(chunk := input_chunk; end := input_end; type := input_type)
+  image\lodepng\lodepng_chunk_find_const(input_chunk input_end input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -159,10 +159,10 @@
 
   генерирует правильный CRC из данных и помещает его в последние byte 4 чанка
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_chunk_generate_crc`](../../docs/core_catalog/bindings/image.lm2#L63658):**
 
   ```lm2
-  image\lodepng\lodepng_chunk_generate_crc(chunk := input_chunk)
+  image\lodepng\lodepng_chunk_generate_crc(input_chunk)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -175,10 +175,10 @@
 
   Получает длину данных фрагмента. Общая длина чанка на 12 byte больше. Для чтения должно быть не менее 4 byte. Если значение результата слишком велико, возможно, это поврежденные данные.
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_chunk_length`](../../docs/core_catalog/bindings/image.lm2#L63623):**
 
   ```lm2
-  image\lodepng\lodepng_chunk_length(chunk := input_chunk)
+  image\lodepng\lodepng_chunk_length(input_chunk)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -191,10 +191,10 @@
 
   Итерация к следующим фрагментам: позволяет перебирать все фрагменты файла PNG. Ввод должен находиться в начале фрагмента (результат предыдущего вызова lodepng_chunk_next или 8-го byte файла PNG, в котором всегда есть первый фрагмент) или, альтернативно, может указывать на первый byte файла PNG (который является не фрагментом, а магическим заголовком, function затем пропустит его и вернет первый реальный фрагмент). Выводит pointer на начало следующего фрагмента или на конец файла или за его пределами, если после этого фрагмента больше нет или, возможно, если фрагмент поврежден. Запустите этот процесс с 8-го byte файла PNG. В неповрежденном файле PNG последний фрагмент должен иметь имя "IEND".
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_chunk_next`](../../docs/core_catalog/bindings/image.lm2#L63639):**
 
   ```lm2
-  image\lodepng\lodepng_chunk_next(chunk := input_chunk; end := input_end)
+  image\lodepng\lodepng_chunk_next(input_chunk input_end)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -205,10 +205,10 @@
 
 - [`image\lodepng_chunk_next_const`](../../docs/core_catalog/bindings/image.lm2#L63575)
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_chunk_next_const`](../../docs/core_catalog/bindings/image.lm2#L63575):**
 
   ```lm2
-  image\lodepng\lodepng_chunk_next_const(chunk := input_chunk; end := input_end)
+  image\lodepng\lodepng_chunk_next_const(input_chunk input_end)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -221,10 +221,10 @@
 
   0: общедоступный, 1: частный (см. стандарт PNG)
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_chunk_private`](../../docs/core_catalog/bindings/image.lm2#L63600):**
 
   ```lm2
-  image\lodepng\lodepng_chunk_private(chunk := input_chunk)
+  image\lodepng\lodepng_chunk_private(input_chunk)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -237,10 +237,10 @@
 
   0: копировать чанк небезопасно, 1: копировать чанк безопасно (см. стандарт PNG).
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_chunk_safetocopy`](../../docs/core_catalog/bindings/image.lm2#L63606):**
 
   ```lm2
-  image\lodepng\lodepng_chunk_safetocopy(chunk := input_chunk)
+  image\lodepng\lodepng_chunk_safetocopy(input_chunk)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -253,10 +253,10 @@
 
   помещает type byte 4 в string, завершающуюся нулем
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_chunk_type`](../../docs/core_catalog/bindings/image.lm2#L63683):**
 
   ```lm2
-  image\lodepng\lodepng_chunk_type(type := input_type; chunk := input_chunk)
+  image\lodepng\lodepng_chunk_type(input_type input_chunk)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -269,10 +269,10 @@
 
   проверьте, является ли type заданным type
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_chunk_type_equals`](../../docs/core_catalog/bindings/image.lm2#L63744):**
 
   ```lm2
-  image\lodepng\lodepng_chunk_type_equals(chunk := input_chunk; type := input_type)
+  image\lodepng\lodepng_chunk_type_equals(input_chunk input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -285,10 +285,10 @@
 
   Считывает один фрагмент метаданных (кроме IHDR, который обрабатывается lodepng_inspect) файла PNG и выводит прочитанное в состоянии. Возвращает error code в случае сбоя. Сначала используйте lodepng_inspect с новым состоянием, а затем, например. lodepng_chunk_find_const, чтобы найти нужный type фрагмента, и, если он не равен нулю, используйте lodepng_inspect_chunk (с chunk_pointer - start_of_file as pos). Поддерживает большинство фрагментов метаданных из стандарта PNG (gAMA, bKGD, tEXt, ...).  игнорирует неподдерживаемые, неизвестные, неметаданные или фрагменты IHDR (без ошибок). Требования: &in[pos] должен указывать на начало фрагмента, сначала необходимо использовать обычный lodepng_inspect, поскольку format большинства других фрагментов зависит от IHDR, и если есть чанк PLTE, его необходимо проверить перед tRNS или bKGD.
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_inspect_chunk`](../../docs/core_catalog/bindings/image.lm2#L64308):**
 
   ```lm2
-  image\lodepng\lodepng_inspect_chunk(state := input_state; pos := input_pos; in := input_in; insize := input_insize)
+  image\lodepng\lodepng_inspect_chunk(input_state input_pos input_in input_insize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -299,10 +299,10 @@
 
 - [`image\spng_get_chunk_limits`](../../docs/core_catalog/bindings/image.lm2#L60851)
 
-  **Форма вызова:**
+  **Форма вызова [`spng_get_chunk_limits`](../../docs/core_catalog/bindings/image.lm2#L60851):**
 
   ```lm2
-  image\libspng\spng_get_chunk_limits(ctx := input_ctx; chunk_size := input_chunk_size; cache_size := input_cache_size)
+  image\libspng\spng_get_chunk_limits(input_ctx input_chunk_size input_cache_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -313,10 +313,10 @@
 
 - [`image\spng_get_unknown_chunks`](../../docs/core_catalog/bindings/image.lm2#L60614)
 
-  **Форма вызова:**
+  **Форма вызова [`spng_get_unknown_chunks`](../../docs/core_catalog/bindings/image.lm2#L60614):**
 
   ```lm2
-  image\libspng\spng_get_unknown_chunks(ctx := input_ctx; chunks := input_chunks; n_chunks := input_n_chunks)
+  image\libspng\spng_get_unknown_chunks(input_ctx input_chunks input_n_chunks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -347,16 +347,24 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
+  **Форма вызова [`spng_set_chunk_limits`](../../docs/core_catalog/bindings/image.lm2#L60865):**
+
+  ```lm2
+  image\libspng\spng_set_chunk_limits(input_ctx input_chunk_size input_cache_size)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [spng.h:455](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L455) · [example.c:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L112)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_c5cdda4b1ce8edfa).
 
 - [`image\spng_set_unknown_chunks`](../../docs/core_catalog/bindings/image.lm2#L60628)
 
-  **Форма вызова:**
+  **Форма вызова [`spng_set_unknown_chunks`](../../docs/core_catalog/bindings/image.lm2#L60628):**
 
   ```lm2
-  image\libspng\spng_set_unknown_chunks(ctx := input_ctx; chunks := input_chunks; n_chunks := input_n_chunks)
+  image\libspng\spng_set_unknown_chunks(input_ctx input_chunks input_n_chunks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -379,10 +387,10 @@
 
   отодвинуть тексты 4 чанка 1 сразу
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_add_itext`](../../docs/core_catalog/bindings/image.lm2#L64229):**
 
   ```lm2
-  image\lodepng\lodepng_add_itext(info := input_info; key := input_key; langtag := input_langtag; transkey := input_transkey; str := input_str)
+  image\lodepng\lodepng_add_itext(input_info input_key input_langtag input_transkey input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -395,10 +403,10 @@
 
   отодвинуть оба текста одновременно
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_add_text`](../../docs/core_catalog/bindings/image.lm2#L64244):**
 
   ```lm2
-  image\lodepng\lodepng_add_text(info := input_info; key := input_key; str := input_str)
+  image\lodepng\lodepng_add_text(input_info input_key input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -411,10 +419,10 @@
 
   используйте это, чтобы снова очистить itexts после того, как вы их заполнили
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_clear_itext`](../../docs/core_catalog/bindings/image.lm2#L64448):**
 
   ```lm2
-  image\lodepng\lodepng_clear_itext(info := input_info)
+  image\lodepng\lodepng_clear_itext(input_info)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -427,10 +435,10 @@
 
   используйте это, чтобы снова очистить тексты после их заполнения
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_clear_text`](../../docs/core_catalog/bindings/image.lm2#L64454):**
 
   ```lm2
-  image\lodepng\lodepng_clear_text(info := input_info)
+  image\lodepng\lodepng_clear_text(input_info)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -463,6 +471,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: zlib. Пример не запускался (NOT_RUN). Условия запуска: Имена входного и выходного файлов задаются аргументами.
 
+  **Форма вызова [`lodepng_error_text`](../../docs/core_catalog/bindings/image.lm2#L64493):**
+
+  ```lm2
+  image\lodepng\lodepng_error_text(input_code)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [lodepng.h:307](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L307) · [lodepng.h:308](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L308)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_239ae9440e2ecd14).
@@ -484,6 +500,14 @@
   ```
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Интерактивный терминал с ANSI-последовательностями.
+
+  **Форма вызова [`olivec_text`](../../docs/core_catalog/bindings/image.lm2#L64850):**
+
+  ```lm2
+  image\olive\olivec_text(input_oc input_text input_x input_y input_font input_size input_color)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [olive.c:433](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L433) · [dots3d.c:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/dots3d.c#L65)
 
@@ -511,16 +535,24 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
+  **Форма вызова [`spng_get_text`](../../docs/core_catalog/bindings/image.lm2#L60564):**
+
+  ```lm2
+  image\libspng\spng_get_text(input_ctx input_text input_n_text)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [spng.h:494](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L494) · [example.c:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L217)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_85d86ee91fa46533).
 
 - [`image\spng_set_text`](../../docs/core_catalog/bindings/image.lm2#L60550)
 
-  **Форма вызова:**
+  **Форма вызова [`spng_set_text`](../../docs/core_catalog/bindings/image.lm2#L60550):**
 
   ```lm2
-  image\libspng\spng_set_text(ctx := input_ctx; text := input_text; n_text := input_n_text)
+  image\libspng\spng_set_text(input_ctx input_text input_n_text)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -541,10 +573,10 @@
 
 - [`image\spng_get_bkgd`](../../docs/core_catalog/bindings/image.lm2#L60307)
 
-  **Форма вызова:**
+  **Форма вызова [`spng_get_bkgd`](../../docs/core_catalog/bindings/image.lm2#L60307):**
 
   ```lm2
-  image\libspng\spng_get_bkgd(ctx := input_ctx; bkgd := input_bkgd)
+  image\libspng\spng_get_bkgd(input_ctx input_bkgd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -555,10 +587,10 @@
 
 - [`image\spng_get_chrm`](../../docs/core_catalog/bindings/image.lm2#L60325)
 
-  **Форма вызова:**
+  **Форма вызова [`spng_get_chrm`](../../docs/core_catalog/bindings/image.lm2#L60325):**
 
   ```lm2
-  image\libspng\spng_get_chrm(ctx := input_ctx; chrm := input_chrm)
+  image\libspng\spng_get_chrm(input_ctx input_chrm)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -569,10 +601,10 @@
 
 - [`image\spng_get_chrm_int`](../../docs/core_catalog/bindings/image.lm2#L60343)
 
-  **Форма вызова:**
+  **Форма вызова [`spng_get_chrm_int`](../../docs/core_catalog/bindings/image.lm2#L60343):**
 
   ```lm2
-  image\libspng\spng_get_chrm_int(ctx := input_ctx; chrm_int := input_chrm_int)
+  image\libspng\spng_get_chrm_int(input_ctx input_chrm_int)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -583,10 +615,10 @@
 
 - [`image\spng_get_gama`](../../docs/core_catalog/bindings/image.lm2#L60823)
 
-  **Форма вызова:**
+  **Форма вызова [`spng_get_gama`](../../docs/core_catalog/bindings/image.lm2#L60823):**
 
   ```lm2
-  image\libspng\spng_get_gama(ctx := input_ctx; gamma := input_gamma)
+  image\libspng\spng_get_gama(input_ctx input_gamma)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -597,10 +629,10 @@
 
 - [`image\spng_get_gama_int`](../../docs/core_catalog/bindings/image.lm2#L60785)
 
-  **Форма вызова:**
+  **Форма вызова [`spng_get_gama_int`](../../docs/core_catalog/bindings/image.lm2#L60785):**
 
   ```lm2
-  image\libspng\spng_get_gama_int(ctx := input_ctx; gama_int := input_gama_int)
+  image\libspng\spng_get_gama_int(input_ctx input_gama_int)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -611,10 +643,10 @@
 
 - [`image\spng_get_iccp`](../../docs/core_catalog/bindings/image.lm2#L60397)
 
-  **Форма вызова:**
+  **Форма вызова [`spng_get_iccp`](../../docs/core_catalog/bindings/image.lm2#L60397):**
 
   ```lm2
-  image\libspng\spng_get_iccp(ctx := input_ctx; iccp := input_iccp)
+  image\libspng\spng_get_iccp(input_ctx input_iccp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -625,10 +657,10 @@
 
 - [`image\spng_get_phys`](../../docs/core_catalog/bindings/image.lm2#L60453)
 
-  **Форма вызова:**
+  **Форма вызова [`spng_get_phys`](../../docs/core_catalog/bindings/image.lm2#L60453):**
 
   ```lm2
-  image\libspng\spng_get_phys(ctx := input_ctx; phys := input_phys)
+  image\libspng\spng_get_phys(input_ctx input_phys)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -639,10 +671,10 @@
 
 - [`image\spng_get_sbit`](../../docs/core_catalog/bindings/image.lm2#L60502)
 
-  **Форма вызова:**
+  **Форма вызова [`spng_get_sbit`](../../docs/core_catalog/bindings/image.lm2#L60502):**
 
   ```lm2
-  image\libspng\spng_get_sbit(ctx := input_ctx; sbit := input_sbit)
+  image\libspng\spng_get_sbit(input_ctx input_sbit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -653,10 +685,10 @@
 
 - [`image\spng_get_splt`](../../docs/core_catalog/bindings/image.lm2#L60536)
 
-  **Форма вызова:**
+  **Форма вызова [`spng_get_splt`](../../docs/core_catalog/bindings/image.lm2#L60536):**
 
   ```lm2
-  image\libspng\spng_get_splt(ctx := input_ctx; splt := input_splt; n_splt := input_n_splt)
+  image\libspng\spng_get_splt(input_ctx input_splt input_n_splt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -667,10 +699,10 @@
 
 - [`image\spng_get_srgb`](../../docs/core_catalog/bindings/image.lm2#L60811)
 
-  **Форма вызова:**
+  **Форма вызова [`spng_get_srgb`](../../docs/core_catalog/bindings/image.lm2#L60811):**
 
   ```lm2
-  image\libspng\spng_get_srgb(ctx := input_ctx; rendering_intent := input_rendering_intent)
+  image\libspng\spng_get_srgb(input_ctx input_rendering_intent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -681,10 +713,10 @@
 
 - [`image\spng_get_trns`](../../docs/core_catalog/bindings/image.lm2#L60594)
 
-  **Форма вызова:**
+  **Форма вызова [`spng_get_trns`](../../docs/core_catalog/bindings/image.lm2#L60594):**
 
   ```lm2
-  image\libspng\spng_get_trns(ctx := input_ctx; trns := input_trns)
+  image\libspng\spng_get_trns(input_ctx input_trns)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -695,10 +727,10 @@
 
 - [`image\spng_set_bkgd`](../../docs/core_catalog/bindings/image.lm2#L60313)
 
-  **Форма вызова:**
+  **Форма вызова [`spng_set_bkgd`](../../docs/core_catalog/bindings/image.lm2#L60313):**
 
   ```lm2
-  image\libspng\spng_set_bkgd(ctx := input_ctx; bkgd := input_bkgd)
+  image\libspng\spng_set_bkgd(input_ctx input_bkgd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -709,10 +741,10 @@
 
 - [`image\spng_set_chrm`](../../docs/core_catalog/bindings/image.lm2#L60331)
 
-  **Форма вызова:**
+  **Форма вызова [`spng_set_chrm`](../../docs/core_catalog/bindings/image.lm2#L60331):**
 
   ```lm2
-  image\libspng\spng_set_chrm(ctx := input_ctx; chrm := input_chrm)
+  image\libspng\spng_set_chrm(input_ctx input_chrm)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -723,10 +755,10 @@
 
 - [`image\spng_set_chrm_int`](../../docs/core_catalog/bindings/image.lm2#L60349)
 
-  **Форма вызова:**
+  **Форма вызова [`spng_set_chrm_int`](../../docs/core_catalog/bindings/image.lm2#L60349):**
 
   ```lm2
-  image\libspng\spng_set_chrm_int(ctx := input_ctx; chrm_int := input_chrm_int)
+  image\libspng\spng_set_chrm_int(input_ctx input_chrm_int)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -737,10 +769,10 @@
 
 - [`image\spng_set_gama`](../../docs/core_catalog/bindings/image.lm2#L60678)
 
-  **Форма вызова:**
+  **Форма вызова [`spng_set_gama`](../../docs/core_catalog/bindings/image.lm2#L60678):**
 
   ```lm2
-  image\libspng\spng_set_gama(ctx := input_ctx; gamma := input_gamma)
+  image\libspng\spng_set_gama(input_ctx input_gamma)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -751,10 +783,10 @@
 
 - [`image\spng_set_gama_int`](../../docs/core_catalog/bindings/image.lm2#L60640)
 
-  **Форма вызова:**
+  **Форма вызова [`spng_set_gama_int`](../../docs/core_catalog/bindings/image.lm2#L60640):**
 
   ```lm2
-  image\libspng\spng_set_gama_int(ctx := input_ctx; gamma := input_gamma)
+  image\libspng\spng_set_gama_int(input_ctx input_gamma)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -765,10 +797,10 @@
 
 - [`image\spng_set_iccp`](../../docs/core_catalog/bindings/image.lm2#L60403)
 
-  **Форма вызова:**
+  **Форма вызова [`spng_set_iccp`](../../docs/core_catalog/bindings/image.lm2#L60403):**
 
   ```lm2
-  image\libspng\spng_set_iccp(ctx := input_ctx; iccp := input_iccp)
+  image\libspng\spng_set_iccp(input_ctx input_iccp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -779,10 +811,10 @@
 
 - [`image\spng_set_phys`](../../docs/core_catalog/bindings/image.lm2#L60459)
 
-  **Форма вызова:**
+  **Форма вызова [`spng_set_phys`](../../docs/core_catalog/bindings/image.lm2#L60459):**
 
   ```lm2
-  image\libspng\spng_set_phys(ctx := input_ctx; phys := input_phys)
+  image\libspng\spng_set_phys(input_ctx input_phys)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -793,10 +825,10 @@
 
 - [`image\spng_set_sbit`](../../docs/core_catalog/bindings/image.lm2#L60508)
 
-  **Форма вызова:**
+  **Форма вызова [`spng_set_sbit`](../../docs/core_catalog/bindings/image.lm2#L60508):**
 
   ```lm2
-  image\libspng\spng_set_sbit(ctx := input_ctx; sbit := input_sbit)
+  image\libspng\spng_set_sbit(input_ctx input_sbit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -807,10 +839,10 @@
 
 - [`image\spng_set_splt`](../../docs/core_catalog/bindings/image.lm2#L60522)
 
-  **Форма вызова:**
+  **Форма вызова [`spng_set_splt`](../../docs/core_catalog/bindings/image.lm2#L60522):**
 
   ```lm2
-  image\libspng\spng_set_splt(ctx := input_ctx; splt := input_splt; n_splt := input_n_splt)
+  image\libspng\spng_set_splt(input_ctx input_splt input_n_splt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -821,10 +853,10 @@
 
 - [`image\spng_set_srgb`](../../docs/core_catalog/bindings/image.lm2#L60666)
 
-  **Форма вызова:**
+  **Форма вызова [`spng_set_srgb`](../../docs/core_catalog/bindings/image.lm2#L60666):**
 
   ```lm2
-  image\libspng\spng_set_srgb(ctx := input_ctx; rendering_intent := input_rendering_intent)
+  image\libspng\spng_set_srgb(input_ctx input_rendering_intent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -835,10 +867,10 @@
 
 - [`image\spng_set_trns`](../../docs/core_catalog/bindings/image.lm2#L60600)
 
-  **Форма вызова:**
+  **Форма вызова [`spng_set_trns`](../../docs/core_catalog/bindings/image.lm2#L60600):**
 
   ```lm2
-  image\libspng\spng_set_trns(ctx := input_ctx; trns := input_trns)
+  image\libspng\spng_set_trns(input_ctx input_trns)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -861,10 +893,10 @@
 
   используйте это, чтобы снова очистить метаданные exif после того, как вы их заполнили
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_clear_exif`](../../docs/core_catalog/bindings/image.lm2#L64436):**
 
   ```lm2
-  image\lodepng\lodepng_clear_exif(info := input_info)
+  image\lodepng\lodepng_clear_exif(input_info)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -877,10 +909,10 @@
 
   заменяет, если существует
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_set_exif`](../../docs/core_catalog/bindings/image.lm2#L64276):**
 
   ```lm2
-  image\lodepng\lodepng_set_exif(info := input_info; exif := input_exif; exif_size := input_exif_size)
+  image\lodepng\lodepng_set_exif(input_info input_exif input_exif_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -891,10 +923,10 @@
 
 - [`image\spng_get_exif`](../../docs/core_catalog/bindings/image.lm2#L60361)
 
-  **Форма вызова:**
+  **Форма вызова [`spng_get_exif`](../../docs/core_catalog/bindings/image.lm2#L60361):**
 
   ```lm2
-  image\libspng\spng_get_exif(ctx := input_ctx; exif := input_exif)
+  image\libspng\spng_get_exif(input_ctx input_exif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -905,10 +937,10 @@
 
 - [`image\spng_get_hist`](../../docs/core_catalog/bindings/image.lm2#L60379)
 
-  **Форма вызова:**
+  **Форма вызова [`spng_get_hist`](../../docs/core_catalog/bindings/image.lm2#L60379):**
 
   ```lm2
-  image\libspng\spng_get_hist(ctx := input_ctx; hist := input_hist)
+  image\libspng\spng_get_hist(input_ctx input_hist)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -919,10 +951,10 @@
 
 - [`image\spng_get_time`](../../docs/core_catalog/bindings/image.lm2#L60576)
 
-  **Форма вызова:**
+  **Форма вызова [`spng_get_time`](../../docs/core_catalog/bindings/image.lm2#L60576):**
 
   ```lm2
-  image\libspng\spng_get_time(ctx := input_ctx; time := input_time)
+  image\libspng\spng_get_time(input_ctx input_time)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -933,10 +965,10 @@
 
 - [`image\spng_set_exif`](../../docs/core_catalog/bindings/image.lm2#L60367)
 
-  **Форма вызова:**
+  **Форма вызова [`spng_set_exif`](../../docs/core_catalog/bindings/image.lm2#L60367):**
 
   ```lm2
-  image\libspng\spng_set_exif(ctx := input_ctx; exif := input_exif)
+  image\libspng\spng_set_exif(input_ctx input_exif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -947,10 +979,10 @@
 
 - [`image\spng_set_hist`](../../docs/core_catalog/bindings/image.lm2#L60385)
 
-  **Форма вызова:**
+  **Форма вызова [`spng_set_hist`](../../docs/core_catalog/bindings/image.lm2#L60385):**
 
   ```lm2
-  image\libspng\spng_set_hist(ctx := input_ctx; hist := input_hist)
+  image\libspng\spng_set_hist(input_ctx input_hist)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -961,10 +993,10 @@
 
 - [`image\spng_set_time`](../../docs/core_catalog/bindings/image.lm2#L60582)
 
-  **Форма вызова:**
+  **Форма вызова [`spng_set_time`](../../docs/core_catalog/bindings/image.lm2#L60582):**
 
   ```lm2
-  image\libspng\spng_set_time(ctx := input_ctx; time := input_time)
+  image\libspng\spng_set_time(input_ctx input_time)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

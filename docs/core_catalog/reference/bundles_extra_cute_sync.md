@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/bundles_extra_cute_sync.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [os\thread](../bindings/os.lm2#L8619).
+Адаптеры: [os\thread](../bindings/os.lm2#L8621).
 
 Версия: `1.02`.
 Записей: **54**; кандидатов вызова: **42**; scalar prototypes: **0**.

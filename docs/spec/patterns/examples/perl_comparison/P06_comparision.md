@@ -48,8 +48,8 @@ items и labels — две последовательности одинаков
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 521 | 699 | 21 |
-| LMX функциональный | 134 | 187 | 8 |
+| LMX процедурный | 519 | 697 | 21 |
+| LMX функциональный | 132 | 185 | 8 |
 | Perl | <span style="color:#176233"><u>122</u></span> | 147 | 6 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -64,10 +64,10 @@ SelectFields:
     run:
         throws: copy(@FxSeqInfo\get\throws) copy(@FxSeqAllocate\make\throws) copy(@FxSeqRead\read\throws) copy(@FxSeqStore\write\throws)
         @: info FxSeqInfo\get(items)
-        @: out FxSeqAllocate\make(info\arrayType; length(positions))
+        @: out FxSeqAllocate\make(info\arrayType, length(positions))
         int: i 0
         while: i < length(positions)
-            FxSeqStore\write(out; i; FxSeqRead\read(items; positions[i]))
+            FxSeqStore\write(out, i, FxSeqRead\read(items, positions[i]))
             i += 1
         return: out
 
@@ -78,10 +78,10 @@ Example:
     return: @
     run:
         throws: copy(@SelectFields\run\throws)
-        return: (SelectFields\run(items; positions); SelectFields\run(labels; positions))
+        return: (SelectFields\run(items positions); SelectFields\run(labels positions))
 ```
 
-[Полный исходник](source/lmx/procedural/P06.lm3). 521 непробельных символов; 21 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/P06.lm3). 519 непробельных символов; 21 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -93,10 +93,10 @@ Example:
     return: @
     run:
         throws: copy(@select\throws)
-        return: (select(items; positions); select(labels; positions))
+        return: (select(items positions); select(labels positions))
 ```
 
-[Полный исходник](source/lmx/P06.lm3). 134 непробельных символов; 8 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/P06.lm3). 132 непробельных символов; 8 непустых строк. Все объявления и Throws включены.
 
 ## Perl
 

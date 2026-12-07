@@ -10,7 +10,7 @@ Group: `document\map`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| cute_tiled | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L60727) | Read Tiled map/tileset documents and inspect layers, objects and tile identifiers. |
+| cute_tiled | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L60731) | Read Tiled map/tileset documents and inspect layers, objects and tile identifiers. |
 
 <a id="purpose-parsing"></a>
 ## Map data reading
@@ -22,14 +22,14 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
 | `mem_ctx`, `path`, `memory`, `size_in_bytes`, `map`, `tileset` | A file or in-memory JSON with its byte length; map/tileset selects a loaded object, and mem_ctx is passed to allocators. |
 | `tile_data_gid`, `flip_horizontal`, `flip_vertical`, `flip_diagonal` | A tile GID containing flip bits. Output flip_* receives individual flags; unset_flags returns the tile number with those bits removed. |
 
-- [`document\map\cute_tiled_free_external_tileset`](../../docs/core_catalog/bindings/document.lm2#L60836)
+- [`document\map\cute_tiled_free_external_tileset`](../../docs/core_catalog/bindings/document.lm2#L60840)
 
   Free all dynamic memory associated with this external tileset.
 
-  **Call shape:**
+  **Call shape [`cute_tiled_free_external_tileset`](../../docs/core_catalog/bindings/document.lm2#L60840):**
 
   ```lm2
-  document\map\cute_tiled\cute_tiled_free_external_tileset(tileset := input_tileset)
+  document\map\cute_tiled\cute_tiled_free_external_tileset(input_tileset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -38,14 +38,14 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.md#method-capi_e09e1a54bf4a5f1f).
 
-- [`document\map\cute_tiled_free_map`](../../docs/core_catalog/bindings/document.lm2#L60820)
+- [`document\map\cute_tiled_free_map`](../../docs/core_catalog/bindings/document.lm2#L60824)
 
   Free all dynamic memory associated with this map.
 
-  **Call shape:**
+  **Call shape [`cute_tiled_free_map`](../../docs/core_catalog/bindings/document.lm2#L60824):**
 
   ```lm2
-  document\map\cute_tiled\cute_tiled_free_map(map := input_map)
+  document\map\cute_tiled\cute_tiled_free_map(input_map)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -54,14 +54,14 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.md#method-capi_b46b2bb3d9a209b6).
 
-- [`document\map\cute_tiled_get_flags`](../../docs/core_catalog/bindings/document.lm2#L60810)
+- [`document\map\cute_tiled_get_flags`](../../docs/core_catalog/bindings/document.lm2#L60814)
 
   Helper for processing tile data in /ref `cute_tiled_layer_t` `data`. Flags are stored in the GID array `data` for flipping the image. Retrieves all three flag types.
 
-  **Call shape:**
+  **Call shape [`cute_tiled_get_flags`](../../docs/core_catalog/bindings/document.lm2#L60814):**
 
   ```lm2
-  document\map\cute_tiled\cute_tiled_get_flags(tile_data_gid := input_tile_data_gid; flip_horizontal := input_flip_horizontal; flip_vertical := input_flip_vertical; flip_diagonal := input_flip_diagonal)
+  document\map\cute_tiled\cute_tiled_get_flags(input_tile_data_gid input_flip_horizontal input_flip_vertical input_flip_diagonal)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -70,14 +70,14 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.md#method-capi_0a9c35c8175b407f).
 
-- [`document\map\cute_tiled_load_external_tileset`](../../docs/core_catalog/bindings/document.lm2#L60764)
+- [`document\map\cute_tiled_load_external_tileset`](../../docs/core_catalog/bindings/document.lm2#L60768)
 
   Load an external tileset from disk, placed into heap allocated memory. `mem_ctx` can be NULL. It is used for custom allocations.
 
-  **Call shape:**
+  **Call shape [`cute_tiled_load_external_tileset`](../../docs/core_catalog/bindings/document.lm2#L60768):**
 
   ```lm2
-  document\map\cute_tiled\cute_tiled_load_external_tileset(path := input_path; mem_ctx := input_mem_ctx)
+  document\map\cute_tiled\cute_tiled_load_external_tileset(input_path input_mem_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -86,14 +86,14 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.md#method-capi_bacd8d415d2c5c6e).
 
-- [`document\map\cute_tiled_load_external_tileset_from_memory`](../../docs/core_catalog/bindings/document.lm2#L60793)
+- [`document\map\cute_tiled_load_external_tileset_from_memory`](../../docs/core_catalog/bindings/document.lm2#L60797)
 
   Load an external tileset from memory. `mem_ctx` can be NULL. It is used for custom allocations.
 
-  **Call shape:**
+  **Call shape [`cute_tiled_load_external_tileset_from_memory`](../../docs/core_catalog/bindings/document.lm2#L60797):**
 
   ```lm2
-  document\map\cute_tiled\cute_tiled_load_external_tileset_from_memory(memory := input_memory; size_in_bytes := input_size_in_bytes; mem_ctx := input_mem_ctx)
+  document\map\cute_tiled\cute_tiled_load_external_tileset_from_memory(input_memory input_size_in_bytes input_mem_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -102,14 +102,14 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.md#method-capi_f7d52b32b7b8e664).
 
-- [`document\map\cute_tiled_load_map_from_file`](../../docs/core_catalog/bindings/document.lm2#L60751)
+- [`document\map\cute_tiled_load_map_from_file`](../../docs/core_catalog/bindings/document.lm2#L60755)
 
   Load a map from disk, placed into heap allocated memory. `mem_ctx` can be NULL. It is used for custom allocations.
 
-  **Call shape:**
+  **Call shape [`cute_tiled_load_map_from_file`](../../docs/core_catalog/bindings/document.lm2#L60755):**
 
   ```lm2
-  document\map\cute_tiled\cute_tiled_load_map_from_file(path := input_path; mem_ctx := input_mem_ctx)
+  document\map\cute_tiled\cute_tiled_load_map_from_file(input_path input_mem_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -118,14 +118,14 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.md#method-capi_30a34d217c53af01).
 
-- [`document\map\cute_tiled_load_map_from_memory`](../../docs/core_catalog/bindings/document.lm2#L60779)
+- [`document\map\cute_tiled_load_map_from_memory`](../../docs/core_catalog/bindings/document.lm2#L60783)
 
   Load a map from memory. `mem_ctx` can be NULL. It is used for custom allocations.
 
-  **Call shape:**
+  **Call shape [`cute_tiled_load_map_from_memory`](../../docs/core_catalog/bindings/document.lm2#L60783):**
 
   ```lm2
-  document\map\cute_tiled\cute_tiled_load_map_from_memory(memory := input_memory; size_in_bytes := input_size_in_bytes; mem_ctx := input_mem_ctx)
+  document\map\cute_tiled\cute_tiled_load_map_from_memory(input_memory input_size_in_bytes input_mem_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -134,14 +134,14 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.md#method-capi_597aeaa91faaf2d4).
 
-- [`document\map\cute_tiled_reverse_layers`](../../docs/core_catalog/bindings/document.lm2#L60826)
+- [`document\map\cute_tiled_reverse_layers`](../../docs/core_catalog/bindings/document.lm2#L60830)
 
   Reverses the layers order, so they appear in reverse-order from what is shown in the Tiled editor.
 
-  **Call shape:**
+  **Call shape [`cute_tiled_reverse_layers`](../../docs/core_catalog/bindings/document.lm2#L60830):**
 
   ```lm2
-  document\map\cute_tiled\cute_tiled_reverse_layers(map := input_map)
+  document\map\cute_tiled\cute_tiled_reverse_layers(input_map)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -150,7 +150,7 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.md#method-capi_62d9235ce830da8d).
 
-- [`document\map\cute_tiled_unset_flags`](../../docs/core_catalog/bindings/document.lm2#L60737)
+- [`document\map\cute_tiled_unset_flags`](../../docs/core_catalog/bindings/document.lm2#L60741)
 
   Helper for processing tile data in /ref `cute_tiled_layer_t` `data`. Unsets all of the image flipping flags in the higher bit of /p `tile_data_gid`.
 
@@ -161,6 +161,14 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
   ```
 
   Source-grounded example from the component help. Expected result: 7. Execution: NOT_RUN.
+
+  **Call shape [`cute_tiled_unset_flags`](../../docs/core_catalog/bindings/document.lm2#L60741):**
+
+  ```lm2
+  document\map\cute_tiled\cute_tiled_unset_flags(input_tile_data_gid)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [cute_tiled.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L314) · [cute_tiled.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L318)
 
@@ -177,7 +185,7 @@ Examples:
         int: tile_data_gid 1073741831
         return: int
         run:
-            return: document\map\cute_tiled_unset_flags(tile_data_gid := tile_data_gid)
+            return: document\map\cute_tiled_unset_flags(tile_data_gid)
 ```
 
 With these initialized values, the call in CODE is:
@@ -196,5 +204,5 @@ The source checks cover these cases:
 
 | Arguments | Result |
 | --- | --- |
-| `tile_data_gid := 1073741831` | `7` |
-| `tile_data_gid := 7` | `7` |
+| `1073741831` | `7` |
+| `7` | `7` |

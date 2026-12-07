@@ -34,10 +34,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
 - [`archive\AesCbc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L5106)
 
-  **Форма вызова:**
+  **Форма вызова [`AesCbc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L5106):**
 
   ```lm2
-  archive\lzma_sdk\AesCbc_Encode(ivAes := input_ivAes; data := input_data; numBlocks := input_numBlocks)
+  archive\lzma_sdk\AesCbc_Encode(input_ivAes input_data input_numBlocks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -48,10 +48,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
 - [`archive\AesCbc_Encode_HW`](../../docs/core_catalog/bindings/archive.lm2#L5113)
 
-  **Форма вызова:**
+  **Форма вызова [`AesCbc_Encode_HW`](../../docs/core_catalog/bindings/archive.lm2#L5113):**
 
   ```lm2
-  archive\lzma_sdk\AesCbc_Encode_HW(ivAes := input_ivAes; data := input_data; numBlocks := input_numBlocks)
+  archive\lzma_sdk\AesCbc_Encode_HW(input_ivAes input_data input_numBlocks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -62,10 +62,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
 - [`archive\Aes_SetKey_Enc`](../../docs/core_catalog/bindings/archive.lm2#L5071)
 
-  **Форма вызова:**
+  **Форма вызова [`Aes_SetKey_Enc`](../../docs/core_catalog/bindings/archive.lm2#L5071):**
 
   ```lm2
-  archive\lzma_sdk\Aes_SetKey_Enc(aes := input_aes; key := input_key; keySize := input_keySize)
+  archive\lzma_sdk\Aes_SetKey_Enc(input_aes input_key input_keySize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -78,10 +78,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   при выходе: p->State < BCJ2_NUM_STREAMS : нам нужно больше буферного пространства для output stream (bufs[p->State] == lims[p->State]) p->State == BCJ2_ENC_STATE_ORIG : нам нужно больше данных во входном stream src (src == srcLim) p->State == BCJ2_ENC_STATE_FINISHED : после полностью закодированного stream.
 
-  **Форма вызова:**
+  **Форма вызова [`Bcj2Enc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L5421):**
 
   ```lm2
-  archive\lzma_sdk\Bcj2Enc_Encode(p := input_p)
+  archive\lzma_sdk\Bcj2Enc_Encode(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -92,10 +92,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
 - [`archive\Bcj2Enc_Init`](../../docs/core_catalog/bindings/archive.lm2#L5426)
 
-  **Форма вызова:**
+  **Форма вызова [`Bcj2Enc_Init`](../../docs/core_catalog/bindings/archive.lm2#L5426):**
 
   ```lm2
-  archive\lzma_sdk\Bcj2Enc_Init(p := input_p)
+  archive\lzma_sdk\Bcj2Enc_Init(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -106,10 +106,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
 - [`archive\Delta_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4003)
 
-  **Форма вызова:**
+  **Форма вызова [`Delta_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4003):**
 
   ```lm2
-  archive\lzma_sdk\Delta_Encode(state := input_state; delta := input_delta; data := input_data; size := input_size)
+  archive\lzma_sdk\Delta_Encode(input_state input_delta input_data input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -150,10 +150,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   structure LZ4F_preferences_t не является обязательной: если NULL, настройки будут установлены для покрытия наихудшего сценария.
   Эта function не может дать сбой.
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4F_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L2293):**
 
   ```lm2
-  archive\lz4\LZ4F_compressBound(srcSize := input_srcSize; prefsPtr := input_prefsPtr)
+  archive\lz4\LZ4F_compressBound(input_srcSize input_prefsPtr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -166,10 +166,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   Возвращает максимально возможный сжатый размер с помощью LZ4F_compressFrame() с учетом srcSize и предпочтений. `preferencesPtr` является необязательным. Его можно заменить на NULL, и в этом случае function примет настройки по умолчанию. Примечание: этот результат можно использовать только с LZ4F_compressFrame(). Это также может относиться к LZ4F_compressUpdate() _only if_ никакая операция сброса() никогда не выполняется.
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4F_compressFrameBound`](../../docs/core_catalog/bindings/archive.lm2#L2269):**
 
   ```lm2
-  archive\lz4\LZ4F_compressFrameBound(srcSize := input_srcSize; preferencesPtr := input_preferencesPtr)
+  archive\lz4\LZ4F_compressFrameBound(input_srcSize input_preferencesPtr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -192,6 +192,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 16. Пример не запускался (NOT_RUN).
 
+  **Форма вызова [`LZ4_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L957):**
+
+  ```lm2
+  archive\lz4\compressBound(input_inputSize)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [lz4.h:224](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L224) · [lz4.h:233](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L233)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_0ee85d15bc2c0093).
@@ -204,10 +212,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   `srcSizePtr` : в случае успеха *srcSizePtr будет обновлено, чтобы указать, сколько byte было прочитано из `src`.
   Обратите внимание, что эта function может не использовать весь ввод.
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4_compress_HC_continue_destSize`](../../docs/core_catalog/bindings/archive.lm2#L1885):**
 
   ```lm2
-  archive\lz4\compress_HC_continue_destSize(LZ4_streamHCPtr := input_LZ4_streamHCPtr; src := input_src; dst := input_dst; srcSizePtr := input_srcSizePtr; targetDstSize := input_targetDstSize)
+  archive\lz4\compress_HC_continue_destSize(input_LZ4_streamHCPtr input_src input_dst input_srcSizePtr input_targetDstSize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -223,10 +231,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   **Результат:** : количество byte, записанных в 'dst' (обязательно <= targetDstSize) или 0, если сжатие не удалось.
   `srcSizePtr` : в случае успеха *srcSizePtr обновляется, чтобы указать, сколько byte было прочитано из `src`.
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4_compress_HC_destSize`](../../docs/core_catalog/bindings/archive.lm2#L1373):**
 
   ```lm2
-  archive\lz4\compress_HC_destSize(stateHC := input_stateHC; src := input_src; dst := input_dst; srcSizePtr := input_srcSizePtr; targetDstSize := input_targetDstSize; compressionLevel := input_compressionLevel)
+  archive\lz4\compress_HC_destSize(input_stateHC input_src input_dst input_srcSizePtr input_targetDstSize input_compressionLevel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -249,10 +257,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   Если это невозможно сделать или гарантировать, принимающая function декомпрессии должна предоставить dstCapacity, который > decompressedSize, по крайней мере, на 1 byte.
   Подробности см. в https://github.com/lz4/lz4/issues/859.
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4_compress_destSize`](../../docs/core_catalog/bindings/archive.lm2#L1212):**
 
   ```lm2
-  archive\lz4\compress_destSize(src := input_src; dst := input_dst; srcSizePtr := input_srcSizePtr; targetDstSize := input_targetDstSize)
+  archive\lz4\compress_destSize(input_src input_dst input_srcSizePtr input_targetDstSize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -265,10 +273,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   представлено в версии 1.10.0 То же, что и LZ4_compress_destSize(), но с использованием внешнего выделенного состояния. Также: раскрывает @acceleration
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4_compress_destSize_extState`](../../docs/core_catalog/bindings/archive.lm2#L1394):**
 
   ```lm2
-  archive\lz4\compress_destSize_extState(state := input_state; src := input_src; dst := input_dst; srcSizePtr := input_srcSizePtr; targetDstSize := input_targetDstSize; acceleration := input_acceleration)
+  archive\lz4\compress_destSize_extState(input_state input_src input_dst input_srcSizePtr input_targetDstSize input_acceleration)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -279,10 +287,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
 - [`archive\Lzma2EncProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L5559)
 
-  **Форма вызова:**
+  **Форма вызова [`Lzma2EncProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L5559):**
 
   ```lm2
-  archive\lzma_sdk\Lzma2EncProps_Init(p := input_p)
+  archive\lzma_sdk\Lzma2EncProps_Init(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -293,10 +301,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
 - [`archive\Lzma2EncProps_Normalize`](../../docs/core_catalog/bindings/archive.lm2#L5564)
 
-  **Форма вызова:**
+  **Форма вызова [`Lzma2EncProps_Normalize`](../../docs/core_catalog/bindings/archive.lm2#L5564):**
 
   ```lm2
-  archive\lzma_sdk\Lzma2EncProps_Normalize(p := input_p)
+  archive\lzma_sdk\Lzma2EncProps_Normalize(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -307,10 +315,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
 - [`archive\Lzma2Enc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L3072)
 
-  **Форма вызова:**
+  **Форма вызова [`Lzma2Enc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L3072):**
 
   ```lm2
-  archive\lzma_sdk\Lzma2Enc_SetDataSize(p := input_p; expectedDataSiize := input_expectedDataSiize)
+  archive\lzma_sdk\Lzma2Enc_SetDataSize(input_p input_expectedDataSiize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -321,10 +329,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
 - [`archive\Lzma2Enc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L3084)
 
-  **Форма вызова:**
+  **Форма вызова [`Lzma2Enc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L3084):**
 
   ```lm2
-  archive\lzma_sdk\Lzma2Enc_SetProps(p := input_p; props := input_props)
+  archive\lzma_sdk\Lzma2Enc_SetProps(input_p input_props)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -335,10 +343,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
 - [`archive\Lzma2Enc_WriteProperties`](../../docs/core_catalog/bindings/archive.lm2#L2765)
 
-  **Форма вызова:**
+  **Форма вызова [`Lzma2Enc_WriteProperties`](../../docs/core_catalog/bindings/archive.lm2#L2765):**
 
   ```lm2
-  archive\lzma_sdk\Lzma2Enc_WriteProperties(p := input_p)
+  archive\lzma_sdk\Lzma2Enc_WriteProperties(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -349,10 +357,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
 - [`archive\LzmaEncProps_GetDictSize`](../../docs/core_catalog/bindings/archive.lm2#L2914)
 
-  **Форма вызова:**
+  **Форма вызова [`LzmaEncProps_GetDictSize`](../../docs/core_catalog/bindings/archive.lm2#L2914):**
 
   ```lm2
-  archive\lzma_sdk\LzmaEncProps_GetDictSize(props2 := input_props2)
+  archive\lzma_sdk\LzmaEncProps_GetDictSize(input_props2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -363,10 +371,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
 - [`archive\LzmaEncProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L5582)
 
-  **Форма вызова:**
+  **Форма вызова [`LzmaEncProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L5582):**
 
   ```lm2
-  archive\lzma_sdk\LzmaEncProps_Init(p := input_p)
+  archive\lzma_sdk\LzmaEncProps_Init(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -377,10 +385,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
 - [`archive\LzmaEncProps_Normalize`](../../docs/core_catalog/bindings/archive.lm2#L5587)
 
-  **Форма вызова:**
+  **Форма вызова [`LzmaEncProps_Normalize`](../../docs/core_catalog/bindings/archive.lm2#L5587):**
 
   ```lm2
-  archive\lzma_sdk\LzmaEncProps_Normalize(p := input_p)
+  archive\lzma_sdk\LzmaEncProps_Normalize(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -391,10 +399,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
 - [`archive\LzmaEnc_IsWriteEndMark`](../../docs/core_catalog/bindings/archive.lm2#L2783)
 
-  **Форма вызова:**
+  **Форма вызова [`LzmaEnc_IsWriteEndMark`](../../docs/core_catalog/bindings/archive.lm2#L2783):**
 
   ```lm2
-  archive\lzma_sdk\LzmaEnc_IsWriteEndMark(p := input_p)
+  archive\lzma_sdk\LzmaEnc_IsWriteEndMark(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -405,10 +413,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
 - [`archive\LzmaEnc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L3128)
 
-  **Форма вызова:**
+  **Форма вызова [`LzmaEnc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L3128):**
 
   ```lm2
-  archive\lzma_sdk\LzmaEnc_SetDataSize(p := input_p; expectedDataSiize := input_expectedDataSiize)
+  archive\lzma_sdk\LzmaEnc_SetDataSize(input_p input_expectedDataSiize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -419,10 +427,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
 - [`archive\LzmaEnc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L3140)
 
-  **Форма вызова:**
+  **Форма вызова [`LzmaEnc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L3140):**
 
   ```lm2
-  archive\lzma_sdk\LzmaEnc_SetProps(p := input_p; props := input_props)
+  archive\lzma_sdk\LzmaEnc_SetProps(input_p input_props)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -433,10 +441,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
 - [`archive\LzmaEnc_WriteProperties`](../../docs/core_catalog/bindings/archive.lm2#L3154)
 
-  **Форма вызова:**
+  **Форма вызова [`LzmaEnc_WriteProperties`](../../docs/core_catalog/bindings/archive.lm2#L3154):**
 
   ```lm2
-  archive\lzma_sdk\LzmaEnc_WriteProperties(p := input_p; properties := input_properties; size := input_size)
+  archive\lzma_sdk\LzmaEnc_WriteProperties(input_p input_properties input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -447,10 +455,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
 - [`archive\XzEnc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L3234)
 
-  **Форма вызова:**
+  **Форма вызова [`XzEnc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L3234):**
 
   ```lm2
-  archive\lzma_sdk\XzEnc_SetDataSize(p := input_p; expectedDataSiize := input_expectedDataSiize)
+  archive\lzma_sdk\XzEnc_SetDataSize(input_p input_expectedDataSiize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -461,10 +469,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
 - [`archive\XzEnc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L3246)
 
-  **Форма вызова:**
+  **Форма вызова [`XzEnc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L3246):**
 
   ```lm2
-  archive\lzma_sdk\XzEnc_SetProps(p := input_p; props := input_props)
+  archive\lzma_sdk\XzEnc_SetProps(input_p input_props)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -475,10 +483,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
 - [`archive\XzFilterProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L5961)
 
-  **Форма вызова:**
+  **Форма вызова [`XzFilterProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L5961):**
 
   ```lm2
-  archive\lzma_sdk\XzFilterProps_Init(p := input_p)
+  archive\lzma_sdk\XzFilterProps_Init(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -489,10 +497,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
 - [`archive\XzProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L5970)
 
-  **Форма вызова:**
+  **Форма вызова [`XzProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L5970):**
 
   ```lm2
-  archive\lzma_sdk\XzProps_Init(p := input_p)
+  archive\lzma_sdk\XzProps_Init(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -503,10 +511,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
 - [`archive\Xz_GetPackSize`](../../docs/core_catalog/bindings/archive.lm2#L2924)
 
-  **Форма вызова:**
+  **Форма вызова [`Xz_GetPackSize`](../../docs/core_catalog/bindings/archive.lm2#L2924):**
 
   ```lm2
-  archive\lzma_sdk\Xz_GetPackSize(p := input_p)
+  archive\lzma_sdk\Xz_GetPackSize(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -519,10 +527,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   То же, что ZSTD_registerSequenceProducer(), но работает с ZSTD_CCtx_params. Это используется для точной оценки размера с помощью ZSTD_estimateCCtxSize_usingCCtxParams(), что необходимо при создании ZSTD_CCtx с помощью ZSTD_initStaticCCtx().
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_CCtxParams_registerSequenceProducer`](../../docs/core_catalog/bindings/archive.lm2#L12535):**
 
   ```lm2
-  archive\zstd\CCtxParams_registerSequenceProducer(params := input_params; sequenceProducerState := input_sequenceProducerState; sequenceProducer := input_sequenceProducer)
+  archive\zstd\CCtxParams_registerSequenceProducer(input_params input_sequenceProducerState input_sequenceProducer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -555,6 +563,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
+  **Форма вызова [`ZSTD_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L13570):**
+
+  ```lm2
+  archive\zstd\compressBound(input_srcSize)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [zstd.h:272](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L272) · [zstd.h:272](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L272)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_c8501e55fe98b393).
@@ -566,10 +582,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   **Результат:** : сжатый размер первого frame, начиная с `src`, подходящий для передачи от `srcSize` до `ZSTD_decompress` или аналогичного, или error code, если введенные данные недействительны. Примечание 1: этот method называется _find*(), потому что недостаточно прочитать заголовок, возможно, ему придется сканировать содержимое frame, чтобы достичь его конца.
   Примечание 2: этот method также работает с пропускаемыми frame. В этом случае он возвращает размер всего пропускаемого frame, который всегда равен размеру его содержимого + 8 byte для заголовков.
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_findFrameCompressedSize`](../../docs/core_catalog/bindings/archive.lm2#L11744):**
 
   ```lm2
-  archive\zstd\findFrameCompressedSize(src := input_src; srcSize := input_srcSize)
+  archive\zstd\findFrameCompressedSize(input_src input_srcSize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -586,10 +602,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   примечание: возвращает количество последовательностей — чтобы получить byte, умножьте на sizeof(ZSTD_Sequence).
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_sequenceBound`](../../docs/core_catalog/bindings/archive.lm2#L13578):**
 
   ```lm2
-  archive\zstd\sequenceBound(srcSize := input_srcSize)
+  archive\zstd\sequenceBound(input_srcSize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -602,10 +618,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   ====================================================================== Если memLevel или windowBits для deflateInit() изменен, то эту function необходимо обновить.
 
-  **Форма вызова:**
+  **Форма вызова [`compressBound_z`](../../docs/core_catalog/bindings/archive.lm2#L10062):**
 
   ```lm2
-  archive\zlib\compressBound_z(sourceLen := input_sourceLen)
+  archive\zlib\compressBound_z(input_sourceLen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -618,10 +634,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   ===================================================================== Для windowBits по умолчанию для 15 и memLevel из 8, эта function возвращает близкую к точной, а также небольшую верхнюю границу сжатого размера. Это расширение ~0.03% плюс небольшая константа.
 
-  **Форма вызова:**
+  **Форма вызова [`deflateBound_z`](../../docs/core_catalog/bindings/archive.lm2#L10654):**
 
   ```lm2
-  archive\zlib\deflateBound_z(strm := input_strm; sourceLen := input_sourceLen)
+  archive\zlib\deflateBound_z(input_strm input_sourceLen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -634,10 +650,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   Эта function эквивалентна deflateEnd, за которой следует deflateInit, но не освобождает и не перераспределяет внутреннее состояние сжатия. stream оставит без изменений уровень сжатия и любые другие атрибуты, которые могли быть установлены. total_in, total_out, adler и msg инициализируются.
 
-  **Форма вызова:**
+  **Форма вызова [`deflateParams`](../../docs/core_catalog/bindings/archive.lm2#L10815):**
 
   ```lm2
-  archive\zlib\deflateParams(strm := input_strm; level := input_level; strategy := input_strategy)
+  archive\zlib\deflateParams(input_strm input_level input_strategy)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -650,10 +666,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   Динамически обновляйте уровень сжатия и стратегию сжатия. Интерпретация уровня и стратегии аналогична deflateInit2(). Это можно использовать для переключения между сжатием и прямым копированием входных данных или для переключения на другой тип входных данных, требующий другой стратегии. Если метод сжатия (который является function уровня) или стратегия изменены, и если с момента инициализации или сброса состояния были какие-либо вызовы deflate(), то доступные на данный момент входные данные сжимаются со старым уровнем и стратегией с использованием deflate(strm, Z_BLOCK). Существует три подхода к уровням сжатия 0, 1..3,  и 4..9  соответственно. Новый уровень и стратегия вступят в силу при следующем вызове deflate().
 
-  **Форма вызова:**
+  **Форма вызова [`deflateTune`](../../docs/core_catalog/bindings/archive.lm2#L10837):**
 
   ```lm2
-  archive\zlib\deflateTune(strm := input_strm; good_length := input_good_length; max_lazy := input_max_lazy; nice_length := input_nice_length; max_chain := input_max_chain)
+  archive\zlib\deflateTune(input_strm input_good_length input_max_lazy input_nice_length input_max_chain)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -664,10 +680,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
 - [`archive\miniz\compressBound`](../../docs/core_catalog/bindings/archive.lm2#L6839)
 
-  **Форма вызова:**
+  **Форма вызова [`compressBound`](../../docs/core_catalog/bindings/archive.lm2#L6839):**
 
   ```lm2
-  archive\miniz\compressBound(source_len := input_source_len)
+  archive\miniz\compressBound(input_source_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -678,10 +694,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
 - [`archive\deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L7213)
 
-  **Форма вызова:**
+  **Форма вызова [`deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L7213):**
 
   ```lm2
-  archive\miniz\deflateBound(pStream := input_pStream; source_len := input_source_len)
+  archive\miniz\deflateBound(input_pStream input_source_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -694,10 +710,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   mz_compressBound() возвращает (очень) консервативную верхнюю границу объема данных, которые могут быть сгенерированы при вызове mz_compress().
 
-  **Форма вызова:**
+  **Форма вызова [`mz_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L6846):**
 
   ```lm2
-  archive\miniz\mz_compressBound(source_len := input_source_len)
+  archive\miniz\mz_compressBound(input_source_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -710,10 +726,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   mz_deflateBound() возвращает (очень) консервативную верхнюю границу объема данных, которые могут быть сгенерированы функцией deflate(), при условии, что для параметра flash установлено только значение MZ_NO_FLUSH или MZ_FINISH.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L7221):**
 
   ```lm2
-  archive\miniz\mz_deflateBound(pStream := input_pStream; source_len := input_source_len)
+  archive\miniz\mz_deflateBound(input_pStream input_source_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -726,10 +742,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   Сжимает исходный buffer в целевой buffer. parameter level имеет то же значение, что и в deflateInit. sourceLen  — это длина исходного buffer в byte. При вводе destLen — это общий размер целевого buffer, который должен быть не меньше значения, возвращаемого compressBound(sourceLen). . При выходе destLen — это фактический размер сжатых данных.
 
-  **Форма вызова:**
+  **Форма вызова [`compressBound`](../../docs/core_catalog/bindings/archive.lm2#L10030):**
 
   ```lm2
-  archive\zlib\compressBound(sourceLen := input_sourceLen)
+  archive\zlib\compressBound(input_sourceLen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -742,10 +758,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   Точная настройка parameter внутреннего сжатия deflate. Это должен использовать только тот, кто понимает алгоритм, используемый zlib deflate для поиска наиболее подходящей string, и даже в этом случае только самый фанатичный оптимизатор, пытающийся выжать последний сжатый bit для своих конкретных входных данных. Прочтите исходный код deflate.c, чтобы узнать значение parameter max_lazy, good_length, nice_length,  и max_chain.
 
-  **Форма вызова:**
+  **Форма вызова [`deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L10639):**
 
   ```lm2
-  archive\zlib\deflateBound(strm := input_strm; sourceLen := input_sourceLen)
+  archive\zlib\deflateBound(input_strm input_sourceLen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -765,7 +781,7 @@ Examples:
         int: inputSize 10
         return: int
         run:
-            return: archive\compressBound(inputSize := inputSize)
+            return: archive\compressBound(inputSize)
 ```
 
 С этими начальными значениями вызов в CODE:
@@ -788,9 +804,9 @@ C99Help_systems_lz4\Examples\usage\run()
 
 | Аргументы | Результат |
 | --- | --- |
-| `inputSize := 0` | `16` |
-| `inputSize := 10` | `26` |
-| `inputSize := 257` | `274` |
+| `0` | `16` |
+| `10` | `26` |
+| `257` | `274` |
 
 <a id="example-capi_c96172ff21b7735e"></a>
 #### Шаблон вызова: `archive\zlib\compressBound`
@@ -805,7 +821,7 @@ Examples:
         c.uLong: sourceLen
         return: c.uLong
         run:
-            return: archive\zlib\compressBound(sourceLen := sourceLen)
+            return: archive\zlib\compressBound(sourceLen)
 ```
 
 Нативные входы этого примера:
@@ -837,10 +853,10 @@ Examples:
 
   Первое, что нужно сделать, — это создать object compressionContext, который будет отслеживать состояние работы во время потокового сжатия. Это достигается с помощью LZ4F_createCompressionContext(), который принимает в качестве argument версию и pointer на LZ4F_cctx*, в который нужно записать полученный pointer. предоставленный файл должен быть LZ4F_VERSION. Он предназначен для отслеживания потенциального несоответствия версий, особенно при использовании DLL. function предоставляет pointer на полностью выделенный object LZ4F_cctx. должно быть != NULL. Если @return != ноль, создание context не удалось. Созданный context сжатия можно использовать несколько раз для последовательных операций потоковой передачи. После завершения всех заданий потокового сжатия object состояния можно освободить с помощью LZ4F_freeCompressionContext(). Примечание 1. LZ4F_freeCompressionContext() всегда выполняется успешно. Его return value можно игнорировать. Примечание 2. LZ4F_freeCompressionContext() отлично работает с pointer ввода NULL (ничего не делать).
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4F_createCompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2169):**
 
   ```lm2
-  archive\lz4\LZ4F_createCompressionContext(cctxPtr := input_cctxPtr; version := input_version)
+  archive\lz4\LZ4F_createCompressionContext(input_cctxPtr input_version)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -853,10 +869,10 @@ Examples:
 
   -********************************* Расширенные function сжатия *********************************
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4F_createCompressionContext_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1000):**
 
   ```lm2
-  archive\lz4\LZ4F_createCompressionContext_advanced(customMem := input_customMem; version := input_version)
+  archive\lz4\LZ4F_createCompressionContext_advanced(input_customMem input_version)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -867,10 +883,10 @@ Examples:
 
 - [`archive\LZ4F_freeCompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2423)
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4F_freeCompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2423):**
 
   ```lm2
-  archive\lz4\LZ4F_freeCompressionContext(cctx := input_cctx)
+  archive\lz4\LZ4F_freeCompressionContext(input_cctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -883,10 +899,10 @@ Examples:
 
   Вариант LZ4_compress_HC_extStateHC().
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4_compress_HC_extStateHC_fastReset`](../../docs/core_catalog/bindings/archive.lm2#L1349):**
 
   ```lm2
-  archive\lz4\compress_HC_extStateHC_fastReset(state := input_state; src := input_src; dst := input_dst; srcSize := input_srcSize; dstCapacity := input_dstCapacity; compressionLevel := input_compressionLevel)
+  archive\lz4\compress_HC_extStateHC_fastReset(input_state input_src input_dst input_srcSize input_dstCapacity input_compressionLevel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -899,10 +915,10 @@ Examples:
 
   Вариант LZ4_compress_fast_extState().
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4_compress_fast_extState_fastReset`](../../docs/core_catalog/bindings/archive.lm2#L1329):**
 
   ```lm2
-  archive\lz4\compress_fast_extState_fastReset(state := input_state; src := input_src; dst := input_dst; srcSize := input_srcSize; dstCapacity := input_dstCapacity; acceleration := input_acceleration)
+  archive\lz4\compress_fast_extState_fastReset(input_state input_src input_dst input_srcSize input_dstCapacity input_acceleration)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -915,10 +931,10 @@ Examples:
 
   Z7_DECLARE_HANDLE(CLzma2EncHandle)
 
-  **Форма вызова:**
+  **Форма вызова [`Lzma2Enc_Create`](../../docs/core_catalog/bindings/archive.lm2#L2844):**
 
   ```lm2
-  archive\lzma_sdk\Lzma2Enc_Create(alloc := input_alloc; allocBig := input_allocBig)
+  archive\lzma_sdk\Lzma2Enc_Create(input_alloc input_allocBig)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -929,10 +945,10 @@ Examples:
 
 - [`archive\Lzma2Enc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L2773)
 
-  **Форма вызова:**
+  **Форма вызова [`Lzma2Enc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L2773):**
 
   ```lm2
-  archive\lzma_sdk\Lzma2Enc_Destroy(p := input_p)
+  archive\lzma_sdk\Lzma2Enc_Destroy(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -945,10 +961,10 @@ Examples:
 
   Z7_DECLARE_HANDLE(CLzmaEncHandle)
 
-  **Форма вызова:**
+  **Форма вызова [`LzmaEnc_Create`](../../docs/core_catalog/bindings/archive.lm2#L2889):**
 
   ```lm2
-  archive\lzma_sdk\LzmaEnc_Create(alloc := input_alloc)
+  archive\lzma_sdk\LzmaEnc_Create(input_alloc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -959,10 +975,10 @@ Examples:
 
 - [`archive\LzmaEnc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L3117)
 
-  **Форма вызова:**
+  **Форма вызова [`LzmaEnc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L3117):**
 
   ```lm2
-  archive\lzma_sdk\LzmaEnc_Destroy(p := input_p; alloc := input_alloc; allocBig := input_allocBig)
+  archive\lzma_sdk\LzmaEnc_Destroy(input_p input_alloc input_allocBig)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -975,10 +991,10 @@ Examples:
 
   Z7_DECLARE_HANDLE(CXzEncHandle)
 
-  **Форма вызова:**
+  **Форма вызова [`XzEnc_Create`](../../docs/core_catalog/bindings/archive.lm2#L2856):**
 
   ```lm2
-  archive\lzma_sdk\XzEnc_Create(alloc := input_alloc; allocBig := input_allocBig)
+  archive\lzma_sdk\XzEnc_Create(input_alloc input_allocBig)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -989,10 +1005,10 @@ Examples:
 
 - [`archive\XzEnc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L2801)
 
-  **Форма вызова:**
+  **Форма вызова [`XzEnc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L2801):**
 
   ```lm2
-  archive\lzma_sdk\XzEnc_Destroy(p := input_p)
+  archive\lzma_sdk\XzEnc_Destroy(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1005,10 +1021,10 @@ Examples:
 
   Совместимость с zlib API. См. вызываемые function для документации.
 
-  **Форма вызова:**
+  **Форма вызова [`deflateInit`](../../docs/core_catalog/bindings/archive.lm2#L7267):**
 
   ```lm2
-  archive\miniz\deflateInit(pStream := input_pStream; level := input_level)
+  archive\miniz\deflateInit(input_pStream input_level)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1019,10 +1035,10 @@ Examples:
 
 - [`archive\deflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L7313)
 
-  **Форма вызова:**
+  **Форма вызова [`deflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L7313):**
 
   ```lm2
-  archive\miniz\deflateInit2(pStream := input_pStream; level := input_level; method := input_method; window_bits := input_window_bits; mem_level := input_mem_level; strategy := input_strategy)
+  archive\miniz\deflateInit2(input_pStream input_level input_method input_window_bits input_mem_level input_strategy)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1033,10 +1049,10 @@ Examples:
 
 - [`archive\deflateInit2_`](../../docs/core_catalog/bindings/archive.lm2#L10861)
 
-  **Форма вызова:**
+  **Форма вызова [`deflateInit2_`](../../docs/core_catalog/bindings/archive.lm2#L10861):**
 
   ```lm2
-  archive\zlib\deflateInit2_(strm := input_strm; level := input_level; method := input_method; windowBits := input_windowBits; memLevel := input_memLevel; strategy := input_strategy; version := input_version; stream_size := input_stream_size)
+  archive\zlib\deflateInit2_(input_strm input_level input_method input_windowBits input_memLevel input_strategy input_version input_stream_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1049,10 +1065,10 @@ Examples:
 
   deflateInit и inflateInit — это макросы, позволяющие проверить версию zlib и представление z_stream compiler:
 
-  **Форма вызова:**
+  **Форма вызова [`deflateInit_`](../../docs/core_catalog/bindings/archive.lm2#L10737):**
 
   ```lm2
-  archive\zlib\deflateInit_(strm := input_strm; level := input_level; version := input_version; stream_size := input_stream_size)
+  archive\zlib\deflateInit_(input_strm input_level input_version input_stream_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1063,10 +1079,10 @@ Examples:
 
 - [`archive\deflateResetKeep`](../../docs/core_catalog/bindings/archive.lm2#L10081)
 
-  **Форма вызова:**
+  **Форма вызова [`deflateResetKeep`](../../docs/core_catalog/bindings/archive.lm2#L10081):**
 
   ```lm2
-  archive\zlib\deflateResetKeep(arg1 := input_arg1)
+  archive\zlib\deflateResetKeep(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1079,10 +1095,10 @@ Examples:
 
   Выделите новую структуру кодировщика и ее buffer. Возвращает NULL в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`heatshrink_encoder_alloc`](../../docs/core_catalog/bindings/archive.lm2#L23):**
 
   ```lm2
-  archive\heatshrink\heatshrink_encoder_alloc(window_sz2 := input_window_sz2; lookahead_sz2 := input_lookahead_sz2)
+  archive\heatshrink\heatshrink_encoder_alloc(input_window_sz2 input_lookahead_sz2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1095,10 +1111,10 @@ Examples:
 
   Освободите кодировщик.
 
-  **Форма вызова:**
+  **Форма вызова [`heatshrink_encoder_free`](../../docs/core_catalog/bindings/archive.lm2#L158):**
 
   ```lm2
-  archive\heatshrink\heatshrink_encoder_free(hse := input_hse)
+  archive\heatshrink\heatshrink_encoder_free(input_hse)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1111,10 +1127,10 @@ Examples:
 
   Сбросьте кодировщик.
 
-  **Форма вызова:**
+  **Форма вызова [`heatshrink_encoder_reset`](../../docs/core_catalog/bindings/archive.lm2#L164):**
 
   ```lm2
-  archive\heatshrink\heatshrink_encoder_reset(hse := input_hse)
+  archive\heatshrink\heatshrink_encoder_reset(input_hse)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1125,10 +1141,10 @@ Examples:
 
 - [`archive\deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L6781)
 
-  **Форма вызова:**
+  **Форма вызова [`deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L6781):**
 
   ```lm2
-  archive\miniz\deflateReset(pStream := input_pStream)
+  archive\miniz\deflateReset(input_pStream)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1141,10 +1157,10 @@ Examples:
 
   MZ_MEM_ERROR Недостаточно memory.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_deflateInit`](../../docs/core_catalog/bindings/archive.lm2#L7274):**
 
   ```lm2
-  archive\miniz\mz_deflateInit(pStream := input_pStream; level := input_level)
+  archive\miniz\mz_deflateInit(input_pStream input_level)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1157,10 +1173,10 @@ Examples:
 
   mem_level должен находиться между [1, 9] (it проверено, но игнорируется miniz.c)
 
-  **Форма вызова:**
+  **Форма вызова [`mz_deflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L7324):**
 
   ```lm2
-  archive\miniz\mz_deflateInit2(pStream := input_pStream; level := input_level; method := input_method; window_bits := input_window_bits; mem_level := input_mem_level; strategy := input_strategy)
+  archive\miniz\mz_deflateInit2(input_pStream input_level input_method input_window_bits input_mem_level input_strategy)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1173,10 +1189,10 @@ Examples:
 
   Быстро сбрасывает компрессор без необходимости ничего перераспределять. То же, что вызов mz_deflateEnd() с последующим mz_deflateInit()/mz_deflateInit2()..
 
-  **Форма вызова:**
+  **Форма вызова [`mz_deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L6810):**
 
   ```lm2
-  archive\miniz\mz_deflateReset(pStream := input_pStream)
+  archive\miniz\mz_deflateReset(input_pStream)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1189,7 +1205,7 @@ Examples:
 
   размер structure и механизм распределения.
 
-  **Форма вызова:**
+  **Форма вызова [`tdefl_compressor_alloc`](../../docs/core_catalog/bindings/archive.lm2#L8350):**
 
   ```lm2
   archive\miniz\tdefl_compressor_alloc()
@@ -1203,10 +1219,10 @@ Examples:
 
 - [`archive\tdefl_compressor_free`](../../docs/core_catalog/bindings/archive.lm2#L8545)
 
-  **Форма вызова:**
+  **Форма вызова [`tdefl_compressor_free`](../../docs/core_catalog/bindings/archive.lm2#L8545):**
 
   ```lm2
-  archive\miniz\tdefl_compressor_free(pComp := input_pComp)
+  archive\miniz\tdefl_compressor_free(input_pComp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1217,10 +1233,10 @@ Examples:
 
 - [`archive\tdefl_init`](../../docs/core_catalog/bindings/archive.lm2#L8307)
 
-  **Форма вызова:**
+  **Форма вызова [`tdefl_init`](../../docs/core_catalog/bindings/archive.lm2#L8307):**
 
   ```lm2
-  archive\miniz\tdefl_init(d := input_d; pPut_buf_func := input_pPut_buf_func; pPut_buf_user := input_pPut_buf_user; flags := input_flags)
+  archive\miniz\tdefl_init(input_d input_pPut_buf_func input_pPut_buf_user input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1233,10 +1249,10 @@ Examples:
 
   Устанавливает stream назначения как полную копию исходного stream.
 
-  **Форма вызова:**
+  **Форма вызова [`deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L10149):**
 
   ```lm2
-  archive\zlib\deflateReset(strm := input_strm)
+  archive\zlib\deflateReset(input_strm)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1263,10 +1279,10 @@ Examples:
 
   **Результат:** : количество byte, записанных в dstBuffer для заголовка или error code, который можно проверить с помощью LZ4F_isError().
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4F_compressBegin_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L1466):**
 
   ```lm2
-  archive\lz4\LZ4F_compressBegin_usingCDict(cctx := input_cctx; dstBuffer := input_dstBuffer; dstCapacity := input_dstCapacity; cdict := input_cdict; prefsPtr := input_prefsPtr)
+  archive\lz4\LZ4F_compressBegin_usingCDict(input_cctx input_dstBuffer input_dstCapacity input_cdict input_prefsPtr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1284,10 +1300,10 @@ Examples:
   Словарь переваривается при каждом запуске frame для его уровня сжатия: быстрее, чем LZ4F_createCDict(), но менее тщательно на быстрых уровнях (frame могут быть немного больше, чем при использовании CDict, или меньше на уровне 2).
   Чтобы сжать несколько frame, выберите CDict.
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4F_compressBegin_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1614):**
 
   ```lm2
-  archive\lz4\LZ4F_compressBegin_usingDict(cctx := input_cctx; dstBuffer := input_dstBuffer; dstCapacity := input_dstCapacity; dictBuffer := input_dictBuffer; dictSize := input_dictSize; prefsPtr := input_prefsPtr)
+  archive\lz4\LZ4F_compressBegin_usingDict(input_cctx input_dstBuffer input_dstCapacity input_dictBuffer input_dictSize input_prefsPtr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1306,10 +1322,10 @@ Examples:
 
   : количество byte, записанных в dstBuffer, или error code в случае сбоя (можно проверить с помощью LZ4F_isError())
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4F_compressFrame_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L1556):**
 
   ```lm2
-  archive\lz4\LZ4F_compressFrame_usingCDict(cctx := input_cctx; dst := input_dst; dstCapacity := input_dstCapacity; src := input_src; srcSize := input_srcSize; cdict := input_cdict; preferencesPtr := input_preferencesPtr)
+  archive\lz4\LZ4F_compressFrame_usingCDict(input_cctx input_dst input_dstCapacity input_src input_srcSize input_cdict input_preferencesPtr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1322,7 +1338,7 @@ Examples:
 
   < примечание: произойдет сбой, если cdict==NULL
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+  **Форма вызова `ZSTD_compressBegin_usingCDict`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [zstd.h:3104](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3104) · [zstd.h:3104](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3104)
 
@@ -1332,7 +1348,7 @@ Examples:
 
   parameter сжатия уже установлены в cdict. pledgedSrcSize должен быть правильным. Если srcSize неизвестен, используйте макрос ZSTD_CONTENTSIZE_UNKNOWN.
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+  **Форма вызова `ZSTD_compressBegin_usingCDict_advanced`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [zstd.h:3117](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3117) · [zstd.h:3117](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3117)
 
@@ -1340,7 +1356,7 @@ Examples:
 
 - [`archive\compressBegin_usingDict`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_0186d65c5b0142f6)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+  **Форма вызова `ZSTD_compressBegin_usingDict`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [zstd.h:3102](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3102)
 
@@ -1370,13 +1386,21 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
+  **Форма вызова [`ZSTD_compress_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L12681):**
+
+  ```lm2
+  archive\zstd\compress_usingCDict(input_cctx input_dst input_dstCapacity input_src input_srcSize input_cdict)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [zstd.h:1042](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1042) · [zstd.h:1047](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1047)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_6769cf30a5489526).
 
 - [`archive\compress_usingCDict_advanced`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_21ea11cd55880e80)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+  **Форма вызова `ZSTD_compress_usingCDict_advanced`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [zstd.h:2079](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2079)
 
@@ -1386,10 +1410,10 @@ Examples:
 
   Сжатие на явном уровне сжатия с использованием словаря. Словарем может быть любой произвольный сегмент данных (также называемый префиксом) или buffer с указанной информацией (см. zdict.h). Примечание. Эта function загружает словарь, что приводит к значительной задержке запуска. Он предназначен для словаря, используемого только один раз. Примечание 2: При `dict == NULL || dictSize < 8` словарь не используется.
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_compress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L12658):**
 
   ```lm2
-  archive\zstd\compress_usingDict(ctx := input_ctx; dst := input_dst; dstCapacity := input_dstCapacity; src := input_src; srcSize := input_srcSize; dict := input_dict; dictSize := input_dictSize; compressionLevel := input_compressionLevel)
+  archive\zstd\compress_usingDict(input_ctx input_dst input_dstCapacity input_src input_srcSize input_dict input_dictSize input_compressionLevel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1402,10 +1426,10 @@ Examples:
 
   Укажите zstd использовать function внешнего производителя последовательности на уровне блока.
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_registerSequenceProducer`](../../docs/core_catalog/bindings/archive.lm2#L12549):**
 
   ```lm2
-  archive\zstd\registerSequenceProducer(cctx := input_cctx; sequenceProducerState := input_sequenceProducerState; sequenceProducer := input_sequenceProducer)
+  archive\zstd\registerSequenceProducer(input_cctx input_sequenceProducerState input_sequenceProducer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1418,10 +1442,10 @@ Examples:
 
   Инициализирует словарь сжатия из заданной последовательности byte без создания сжатого вывода. При использовании format zlib эту function необходимо вызывать сразу после deflateInit, deflateInit2  или deflateReset и перед любым вызовом deflate. При выполнении необработанного выкачивания эту function необходимо вызывать либо перед любым вызовом выкачивания, либо сразу после завершения блока выкачивания, т. е. после того, как весь ввод был использован и весь вывод был доставлен при использовании любой из опций сброса Z_BLOCK, Z_PARTIAL_FLUSH, Z_SYNC_FLUSH,  или Z_FULL_FLUSH. Компрессор и декомпрессор должны использовать один и тот же словарь (см. inflateSetDictionary).
 
-  **Форма вызова:**
+  **Форма вызова [`deflateGetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L10879):**
 
   ```lm2
-  archive\zlib\deflateGetDictionary(strm := input_strm; dictionary := input_dictionary; dictLength := input_dictLength)
+  archive\zlib\deflateGetDictionary(input_strm input_dictionary input_dictLength)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1434,10 +1458,10 @@ Examples:
 
   ZEXTERN int ZEXPORT deflateInit2(z_streamp strm, уровень int, method int, стратегия int windowBits, int memLevel, int );
 
-  **Форма вызова:**
+  **Форма вызова [`deflateSetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L10601):**
 
   ```lm2
-  archive\zlib\deflateSetDictionary(strm := input_strm; dictionary := input_dictionary; dictLength := input_dictLength)
+  archive\zlib\deflateSetDictionary(input_strm input_dictionary input_dictLength)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1467,10 +1491,10 @@ Examples:
 
   **Результат:** : количество byte, записанных в dstBuffer для заголовка или error code (который можно проверить с помощью LZ4F_isError())
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4F_compressBegin`](../../docs/core_catalog/bindings/archive.lm2#L1526):**
 
   ```lm2
-  archive\lz4\LZ4F_compressBegin(cctx := input_cctx; dstBuffer := input_dstBuffer; dstCapacity := input_dstCapacity; prefsPtr := input_prefsPtr)
+  archive\lz4\LZ4F_compressBegin(input_cctx input_dstBuffer input_dstCapacity input_prefsPtr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1487,10 +1511,10 @@ Examples:
   dstCapacity == 0  отклонен (LZ4F_ERROR_dstCapacity_tooSmall), без изменения frame.
   После завершения или после ошибки `cctx` снова доступен для другой задачи сжатия.
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4F_compressEnd`](../../docs/core_catalog/bindings/archive.lm2#L1488):**
 
   ```lm2
-  archive\lz4\LZ4F_compressEnd(cctx := input_cctx; dstBuffer := input_dstBuffer; dstCapacity := input_dstCapacity; cOptPtr := input_cOptPtr)
+  archive\lz4\LZ4F_compressEnd(input_cctx input_dstBuffer input_dstCapacity input_cOptPtr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1509,10 +1533,10 @@ Examples:
   : количество byte, записанных в dstBuffer. Оно может быть нулевым, что означает, что входные данные были только что буферизованы.
   или error code в случае сбоя (который можно проверить с помощью LZ4F_isError()). После ошибки frame становится недействительным и его необходимо перезапустить с помощью LZ4F_compressBegin().
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4F_compressUpdate`](../../docs/core_catalog/bindings/archive.lm2#L1584):**
 
   ```lm2
-  archive\lz4\LZ4F_compressUpdate(cctx := input_cctx; dstBuffer := input_dstBuffer; dstCapacity := input_dstCapacity; srcBuffer := input_srcBuffer; srcSize := input_srcSize; cOptPtr := input_cOptPtr)
+  archive\lz4\LZ4F_compressUpdate(input_cctx input_dstBuffer input_dstCapacity input_srcBuffer input_srcSize input_cOptPtr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1525,7 +1549,7 @@ Examples:
 
   устаревший LZ4F_compressUpdate() с опцией несжатия.
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+  **Форма вызова `LZ4F_uncompressedUpdate`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [lz4frame.c:2551](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L2551) · [lz4frame.h:841](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L841)
 
@@ -1533,10 +1557,10 @@ Examples:
 
 - [`archive\compress_HC_continue`](../../docs/core_catalog/bindings/archive.lm2#L1862)
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4_compress_HC_continue`](../../docs/core_catalog/bindings/archive.lm2#L1862):**
 
   ```lm2
-  archive\lz4\compress_HC_continue(streamHCPtr := input_streamHCPtr; src := input_src; dst := input_dst; srcSize := input_srcSize; maxDstSize := input_maxDstSize)
+  archive\lz4\compress_HC_continue(input_streamHCPtr input_src input_dst input_srcSize input_maxDstSize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1566,10 +1590,10 @@ Examples:
 
   . Примечание 5: После ошибки статус stream не определен (недействителен), его можно только сбросить или освободить.
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4_compress_fast_continue`](../../docs/core_catalog/bindings/archive.lm2#L2017):**
 
   ```lm2
-  archive\lz4\compress_fast_continue(streamPtr := input_streamPtr; src := input_src; dst := input_dst; srcSize := input_srcSize; dstCapacity := input_dstCapacity; acceleration := input_acceleration)
+  archive\lz4\compress_fast_continue(input_streamPtr input_src input_dst input_srcSize input_dstCapacity input_acceleration)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1580,7 +1604,7 @@ Examples:
 
 - [`archive\compressBegin`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_e7c80db3af5ed6a9)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+  **Форма вызова `ZSTD_compressBegin`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [zstd.h:3100](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3100)
 
@@ -1590,7 +1614,7 @@ Examples:
 
   < pledgedSrcSize: если srcSize неизвестен во время инициализации, используйте ZSTD_CONTENTSIZE_UNKNOWN.
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+  **Форма вызова `ZSTD_compressBegin_advanced`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [zstd.h:3114](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3114) · [zstd.h:3114](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3114)
 
@@ -1598,7 +1622,7 @@ Examples:
 
 - [`archive\compressContinue`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_5ce93dc50fcf0be6)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+  **Форма вызова `ZSTD_compressContinue`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [zstd.h:3107](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3107)
 
@@ -1606,7 +1630,7 @@ Examples:
 
 - [`archive\compressEnd`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_f1da51615ff14a8d)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+  **Форма вызова `ZSTD_compressEnd`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [zstd.h:3109](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3109)
 
@@ -1616,10 +1640,10 @@ Examples:
 
   Альтернатива для ZSTD_compressStream2(zcs,output,input,ZSTD_e_continue). Примечание. return value отличается. ZSTD_compressStream() возвращает подсказку для следующего размера чтения (если оно не равно нулю и не является ошибкой). ZSTD_compressStream2() возвращает минимальное количество byte, оставшихся для сброса (если оно не равно нулю и не является ошибкой).
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_compressStream`](../../docs/core_catalog/bindings/archive.lm2#L12812):**
 
   ```lm2
-  archive\zstd\compressStream(zcs := input_zcs; output := input_output; input := input_input)
+  archive\zstd\compressStream(input_zcs input_output input_input)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1652,6 +1676,14 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
+  **Форма вызова [`ZSTD_compressStream2`](../../docs/core_catalog/bindings/archive.lm2#L12750):**
+
+  ```lm2
+  archive\zstd\compressStream2(input_cctx input_output input_input input_endOp)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [zstd.h:826](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L826) · [zstd.h:853](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L853)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_9f378ce5eb81d8eb).
@@ -1660,10 +1692,10 @@ Examples:
 
   То же, что ZSTD_compressStream2(), но использует в качестве argument только целочисленные type. Этот вариант может быть полезен для связующих из динамических языков, у которых возникают проблемы с обработкой structure, содержащих pointer на memory.
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_compressStream2_simpleArgs`](../../docs/core_catalog/bindings/archive.lm2#L12730):**
 
   ```lm2
-  archive\zstd\compressStream2_simpleArgs(cctx := input_cctx; dst := input_dst; dstCapacity := input_dstCapacity; dstPos := input_dstPos; src := input_src; srcSize := input_srcSize; srcPos := input_srcPos; endOp := input_endOp)
+  archive\zstd\compressStream2_simpleArgs(input_cctx input_dst input_dstCapacity input_dstPos input_src input_srcSize input_srcPos input_endOp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1676,10 +1708,10 @@ Examples:
 
   Возвращает скользящий словарь, поддерживаемый функцией deflate. dictLength установлено на количество byte в словаре, и это количество byte копируется в словарь. словарь должен иметь достаточно места, где byte 32768 всегда достаточно. Если deflateGetDictionary() вызывается со словарем, равным Z_NULL, то возвращается только длина словаря и ничего не копируется. Аналогично, если dictLength равен Z_NULL, то он не установлен.
 
-  **Форма вызова:**
+  **Форма вызова [`deflateCopy`](../../docs/core_catalog/bindings/archive.lm2#L10110):**
 
   ```lm2
-  archive\zlib\deflateCopy(dest := input_dest; source := input_source)
+  archive\zlib\deflateCopy(input_dest input_source)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1692,10 +1724,10 @@ Examples:
 
   deflateBound() возвращает верхнюю границу сжатого размера после дефляции sourceLen byte. Его необходимо вызывать после deflateInit() или deflateInit2(), а также после deflateSetHeader() или deflateSetDictionary(), если они используются. Это будет использоваться для выделения output buffer для дефляции за один проход и поэтому будет вызываться перед deflate(). Если этот первый вызов deflate() предоставляет входные byte sourceLen, output buffer, выделенный для размера, возвращаемого deflateBound(), и значение сброса Z_FINISH, то deflate() гарантированно вернет Z_STREAM_END. Обратите внимание, что сжатый размер может оказаться больше значения, возвращаемого функцией deflateBound(), если используются параметры очистки, отличные от Z_FINISH или Z_NO_FLUSH.
 
-  **Форма вызова:**
+  **Форма вызова [`deflatePending`](../../docs/core_catalog/bindings/archive.lm2#L10922):**
 
   ```lm2
-  archive\zlib\deflatePending(strm := input_strm; pending := input_pending; bits := input_bits)
+  archive\zlib\deflatePending(input_strm input_pending input_bits)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1708,10 +1740,10 @@ Examples:
 
   deflateUsed() возвращает в *bit самое последнее количество bit выкачивания, использованных в последнем byte при сбросе до границы byte. Результат будет 1..8,  или 0, если сброса еще не было. Это помогает определить местоположение последнего bit stream выкачивания.
 
-  **Форма вызова:**
+  **Форма вызова [`deflatePrime`](../../docs/core_catalog/bindings/archive.lm2#L10789):**
 
   ```lm2
-  archive\zlib\deflatePrime(strm := input_strm; bits := input_bits; value := input_value)
+  archive\zlib\deflatePrime(input_strm input_bits input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1724,10 +1756,10 @@ Examples:
 
   deflatePrime() вставляет bit в output stream выкачивания. Цель состоит в том, чтобы эта function использовалась для запуска вывода выкачивания с bit, оставшимися от предыдущего stream выкачивания при добавлении к нему. Таким образом, эту function можно использовать только для необработанного дефлирования и ее необходимо использовать перед первым вызовом deflate() после deflateInit2() или deflateReset(). bit должны быть меньше или равны 16, и что многие из младших bit значения будут вставлены в выходные данные.
 
-  **Форма вызова:**
+  **Форма вызова [`deflateSetHeader`](../../docs/core_catalog/bindings/archive.lm2#L10555):**
 
   ```lm2
-  archive\zlib\deflateSetHeader(strm := input_strm; head := input_head)
+  archive\zlib\deflateSetHeader(input_strm input_head)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1740,10 +1772,10 @@ Examples:
 
   deflatePending() возвращает количество byte и bit вывода, которые были сгенерированы, но еще не представлены в доступном выводе. Непредоставленные byte могут быть связаны с использованием доступного выходного пространства. Количество непредоставленных выходных bit находится между 0 и 7, где они ожидают присоединения дополнительных bit для заполнения полного byte. Если ожидание или bit равны Z_NULL, то эти значения не устанавливаются.
 
-  **Форма вызова:**
+  **Форма вызова [`deflateUsed`](../../docs/core_catalog/bindings/archive.lm2#L10905):**
 
   ```lm2
-  archive\zlib\deflateUsed(strm := input_strm; bits := input_bits)
+  archive\zlib\deflateUsed(input_strm input_bits)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1756,10 +1788,10 @@ Examples:
 
   Сообщите кодировщику, что input stream завершен. Если return value — HSER_FINISH_MORE, выходных данных все равно больше, поэтому вызовите heatshrink_encoder_poll и повторите.
 
-  **Форма вызова:**
+  **Форма вызова [`heatshrink_encoder_finish`](../../docs/core_catalog/bindings/archive.lm2#L149):**
 
   ```lm2
-  archive\heatshrink\heatshrink_encoder_finish(hse := input_hse)
+  archive\heatshrink\heatshrink_encoder_finish(input_hse)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1772,10 +1804,10 @@ Examples:
 
   Опрос выходных данных кодировщика, копирование не более byte OUT_BUF_SIZE в OUT_BUF (установка *OUTPUT_SIZE для фактического скопированного объема).
 
-  **Форма вызова:**
+  **Форма вызова [`heatshrink_encoder_poll`](../../docs/core_catalog/bindings/archive.lm2#L110):**
 
   ```lm2
-  archive\heatshrink\heatshrink_encoder_poll(hse := input_hse; out_buf := input_out_buf; out_buf_size := input_out_buf_size; output_size := input_output_size)
+  archive\heatshrink\heatshrink_encoder_poll(input_hse input_out_buf input_out_buf_size input_output_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1788,10 +1820,10 @@ Examples:
 
   Погрузить до SIZE byte из IN_BUF в кодер. INPUT_SIZE устанавливается на количество фактически потерянных byte (в случае, если buffer был заполнен).
 
-  **Форма вызова:**
+  **Форма вызова [`heatshrink_encoder_sink`](../../docs/core_catalog/bindings/archive.lm2#L93):**
 
   ```lm2
-  archive\heatshrink\heatshrink_encoder_sink(hse := input_hse; in_buf := input_in_buf; size := input_size; input_size := input_input_size)
+  archive\heatshrink\heatshrink_encoder_sink(input_hse input_in_buf input_size input_input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1802,10 +1834,10 @@ Examples:
 
 - [`archive\deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L6776)
 
-  **Форма вызова:**
+  **Форма вызова [`deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L6776):**
 
   ```lm2
-  archive\miniz\deflateEnd(pStream := input_pStream)
+  archive\miniz\deflateEnd(input_pStream)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1818,10 +1850,10 @@ Examples:
 
   MZ_STREAM_ERROR, если stream фиктивный.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L6803):**
 
   ```lm2
-  archive\miniz\mz_deflateEnd(pStream := input_pStream)
+  archive\miniz\mz_deflateEnd(input_pStream)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1834,10 +1866,10 @@ Examples:
 
   deflate сжимает как можно больше данных и останавливается, когда input buffer становится пустым или output buffer заполняется. Это может привести к некоторой задержке вывода (чтение входных данных без создания каких-либо выходных данных), за исключением случаев принудительной очистки.
 
-  **Форма вызова:**
+  **Форма вызова [`deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L10143):**
 
   ```lm2
-  archive\zlib\deflateEnd(strm := input_strm)
+  archive\zlib\deflateEnd(input_strm)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1870,10 +1902,10 @@ Examples:
   **Результат:** : количество byte, записанных в dstBuffer.
   или error code в случае сбоя (можно проверить с помощью LZ4F_isError())
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4F_compressFrame`](../../docs/core_catalog/bindings/archive.lm2#L1443):**
 
   ```lm2
-  archive\lz4\LZ4F_compressFrame(dstBuffer := input_dstBuffer; dstCapacity := input_dstCapacity; srcBuffer := input_srcBuffer; srcSize := input_srcSize; preferencesPtr := input_preferencesPtr)
+  archive\lz4\LZ4F_compressFrame(input_dstBuffer input_dstCapacity input_srcBuffer input_srcSize input_preferencesPtr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1886,7 +1918,7 @@ Examples:
 
   **Результат:** максимально допустимый уровень сжатия (на данный момент: 12)
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4F_compressionLevel_max`](../../docs/core_catalog/bindings/archive.lm2#L2312):**
 
   ```lm2
   archive\lz4\LZ4F_compressionLevel_max()
@@ -1904,10 +1936,10 @@ Examples:
 
   **Результат:** : количество byte, записанных в 'dst' или 0 в случае сбоя сжатия.
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4_compress_HC`](../../docs/core_catalog/bindings/archive.lm2#L1153):**
 
   ```lm2
-  archive\lz4\compress_HC(src := input_src; dst := input_dst; srcSize := input_srcSize; dstCapacity := input_dstCapacity; compressionLevel := input_compressionLevel)
+  archive\lz4\compress_HC(input_src input_dst input_srcSize input_dstCapacity input_compressionLevel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1918,10 +1950,10 @@ Examples:
 
 - [`archive\compress_HC_extStateHC`](../../docs/core_catalog/bindings/archive.lm2#L1299)
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4_compress_HC_extStateHC`](../../docs/core_catalog/bindings/archive.lm2#L1299):**
 
   ```lm2
-  archive\lz4\compress_HC_extStateHC(stateHC := input_stateHC; src := input_src; dst := input_dst; srcSize := input_srcSize; maxDstSize := input_maxDstSize; compressionLevel := input_compressionLevel)
+  archive\lz4\compress_HC_extStateHC(input_stateHC input_src input_dst input_srcSize input_maxDstSize input_compressionLevel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1936,10 +1968,10 @@ Examples:
 
   **Результат:** : количество byte, записанных в buffer 'dst' (обязательно <= dstCapacity) или 0 в случае сбоя сжатия. Примечание. Эта function защищена от сценариев переполнения buffer (никогда не записывает за пределы buffer 'dst' и не читает вне buffer 'source').
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4_compress_default`](../../docs/core_catalog/bindings/archive.lm2#L1062):**
 
   ```lm2
-  archive\lz4\compress_default(src := input_src; dst := input_dst; srcSize := input_srcSize; dstCapacity := input_dstCapacity)
+  archive\lz4\compress_default(input_src input_dst input_srcSize input_dstCapacity)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1952,10 +1984,10 @@ Examples:
 
   То же, что LZ4_compress_default(), но позволяет выбрать коэффициент "acceleration". Чем больше значение ускорения, тем быстрее алгоритм, но и меньше сжатие. Это компромисс. Его можно точно настроить, при этом каждое последующее значение обеспечивает примерно +~3% к скорости. Значение ускорения "1" такое же, как и у обычного LZ4_compress_default(). Значения <= 0 будут заменены на LZ4_ACCELERATION_DEFAULT (в настоящее время == 1, см. раздел LZ4_STATIC_LINKING_ONLY). Значения > LZ4_ACCELERATION_MAX будут заменены на LZ4_ACCELERATION_MAX (в настоящее время == 65537, см. раздел LZ4_STATIC_LINKING_ONLY).
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4_compress_fast`](../../docs/core_catalog/bindings/archive.lm2#L1132):**
 
   ```lm2
-  archive\lz4\compress_fast(src := input_src; dst := input_dst; srcSize := input_srcSize; dstCapacity := input_dstCapacity; acceleration := input_acceleration)
+  archive\lz4\compress_fast(input_src input_dst input_srcSize input_dstCapacity input_acceleration)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1966,10 +1998,10 @@ Examples:
 
 - [`archive\compress_fast_extState`](../../docs/core_catalog/bindings/archive.lm2#L1318)
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4_compress_fast_extState`](../../docs/core_catalog/bindings/archive.lm2#L1318):**
 
   ```lm2
-  archive\lz4\compress_fast_extState(state := input_state; src := input_src; dst := input_dst; srcSize := input_srcSize; dstCapacity := input_dstCapacity; acceleration := input_acceleration)
+  archive\lz4\compress_fast_extState(input_state input_src input_dst input_srcSize input_dstCapacity input_acceleration)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1982,10 +2014,10 @@ Examples:
 
   v1.8.0+ (экспериментальная) Можно изменить уровень сжатия между последовательными вызовами LZ4_compress_HC_continue*() для динамической адаптации.
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4_setCompressionLevel`](../../docs/core_catalog/bindings/archive.lm2#L1898):**
 
   ```lm2
-  archive\lz4\setCompressionLevel(LZ4_streamHCPtr := input_LZ4_streamHCPtr; compressionLevel := input_compressionLevel)
+  archive\lz4\setCompressionLevel(input_LZ4_streamHCPtr input_compressionLevel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1996,10 +2028,10 @@ Examples:
 
 - [`archive\Lzma2Enc_Encode2`](../../docs/core_catalog/bindings/archive.lm2#L3061)
 
-  **Форма вызова:**
+  **Форма вызова [`Lzma2Enc_Encode2`](../../docs/core_catalog/bindings/archive.lm2#L3061):**
 
   ```lm2
-  archive\lzma_sdk\Lzma2Enc_Encode2(p := input_p; outStream := input_outStream; outBuf := input_outBuf; outBufSize := input_outBufSize; inStream := input_inStream; inData := input_inData; inDataSize := input_inDataSize; progress := input_progress)
+  archive\lzma_sdk\Lzma2Enc_Encode2(input_p input_outStream input_outBuf input_outBufSize input_inStream input_inData input_inDataSize input_progress)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2010,10 +2042,10 @@ Examples:
 
 - [`archive\Lzma86_Encode`](../../docs/core_catalog/bindings/archive.lm2#L3980)
 
-  **Форма вызова:**
+  **Форма вызова [`Lzma86_Encode`](../../docs/core_catalog/bindings/archive.lm2#L3980):**
 
   ```lm2
-  archive\lzma_sdk\Lzma86_Encode(dest := input_dest; destLen := input_destLen; src := input_src; srcLen := input_srcLen; level := input_level; dictSize := input_dictSize; filterMode := input_filterMode)
+  archive\lzma_sdk\Lzma86_Encode(input_dest input_destLen input_src input_srcLen input_level input_dictSize input_filterMode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2029,10 +2061,10 @@ Examples:
   **Результат:** SZ_OK               - OK
   SZ_ERROR_MEM        - Ошибка memory allocation SZ_ERROR_PARAM - Неверный параметр SZ_ERROR_OUTPUT_EOF - переполнение output buffer SZ_ERROR_THREAD - ошибки в function многопоточности (только для версии Mt)
 
-  **Форма вызова:**
+  **Форма вызова [`LzmaCompress`](../../docs/core_catalog/bindings/archive.lm2#L3696):**
 
   ```lm2
-  archive\lzma_sdk\LzmaCompress(dest := input_dest; destLen := input_destLen; src := input_src; srcLen := input_srcLen; outProps := input_outProps; outPropsSize := input_outPropsSize; level := input_level; dictSize := input_dictSize; lc := input_lc; lp := input_lp; pb := input_pb; fb := input_fb; numThreads := input_numThreads)
+  archive\lzma_sdk\LzmaCompress(input_dest input_destLen input_src input_srcLen input_outProps input_outPropsSize input_level input_dictSize input_lc input_lp input_pb input_fb input_numThreads)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2043,10 +2075,10 @@ Examples:
 
 - [`archive\LzmaEnc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L3104)
 
-  **Форма вызова:**
+  **Форма вызова [`LzmaEnc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L3104):**
 
   ```lm2
-  archive\lzma_sdk\LzmaEnc_Encode(p := input_p; outStream := input_outStream; inStream := input_inStream; progress := input_progress; alloc := input_alloc; allocBig := input_allocBig)
+  archive\lzma_sdk\LzmaEnc_Encode(input_p input_outStream input_inStream input_progress input_alloc input_allocBig)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2057,10 +2089,10 @@ Examples:
 
 - [`archive\LzmaEnc_MemEncode`](../../docs/core_catalog/bindings/archive.lm2#L3180)
 
-  **Форма вызова:**
+  **Форма вызова [`LzmaEnc_MemEncode`](../../docs/core_catalog/bindings/archive.lm2#L3180):**
 
   ```lm2
-  archive\lzma_sdk\LzmaEnc_MemEncode(p := input_p; dest := input_dest; destLen := input_destLen; src := input_src; srcLen := input_srcLen; writeEndMark := input_writeEndMark; progress := input_progress; alloc := input_alloc; allocBig := input_allocBig)
+  archive\lzma_sdk\LzmaEnc_MemEncode(input_p input_dest input_destLen input_src input_srcLen input_writeEndMark input_progress input_alloc input_allocBig)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2071,10 +2103,10 @@ Examples:
 
 - [`archive\LzmaEncode`](../../docs/core_catalog/bindings/archive.lm2#L3958)
 
-  **Форма вызова:**
+  **Форма вызова [`LzmaEncode`](../../docs/core_catalog/bindings/archive.lm2#L3958):**
 
   ```lm2
-  archive\lzma_sdk\LzmaEncode(dest := input_dest; destLen := input_destLen; src := input_src; srcLen := input_srcLen; props := input_props; propsEncoded := input_propsEncoded; propsSize := input_propsSize; writeEndMark := input_writeEndMark; progress := input_progress; alloc := input_alloc; allocBig := input_allocBig)
+  archive\lzma_sdk\LzmaEncode(input_dest input_destLen input_src input_srcLen input_props input_propsEncoded input_propsSize input_writeEndMark input_progress input_alloc input_allocBig)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2085,10 +2117,10 @@ Examples:
 
 - [`archive\XzEnc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L3223)
 
-  **Форма вызова:**
+  **Форма вызова [`XzEnc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L3223):**
 
   ```lm2
-  archive\lzma_sdk\XzEnc_Encode(p := input_p; outStream := input_outStream; inStream := input_inStream; progress := input_progress)
+  archive\lzma_sdk\XzEnc_Encode(input_p input_outStream input_inStream input_progress)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2099,10 +2131,10 @@ Examples:
 
 - [`archive\Xz_Encode`](../../docs/core_catalog/bindings/archive.lm2#L3348)
 
-  **Форма вызова:**
+  **Форма вызова [`Xz_Encode`](../../docs/core_catalog/bindings/archive.lm2#L3348):**
 
   ```lm2
-  archive\lzma_sdk\Xz_Encode(outStream := input_outStream; inStream := input_inStream; props := input_props; progress := input_progress)
+  archive\lzma_sdk\Xz_Encode(input_outStream input_inStream input_props input_progress)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2113,10 +2145,10 @@ Examples:
 
 - [`archive\Xz_EncodeEmpty`](../../docs/core_catalog/bindings/archive.lm2#L2831)
 
-  **Форма вызова:**
+  **Форма вызова [`Xz_EncodeEmpty`](../../docs/core_catalog/bindings/archive.lm2#L2831):**
 
   ```lm2
-  archive\lzma_sdk\Xz_EncodeEmpty(outStream := input_outStream)
+  archive\lzma_sdk\Xz_EncodeEmpty(input_outStream)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2151,6 +2183,14 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
+  **Форма вызова [`ZSTD_compress`](../../docs/core_catalog/bindings/archive.lm2#L12197):**
+
+  ```lm2
+  archive\zstd\compress(input_dst input_dstCapacity input_src input_srcSize input_compressionLevel)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [zstd.h:154](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L154) · [zstd.h:160](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L160)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_401975d9a2ff1e21).
@@ -2161,10 +2201,10 @@ Examples:
 
   **Результат:** : сжатый размер, записанный в `dst` (<= `dstCapacity), или error code в случае сбоя (который можно проверить с помощью ZSTD_isError()).
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_compress2`](../../docs/core_catalog/bindings/archive.lm2#L12704):**
 
   ```lm2
-  archive\zstd\compress2(cctx := input_cctx; dst := input_dst; dstCapacity := input_dstCapacity; src := input_src; srcSize := input_srcSize)
+  archive\zstd\compress2(input_cctx input_dst input_dstCapacity input_src input_srcSize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2175,7 +2215,7 @@ Examples:
 
 - [`archive\compressBlock`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_fa9b04f6f2324929)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+  **Форма вызова `ZSTD_compressBlock`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [zstd.h:3285](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3285)
 
@@ -2185,10 +2225,10 @@ Examples:
 
   То же, что и ZSTD_compress(), с использованием явного ZSTD_CCtx. Важно: чтобы отразить поведение `ZSTD_compress()`, эта function сжимает до запрошенного уровня сжатия __ignoring любой другой расширенный parameter__. Если какой-либо расширенный parameter был установлен с помощью расширенного API, все они будут сброшены. Остался только @compressionLevel.
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_compressCCtx`](../../docs/core_catalog/bindings/archive.lm2#L12630):**
 
   ```lm2
-  archive\zstd\compressCCtx(cctx := input_cctx; dst := input_dst; dstCapacity := input_dstCapacity; src := input_src; srcSize := input_srcSize; compressionLevel := input_compressionLevel)
+  archive\zstd\compressCCtx(input_cctx input_dst input_dstCapacity input_src input_srcSize input_compressionLevel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2203,10 +2243,10 @@ Examples:
 
   **Результат:** : окончательный сжатый размер или error code ZSTD.
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_compressSequences`](../../docs/core_catalog/bindings/archive.lm2#L12576):**
 
   ```lm2
-  archive\zstd\compressSequences(cctx := input_cctx; dst := input_dst; dstCapacity := input_dstCapacity; inSeqs := input_inSeqs; inSeqsSize := input_inSeqsSize; src := input_src; srcSize := input_srcSize)
+  archive\zstd\compressSequences(input_cctx input_dst input_dstCapacity input_inSeqs input_inSeqsSize input_src input_srcSize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2221,10 +2261,10 @@ Examples:
 
   **Результат:** : окончательный сжатый размер или error code ZSTD.
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_compressSequencesAndLiterals`](../../docs/core_catalog/bindings/archive.lm2#L12607):**
 
   ```lm2
-  archive\zstd\compressSequencesAndLiterals(cctx := input_cctx; dst := input_dst; dstCapacity := input_dstCapacity; inSeqs := input_inSeqs; nbSequences := input_nbSequences; literals := input_literals; litSize := input_litSize; litBufCapacity := input_litBufCapacity; decompressedSize := input_decompressedSize)
+  archive\zstd\compressSequencesAndLiterals(input_cctx input_dst input_dstCapacity input_inSeqs input_nbSequences input_literals input_litSize input_litBufCapacity input_decompressedSize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2235,7 +2275,7 @@ Examples:
 
 - [`archive\compress_advanced`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_c95e85baefd4e85b)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+  **Форма вызова `ZSTD_compress_advanced`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [zstd.h:2067](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2067)
 
@@ -2243,9 +2283,9 @@ Examples:
 
 - [`archive\generateSequences`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_90803b6c8419d2ee)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+  **Форма вызова `ZSTD_generateSequences`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
-  Источник: [zstd.h:1695](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1695)
+  Источник: [zstd.h:1695](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1695) · [zstd.c:6089](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/archives/generated/zstd.c#L6089)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_90803b6c8419d2ee).
 
@@ -2253,10 +2293,10 @@ Examples:
 
   ========================================================================= Сжимает исходный buffer в целевой buffer. parameter level имеет то же значение, что и в deflateInit. sourceLen  — это длина исходного buffer в byte. При вводе destLen — это общий размер целевого buffer, который должен быть как минимум на 0.1% больше, чем sourceLen плюс 12 byte. На выходе destLen — это фактический размер сжатого buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`compress2_z`](../../docs/core_catalog/bindings/archive.lm2#L11062):**
 
   ```lm2
-  archive\zlib\compress2_z(dest := input_dest; destLen := input_destLen; source := input_source; sourceLen := input_sourceLen; level := input_level)
+  archive\zlib\compress2_z(input_dest input_destLen input_source input_sourceLen input_level)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2267,10 +2307,10 @@ Examples:
 
 - [`archive\compress_z`](../../docs/core_catalog/bindings/archive.lm2#L11078)
 
-  **Форма вызова:**
+  **Форма вызова [`compress_z`](../../docs/core_catalog/bindings/archive.lm2#L11078):**
 
   ```lm2
-  archive\zlib\compress_z(dest := input_dest; destLen := input_destLen; source := input_source; sourceLen := input_sourceLen)
+  archive\zlib\compress_z(input_dest input_destLen input_source input_sourceLen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2281,10 +2321,10 @@ Examples:
 
 - [`archive\compress`](../../docs/core_catalog/bindings/archive.lm2#L7175)
 
-  **Форма вызова:**
+  **Форма вызова [`compress`](../../docs/core_catalog/bindings/archive.lm2#L7175):**
 
   ```lm2
-  archive\miniz\compress(pDest := input_pDest; pDest_len := input_pDest_len; pSource := input_pSource; source_len := input_source_len)
+  archive\miniz\compress(input_pDest input_pDest_len input_pSource input_source_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2295,10 +2335,10 @@ Examples:
 
 - [`archive\compress2`](../../docs/core_catalog/bindings/archive.lm2#L7150)
 
-  **Форма вызова:**
+  **Форма вызова [`compress2`](../../docs/core_catalog/bindings/archive.lm2#L7150):**
 
   ```lm2
-  archive\miniz\compress2(pDest := input_pDest; pDest_len := input_pDest_len; pSource := input_pSource; source_len := input_source_len; level := input_level)
+  archive\miniz\compress2(input_pDest input_pDest_len input_pSource input_source_len input_level)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2309,24 +2349,24 @@ Examples:
 
 - [`archive\deflate`](../../docs/core_catalog/bindings/archive.lm2#L7233)
 
-  **Форма вызова:**
+  **Форма вызова [`deflate`](../../docs/core_catalog/bindings/archive.lm2#L7233):**
 
   ```lm2
-  archive\miniz\deflate(pStream := input_pStream; flush := input_flush)
+  archive\miniz\deflate(input_pStream input_flush)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniz.h:514](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L514)
+  Источник: [miniz.h:514](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L514) · [miniz.h:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz.h#L514)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_c49669106104b040).
 
 - [`archive\uncompress`](../../docs/core_catalog/bindings/archive.lm2#L7201)
 
-  **Форма вызова:**
+  **Форма вызова [`uncompress`](../../docs/core_catalog/bindings/archive.lm2#L7201):**
 
   ```lm2
-  archive\miniz\uncompress(pDest := input_pDest; pDest_len := input_pDest_len; pSource := input_pSource; source_len := input_source_len)
+  archive\miniz\uncompress(input_pDest input_pDest_len input_pSource input_source_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2337,10 +2377,10 @@ Examples:
 
 - [`archive\uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L7132)
 
-  **Форма вызова:**
+  **Форма вызова [`uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L7132):**
 
   ```lm2
-  archive\miniz\uncompress2(pDest := input_pDest; pDest_len := input_pDest_len; pSource := input_pSource; pSource_len := input_pSource_len)
+  archive\miniz\uncompress2(input_pDest input_pDest_len input_pSource input_pSource_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2353,10 +2393,10 @@ Examples:
 
   Возвращает MZ_OK в случае успеха или один из error code из mz_deflate() в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_compress`](../../docs/core_catalog/bindings/archive.lm2#L7184):**
 
   ```lm2
-  archive\miniz\mz_compress(pDest := input_pDest; pDest_len := input_pDest_len; pSource := input_pSource; source_len := input_source_len)
+  archive\miniz\mz_compress(input_pDest input_pDest_len input_pSource input_source_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2367,10 +2407,10 @@ Examples:
 
 - [`archive\mz_compress2`](../../docs/core_catalog/bindings/archive.lm2#L7159)
 
-  **Форма вызова:**
+  **Форма вызова [`mz_compress2`](../../docs/core_catalog/bindings/archive.lm2#L7159):**
 
   ```lm2
-  archive\miniz\mz_compress2(pDest := input_pDest; pDest_len := input_pDest_len; pSource := input_pSource; source_len := input_source_len; level := input_level)
+  archive\miniz\mz_compress2(input_pDest input_pDest_len input_pSource input_source_len input_level)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2383,10 +2423,10 @@ Examples:
 
   MZ_BUF_ERROR, если прогресс вперед невозможен, поскольку входной и/или output buffer пусты. (Заполните input buffer или освободите немного выходного пространства и повторите попытку.)
 
-  **Форма вызова:**
+  **Форма вызова [`mz_deflate`](../../docs/core_catalog/bindings/archive.lm2#L7247):**
 
   ```lm2
-  archive\miniz\mz_deflate(pStream := input_pStream; flush := input_flush)
+  archive\miniz\mz_deflate(input_pStream input_flush)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2399,10 +2439,10 @@ Examples:
 
   Возвращает MZ_OK в случае успеха или один из error code из mz_inflate() в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_uncompress`](../../docs/core_catalog/bindings/archive.lm2#L7193):**
 
   ```lm2
-  archive\miniz\mz_uncompress(pDest := input_pDest; pDest_len := input_pDest_len; pSource := input_pSource; source_len := input_source_len)
+  archive\miniz\mz_uncompress(input_pDest input_pDest_len input_pSource input_source_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2413,10 +2453,10 @@ Examples:
 
 - [`archive\mz_uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L7124)
 
-  **Форма вызова:**
+  **Форма вызова [`mz_uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L7124):**
 
   ```lm2
-  archive\miniz\mz_uncompress2(pDest := input_pDest; pDest_len := input_pDest_len; pSource := input_pSource; pSource_len := input_pSource_len)
+  archive\miniz\mz_uncompress2(input_pDest input_pDest_len input_pSource input_pSource_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2429,10 +2469,10 @@ Examples:
 
   Сжимает блок данных, используя как можно большую часть указанного input buffer и записывая как можно больше сжатых данных в указанный output buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`tdefl_compress`](../../docs/core_catalog/bindings/archive.lm2#L8274):**
 
   ```lm2
-  archive\miniz\tdefl_compress(d := input_d; pIn_buf := input_pIn_buf; pIn_buf_size := input_pIn_buf_size; pOut_buf := input_pOut_buf; pOut_buf_size := input_pOut_buf_size; flush := input_flush)
+  archive\miniz\tdefl_compress(input_d input_pIn_buf input_pIn_buf_size input_pOut_buf input_pOut_buf_size input_flush)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2445,10 +2485,10 @@ Examples:
 
   tdefl_compress_buffer() всегда использует весь input buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`tdefl_compress_buffer`](../../docs/core_catalog/bindings/archive.lm2#L8291):**
 
   ```lm2
-  archive\miniz\tdefl_compress_buffer(d := input_d; pIn_buf := input_pIn_buf; in_buf_size := input_in_buf_size; flush := input_flush)
+  archive\miniz\tdefl_compress_buffer(input_d input_pIn_buf input_in_buf_size input_flush)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2461,10 +2501,10 @@ Examples:
 
   Вызывающий должен free() заблокировать возвращенный блок, когда он больше не нужен.
 
-  **Форма вызова:**
+  **Форма вызова [`tdefl_compress_mem_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L7099):**
 
   ```lm2
-  archive\miniz\tdefl_compress_mem_to_heap(pSrc_buf := input_pSrc_buf; src_buf_len := input_src_buf_len; pOut_len := input_pOut_len; flags := input_flags)
+  archive\miniz\tdefl_compress_mem_to_heap(input_pSrc_buf input_src_buf_len input_pOut_len input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2477,10 +2517,10 @@ Examples:
 
   Возвращает 0 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`tdefl_compress_mem_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L7402):**
 
   ```lm2
-  archive\miniz\tdefl_compress_mem_to_mem(pOut_buf := input_pOut_buf; out_buf_len := input_out_buf_len; pSrc_buf := input_pSrc_buf; src_buf_len := input_src_buf_len; flags := input_flags)
+  archive\miniz\tdefl_compress_mem_to_mem(input_pOut_buf input_out_buf_len input_pSrc_buf input_src_buf_len input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2493,10 +2533,10 @@ Examples:
 
   tdefl_compress_mem_to_output() сжимает блок в output stream. Вышеупомянутые помощники используют эту function внутренне.
 
-  **Форма вызова:**
+  **Форма вызова [`tdefl_compress_mem_to_output`](../../docs/core_catalog/bindings/archive.lm2#L7082):**
 
   ```lm2
-  archive\miniz\tdefl_compress_mem_to_output(pBuf := input_pBuf; buf_len := input_buf_len; pPut_buf_func := input_pPut_buf_func; pPut_buf_user := input_pPut_buf_user; flags := input_flags)
+  archive\miniz\tdefl_compress_mem_to_output(input_pBuf input_buf_len input_pPut_buf_func input_pPut_buf_user input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2507,10 +2547,10 @@ Examples:
 
 - [`archive\tdefl_get_prev_return_status`](../../docs/core_catalog/bindings/archive.lm2#L8537)
 
-  **Форма вызова:**
+  **Форма вызова [`tdefl_get_prev_return_status`](../../docs/core_catalog/bindings/archive.lm2#L8537):**
 
   ```lm2
-  archive\miniz\tdefl_get_prev_return_status(d := input_d)
+  archive\miniz\tdefl_get_prev_return_status(input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2523,10 +2563,10 @@ Examples:
 
   ======================================================================== Распаковывает исходный buffer в целевой buffer. *sourceLen — длина исходного buffer в byte. При вводе *destLen — это общий размер целевого buffer, который должен быть достаточно большим, чтобы вместить все несжатые данные. (Размер несжатых данных должен быть предварительно сохранен компрессором и передан в распаковщик каким-либо механизмом, выходящим за рамки этой библиотеки сжатия.) При выходе destLen — это размер распакованных данных, а *sourceLen — количество использованных исходных byte. При возврате source + *sourceLen указывает на первый неиспользуемый входной byte.
 
-  **Форма вызова:**
+  **Форма вызова [`uncompress2_z`](../../docs/core_catalog/bindings/archive.lm2#L11041):**
 
   ```lm2
-  archive\zlib\uncompress2_z(dest := input_dest; destLen := input_destLen; source := input_source; sourceLen := input_sourceLen)
+  archive\zlib\uncompress2_z(input_dest input_destLen input_source input_sourceLen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2537,10 +2577,10 @@ Examples:
 
 - [`archive\uncompress_z`](../../docs/core_catalog/bindings/archive.lm2#L11086)
 
-  **Форма вызова:**
+  **Форма вызова [`uncompress_z`](../../docs/core_catalog/bindings/archive.lm2#L11086):**
 
   ```lm2
-  archive\zlib\uncompress_z(dest := input_dest; destLen := input_destLen; source := input_source; sourceLen := input_sourceLen)
+  archive\zlib\uncompress_z(input_dest input_destLen input_source input_sourceLen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2551,10 +2591,10 @@ Examples:
 
 - [`archive\z7_BranchConvSt_X86_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3837)
 
-  **Форма вызова:**
+  **Форма вызова [`z7_BranchConvSt_X86_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3837):**
 
   ```lm2
-  archive\lzma_sdk\z7_BranchConvSt_X86_Enc(data := input_data; size := input_size; pc := input_pc; state := input_state)
+  archive\lzma_sdk\z7_BranchConvSt_X86_Enc(input_data input_size input_pc input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2565,10 +2605,10 @@ Examples:
 
 - [`archive\z7_BranchConv_ARM64_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3729)
 
-  **Форма вызова:**
+  **Форма вызова [`z7_BranchConv_ARM64_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3729):**
 
   ```lm2
-  archive\lzma_sdk\z7_BranchConv_ARM64_Enc(data := input_data; size := input_size; pc := input_pc)
+  archive\lzma_sdk\z7_BranchConv_ARM64_Enc(input_data input_size input_pc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2579,10 +2619,10 @@ Examples:
 
 - [`archive\z7_BranchConv_ARMT_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3743)
 
-  **Форма вызова:**
+  **Форма вызова [`z7_BranchConv_ARMT_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3743):**
 
   ```lm2
-  archive\lzma_sdk\z7_BranchConv_ARMT_Enc(data := input_data; size := input_size; pc := input_pc)
+  archive\lzma_sdk\z7_BranchConv_ARMT_Enc(input_data input_size input_pc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2593,10 +2633,10 @@ Examples:
 
 - [`archive\z7_BranchConv_ARM_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3757)
 
-  **Форма вызова:**
+  **Форма вызова [`z7_BranchConv_ARM_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3757):**
 
   ```lm2
-  archive\lzma_sdk\z7_BranchConv_ARM_Enc(data := input_data; size := input_size; pc := input_pc)
+  archive\lzma_sdk\z7_BranchConv_ARM_Enc(input_data input_size input_pc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2607,10 +2647,10 @@ Examples:
 
 - [`archive\z7_BranchConv_IA64_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3771)
 
-  **Форма вызова:**
+  **Форма вызова [`z7_BranchConv_IA64_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3771):**
 
   ```lm2
-  archive\lzma_sdk\z7_BranchConv_IA64_Enc(data := input_data; size := input_size; pc := input_pc)
+  archive\lzma_sdk\z7_BranchConv_IA64_Enc(input_data input_size input_pc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2621,10 +2661,10 @@ Examples:
 
 - [`archive\z7_BranchConv_PPC_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3785)
 
-  **Форма вызова:**
+  **Форма вызова [`z7_BranchConv_PPC_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3785):**
 
   ```lm2
-  archive\lzma_sdk\z7_BranchConv_PPC_Enc(data := input_data; size := input_size; pc := input_pc)
+  archive\lzma_sdk\z7_BranchConv_PPC_Enc(input_data input_size input_pc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2635,10 +2675,10 @@ Examples:
 
 - [`archive\z7_BranchConv_RISCV_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3799)
 
-  **Форма вызова:**
+  **Форма вызова [`z7_BranchConv_RISCV_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3799):**
 
   ```lm2
-  archive\lzma_sdk\z7_BranchConv_RISCV_Enc(data := input_data; size := input_size; pc := input_pc)
+  archive\lzma_sdk\z7_BranchConv_RISCV_Enc(input_data input_size input_pc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2649,10 +2689,10 @@ Examples:
 
 - [`archive\z7_BranchConv_SPARC_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3813)
 
-  **Форма вызова:**
+  **Форма вызова [`z7_BranchConv_SPARC_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3813):**
 
   ```lm2
-  archive\lzma_sdk\z7_BranchConv_SPARC_Enc(data := input_data; size := input_size; pc := input_pc)
+  archive\lzma_sdk\z7_BranchConv_SPARC_Enc(input_data input_size input_pc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2665,10 +2705,10 @@ Examples:
 
   Следующие служебные function реализованы поверх основных потоко-ориентированных function. Для упрощения интерфейса предполагаются некоторые опции по умолчанию (уровень сжатия и использование memory, стандартные function memory allocation). Исходный код этих служебных function можно изменить, если вам нужны специальные опции. Версии function _z используют для длины type size_t. Обратите внимание, что в Windows long — это bit 32.
 
-  **Форма вызова:**
+  **Форма вызова [`compress`](../../docs/core_catalog/bindings/archive.lm2#L10970):**
 
   ```lm2
-  archive\zlib\compress(dest := input_dest; destLen := input_destLen; source := input_source; sourceLen := input_sourceLen)
+  archive\zlib\compress(input_dest input_destLen input_source input_sourceLen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2681,10 +2721,10 @@ Examples:
 
   Сжимает исходный buffer в целевой buffer. sourceLen — длина исходного buffer в byte. При вводе destLen — это общий размер целевого buffer, который должен быть не меньше значения, возвращаемого compressBound(sourceLen). . При выходе destLen — это фактический размер сжатых данных. compress() эквивалентен compress2() с parameter уровня Z_DEFAULT_COMPRESSION.
 
-  **Форма вызова:**
+  **Форма вызова [`compress2`](../../docs/core_catalog/bindings/archive.lm2#L11002):**
 
   ```lm2
-  archive\zlib\compress2(dest := input_dest; destLen := input_destLen; source := input_source; sourceLen := input_sourceLen; level := input_level)
+  archive\zlib\compress2(input_dest input_destLen input_source input_sourceLen input_level)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2697,10 +2737,10 @@ Examples:
 
   ZEXTERN int ZEXPORT deflateInit(z_streamp strm, int уровень);
 
-  **Форма вызова:**
+  **Форма вызова [`deflate`](../../docs/core_catalog/bindings/archive.lm2#L10684):**
 
   ```lm2
-  archive\zlib\deflate(strm := input_strm; flush := input_flush)
+  archive\zlib\deflate(input_strm input_flush)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2713,10 +2753,10 @@ Examples:
 
   compressBound() возвращает верхнюю границу сжатого размера после сжатия() или compress2() для byte sourceLen. Он будет использоваться перед вызовом compress() или compress2() для выделения buffer назначения.
 
-  **Форма вызова:**
+  **Форма вызова [`uncompress`](../../docs/core_catalog/bindings/archive.lm2#L10980):**
 
   ```lm2
-  archive\zlib\uncompress(dest := input_dest; destLen := input_destLen; source := input_source; sourceLen := input_sourceLen)
+  archive\zlib\uncompress(input_dest input_destLen input_source input_sourceLen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2729,10 +2769,10 @@ Examples:
 
   Распаковывает исходный buffer в целевой buffer. sourceLen — длина исходного buffer в byte. При вводе *destLen — это общий размер целевого buffer, который должен быть достаточно большим, чтобы вместить все несжатые данные. (Размер несжатых данных должен быть предварительно сохранен компрессором и передан в распаковщик каким-либо механизмом, выходящим за рамки этой библиотеки сжатия.) При выходе *destLen — это фактический размер несжатых данных.
 
-  **Форма вызова:**
+  **Форма вызова [`uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L11021):**
 
   ```lm2
-  archive\zlib\uncompress2(dest := input_dest; destLen := input_destLen; source := input_source; sourceLen := input_sourceLen)
+  archive\zlib\uncompress2(input_dest input_destLen input_source input_sourceLen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

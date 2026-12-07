@@ -23,7 +23,7 @@ FxSeqRead:
     return: @
     read:
         throws: FxKernelFailure FxTypeToken ReceiverIndex
-        return: FxKernel\arrayRead(source := source; index := index)
+        return: FxKernel\arrayRead(source := source, index := index)
 
 # The declaration head is an existing complete canonical TypeRef, resolved by the
 # common TYPE-role path. It is not a separate sequence type constructor.
@@ -41,7 +41,7 @@ FxSeqAllocate:
         @: info FxSeqInfo\get(out)
         if: count > info\maxLength
             throw: SequenceSize()
-        sys\resize(out; count)
+        sys\resize(out count)
         return: out
 
 FxSeqEmpty:
@@ -50,7 +50,7 @@ FxSeqEmpty:
     make:
         throws: FxKernelFailure FxTypeToken SequenceSize
         @: info FxSeqInfo\get(source)
-        return: FxSeqAllocate\make(info\arrayType; 0)
+        return: FxSeqAllocate\make(info\arrayType 0)
 
 # Check before adding. The limit is supplied by actual element layout; no
 # fixed native word size or fixed upper bound occurs in the algorithms.
@@ -89,7 +89,7 @@ FxSeqAdmit:
     return: @
     admit:
         throws: FxKernelFailure FxTypeToken SequenceElement
-        return: FxKernel\arrayAdmit(target := target; value := value)
+        return: FxKernel\arrayAdmit(target := target, value := value)
 
 FxSeqStore:
     @: target
@@ -97,8 +97,8 @@ FxSeqStore:
     @: value
     write:
         throws: FxKernelFailure FxTypeToken ReceiverIndex SequenceElement
-        @: ready FxSeqAdmit\admit(target; value)
-        FxKernel\arrayWrite(target := target; index := index; value := ready)
+        @: ready FxSeqAdmit\admit(target value)
+        FxKernel\arrayWrite(target := target, index := index, value := ready)
 
 FxSeqPush:
     @: target
@@ -107,11 +107,11 @@ FxSeqPush:
     append:
         throws: copy(@FxThrows\mutation)
         @: info FxSeqInfo\get(target)
-        @: ready FxSeqAdmit\admit(target; value)
+        @: ready FxSeqAdmit\admit(target value)
         int: oldSize length(target)
-        int: newSize FxSeqSize\sum(oldSize; 1; info\maxLength)
-        sys\resize(target; newSize)
-        FxKernel\arrayWrite(target := target; index := oldSize; value := ready)
+        int: newSize FxSeqSize\sum(oldSize 1 info\maxLength)
+        sys\resize(target newSize)
+        FxKernel\arrayWrite(target := target, index := oldSize, value := ready)
         return: target
 
 # Explicitly requested record vector / call transport. Collections themselves
@@ -123,10 +123,10 @@ FxSeqRecords:
         throws: copy(@FxThrows\sequence)
         FxSeqInfo\get(source)
         int: count length(source)
-        @: out FxSeqAllocate\make([]@; count)
+        @: out FxSeqAllocate\make([]@, count)
         int: i 0
         while: i < count
-            out[i] := FxSeqRead\read(source; i)
+            out[i] := FxSeqRead\read(source i)
             i += 1
         return: out
 

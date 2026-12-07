@@ -4,19 +4,21 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_dc0749b163baf200"></a>
 ## `H264E_encode`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enc` | `H264E_persist_t *` | Параметр исходного C-объявления. |
-| `scratch` | `H264E_scratch_t *` | Параметр исходного C-объявления. |
-| `run_param` | `const H264E_run_param_t *` | Параметр исходного C-объявления. |
-| `frame` | `H264E_io_yuv_t *` | Параметр исходного C-объявления. |
-| `coded_data` | `unsigned char * *` | Параметр исходного C-объявления. |
-| `sizeof_coded_data` | `int *` | Параметр исходного C-объявления. |
+| `enc` | `@c.H264E_persist_t` | Encoder object. |
+| `scratch` | `@c.H264E_scratch_t` | Scratch memory. |
+| `run_param` | `c.lmx_media_minih264_readonly_H264E_run_param_t_68876384ee` | Runtime parameters. |
+| `frame` | `@c.H264E_io_yuv_t` | Input video frame. |
+| `coded_data` | `c.lmx_media_minih264_unsigned_char_ac32bcb845` | [out] Pointer на coded data. |
+| `sizeof_coded_data` | `@int` | [out] Размер coded data. |
 
 ```c
 int H264E_encode ( H264E_persist_t * enc , H264E_scratch_t * scratch , const H264E_run_param_t * run_param , H264E_io_yuv_t * frame , unsigned char * * coded_data , int * sizeof_coded_data )
@@ -29,15 +31,15 @@ output buffer находится в рабочей области RAM.
 **Результат:** -ноль в случае успеха
 -error code (H264E_STATUS_*), в случае неудачи
 
-**Форма вызова:**
+**Форма вызова [`H264E_encode`](../video.lm2#L2100):**
 
 ```lm2
-video\minih264\H264E_encode(enc := input_enc; scratch := input_scratch; run_param := input_run_param; frame := input_frame; coded_data := input_coded_data; sizeof_coded_data := input_sizeof_coded_data)
+video\minih264\H264E_encode(input_enc input_scratch input_run_param input_frame input_coded_data input_sizeof_coded_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [minih264e.h:282](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L282) · [minih264e.h:291](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L291)
+Источник: [minih264e.h:282](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L282) · [minih264e.h:291](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L291) · [minih264e.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/minih264/minih264e.h#L296) · [minih264e.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/minih264/minih264e.h#L292) · [minih264e.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/minih264/minih264e.h#L295) · [minih264e.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/minih264/minih264e.h#L294) · [minih264e.h:293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/minih264/minih264e.h#L293) · [minih264e.h:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/minih264/minih264e.h#L297)
 
 
 <a id="method-capi_2f2d699135e1cf63"></a>
@@ -45,10 +47,10 @@ video\minih264\H264E_encode(enc := input_enc; scratch := input_scratch; run_para
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enc` | `H264E_persist_t *` | Параметр исходного C-объявления. |
-| `param` | `const H264E_create_param_t *` | Параметр исходного C-объявления. |
+| `enc` | `@c.H264E_persist_t` | Encoder object. |
+| `param` | `c.lmx_media_minih264_readonly_H264E_create_param_t_b7702f6ef8` | Encoder creation parameters. |
 
 ```c
 int H264E_init ( H264E_persist_t * enc , const H264E_create_param_t * param )
@@ -59,15 +61,15 @@ int H264E_init ( H264E_persist_t * enc , const H264E_create_param_t * param )
 **Результат:** -ноль в случае успеха
 -error code (H264E_STATUS_*), в случае неудачи
 
-**Форма вызова:**
+**Форма вызова [`H264E_init`](../video.lm2#L2062):**
 
 ```lm2
-video\minih264\H264E_init(enc := input_enc; param := input_param)
+video\minih264\H264E_init(input_enc input_param)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [minih264e.h:270](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L270) · [minih264e.h:277](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L277)
+Источник: [minih264e.h:270](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L270) · [minih264e.h:277](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L277) · [minih264e.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/minih264/minih264e.h#L278) · [minih264e.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/minih264/minih264e.h#L279)
 
 
 <a id="method-capi_27a199f78f570bbc"></a>
@@ -75,11 +77,11 @@ video\minih264\H264E_init(enc := input_enc; param := input_param)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enc` | `H264E_persist_t *` | Параметр исходного C-объявления. |
-| `vbv_size_bytes` | `int` | Параметр исходного C-объявления. |
-| `vbv_fullness_bytes` | `int` | Параметр исходного C-объявления. |
+| `enc` | `@c.H264E_persist_t` | Encoder object. |
+| `vbv_size_bytes` | `int` | Новый размер VBV. |
+| `vbv_fullness_bytes` | `int` | Новая заполненность VBV; −1 оставляет её прежней. |
 
 ```c
 void H264E_set_vbv_state ( H264E_persist_t * enc , int vbv_size_bytes , int vbv_fullness_bytes )
@@ -91,15 +93,15 @@ void H264E_set_vbv_state ( H264E_persist_t * enc , int vbv_size_bytes , int vbv_
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`H264E_set_vbv_state`](../video.lm2#L2078):**
 
 ```lm2
-video\minih264\H264E_set_vbv_state(enc := input_enc; vbv_size_bytes := input_vbv_size_bytes; vbv_fullness_bytes := input_vbv_fullness_bytes)
+video\minih264\H264E_set_vbv_state(input_enc input_vbv_size_bytes input_vbv_fullness_bytes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [minih264e.h:300](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L300) · [minih264e.h:308](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L308)
+Источник: [minih264e.h:300](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L300) · [minih264e.h:308](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L308) · [minih264e.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/minih264/minih264e.h#L309) · [minih264e.h:311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/minih264/minih264e.h#L311) · [minih264e.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/minih264/minih264e.h#L310)
 
 
 <a id="method-capi_456860c95259f83f"></a>
@@ -107,11 +109,11 @@ video\minih264\H264E_set_vbv_state(enc := input_enc; vbv_size_bytes := input_vbv
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `param` | `const H264E_create_param_t *` | Параметр исходного C-объявления. |
-| `sizeof_persist` | `int *` | Параметр исходного C-объявления. |
-| `sizeof_scratch` | `int *` | Параметр исходного C-объявления. |
+| `param` | `c.lmx_media_minih264_readonly_H264E_create_param_t_b7702f6ef8` | Encoder creation parameters. |
+| `sizeof_persist` | `@int` | [out] Размер persistent RAM. |
+| `sizeof_scratch` | `@int` | [out] Размер scratch RAM. |
 
 ```c
 int H264E_sizeof ( const H264E_create_param_t * param , int * sizeof_persist , int * sizeof_scratch )
@@ -136,12 +138,12 @@ scratch = malloc(sizeof_scratch);
 error = H264E_init(enc, param);
 }
 
-**Форма вызова:**
+**Форма вызова [`H264E_sizeof`](../video.lm2#L2048):**
 
 ```lm2
-video\minih264\H264E_sizeof(param := input_param; sizeof_persist := input_sizeof_persist; sizeof_scratch := input_sizeof_scratch)
+video\minih264\H264E_sizeof(input_param input_sizeof_persist input_sizeof_scratch)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [minih264e.h:242](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L242) · [minih264e.h:264](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L264)
+Источник: [minih264e.h:242](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L242) · [minih264e.h:264](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L264) · [minih264e.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/minih264/minih264e.h#L265) · [minih264e.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/minih264/minih264e.h#L266) · [minih264e.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/minih264/minih264e.h#L267)

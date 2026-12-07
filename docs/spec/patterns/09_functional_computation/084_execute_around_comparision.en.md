@@ -12,7 +12,7 @@ Shared implementations: [098. Execute Around implementation](098_execute_around_
 
 ## Boundary between the two styles
 
-The procedural variant contains the entire Around and uses finally/catch with the original ResourceFailure. The functional variant calls the shared bracket; its closed set of callback errors is handled without comparing names. The acquire/action/release order and logs are identical. The shared Trace\lib\eval and Trace\lib\code have explicit inputs x and failureMode: acquire calls lib\code(1; 2), action calls lib\code(2; 1), and release calls lib\eval(3). code passes x to eval(x), and the log update explicitly reads and writes Trace\events. The failure contract and resource release are preserved.
+The procedural variant contains the entire Around and uses finally/catch with the original ResourceFailure. The functional variant calls the shared bracket; its closed set of callback errors is handled without comparing names. The acquire/action/release order and logs are identical. The shared Trace\lib\eval and Trace\lib\code have explicit inputs x and failureMode: acquire calls lib\code(1 2), action calls lib\code(2 1), and release calls lib\eval(3). code passes x to eval(x), and the log update explicitly reads and writes Trace\events. The failure contract and resource release are preserved.
 
 ## LMX — procedural
 
@@ -50,14 +50,14 @@ Trace:
         return: @
         open:
             throws: ResourceFailure
-            lib\code(1; 2)
+            lib\code(1 2)
         return: Resource
     Action:
         @: resource
         return: int
         use:
             throws: ResourceFailure
-            lib\code(2; 1)
+            lib\code(2 1)
         return: resource\value
     Release:
         @: resource
@@ -70,14 +70,14 @@ Trace:
         run:
             Trace\mode := mode
             Trace\events := 0
-            int: value Around\use(@Acquire\open; @Release\close; @Action\use)
+            int: value Around\use(@Acquire\open, @Release\close, @Action\use)
             return: value * 1000 + Trace\events
             catch:
                 ResourceFailure:
                     return: -Trace\events
 ```
 
-[Full source](examples/lmx/procedural/084_execute_around.lm3). 747 non-whitespace characters; 56 non-empty lines. All declarations and Throws are included.
+[Full source](examples/lmx/procedural/084_execute_around.lm3). 745 non-whitespace characters; 56 non-empty lines. All declarations and Throws are included.
 
 ## LMX — functional
 
@@ -103,14 +103,14 @@ Trace:
         return: @
         open:
             throws: ResourceFailure
-            lib\code(1; 2)
+            lib\code(1 2)
         return: Resource
     Action:
         @: resource
         return: int
         use:
             throws: ResourceFailure
-            lib\code(2; 1)
+            lib\code(2 1)
         return: resource\value
     Release:
         @: resource
@@ -124,7 +124,7 @@ Trace:
             throws: copy(@FxThrows\sequence)
             Trace\mode := mode
             Trace\events := 0
-            int: value \bracket(@Acquire\open; @Release\close; @Action\use)
+            int: value \bracket(@Acquire\open, @Release\close, @Action\use)
             return: value * 1000 + Trace\events
             catch:
                 @: error
@@ -132,7 +132,7 @@ Trace:
                     return: -Trace\events
 ```
 
-[Full source](examples/lmx/084_execute_around.lm3). 625 non-whitespace characters; 47 non-empty lines. All declarations and Throws are included.
+[Full source](examples/lmx/084_execute_around.lm3). 623 non-whitespace characters; 47 non-empty lines. All declarations and Throws are included.
 
 
 ## Haskell
@@ -208,8 +208,8 @@ The client uses an existing language/library facility. The adjacent standalone i
 
 | Form | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX — procedural | 747 | 56 |
-| LMX — functional | 625 | 47 |
+| LMX — procedural | 745 | 56 |
+| LMX — functional | 623 | 47 |
 | Haskell | 642 | 21 |
 | Scala | <span style="color:#176233"><u>521</u></span> | 27 |
 

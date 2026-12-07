@@ -4,15 +4,17 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_e6711380456bad58"></a>
 ## `utf8casecmp`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src1` | `const utf8_int8_t *` | Параметр исходного C-объявления. |
-| `src2` | `const utf8_int8_t *` | Параметр исходного C-объявления. |
+| `src1` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `src2` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure int utf8casecmp ( const utf8_int8_t * src1 , const utf8_int8_t * src2 )
@@ -22,10 +24,10 @@ utf8_constexpr14 utf8_nonnull utf8_pure int utf8casecmp ( const utf8_int8_t * sr
 
 **Native result:** `utf8_nonnull utf8_pure int`.
 
-**Форма вызова:**
+**Форма вызова [`utf8casecmp`](../text.lm2#L10209):**
 
 ```lm2
-text\utf8\utf8casecmp(src1 := input_src1; src2 := input_src2)
+text\utf8\utf8casecmp(input_src1 input_src2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -38,10 +40,10 @@ text\utf8\utf8casecmp(src1 := input_src1; src2 := input_src2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `haystack` | `const utf8_int8_t *` | Параметр исходного C-объявления. |
-| `needle` | `const utf8_int8_t *` | Параметр исходного C-объявления. |
+| `haystack` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `needle` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8casestr ( const utf8_int8_t * haystack , const utf8_int8_t * needle )
@@ -51,10 +53,10 @@ utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8casestr ( const utf8_i
 
 **Native result:** `utf8_nonnull utf8_pure utf8_int8_t *`.
 
-**Форма вызова:**
+**Форма вызова [`utf8casestr`](../text.lm2#L10190):**
 
 ```lm2
-text\utf8\utf8casestr(haystack := input_haystack; needle := input_needle)
+text\utf8\utf8casestr(input_haystack input_needle)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -67,10 +69,10 @@ text\utf8\utf8casestr(haystack := input_haystack; needle := input_needle)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst` | `utf8_int8_t * utf8_restrict` | Параметр исходного C-объявления. |
-| `src` | `const utf8_int8_t * utf8_restrict` | Параметр исходного C-объявления. |
+| `dst` | `c.lmx_text_paths_utf8_utf8_int8_t_utf8_restrict_dd885451ca` | — |
+| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_utf8_restrict_f6152d184c` | — |
 
 ```c
 utf8_nonnull utf8_weak utf8_int8_t * utf8cat ( utf8_int8_t * utf8_restrict dst , const utf8_int8_t * utf8_restrict src )
@@ -80,10 +82,10 @@ utf8_nonnull utf8_weak utf8_int8_t * utf8cat ( utf8_int8_t * utf8_restrict dst ,
 
 **Native result:** `utf8_nonnull utf8_weak utf8_int8_t *`.
 
-**Форма вызова:**
+**Форма вызова [`utf8cat`](../text.lm2#L10560):**
 
 ```lm2
-text\utf8\utf8cat(dst := input_dst; src := input_src)
+text\utf8\utf8cat(input_dst input_src)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -96,11 +98,11 @@ text\utf8\utf8cat(dst := input_dst; src := input_src)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `utf8_int8_t *` | Параметр исходного C-объявления. |
-| `chr` | `utf8_int32_t` | Параметр исходного C-объявления. |
-| `n` | `size_t` | Параметр исходного C-объявления. |
+| `str` | `@c.utf8_int8_t` | — |
+| `chr` | `c.utf8_int32_t` | — |
+| `n` | `size_t` | — |
 
 ```c
 utf8_nonnull utf8_weak utf8_int8_t * utf8catcodepoint ( utf8_int8_t * str , utf8_int32_t chr , size_t n )
@@ -110,10 +112,10 @@ utf8_nonnull utf8_weak utf8_int8_t * utf8catcodepoint ( utf8_int8_t * str , utf8
 
 **Native result:** `utf8_nonnull utf8_weak utf8_int8_t *`.
 
-**Форма вызова:**
+**Форма вызова [`utf8catcodepoint`](../text.lm2#L10598):**
 
 ```lm2
-text\utf8\utf8catcodepoint(str := input_str; chr := input_chr; n := input_n)
+text\utf8\utf8catcodepoint(input_str input_chr input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -126,10 +128,10 @@ text\utf8\utf8catcodepoint(str := input_str; chr := input_chr; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const utf8_int8_t *` | Параметр исходного C-объявления. |
-| `chr` | `utf8_int32_t` | Параметр исходного C-объявления. |
+| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `chr` | `c.utf8_int32_t` | — |
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8chr ( const utf8_int8_t * src , utf8_int32_t chr )
@@ -139,10 +141,10 @@ utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8chr ( const utf8_int8_
 
 **Native result:** `utf8_nonnull utf8_pure utf8_int8_t *`.
 
-**Форма вызова:**
+**Форма вызова [`utf8chr`](../text.lm2#L10422):**
 
 ```lm2
-text\utf8\utf8chr(src := input_src; chr := input_chr)
+text\utf8\utf8chr(input_src input_chr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -155,10 +157,10 @@ text\utf8\utf8chr(src := input_src; chr := input_chr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src1` | `const utf8_int8_t *` | Параметр исходного C-объявления. |
-| `src2` | `const utf8_int8_t *` | Параметр исходного C-объявления. |
+| `src1` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `src2` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure int utf8cmp ( const utf8_int8_t * src1 , const utf8_int8_t * src2 )
@@ -168,10 +170,10 @@ utf8_constexpr14 utf8_nonnull utf8_pure int utf8cmp ( const utf8_int8_t * src1 ,
 
 **Native result:** `utf8_nonnull utf8_pure int`.
 
-**Форма вызова:**
+**Форма вызова [`utf8cmp`](../text.lm2#L10216):**
 
 ```lm2
-text\utf8\utf8cmp(src1 := input_src1; src2 := input_src2)
+text\utf8\utf8cmp(input_src1 input_src2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -184,10 +186,10 @@ text\utf8\utf8cmp(src1 := input_src1; src2 := input_src2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const utf8_int8_t * utf8_restrict` | Параметр исходного C-объявления. |
-| `out_codepoint` | `utf8_int32_t * utf8_restrict` | Параметр исходного C-объявления. |
+| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_utf8_restrict_f6152d184c` | — |
+| `out_codepoint` | `c.lmx_text_paths_utf8_utf8_int32_t_utf8_restrict_fb09d07712` | — |
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_int8_t * utf8codepoint ( const utf8_int8_t * utf8_restrict str , utf8_int32_t * utf8_restrict out_codepoint )
@@ -197,10 +199,10 @@ utf8_constexpr14 utf8_nonnull utf8_int8_t * utf8codepoint ( const utf8_int8_t * 
 
 **Native result:** `utf8_nonnull utf8_int8_t *`.
 
-**Форма вызова:**
+**Форма вызова [`utf8codepoint`](../text.lm2#L10513):**
 
 ```lm2
-text\utf8\utf8codepoint(str := input_str; out_codepoint := input_out_codepoint)
+text\utf8\utf8codepoint(input_str input_out_codepoint)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -213,9 +215,9 @@ text\utf8\utf8codepoint(str := input_str; out_codepoint := input_out_codepoint)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const utf8_int8_t *` | Параметр исходного C-объявления. |
+| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
 
 ```c
 utf8_constexpr14 utf8_nonnull size_t utf8codepointcalcsize ( const utf8_int8_t * str )
@@ -225,10 +227,10 @@ utf8_constexpr14 utf8_nonnull size_t utf8codepointcalcsize ( const utf8_int8_t *
 
 **Native result:** `utf8_nonnull size_t`.
 
-**Форма вызова:**
+**Форма вызова [`utf8codepointcalcsize`](../text.lm2#L10276):**
 
 ```lm2
-text\utf8\utf8codepointcalcsize(str := input_str)
+text\utf8\utf8codepointcalcsize(input_str)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -241,9 +243,9 @@ text\utf8\utf8codepointcalcsize(str := input_str)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chr` | `utf8_int32_t` | Параметр исходного C-объявления. |
+| `chr` | `c.utf8_int32_t` | — |
 
 ```c
 utf8_constexpr14 size_t utf8codepointsize ( utf8_int32_t chr )
@@ -253,10 +255,10 @@ utf8_constexpr14 size_t utf8codepointsize ( utf8_int32_t chr )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`utf8codepointsize`](../text.lm2#L10352):**
 
 ```lm2
-text\utf8\utf8codepointsize(chr := input_chr)
+text\utf8\utf8codepointsize(input_chr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -269,10 +271,10 @@ text\utf8\utf8codepointsize(chr := input_chr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src1` | `const utf8_int8_t *` | Параметр исходного C-объявления. |
-| `src2` | `const utf8_int8_t *` | Параметр исходного C-объявления. |
+| `src1` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `src2` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
 
 ```c
 utf8_constexpr14_impl int utf8coll ( const utf8_int8_t * src1 , const utf8_int8_t * src2 )
@@ -280,7 +282,7 @@ utf8_constexpr14_impl int utf8coll ( const utf8_int8_t * src1 , const utf8_int8_
 
 **Native result:** `utf8_constexpr14_impl int`.
 
-**Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+**Форма вызова `utf8coll`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
 Источник: [utf8.h:429](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L429)
 
@@ -292,10 +294,10 @@ utf8_constexpr14_impl int utf8coll ( const utf8_int8_t * src1 , const utf8_int8_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst` | `utf8_int8_t * utf8_restrict` | Параметр исходного C-объявления. |
-| `src` | `const utf8_int8_t * utf8_restrict` | Параметр исходного C-объявления. |
+| `dst` | `c.lmx_text_paths_utf8_utf8_int8_t_utf8_restrict_dd885451ca` | — |
+| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_utf8_restrict_f6152d184c` | — |
 
 ```c
 utf8_nonnull utf8_weak utf8_int8_t * utf8cpy ( utf8_int8_t * utf8_restrict dst , const utf8_int8_t * utf8_restrict src )
@@ -305,10 +307,10 @@ utf8_nonnull utf8_weak utf8_int8_t * utf8cpy ( utf8_int8_t * utf8_restrict dst ,
 
 **Native result:** `utf8_nonnull utf8_weak utf8_int8_t *`.
 
-**Форма вызова:**
+**Форма вызова [`utf8cpy`](../text.lm2#L10567):**
 
 ```lm2
-text\utf8\utf8cpy(dst := input_dst; src := input_src)
+text\utf8\utf8cpy(input_dst input_src)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -321,10 +323,10 @@ text\utf8\utf8cpy(dst := input_dst; src := input_src)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const utf8_int8_t *` | Параметр исходного C-объявления. |
-| `reject` | `const utf8_int8_t *` | Параметр исходного C-объявления. |
+| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `reject` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8cspn ( const utf8_int8_t * src , const utf8_int8_t * reject )
@@ -334,10 +336,10 @@ utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8cspn ( const utf8_int8_t * sr
 
 **Native result:** `utf8_nonnull utf8_pure size_t`.
 
-**Форма вызова:**
+**Форма вызова [`utf8cspn`](../text.lm2#L10242):**
 
 ```lm2
-text\utf8\utf8cspn(src := input_src; reject := input_reject)
+text\utf8\utf8cspn(input_src input_reject)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -350,9 +352,9 @@ text\utf8\utf8cspn(src := input_src; reject := input_reject)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const utf8_int8_t *` | Параметр исходного C-объявления. |
+| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
 
 ```c
 utf8_weak utf8_int8_t * utf8dup ( const utf8_int8_t * src )
@@ -362,10 +364,10 @@ utf8_weak utf8_int8_t * utf8dup ( const utf8_int8_t * src )
 
 **Native result:** `utf8_weak utf8_int8_t *`.
 
-**Форма вызова:**
+**Форма вызова [`utf8dup`](../text.lm2#L10253):**
 
 ```lm2
-text\utf8\utf8dup(src := input_src)
+text\utf8\utf8dup(input_src)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -378,11 +380,11 @@ text\utf8\utf8dup(src := input_src)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const utf8_int8_t *` | Параметр исходного C-объявления. |
-| `alloc_func_ptr` | `utf8_int8_t * ( * ) ( utf8_int8_t * , size_t )` | Параметр исходного C-объявления. |
-| `user_data` | `utf8_int8_t *` | Параметр исходного C-объявления. |
+| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `alloc_func_ptr` | `c.lmx_text_paths_utf8_utf8_int8_t_utf8_int8_t_size_t_ecb2704dbb` | — |
+| `user_data` | `@c.utf8_int8_t` | — |
 
 ```c
 utf8_weak utf8_int8_t * utf8dup_ex ( const utf8_int8_t * src , utf8_int8_t * ( * alloc_func_ptr ) ( utf8_int8_t * , size_t ) , utf8_int8_t * user_data )
@@ -392,10 +394,10 @@ utf8_weak utf8_int8_t * utf8dup_ex ( const utf8_int8_t * src , utf8_int8_t * ( *
 
 **Native result:** `utf8_weak utf8_int8_t *`.
 
-**Форма вызова:**
+**Форма вызова [`utf8dup_ex`](../text.lm2#L10384):**
 
 ```lm2
-text\utf8\utf8dup_ex(src := input_src; alloc_func_ptr := input_alloc_func_ptr; user_data := input_user_data)
+text\utf8\utf8dup_ex(input_src input_alloc_func_ptr input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -408,9 +410,9 @@ text\utf8\utf8dup_ex(src := input_src; alloc_func_ptr := input_alloc_func_ptr; u
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const utf8_int8_t *` | Параметр исходного C-объявления. |
+| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
 
 ```c
 utf8_constexpr14_impl utf8_int8_t * utf8fry ( const utf8_int8_t * str )
@@ -418,7 +420,7 @@ utf8_constexpr14_impl utf8_int8_t * utf8fry ( const utf8_int8_t * str )
 
 **Native result:** `utf8_constexpr14_impl utf8_int8_t *`.
 
-**Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+**Форма вызова `utf8fry`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
 Источник: [utf8.h:540](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L540)
 
@@ -430,9 +432,9 @@ utf8_constexpr14_impl utf8_int8_t * utf8fry ( const utf8_int8_t * str )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chr` | `utf8_int32_t` | Параметр исходного C-объявления. |
+| `chr` | `c.utf8_int32_t` | — |
 
 ```c
 utf8_constexpr14 int utf8islower ( utf8_int32_t chr )
@@ -442,10 +444,10 @@ utf8_constexpr14 int utf8islower ( utf8_int32_t chr )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`utf8islower`](../text.lm2#L10336):**
 
 ```lm2
-text\utf8\utf8islower(chr := input_chr)
+text\utf8\utf8islower(input_chr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -458,9 +460,9 @@ text\utf8\utf8islower(chr := input_chr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chr` | `utf8_int32_t` | Параметр исходного C-объявления. |
+| `chr` | `c.utf8_int32_t` | — |
 
 ```c
 utf8_constexpr14 int utf8isupper ( utf8_int32_t chr )
@@ -470,10 +472,10 @@ utf8_constexpr14 int utf8isupper ( utf8_int32_t chr )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`utf8isupper`](../text.lm2#L10342):**
 
 ```lm2
-text\utf8\utf8isupper(chr := input_chr)
+text\utf8\utf8isupper(input_chr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -486,9 +488,9 @@ text\utf8\utf8isupper(chr := input_chr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const utf8_int8_t *` | Параметр исходного C-объявления. |
+| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8len ( const utf8_int8_t * str )
@@ -498,10 +500,10 @@ utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8len ( const utf8_int8_t * str
 
 **Native result:** `utf8_nonnull utf8_pure size_t`.
 
-**Форма вызова:**
+**Форма вызова [`utf8len`](../text.lm2#L10286):**
 
 ```lm2
-text\utf8\utf8len(str := input_str)
+text\utf8\utf8len(input_str)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -514,9 +516,9 @@ text\utf8\utf8len(str := input_str)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `utf8_int8_t * utf8_restrict` | Параметр исходного C-объявления. |
+| `str` | `c.lmx_text_paths_utf8_utf8_int8_t_utf8_restrict_dd885451ca` | — |
 
 ```c
 utf8_nonnull utf8_weak void utf8lwr ( utf8_int8_t * utf8_restrict str )
@@ -526,10 +528,10 @@ utf8_nonnull utf8_weak void utf8lwr ( utf8_int8_t * utf8_restrict str )
 
 **Native result:** `utf8_nonnull utf8_weak void`.
 
-**Форма вызова:**
+**Форма вызова [`utf8lwr`](../text.lm2#L10319):**
 
 ```lm2
-text\utf8\utf8lwr(str := input_str)
+text\utf8\utf8lwr(input_str)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -542,9 +544,9 @@ text\utf8\utf8lwr(str := input_str)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cp` | `utf8_int32_t` | Параметр исходного C-объявления. |
+| `cp` | `c.utf8_int32_t` | — |
 
 ```c
 utf8_constexpr14 utf8_int32_t utf8lwrcodepoint ( utf8_int32_t cp )
@@ -554,10 +556,10 @@ utf8_constexpr14 utf8_int32_t utf8lwrcodepoint ( utf8_int32_t cp )
 
 **Native result:** `utf8_int32_t`.
 
-**Форма вызова:**
+**Форма вызова [`utf8lwrcodepoint`](../text.lm2#L10362):**
 
 ```lm2
-text\utf8\utf8lwrcodepoint(cp := input_cp)
+text\utf8\utf8lwrcodepoint(input_cp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -570,10 +572,10 @@ text\utf8\utf8lwrcodepoint(cp := input_cp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `utf8_int8_t *` | Параметр исходного C-объявления. |
-| `replacement` | `const utf8_int32_t` | Параметр исходного C-объявления. |
+| `str` | `@c.utf8_int8_t` | — |
+| `replacement` | `c.lmx_text_paths_utf8_readonly_utf8_int32_t_be9c6dec25` | — |
 
 ```c
 utf8_nonnull utf8_weak int utf8makevalid ( utf8_int8_t * str , const utf8_int32_t replacement )
@@ -583,10 +585,10 @@ utf8_nonnull utf8_weak int utf8makevalid ( utf8_int8_t * str , const utf8_int32_
 
 **Native result:** `utf8_nonnull utf8_weak int`.
 
-**Форма вызова:**
+**Форма вызова [`utf8makevalid`](../text.lm2#L10581):**
 
 ```lm2
-text\utf8\utf8makevalid(str := input_str; replacement := input_replacement)
+text\utf8\utf8makevalid(input_str input_replacement)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -599,11 +601,11 @@ text\utf8\utf8makevalid(str := input_str; replacement := input_replacement)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src1` | `const utf8_int8_t *` | Параметр исходного C-объявления. |
-| `src2` | `const utf8_int8_t *` | Параметр исходного C-объявления. |
-| `n` | `size_t` | Параметр исходного C-объявления. |
+| `src1` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `src2` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `n` | `size_t` | — |
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure int utf8ncasecmp ( const utf8_int8_t * src1 , const utf8_int8_t * src2 , size_t n )
@@ -613,10 +615,10 @@ utf8_constexpr14 utf8_nonnull utf8_pure int utf8ncasecmp ( const utf8_int8_t * s
 
 **Native result:** `utf8_nonnull utf8_pure int`.
 
-**Форма вызова:**
+**Форма вызова [`utf8ncasecmp`](../text.lm2#L10400):**
 
 ```lm2
-text\utf8\utf8ncasecmp(src1 := input_src1; src2 := input_src2; n := input_n)
+text\utf8\utf8ncasecmp(input_src1 input_src2 input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -629,11 +631,11 @@ text\utf8\utf8ncasecmp(src1 := input_src1; src2 := input_src2; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst` | `utf8_int8_t * utf8_restrict` | Параметр исходного C-объявления. |
-| `src` | `const utf8_int8_t * utf8_restrict` | Параметр исходного C-объявления. |
-| `n` | `size_t` | Параметр исходного C-объявления. |
+| `dst` | `c.lmx_text_paths_utf8_utf8_int8_t_utf8_restrict_dd885451ca` | — |
+| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_utf8_restrict_f6152d184c` | — |
+| `n` | `size_t` | — |
 
 ```c
 utf8_nonnull utf8_weak utf8_int8_t * utf8ncat ( utf8_int8_t * utf8_restrict dst , const utf8_int8_t * utf8_restrict src , size_t n )
@@ -643,10 +645,10 @@ utf8_nonnull utf8_weak utf8_int8_t * utf8ncat ( utf8_int8_t * utf8_restrict dst 
 
 **Native result:** `utf8_nonnull utf8_weak utf8_int8_t *`.
 
-**Форма вызова:**
+**Форма вызова [`utf8ncat`](../text.lm2#L10537):**
 
 ```lm2
-text\utf8\utf8ncat(dst := input_dst; src := input_src; n := input_n)
+text\utf8\utf8ncat(input_dst input_src input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -659,11 +661,11 @@ text\utf8\utf8ncat(dst := input_dst; src := input_src; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src1` | `const utf8_int8_t *` | Параметр исходного C-объявления. |
-| `src2` | `const utf8_int8_t *` | Параметр исходного C-объявления. |
-| `n` | `size_t` | Параметр исходного C-объявления. |
+| `src1` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `src2` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `n` | `size_t` | — |
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure int utf8ncmp ( const utf8_int8_t * src1 , const utf8_int8_t * src2 , size_t n )
@@ -673,10 +675,10 @@ utf8_constexpr14 utf8_nonnull utf8_pure int utf8ncmp ( const utf8_int8_t * src1 
 
 **Native result:** `utf8_nonnull utf8_pure int`.
 
-**Форма вызова:**
+**Форма вызова [`utf8ncmp`](../text.lm2#L10409):**
 
 ```lm2
-text\utf8\utf8ncmp(src1 := input_src1; src2 := input_src2; n := input_n)
+text\utf8\utf8ncmp(input_src1 input_src2 input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -689,11 +691,11 @@ text\utf8\utf8ncmp(src1 := input_src1; src2 := input_src2; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst` | `utf8_int8_t * utf8_restrict` | Параметр исходного C-объявления. |
-| `src` | `const utf8_int8_t * utf8_restrict` | Параметр исходного C-объявления. |
-| `n` | `size_t` | Параметр исходного C-объявления. |
+| `dst` | `c.lmx_text_paths_utf8_utf8_int8_t_utf8_restrict_dd885451ca` | — |
+| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_utf8_restrict_f6152d184c` | — |
+| `n` | `size_t` | — |
 
 ```c
 utf8_nonnull utf8_weak utf8_int8_t * utf8ncpy ( utf8_int8_t * utf8_restrict dst , const utf8_int8_t * utf8_restrict src , size_t n )
@@ -703,10 +705,10 @@ utf8_nonnull utf8_weak utf8_int8_t * utf8ncpy ( utf8_int8_t * utf8_restrict dst 
 
 **Native result:** `utf8_nonnull utf8_weak utf8_int8_t *`.
 
-**Форма вызова:**
+**Форма вызова [`utf8ncpy`](../text.lm2#L10547):**
 
 ```lm2
-text\utf8\utf8ncpy(dst := input_dst; src := input_src; n := input_n)
+text\utf8\utf8ncpy(input_dst input_src input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -719,10 +721,10 @@ text\utf8\utf8ncpy(dst := input_dst; src := input_src; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const utf8_int8_t *` | Параметр исходного C-объявления. |
-| `n` | `size_t` | Параметр исходного C-объявления. |
+| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `n` | `size_t` | — |
 
 ```c
 utf8_weak utf8_int8_t * utf8ndup ( const utf8_int8_t * src , size_t n )
@@ -734,10 +736,10 @@ utf8_weak utf8_int8_t * utf8ndup ( const utf8_int8_t * src , size_t n )
 
 **Native result:** `utf8_weak utf8_int8_t *`.
 
-**Форма вызова:**
+**Форма вызова [`utf8ndup`](../text.lm2#L10449):**
 
 ```lm2
-text\utf8\utf8ndup(src := input_src; n := input_n)
+text\utf8\utf8ndup(input_src input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -750,12 +752,12 @@ text\utf8\utf8ndup(src := input_src; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const utf8_int8_t *` | Параметр исходного C-объявления. |
-| `n` | `size_t` | Параметр исходного C-объявления. |
-| `alloc_func_ptr` | `utf8_int8_t * ( * ) ( utf8_int8_t * , size_t )` | Параметр исходного C-объявления. |
-| `user_data` | `utf8_int8_t *` | Параметр исходного C-объявления. |
+| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `n` | `size_t` | — |
+| `alloc_func_ptr` | `c.lmx_text_paths_utf8_utf8_int8_t_utf8_int8_t_size_t_ecb2704dbb` | — |
+| `user_data` | `@c.utf8_int8_t` | — |
 
 ```c
 utf8_weak utf8_int8_t * utf8ndup_ex ( const utf8_int8_t * src , size_t n , utf8_int8_t * ( * alloc_func_ptr ) ( utf8_int8_t * , size_t ) , utf8_int8_t * user_data )
@@ -767,10 +769,10 @@ utf8_weak utf8_int8_t * utf8ndup_ex ( const utf8_int8_t * src , size_t n , utf8_
 
 **Native result:** `utf8_weak utf8_int8_t *`.
 
-**Форма вызова:**
+**Форма вызова [`utf8ndup_ex`](../text.lm2#L10499):**
 
 ```lm2
-text\utf8\utf8ndup_ex(src := input_src; n := input_n; alloc_func_ptr := input_alloc_func_ptr; user_data := input_user_data)
+text\utf8\utf8ndup_ex(input_src input_n input_alloc_func_ptr input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -783,10 +785,10 @@ text\utf8\utf8ndup_ex(src := input_src; n := input_n; alloc_func_ptr := input_al
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const utf8_int8_t *` | Параметр исходного C-объявления. |
-| `n` | `size_t` | Параметр исходного C-объявления. |
+| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `n` | `size_t` | — |
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8nlen ( const utf8_int8_t * str , size_t n )
@@ -796,10 +798,10 @@ utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8nlen ( const utf8_int8_t * st
 
 **Native result:** `utf8_nonnull utf8_pure size_t`.
 
-**Форма вызова:**
+**Форма вызова [`utf8nlen`](../text.lm2#L10461):**
 
 ```lm2
-text\utf8\utf8nlen(str := input_str; n := input_n)
+text\utf8\utf8nlen(input_str input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -812,10 +814,10 @@ text\utf8\utf8nlen(str := input_str; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const utf8_int8_t *` | Параметр исходного C-объявления. |
-| `n` | `size_t` | Параметр исходного C-объявления. |
+| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `n` | `size_t` | — |
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8nsize_lazy ( const utf8_int8_t * str , size_t n )
@@ -825,10 +827,10 @@ utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8nsize_lazy ( const utf8_int8_
 
 **Native result:** `utf8_nonnull utf8_pure size_t`.
 
-**Форма вызова:**
+**Форма вызова [`utf8nsize_lazy`](../text.lm2#L10469):**
 
 ```lm2
-text\utf8\utf8nsize_lazy(str := input_str; n := input_n)
+text\utf8\utf8nsize_lazy(input_str input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -841,10 +843,10 @@ text\utf8\utf8nsize_lazy(str := input_str; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const utf8_int8_t *` | Параметр исходного C-объявления. |
-| `n` | `size_t` | Параметр исходного C-объявления. |
+| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `n` | `size_t` | — |
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8nvalid ( const utf8_int8_t * str , size_t n )
@@ -854,10 +856,10 @@ utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8nvalid ( const utf8_in
 
 **Native result:** `utf8_nonnull utf8_pure utf8_int8_t *`.
 
-**Форма вызова:**
+**Форма вызова [`utf8nvalid`](../text.lm2#L10481):**
 
 ```lm2
-text\utf8\utf8nvalid(str := input_str; n := input_n)
+text\utf8\utf8nvalid(input_str input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -870,10 +872,10 @@ text\utf8\utf8nvalid(str := input_str; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const utf8_int8_t *` | Параметр исходного C-объявления. |
-| `accept` | `const utf8_int8_t *` | Параметр исходного C-объявления. |
+| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `accept` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8pbrk ( const utf8_int8_t * str , const utf8_int8_t * accept )
@@ -883,10 +885,10 @@ utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8pbrk ( const utf8_int8
 
 **Native result:** `utf8_nonnull utf8_pure utf8_int8_t *`.
 
-**Форма вызова:**
+**Форма вызова [`utf8pbrk`](../text.lm2#L10266):**
 
 ```lm2
-text\utf8\utf8pbrk(str := input_str; accept := input_accept)
+text\utf8\utf8pbrk(input_str input_accept)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -899,10 +901,10 @@ text\utf8\utf8pbrk(str := input_str; accept := input_accept)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const utf8_int8_t *` | Параметр исходного C-объявления. |
-| `chr` | `int` | Параметр исходного C-объявления. |
+| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `chr` | `int` | — |
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8rchr ( const utf8_int8_t * src , int chr )
@@ -912,10 +914,10 @@ utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8rchr ( const utf8_int8
 
 **Native result:** `utf8_nonnull utf8_pure utf8_int8_t *`.
 
-**Форма вызова:**
+**Форма вызова [`utf8rchr`](../text.lm2#L10435):**
 
 ```lm2
-text\utf8\utf8rchr(src := input_src; chr := input_chr)
+text\utf8\utf8rchr(input_src input_chr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -928,10 +930,10 @@ text\utf8\utf8rchr(src := input_src; chr := input_chr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const utf8_int8_t * utf8_restrict` | Параметр исходного C-объявления. |
-| `out_codepoint` | `utf8_int32_t * utf8_restrict` | Параметр исходного C-объявления. |
+| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_utf8_restrict_f6152d184c` | — |
+| `out_codepoint` | `c.lmx_text_paths_utf8_utf8_int32_t_utf8_restrict_fb09d07712` | — |
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_int8_t * utf8rcodepoint ( const utf8_int8_t * utf8_restrict str , utf8_int32_t * utf8_restrict out_codepoint )
@@ -941,10 +943,10 @@ utf8_constexpr14 utf8_nonnull utf8_int8_t * utf8rcodepoint ( const utf8_int8_t *
 
 **Native result:** `utf8_nonnull utf8_int8_t *`.
 
-**Форма вызова:**
+**Форма вызова [`utf8rcodepoint`](../text.lm2#L10521):**
 
 ```lm2
-text\utf8\utf8rcodepoint(str := input_str; out_codepoint := input_out_codepoint)
+text\utf8\utf8rcodepoint(input_str input_out_codepoint)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -957,9 +959,9 @@ text\utf8\utf8rcodepoint(str := input_str; out_codepoint := input_out_codepoint)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const utf8_int8_t *` | Параметр исходного C-объявления. |
+| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8size ( const utf8_int8_t * str )
@@ -969,10 +971,10 @@ utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8size ( const utf8_int8_t * st
 
 **Native result:** `utf8_nonnull utf8_pure size_t`.
 
-**Форма вызова:**
+**Форма вызова [`utf8size`](../text.lm2#L10292):**
 
 ```lm2
-text\utf8\utf8size(str := input_str)
+text\utf8\utf8size(input_str)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -985,9 +987,9 @@ text\utf8\utf8size(str := input_str)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const utf8_int8_t *` | Параметр исходного C-объявления. |
+| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8size_lazy ( const utf8_int8_t * str )
@@ -997,10 +999,10 @@ utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8size_lazy ( const utf8_int8_t
 
 **Native result:** `utf8_nonnull utf8_pure size_t`.
 
-**Форма вызова:**
+**Форма вызова [`utf8size_lazy`](../text.lm2#L10298):**
 
 ```lm2
-text\utf8\utf8size_lazy(str := input_str)
+text\utf8\utf8size_lazy(input_str)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1013,10 +1015,10 @@ text\utf8\utf8size_lazy(str := input_str)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const utf8_int8_t *` | Параметр исходного C-объявления. |
-| `accept` | `const utf8_int8_t *` | Параметр исходного C-объявления. |
+| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `accept` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8spn ( const utf8_int8_t * src , const utf8_int8_t * accept )
@@ -1026,10 +1028,10 @@ utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8spn ( const utf8_int8_t * src
 
 **Native result:** `utf8_nonnull utf8_pure size_t`.
 
-**Форма вызова:**
+**Форма вызова [`utf8spn`](../text.lm2#L10229):**
 
 ```lm2
-text\utf8\utf8spn(src := input_src; accept := input_accept)
+text\utf8\utf8spn(input_src input_accept)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1042,10 +1044,10 @@ text\utf8\utf8spn(src := input_src; accept := input_accept)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `haystack` | `const utf8_int8_t *` | Параметр исходного C-объявления. |
-| `needle` | `const utf8_int8_t *` | Параметр исходного C-объявления. |
+| `haystack` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `needle` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8str ( const utf8_int8_t * haystack , const utf8_int8_t * needle )
@@ -1055,10 +1057,10 @@ utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8str ( const utf8_int8_
 
 **Native result:** `utf8_nonnull utf8_pure utf8_int8_t *`.
 
-**Форма вызова:**
+**Форма вызова [`utf8str`](../text.lm2#L10197):**
 
 ```lm2
-text\utf8\utf8str(haystack := input_haystack; needle := input_needle)
+text\utf8\utf8str(input_haystack input_needle)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1071,9 +1073,9 @@ text\utf8\utf8str(haystack := input_haystack; needle := input_needle)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `utf8_int8_t * utf8_restrict` | Параметр исходного C-объявления. |
+| `str` | `c.lmx_text_paths_utf8_utf8_int8_t_utf8_restrict_dd885451ca` | — |
 
 ```c
 utf8_nonnull utf8_weak void utf8upr ( utf8_int8_t * utf8_restrict str )
@@ -1083,10 +1085,10 @@ utf8_nonnull utf8_weak void utf8upr ( utf8_int8_t * utf8_restrict str )
 
 **Native result:** `utf8_nonnull utf8_weak void`.
 
-**Форма вызова:**
+**Форма вызова [`utf8upr`](../text.lm2#L10325):**
 
 ```lm2
-text\utf8\utf8upr(str := input_str)
+text\utf8\utf8upr(input_str)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1099,9 +1101,9 @@ text\utf8\utf8upr(str := input_str)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cp` | `utf8_int32_t` | Параметр исходного C-объявления. |
+| `cp` | `c.utf8_int32_t` | — |
 
 ```c
 utf8_constexpr14 utf8_int32_t utf8uprcodepoint ( utf8_int32_t cp )
@@ -1111,10 +1113,10 @@ utf8_constexpr14 utf8_int32_t utf8uprcodepoint ( utf8_int32_t cp )
 
 **Native result:** `utf8_int32_t`.
 
-**Форма вызова:**
+**Форма вызова [`utf8uprcodepoint`](../text.lm2#L10368):**
 
 ```lm2
-text\utf8\utf8uprcodepoint(cp := input_cp)
+text\utf8\utf8uprcodepoint(input_cp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1127,9 +1129,9 @@ text\utf8\utf8uprcodepoint(cp := input_cp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const utf8_int8_t *` | Параметр исходного C-объявления. |
+| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8valid ( const utf8_int8_t * str )
@@ -1139,10 +1141,10 @@ utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8valid ( const utf8_int
 
 **Native result:** `utf8_nonnull utf8_pure utf8_int8_t *`.
 
-**Форма вызова:**
+**Форма вызова [`utf8valid`](../text.lm2#L10308):**
 
 ```lm2
-text\utf8\utf8valid(str := input_str)
+text\utf8\utf8valid(input_str)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

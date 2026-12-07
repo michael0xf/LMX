@@ -44,7 +44,7 @@ C99Help_network_extra_mdns:
             c.lmx_network_extra_mdns_readonly_void_1a744a92d1: data
             return: c.uint16_t
             run:
-                return: net\discovery\mdns_ntohs(data := data)
+                return: net\discovery\mdns_ntohs(data)
     ---
     Tests:
         []char: file "network_extra_mdns.help.lm2"
@@ -58,7 +58,7 @@ C99Help_network_extra_mdns:
             return: int
             check:
                 c.lmx_network_extra_mdns_readonly_void_1a744a92d1: input00_00 data
-                c.uint16_t: actual00 C99Help_network_extra_mdns\Examples\usage\run(data := input00_00)
+                c.uint16_t: actual00 C99Help_network_extra_mdns\Examples\usage\run(input00_00)
                 if: actual00 != (4660)
                     return: 0
                 return: 1

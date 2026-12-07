@@ -4,14 +4,16 @@ Pinned source version: `upstream-snapshot-2026-11-25`. License: MIT.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_e2f2b23ce8df5e52"></a>
 ## `lmx_sobol_i4_bit_hi1`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
+| `n` | `int` | [in] the integer to be measured. N should be nonnegative. If N is nonpositive, I4_BIT_HI1 will always be 0. |
 
 ```c
 int lmx_sobol_i4_bit_hi1 ( int n )
@@ -27,17 +29,15 @@ random\sobol\lmx_sobol_i4_bit_hi1(1024)
 
 Source-grounded example from the component help. Expected result: 11. Execution: NOT_RUN.
 
-**Call shape:**
+**Call shape [`lmx_sobol_i4_bit_hi1`](../random.lm2#L2992):**
 
 ```lm2
-random\sobol\lmx_sobol_i4_bit_hi1(n := input_n)
+random\sobol\lmx_sobol_i4_bit_hi1(input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sobol.h:8](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L8)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sobol.h:8](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L8) · [sobol_c99.c:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L84)
 
 
 <a id="method-capi_4293619bb2990ed0"></a>
@@ -45,9 +45,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
+| `n` | `int` | [in] the integer to be measured. N should be nonnegative. |
 
 ```c
 int lmx_sobol_i4_bit_lo0 ( int n )
@@ -55,17 +55,15 @@ int lmx_sobol_i4_bit_lo0 ( int n )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_sobol_i4_bit_lo0`](../random.lm2#L2997):**
 
 ```lm2
-random\sobol\lmx_sobol_i4_bit_lo0(n := input_n)
+random\sobol\lmx_sobol_i4_bit_lo0(input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sobol.h:9](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L9)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sobol.h:9](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L9) · [sobol_c99.c:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L153)
 
 
 <a id="method-capi_21a3a5887bf50a42"></a>
@@ -73,11 +71,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dim_num` | `int` | Parameter of the source C declaration. |
-| `seed` | `int *` | Parameter of the source C declaration. |
-| `quasi` | `float [ ]` | Parameter of the source C declaration. |
+| `dim_num` | `int` | — |
+| `seed` | `@int` | — |
+| `quasi` | `c.lmx_base_sobol_float_2198e14e15` | — |
 
 ```c
 void lmx_sobol_i4_sobol ( int dim_num , int * seed , float quasi [ ] )
@@ -85,10 +83,10 @@ void lmx_sobol_i4_sobol ( int dim_num , int * seed , float quasi [ ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lmx_sobol_i4_sobol`](../random.lm2#L3066):**
 
 ```lm2
-random\sobol\lmx_sobol_i4_sobol(dim_num := input_dim_num; seed := input_seed; quasi := input_quasi)
+random\sobol\lmx_sobol_i4_sobol(input_dim_num input_seed input_quasi)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -103,11 +101,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `int` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
-| `skip` | `int` | Parameter of the source C declaration. |
+| `m` | `int` | — |
+| `n` | `int` | — |
+| `skip` | `int` | — |
 
 ```c
 float * lmx_sobol_i4_sobol_generate ( int m , int n , int skip )
@@ -115,10 +113,10 @@ float * lmx_sobol_i4_sobol_generate ( int m , int n , int skip )
 
 **Native result:** `float *`.
 
-**Call shape:**
+**Call shape [`lmx_sobol_i4_sobol_generate`](../random.lm2#L2983):**
 
 ```lm2
-random\sobol\lmx_sobol_i4_sobol_generate(m := input_m; n := input_n; skip := input_skip)
+random\sobol\lmx_sobol_i4_sobol_generate(input_m input_n input_skip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -133,11 +131,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `b` | `int` | Parameter of the source C declaration. |
-| `c` | `int` | Parameter of the source C declaration. |
-| `seed` | `int *` | Parameter of the source C declaration. |
+| `b` | `int` | [in] the limits of the interval. (argument 1 of the source group `a, b`). |
+| `c` | `int` | [in] the limits of the interval. (argument 2 of the source group `a, b`). |
+| `seed` | `@int` | [in,out] the "seed" value, which should NOT be 0. On output, SEED has been updated. |
 
 ```c
 int lmx_sobol_i4_uniform ( int b , int c , int * seed )
@@ -145,17 +143,15 @@ int lmx_sobol_i4_uniform ( int b , int c , int * seed )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_sobol_i4_uniform`](../random.lm2#L3053):**
 
 ```lm2
-random\sobol\lmx_sobol_i4_uniform(b := input_b; c := input_c; seed := input_seed)
+random\sobol\lmx_sobol_i4_uniform(input_b input_c input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sobol.h:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L12)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sobol.h:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L12) · [sobol_c99.c:13944](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L13944) · [sobol_c99.c:13946](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L13946)
 
 
 <a id="method-capi_4bf5803722066863"></a>
@@ -163,9 +159,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `long long int` | Parameter of the source C declaration. |
+| `n` | `c.lmx_base_sobol_long_long_int_6042f5167c` | — |
 
 ```c
 int lmx_sobol_i8_bit_hi1 ( long long int n )
@@ -173,10 +169,10 @@ int lmx_sobol_i8_bit_hi1 ( long long int n )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_sobol_i8_bit_hi1`](../random.lm2#L2922):**
 
 ```lm2
-random\sobol\lmx_sobol_i8_bit_hi1(n := input_n)
+random\sobol\lmx_sobol_i8_bit_hi1(input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -191,9 +187,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `long long int` | Parameter of the source C declaration. |
+| `n` | `c.lmx_base_sobol_long_long_int_6042f5167c` | — |
 
 ```c
 int lmx_sobol_i8_bit_lo0 ( long long int n )
@@ -201,10 +197,10 @@ int lmx_sobol_i8_bit_lo0 ( long long int n )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_sobol_i8_bit_lo0`](../random.lm2#L2927):**
 
 ```lm2
-random\sobol\lmx_sobol_i8_bit_lo0(n := input_n)
+random\sobol\lmx_sobol_i8_bit_lo0(input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -219,10 +215,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `i1` | `long long int` | Parameter of the source C declaration. |
-| `i2` | `long long int` | Parameter of the source C declaration. |
+| `i1` | `c.lmx_base_sobol_long_long_int_6042f5167c` | — |
+| `i2` | `c.lmx_base_sobol_long_long_int_6042f5167c` | — |
 
 ```c
 long long int lmx_sobol_i8_max ( long long int i1 , long long int i2 )
@@ -230,10 +226,10 @@ long long int lmx_sobol_i8_max ( long long int i1 , long long int i2 )
 
 **Native result:** `long long int`.
 
-**Call shape:**
+**Call shape [`lmx_sobol_i8_max`](../random.lm2#L2907):**
 
 ```lm2
-random\sobol\lmx_sobol_i8_max(i1 := input_i1; i2 := input_i2)
+random\sobol\lmx_sobol_i8_max(input_i1 input_i2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -248,10 +244,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `i1` | `long long int` | Parameter of the source C declaration. |
-| `i2` | `long long int` | Parameter of the source C declaration. |
+| `i1` | `c.lmx_base_sobol_long_long_int_6042f5167c` | — |
+| `i2` | `c.lmx_base_sobol_long_long_int_6042f5167c` | — |
 
 ```c
 long long int lmx_sobol_i8_min ( long long int i1 , long long int i2 )
@@ -259,10 +255,10 @@ long long int lmx_sobol_i8_min ( long long int i1 , long long int i2 )
 
 **Native result:** `long long int`.
 
-**Call shape:**
+**Call shape [`lmx_sobol_i8_min`](../random.lm2#L2913):**
 
 ```lm2
-random\sobol\lmx_sobol_i8_min(i1 := input_i1; i2 := input_i2)
+random\sobol\lmx_sobol_i8_min(input_i1 input_i2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -277,11 +273,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dim_num` | `int` | Parameter of the source C declaration. |
-| `seed` | `long long int *` | Parameter of the source C declaration. |
-| `quasi` | `double [ ]` | Parameter of the source C declaration. |
+| `dim_num` | `int` | — |
+| `seed` | `c.lmx_base_sobol_long_long_int_62532b666f` | — |
+| `quasi` | `c.lmx_base_sobol_double_0738b3c8e5` | — |
 
 ```c
 void lmx_sobol_i8_sobol ( int dim_num , long long int * seed , double quasi [ ] )
@@ -289,10 +285,10 @@ void lmx_sobol_i8_sobol ( int dim_num , long long int * seed , double quasi [ ] 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lmx_sobol_i8_sobol`](../random.lm2#L3039):**
 
 ```lm2
-random\sobol\lmx_sobol_i8_sobol(dim_num := input_dim_num; seed := input_seed; quasi := input_quasi)
+random\sobol\lmx_sobol_i8_sobol(input_dim_num input_seed input_quasi)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -307,11 +303,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `int` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
-| `skip` | `int` | Parameter of the source C declaration. |
+| `m` | `int` | — |
+| `n` | `int` | — |
+| `skip` | `int` | — |
 
 ```c
 double * lmx_sobol_i8_sobol_generate ( int m , int n , int skip )
@@ -319,10 +315,10 @@ double * lmx_sobol_i8_sobol_generate ( int m , int n , int skip )
 
 **Native result:** `double *`.
 
-**Call shape:**
+**Call shape [`lmx_sobol_i8_sobol_generate`](../random.lm2#L2970):**
 
 ```lm2
-random\sobol\lmx_sobol_i8_sobol_generate(m := input_m; n := input_n; skip := input_skip)
+random\sobol\lmx_sobol_i8_sobol_generate(input_m input_n input_skip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -337,11 +333,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `b` | `long long int` | Parameter of the source C declaration. |
-| `c` | `long long int` | Parameter of the source C declaration. |
-| `seed` | `int *` | Parameter of the source C declaration. |
+| `b` | `c.lmx_base_sobol_long_long_int_6042f5167c` | — |
+| `c` | `c.lmx_base_sobol_long_long_int_6042f5167c` | — |
+| `seed` | `@int` | [in,out] the "seed" value, which should NOT be 0. On output, SEED has been updated. |
 
 ```c
 long long int lmx_sobol_i8_uniform ( long long int b , long long int c , int * seed )
@@ -349,17 +345,15 @@ long long int lmx_sobol_i8_uniform ( long long int b , long long int c , int * s
 
 **Native result:** `long long int`.
 
-**Call shape:**
+**Call shape [`lmx_sobol_i8_uniform`](../random.lm2#L3011):**
 
 ```lm2
-random\sobol\lmx_sobol_i8_uniform(b := input_b; c := input_c; seed := input_seed)
+random\sobol\lmx_sobol_i8_uniform(input_b input_c input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sobol.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L20)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sobol.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L20) · [sobol_c99.c:27989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L27989)
 
 
 <a id="method-capi_ee6516435c4caafb"></a>
@@ -367,9 +361,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float` | Parameter of the source C declaration. |
+| `x` | `float` | [in] the value. |
 
 ```c
 int lmx_sobol_r4_nint ( float x )
@@ -377,17 +371,15 @@ int lmx_sobol_r4_nint ( float x )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_sobol_r4_nint`](../random.lm2#L2947):**
 
 ```lm2
-random\sobol\lmx_sobol_r4_nint(x := input_x)
+random\sobol\lmx_sobol_r4_nint(input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sobol.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L22)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sobol.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L22) · [sobol_c99.c:28069](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L28069)
 
 
 <a id="method-capi_7b372a982e3c3a3b"></a>
@@ -395,9 +387,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `seed` | `int *` | Parameter of the source C declaration. |
+| `seed` | `@int` | [in,out] the "seed" value. Normally, this value should not be 0. On output, SEED has been updated. |
 
 ```c
 float lmx_sobol_r4_uniform_01 ( int * seed )
@@ -405,17 +397,15 @@ float lmx_sobol_r4_uniform_01 ( int * seed )
 
 **Native result:** `float`.
 
-**Call shape:**
+**Call shape [`lmx_sobol_r4_uniform_01`](../random.lm2#L3085):**
 
 ```lm2
-random\sobol\lmx_sobol_r4_uniform_01(seed := input_seed)
+random\sobol\lmx_sobol_r4_uniform_01(input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sobol.h:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L23)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sobol.h:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L23) · [sobol_c99.c:28154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L28154)
 
 
 <a id="method-capi_9703ea58babe1d68"></a>
@@ -423,9 +413,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `double` | Parameter of the source C declaration. |
+| `x` | `double` | [in] the value. |
 
 ```c
 int lmx_sobol_r8_nint ( double x )
@@ -433,17 +423,15 @@ int lmx_sobol_r8_nint ( double x )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_sobol_r8_nint`](../random.lm2#L2937):**
 
 ```lm2
-random\sobol\lmx_sobol_r8_nint(x := input_x)
+random\sobol\lmx_sobol_r8_nint(input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sobol.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L25)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sobol.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L25) · [sobol_c99.c:28225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L28225)
 
 
 <a id="method-capi_0de5ce3d6c26ad63"></a>
@@ -451,9 +439,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `seed` | `int *` | Parameter of the source C declaration. |
+| `seed` | `@int` | [in,out] the "seed" value. Normally, this value should not be 0. On output, SEED has been updated. |
 
 ```c
 double lmx_sobol_r8_uniform_01 ( int * seed )
@@ -461,17 +449,15 @@ double lmx_sobol_r8_uniform_01 ( int * seed )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`lmx_sobol_r8_uniform_01`](../random.lm2#L3076):**
 
 ```lm2
-random\sobol\lmx_sobol_r8_uniform_01(seed := input_seed)
+random\sobol\lmx_sobol_r8_uniform_01(input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sobol.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L26)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sobol.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L26) · [sobol_c99.c:28310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L28310)
 
 
 <a id="method-capi_31fbb99a05d7ccf8"></a>
@@ -479,12 +465,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `output_filename` | `const char *` | Parameter of the source C declaration. |
-| `m` | `int` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
-| `table` | `double [ ]` | Parameter of the source C declaration. |
+| `output_filename` | `c.lmx_base_sobol_readonly_char_e1e8393f87` | [in] the output filename. |
+| `m` | `int` | [in] the spatial dimension. |
+| `n` | `int` | [in] the number of points. |
+| `table` | `c.lmx_base_sobol_double_0738b3c8e5` | [in] the table data. |
 
 ```c
 void lmx_sobol_r8mat_write ( const char * output_filename , int m , int n , double table [ ] )
@@ -492,17 +478,15 @@ void lmx_sobol_r8mat_write ( const char * output_filename , int m , int n , doub
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lmx_sobol_r8mat_write`](../random.lm2#L3026):**
 
 ```lm2
-random\sobol\lmx_sobol_r8mat_write(output_filename := input_output_filename; m := input_m; n := input_n; table := input_table)
+random\sobol\lmx_sobol_r8mat_write(input_output_filename input_m input_n input_table)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sobol.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L28)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sobol.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L28) · [sobol_c99.c:28374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L28374) · [sobol_c99.c:28376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L28376) · [sobol_c99.c:28372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L28372) · [sobol_c99.c:28378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L28378)
 
 
 <a id="method-capi_336debb95638c716"></a>
@@ -510,9 +494,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dim_num` | `int` | Parameter of the source C declaration. |
+| `dim_num` | `int` | [in] the spatial dimension. Only values of 1 through 13 will result in useful responses. |
 
 ```c
 int lmx_sobol_tau_sobol ( int dim_num )
@@ -520,14 +504,12 @@ int lmx_sobol_tau_sobol ( int dim_num )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_sobol_tau_sobol`](../random.lm2#L2957):**
 
 ```lm2
-random\sobol\lmx_sobol_tau_sobol(dim_num := input_dim_num)
+random\sobol\lmx_sobol_tau_sobol(input_dim_num)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sobol.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L30)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sobol.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L30) · [sobol_c99.c:28468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L28468)

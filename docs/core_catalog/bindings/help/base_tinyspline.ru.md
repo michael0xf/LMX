@@ -4,16 +4,18 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_aefed93ad97c6831"></a>
 ## `ts_arr_fill`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arr` | `tsReal *` | [in] array, который необходимо заполнить. |
+| `arr` | `@c.tsReal` | [in] array, который необходимо заполнить. |
 | `num` | `size_t` | [in] Длина заполнения. |
-| `val` | `tsReal` | [in] Значение для заполнения в `arr.`. |
+| `val` | `c.tsReal` | [in] Значение для заполнения в `arr.`. |
 
 ```c
 void TINYSPLINE_API ts_arr_fill ( tsReal * arr , size_t num , tsReal val )
@@ -23,10 +25,10 @@ void TINYSPLINE_API ts_arr_fill ( tsReal * arr , size_t num , tsReal val )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ts_arr_fill`](../math.lm2#L36913):**
 
 ```lm2
-math\spline\tinyspline\ts_arr_fill(arr := input_arr; num := input_num; val := input_val)
+math\spline\tinyspline\ts_arr_fill(input_arr input_num input_val)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -39,14 +41,14 @@ math\spline\tinyspline\ts_arr_fill(arr := input_arr; num := input_num; val := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s1` | `const tsBSpline *` | [in] Сплайн, который необходимо совместить с `s2.`. |
-| `s2` | `const tsBSpline *` | [in] Сплайн, который необходимо совместить с `s1.`. |
-| `epsilon` | `tsReal` | [in] alignment сплайна зависит от угла наклона. Этот parameter используется в ::ts_bspline_elevate_degree для проверки того, являются ли две контрольные точки, `p1` и `p2`, "equal", то есть расстояние между `p1` и `p2` меньше или равно `epsilon.`. Допустимое значение по умолчанию: ::TS_POINT_EPSILON. |
-| `s1_out` | `tsBSpline *` | [out] Согласованная версия `s1.`. |
-| `s2_out` | `tsBSpline *` | [out] Согласованная версия `s2.`. |
-| `status` | `tsStatus *` | [out] Статус этой function. Может быть NULL. |
+| `s1` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, который необходимо совместить с `s2.`. |
+| `s2` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, который необходимо совместить с `s1.`. |
+| `epsilon` | `c.tsReal` | [in] alignment сплайна зависит от угла наклона. Этот parameter используется в ::ts_bspline_elevate_degree для проверки того, являются ли две контрольные точки, `p1` и `p2`, "equal", то есть расстояние между `p1` и `p2` меньше или равно `epsilon.`. Допустимое значение по умолчанию: ::TS_POINT_EPSILON. |
+| `s1_out` | `@c.tsBSpline` | [out] Согласованная версия `s1.`. |
+| `s2_out` | `@c.tsBSpline` | [out] Согласованная версия `s2.`. |
+| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
 
 ```c
 tsError TINYSPLINE_API ts_bspline_align ( const tsBSpline * s1 , const tsBSpline * s2 , tsReal epsilon , tsBSpline * s1_out , tsBSpline * s2_out , tsStatus * status )
@@ -57,10 +59,10 @@ tsError TINYSPLINE_API ts_bspline_align ( const tsBSpline * s1 , const tsBSpline
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если не удалось выделить memory.
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_align`](../math.lm2#L36030):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_align(s1 := input_s1; s2 := input_s2; epsilon := input_epsilon; s1_out := input_s1_out; s2_out := input_s2_out; status := input_status)
+math\spline\tinyspline\ts_bspline_align(input_s1 input_s2 input_epsilon input_s1_out input_s2_out input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -73,17 +75,17 @@ math\spline\tinyspline\ts_bspline_align(s1 := input_s1; s2 := input_s2; epsilon 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `const tsBSpline *` | [in] Сплайн для оценки |
-| `value` | `tsReal` | [in] Значение (укажите на компонент `index`), которое нужно найти. |
-| `epsilon` | `tsReal` | [in] Максимальное расстояние (включительно). |
+| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн для оценки |
+| `value` | `c.tsReal` | [in] Значение (укажите на компонент `index`), которое нужно найти. |
+| `epsilon` | `c.tsReal` | [in] Максимальное расстояние (включительно). |
 | `persnickety` | `int` | [in] Указывает, следует ли возвращать TS_NO_RESULT, если нет точки P, удовлетворяющей условию расстояния (!= 0 для включения, == 0 для отключения). Если отключено, возвращается лучшая точка подгонки. |
 | `index` | `size_t` | [in] Компонент точки. |
 | `ascending` | `int` | [in] Указывает, сортируются ли контрольные точки `spline` в восходящем (!= 0) или в нисходящем (== 0) порядке в компоненте `index.`. |
 | `max_iter` | `size_t` | [in] Максимальное количество итераций (30 — разумное значение по умолчанию). |
-| `net` | `tsDeBoorNet *` | [out] Выходной parameter. |
-| `status` | `tsStatus *` | [out] Статус этой function. Может быть NULL. |
+| `net` | `@c.tsDeBoorNet` | [out] Выходной parameter. |
+| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
 
 ```c
 tsError TINYSPLINE_API ts_bspline_bisect ( const tsBSpline * spline , tsReal value , tsReal epsilon , int persnickety , size_t index , int ascending , size_t max_iter , tsDeBoorNet * net , tsStatus * status )
@@ -105,10 +107,10 @@ TS_NO_RESULT
 Если `persnickety` включен (!= 0) и нет точки P, удовлетворяющей условию расстояния.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_bisect`](../math.lm2#L36062):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_bisect(spline := input_spline; value := input_value; epsilon := input_epsilon; persnickety := input_persnickety; index := input_index; ascending := input_ascending; max_iter := input_max_iter; net := input_net; status := input_status)
+math\spline\tinyspline\ts_bspline_bisect(input_spline input_value input_epsilon input_persnickety input_index input_ascending input_max_iter input_net input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -121,13 +123,13 @@ math\spline\tinyspline\ts_bspline_bisect(spline := input_spline; value := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `const tsBSpline *` | [in] Сплайн для запроса. |
-| `knots` | `const tsReal *` | [in] Узлы для оценки `spline`. |
+| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн для запроса. |
+| `knots` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Узлы для оценки `spline`. |
 | `num` | `size_t` | [in] Количество узлов в `knots.` |
-| `lengths` | `tsReal *` | [out] Суммарная длина хорд. <tt>lengths[i]</tt> — длина \p сплайна в узле <tt>i</tt> (<tt>knots[i]</tt>). |
-| `status` | `tsStatus *` | [out] Статус этой function. Может быть NULL. |
+| `lengths` | `@c.tsReal` | [out] Суммарная длина хорд. <tt>lengths[i]</tt> — длина \p сплайна в узле <tt>i</tt> (<tt>knots[i]</tt>). |
+| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
 
 ```c
 tsError TINYSPLINE_API ts_bspline_chord_lengths ( const tsBSpline * spline , const tsReal * knots , size_t num , tsReal * lengths , tsStatus * status )
@@ -143,10 +145,10 @@ TS_MALLOC Если не удалось выделить memory.
 
 pre: `knots` и `lengths` имеют длину `num.`.
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_chord_lengths`](../math.lm2#L36002):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_chord_lengths(spline := input_spline; knots := input_knots; num := input_num; lengths := input_lengths; status := input_status)
+math\spline\tinyspline\ts_bspline_chord_lengths(input_spline input_knots input_num input_lengths input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -159,14 +161,14 @@ math\spline\tinyspline\ts_bspline_chord_lengths(spline := input_spline; knots :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `const tsBSpline *` | [in] Сплайн для запроса. |
-| `knots` | `const tsReal *` | [in] Узлы для запроса `spline`. |
+| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн для запроса. |
+| `knots` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Узлы для запроса `spline`. |
 | `num` | `size_t` | [in] Количество элементов в `knots` и `frames.` Может быть `0.` |
 | `has_first_normal` | `int` | [in] Указывает, следует ли использовать нормаль первого элемента `frames` в качестве начального значения для алгоритма. Если `0`, начальная нормаль определяется на основе тангенса `spline` к `knots`[0]. . Обратите внимание, что если значение argument не `0`, то вызывающий объект должен убедиться, что предоставленная нормаль действительна. function только нормализует предоставленное значение. |
-| `frames` | `tsFrame *` | [in, out] Сохраняет вычисленные frame. |
-| `status` | `tsStatus *` | [out] Статус этой function. Может быть NULL. |
+| `frames` | `@c.tsFrame` | [in, out] Сохраняет вычисленные frame. |
+| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
 
 ```c
 tsError TINYSPLINE_API ts_bspline_compute_rmf ( const tsBSpline * spline , const tsReal * knots , size_t num , int has_first_normal , tsFrame * frames , tsStatus * status )
@@ -183,10 +185,10 @@ TS_MALLOC Если не удалось выделить memory.
 
 pre: `knots` и `frames` имеют записи `num`.
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_compute_rmf`](../math.lm2#L35937):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_compute_rmf(spline := input_spline; knots := input_knots; num := input_num; has_first_normal := input_has_first_normal; frames := input_frames; status := input_status)
+math\spline\tinyspline\ts_bspline_compute_rmf(input_spline input_knots input_num input_has_first_normal input_frames input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -199,12 +201,12 @@ math\spline\tinyspline\ts_bspline_compute_rmf(spline := input_spline; knots := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `const tsBSpline *` | [in] Сплайн, возвращающий pointer на контрольную точку `index`. |
+| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, возвращающий pointer на контрольную точку `index`. |
 | `index` | `size_t` | [in] index возвращаемой контрольной точки, отсчитываемый от нуля. |
-| `ctrlp` | `const tsReal * *` | [out] pointer на контрольную точку `spline` по адресу `index.`. |
-| `status` | `tsStatus *` | [out] Статус этой function. Может быть NULL. |
+| `ctrlp` | `c.lmx_base_tinyspline_readonly_tsReal_cca051a663` | [out] pointer на контрольную точку `spline` по адресу `index.`. |
+| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
 
 ```c
 tsError TINYSPLINE_API ts_bspline_control_point_at_ptr ( const tsBSpline * spline , size_t index , const tsReal * * ctrlp , tsStatus * status )
@@ -215,10 +217,10 @@ tsError TINYSPLINE_API ts_bspline_control_point_at_ptr ( const tsBSpline * splin
 **Результат:** TS_SUCCESS Об успехе.
 TS_INDEX_ERROR Если `index` находится вне диапазона.
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_control_point_at_ptr`](../math.lm2#L36310):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_control_point_at_ptr(spline := input_spline; index := input_index; ctrlp := input_ctrlp; status := input_status)
+math\spline\tinyspline\ts_bspline_control_point_at_ptr(input_spline input_index input_ctrlp input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -231,11 +233,11 @@ math\spline\tinyspline\ts_bspline_control_point_at_ptr(spline := input_spline; i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `const tsBSpline *` | [in] Сплайн, контрольные точки которого считываются. |
-| `ctrlp` | `tsReal * *` | [out] Выходной array. `Note`: Клиент несет ответственность за освобождение выделенной memory после использования. |
-| `status` | `tsStatus *` | [out] Статус этой function. Может быть NULL. |
+| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, контрольные точки которого считываются. |
+| `ctrlp` | `@@c.tsReal` | [out] Выходной array. `Note`: Клиент несет ответственность за освобождение выделенной memory после использования. |
+| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
 
 ```c
 tsError TINYSPLINE_API ts_bspline_control_points ( const tsBSpline * spline , tsReal * * ctrlp , tsStatus * status )
@@ -246,10 +248,10 @@ tsError TINYSPLINE_API ts_bspline_control_points ( const tsBSpline * spline , ts
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_control_points`](../math.lm2#L36258):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_control_points(spline := input_spline; ctrlp := input_ctrlp; status := input_status)
+math\spline\tinyspline\ts_bspline_control_points(input_spline input_ctrlp input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -262,9 +264,9 @@ math\spline\tinyspline\ts_bspline_control_points(spline := input_spline; ctrlp :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `const tsBSpline *` | [in] Сплайн, для которого возвращается pointer на array контрольных точек. |
+| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, для которого возвращается pointer на array контрольных точек. |
 
 ```c
 const tsReal TINYSPLINE_API * ts_bspline_control_points_ptr ( const tsBSpline * spline )
@@ -274,10 +276,10 @@ const tsReal TINYSPLINE_API * ts_bspline_control_points_ptr ( const tsBSpline * 
 
 **Результат:** pointer на array контрольных точек `spline.`.
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_control_points_ptr`](../math.lm2#L35643):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_control_points_ptr(spline := input_spline)
+math\spline\tinyspline\ts_bspline_control_points_ptr(input_spline)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -290,11 +292,11 @@ math\spline\tinyspline\ts_bspline_control_points_ptr(spline := input_spline)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const tsBSpline *` | [in] Сплайн для глубокого копирования. |
-| `dest` | `tsBSpline *` | [out] Выходной сплайн. |
-| `status` | `tsStatus *` | [out] Статус этой function. Может быть NULL. |
+| `src` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн для глубокого копирования. |
+| `dest` | `@c.tsBSpline` | [out] Выходной сплайн. |
+| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
 
 ```c
 tsError TINYSPLINE_API ts_bspline_copy ( const tsBSpline * src , tsBSpline * dest , tsStatus * status )
@@ -307,10 +309,10 @@ tsError TINYSPLINE_API ts_bspline_copy ( const tsBSpline * src , tsBSpline * des
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_copy`](../math.lm2#L36227):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_copy(src := input_src; dest := input_dest; status := input_status)
+math\spline\tinyspline\ts_bspline_copy(input_src input_dest input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -323,9 +325,9 @@ math\spline\tinyspline\ts_bspline_copy(src := input_src; dest := input_dest; sta
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `const tsBSpline *` | [in] Сплайн, степень которого считывается. |
+| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, степень которого считывается. |
 
 ```c
 size_t TINYSPLINE_API ts_bspline_degree ( const tsBSpline * spline )
@@ -335,10 +337,10 @@ size_t TINYSPLINE_API ts_bspline_degree ( const tsBSpline * spline )
 
 **Результат:** Степень `spline.`
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_degree`](../math.lm2#L35663):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_degree(spline := input_spline)
+math\spline\tinyspline\ts_bspline_degree(input_spline)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -351,13 +353,13 @@ math\spline\tinyspline\ts_bspline_degree(spline := input_spline)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `const tsBSpline *` | [in] Сплайн, который необходимо вывести. |
+| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, который необходимо вывести. |
 | `n` | `size_t` | [in] Количество дериваций. |
-| `epsilon` | `tsReal` | [in] Максимальное расстояние между точками разрыва. Если отрицательное значение, разрыв игнорируется и производная вычисляется на основе первого результата соответствующего ::tsDeBoorNet. |
-| `deriv` | `tsBSpline *` | [out] Производное от `spline.` |
-| `status` | `tsStatus *` | [out] Статус этой function. Может быть NULL. |
+| `epsilon` | `c.tsReal` | [in] Максимальное расстояние между точками разрыва. Если отрицательное значение, разрыв игнорируется и производная вычисляется на основе первого результата соответствующего ::tsDeBoorNet. |
+| `deriv` | `@c.tsBSpline` | [out] Производное от `spline.` |
+| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
 
 ```c
 tsError TINYSPLINE_API ts_bspline_derive ( const tsBSpline * spline , size_t n , tsReal epsilon , tsBSpline * deriv , tsStatus * status )
@@ -382,10 +384,10 @@ TS_UNDERIVABLE Если `spline` разрывается во внутренне�
 TS_MALLOC
 Если выделение memory не удалось.
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_derive`](../math.lm2#L36358):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_derive(spline := input_spline; n := input_n; epsilon := input_epsilon; deriv := input_deriv; status := input_status)
+math\spline\tinyspline\ts_bspline_derive(input_spline input_n input_epsilon input_deriv input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -398,9 +400,9 @@ math\spline\tinyspline\ts_bspline_derive(spline := input_spline; n := input_n; e
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `const tsBSpline *` | [in] Сплайн, размер которого считывается. |
+| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, размер которого считывается. |
 
 ```c
 size_t TINYSPLINE_API ts_bspline_dimension ( const tsBSpline * spline )
@@ -410,10 +412,10 @@ size_t TINYSPLINE_API ts_bspline_dimension ( const tsBSpline * spline )
 
 **Результат:** Размер `spline` (>= 1).
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_dimension`](../math.lm2#L35671):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_dimension(spline := input_spline)
+math\spline\tinyspline\ts_bspline_dimension(input_spline)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -426,11 +428,11 @@ math\spline\tinyspline\ts_bspline_dimension(spline := input_spline)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `const tsBSpline *` | [in] Сплайн для запроса. |
-| `min` | `tsReal *` | [out] Нижняя граница домена `spline.`. |
-| `max` | `tsReal *` | [out] Верхняя граница домена `spline.`. |
+| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн для запроса. |
+| `min` | `@c.tsReal` | [out] Нижняя граница домена `spline.`. |
+| `max` | `@c.tsReal` | [out] Верхняя граница домена `spline.`. |
 
 ```c
 void TINYSPLINE_API ts_bspline_domain ( const tsBSpline * spline , tsReal * min , tsReal * max )
@@ -440,10 +442,10 @@ void TINYSPLINE_API ts_bspline_domain ( const tsBSpline * spline , tsReal * min 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_domain`](../math.lm2#L36241):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_domain(spline := input_spline; min := input_min; max := input_max)
+math\spline\tinyspline\ts_bspline_domain(input_spline input_min input_max)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -456,13 +458,13 @@ math\spline\tinyspline\ts_bspline_domain(spline := input_spline; min := input_mi
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `const tsBSpline *` | [in] Сплайн, который необходимо поднять. |
+| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, который необходимо поднять. |
 | `amount` | `size_t` | [in] Как часто повышать градус `spline.` |
-| `epsilon` | `tsReal` | [in] Чтобы повысить степень сплайна, его необходимо разложить на последовательность кривых Безье (см. ::ts_bspline_to_beziers). После повышения уровня точки разделения кривых Безье снова объединяются. Этот parameter используется для различения точек разделения процесса декомпозиции и точек разрыва, которые следует сохранить. Подходящим значением по умолчанию является::TS_POINT_EPSILON. Если значение отрицательное, результирующий сплайн `elevated` образует последовательность кривых Безье. |
-| `elevated` | `tsBSpline *` | [out] Приподнятый сплайн. |
-| `status` | `tsStatus *` | [out] Статус этой function. Может быть NULL. |
+| `epsilon` | `c.tsReal` | [in] Чтобы повысить степень сплайна, его необходимо разложить на последовательность кривых Безье (см. ::ts_bspline_to_beziers). После повышения уровня точки разделения кривых Безье снова объединяются. Этот parameter используется для различения точек разделения процесса декомпозиции и точек разрыва, которые следует сохранить. Подходящим значением по умолчанию является::TS_POINT_EPSILON. Если значение отрицательное, результирующий сплайн `elevated` образует последовательность кривых Безье. |
+| `elevated` | `@c.tsBSpline` | [out] Приподнятый сплайн. |
+| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
 
 ```c
 tsError TINYSPLINE_API ts_bspline_elevate_degree ( const tsBSpline * spline , size_t amount , tsReal epsilon , tsBSpline * elevated , tsStatus * status )
@@ -473,10 +475,10 @@ tsError TINYSPLINE_API ts_bspline_elevate_degree ( const tsBSpline * spline , si
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если не удалось выделить memory.
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_elevate_degree`](../math.lm2#L36335):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_elevate_degree(spline := input_spline; amount := input_amount; epsilon := input_epsilon; elevated := input_elevated; status := input_status)
+math\spline\tinyspline\ts_bspline_elevate_degree(input_spline input_amount input_epsilon input_elevated input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -489,13 +491,13 @@ math\spline\tinyspline\ts_bspline_elevate_degree(spline := input_spline; amount 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `const tsBSpline *` | [in] Сплайн для запроса. |
+| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн для запроса. |
 | `num` | `size_t` | [in] Количество узлов в `knots.` |
-| `knots` | `tsReal *` | [out] Сохраняет сгенерированную последовательность узлов. |
+| `knots` | `@c.tsReal` | [out] Сохраняет сгенерированную последовательность узлов. |
 | `num_samples` | `size_t` | [in] Количество узлов, подлежащих выборке для «перепараметризации по длине дуги». |
-| `status` | `tsStatus *` | [out] Статус этой function. Может быть NULL. |
+| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
 
 ```c
 tsError TINYSPLINE_API ts_bspline_equidistant_knot_seq ( const tsBSpline * spline , size_t num , tsReal * knots , size_t num_samples , tsStatus * status )
@@ -508,10 +510,10 @@ function быстрого доступа для ::ts_chord_lengths_equidistant_k
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если не удалось выделить memory.
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_equidistant_knot_seq`](../math.lm2#L36435):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_equidistant_knot_seq(spline := input_spline; num := input_num; knots := input_knots; num_samples := input_num_samples; status := input_status)
+math\spline\tinyspline\ts_bspline_equidistant_knot_seq(input_spline input_num input_knots input_num_samples input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -524,12 +526,12 @@ math\spline\tinyspline\ts_bspline_equidistant_knot_seq(spline := input_spline; n
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `const tsBSpline *` | [in] Сплайн для оценки. |
-| `knot` | `tsReal` | [in] Узел для оценки `spline`. |
-| `net` | `tsDeBoorNet *` | [out] Сохраняет результат оценки. |
-| `status` | `tsStatus *` | [out] Статус этой function. Может быть NULL. |
+| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн для оценки. |
+| `knot` | `c.tsReal` | [in] Узел для оценки `spline`. |
+| `net` | `@c.tsDeBoorNet` | [out] Сохраняет результат оценки. |
+| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
 
 ```c
 tsError TINYSPLINE_API ts_bspline_eval ( const tsBSpline * spline , tsReal knot , tsDeBoorNet * net , tsStatus * status )
@@ -542,10 +544,10 @@ TS_U_UNDEFINED Если `spline` не определен в `knot.`
 TS_MALLOC
 Если выделение memory не удалось.
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_eval`](../math.lm2#L36126):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_eval(spline := input_spline; knot := input_knot; net := input_net; status := input_status)
+math\spline\tinyspline\ts_bspline_eval(input_spline input_knot input_net input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -558,13 +560,13 @@ math\spline\tinyspline\ts_bspline_eval(spline := input_spline; knot := input_kno
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `const tsBSpline *` | [in] Сплайн для оценки. |
-| `knots` | `const tsReal *` | [in] Значения узла для оценки. |
+| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн для оценки. |
+| `knots` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Значения узла для оценки. |
 | `num` | `size_t` | [in] Количество узлов в `us.` |
-| `points` | `tsReal * *` | [out] Выходной parameter. |
-| `status` | `tsStatus *` | [out] Статус этой function. Может быть NULL. |
+| `points` | `@@c.tsReal` | [out] Выходной parameter. |
+| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
 
 ```c
 tsError TINYSPLINE_API ts_bspline_eval_all ( const tsBSpline * spline , const tsReal * knots , size_t num , tsReal * * points , tsStatus * status )
@@ -579,10 +581,10 @@ TS_U_UNDEFINED Если `spline` не определен ни в одном из
 TS_MALLOC
 Если выделение memory не удалось.
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_eval_all`](../math.lm2#L35960):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_eval_all(spline := input_spline; knots := input_knots; num := input_num; points := input_points; status := input_status)
+math\spline\tinyspline\ts_bspline_eval_all(input_spline input_knots input_num input_points input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -595,9 +597,9 @@ math\spline\tinyspline\ts_bspline_eval_all(spline := input_spline; knots := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `tsBSpline *` | [out] Сплайн, который будет выпущен. |
+| `spline` | `@c.tsBSpline` | [out] Сплайн, который будет выпущен. |
 
 ```c
 void TINYSPLINE_API ts_bspline_free ( tsBSpline * spline )
@@ -607,10 +609,10 @@ void TINYSPLINE_API ts_bspline_free ( tsBSpline * spline )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_free`](../math.lm2#L36968):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_free(spline := input_spline)
+math\spline\tinyspline\ts_bspline_free(input_spline)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -633,7 +635,7 @@ tsBSpline TINYSPLINE_API ts_bspline_init ( void )
 
 **Результат:** Новый сплайн, данные которого указывают на NULL.
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_init`](../math.lm2#L36948):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_init()
@@ -649,14 +651,14 @@ math\spline\tinyspline\ts_bspline_init()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `const tsBSpline *` | [in] Сплайн, в который `knot` вставлен `num` раз. |
-| `knot` | `tsReal` | [in] Узел, который нужно вставить. |
+| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, в который `knot` вставлен `num` раз. |
+| `knot` | `c.tsReal` | [in] Узел, который нужно вставить. |
 | `num` | `size_t` | [in] Количество вставок. |
-| `result` | `tsBSpline *` | [out] Выходной сплайн. |
-| `k` | `size_t *` | [out] Сохраняет последний index `knot` в `result.`. |
-| `status` | `tsStatus *` | Статус этой function. Может быть NULL. |
+| `result` | `@c.tsBSpline` | [out] Выходной сплайн. |
+| `k` | `@size_t` | [out] Сохраняет последний index `knot` в `result.`. |
+| `status` | `@c.tsStatus` | Статус этой function. Может быть NULL. |
 
 ```c
 tsError TINYSPLINE_API ts_bspline_insert_knot ( const tsBSpline * spline , tsReal knot , size_t num , tsBSpline * result , size_t * k , tsStatus * status )
@@ -671,10 +673,10 @@ TS_MULTIPLICITY
 TS_MALLOC
 Если выделение memory не удалось.
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_insert_knot`](../math.lm2#L36194):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_insert_knot(spline := input_spline; knot := input_knot; num := input_num; result := input_result; k := input_k; status := input_status)
+math\spline\tinyspline\ts_bspline_insert_knot(input_spline input_knot input_num input_result input_k input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -687,17 +689,17 @@ math\spline\tinyspline\ts_bspline_insert_knot(spline := input_spline; knot := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `points` | `const tsReal *` | [in] Точки для интерполяции. |
+| `points` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Точки для интерполяции. |
 | `num_points` | `size_t` | [in] Число точек в `points.`. Если `1`, создается кубическая точка (т. е. сплайн с четырьмя одинаковыми контрольными точками). |
 | `dimension` | `size_t` | [in] Размерность точек. |
-| `alpha` | `tsReal` | [in] Параметризация узла: 0 => равномерный, 0.5 => центростремительный, 1 => хордальный. Входное значение ограничено доменом [0, 1]. |
-| `first` | `const tsReal *` | [in] Первая контрольная точка последовательности catmull-rom. Если NULL, соответствующая точка создается на основе первых двух точек в |
-| `last` | `const tsReal *` | [in] Последняя контрольная точка последовательности catmull-rom. Если NULL, соответствующая точка создается на основе двух последних точек в |
-| `epsilon` | `tsReal` | [in] Максимальное расстояние между точками с координатами "same". То есть, если расстояние между соседними точками меньше или равно |
-| `spline` | `tsBSpline *` | [out] Интерполированный сплайн. |
-| `status` | `tsStatus *` | [out] Статус этой function. Может быть NULL. |
+| `alpha` | `c.tsReal` | [in] Параметризация узла: 0 => равномерный, 0.5 => центростремительный, 1 => хордальный. Входное значение ограничено доменом [0, 1]. |
+| `first` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Первая контрольная точка последовательности catmull-rom. Если NULL, соответствующая точка создается на основе первых двух точек в |
+| `last` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Последняя контрольная точка последовательности catmull-rom. Если NULL, соответствующая точка создается на основе двух последних точек в |
+| `epsilon` | `c.tsReal` | [in] Максимальное расстояние между точками с координатами "same". То есть, если расстояние между соседними точками меньше или равно |
+| `spline` | `@c.tsBSpline` | [out] Интерполированный сплайн. |
+| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
 
 ```c
 tsError TINYSPLINE_API ts_bspline_interpolate_catmull_rom ( const tsReal * points , size_t num_points , size_t dimension , tsReal alpha , const tsReal * first , const tsReal * last , tsReal epsilon , tsBSpline * spline , tsStatus * status )
@@ -716,10 +718,10 @@ TS_NUM_POINTS
 TS_MALLOC
 Если выделение memory не удалось.
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_interpolate_catmull_rom`](../math.lm2#L36723):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_interpolate_catmull_rom(points := input_points; num_points := input_num_points; dimension := input_dimension; alpha := input_alpha; first := input_first; last := input_last; epsilon := input_epsilon; spline := input_spline; status := input_status)
+math\spline\tinyspline\ts_bspline_interpolate_catmull_rom(input_points input_num_points input_dimension input_alpha input_first input_last input_epsilon input_spline input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -732,13 +734,13 @@ math\spline\tinyspline\ts_bspline_interpolate_catmull_rom(points := input_points
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `points` | `const tsReal *` | [in] Точки для интерполяции. |
+| `points` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Точки для интерполяции. |
 | `num_points` | `size_t` | [in] Число точек в `points.`. Если `1`, создается кубическая точка (т. е. сплайн с четырьмя одинаковыми контрольными точками). |
 | `dimension` | `size_t` | [in] Размерность точек. |
-| `spline` | `tsBSpline *` | [out] Интерполированный сплайн. |
-| `status` | `tsStatus *` | [out] Статус этой function. Может быть NULL. |
+| `spline` | `@c.tsBSpline` | [out] Интерполированный сплайн. |
+| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
 
 ```c
 tsError TINYSPLINE_API ts_bspline_interpolate_cubic_natural ( const tsReal * points , size_t num_points , size_t dimension , tsBSpline * spline , tsStatus * status )
@@ -765,10 +767,10 @@ TS_NUM_POINTS
 TS_MALLOC
 Если выделение memory не удалось.
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_interpolate_cubic_natural`](../math.lm2#L36745):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_interpolate_cubic_natural(points := input_points; num_points := input_num_points; dimension := input_dimension; spline := input_spline; status := input_status)
+math\spline\tinyspline\ts_bspline_interpolate_cubic_natural(input_points input_num_points input_dimension input_spline input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -781,12 +783,12 @@ math\spline\tinyspline\ts_bspline_interpolate_cubic_natural(points := input_poin
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `const tsBSpline *` | [in] Сплайн для запроса. |
-| `epsilon` | `tsReal` | [in] Максимальное расстояние. |
-| `closed` | `int *` | [out] Выходной parameter. 1, если истинно, 0 в противном случае. |
-| `status` | `tsStatus *` | [out] Статус этой function. Может быть NULL. |
+| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн для запроса. |
+| `epsilon` | `c.tsReal` | [in] Максимальное расстояние. |
+| `closed` | `@int` | [out] Выходной parameter. 1, если истинно, 0 в противном случае. |
+| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
 
 ```c
 tsError TINYSPLINE_API ts_bspline_is_closed ( const tsBSpline * spline , tsReal epsilon , int * closed , tsStatus * status )
@@ -797,10 +799,10 @@ tsError TINYSPLINE_API ts_bspline_is_closed ( const tsBSpline * spline , tsReal 
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_is_closed`](../math.lm2#L36168):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_is_closed(spline := input_spline; epsilon := input_epsilon; closed := input_closed; status := input_status)
+math\spline\tinyspline\ts_bspline_is_closed(input_spline input_epsilon input_closed input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -813,12 +815,12 @@ math\spline\tinyspline\ts_bspline_is_closed(spline := input_spline; epsilon := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `const tsBSpline *` | [in] Сплайн, узел которого читается по адресу `index.`. |
+| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, узел которого читается по адресу `index.`. |
 | `index` | `size_t` | [in] Нулевой index считываемого узла. |
-| `knot` | `tsReal *` | [out] Выходное значение. |
-| `status` | `tsStatus *` | [out] Статус этой function. Может быть NULL. |
+| `knot` | `@c.tsReal` | [out] Выходное значение. |
+| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
 
 ```c
 tsError TINYSPLINE_API ts_bspline_knot_at ( const tsBSpline * spline , size_t index , tsReal * knot , tsStatus * status )
@@ -829,10 +831,10 @@ tsError TINYSPLINE_API ts_bspline_knot_at ( const tsBSpline * spline , size_t in
 **Результат:** TS_SUCCESS Об успехе.
 TS_INDEX_ERROR Если `index` находится вне диапазона.
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_knot_at`](../math.lm2#L36413):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_knot_at(spline := input_spline; index := input_index; knot := input_knot; status := input_status)
+math\spline\tinyspline\ts_bspline_knot_at(input_spline input_index input_knot input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -845,11 +847,11 @@ math\spline\tinyspline\ts_bspline_knot_at(spline := input_spline; index := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `const tsBSpline *` | [in] Сплайн, узлы которого считываются. |
-| `knots` | `tsReal * *` | [out] Выходной array. `Note`: Клиент несет ответственность за освобождение выделенной memory после использования. |
-| `status` | `tsStatus *` | [out] Статус этой function. Может быть NULL. |
+| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, узлы которого считываются. |
+| `knots` | `@@c.tsReal` | [out] Выходной array. `Note`: Клиент несет ответственность за освобождение выделенной memory после использования. |
+| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
 
 ```c
 tsError TINYSPLINE_API ts_bspline_knots ( const tsBSpline * spline , tsReal * * knots , tsStatus * status )
@@ -860,10 +862,10 @@ tsError TINYSPLINE_API ts_bspline_knots ( const tsBSpline * spline , tsReal * * 
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_knots`](../math.lm2#L36274):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_knots(spline := input_spline; knots := input_knots; status := input_status)
+math\spline\tinyspline\ts_bspline_knots(input_spline input_knots input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -876,9 +878,9 @@ math\spline\tinyspline\ts_bspline_knots(spline := input_spline; knots := input_k
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `const tsBSpline *` | [in] Сплайн, для которого возвращается pointer на вектор узла. |
+| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, для которого возвращается pointer на вектор узла. |
 
 ```c
 const tsReal TINYSPLINE_API * ts_bspline_knots_ptr ( const tsBSpline * spline )
@@ -888,10 +890,10 @@ const tsReal TINYSPLINE_API * ts_bspline_knots_ptr ( const tsBSpline * spline )
 
 **Результат:** pointer на вектор узла `spline.`
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_knots_ptr`](../math.lm2#L35652):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_knots_ptr(spline := input_spline)
+math\spline\tinyspline\ts_bspline_knots_ptr(input_spline)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -904,9 +906,9 @@ math\spline\tinyspline\ts_bspline_knots_ptr(spline := input_spline)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `const tsBSpline *` | [in] Сплайн, длина которого считывается из array контрольных точек. |
+| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, длина которого считывается из array контрольных точек. |
 
 ```c
 size_t TINYSPLINE_API ts_bspline_len_control_points ( const tsBSpline * spline )
@@ -916,10 +918,10 @@ size_t TINYSPLINE_API ts_bspline_len_control_points ( const tsBSpline * spline )
 
 **Результат:** Длина array контрольных точек `spline.`.
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_len_control_points`](../math.lm2#L35678):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_len_control_points(spline := input_spline)
+math\spline\tinyspline\ts_bspline_len_control_points(input_spline)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -932,11 +934,11 @@ math\spline\tinyspline\ts_bspline_len_control_points(spline := input_spline)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `const char *` | [in] Путь к файлу JSON, который необходимо загрузить. |
-| `spline` | `tsBSpline *` | [out] Выходной сплайн. |
-| `status` | `tsStatus *` | [ou] Статус этой function. Может быть NULL. |
+| `path` | `c.lmx_base_tinyspline_readonly_char_dc91cf4635` | [in] Путь к файлу JSON, который необходимо загрузить. |
+| `spline` | `@c.tsBSpline` | [out] Выходной сплайн. |
+| `status` | `@c.tsStatus` | [ou] Статус этой function. Может быть NULL. |
 
 ```c
 tsError TINYSPLINE_API ts_bspline_load ( const char * path , tsBSpline * spline , tsStatus * status )
@@ -958,10 +960,10 @@ TS_KNOTS_DECR Если вектор узла уменьшается.
 TS_MULTIPLICITY Если имеется узел кратностью больше порядка.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_load`](../math.lm2#L35884):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_load(path := input_path; spline := input_spline; status := input_status)
+math\spline\tinyspline\ts_bspline_load(input_path input_spline input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -974,14 +976,14 @@ math\spline\tinyspline\ts_bspline_load(path := input_path; spline := input_splin
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `origin` | `const tsBSpline *` | [in] Исходный сплайн. |
-| `target` | `const tsBSpline *` | [in] Целевой сплайн. |
-| `t` | `tsReal` | [in] parameter времени. Если 0, `out`  становится `origin.` Если 1, `out`  становится |
-| `epsilon` | `tsReal` | [in] Если `origin` и `target` должны быть выровнены, этот parameter передается ::ts_bspline_elevate_degree, чтобы проверить, являются ли две контрольные точки, `p1` и `p2`, "equal", то есть расстоянием между `p1` и `p2` меньше или равен `epsilon.`. Подходящим значением по умолчанию является::TS_POINT_EPSILON. |
-| `out` | `tsBSpline *` | [out] Полученный сплайн. |
-| `status` | `tsStatus *` | Параметр исходного C-объявления. |
+| `origin` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Исходный сплайн. |
+| `target` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Целевой сплайн. |
+| `t` | `c.tsReal` | [in] parameter времени. Если 0, `out`  становится `origin.` Если 1, `out`  становится |
+| `epsilon` | `c.tsReal` | [in] Если `origin` и `target` должны быть выровнены, этот parameter передается ::ts_bspline_elevate_degree, чтобы проверить, являются ли две контрольные точки, `p1` и `p2`, "equal", то есть расстоянием между `p1` и `p2` меньше или равен `epsilon.`. Подходящим значением по умолчанию является::TS_POINT_EPSILON. |
+| `out` | `@c.tsBSpline` | [out] Полученный сплайн. |
+| `status` | `@c.tsStatus` | — |
 
 ```c
 tsError TINYSPLINE_API ts_bspline_morph ( const tsBSpline * origin , const tsBSpline * target , tsReal t , tsReal epsilon , tsBSpline * out , tsStatus * status )
@@ -1002,10 +1004,10 @@ ts_bspline_morph(&origin, &target, t, ..., &morph, ...); ts_bspline_free(&morph)
 Об успехе.
 TS_MALLOC Если не удалось выделить memory.
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_morph`](../math.lm2#L35911):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_morph(origin := input_origin; target := input_target; t := input_t; epsilon := input_epsilon; out := input_out; status := input_status)
+math\spline\tinyspline\ts_bspline_morph(input_origin input_target input_t input_epsilon input_out input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1018,10 +1020,10 @@ math\spline\tinyspline\ts_bspline_morph(origin := input_origin; target := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `tsBSpline *` | [in, out] Сплайн, данные которого перемещаются в `dest.`. |
-| `dest` | `tsBSpline *` | [out] Сплайн, получающий данные `src.`. |
+| `src` | `@c.tsBSpline` | [in, out] Сплайн, данные которого перемещаются в `dest.`. |
+| `dest` | `@c.tsBSpline` | [out] Сплайн, получающий данные `src.`. |
 
 ```c
 void TINYSPLINE_API ts_bspline_move ( tsBSpline * src , tsBSpline * dest )
@@ -1031,10 +1033,10 @@ void TINYSPLINE_API ts_bspline_move ( tsBSpline * src , tsBSpline * dest )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_move`](../math.lm2#L36981):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_move(src := input_src; dest := input_dest)
+math\spline\tinyspline\ts_bspline_move(input_src input_dest)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1047,14 +1049,14 @@ math\spline\tinyspline\ts_bspline_move(src := input_src; dest := input_dest)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
 | `num_control_points` | `size_t` | [in] Количество точек управления `spline.` |
 | `dimension` | `size_t` | [in] Размер контрольных точек `spline.` |
 | `degree` | `size_t` | [in] Степень `spline.` |
-| `type` | `tsBSplineType` | [in] Как настроить вектор узла `spline.` |
-| `spline` | `tsBSpline *` | [out] Выходной сплайн. |
-| `status` | `tsStatus *` | [out] Статус этой function. Может быть NULL. |
+| `type` | `c.tsBSplineType` | [in] Как настроить вектор узла `spline.` |
+| `spline` | `@c.tsBSpline` | [out] Выходной сплайн. |
+| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
 
 ```c
 tsError TINYSPLINE_API ts_bspline_new ( size_t num_control_points , size_t dimension , size_t degree , tsBSplineType type , tsBSpline * spline , tsStatus * status )
@@ -1071,10 +1073,10 @@ TS_NUM_KNOTS
 TS_MALLOC
 Если выделение memory не удалось.
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_new`](../math.lm2#L36937):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_new(num_control_points := input_num_control_points; dimension := input_dimension; degree := input_degree; type := input_type; spline := input_spline; status := input_status)
+math\spline\tinyspline\ts_bspline_new(input_num_control_points input_dimension input_degree input_type input_spline input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1087,18 +1089,18 @@ math\spline\tinyspline\ts_bspline_new(num_control_points := input_num_control_po
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
 | `num_control_points` | `size_t` | [in] Количество точек управления `spline.` |
 | `dimension` | `size_t` | [in] Размер контрольных точек `spline.` |
 | `degree` | `size_t` | [in] Степень `spline.` |
-| `type` | `tsBSplineType` | [in] Как настроить вектор узла `spline.` |
-| `spline` | `tsBSpline *` | [out] Выходной сплайн. |
-| `status` | `tsStatus *` | [out] Статус этой function. Может быть NULL. |
+| `type` | `c.tsBSplineType` | [in] Как настроить вектор узла `spline.` |
+| `spline` | `@c.tsBSpline` | [out] Выходной сплайн. |
+| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
 | `first` | `double` | [in] Первый компонент первой контрольной точки. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 tsError TINYSPLINE_API ts_bspline_new_with_control_points ( size_t num_control_points , size_t dimension , size_t degree , tsBSplineType type , tsBSpline * spline , tsStatus * status , double first , ... )
@@ -1118,7 +1120,7 @@ TS_NUM_KNOTS
 TS_MALLOC
 Если выделение memory не удалось.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `ts_bspline_new_with_control_points`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [tinyspline.h:1133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1133) · [tinyspline.h:1170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1170)
 
@@ -1128,9 +1130,9 @@ TS_MALLOC
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `const tsBSpline *` | [in] Сплайн, количество контрольных точек которого считывается. |
+| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, количество контрольных точек которого считывается. |
 
 ```c
 size_t TINYSPLINE_API ts_bspline_num_control_points ( const tsBSpline * spline )
@@ -1140,10 +1142,10 @@ size_t TINYSPLINE_API ts_bspline_num_control_points ( const tsBSpline * spline )
 
 **Результат:** Количество точек управления `spline.`
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_num_control_points`](../math.lm2#L35685):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_num_control_points(spline := input_spline)
+math\spline\tinyspline\ts_bspline_num_control_points(input_spline)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1156,9 +1158,9 @@ math\spline\tinyspline\ts_bspline_num_control_points(spline := input_spline)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `const tsBSpline *` | [in] Сплайн, количество узлов которого считывается. |
+| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, количество узлов которого считывается. |
 
 ```c
 size_t TINYSPLINE_API ts_bspline_num_knots ( const tsBSpline * spline )
@@ -1168,10 +1170,10 @@ size_t TINYSPLINE_API ts_bspline_num_knots ( const tsBSpline * spline )
 
 **Результат:** Количество узлов `spline.`
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_num_knots`](../math.lm2#L35692):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_num_knots(spline := input_spline)
+math\spline\tinyspline\ts_bspline_num_knots(input_spline)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1184,9 +1186,9 @@ math\spline\tinyspline\ts_bspline_num_knots(spline := input_spline)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `const tsBSpline *` | [in] Сплайн, порядок которого считывается. |
+| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, порядок которого считывается. |
 
 ```c
 size_t TINYSPLINE_API ts_bspline_order ( const tsBSpline * spline )
@@ -1196,10 +1198,10 @@ size_t TINYSPLINE_API ts_bspline_order ( const tsBSpline * spline )
 
 **Результат:** Заказ `spline.`
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_order`](../math.lm2#L35699):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_order(spline := input_spline)
+math\spline\tinyspline\ts_bspline_order(input_spline)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1212,11 +1214,11 @@ math\spline\tinyspline\ts_bspline_order(spline := input_spline)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `json` | `const char *` | [in] string JSON, подлежащая анализу. |
-| `spline` | `tsBSpline *` | [out] Выходной сплайн. |
-| `status` | `tsStatus *` | [out] Статус этой function. Может быть NULL. |
+| `json` | `c.lmx_base_tinyspline_readonly_char_dc91cf4635` | [in] string JSON, подлежащая анализу. |
+| `spline` | `@c.tsBSpline` | [out] Выходной сплайн. |
+| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
 
 ```c
 tsError TINYSPLINE_API ts_bspline_parse_json ( const char * json , tsBSpline * spline , tsStatus * status )
@@ -1237,10 +1239,10 @@ TS_KNOTS_DECR Если вектор узла уменьшается.
 TS_MULTIPLICITY Если имеется узел кратностью больше порядка.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_parse_json`](../math.lm2#L35864):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_parse_json(json := input_json; spline := input_spline; status := input_status)
+math\spline\tinyspline\ts_bspline_parse_json(input_json input_spline input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1253,13 +1255,13 @@ math\spline\tinyspline\ts_bspline_parse_json(json := input_json; spline := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `const tsBSpline *` | [in] Сплайн для оценки. |
+| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн для оценки. |
 | `num` | `size_t` | [in] Количество узлов, которые необходимо сгенерировать. |
-| `points` | `tsReal * *` | [out] Выходной parameter. |
-| `actual_num` | `size_t *` | [out] Фактическое количество сгенерированных узлов. Отличается от `num` только в том случае, если |
-| `status` | `tsStatus *` | [out] Статус этой function. Может быть NULL. |
+| `points` | `@@c.tsReal` | [out] Выходной parameter. |
+| `actual_num` | `@size_t` | [out] Фактическое количество сгенерированных узлов. Отличается от `num` только в том случае, если |
+| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
 
 ```c
 tsError TINYSPLINE_API ts_bspline_sample ( const tsBSpline * spline , size_t num , tsReal * * points , size_t * actual_num , tsStatus * status )
@@ -1274,10 +1276,10 @@ tsError TINYSPLINE_API ts_bspline_sample ( const tsBSpline * spline , size_t num
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_sample`](../math.lm2#L36380):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_sample(spline := input_spline; num := input_num; points := input_points; actual_num := input_actual_num; status := input_status)
+math\spline\tinyspline\ts_bspline_sample(input_spline input_num input_points input_actual_num input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1290,11 +1292,11 @@ math\spline\tinyspline\ts_bspline_sample(spline := input_spline; num := input_nu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `const tsBSpline *` | [in] Сплайн, который необходимо сохранить. |
-| `path` | `const char *` | [in] Путь к файлу JSON. |
-| `status` | `tsStatus *` | [out] Статус этой function. Может быть NULL. |
+| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, который необходимо сохранить. |
+| `path` | `c.lmx_base_tinyspline_readonly_char_dc91cf4635` | [in] Путь к файлу JSON. |
+| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
 
 ```c
 tsError TINYSPLINE_API ts_bspline_save ( const tsBSpline * spline , const char * path , tsStatus * status )
@@ -1307,10 +1309,10 @@ TS_IO_ERROR Если при сохранении произошла ошибка
 TS_MALLOC
 Если не удалось выделить memory.
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_save`](../math.lm2#L35977):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_save(spline := input_spline; path := input_path; status := input_status)
+math\spline\tinyspline\ts_bspline_save(input_spline input_path input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1323,12 +1325,12 @@ math\spline\tinyspline\ts_bspline_save(spline := input_spline; path := input_pat
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `tsBSpline *` | [out] Сплайн, контрольная точка которого установлена в `index.`. |
+| `spline` | `@c.tsBSpline` | [out] Сплайн, контрольная точка которого установлена в `index.`. |
 | `index` | `size_t` | [in] Нулевой index устанавливаемой контрольной точки. |
-| `ctrlp` | `const tsReal *` | [in] Значение. |
-| `status` | `tsStatus *` | [out] Статус этой function. Может быть NULL. |
+| `ctrlp` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Значение. |
+| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
 
 ```c
 tsError TINYSPLINE_API ts_bspline_set_control_point_at ( tsBSpline * spline , size_t index , const tsReal * ctrlp , tsStatus * status )
@@ -1343,10 +1345,10 @@ TS_INDEX_ERROR Если `index` находится вне диапазона.
 
 предварительно:
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_set_control_point_at`](../math.lm2#L36795):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_set_control_point_at(spline := input_spline; index := input_index; ctrlp := input_ctrlp; status := input_status)
+math\spline\tinyspline\ts_bspline_set_control_point_at(input_spline input_index input_ctrlp input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1359,11 +1361,11 @@ math\spline\tinyspline\ts_bspline_set_control_point_at(spline := input_spline; i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `tsBSpline *` | [out] Сплайн, для которого заданы контрольные точки. |
-| `ctrlp` | `const tsReal *` | [in] Значение. |
-| `status` | `tsStatus *` | [out] Статус этой function. Может быть NULL. |
+| `spline` | `@c.tsBSpline` | [out] Сплайн, для которого заданы контрольные точки. |
+| `ctrlp` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Значение. |
+| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
 
 ```c
 tsError TINYSPLINE_API ts_bspline_set_control_points ( tsBSpline * spline , const tsReal * ctrlp , tsStatus * status )
@@ -1377,10 +1379,10 @@ ctrlp имеет длину ::ts_bspline_len_control_points.
 
 предварительно:
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_set_control_points`](../math.lm2#L36761):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_set_control_points(spline := input_spline; ctrlp := input_ctrlp; status := input_status)
+math\spline\tinyspline\ts_bspline_set_control_points(input_spline input_ctrlp input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1393,12 +1395,12 @@ math\spline\tinyspline\ts_bspline_set_control_points(spline := input_spline; ctr
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `tsBSpline *` | [in] Сплайн, узел которого установлен на `index.`. |
+| `spline` | `@c.tsBSpline` | [in] Сплайн, узел которого установлен на `index.`. |
 | `index` | `size_t` | [in] Нулевой index узла, который необходимо установить. |
-| `knot` | `tsReal` | [in] Значение. |
-| `status` | `tsStatus *` | [out] Статус этой function. Может быть NULL. |
+| `knot` | `c.tsReal` | [in] Значение. |
+| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
 
 ```c
 tsError TINYSPLINE_API ts_bspline_set_knot_at ( tsBSpline * spline , size_t index , tsReal knot , tsStatus * status )
@@ -1413,10 +1415,10 @@ TS_INDEX_ERROR Если `index` находится вне диапазона.
 TS_KNOTS_DECR Если установка узла `index` приводит к уменьшению вектора узла.
 TS_MULTIPLICITY Если установка узла по адресу `index` приводит к получению вектора узла, содержащего
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_set_knot_at`](../math.lm2#L36815):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_set_knot_at(spline := input_spline; index := input_index; knot := input_knot; status := input_status)
+math\spline\tinyspline\ts_bspline_set_knot_at(input_spline input_index input_knot input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1429,11 +1431,11 @@ math\spline\tinyspline\ts_bspline_set_knot_at(spline := input_spline; index := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `tsBSpline *` | [out] Сплайн, узлы которого установлены. |
-| `knots` | `const tsReal *` | [in] Значение. |
-| `status` | `tsStatus *` | [out] Статус этой function. Может быть NULL. |
+| `spline` | `@c.tsBSpline` | [out] Сплайн, узлы которого установлены. |
+| `knots` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Значение. |
+| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
 
 ```c
 tsError TINYSPLINE_API ts_bspline_set_knots ( tsBSpline * spline , const tsReal * knots , tsStatus * status )
@@ -1449,10 +1451,10 @@ TS_MULTIPLICITY Если есть узел с кратностью > заказ�
 
 предварительно:
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_set_knots`](../math.lm2#L36777):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_set_knots(spline := input_spline; knots := input_knots; status := input_status)
+math\spline\tinyspline\ts_bspline_set_knots(input_spline input_knots input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1465,15 +1467,15 @@ math\spline\tinyspline\ts_bspline_set_knots(spline := input_spline; knots := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `tsBSpline *` | [out] Сплайн, узлы которого установлены. |
-| `status` | `tsStatus *` | [out] Статус этой function. Может быть NULL. |
-| `knot0` | `tsReal` | [in] Первый узел. |
+| `spline` | `@c.tsBSpline` | [out] Сплайн, узлы которого установлены. |
+| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
+| `knot0` | `c.tsReal` | [in] Первый узел. |
 | `knot1` | `double` | [in] второй узел. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 tsError TINYSPLINE_API ts_bspline_set_knots_varargs ( tsBSpline * spline , tsStatus * status , tsReal knot0 , double knot1 , ... )
@@ -1492,7 +1494,7 @@ TS_MULTIPLICITY Если есть узел с кратностью > заказ�
 предварительно:
 ::Узлы ts_bspline_num_knots поставляются как varargs.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `ts_bspline_set_knots_varargs`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [tinyspline.h:1005](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1005) · [tinyspline.h:1033](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1033)
 
@@ -1502,9 +1504,9 @@ TS_MULTIPLICITY Если есть узел с кратностью > заказ�
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `const tsBSpline *` | [in] Сплайн, размер array контрольных точек которого считывается. |
+| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, размер array контрольных точек которого считывается. |
 
 ```c
 size_t TINYSPLINE_API ts_bspline_sof_control_points ( const tsBSpline * spline )
@@ -1514,10 +1516,10 @@ size_t TINYSPLINE_API ts_bspline_sof_control_points ( const tsBSpline * spline )
 
 **Результат:** Размер array контрольных точек `spline.`.
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_sof_control_points`](../math.lm2#L35707):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_sof_control_points(spline := input_spline)
+math\spline\tinyspline\ts_bspline_sof_control_points(input_spline)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1530,9 +1532,9 @@ math\spline\tinyspline\ts_bspline_sof_control_points(spline := input_spline)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `const tsBSpline *` | [in] Сплайн, размер array узлов которого считывается. |
+| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, размер array узлов которого считывается. |
 
 ```c
 size_t TINYSPLINE_API ts_bspline_sof_knots ( const tsBSpline * spline )
@@ -1542,10 +1544,10 @@ size_t TINYSPLINE_API ts_bspline_sof_knots ( const tsBSpline * spline )
 
 **Результат:** TS_SUCCESS Размер узла array `spline.`
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_sof_knots`](../math.lm2#L35715):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_sof_knots(spline := input_spline)
+math\spline\tinyspline\ts_bspline_sof_knots(input_spline)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1558,13 +1560,13 @@ math\spline\tinyspline\ts_bspline_sof_knots(spline := input_spline)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `const tsBSpline *` | [in] Сплайн, который нужно разделить. |
-| `knot` | `tsReal` | [in] Точка разделения (узел). |
-| `split` | `tsBSpline *` | [out] Разъемный сплайн. |
-| `k` | `size_t *` | [out] Сохраняет последний index `knot` в `split.`. |
-| `status` | `tsStatus *` | [out] Статус этой function. Может быть NULL. |
+| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, который нужно разделить. |
+| `knot` | `c.tsReal` | [in] Точка разделения (узел). |
+| `split` | `@c.tsBSpline` | [out] Разъемный сплайн. |
+| `k` | `@size_t` | [out] Сохраняет последний index `knot` в `split.`. |
+| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
 
 ```c
 tsError TINYSPLINE_API ts_bspline_split ( const tsBSpline * spline , tsReal knot , tsBSpline * split , size_t * k , tsStatus * status )
@@ -1577,10 +1579,10 @@ TS_U_UNDEFINED Если `spline` не определен в `knot.`
 TS_MALLOC
 Если выделение memory не удалось.
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_split`](../math.lm2#L36149):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_split(spline := input_spline; knot := input_knot; split := input_split; k := input_k; status := input_status)
+math\spline\tinyspline\ts_bspline_split(input_spline input_knot input_split input_k input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1593,13 +1595,13 @@ math\spline\tinyspline\ts_bspline_split(spline := input_spline; knot := input_kn
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `const tsBSpline *` | [in] Сплайн для запроса. |
-| `knot0` | `tsReal` | [in] Нижняя граница области запрашиваемого субсплайна, если `knot0` меньше `knot1.` Верхняя граница в противном случае. |
-| `knot1` | `tsReal` | [in] Верхняя граница области запрашиваемого субсплайна, если `knot1` больше, чем `knot0.`. Нижняя граница в противном случае. |
-| `sub` | `tsBSpline *` | [out] Запрошенный субсплайн. |
-| `status` | `tsStatus *` | [out] Статус этой function. Может быть NULL. |
+| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн для запроса. |
+| `knot0` | `c.tsReal` | [in] Нижняя граница области запрашиваемого субсплайна, если `knot0` меньше `knot1.` Верхняя граница в противном случае. |
+| `knot1` | `c.tsReal` | [in] Верхняя граница области запрашиваемого субсплайна, если `knot1` больше, чем `knot0.`. Нижняя граница в противном случае. |
+| `sub` | `@c.tsBSpline` | [out] Запрошенный субсплайн. |
+| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
 
 ```c
 tsError TINYSPLINE_API ts_bspline_sub_spline ( const tsBSpline * spline , tsReal knot0 , tsReal knot1 , tsBSpline * sub , tsStatus * status )
@@ -1614,10 +1616,10 @@ TS_NO_RESULT
 TS_MALLOC
 Если memory allocation не удалось.
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_sub_spline`](../math.lm2#L36087):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_sub_spline(spline := input_spline; knot0 := input_knot0; knot1 := input_knot1; sub := input_sub; status := input_status)
+math\spline\tinyspline\ts_bspline_sub_spline(input_spline input_knot0 input_knot1 input_sub input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1630,12 +1632,12 @@ math\spline\tinyspline\ts_bspline_sub_spline(spline := input_spline; knot0 := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `const tsBSpline *` | [in] Шлица, которую необходимо выпрямить. |
-| `beta` | `tsReal` | [in] Коэффициент выпрямления. Значение привязано к домену [0, 1]. |
-| `out` | `tsBSpline *` | [out] Выпрямленный шлиц. |
-| `status` | `tsStatus *` | [out] Статус этой function. Может быть NULL. |
+| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Шлица, которую необходимо выпрямить. |
+| `beta` | `c.tsReal` | [in] Коэффициент выпрямления. Значение привязано к домену [0, 1]. |
+| `out` | `@c.tsBSpline` | [out] Выпрямленный шлиц. |
+| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
 
 ```c
 tsError TINYSPLINE_API ts_bspline_tension ( const tsBSpline * spline , tsReal beta , tsBSpline * out , tsStatus * status )
@@ -1653,10 +1655,10 @@ author = {Холтен, Дэнни}, журнал = {IEEE Транзакции �
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_tension`](../math.lm2#L36107):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_tension(spline := input_spline; beta := input_beta; out := input_out; status := input_status)
+math\spline\tinyspline\ts_bspline_tension(input_spline input_beta input_out input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1669,11 +1671,11 @@ math\spline\tinyspline\ts_bspline_tension(spline := input_spline; beta := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `const tsBSpline *` | [in] Сплайн, который необходимо разложить. |
-| `beziers` | `tsBSpline *` | [out] Разложение Безье `spline.` |
-| `status` | `tsStatus *` | [out] Статус этой function. Может быть NULL. |
+| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, который необходимо разложить. |
+| `beziers` | `@c.tsBSpline` | [out] Разложение Безье `spline.` |
+| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
 
 ```c
 tsError TINYSPLINE_API ts_bspline_to_beziers ( const tsBSpline * spline , tsBSpline * beziers , tsStatus * status )
@@ -1684,10 +1686,10 @@ tsError TINYSPLINE_API ts_bspline_to_beziers ( const tsBSpline * spline , tsBSpl
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_to_beziers`](../math.lm2#L36212):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_to_beziers(spline := input_spline; beziers := input_beziers; status := input_status)
+math\spline\tinyspline\ts_bspline_to_beziers(input_spline input_beziers input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1700,11 +1702,11 @@ math\spline\tinyspline\ts_bspline_to_beziers(spline := input_spline; beziers := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `const tsBSpline *` | [in] Сплайн для сериализации. |
-| `json` | `char * *` | [out] Сериализованная string JSON. |
-| `status` | `tsStatus *` | [out] Статус этой function. Может быть NULL. |
+| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн для сериализации. |
+| `json` | `@@char` | [out] Сериализованная string JSON. |
+| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
 
 ```c
 tsError TINYSPLINE_API ts_bspline_to_json ( const tsBSpline * spline , char * * json , tsStatus * status )
@@ -1715,10 +1717,10 @@ tsError TINYSPLINE_API ts_bspline_to_json ( const tsBSpline * spline , char * * 
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_to_json`](../math.lm2#L36290):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_to_json(spline := input_spline; json := input_json; status := input_status)
+math\spline\tinyspline\ts_bspline_to_json(input_spline input_json input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1731,11 +1733,11 @@ math\spline\tinyspline\ts_bspline_to_json(spline := input_spline; json := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `const tsBSpline *` | [in] Сплайн для запроса. |
+| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн для запроса. |
 | `num` | `size_t` | [in] Количество узлов в `knots.` |
-| `knots` | `tsReal *` | [out] Сохраняет сгенерированную последовательность узлов. |
+| `knots` | `@c.tsReal` | [out] Сохраняет сгенерированную последовательность узлов. |
 
 ```c
 void TINYSPLINE_API ts_bspline_uniform_knot_seq ( const tsBSpline * spline , size_t num , tsReal * knots )
@@ -1745,10 +1747,10 @@ void TINYSPLINE_API ts_bspline_uniform_knot_seq ( const tsBSpline * spline , siz
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ts_bspline_uniform_knot_seq`](../math.lm2#L36395):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_uniform_knot_seq(spline := input_spline; num := input_num; knots := input_knots)
+math\spline\tinyspline\ts_bspline_uniform_knot_seq(input_spline input_num input_knots)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1761,14 +1763,14 @@ math\spline\tinyspline\ts_bspline_uniform_knot_seq(spline := input_spline; num :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `knots` | `const tsReal *` | [in] Узлы, которые были переданы в ::ts_bspline_chord_lengths. |
-| `lengths` | `const tsReal *` | [in] Суммарная длина хорд, вычисленная ::ts_bspline_chord_lengths. |
+| `knots` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Узлы, которые были переданы в ::ts_bspline_chord_lengths. |
+| `lengths` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Суммарная длина хорд, вычисленная ::ts_bspline_chord_lengths. |
 | `num` | `size_t` | [in] Количество значений в `knots` и `lengths.` |
 | `num_knot_seq` | `size_t` | [in] Количество узлов в `knot_seq.` |
-| `knot_seq` | `tsReal *` | [out] Сохраняет сгенерированную последовательность узлов. |
-| `status` | `tsStatus *` | [out] Статус этой function. Может быть NULL. |
+| `knot_seq` | `@c.tsReal` | [out] Сохраняет сгенерированную последовательность узлов. |
+| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
 
 ```c
 tsError TINYSPLINE_API ts_chord_lengths_equidistant_knot_seq ( const tsReal * knots , const tsReal * lengths , size_t num , size_t num_knot_seq , tsReal * knot_seq , tsStatus * status )
@@ -1783,10 +1785,10 @@ TS_NO_RESULT Если `num` — `0.`
 
 предварительно:
 
-**Форма вызова:**
+**Форма вызова [`ts_chord_lengths_equidistant_knot_seq`](../math.lm2#L36543):**
 
 ```lm2
-math\spline\tinyspline\ts_chord_lengths_equidistant_knot_seq(knots := input_knots; lengths := input_lengths; num := input_num; num_knot_seq := input_num_knot_seq; knot_seq := input_knot_seq; status := input_status)
+math\spline\tinyspline\ts_chord_lengths_equidistant_knot_seq(input_knots input_lengths input_num input_num_knot_seq input_knot_seq input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1799,14 +1801,14 @@ math\spline\tinyspline\ts_chord_lengths_equidistant_knot_seq(knots := input_knot
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `knots` | `const tsReal *` | [in] Узлы, которые были переданы в ::ts_bspline_chord_lengths. |
-| `lengths` | `const tsReal *` | [in] Суммарная длина хорд, вычисленная ::ts_bspline_chord_lengths. |
+| `knots` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Узлы, которые были переданы в ::ts_bspline_chord_lengths. |
+| `lengths` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Суммарная длина хорд, вычисленная ::ts_bspline_chord_lengths. |
 | `num` | `size_t` | [in] Количество значений в `knots` и `lengths.` |
-| `len` | `tsReal` | [in] Длина для сопоставления. Прижат к домену `lengths.` |
-| `knot` | `tsReal *` | [out] Узел такой, что <tt>ts_bspline_eval(..., knot ...)</tt> дает точку, длина которой относительно <tt>knots[0]</tt>,  близка к \p len. |
-| `status` | `tsStatus *` | [out] Статус этой function. Может быть NULL. |
+| `len` | `c.tsReal` | [in] Длина для сопоставления. Прижат к домену `lengths.` |
+| `knot` | `@c.tsReal` | [out] Узел такой, что <tt>ts_bspline_eval(..., knot ...)</tt> дает точку, длина которой относительно <tt>knots[0]</tt>,  близка к \p len. |
+| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
 
 ```c
 tsError ts_chord_lengths_length_to_knot ( const tsReal * knots , const tsReal * lengths , size_t num , tsReal len , tsReal * knot , tsStatus * status )
@@ -1826,10 +1828,10 @@ TS_NO_RESULT Если `num` — `0.`
 
 предварительно:
 
-**Форма вызова:**
+**Форма вызова [`ts_chord_lengths_length_to_knot`](../math.lm2#L36618):**
 
 ```lm2
-math\spline\tinyspline\ts_chord_lengths_length_to_knot(knots := input_knots; lengths := input_lengths; num := input_num; len := input_len; knot := input_knot; status := input_status)
+math\spline\tinyspline\ts_chord_lengths_length_to_knot(input_knots input_lengths input_num input_len input_knot input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1842,14 +1844,14 @@ math\spline\tinyspline\ts_chord_lengths_length_to_knot(knots := input_knots; len
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `knots` | `const tsReal *` | [in] Узлы, которые были переданы в ::ts_bspline_chord_lengths. |
-| `lengths` | `const tsReal *` | [in] Суммарная длина хорд, вычисленная ::ts_bspline_chord_lengths. |
+| `knots` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Узлы, которые были переданы в ::ts_bspline_chord_lengths. |
+| `lengths` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Суммарная длина хорд, вычисленная ::ts_bspline_chord_lengths. |
 | `num` | `size_t` | [in] Количество значений в `knots` и `lengths.` |
-| `t` | `tsReal` | [in] parameter длины хорды (относительная доля общей длины). Прижат к домену [0, 1]. |
-| `knot` | `tsReal *` | [out] Узел такой, что <tt>ts_bspline_eval(..., knot ...)</tt> дает точку, длина которой относительно <tt>knots[0]</tt>, близка к <tt>t * lengths[num-1]<tt> |
-| `status` | `tsStatus *` | [out] Статус этой function. Может быть NULL. |
+| `t` | `c.tsReal` | [in] parameter длины хорды (относительная доля общей длины). Прижат к домену [0, 1]. |
+| `knot` | `@c.tsReal` | [out] Узел такой, что <tt>ts_bspline_eval(..., knot ...)</tt> дает точку, длина которой относительно <tt>knots[0]</tt>, близка к <tt>t * lengths[num-1]<tt> |
+| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
 
 ```c
 tsError TINYSPLINE_API ts_chord_lengths_t_to_knot ( const tsReal * knots , const tsReal * lengths , size_t num , tsReal t , tsReal * knot , tsStatus * status )
@@ -1864,10 +1866,10 @@ TS_NO_RESULT Если `num` — `0.`
 
 предварительно:
 
-**Форма вызова:**
+**Форма вызова [`ts_chord_lengths_t_to_knot`](../math.lm2#L36643):**
 
 ```lm2
-math\spline\tinyspline\ts_chord_lengths_t_to_knot(knots := input_knots; lengths := input_lengths; num := input_num; t := input_t; knot := input_knot; status := input_status)
+math\spline\tinyspline\ts_chord_lengths_t_to_knot(input_knots input_lengths input_num input_t input_knot input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1880,11 +1882,11 @@ math\spline\tinyspline\ts_chord_lengths_t_to_knot(knots := input_knots; lengths 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const tsDeBoorNet *` | [in] Сеть для глубокого копирования. |
-| `dest` | `tsDeBoorNet *` | [out] Выходная сеть. |
-| `status` | `tsStatus *` | [out] Статус этой function. Может быть NULL. |
+| `src` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] Сеть для глубокого копирования. |
+| `dest` | `@c.tsDeBoorNet` | [out] Выходная сеть. |
+| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
 
 ```c
 tsError TINYSPLINE_API ts_deboornet_copy ( const tsDeBoorNet * src , tsDeBoorNet * dest , tsStatus * status )
@@ -1897,10 +1899,10 @@ tsError TINYSPLINE_API ts_deboornet_copy ( const tsDeBoorNet * src , tsDeBoorNet
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова:**
+**Форма вызова [`ts_deboornet_copy`](../math.lm2#L36451):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_copy(src := input_src; dest := input_dest; status := input_status)
+math\spline\tinyspline\ts_deboornet_copy(input_src input_dest input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1913,9 +1915,9 @@ math\spline\tinyspline\ts_deboornet_copy(src := input_src; dest := input_dest; s
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `net` | `const tsDeBoorNet *` | [in] Сеть, размер которой считывается. |
+| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] Сеть, размер которой считывается. |
 
 ```c
 size_t TINYSPLINE_API ts_deboornet_dimension ( const tsDeBoorNet * net )
@@ -1925,10 +1927,10 @@ size_t TINYSPLINE_API ts_deboornet_dimension ( const tsDeBoorNet * net )
 
 **Результат:** Размерность `net` (>= 1).
 
-**Форма вызова:**
+**Форма вызова [`ts_deboornet_dimension`](../math.lm2#L35763):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_dimension(net := input_net)
+math\spline\tinyspline\ts_deboornet_dimension(input_net)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1941,9 +1943,9 @@ math\spline\tinyspline\ts_deboornet_dimension(net := input_net)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `net` | `tsDeBoorNet *` | [out] Сеть, которая будет выпущена. |
+| `net` | `@c.tsDeBoorNet` | [out] Сеть, которая будет выпущена. |
 
 ```c
 void TINYSPLINE_API ts_deboornet_free ( tsDeBoorNet * net )
@@ -1953,10 +1955,10 @@ void TINYSPLINE_API ts_deboornet_free ( tsDeBoorNet * net )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ts_deboornet_free`](../math.lm2#L36991):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_free(net := input_net)
+math\spline\tinyspline\ts_deboornet_free(input_net)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1969,9 +1971,9 @@ math\spline\tinyspline\ts_deboornet_free(net := input_net)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `net` | `const tsDeBoorNet *` | [in] Сеть, index которой считывается. |
+| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] Сеть, index которой считывается. |
 
 ```c
 size_t TINYSPLINE_API ts_deboornet_index ( const tsDeBoorNet * net )
@@ -1981,10 +1983,10 @@ size_t TINYSPLINE_API ts_deboornet_index ( const tsDeBoorNet * net )
 
 **Результат:** index [u_k, u_k+1) , где `u` является узлом `net.`.
 
-**Форма вызова:**
+**Форма вызова [`ts_deboornet_index`](../math.lm2#L35770):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_index(net := input_net)
+math\spline\tinyspline\ts_deboornet_index(input_net)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2007,7 +2009,7 @@ tsDeBoorNet TINYSPLINE_API ts_deboornet_init ( void )
 
 **Результат:** Новая сеть, данные которой указывают на NULL.
 
-**Форма вызова:**
+**Форма вызова [`ts_deboornet_init`](../math.lm2#L36958):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_init()
@@ -2023,9 +2025,9 @@ math\spline\tinyspline\ts_deboornet_init()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `net` | `const tsDeBoorNet *` | [in] Сеть, узел которой считывается. |
+| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] Сеть, узел которой считывается. |
 
 ```c
 tsReal TINYSPLINE_API ts_deboornet_knot ( const tsDeBoorNet * net )
@@ -2035,10 +2037,10 @@ tsReal TINYSPLINE_API ts_deboornet_knot ( const tsDeBoorNet * net )
 
 **Результат:** Узел `net.`
 
-**Форма вызова:**
+**Форма вызова [`ts_deboornet_knot`](../math.lm2#L35751):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_knot(net := input_net)
+math\spline\tinyspline\ts_deboornet_knot(input_net)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2051,9 +2053,9 @@ math\spline\tinyspline\ts_deboornet_knot(net := input_net)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `net` | `const tsDeBoorNet *` | [in] Цепь, длина array точек которой считывается. |
+| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] Цепь, длина array точек которой считывается. |
 
 ```c
 size_t TINYSPLINE_API ts_deboornet_len_points ( const tsDeBoorNet * net )
@@ -2063,10 +2065,10 @@ size_t TINYSPLINE_API ts_deboornet_len_points ( const tsDeBoorNet * net )
 
 **Результат:** Длина array точек `net.`
 
-**Форма вызова:**
+**Форма вызова [`ts_deboornet_len_points`](../math.lm2#L35777):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_len_points(net := input_net)
+math\spline\tinyspline\ts_deboornet_len_points(input_net)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2079,9 +2081,9 @@ math\spline\tinyspline\ts_deboornet_len_points(net := input_net)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `net` | `const tsDeBoorNet *` | [in] Сеть, длина результирующего array которой считывается. |
+| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] Сеть, длина результирующего array которой считывается. |
 
 ```c
 size_t TINYSPLINE_API ts_deboornet_len_result ( const tsDeBoorNet * net )
@@ -2091,10 +2093,10 @@ size_t TINYSPLINE_API ts_deboornet_len_result ( const tsDeBoorNet * net )
 
 **Результат:** Длина результирующего array `net.`
 
-**Форма вызова:**
+**Форма вызова [`ts_deboornet_len_result`](../math.lm2#L35784):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_len_result(net := input_net)
+math\spline\tinyspline\ts_deboornet_len_result(input_net)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2107,10 +2109,10 @@ math\spline\tinyspline\ts_deboornet_len_result(net := input_net)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `tsDeBoorNet *` | [out] Сеть, данные которой перемещены в `dest.`. |
-| `dest` | `tsDeBoorNet *` | [out] Сеть, получающая данные `src.`. |
+| `src` | `@c.tsDeBoorNet` | [out] Сеть, данные которой перемещены в `dest.`. |
+| `dest` | `@c.tsDeBoorNet` | [out] Сеть, получающая данные `src.`. |
 
 ```c
 void TINYSPLINE_API ts_deboornet_move ( tsDeBoorNet * src , tsDeBoorNet * dest )
@@ -2120,10 +2122,10 @@ void TINYSPLINE_API ts_deboornet_move ( tsDeBoorNet * src , tsDeBoorNet * dest )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ts_deboornet_move`](../math.lm2#L37004):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_move(src := input_src; dest := input_dest)
+math\spline\tinyspline\ts_deboornet_move(input_src input_dest)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2136,9 +2138,9 @@ math\spline\tinyspline\ts_deboornet_move(src := input_src; dest := input_dest)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `net` | `const tsDeBoorNet *` | [in] Сеть, кратность которой считывается. |
+| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] Сеть, кратность которой считывается. |
 
 ```c
 size_t TINYSPLINE_API ts_deboornet_multiplicity ( const tsDeBoorNet * net )
@@ -2148,10 +2150,10 @@ size_t TINYSPLINE_API ts_deboornet_multiplicity ( const tsDeBoorNet * net )
 
 **Результат:** Кратность узла `net.`
 
-**Форма вызова:**
+**Форма вызова [`ts_deboornet_multiplicity`](../math.lm2#L35791):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_multiplicity(net := input_net)
+math\spline\tinyspline\ts_deboornet_multiplicity(input_net)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2164,9 +2166,9 @@ math\spline\tinyspline\ts_deboornet_multiplicity(net := input_net)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `net` | `const tsDeBoorNet *` | [in] Сеть, количество вставок узла которой считывается. |
+| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] Сеть, количество вставок узла которой считывается. |
 
 ```c
 size_t TINYSPLINE_API ts_deboornet_num_insertions ( const tsDeBoorNet * net )
@@ -2176,10 +2178,10 @@ size_t TINYSPLINE_API ts_deboornet_num_insertions ( const tsDeBoorNet * net )
 
 **Результат:** Число вставок, необходимых для оценки узла сети \p.
 
-**Форма вызова:**
+**Форма вызова [`ts_deboornet_num_insertions`](../math.lm2#L35798):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_num_insertions(net := input_net)
+math\spline\tinyspline\ts_deboornet_num_insertions(input_net)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2192,9 +2194,9 @@ math\spline\tinyspline\ts_deboornet_num_insertions(net := input_net)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `net` | `const tsDeBoorNet *` | [in] Сеть, количество точек которой считывается. |
+| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] Сеть, количество точек которой считывается. |
 
 ```c
 size_t TINYSPLINE_API ts_deboornet_num_points ( const tsDeBoorNet * net )
@@ -2204,10 +2206,10 @@ size_t TINYSPLINE_API ts_deboornet_num_points ( const tsDeBoorNet * net )
 
 **Результат:** Количество баллов `net.`
 
-**Форма вызова:**
+**Форма вызова [`ts_deboornet_num_points`](../math.lm2#L35805):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_num_points(net := input_net)
+math\spline\tinyspline\ts_deboornet_num_points(input_net)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2220,9 +2222,9 @@ math\spline\tinyspline\ts_deboornet_num_points(net := input_net)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `net` | `const tsDeBoorNet *` | [in] Сеть, количество точек в array результатов которой считывается. |
+| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] Сеть, количество точек в array результатов которой считывается. |
 
 ```c
 size_t TINYSPLINE_API ts_deboornet_num_result ( const tsDeBoorNet * net )
@@ -2232,10 +2234,10 @@ size_t TINYSPLINE_API ts_deboornet_num_result ( const tsDeBoorNet * net )
 
 **Результат:** Количество точек в array результатов `net.`
 
-**Форма вызова:**
+**Форма вызова [`ts_deboornet_num_result`](../math.lm2#L35812):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_num_result(net := input_net)
+math\spline\tinyspline\ts_deboornet_num_result(input_net)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2248,11 +2250,11 @@ math\spline\tinyspline\ts_deboornet_num_result(net := input_net)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `net` | `const tsDeBoorNet *` | [in] Сеть, точки которой считываются. |
-| `points` | `tsReal * *` | [out] Выходной array. `Note`: Клиент несет ответственность за освобождение выделенной memory после использования. |
-| `status` | `tsStatus *` | [out] Статус этой function. Может быть NULL. |
+| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] Сеть, точки которой считываются. |
+| `points` | `@@c.tsReal` | [out] Выходной array. `Note`: Клиент несет ответственность за освобождение выделенной memory после использования. |
+| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
 
 ```c
 tsError TINYSPLINE_API ts_deboornet_points ( const tsDeBoorNet * net , tsReal * * points , tsStatus * status )
@@ -2263,10 +2265,10 @@ tsError TINYSPLINE_API ts_deboornet_points ( const tsDeBoorNet * net , tsReal * 
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова:**
+**Форма вызова [`ts_deboornet_points`](../math.lm2#L36468):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_points(net := input_net; points := input_points; status := input_status)
+math\spline\tinyspline\ts_deboornet_points(input_net input_points input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2279,9 +2281,9 @@ math\spline\tinyspline\ts_deboornet_points(net := input_net; points := input_poi
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `net` | `const tsDeBoorNet *` | [in] Сеть, pointer которой возвращается на array точек. |
+| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] Сеть, pointer которой возвращается на array точек. |
 
 ```c
 const tsReal TINYSPLINE_API * ts_deboornet_points_ptr ( const tsDeBoorNet * net )
@@ -2291,10 +2293,10 @@ const tsReal TINYSPLINE_API * ts_deboornet_points_ptr ( const tsDeBoorNet * net 
 
 **Результат:** pointer на array точек `net.`
 
-**Форма вызова:**
+**Форма вызова [`ts_deboornet_points_ptr`](../math.lm2#L35730):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_points_ptr(net := input_net)
+math\spline\tinyspline\ts_deboornet_points_ptr(input_net)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2307,11 +2309,11 @@ math\spline\tinyspline\ts_deboornet_points_ptr(net := input_net)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `net` | `const tsDeBoorNet *` | [in] Сеть, результат которой считывается. |
-| `result` | `tsReal * *` | [out] Выходной array. `Note`: Клиент несет ответственность за освобождение выделенной memory после использования. |
-| `status` | `tsStatus *` | [out] Статус этой function. Может быть NULL. |
+| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] Сеть, результат которой считывается. |
+| `result` | `@@c.tsReal` | [out] Выходной array. `Note`: Клиент несет ответственность за освобождение выделенной memory после использования. |
+| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
 
 ```c
 tsError TINYSPLINE_API ts_deboornet_result ( const tsDeBoorNet * net , tsReal * * result , tsStatus * status )
@@ -2322,10 +2324,10 @@ tsError TINYSPLINE_API ts_deboornet_result ( const tsDeBoorNet * net , tsReal * 
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова:**
+**Форма вызова [`ts_deboornet_result`](../math.lm2#L36484):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_result(net := input_net; result := input_result; status := input_status)
+math\spline\tinyspline\ts_deboornet_result(input_net input_result input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2338,9 +2340,9 @@ math\spline\tinyspline\ts_deboornet_result(net := input_net; result := input_res
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `net` | `const tsDeBoorNet *` | [in] Сеть, pointer которой на array результатов возвращается. |
+| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] Сеть, pointer которой на array результатов возвращается. |
 
 ```c
 const tsReal TINYSPLINE_API * ts_deboornet_result_ptr ( const tsDeBoorNet * net )
@@ -2350,10 +2352,10 @@ const tsReal TINYSPLINE_API * ts_deboornet_result_ptr ( const tsDeBoorNet * net 
 
 **Результат:** pointer на array результатов `net.`
 
-**Форма вызова:**
+**Форма вызова [`ts_deboornet_result_ptr`](../math.lm2#L35740):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_result_ptr(net := input_net)
+math\spline\tinyspline\ts_deboornet_result_ptr(input_net)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2366,9 +2368,9 @@ math\spline\tinyspline\ts_deboornet_result_ptr(net := input_net)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `net` | `const tsDeBoorNet *` | [in] Сеть, размер array точек которой считывается. |
+| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] Сеть, размер array точек которой считывается. |
 
 ```c
 size_t TINYSPLINE_API ts_deboornet_sof_points ( const tsDeBoorNet * net )
@@ -2378,10 +2380,10 @@ size_t TINYSPLINE_API ts_deboornet_sof_points ( const tsDeBoorNet * net )
 
 **Результат:** Размер array точек `net.`
 
-**Форма вызова:**
+**Форма вызова [`ts_deboornet_sof_points`](../math.lm2#L35820):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_sof_points(net := input_net)
+math\spline\tinyspline\ts_deboornet_sof_points(input_net)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2394,9 +2396,9 @@ math\spline\tinyspline\ts_deboornet_sof_points(net := input_net)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `net` | `const tsDeBoorNet *` | [in] Сеть, размер результирующего array которой считывается. |
+| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] Сеть, размер результирующего array которой считывается. |
 
 ```c
 size_t TINYSPLINE_API ts_deboornet_sof_result ( const tsDeBoorNet * net )
@@ -2406,10 +2408,10 @@ size_t TINYSPLINE_API ts_deboornet_sof_result ( const tsDeBoorNet * net )
 
 **Результат:** TS_SUCCESS Размер результирующего array `net.`.
 
-**Форма вызова:**
+**Форма вызова [`ts_deboornet_sof_result`](../math.lm2#L35828):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_sof_result(net := input_net)
+math\spline\tinyspline\ts_deboornet_sof_result(input_net)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2422,10 +2424,10 @@ math\spline\tinyspline\ts_deboornet_sof_result(net := input_net)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `const tsReal *` | [in] Первый пункт. |
-| `y` | `const tsReal *` | [in] Второй пункт. |
+| `x` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Первый пункт. |
+| `y` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Второй пункт. |
 | `dim` | `size_t` | [in] Размерность `x` и `y.` |
 
 ```c
@@ -2436,10 +2438,10 @@ tsReal TINYSPLINE_API ts_distance ( const tsReal * x , const tsReal * y , size_t
 
 **Результат:** Евклидово расстояние точек `x` и `y.`
 
-**Форма вызова:**
+**Форма вызова [`ts_distance`](../math.lm2#L36559):**
 
 ```lm2
-math\spline\tinyspline\ts_distance(x := input_x; y := input_y; dim := input_dim)
+math\spline\tinyspline\ts_distance(input_x input_y input_dim)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2452,10 +2454,10 @@ math\spline\tinyspline\ts_distance(x := input_x; y := input_y; dim := input_dim)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `tsReal` | [in] Первый узел. |
-| `y` | `tsReal` | [in] Второй узел. |
+| `x` | `c.tsReal` | [in] Первый узел. |
+| `y` | `c.tsReal` | [in] Второй узел. |
 
 ```c
 int TINYSPLINE_API ts_knots_equal ( tsReal x , tsReal y )
@@ -2466,10 +2468,10 @@ int TINYSPLINE_API ts_knots_equal ( tsReal x , tsReal y )
 **Результат:** 1 Если `x` и `y` равны.
 0 Если `x` и `y` не равны.
 
-**Форма вызова:**
+**Форма вызова [`ts_knots_equal`](../math.lm2#L35843):**
 
 ```lm2
-math\spline\tinyspline\ts_knots_equal(x := input_x; y := input_y)
+math\spline\tinyspline\ts_knots_equal(input_x input_y)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2482,11 +2484,11 @@ math\spline\tinyspline\ts_knots_equal(x := input_x; y := input_y)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `tsReal *` | [out] Целевой вектор. |
-| `x` | `tsReal` | [in] Значение x. |
-| `y` | `tsReal` | [in] Значение y. |
+| `out` | `@c.tsReal` | [out] Целевой вектор. |
+| `x` | `c.tsReal` | [in] Значение x. |
+| `y` | `c.tsReal` | [in] Значение y. |
 
 ```c
 void TINYSPLINE_API ts_vec2_init ( tsReal * out , tsReal x , tsReal y )
@@ -2500,10 +2502,10 @@ out имеет размерность `2.`
 
 предварительно:
 
-**Форма вызова:**
+**Форма вызова [`ts_vec2_init`](../math.lm2#L36865):**
 
 ```lm2
-math\spline\tinyspline\ts_vec2_init(out := input_out; x := input_x; y := input_y)
+math\spline\tinyspline\ts_vec2_init(input_out input_x input_y)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2516,10 +2518,10 @@ math\spline\tinyspline\ts_vec2_init(out := input_out; x := input_x; y := input_y
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `tsReal *` | [out] Целевой вектор. |
-| `x` | `const tsReal *` | [in] Вектор для чтения значений. |
+| `out` | `@c.tsReal` | [out] Целевой вектор. |
+| `x` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Вектор для чтения значений. |
 | `dim` | `size_t` | [in] Размерность `x.` |
 
 ```c
@@ -2534,10 +2536,10 @@ out имеет размерность `2.`
 
 предварительно:
 
-**Форма вызова:**
+**Форма вызова [`ts_vec2_set`](../math.lm2#L36831):**
 
 ```lm2
-math\spline\tinyspline\ts_vec2_set(out := input_out; x := input_x; dim := input_dim)
+math\spline\tinyspline\ts_vec2_set(input_out input_x input_dim)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2550,11 +2552,11 @@ math\spline\tinyspline\ts_vec2_set(out := input_out; x := input_x; dim := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `const tsReal *` | [in] Первый вектор. |
-| `y` | `const tsReal *` | [in] Второй вектор. |
-| `out` | `tsReal *` | [out] Вектор результата. Может быть таким же, как `x` или `y`, т. е. результат можно сохранить на месте. |
+| `x` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Первый вектор. |
+| `y` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Второй вектор. |
+| `out` | `@c.tsReal` | [out] Вектор результата. Может быть таким же, как `x` или `y`, т. е. результат можно сохранить на месте. |
 
 ```c
 void TINYSPLINE_API ts_vec3_cross ( const tsReal * x , const tsReal * y , tsReal * out )
@@ -2566,10 +2568,10 @@ void TINYSPLINE_API ts_vec3_cross ( const tsReal * x , const tsReal * y , tsReal
 
 до: `x` и `y` имеют размерность `3.`.
 
-**Форма вызова:**
+**Форма вызова [`ts_vec3_cross`](../math.lm2#L36498):**
 
 ```lm2
-math\spline\tinyspline\ts_vec3_cross(x := input_x; y := input_y; out := input_out)
+math\spline\tinyspline\ts_vec3_cross(input_x input_y input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2582,12 +2584,12 @@ math\spline\tinyspline\ts_vec3_cross(x := input_x; y := input_y; out := input_ou
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `tsReal *` | [out] Целевой вектор. |
-| `x` | `tsReal` | [in] Значение x. |
-| `y` | `tsReal` | [in] Значение y. |
-| `z` | `tsReal` | [in] Значение z. |
+| `out` | `@c.tsReal` | [out] Целевой вектор. |
+| `x` | `c.tsReal` | [in] Значение x. |
+| `y` | `c.tsReal` | [in] Значение y. |
+| `z` | `c.tsReal` | [in] Значение z. |
 
 ```c
 void TINYSPLINE_API ts_vec3_init ( tsReal * out , tsReal x , tsReal y , tsReal z )
@@ -2601,10 +2603,10 @@ out имеет размерность `3.`
 
 предварительно:
 
-**Форма вызова:**
+**Форма вызова [`ts_vec3_init`](../math.lm2#L36881):**
 
 ```lm2
-math\spline\tinyspline\ts_vec3_init(out := input_out; x := input_x; y := input_y; z := input_z)
+math\spline\tinyspline\ts_vec3_init(input_out input_x input_y input_z)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2617,10 +2619,10 @@ math\spline\tinyspline\ts_vec3_init(out := input_out; x := input_x; y := input_y
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `tsReal *` | [out] Целевой вектор. |
-| `x` | `const tsReal *` | [in] Вектор для чтения значений. |
+| `out` | `@c.tsReal` | [out] Целевой вектор. |
+| `x` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Вектор для чтения значений. |
 | `dim` | `size_t` | [in] Размерность `x.` |
 
 ```c
@@ -2635,10 +2637,10 @@ out имеет размерность `3.`
 
 предварительно:
 
-**Форма вызова:**
+**Форма вызова [`ts_vec3_set`](../math.lm2#L36841):**
 
 ```lm2
-math\spline\tinyspline\ts_vec3_set(out := input_out; x := input_x; dim := input_dim)
+math\spline\tinyspline\ts_vec3_set(input_out input_x input_dim)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2651,13 +2653,13 @@ math\spline\tinyspline\ts_vec3_set(out := input_out; x := input_x; dim := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `tsReal *` | [out] Целевой вектор. |
-| `x` | `tsReal` | [in] Значение x. |
-| `y` | `tsReal` | [in] Значение y. |
-| `z` | `tsReal` | [in] Значение z. |
-| `w` | `tsReal` | [in] Значение w. |
+| `out` | `@c.tsReal` | [out] Целевой вектор. |
+| `x` | `c.tsReal` | [in] Значение x. |
+| `y` | `c.tsReal` | [in] Значение y. |
+| `z` | `c.tsReal` | [in] Значение z. |
+| `w` | `c.tsReal` | [in] Значение w. |
 
 ```c
 void TINYSPLINE_API ts_vec4_init ( tsReal * out , tsReal x , tsReal y , tsReal z , tsReal w )
@@ -2671,10 +2673,10 @@ out имеет размерность `4.`
 
 предварительно:
 
-**Форма вызова:**
+**Форма вызова [`ts_vec4_init`](../math.lm2#L36899):**
 
 ```lm2
-math\spline\tinyspline\ts_vec4_init(out := input_out; x := input_x; y := input_y; z := input_z; w := input_w)
+math\spline\tinyspline\ts_vec4_init(input_out input_x input_y input_z input_w)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2687,10 +2689,10 @@ math\spline\tinyspline\ts_vec4_init(out := input_out; x := input_x; y := input_y
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `tsReal *` | [out] Целевой вектор. |
-| `x` | `const tsReal *` | [in] Вектор для чтения значений. |
+| `out` | `@c.tsReal` | [out] Целевой вектор. |
+| `x` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Вектор для чтения значений. |
 | `dim` | `size_t` | [in] Размерность `x.` |
 
 ```c
@@ -2705,10 +2707,10 @@ out имеет размерность `4.`
 
 предварительно:
 
-**Форма вызова:**
+**Форма вызова [`ts_vec4_set`](../math.lm2#L36851):**
 
 ```lm2
-math\spline\tinyspline\ts_vec4_set(out := input_out; x := input_x; dim := input_dim)
+math\spline\tinyspline\ts_vec4_set(input_out input_x input_dim)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2721,12 +2723,12 @@ math\spline\tinyspline\ts_vec4_set(out := input_out; x := input_x; dim := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `const tsReal *` | [in] Первый вектор. |
-| `y` | `const tsReal *` | [in] Второй вектор. |
+| `x` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Первый вектор. |
+| `y` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Второй вектор. |
 | `dim` | `size_t` | [in] Размерность `x`, `y`,  и `out.` |
-| `out` | `tsReal *` | [out] Вектор результата. Может быть таким же, как `x` или `y`, т. е. результат можно сохранить на месте. |
+| `out` | `@c.tsReal` | [out] Вектор результата. Может быть таким же, как `x` или `y`, т. е. результат можно сохранить на месте. |
 
 ```c
 void TINYSPLINE_API ts_vec_add ( const tsReal * x , const tsReal * y , size_t dim , tsReal * out )
@@ -2736,10 +2738,10 @@ void TINYSPLINE_API ts_vec_add ( const tsReal * x , const tsReal * y , size_t di
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ts_vec_add`](../math.lm2#L36584):**
 
 ```lm2
-math\spline\tinyspline\ts_vec_add(x := input_x; y := input_y; dim := input_dim; out := input_out)
+math\spline\tinyspline\ts_vec_add(input_x input_y input_dim input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2752,11 +2754,11 @@ math\spline\tinyspline\ts_vec_add(x := input_x; y := input_y; dim := input_dim; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `const tsReal *` | [in] Первый вектор. |
-| `y` | `const tsReal *` | [in] Второй вектор. |
-| `buf` | `tsReal *` | [out] buffer, в котором хранятся нормализованные векторы `x` и \y. Если |
+| `x` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Первый вектор. |
+| `y` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Второй вектор. |
+| `buf` | `@c.tsReal` | [out] buffer, в котором хранятся нормализованные векторы `x` и \y. Если |
 | `dim` | `size_t` | [in] Размерность `x` и `y.` |
 
 ```c
@@ -2772,10 +2774,10 @@ NULL, . Ожидается, что `x` и `y` уже нормализованы.
 
 предварительно:
 
-**Форма вызова:**
+**Форма вызова [`ts_vec_angle`](../math.lm2#L36519):**
 
 ```lm2
-math\spline\tinyspline\ts_vec_angle(x := input_x; y := input_y; buf := input_buf; dim := input_dim)
+math\spline\tinyspline\ts_vec_angle(input_x input_y input_buf input_dim)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2788,10 +2790,10 @@ math\spline\tinyspline\ts_vec_angle(x := input_x; y := input_y; buf := input_buf
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `const tsReal *` | [in] Первый вектор. |
-| `y` | `const tsReal *` | [in] Второй вектор. |
+| `x` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Первый вектор. |
+| `y` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Второй вектор. |
 | `dim` | `size_t` | [in] Размерность `x` и `y.` |
 
 ```c
@@ -2806,10 +2808,10 @@ tsReal TINYSPLINE_API ts_vec_dot ( const tsReal * x , const tsReal * y , size_t 
 
 сообщение:
 
-**Форма вызова:**
+**Форма вызова [`ts_vec_dot`](../math.lm2#L36568):**
 
 ```lm2
-math\spline\tinyspline\ts_vec_dot(x := input_x; y := input_y; dim := input_dim)
+math\spline\tinyspline\ts_vec_dot(input_x input_y input_dim)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2822,9 +2824,9 @@ math\spline\tinyspline\ts_vec_dot(x := input_x; y := input_y; dim := input_dim)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `const tsReal *` | [in] Вектор. |
+| `x` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Вектор. |
 | `dim` | `size_t` | [in] Размерность `x.` |
 
 ```c
@@ -2839,10 +2841,10 @@ tsReal TINYSPLINE_API ts_vec_mag ( const tsReal * x , size_t dim )
 
 сообщение:
 
-**Форма вызова:**
+**Форма вызова [`ts_vec_mag`](../math.lm2#L36656):**
 
 ```lm2
-math\spline\tinyspline\ts_vec_mag(x := input_x; dim := input_dim)
+math\spline\tinyspline\ts_vec_mag(input_x input_dim)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2855,12 +2857,12 @@ math\spline\tinyspline\ts_vec_mag(x := input_x; dim := input_dim)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `const tsReal *` | [in] Вектор. |
+| `x` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Вектор. |
 | `dim` | `size_t` | [in] Размерность `x.` |
-| `val` | `tsReal` | [in] Скалярное значение. |
-| `out` | `tsReal *` | [out] Вектор результата. Может быть таким же, как `x`, т. е. результат можно сохранить на месте. |
+| `val` | `c.tsReal` | [in] Скалярное значение. |
+| `out` | `@c.tsReal` | [out] Вектор результата. Может быть таким же, как `x`, т. е. результат можно сохранить на месте. |
 
 ```c
 void TINYSPLINE_API ts_vec_mul ( const tsReal * x , size_t dim , tsReal val , tsReal * out )
@@ -2870,10 +2872,10 @@ void TINYSPLINE_API ts_vec_mul ( const tsReal * x , size_t dim , tsReal val , ts
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ts_vec_mul`](../math.lm2#L36672):**
 
 ```lm2
-math\spline\tinyspline\ts_vec_mul(x := input_x; dim := input_dim; val := input_val; out := input_out)
+math\spline\tinyspline\ts_vec_mul(input_x input_dim input_val input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2886,11 +2888,11 @@ math\spline\tinyspline\ts_vec_mul(x := input_x; dim := input_dim; val := input_v
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `const tsReal *` | [in] Вектор. |
+| `x` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Вектор. |
 | `dim` | `size_t` | [in] Размерность `x.` |
-| `out` | `tsReal *` | [out] Вектор результата. Может быть таким же, как `x`, т. е. результат можно сохранить на месте. |
+| `out` | `@c.tsReal` | [out] Вектор результата. Может быть таким же, как `x`, т. е. результат можно сохранить на месте. |
 
 ```c
 void TINYSPLINE_API ts_vec_norm ( const tsReal * x , size_t dim , tsReal * out )
@@ -2904,10 +2906,10 @@ void TINYSPLINE_API ts_vec_norm ( const tsReal * x , size_t dim , tsReal * out )
 
 сообщение:
 
-**Форма вызова:**
+**Форма вызова [`ts_vec_norm`](../math.lm2#L36686):**
 
 ```lm2
-math\spline\tinyspline\ts_vec_norm(x := input_x; dim := input_dim; out := input_out)
+math\spline\tinyspline\ts_vec_norm(input_x input_dim input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2920,12 +2922,12 @@ math\spline\tinyspline\ts_vec_norm(x := input_x; dim := input_dim; out := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `const tsReal *` | [in] Первый вектор. |
-| `y` | `const tsReal *` | [in] Второй вектор. |
+| `x` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Первый вектор. |
+| `y` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Второй вектор. |
 | `dim` | `size_t` | [in] Размерность `x`, `y`,  и `out.` |
-| `out` | `tsReal *` | [out] Вектор результата. Может быть таким же, как `x` или `y`, т. е. результат можно сохранить на месте. |
+| `out` | `@c.tsReal` | [out] Вектор результата. Может быть таким же, как `x` или `y`, т. е. результат можно сохранить на месте. |
 
 ```c
 void TINYSPLINE_API ts_vec_sub ( const tsReal * x , const tsReal * y , size_t dim , tsReal * out )
@@ -2935,10 +2937,10 @@ void TINYSPLINE_API ts_vec_sub ( const tsReal * x , const tsReal * y , size_t di
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ts_vec_sub`](../math.lm2#L36593):**
 
 ```lm2
-math\spline\tinyspline\ts_vec_sub(x := input_x; y := input_y; dim := input_dim; out := input_out)
+math\spline\tinyspline\ts_vec_sub(input_x input_y input_dim input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

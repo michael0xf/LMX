@@ -15,8 +15,8 @@ FxLowerBound:
         @: compare less
         while: low < high
             int: middle low + (high - low) / 2
-            @: item FxSeqRead\read(sourceItems; middle)
-            @: flag FxApply\apply(compare; FxTwo\make(item; sought))
+            @: item FxSeqRead\read(sourceItems middle)
+            @: flag FxApply\apply(compare, FxTwo\make(item sought))
             if: FxSeqPredicate\truth(flag) != 0
                 low := middle + 1
             else:

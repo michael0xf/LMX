@@ -86,10 +86,10 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   Get an ASCII string representation for a given SDL_GUID.
 
-  **Call shape:**
+  **Call shape [`SDL_GUIDToString`](../../docs/core_catalog/bindings/text.lm2#L7411):**
 
   ```lm2
-  text\sdl\GUIDToString(guid := input_guid; pszGUID := input_pszGUID; cbGUID := input_cbGUID)
+  text\sdl\GUIDToString(input_guid input_pszGUID input_cbGUID)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -107,10 +107,10 @@ A string buffer has length and capacity; an owning string releases allocated mem
   allocation that should be freed with SDL_free() when it is no
   longer needed.
 
-  **Call shape:**
+  **Call shape [`SDL_GetPreferredLocales`](../../docs/core_catalog/bindings/text.lm2#L7770):**
 
   ```lm2
-  text\sdl\GetPreferredLocales(count := input_count)
+  text\sdl\GetPreferredLocales(input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -125,10 +125,10 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   **Result:** a SDL_GUID structure.
 
-  **Call shape:**
+  **Call shape [`SDL_StringToGUID`](../../docs/core_catalog/bindings/text.lm2#L7210):**
 
   ```lm2
-  text\sdl\StringToGUID(pchGUID := input_pchGUID)
+  text\sdl\StringToGUID(input_pchGUID)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -143,10 +143,10 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   **Result:** the length (in bytes, excluding the null terminator) of `src`.
 
-  **Call shape:**
+  **Call shape [`SDL_strlen`](../../docs/core_catalog/bindings/text.lm2#L7294):**
 
   ```lm2
-  text\sdl\strlen(str := input_str)
+  text\sdl\strlen(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -161,10 +161,10 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   **Result:** the `str` pointer passed into this function.
 
-  **Call shape:**
+  **Call shape [`SDL_strlwr`](../../docs/core_catalog/bindings/text.lm2#L7743):**
 
   ```lm2
-  text\sdl\strlwr(str := input_str)
+  text\sdl\strlwr(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -180,10 +180,10 @@ A string buffer has length and capacity; an owning string releases allocated mem
   **Result:** the length (in bytes, excluding the null terminator) of `src` but
   never more than `maxlen`.
 
-  **Call shape:**
+  **Call shape [`SDL_strnlen`](../../docs/core_catalog/bindings/text.lm2#L7618):**
 
   ```lm2
-  text\sdl\strnlen(str := input_str; maxlen := input_maxlen)
+  text\sdl\strnlen(input_str input_maxlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -199,10 +199,10 @@ A string buffer has length and capacity; an owning string releases allocated mem
   **Result:** a pointer to the first instance of `needle` in the string, or NULL
   if not found.
 
-  **Call shape:**
+  **Call shape [`SDL_strnstr`](../../docs/core_catalog/bindings/text.lm2#L7459):**
 
   ```lm2
-  text\sdl\strnstr(haystack := input_haystack; needle := input_needle; maxlen := input_maxlen)
+  text\sdl\strnstr(input_haystack input_needle input_maxlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -218,10 +218,10 @@ A string buffer has length and capacity; an owning string releases allocated mem
   **Result:** A pointer to the location, in str, of the first occurrence of a
   character present in the breakset, or NULL if none is found.
 
-  **Call shape:**
+  **Call shape [`SDL_strpbrk`](../../docs/core_catalog/bindings/text.lm2#L7250):**
 
   ```lm2
-  text\sdl\strpbrk(str := input_str; breakset := input_breakset)
+  text\sdl\strpbrk(input_str input_breakset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -236,10 +236,10 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   **Result:** `str`.
 
-  **Call shape:**
+  **Call shape [`SDL_strrev`](../../docs/core_catalog/bindings/text.lm2#L7750):**
 
   ```lm2
-  text\sdl\strrev(str := input_str)
+  text\sdl\strrev(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -254,10 +254,10 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   **Result:** the `str` pointer passed into this function.
 
-  **Call shape:**
+  **Call shape [`SDL_strupr`](../../docs/core_catalog/bindings/text.lm2#L7757):**
 
   ```lm2
-  text\sdl\strupr(str := input_str)
+  text\sdl\strupr(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -270,10 +270,10 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   Parse the C string `str` into an unsigned 32 bit number, and return it in `*n.` Assume that the number is represented in base 10. Raise an error if conversion fails (e.g. due to overflow).
 
-  **Call shape:**
+  **Call shape [`apr_cstr_atoui`](../../docs/core_catalog/bindings/text.lm2#L316):**
 
   ```lm2
-  text\apr\cstr_atoui(n := input_n; str := input_str)
+  text\apr\cstr_atoui(input_n input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -286,10 +286,10 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   Parse the C string `str` into an unsigned 64 bit number, and return it in `*n.` Assume that the number is represented in base 10. Raise an error if conversion fails (e.g. due to overflow).
 
-  **Call shape:**
+  **Call shape [`apr_cstr_atoui64`](../../docs/core_catalog/bindings/text.lm2#L806):**
 
   ```lm2
-  text\apr\cstr_atoui64(n := input_n; str := input_str)
+  text\apr\cstr_atoui64(input_n input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -302,10 +302,10 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   Return the number of line breaks in `msg`, allowing any kind of newline termination (CR, LF, CRLF, or LFCR), even inconsistent.
 
-  **Call shape:**
+  **Call shape [`apr_cstr_count_newlines`](../../docs/core_catalog/bindings/text.lm2#L62):**
 
   ```lm2
-  text\apr\cstr_count_newlines(msg := input_msg)
+  text\apr\cstr_count_newlines(input_msg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -318,10 +318,10 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   Skip the common prefix `prefix` from the C string `str`, and return a pointer to the next character after the prefix. Return `NULL` if `str` does not start with `prefix.`
 
-  **Call shape:**
+  **Call shape [`apr_cstr_skip_prefix`](../../docs/core_catalog/bindings/text.lm2#L111):**
 
   ```lm2
-  text\apr\cstr_skip_prefix(str := input_str; prefix := input_prefix)
+  text\apr\cstr_skip_prefix(input_str input_prefix)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -336,10 +336,10 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   **Result:** the final element of the path
 
-  **Call shape:**
+  **Call shape [`apr_filepath_name_get`](../../docs/core_catalog/bindings/text.lm2#L73):**
 
   ```lm2
-  text\apr\filepath_name_get(pathname := input_pathname)
+  text\apr\filepath_name_get(input_pathname)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -354,10 +354,10 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   **Result:** The string representation of the number
 
-  **Call shape:**
+  **Call shape [`apr_off_t_toa`](../../docs/core_catalog/bindings/text.lm2#L474):**
 
   ```lm2
-  text\apr\off_t_toa(p := input_p; n := input_n)
+  text\apr\off_t_toa(input_p input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -372,10 +372,10 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   **Result:** The buf passed to apr_strfsize()
 
-  **Call shape:**
+  **Call shape [`apr_strfsize`](../../docs/core_catalog/bindings/text.lm2#L127):**
 
   ```lm2
-  text\apr\strfsize(size := input_size; buf := input_buf)
+  text\apr\strfsize(input_size input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -386,10 +386,10 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
 - [`text\str_has_prefix`](../../docs/core_catalog/bindings/text.lm2#L2999)
 
-  **Call shape:**
+  **Call shape [`gb_str_has_prefix`](../../docs/core_catalog/bindings/text.lm2#L2999):**
 
   ```lm2
-  text\gb\str_has_prefix(str := input_str; prefix := input_prefix)
+  text\gb\str_has_prefix(input_str input_prefix)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -400,10 +400,10 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
 - [`text\str_has_suffix`](../../docs/core_catalog/bindings/text.lm2#L3010)
 
-  **Call shape:**
+  **Call shape [`gb_str_has_suffix`](../../docs/core_catalog/bindings/text.lm2#L3010):**
 
   ```lm2
-  text\gb\str_has_suffix(str := input_str; suffix := input_suffix)
+  text\gb\str_has_suffix(input_str input_suffix)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -414,10 +414,10 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
 - [`text\str_to_f32`](../../docs/core_catalog/bindings/text.lm2#L3256)
 
-  **Call shape:**
+  **Call shape [`gb_str_to_f32`](../../docs/core_catalog/bindings/text.lm2#L3256):**
 
   ```lm2
-  text\gb\str_to_f32(str := input_str; end_ptr := input_end_ptr)
+  text\gb\str_to_f32(input_str input_end_ptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -428,10 +428,10 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
 - [`text\str_to_f64`](../../docs/core_catalog/bindings/text.lm2#L3267)
 
-  **Call shape:**
+  **Call shape [`gb_str_to_f64`](../../docs/core_catalog/bindings/text.lm2#L3267):**
 
   ```lm2
-  text\gb\str_to_f64(str := input_str; end_ptr := input_end_ptr)
+  text\gb\str_to_f64(input_str input_end_ptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -442,10 +442,10 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
 - [`text\str_to_i64`](../../docs/core_catalog/bindings/text.lm2#L3281)
 
-  **Call shape:**
+  **Call shape [`gb_str_to_i64`](../../docs/core_catalog/bindings/text.lm2#L3281):**
 
   ```lm2
-  text\gb\str_to_i64(str := input_str; end_ptr := input_end_ptr; base := input_base)
+  text\gb\str_to_i64(input_str input_end_ptr input_base)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -458,10 +458,10 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   Make better
 
-  **Call shape:**
+  **Call shape [`gb_str_to_u64`](../../docs/core_catalog/bindings/text.lm2#L3295):**
 
   ```lm2
-  text\gb\str_to_u64(str := input_str; end_ptr := input_end_ptr; base := input_base)
+  text\gb\str_to_u64(input_str input_end_ptr input_base)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -472,10 +472,10 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
 - [`text\string_capacity`](../../docs/core_catalog/bindings/text.lm2#L3050)
 
-  **Call shape:**
+  **Call shape [`gb_string_capacity`](../../docs/core_catalog/bindings/text.lm2#L3050):**
 
   ```lm2
-  text\gb\string_capacity(str := input_str)
+  text\gb\string_capacity(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -486,10 +486,10 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
 - [`text\string_clear`](../../docs/core_catalog/bindings/text.lm2#L2971)
 
-  **Call shape:**
+  **Call shape [`gb_string_clear`](../../docs/core_catalog/bindings/text.lm2#L2971):**
 
   ```lm2
-  text\gb\string_clear(str := input_str)
+  text\gb\string_clear(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -500,10 +500,10 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
 - [`text\string_free`](../../docs/core_catalog/bindings/text.lm2#L2976)
 
-  **Call shape:**
+  **Call shape [`gb_string_free`](../../docs/core_catalog/bindings/text.lm2#L2976):**
 
   ```lm2
-  text\gb\string_free(str := input_str)
+  text\gb\string_free(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -514,10 +514,10 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
 - [`text\string_length`](../../docs/core_catalog/bindings/text.lm2#L3055)
 
-  **Call shape:**
+  **Call shape [`gb_string_length`](../../docs/core_catalog/bindings/text.lm2#L3055):**
 
   ```lm2
-  text\gb\string_length(str := input_str)
+  text\gb\string_length(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -528,10 +528,10 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
 - [`text\string_make`](../../docs/core_catalog/bindings/text.lm2#L3079)
 
-  **Call shape:**
+  **Call shape [`gb_string_make`](../../docs/core_catalog/bindings/text.lm2#L3079):**
 
   ```lm2
-  text\gb\string_make(a := input_a; str := input_str)
+  text\gb\string_make(input_a input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -542,10 +542,10 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
 - [`text\string_make_length`](../../docs/core_catalog/bindings/text.lm2#L3105)
 
-  **Call shape:**
+  **Call shape [`gb_string_make_length`](../../docs/core_catalog/bindings/text.lm2#L3105):**
 
   ```lm2
-  text\gb\string_make_length(a := input_a; str := input_str; num_bytes := input_num_bytes)
+  text\gb\string_make_length(input_a input_str input_num_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -556,10 +556,10 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
 - [`text\string_make_reserve`](../../docs/core_catalog/bindings/text.lm2#L3067)
 
-  **Call shape:**
+  **Call shape [`gb_string_make_reserve`](../../docs/core_catalog/bindings/text.lm2#L3067):**
 
   ```lm2
-  text\gb\string_make_reserve(a := input_a; capacity := input_capacity)
+  text\gb\string_make_reserve(input_a input_capacity)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -570,10 +570,10 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
 - [`text\string_set`](../../docs/core_catalog/bindings/text.lm2#L3141)
 
-  **Call shape:**
+  **Call shape [`gb_string_set`](../../docs/core_catalog/bindings/text.lm2#L3141):**
 
   ```lm2
-  text\gb\string_set(str := input_str; cstr := input_cstr)
+  text\gb\string_set(input_str input_cstr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -584,10 +584,10 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
 - [`text\strlen`](../../docs/core_catalog/bindings/text.lm2#L3019)
 
-  **Call shape:**
+  **Call shape [`gb_strlen`](../../docs/core_catalog/bindings/text.lm2#L3019):**
 
   ```lm2
-  text\gb\strlen(str := input_str)
+  text\gb\strlen(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -598,10 +598,10 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
 - [`text\strnlen`](../../docs/core_catalog/bindings/text.lm2#L3201)
 
-  **Call shape:**
+  **Call shape [`gb_strnlen`](../../docs/core_catalog/bindings/text.lm2#L3201):**
 
   ```lm2
-  text\gb\strnlen(str := input_str; max_len := input_max_len)
+  text\gb\strnlen(input_str input_max_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -612,10 +612,10 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
 - [`text\strrev`](../../docs/core_catalog/bindings/text.lm2#L3407)
 
-  **Call shape:**
+  **Call shape [`gb_strrev`](../../docs/core_catalog/bindings/text.lm2#L3407):**
 
   ```lm2
-  text\gb\strrev(str := input_str)
+  text\gb\strrev(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -626,10 +626,10 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
 - [`text\lmx_ea_strcoll`](../../docs/core_catalog/bindings/text.lm2#L1235)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_strcoll`](../../docs/core_catalog/bindings/text.lm2#L1235):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strcoll(a := input_a; b := input_b)
+  text\ea_libc\lmx_ea_strcoll(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -640,10 +640,10 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
 - [`text\lmx_ea_strlen`](../../docs/core_catalog/bindings/text.lm2#L1297)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_strlen`](../../docs/core_catalog/bindings/text.lm2#L1297):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strlen(s := input_s)
+  text\ea_libc\lmx_ea_strlen(input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -654,10 +654,10 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
 - [`text\lmx_ea_strnlen`](../../docs/core_catalog/bindings/text.lm2#L1472)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_strnlen`](../../docs/core_catalog/bindings/text.lm2#L1472):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strnlen(s := input_s; max_n := input_max_n)
+  text\ea_libc\lmx_ea_strnlen(input_s input_max_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -668,10 +668,10 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
 - [`text\lmx_ea_strnstr`](../../docs/core_catalog/bindings/text.lm2#L1409)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_strnstr`](../../docs/core_catalog/bindings/text.lm2#L1409):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strnstr(s := input_s; needle := input_needle; n := input_n)
+  text\ea_libc\lmx_ea_strnstr(input_s input_needle input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -682,10 +682,10 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
 - [`text\lmx_ea_strpbrk`](../../docs/core_catalog/bindings/text.lm2#L1246)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_strpbrk`](../../docs/core_catalog/bindings/text.lm2#L1246):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strpbrk(s := input_s; accept := input_accept)
+  text\ea_libc\lmx_ea_strpbrk(input_s input_accept)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -701,10 +701,10 @@ A string buffer has length and capacity; an owning string releases allocated mem
   **Result:** Result of operation, if not OK then the value pointed
   to by `ret` will not be valid.
 
-  **Call shape:**
+  **Call shape [`lwc_intern_string`](../../docs/core_catalog/bindings/text.lm2#L3516):**
 
   ```lm2
-  text\libwapcaplet\lwc_intern_string(s := input_s; slen := input_slen; ret := input_ret)
+  text\libwapcaplet\lwc_intern_string(input_s input_slen input_ret)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -717,10 +717,10 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   Iterate the context and return every string in it.
 
-  **Call shape:**
+  **Call shape [`lwc_iterate_strings`](../../docs/core_catalog/bindings/text.lm2#L3528):**
 
   ```lm2
-  text\libwapcaplet\lwc_iterate_strings(cb := input_cb; pw := input_pw)
+  text\libwapcaplet\lwc_iterate_strings(input_cb input_pw)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -733,10 +733,10 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   Destroy an unreffed lwc_string.
 
-  **Call shape:**
+  **Call shape [`lwc_string_destroy`](../../docs/core_catalog/bindings/text.lm2#L3611):**
 
   ```lm2
-  text\libwapcaplet\lwc_string_destroy(str := input_str)
+  text\libwapcaplet\lwc_string_destroy(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -759,6 +759,14 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`lwc_string_ref`](../../docs/core_catalog/bindings/text.lm2#L3602):**
+
+  ```lm2
+  text\libwapcaplet\lwc_string_ref(input_str)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [libwapcaplet.h:119](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/include/libwapcaplet/libwapcaplet.h#L119) · [libwapcaplet.h:140](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/include/libwapcaplet/libwapcaplet.h#L140)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libwapcaplet.md#method-capi_2f48884dda930af0).
@@ -778,7 +786,7 @@ Examples:
         @@c.lwc_string: ret
         return: c.lwc_error
         run:
-            return: text\lwc_intern_string(s := s; slen := slen; ret := ret)
+            return: text\lwc_intern_string(s slen ret)
 ```
 
 Native inputs of this example:
@@ -823,10 +831,10 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   **Result:** non-zero if x falls within the character class, zero otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_isalnum`](../../docs/core_catalog/bindings/text.lm2#L7306):**
 
   ```lm2
-  text\sdl\isalnum(x := input_x)
+  text\sdl\isalnum(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -841,10 +849,10 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   **Result:** non-zero if x falls within the character class, zero otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_isalpha`](../../docs/core_catalog/bindings/text.lm2#L7313):**
 
   ```lm2
-  text\sdl\isalpha(x := input_x)
+  text\sdl\isalpha(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -859,10 +867,10 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   **Result:** non-zero if x falls within the character class, zero otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_isblank`](../../docs/core_catalog/bindings/text.lm2#L7320):**
 
   ```lm2
-  text\sdl\isblank(x := input_x)
+  text\sdl\isblank(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -877,10 +885,10 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   **Result:** non-zero if x falls within the character class, zero otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_iscntrl`](../../docs/core_catalog/bindings/text.lm2#L7327):**
 
   ```lm2
-  text\sdl\iscntrl(x := input_x)
+  text\sdl\iscntrl(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -895,10 +903,10 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   **Result:** non-zero if x falls within the character class, zero otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_isdigit`](../../docs/core_catalog/bindings/text.lm2#L7334):**
 
   ```lm2
-  text\sdl\isdigit(x := input_x)
+  text\sdl\isdigit(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -913,10 +921,10 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   **Result:** non-zero if x falls within the character class, zero otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_isgraph`](../../docs/core_catalog/bindings/text.lm2#L7341):**
 
   ```lm2
-  text\sdl\isgraph(x := input_x)
+  text\sdl\isgraph(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -931,10 +939,10 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   **Result:** non-zero if x falls within the character class, zero otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_islower`](../../docs/core_catalog/bindings/text.lm2#L7348):**
 
   ```lm2
-  text\sdl\islower(x := input_x)
+  text\sdl\islower(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -949,10 +957,10 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   **Result:** non-zero if x falls within the character class, zero otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_isprint`](../../docs/core_catalog/bindings/text.lm2#L7355):**
 
   ```lm2
-  text\sdl\isprint(x := input_x)
+  text\sdl\isprint(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -967,10 +975,10 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   **Result:** non-zero if x falls within the character class, zero otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_ispunct`](../../docs/core_catalog/bindings/text.lm2#L7362):**
 
   ```lm2
-  text\sdl\ispunct(x := input_x)
+  text\sdl\ispunct(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -985,10 +993,10 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   **Result:** non-zero if x falls within the character class, zero otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_isspace`](../../docs/core_catalog/bindings/text.lm2#L7369):**
 
   ```lm2
-  text\sdl\isspace(x := input_x)
+  text\sdl\isspace(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1003,10 +1011,10 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   **Result:** non-zero if x falls within the character class, zero otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_isupper`](../../docs/core_catalog/bindings/text.lm2#L7376):**
 
   ```lm2
-  text\sdl\isupper(x := input_x)
+  text\sdl\isupper(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1021,10 +1029,10 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   **Result:** non-zero if x falls within the character class, zero otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_isxdigit`](../../docs/core_catalog/bindings/text.lm2#L7383):**
 
   ```lm2
-  text\sdl\isxdigit(x := input_x)
+  text\sdl\isxdigit(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1040,10 +1048,10 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   **Result:** a pointer to the first instance of `needle` in the string, or NULL
   if not found.
 
-  **Call shape:**
+  **Call shape [`SDL_strcasestr`](../../docs/core_catalog/bindings/text.lm2#L7191):**
 
   ```lm2
-  text\sdl\strcasestr(haystack := input_haystack; needle := input_needle)
+  text\sdl\strcasestr(input_haystack input_needle)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1058,10 +1066,10 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   **Result:** lowercase version of x, or x if no conversion available.
 
-  **Call shape:**
+  **Call shape [`SDL_tolower`](../../docs/core_catalog/bindings/text.lm2#L7390):**
 
   ```lm2
-  text\sdl\tolower(x := input_x)
+  text\sdl\tolower(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1076,10 +1084,10 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   **Result:** capitalized version of x, or x if no conversion available.
 
-  **Call shape:**
+  **Call shape [`SDL_toupper`](../../docs/core_catalog/bindings/text.lm2#L7397):**
 
   ```lm2
-  text\sdl\toupper(x := input_x)
+  text\sdl\toupper(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1094,10 +1102,10 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   **Result:** A pointer to the destination string's null terminator.
 
-  **Call shape:**
+  **Call shape [`apr_collapse_spaces`](../../docs/core_catalog/bindings/text.lm2#L837):**
 
   ```lm2
-  text\apr\collapse_spaces(dest := input_dest; src := input_src)
+  text\apr\collapse_spaces(input_dest input_src)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1110,10 +1118,10 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   ASCII only
 
-  **Call shape:**
+  **Call shape [`gb_str_to_lower`](../../docs/core_catalog/bindings/text.lm2#L3416):**
 
   ```lm2
-  text\gb\str_to_lower(str := input_str)
+  text\gb\str_to_lower(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1124,10 +1132,10 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
 - [`text\str_to_upper`](../../docs/core_catalog/bindings/text.lm2#L3421)
 
-  **Call shape:**
+  **Call shape [`gb_str_to_upper`](../../docs/core_catalog/bindings/text.lm2#L3421):**
 
   ```lm2
-  text\gb\str_to_upper(str := input_str)
+  text\gb\str_to_upper(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1138,10 +1146,10 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
 - [`text\string_available_space`](../../docs/core_catalog/bindings/text.lm2#L3045)
 
-  **Call shape:**
+  **Call shape [`gb_string_available_space`](../../docs/core_catalog/bindings/text.lm2#L3045):**
 
   ```lm2
-  text\gb\string_available_space(str := input_str)
+  text\gb\string_available_space(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1152,10 +1160,10 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
 - [`text\string_make_space_for`](../../docs/core_catalog/bindings/text.lm2#L3129)
 
-  **Call shape:**
+  **Call shape [`gb_string_make_space_for`](../../docs/core_catalog/bindings/text.lm2#L3129):**
 
   ```lm2
-  text\gb\string_make_space_for(str := input_str; add_len := input_add_len)
+  text\gb\string_make_space_for(input_str input_add_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1166,10 +1174,10 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
 - [`text\lmx_ea_isalnum`](../../docs/core_catalog/bindings/text.lm2#L1307)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_isalnum`](../../docs/core_catalog/bindings/text.lm2#L1307):**
 
   ```lm2
-  text\ea_libc\lmx_ea_isalnum(ch := input_ch)
+  text\ea_libc\lmx_ea_isalnum(input_ch)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1180,10 +1188,10 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
 - [`text\lmx_ea_isalpha`](../../docs/core_catalog/bindings/text.lm2#L1312)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_isalpha`](../../docs/core_catalog/bindings/text.lm2#L1312):**
 
   ```lm2
-  text\ea_libc\lmx_ea_isalpha(ch := input_ch)
+  text\ea_libc\lmx_ea_isalpha(input_ch)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1194,10 +1202,10 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
 - [`text\lmx_ea_isascii`](../../docs/core_catalog/bindings/text.lm2#L1317)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_isascii`](../../docs/core_catalog/bindings/text.lm2#L1317):**
 
   ```lm2
-  text\ea_libc\lmx_ea_isascii(ch := input_ch)
+  text\ea_libc\lmx_ea_isascii(input_ch)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1208,10 +1216,10 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
 - [`text\lmx_ea_isblank`](../../docs/core_catalog/bindings/text.lm2#L1322)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_isblank`](../../docs/core_catalog/bindings/text.lm2#L1322):**
 
   ```lm2
-  text\ea_libc\lmx_ea_isblank(ch := input_ch)
+  text\ea_libc\lmx_ea_isblank(input_ch)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1222,10 +1230,10 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
 - [`text\lmx_ea_iscntrl`](../../docs/core_catalog/bindings/text.lm2#L1327)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_iscntrl`](../../docs/core_catalog/bindings/text.lm2#L1327):**
 
   ```lm2
-  text\ea_libc\lmx_ea_iscntrl(ch := input_ch)
+  text\ea_libc\lmx_ea_iscntrl(input_ch)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1236,10 +1244,10 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
 - [`text\lmx_ea_isdigit`](../../docs/core_catalog/bindings/text.lm2#L1332)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_isdigit`](../../docs/core_catalog/bindings/text.lm2#L1332):**
 
   ```lm2
-  text\ea_libc\lmx_ea_isdigit(ch := input_ch)
+  text\ea_libc\lmx_ea_isdigit(input_ch)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1250,10 +1258,10 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
 - [`text\lmx_ea_isgraph`](../../docs/core_catalog/bindings/text.lm2#L1337)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_isgraph`](../../docs/core_catalog/bindings/text.lm2#L1337):**
 
   ```lm2
-  text\ea_libc\lmx_ea_isgraph(ch := input_ch)
+  text\ea_libc\lmx_ea_isgraph(input_ch)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1264,10 +1272,10 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
 - [`text\lmx_ea_islower`](../../docs/core_catalog/bindings/text.lm2#L1342)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_islower`](../../docs/core_catalog/bindings/text.lm2#L1342):**
 
   ```lm2
-  text\ea_libc\lmx_ea_islower(ch := input_ch)
+  text\ea_libc\lmx_ea_islower(input_ch)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1278,10 +1286,10 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
 - [`text\lmx_ea_isprint`](../../docs/core_catalog/bindings/text.lm2#L1347)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_isprint`](../../docs/core_catalog/bindings/text.lm2#L1347):**
 
   ```lm2
-  text\ea_libc\lmx_ea_isprint(ch := input_ch)
+  text\ea_libc\lmx_ea_isprint(input_ch)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1292,10 +1300,10 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
 - [`text\lmx_ea_ispunct`](../../docs/core_catalog/bindings/text.lm2#L1352)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_ispunct`](../../docs/core_catalog/bindings/text.lm2#L1352):**
 
   ```lm2
-  text\ea_libc\lmx_ea_ispunct(ch := input_ch)
+  text\ea_libc\lmx_ea_ispunct(input_ch)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1306,10 +1314,10 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
 - [`text\lmx_ea_isspace`](../../docs/core_catalog/bindings/text.lm2#L1357)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_isspace`](../../docs/core_catalog/bindings/text.lm2#L1357):**
 
   ```lm2
-  text\ea_libc\lmx_ea_isspace(ch := input_ch)
+  text\ea_libc\lmx_ea_isspace(input_ch)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1320,10 +1328,10 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
 - [`text\lmx_ea_isupper`](../../docs/core_catalog/bindings/text.lm2#L1362)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_isupper`](../../docs/core_catalog/bindings/text.lm2#L1362):**
 
   ```lm2
-  text\ea_libc\lmx_ea_isupper(ch := input_ch)
+  text\ea_libc\lmx_ea_isupper(input_ch)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1334,10 +1342,10 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
 - [`text\lmx_ea_isxdigit`](../../docs/core_catalog/bindings/text.lm2#L1367)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_isxdigit`](../../docs/core_catalog/bindings/text.lm2#L1367):**
 
   ```lm2
-  text\ea_libc\lmx_ea_isxdigit(ch := input_ch)
+  text\ea_libc\lmx_ea_isxdigit(input_ch)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1348,10 +1356,10 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
 - [`text\lmx_ea_toascii`](../../docs/core_catalog/bindings/text.lm2#L1372)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_toascii`](../../docs/core_catalog/bindings/text.lm2#L1372):**
 
   ```lm2
-  text\ea_libc\lmx_ea_toascii(ch := input_ch)
+  text\ea_libc\lmx_ea_toascii(input_ch)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1362,10 +1370,10 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
 - [`text\lmx_ea_tolower`](../../docs/core_catalog/bindings/text.lm2#L1377)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_tolower`](../../docs/core_catalog/bindings/text.lm2#L1377):**
 
   ```lm2
-  text\ea_libc\lmx_ea_tolower(ch := input_ch)
+  text\ea_libc\lmx_ea_tolower(input_ch)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1376,10 +1384,10 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
 - [`text\lmx_ea_toupper`](../../docs/core_catalog/bindings/text.lm2#L1382)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_toupper`](../../docs/core_catalog/bindings/text.lm2#L1382):**
 
   ```lm2
-  text\ea_libc\lmx_ea_toupper(ch := input_ch)
+  text\ea_libc\lmx_ea_toupper(input_ch)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1395,10 +1403,10 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   **Result:** Result of operation, if not ok then value pointed to by `ret` will
   not be valid.
 
-  **Call shape:**
+  **Call shape [`lwc_string_caseless_hash_value`](../../docs/core_catalog/bindings/text.lm2#L3542):**
 
   ```lm2
-  text\libwapcaplet\lwc_string_caseless_hash_value(str := input_str; hash := input_hash)
+  text\libwapcaplet\lwc_string_caseless_hash_value(input_str input_hash)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1414,10 +1422,10 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   **Result:** Result of operation, if not OK then the value pointed
   to by `ret` will not be valid.
 
-  **Call shape:**
+  **Call shape [`lwc_string_tolower`](../../docs/core_catalog/bindings/text.lm2#L3572):**
 
   ```lm2
-  text\libwapcaplet\lwc_string_tolower(str := input_str; ret := input_ret)
+  text\libwapcaplet\lwc_string_tolower(input_str input_ret)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1445,10 +1453,10 @@ Comparison determines string order; search locates a character or substring. Len
   str1 is "greater than" str2, and zero if the strings match
   exactly.
 
-  **Call shape:**
+  **Call shape [`SDL_strcasecmp`](../../docs/core_catalog/bindings/text.lm2#L7224):**
 
   ```lm2
-  text\sdl\strcasecmp(str1 := input_str1; str2 := input_str2)
+  text\sdl\strcasecmp(input_str1 input_str2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1464,10 +1472,10 @@ Comparison determines string order; search locates a character or substring. Len
   **Result:** a pointer to the first instance of `c` in the string, or NULL if
   not found.
 
-  **Call shape:**
+  **Call shape [`SDL_strchr`](../../docs/core_catalog/bindings/text.lm2#L7499):**
 
   ```lm2
-  text\sdl\strchr(str := input_str; c := input_c)
+  text\sdl\strchr(input_str input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1484,10 +1492,10 @@ Comparison determines string order; search locates a character or substring. Len
   str1 is "greater than" str2, and zero if the strings match
   exactly.
 
-  **Call shape:**
+  **Call shape [`SDL_strcmp`](../../docs/core_catalog/bindings/text.lm2#L7233):**
 
   ```lm2
-  text\sdl\strcmp(str1 := input_str1; str2 := input_str2)
+  text\sdl\strcmp(input_str1 input_str2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1504,10 +1512,10 @@ Comparison determines string order; search locates a character or substring. Len
   str1 is "greater than" str2, and zero if the strings match
   exactly.
 
-  **Call shape:**
+  **Call shape [`SDL_strncasecmp`](../../docs/core_catalog/bindings/text.lm2#L7475):**
 
   ```lm2
-  text\sdl\strncasecmp(str1 := input_str1; str2 := input_str2; maxlen := input_maxlen)
+  text\sdl\strncasecmp(input_str1 input_str2 input_maxlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1524,10 +1532,10 @@ Comparison determines string order; search locates a character or substring. Len
   str1 is "greater than" str2, and zero if the strings match
   exactly.
 
-  **Call shape:**
+  **Call shape [`SDL_strncmp`](../../docs/core_catalog/bindings/text.lm2#L7485):**
 
   ```lm2
-  text\sdl\strncmp(str1 := input_str1; str2 := input_str2; maxlen := input_maxlen)
+  text\sdl\strncmp(input_str1 input_str2 input_maxlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1543,10 +1551,10 @@ Comparison determines string order; search locates a character or substring. Len
   **Result:** a pointer to the last instance of `c` in the string, or NULL if
   not found.
 
-  **Call shape:**
+  **Call shape [`SDL_strrchr`](../../docs/core_catalog/bindings/text.lm2#L7507):**
 
   ```lm2
-  text\sdl\strrchr(str := input_str; c := input_c)
+  text\sdl\strrchr(input_str input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1562,10 +1570,10 @@ Comparison determines string order; search locates a character or substring. Len
   **Result:** a pointer to the first instance of `needle` in the string, or NULL
   if not found.
 
-  **Call shape:**
+  **Call shape [`SDL_strstr`](../../docs/core_catalog/bindings/text.lm2#L7199):**
 
   ```lm2
-  text\sdl\strstr(haystack := input_haystack; needle := input_needle)
+  text\sdl\strstr(input_haystack input_needle)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1578,10 +1586,10 @@ Comparison determines string order; search locates a character or substring. Len
 
   Perform a case-insensitive comparison of two strings `atr1` and `atr2`, treating upper and lower case values of the 26 standard C/POSIX alphabetic characters as equivalent. Extended latin characters outside of this set are treated as unique octets, irrespective of the current locale.
 
-  **Call shape:**
+  **Call shape [`apr_cstr_casecmp`](../../docs/core_catalog/bindings/text.lm2#L98):**
 
   ```lm2
-  text\apr\cstr_casecmp(str1 := input_str1; str2 := input_str2)
+  text\apr\cstr_casecmp(input_str1 input_str2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1594,10 +1602,10 @@ Comparison determines string order; search locates a character or substring. Len
 
   Perform a case-insensitive comparison of two strings `atr1` and `atr2`, treating upper and lower case values of the 26 standard C/POSIX alphabetic characters as equivalent. Extended latin characters outside of this set are treated as unique octets, irrespective of the current locale.
 
-  **Call shape:**
+  **Call shape [`apr_cstr_casecmpn`](../../docs/core_catalog/bindings/text.lm2#L181):**
 
   ```lm2
-  text\apr\cstr_casecmpn(str1 := input_str1; str2 := input_str2; n := input_n)
+  text\apr\cstr_casecmpn(input_str1 input_str2 input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1610,10 +1618,10 @@ Comparison determines string order; search locates a character or substring. Len
 
   Return `TRUE` iff `str` matches any of the elements of `list`, a list of zero or more glob patterns.
 
-  **Call shape:**
+  **Call shape [`apr_cstr_match_glob_list`](../../docs/core_catalog/bindings/text.lm2#L157):**
 
   ```lm2
-  text\apr\cstr_match_glob_list(str := input_str; list := input_list)
+  text\apr\cstr_match_glob_list(input_str input_list)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1626,10 +1634,10 @@ Comparison determines string order; search locates a character or substring. Len
 
   Return `TRUE` iff `str` exactly matches any of the elements of `list.`
 
-  **Call shape:**
+  **Call shape [`apr_cstr_match_list`](../../docs/core_catalog/bindings/text.lm2#L164):**
 
   ```lm2
-  text\apr\cstr_match_list(str := input_str; list := input_list)
+  text\apr\cstr_match_list(input_str input_list)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1642,10 +1650,10 @@ Comparison determines string order; search locates a character or substring. Len
 
   Try to match the string to the given pattern, return APR_SUCCESS if match, else return APR_FNM_NOMATCH. Note that there is no such thing as an illegal pattern.
 
-  **Call shape:**
+  **Call shape [`apr_fnmatch`](../../docs/core_catalog/bindings/text.lm2#L199):**
 
   ```lm2
-  text\apr\fnmatch(pattern := input_pattern; strings := input_strings; flags := input_flags)
+  text\apr\fnmatch(input_pattern input_strings input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1660,10 +1668,10 @@ Comparison determines string order; search locates a character or substring. Len
 
   **Result:** non-zero if pattern has any glob characters in it
 
-  **Call shape:**
+  **Call shape [`apr_fnmatch_test`](../../docs/core_catalog/bindings/text.lm2#L84):**
 
   ```lm2
-  text\apr\fnmatch_test(pattern := input_pattern)
+  text\apr\fnmatch_test(input_pattern)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1679,10 +1687,10 @@ Comparison determines string order; search locates a character or substring. Len
   **Result:** APR_SUCCESS if no processing errors occurred, APR error
   code otherwise
 
-  **Call shape:**
+  **Call shape [`apr_match_glob`](../../docs/core_catalog/bindings/text.lm2#L252):**
 
   ```lm2
-  text\apr\match_glob(dir_pattern := input_dir_pattern; result := input_result; p := input_p)
+  text\apr\match_glob(input_dir_pattern input_result input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1699,10 +1707,10 @@ Comparison determines string order; search locates a character or substring. Len
   this returns <0, if they are equivalent it returns 0, and if the
   first string is greater than second string it retuns >0.
 
-  **Call shape:**
+  **Call shape [`apr_strnatcasecmp`](../../docs/core_catalog/bindings/text.lm2#L30):**
 
   ```lm2
-  text\apr\strnatcasecmp(a := input_a; b := input_b)
+  text\apr\strnatcasecmp(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1719,10 +1727,10 @@ Comparison determines string order; search locates a character or substring. Len
   this returns <0, if they are equivalent it returns 0, and if the
   first string is greater than second string it retuns >0.
 
-  **Call shape:**
+  **Call shape [`apr_strnatcmp`](../../docs/core_catalog/bindings/text.lm2#L39):**
 
   ```lm2
-  text\apr\strnatcmp(a := input_a; b := input_b)
+  text\apr\strnatcmp(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1733,10 +1741,10 @@ Comparison determines string order; search locates a character or substring. Len
 
 - [`text\strcmp`](../../docs/core_catalog/bindings/text.lm2#L2988)
 
-  **Call shape:**
+  **Call shape [`gb_strcmp`](../../docs/core_catalog/bindings/text.lm2#L2988):**
 
   ```lm2
-  text\gb\strcmp(s1 := input_s1; s2 := input_s2)
+  text\gb\strcmp(input_s1 input_s2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1747,10 +1755,10 @@ Comparison determines string order; search locates a character or substring. Len
 
 - [`text\string_are_equal`](../../docs/core_catalog/bindings/text.lm2#L3031)
 
-  **Call shape:**
+  **Call shape [`gb_string_are_equal`](../../docs/core_catalog/bindings/text.lm2#L3031):**
 
   ```lm2
-  text\gb\string_are_equal(lhs := input_lhs; rhs := input_rhs)
+  text\gb\string_are_equal(input_lhs input_rhs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1761,10 +1769,10 @@ Comparison determines string order; search locates a character or substring. Len
 
 - [`text\strncmp`](../../docs/core_catalog/bindings/text.lm2#L3215)
 
-  **Call shape:**
+  **Call shape [`gb_strncmp`](../../docs/core_catalog/bindings/text.lm2#L3215):**
 
   ```lm2
-  text\gb\strncmp(s1 := input_s1; s2 := input_s2; len := input_len)
+  text\gb\strncmp(input_s1 input_s2 input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1775,10 +1783,10 @@ Comparison determines string order; search locates a character or substring. Len
 
 - [`text\lmx_ea_strchr`](../../docs/core_catalog/bindings/text.lm2#L1421)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_strchr`](../../docs/core_catalog/bindings/text.lm2#L1421):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strchr(s := input_s; c := input_c)
+  text\ea_libc\lmx_ea_strchr(input_s input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1789,10 +1797,10 @@ Comparison determines string order; search locates a character or substring. Len
 
 - [`text\lmx_ea_strchrnul`](../../docs/core_catalog/bindings/text.lm2#L1427)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_strchrnul`](../../docs/core_catalog/bindings/text.lm2#L1427):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strchrnul(s := input_s; c := input_c)
+  text\ea_libc\lmx_ea_strchrnul(input_s input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1803,10 +1811,10 @@ Comparison determines string order; search locates a character or substring. Len
 
 - [`text\lmx_ea_strcmp`](../../docs/core_catalog/bindings/text.lm2#L1229)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_strcmp`](../../docs/core_catalog/bindings/text.lm2#L1229):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strcmp(a := input_a; b := input_b)
+  text\ea_libc\lmx_ea_strcmp(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1817,10 +1825,10 @@ Comparison determines string order; search locates a character or substring. Len
 
 - [`text\lmx_ea_strcspn`](../../docs/core_catalog/bindings/text.lm2#L1279)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_strcspn`](../../docs/core_catalog/bindings/text.lm2#L1279):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strcspn(s := input_s; reject := input_reject)
+  text\ea_libc\lmx_ea_strcspn(input_s input_reject)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1831,10 +1839,10 @@ Comparison determines string order; search locates a character or substring. Len
 
 - [`text\lmx_ea_strncmp`](../../docs/core_catalog/bindings/text.lm2#L1396)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_strncmp`](../../docs/core_catalog/bindings/text.lm2#L1396):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strncmp(a := input_a; b := input_b; n := input_n)
+  text\ea_libc\lmx_ea_strncmp(input_a input_b input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1845,10 +1853,10 @@ Comparison determines string order; search locates a character or substring. Len
 
 - [`text\lmx_ea_strrchr`](../../docs/core_catalog/bindings/text.lm2#L1433)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_strrchr`](../../docs/core_catalog/bindings/text.lm2#L1433):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strrchr(s := input_s; c := input_c)
+  text\ea_libc\lmx_ea_strrchr(input_s input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1859,10 +1867,10 @@ Comparison determines string order; search locates a character or substring. Len
 
 - [`text\lmx_ea_strspn`](../../docs/core_catalog/bindings/text.lm2#L1257)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_strspn`](../../docs/core_catalog/bindings/text.lm2#L1257):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strspn(s := input_s; accept := input_accept)
+  text\ea_libc\lmx_ea_strspn(input_s input_accept)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1873,10 +1881,10 @@ Comparison determines string order; search locates a character or substring. Len
 
 - [`text\lmx_ea_strstr`](../../docs/core_catalog/bindings/text.lm2#L1268)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_strstr`](../../docs/core_catalog/bindings/text.lm2#L1268):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strstr(s := input_s; needle := input_needle)
+  text\ea_libc\lmx_ea_strstr(input_s input_needle)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1892,10 +1900,10 @@ Comparison determines string order; search locates a character or substring. Len
   **Result:** Result of operation, if not ok then value pointed to by `ret` will
   not be valid.
 
-  **Call shape:**
+  **Call shape [`lwc_string_caseless_isequal`](../../docs/core_catalog/bindings/text.lm2#L3558):**
 
   ```lm2
-  text\libwapcaplet\lwc_string_caseless_isequal(str1 := input_str1; str2 := input_str2; ret := input_ret)
+  text\libwapcaplet\lwc_string_caseless_isequal(input_str1 input_str2 input_ret)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1908,10 +1916,10 @@ Comparison determines string order; search locates a character or substring. Len
 
   Compile regex string pattern to a regex_t-array.
 
-  **Call shape:**
+  **Call shape [`re_compile`](../../docs/core_catalog/bindings/text.lm2#L8313):**
 
   ```lm2
-  text\tiny_regex_c\re_compile(pattern := input_pattern)
+  text\tiny_regex_c\re_compile(input_pattern)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1924,10 +1932,10 @@ Comparison determines string order; search locates a character or substring. Len
 
   Find matches of the txt pattern inside text (will compile automatically first).
 
-  **Call shape:**
+  **Call shape [`re_match`](../../docs/core_catalog/bindings/text.lm2#L8328):**
 
   ```lm2
-  text\tiny_regex_c\re_match(pattern := input_pattern; text := input_text; matchlength := input_matchlength)
+  text\tiny_regex_c\re_match(input_pattern input_text input_matchlength)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1940,10 +1948,10 @@ Comparison determines string order; search locates a character or substring. Len
 
   Find matches of the compiled pattern inside text.
 
-  **Call shape:**
+  **Call shape [`re_matchp`](../../docs/core_catalog/bindings/text.lm2#L8343):**
 
   ```lm2
-  text\tiny_regex_c\re_matchp(pattern := input_pattern; text := input_text; matchlength := input_matchlength)
+  text\tiny_regex_c\re_matchp(input_pattern input_text input_matchlength)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1967,7 +1975,7 @@ Examples:
         @int: matchlength
         return: int
         run:
-            return: text\re_match(pattern := pattern; text := text; matchlength := matchlength)
+            return: text\re_match(pattern text matchlength)
 ```
 
 Native inputs of this example:
@@ -2011,10 +2019,10 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   **Result:** a pointer to the newly-allocated string.
 
-  **Call shape:**
+  **Call shape [`SDL_strdup`](../../docs/core_catalog/bindings/text.lm2#L7261):**
 
   ```lm2
-  text\sdl\strdup(str := input_str)
+  text\sdl\strdup(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2030,7 +2038,7 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
   **Result:** the length (in characters, excluding the null terminator) of the
   string in `dst` plus the length of `src`.
 
-  **Call form:** argument dst: compound C declarator needs source resolution
+  **Call form `SDL_strlcat`:** source types are resolved; a native adapter body and its admission have not been generated for this retained contract
 
   Source: [SDL_stdinc.h:3120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3120) · [SDL_stdinc.h:3146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3146)
 
@@ -2043,7 +2051,7 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
   **Result:** the length (in characters, excluding the null terminator) of
   `src`.
 
-  **Call form:** argument dst: compound C declarator needs source resolution
+  **Call form `SDL_strlcpy`:** source types are resolved; a native adapter body and its admission have not been generated for this retained contract
 
   Source: [SDL_stdinc.h:3063](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3063) · [SDL_stdinc.h:3090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3090)
 
@@ -2055,10 +2063,10 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   **Result:** a pointer to the newly-allocated string.
 
-  **Call shape:**
+  **Call shape [`SDL_strndup`](../../docs/core_catalog/bindings/text.lm2#L7605):**
 
   ```lm2
-  text\sdl\strndup(str := input_str; maxlen := input_maxlen)
+  text\sdl\strndup(input_str input_maxlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2073,10 +2081,10 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   **Result:** Pointer to the NUL terminator of the destination string, dst
 
-  **Call shape:**
+  **Call shape [`apr_cpystrn`](../../docs/core_catalog/bindings/text.lm2#L1002):**
 
   ```lm2
-  text\apr\cpystrn(dst := input_dst; src := input_src; dst_size := input_dst_size)
+  text\apr\cpystrn(input_dst input_src input_dst_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2089,10 +2097,10 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   Like apr_cstr_split(), but append to existing `array` instead of creating a new one. Allocate the copied substrings in `pool` (i.e., caller decides whether or not to pass `array`->pool as `pool`).
 
-  **Call shape:**
+  **Call shape [`apr_cstr_split_append`](../../docs/core_catalog/bindings/text.lm2#L355):**
 
   ```lm2
-  text\apr\cstr_split_append(array := input_array; input := input_input; sep_chars := input_sep_chars; chop_whitespace := input_chop_whitespace; pool := input_pool)
+  text\apr\cstr_split_append(input_array input_input input_sep_chars input_chop_whitespace input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2107,10 +2115,10 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   **Result:** The new block of memory or NULL if m == NULL
 
-  **Call shape:**
+  **Call shape [`apr_pmemdup`](../../docs/core_catalog/bindings/text.lm2#L706):**
 
   ```lm2
-  text\apr\pmemdup(p := input_p; m := input_m; n := input_n)
+  text\apr\pmemdup(input_p input_m input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2125,7 +2133,7 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   **Result:** The new string
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `apr_pstrcat`:** variadic arguments require a finite typed specialization
 
   Source: [apr_strings.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L141) · [apr_strings.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L147)
 
@@ -2137,10 +2145,10 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   **Result:** The new string
 
-  **Call shape:**
+  **Call shape [`apr_pstrcatv`](../../docs/core_catalog/bindings/text.lm2#L690):**
 
   ```lm2
-  text\apr\pstrcatv(p := input_p; vec := input_vec; nvec := input_nvec; nbytes := input_nbytes)
+  text\apr\pstrcatv(input_p input_vec input_nvec input_nbytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2155,10 +2163,10 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   **Result:** The new string or NULL if s == NULL
 
-  **Call shape:**
+  **Call shape [`apr_pstrdup`](../../docs/core_catalog/bindings/text.lm2#L533):**
 
   ```lm2
-  text\apr\pstrdup(p := input_p; s := input_s)
+  text\apr\pstrdup(input_p input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2173,10 +2181,10 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   **Result:** The new string or NULL if s == NULL
 
-  **Call shape:**
+  **Call shape [`apr_pstrmemdup`](../../docs/core_catalog/bindings/text.lm2#L551):**
 
   ```lm2
-  text\apr\pstrmemdup(p := input_p; s := input_s; n := input_n)
+  text\apr\pstrmemdup(input_p input_s input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2191,10 +2199,10 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   **Result:** The new string or NULL if s == NULL
 
-  **Call shape:**
+  **Call shape [`apr_pstrndup`](../../docs/core_catalog/bindings/text.lm2#L562):**
 
   ```lm2
-  text\apr\pstrndup(p := input_p; s := input_s; n := input_n)
+  text\apr\pstrndup(input_p input_s input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2205,10 +2213,10 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
 - [`text\str_concat`](../../docs/core_catalog/bindings/text.lm2#L3328)
 
-  **Call shape:**
+  **Call shape [`gb_str_concat`](../../docs/core_catalog/bindings/text.lm2#L3328):**
 
   ```lm2
-  text\gb\str_concat(dest := input_dest; dest_len := input_dest_len; src_a := input_src_a; src_a_len := input_src_a_len; src_b := input_src_b; src_b_len := input_src_b_len)
+  text\gb\str_concat(input_dest input_dest_len input_src_a input_src_a_len input_src_b input_src_b_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2219,10 +2227,10 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
 - [`text\strcpy`](../../docs/core_catalog/bindings/text.lm2#L3356)
 
-  **Call shape:**
+  **Call shape [`gb_strcpy`](../../docs/core_catalog/bindings/text.lm2#L3356):**
 
   ```lm2
-  text\gb\strcpy(dest := input_dest; source := input_source)
+  text\gb\strcpy(input_dest input_source)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2233,10 +2241,10 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
 - [`text\string_allocation_size`](../../docs/core_catalog/bindings/text.lm2#L3040)
 
-  **Call shape:**
+  **Call shape [`gb_string_allocation_size`](../../docs/core_catalog/bindings/text.lm2#L3040):**
 
   ```lm2
-  text\gb\string_allocation_size(str := input_str)
+  text\gb\string_allocation_size(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2247,10 +2255,10 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
 - [`text\string_append`](../../docs/core_catalog/bindings/text.lm2#L3175)
 
-  **Call shape:**
+  **Call shape [`gb_string_append`](../../docs/core_catalog/bindings/text.lm2#L3175):**
 
   ```lm2
-  text\gb\string_append(str := input_str; other := input_other)
+  text\gb\string_append(input_str input_other)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2261,7 +2269,7 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
 - [`text\string_append_fmt`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_65b4a0d41341f720)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `gb_string_append_fmt`:** variadic arguments require a finite typed specialization
 
   Source: [gb.h:1537](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1537)
 
@@ -2269,10 +2277,10 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
 - [`text\string_append_length`](../../docs/core_catalog/bindings/text.lm2#L3189)
 
-  **Call shape:**
+  **Call shape [`gb_string_append_length`](../../docs/core_catalog/bindings/text.lm2#L3189):**
 
   ```lm2
-  text\gb\string_append_length(str := input_str; other := input_other; num_bytes := input_num_bytes)
+  text\gb\string_append_length(input_str input_other input_num_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2283,10 +2291,10 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
 - [`text\string_appendc`](../../docs/core_catalog/bindings/text.lm2#L3163)
 
-  **Call shape:**
+  **Call shape [`gb_string_appendc`](../../docs/core_catalog/bindings/text.lm2#L3163):**
 
   ```lm2
-  text\gb\string_appendc(str := input_str; other := input_other)
+  text\gb\string_appendc(input_str input_other)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2297,10 +2305,10 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
 - [`text\string_duplicate`](../../docs/core_catalog/bindings/text.lm2#L3091)
 
-  **Call shape:**
+  **Call shape [`gb_string_duplicate`](../../docs/core_catalog/bindings/text.lm2#L3091):**
 
   ```lm2
-  text\gb\string_duplicate(a := input_a; str := input_str)
+  text\gb\string_duplicate(input_a input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2311,10 +2319,10 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
 - [`text\string_trim`](../../docs/core_catalog/bindings/text.lm2#L3152)
 
-  **Call shape:**
+  **Call shape [`gb_string_trim`](../../docs/core_catalog/bindings/text.lm2#L3152):**
 
   ```lm2
-  text\gb\string_trim(str := input_str; cut_set := input_cut_set)
+  text\gb\string_trim(input_str input_cut_set)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2325,10 +2333,10 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
 - [`text\string_trim_space`](../../docs/core_catalog/bindings/text.lm2#L2963)
 
-  **Call shape:**
+  **Call shape [`gb_string_trim_space`](../../docs/core_catalog/bindings/text.lm2#L2963):**
 
   ```lm2
-  text\gb\string_trim_space(str := input_str)
+  text\gb\string_trim_space(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2339,10 +2347,10 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
 - [`text\strlcpy`](../../docs/core_catalog/bindings/text.lm2#L3383)
 
-  **Call shape:**
+  **Call shape [`gb_strlcpy`](../../docs/core_catalog/bindings/text.lm2#L3383):**
 
   ```lm2
-  text\gb\strlcpy(dest := input_dest; source := input_source; len := input_len)
+  text\gb\strlcpy(input_dest input_source input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2353,10 +2361,10 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
 - [`text\strncpy`](../../docs/core_catalog/bindings/text.lm2#L3370)
 
-  **Call shape:**
+  **Call shape [`gb_strncpy`](../../docs/core_catalog/bindings/text.lm2#L3370):**
 
   ```lm2
-  text\gb\strncpy(dest := input_dest; source := input_source; len := input_len)
+  text\gb\strncpy(input_dest input_source input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2367,10 +2375,10 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
 - [`text\lmx_ea_strdup`](../../docs/core_catalog/bindings/text.lm2#L1288)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_strdup`](../../docs/core_catalog/bindings/text.lm2#L1288):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strdup(s := input_s)
+  text\ea_libc\lmx_ea_strdup(input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2381,10 +2389,10 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
 - [`text\lmx_ea_strndup`](../../docs/core_catalog/bindings/text.lm2#L1483)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_strndup`](../../docs/core_catalog/bindings/text.lm2#L1483):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strndup(s := input_s; n := input_n)
+  text\ea_libc\lmx_ea_strndup(input_s input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2400,10 +2408,10 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
   **Result:** Result of operation, if not OK then the value
   pointed to by `ret` will not be valid.
 
-  **Call shape:**
+  **Call shape [`lwc_intern_substring`](../../docs/core_catalog/bindings/text.lm2#L3590):**
 
   ```lm2
-  text\libwapcaplet\lwc_intern_substring(str := input_str; ssoffset := input_ssoffset; sslen := input_sslen; ret := input_ret)
+  text\libwapcaplet\lwc_intern_substring(input_str input_ssoffset input_sslen input_ret)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2427,10 +2435,10 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   Divide `input` into substrings, interpreting any char from `sep` as a token separator.
 
-  **Call shape:**
+  **Call shape [`apr_cstr_split`](../../docs/core_catalog/bindings/text.lm2#L216):**
 
   ```lm2
-  text\apr\cstr_split(input := input_input; sep_chars := input_sep_chars; chop_whitespace := input_chop_whitespace; pool := input_pool)
+  text\apr\cstr_split(input_input input_sep_chars input_chop_whitespace input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2443,10 +2451,10 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   Get the next token from `*str` interpreting any char from `sep` as a token separator. Separators at the beginning of `str` will be skipped. Returns a pointer to the beginning of the first token in `*str` or NULL if no token is left. Modifies `str` such that the next call will return the next token.
 
-  **Call shape:**
+  **Call shape [`apr_cstr_tokenize`](../../docs/core_catalog/bindings/text.lm2#L267):**
 
   ```lm2
-  text\apr\cstr_tokenize(sep := input_sep; str := input_str)
+  text\apr\cstr_tokenize(input_sep input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2462,10 +2470,10 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   **Result:** APR_SUCCESS, or APR_NOTFOUND if no changes to the string were
   detected or the string was NULL
 
-  **Call shape:**
+  **Call shape [`apr_escape_echo`](../../docs/core_catalog/bindings/text.lm2#L964):**
 
   ```lm2
-  text\apr\escape_echo(escaped := input_escaped; str := input_str; slen := input_slen; quote := input_quote; len := input_len)
+  text\apr\escape_echo(input_escaped input_str input_slen input_quote input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2481,10 +2489,10 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   **Result:** APR_SUCCESS, or APR_NOTFOUND if no changes to the string were
   detected or the string was NULL
 
-  **Call shape:**
+  **Call shape [`apr_escape_entity`](../../docs/core_catalog/bindings/text.lm2#L984):**
 
   ```lm2
-  text\apr\escape_entity(escaped := input_escaped; str := input_str; slen := input_slen; toasc := input_toasc; len := input_len)
+  text\apr\escape_entity(input_escaped input_str input_slen input_toasc input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2499,10 +2507,10 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   **Result:** APR_SUCCESS, or APR_NOTFOUND if the string was NULL
 
-  **Call shape:**
+  **Call shape [`apr_escape_hex`](../../docs/core_catalog/bindings/text.lm2#L1040):**
 
   ```lm2
-  text\apr\escape_hex(dest := input_dest; src := input_src; srclen := input_srclen; colon := input_colon; len := input_len)
+  text\apr\escape_hex(input_dest input_src input_srclen input_colon input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2517,10 +2525,10 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   **Result:** APR_SUCCESS, or APR_NOTFOUND if the string was NULL
 
-  **Call shape:**
+  **Call shape [`apr_escape_ldap`](../../docs/core_catalog/bindings/text.lm2#L1060):**
 
   ```lm2
-  text\apr\escape_ldap(dest := input_dest; src := input_src; srclen := input_srclen; flags := input_flags; len := input_len)
+  text\apr\escape_ldap(input_dest input_src input_srclen input_flags input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2536,10 +2544,10 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   **Result:** APR_SUCCESS, or APR_NOTFOUND if no changes to the string were
   detected or if the string was NULL
 
-  **Call shape:**
+  **Call shape [`apr_escape_path`](../../docs/core_catalog/bindings/text.lm2#L943):**
 
   ```lm2
-  text\apr\escape_path(escaped := input_escaped; path := input_path; slen := input_slen; partial := input_partial; len := input_len)
+  text\apr\escape_path(input_escaped input_path input_slen input_partial input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2555,10 +2563,10 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   **Result:** APR_SUCCESS, or APR_NOTFOUND if no changes to the string were
   detected or the string was NULL
 
-  **Call shape:**
+  **Call shape [`apr_escape_path_segment`](../../docs/core_catalog/bindings/text.lm2#L880):**
 
   ```lm2
-  text\apr\escape_path_segment(escaped := input_escaped; str := input_str; slen := input_slen; len := input_len)
+  text\apr\escape_path_segment(input_escaped input_str input_slen input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2574,10 +2582,10 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   **Result:** APR_SUCCESS, or APR_NOTFOUND if no changes to the string were
   detected or the string was NULL
 
-  **Call shape:**
+  **Call shape [`apr_escape_shell`](../../docs/core_catalog/bindings/text.lm2#L890):**
 
   ```lm2
-  text\apr\escape_shell(escaped := input_escaped; str := input_str; slen := input_slen; len := input_len)
+  text\apr\escape_shell(input_escaped input_str input_slen input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2593,10 +2601,10 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   **Result:** APR_SUCCESS, or APR_NOTFOUND if no changes to the string were
   detected or if the stirng was NULL
 
-  **Call shape:**
+  **Call shape [`apr_escape_urlencoded`](../../docs/core_catalog/bindings/text.lm2#L900):**
 
   ```lm2
-  text\apr\escape_urlencoded(escaped := input_escaped; str := input_str; slen := input_slen; len := input_len)
+  text\apr\escape_urlencoded(input_escaped input_str input_slen input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2616,10 +2624,10 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   APR_BADARG   --  No argument followed the option flag
   APR_SUCCESS  --  The next option was found.
 
-  **Call shape:**
+  **Call shape [`apr_getopt`](../../docs/core_catalog/bindings/text.lm2#L403):**
 
   ```lm2
-  text\apr\getopt(os := input_os; opts := input_opts; option_ch := input_option_ch; option_arg := input_option_arg)
+  text\apr\getopt(input_os input_opts input_option_ch input_option_arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2632,10 +2640,10 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   Initialize the arguments for parsing by apr_getopt(). Arguments 3 and 4 are most commonly argc and argv from main(argc, argv) The (*os)->errfn is initialized to fprintf(stderr... but may be overridden.
 
-  **Call shape:**
+  **Call shape [`apr_getopt_init`](../../docs/core_catalog/bindings/text.lm2#L1092):**
 
   ```lm2
-  text\apr\getopt_init(os := input_os; cont := input_cont; argc := input_argc; argv := input_argv)
+  text\apr\getopt_init(input_os input_cont input_argc input_argv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2661,10 +2669,10 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   after arguments, and os->argv will be permuted to leave non-option arguments
   at the end (the original argv is unaffected).
 
-  **Call shape:**
+  **Call shape [`apr_getopt_long`](../../docs/core_catalog/bindings/text.lm2#L382):**
 
   ```lm2
-  text\apr\getopt_long(os := input_os; opts := input_opts; option_ch := input_option_ch; option_arg := input_option_arg)
+  text\apr\getopt_long(input_os input_opts input_option_ch input_option_arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2677,10 +2685,10 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   Display a prompt and read in the password from stdin. If the password entered must be truncated to fit in the provided buffer, APR_ENAMETOOLONG will be returned. Note that the bufsize paramater is passed by reference for no reason; its value will never be modified by the apr_password_get() function.
 
-  **Call shape:**
+  **Call shape [`apr_password_get`](../../docs/core_catalog/bindings/text.lm2#L233):**
 
   ```lm2
-  text\apr\password_get(prompt := input_prompt; pwbuf := input_pwbuf; bufsize := input_bufsize)
+  text\apr\password_get(input_prompt input_pwbuf input_bufsize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2696,10 +2704,10 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   **Result:** A string allocated from the pool on success, the original string
   if no characters are encoded or the string is NULL.
 
-  **Call shape:**
+  **Call shape [`apr_pescape_echo`](../../docs/core_catalog/bindings/text.lm2#L613):**
 
   ```lm2
-  text\apr\pescape_echo(p := input_p; str := input_str; quote := input_quote)
+  text\apr\pescape_echo(input_p input_str input_quote)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2715,10 +2723,10 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   **Result:** A string allocated from the pool on success, the original string
   if no characters are encoded or the string is NULL.
 
-  **Call shape:**
+  **Call shape [`apr_pescape_entity`](../../docs/core_catalog/bindings/text.lm2#L631):**
 
   ```lm2
-  text\apr\pescape_entity(p := input_p; str := input_str; toasc := input_toasc)
+  text\apr\pescape_entity(input_p input_str input_toasc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2734,10 +2742,10 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   **Result:** A zero padded buffer allocated from the pool on success, or
   NULL if src was NULL.
 
-  **Call shape:**
+  **Call shape [`apr_pescape_hex`](../../docs/core_catalog/bindings/text.lm2#L743):**
 
   ```lm2
-  text\apr\pescape_hex(p := input_p; src := input_src; slen := input_slen; colon := input_colon)
+  text\apr\pescape_hex(input_p input_src input_slen input_colon)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2753,10 +2761,10 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   **Result:** A zero padded buffer allocated from the pool on success, or
   NULL if src was NULL.
 
-  **Call shape:**
+  **Call shape [`apr_pescape_ldap`](../../docs/core_catalog/bindings/text.lm2#L725):**
 
   ```lm2
-  text\apr\pescape_ldap(p := input_p; src := input_src; slen := input_slen; flags := input_flags)
+  text\apr\pescape_ldap(input_p input_src input_slen input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2772,10 +2780,10 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   **Result:** A string allocated from the pool on success, the original string
   if no characters are encoded or if the string was NULL.
 
-  **Call shape:**
+  **Call shape [`apr_pescape_path`](../../docs/core_catalog/bindings/text.lm2#L595):**
 
   ```lm2
-  text\apr\pescape_path(p := input_p; str := input_str; partial := input_partial)
+  text\apr\pescape_path(input_p input_str input_partial)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2791,10 +2799,10 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   **Result:** A string allocated from the pool on success, the original string
   if no characters are encoded or the string is NULL.
 
-  **Call shape:**
+  **Call shape [`apr_pescape_path_segment`](../../docs/core_catalog/bindings/text.lm2#L489):**
 
   ```lm2
-  text\apr\pescape_path_segment(p := input_p; str := input_str)
+  text\apr\pescape_path_segment(input_p input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2810,10 +2818,10 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   **Result:** the encoded string, allocated from the pool, or the original
   string if no escaping took place or the string was NULL.
 
-  **Call shape:**
+  **Call shape [`apr_pescape_shell`](../../docs/core_catalog/bindings/text.lm2#L498):**
 
   ```lm2
-  text\apr\pescape_shell(p := input_p; str := input_str)
+  text\apr\pescape_shell(input_p input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2829,10 +2837,10 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   **Result:** A string allocated from the pool on success, the original string
   if no characters are encoded or if the string was NULL.
 
-  **Call shape:**
+  **Call shape [`apr_pescape_urlencoded`](../../docs/core_catalog/bindings/text.lm2#L508):**
 
   ```lm2
-  text\apr\pescape_urlencoded(p := input_p; str := input_str)
+  text\apr\pescape_urlencoded(input_p input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2848,10 +2856,10 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   **Result:** A string allocated from the pool on success, the original string
   if no characters are encoded or the string is NULL.
 
-  **Call shape:**
+  **Call shape [`apr_punescape_entity`](../../docs/core_catalog/bindings/text.lm2#L520):**
 
   ```lm2
-  text\apr\punescape_entity(p := input_p; str := input_str)
+  text\apr\punescape_entity(input_p input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2867,10 +2875,10 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   **Result:** A buffer allocated from the pool on success, or NULL if src was
   NULL, or a bad character was present.
 
-  **Call shape:**
+  **Call shape [`apr_punescape_hex`](../../docs/core_catalog/bindings/text.lm2#L672):**
 
   ```lm2
-  text\apr\punescape_hex(p := input_p; str := input_str; colon := input_colon; len := input_len)
+  text\apr\punescape_hex(input_p input_str input_colon input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2888,10 +2896,10 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   or if a character on the forbid list is found, or if the original string
   was NULL.
 
-  **Call shape:**
+  **Call shape [`apr_punescape_url`](../../docs/core_catalog/bindings/text.lm2#L653):**
 
   ```lm2
-  text\apr\punescape_url(p := input_p; url := input_url; forbid := input_forbid; reserved := input_reserved; plus := input_plus)
+  text\apr\punescape_url(input_p input_url input_forbid input_reserved input_plus)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2904,10 +2912,10 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   Convert the arguments to a program from one string to an array of strings terminated by a NULL pointer
 
-  **Call shape:**
+  **Call shape [`apr_tokenize_to_argv`](../../docs/core_catalog/bindings/text.lm2#L302):**
 
   ```lm2
-  text\apr\tokenize_to_argv(arg_str := input_arg_str; argv_out := input_argv_out; token_context := input_token_context)
+  text\apr\tokenize_to_argv(input_arg_str input_argv_out input_token_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2923,10 +2931,10 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   **Result:** APR_SUCCESS, or APR_NOTFOUND if no changes to the string were
   detected or the string was NULL
 
-  **Call shape:**
+  **Call shape [`apr_unescape_entity`](../../docs/core_catalog/bindings/text.lm2#L920):**
 
   ```lm2
-  text\apr\unescape_entity(unescaped := input_unescaped; str := input_str; slen := input_slen; len := input_len)
+  text\apr\unescape_entity(input_unescaped input_str input_slen input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2942,10 +2950,10 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   **Result:** APR_SUCCESS, or APR_NOTFOUND if the string was NULL, or APR_BADCH
   if a non hex character is present.
 
-  **Call shape:**
+  **Call shape [`apr_unescape_hex`](../../docs/core_catalog/bindings/text.lm2#L336):**
 
   ```lm2
-  text\apr\unescape_hex(dest := input_dest; str := input_str; slen := input_slen; colon := input_colon; len := input_len)
+  text\apr\unescape_hex(input_dest input_str input_slen input_colon input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2962,10 +2970,10 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   decoded or the string is NULL, APR_EINVAL if a bad escape sequence is
   found, APR_BADCH if a character on the forbid list is found.
 
-  **Call shape:**
+  **Call shape [`apr_unescape_url`](../../docs/core_catalog/bindings/text.lm2#L862):**
 
   ```lm2
-  text\apr\unescape_url(escaped := input_escaped; url := input_url; slen := input_slen; forbid := input_forbid; reserved := input_reserved; plus := input_plus; len := input_len)
+  text\apr\unescape_url(input_escaped input_url input_slen input_forbid input_reserved input_plus input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2993,10 +3001,10 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   **Result:** the parsed `double`.
 
-  **Call shape:**
+  **Call shape [`SDL_atof`](../../docs/core_catalog/bindings/text.lm2#L7272):**
 
   ```lm2
-  text\sdl\atof(str := input_str)
+  text\sdl\atof(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3011,10 +3019,10 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   **Result:** the parsed `int`.
 
-  **Call shape:**
+  **Call shape [`SDL_atoi`](../../docs/core_catalog/bindings/text.lm2#L7283):**
 
   ```lm2
-  text\sdl\atoi(str := input_str)
+  text\sdl\atoi(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3029,7 +3037,7 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   **Result:** the number of items that matched the format string.
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `SDL_sscanf`:** variadic arguments require a finite typed specialization
 
   Source: [SDL_stdinc.h:4092](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4092) · [SDL_stdinc.h:4107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4107)
 
@@ -3041,10 +3049,10 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   **Result:** the parsed `double`, or 0 if no number could be parsed.
 
-  **Call shape:**
+  **Call shape [`SDL_strtod`](../../docs/core_catalog/bindings/text.lm2#L7522):**
 
   ```lm2
-  text\sdl\strtod(str := input_str; endp := input_endp)
+  text\sdl\strtod(input_str input_endp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3059,10 +3067,10 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   **Result:** A pointer to the next token, or NULL if no tokens remain.
 
-  **Call shape:**
+  **Call shape [`SDL_strtok_r`](../../docs/core_catalog/bindings/text.lm2#L7698):**
 
   ```lm2
-  text\sdl\strtok_r(str := input_str; delim := input_delim; saveptr := input_saveptr)
+  text\sdl\strtok_r(input_str input_delim input_saveptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3077,10 +3085,10 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   **Result:** the parsed `long`, or 0 if no number could be parsed.
 
-  **Call shape:**
+  **Call shape [`SDL_strtol`](../../docs/core_catalog/bindings/text.lm2#L7591):**
 
   ```lm2
-  text\sdl\strtol(str := input_str; endp := input_endp; base := input_base)
+  text\sdl\strtol(input_str input_endp input_base)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3095,10 +3103,10 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   **Result:** the parsed `long long`, or 0 if no number could be parsed.
 
-  **Call shape:**
+  **Call shape [`SDL_strtoll`](../../docs/core_catalog/bindings/text.lm2#L7540):**
 
   ```lm2
-  text\sdl\strtoll(str := input_str; endp := input_endp; base := input_base)
+  text\sdl\strtoll(input_str input_endp input_base)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3113,10 +3121,10 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   **Result:** the parsed `unsigned long`, or 0 if no number could be parsed.
 
-  **Call shape:**
+  **Call shape [`SDL_strtoul`](../../docs/core_catalog/bindings/text.lm2#L7557):**
 
   ```lm2
-  text\sdl\strtoul(str := input_str; endp := input_endp; base := input_base)
+  text\sdl\strtoul(input_str input_endp input_base)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3132,10 +3140,10 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   **Result:** the parsed `unsigned long long`, or 0 if no number could be
   parsed.
 
-  **Call shape:**
+  **Call shape [`SDL_strtoull`](../../docs/core_catalog/bindings/text.lm2#L7574):**
 
   ```lm2
-  text\sdl\strtoull(str := input_str; endp := input_endp; base := input_base)
+  text\sdl\strtoull(input_str input_endp input_base)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3150,10 +3158,10 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   **Result:** the number of items that matched the format string.
 
-  **Call shape:**
+  **Call shape [`SDL_vsscanf`](../../docs/core_catalog/bindings/text.lm2#L7443):**
 
   ```lm2
-  text\sdl\vsscanf(text := input_text; fmt := input_fmt; ap := input_ap)
+  text\sdl\vsscanf(input_text input_fmt input_ap)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3169,10 +3177,10 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   **Result:** The numeric value of the string.  On overflow, errno is set
   to ERANGE.  On success, errno is set to 0.
 
-  **Call shape:**
+  **Call shape [`apr_atoi64`](../../docs/core_catalog/bindings/text.lm2#L51):**
 
   ```lm2
-  text\apr\atoi64(buf := input_buf)
+  text\apr\atoi64(input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3185,10 +3193,10 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   Parse the C string `str` into a 32 bit number, and return it in `*n.` Assume that the number is represented in base 10. Raise an error if conversion fails (e.g. due to overflow).
 
-  **Call shape:**
+  **Call shape [`apr_cstr_atoi`](../../docs/core_catalog/bindings/text.lm2#L1074):**
 
   ```lm2
-  text\apr\cstr_atoi(n := input_n; str := input_str)
+  text\apr\cstr_atoi(input_n input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3201,10 +3209,10 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   Parse the C string `str` into a 64 bit number, and return it in `*n.` Assume that the number is represented in base 10. Raise an error if conversion fails (e.g. due to overflow).
 
-  **Call shape:**
+  **Call shape [`apr_cstr_atoi64`](../../docs/core_catalog/bindings/text.lm2#L417):**
 
   ```lm2
-  text\apr\cstr_atoi64(n := input_n; str := input_str)
+  text\apr\cstr_atoi64(input_n input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3217,10 +3225,10 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   Parse the C string `str` into a 64 bit number, and return it in `*n.` Assume that the number is represented in base `base.` Raise an error if conversion fails (e.g. due to overflow), or if the converted number is smaller than `minval` or larger than `maxval.`
 
-  **Call shape:**
+  **Call shape [`apr_cstr_strtoi64`](../../docs/core_catalog/bindings/text.lm2#L438):**
 
   ```lm2
-  text\apr\cstr_strtoi64(n := input_n; str := input_str; minval := input_minval; maxval := input_maxval; base := input_base)
+  text\apr\cstr_strtoi64(input_n input_str input_minval input_maxval input_base)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3233,10 +3241,10 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   Parse the C string `str` into an unsigned 64 bit number, and return it in `*n.` Assume that the number is represented in base `base.` Raise an error if conversion fails (e.g. due to overflow), or if the converted number is smaller than `minval` or larger than `maxval.`
 
-  **Call shape:**
+  **Call shape [`apr_cstr_strtoui64`](../../docs/core_catalog/bindings/text.lm2#L792):**
 
   ```lm2
-  text\apr\cstr_strtoui64(n := input_n; str := input_str; minval := input_minval; maxval := input_maxval; base := input_base)
+  text\apr\cstr_strtoui64(input_n input_str input_minval input_maxval input_base)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3249,10 +3257,10 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   Convert a numeric string into an apr_off_t numeric value. *end breaks type safety; where *buf is const, *end needs to be declared as const in APR 2.0
 
-  **Call shape:**
+  **Call shape [`apr_strtoff`](../../docs/core_catalog/bindings/text.lm2#L460):**
 
   ```lm2
-  text\apr\strtoff(offset := input_offset; buf := input_buf; end := input_end; base := input_base)
+  text\apr\strtoff(input_offset input_buf input_end input_base)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3268,10 +3276,10 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   **Result:** The numeric value of the string.  On overflow, errno is set
   to ERANGE.  On success, errno is set to 0.
 
-  **Call shape:**
+  **Call shape [`apr_strtoi64`](../../docs/core_catalog/bindings/text.lm2#L287):**
 
   ```lm2
-  text\apr\strtoi64(buf := input_buf; end := input_end; base := input_base)
+  text\apr\strtoi64(input_buf input_end input_base)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3286,10 +3294,10 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   **Result:** The next token from the string
 
-  **Call shape:**
+  **Call shape [`apr_strtok`](../../docs/core_catalog/bindings/text.lm2#L1020):**
 
   ```lm2
-  text\apr\strtok(str := input_str; sep := input_sep; last := input_last)
+  text\apr\strtok(input_str input_sep input_last)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3300,10 +3308,10 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
 - [`text\gb\strtok`](../../docs/core_catalog/bindings/text.lm2#L3397)
 
-  **Call shape:**
+  **Call shape [`gb_strtok`](../../docs/core_catalog/bindings/text.lm2#L3397):**
 
   ```lm2
-  text\gb\strtok(output := input_output; src := input_src; delimit := input_delimit)
+  text\gb\strtok(input_output input_src input_delimit)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3314,10 +3322,10 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
 - [`text\lmx_ea_strtok`](../../docs/core_catalog/bindings/text.lm2#L1495)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_strtok`](../../docs/core_catalog/bindings/text.lm2#L1495):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strtok(s := input_s; delimiters := input_delimiters)
+  text\ea_libc\lmx_ea_strtok(input_s input_delimiters)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3328,10 +3336,10 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
 - [`text\lmx_ea_strtok_r`](../../docs/core_catalog/bindings/text.lm2#L1509)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_strtok_r`](../../docs/core_catalog/bindings/text.lm2#L1509):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strtok_r(s := input_s; delimiters := input_delimiters; state := input_state)
+  text\ea_libc\lmx_ea_strtok_r(input_s input_delimiters input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3342,10 +3350,10 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
 - [`text\lmx_ea_strtoll`](../../docs/core_catalog/bindings/text.lm2#L1447)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_strtoll`](../../docs/core_catalog/bindings/text.lm2#L1447):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strtoll(s := input_s; end := input_end; base := input_base)
+  text\ea_libc\lmx_ea_strtoll(input_s input_end input_base)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3356,10 +3364,10 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
 - [`text\lmx_ea_strtoull`](../../docs/core_catalog/bindings/text.lm2#L1460)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_strtoull`](../../docs/core_catalog/bindings/text.lm2#L1460):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strtoull(s := input_s; end := input_end; base := input_base)
+  text\ea_libc\lmx_ea_strtoull(input_s input_end input_base)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3376,10 +3384,10 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
 - [`text\d2exp`](../../docs/core_catalog/bindings/text.lm2#L7065)
 
-  **Call shape:**
+  **Call shape [`d2exp`](../../docs/core_catalog/bindings/text.lm2#L7065):**
 
   ```lm2
-  text\ryu\d2exp(d := input_d; precision := input_precision)
+  text\ryu\d2exp(input_d input_precision)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3390,10 +3398,10 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
 - [`text\d2exp_buffered`](../../docs/core_catalog/bindings/text.lm2#L7104)
 
-  **Call shape:**
+  **Call shape [`d2exp_buffered`](../../docs/core_catalog/bindings/text.lm2#L7104):**
 
   ```lm2
-  text\ryu\d2exp_buffered(d := input_d; precision := input_precision; result := input_result)
+  text\ryu\d2exp_buffered(input_d input_precision input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3404,10 +3412,10 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
 - [`text\d2exp_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7085)
 
-  **Call shape:**
+  **Call shape [`d2exp_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7085):**
 
   ```lm2
-  text\ryu\d2exp_buffered_n(d := input_d; precision := input_precision; result := input_result)
+  text\ryu\d2exp_buffered_n(input_d input_precision input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3418,10 +3426,10 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
 - [`text\d2fixed`](../../docs/core_catalog/bindings/text.lm2#L7071)
 
-  **Call shape:**
+  **Call shape [`d2fixed`](../../docs/core_catalog/bindings/text.lm2#L7071):**
 
   ```lm2
-  text\ryu\d2fixed(d := input_d; precision := input_precision)
+  text\ryu\d2fixed(input_d input_precision)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3432,10 +3440,10 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
 - [`text\d2fixed_buffered`](../../docs/core_catalog/bindings/text.lm2#L7111)
 
-  **Call shape:**
+  **Call shape [`d2fixed_buffered`](../../docs/core_catalog/bindings/text.lm2#L7111):**
 
   ```lm2
-  text\ryu\d2fixed_buffered(d := input_d; precision := input_precision; result := input_result)
+  text\ryu\d2fixed_buffered(input_d input_precision input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3446,10 +3454,10 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
 - [`text\d2fixed_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7092)
 
-  **Call shape:**
+  **Call shape [`d2fixed_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7092):**
 
   ```lm2
-  text\ryu\d2fixed_buffered_n(d := input_d; precision := input_precision; result := input_result)
+  text\ryu\d2fixed_buffered_n(input_d input_precision input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3460,10 +3468,10 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
 - [`text\d2s`](../../docs/core_catalog/bindings/text.lm2#L7043)
 
-  **Call shape:**
+  **Call shape [`d2s`](../../docs/core_catalog/bindings/text.lm2#L7043):**
 
   ```lm2
-  text\ryu\d2s(f := input_f)
+  text\ryu\d2s(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3474,10 +3482,10 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
 - [`text\d2s_buffered`](../../docs/core_catalog/bindings/text.lm2#L7133)
 
-  **Call shape:**
+  **Call shape [`d2s_buffered`](../../docs/core_catalog/bindings/text.lm2#L7133):**
 
   ```lm2
-  text\ryu\d2s_buffered(f := input_f; result := input_result)
+  text\ryu\d2s_buffered(input_f input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3488,10 +3496,10 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
 - [`text\d2s_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7123)
 
-  **Call shape:**
+  **Call shape [`d2s_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7123):**
 
   ```lm2
-  text\ryu\d2s_buffered_n(f := input_f; result := input_result)
+  text\ryu\d2s_buffered_n(input_f input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3502,10 +3510,10 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
 - [`text\f2s`](../../docs/core_catalog/bindings/text.lm2#L7053)
 
-  **Call shape:**
+  **Call shape [`f2s`](../../docs/core_catalog/bindings/text.lm2#L7053):**
 
   ```lm2
-  text\ryu\f2s(f := input_f)
+  text\ryu\f2s(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3516,10 +3524,10 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
 - [`text\f2s_buffered`](../../docs/core_catalog/bindings/text.lm2#L7155)
 
-  **Call shape:**
+  **Call shape [`f2s_buffered`](../../docs/core_catalog/bindings/text.lm2#L7155):**
 
   ```lm2
-  text\ryu\f2s_buffered(f := input_f; result := input_result)
+  text\ryu\f2s_buffered(input_f input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3530,10 +3538,10 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
 - [`text\f2s_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7145)
 
-  **Call shape:**
+  **Call shape [`f2s_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7145):**
 
   ```lm2
-  text\ryu\f2s_buffered_n(f := input_f; result := input_result)
+  text\ryu\f2s_buffered_n(input_f input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3556,7 +3564,7 @@ Examples:
         @char: result
         return: int
         run:
-            return: text\d2s_buffered_n(f := f; result := result)
+            return: text\d2s_buffered_n(f result)
 ```
 
 Native inputs of this example:
@@ -3593,7 +3601,7 @@ Test execution status: `NOT_RUN`.
   **Result:** the number of bytes in the newly-allocated string, not counting
   the null-terminator char, or a negative value on error.
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `SDL_asprintf`:** variadic arguments require a finite typed specialization
 
   Source: [SDL_stdinc.h:4236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4236) · [SDL_stdinc.h:4263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4263)
 
@@ -3605,10 +3613,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** `str`.
 
-  **Call shape:**
+  **Call shape [`SDL_itoa`](../../docs/core_catalog/bindings/text.lm2#L7682):**
 
   ```lm2
-  text\sdl\itoa(value := input_value; str := input_str; radix := input_radix)
+  text\sdl\itoa(input_value input_str input_radix)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3623,10 +3631,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** `str`.
 
-  **Call shape:**
+  **Call shape [`SDL_lltoa`](../../docs/core_catalog/bindings/text.lm2#L7427):**
 
   ```lm2
-  text\sdl\lltoa(value := input_value; str := input_str; radix := input_radix)
+  text\sdl\lltoa(input_value input_str input_radix)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3641,10 +3649,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** `str`.
 
-  **Call shape:**
+  **Call shape [`SDL_ltoa`](../../docs/core_catalog/bindings/text.lm2#L7666):**
 
   ```lm2
-  text\sdl\ltoa(value := input_value; str := input_str; radix := input_radix)
+  text\sdl\ltoa(input_value input_str input_radix)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3660,7 +3668,7 @@ Test execution status: `NOT_RUN`.
   **Result:** the number of bytes that should be written, not counting the
   null-terminator char, or a negative value on error.
 
-  **Call form:** variadic arguments require a finite typed specialization; argument text: compound C declarator needs source resolution
+  **Call form `SDL_snprintf`:** variadic arguments require a finite typed specialization; source types are resolved; a native adapter body and its admission have not been generated for this retained contract
 
   Source: [SDL_stdinc.h:4128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4128) · [SDL_stdinc.h:4159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4159)
 
@@ -3673,7 +3681,7 @@ Test execution status: `NOT_RUN`.
   **Result:** the number of wide characters that should be written, not counting
   the null-terminator char, or a negative value on error.
 
-  **Call form:** variadic arguments require a finite typed specialization; argument text: compound C declarator needs source resolution
+  **Call form `SDL_swprintf`:** variadic arguments require a finite typed specialization; source types are resolved; a native adapter body and its admission have not been generated for this retained contract
 
   Source: [SDL_stdinc.h:4161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4161) · [SDL_stdinc.h:4193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4193)
 
@@ -3685,10 +3693,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** `str`.
 
-  **Call shape:**
+  **Call shape [`SDL_uitoa`](../../docs/core_catalog/bindings/text.lm2#L7731):**
 
   ```lm2
-  text\sdl\uitoa(value := input_value; str := input_str; radix := input_radix)
+  text\sdl\uitoa(input_value input_str input_radix)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3703,10 +3711,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** `str`.
 
-  **Call shape:**
+  **Call shape [`SDL_ulltoa`](../../docs/core_catalog/bindings/text.lm2#L7650):**
 
   ```lm2
-  text\sdl\ulltoa(value := input_value; str := input_str; radix := input_radix)
+  text\sdl\ulltoa(input_value input_str input_radix)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3721,10 +3729,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** `str`.
 
-  **Call shape:**
+  **Call shape [`SDL_ultoa`](../../docs/core_catalog/bindings/text.lm2#L7634):**
 
   ```lm2
-  text\sdl\ultoa(value := input_value; str := input_str; radix := input_radix)
+  text\sdl\ultoa(input_value input_str input_radix)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3740,10 +3748,10 @@ Test execution status: `NOT_RUN`.
   **Result:** the number of bytes in the newly-allocated string, not counting
   the null-terminator char, or a negative value on error.
 
-  **Call shape:**
+  **Call shape [`SDL_vasprintf`](../../docs/core_catalog/bindings/text.lm2#L7715):**
 
   ```lm2
-  text\sdl\vasprintf(strp := input_strp; fmt := input_fmt; ap := input_ap)
+  text\sdl\vasprintf(input_strp input_fmt input_ap)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3759,7 +3767,7 @@ Test execution status: `NOT_RUN`.
   **Result:** the number of bytes that should be written, not counting the
   null-terminator char, or a negative value on error.
 
-  **Call form:** argument text: compound C declarator needs source resolution
+  **Call form `SDL_vsnprintf`:** source types are resolved; a native adapter body and its admission have not been generated for this retained contract
 
   Source: [SDL_string.c:2131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/stdlib/SDL_string.c#L2131) · [SDL_stdinc.h:4195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4195)
 
@@ -3772,7 +3780,7 @@ Test execution status: `NOT_RUN`.
   **Result:** the number of wide characters that should be written, not counting
   the null-terminator char, or a negative value on error.
 
-  **Call form:** argument text: compound C declarator needs source resolution
+  **Call form `SDL_vswprintf`:** source types are resolved; a native adapter body and its admission have not been generated for this retained contract
 
   Source: [SDL_stdinc.h:4215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4215) · [SDL_stdinc.h:4234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4234)
 
@@ -3784,10 +3792,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** The string representation of the number
 
-  **Call shape:**
+  **Call shape [`apr_itoa`](../../docs/core_catalog/bindings/text.lm2#L771):**
 
   ```lm2
-  text\apr\itoa(p := input_p; n := input_n)
+  text\apr\itoa(input_p input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3802,10 +3810,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** The string representation of the number
 
-  **Call shape:**
+  **Call shape [`apr_ltoa`](../../docs/core_catalog/bindings/text.lm2#L757):**
 
   ```lm2
-  text\apr\ltoa(p := input_p; n := input_n)
+  text\apr\ltoa(input_p input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3820,7 +3828,7 @@ Test execution status: `NOT_RUN`.
 
   **Result:** The new string
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `apr_psprintf`:** variadic arguments require a finite typed specialization
 
   Source: [apr_strings.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L174) · [apr_strings.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L182)
 
@@ -3832,10 +3840,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** The new string
 
-  **Call shape:**
+  **Call shape [`apr_pvsprintf`](../../docs/core_catalog/bindings/text.lm2#L578):**
 
   ```lm2
-  text\apr\pvsprintf(p := input_p; fmt := input_fmt; ap := input_ap)
+  text\apr\pvsprintf(input_p input_fmt input_ap)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3848,7 +3856,7 @@ Test execution status: `NOT_RUN`.
 
   snprintf routine based on apr_vformatter. This means it understands the same extensions. ... The arguments to use to fill out the format string.
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `apr_snprintf`:** variadic arguments require a finite typed specialization
 
   Source: [apr_strings.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L271) · [apr_strings.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L279)
 
@@ -3858,10 +3866,10 @@ Test execution status: `NOT_RUN`.
 
   apr_vformatter() is a generic printf-style formatting routine with some extensions.
 
-  **Call shape:**
+  **Call shape [`apr_vformatter`](../../docs/core_catalog/bindings/text.lm2#L144):**
 
   ```lm2
-  text\apr\vformatter(flush_func := input_flush_func; c := input_c; fmt := input_fmt; ap := input_ap)
+  text\apr\vformatter(input_flush_func input_c input_fmt input_ap)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3874,10 +3882,10 @@ Test execution status: `NOT_RUN`.
 
   vsnprintf routine based on apr_vformatter. This means it understands the same extensions.
 
-  **Call shape:**
+  **Call shape [`apr_vsnprintf`](../../docs/core_catalog/bindings/text.lm2#L823):**
 
   ```lm2
-  text\apr\vsnprintf(buf := input_buf; len := input_len; format := input_format; ap := input_ap)
+  text\apr\vsnprintf(input_buf input_len input_format input_ap)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3888,7 +3896,7 @@ Test execution status: `NOT_RUN`.
 
 - [`text\bprintf`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a4bd26179e4e6f15)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `gb_bprintf`:** variadic arguments require a finite typed specialization
 
   Source: [gb.h:2093](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2093)
 
@@ -3896,10 +3904,10 @@ Test execution status: `NOT_RUN`.
 
 - [`text\bprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3244)
 
-  **Call shape:**
+  **Call shape [`gb_bprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3244):**
 
   ```lm2
-  text\gb\bprintf_va(fmt := input_fmt; va := input_va)
+  text\gb\bprintf_va(input_fmt input_va)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3910,7 +3918,7 @@ Test execution status: `NOT_RUN`.
 
 - [`text\fprintf`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_7948c4b2f5180726)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `gb_fprintf`:** variadic arguments require a finite typed specialization
 
   Source: [gb.h:2090](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2090)
 
@@ -3918,10 +3926,10 @@ Test execution status: `NOT_RUN`.
 
 - [`text\fprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3309)
 
-  **Call shape:**
+  **Call shape [`gb_fprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3309):**
 
   ```lm2
-  text\gb\fprintf_va(f := input_f; fmt := input_fmt; va := input_va)
+  text\gb\fprintf_va(input_f input_fmt input_va)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3934,7 +3942,7 @@ Test execution status: `NOT_RUN`.
 
   /////////////////////////////////////////////////////////////
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `gb_printf`:** variadic arguments require a finite typed specialization
 
   Source: [gb.h:2080](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2080) · [gb.h:2086](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2086)
 
@@ -3942,7 +3950,7 @@ Test execution status: `NOT_RUN`.
 
 - [`text\printf_err`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_fb6e0e7cad74521d)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `gb_printf_err`:** variadic arguments require a finite typed specialization
 
   Source: [gb.h:2088](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2088)
 
@@ -3950,10 +3958,10 @@ Test execution status: `NOT_RUN`.
 
 - [`text\printf_err_va`](../../docs/core_catalog/bindings/text.lm2#L3227)
 
-  **Call shape:**
+  **Call shape [`gb_printf_err_va`](../../docs/core_catalog/bindings/text.lm2#L3227):**
 
   ```lm2
-  text\gb\printf_err_va(fmt := input_fmt; va := input_va)
+  text\gb\printf_err_va(input_fmt input_va)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3964,10 +3972,10 @@ Test execution status: `NOT_RUN`.
 
 - [`text\printf_va`](../../docs/core_catalog/bindings/text.lm2#L3233)
 
-  **Call shape:**
+  **Call shape [`gb_printf_va`](../../docs/core_catalog/bindings/text.lm2#L3233):**
 
   ```lm2
-  text\gb\printf_va(fmt := input_fmt; va := input_va)
+  text\gb\printf_va(input_fmt input_va)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3978,7 +3986,7 @@ Test execution status: `NOT_RUN`.
 
 - [`text\gb\snprintf`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_74ffa131aa7d55ca)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `gb_snprintf`:** variadic arguments require a finite typed specialization
 
   Source: [gb.h:2095](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2095)
 
@@ -3986,10 +3994,10 @@ Test execution status: `NOT_RUN`.
 
 - [`text\snprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3344)
 
-  **Call shape:**
+  **Call shape [`gb_snprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3344):**
 
   ```lm2
-  text\gb\snprintf_va(str := input_str; n := input_n; fmt := input_fmt; va := input_va)
+  text\gb\snprintf_va(input_str input_n input_fmt input_va)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4000,10 +4008,10 @@ Test execution status: `NOT_RUN`.
 
 - [`text\stbsp_set_separators`](../../docs/core_catalog/bindings/text.lm2#L8245)
 
-  **Call shape:**
+  **Call shape [`stbsp_set_separators`](../../docs/core_catalog/bindings/text.lm2#L8245):**
 
   ```lm2
-  text\stb\stbsp_set_separators(comma := input_comma; period := input_period)
+  text\stb\stbsp_set_separators(input_comma input_period)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4014,7 +4022,7 @@ Test execution status: `NOT_RUN`.
 
 - [`text\stbsp_snprintf`](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_756a3c9aeecce38b)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `stbsp_snprintf`:** variadic arguments require a finite typed specialization
 
   Source: [stb_sprintf.h:211](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_sprintf.h#L211)
 
@@ -4022,7 +4030,7 @@ Test execution status: `NOT_RUN`.
 
 - [`text\stbsp_sprintf`](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_92920780d2264111)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `stbsp_sprintf`:** variadic arguments require a finite typed specialization
 
   Source: [stb_sprintf.h:210](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_sprintf.h#L210)
 
@@ -4030,10 +4038,10 @@ Test execution status: `NOT_RUN`.
 
 - [`text\stbsp_vsnprintf`](../../docs/core_catalog/bindings/text.lm2#L8293)
 
-  **Call shape:**
+  **Call shape [`stbsp_vsnprintf`](../../docs/core_catalog/bindings/text.lm2#L8293):**
 
   ```lm2
-  text\stb\stbsp_vsnprintf(buf := input_buf; count := input_count; fmt := input_fmt; va := input_va)
+  text\stb\stbsp_vsnprintf(input_buf input_count input_fmt input_va)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4044,10 +4052,10 @@ Test execution status: `NOT_RUN`.
 
 - [`text\stbsp_vsprintf`](../../docs/core_catalog/bindings/text.lm2#L8277)
 
-  **Call shape:**
+  **Call shape [`stbsp_vsprintf`](../../docs/core_catalog/bindings/text.lm2#L8277):**
 
   ```lm2
-  text\stb\stbsp_vsprintf(buf := input_buf; fmt := input_fmt; va := input_va)
+  text\stb\stbsp_vsprintf(input_buf input_fmt input_va)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4058,10 +4066,10 @@ Test execution status: `NOT_RUN`.
 
 - [`text\stbsp_vsprintfcb`](../../docs/core_catalog/bindings/text.lm2#L8263)
 
-  **Call shape:**
+  **Call shape [`stbsp_vsprintfcb`](../../docs/core_catalog/bindings/text.lm2#L8263):**
 
   ```lm2
-  text\stb\stbsp_vsprintfcb(callback := input_callback; user := input_user; buf := input_buf; fmt := input_fmt; va := input_va)
+  text\stb\stbsp_vsprintfcb(input_callback input_user input_buf input_fmt input_va)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4082,10 +4090,10 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
 - [`text\string_append_rune`](../../docs/core_catalog/bindings/text.lm2#L3117)
 
-  **Call shape:**
+  **Call shape [`gb_string_append_rune`](../../docs/core_catalog/bindings/text.lm2#L3117):**
 
   ```lm2
-  text\gb\string_append_rune(str := input_str; r := input_r)
+  text\gb\string_append_rune(input_str input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4098,10 +4106,10 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   Return less than 0, 0, greater than 0 if src1 < src2, src1 == src2, src1 > src2 respectively, case insensitive.
 
-  **Call shape:**
+  **Call shape [`utf8casecmp`](../../docs/core_catalog/bindings/text.lm2#L10209):**
 
   ```lm2
-  text\utf8\utf8casecmp(src1 := input_src1; src2 := input_src2)
+  text\utf8\utf8casecmp(input_src1 input_src2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4114,10 +4122,10 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   The position of the utf8 string needle in the utf8 string haystack, case insensitive.
 
-  **Call shape:**
+  **Call shape [`utf8casestr`](../../docs/core_catalog/bindings/text.lm2#L10190):**
 
   ```lm2
-  text\utf8\utf8casestr(haystack := input_haystack; needle := input_needle)
+  text\utf8\utf8casestr(input_haystack input_needle)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4130,10 +4138,10 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   Append the utf8 string src onto the utf8 string dst.
 
-  **Call shape:**
+  **Call shape [`utf8cat`](../../docs/core_catalog/bindings/text.lm2#L10560):**
 
   ```lm2
-  text\utf8\utf8cat(dst := input_dst; src := input_src)
+  text\utf8\utf8cat(input_dst input_src)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4146,10 +4154,10 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   Write a codepoint to the given string, and return the address to the next place after the written codepoint. Pass how many bytes left in the buffer to n. If there is not enough space for the codepoint, this function returns null.
 
-  **Call shape:**
+  **Call shape [`utf8catcodepoint`](../../docs/core_catalog/bindings/text.lm2#L10598):**
 
   ```lm2
-  text\utf8\utf8catcodepoint(str := input_str; chr := input_chr; n := input_n)
+  text\utf8\utf8catcodepoint(input_str input_chr input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4162,10 +4170,10 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   Find the first match of the utf8 codepoint chr in the utf8 string src.
 
-  **Call shape:**
+  **Call shape [`utf8chr`](../../docs/core_catalog/bindings/text.lm2#L10422):**
 
   ```lm2
-  text\utf8\utf8chr(src := input_src; chr := input_chr)
+  text\utf8\utf8chr(input_src input_chr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4178,10 +4186,10 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   Return less than 0, 0, greater than 0 if src1 < src2, src1 == src2, src1 > src2 respectively.
 
-  **Call shape:**
+  **Call shape [`utf8cmp`](../../docs/core_catalog/bindings/text.lm2#L10216):**
 
   ```lm2
-  text\utf8\utf8cmp(src1 := input_src1; src2 := input_src2)
+  text\utf8\utf8cmp(input_src1 input_src2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4194,10 +4202,10 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   Sets out_codepoint to the current utf8 codepoint in str, and returns the address of the next utf8 codepoint after the current one in str.
 
-  **Call shape:**
+  **Call shape [`utf8codepoint`](../../docs/core_catalog/bindings/text.lm2#L10513):**
 
   ```lm2
-  text\utf8\utf8codepoint(str := input_str; out_codepoint := input_out_codepoint)
+  text\utf8\utf8codepoint(input_str input_out_codepoint)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4210,10 +4218,10 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   Calculates the size of the next utf8 codepoint in str.
 
-  **Call shape:**
+  **Call shape [`utf8codepointcalcsize`](../../docs/core_catalog/bindings/text.lm2#L10276):**
 
   ```lm2
-  text\utf8\utf8codepointcalcsize(str := input_str)
+  text\utf8\utf8codepointcalcsize(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4226,10 +4234,10 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   Returns the size of the given codepoint in bytes.
 
-  **Call shape:**
+  **Call shape [`utf8codepointsize`](../../docs/core_catalog/bindings/text.lm2#L10352):**
 
   ```lm2
-  text\utf8\utf8codepointsize(chr := input_chr)
+  text\utf8\utf8codepointsize(input_chr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4240,7 +4248,7 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
 - [`text\utf8coll`](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_54e0658770c43c1e)
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `utf8coll`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [utf8.h:429](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L429)
 
@@ -4250,10 +4258,10 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   Copy the utf8 string src onto the memory allocated in dst.
 
-  **Call shape:**
+  **Call shape [`utf8cpy`](../../docs/core_catalog/bindings/text.lm2#L10567):**
 
   ```lm2
-  text\utf8\utf8cpy(dst := input_dst; src := input_src)
+  text\utf8\utf8cpy(input_dst input_src)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4266,10 +4274,10 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   Number of utf8 codepoints in the utf8 string src that consists entirely of utf8 codepoints not from the utf8 string reject.
 
-  **Call shape:**
+  **Call shape [`utf8cspn`](../../docs/core_catalog/bindings/text.lm2#L10242):**
 
   ```lm2
-  text\utf8\utf8cspn(src := input_src; reject := input_reject)
+  text\utf8\utf8cspn(input_src input_reject)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4282,10 +4290,10 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   Duplicate the utf8 string src by getting its size, malloc'ing a new buffer copying over the data, and returning that. Or 0 if malloc failed.
 
-  **Call shape:**
+  **Call shape [`utf8dup`](../../docs/core_catalog/bindings/text.lm2#L10253):**
 
   ```lm2
-  text\utf8\utf8dup(src := input_src)
+  text\utf8\utf8dup(input_src)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4298,10 +4306,10 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   Duplicate the utf8 string src by getting its size, calling alloc_func_ptr to copy over data to a new buffer, and returning that. Or 0 if alloc_func_ptr returned null.
 
-  **Call shape:**
+  **Call shape [`utf8dup_ex`](../../docs/core_catalog/bindings/text.lm2#L10384):**
 
   ```lm2
-  text\utf8\utf8dup_ex(src := input_src; alloc_func_ptr := input_alloc_func_ptr; user_data := input_user_data)
+  text\utf8\utf8dup_ex(input_src input_alloc_func_ptr input_user_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4312,7 +4320,7 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
 - [`text\utf8fry`](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_dc43988428ce0c5f)
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `utf8fry`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [utf8.h:540](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L540)
 
@@ -4322,10 +4330,10 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   Returns 1 if the given character is lowercase, or 0 if it is not.
 
-  **Call shape:**
+  **Call shape [`utf8islower`](../../docs/core_catalog/bindings/text.lm2#L10336):**
 
   ```lm2
-  text\utf8\utf8islower(chr := input_chr)
+  text\utf8\utf8islower(input_chr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4338,10 +4346,10 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   Returns 1 if the given character is uppercase, or 0 if it is not.
 
-  **Call shape:**
+  **Call shape [`utf8isupper`](../../docs/core_catalog/bindings/text.lm2#L10342):**
 
   ```lm2
-  text\utf8\utf8isupper(chr := input_chr)
+  text\utf8\utf8isupper(input_chr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4354,10 +4362,10 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   Number of utf8 codepoints in the utf8 string str, excluding the null terminating byte.
 
-  **Call shape:**
+  **Call shape [`utf8len`](../../docs/core_catalog/bindings/text.lm2#L10286):**
 
   ```lm2
-  text\utf8\utf8len(str := input_str)
+  text\utf8\utf8len(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4370,10 +4378,10 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   Transform the given string into all lowercase codepoints.
 
-  **Call shape:**
+  **Call shape [`utf8lwr`](../../docs/core_catalog/bindings/text.lm2#L10319):**
 
   ```lm2
-  text\utf8\utf8lwr(str := input_str)
+  text\utf8\utf8lwr(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4386,10 +4394,10 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   Make a codepoint lower case if possible.
 
-  **Call shape:**
+  **Call shape [`utf8lwrcodepoint`](../../docs/core_catalog/bindings/text.lm2#L10362):**
 
   ```lm2
-  text\utf8\utf8lwrcodepoint(cp := input_cp)
+  text\utf8\utf8lwrcodepoint(input_cp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4402,10 +4410,10 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   Given a null-terminated string, makes the string valid by replacing invalid codepoints with a 1-byte replacement. Returns 0 on success.
 
-  **Call shape:**
+  **Call shape [`utf8makevalid`](../../docs/core_catalog/bindings/text.lm2#L10581):**
 
   ```lm2
-  text\utf8\utf8makevalid(str := input_str; replacement := input_replacement)
+  text\utf8\utf8makevalid(input_str input_replacement)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4418,10 +4426,10 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   Return less than 0, 0, greater than 0 if src1 < src2, src1 == src2, src1 > src2 respectively, case insensitive. Checking at most n bytes of each utf8 string.
 
-  **Call shape:**
+  **Call shape [`utf8ncasecmp`](../../docs/core_catalog/bindings/text.lm2#L10400):**
 
   ```lm2
-  text\utf8\utf8ncasecmp(src1 := input_src1; src2 := input_src2; n := input_n)
+  text\utf8\utf8ncasecmp(input_src1 input_src2 input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4434,10 +4442,10 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   Append the utf8 string src onto the utf8 string dst, writing at most n+1 bytes. Can produce an invalid utf8 string if n falls partway through a utf8 codepoint.
 
-  **Call shape:**
+  **Call shape [`utf8ncat`](../../docs/core_catalog/bindings/text.lm2#L10537):**
 
   ```lm2
-  text\utf8\utf8ncat(dst := input_dst; src := input_src; n := input_n)
+  text\utf8\utf8ncat(input_dst input_src input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4450,10 +4458,10 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   Return less than 0, 0, greater than 0 if src1 < src2, src1 == src2, src1 > src2 respectively. Checking at most n bytes of each utf8 string.
 
-  **Call shape:**
+  **Call shape [`utf8ncmp`](../../docs/core_catalog/bindings/text.lm2#L10409):**
 
   ```lm2
-  text\utf8\utf8ncmp(src1 := input_src1; src2 := input_src2; n := input_n)
+  text\utf8\utf8ncmp(input_src1 input_src2 input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4466,10 +4474,10 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   Copy the utf8 string src onto the memory allocated in dst. Copies at most n bytes. If n falls partway through a utf8 codepoint, or if dst doesn't have enough room for a null terminator, the final string will be cut short to preserve utf8 validity.
 
-  **Call shape:**
+  **Call shape [`utf8ncpy`](../../docs/core_catalog/bindings/text.lm2#L10547):**
 
   ```lm2
-  text\utf8\utf8ncpy(dst := input_dst; src := input_src; n := input_n)
+  text\utf8\utf8ncpy(input_dst input_src input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4482,10 +4490,10 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   Similar to utf8dup, except that at most n bytes of src are copied. If src is longer than n, only n bytes are copied and a null byte is added.
 
-  **Call shape:**
+  **Call shape [`utf8ndup`](../../docs/core_catalog/bindings/text.lm2#L10449):**
 
   ```lm2
-  text\utf8\utf8ndup(src := input_src; n := input_n)
+  text\utf8\utf8ndup(input_src input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4498,10 +4506,10 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   Similar to utf8dup, except that at most n bytes of src are copied. If src is longer than n, only n bytes are copied and a null byte is added.
 
-  **Call shape:**
+  **Call shape [`utf8ndup_ex`](../../docs/core_catalog/bindings/text.lm2#L10499):**
 
   ```lm2
-  text\utf8\utf8ndup_ex(src := input_src; n := input_n; alloc_func_ptr := input_alloc_func_ptr; user_data := input_user_data)
+  text\utf8\utf8ndup_ex(input_src input_n input_alloc_func_ptr input_user_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4514,10 +4522,10 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   Similar to utf8len, except that only at most n bytes of src are looked.
 
-  **Call shape:**
+  **Call shape [`utf8nlen`](../../docs/core_catalog/bindings/text.lm2#L10461):**
 
   ```lm2
-  text\utf8\utf8nlen(str := input_str; n := input_n)
+  text\utf8\utf8nlen(input_str input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4530,10 +4538,10 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   Similar to utf8size, except that only at most n bytes of src are looked and the null terminating byte is excluded.
 
-  **Call shape:**
+  **Call shape [`utf8nsize_lazy`](../../docs/core_catalog/bindings/text.lm2#L10469):**
 
   ```lm2
-  text\utf8\utf8nsize_lazy(str := input_str; n := input_n)
+  text\utf8\utf8nsize_lazy(input_str input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4546,10 +4554,10 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   Similar to utf8valid, except that only at most n bytes of src are looked.
 
-  **Call shape:**
+  **Call shape [`utf8nvalid`](../../docs/core_catalog/bindings/text.lm2#L10481):**
 
   ```lm2
-  text\utf8\utf8nvalid(str := input_str; n := input_n)
+  text\utf8\utf8nvalid(input_str input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4562,10 +4570,10 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   Locates the first occurrence in the utf8 string str of any byte in the utf8 string accept, or 0 if no match was found.
 
-  **Call shape:**
+  **Call shape [`utf8pbrk`](../../docs/core_catalog/bindings/text.lm2#L10266):**
 
   ```lm2
-  text\utf8\utf8pbrk(str := input_str; accept := input_accept)
+  text\utf8\utf8pbrk(input_str input_accept)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4578,10 +4586,10 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   Find the last match of the utf8 codepoint chr in the utf8 string src.
 
-  **Call shape:**
+  **Call shape [`utf8rchr`](../../docs/core_catalog/bindings/text.lm2#L10435):**
 
   ```lm2
-  text\utf8\utf8rchr(src := input_src; chr := input_chr)
+  text\utf8\utf8rchr(input_src input_chr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4594,10 +4602,10 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   Sets out_codepoint to the current utf8 codepoint in str, and returns the address of the previous utf8 codepoint before the current one in str.
 
-  **Call shape:**
+  **Call shape [`utf8rcodepoint`](../../docs/core_catalog/bindings/text.lm2#L10521):**
 
   ```lm2
-  text\utf8\utf8rcodepoint(str := input_str; out_codepoint := input_out_codepoint)
+  text\utf8\utf8rcodepoint(input_str input_out_codepoint)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4610,10 +4618,10 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   Number of bytes in the utf8 string str, including the null terminating byte.
 
-  **Call shape:**
+  **Call shape [`utf8size`](../../docs/core_catalog/bindings/text.lm2#L10292):**
 
   ```lm2
-  text\utf8\utf8size(str := input_str)
+  text\utf8\utf8size(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4626,10 +4634,10 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   Similar to utf8size, except that the null terminating byte is excluded.
 
-  **Call shape:**
+  **Call shape [`utf8size_lazy`](../../docs/core_catalog/bindings/text.lm2#L10298):**
 
   ```lm2
-  text\utf8\utf8size_lazy(str := input_str)
+  text\utf8\utf8size_lazy(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4642,10 +4650,10 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   Number of utf8 codepoints in the utf8 string src that consists entirely of utf8 codepoints from the utf8 string accept.
 
-  **Call shape:**
+  **Call shape [`utf8spn`](../../docs/core_catalog/bindings/text.lm2#L10229):**
 
   ```lm2
-  text\utf8\utf8spn(src := input_src; accept := input_accept)
+  text\utf8\utf8spn(input_src input_accept)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4658,10 +4666,10 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   The position of the utf8 string needle in the utf8 string haystack.
 
-  **Call shape:**
+  **Call shape [`utf8str`](../../docs/core_catalog/bindings/text.lm2#L10197):**
 
   ```lm2
-  text\utf8\utf8str(haystack := input_haystack; needle := input_needle)
+  text\utf8\utf8str(input_haystack input_needle)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4674,10 +4682,10 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   Transform the given string into all uppercase codepoints.
 
-  **Call shape:**
+  **Call shape [`utf8upr`](../../docs/core_catalog/bindings/text.lm2#L10325):**
 
   ```lm2
-  text\utf8\utf8upr(str := input_str)
+  text\utf8\utf8upr(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4690,10 +4698,10 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   Make a codepoint upper case if possible.
 
-  **Call shape:**
+  **Call shape [`utf8uprcodepoint`](../../docs/core_catalog/bindings/text.lm2#L10368):**
 
   ```lm2
-  text\utf8\utf8uprcodepoint(cp := input_cp)
+  text\utf8\utf8uprcodepoint(input_cp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4706,10 +4714,10 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   Return 0 on success, or the position of the invalid utf8 codepoint on failure.
 
-  **Call shape:**
+  **Call shape [`utf8valid`](../../docs/core_catalog/bindings/text.lm2#L10308):**
 
   ```lm2
-  text\utf8\utf8valid(str := input_str)
+  text\utf8\utf8valid(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4731,7 +4739,7 @@ Examples:
         c.utf8_int32_t: chr
         return: size_t
         run:
-            return: text\utf8codepointsize(chr := chr)
+            return: text\utf8codepointsize(chr)
 ```
 
 Native inputs of this example:

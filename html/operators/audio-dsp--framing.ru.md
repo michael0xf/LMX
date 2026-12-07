@@ -35,10 +35,10 @@
 
   создать object bpacketgen
 
-  **Форма вызова:**
+  **Форма вызова [`bpacketgen_create`](../../docs/core_catalog/bindings/audio.lm2#L29084):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bpacketgen_create(_m := input__m; _dec_msg_len := input__dec_msg_len; _crc := input__crc; _fec0 := input__fec0; _fec1 := input__fec1)
+  audio\dsp\liquid_dsp\bpacketgen_create(input__m input__dec_msg_len input__crc input__fec0 input__fec1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -51,10 +51,10 @@
 
   уничтожить object bpacketgen, освободив всю внутренне выделенную memory
 
-  **Форма вызова:**
+  **Форма вызова [`bpacketgen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4310):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bpacketgen_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\bpacketgen_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -67,10 +67,10 @@
 
   Закодируйте необработанное сообщение в packet, пригодный для передачи.
 
-  **Форма вызова:**
+  **Форма вызова [`bpacketgen_encode`](../../docs/core_catalog/bindings/audio.lm2#L12617):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bpacketgen_encode(_q := input__q; _msg_dec := input__msg_dec; _packet := input__packet)
+  audio\dsp\liquid_dsp\bpacketgen_encode(input__q input__msg_dec input__packet)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -83,10 +83,10 @@
 
   возвращаемая длина полного packet
 
-  **Форма вызова:**
+  **Форма вызова [`bpacketgen_get_packet_len`](../../docs/core_catalog/bindings/audio.lm2#L4301):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bpacketgen_get_packet_len(_q := input__q)
+  audio\dsp\liquid_dsp\bpacketgen_get_packet_len(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -99,10 +99,10 @@
 
   вывести внутренние данные bpacketgen на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`bpacketgen_print`](../../docs/core_catalog/bindings/audio.lm2#L4316):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bpacketgen_print(_q := input__q)
+  audio\dsp\liquid_dsp\bpacketgen_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -115,10 +115,10 @@
 
   воссоздать object bpacketgen из старого object
 
-  **Форма вызова:**
+  **Форма вызова [`bpacketgen_recreate`](../../docs/core_catalog/bindings/audio.lm2#L12638):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bpacketgen_recreate(_q := input__q; _m := input__m; _dec_msg_len := input__dec_msg_len; _crc := input__crc; _fec0 := input__fec0; _fec1 := input__fec1)
+  audio\dsp\liquid_dsp\bpacketgen_recreate(input__q input__m input__dec_msg_len input__crc input__fec0 input__fec1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -131,10 +131,10 @@
 
   Создайте object bpacketsync, подходящий для восстановления данных из object bpacketgen.
 
-  **Форма вызова:**
+  **Форма вызова [`bpacketsync_create`](../../docs/core_catalog/bindings/audio.lm2#L27160):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bpacketsync_create(_m := input__m; _callback := input__callback; _userdata := input__userdata)
+  audio\dsp\liquid_dsp\bpacketsync_create(input__m input__callback input__userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -147,10 +147,10 @@
 
   уничтожить object bpacketsync, освободив всю внутренне выделенную memory
 
-  **Форма вызова:**
+  **Форма вызова [`bpacketsync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4327):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bpacketsync_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\bpacketsync_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -163,10 +163,10 @@
 
   запустить синхронизатор для array входных byte
 
-  **Форма вызова:**
+  **Форма вызова [`bpacketsync_execute`](../../docs/core_catalog/bindings/audio.lm2#L12693):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bpacketsync_execute(_q := input__q; _bytes := input__bytes; _n := input__n)
+  audio\dsp\liquid_dsp\bpacketsync_execute(input__q input__bytes input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -179,10 +179,10 @@
 
   выполнять по одному bit за раз
 
-  **Форма вызова:**
+  **Форма вызова [`bpacketsync_execute_bit`](../../docs/core_catalog/bindings/audio.lm2#L12651):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bpacketsync_execute_bit(_q := input__q; _bit := input__bit)
+  audio\dsp\liquid_dsp\bpacketsync_execute_bit(input__q input__bit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -195,10 +195,10 @@
 
   запустить синхронизатор для входного byte
 
-  **Форма вызова:**
+  **Форма вызова [`bpacketsync_execute_byte`](../../docs/core_catalog/bindings/audio.lm2#L12663):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bpacketsync_execute_byte(_q := input__q; _byte := input__byte)
+  audio\dsp\liquid_dsp\bpacketsync_execute_byte(input__q input__byte)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -211,10 +211,10 @@
 
   запустить синхронизатор для входного символа
 
-  **Форма вызова:**
+  **Форма вызова [`bpacketsync_execute_sym`](../../docs/core_catalog/bindings/audio.lm2#L12678):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bpacketsync_execute_sym(_q := input__q; _sym := input__sym; _bps := input__bps)
+  audio\dsp\liquid_dsp\bpacketsync_execute_sym(input__q input__sym input__bps)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -227,10 +227,10 @@
 
   вывести внутренние данные bpacketsync на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`bpacketsync_print`](../../docs/core_catalog/bindings/audio.lm2#L4333):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bpacketsync_print(_q := input__q)
+  audio\dsp\liquid_dsp\bpacketsync_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -243,10 +243,10 @@
 
   сбросить внутреннее состояние bpacketsync
 
-  **Форма вызова:**
+  **Форма вызова [`bpacketsync_reset`](../../docs/core_catalog/bindings/audio.lm2#L4339):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bpacketsync_reset(_q := input__q)
+  audio\dsp\liquid_dsp\bpacketsync_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -259,10 +259,10 @@
 
   Вычислите количество декодированных byte перед пакетизацией
 
-  **Форма вызова:**
+  **Форма вызова [`packetizer_compute_dec_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L27953):**
 
   ```lm2
-  audio\dsp\liquid_dsp\packetizer_compute_dec_msg_len(_k := input__k; _crc := input__crc; _fec0 := input__fec0; _fec1 := input__fec1)
+  audio\dsp\liquid_dsp\packetizer_compute_dec_msg_len(input__k input__crc input__fec0 input__fec1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -275,10 +275,10 @@
 
   Вычислить количество закодированных byte после пакетирования
 
-  **Форма вызова:**
+  **Форма вызова [`packetizer_compute_enc_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L27969):**
 
   ```lm2
-  audio\dsp\liquid_dsp\packetizer_compute_enc_msg_len(_n := input__n; _crc := input__crc; _fec0 := input__fec0; _fec1 := input__fec1)
+  audio\dsp\liquid_dsp\packetizer_compute_enc_msg_len(input__n input__crc input__fec0 input__fec1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -291,10 +291,10 @@
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`packetizer_copy`](../../docs/core_catalog/bindings/audio.lm2#L8967):**
 
   ```lm2
-  audio\dsp\liquid_dsp\packetizer_copy(_p := input__p)
+  audio\dsp\liquid_dsp\packetizer_copy(input__p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -307,10 +307,10 @@
 
   Создать object пакетизатора _n: количество некодированных входных byte.
 
-  **Форма вызова:**
+  **Форма вызова [`packetizer_create`](../../docs/core_catalog/bindings/audio.lm2#L27937):**
 
   ```lm2
-  audio\dsp\liquid_dsp\packetizer_create(_dec_msg_len := input__dec_msg_len; _crc := input__crc; _fec0 := input__fec0; _fec1 := input__fec1)
+  audio\dsp\liquid_dsp\packetizer_create(input__dec_msg_len input__crc input__fec0 input__fec1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -323,10 +323,10 @@
 
   Запустите пакетизатор для декодирования входного сообщения и возврата проверки достоверности результирующих данных.
 
-  **Форма вызова:**
+  **Форма вызова [`packetizer_decode`](../../docs/core_catalog/bindings/audio.lm2#L19813):**
 
   ```lm2
-  audio\dsp\liquid_dsp\packetizer_decode(_p := input__p; _pkt := input__pkt; _msg := input__msg)
+  audio\dsp\liquid_dsp\packetizer_decode(input__p input__pkt input__msg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -339,10 +339,10 @@
 
   Запустите пакетизатор для декодирования входного сообщения и возврата проверки достоверности результирующих данных.
 
-  **Форма вызова:**
+  **Форма вызова [`packetizer_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L19821):**
 
   ```lm2
-  audio\dsp\liquid_dsp\packetizer_decode_soft(_p := input__p; _pkt := input__pkt; _msg := input__msg)
+  audio\dsp\liquid_dsp\packetizer_decode_soft(input__p input__pkt input__msg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -355,10 +355,10 @@
 
   Уничтожить object пакетизатора
 
-  **Форма вызова:**
+  **Форма вызова [`packetizer_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9003):**
 
   ```lm2
-  audio\dsp\liquid_dsp\packetizer_destroy(_p := input__p)
+  audio\dsp\liquid_dsp\packetizer_destroy(input__p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -371,10 +371,10 @@
 
   Выполнить пакетизатор входного сообщения
 
-  **Форма вызова:**
+  **Форма вызова [`packetizer_encode`](../../docs/core_catalog/bindings/audio.lm2#L19799):**
 
   ```lm2
-  audio\dsp\liquid_dsp\packetizer_encode(_p := input__p; _msg := input__msg; _pkt := input__pkt)
+  audio\dsp\liquid_dsp\packetizer_encode(input__p input__msg input__pkt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -387,10 +387,10 @@
 
   Получить указанную проверку целостности данных
 
-  **Форма вызова:**
+  **Форма вызова [`packetizer_get_crc`](../../docs/core_catalog/bindings/audio.lm2#L8977):**
 
   ```lm2
-  audio\dsp\liquid_dsp\packetizer_get_crc(_p := input__p)
+  audio\dsp\liquid_dsp\packetizer_get_crc(input__p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -403,10 +403,10 @@
 
   Получить длину декодированного сообщения
 
-  **Форма вызова:**
+  **Форма вызова [`packetizer_get_dec_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L9019):**
 
   ```lm2
-  audio\dsp\liquid_dsp\packetizer_get_dec_msg_len(_p := input__p)
+  audio\dsp\liquid_dsp\packetizer_get_dec_msg_len(input__p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -419,10 +419,10 @@
 
   Получить длину закодированного сообщения
 
-  **Форма вызова:**
+  **Форма вызова [`packetizer_get_enc_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L9025):**
 
   ```lm2
-  audio\dsp\liquid_dsp\packetizer_get_enc_msg_len(_p := input__p)
+  audio\dsp\liquid_dsp\packetizer_get_enc_msg_len(input__p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -435,10 +435,10 @@
 
   Получите указанную внутреннюю схему прямого исправления ошибок.
 
-  **Форма вызова:**
+  **Форма вызова [`packetizer_get_fec0`](../../docs/core_catalog/bindings/audio.lm2#L8987):**
 
   ```lm2
-  audio\dsp\liquid_dsp\packetizer_get_fec0(_p := input__p)
+  audio\dsp\liquid_dsp\packetizer_get_fec0(input__p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -451,10 +451,10 @@
 
   Получить указанную внешнюю схему прямого исправления ошибок
 
-  **Форма вызова:**
+  **Форма вызова [`packetizer_get_fec1`](../../docs/core_catalog/bindings/audio.lm2#L8993):**
 
   ```lm2
-  audio\dsp\liquid_dsp\packetizer_get_fec1(_p := input__p)
+  audio\dsp\liquid_dsp\packetizer_get_fec1(input__p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -467,10 +467,10 @@
 
   Распечатать внутренние данные object пакетизатора
 
-  **Форма вызова:**
+  **Форма вызова [`packetizer_print`](../../docs/core_catalog/bindings/audio.lm2#L9009):**
 
   ```lm2
-  audio\dsp\liquid_dsp\packetizer_print(_p := input__p)
+  audio\dsp\liquid_dsp\packetizer_print(input__p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -483,10 +483,10 @@
 
   Воссоздать object пакетизатора _n: количество некодированных входных byte.
 
-  **Форма вызова:**
+  **Форма вызова [`packetizer_recreate`](../../docs/core_catalog/bindings/audio.lm2#L19840):**
 
   ```lm2
-  audio\dsp\liquid_dsp\packetizer_recreate(_p := input__p; _dec_msg_len := input__dec_msg_len; _crc := input__crc; _fec0 := input__fec0; _fec1 := input__fec1)
+  audio\dsp\liquid_dsp\packetizer_recreate(input__p input__dec_msg_len input__crc input__fec0 input__fec1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -511,10 +511,10 @@
 
   копировать object
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframe64gen_copy`](../../docs/core_catalog/bindings/audio.lm2#L5131):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframe64gen_copy(q_orig := input_q_orig)
+  audio\dsp\liquid_dsp\dsssframe64gen_copy(input_q_orig)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -527,7 +527,7 @@
 
   создать object dsssframe64gen
 
-  **Форма вызова:** Объявление f() в C99 не задаёт требования к argument
+  **Форма вызова `dsssframe64gen_create`:** Объявление f() в C99 не задаёт требования к argument
 
   Источник: [liquid.h:6647](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6647) · [liquid.h:6648](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6648)
 
@@ -537,10 +537,10 @@
 
   уничтожить object dsssframe64gen
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframe64gen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5105):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframe64gen_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\dsssframe64gen_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -553,10 +553,10 @@
 
   создать frame _frame : выходные образцы frame, [размер: dsssframegen64gen_get_frame_len() x 1]
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframe64gen_execute`](../../docs/core_catalog/bindings/audio.lm2#L13527):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframe64gen_execute(_q := input__q; _header := input__header; _payload := input__payload; _buf := input__buf)
+  audio\dsp\liquid_dsp\dsssframe64gen_execute(input__q input__header input__payload input__buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -569,10 +569,10 @@
 
   получить длину собранной рамы (образцы)
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframe64gen_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L5121):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframe64gen_get_frame_len(_q := input__q)
+  audio\dsp\liquid_dsp\dsssframe64gen_get_frame_len(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -585,10 +585,10 @@
 
   Распечатать внутренние данные object dsssframe64gen
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframe64gen_print`](../../docs/core_catalog/bindings/audio.lm2#L5111):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframe64gen_print(_q := input__q)
+  audio\dsp\liquid_dsp\dsssframe64gen_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -601,10 +601,10 @@
 
   копировать object
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframe64sync_copy`](../../docs/core_catalog/bindings/audio.lm2#L5201):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframe64sync_copy(q_orig := input_q_orig)
+  audio\dsp\liquid_dsp\dsssframe64sync_copy(input_q_orig)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -617,10 +617,10 @@
 
   создать object dsssframe64sync _context: пользовательский object данных, передаваемый в callback
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframe64sync_create`](../../docs/core_catalog/bindings/audio.lm2#L16521):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframe64sync_create(_callback := input__callback; _userdata := input__userdata)
+  audio\dsp\liquid_dsp\dsssframe64sync_create(input__callback input__userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -633,10 +633,10 @@
 
   уничтожить object синхронизатора frame, освободив всю внутреннюю memory
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframe64sync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5168):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframe64sync_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\dsssframe64sync_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -649,10 +649,10 @@
 
   выполнить синхронизатор frame
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframe64sync_execute`](../../docs/core_catalog/bindings/audio.lm2#L13593):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframe64sync_execute(_q := input__q; _buf := input__buf; _buf_len := input__buf_len)
+  audio\dsp\liquid_dsp\dsssframe64sync_execute(input__q input__buf input__buf_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -665,10 +665,10 @@
 
   получить статистику данных frame
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframe64sync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L5142):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframe64sync_get_framedatastats(_q := input__q)
+  audio\dsp\liquid_dsp\dsssframe64sync_get_framedatastats(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -681,10 +681,10 @@
 
   получить диапазон поиска offset несущей [радианы/выборка]
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframe64sync_get_range`](../../docs/core_catalog/bindings/audio.lm2#L5152):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframe64sync_get_range(_q := input__q)
+  audio\dsp\liquid_dsp\dsssframe64sync_get_range(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -697,10 +697,10 @@
 
   получить порог обнаружения
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframe64sync_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L5158):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframe64sync_get_threshold(_q := input__q)
+  audio\dsp\liquid_dsp\dsssframe64sync_get_threshold(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -711,10 +711,10 @@
 
 - [`audio\dsp\dsssframe64sync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L5173)
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframe64sync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L5173):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframe64sync_is_frame_open(_q := input__q)
+  audio\dsp\liquid_dsp\dsssframe64sync_is_frame_open(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -727,10 +727,10 @@
 
   распечатать внутренности object синхронизатора frame
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframe64sync_print`](../../docs/core_catalog/bindings/audio.lm2#L5179):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframe64sync_print(_q := input__q)
+  audio\dsp\liquid_dsp\dsssframe64sync_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -743,10 +743,10 @@
 
   сбросить object синхронизатора frame
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframe64sync_reset`](../../docs/core_catalog/bindings/audio.lm2#L5185):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframe64sync_reset(_q := input__q)
+  audio\dsp\liquid_dsp\dsssframe64sync_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -759,10 +759,10 @@
 
   сбросить статистику данных frame
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframe64sync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L5191):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframe64sync_reset_framedatastats(_q := input__q)
+  audio\dsp\liquid_dsp\dsssframe64sync_reset_framedatastats(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -775,10 +775,10 @@
 
   установить callback
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframe64sync_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L13540):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframe64sync_set_callback(_q := input__q; _callback := input__callback)
+  audio\dsp\liquid_dsp\dsssframe64sync_set_callback(input__q input__callback)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -791,10 +791,10 @@
 
   установить пользовательское field данных (context)
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframe64sync_set_context`](../../docs/core_catalog/bindings/audio.lm2#L13578):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframe64sync_set_context(_q := input__q; _context := input__context)
+  audio\dsp\liquid_dsp\dsssframe64sync_set_context(input__q input__context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -807,10 +807,10 @@
 
   установить диапазон поиска offset несущей
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframe64sync_set_range`](../../docs/core_catalog/bindings/audio.lm2#L13553):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframe64sync_set_range(_q := input__q; _dphi_max := input__dphi_max)
+  audio\dsp\liquid_dsp\dsssframe64sync_set_range(input__q input__dphi_max)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -823,10 +823,10 @@
 
   установить порог обнаружения
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframe64sync_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L13565):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframe64sync_set_threshold(_q := input__q; _threshold := input__threshold)
+  audio\dsp\liquid_dsp\dsssframe64sync_set_threshold(input__q input__threshold)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -839,10 +839,10 @@
 
   собрать frame из array данных
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L13610):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframegen_assemble(_q := input__q; _header := input__header; _payload := input__payload; _payload_len := input__payload_len)
+  audio\dsp\liquid_dsp\dsssframegen_assemble(input__q input__header input__payload input__payload_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -853,10 +853,10 @@
 
 - [`audio\dsp\dsssframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L29650)
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L29650):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframegen_create(_props := input__props)
+  audio\dsp\liquid_dsp\dsssframegen_create(input__props)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -867,10 +867,10 @@
 
 - [`audio\dsp\dsssframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5211)
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5211):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframegen_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\dsssframegen_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -881,10 +881,10 @@
 
 - [`audio\dsp\dsssframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L5230)
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L5230):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframegen_getframelen(_q := input__q)
+  audio\dsp\liquid_dsp\dsssframegen_getframelen(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -895,10 +895,10 @@
 
 - [`audio\dsp\dsssframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L13622)
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L13622):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframegen_getprops(_q := input__q; _props := input__props)
+  audio\dsp\liquid_dsp\dsssframegen_getprops(input__q input__props)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -909,10 +909,10 @@
 
 - [`audio\dsp\dsssframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L5216)
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L5216):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframegen_is_assembled(_q := input__q)
+  audio\dsp\liquid_dsp\dsssframegen_is_assembled(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -923,10 +923,10 @@
 
 - [`audio\dsp\dsssframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L5221)
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L5221):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframegen_reset(_q := input__q)
+  audio\dsp\liquid_dsp\dsssframegen_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -937,10 +937,10 @@
 
 - [`audio\dsp\dsssframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L13660)
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L13660):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframegen_set_header_len(_q := input__q; _len := input__len)
+  audio\dsp\liquid_dsp\dsssframegen_set_header_len(input__q input__len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -951,10 +951,10 @@
 
 - [`audio\dsp\dsssframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L13628)
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L13628):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframegen_set_header_props(_q := input__q; _props := input__props)
+  audio\dsp\liquid_dsp\dsssframegen_set_header_props(input__q input__props)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -965,10 +965,10 @@
 
 - [`audio\dsp\dsssframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L13634)
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L13634):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframegen_setprops(_q := input__q; _props := input__props)
+  audio\dsp\liquid_dsp\dsssframegen_setprops(input__q input__props)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -979,10 +979,10 @@
 
 - [`audio\dsp\dsssframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L13648)
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L13648):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframegen_write_samples(_q := input__q; _buffer := input__buffer; _buffer_len := input__buffer_len)
+  audio\dsp\liquid_dsp\dsssframegen_write_samples(input__q input__buffer input__buffer_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -993,10 +993,10 @@
 
 - [`audio\dsp\dsssframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L16532)
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L16532):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframesync_create(_callback := input__callback; _userdata := input__userdata)
+  audio\dsp\liquid_dsp\dsssframesync_create(input__callback input__userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1007,10 +1007,10 @@
 
 - [`audio\dsp\dsssframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L5249)
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L5249):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframesync_debug_disable(_q := input__q)
+  audio\dsp\liquid_dsp\dsssframesync_debug_disable(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1021,10 +1021,10 @@
 
 - [`audio\dsp\dsssframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L5254)
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L5254):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframesync_debug_enable(_q := input__q)
+  audio\dsp\liquid_dsp\dsssframesync_debug_enable(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1035,10 +1035,10 @@
 
 - [`audio\dsp\dsssframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L13672)
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L13672):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframesync_debug_print(_q := input__q; _filename := input__filename)
+  audio\dsp\liquid_dsp\dsssframesync_debug_print(input__q input__filename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1049,10 +1049,10 @@
 
 - [`audio\dsp\dsssframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L13684)
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L13684):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframesync_decode_header_soft(_q := input__q; _soft := input__soft)
+  audio\dsp\liquid_dsp\dsssframesync_decode_header_soft(input__q input__soft)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1063,10 +1063,10 @@
 
 - [`audio\dsp\dsssframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L13690)
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L13690):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframesync_decode_payload_soft(_q := input__q; _soft := input__soft)
+  audio\dsp\liquid_dsp\dsssframesync_decode_payload_soft(input__q input__soft)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1077,10 +1077,10 @@
 
 - [`audio\dsp\dsssframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5259)
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5259):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframesync_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\dsssframesync_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1091,10 +1091,10 @@
 
 - [`audio\dsp\dsssframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L13716)
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L13716):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframesync_execute(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\dsssframesync_execute(input__q input__x input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1105,10 +1105,10 @@
 
 - [`audio\dsp\dsssframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L5240)
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L5240):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframesync_get_framedatastats(_q := input__q)
+  audio\dsp\liquid_dsp\dsssframesync_get_framedatastats(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1119,10 +1119,10 @@
 
 - [`audio\dsp\dsssframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L5264)
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L5264):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframesync_is_frame_open(_q := input__q)
+  audio\dsp\liquid_dsp\dsssframesync_is_frame_open(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1133,10 +1133,10 @@
 
 - [`audio\dsp\dsssframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L5269)
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L5269):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframesync_print(_q := input__q)
+  audio\dsp\liquid_dsp\dsssframesync_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1147,10 +1147,10 @@
 
 - [`audio\dsp\dsssframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L5274)
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L5274):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframesync_reset(_q := input__q)
+  audio\dsp\liquid_dsp\dsssframesync_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1161,10 +1161,10 @@
 
 - [`audio\dsp\dsssframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L5279)
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L5279):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframesync_reset_framedatastats(_q := input__q)
+  audio\dsp\liquid_dsp\dsssframesync_reset_framedatastats(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1175,10 +1175,10 @@
 
 - [`audio\dsp\dsssframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L13728)
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L13728):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframesync_set_header_len(_q := input__q; _len := input__len)
+  audio\dsp\liquid_dsp\dsssframesync_set_header_len(input__q input__len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1189,10 +1189,10 @@
 
 - [`audio\dsp\dsssframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L13702)
 
-  **Форма вызова:**
+  **Форма вызова [`dsssframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L13702):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframesync_set_header_props(_q := input__q; _props := input__props)
+  audio\dsp\liquid_dsp\dsssframesync_set_header_props(input__q input__props)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1205,10 +1205,10 @@
 
   собрать frame из array данных
 
-  **Форма вызова:**
+  **Форма вызова [`flexframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L16268):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframegen_assemble(_q := input__q; _header := input__header; _payload := input__payload; _payload_len := input__payload_len)
+  audio\dsp\liquid_dsp\flexframegen_assemble(input__q input__header input__payload input__payload_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1221,10 +1221,10 @@
 
   создать object flexframegen
 
-  **Форма вызова:**
+  **Форма вызова [`flexframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L29670):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframegen_create(_props := input__props)
+  audio\dsp\liquid_dsp\flexframegen_create(input__props)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1237,10 +1237,10 @@
 
   уничтожить object flexframegen
 
-  **Форма вызова:**
+  **Форма вызова [`flexframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6639):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframegen_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\flexframegen_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1253,10 +1253,10 @@
 
   получить длину собранной рамы (образцы)
 
-  **Форма вызова:**
+  **Форма вызова [`flexframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L6667):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframegen_getframelen(_q := input__q)
+  audio\dsp\liquid_dsp\flexframegen_getframelen(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1269,10 +1269,10 @@
 
   получить свойства фрейма
 
-  **Форма вызова:**
+  **Форма вызова [`flexframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L16281):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframegen_getprops(_q := input__q; _props := input__props)
+  audio\dsp\liquid_dsp\flexframegen_getprops(input__q input__props)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1285,10 +1285,10 @@
 
   flag возврата, указывающий, собрана рама или нет.
 
-  **Форма вызова:**
+  **Форма вызова [`flexframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L6645):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframegen_is_assembled(_q := input__q)
+  audio\dsp\liquid_dsp\flexframegen_is_assembled(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1301,10 +1301,10 @@
 
   Распечатать внутренности object flexframegen
 
-  **Форма вызова:**
+  **Форма вызова [`flexframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L6651):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframegen_print(_q := input__q)
+  audio\dsp\liquid_dsp\flexframegen_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1317,10 +1317,10 @@
 
   сбросить внутренние параметры object flexframegen
 
-  **Форма вызова:**
+  **Форма вызова [`flexframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L6657):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframegen_reset(_q := input__q)
+  audio\dsp\liquid_dsp\flexframegen_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1333,10 +1333,10 @@
 
   установить длину определяемой пользователем части заголовка
 
-  **Форма вызова:**
+  **Форма вызова [`flexframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L16324):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframegen_set_header_len(_q := input__q; _len := input__len)
+  audio\dsp\liquid_dsp\flexframegen_set_header_len(input__q input__len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1349,10 +1349,10 @@
 
   установить свойства для раздела заголовка
 
-  **Форма вызова:**
+  **Форма вызова [`flexframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L16288):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframegen_set_header_props(_q := input__q; _props := input__props)
+  audio\dsp\liquid_dsp\flexframegen_set_header_props(input__q input__props)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1365,10 +1365,10 @@
 
   установить свойства фрейма
 
-  **Форма вызова:**
+  **Форма вызова [`flexframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L16295):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframegen_setprops(_q := input__q; _props := input__props)
+  audio\dsp\liquid_dsp\flexframegen_setprops(input__q input__props)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1381,10 +1381,10 @@
 
   записывать образцы собранного frame, по два образца за раз, возвращая '1', когда frame завершен, и '0' в противном случае. В buffer будут записаны нули, если frame не собран
 
-  **Форма вызова:**
+  **Форма вызова [`flexframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L16311):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframegen_write_samples(_q := input__q; _buffer := input__buffer; _buffer_len := input__buffer_len)
+  audio\dsp\liquid_dsp\flexframegen_write_samples(input__q input__buffer input__buffer_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1395,10 +1395,10 @@
 
 - [`audio\dsp\flexframegenprops_init_default`](../../docs/core_catalog/bindings/audio.lm2#L29660)
 
-  **Форма вызова:**
+  **Форма вызова [`flexframegenprops_init_default`](../../docs/core_catalog/bindings/audio.lm2#L29660):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframegenprops_init_default(_fgprops := input__fgprops)
+  audio\dsp\liquid_dsp\flexframegenprops_init_default(input__fgprops)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1411,10 +1411,10 @@
 
   создать object flexframesync
 
-  **Форма вызова:**
+  **Форма вызова [`flexframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L16544):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframesync_create(_callback := input__callback; _userdata := input__userdata)
+  audio\dsp\liquid_dsp\flexframesync_create(input__callback input__userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1427,10 +1427,10 @@
 
   Отключить возможности отладки
 
-  **Форма вызова:**
+  **Форма вызова [`flexframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L6688):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframesync_debug_disable(_q := input__q)
+  audio\dsp\liquid_dsp\flexframesync_debug_disable(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1443,10 +1443,10 @@
 
   Включить возможности отладки
 
-  **Форма вызова:**
+  **Форма вызова [`flexframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L6694):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframesync_debug_enable(_q := input__q)
+  audio\dsp\liquid_dsp\flexframesync_debug_enable(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1459,10 +1459,10 @@
 
   Экспорт отладки в конкретный файл
 
-  **Форма вызова:**
+  **Форма вызова [`flexframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L16337):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframesync_debug_print(_q := input__q; _filename := input__filename)
+  audio\dsp\liquid_dsp\flexframesync_debug_print(input__q input__filename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1475,10 +1475,10 @@
 
   включить или отключить мягкое декодирование заголовка
 
-  **Форма вызова:**
+  **Форма вызова [`flexframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L16350):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframesync_decode_header_soft(_q := input__q; _soft := input__soft)
+  audio\dsp\liquid_dsp\flexframesync_decode_header_soft(input__q input__soft)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1491,10 +1491,10 @@
 
   включить или отключить мягкое декодирование payload
 
-  **Форма вызова:**
+  **Форма вызова [`flexframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L16357):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframesync_decode_payload_soft(_q := input__q; _soft := input__soft)
+  audio\dsp\liquid_dsp\flexframesync_decode_payload_soft(input__q input__soft)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1507,10 +1507,10 @@
 
   уничтожить синхронизатор frame
 
-  **Форма вызова:**
+  **Форма вызова [`flexframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6700):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframesync_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\flexframesync_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1523,10 +1523,10 @@
 
   проталкивать образцы через синхронизатор frame
 
-  **Форма вызова:**
+  **Форма вызова [`flexframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L16385):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframesync_execute(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\flexframesync_execute(input__q input__x input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1539,10 +1539,10 @@
 
   Получить статистику данных frame
 
-  **Форма вызова:**
+  **Форма вызова [`flexframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6678):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframesync_get_framedatastats(_q := input__q)
+  audio\dsp\liquid_dsp\flexframesync_get_framedatastats(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1555,10 +1555,10 @@
 
   frame обнаружен?
 
-  **Форма вызова:**
+  **Форма вызова [`flexframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L6706):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframesync_is_frame_open(_q := input__q)
+  audio\dsp\liquid_dsp\flexframesync_is_frame_open(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1571,10 +1571,10 @@
 
   внутренние свойства синхронизатора frame печати
 
-  **Форма вызова:**
+  **Форма вызова [`flexframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L6712):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframesync_print(_q := input__q)
+  audio\dsp\liquid_dsp\flexframesync_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1587,10 +1587,10 @@
 
   сбросить внутреннее состояние синхронизатора frame
 
-  **Форма вызова:**
+  **Форма вызова [`flexframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L6718):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframesync_reset(_q := input__q)
+  audio\dsp\liquid_dsp\flexframesync_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1603,10 +1603,10 @@
 
   Сбросить статистику данных frame
 
-  **Форма вызова:**
+  **Форма вызова [`flexframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6724):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframesync_reset_framedatastats(_q := input__q)
+  audio\dsp\liquid_dsp\flexframesync_reset_framedatastats(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1619,10 +1619,10 @@
 
   изменить длину пользовательского региона в заголовке
 
-  **Форма вызова:**
+  **Форма вызова [`flexframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L16398):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframesync_set_header_len(_q := input__q; _len := input__len)
+  audio\dsp\liquid_dsp\flexframesync_set_header_len(input__q input__len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1635,10 +1635,10 @@
 
   установить свойства для раздела заголовка
 
-  **Форма вызова:**
+  **Форма вызова [`flexframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L16370):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframesync_set_header_props(_q := input__q; _props := input__props)
+  audio\dsp\liquid_dsp\flexframesync_set_header_props(input__q input__props)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1651,10 +1651,10 @@
 
   Распечатать object FrameDataStats
 
-  **Форма вызова:**
+  **Форма вызова [`framedatastats_print`](../../docs/core_catalog/bindings/audio.lm2#L29681):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framedatastats_print(_stats := input__stats)
+  audio\dsp\liquid_dsp\framedatastats_print(input__stats)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1667,10 +1667,10 @@
 
   сбросить object FrameDataStats
 
-  **Форма вызова:**
+  **Форма вызова [`framedatastats_reset`](../../docs/core_catalog/bindings/audio.lm2#L29687):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framedatastats_reset(_stats := input__stats)
+  audio\dsp\liquid_dsp\framedatastats_reset(input__stats)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1683,10 +1683,10 @@
 
   Копировать object генератора frame
 
-  **Форма вызова:**
+  **Форма вызова [`framegen64_copy`](../../docs/core_catalog/bindings/audio.lm2#L6735):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framegen64_copy(_q := input__q)
+  audio\dsp\liquid_dsp\framegen64_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1699,7 +1699,7 @@
 
   Создать генератор frame
 
-  **Форма вызова:** Объявление f() в C99 не задаёт требования к argument
+  **Форма вызова `framegen64_create`:** Объявление f() в C99 не задаёт требования к argument
 
   Источник: [liquid.h:6064](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6064) · [liquid.h:6065](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6065)
 
@@ -1709,10 +1709,10 @@
 
   Уничтожить генератор frame, освободив всю внутреннюю memory
 
-  **Форма вызова:**
+  **Форма вызова [`framegen64_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6745):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framegen64_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\framegen64_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1725,10 +1725,10 @@
 
   Сгенерировать frame с учетом входного заголовка и field payload.
 
-  **Форма вызова:**
+  **Форма вызова [`framegen64_execute`](../../docs/core_catalog/bindings/audio.lm2#L16415):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framegen64_execute(_q := input__q; _header := input__header; _payload := input__payload; _frame := input__frame)
+  audio\dsp\liquid_dsp\framegen64_execute(input__q input__header input__payload input__frame)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1741,10 +1741,10 @@
 
   внутренние свойства генератора рамок печати
 
-  **Форма вызова:**
+  **Форма вызова [`framegen64_print`](../../docs/core_catalog/bindings/audio.lm2#L6751):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framegen64_print(_q := input__q)
+  audio\dsp\liquid_dsp\framegen64_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1757,10 +1757,10 @@
 
   Копировать object синхронизатора frame
 
-  **Форма вызова:**
+  **Форма вызова [`framesync64_copy`](../../docs/core_catalog/bindings/audio.lm2#L6762):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesync64_copy(_q := input__q)
+  audio\dsp\liquid_dsp\framesync64_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1773,10 +1773,10 @@
 
   создать object framesync64
 
-  **Форма вызова:**
+  **Форма вызова [`framesync64_create`](../../docs/core_catalog/bindings/audio.lm2#L16556):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesync64_create(_callback := input__callback; _userdata := input__userdata)
+  audio\dsp\liquid_dsp\framesync64_create(input__callback input__userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1789,10 +1789,10 @@
 
   устарело: отключить отладку
 
-  **Форма вызова:**
+  **Форма вызова [`framesync64_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L6808):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesync64_debug_disable(_q := input__q)
+  audio\dsp\liquid_dsp\framesync64_debug_disable(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1805,10 +1805,10 @@
 
   устарело: включить отладку
 
-  **Форма вызова:**
+  **Форма вызова [`framesync64_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L6814):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesync64_debug_enable(_q := input__q)
+  audio\dsp\liquid_dsp\framesync64_debug_enable(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1821,10 +1821,10 @@
 
   устарело: печатать отладочную информацию
 
-  **Форма вызова:**
+  **Форма вызова [`framesync64_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L16441):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesync64_debug_print(_q := input__q; _filename := input__filename)
+  audio\dsp\liquid_dsp\framesync64_debug_print(input__q input__filename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1837,10 +1837,10 @@
 
   Уничтожить синхронизатор frame, освободив всю внутреннюю memory
 
-  **Форма вызова:**
+  **Форма вызова [`framesync64_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6820):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesync64_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\framesync64_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1853,10 +1853,10 @@
 
   Пропускайте образцы через синхронизатор frame
 
-  **Форма вызова:**
+  **Форма вызова [`framesync64_execute`](../../docs/core_catalog/bindings/audio.lm2#L16508):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesync64_execute(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\framesync64_execute(input__q input__x input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1869,10 +1869,10 @@
 
   получить имя последнего записанного файла
 
-  **Форма вызова:**
+  **Форма вызова [`framesync64_get_filename`](../../docs/core_catalog/bindings/audio.lm2#L6782):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesync64_get_filename(_q := input__q)
+  audio\dsp\liquid_dsp\framesync64_get_filename(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1885,10 +1885,10 @@
 
   Получить статистику данных frame
 
-  **Форма вызова:**
+  **Форма вызова [`framesync64_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6772):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesync64_get_framedatastats(_q := input__q)
+  audio\dsp\liquid_dsp\framesync64_get_framedatastats(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1901,10 +1901,10 @@
 
   получить количество экспортированных файлов
 
-  **Форма вызова:**
+  **Форма вызова [`framesync64_get_num_files_exported`](../../docs/core_catalog/bindings/audio.lm2#L6848):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesync64_get_num_files_exported(_q := input__q)
+  audio\dsp\liquid_dsp\framesync64_get_num_files_exported(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1917,10 +1917,10 @@
 
   получить префикс для экспорта файлов отладки
 
-  **Форма вызова:**
+  **Форма вызова [`framesync64_get_prefix`](../../docs/core_catalog/bindings/audio.lm2#L6788):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesync64_get_prefix(_q := input__q)
+  audio\dsp\liquid_dsp\framesync64_get_prefix(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1933,10 +1933,10 @@
 
   Получить порог обнаружения frame
 
-  **Форма вызова:**
+  **Форма вызова [`framesync64_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L6798):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesync64_get_threshold(_q := input__q)
+  audio\dsp\liquid_dsp\framesync64_get_threshold(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1949,10 +1949,10 @@
 
   Печать внутренних свойств синхронизатора frame
 
-  **Форма вызова:**
+  **Форма вызова [`framesync64_print`](../../docs/core_catalog/bindings/audio.lm2#L6826):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesync64_print(_q := input__q)
+  audio\dsp\liquid_dsp\framesync64_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1965,10 +1965,10 @@
 
   Сброс внутреннего состояния кадрового синхронизатора
 
-  **Форма вызова:**
+  **Форма вызова [`framesync64_reset`](../../docs/core_catalog/bindings/audio.lm2#L6832):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesync64_reset(_q := input__q)
+  audio\dsp\liquid_dsp\framesync64_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1981,10 +1981,10 @@
 
   Сбросить статистику данных frame
 
-  **Форма вызова:**
+  **Форма вызова [`framesync64_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6838):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesync64_reset_framedatastats(_q := input__q)
+  audio\dsp\liquid_dsp\framesync64_reset_framedatastats(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1997,10 +1997,10 @@
 
   Установите callback
 
-  **Форма вызова:**
+  **Форма вызова [`framesync64_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L16428):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesync64_set_callback(_q := input__q; _callback := input__callback)
+  audio\dsp\liquid_dsp\framesync64_set_callback(input__q input__callback)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2013,10 +2013,10 @@
 
   установить префикс для экспорта файлов отладки, по умолчанию: "framesync64"
 
-  **Форма вызова:**
+  **Форма вызова [`framesync64_set_prefix`](../../docs/core_catalog/bindings/audio.lm2#L16453):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesync64_set_prefix(_q := input__q; _prefix := input__prefix)
+  audio\dsp\liquid_dsp\framesync64_set_prefix(input__q input__prefix)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2029,10 +2029,10 @@
 
   Установите диапазон обнаружения offset несущей частоты. Это позволяет обнаруживать и захватывать frame в более широком или узком диапазоне offset частоты. Увеличение этого значения позволяет получить большее offset, но с более высокими вычислительными затратами и потенциально более высоким уровнем ложных тревог.
 
-  **Форма вызова:**
+  **Форма вызова [`framesync64_set_range`](../../docs/core_catalog/bindings/audio.lm2#L16468):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesync64_set_range(_q := input__q; _range := input__range)
+  audio\dsp\liquid_dsp\framesync64_set_range(input__q input__range)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2045,10 +2045,10 @@
 
   Установить порог обнаружения frame
 
-  **Форма вызова:**
+  **Форма вызова [`framesync64_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L16480):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesync64_set_threshold(_q := input__q; _threshold := input__threshold)
+  audio\dsp\liquid_dsp\framesync64_set_threshold(input__q input__threshold)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2061,10 +2061,10 @@
 
   Установите пользовательское field данных
 
-  **Форма вызова:**
+  **Форма вызова [`framesync64_set_userdata`](../../docs/core_catalog/bindings/audio.lm2#L16493):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesync64_set_userdata(_q := input__q; _userdata := input__userdata)
+  audio\dsp\liquid_dsp\framesync64_set_userdata(input__q input__userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2077,10 +2077,10 @@
 
   инициализировать object Framesyncstats по умолчанию
 
-  **Форма вызова:**
+  **Форма вызова [`framesyncstats_init_default`](../../docs/core_catalog/bindings/audio.lm2#L29698):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesyncstats_init_default(_stats := input__stats)
+  audio\dsp\liquid_dsp\framesyncstats_init_default(input__stats)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2093,10 +2093,10 @@
 
   распечатать object Framesyncstats
 
-  **Форма вызова:**
+  **Форма вызова [`framesyncstats_print`](../../docs/core_catalog/bindings/audio.lm2#L29704):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesyncstats_print(_stats := input__stats)
+  audio\dsp\liquid_dsp\framesyncstats_print(input__stats)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2121,10 +2121,10 @@
 
   Собрать frame из array данных (pointer NULL будут использовать случайные данные)
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmflexframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L19447):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframegen_assemble(_q := input__q; _header := input__header; _payload := input__payload; _payload_len := input__payload_len)
+  audio\dsp\liquid_dsp\ofdmflexframegen_assemble(input__q input__header input__payload input__payload_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2137,10 +2137,10 @@
 
   Создайте object генератора гибкого кадрирования OFDM.
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmflexframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L29269):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframegen_create(_M := input__M; _cp_len := input__cp_len; _taper_len := input__taper_len; _p := input__p; _fgprops := input__fgprops)
+  audio\dsp\liquid_dsp\ofdmflexframegen_create(input__M input__cp_len input__taper_len input__p input__fgprops)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2153,10 +2153,10 @@
 
   Уничтожить object ofdmflexframegen
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmflexframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8742):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframegen_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\ofdmflexframegen_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2169,10 +2169,10 @@
 
   Получить длину frame (символы)
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmflexframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L8770):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframegen_getframelen(_q := input__q)
+  audio\dsp\liquid_dsp\ofdmflexframegen_getframelen(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2185,10 +2185,10 @@
 
   Получить свойства генератора frame
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmflexframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L19475):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframegen_getprops(_q := input__q; _props := input__props)
+  audio\dsp\liquid_dsp\ofdmflexframegen_getprops(input__q input__props)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2201,10 +2201,10 @@
 
   flag возврата, указывающий, собран ли в данный момент frame.
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmflexframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L8748):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframegen_is_assembled(_q := input__q)
+  audio\dsp\liquid_dsp\ofdmflexframegen_is_assembled(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2217,10 +2217,10 @@
 
   Печать parameter, свойств и т. д.
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmflexframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L8754):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframegen_print(_q := input__q)
+  audio\dsp\liquid_dsp\ofdmflexframegen_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2233,10 +2233,10 @@
 
   Сброс внутренних свойств object dmflexframegen
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmflexframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L8760):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframegen_reset(_q := input__q)
+  audio\dsp\liquid_dsp\ofdmflexframegen_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2249,10 +2249,10 @@
 
   Установить длину заголовка, определяемую пользователем
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmflexframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L19502):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframegen_set_header_len(_q := input__q; _len := input__len)
+  audio\dsp\liquid_dsp\ofdmflexframegen_set_header_len(input__q input__len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2265,10 +2265,10 @@
 
   Установите пользовательские свойства заголовка
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmflexframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L19482):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframegen_set_header_props(_q := input__q; _props := input__props)
+  audio\dsp\liquid_dsp\ofdmflexframegen_set_header_props(input__q input__props)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2281,10 +2281,10 @@
 
   Установить свойства генератора frame
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmflexframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L19489):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframegen_setprops(_q := input__q; _props := input__props)
+  audio\dsp\liquid_dsp\ofdmflexframegen_setprops(input__q input__props)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2297,10 +2297,10 @@
 
   Напишите образцы собранного каркаса.
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmflexframegen_write`](../../docs/core_catalog/bindings/audio.lm2#L19462):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframegen_write(_q := input__q; _buf := input__buf; _buf_len := input__buf_len)
+  audio\dsp\liquid_dsp\ofdmflexframegen_write(input__q input__buf input__buf_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2311,10 +2311,10 @@
 
 - [`audio\dsp\ofdmflexframegenprops_init_default`](../../docs/core_catalog/bindings/audio.lm2#L29735)
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmflexframegenprops_init_default`](../../docs/core_catalog/bindings/audio.lm2#L29735):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframegenprops_init_default(_props := input__props)
+  audio\dsp\liquid_dsp\ofdmflexframegenprops_init_default(input__props)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2327,10 +2327,10 @@
 
   создать object синхронизатора гибкого кадрирования OFDM
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmflexframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L29307):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframesync_create(_M := input__M; _cp_len := input__cp_len; _taper_len := input__taper_len; _p := input__p; _callback := input__callback; _userdata := input__userdata)
+  audio\dsp\liquid_dsp\ofdmflexframesync_create(input__M input__cp_len input__taper_len input__p input__callback input__userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2343,10 +2343,10 @@
 
   Отключить отладку object синхронизатора frame
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmflexframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L8807):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframesync_debug_disable(_q := input__q)
+  audio\dsp\liquid_dsp\ofdmflexframesync_debug_disable(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2359,10 +2359,10 @@
 
   Включить отладку object синхронизатора frame
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmflexframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L8813):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframesync_debug_enable(_q := input__q)
+  audio\dsp\liquid_dsp\ofdmflexframesync_debug_enable(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2375,10 +2375,10 @@
 
   Экспорт данных отладки в файл
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmflexframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L19528):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframesync_debug_print(_q := input__q; _filename := input__filename)
+  audio\dsp\liquid_dsp\ofdmflexframesync_debug_print(input__q input__filename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2391,10 +2391,10 @@
 
   field заголовка декодирования (декодирование с мягким решением)
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmflexframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L19554):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframesync_decode_header_soft(_q := input__q; _soft := input__soft)
+  audio\dsp\liquid_dsp\ofdmflexframesync_decode_header_soft(input__q input__soft)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2407,10 +2407,10 @@
 
   field payload декодирования (декодирование с мягким решением)
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmflexframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L19561):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframesync_decode_payload_soft(_q := input__q; _soft := input__soft)
+  audio\dsp\liquid_dsp\ofdmflexframesync_decode_payload_soft(input__q input__soft)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2423,10 +2423,10 @@
 
   Уничтожить object ofdmflexframesync
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmflexframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8819):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframesync_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\ofdmflexframesync_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2439,10 +2439,10 @@
 
   Обработка блока выборок через синхронизатор frame
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmflexframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L19589):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframesync_execute(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\ofdmflexframesync_execute(input__q input__x input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2455,10 +2455,10 @@
 
   запросить полученную оценку offset несущей
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmflexframesync_get_cfo`](../../docs/core_catalog/bindings/audio.lm2#L8791):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframesync_get_cfo(_q := input__q)
+  audio\dsp\liquid_dsp\ofdmflexframesync_get_cfo(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2471,10 +2471,10 @@
 
   Получить статистику данных frame
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmflexframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8781):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframesync_get_framedatastats(_q := input__q)
+  audio\dsp\liquid_dsp\ofdmflexframesync_get_framedatastats(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2487,10 +2487,10 @@
 
   запросить индикацию уровня полученного сигнала
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmflexframesync_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L8797):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframesync_get_rssi(_q := input__q)
+  audio\dsp\liquid_dsp\ofdmflexframesync_get_rssi(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2503,10 +2503,10 @@
 
   flag возврата, указывающий, является ли frame "open" (активно принимается)
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmflexframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L8825):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframesync_is_frame_open(_q := input__q)
+  audio\dsp\liquid_dsp\ofdmflexframesync_is_frame_open(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2519,10 +2519,10 @@
 
   Печать parameter, свойств и т. д.
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmflexframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L8831):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframesync_print(_q := input__q)
+  audio\dsp\liquid_dsp\ofdmflexframesync_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2535,10 +2535,10 @@
 
   Сбросить внутреннее состояние object синхронизатора frame
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmflexframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L8837):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframesync_reset(_q := input__q)
+  audio\dsp\liquid_dsp\ofdmflexframesync_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2551,10 +2551,10 @@
 
   Сбросить статистику данных frame
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmflexframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8843):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframesync_reset_framedatastats(_q := input__q)
+  audio\dsp\liquid_dsp\ofdmflexframesync_reset_framedatastats(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2567,10 +2567,10 @@
 
   Установите пользовательскую callback
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmflexframesync_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L19515):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframesync_set_callback(_q := input__q; _callback := input__callback)
+  audio\dsp\liquid_dsp\ofdmflexframesync_set_callback(input__q input__callback)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2583,10 +2583,10 @@
 
   установить полученную оценку offset несущей
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmflexframesync_set_cfo`](../../docs/core_catalog/bindings/audio.lm2#L19541):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframesync_set_cfo(_q := input__q; _cfo := input__cfo)
+  audio\dsp\liquid_dsp\ofdmflexframesync_set_cfo(input__q input__cfo)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2599,10 +2599,10 @@
 
   Установить длину заголовка, определяемую пользователем
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmflexframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L19615):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframesync_set_header_len(_q := input__q; _len := input__len)
+  audio\dsp\liquid_dsp\ofdmflexframesync_set_header_len(input__q input__len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2615,10 +2615,10 @@
 
   Установите пользовательские свойства заголовка
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmflexframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L19602):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframesync_set_header_props(_q := input__q; _props := input__props)
+  audio\dsp\liquid_dsp\ofdmflexframesync_set_header_props(input__q input__props)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2631,10 +2631,10 @@
 
   Установите пользовательское field данных
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmflexframesync_set_userdata`](../../docs/core_catalog/bindings/audio.lm2#L19574):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframesync_set_userdata(_q := input__q; _userdata := input__userdata)
+  audio\dsp\liquid_dsp\ofdmflexframesync_set_userdata(input__q input__userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2647,10 +2647,10 @@
 
   инициализировать распределение поднесущих по умолчанию
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmframe_init_default_sctype`](../../docs/core_catalog/bindings/audio.lm2#L27330):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframe_init_default_sctype(_M := input__M; _p := input__p)
+  audio\dsp\liquid_dsp\ofdmframe_init_default_sctype(input__M input__p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2663,10 +2663,10 @@
 
   инициализировать распределение поднесущих по умолчанию
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmframe_init_sctype_range`](../../docs/core_catalog/bindings/audio.lm2#L27638):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframe_init_sctype_range(_M := input__M; _f0 := input__f0; _f1 := input__f1; _p := input__p)
+  audio\dsp\liquid_dsp\ofdmframe_init_sctype_range(input__M input__f0 input__f1 input__p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2679,10 +2679,10 @@
 
   вывести распределение поднесущих на экран
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmframe_print_sctype`](../../docs/core_catalog/bindings/audio.lm2#L18354):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframe_print_sctype(_p := input__p; _M := input__M)
+  audio\dsp\liquid_dsp\ofdmframe_print_sctype(input__p input__M)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2695,10 +2695,10 @@
 
   проверить type поднесущей (подсчитать количество нулевых, пилотных поднесущих и поднесущих данных в распределении)
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmframe_validate_sctype`](../../docs/core_catalog/bindings/audio.lm2#L18397):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframe_validate_sctype(_p := input__p; _M := input__M; _M_null := input__M_null; _M_pilot := input__M_pilot; _M_data := input__M_data)
+  audio\dsp\liquid_dsp\ofdmframe_validate_sctype(input__p input__M input__M_null input__M_pilot input__M_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2711,10 +2711,10 @@
 
   Создайте object генератора кадра OFDM.
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L29286):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframegen_create(_M := input__M; _cp_len := input__cp_len; _taper_len := input__taper_len; _p := input__p)
+  audio\dsp\liquid_dsp\ofdmframegen_create(input__M input__cp_len input__taper_len input__p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2727,10 +2727,10 @@
 
   Уничтожить object генератора кадров OFDM
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8854):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframegen_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\ofdmframegen_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2743,10 +2743,10 @@
 
   Распечатать object генератора кадров OFDM на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L8860):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframegen_print(_q := input__q)
+  audio\dsp\liquid_dsp\ofdmframegen_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2759,10 +2759,10 @@
 
   Сбросить внутренние параметры object
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L8866):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframegen_reset(_q := input__q)
+  audio\dsp\liquid_dsp\ofdmframegen_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2775,10 +2775,10 @@
 
   Запишите первый символ S0.
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmframegen_write_S0a`](../../docs/core_catalog/bindings/audio.lm2#L19640):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframegen_write_S0a(_q := input__q; _y := input__y)
+  audio\dsp\liquid_dsp\ofdmframegen_write_S0a(input__q input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2791,10 +2791,10 @@
 
   Записать второй символ S0 в output buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmframegen_write_S0b`](../../docs/core_catalog/bindings/audio.lm2#L19647):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframegen_write_S0b(_q := input__q; _y := input__y)
+  audio\dsp\liquid_dsp\ofdmframegen_write_S0b(input__q input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2807,10 +2807,10 @@
 
   Записать символ S1 в output buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmframegen_write_S1`](../../docs/core_catalog/bindings/audio.lm2#L19654):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframegen_write_S1(_q := input__q; _y := input__y)
+  audio\dsp\liquid_dsp\ofdmframegen_write_S1(input__q input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2823,10 +2823,10 @@
 
   Записать символ данных в output buffer
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmframegen_writesymbol`](../../docs/core_catalog/bindings/audio.lm2#L19669):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframegen_writesymbol(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\ofdmframegen_writesymbol(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2839,10 +2839,10 @@
 
   Записать хвост в output buffer
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmframegen_writetail`](../../docs/core_catalog/bindings/audio.lm2#L19628):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframegen_writetail(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\ofdmframegen_writetail(input__q input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2855,10 +2855,10 @@
 
   Создайте object синхронизатора кадрирования OFDM.
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L29328):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframesync_create(_M := input__M; _cp_len := input__cp_len; _taper_len := input__taper_len; _p := input__p; _callback := input__callback; _userdata := input__userdata)
+  audio\dsp\liquid_dsp\ofdmframesync_create(input__M input__cp_len input__taper_len input__p input__callback input__userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2871,10 +2871,10 @@
 
   Отключить возможности отладки
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L8893):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframesync_debug_disable(_q := input__q)
+  audio\dsp\liquid_dsp\ofdmframesync_debug_disable(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2887,10 +2887,10 @@
 
   Включить возможности отладки
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L8899):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframesync_debug_enable(_q := input__q)
+  audio\dsp\liquid_dsp\ofdmframesync_debug_enable(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2903,10 +2903,10 @@
 
   Экспорт отладки в конкретный файл
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L19682):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframesync_debug_print(_q := input__q; _filename := input__filename)
+  audio\dsp\liquid_dsp\ofdmframesync_debug_print(input__q input__filename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2919,10 +2919,10 @@
 
   Уничтожить object синхронизатора кадрирования OFDM, освободив всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8905):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframesync_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\ofdmframesync_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2935,10 +2935,10 @@
 
   Обработка выборки в buffer (обнаружение преамбулы, синхронизация и т. д.)
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L19710):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframesync_execute(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\ofdmframesync_execute(input__q input__x input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2951,10 +2951,10 @@
 
   Получить текущую оценку offset оператора связи
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmframesync_get_cfo`](../../docs/core_catalog/bindings/audio.lm2#L8877):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframesync_get_cfo(_q := input__q)
+  audio\dsp\liquid_dsp\ofdmframesync_get_cfo(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2967,10 +2967,10 @@
 
   Получить индикацию уровня принимаемого сигнала (RSSI)
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmframesync_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L8883):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframesync_get_rssi(_q := input__q)
+  audio\dsp\liquid_dsp\ofdmframesync_get_rssi(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2983,10 +2983,10 @@
 
   flag возврата, указывающий, является ли frame "open" (активно принимается)
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L8911):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframesync_is_frame_open(_q := input__q)
+  audio\dsp\liquid_dsp\ofdmframesync_is_frame_open(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2999,10 +2999,10 @@
 
   Распечатать object синхронизатора кадрирования OFDM на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L8917):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframesync_print(_q := input__q)
+  audio\dsp\liquid_dsp\ofdmframesync_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3015,10 +3015,10 @@
 
   Сброс object синхронизатора кадрирования OFDM
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L8923):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframesync_reset(_q := input__q)
+  audio\dsp\liquid_dsp\ofdmframesync_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3031,10 +3031,10 @@
 
   Установить оценку offset несущей
 
-  **Форма вызова:**
+  **Форма вызова [`ofdmframesync_set_cfo`](../../docs/core_catalog/bindings/audio.lm2#L19695):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframesync_set_cfo(_q := input__q; _cfo := input__cfo)
+  audio\dsp\liquid_dsp\ofdmframesync_set_cfo(input__q input__cfo)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3055,10 +3055,10 @@
 
   получить длину frame с определенной длиной payload и расстоянием между пилотами
 
-  **Форма вызова:**
+  **Форма вызова [`qpilot_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L30649):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilot_frame_len(_payload_len := input__payload_len; _pilot_spacing := input__pilot_spacing)
+  audio\dsp\liquid_dsp\qpilot_frame_len(input__payload_len input__pilot_spacing)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3071,10 +3071,10 @@
 
   Получить длину frame, включая пилоты [символы]
 
-  **Форма вызова:**
+  **Форма вызова [`qpilotgen_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L9425):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilotgen_get_frame_len(_q := input__q)
+  audio\dsp\liquid_dsp\qpilotgen_get_frame_len(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3087,10 +3087,10 @@
 
   Получить длину frame, включая пилоты [символы]
 
-  **Форма вызова:**
+  **Форма вызова [`qpilotsync_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L9496):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilotsync_get_frame_len(_q := input__q)
+  audio\dsp\liquid_dsp\qpilotsync_get_frame_len(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

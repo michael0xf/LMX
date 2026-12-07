@@ -44,7 +44,7 @@ C99Help_scientific_formats_libxml2:
             c.lmx_scientific_formats_libxml2_readonly_xmlChar_18ee657dac: str
             return: int
             run:
-                return: document\xml\xmlStrlen(str := str)
+                return: document\xml\xmlStrlen(str)
     ---
     Tests:
         []char: file "scientific_formats_libxml2.help.lm2"
@@ -58,7 +58,7 @@ C99Help_scientific_formats_libxml2:
             return: int
             check:
                 c.lmx_scientific_formats_libxml2_readonly_xmlChar_18ee657dac: input00_00 str
-                int: actual00 C99Help_scientific_formats_libxml2\Examples\usage\run(str := input00_00)
+                int: actual00 C99Help_scientific_formats_libxml2\Examples\usage\run(input00_00)
                 if: actual00 != (5)
                     return: 0
                 return: 1

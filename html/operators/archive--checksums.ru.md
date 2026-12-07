@@ -31,7 +31,7 @@
 
 - [`archive\CPU_IsSupported_CRC32`](../../docs/core_catalog/bindings/archive.lm2#L5194)
 
-  **Форма вызова:**
+  **Форма вызова [`CPU_IsSupported_CRC32`](../../docs/core_catalog/bindings/archive.lm2#L5194):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_CRC32()
@@ -47,7 +47,7 @@
 
   внешний UInt64 g_Crc64Table[];
 
-  **Форма вызова:**
+  **Форма вызова [`Crc64GenerateTable`](../../docs/core_catalog/bindings/archive.lm2#L5279):**
 
   ```lm2
   archive\lzma_sdk\Crc64GenerateTable()
@@ -63,10 +63,10 @@
 
   #define CRC64_UPDATE_BYTE(crc, b) (g_Crc64Table[((crc) ^ (b)) & 0xFF] ^ ((crc) >> 8))
 
-  **Форма вызова:**
+  **Форма вызова [`Crc64Update`](../../docs/core_catalog/bindings/archive.lm2#L3472):**
 
   ```lm2
-  archive\lzma_sdk\Crc64Update(crc := input_crc; data := input_data; size := input_size)
+  archive\lzma_sdk\Crc64Update(input_crc input_data input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -77,10 +77,10 @@
 
 - [`archive\CrcCalc`](../../docs/core_catalog/bindings/archive.lm2#L3634)
 
-  **Форма вызова:**
+  **Форма вызова [`CrcCalc`](../../docs/core_catalog/bindings/archive.lm2#L3634):**
 
   ```lm2
-  archive\lzma_sdk\CrcCalc(data := input_data; size := input_size)
+  archive\lzma_sdk\CrcCalc(input_data input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -93,7 +93,7 @@
 
   Вызовите CrcGenerateTable один раз перед другими function CRC.
 
-  **Форма вызова:**
+  **Форма вызова [`CrcGenerateTable`](../../docs/core_catalog/bindings/archive.lm2#L5296):**
 
   ```lm2
   archive\lzma_sdk\CrcGenerateTable()
@@ -107,10 +107,10 @@
 
 - [`archive\CrcUpdate`](../../docs/core_catalog/bindings/archive.lm2#L3431)
 
-  **Форма вызова:**
+  **Форма вызова [`CrcUpdate`](../../docs/core_catalog/bindings/archive.lm2#L3431):**
 
   ```lm2
-  archive\lzma_sdk\CrcUpdate(crc := input_crc; data := input_data; size := input_size)
+  archive\lzma_sdk\CrcUpdate(input_crc input_data input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -121,10 +121,10 @@
 
 - [`archive\crc32_combine`](../../docs/core_catalog/bindings/archive.lm2#L10502)
 
-  **Форма вызова:**
+  **Форма вызова [`crc32_combine`](../../docs/core_catalog/bindings/archive.lm2#L10502):**
 
   ```lm2
-  archive\zlib\crc32_combine(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  archive\zlib\crc32_combine(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -135,10 +135,10 @@
 
 - [`archive\crc32_combine64`](../../docs/core_catalog/bindings/archive.lm2#L10481)
 
-  **Форма вызова:**
+  **Форма вызова [`crc32_combine64`](../../docs/core_catalog/bindings/archive.lm2#L10481):**
 
   ```lm2
-  archive\zlib\crc32_combine64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  archive\zlib\crc32_combine64(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -149,10 +149,10 @@
 
 - [`archive\crc32_combine_gen`](../../docs/core_catalog/bindings/archive.lm2#L10050)
 
-  **Форма вызова:**
+  **Форма вызова [`crc32_combine_gen`](../../docs/core_catalog/bindings/archive.lm2#L10050):**
 
   ```lm2
-  archive\zlib\crc32_combine_gen(arg1 := input_arg1)
+  archive\zlib\crc32_combine_gen(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -163,10 +163,10 @@
 
 - [`archive\crc32_combine_gen64`](../../docs/core_catalog/bindings/archive.lm2#L10040)
 
-  **Форма вызова:**
+  **Форма вызова [`crc32_combine_gen64`](../../docs/core_catalog/bindings/archive.lm2#L10040):**
 
   ```lm2
-  archive\zlib\crc32_combine_gen64(arg1 := input_arg1)
+  archive\zlib\crc32_combine_gen64(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -179,10 +179,10 @@
 
   ZEXTERN uLong ZEXPORT crc32_combine_gen(z_off_t len2);
 
-  **Форма вызова:**
+  **Форма вызова [`crc32_combine_op`](../../docs/core_catalog/bindings/archive.lm2#L10017):**
 
   ```lm2
-  archive\zlib\crc32_combine_op(crc1 := input_crc1; crc2 := input_crc2; op := input_op)
+  archive\zlib\crc32_combine_op(input_crc1 input_crc2 input_op)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -195,10 +195,10 @@
 
   Обновите работающий CRC-32  с помощью byte buf[0..len-1] и верните обновленное значение CRC-32. A CRC-32 , которое находится в диапазоне 32-битного integer без знака. Если buf равен Z_NULL, эта function возвращает необходимое начальное значение crc. Предварительное и постобусловливание (дополнение до единицы) выполняется внутри этой function, поэтому приложение не должно выполнять его.
 
-  **Форма вызова:**
+  **Форма вызова [`crc32_z`](../../docs/core_catalog/bindings/archive.lm2#L10460):**
 
   ```lm2
-  archive\zlib\crc32_z(crc := input_crc; buf := input_buf; len := input_len)
+  archive\zlib\crc32_z(input_crc input_buf input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -211,7 +211,7 @@
 
   ===================================================================== Эта function может использоваться ассемблерными версиями crc32() и для принудительной генерации таблиц CRC в многопоточном приложении.
 
-  **Форма вызова:**
+  **Форма вызова [`get_crc_table`](../../docs/core_catalog/bindings/archive.lm2#L11106):**
 
   ```lm2
   archive\zlib\get_crc_table()
@@ -225,10 +225,10 @@
 
 - [`archive\crc32`](../../docs/core_catalog/bindings/archive.lm2#L7359)
 
-  **Форма вызова:**
+  **Форма вызова [`crc32`](../../docs/core_catalog/bindings/archive.lm2#L7359):**
 
   ```lm2
-  archive\miniz\crc32(crc := input_crc; ptr := input_ptr; buf_len := input_buf_len)
+  archive\miniz\crc32(input_crc input_ptr input_buf_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -241,10 +241,10 @@
 
   mz_crc32() возвращает исходное значение CRC-32 , которое будет использоваться при вызове с ptr==NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_crc32`](../../docs/core_catalog/bindings/archive.lm2#L7367):**
 
   ```lm2
-  archive\miniz\mz_crc32(crc := input_crc; ptr := input_ptr; buf_len := input_buf_len)
+  archive\miniz\mz_crc32(input_crc input_ptr input_buf_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -255,10 +255,10 @@
 
 - [`archive\z7_GetFunc_CrcUpdate`](../../docs/core_catalog/bindings/archive.lm2#L6072)
 
-  **Форма вызова:**
+  **Форма вызова [`z7_GetFunc_CrcUpdate`](../../docs/core_catalog/bindings/archive.lm2#L6072):**
 
   ```lm2
-  archive\lzma_sdk\z7_GetFunc_CrcUpdate(algo := input_algo)
+  archive\lzma_sdk\z7_GetFunc_CrcUpdate(input_algo)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -293,6 +293,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
+  **Форма вызова [`zip_entry_crc32`](../../docs/core_catalog/bindings/archive.lm2#L300):**
+
+  ```lm2
+  archive\kuba_zip\zip_entry_crc32(input_zip)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [zip.h:362](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L362) · [zip.h:369](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L369)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_f38e3feb24123668).
@@ -301,10 +309,10 @@
 
   ZEXTERN uLong ZEXPORT adler32_combine(uLong adler1, uLong adler2, z_off_t len2);
 
-  **Форма вызова:**
+  **Форма вызова [`crc32`](../../docs/core_catalog/bindings/archive.lm2#L10426):**
 
   ```lm2
-  archive\zlib\crc32(crc := input_crc; buf := input_buf; len := input_len)
+  archive\zlib\crc32(input_crc input_buf input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -327,7 +335,7 @@ Examples:
         size_t: size
         return: c.lmx_archives_lzma_sdk_UInt32_Z7_FASTCALL_57be016707
         run:
-            return: archive\CrcCalc(data := data; size := size)
+            return: archive\CrcCalc(data size)
 ```
 
 Нативные входы этого примера:
@@ -363,7 +371,7 @@ Examples:
         size_t: buf_len
         return: c.mz_ulong
         run:
-            return: archive\mz_crc32(crc := crc; ptr := ptr; buf_len := buf_len)
+            return: archive\mz_crc32(crc ptr buf_len)
 ```
 
 Нативные входы этого примера:
@@ -394,10 +402,10 @@ Examples:
 
 - [`archive\adler32_combine`](../../docs/core_catalog/bindings/archive.lm2#L10495)
 
-  **Форма вызова:**
+  **Форма вызова [`adler32_combine`](../../docs/core_catalog/bindings/archive.lm2#L10495):**
 
   ```lm2
-  archive\zlib\adler32_combine(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  archive\zlib\adler32_combine(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -408,10 +416,10 @@ Examples:
 
 - [`archive\adler32_combine64`](../../docs/core_catalog/bindings/archive.lm2#L10474)
 
-  **Форма вызова:**
+  **Форма вызова [`adler32_combine64`](../../docs/core_catalog/bindings/archive.lm2#L10474):**
 
   ```lm2
-  archive\zlib\adler32_combine64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  archive\zlib\adler32_combine64(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -424,10 +432,10 @@ Examples:
 
   Обновите работающую контрольную сумму Adler-32 byte buf[0..len-1] и верните обновленную контрольную сумму. Значение Adler-32 находится в диапазоне 32-битного integer без знака. Если buf равен Z_NULL, эта function возвращает необходимое начальное значение контрольной суммы.
 
-  **Форма вызова:**
+  **Форма вызова [`adler32_z`](../../docs/core_catalog/bindings/archive.lm2#L10443):**
 
   ```lm2
-  archive\zlib\adler32_z(adler := input_adler; buf := input_buf; len := input_len)
+  archive\zlib\adler32_z(input_adler input_buf input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -438,10 +446,10 @@ Examples:
 
 - [`archive\adler32`](../../docs/core_catalog/bindings/archive.lm2#L7338)
 
-  **Форма вызова:**
+  **Форма вызова [`adler32`](../../docs/core_catalog/bindings/archive.lm2#L7338):**
 
   ```lm2
-  archive\miniz\adler32(adler := input_adler; ptr := input_ptr; buf_len := input_buf_len)
+  archive\miniz\adler32(input_adler input_ptr input_buf_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -454,10 +462,10 @@ Examples:
 
   mz_adler32() возвращает исходное значение adler-32, которое будет использоваться при вызове с ptr==NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_adler32`](../../docs/core_catalog/bindings/archive.lm2#L7346):**
 
   ```lm2
-  archive\miniz\mz_adler32(adler := input_adler; ptr := input_ptr; buf_len := input_buf_len)
+  archive\miniz\mz_adler32(input_adler input_ptr input_buf_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -468,10 +476,10 @@ Examples:
 
 - [`archive\tdefl_get_adler32`](../../docs/core_catalog/bindings/archive.lm2#L8528)
 
-  **Форма вызова:**
+  **Форма вызова [`tdefl_get_adler32`](../../docs/core_catalog/bindings/archive.lm2#L8528):**
 
   ```lm2
-  archive\miniz\tdefl_get_adler32(d := input_d)
+  archive\miniz\tdefl_get_adler32(input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -484,10 +492,10 @@ Examples:
 
   Эти function не связаны со сжатием, но все равно экспортируются, поскольку могут быть полезны в приложениях, использующих библиотеку сжатия.
 
-  **Форма вызова:**
+  **Форма вызова [`adler32`](../../docs/core_catalog/bindings/archive.lm2#L10412):**
 
   ```lm2
-  archive\zlib\adler32(adler := input_adler; buf := input_buf; len := input_len)
+  archive\zlib\adler32(input_adler input_buf input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -507,10 +515,10 @@ Examples:
 
   Вычислите 32-битовый хеш последовательности "length" byte, хранящихся по адресу memory "input". Memory между input и input+length должна быть допустимой (выделенной и доступной для чтения). "seed" можно использовать для предсказуемого изменения результата. Скорость на Core 2 Duo @ 3 GHz (один thread, тест SMHasher): 5.4 GB/s
 
-  **Форма вызова:**
+  **Форма вызова [`XXH32`](../../docs/core_catalog/bindings/archive.lm2#L1279):**
 
   ```lm2
-  archive\lz4\XXH32(input := input_input; length := input_length; seed := input_seed)
+  archive\lz4\XXH32(input_input input_length input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -523,10 +531,10 @@ Examples:
 
   type результатов XXH по умолчанию — это базовые unsigned bit 32 и 64. Каноническое представление соответствует удобочитаемому соглашению о записи, известному как big-endian (сначала большие цифры). Эти function позволяют преобразовывать результат хеширования в канонический format и обратно. Таким образом, хеш-значения могут быть записаны в файл или buffer, оставаясь сопоставимыми в разных системах.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH32_canonicalFromHash`](../../docs/core_catalog/bindings/archive.lm2#L2067):**
 
   ```lm2
-  archive\lz4\XXH32_canonicalFromHash(dst := input_dst; hash := input_hash)
+  archive\lz4\XXH32_canonicalFromHash(input_dst input_hash)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -537,10 +545,10 @@ Examples:
 
 - [`archive\XXH32_copyState`](../../docs/core_catalog/bindings/archive.lm2#L2078)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH32_copyState`](../../docs/core_catalog/bindings/archive.lm2#L2078):**
 
   ```lm2
-  archive\lz4\XXH32_copyState(dst_state := input_dst_state; src_state := input_src_state)
+  archive\lz4\XXH32_copyState(input_dst_state input_src_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -553,7 +561,7 @@ Examples:
 
   ====== Потоковая передача хеша ======
 
-  **Форма вызова:**
+  **Форма вызова [`XXH32_createState`](../../docs/core_catalog/bindings/archive.lm2#L2372):**
 
   ```lm2
   archive\lz4\XXH32_createState()
@@ -567,10 +575,10 @@ Examples:
 
 - [`archive\XXH32_digest`](../../docs/core_catalog/bindings/archive.lm2#L922)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH32_digest`](../../docs/core_catalog/bindings/archive.lm2#L922):**
 
   ```lm2
-  archive\lz4\XXH32_digest(statePtr := input_statePtr)
+  archive\lz4\XXH32_digest(input_statePtr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -581,10 +589,10 @@ Examples:
 
 - [`archive\XXH32_freeState`](../../docs/core_catalog/bindings/archive.lm2#L2518)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH32_freeState`](../../docs/core_catalog/bindings/archive.lm2#L2518):**
 
   ```lm2
-  archive\lz4\XXH32_freeState(statePtr := input_statePtr)
+  archive\lz4\XXH32_freeState(input_statePtr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -595,10 +603,10 @@ Examples:
 
 - [`archive\XXH32_hashFromCanonical`](../../docs/core_catalog/bindings/archive.lm2#L912)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH32_hashFromCanonical`](../../docs/core_catalog/bindings/archive.lm2#L912):**
 
   ```lm2
-  archive\lz4\XXH32_hashFromCanonical(src := input_src)
+  archive\lz4\XXH32_hashFromCanonical(input_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -609,10 +617,10 @@ Examples:
 
 - [`archive\XXH32_reset`](../../docs/core_catalog/bindings/archive.lm2#L2104)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH32_reset`](../../docs/core_catalog/bindings/archive.lm2#L2104):**
 
   ```lm2
-  archive\lz4\XXH32_reset(statePtr := input_statePtr; seed := input_seed)
+  archive\lz4\XXH32_reset(input_statePtr input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -623,10 +631,10 @@ Examples:
 
 - [`archive\XXH32_update`](../../docs/core_catalog/bindings/archive.lm2#L2092)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH32_update`](../../docs/core_catalog/bindings/archive.lm2#L2092):**
 
   ```lm2
-  archive\lz4\XXH32_update(statePtr := input_statePtr; input := input_input; length := input_length)
+  archive\lz4\XXH32_update(input_statePtr input_input input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -639,10 +647,10 @@ Examples:
 
   Вычислив 64-битный хэш последовательности длиной "len", хранящейся по адресу memory "input". "seed" , можно использовать для предсказуемого изменения результата. Эта function работает быстрее в системах с разрядностью 64, но медленнее в системах с разрядностью 32 (см. тест).
 
-  **Форма вызова:**
+  **Форма вызова [`XXH64`](../../docs/core_catalog/bindings/archive.lm2#L1262):**
 
   ```lm2
-  archive\lz4\XXH64(input := input_input; length := input_length; seed := input_seed)
+  archive\lz4\XXH64(input_input input_length input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -655,10 +663,10 @@ Examples:
 
   ====== Каноническое представление ======
 
-  **Форма вызова:**
+  **Форма вызова [`XXH64_canonicalFromHash`](../../docs/core_catalog/bindings/archive.lm2#L2116):**
 
   ```lm2
-  archive\lz4\XXH64_canonicalFromHash(dst := input_dst; hash := input_hash)
+  archive\lz4\XXH64_canonicalFromHash(input_dst input_hash)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -669,10 +677,10 @@ Examples:
 
 - [`archive\XXH64_copyState`](../../docs/core_catalog/bindings/archive.lm2#L2127)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH64_copyState`](../../docs/core_catalog/bindings/archive.lm2#L2127):**
 
   ```lm2
-  archive\lz4\XXH64_copyState(dst_state := input_dst_state; src_state := input_src_state)
+  archive\lz4\XXH64_copyState(input_dst_state input_src_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -685,7 +693,7 @@ Examples:
 
   ====== Потоковая передача хеша ======
 
-  **Форма вызова:**
+  **Форма вызова [`XXH64_createState`](../../docs/core_catalog/bindings/archive.lm2#L2381):**
 
   ```lm2
   archive\lz4\XXH64_createState()
@@ -699,10 +707,10 @@ Examples:
 
 - [`archive\XXH64_digest`](../../docs/core_catalog/bindings/archive.lm2#L942)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH64_digest`](../../docs/core_catalog/bindings/archive.lm2#L942):**
 
   ```lm2
-  archive\lz4\XXH64_digest(statePtr := input_statePtr)
+  archive\lz4\XXH64_digest(input_statePtr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -713,10 +721,10 @@ Examples:
 
 - [`archive\XXH64_freeState`](../../docs/core_catalog/bindings/archive.lm2#L2528)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH64_freeState`](../../docs/core_catalog/bindings/archive.lm2#L2528):**
 
   ```lm2
-  archive\lz4\XXH64_freeState(statePtr := input_statePtr)
+  archive\lz4\XXH64_freeState(input_statePtr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -727,10 +735,10 @@ Examples:
 
 - [`archive\XXH64_hashFromCanonical`](../../docs/core_catalog/bindings/archive.lm2#L932)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH64_hashFromCanonical`](../../docs/core_catalog/bindings/archive.lm2#L932):**
 
   ```lm2
-  archive\lz4\XXH64_hashFromCanonical(src := input_src)
+  archive\lz4\XXH64_hashFromCanonical(input_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -741,10 +749,10 @@ Examples:
 
 - [`archive\XXH64_reset`](../../docs/core_catalog/bindings/archive.lm2#L2153)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH64_reset`](../../docs/core_catalog/bindings/archive.lm2#L2153):**
 
   ```lm2
-  archive\lz4\XXH64_reset(statePtr := input_statePtr; seed := input_seed)
+  archive\lz4\XXH64_reset(input_statePtr input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -755,10 +763,10 @@ Examples:
 
 - [`archive\XXH64_update`](../../docs/core_catalog/bindings/archive.lm2#L2141)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH64_update`](../../docs/core_catalog/bindings/archive.lm2#L2141):**
 
   ```lm2
-  archive\lz4\XXH64_update(statePtr := input_statePtr; input := input_input; length := input_length)
+  archive\lz4\XXH64_update(input_statePtr input_input input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -771,7 +779,7 @@ Examples:
 
   ************************************ Версия *************************************
 
-  **Форма вызова:**
+  **Форма вызова [`XXH_versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L2404):**
 
   ```lm2
   archive\lz4\XXH_versionNumber()
@@ -792,7 +800,7 @@ Examples:
 
 - [`archive\CPU_IsSupported_SHA`](../../docs/core_catalog/bindings/archive.lm2#L5214)
 
-  **Форма вызова:**
+  **Форма вызова [`CPU_IsSupported_SHA`](../../docs/core_catalog/bindings/archive.lm2#L5214):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_SHA()
@@ -808,7 +816,7 @@ Examples:
 
   BoolInt CPU_IsSupported_SHA3(void) {возврат z7_sysctlbyname_Get_BoolInt("hw.optional.armv8_2_sha3"); }
 
-  **Форма вызова:**
+  **Форма вызова [`CPU_IsSupported_SHA1`](../../docs/core_catalog/bindings/archive.lm2#L5220):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_SHA1()
@@ -822,7 +830,7 @@ Examples:
 
 - [`archive\CPU_IsSupported_SHA2`](../../docs/core_catalog/bindings/archive.lm2#L5225)
 
-  **Форма вызова:**
+  **Форма вызова [`CPU_IsSupported_SHA2`](../../docs/core_catalog/bindings/archive.lm2#L5225):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_SHA2()
@@ -836,7 +844,7 @@ Examples:
 
 - [`archive\CPU_IsSupported_SHA512`](../../docs/core_catalog/bindings/archive.lm2#L5230)
 
-  **Форма вызова:**
+  **Форма вызова [`CPU_IsSupported_SHA512`](../../docs/core_catalog/bindings/archive.lm2#L5230):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_SHA512()
@@ -852,7 +860,7 @@ Examples:
 
   вызовите Sha256Prepare() один раз при запуске программы. Он подготавливает все поддерживаемые реализации и определяет самую быструю реализацию.
 
-  **Форма вызова:**
+  **Форма вызова [`Sha256Prepare`](../../docs/core_catalog/bindings/archive.lm2#L5315):**
 
   ```lm2
   archive\lzma_sdk\Sha256Prepare()
@@ -866,10 +874,10 @@ Examples:
 
 - [`archive\Sha256_Final`](../../docs/core_catalog/bindings/archive.lm2#L4572)
 
-  **Форма вызова:**
+  **Форма вызова [`Sha256_Final`](../../docs/core_catalog/bindings/archive.lm2#L4572):**
 
   ```lm2
-  archive\lzma_sdk\Sha256_Final(p := input_p; digest := input_digest)
+  archive\lzma_sdk\Sha256_Final(input_p input_digest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -880,10 +888,10 @@ Examples:
 
 - [`archive\Sha256_Init`](../../docs/core_catalog/bindings/archive.lm2#L5882)
 
-  **Форма вызова:**
+  **Форма вызова [`Sha256_Init`](../../docs/core_catalog/bindings/archive.lm2#L5882):**
 
   ```lm2
-  archive\lzma_sdk\Sha256_Init(p := input_p)
+  archive\lzma_sdk\Sha256_Init(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -894,10 +902,10 @@ Examples:
 
 - [`archive\Sha256_InitState`](../../docs/core_catalog/bindings/archive.lm2#L5887)
 
-  **Форма вызова:**
+  **Форма вызова [`Sha256_InitState`](../../docs/core_catalog/bindings/archive.lm2#L5887):**
 
   ```lm2
-  archive\lzma_sdk\Sha256_InitState(p := input_p)
+  archive\lzma_sdk\Sha256_InitState(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -912,10 +920,10 @@ Examples:
 
   **Результат:** 0 - значение (алгоритм) не поддерживается, и func_UpdateBlocks не менялось. 1 - func_UpdateBlocks  был установлен в соответствии со значением (алгоритм).
 
-  **Форма вызова:**
+  **Форма вызова [`Sha256_SetFunction`](../../docs/core_catalog/bindings/archive.lm2#L4587):**
 
   ```lm2
-  archive\lzma_sdk\Sha256_SetFunction(p := input_p; algo := input_algo)
+  archive\lzma_sdk\Sha256_SetFunction(input_p input_algo)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -926,10 +934,10 @@ Examples:
 
 - [`archive\Sha256_Update`](../../docs/core_catalog/bindings/archive.lm2#L4561)
 
-  **Форма вызова:**
+  **Форма вызова [`Sha256_Update`](../../docs/core_catalog/bindings/archive.lm2#L4561):**
 
   ```lm2
-  archive\lzma_sdk\Sha256_Update(p := input_p; data := input_data; size := input_size)
+  archive\lzma_sdk\Sha256_Update(input_p input_data input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

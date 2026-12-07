@@ -42,7 +42,7 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 242 | 438 | 18 |
+| LMX процедурный | 241 | 437 | 18 |
 | LMX функциональный | 207 | 305 | 11 |
 | Julia | <span style="color:#176233"><u>130</u></span> | 181 | 8 |
 
@@ -59,7 +59,7 @@ Example:
         throws: copy(@sys\resize\throws)
         int: n length(values)
         []int: same []
-        sys\resize(same; n)
+        sys\resize(same n)
         int: i n - 1
         while: i > 0
             same[i] := values[i] = values[i - 1]
@@ -71,7 +71,7 @@ Example:
         return: same
 ```
 
-[Полный исходник](source/lmx/procedural/J27.lm3). 242 непробельных символов; 18 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/J27.lm3). 241 непробельных символов; 18 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 

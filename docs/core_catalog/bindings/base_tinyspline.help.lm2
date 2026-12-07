@@ -44,7 +44,7 @@ C99Help_base_tinyspline:
             c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578: spline
             return: size_t
             run:
-                return: math\spline\ts_bspline_degree(spline := spline)
+                return: math\spline\ts_bspline_degree(spline)
     ---
     Tests:
         []char: file "base_tinyspline.help.lm2"
@@ -58,7 +58,7 @@ C99Help_base_tinyspline:
             return: int
             check:
                 c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578: input00_00 spline
-                size_t: actual00 C99Help_base_tinyspline\Examples\usage\run(spline := input00_00)
+                size_t: actual00 C99Help_base_tinyspline\Examples\usage\run(input00_00)
                 if: actual00 != (3)
                     return: 0
                 return: 1

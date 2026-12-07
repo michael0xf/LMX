@@ -55,7 +55,7 @@ C99Help_storage_extra_littlefs:
             size_t: size
             return: c.uint32_t
             run:
-                return: fs\lfs_crc(crc := crc; buffer := buffer; size := size)
+                return: fs\lfs_crc(crc buffer size)
     ---
     Tests:
         []char: file "storage_extra_littlefs.help.lm2"
@@ -73,7 +73,7 @@ C99Help_storage_extra_littlefs:
                 c.uint32_t: input00_00 crc
                 c.lmx_storage_extra_littlefs_readonly_void_e7650b1416: input00_01 buffer
                 size_t: input00_02 size
-                c.uint32_t: actual00 C99Help_storage_extra_littlefs\Examples\usage\run(crc := input00_00; buffer := input00_01; size := input00_02)
+                c.uint32_t: actual00 C99Help_storage_extra_littlefs\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (873187033)
                     return: 0
                 return: 1

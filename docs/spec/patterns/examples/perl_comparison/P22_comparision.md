@@ -54,17 +54,17 @@ Example:
     return: @
     run:
         throws: copy(@FxSeqPush\append\throws) copy(@record\throws)
-        @: first (merge(@Counter; (int: value initial)))
-        @: second (merge(@Counter; (int: value 100)))
+        @: first (merge(@Counter, (int: value initial)))
+        @: second (merge(@Counter, (int: value 100)))
         []@: out []
         int: value first\Add\add(1)
-        FxSeqPush\append(out; (value record))
+        FxSeqPush\append(out, (value record))
         value := first\Add\add(3)
-        FxSeqPush\append(out; (value record))
+        FxSeqPush\append(out, (value record))
         value := second\Add\add(2)
-        FxSeqPush\append(out; (value record))
+        FxSeqPush\append(out, (value record))
         value := first\Add\add(-2)
-        FxSeqPush\append(out; (value record))
+        FxSeqPush\append(out, (value record))
         return: out
 ```
 
@@ -87,8 +87,8 @@ Example:
     int: initial
     return: @
     run:
-        @: first (merge(@Counter; (int: value initial)))
-        @: second (merge(@Counter; (int: value 100)))
+        @: first (merge(@Counter, (int: value initial)))
+        @: second (merge(@Counter, (int: value 100)))
         return: (first\Add\add(1); first\Add\add(3); second\Add\add(2); first\Add\add(-2))
 ```
 

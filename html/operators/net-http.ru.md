@@ -32,10 +32,10 @@ Execute продвигает разбор, а запросы состояния 
 
 - [`net\http\llhttp__internal_execute`](../../docs/core_catalog/bindings/net.lm2#L14912)
 
-  **Форма вызова:**
+  **Форма вызова [`llhttp__internal_execute`](../../docs/core_catalog/bindings/net.lm2#L14912):**
 
   ```lm2
-  net\http\llhttp\llhttp__internal_execute(s := input_s; p := input_p; endp := input_endp)
+  net\http\llhttp\llhttp__internal_execute(input_s input_p input_endp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -48,10 +48,10 @@ Execute продвигает разбор, а запросы состояния 
 
   Анализируйте полный или частичный запрос/ответ, вызывая по пути callback пользователя.
 
-  **Форма вызова:**
+  **Форма вызова [`llhttp_execute`](../../docs/core_catalog/bindings/net.lm2#L14954):**
 
   ```lm2
-  net\http\llhttp\llhttp_execute(parser := input_parser; data := input_data; len := input_len)
+  net\http\llhttp\llhttp_execute(input_parser input_data input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -62,10 +62,10 @@ Execute продвигает разбор, а запросы состояния 
 
 - [`net\http\llhttp_get_method`](../../docs/core_catalog/bindings/net.lm2#L15088)
 
-  **Форма вызова:**
+  **Форма вызова [`llhttp_get_method`](../../docs/core_catalog/bindings/net.lm2#L15088):**
 
   ```lm2
-  net\http\llhttp\llhttp_get_method(parser := input_parser)
+  net\http\llhttp\llhttp_get_method(input_parser)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -76,10 +76,10 @@ Execute продвигает разбор, а запросы состояния 
 
 - [`net\http\llhttp_get_status_code`](../../docs/core_catalog/bindings/net.lm2#L15108)
 
-  **Форма вызова:**
+  **Форма вызова [`llhttp_get_status_code`](../../docs/core_catalog/bindings/net.lm2#L15108):**
 
   ```lm2
-  net\http\llhttp\llhttp_get_status_code(parser := input_parser)
+  net\http\llhttp\llhttp_get_status_code(input_parser)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -92,10 +92,10 @@ Execute продвигает разбор, а запросы состояния 
 
   Возвращает текстовое имя method HTTP.
 
-  **Форма вызова:**
+  **Форма вызова [`llhttp_method_name`](../../docs/core_catalog/bindings/net.lm2#L14832):**
 
   ```lm2
-  net\http\llhttp\llhttp_method_name(method := input_method)
+  net\http\llhttp\llhttp_method_name(input_method)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -108,10 +108,10 @@ Execute продвигает разбор, а запросы состояния 
 
   Возвращает текстовое имя статуса HTTP.
 
-  **Форма вызова:**
+  **Форма вызова [`llhttp_status_name`](../../docs/core_catalog/bindings/net.lm2#L14843):**
 
   ```lm2
-  net\http\llhttp\llhttp_status_name(status := input_status)
+  net\http\llhttp\llhttp_status_name(input_status)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -131,10 +131,10 @@ Execute продвигает разбор, а запросы состояния 
 
   Включает/отключает мягкую обработку конфликтующих заголовков `Transfer-Encoding` и `Content-Length` (отключено по умолчанию).
 
-  **Форма вызова:**
+  **Форма вызова [`llhttp_set_lenient_chunked_length`](../../docs/core_catalog/bindings/net.lm2#L14967):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_chunked_length(parser := input_parser; enabled := input_enabled)
+  net\http\llhttp\llhttp_set_lenient_chunked_length(input_parser input_enabled)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -147,10 +147,10 @@ Execute продвигает разбор, а запросы состояния 
 
   Включает/выключает свободную обработку необычных символов в значениях заголовков.
 
-  **Форма вызова:**
+  **Форма вызова [`llhttp_set_lenient_header_value_relaxed`](../../docs/core_catalog/bindings/net.lm2#L14981):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_header_value_relaxed(parser := input_parser; enabled := input_enabled)
+  net\http\llhttp\llhttp_set_lenient_header_value_relaxed(input_parser input_enabled)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -163,10 +163,10 @@ Execute продвигает разбор, а запросы состояния 
 
   Включает/отключает щадящий анализ значения заголовка (отключено по умолчанию).
 
-  **Форма вызова:**
+  **Форма вызова [`llhttp_set_lenient_headers`](../../docs/core_catalog/bindings/net.lm2#L14988):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_headers(parser := input_parser; enabled := input_enabled)
+  net\http\llhttp\llhttp_set_lenient_headers(input_parser input_enabled)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -179,10 +179,10 @@ Execute продвигает разбор, а запросы состояния 
 
   Включает/отключает мягкую обработку фрагментов, не разделенных с помощью CRLF.
 
-  **Форма вызова:**
+  **Форма вызова [`llhttp_set_lenient_optional_crlf_after_chunk`](../../docs/core_catalog/bindings/net.lm2#L15009):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_optional_crlf_after_chunk(parser := input_parser; enabled := input_enabled)
+  net\http\llhttp\llhttp_set_lenient_optional_crlf_after_chunk(input_parser input_enabled)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -195,10 +195,10 @@ Execute продвигает разбор, а запросы состояния 
 
   Включает/отключает мягкую обработку пробелов после размера чанка.
 
-  **Форма вызова:**
+  **Форма вызова [`llhttp_set_lenient_spaces_after_chunk_size`](../../docs/core_catalog/bindings/net.lm2#L15023):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_spaces_after_chunk_size(parser := input_parser; enabled := input_enabled)
+  net\http\llhttp\llhttp_set_lenient_spaces_after_chunk_size(input_parser input_enabled)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -220,10 +220,10 @@ Execute продвигает разбор, а запросы состояния 
 
 - [`net\http\llhttp__internal_init`](../../docs/core_catalog/bindings/net.lm2#L15047)
 
-  **Форма вызова:**
+  **Форма вызова [`llhttp__internal_init`](../../docs/core_catalog/bindings/net.lm2#L15047):**
 
   ```lm2
-  net\http\llhttp\llhttp__internal_init(s := input_s)
+  net\http\llhttp\llhttp__internal_init(input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -234,10 +234,10 @@ Execute продвигает разбор, а запросы состояния 
 
 - [`net\http\llhttp_alloc`](../../docs/core_catalog/bindings/net.lm2#L14853)
 
-  **Форма вызова:**
+  **Форма вызова [`llhttp_alloc`](../../docs/core_catalog/bindings/net.lm2#L14853):**
 
   ```lm2
-  net\http\llhttp\llhttp_alloc(type := input_type)
+  net\http\llhttp\llhttp_alloc(input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -248,10 +248,10 @@ Execute продвигает разбор, а запросы состояния 
 
 - [`net\http\llhttp_free`](../../docs/core_catalog/bindings/net.lm2#L15116)
 
-  **Форма вызова:**
+  **Форма вызова [`llhttp_free`](../../docs/core_catalog/bindings/net.lm2#L15116):**
 
   ```lm2
-  net\http\llhttp\llhttp_free(parser := input_parser)
+  net\http\llhttp\llhttp_free(input_parser)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -264,10 +264,10 @@ Execute продвигает разбор, а запросы состояния 
 
   Инициализируйте parser с определенным type и пользовательскими настройками.
 
-  **Форма вызова:**
+  **Форма вызова [`llhttp_init`](../../docs/core_catalog/bindings/net.lm2#L14926):**
 
   ```lm2
-  net\http\llhttp\llhttp_init(parser := input_parser; type := input_type; settings := input_settings)
+  net\http\llhttp\llhttp_init(input_parser input_type input_settings)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -280,10 +280,10 @@ Execute продвигает разбор, а запросы состояния 
 
   Сбросьте уже инициализированный parser обратно в начальное состояние, сохранив существующий type parser, настройки callback, пользовательские данные и flag щадящего режима.
 
-  **Форма вызова:**
+  **Форма вызова [`llhttp_reset`](../../docs/core_catalog/bindings/net.lm2#L15129):**
 
   ```lm2
-  net\http\llhttp\llhttp_reset(parser := input_parser)
+  net\http\llhttp\llhttp_reset(input_parser)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -296,10 +296,10 @@ Execute продвигает разбор, а запросы состояния 
 
   Инициализируйте object настроек
 
-  **Форма вызова:**
+  **Форма вызова [`llhttp_settings_init`](../../docs/core_catalog/bindings/net.lm2#L15057):**
 
   ```lm2
-  net\http\llhttp\llhttp_settings_init(settings := input_settings)
+  net\http\llhttp\llhttp_settings_init(input_settings)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -318,10 +318,10 @@ Execute продвигает разбор, а запросы состояния 
 
   Возвращает текстовое имя error code
 
-  **Форма вызова:**
+  **Форма вызова [`llhttp_errno_name`](../../docs/core_catalog/bindings/net.lm2#L14821):**
 
   ```lm2
-  net\http\llhttp\llhttp_errno_name(err := input_err)
+  net\http\llhttp\llhttp_errno_name(input_err)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -334,10 +334,10 @@ Execute продвигает разбор, а запросы состояния 
 
   Возвращает последнюю ошибку возврата
 
-  **Форма вызова:**
+  **Форма вызова [`llhttp_get_errno`](../../docs/core_catalog/bindings/net.lm2#L14864):**
 
   ```lm2
-  net\http\llhttp\llhttp_get_errno(parser := input_parser)
+  net\http\llhttp\llhttp_get_errno(input_parser)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -350,10 +350,10 @@ Execute продвигает разбор, а запросы состояния 
 
   Возвращает pointer на последний проанализированный byte перед возвращенной ошибкой. pointer относится к argument `data` `llhttp_execute()`.
 
-  **Форма вызова:**
+  **Форма вызова [`llhttp_get_error_pos`](../../docs/core_catalog/bindings/net.lm2#L14875):**
 
   ```lm2
-  net\http\llhttp\llhttp_get_error_pos(parser := input_parser)
+  net\http\llhttp\llhttp_get_error_pos(input_parser)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -366,10 +366,10 @@ Execute продвигает разбор, а запросы состояния 
 
   Возвращает устное объяснение последней возвращенной ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`llhttp_get_error_reason`](../../docs/core_catalog/bindings/net.lm2#L14881):**
 
   ```lm2
-  net\http\llhttp\llhttp_get_error_reason(parser := input_parser)
+  net\http\llhttp\llhttp_get_error_reason(input_parser)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -382,10 +382,10 @@ Execute продвигает разбор, а запросы состояния 
 
   Присвойте словесное описание возвращенной ошибке. Должен вызываться в callback пользователя непосредственно перед возвратом ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`llhttp_set_error_reason`](../../docs/core_catalog/bindings/net.lm2#L14939):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_error_reason(parser := input_parser; reason := input_reason)
+  net\http\llhttp\llhttp_set_error_reason(input_parser input_reason)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -404,10 +404,10 @@ Execute продвигает разбор, а запросы состояния 
 
   Этот method следует вызывать, когда у другой стороны больше нет byte для отправки (например, при отключении читаемой стороны соединения TCP).
 
-  **Форма вызова:**
+  **Форма вызова [`llhttp_finish`](../../docs/core_catalog/bindings/net.lm2#L15069):**
 
   ```lm2
-  net\http\llhttp\llhttp_finish(parser := input_parser)
+  net\http\llhttp\llhttp_finish(input_parser)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -420,10 +420,10 @@ Execute продвигает разбор, а запросы состояния 
 
   Дальнейшие вызовы `llhttp_execute()` возвращают `HPE_PAUSED` и устанавливают соответствующую причину ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`llhttp_pause`](../../docs/core_catalog/bindings/net.lm2#L15122):**
 
   ```lm2
-  net\http\llhttp\llhttp_pause(parser := input_parser)
+  net\http\llhttp\llhttp_pause(input_parser)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -436,10 +436,10 @@ Execute продвигает разбор, а запросы состояния 
 
   Может быть вызван для возобновления выполнения после паузы в callback пользователя. Подробности см. в `llhttp_execute()` выше.
 
-  **Форма вызова:**
+  **Форма вызова [`llhttp_resume`](../../docs/core_catalog/bindings/net.lm2#L15136):**
 
   ```lm2
-  net\http\llhttp\llhttp_resume(parser := input_parser)
+  net\http\llhttp\llhttp_resume(input_parser)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -452,10 +452,10 @@ Execute продвигает разбор, а запросы состояния 
 
   Может быть вызван для возобновления выполнения после паузы в callback пользователя. Подробности см. в `llhttp_execute()` выше.
 
-  **Форма вызова:**
+  **Форма вызова [`llhttp_resume_after_upgrade`](../../docs/core_catalog/bindings/net.lm2#L15143):**
 
   ```lm2
-  net\http\llhttp\llhttp_resume_after_upgrade(parser := input_parser)
+  net\http\llhttp\llhttp_resume_after_upgrade(input_parser)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -472,10 +472,10 @@ Execute продвигает разбор, а запросы состояния 
 
 - [`net\http\llhttp_get_http_major`](../../docs/core_catalog/bindings/net.lm2#L15078)
 
-  **Форма вызова:**
+  **Форма вызова [`llhttp_get_http_major`](../../docs/core_catalog/bindings/net.lm2#L15078):**
 
   ```lm2
-  net\http\llhttp\llhttp_get_http_major(parser := input_parser)
+  net\http\llhttp\llhttp_get_http_major(input_parser)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -486,10 +486,10 @@ Execute продвигает разбор, а запросы состояния 
 
 - [`net\http\llhttp_get_http_minor`](../../docs/core_catalog/bindings/net.lm2#L15083)
 
-  **Форма вызова:**
+  **Форма вызова [`llhttp_get_http_minor`](../../docs/core_catalog/bindings/net.lm2#L15083):**
 
   ```lm2
-  net\http\llhttp\llhttp_get_http_minor(parser := input_parser)
+  net\http\llhttp\llhttp_get_http_minor(input_parser)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -502,10 +502,10 @@ Execute продвигает разбор, а запросы состояния 
 
   Некоторые геттеры необходимы для получения данных из parser
 
-  **Форма вызова:**
+  **Форма вызова [`llhttp_get_type`](../../docs/core_catalog/bindings/net.lm2#L15094):**
 
   ```lm2
-  net\http\llhttp\llhttp_get_type(parser := input_parser)
+  net\http\llhttp\llhttp_get_type(input_parser)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -516,10 +516,10 @@ Execute продвигает разбор, а запросы состояния 
 
 - [`net\http\llhttp_get_upgrade`](../../docs/core_catalog/bindings/net.lm2#L15099)
 
-  **Форма вызова:**
+  **Форма вызова [`llhttp_get_upgrade`](../../docs/core_catalog/bindings/net.lm2#L15099):**
 
   ```lm2
-  net\http\llhttp\llhttp_get_upgrade(parser := input_parser)
+  net\http\llhttp\llhttp_get_upgrade(input_parser)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -532,10 +532,10 @@ Execute продвигает разбор, а запросы состояния 
 
   Возвращает `1`, если входящее сообщение анализируется до последнего byte и должно быть завершено путем вызова `llhttp_finish()` для EOF.
 
-  **Форма вызова:**
+  **Форма вызова [`llhttp_message_needs_eof`](../../docs/core_catalog/bindings/net.lm2#L14892):**
 
   ```lm2
-  net\http\llhttp\llhttp_message_needs_eof(parser := input_parser)
+  net\http\llhttp\llhttp_message_needs_eof(input_parser)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -548,10 +548,10 @@ Execute продвигает разбор, а запросы состояния 
 
   Возвращает `1`, если после последнего успешно проанализированного сообщения могут быть какие-либо другие сообщения.
 
-  **Форма вызова:**
+  **Форма вызова [`llhttp_should_keep_alive`](../../docs/core_catalog/bindings/net.lm2#L14898):**
 
   ```lm2
-  net\http\llhttp\llhttp_should_keep_alive(parser := input_parser)
+  net\http\llhttp\llhttp_should_keep_alive(input_parser)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -573,7 +573,7 @@ Examples:
         @c.llhttp_t: parser
         return: c.uint8_t
         run:
-            return: net\http\llhttp_get_http_major(parser := parser)
+            return: net\http\llhttp_get_http_major(parser)
 ```
 
 Нативные входы этого примера:
@@ -602,10 +602,10 @@ Examples:
 
   Включает/отключает мягкую обработку дополнительных данных, полученных после завершения сообщения и отключения поддержки активности.
 
-  **Форма вызова:**
+  **Форма вызова [`llhttp_set_lenient_data_after_close`](../../docs/core_catalog/bindings/net.lm2#L14974):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_data_after_close(parser := input_parser; enabled := input_enabled)
+  net\http\llhttp\llhttp_set_lenient_data_after_close(input_parser input_enabled)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -618,10 +618,10 @@ Examples:
 
   Включает/отключает мягкую обработку ответов на запросы `Connection: close` и HTTP/1.0 .
 
-  **Форма вызова:**
+  **Форма вызова [`llhttp_set_lenient_keep_alive`](../../docs/core_catalog/bindings/net.lm2#L14995):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_keep_alive(parser := input_parser; enabled := input_enabled)
+  net\http\llhttp\llhttp_set_lenient_keep_alive(input_parser input_enabled)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -634,10 +634,10 @@ Examples:
 
   Включает/выключает щадящую обработку разделителей строк.
 
-  **Форма вызова:**
+  **Форма вызова [`llhttp_set_lenient_optional_cr_before_lf`](../../docs/core_catalog/bindings/net.lm2#L15002):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_optional_cr_before_lf(parser := input_parser; enabled := input_enabled)
+  net\http\llhttp\llhttp_set_lenient_optional_cr_before_lf(input_parser input_enabled)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -650,10 +650,10 @@ Examples:
 
   Включает/отключает мягкую обработку неполных последовательностей CRLF.
 
-  **Форма вызова:**
+  **Форма вызова [`llhttp_set_lenient_optional_lf_after_cr`](../../docs/core_catalog/bindings/net.lm2#L15016):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_optional_lf_after_cr(parser := input_parser; enabled := input_enabled)
+  net\http\llhttp\llhttp_set_lenient_optional_lf_after_cr(input_parser input_enabled)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -666,10 +666,10 @@ Examples:
 
   Включает/отключает мягкую обработку заголовка `Transfer-Encoding`.
 
-  **Форма вызова:**
+  **Форма вызова [`llhttp_set_lenient_transfer_encoding`](../../docs/core_catalog/bindings/net.lm2#L15030):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_transfer_encoding(parser := input_parser; enabled := input_enabled)
+  net\http\llhttp\llhttp_set_lenient_transfer_encoding(input_parser input_enabled)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -682,10 +682,10 @@ Examples:
 
   Включает/отключает мягкую обработку версии HTTP.
 
-  **Форма вызова:**
+  **Форма вызова [`llhttp_set_lenient_version`](../../docs/core_catalog/bindings/net.lm2#L15037):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_version(parser := input_parser; enabled := input_enabled)
+  net\http\llhttp\llhttp_set_lenient_version(input_parser input_enabled)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

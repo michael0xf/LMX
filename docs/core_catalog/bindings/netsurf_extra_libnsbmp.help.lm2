@@ -60,7 +60,7 @@ C99Help_netsurf_extra_libnsbmp:
             c.uint16_t: height
             return: @c.bmp_image
             run:
-                return: image\ico_find(ico := ico; width := width; height := height)
+                return: image\ico_find(ico width height)
     ---
     Tests:
         []char: file "netsurf_extra_libnsbmp.help.lm2"
@@ -93,13 +93,13 @@ C99Help_netsurf_extra_libnsbmp:
                 @c.ico_collection: input00_00 ico
                 c.uint16_t: input00_01 width
                 c.uint16_t: input00_02 height
-                @c.bmp_image: actual00 C99Help_netsurf_extra_libnsbmp\Examples\usage\run(ico := input00_00; width := input00_01; height := input00_02)
+                @c.bmp_image: actual00 C99Help_netsurf_extra_libnsbmp\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 = 0
                     return: 0
-                int: observed0SelectedWidth savedSelectedWidth(input0 := input00_00; input1 := input00_01; input2 := input00_02; nativeResult := actual00)
+                int: observed0SelectedWidth savedSelectedWidth(input00_00 input00_01 input00_02 actual00)
                 if: observed0SelectedWidth != (32)
                     return: 0
-                int: observed0SelectedHeight savedSelectedHeight(input0 := input00_00; input1 := input00_01; input2 := input00_02; nativeResult := actual00)
+                int: observed0SelectedHeight savedSelectedHeight(input00_00 input00_01 input00_02 actual00)
                 if: observed0SelectedHeight != (32)
                     return: 0
                 return: 1

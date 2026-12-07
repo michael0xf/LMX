@@ -35,10 +35,10 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   **Result:** 0 on success, -1 on failure.
 
-  **Call shape:**
+  **Call shape [`evhttp_accept_socket`](../../docs/core_catalog/bindings/net.lm2#L12060):**
 
   ```lm2
-  net\event\libevent\evhttp_accept_socket(http := input_http; fd := input_fd)
+  net\event\libevent\evhttp_accept_socket(input_http input_fd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -53,10 +53,10 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   **Result:** Handle for the socket on success, NULL on failure.
 
-  **Call shape:**
+  **Call shape [`evhttp_accept_socket_with_handle`](../../docs/core_catalog/bindings/net.lm2#L12047):**
 
   ```lm2
-  net\event\libevent\evhttp_accept_socket_with_handle(http := input_http; fd := input_fd)
+  net\event\libevent\evhttp_accept_socket_with_handle(input_http input_fd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -69,10 +69,10 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   Add a server alias to an http object. The http object can be a virtual host or the main server.
 
-  **Call shape:**
+  **Call shape [`evhttp_add_server_alias`](../../docs/core_catalog/bindings/net.lm2#L12173):**
 
   ```lm2
-  net\event\libevent\evhttp_add_server_alias(http := input_http; alias := input_alias)
+  net\event\libevent\evhttp_add_server_alias(input_http input_alias)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -87,10 +87,10 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   **Result:** 0 on success, -1 on failure
 
-  **Call shape:**
+  **Call shape [`evhttp_add_virtual_host`](../../docs/core_catalog/bindings/net.lm2#L12101):**
 
   ```lm2
-  net\event\libevent\evhttp_add_virtual_host(http := input_http; pattern := input_pattern; vhost := input_vhost)
+  net\event\libevent\evhttp_add_virtual_host(input_http input_pattern input_vhost)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -103,10 +103,10 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   The most low-level evhttp_bind/accept method: takes an evconnlistener, and returns an evhttp_bound_socket. The listener will be freed when the bound socket is freed.
 
-  **Call shape:**
+  **Call shape [`evhttp_bind_listener`](../../docs/core_catalog/bindings/net.lm2#L12129):**
 
   ```lm2
-  net\event\libevent\evhttp_bind_listener(http := input_http; listener := input_listener)
+  net\event\libevent\evhttp_bind_listener(input_http input_listener)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -121,10 +121,10 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   **Result:** 0 on success, -1 on failure.
 
-  **Call shape:**
+  **Call shape [`evhttp_bind_socket`](../../docs/core_catalog/bindings/net.lm2#L12238):**
 
   ```lm2
-  net\event\libevent\evhttp_bind_socket(http := input_http; address := input_address; port := input_port)
+  net\event\libevent\evhttp_bind_socket(input_http input_address input_port)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -139,10 +139,10 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   **Result:** Handle for the socket on success, NULL on failure.
 
-  **Call shape:**
+  **Call shape [`evhttp_bind_socket_with_handle`](../../docs/core_catalog/bindings/net.lm2#L12223):**
 
   ```lm2
-  net\event\libevent\evhttp_bind_socket_with_handle(http := input_http; address := input_address; port := input_port)
+  net\event\libevent\evhttp_bind_socket_with_handle(input_http input_address input_port)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -157,10 +157,10 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   **Result:** the file descriptor used by the bound socket
 
-  **Call shape:**
+  **Call shape [`evhttp_bound_socket_get_fd`](../../docs/core_catalog/bindings/net.lm2#L8945):**
 
   ```lm2
-  net\event\libevent\evhttp_bound_socket_get_fd(bound_socket := input_bound_socket)
+  net\event\libevent\evhttp_bound_socket_get_fd(input_bound_socket)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -173,10 +173,10 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   Return the listener used to implement a bound socket.
 
-  **Call shape:**
+  **Call shape [`evhttp_bound_socket_get_listener`](../../docs/core_catalog/bindings/net.lm2#L8955):**
 
   ```lm2
-  net\event\libevent\evhttp_bound_socket_get_listener(bound := input_bound)
+  net\event\libevent\evhttp_bound_socket_get_listener(input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -189,10 +189,10 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   Makes an HTTP server stop accepting connections on the specified socket
 
-  **Call shape:**
+  **Call shape [`evhttp_del_accept_socket`](../../docs/core_catalog/bindings/net.lm2#L12072):**
 
   ```lm2
-  net\event\libevent\evhttp_del_accept_socket(http := input_http; bound_socket := input_bound_socket)
+  net\event\libevent\evhttp_del_accept_socket(input_http input_bound_socket)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -205,10 +205,10 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   Removes the callback for a specified URI
 
-  **Call shape:**
+  **Call shape [`evhttp_del_cb`](../../docs/core_catalog/bindings/net.lm2#L12161):**
 
   ```lm2
-  net\event\libevent\evhttp_del_cb(arg1 := input_arg1; arg2 := input_arg2)
+  net\event\libevent\evhttp_del_cb(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -221,10 +221,10 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   Applies the function specified in the first argument to all evhttp_bound_sockets associated with "http". The user must not attempt to free or remove any connections, sockets or listeners in the callback "function".
 
-  **Call shape:**
+  **Call shape [`evhttp_foreach_bound_socket`](../../docs/core_catalog/bindings/net.lm2#L12278):**
 
   ```lm2
-  net\event\libevent\evhttp_foreach_bound_socket(http := input_http; function := input_function; argument := input_argument)
+  net\event\libevent\evhttp_foreach_bound_socket(input_http input_function input_argument)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -237,10 +237,10 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   Free the previously created HTTP server.
 
-  **Call shape:**
+  **Call shape [`evhttp_free`](../../docs/core_catalog/bindings/net.lm2#L8909):**
 
   ```lm2
-  net\event\libevent\evhttp_free(http := input_http)
+  net\event\libevent\evhttp_free(input_http)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -256,10 +256,10 @@ Bind a server to an address and install handlers; a response contains a status, 
   **Result:** a pointer to a newly initialized evhttp server structure or NULL
   on error
 
-  **Call shape:**
+  **Call shape [`evhttp_new`](../../docs/core_catalog/bindings/net.lm2#L8841):**
 
   ```lm2
-  net\event\libevent\evhttp_new(base := input_base)
+  net\event\libevent\evhttp_new(input_base)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -274,10 +274,10 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   **Result:** 0 on success, -1 on failure
 
-  **Call shape:**
+  **Call shape [`evhttp_parse_query`](../../docs/core_catalog/bindings/net.lm2#L9416):**
 
   ```lm2
-  net\event\libevent\evhttp_parse_query(uri := input_uri; headers := input_headers)
+  net\event\libevent\evhttp_parse_query(input_uri input_headers)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -292,10 +292,10 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   **Result:** 0 on success, -1 on failure
 
-  **Call shape:**
+  **Call shape [`evhttp_parse_query_str`](../../docs/core_catalog/bindings/net.lm2#L9424):**
 
   ```lm2
-  net\event\libevent\evhttp_parse_query_str(uri := input_uri; headers := input_headers)
+  net\event\libevent\evhttp_parse_query_str(input_uri input_headers)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -308,10 +308,10 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   Remove a server alias from an http object.
 
-  **Call shape:**
+  **Call shape [`evhttp_remove_server_alias`](../../docs/core_catalog/bindings/net.lm2#L12180):**
 
   ```lm2
-  net\event\libevent\evhttp_remove_server_alias(http := input_http; alias := input_alias)
+  net\event\libevent\evhttp_remove_server_alias(input_http input_alias)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -326,10 +326,10 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   **Result:** 0 on success, -1 on failure
 
-  **Call shape:**
+  **Call shape [`evhttp_remove_virtual_host`](../../docs/core_catalog/bindings/net.lm2#L8922):**
 
   ```lm2
-  net\event\libevent\evhttp_remove_virtual_host(http := input_http; vhost := input_vhost)
+  net\event\libevent\evhttp_remove_virtual_host(input_http input_vhost)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -342,10 +342,10 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   Send an HTML error message to the client.
 
-  **Call shape:**
+  **Call shape [`evhttp_send_error`](../../docs/core_catalog/bindings/net.lm2#L12478):**
 
   ```lm2
-  net\event\libevent\evhttp_send_error(req := input_req; error := input_error; reason := input_reason)
+  net\event\libevent\evhttp_send_error(input_req input_error input_reason)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -358,10 +358,10 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   Send an HTML reply to the client.
 
-  **Call shape:**
+  **Call shape [`evhttp_send_reply`](../../docs/core_catalog/bindings/net.lm2#L12537):**
 
   ```lm2
-  net\event\libevent\evhttp_send_reply(req := input_req; code := input_code; reason := input_reason; databuf := input_databuf)
+  net\event\libevent\evhttp_send_reply(input_req input_code input_reason input_databuf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -374,10 +374,10 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   Send another data chunk as part of an ongoing chunked reply.
 
-  **Call shape:**
+  **Call shape [`evhttp_send_reply_chunk`](../../docs/core_catalog/bindings/net.lm2#L12549):**
 
   ```lm2
-  net\event\libevent\evhttp_send_reply_chunk(req := input_req; databuf := input_databuf)
+  net\event\libevent\evhttp_send_reply_chunk(input_req input_databuf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -390,10 +390,10 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   Send another data chunk as part of an ongoing chunked reply.
 
-  **Call shape:**
+  **Call shape [`evhttp_send_reply_chunk_with_cb`](../../docs/core_catalog/bindings/net.lm2#L12506):**
 
   ```lm2
-  net\event\libevent\evhttp_send_reply_chunk_with_cb(arg1 := input_arg1; arg2 := input_arg2; cb := input_cb; arg := input_arg)
+  net\event\libevent\evhttp_send_reply_chunk_with_cb(input_arg1 input_arg2 input_cb input_arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -406,10 +406,10 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   Complete a chunked reply, freeing the request as appropriate.
 
-  **Call shape:**
+  **Call shape [`evhttp_send_reply_end`](../../docs/core_catalog/bindings/net.lm2#L9105):**
 
   ```lm2
-  net\event\libevent\evhttp_send_reply_end(req := input_req)
+  net\event\libevent\evhttp_send_reply_end(input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -422,10 +422,10 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   Initiate a reply that uses Transfer-Encoding chunked.
 
-  **Call shape:**
+  **Call shape [`evhttp_send_reply_start`](../../docs/core_catalog/bindings/net.lm2#L12464):**
 
   ```lm2
-  net\event\libevent\evhttp_send_reply_start(req := input_req; code := input_code; reason := input_reason)
+  net\event\libevent\evhttp_send_reply_start(input_req input_code input_reason)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -438,10 +438,10 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   Sets the what HTTP methods are supported in requests accepted by this server, and passed to user callbacks.
 
-  **Call shape:**
+  **Call shape [`evhttp_set_allowed_methods`](../../docs/core_catalog/bindings/net.lm2#L12033):**
 
   ```lm2
-  net\event\libevent\evhttp_set_allowed_methods(http := input_http; methods := input_methods)
+  net\event\libevent\evhttp_set_allowed_methods(input_http input_methods)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -454,10 +454,10 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   Set a callback used to create new bufferevents for connections to a given evhttp object.
 
-  **Call shape:**
+  **Call shape [`evhttp_set_bevcb`](../../docs/core_catalog/bindings/net.lm2#L12207):**
 
   ```lm2
-  net\event\libevent\evhttp_set_bevcb(http := input_http; cb := input_cb; arg := input_arg)
+  net\event\libevent\evhttp_set_bevcb(input_http input_cb input_arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -472,10 +472,10 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   **Result:** 0 on success, -1 if the callback existed already, -2 on failure
 
-  **Call shape:**
+  **Call shape [`evhttp_set_cb`](../../docs/core_catalog/bindings/net.lm2#L12148):**
 
   ```lm2
-  net\event\libevent\evhttp_set_cb(http := input_http; path := input_path; cb := input_cb; cb_arg := input_cb_arg)
+  net\event\libevent\evhttp_set_cb(input_http input_path input_cb input_cb_arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -488,10 +488,10 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   Set the value to use for the Content-Type header when none was provided. If the content type string is NULL, the Content-Type header will not be automatically added.
 
-  **Call shape:**
+  **Call shape [`evhttp_set_default_content_type`](../../docs/core_catalog/bindings/net.lm2#L12192):**
 
   ```lm2
-  net\event\libevent\evhttp_set_default_content_type(http := input_http; content_type := input_content_type)
+  net\event\libevent\evhttp_set_default_content_type(input_http input_content_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -507,10 +507,10 @@ Bind a server to an address and install handlers; a response contains a status, 
   **Result:** 0 on success, otherwise non zero (for example if flag doesn't
   supported).
 
-  **Call shape:**
+  **Call shape [`evhttp_set_flags`](../../docs/core_catalog/bindings/net.lm2#L12252):**
 
   ```lm2
-  net\event\libevent\evhttp_set_flags(http := input_http; flags := input_flags)
+  net\event\libevent\evhttp_set_flags(input_http input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -523,10 +523,10 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   Set a callback for all requests that are not caught by specific callbacks
 
-  **Call shape:**
+  **Call shape [`evhttp_set_gencb`](../../docs/core_catalog/bindings/net.lm2#L12115):**
 
   ```lm2
-  net\event\libevent\evhttp_set_gencb(http := input_http; cb := input_cb; arg := input_arg)
+  net\event\libevent\evhttp_set_gencb(input_http input_cb input_arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -539,10 +539,10 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   XXX Document.
 
-  **Call shape:**
+  **Call shape [`evhttp_set_max_body_size`](../../docs/core_catalog/bindings/net.lm2#L12010):**
 
   ```lm2
-  net\event\libevent\evhttp_set_max_body_size(http := input_http; max_body_size := input_max_body_size)
+  net\event\libevent\evhttp_set_max_body_size(input_http input_max_body_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -555,10 +555,10 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   Set the timeout for an HTTP request.
 
-  **Call shape:**
+  **Call shape [`evhttp_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L12263):**
 
   ```lm2
-  net\event\libevent\evhttp_set_timeout(http := input_http; timeout_in_secs := input_timeout_in_secs)
+  net\event\libevent\evhttp_set_timeout(input_http input_timeout_in_secs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -571,10 +571,10 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   Set the timeout for an HTTP request.
 
-  **Call shape:**
+  **Call shape [`evhttp_set_timeout_tv`](../../docs/core_catalog/bindings/net.lm2#L12084):**
 
   ```lm2
-  net\event\libevent\evhttp_set_timeout_tv(http := input_http; tv := input_tv)
+  net\event\libevent\evhttp_set_timeout_tv(input_http input_tv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -590,10 +590,10 @@ Bind a server to an address and install handlers; a response contains a status, 
   **Result:** a pointer to a newly initialized evhttp server structure
   or NULL on error
 
-  **Call shape:**
+  **Call shape [`evhttp_start`](../../docs/core_catalog/bindings/net.lm2#L9402):**
 
   ```lm2
-  net\event\libevent\evhttp_start(address := input_address; port := input_port)
+  net\event\libevent\evhttp_start(input_address input_port)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -618,10 +618,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   **Result:** 0 on success, -1  otherwise.
 
-  **Call shape:**
+  **Call shape [`evhttp_add_header`](../../docs/core_catalog/bindings/net.lm2#L12727):**
 
   ```lm2
-  net\event\libevent\evhttp_add_header(headers := input_headers; key := input_key; value := input_value)
+  net\event\libevent\evhttp_add_header(input_headers input_key input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -634,10 +634,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Removes all headers from the header list.
 
-  **Call shape:**
+  **Call shape [`evhttp_clear_headers`](../../docs/core_catalog/bindings/net.lm2#L9125):**
 
   ```lm2
-  net\event\libevent\evhttp_clear_headers(headers := input_headers)
+  net\event\libevent\evhttp_clear_headers(input_headers)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -648,10 +648,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
 - [`net\event\evhttp_connection_set_max_headers_size`](../../docs/core_catalog/bindings/net.lm2#L12299)
 
-  **Call shape:**
+  **Call shape [`evhttp_connection_set_max_headers_size`](../../docs/core_catalog/bindings/net.lm2#L12299):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_max_headers_size(evcon := input_evcon; new_max_headers_size := input_new_max_headers_size)
+  net\event\libevent\evhttp_connection_set_max_headers_size(input_evcon input_new_max_headers_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -666,10 +666,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   **Result:** a newly allocated unencoded URI or NULL on failure
 
-  **Call shape:**
+  **Call shape [`evhttp_decode_uri`](../../docs/core_catalog/bindings/net.lm2#L7960):**
 
   ```lm2
-  net\event\libevent\evhttp_decode_uri(uri := input_uri)
+  net\event\libevent\evhttp_decode_uri(input_uri)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -684,10 +684,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   **Result:** a newly allocated URI-encoded string or NULL on failure
 
-  **Call shape:**
+  **Call shape [`evhttp_encode_uri`](../../docs/core_catalog/bindings/net.lm2#L7947):**
 
   ```lm2
-  net\event\libevent\evhttp_encode_uri(str := input_str)
+  net\event\libevent\evhttp_encode_uri(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -703,10 +703,10 @@ URL parsing and encoding are separate from constructing and reading request head
   **Result:** a pointer to the value for the header or NULL if the header
   could not be found.
 
-  **Call shape:**
+  **Call shape [`evhttp_find_header`](../../docs/core_catalog/bindings/net.lm2#L9630):**
 
   ```lm2
-  net\event\libevent\evhttp_find_header(headers := input_headers; key := input_key)
+  net\event\libevent\evhttp_find_header(input_headers input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -721,10 +721,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   **Result:** an escaped HTML string or NULL on error
 
-  **Call shape:**
+  **Call shape [`evhttp_htmlescape`](../../docs/core_catalog/bindings/net.lm2#L7900):**
 
   ```lm2
-  net\event\libevent\evhttp_htmlescape(html := input_html)
+  net\event\libevent\evhttp_htmlescape(input_html)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -739,10 +739,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   **Result:** 0 if the header was removed, -1  otherwise.
 
-  **Call shape:**
+  **Call shape [`evhttp_remove_header`](../../docs/core_catalog/bindings/net.lm2#L12711):**
 
   ```lm2
-  net\event\libevent\evhttp_remove_header(headers := input_headers; key := input_key)
+  net\event\libevent\evhttp_remove_header(input_headers input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -755,10 +755,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Returns the request URI (parsed)
 
-  **Call shape:**
+  **Call shape [`evhttp_request_get_evhttp_uri`](../../docs/core_catalog/bindings/net.lm2#L8149):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_evhttp_uri(req := input_req)
+  net\event\libevent\evhttp_request_get_evhttp_uri(input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -771,10 +771,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Returns the input headers
 
-  **Call shape:**
+  **Call shape [`evhttp_request_get_input_headers`](../../docs/core_catalog/bindings/net.lm2#L9062):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_input_headers(req := input_req)
+  net\event\libevent\evhttp_request_get_input_headers(input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -787,10 +787,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Returns the output headers
 
-  **Call shape:**
+  **Call shape [`evhttp_request_get_output_headers`](../../docs/core_catalog/bindings/net.lm2#L9068):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_output_headers(req := input_req)
+  net\event\libevent\evhttp_request_get_output_headers(input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -803,10 +803,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Returns the request URI
 
-  **Call shape:**
+  **Call shape [`evhttp_request_get_uri`](../../docs/core_catalog/bindings/net.lm2#L8139):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_uri(req := input_req)
+  net\event\libevent\evhttp_request_get_uri(input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -819,10 +819,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Register callback for additional parsing of request headers.
 
-  **Call shape:**
+  **Call shape [`evhttp_request_set_header_cb`](../../docs/core_catalog/bindings/net.lm2#L12576):**
 
   ```lm2
-  net\event\libevent\evhttp_request_set_header_cb(arg1 := input_arg1; cb := input_cb)
+  net\event\libevent\evhttp_request_set_header_cb(input_arg1 input_cb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -835,10 +835,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   XXX Document.
 
-  **Call shape:**
+  **Call shape [`evhttp_set_max_headers_size`](../../docs/core_catalog/bindings/net.lm2#L12021):**
 
   ```lm2
-  net\event\libevent\evhttp_set_max_headers_size(http := input_http; max_headers_size := input_max_headers_size)
+  net\event\libevent\evhttp_set_max_headers_size(input_http input_max_headers_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -851,10 +851,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Free all memory allocated for a parsed uri. Only use this for URIs generated by evhttp_uri_parse.
 
-  **Call shape:**
+  **Call shape [`evhttp_uri_free`](../../docs/core_catalog/bindings/net.lm2#L9115):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_free(uri := input_uri)
+  net\event\libevent\evhttp_uri_free(input_uri)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -867,10 +867,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Return the fragment part of an evhttp_uri (excluding the leading "#"), or NULL if it has no fragment set
 
-  **Call shape:**
+  **Call shape [`evhttp_uri_get_fragment`](../../docs/core_catalog/bindings/net.lm2#L8169):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_get_fragment(uri := input_uri)
+  net\event\libevent\evhttp_uri_get_fragment(input_uri)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -883,10 +883,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Return the host part of an evhttp_uri, or NULL if it has no host set. The host may either be a regular hostname (conforming to the RFC 3986 "regname" production), or an IPv4 address, or the empty string, or a bracketed IPv6 address, or a bracketed 'IP-Future' address.
 
-  **Call shape:**
+  **Call shape [`evhttp_uri_get_host`](../../docs/core_catalog/bindings/net.lm2#L8177):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_get_host(uri := input_uri)
+  net\event\libevent\evhttp_uri_get_host(input_uri)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -899,10 +899,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Return the path part of an evhttp_uri, or NULL if it has no path set
 
-  **Call shape:**
+  **Call shape [`evhttp_uri_get_path`](../../docs/core_catalog/bindings/net.lm2#L8183):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_get_path(uri := input_uri)
+  net\event\libevent\evhttp_uri_get_path(input_uri)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -915,10 +915,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Return the port part of an evhttp_uri, or -1 if there is no port set.
 
-  **Call shape:**
+  **Call shape [`evhttp_uri_get_port`](../../docs/core_catalog/bindings/net.lm2#L8212):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_get_port(uri := input_uri)
+  net\event\libevent\evhttp_uri_get_port(input_uri)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -931,10 +931,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Return the query part of an evhttp_uri (excluding the leading "?"), or NULL if it has no query set
 
-  **Call shape:**
+  **Call shape [`evhttp_uri_get_query`](../../docs/core_catalog/bindings/net.lm2#L8189):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_get_query(uri := input_uri)
+  net\event\libevent\evhttp_uri_get_query(input_uri)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -947,10 +947,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Return the scheme of an evhttp_uri, or NULL if there is no scheme has been set and the evhttp_uri contains a Relative-Ref.
 
-  **Call shape:**
+  **Call shape [`evhttp_uri_get_scheme`](../../docs/core_catalog/bindings/net.lm2#L8196):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_get_scheme(uri := input_uri)
+  net\event\libevent\evhttp_uri_get_scheme(input_uri)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -963,10 +963,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Return the userinfo part of an evhttp_uri, or NULL if it has no userinfo set.
 
-  **Call shape:**
+  **Call shape [`evhttp_uri_get_userinfo`](../../docs/core_catalog/bindings/net.lm2#L8202):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_get_userinfo(uri := input_uri)
+  net\event\libevent\evhttp_uri_get_userinfo(input_uri)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -981,10 +981,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   **Result:** an joined uri as string or NULL on error
 
-  **Call shape:**
+  **Call shape [`evhttp_uri_join`](../../docs/core_catalog/bindings/net.lm2#L12685):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_join(uri := input_uri; buf := input_buf; limit := input_limit)
+  net\event\libevent\evhttp_uri_join(input_uri input_buf input_limit)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -997,7 +997,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Return a new empty evhttp_uri with no fields set.
 
-  **Call shape:**
+  **Call shape [`evhttp_uri_new`](../../docs/core_catalog/bindings/net.lm2#L13337):**
 
   ```lm2
   net\event\libevent\evhttp_uri_new()
@@ -1013,10 +1013,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Alias for evhttp_uri_parse_with_flags(source_uri, 0)
 
-  **Call shape:**
+  **Call shape [`evhttp_uri_parse`](../../docs/core_catalog/bindings/net.lm2#L7921):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_parse(source_uri := input_source_uri)
+  net\event\libevent\evhttp_uri_parse(input_source_uri)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1031,10 +1031,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   **Result:** uri container to hold parsed data, or NULL if there is error
 
-  **Call shape:**
+  **Call shape [`evhttp_uri_parse_with_flags`](../../docs/core_catalog/bindings/net.lm2#L9577):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_parse_with_flags(source_uri := input_source_uri; flags := input_flags)
+  net\event\libevent\evhttp_uri_parse_with_flags(input_source_uri input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1047,10 +1047,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Changes the flags set on a given URI. See EVHTTP_URI_* for a list of flags.
 
-  **Call shape:**
+  **Call shape [`evhttp_uri_set_flags`](../../docs/core_catalog/bindings/net.lm2#L12697):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_set_flags(uri := input_uri; flags := input_flags)
+  net\event\libevent\evhttp_uri_set_flags(input_uri input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1063,10 +1063,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Set the fragment of an evhttp_uri, or clear the fragment if fragment==NULL. The fragment should not include a leading "#". Returns 0 on success, -1 if fragment is not well-formed.
 
-  **Call shape:**
+  **Call shape [`evhttp_uri_set_fragment`](../../docs/core_catalog/bindings/net.lm2#L12590):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_set_fragment(uri := input_uri; fragment := input_fragment)
+  net\event\libevent\evhttp_uri_set_fragment(input_uri input_fragment)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1079,10 +1079,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Set the host of an evhttp_uri, or clear the host if host==NULL. Returns 0 on success, -1 if host is not well-formed.
 
-  **Call shape:**
+  **Call shape [`evhttp_uri_set_host`](../../docs/core_catalog/bindings/net.lm2#L12603):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_set_host(uri := input_uri; host := input_host)
+  net\event\libevent\evhttp_uri_set_host(input_uri input_host)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1095,10 +1095,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Set the path of an evhttp_uri, or clear the path if path==NULL. Returns 0 on success, -1 if path is not well-formed.
 
-  **Call shape:**
+  **Call shape [`evhttp_uri_set_path`](../../docs/core_catalog/bindings/net.lm2#L12616):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_set_path(uri := input_uri; path := input_path)
+  net\event\libevent\evhttp_uri_set_path(input_uri input_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1111,10 +1111,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Set the port of an evhttp_uri, or clear the port if port==-1. Returns 0 on success, -1 if port is not well-formed.
 
-  **Call shape:**
+  **Call shape [`evhttp_uri_set_port`](../../docs/core_catalog/bindings/net.lm2#L12669):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_set_port(uri := input_uri; port := input_port)
+  net\event\libevent\evhttp_uri_set_port(input_uri input_port)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1127,10 +1127,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Set the query of an evhttp_uri, or clear the query if query==NULL. The query should not include a leading "?". Returns 0 on success, -1 if query is not well-formed.
 
-  **Call shape:**
+  **Call shape [`evhttp_uri_set_query`](../../docs/core_catalog/bindings/net.lm2#L12629):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_set_query(uri := input_uri; query := input_query)
+  net\event\libevent\evhttp_uri_set_query(input_uri input_query)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1143,10 +1143,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Set the scheme of an evhttp_uri, or clear the scheme if scheme==NULL. Returns 0 on success, -1 if scheme is not well-formed.
 
-  **Call shape:**
+  **Call shape [`evhttp_uri_set_scheme`](../../docs/core_catalog/bindings/net.lm2#L12642):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_set_scheme(uri := input_uri; scheme := input_scheme)
+  net\event\libevent\evhttp_uri_set_scheme(input_uri input_scheme)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1159,10 +1159,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Set the userinfo of an evhttp_uri, or clear the userinfo if userinfo==NULL. Returns 0 on success, -1 if userinfo is not well-formed.
 
-  **Call shape:**
+  **Call shape [`evhttp_uri_set_userinfo`](../../docs/core_catalog/bindings/net.lm2#L12655):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_set_userinfo(uri := input_uri; userinfo := input_userinfo)
+  net\event\libevent\evhttp_uri_set_userinfo(input_uri input_userinfo)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1177,10 +1177,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   **Result:** a newly allocated unencoded URI or NULL on failure
 
-  **Call shape:**
+  **Call shape [`evhttp_uridecode`](../../docs/core_catalog/bindings/net.lm2#L9536):**
 
   ```lm2
-  net\event\libevent\evhttp_uridecode(uri := input_uri; decode_plus := input_decode_plus; size_out := input_size_out)
+  net\event\libevent\evhttp_uridecode(input_uri input_decode_plus input_size_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1195,10 +1195,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   **Result:** a newly allocate URI-encoded string, or NULL on failure.
 
-  **Call shape:**
+  **Call shape [`evhttp_uriencode`](../../docs/core_catalog/bindings/net.lm2#L9375):**
 
   ```lm2
-  net\event\libevent\evhttp_uriencode(str := input_str; size := input_size; space_to_plus := input_space_to_plus)
+  net\event\libevent\evhttp_uriencode(input_str input_size input_space_to_plus)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1221,10 +1221,10 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   Cancels a pending HTTP request.
 
-  **Call shape:**
+  **Call shape [`evhttp_cancel_request`](../../docs/core_catalog/bindings/net.lm2#L9087):**
 
   ```lm2
-  net\event\libevent\evhttp_cancel_request(req := input_req)
+  net\event\libevent\evhttp_cancel_request(input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1240,10 +1240,10 @@ A request retains HTTP message parameters and is associated with a connection; a
   **Result:** an evhttp_connection object that can be used for making requests or
   NULL on error
 
-  **Call shape:**
+  **Call shape [`evhttp_connection_base_bufferevent_new`](../../docs/core_catalog/bindings/net.lm2#L11720):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_base_bufferevent_new(base := input_base; dnsbase := input_dnsbase; bev := input_bev; address := input_address; port := input_port)
+  net\event\libevent\evhttp_connection_base_bufferevent_new(input_base input_dnsbase input_bev input_address input_port)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1259,10 +1259,10 @@ A request retains HTTP message parameters and is associated with a connection; a
   **Result:** an evhttp_connection object that can be used for making requests or
   NULL on error
 
-  **Call shape:**
+  **Call shape [`evhttp_connection_base_new`](../../docs/core_catalog/bindings/net.lm2#L11740):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_base_new(base := input_base; dnsbase := input_dnsbase; address := input_address; port := input_port)
+  net\event\libevent\evhttp_connection_base_new(input_base input_dnsbase input_address input_port)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1275,10 +1275,10 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   Frees an http connection
 
-  **Call shape:**
+  **Call shape [`evhttp_connection_free`](../../docs/core_catalog/bindings/net.lm2#L8997):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_free(evcon := input_evcon)
+  net\event\libevent\evhttp_connection_free(input_evcon)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1291,10 +1291,10 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   Disowns a given connection object
 
-  **Call shape:**
+  **Call shape [`evhttp_connection_free_on_completion`](../../docs/core_catalog/bindings/net.lm2#L9003):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_free_on_completion(evcon := input_evcon)
+  net\event\libevent\evhttp_connection_free_on_completion(input_evcon)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1311,10 +1311,10 @@ A request retains HTTP message parameters and is associated with a connection; a
   or connection is not connected,
   otherwise it return pointer to struct sockaddr_storage
 
-  **Call shape:**
+  **Call shape [`evhttp_connection_get_addr`](../../docs/core_catalog/bindings/net.lm2#L8968):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_get_addr(evcon := input_evcon)
+  net\event\libevent\evhttp_connection_get_addr(input_evcon)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1327,10 +1327,10 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   Returns the underlying event_base for this connection
 
-  **Call shape:**
+  **Call shape [`evhttp_connection_get_base`](../../docs/core_catalog/bindings/net.lm2#L9013):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_get_base(req := input_req)
+  net\event\libevent\evhttp_connection_get_base(input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1343,10 +1343,10 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   Return the bufferevent that an evhttp_connection is using.
 
-  **Call shape:**
+  **Call shape [`evhttp_connection_get_bufferevent`](../../docs/core_catalog/bindings/net.lm2#L8978):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_get_bufferevent(evcon := input_evcon)
+  net\event\libevent\evhttp_connection_get_bufferevent(input_evcon)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1359,10 +1359,10 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   Get the remote address and port associated with this connection.
 
-  **Call shape:**
+  **Call shape [`evhttp_connection_get_peer`](../../docs/core_catalog/bindings/net.lm2#L12384):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_get_peer(evcon := input_evcon; address := input_address; port := input_port)
+  net\event\libevent\evhttp_connection_get_peer(input_evcon input_address input_port)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1375,10 +1375,10 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   Return the HTTP server associated with this connection, or NULL.
 
-  **Call shape:**
+  **Call shape [`evhttp_connection_get_server`](../../docs/core_catalog/bindings/net.lm2#L8988):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_get_server(evcon := input_evcon)
+  net\event\libevent\evhttp_connection_get_server(input_evcon)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1391,10 +1391,10 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   A connection object that can be used to for making HTTP requests. The connection object tries to establish the connection when it is given an http request object.
 
-  **Call shape:**
+  **Call shape [`evhttp_connection_new`](../../docs/core_catalog/bindings/net.lm2#L9389):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_new(address := input_address; port := input_port)
+  net\event\libevent\evhttp_connection_new(input_address input_port)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1407,10 +1407,10 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   Associates an event base with the connection - can only be called on a freshly created connection object that has not been used yet.
 
-  **Call shape:**
+  **Call shape [`evhttp_connection_set_base`](../../docs/core_catalog/bindings/net.lm2#L12415):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_base(evcon := input_evcon; base := input_base)
+  net\event\libevent\evhttp_connection_set_base(input_evcon input_base)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1423,10 +1423,10 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   Set a callback for connection close.
 
-  **Call shape:**
+  **Call shape [`evhttp_connection_set_closecb`](../../docs/core_catalog/bindings/net.lm2#L12450):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_closecb(evcon := input_evcon; arg2 := input_arg2; arg3 := input_arg3)
+  net\event\libevent\evhttp_connection_set_closecb(input_evcon input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1439,10 +1439,10 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   Set family hint for DNS requests.
 
-  **Call shape:**
+  **Call shape [`evhttp_connection_set_family`](../../docs/core_catalog/bindings/net.lm2#L12323):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_family(evcon := input_evcon; family := input_family)
+  net\event\libevent\evhttp_connection_set_family(input_evcon input_family)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1458,10 +1458,10 @@ A request retains HTTP message parameters and is associated with a connection; a
   **Result:** 0 on success, otherwise non zero (for example if flag doesn't
   supported).
 
-  **Call shape:**
+  **Call shape [`evhttp_connection_set_flags`](../../docs/core_catalog/bindings/net.lm2#L12336):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_flags(evcon := input_evcon; flags := input_flags)
+  net\event\libevent\evhttp_connection_set_flags(input_evcon input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1474,10 +1474,10 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   Sets the delay before retrying requests on this connection. This is only used if evhttp_connection_set_retries is used to make the number of retries at least one. Each retry after the first is twice as long as the one before it.
 
-  **Call shape:**
+  **Call shape [`evhttp_connection_set_initial_retry_tv`](../../docs/core_catalog/bindings/net.lm2#L12429):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_initial_retry_tv(evcon := input_evcon; tv := input_tv)
+  net\event\libevent\evhttp_connection_set_initial_retry_tv(input_evcon input_tv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1490,10 +1490,10 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   sets the ip address from which http connections are made
 
-  **Call shape:**
+  **Call shape [`evhttp_connection_set_local_address`](../../docs/core_catalog/bindings/net.lm2#L12370):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_local_address(evcon := input_evcon; address := input_address)
+  net\event\libevent\evhttp_connection_set_local_address(input_evcon input_address)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1506,10 +1506,10 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   sets the local port from which http connections are made
 
-  **Call shape:**
+  **Call shape [`evhttp_connection_set_local_port`](../../docs/core_catalog/bindings/net.lm2#L12311):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_local_port(evcon := input_evcon; port := input_port)
+  net\event\libevent\evhttp_connection_set_local_port(input_evcon input_port)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1520,10 +1520,10 @@ A request retains HTTP message parameters and is associated with a connection; a
 
 - [`net\event\evhttp_connection_set_max_body_size`](../../docs/core_catalog/bindings/net.lm2#L12289)
 
-  **Call shape:**
+  **Call shape [`evhttp_connection_set_max_body_size`](../../docs/core_catalog/bindings/net.lm2#L12289):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_max_body_size(evcon := input_evcon; new_max_body_size := input_new_max_body_size)
+  net\event\libevent\evhttp_connection_set_max_body_size(input_evcon input_new_max_body_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1536,10 +1536,10 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   Sets the retry limit for this connection - -1 repeats indefinitely
 
-  **Call shape:**
+  **Call shape [`evhttp_connection_set_retries`](../../docs/core_catalog/bindings/net.lm2#L12347):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_retries(evcon := input_evcon; retry_max := input_retry_max)
+  net\event\libevent\evhttp_connection_set_retries(input_evcon input_retry_max)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1552,10 +1552,10 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   Sets the timeout in seconds for events related to this connection
 
-  **Call shape:**
+  **Call shape [`evhttp_connection_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L12358):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_timeout(evcon := input_evcon; timeout_in_secs := input_timeout_in_secs)
+  net\event\libevent\evhttp_connection_set_timeout(input_evcon input_timeout_in_secs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1568,10 +1568,10 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   Sets the timeout for events related to this connection. Takes a struct timeval.
 
-  **Call shape:**
+  **Call shape [`evhttp_connection_set_timeout_tv`](../../docs/core_catalog/bindings/net.lm2#L12436):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_timeout_tv(evcon := input_evcon; tv := input_tv)
+  net\event\libevent\evhttp_connection_set_timeout_tv(input_evcon input_tv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1586,10 +1586,10 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   **Result:** 0 on success, -1 on failure
 
-  **Call shape:**
+  **Call shape [`evhttp_make_request`](../../docs/core_catalog/bindings/net.lm2#L12402):**
 
   ```lm2
-  net\event\libevent\evhttp_make_request(evcon := input_evcon; req := input_req; type := input_type; uri := input_uri)
+  net\event\libevent\evhttp_make_request(input_evcon input_req input_type input_uri)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1602,10 +1602,10 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   Frees the request object and removes associated events.
 
-  **Call shape:**
+  **Call shape [`evhttp_request_free`](../../docs/core_catalog/bindings/net.lm2#L9093):**
 
   ```lm2
-  net\event\libevent\evhttp_request_free(req := input_req)
+  net\event\libevent\evhttp_request_free(input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1618,10 +1618,10 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   Returns the request command
 
-  **Call shape:**
+  **Call shape [`evhttp_request_get_command`](../../docs/core_catalog/bindings/net.lm2#L8124):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_command(req := input_req)
+  net\event\libevent\evhttp_request_get_command(input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1634,10 +1634,10 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   Returns the connection object associated with the request or NULL
 
-  **Call shape:**
+  **Call shape [`evhttp_request_get_connection`](../../docs/core_catalog/bindings/net.lm2#L9052):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_connection(req := input_req)
+  net\event\libevent\evhttp_request_get_connection(input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1650,10 +1650,10 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   Returns the host associated with the request. If a client sends an absolute URI, the host part of that is preferred. Otherwise, the input headers are searched for a Host: header. NULL is returned if no absolute URI or Host: header is provided.
 
-  **Call shape:**
+  **Call shape [`evhttp_request_get_host`](../../docs/core_catalog/bindings/net.lm2#L9026):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_host(req := input_req)
+  net\event\libevent\evhttp_request_get_host(input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1666,10 +1666,10 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   Returns the input buffer
 
-  **Call shape:**
+  **Call shape [`evhttp_request_get_input_buffer`](../../docs/core_catalog/bindings/net.lm2#L9036):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_input_buffer(req := input_req)
+  net\event\libevent\evhttp_request_get_input_buffer(input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1682,10 +1682,10 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   Returns the output buffer
 
-  **Call shape:**
+  **Call shape [`evhttp_request_get_output_buffer`](../../docs/core_catalog/bindings/net.lm2#L9042):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_output_buffer(req := input_req)
+  net\event\libevent\evhttp_request_get_output_buffer(input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1696,10 +1696,10 @@ A request retains HTTP message parameters and is associated with a connection; a
 
 - [`net\event\evhttp_request_get_response_code`](../../docs/core_catalog/bindings/net.lm2#L8158)
 
-  **Call shape:**
+  **Call shape [`evhttp_request_get_response_code`](../../docs/core_catalog/bindings/net.lm2#L8158):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_response_code(req := input_req)
+  net\event\libevent\evhttp_request_get_response_code(input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1710,10 +1710,10 @@ A request retains HTTP message parameters and is associated with a connection; a
 
 - [`net\event\evhttp_request_get_response_code_line`](../../docs/core_catalog/bindings/net.lm2#L8133)
 
-  **Call shape:**
+  **Call shape [`evhttp_request_get_response_code_line`](../../docs/core_catalog/bindings/net.lm2#L8133):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_response_code_line(req := input_req)
+  net\event\libevent\evhttp_request_get_response_code_line(input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1726,10 +1726,10 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   Returns 1 if the request is owned by the user
 
-  **Call shape:**
+  **Call shape [`evhttp_request_is_owned`](../../docs/core_catalog/bindings/net.lm2#L9078):**
 
   ```lm2
-  net\event\libevent\evhttp_request_is_owned(req := input_req)
+  net\event\libevent\evhttp_request_is_owned(input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1742,10 +1742,10 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   Creates a new request object that needs to be filled in with the request parameters. The callback is executed when the request completed or an error occurred.
 
-  **Call shape:**
+  **Call shape [`evhttp_request_new`](../../docs/core_catalog/bindings/net.lm2#L12974):**
 
   ```lm2
-  net\event\libevent\evhttp_request_new(cb := input_cb; arg := input_arg)
+  net\event\libevent\evhttp_request_new(input_cb input_arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1758,10 +1758,10 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   Takes ownership of the request object
 
-  **Call shape:**
+  **Call shape [`evhttp_request_own`](../../docs/core_catalog/bindings/net.lm2#L9099):**
 
   ```lm2
-  net\event\libevent\evhttp_request_own(req := input_req)
+  net\event\libevent\evhttp_request_own(input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1774,10 +1774,10 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   Enable delivery of chunks to requestor.
 
-  **Call shape:**
+  **Call shape [`evhttp_request_set_chunked_cb`](../../docs/core_catalog/bindings/net.lm2#L12563):**
 
   ```lm2
-  net\event\libevent\evhttp_request_set_chunked_cb(arg1 := input_arg1; cb := input_cb)
+  net\event\libevent\evhttp_request_set_chunked_cb(input_arg1 input_cb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1790,10 +1790,10 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   Set a callback for errors
 
-  **Call shape:**
+  **Call shape [`evhttp_request_set_error_cb`](../../docs/core_catalog/bindings/net.lm2#L12490):**
 
   ```lm2
-  net\event\libevent\evhttp_request_set_error_cb(arg1 := input_arg1; arg2 := input_arg2)
+  net\event\libevent\evhttp_request_set_error_cb(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1806,10 +1806,10 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   Set a callback to be called on request completion of evhttp_send_* function.
 
-  **Call shape:**
+  **Call shape [`evhttp_request_set_on_complete_cb`](../../docs/core_catalog/bindings/net.lm2#L12521):**
 
   ```lm2
-  net\event\libevent\evhttp_request_set_on_complete_cb(req := input_req; cb := input_cb; cb_arg := input_cb_arg)
+  net\event\libevent\evhttp_request_set_on_complete_cb(input_req input_cb input_cb_arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

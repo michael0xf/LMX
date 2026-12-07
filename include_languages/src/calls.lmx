@@ -10,12 +10,12 @@ PythonObjectCall:
         private: @: guard port\enter(session)
         finally:
             port\leave(guard)
-        private: @PythonNativeResult: result operation(session\runtime; request)
+        private: @PythonNativeResult: result operation(session\runtime request)
         if: result\ok = 0
             throw: PythonBridgeFailure(result\error)
         if: result\ok != 1
-            throw: PythonBridgeFailure(PythonProblemMake\make("invalid-native-result"; result))
-        return: PythonHandleAdopt\take(port; session; result\value)
+            throw: PythonBridgeFailure(PythonProblemMake\make("invalid-native-result" result))
+        return: PythonHandleAdopt\take(port session result\value)
 
 PythonCallPack:
     @PythonNativePort: port
@@ -26,16 +26,16 @@ PythonCallPack:
     return: @PythonCallRequest
     prepare:
         throws: copy(PythonBridgeThrows)
-        private: @PythonSlot: function PythonHandleLookup\slot(port; session; callable)
+        private: @PythonSlot: function PythonHandleLookup\slot(port session callable)
         private: @: rawArgs (copy(()))
         private: @: names (copy(()))
         private: @: values (copy(()))
-        sys\resize(rawArgs; length(args))
-        sys\resize(names; length(kwargs))
-        sys\resize(values; length(kwargs))
+        sys\resize(rawArgs, length(args))
+        sys\resize(names, length(kwargs))
+        sys\resize(values, length(kwargs))
         private: size_t: index 0
         while: index < length(args)
-            private: @PythonSlot: item PythonHandleLookup\slot(port; session; args[index])
+            private: @PythonSlot: item PythonHandleLookup\slot(port, session, args[index])
             rawArgs[index] := item\token
             index += 1
         index := 0
@@ -44,10 +44,10 @@ PythonCallPack:
             private: size_t: previous 0
             while: previous < index
                 private: @PythonKeyword: prior kwargs[previous]
-                if: PythonText\equal(keyword\name; prior\name)
-                    throw: PythonBridgeFailure(PythonProblemMake\make("duplicate-keyword"; keyword))
+                if: PythonText\equal(keyword\name prior\name)
+                    throw: PythonBridgeFailure(PythonProblemMake\make("duplicate-keyword" keyword))
                 previous += 1
-            private: @PythonSlot: item PythonHandleLookup\slot(port; session; keyword\value)
+            private: @PythonSlot: item PythonHandleLookup\slot(port session keyword\value)
             names[index] := (keyword\name record)
             values[index] := item\token
             index += 1

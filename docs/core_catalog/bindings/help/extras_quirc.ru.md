@@ -4,16 +4,18 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_03f6ef7bc55621cb"></a>
 ## `quirc_begin`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `struct quirc *` | Параметр исходного C-объявления. |
-| `w` | `int *` | Параметр исходного C-объявления. |
-| `h` | `int *` | Параметр исходного C-объявления. |
+| `q` | `c.lmx_extras_quirc_struct_quirc_4700b9a224` | — |
+| `w` | `@int` | — |
+| `h` | `@int` | — |
 
 ```c
 uint8_t * quirc_begin ( struct quirc * q , int * w , int * h )
@@ -25,10 +27,10 @@ uint8_t * quirc_begin ( struct quirc * q , int * w , int * h )
 
 **Native result:** `uint8_t *`.
 
-**Форма вызова:**
+**Форма вызова [`quirc_begin`](../image.lm2#L1910):**
 
 ```lm2
-image\code\quirc\quirc_begin(q := input_q; w := input_w; h := input_h)
+image\code\quirc\quirc_begin(input_q input_w input_h)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -41,9 +43,9 @@ image\code\quirc\quirc_begin(q := input_q; w := input_w; h := input_h)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `const struct quirc *` | Параметр исходного C-объявления. |
+| `q` | `c.lmx_extras_quirc_readonly_struct_quirc_155019fb75` | — |
 
 ```c
 int quirc_count ( const struct quirc * q )
@@ -53,10 +55,10 @@ int quirc_count ( const struct quirc * q )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`quirc_count`](../image.lm2#L1815):**
 
 ```lm2
-image\code\quirc\quirc_count(q := input_q)
+image\code\quirc\quirc_count(input_q)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -69,10 +71,10 @@ image\code\quirc\quirc_count(q := input_q)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `code` | `const struct quirc_code *` | Параметр исходного C-объявления. |
-| `data` | `struct quirc_data *` | Параметр исходного C-объявления. |
+| `code` | `c.lmx_extras_quirc_readonly_struct_quirc_code_1a3baf9a62` | — |
+| `data` | `c.lmx_extras_quirc_struct_quirc_data_d1935a26ee` | — |
 
 ```c
 quirc_decode_error_t quirc_decode ( const struct quirc_code * code , struct quirc_data * data )
@@ -82,10 +84,10 @@ quirc_decode_error_t quirc_decode ( const struct quirc_code * code , struct quir
 
 **Native result:** `quirc_decode_error_t`.
 
-**Форма вызова:**
+**Форма вызова [`quirc_decode`](../image.lm2#L1878):**
 
 ```lm2
-image\code\quirc\quirc_decode(code := input_code; data := input_data)
+image\code\quirc\quirc_decode(input_code input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -98,9 +100,9 @@ image\code\quirc\quirc_decode(code := input_code; data := input_data)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `struct quirc *` | Параметр исходного C-объявления. |
+| `q` | `c.lmx_extras_quirc_struct_quirc_4700b9a224` | — |
 
 ```c
 void quirc_destroy ( struct quirc * q )
@@ -110,10 +112,10 @@ void quirc_destroy ( struct quirc * q )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`quirc_destroy`](../image.lm2#L1825):**
 
 ```lm2
-image\code\quirc\quirc_destroy(q := input_q)
+image\code\quirc\quirc_destroy(input_q)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -126,9 +128,9 @@ image\code\quirc\quirc_destroy(q := input_q)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `struct quirc *` | Параметр исходного C-объявления. |
+| `q` | `c.lmx_extras_quirc_struct_quirc_4700b9a224` | — |
 
 ```c
 void quirc_end ( struct quirc * q )
@@ -136,10 +138,10 @@ void quirc_end ( struct quirc * q )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`quirc_end`](../image.lm2#L1830):**
 
 ```lm2
-image\code\quirc\quirc_end(q := input_q)
+image\code\quirc\quirc_end(input_q)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -154,11 +156,11 @@ image\code\quirc\quirc_end(q := input_q)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `const struct quirc *` | Параметр исходного C-объявления. |
-| `index` | `int` | Параметр исходного C-объявления. |
-| `code` | `struct quirc_code *` | Параметр исходного C-объявления. |
+| `q` | `c.lmx_extras_quirc_readonly_struct_quirc_155019fb75` | — |
+| `index` | `int` | — |
+| `code` | `c.lmx_extras_quirc_struct_quirc_code_ef84a9df83` | — |
 
 ```c
 void quirc_extract ( const struct quirc * q , int index , struct quirc_code * code )
@@ -168,10 +170,10 @@ void quirc_extract ( const struct quirc * q , int index , struct quirc_code * co
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`quirc_extract`](../image.lm2#L1865):**
 
 ```lm2
-image\code\quirc\quirc_extract(q := input_q; index := input_index; code := input_code)
+image\code\quirc\quirc_extract(input_q input_index input_code)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -184,9 +186,9 @@ image\code\quirc\quirc_extract(q := input_q; index := input_index; code := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `code` | `struct quirc_code *` | Параметр исходного C-объявления. |
+| `code` | `c.lmx_extras_quirc_struct_quirc_code_ef84a9df83` | — |
 
 ```c
 void quirc_flip ( struct quirc_code * code )
@@ -196,10 +198,10 @@ void quirc_flip ( struct quirc_code * code )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`quirc_flip`](../image.lm2#L1840):**
 
 ```lm2
-image\code\quirc\quirc_flip(code := input_code)
+image\code\quirc\quirc_flip(input_code)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -222,7 +224,7 @@ struct quirc * quirc_new ( void )
 
 **Native result:** `struct quirc *`.
 
-**Форма вызова:**
+**Форма вызова [`quirc_new`](../image.lm2#L1929):**
 
 ```lm2
 image\code\quirc\quirc_new()
@@ -238,11 +240,11 @@ image\code\quirc\quirc_new()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `struct quirc *` | Параметр исходного C-объявления. |
-| `w` | `int` | Параметр исходного C-объявления. |
-| `h` | `int` | Параметр исходного C-объявления. |
+| `q` | `c.lmx_extras_quirc_struct_quirc_4700b9a224` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
 
 ```c
 int quirc_resize ( struct quirc * q , int w , int h )
@@ -254,10 +256,10 @@ int quirc_resize ( struct quirc * q , int w , int h )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`quirc_resize`](../image.lm2#L1893):**
 
 ```lm2
-image\code\quirc\quirc_resize(q := input_q; w := input_w; h := input_h)
+image\code\quirc\quirc_resize(input_q input_w input_h)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -270,9 +272,9 @@ image\code\quirc\quirc_resize(q := input_q; w := input_w; h := input_h)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `err` | `quirc_decode_error_t` | Параметр исходного C-объявления. |
+| `err` | `c.quirc_decode_error_t` | — |
 
 ```c
 const char * quirc_strerror ( quirc_decode_error_t err )
@@ -282,10 +284,10 @@ const char * quirc_strerror ( quirc_decode_error_t err )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`quirc_strerror`](../image.lm2#L1851):**
 
 ```lm2
-image\code\quirc\quirc_strerror(err := input_err)
+image\code\quirc\quirc_strerror(input_err)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -308,7 +310,7 @@ const char * quirc_version ( void )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`quirc_version`](../image.lm2#L1920):**
 
 ```lm2
 image\code\quirc\quirc_version()

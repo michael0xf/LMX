@@ -4,15 +4,17 @@ Pinned source version: `0.7.9 snapshot`. License: BSD-2-Clause.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_b9ab17455496c1f0"></a>
 ## `dmtxByteListBuild`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `storage` | `DmtxByte *` | Parameter of the source C declaration. |
-| `capacity` | `int` | Parameter of the source C declaration. |
+| `storage` | `@c.DmtxByte` | — |
+| `capacity` | `int` | — |
 
 ```c
 extern DmtxByteList dmtxByteListBuild ( DmtxByte * storage , int capacity )
@@ -22,10 +24,10 @@ dmtxbytelist.c
 
 **Native result:** `DmtxByteList`.
 
-**Call shape:**
+**Call shape [`dmtxByteListBuild`](../image.lm2#L425):**
 
 ```lm2
-image\barcode\libdmtx\dmtxByteListBuild(storage := input_storage; capacity := input_capacity)
+image\barcode\libdmtx\dmtxByteListBuild(input_storage input_capacity)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -38,9 +40,9 @@ Source: [dmtx.h:647](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `list` | `DmtxByteList *` | Parameter of the source C declaration. |
+| `list` | `@c.DmtxByteList` | — |
 
 ```c
 extern void dmtxByteListClear ( DmtxByteList * list )
@@ -48,10 +50,10 @@ extern void dmtxByteListClear ( DmtxByteList * list )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dmtxByteListClear`](../image.lm2#L1009):**
 
 ```lm2
-image\barcode\libdmtx\dmtxByteListClear(list := input_list)
+image\barcode\libdmtx\dmtxByteListClear(input_list)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -66,11 +68,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dst` | `DmtxByteList *` | Parameter of the source C declaration. |
-| `src` | `const DmtxByteList *` | Parameter of the source C declaration. |
-| `passFail` | `DmtxPassFail *` | Parameter of the source C declaration. |
+| `dst` | `@c.DmtxByteList` | — |
+| `src` | `c.lmx_knowledge_extra_libdmtx_readonly_DmtxByteList_06c2f3f717` | — |
+| `passFail` | `@c.DmtxPassFail` | — |
 
 ```c
 extern void dmtxByteListCopy ( DmtxByteList * dst , const DmtxByteList * src , DmtxPassFail * passFail )
@@ -78,10 +80,10 @@ extern void dmtxByteListCopy ( DmtxByteList * dst , const DmtxByteList * src , D
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dmtxByteListCopy`](../image.lm2#L374):**
 
 ```lm2
-image\barcode\libdmtx\dmtxByteListCopy(dst := input_dst; src := input_src; passFail := input_passFail)
+image\barcode\libdmtx\dmtxByteListCopy(input_dst input_src input_passFail)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -96,9 +98,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `list` | `DmtxByteList *` | Parameter of the source C declaration. |
+| `list` | `@c.DmtxByteList` | — |
 
 ```c
 extern DmtxBoolean dmtxByteListHasCapacity ( DmtxByteList * list )
@@ -106,10 +108,10 @@ extern DmtxBoolean dmtxByteListHasCapacity ( DmtxByteList * list )
 
 **Native result:** `DmtxBoolean`.
 
-**Call shape:**
+**Call shape [`dmtxByteListHasCapacity`](../image.lm2#L1001):**
 
 ```lm2
-image\barcode\libdmtx\dmtxByteListHasCapacity(list := input_list)
+image\barcode\libdmtx\dmtxByteListHasCapacity(input_list)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -124,12 +126,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `list` | `DmtxByteList *` | Parameter of the source C declaration. |
-| `length` | `int` | Parameter of the source C declaration. |
-| `value` | `DmtxByte` | Parameter of the source C declaration. |
-| `passFail` | `DmtxPassFail *` | Parameter of the source C declaration. |
+| `list` | `@c.DmtxByteList` | — |
+| `length` | `int` | — |
+| `value` | `c.DmtxByte` | — |
+| `passFail` | `@c.DmtxPassFail` | — |
 
 ```c
 extern void dmtxByteListInit ( DmtxByteList * list , int length , DmtxByte value , DmtxPassFail * passFail )
@@ -137,10 +139,10 @@ extern void dmtxByteListInit ( DmtxByteList * list , int length , DmtxByte value
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dmtxByteListInit`](../image.lm2#L389):**
 
 ```lm2
-image\barcode\libdmtx\dmtxByteListInit(list := input_list; length := input_length; value := input_value; passFail := input_passFail)
+image\barcode\libdmtx\dmtxByteListInit(input_list input_length input_value input_passFail)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -155,10 +157,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `list` | `DmtxByteList *` | Parameter of the source C declaration. |
-| `passFail` | `DmtxPassFail *` | Parameter of the source C declaration. |
+| `list` | `@c.DmtxByteList` | — |
+| `passFail` | `@c.DmtxPassFail` | — |
 
 ```c
 extern DmtxByte dmtxByteListPop ( DmtxByteList * list , DmtxPassFail * passFail )
@@ -166,10 +168,10 @@ extern DmtxByte dmtxByteListPop ( DmtxByteList * list , DmtxPassFail * passFail 
 
 **Native result:** `DmtxByte`.
 
-**Call shape:**
+**Call shape [`dmtxByteListPop`](../image.lm2#L401):**
 
 ```lm2
-image\barcode\libdmtx\dmtxByteListPop(list := input_list; passFail := input_passFail)
+image\barcode\libdmtx\dmtxByteListPop(input_list input_passFail)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -184,10 +186,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `list` | `DmtxByteList *` | Parameter of the source C declaration. |
-| `prefix` | `char *` | Parameter of the source C declaration. |
+| `list` | `@c.DmtxByteList` | — |
+| `prefix` | `@char` | — |
 
 ```c
 extern void dmtxByteListPrint ( DmtxByteList * list , char * prefix )
@@ -195,10 +197,10 @@ extern void dmtxByteListPrint ( DmtxByteList * list , char * prefix )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dmtxByteListPrint`](../image.lm2#L412):**
 
 ```lm2
-image\barcode\libdmtx\dmtxByteListPrint(list := input_list; prefix := input_prefix)
+image\barcode\libdmtx\dmtxByteListPrint(input_list input_prefix)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -213,11 +215,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `list` | `DmtxByteList *` | Parameter of the source C declaration. |
-| `value` | `DmtxByte` | Parameter of the source C declaration. |
-| `passFail` | `DmtxPassFail *` | Parameter of the source C declaration. |
+| `list` | `@c.DmtxByteList` | — |
+| `value` | `c.DmtxByte` | — |
+| `passFail` | `@c.DmtxPassFail` | — |
 
 ```c
 extern void dmtxByteListPush ( DmtxByteList * list , DmtxByte value , DmtxPassFail * passFail )
@@ -225,10 +227,10 @@ extern void dmtxByteListPush ( DmtxByteList * list , DmtxByte value , DmtxPassFa
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dmtxByteListPush`](../image.lm2#L361):**
 
 ```lm2
-image\barcode\libdmtx\dmtxByteListPush(list := input_list; value := input_value; passFail := input_passFail)
+image\barcode\libdmtx\dmtxByteListPush(input_list input_value input_passFail)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -243,10 +245,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `DmtxImage *` | Parameter of the source C declaration. |
-| `scale` | `int` | Parameter of the source C declaration. |
+| `img` | `@c.DmtxImage` | — |
+| `scale` | `int` | — |
 
 ```c
 extern DmtxDecode * dmtxDecodeCreate ( DmtxImage * img , int scale )
@@ -258,10 +260,10 @@ Initialize decode struct with default values
 
 **Result:** Initialized DmtxDecode struct
 
-**Call shape:**
+**Call shape [`dmtxDecodeCreate`](../image.lm2#L712):**
 
 ```lm2
-image\barcode\libdmtx\dmtxDecodeCreate(img := input_img; scale := input_scale)
+image\barcode\libdmtx\dmtxDecodeCreate(input_img input_scale)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -274,12 +276,12 @@ Source: [dmtxdecode.c:19](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `DmtxDecode *` | Parameter of the source C declaration. |
-| `totalBytes` | `int *` | Parameter of the source C declaration. |
-| `headerBytes` | `int *` | Parameter of the source C declaration. |
-| `style` | `int` | Parameter of the source C declaration. |
+| `dec` | `@c.DmtxDecode` | @out@ |
+| `totalBytes` | `@int` | @out@ |
+| `headerBytes` | `@int` | — |
+| `style` | `int` | — |
 
 ```c
 extern unsigned char * dmtxDecodeCreateDiagnostic ( DmtxDecode * dec , int * totalBytes , int * headerBytes , int style )
@@ -287,17 +289,15 @@ extern unsigned char * dmtxDecodeCreateDiagnostic ( DmtxDecode * dec , int * tot
 
 **Native result:** `unsigned char *`.
 
-**Call shape:**
+**Call shape [`dmtxDecodeCreateDiagnostic`](../image.lm2#L607):**
 
 ```lm2
-image\barcode\libdmtx\dmtxDecodeCreateDiagnostic(dec := input_dec; totalBytes := input_totalBytes; headerBytes := input_headerBytes; style := input_style)
+image\barcode\libdmtx\dmtxDecodeCreateDiagnostic(input_dec input_totalBytes input_headerBytes input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dmtx.h:580](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc/dmtx.h#L580)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [dmtx.h:580](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc/dmtx.h#L580) · [dmtx.h:580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h#L580)
 
 
 <a id="method-capi_d1c1dbd849b3b6ff"></a>
@@ -305,9 +305,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `DmtxDecode * *` | Parameter of the source C declaration. |
+| `dec` | `@@c.DmtxDecode` | — |
 
 ```c
 extern DmtxPassFail dmtxDecodeDestroy ( DmtxDecode * * dec )
@@ -317,10 +317,10 @@ Deinitialize decode struct
 
 **Result:** void
 
-**Call shape:**
+**Call shape [`dmtxDecodeDestroy`](../image.lm2#L1043):**
 
 ```lm2
-image\barcode\libdmtx\dmtxDecodeDestroy(dec := input_dec)
+image\barcode\libdmtx\dmtxDecodeDestroy(input_dec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -333,11 +333,11 @@ Source: [dmtxdecode.c:67](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `DmtxDecode *` | Parameter of the source C declaration. |
-| `x` | `int` | Parameter of the source C declaration. |
-| `y` | `int` | Parameter of the source C declaration. |
+| `dec` | `@c.DmtxDecode` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
 
 ```c
 extern unsigned char * dmtxDecodeGetCache ( DmtxDecode * dec , int x , int y )
@@ -347,10 +347,10 @@ Returns xxx
 
 **Result:** Scaled pixel offset
 
-**Call shape:**
+**Call shape [`dmtxDecodeGetCache`](../image.lm2#L470):**
 
 ```lm2
-image\barcode\libdmtx\dmtxDecodeGetCache(dec := input_dec; x := input_x; y := input_y)
+image\barcode\libdmtx\dmtxDecodeGetCache(input_dec input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -363,13 +363,13 @@ Source: [dmtxdecode.c:197](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `DmtxDecode *` | Parameter of the source C declaration. |
-| `x` | `int` | Parameter of the source C declaration. |
-| `y` | `int` | Parameter of the source C declaration. |
-| `channel` | `int` | Parameter of the source C declaration. |
-| `value` | `int *` | Parameter of the source C declaration. |
+| `dec` | `@c.DmtxDecode` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `channel` | `int` | @out@ |
+| `value` | `@int` | — |
 
 ```c
 extern DmtxPassFail dmtxDecodeGetPixelValue ( DmtxDecode * dec , int x , int y , int channel , int * value )
@@ -377,17 +377,15 @@ extern DmtxPassFail dmtxDecodeGetPixelValue ( DmtxDecode * dec , int x , int y ,
 
 **Native result:** `DmtxPassFail`.
 
-**Call shape:**
+**Call shape [`dmtxDecodeGetPixelValue`](../image.lm2#L503):**
 
 ```lm2
-image\barcode\libdmtx\dmtxDecodeGetPixelValue(dec := input_dec; x := input_x; y := input_y; channel := input_channel; value := input_value)
+image\barcode\libdmtx\dmtxDecodeGetPixelValue(input_dec input_x input_y input_channel input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dmtx.h:576](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc/dmtx.h#L576)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [dmtx.h:576](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc/dmtx.h#L576) · [dmtx.h:576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h#L576)
 
 
 <a id="method-capi_13f85e5700306751"></a>
@@ -395,10 +393,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `DmtxDecode *` | Parameter of the source C declaration. |
-| `prop` | `int` | Parameter of the source C declaration. |
+| `dec` | `@c.DmtxDecode` | — |
+| `prop` | `int` | — |
 
 ```c
 extern int dmtxDecodeGetProp ( DmtxDecode * dec , int prop )
@@ -408,10 +406,10 @@ Get decoding behavior property
 
 **Result:** value
 
-**Call shape:**
+**Call shape [`dmtxDecodeGetProp`](../image.lm2#L439):**
 
 ```lm2
-image\barcode\libdmtx\dmtxDecodeGetProp(dec := input_dec; prop := input_prop)
+image\barcode\libdmtx\dmtxDecodeGetProp(input_dec input_prop)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -424,11 +422,11 @@ Source: [dmtxdecode.c:152](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `DmtxDecode *` | Parameter of the source C declaration. |
-| `reg` | `DmtxRegion *` | Parameter of the source C declaration. |
-| `fix` | `int` | Parameter of the source C declaration. |
+| `dec` | `@c.DmtxDecode` | — |
+| `reg` | `@c.DmtxRegion` | — |
+| `fix` | `int` | — |
 
 ```c
 extern DmtxMessage * dmtxDecodeMatrixRegion ( DmtxDecode * dec , DmtxRegion * reg , int fix )
@@ -438,10 +436,10 @@ Convert fitted Data Matrix region into a decoded message
 
 **Result:** Decoded message
 
-**Call shape:**
+**Call shape [`dmtxDecodeMatrixRegion`](../image.lm2#L551):**
 
 ```lm2
-image\barcode\libdmtx\dmtxDecodeMatrixRegion(dec := input_dec; reg := input_reg; fix := input_fix)
+image\barcode\libdmtx\dmtxDecodeMatrixRegion(input_dec input_reg input_fix)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -454,11 +452,11 @@ Source: [dmtxdecode.c:323](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `DmtxDecode *` | Parameter of the source C declaration. |
-| `reg` | `DmtxRegion *` | Parameter of the source C declaration. |
-| `fix` | `int` | Parameter of the source C declaration. |
+| `dec` | `@c.DmtxDecode` | — |
+| `reg` | `@c.DmtxRegion` | — |
+| `fix` | `int` | — |
 
 ```c
 extern DmtxMessage * dmtxDecodeMosaicRegion ( DmtxDecode * dec , DmtxRegion * reg , int fix )
@@ -468,10 +466,10 @@ Convert fitted Data Mosaic region into a decoded message
 
 **Result:** Decoded message
 
-**Call shape:**
+**Call shape [`dmtxDecodeMosaicRegion`](../image.lm2#L560):**
 
 ```lm2
-image\barcode\libdmtx\dmtxDecodeMosaicRegion(dec := input_dec; reg := input_reg; fix := input_fix)
+image\barcode\libdmtx\dmtxDecodeMosaicRegion(input_dec input_reg input_fix)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -484,11 +482,11 @@ Source: [dmtxdecode.c:420](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sizeIdx` | `int` | Parameter of the source C declaration. |
-| `msg` | `DmtxMessage *` | Parameter of the source C declaration. |
-| `fix` | `int` | Parameter of the source C declaration. |
+| `sizeIdx` | `int` | — |
+| `msg` | `@c.DmtxMessage` | — |
+| `fix` | `int` | — |
 
 ```c
 extern DmtxMessage * dmtxDecodePopulatedArray ( int sizeIdx , DmtxMessage * msg , int fix )
@@ -502,10 +500,10 @@ note: You should reaffect msg with the result of this call
 since a NULL result means msg gets freed and should not be used anymore.
 ex: msg = dmtxDecodePopulatedArray(sizeidx, msg, fix);
 
-**Call shape:**
+**Call shape [`dmtxDecodePopulatedArray`](../image.lm2#L348):**
 
 ```lm2
-image\barcode\libdmtx\dmtxDecodePopulatedArray(sizeIdx := input_sizeIdx; msg := input_msg; fix := input_fix)
+image\barcode\libdmtx\dmtxDecodePopulatedArray(input_sizeIdx input_msg input_fix)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -518,11 +516,11 @@ Source: [dmtxdecode.c:371](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `DmtxDecode *` | Parameter of the source C declaration. |
-| `prop` | `int` | Parameter of the source C declaration. |
-| `value` | `int` | Parameter of the source C declaration. |
+| `dec` | `@c.DmtxDecode` | — |
+| `prop` | `int` | — |
+| `value` | `int` | — |
 
 ```c
 extern DmtxPassFail dmtxDecodeSetProp ( DmtxDecode * dec , int prop , int value )
@@ -532,10 +530,10 @@ Set decoding behavior property
 
 **Result:** DmtxPass | DmtxFail
 
-**Call shape:**
+**Call shape [`dmtxDecodeSetProp`](../image.lm2#L455):**
 
 ```lm2
-image\barcode\libdmtx\dmtxDecodeSetProp(dec := input_dec; prop := input_prop; value := input_value)
+image\barcode\libdmtx\dmtxDecodeSetProp(input_dec input_prop input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -548,10 +546,10 @@ Source: [dmtxdecode.c:88](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `const DmtxRay2 *` | Parameter of the source C declaration. |
-| `q` | `const DmtxVector2 *` | Parameter of the source C declaration. |
+| `r` | `c.lmx_knowledge_extra_libdmtx_readonly_DmtxRay2_df89a38253` | — |
+| `q` | `c.lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d` | — |
 
 ```c
 extern double dmtxDistanceAlongRay2 ( const DmtxRay2 * r , const DmtxVector2 * q )
@@ -559,10 +557,10 @@ extern double dmtxDistanceAlongRay2 ( const DmtxRay2 * r , const DmtxVector2 * q
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`dmtxDistanceAlongRay2`](../image.lm2#L308):**
 
 ```lm2
-image\barcode\libdmtx\dmtxDistanceAlongRay2(r := input_r; q := input_q)
+image\barcode\libdmtx\dmtxDistanceAlongRay2(input_r input_q)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -577,10 +575,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `const DmtxRay2 *` | Parameter of the source C declaration. |
-| `q` | `const DmtxVector2 *` | Parameter of the source C declaration. |
+| `r` | `c.lmx_knowledge_extra_libdmtx_readonly_DmtxRay2_df89a38253` | — |
+| `q` | `c.lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d` | — |
 
 ```c
 extern double dmtxDistanceFromRay2 ( const DmtxRay2 * r , const DmtxVector2 * q )
@@ -588,10 +586,10 @@ extern double dmtxDistanceFromRay2 ( const DmtxRay2 * r , const DmtxVector2 * q 
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`dmtxDistanceFromRay2`](../image.lm2#L314):**
 
 ```lm2
-image\barcode\libdmtx\dmtxDistanceFromRay2(r := input_r; q := input_q)
+image\barcode\libdmtx\dmtxDistanceFromRay2(input_r input_q)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -618,7 +616,7 @@ Initialize encode struct with default values
 
 **Result:** Initialized DmtxEncode struct
 
-**Call shape:**
+**Call shape [`dmtxEncodeCreate`](../image.lm2#L979):**
 
 ```lm2
 image\barcode\libdmtx\dmtxEncodeCreate()
@@ -634,12 +632,12 @@ Source: [dmtxencode.c:24](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `enc` | `DmtxEncode *` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
-| `s` | `unsigned char *` | Parameter of the source C declaration. |
-| `bReaderProgramming` | `DmtxBoolean` | Parameter of the source C declaration. |
+| `enc` | `@c.DmtxEncode` | — |
+| `n` | `int` | — |
+| `s` | `c.lmx_knowledge_extra_libdmtx_unsigned_char_eb6d35f27d` | — |
+| `bReaderProgramming` | `c.DmtxBoolean` | — |
 
 ```c
 extern DmtxPassFail dmtxEncodeDataMatrix ( DmtxEncode * enc , int n , unsigned char * s , DmtxBoolean bReaderProgramming )
@@ -647,10 +645,10 @@ extern DmtxPassFail dmtxEncodeDataMatrix ( DmtxEncode * enc , int n , unsigned c
 
 **Native result:** `DmtxPassFail`.
 
-**Call shape:**
+**Call shape [`dmtxEncodeDataMatrix`](../image.lm2#L637):**
 
 ```lm2
-image\barcode\libdmtx\dmtxEncodeDataMatrix(enc := input_enc; n := input_n; s := input_s; bReaderProgramming := input_bReaderProgramming)
+image\barcode\libdmtx\dmtxEncodeDataMatrix(input_enc input_n input_s input_bReaderProgramming)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -665,11 +663,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `enc` | `DmtxEncode *` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
-| `s` | `unsigned char *` | Parameter of the source C declaration. |
+| `enc` | `@c.DmtxEncode` | — |
+| `n` | `int` | — |
+| `s` | `c.lmx_knowledge_extra_libdmtx_unsigned_char_eb6d35f27d` | — |
 
 ```c
 extern DmtxPassFail dmtxEncodeDataMosaic ( DmtxEncode * enc , int n , unsigned char * s )
@@ -688,10 +686,10 @@ to 3 and try with next larger size
 
 **Result:** DmtxPass | DmtxFail
 
-**Call shape:**
+**Call shape [`dmtxEncodeDataMosaic`](../image.lm2#L653):**
 
 ```lm2
-image\barcode\libdmtx\dmtxEncodeDataMosaic(enc := input_enc; n := input_n; s := input_s)
+image\barcode\libdmtx\dmtxEncodeDataMosaic(input_enc input_n input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -704,9 +702,9 @@ Source: [dmtxencode.c:263](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `enc` | `DmtxEncode * *` | Parameter of the source C declaration. |
+| `enc` | `@@c.DmtxEncode` | — |
 
 ```c
 extern DmtxPassFail dmtxEncodeDestroy ( DmtxEncode * * enc )
@@ -716,10 +714,10 @@ Deinitialize encode struct
 
 **Result:** void
 
-**Call shape:**
+**Call shape [`dmtxEncodeDestroy`](../image.lm2#L1055):**
 
 ```lm2
-image\barcode\libdmtx\dmtxEncodeDestroy(enc := input_enc)
+image\barcode\libdmtx\dmtxEncodeDestroy(input_enc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -732,10 +730,10 @@ Source: [dmtxencode.c:61](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `enc` | `DmtxEncode *` | Parameter of the source C declaration. |
-| `prop` | `int` | Parameter of the source C declaration. |
+| `enc` | `@c.DmtxEncode` | — |
+| `prop` | `int` | — |
 
 ```c
 extern int dmtxEncodeGetProp ( DmtxEncode * enc , int prop )
@@ -745,10 +743,10 @@ Get encoding behavior property
 
 **Result:** value
 
-**Call shape:**
+**Call shape [`dmtxEncodeGetProp`](../image.lm2#L621):**
 
 ```lm2
-image\barcode\libdmtx\dmtxEncodeGetProp(enc := input_enc; prop := input_prop)
+image\barcode\libdmtx\dmtxEncodeGetProp(input_enc input_prop)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -761,11 +759,11 @@ Source: [dmtxencode.c:137](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `enc` | `DmtxEncode *` | Parameter of the source C declaration. |
-| `prop` | `int` | Parameter of the source C declaration. |
-| `value` | `int` | Parameter of the source C declaration. |
+| `enc` | `@c.DmtxEncode` | — |
+| `prop` | `int` | — |
+| `value` | `int` | — |
 
 ```c
 extern DmtxPassFail dmtxEncodeSetProp ( DmtxEncode * enc , int prop , int value )
@@ -775,10 +773,10 @@ Set encoding behavior property
 
 **Result:** DmtxPass | DmtxFail
 
-**Call shape:**
+**Call shape [`dmtxEncodeSetProp`](../image.lm2#L669):**
 
 ```lm2
-image\barcode\libdmtx\dmtxEncodeSetProp(enc := input_enc; prop := input_prop; value := input_value)
+image\barcode\libdmtx\dmtxEncodeSetProp(input_enc input_prop input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -791,10 +789,10 @@ Source: [dmtxencode.c:88](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sizeIdx` | `int` | Parameter of the source C declaration. |
-| `blockIdx` | `int` | Parameter of the source C declaration. |
+| `sizeIdx` | `int` | — |
+| `blockIdx` | `int` | — |
 
 ```c
 extern int dmtxGetBlockDataSize ( int sizeIdx , int blockIdx )
@@ -804,10 +802,10 @@ Retrieve data size for a specific symbol size and block number
 
 **Result:** Attribute value
 
-**Call shape:**
+**Call shape [`dmtxGetBlockDataSize`](../image.lm2#L161):**
 
 ```lm2
-image\barcode\libdmtx\dmtxGetBlockDataSize(sizeIdx := input_sizeIdx; blockIdx := input_blockIdx)
+image\barcode\libdmtx\dmtxGetBlockDataSize(input_sizeIdx input_blockIdx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -820,10 +818,10 @@ Source: [dmtxsymbol.c:141](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `attribute` | `int` | Parameter of the source C declaration. |
-| `sizeIdx` | `int` | Parameter of the source C declaration. |
+| `attribute` | `int` | — |
+| `sizeIdx` | `int` | — |
 
 ```c
 extern int dmtxGetSymbolAttribute ( int attribute , int sizeIdx )
@@ -833,10 +831,10 @@ Retrieve property based on symbol size
 
 **Result:** Attribute value
 
-**Call shape:**
+**Call shape [`dmtxGetSymbolAttribute`](../image.lm2#L135):**
 
 ```lm2
-image\barcode\libdmtx\dmtxGetSymbolAttribute(attribute := input_attribute; sizeIdx := input_sizeIdx)
+image\barcode\libdmtx\dmtxGetSymbolAttribute(input_attribute input_sizeIdx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -857,7 +855,7 @@ extern DmtxBoolean dmtxHasReaderProgramming ( void )
 
 **Native result:** `DmtxBoolean`.
 
-**Call shape:**
+**Call shape [`dmtxHasReaderProgramming`](../image.lm2#L960):**
 
 ```lm2
 image\barcode\libdmtx\dmtxHasReaderProgramming()
@@ -875,9 +873,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `DmtxImage *` | Parameter of the source C declaration. |
+| `img` | `@c.DmtxImage` | — |
 | `x` | `double` | coordinate |
 | `y` | `double` | coordinate |
 
@@ -889,10 +887,10 @@ Test whether image contains a coordinate expressed in floating points
 
 **Result:** DmtxTrue | DmtxFalse
 
-**Call shape:**
+**Call shape [`dmtxImageContainsFloat`](../image.lm2#L685):**
 
 ```lm2
-image\barcode\libdmtx\dmtxImageContainsFloat(img := input_img; x := input_x; y := input_y)
+image\barcode\libdmtx\dmtxImageContainsFloat(input_img input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -905,9 +903,9 @@ Source: [dmtximage.c:379](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `DmtxImage *` | Parameter of the source C declaration. |
+| `img` | `@c.DmtxImage` | — |
 | `margin` | `int` | width |
 | `x` | `int` | coordinate |
 | `y` | `int` | coordinate |
@@ -920,10 +918,10 @@ Test whether image contains a coordinate expressed in integers
 
 **Result:** DmtxTrue | DmtxFalse
 
-**Call shape:**
+**Call shape [`dmtxImageContainsInt`](../image.lm2#L774):**
 
 ```lm2
-image\barcode\libdmtx\dmtxImageContainsInt(img := input_img; margin := input_margin; x := input_x; y := input_y)
+image\barcode\libdmtx\dmtxImageContainsInt(input_img input_margin input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -936,12 +934,12 @@ Source: [dmtximage.c:359](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pxl` | `unsigned char *` | Parameter of the source C declaration. |
-| `width` | `int` | Parameter of the source C declaration. |
-| `height` | `int` | Parameter of the source C declaration. |
-| `pack` | `int` | Parameter of the source C declaration. |
+| `pxl` | `c.lmx_knowledge_extra_libdmtx_unsigned_char_eb6d35f27d` | — |
+| `width` | `int` | — |
+| `height` | `int` | — |
+| `pack` | `int` | — |
 
 ```c
 extern DmtxImage * dmtxImageCreate ( unsigned char * pxl , int width , int height , int pack )
@@ -953,10 +951,10 @@ XXX
 
 **Result:** XXX
 
-**Call shape:**
+**Call shape [`dmtxImageCreate`](../image.lm2#L332):**
 
 ```lm2
-image\barcode\libdmtx\dmtxImageCreate(pxl := input_pxl; width := input_width; height := input_height; pack := input_pack)
+image\barcode\libdmtx\dmtxImageCreate(input_pxl input_width input_height input_pack)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -969,9 +967,9 @@ Source: [dmtximage.c:57](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `DmtxImage * *` | pointer to img location |
+| `img` | `@@c.DmtxImage` | pointer to img location |
 
 ```c
 extern DmtxPassFail dmtxImageDestroy ( DmtxImage * * img )
@@ -981,10 +979,10 @@ Free libdmtx image memory
 
 **Result:** DmtxFail | DmtxPass
 
-**Call shape:**
+**Call shape [`dmtxImageDestroy`](../image.lm2#L1067):**
 
 ```lm2
-image\barcode\libdmtx\dmtxImageDestroy(img := input_img)
+image\barcode\libdmtx\dmtxImageDestroy(input_img)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -997,9 +995,9 @@ Source: [dmtximage.c:145](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `DmtxImage *` | Parameter of the source C declaration. |
+| `img` | `@c.DmtxImage` | — |
 | `x` | `int` | coordinate |
 | `y` | `int` | coordinate |
 
@@ -1011,10 +1009,10 @@ Returns pixel offset for image
 
 **Result:** pixel byte offset
 
-**Call shape:**
+**Call shape [`dmtxImageGetByteOffset`](../image.lm2#L756):**
 
 ```lm2
-image\barcode\libdmtx\dmtxImageGetByteOffset(img := input_img; x := input_x; y := input_y)
+image\barcode\libdmtx\dmtxImageGetByteOffset(input_img input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1027,13 +1025,13 @@ Source: [dmtximage.c:247](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `DmtxImage *` | Parameter of the source C declaration. |
-| `x` | `int` | Parameter of the source C declaration. |
-| `y` | `int` | Parameter of the source C declaration. |
-| `channel` | `int` | Parameter of the source C declaration. |
-| `value` | `int *` | Parameter of the source C declaration. |
+| `img` | `@c.DmtxImage` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `channel` | `int` | @out@ |
+| `value` | `@int` | — |
 
 ```c
 extern DmtxPassFail dmtxImageGetPixelValue ( DmtxImage * img , int x , int y , int channel , int * value )
@@ -1041,17 +1039,15 @@ extern DmtxPassFail dmtxImageGetPixelValue ( DmtxImage * img , int x , int y , i
 
 **Native result:** `DmtxPassFail`.
 
-**Call shape:**
+**Call shape [`dmtxImageGetPixelValue`](../image.lm2#L810):**
 
 ```lm2
-image\barcode\libdmtx\dmtxImageGetPixelValue(img := input_img; x := input_x; y := input_y; channel := input_channel; value := input_value)
+image\barcode\libdmtx\dmtxImageGetPixelValue(input_img input_x input_y input_channel input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dmtx.h:603](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc/dmtx.h#L603)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [dmtx.h:603](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc/dmtx.h#L603) · [dmtx.h:603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h#L603)
 
 
 <a id="method-capi_dbf5a3fce9eee00e"></a>
@@ -1059,10 +1055,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `DmtxImage *` | pointer to image |
-| `prop` | `int` | Parameter of the source C declaration. |
+| `img` | `@c.DmtxImage` | pointer to image |
+| `prop` | `int` | — |
 
 ```c
 extern int dmtxImageGetProp ( DmtxImage * img , int prop )
@@ -1072,10 +1068,10 @@ Get image width
 
 **Result:** image width
 
-**Call shape:**
+**Call shape [`dmtxImageGetProp`](../image.lm2#L699):**
 
 ```lm2
-image\barcode\libdmtx\dmtxImageGetProp(img := input_img; prop := input_prop)
+image\barcode\libdmtx\dmtxImageGetProp(input_img input_prop)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1088,11 +1084,11 @@ Source: [dmtximage.c:210](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `DmtxImage *` | Parameter of the source C declaration. |
-| `channelStart` | `int` | Parameter of the source C declaration. |
-| `bitsPerChannel` | `int` | Parameter of the source C declaration. |
+| `img` | `@c.DmtxImage` | — |
+| `channelStart` | `int` | — |
+| `bitsPerChannel` | `int` | — |
 
 ```c
 extern DmtxPassFail dmtxImageSetChannel ( DmtxImage * img , int channelStart , int bitsPerChannel )
@@ -1100,10 +1096,10 @@ extern DmtxPassFail dmtxImageSetChannel ( DmtxImage * img , int channelStart , i
 
 **Native result:** `DmtxPassFail`.
 
-**Call shape:**
+**Call shape [`dmtxImageSetChannel`](../image.lm2#L726):**
 
 ```lm2
-image\barcode\libdmtx\dmtxImageSetChannel(img := input_img; channelStart := input_channelStart; bitsPerChannel := input_bitsPerChannel)
+image\barcode\libdmtx\dmtxImageSetChannel(input_img input_channelStart input_bitsPerChannel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1118,13 +1114,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `DmtxImage *` | Parameter of the source C declaration. |
-| `x` | `int` | Parameter of the source C declaration. |
-| `y` | `int` | Parameter of the source C declaration. |
-| `channel` | `int` | Parameter of the source C declaration. |
-| `value` | `int` | Parameter of the source C declaration. |
+| `img` | `@c.DmtxImage` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `channel` | `int` | — |
+| `value` | `int` | — |
 
 ```c
 extern DmtxPassFail dmtxImageSetPixelValue ( DmtxImage * img , int x , int y , int channel , int value )
@@ -1132,10 +1128,10 @@ extern DmtxPassFail dmtxImageSetPixelValue ( DmtxImage * img , int x , int y , i
 
 **Native result:** `DmtxPassFail`.
 
-**Call shape:**
+**Call shape [`dmtxImageSetPixelValue`](../image.lm2#L792):**
 
 ```lm2
-image\barcode\libdmtx\dmtxImageSetPixelValue(img := input_img; x := input_x; y := input_y; channel := input_channel; value := input_value)
+image\barcode\libdmtx\dmtxImageSetPixelValue(input_img input_x input_y input_channel input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1150,11 +1146,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `DmtxImage *` | pointer to image |
-| `prop` | `int` | Parameter of the source C declaration. |
-| `value` | `int` | Parameter of the source C declaration. |
+| `img` | `@c.DmtxImage` | pointer to image |
+| `prop` | `int` | — |
+| `value` | `int` | — |
 
 ```c
 extern DmtxPassFail dmtxImageSetProp ( DmtxImage * img , int prop , int value )
@@ -1164,10 +1160,10 @@ Set image property
 
 **Result:** image width
 
-**Call shape:**
+**Call shape [`dmtxImageSetProp`](../image.lm2#L741):**
 
 ```lm2
-image\barcode\libdmtx\dmtxImageSetProp(img := input_img; prop := input_prop; value := input_value)
+image\barcode\libdmtx\dmtxImageSetProp(input_img input_prop input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1180,10 +1176,10 @@ Source: [dmtximage.c:184](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m0` | `DmtxMatrix3` | Copy target |
-| `m1` | `DmtxMatrix3` | Copy source |
+| `m0` | `c.DmtxMatrix3` | Copy target |
+| `m1` | `c.DmtxMatrix3` | Copy source |
 
 ```c
 extern void dmtxMatrix3Copy ( DmtxMatrix3 m0 , DmtxMatrix3 m1 )
@@ -1195,10 +1191,10 @@ Copy matrix contents
 
 **Result:** void
 
-**Call shape:**
+**Call shape [`dmtxMatrix3Copy`](../image.lm2#L42):**
 
 ```lm2
-image\barcode\libdmtx\dmtxMatrix3Copy(m0 := input_m0; m1 := input_m1)
+image\barcode\libdmtx\dmtxMatrix3Copy(input_m0 input_m1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1211,9 +1207,9 @@ Source: [dmtxmatrix3.c:17](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `DmtxMatrix3` | Generated matrix |
+| `m` | `c.DmtxMatrix3` | Generated matrix |
 
 ```c
 extern void dmtxMatrix3Identity ( DmtxMatrix3 m )
@@ -1236,10 +1232,10 @@ Transform "m"
 +----*     +--+ /           +----*
 (0,0)     (1,0)      |/     (0,0)     (1,0)
 
-**Call shape:**
+**Call shape [`dmtxMatrix3Identity`](../image.lm2#L75):**
 
 ```lm2
-image\barcode\libdmtx\dmtxMatrix3Identity(m := input_m)
+image\barcode\libdmtx\dmtxMatrix3Identity(input_m)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1252,12 +1248,12 @@ Source: [dmtxmatrix3.c:29](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `DmtxMatrix3` | Parameter of the source C declaration. |
-| `b0` | `double` | Parameter of the source C declaration. |
-| `b1` | `double` | Parameter of the source C declaration. |
-| `sz` | `double` | Parameter of the source C declaration. |
+| `m` | `c.DmtxMatrix3` | — |
+| `b0` | `double` | — |
+| `b1` | `double` | — |
+| `sz` | `double` | — |
 
 ```c
 extern void dmtxMatrix3LineSkewSide ( DmtxMatrix3 m , double b0 , double b1 , double sz )
@@ -1267,10 +1263,10 @@ Generate side line skew transformation
 
 **Result:** void
 
-**Call shape:**
+**Call shape [`dmtxMatrix3LineSkewSide`](../image.lm2#L250):**
 
 ```lm2
-image\barcode\libdmtx\dmtxMatrix3LineSkewSide(m := input_m; b0 := input_b0; b1 := input_b1; sz := input_sz)
+image\barcode\libdmtx\dmtxMatrix3LineSkewSide(input_m input_b0 input_b1 input_sz)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1283,12 +1279,12 @@ Source: [dmtxmatrix3.c:223](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `DmtxMatrix3` | Parameter of the source C declaration. |
-| `b0` | `double` | Parameter of the source C declaration. |
-| `b1` | `double` | Parameter of the source C declaration. |
-| `sz` | `double` | Parameter of the source C declaration. |
+| `m` | `c.DmtxMatrix3` | — |
+| `b0` | `double` | — |
+| `b1` | `double` | — |
+| `sz` | `double` | — |
 
 ```c
 extern void dmtxMatrix3LineSkewSideInv ( DmtxMatrix3 m , double b0 , double b1 , double sz )
@@ -1298,10 +1294,10 @@ Generate side line skew transformation (inverse)
 
 **Result:** void
 
-**Call shape:**
+**Call shape [`dmtxMatrix3LineSkewSideInv`](../image.lm2#L260):**
 
 ```lm2
-image\barcode\libdmtx\dmtxMatrix3LineSkewSideInv(m := input_m; b0 := input_b0; b1 := input_b1; sz := input_sz)
+image\barcode\libdmtx\dmtxMatrix3LineSkewSideInv(input_m input_b0 input_b1 input_sz)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1314,12 +1310,12 @@ Source: [dmtxmatrix3.c:242](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `DmtxMatrix3` | Parameter of the source C declaration. |
-| `b0` | `double` | Parameter of the source C declaration. |
-| `b1` | `double` | Parameter of the source C declaration. |
-| `sz` | `double` | Parameter of the source C declaration. |
+| `m` | `c.DmtxMatrix3` | — |
+| `b0` | `double` | — |
+| `b1` | `double` | — |
+| `sz` | `double` | — |
 
 ```c
 extern void dmtxMatrix3LineSkewTop ( DmtxMatrix3 m , double b0 , double b1 , double sz )
@@ -1346,10 +1342,10 @@ m = |   0    sz/b0         0        |
 +----+                         +----+
 (0,0)    (sz,0)                (0,0)    (sz,0)
 
-**Call shape:**
+**Call shape [`dmtxMatrix3LineSkewTop`](../image.lm2#L272):**
 
 ```lm2
-image\barcode\libdmtx\dmtxMatrix3LineSkewTop(m := input_m; b0 := input_b0; b1 := input_b1; sz := input_sz)
+image\barcode\libdmtx\dmtxMatrix3LineSkewTop(input_m input_b0 input_b1 input_sz)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1362,12 +1358,12 @@ Source: [dmtxmatrix3.c:167](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `DmtxMatrix3` | Parameter of the source C declaration. |
-| `b0` | `double` | Parameter of the source C declaration. |
-| `b1` | `double` | Parameter of the source C declaration. |
-| `sz` | `double` | Parameter of the source C declaration. |
+| `m` | `c.DmtxMatrix3` | — |
+| `b0` | `double` | — |
+| `b1` | `double` | — |
+| `sz` | `double` | — |
 
 ```c
 extern void dmtxMatrix3LineSkewTopInv ( DmtxMatrix3 m , double b0 , double b1 , double sz )
@@ -1377,10 +1373,10 @@ Generate top line skew transformation (inverse)
 
 **Result:** void
 
-**Call shape:**
+**Call shape [`dmtxMatrix3LineSkewTopInv`](../image.lm2#L282):**
 
 ```lm2
-image\barcode\libdmtx\dmtxMatrix3LineSkewTopInv(m := input_m; b0 := input_b0; b1 := input_b1; sz := input_sz)
+image\barcode\libdmtx\dmtxMatrix3LineSkewTopInv(input_m input_b0 input_b1 input_sz)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1393,11 +1389,11 @@ Source: [dmtxmatrix3.c:204](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mOut` | `DmtxMatrix3` | Parameter of the source C declaration. |
-| `m0` | `DmtxMatrix3` | Parameter of the source C declaration. |
-| `m1` | `DmtxMatrix3` | Parameter of the source C declaration. |
+| `mOut` | `c.DmtxMatrix3` | — |
+| `m0` | `c.DmtxMatrix3` | — |
+| `m1` | `c.DmtxMatrix3` | — |
 
 ```c
 extern void dmtxMatrix3Multiply ( DmtxMatrix3 mOut , DmtxMatrix3 m0 , DmtxMatrix3 m1 )
@@ -1407,10 +1403,10 @@ Multiply two matrices to create a third
 
 **Result:** void
 
-**Call shape:**
+**Call shape [`dmtxMatrix3Multiply`](../image.lm2#L64):**
 
 ```lm2
-image\barcode\libdmtx\dmtxMatrix3Multiply(mOut := input_mOut; m0 := input_m0; m1 := input_m1)
+image\barcode\libdmtx\dmtxMatrix3Multiply(input_mOut input_m0 input_m1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1423,10 +1419,10 @@ Source: [dmtxmatrix3.c:261](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m0` | `DmtxMatrix3` | Parameter of the source C declaration. |
-| `m1` | `DmtxMatrix3` | Parameter of the source C declaration. |
+| `m0` | `c.DmtxMatrix3` | — |
+| `m1` | `c.DmtxMatrix3` | — |
 
 ```c
 extern void dmtxMatrix3MultiplyBy ( DmtxMatrix3 m0 , DmtxMatrix3 m1 )
@@ -1436,10 +1432,10 @@ Multiply two matrices in place
 
 **Result:** void
 
-**Call shape:**
+**Call shape [`dmtxMatrix3MultiplyBy`](../image.lm2#L50):**
 
 ```lm2
-image\barcode\libdmtx\dmtxMatrix3MultiplyBy(m0 := input_m0; m1 := input_m1)
+image\barcode\libdmtx\dmtxMatrix3MultiplyBy(input_m0 input_m1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1452,9 +1448,9 @@ Source: [dmtxmatrix3.c:285](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `DmtxMatrix3` | Parameter of the source C declaration. |
+| `m` | `c.DmtxMatrix3` | — |
 
 ```c
 extern void dmtxMatrix3Print ( DmtxMatrix3 m )
@@ -1464,10 +1460,10 @@ Print matrix contents to STDOUT
 
 **Result:** void
 
-**Call shape:**
+**Call shape [`dmtxMatrix3Print`](../image.lm2#L82):**
 
 ```lm2
-image\barcode\libdmtx\dmtxMatrix3Print(m := input_m)
+image\barcode\libdmtx\dmtxMatrix3Print(input_m)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1480,10 +1476,10 @@ Source: [dmtxmatrix3.c:343](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `DmtxMatrix3` | Generated matrix |
-| `angle` | `double` | Parameter of the source C declaration. |
+| `m` | `c.DmtxMatrix3` | Generated matrix |
+| `angle` | `double` | — |
 
 ```c
 extern void dmtxMatrix3Rotate ( DmtxMatrix3 m , double angle )
@@ -1505,10 +1501,10 @@ ___         /       `
 +----*                        `+  - - - - - -
 (0,0)     (1,0)                     (0,0)
 
-**Call shape:**
+**Call shape [`dmtxMatrix3Rotate`](../image.lm2#L188):**
 
 ```lm2
-image\barcode\libdmtx\dmtxMatrix3Rotate(m := input_m; angle := input_angle)
+image\barcode\libdmtx\dmtxMatrix3Rotate(input_m input_angle)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1521,11 +1517,11 @@ Source: [dmtxmatrix3.c:85](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `DmtxMatrix3` | Generated matrix |
-| `sx` | `double` | Parameter of the source C declaration. |
-| `sy` | `double` | Parameter of the source C declaration. |
+| `m` | `c.DmtxMatrix3` | Generated matrix |
+| `sx` | `double` | — |
+| `sy` | `double` | — |
 
 ```c
 extern void dmtxMatrix3Scale ( DmtxMatrix3 m , double sx , double sy )
@@ -1548,10 +1544,10 @@ _____     (0,sy)  x-------o (sx,sy)
 +----*       `                 +----+--*
 (0,0)     (1,0)                (0,0)            (sx,0)
 
-**Call shape:**
+**Call shape [`dmtxMatrix3Scale`](../image.lm2#L218):**
 
 ```lm2
-image\barcode\libdmtx\dmtxMatrix3Scale(m := input_m; sx := input_sx; sy := input_sy)
+image\barcode\libdmtx\dmtxMatrix3Scale(input_m input_sx input_sy)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1564,11 +1560,11 @@ Source: [dmtxmatrix3.c:119](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `DmtxMatrix3` | Generated matrix |
-| `shx` | `double` | Parameter of the source C declaration. |
-| `shy` | `double` | Parameter of the source C declaration. |
+| `m` | `c.DmtxMatrix3` | Generated matrix |
+| `shx` | `double` | — |
+| `shy` | `double` | — |
 
 ```c
 extern void dmtxMatrix3Shear ( DmtxMatrix3 m , double shx , double shy )
@@ -1582,10 +1578,10 @@ Generate shear transformation matrix
 m = | shx  0    0 |
 | 0    0    1 |
 
-**Call shape:**
+**Call shape [`dmtxMatrix3Shear`](../image.lm2#L203):**
 
 ```lm2
-image\barcode\libdmtx\dmtxMatrix3Shear(m := input_m; shx := input_shx; shy := input_shy)
+image\barcode\libdmtx\dmtxMatrix3Shear(input_m input_shx input_shy)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1598,11 +1594,11 @@ Source: [dmtxmatrix3.c:148](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `DmtxMatrix3` | Generated matrix |
-| `tx` | `double` | Parameter of the source C declaration. |
-| `ty` | `double` | Parameter of the source C declaration. |
+| `m` | `c.DmtxMatrix3` | Generated matrix |
+| `tx` | `double` | — |
+| `ty` | `double` | — |
 
 ```c
 extern void dmtxMatrix3Translate ( DmtxMatrix3 m , double tx , double ty )
@@ -1625,10 +1621,10 @@ _____    (tx,1+ty)  x----o  (1+tx,1+ty)
 +----*       `                 +----+
 (0,0)     (1,0)                (0,0)     (1,0)
 
-**Call shape:**
+**Call shape [`dmtxMatrix3Translate`](../image.lm2#L233):**
 
 ```lm2
-image\barcode\libdmtx\dmtxMatrix3Translate(m := input_m; tx := input_tx; ty := input_ty)
+image\barcode\libdmtx\dmtxMatrix3Translate(input_m input_tx input_ty)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1641,11 +1637,11 @@ Source: [dmtxmatrix3.c:57](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vOut` | `DmtxVector2 *` | Vector (output) |
-| `vIn` | `DmtxVector2 *` | Vector (input) |
-| `m` | `DmtxMatrix3` | Matrix to be multiplied |
+| `vOut` | `@c.DmtxVector2` | Vector (output) |
+| `vIn` | `@c.DmtxVector2` | Vector (input) |
+| `m` | `c.DmtxMatrix3` | Matrix to be multiplied |
 
 ```c
 extern int dmtxMatrix3VMultiply ( DmtxVector2 * vOut , DmtxVector2 * vIn , DmtxMatrix3 m )
@@ -1655,10 +1651,10 @@ Multiply vector and matrix
 
 **Result:** DmtxPass | DmtxFail
 
-**Call shape:**
+**Call shape [`dmtxMatrix3VMultiply`](../image.lm2#L951):**
 
 ```lm2
-image\barcode\libdmtx\dmtxMatrix3VMultiply(vOut := input_vOut; vIn := input_vIn; m := input_m)
+image\barcode\libdmtx\dmtxMatrix3VMultiply(input_vOut input_vIn input_m)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1671,10 +1667,10 @@ Source: [dmtxmatrix3.c:300](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `DmtxVector2 *` | Vector (input and output) |
-| `m` | `DmtxMatrix3` | Matrix to be multiplied |
+| `v` | `@c.DmtxVector2` | Vector (input and output) |
+| `m` | `c.DmtxMatrix3` | Matrix to be multiplied |
 
 ```c
 extern int dmtxMatrix3VMultiplyBy ( DmtxVector2 * v , DmtxMatrix3 m )
@@ -1684,10 +1680,10 @@ Multiply vector and matrix in place
 
 **Result:** DmtxPass | DmtxFail
 
-**Call shape:**
+**Call shape [`dmtxMatrix3VMultiplyBy`](../image.lm2#L841):**
 
 ```lm2
-image\barcode\libdmtx\dmtxMatrix3VMultiplyBy(v := input_v; m := input_m)
+image\barcode\libdmtx\dmtxMatrix3VMultiplyBy(input_v input_m)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1700,9 +1696,9 @@ Source: [dmtxmatrix3.c:325](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sizeIdx` | `int` | Parameter of the source C declaration. |
+| `sizeIdx` | `int` | — |
 | `symbolFormat` | `int` | DmtxFormatMatrix \| DmtxFormatMosaic |
 
 ```c
@@ -1715,10 +1711,10 @@ Allocate memory for message
 
 **Result:** Address of allocated memory
 
-**Call shape:**
+**Call shape [`dmtxMessageCreate`](../image.lm2#L174):**
 
 ```lm2
-image\barcode\libdmtx\dmtxMessageCreate(sizeIdx := input_sizeIdx; symbolFormat := input_symbolFormat)
+image\barcode\libdmtx\dmtxMessageCreate(input_sizeIdx input_symbolFormat)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1731,9 +1727,9 @@ Source: [dmtxmessage.c:17](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `msg` | `DmtxMessage * *` | Parameter of the source C declaration. |
+| `msg` | `@@c.DmtxMessage` | — |
 
 ```c
 extern DmtxPassFail dmtxMessageDestroy ( DmtxMessage * * msg )
@@ -1743,10 +1739,10 @@ Free memory previously allocated for message
 
 **Result:** void
 
-**Call shape:**
+**Call shape [`dmtxMessageDestroy`](../image.lm2#L1079):**
 
 ```lm2
-image\barcode\libdmtx\dmtxMessageDestroy(msg := input_msg)
+image\barcode\libdmtx\dmtxMessageDestroy(input_msg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1759,11 +1755,11 @@ Source: [dmtxmessage.c:75](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `point` | `DmtxVector2 *` | Parameter of the source C declaration. |
-| `r` | `const DmtxRay2 *` | Parameter of the source C declaration. |
-| `t` | `double` | Parameter of the source C declaration. |
+| `point` | `@c.DmtxVector2` | — |
+| `r` | `c.lmx_knowledge_extra_libdmtx_readonly_DmtxRay2_df89a38253` | — |
+| `t` | `double` | — |
 
 ```c
 extern DmtxPassFail dmtxPointAlongRay2 ( DmtxVector2 * point , const DmtxRay2 * r , double t )
@@ -1771,10 +1767,10 @@ extern DmtxPassFail dmtxPointAlongRay2 ( DmtxVector2 * point , const DmtxRay2 * 
 
 **Native result:** `DmtxPassFail`.
 
-**Call shape:**
+**Call shape [`dmtxPointAlongRay2`](../image.lm2#L869):**
 
 ```lm2
-image\barcode\libdmtx\dmtxPointAlongRay2(point := input_point; r := input_r; t := input_t)
+image\barcode\libdmtx\dmtxPointAlongRay2(input_point input_r input_t)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1789,11 +1785,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `point` | `DmtxVector2 *` | Parameter of the source C declaration. |
-| `p0` | `const DmtxRay2 *` | Parameter of the source C declaration. |
-| `p1` | `const DmtxRay2 *` | Parameter of the source C declaration. |
+| `point` | `@c.DmtxVector2` | — |
+| `p0` | `c.lmx_knowledge_extra_libdmtx_readonly_DmtxRay2_df89a38253` | — |
+| `p1` | `c.lmx_knowledge_extra_libdmtx_readonly_DmtxRay2_df89a38253` | — |
 
 ```c
 extern DmtxPassFail dmtxRay2Intersect ( DmtxVector2 * point , const DmtxRay2 * p0 , const DmtxRay2 * p1 )
@@ -1801,10 +1797,10 @@ extern DmtxPassFail dmtxRay2Intersect ( DmtxVector2 * point , const DmtxRay2 * p
 
 **Native result:** `DmtxPassFail`.
 
-**Call shape:**
+**Call shape [`dmtxRay2Intersect`](../image.lm2#L855):**
 
 ```lm2
-image\barcode\libdmtx\dmtxRay2Intersect(point := input_point; p0 := input_p0; p1 := input_p1)
+image\barcode\libdmtx\dmtxRay2Intersect(input_point input_p0 input_p1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1819,9 +1815,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `reg` | `DmtxRegion *` | Parameter of the source C declaration. |
+| `reg` | `@c.DmtxRegion` | — |
 
 ```c
 extern DmtxRegion * dmtxRegionCreate ( DmtxRegion * reg )
@@ -1833,10 +1829,10 @@ Create copy of existing region struct
 
 **Result:** Initialized DmtxRegion struct
 
-**Call shape:**
+**Call shape [`dmtxRegionCreate`](../image.lm2#L1021):**
 
 ```lm2
-image\barcode\libdmtx\dmtxRegionCreate(reg := input_reg)
+image\barcode\libdmtx\dmtxRegionCreate(input_reg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1849,9 +1845,9 @@ Source: [dmtxregion.c:20](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `reg` | `DmtxRegion * *` | Parameter of the source C declaration. |
+| `reg` | `@@c.DmtxRegion` | — |
 
 ```c
 extern DmtxPassFail dmtxRegionDestroy ( DmtxRegion * * reg )
@@ -1861,10 +1857,10 @@ Destroy region struct
 
 **Result:** void
 
-**Call shape:**
+**Call shape [`dmtxRegionDestroy`](../image.lm2#L1091):**
 
 ```lm2
-image\barcode\libdmtx\dmtxRegionDestroy(reg := input_reg)
+image\barcode\libdmtx\dmtxRegionDestroy(input_reg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1877,10 +1873,10 @@ Source: [dmtxregion.c:39](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `DmtxDecode *` | Pointer to DmtxDecode information struct |
-| `timeout` | `DmtxTime *` | Pointer to timeout time (NULL if none) |
+| `dec` | `@c.DmtxDecode` | Pointer to DmtxDecode information struct |
+| `timeout` | `@c.DmtxTime` | Pointer to timeout time (NULL if none) |
 
 ```c
 extern DmtxRegion * dmtxRegionFindNext ( DmtxDecode * dec , DmtxTime * timeout )
@@ -1890,10 +1886,10 @@ Find next barcode region
 
 **Result:** Detected region (if found)
 
-**Call shape:**
+**Call shape [`dmtxRegionFindNext`](../image.lm2#L591):**
 
 ```lm2
-image\barcode\libdmtx\dmtxRegionFindNext(dec := input_dec; timeout := input_timeout)
+image\barcode\libdmtx\dmtxRegionFindNext(input_dec input_timeout)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1906,10 +1902,10 @@ Source: [dmtxregion.c:57](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `DmtxDecode *` | Pointer to DmtxDecode information struct |
-| `constraint` | `DmtxScanConstraint *` | Pointer to constraint (NULL if no constraints) Constraint is an input/output structure. Limits will be considered independently. Set to zero/null to indicate no-constraint. Actual runtime and iterations, as well as termination reason will be filled in upon return if constraint is non-null. |
+| `dec` | `@c.DmtxDecode` | Pointer to DmtxDecode information struct |
+| `constraint` | `@c.DmtxScanConstraint` | Pointer to constraint (NULL if no constraints) Constraint is an input/output structure. Limits will be considered independently. Set to zero/null to indicate no-constraint. Actual runtime and iterations, as well as termination reason will be filled in upon return if constraint is non-null. |
 
 ```c
 extern DmtxRegion * dmtxRegionFindNextDeterministic ( DmtxDecode * dec , DmtxScanConstraint * constraint )
@@ -1919,10 +1915,10 @@ Find next barcode region
 
 **Result:** Detected region (if found)
 
-**Call shape:**
+**Call shape [`dmtxRegionFindNextDeterministic`](../image.lm2#L577):**
 
 ```lm2
-image\barcode\libdmtx\dmtxRegionFindNextDeterministic(dec := input_dec; constraint := input_constraint)
+image\barcode\libdmtx\dmtxRegionFindNextDeterministic(input_dec input_constraint)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1935,11 +1931,11 @@ Source: [dmtxregion.c:81](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `DmtxDecode *` | Pointer to DmtxDecode information struct |
-| `x` | `int` | Parameter of the source C declaration. |
-| `y` | `int` | Parameter of the source C declaration. |
+| `dec` | `@c.DmtxDecode` | Pointer to DmtxDecode information struct |
+| `x` | `int` | — |
+| `y` | `int` | — |
 
 ```c
 extern DmtxRegion * dmtxRegionScanPixel ( DmtxDecode * dec , int x , int y )
@@ -1949,10 +1945,10 @@ Scan individual pixel for presence of barcode edge
 
 **Result:** Detected region (if any)
 
-**Call shape:**
+**Call shape [`dmtxRegionScanPixel`](../image.lm2#L485):**
 
 ```lm2
-image\barcode\libdmtx\dmtxRegionScanPixel(dec := input_dec; x := input_x; y := input_y)
+image\barcode\libdmtx\dmtxRegionScanPixel(input_dec input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1965,14 +1961,14 @@ Source: [dmtxregion.c:140](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `DmtxDecode *` | Parameter of the source C declaration. |
-| `reg` | `DmtxRegion *` | Parameter of the source C declaration. |
-| `p00` | `DmtxVector2` | Parameter of the source C declaration. |
-| `p10` | `DmtxVector2` | Parameter of the source C declaration. |
-| `p11` | `DmtxVector2` | Parameter of the source C declaration. |
-| `p01` | `DmtxVector2` | Parameter of the source C declaration. |
+| `dec` | `@c.DmtxDecode` | — |
+| `reg` | `@c.DmtxRegion` | — |
+| `p00` | `c.DmtxVector2` | — |
+| `p10` | `c.DmtxVector2` | — |
+| `p11` | `c.DmtxVector2` | — |
+| `p01` | `c.DmtxVector2` | — |
 
 ```c
 extern DmtxPassFail dmtxRegionUpdateCorners ( DmtxDecode * dec , DmtxRegion * reg , DmtxVector2 p00 , DmtxVector2 p10 , DmtxVector2 p11 , DmtxVector2 p01 )
@@ -1980,10 +1976,10 @@ extern DmtxPassFail dmtxRegionUpdateCorners ( DmtxDecode * dec , DmtxRegion * re
 
 **Native result:** `DmtxPassFail`.
 
-**Call shape:**
+**Call shape [`dmtxRegionUpdateCorners`](../image.lm2#L535):**
 
 ```lm2
-image\barcode\libdmtx\dmtxRegionUpdateCorners(dec := input_dec; reg := input_reg; p00 := input_p00; p10 := input_p10; p11 := input_p11; p01 := input_p01)
+image\barcode\libdmtx\dmtxRegionUpdateCorners(input_dec input_reg input_p00 input_p10 input_p11 input_p01)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1998,10 +1994,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `DmtxDecode *` | Parameter of the source C declaration. |
-| `reg` | `DmtxRegion *` | Parameter of the source C declaration. |
+| `dec` | `@c.DmtxDecode` | — |
+| `reg` | `@c.DmtxRegion` | — |
 
 ```c
 extern DmtxPassFail dmtxRegionUpdateXfrms ( DmtxDecode * dec , DmtxRegion * reg )
@@ -2009,10 +2005,10 @@ extern DmtxPassFail dmtxRegionUpdateXfrms ( DmtxDecode * dec , DmtxRegion * reg 
 
 **Native result:** `DmtxPassFail`.
 
-**Call shape:**
+**Call shape [`dmtxRegionUpdateXfrms`](../image.lm2#L515):**
 
 ```lm2
-image\barcode\libdmtx\dmtxRegionUpdateXfrms(dec := input_dec; reg := input_reg)
+image\barcode\libdmtx\dmtxRegionUpdateXfrms(input_dec input_reg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2027,12 +2023,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mapping` | `DmtxMessage *` | Parameter of the source C declaration. |
-| `sizeIdx` | `int` | Parameter of the source C declaration. |
-| `row` | `int` | Parameter of the source C declaration. |
-| `col` | `int` | Parameter of the source C declaration. |
+| `mapping` | `@c.DmtxMessage` | — |
+| `sizeIdx` | `int` | — |
+| `row` | `int` | — |
+| `col` | `int` | — |
 
 ```c
 extern int dmtxSymbolModuleStatus ( DmtxMessage * mapping , int sizeIdx , int row , int col )
@@ -2049,10 +2045,10 @@ row and col are expressed in symbol coordinates, so (0,0) is the intersection of
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`dmtxSymbolModuleStatus`](../image.lm2#L827):**
 
 ```lm2
-image\barcode\libdmtx\dmtxSymbolModuleStatus(mapping := input_mapping; sizeIdx := input_sizeIdx; row := input_row; col := input_col)
+image\barcode\libdmtx\dmtxSymbolModuleStatus(input_mapping input_sizeIdx input_row input_col)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2065,10 +2061,10 @@ Source: [dmtxplacemod.c:17](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `DmtxTime` | Parameter of the source C declaration. |
-| `msec` | `long` | Parameter of the source C declaration. |
+| `t` | `c.DmtxTime` | — |
+| `msec` | `c.long` | — |
 
 ```c
 extern DmtxTime dmtxTimeAdd ( DmtxTime t , long msec )
@@ -2078,10 +2074,10 @@ Add milliseconds to time t
 
 **Result:** Adjusted time
 
-**Call shape:**
+**Call shape [`dmtxTimeAdd`](../image.lm2#L296):**
 
 ```lm2
-image\barcode\libdmtx\dmtxTimeAdd(t := input_t; msec := input_msec)
+image\barcode\libdmtx\dmtxTimeAdd(input_t input_msec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2094,9 +2090,9 @@ Source: [dmtxtime.c:102](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `timeout` | `DmtxTime` | Parameter of the source C declaration. |
+| `timeout` | `c.DmtxTime` | — |
 
 ```c
 extern int dmtxTimeExceeded ( DmtxTime timeout )
@@ -2106,10 +2102,10 @@ Determine whether the received timeout has been exceeded
 
 **Result:** 1 (true) | 0 (false)
 
-**Call shape:**
+**Call shape [`dmtxTimeExceeded`](../image.lm2#L94):**
 
 ```lm2
-image\barcode\libdmtx\dmtxTimeExceeded(timeout := input_timeout)
+image\barcode\libdmtx\dmtxTimeExceeded(input_timeout)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2132,7 +2128,7 @@ dmtxtime.c
 
 **Native result:** `DmtxTime`.
 
-**Call shape:**
+**Call shape [`dmtxTimeNow`](../image.lm2#L969):**
 
 ```lm2
 image\barcode\libdmtx\dmtxTimeNow()
@@ -2148,11 +2144,11 @@ Source: [dmtx.h:553](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vOut` | `DmtxVector2 *` | Parameter of the source C declaration. |
-| `v1` | `const DmtxVector2 *` | Parameter of the source C declaration. |
-| `v2` | `const DmtxVector2 *` | Parameter of the source C declaration. |
+| `vOut` | `@c.DmtxVector2` | — |
+| `v1` | `c.lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d` | — |
+| `v2` | `c.lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d` | — |
 
 ```c
 extern DmtxVector2 * dmtxVector2Add ( DmtxVector2 * vOut , const DmtxVector2 * v1 , const DmtxVector2 * v2 )
@@ -2160,10 +2156,10 @@ extern DmtxVector2 * dmtxVector2Add ( DmtxVector2 * vOut , const DmtxVector2 * v
 
 **Native result:** `DmtxVector2 *`.
 
-**Call shape:**
+**Call shape [`dmtxVector2Add`](../image.lm2#L883):**
 
 ```lm2
-image\barcode\libdmtx\dmtxVector2Add(vOut := input_vOut; v1 := input_v1; v2 := input_v2)
+image\barcode\libdmtx\dmtxVector2Add(input_vOut input_v1 input_v2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2178,10 +2174,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `v1` | `DmtxVector2 *` | Parameter of the source C declaration. |
-| `v2` | `const DmtxVector2 *` | Parameter of the source C declaration. |
+| `v1` | `@c.DmtxVector2` | — |
+| `v2` | `c.lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d` | — |
 
 ```c
 extern DmtxVector2 * dmtxVector2AddTo ( DmtxVector2 * v1 , const DmtxVector2 * v2 )
@@ -2191,10 +2187,10 @@ dmtxvector2.c
 
 **Native result:** `DmtxVector2 *`.
 
-**Call shape:**
+**Call shape [`dmtxVector2AddTo`](../image.lm2#L917):**
 
 ```lm2
-image\barcode\libdmtx\dmtxVector2AddTo(v1 := input_v1; v2 := input_v2)
+image\barcode\libdmtx\dmtxVector2AddTo(input_v1 input_v2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2207,10 +2203,10 @@ Source: [dmtx.h:608](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `v1` | `const DmtxVector2 *` | Parameter of the source C declaration. |
-| `v2` | `const DmtxVector2 *` | Parameter of the source C declaration. |
+| `v1` | `c.lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d` | — |
+| `v2` | `c.lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d` | — |
 
 ```c
 extern double dmtxVector2Cross ( const DmtxVector2 * v1 , const DmtxVector2 * v2 )
@@ -2218,10 +2214,10 @@ extern double dmtxVector2Cross ( const DmtxVector2 * v1 , const DmtxVector2 * v2
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`dmtxVector2Cross`](../image.lm2#L106):**
 
 ```lm2
-image\barcode\libdmtx\dmtxVector2Cross(v1 := input_v1; v2 := input_v2)
+image\barcode\libdmtx\dmtxVector2Cross(input_v1 input_v2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2236,10 +2232,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `v1` | `const DmtxVector2 *` | Parameter of the source C declaration. |
-| `v2` | `const DmtxVector2 *` | Parameter of the source C declaration. |
+| `v1` | `c.lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d` | — |
+| `v2` | `c.lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d` | — |
 
 ```c
 extern double dmtxVector2Dot ( const DmtxVector2 * v1 , const DmtxVector2 * v2 )
@@ -2247,10 +2243,10 @@ extern double dmtxVector2Dot ( const DmtxVector2 * v1 , const DmtxVector2 * v2 )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`dmtxVector2Dot`](../image.lm2#L112):**
 
 ```lm2
-image\barcode\libdmtx\dmtxVector2Dot(v1 := input_v1; v2 := input_v2)
+image\barcode\libdmtx\dmtxVector2Dot(input_v1 input_v2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2265,9 +2261,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `const DmtxVector2 *` | Parameter of the source C declaration. |
+| `v` | `c.lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d` | — |
 
 ```c
 extern double dmtxVector2Mag ( const DmtxVector2 * v )
@@ -2275,10 +2271,10 @@ extern double dmtxVector2Mag ( const DmtxVector2 * v )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`dmtxVector2Mag`](../image.lm2#L121):**
 
 ```lm2
-image\barcode\libdmtx\dmtxVector2Mag(v := input_v)
+image\barcode\libdmtx\dmtxVector2Mag(input_v)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2293,9 +2289,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `DmtxVector2 *` | Parameter of the source C declaration. |
+| `v` | `@c.DmtxVector2` | — |
 
 ```c
 extern double dmtxVector2Norm ( DmtxVector2 * v )
@@ -2303,10 +2299,10 @@ extern double dmtxVector2Norm ( DmtxVector2 * v )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`dmtxVector2Norm`](../image.lm2#L1031):**
 
 ```lm2
-image\barcode\libdmtx\dmtxVector2Norm(v := input_v)
+image\barcode\libdmtx\dmtxVector2Norm(input_v)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2321,11 +2317,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vOut` | `DmtxVector2 *` | Parameter of the source C declaration. |
-| `v` | `const DmtxVector2 *` | Parameter of the source C declaration. |
-| `s` | `double` | Parameter of the source C declaration. |
+| `vOut` | `@c.DmtxVector2` | — |
+| `v` | `c.lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d` | — |
+| `s` | `double` | — |
 
 ```c
 extern DmtxVector2 * dmtxVector2Scale ( DmtxVector2 * vOut , const DmtxVector2 * v , double s )
@@ -2333,10 +2329,10 @@ extern DmtxVector2 * dmtxVector2Scale ( DmtxVector2 * vOut , const DmtxVector2 *
 
 **Native result:** `DmtxVector2 *`.
 
-**Call shape:**
+**Call shape [`dmtxVector2Scale`](../image.lm2#L904):**
 
 ```lm2
-image\barcode\libdmtx\dmtxVector2Scale(vOut := input_vOut; v := input_v; s := input_s)
+image\barcode\libdmtx\dmtxVector2Scale(input_vOut input_v input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2351,10 +2347,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `DmtxVector2 *` | Parameter of the source C declaration. |
-| `s` | `double` | Parameter of the source C declaration. |
+| `v` | `@c.DmtxVector2` | — |
+| `s` | `double` | — |
 
 ```c
 extern DmtxVector2 * dmtxVector2ScaleBy ( DmtxVector2 * v , double s )
@@ -2362,10 +2358,10 @@ extern DmtxVector2 * dmtxVector2ScaleBy ( DmtxVector2 * v , double s )
 
 **Native result:** `DmtxVector2 *`.
 
-**Call shape:**
+**Call shape [`dmtxVector2ScaleBy`](../image.lm2#L935):**
 
 ```lm2
-image\barcode\libdmtx\dmtxVector2ScaleBy(v := input_v; s := input_s)
+image\barcode\libdmtx\dmtxVector2ScaleBy(input_v input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2380,11 +2376,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vOut` | `DmtxVector2 *` | Parameter of the source C declaration. |
-| `v1` | `const DmtxVector2 *` | Parameter of the source C declaration. |
-| `v2` | `const DmtxVector2 *` | Parameter of the source C declaration. |
+| `vOut` | `@c.DmtxVector2` | — |
+| `v1` | `c.lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d` | — |
+| `v2` | `c.lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d` | — |
 
 ```c
 extern DmtxVector2 * dmtxVector2Sub ( DmtxVector2 * vOut , const DmtxVector2 * v1 , const DmtxVector2 * v2 )
@@ -2392,10 +2388,10 @@ extern DmtxVector2 * dmtxVector2Sub ( DmtxVector2 * vOut , const DmtxVector2 * v
 
 **Native result:** `DmtxVector2 *`.
 
-**Call shape:**
+**Call shape [`dmtxVector2Sub`](../image.lm2#L890):**
 
 ```lm2
-image\barcode\libdmtx\dmtxVector2Sub(vOut := input_vOut; v1 := input_v1; v2 := input_v2)
+image\barcode\libdmtx\dmtxVector2Sub(input_vOut input_v1 input_v2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2410,10 +2406,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `v1` | `DmtxVector2 *` | Parameter of the source C declaration. |
-| `v2` | `const DmtxVector2 *` | Parameter of the source C declaration. |
+| `v1` | `@c.DmtxVector2` | — |
+| `v2` | `c.lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d` | — |
 
 ```c
 extern DmtxVector2 * dmtxVector2SubFrom ( DmtxVector2 * v1 , const DmtxVector2 * v2 )
@@ -2421,10 +2417,10 @@ extern DmtxVector2 * dmtxVector2SubFrom ( DmtxVector2 * v1 , const DmtxVector2 *
 
 **Native result:** `DmtxVector2 *`.
 
-**Call shape:**
+**Call shape [`dmtxVector2SubFrom`](../image.lm2#L923):**
 
 ```lm2
-image\barcode\libdmtx\dmtxVector2SubFrom(v1 := input_v1; v2 := input_v2)
+image\barcode\libdmtx\dmtxVector2SubFrom(input_v1 input_v2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2449,7 +2445,7 @@ Use #include to merge the individual .c source files into a single combined file
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`dmtxVersion`](../image.lm2#L991):**
 
 ```lm2
 image\barcode\libdmtx\dmtxVersion()
@@ -2465,10 +2461,10 @@ Source: [dmtx.c:55](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2da
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rows` | `int` | Parameter of the source C declaration. |
-| `cols` | `int` | Parameter of the source C declaration. |
+| `rows` | `int` | — |
+| `cols` | `int` | — |
 
 ```c
 extern int getSizeIdxFromSymbolDimension ( int rows , int cols )
@@ -2478,10 +2474,10 @@ Retrieve symbol index from rows and columns
 
 **Result:** sizeIdx value
 
-**Call shape:**
+**Call shape [`getSizeIdxFromSymbolDimension`](../image.lm2#L148):**
 
 ```lm2
-image\barcode\libdmtx\getSizeIdxFromSymbolDimension(rows := input_rows; cols := input_cols)
+image\barcode\libdmtx\getSizeIdxFromSymbolDimension(input_rows input_cols)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

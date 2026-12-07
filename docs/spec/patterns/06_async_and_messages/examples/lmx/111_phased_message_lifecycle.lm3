@@ -46,7 +46,7 @@ PhasedParentMessage:
             events\finished(1 - node\failed)
             lifecycle\requestOwnerClose()
     query:
-        events\status(node\phase; node\pendingDrain; node\pendingStop)
+        events\status(node\phase node\pendingDrain node\pendingStop)
 
 PhasedChildMessage:
     i64: epoch
@@ -68,7 +68,7 @@ PhasedChildMessage:
         if: node\phase != 0 || epoch != node\generation
             return
         node\phase := 1
-        native\beginFlush(node\generation; selfAddress)
+        native\beginFlush(node\generation selfAddress)
     flushed:
         if: node\phase != 1 || epoch != node\generation
             return
@@ -76,6 +76,6 @@ PhasedChildMessage:
         node\phase := 2
         post:
             ask:
-                parentAddress\drained(childId := node\childId; epoch := node\generation; ok := ok)
+                parentAddress\drained(childId := node\childId, epoch := node\generation, ok := ok)
     query:
-        events\childStatus(node\childId; node\phase)
+        events\childStatus(node\childId node\phase)

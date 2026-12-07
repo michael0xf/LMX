@@ -4,14 +4,16 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_29328a620c741055"></a>
 ## `cnd_broadcast`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cond` | `cnd_t *` | object условной переменной. |
+| `cond` | `@c.cnd_t` | object условной переменной. |
 
 ```c
 int cnd_broadcast ( cnd_t * cond )
@@ -21,10 +23,10 @@ int cnd_broadcast ( cnd_t * cond )
 
 **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
 
-**Форма вызова:**
+**Форма вызова [`cnd_broadcast`](../os.lm2#L10710):**
 
 ```lm2
-os\thread\tinycthread\cnd_broadcast(cond := input_cond)
+os\thread\tinycthread\cnd_broadcast(input_cond)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -37,9 +39,9 @@ os\thread\tinycthread\cnd_broadcast(cond := input_cond)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cond` | `cnd_t *` | object условной переменной. |
+| `cond` | `@c.cnd_t` | object условной переменной. |
 
 ```c
 void cnd_destroy ( cnd_t * cond )
@@ -49,10 +51,10 @@ void cnd_destroy ( cnd_t * cond )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cnd_destroy`](../os.lm2#L10735):**
 
 ```lm2
-os\thread\tinycthread\cnd_destroy(cond := input_cond)
+os\thread\tinycthread\cnd_destroy(input_cond)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -65,9 +67,9 @@ os\thread\tinycthread\cnd_destroy(cond := input_cond)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cond` | `cnd_t *` | object условной переменной. |
+| `cond` | `@c.cnd_t` | object условной переменной. |
 
 ```c
 int cnd_init ( cnd_t * cond )
@@ -77,10 +79,10 @@ int cnd_init ( cnd_t * cond )
 
 **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
 
-**Форма вызова:**
+**Форма вызова [`cnd_init`](../os.lm2#L10717):**
 
 ```lm2
-os\thread\tinycthread\cnd_init(cond := input_cond)
+os\thread\tinycthread\cnd_init(input_cond)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -93,9 +95,9 @@ os\thread\tinycthread\cnd_init(cond := input_cond)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cond` | `cnd_t *` | object условной переменной. |
+| `cond` | `@c.cnd_t` | object условной переменной. |
 
 ```c
 int cnd_signal ( cnd_t * cond )
@@ -105,10 +107,10 @@ int cnd_signal ( cnd_t * cond )
 
 **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
 
-**Форма вызова:**
+**Форма вызова [`cnd_signal`](../os.lm2#L10726):**
 
 ```lm2
-os\thread\tinycthread\cnd_signal(cond := input_cond)
+os\thread\tinycthread\cnd_signal(input_cond)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -121,11 +123,11 @@ os\thread\tinycthread\cnd_signal(cond := input_cond)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cond` | `cnd_t *` | object условной переменной. |
-| `mtx` | `mtx_t *` | object-mutex. |
-| `ts` | `const struct timespec *` | Параметр исходного C-объявления. |
+| `cond` | `@c.cnd_t` | object условной переменной. |
+| `mtx` | `@c.mtx_t` | object-mutex. |
+| `ts` | `c.lmx_systems_tinycthread_readonly_struct_timespec_2867bf18b5` | — |
 
 ```c
 int cnd_timedwait ( cnd_t * cond , mtx_t * mtx , const struct timespec * ts )
@@ -135,10 +137,10 @@ int cnd_timedwait ( cnd_t * cond , mtx_t * mtx , const struct timespec * ts )
 
 **Результат:** `thrd_success` в случае успеха или `thrd_timeout`, если время, указанное в вызове, было достигнуто без получения запрошенного ресурса, или
 
-**Форма вызова:**
+**Форма вызова [`cnd_timedwait`](../os.lm2#L10616):**
 
 ```lm2
-os\thread\tinycthread\cnd_timedwait(cond := input_cond; mtx := input_mtx; ts := input_ts)
+os\thread\tinycthread\cnd_timedwait(input_cond input_mtx input_ts)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -151,10 +153,10 @@ os\thread\tinycthread\cnd_timedwait(cond := input_cond; mtx := input_mtx; ts := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cond` | `cnd_t *` | object условной переменной. |
-| `mtx` | `mtx_t *` | object-mutex. |
+| `cond` | `@c.cnd_t` | object условной переменной. |
+| `mtx` | `@c.mtx_t` | object-mutex. |
 
 ```c
 int cnd_wait ( cnd_t * cond , mtx_t * mtx )
@@ -164,10 +166,10 @@ int cnd_wait ( cnd_t * cond , mtx_t * mtx )
 
 **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
 
-**Форма вызова:**
+**Форма вызова [`cnd_wait`](../os.lm2#L10597):**
 
 ```lm2
-os\thread\tinycthread\cnd_wait(cond := input_cond; mtx := input_mtx)
+os\thread\tinycthread\cnd_wait(input_cond input_mtx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -180,9 +182,9 @@ os\thread\tinycthread\cnd_wait(cond := input_cond; mtx := input_mtx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mtx` | `mtx_t *` | object-mutex. |
+| `mtx` | `@c.mtx_t` | object-mutex. |
 
 ```c
 void mtx_destroy ( mtx_t * mtx )
@@ -192,10 +194,10 @@ void mtx_destroy ( mtx_t * mtx )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mtx_destroy`](../os.lm2#L10773):**
 
 ```lm2
-os\thread\tinycthread\mtx_destroy(mtx := input_mtx)
+os\thread\tinycthread\mtx_destroy(input_mtx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -208,9 +210,9 @@ os\thread\tinycthread\mtx_destroy(mtx := input_mtx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mtx` | `mtx_t *` | object-mutex. |
+| `mtx` | `@c.mtx_t` | object-mutex. |
 | `type` | `int` | bitmask, которая должна иметь одно из следующих шести значений: |
 
 ```c
@@ -223,10 +225,10 @@ int mtx_init ( mtx_t * mtx , int type )
 
 **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
 
-**Форма вызова:**
+**Форма вызова [`mtx_init`](../os.lm2#L10645):**
 
 ```lm2
-os\thread\tinycthread\mtx_init(mtx := input_mtx; type := input_type)
+os\thread\tinycthread\mtx_init(input_mtx input_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -239,9 +241,9 @@ os\thread\tinycthread\mtx_init(mtx := input_mtx; type := input_type)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mtx` | `mtx_t *` | object-mutex. |
+| `mtx` | `@c.mtx_t` | object-mutex. |
 
 ```c
 int mtx_lock ( mtx_t * mtx )
@@ -251,10 +253,10 @@ int mtx_lock ( mtx_t * mtx )
 
 **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
 
-**Форма вызова:**
+**Форма вызова [`mtx_lock`](../os.lm2#L10748):**
 
 ```lm2
-os\thread\tinycthread\mtx_lock(mtx := input_mtx)
+os\thread\tinycthread\mtx_lock(input_mtx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -267,10 +269,10 @@ os\thread\tinycthread\mtx_lock(mtx := input_mtx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mtx` | `mtx_t *` | Параметр исходного C-объявления. |
-| `ts` | `const struct timespec *` | Параметр исходного C-объявления. |
+| `mtx` | `@c.mtx_t` | — |
+| `ts` | `c.lmx_systems_tinycthread_readonly_struct_timespec_2867bf18b5` | — |
 
 ```c
 int mtx_timedlock ( mtx_t * mtx , const struct timespec * ts )
@@ -280,10 +282,10 @@ int mtx_timedlock ( mtx_t * mtx , const struct timespec * ts )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mtx_timedlock`](../os.lm2#L10629):**
 
 ```lm2
-os\thread\tinycthread\mtx_timedlock(mtx := input_mtx; ts := input_ts)
+os\thread\tinycthread\mtx_timedlock(input_mtx input_ts)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -296,9 +298,9 @@ os\thread\tinycthread\mtx_timedlock(mtx := input_mtx; ts := input_ts)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mtx` | `mtx_t *` | object-mutex. |
+| `mtx` | `@c.mtx_t` | object-mutex. |
 
 ```c
 int mtx_trylock ( mtx_t * mtx )
@@ -308,10 +310,10 @@ int mtx_trylock ( mtx_t * mtx )
 
 **Результат:** `thrd_success` в случае успеха или `thrd_busy`, если запрошенный ресурс уже используется, или `thrd_error`, если запрос не может быть обработан.
 
-**Форма вызова:**
+**Форма вызова [`mtx_trylock`](../os.lm2#L10757):**
 
 ```lm2
-os\thread\tinycthread\mtx_trylock(mtx := input_mtx)
+os\thread\tinycthread\mtx_trylock(input_mtx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -324,9 +326,9 @@ os\thread\tinycthread\mtx_trylock(mtx := input_mtx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mtx` | `mtx_t *` | object-mutex. |
+| `mtx` | `@c.mtx_t` | object-mutex. |
 
 ```c
 int mtx_unlock ( mtx_t * mtx )
@@ -336,10 +338,10 @@ int mtx_unlock ( mtx_t * mtx )
 
 **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
 
-**Форма вызова:**
+**Форма вызова [`mtx_unlock`](../os.lm2#L10764):**
 
 ```lm2
-os\thread\tinycthread\mtx_unlock(mtx := input_mtx)
+os\thread\tinycthread\mtx_unlock(input_mtx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -352,11 +354,11 @@ os\thread\tinycthread\mtx_unlock(mtx := input_mtx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `thr` | `thrd_t *` | Идентификатор вновь созданного thread. |
-| `func` | `thrd_start_t` | pointer function на function, которая будет выполняться в новом thread. |
-| `arg` | `void *` | argument function thread. |
+| `thr` | `@c.thrd_t` | Идентификатор вновь созданного thread. |
+| `func` | `c.thrd_start_t` | pointer function на function, которая будет выполняться в новом thread. |
+| `arg` | `@` | argument function thread. |
 
 ```c
 int thrd_create ( thrd_t * thr , thrd_start_t func , void * arg )
@@ -388,10 +390,10 @@ int main()
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`thrd_create`](../os.lm2#L10662):**
 
 ```lm2
-os\thread\tinycthread\thrd_create(thr := input_thr; func := input_func; arg := input_arg)
+os\thread\tinycthread\thrd_create(input_thr input_func input_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -414,7 +416,7 @@ thrd_t thrd_current ( void )
 
 **Результат:** Идентификатор вызывающего thread.
 
-**Форма вызова:**
+**Форма вызова [`thrd_current`](../os.lm2#L10687):**
 
 ```lm2
 os\thread\tinycthread\thrd_current()
@@ -430,9 +432,9 @@ os\thread\tinycthread\thrd_current()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `thr` | `thrd_t` | Параметр исходного C-объявления. |
+| `thr` | `c.thrd_t` | — |
 
 ```c
 int thrd_detach ( thrd_t thr )
@@ -442,10 +444,10 @@ int thrd_detach ( thrd_t thr )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`thrd_detach`](../os.lm2#L10504):**
 
 ```lm2
-os\thread\tinycthread\thrd_detach(thr := input_thr)
+os\thread\tinycthread\thrd_detach(input_thr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -458,10 +460,10 @@ os\thread\tinycthread\thrd_detach(thr := input_thr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `thr0` | `thrd_t` | Параметр исходного C-объявления. |
-| `thr1` | `thrd_t` | Параметр исходного C-объявления. |
+| `thr0` | `c.thrd_t` | — |
+| `thr1` | `c.thrd_t` | — |
 
 ```c
 int thrd_equal ( thrd_t thr0 , thrd_t thr1 )
@@ -472,10 +474,10 @@ int thrd_equal ( thrd_t thr0 , thrd_t thr1 )
 **Результат:** Ноль, если два идентификатора thread относятся к разным thread.
 В противном случае возвращается ненулевое значение.
 
-**Форма вызова:**
+**Форма вызова [`thrd_equal`](../os.lm2#L10494):**
 
 ```lm2
-os\thread\tinycthread\thrd_equal(thr0 := input_thr0; thr1 := input_thr1)
+os\thread\tinycthread\thrd_equal(input_thr0 input_thr1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -488,7 +490,7 @@ os\thread\tinycthread\thrd_equal(thr0 := input_thr0; thr1 := input_thr1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
 | `res` | `int` | Код результата вызывающего thread. |
 
@@ -500,10 +502,10 @@ void thrd_exit ( int res )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`thrd_exit`](../os.lm2#L10535):**
 
 ```lm2
-os\thread\tinycthread\thrd_exit(res := input_res)
+os\thread\tinycthread\thrd_exit(input_res)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -516,10 +518,10 @@ os\thread\tinycthread\thrd_exit(res := input_res)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `thr` | `thrd_t` | Тема, к которой можно присоединиться. |
-| `res` | `int *` | Если этот pointer не NULL, function сохранит код результата данного thread в integer, на которое указывает `res.`. |
+| `thr` | `c.thrd_t` | Тема, к которой можно присоединиться. |
+| `res` | `@int` | Если этот pointer не NULL, function сохранит код результата данного thread в integer, на которое указывает `res.`. |
 
 ```c
 int thrd_join ( thrd_t thr , int * res )
@@ -546,10 +548,10 @@ int thrd_join ( thrd_t thr , int * res )
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`thrd_join`](../os.lm2#L10567):**
 
 ```lm2
-os\thread\tinycthread\thrd_join(thr := input_thr; res := input_res)
+os\thread\tinycthread\thrd_join(input_thr input_res)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -562,10 +564,10 @@ os\thread\tinycthread\thrd_join(thr := input_thr; res := input_res)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `time_point` | `const struct timespec *` | Момент времени, в который thread возобновит работу (абсолютное время). |
-| `remaining` | `struct timespec *` | Если значение не NULL, этот parameter будет хранить оставшееся время до time_point после возврата. Обычно это значение равно нулю, но если thread был разбужен сигналом, который не был проигнорирован до достижения time_point, `remaining` будет содержать положительное время. |
+| `time_point` | `c.lmx_systems_tinycthread_readonly_struct_timespec_2867bf18b5` | Момент времени, в который thread возобновит работу (абсолютное время). |
+| `remaining` | `c.lmx_systems_tinycthread_struct_timespec_267a937256` | Если значение не NULL, этот parameter будет хранить оставшееся время до time_point после возврата. Обычно это значение равно нулю, но если thread был разбужен сигналом, который не был проигнорирован до достижения time_point, `remaining` будет содержать положительное время. |
 
 ```c
 int thrd_sleep ( const struct timespec * time_point , struct timespec * remaining )
@@ -575,10 +577,10 @@ int thrd_sleep ( const struct timespec * time_point , struct timespec * remainin
 
 **Результат:** 0 (ноль) при успешном переходе в режим сна или -1, если произошло прерывание.
 
-**Форма вызова:**
+**Форма вызова [`thrd_sleep`](../os.lm2#L10551):**
 
 ```lm2
-os\thread\tinycthread\thrd_sleep(time_point := input_time_point; remaining := input_remaining)
+os\thread\tinycthread\thrd_sleep(input_time_point input_remaining)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -601,7 +603,7 @@ void thrd_yield ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`thrd_yield`](../os.lm2#L10696):**
 
 ```lm2
 os\thread\tinycthread\thrd_yield()
@@ -617,10 +619,10 @@ os\thread\tinycthread\thrd_yield()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `key` | `tss_t *` | Уникальный идентификатор ключа, который будет установлен в случае успешного выполнения function. |
-| `dtor` | `tss_dtor_t` | function деструктора. Это может быть NULL. |
+| `key` | `@c.tss_t` | Уникальный идентификатор ключа, который будет установлен в случае успешного выполнения function. |
+| `dtor` | `c.tss_dtor_t` | function деструктора. Это может быть NULL. |
 
 ```c
 int tss_create ( tss_t * key , tss_dtor_t dtor )
@@ -632,10 +634,10 @@ int tss_create ( tss_t * key , tss_dtor_t dtor )
 
 Примечание. function деструктора не поддерживается в Windows. Если `dtor` не является NULL при вызове этой function в Windows, function завершится ошибкой и вернет `thrd_error`.
 
-**Форма вызова:**
+**Форма вызова [`tss_create`](../os.lm2#L10676):**
 
 ```lm2
-os\thread\tinycthread\tss_create(key := input_key; dtor := input_dtor)
+os\thread\tinycthread\tss_create(input_key input_dtor)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -648,9 +650,9 @@ os\thread\tinycthread\tss_create(key := input_key; dtor := input_dtor)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `key` | `tss_t` | Ключ, который будет удален. |
+| `key` | `c.tss_t` | Ключ, который будет удален. |
 
 ```c
 void tss_delete ( tss_t key )
@@ -660,10 +662,10 @@ void tss_delete ( tss_t key )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`tss_delete`](../os.lm2#L10525):**
 
 ```lm2
-os\thread\tinycthread\tss_delete(key := input_key)
+os\thread\tinycthread\tss_delete(input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -676,9 +678,9 @@ os\thread\tinycthread\tss_delete(key := input_key)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `key` | `tss_t` | Идентификатор storage, специфичный для thread. |
+| `key` | `c.tss_t` | Идентификатор storage, специфичный для thread. |
 
 ```c
 void * tss_get ( tss_t key )
@@ -688,10 +690,10 @@ void * tss_get ( tss_t key )
 
 **Результат:** Значение текущего thread, хранящееся в заданном storage thread.
 
-**Форма вызова:**
+**Форма вызова [`tss_get`](../os.lm2#L10516):**
 
 ```lm2
-os\thread\tinycthread\tss_get(key := input_key)
+os\thread\tinycthread\tss_get(input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -704,10 +706,10 @@ os\thread\tinycthread\tss_get(key := input_key)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `key` | `tss_t` | Идентификатор storage, специфичный для thread. |
-| `val` | `void *` | Значение storage для конкретного thread, которое необходимо установить для текущего thread. |
+| `key` | `c.tss_t` | Идентификатор storage, специфичный для thread. |
+| `val` | `@` | Значение storage для конкретного thread, которое необходимо установить для текущего thread. |
 
 ```c
 int tss_set ( tss_t key , void * val )
@@ -717,10 +719,10 @@ int tss_set ( tss_t key , void * val )
 
 **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
 
-**Форма вызова:**
+**Форма вызова [`tss_set`](../os.lm2#L10581):**
 
 ```lm2
-os\thread\tinycthread\tss_set(key := input_key; val := input_val)
+os\thread\tinycthread\tss_set(input_key input_val)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

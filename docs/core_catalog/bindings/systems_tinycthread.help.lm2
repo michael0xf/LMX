@@ -50,7 +50,7 @@ C99Help_systems_tinycthread:
             c.thrd_t: thr1
             return: int
             run:
-                return: os\thread\thrd_equal(thr0 := thr0; thr1 := thr1)
+                return: os\thread\thrd_equal(thr0 thr1)
     ---
     Tests:
         []char: file "systems_tinycthread.help.lm2"
@@ -66,7 +66,7 @@ C99Help_systems_tinycthread:
             check:
                 c.thrd_t: input00_00 thr0
                 c.thrd_t: input00_01 thr1
-                int: actual00 C99Help_systems_tinycthread\Examples\usage\run(thr0 := input00_00; thr1 := input00_01)
+                int: actual00 C99Help_systems_tinycthread\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (0)
                     return: 0
                 return: 1

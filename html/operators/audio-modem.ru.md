@@ -36,10 +36,10 @@
 
 - [`audio\modem\constrained_write`](../../docs/core_catalog/bindings/audio.lm2#L50984)
 
-  **Форма вызова:**
+  **Форма вызова [`constrained_write`](../../docs/core_catalog/bindings/audio.lm2#L50984):**
 
   ```lm2
-  audio\modem\quiet\constrained_write(src := input_src; src_len := input_src_len; dst := input_dst; dest_len := input_dest_len)
+  audio\modem\quiet\constrained_write(input_src input_src_len input_dst input_dest_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -50,10 +50,10 @@
 
 - [`audio\modem\demodulator_create`](../../docs/core_catalog/bindings/audio.lm2#L50340)
 
-  **Форма вызова:**
+  **Форма вызова [`demodulator_create`](../../docs/core_catalog/bindings/audio.lm2#L50340):**
 
   ```lm2
-  audio\modem\quiet\demodulator_create(opt := input_opt)
+  audio\modem\quiet\demodulator_create(input_opt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -64,10 +64,10 @@
 
 - [`audio\modem\demodulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L51003)
 
-  **Форма вызова:**
+  **Форма вызова [`demodulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L51003):**
 
   ```lm2
-  audio\modem\quiet\demodulator_destroy(d := input_d)
+  audio\modem\quiet\demodulator_destroy(input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -78,10 +78,10 @@
 
 - [`audio\modem\demodulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L50631)
 
-  **Форма вызова:**
+  **Форма вызова [`demodulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L50631):**
 
   ```lm2
-  audio\modem\quiet\demodulator_flush(d := input_d; symbols := input_symbols)
+  audio\modem\quiet\demodulator_flush(input_d input_symbols)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -92,10 +92,10 @@
 
 - [`audio\modem\demodulator_flush_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L50330)
 
-  **Форма вызова:**
+  **Форма вызова [`demodulator_flush_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L50330):**
 
   ```lm2
-  audio\modem\quiet\demodulator_flush_symbol_len(d := input_d)
+  audio\modem\quiet\demodulator_flush_symbol_len(input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -106,10 +106,10 @@
 
 - [`audio\modem\demodulator_recv`](../../docs/core_catalog/bindings/audio.lm2#L50647)
 
-  **Форма вызова:**
+  **Форма вызова [`demodulator_recv`](../../docs/core_catalog/bindings/audio.lm2#L50647):**
 
   ```lm2
-  audio\modem\quiet\demodulator_recv(d := input_d; samples := input_samples; sample_len := input_sample_len; symbols := input_symbols)
+  audio\modem\quiet\demodulator_recv(input_d input_samples input_sample_len input_symbols)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -120,10 +120,10 @@
 
 - [`audio\modem\encoder_fillsymbols`](../../docs/core_catalog/bindings/audio.lm2#L50659)
 
-  **Форма вызова:**
+  **Форма вызова [`encoder_fillsymbols`](../../docs/core_catalog/bindings/audio.lm2#L50659):**
 
   ```lm2
-  audio\modem\quiet\encoder_fillsymbols(e := input_e; requested_length := input_requested_length)
+  audio\modem\quiet\encoder_fillsymbols(input_e input_requested_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -134,10 +134,10 @@
 
 - [`audio\modem\encoder_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L51013)
 
-  **Форма вызова:**
+  **Форма вызова [`encoder_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L51013):**
 
   ```lm2
-  audio\modem\quiet\encoder_is_assembled(e := input_e)
+  audio\modem\quiet\encoder_is_assembled(input_e)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -148,10 +148,10 @@
 
 - [`audio\modem\encoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L50455)
 
-  **Форма вызова:**
+  **Форма вызова [`encoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L50455):**
 
   ```lm2
-  audio\modem\quiet\encoder_modem_create(opt := input_opt; e := input_e)
+  audio\modem\quiet\encoder_modem_create(input_opt input_e)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -162,10 +162,10 @@
 
 - [`audio\modem\encoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L50461)
 
-  **Форма вызова:**
+  **Форма вызова [`encoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L50461):**
 
   ```lm2
-  audio\modem\quiet\encoder_ofdm_create(opt := input_opt; e := input_e)
+  audio\modem\quiet\encoder_ofdm_create(input_opt input_e)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -176,10 +176,10 @@
 
 - [`audio\modem\modulator_create`](../../docs/core_catalog/bindings/audio.lm2#L50350)
 
-  **Форма вызова:**
+  **Форма вызова [`modulator_create`](../../docs/core_catalog/bindings/audio.lm2#L50350):**
 
   ```lm2
-  audio\modem\quiet\modulator_create(opt := input_opt)
+  audio\modem\quiet\modulator_create(input_opt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -190,10 +190,10 @@
 
 - [`audio\modem\modulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L51031)
 
-  **Форма вызова:**
+  **Форма вызова [`modulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L51031):**
 
   ```lm2
-  audio\modem\quiet\modulator_destroy(m := input_m)
+  audio\modem\quiet\modulator_destroy(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -206,10 +206,10 @@
 
   modulator_emit предполагает, что выборки достаточно велики для хранения. symbol_len * samples_per_symbol samples возвращает количество выборок, записанных в *samples.
 
-  **Форма вызова:**
+  **Форма вызова [`modulator_emit`](../../docs/core_catalog/bindings/audio.lm2#L50677):**
 
   ```lm2
-  audio\modem\quiet\modulator_emit(m := input_m; symbols := input_symbols; symbol_len := input_symbol_len; samples := input_samples)
+  audio\modem\quiet\modulator_emit(input_m input_symbols input_symbol_len input_samples)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -220,10 +220,10 @@
 
 - [`audio\modem\modulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L50689)
 
-  **Форма вызова:**
+  **Форма вызова [`modulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L50689):**
 
   ```lm2
-  audio\modem\quiet\modulator_flush(m := input_m; samples := input_samples)
+  audio\modem\quiet\modulator_flush(input_m input_samples)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -234,10 +234,10 @@
 
 - [`audio\modem\modulator_flush_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L51023)
 
-  **Форма вызова:**
+  **Форма вызова [`modulator_flush_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L51023):**
 
   ```lm2
-  audio\modem\quiet\modulator_flush_sample_len(m := input_m)
+  audio\modem\quiet\modulator_flush_sample_len(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -248,10 +248,10 @@
 
 - [`audio\modem\modulator_reset`](../../docs/core_catalog/bindings/audio.lm2#L51036)
 
-  **Форма вызова:**
+  **Форма вызова [`modulator_reset`](../../docs/core_catalog/bindings/audio.lm2#L51036):**
 
   ```lm2
-  audio\modem\quiet\modulator_reset(m := input_m)
+  audio\modem\quiet\modulator_reset(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -262,10 +262,10 @@
 
 - [`audio\modem\modulator_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L50484)
 
-  **Форма вызова:**
+  **Форма вызова [`modulator_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L50484):**
 
   ```lm2
-  audio\modem\quiet\modulator_sample_len(m := input_m; symbol_len := input_symbol_len)
+  audio\modem\quiet\modulator_sample_len(input_m input_symbol_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -276,10 +276,10 @@
 
 - [`audio\modem\modulator_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L50473)
 
-  **Форма вызова:**
+  **Форма вызова [`modulator_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L50473):**
 
   ```lm2
-  audio\modem\quiet\modulator_symbol_len(m := input_m; sample_len := input_sample_len)
+  audio\modem\quiet\modulator_symbol_len(input_m input_sample_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -294,10 +294,10 @@
 
   **Результат:** новая длина frame
 
-  **Форма вызова:**
+  **Форма вызова [`quiet_encoder_clamp_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L50885):**
 
   ```lm2
-  audio\modem\quiet\quiet_encoder_clamp_frame_len(e := input_e; sample_len := input_sample_len)
+  audio\modem\quiet\quiet_encoder_clamp_frame_len(input_e input_sample_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -310,10 +310,10 @@
 
   Закрыть кодер
 
-  **Форма вызова:**
+  **Форма вызова [`quiet_encoder_close`](../../docs/core_catalog/bindings/audio.lm2#L51133):**
 
   ```lm2
-  audio\modem\quiet\quiet_encoder_close(e := input_e)
+  audio\modem\quiet\quiet_encoder_close(input_e)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -328,10 +328,10 @@
 
   **Результат:** pointer на новый object кодировщика или NULL, если создание не удалось
 
-  **Форма вызова:**
+  **Форма вызова [`quiet_encoder_create`](../../docs/core_catalog/bindings/audio.lm2#L50516):**
 
   ```lm2
-  audio\modem\quiet\quiet_encoder_create(opt := input_opt; sample_rate := input_sample_rate)
+  audio\modem\quiet\quiet_encoder_create(input_opt input_sample_rate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -344,10 +344,10 @@
 
   Уничтожить кодировщик
 
-  **Форма вызова:**
+  **Форма вызова [`quiet_encoder_destroy`](../../docs/core_catalog/bindings/audio.lm2#L51141):**
 
   ```lm2
-  audio\modem\quiet\quiet_encoder_destroy(e := input_e)
+  audio\modem\quiet\quiet_encoder_destroy(input_e)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -364,10 +364,10 @@
 
   Если quiet_encoder_emit возвращает отрицательную длину, будет установлена ​​тихая ошибка. Чаще всего это происходит, когда queue передачи пуста и нет frame, готовых к отправке, но queue все еще открыта. Если и только если queue *закрыта* и полностью прочитана, quiet_encoder_emit вернет 0 для сигнала EOF.
 
-  **Форма вызова:**
+  **Форма вызова [`quiet_encoder_emit`](../../docs/core_catalog/bindings/audio.lm2#L50853):**
 
   ```lm2
-  audio\modem\quiet\quiet_encoder_emit(e := input_e; samplebuf := input_samplebuf; samplebuf_len := input_samplebuf_len)
+  audio\modem\quiet\quiet_encoder_emit(input_e input_samplebuf input_samplebuf_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -382,10 +382,10 @@
 
   **Результат:** максимальная длина frame кодера, например наибольшая длина, которую можно передать в quiet_encoder_send
 
-  **Форма вызова:**
+  **Форма вызова [`quiet_encoder_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L50385):**
 
   ```lm2
-  audio\modem\quiet\quiet_encoder_get_frame_len(e := input_e)
+  audio\modem\quiet\quiet_encoder_get_frame_len(input_e)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -400,10 +400,10 @@
 
   **Результат:** pointer на инициализированный quiet_encoder_options или NULL, если декодирование не удалось. должен быть освобожден вызывающей стороной (с помощью free()).
 
-  **Форма вызова:**
+  **Форма вызова [`quiet_encoder_profile_file`](../../docs/core_catalog/bindings/audio.lm2#L50602):**
 
   ```lm2
-  audio\modem\quiet\quiet_encoder_profile_file(f := input_f; profilename := input_profilename)
+  audio\modem\quiet\quiet_encoder_profile_file(input_f input_profilename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -418,10 +418,10 @@
 
   **Результат:** pointer на инициализированный quiet_encoder_options или NULL, если декодирование не удалось. должен быть освобожден вызывающей стороной (с помощью free()).
 
-  **Форма вызова:**
+  **Форма вызова [`quiet_encoder_profile_filename`](../../docs/core_catalog/bindings/audio.lm2#L50290):**
 
   ```lm2
-  audio\modem\quiet\quiet_encoder_profile_filename(fname := input_fname; profilename := input_profilename)
+  audio\modem\quiet\quiet_encoder_profile_filename(input_fname input_profilename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -436,10 +436,10 @@
 
   **Результат:** pointer на инициализированный quiet_encoder_options или NULL, если декодирование не удалось. должен быть освобожден вызывающей стороной (с помощью free()).
 
-  **Форма вызова:**
+  **Форма вызова [`quiet_encoder_profile_str`](../../docs/core_catalog/bindings/audio.lm2#L50320):**
 
   ```lm2
-  audio\modem\quiet\quiet_encoder_profile_str(input := input_input; profilename := input_profilename)
+  audio\modem\quiet\quiet_encoder_profile_str(input_input input_profilename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -450,10 +450,10 @@
 
 - [`audio\modem\quiet_encoder_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L50865)
 
-  **Форма вызова:**
+  **Форма вызова [`quiet_encoder_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L50865):**
 
   ```lm2
-  audio\modem\quiet\quiet_encoder_sample_len(e := input_e; data_len := input_data_len)
+  audio\modem\quiet\quiet_encoder_sample_len(input_e input_data_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -468,10 +468,10 @@
 
   **Результат:** количество byte, скопированных из buffer, 0, если queue закрыта, или -1, если отправка не удалась
 
-  **Форма вызова:**
+  **Форма вызова [`quiet_encoder_send`](../../docs/core_catalog/bindings/audio.lm2#L50804):**
 
   ```lm2
-  audio\modem\quiet\quiet_encoder_send(e := input_e; buf := input_buf; len := input_len)
+  audio\modem\quiet\quiet_encoder_send(input_e input_buf input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -484,10 +484,10 @@
 
   Установить режим блокировки quiet_encoder_send
 
-  **Форма вызова:**
+  **Форма вызова [`quiet_encoder_set_blocking`](../../docs/core_catalog/bindings/audio.lm2#L50822):**
 
   ```lm2
-  audio\modem\quiet\quiet_encoder_set_blocking(e := input_e; sec := input_sec; nano := input_nano)
+  audio\modem\quiet\quiet_encoder_set_blocking(input_e input_sec input_nano)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -500,7 +500,7 @@
 
   Установить режим блокировки quiet_encoder_emit
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `quiet_encoder_set_emit_blocking`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [quiet.h:788](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L788) · [quiet.h:809](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L809)
 
@@ -510,7 +510,7 @@
 
   Установить неблокирующий режим quiet_encoder_emit
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `quiet_encoder_set_emit_nonblocking`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [quiet.h:811](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L811) · [quiet.h:820](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L820)
 
@@ -520,10 +520,10 @@
 
   Установить неблокирующий режим quiet_encoder_send
 
-  **Форма вызова:**
+  **Форма вызова [`quiet_encoder_set_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L51149):**
 
   ```lm2
-  audio\modem\quiet\quiet_encoder_set_nonblocking(e := input_e)
+  audio\modem\quiet\quiet_encoder_set_nonblocking(input_e)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -536,10 +536,10 @@
 
   необходимо вызывать с удержанием lock
 
-  **Форма вызова:**
+  **Форма вызова [`ring_set_writer_blocking`](../../docs/core_catalog/bindings/audio.lm2#L50929):**
 
   ```lm2
-  audio\modem\quiet\ring_set_writer_blocking(r := input_r; sec := input_sec; nano := input_nano)
+  audio\modem\quiet\ring_set_writer_blocking(input_r input_sec input_nano)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -552,10 +552,10 @@
 
   необходимо вызывать с удержанием lock
 
-  **Форма вызова:**
+  **Форма вызова [`ring_set_writer_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L51207):**
 
   ```lm2
-  audio\modem\quiet\ring_set_writer_nonblocking(r := input_r)
+  audio\modem\quiet\ring_set_writer_nonblocking(input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -568,10 +568,10 @@
 
   необходимо вызывать с удержанием lock
 
-  **Форма вызова:**
+  **Форма вызова [`ring_write`](../../docs/core_catalog/bindings/audio.lm2#L50900):**
 
   ```lm2
-  audio\modem\quiet\ring_write(r := input_r; buf := input_buf; len := input_len)
+  audio\modem\quiet\ring_write(input_r input_buf input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -582,10 +582,10 @@
 
 - [`audio\modem\ring_write_partial`](../../docs/core_catalog/bindings/audio.lm2#L50907)
 
-  **Форма вызова:**
+  **Форма вызова [`ring_write_partial`](../../docs/core_catalog/bindings/audio.lm2#L50907):**
 
   ```lm2
-  audio\modem\quiet\ring_write_partial(r := input_r; buf := input_buf; len := input_len)
+  audio\modem\quiet\ring_write_partial(input_r input_buf input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -596,10 +596,10 @@
 
 - [`audio\modem\ring_write_partial_commit`](../../docs/core_catalog/bindings/audio.lm2#L51169)
 
-  **Форма вызова:**
+  **Форма вызова [`ring_write_partial_commit`](../../docs/core_catalog/bindings/audio.lm2#L51169):**
 
   ```lm2
-  audio\modem\quiet\ring_write_partial_commit(r := input_r)
+  audio\modem\quiet\ring_write_partial_commit(input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -612,10 +612,10 @@
 
   необходимо вызывать с удержанием lock
 
-  **Форма вызова:**
+  **Форма вызова [`ring_write_partial_init`](../../docs/core_catalog/bindings/audio.lm2#L50957):**
 
   ```lm2
-  audio\modem\quiet\ring_write_partial_init(r := input_r; len := input_len)
+  audio\modem\quiet\ring_write_partial_init(input_r input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -628,10 +628,10 @@
 
   function lock ring_atomic поддерживает одно устройство чтения и одно устройство записи одновременно без какой-либо lock. Если одновременно будет работать более 1 устройств записи, то каждый модуль записи должен использовать ring_writer_lock/ring_writer_unlock . Если будет одновременное число устройств чтения более 1, то каждое устройство чтения должно использовать ring_reader_lock/ring_reader_unlock.
 
-  **Форма вызова:**
+  **Форма вызова [`ring_writer_lock`](../../docs/core_catalog/bindings/audio.lm2#L51215):**
 
   ```lm2
-  audio\modem\quiet\ring_writer_lock(r := input_r)
+  audio\modem\quiet\ring_writer_lock(input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -642,10 +642,10 @@
 
 - [`audio\modem\ring_writer_unlock`](../../docs/core_catalog/bindings/audio.lm2#L51220)
 
-  **Форма вызова:**
+  **Форма вызова [`ring_writer_unlock`](../../docs/core_catalog/bindings/audio.lm2#L51220):**
 
   ```lm2
-  audio\modem\quiet\ring_writer_unlock(r := input_r)
+  audio\modem\quiet\ring_writer_unlock(input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -667,7 +667,7 @@ Examples:
         c.lmx_acoustic_quiet_readonly_quiet_encoder_faa4b1bb8a: e
         return: size_t
         run:
-            return: audio\modem\quiet_encoder_get_frame_len(e := e)
+            return: audio\modem\quiet_encoder_get_frame_len(e)
 ```
 
 Нативные входы этого примера:
@@ -701,10 +701,10 @@ Examples:
 
 - [`audio\modem\decoder_max_len`](../../docs/core_catalog/bindings/audio.lm2#L50994)
 
-  **Форма вызова:**
+  **Форма вызова [`decoder_max_len`](../../docs/core_catalog/bindings/audio.lm2#L50994):**
 
   ```lm2
-  audio\modem\quiet\decoder_max_len(d := input_d)
+  audio\modem\quiet\decoder_max_len(input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -715,10 +715,10 @@ Examples:
 
 - [`audio\modem\decoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L50438)
 
-  **Форма вызова:**
+  **Форма вызова [`decoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L50438):**
 
   ```lm2
-  audio\modem\quiet\decoder_modem_create(opt := input_opt; d := input_d)
+  audio\modem\quiet\decoder_modem_create(input_opt input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -729,10 +729,10 @@ Examples:
 
 - [`audio\modem\decoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L50444)
 
-  **Форма вызова:**
+  **Форма вызова [`decoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L50444):**
 
   ```lm2
-  audio\modem\quiet\decoder_ofdm_create(opt := input_opt; d := input_d)
+  audio\modem\quiet\decoder_ofdm_create(input_opt input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -743,10 +743,10 @@ Examples:
 
 - [`audio\modem\decoder_on_decode`](../../docs/core_catalog/bindings/audio.lm2#L50566)
 
-  **Форма вызова:**
+  **Форма вызова [`decoder_on_decode`](../../docs/core_catalog/bindings/audio.lm2#L50566):**
 
   ```lm2
-  audio\modem\quiet\decoder_on_decode(header := input_header; header_valid := input_header_valid; payload := input_payload; payload_len := input_payload_len; payload_valid := input_payload_valid; stats := input_stats; dvoid := input_dvoid)
+  audio\modem\quiet\decoder_on_decode(input_header input_header_valid input_payload input_payload_len input_payload_valid input_stats input_dvoid)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -761,10 +761,10 @@ Examples:
 
   **Результат:** Общее количество полученных frame с неверными контрольными суммами
 
-  **Форма вызова:**
+  **Форма вызова [`quiet_decoder_checksum_fails`](../../docs/core_catalog/bindings/audio.lm2#L50373):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_checksum_fails(d := input_d)
+  audio\modem\quiet\quiet_decoder_checksum_fails(input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -777,10 +777,10 @@ Examples:
 
   Закрыть декодер
 
-  **Форма вызова:**
+  **Форма вызова [`quiet_decoder_close`](../../docs/core_catalog/bindings/audio.lm2#L51075):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_close(d := input_d)
+  audio\modem\quiet\quiet_decoder_close(input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -795,10 +795,10 @@ Examples:
 
   **Результат:** количество использованных выборок или 0, если декодер закрыт
 
-  **Форма вызова:**
+  **Форма вызова [`quiet_decoder_consume`](../../docs/core_catalog/bindings/audio.lm2#L50709):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_consume(d := input_d; samplebuf := input_samplebuf; sample_len := input_sample_len)
+  audio\modem\quiet\quiet_decoder_consume(input_d input_samplebuf input_sample_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -813,10 +813,10 @@ Examples:
 
   **Результат:** quiet_decoder_frame_stats, который представляет собой array структур, содержащих информацию о статистике, длиной num_frames.
 
-  **Форма вызова:**
+  **Форма вызова [`quiet_decoder_consume_stats`](../../docs/core_catalog/bindings/audio.lm2#L50779):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_consume_stats(d := input_d; num_frames := input_num_frames)
+  audio\modem\quiet\quiet_decoder_consume_stats(input_d input_num_frames)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -831,10 +831,10 @@ Examples:
 
   **Результат:** pointer на новый object декодера или NULL, если создание не удалось.
 
-  **Форма вызова:**
+  **Форма вызова [`quiet_decoder_create`](../../docs/core_catalog/bindings/audio.lm2#L50500):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_create(opt := input_opt; sample_rate := input_sample_rate)
+  audio\modem\quiet\quiet_decoder_create(input_opt input_sample_rate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -847,10 +847,10 @@ Examples:
 
   Уничтожить декодер
 
-  **Форма вызова:**
+  **Форма вызова [`quiet_decoder_destroy`](../../docs/core_catalog/bindings/audio.lm2#L51083):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_destroy(d := input_d)
+  audio\modem\quiet\quiet_decoder_destroy(input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -863,10 +863,10 @@ Examples:
 
   Отключить сбор статистики
 
-  **Форма вызова:**
+  **Форма вызова [`quiet_decoder_disable_stats`](../../docs/core_catalog/bindings/audio.lm2#L51090):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_disable_stats(d := input_d)
+  audio\modem\quiet\quiet_decoder_disable_stats(input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -879,10 +879,10 @@ Examples:
 
   Включить сбор статистики
 
-  **Форма вызова:**
+  **Форма вызова [`quiet_decoder_enable_stats`](../../docs/core_catalog/bindings/audio.lm2#L51099):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_enable_stats(d := input_d)
+  audio\modem\quiet\quiet_decoder_enable_stats(input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -895,10 +895,10 @@ Examples:
 
   Сбросить существующее состояние через декодер
 
-  **Форма вызова:**
+  **Форма вызова [`quiet_decoder_flush`](../../docs/core_catalog/bindings/audio.lm2#L51108):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_flush(d := input_d)
+  audio\modem\quiet\quiet_decoder_flush(input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -913,10 +913,10 @@ Examples:
 
   **Результат:** true, если frame, вероятно, получен
 
-  **Форма вызова:**
+  **Форма вызова [`quiet_decoder_frame_in_progress`](../../docs/core_catalog/bindings/audio.lm2#L51053):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_frame_in_progress(d := input_d)
+  audio\modem\quiet\quiet_decoder_frame_in_progress(input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -931,10 +931,10 @@ Examples:
 
   **Результат:** pointer на инициализированный quiet_decoder_options или NULL, если декодирование не удалось. должен быть освобожден вызывающей стороной (с помощью free()).
 
-  **Форма вызова:**
+  **Форма вызова [`quiet_decoder_profile_file`](../../docs/core_catalog/bindings/audio.lm2#L50587):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_profile_file(f := input_f; profilename := input_profilename)
+  audio\modem\quiet\quiet_decoder_profile_file(input_f input_profilename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -949,10 +949,10 @@ Examples:
 
   **Результат:** pointer на инициализированный quiet_decoder_options или NULL, если декодирование не удалось. должен быть освобожден вызывающей стороной (с помощью free()).
 
-  **Форма вызова:**
+  **Форма вызова [`quiet_decoder_profile_filename`](../../docs/core_catalog/bindings/audio.lm2#L50273):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_profile_filename(fname := input_fname; profilename := input_profilename)
+  audio\modem\quiet\quiet_decoder_profile_filename(input_fname input_profilename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -967,10 +967,10 @@ Examples:
 
   **Результат:** pointer на инициализированный quiet_decoder_options или NULL, если декодирование не удалось. должен быть освобожден вызывающей стороной (с помощью free()).
 
-  **Форма вызова:**
+  **Форма вызова [`quiet_decoder_profile_str`](../../docs/core_catalog/bindings/audio.lm2#L50305):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_profile_str(input := input_input; profilename := input_profilename)
+  audio\modem\quiet\quiet_decoder_profile_str(input_input input_profilename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -985,10 +985,10 @@ Examples:
 
   **Результат:** количество byte, записанных в buffer, 0 или EOF или -1, если нет доступных frame.
 
-  **Форма вызова:**
+  **Форма вызова [`quiet_decoder_recv`](../../docs/core_catalog/bindings/audio.lm2#L50760):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_recv(d := input_d; data := input_data; len := input_len)
+  audio\modem\quiet\quiet_decoder_recv(input_d input_data input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -999,10 +999,10 @@ Examples:
 
 - [`audio\modem\quiet_decoder_recv_stats`](../../docs/core_catalog/bindings/audio.lm2#L51062)
 
-  **Форма вызова:**
+  **Форма вызова [`quiet_decoder_recv_stats`](../../docs/core_catalog/bindings/audio.lm2#L51062):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_recv_stats(d := input_d)
+  audio\modem\quiet\quiet_decoder_recv_stats(input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1015,10 +1015,10 @@ Examples:
 
   Установить режим блокировки quiet_decoder_recv
 
-  **Форма вызова:**
+  **Форма вызова [`quiet_decoder_set_blocking`](../../docs/core_catalog/bindings/audio.lm2#L50727):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_set_blocking(d := input_d; sec := input_sec; nano := input_nano)
+  audio\modem\quiet\quiet_decoder_set_blocking(input_d input_sec input_nano)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1031,10 +1031,10 @@ Examples:
 
   Установить неблокирующий режим quiet_decoder_recv
 
-  **Форма вызова:**
+  **Форма вызова [`quiet_decoder_set_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L51116):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_set_nonblocking(d := input_d)
+  audio\modem\quiet\quiet_decoder_set_nonblocking(input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1045,10 +1045,10 @@ Examples:
 
 - [`audio\modem\quiet_decoder_set_stats_blocking`](../../docs/core_catalog/bindings/audio.lm2#L50734)
 
-  **Форма вызова:**
+  **Форма вызова [`quiet_decoder_set_stats_blocking`](../../docs/core_catalog/bindings/audio.lm2#L50734):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_set_stats_blocking(d := input_d; sec := input_sec; nano := input_nano)
+  audio\modem\quiet\quiet_decoder_set_stats_blocking(input_d input_sec input_nano)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1059,10 +1059,10 @@ Examples:
 
 - [`audio\modem\quiet_decoder_set_stats_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L51121)
 
-  **Форма вызова:**
+  **Форма вызова [`quiet_decoder_set_stats_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L51121):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_set_stats_nonblocking(d := input_d)
+  audio\modem\quiet\quiet_decoder_set_stats_nonblocking(input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1075,10 +1075,10 @@ Examples:
 
   необходимо вызывать с удержанием lock
 
-  **Форма вызова:**
+  **Форма вызова [`ring_advance_reader`](../../docs/core_catalog/bindings/audio.lm2#L50968):**
 
   ```lm2
-  audio\modem\quiet\ring_advance_reader(r := input_r; len := input_len)
+  audio\modem\quiet\ring_advance_reader(input_r input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1091,10 +1091,10 @@ Examples:
 
   необходимо вызывать с удержанием lock
 
-  **Форма вызова:**
+  **Форма вызова [`ring_read`](../../docs/core_catalog/bindings/audio.lm2#L50944):**
 
   ```lm2
-  audio\modem\quiet\ring_read(r := input_r; dst := input_dst; len := input_len)
+  audio\modem\quiet\ring_read(input_r input_dst input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1107,10 +1107,10 @@ Examples:
 
   здесь только один mutex, но этот API позволяет нам имитировать атомное кольцо
 
-  **Форма вызова:**
+  **Форма вызова [`ring_reader_lock`](../../docs/core_catalog/bindings/audio.lm2#L51190):**
 
   ```lm2
-  audio\modem\quiet\ring_reader_lock(r := input_r)
+  audio\modem\quiet\ring_reader_lock(input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1121,10 +1121,10 @@ Examples:
 
 - [`audio\modem\ring_reader_unlock`](../../docs/core_catalog/bindings/audio.lm2#L51195)
 
-  **Форма вызова:**
+  **Форма вызова [`ring_reader_unlock`](../../docs/core_catalog/bindings/audio.lm2#L51195):**
 
   ```lm2
-  audio\modem\quiet\ring_reader_unlock(r := input_r)
+  audio\modem\quiet\ring_reader_unlock(input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1137,10 +1137,10 @@ Examples:
 
   необходимо вызывать с удержанием lock
 
-  **Форма вызова:**
+  **Форма вызова [`ring_set_reader_blocking`](../../docs/core_catalog/bindings/audio.lm2#L50921):**
 
   ```lm2
-  audio\modem\quiet\ring_set_reader_blocking(r := input_r; sec := input_sec; nano := input_nano)
+  audio\modem\quiet\ring_set_reader_blocking(input_r input_sec input_nano)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1153,10 +1153,10 @@ Examples:
 
   необходимо вызывать с удержанием lock
 
-  **Форма вызова:**
+  **Форма вызова [`ring_set_reader_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L51201):**
 
   ```lm2
-  audio\modem\quiet\ring_set_reader_nonblocking(r := input_r)
+  audio\modem\quiet\ring_set_reader_nonblocking(input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1174,7 +1174,7 @@ Examples:
 
   Получить последнюю ошибку, установленную libquiet
 
-  **Форма вызова:** Объявление f() в C99 не задаёт требования к argument
+  **Форма вызова `quiet_get_last_error`:** Объявление f() в C99 не задаёт требования к argument
 
   Источник: [quiet.h:32](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L32) · [quiet.h:39](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L39)
 
@@ -1182,10 +1182,10 @@ Examples:
 
 - [`audio\modem\quiet_set_last_error`](../../docs/core_catalog/bindings/audio.lm2#L50394)
 
-  **Форма вызова:**
+  **Форма вызова [`quiet_set_last_error`](../../docs/core_catalog/bindings/audio.lm2#L50394):**
 
   ```lm2
-  audio\modem\quiet\quiet_set_last_error(err := input_err)
+  audio\modem\quiet\quiet_set_last_error(input_err)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1205,10 +1205,10 @@ Examples:
 
 - [`audio\modem\ofdm_subcarriers_create`](../../docs/core_catalog/bindings/audio.lm2#L50360)
 
-  **Форма вызова:**
+  **Форма вызова [`ofdm_subcarriers_create`](../../docs/core_catalog/bindings/audio.lm2#L50360):**
 
   ```lm2
-  audio\modem\quiet\ofdm_subcarriers_create(opt := input_opt)
+  audio\modem\quiet\ofdm_subcarriers_create(input_opt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1224,10 +1224,10 @@ Examples:
   **Результат:** array string с именами ключей или NULL, если анализ JSON не удался.
   должен быть освобожден вызывающей стороной (с помощью free()). длина этого array будет записана в numkeys.
 
-  **Форма вызова:**
+  **Форма вызова [`quiet_profile_keys_file`](../../docs/core_catalog/bindings/audio.lm2#L50619):**
 
   ```lm2
-  audio\modem\quiet\quiet_profile_keys_file(f := input_f; numkeys := input_numkeys)
+  audio\modem\quiet\quiet_profile_keys_file(input_f input_numkeys)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1243,10 +1243,10 @@ Examples:
   **Результат:** array string с именами ключей или NULL, если анализ JSON не удался.
   должен быть освобожден вызывающей стороной (с помощью free()). длина этого array будет записана в numkeys.
 
-  **Форма вызова:**
+  **Форма вызова [`quiet_profile_keys_filename`](../../docs/core_catalog/bindings/audio.lm2#L50411):**
 
   ```lm2
-  audio\modem\quiet\quiet_profile_keys_filename(fname := input_fname; numkeys := input_numkeys)
+  audio\modem\quiet\quiet_profile_keys_filename(input_fname input_numkeys)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1262,10 +1262,10 @@ Examples:
   **Результат:** array string с именами ключей или NULL, если анализ JSON не удался.
   должен быть освобожден вызывающей стороной (с помощью free()). длина этого array будет записана в numkeys.
 
-  **Форма вызова:**
+  **Форма вызова [`quiet_profile_keys_str`](../../docs/core_catalog/bindings/audio.lm2#L50427):**
 
   ```lm2
-  audio\modem\quiet\quiet_profile_keys_str(input := input_input; numkeys := input_numkeys)
+  audio\modem\quiet\quiet_profile_keys_str(input_input input_numkeys)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1276,10 +1276,10 @@ Examples:
 
 - [`audio\modem\ring_calculate_advance`](../../docs/core_catalog/bindings/audio.lm2#L50544)
 
-  **Форма вызова:**
+  **Форма вызова [`ring_calculate_advance`](../../docs/core_catalog/bindings/audio.lm2#L50544):**
 
   ```lm2
-  audio\modem\quiet\ring_calculate_advance(r := input_r; p := input_p; adv := input_adv)
+  audio\modem\quiet\ring_calculate_advance(input_r input_p input_adv)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1290,10 +1290,10 @@ Examples:
 
 - [`audio\modem\ring_calculate_distance`](../../docs/core_catalog/bindings/audio.lm2#L50530)
 
-  **Форма вызова:**
+  **Форма вызова [`ring_calculate_distance`](../../docs/core_catalog/bindings/audio.lm2#L50530):**
 
   ```lm2
-  audio\modem\quiet\ring_calculate_distance(r := input_r; src := input_src; dst := input_dst)
+  audio\modem\quiet\ring_calculate_distance(input_r input_src input_dst)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1306,10 +1306,10 @@ Examples:
 
   необходимо вызывать с удержанием lock
 
-  **Форма вызова:**
+  **Форма вызова [`ring_close`](../../docs/core_catalog/bindings/audio.lm2#L51178):**
 
   ```lm2
-  audio\modem\quiet\ring_close(r := input_r)
+  audio\modem\quiet\ring_close(input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1320,10 +1320,10 @@ Examples:
 
 - [`audio\modem\ring_create`](../../docs/core_catalog/bindings/audio.lm2#L51230)
 
-  **Форма вызова:**
+  **Форма вызова [`ring_create`](../../docs/core_catalog/bindings/audio.lm2#L51230):**
 
   ```lm2
-  audio\modem\quiet\ring_create(length := input_length)
+  audio\modem\quiet\ring_create(input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1336,10 +1336,10 @@ Examples:
 
   pointer равны -- можно писать все, но не читать write == читать - 1 -- можно читать все, но не писать ничего
 
-  **Форма вызова:**
+  **Форма вызова [`ring_destroy`](../../docs/core_catalog/bindings/audio.lm2#L51184):**
 
   ```lm2
-  audio\modem\quiet\ring_destroy(r := input_r)
+  audio\modem\quiet\ring_destroy(input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1352,10 +1352,10 @@ Examples:
 
   необходимо вызывать с удержанием lock
 
-  **Форма вызова:**
+  **Форма вызова [`ring_is_closed`](../../docs/core_catalog/bindings/audio.lm2#L51160):**
 
   ```lm2
-  audio\modem\quiet\ring_is_closed(r := input_r)
+  audio\modem\quiet\ring_is_closed(input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

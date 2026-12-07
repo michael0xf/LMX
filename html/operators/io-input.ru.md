@@ -40,10 +40,10 @@ Window — окно, в котором очищается ещё не завер
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_ClearComposition`](../../docs/core_catalog/bindings/io.lm2#L2887):**
 
   ```lm2
-  io\input\sdl\ClearComposition(window := input_window)
+  io\input\sdl\ClearComposition(input_window)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -64,10 +64,10 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Результат:** код ключа или `SDLK_UNKNOWN`, если имя не распознано; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetKeyFromName`](../../docs/core_catalog/bindings/io.lm2#L926):**
 
   ```lm2
-  io\input\sdl\GetKeyFromName(name := input_name)
+  io\input\sdl\GetKeyFromName(input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -82,10 +82,10 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Результат:** string имени ключа, закодированная UTF-8 Z.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetKeyName`](../../docs/core_catalog/bindings/io.lm2#L705):**
 
   ```lm2
-  io\input\sdl\GetKeyName(key := input_key)
+  io\input\sdl\GetKeyName(input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -112,10 +112,10 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Результат:** SDL_Keycode, соответствующий данному SDL_Scancode.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetKeyFromScancode`](../../docs/core_catalog/bindings/io.lm2#L1156):**
 
   ```lm2
-  io\input\sdl\GetKeyFromScancode(scancode := input_scancode; modstate := input_modstate; key_event := input_key_event)
+  io\input\sdl\GetKeyFromScancode(input_scancode input_modstate input_key_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -130,7 +130,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Результат:** окно с фокусом клавиатуры.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetKeyboardFocus`](../../docs/core_catalog/bindings/io.lm2#L2278):**
 
   ```lm2
   io\input\sdl\GetKeyboardFocus()
@@ -148,10 +148,10 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Результат:** имя выбранной клавиатуры или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetKeyboardNameForID`](../../docs/core_catalog/bindings/io.lm2#L693):**
 
   ```lm2
-  io\input\sdl\GetKeyboardNameForID(instance_id := input_instance_id)
+  io\input\sdl\GetKeyboardNameForID(input_instance_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -166,10 +166,10 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Результат:** pointer на array ключевых состояний.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetKeyboardState`](../../docs/core_catalog/bindings/io.lm2#L3048):**
 
   ```lm2
-  io\input\sdl\GetKeyboardState(numkeys := input_numkeys)
+  io\input\sdl\GetKeyboardState(input_numkeys)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -184,10 +184,10 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Результат:** array ID instance клавиатур, завершающийся 0, либо NULL при ошибке; дополнительные сведения можно получить вызовом SDL_GetError(). Когда array больше не нужен, его следует освободить через SDL_free().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetKeyboards`](../../docs/core_catalog/bindings/io.lm2#L3001):**
 
   ```lm2
-  io\input\sdl\GetKeyboards(count := input_count)
+  io\input\sdl\GetKeyboards(input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -202,10 +202,10 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Результат:** SDL_Scancode, соответствующий данному SDL_Keycode.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetScancodeFromKey`](../../docs/core_catalog/bindings/io.lm2#L1125):**
 
   ```lm2
-  io\input\sdl\GetScancodeFromKey(key := input_key; modstate := input_modstate)
+  io\input\sdl\GetScancodeFromKey(input_key input_modstate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -220,10 +220,10 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Результат:** SDL_Scancode или `SDL_SCANCODE_UNKNOWN`, если имя не было распознано; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetScancodeFromName`](../../docs/core_catalog/bindings/io.lm2#L938):**
 
   ```lm2
-  io\input\sdl\GetScancodeFromName(name := input_name)
+  io\input\sdl\GetScancodeFromName(input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -238,10 +238,10 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Результат:** pointer на имя сканкода. Если у скан-кода нет имени, эта function возвращает пустую string ("").
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetScancodeName`](../../docs/core_catalog/bindings/io.lm2#L753):**
 
   ```lm2
-  io\input\sdl\GetScancodeName(scancode := input_scancode)
+  io\input\sdl\GetScancodeName(input_scancode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -256,10 +256,10 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetTextInputArea`](../../docs/core_catalog/bindings/io.lm2#L2143):**
 
   ```lm2
-  io\input\sdl\GetTextInputArea(window := input_window; rect := input_rect; cursor := input_cursor)
+  io\input\sdl\GetTextInputArea(input_window input_rect input_cursor)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -274,7 +274,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Результат:** true, если клавиатура подключена, в противном случае — false.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_HasKeyboard`](../../docs/core_catalog/bindings/io.lm2#L2192):**
 
   ```lm2
   io\input\sdl\HasKeyboard()
@@ -292,7 +292,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Результат:** true, если платформа поддерживает экранную клавиатуру, или false, если нет.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_HasScreenKeyboardSupport`](../../docs/core_catalog/bindings/io.lm2#L2206):**
 
   ```lm2
   io\input\sdl\HasScreenKeyboardSupport()
@@ -308,7 +308,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   Очистите состояние клавиатуры.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_ResetKeyboard`](../../docs/core_catalog/bindings/io.lm2#L2305):**
 
   ```lm2
   io\input\sdl\ResetKeyboard()
@@ -326,10 +326,10 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Результат:** true, если экранная клавиатура отображается, или false, если нет.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_ScreenKeyboardShown`](../../docs/core_catalog/bindings/io.lm2#L2901):**
 
   ```lm2
-  io\input\sdl\ScreenKeyboardShown(window := input_window)
+  io\input\sdl\ScreenKeyboardShown(input_window)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -344,10 +344,10 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetScancodeName`](../../docs/core_catalog/bindings/io.lm2#L1171):**
 
   ```lm2
-  io\input\sdl\SetScancodeName(scancode := input_scancode; name := input_name)
+  io\input\sdl\SetScancodeName(input_scancode input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -362,10 +362,10 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetTextInputArea`](../../docs/core_catalog/bindings/io.lm2#L2113):**
 
   ```lm2
-  io\input\sdl\SetTextInputArea(window := input_window; rect := input_rect; cursor := input_cursor)
+  io\input\sdl\SetTextInputArea(input_window input_rect input_cursor)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -380,10 +380,10 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_StartTextInput`](../../docs/core_catalog/bindings/io.lm2#L2908):**
 
   ```lm2
-  io\input\sdl\StartTextInput(window := input_window)
+  io\input\sdl\StartTextInput(input_window)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -398,10 +398,10 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_StartTextInputWithProperties`](../../docs/core_catalog/bindings/io.lm2#L2082):**
 
   ```lm2
-  io\input\sdl\StartTextInputWithProperties(window := input_window; props := input_props)
+  io\input\sdl\StartTextInputWithProperties(input_window input_props)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -416,10 +416,10 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_StopTextInput`](../../docs/core_catalog/bindings/io.lm2#L2915):**
 
   ```lm2
-  io\input\sdl\StopTextInput(window := input_window)
+  io\input\sdl\StopTextInput(input_window)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -434,10 +434,10 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Результат:** true, если события ввода текста включены, иначе false.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_TextInputActive`](../../docs/core_catalog/bindings/io.lm2#L2922):**
 
   ```lm2
-  io\input\sdl\TextInputActive(window := input_window)
+  io\input\sdl\TextInputActive(input_window)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -458,7 +458,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Результат:** комбинация клавиш-модификаторов клавиатуры OR.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetModState`](../../docs/core_catalog/bindings/io.lm2#L2154):**
 
   ```lm2
   io\input\sdl\GetModState()
@@ -480,10 +480,10 @@ Modstate — новая маска модификаторов SDL_Keymod, сох
 
   Установите текущее состояние модификатора клавиши для клавиатуры.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetModState`](../../docs/core_catalog/bindings/io.lm2#L715):**
 
   ```lm2
-  io\input\sdl\SetModState(modstate := input_modstate)
+  io\input\sdl\SetModState(input_modstate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -514,10 +514,10 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_CaptureMouse`](../../docs/core_catalog/bindings/io.lm2#L852):**
 
   ```lm2
-  io\input\sdl\CaptureMouse(enabled := input_enabled)
+  io\input\sdl\CaptureMouse(input_enabled)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -532,7 +532,7 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   **Результат:** `true`, если курсор отображается, или `false`, если курсор скрыт.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_CursorVisible`](../../docs/core_catalog/bindings/io.lm2#L2164):**
 
   ```lm2
   io\input\sdl\CursorVisible()
@@ -550,7 +550,7 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   **Результат:** true, если мышь подключена, в противном случае — false.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_HasMouse`](../../docs/core_catalog/bindings/io.lm2#L2199):**
 
   ```lm2
   io\input\sdl\HasMouse()
@@ -568,7 +568,7 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_HideCursor`](../../docs/core_catalog/bindings/io.lm2#L2213):**
 
   ```lm2
   io\input\sdl\HideCursor()
@@ -586,7 +586,7 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_ShowCursor`](../../docs/core_catalog/bindings/io.lm2#L2241):**
 
   ```lm2
   io\input\sdl\ShowCursor()
@@ -604,10 +604,10 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_WarpMouseGlobal`](../../docs/core_catalog/bindings/io.lm2#L988):**
 
   ```lm2
-  io\input\sdl\WarpMouseGlobal(x := input_x; y := input_y)
+  io\input\sdl\WarpMouseGlobal(input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -620,10 +620,10 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   Переместите курсор мыши в заданную позицию в окне.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_WarpMouseInWindow`](../../docs/core_catalog/bindings/io.lm2#L2127):**
 
   ```lm2
-  io\input\sdl\WarpMouseInWindow(window := input_window; x := input_x; y := input_y)
+  io\input\sdl\WarpMouseInWindow(input_window input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -649,10 +649,10 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   **Результат:** новый курсор в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_CreateAnimatedCursor`](../../docs/core_catalog/bindings/io.lm2#L1257):**
 
   ```lm2
-  io\input\sdl\CreateAnimatedCursor(frames := input_frames; frame_count := input_frame_count; hot_x := input_hot_x; hot_y := input_hot_y)
+  io\input\sdl\CreateAnimatedCursor(input_frames input_frame_count input_hot_x input_hot_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -667,10 +667,10 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   **Результат:** новый курсор в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_CreateColorCursor`](../../docs/core_catalog/bindings/io.lm2#L2068):**
 
   ```lm2
-  io\input\sdl\CreateColorCursor(surface := input_surface; hot_x := input_hot_x; hot_y := input_hot_y)
+  io\input\sdl\CreateColorCursor(input_surface input_hot_x input_hot_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -685,10 +685,10 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   **Результат:** новый курсор с указанными parameter в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_CreateCursor`](../../docs/core_catalog/bindings/io.lm2#L1239):**
 
   ```lm2
-  io\input\sdl\CreateCursor(data := input_data; mask := input_mask; w := input_w; h := input_h; hot_x := input_hot_x; hot_y := input_hot_y)
+  io\input\sdl\CreateCursor(input_data input_mask input_w input_h input_hot_x input_hot_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -703,10 +703,10 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   **Результат:** курсор в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_CreateSystemCursor`](../../docs/core_catalog/bindings/io.lm2#L765):**
 
   ```lm2
-  io\input\sdl\CreateSystemCursor(id := input_id)
+  io\input\sdl\CreateSystemCursor(input_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -725,10 +725,10 @@ Cursor — созданный SDL-курсор, память которого о
 
   Освободите ранее созданный курсор.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_DestroyCursor`](../../docs/core_catalog/bindings/io.lm2#L2344):**
 
   ```lm2
-  io\input\sdl\DestroyCursor(cursor := input_cursor)
+  io\input\sdl\DestroyCursor(input_cursor)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -755,7 +755,7 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
   **Результат:** активный курсор или NULL, если мыши нет.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetCursor`](../../docs/core_catalog/bindings/io.lm2#L2251):**
 
   ```lm2
   io\input\sdl\GetCursor()
@@ -773,7 +773,7 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
   **Результат:** курсор по умолчанию в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetDefaultCursor`](../../docs/core_catalog/bindings/io.lm2#L2258):**
 
   ```lm2
   io\input\sdl\GetDefaultCursor()
@@ -791,10 +791,10 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
   **Результат:** bitmask состояния кнопки 32, которую можно побитово сравнить с макросом SDL_BUTTON_MASK(X).
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGlobalMouseState`](../../docs/core_catalog/bindings/io.lm2#L2938):**
 
   ```lm2
-  io\input\sdl\GetGlobalMouseState(x := input_x; y := input_y)
+  io\input\sdl\GetGlobalMouseState(input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -809,10 +809,10 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
   **Результат:** array mouse instance IDs, завершающийся 0, либо NULL при ошибке; подробности даёт SDL_GetError(). Когда array больше не нужен, его следует освободить вызовом SDL_free().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetMice`](../../docs/core_catalog/bindings/io.lm2#L3013):**
 
   ```lm2
-  io\input\sdl\GetMice(count := input_count)
+  io\input\sdl\GetMice(input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -827,7 +827,7 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
   **Результат:** окно с фокусом мыши.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetMouseFocus`](../../docs/core_catalog/bindings/io.lm2#L2285):**
 
   ```lm2
   io\input\sdl\GetMouseFocus()
@@ -845,10 +845,10 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
   **Результат:** bitmask состояния кнопки 32, которую можно побитово сравнить с макросом SDL_BUTTON_MASK(X).
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetMouseState`](../../docs/core_catalog/bindings/io.lm2#L2948):**
 
   ```lm2
-  io\input\sdl\GetMouseState(x := input_x; y := input_y)
+  io\input\sdl\GetMouseState(input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -863,10 +863,10 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
   **Результат:** bitmask состояния кнопки 32, которую можно побитово сравнить с макросом SDL_BUTTON_MASK(X).
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetRelativeMouseState`](../../docs/core_catalog/bindings/io.lm2#L2956):**
 
   ```lm2
-  io\input\sdl\GetRelativeMouseState(x := input_x; y := input_y)
+  io\input\sdl\GetRelativeMouseState(input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -881,10 +881,10 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
   **Результат:** true, если относительный режим включен для окна, или false в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetWindowRelativeMouseMode`](../../docs/core_catalog/bindings/io.lm2#L2894):**
 
   ```lm2
-  io\input\sdl\GetWindowRelativeMouseMode(window := input_window)
+  io\input\sdl\GetWindowRelativeMouseMode(input_window)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -905,10 +905,10 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
 
   **Результат:** имя выбранной мыши или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetMouseNameForID`](../../docs/core_catalog/bindings/io.lm2#L727):**
 
   ```lm2
-  io\input\sdl\GetMouseNameForID(instance_id := input_instance_id)
+  io\input\sdl\GetMouseNameForID(input_instance_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -929,7 +929,7 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
 
   **Результат:** true, если мышь тактильная, или false, если нет.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_IsMouseHaptic`](../../docs/core_catalog/bindings/io.lm2#L2220):**
 
   ```lm2
   io\input\sdl\IsMouseHaptic()
@@ -947,7 +947,7 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
 
   **Результат:** идентификатор тактильного устройства или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_OpenHapticFromMouse`](../../docs/core_catalog/bindings/io.lm2#L2268):**
 
   ```lm2
   io\input\sdl\OpenHapticFromMouse()
@@ -975,10 +975,10 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetCursor`](../../docs/core_catalog/bindings/io.lm2#L2335):**
 
   ```lm2
-  io\input\sdl\SetCursor(cursor := input_cursor)
+  io\input\sdl\SetCursor(input_cursor)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -993,10 +993,10 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetRelativeMouseTransform`](../../docs/core_catalog/bindings/io.lm2#L1140):**
 
   ```lm2
-  io\input\sdl\SetRelativeMouseTransform(callback := input_callback; userdata := input_userdata)
+  io\input\sdl\SetRelativeMouseTransform(input_callback input_userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1011,10 +1011,10 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetWindowRelativeMouseMode`](../../docs/core_catalog/bindings/io.lm2#L2096):**
 
   ```lm2
-  io\input\sdl\SetWindowRelativeMouseMode(window := input_window; enabled := input_enabled)
+  io\input\sdl\SetWindowRelativeMouseMode(input_window input_enabled)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1044,10 +1044,10 @@ Joystick предоставляет оси и кнопки устройства;
 
   **Результат:** 1, если добавляется новое сопоставление, 0, если существующее сопоставление обновляется, -1 в случае сбоя; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_AddGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L915):**
 
   ```lm2
-  io\input\sdl\AddGamepadMapping(mapping := input_mapping)
+  io\input\sdl\AddGamepadMapping(input_mapping)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1062,10 +1062,10 @@ Joystick предоставляет оси и кнопки устройства;
 
   **Результат:** количество добавленных сопоставлений или -1 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_AddGamepadMappingsFromFile`](../../docs/core_catalog/bindings/io.lm2#L903):**
 
   ```lm2
-  io\input\sdl\AddGamepadMappingsFromFile(file := input_file)
+  io\input\sdl\AddGamepadMappingsFromFile(input_file)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1080,10 +1080,10 @@ Joystick предоставляет оси и кнопки устройства;
 
   **Результат:** количество добавленных сопоставлений или -1 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_AddGamepadMappingsFromIO`](../../docs/core_catalog/bindings/io.lm2#L1766):**
 
   ```lm2
-  io\input\sdl\AddGamepadMappingsFromIO(src := input_src; closeio := input_closeio)
+  io\input\sdl\AddGamepadMappingsFromIO(input_src input_closeio)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1098,10 +1098,10 @@ Joystick предоставляет оси и кнопки устройства;
 
   **Результат:** завершенный array pointer на binding NULL или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации. Это единственное выделение, которое следует освободить с помощью SDL_free(), когда оно больше не нужно.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadBindings`](../../docs/core_catalog/bindings/io.lm2#L1602):**
 
   ```lm2
-  io\input\sdl\GetGamepadBindings(gamepad := input_gamepad; count := input_count)
+  io\input\sdl\GetGamepadBindings(input_gamepad input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1116,10 +1116,10 @@ Joystick предоставляет оси и кнопки устройства;
 
   **Результат:** string, содержащая сопоставление геймпада, или NULL, если сопоставление недоступно; позвоните SDL_GetError() для получения дополнительной информации. Его следует освободить с помощью SDL_free(), когда он больше не нужен.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L2549):**
 
   ```lm2
-  io\input\sdl\GetGamepadMapping(gamepad := input_gamepad)
+  io\input\sdl\GetGamepadMapping(input_gamepad)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1134,10 +1134,10 @@ Joystick предоставляет оси и кнопки устройства;
 
   **Результат:** string сопоставления или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации. Его следует освободить с помощью SDL_free(), когда он больше не нужен.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadMappingForGUID`](../../docs/core_catalog/bindings/io.lm2#L381):**
 
   ```lm2
-  io\input\sdl\GetGamepadMappingForGUID(guid := input_guid)
+  io\input\sdl\GetGamepadMappingForGUID(input_guid)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1152,10 +1152,10 @@ Joystick предоставляет оси и кнопки устройства;
 
   **Результат:** string сопоставления. Возвращает NULL, если сопоставление недоступно. Его следует освободить с помощью SDL_free(), когда он больше не нужен.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadMappingForID`](../../docs/core_catalog/bindings/io.lm2#L681):**
 
   ```lm2
-  io\input\sdl\GetGamepadMappingForID(instance_id := input_instance_id)
+  io\input\sdl\GetGamepadMappingForID(input_instance_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1170,10 +1170,10 @@ Joystick предоставляет оси и кнопки устройства;
 
   **Результат:** array string сопоставления, завершающийся NULL или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации. Это единственное выделение, которое следует освободить с помощью SDL_free(), когда оно больше не нужно.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadMappings`](../../docs/core_catalog/bindings/io.lm2#L3037):**
 
   ```lm2
-  io\input\sdl\GetGamepadMappings(count := input_count)
+  io\input\sdl\GetGamepadMappings(input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1188,7 +1188,7 @@ Joystick предоставляет оси и кнопки устройства;
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_ReloadGamepadMappings`](../../docs/core_catalog/bindings/io.lm2#L2234):**
 
   ```lm2
   io\input\sdl\ReloadGamepadMappings()
@@ -1206,10 +1206,10 @@ Joystick предоставляет оси и кнопки устройства;
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L1110):**
 
   ```lm2
-  io\input\sdl\SetGamepadMapping(instance_id := input_instance_id; mapping := input_mapping)
+  io\input\sdl\SetGamepadMapping(input_instance_id input_mapping)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1236,10 +1236,10 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   **Результат:** instance джойстика ID или 0 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_AttachVirtualJoystick`](../../docs/core_catalog/bindings/io.lm2#L891):**
 
   ```lm2
-  io\input\sdl\AttachVirtualJoystick(desc := input_desc)
+  io\input\sdl\AttachVirtualJoystick(input_desc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1254,10 +1254,10 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_DetachVirtualJoystick`](../../docs/core_catalog/bindings/io.lm2#L562):**
 
   ```lm2
-  io\input\sdl\DetachVirtualJoystick(instance_id := input_instance_id)
+  io\input\sdl\DetachVirtualJoystick(input_instance_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1274,10 +1274,10 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   0, если не подключен, 1, если все еще присутствует.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GamepadConnected`](../../docs/core_catalog/bindings/io.lm2#L2481):**
 
   ```lm2
-  io\input\sdl\GamepadConnected(gamepad := input_gamepad)
+  io\input\sdl\GamepadConnected(input_gamepad)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1292,7 +1292,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   **Результат:** true, если обрабатываются события геймпада, в противном случае — false.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GamepadEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2171):**
 
   ```lm2
   io\input\sdl\GamepadEventsEnabled()
@@ -1310,7 +1310,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   **Результат:** true, если геймпад подключен, в противном случае — false.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_HasGamepad`](../../docs/core_catalog/bindings/io.lm2#L2178):**
 
   ```lm2
   io\input\sdl\HasGamepad()
@@ -1328,7 +1328,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   **Результат:** true, если джойстик подключен, в противном случае — false.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_HasJoystick`](../../docs/core_catalog/bindings/io.lm2#L2185):**
 
   ```lm2
   io\input\sdl\HasJoystick()
@@ -1346,10 +1346,10 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   **Результат:** true, если данный джойстик поддерживается интерфейсом геймпада, false, если это не так или это неверный index.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_IsGamepad`](../../docs/core_catalog/bindings/io.lm2#L570):**
 
   ```lm2
-  io\input\sdl\IsGamepad(instance_id := input_instance_id)
+  io\input\sdl\IsGamepad(input_instance_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1364,10 +1364,10 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   **Результат:** true, если джойстик виртуальный, в противном случае — false.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_IsJoystickVirtual`](../../docs/core_catalog/bindings/io.lm2#L577):**
 
   ```lm2
-  io\input\sdl\IsJoystickVirtual(instance_id := input_instance_id)
+  io\input\sdl\IsJoystickVirtual(input_instance_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1384,10 +1384,10 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   false, если не подключен, true, если все еще присутствует.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_JoystickConnected`](../../docs/core_catalog/bindings/io.lm2#L2787):**
 
   ```lm2
-  io\input\sdl\JoystickConnected(joystick := input_joystick)
+  io\input\sdl\JoystickConnected(input_joystick)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1402,7 +1402,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   **Результат:** true, если события джойстика обрабатываются, в противном случае — false.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_JoystickEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2227):**
 
   ```lm2
   io\input\sdl\JoystickEventsEnabled()
@@ -1418,7 +1418,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   Блокировка atomic доступа к джойстику API.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_LockJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2293):**
 
   ```lm2
   io\input\sdl\LockJoysticks()
@@ -1434,7 +1434,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   Разблокировка для атомного доступа к джойстику API.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_UnlockJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2311):**
 
   ```lm2
   io\input\sdl\UnlockJoysticks()
@@ -1450,7 +1450,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   Вручную качать обновления геймпада, если не использовать шлейф.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_UpdateGamepads`](../../docs/core_catalog/bindings/io.lm2#L2317):**
 
   ```lm2
   io\input\sdl\UpdateGamepads()
@@ -1466,7 +1466,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   Обновите текущее состояние открытых джойстиков.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_UpdateJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2323):**
 
   ```lm2
   io\input\sdl\UpdateJoysticks()
@@ -1488,10 +1488,10 @@ Gamepad или joystick — открытое устройство, которо�
 
   Закройте геймпад, ранее открытый с помощью SDL_OpenGamepad().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_CloseGamepad`](../../docs/core_catalog/bindings/io.lm2#L2558):**
 
   ```lm2
-  io\input\sdl\CloseGamepad(gamepad := input_gamepad)
+  io\input\sdl\CloseGamepad(input_gamepad)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1504,10 +1504,10 @@ Gamepad или joystick — открытое устройство, которо�
 
   Закройте джойстик, ранее открытый с помощью SDL_OpenJoystick().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_CloseJoystick`](../../docs/core_catalog/bindings/io.lm2#L2875):**
 
   ```lm2
-  io\input\sdl\CloseJoystick(joystick := input_joystick)
+  io\input\sdl\CloseJoystick(input_joystick)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1533,10 +1533,10 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Результат:** true, если геймпад имеет эту ось, в противном случае — false.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GamepadHasAxis`](../../docs/core_catalog/bindings/io.lm2#L1334):**
 
   ```lm2
-  io\input\sdl\GamepadHasAxis(gamepad := input_gamepad; axis := input_axis)
+  io\input\sdl\GamepadHasAxis(input_gamepad input_axis)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1551,10 +1551,10 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Результат:** sfSymbolsName или NULL, если имя не найдено.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadAppleSFSymbolsNameForAxis`](../../docs/core_catalog/bindings/io.lm2#L1347):**
 
   ```lm2
-  io\input\sdl\GetGamepadAppleSFSymbolsNameForAxis(gamepad := input_gamepad; axis := input_axis)
+  io\input\sdl\GetGamepadAppleSFSymbolsNameForAxis(input_gamepad input_axis)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1569,10 +1569,10 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Результат:** состояние оси.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadAxis`](../../docs/core_catalog/bindings/io.lm2#L1321):**
 
   ```lm2
-  io\input\sdl\GetGamepadAxis(gamepad := input_gamepad; axis := input_axis)
+  io\input\sdl\GetGamepadAxis(input_gamepad input_axis)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1587,10 +1587,10 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Результат:** перечисление SDL_GamepadAxis, соответствующее входной string, или `SDL_GAMEPAD_AXIS_INVALID`, если совпадение не найдено.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadAxisFromString`](../../docs/core_catalog/bindings/io.lm2#L950):**
 
   ```lm2
-  io\input\sdl\GetGamepadAxisFromString(str := input_str)
+  io\input\sdl\GetGamepadAxisFromString(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1605,10 +1605,10 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Результат:** string для данной оси или NULL, если указана недопустимая ось. Возвращаемая string имеет format, используемый string сопоставления SDL_Gamepad.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadStringForAxis`](../../docs/core_catalog/bindings/io.lm2#L394):**
 
   ```lm2
-  io\input\sdl\GetGamepadStringForAxis(axis := input_axis)
+  io\input\sdl\GetGamepadStringForAxis(input_axis)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1623,10 +1623,10 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Результат:** integer со знаком 16, представляющее текущее положение оси, или 0 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetJoystickAxis`](../../docs/core_catalog/bindings/io.lm2#L1870):**
 
   ```lm2
-  io\input\sdl\GetJoystickAxis(joystick := input_joystick; axis := input_axis)
+  io\input\sdl\GetJoystickAxis(input_joystick input_axis)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1641,10 +1641,10 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Результат:** true, если эта ось имеет какое-либо начальное значение, или false, если нет.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetJoystickAxisInitialState`](../../docs/core_catalog/bindings/io.lm2#L2018):**
 
   ```lm2
-  io\input\sdl\GetJoystickAxisInitialState(joystick := input_joystick; axis := input_axis; state := input_state)
+  io\input\sdl\GetJoystickAxisInitialState(input_joystick input_axis input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1659,10 +1659,10 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetJoystickBall`](../../docs/core_catalog/bindings/io.lm2#L2036):**
 
   ```lm2
-  io\input\sdl\GetJoystickBall(joystick := input_joystick; ball := input_ball; dx := input_dx; dy := input_dy)
+  io\input\sdl\GetJoystickBall(input_joystick input_ball input_dx input_dy)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1677,10 +1677,10 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Результат:** текущая позиция шляпы.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetJoystickHat`](../../docs/core_catalog/bindings/io.lm2#L1896):**
 
   ```lm2
-  io\input\sdl\GetJoystickHat(joystick := input_joystick; hat := input_hat)
+  io\input\sdl\GetJoystickHat(input_joystick input_hat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1695,10 +1695,10 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Результат:** количество трекболов в случае успеха или -1 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetNumJoystickBalls`](../../docs/core_catalog/bindings/io.lm2#L2840):**
 
   ```lm2
-  io\input\sdl\GetNumJoystickBalls(joystick := input_joystick)
+  io\input\sdl\GetNumJoystickBalls(input_joystick)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1713,10 +1713,10 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Результат:** количество шляп POV в случае успеха или -1 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetNumJoystickHats`](../../docs/core_catalog/bindings/io.lm2#L2854):**
 
   ```lm2
-  io\input\sdl\GetNumJoystickHats(joystick := input_joystick)
+  io\input\sdl\GetNumJoystickHats(input_joystick)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1731,10 +1731,10 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetJoystickVirtualAxis`](../../docs/core_catalog/bindings/io.lm2#L1926):**
 
   ```lm2
-  io\input\sdl\SetJoystickVirtualAxis(joystick := input_joystick; axis := input_axis; value := input_value)
+  io\input\sdl\SetJoystickVirtualAxis(input_joystick input_axis input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1749,10 +1749,10 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetJoystickVirtualBall`](../../docs/core_catalog/bindings/io.lm2#L1944):**
 
   ```lm2
-  io\input\sdl\SetJoystickVirtualBall(joystick := input_joystick; ball := input_ball; xrel := input_xrel; yrel := input_yrel)
+  io\input\sdl\SetJoystickVirtualBall(input_joystick input_ball input_xrel input_yrel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1767,10 +1767,10 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetJoystickVirtualHat`](../../docs/core_catalog/bindings/io.lm2#L1960):**
 
   ```lm2
-  io\input\sdl\SetJoystickVirtualHat(joystick := input_joystick; hat := input_hat; value := input_value)
+  io\input\sdl\SetJoystickVirtualHat(input_joystick input_hat input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1795,10 +1795,10 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Результат:** true, если на геймпаде есть эта кнопка, в противном случае — false.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GamepadHasButton`](../../docs/core_catalog/bindings/io.lm2#L1374):**
 
   ```lm2
-  io\input\sdl\GamepadHasButton(gamepad := input_gamepad; button := input_button)
+  io\input\sdl\GamepadHasButton(input_gamepad input_button)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1813,10 +1813,10 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Результат:** sfSymbolsName или NULL, если имя не найдено.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadAppleSFSymbolsNameForButton`](../../docs/core_catalog/bindings/io.lm2#L1395):**
 
   ```lm2
-  io\input\sdl\GetGamepadAppleSFSymbolsNameForButton(gamepad := input_gamepad; button := input_button)
+  io\input\sdl\GetGamepadAppleSFSymbolsNameForButton(input_gamepad input_button)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1831,10 +1831,10 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Результат:** true, если кнопка нажата, в противном случае — false.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadButton`](../../docs/core_catalog/bindings/io.lm2#L1382):**
 
   ```lm2
-  io\input\sdl\GetGamepadButton(gamepad := input_gamepad; button := input_button)
+  io\input\sdl\GetGamepadButton(input_gamepad input_button)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1849,10 +1849,10 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Результат:** перечисление SDL_GamepadButton, соответствующее входной string, или `SDL_GAMEPAD_BUTTON_INVALID`, если совпадение не найдено.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadButtonFromString`](../../docs/core_catalog/bindings/io.lm2#L962):**
 
   ```lm2
-  io\input\sdl\GetGamepadButtonFromString(str := input_str)
+  io\input\sdl\GetGamepadButtonFromString(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1867,10 +1867,10 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Результат:** перечисление SDL_GamepadButtonLabel, соответствующее метке кнопки.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadButtonLabel`](../../docs/core_catalog/bindings/io.lm2#L1361):**
 
   ```lm2
-  io\input\sdl\GetGamepadButtonLabel(gamepad := input_gamepad; button := input_button)
+  io\input\sdl\GetGamepadButtonLabel(input_gamepad input_button)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1885,10 +1885,10 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Результат:** перечисление SDL_GamepadButtonLabel, соответствующее метке кнопки.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadButtonLabelForType`](../../docs/core_catalog/bindings/io.lm2#L1096):**
 
   ```lm2
-  io\input\sdl\GetGamepadButtonLabelForType(type := input_type; button := input_button)
+  io\input\sdl\GetGamepadButtonLabelForType(input_type input_button)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1903,10 +1903,10 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Результат:** string для данной кнопки или NULL, если указана недопустимая кнопка. Возвращаемая string имеет format, используемый string сопоставления SDL_Gamepad.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadStringForButton`](../../docs/core_catalog/bindings/io.lm2#L407):**
 
   ```lm2
-  io\input\sdl\GetGamepadStringForButton(button := input_button)
+  io\input\sdl\GetGamepadStringForButton(input_button)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1921,10 +1921,10 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Результат:** true, если кнопка нажата, в противном случае — false.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetJoystickButton`](../../docs/core_catalog/bindings/io.lm2#L1883):**
 
   ```lm2
-  io\input\sdl\GetJoystickButton(joystick := input_joystick; button := input_button)
+  io\input\sdl\GetJoystickButton(input_joystick input_button)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1939,10 +1939,10 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Результат:** количество кнопок в случае успеха или -1 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetNumJoystickButtons`](../../docs/core_catalog/bindings/io.lm2#L2847):**
 
   ```lm2
-  io\input\sdl\GetNumJoystickButtons(joystick := input_joystick)
+  io\input\sdl\GetNumJoystickButtons(input_joystick)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1957,10 +1957,10 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetJoystickVirtualButton`](../../docs/core_catalog/bindings/io.lm2#L1976):**
 
   ```lm2
-  io\input\sdl\SetJoystickVirtualButton(joystick := input_joystick; button := input_button; down := input_down)
+  io\input\sdl\SetJoystickVirtualButton(input_joystick input_button input_down)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1988,10 +1988,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** true, если датчик существует, и false в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GamepadHasSensor`](../../docs/core_catalog/bindings/io.lm2#L1409):**
 
   ```lm2
-  io\input\sdl\GamepadHasSensor(gamepad := input_gamepad; type := input_type)
+  io\input\sdl\GamepadHasSensor(input_gamepad input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2006,10 +2006,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** true, если датчик включен, в противном случае — false.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GamepadSensorEnabled`](../../docs/core_catalog/bindings/io.lm2#L1417):**
 
   ```lm2
-  io\input\sdl\GamepadSensorEnabled(gamepad := input_gamepad; type := input_type)
+  io\input\sdl\GamepadSensorEnabled(input_gamepad input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2024,10 +2024,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadSensorData`](../../docs/core_catalog/bindings/io.lm2#L1464):**
 
   ```lm2
-  io\input\sdl\GetGamepadSensorData(gamepad := input_gamepad; type := input_type; data := input_data; num_values := input_num_values)
+  io\input\sdl\GetGamepadSensorData(input_gamepad input_type input_data input_num_values)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2042,10 +2042,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** скорость передачи данных или 0.0f, если скорость передачи данных недоступна.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadSensorDataRate`](../../docs/core_catalog/bindings/io.lm2#L1430):**
 
   ```lm2
-  io\input\sdl\GetGamepadSensorDataRate(gamepad := input_gamepad; type := input_type)
+  io\input\sdl\GetGamepadSensorDataRate(input_gamepad input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2060,10 +2060,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadTouchpadFinger`](../../docs/core_catalog/bindings/io.lm2#L1587):**
 
   ```lm2
-  io\input\sdl\GetGamepadTouchpadFinger(gamepad := input_gamepad; touchpad := input_touchpad; finger := input_finger; down := input_down; x := input_x; y := input_y; pressure := input_pressure)
+  io\input\sdl\GetGamepadTouchpadFinger(input_gamepad input_touchpad input_finger input_down input_x input_y input_pressure)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2078,10 +2078,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** количество поддерживаемых одновременно пальцев.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetNumGamepadTouchpadFingers`](../../docs/core_catalog/bindings/io.lm2#L1561):**
 
   ```lm2
-  io\input\sdl\GetNumGamepadTouchpadFingers(gamepad := input_gamepad; touchpad := input_touchpad)
+  io\input\sdl\GetNumGamepadTouchpadFingers(input_gamepad input_touchpad)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2096,10 +2096,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** количество тачпадов.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetNumGamepadTouchpads`](../../docs/core_catalog/bindings/io.lm2#L2526):**
 
   ```lm2
-  io\input\sdl\GetNumGamepadTouchpads(gamepad := input_gamepad)
+  io\input\sdl\GetNumGamepadTouchpads(input_gamepad)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2114,10 +2114,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SendJoystickVirtualSensorData`](../../docs/core_catalog/bindings/io.lm2#L1786):**
 
   ```lm2
-  io\input\sdl\SendJoystickVirtualSensorData(joystick := input_joystick; type := input_type; sensor_timestamp := input_sensor_timestamp; data := input_data; num_values := input_num_values)
+  io\input\sdl\SendJoystickVirtualSensorData(input_joystick input_type input_sensor_timestamp input_data input_num_values)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2132,10 +2132,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetGamepadSensorEnabled`](../../docs/core_catalog/bindings/io.lm2#L1446):**
 
   ```lm2
-  io\input\sdl\SetGamepadSensorEnabled(gamepad := input_gamepad; type := input_type; enabled := input_enabled)
+  io\input\sdl\SetGamepadSensorEnabled(input_gamepad input_type input_enabled)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2150,10 +2150,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetJoystickVirtualTouchpad`](../../docs/core_catalog/bindings/io.lm2#L2002):**
 
   ```lm2
-  io\input\sdl\SetJoystickVirtualTouchpad(joystick := input_joystick; touchpad := input_touchpad; finger := input_finger; down := input_down; x := input_x; y := input_y; pressure := input_pressure)
+  io\input\sdl\SetJoystickVirtualTouchpad(input_joystick input_touchpad input_finger input_down input_x input_y input_pressure)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2178,10 +2178,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** состояние соединения в случае успеха или `SDL_JOYSTICK_CONNECTION_INVALID` в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadConnectionState`](../../docs/core_catalog/bindings/io.lm2#L2403):**
 
   ```lm2
-  io\input\sdl\GetGamepadConnectionState(gamepad := input_gamepad)
+  io\input\sdl\GetGamepadConnectionState(input_gamepad)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2196,10 +2196,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** object SDL_Joystick или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadJoystick`](../../docs/core_catalog/bindings/io.lm2#L2537):**
 
   ```lm2
-  io\input\sdl\GetGamepadJoystick(gamepad := input_gamepad)
+  io\input\sdl\GetGamepadJoystick(input_gamepad)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2214,10 +2214,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** текущее состояние батареи.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadPowerInfo`](../../docs/core_catalog/bindings/io.lm2#L1616):**
 
   ```lm2
-  io\input\sdl\GetGamepadPowerInfo(gamepad := input_gamepad; percent := input_percent)
+  io\input\sdl\GetGamepadPowerInfo(input_gamepad input_percent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2232,10 +2232,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** handle геймпада или 0, если он недоступен.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadSteamHandle`](../../docs/core_catalog/bindings/io.lm2#L2469):**
 
   ```lm2
-  io\input\sdl\GetGamepadSteamHandle(gamepad := input_gamepad)
+  io\input\sdl\GetGamepadSteamHandle(input_gamepad)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2250,10 +2250,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** array joystick instance IDs, завершающийся 0, либо NULL при ошибке; подробности даёт SDL_GetError(). Когда array больше не нужен, его следует освободить вызовом SDL_free().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepads`](../../docs/core_catalog/bindings/io.lm2#L2981):**
 
   ```lm2
-  io\input\sdl\GetGamepads(count := input_count)
+  io\input\sdl\GetGamepads(input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2268,10 +2268,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** состояние соединения в случае успеха или `SDL_JOYSTICK_CONNECTION_INVALID` в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetJoystickConnectionState`](../../docs/core_catalog/bindings/io.lm2#L2702):**
 
   ```lm2
-  io\input\sdl\GetJoystickConnectionState(joystick := input_joystick)
+  io\input\sdl\GetJoystickConnectionState(input_joystick)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2286,10 +2286,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** текущее состояние батареи или `SDL_POWERSTATE_ERROR` в случае неисправности; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetJoystickPowerInfo`](../../docs/core_catalog/bindings/io.lm2#L2052):**
 
   ```lm2
-  io\input\sdl\GetJoystickPowerInfo(joystick := input_joystick; percent := input_percent)
+  io\input\sdl\GetJoystickPowerInfo(input_joystick input_percent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2304,10 +2304,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** array joystick instance IDs, завершающийся 0, либо NULL при ошибке; подробности даёт SDL_GetError(). Когда array больше не нужен, его следует освободить вызовом SDL_free().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2989):**
 
   ```lm2
-  io\input\sdl\GetJoysticks(count := input_count)
+  io\input\sdl\GetJoysticks(input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2333,10 +2333,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** версию прошивки геймпада или ноль, если она недоступна.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadFirmwareVersion`](../../docs/core_catalog/bindings/io.lm2#L2437):**
 
   ```lm2
-  io\input\sdl\GetGamepadFirmwareVersion(gamepad := input_gamepad)
+  io\input\sdl\GetGamepadFirmwareVersion(input_gamepad)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2351,10 +2351,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** SDL_Gamepad в случае успеха или NULL в случае неудачи или если он еще не был открыт; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadFromID`](../../docs/core_catalog/bindings/io.lm2#L643):**
 
   ```lm2
-  io\input\sdl\GetGamepadFromID(instance_id := input_instance_id)
+  io\input\sdl\GetGamepadFromID(input_instance_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2369,10 +2369,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** SDL_Gamepad, связанный с index игрока.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadFromPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1012):**
 
   ```lm2
-  io\input\sdl\GetGamepadFromPlayerIndex(player_index := input_player_index)
+  io\input\sdl\GetGamepadFromPlayerIndex(input_player_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2387,10 +2387,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** GUID выбранного геймпада. При вызове по недопустимому index эта function возвращает ноль GUID.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadGUIDForID`](../../docs/core_catalog/bindings/io.lm2#L464):**
 
   ```lm2
-  io\input\sdl\GetGamepadGUIDForID(instance_id := input_instance_id)
+  io\input\sdl\GetGamepadGUIDForID(input_instance_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2405,10 +2405,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** instance ID указанного геймпада в случае успеха или 0 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadID`](../../docs/core_catalog/bindings/io.lm2#L2415):**
 
   ```lm2
-  io\input\sdl\GetGamepadID(gamepad := input_gamepad)
+  io\input\sdl\GetGamepadID(input_gamepad)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2423,10 +2423,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** имя геймпада, зависящее от реализации, или NULL, если имя отсутствует или переданный идентификатор недействителен.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadName`](../../docs/core_catalog/bindings/io.lm2#L2493):**
 
   ```lm2
-  io\input\sdl\GetGamepadName(gamepad := input_gamepad)
+  io\input\sdl\GetGamepadName(input_gamepad)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2441,10 +2441,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** имя выбранного геймпада. Если имя не найдено, эта function возвращает NULL; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadNameForID`](../../docs/core_catalog/bindings/io.lm2#L589):**
 
   ```lm2
-  io\input\sdl\GetGamepadNameForID(instance_id := input_instance_id)
+  io\input\sdl\GetGamepadNameForID(input_instance_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2459,10 +2459,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** путь для геймпада, зависящий от реализации, или NULL, если путь отсутствует или переданный идентификатор недействителен.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadPath`](../../docs/core_catalog/bindings/io.lm2#L2501):**
 
   ```lm2
-  io\input\sdl\GetGamepadPath(gamepad := input_gamepad)
+  io\input\sdl\GetGamepadPath(input_gamepad)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2477,10 +2477,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** путь выбранного геймпада. Если путь не найден, эта function возвращает NULL; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadPathForID`](../../docs/core_catalog/bindings/io.lm2#L597):**
 
   ```lm2
-  io\input\sdl\GetGamepadPathForID(instance_id := input_instance_id)
+  io\input\sdl\GetGamepadPathForID(input_instance_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2495,10 +2495,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** index игрока для геймпада или -1, если он недоступен.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L2519):**
 
   ```lm2
-  io\input\sdl\GetGamepadPlayerIndex(gamepad := input_gamepad)
+  io\input\sdl\GetGamepadPlayerIndex(input_gamepad)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2513,10 +2513,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** index игрока геймпада или -1, если он недоступен.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadPlayerIndexForID`](../../docs/core_catalog/bindings/io.lm2#L624):**
 
   ```lm2
-  io\input\sdl\GetGamepadPlayerIndexForID(instance_id := input_instance_id)
+  io\input\sdl\GetGamepadPlayerIndexForID(input_instance_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2531,10 +2531,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** продукт USB ID или ноль, если он недоступен.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadProduct`](../../docs/core_catalog/bindings/io.lm2#L2444):**
 
   ```lm2
-  io\input\sdl\GetGamepadProduct(gamepad := input_gamepad)
+  io\input\sdl\GetGamepadProduct(input_gamepad)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2549,10 +2549,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** продукт USB ID выбранного геймпада. При вызове по недопустимому index эта function возвращает ноль.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadProductForID`](../../docs/core_catalog/bindings/io.lm2#L513):**
 
   ```lm2
-  io\input\sdl\GetGamepadProductForID(instance_id := input_instance_id)
+  io\input\sdl\GetGamepadProductForID(input_instance_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2567,10 +2567,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** версию продукта USB или ноль, если она недоступна.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadProductVersion`](../../docs/core_catalog/bindings/io.lm2#L2451):**
 
   ```lm2
-  io\input\sdl\GetGamepadProductVersion(gamepad := input_gamepad)
+  io\input\sdl\GetGamepadProductVersion(input_gamepad)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2585,10 +2585,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** версию продукта выбранного геймпада. При вызове по недопустимому index эта function возвращает ноль.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadProductVersionForID`](../../docs/core_catalog/bindings/io.lm2#L520):**
 
   ```lm2
-  io\input\sdl\GetGamepadProductVersionForID(instance_id := input_instance_id)
+  io\input\sdl\GetGamepadProductVersionForID(input_instance_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2603,10 +2603,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** допустимое свойство ID в случае успеха или 0 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadProperties`](../../docs/core_catalog/bindings/io.lm2#L2426):**
 
   ```lm2
-  io\input\sdl\GetGamepadProperties(gamepad := input_gamepad)
+  io\input\sdl\GetGamepadProperties(input_gamepad)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2621,10 +2621,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** серийный номер или NULL, если он недоступен.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadSerial`](../../docs/core_catalog/bindings/io.lm2#L2508):**
 
   ```lm2
-  io\input\sdl\GetGamepadSerial(gamepad := input_gamepad)
+  io\input\sdl\GetGamepadSerial(input_gamepad)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2639,10 +2639,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** string для данного type или NULL, если указан недопустимый type. Возвращаемая string имеет format, используемый string сопоставления SDL_Gamepad.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadStringForType`](../../docs/core_catalog/bindings/io.lm2#L420):**
 
   ```lm2
-  io\input\sdl\GetGamepadStringForType(type := input_type)
+  io\input\sdl\GetGamepadStringForType(input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2657,10 +2657,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** type геймпада или SDL_GAMEPAD_TYPE_UNKNOWN, если он недоступен.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadType`](../../docs/core_catalog/bindings/io.lm2#L2384):**
 
   ```lm2
-  io\input\sdl\GetGamepadType(gamepad := input_gamepad)
+  io\input\sdl\GetGamepadType(input_gamepad)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2675,10 +2675,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** type геймпада.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadTypeForID`](../../docs/core_catalog/bindings/io.lm2#L483):**
 
   ```lm2
-  io\input\sdl\GetGamepadTypeForID(instance_id := input_instance_id)
+  io\input\sdl\GetGamepadTypeForID(input_instance_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2693,10 +2693,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** перечисление SDL_GamepadType, соответствующее входной string, или `SDL_GAMEPAD_TYPE_UNKNOWN`, если совпадение не найдено.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadTypeFromString`](../../docs/core_catalog/bindings/io.lm2#L974):**
 
   ```lm2
-  io\input\sdl\GetGamepadTypeFromString(str := input_str)
+  io\input\sdl\GetGamepadTypeFromString(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2711,10 +2711,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** поставщик USB ID или ноль, если он недоступен.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadVendor`](../../docs/core_catalog/bindings/io.lm2#L2458):**
 
   ```lm2
-  io\input\sdl\GetGamepadVendor(gamepad := input_gamepad)
+  io\input\sdl\GetGamepadVendor(input_gamepad)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2729,10 +2729,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** поставщик USB ID выбранного геймпада. При вызове по недопустимому index эта function возвращает ноль.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGamepadVendorForID`](../../docs/core_catalog/bindings/io.lm2#L527):**
 
   ```lm2
-  io\input\sdl\GetGamepadVendorForID(instance_id := input_instance_id)
+  io\input\sdl\GetGamepadVendorForID(input_instance_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2747,10 +2747,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** версию прошивки выбранного джойстика или 0, если она недоступна.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetJoystickFirmwareVersion`](../../docs/core_catalog/bindings/io.lm2#L2747):**
 
   ```lm2
-  io\input\sdl\GetJoystickFirmwareVersion(joystick := input_joystick)
+  io\input\sdl\GetJoystickFirmwareVersion(input_joystick)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2765,10 +2765,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** SDL_Joystick в случае успеха или NULL в случае неудачи или если он еще не был открыт; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetJoystickFromID`](../../docs/core_catalog/bindings/io.lm2#L662):**
 
   ```lm2
-  io\input\sdl\GetJoystickFromID(instance_id := input_instance_id)
+  io\input\sdl\GetJoystickFromID(input_instance_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2783,10 +2783,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** SDL_Joystick в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetJoystickFromPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1023):**
 
   ```lm2
-  io\input\sdl\GetJoystickFromPlayerIndex(player_index := input_player_index)
+  io\input\sdl\GetJoystickFromPlayerIndex(input_player_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2801,10 +2801,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** GUID данного джойстика. При вызове по недопустимому index эта function возвращает ноль GUID; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetJoystickGUID`](../../docs/core_catalog/bindings/io.lm2#L2690):**
 
   ```lm2
-  io\input\sdl\GetJoystickGUID(joystick := input_joystick)
+  io\input\sdl\GetJoystickGUID(input_joystick)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2819,10 +2819,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** GUID выбранного джойстика. При вызове с недопустимым instance_id эта function возвращает ноль GUID.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetJoystickGUIDForID`](../../docs/core_catalog/bindings/io.lm2#L472):**
 
   ```lm2
-  io\input\sdl\GetJoystickGUIDForID(instance_id := input_instance_id)
+  io\input\sdl\GetJoystickGUIDForID(input_instance_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2835,10 +2835,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   Получите информацию об устройстве, закодированную в structure SDL_GUID.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetJoystickGUIDInfo`](../../docs/core_catalog/bindings/io.lm2#L1082):**
 
   ```lm2
-  io\input\sdl\GetJoystickGUIDInfo(guid := input_guid; vendor := input_vendor; product := input_product; version := input_version; crc16 := input_crc16)
+  io\input\sdl\GetJoystickGUIDInfo(input_guid input_vendor input_product input_version input_crc16)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2853,10 +2853,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** instance ID указанного джойстика в случае успеха или 0 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetJoystickID`](../../docs/core_catalog/bindings/io.lm2#L2714):**
 
   ```lm2
-  io\input\sdl\GetJoystickID(joystick := input_joystick)
+  io\input\sdl\GetJoystickID(input_joystick)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2871,10 +2871,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** имя выбранного джойстика. Если имя не найдено, эта function возвращает NULL; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetJoystickName`](../../docs/core_catalog/bindings/io.lm2#L2799):**
 
   ```lm2
-  io\input\sdl\GetJoystickName(joystick := input_joystick)
+  io\input\sdl\GetJoystickName(input_joystick)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2889,10 +2889,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** имя выбранного джойстика. Если имя не найдено, эта function возвращает NULL; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetJoystickNameForID`](../../docs/core_catalog/bindings/io.lm2#L605):**
 
   ```lm2
-  io\input\sdl\GetJoystickNameForID(instance_id := input_instance_id)
+  io\input\sdl\GetJoystickNameForID(input_instance_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2907,10 +2907,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** путь выбранного джойстика. Если путь не найден, эта function возвращает NULL; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetJoystickPath`](../../docs/core_catalog/bindings/io.lm2#L2807):**
 
   ```lm2
-  io\input\sdl\GetJoystickPath(joystick := input_joystick)
+  io\input\sdl\GetJoystickPath(input_joystick)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2925,10 +2925,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** путь выбранного джойстика. Если путь не найден, эта function возвращает NULL; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetJoystickPathForID`](../../docs/core_catalog/bindings/io.lm2#L613):**
 
   ```lm2
-  io\input\sdl\GetJoystickPathForID(instance_id := input_instance_id)
+  io\input\sdl\GetJoystickPathForID(input_instance_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2943,10 +2943,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** index игрока или -1, если он недоступен.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetJoystickPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L2825):**
 
   ```lm2
-  io\input\sdl\GetJoystickPlayerIndex(joystick := input_joystick)
+  io\input\sdl\GetJoystickPlayerIndex(input_joystick)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2961,10 +2961,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** номер игрока джойстика или -1, если он недоступен.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetJoystickPlayerIndexForID`](../../docs/core_catalog/bindings/io.lm2#L631):**
 
   ```lm2
-  io\input\sdl\GetJoystickPlayerIndexForID(instance_id := input_instance_id)
+  io\input\sdl\GetJoystickPlayerIndexForID(input_instance_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2979,10 +2979,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** продукт USB ID выбранного джойстика или 0, если он недоступен.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetJoystickProduct`](../../docs/core_catalog/bindings/io.lm2#L2754):**
 
   ```lm2
-  io\input\sdl\GetJoystickProduct(joystick := input_joystick)
+  io\input\sdl\GetJoystickProduct(input_joystick)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2997,10 +2997,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** продукт USB ID выбранного джойстика. При вызове с недопустимым instance_id эта function возвращает 0.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetJoystickProductForID`](../../docs/core_catalog/bindings/io.lm2#L535):**
 
   ```lm2
-  io\input\sdl\GetJoystickProductForID(instance_id := input_instance_id)
+  io\input\sdl\GetJoystickProductForID(input_instance_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3015,10 +3015,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** версию продукта выбранного джойстика или 0, если она недоступна.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetJoystickProductVersion`](../../docs/core_catalog/bindings/io.lm2#L2761):**
 
   ```lm2
-  io\input\sdl\GetJoystickProductVersion(joystick := input_joystick)
+  io\input\sdl\GetJoystickProductVersion(input_joystick)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3033,10 +3033,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** версию продукта выбранного джойстика. При вызове с недопустимым instance_id эта function возвращает 0.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetJoystickProductVersionForID`](../../docs/core_catalog/bindings/io.lm2#L543):**
 
   ```lm2
-  io\input\sdl\GetJoystickProductVersionForID(instance_id := input_instance_id)
+  io\input\sdl\GetJoystickProductVersionForID(input_instance_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3051,10 +3051,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** допустимое свойство ID в случае успеха или 0 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetJoystickProperties`](../../docs/core_catalog/bindings/io.lm2#L2736):**
 
   ```lm2
-  io\input\sdl\GetJoystickProperties(joystick := input_joystick)
+  io\input\sdl\GetJoystickProperties(input_joystick)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3069,10 +3069,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** серийный номер выбранного джойстика или NULL, если он недоступен.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetJoystickSerial`](../../docs/core_catalog/bindings/io.lm2#L2814):**
 
   ```lm2
-  io\input\sdl\GetJoystickSerial(joystick := input_joystick)
+  io\input\sdl\GetJoystickSerial(input_joystick)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3087,10 +3087,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** SDL_JoystickType выбранного джойстика.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetJoystickType`](../../docs/core_catalog/bindings/io.lm2#L2725):**
 
   ```lm2
-  io\input\sdl\GetJoystickType(joystick := input_joystick)
+  io\input\sdl\GetJoystickType(input_joystick)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3105,10 +3105,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** SDL_JoystickType выбранного джойстика. При вызове с недопустимым instance_id эта function возвращает `SDL_JOYSTICK_TYPE_UNKNOWN`.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetJoystickTypeForID`](../../docs/core_catalog/bindings/io.lm2#L502):**
 
   ```lm2
-  io\input\sdl\GetJoystickTypeForID(instance_id := input_instance_id)
+  io\input\sdl\GetJoystickTypeForID(input_instance_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3123,10 +3123,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** поставщик USB ID выбранного джойстика или 0, если он недоступен.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetJoystickVendor`](../../docs/core_catalog/bindings/io.lm2#L2768):**
 
   ```lm2
-  io\input\sdl\GetJoystickVendor(joystick := input_joystick)
+  io\input\sdl\GetJoystickVendor(input_joystick)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3141,10 +3141,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** поставщик USB ID выбранного джойстика. При вызове с недопустимым instance_id эта function возвращает 0.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetJoystickVendorForID`](../../docs/core_catalog/bindings/io.lm2#L551):**
 
   ```lm2
-  io\input\sdl\GetJoystickVendorForID(instance_id := input_instance_id)
+  io\input\sdl\GetJoystickVendorForID(input_instance_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3159,10 +3159,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** количество элементов управления осями/количество осей в случае успеха или -1 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetNumJoystickAxes`](../../docs/core_catalog/bindings/io.lm2#L2833):**
 
   ```lm2
-  io\input\sdl\GetNumJoystickAxes(joystick := input_joystick)
+  io\input\sdl\GetNumJoystickAxes(input_joystick)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3177,10 +3177,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** type геймпада или SDL_GAMEPAD_TYPE_UNKNOWN, если он недоступен.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetRealGamepadType`](../../docs/core_catalog/bindings/io.lm2#L2391):**
 
   ```lm2
-  io\input\sdl\GetRealGamepadType(gamepad := input_gamepad)
+  io\input\sdl\GetRealGamepadType(input_gamepad)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3195,10 +3195,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** type геймпада.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetRealGamepadTypeForID`](../../docs/core_catalog/bindings/io.lm2#L490):**
 
   ```lm2
-  io\input\sdl\GetRealGamepadTypeForID(instance_id := input_instance_id)
+  io\input\sdl\GetRealGamepadTypeForID(input_instance_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3213,10 +3213,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetGamepadPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1548):**
 
   ```lm2
-  io\input\sdl\SetGamepadPlayerIndex(gamepad := input_gamepad; player_index := input_player_index)
+  io\input\sdl\SetGamepadPlayerIndex(input_gamepad input_player_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3231,10 +3231,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetJoystickPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1910):**
 
   ```lm2
-  io\input\sdl\SetJoystickPlayerIndex(joystick := input_joystick; player_index := input_player_index)
+  io\input\sdl\SetJoystickPlayerIndex(input_joystick input_player_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3260,10 +3260,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** true, если джойстик тактильный, или false, если нет.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_IsJoystickHaptic`](../../docs/core_catalog/bindings/io.lm2#L2779):**
 
   ```lm2
-  io\input\sdl\IsJoystickHaptic(joystick := input_joystick)
+  io\input\sdl\IsJoystickHaptic(input_joystick)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3278,10 +3278,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** действительный идентификатор тактильного устройства в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_OpenHapticFromJoystick`](../../docs/core_catalog/bindings/io.lm2#L2866):**
 
   ```lm2
-  io\input\sdl\OpenHapticFromJoystick(joystick := input_joystick)
+  io\input\sdl\OpenHapticFromJoystick(input_joystick)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3296,10 +3296,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_RumbleGamepad`](../../docs/core_catalog/bindings/io.lm2#L1499):**
 
   ```lm2
-  io\input\sdl\RumbleGamepad(gamepad := input_gamepad; low_frequency_rumble := input_low_frequency_rumble; high_frequency_rumble := input_high_frequency_rumble; duration_ms := input_duration_ms)
+  io\input\sdl\RumbleGamepad(input_gamepad input_low_frequency_rumble input_high_frequency_rumble input_duration_ms)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3314,10 +3314,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_RumbleGamepadTriggers`](../../docs/core_catalog/bindings/io.lm2#L1482):**
 
   ```lm2
-  io\input\sdl\RumbleGamepadTriggers(gamepad := input_gamepad; left_rumble := input_left_rumble; right_rumble := input_right_rumble; duration_ms := input_duration_ms)
+  io\input\sdl\RumbleGamepadTriggers(input_gamepad input_left_rumble input_right_rumble input_duration_ms)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3332,10 +3332,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** true или false, если этот джойстик не поддерживает функцию Rumble.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_RumbleJoystick`](../../docs/core_catalog/bindings/io.lm2#L1821):**
 
   ```lm2
-  io\input\sdl\RumbleJoystick(joystick := input_joystick; low_frequency_rumble := input_low_frequency_rumble; high_frequency_rumble := input_high_frequency_rumble; duration_ms := input_duration_ms)
+  io\input\sdl\RumbleJoystick(input_joystick input_low_frequency_rumble input_high_frequency_rumble input_duration_ms)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3350,10 +3350,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_RumbleJoystickTriggers`](../../docs/core_catalog/bindings/io.lm2#L1804):**
 
   ```lm2
-  io\input\sdl\RumbleJoystickTriggers(joystick := input_joystick; left_rumble := input_left_rumble; right_rumble := input_right_rumble; duration_ms := input_duration_ms)
+  io\input\sdl\RumbleJoystickTriggers(input_joystick input_left_rumble input_right_rumble input_duration_ms)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3368,10 +3368,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SendGamepadEffect`](../../docs/core_catalog/bindings/io.lm2#L1533):**
 
   ```lm2
-  io\input\sdl\SendGamepadEffect(gamepad := input_gamepad; data := input_data; size := input_size)
+  io\input\sdl\SendGamepadEffect(input_gamepad input_data input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3386,10 +3386,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SendJoystickEffect`](../../docs/core_catalog/bindings/io.lm2#L1855):**
 
   ```lm2
-  io\input\sdl\SendJoystickEffect(joystick := input_joystick; data := input_data; size := input_size)
+  io\input\sdl\SendJoystickEffect(input_joystick input_data input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3404,10 +3404,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetGamepadLED`](../../docs/core_catalog/bindings/io.lm2#L1517):**
 
   ```lm2
-  io\input\sdl\SetGamepadLED(gamepad := input_gamepad; red := input_red; green := input_green; blue := input_blue)
+  io\input\sdl\SetGamepadLED(input_gamepad input_red input_green input_blue)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3422,10 +3422,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetJoystickLED`](../../docs/core_catalog/bindings/io.lm2#L1839):**
 
   ```lm2
-  io\input\sdl\SetJoystickLED(joystick := input_joystick; red := input_red; green := input_green; blue := input_blue)
+  io\input\sdl\SetJoystickLED(input_joystick input_red input_green input_blue)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3446,10 +3446,10 @@ Instance_id — SDL_JoystickID устройства; Open возвращает �
 
   **Результат:** идентификатор геймпада или NULL, если произошла ошибка; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_OpenGamepad`](../../docs/core_catalog/bindings/io.lm2#L650):**
 
   ```lm2
-  io\input\sdl\OpenGamepad(instance_id := input_instance_id)
+  io\input\sdl\OpenGamepad(input_instance_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3464,10 +3464,10 @@ Instance_id — SDL_JoystickID устройства; Open возвращает �
 
   **Результат:** идентификатор джойстика или NULL в случае неисправности; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_OpenJoystick`](../../docs/core_catalog/bindings/io.lm2#L669):**
 
   ```lm2
-  io\input\sdl\OpenJoystick(instance_id := input_instance_id)
+  io\input\sdl\OpenJoystick(input_instance_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3486,10 +3486,10 @@ Enabled включает или выключает события gamepad либ
 
   Установите состояние обработки событий геймпада.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetGamepadEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L861):**
 
   ```lm2
-  io\input\sdl\SetGamepadEventsEnabled(enabled := input_enabled)
+  io\input\sdl\SetGamepadEventsEnabled(input_enabled)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3502,10 +3502,10 @@ Enabled включает или выключает события gamepad либ
 
   Установите состояние обработки событий джойстика.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetJoystickEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L867):**
 
   ```lm2
-  io\input\sdl\SetJoystickEventsEnabled(enabled := input_enabled)
+  io\input\sdl\SetJoystickEventsEnabled(input_enabled)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3531,10 +3531,10 @@ Enabled включает или выключает события gamepad либ
 
   **Результат:** type устройства данного пера или SDL_PEN_DEVICE_TYPE_INVALID в случае неисправности; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetPenDeviceType`](../../docs/core_catalog/bindings/io.lm2#L740):**
 
   ```lm2
-  io\input\sdl\GetPenDeviceType(instance_id := input_instance_id)
+  io\input\sdl\GetPenDeviceType(input_instance_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3549,10 +3549,10 @@ Enabled включает или выключает события gamepad либ
 
   **Результат:** коснитесь имени устройства или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetTouchDeviceName`](../../docs/core_catalog/bindings/io.lm2#L788):**
 
   ```lm2
-  io\input\sdl\GetTouchDeviceName(touchID := input_touchID)
+  io\input\sdl\GetTouchDeviceName(input_touchID)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3567,10 +3567,10 @@ Enabled включает или выключает события gamepad либ
 
   **Результат:** type сенсорного устройства.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetTouchDeviceType`](../../docs/core_catalog/bindings/io.lm2#L777):**
 
   ```lm2
-  io\input\sdl\GetTouchDeviceType(touchID := input_touchID)
+  io\input\sdl\GetTouchDeviceType(input_touchID)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3585,10 +3585,10 @@ Enabled включает или выключает события gamepad либ
 
   **Результат:** Array ID touch device, завершающийся 0, либо NULL при ошибке; для подробностей вызовите SDL_GetError(). Когда array больше не нужен, освободите его с помощью SDL_free().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetTouchDevices`](../../docs/core_catalog/bindings/io.lm2#L3025):**
 
   ```lm2
-  io\input\sdl\GetTouchDevices(count := input_count)
+  io\input\sdl\GetTouchDevices(input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3603,10 +3603,10 @@ Enabled включает или выключает события gamepad либ
 
   **Результат:** завершенный array pointer NULL SDL_Finger или NULL в случае сбоя; вызовите SDL_GetError() для получения дополнительной информации. Это единственное выделение, которое следует освободить с помощью SDL_free(), когда оно больше не нужно.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetTouchFingers`](../../docs/core_catalog/bindings/io.lm2#L1186):**
 
   ```lm2
-  io\input\sdl\GetTouchFingers(touchID := input_touchID; count := input_count)
+  io\input\sdl\GetTouchFingers(input_touchID input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3621,10 +3621,10 @@ Enabled включает или выключает события gamepad либ
 
   **Результат:** идентификатор устройства или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_OpenHaptic`](../../docs/core_catalog/bindings/io.lm2#L452):**
 
   ```lm2
-  io\input\sdl\OpenHaptic(instance_id := input_instance_id)
+  io\input\sdl\OpenHaptic(input_instance_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3652,10 +3652,10 @@ Enabled включает или выключает события gamepad либ
 
   Закройте тактильное устройство, ранее открытое с помощью SDL_OpenHaptic().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_CloseHaptic`](../../docs/core_catalog/bindings/io.lm2#L2677):**
 
   ```lm2
-  io\input\sdl\CloseHaptic(haptic := input_haptic)
+  io\input\sdl\CloseHaptic(input_haptic)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3670,10 +3670,10 @@ Enabled включает или выключает события gamepad либ
 
   **Результат:** ID — эффект в случае успеха или -1 — в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_CreateHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L1696):**
 
   ```lm2
-  io\input\sdl\CreateHapticEffect(haptic := input_haptic; effect := input_effect)
+  io\input\sdl\CreateHapticEffect(input_haptic input_effect)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3686,10 +3686,10 @@ Enabled включает или выключает события gamepad либ
 
   Уничтожьте тактильный эффект на устройстве.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_DestroyHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L1649):**
 
   ```lm2
-  io\input\sdl\DestroyHapticEffect(haptic := input_haptic; effect := input_effect)
+  io\input\sdl\DestroyHapticEffect(input_haptic input_effect)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3704,10 +3704,10 @@ Enabled включает или выключает события gamepad либ
 
   **Результат:** true, если он играет, false, если он не воспроизводится или тактильный статус не поддерживается.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetHapticEffectStatus`](../../docs/core_catalog/bindings/io.lm2#L1630):**
 
   ```lm2
-  io\input\sdl\GetHapticEffectStatus(haptic := input_haptic; effect := input_effect)
+  io\input\sdl\GetHapticEffectStatus(input_haptic input_effect)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3722,10 +3722,10 @@ Enabled включает или выключает события gamepad либ
 
   **Результат:** список поддерживаемых тактильных функций в поразрядном виде (OR) или 0 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetHapticFeatures`](../../docs/core_catalog/bindings/io.lm2#L2583):**
 
   ```lm2
-  io\input\sdl\GetHapticFeatures(haptic := input_haptic)
+  io\input\sdl\GetHapticFeatures(input_haptic)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3740,10 +3740,10 @@ Enabled включает или выключает события gamepad либ
 
   **Результат:** SDL_Haptic в случае успеха или NULL в случае неудачи или если он еще не был открыт; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetHapticFromID`](../../docs/core_catalog/bindings/io.lm2#L445):**
 
   ```lm2
-  io\input\sdl\GetHapticFromID(instance_id := input_instance_id)
+  io\input\sdl\GetHapticFromID(input_instance_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3758,10 +3758,10 @@ Enabled включает или выключает события gamepad либ
 
   **Результат:** instance ID указанного тактильного устройства в случае успеха или 0 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetHapticID`](../../docs/core_catalog/bindings/io.lm2#L2571):**
 
   ```lm2
-  io\input\sdl\GetHapticID(haptic := input_haptic)
+  io\input\sdl\GetHapticID(input_haptic)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3776,10 +3776,10 @@ Enabled включает или выключает события gamepad либ
 
   **Результат:** имя выбранного тактильного устройства. Если имя не найдено, эта function возвращает NULL; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetHapticName`](../../docs/core_catalog/bindings/io.lm2#L2641):**
 
   ```lm2
-  io\input\sdl\GetHapticName(haptic := input_haptic)
+  io\input\sdl\GetHapticName(input_haptic)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3794,10 +3794,10 @@ Enabled включает или выключает события gamepad либ
 
   **Результат:** имя выбранного тактильного устройства. Если имя не найдено, эта function возвращает NULL; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetHapticNameForID`](../../docs/core_catalog/bindings/io.lm2#L433):**
 
   ```lm2
-  io\input\sdl\GetHapticNameForID(instance_id := input_instance_id)
+  io\input\sdl\GetHapticNameForID(input_instance_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3812,10 +3812,10 @@ Enabled включает или выключает события gamepad либ
 
   **Результат:** array ID instance haptic devices, завершающийся 0, либо NULL при ошибке; дополнительные сведения можно получить вызовом SDL_GetError(). Когда array больше не нужен, его следует освободить через SDL_free().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetHaptics`](../../docs/core_catalog/bindings/io.lm2#L2969):**
 
   ```lm2
-  io\input\sdl\GetHaptics(count := input_count)
+  io\input\sdl\GetHaptics(input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3830,10 +3830,10 @@ Enabled включает или выключает события gamepad либ
 
   **Результат:** количество эффектов, которые тактильное устройство может сохранить, или отрицательный error code в случае сбоя; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetMaxHapticEffects`](../../docs/core_catalog/bindings/io.lm2#L2653):**
 
   ```lm2
-  io\input\sdl\GetMaxHapticEffects(haptic := input_haptic)
+  io\input\sdl\GetMaxHapticEffects(input_haptic)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3848,10 +3848,10 @@ Enabled включает или выключает события gamepad либ
 
   **Результат:** количество эффектов, которые тактильное устройство может воспроизводить одновременно, или -1 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetMaxHapticEffectsPlaying`](../../docs/core_catalog/bindings/io.lm2#L2661):**
 
   ```lm2
-  io\input\sdl\GetMaxHapticEffectsPlaying(haptic := input_haptic)
+  io\input\sdl\GetMaxHapticEffectsPlaying(input_haptic)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3866,10 +3866,10 @@ Enabled включает или выключает события gamepad либ
 
   **Результат:** количество осей в случае успеха или -1 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetNumHapticAxes`](../../docs/core_catalog/bindings/io.lm2#L2668):**
 
   ```lm2
-  io\input\sdl\GetNumHapticAxes(haptic := input_haptic)
+  io\input\sdl\GetNumHapticAxes(input_haptic)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3884,10 +3884,10 @@ Enabled включает или выключает события gamepad либ
 
   **Результат:** true, если эффект поддерживается, или false, если нет.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_HapticEffectSupported`](../../docs/core_catalog/bindings/io.lm2#L1709):**
 
   ```lm2
-  io\input\sdl\HapticEffectSupported(haptic := input_haptic; effect := input_effect)
+  io\input\sdl\HapticEffectSupported(input_haptic input_effect)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3902,10 +3902,10 @@ Enabled включает или выключает события gamepad либ
 
   **Результат:** true, если эффект поддерживается, или false, если нет.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_HapticRumbleSupported`](../../docs/core_catalog/bindings/io.lm2#L2594):**
 
   ```lm2
-  io\input\sdl\HapticRumbleSupported(haptic := input_haptic)
+  io\input\sdl\HapticRumbleSupported(input_haptic)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3920,10 +3920,10 @@ Enabled включает или выключает события gamepad либ
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_InitHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L2601):**
 
   ```lm2
-  io\input\sdl\InitHapticRumble(haptic := input_haptic)
+  io\input\sdl\InitHapticRumble(input_haptic)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3938,10 +3938,10 @@ Enabled включает или выключает события gamepad либ
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_PauseHaptic`](../../docs/core_catalog/bindings/io.lm2#L2608):**
 
   ```lm2
-  io\input\sdl\PauseHaptic(haptic := input_haptic)
+  io\input\sdl\PauseHaptic(input_haptic)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3956,10 +3956,10 @@ Enabled включает или выключает события gamepad либ
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_PlayHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L1725):**
 
   ```lm2
-  io\input\sdl\PlayHapticRumble(haptic := input_haptic; strength := input_strength; length := input_length)
+  io\input\sdl\PlayHapticRumble(input_haptic input_strength input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3974,10 +3974,10 @@ Enabled включает или выключает события gamepad либ
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_ResumeHaptic`](../../docs/core_catalog/bindings/io.lm2#L2615):**
 
   ```lm2
-  io\input\sdl\ResumeHaptic(haptic := input_haptic)
+  io\input\sdl\ResumeHaptic(input_haptic)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3992,10 +3992,10 @@ Enabled включает или выключает события gamepad либ
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_RunHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L1665):**
 
   ```lm2
-  io\input\sdl\RunHapticEffect(haptic := input_haptic; effect := input_effect; iterations := input_iterations)
+  io\input\sdl\RunHapticEffect(input_haptic input_effect input_iterations)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4010,10 +4010,10 @@ Enabled включает или выключает события gamepad либ
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetHapticAutocenter`](../../docs/core_catalog/bindings/io.lm2#L1739):**
 
   ```lm2
-  io\input\sdl\SetHapticAutocenter(haptic := input_haptic; autocenter := input_autocenter)
+  io\input\sdl\SetHapticAutocenter(input_haptic input_autocenter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4028,10 +4028,10 @@ Enabled включает или выключает события gamepad либ
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetHapticGain`](../../docs/core_catalog/bindings/io.lm2#L1752):**
 
   ```lm2
-  io\input\sdl\SetHapticGain(haptic := input_haptic; gain := input_gain)
+  io\input\sdl\SetHapticGain(input_haptic input_gain)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4046,10 +4046,10 @@ Enabled включает или выключает события gamepad либ
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_StopHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L1638):**
 
   ```lm2
-  io\input\sdl\StopHapticEffect(haptic := input_haptic; effect := input_effect)
+  io\input\sdl\StopHapticEffect(input_haptic input_effect)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4064,10 +4064,10 @@ Enabled включает или выключает события gamepad либ
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_StopHapticEffects`](../../docs/core_catalog/bindings/io.lm2#L2622):**
 
   ```lm2
-  io\input\sdl\StopHapticEffects(haptic := input_haptic)
+  io\input\sdl\StopHapticEffects(input_haptic)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4082,10 +4082,10 @@ Enabled включает или выключает события gamepad либ
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_StopHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L2629):**
 
   ```lm2
-  io\input\sdl\StopHapticRumble(haptic := input_haptic)
+  io\input\sdl\StopHapticRumble(input_haptic)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4100,10 +4100,10 @@ Enabled включает или выключает события gamepad либ
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_UpdateHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L1681):**
 
   ```lm2
-  io\input\sdl\UpdateHapticEffect(haptic := input_haptic; effect := input_effect; data := input_data)
+  io\input\sdl\UpdateHapticEffect(input_haptic input_effect input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4135,10 +4135,10 @@ Enabled включает или выключает события gamepad либ
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_AddEventWatch`](../../docs/core_catalog/bindings/io.lm2#L1037):**
 
   ```lm2
-  io\input\sdl\AddEventWatch(filter := input_filter; userdata := input_userdata)
+  io\input\sdl\AddEventWatch(input_filter input_userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4153,10 +4153,10 @@ Enabled включает или выключает события gamepad либ
 
   **Результат:** true, если событие обрабатывается, в противном случае — false.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_EventEnabled`](../../docs/core_catalog/bindings/io.lm2#L824):**
 
   ```lm2
-  io\input\sdl\EventEnabled(type := input_type)
+  io\input\sdl\EventEnabled(input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4169,10 +4169,10 @@ Enabled включает или выключает события gamepad либ
 
   Запустите определенную function фильтра в текущей queue событий, удалив все события, для которых фильтр возвращает false.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_FilterEvents`](../../docs/core_catalog/bindings/io.lm2#L1049):**
 
   ```lm2
-  io\input\sdl\FilterEvents(filter := input_filter; userdata := input_userdata)
+  io\input\sdl\FilterEvents(input_filter input_userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4185,10 +4185,10 @@ Enabled включает или выключает события gamepad либ
 
   Удалить события определенного type из queue событий.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_FlushEvent`](../../docs/core_catalog/bindings/io.lm2#L840):**
 
   ```lm2
-  io\input\sdl\FlushEvent(type := input_type)
+  io\input\sdl\FlushEvent(input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4201,10 +4201,10 @@ Enabled включает или выключает события gamepad либ
 
   Удаление событий различных type из queue событий.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_FlushEvents`](../../docs/core_catalog/bindings/io.lm2#L813):**
 
   ```lm2
-  io\input\sdl\FlushEvents(minType := input_minType; maxType := input_maxType)
+  io\input\sdl\FlushEvents(input_minType input_maxType)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4219,10 +4219,10 @@ Enabled включает или выключает события gamepad либ
 
   **Результат:** true, если события, соответствующие `type`, присутствуют, или false, если события, соответствующие `type`, отсутствуют.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_HasEvent`](../../docs/core_catalog/bindings/io.lm2#L831):**
 
   ```lm2
-  io\input\sdl\HasEvent(type := input_type)
+  io\input\sdl\HasEvent(input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4237,10 +4237,10 @@ Enabled включает или выключает события gamepad либ
 
   **Результат:** true, если присутствуют события type >= `minType` и <= `maxType`, или false, если нет.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_HasEvents`](../../docs/core_catalog/bindings/io.lm2#L802):**
 
   ```lm2
-  io\input\sdl\HasEvents(minType := input_minType; maxType := input_maxType)
+  io\input\sdl\HasEvents(input_minType input_maxType)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4255,10 +4255,10 @@ Enabled включает или выключает события gamepad либ
 
   **Результат:** количество фактически сохраненных событий или -1 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_PeepEvents`](../../docs/core_catalog/bindings/io.lm2#L1307):**
 
   ```lm2
-  io\input\sdl\PeepEvents(events := input_events; numevents := input_numevents; action := input_action; minType := input_minType; maxType := input_maxType)
+  io\input\sdl\PeepEvents(input_events input_numevents input_action input_minType input_maxType)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4273,10 +4273,10 @@ Enabled включает или выключает события gamepad либ
 
   **Результат:** true, если произошло событие, или false, если таковых нет.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_PollEvent`](../../docs/core_catalog/bindings/io.lm2#L2356):**
 
   ```lm2
-  io\input\sdl\PollEvent(event := input_event)
+  io\input\sdl\PollEvent(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4289,7 +4289,7 @@ Enabled включает или выключает события gamepad либ
 
   Прокачивайте event loop, собирая события с устройств ввода.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_PumpEvents`](../../docs/core_catalog/bindings/io.lm2#L2299):**
 
   ```lm2
   io\input\sdl\PumpEvents()
@@ -4307,10 +4307,10 @@ Enabled включает или выключает события gamepad либ
 
   **Результат:** true в случае успеха, false, если событие было отфильтровано или в случае сбоя; вызовите SDL_GetError() для получения дополнительной информации. Распространенной причиной ошибки является переполнение queue событий.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_PushEvent`](../../docs/core_catalog/bindings/io.lm2#L2364):**
 
   ```lm2
-  io\input\sdl\PushEvent(event := input_event)
+  io\input\sdl\PushEvent(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4325,10 +4325,10 @@ Enabled включает или выключает события gamepad либ
 
   **Результат:** номер начального события или 0, если число событий недопустимо или если осталось недостаточно пользовательских событий.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_RegisterEvents`](../../docs/core_catalog/bindings/io.lm2#L1001):**
 
   ```lm2
-  io\input\sdl\RegisterEvents(numevents := input_numevents)
+  io\input\sdl\RegisterEvents(input_numevents)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4341,10 +4341,10 @@ Enabled включает или выключает события gamepad либ
 
   Удалите callback наблюдения за событиями, добавленный с помощью SDL_AddEventWatch().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_RemoveEventWatch`](../../docs/core_catalog/bindings/io.lm2#L1056):**
 
   ```lm2
-  io\input\sdl\RemoveEventWatch(filter := input_filter; userdata := input_userdata)
+  io\input\sdl\RemoveEventWatch(input_filter input_userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4359,10 +4359,10 @@ Enabled включает или выключает события gamepad либ
 
   **Результат:** true в случае успеха или false, если во время ожидания событий произошла ошибка; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_WaitEvent`](../../docs/core_catalog/bindings/io.lm2#L2372):**
 
   ```lm2
-  io\input\sdl\WaitEvent(event := input_event)
+  io\input\sdl\WaitEvent(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4377,10 +4377,10 @@ Enabled включает или выключает события gamepad либ
 
   **Результат:** true, если произошло событие, или false, если timeout истек, а событий нет.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_WaitEventTimeout`](../../docs/core_catalog/bindings/io.lm2#L1285):**
 
   ```lm2
-  io\input\sdl\WaitEventTimeout(event := input_event; timeoutMS := input_timeoutMS)
+  io\input\sdl\WaitEventTimeout(input_event input_timeoutMS)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4404,10 +4404,10 @@ Enabled включает или выключает события gamepad либ
 
   **Результат:** количество byte, необходимых для полной string, не считая byte нулевого терминатора.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetEventDescription`](../../docs/core_catalog/bindings/io.lm2#L1214):**
 
   ```lm2
-  io\input\sdl\GetEventDescription(event := input_event; buf := input_buf; buflen := input_buflen)
+  io\input\sdl\GetEventDescription(input_event input_buf input_buflen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4422,10 +4422,10 @@ Enabled включает или выключает события gamepad либ
 
   **Результат:** true в случае успеха или false, если фильтр событий не установлен.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetEventFilter`](../../docs/core_catalog/bindings/io.lm2#L1271):**
 
   ```lm2
-  io\input\sdl\GetEventFilter(filter := input_filter; userdata := input_userdata)
+  io\input\sdl\GetEventFilter(input_filter input_userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4440,10 +4440,10 @@ Enabled включает или выключает события gamepad либ
 
   **Результат:** соответствующее окно об успехе или NULL, если его нет.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetWindowFromEvent`](../../docs/core_catalog/bindings/io.lm2#L879):**
 
   ```lm2
-  io\input\sdl\GetWindowFromEvent(event := input_event)
+  io\input\sdl\GetWindowFromEvent(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4465,10 +4465,10 @@ Enabled включает или выключает события gamepad либ
 
   Установите состояние обработки событий по type.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetEventEnabled`](../../docs/core_catalog/bindings/io.lm2#L1198):**
 
   ```lm2
-  io\input\sdl\SetEventEnabled(type := input_type; enabled := input_enabled)
+  io\input\sdl\SetEventEnabled(input_type input_enabled)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4481,10 +4481,10 @@ Enabled включает или выключает события gamepad либ
 
   Настройте фильтр для обработки всех событий перед их добавлением во внутреннюю queue событий.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetEventFilter`](../../docs/core_catalog/bindings/io.lm2#L1063):**
 
   ```lm2
-  io\input\sdl\SetEventFilter(filter := input_filter; userdata := input_userdata)
+  io\input\sdl\SetEventFilter(input_filter input_userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

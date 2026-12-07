@@ -22,7 +22,7 @@ RangeQuery:
         throws: Range
         if: minimum > maximum
             throw: Range()
-        return: db\query("SELECT id,cents FROM account WHERE cents BETWEEN ? AND ?"; minimum; maximum)
+        return: db\query("SELECT id,cents FROM account WHERE cents BETWEEN ? AND ?" minimum maximum)
 ```
 
 The query fields are ordinary data; execute interprets them. db.query(sql,min,max) is an explicit adapter; the result is an array of rows.
@@ -75,7 +75,7 @@ A query object need not build a string through concatenation. All implementation
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 178 | 10 |
+| LMX | 176 | 10 |
 | Python | 254 | 8 |
 | C# | 294 | 8 |
 

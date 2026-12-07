@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L96313) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
+| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L96317) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
 
 <a id="purpose-utilities"></a>
 ## Память, ошибки и параметры
@@ -23,11 +23,11 @@
 | --- | --- |
 | `dict`, `name`, `len`, `sub`, `prefix`, `str`, `limit` | Словарь интернированных строк, имя с длиной и необязательным префиксом. Sub задаёт родительский словарь для нового дочернего, limit ограничивает занимаемую память. |
 
-- [`document\xml\xmlDictCleanup`](../../docs/core_catalog/bindings/document.lm2#L106324)
+- [`document\xml\xmlDictCleanup`](../../docs/core_catalog/bindings/document.lm2#L106328)
 
   function очистки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlDictCleanup`](../../docs/core_catalog/bindings/document.lm2#L106328):**
 
   ```lm2
   document\xml\libxml2\xmlDictCleanup()
@@ -39,13 +39,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_77bac484c83577c8).
 
-- [`document\xml\xmlDictCreate`](../../docs/core_catalog/bindings/document.lm2#L106520)
+- [`document\xml\xmlDictCreate`](../../docs/core_catalog/bindings/document.lm2#L106524)
 
   Конструктор и деструктор.
 
   **Результат:** вновь созданный словарь или NULL, если произошла ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlDictCreate`](../../docs/core_catalog/bindings/document.lm2#L106524):**
 
   ```lm2
   document\xml\libxml2\xmlDictCreate()
@@ -57,16 +57,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4c74524d1eb921fd).
 
-- [`document\xml\xmlDictCreateSub`](../../docs/core_catalog/bindings/document.lm2#L107121)
+- [`document\xml\xmlDictCreateSub`](../../docs/core_catalog/bindings/document.lm2#L107125)
 
   Создайте новый словарь, наследующий string из словаря read-only `sub`. При поиске string сначала ищутся в новом словаре, затем в `sub`, а если не найдены, то создаются в новом словаре.
 
   **Результат:** вновь созданный словарь или NULL, если произошла ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlDictCreateSub`](../../docs/core_catalog/bindings/document.lm2#L107125):**
 
   ```lm2
-  document\xml\libxml2\xmlDictCreateSub(sub := input_sub)
+  document\xml\libxml2\xmlDictCreateSub(input_sub)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -75,16 +75,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0ada64be3e683c12).
 
-- [`document\xml\xmlDictExists`](../../docs/core_catalog/bindings/document.lm2#L101023)
+- [`document\xml\xmlDictExists`](../../docs/core_catalog/bindings/document.lm2#L101027)
 
   Проверьте, существует ли string в словаре.
 
   **Результат:** внутренняя копия имени или NULL, если не найдена.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlDictExists`](../../docs/core_catalog/bindings/document.lm2#L101027):**
 
   ```lm2
-  document\xml\libxml2\xmlDictExists(dict := input_dict; name := input_name; len := input_len)
+  document\xml\libxml2\xmlDictExists(input_dict input_name input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -93,14 +93,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4344b38b29bf944a).
 
-- [`document\xml\xmlDictFree`](../../docs/core_catalog/bindings/document.lm2#L107109)
+- [`document\xml\xmlDictFree`](../../docs/core_catalog/bindings/document.lm2#L107113)
 
   Освободите хэш `dict` и его содержимое. Пользовательские данные освобождаются с помощью `f`, если они предусмотрены.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlDictFree`](../../docs/core_catalog/bindings/document.lm2#L107113):**
 
   ```lm2
-  document\xml\libxml2\xmlDictFree(dict := input_dict)
+  document\xml\libxml2\xmlDictFree(input_dict)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -109,16 +109,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8eacc44a6dd3ce9d).
 
-- [`document\xml\xmlDictGetUsage`](../../docs/core_catalog/bindings/document.lm2#L107100)
+- [`document\xml\xmlDictGetUsage`](../../docs/core_catalog/bindings/document.lm2#L107104)
 
   Узнайте, сколько memory использует словарь для string. Добавлено в 2.9.0.
 
   **Результат:** количество выделенных string
 
-  **Форма вызова:**
+  **Форма вызова [`xmlDictGetUsage`](../../docs/core_catalog/bindings/document.lm2#L107104):**
 
   ```lm2
-  document\xml\libxml2\xmlDictGetUsage(dict := input_dict)
+  document\xml\libxml2\xmlDictGetUsage(input_dict)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -127,16 +127,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7808f043e1e507e9).
 
-- [`document\xml\xmlDictLookup`](../../docs/core_catalog/bindings/document.lm2#L101032)
+- [`document\xml\xmlDictLookup`](../../docs/core_catalog/bindings/document.lm2#L101036)
 
   Поиск записи в словаре.
 
   **Результат:** внутренняя копия string или NULL, если memory allocation не удалось.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlDictLookup`](../../docs/core_catalog/bindings/document.lm2#L101036):**
 
   ```lm2
-  document\xml\libxml2\xmlDictLookup(dict := input_dict; name := input_name; len := input_len)
+  document\xml\libxml2\xmlDictLookup(input_dict input_name input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -145,16 +145,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_51bea1f72a3034e7).
 
-- [`document\xml\xmlDictOwns`](../../docs/core_catalog/bindings/document.lm2#L101007)
+- [`document\xml\xmlDictOwns`](../../docs/core_catalog/bindings/document.lm2#L101011)
 
   проверить, принадлежит ли string словарю
 
   **Результат:** 1, если истинно, 0, если ложно, и -1 в случае ошибки, -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlDictOwns`](../../docs/core_catalog/bindings/document.lm2#L101011):**
 
   ```lm2
-  document\xml\libxml2\xmlDictOwns(dict := input_dict; str := input_str)
+  document\xml\libxml2\xmlDictOwns(input_dict input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -163,16 +163,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d9876cd827ac023c).
 
-- [`document\xml\xmlDictQLookup`](../../docs/core_catalog/bindings/document.lm2#L100993)
+- [`document\xml\xmlDictQLookup`](../../docs/core_catalog/bindings/document.lm2#L100997)
 
   Найдите QName `prefix:name` и добавьте его в словарь, если оно не найдено.
 
   **Результат:** внутренняя копия string или NULL, если memory allocation не удалось.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlDictQLookup`](../../docs/core_catalog/bindings/document.lm2#L100997):**
 
   ```lm2
-  document\xml\libxml2\xmlDictQLookup(dict := input_dict; prefix := input_prefix; name := input_name)
+  document\xml\libxml2\xmlDictQLookup(input_dict input_prefix input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -181,16 +181,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_21f12af44723fda1).
 
-- [`document\xml\xmlDictReference`](../../docs/core_catalog/bindings/document.lm2#L107082)
+- [`document\xml\xmlDictReference`](../../docs/core_catalog/bindings/document.lm2#L107086)
 
   Увеличить счетчик ссылок словаря.
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlDictReference`](../../docs/core_catalog/bindings/document.lm2#L107086):**
 
   ```lm2
-  document\xml\libxml2\xmlDictReference(dict := input_dict)
+  document\xml\libxml2\xmlDictReference(input_dict)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -199,16 +199,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ca831124f85d1bcd).
 
-- [`document\xml\xmlDictSetLimit`](../../docs/core_catalog/bindings/document.lm2#L101046)
+- [`document\xml\xmlDictSetLimit`](../../docs/core_catalog/bindings/document.lm2#L101050)
 
   Установить ограничение размера словаря. Добавлено в 2.9.0.
 
   **Результат:** предыдущий предел словаря или 0
 
-  **Форма вызова:**
+  **Форма вызова [`xmlDictSetLimit`](../../docs/core_catalog/bindings/document.lm2#L101050):**
 
   ```lm2
-  document\xml\libxml2\xmlDictSetLimit(dict := input_dict; limit := input_limit)
+  document\xml\libxml2\xmlDictSetLimit(input_dict input_limit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -217,16 +217,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e5d8f7577d5b56b9).
 
-- [`document\xml\xmlDictSize`](../../docs/core_catalog/bindings/document.lm2#L107089)
+- [`document\xml\xmlDictSize`](../../docs/core_catalog/bindings/document.lm2#L107093)
 
   Запросите количество элементов, установленных в хеше `dict`.
 
   **Результат:** количество элементов в словаре или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlDictSize`](../../docs/core_catalog/bindings/document.lm2#L107093):**
 
   ```lm2
-  document\xml\libxml2\xmlDictSize(dict := input_dict)
+  document\xml\libxml2\xmlDictSize(input_dict)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -241,16 +241,16 @@
 | --- | --- |
 | `hash`, `name`, `name2`, `userdata`, `name3`, `dealloc`, `data`, `scan` | Хеш-таблица с составным ключом из одного–трёх имён и значением. Scan/dealloc/copy задают обход, освобождение и копирование значений. |
 
-- [`document\xml\xmlHashAdd`](../../docs/core_catalog/bindings/document.lm2#L102206)
+- [`document\xml\xmlHashAdd`](../../docs/core_catalog/bindings/document.lm2#L102210)
 
   Добавьте новую запись в hash table.
 
   **Результат:** 1 в случае успеха, 0, если запись существует, и -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlHashAdd`](../../docs/core_catalog/bindings/document.lm2#L102210):**
 
   ```lm2
-  document\xml\libxml2\xmlHashAdd(hash := input_hash; name := input_name; userdata := input_userdata)
+  document\xml\libxml2\xmlHashAdd(input_hash input_name input_userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -259,16 +259,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e98aeac219b9fa05).
 
-- [`document\xml\xmlHashAdd2`](../../docs/core_catalog/bindings/document.lm2#L102235)
+- [`document\xml\xmlHashAdd2`](../../docs/core_catalog/bindings/document.lm2#L102239)
 
   Добавьте запись hash table с двумя string в качестве ключа.
 
   **Результат:** 1 в случае успеха, 0, если запись существует, и -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlHashAdd2`](../../docs/core_catalog/bindings/document.lm2#L102239):**
 
   ```lm2
-  document\xml\libxml2\xmlHashAdd2(hash := input_hash; name := input_name; name2 := input_name2; userdata := input_userdata)
+  document\xml\libxml2\xmlHashAdd2(input_hash input_name input_name2 input_userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -277,16 +277,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e4a686026d4b57ed).
 
-- [`document\xml\xmlHashAdd3`](../../docs/core_catalog/bindings/document.lm2#L102139)
+- [`document\xml\xmlHashAdd3`](../../docs/core_catalog/bindings/document.lm2#L102143)
 
   Добавьте запись hash table с тремя string в качестве ключа.
 
   **Результат:** 1 в случае успеха, 0, если запись существует, и -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlHashAdd3`](../../docs/core_catalog/bindings/document.lm2#L102143):**
 
   ```lm2
-  document\xml\libxml2\xmlHashAdd3(hash := input_hash; name := input_name; name2 := input_name2; name3 := input_name3; userdata := input_userdata)
+  document\xml\libxml2\xmlHashAdd3(input_hash input_name input_name2 input_name3 input_userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -295,16 +295,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_172df206d7790fe2).
 
-- [`document\xml\xmlHashAddEntry`](../../docs/core_catalog/bindings/document.lm2#L102217)
+- [`document\xml\xmlHashAddEntry`](../../docs/core_catalog/bindings/document.lm2#L102221)
 
   Добавьте запись hash table. Если запись с этим ключом уже существует, payload не будут обновлены и будет возвращен -1. Это return value нельзя отличить от ошибок нехватки memory, поэтому эту function следует использовать с осторожностью.
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlHashAddEntry`](../../docs/core_catalog/bindings/document.lm2#L102221):**
 
   ```lm2
-  document\xml\libxml2\xmlHashAddEntry(hash := input_hash; name := input_name; userdata := input_userdata)
+  document\xml\libxml2\xmlHashAddEntry(input_hash input_name input_userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -313,16 +313,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_574834059f679550).
 
-- [`document\xml\xmlHashAddEntry2`](../../docs/core_catalog/bindings/document.lm2#L102245)
+- [`document\xml\xmlHashAddEntry2`](../../docs/core_catalog/bindings/document.lm2#L102249)
 
   Добавьте запись hash table с двумя string в качестве ключа.
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlHashAddEntry2`](../../docs/core_catalog/bindings/document.lm2#L102249):**
 
   ```lm2
-  document\xml\libxml2\xmlHashAddEntry2(hash := input_hash; name := input_name; name2 := input_name2; userdata := input_userdata)
+  document\xml\libxml2\xmlHashAddEntry2(input_hash input_name input_name2 input_userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -331,16 +331,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5df800638bc2afc4).
 
-- [`document\xml\xmlHashAddEntry3`](../../docs/core_catalog/bindings/document.lm2#L102150)
+- [`document\xml\xmlHashAddEntry3`](../../docs/core_catalog/bindings/document.lm2#L102154)
 
   Добавьте запись hash table с тремя string в качестве ключа.
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlHashAddEntry3`](../../docs/core_catalog/bindings/document.lm2#L102154):**
 
   ```lm2
-  document\xml\libxml2\xmlHashAddEntry3(hash := input_hash; name := input_name; name2 := input_name2; name3 := input_name3; userdata := input_userdata)
+  document\xml\libxml2\xmlHashAddEntry3(input_hash input_name input_name2 input_name3 input_userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -349,14 +349,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_341c4269c8e5b101).
 
-- [`document\xml\xmlHashCopy`](../../docs/core_catalog/bindings/document.lm2#L102395)
+- [`document\xml\xmlHashCopy`](../../docs/core_catalog/bindings/document.lm2#L102399)
 
   **Результат:** новую таблицу или NULL, если memory allocation не удалось.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlHashCopy`](../../docs/core_catalog/bindings/document.lm2#L102399):**
 
   ```lm2
-  document\xml\libxml2\xmlHashCopy(hash := input_hash; copy := input_copy)
+  document\xml\libxml2\xmlHashCopy(input_hash input_copy)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -365,16 +365,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f1e05033c9bfb69f).
 
-- [`document\xml\xmlHashCopySafe`](../../docs/core_catalog/bindings/document.lm2#L102412)
+- [`document\xml\xmlHashCopySafe`](../../docs/core_catalog/bindings/document.lm2#L102416)
 
   Помощники.
 
   **Результат:** новую таблицу или NULL, если memory allocation не удалось.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlHashCopySafe`](../../docs/core_catalog/bindings/document.lm2#L102416):**
 
   ```lm2
-  document\xml\libxml2\xmlHashCopySafe(hash := input_hash; copy := input_copy; dealloc := input_dealloc)
+  document\xml\libxml2\xmlHashCopySafe(input_hash input_copy input_dealloc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -383,16 +383,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_771a8c8a7c48a0f2).
 
-- [`document\xml\xmlHashCreate`](../../docs/core_catalog/bindings/document.lm2#L97520)
+- [`document\xml\xmlHashCreate`](../../docs/core_catalog/bindings/document.lm2#L97524)
 
   Конструктор и деструктор.
 
   **Результат:** вновь созданный object или NULL, если memory allocation не удалось.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlHashCreate`](../../docs/core_catalog/bindings/document.lm2#L97524):**
 
   ```lm2
-  document\xml\libxml2\xmlHashCreate(size := input_size)
+  document\xml\libxml2\xmlHashCreate(input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -401,16 +401,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_71fbdccae17b3fd1).
 
-- [`document\xml\xmlHashCreateDict`](../../docs/core_catalog/bindings/document.lm2#L99323)
+- [`document\xml\xmlHashCreateDict`](../../docs/core_catalog/bindings/document.lm2#L99327)
 
   Создайте новую hash table, поддерживаемую словарем. Это может значительно сократить использование ресурсов, если большинство ключей, передаваемых function API, происходят из этого словаря.
 
   **Результат:** вновь созданный object или NULL, если memory allocation не удалось.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlHashCreateDict`](../../docs/core_catalog/bindings/document.lm2#L99327):**
 
   ```lm2
-  document\xml\libxml2\xmlHashCreateDict(size := input_size; dict := input_dict)
+  document\xml\libxml2\xmlHashCreateDict(input_size input_dict)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -419,12 +419,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_92d7f3499865ad62).
 
-- [`document\xml\xmlHashDefaultDeallocator`](../../docs/core_catalog/bindings/document.lm2#L99636)
+- [`document\xml\xmlHashDefaultDeallocator`](../../docs/core_catalog/bindings/document.lm2#L99640)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlHashDefaultDeallocator`](../../docs/core_catalog/bindings/document.lm2#L99640):**
 
   ```lm2
-  document\xml\libxml2\xmlHashDefaultDeallocator(entry := input_entry; name := input_name)
+  document\xml\libxml2\xmlHashDefaultDeallocator(input_entry input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -433,14 +433,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6c2a50b0c1ac33f0).
 
-- [`document\xml\xmlHashFree`](../../docs/core_catalog/bindings/document.lm2#L102424)
+- [`document\xml\xmlHashFree`](../../docs/core_catalog/bindings/document.lm2#L102428)
 
   Освободите хеш и его содержимое. payload освобождается с помощью `dealloc`, если она предусмотрена.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlHashFree`](../../docs/core_catalog/bindings/document.lm2#L102428):**
 
   ```lm2
-  document\xml\libxml2\xmlHashFree(hash := input_hash; dealloc := input_dealloc)
+  document\xml\libxml2\xmlHashFree(input_hash input_dealloc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -449,16 +449,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a5a40e0fe0ef99eb).
 
-- [`document\xml\xmlHashLookup`](../../docs/core_catalog/bindings/document.lm2#L102382)
+- [`document\xml\xmlHashLookup`](../../docs/core_catalog/bindings/document.lm2#L102386)
 
   Получите payload.
 
   **Результат:** pointer на payload или NULL, если запись не найдена.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlHashLookup`](../../docs/core_catalog/bindings/document.lm2#L102386):**
 
   ```lm2
-  document\xml\libxml2\xmlHashLookup(hash := input_hash; name := input_name)
+  document\xml\libxml2\xmlHashLookup(input_hash input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -467,16 +467,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_95bfb46660a7642e).
 
-- [`document\xml\xmlHashLookup2`](../../docs/core_catalog/bindings/document.lm2#L102084)
+- [`document\xml\xmlHashLookup2`](../../docs/core_catalog/bindings/document.lm2#L102088)
 
   Найдите payload, указанную в файле (`key`, `key2`) tuple.
 
   **Результат:** pointer на payload или NULL, если запись не найдена.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlHashLookup2`](../../docs/core_catalog/bindings/document.lm2#L102088):**
 
   ```lm2
-  document\xml\libxml2\xmlHashLookup2(hash := input_hash; name := input_name; name2 := input_name2)
+  document\xml\libxml2\xmlHashLookup2(input_hash input_name input_name2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -485,16 +485,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_080778255b48bea0).
 
-- [`document\xml\xmlHashLookup3`](../../docs/core_catalog/bindings/document.lm2#L102368)
+- [`document\xml\xmlHashLookup3`](../../docs/core_catalog/bindings/document.lm2#L102372)
 
   Найдите payload, указанную в файле (`key`, `key2`, `key3`) tuple.
 
   **Результат:** pointer на payload или NULL, если запись не найдена.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlHashLookup3`](../../docs/core_catalog/bindings/document.lm2#L102372):**
 
   ```lm2
-  document\xml\libxml2\xmlHashLookup3(hash := input_hash; name := input_name; name2 := input_name2; name3 := input_name3)
+  document\xml\libxml2\xmlHashLookup3(input_hash input_name input_name2 input_name3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -503,16 +503,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_84cafdb671adc108).
 
-- [`document\xml\xmlHashQLookup`](../../docs/core_catalog/bindings/document.lm2#L102099)
+- [`document\xml\xmlHashQLookup`](../../docs/core_catalog/bindings/document.lm2#L102103)
 
   Найдите payload, указанную QName `prefix:name` или `name`.
 
   **Результат:** pointer на payload или NULL, если запись не найдена.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlHashQLookup`](../../docs/core_catalog/bindings/document.lm2#L102103):**
 
   ```lm2
-  document\xml\libxml2\xmlHashQLookup(hash := input_hash; prefix := input_prefix; name := input_name)
+  document\xml\libxml2\xmlHashQLookup(input_hash input_prefix input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -521,16 +521,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2e2ce14033ca1f69).
 
-- [`document\xml\xmlHashQLookup2`](../../docs/core_catalog/bindings/document.lm2#L102052)
+- [`document\xml\xmlHashQLookup2`](../../docs/core_catalog/bindings/document.lm2#L102056)
 
   Найдите payload, указанную кортежем QNames.
 
   **Результат:** pointer на payload или NULL, если запись не найдена.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlHashQLookup2`](../../docs/core_catalog/bindings/document.lm2#L102056):**
 
   ```lm2
-  document\xml\libxml2\xmlHashQLookup2(hash := input_hash; prefix := input_prefix; name := input_name; prefix2 := input_prefix2; name2 := input_name2)
+  document\xml\libxml2\xmlHashQLookup2(input_hash input_prefix input_name input_prefix2 input_name2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -539,16 +539,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_46be4481bd4c4bff).
 
-- [`document\xml\xmlHashQLookup3`](../../docs/core_catalog/bindings/document.lm2#L102311)
+- [`document\xml\xmlHashQLookup3`](../../docs/core_catalog/bindings/document.lm2#L102315)
 
   Найдите payload, указанную кортежем QNames.
 
   **Результат:** pointer на payload или NULL, если запись не найдена.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlHashQLookup3`](../../docs/core_catalog/bindings/document.lm2#L102315):**
 
   ```lm2
-  document\xml\libxml2\xmlHashQLookup3(hash := input_hash; prefix := input_prefix; name := input_name; prefix2 := input_prefix2; name2 := input_name2; prefix3 := input_prefix3; name3 := input_name3)
+  document\xml\libxml2\xmlHashQLookup3(input_hash input_prefix input_name input_prefix2 input_name2 input_prefix3 input_name3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -557,16 +557,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ebfc0c6d2a15d6c7).
 
-- [`document\xml\xmlHashRemoveEntry`](../../docs/core_catalog/bindings/document.lm2#L102068)
+- [`document\xml\xmlHashRemoveEntry`](../../docs/core_catalog/bindings/document.lm2#L102072)
 
   Удалить запись из hash table.
 
   **Результат:** 0 в случае успеха и -1, если запись не найдена.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlHashRemoveEntry`](../../docs/core_catalog/bindings/document.lm2#L102072):**
 
   ```lm2
-  document\xml\libxml2\xmlHashRemoveEntry(hash := input_hash; name := input_name; dealloc := input_dealloc)
+  document\xml\libxml2\xmlHashRemoveEntry(input_hash input_name input_dealloc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -575,16 +575,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_aa5991c1f2fc9169).
 
-- [`document\xml\xmlHashRemoveEntry2`](../../docs/core_catalog/bindings/document.lm2#L102190)
+- [`document\xml\xmlHashRemoveEntry2`](../../docs/core_catalog/bindings/document.lm2#L102194)
 
   Удалите запись с двумя string в качестве ключа.
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlHashRemoveEntry2`](../../docs/core_catalog/bindings/document.lm2#L102194):**
 
   ```lm2
-  document\xml\libxml2\xmlHashRemoveEntry2(hash := input_hash; name := input_name; name2 := input_name2; dealloc := input_dealloc)
+  document\xml\libxml2\xmlHashRemoveEntry2(input_hash input_name input_name2 input_dealloc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -593,16 +593,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_717f924e298fc815).
 
-- [`document\xml\xmlHashRemoveEntry3`](../../docs/core_catalog/bindings/document.lm2#L102350)
+- [`document\xml\xmlHashRemoveEntry3`](../../docs/core_catalog/bindings/document.lm2#L102354)
 
   Удалите запись с тремя string в качестве ключа.
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlHashRemoveEntry3`](../../docs/core_catalog/bindings/document.lm2#L102354):**
 
   ```lm2
-  document\xml\libxml2\xmlHashRemoveEntry3(hash := input_hash; name := input_name; name2 := input_name2; name3 := input_name3; dealloc := input_dealloc)
+  document\xml\libxml2\xmlHashRemoveEntry3(input_hash input_name input_name2 input_name3 input_dealloc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -611,14 +611,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fe3fe45814e7141d).
 
-- [`document\xml\xmlHashScan`](../../docs/core_catalog/bindings/document.lm2#L102452)
+- [`document\xml\xmlHashScan`](../../docs/core_catalog/bindings/document.lm2#L102456)
 
   Сканируйте хэш `table` и примените `scan` к каждому значению.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlHashScan`](../../docs/core_catalog/bindings/document.lm2#L102456):**
 
   ```lm2
-  document\xml\libxml2\xmlHashScan(hash := input_hash; scan := input_scan; data := input_data)
+  document\xml\libxml2\xmlHashScan(input_hash input_scan input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -627,14 +627,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e0083b1af1cf559f).
 
-- [`document\xml\xmlHashScan3`](../../docs/core_catalog/bindings/document.lm2#L102287)
+- [`document\xml\xmlHashScan3`](../../docs/core_catalog/bindings/document.lm2#L102291)
 
   Отсканируйте хэш `table` и примените `scan` к каждому совпадению значений (`key`, `key2`, `key3`) tuple). Если один из ключей имеет значение null, сравнение считается совпадающим.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlHashScan3`](../../docs/core_catalog/bindings/document.lm2#L102291):**
 
   ```lm2
-  document\xml\libxml2\xmlHashScan3(hash := input_hash; name := input_name; name2 := input_name2; name3 := input_name3; scan := input_scan; data := input_data)
+  document\xml\libxml2\xmlHashScan3(input_hash input_name input_name2 input_name3 input_scan input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -643,14 +643,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e51f3242a0b0f433).
 
-- [`document\xml\xmlHashScanFull`](../../docs/core_catalog/bindings/document.lm2#L102438)
+- [`document\xml\xmlHashScanFull`](../../docs/core_catalog/bindings/document.lm2#L102442)
 
   Сканируйте хэш `table` и примените `scan` к каждому значению.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlHashScanFull`](../../docs/core_catalog/bindings/document.lm2#L102442):**
 
   ```lm2
-  document\xml\libxml2\xmlHashScanFull(hash := input_hash; scan := input_scan; data := input_data)
+  document\xml\libxml2\xmlHashScanFull(input_hash input_scan input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -659,14 +659,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_065a7c0b414d554e).
 
-- [`document\xml\xmlHashScanFull3`](../../docs/core_catalog/bindings/document.lm2#L102266)
+- [`document\xml\xmlHashScanFull3`](../../docs/core_catalog/bindings/document.lm2#L102270)
 
   Отсканируйте хэш `table` и примените `scan` к каждому совпадению значений (`key`, `key2`, `key3`) tuple). Если один из ключей имеет значение null, сравнение считается совпадающим.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlHashScanFull3`](../../docs/core_catalog/bindings/document.lm2#L102270):**
 
   ```lm2
-  document\xml\libxml2\xmlHashScanFull3(hash := input_hash; name := input_name; name2 := input_name2; name3 := input_name3; scan := input_scan; data := input_data)
+  document\xml\libxml2\xmlHashScanFull3(input_hash input_name input_name2 input_name3 input_scan input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -675,16 +675,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e148024f064e89dc).
 
-- [`document\xml\xmlHashSize`](../../docs/core_catalog/bindings/document.lm2#L107316)
+- [`document\xml\xmlHashSize`](../../docs/core_catalog/bindings/document.lm2#L107320)
 
   Запросите количество элементов в hash table.
 
   **Результат:** количество элементов в hash table или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlHashSize`](../../docs/core_catalog/bindings/document.lm2#L107320):**
 
   ```lm2
-  document\xml\libxml2\xmlHashSize(hash := input_hash)
+  document\xml\libxml2\xmlHashSize(input_hash)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -693,16 +693,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b9bfdc7ea780998a).
 
-- [`document\xml\xmlHashUpdateEntry`](../../docs/core_catalog/bindings/document.lm2#L102330)
+- [`document\xml\xmlHashUpdateEntry`](../../docs/core_catalog/bindings/document.lm2#L102334)
 
   Добавьте запись hash table. Если запись с этим ключом уже существует, старая payload будет освобождена и обновлена ​​новым значением.
 
   **Результат:** 0 в случае успеха, -1, если memory allocation не удалось.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlHashUpdateEntry`](../../docs/core_catalog/bindings/document.lm2#L102334):**
 
   ```lm2
-  document\xml\libxml2\xmlHashUpdateEntry(hash := input_hash; name := input_name; userdata := input_userdata; dealloc := input_dealloc)
+  document\xml\libxml2\xmlHashUpdateEntry(input_hash input_name input_userdata input_dealloc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -711,16 +711,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ff190d810b3faf79).
 
-- [`document\xml\xmlHashUpdateEntry2`](../../docs/core_catalog/bindings/document.lm2#L102119)
+- [`document\xml\xmlHashUpdateEntry2`](../../docs/core_catalog/bindings/document.lm2#L102123)
 
   Добавьте запись hash table с двумя string в качестве ключа.
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlHashUpdateEntry2`](../../docs/core_catalog/bindings/document.lm2#L102123):**
 
   ```lm2
-  document\xml\libxml2\xmlHashUpdateEntry2(hash := input_hash; name := input_name; name2 := input_name2; userdata := input_userdata; dealloc := input_dealloc)
+  document\xml\libxml2\xmlHashUpdateEntry2(input_hash input_name input_name2 input_userdata input_dealloc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -729,16 +729,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7ac8310bc4afbc4b).
 
-- [`document\xml\xmlHashUpdateEntry3`](../../docs/core_catalog/bindings/document.lm2#L102172)
+- [`document\xml\xmlHashUpdateEntry3`](../../docs/core_catalog/bindings/document.lm2#L102176)
 
   Добавьте запись hash table с тремя string в качестве ключа.
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlHashUpdateEntry3`](../../docs/core_catalog/bindings/document.lm2#L102176):**
 
   ```lm2
-  document\xml\libxml2\xmlHashUpdateEntry3(hash := input_hash; name := input_name; name2 := input_name2; name3 := input_name3; userdata := input_userdata; dealloc := input_dealloc)
+  document\xml\libxml2\xmlHashUpdateEntry3(input_hash input_name input_name2 input_name3 input_userdata input_dealloc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -753,11 +753,11 @@
 | --- | --- |
 | `size`, `ptr`, `freeFunc`, `mallocFunc`, `reallocFunc`, `strdupFunc`, `file`, `line` | Размер/адрес выделения и согласованный набор аллокаторов. File/line задают место выделения для учёта памяти. |
 
-- [`document\xml\xmlCleanupMemory`](../../docs/core_catalog/bindings/document.lm2#L106307)
+- [`document\xml\xmlCleanupMemory`](../../docs/core_catalog/bindings/document.lm2#L106311)
 
   Очистка слоя memory.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCleanupMemory`](../../docs/core_catalog/bindings/document.lm2#L106311):**
 
   ```lm2
   document\xml\libxml2\xmlCleanupMemory()
@@ -769,16 +769,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_01424376bd35b49c).
 
-- [`document\xml\xmlGcMemGet`](../../docs/core_catalog/bindings/document.lm2#L102014)
+- [`document\xml\xmlGcMemGet`](../../docs/core_catalog/bindings/document.lm2#L102018)
 
   Предоставляет набор function доступа к memory, которые используются в настоящее время. mallocAtomicFunc специализируется на распределении atomic блоков (т. е. областей, полезных для memory allocator со сборкой мусора).
 
   **Результат:** 0 об успехе
 
-  **Форма вызова:**
+  **Форма вызова [`xmlGcMemGet`](../../docs/core_catalog/bindings/document.lm2#L102018):**
 
   ```lm2
-  document\xml\libxml2\xmlGcMemGet(freeFunc := input_freeFunc; mallocFunc := input_mallocFunc; mallocAtomicFunc := input_mallocAtomicFunc; reallocFunc := input_reallocFunc; strdupFunc := input_strdupFunc)
+  document\xml\libxml2\xmlGcMemGet(input_freeFunc input_mallocFunc input_mallocAtomicFunc input_reallocFunc input_strdupFunc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -787,16 +787,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e243184961eda2a2).
 
-- [`document\xml\xmlGcMemSetup`](../../docs/core_catalog/bindings/document.lm2#L99045)
+- [`document\xml\xmlGcMemSetup`](../../docs/core_catalog/bindings/document.lm2#L99049)
 
   Переопределить function доступа к memory по умолчанию, добавив новый набор. Эту function необходимо вызывать перед любыми другими процедурами libxml! mallocAtomicFunc специализируется на распределении atomic блоков (т. е. областей, полезных для memory allocator со сборкой мусора).
 
   **Результат:** 0 об успехе
 
-  **Форма вызова:**
+  **Форма вызова [`xmlGcMemSetup`](../../docs/core_catalog/bindings/document.lm2#L99049):**
 
   ```lm2
-  document\xml\libxml2\xmlGcMemSetup(freeFunc := input_freeFunc; mallocFunc := input_mallocFunc; mallocAtomicFunc := input_mallocAtomicFunc; reallocFunc := input_reallocFunc; strdupFunc := input_strdupFunc)
+  document\xml\libxml2\xmlGcMemSetup(input_freeFunc input_mallocFunc input_mallocAtomicFunc input_reallocFunc input_strdupFunc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -805,13 +805,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_38cc8fbce8220f1f).
 
-- [`document\xml\xmlInitMemory`](../../docs/core_catalog/bindings/document.lm2#L106273)
+- [`document\xml\xmlInitMemory`](../../docs/core_catalog/bindings/document.lm2#L106277)
 
   Инициализация слоя memory.
 
   **Результат:** 0.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlInitMemory`](../../docs/core_catalog/bindings/document.lm2#L106277):**
 
   ```lm2
   document\xml\libxml2\xmlInitMemory()
@@ -823,12 +823,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2813001eb4d3ea17).
 
-- [`document\xml\xmlMallocAtomicLoc`](../../docs/core_catalog/bindings/document.lm2#L106227)
+- [`document\xml\xmlMallocAtomicLoc`](../../docs/core_catalog/bindings/document.lm2#L106231)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlMallocAtomicLoc`](../../docs/core_catalog/bindings/document.lm2#L106231):**
 
   ```lm2
-  document\xml\libxml2\xmlMallocAtomicLoc(size := input_size; file := input_file; line := input_line)
+  document\xml\libxml2\xmlMallocAtomicLoc(input_size input_file input_line)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -837,12 +837,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7f0c7a33cf0352c7).
 
-- [`document\xml\xmlMallocLoc`](../../docs/core_catalog/bindings/document.lm2#L106234)
+- [`document\xml\xmlMallocLoc`](../../docs/core_catalog/bindings/document.lm2#L106238)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlMallocLoc`](../../docs/core_catalog/bindings/document.lm2#L106238):**
 
   ```lm2
-  document\xml\libxml2\xmlMallocLoc(size := input_size; file := input_file; line := input_line)
+  document\xml\libxml2\xmlMallocLoc(input_size input_file input_line)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -851,13 +851,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0d5822a6d3ccbc5b).
 
-- [`document\xml\xmlMemBlocks`](../../docs/core_catalog/bindings/document.lm2#L106469)
+- [`document\xml\xmlMemBlocks`](../../docs/core_catalog/bindings/document.lm2#L106473)
 
   Предоставляет количество областей memory, выделенных в данный момент.
 
   **Результат:** int, представляющий количество блоков
 
-  **Форма вызова:**
+  **Форма вызова [`xmlMemBlocks`](../../docs/core_catalog/bindings/document.lm2#L106473):**
 
   ```lm2
   document\xml\libxml2\xmlMemBlocks()
@@ -869,12 +869,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7a6f2fef2d2e026c).
 
-- [`document\xml\xmlMemDisplay`](../../docs/core_catalog/bindings/document.lm2#L106828)
+- [`document\xml\xmlMemDisplay`](../../docs/core_catalog/bindings/document.lm2#L106832)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlMemDisplay`](../../docs/core_catalog/bindings/document.lm2#L106832):**
 
   ```lm2
-  document\xml\libxml2\xmlMemDisplay(fp := input_fp)
+  document\xml\libxml2\xmlMemDisplay(input_fp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -883,12 +883,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bb161ff40b106261).
 
-- [`document\xml\xmlMemDisplayLast`](../../docs/core_catalog/bindings/document.lm2#L99846)
+- [`document\xml\xmlMemDisplayLast`](../../docs/core_catalog/bindings/document.lm2#L99850)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlMemDisplayLast`](../../docs/core_catalog/bindings/document.lm2#L99850):**
 
   ```lm2
-  document\xml\libxml2\xmlMemDisplayLast(fp := input_fp; nbBytes := input_nbBytes)
+  document\xml\libxml2\xmlMemDisplayLast(input_fp input_nbBytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -897,14 +897,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6c7fdb579a54caa7).
 
-- [`document\xml\xmlMemFree`](../../docs/core_catalog/bindings/document.lm2#L106818)
+- [`document\xml\xmlMemFree`](../../docs/core_catalog/bindings/document.lm2#L106822)
 
   эквивалент free() с проверкой ошибок.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlMemFree`](../../docs/core_catalog/bindings/document.lm2#L106822):**
 
   ```lm2
-  document\xml\libxml2\xmlMemFree(ptr := input_ptr)
+  document\xml\libxml2\xmlMemFree(input_ptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -913,16 +913,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_813ea9d5d61cb980).
 
-- [`document\xml\xmlMemGet`](../../docs/core_catalog/bindings/document.lm2#L102032)
+- [`document\xml\xmlMemGet`](../../docs/core_catalog/bindings/document.lm2#L102036)
 
   Предоставляет function доступа к memory, которые используются в данный момент.
 
   **Результат:** 0 об успехе
 
-  **Форма вызова:**
+  **Форма вызова [`xmlMemGet`](../../docs/core_catalog/bindings/document.lm2#L102036):**
 
   ```lm2
-  document\xml\libxml2\xmlMemGet(freeFunc := input_freeFunc; mallocFunc := input_mallocFunc; reallocFunc := input_reallocFunc; strdupFunc := input_strdupFunc)
+  document\xml\libxml2\xmlMemGet(input_freeFunc input_mallocFunc input_reallocFunc input_strdupFunc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -931,16 +931,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b4f15af6e4d1b62b).
 
-- [`document\xml\xmlMemMalloc`](../../docs/core_catalog/bindings/document.lm2#L109105)
+- [`document\xml\xmlMemMalloc`](../../docs/core_catalog/bindings/document.lm2#L109109)
 
   эквивалент malloc() с регистрацией информации о распределении.
 
   **Результат:** pointer на выделенную область или NULL в случае нехватки memory.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlMemMalloc`](../../docs/core_catalog/bindings/document.lm2#L109109):**
 
   ```lm2
-  document\xml\libxml2\xmlMemMalloc(size := input_size)
+  document\xml\libxml2\xmlMemMalloc(input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -949,16 +949,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5134e70d49ea3c32).
 
-- [`document\xml\xmlMemRealloc`](../../docs/core_catalog/bindings/document.lm2#L99806)
+- [`document\xml\xmlMemRealloc`](../../docs/core_catalog/bindings/document.lm2#L99810)
 
   эквивалент realloc() с регистрацией информации о распределении.
 
   **Результат:** pointer на выделенную область или NULL в случае нехватки memory.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlMemRealloc`](../../docs/core_catalog/bindings/document.lm2#L99810):**
 
   ```lm2
-  document\xml\libxml2\xmlMemRealloc(ptr := input_ptr; size := input_size)
+  document\xml\libxml2\xmlMemRealloc(input_ptr input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -967,16 +967,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_45796312e8a24ef2).
 
-- [`document\xml\xmlMemSetup`](../../docs/core_catalog/bindings/document.lm2#L99064)
+- [`document\xml\xmlMemSetup`](../../docs/core_catalog/bindings/document.lm2#L99068)
 
   Способ перегрузки существующих function. function xmlGc имеет дополнительную запись для распределения atomic блоков, полезную для memory allocator со сборкой мусора.
 
   **Результат:** 0 об успехе
 
-  **Форма вызова:**
+  **Форма вызова [`xmlMemSetup`](../../docs/core_catalog/bindings/document.lm2#L99068):**
 
   ```lm2
-  document\xml\libxml2\xmlMemSetup(freeFunc := input_freeFunc; mallocFunc := input_mallocFunc; reallocFunc := input_reallocFunc; strdupFunc := input_strdupFunc)
+  document\xml\libxml2\xmlMemSetup(input_freeFunc input_mallocFunc input_reallocFunc input_strdupFunc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -985,12 +985,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_16575edb95920a18).
 
-- [`document\xml\xmlMemShow`](../../docs/core_catalog/bindings/document.lm2#L99872)
+- [`document\xml\xmlMemShow`](../../docs/core_catalog/bindings/document.lm2#L99876)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlMemShow`](../../docs/core_catalog/bindings/document.lm2#L99876):**
 
   ```lm2
-  document\xml\libxml2\xmlMemShow(fp := input_fp; nr := input_nr)
+  document\xml\libxml2\xmlMemShow(input_fp input_nr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -999,16 +999,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_efa75a0fe7dba515).
 
-- [`document\xml\xmlMemSize`](../../docs/core_catalog/bindings/document.lm2#L106809)
+- [`document\xml\xmlMemSize`](../../docs/core_catalog/bindings/document.lm2#L106813)
 
   Они специфичны для оболочки отладочной memory XML.
 
   **Результат:** размер memory allocation.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlMemSize`](../../docs/core_catalog/bindings/document.lm2#L106813):**
 
   ```lm2
-  document\xml\libxml2\xmlMemSize(ptr := input_ptr)
+  document\xml\libxml2\xmlMemSize(input_ptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1017,12 +1017,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_537591d3550a8c0a).
 
-- [`document\xml\xmlMemStrdupLoc`](../../docs/core_catalog/bindings/document.lm2#L97822)
+- [`document\xml\xmlMemStrdupLoc`](../../docs/core_catalog/bindings/document.lm2#L97826)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlMemStrdupLoc`](../../docs/core_catalog/bindings/document.lm2#L97826):**
 
   ```lm2
-  document\xml\libxml2\xmlMemStrdupLoc(str := input_str; file := input_file; line := input_line)
+  document\xml\libxml2\xmlMemStrdupLoc(input_str input_file input_line)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1031,13 +1031,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4e0200ba4edd65ff).
 
-- [`document\xml\xmlMemUsed`](../../docs/core_catalog/bindings/document.lm2#L106476)
+- [`document\xml\xmlMemUsed`](../../docs/core_catalog/bindings/document.lm2#L106480)
 
   Предоставляет объем memory, выделенный в данный момент
 
   **Результат:** int, представляющий объем выделенной memory.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlMemUsed`](../../docs/core_catalog/bindings/document.lm2#L106480):**
 
   ```lm2
   document\xml\libxml2\xmlMemUsed()
@@ -1049,16 +1049,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2fdfd7eefc2fc7d0).
 
-- [`document\xml\xmlMemoryStrdup`](../../docs/core_catalog/bindings/document.lm2#L96568)
+- [`document\xml\xmlMemoryStrdup`](../../docs/core_catalog/bindings/document.lm2#L96572)
 
   эквивалент strdup() с протоколированием информации о выделении.
 
   **Результат:** pointer на новую string или NULL, если произошла ошибка выделения.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlMemoryStrdup`](../../docs/core_catalog/bindings/document.lm2#L96572):**
 
   ```lm2
-  document\xml\libxml2\xmlMemoryStrdup(str := input_str)
+  document\xml\libxml2\xmlMemoryStrdup(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1067,16 +1067,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_11a6d2d8e5a43151).
 
-- [`document\xml\xmlModuleFree`](../../docs/core_catalog/bindings/document.lm2#L107469)
+- [`document\xml\xmlModuleFree`](../../docs/core_catalog/bindings/document.lm2#L107473)
 
   Операции освобождения освобождают данные, связанные с модулем, но не выгружают связанную общую библиотеку, которая, возможно, все еще используется.
 
   **Результат:** 0 в случае успеха, -1 в случае ошибки argument.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlModuleFree`](../../docs/core_catalog/bindings/document.lm2#L107473):**
 
   ```lm2
-  document\xml\libxml2\xmlModuleFree(module := input_module)
+  document\xml\libxml2\xmlModuleFree(input_module)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1085,12 +1085,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7e04a226cc0bb608).
 
-- [`document\xml\xmlReallocLoc`](../../docs/core_catalog/bindings/document.lm2#L99822)
+- [`document\xml\xmlReallocLoc`](../../docs/core_catalog/bindings/document.lm2#L99826)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlReallocLoc`](../../docs/core_catalog/bindings/document.lm2#L99826):**
 
   ```lm2
-  document\xml\libxml2\xmlReallocLoc(ptr := input_ptr; size := input_size; file := input_file; line := input_line)
+  document\xml\libxml2\xmlReallocLoc(input_ptr input_size input_file input_line)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1106,16 +1106,16 @@
 | `ctx` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `handler`, `ctx`, `err`, `module`, `data`, `channel`, `from`, `to` | Ошибка, место копирования/результата и обработчик диагностики с пользовательским состоянием. Module выбирает загруженный модуль для служебных операций. |
 
-- [`document\xml\xmlCopyError`](../../docs/core_catalog/bindings/document.lm2#L98866)
+- [`document\xml\xmlCopyError`](../../docs/core_catalog/bindings/document.lm2#L98870)
 
   Скопируйте ошибку.
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCopyError`](../../docs/core_catalog/bindings/document.lm2#L98870):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyError(from := input_from; to := input_to)
+  document\xml\libxml2\xmlCopyError(input_from input_to)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1124,14 +1124,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_cafdd1f0e693c195).
 
-- [`document\xml\xmlFormatError`](../../docs/core_catalog/bindings/document.lm2#L98852)
+- [`document\xml\xmlFormatError`](../../docs/core_catalog/bindings/document.lm2#L98856)
 
   Сообщите об ошибке форматирования в callback, подобный printf.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlFormatError`](../../docs/core_catalog/bindings/document.lm2#L98856):**
 
   ```lm2
-  document\xml\libxml2\xmlFormatError(err := input_err; channel := input_channel; data := input_data)
+  document\xml\libxml2\xmlFormatError(input_err input_channel input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1140,13 +1140,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_76af3a167cd41727).
 
-- [`document\xml\xmlGetLastError`](../../docs/core_catalog/bindings/document.lm2#L106421)
+- [`document\xml\xmlGetLastError`](../../docs/core_catalog/bindings/document.lm2#L106425)
 
   Расширенные процедуры получения информации об ошибках
 
   **Результат:** pointer на ошибку
 
-  **Форма вызова:**
+  **Форма вызова [`xmlGetLastError`](../../docs/core_catalog/bindings/document.lm2#L106425):**
 
   ```lm2
   document\xml\libxml2\xmlGetLastError()
@@ -1158,13 +1158,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d784b11b457f2f3d).
 
-- [`document\xml\xmlInitializeDict`](../../docs/core_catalog/bindings/document.lm2#L106280)
+- [`document\xml\xmlInitializeDict`](../../docs/core_catalog/bindings/document.lm2#L106284)
 
   Инициализатор
 
   **Результат:** 0.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlInitializeDict`](../../docs/core_catalog/bindings/document.lm2#L106284):**
 
   ```lm2
   document\xml\libxml2\xmlInitializeDict()
@@ -1176,16 +1176,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f9c56c86cb417668).
 
-- [`document\xml\xmlModuleClose`](../../docs/core_catalog/bindings/document.lm2#L107461)
+- [`document\xml\xmlModuleClose`](../../docs/core_catalog/bindings/document.lm2#L107465)
 
   Операции закрытия выгружают связанный модуль и освобождают данные, связанные с модулем.
 
   **Результат:** 0 в случае успеха, -1 в случае ошибки argument и -2, если модуль не удалось закрыть/выгрузить.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlModuleClose`](../../docs/core_catalog/bindings/document.lm2#L107465):**
 
   ```lm2
-  document\xml\libxml2\xmlModuleClose(module := input_module)
+  document\xml\libxml2\xmlModuleClose(input_module)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1194,12 +1194,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_64b11b8f440a9881).
 
-- [`document\xml\xmlModuleOpen`](../../docs/core_catalog/bindings/document.lm2#L97998)
+- [`document\xml\xmlModuleOpen`](../../docs/core_catalog/bindings/document.lm2#L98002)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlModuleOpen`](../../docs/core_catalog/bindings/document.lm2#L98002):**
 
   ```lm2
-  document\xml\libxml2\xmlModuleOpen(filename := input_filename; options := input_options)
+  document\xml\libxml2\xmlModuleOpen(input_filename input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1208,16 +1208,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_72f5c0b40cd9a106).
 
-- [`document\xml\xmlModuleSymbol`](../../docs/core_catalog/bindings/document.lm2#L102573)
+- [`document\xml\xmlModuleSymbol`](../../docs/core_catalog/bindings/document.lm2#L102577)
 
   Поиск адреса символа в данном модуле
 
   **Результат:** 0, если символ был найден, или -1, в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlModuleSymbol`](../../docs/core_catalog/bindings/document.lm2#L102577):**
 
   ```lm2
-  document\xml\libxml2\xmlModuleSymbol(module := input_module; name := input_name; result := input_result)
+  document\xml\libxml2\xmlModuleSymbol(input_module input_name input_result)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1226,14 +1226,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3e27f93c04bd8282).
 
-- [`document\xml\xmlResetError`](../../docs/core_catalog/bindings/document.lm2#L107304)
+- [`document\xml\xmlResetError`](../../docs/core_catalog/bindings/document.lm2#L107308)
 
   Сбросьте ошибку до успеха.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlResetError`](../../docs/core_catalog/bindings/document.lm2#L107308):**
 
   ```lm2
-  document\xml\libxml2\xmlResetError(err := input_err)
+  document\xml\libxml2\xmlResetError(input_err)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1242,11 +1242,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_64209555d8cd6819).
 
-- [`document\xml\xmlResetLastError`](../../docs/core_catalog/bindings/document.lm2#L106633)
+- [`document\xml\xmlResetLastError`](../../docs/core_catalog/bindings/document.lm2#L106637)
 
   Сбросить последнюю ошибку до успеха.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlResetLastError`](../../docs/core_catalog/bindings/document.lm2#L106637):**
 
   ```lm2
   document\xml\libxml2\xmlResetLastError()
@@ -1258,14 +1258,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8aa0495ad4205140).
 
-- [`document\xml\xmlSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L99708)
+- [`document\xml\xmlSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L99712)
 
   Локальная переменная thread, содержащая пользовательские данные для структурированного обработчика ошибок.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L99712):**
 
   ```lm2
-  document\xml\libxml2\xmlSetGenericErrorFunc(ctx := input_ctx; handler := input_handler)
+  document\xml\libxml2\xmlSetGenericErrorFunc(input_ctx input_handler)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1274,14 +1274,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_cbfddf91f0b145ae).
 
-- [`document\xml\xmlSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L99732)
+- [`document\xml\xmlSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L99736)
 
   Установите локальный для thread обработчик "structured" и context для сообщений об ошибках.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L99736):**
 
   ```lm2
-  document\xml\libxml2\xmlSetStructuredErrorFunc(ctx := input_ctx; handler := input_handler)
+  document\xml\libxml2\xmlSetStructuredErrorFunc(input_ctx input_handler)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1290,14 +1290,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5327ae164aefb627).
 
-- [`document\xml\xmlThrDefSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L99697)
+- [`document\xml\xmlThrDefSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L99701)
 
   Установите значение по умолчанию для каждого thread.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlThrDefSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L99701):**
 
   ```lm2
-  document\xml\libxml2\xmlThrDefSetGenericErrorFunc(ctx := input_ctx; handler := input_handler)
+  document\xml\libxml2\xmlThrDefSetGenericErrorFunc(input_ctx input_handler)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1306,14 +1306,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_688e371aa47cbe99).
 
-- [`document\xml\xmlThrDefSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L99721)
+- [`document\xml\xmlThrDefSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L99725)
 
   Установите значение по умолчанию для каждого thread.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlThrDefSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L99725):**
 
   ```lm2
-  document\xml\libxml2\xmlThrDefSetStructuredErrorFunc(ctx := input_ctx; handler := input_handler)
+  document\xml\libxml2\xmlThrDefSetStructuredErrorFunc(input_ctx input_handler)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

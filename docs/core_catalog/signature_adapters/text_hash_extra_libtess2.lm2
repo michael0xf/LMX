@@ -9,7 +9,7 @@ C99CallbackAdapters_text_hash_extra_libtess2:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_text_hash_extra_libtess2\Callbacks\memalloc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_text_hash_extra_libtess2\capi_7cd168878f6d86e9; sourceId := "capi_7cd168878f6d86e9"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_text_hash_extra_libtess2\Callbacks\memalloc, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_text_hash_extra_libtess2\capi_7cd168878f6d86e9, sourceId := "capi_7cd168878f6d86e9", context := context, owner := owner, lifetime := lifetime)
         ---
         memfree:
             @C99Signatures_text_hash_extra_libtess2\Callbacks\memfree: target
@@ -20,7 +20,7 @@ C99CallbackAdapters_text_hash_extra_libtess2:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_text_hash_extra_libtess2\Callbacks\memfree; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_text_hash_extra_libtess2\capi_2f86bdad50cad976; sourceId := "capi_2f86bdad50cad976"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_text_hash_extra_libtess2\Callbacks\memfree, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_text_hash_extra_libtess2\capi_2f86bdad50cad976, sourceId := "capi_2f86bdad50cad976", context := context, owner := owner, lifetime := lifetime)
         ---
         memrealloc:
             @C99Signatures_text_hash_extra_libtess2\Callbacks\memrealloc: target
@@ -31,7 +31,7 @@ C99CallbackAdapters_text_hash_extra_libtess2:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_text_hash_extra_libtess2\Callbacks\memrealloc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_text_hash_extra_libtess2\capi_db2178c1694ae36b; sourceId := "capi_db2178c1694ae36b"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_text_hash_extra_libtess2\Callbacks\memrealloc, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_text_hash_extra_libtess2\capi_db2178c1694ae36b, sourceId := "capi_db2178c1694ae36b", context := context, owner := owner, lifetime := lifetime)
 
 C99CallbackBuilderSignatures_text_hash_extra_libtess2:
     Callbacks:

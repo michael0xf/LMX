@@ -4,48 +4,50 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_e5b083b5177ef7f8"></a>
 ## `dpper`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `e3` | `double` | Параметр исходного C-объявления. |
-| `ee2` | `double` | Параметр исходного C-объявления. |
-| `peo` | `double` | Параметр исходного C-объявления. |
-| `pgho` | `double` | Параметр исходного C-объявления. |
-| `pho` | `double` | Параметр исходного C-объявления. |
-| `pinco` | `double` | Параметр исходного C-объявления. |
-| `plo` | `double` | Параметр исходного C-объявления. |
-| `se2` | `double` | Параметр исходного C-объявления. |
-| `se3` | `double` | Параметр исходного C-объявления. |
-| `sgh2` | `double` | Параметр исходного C-объявления. |
-| `sgh3` | `double` | Параметр исходного C-объявления. |
-| `sgh4` | `double` | Параметр исходного C-объявления. |
-| `sh2` | `double` | Параметр исходного C-объявления. |
-| `sh3` | `double` | Параметр исходного C-объявления. |
-| `si2` | `double` | Параметр исходного C-объявления. |
-| `si3` | `double` | Параметр исходного C-объявления. |
-| `sl2` | `double` | Параметр исходного C-объявления. |
-| `sl3` | `double` | Параметр исходного C-объявления. |
-| `sl4` | `double` | Параметр исходного C-объявления. |
-| `t` | `double` | Параметр исходного C-объявления. |
-| `xgh2` | `double` | Параметр исходного C-объявления. |
-| `xgh3` | `double` | Параметр исходного C-объявления. |
-| `xgh4` | `double` | Параметр исходного C-объявления. |
-| `xh2` | `double` | Параметр исходного C-объявления. |
-| `xh3` | `double` | Параметр исходного C-объявления. |
-| `xi2` | `double` | Параметр исходного C-объявления. |
-| `xi3` | `double` | Параметр исходного C-объявления. |
-| `xl2` | `double` | Параметр исходного C-объявления. |
-| `xl3` | `double` | Параметр исходного C-объявления. |
-| `xl4` | `double` | Параметр исходного C-объявления. |
-| `zmol` | `double` | Параметр исходного C-объявления. |
-| `zmos` | `double` | Параметр исходного C-объявления. |
-| `init` | `char` | Параметр исходного C-объявления. |
-| `rec` | `ElsetRec *` | Параметр исходного C-объявления. |
-| `opsmode` | `char` | Параметр исходного C-объявления. |
+| `e3` | `double` | — |
+| `ee2` | `double` | — |
+| `peo` | `double` | — |
+| `pgho` | `double` | — |
+| `pho` | `double` | — |
+| `pinco` | `double` | — |
+| `plo` | `double` | — |
+| `se2` | `double` | — |
+| `se3` | `double` | — |
+| `sgh2` | `double` | — |
+| `sgh3` | `double` | — |
+| `sgh4` | `double` | — |
+| `sh2` | `double` | — |
+| `sh3` | `double` | — |
+| `si2` | `double` | — |
+| `si3` | `double` | — |
+| `sl2` | `double` | — |
+| `sl3` | `double` | — |
+| `sl4` | `double` | — |
+| `t` | `double` | — |
+| `xgh2` | `double` | — |
+| `xgh3` | `double` | — |
+| `xgh4` | `double` | — |
+| `xh2` | `double` | — |
+| `xh3` | `double` | — |
+| `xi2` | `double` | — |
+| `xi3` | `double` | — |
+| `xl2` | `double` | — |
+| `xl3` | `double` | — |
+| `xl4` | `double` | — |
+| `zmol` | `double` | — |
+| `zmos` | `double` | — |
+| `init` | `char` | — |
+| `rec` | `@c.ElsetRec` | — |
+| `opsmode` | `char` | — |
 
 ```c
 void dpper ( double e3 , double ee2 , double peo , double pgho , double pho , double pinco , double plo , double se2 , double se3 , double sgh2 , double sgh3 , double sgh4 , double sh2 , double sh3 , double si2 , double si3 , double sl2 , double sl3 , double sl4 , double t , double xgh2 , double xgh3 , double xgh4 , double xh2 , double xh3 , double xi2 , double xi3 , double xl2 , double xl3 , double xl4 , double zmol , double zmos , char init , ElsetRec * rec , char opsmode )
@@ -82,10 +84,10 @@ Hoots, Шумахер и Гловер 2004 Валладо, Кроуфорд, Х�
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`dpper`](../orbit.lm2#L104):**
 
 ```lm2
-orbit\sgp4\dpper(e3 := input_e3; ee2 := input_ee2; peo := input_peo; pgho := input_pgho; pho := input_pho; pinco := input_pinco; plo := input_plo; se2 := input_se2; se3 := input_se3; sgh2 := input_sgh2; sgh3 := input_sgh3; sgh4 := input_sgh4; sh2 := input_sh2; sh3 := input_sh3; si2 := input_si2; si3 := input_si3; sl2 := input_sl2; sl3 := input_sl3; sl4 := input_sl4; t := input_t; xgh2 := input_xgh2; xgh3 := input_xgh3; xgh4 := input_xgh4; xh2 := input_xh2; xh3 := input_xh3; xi2 := input_xi2; xi3 := input_xi3; xl2 := input_xl2; xl3 := input_xl3; xl4 := input_xl4; zmol := input_zmol; zmos := input_zmos; init := input_init; rec := input_rec; opsmode := input_opsmode)
+orbit\sgp4\dpper(input_e3 input_ee2 input_peo input_pgho input_pho input_pinco input_plo input_se2 input_se3 input_sgh2 input_sgh3 input_sgh4 input_sh2 input_sh3 input_si2 input_si3 input_sl2 input_sl3 input_sl4 input_t input_xgh2 input_xgh3 input_xgh4 input_xh2 input_xh3 input_xi2 input_xi3 input_xl2 input_xl3 input_xl4 input_zmol input_zmos input_init input_rec input_opsmode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -98,16 +100,16 @@ orbit\sgp4\dpper(e3 := input_e3; ee2 := input_ee2; peo := input_peo; pgho := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `epoch` | `double` | Параметр исходного C-объявления. |
-| `ep` | `double` | Параметр исходного C-объявления. |
-| `argpp` | `double` | Параметр исходного C-объявления. |
-| `tc` | `double` | Параметр исходного C-объявления. |
-| `inclp` | `double` | Параметр исходного C-объявления. |
-| `nodep` | `double` | Параметр исходного C-объявления. |
-| `np` | `double` | Параметр исходного C-объявления. |
-| `rec` | `ElsetRec *` | Параметр исходного C-объявления. |
+| `epoch` | `double` | — |
+| `ep` | `double` | Eccentricity орбиты. |
+| `argpp` | `double` | Аргумент перигея. |
+| `tc` | `double` | — |
+| `inclp` | `double` | Inclination орбиты. |
+| `nodep` | `double` | Right ascension восходящего узла. |
+| `np` | `double` | Mean motion. |
+| `rec` | `@c.ElsetRec` | — |
 
 ```c
 void dscom ( double epoch , double ep , double argpp , double tc , double inclp , double nodep , double np , ElsetRec * rec )
@@ -180,15 +182,15 @@ hoots, Шумахер и Гловер 2004 Валладо, Кроуфорд, Х�
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`dscom`](../orbit.lm2#L128):**
 
 ```lm2
-orbit\sgp4\dscom(epoch := input_epoch; ep := input_ep; argpp := input_argpp; tc := input_tc; inclp := input_inclp; nodep := input_nodep; np := input_np; rec := input_rec)
+orbit\sgp4\dscom(input_epoch input_ep input_argpp input_tc input_inclp input_nodep input_np input_rec)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [SGP4.c:263](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L263) · [SGP4.h:260](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L260)
+Источник: [SGP4.c:263](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L263) · [SGP4.h:260](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L260) · [SGP4.c:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L276) · [SGP4.c:275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L275) · [SGP4.c:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L278) · [SGP4.c:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L279) · [SGP4.c:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L280)
 
 
 <a id="method-capi_fb4d76cc4ddbd5fc"></a>
@@ -196,11 +198,11 @@ orbit\sgp4\dscom(epoch := input_epoch; ep := input_ep; argpp := input_argpp; tc 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tc` | `double` | Параметр исходного C-объявления. |
-| `xpidot` | `double` | Параметр исходного C-объявления. |
-| `rec` | `ElsetRec *` | Параметр исходного C-объявления. |
+| `tc` | `double` | — |
+| `xpidot` | `double` | — |
+| `rec` | `@c.ElsetRec` | — |
 
 ```c
 void dsinit ( double tc , double xpidot , ElsetRec * rec )
@@ -233,10 +235,10 @@ hoots, Шумахер и Гловер 2004 Валладо, Кроуфорд, Х�
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`dsinit`](../orbit.lm2#L142):**
 
 ```lm2
-orbit\sgp4\dsinit(tc := input_tc; xpidot := input_xpidot; rec := input_rec)
+orbit\sgp4\dsinit(input_tc input_xpidot input_rec)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -249,10 +251,10 @@ orbit\sgp4\dsinit(tc := input_tc; xpidot := input_xpidot; rec := input_rec)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tc` | `double` | Параметр исходного C-объявления. |
-| `rec` | `ElsetRec *` | Параметр исходного C-объявления. |
+| `tc` | `double` | — |
+| `rec` | `@c.ElsetRec` | — |
 
 ```c
 void dspace ( double tc , ElsetRec * rec )
@@ -287,10 +289,10 @@ hoots, Шумахер и Гловер 2004 Валладо, Кроуфорд, Х�
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`dspace`](../orbit.lm2#L165):**
 
 ```lm2
-orbit\sgp4\dspace(tc := input_tc; rec := input_rec)
+orbit\sgp4\dspace(input_tc input_rec)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -303,12 +305,12 @@ orbit\sgp4\dspace(tc := input_tc; rec := input_rec)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tle` | `TLE *` | Параметр исходного C-объявления. |
-| `minutesAfterEpoch` | `double` | Параметр исходного C-объявления. |
-| `r` | `double [ 3 ]` | Параметр исходного C-объявления. |
-| `v` | `double [ 3 ]` | Параметр исходного C-объявления. |
+| `tle` | `@c.TLE` | — |
+| `minutesAfterEpoch` | `double` | — |
+| `r` | `c.lmx_orbits_sgp4_double_3_a5a19cfc72` | — |
+| `v` | `c.lmx_orbits_sgp4_double_3_a5a19cfc72` | — |
 
 ```c
 void getRV ( TLE * tle , double minutesAfterEpoch , double r [ 3 ] , double v [ 3 ] )
@@ -316,10 +318,10 @@ void getRV ( TLE * tle , double minutesAfterEpoch , double r [ 3 ] , double v [ 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`getRV`](../orbit.lm2#L260):**
 
 ```lm2
-orbit\sgp4\getRV(tle := input_tle; minutesAfterEpoch := input_minutesAfterEpoch; r := input_r; v := input_v)
+orbit\sgp4\getRV(input_tle input_minutesAfterEpoch input_r input_v)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -334,12 +336,12 @@ orbit\sgp4\getRV(tle := input_tle; minutesAfterEpoch := input_minutesAfterEpoch;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tle` | `TLE *` | Параметр исходного C-объявления. |
-| `millisSince1970` | `long` | Параметр исходного C-объявления. |
-| `r` | `double [ 3 ]` | Параметр исходного C-объявления. |
-| `v` | `double [ 3 ]` | Параметр исходного C-объявления. |
+| `tle` | `@c.TLE` | — |
+| `millisSince1970` | `c.long` | — |
+| `r` | `c.lmx_orbits_sgp4_double_3_a5a19cfc72` | — |
+| `v` | `c.lmx_orbits_sgp4_double_3_a5a19cfc72` | — |
 
 ```c
 void getRVForDate ( TLE * tle , long millisSince1970 , double r [ 3 ] , double v [ 3 ] )
@@ -347,10 +349,10 @@ void getRVForDate ( TLE * tle , long millisSince1970 , double r [ 3 ] , double v
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`getRVForDate`](../orbit.lm2#L245):**
 
 ```lm2
-orbit\sgp4\getRVForDate(tle := input_tle; millisSince1970 := input_millisSince1970; r := input_r; v := input_v)
+orbit\sgp4\getRVForDate(input_tle input_millisSince1970 input_r input_v)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -365,10 +367,10 @@ orbit\sgp4\getRVForDate(tle := input_tle; millisSince1970 := input_millisSince19
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `whichconst` | `int` | Параметр исходного C-объявления. |
-| `rec` | `ElsetRec *` | Параметр исходного C-объявления. |
+| `whichconst` | `int` | Набор констант: wgs72old, wgs72 или wgs84. |
+| `rec` | `@c.ElsetRec` | — |
 
 ```c
 void getgravconst ( int whichconst , ElsetRec * rec )
@@ -399,15 +401,15 @@ tumin - минуты в одной единице времени mu - грави
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`getgravconst`](../orbit.lm2#L201):**
 
 ```lm2
-orbit\sgp4\getgravconst(whichconst := input_whichconst; rec := input_rec)
+orbit\sgp4\getgravconst(input_whichconst input_rec)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [SGP4.c:1829](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1829) · [SGP4.h:273](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L273)
+Источник: [SGP4.c:1829](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1829) · [SGP4.h:273](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L273) · [SGP4.c:1839](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1839)
 
 
 <a id="method-capi_321d925afa0ec545"></a>
@@ -415,9 +417,9 @@ orbit\sgp4\getgravconst(whichconst := input_whichconst; rec := input_rec)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `jdut1` | `double` | Параметр исходного C-объявления. |
+| `jdut1` | `double` | Julian Date в шкале UT1, в днях от epoch в 4713 году до н. э. |
 
 ```c
 double gstime ( double jdut1 )
@@ -456,15 +458,15 @@ orbit\sgp4\gstime(2451545.0)
 
 Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 4.894961212823059. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`gstime`](../orbit.lm2#L13):**
 
 ```lm2
-orbit\sgp4\gstime(jdut1 := input_jdut1)
+orbit\sgp4\gstime(input_jdut1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [SGP4.c:1902](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1902) · [SGP4.h:275](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L275)
+Источник: [SGP4.c:1902](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1902) · [SGP4.h:275](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L275) · [SGP4.c:1911](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1911)
 
 
 <a id="method-capi_c8c3fa1d86f6a2b3"></a>
@@ -472,10 +474,10 @@ orbit\sgp4\gstime(jdut1 := input_jdut1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `epoch` | `double` | Параметр исходного C-объявления. |
-| `rec` | `ElsetRec *` | Параметр исходного C-объявления. |
+| `epoch` | `double` | Epoch time, в днях от 0 января 1950 года, 00:00. |
+| `rec` | `@c.ElsetRec` | — |
 
 ```c
 void initl ( double epoch , ElsetRec * rec )
@@ -511,15 +513,15 @@ hoots, Шумахер и Гловер 2004 Валладо, Кроуфорд, Х�
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`initl`](../orbit.lm2#L154):**
 
 ```lm2
-orbit\sgp4\initl(epoch := input_epoch; rec := input_rec)
+orbit\sgp4\initl(input_epoch input_rec)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [SGP4.c:1013](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1013) · [SGP4.h:267](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L267)
+Источник: [SGP4.c:1013](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1013) · [SGP4.h:267](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L267) · [SGP4.c:1027](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1027)
 
 
 <a id="method-capi_66143cc0ee8ca1e7"></a>
@@ -527,16 +529,16 @@ orbit\sgp4\initl(epoch := input_epoch; rec := input_rec)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `year` | `int` | Параметр исходного C-объявления. |
-| `mon` | `int` | Параметр исходного C-объявления. |
-| `day` | `int` | Параметр исходного C-объявления. |
-| `hr` | `int` | Параметр исходного C-объявления. |
-| `minute` | `int` | Параметр исходного C-объявления. |
-| `sec` | `double` | Параметр исходного C-объявления. |
-| `jd` | `double *` | Параметр исходного C-объявления. |
-| `jdfrac` | `double *` | Параметр исходного C-объявления. |
+| `year` | `int` | Год: от 1900 до 2100. |
+| `mon` | `int` | Месяц: от 1 до 12. |
+| `day` | `int` | День месяца: от 1 до 28, 29, 30 или 31. |
+| `hr` | `int` | Час universal time: от 0 до 23. |
+| `minute` | `int` | — |
+| `sec` | `double` | Секунды universal time: от 0.0 до 59.999. |
+| `jd` | `@double` | Целая часть Julian Date, в днях от начала Julian calendar epoch в 4713 году до н. э. |
+| `jdfrac` | `@double` | Дробная часть суток Julian Date, отсчитываемой от epoch в 4713 году до н. э. |
 
 ```c
 void jday ( int year , int mon , int day , int hr , int minute , double sec , double * jd , double * jdfrac )
@@ -575,15 +577,15 @@ jd — дни юлианской даты от 4713 до н. э. jdfrac — до
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`jday`](../orbit.lm2#L189):**
 
 ```lm2
-orbit\sgp4\jday(year := input_year; mon := input_mon; day := input_day; hr := input_hr; minute := input_minute; sec := input_sec; jd := input_jd; jdfrac := input_jdfrac)
+orbit\sgp4\jday(input_year input_mon input_day input_hr input_minute input_sec input_jd input_jdfrac)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [SGP4.c:1944](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1944) · [SGP4.h:277](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L277)
+Источник: [SGP4.c:1944](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1944) · [SGP4.h:277](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L277) · [SGP4.c:1958](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1958) · [SGP4.c:1959](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1959) · [SGP4.c:1964](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1964) · [SGP4.c:1965](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1965) · [SGP4.c:1957](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1957) · [SGP4.c:1961](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1961) · [SGP4.c:1956](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1956)
 
 
 <a id="method-capi_0a7762e8915ff483"></a>
@@ -591,10 +593,10 @@ orbit\sgp4\jday(year := input_year; mon := input_mon; day := input_day; hr := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rec` | `ElsetRec *` | Параметр исходного C-объявления. |
-| `str` | `char *` | Параметр исходного C-объявления. |
+| `rec` | `@c.ElsetRec` | — |
+| `str` | `@char` | — |
 
 ```c
 long parseEpoch ( ElsetRec * rec , char * str )
@@ -602,10 +604,10 @@ long parseEpoch ( ElsetRec * rec , char * str )
 
 **Native result:** `long`.
 
-**Форма вызова:**
+**Форма вызова [`parseEpoch`](../orbit.lm2#L230):**
 
 ```lm2
-orbit\sgp4\parseEpoch(rec := input_rec; str := input_str)
+orbit\sgp4\parseEpoch(input_rec input_str)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -620,11 +622,11 @@ orbit\sgp4\parseEpoch(rec := input_rec; str := input_str)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tle` | `TLE *` | Параметр исходного C-объявления. |
-| `line1` | `char *` | Параметр исходного C-объявления. |
-| `line2` | `char *` | Параметр исходного C-объявления. |
+| `tle` | `@c.TLE` | — |
+| `line1` | `@char` | — |
+| `line2` | `@char` | — |
 
 ```c
 void parseLines ( TLE * tle , char * line1 , char * line2 )
@@ -632,10 +634,10 @@ void parseLines ( TLE * tle , char * line1 , char * line2 )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`parseLines`](../orbit.lm2#L273):**
 
 ```lm2
-orbit\sgp4\parseLines(tle := input_tle; line1 := input_line1; line2 := input_line2)
+orbit\sgp4\parseLines(input_tle input_line1 input_line2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -650,12 +652,12 @@ orbit\sgp4\parseLines(tle := input_tle; line1 := input_line1; line2 := input_lin
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `satrec` | `ElsetRec *` | Параметр исходного C-объявления. |
-| `tsince` | `double` | Параметр исходного C-объявления. |
-| `r` | `double *` | Параметр исходного C-объявления. |
-| `v` | `double *` | Параметр исходного C-объявления. |
+| `satrec` | `@c.ElsetRec` | Структура, инициализированная вызовом sgp4init(). |
+| `tsince` | `double` | Время с epoch, в минутах. |
+| `r` | `@double` | Position vector, в km. |
+| `v` | `@double` | Velocity, в km/sec. |
 
 ```c
 bool sgp4 ( ElsetRec * satrec , double tsince , double * r , double * v )
@@ -695,15 +697,15 @@ hoots, Шумахер и Гловер 2004 Валладо, Кроуфорд, Х�
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`sgp4`](../orbit.lm2#L218):**
 
 ```lm2
-orbit\sgp4\sgp4(satrec := input_satrec; tsince := input_tsince; r := input_r; v := input_v)
+orbit\sgp4\sgp4(input_satrec input_tsince input_r input_v)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [SGP4.c:1456](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1456) · [SGP4.h:271](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L271)
+Источник: [SGP4.c:1456](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1456) · [SGP4.h:271](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L271) · [SGP4.c:1473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1473) · [SGP4.c:1469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1469) · [SGP4.c:1470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1470) · [SGP4.c:1474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1474)
 
 
 <a id="method-capi_e57a6d2055f8f964"></a>
@@ -711,10 +713,10 @@ orbit\sgp4\sgp4(satrec := input_satrec; tsince := input_tsince; r := input_r; v 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opsmode` | `char` | Параметр исходного C-объявления. |
-| `satrec` | `ElsetRec *` | Параметр исходного C-объявления. |
+| `opsmode` | `char` | Режим работы: a — AFSPC, i — improved. |
+| `satrec` | `@c.ElsetRec` | Общие значения для последующих вызовов. |
 
 ```c
 bool sgp4init ( char opsmode , ElsetRec * satrec )
@@ -800,12 +802,12 @@ hoots, Шумахер и Гловер 2004 Валладо, Кроуфорд, Х�
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`sgp4init`](../orbit.lm2#L26):**
 
 ```lm2
-orbit\sgp4\sgp4init(opsmode := input_opsmode; satrec := input_satrec)
+orbit\sgp4\sgp4init(input_opsmode input_satrec)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [SGP4.c:1129](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1129) · [SGP4.h:269](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L269)
+Источник: [SGP4.c:1129](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1129) · [SGP4.h:269](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L269) · [SGP4.c:1138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1138) · [SGP4.c:1151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1151)

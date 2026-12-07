@@ -32,10 +32,10 @@ Registration defines the observed sources; waiting returns ready events.
 
   Poll the descriptors in the poll structure The number of descriptors signalled is returned in the third argument. This is a blocking call, and it will not return until either a descriptor has been signalled or the timeout has expired. The rtnevents field in the apr_pollfd_t array will only be filled- in if the return value is APR_SUCCESS.
 
-  **Call shape:**
+  **Call shape [`apr_poll`](../../docs/core_catalog/bindings/net.lm2#L7533):**
 
   ```lm2
-  net\event\apr\poll(aprset := input_aprset; numsock := input_numsock; nsds := input_nsds; timeout := input_timeout)
+  net\event\apr\poll(input_aprset input_numsock input_nsds input_timeout)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -48,7 +48,7 @@ Registration defines the observed sources; waiting returns ready events.
 
   Return a printable representation of the default pollset method (APR_POLLSET_DEFAULT).
 
-  **Call shape:**
+  **Call shape [`apr_poll_method_defname`](../../docs/core_catalog/bindings/net.lm2#L7676):**
 
   ```lm2
   net\event\apr\poll_method_defname()
@@ -64,10 +64,10 @@ Registration defines the observed sources; waiting returns ready events.
 
   Add a socket or file descriptor to a pollcb If you set client_data in the descriptor, that value will be returned in the client_data field whenever this descriptor is signalled in apr_pollcb_poll(). Unlike the apr_pollset API, the descriptor is not copied, and users must retain the memory used by descriptor, as the same pointer will be returned to them from apr_pollcb_poll. Do not add the same socket or file descriptor to the same pollcb multiple times, even if the requested events differ for the different calls to apr_pollcb_add(). If the events of interest for a descriptor change, you must first remove the descriptor from the pollcb with apr_pollcb_remove(), then add it again specifying all requested events.
 
-  **Call shape:**
+  **Call shape [`apr_pollcb_add`](../../docs/core_catalog/bindings/net.lm2#L7502):**
 
   ```lm2
-  net\event\apr\pollcb_add(pollcb := input_pollcb; descriptor := input_descriptor)
+  net\event\apr\pollcb_add(input_pollcb input_descriptor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -80,10 +80,10 @@ Registration defines the observed sources; waiting returns ready events.
 
   Set up a pollcb object If flags contains APR_POLLSET_WAKEABLE, then a pollcb is created with an additional internal pipe object used for the apr_pollcb_wakeup() call. The actual size of pollcb is in that case `size` + 1. Pollcb is only supported on some platforms; the apr_pollcb_create() call will fail with APR_ENOTIMPL on platforms where it is not supported.
 
-  **Call shape:**
+  **Call shape [`apr_pollcb_create`](../../docs/core_catalog/bindings/net.lm2#L7623):**
 
   ```lm2
-  net\event\apr\pollcb_create(pollcb := input_pollcb; size := input_size; p := input_p; flags := input_flags)
+  net\event\apr\pollcb_create(input_pollcb input_size input_p input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -96,10 +96,10 @@ Registration defines the observed sources; waiting returns ready events.
 
   Set up a pollcb object If flags contains APR_POLLSET_WAKEABLE, then a pollcb is created with an additional internal pipe object used for the apr_pollcb_wakeup() call. The actual size of pollcb is in that case `size` + 1. Pollcb is only supported on some platforms; the apr_pollcb_create_ex() call will fail with APR_ENOTIMPL on platforms where it is not supported.
 
-  **Call shape:**
+  **Call shape [`apr_pollcb_create_ex`](../../docs/core_catalog/bindings/net.lm2#L7603):**
 
   ```lm2
-  net\event\apr\pollcb_create_ex(pollcb := input_pollcb; size := input_size; p := input_p; flags := input_flags; method := input_method)
+  net\event\apr\pollcb_create_ex(input_pollcb input_size input_p input_flags input_method)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -112,10 +112,10 @@ Registration defines the observed sources; waiting returns ready events.
 
   Return a printable representation of the pollcb method.
 
-  **Call shape:**
+  **Call shape [`apr_pollcb_method_name`](../../docs/core_catalog/bindings/net.lm2#L7698):**
 
   ```lm2
-  net\event\apr\pollcb_method_name(pollcb := input_pollcb)
+  net\event\apr\pollcb_method_name(input_pollcb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -128,10 +128,10 @@ Registration defines the observed sources; waiting returns ready events.
 
   Block for activity on the descriptor(s) in a pollcb Multiple signalled conditions for the same descriptor may be reported in one or more calls to the callback function, depending on the implementation. APR_EINTR will be returned if the pollset has been created with APR_POLLSET_WAKEABLE and apr_pollcb_wakeup() has been called while waiting for activity.
 
-  **Call shape:**
+  **Call shape [`apr_pollcb_poll`](../../docs/core_catalog/bindings/net.lm2#L7486):**
 
   ```lm2
-  net\event\apr\pollcb_poll(pollcb := input_pollcb; timeout := input_timeout; func := input_func; baton := input_baton)
+  net\event\apr\pollcb_poll(input_pollcb input_timeout input_func input_baton)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -144,10 +144,10 @@ Registration defines the observed sources; waiting returns ready events.
 
   Remove a descriptor from a pollcb If the descriptor is not found, APR_NOTFOUND is returned. apr_pollcb_remove() cannot be used to remove a subset of requested events for a descriptor. The reqevents field in the apr_pollfd_t parameter must contain the same value when removing as when adding.
 
-  **Call shape:**
+  **Call shape [`apr_pollcb_remove`](../../docs/core_catalog/bindings/net.lm2#L7511):**
 
   ```lm2
-  net\event\apr\pollcb_remove(pollcb := input_pollcb; descriptor := input_descriptor)
+  net\event\apr\pollcb_remove(input_pollcb input_descriptor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -160,10 +160,10 @@ Registration defines the observed sources; waiting returns ready events.
 
   Interrupt the blocked apr_pollcb_poll() call. If the pollcb was not created with APR_POLLSET_WAKEABLE the return value is APR_EINIT.
 
-  **Call shape:**
+  **Call shape [`apr_pollcb_wakeup`](../../docs/core_catalog/bindings/net.lm2#L7688):**
 
   ```lm2
-  net\event\apr\pollcb_wakeup(pollcb := input_pollcb)
+  net\event\apr\pollcb_wakeup(input_pollcb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -176,10 +176,10 @@ Registration defines the observed sources; waiting returns ready events.
 
   Add a socket or file descriptor to a pollset If you set client_data in the descriptor, that value will be returned in the client_data field whenever this descriptor is signalled in apr_pollset_poll(). If the pollset has been created with APR_POLLSET_THREADSAFE and thread T1 is blocked in a call to apr_pollset_poll() for this same pollset that is being modified via apr_pollset_add() in thread T2, the currently executing apr_pollset_poll() call in T1 will either: (1) automatically include the newly added descriptor in the set of descriptors it is watching or (2) return immediately with APR_EINTR. Option (1) is recommended, but option (2) is allowed for implementations where option (1) is impossible or impractical. If the pollset has been created with APR_POLLSET_NOCOPY, the apr_pollfd_t structure referenced by descriptor will not be copied and must have a lifetime at least as long as the pollset. Do not add the same socket or file descriptor to the same pollset multiple times, even if the requested events differ for the different calls to apr_pollset_add(). If the events of interest for a descriptor change, you must first remove the descriptor from the pollset with apr_pollset_remove(), then add it again specifying all requested events.
 
-  **Call shape:**
+  **Call shape [`apr_pollset_add`](../../docs/core_catalog/bindings/net.lm2#L7571):**
 
   ```lm2
-  net\event\apr\pollset_add(pollset := input_pollset; descriptor := input_descriptor)
+  net\event\apr\pollset_add(input_pollset input_descriptor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -192,10 +192,10 @@ Registration defines the observed sources; waiting returns ready events.
 
   Set up a pollset object If flags contains APR_POLLSET_THREADSAFE, then a pollset is created on which it is safe to make concurrent calls to apr_pollset_add(), apr_pollset_remove() and apr_pollset_poll() from separate threads. This feature is only supported on some platforms; the apr_pollset_create() call will fail with APR_ENOTIMPL on platforms where it is not supported. If flags contains APR_POLLSET_WAKEABLE, then a pollset is created with an additional internal pipe object used for the apr_pollset_wakeup() call. The actual size of pollset is in that case `size` + 1. This feature is only supported on some platforms; the apr_pollset_create() call will fail with APR_ENOTIMPL on platforms where it is not supported. If flags contains APR_POLLSET_NOCOPY, then the apr_pollfd_t structures passed to apr_pollset_add() are not copied and must have a lifetime at least as long as the pollset. Some poll methods (including APR_POLLSET_KQUEUE, APR_POLLSET_PORT, and APR_POLLSET_EPOLL) do not have a fixed limit on the size of the pollset. For these methods, the size parameter controls the maximum number of descriptors that will be returned by a single call to apr_pollset_poll().
 
-  **Call shape:**
+  **Call shape [`apr_pollset_create`](../../docs/core_catalog/bindings/net.lm2#L7666):**
 
   ```lm2
-  net\event\apr\pollset_create(pollset := input_pollset; size := input_size; p := input_p; flags := input_flags)
+  net\event\apr\pollset_create(input_pollset input_size input_p input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -208,10 +208,10 @@ Registration defines the observed sources; waiting returns ready events.
 
   Set up a pollset object If flags contains APR_POLLSET_THREADSAFE, then a pollset is created on which it is safe to make concurrent calls to apr_pollset_add(), apr_pollset_remove() and apr_pollset_poll() from separate threads. This feature is only supported on some platforms; the apr_pollset_create_ex() call will fail with APR_ENOTIMPL on platforms where it is not supported. If flags contains APR_POLLSET_WAKEABLE, then a pollset is created with additional internal pipe object used for the apr_pollset_wakeup() call. The actual size of pollset is in that case size + 1. This feature is only supported on some platforms; the apr_pollset_create_ex() call will fail with APR_ENOTIMPL on platforms where it is not supported. If flags contains APR_POLLSET_NOCOPY, then the apr_pollfd_t structures passed to apr_pollset_add() are not copied and must have a lifetime at least as long as the pollset. Some poll methods (including APR_POLLSET_KQUEUE, APR_POLLSET_PORT, and APR_POLLSET_EPOLL) do not have a fixed limit on the size of the pollset. For these methods, the size parameter controls the maximum number of descriptors that will be returned by a single call to apr_pollset_poll().
 
-  **Call shape:**
+  **Call shape [`apr_pollset_create_ex`](../../docs/core_catalog/bindings/net.lm2#L7646):**
 
   ```lm2
-  net\event\apr\pollset_create_ex(pollset := input_pollset; size := input_size; p := input_p; flags := input_flags; method := input_method)
+  net\event\apr\pollset_create_ex(input_pollset input_size input_p input_flags input_method)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -224,10 +224,10 @@ Registration defines the observed sources; waiting returns ready events.
 
   Destroy a pollset object
 
-  **Call shape:**
+  **Call shape [`apr_pollset_destroy`](../../docs/core_catalog/bindings/net.lm2#L7709):**
 
   ```lm2
-  net\event\apr\pollset_destroy(pollset := input_pollset)
+  net\event\apr\pollset_destroy(input_pollset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -240,10 +240,10 @@ Registration defines the observed sources; waiting returns ready events.
 
   Return a printable representation of the pollset method.
 
-  **Call shape:**
+  **Call shape [`apr_pollset_method_name`](../../docs/core_catalog/bindings/net.lm2#L7726):**
 
   ```lm2
-  net\event\apr\pollset_method_name(pollset := input_pollset)
+  net\event\apr\pollset_method_name(input_pollset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -256,10 +256,10 @@ Registration defines the observed sources; waiting returns ready events.
 
   Block for activity on the descriptor(s) in a pollset APR_EINTR will be returned if the pollset has been created with APR_POLLSET_WAKEABLE, apr_pollset_wakeup() has been called while waiting for activity, and there were no signalled descriptors at the time of the wakeup call. Multiple signalled conditions for the same descriptor may be reported in one or more returned apr_pollfd_t structures, depending on the implementation.
 
-  **Call shape:**
+  **Call shape [`apr_pollset_poll`](../../docs/core_catalog/bindings/net.lm2#L7555):**
 
   ```lm2
-  net\event\apr\pollset_poll(pollset := input_pollset; timeout := input_timeout; num := input_num; descriptors := input_descriptors)
+  net\event\apr\pollset_poll(input_pollset input_timeout input_num input_descriptors)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -272,10 +272,10 @@ Registration defines the observed sources; waiting returns ready events.
 
   Remove a descriptor from a pollset If the descriptor is not found, APR_NOTFOUND is returned. If the pollset has been created with APR_POLLSET_THREADSAFE and thread T1 is blocked in a call to apr_pollset_poll() for this same pollset that is being modified via apr_pollset_remove() in thread T2, the currently executing apr_pollset_poll() call in T1 will either: (1) automatically exclude the newly added descriptor in the set of descriptors it is watching or (2) return immediately with APR_EINTR. Option (1) is recommended, but option (2) is allowed for implementations where option (1) is impossible or impractical. apr_pollset_remove() cannot be used to remove a subset of requested events for a descriptor. The reqevents field in the apr_pollfd_t parameter must contain the same value when removing as when adding.
 
-  **Call shape:**
+  **Call shape [`apr_pollset_remove`](../../docs/core_catalog/bindings/net.lm2#L7581):**
 
   ```lm2
-  net\event\apr\pollset_remove(pollset := input_pollset; descriptor := input_descriptor)
+  net\event\apr\pollset_remove(input_pollset input_descriptor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -288,10 +288,10 @@ Registration defines the observed sources; waiting returns ready events.
 
   Interrupt the blocked apr_pollset_poll() call. If the pollset was not created with APR_POLLSET_WAKEABLE the return value is APR_EINIT.
 
-  **Call shape:**
+  **Call shape [`apr_pollset_wakeup`](../../docs/core_catalog/bindings/net.lm2#L7716):**
 
   ```lm2
-  net\event\apr\pollset_wakeup(pollset := input_pollset)
+  net\event\apr\pollset_wakeup(input_pollset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -316,10 +316,10 @@ An event associates a source with a handler and the base that services it.
 
   Make an event active.
 
-  **Call shape:**
+  **Call shape [`event_active`](../../docs/core_catalog/bindings/net.lm2#L11469):**
 
   ```lm2
-  net\event\libevent\active(ev := input_ev; res := input_res; ncalls := input_ncalls)
+  net\event\libevent\active(input_ev input_res input_ncalls)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -334,10 +334,10 @@ An event associates a source with a handler and the base that services it.
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape:**
+  **Call shape [`event_add`](../../docs/core_catalog/bindings/net.lm2#L11441):**
 
   ```lm2
-  net\event\libevent\add(ev := input_ev; timeout := input_timeout)
+  net\event\libevent\add(input_ev input_timeout)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -352,10 +352,10 @@ An event associates a source with a handler and the base that services it.
 
   **Result:** 0 if success, or -1 on invalid arguments.
 
-  **Call shape:**
+  **Call shape [`event_assign`](../../docs/core_catalog/bindings/net.lm2#L11427):**
 
   ```lm2
-  net\event\libevent\assign(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6)
+  net\event\libevent\assign(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -370,10 +370,10 @@ An event associates a source with a handler and the base that services it.
 
   **Result:** 0 on success, -1 on failure.
 
-  **Call shape:**
+  **Call shape [`event_config_avoid_method`](../../docs/core_catalog/bindings/net.lm2#L11931):**
 
   ```lm2
-  net\event\libevent\config_avoid_method(cfg := input_cfg; method := input_method)
+  net\event\libevent\config_avoid_method(input_cfg input_method)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -386,10 +386,10 @@ An event associates a source with a handler and the base that services it.
 
   Deallocates all memory associated with an event configuration object
 
-  **Call shape:**
+  **Call shape [`event_config_free`](../../docs/core_catalog/bindings/net.lm2#L8899):**
 
   ```lm2
-  net\event\libevent\config_free(cfg := input_cfg)
+  net\event\libevent\config_free(input_cfg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -405,7 +405,7 @@ An event associates a source with a handler and the base that services it.
   **Result:** an event_config object that can be used to store configuration, or
   NULL if an error is encountered.
 
-  **Call shape:**
+  **Call shape [`event_config_new`](../../docs/core_catalog/bindings/net.lm2#L13328):**
 
   ```lm2
   net\event\libevent\config_new()
@@ -423,10 +423,10 @@ An event associates a source with a handler and the base that services it.
 
   **Result:** 0 on success, -1 on failure.
 
-  **Call shape:**
+  **Call shape [`event_config_require_features`](../../docs/core_catalog/bindings/net.lm2#L11985):**
 
   ```lm2
-  net\event\libevent\config_require_features(cfg := input_cfg; feature := input_feature)
+  net\event\libevent\config_require_features(input_cfg input_feature)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -439,10 +439,10 @@ An event associates a source with a handler and the base that services it.
 
   Sets one or more flags to configure what parts of the eventual event_base will be initialized, and how they'll work.
 
-  **Call shape:**
+  **Call shape [`event_config_set_flag`](../../docs/core_catalog/bindings/net.lm2#L11998):**
 
   ```lm2
-  net\event\libevent\config_set_flag(cfg := input_cfg; flag := input_flag)
+  net\event\libevent\config_set_flag(input_cfg input_flag)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -457,10 +457,10 @@ An event associates a source with a handler and the base that services it.
 
   **Result:** 0 on success, -1 on failure.
 
-  **Call shape:**
+  **Call shape [`event_config_set_max_dispatch_interval`](../../docs/core_catalog/bindings/net.lm2#L11956):**
 
   ```lm2
-  net\event\libevent\config_set_max_dispatch_interval(cfg := input_cfg; max_interval := input_max_interval; max_callbacks := input_max_callbacks; min_priority := input_min_priority)
+  net\event\libevent\config_set_max_dispatch_interval(input_cfg input_max_interval input_max_callbacks input_min_priority)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -475,10 +475,10 @@ An event associates a source with a handler and the base that services it.
 
   **Result:** 0 on success, -1 on failure.
 
-  **Call shape:**
+  **Call shape [`event_config_set_num_cpus_hint`](../../docs/core_catalog/bindings/net.lm2#L11971):**
 
   ```lm2
-  net\event\libevent\config_set_num_cpus_hint(cfg := input_cfg; cpus := input_cpus)
+  net\event\libevent\config_set_num_cpus_hint(input_cfg input_cpus)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -491,10 +491,10 @@ An event associates a source with a handler and the base that services it.
 
   When debugging mode is enabled, informs Libevent that an event should no longer be considered as assigned. When debugging mode is not enabled, does nothing.
 
-  **Call shape:**
+  **Call shape [`event_debug_unassign`](../../docs/core_catalog/bindings/net.lm2#L8734):**
 
   ```lm2
-  net\event\libevent\debug_unassign(arg1 := input_arg1)
+  net\event\libevent\debug_unassign(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -509,10 +509,10 @@ An event associates a source with a handler and the base that services it.
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape:**
+  **Call shape [`event_del`](../../docs/core_catalog/bindings/net.lm2#L8724):**
 
   ```lm2
-  net\event\libevent\del(arg1 := input_arg1)
+  net\event\libevent\del(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -525,10 +525,10 @@ An event associates a source with a handler and the base that services it.
 
   As event_del(), but always blocks while the event's callback is running in another thread, even if the event was constructed with the EV_FINALIZE flag.
 
-  **Call shape:**
+  **Call shape [`event_del_block`](../../docs/core_catalog/bindings/net.lm2#L8751):**
 
   ```lm2
-  net\event\libevent\del_block(ev := input_ev)
+  net\event\libevent\del_block(input_ev)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -541,10 +541,10 @@ An event associates a source with a handler and the base that services it.
 
   As event_del(), but never blocks while the event's callback is running in another thread, even if the event was constructed without the EV_FINALIZE flag.
 
-  **Call shape:**
+  **Call shape [`event_del_noblock`](../../docs/core_catalog/bindings/net.lm2#L8758):**
 
   ```lm2
-  net\event\libevent\del_noblock(ev := input_ev)
+  net\event\libevent\del_noblock(input_ev)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -557,7 +557,7 @@ An event associates a source with a handler and the base that services it.
 
   Loop to process events.
 
-  **Call shape:**
+  **Call shape [`event_dispatch`](../../docs/core_catalog/bindings/net.lm2#L13357):**
 
   ```lm2
   net\event\libevent\dispatch()
@@ -573,10 +573,10 @@ An event associates a source with a handler and the base that services it.
 
   Turn on debugging logs and have them sent to the default log handler.
 
-  **Call shape:**
+  **Call shape [`event_enable_debug_logging`](../../docs/core_catalog/bindings/net.lm2#L7772):**
 
   ```lm2
-  net\event\libevent\enable_debug_logging(which := input_which)
+  net\event\libevent\enable_debug_logging(input_which)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -589,7 +589,7 @@ An event associates a source with a handler and the base that services it.
 
   Enable some relatively expensive debugging checks in Libevent that would normally be turned off. Generally, these checks cause code that would otherwise crash mysteriously to fail earlier with an assertion failure. Note that this method MUST be called before any events or event_bases have been created.
 
-  **Call shape:**
+  **Call shape [`event_enable_debug_mode`](../../docs/core_catalog/bindings/net.lm2#L13447):**
 
   ```lm2
   net\event\libevent\enable_debug_mode()
@@ -603,10 +603,10 @@ An event associates a source with a handler and the base that services it.
 
 - [`net\event\finalize`](../../docs/core_catalog/bindings/net.lm2#L13239)
 
-  **Call shape:**
+  **Call shape [`event_finalize`](../../docs/core_catalog/bindings/net.lm2#L13239):**
 
   ```lm2
-  net\event\libevent\finalize(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  net\event\libevent\finalize(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -619,10 +619,10 @@ An event associates a source with a handler and the base that services it.
 
   Deallocate a struct event * returned by event_new().
 
-  **Call shape:**
+  **Call shape [`event_free`](../../docs/core_catalog/bindings/net.lm2#L8740):**
 
   ```lm2
-  net\event\libevent\free(arg1 := input_arg1)
+  net\event\libevent\free(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -633,10 +633,10 @@ An event associates a source with a handler and the base that services it.
 
 - [`net\event\free_finalize`](../../docs/core_catalog/bindings/net.lm2#L13246)
 
-  **Call shape:**
+  **Call shape [`event_free_finalize`](../../docs/core_catalog/bindings/net.lm2#L13246):**
 
   ```lm2
-  net\event\libevent\free_finalize(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  net\event\libevent\free_finalize(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -649,10 +649,10 @@ An event associates a source with a handler and the base that services it.
 
   Extract _all_ of arguments given to construct a given event. The event_base is copied into *base_out, the fd is copied into *fd_out, and so on.
 
-  **Call shape:**
+  **Call shape [`event_get_assignment`](../../docs/core_catalog/bindings/net.lm2#L9598):**
 
   ```lm2
-  net\event\libevent\get_assignment(event := input_event; base_out := input_base_out; fd_out := input_fd_out; events_out := input_events_out; callback_out := input_callback_out; arg_out := input_arg_out)
+  net\event\libevent\get_assignment(input_event input_base_out input_fd_out input_events_out input_callback_out input_arg_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -665,10 +665,10 @@ An event associates a source with a handler and the base that services it.
 
   Get the event_base associated with an event.
 
-  **Call shape:**
+  **Call shape [`event_get_base`](../../docs/core_catalog/bindings/net.lm2#L8040):**
 
   ```lm2
-  net\event\libevent\get_base(ev := input_ev)
+  net\event\libevent\get_base(input_ev)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -681,10 +681,10 @@ An event associates a source with a handler and the base that services it.
 
   Return the callback assigned to an event.
 
-  **Call shape:**
+  **Call shape [`event_get_callback`](../../docs/core_catalog/bindings/net.lm2#L8020):**
 
   ```lm2
-  net\event\libevent\get_callback(ev := input_ev)
+  net\event\libevent\get_callback(input_ev)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -697,10 +697,10 @@ An event associates a source with a handler and the base that services it.
 
   Return the callback argument assigned to an event.
 
-  **Call shape:**
+  **Call shape [`event_get_callback_arg`](../../docs/core_catalog/bindings/net.lm2#L8077):**
 
   ```lm2
-  net\event\libevent\get_callback_arg(ev := input_ev)
+  net\event\libevent\get_callback_arg(input_ev)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -713,10 +713,10 @@ An event associates a source with a handler and the base that services it.
 
   Return the events (EV_READ, EV_WRITE, etc) assigned to an event.
 
-  **Call shape:**
+  **Call shape [`event_get_events`](../../docs/core_catalog/bindings/net.lm2#L8050):**
 
   ```lm2
-  net\event\libevent\get_events(ev := input_ev)
+  net\event\libevent\get_events(input_ev)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -729,10 +729,10 @@ An event associates a source with a handler and the base that services it.
 
   Get the socket or signal assigned to an event, or -1 if the event has no socket.
 
-  **Call shape:**
+  **Call shape [`event_get_fd`](../../docs/core_catalog/bindings/net.lm2#L8030):**
 
   ```lm2
-  net\event\libevent\get_fd(ev := input_ev)
+  net\event\libevent\get_fd(input_ev)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -745,7 +745,7 @@ An event associates a source with a handler and the base that services it.
 
   Get the kernel event notification mechanism used by Libevent.
 
-  **Call shape:**
+  **Call shape [`event_get_method`](../../docs/core_catalog/bindings/net.lm2#L13265):**
 
   ```lm2
   net\event\libevent\get_method()
@@ -761,10 +761,10 @@ An event associates a source with a handler and the base that services it.
 
   Return the priority of an event.
 
-  **Call shape:**
+  **Call shape [`event_get_priority`](../../docs/core_catalog/bindings/net.lm2#L8060):**
 
   ```lm2
-  net\event\libevent\get_priority(ev := input_ev)
+  net\event\libevent\get_priority(input_ev)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -777,7 +777,7 @@ An event associates a source with a handler and the base that services it.
 
   Return the size of struct event that the Libevent library was compiled with.
 
-  **Call shape:**
+  **Call shape [`event_get_struct_event_size`](../../docs/core_catalog/bindings/net.lm2#L13437):**
 
   ```lm2
   net\event\libevent\get_struct_event_size()
@@ -797,7 +797,7 @@ An event associates a source with a handler and the base that services it.
   The end of the array is indicated by a NULL pointer.  If an
   error is encountered NULL is returned.
 
-  **Call shape:**
+  **Call shape [`event_get_supported_methods`](../../docs/core_catalog/bindings/net.lm2#L13283):**
 
   ```lm2
   net\event\libevent\get_supported_methods()
@@ -815,7 +815,7 @@ An event associates a source with a handler and the base that services it.
 
   **Result:** a string containing the version number of Libevent
 
-  **Call shape:**
+  **Call shape [`event_get_version`](../../docs/core_catalog/bindings/net.lm2#L13272):**
 
   ```lm2
   net\event\libevent\get_version()
@@ -831,7 +831,7 @@ An event associates a source with a handler and the base that services it.
 
   Return a numeric representation of Libevent's version.
 
-  **Call shape:**
+  **Call shape [`event_get_version_number`](../../docs/core_catalog/bindings/net.lm2#L13256):**
 
   ```lm2
   net\event\libevent\get_version_number()
@@ -847,7 +847,7 @@ An event associates a source with a handler and the base that services it.
 
   Initialize the event API.
 
-  **Call shape:**
+  **Call shape [`event_init`](../../docs/core_catalog/bindings/net.lm2#L13318):**
 
   ```lm2
   net\event\libevent\init()
@@ -866,10 +866,10 @@ An event associates a source with a handler and the base that services it.
   **Result:** 1 if the structure might be initialized, or 0 if it has not been
   initialized
 
-  **Call shape:**
+  **Call shape [`event_initialized`](../../docs/core_catalog/bindings/net.lm2#L8067):**
 
   ```lm2
-  net\event\libevent\initialized(ev := input_ev)
+  net\event\libevent\initialized(input_ev)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -882,10 +882,10 @@ An event associates a source with a handler and the base that services it.
 
   Handle events.
 
-  **Call shape:**
+  **Call shape [`event_loop`](../../docs/core_catalog/bindings/net.lm2#L9258):**
 
   ```lm2
-  net\event\libevent\loop(arg1 := input_arg1)
+  net\event\libevent\loop(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -898,7 +898,7 @@ An event associates a source with a handler and the base that services it.
 
   Abort the active event_loop() immediately.
 
-  **Call shape:**
+  **Call shape [`event_loopbreak`](../../docs/core_catalog/bindings/net.lm2#L13418):**
 
   ```lm2
   net\event\libevent\loopbreak()
@@ -914,10 +914,10 @@ An event associates a source with a handler and the base that services it.
 
   Exit the event loop after the specified time.
 
-  **Call shape:**
+  **Call shape [`event_loopexit`](../../docs/core_catalog/bindings/net.lm2#L8247):**
 
   ```lm2
-  net\event\libevent\loopexit(arg1 := input_arg1)
+  net\event\libevent\loopexit(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -933,10 +933,10 @@ An event associates a source with a handler and the base that services it.
   **Result:** a newly allocated struct event that must later be freed with
   event_free() or NULL if an error occurred.
 
-  **Call shape:**
+  **Call shape [`event_new`](../../docs/core_catalog/bindings/net.lm2#L11553):**
 
   ```lm2
-  net\event\libevent\new(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+  net\event\libevent\new(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -949,10 +949,10 @@ An event associates a source with a handler and the base that services it.
 
   Schedule a one-time event to occur.
 
-  **Call shape:**
+  **Call shape [`event_once`](../../docs/core_catalog/bindings/net.lm2#L9341):**
 
   ```lm2
-  net\event\libevent\once(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+  net\event\libevent\once(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -968,10 +968,10 @@ An event associates a source with a handler and the base that services it.
   **Result:** true if the event is pending on any of the events in 'what', (that
   is to say, it has been added), or 0 if the event is not added.
 
-  **Call shape:**
+  **Call shape [`event_pending`](../../docs/core_catalog/bindings/net.lm2#L9616):**
 
   ```lm2
-  net\event\libevent\pending(ev := input_ev; events := input_events; tv := input_tv)
+  net\event\libevent\pending(input_ev input_events input_tv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -984,10 +984,10 @@ An event associates a source with a handler and the base that services it.
 
   Set the number of different event priorities.
 
-  **Call shape:**
+  **Call shape [`event_priority_init`](../../docs/core_catalog/bindings/net.lm2#L9264):**
 
   ```lm2
-  net\event\libevent\priority_init(arg1 := input_arg1)
+  net\event\libevent\priority_init(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1002,10 +1002,10 @@ An event associates a source with a handler and the base that services it.
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape:**
+  **Call shape [`event_priority_set`](../../docs/core_catalog/bindings/net.lm2#L11455):**
 
   ```lm2
-  net\event\libevent\priority_set(arg1 := input_arg1; arg2 := input_arg2)
+  net\event\libevent\priority_set(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1020,10 +1020,10 @@ An event associates a source with a handler and the base that services it.
 
   **Result:** 0 if successful, or -1 if some events could not be re-added.
 
-  **Call shape:**
+  **Call shape [`event_reinit`](../../docs/core_catalog/bindings/net.lm2#L8878):**
 
   ```lm2
-  net\event\libevent\reinit(base := input_base)
+  net\event\libevent\reinit(input_base)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1039,7 +1039,7 @@ An event associates a source with a handler and the base that services it.
   **Result:** a value to be passed as the callback argument to event_new() or
   event_assign().
 
-  **Call shape:**
+  **Call shape [`event_self_cbarg`](../../docs/core_catalog/bindings/net.lm2#L13428):**
 
   ```lm2
   net\event\libevent\self_cbarg()
@@ -1055,10 +1055,10 @@ An event associates a source with a handler and the base that services it.
 
   Prepare an event structure to be added.
 
-  **Call shape:**
+  **Call shape [`event_set`](../../docs/core_catalog/bindings/net.lm2#L11405):**
 
   ```lm2
-  net\event\libevent\set(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+  net\event\libevent\set(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1071,10 +1071,10 @@ An event associates a source with a handler and the base that services it.
 
   Override Libevent's behavior in the event of a fatal internal error.
 
-  **Call shape:**
+  **Call shape [`event_set_fatal_callback`](../../docs/core_catalog/bindings/net.lm2#L7793):**
 
   ```lm2
-  net\event\libevent\set_fatal_callback(cb := input_cb)
+  net\event\libevent\set_fatal_callback(input_cb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1087,10 +1087,10 @@ An event associates a source with a handler and the base that services it.
 
   Redirect Libevent's log messages.
 
-  **Call shape:**
+  **Call shape [`event_set_log_callback`](../../docs/core_catalog/bindings/net.lm2#L7805):**
 
   ```lm2
-  net\event\libevent\set_log_callback(cb := input_cb)
+  net\event\libevent\set_log_callback(input_cb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1103,10 +1103,10 @@ An event associates a source with a handler and the base that services it.
 
   Override the functions that Libevent uses for memory management.
 
-  **Call shape:**
+  **Call shape [`event_set_mem_functions`](../../docs/core_catalog/bindings/net.lm2#L12960):**
 
   ```lm2
-  net\event\libevent\set_mem_functions(malloc_fn := input_malloc_fn; realloc_fn := input_realloc_fn; free_fn := input_free_fn)
+  net\event\libevent\set_mem_functions(input_malloc_fn input_realloc_fn input_free_fn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1119,7 +1119,7 @@ An event associates a source with a handler and the base that services it.
 
   Release up all globally-allocated resources allocated by Libevent.
 
-  **Call shape:**
+  **Call shape [`libevent_global_shutdown`](../../docs/core_catalog/bindings/net.lm2#L13479):**
 
   ```lm2
   net\event\libevent\libevent_global_shutdown()
@@ -1145,10 +1145,10 @@ A base retains registrations and dispatches ready events.
 
   Activates all pending events for the given fd and event mask.
 
-  **Call shape:**
+  **Call shape [`event_base_active_by_fd`](../../docs/core_catalog/bindings/net.lm2#L11567):**
 
   ```lm2
-  net\event\libevent\base_active_by_fd(base := input_base; fd := input_fd; events := input_events)
+  net\event\libevent\base_active_by_fd(input_base input_fd input_events)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1164,10 +1164,10 @@ A base retains registrations and dispatches ready events.
   **Result:** 0 if successful, -1 if an error occurred, or 1 if we exited because
   no events were pending or active.
 
-  **Call shape:**
+  **Call shape [`event_base_dispatch`](../../docs/core_catalog/bindings/net.lm2#L8777):**
 
   ```lm2
-  net\event\libevent\base_dispatch(arg1 := input_arg1)
+  net\event\libevent\base_dispatch(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1180,10 +1180,10 @@ A base retains registrations and dispatches ready events.
 
   Writes a human-readable description of all inserted and/or active events to a provided stdio stream.
 
-  **Call shape:**
+  **Call shape [`event_base_dump_events`](../../docs/core_catalog/bindings/net.lm2#L11887):**
 
   ```lm2
-  net\event\libevent\base_dump_events(arg1 := input_arg1; arg2 := input_arg2)
+  net\event\libevent\base_dump_events(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1199,10 +1199,10 @@ A base retains registrations and dispatches ready events.
   **Result:** 0 if we iterated over every event, or the value returned by the
   callback function if the loop exited early.
 
-  **Call shape:**
+  **Call shape [`event_base_foreach_event`](../../docs/core_catalog/bindings/net.lm2#L11533):**
 
   ```lm2
-  net\event\libevent\base_foreach_event(base := input_base; fn := input_fn; arg := input_arg)
+  net\event\libevent\base_foreach_event(input_base input_fn input_arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1215,10 +1215,10 @@ A base retains registrations and dispatches ready events.
 
   Deallocate all memory associated with an event_base, and free the base.
 
-  **Call shape:**
+  **Call shape [`event_base_free`](../../docs/core_catalog/bindings/net.lm2#L8814):**
 
   ```lm2
-  net\event\libevent\base_free(arg1 := input_arg1)
+  net\event\libevent\base_free(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1231,10 +1231,10 @@ A base retains registrations and dispatches ready events.
 
   As event_base_free, but do not run finalizers.
 
-  **Call shape:**
+  **Call shape [`event_base_free_nofinalize`](../../docs/core_catalog/bindings/net.lm2#L8820):**
 
   ```lm2
-  net\event\libevent\base_free_nofinalize(arg1 := input_arg1)
+  net\event\libevent\base_free_nofinalize(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1247,10 +1247,10 @@ A base retains registrations and dispatches ready events.
 
   Return a bitmask of the features implemented by an event base. This will be a bitwise OR of one or more of the values of event_method_feature
 
-  **Call shape:**
+  **Call shape [`event_base_get_features`](../../docs/core_catalog/bindings/net.lm2#L8100):**
 
   ```lm2
-  net\event\libevent\base_get_features(base := input_base)
+  net\event\libevent\base_get_features(input_base)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1265,10 +1265,10 @@ A base retains registrations and dispatches ready events.
 
   **Result:** the number of events specified in the flags
 
-  **Call shape:**
+  **Call shape [`event_base_get_max_events`](../../docs/core_catalog/bindings/net.lm2#L11917):**
 
   ```lm2
-  net\event\libevent\base_get_max_events(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  net\event\libevent\base_get_max_events(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1283,10 +1283,10 @@ A base retains registrations and dispatches ready events.
 
   **Result:** a string identifying the kernel event mechanism (kqueue, epoll, etc.)
 
-  **Call shape:**
+  **Call shape [`event_base_get_method`](../../docs/core_catalog/bindings/net.lm2#L8089):**
 
   ```lm2
-  net\event\libevent\base_get_method(arg1 := input_arg1)
+  net\event\libevent\base_get_method(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1301,10 +1301,10 @@ A base retains registrations and dispatches ready events.
 
   **Result:** Number of different event priorities
 
-  **Call shape:**
+  **Call shape [`event_base_get_npriorities`](../../docs/core_catalog/bindings/net.lm2#L8889):**
 
   ```lm2
-  net\event\libevent\base_get_npriorities(eb := input_eb)
+  net\event\libevent\base_get_npriorities(input_eb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1319,10 +1319,10 @@ A base retains registrations and dispatches ready events.
 
   **Result:** the number of events specified in the flags
 
-  **Call shape:**
+  **Call shape [`event_base_get_num_events`](../../docs/core_catalog/bindings/net.lm2#L11901):**
 
   ```lm2
-  net\event\libevent\base_get_num_events(arg1 := input_arg1; arg2 := input_arg2)
+  net\event\libevent\base_get_num_events(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1335,10 +1335,10 @@ A base retains registrations and dispatches ready events.
 
   If called from within the callback for an event, returns that event.
 
-  **Call shape:**
+  **Call shape [`event_base_get_running_event`](../../docs/core_catalog/bindings/net.lm2#L8830):**
 
   ```lm2
-  net\event\libevent\base_get_running_event(base := input_base)
+  net\event\libevent\base_get_running_event(input_base)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1351,10 +1351,10 @@ A base retains registrations and dispatches ready events.
 
   Sets 'tv' to the current time (as returned by gettimeofday()), looking at the cached value in 'base' if possible, and calling gettimeofday() or clock_gettime() as appropriate if there is no cached time.
 
-  **Call shape:**
+  **Call shape [`event_base_gettimeofday_cached`](../../docs/core_catalog/bindings/net.lm2#L11780):**
 
   ```lm2
-  net\event\libevent\base_gettimeofday_cached(base := input_base; tv := input_tv)
+  net\event\libevent\base_gettimeofday_cached(input_base input_tv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1370,10 +1370,10 @@ A base retains registrations and dispatches ready events.
   **Result:** true if event_base_loopbreak() was called on this event base,
   or 0 otherwise
 
-  **Call shape:**
+  **Call shape [`event_base_got_break`](../../docs/core_catalog/bindings/net.lm2#L8784):**
 
   ```lm2
-  net\event\libevent\base_got_break(arg1 := input_arg1)
+  net\event\libevent\base_got_break(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1389,10 +1389,10 @@ A base retains registrations and dispatches ready events.
   **Result:** true if event_base_loopexit() was called on this event base,
   or 0 otherwise
 
-  **Call shape:**
+  **Call shape [`event_base_got_exit`](../../docs/core_catalog/bindings/net.lm2#L8791):**
 
   ```lm2
-  net\event\libevent\base_got_exit(arg1 := input_arg1)
+  net\event\libevent\base_got_exit(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1408,10 +1408,10 @@ A base retains registrations and dispatches ready events.
   **Result:** 0 if successful, -1 if an error occurred, or 1 if we exited because
   no events were pending or active.
 
-  **Call shape:**
+  **Call shape [`event_base_loop`](../../docs/core_catalog/bindings/net.lm2#L11826):**
 
   ```lm2
-  net\event\libevent\base_loop(arg1 := input_arg1; arg2 := input_arg2)
+  net\event\libevent\base_loop(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1426,10 +1426,10 @@ A base retains registrations and dispatches ready events.
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape:**
+  **Call shape [`event_base_loopbreak`](../../docs/core_catalog/bindings/net.lm2#L8798):**
 
   ```lm2
-  net\event\libevent\base_loopbreak(arg1 := input_arg1)
+  net\event\libevent\base_loopbreak(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1444,10 +1444,10 @@ A base retains registrations and dispatches ready events.
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape:**
+  **Call shape [`event_base_loopcontinue`](../../docs/core_catalog/bindings/net.lm2#L8805):**
 
   ```lm2
-  net\event\libevent\base_loopcontinue(arg1 := input_arg1)
+  net\event\libevent\base_loopcontinue(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1462,10 +1462,10 @@ A base retains registrations and dispatches ready events.
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape:**
+  **Call shape [`event_base_loopexit`](../../docs/core_catalog/bindings/net.lm2#L11684):**
 
   ```lm2
-  net\event\libevent\base_loopexit(arg1 := input_arg1; arg2 := input_arg2)
+  net\event\libevent\base_loopexit(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1480,7 +1480,7 @@ A base retains registrations and dispatches ready events.
 
   **Result:** a new event_base on success, or NULL on failure.
 
-  **Call shape:**
+  **Call shape [`event_base_new`](../../docs/core_catalog/bindings/net.lm2#L13312):**
 
   ```lm2
   net\event\libevent\base_new()
@@ -1499,10 +1499,10 @@ A base retains registrations and dispatches ready events.
   **Result:** an initialized event_base that can be used to registering events,
   or NULL if no event base can be created with the requested event_config.
 
-  **Call shape:**
+  **Call shape [`event_base_new_with_config`](../../docs/core_catalog/bindings/net.lm2#L8113):**
 
   ```lm2
-  net\event\libevent\base_new_with_config(arg1 := input_arg1)
+  net\event\libevent\base_new_with_config(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1517,10 +1517,10 @@ A base retains registrations and dispatches ready events.
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape:**
+  **Call shape [`event_base_once`](../../docs/core_catalog/bindings/net.lm2#L11516):**
 
   ```lm2
-  net\event\libevent\base_once(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6)
+  net\event\libevent\base_once(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1535,10 +1535,10 @@ A base retains registrations and dispatches ready events.
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape:**
+  **Call shape [`event_base_priority_init`](../../docs/core_catalog/bindings/net.lm2#L11834):**
 
   ```lm2
-  net\event\libevent\base_priority_init(arg1 := input_arg1; arg2 := input_arg2)
+  net\event\libevent\base_priority_init(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1553,10 +1553,10 @@ A base retains registrations and dispatches ready events.
 
   **Result:** 0 on success, -1 on failure.
 
-  **Call shape:**
+  **Call shape [`event_base_set`](../../docs/core_catalog/bindings/net.lm2#L11794):**
 
   ```lm2
-  net\event\libevent\base_set(arg1 := input_arg1; arg2 := input_arg2)
+  net\event\libevent\base_set(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1571,10 +1571,10 @@ A base retains registrations and dispatches ready events.
 
   **Result:** 0 on success, -1 on failure
 
-  **Call shape:**
+  **Call shape [`event_base_update_cache_time`](../../docs/core_catalog/bindings/net.lm2#L8864):**
 
   ```lm2
-  net\event\libevent\base_update_cache_time(base := input_base)
+  net\event\libevent\base_update_cache_time(input_base)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1597,10 +1597,10 @@ Error codes and text describe operation outcomes; capability information helps s
 
 - [`net\event\evtag_consume`](../../docs/core_catalog/bindings/net.lm2#L8550)
 
-  **Call shape:**
+  **Call shape [`evtag_consume`](../../docs/core_catalog/bindings/net.lm2#L8550):**
 
   ```lm2
-  net\event\libevent\evtag_consume(evbuf := input_evbuf)
+  net\event\libevent\evtag_consume(input_evbuf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1613,10 +1613,10 @@ Error codes and text describe operation outcomes; capability information helps s
 
   Encode an integer and store it in an evbuffer.
 
-  **Call shape:**
+  **Call shape [`evtag_encode_int`](../../docs/core_catalog/bindings/net.lm2#L10325):**
 
   ```lm2
-  net\event\libevent\evtag_encode_int(evbuf := input_evbuf; number := input_number)
+  net\event\libevent\evtag_encode_int(input_evbuf input_number)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1627,10 +1627,10 @@ Error codes and text describe operation outcomes; capability information helps s
 
 - [`net\event\evtag_encode_int64`](../../docs/core_catalog/bindings/net.lm2#L10388)
 
-  **Call shape:**
+  **Call shape [`evtag_encode_int64`](../../docs/core_catalog/bindings/net.lm2#L10388):**
 
   ```lm2
-  net\event\libevent\evtag_encode_int64(evbuf := input_evbuf; number := input_number)
+  net\event\libevent\evtag_encode_int64(input_evbuf input_number)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1643,7 +1643,7 @@ Error codes and text describe operation outcomes; capability information helps s
 
   Marshaling tagged data - We assume that all tags are inserted in their numeric order - so that unknown tags will always be higher than the known ones - and we can just ignore the end of an event buffer.
 
-  **Call shape:**
+  **Call shape [`evtag_init`](../../docs/core_catalog/bindings/net.lm2#L13460):**
 
   ```lm2
   net\event\libevent\evtag_init()
@@ -1659,10 +1659,10 @@ Error codes and text describe operation outcomes; capability information helps s
 
   Marshal a data type, the general format is as follows:
 
-  **Call shape:**
+  **Call shape [`evtag_marshal`](../../docs/core_catalog/bindings/net.lm2#L10233):**
 
   ```lm2
-  net\event\libevent\evtag_marshal(evbuf := input_evbuf; tag := input_tag; data := input_data; len := input_len)
+  net\event\libevent\evtag_marshal(input_evbuf input_tag input_data input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1675,10 +1675,10 @@ Error codes and text describe operation outcomes; capability information helps s
 
   Marshaling for integers
 
-  **Call shape:**
+  **Call shape [`evtag_marshal_int`](../../docs/core_catalog/bindings/net.lm2#L10287):**
 
   ```lm2
-  net\event\libevent\evtag_marshal_int(evbuf := input_evbuf; tag := input_tag; integer := input_integer)
+  net\event\libevent\evtag_marshal_int(input_evbuf input_tag input_integer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1689,10 +1689,10 @@ Error codes and text describe operation outcomes; capability information helps s
 
 - [`net\event\evtag_marshal_int64`](../../docs/core_catalog/bindings/net.lm2#L10217)
 
-  **Call shape:**
+  **Call shape [`evtag_marshal_int64`](../../docs/core_catalog/bindings/net.lm2#L10217):**
 
   ```lm2
-  net\event\libevent\evtag_marshal_int64(evbuf := input_evbuf; tag := input_tag; integer := input_integer)
+  net\event\libevent\evtag_marshal_int64(input_evbuf input_tag input_integer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1703,10 +1703,10 @@ Error codes and text describe operation outcomes; capability information helps s
 
 - [`net\event\evtag_marshal_string`](../../docs/core_catalog/bindings/net.lm2#L10300)
 
-  **Call shape:**
+  **Call shape [`evtag_marshal_string`](../../docs/core_catalog/bindings/net.lm2#L10300):**
 
   ```lm2
-  net\event\libevent\evtag_marshal_string(buf := input_buf; tag := input_tag; string := input_string)
+  net\event\libevent\evtag_marshal_string(input_buf input_tag input_string)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1717,10 +1717,10 @@ Error codes and text describe operation outcomes; capability information helps s
 
 - [`net\event\evtag_payload_length`](../../docs/core_catalog/bindings/net.lm2#L10898)
 
-  **Call shape:**
+  **Call shape [`evtag_payload_length`](../../docs/core_catalog/bindings/net.lm2#L10898):**
 
   ```lm2
-  net\event\libevent\evtag_payload_length(evbuf := input_evbuf; plength := input_plength)
+  net\event\libevent\evtag_payload_length(input_evbuf input_plength)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1731,10 +1731,10 @@ Error codes and text describe operation outcomes; capability information helps s
 
 - [`net\event\evtag_peek`](../../docs/core_catalog/bindings/net.lm2#L10915)
 
-  **Call shape:**
+  **Call shape [`evtag_peek`](../../docs/core_catalog/bindings/net.lm2#L10915):**
 
   ```lm2
-  net\event\libevent\evtag_peek(evbuf := input_evbuf; ptag := input_ptag)
+  net\event\libevent\evtag_peek(input_evbuf input_ptag)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1745,10 +1745,10 @@ Error codes and text describe operation outcomes; capability information helps s
 
 - [`net\event\evtag_peek_length`](../../docs/core_catalog/bindings/net.lm2#L10904)
 
-  **Call shape:**
+  **Call shape [`evtag_peek_length`](../../docs/core_catalog/bindings/net.lm2#L10904):**
 
   ```lm2
-  net\event\libevent\evtag_peek_length(evbuf := input_evbuf; plength := input_plength)
+  net\event\libevent\evtag_peek_length(input_evbuf input_plength)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1761,10 +1761,10 @@ Error codes and text describe operation outcomes; capability information helps s
 
   Reads the data type from an event buffer
 
-  **Call shape:**
+  **Call shape [`evtag_unmarshal`](../../docs/core_catalog/bindings/net.lm2#L10886):**
 
   ```lm2
-  net\event\libevent\evtag_unmarshal(src := input_src; ptag := input_ptag; dst := input_dst)
+  net\event\libevent\evtag_unmarshal(input_src input_ptag input_dst)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1777,10 +1777,10 @@ Error codes and text describe operation outcomes; capability information helps s
 
   Unmarshal a fixed length tag
 
-  **Call shape:**
+  **Call shape [`evtag_unmarshal_fixed`](../../docs/core_catalog/bindings/net.lm2#L10342):**
 
   ```lm2
-  net\event\libevent\evtag_unmarshal_fixed(src := input_src; need_tag := input_need_tag; data := input_data; len := input_len)
+  net\event\libevent\evtag_unmarshal_fixed(input_src input_need_tag input_data input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1795,10 +1795,10 @@ Error codes and text describe operation outcomes; capability information helps s
 
   **Result:** -1 on failure or the number of bytes in the remaining payload.
 
-  **Call shape:**
+  **Call shape [`evtag_unmarshal_header`](../../docs/core_catalog/bindings/net.lm2#L10923):**
 
   ```lm2
-  net\event\libevent\evtag_unmarshal_header(evbuf := input_evbuf; ptag := input_ptag)
+  net\event\libevent\evtag_unmarshal_header(input_evbuf input_ptag)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1811,10 +1811,10 @@ Error codes and text describe operation outcomes; capability information helps s
 
   Marshaling for integers
 
-  **Call shape:**
+  **Call shape [`evtag_unmarshal_int`](../../docs/core_catalog/bindings/net.lm2#L10204):**
 
   ```lm2
-  net\event\libevent\evtag_unmarshal_int(evbuf := input_evbuf; need_tag := input_need_tag; pinteger := input_pinteger)
+  net\event\libevent\evtag_unmarshal_int(input_evbuf input_need_tag input_pinteger)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1825,10 +1825,10 @@ Error codes and text describe operation outcomes; capability information helps s
 
 - [`net\event\evtag_unmarshal_int64`](../../docs/core_catalog/bindings/net.lm2#L10247)
 
-  **Call shape:**
+  **Call shape [`evtag_unmarshal_int64`](../../docs/core_catalog/bindings/net.lm2#L10247):**
 
   ```lm2
-  net\event\libevent\evtag_unmarshal_int64(evbuf := input_evbuf; need_tag := input_need_tag; pinteger := input_pinteger)
+  net\event\libevent\evtag_unmarshal_int64(input_evbuf input_need_tag input_pinteger)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1839,10 +1839,10 @@ Error codes and text describe operation outcomes; capability information helps s
 
 - [`net\event\evtag_unmarshal_string`](../../docs/core_catalog/bindings/net.lm2#L10356)
 
-  **Call shape:**
+  **Call shape [`evtag_unmarshal_string`](../../docs/core_catalog/bindings/net.lm2#L10356):**
 
   ```lm2
-  net\event\libevent\evtag_unmarshal_string(evbuf := input_evbuf; need_tag := input_need_tag; pstring := input_pstring)
+  net\event\libevent\evtag_unmarshal_string(input_evbuf input_need_tag input_pstring)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1855,7 +1855,7 @@ Error codes and text describe operation outcomes; capability information helps s
 
   Enable debugging wrappers around the current lock callbacks. If Libevent makes one of several common locking errors, exit with an assertion failure.
 
-  **Call shape:**
+  **Call shape [`evthread_enable_lock_debugging`](../../docs/core_catalog/bindings/net.lm2#L13467):**
 
   ```lm2
   net\event\libevent\evthread_enable_lock_debugging()
@@ -1871,7 +1871,7 @@ Error codes and text describe operation outcomes; capability information helps s
 
   Old (misspelled) version: This is deprecated; use evthread_enable_log_debugging instead.
 
-  **Call shape:**
+  **Call shape [`evthread_enable_lock_debuging`](../../docs/core_catalog/bindings/net.lm2#L13473):**
 
   ```lm2
   net\event\libevent\evthread_enable_lock_debuging()
@@ -1889,10 +1889,10 @@ Error codes and text describe operation outcomes; capability information helps s
 
   **Result:** 0 on success, -1 on failure.
 
-  **Call shape:**
+  **Call shape [`evthread_make_base_notifiable`](../../docs/core_catalog/bindings/net.lm2#L8871):**
 
   ```lm2
-  net\event\libevent\evthread_make_base_notifiable(base := input_base)
+  net\event\libevent\evthread_make_base_notifiable(input_base)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1905,10 +1905,10 @@ Error codes and text describe operation outcomes; capability information helps s
 
   Sets a group of functions that Libevent should use for condition variables. For full information on the required callback API, see the documentation for the individual members of evthread_condition_callbacks.
 
-  **Call shape:**
+  **Call shape [`evthread_set_condition_callbacks`](../../docs/core_catalog/bindings/net.lm2#L8224):**
 
   ```lm2
-  net\event\libevent\evthread_set_condition_callbacks(arg1 := input_arg1)
+  net\event\libevent\evthread_set_condition_callbacks(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1921,10 +1921,10 @@ Error codes and text describe operation outcomes; capability information helps s
 
   Sets the function for determining the thread id.
 
-  **Call shape:**
+  **Call shape [`evthread_set_id_callback`](../../docs/core_catalog/bindings/net.lm2#L9235):**
 
   ```lm2
-  net\event\libevent\evthread_set_id_callback(id_fn := input_id_fn)
+  net\event\libevent\evthread_set_id_callback(input_id_fn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1937,10 +1937,10 @@ Error codes and text describe operation outcomes; capability information helps s
 
   Sets a group of functions that Libevent should use for locking. For full information on the required callback API, see the documentation for the individual members of evthread_lock_callbacks.
 
-  **Call shape:**
+  **Call shape [`evthread_set_lock_callbacks`](../../docs/core_catalog/bindings/net.lm2#L8236):**
 
   ```lm2
-  net\event\libevent\evthread_set_lock_callbacks(arg1 := input_arg1)
+  net\event\libevent\evthread_set_lock_callbacks(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1955,7 +1955,7 @@ Error codes and text describe operation outcomes; capability information helps s
 
   **Result:** 0 on success, -1 on failure.
 
-  **Call shape:**
+  **Call shape [`evthread_use_pthreads`](../../docs/core_catalog/bindings/net.lm2#L13398):**
 
   ```lm2
   net\event\libevent\evthread_use_pthreads()
@@ -1973,7 +1973,7 @@ Error codes and text describe operation outcomes; capability information helps s
 
   **Result:** 0 on success, -1 on failure.
 
-  **Call shape:**
+  **Call shape [`evthread_use_windows_threads`](../../docs/core_catalog/bindings/net.lm2#L13406):**
 
   ```lm2
   net\event\libevent\evthread_use_windows_threads()
@@ -1989,10 +1989,10 @@ Error codes and text describe operation outcomes; capability information helps s
 
   As strcasecmp, but always compares the characters in locale-independent ASCII. That's useful if you're handling data in ASCII-based protocols.
 
-  **Call shape:**
+  **Call shape [`evutil_ascii_strcasecmp`](../../docs/core_catalog/bindings/net.lm2#L7934):**
 
   ```lm2
-  net\event\libevent\evutil_ascii_strcasecmp(str1 := input_str1; str2 := input_str2)
+  net\event\libevent\evutil_ascii_strcasecmp(input_str1 input_str2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2005,10 +2005,10 @@ Error codes and text describe operation outcomes; capability information helps s
 
   As strncasecmp, but always compares the characters in locale-independent ASCII. That's useful if you're handling data in ASCII-based protocols.
 
-  **Call shape:**
+  **Call shape [`evutil_ascii_strncasecmp`](../../docs/core_catalog/bindings/net.lm2#L9473):**
 
   ```lm2
-  net\event\libevent\evutil_ascii_strncasecmp(str1 := input_str1; str2 := input_str2; n := input_n)
+  net\event\libevent\evutil_ascii_strncasecmp(input_str1 input_str2 input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2021,10 +2021,10 @@ Error codes and text describe operation outcomes; capability information helps s
 
   Format a date string using RFC 1123 format (used in HTTP). If `tm` is NULL, current system's time will be used. The number of characters written will be returned. One should check if the return value is smaller than `datelen` to check if the result is truncated or not.
 
-  **Call shape:**
+  **Call shape [`evutil_date_rfc1123`](../../docs/core_catalog/bindings/net.lm2#L13186):**
 
   ```lm2
-  net\event\libevent\evutil_date_rfc1123(date := input_date; datelen := input_datelen; tm := input_tm)
+  net\event\libevent\evutil_date_rfc1123(input_date input_datelen input_tm)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2035,10 +2035,10 @@ Error codes and text describe operation outcomes; capability information helps s
 
 - [`net\event\evutil_gai_strerror`](../../docs/core_catalog/bindings/net.lm2#L9280)
 
-  **Call shape:**
+  **Call shape [`evutil_gai_strerror`](../../docs/core_catalog/bindings/net.lm2#L9280):**
 
   ```lm2
-  net\event\libevent\evutil_gai_strerror(err := input_err)
+  net\event\libevent\evutil_gai_strerror(input_err)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2051,7 +2051,7 @@ Error codes and text describe operation outcomes; capability information helps s
 
   Replacement for snprintf to get consistent behavior on platforms for which the return value of snprintf does not conform to C99.
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `evutil_snprintf`:** variadic arguments require a finite typed specialization
 
   Source: [util.h:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L593) · [util.h:597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L597)
 
@@ -2061,10 +2061,10 @@ Error codes and text describe operation outcomes; capability information helps s
 
   Parse a 64-bit value from a string. Arguments are as for strtol.
 
-  **Call shape:**
+  **Call shape [`evutil_strtoll`](../../docs/core_catalog/bindings/net.lm2#L9551):**
 
   ```lm2
-  net\event\libevent\evutil_strtoll(s := input_s; endptr := input_endptr; base := input_base)
+  net\event\libevent\evutil_strtoll(input_s input_endptr input_base)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2077,10 +2077,10 @@ Error codes and text describe operation outcomes; capability information helps s
 
   Replacement for vsnprintf to get consistent behavior on platforms for which the return value of snprintf does not conform to C99.
 
-  **Call shape:**
+  **Call shape [`evutil_vsnprintf`](../../docs/core_catalog/bindings/net.lm2#L13204):**
 
   ```lm2
-  net\event\libevent\evutil_vsnprintf(buf := input_buf; buflen := input_buflen; format := input_format; ap := input_ap)
+  net\event\libevent\evutil_vsnprintf(input_buf input_buflen input_format input_ap)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2102,10 +2102,10 @@ A timer schedules handling after an interval; time queries help determine the ne
 
   Set up a struct evutil_monotonic_timer; flags can include EV_MONOT_PRECISE and EV_MONOT_FALLBACK.
 
-  **Call shape:**
+  **Call shape [`evutil_configure_monotonic_time`](../../docs/core_catalog/bindings/net.lm2#L12918):**
 
   ```lm2
-  net\event\libevent\evutil_configure_monotonic_time(timer := input_timer; flags := input_flags)
+  net\event\libevent\evutil_configure_monotonic_time(input_timer input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2116,10 +2116,10 @@ A timer schedules handling after an interval; time queries help determine the ne
 
 - [`net\event\evutil_gettimeofday`](../../docs/core_catalog/bindings/net.lm2#L12946)
 
-  **Call shape:**
+  **Call shape [`evutil_gettimeofday`](../../docs/core_catalog/bindings/net.lm2#L12946):**
 
   ```lm2
-  net\event\libevent\evutil_gettimeofday(tv := input_tv; tz := input_tz)
+  net\event\libevent\evutil_gettimeofday(input_tv input_tz)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2141,10 +2141,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   Replacement for inet_ntop for platforms which lack it.
 
-  **Call shape:**
+  **Call shape [`evutil_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L13056):**
 
   ```lm2
-  net\event\libevent\evutil_inet_ntop(af := input_af; src := input_src; dst := input_dst; len := input_len)
+  net\event\libevent\evutil_inet_ntop(input_af input_src input_dst input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2157,10 +2157,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   Replacement for inet_pton for platforms which lack it.
 
-  **Call shape:**
+  **Call shape [`evutil_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L13008):**
 
   ```lm2
-  net\event\libevent\evutil_inet_pton(af := input_af; src := input_src; dst := input_dst)
+  net\event\libevent\evutil_inet_pton(input_af input_src input_dst)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2173,10 +2173,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   Variation of inet_pton that also parses IPv6 scopes. Public for unit tests. No reason to call this directly.
 
-  **Call shape:**
+  **Call shape [`evutil_inet_pton_scope`](../../docs/core_catalog/bindings/net.lm2#L13025):**
 
   ```lm2
-  net\event\libevent\evutil_inet_pton_scope(af := input_af; src := input_src; dst := input_dst; indexp := input_indexp)
+  net\event\libevent\evutil_inet_pton_scope(input_af input_src input_dst input_indexp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2193,10 +2193,10 @@ Creation, address binding and connect or listen prepare a connection for communi
   or if out is not large enough to hold the result.  Otherwise returns
   0 on success.
 
-  **Call shape:**
+  **Call shape [`evutil_parse_sockaddr_port`](../../docs/core_catalog/bindings/net.lm2#L9492):**
 
   ```lm2
-  net\event\libevent\evutil_parse_sockaddr_port(str := input_str; out := input_out; outlen := input_outlen)
+  net\event\libevent\evutil_parse_sockaddr_port(input_str input_out input_outlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2209,10 +2209,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   Compare two sockaddrs; return 0 if they are equal, or less than 0 if sa1 preceeds sa2, or greater than 0 if sa1 follows sa2. If include_port is true, consider the port as well as the address. Only implemented for AF_INET and AF_INET6 addresses. The ordering is not guaranteed to remain the same between Libevent versions.
 
-  **Call shape:**
+  **Call shape [`evutil_sockaddr_cmp`](../../docs/core_catalog/bindings/net.lm2#L9683):**
 
   ```lm2
-  net\event\libevent\evutil_sockaddr_cmp(sa1 := input_sa1; sa2 := input_sa2; include_port := input_include_port)
+  net\event\libevent\evutil_sockaddr_cmp(input_sa1 input_sa2 input_include_port)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2231,10 +2231,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Seed the random number generator with extra random bytes.
 
-  **Call shape:**
+  **Call shape [`evutil_secure_rng_add_bytes`](../../docs/core_catalog/bindings/net.lm2#L9563):**
 
   ```lm2
-  net\event\libevent\evutil_secure_rng_add_bytes(dat := input_dat; datlen := input_datlen)
+  net\event\libevent\evutil_secure_rng_add_bytes(input_dat input_datlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2247,10 +2247,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Generate n bytes of secure pseudorandom data, and store them in buf.
 
-  **Call shape:**
+  **Call shape [`evutil_secure_rng_get_bytes`](../../docs/core_catalog/bindings/net.lm2#L13169):**
 
   ```lm2
-  net\event\libevent\evutil_secure_rng_get_bytes(buf := input_buf; n := input_n)
+  net\event\libevent\evutil_secure_rng_get_bytes(input_buf input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2263,7 +2263,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   Seed the secure random number generator if needed, and return 0 on success or -1 on failure.
 
-  **Call shape:**
+  **Call shape [`evutil_secure_rng_init`](../../docs/core_catalog/bindings/net.lm2#L13412):**
 
   ```lm2
   net\event\libevent\evutil_secure_rng_init()
@@ -2279,10 +2279,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Set a filename to use in place of /dev/urandom for seeding the secure PRNG. Return 0 on success, -1 on failure.
 
-  **Call shape:**
+  **Call shape [`evutil_secure_rng_set_urandom_device_file`](../../docs/core_catalog/bindings/net.lm2#L13502):**
 
   ```lm2
-  net\event\libevent\evutil_secure_rng_set_urandom_device_file(fname := input_fname)
+  net\event\libevent\evutil_secure_rng_set_urandom_device_file(input_fname)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

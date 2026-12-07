@@ -39,10 +39,10 @@ Functions take an input length or define one in their contract; comparisons conc
 
   **Result:** 1 if the buffers are equals, 0 otherwise.
 
-  **Call shape:**
+  **Call shape [`apr_crypto_equals`](../../docs/core_catalog/bindings/crypto.lm2#L80):**
 
   ```lm2
-  crypto\apr_util\crypto_equals(buf1 := input_buf1; buf2 := input_buf2; size := input_size)
+  crypto\apr_util\crypto_equals(input_buf1 input_buf2 input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -53,10 +53,10 @@ Functions take an input length or define one in their contract; comparisons conc
 
 - [`crypto\crypto_verify16`](../../docs/core_catalog/bindings/crypto.lm2#L23403)
 
-  **Call shape:**
+  **Call shape [`crypto_verify16`](../../docs/core_catalog/bindings/crypto.lm2#L23403):**
 
   ```lm2
-  crypto\monocypher\crypto_verify16(a := input_a; b := input_b)
+  crypto\monocypher\crypto_verify16(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -67,10 +67,10 @@ Functions take an input length or define one in their contract; comparisons conc
 
 - [`crypto\crypto_verify32`](../../docs/core_catalog/bindings/crypto.lm2#L23415)
 
-  **Call shape:**
+  **Call shape [`crypto_verify32`](../../docs/core_catalog/bindings/crypto.lm2#L23415):**
 
   ```lm2
-  crypto\monocypher\crypto_verify32(a := input_a; b := input_b)
+  crypto\monocypher\crypto_verify32(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -81,10 +81,10 @@ Functions take an input length or define one in their contract; comparisons conc
 
 - [`crypto\crypto_verify64`](../../docs/core_catalog/bindings/crypto.lm2#L23427)
 
-  **Call shape:**
+  **Call shape [`crypto_verify64`](../../docs/core_catalog/bindings/crypto.lm2#L23427):**
 
   ```lm2
-  crypto\monocypher\crypto_verify64(a := input_a; b := input_b)
+  crypto\monocypher\crypto_verify64(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -95,10 +95,10 @@ Functions take an input length or define one in their contract; comparisons conc
 
 - [`crypto\crypto_verify_16`](../../docs/core_catalog/bindings/crypto.lm2#L1787)
 
-  **Call shape:**
+  **Call shape [`crypto_verify_16`](../../docs/core_catalog/bindings/crypto.lm2#L1787):**
 
   ```lm2
-  crypto\libsodium\crypto_verify_16(x := input_x; y := input_y)
+  crypto\libsodium\crypto_verify_16(input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -109,7 +109,7 @@ Functions take an input length or define one in their contract; comparisons conc
 
 - [`crypto\crypto_verify_16_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7796)
 
-  **Call shape:**
+  **Call shape [`crypto_verify_16_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7796):**
 
   ```lm2
   crypto\libsodium\crypto_verify_16_bytes()
@@ -123,10 +123,10 @@ Functions take an input length or define one in their contract; comparisons conc
 
 - [`crypto\crypto_verify_32`](../../docs/core_catalog/bindings/crypto.lm2#L1793)
 
-  **Call shape:**
+  **Call shape [`crypto_verify_32`](../../docs/core_catalog/bindings/crypto.lm2#L1793):**
 
   ```lm2
-  crypto\libsodium\crypto_verify_32(x := input_x; y := input_y)
+  crypto\libsodium\crypto_verify_32(input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -137,7 +137,7 @@ Functions take an input length or define one in their contract; comparisons conc
 
 - [`crypto\crypto_verify_32_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7801)
 
-  **Call shape:**
+  **Call shape [`crypto_verify_32_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7801):**
 
   ```lm2
   crypto\libsodium\crypto_verify_32_bytes()
@@ -151,10 +151,10 @@ Functions take an input length or define one in their contract; comparisons conc
 
 - [`crypto\crypto_verify_64`](../../docs/core_catalog/bindings/crypto.lm2#L1799)
 
-  **Call shape:**
+  **Call shape [`crypto_verify_64`](../../docs/core_catalog/bindings/crypto.lm2#L1799):**
 
   ```lm2
-  crypto\libsodium\crypto_verify_64(x := input_x; y := input_y)
+  crypto\libsodium\crypto_verify_64(input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -165,7 +165,7 @@ Functions take an input length or define one in their contract; comparisons conc
 
 - [`crypto\crypto_verify_64_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7806)
 
-  **Call shape:**
+  **Call shape [`crypto_verify_64_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7806):**
 
   ```lm2
   crypto\libsodium\crypto_verify_64_bytes()
@@ -179,10 +179,10 @@ Functions take an input length or define one in their contract; comparisons conc
 
 - [`crypto\crypto_wipe`](../../docs/core_catalog/bindings/crypto.lm2#L23772)
 
-  **Call shape:**
+  **Call shape [`crypto_wipe`](../../docs/core_catalog/bindings/crypto.lm2#L23772):**
 
   ```lm2
-  crypto\monocypher\crypto_wipe(secret := input_secret; size := input_size)
+  crypto\monocypher\crypto_wipe(input_secret input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -195,10 +195,10 @@ Functions take an input length or define one in their contract; comparisons conc
 
   For size_t
 
-  **Call shape:**
+  **Call shape [`mbedtls_calloc`](../../docs/core_catalog/bindings/crypto.lm2#L21953):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_calloc(n := input_n; size := input_size)
+  crypto\mbedtls\mbedtls_calloc(input_n input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -214,10 +214,10 @@ Functions take an input length or define one in their contract; comparisons conc
   **Result:** Zero if the contents of the two buffers are the same,
   otherwise non-zero.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ct_memcmp`](../../docs/core_catalog/bindings/crypto.lm2#L12119):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ct_memcmp(a := input_a; b := input_b; n := input_n)
+  crypto\mbedtls\mbedtls_ct_memcmp(input_a input_b input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -230,10 +230,10 @@ Functions take an input length or define one in their contract; comparisons conc
 
   Get the number of alloc/free so far.
 
-  **Call shape:**
+  **Call shape [`mbedtls_memory_buffer_alloc_count_get`](../../docs/core_catalog/bindings/crypto.lm2#L21916):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_memory_buffer_alloc_count_get(alloc_count := input_alloc_count; free_count := input_free_count)
+  crypto\mbedtls\mbedtls_memory_buffer_alloc_count_get(input_alloc_count input_free_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -246,10 +246,10 @@ Functions take an input length or define one in their contract; comparisons conc
 
   Get the current heap usage
 
-  **Call shape:**
+  **Call shape [`mbedtls_memory_buffer_alloc_cur_get`](../../docs/core_catalog/bindings/crypto.lm2#L21928):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_memory_buffer_alloc_cur_get(cur_used := input_cur_used; cur_blocks := input_cur_blocks)
+  crypto\mbedtls\mbedtls_memory_buffer_alloc_cur_get(input_cur_used input_cur_blocks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -262,10 +262,10 @@ Functions take an input length or define one in their contract; comparisons conc
 
   Initialize use of stack-based memory allocator. The stack-based allocator does memory management inside the presented buffer and does not call calloc() and free(). It sets the global mbedtls_calloc() and mbedtls_free() pointers to its own functions. (Provided mbedtls_calloc() and mbedtls_free() are thread-safe if MBEDTLS_THREADING_C is defined)
 
-  **Call shape:**
+  **Call shape [`mbedtls_memory_buffer_alloc_init`](../../docs/core_catalog/bindings/crypto.lm2#L12178):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_memory_buffer_alloc_init(buf := input_buf; len := input_len)
+  crypto\mbedtls\mbedtls_memory_buffer_alloc_init(input_buf input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -278,10 +278,10 @@ Functions take an input length or define one in their contract; comparisons conc
 
   Get the peak heap usage so far
 
-  **Call shape:**
+  **Call shape [`mbedtls_memory_buffer_alloc_max_get`](../../docs/core_catalog/bindings/crypto.lm2#L21940):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_memory_buffer_alloc_max_get(max_used := input_max_used; max_blocks := input_max_blocks)
+  crypto\mbedtls\mbedtls_memory_buffer_alloc_max_get(input_max_used input_max_blocks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -294,7 +294,7 @@ Functions take an input length or define one in their contract; comparisons conc
 
   Reset peak statistics
 
-  **Call shape:**
+  **Call shape [`mbedtls_memory_buffer_alloc_max_reset`](../../docs/core_catalog/bindings/crypto.lm2#L20823):**
 
   ```lm2
   crypto\mbedtls\mbedtls_memory_buffer_alloc_max_reset()
@@ -312,10 +312,10 @@ Functions take an input length or define one in their contract; comparisons conc
 
   **Result:** 0 if successful, or 1 if a test failed
 
-  **Call shape:**
+  **Call shape [`mbedtls_memory_buffer_alloc_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10210):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_memory_buffer_alloc_self_test(verbose := input_verbose)
+  crypto\mbedtls\mbedtls_memory_buffer_alloc_self_test(input_verbose)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -328,7 +328,7 @@ Functions take an input length or define one in their contract; comparisons conc
 
   Print out the status of the allocated memory (primarily for use after a program should have de-allocated all memory) Prints out a list of 'still allocated' blocks and their stack trace if MBEDTLS_MEMORY_BACKTRACE is defined.
 
-  **Call shape:**
+  **Call shape [`mbedtls_memory_buffer_alloc_status`](../../docs/core_catalog/bindings/crypto.lm2#L20831):**
 
   ```lm2
   crypto\mbedtls\mbedtls_memory_buffer_alloc_status()
@@ -346,7 +346,7 @@ Functions take an input length or define one in their contract; comparisons conc
 
   **Result:** 0 if verified, 1 otherwise
 
-  **Call shape:**
+  **Call shape [`mbedtls_memory_buffer_alloc_verify`](../../docs/core_catalog/bindings/crypto.lm2#L20799):**
 
   ```lm2
   crypto\mbedtls\mbedtls_memory_buffer_alloc_verify()
@@ -362,10 +362,10 @@ Functions take an input length or define one in their contract; comparisons conc
 
   Determine when the allocator should automatically verify the state of the entire chain of headers / meta-data. (Default: MBEDTLS_MEMORY_VERIFY_NONE)
 
-  **Call shape:**
+  **Call shape [`mbedtls_memory_buffer_set_verify`](../../docs/core_catalog/bindings/crypto.lm2#L10323):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_memory_buffer_set_verify(verify := input_verify)
+  crypto\mbedtls\mbedtls_memory_buffer_set_verify(input_verify)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -398,16 +398,24 @@ Functions take an input length or define one in their contract; comparisons conc
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`mbedtls_platform_zeroize`](../../docs/core_catalog/bindings/crypto.lm2#L13975):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_platform_zeroize(input_buf input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [platform_util.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform_util.h#L137) · [platform_util.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform_util.h#L159)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_079021f9df6cbfc2).
 
 - [`crypto\add`](../../docs/core_catalog/bindings/crypto.lm2#L3743)
 
-  **Call shape:**
+  **Call shape [`sodium_add`](../../docs/core_catalog/bindings/crypto.lm2#L3743):**
 
   ```lm2
-  crypto\libsodium\add(a := input_a; b := input_b; len := input_len)
+  crypto\libsodium\add(input_a input_b input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -420,10 +428,10 @@ Functions take an input length or define one in their contract; comparisons conc
 
   sodium_compare() returns -1 if b1_ < b2_, 1 if b1_ > b2_ and 0 if b1_ == b2_ It is suitable for lexicographical comparisons, or to compare nonces and counters stored in little-endian format. However, it is slower than sodium_memcmp().
 
-  **Call shape:**
+  **Call shape [`sodium_compare`](../../docs/core_catalog/bindings/crypto.lm2#L2531):**
 
   ```lm2
-  crypto\libsodium\compare(b1_ := input_b1_; b2_ := input_b2_; len := input_len)
+  crypto\libsodium\compare(input_b1_ input_b2_ input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -434,10 +442,10 @@ Functions take an input length or define one in their contract; comparisons conc
 
 - [`crypto\increment`](../../docs/core_catalog/bindings/crypto.lm2#L4264)
 
-  **Call shape:**
+  **Call shape [`sodium_increment`](../../docs/core_catalog/bindings/crypto.lm2#L4264):**
 
   ```lm2
-  crypto\libsodium\increment(n := input_n; nlen := input_nlen)
+  crypto\libsodium\increment(input_n input_nlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -448,10 +456,10 @@ Functions take an input length or define one in their contract; comparisons conc
 
 - [`crypto\is_zero`](../../docs/core_catalog/bindings/crypto.lm2#L2543)
 
-  **Call shape:**
+  **Call shape [`sodium_is_zero`](../../docs/core_catalog/bindings/crypto.lm2#L2543):**
 
   ```lm2
-  crypto\libsodium\is_zero(n := input_n; nlen := input_nlen)
+  crypto\libsodium\is_zero(input_n input_nlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -464,10 +472,10 @@ Functions take an input length or define one in their contract; comparisons conc
 
   WARNING: sodium_memcmp() must be used to verify if two secret keys are equal, in constant time. It returns 0 if the keys are equal, and -1 if they differ. This function is not designed for lexicographical comparisons.
 
-  **Call shape:**
+  **Call shape [`sodium_memcmp`](../../docs/core_catalog/bindings/crypto.lm2#L2559):**
 
   ```lm2
-  crypto\libsodium\memcmp(b1_ := input_b1_; b2_ := input_b2_; len := input_len)
+  crypto\libsodium\memcmp(input_b1_ input_b2_ input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -478,10 +486,10 @@ Functions take an input length or define one in their contract; comparisons conc
 
 - [`crypto\pad`](../../docs/core_catalog/bindings/crypto.lm2#L5988)
 
-  **Call shape:**
+  **Call shape [`sodium_pad`](../../docs/core_catalog/bindings/crypto.lm2#L5988):**
 
   ```lm2
-  crypto\libsodium\pad(padded_buflen_p := input_padded_buflen_p; buf := input_buf; unpadded_buflen := input_unpadded_buflen; blocksize := input_blocksize; max_buflen := input_max_buflen)
+  crypto\libsodium\pad(input_padded_buflen_p input_buf input_unpadded_buflen input_blocksize input_max_buflen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -492,10 +500,10 @@ Functions take an input length or define one in their contract; comparisons conc
 
 - [`crypto\sub`](../../docs/core_catalog/bindings/crypto.lm2#L3750)
 
-  **Call shape:**
+  **Call shape [`sodium_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3750):**
 
   ```lm2
-  crypto\libsodium\sub(a := input_a; b := input_b; len := input_len)
+  crypto\libsodium\sub(input_a input_b input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -506,10 +514,10 @@ Functions take an input length or define one in their contract; comparisons conc
 
 - [`crypto\unpad`](../../docs/core_catalog/bindings/crypto.lm2#L5970)
 
-  **Call shape:**
+  **Call shape [`sodium_unpad`](../../docs/core_catalog/bindings/crypto.lm2#L5970):**
 
   ```lm2
-  crypto\libsodium\unpad(unpadded_buflen_p := input_unpadded_buflen_p; buf := input_buf; padded_buflen := input_padded_buflen; blocksize := input_blocksize)
+  crypto\libsodium\unpad(input_unpadded_buflen_p input_buf input_padded_buflen input_blocksize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -532,7 +540,7 @@ Examples:
         c.lmx_systems_monocypher_readonly_uint8_t_16_cf3a646962: b
         return: int
         run:
-            return: crypto\crypto_verify16(a := a; b := b)
+            return: crypto\crypto_verify16(a b)
 ```
 
 Native inputs of this example:
@@ -563,10 +571,10 @@ Clearing removes a value from the specified buffer before reuse or release.
 
   Always zero out the buffer provided, without being optimized out by the compiler.
 
-  **Call shape:**
+  **Call shape [`apr_crypto_memzero`](../../docs/core_catalog/bindings/crypto.lm2#L153):**
 
   ```lm2
-  crypto\apr_util\crypto_memzero(buffer := input_buffer; size := input_size)
+  crypto\apr_util\crypto_memzero(input_buffer input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -579,10 +587,10 @@ Clearing removes a value from the specified buffer before reuse or release.
 
   LCOV_EXCL_STOP
 
-  **Call shape:**
+  **Call shape [`sodium_memzero`](../../docs/core_catalog/bindings/crypto.lm2#L5099):**
 
   ```lm2
-  crypto\libsodium\memzero(pnt := input_pnt; len := input_len)
+  crypto\libsodium\memzero(input_pnt input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -593,10 +601,10 @@ Clearing removes a value from the specified buffer before reuse or release.
 
 - [`crypto\stackzero`](../../docs/core_catalog/bindings/crypto.lm2#L1751)
 
-  **Call shape:**
+  **Call shape [`sodium_stackzero`](../../docs/core_catalog/bindings/crypto.lm2#L1751):**
 
   ```lm2
-  crypto\libsodium\stackzero(len := input_len)
+  crypto\libsodium\stackzero(input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -617,10 +625,10 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
 - [`crypto\mbedtls_free`](../../docs/core_catalog/bindings/crypto.lm2#L20864)
 
-  **Call shape:**
+  **Call shape [`mbedtls_free`](../../docs/core_catalog/bindings/crypto.lm2#L20864):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_free(ptr := input_ptr)
+  crypto\mbedtls\mbedtls_free(input_ptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -633,7 +641,7 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   Free the mutex for thread-safety and clear remaining memory
 
-  **Call shape:**
+  **Call shape [`mbedtls_memory_buffer_alloc_free`](../../docs/core_catalog/bindings/crypto.lm2#L20817):**
 
   ```lm2
   crypto\mbedtls\mbedtls_memory_buffer_alloc_free()
@@ -651,10 +659,10 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   **Result:** `0.`
 
-  **Call shape:**
+  **Call shape [`mbedtls_platform_set_calloc_free`](../../docs/core_catalog/bindings/crypto.lm2#L12836):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_set_calloc_free(calloc_func := input_calloc_func; free_func := input_free_func)
+  crypto\mbedtls\mbedtls_platform_set_calloc_free(input_calloc_func input_free_func)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -686,6 +694,14 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`mbedtls_psa_crypto_free`](../../docs/core_catalog/bindings/crypto.lm2#L20837):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_psa_crypto_free()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
   Source: [crypto_extra.h:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L232) · [crypto_extra.h:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L242)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_fd9ac983416ebc3d).
@@ -694,7 +710,7 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   Free global mutexes.
 
-  **Call shape:**
+  **Call shape [`mbedtls_threading_free_alt`](../../docs/core_catalog/bindings/crypto.lm2#L20843):**
 
   ```lm2
   crypto\mbedtls\mbedtls_threading_free_alt()
@@ -708,10 +724,10 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
 - [`crypto\allocarray`](../../docs/core_catalog/bindings/crypto.lm2#L8024)
 
-  **Call shape:**
+  **Call shape [`sodium_allocarray`](../../docs/core_catalog/bindings/crypto.lm2#L8024):**
 
   ```lm2
-  crypto\libsodium\allocarray(count := input_count; size := input_size)
+  crypto\libsodium\allocarray(input_count input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -722,10 +738,10 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
 - [`crypto\free`](../../docs/core_catalog/bindings/crypto.lm2#L7881)
 
-  **Call shape:**
+  **Call shape [`sodium_free`](../../docs/core_catalog/bindings/crypto.lm2#L7881):**
 
   ```lm2
-  crypto\libsodium\free(ptr := input_ptr)
+  crypto\libsodium\free(input_ptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -738,10 +754,10 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   WARNING: sodium_malloc() and sodium_allocarray() are not general-purpose allocation functions.
 
-  **Call shape:**
+  **Call shape [`sodium_malloc`](../../docs/core_catalog/bindings/crypto.lm2#L1761):**
 
   ```lm2
-  crypto\libsodium\malloc(size := input_size)
+  crypto\libsodium\malloc(input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -752,10 +768,10 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
 - [`crypto\mlock`](../../docs/core_catalog/bindings/crypto.lm2#L5082)
 
-  **Call shape:**
+  **Call shape [`sodium_mlock`](../../docs/core_catalog/bindings/crypto.lm2#L5082):**
 
   ```lm2
-  crypto\libsodium\mlock(addr := input_addr; len := input_len)
+  crypto\libsodium\mlock(input_addr input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -766,10 +782,10 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
 - [`crypto\mprotect_noaccess`](../../docs/core_catalog/bindings/crypto.lm2#L7863)
 
-  **Call shape:**
+  **Call shape [`sodium_mprotect_noaccess`](../../docs/core_catalog/bindings/crypto.lm2#L7863):**
 
   ```lm2
-  crypto\libsodium\mprotect_noaccess(ptr := input_ptr)
+  crypto\libsodium\mprotect_noaccess(input_ptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -780,10 +796,10 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
 - [`crypto\mprotect_readonly`](../../docs/core_catalog/bindings/crypto.lm2#L7868)
 
-  **Call shape:**
+  **Call shape [`sodium_mprotect_readonly`](../../docs/core_catalog/bindings/crypto.lm2#L7868):**
 
   ```lm2
-  crypto\libsodium\mprotect_readonly(ptr := input_ptr)
+  crypto\libsodium\mprotect_readonly(input_ptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -794,10 +810,10 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
 - [`crypto\mprotect_readwrite`](../../docs/core_catalog/bindings/crypto.lm2#L7873)
 
-  **Call shape:**
+  **Call shape [`sodium_mprotect_readwrite`](../../docs/core_catalog/bindings/crypto.lm2#L7873):**
 
   ```lm2
-  crypto\libsodium\mprotect_readwrite(ptr := input_ptr)
+  crypto\libsodium\mprotect_readwrite(input_ptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -808,10 +824,10 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
 - [`crypto\munlock`](../../docs/core_catalog/bindings/crypto.lm2#L5088)
 
-  **Call shape:**
+  **Call shape [`sodium_munlock`](../../docs/core_catalog/bindings/crypto.lm2#L5088):**
 
   ```lm2
-  crypto\libsodium\munlock(addr := input_addr; len := input_len)
+  crypto\libsodium\munlock(input_addr input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

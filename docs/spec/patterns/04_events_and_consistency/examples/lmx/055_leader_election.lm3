@@ -7,6 +7,6 @@ CandidateMessage:
         int: token coordinator\acquire(id)
         if: token = 0
             return: 0
-        int: result resource\writeIfCurrent(token; id)
-        coordinator\release(id; token)
+        int: result resource\writeIfCurrent(token id)
+        coordinator\release(id token)
         return: result

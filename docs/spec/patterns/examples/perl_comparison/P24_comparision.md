@@ -26,8 +26,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 803 | 1323 | 54 |
-| LMX функциональный | 682 | 1149 | 47 |
+| LMX процедурный | 801 | 1321 | 54 |
+| LMX функциональный | 680 | 1147 | 47 |
 | Perl | <span style="color:#176233"><u>365</u></span> | 521 | 18 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -57,14 +57,14 @@ Trace:
         return: @
         open:
             throws: copy(@Trace\lib\code\throws)
-            lib\code(1; 2)
+            lib\code(1 2)
         return: Resource
     Action:
         @: resource
         return: int
         use:
             throws: copy(@Trace\lib\code\throws)
-            lib\code(2; 1)
+            lib\code(2 1)
         return: resource\value + resource\width
     Release:
         @: resource
@@ -96,7 +96,7 @@ Example:
                 return: (0; Trace\events)
 ```
 
-[Полный исходник](source/lmx/procedural/P24.lm3). 803 непробельных символов; 54 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/P24.lm3). 801 непробельных символов; 54 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -123,14 +123,14 @@ Trace:
         return: @
         open:
             throws: copy(@Trace\lib\code\throws)
-            lib\code(1; 2)
+            lib\code(1 2)
         return: Resource
     Action:
         @: resource
         return: int
         use:
             throws: copy(@Trace\lib\code\throws)
-            lib\code(2; 1)
+            lib\code(2 1)
         return: resource\value + resource\width
     Release:
         @: resource
@@ -144,7 +144,7 @@ Example:
         throws: copy(@bracket\throws)
         Trace\mode := mode
         Trace\events := 0
-        int: value \bracket(@Trace\Acquire\open; @Trace\Release\close; @Trace\Action\use)
+        int: value \bracket(@Trace\Acquire\open, @Trace\Release\close, @Trace\Action\use)
         return: (value; Trace\events)
         catch:
             @: failure
@@ -152,7 +152,7 @@ Example:
                 return: (0; Trace\events)
 ```
 
-[Полный исходник](source/lmx/P24.lm3). 682 непробельных символов; 47 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/P24.lm3). 680 непробельных символов; 47 непустых строк. Все объявления и Throws включены.
 
 ## Perl
 

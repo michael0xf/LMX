@@ -28,8 +28,8 @@ O(V+E) времени в худшем случае, O(V) дополнитель�
 
 | Стиль | Обычный вызов после запуска |
 | --- | --- |
-| Процедурный | `BreadthFirst\run(graph; start; BfsProcedural\run)` |
-| Функциональный | `BreadthFirst\run(graph; start; BfsFunctional\run)` |
+| Процедурный | `BreadthFirst\run(graph start BfsProcedural\run)` |
+| Функциональный | `BreadthFirst\run(graph start BfsFunctional\run)` |
 
 [Общий AlgorithmArray — полное тело](README.md#общая-подготовка-массива), [исходник](examples/lmx/common/array.lm3), выделяет массив и явно заполняет его через [ядровый fill](../LMX_Fn_Receivers/src/fill.lmx). Его тело входит в полную границу каждого стиля один раз. Оно не предполагает нулевого результата resize и не скрывает алгоритм задачи.
 
@@ -56,13 +56,13 @@ BreadthFirst:
         int: n length(graph)
         @: state (@: graph 0; @: distance 0; @: queue 0; int: head 0; int: tail 1; int: nextDistance 0)
         state\graph := graph
-        state\distance := AlgorithmArray\make([]int; n; (-1 record))
+        state\distance := AlgorithmArray\make([]int, n, (-1 record))
         if: n = 0
             return: state\distance
-        state\queue := FxSeqAllocate\make([]int; n)
+        state\queue := FxSeqAllocate\make([]int, n)
         state\queue[0] := start
         state\distance[start] := 0
-        FxApply\apply(traverse; FxOne\make(state))
+        FxApply\apply(traverse, FxOne\make(state))
         return: state\distance
 
 BfsDiscover:
@@ -96,7 +96,7 @@ BfsProcedural:
             @: row state\graph[vertex]
             int: i 0
             while: i < length(row)
-                state\tail := BfsDiscover\run(state; state\tail; row[i])
+                state\tail := BfsDiscover\run(state, state\tail, row[i])
                 i += 1
         ---
         return: 0
@@ -117,7 +117,7 @@ BfsVisit:
         int: vertex state\queue[state\head]
         state\head += 1
         state\nextDistance := state\distance[vertex] + 1
-        state\tail := \foldl(state\graph[vertex]; (state\tail record); partial(@BfsDiscover\run; (state)))
+        state\tail := \foldl(state\graph[vertex], (state\tail record), partial(@BfsDiscover\run, (state)))
         return: vertex
 
 BfsFunctional:
@@ -125,7 +125,7 @@ BfsFunctional:
     return: int
     run:
         throws: copy(@collect\throws) copy(@partial\throws)
-        collect(partial(@BfsVisit\next; (state)))
+        collect(partial(@BfsVisit\next, (state)))
         return: 0
 ```
 
@@ -202,8 +202,8 @@ final class BreadthFirstExample {
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 1259 | 62 |
-| LMX — функциональный | 1413 | 65 |
+| LMX — процедурный | 1257 | 62 |
+| LMX — функциональный | 1411 | 65 |
 | Python | <span style="color:#176233"><u>293</u></span> | 15 |
 | Java | 447 | 22 |
 

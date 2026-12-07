@@ -6,5 +6,5 @@ Example:
     return: @
     run:
         throws: copy(@splice\throws)
-        @: removed splice(items; begin; end; values)
+        @: removed splice(items begin end values)
         return: (items; removed)

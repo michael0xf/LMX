@@ -57,7 +57,7 @@ Example:
                 while: j < length(out) && out[j] != xs[i]
                     j += 1
                 if: j = length(out)
-                    FxSeqPush\append(out; (xs[i] record))
+                    FxSeqPush\append(out, (xs[i] record))
             ---
             i += 1
         return: out
@@ -73,7 +73,7 @@ Example:
     return: @
     run:
         throws: copy(@compress\throws) copy(@unique\throws)
-        return: unique(compress(xs; xs % 2 != 0))
+        return: unique(compress(xs, xs % 2 != 0))
 ```
 
 [Полный исходник](source/lmx/J06.lm3). 112 непробельных символов; 6 непустых строк. Все объявления и Throws включены.

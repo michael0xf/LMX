@@ -15,11 +15,11 @@ LowerBoundStep:
         @: searchKey needle
         @: comparator less
         int: middle begin + (finish - begin) / 2
-        @: item FxSeqRead\read(sourceItems; middle)
-        @: flag FxApply\apply(comparator; FxTwo\make(item; searchKey))
+        @: item FxSeqRead\read(sourceItems middle)
+        @: flag FxApply\apply(comparator, FxTwo\make(item searchKey))
         if: FxSeqPredicate\truth(flag) != 0
-            return: search(sourceItems; searchKey; comparator; middle + 1; finish)
-        return: search(sourceItems; searchKey; comparator; begin; middle)
+            return: search(sourceItems, searchKey, comparator, middle + 1, finish)
+        return: search(sourceItems searchKey comparator begin middle)
 
 LowerBound:
     @: items
@@ -33,4 +33,4 @@ LowerBound:
         int: count length(sourceItems)
         if: count = 0
             return: 0
-        return: LowerBoundStep\search(sourceItems; needle; less; 0; count)
+        return: LowerBoundStep\search(sourceItems needle less 0 count)

@@ -39,7 +39,7 @@ C99Help_bundles_extra_cute_tiled:
             int: tile_data_gid 1073741831
             return: int
             run:
-                return: document\map\cute_tiled_unset_flags(tile_data_gid := tile_data_gid)
+                return: document\map\cute_tiled_unset_flags(tile_data_gid)
     ---
     Tests:
         []char: file "bundles_extra_cute_tiled.help.lm2"
@@ -52,11 +52,11 @@ C99Help_bundles_extra_cute_tiled:
             return: int
             check:
                 int: input00_00 1073741831
-                int: actual00 C99Help_bundles_extra_cute_tiled\Examples\usage\run(tile_data_gid := input00_00)
+                int: actual00 C99Help_bundles_extra_cute_tiled\Examples\usage\run(input00_00)
                 if: actual00 != (7)
                     return: 0
                 int: input01_00 7
-                int: actual01 C99Help_bundles_extra_cute_tiled\Examples\usage\run(tile_data_gid := input01_00)
+                int: actual01 C99Help_bundles_extra_cute_tiled\Examples\usage\run(input01_00)
                 if: actual01 != (7)
                     return: 0
                 return: 1
@@ -76,10 +76,10 @@ C99Help_bundles_extra_cute_tiled:
             []char: sha256 "9e050b42d5f9c929d5834d2eee7907156d511a142bdd0d77b2dfee094902b733"
         local002:
             []char: file "document.lm2"
-            int: line 60737
+            int: line 60741
             []char: role "Source of this example and its expected behavior; not the LMX test entry."
             []char: note "Authoritative grouped scalar adapter DATA and method body, including the scalar return type."
-            []char: sha256 "7dba053e07446ae1b10eee82dd72eb1055ccb73d28aff89f184e69cba32c53bf"
+            []char: sha256 "8a5c5066c6267dee717ffbd7f430fdede6c5c593bad4fbf5e719da81f155a39a"
         upstream000:
             []char: url "https://github.com/RandyGaul/cute_headers/tree/476d688d8cdcaf1c3890a106a6421849a29ed988"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

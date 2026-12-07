@@ -12,7 +12,7 @@ The facade coordinates two independently callable operations for calculating goo
 
 ## LMX architecture
 
-Like functions in one Python module, subtotal, fee, quote, and demo reside in a shared checkout group. DATA declares quantity, price, weight, zone, and return once; each method uses only the fields it needs. quote calls subtotal() and fee() with values passed automatically. These two operations can also be called separately: checkout\subtotal(3; 10) and checkout\fee(weight := 2; zone := 1). Named arguments to fee select the required fields of the shared DATA, rather than its first two positions.
+Like functions in one Python module, subtotal, fee, quote, and demo reside in a shared checkout group. DATA declares quantity, price, weight, zone, and return once; each method uses only the fields it needs. quote calls subtotal() and fee() with values passed automatically. These two operations can also be called separately: checkout\subtotal(3 10) and checkout\fee(weight := 2, zone := 1). Named arguments to fee select the required fields of the shared DATA, rather than its first two positions.
 
 The consistent rules are applied: a method's DATA is its actual parent; ordinary references retain the selected Structures; unmarked declarations use their own or lexical context; only a receiving `dynamic` permits a same-named caller source. Ordinary dependencies are passed as explicit arguments. `node\` selects a lexical relationship. A blank line closes a root block. [Binding](../LMX_semantics.en.md#binding-places) · [Import](../LMX_semantics.en.md#import-receiver) · [Block boundaries](../LMX_grammar.en.md#levels)
 
@@ -49,13 +49,13 @@ checkout:
     fee:
         return: weight * 2 + zone * 5
     quote:
-        return: subtotal(quantity; price) + fee(weight := weight; zone := zone)
+        return: subtotal(quantity price) + fee(weight := weight, zone := zone)
     demo:
-        return: quote(3; 10; 2; 1)
+        return: quote(3 10 2 1)
 ```
 External invocation: `checkout\demo()`. It is excluded from the measurement.
 
-quote(3; 10; 2; 1) obtains subtotal = 30 and fee = 9, then returns 39. The additional scenario quote(1; 8; 3; 2) returns 24.
+quote(3 10 2 1) obtains subtotal = 30 and fee = 9, then returns 39. The additional scenario quote(1 8 3 2) returns 24.
 
 ## 2. Python
 

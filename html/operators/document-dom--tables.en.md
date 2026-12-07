@@ -10,7 +10,7 @@ Group: `document\dom`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| LibDOM | [Help](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L24447) | Build and inspect DOM objects with reference-counted strings and nodes. |
+| LibDOM | [Help](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L24451) | Build and inspect DOM objects with reference-counted strings and nodes. |
 
 <a id="purpose-tables"></a>
 ## Tables
@@ -25,12 +25,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 | `index`, `caption`, `t_head`, `t_foot`, `rows`, `row_out`, `new_row`, `t_bodies` | The position of an inserted/deleted row or cell and the resulting node/collection. Caption, t_head and t_foot identify their table sections. |
 | `align`, `v_align`, `ch`, `ch_off`, `width`, `bg_color`, `border`, `cell_padding` | Alignment, dimensions, spans and cell/column presentation. Get/set pairs return or assign the corresponding DOM property. |
 
-- [`document\dom\dom_html_table_caption_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L31706)
+- [`document\dom\dom_html_table_caption_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L31710)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_caption_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L31710):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_caption_element_get_align(element := input_element; align := input_align)
+  document\dom\libdom\dom_html_table_caption_element_get_align(input_element input_align)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -39,12 +39,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_92c26a22fb15da4d).
 
-- [`document\dom\dom_html_table_caption_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L31694)
+- [`document\dom\dom_html_table_caption_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L31698)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_caption_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L31698):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_caption_element_set_align(element := input_element; align := input_align)
+  document\dom\libdom\dom_html_table_caption_element_set_align(input_element input_align)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -53,16 +53,16 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_37ceaa49e088f954).
 
-- [`document\dom\dom_html_table_element_create_caption`](../../docs/core_catalog/bindings/document.lm2#L32393)
+- [`document\dom\dom_html_table_element_create_caption`](../../docs/core_catalog/bindings/document.lm2#L32397)
 
   Get or Create the table caption
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_table_element_create_caption`](../../docs/core_catalog/bindings/document.lm2#L32397):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_create_caption(element := input_element; caption := input_caption)
+  document\dom\libdom\dom_html_table_element_create_caption(input_element input_caption)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -71,16 +71,16 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_187f090cba1fc744).
 
-- [`document\dom\dom_html_table_element_create_t_foot`](../../docs/core_catalog/bindings/document.lm2#L32406)
+- [`document\dom\dom_html_table_element_create_t_foot`](../../docs/core_catalog/bindings/document.lm2#L32410)
 
   Get or Create the table Foot
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_table_element_create_t_foot`](../../docs/core_catalog/bindings/document.lm2#L32410):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_create_t_foot(element := input_element; t_foot := input_t_foot)
+  document\dom\libdom\dom_html_table_element_create_t_foot(input_element input_t_foot)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -89,16 +89,16 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_cb193551fd4a003f).
 
-- [`document\dom\dom_html_table_element_create_t_head`](../../docs/core_catalog/bindings/document.lm2#L32419)
+- [`document\dom\dom_html_table_element_create_t_head`](../../docs/core_catalog/bindings/document.lm2#L32423)
 
   Get or Create the table Head
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_table_element_create_t_head`](../../docs/core_catalog/bindings/document.lm2#L32423):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_create_t_head(element := input_element; t_head := input_t_head)
+  document\dom\libdom\dom_html_table_element_create_t_head(input_element input_t_head)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -107,16 +107,16 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_0f8b6e8b5e9792ac).
 
-- [`document\dom\dom_html_table_element_delete_caption`](../../docs/core_catalog/bindings/document.lm2#L33642)
+- [`document\dom\dom_html_table_element_delete_caption`](../../docs/core_catalog/bindings/document.lm2#L33646)
 
   Delete the table caption, if one exists
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_table_element_delete_caption`](../../docs/core_catalog/bindings/document.lm2#L33646):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_delete_caption(element := input_element)
+  document\dom\libdom\dom_html_table_element_delete_caption(input_element)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -125,16 +125,16 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_bc91010144783839).
 
-- [`document\dom\dom_html_table_element_delete_row`](../../docs/core_catalog/bindings/document.lm2#L32198)
+- [`document\dom\dom_html_table_element_delete_row`](../../docs/core_catalog/bindings/document.lm2#L32202)
 
   Delete the table Head, if one exists
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_table_element_delete_row`](../../docs/core_catalog/bindings/document.lm2#L32202):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_delete_row(element := input_element; index := input_index)
+  document\dom\libdom\dom_html_table_element_delete_row(input_element input_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -143,16 +143,16 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_087ff465031dc21e).
 
-- [`document\dom\dom_html_table_element_delete_t_foot`](../../docs/core_catalog/bindings/document.lm2#L33649)
+- [`document\dom\dom_html_table_element_delete_t_foot`](../../docs/core_catalog/bindings/document.lm2#L33653)
 
   Delete the table Foot, if one exists
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_table_element_delete_t_foot`](../../docs/core_catalog/bindings/document.lm2#L33653):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_delete_t_foot(element := input_element)
+  document\dom\libdom\dom_html_table_element_delete_t_foot(input_element)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -161,16 +161,16 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_980c7403605c795e).
 
-- [`document\dom\dom_html_table_element_delete_t_head`](../../docs/core_catalog/bindings/document.lm2#L33656)
+- [`document\dom\dom_html_table_element_delete_t_head`](../../docs/core_catalog/bindings/document.lm2#L33660)
 
   Delete the table Head, if one exists
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_table_element_delete_t_head`](../../docs/core_catalog/bindings/document.lm2#L33660):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_delete_t_head(element := input_element)
+  document\dom\libdom\dom_html_table_element_delete_t_head(input_element)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -179,12 +179,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_4e0dc51d82d56e0c).
 
-- [`document\dom\dom_html_table_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32469)
+- [`document\dom\dom_html_table_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32473)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32473):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_get_align(table := input_table; align := input_align)
+  document\dom\libdom\dom_html_table_element_get_align(input_table input_align)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -193,12 +193,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_b473a89a2c0656dc).
 
-- [`document\dom\dom_html_table_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32480)
+- [`document\dom\dom_html_table_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32484)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32484):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_get_bg_color(table := input_table; bg_color := input_bg_color)
+  document\dom\libdom\dom_html_table_element_get_bg_color(input_table input_bg_color)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -207,12 +207,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_fa1a17cafd19030d).
 
-- [`document\dom\dom_html_table_element_get_border`](../../docs/core_catalog/bindings/document.lm2#L32491)
+- [`document\dom\dom_html_table_element_get_border`](../../docs/core_catalog/bindings/document.lm2#L32495)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_element_get_border`](../../docs/core_catalog/bindings/document.lm2#L32495):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_get_border(table := input_table; border := input_border)
+  document\dom\libdom\dom_html_table_element_get_border(input_table input_border)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -221,14 +221,14 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_90388615679fec09).
 
-- [`document\dom\dom_html_table_element_get_caption`](../../docs/core_catalog/bindings/document.lm2#L32432)
+- [`document\dom\dom_html_table_element_get_caption`](../../docs/core_catalog/bindings/document.lm2#L32436)
 
   Get the caption Attribute
 
-  **Call shape:**
+  **Call shape [`dom_html_table_element_get_caption`](../../docs/core_catalog/bindings/document.lm2#L32436):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_get_caption(element := input_element; caption := input_caption)
+  document\dom\libdom\dom_html_table_element_get_caption(input_element input_caption)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -237,12 +237,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_8d1da6617797d345).
 
-- [`document\dom\dom_html_table_element_get_cell_padding`](../../docs/core_catalog/bindings/document.lm2#L32502)
+- [`document\dom\dom_html_table_element_get_cell_padding`](../../docs/core_catalog/bindings/document.lm2#L32506)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_element_get_cell_padding`](../../docs/core_catalog/bindings/document.lm2#L32506):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_get_cell_padding(table := input_table; cell_padding := input_cell_padding)
+  document\dom\libdom\dom_html_table_element_get_cell_padding(input_table input_cell_padding)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -251,12 +251,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_9fd8d3487d0075ad).
 
-- [`document\dom\dom_html_table_element_get_cell_spacing`](../../docs/core_catalog/bindings/document.lm2#L32513)
+- [`document\dom\dom_html_table_element_get_cell_spacing`](../../docs/core_catalog/bindings/document.lm2#L32517)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_element_get_cell_spacing`](../../docs/core_catalog/bindings/document.lm2#L32517):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_get_cell_spacing(table := input_table; cell_spacing := input_cell_spacing)
+  document\dom\libdom\dom_html_table_element_get_cell_spacing(input_table input_cell_spacing)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -265,12 +265,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_e271bbf4f3079bac).
 
-- [`document\dom\dom_html_table_element_get_frame`](../../docs/core_catalog/bindings/document.lm2#L32524)
+- [`document\dom\dom_html_table_element_get_frame`](../../docs/core_catalog/bindings/document.lm2#L32528)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_element_get_frame`](../../docs/core_catalog/bindings/document.lm2#L32528):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_get_frame(table := input_table; frame := input_frame)
+  document\dom\libdom\dom_html_table_element_get_frame(input_table input_frame)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -279,16 +279,16 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_0bd4003bc448b5b9).
 
-- [`document\dom\dom_html_table_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L32366)
+- [`document\dom\dom_html_table_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L32370)
 
   Get the rows collection
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_table_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L32370):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_get_rows(element := input_element; rows := input_rows)
+  document\dom\libdom\dom_html_table_element_get_rows(input_element input_rows)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -297,12 +297,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_35a323ac58e0482d).
 
-- [`document\dom\dom_html_table_element_get_rules`](../../docs/core_catalog/bindings/document.lm2#L32535)
+- [`document\dom\dom_html_table_element_get_rules`](../../docs/core_catalog/bindings/document.lm2#L32539)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_element_get_rules`](../../docs/core_catalog/bindings/document.lm2#L32539):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_get_rules(table := input_table; rules := input_rules)
+  document\dom\libdom\dom_html_table_element_get_rules(input_table input_rules)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -311,12 +311,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_db010afe0722d046).
 
-- [`document\dom\dom_html_table_element_get_summary`](../../docs/core_catalog/bindings/document.lm2#L32546)
+- [`document\dom\dom_html_table_element_get_summary`](../../docs/core_catalog/bindings/document.lm2#L32550)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_element_get_summary`](../../docs/core_catalog/bindings/document.lm2#L32550):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_get_summary(table := input_table; summary := input_summary)
+  document\dom\libdom\dom_html_table_element_get_summary(input_table input_summary)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -325,16 +325,16 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_8a2c8a5712c40c54).
 
-- [`document\dom\dom_html_table_element_get_t_bodies`](../../docs/core_catalog/bindings/document.lm2#L32379)
+- [`document\dom\dom_html_table_element_get_t_bodies`](../../docs/core_catalog/bindings/document.lm2#L32383)
 
   Get the tBodies collection
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_table_element_get_t_bodies`](../../docs/core_catalog/bindings/document.lm2#L32383):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_get_t_bodies(element := input_element; t_bodies := input_t_bodies)
+  document\dom\libdom\dom_html_table_element_get_t_bodies(input_element input_t_bodies)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -343,14 +343,14 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_7a372078298c5183).
 
-- [`document\dom\dom_html_table_element_get_t_foot`](../../docs/core_catalog/bindings/document.lm2#L32445)
+- [`document\dom\dom_html_table_element_get_t_foot`](../../docs/core_catalog/bindings/document.lm2#L32449)
 
   Get the t_foot Attribute
 
-  **Call shape:**
+  **Call shape [`dom_html_table_element_get_t_foot`](../../docs/core_catalog/bindings/document.lm2#L32449):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_get_t_foot(element := input_element; t_foot := input_t_foot)
+  document\dom\libdom\dom_html_table_element_get_t_foot(input_element input_t_foot)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -359,14 +359,14 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_3c9bc747b814e911).
 
-- [`document\dom\dom_html_table_element_get_t_head`](../../docs/core_catalog/bindings/document.lm2#L32457)
+- [`document\dom\dom_html_table_element_get_t_head`](../../docs/core_catalog/bindings/document.lm2#L32461)
 
   Get the t_head Attribute
 
-  **Call shape:**
+  **Call shape [`dom_html_table_element_get_t_head`](../../docs/core_catalog/bindings/document.lm2#L32461):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_get_t_head(element := input_element; t_head := input_t_head)
+  document\dom\libdom\dom_html_table_element_get_t_head(input_element input_t_head)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -375,12 +375,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_ffcb674566d17226).
 
-- [`document\dom\dom_html_table_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L32557)
+- [`document\dom\dom_html_table_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L32561)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L32561):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_get_width(table := input_table; width := input_width)
+  document\dom\libdom\dom_html_table_element_get_width(input_table input_width)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -389,16 +389,16 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_1f627f46348f578d).
 
-- [`document\dom\dom_html_table_element_insert_row`](../../docs/core_catalog/bindings/document.lm2#L32214)
+- [`document\dom\dom_html_table_element_insert_row`](../../docs/core_catalog/bindings/document.lm2#L32218)
 
   Insert a new Row into the table
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_table_element_insert_row`](../../docs/core_catalog/bindings/document.lm2#L32218):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_insert_row(element := input_element; index := input_index; row_out := input_row_out)
+  document\dom\libdom\dom_html_table_element_insert_row(input_element input_index input_row_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -407,12 +407,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_ff26a79e893e6a8b).
 
-- [`document\dom\dom_html_table_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32264)
+- [`document\dom\dom_html_table_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32268)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32268):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_set_align(table := input_table; align := input_align)
+  document\dom\libdom\dom_html_table_element_set_align(input_table input_align)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -421,12 +421,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_9a401d3645173c02).
 
-- [`document\dom\dom_html_table_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32275)
+- [`document\dom\dom_html_table_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32279)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32279):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_set_bg_color(table := input_table; bg_color := input_bg_color)
+  document\dom\libdom\dom_html_table_element_set_bg_color(input_table input_bg_color)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -435,12 +435,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_f174fe0a00aa70e8).
 
-- [`document\dom\dom_html_table_element_set_border`](../../docs/core_catalog/bindings/document.lm2#L32286)
+- [`document\dom\dom_html_table_element_set_border`](../../docs/core_catalog/bindings/document.lm2#L32290)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_element_set_border`](../../docs/core_catalog/bindings/document.lm2#L32290):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_set_border(table := input_table; border := input_border)
+  document\dom\libdom\dom_html_table_element_set_border(input_table input_border)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -449,14 +449,14 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_aa170241b3748787).
 
-- [`document\dom\dom_html_table_element_set_caption`](../../docs/core_catalog/bindings/document.lm2#L32227)
+- [`document\dom\dom_html_table_element_set_caption`](../../docs/core_catalog/bindings/document.lm2#L32231)
 
   Set the caption Attribute
 
-  **Call shape:**
+  **Call shape [`dom_html_table_element_set_caption`](../../docs/core_catalog/bindings/document.lm2#L32231):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_set_caption(element := input_element; caption := input_caption)
+  document\dom\libdom\dom_html_table_element_set_caption(input_element input_caption)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -465,12 +465,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_3e7f265a2a9f1dc4).
 
-- [`document\dom\dom_html_table_element_set_cell_padding`](../../docs/core_catalog/bindings/document.lm2#L32297)
+- [`document\dom\dom_html_table_element_set_cell_padding`](../../docs/core_catalog/bindings/document.lm2#L32301)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_element_set_cell_padding`](../../docs/core_catalog/bindings/document.lm2#L32301):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_set_cell_padding(table := input_table; cell_padding := input_cell_padding)
+  document\dom\libdom\dom_html_table_element_set_cell_padding(input_table input_cell_padding)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -479,12 +479,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_e081becaa0e2ce3b).
 
-- [`document\dom\dom_html_table_element_set_cell_spacing`](../../docs/core_catalog/bindings/document.lm2#L32308)
+- [`document\dom\dom_html_table_element_set_cell_spacing`](../../docs/core_catalog/bindings/document.lm2#L32312)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_element_set_cell_spacing`](../../docs/core_catalog/bindings/document.lm2#L32312):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_set_cell_spacing(table := input_table; cell_spacing := input_cell_spacing)
+  document\dom\libdom\dom_html_table_element_set_cell_spacing(input_table input_cell_spacing)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -493,12 +493,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_e7c9642e4723831b).
 
-- [`document\dom\dom_html_table_element_set_frame`](../../docs/core_catalog/bindings/document.lm2#L32319)
+- [`document\dom\dom_html_table_element_set_frame`](../../docs/core_catalog/bindings/document.lm2#L32323)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_element_set_frame`](../../docs/core_catalog/bindings/document.lm2#L32323):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_set_frame(table := input_table; frame := input_frame)
+  document\dom\libdom\dom_html_table_element_set_frame(input_table input_frame)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -507,12 +507,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_34592fcfe5e17ddf).
 
-- [`document\dom\dom_html_table_element_set_rules`](../../docs/core_catalog/bindings/document.lm2#L32330)
+- [`document\dom\dom_html_table_element_set_rules`](../../docs/core_catalog/bindings/document.lm2#L32334)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_element_set_rules`](../../docs/core_catalog/bindings/document.lm2#L32334):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_set_rules(table := input_table; rules := input_rules)
+  document\dom\libdom\dom_html_table_element_set_rules(input_table input_rules)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -521,12 +521,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_cb8e3b130c8d8b36).
 
-- [`document\dom\dom_html_table_element_set_summary`](../../docs/core_catalog/bindings/document.lm2#L32341)
+- [`document\dom\dom_html_table_element_set_summary`](../../docs/core_catalog/bindings/document.lm2#L32345)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_element_set_summary`](../../docs/core_catalog/bindings/document.lm2#L32345):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_set_summary(table := input_table; summary := input_summary)
+  document\dom\libdom\dom_html_table_element_set_summary(input_table input_summary)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -535,14 +535,14 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_8eda634145b9bc91).
 
-- [`document\dom\dom_html_table_element_set_t_foot`](../../docs/core_catalog/bindings/document.lm2#L32240)
+- [`document\dom\dom_html_table_element_set_t_foot`](../../docs/core_catalog/bindings/document.lm2#L32244)
 
   Set the t_foot Attribute
 
-  **Call shape:**
+  **Call shape [`dom_html_table_element_set_t_foot`](../../docs/core_catalog/bindings/document.lm2#L32244):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_set_t_foot(element := input_element; t_foot := input_t_foot)
+  document\dom\libdom\dom_html_table_element_set_t_foot(input_element input_t_foot)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -551,14 +551,14 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_5d850e5c0c7eb62e).
 
-- [`document\dom\dom_html_table_element_set_t_head`](../../docs/core_catalog/bindings/document.lm2#L32252)
+- [`document\dom\dom_html_table_element_set_t_head`](../../docs/core_catalog/bindings/document.lm2#L32256)
 
   Set the t_head Attribute
 
-  **Call shape:**
+  **Call shape [`dom_html_table_element_set_t_head`](../../docs/core_catalog/bindings/document.lm2#L32256):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_set_t_head(element := input_element; t_head := input_t_head)
+  document\dom\libdom\dom_html_table_element_set_t_head(input_element input_t_head)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -567,12 +567,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_0e37df86724cf993).
 
-- [`document\dom\dom_html_table_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L32352)
+- [`document\dom\dom_html_table_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L32356)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L32356):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_set_width(table := input_table; width := input_width)
+  document\dom\libdom\dom_html_table_element_set_width(input_table input_width)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -581,16 +581,16 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_b730a65f92bf55cb).
 
-- [`document\dom\dom_html_table_section_element_delete_row`](../../docs/core_catalog/bindings/document.lm2#L32754)
+- [`document\dom\dom_html_table_section_element_delete_row`](../../docs/core_catalog/bindings/document.lm2#L32758)
 
   Delete Row at given Index
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_table_section_element_delete_row`](../../docs/core_catalog/bindings/document.lm2#L32758):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_section_element_delete_row(element := input_element; index := input_index)
+  document\dom\libdom\dom_html_table_section_element_delete_row(input_element input_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -599,12 +599,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_4e3d4fee4b93ab51).
 
-- [`document\dom\dom_html_table_section_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32841)
+- [`document\dom\dom_html_table_section_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32845)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_section_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32845):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_section_element_get_align(table_section := input_table_section; align := input_align)
+  document\dom\libdom\dom_html_table_section_element_get_align(input_table_section input_align)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -613,12 +613,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_20d7c17124f43f22).
 
-- [`document\dom\dom_html_table_section_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L32863)
+- [`document\dom\dom_html_table_section_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L32867)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_section_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L32867):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_section_element_get_ch(table_section := input_table_section; ch := input_ch)
+  document\dom\libdom\dom_html_table_section_element_get_ch(input_table_section input_ch)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -627,12 +627,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_986b151785d76786).
 
-- [`document\dom\dom_html_table_section_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32852)
+- [`document\dom\dom_html_table_section_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32856)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_section_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32856):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_section_element_get_ch_off(table_section := input_table_section; ch_off := input_ch_off)
+  document\dom\libdom\dom_html_table_section_element_get_ch_off(input_table_section input_ch_off)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -641,16 +641,16 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_43d5d72ddba8fd81).
 
-- [`document\dom\dom_html_table_section_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L32829)
+- [`document\dom\dom_html_table_section_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L32833)
 
   Get the rows collection
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_table_section_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L32833):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_section_element_get_rows(table_section := input_table_section; rows := input_rows)
+  document\dom\libdom\dom_html_table_section_element_get_rows(input_table_section input_rows)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -659,12 +659,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_93dd0a21d9ba0bc3).
 
-- [`document\dom\dom_html_table_section_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L32874)
+- [`document\dom\dom_html_table_section_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L32878)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_section_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L32878):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_section_element_get_v_align(table_section := input_table_section; v_align := input_v_align)
+  document\dom\libdom\dom_html_table_section_element_get_v_align(input_table_section input_v_align)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -673,16 +673,16 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_8062387995cf464d).
 
-- [`document\dom\dom_html_table_section_element_insert_row`](../../docs/core_catalog/bindings/document.lm2#L32770)
+- [`document\dom\dom_html_table_section_element_insert_row`](../../docs/core_catalog/bindings/document.lm2#L32774)
 
   Insert Row before the given Index
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_table_section_element_insert_row`](../../docs/core_catalog/bindings/document.lm2#L32774):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_section_element_insert_row(element := input_element; index := input_index; new_row := input_new_row)
+  document\dom\libdom\dom_html_table_section_element_insert_row(input_element input_index input_new_row)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -691,12 +691,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_e43615b82e8308ca).
 
-- [`document\dom\dom_html_table_section_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32782)
+- [`document\dom\dom_html_table_section_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32786)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_section_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32786):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_section_element_set_align(table_section := input_table_section; align := input_align)
+  document\dom\libdom\dom_html_table_section_element_set_align(input_table_section input_align)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -705,12 +705,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_bfed6a2cdfc1bd76).
 
-- [`document\dom\dom_html_table_section_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L32804)
+- [`document\dom\dom_html_table_section_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L32808)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_section_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L32808):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_section_element_set_ch(table_section := input_table_section; ch := input_ch)
+  document\dom\libdom\dom_html_table_section_element_set_ch(input_table_section input_ch)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -719,12 +719,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_73da1feecc841468).
 
-- [`document\dom\dom_html_table_section_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32793)
+- [`document\dom\dom_html_table_section_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32797)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_section_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32797):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_section_element_set_ch_off(table_section := input_table_section; ch_off := input_ch_off)
+  document\dom\libdom\dom_html_table_section_element_set_ch_off(input_table_section input_ch_off)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -733,12 +733,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_97d0256dbb2d8e24).
 
-- [`document\dom\dom_html_table_section_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L32815)
+- [`document\dom\dom_html_table_section_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L32819)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_section_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L32819):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_section_element_set_v_align(table_section := input_table_section; v_align := input_v_align)
+  document\dom\libdom\dom_html_table_section_element_set_v_align(input_table_section input_v_align)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -755,16 +755,16 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 | `index`, `cells`, `cell` | The position of an inserted/deleted row or cell and the resulting node/collection. Caption, t_head and t_foot identify their table sections. |
 | `align`, `v_align`, `ch`, `ch_off`, `bg_color` | Alignment, dimensions, spans and cell/column presentation. Get/set pairs return or assign the corresponding DOM property. |
 
-- [`document\dom\dom_html_table_row_element_delete_cell`](../../docs/core_catalog/bindings/document.lm2#L32571)
+- [`document\dom\dom_html_table_row_element_delete_cell`](../../docs/core_catalog/bindings/document.lm2#L32575)
 
   Delete Cell at given Index
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_table_row_element_delete_cell`](../../docs/core_catalog/bindings/document.lm2#L32575):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_row_element_delete_cell(element := input_element; index := input_index)
+  document\dom\libdom\dom_html_table_row_element_delete_cell(input_element input_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -773,12 +773,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_efa90f303973d442).
 
-- [`document\dom\dom_html_table_row_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32696)
+- [`document\dom\dom_html_table_row_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32700)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_row_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32700):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_row_element_get_align(table := input_table; align := input_align)
+  document\dom\libdom\dom_html_table_row_element_get_align(input_table input_align)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -787,12 +787,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_2703fab552c3eea1).
 
-- [`document\dom\dom_html_table_row_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32707)
+- [`document\dom\dom_html_table_row_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32711)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_row_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32711):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_row_element_get_bg_color(table := input_table; bg_color := input_bg_color)
+  document\dom\libdom\dom_html_table_row_element_get_bg_color(input_table input_bg_color)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -801,16 +801,16 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_7c424fe25c67c51b).
 
-- [`document\dom\dom_html_table_row_element_get_cells`](../../docs/core_catalog/bindings/document.lm2#L32684)
+- [`document\dom\dom_html_table_row_element_get_cells`](../../docs/core_catalog/bindings/document.lm2#L32688)
 
   Get the Cells collection
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_table_row_element_get_cells`](../../docs/core_catalog/bindings/document.lm2#L32688):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_row_element_get_cells(element := input_element; cells := input_cells)
+  document\dom\libdom\dom_html_table_row_element_get_cells(input_element input_cells)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -819,12 +819,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_163e0611e5cfed46).
 
-- [`document\dom\dom_html_table_row_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L32729)
+- [`document\dom\dom_html_table_row_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L32733)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_row_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L32733):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_row_element_get_ch(table := input_table; ch := input_ch)
+  document\dom\libdom\dom_html_table_row_element_get_ch(input_table input_ch)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -833,12 +833,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_973a6ba63d42786e).
 
-- [`document\dom\dom_html_table_row_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32718)
+- [`document\dom\dom_html_table_row_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32722)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_row_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32722):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_row_element_get_ch_off(table := input_table; ch_off := input_ch_off)
+  document\dom\libdom\dom_html_table_row_element_get_ch_off(input_table input_ch_off)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -847,16 +847,16 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_6d69ec8086a80cf5).
 
-- [`document\dom\dom_html_table_row_element_get_row_index`](../../docs/core_catalog/bindings/document.lm2#L32657)
+- [`document\dom\dom_html_table_row_element_get_row_index`](../../docs/core_catalog/bindings/document.lm2#L32661)
 
   Get the index of the Row in logical order
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_table_row_element_get_row_index`](../../docs/core_catalog/bindings/document.lm2#L32661):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_row_element_get_row_index(table := input_table; index := input_index)
+  document\dom\libdom\dom_html_table_row_element_get_row_index(input_table input_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -865,16 +865,16 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_50a83641e22ef8f6).
 
-- [`document\dom\dom_html_table_row_element_get_section_row_index`](../../docs/core_catalog/bindings/document.lm2#L32670)
+- [`document\dom\dom_html_table_row_element_get_section_row_index`](../../docs/core_catalog/bindings/document.lm2#L32674)
 
   Get the index of a row within its Section
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_table_row_element_get_section_row_index`](../../docs/core_catalog/bindings/document.lm2#L32674):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_row_element_get_section_row_index(table_row := input_table_row; section_row_index := input_section_row_index)
+  document\dom\libdom\dom_html_table_row_element_get_section_row_index(input_table_row input_section_row_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -883,12 +883,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_30c67cd5cb2e7ed8).
 
-- [`document\dom\dom_html_table_row_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L32740)
+- [`document\dom\dom_html_table_row_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L32744)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_row_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L32744):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_row_element_get_v_align(table := input_table; v_align := input_v_align)
+  document\dom\libdom\dom_html_table_row_element_get_v_align(input_table input_v_align)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -897,16 +897,16 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_5c15b3d51787e78c).
 
-- [`document\dom\dom_html_table_row_element_insert_cell`](../../docs/core_catalog/bindings/document.lm2#L32587)
+- [`document\dom\dom_html_table_row_element_insert_cell`](../../docs/core_catalog/bindings/document.lm2#L32591)
 
   Insert Cell before the given Index
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_table_row_element_insert_cell`](../../docs/core_catalog/bindings/document.lm2#L32591):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_row_element_insert_cell(element := input_element; index := input_index; cell := input_cell)
+  document\dom\libdom\dom_html_table_row_element_insert_cell(input_element input_index input_cell)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -915,12 +915,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_cddb5d3527342110).
 
-- [`document\dom\dom_html_table_row_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32599)
+- [`document\dom\dom_html_table_row_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32603)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_row_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32603):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_row_element_set_align(table := input_table; align := input_align)
+  document\dom\libdom\dom_html_table_row_element_set_align(input_table input_align)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -929,12 +929,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_39e3b69f1ab564c9).
 
-- [`document\dom\dom_html_table_row_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32610)
+- [`document\dom\dom_html_table_row_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32614)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_row_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32614):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_row_element_set_bg_color(table := input_table; bg_color := input_bg_color)
+  document\dom\libdom\dom_html_table_row_element_set_bg_color(input_table input_bg_color)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -943,12 +943,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_23a87d7bcefc3f20).
 
-- [`document\dom\dom_html_table_row_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L32632)
+- [`document\dom\dom_html_table_row_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L32636)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_row_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L32636):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_row_element_set_ch(table := input_table; ch := input_ch)
+  document\dom\libdom\dom_html_table_row_element_set_ch(input_table input_ch)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -957,12 +957,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_6089a2411282165e).
 
-- [`document\dom\dom_html_table_row_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32621)
+- [`document\dom\dom_html_table_row_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32625)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_row_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32625):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_row_element_set_ch_off(table := input_table; ch_off := input_ch_off)
+  document\dom\libdom\dom_html_table_row_element_set_ch_off(input_table input_ch_off)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -971,12 +971,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_cde6fcf4f5237469).
 
-- [`document\dom\dom_html_table_row_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L32643)
+- [`document\dom\dom_html_table_row_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L32647)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_row_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L32647):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_row_element_set_v_align(table := input_table; v_align := input_v_align)
+  document\dom\libdom\dom_html_table_row_element_set_v_align(input_table input_v_align)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -992,12 +992,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 | `table_cell`, `ele` | The DOM document, node or specialized element whose content/property is processed. Its type determines the available operations. |
 | `align`, `v_align`, `ch`, `ch_off`, `width`, `height`, `col_span`, `row_span` | Alignment, dimensions, spans and cell/column presentation. Get/set pairs return or assign the corresponding DOM property. |
 
-- [`document\dom\dom_html_table_cell_element_get_abbr`](../../docs/core_catalog/bindings/document.lm2#L31936)
+- [`document\dom\dom_html_table_cell_element_get_abbr`](../../docs/core_catalog/bindings/document.lm2#L31940)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_cell_element_get_abbr`](../../docs/core_catalog/bindings/document.lm2#L31940):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_get_abbr(table_cell := input_table_cell; abbr := input_abbr)
+  document\dom\libdom\dom_html_table_cell_element_get_abbr(input_table_cell input_abbr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1006,12 +1006,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_a7d350bfe7d4102a).
 
-- [`document\dom\dom_html_table_cell_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L31947)
+- [`document\dom\dom_html_table_cell_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L31951)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_cell_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L31951):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_get_align(table_cell := input_table_cell; align := input_align)
+  document\dom\libdom\dom_html_table_cell_element_get_align(input_table_cell input_align)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1020,12 +1020,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_f4cdfb9873347d45).
 
-- [`document\dom\dom_html_table_cell_element_get_axis`](../../docs/core_catalog/bindings/document.lm2#L31958)
+- [`document\dom\dom_html_table_cell_element_get_axis`](../../docs/core_catalog/bindings/document.lm2#L31962)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_cell_element_get_axis`](../../docs/core_catalog/bindings/document.lm2#L31962):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_get_axis(table_cell := input_table_cell; axis := input_axis)
+  document\dom\libdom\dom_html_table_cell_element_get_axis(input_table_cell input_axis)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1034,12 +1034,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_bfe2b16d7c54f89e).
 
-- [`document\dom\dom_html_table_cell_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L31969)
+- [`document\dom\dom_html_table_cell_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L31973)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_cell_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L31973):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_get_bg_color(table_cell := input_table_cell; bg_color := input_bg_color)
+  document\dom\libdom\dom_html_table_cell_element_get_bg_color(input_table_cell input_bg_color)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1048,16 +1048,16 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_17590f593e60a8ce).
 
-- [`document\dom\dom_html_table_cell_element_get_cell_index`](../../docs/core_catalog/bindings/document.lm2#L31775)
+- [`document\dom\dom_html_table_cell_element_get_cell_index`](../../docs/core_catalog/bindings/document.lm2#L31779)
 
   Get the cell_index property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_table_cell_element_get_cell_index`](../../docs/core_catalog/bindings/document.lm2#L31779):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_get_cell_index(table_cell := input_table_cell; cell_index := input_cell_index)
+  document\dom\libdom\dom_html_table_cell_element_get_cell_index(input_table_cell input_cell_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1066,12 +1066,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_36bb363bc8925b74).
 
-- [`document\dom\dom_html_table_cell_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L31991)
+- [`document\dom\dom_html_table_cell_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L31995)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_cell_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L31995):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_get_ch(table_cell := input_table_cell; ch := input_ch)
+  document\dom\libdom\dom_html_table_cell_element_get_ch(input_table_cell input_ch)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1080,12 +1080,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_7f868f00aa2d40fb).
 
-- [`document\dom\dom_html_table_cell_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L31980)
+- [`document\dom\dom_html_table_cell_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L31984)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_cell_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L31984):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_get_ch_off(table_cell := input_table_cell; ch_off := input_ch_off)
+  document\dom\libdom\dom_html_table_cell_element_get_ch_off(input_table_cell input_ch_off)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1094,16 +1094,16 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_bfce7067d6a52461).
 
-- [`document\dom\dom_html_table_cell_element_get_col_span`](../../docs/core_catalog/bindings/document.lm2#L31911)
+- [`document\dom\dom_html_table_cell_element_get_col_span`](../../docs/core_catalog/bindings/document.lm2#L31915)
 
   Get the col_span property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_table_cell_element_get_col_span`](../../docs/core_catalog/bindings/document.lm2#L31915):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_get_col_span(table_cell := input_table_cell; col_span := input_col_span)
+  document\dom\libdom\dom_html_table_cell_element_get_col_span(input_table_cell input_col_span)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1112,12 +1112,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_123dd34c02f75b50).
 
-- [`document\dom\dom_html_table_cell_element_get_headers`](../../docs/core_catalog/bindings/document.lm2#L32002)
+- [`document\dom\dom_html_table_cell_element_get_headers`](../../docs/core_catalog/bindings/document.lm2#L32006)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_cell_element_get_headers`](../../docs/core_catalog/bindings/document.lm2#L32006):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_get_headers(table_cell := input_table_cell; headers := input_headers)
+  document\dom\libdom\dom_html_table_cell_element_get_headers(input_table_cell input_headers)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1126,12 +1126,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_cde79d56d0761f98).
 
-- [`document\dom\dom_html_table_cell_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L32013)
+- [`document\dom\dom_html_table_cell_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L32017)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_cell_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L32017):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_get_height(table_cell := input_table_cell; height := input_height)
+  document\dom\libdom\dom_html_table_cell_element_get_height(input_table_cell input_height)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1140,16 +1140,16 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_54a6e7774694bb5b).
 
-- [`document\dom\dom_html_table_cell_element_get_no_wrap`](../../docs/core_catalog/bindings/document.lm2#L31761)
+- [`document\dom\dom_html_table_cell_element_get_no_wrap`](../../docs/core_catalog/bindings/document.lm2#L31765)
 
   Get the no_wrap property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_table_cell_element_get_no_wrap`](../../docs/core_catalog/bindings/document.lm2#L31765):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_get_no_wrap(ele := input_ele; no_wrap := input_no_wrap)
+  document\dom\libdom\dom_html_table_cell_element_get_no_wrap(input_ele input_no_wrap)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1158,16 +1158,16 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_8f0d2eda9a8362ba).
 
-- [`document\dom\dom_html_table_cell_element_get_row_span`](../../docs/core_catalog/bindings/document.lm2#L31924)
+- [`document\dom\dom_html_table_cell_element_get_row_span`](../../docs/core_catalog/bindings/document.lm2#L31928)
 
   Get the row_span property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_table_cell_element_get_row_span`](../../docs/core_catalog/bindings/document.lm2#L31928):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_get_row_span(table_cell := input_table_cell; row_span := input_row_span)
+  document\dom\libdom\dom_html_table_cell_element_get_row_span(input_table_cell input_row_span)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1176,12 +1176,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_2b2ddcda1f3bd3ea).
 
-- [`document\dom\dom_html_table_cell_element_get_scope`](../../docs/core_catalog/bindings/document.lm2#L32024)
+- [`document\dom\dom_html_table_cell_element_get_scope`](../../docs/core_catalog/bindings/document.lm2#L32028)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_cell_element_get_scope`](../../docs/core_catalog/bindings/document.lm2#L32028):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_get_scope(table_cell := input_table_cell; scope := input_scope)
+  document\dom\libdom\dom_html_table_cell_element_get_scope(input_table_cell input_scope)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1190,12 +1190,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_81c0fa5bb5b7616e).
 
-- [`document\dom\dom_html_table_cell_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L32035)
+- [`document\dom\dom_html_table_cell_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L32039)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_cell_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L32039):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_get_v_align(table_cell := input_table_cell; v_align := input_v_align)
+  document\dom\libdom\dom_html_table_cell_element_get_v_align(input_table_cell input_v_align)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1204,12 +1204,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_951da6b1e9efd2ef).
 
-- [`document\dom\dom_html_table_cell_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L32046)
+- [`document\dom\dom_html_table_cell_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L32050)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_cell_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L32050):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_get_width(table_cell := input_table_cell; width := input_width)
+  document\dom\libdom\dom_html_table_cell_element_get_width(input_table_cell input_width)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1218,12 +1218,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_86a09224c66186af).
 
-- [`document\dom\dom_html_table_cell_element_set_abbr`](../../docs/core_catalog/bindings/document.lm2#L31787)
+- [`document\dom\dom_html_table_cell_element_set_abbr`](../../docs/core_catalog/bindings/document.lm2#L31791)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_cell_element_set_abbr`](../../docs/core_catalog/bindings/document.lm2#L31791):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_set_abbr(table_cell := input_table_cell; abbr := input_abbr)
+  document\dom\libdom\dom_html_table_cell_element_set_abbr(input_table_cell input_abbr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1232,12 +1232,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_16251a62351470e8).
 
-- [`document\dom\dom_html_table_cell_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L31798)
+- [`document\dom\dom_html_table_cell_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L31802)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_cell_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L31802):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_set_align(table_cell := input_table_cell; align := input_align)
+  document\dom\libdom\dom_html_table_cell_element_set_align(input_table_cell input_align)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1246,12 +1246,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_761932a50f00ae73).
 
-- [`document\dom\dom_html_table_cell_element_set_axis`](../../docs/core_catalog/bindings/document.lm2#L31809)
+- [`document\dom\dom_html_table_cell_element_set_axis`](../../docs/core_catalog/bindings/document.lm2#L31813)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_cell_element_set_axis`](../../docs/core_catalog/bindings/document.lm2#L31813):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_set_axis(table_cell := input_table_cell; axis := input_axis)
+  document\dom\libdom\dom_html_table_cell_element_set_axis(input_table_cell input_axis)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1260,12 +1260,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_4b363352cd55f243).
 
-- [`document\dom\dom_html_table_cell_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L31820)
+- [`document\dom\dom_html_table_cell_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L31824)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_cell_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L31824):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_set_bg_color(table_cell := input_table_cell; bg_color := input_bg_color)
+  document\dom\libdom\dom_html_table_cell_element_set_bg_color(input_table_cell input_bg_color)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1274,12 +1274,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_cd55cbd896cf7ec8).
 
-- [`document\dom\dom_html_table_cell_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L31842)
+- [`document\dom\dom_html_table_cell_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L31846)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_cell_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L31846):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_set_ch(table_cell := input_table_cell; ch := input_ch)
+  document\dom\libdom\dom_html_table_cell_element_set_ch(input_table_cell input_ch)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1288,12 +1288,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_c10295c2f1675b29).
 
-- [`document\dom\dom_html_table_cell_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L31831)
+- [`document\dom\dom_html_table_cell_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L31835)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_cell_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L31835):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_set_ch_off(table_cell := input_table_cell; ch_off := input_ch_off)
+  document\dom\libdom\dom_html_table_cell_element_set_ch_off(input_table_cell input_ch_off)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1302,16 +1302,16 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_13906546941367b8).
 
-- [`document\dom\dom_html_table_cell_element_set_col_span`](../../docs/core_catalog/bindings/document.lm2#L31734)
+- [`document\dom\dom_html_table_cell_element_set_col_span`](../../docs/core_catalog/bindings/document.lm2#L31738)
 
   Set the col_span property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_table_cell_element_set_col_span`](../../docs/core_catalog/bindings/document.lm2#L31738):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_set_col_span(table_cell := input_table_cell; col_span := input_col_span)
+  document\dom\libdom\dom_html_table_cell_element_set_col_span(input_table_cell input_col_span)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1320,12 +1320,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_159b4f81ac0ba10a).
 
-- [`document\dom\dom_html_table_cell_element_set_headers`](../../docs/core_catalog/bindings/document.lm2#L31853)
+- [`document\dom\dom_html_table_cell_element_set_headers`](../../docs/core_catalog/bindings/document.lm2#L31857)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_cell_element_set_headers`](../../docs/core_catalog/bindings/document.lm2#L31857):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_set_headers(table_cell := input_table_cell; headers := input_headers)
+  document\dom\libdom\dom_html_table_cell_element_set_headers(input_table_cell input_headers)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1334,12 +1334,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_370080f7cec285e7).
 
-- [`document\dom\dom_html_table_cell_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L31864)
+- [`document\dom\dom_html_table_cell_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L31868)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_cell_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L31868):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_set_height(table_cell := input_table_cell; height := input_height)
+  document\dom\libdom\dom_html_table_cell_element_set_height(input_table_cell input_height)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1348,16 +1348,16 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_e85be3f2f20ce6e9).
 
-- [`document\dom\dom_html_table_cell_element_set_no_wrap`](../../docs/core_catalog/bindings/document.lm2#L31720)
+- [`document\dom\dom_html_table_cell_element_set_no_wrap`](../../docs/core_catalog/bindings/document.lm2#L31724)
 
   Set the no_wrap property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_table_cell_element_set_no_wrap`](../../docs/core_catalog/bindings/document.lm2#L31724):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_set_no_wrap(ele := input_ele; no_wrap := input_no_wrap)
+  document\dom\libdom\dom_html_table_cell_element_set_no_wrap(input_ele input_no_wrap)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1366,16 +1366,16 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_cf6e827514eb137c).
 
-- [`document\dom\dom_html_table_cell_element_set_row_span`](../../docs/core_catalog/bindings/document.lm2#L31747)
+- [`document\dom\dom_html_table_cell_element_set_row_span`](../../docs/core_catalog/bindings/document.lm2#L31751)
 
   Set the row_span property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_table_cell_element_set_row_span`](../../docs/core_catalog/bindings/document.lm2#L31751):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_set_row_span(table_cell := input_table_cell; row_span := input_row_span)
+  document\dom\libdom\dom_html_table_cell_element_set_row_span(input_table_cell input_row_span)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1384,12 +1384,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_be8b498e7419e589).
 
-- [`document\dom\dom_html_table_cell_element_set_scope`](../../docs/core_catalog/bindings/document.lm2#L31875)
+- [`document\dom\dom_html_table_cell_element_set_scope`](../../docs/core_catalog/bindings/document.lm2#L31879)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_cell_element_set_scope`](../../docs/core_catalog/bindings/document.lm2#L31879):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_set_scope(table_cell := input_table_cell; scope := input_scope)
+  document\dom\libdom\dom_html_table_cell_element_set_scope(input_table_cell input_scope)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1398,12 +1398,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_df498e9ac430510c).
 
-- [`document\dom\dom_html_table_cell_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L31886)
+- [`document\dom\dom_html_table_cell_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L31890)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_cell_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L31890):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_set_v_align(table_cell := input_table_cell; v_align := input_v_align)
+  document\dom\libdom\dom_html_table_cell_element_set_v_align(input_table_cell input_v_align)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1412,12 +1412,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_8297dd3719a733f4).
 
-- [`document\dom\dom_html_table_cell_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L31897)
+- [`document\dom\dom_html_table_cell_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L31901)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_cell_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L31901):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_set_width(table_cell := input_table_cell; width := input_width)
+  document\dom\libdom\dom_html_table_cell_element_set_width(input_table_cell input_width)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1433,12 +1433,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 | `table_col` | The DOM document, node or specialized element whose content/property is processed. Its type determines the available operations. |
 | `align`, `v_align`, `ch`, `ch_off`, `width`, `span` | Alignment, dimensions, spans and cell/column presentation. Get/set pairs return or assign the corresponding DOM property. |
 
-- [`document\dom\dom_html_table_col_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32140)
+- [`document\dom\dom_html_table_col_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32144)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_col_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32144):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_col_element_get_align(table_col := input_table_col; align := input_align)
+  document\dom\libdom\dom_html_table_col_element_get_align(input_table_col input_align)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1447,12 +1447,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_cf086ae0d6395a37).
 
-- [`document\dom\dom_html_table_col_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L32162)
+- [`document\dom\dom_html_table_col_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L32166)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_col_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L32166):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_col_element_get_ch(table_col := input_table_col; ch := input_ch)
+  document\dom\libdom\dom_html_table_col_element_get_ch(input_table_col input_ch)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1461,12 +1461,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_c188e2f953473ffa).
 
-- [`document\dom\dom_html_table_col_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32151)
+- [`document\dom\dom_html_table_col_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32155)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_col_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32155):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_col_element_get_ch_off(table_col := input_table_col; ch_off := input_ch_off)
+  document\dom\libdom\dom_html_table_col_element_get_ch_off(input_table_col input_ch_off)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1475,14 +1475,14 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_d1a97c9144dca986).
 
-- [`document\dom\dom_html_table_col_element_get_span`](../../docs/core_catalog/bindings/document.lm2#L32128)
+- [`document\dom\dom_html_table_col_element_get_span`](../../docs/core_catalog/bindings/document.lm2#L32132)
 
   Get the width Property
 
-  **Call shape:**
+  **Call shape [`dom_html_table_col_element_get_span`](../../docs/core_catalog/bindings/document.lm2#L32132):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_col_element_get_span(table_col := input_table_col; span := input_span)
+  document\dom\libdom\dom_html_table_col_element_get_span(input_table_col input_span)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1491,12 +1491,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_4be38122f1e9ea17).
 
-- [`document\dom\dom_html_table_col_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L32173)
+- [`document\dom\dom_html_table_col_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L32177)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_col_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L32177):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_col_element_get_v_align(table_col := input_table_col; v_align := input_v_align)
+  document\dom\libdom\dom_html_table_col_element_get_v_align(input_table_col input_v_align)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1505,12 +1505,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_34a9e439966816da).
 
-- [`document\dom\dom_html_table_col_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L32184)
+- [`document\dom\dom_html_table_col_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L32188)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_col_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L32188):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_col_element_get_width(table_col := input_table_col; width := input_width)
+  document\dom\libdom\dom_html_table_col_element_get_width(input_table_col input_width)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1519,12 +1519,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_08845ddee151fd97).
 
-- [`document\dom\dom_html_table_col_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32071)
+- [`document\dom\dom_html_table_col_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32075)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_col_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32075):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_col_element_set_align(table_col := input_table_col; align := input_align)
+  document\dom\libdom\dom_html_table_col_element_set_align(input_table_col input_align)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1533,12 +1533,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_24f7aa8afa3d9984).
 
-- [`document\dom\dom_html_table_col_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L32093)
+- [`document\dom\dom_html_table_col_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L32097)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_col_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L32097):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_col_element_set_ch(table_col := input_table_col; ch := input_ch)
+  document\dom\libdom\dom_html_table_col_element_set_ch(input_table_col input_ch)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1547,12 +1547,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_7138dffad50a6383).
 
-- [`document\dom\dom_html_table_col_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32082)
+- [`document\dom\dom_html_table_col_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32086)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_col_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32086):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_col_element_set_ch_off(table_col := input_table_col; ch_off := input_ch_off)
+  document\dom\libdom\dom_html_table_col_element_set_ch_off(input_table_col input_ch_off)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1561,14 +1561,14 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_2b1e2d6f4ee2d606).
 
-- [`document\dom\dom_html_table_col_element_set_span`](../../docs/core_catalog/bindings/document.lm2#L32059)
+- [`document\dom\dom_html_table_col_element_set_span`](../../docs/core_catalog/bindings/document.lm2#L32063)
 
   Set the width Property
 
-  **Call shape:**
+  **Call shape [`dom_html_table_col_element_set_span`](../../docs/core_catalog/bindings/document.lm2#L32063):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_col_element_set_span(table_col := input_table_col; span := input_span)
+  document\dom\libdom\dom_html_table_col_element_set_span(input_table_col input_span)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1577,12 +1577,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_35be6466d55cf723).
 
-- [`document\dom\dom_html_table_col_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L32104)
+- [`document\dom\dom_html_table_col_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L32108)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_col_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L32108):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_col_element_set_v_align(table_col := input_table_col; v_align := input_v_align)
+  document\dom\libdom\dom_html_table_col_element_set_v_align(input_table_col input_v_align)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1591,12 +1591,12 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_7ae555027d82ab74).
 
-- [`document\dom\dom_html_table_col_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L32115)
+- [`document\dom\dom_html_table_col_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L32119)
 
-  **Call shape:**
+  **Call shape [`dom_html_table_col_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L32119):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_col_element_set_width(table_col := input_table_col; width := input_width)
+  document\dom\libdom\dom_html_table_col_element_set_width(input_table_col input_width)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

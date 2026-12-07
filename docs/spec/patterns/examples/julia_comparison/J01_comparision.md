@@ -31,7 +31,7 @@ Julia-диапазон включает достижимую правую гра
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
 | LMX процедурный | 377 | 608 | 20 |
-| LMX функциональный | 111 | 163 | 8 |
+| LMX функциональный | <span style="color:#176233"><u>109</u></span> | 161 | 8 |
 | Julia | <span style="color:#176233"><u>109</u></span> | 162 | 3 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -55,7 +55,7 @@ Example:
             if: length(out) = info\maxLength
                 throw: SequenceSize()
             int: at length(out)
-            sys\resize(out; at + 1)
+            sys\resize(out, at + 1)
             out[at] := value
             value += step
         return: out
@@ -73,10 +73,10 @@ Example:
     return: @
     run:
         throws: copy(@FxSeqRange\range\throws)
-        return: range(start; stop; step)
+        return: range(start stop step)
 ```
 
-[Полный исходник](source/lmx/J01.lm3). 111 непробельных символов; 8 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/J01.lm3). 109 непробельных символов; 8 непустых строк. Все объявления и Throws включены.
 
 ## Julia
 

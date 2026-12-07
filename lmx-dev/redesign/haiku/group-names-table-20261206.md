@@ -85,7 +85,7 @@
 | thread_mail.lm2:11 | `ThreadMail\owned` | `ThreadMail\arena_item` | signature/type @ThreadMail\owned | `@Close: close @ThreadMail\owned\close` |
 | mail.lm2:209 | `MailCheck\matching` | `MailCheck\owned\arena_payload_model_answer` | signature/type @MailCheck\matching | `if: ThreadMail\receiving\select(arena; thread; wanted; @MailCheck\matching\accep` |
 | places.lm2:26 | `PlacesCheck\shared` | `PlacesCheck\x` | signature/type @PlacesCheck\shared | `if: original != nested || original = @PlacesCheck\shared\x` |
-| running.lm2:116 | `RunningCheck\work` | `RunningCheck\argument` | signature/type @RunningCheck\work | `@c.lmx: work RunningWork\work\start(arena; @RunningCheck\work\run)` |
+| running.lm2:116 | `RunningCheck\work` | `RunningCheck\argument` | signature/type @RunningCheck\work | `@c.lmx: work RunningWork\work\start(arena, @RunningCheck\work\run)` |
 | thread.lm2:7 | `ThreadCheck\host` | `ThreadCheck\bindings\lexical` | signature/type @ThreadCheck\host | `@Host: answer @ThreadCheck\host\answer` |
 | thread.lm2:8 | `ThreadCheck\host` | `ThreadCheck\bindings\lexical` | signature/type @ThreadCheck\host | `@Host: success @ThreadCheck\host\success` |
 | thread.lm2:9 | `ThreadCheck\body` | `ThreadCheck\bindings\arena_lexical_result` | signature/type @ThreadCheck\body | `@Body: fail @ThreadCheck\body\fail` |

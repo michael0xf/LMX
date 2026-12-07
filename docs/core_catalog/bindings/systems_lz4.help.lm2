@@ -44,7 +44,7 @@ C99Help_systems_lz4:
             int: inputSize 10
             return: int
             run:
-                return: archive\compressBound(inputSize := inputSize)
+                return: archive\compressBound(inputSize)
     ---
     Tests:
         []char: file "systems_lz4.help.lm2"
@@ -57,15 +57,15 @@ C99Help_systems_lz4:
             return: int
             check:
                 int: input00_00 0
-                int: actual00 C99Help_systems_lz4\Examples\usage\run(inputSize := input00_00)
+                int: actual00 C99Help_systems_lz4\Examples\usage\run(input00_00)
                 if: actual00 != (16)
                     return: 0
                 int: input01_00 10
-                int: actual01 C99Help_systems_lz4\Examples\usage\run(inputSize := input01_00)
+                int: actual01 C99Help_systems_lz4\Examples\usage\run(input01_00)
                 if: actual01 != (26)
                     return: 0
                 int: input02_00 257
-                int: actual02 C99Help_systems_lz4\Examples\usage\run(inputSize := input02_00)
+                int: actual02 C99Help_systems_lz4\Examples\usage\run(input02_00)
                 if: actual02 != (274)
                     return: 0
                 return: 1

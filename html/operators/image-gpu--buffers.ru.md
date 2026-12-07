@@ -45,10 +45,10 @@ Triangle:
 
   **Результат:** object buffer в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_CreateGPUBuffer`](../../docs/core_catalog/bindings/image.lm2#L42218):**
 
   ```lm2
-  image\gpu\sdl\CreateGPUBuffer(device := input_device; createinfo := input_createinfo)
+  image\gpu\sdl\CreateGPUBuffer(input_device input_createinfo)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -63,10 +63,10 @@ Triangle:
 
   **Результат:** buffer передачи в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_CreateGPUTransferBuffer`](../../docs/core_catalog/bindings/image.lm2#L42174):**
 
   ```lm2
-  image\gpu\sdl\CreateGPUTransferBuffer(device := input_device; createinfo := input_createinfo)
+  image\gpu\sdl\CreateGPUTransferBuffer(input_device input_createinfo)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -79,10 +79,10 @@ Triangle:
 
   Освобождает указанный buffer, как только это становится безопасным.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_ReleaseGPUBuffer`](../../docs/core_catalog/bindings/image.lm2#L42230):**
 
   ```lm2
-  image\gpu\sdl\ReleaseGPUBuffer(device := input_device; buffer := input_buffer)
+  image\gpu\sdl\ReleaseGPUBuffer(input_device input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -95,10 +95,10 @@ Triangle:
 
   Освобождает данный buffer передачи, как только это становится безопасным.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_ReleaseGPUTransferBuffer`](../../docs/core_catalog/bindings/image.lm2#L42355):**
 
   ```lm2
-  image\gpu\sdl\ReleaseGPUTransferBuffer(device := input_device; transfer_buffer := input_transfer_buffer)
+  image\gpu\sdl\ReleaseGPUTransferBuffer(input_device input_transfer_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -109,24 +109,24 @@ Triangle:
 
 - [`image\gpu\glBindBufferRangeNV`](../../docs/core_catalog/bindings/image.lm2#L21954)
 
-  **Форма вызова:**
+  **Форма вызова [`glBindBufferRangeNV`](../../docs/core_catalog/bindings/image.lm2#L21954):**
 
   ```lm2
-  image\gpu\sdl\glBindBufferRangeNV(target := input_target; index := input_index; buffer := input_buffer; offset := input_offset; size := input_size)
+  image\gpu\sdl\glBindBufferRangeNV(input_target input_index input_buffer input_offset input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:11731](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11731)
+  Источник: [SDL_opengl_glext.h:11731](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11731) · [glBindBufferRange.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindBufferRange.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b853f83725136947).
 
 - [`image\gpu\glBufferAddressRangeNV`](../../docs/core_catalog/bindings/image.lm2#L21876)
 
-  **Форма вызова:**
+  **Форма вызова [`glBufferAddressRangeNV`](../../docs/core_catalog/bindings/image.lm2#L21876):**
 
   ```lm2
-  image\gpu\sdl\glBufferAddressRangeNV(pname := input_pname; index := input_index; address := input_address; length := input_length)
+  image\gpu\sdl\glBufferAddressRangeNV(input_pname input_index input_address input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -137,24 +137,24 @@ Triangle:
 
 - [`image\gpu\glCreateBuffers`](../../docs/core_catalog/bindings/image.lm2#L27723)
 
-  **Форма вызова:**
+  **Форма вызова [`glCreateBuffers`](../../docs/core_catalog/bindings/image.lm2#L27723):**
 
   ```lm2
-  image\gpu\sdl\glCreateBuffers(n := input_n; buffers := input_buffers)
+  image\gpu\sdl\glCreateBuffers(input_n input_buffers)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:3024](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3024)
+  Источник: [SDL_opengl_glext.h:3024](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3024) · [glCreateBuffers.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glCreateBuffers.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_36ab071606b6ef69).
 
 - [`image\gpu\glCreateMemoryObjectsEXT`](../../docs/core_catalog/bindings/image.lm2#L27849)
 
-  **Форма вызова:**
+  **Форма вызова [`glCreateMemoryObjectsEXT`](../../docs/core_catalog/bindings/image.lm2#L27849):**
 
   ```lm2
-  image\gpu\sdl\glCreateMemoryObjectsEXT(n := input_n; memoryObjects := input_memoryObjects)
+  image\gpu\sdl\glCreateMemoryObjectsEXT(input_n input_memoryObjects)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -165,38 +165,38 @@ Triangle:
 
 - [`image\gpu\glDeleteBuffers`](../../docs/core_catalog/bindings/image.lm2#L27108)
 
-  **Форма вызова:**
+  **Форма вызова [`glDeleteBuffers`](../../docs/core_catalog/bindings/image.lm2#L27108):**
 
   ```lm2
-  image\gpu\sdl\glDeleteBuffers(n := input_n; buffers := input_buffers)
+  image\gpu\sdl\glDeleteBuffers(input_n input_buffers)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:846](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L846)
+  Источник: [SDL_opengl_glext.h:846](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L846) · [glDeleteBuffers.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDeleteBuffers.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cfd063f17ffe8780).
 
 - [`image\gpu\glDeleteBuffersARB`](../../docs/core_catalog/bindings/image.lm2#L27114)
 
-  **Форма вызова:**
+  **Форма вызова [`glDeleteBuffersARB`](../../docs/core_catalog/bindings/image.lm2#L27114):**
 
   ```lm2
-  image\gpu\sdl\glDeleteBuffersARB(n := input_n; buffers := input_buffers)
+  image\gpu\sdl\glDeleteBuffersARB(input_n input_buffers)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:5041](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5041)
+  Источник: [SDL_opengl_glext.h:5041](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5041) · [glDeleteBuffers.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDeleteBuffers.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1d5d87dc15c1abff).
 
 - [`image\gpu\glDeleteMemoryObjectsEXT`](../../docs/core_catalog/bindings/image.lm2#L27216)
 
-  **Форма вызова:**
+  **Форма вызова [`glDeleteMemoryObjectsEXT`](../../docs/core_catalog/bindings/image.lm2#L27216):**
 
   ```lm2
-  image\gpu\sdl\glDeleteMemoryObjectsEXT(n := input_n; memoryObjects := input_memoryObjects)
+  image\gpu\sdl\glDeleteMemoryObjectsEXT(input_n input_memoryObjects)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -207,38 +207,38 @@ Triangle:
 
 - [`image\gpu\glGenBuffers`](../../docs/core_catalog/bindings/image.lm2#L27729)
 
-  **Форма вызова:**
+  **Форма вызова [`glGenBuffers`](../../docs/core_catalog/bindings/image.lm2#L27729):**
 
   ```lm2
-  image\gpu\sdl\glGenBuffers(n := input_n; buffers := input_buffers)
+  image\gpu\sdl\glGenBuffers(input_n input_buffers)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:847](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L847)
+  Источник: [SDL_opengl_glext.h:847](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L847) · [glGenBuffers.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGenBuffers.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0f83c21b55219e16).
 
 - [`image\gpu\glGenBuffersARB`](../../docs/core_catalog/bindings/image.lm2#L27735)
 
-  **Форма вызова:**
+  **Форма вызова [`glGenBuffersARB`](../../docs/core_catalog/bindings/image.lm2#L27735):**
 
   ```lm2
-  image\gpu\sdl\glGenBuffersARB(n := input_n; buffers := input_buffers)
+  image\gpu\sdl\glGenBuffersARB(input_n input_buffers)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:5042](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5042)
+  Источник: [SDL_opengl_glext.h:5042](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5042) · [glGenBuffers.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGenBuffers.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1dac2d27ef04b511).
 
 - [`image\gpu\glMakeBufferNonResidentNV`](../../docs/core_catalog/bindings/image.lm2#L3917)
 
-  **Форма вызова:**
+  **Форма вызова [`glMakeBufferNonResidentNV`](../../docs/core_catalog/bindings/image.lm2#L3917):**
 
   ```lm2
-  image\gpu\sdl\glMakeBufferNonResidentNV(target := input_target)
+  image\gpu\sdl\glMakeBufferNonResidentNV(input_target)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -249,10 +249,10 @@ Triangle:
 
 - [`image\gpu\glMakeBufferResidentNV`](../../docs/core_catalog/bindings/image.lm2#L3778)
 
-  **Форма вызова:**
+  **Форма вызова [`glMakeBufferResidentNV`](../../docs/core_catalog/bindings/image.lm2#L3778):**
 
   ```lm2
-  image\gpu\sdl\glMakeBufferResidentNV(target := input_target; access := input_access)
+  image\gpu\sdl\glMakeBufferResidentNV(input_target input_access)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -263,29 +263,29 @@ Triangle:
 
 - [`image\gpu\glMakeNamedBufferNonResidentNV`](../../docs/core_catalog/bindings/image.lm2#L6513)
 
-  **Форма вызова:**
+  **Форма вызова [`glMakeNamedBufferNonResidentNV`](../../docs/core_catalog/bindings/image.lm2#L6513):**
 
   ```lm2
-  image\gpu\sdl\glMakeNamedBufferNonResidentNV(buffer := input_buffer)
+  image\gpu\sdl\glMakeNamedBufferNonResidentNV(input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:11396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11396)
+  Источник: [SDL_opengl_glext.h:11396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11396) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fe47f3f47089a124).
 
 - [`image\gpu\glMakeNamedBufferResidentNV`](../../docs/core_catalog/bindings/image.lm2#L28700)
 
-  **Форма вызова:**
+  **Форма вызова [`glMakeNamedBufferResidentNV`](../../docs/core_catalog/bindings/image.lm2#L28700):**
 
   ```lm2
-  image\gpu\sdl\glMakeNamedBufferResidentNV(buffer := input_buffer; access := input_access)
+  image\gpu\sdl\glMakeNamedBufferResidentNV(input_buffer input_access)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:11395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11395)
+  Источник: [SDL_opengl_glext.h:11395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11395) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7a18e5c6a159a947).
 
@@ -293,7 +293,7 @@ Triangle:
 
   отдельное распределение и инициализация ресурсов (для асинхронной настройки)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_alloc_buffer`](../../docs/core_catalog/bindings/image.lm2#L54250):**
 
   ```lm2
   image\gpu\sokol\sg_alloc_buffer()
@@ -307,10 +307,10 @@ Triangle:
 
 - [`image\gpu\sg_dealloc_buffer`](../../docs/core_catalog/bindings/image.lm2#L51554)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_dealloc_buffer`](../../docs/core_catalog/bindings/image.lm2#L51554):**
 
   ```lm2
-  image\gpu\sokol\sg_dealloc_buffer(buf := input_buf)
+  image\gpu\sokol\sg_dealloc_buffer(input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -321,10 +321,10 @@ Triangle:
 
 - [`image\gpu\sg_destroy_buffer`](../../docs/core_catalog/bindings/image.lm2#L51559)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_destroy_buffer`](../../docs/core_catalog/bindings/image.lm2#L51559):**
 
   ```lm2
-  image\gpu\sokol\sg_destroy_buffer(buf := input_buf)
+  image\gpu\sokol\sg_destroy_buffer(input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -335,10 +335,10 @@ Triangle:
 
 - [`image\gpu\sg_fail_buffer`](../../docs/core_catalog/bindings/image.lm2#L51564)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_fail_buffer`](../../docs/core_catalog/bindings/image.lm2#L51564):**
 
   ```lm2
-  image\gpu\sokol\sg_fail_buffer(buf := input_buf)
+  image\gpu\sokol\sg_fail_buffer(input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -349,10 +349,10 @@ Triangle:
 
 - [`image\gpu\sg_init_buffer`](../../docs/core_catalog/bindings/image.lm2#L53274)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_init_buffer`](../../docs/core_catalog/bindings/image.lm2#L53274):**
 
   ```lm2
-  image\gpu\sokol\sg_init_buffer(buf := input_buf; desc := input_desc)
+  image\gpu\sokol\sg_init_buffer(input_buf input_desc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -365,10 +365,10 @@ Triangle:
 
   создание и уничтожение ресурсов
 
-  **Форма вызова:**
+  **Форма вызова [`sg_make_buffer`](../../docs/core_catalog/bindings/image.lm2#L50999):**
 
   ```lm2
-  image\gpu\sokol\sg_make_buffer(desc := input_desc)
+  image\gpu\sokol\sg_make_buffer(input_desc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -379,10 +379,10 @@ Triangle:
 
 - [`image\gpu\sg_uninit_buffer`](../../docs/core_catalog/bindings/image.lm2#L51574)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_uninit_buffer`](../../docs/core_catalog/bindings/image.lm2#L51574):**
 
   ```lm2
-  image\gpu\sokol\sg_uninit_buffer(buf := input_buf)
+  image\gpu\sokol\sg_uninit_buffer(input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -393,10 +393,10 @@ Triangle:
 
 - [`image\gpu\smemtrack_alloc`](../../docs/core_catalog/bindings/image.lm2#L53904)
 
-  **Форма вызова:**
+  **Форма вызова [`smemtrack_alloc`](../../docs/core_catalog/bindings/image.lm2#L53904):**
 
   ```lm2
-  image\gpu\sokol\smemtrack_alloc(size := input_size; user_data := input_user_data)
+  image\gpu\sokol\smemtrack_alloc(input_size input_user_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -424,10 +424,10 @@ Triangle:
 
   **Результат:** адрес отображаемой буферной memory передачи или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_MapGPUTransferBuffer`](../../docs/core_catalog/bindings/image.lm2#L42379):**
 
   ```lm2
-  image\gpu\sdl\MapGPUTransferBuffer(device := input_device; transfer_buffer := input_transfer_buffer; cycle := input_cycle)
+  image\gpu\sdl\MapGPUTransferBuffer(input_device input_transfer_buffer input_cycle)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -440,10 +440,10 @@ Triangle:
 
   Отменяет сопоставление ранее сопоставленного buffer передачи.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_UnmapGPUTransferBuffer`](../../docs/core_catalog/bindings/image.lm2#L42362):**
 
   ```lm2
-  image\gpu\sdl\UnmapGPUTransferBuffer(device := input_device; transfer_buffer := input_transfer_buffer)
+  image\gpu\sdl\UnmapGPUTransferBuffer(input_device input_transfer_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -454,225 +454,225 @@ Triangle:
 
 - [`image\gpu\glMapBuffer`](../../docs/core_catalog/bindings/image.lm2#L3789)
 
-  **Форма вызова:**
+  **Форма вызова [`glMapBuffer`](../../docs/core_catalog/bindings/image.lm2#L3789):**
 
   ```lm2
-  image\gpu\sdl\glMapBuffer(target := input_target; access := input_access)
+  image\gpu\sdl\glMapBuffer(input_target input_access)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:852](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L852)
+  Источник: [SDL_opengl_glext.h:852](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L852) · [glMapBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glMapBuffer.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9bd732a8d901f618).
 
 - [`image\gpu\glMapBufferARB`](../../docs/core_catalog/bindings/image.lm2#L3795)
 
-  **Форма вызова:**
+  **Форма вызова [`glMapBufferARB`](../../docs/core_catalog/bindings/image.lm2#L3795):**
 
   ```lm2
-  image\gpu\sdl\glMapBufferARB(target := input_target; access := input_access)
+  image\gpu\sdl\glMapBufferARB(input_target input_access)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:5047](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5047)
+  Источник: [SDL_opengl_glext.h:5047](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5047) · [glMapBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glMapBuffer.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_051b25fea48ed328).
 
 - [`image\gpu\glMapBufferOES`](../../docs/core_catalog/bindings/image.lm2#L3806)
 
-  **Форма вызова:**
+  **Форма вызова [`glMapBufferOES`](../../docs/core_catalog/bindings/image.lm2#L3806):**
 
   ```lm2
-  image\gpu\sdl\glMapBufferOES(target := input_target; access := input_access)
+  image\gpu\sdl\glMapBufferOES(input_target input_access)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengles2_gl2ext.h:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L427)
+  Источник: [SDL_opengles2_gl2ext.h:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L427) · [glMapBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glMapBuffer.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fedefc6d5a340c9c).
 
 - [`image\gpu\glMapBufferRange`](../../docs/core_catalog/bindings/image.lm2#L19025)
 
-  **Форма вызова:**
+  **Форма вызова [`glMapBufferRange`](../../docs/core_catalog/bindings/image.lm2#L19025):**
 
   ```lm2
-  image\gpu\sdl\glMapBufferRange(target := input_target; offset := input_offset; length := input_length; access := input_access)
+  image\gpu\sdl\glMapBufferRange(input_target input_offset input_length input_access)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:1580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1580)
+  Источник: [SDL_opengl_glext.h:1580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1580) · [glMapBufferRange.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glMapBufferRange.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_79923a5ab2f8fd8d).
 
 - [`image\gpu\glMapBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L19040)
 
-  **Форма вызова:**
+  **Форма вызова [`glMapBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L19040):**
 
   ```lm2
-  image\gpu\sdl\glMapBufferRangeEXT(target := input_target; offset := input_offset; length := input_length; access := input_access)
+  image\gpu\sdl\glMapBufferRangeEXT(input_target input_offset input_length input_access)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengles2_gl2ext.h:1531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1531)
+  Источник: [SDL_opengles2_gl2ext.h:1531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1531) · [glMapBufferRange.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glMapBufferRange.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c81b22cf7879f218).
 
 - [`image\gpu\glMapNamedBuffer`](../../docs/core_catalog/bindings/image.lm2#L28711)
 
-  **Форма вызова:**
+  **Форма вызова [`glMapNamedBuffer`](../../docs/core_catalog/bindings/image.lm2#L28711):**
 
   ```lm2
-  image\gpu\sdl\glMapNamedBuffer(buffer := input_buffer; access := input_access)
+  image\gpu\sdl\glMapNamedBuffer(input_buffer input_access)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:3031](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3031)
+  Источник: [SDL_opengl_glext.h:3031](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3031) · [glMapBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glMapBuffer.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_866cdbb133286881).
 
 - [`image\gpu\glMapNamedBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L28717)
 
-  **Форма вызова:**
+  **Форма вызова [`glMapNamedBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L28717):**
 
   ```lm2
-  image\gpu\sdl\glMapNamedBufferEXT(buffer := input_buffer; access := input_access)
+  image\gpu\sdl\glMapNamedBufferEXT(input_buffer input_access)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:7459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L7459)
+  Источник: [SDL_opengl_glext.h:7459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L7459) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_84c8ac1de33ff440).
 
 - [`image\gpu\glMapNamedBufferRange`](../../docs/core_catalog/bindings/image.lm2#L36467)
 
-  **Форма вызова:**
+  **Форма вызова [`glMapNamedBufferRange`](../../docs/core_catalog/bindings/image.lm2#L36467):**
 
   ```lm2
-  image\gpu\sdl\glMapNamedBufferRange(buffer := input_buffer; offset := input_offset; length := input_length; access := input_access)
+  image\gpu\sdl\glMapNamedBufferRange(input_buffer input_offset input_length input_access)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:3032](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3032)
+  Источник: [SDL_opengl_glext.h:3032](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3032) · [glMapBufferRange.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glMapBufferRange.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e340f5e3d925bd3f).
 
 - [`image\gpu\glMapNamedBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L36475)
 
-  **Форма вызова:**
+  **Форма вызова [`glMapNamedBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L36475):**
 
   ```lm2
-  image\gpu\sdl\glMapNamedBufferRangeEXT(buffer := input_buffer; offset := input_offset; length := input_length; access := input_access)
+  image\gpu\sdl\glMapNamedBufferRangeEXT(input_buffer input_offset input_length input_access)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:7571](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L7571)
+  Источник: [SDL_opengl_glext.h:7571](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L7571) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8560dd68f8abb96e).
 
 - [`image\gpu\glMapObjectBufferATI`](../../docs/core_catalog/bindings/image.lm2#L6527)
 
-  **Форма вызова:**
+  **Форма вызова [`glMapObjectBufferATI`](../../docs/core_catalog/bindings/image.lm2#L6527):**
 
   ```lm2
-  image\gpu\sdl\glMapObjectBufferATI(buffer := input_buffer)
+  image\gpu\sdl\glMapObjectBufferATI(input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:6526](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L6526)
+  Источник: [SDL_opengl_glext.h:6526](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L6526) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d5afcda43dc99678).
 
 - [`image\gpu\glUnmapBuffer`](../../docs/core_catalog/bindings/image.lm2#L3859)
 
-  **Форма вызова:**
+  **Форма вызова [`glUnmapBuffer`](../../docs/core_catalog/bindings/image.lm2#L3859):**
 
   ```lm2
-  image\gpu\sdl\glUnmapBuffer(target := input_target)
+  image\gpu\sdl\glUnmapBuffer(input_target)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:853](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L853)
+  Источник: [SDL_opengl_glext.h:853](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L853) · [glUnmapBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUnmapBuffer.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_81367d1708aa3aee).
 
 - [`image\gpu\glUnmapBufferARB`](../../docs/core_catalog/bindings/image.lm2#L3864)
 
-  **Форма вызова:**
+  **Форма вызова [`glUnmapBufferARB`](../../docs/core_catalog/bindings/image.lm2#L3864):**
 
   ```lm2
-  image\gpu\sdl\glUnmapBufferARB(target := input_target)
+  image\gpu\sdl\glUnmapBufferARB(input_target)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:5048](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5048)
+  Источник: [SDL_opengl_glext.h:5048](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5048) · [glUnmapBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUnmapBuffer.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_51a21921a34b5501).
 
 - [`image\gpu\glUnmapBufferOES`](../../docs/core_catalog/bindings/image.lm2#L3950)
 
-  **Форма вызова:**
+  **Форма вызова [`glUnmapBufferOES`](../../docs/core_catalog/bindings/image.lm2#L3950):**
 
   ```lm2
-  image\gpu\sdl\glUnmapBufferOES(target := input_target)
+  image\gpu\sdl\glUnmapBufferOES(input_target)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengles2_gl2ext.h:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L428)
+  Источник: [SDL_opengles2_gl2ext.h:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L428) · [glUnmapBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUnmapBuffer.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b54b683b01700182).
 
 - [`image\gpu\glUnmapNamedBuffer`](../../docs/core_catalog/bindings/image.lm2#L6489)
 
-  **Форма вызова:**
+  **Форма вызова [`glUnmapNamedBuffer`](../../docs/core_catalog/bindings/image.lm2#L6489):**
 
   ```lm2
-  image\gpu\sdl\glUnmapNamedBuffer(buffer := input_buffer)
+  image\gpu\sdl\glUnmapNamedBuffer(input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:3033](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3033)
+  Источник: [SDL_opengl_glext.h:3033](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3033) · [glUnmapBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUnmapBuffer.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d481ea84a5375a08).
 
 - [`image\gpu\glUnmapNamedBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L6494)
 
-  **Форма вызова:**
+  **Форма вызова [`glUnmapNamedBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L6494):**
 
   ```lm2
-  image\gpu\sdl\glUnmapNamedBufferEXT(buffer := input_buffer)
+  image\gpu\sdl\glUnmapNamedBufferEXT(input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:7460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L7460)
+  Источник: [SDL_opengl_glext.h:7460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L7460) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_37ae7820f4a8b2a9).
 
 - [`image\gpu\glUnmapObjectBufferATI`](../../docs/core_catalog/bindings/image.lm2#L6518)
 
-  **Форма вызова:**
+  **Форма вызова [`glUnmapObjectBufferATI`](../../docs/core_catalog/bindings/image.lm2#L6518):**
 
   ```lm2
-  image\gpu\sdl\glUnmapObjectBufferATI(buffer := input_buffer)
+  image\gpu\sdl\glUnmapObjectBufferATI(input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:6527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L6527)
+  Источник: [SDL_opengl_glext.h:6527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L6527) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d564c4528c65dc86).
 
@@ -695,10 +695,10 @@ Triangle:
 
   Выполняет копирование из buffer в buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_CopyGPUBufferToBuffer`](../../docs/core_catalog/bindings/image.lm2#L41983):**
 
   ```lm2
-  image\gpu\sdl\CopyGPUBufferToBuffer(copy_pass := input_copy_pass; source := input_source; destination := input_destination; size := input_size; cycle := input_cycle)
+  image\gpu\sdl\CopyGPUBufferToBuffer(input_copy_pass input_source input_destination input_size input_cycle)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -711,10 +711,10 @@ Triangle:
 
   Копирует данные из buffer в buffer передачи на временной шкале GPU.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_DownloadFromGPUBuffer`](../../docs/core_catalog/bindings/image.lm2#L42035):**
 
   ```lm2
-  image\gpu\sdl\DownloadFromGPUBuffer(copy_pass := input_copy_pass; source := input_source; destination := input_destination)
+  image\gpu\sdl\DownloadFromGPUBuffer(input_copy_pass input_source input_destination)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -727,10 +727,10 @@ Triangle:
 
   Загружает данные из buffer передачи в buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_UploadToGPUBuffer`](../../docs/core_catalog/bindings/image.lm2#L42051):**
 
   ```lm2
-  image\gpu\sdl\UploadToGPUBuffer(copy_pass := input_copy_pass; source := input_source; destination := input_destination; cycle := input_cycle)
+  image\gpu\sdl\UploadToGPUBuffer(input_copy_pass input_source input_destination input_cycle)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -741,458 +741,458 @@ Triangle:
 
 - [`image\gpu\glBufferData`](../../docs/core_catalog/bindings/image.lm2#L20636)
 
-  **Форма вызова:**
+  **Форма вызова [`glBufferData`](../../docs/core_catalog/bindings/image.lm2#L20636):**
 
   ```lm2
-  image\gpu\sdl\glBufferData(target := input_target; size := input_size; data := input_data; usage := input_usage)
+  image\gpu\sdl\glBufferData(input_target input_size input_data input_usage)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:849](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L849)
+  Источник: [SDL_opengl_glext.h:849](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L849) · [glBufferData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBufferData.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2f74f8594e7c0757).
 
 - [`image\gpu\glBufferDataARB`](../../docs/core_catalog/bindings/image.lm2#L20604)
 
-  **Форма вызова:**
+  **Форма вызова [`glBufferDataARB`](../../docs/core_catalog/bindings/image.lm2#L20604):**
 
   ```lm2
-  image\gpu\sdl\glBufferDataARB(target := input_target; size := input_size; data := input_data; usage := input_usage)
+  image\gpu\sdl\glBufferDataARB(input_target input_size input_data input_usage)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:5044](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5044)
+  Источник: [SDL_opengl_glext.h:5044](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5044) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a2317734e7ab310e).
 
 - [`image\gpu\glBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L19110)
 
-  **Форма вызова:**
+  **Форма вызова [`glBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L19110):**
 
   ```lm2
-  image\gpu\sdl\glBufferSubData(target := input_target; offset := input_offset; size := input_size; data := input_data)
+  image\gpu\sdl\glBufferSubData(input_target input_offset input_size input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:850](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L850)
+  Источник: [SDL_opengl_glext.h:850](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L850) · [glBufferSubData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBufferSubData.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e15c070c16c72699).
 
 - [`image\gpu\glBufferSubDataARB`](../../docs/core_catalog/bindings/image.lm2#L18939)
 
-  **Форма вызова:**
+  **Форма вызова [`glBufferSubDataARB`](../../docs/core_catalog/bindings/image.lm2#L18939):**
 
   ```lm2
-  image\gpu\sdl\glBufferSubDataARB(target := input_target; offset := input_offset; size := input_size; data := input_data)
+  image\gpu\sdl\glBufferSubDataARB(input_target input_offset input_size input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:5045](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5045)
+  Источник: [SDL_opengl_glext.h:5045](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5045) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_db53cb9411dfd9a1).
 
 - [`image\gpu\glClearBufferData`](../../docs/core_catalog/bindings/image.lm2#L12024)
 
-  **Форма вызова:**
+  **Форма вызова [`glClearBufferData`](../../docs/core_catalog/bindings/image.lm2#L12024):**
 
   ```lm2
-  image\gpu\sdl\glClearBufferData(target := input_target; internalformat := input_internalformat; format := input_format; type := input_type; data := input_data)
+  image\gpu\sdl\glClearBufferData(input_target input_internalformat input_format input_type input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:2769](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2769)
+  Источник: [SDL_opengl_glext.h:2769](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2769) · [glClearBufferData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glClearBufferData.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_91f284104b4d8c25).
 
 - [`image\gpu\glClearBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L14029)
 
-  **Форма вызова:**
+  **Форма вызова [`glClearBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L14029):**
 
   ```lm2
-  image\gpu\sdl\glClearBufferSubData(target := input_target; internalformat := input_internalformat; offset := input_offset; size := input_size; format := input_format; type := input_type; data := input_data)
+  image\gpu\sdl\glClearBufferSubData(input_target input_internalformat input_offset input_size input_format input_type input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:2770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2770)
+  Источник: [SDL_opengl_glext.h:2770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2770) · [glClearBufferSubData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glClearBufferSubData.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7cfe358bbd6e206b).
 
 - [`image\gpu\glClearBufferfi`](../../docs/core_catalog/bindings/image.lm2#L17614)
 
-  **Форма вызова:**
+  **Форма вызова [`glClearBufferfi`](../../docs/core_catalog/bindings/image.lm2#L17614):**
 
   ```lm2
-  image\gpu\sdl\glClearBufferfi(buffer := input_buffer; drawbuffer := input_drawbuffer; depth := input_depth; stencil := input_stencil)
+  image\gpu\sdl\glClearBufferfi(input_buffer input_drawbuffer input_depth input_stencil)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:1558](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1558)
+  Источник: [SDL_opengl_glext.h:1558](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1558) · [glClearBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glClearBuffer.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_90decbff6b338cc3).
 
 - [`image\gpu\glClearBufferfv`](../../docs/core_catalog/bindings/image.lm2#L18807)
 
-  **Форма вызова:**
+  **Форма вызова [`glClearBufferfv`](../../docs/core_catalog/bindings/image.lm2#L18807):**
 
   ```lm2
-  image\gpu\sdl\glClearBufferfv(buffer := input_buffer; drawbuffer := input_drawbuffer; value := input_value)
+  image\gpu\sdl\glClearBufferfv(input_buffer input_drawbuffer input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:1557](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1557)
+  Источник: [SDL_opengl_glext.h:1557](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1557) · [glClearBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glClearBuffer.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_253d9869fd77013d).
 
 - [`image\gpu\glClearBufferiv`](../../docs/core_catalog/bindings/image.lm2#L18821)
 
-  **Форма вызова:**
+  **Форма вызова [`glClearBufferiv`](../../docs/core_catalog/bindings/image.lm2#L18821):**
 
   ```lm2
-  image\gpu\sdl\glClearBufferiv(buffer := input_buffer; drawbuffer := input_drawbuffer; value := input_value)
+  image\gpu\sdl\glClearBufferiv(input_buffer input_drawbuffer input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:1555](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1555)
+  Источник: [SDL_opengl_glext.h:1555](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1555) · [glClearBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glClearBuffer.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ea194af113bfaa7f).
 
 - [`image\gpu\glClearBufferuiv`](../../docs/core_catalog/bindings/image.lm2#L18835)
 
-  **Форма вызова:**
+  **Форма вызова [`glClearBufferuiv`](../../docs/core_catalog/bindings/image.lm2#L18835):**
 
   ```lm2
-  image\gpu\sdl\glClearBufferuiv(buffer := input_buffer; drawbuffer := input_drawbuffer; value := input_value)
+  image\gpu\sdl\glClearBufferuiv(input_buffer input_drawbuffer input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:1556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1556)
+  Источник: [SDL_opengl_glext.h:1556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1556) · [glClearBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glClearBuffer.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f648def852e0a5d1).
 
 - [`image\gpu\glClearNamedBufferData`](../../docs/core_catalog/bindings/image.lm2#L29212)
 
-  **Форма вызова:**
+  **Форма вызова [`glClearNamedBufferData`](../../docs/core_catalog/bindings/image.lm2#L29212):**
 
   ```lm2
-  image\gpu\sdl\glClearNamedBufferData(buffer := input_buffer; internalformat := input_internalformat; format := input_format; type := input_type; data := input_data)
+  image\gpu\sdl\glClearNamedBufferData(input_buffer input_internalformat input_format input_type input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:3029](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3029)
+  Источник: [SDL_opengl_glext.h:3029](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3029) · [glClearBufferData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glClearBufferData.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4c9a4513bf588ab0).
 
 - [`image\gpu\glClearNamedBufferDataEXT`](../../docs/core_catalog/bindings/image.lm2#L29221)
 
-  **Форма вызова:**
+  **Форма вызова [`glClearNamedBufferDataEXT`](../../docs/core_catalog/bindings/image.lm2#L29221):**
 
   ```lm2
-  image\gpu\sdl\glClearNamedBufferDataEXT(buffer := input_buffer; internalformat := input_internalformat; format := input_format; type := input_type; data := input_data)
+  image\gpu\sdl\glClearNamedBufferDataEXT(input_buffer input_internalformat input_format input_type input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:7574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L7574)
+  Источник: [SDL_opengl_glext.h:7574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L7574) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e5676be4bfaa478c).
 
 - [`image\gpu\glClearNamedBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L30558)
 
-  **Форма вызова:**
+  **Форма вызова [`glClearNamedBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L30558):**
 
   ```lm2
-  image\gpu\sdl\glClearNamedBufferSubData(buffer := input_buffer; internalformat := input_internalformat; offset := input_offset; size := input_size; format := input_format; type := input_type; data := input_data)
+  image\gpu\sdl\glClearNamedBufferSubData(input_buffer input_internalformat input_offset input_size input_format input_type input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:3030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3030)
+  Источник: [SDL_opengl_glext.h:3030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3030) · [glClearBufferSubData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glClearBufferSubData.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_76d93ee571d7d437).
 
 - [`image\gpu\glClearNamedBufferSubDataEXT`](../../docs/core_catalog/bindings/image.lm2#L30858)
 
-  **Форма вызова:**
+  **Форма вызова [`glClearNamedBufferSubDataEXT`](../../docs/core_catalog/bindings/image.lm2#L30858):**
 
   ```lm2
-  image\gpu\sdl\glClearNamedBufferSubDataEXT(buffer := input_buffer; internalformat := input_internalformat; offset := input_offset; size := input_size; format := input_format; type := input_type; data := input_data)
+  image\gpu\sdl\glClearNamedBufferSubDataEXT(input_buffer input_internalformat input_offset input_size input_format input_type input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:7575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L7575)
+  Источник: [SDL_opengl_glext.h:7575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L7575) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2165ad84eaea964d).
 
 - [`image\gpu\glCopyBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L13990)
 
-  **Форма вызова:**
+  **Форма вызова [`glCopyBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L13990):**
 
   ```lm2
-  image\gpu\sdl\glCopyBufferSubData(readTarget := input_readTarget; writeTarget := input_writeTarget; readOffset := input_readOffset; writeOffset := input_writeOffset; size := input_size)
+  image\gpu\sdl\glCopyBufferSubData(input_readTarget input_writeTarget input_readOffset input_writeOffset input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:1669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1669)
+  Источник: [SDL_opengl_glext.h:1669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1669) · [glCopyBufferSubData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glCopyBufferSubData.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f3907b19e8179781).
 
 - [`image\gpu\glCopyBufferSubDataNV`](../../docs/core_catalog/bindings/image.lm2#L14007)
 
-  **Форма вызова:**
+  **Форма вызова [`glCopyBufferSubDataNV`](../../docs/core_catalog/bindings/image.lm2#L14007):**
 
   ```lm2
-  image\gpu\sdl\glCopyBufferSubDataNV(readTarget := input_readTarget; writeTarget := input_writeTarget; readOffset := input_readOffset; writeOffset := input_writeOffset; size := input_size)
+  image\gpu\sdl\glCopyBufferSubDataNV(input_readTarget input_writeTarget input_readOffset input_writeOffset input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengles2_gl2ext.h:2729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L2729)
+  Источник: [SDL_opengles2_gl2ext.h:2729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L2729) · [glCopyBufferSubData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glCopyBufferSubData.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0a3d97bc458d491e).
 
 - [`image\gpu\glCopyNamedBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L39261)
 
-  **Форма вызова:**
+  **Форма вызова [`glCopyNamedBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L39261):**
 
   ```lm2
-  image\gpu\sdl\glCopyNamedBufferSubData(readBuffer := input_readBuffer; writeBuffer := input_writeBuffer; readOffset := input_readOffset; writeOffset := input_writeOffset; size := input_size)
+  image\gpu\sdl\glCopyNamedBufferSubData(input_readBuffer input_writeBuffer input_readOffset input_writeOffset input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:3028](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3028)
+  Источник: [SDL_opengl_glext.h:3028](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3028) · [glCopyBufferSubData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glCopyBufferSubData.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1f66dcbac21cf5af).
 
 - [`image\gpu\glGetBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L19126)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L19126):**
 
   ```lm2
-  image\gpu\sdl\glGetBufferSubData(target := input_target; offset := input_offset; size := input_size; data := input_data)
+  image\gpu\sdl\glGetBufferSubData(input_target input_offset input_size input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:851](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L851)
+  Источник: [SDL_opengl_glext.h:851](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L851) · [glGetBufferSubData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetBufferSubData.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5085c5e49c6a3cae).
 
 - [`image\gpu\glGetBufferSubDataARB`](../../docs/core_catalog/bindings/image.lm2#L18955)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetBufferSubDataARB`](../../docs/core_catalog/bindings/image.lm2#L18955):**
 
   ```lm2
-  image\gpu\sdl\glGetBufferSubDataARB(target := input_target; offset := input_offset; size := input_size; data := input_data)
+  image\gpu\sdl\glGetBufferSubDataARB(input_target input_offset input_size input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:5046](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5046)
+  Источник: [SDL_opengl_glext.h:5046](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5046) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8d210299b166ccc0).
 
 - [`image\gpu\glGetNamedBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L36577)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetNamedBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L36577):**
 
   ```lm2
-  image\gpu\sdl\glGetNamedBufferSubData(buffer := input_buffer; offset := input_offset; size := input_size; data := input_data)
+  image\gpu\sdl\glGetNamedBufferSubData(input_buffer input_offset input_size input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:3038](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3038)
+  Источник: [SDL_opengl_glext.h:3038](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3038) · [glGetBufferSubData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetBufferSubData.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7fc22438e668962c).
 
 - [`image\gpu\glGetNamedBufferSubDataEXT`](../../docs/core_catalog/bindings/image.lm2#L36585)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetNamedBufferSubDataEXT`](../../docs/core_catalog/bindings/image.lm2#L36585):**
 
   ```lm2
-  image\gpu\sdl\glGetNamedBufferSubDataEXT(buffer := input_buffer; offset := input_offset; size := input_size; data := input_data)
+  image\gpu\sdl\glGetNamedBufferSubDataEXT(input_buffer input_offset input_size input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:7463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L7463)
+  Источник: [SDL_opengl_glext.h:7463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L7463) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cd69fbba12534719).
 
 - [`image\gpu\glInvalidateBufferData`](../../docs/core_catalog/bindings/image.lm2#L6508)
 
-  **Форма вызова:**
+  **Форма вызова [`glInvalidateBufferData`](../../docs/core_catalog/bindings/image.lm2#L6508):**
 
   ```lm2
-  image\gpu\sdl\glInvalidateBufferData(buffer := input_buffer)
+  image\gpu\sdl\glInvalidateBufferData(input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:2780](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2780)
+  Источник: [SDL_opengl_glext.h:2780](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2780) · [glInvalidateBufferData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glInvalidateBufferData.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_10695ceda5970bbf).
 
 - [`image\gpu\glInvalidateBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L36451)
 
-  **Форма вызова:**
+  **Форма вызова [`glInvalidateBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L36451):**
 
   ```lm2
-  image\gpu\sdl\glInvalidateBufferSubData(buffer := input_buffer; offset := input_offset; length := input_length)
+  image\gpu\sdl\glInvalidateBufferSubData(input_buffer input_offset input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:2779](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2779)
+  Источник: [SDL_opengl_glext.h:2779](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2779) · [glInvalidateBufferSubData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glInvalidateBufferSubData.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_591c453eae93e322).
 
 - [`image\gpu\glLGPUNamedBufferSubDataNVX`](../../docs/core_catalog/bindings/image.lm2#L11269)
 
-  **Форма вызова:**
+  **Форма вызова [`glLGPUNamedBufferSubDataNVX`](../../docs/core_catalog/bindings/image.lm2#L11269):**
 
   ```lm2
-  image\gpu\sdl\glLGPUNamedBufferSubDataNVX(gpuMask := input_gpuMask; buffer := input_buffer; offset := input_offset; size := input_size; data := input_data)
+  image\gpu\sdl\glLGPUNamedBufferSubDataNVX(input_gpuMask input_buffer input_offset input_size input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:9830](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L9830)
+  Источник: [SDL_opengl_glext.h:9830](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L9830) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_afe623c07eb405b6).
 
 - [`image\gpu\glMulticastBufferSubDataNV`](../../docs/core_catalog/bindings/image.lm2#L11278)
 
-  **Форма вызова:**
+  **Форма вызова [`glMulticastBufferSubDataNV`](../../docs/core_catalog/bindings/image.lm2#L11278):**
 
   ```lm2
-  image\gpu\sdl\glMulticastBufferSubDataNV(gpuMask := input_gpuMask; buffer := input_buffer; offset := input_offset; size := input_size; data := input_data)
+  image\gpu\sdl\glMulticastBufferSubDataNV(input_gpuMask input_buffer input_offset input_size input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:10448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L10448)
+  Источник: [SDL_opengl_glext.h:10448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L10448) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_390f5eea369c2daf).
 
 - [`image\gpu\glMulticastCopyBufferSubDataNV`](../../docs/core_catalog/bindings/image.lm2#L28351)
 
-  **Форма вызова:**
+  **Форма вызова [`glMulticastCopyBufferSubDataNV`](../../docs/core_catalog/bindings/image.lm2#L28351):**
 
   ```lm2
-  image\gpu\sdl\glMulticastCopyBufferSubDataNV(readGpu := input_readGpu; writeGpuMask := input_writeGpuMask; readBuffer := input_readBuffer; writeBuffer := input_writeBuffer; readOffset := input_readOffset; writeOffset := input_writeOffset; size := input_size)
+  image\gpu\sdl\glMulticastCopyBufferSubDataNV(input_readGpu input_writeGpuMask input_readBuffer input_writeBuffer input_readOffset input_writeOffset input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:10449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L10449)
+  Источник: [SDL_opengl_glext.h:10449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L10449) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ad89aab5f967cc66).
 
 - [`image\gpu\glNamedBufferData`](../../docs/core_catalog/bindings/image.lm2#L38071)
 
-  **Форма вызова:**
+  **Форма вызова [`glNamedBufferData`](../../docs/core_catalog/bindings/image.lm2#L38071):**
 
   ```lm2
-  image\gpu\sdl\glNamedBufferData(buffer := input_buffer; size := input_size; data := input_data; usage := input_usage)
+  image\gpu\sdl\glNamedBufferData(input_buffer input_size input_data input_usage)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:3026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3026)
+  Источник: [SDL_opengl_glext.h:3026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3026) · [glBufferData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBufferData.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7b7a18e929145aa9).
 
 - [`image\gpu\glNamedBufferDataEXT`](../../docs/core_catalog/bindings/image.lm2#L38079)
 
-  **Форма вызова:**
+  **Форма вызова [`glNamedBufferDataEXT`](../../docs/core_catalog/bindings/image.lm2#L38079):**
 
   ```lm2
-  image\gpu\sdl\glNamedBufferDataEXT(buffer := input_buffer; size := input_size; data := input_data; usage := input_usage)
+  image\gpu\sdl\glNamedBufferDataEXT(input_buffer input_size input_data input_usage)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:7457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L7457)
+  Источник: [SDL_opengl_glext.h:7457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L7457) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4601663eb41a3839).
 
 - [`image\gpu\glNamedBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L36553)
 
-  **Форма вызова:**
+  **Форма вызова [`glNamedBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L36553):**
 
   ```lm2
-  image\gpu\sdl\glNamedBufferSubData(buffer := input_buffer; offset := input_offset; size := input_size; data := input_data)
+  image\gpu\sdl\glNamedBufferSubData(input_buffer input_offset input_size input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:3027](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3027)
+  Источник: [SDL_opengl_glext.h:3027](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3027) · [glBufferSubData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBufferSubData.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1fd1d16fc0016fc1).
 
 - [`image\gpu\glNamedBufferSubDataEXT`](../../docs/core_catalog/bindings/image.lm2#L36561)
 
-  **Форма вызова:**
+  **Форма вызова [`glNamedBufferSubDataEXT`](../../docs/core_catalog/bindings/image.lm2#L36561):**
 
   ```lm2
-  image\gpu\sdl\glNamedBufferSubDataEXT(buffer := input_buffer; offset := input_offset; size := input_size; data := input_data)
+  image\gpu\sdl\glNamedBufferSubDataEXT(input_buffer input_offset input_size input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:7458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L7458)
+  Источник: [SDL_opengl_glext.h:7458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L7458) · [glBufferSubData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBufferSubData.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4b2e141feff18d01).
 
 - [`image\gpu\glNamedCopyBufferSubDataEXT`](../../docs/core_catalog/bindings/image.lm2#L39270)
 
-  **Форма вызова:**
+  **Форма вызова [`glNamedCopyBufferSubDataEXT`](../../docs/core_catalog/bindings/image.lm2#L39270):**
 
   ```lm2
-  image\gpu\sdl\glNamedCopyBufferSubDataEXT(readBuffer := input_readBuffer; writeBuffer := input_writeBuffer; readOffset := input_readOffset; writeOffset := input_writeOffset; size := input_size)
+  image\gpu\sdl\glNamedCopyBufferSubDataEXT(input_readBuffer input_writeBuffer input_readOffset input_writeOffset input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:7546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L7546)
+  Источник: [SDL_opengl_glext.h:7546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L7546) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5a19c1b060315806).
 
 - [`image\gpu\glUpdateObjectBufferATI`](../../docs/core_catalog/bindings/image.lm2#L39320)
 
-  **Форма вызова:**
+  **Форма вызова [`glUpdateObjectBufferATI`](../../docs/core_catalog/bindings/image.lm2#L39320):**
 
   ```lm2
-  image\gpu\sdl\glUpdateObjectBufferATI(buffer := input_buffer; offset := input_offset; size := input_size; pointer := input_pointer; preserve := input_preserve)
+  image\gpu\sdl\glUpdateObjectBufferATI(input_buffer input_offset input_size input_pointer input_preserve)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:6636](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L6636)
+  Источник: [SDL_opengl_glext.h:6636](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L6636) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7390f686c32ecfdc).
 
 - [`image\gpu\glUploadGpuMaskNVX`](../../docs/core_catalog/bindings/image.lm2#L2444)
 
-  **Форма вызова:**
+  **Форма вызова [`glUploadGpuMaskNVX`](../../docs/core_catalog/bindings/image.lm2#L2444):**
 
   ```lm2
-  image\gpu\sdl\glUploadGpuMaskNVX(mask := input_mask)
+  image\gpu\sdl\glUploadGpuMaskNVX(input_mask)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1203,10 +1203,10 @@ Triangle:
 
 - [`image\gpu\sg_copy_buffer_to_buffer`](../../docs/core_catalog/bindings/image.lm2#L51018)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_copy_buffer_to_buffer`](../../docs/core_catalog/bindings/image.lm2#L51018):**
 
   ```lm2
-  image\gpu\sokol\sg_copy_buffer_to_buffer(desc := input_desc)
+  image\gpu\sokol\sg_copy_buffer_to_buffer(input_desc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1233,10 +1233,10 @@ Triangle:
 
   Привязывает buffer хранения только для чтения для использования в вычислительном конвейере.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_BindGPUComputeStorageBuffers`](../../docs/core_catalog/bindings/image.lm2#L41907):**
 
   ```lm2
-  image\gpu\sdl\BindGPUComputeStorageBuffers(compute_pass := input_compute_pass; first_slot := input_first_slot; storage_buffers := input_storage_buffers; num_bindings := input_num_bindings)
+  image\gpu\sdl\BindGPUComputeStorageBuffers(input_compute_pass input_first_slot input_storage_buffers input_num_bindings)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1249,10 +1249,10 @@ Triangle:
 
   Связывает buffer хранения для использования во фрагментном shader.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_BindGPUFragmentStorageBuffers`](../../docs/core_catalog/bindings/image.lm2#L42554):**
 
   ```lm2
-  image\gpu\sdl\BindGPUFragmentStorageBuffers(render_pass := input_render_pass; first_slot := input_first_slot; storage_buffers := input_storage_buffers; num_bindings := input_num_bindings)
+  image\gpu\sdl\BindGPUFragmentStorageBuffers(input_render_pass input_first_slot input_storage_buffers input_num_bindings)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1265,10 +1265,10 @@ Triangle:
 
   Связывает buffer index с command buffer для использования при последующих вызовах отрисовки.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_BindGPUIndexBuffer`](../../docs/core_catalog/bindings/image.lm2#L42668):**
 
   ```lm2
-  image\gpu\sdl\BindGPUIndexBuffer(render_pass := input_render_pass; binding := input_binding; index_element_size := input_index_element_size)
+  image\gpu\sdl\BindGPUIndexBuffer(input_render_pass input_binding input_index_element_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1281,10 +1281,10 @@ Triangle:
 
   Связывает vertex buffer с командным buffer для использования при последующих вызовах отрисовки.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_BindGPUVertexBuffers`](../../docs/core_catalog/bindings/image.lm2#L42605):**
 
   ```lm2
-  image\gpu\sdl\BindGPUVertexBuffers(render_pass := input_render_pass; first_slot := input_first_slot; bindings := input_bindings; num_bindings := input_num_bindings)
+  image\gpu\sdl\BindGPUVertexBuffers(input_render_pass input_first_slot input_bindings input_num_bindings)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1297,10 +1297,10 @@ Triangle:
 
   Связывает buffer хранения для использования в вершинном shader.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_BindGPUVertexStorageBuffers`](../../docs/core_catalog/bindings/image.lm2#L42563):**
 
   ```lm2
-  image\gpu\sdl\BindGPUVertexStorageBuffers(render_pass := input_render_pass; first_slot := input_first_slot; storage_buffers := input_storage_buffers; num_bindings := input_num_bindings)
+  image\gpu\sdl\BindGPUVertexStorageBuffers(input_render_pass input_first_slot input_storage_buffers input_num_bindings)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1311,197 +1311,197 @@ Triangle:
 
 - [`image\gpu\glBindBuffer`](../../docs/core_catalog/bindings/image.lm2#L20791)
 
-  **Форма вызова:**
+  **Форма вызова [`glBindBuffer`](../../docs/core_catalog/bindings/image.lm2#L20791):**
 
   ```lm2
-  image\gpu\sdl\glBindBuffer(target := input_target; buffer := input_buffer)
+  image\gpu\sdl\glBindBuffer(input_target input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:845](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L845)
+  Источник: [SDL_opengl_glext.h:845](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L845) · [glBindBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindBuffer.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ddaf448ccc0c107a).
 
 - [`image\gpu\glBindBufferARB`](../../docs/core_catalog/bindings/image.lm2#L20797)
 
-  **Форма вызова:**
+  **Форма вызова [`glBindBufferARB`](../../docs/core_catalog/bindings/image.lm2#L20797):**
 
   ```lm2
-  image\gpu\sdl\glBindBufferARB(target := input_target; buffer := input_buffer)
+  image\gpu\sdl\glBindBufferARB(input_target input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:5040](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5040)
+  Источник: [SDL_opengl_glext.h:5040](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5040) · [glBindBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindBuffer.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3cc5f8141b2277f1).
 
 - [`image\gpu\glBindBufferBase`](../../docs/core_catalog/bindings/image.lm2#L21812)
 
-  **Форма вызова:**
+  **Форма вызова [`glBindBufferBase`](../../docs/core_catalog/bindings/image.lm2#L21812):**
 
   ```lm2
-  image\gpu\sdl\glBindBufferBase(target := input_target; index := input_index; buffer := input_buffer)
+  image\gpu\sdl\glBindBufferBase(input_target input_index input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:1511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1511)
+  Источник: [SDL_opengl_glext.h:1511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1511) · [glBindBufferBase.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindBufferBase.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c67f01f31b05aaca).
 
 - [`image\gpu\glBindBufferBaseEXT`](../../docs/core_catalog/bindings/image.lm2#L21819)
 
-  **Форма вызова:**
+  **Форма вызова [`glBindBufferBaseEXT`](../../docs/core_catalog/bindings/image.lm2#L21819):**
 
   ```lm2
-  image\gpu\sdl\glBindBufferBaseEXT(target := input_target; index := input_index; buffer := input_buffer)
+  image\gpu\sdl\glBindBufferBaseEXT(input_target input_index input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:9026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L9026)
+  Источник: [SDL_opengl_glext.h:9026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L9026) · [glBindBufferBase.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindBufferBase.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_49e01d0591f93cb8).
 
 - [`image\gpu\glBindBufferBaseNV`](../../docs/core_catalog/bindings/image.lm2#L21826)
 
-  **Форма вызова:**
+  **Форма вызова [`glBindBufferBaseNV`](../../docs/core_catalog/bindings/image.lm2#L21826):**
 
   ```lm2
-  image\gpu\sdl\glBindBufferBaseNV(target := input_target; index := input_index; buffer := input_buffer)
+  image\gpu\sdl\glBindBufferBaseNV(input_target input_index input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:11733](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11733)
+  Источник: [SDL_opengl_glext.h:11733](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11733) · [glBindBufferBase.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindBufferBase.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_bcf05fc75ffe1877).
 
 - [`image\gpu\glBindBufferOffsetEXT`](../../docs/core_catalog/bindings/image.lm2#L21910)
 
-  **Форма вызова:**
+  **Форма вызова [`glBindBufferOffsetEXT`](../../docs/core_catalog/bindings/image.lm2#L21910):**
 
   ```lm2
-  image\gpu\sdl\glBindBufferOffsetEXT(target := input_target; index := input_index; buffer := input_buffer; offset := input_offset)
+  image\gpu\sdl\glBindBufferOffsetEXT(input_target input_index input_buffer input_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:9025](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L9025)
+  Источник: [SDL_opengl_glext.h:9025](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L9025) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3a1060788f0972c9).
 
 - [`image\gpu\glBindBufferOffsetNV`](../../docs/core_catalog/bindings/image.lm2#L21918)
 
-  **Форма вызова:**
+  **Форма вызова [`glBindBufferOffsetNV`](../../docs/core_catalog/bindings/image.lm2#L21918):**
 
   ```lm2
-  image\gpu\sdl\glBindBufferOffsetNV(target := input_target; index := input_index; buffer := input_buffer; offset := input_offset)
+  image\gpu\sdl\glBindBufferOffsetNV(input_target input_index input_buffer input_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:11732](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11732)
+  Источник: [SDL_opengl_glext.h:11732](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11732) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fbfccaae41c008d0).
 
 - [`image\gpu\glBindBufferRange`](../../docs/core_catalog/bindings/image.lm2#L21936)
 
-  **Форма вызова:**
+  **Форма вызова [`glBindBufferRange`](../../docs/core_catalog/bindings/image.lm2#L21936):**
 
   ```lm2
-  image\gpu\sdl\glBindBufferRange(target := input_target; index := input_index; buffer := input_buffer; offset := input_offset; size := input_size)
+  image\gpu\sdl\glBindBufferRange(input_target input_index input_buffer input_offset input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:1510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1510)
+  Источник: [SDL_opengl_glext.h:1510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1510) · [glBindBufferRange.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindBufferRange.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a154775c17e71c5d).
 
 - [`image\gpu\glBindBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L21945)
 
-  **Форма вызова:**
+  **Форма вызова [`glBindBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L21945):**
 
   ```lm2
-  image\gpu\sdl\glBindBufferRangeEXT(target := input_target; index := input_index; buffer := input_buffer; offset := input_offset; size := input_size)
+  image\gpu\sdl\glBindBufferRangeEXT(input_target input_index input_buffer input_offset input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:9024](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L9024)
+  Источник: [SDL_opengl_glext.h:9024](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L9024) · [glBindBufferRange.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindBufferRange.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e8d15d68077a92bc).
 
 - [`image\gpu\glBindBuffersBase`](../../docs/core_catalog/bindings/image.lm2#L21697)
 
-  **Форма вызова:**
+  **Форма вызова [`glBindBuffersBase`](../../docs/core_catalog/bindings/image.lm2#L21697):**
 
   ```lm2
-  image\gpu\sdl\glBindBuffersBase(target := input_target; first := input_first; count := input_count; buffers := input_buffers)
+  image\gpu\sdl\glBindBuffersBase(input_target input_first input_count input_buffers)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:2849](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2849)
+  Источник: [SDL_opengl_glext.h:2849](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2849) · [glBindBuffersBase.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindBuffersBase.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ffe7af7d94b56abf).
 
 - [`image\gpu\glBindBuffersRange`](../../docs/core_catalog/bindings/image.lm2#L21487)
 
-  **Форма вызова:**
+  **Форма вызова [`glBindBuffersRange`](../../docs/core_catalog/bindings/image.lm2#L21487):**
 
   ```lm2
-  image\gpu\sdl\glBindBuffersRange(target := input_target; first := input_first; count := input_count; buffers := input_buffers; offsets := input_offsets; sizes := input_sizes)
+  image\gpu\sdl\glBindBuffersRange(input_target input_first input_count input_buffers input_offsets input_sizes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:2850](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2850)
+  Источник: [SDL_opengl_glext.h:2850](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2850) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2f7ecb04a885c489).
 
 - [`image\gpu\glBindVertexBuffer`](../../docs/core_catalog/bindings/image.lm2#L39286)
 
-  **Форма вызова:**
+  **Форма вызова [`glBindVertexBuffer`](../../docs/core_catalog/bindings/image.lm2#L39286):**
 
   ```lm2
-  image\gpu\sdl\glBindVertexBuffer(bindingindex := input_bindingindex; buffer := input_buffer; offset := input_offset; stride := input_stride)
+  image\gpu\sdl\glBindVertexBuffer(input_bindingindex input_buffer input_offset input_stride)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:2796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2796)
+  Источник: [SDL_opengl_glext.h:2796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2796) · [glBindVertexBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindVertexBuffer.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_540ebc6faecd7b93).
 
 - [`image\gpu\glBindVertexBuffers`](../../docs/core_catalog/bindings/image.lm2#L37721)
 
-  **Форма вызова:**
+  **Форма вызова [`glBindVertexBuffers`](../../docs/core_catalog/bindings/image.lm2#L37721):**
 
   ```lm2
-  image\gpu\sdl\glBindVertexBuffers(first := input_first; count := input_count; buffers := input_buffers; offsets := input_offsets; strides := input_strides)
+  image\gpu\sdl\glBindVertexBuffers(input_first input_count input_buffers input_offsets input_strides)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:2854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2854)
+  Источник: [SDL_opengl_glext.h:2854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2854) · [glBindVertexBuffers.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindVertexBuffers.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cfcb1aebec44a4b1).
 
 - [`image\gpu\glVertexArrayBindVertexBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L39738)
 
-  **Форма вызова:**
+  **Форма вызова [`glVertexArrayBindVertexBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L39738):**
 
   ```lm2
-  image\gpu\sdl\glVertexArrayBindVertexBufferEXT(vaobj := input_vaobj; bindingindex := input_bindingindex; buffer := input_buffer; offset := input_offset; stride := input_stride)
+  image\gpu\sdl\glVertexArrayBindVertexBufferEXT(input_vaobj input_bindingindex input_buffer input_offset input_stride)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:7601](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L7601)
+  Источник: [SDL_opengl_glext.h:7601](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L7601) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_dad9ba31cc4c1a3f).
 
@@ -1518,10 +1518,10 @@ Triangle:
 
 - [`image\gpu\glExtGetBufferPointervQCOM`](../../docs/core_catalog/bindings/image.lm2#L24412)
 
-  **Форма вызова:**
+  **Форма вызова [`glExtGetBufferPointervQCOM`](../../docs/core_catalog/bindings/image.lm2#L24412):**
 
   ```lm2
-  image\gpu\sdl\glExtGetBufferPointervQCOM(target := input_target; params := input_params)
+  image\gpu\sdl\glExtGetBufferPointervQCOM(input_target input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1532,136 +1532,136 @@ Triangle:
 
 - [`image\gpu\glExtGetBuffersQCOM`](../../docs/core_catalog/bindings/image.lm2#L41640)
 
-  **Форма вызова:**
+  **Форма вызова [`glExtGetBuffersQCOM`](../../docs/core_catalog/bindings/image.lm2#L41640):**
 
   ```lm2
-  image\gpu\sdl\glExtGetBuffersQCOM(buffers := input_buffers; maxBuffers := input_maxBuffers; numBuffers := input_numBuffers)
+  image\gpu\sdl\glExtGetBuffersQCOM(input_buffers input_maxBuffers input_numBuffers)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengles2_gl2ext.h:3859](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L3859)
+  Источник: [SDL_opengles2_gl2ext.h:3859](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L3859) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_83f842c2a21bf5da).
 
 - [`image\gpu\glGetActiveAtomicCounterBufferiv`](../../docs/core_catalog/bindings/image.lm2#L38750)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetActiveAtomicCounterBufferiv`](../../docs/core_catalog/bindings/image.lm2#L38750):**
 
   ```lm2
-  image\gpu\sdl\glGetActiveAtomicCounterBufferiv(program := input_program; bufferIndex := input_bufferIndex; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetActiveAtomicCounterBufferiv(input_program input_bufferIndex input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:2452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2452)
+  Источник: [SDL_opengl_glext.h:2452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2452) · [glGetActiveAtomicCounterBufferiv.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetActiveAtomicCounterBufferiv.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_69ab219cf0b05cf3).
 
 - [`image\gpu\glGetBufferParameteri64v`](../../docs/core_catalog/bindings/image.lm2#L16178)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetBufferParameteri64v`](../../docs/core_catalog/bindings/image.lm2#L16178):**
 
   ```lm2
-  image\gpu\sdl\glGetBufferParameteri64v(target := input_target; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetBufferParameteri64v(input_target input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:1782](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1782)
+  Источник: [SDL_opengl_glext.h:1782](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1782) · [glGetBufferParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetBufferParameter.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4d2ee86d85fb7847).
 
 - [`image\gpu\glGetBufferParameteriv`](../../docs/core_catalog/bindings/image.lm2#L15931)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetBufferParameteriv`](../../docs/core_catalog/bindings/image.lm2#L15931):**
 
   ```lm2
-  image\gpu\sdl\glGetBufferParameteriv(target := input_target; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetBufferParameteriv(input_target input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L854)
+  Источник: [SDL_opengl_glext.h:854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L854) · [glGetBufferParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetBufferParameter.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ca110b8f409163a2).
 
 - [`image\gpu\glGetBufferParameterivARB`](../../docs/core_catalog/bindings/image.lm2#L15938)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetBufferParameterivARB`](../../docs/core_catalog/bindings/image.lm2#L15938):**
 
   ```lm2
-  image\gpu\sdl\glGetBufferParameterivARB(target := input_target; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetBufferParameterivARB(input_target input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:5049](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5049)
+  Источник: [SDL_opengl_glext.h:5049](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5049) · [glGetBufferParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetBufferParameter.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1b51374221903472).
 
 - [`image\gpu\glGetBufferParameterui64vNV`](../../docs/core_catalog/bindings/image.lm2#L16242)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetBufferParameterui64vNV`](../../docs/core_catalog/bindings/image.lm2#L16242):**
 
   ```lm2
-  image\gpu\sdl\glGetBufferParameterui64vNV(target := input_target; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetBufferParameterui64vNV(input_target input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:11398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11398)
+  Источник: [SDL_opengl_glext.h:11398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11398) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_32aac3ed4f6a59d3).
 
 - [`image\gpu\glGetBufferPointerv`](../../docs/core_catalog/bindings/image.lm2#L16256)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetBufferPointerv`](../../docs/core_catalog/bindings/image.lm2#L16256):**
 
   ```lm2
-  image\gpu\sdl\glGetBufferPointerv(target := input_target; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetBufferPointerv(input_target input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:855](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L855)
+  Источник: [SDL_opengl_glext.h:855](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L855) · [glGetBufferPointerv.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetBufferPointerv.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_504daf0a730fb2b6).
 
 - [`image\gpu\glGetBufferPointervARB`](../../docs/core_catalog/bindings/image.lm2#L16263)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetBufferPointervARB`](../../docs/core_catalog/bindings/image.lm2#L16263):**
 
   ```lm2
-  image\gpu\sdl\glGetBufferPointervARB(target := input_target; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetBufferPointervARB(input_target input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:5050](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5050)
+  Источник: [SDL_opengl_glext.h:5050](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5050) · [glGetBufferPointerv.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetBufferPointerv.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_98f03bc1417cf333).
 
 - [`image\gpu\glGetBufferPointervOES`](../../docs/core_catalog/bindings/image.lm2#L16283)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetBufferPointervOES`](../../docs/core_catalog/bindings/image.lm2#L16283):**
 
   ```lm2
-  image\gpu\sdl\glGetBufferPointervOES(target := input_target; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetBufferPointervOES(input_target input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengles2_gl2ext.h:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L429)
+  Источник: [SDL_opengles2_gl2ext.h:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L429) · [glGetBufferPointerv.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetBufferPointerv.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_bbd25fcc5aef139d).
 
 - [`image\gpu\glGetMemoryObjectDetachedResourcesuivNV`](../../docs/core_catalog/bindings/image.lm2#L30472)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetMemoryObjectDetachedResourcesuivNV`](../../docs/core_catalog/bindings/image.lm2#L30472):**
 
   ```lm2
-  image\gpu\sdl\glGetMemoryObjectDetachedResourcesuivNV(memory := input_memory; pname := input_pname; first := input_first; count := input_count; params := input_params)
+  image\gpu\sdl\glGetMemoryObjectDetachedResourcesuivNV(input_memory input_pname input_first input_count input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1672,10 +1672,10 @@ Triangle:
 
 - [`image\gpu\glGetMemoryObjectParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L32457)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetMemoryObjectParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L32457):**
 
   ```lm2
-  image\gpu\sdl\glGetMemoryObjectParameterivEXT(memoryObject := input_memoryObject; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetMemoryObjectParameterivEXT(input_memoryObject input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1686,150 +1686,150 @@ Triangle:
 
 - [`image\gpu\glGetNamedBufferParameteri64v`](../../docs/core_catalog/bindings/image.lm2#L32688)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetNamedBufferParameteri64v`](../../docs/core_catalog/bindings/image.lm2#L32688):**
 
   ```lm2
-  image\gpu\sdl\glGetNamedBufferParameteri64v(buffer := input_buffer; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetNamedBufferParameteri64v(input_buffer input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:3036](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3036)
+  Источник: [SDL_opengl_glext.h:3036](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3036) · [glGetBufferParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetBufferParameter.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d965dee6b740a5ba).
 
 - [`image\gpu\glGetNamedBufferParameteriv`](../../docs/core_catalog/bindings/image.lm2#L32242)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetNamedBufferParameteriv`](../../docs/core_catalog/bindings/image.lm2#L32242):**
 
   ```lm2
-  image\gpu\sdl\glGetNamedBufferParameteriv(buffer := input_buffer; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetNamedBufferParameteriv(input_buffer input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:3035](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3035)
+  Источник: [SDL_opengl_glext.h:3035](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3035) · [glGetBufferParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetBufferParameter.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_68a040ce8bcb154d).
 
 - [`image\gpu\glGetNamedBufferParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L32249)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetNamedBufferParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L32249):**
 
   ```lm2
-  image\gpu\sdl\glGetNamedBufferParameterivEXT(buffer := input_buffer; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetNamedBufferParameterivEXT(input_buffer input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:7461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L7461)
+  Источник: [SDL_opengl_glext.h:7461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L7461) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b54591344193989c).
 
 - [`image\gpu\glGetNamedBufferParameterui64vNV`](../../docs/core_catalog/bindings/image.lm2#L32917)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetNamedBufferParameterui64vNV`](../../docs/core_catalog/bindings/image.lm2#L32917):**
 
   ```lm2
-  image\gpu\sdl\glGetNamedBufferParameterui64vNV(buffer := input_buffer; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetNamedBufferParameterui64vNV(input_buffer input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:11399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11399)
+  Источник: [SDL_opengl_glext.h:11399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11399) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_15554ab9d4e1ff26).
 
 - [`image\gpu\glGetNamedBufferPointerv`](../../docs/core_catalog/bindings/image.lm2#L32964)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetNamedBufferPointerv`](../../docs/core_catalog/bindings/image.lm2#L32964):**
 
   ```lm2
-  image\gpu\sdl\glGetNamedBufferPointerv(buffer := input_buffer; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetNamedBufferPointerv(input_buffer input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:3037](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3037)
+  Источник: [SDL_opengl_glext.h:3037](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3037) · [glGetBufferPointerv.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetBufferPointerv.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_be751e8050dca264).
 
 - [`image\gpu\glGetNamedBufferPointervEXT`](../../docs/core_catalog/bindings/image.lm2#L32971)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetNamedBufferPointervEXT`](../../docs/core_catalog/bindings/image.lm2#L32971):**
 
   ```lm2
-  image\gpu\sdl\glGetNamedBufferPointervEXT(buffer := input_buffer; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetNamedBufferPointervEXT(input_buffer input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:7462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L7462)
+  Источник: [SDL_opengl_glext.h:7462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L7462) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_18555ed12f4fe944).
 
 - [`image\gpu\glGetObjectBufferfvATI`](../../docs/core_catalog/bindings/image.lm2#L32102)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetObjectBufferfvATI`](../../docs/core_catalog/bindings/image.lm2#L32102):**
 
   ```lm2
-  image\gpu\sdl\glGetObjectBufferfvATI(buffer := input_buffer; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetObjectBufferfvATI(input_buffer input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:6637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L6637)
+  Источник: [SDL_opengl_glext.h:6637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L6637) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_78811d5012497540).
 
 - [`image\gpu\glGetObjectBufferivATI`](../../docs/core_catalog/bindings/image.lm2#L32256)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetObjectBufferivATI`](../../docs/core_catalog/bindings/image.lm2#L32256):**
 
   ```lm2
-  image\gpu\sdl\glGetObjectBufferivATI(buffer := input_buffer; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetObjectBufferivATI(input_buffer input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:6638](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L6638)
+  Источник: [SDL_opengl_glext.h:6638](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L6638) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f5bc4bcc134490c9).
 
 - [`image\gpu\glIsBuffer`](../../docs/core_catalog/bindings/image.lm2#L6469)
 
-  **Форма вызова:**
+  **Форма вызова [`glIsBuffer`](../../docs/core_catalog/bindings/image.lm2#L6469):**
 
   ```lm2
-  image\gpu\sdl\glIsBuffer(buffer := input_buffer)
+  image\gpu\sdl\glIsBuffer(input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:848](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L848)
+  Источник: [SDL_opengl_glext.h:848](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L848) · [glIsBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glIsBuffer.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_17ab04e3a648eaf0).
 
 - [`image\gpu\glIsBufferARB`](../../docs/core_catalog/bindings/image.lm2#L6474)
 
-  **Форма вызова:**
+  **Форма вызова [`glIsBufferARB`](../../docs/core_catalog/bindings/image.lm2#L6474):**
 
   ```lm2
-  image\gpu\sdl\glIsBufferARB(buffer := input_buffer)
+  image\gpu\sdl\glIsBufferARB(input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:5043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5043)
+  Источник: [SDL_opengl_glext.h:5043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5043) · [glIsBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glIsBuffer.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3a805e1db69d5a48).
 
 - [`image\gpu\glIsBufferResidentNV`](../../docs/core_catalog/bindings/image.lm2#L3854)
 
-  **Форма вызова:**
+  **Форма вызова [`glIsBufferResidentNV`](../../docs/core_catalog/bindings/image.lm2#L3854):**
 
   ```lm2
-  image\gpu\sdl\glIsBufferResidentNV(target := input_target)
+  image\gpu\sdl\glIsBufferResidentNV(input_target)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1840,10 +1840,10 @@ Triangle:
 
 - [`image\gpu\glIsMemoryObjectEXT`](../../docs/core_catalog/bindings/image.lm2#L7000)
 
-  **Форма вызова:**
+  **Форма вызова [`glIsMemoryObjectEXT`](../../docs/core_catalog/bindings/image.lm2#L7000):**
 
   ```lm2
-  image\gpu\sdl\glIsMemoryObjectEXT(memoryObject := input_memoryObject)
+  image\gpu\sdl\glIsMemoryObjectEXT(input_memoryObject)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1854,29 +1854,29 @@ Triangle:
 
 - [`image\gpu\glIsNamedBufferResidentNV`](../../docs/core_catalog/bindings/image.lm2#L6479)
 
-  **Форма вызова:**
+  **Форма вызова [`glIsNamedBufferResidentNV`](../../docs/core_catalog/bindings/image.lm2#L6479):**
 
   ```lm2
-  image\gpu\sdl\glIsNamedBufferResidentNV(buffer := input_buffer)
+  image\gpu\sdl\glIsNamedBufferResidentNV(input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:11397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11397)
+  Источник: [SDL_opengl_glext.h:11397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11397) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b58f6c9935b13a34).
 
 - [`image\gpu\glIsObjectBufferATI`](../../docs/core_catalog/bindings/image.lm2#L6484)
 
-  **Форма вызова:**
+  **Форма вызова [`glIsObjectBufferATI`](../../docs/core_catalog/bindings/image.lm2#L6484):**
 
   ```lm2
-  image\gpu\sdl\glIsObjectBufferATI(buffer := input_buffer)
+  image\gpu\sdl\glIsObjectBufferATI(input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:6635](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L6635)
+  Источник: [SDL_opengl_glext.h:6635](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L6635) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e4078162d5d09a0a).
 
@@ -1895,24 +1895,24 @@ Triangle:
 
 - [`image\gpu\glBufferAttachMemoryNV`](../../docs/core_catalog/bindings/image.lm2#L21853)
 
-  **Форма вызова:**
+  **Форма вызова [`glBufferAttachMemoryNV`](../../docs/core_catalog/bindings/image.lm2#L21853):**
 
   ```lm2
-  image\gpu\sdl\glBufferAttachMemoryNV(target := input_target; memory := input_memory; offset := input_offset)
+  image\gpu\sdl\glBufferAttachMemoryNV(input_target input_memory input_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:10674](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L10674)
+  Источник: [SDL_opengl_glext.h:10674](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L10674) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4f71d3739c203645).
 
 - [`image\gpu\glBufferPageCommitmentARB`](../../docs/core_catalog/bindings/image.lm2#L19056)
 
-  **Форма вызова:**
+  **Форма вызова [`glBufferPageCommitmentARB`](../../docs/core_catalog/bindings/image.lm2#L19056):**
 
   ```lm2
-  image\gpu\sdl\glBufferPageCommitmentARB(target := input_target; offset := input_offset; size := input_size; commit := input_commit)
+  image\gpu\sdl\glBufferPageCommitmentARB(input_target input_offset input_size input_commit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1923,10 +1923,10 @@ Triangle:
 
 - [`image\gpu\glBufferPageCommitmentMemNV`](../../docs/core_catalog/bindings/image.lm2#L19094)
 
-  **Форма вызова:**
+  **Форма вызова [`glBufferPageCommitmentMemNV`](../../docs/core_catalog/bindings/image.lm2#L19094):**
 
   ```lm2
-  image\gpu\sdl\glBufferPageCommitmentMemNV(target := input_target; offset := input_offset; size := input_size; memory := input_memory; memOffset := input_memOffset; commit := input_commit)
+  image\gpu\sdl\glBufferPageCommitmentMemNV(input_target input_offset input_size input_memory input_memOffset input_commit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1937,10 +1937,10 @@ Triangle:
 
 - [`image\gpu\glBufferParameteriAPPLE`](../../docs/core_catalog/bindings/image.lm2#L13218)
 
-  **Форма вызова:**
+  **Форма вызова [`glBufferParameteriAPPLE`](../../docs/core_catalog/bindings/image.lm2#L13218):**
 
   ```lm2
-  image\gpu\sdl\glBufferParameteriAPPLE(target := input_target; pname := input_pname; param := input_param)
+  image\gpu\sdl\glBufferParameteriAPPLE(input_target input_pname input_param)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1951,38 +1951,38 @@ Triangle:
 
 - [`image\gpu\glBufferStorage`](../../docs/core_catalog/bindings/image.lm2#L20652)
 
-  **Форма вызова:**
+  **Форма вызова [`glBufferStorage`](../../docs/core_catalog/bindings/image.lm2#L20652):**
 
   ```lm2
-  image\gpu\sdl\glBufferStorage(target := input_target; size := input_size; data := input_data; flags := input_flags)
+  image\gpu\sdl\glBufferStorage(input_target input_size input_data input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:2846](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2846)
+  Источник: [SDL_opengl_glext.h:2846](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2846) · [glBufferStorage.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBufferStorage.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c7204accda1fe547).
 
 - [`image\gpu\glBufferStorageEXT`](../../docs/core_catalog/bindings/image.lm2#L20667)
 
-  **Форма вызова:**
+  **Форма вызова [`glBufferStorageEXT`](../../docs/core_catalog/bindings/image.lm2#L20667):**
 
   ```lm2
-  image\gpu\sdl\glBufferStorageEXT(target := input_target; size := input_size; data := input_data; flags := input_flags)
+  image\gpu\sdl\glBufferStorageEXT(input_target input_size input_data input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengles2_gl2ext.h:1160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1160)
+  Источник: [SDL_opengles2_gl2ext.h:1160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1160) · [glBufferStorage.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBufferStorage.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_31b74bcb2d29d6ba).
 
 - [`image\gpu\glBufferStorageExternalEXT`](../../docs/core_catalog/bindings/image.lm2#L19074)
 
-  **Форма вызова:**
+  **Форма вызова [`glBufferStorageExternalEXT`](../../docs/core_catalog/bindings/image.lm2#L19074):**
 
   ```lm2
-  image\gpu\sdl\glBufferStorageExternalEXT(target := input_target; offset := input_offset; size := input_size; clientBuffer := input_clientBuffer; flags := input_flags)
+  image\gpu\sdl\glBufferStorageExternalEXT(input_target input_offset input_size input_clientBuffer input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1993,38 +1993,38 @@ Triangle:
 
 - [`image\gpu\glBufferStorageMemEXT`](../../docs/core_catalog/bindings/image.lm2#L20620)
 
-  **Форма вызова:**
+  **Форма вызова [`glBufferStorageMemEXT`](../../docs/core_catalog/bindings/image.lm2#L20620):**
 
   ```lm2
-  image\gpu\sdl\glBufferStorageMemEXT(target := input_target; size := input_size; memory := input_memory; offset := input_offset)
+  image\gpu\sdl\glBufferStorageMemEXT(input_target input_size input_memory input_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:8085](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L8085)
+  Источник: [SDL_opengl_glext.h:8085](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L8085) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b3b74cdebc8b330f).
 
 - [`image\gpu\glFreeObjectBufferATI`](../../docs/core_catalog/bindings/image.lm2#L6503)
 
-  **Форма вызова:**
+  **Форма вызова [`glFreeObjectBufferATI`](../../docs/core_catalog/bindings/image.lm2#L6503):**
 
   ```lm2
-  image\gpu\sdl\glFreeObjectBufferATI(buffer := input_buffer)
+  image\gpu\sdl\glFreeObjectBufferATI(input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:6639](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L6639)
+  Источник: [SDL_opengl_glext.h:6639](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L6639) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_185ba8078af2a550).
 
 - [`image\gpu\glMemoryObjectParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L31691)
 
-  **Форма вызова:**
+  **Форма вызова [`glMemoryObjectParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L31691):**
 
   ```lm2
-  image\gpu\sdl\glMemoryObjectParameterivEXT(memoryObject := input_memoryObject; pname := input_pname; params := input_params)
+  image\gpu\sdl\glMemoryObjectParameterivEXT(input_memoryObject input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2035,122 +2035,122 @@ Triangle:
 
 - [`image\gpu\glNamedBufferAttachMemoryNV`](../../docs/core_catalog/bindings/image.lm2#L39572)
 
-  **Форма вызова:**
+  **Форма вызова [`glNamedBufferAttachMemoryNV`](../../docs/core_catalog/bindings/image.lm2#L39572):**
 
   ```lm2
-  image\gpu\sdl\glNamedBufferAttachMemoryNV(buffer := input_buffer; memory := input_memory; offset := input_offset)
+  image\gpu\sdl\glNamedBufferAttachMemoryNV(input_buffer input_memory input_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:10676](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L10676)
+  Источник: [SDL_opengl_glext.h:10676](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L10676) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_81d9c475902aecdf).
 
 - [`image\gpu\glNamedBufferPageCommitmentARB`](../../docs/core_catalog/bindings/image.lm2#L36491)
 
-  **Форма вызова:**
+  **Форма вызова [`glNamedBufferPageCommitmentARB`](../../docs/core_catalog/bindings/image.lm2#L36491):**
 
   ```lm2
-  image\gpu\sdl\glNamedBufferPageCommitmentARB(buffer := input_buffer; offset := input_offset; size := input_size; commit := input_commit)
+  image\gpu\sdl\glNamedBufferPageCommitmentARB(input_buffer input_offset input_size input_commit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:4576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L4576)
+  Источник: [SDL_opengl_glext.h:4576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L4576) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_927ebdb477124ee9).
 
 - [`image\gpu\glNamedBufferPageCommitmentEXT`](../../docs/core_catalog/bindings/image.lm2#L36499)
 
-  **Форма вызова:**
+  **Форма вызова [`glNamedBufferPageCommitmentEXT`](../../docs/core_catalog/bindings/image.lm2#L36499):**
 
   ```lm2
-  image\gpu\sdl\glNamedBufferPageCommitmentEXT(buffer := input_buffer; offset := input_offset; size := input_size; commit := input_commit)
+  image\gpu\sdl\glNamedBufferPageCommitmentEXT(input_buffer input_offset input_size input_commit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:4575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L4575)
+  Источник: [SDL_opengl_glext.h:4575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L4575) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f534f6b9f58c04a3).
 
 - [`image\gpu\glNamedBufferPageCommitmentMemNV`](../../docs/core_catalog/bindings/image.lm2#L36537)
 
-  **Форма вызова:**
+  **Форма вызова [`glNamedBufferPageCommitmentMemNV`](../../docs/core_catalog/bindings/image.lm2#L36537):**
 
   ```lm2
-  image\gpu\sdl\glNamedBufferPageCommitmentMemNV(buffer := input_buffer; offset := input_offset; size := input_size; memory := input_memory; memOffset := input_memOffset; commit := input_commit)
+  image\gpu\sdl\glNamedBufferPageCommitmentMemNV(input_buffer input_offset input_size input_memory input_memOffset input_commit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:10689](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L10689)
+  Источник: [SDL_opengl_glext.h:10689](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L10689) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b0596264ec7ae28a).
 
 - [`image\gpu\glNamedBufferStorage`](../../docs/core_catalog/bindings/image.lm2#L38095)
 
-  **Форма вызова:**
+  **Форма вызова [`glNamedBufferStorage`](../../docs/core_catalog/bindings/image.lm2#L38095):**
 
   ```lm2
-  image\gpu\sdl\glNamedBufferStorage(buffer := input_buffer; size := input_size; data := input_data; flags := input_flags)
+  image\gpu\sdl\glNamedBufferStorage(input_buffer input_size input_data input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:3025](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3025)
+  Источник: [SDL_opengl_glext.h:3025](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3025) · [glBufferStorage.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBufferStorage.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1e300570f0f532c5).
 
 - [`image\gpu\glNamedBufferStorageEXT`](../../docs/core_catalog/bindings/image.lm2#L38103)
 
-  **Форма вызова:**
+  **Форма вызова [`glNamedBufferStorageEXT`](../../docs/core_catalog/bindings/image.lm2#L38103):**
 
   ```lm2
-  image\gpu\sdl\glNamedBufferStorageEXT(buffer := input_buffer; size := input_size; data := input_data; flags := input_flags)
+  image\gpu\sdl\glNamedBufferStorageEXT(input_buffer input_size input_data input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:7573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L7573)
+  Источник: [SDL_opengl_glext.h:7573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L7573) · [glBufferStorage.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBufferStorage.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_208fa1791920ae2c).
 
 - [`image\gpu\glNamedBufferStorageExternalEXT`](../../docs/core_catalog/bindings/image.lm2#L36517)
 
-  **Форма вызова:**
+  **Форма вызова [`glNamedBufferStorageExternalEXT`](../../docs/core_catalog/bindings/image.lm2#L36517):**
 
   ```lm2
-  image\gpu\sdl\glNamedBufferStorageExternalEXT(buffer := input_buffer; offset := input_offset; size := input_size; clientBuffer := input_clientBuffer; flags := input_flags)
+  image\gpu\sdl\glNamedBufferStorageExternalEXT(input_buffer input_offset input_size input_clientBuffer input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:7648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L7648)
+  Источник: [SDL_opengl_glext.h:7648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L7648) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_76741f08b7d70fef).
 
 - [`image\gpu\glNamedBufferStorageMemEXT`](../../docs/core_catalog/bindings/image.lm2#L38055)
 
-  **Форма вызова:**
+  **Форма вызова [`glNamedBufferStorageMemEXT`](../../docs/core_catalog/bindings/image.lm2#L38055):**
 
   ```lm2
-  image\gpu\sdl\glNamedBufferStorageMemEXT(buffer := input_buffer; size := input_size; memory := input_memory; offset := input_offset)
+  image\gpu\sdl\glNamedBufferStorageMemEXT(input_buffer input_size input_memory input_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:8090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L8090)
+  Источник: [SDL_opengl_glext.h:8090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L8090) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_40c8da846a6d59a9).
 
 - [`image\gpu\glNewObjectBufferATI`](../../docs/core_catalog/bindings/image.lm2#L27595)
 
-  **Форма вызова:**
+  **Форма вызова [`glNewObjectBufferATI`](../../docs/core_catalog/bindings/image.lm2#L27595):**
 
   ```lm2
-  image\gpu\sdl\glNewObjectBufferATI(size := input_size; pointer := input_pointer; usage := input_usage)
+  image\gpu\sdl\glNewObjectBufferATI(input_size input_pointer input_usage)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2161,10 +2161,10 @@ Triangle:
 
 - [`image\gpu\glResetMemoryObjectParameterNV`](../../docs/core_catalog/bindings/image.lm2#L28884)
 
-  **Форма вызова:**
+  **Форма вызова [`glResetMemoryObjectParameterNV`](../../docs/core_catalog/bindings/image.lm2#L28884):**
 
   ```lm2
-  image\gpu\sdl\glResetMemoryObjectParameterNV(memory := input_memory; pname := input_pname)
+  image\gpu\sdl\glResetMemoryObjectParameterNV(input_memory input_pname)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2175,7 +2175,7 @@ Triangle:
 
 - [`image\gpu\glResizeBuffersMESA`](../../docs/core_catalog/bindings/image.lm2#L44278)
 
-  **Форма вызова:**
+  **Форма вызова [`glResizeBuffersMESA`](../../docs/core_catalog/bindings/image.lm2#L44278):**
 
   ```lm2
   image\gpu\sdl\glResizeBuffersMESA()
@@ -2200,43 +2200,43 @@ Triangle:
 
 - [`image\gpu\glImportMemoryFdEXT`](../../docs/core_catalog/bindings/image.lm2#L38321)
 
-  **Форма вызова:**
+  **Форма вызова [`glImportMemoryFdEXT`](../../docs/core_catalog/bindings/image.lm2#L38321):**
 
   ```lm2
-  image\gpu\sdl\glImportMemoryFdEXT(memory := input_memory; size := input_size; handleType := input_handleType; fd := input_fd)
+  image\gpu\sdl\glImportMemoryFdEXT(input_memory input_size input_handleType input_fd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:8101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L8101)
+  Источник: [SDL_opengl_glext.h:8101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L8101) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e6bbc38e2bdf5f70).
 
 - [`image\gpu\glImportMemoryWin32HandleEXT`](../../docs/core_catalog/bindings/image.lm2#L38353)
 
-  **Форма вызова:**
+  **Форма вызова [`glImportMemoryWin32HandleEXT`](../../docs/core_catalog/bindings/image.lm2#L38353):**
 
   ```lm2
-  image\gpu\sdl\glImportMemoryWin32HandleEXT(memory := input_memory; size := input_size; handleType := input_handleType; handle := input_handle)
+  image\gpu\sdl\glImportMemoryWin32HandleEXT(input_memory input_size input_handleType input_handle)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:8119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L8119)
+  Источник: [SDL_opengl_glext.h:8119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L8119) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ef8646942b7ed78f).
 
 - [`image\gpu\glImportMemoryWin32NameEXT`](../../docs/core_catalog/bindings/image.lm2#L38337)
 
-  **Форма вызова:**
+  **Форма вызова [`glImportMemoryWin32NameEXT`](../../docs/core_catalog/bindings/image.lm2#L38337):**
 
   ```lm2
-  image\gpu\sdl\glImportMemoryWin32NameEXT(memory := input_memory; size := input_size; handleType := input_handleType; name := input_name)
+  image\gpu\sdl\glImportMemoryWin32NameEXT(input_memory input_size input_handleType input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:8120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L8120)
+  Источник: [SDL_opengl_glext.h:8120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L8120) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5000af7d7dc42b0d).
 
@@ -2253,43 +2253,43 @@ Triangle:
 
 - [`image\gpu\glVertexArrayElementBuffer`](../../docs/core_catalog/bindings/image.lm2#L7621)
 
-  **Форма вызова:**
+  **Форма вызова [`glVertexArrayElementBuffer`](../../docs/core_catalog/bindings/image.lm2#L7621):**
 
   ```lm2
-  image\gpu\sdl\glVertexArrayElementBuffer(vaobj := input_vaobj; buffer := input_buffer)
+  image\gpu\sdl\glVertexArrayElementBuffer(input_vaobj input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:3097](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3097)
+  Источник: [SDL_opengl_glext.h:3097](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3097) · [glVertexArrayElementBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexArrayElementBuffer.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ad1edb9a7f4e1b83).
 
 - [`image\gpu\glVertexArrayVertexBuffer`](../../docs/core_catalog/bindings/image.lm2#L39747)
 
-  **Форма вызова:**
+  **Форма вызова [`glVertexArrayVertexBuffer`](../../docs/core_catalog/bindings/image.lm2#L39747):**
 
   ```lm2
-  image\gpu\sdl\glVertexArrayVertexBuffer(vaobj := input_vaobj; bindingindex := input_bindingindex; buffer := input_buffer; offset := input_offset; stride := input_stride)
+  image\gpu\sdl\glVertexArrayVertexBuffer(input_vaobj input_bindingindex input_buffer input_offset input_stride)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:3098](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3098)
+  Источник: [SDL_opengl_glext.h:3098](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3098) · [glBindVertexBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindVertexBuffer.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_49b9beb17ef6f1c1).
 
 - [`image\gpu\glVertexArrayVertexBuffers`](../../docs/core_catalog/bindings/image.lm2#L39411)
 
-  **Форма вызова:**
+  **Форма вызова [`glVertexArrayVertexBuffers`](../../docs/core_catalog/bindings/image.lm2#L39411):**
 
   ```lm2
-  image\gpu\sdl\glVertexArrayVertexBuffers(vaobj := input_vaobj; first := input_first; count := input_count; buffers := input_buffers; offsets := input_offsets; strides := input_strides)
+  image\gpu\sdl\glVertexArrayVertexBuffers(input_vaobj input_first input_count input_buffers input_offsets input_strides)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:3099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3099)
+  Источник: [SDL_opengl_glext.h:3099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3099) · [glBindVertexBuffers.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindVertexBuffers.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_19176e838e8c2e8c).
 
@@ -2304,7 +2304,7 @@ Triangle:
 
 - [`image\gpu\glTagSampleBufferSGIX`](../../docs/core_catalog/bindings/image.lm2#L44303)
 
-  **Форма вызова:**
+  **Форма вызова [`glTagSampleBufferSGIX`](../../docs/core_catalog/bindings/image.lm2#L44303):**
 
   ```lm2
   image\gpu\sdl\glTagSampleBufferSGIX()
@@ -2318,10 +2318,10 @@ Triangle:
 
 - [`image\gpu\glTbufferMask3DFX`](../../docs/core_catalog/bindings/image.lm2#L6977)
 
-  **Форма вызова:**
+  **Форма вызова [`glTbufferMask3DFX`](../../docs/core_catalog/bindings/image.lm2#L6977):**
 
   ```lm2
-  image\gpu\sdl\glTbufferMask3DFX(mask := input_mask)
+  image\gpu\sdl\glTbufferMask3DFX(input_mask)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2344,10 +2344,10 @@ Triangle:
 
 - [`image\gpu\glPathMemoryGlyphIndexArrayNV`](../../docs/core_catalog/bindings/image.lm2#L30884)
 
-  **Форма вызова:**
+  **Форма вызова [`glPathMemoryGlyphIndexArrayNV`](../../docs/core_catalog/bindings/image.lm2#L30884):**
 
   ```lm2
-  image\gpu\sdl\glPathMemoryGlyphIndexArrayNV(firstPathName := input_firstPathName; fontTarget := input_fontTarget; fontSize := input_fontSize; fontData := input_fontData; faceIndex := input_faceIndex; firstGlyphIndex := input_firstGlyphIndex; numGlyphs := input_numGlyphs; pathParameterTemplate := input_pathParameterTemplate; emScale := input_emScale)
+  image\gpu\sdl\glPathMemoryGlyphIndexArrayNV(input_firstPathName input_fontTarget input_fontSize input_fontData input_faceIndex input_firstGlyphIndex input_numGlyphs input_pathParameterTemplate input_emScale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2367,10 +2367,10 @@ Triangle:
 
 - [`image\gpu\sg_seal_buffer`](../../docs/core_catalog/bindings/image.lm2#L51569)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_seal_buffer`](../../docs/core_catalog/bindings/image.lm2#L51569):**
 
   ```lm2
-  image\gpu\sokol\sg_seal_buffer(buf := input_buf)
+  image\gpu\sokol\sg_seal_buffer(input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2383,10 +2383,10 @@ Triangle:
 
   function обновления ресурсов (wip new resource update api)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_write_buffer_transient`](../../docs/core_catalog/bindings/image.lm2#L51181):**
 
   ```lm2
-  image\gpu\sokol\sg_write_buffer_transient(desc := input_desc)
+  image\gpu\sokol\sg_write_buffer_transient(input_desc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2397,10 +2397,10 @@ Triangle:
 
 - [`image\gpu\sg_write_buffer_unsealed`](../../docs/core_catalog/bindings/image.lm2#L51186)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_write_buffer_unsealed`](../../docs/core_catalog/bindings/image.lm2#L51186):**
 
   ```lm2
-  image\gpu\sokol\sg_write_buffer_unsealed(desc := input_desc)
+  image\gpu\sokol\sg_write_buffer_unsealed(input_desc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2420,10 +2420,10 @@ Triangle:
 
 - [`image\gpu\smemtrack_free`](../../docs/core_catalog/bindings/image.lm2#L54749)
 
-  **Форма вызова:**
+  **Форма вызова [`smemtrack_free`](../../docs/core_catalog/bindings/image.lm2#L54749):**
 
   ```lm2
-  image\gpu\sokol\smemtrack_free(ptr := input_ptr; user_data := input_user_data)
+  image\gpu\sokol\smemtrack_free(input_ptr input_user_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2434,7 +2434,7 @@ Triangle:
 
 - [`image\gpu\smemtrack_info`](../../docs/core_catalog/bindings/image.lm2#L54376)
 
-  **Форма вызова:**
+  **Форма вызова [`smemtrack_info`](../../docs/core_catalog/bindings/image.lm2#L54376):**
 
   ```lm2
   image\gpu\sokol\smemtrack_info()

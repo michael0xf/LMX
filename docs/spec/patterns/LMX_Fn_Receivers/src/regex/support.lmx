@@ -88,7 +88,7 @@ RxCaptureAdd:
     add:
         @: out (@: previous 0; []char: name ""; int: begin 0; int: end 0)
         out\previous := previous
-        sys\resize(out\name; length(name))
+        sys\resize(out\name, length(name))
         out\name := name
         out\begin := begin
         out\end := end
@@ -101,7 +101,7 @@ RxCaptureLatest:
     find:
         @: cursor captures
         while: cursor != 0
-            if: FxEqualFields\equalFields(cursor\name; name) != 0
+            if: FxEqualFields\equalFields(cursor\name name) != 0
                 return: FxSome\some(value := cursor)
             cursor := cursor\previous
         return: FxNone\none()
@@ -125,14 +125,14 @@ RxPatternOwner:
         open:
             @: owner parent()
             @: engine owner\engine
-            return: engine(config := owner\config; source := source; position := position; captures := captures)
+            return: engine(config := owner\config, source := source, position := position, captures := captures)
 
 RxPatternFactory:
     @: engine
     @: config
     return: @
     make:
-        @: owner (merge(@RxPatternOwner; ()))
+        @: owner (merge(@RxPatternOwner, ()))
         owner := parent(parent(@owner\Call\open))
         owner\engine := engine
         owner\config := config
@@ -156,7 +156,7 @@ RxCursorFactory:
     @: state
     return: @
     make:
-        @: owner (merge(@RxCursorOwner; ()))
+        @: owner (merge(@RxCursorOwner, ()))
         owner := parent(parent(@owner\Next\next))
         owner\engine := engine
         owner\state := state
@@ -169,7 +169,7 @@ RxIsPattern:
         throws: copy(@FxThrows\pattern)
         # Read the existing directed interface check without trial execution.
         # Unresolved compatibility is a service failure, never a false result.
-        return: FxKernel\acceptsRequirement(candidate := value; requirement := Pattern)
+        return: FxKernel\acceptsRequirement(candidate := value, requirement := Pattern)
 
 RxNormalize:
     @: value
@@ -191,7 +191,7 @@ RxOpen:
         if: position < 0 || position > length(source\units)
             throw: PatternPosition()
         # The signature-qualified reference applies its ordinary label map.
-        return: pattern(source := source; position := position; captures := captures)
+        return: pattern(source := source, position := position, captures := captures)
 
 RxSpanMake:
     @RxPreparedSource: source

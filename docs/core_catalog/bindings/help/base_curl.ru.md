@@ -4,6 +4,8 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_71867c21a4060fd2"></a>
 ## `Wcurl_easy_getinfo_err_curl_certinfo`
 
@@ -17,7 +19,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_getinfo expects a pointer
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_easy_getinfo_err_curl_certinfo`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L384)
 
@@ -37,7 +39,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_getinfo expects a pointer
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_easy_getinfo_err_curl_off_t`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L389)
 
@@ -57,7 +59,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_getinfo expects a pointer
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_easy_getinfo_err_curl_slist`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L379)
 
@@ -77,7 +79,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_getinfo expects a pointer
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_easy_getinfo_err_curl_socket`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L387)
 
@@ -97,7 +99,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_getinfo expects a pointer
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_easy_getinfo_err_curl_tlssessioninfo`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L381)
 
@@ -117,7 +119,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_getinfo expects a pointer
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_easy_getinfo_err_double`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L377)
 
@@ -137,7 +139,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_getinfo expects a pointer
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_easy_getinfo_err_long`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L375)
 
@@ -157,7 +159,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_getinfo expects a pointer
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_easy_getinfo_err_string`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L373)
 
@@ -177,7 +179,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a CURLSH* 
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_easy_setopt_err_CURLSH`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:371](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L371)
 
@@ -197,7 +199,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a 'FILE *'
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_easy_setopt_err_FILE`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L359)
 
@@ -217,7 +219,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a " "priva
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_easy_setopt_err_cb_data`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L327)
 
@@ -237,7 +239,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_chu
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_easy_setopt_err_chunk_bgn_cb`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L330)
 
@@ -257,7 +259,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_chu
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_easy_setopt_err_chunk_end_cb`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L332)
 
@@ -277,7 +279,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_clo
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_easy_setopt_err_close_socket_cb`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L334)
 
@@ -297,7 +299,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_con
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_easy_setopt_err_conv_cb`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L323)
 
@@ -317,7 +319,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a 'CURL *'
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_easy_setopt_err_curl`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L357)
 
@@ -337,7 +339,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a 'struct 
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_easy_setopt_err_curl_httpost`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L363)
 
@@ -357,7 +359,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a 'curl_mi
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_easy_setopt_err_curl_mimepost`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L366)
 
@@ -377,7 +379,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_off
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_easy_setopt_err_curl_off_t`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L296)
 
@@ -397,7 +399,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a 'struct 
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_easy_setopt_err_curl_slist`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L369)
 
@@ -417,7 +419,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a 'CURLU *
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_easy_setopt_err_curlu`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L355)
 
@@ -437,7 +439,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_deb
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_easy_setopt_err_debug_cb`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L319)
 
@@ -457,7 +459,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a " "char 
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_easy_setopt_err_error_buffer`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L352)
 
@@ -477,7 +479,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_fnm
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_easy_setopt_err_fnmatch_cb`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L336)
 
@@ -497,7 +499,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_hst
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_easy_setopt_err_hstsread_cb`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L338)
 
@@ -517,7 +519,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_hst
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_easy_setopt_err_hstswrite_cb`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L340)
 
@@ -537,7 +539,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_int
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_easy_setopt_err_interleave_cb`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L346)
 
@@ -557,7 +559,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_ioc
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_easy_setopt_err_ioctl_cb`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L308)
 
@@ -577,7 +579,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a long arg
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_easy_setopt_err_long`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L294)
 
@@ -597,7 +599,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a " "curl_
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_easy_setopt_err_opensocket_cb`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L312)
 
@@ -617,7 +619,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a 'void *'
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_easy_setopt_err_postfields`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L361)
 
@@ -637,7 +639,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_pre
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_easy_setopt_err_prereq_cb`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L348)
 
@@ -657,7 +659,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_pro
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_easy_setopt_err_progress_cb`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L315)
 
@@ -677,7 +679,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_rea
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_easy_setopt_err_read_cb`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L306)
 
@@ -697,7 +699,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a " "curl_
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_easy_setopt_err_resolver_start_callback`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L303)
 
@@ -717,7 +719,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_see
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_easy_setopt_err_seek_cb`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L325)
 
@@ -737,7 +739,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_soc
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_easy_setopt_err_sockopt_cb`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L310)
 
@@ -757,7 +759,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_ssh
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_easy_setopt_err_ssh_hostkey_cb`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L344)
 
@@ -777,7 +779,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_ssh
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_easy_setopt_err_ssh_key_cb`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L342)
 
@@ -797,7 +799,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_ssl
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_easy_setopt_err_ssl_ctx_cb`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L321)
 
@@ -817,7 +819,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a " "strin
 
 **Native result:** `void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a " "string ('char *' or []char) argument" ) ) )`.
 
-**Форма вызова:** Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `Wcurl_easy_setopt_err_string`:** Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [typecheck-gcc.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L298)
 
@@ -837,7 +839,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_tra
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_easy_setopt_err_trailer_cb`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L350)
 
@@ -857,7 +859,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_wri
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_easy_setopt_err_write_callback`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L301)
 
@@ -877,7 +879,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_xfe
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_easy_setopt_err_xferinfo_cb`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L317)
 
@@ -897,7 +899,7 @@ static void __attribute__ ( ( __warning__ ( "curl_multi_setopt expects a 'void *
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_multi_setopt_err_cb_data`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L281)
 
@@ -917,7 +919,7 @@ static void __attribute__ ( ( __warning__ ( "curl_multi_setopt expects a 'char *
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_multi_setopt_err_charpp`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L283)
 
@@ -937,7 +939,7 @@ static void __attribute__ ( ( __warning__ ( "curl_multi_setopt expects a curl_of
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_multi_setopt_err_curl_off_t`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L279)
 
@@ -957,7 +959,7 @@ static void __attribute__ ( ( __warning__ ( "curl_multi_setopt expects a long ar
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_multi_setopt_err_long`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L277)
 
@@ -977,7 +979,7 @@ static void __attribute__ ( ( __warning__ ( "curl_multi_setopt expects a curl_no
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_multi_setopt_err_notifycb`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L287)
 
@@ -997,7 +999,7 @@ static void __attribute__ ( ( __warning__ ( "curl_multi_setopt expects a curl_pu
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_multi_setopt_err_pushcb`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L285)
 
@@ -1017,7 +1019,7 @@ static void __attribute__ ( ( __warning__ ( "curl_multi_setopt expects a curl_so
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_multi_setopt_err_socketcb`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L289)
 
@@ -1037,7 +1039,7 @@ static void __attribute__ ( ( __warning__ ( "curl_multi_setopt expects a curl_mu
 
 **Native result:** `void )`.
 
-**Форма вызова:** Результат: несбалансированное объявление C
+**Форма вызова `Wcurl_multi_setopt_err_timercb`:** Результат: несбалансированное объявление C
 
 Источник: [typecheck-gcc.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L291)
 
@@ -1049,9 +1051,9 @@ static void __attribute__ ( ( __warning__ ( "curl_multi_setopt expects a curl_mu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curl` | `CURL *` | Параметр исходного C-объявления. |
+| `curl` | `@c.CURL` | — |
 
 ```c
 CURL_EXTERN void curl_easy_cleanup ( CURL * curl )
@@ -1078,10 +1080,10 @@ curl_easy_cleanup() — это внешний интерфейс для очис
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Собственный HTTP-адрес для POST: postit.example.com в исходнике является заполнителем.
 
-**Форма вызова:**
+**Форма вызова [`curl_easy_cleanup`](../net.lm2#L2522):**
 
 ```lm2
-net\curl\curl_easy_cleanup(curl := input_curl)
+net\curl\curl_easy_cleanup(input_curl)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1094,9 +1096,9 @@ net\curl\curl_easy_cleanup(curl := input_curl)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curl` | `CURL *` | Параметр исходного C-объявления. |
+| `curl` | `@c.CURL` | — |
 
 ```c
 CURL_EXTERN CURL * curl_easy_duphandle ( CURL * curl )
@@ -1113,10 +1115,10 @@ curl_easy_duphandle() — это внешний интерфейс, позвол
 
 **Native result:** `CURL *`.
 
-**Форма вызова:**
+**Форма вызова [`curl_easy_duphandle`](../net.lm2#L2487):**
 
 ```lm2
-net\curl\curl_easy_duphandle(curl := input_curl)
+net\curl\curl_easy_duphandle(input_curl)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1129,11 +1131,11 @@ net\curl\curl_easy_duphandle(curl := input_curl)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curl` | `CURL *` | Параметр исходного C-объявления. |
-| `string` | `const char *` | Параметр исходного C-объявления. |
-| `length` | `int` | Параметр исходного C-объявления. |
+| `curl` | `@c.CURL` | — |
+| `string` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `length` | `int` | — |
 
 ```c
 CURL_EXTERN char * curl_easy_escape ( CURL * curl , const char * string , int length )
@@ -1150,10 +1152,10 @@ NAME curl_easy_escape()
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`curl_easy_escape`](../net.lm2#L2075):**
 
 ```lm2
-net\curl\curl_easy_escape(curl := input_curl; string := input_string; length := input_length)
+net\curl\curl_easy_escape(input_curl input_string input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1166,13 +1168,13 @@ net\curl\curl_easy_escape(curl := input_curl; string := input_string; length := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curl` | `CURL *` | Параметр исходного C-объявления. |
-| `info` | `CURLINFO` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `curl` | `@c.CURL` | — |
+| `info` | `c.CURLINFO` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 CURL_EXTERN CURLcode curl_easy_getinfo ( CURL * curl , CURLINFO info , ... )
@@ -1187,7 +1189,7 @@ NAME curl_easy_getinfo()
 
 **Native result:** `CURLcode`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `curl_easy_getinfo`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 **Фрагмент исходного примера:**
 
@@ -1217,14 +1219,14 @@ NAME curl_easy_getinfo()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curl` | `CURL *` | Параметр исходного C-объявления. |
-| `name` | `const char *` | Параметр исходного C-объявления. |
-| `nameindex` | `size_t` | Параметр исходного C-объявления. |
-| `origin` | `unsigned int` | Параметр исходного C-объявления. |
-| `request` | `int` | Параметр исходного C-объявления. |
-| `hout` | `struct curl_header * *` | Параметр исходного C-объявления. |
+| `curl` | `@c.CURL` | — |
+| `name` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `nameindex` | `size_t` | — |
+| `origin` | `unsigned` | — |
+| `request` | `int` | — |
+| `hout` | `c.lmx_base_curl_struct_curl_header_6805ff294d` | — |
 
 ```c
 CURL_EXTERN CURLHcode curl_easy_header ( CURL * curl , const char * name , size_t nameindex , unsigned int origin , int request , struct curl_header * * hout )
@@ -1254,10 +1256,10 @@ printf("All server headers:\n");
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
-**Форма вызова:**
+**Форма вызова [`curl_easy_header`](../net.lm2#L2113):**
 
 ```lm2
-net\curl\curl_easy_header(curl := input_curl; name := input_name; nameindex := input_nameindex; origin := input_origin; request := input_request; hout := input_hout)
+net\curl\curl_easy_header(input_curl input_name input_nameindex input_origin input_request input_hout)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1300,7 +1302,7 @@ if(curl) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Собственный HTTP-адрес для POST: postit.example.com в исходнике является заполнителем.
 
-**Форма вызова:**
+**Форма вызова [`curl_easy_init`](../net.lm2#L2422):**
 
 ```lm2
 net\curl\curl_easy_init()
@@ -1316,12 +1318,12 @@ net\curl\curl_easy_init()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curl` | `CURL *` | Параметр исходного C-объявления. |
-| `origin` | `unsigned int` | Параметр исходного C-объявления. |
-| `request` | `int` | Параметр исходного C-объявления. |
-| `prev` | `struct curl_header *` | Параметр исходного C-объявления. |
+| `curl` | `@c.CURL` | — |
+| `origin` | `unsigned` | — |
+| `request` | `int` | — |
+| `prev` | `c.lmx_base_curl_struct_curl_header_d592d278ff` | — |
 
 ```c
 CURL_EXTERN struct curl_header * curl_easy_nextheader ( CURL * curl , unsigned int origin , int request , struct curl_header * prev )
@@ -1351,10 +1353,10 @@ curl_easy_cleanup(curl);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
-**Форма вызова:**
+**Форма вызова [`curl_easy_nextheader`](../net.lm2#L2247):**
 
 ```lm2
-net\curl\curl_easy_nextheader(curl := input_curl; origin := input_origin; request := input_request; prev := input_prev)
+net\curl\curl_easy_nextheader(input_curl input_origin input_request input_prev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1367,9 +1369,9 @@ net\curl\curl_easy_nextheader(curl := input_curl; origin := input_origin; reques
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `id` | `CURLoption` | Параметр исходного C-объявления. |
+| `id` | `c.CURLoption` | — |
 
 ```c
 CURL_EXTERN const struct curl_easyoption * curl_easy_option_by_id ( CURLoption id )
@@ -1377,10 +1379,10 @@ CURL_EXTERN const struct curl_easyoption * curl_easy_option_by_id ( CURLoption i
 
 **Native result:** `const struct curl_easyoption *`.
 
-**Форма вызова:**
+**Форма вызова [`curl_easy_option_by_id`](../net.lm2#L1505):**
 
 ```lm2
-net\curl\curl_easy_option_by_id(id := input_id)
+net\curl\curl_easy_option_by_id(input_id)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1395,9 +1397,9 @@ net\curl\curl_easy_option_by_id(id := input_id)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `const char *` | Параметр исходного C-объявления. |
+| `name` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
 
 ```c
 CURL_EXTERN const struct curl_easyoption * curl_easy_option_by_name ( const char * name )
@@ -1405,10 +1407,10 @@ CURL_EXTERN const struct curl_easyoption * curl_easy_option_by_name ( const char
 
 **Native result:** `const struct curl_easyoption *`.
 
-**Форма вызова:**
+**Форма вызова [`curl_easy_option_by_name`](../net.lm2#L1559):**
 
 ```lm2
-net\curl\curl_easy_option_by_name(name := input_name)
+net\curl\curl_easy_option_by_name(input_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1423,9 +1425,9 @@ net\curl\curl_easy_option_by_name(name := input_name)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `prev` | `const struct curl_easyoption *` | Параметр исходного C-объявления. |
+| `prev` | `c.lmx_base_curl_readonly_struct_curl_easyoption_faa879b00c` | — |
 
 ```c
 CURL_EXTERN const struct curl_easyoption * curl_easy_option_next ( const struct curl_easyoption * prev )
@@ -1435,10 +1437,10 @@ CURL_EXTERN const struct curl_easyoption * curl_easy_option_next ( const struct 
 
 **Native result:** `const struct curl_easyoption *`.
 
-**Форма вызова:**
+**Форма вызова [`curl_easy_option_next`](../net.lm2#L1592):**
 
 ```lm2
-net\curl\curl_easy_option_next(prev := input_prev)
+net\curl\curl_easy_option_next(input_prev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1451,10 +1453,10 @@ net\curl\curl_easy_option_next(prev := input_prev)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curl` | `CURL *` | Параметр исходного C-объявления. |
-| `action` | `int` | Параметр исходного C-объявления. |
+| `curl` | `@c.CURL` | — |
+| `action` | `int` | — |
 
 ```c
 CURL_EXTERN CURLcode curl_easy_pause ( CURL * curl , int action )
@@ -1476,10 +1478,10 @@ curl_easy_pause() позволяет приложению приостанавл
 
 **Native result:** `CURLcode`.
 
-**Форма вызова:**
+**Форма вызова [`curl_easy_pause`](../net.lm2#L2164):**
 
 ```lm2
-net\curl\curl_easy_pause(curl := input_curl; action := input_action)
+net\curl\curl_easy_pause(input_curl input_action)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1492,9 +1494,9 @@ net\curl\curl_easy_pause(curl := input_curl; action := input_action)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curl` | `CURL *` | Параметр исходного C-объявления. |
+| `curl` | `@c.CURL` | — |
 
 ```c
 CURL_EXTERN CURLcode curl_easy_perform ( CURL * curl )
@@ -1524,10 +1526,10 @@ curl_easy_cleanup(curl);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Собственный HTTP-адрес для POST: postit.example.com в исходнике является заполнителем.
 
-**Форма вызова:**
+**Форма вызова [`curl_easy_perform`](../net.lm2#L2497):**
 
 ```lm2
-net\curl\curl_easy_perform(curl := input_curl)
+net\curl\curl_easy_perform(input_curl)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1540,12 +1542,12 @@ net\curl\curl_easy_perform(curl := input_curl)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curl` | `CURL *` | Параметр исходного C-объявления. |
-| `buffer` | `void *` | Параметр исходного C-объявления. |
-| `buflen` | `size_t` | Параметр исходного C-объявления. |
-| `n` | `size_t *` | Параметр исходного C-объявления. |
+| `curl` | `@c.CURL` | — |
+| `buffer` | `@` | — |
+| `buflen` | `size_t` | — |
+| `n` | `@size_t` | — |
 
 ```c
 CURL_EXTERN CURLcode curl_easy_recv ( CURL * curl , void * buffer , size_t buflen , size_t * n )
@@ -1559,10 +1561,10 @@ NAME curl_easy_recv()
 
 **Native result:** `CURLcode`.
 
-**Форма вызова:**
+**Форма вызова [`curl_easy_recv`](../net.lm2#L2181):**
 
 ```lm2
-net\curl\curl_easy_recv(curl := input_curl; buffer := input_buffer; buflen := input_buflen; n := input_n)
+net\curl\curl_easy_recv(input_curl input_buffer input_buflen input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1575,9 +1577,9 @@ net\curl\curl_easy_recv(curl := input_curl; buffer := input_buffer; buflen := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curl` | `CURL *` | Параметр исходного C-объявления. |
+| `curl` | `@c.CURL` | — |
 
 ```c
 CURL_EXTERN void curl_easy_reset ( CURL * curl )
@@ -1595,10 +1597,10 @@ curl_easy_reset() — это внешний интерфейс, который �
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`curl_easy_reset`](../net.lm2#L2528):**
 
 ```lm2
-net\curl\curl_easy_reset(curl := input_curl)
+net\curl\curl_easy_reset(input_curl)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1611,12 +1613,12 @@ net\curl\curl_easy_reset(curl := input_curl)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curl` | `CURL *` | Параметр исходного C-объявления. |
-| `buffer` | `const void *` | Параметр исходного C-объявления. |
-| `buflen` | `size_t` | Параметр исходного C-объявления. |
-| `n` | `size_t *` | Параметр исходного C-объявления. |
+| `curl` | `@c.CURL` | — |
+| `buffer` | `c.lmx_base_curl_readonly_void_5f66b5ad98` | — |
+| `buflen` | `size_t` | — |
+| `n` | `@size_t` | — |
 
 ```c
 CURL_EXTERN CURLcode curl_easy_send ( CURL * curl , const void * buffer , size_t buflen , size_t * n )
@@ -1632,10 +1634,10 @@ NAME curl_easy_send()
 
 **Native result:** `CURLcode`.
 
-**Форма вызова:**
+**Форма вызова [`curl_easy_send`](../net.lm2#L2151):**
 
 ```lm2
-net\curl\curl_easy_send(curl := input_curl; buffer := input_buffer; buflen := input_buflen; n := input_n)
+net\curl\curl_easy_send(input_curl input_buffer input_buflen input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1648,13 +1650,13 @@ net\curl\curl_easy_send(curl := input_curl; buffer := input_buffer; buflen := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curl` | `CURL *` | Параметр исходного C-объявления. |
-| `option` | `CURLoption` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `curl` | `@c.CURL` | — |
+| `option` | `c.CURLoption` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 CURL_EXTERN CURLcode curl_easy_setopt ( CURL * curl , CURLoption option , ... )
@@ -1662,7 +1664,7 @@ CURL_EXTERN CURLcode curl_easy_setopt ( CURL * curl , CURLoption option , ... )
 
 **Native result:** `CURLcode`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `curl_easy_setopt`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 **Фрагмент исходного примера:**
 
@@ -1694,11 +1696,11 @@ if(curl) {
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curl` | `CURL *` | Параметр исходного C-объявления. |
-| `export_fn` | `curl_ssls_export_cb *` | Параметр исходного C-объявления. |
-| `userptr` | `void *` | Параметр исходного C-объявления. |
+| `curl` | `@c.CURL` | — |
+| `export_fn` | `@c.curl_ssls_export_cb` | — |
+| `userptr` | `@` | — |
 
 ```c
 CURL_EXTERN CURLcode curl_easy_ssls_export ( CURL * curl , curl_ssls_export_cb * export_fn , void * userptr )
@@ -1712,10 +1714,10 @@ function curl_easy_ssls_export перебирает все сеансы SSL, х�
 
 **Native result:** `CURLcode`.
 
-**Форма вызова:**
+**Форма вызова [`curl_easy_ssls_export`](../net.lm2#L2215):**
 
 ```lm2
-net\curl\curl_easy_ssls_export(curl := input_curl; export_fn := input_export_fn; userptr := input_userptr)
+net\curl\curl_easy_ssls_export(input_curl input_export_fn input_userptr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1728,14 +1730,14 @@ net\curl\curl_easy_ssls_export(curl := input_curl; export_fn := input_export_fn;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curl` | `CURL *` | Параметр исходного C-объявления. |
-| `session_key` | `const char *` | Параметр исходного C-объявления. |
-| `shmac` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `shmac_len` | `size_t` | Параметр исходного C-объявления. |
-| `sdata` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `sdata_len` | `size_t` | Параметр исходного C-объявления. |
+| `curl` | `@c.CURL` | — |
+| `session_key` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `shmac` | `c.lmx_base_curl_readonly_unsigned_char_566653906f` | — |
+| `shmac_len` | `size_t` | — |
+| `sdata` | `c.lmx_base_curl_readonly_unsigned_char_566653906f` | — |
+| `sdata_len` | `size_t` | — |
 
 ```c
 CURL_EXTERN CURLcode curl_easy_ssls_import ( CURL * curl , const char * session_key , const unsigned char * shmac , size_t shmac_len , const unsigned char * sdata , size_t sdata_len )
@@ -1749,10 +1751,10 @@ function curl_easy_ssls_import добавляет ранее экспортир�
 
 **Native result:** `CURLcode`.
 
-**Форма вызова:**
+**Форма вызова [`curl_easy_ssls_import`](../net.lm2#L2060):**
 
 ```lm2
-net\curl\curl_easy_ssls_import(curl := input_curl; session_key := input_session_key; shmac := input_shmac; shmac_len := input_shmac_len; sdata := input_sdata; sdata_len := input_sdata_len)
+net\curl\curl_easy_ssls_import(input_curl input_session_key input_shmac input_shmac_len input_sdata input_sdata_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1765,9 +1767,9 @@ net\curl\curl_easy_ssls_import(curl := input_curl; session_key := input_session_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `error` | `CURLcode` | Параметр исходного C-объявления. |
+| `error` | `c.CURLcode` | — |
 
 ```c
 CURL_EXTERN const char * curl_easy_strerror ( CURLcode error )
@@ -1801,10 +1803,10 @@ function curl_easy_strerror можно использовать для прео�
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Собственный HTTP-адрес для POST: postit.example.com в исходнике является заполнителем.
 
-**Форма вызова:**
+**Форма вызова [`curl_easy_strerror`](../net.lm2#L1495):**
 
 ```lm2
-net\curl\curl_easy_strerror(error := input_error)
+net\curl\curl_easy_strerror(input_error)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1817,12 +1819,12 @@ net\curl\curl_easy_strerror(error := input_error)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curl` | `CURL *` | Параметр исходного C-объявления. |
-| `string` | `const char *` | Параметр исходного C-объявления. |
-| `inlength` | `int` | Параметр исходного C-объявления. |
-| `outlength` | `int *` | Параметр исходного C-объявления. |
+| `curl` | `@c.CURL` | — |
+| `string` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `inlength` | `int` | — |
+| `outlength` | `@int` | — |
 
 ```c
 CURL_EXTERN char * curl_easy_unescape ( CURL * curl , const char * string , int inlength , int * outlength )
@@ -1842,10 +1844,10 @@ NAME curl_easy_unescape()
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`curl_easy_unescape`](../net.lm2#L2092):**
 
 ```lm2
-net\curl\curl_easy_unescape(curl := input_curl; string := input_string; inlength := input_inlength; outlength := input_outlength)
+net\curl\curl_easy_unescape(input_curl input_string input_inlength input_outlength)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1858,9 +1860,9 @@ net\curl\curl_easy_unescape(curl := input_curl; string := input_string; inlength
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curl` | `CURL *` | Параметр исходного C-объявления. |
+| `curl` | `@c.CURL` | — |
 
 ```c
 CURL_EXTERN CURLcode curl_easy_upkeep ( CURL * curl )
@@ -1876,10 +1878,10 @@ NAME curl_easy_upkeep()
 
 **Native result:** `CURLcode`.
 
-**Форма вызова:**
+**Форма вызова [`curl_easy_upkeep`](../net.lm2#L2503):**
 
 ```lm2
-net\curl\curl_easy_upkeep(curl := input_curl)
+net\curl\curl_easy_upkeep(input_curl)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1892,10 +1894,10 @@ net\curl\curl_easy_upkeep(curl := input_curl)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `string` | `const char *` | Параметр исходного C-объявления. |
-| `length` | `int` | Параметр исходного C-объявления. |
+| `string` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `length` | `int` | — |
 
 ```c
 CURL_EXTERN char * curl_escape ( const char * string , int length )
@@ -1907,10 +1909,10 @@ CURL_EXTERN char * curl_escape ( const char * string , int length )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`curl_escape`](../net.lm2#L1723):**
 
 ```lm2
-net\curl\curl_escape(string := input_string; length := input_length)
+net\curl\curl_escape(input_string input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1923,13 +1925,13 @@ net\curl\curl_escape(string := input_string; length := input_length)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `httppost` | `struct curl_httppost * *` | Параметр исходного C-объявления. |
-| `last_post` | `struct curl_httppost * *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `httppost` | `c.lmx_base_curl_struct_curl_httppost_9799bb5e1d` | — |
+| `last_post` | `c.lmx_base_curl_struct_curl_httppost_9799bb5e1d` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 CURL_EXTERN CURLFORMcode CURL_DEPRECATED ( 7.56 . 0 , "Use curl_mime_init()" ) curl_formadd ( struct curl_httppost * * httppost , struct curl_httppost * * last_post , ... )
@@ -1937,7 +1939,7 @@ CURL_EXTERN CURLFORMcode CURL_DEPRECATED ( 7.56 . 0 , "Use curl_mime_init()" ) c
 
 **Native result:** `CURLFORMcode CURL_DEPRECATED ( 7.56 . 0 , "Use curl_mime_init()" )`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.; Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `curl_formadd`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.; Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [curl.h:2662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2662)
 
@@ -1949,9 +1951,9 @@ CURL_EXTERN CURLFORMcode CURL_DEPRECATED ( 7.56 . 0 , "Use curl_mime_init()" ) c
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `form` | `struct curl_httppost *` | Параметр исходного C-объявления. |
+| `form` | `c.lmx_base_curl_struct_curl_httppost_8ffc7efa88` | — |
 
 ```c
 CURL_EXTERN void CURL_DEPRECATED ( 7.56 . 0 , "Use curl_mime_free()" ) curl_formfree ( struct curl_httppost * form )
@@ -1961,7 +1963,7 @@ curl_formfree() — это внешняя function, позволяющая ос�
 
 **Native result:** `void CURL_DEPRECATED ( 7.56 . 0 , "Use curl_mime_free()" )`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `curl_formfree`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [formdata.c:667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/formdata.c#L667) · [curl.h:2698](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2698)
 
@@ -1971,11 +1973,11 @@ curl_formfree() — это внешняя function, позволяющая ос�
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `form` | `struct curl_httppost *` | Параметр исходного C-объявления. |
-| `arg` | `void *` | Параметр исходного C-объявления. |
-| `append` | `curl_formget_callback` | Параметр исходного C-объявления. |
+| `form` | `c.lmx_base_curl_struct_curl_httppost_8ffc7efa88` | — |
+| `arg` | `@` | — |
+| `append` | `c.curl_formget_callback` | — |
 
 ```c
 CURL_EXTERN int CURL_DEPRECATED ( 7.56 . 0 , "" ) curl_formget ( struct curl_httppost * form , void * arg , curl_formget_callback append )
@@ -1985,7 +1987,7 @@ curl_formget() Сериализуйте структуру curl_httppost. В с�
 
 **Native result:** `int CURL_DEPRECATED ( 7.56 . 0 , "" )`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `curl_formget`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [formdata.c:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/formdata.c#L626) · [curl.h:2688](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2688)
 
@@ -1995,9 +1997,9 @@ curl_formget() Сериализуйте структуру curl_httppost. В с�
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `void *` | Параметр исходного C-объявления. |
+| `p` | `@` | — |
 
 ```c
 CURL_EXTERN void curl_free ( void * p )
@@ -2013,10 +2015,10 @@ NAME curl_free()
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`curl_free`](../net.lm2#L2476):**
 
 ```lm2
-net\curl\curl_free(p := input_p)
+net\curl\curl_free(input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2029,10 +2031,10 @@ net\curl\curl_free(p := input_p)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `const char *` | Параметр исходного C-объявления. |
-| `unused` | `const time_t *` | Параметр исходного C-объявления. |
+| `p` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `unused` | `c.lmx_base_curl_readonly_time_t_205809c5f8` | — |
 
 ```c
 CURL_EXTERN time_t curl_getdate ( const char * p , const time_t * unused )
@@ -2046,10 +2048,10 @@ NAME curl_getdate()
 
 **Native result:** `time_t`.
 
-**Форма вызова:**
+**Форма вызова [`curl_getdate`](../net.lm2#L1687):**
 
 ```lm2
-net\curl\curl_getdate(p := input_p; unused := input_unused)
+net\curl\curl_getdate(input_p input_unused)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2062,9 +2064,9 @@ net\curl\curl_getdate(p := input_p; unused := input_unused)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `variable` | `const char *` | Параметр исходного C-объявления. |
+| `variable` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
 
 ```c
 CURL_EXTERN char * curl_getenv ( const char * variable )
@@ -2078,10 +2080,10 @@ NAME curl_getenv()
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`curl_getenv`](../net.lm2#L1581):**
 
 ```lm2
-net\curl\curl_getenv(variable := input_variable)
+net\curl\curl_getenv(input_variable)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2125,7 +2127,7 @@ curl_global_cleanup() глобально очищает завиток.
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Собственный HTTP-адрес для POST: postit.example.com в исходнике является заполнителем.
 
-**Форма вызова:**
+**Форма вызова [`curl_global_cleanup`](../net.lm2#L2466):**
 
 ```lm2
 net\curl\curl_global_cleanup()
@@ -2141,9 +2143,9 @@ net\curl\curl_global_cleanup()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `flags` | `long` | Параметр исходного C-объявления. |
+| `flags` | `c.long` | — |
 
 ```c
 CURL_EXTERN CURLcode curl_global_init ( long flags )
@@ -2181,10 +2183,10 @@ curl_global_init()  глобально инициализирует Curl с уч
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Собственный HTTP-адрес для POST: postit.example.com в исходнике является заполнителем.
 
-**Форма вызова:**
+**Форма вызова [`curl_global_init`](../net.lm2#L1613):**
 
 ```lm2
-net\curl\curl_global_init(flags := input_flags)
+net\curl\curl_global_init(input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2197,14 +2199,14 @@ net\curl\curl_global_init(flags := input_flags)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `flags` | `long` | Параметр исходного C-объявления. |
-| `m` | `curl_malloc_callback` | Параметр исходного C-объявления. |
-| `f` | `curl_free_callback` | Параметр исходного C-объявления. |
-| `r` | `curl_realloc_callback` | Параметр исходного C-объявления. |
-| `s` | `curl_strdup_callback` | Параметр исходного C-объявления. |
-| `c` | `curl_calloc_callback` | Параметр исходного C-объявления. |
+| `flags` | `c.long` | — |
+| `m` | `c.curl_malloc_callback` | — |
+| `f` | `c.curl_free_callback` | — |
+| `r` | `c.curl_realloc_callback` | — |
+| `s` | `c.curl_strdup_callback` | — |
+| `c` | `c.curl_calloc_callback` | — |
 
 ```c
 CURL_EXTERN CURLcode curl_global_init_mem ( long flags , curl_malloc_callback m , curl_free_callback f , curl_realloc_callback r , curl_strdup_callback s , curl_calloc_callback c )
@@ -2220,10 +2222,10 @@ curl_global_init_mem() глобально инициализирует Curl, а 
 
 **Native result:** `CURLcode`.
 
-**Форма вызова:**
+**Форма вызова [`curl_global_init_mem`](../net.lm2#L1805):**
 
 ```lm2
-net\curl\curl_global_init_mem(flags := input_flags; m := input_m; f := input_f; r := input_r; s := input_s; c := input_c)
+net\curl\curl_global_init_mem(input_flags input_m input_f input_r input_s input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2236,11 +2238,11 @@ net\curl\curl_global_init_mem(flags := input_flags; m := input_m; f := input_f; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `id` | `curl_sslbackend` | Параметр исходного C-объявления. |
-| `name` | `const char *` | Параметр исходного C-объявления. |
-| `avail` | `const curl_ssl_backend * * *` | Параметр исходного C-объявления. |
+| `id` | `c.curl_sslbackend` | — |
+| `name` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `avail` | `c.lmx_base_curl_readonly_curl_ssl_backend_756940aa38` | — |
 
 ```c
 CURL_EXTERN CURLsslset curl_global_sslset ( curl_sslbackend id , const char * name , const curl_ssl_backend * * * avail )
@@ -2250,10 +2252,10 @@ curl_global_sslset() глобально инициализирует испол�
 
 **Native result:** `CURLsslset`.
 
-**Форма вызова:**
+**Форма вызова [`curl_global_sslset`](../net.lm2#L1628):**
 
 ```lm2
-net\curl\curl_global_sslset(id := input_id; name := input_name; avail := input_avail)
+net\curl\curl_global_sslset(input_id input_name input_avail)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2266,9 +2268,9 @@ net\curl\curl_global_sslset(id := input_id; name := input_name; avail := input_a
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `const char *` | Параметр исходного C-объявления. |
+| `config` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
 
 ```c
 CURL_EXTERN CURLcode curl_global_trace ( const char * config )
@@ -2286,10 +2288,10 @@ curl_global_trace()  глобально инициализирует веден�
 
 **Native result:** `CURLcode`.
 
-**Форма вызова:**
+**Форма вызова [`curl_global_trace`](../net.lm2#L1550):**
 
 ```lm2
-net\curl\curl_global_trace(config := input_config)
+net\curl\curl_global_trace(input_config)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2302,12 +2304,12 @@ net\curl\curl_global_trace(config := input_config)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `format` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `format` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 CURL_EXTERN char * curl_maprintf ( const char * format , ... ) CURL_TEMP_PRINTF ( 1 , 2 )
@@ -2315,7 +2317,7 @@ CURL_EXTERN char * curl_maprintf ( const char * format , ... ) CURL_TEMP_PRINTF 
 
 **Native result:** `char *`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `curl_maprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [mprintf.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L74)
 
@@ -2327,13 +2329,13 @@ CURL_EXTERN char * curl_maprintf ( const char * format , ... ) CURL_TEMP_PRINTF 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fd` | `FILE *` | Параметр исходного C-объявления. |
-| `format` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `fd` | `@c.FILE` | — |
+| `format` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 CURL_EXTERN int curl_mfprintf ( FILE * fd , const char * format , ... ) CURL_TEMP_PRINTF ( 2 , 3 )
@@ -2341,7 +2343,7 @@ CURL_EXTERN int curl_mfprintf ( FILE * fd , const char * format , ... ) CURL_TEM
 
 **Native result:** `int`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `curl_mfprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [mprintf.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L58)
 
@@ -2353,9 +2355,9 @@ CURL_EXTERN int curl_mfprintf ( FILE * fd , const char * format , ... ) CURL_TEM
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mime` | `curl_mime *` | Параметр исходного C-объявления. |
+| `mime` | `@c.curl_mime` | — |
 
 ```c
 CURL_EXTERN curl_mimepart * curl_mime_addpart ( curl_mime * mime )
@@ -2371,10 +2373,10 @@ NAME curl_mime_addpart()
 
 **Native result:** `curl_mimepart *`.
 
-**Форма вызова:**
+**Форма вызова [`curl_mime_addpart`](../net.lm2#L2600):**
 
 ```lm2
-net\curl\curl_mime_addpart(mime := input_mime)
+net\curl\curl_mime_addpart(input_mime)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2387,11 +2389,11 @@ net\curl\curl_mime_addpart(mime := input_mime)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `part` | `curl_mimepart *` | Параметр исходного C-объявления. |
-| `data` | `const char *` | Параметр исходного C-объявления. |
-| `datasize` | `size_t` | Параметр исходного C-объявления. |
+| `part` | `@c.curl_mimepart` | — |
+| `data` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `datasize` | `size_t` | — |
 
 ```c
 CURL_EXTERN CURLcode curl_mime_data ( curl_mimepart * part , const char * data , size_t datasize )
@@ -2407,10 +2409,10 @@ NAME curl_mime_data()
 
 **Native result:** `CURLcode`.
 
-**Форма вызова:**
+**Форма вызова [`curl_mime_data`](../net.lm2#L2353):**
 
 ```lm2
-net\curl\curl_mime_data(part := input_part; data := input_data; datasize := input_datasize)
+net\curl\curl_mime_data(input_part input_data input_datasize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2423,14 +2425,14 @@ net\curl\curl_mime_data(part := input_part; data := input_data; datasize := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `part` | `curl_mimepart *` | Параметр исходного C-объявления. |
-| `datasize` | `curl_off_t` | Параметр исходного C-объявления. |
-| `readfunc` | `curl_read_callback` | Параметр исходного C-объявления. |
-| `seekfunc` | `curl_seek_callback` | Параметр исходного C-объявления. |
-| `freefunc` | `curl_free_callback` | Параметр исходного C-объявления. |
-| `arg` | `void *` | Параметр исходного C-объявления. |
+| `part` | `@c.curl_mimepart` | — |
+| `datasize` | `c.curl_off_t` | — |
+| `readfunc` | `c.curl_read_callback` | — |
+| `seekfunc` | `c.curl_seek_callback` | — |
+| `freefunc` | `c.curl_free_callback` | — |
+| `arg` | `@` | — |
 
 ```c
 CURL_EXTERN CURLcode curl_mime_data_cb ( curl_mimepart * part , curl_off_t datasize , curl_read_callback readfunc , curl_seek_callback seekfunc , curl_free_callback freefunc , void * arg )
@@ -2446,10 +2448,10 @@ NAME curl_mime_data_cb()
 
 **Native result:** `CURLcode`.
 
-**Форма вызова:**
+**Форма вызова [`curl_mime_data_cb`](../net.lm2#L2282):**
 
 ```lm2
-net\curl\curl_mime_data_cb(part := input_part; datasize := input_datasize; readfunc := input_readfunc; seekfunc := input_seekfunc; freefunc := input_freefunc; arg := input_arg)
+net\curl\curl_mime_data_cb(input_part input_datasize input_readfunc input_seekfunc input_freefunc input_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2462,10 +2464,10 @@ net\curl\curl_mime_data_cb(part := input_part; datasize := input_datasize; readf
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `part` | `curl_mimepart *` | Параметр исходного C-объявления. |
-| `encoding` | `const char *` | Параметр исходного C-объявления. |
+| `part` | `@c.curl_mimepart` | — |
+| `encoding` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
 
 ```c
 CURL_EXTERN CURLcode curl_mime_encoder ( curl_mimepart * part , const char * encoding )
@@ -2481,10 +2483,10 @@ NAME curl_mime_encoder()
 
 **Native result:** `CURLcode`.
 
-**Форма вызова:**
+**Форма вызова [`curl_mime_encoder`](../net.lm2#L2295):**
 
 ```lm2
-net\curl\curl_mime_encoder(part := input_part; encoding := input_encoding)
+net\curl\curl_mime_encoder(input_part input_encoding)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2497,10 +2499,10 @@ net\curl\curl_mime_encoder(part := input_part; encoding := input_encoding)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `part` | `curl_mimepart *` | Параметр исходного C-объявления. |
-| `filename` | `const char *` | Параметр исходного C-объявления. |
+| `part` | `@c.curl_mimepart` | — |
+| `filename` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
 
 ```c
 CURL_EXTERN CURLcode curl_mime_filedata ( curl_mimepart * part , const char * filename )
@@ -2516,10 +2518,10 @@ NAME curl_mime_filedata()
 
 **Native result:** `CURLcode`.
 
-**Форма вызова:**
+**Форма вызова [`curl_mime_filedata`](../net.lm2#L2307):**
 
 ```lm2
-net\curl\curl_mime_filedata(part := input_part; filename := input_filename)
+net\curl\curl_mime_filedata(input_part input_filename)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2532,10 +2534,10 @@ net\curl\curl_mime_filedata(part := input_part; filename := input_filename)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `part` | `curl_mimepart *` | Параметр исходного C-объявления. |
-| `filename` | `const char *` | Параметр исходного C-объявления. |
+| `part` | `@c.curl_mimepart` | — |
+| `filename` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
 
 ```c
 CURL_EXTERN CURLcode curl_mime_filename ( curl_mimepart * part , const char * filename )
@@ -2551,10 +2553,10 @@ NAME curl_mime_filename()
 
 **Native result:** `CURLcode`.
 
-**Форма вызова:**
+**Форма вызова [`curl_mime_filename`](../net.lm2#L2314):**
 
 ```lm2
-net\curl\curl_mime_filename(part := input_part; filename := input_filename)
+net\curl\curl_mime_filename(input_part input_filename)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2567,9 +2569,9 @@ net\curl\curl_mime_filename(part := input_part; filename := input_filename)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mime` | `curl_mime *` | Параметр исходного C-объявления. |
+| `mime` | `@c.curl_mime` | — |
 
 ```c
 CURL_EXTERN void curl_mime_free ( curl_mime * mime )
@@ -2585,10 +2587,10 @@ NAME curl_mime_free()
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`curl_mime_free`](../net.lm2#L2609):**
 
 ```lm2
-net\curl\curl_mime_free(mime := input_mime)
+net\curl\curl_mime_free(input_mime)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2601,11 +2603,11 @@ net\curl\curl_mime_free(mime := input_mime)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `part` | `curl_mimepart *` | Параметр исходного C-объявления. |
-| `headers` | `struct curl_slist *` | Параметр исходного C-объявления. |
-| `take_ownership` | `int` | Параметр исходного C-объявления. |
+| `part` | `@c.curl_mimepart` | — |
+| `headers` | `c.lmx_base_curl_struct_curl_slist_d3d27200ad` | — |
+| `take_ownership` | `int` | — |
 
 ```c
 CURL_EXTERN CURLcode curl_mime_headers ( curl_mimepart * part , struct curl_slist * headers , int take_ownership )
@@ -2621,10 +2623,10 @@ NAME curl_mime_headers()
 
 **Native result:** `CURLcode`.
 
-**Форма вызова:**
+**Форма вызова [`curl_mime_headers`](../net.lm2#L2368):**
 
 ```lm2
-net\curl\curl_mime_headers(part := input_part; headers := input_headers; take_ownership := input_take_ownership)
+net\curl\curl_mime_headers(input_part input_headers input_take_ownership)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2637,9 +2639,9 @@ net\curl\curl_mime_headers(part := input_part; headers := input_headers; take_ow
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `easy` | `CURL *` | Параметр исходного C-объявления. |
+| `easy` | `@c.CURL` | — |
 
 ```c
 CURL_EXTERN curl_mime * curl_mime_init ( CURL * easy )
@@ -2655,10 +2657,10 @@ Mime не скомпилирован: определите заглушки дл
 
 **Native result:** `curl_mime *`.
 
-**Форма вызова:**
+**Форма вызова [`curl_mime_init`](../net.lm2#L2538):**
 
 ```lm2
-net\curl\curl_mime_init(easy := input_easy)
+net\curl\curl_mime_init(input_easy)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2671,10 +2673,10 @@ net\curl\curl_mime_init(easy := input_easy)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `part` | `curl_mimepart *` | Параметр исходного C-объявления. |
-| `name` | `const char *` | Параметр исходного C-объявления. |
+| `part` | `@c.curl_mimepart` | — |
+| `name` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
 
 ```c
 CURL_EXTERN CURLcode curl_mime_name ( curl_mimepart * part , const char * name )
@@ -2690,10 +2692,10 @@ NAME curl_mime_name()
 
 **Native result:** `CURLcode`.
 
-**Форма вызова:**
+**Форма вызова [`curl_mime_name`](../net.lm2#L2338):**
 
 ```lm2
-net\curl\curl_mime_name(part := input_part; name := input_name)
+net\curl\curl_mime_name(input_part input_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2706,10 +2708,10 @@ net\curl\curl_mime_name(part := input_part; name := input_name)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `part` | `curl_mimepart *` | Параметр исходного C-объявления. |
-| `subparts` | `curl_mime *` | Параметр исходного C-объявления. |
+| `part` | `@c.curl_mimepart` | — |
+| `subparts` | `@c.curl_mime` | — |
 
 ```c
 CURL_EXTERN CURLcode curl_mime_subparts ( curl_mimepart * part , curl_mime * subparts )
@@ -2723,10 +2725,10 @@ NAME curl_mime_subparts()
 
 **Native result:** `CURLcode`.
 
-**Форма вызова:**
+**Форма вызова [`curl_mime_subparts`](../net.lm2#L2381):**
 
 ```lm2
-net\curl\curl_mime_subparts(part := input_part; subparts := input_subparts)
+net\curl\curl_mime_subparts(input_part input_subparts)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2739,10 +2741,10 @@ net\curl\curl_mime_subparts(part := input_part; subparts := input_subparts)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `part` | `curl_mimepart *` | Параметр исходного C-объявления. |
-| `mimetype` | `const char *` | Параметр исходного C-объявления. |
+| `part` | `@c.curl_mimepart` | — |
+| `mimetype` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
 
 ```c
 CURL_EXTERN CURLcode curl_mime_type ( curl_mimepart * part , const char * mimetype )
@@ -2758,10 +2760,10 @@ NAME curl_mime_type()
 
 **Native result:** `CURLcode`.
 
-**Форма вызова:**
+**Форма вызова [`curl_mime_type`](../net.lm2#L2326):**
 
 ```lm2
-net\curl\curl_mime_type(part := input_part; mimetype := input_mimetype)
+net\curl\curl_mime_type(input_part input_mimetype)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2774,12 +2776,12 @@ net\curl\curl_mime_type(part := input_part; mimetype := input_mimetype)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `format` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `format` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 CURL_EXTERN int curl_mprintf ( const char * format , ... ) CURL_TEMP_PRINTF ( 1 , 2 )
@@ -2787,7 +2789,7 @@ CURL_EXTERN int curl_mprintf ( const char * format , ... ) CURL_TEMP_PRINTF ( 1 
 
 **Native result:** `int`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `curl_mprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [mprintf.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L56)
 
@@ -2799,14 +2801,14 @@ CURL_EXTERN int curl_mprintf ( const char * format , ... ) CURL_TEMP_PRINTF ( 1 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `char *` | Параметр исходного C-объявления. |
-| `maxlength` | `size_t` | Параметр исходного C-объявления. |
-| `format` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `buffer` | `@char` | — |
+| `maxlength` | `size_t` | — |
+| `format` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 CURL_EXTERN int curl_msnprintf ( char * buffer , size_t maxlength , const char * format , ... ) CURL_TEMP_PRINTF ( 3 , 4 )
@@ -2814,7 +2816,7 @@ CURL_EXTERN int curl_msnprintf ( char * buffer , size_t maxlength , const char *
 
 **Native result:** `int`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `curl_msnprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [mprintf.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L62)
 
@@ -2826,13 +2828,13 @@ CURL_EXTERN int curl_msnprintf ( char * buffer , size_t maxlength , const char *
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `char *` | Параметр исходного C-объявления. |
-| `format` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `buffer` | `@char` | — |
+| `format` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 CURL_EXTERN int curl_msprintf ( char * buffer , const char * format , ... ) CURL_TEMP_PRINTF ( 2 , 3 )
@@ -2840,7 +2842,7 @@ CURL_EXTERN int curl_msprintf ( char * buffer , const char * format , ... ) CURL
 
 **Native result:** `int`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `curl_msprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [mprintf.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L60)
 
@@ -2852,10 +2854,10 @@ CURL_EXTERN int curl_msprintf ( char * buffer , const char * format , ... ) CURL
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `CURLM *` | Параметр исходного C-объявления. |
-| `curl` | `CURL *` | Параметр исходного C-объявления. |
+| `m` | `@c.CURLM` | — |
+| `curl` | `@c.CURL` | — |
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_add_handle ( CURLM * m , CURL * curl )
@@ -2887,10 +2889,10 @@ if(multi) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
-**Форма вызова:**
+**Форма вызова [`curl_multi_add_handle`](../net.lm2#L1932):**
 
 ```lm2
-net\curl\curl_multi_add_handle(m := input_m; curl := input_curl)
+net\curl\curl_multi_add_handle(input_m input_curl)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2903,11 +2905,11 @@ net\curl\curl_multi_add_handle(m := input_m; curl := input_curl)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `CURLM *` | Параметр исходного C-объявления. |
-| `sockfd` | `curl_socket_t` | Параметр исходного C-объявления. |
-| `sockp` | `void *` | Параметр исходного C-объявления. |
+| `m` | `@c.CURLM` | — |
+| `sockfd` | `c.curl_socket_t` | — |
+| `sockp` | `@` | — |
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_assign ( CURLM * m , curl_socket_t sockfd , void * sockp )
@@ -2919,10 +2921,10 @@ CURL_EXTERN CURLMcode curl_multi_assign ( CURLM * m , curl_socket_t sockfd , voi
 
 **Результат:** error code CURLM.
 
-**Форма вызова:**
+**Форма вызова [`curl_multi_assign`](../net.lm2#L1869):**
 
 ```lm2
-net\curl\curl_multi_assign(m := input_m; sockfd := input_sockfd; sockp := input_sockp)
+net\curl\curl_multi_assign(input_m input_sockfd input_sockp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2935,9 +2937,9 @@ net\curl\curl_multi_assign(m := input_m; sockfd := input_sockfd; sockp := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `CURLM *` | Параметр исходного C-объявления. |
+| `m` | `@c.CURLM` | — |
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_cleanup ( CURLM * m )
@@ -2969,10 +2971,10 @@ curl_global_cleanup();
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
-**Форма вызова:**
+**Форма вызова [`curl_multi_cleanup`](../net.lm2#L2550):**
 
 ```lm2
-net\curl\curl_multi_cleanup(m := input_m)
+net\curl\curl_multi_cleanup(input_m)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2985,13 +2987,13 @@ net\curl\curl_multi_cleanup(m := input_m)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `CURLM *` | Параметр исходного C-объявления. |
-| `read_fd_set` | `fd_set *` | Параметр исходного C-объявления. |
-| `write_fd_set` | `fd_set *` | Параметр исходного C-объявления. |
-| `exc_fd_set` | `fd_set *` | Параметр исходного C-объявления. |
-| `max_fd` | `int *` | Параметр исходного C-объявления. |
+| `m` | `@c.CURLM` | — |
+| `read_fd_set` | `@c.fd_set` | — |
+| `write_fd_set` | `@c.fd_set` | — |
+| `exc_fd_set` | `@c.fd_set` | — |
+| `max_fd` | `@int` | — |
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_fdset ( CURLM * m , fd_set * read_fd_set , fd_set * write_fd_set , fd_set * exc_fd_set , int * max_fd )
@@ -3003,10 +3005,10 @@ CURL_EXTERN CURLMcode curl_multi_fdset ( CURLM * m , fd_set * read_fd_set , fd_s
 
 **Результат:** type CURLMcode, общий код нескольких ошибок.
 
-**Форма вызова:**
+**Форма вызова [`curl_multi_fdset`](../net.lm2#L1960):**
 
 ```lm2
-net\curl\curl_multi_fdset(m := input_m; read_fd_set := input_read_fd_set; write_fd_set := input_write_fd_set; exc_fd_set := input_exc_fd_set; max_fd := input_max_fd)
+net\curl\curl_multi_fdset(input_m input_read_fd_set input_write_fd_set input_exc_fd_set input_max_fd)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3019,9 +3021,9 @@ net\curl\curl_multi_fdset(m := input_m; read_fd_set := input_read_fd_set; write_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `CURLM *` | Параметр исходного C-объявления. |
+| `m` | `@c.CURLM` | — |
 
 ```c
 CURL_EXTERN CURL * * curl_multi_get_handles ( CURLM * m )
@@ -3033,10 +3035,10 @@ CURL_EXTERN CURL * * curl_multi_get_handles ( CURLM * m )
 
 **Результат:** NULL при ошибке; иначе — pointer типа CURL ** на array.
 
-**Форма вызова:**
+**Форма вызова [`curl_multi_get_handles`](../net.lm2#L2568):**
 
 ```lm2
-net\curl\curl_multi_get_handles(m := input_m)
+net\curl\curl_multi_get_handles(input_m)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3049,11 +3051,11 @@ net\curl\curl_multi_get_handles(m := input_m)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `CURLM *` | Параметр исходного C-объявления. |
-| `info` | `CURLMinfo_offt` | Параметр исходного C-объявления. |
-| `pvalue` | `curl_off_t *` | Параметр исходного C-объявления. |
+| `m` | `@c.CURLM` | — |
+| `info` | `c.CURLMinfo_offt` | — |
+| `pvalue` | `@c.curl_off_t` | — |
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_get_offt ( CURLM * m , CURLMinfo_offt info , curl_off_t * pvalue )
@@ -3065,10 +3067,10 @@ CURL_EXTERN CURLMcode curl_multi_get_offt ( CURLM * m , CURLMinfo_offt info , cu
 
 **Результат:** CULRM_OK или ошибка, когда значение невозможно получить.
 
-**Форма вызова:**
+**Форма вызова [`curl_multi_get_offt`](../net.lm2#L1837):**
 
 ```lm2
-net\curl\curl_multi_get_offt(m := input_m; info := input_info; pvalue := input_pvalue)
+net\curl\curl_multi_get_offt(input_m input_info input_pvalue)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3081,10 +3083,10 @@ net\curl\curl_multi_get_offt(m := input_m; info := input_info; pvalue := input_p
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `CURLM *` | Параметр исходного C-объявления. |
-| `msgs_in_queue` | `int *` | Параметр исходного C-объявления. |
+| `m` | `@c.CURLM` | — |
+| `msgs_in_queue` | `@int` | — |
 
 ```c
 CURL_EXTERN CURLMsg * curl_multi_info_read ( CURLM * m , int * msgs_in_queue )
@@ -3113,10 +3115,10 @@ curl_multi_info_read()
 
 **Результат:** pointer на заполненную структуру или NULL, если она не удалась или структуры закончились. Он также записывает количество сообщений, оставшихся в queue (после этого чтения) в виде integer, на которое указывает второй argument.
 
-**Форма вызова:**
+**Форма вызова [`curl_multi_info_read`](../net.lm2#L1989):**
 
 ```lm2
-net\curl\curl_multi_info_read(m := input_m; msgs_in_queue := input_msgs_in_queue)
+net\curl\curl_multi_info_read(input_m input_msgs_in_queue)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3161,7 +3163,7 @@ if(multi) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
-**Форма вызова:**
+**Форма вызова [`curl_multi_init`](../net.lm2#L2432):**
 
 ```lm2
 net\curl\curl_multi_init()
@@ -3177,10 +3179,10 @@ net\curl\curl_multi_init()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `CURLM *` | Параметр исходного C-объявления. |
-| `notification` | `unsigned int` | Параметр исходного C-объявления. |
+| `m` | `@c.CURLM` | — |
+| `notification` | `unsigned` | — |
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_notify_disable ( CURLM * m , unsigned int notification )
@@ -3188,10 +3190,10 @@ CURL_EXTERN CURLMcode curl_multi_notify_disable ( CURLM * m , unsigned int notif
 
 **Native result:** `CURLMcode`.
 
-**Форма вызова:**
+**Форма вызова [`curl_multi_notify_disable`](../net.lm2#L2015):**
 
 ```lm2
-net\curl\curl_multi_notify_disable(m := input_m; notification := input_notification)
+net\curl\curl_multi_notify_disable(input_m input_notification)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3206,10 +3208,10 @@ net\curl\curl_multi_notify_disable(m := input_m; notification := input_notificat
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `CURLM *` | Параметр исходного C-объявления. |
-| `notification` | `unsigned int` | Параметр исходного C-объявления. |
+| `m` | `@c.CURLM` | — |
+| `notification` | `unsigned` | — |
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_notify_enable ( CURLM * m , unsigned int notification )
@@ -3217,10 +3219,10 @@ CURL_EXTERN CURLMcode curl_multi_notify_enable ( CURLM * m , unsigned int notifi
 
 **Native result:** `CURLMcode`.
 
-**Форма вызова:**
+**Форма вызова [`curl_multi_notify_enable`](../net.lm2#L2021):**
 
 ```lm2
-net\curl\curl_multi_notify_enable(m := input_m; notification := input_notification)
+net\curl\curl_multi_notify_enable(input_m input_notification)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3235,10 +3237,10 @@ net\curl\curl_multi_notify_enable(m := input_m; notification := input_notificati
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `CURLM *` | Параметр исходного C-объявления. |
-| `running_handles` | `int *` | Параметр исходного C-объявления. |
+| `m` | `@c.CURLM` | — |
+| `running_handles` | `@int` | — |
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_perform ( CURLM * m , int * running_handles )
@@ -3270,10 +3272,10 @@ do {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
-**Форма вызова:**
+**Форма вызова [`curl_multi_perform`](../net.lm2#L2003):**
 
 ```lm2
-net\curl\curl_multi_perform(m := input_m; running_handles := input_running_handles)
+net\curl\curl_multi_perform(input_m input_running_handles)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3286,13 +3288,13 @@ net\curl\curl_multi_perform(m := input_m; running_handles := input_running_handl
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `CURLM *` | Параметр исходного C-объявления. |
-| `extra_fds` | `struct curl_waitfd [ ]` | Параметр исходного C-объявления. |
-| `extra_nfds` | `unsigned int` | Параметр исходного C-объявления. |
-| `timeout_ms` | `int` | Параметр исходного C-объявления. |
-| `ret` | `int *` | Параметр исходного C-объявления. |
+| `m` | `@c.CURLM` | — |
+| `extra_fds` | `c.lmx_base_curl_struct_curl_waitfd_d133c0aabf` | — |
+| `extra_nfds` | `unsigned` | — |
+| `timeout_ms` | `int` | — |
+| `ret` | `@int` | — |
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_poll ( CURLM * m , struct curl_waitfd extra_fds [ ] , unsigned int extra_nfds , int timeout_ms , int * ret )
@@ -3324,10 +3326,10 @@ do {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
-**Форма вызова:**
+**Форма вызова [`curl_multi_poll`](../net.lm2#L1889):**
 
 ```lm2
-net\curl\curl_multi_poll(m := input_m; extra_fds := input_extra_fds; extra_nfds := input_extra_nfds; timeout_ms := input_timeout_ms; ret := input_ret)
+net\curl\curl_multi_poll(input_m input_extra_fds input_extra_nfds input_timeout_ms input_ret)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3340,10 +3342,10 @@ net\curl\curl_multi_poll(m := input_m; extra_fds := input_extra_fds; extra_nfds 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `CURLM *` | Параметр исходного C-объявления. |
-| `curl` | `CURL *` | Параметр исходного C-объявления. |
+| `m` | `@c.CURLM` | — |
+| `curl` | `@c.CURL` | — |
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_remove_handle ( CURLM * m , CURL * curl )
@@ -3375,10 +3377,10 @@ CURL_EXTERN CURLMcode curl_multi_remove_handle ( CURLM * m , CURL * curl )
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
-**Форма вызова:**
+**Форма вызова [`curl_multi_remove_handle`](../net.lm2#L1940):**
 
 ```lm2
-net\curl\curl_multi_remove_handle(m := input_m; curl := input_curl)
+net\curl\curl_multi_remove_handle(input_m input_curl)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3391,13 +3393,13 @@ net\curl\curl_multi_remove_handle(m := input_m; curl := input_curl)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `CURLM *` | Параметр исходного C-объявления. |
-| `option` | `CURLMoption` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `m` | `@c.CURLM` | — |
+| `option` | `c.CURLMoption` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_setopt ( CURLM * m , CURLMoption option , ... )
@@ -3409,7 +3411,7 @@ CURL_EXTERN CURLMcode curl_multi_setopt ( CURLM * m , CURLMoption option , ... )
 
 **Результат:** error code CURLM.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `curl_multi_setopt`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [multi.h:431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L431) · [multi.h:438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L438)
 
@@ -3419,11 +3421,11 @@ CURL_EXTERN CURLMcode curl_multi_setopt ( CURLM * m , CURLMoption option , ... )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `CURLM *` | Параметр исходного C-объявления. |
-| `s` | `curl_socket_t` | Параметр исходного C-объявления. |
-| `running_handles` | `int *` | Параметр исходного C-объявления. |
+| `m` | `@c.CURLM` | — |
+| `s` | `c.curl_socket_t` | — |
+| `running_handles` | `@int` | — |
 
 ```c
 CURL_EXTERN CURLMcode CURL_DEPRECATED ( 7.19 . 5 , "Use curl_multi_socket_action()" ) curl_multi_socket ( CURLM * m , curl_socket_t s , int * running_handles )
@@ -3433,7 +3435,7 @@ CURL_EXTERN CURLMcode CURL_DEPRECATED ( 7.19 . 5 , "Use curl_multi_socket_action
 
 **Native result:** `CURLMcode CURL_DEPRECATED ( 7.19 . 5 , "Use curl_multi_socket_action()" )`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `curl_multi_socket`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [multi.c:3461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/multi.c#L3461) · [multi.h:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L317)
 
@@ -3443,12 +3445,12 @@ CURL_EXTERN CURLMcode CURL_DEPRECATED ( 7.19 . 5 , "Use curl_multi_socket_action
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `CURLM *` | Параметр исходного C-объявления. |
-| `s` | `curl_socket_t` | Параметр исходного C-объявления. |
-| `ev_bitmask` | `int` | Параметр исходного C-объявления. |
-| `running_handles` | `int *` | Параметр исходного C-объявления. |
+| `m` | `@c.CURLM` | — |
+| `s` | `c.curl_socket_t` | — |
+| `ev_bitmask` | `int` | — |
+| `running_handles` | `@int` | — |
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_socket_action ( CURLM * m , curl_socket_t s , int ev_bitmask , int * running_handles )
@@ -3456,10 +3458,10 @@ CURL_EXTERN CURLMcode curl_multi_socket_action ( CURLM * m , curl_socket_t s , i
 
 **Native result:** `CURLMcode`.
 
-**Форма вызова:**
+**Форма вызова [`curl_multi_socket_action`](../net.lm2#L1853):**
 
 ```lm2
-net\curl\curl_multi_socket_action(m := input_m; s := input_s; ev_bitmask := input_ev_bitmask; running_handles := input_running_handles)
+net\curl\curl_multi_socket_action(input_m input_s input_ev_bitmask input_running_handles)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3474,10 +3476,10 @@ net\curl\curl_multi_socket_action(m := input_m; s := input_s; ev_bitmask := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `CURLM *` | Параметр исходного C-объявления. |
-| `running_handles` | `int *` | Параметр исходного C-объявления. |
+| `m` | `@c.CURLM` | — |
+| `running_handles` | `@int` | — |
 
 ```c
 CURL_EXTERN CURLMcode CURL_DEPRECATED ( 7.19 . 5 , "Use curl_multi_socket_action()" ) curl_multi_socket_all ( CURLM * m , int * running_handles )
@@ -3485,7 +3487,7 @@ CURL_EXTERN CURLMcode CURL_DEPRECATED ( 7.19 . 5 , "Use curl_multi_socket_action
 
 **Native result:** `CURLMcode CURL_DEPRECATED ( 7.19 . 5 , "Use curl_multi_socket_action()" )`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `curl_multi_socket_all`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [multi.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L325)
 
@@ -3497,9 +3499,9 @@ CURL_EXTERN CURLMcode CURL_DEPRECATED ( 7.19 . 5 , "Use curl_multi_socket_action
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `error` | `CURLMcode` | Параметр исходного C-объявления. |
+| `error` | `c.CURLMcode` | — |
 
 ```c
 CURL_EXTERN const char * curl_multi_strerror ( CURLMcode error )
@@ -3511,10 +3513,10 @@ CURL_EXTERN const char * curl_multi_strerror ( CURLMcode error )
 
 **Результат:** pointer на сообщение об ошибке, завершающееся нулем.
 
-**Форма вызова:**
+**Форма вызова [`curl_multi_strerror`](../net.lm2#L1461):**
 
 ```lm2
-net\curl\curl_multi_strerror(error := input_error)
+net\curl\curl_multi_strerror(input_error)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3527,10 +3529,10 @@ net\curl\curl_multi_strerror(error := input_error)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `CURLM *` | Параметр исходного C-объявления. |
-| `timeout_ms` | `long *` | Параметр исходного C-объявления. |
+| `m` | `@c.CURLM` | — |
+| `timeout_ms` | `@c.long` | — |
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_timeout ( CURLM * m , long * timeout_ms )
@@ -3542,10 +3544,10 @@ CURL_EXTERN CURLMcode curl_multi_timeout ( CURLM * m , long * timeout_ms )
 
 **Результат:** error code CURLM.
 
-**Форма вызова:**
+**Форма вызова [`curl_multi_timeout`](../net.lm2#L1974):**
 
 ```lm2
-net\curl\curl_multi_timeout(m := input_m; timeout_ms := input_timeout_ms)
+net\curl\curl_multi_timeout(input_m input_timeout_ms)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3558,13 +3560,13 @@ net\curl\curl_multi_timeout(m := input_m; timeout_ms := input_timeout_ms)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `CURLM *` | Параметр исходного C-объявления. |
-| `extra_fds` | `struct curl_waitfd [ ]` | Параметр исходного C-объявления. |
-| `extra_nfds` | `unsigned int` | Параметр исходного C-объявления. |
-| `timeout_ms` | `int` | Параметр исходного C-объявления. |
-| `ret` | `int *` | Параметр исходного C-объявления. |
+| `m` | `@c.CURLM` | — |
+| `extra_fds` | `c.lmx_base_curl_struct_curl_waitfd_d133c0aabf` | — |
+| `extra_nfds` | `unsigned` | — |
+| `timeout_ms` | `int` | — |
+| `ret` | `@int` | — |
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_wait ( CURLM * m , struct curl_waitfd extra_fds [ ] , unsigned int extra_nfds , int timeout_ms , int * ret )
@@ -3576,10 +3578,10 @@ CURL_EXTERN CURLMcode curl_multi_wait ( CURLM * m , struct curl_waitfd extra_fds
 
 **Результат:** type CURLMcode, общий код нескольких ошибок.
 
-**Форма вызова:**
+**Форма вызова [`curl_multi_wait`](../net.lm2#L1900):**
 
 ```lm2
-net\curl\curl_multi_wait(m := input_m; extra_fds := input_extra_fds; extra_nfds := input_extra_nfds; timeout_ms := input_timeout_ms; ret := input_ret)
+net\curl\curl_multi_wait(input_m input_extra_fds input_extra_nfds input_timeout_ms input_ret)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3592,12 +3594,12 @@ net\curl\curl_multi_wait(m := input_m; extra_fds := input_extra_fds; extra_nfds 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `CURLM *` | Параметр исходного C-объявления. |
-| `ufds` | `struct curl_waitfd *` | Параметр исходного C-объявления. |
-| `size` | `unsigned int` | Параметр исходного C-объявления. |
-| `fd_count` | `unsigned int *` | Параметр исходного C-объявления. |
+| `m` | `@c.CURLM` | — |
+| `ufds` | `c.lmx_base_curl_struct_curl_waitfd_da8fd6cc8f` | — |
+| `size` | `unsigned` | — |
+| `fd_count` | `c.lmx_base_curl_unsigned_int_52ec9e52b0` | — |
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_waitfds ( CURLM * m , struct curl_waitfd * ufds , unsigned int size , unsigned int * fd_count )
@@ -3610,10 +3612,10 @@ CURL_EXTERN CURLMcode curl_multi_waitfds ( CURLM * m , struct curl_waitfd * ufds
 
 **Результат:** type CURLMcode, общий код нескольких ошибок.
 
-**Форма вызова:**
+**Форма вызова [`curl_multi_waitfds`](../net.lm2#L1918):**
 
 ```lm2
-net\curl\curl_multi_waitfds(m := input_m; ufds := input_ufds; size := input_size; fd_count := input_fd_count)
+net\curl\curl_multi_waitfds(input_m input_ufds input_size input_fd_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3626,9 +3628,9 @@ net\curl\curl_multi_waitfds(m := input_m; ufds := input_ufds; size := input_size
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `CURLM *` | Параметр исходного C-объявления. |
+| `m` | `@c.CURLM` | — |
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_wakeup ( CURLM * m )
@@ -3640,10 +3642,10 @@ CURL_EXTERN CURLMcode curl_multi_wakeup ( CURLM * m )
 
 **Результат:** type CURLMcode, общий код нескольких ошибок.
 
-**Форма вызова:**
+**Форма вызова [`curl_multi_wakeup`](../net.lm2#L2557):**
 
 ```lm2
-net\curl\curl_multi_wakeup(m := input_m)
+net\curl\curl_multi_wakeup(input_m)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3656,10 +3658,10 @@ net\curl\curl_multi_wakeup(m := input_m)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `format` | `const char *` | Параметр исходного C-объявления. |
-| `args` | `va_list` | Параметр исходного C-объявления. |
+| `format` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `args` | `c.va_list` | — |
 
 ```c
 CURL_EXTERN char * curl_mvaprintf ( const char * format , va_list args ) CURL_TEMP_PRINTF ( 1 , 0 )
@@ -3667,10 +3669,10 @@ CURL_EXTERN char * curl_mvaprintf ( const char * format , va_list args ) CURL_TE
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`curl_mvaprintf`](../net.lm2#L1710):**
 
 ```lm2
-net\curl\curl_mvaprintf(format := input_format; args := input_args)
+net\curl\curl_mvaprintf(input_format input_args)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3685,11 +3687,11 @@ net\curl\curl_mvaprintf(format := input_format; args := input_args)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fd` | `FILE *` | Параметр исходного C-объявления. |
-| `format` | `const char *` | Параметр исходного C-объявления. |
-| `args` | `va_list` | Параметр исходного C-объявления. |
+| `fd` | `@c.FILE` | — |
+| `format` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `args` | `c.va_list` | — |
 
 ```c
 CURL_EXTERN int curl_mvfprintf ( FILE * fd , const char * format , va_list args ) CURL_TEMP_PRINTF ( 2 , 0 )
@@ -3697,10 +3699,10 @@ CURL_EXTERN int curl_mvfprintf ( FILE * fd , const char * format , va_list args 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`curl_mvfprintf`](../net.lm2#L2261):**
 
 ```lm2
-net\curl\curl_mvfprintf(fd := input_fd; format := input_format; args := input_args)
+net\curl\curl_mvfprintf(input_fd input_format input_args)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3715,10 +3717,10 @@ net\curl\curl_mvfprintf(fd := input_fd; format := input_format; args := input_ar
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `format` | `const char *` | Параметр исходного C-объявления. |
-| `args` | `va_list` | Параметр исходного C-объявления. |
+| `format` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `args` | `c.va_list` | — |
 
 ```c
 CURL_EXTERN int curl_mvprintf ( const char * format , va_list args ) CURL_TEMP_PRINTF ( 1 , 0 )
@@ -3726,10 +3728,10 @@ CURL_EXTERN int curl_mvprintf ( const char * format , va_list args ) CURL_TEMP_P
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`curl_mvprintf`](../net.lm2#L1699):**
 
 ```lm2
-net\curl\curl_mvprintf(format := input_format; args := input_args)
+net\curl\curl_mvprintf(input_format input_args)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3744,12 +3746,12 @@ net\curl\curl_mvprintf(format := input_format; args := input_args)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `char *` | Параметр исходного C-объявления. |
-| `maxlength` | `size_t` | Параметр исходного C-объявления. |
-| `format` | `const char *` | Параметр исходного C-объявления. |
-| `args` | `va_list` | Параметр исходного C-объявления. |
+| `buffer` | `@char` | — |
+| `maxlength` | `size_t` | — |
+| `format` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `args` | `c.va_list` | — |
 
 ```c
 CURL_EXTERN int curl_mvsnprintf ( char * buffer , size_t maxlength , const char * format , va_list args ) CURL_TEMP_PRINTF ( 3 , 0 )
@@ -3757,10 +3759,10 @@ CURL_EXTERN int curl_mvsnprintf ( char * buffer , size_t maxlength , const char 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`curl_mvsnprintf`](../net.lm2#L2411):**
 
 ```lm2
-net\curl\curl_mvsnprintf(buffer := input_buffer; maxlength := input_maxlength; format := input_format; args := input_args)
+net\curl\curl_mvsnprintf(input_buffer input_maxlength input_format input_args)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3775,11 +3777,11 @@ net\curl\curl_mvsnprintf(buffer := input_buffer; maxlength := input_maxlength; f
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `char *` | Параметр исходного C-объявления. |
-| `format` | `const char *` | Параметр исходного C-объявления. |
-| `args` | `va_list` | Параметр исходного C-объявления. |
+| `buffer` | `@char` | — |
+| `format` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `args` | `c.va_list` | — |
 
 ```c
 CURL_EXTERN int curl_mvsprintf ( char * buffer , const char * format , va_list args ) CURL_TEMP_PRINTF ( 2 , 0 )
@@ -3787,10 +3789,10 @@ CURL_EXTERN int curl_mvsprintf ( char * buffer , const char * format , va_list a
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`curl_mvsprintf`](../net.lm2#L2395):**
 
 ```lm2
-net\curl\curl_mvsprintf(buffer := input_buffer; format := input_format; args := input_args)
+net\curl\curl_mvsprintf(input_buffer input_format input_args)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3805,10 +3807,10 @@ net\curl\curl_mvsprintf(buffer := input_buffer; format := input_format; args := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `struct curl_pushheaders *` | Параметр исходного C-объявления. |
-| `name` | `const char *` | Параметр исходного C-объявления. |
+| `h` | `c.lmx_base_curl_struct_curl_pushheaders_a473d806e4` | — |
+| `name` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
 
 ```c
 CURL_EXTERN char * curl_pushheader_byname ( struct curl_pushheaders * h , const char * name )
@@ -3818,10 +3820,10 @@ function доступа к заголовку push. Используется т�
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`curl_pushheader_byname`](../net.lm2#L1759):**
 
 ```lm2
-net\curl\curl_pushheader_byname(h := input_h; name := input_name)
+net\curl\curl_pushheader_byname(input_h input_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3834,10 +3836,10 @@ net\curl\curl_pushheader_byname(h := input_h; name := input_name)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `struct curl_pushheaders *` | Параметр исходного C-объявления. |
-| `num` | `size_t` | Параметр исходного C-объявления. |
+| `h` | `c.lmx_base_curl_struct_curl_pushheaders_a473d806e4` | — |
+| `num` | `size_t` | — |
 
 ```c
 CURL_EXTERN char * curl_pushheader_bynum ( struct curl_pushheaders * h , size_t num )
@@ -3845,10 +3847,10 @@ CURL_EXTERN char * curl_pushheader_bynum ( struct curl_pushheaders * h , size_t 
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`curl_pushheader_bynum`](../net.lm2#L1771):**
 
 ```lm2
-net\curl\curl_pushheader_bynum(h := input_h; num := input_num)
+net\curl\curl_pushheader_bynum(input_h input_num)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3863,9 +3865,9 @@ net\curl\curl_pushheader_bynum(h := input_h; num := input_num)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sh` | `CURLSH *` | Параметр исходного C-объявления. |
+| `sh` | `@c.CURLSH` | — |
 
 ```c
 CURL_EXTERN CURLSHcode curl_share_cleanup ( CURLSH * sh )
@@ -3873,10 +3875,10 @@ CURL_EXTERN CURLSHcode curl_share_cleanup ( CURLSH * sh )
 
 **Native result:** `CURLSHcode`.
 
-**Форма вызова:**
+**Форма вызова [`curl_share_cleanup`](../net.lm2#L2578):**
 
 ```lm2
-net\curl\curl_share_cleanup(sh := input_sh)
+net\curl\curl_share_cleanup(input_sh)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3899,7 +3901,7 @@ CURL_EXTERN CURLSH * curl_share_init ( void )
 
 **Native result:** `CURLSH *`.
 
-**Форма вызова:**
+**Форма вызова [`curl_share_init`](../net.lm2#L2440):**
 
 ```lm2
 net\curl\curl_share_init()
@@ -3917,13 +3919,13 @@ net\curl\curl_share_init()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sh` | `CURLSH *` | Параметр исходного C-объявления. |
-| `option` | `CURLSHoption` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `sh` | `@c.CURLSH` | — |
+| `option` | `c.CURLSHoption` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 CURL_EXTERN CURLSHcode curl_share_setopt ( CURLSH * sh , CURLSHoption option , ... )
@@ -3931,7 +3933,7 @@ CURL_EXTERN CURLSHcode curl_share_setopt ( CURLSH * sh , CURLSHoption option , .
 
 **Native result:** `CURLSHcode`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `curl_share_setopt`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [curl.h:3110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3110)
 
@@ -3943,9 +3945,9 @@ CURL_EXTERN CURLSHcode curl_share_setopt ( CURLSH * sh , CURLSHoption option , .
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `error` | `CURLSHcode` | Параметр исходного C-объявления. |
+| `error` | `c.CURLSHcode` | — |
 
 ```c
 CURL_EXTERN const char * curl_share_strerror ( CURLSHcode error )
@@ -3959,10 +3961,10 @@ function curl_share_strerror можно использовать для прео
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`curl_share_strerror`](../net.lm2#L1472):**
 
 ```lm2
-net\curl\curl_share_strerror(error := input_error)
+net\curl\curl_share_strerror(input_error)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3975,10 +3977,10 @@ net\curl\curl_share_strerror(error := input_error)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `list` | `struct curl_slist *` | Параметр исходного C-объявления. |
-| `data` | `const char *` | Параметр исходного C-объявления. |
+| `list` | `c.lmx_base_curl_struct_curl_slist_d3d27200ad` | — |
+| `data` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
 
 ```c
 CURL_EXTERN struct curl_slist * curl_slist_append ( struct curl_slist * list , const char * data )
@@ -4015,10 +4017,10 @@ if(curl) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Локальный HTTP-сервер либо заменённый адрес localhost.
 
-**Форма вызова:**
+**Форма вызова [`curl_slist_append`](../net.lm2#L1784):**
 
 ```lm2
-net\curl\curl_slist_append(list := input_list; data := input_data)
+net\curl\curl_slist_append(input_list input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4031,9 +4033,9 @@ net\curl\curl_slist_append(list := input_list; data := input_data)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `list` | `struct curl_slist *` | Параметр исходного C-объявления. |
+| `list` | `c.lmx_base_curl_struct_curl_slist_d3d27200ad` | — |
 
 ```c
 CURL_EXTERN void curl_slist_free_all ( struct curl_slist * list )
@@ -4066,10 +4068,10 @@ NAME curl_slist_free_all()
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Локальный HTTP-сервер либо заменённый адрес localhost.
 
-**Форма вызова:**
+**Форма вызова [`curl_slist_free_all`](../net.lm2#L1602):**
 
 ```lm2
-net\curl\curl_slist_free_all(list := input_list)
+net\curl\curl_slist_free_all(input_list)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4082,10 +4084,10 @@ net\curl\curl_slist_free_all(list := input_list)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s1` | `const char *` | Параметр исходного C-объявления. |
-| `s2` | `const char *` | Параметр исходного C-объявления. |
+| `s1` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `s2` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
 
 ```c
 CURL_EXTERN int curl_strequal ( const char * s1 , const char * s2 )
@@ -4097,10 +4099,10 @@ curl_strequal() и curl_strnequal() подлежат удалению в буд�
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`curl_strequal`](../net.lm2#L1571):**
 
 ```lm2
-net\curl\curl_strequal(s1 := input_s1; s2 := input_s2)
+net\curl\curl_strequal(input_s1 input_s2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4113,11 +4115,11 @@ net\curl\curl_strequal(s1 := input_s1; s2 := input_s2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s1` | `const char *` | Параметр исходного C-объявления. |
-| `s2` | `const char *` | Параметр исходного C-объявления. |
-| `n` | `size_t` | Параметр исходного C-объявления. |
+| `s1` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `s2` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `n` | `size_t` | — |
 
 ```c
 CURL_EXTERN int curl_strnequal ( const char * s1 , const char * s2 , size_t n )
@@ -4127,10 +4129,10 @@ CURL_EXTERN int curl_strnequal ( const char * s1 , const char * s2 , size_t n )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`curl_strnequal`](../net.lm2#L1674):**
 
 ```lm2
-net\curl\curl_strnequal(s1 := input_s1; s2 := input_s2; n := input_n)
+net\curl\curl_strnequal(input_s1 input_s2 input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4143,10 +4145,10 @@ net\curl\curl_strnequal(s1 := input_s1; s2 := input_s2; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `string` | `const char *` | Параметр исходного C-объявления. |
-| `length` | `int` | Параметр исходного C-объявления. |
+| `string` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `length` | `int` | — |
 
 ```c
 CURL_EXTERN char * curl_unescape ( const char * string , int length )
@@ -4158,10 +4160,10 @@ CURL_EXTERN char * curl_unescape ( const char * string , int length )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`curl_unescape`](../net.lm2#L1730):**
 
 ```lm2
-net\curl\curl_unescape(string := input_string; length := input_length)
+net\curl\curl_unescape(input_string input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4204,7 +4206,7 @@ if(uc) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
-**Форма вызова:**
+**Форма вызова [`curl_url`](../net.lm2#L2449):**
 
 ```lm2
 net\curl\curl_url()
@@ -4220,9 +4222,9 @@ net\curl\curl_url()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `u` | `CURLU *` | Параметр исходного C-объявления. |
+| `u` | `@c.CURLU` | — |
 
 ```c
 CURL_EXTERN void curl_url_cleanup ( CURLU * u )
@@ -4249,10 +4251,10 @@ cleanup:
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
-**Форма вызова:**
+**Форма вызова [`curl_url_cleanup`](../net.lm2#L2589):**
 
 ```lm2
-net\curl\curl_url_cleanup(u := input_u)
+net\curl\curl_url_cleanup(input_u)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4265,9 +4267,9 @@ net\curl\curl_url_cleanup(u := input_u)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `in` | `const CURLU *` | Параметр исходного C-объявления. |
+| `in` | `c.lmx_base_curl_readonly_CURLU_d5b7994d5a` | — |
 
 ```c
 CURL_EXTERN CURLU * curl_url_dup ( const CURLU * in )
@@ -4277,10 +4279,10 @@ curl_url_dup() дублирует handle CURLU и возвращает нову�
 
 **Native result:** `CURLU *`.
 
-**Форма вызова:**
+**Форма вызова [`curl_url_dup`](../net.lm2#L1528):**
 
 ```lm2
-net\curl\curl_url_dup(in := input_in)
+net\curl\curl_url_dup(input_in)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4293,12 +4295,12 @@ net\curl\curl_url_dup(in := input_in)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `u` | `const CURLU *` | Параметр исходного C-объявления. |
-| `what` | `CURLUPart` | Параметр исходного C-объявления. |
-| `part` | `char * *` | Параметр исходного C-объявления. |
-| `flags` | `unsigned int` | Параметр исходного C-объявления. |
+| `u` | `c.lmx_base_curl_readonly_CURLU_d5b7994d5a` | — |
+| `what` | `c.CURLUPart` | — |
+| `part` | `@@char` | — |
+| `flags` | `unsigned` | — |
 
 ```c
 CURL_EXTERN CURLUcode curl_url_get ( const CURLU * u , CURLUPart what , char * * part , unsigned int flags )
@@ -4308,10 +4310,10 @@ curl_url_get() извлекает определенную часть URL из h
 
 **Native result:** `CURLUcode`.
 
-**Форма вызова:**
+**Форма вызова [`curl_url_get`](../net.lm2#L1646):**
 
 ```lm2
-net\curl\curl_url_get(u := input_u; what := input_what; part := input_part; flags := input_flags)
+net\curl\curl_url_get(input_u input_what input_part input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4324,12 +4326,12 @@ net\curl\curl_url_get(u := input_u; what := input_what; part := input_part; flag
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `u` | `CURLU *` | Параметр исходного C-объявления. |
-| `what` | `CURLUPart` | Параметр исходного C-объявления. |
-| `part` | `const char *` | Параметр исходного C-объявления. |
-| `flags` | `unsigned int` | Параметр исходного C-объявления. |
+| `u` | `@c.CURLU` | — |
+| `what` | `c.CURLUPart` | — |
+| `part` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `flags` | `unsigned` | — |
 
 ```c
 CURL_EXTERN CURLUcode curl_url_set ( CURLU * u , CURLUPart what , const char * part , unsigned int flags )
@@ -4359,10 +4361,10 @@ if(uc) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
-**Форма вызова:**
+**Форма вызова [`curl_url_set`](../net.lm2#L2039):**
 
 ```lm2
-net\curl\curl_url_set(u := input_u; what := input_what; part := input_part; flags := input_flags)
+net\curl\curl_url_set(input_u input_what input_part input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4375,9 +4377,9 @@ net\curl\curl_url_set(u := input_u; what := input_what; part := input_part; flag
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `error` | `CURLUcode` | Параметр исходного C-объявления. |
+| `error` | `c.CURLUcode` | — |
 
 ```c
 CURL_EXTERN const char * curl_url_strerror ( CURLUcode error )
@@ -4407,10 +4409,10 @@ if(curl) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
-**Форма вызова:**
+**Форма вызова [`curl_url_strerror`](../net.lm2#L1484):**
 
 ```lm2
-net\curl\curl_url_strerror(error := input_error)
+net\curl\curl_url_strerror(input_error)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4441,7 +4443,7 @@ curl_version() возвращает pointer на статический buffer.
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`curl_version`](../net.lm2#L2458):**
 
 ```lm2
 net\curl\curl_version()
@@ -4457,9 +4459,9 @@ net\curl\curl_version()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stamp` | `CURLversion` | Параметр исходного C-объявления. |
+| `stamp` | `c.CURLversion` | — |
 
 ```c
 CURL_EXTERN curl_version_info_data * curl_version_info ( CURLversion stamp )
@@ -4473,10 +4475,10 @@ NAME curl_version_info()
 
 **Native result:** `curl_version_info_data *`.
 
-**Форма вызова:**
+**Форма вызова [`curl_version_info`](../net.lm2#L1516):**
 
 ```lm2
-net\curl\curl_version_info(stamp := input_stamp)
+net\curl\curl_version_info(input_stamp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4489,9 +4491,9 @@ net\curl\curl_version_info(stamp := input_stamp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curl` | `CURL *` | Параметр исходного C-объявления. |
+| `curl` | `@c.CURL` | — |
 
 ```c
 CURL_EXTERN const struct curl_ws_frame * curl_ws_meta ( CURL * curl )
@@ -4501,10 +4503,10 @@ bit для bitmask CURLOPT_WS_OPTIONS:
 
 **Native result:** `const struct curl_ws_frame *`.
 
-**Форма вызова:**
+**Форма вызова [`curl_ws_meta`](../net.lm2#L2513):**
 
 ```lm2
-net\curl\curl_ws_meta(curl := input_curl)
+net\curl\curl_ws_meta(input_curl)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4517,13 +4519,13 @@ net\curl\curl_ws_meta(curl := input_curl)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curl` | `CURL *` | Параметр исходного C-объявления. |
-| `buffer` | `void *` | Параметр исходного C-объявления. |
-| `buflen` | `size_t` | Параметр исходного C-объявления. |
-| `recv` | `size_t *` | Параметр исходного C-объявления. |
-| `metap` | `const struct curl_ws_frame * *` | Параметр исходного C-объявления. |
+| `curl` | `@c.CURL` | — |
+| `buffer` | `@` | — |
+| `buflen` | `size_t` | — |
+| `recv` | `@size_t` | — |
+| `metap` | `c.lmx_base_curl_readonly_struct_curl_ws_frame_34ff3d8d57` | — |
 
 ```c
 CURL_EXTERN CURLcode curl_ws_recv ( CURL * curl , void * buffer , size_t buflen , size_t * recv , const struct curl_ws_frame * * metap )
@@ -4537,10 +4539,10 @@ NAME curl_ws_recv()
 
 **Native result:** `CURLcode`.
 
-**Форма вызова:**
+**Форма вызова [`curl_ws_recv`](../net.lm2#L2200):**
 
 ```lm2
-net\curl\curl_ws_recv(curl := input_curl; buffer := input_buffer; buflen := input_buflen; recv := input_recv; metap := input_metap)
+net\curl\curl_ws_recv(input_curl input_buffer input_buflen input_recv input_metap)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4553,14 +4555,14 @@ net\curl\curl_ws_recv(curl := input_curl; buffer := input_buffer; buflen := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curl` | `CURL *` | Параметр исходного C-объявления. |
-| `buffer_arg` | `const void *` | Параметр исходного C-объявления. |
-| `buflen` | `size_t` | Параметр исходного C-объявления. |
-| `sent` | `size_t *` | Параметр исходного C-объявления. |
-| `fragsize` | `curl_off_t` | Параметр исходного C-объявления. |
-| `flags` | `unsigned int` | Параметр исходного C-объявления. |
+| `curl` | `@c.CURL` | — |
+| `buffer_arg` | `c.lmx_base_curl_readonly_void_5f66b5ad98` | — |
+| `buflen` | `size_t` | — |
+| `sent` | `@size_t` | — |
+| `fragsize` | `c.curl_off_t` | — |
+| `flags` | `unsigned` | — |
 
 ```c
 CURL_EXTERN CURLcode curl_ws_send ( CURL * curl , const void * buffer_arg , size_t buflen , size_t * sent , curl_off_t fragsize , unsigned int flags )
@@ -4574,10 +4576,10 @@ NAME curl_ws_send()
 
 **Native result:** `CURLcode`.
 
-**Форма вызова:**
+**Форма вызова [`curl_ws_send`](../net.lm2#L2134):**
 
 ```lm2
-net\curl\curl_ws_send(curl := input_curl; buffer_arg := input_buffer_arg; buflen := input_buflen; sent := input_sent; fragsize := input_fragsize; flags := input_flags)
+net\curl\curl_ws_send(input_curl input_buffer_arg input_buflen input_sent input_fragsize input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4590,11 +4592,11 @@ net\curl\curl_ws_send(curl := input_curl; buffer_arg := input_buffer_arg; buflen
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curl` | `CURL *` | Параметр исходного C-объявления. |
-| `flags` | `unsigned int` | Параметр исходного C-объявления. |
-| `frame_len` | `curl_off_t` | Параметр исходного C-объявления. |
+| `curl` | `@c.CURL` | — |
+| `flags` | `unsigned` | — |
+| `frame_len` | `c.curl_off_t` | — |
 
 ```c
 CURL_EXTERN CURLcode curl_ws_start_frame ( CURL * curl , unsigned int flags , curl_off_t frame_len )
@@ -4609,10 +4611,10 @@ NAME curl_ws_start_frame()
 
 **Native result:** `CURLcode`.
 
-**Форма вызова:**
+**Форма вызова [`curl_ws_start_frame`](../net.lm2#L2230):**
 
 ```lm2
-net\curl\curl_ws_start_frame(curl := input_curl; flags := input_flags; frame_len := input_frame_len)
+net\curl\curl_ws_start_frame(input_curl input_flags input_frame_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4625,12 +4627,12 @@ net\curl\curl_ws_start_frame(curl := input_curl; flags := input_flags; frame_len
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `void *` | Параметр исходного C-объявления. |
-| `arg2` | `size_t` | Параметр исходного C-объявления. |
-| `arg3` | `size_t` | Параметр исходного C-объявления. |
-| `arg4` | `FILE *` | Параметр исходного C-объявления. |
+| `arg1` | `@` | — |
+| `arg2` | `size_t` | — |
+| `arg3` | `size_t` | — |
+| `arg4` | `@c.FILE` | — |
 
 ```c
 size_t fread ( void * , size_t , size_t , FILE * )
@@ -4638,10 +4640,10 @@ size_t fread ( void * , size_t , size_t , FILE * )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`fread`](../net.lm2#L1821):**
 
 ```lm2
-net\curl\fread(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+net\curl\fread(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4656,12 +4658,12 @@ net\curl\fread(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const void *` | Параметр исходного C-объявления. |
-| `arg2` | `size_t` | Параметр исходного C-объявления. |
-| `arg3` | `size_t` | Параметр исходного C-объявления. |
-| `arg4` | `FILE *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_base_curl_readonly_void_5f66b5ad98` | — |
+| `arg2` | `size_t` | — |
+| `arg3` | `size_t` | — |
+| `arg4` | `@c.FILE` | — |
 
 ```c
 size_t fwrite ( const void * , size_t , size_t , FILE * )
@@ -4689,10 +4691,10 @@ int main(void)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный SSH/SFTP-сервер, учётная запись и SSH-agent с ключом, поддерживаемым libssh2.
 
-**Форма вызова:**
+**Форма вызова [`fwrite`](../net.lm2#L1746):**
 
 ```lm2
-net\curl\fwrite(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+net\curl\fwrite(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4707,10 +4709,10 @@ net\curl\fwrite(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const char *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `arg2` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
 
 ```c
 int strcasecmp ( const char * , const char * )
@@ -4718,10 +4720,10 @@ int strcasecmp ( const char * , const char * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`strcasecmp`](../net.lm2#L1540):**
 
 ```lm2
-net\curl\strcasecmp(arg1 := input_arg1; arg2 := input_arg2)
+net\curl\strcasecmp(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4736,11 +4738,11 @@ net\curl\strcasecmp(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const char *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `size_t` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `arg2` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `arg3` | `size_t` | — |
 
 ```c
 int strncasecmp ( const char * , const char * , size_t )
@@ -4748,10 +4750,10 @@ int strncasecmp ( const char * , const char * , size_t )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`strncasecmp`](../net.lm2#L1660):**
 
 ```lm2
-net\curl\strncasecmp(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+net\curl\strncasecmp(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

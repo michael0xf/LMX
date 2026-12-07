@@ -17,7 +17,7 @@ The source parser P0 builds the tree from indentation and the common structural 
 In this method-body fragment, `if`, `else` and the last `return` are siblings:
 
 ```lmx
-@size_t: place reserve_query\find(arena; item)
+@size_t: place reserve_query\find(arena item)
 if: place = 0
     \result := item\length
 else:
@@ -348,7 +348,7 @@ f(1; 2)
 
 In both cases the parenthesized region contains two anonymous Structures, `(1)` and `(2)`. In the second line that region is the body of `f`. The same rule applies in vertical bodies, square brackets and the document root, including a local Mix document. Examples of these boundaries inside square brackets appear [below](#array-rank-and-values).
 
-A sequence of fields can be written with spaces or commas: `f(a b)` and `f(a, b)`. A form using `:=` opens a short right-side form. In `f(a := 1; b := 2)`, the semicolon closes it before `b := 2`; a comma would leave it open.
+A sequence of fields can be written with spaces or commas: `f(a b)` and `f(a, b)`. Ordinary actuals follow this rule: `subtract(right left)` supplies two simple values, and `subtract(right + 1, left)` makes the boundary after a computed value clear. The operator `:=` does not open a short form: `f(a := 1 b := 2)` and `f(a := 1, b := 2)` each supply two named actuals. A semicolon retains its structural role; it is not an ordinary actual separator.
 
 Separators inside a nested region belong to that region. One trailing separator is allowed, including at file root. Repeated separators such as `a,,c`, `a;;c`, `a,;c` and `a;,c` preserve a skipped position; a leading separator can skip the first. Positions are retained: a later field does not move into the skipped position.
 

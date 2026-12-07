@@ -45,7 +45,7 @@ C99Help_systems_libssh2:
             @c.LIBSSH2_SESSION: session
             return: int
             run:
-                return: net\ssh\session_get_blocking(session := session)
+                return: net\ssh\session_get_blocking(session)
     ---
     Tests:
         []char: file "systems_libssh2.help.lm2"
@@ -59,7 +59,7 @@ C99Help_systems_libssh2:
             return: int
             check:
                 @c.LIBSSH2_SESSION: input00_00 session
-                int: actual00 C99Help_systems_libssh2\Examples\usage\run(session := input00_00)
+                int: actual00 C99Help_systems_libssh2\Examples\usage\run(input00_00)
                 if: actual00 != (0)
                     return: 0
                 return: 1

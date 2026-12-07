@@ -4,14 +4,16 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_23a6863cfadd7c26"></a>
 ## `yxml_eof`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `yxml_t *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.yxml_t` | — |
 
 ```c
 yxml_ret_t yxml_eof ( yxml_t * )
@@ -21,10 +23,10 @@ yxml_ret_t yxml_eof ( yxml_t * )
 
 **Native result:** `yxml_ret_t`.
 
-**Форма вызова:**
+**Форма вызова [`yxml_eof`](../document.lm2#L62396):**
 
 ```lm2
-document\markup\yxml\yxml_eof(arg1 := input_arg1)
+document\markup\yxml\yxml_eof(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -37,11 +39,11 @@ document\markup\yxml\yxml_eof(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `yxml_t *` | Параметр исходного C-объявления. |
-| `arg2` | `void *` | Параметр исходного C-объявления. |
-| `arg3` | `size_t` | Параметр исходного C-объявления. |
+| `arg1` | `@c.yxml_t` | — |
+| `arg2` | `@` | — |
+| `arg3` | `size_t` | — |
 
 ```c
 void yxml_init ( yxml_t * , void * , size_t )
@@ -49,10 +51,10 @@ void yxml_init ( yxml_t * , void * , size_t )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`yxml_init`](../document.lm2#L62382):**
 
 ```lm2
-document\markup\yxml\yxml_init(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+document\markup\yxml\yxml_init(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -67,10 +69,10 @@ document\markup\yxml\yxml_init(arg1 := input_arg1; arg2 := input_arg2; arg3 := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `yxml_t *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.yxml_t` | — |
+| `arg2` | `int` | — |
 
 ```c
 yxml_ret_t yxml_parse ( yxml_t * , int )
@@ -78,10 +80,10 @@ yxml_ret_t yxml_parse ( yxml_t * , int )
 
 **Native result:** `yxml_ret_t`.
 
-**Форма вызова:**
+**Форма вызова [`yxml_parse`](../document.lm2#L62369):**
 
 ```lm2
-document\markup\yxml\yxml_parse(arg1 := input_arg1; arg2 := input_arg2)
+document\markup\yxml\yxml_parse(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -96,10 +98,10 @@ document\markup\yxml\yxml_parse(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `yxml_t *` | Параметр исходного C-объявления. |
-| `s` | `const char *` | Параметр исходного C-объявления. |
+| `x` | `@c.yxml_t` | — |
+| `s` | `c.lmx_documents_yxml_readonly_char_ab82662916` | — |
 
 ```c
 static inline size_t yxml_symlen ( yxml_t * x , const char * s )
@@ -109,10 +111,10 @@ static inline size_t yxml_symlen ( yxml_t * x , const char * s )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`yxml_symlen`](../document.lm2#L62357):**
 
 ```lm2
-document\markup\yxml\yxml_symlen(x := input_x; s := input_s)
+document\markup\yxml\yxml_symlen(input_x input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

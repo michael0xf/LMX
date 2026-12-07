@@ -31,10 +31,10 @@
 
   Устаревшая function; вместо этого используйте UsefulBuf_Unconst()
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulBufC_Unconst`](../../docs/core_catalog/bindings/document.lm2#L7949):**
 
   ```lm2
-  document\binary\qcbor\UsefulBufC_Unconst(UBC := input_UBC)
+  document\binary\qcbor\UsefulBufC_Unconst(input_UBC)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -51,10 +51,10 @@
 
   Удобная function, позволяющая избежать каламбура type, предупреждений compiler и тому подобного. Оптимизатор обычно сводит это к простому присваиванию.  Это твердый угол C.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulBufUtil_CopyDoubleToUint64`](../../docs/core_catalog/bindings/document.lm2#L8023):**
 
   ```lm2
-  document\binary\qcbor\UsefulBufUtil_CopyDoubleToUint64(d := input_d)
+  document\binary\qcbor\UsefulBufUtil_CopyDoubleToUint64(input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -71,10 +71,10 @@
 
   Удобная function, позволяющая избежать каламбура type, предупреждений compiler и тому подобного. Оптимизатор обычно сводит это к простому присваиванию.  Это твердый угол C.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulBufUtil_CopyFloatToUint32`](../../docs/core_catalog/bindings/document.lm2#L8036):**
 
   ```lm2
-  document\binary\qcbor\UsefulBufUtil_CopyFloatToUint32(f := input_f)
+  document\binary\qcbor\UsefulBufUtil_CopyFloatToUint32(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -91,10 +91,10 @@
 
   Удобная function, позволяющая избежать каламбура type, предупреждений compiler и тому подобного. Оптимизатор обычно сводит это к простому присваиванию.  Это твердый угол C.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulBufUtil_CopyUint32ToFloat`](../../docs/core_catalog/bindings/document.lm2#L7997):**
 
   ```lm2
-  document\binary\qcbor\UsefulBufUtil_CopyUint32ToFloat(u32 := input_u32)
+  document\binary\qcbor\UsefulBufUtil_CopyUint32ToFloat(input_u32)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -111,10 +111,10 @@
 
   Удобная function, позволяющая избежать каламбура type, предупреждений compiler и тому подобного. Оптимизатор обычно сводит это к простому присваиванию.  Это твердый угол C.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulBufUtil_CopyUint64ToDouble`](../../docs/core_catalog/bindings/document.lm2#L8010):**
 
   ```lm2
-  document\binary\qcbor\UsefulBufUtil_CopyUint64ToDouble(u64 := input_u64)
+  document\binary\qcbor\UsefulBufUtil_CopyUint64ToDouble(input_u64)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -137,10 +137,10 @@
 
   Значение имеет только то, что результат будет положительным, отрицательным или 0. (Это не возвращает разницу между первым несовпадающим byte, например `memcmp`() ).
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulBuf_Compare`](../../docs/core_catalog/bindings/document.lm2#L7939):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_Compare(UB1 := input_UB1; UB2 := input_UB2)
+  document\binary\qcbor\UsefulBuf_Compare(input_UB1 input_UB2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -155,10 +155,10 @@
 
   **Результат:** Структура `UsefulBufC`.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulBuf_Const`](../../docs/core_catalog/bindings/document.lm2#L7972):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_Const(UB := input_UB)
+  document\binary\qcbor\UsefulBuf_Const(input_UB)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -179,10 +179,10 @@
 
   Результаты не определены, если `Dest` и `Src` перекрываются.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulBuf_Copy`](../../docs/core_catalog/bindings/document.lm2#L8103):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_Copy(Dest := input_Dest; Src := input_Src)
+  document\binary\qcbor\UsefulBuf_Copy(input_Dest input_Src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -205,10 +205,10 @@
 
   Предполагается, что в `Dest` есть действительные данные до @c uOffset. Возвращенный `UsefulBufC` начинается с начала @c Dest и переходит к `Src.len` @c + `uOffset.`.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulBuf_CopyOffset`](../../docs/core_catalog/bindings/document.lm2#L8176):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_CopyOffset(Dest := input_Dest; uOffset := input_uOffset; Src := input_Src)
+  document\binary\qcbor\UsefulBuf_CopyOffset(input_Dest input_uOffset input_Src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -227,10 +227,10 @@
 
   Обратите внимание, что, как и в случае с `memcpy`(), pointer не проверяются, и это приведет к сбою, а не возврату 1, если они `NULL` или недействительны.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulBuf_CopyPtr`](../../docs/core_catalog/bindings/document.lm2#L8121):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_CopyPtr(Dest := input_Dest; ptr := input_ptr; uLen := input_uLen)
+  document\binary\qcbor\UsefulBuf_CopyPtr(input_Dest input_ptr input_uLen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -245,10 +245,10 @@
 
   **Результат:** Позиция найденных byte или `SIZE_MAX`, если не найден.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulBuf_FindBytes`](../../docs/core_catalog/bindings/document.lm2#L7896):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_FindBytes(BytesToSearch := input_BytesToSearch; BytesToFind := input_BytesToFind)
+  document\binary\qcbor\UsefulBuf_FindBytes(input_BytesToSearch input_BytesToFind)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -263,10 +263,10 @@
 
   **Результат:** Структура `UsefulBufC`.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulBuf_FromSZ`](../../docs/core_catalog/bindings/document.lm2#L7984):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_FromSZ(szString := input_szString)
+  document\binary\qcbor\UsefulBuf_FromSZ(input_szString)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -281,10 +281,10 @@
 
   **Результат:** `UsefulBufC`, который является главой UB.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulBuf_Head`](../../docs/core_catalog/bindings/document.lm2#L8064):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_Head(UB := input_UB; uAmount := input_uAmount)
+  document\binary\qcbor\UsefulBuf_Head(input_UB input_uAmount)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -299,10 +299,10 @@
 
   **Результат:** `NULL`, если `uOffset` выходит за пределы диапазона, в противном случае pointer на buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulBuf_OffsetToPointer`](../../docs/core_catalog/bindings/document.lm2#L8087):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_OffsetToPointer(UB := input_UB; uOffset := input_uOffset)
+  document\binary\qcbor\UsefulBuf_OffsetToPointer(input_UB input_uOffset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -317,10 +317,10 @@
 
   **Результат:** SIZE_MAX, если `p` выходит за пределы диапазона, в противном случае offset byte.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulBuf_PointerToOffset`](../../docs/core_catalog/bindings/document.lm2#L8050):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_PointerToOffset(UB := input_UB; p := input_p)
+  document\binary\qcbor\UsefulBuf_PointerToOffset(input_UB input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -333,10 +333,10 @@
 
   Установите для всех byte в `UsefulBuf` значение, например 0.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulBuf_Set`](../../docs/core_catalog/bindings/document.lm2#L8135):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_Set(pDest := input_pDest; value := input_value)
+  document\binary\qcbor\UsefulBuf_Set(input_pDest input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -353,10 +353,10 @@
 
   Если `UB.ptr` — это `NULL`, но `UB.len` не равен нулю, то результатом будет `UsefulBufC` с `NULL` `ptr`  и `len` с длиной хвоста.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulBuf_Tail`](../../docs/core_catalog/bindings/document.lm2#L8074):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_Tail(UB := input_UB; uAmount := input_uAmount)
+  document\binary\qcbor\UsefulBuf_Tail(input_UB input_uAmount)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -375,10 +375,10 @@
 
   Если предупреждение -Wcast-qual включено, эту function можно использовать, чтобы избежать этого предупреждения.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulBuf_Unconst`](../../docs/core_catalog/bindings/document.lm2#L7960):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_Unconst(UBC := input_UBC)
+  document\binary\qcbor\UsefulBuf_Unconst(input_UBC)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -395,10 +395,10 @@
 
   Это то же самое, что и UsefulOutBuf_OutUBuf(), за исключением того, что данные копируются в `Dest.`.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulOutBuf_CopyOut`](../../docs/core_catalog/bindings/document.lm2#L12763):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_CopyOut(pUOutBuf := input_pUOutBuf; Dest := input_Dest)
+  document\binary\qcbor\UsefulOutBuf_CopyOut(input_pUOutBuf input_Dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -423,10 +423,10 @@
 
   **Результат:** 1, если после курсора доступны byte `uLen`, и 0, если нет.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulInputBuf_BytesAvailable`](../../docs/core_catalog/bindings/document.lm2#L12676):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_BytesAvailable(pUInBuf := input_pUInBuf; uLen := input_uLen)
+  document\binary\qcbor\UsefulInputBuf_BytesAvailable(input_pUInBuf input_uLen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -443,10 +443,10 @@
 
   Возвращает 0, если курсор недействителен или поврежден
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulInputBuf_BytesUnconsumed`](../../docs/core_catalog/bindings/document.lm2#L13505):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_BytesUnconsumed(pUInBuf := input_pUInBuf)
+  document\binary\qcbor\UsefulInputBuf_BytesUnconsumed(input_pUInBuf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -459,10 +459,10 @@
 
   Перед использованием инициализируйте structure `UsefulInputBuf`.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulInputBuf_Init`](../../docs/core_catalog/bindings/document.lm2#L12648):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_Init(pUInBuf := input_pUInBuf; UB := input_UB)
+  document\binary\qcbor\UsefulInputBuf_Init(input_pUInBuf input_UB)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -477,10 +477,10 @@
 
   **Результат:** `NULL`, если `uOffset` выходит за пределы диапазона, в противном случае pointer на buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulInputBuf_OffsetToPointer`](../../docs/core_catalog/bindings/document.lm2#L12735):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_OffsetToPointer(pUInBuf := input_pUInBuf; uOffset := input_uOffset)
+  document\binary\qcbor\UsefulInputBuf_OffsetToPointer(input_pUInBuf input_uOffset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -495,10 +495,10 @@
 
   **Результат:** SIZE_MAX, если `p` выходит за пределы диапазона, в противном случае offset byte.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulInputBuf_PointerToOffset`](../../docs/core_catalog/bindings/document.lm2#L12662):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_PointerToOffset(pUInBuf := input_pUInBuf; p := input_p)
+  document\binary\qcbor\UsefulInputBuf_PointerToOffset(input_pUInBuf input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -511,10 +511,10 @@
 
   Устанавливает текущую позицию во input buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulInputBuf_Seek`](../../docs/core_catalog/bindings/document.lm2#L12748):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_Seek(pUInBuf := input_pUInBuf; uPos := input_uPos)
+  document\binary\qcbor\UsefulInputBuf_Seek(input_pUInBuf input_uPos)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -527,10 +527,10 @@
 
   Изменяет длину input buffer (используйте с осторожностью).
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulInputBuf_SetBufferLength`](../../docs/core_catalog/bindings/document.lm2#L12692):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_SetBufferLength(pUInBuf := input_pUInBuf; uNewLen := input_uNewLen)
+  document\binary\qcbor\UsefulInputBuf_SetBufferLength(input_pUInBuf input_uNewLen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -547,10 +547,10 @@
 
   Позиция, из которой будут возвращены следующие byte.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulInputBuf_Tell`](../../docs/core_catalog/bindings/document.lm2#L13520):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_Tell(pUInBuf := input_pUInBuf)
+  document\binary\qcbor\UsefulInputBuf_Tell(input_pUInBuf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -563,10 +563,10 @@
 
   Инициализируйте и предоставьте фактический output buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulOutBuf_Init`](../../docs/core_catalog/bindings/document.lm2#L12777):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_Init(pUOutBuf := input_pUOutBuf; Storage := input_Storage)
+  document\binary\qcbor\UsefulOutBuf_Init(input_pUOutBuf input_Storage)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -581,10 +581,10 @@
 
   **Результат:** Действительные данные в `UsefulOutBuf` или
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulOutBuf_OutUBuf`](../../docs/core_catalog/bindings/document.lm2#L13557):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_OutUBuf(pUOutBuf := input_pUOutBuf)
+  document\binary\qcbor\UsefulOutBuf_OutUBuf(input_pUOutBuf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -597,10 +597,10 @@
 
   Сбросьте `UsefulOutBuf` для повторного использования.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulOutBuf_Reset`](../../docs/core_catalog/bindings/document.lm2#L13619):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_Reset(pUOutBuf := input_pUOutBuf)
+  document\binary\qcbor\UsefulOutBuf_Reset(input_pUOutBuf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -617,10 +617,10 @@
 
   Это не дает никакой информации о том, сколько было закодировано или о состоянии ошибки. Он просто возвращает точный `UsefulOutBuf`, указанный в UsefulOutBuf_Init().
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulOutBuf_RetrieveOutputStorage`](../../docs/core_catalog/bindings/document.lm2#L13546):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_RetrieveOutputStorage(pUOutBuf := input_pUOutBuf)
+  document\binary\qcbor\UsefulOutBuf_RetrieveOutputStorage(input_pUOutBuf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -637,10 +637,10 @@
 
   Из-за стратегии обработки ошибок и проверок в UsefulOutBuf_InsertUsefulBuf() обычно в этом нет необходимости.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulOutBuf_RoomLeft`](../../docs/core_catalog/bindings/document.lm2#L13608):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_RoomLeft(pUOutBuf := input_pUOutBuf)
+  document\binary\qcbor\UsefulOutBuf_RoomLeft(input_pUOutBuf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -653,10 +653,10 @@
 
   Возвращает подстроку выходных данных.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulOutBuf_SubString`](../../docs/core_catalog/bindings/document.lm2#L12847):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_SubString(pUOutBuf := input_pUOutBuf; uStart := input_uStart; uLen := input_uLen)
+  document\binary\qcbor\UsefulOutBuf_SubString(input_pUOutBuf input_uStart input_uLen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -673,10 +673,10 @@
 
   Из-за стратегии обработки ошибок и проверок в UsefulOutBuf_InsertUsefulBuf() обычно в этом нет необходимости.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulOutBuf_WillItFit`](../../docs/core_catalog/bindings/document.lm2#L13083):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_WillItFit(pUOutBuf := input_pUOutBuf; uLen := input_uLen)
+  document\binary\qcbor\UsefulOutBuf_WillItFit(input_pUOutBuf input_uLen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -689,10 +689,10 @@
 
   Если у нас нет этих function stdlib, нам нужно определить их самостоятельно. В любом случае мы даем им имена в нижнем регистре, чтобы сделать код немного удобнее.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_memcmp`](../../docs/core_catalog/bindings/document.lm2#L3284):**
 
   ```lm2
-  document\binary\mpack\mpack_memcmp(s1 := input_s1; s2 := input_s2; n := input_n)
+  document\binary\mpack\mpack_memcmp(input_s1 input_s2 input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -703,10 +703,10 @@
 
 - [`document\binary\mpack_memcpy`](../../docs/core_catalog/bindings/document.lm2#L3298)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_memcpy`](../../docs/core_catalog/bindings/document.lm2#L3298):**
 
   ```lm2
-  document\binary\mpack\mpack_memcpy(s1 := input_s1; s2 := input_s2; n := input_n)
+  document\binary\mpack\mpack_memcpy(input_s1 input_s2 input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -717,10 +717,10 @@
 
 - [`document\binary\mpack_memmove`](../../docs/core_catalog/bindings/document.lm2#L3703)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_memmove`](../../docs/core_catalog/bindings/document.lm2#L3703):**
 
   ```lm2
-  document\binary\mpack\mpack_memmove(s1 := input_s1; s2 := input_s2; n := input_n)
+  document\binary\mpack\mpack_memmove(input_s1 input_s2 input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -731,10 +731,10 @@
 
 - [`document\binary\mpack_memset`](../../docs/core_catalog/bindings/document.lm2#L3717)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_memset`](../../docs/core_catalog/bindings/document.lm2#L3717):**
 
   ```lm2
-  document\binary\mpack\mpack_memset(s := input_s; c := input_c; n := input_n)
+  document\binary\mpack\mpack_memset(input_s input_c input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -745,10 +745,10 @@
 
 - [`document\binary\mpack_realloc`](../../docs/core_catalog/bindings/document.lm2#L3731)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_realloc`](../../docs/core_catalog/bindings/document.lm2#L3731):**
 
   ```lm2
-  document\binary\mpack\mpack_realloc(old_ptr := input_old_ptr; used_size := input_used_size; new_size := input_new_size)
+  document\binary\mpack\mpack_realloc(input_old_ptr input_used_size input_new_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -759,10 +759,10 @@
 
 - [`document\binary\mpack_strlen`](../../docs/core_catalog/bindings/document.lm2#L2643)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_strlen`](../../docs/core_catalog/bindings/document.lm2#L2643):**
 
   ```lm2
-  document\binary\mpack\mpack_strlen(s := input_s)
+  document\binary\mpack\mpack_strlen(input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -773,10 +773,10 @@
 
 - [`document\binary\mpack_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L4968)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L4968):**
 
   ```lm2
-  document\binary\mpack\mpack_track_bytes(track := input_track; read := input_read; count := input_count)
+  document\binary\mpack\mpack_track_bytes(input_track input_read input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -787,10 +787,10 @@
 
 - [`document\binary\mpack_track_check_empty`](../../docs/core_catalog/bindings/document.lm2#L6364)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_track_check_empty`](../../docs/core_catalog/bindings/document.lm2#L6364):**
 
   ```lm2
-  document\binary\mpack\mpack_track_check_empty(track := input_track)
+  document\binary\mpack\mpack_track_check_empty(input_track)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -801,10 +801,10 @@
 
 - [`document\binary\mpack_track_destroy`](../../docs/core_catalog/bindings/document.lm2#L4937)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_track_destroy`](../../docs/core_catalog/bindings/document.lm2#L4937):**
 
   ```lm2
-  document\binary\mpack\mpack_track_destroy(track := input_track; cancel := input_cancel)
+  document\binary\mpack\mpack_track_destroy(input_track input_cancel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -815,10 +815,10 @@
 
 - [`document\binary\mpack_track_element`](../../docs/core_catalog/bindings/document.lm2#L4948)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_track_element`](../../docs/core_catalog/bindings/document.lm2#L4948):**
 
   ```lm2
-  document\binary\mpack\mpack_track_element(track := input_track; read := input_read)
+  document\binary\mpack\mpack_track_element(input_track input_read)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -829,10 +829,10 @@
 
 - [`document\binary\mpack_track_grow`](../../docs/core_catalog/bindings/document.lm2#L6369)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_track_grow`](../../docs/core_catalog/bindings/document.lm2#L6369):**
 
   ```lm2
-  document\binary\mpack\mpack_track_grow(track := input_track)
+  document\binary\mpack\mpack_track_grow(input_track)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -845,10 +845,10 @@
 
   кажется разумным числом. мы растем за счет удвоения, и его длина должна быть равна максимальной глубине сообщения.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_track_init`](../../docs/core_catalog/bindings/document.lm2#L6376):**
 
   ```lm2
-  document\binary\mpack\mpack_track_init(track := input_track)
+  document\binary\mpack\mpack_track_init(input_track)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -859,10 +859,10 @@
 
 - [`document\binary\mpack_track_pop`](../../docs/core_catalog/bindings/document.lm2#L4987)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_track_pop`](../../docs/core_catalog/bindings/document.lm2#L4987):**
 
   ```lm2
-  document\binary\mpack\mpack_track_pop(track := input_track; type := input_type)
+  document\binary\mpack\mpack_track_pop(input_track input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -873,10 +873,10 @@
 
 - [`document\binary\mpack_track_pop_builder`](../../docs/core_catalog/bindings/document.lm2#L4993)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_track_pop_builder`](../../docs/core_catalog/bindings/document.lm2#L4993):**
 
   ```lm2
-  document\binary\mpack\mpack_track_pop_builder(track := input_track; type := input_type)
+  document\binary\mpack\mpack_track_pop_builder(input_track input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -887,10 +887,10 @@
 
 - [`document\binary\mpack_track_push`](../../docs/core_catalog/bindings/document.lm2#L5014)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_track_push`](../../docs/core_catalog/bindings/document.lm2#L5014):**
 
   ```lm2
-  document\binary\mpack\mpack_track_push(track := input_track; type := input_type; count := input_count)
+  document\binary\mpack\mpack_track_push(input_track input_type input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -903,10 +903,10 @@
 
   TODO дедупликация этого
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_track_push_builder`](../../docs/core_catalog/bindings/document.lm2#L5000):**
 
   ```lm2
-  document\binary\mpack\mpack_track_push_builder(track := input_track; type := input_type)
+  document\binary\mpack\mpack_track_push_builder(input_track input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -917,10 +917,10 @@
 
 - [`document\binary\mpack_track_str_bytes_all`](../../docs/core_catalog/bindings/document.lm2#L4975)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_track_str_bytes_all`](../../docs/core_catalog/bindings/document.lm2#L4975):**
 
   ```lm2
-  document\binary\mpack\mpack_track_str_bytes_all(track := input_track; read := input_read; count := input_count)
+  document\binary\mpack\mpack_track_str_bytes_all(input_track input_read input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

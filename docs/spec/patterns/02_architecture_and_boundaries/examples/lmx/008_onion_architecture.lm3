@@ -19,4 +19,4 @@ Application:
         save(order := order)
         return: order\total()
     demo:
-        return: submit(@Order; @Repository\save)
+        return: submit(@Order, @Repository\save)

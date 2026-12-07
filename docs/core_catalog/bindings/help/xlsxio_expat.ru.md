@@ -4,14 +4,16 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_5e236de9a4cbdf48"></a>
 ## `XML_DefaultCurrent`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_DefaultCurrent ( XML_Parser parser )
@@ -19,10 +21,10 @@ XMLPARSEAPI ( void ) XML_DefaultCurrent ( XML_Parser parser )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`XML_DefaultCurrent`](../document.lm2#L60946):**
 
 ```lm2
-document\markup\expat\XML_DefaultCurrent(parser := input_parser)
+document\markup\expat\XML_DefaultCurrent(input_parser)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -37,9 +39,9 @@ document\markup\expat\XML_DefaultCurrent(parser := input_parser)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `code` | `enum XML_Error` | Параметр исходного C-объявления. |
+| `code` | `c.lmx_xlsxio_expat_enum_XML_Error_b595c1ccc6` | — |
 
 ```c
 XMLPARSEAPI ( const XML_LChar * ) XML_ErrorString ( enum XML_Error code )
@@ -67,10 +69,10 @@ return 0;
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
-**Форма вызова:**
+**Форма вызова [`XML_ErrorString`](../document.lm2#L60966):**
 
 ```lm2
-document\markup\expat\XML_ErrorString(code := input_code)
+document\markup\expat\XML_ErrorString(input_code)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -93,7 +95,7 @@ XMLPARSEAPI ( const XML_LChar * ) XML_ExpatVersion ( void )
 
 **Native result:** `const XML_LChar *`.
 
-**Форма вызова:**
+**Форма вызова [`XML_ExpatVersion`](../document.lm2#L61716):**
 
 ```lm2
 document\markup\expat\XML_ExpatVersion()
@@ -119,7 +121,7 @@ XMLPARSEAPI ( XML_Expat_Version ) XML_ExpatVersionInfo ( void )
 
 **Native result:** `XML_Expat_Version`.
 
-**Форма вызова:**
+**Форма вызова [`XML_ExpatVersionInfo`](../document.lm2#L61700):**
 
 ```lm2
 document\markup\expat\XML_ExpatVersionInfo()
@@ -137,11 +139,11 @@ document\markup\expat\XML_ExpatVersionInfo()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `context` | `const XML_Char *` | Параметр исходного C-объявления. |
-| `encoding` | `const XML_Char *` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `context` | `c.lmx_xlsxio_expat_readonly_XML_Char_28caebeeec` | — |
+| `encoding` | `c.lmx_xlsxio_expat_readonly_XML_Char_28caebeeec` | — |
 
 ```c
 XMLPARSEAPI ( XML_Parser ) XML_ExternalEntityParserCreate ( XML_Parser parser , const XML_Char * context , const XML_Char * encoding )
@@ -149,10 +151,10 @@ XMLPARSEAPI ( XML_Parser ) XML_ExternalEntityParserCreate ( XML_Parser parser , 
 
 **Native result:** `XML_Parser`.
 
-**Форма вызова:**
+**Форма вызова [`XML_ExternalEntityParserCreate`](../document.lm2#L61456):**
 
 ```lm2
-document\markup\expat\XML_ExternalEntityParserCreate(parser := input_parser; context := input_context; encoding := input_encoding)
+document\markup\expat\XML_ExternalEntityParserCreate(input_parser input_context input_encoding)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -167,10 +169,10 @@ document\markup\expat\XML_ExternalEntityParserCreate(parser := input_parser; con
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `model` | `XML_Content *` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `model` | `@c.XML_Content` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_FreeContentModel ( XML_Parser parser , XML_Content * model )
@@ -198,10 +200,10 @@ main(void) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
-**Форма вызова:**
+**Форма вызова [`XML_FreeContentModel`](../document.lm2#L61614):**
 
 ```lm2
-document\markup\expat\XML_FreeContentModel(parser := input_parser; model := input_model)
+document\markup\expat\XML_FreeContentModel(input_parser input_model)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -216,9 +218,9 @@ document\markup\expat\XML_FreeContentModel(parser := input_parser; model := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
 
 ```c
 XMLPARSEAPI ( const XML_Char * ) XML_GetBase ( XML_Parser parser )
@@ -226,10 +228,10 @@ XMLPARSEAPI ( const XML_Char * ) XML_GetBase ( XML_Parser parser )
 
 **Native result:** `const XML_Char *`.
 
-**Форма вызова:**
+**Форма вызова [`XML_GetBase`](../document.lm2#L60905):**
 
 ```lm2
-document\markup\expat\XML_GetBase(parser := input_parser)
+document\markup\expat\XML_GetBase(input_parser)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -244,10 +246,10 @@ document\markup\expat\XML_GetBase(parser := input_parser)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `len` | `int` | — |
 
 ```c
 XMLPARSEAPI ( void * ) XML_GetBuffer ( XML_Parser parser , int len )
@@ -275,10 +277,10 @@ do {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
-**Форма вызова:**
+**Форма вызова [`XML_GetBuffer`](../document.lm2#L61558):**
 
 ```lm2
-document\markup\expat\XML_GetBuffer(parser := input_parser; len := input_len)
+document\markup\expat\XML_GetBuffer(input_parser input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -293,10 +295,10 @@ document\markup\expat\XML_GetBuffer(parser := input_parser; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `len` | `size_t` | — |
 
 ```c
 XMLPARSEAPI ( void * ) XML_GetBuffer64 ( XML_Parser parser , size_t len )
@@ -304,10 +306,10 @@ XMLPARSEAPI ( void * ) XML_GetBuffer64 ( XML_Parser parser , size_t len )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`XML_GetBuffer64`](../document.lm2#L61651):**
 
 ```lm2
-document\markup\expat\XML_GetBuffer64(parser := input_parser; len := input_len)
+document\markup\expat\XML_GetBuffer64(input_parser input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -322,9 +324,9 @@ document\markup\expat\XML_GetBuffer64(parser := input_parser; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
 
 ```c
 XML_ATTR_DEPRECATED ( "please use XML_GetCurrentByteCount64 instead" ) XMLPARSEAPI ( int ) XML_GetCurrentByteCount ( XML_Parser parser )
@@ -334,7 +336,7 @@ XML_ATTR_DEPRECATED ( "please use XML_GetCurrentByteCount64 instead" ) XMLPARSEA
 
 **Native result:** `XML_ATTR_DEPRECATED ( "please use XML_GetCurrentByteCount64 instead" ) int`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `XML_GetCurrentByteCount`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [xmlparse.c:2969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/xmlparse.c#L2969) · [expat.h:987](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L987)
 
@@ -344,9 +346,9 @@ XML_ATTR_DEPRECATED ( "please use XML_GetCurrentByteCount64 instead" ) XMLPARSEA
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
 
 ```c
 XMLPARSEAPI ( uint64_t ) XML_GetCurrentByteCount64 ( XML_Parser parser )
@@ -354,10 +356,10 @@ XMLPARSEAPI ( uint64_t ) XML_GetCurrentByteCount64 ( XML_Parser parser )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`XML_GetCurrentByteCount64`](../document.lm2#L60914):**
 
 ```lm2
-document\markup\expat\XML_GetCurrentByteCount64(parser := input_parser)
+document\markup\expat\XML_GetCurrentByteCount64(input_parser)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -372,9 +374,9 @@ document\markup\expat\XML_GetCurrentByteCount64(parser := input_parser)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
 
 ```c
 XML_ATTR_DEPRECATED ( "please use XML_GetCurrentByteIndex64 instead" ) XMLPARSEAPI ( XML_Index ) XML_GetCurrentByteIndex ( XML_Parser parser )
@@ -384,7 +386,7 @@ XML_ATTR_DEPRECATED ( "please use XML_GetCurrentByteIndex64 instead" ) XMLPARSEA
 
 **Native result:** `XML_ATTR_DEPRECATED ( "please use XML_GetCurrentByteIndex64 instead" ) XML_Index`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `XML_GetCurrentByteIndex`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [xmlparse.c:2948](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/xmlparse.c#L2948) · [expat.h:979](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L979)
 
@@ -394,9 +396,9 @@ XML_ATTR_DEPRECATED ( "please use XML_GetCurrentByteIndex64 instead" ) XMLPARSEA
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
 
 ```c
 XMLPARSEAPI ( int64_t ) XML_GetCurrentByteIndex64 ( XML_Parser parser )
@@ -404,10 +406,10 @@ XMLPARSEAPI ( int64_t ) XML_GetCurrentByteIndex64 ( XML_Parser parser )
 
 **Native result:** `int64_t`.
 
-**Форма вызова:**
+**Форма вызова [`XML_GetCurrentByteIndex64`](../document.lm2#L60878):**
 
 ```lm2
-document\markup\expat\XML_GetCurrentByteIndex64(parser := input_parser)
+document\markup\expat\XML_GetCurrentByteIndex64(input_parser)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -422,9 +424,9 @@ document\markup\expat\XML_GetCurrentByteIndex64(parser := input_parser)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
 
 ```c
 XML_ATTR_DEPRECATED ( "please use XML_GetCurrentColumnNumber64 instead" ) XMLPARSEAPI ( XML_Size ) XML_GetCurrentColumnNumber ( XML_Parser parser )
@@ -434,7 +436,7 @@ XML_ATTR_DEPRECATED ( "please use XML_GetCurrentColumnNumber64 instead" ) XMLPAR
 
 **Native result:** `XML_ATTR_DEPRECATED ( "please use XML_GetCurrentColumnNumber64 instead" ) XML_Size`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `XML_GetCurrentColumnNumber`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [xmlparse.c:3066](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/xmlparse.c#L3066) · [expat.h:976](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L976)
 
@@ -444,9 +446,9 @@ XML_ATTR_DEPRECATED ( "please use XML_GetCurrentColumnNumber64 instead" ) XMLPAR
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
 
 ```c
 XMLPARSEAPI ( uint64_t ) XML_GetCurrentColumnNumber64 ( XML_Parser parser )
@@ -454,10 +456,10 @@ XMLPARSEAPI ( uint64_t ) XML_GetCurrentColumnNumber64 ( XML_Parser parser )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`XML_GetCurrentColumnNumber64`](../document.lm2#L60919):**
 
 ```lm2
-document\markup\expat\XML_GetCurrentColumnNumber64(parser := input_parser)
+document\markup\expat\XML_GetCurrentColumnNumber64(input_parser)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -472,9 +474,9 @@ document\markup\expat\XML_GetCurrentColumnNumber64(parser := input_parser)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
 
 ```c
 XML_ATTR_DEPRECATED ( "please use XML_GetCurrentLineNumber64 instead" ) XMLPARSEAPI ( XML_Size ) XML_GetCurrentLineNumber ( XML_Parser parser )
@@ -484,7 +486,7 @@ XML_ATTR_DEPRECATED ( "please use XML_GetCurrentLineNumber64 instead" ) XMLPARSE
 
 **Native result:** `XML_ATTR_DEPRECATED ( "please use XML_GetCurrentLineNumber64 instead" ) XML_Size`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `XML_GetCurrentLineNumber`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [xmlparse.c:3043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/xmlparse.c#L3043) · [expat.h:973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L973)
 
@@ -494,9 +496,9 @@ XML_ATTR_DEPRECATED ( "please use XML_GetCurrentLineNumber64 instead" ) XMLPARSE
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
 
 ```c
 XMLPARSEAPI ( uint64_t ) XML_GetCurrentLineNumber64 ( XML_Parser parser )
@@ -524,10 +526,10 @@ XML_ParserFree(parser);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
-**Форма вызова:**
+**Форма вызова [`XML_GetCurrentLineNumber64`](../document.lm2#L60924):**
 
 ```lm2
-document\markup\expat\XML_GetCurrentLineNumber64(parser := input_parser)
+document\markup\expat\XML_GetCurrentLineNumber64(input_parser)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -542,9 +544,9 @@ document\markup\expat\XML_GetCurrentLineNumber64(parser := input_parser)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
 
 ```c
 XMLPARSEAPI ( enum XML_Error ) XML_GetErrorCode ( XML_Parser parser )
@@ -572,10 +574,10 @@ return 0;
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
-**Форма вызова:**
+**Форма вызова [`XML_GetErrorCode`](../document.lm2#L60887):**
 
 ```lm2
-document\markup\expat\XML_GetErrorCode(parser := input_parser)
+document\markup\expat\XML_GetErrorCode(input_parser)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -598,7 +600,7 @@ XMLPARSEAPI ( const XML_Feature * ) XML_GetFeatureList ( void )
 
 **Native result:** `const XML_Feature *`.
 
-**Форма вызова:**
+**Форма вызова [`XML_GetFeatureList`](../document.lm2#L61708):**
 
 ```lm2
 document\markup\expat\XML_GetFeatureList()
@@ -616,9 +618,9 @@ document\markup\expat\XML_GetFeatureList()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
 
 ```c
 XMLPARSEAPI ( int ) XML_GetIdAttributeIndex ( XML_Parser parser )
@@ -626,10 +628,10 @@ XMLPARSEAPI ( int ) XML_GetIdAttributeIndex ( XML_Parser parser )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`XML_GetIdAttributeIndex`](../document.lm2#L60933):**
 
 ```lm2
-document\markup\expat\XML_GetIdAttributeIndex(parser := input_parser)
+document\markup\expat\XML_GetIdAttributeIndex(input_parser)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -644,11 +646,11 @@ document\markup\expat\XML_GetIdAttributeIndex(parser := input_parser)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `offset` | `int *` | Параметр исходного C-объявления. |
-| `size` | `int *` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `offset` | `@int` | — |
+| `size` | `@int` | — |
 
 ```c
 XML_ATTR_DEPRECATED ( "please use XML_GetInputContext64 instead" ) XMLPARSEAPI ( const char * ) XML_GetInputContext ( XML_Parser parser , int * offset , int * size )
@@ -658,7 +660,7 @@ XML_ATTR_DEPRECATED ( "please use XML_GetInputContext64 instead" ) XMLPARSEAPI (
 
 **Native result:** `XML_ATTR_DEPRECATED ( "please use XML_GetInputContext64 instead" ) const char *`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `XML_GetInputContext`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [xmlparse.c:2998](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/xmlparse.c#L2998) · [expat.h:1003](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1003)
 
@@ -668,11 +670,11 @@ XML_ATTR_DEPRECATED ( "please use XML_GetInputContext64 instead" ) XMLPARSEAPI (
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `offset` | `int64_t *` | Параметр исходного C-объявления. |
-| `size` | `uint64_t *` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `offset` | `@c.int64_t` | — |
+| `size` | `@c.uint64_t` | — |
 
 ```c
 XMLPARSEAPI ( const char * ) XML_GetInputContext64 ( XML_Parser parser , int64_t * offset , uint64_t * size )
@@ -680,10 +682,10 @@ XMLPARSEAPI ( const char * ) XML_GetInputContext64 ( XML_Parser parser , int64_t
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`XML_GetInputContext64`](../document.lm2#L61639):**
 
 ```lm2
-document\markup\expat\XML_GetInputContext64(parser := input_parser; offset := input_offset; size := input_size)
+document\markup\expat\XML_GetInputContext64(input_parser input_offset input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -698,10 +700,10 @@ document\markup\expat\XML_GetInputContext64(parser := input_parser; offset := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `status` | `XML_ParsingStatus *` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `status` | `@c.XML_ParsingStatus` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_GetParsingStatus ( XML_Parser parser , XML_ParsingStatus * status )
@@ -709,10 +711,10 @@ XMLPARSEAPI ( void ) XML_GetParsingStatus ( XML_Parser parser , XML_ParsingStatu
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`XML_GetParsingStatus`](../document.lm2#L61625):**
 
 ```lm2
-document\markup\expat\XML_GetParsingStatus(parser := input_parser; status := input_status)
+document\markup\expat\XML_GetParsingStatus(input_parser input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -727,11 +729,11 @@ document\markup\expat\XML_GetParsingStatus(parser := input_parser; status := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `property` | `enum XML_Parser_Property` | Параметр исходного C-объявления. |
-| `value` | `XML_Bool *` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `property` | `c.lmx_xlsxio_expat_enum_XML_Parser_Property_d77c8264ec` | — |
+| `value` | `@c.XML_Bool` | — |
 
 ```c
 XMLPARSEAPI ( enum XML_Prop_Error ) XML_GetPropertyBool ( XML_Parser parser , enum XML_Parser_Property property , XML_Bool * value )
@@ -739,10 +741,10 @@ XMLPARSEAPI ( enum XML_Prop_Error ) XML_GetPropertyBool ( XML_Parser parser , en
 
 **Native result:** `enum XML_Prop_Error`.
 
-**Форма вызова:**
+**Форма вызова [`XML_GetPropertyBool`](../document.lm2#L61380):**
 
 ```lm2
-document\markup\expat\XML_GetPropertyBool(parser := input_parser; property := input_property; value := input_value)
+document\markup\expat\XML_GetPropertyBool(input_parser input_property input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -757,11 +759,11 @@ document\markup\expat\XML_GetPropertyBool(parser := input_parser; property := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `property` | `enum XML_Parser_Property` | Параметр исходного C-объявления. |
-| `value` | `double *` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `property` | `c.lmx_xlsxio_expat_enum_XML_Parser_Property_d77c8264ec` | — |
+| `value` | `@double` | — |
 
 ```c
 XMLPARSEAPI ( enum XML_Prop_Error ) XML_GetPropertyDouble ( XML_Parser parser , enum XML_Parser_Property property , double * value )
@@ -769,10 +771,10 @@ XMLPARSEAPI ( enum XML_Prop_Error ) XML_GetPropertyDouble ( XML_Parser parser , 
 
 **Native result:** `enum XML_Prop_Error`.
 
-**Форма вызова:**
+**Форма вызова [`XML_GetPropertyDouble`](../document.lm2#L61408):**
 
 ```lm2
-document\markup\expat\XML_GetPropertyDouble(parser := input_parser; property := input_property; value := input_value)
+document\markup\expat\XML_GetPropertyDouble(input_parser input_property input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -787,11 +789,11 @@ document\markup\expat\XML_GetPropertyDouble(parser := input_parser; property := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `property` | `enum XML_Parser_Property` | Параметр исходного C-объявления. |
-| `value` | `uint64_t *` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `property` | `c.lmx_xlsxio_expat_enum_XML_Parser_Property_d77c8264ec` | — |
+| `value` | `@c.uint64_t` | — |
 
 ```c
 XMLPARSEAPI ( enum XML_Prop_Error ) XML_GetPropertyUInt64 ( XML_Parser parser , enum XML_Parser_Property property , uint64_t * value )
@@ -799,10 +801,10 @@ XMLPARSEAPI ( enum XML_Prop_Error ) XML_GetPropertyUInt64 ( XML_Parser parser , 
 
 **Native result:** `enum XML_Prop_Error`.
 
-**Форма вызова:**
+**Форма вызова [`XML_GetPropertyUInt64`](../document.lm2#L61394):**
 
 ```lm2
-document\markup\expat\XML_GetPropertyUInt64(parser := input_parser; property := input_property; value := input_value)
+document\markup\expat\XML_GetPropertyUInt64(input_parser input_property input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -817,9 +819,9 @@ document\markup\expat\XML_GetPropertyUInt64(parser := input_parser; property := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
 
 ```c
 XMLPARSEAPI ( int ) XML_GetSpecifiedAttributeCount ( XML_Parser parser )
@@ -827,10 +829,10 @@ XMLPARSEAPI ( int ) XML_GetSpecifiedAttributeCount ( XML_Parser parser )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`XML_GetSpecifiedAttributeCount`](../document.lm2#L60938):**
 
 ```lm2
-document\markup\expat\XML_GetSpecifiedAttributeCount(parser := input_parser)
+document\markup\expat\XML_GetSpecifiedAttributeCount(input_parser)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -845,10 +847,10 @@ document\markup\expat\XML_GetSpecifiedAttributeCount(parser := input_parser)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `ptr` | `void *` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `ptr` | `@` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_MemFree ( XML_Parser parser , void * ptr )
@@ -856,10 +858,10 @@ XMLPARSEAPI ( void ) XML_MemFree ( XML_Parser parser , void * ptr )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`XML_MemFree`](../document.lm2#L61593):**
 
 ```lm2
-document\markup\expat\XML_MemFree(parser := input_parser; ptr := input_ptr)
+document\markup\expat\XML_MemFree(input_parser input_ptr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -874,10 +876,10 @@ document\markup\expat\XML_MemFree(parser := input_parser; ptr := input_ptr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `size` | `size_t` | — |
 
 ```c
 XMLPARSEAPI ( void * ) XML_ATTR_MALLOC XML_ATTR_ALLOC_SIZE ( 2 ) XML_MemMalloc ( XML_Parser parser , size_t size )
@@ -885,7 +887,7 @@ XMLPARSEAPI ( void * ) XML_ATTR_MALLOC XML_ATTR_ALLOC_SIZE ( 2 ) XML_MemMalloc (
 
 **Native result:** `void * XML_ATTR_MALLOC XML_ATTR_ALLOC_SIZE ( 2 )`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `XML_MemMalloc`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [expat.h:1020](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1020)
 
@@ -897,11 +899,11 @@ XMLPARSEAPI ( void * ) XML_ATTR_MALLOC XML_ATTR_ALLOC_SIZE ( 2 ) XML_MemMalloc (
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `ptr` | `void *` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `ptr` | `@` | — |
+| `size` | `size_t` | — |
 
 ```c
 XMLPARSEAPI ( void * ) XML_ATTR_ALLOC_SIZE ( 3 ) XML_MemRealloc ( XML_Parser parser , void * ptr , size_t size )
@@ -909,7 +911,7 @@ XMLPARSEAPI ( void * ) XML_ATTR_ALLOC_SIZE ( 3 ) XML_MemRealloc ( XML_Parser par
 
 **Native result:** `void * XML_ATTR_ALLOC_SIZE ( 3 )`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `XML_MemRealloc`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [expat.h:1024](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1024)
 
@@ -921,12 +923,12 @@ XMLPARSEAPI ( void * ) XML_ATTR_ALLOC_SIZE ( 3 ) XML_MemRealloc ( XML_Parser par
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `s` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
-| `isFinal` | `int` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `s` | `c.lmx_xlsxio_expat_readonly_char_609f1cc6fb` | — |
+| `len` | `int` | — |
+| `isFinal` | `int` | — |
 
 ```c
 XMLPARSEAPI ( enum XML_Status ) XML_Parse ( XML_Parser parser , const char * s , int len , int isFinal )
@@ -934,10 +936,10 @@ XMLPARSEAPI ( enum XML_Status ) XML_Parse ( XML_Parser parser , const char * s ,
 
 **Native result:** `enum XML_Status`.
 
-**Форма вызова:**
+**Форма вызова [`XML_Parse`](../document.lm2#L61472):**
 
 ```lm2
-document\markup\expat\XML_Parse(parser := input_parser; s := input_s; len := input_len; isFinal := input_isFinal)
+document\markup\expat\XML_Parse(input_parser input_s input_len input_isFinal)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -952,12 +954,12 @@ document\markup\expat\XML_Parse(parser := input_parser; s := input_s; len := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `s` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `isFinal` | `XML_Bool` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `s` | `c.lmx_xlsxio_expat_readonly_char_609f1cc6fb` | — |
+| `len` | `size_t` | — |
+| `isFinal` | `c.XML_Bool` | — |
 
 ```c
 XMLPARSEAPI ( enum XML_Status ) XML_Parse64 ( XML_Parser parser , const char * s , size_t len , XML_Bool isFinal )
@@ -965,10 +967,10 @@ XMLPARSEAPI ( enum XML_Status ) XML_Parse64 ( XML_Parser parser , const char * s
 
 **Native result:** `enum XML_Status`.
 
-**Форма вызова:**
+**Форма вызова [`XML_Parse64`](../document.lm2#L61488):**
 
 ```lm2
-document\markup\expat\XML_Parse64(parser := input_parser; s := input_s; len := input_len; isFinal := input_isFinal)
+document\markup\expat\XML_Parse64(input_parser input_s input_len input_isFinal)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -983,11 +985,11 @@ document\markup\expat\XML_Parse64(parser := input_parser; s := input_s; len := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
-| `isFinal` | `int` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `len` | `int` | — |
+| `isFinal` | `int` | — |
 
 ```c
 XMLPARSEAPI ( enum XML_Status ) XML_ParseBuffer ( XML_Parser parser , int len , int isFinal )
@@ -995,10 +997,10 @@ XMLPARSEAPI ( enum XML_Status ) XML_ParseBuffer ( XML_Parser parser , int len , 
 
 **Native result:** `enum XML_Status`.
 
-**Форма вызова:**
+**Форма вызова [`XML_ParseBuffer`](../document.lm2#L61572):**
 
 ```lm2
-document\markup\expat\XML_ParseBuffer(parser := input_parser; len := input_len; isFinal := input_isFinal)
+document\markup\expat\XML_ParseBuffer(input_parser input_len input_isFinal)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1013,11 +1015,11 @@ document\markup\expat\XML_ParseBuffer(parser := input_parser; len := input_len; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `isFinal` | `XML_Bool` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `len` | `size_t` | — |
+| `isFinal` | `c.XML_Bool` | — |
 
 ```c
 XMLPARSEAPI ( enum XML_Status ) XML_ParseBuffer64 ( XML_Parser parser , size_t len , XML_Bool isFinal )
@@ -1045,10 +1047,10 @@ XMLPARSEAPI ( enum XML_Status ) XML_ParseBuffer64 ( XML_Parser parser , size_t l
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
-**Форма вызова:**
+**Форма вызова [`XML_ParseBuffer64`](../document.lm2#L61665):**
 
 ```lm2
-document\markup\expat\XML_ParseBuffer64(parser := input_parser; len := input_len; isFinal := input_isFinal)
+document\markup\expat\XML_ParseBuffer64(input_parser input_len input_isFinal)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1063,9 +1065,9 @@ document\markup\expat\XML_ParseBuffer64(parser := input_parser; len := input_len
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoding` | `const XML_Char *` | Параметр исходного C-объявления. |
+| `encoding` | `c.lmx_xlsxio_expat_readonly_XML_Char_28caebeeec` | — |
 
 ```c
 XMLPARSEAPI ( XML_Parser ) XML_ParserCreate ( const XML_Char * encoding )
@@ -1093,10 +1095,10 @@ main(void) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
-**Форма вызова:**
+**Форма вызова [`XML_ParserCreate`](../document.lm2#L60976):**
 
 ```lm2
-document\markup\expat\XML_ParserCreate(encoding := input_encoding)
+document\markup\expat\XML_ParserCreate(input_encoding)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1111,10 +1113,10 @@ document\markup\expat\XML_ParserCreate(encoding := input_encoding)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoding` | `const XML_Char *` | Параметр исходного C-объявления. |
-| `namespaceSeparator` | `XML_Char` | Параметр исходного C-объявления. |
+| `encoding` | `c.lmx_xlsxio_expat_readonly_XML_Char_28caebeeec` | — |
+| `namespaceSeparator` | `c.XML_Char` | — |
 
 ```c
 XMLPARSEAPI ( XML_Parser ) XML_ParserCreateNS ( const XML_Char * encoding , XML_Char namespaceSeparator )
@@ -1122,10 +1124,10 @@ XMLPARSEAPI ( XML_Parser ) XML_ParserCreateNS ( const XML_Char * encoding , XML_
 
 **Native result:** `XML_Parser`.
 
-**Форма вызова:**
+**Форма вызова [`XML_ParserCreateNS`](../document.lm2#L61677):**
 
 ```lm2
-document\markup\expat\XML_ParserCreateNS(encoding := input_encoding; namespaceSeparator := input_namespaceSeparator)
+document\markup\expat\XML_ParserCreateNS(input_encoding input_namespaceSeparator)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1140,11 +1142,11 @@ document\markup\expat\XML_ParserCreateNS(encoding := input_encoding; namespaceSe
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoding` | `const XML_Char *` | Параметр исходного C-объявления. |
-| `memsuite` | `const XML_Memory_Handling_Suite *` | Параметр исходного C-объявления. |
-| `namespaceSeparator` | `const XML_Char *` | Параметр исходного C-объявления. |
+| `encoding` | `c.lmx_xlsxio_expat_readonly_XML_Char_28caebeeec` | — |
+| `memsuite` | `c.lmx_xlsxio_expat_readonly_XML_Memory_Handling_Suite_a716f4b7ca` | — |
+| `namespaceSeparator` | `c.lmx_xlsxio_expat_readonly_XML_Char_28caebeeec` | — |
 
 ```c
 XMLPARSEAPI ( XML_Parser ) XML_ParserCreate_MM ( const XML_Char * encoding , const XML_Memory_Handling_Suite * memsuite , const XML_Char * namespaceSeparator )
@@ -1152,10 +1154,10 @@ XMLPARSEAPI ( XML_Parser ) XML_ParserCreate_MM ( const XML_Char * encoding , con
 
 **Native result:** `XML_Parser`.
 
-**Форма вызова:**
+**Форма вызова [`XML_ParserCreate_MM`](../document.lm2#L61691):**
 
 ```lm2
-document\markup\expat\XML_ParserCreate_MM(encoding := input_encoding; memsuite := input_memsuite; namespaceSeparator := input_namespaceSeparator)
+document\markup\expat\XML_ParserCreate_MM(input_encoding input_memsuite input_namespaceSeparator)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1170,9 +1172,9 @@ document\markup\expat\XML_ParserCreate_MM(encoding := input_encoding; memsuite :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_ParserFree ( XML_Parser parser )
@@ -1200,10 +1202,10 @@ do {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
-**Форма вызова:**
+**Форма вызова [`XML_ParserFree`](../document.lm2#L60951):**
 
 ```lm2
-document\markup\expat\XML_ParserFree(parser := input_parser)
+document\markup\expat\XML_ParserFree(input_parser)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1218,10 +1220,10 @@ document\markup\expat\XML_ParserFree(parser := input_parser)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `encoding` | `const XML_Char *` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `encoding` | `c.lmx_xlsxio_expat_readonly_XML_Char_28caebeeec` | — |
 
 ```c
 XMLPARSEAPI ( XML_Bool ) XML_ParserReset ( XML_Parser parser , const XML_Char * encoding )
@@ -1229,10 +1231,10 @@ XMLPARSEAPI ( XML_Bool ) XML_ParserReset ( XML_Parser parser , const XML_Char * 
 
 **Native result:** `XML_Bool`.
 
-**Форма вызова:**
+**Форма вызова [`XML_ParserReset`](../document.lm2#L61431):**
 
 ```lm2
-document\markup\expat\XML_ParserReset(parser := input_parser; encoding := input_encoding)
+document\markup\expat\XML_ParserReset(input_parser input_encoding)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1247,9 +1249,9 @@ document\markup\expat\XML_ParserReset(parser := input_parser; encoding := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
 
 ```c
 XMLPARSEAPI ( enum XML_Status ) XML_ResumeParser ( XML_Parser parser )
@@ -1257,10 +1259,10 @@ XMLPARSEAPI ( enum XML_Status ) XML_ResumeParser ( XML_Parser parser )
 
 **Native result:** `enum XML_Status`.
 
-**Форма вызова:**
+**Форма вызова [`XML_ResumeParser`](../document.lm2#L60896):**
 
 ```lm2
-document\markup\expat\XML_ResumeParser(parser := input_parser)
+document\markup\expat\XML_ResumeParser(input_parser)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1275,10 +1277,10 @@ document\markup\expat\XML_ResumeParser(parser := input_parser)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `activationThresholdBytes` | `unsigned long long` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `activationThresholdBytes` | `c.lmx_xlsxio_expat_unsigned_long_long_d4b0a29693` | — |
 
 ```c
 XMLPARSEAPI ( XML_Bool ) XML_SetAllocTrackerActivationThreshold ( XML_Parser parser , unsigned long long activationThresholdBytes )
@@ -1286,10 +1288,10 @@ XMLPARSEAPI ( XML_Bool ) XML_SetAllocTrackerActivationThreshold ( XML_Parser par
 
 **Native result:** `XML_Bool`.
 
-**Форма вызова:**
+**Форма вызова [`XML_SetAllocTrackerActivationThreshold`](../document.lm2#L61512):**
 
 ```lm2
-document\markup\expat\XML_SetAllocTrackerActivationThreshold(parser := input_parser; activationThresholdBytes := input_activationThresholdBytes)
+document\markup\expat\XML_SetAllocTrackerActivationThreshold(input_parser input_activationThresholdBytes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1304,10 +1306,10 @@ document\markup\expat\XML_SetAllocTrackerActivationThreshold(parser := input_par
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `maximumAmplificationFactor` | `float` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `maximumAmplificationFactor` | `float` | — |
 
 ```c
 XMLPARSEAPI ( XML_Bool ) XML_SetAllocTrackerMaximumAmplification ( XML_Parser parser , float maximumAmplificationFactor )
@@ -1315,10 +1317,10 @@ XMLPARSEAPI ( XML_Bool ) XML_SetAllocTrackerMaximumAmplification ( XML_Parser pa
 
 **Native result:** `XML_Bool`.
 
-**Форма вызова:**
+**Форма вызова [`XML_SetAllocTrackerMaximumAmplification`](../document.lm2#L61530):**
 
 ```lm2
-document\markup\expat\XML_SetAllocTrackerMaximumAmplification(parser := input_parser; maximumAmplificationFactor := input_maximumAmplificationFactor)
+document\markup\expat\XML_SetAllocTrackerMaximumAmplification(input_parser input_maximumAmplificationFactor)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1333,10 +1335,10 @@ document\markup\expat\XML_SetAllocTrackerMaximumAmplification(parser := input_pa
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `attdecl` | `XML_AttlistDeclHandler` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `attdecl` | `c.XML_AttlistDeclHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetAttlistDeclHandler ( XML_Parser parser , XML_AttlistDeclHandler attdecl )
@@ -1344,10 +1346,10 @@ XMLPARSEAPI ( void ) XML_SetAttlistDeclHandler ( XML_Parser parser , XML_Attlist
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`XML_SetAttlistDeclHandler`](../document.lm2#L60987):**
 
 ```lm2
-document\markup\expat\XML_SetAttlistDeclHandler(parser := input_parser; attdecl := input_attdecl)
+document\markup\expat\XML_SetAttlistDeclHandler(input_parser input_attdecl)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1362,10 +1364,10 @@ document\markup\expat\XML_SetAttlistDeclHandler(parser := input_parser; attdecl 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `base` | `const XML_Char *` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `base` | `c.lmx_xlsxio_expat_readonly_XML_Char_28caebeeec` | — |
 
 ```c
 XMLPARSEAPI ( enum XML_Status ) XML_SetBase ( XML_Parser parser , const XML_Char * base )
@@ -1373,10 +1375,10 @@ XMLPARSEAPI ( enum XML_Status ) XML_SetBase ( XML_Parser parser , const XML_Char
 
 **Native result:** `enum XML_Status`.
 
-**Форма вызова:**
+**Форма вызова [`XML_SetBase`](../document.lm2#L61420):**
 
 ```lm2
-document\markup\expat\XML_SetBase(parser := input_parser; base := input_base)
+document\markup\expat\XML_SetBase(input_parser input_base)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1391,10 +1393,10 @@ document\markup\expat\XML_SetBase(parser := input_parser; base := input_base)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `activationThresholdBytes` | `unsigned long long` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `activationThresholdBytes` | `c.lmx_xlsxio_expat_unsigned_long_long_d4b0a29693` | — |
 
 ```c
 XMLPARSEAPI ( XML_Bool ) XML_SetBillionLaughsAttackProtectionActivationThreshold ( XML_Parser parser , unsigned long long activationThresholdBytes )
@@ -1402,10 +1404,10 @@ XMLPARSEAPI ( XML_Bool ) XML_SetBillionLaughsAttackProtectionActivationThreshold
 
 **Native result:** `XML_Bool`.
 
-**Форма вызова:**
+**Форма вызова [`XML_SetBillionLaughsAttackProtectionActivationThreshold`](../document.lm2#L61518):**
 
 ```lm2
-document\markup\expat\XML_SetBillionLaughsAttackProtectionActivationThreshold(parser := input_parser; activationThresholdBytes := input_activationThresholdBytes)
+document\markup\expat\XML_SetBillionLaughsAttackProtectionActivationThreshold(input_parser input_activationThresholdBytes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1420,10 +1422,10 @@ document\markup\expat\XML_SetBillionLaughsAttackProtectionActivationThreshold(pa
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `maximumAmplificationFactor` | `float` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `maximumAmplificationFactor` | `float` | — |
 
 ```c
 XMLPARSEAPI ( XML_Bool ) XML_SetBillionLaughsAttackProtectionMaximumAmplification ( XML_Parser parser , float maximumAmplificationFactor )
@@ -1431,10 +1433,10 @@ XMLPARSEAPI ( XML_Bool ) XML_SetBillionLaughsAttackProtectionMaximumAmplificatio
 
 **Native result:** `XML_Bool`.
 
-**Форма вызова:**
+**Форма вызова [`XML_SetBillionLaughsAttackProtectionMaximumAmplification`](../document.lm2#L61536):**
 
 ```lm2
-document\markup\expat\XML_SetBillionLaughsAttackProtectionMaximumAmplification(parser := input_parser; maximumAmplificationFactor := input_maximumAmplificationFactor)
+document\markup\expat\XML_SetBillionLaughsAttackProtectionMaximumAmplification(input_parser input_maximumAmplificationFactor)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1449,11 +1451,11 @@ document\markup\expat\XML_SetBillionLaughsAttackProtectionMaximumAmplification(p
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `start` | `XML_StartCdataSectionHandler` | Параметр исходного C-объявления. |
-| `end` | `XML_EndCdataSectionHandler` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `start` | `c.XML_StartCdataSectionHandler` | — |
+| `end` | `c.XML_EndCdataSectionHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetCdataSectionHandler ( XML_Parser parser , XML_StartCdataSectionHandler start , XML_EndCdataSectionHandler end )
@@ -1461,10 +1463,10 @@ XMLPARSEAPI ( void ) XML_SetCdataSectionHandler ( XML_Parser parser , XML_StartC
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`XML_SetCdataSectionHandler`](../document.lm2#L61205):**
 
 ```lm2
-document\markup\expat\XML_SetCdataSectionHandler(parser := input_parser; start := input_start; end := input_end)
+document\markup\expat\XML_SetCdataSectionHandler(input_parser input_start input_end)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1479,10 +1481,10 @@ document\markup\expat\XML_SetCdataSectionHandler(parser := input_parser; start :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `handler` | `XML_CharacterDataHandler` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `handler` | `c.XML_CharacterDataHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetCharacterDataHandler ( XML_Parser parser , XML_CharacterDataHandler handler )
@@ -1490,10 +1492,10 @@ XMLPARSEAPI ( void ) XML_SetCharacterDataHandler ( XML_Parser parser , XML_Chara
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`XML_SetCharacterDataHandler`](../document.lm2#L61032):**
 
 ```lm2
-document\markup\expat\XML_SetCharacterDataHandler(parser := input_parser; handler := input_handler)
+document\markup\expat\XML_SetCharacterDataHandler(input_parser input_handler)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1508,10 +1510,10 @@ document\markup\expat\XML_SetCharacterDataHandler(parser := input_parser; handle
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `handler` | `XML_CommentHandler` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `handler` | `c.XML_CommentHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetCommentHandler ( XML_Parser parser , XML_CommentHandler handler )
@@ -1519,10 +1521,10 @@ XMLPARSEAPI ( void ) XML_SetCommentHandler ( XML_Parser parser , XML_CommentHand
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`XML_SetCommentHandler`](../document.lm2#L61043):**
 
 ```lm2
-document\markup\expat\XML_SetCommentHandler(parser := input_parser; handler := input_handler)
+document\markup\expat\XML_SetCommentHandler(input_parser input_handler)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1537,10 +1539,10 @@ document\markup\expat\XML_SetCommentHandler(parser := input_parser; handler := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `handler` | `XML_DefaultHandler` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `handler` | `c.XML_DefaultHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetDefaultHandler ( XML_Parser parser , XML_DefaultHandler handler )
@@ -1548,10 +1550,10 @@ XMLPARSEAPI ( void ) XML_SetDefaultHandler ( XML_Parser parser , XML_DefaultHand
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`XML_SetDefaultHandler`](../document.lm2#L61054):**
 
 ```lm2
-document\markup\expat\XML_SetDefaultHandler(parser := input_parser; handler := input_handler)
+document\markup\expat\XML_SetDefaultHandler(input_parser input_handler)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1566,10 +1568,10 @@ document\markup\expat\XML_SetDefaultHandler(parser := input_parser; handler := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `handler` | `XML_DefaultHandler` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `handler` | `c.XML_DefaultHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetDefaultHandlerExpand ( XML_Parser parser , XML_DefaultHandler handler )
@@ -1577,10 +1579,10 @@ XMLPARSEAPI ( void ) XML_SetDefaultHandlerExpand ( XML_Parser parser , XML_Defau
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`XML_SetDefaultHandlerExpand`](../document.lm2#L61060):**
 
 ```lm2
-document\markup\expat\XML_SetDefaultHandlerExpand(parser := input_parser; handler := input_handler)
+document\markup\expat\XML_SetDefaultHandlerExpand(input_parser input_handler)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1595,11 +1597,11 @@ document\markup\expat\XML_SetDefaultHandlerExpand(parser := input_parser; handle
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `start` | `XML_StartDoctypeDeclHandler` | Параметр исходного C-объявления. |
-| `end` | `XML_EndDoctypeDeclHandler` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `start` | `c.XML_StartDoctypeDeclHandler` | — |
+| `end` | `c.XML_EndDoctypeDeclHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetDoctypeDeclHandler ( XML_Parser parser , XML_StartDoctypeDeclHandler start , XML_EndDoctypeDeclHandler end )
@@ -1607,10 +1609,10 @@ XMLPARSEAPI ( void ) XML_SetDoctypeDeclHandler ( XML_Parser parser , XML_StartDo
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`XML_SetDoctypeDeclHandler`](../document.lm2#L61229):**
 
 ```lm2
-document\markup\expat\XML_SetDoctypeDeclHandler(parser := input_parser; start := input_start; end := input_end)
+document\markup\expat\XML_SetDoctypeDeclHandler(input_parser input_start input_end)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1625,10 +1627,10 @@ document\markup\expat\XML_SetDoctypeDeclHandler(parser := input_parser; start :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `eldecl` | `XML_ElementDeclHandler` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `eldecl` | `c.XML_ElementDeclHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetElementDeclHandler ( XML_Parser parser , XML_ElementDeclHandler eldecl )
@@ -1656,10 +1658,10 @@ do {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
-**Форма вызова:**
+**Форма вызова [`XML_SetElementDeclHandler`](../document.lm2#L61071):**
 
 ```lm2
-document\markup\expat\XML_SetElementDeclHandler(parser := input_parser; eldecl := input_eldecl)
+document\markup\expat\XML_SetElementDeclHandler(input_parser input_eldecl)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1674,11 +1676,11 @@ document\markup\expat\XML_SetElementDeclHandler(parser := input_parser; eldecl :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `start` | `XML_StartElementHandler` | Параметр исходного C-объявления. |
-| `end` | `XML_EndElementHandler` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `start` | `c.XML_StartElementHandler` | — |
+| `end` | `c.XML_EndElementHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetElementHandler ( XML_Parser parser , XML_StartElementHandler start , XML_EndElementHandler end )
@@ -1706,10 +1708,10 @@ do {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
-**Форма вызова:**
+**Форма вызова [`XML_SetElementHandler`](../document.lm2#L61253):**
 
 ```lm2
-document\markup\expat\XML_SetElementHandler(parser := input_parser; start := input_start; end := input_end)
+document\markup\expat\XML_SetElementHandler(input_parser input_start input_end)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1724,10 +1726,10 @@ document\markup\expat\XML_SetElementHandler(parser := input_parser; start := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `encoding` | `const XML_Char *` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `encoding` | `c.lmx_xlsxio_expat_readonly_XML_Char_28caebeeec` | — |
 
 ```c
 XMLPARSEAPI ( enum XML_Status ) XML_SetEncoding ( XML_Parser parser , const XML_Char * encoding )
@@ -1735,10 +1737,10 @@ XMLPARSEAPI ( enum XML_Status ) XML_SetEncoding ( XML_Parser parser , const XML_
 
 **Native result:** `enum XML_Status`.
 
-**Форма вызова:**
+**Форма вызова [`XML_SetEncoding`](../document.lm2#L61442):**
 
 ```lm2
-document\markup\expat\XML_SetEncoding(parser := input_parser; encoding := input_encoding)
+document\markup\expat\XML_SetEncoding(input_parser input_encoding)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1753,10 +1755,10 @@ document\markup\expat\XML_SetEncoding(parser := input_parser; encoding := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `end` | `XML_EndCdataSectionHandler` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `end` | `c.XML_EndCdataSectionHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetEndCdataSectionHandler ( XML_Parser parser , XML_EndCdataSectionHandler end )
@@ -1764,10 +1766,10 @@ XMLPARSEAPI ( void ) XML_SetEndCdataSectionHandler ( XML_Parser parser , XML_End
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`XML_SetEndCdataSectionHandler`](../document.lm2#L61082):**
 
 ```lm2
-document\markup\expat\XML_SetEndCdataSectionHandler(parser := input_parser; end := input_end)
+document\markup\expat\XML_SetEndCdataSectionHandler(input_parser input_end)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1782,10 +1784,10 @@ document\markup\expat\XML_SetEndCdataSectionHandler(parser := input_parser; end 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `end` | `XML_EndDoctypeDeclHandler` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `end` | `c.XML_EndDoctypeDeclHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetEndDoctypeDeclHandler ( XML_Parser parser , XML_EndDoctypeDeclHandler end )
@@ -1793,10 +1795,10 @@ XMLPARSEAPI ( void ) XML_SetEndDoctypeDeclHandler ( XML_Parser parser , XML_EndD
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`XML_SetEndDoctypeDeclHandler`](../document.lm2#L61093):**
 
 ```lm2
-document\markup\expat\XML_SetEndDoctypeDeclHandler(parser := input_parser; end := input_end)
+document\markup\expat\XML_SetEndDoctypeDeclHandler(input_parser input_end)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1811,10 +1813,10 @@ document\markup\expat\XML_SetEndDoctypeDeclHandler(parser := input_parser; end :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `handler` | `XML_EndElementHandler` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `handler` | `c.XML_EndElementHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetEndElementHandler ( XML_Parser parser , XML_EndElementHandler handler )
@@ -1822,10 +1824,10 @@ XMLPARSEAPI ( void ) XML_SetEndElementHandler ( XML_Parser parser , XML_EndEleme
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`XML_SetEndElementHandler`](../document.lm2#L61104):**
 
 ```lm2
-document\markup\expat\XML_SetEndElementHandler(parser := input_parser; handler := input_handler)
+document\markup\expat\XML_SetEndElementHandler(input_parser input_handler)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1840,10 +1842,10 @@ document\markup\expat\XML_SetEndElementHandler(parser := input_parser; handler :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `end` | `XML_EndNamespaceDeclHandler` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `end` | `c.XML_EndNamespaceDeclHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetEndNamespaceDeclHandler ( XML_Parser parser , XML_EndNamespaceDeclHandler end )
@@ -1851,10 +1853,10 @@ XMLPARSEAPI ( void ) XML_SetEndNamespaceDeclHandler ( XML_Parser parser , XML_En
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`XML_SetEndNamespaceDeclHandler`](../document.lm2#L61115):**
 
 ```lm2
-document\markup\expat\XML_SetEndNamespaceDeclHandler(parser := input_parser; end := input_end)
+document\markup\expat\XML_SetEndNamespaceDeclHandler(input_parser input_end)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1869,10 +1871,10 @@ document\markup\expat\XML_SetEndNamespaceDeclHandler(parser := input_parser; end
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `handler` | `XML_EntityDeclHandler` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `handler` | `c.XML_EntityDeclHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetEntityDeclHandler ( XML_Parser parser , XML_EntityDeclHandler handler )
@@ -1880,10 +1882,10 @@ XMLPARSEAPI ( void ) XML_SetEntityDeclHandler ( XML_Parser parser , XML_EntityDe
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`XML_SetEntityDeclHandler`](../document.lm2#L61126):**
 
 ```lm2
-document\markup\expat\XML_SetEntityDeclHandler(parser := input_parser; handler := input_handler)
+document\markup\expat\XML_SetEntityDeclHandler(input_parser input_handler)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1898,10 +1900,10 @@ document\markup\expat\XML_SetEntityDeclHandler(parser := input_parser; handler :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `handler` | `XML_ExternalEntityRefHandler` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `handler` | `c.XML_ExternalEntityRefHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetExternalEntityRefHandler ( XML_Parser parser , XML_ExternalEntityRefHandler handler )
@@ -1909,10 +1911,10 @@ XMLPARSEAPI ( void ) XML_SetExternalEntityRefHandler ( XML_Parser parser , XML_E
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`XML_SetExternalEntityRefHandler`](../document.lm2#L61137):**
 
 ```lm2
-document\markup\expat\XML_SetExternalEntityRefHandler(parser := input_parser; handler := input_handler)
+document\markup\expat\XML_SetExternalEntityRefHandler(input_parser input_handler)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1927,10 +1929,10 @@ document\markup\expat\XML_SetExternalEntityRefHandler(parser := input_parser; ha
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `arg` | `void *` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `arg` | `@` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetExternalEntityRefHandlerArg ( XML_Parser parser , void * arg )
@@ -1938,10 +1940,10 @@ XMLPARSEAPI ( void ) XML_SetExternalEntityRefHandlerArg ( XML_Parser parser , vo
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`XML_SetExternalEntityRefHandlerArg`](../document.lm2#L61583):**
 
 ```lm2
-document\markup\expat\XML_SetExternalEntityRefHandlerArg(parser := input_parser; arg := input_arg)
+document\markup\expat\XML_SetExternalEntityRefHandlerArg(input_parser input_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1956,10 +1958,10 @@ document\markup\expat\XML_SetExternalEntityRefHandlerArg(parser := input_parser;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `hash_salt` | `unsigned long` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `hash_salt` | `c.lmx_xlsxio_expat_unsigned_long_4416a2cdef` | — |
 
 ```c
 XML_ATTR_DEPRECATED ( "please use XML_SetHashSalt16Bytes instead" ) XMLPARSEAPI ( int ) XML_SetHashSalt ( XML_Parser parser , unsigned long hash_salt )
@@ -1969,7 +1971,7 @@ XML_ATTR_DEPRECATED ( "please use XML_SetHashSalt16Bytes instead" ) XMLPARSEAPI 
 
 **Native result:** `XML_ATTR_DEPRECATED ( "please use XML_SetHashSalt16Bytes instead" ) int`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `XML_SetHashSalt`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [xmlparse.c:2309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/xmlparse.c#L2309) · [expat.h:934](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L934)
 
@@ -1979,10 +1981,10 @@ XML_ATTR_DEPRECATED ( "please use XML_SetHashSalt16Bytes instead" ) XMLPARSEAPI 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `entropy` | `const uint8_t [ 16 ]` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `entropy` | `c.lmx_xlsxio_expat_readonly_uint8_t_16_55a86d3732` | — |
 
 ```c
 XMLPARSEAPI ( XML_Bool ) XML_SetHashSalt16Bytes ( XML_Parser parser , const uint8_t entropy [ 16 ] )
@@ -1990,10 +1992,10 @@ XMLPARSEAPI ( XML_Bool ) XML_SetHashSalt16Bytes ( XML_Parser parser , const uint
 
 **Native result:** `XML_Bool`.
 
-**Форма вызова:**
+**Форма вызова [`XML_SetHashSalt16Bytes`](../document.lm2#L61500):**
 
 ```lm2
-document\markup\expat\XML_SetHashSalt16Bytes(parser := input_parser; entropy := input_entropy)
+document\markup\expat\XML_SetHashSalt16Bytes(input_parser input_entropy)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2008,11 +2010,11 @@ document\markup\expat\XML_SetHashSalt16Bytes(parser := input_parser; entropy := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `start` | `XML_StartNamespaceDeclHandler` | Параметр исходного C-объявления. |
-| `end` | `XML_EndNamespaceDeclHandler` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `start` | `c.XML_StartNamespaceDeclHandler` | — |
+| `end` | `c.XML_EndNamespaceDeclHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetNamespaceDeclHandler ( XML_Parser parser , XML_StartNamespaceDeclHandler start , XML_EndNamespaceDeclHandler end )
@@ -2020,10 +2022,10 @@ XMLPARSEAPI ( void ) XML_SetNamespaceDeclHandler ( XML_Parser parser , XML_Start
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`XML_SetNamespaceDeclHandler`](../document.lm2#L61277):**
 
 ```lm2
-document\markup\expat\XML_SetNamespaceDeclHandler(parser := input_parser; start := input_start; end := input_end)
+document\markup\expat\XML_SetNamespaceDeclHandler(input_parser input_start input_end)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2038,10 +2040,10 @@ document\markup\expat\XML_SetNamespaceDeclHandler(parser := input_parser; start 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `handler` | `XML_NotStandaloneHandler` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `handler` | `c.XML_NotStandaloneHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetNotStandaloneHandler ( XML_Parser parser , XML_NotStandaloneHandler handler )
@@ -2049,10 +2051,10 @@ XMLPARSEAPI ( void ) XML_SetNotStandaloneHandler ( XML_Parser parser , XML_NotSt
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`XML_SetNotStandaloneHandler`](../document.lm2#L61148):**
 
 ```lm2
-document\markup\expat\XML_SetNotStandaloneHandler(parser := input_parser; handler := input_handler)
+document\markup\expat\XML_SetNotStandaloneHandler(input_parser input_handler)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2067,10 +2069,10 @@ document\markup\expat\XML_SetNotStandaloneHandler(parser := input_parser; handle
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `handler` | `XML_NotationDeclHandler` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `handler` | `c.XML_NotationDeclHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetNotationDeclHandler ( XML_Parser parser , XML_NotationDeclHandler handler )
@@ -2078,10 +2080,10 @@ XMLPARSEAPI ( void ) XML_SetNotationDeclHandler ( XML_Parser parser , XML_Notati
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`XML_SetNotationDeclHandler`](../document.lm2#L61159):**
 
 ```lm2
-document\markup\expat\XML_SetNotationDeclHandler(parser := input_parser; handler := input_handler)
+document\markup\expat\XML_SetNotationDeclHandler(input_parser input_handler)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2096,10 +2098,10 @@ document\markup\expat\XML_SetNotationDeclHandler(parser := input_parser; handler
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `parsing` | `enum XML_ParamEntityParsing` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `parsing` | `c.lmx_xlsxio_expat_enum_XML_ParamEntityParsing_186bd9cafd` | — |
 
 ```c
 XMLPARSEAPI ( int ) XML_SetParamEntityParsing ( XML_Parser parser , enum XML_ParamEntityParsing parsing )
@@ -2107,10 +2109,10 @@ XMLPARSEAPI ( int ) XML_SetParamEntityParsing ( XML_Parser parser , enum XML_Par
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`XML_SetParamEntityParsing`](../document.lm2#L61324):**
 
 ```lm2
-document\markup\expat\XML_SetParamEntityParsing(parser := input_parser; parsing := input_parsing)
+document\markup\expat\XML_SetParamEntityParsing(input_parser input_parsing)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2125,10 +2127,10 @@ document\markup\expat\XML_SetParamEntityParsing(parser := input_parser; parsing 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `handler` | `XML_ProcessingInstructionHandler` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `handler` | `c.XML_ProcessingInstructionHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetProcessingInstructionHandler ( XML_Parser parser , XML_ProcessingInstructionHandler handler )
@@ -2136,10 +2138,10 @@ XMLPARSEAPI ( void ) XML_SetProcessingInstructionHandler ( XML_Parser parser , X
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`XML_SetProcessingInstructionHandler`](../document.lm2#L61170):**
 
 ```lm2
-document\markup\expat\XML_SetProcessingInstructionHandler(parser := input_parser; handler := input_handler)
+document\markup\expat\XML_SetProcessingInstructionHandler(input_parser input_handler)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2154,11 +2156,11 @@ document\markup\expat\XML_SetProcessingInstructionHandler(parser := input_parser
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `property` | `enum XML_Parser_Property` | Параметр исходного C-объявления. |
-| `value` | `XML_Bool` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `property` | `c.lmx_xlsxio_expat_enum_XML_Parser_Property_d77c8264ec` | — |
+| `value` | `c.XML_Bool` | — |
 
 ```c
 XMLPARSEAPI ( enum XML_Prop_Error ) XML_SetPropertyBool ( XML_Parser parser , enum XML_Parser_Property property , XML_Bool value )
@@ -2166,10 +2168,10 @@ XMLPARSEAPI ( enum XML_Prop_Error ) XML_SetPropertyBool ( XML_Parser parser , en
 
 **Native result:** `enum XML_Prop_Error`.
 
-**Форма вызова:**
+**Форма вызова [`XML_SetPropertyBool`](../document.lm2#L61338):**
 
 ```lm2
-document\markup\expat\XML_SetPropertyBool(parser := input_parser; property := input_property; value := input_value)
+document\markup\expat\XML_SetPropertyBool(input_parser input_property input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2184,11 +2186,11 @@ document\markup\expat\XML_SetPropertyBool(parser := input_parser; property := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `property` | `enum XML_Parser_Property` | Параметр исходного C-объявления. |
-| `value` | `double` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `property` | `c.lmx_xlsxio_expat_enum_XML_Parser_Property_d77c8264ec` | — |
+| `value` | `double` | — |
 
 ```c
 XMLPARSEAPI ( enum XML_Prop_Error ) XML_SetPropertyDouble ( XML_Parser parser , enum XML_Parser_Property property , double value )
@@ -2196,10 +2198,10 @@ XMLPARSEAPI ( enum XML_Prop_Error ) XML_SetPropertyDouble ( XML_Parser parser , 
 
 **Native result:** `enum XML_Prop_Error`.
 
-**Форма вызова:**
+**Форма вызова [`XML_SetPropertyDouble`](../document.lm2#L61366):**
 
 ```lm2
-document\markup\expat\XML_SetPropertyDouble(parser := input_parser; property := input_property; value := input_value)
+document\markup\expat\XML_SetPropertyDouble(input_parser input_property input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2214,11 +2216,11 @@ document\markup\expat\XML_SetPropertyDouble(parser := input_parser; property := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `property` | `enum XML_Parser_Property` | Параметр исходного C-объявления. |
-| `value` | `uint64_t` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `property` | `c.lmx_xlsxio_expat_enum_XML_Parser_Property_d77c8264ec` | — |
+| `value` | `c.uint64_t` | — |
 
 ```c
 XMLPARSEAPI ( enum XML_Prop_Error ) XML_SetPropertyUInt64 ( XML_Parser parser , enum XML_Parser_Property property , uint64_t value )
@@ -2226,10 +2228,10 @@ XMLPARSEAPI ( enum XML_Prop_Error ) XML_SetPropertyUInt64 ( XML_Parser parser , 
 
 **Native result:** `enum XML_Prop_Error`.
 
-**Форма вызова:**
+**Форма вызова [`XML_SetPropertyUInt64`](../document.lm2#L61352):**
 
 ```lm2
-document\markup\expat\XML_SetPropertyUInt64(parser := input_parser; property := input_property; value := input_value)
+document\markup\expat\XML_SetPropertyUInt64(input_parser input_property input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2244,10 +2246,10 @@ document\markup\expat\XML_SetPropertyUInt64(parser := input_parser; property := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `enabled` | `XML_Bool` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `enabled` | `c.XML_Bool` | — |
 
 ```c
 XMLPARSEAPI ( XML_Bool ) XML_SetReparseDeferralEnabled ( XML_Parser parser , XML_Bool enabled )
@@ -2255,10 +2257,10 @@ XMLPARSEAPI ( XML_Bool ) XML_SetReparseDeferralEnabled ( XML_Parser parser , XML
 
 **Native result:** `XML_Bool`.
 
-**Форма вызова:**
+**Форма вызова [`XML_SetReparseDeferralEnabled`](../document.lm2#L60999):**
 
 ```lm2
-document\markup\expat\XML_SetReparseDeferralEnabled(parser := input_parser; enabled := input_enabled)
+document\markup\expat\XML_SetReparseDeferralEnabled(input_parser input_enabled)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2273,10 +2275,10 @@ document\markup\expat\XML_SetReparseDeferralEnabled(parser := input_parser; enab
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `do_nst` | `int` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `do_nst` | `int` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetReturnNSTriplet ( XML_Parser parser , int do_nst )
@@ -2284,10 +2286,10 @@ XMLPARSEAPI ( void ) XML_SetReturnNSTriplet ( XML_Parser parser , int do_nst )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`XML_SetReturnNSTriplet`](../document.lm2#L61547):**
 
 ```lm2
-document\markup\expat\XML_SetReturnNSTriplet(parser := input_parser; do_nst := input_do_nst)
+document\markup\expat\XML_SetReturnNSTriplet(input_parser input_do_nst)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2302,10 +2304,10 @@ document\markup\expat\XML_SetReturnNSTriplet(parser := input_parser; do_nst := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `handler` | `XML_SkippedEntityHandler` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `handler` | `c.XML_SkippedEntityHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetSkippedEntityHandler ( XML_Parser parser , XML_SkippedEntityHandler handler )
@@ -2313,10 +2315,10 @@ XMLPARSEAPI ( void ) XML_SetSkippedEntityHandler ( XML_Parser parser , XML_Skipp
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`XML_SetSkippedEntityHandler`](../document.lm2#L61181):**
 
 ```lm2
-document\markup\expat\XML_SetSkippedEntityHandler(parser := input_parser; handler := input_handler)
+document\markup\expat\XML_SetSkippedEntityHandler(input_parser input_handler)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2331,10 +2333,10 @@ document\markup\expat\XML_SetSkippedEntityHandler(parser := input_parser; handle
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `start` | `XML_StartCdataSectionHandler` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `start` | `c.XML_StartCdataSectionHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetStartCdataSectionHandler ( XML_Parser parser , XML_StartCdataSectionHandler start )
@@ -2342,10 +2344,10 @@ XMLPARSEAPI ( void ) XML_SetStartCdataSectionHandler ( XML_Parser parser , XML_S
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`XML_SetStartCdataSectionHandler`](../document.lm2#L61192):**
 
 ```lm2
-document\markup\expat\XML_SetStartCdataSectionHandler(parser := input_parser; start := input_start)
+document\markup\expat\XML_SetStartCdataSectionHandler(input_parser input_start)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2360,10 +2362,10 @@ document\markup\expat\XML_SetStartCdataSectionHandler(parser := input_parser; st
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `start` | `XML_StartDoctypeDeclHandler` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `start` | `c.XML_StartDoctypeDeclHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetStartDoctypeDeclHandler ( XML_Parser parser , XML_StartDoctypeDeclHandler start )
@@ -2371,10 +2373,10 @@ XMLPARSEAPI ( void ) XML_SetStartDoctypeDeclHandler ( XML_Parser parser , XML_St
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`XML_SetStartDoctypeDeclHandler`](../document.lm2#L61216):**
 
 ```lm2
-document\markup\expat\XML_SetStartDoctypeDeclHandler(parser := input_parser; start := input_start)
+document\markup\expat\XML_SetStartDoctypeDeclHandler(input_parser input_start)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2389,10 +2391,10 @@ document\markup\expat\XML_SetStartDoctypeDeclHandler(parser := input_parser; sta
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `handler` | `XML_StartElementHandler` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `handler` | `c.XML_StartElementHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetStartElementHandler ( XML_Parser parser , XML_StartElementHandler handler )
@@ -2400,10 +2402,10 @@ XMLPARSEAPI ( void ) XML_SetStartElementHandler ( XML_Parser parser , XML_StartE
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`XML_SetStartElementHandler`](../document.lm2#L61240):**
 
 ```lm2
-document\markup\expat\XML_SetStartElementHandler(parser := input_parser; handler := input_handler)
+document\markup\expat\XML_SetStartElementHandler(input_parser input_handler)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2418,10 +2420,10 @@ document\markup\expat\XML_SetStartElementHandler(parser := input_parser; handler
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `start` | `XML_StartNamespaceDeclHandler` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `start` | `c.XML_StartNamespaceDeclHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetStartNamespaceDeclHandler ( XML_Parser parser , XML_StartNamespaceDeclHandler start )
@@ -2429,10 +2431,10 @@ XMLPARSEAPI ( void ) XML_SetStartNamespaceDeclHandler ( XML_Parser parser , XML_
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`XML_SetStartNamespaceDeclHandler`](../document.lm2#L61264):**
 
 ```lm2
-document\markup\expat\XML_SetStartNamespaceDeclHandler(parser := input_parser; start := input_start)
+document\markup\expat\XML_SetStartNamespaceDeclHandler(input_parser input_start)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2447,11 +2449,11 @@ document\markup\expat\XML_SetStartNamespaceDeclHandler(parser := input_parser; s
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `handler` | `XML_UnknownEncodingHandler` | Параметр исходного C-объявления. |
-| `encodingHandlerData` | `void *` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `handler` | `c.XML_UnknownEncodingHandler` | — |
+| `encodingHandlerData` | `@` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetUnknownEncodingHandler ( XML_Parser parser , XML_UnknownEncodingHandler handler , void * encodingHandlerData )
@@ -2459,10 +2461,10 @@ XMLPARSEAPI ( void ) XML_SetUnknownEncodingHandler ( XML_Parser parser , XML_Unk
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`XML_SetUnknownEncodingHandler`](../document.lm2#L61290):**
 
 ```lm2
-document\markup\expat\XML_SetUnknownEncodingHandler(parser := input_parser; handler := input_handler; encodingHandlerData := input_encodingHandlerData)
+document\markup\expat\XML_SetUnknownEncodingHandler(input_parser input_handler input_encodingHandlerData)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2477,10 +2479,10 @@ document\markup\expat\XML_SetUnknownEncodingHandler(parser := input_parser; hand
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `handler` | `XML_UnparsedEntityDeclHandler` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `handler` | `c.XML_UnparsedEntityDeclHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetUnparsedEntityDeclHandler ( XML_Parser parser , XML_UnparsedEntityDeclHandler handler )
@@ -2488,10 +2490,10 @@ XMLPARSEAPI ( void ) XML_SetUnparsedEntityDeclHandler ( XML_Parser parser , XML_
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`XML_SetUnparsedEntityDeclHandler`](../document.lm2#L61301):**
 
 ```lm2
-document\markup\expat\XML_SetUnparsedEntityDeclHandler(parser := input_parser; handler := input_handler)
+document\markup\expat\XML_SetUnparsedEntityDeclHandler(input_parser input_handler)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2506,10 +2508,10 @@ document\markup\expat\XML_SetUnparsedEntityDeclHandler(parser := input_parser; h
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `userData` | `void *` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `userData` | `@` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetUserData ( XML_Parser parser , void * userData )
@@ -2537,10 +2539,10 @@ do {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
-**Форма вызова:**
+**Форма вызова [`XML_SetUserData`](../document.lm2#L61603):**
 
 ```lm2
-document\markup\expat\XML_SetUserData(parser := input_parser; userData := input_userData)
+document\markup\expat\XML_SetUserData(input_parser input_userData)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2555,10 +2557,10 @@ document\markup\expat\XML_SetUserData(parser := input_parser; userData := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `xmldecl` | `XML_XmlDeclHandler` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `xmldecl` | `c.XML_XmlDeclHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetXmlDeclHandler ( XML_Parser parser , XML_XmlDeclHandler xmldecl )
@@ -2566,10 +2568,10 @@ XMLPARSEAPI ( void ) XML_SetXmlDeclHandler ( XML_Parser parser , XML_XmlDeclHand
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`XML_SetXmlDeclHandler`](../document.lm2#L61312):**
 
 ```lm2
-document\markup\expat\XML_SetXmlDeclHandler(parser := input_parser; xmldecl := input_xmldecl)
+document\markup\expat\XML_SetXmlDeclHandler(input_parser input_xmldecl)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2584,10 +2586,10 @@ document\markup\expat\XML_SetXmlDeclHandler(parser := input_parser; xmldecl := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `resumable` | `XML_Bool` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `resumable` | `c.XML_Bool` | — |
 
 ```c
 XMLPARSEAPI ( enum XML_Status ) XML_StopParser ( XML_Parser parser , XML_Bool resumable )
@@ -2615,10 +2617,10 @@ main(void) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
-**Форма вызова:**
+**Форма вызова [`XML_StopParser`](../document.lm2#L61010):**
 
 ```lm2
-document\markup\expat\XML_StopParser(parser := input_parser; resumable := input_resumable)
+document\markup\expat\XML_StopParser(input_parser input_resumable)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2633,10 +2635,10 @@ document\markup\expat\XML_StopParser(parser := input_parser; resumable := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
-| `useDTD` | `XML_Bool` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
+| `useDTD` | `c.XML_Bool` | — |
 
 ```c
 XMLPARSEAPI ( enum XML_Error ) XML_UseForeignDTD ( XML_Parser parser , XML_Bool useDTD )
@@ -2644,10 +2646,10 @@ XMLPARSEAPI ( enum XML_Error ) XML_UseForeignDTD ( XML_Parser parser , XML_Bool 
 
 **Native result:** `enum XML_Error`.
 
-**Форма вызова:**
+**Форма вызова [`XML_UseForeignDTD`](../document.lm2#L61021):**
 
 ```lm2
-document\markup\expat\XML_UseForeignDTD(parser := input_parser; useDTD := input_useDTD)
+document\markup\expat\XML_UseForeignDTD(input_parser input_useDTD)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2662,9 +2664,9 @@ document\markup\expat\XML_UseForeignDTD(parser := input_parser; useDTD := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | Параметр исходного C-объявления. |
+| `parser` | `c.XML_Parser` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_UseParserAsHandlerArg ( XML_Parser parser )
@@ -2672,10 +2674,10 @@ XMLPARSEAPI ( void ) XML_UseParserAsHandlerArg ( XML_Parser parser )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`XML_UseParserAsHandlerArg`](../document.lm2#L60956):**
 
 ```lm2
-document\markup\expat\XML_UseParserAsHandlerArg(parser := input_parser)
+document\markup\expat\XML_UseParserAsHandlerArg(input_parser)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

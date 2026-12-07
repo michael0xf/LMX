@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| netCDF | [Справка](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L63547) | Чтение и запись научных массивов, размерностей, переменных и метаданных. |
+| netCDF | [Справка](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L63551) | Чтение и запись научных массивов, размерностей, переменных и метаданных. |
 
 <a id="purpose-types"></a>
 ## Типы и составные значения
@@ -26,16 +26,16 @@
 | `xtype`, `xtypeid`, `typeidp` | Тип хранимого или передаваемого значения. Аргументы с окончанием p возвращают идентификатор типа там, где метод его создаёт/запрашивает. |
 | `fieldid`, `sizep`, `nfieldsp`, `field_typeid`, `field_typeidp`, `offset`, `offsetp`, `dim_sizes` | Размер compound, номер/тип поля, его байтовое смещение и форма array-поля. Def/insert получает описание, inq возвращает его через соответствующие места. |
 
-- [`document\netcdf\NC_NOTNC4_def_compound`](../../docs/core_catalog/bindings/document.lm2#L71119)
+- [`document\netcdf\NC_NOTNC4_def_compound`](../../docs/core_catalog/bindings/document.lm2#L71123)
 
   Не реализовано для таблицы отправки.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-  **Форма вызова:**
+  **Форма вызова [`NC_NOTNC4_def_compound`](../../docs/core_catalog/bindings/document.lm2#L71123):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_def_compound(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  document\netcdf\netcdf\NC_NOTNC4_def_compound(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -44,16 +44,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_c0529f17f8dc8680).
 
-- [`document\netcdf\NC_NOTNC4_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L65471)
+- [`document\netcdf\NC_NOTNC4_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L65475)
 
   Не реализовано для таблицы отправки.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-  **Форма вызова:**
+  **Форма вызова [`NC_NOTNC4_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L65475):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_compound_field(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7; arg8 := input_arg8)
+  document\netcdf\netcdf\NC_NOTNC4_inq_compound_field(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -62,16 +62,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_3ec35f1c12418fed).
 
-- [`document\netcdf\NC_NOTNC4_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L65286)
+- [`document\netcdf\NC_NOTNC4_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L65290)
 
   Не реализовано для таблицы отправки.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-  **Форма вызова:**
+  **Форма вызова [`NC_NOTNC4_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L65290):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_compound_fieldindex(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  document\netcdf\netcdf\NC_NOTNC4_inq_compound_fieldindex(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -80,12 +80,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_ea5393407a92a016).
 
-- [`document\netcdf\NC_NOTNC4_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L65241)
+- [`document\netcdf\NC_NOTNC4_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L65245)
 
-  **Форма вызова:**
+  **Форма вызова [`NC_NOTNC4_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L65245):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_insert_array_compound(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7)
+  document\netcdf\netcdf\NC_NOTNC4_insert_array_compound(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -94,16 +94,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_09aedf363e5a516b).
 
-- [`document\netcdf\NC_NOTNC4_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L65158)
+- [`document\netcdf\NC_NOTNC4_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L65162)
 
   Не реализовано для таблицы отправки.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-  **Форма вызова:**
+  **Форма вызова [`NC_NOTNC4_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L65162):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_insert_compound(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+  document\netcdf\netcdf\NC_NOTNC4_insert_compound(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -112,7 +112,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_1f5fa5bd082cc381).
 
-- [`document\netcdf\nc_def_compound`](../../docs/core_catalog/bindings/document.lm2#L71151)
+- [`document\netcdf\nc_def_compound`](../../docs/core_catalog/bindings/document.lm2#L71155)
 
   Создайте составной type.
 
@@ -152,11 +152,19 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
+  **Форма вызова [`nc_def_compound`](../../docs/core_catalog/bindings/document.lm2#L71155):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_def_compound(input_ncid input_size input_name input_typeidp)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [dcompound.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dcompound.c#L14) · [netcdf.h:730](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L730)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_fb1b34b00856f485).
 
-- [`document\netcdf\nc_inq_compound`](../../docs/core_catalog/bindings/document.lm2#L65801)
+- [`document\netcdf\nc_inq_compound`](../../docs/core_catalog/bindings/document.lm2#L65805)
 
   Получите имя, размер и количество field в составном type.
 
@@ -166,10 +174,10 @@
   ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
   ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_inq_compound`](../../docs/core_catalog/bindings/document.lm2#L65805):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound(ncid := input_ncid; xtype := input_xtype; name := input_name; sizep := input_sizep; nfieldsp := input_nfieldsp)
+  document\netcdf\netcdf\nc_inq_compound(input_ncid input_xtype input_name input_sizep input_nfieldsp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -178,7 +186,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_02bd18884575dc28).
 
-- [`document\netcdf\nc_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L65497)
+- [`document\netcdf\nc_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L65501)
 
   Учитывая xtype и fieldid, получите всю информацию об этом.
 
@@ -188,10 +196,10 @@
   ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
   ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L65501):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound_field(ncid := input_ncid; xtype := input_xtype; fieldid := input_fieldid; name := input_name; offsetp := input_offsetp; field_typeidp := input_field_typeidp; ndimsp := input_ndimsp; dim_sizesp := input_dim_sizesp)
+  document\netcdf\netcdf\nc_inq_compound_field(input_ncid input_xtype input_fieldid input_name input_offsetp input_field_typeidp input_ndimsp input_dim_sizesp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -200,7 +208,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_2c0a321b6a32f2cb).
 
-- [`document\netcdf\nc_inq_compound_fielddim_sizes`](../../docs/core_catalog/bindings/document.lm2#L65517)
+- [`document\netcdf\nc_inq_compound_fielddim_sizes`](../../docs/core_catalog/bindings/document.lm2#L65521)
 
   Учитывая xtype и fieldid, получите размеры измерений для этого field. Пользователь должен выделить storage для dim_sizes.
 
@@ -210,10 +218,10 @@
   ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
   ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_inq_compound_fielddim_sizes`](../../docs/core_catalog/bindings/document.lm2#L65521):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound_fielddim_sizes(ncid := input_ncid; xtype := input_xtype; fieldid := input_fieldid; dim_sizes := input_dim_sizes)
+  document\netcdf\netcdf\nc_inq_compound_fielddim_sizes(input_ncid input_xtype input_fieldid input_dim_sizes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -222,7 +230,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_dbb5c725bbf61d55).
 
-- [`document\netcdf\nc_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L65304)
+- [`document\netcdf\nc_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L65308)
 
   Учитывая xtype и имя, получите fieldid.
 
@@ -232,10 +240,10 @@
   ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
   ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L65308):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound_fieldindex(ncid := input_ncid; xtype := input_xtype; name := input_name; fieldidp := input_fieldidp)
+  document\netcdf\netcdf\nc_inq_compound_fieldindex(input_ncid input_xtype input_name input_fieldidp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -244,7 +252,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_1932aab50827f7b0).
 
-- [`document\netcdf\nc_inq_compound_fieldname`](../../docs/core_catalog/bindings/document.lm2#L65405)
+- [`document\netcdf\nc_inq_compound_fieldname`](../../docs/core_catalog/bindings/document.lm2#L65409)
 
   Учитывая typeid и fieldid, получите имя.
 
@@ -254,10 +262,10 @@
   ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
   ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_inq_compound_fieldname`](../../docs/core_catalog/bindings/document.lm2#L65409):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound_fieldname(ncid := input_ncid; xtype := input_xtype; fieldid := input_fieldid; name := input_name)
+  document\netcdf\netcdf\nc_inq_compound_fieldname(input_ncid input_xtype input_fieldid input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -266,7 +274,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_284a4a419836baf3).
 
-- [`document\netcdf\nc_inq_compound_fieldndims`](../../docs/core_catalog/bindings/document.lm2#L65535)
+- [`document\netcdf\nc_inq_compound_fieldndims`](../../docs/core_catalog/bindings/document.lm2#L65539)
 
   Учитывая xtype и fieldid, получите количество измерений для этого field (скаляры — 0).
 
@@ -276,10 +284,10 @@
   ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
   ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_inq_compound_fieldndims`](../../docs/core_catalog/bindings/document.lm2#L65539):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound_fieldndims(ncid := input_ncid; xtype := input_xtype; fieldid := input_fieldid; ndimsp := input_ndimsp)
+  document\netcdf\netcdf\nc_inq_compound_fieldndims(input_ncid input_xtype input_fieldid input_ndimsp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -288,7 +296,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_5dd4fa198932f6e2).
 
-- [`document\netcdf\nc_inq_compound_fieldoffset`](../../docs/core_catalog/bindings/document.lm2#L65554)
+- [`document\netcdf\nc_inq_compound_fieldoffset`](../../docs/core_catalog/bindings/document.lm2#L65558)
 
   Учитывая xtype и fieldid, получите offset.
 
@@ -298,10 +306,10 @@
   ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
   ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_inq_compound_fieldoffset`](../../docs/core_catalog/bindings/document.lm2#L65558):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound_fieldoffset(ncid := input_ncid; xtype := input_xtype; fieldid := input_fieldid; offsetp := input_offsetp)
+  document\netcdf\netcdf\nc_inq_compound_fieldoffset(input_ncid input_xtype input_fieldid input_offsetp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -310,7 +318,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_84f872b9aab055e9).
 
-- [`document\netcdf\nc_inq_compound_fieldtype`](../../docs/core_catalog/bindings/document.lm2#L65386)
+- [`document\netcdf\nc_inq_compound_fieldtype`](../../docs/core_catalog/bindings/document.lm2#L65390)
 
   Учитывая xtype и fieldid, получите type этого field.
 
@@ -320,10 +328,10 @@
   ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
   ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_inq_compound_fieldtype`](../../docs/core_catalog/bindings/document.lm2#L65390):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound_fieldtype(ncid := input_ncid; xtype := input_xtype; fieldid := input_fieldid; field_typeidp := input_field_typeidp)
+  document\netcdf\netcdf\nc_inq_compound_fieldtype(input_ncid input_xtype input_fieldid input_field_typeidp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -332,7 +340,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_93b2711016c43f97).
 
-- [`document\netcdf\nc_inq_compound_name`](../../docs/core_catalog/bindings/document.lm2#L65618)
+- [`document\netcdf\nc_inq_compound_name`](../../docs/core_catalog/bindings/document.lm2#L65622)
 
   Получить имя составного type.
 
@@ -342,10 +350,10 @@
   ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
   ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_inq_compound_name`](../../docs/core_catalog/bindings/document.lm2#L65622):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound_name(ncid := input_ncid; xtype := input_xtype; name := input_name)
+  document\netcdf\netcdf\nc_inq_compound_name(input_ncid input_xtype input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -354,7 +362,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_8d039cb798dfd153).
 
-- [`document\netcdf\nc_inq_compound_nfields`](../../docs/core_catalog/bindings/document.lm2#L65818)
+- [`document\netcdf\nc_inq_compound_nfields`](../../docs/core_catalog/bindings/document.lm2#L65822)
 
   Получите количество field в этом составном type.
 
@@ -364,10 +372,10 @@
   ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
   ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_inq_compound_nfields`](../../docs/core_catalog/bindings/document.lm2#L65822):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound_nfields(ncid := input_ncid; xtype := input_xtype; nfieldsp := input_nfieldsp)
+  document\netcdf\netcdf\nc_inq_compound_nfields(input_ncid input_xtype input_nfieldsp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -376,7 +384,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_450c277f1ebd0c3f).
 
-- [`document\netcdf\nc_inq_compound_size`](../../docs/core_catalog/bindings/document.lm2#L65834)
+- [`document\netcdf\nc_inq_compound_size`](../../docs/core_catalog/bindings/document.lm2#L65838)
 
   Получите размер составного type.
 
@@ -386,10 +394,10 @@
   ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
   ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_inq_compound_size`](../../docs/core_catalog/bindings/document.lm2#L65838):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound_size(ncid := input_ncid; xtype := input_xtype; sizep := input_sizep)
+  document\netcdf\netcdf\nc_inq_compound_size(input_ncid input_xtype input_sizep)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -398,7 +406,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_0ca9c5eb5fd63b37).
 
-- [`document\netcdf\nc_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L65268)
+- [`document\netcdf\nc_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L65272)
 
   Вставьте именованный array в составной type.
 
@@ -414,10 +422,10 @@
   ::NC_EPERM Попытка записи в файл, доступный read-only.
   ::NC_ENOTINDEFINE Не в режиме определения.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L65272):**
 
   ```lm2
-  document\netcdf\netcdf\nc_insert_array_compound(ncid := input_ncid; xtype := input_xtype; name := input_name; offset := input_offset; field_typeid := input_field_typeid; ndims := input_ndims; dim_sizes := input_dim_sizes)
+  document\netcdf\netcdf\nc_insert_array_compound(input_ncid input_xtype input_name input_offset input_field_typeid input_ndims input_dim_sizes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -426,7 +434,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_ddb5678aa282b3be).
 
-- [`document\netcdf\nc_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L65180)
+- [`document\netcdf\nc_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L65184)
 
   Вставьте именованное field в составной type.
 
@@ -441,10 +449,10 @@
   ::NC_EPERM Попытка записи в файл, доступный read-only.
   ::NC_ENOTINDEFINE Не в режиме определения.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L65184):**
 
   ```lm2
-  document\netcdf\netcdf\nc_insert_compound(ncid := input_ncid; xtype := input_xtype; name := input_name; offset := input_offset; field_typeid := input_field_typeid)
+  document\netcdf\netcdf\nc_insert_compound(input_ncid input_xtype input_name input_offset input_field_typeid)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -453,12 +461,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_b55ba291b249d9c0).
 
-- [`document\netcdf\ncaux_abort_compound`](../../docs/core_catalog/bindings/document.lm2#L71566)
+- [`document\netcdf\ncaux_abort_compound`](../../docs/core_catalog/bindings/document.lm2#L71570)
 
-  **Форма вызова:**
+  **Форма вызова [`ncaux_abort_compound`](../../docs/core_catalog/bindings/document.lm2#L71570):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_abort_compound(tag := input_tag)
+  document\netcdf\netcdf\ncaux_abort_compound(input_tag)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -467,14 +475,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_3f018a55c4a7a61b).
 
-- [`document\netcdf\ncaux_begin_compound`](../../docs/core_catalog/bindings/document.lm2#L64837)
+- [`document\netcdf\ncaux_begin_compound`](../../docs/core_catalog/bindings/document.lm2#L64841)
 
   Этот код является вариантом кода H5detect.c из HDF5. Автор: Д. Хаймбигнер 10/7/2008
 
-  **Форма вызова:**
+  **Форма вызова [`ncaux_begin_compound`](../../docs/core_catalog/bindings/document.lm2#L64841):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_begin_compound(ncid := input_ncid; name := input_name; alignmode := input_alignmode; tag := input_tag)
+  document\netcdf\netcdf\ncaux_begin_compound(input_ncid input_name input_alignmode input_tag)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -483,12 +491,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_6f1f0a9d2b089e33).
 
-- [`document\netcdf\ncaux_end_compound`](../../docs/core_catalog/bindings/document.lm2#L71256)
+- [`document\netcdf\ncaux_end_compound`](../../docs/core_catalog/bindings/document.lm2#L71260)
 
-  **Форма вызова:**
+  **Форма вызова [`ncaux_end_compound`](../../docs/core_catalog/bindings/document.lm2#L71260):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_end_compound(tag := input_tag; xtypeid := input_xtypeid)
+  document\netcdf\netcdf\ncaux_end_compound(input_tag input_xtypeid)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -506,16 +514,16 @@
 | `xtype`, `typeidp`, `base_typeid`, `base_nc_typep` | Тип хранимого или передаваемого значения. Аргументы с окончанием p возвращают идентификатор типа там, где метод его создаёт/запрашивает. |
 | `value`, `base_typeid`, `base_nc_typep`, `base_sizep`, `num_membersp`, `identifier`, `idx` | Базовый целочисленный тип enum, имя и значение элемента либо его индекс. Запросы отдельно возвращают размер базового типа и число элементов. |
 
-- [`document\netcdf\NC_NOTNC4_def_enum`](../../docs/core_catalog/bindings/document.lm2#L65117)
+- [`document\netcdf\NC_NOTNC4_def_enum`](../../docs/core_catalog/bindings/document.lm2#L65121)
 
   Не реализовано для таблицы отправки.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-  **Форма вызова:**
+  **Форма вызова [`NC_NOTNC4_def_enum`](../../docs/core_catalog/bindings/document.lm2#L65121):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_def_enum(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  document\netcdf\netcdf\NC_NOTNC4_def_enum(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -524,16 +532,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_e38cdd833fbfd494).
 
-- [`document\netcdf\NC_NOTNC4_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L65081)
+- [`document\netcdf\NC_NOTNC4_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L65085)
 
   Не реализовано для таблицы отправки.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-  **Форма вызова:**
+  **Форма вызова [`NC_NOTNC4_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L65085):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_enum_ident(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  document\netcdf\netcdf\NC_NOTNC4_inq_enum_ident(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -542,16 +550,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_297595b3a5ff39cf).
 
-- [`document\netcdf\NC_NOTNC4_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L65425)
+- [`document\netcdf\NC_NOTNC4_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L65429)
 
   Не реализовано для таблицы отправки.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-  **Форма вызова:**
+  **Форма вызова [`NC_NOTNC4_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L65429):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_enum_member(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+  document\netcdf\netcdf\NC_NOTNC4_inq_enum_member(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -560,16 +568,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_b856df72b2e345ec).
 
-- [`document\netcdf\NC_NOTNC4_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L65198)
+- [`document\netcdf\NC_NOTNC4_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L65202)
 
   Не реализовано для таблицы отправки.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-  **Форма вызова:**
+  **Форма вызова [`NC_NOTNC4_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L65202):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_insert_enum(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  document\netcdf\netcdf\NC_NOTNC4_insert_enum(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -578,7 +586,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_904759afdb0b14f5).
 
-- [`document\netcdf\nc_def_enum`](../../docs/core_catalog/bindings/document.lm2#L65138)
+- [`document\netcdf\nc_def_enum`](../../docs/core_catalog/bindings/document.lm2#L65142)
 
   Создайте type перечисления. Укажите базовый type и имя. На данный момент в качестве базовых type принимаются только целые числа.
 
@@ -593,10 +601,10 @@
   ::NC_EPERM Попытка записи в файл, доступный read-only.
   ::NC_ENOTINDEFINE Не в режиме определения.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_def_enum`](../../docs/core_catalog/bindings/document.lm2#L65142):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_enum(ncid := input_ncid; base_typeid := input_base_typeid; name := input_name; typeidp := input_typeidp)
+  document\netcdf\netcdf\nc_def_enum(input_ncid input_base_typeid input_name input_typeidp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -605,7 +613,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_7fb5e3d705f4c8e8).
 
-- [`document\netcdf\nc_inq_enum`](../../docs/core_catalog/bindings/document.lm2#L65642)
+- [`document\netcdf\nc_inq_enum`](../../docs/core_catalog/bindings/document.lm2#L65646)
 
   Получите информацию о type перечисления: его имя, базовый type и количество определенных member.
 
@@ -615,10 +623,10 @@
   ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
   ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_inq_enum`](../../docs/core_catalog/bindings/document.lm2#L65646):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_enum(ncid := input_ncid; xtype := input_xtype; name := input_name; base_nc_typep := input_base_nc_typep; base_sizep := input_base_sizep; num_membersp := input_num_membersp)
+  document\netcdf\netcdf\nc_inq_enum(input_ncid input_xtype input_name input_base_nc_typep input_base_sizep input_num_membersp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -627,7 +635,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_a7eb2eaed65a7fdd).
 
-- [`document\netcdf\nc_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L65099)
+- [`document\netcdf\nc_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L65103)
 
   Если значение равно нулю и соответствующий идентификатор отсутствует, верните _UNDEFINED.
 
@@ -637,10 +645,10 @@
   ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
   ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L65103):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_enum_ident(ncid := input_ncid; xtype := input_xtype; value := input_value; identifier := input_identifier)
+  document\netcdf\netcdf\nc_inq_enum_ident(input_ncid input_xtype input_value input_identifier)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -649,7 +657,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_cfa299fabc452bd3).
 
-- [`document\netcdf\nc_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L65445)
+- [`document\netcdf\nc_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L65449)
 
   Получите информацию об member перечисления: имя и значение. Размер имени будет <= NC_MAX_NAME.
 
@@ -659,10 +667,10 @@
   ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
   ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L65449):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_enum_member(ncid := input_ncid; xtype := input_xtype; idx := input_idx; name := input_name; value := input_value)
+  document\netcdf\netcdf\nc_inq_enum_member(input_ncid input_xtype input_idx input_name input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -671,7 +679,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_49a95f21947059f5).
 
-- [`document\netcdf\nc_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L65219)
+- [`document\netcdf\nc_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L65223)
 
   Вставьте именованное значение в type перечисления. Значение должно соответствовать размеру type перечисления, размер имени должен быть <= NC_MAX_NAME.
 
@@ -686,10 +694,10 @@
   ::NC_EPERM Попытка записи в файл, доступный read-only.
   ::NC_ENOTINDEFINE Не в режиме определения.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L65223):**
 
   ```lm2
-  document\netcdf\netcdf\nc_insert_enum(ncid := input_ncid; xtype := input_xtype; name := input_name; value := input_value)
+  document\netcdf\netcdf\nc_insert_enum(input_ncid input_xtype input_name input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -707,16 +715,16 @@
 | `xtype`, `xtypep`, `base_typeid`, `base_nc_typep` | Тип хранимого или передаваемого значения. Аргументы с окончанием p возвращают идентификатор типа там, где метод его создаёт/запрашивает. |
 | `size`, `sizep`, `vl`, `vlens`, `nelems`, `datum_sizep` | Размер opaque-типа или значения переменной длины. Vl/vlens задаёт одно значение или массив таких значений; nelems — число элементов массива. |
 
-- [`document\netcdf\NC_NOTNC4_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L71129)
+- [`document\netcdf\NC_NOTNC4_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L71133)
 
   Не реализовано для таблицы отправки.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-  **Форма вызова:**
+  **Форма вызова [`NC_NOTNC4_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L71133):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_def_opaque(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  document\netcdf\netcdf\NC_NOTNC4_def_opaque(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -725,16 +733,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_cbdfc65f3d5e527c).
 
-- [`document\netcdf\NC_NOTNC4_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L64784)
+- [`document\netcdf\NC_NOTNC4_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L64788)
 
   Не реализовано для таблицы отправки.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-  **Форма вызова:**
+  **Форма вызова [`NC_NOTNC4_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L64788):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_def_vlen(arg1 := input_arg1; arg2 := input_arg2; base_typeid := input_base_typeid; arg4 := input_arg4)
+  document\netcdf\netcdf\NC_NOTNC4_def_vlen(input_arg1 input_arg2 input_base_typeid input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -743,7 +751,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_52277822afabf028).
 
-- [`document\netcdf\nc_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L71171)
+- [`document\netcdf\nc_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L71175)
 
   Создайте непрозрачный type. Укажите размер и имя.
 
@@ -758,10 +766,10 @@
   ::NC_EPERM Попытка записи в файл, доступный read-only.
   ::NC_ENOTINDEFINE Не в режиме определения.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L71175):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_opaque(ncid := input_ncid; size := input_size; name := input_name; xtypep := input_xtypep)
+  document\netcdf\netcdf\nc_def_opaque(input_ncid input_size input_name input_xtypep)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -770,7 +778,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_69e2a39e28bf605e).
 
-- [`document\netcdf\nc_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L64805)
+- [`document\netcdf\nc_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L64809)
 
   Создайте type переменной длины.
 
@@ -785,10 +793,10 @@
   ::NC_EPERM Попытка записи в файл, доступный read-only.
   ::NC_ENOTINDEFINE Не в режиме определения.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L64809):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_vlen(ncid := input_ncid; name := input_name; base_typeid := input_base_typeid; xtypep := input_xtypep)
+  document\netcdf\netcdf\nc_def_vlen(input_ncid input_name input_base_typeid input_xtypep)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -797,16 +805,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_ed142449a1d2aa02).
 
-- [`document\netcdf\nc_free_vlen`](../../docs/core_catalog/bindings/document.lm2#L71658)
+- [`document\netcdf\nc_free_vlen`](../../docs/core_catalog/bindings/document.lm2#L71662)
 
   Эта function является частным случаем "nc_free_vlens", где nelem == 1.
 
   **Результат:** ::NC_NOERR Нет ошибок.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_free_vlen`](../../docs/core_catalog/bindings/document.lm2#L71662):**
 
   ```lm2
-  document\netcdf\netcdf\nc_free_vlen(vl := input_vl)
+  document\netcdf\netcdf\nc_free_vlen(input_vl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -815,16 +823,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_74a7071b00924fa1).
 
-- [`document\netcdf\nc_free_vlens`](../../docs/core_catalog/bindings/document.lm2#L71433)
+- [`document\netcdf\nc_free_vlens`](../../docs/core_catalog/bindings/document.lm2#L71437)
 
   Когда вы читаете array instance типа VLEN, библиотека выделяет место для хранения данных в каждом VLEN в array (но не в самом array). Эти данные VLEN в конечном итоге должны быть освобождены, поэтому передайте pointer на array плюс количество элементов в array в эту function, когда вы закончите с данными, и она освободит все instance VLEN. Вызывающий объект по-прежнему несет ответственность за освобождение самого array, если он был выделен динамически.
 
   **Результат:** ::NC_NOERR Нет ошибок.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_free_vlens`](../../docs/core_catalog/bindings/document.lm2#L71437):**
 
   ```lm2
-  document\netcdf\netcdf\nc_free_vlens(nelems := input_nelems; vlens := input_vlens)
+  document\netcdf\netcdf\nc_free_vlens(input_nelems input_vlens)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -833,7 +841,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_8a7bd71771cf02ac).
 
-- [`document\netcdf\nc_inq_opaque`](../../docs/core_catalog/bindings/document.lm2#L65686)
+- [`document\netcdf\nc_inq_opaque`](../../docs/core_catalog/bindings/document.lm2#L65690)
 
   Получите информацию о непрозрачном type.
 
@@ -843,10 +851,10 @@
   ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
   ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_inq_opaque`](../../docs/core_catalog/bindings/document.lm2#L65690):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_opaque(ncid := input_ncid; xtype := input_xtype; name := input_name; sizep := input_sizep)
+  document\netcdf\netcdf\nc_inq_opaque(input_ncid input_xtype input_name input_sizep)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -855,7 +863,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_523bfb96cafe9a3d).
 
-- [`document\netcdf\nc_inq_vlen`](../../docs/core_catalog/bindings/document.lm2#L65708)
+- [`document\netcdf\nc_inq_vlen`](../../docs/core_catalog/bindings/document.lm2#L65712)
 
   Узнайте о влене.
 
@@ -865,10 +873,10 @@
   ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
   ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_inq_vlen`](../../docs/core_catalog/bindings/document.lm2#L65712):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_vlen(ncid := input_ncid; xtype := input_xtype; name := input_name; datum_sizep := input_datum_sizep; base_nc_typep := input_base_nc_typep)
+  document\netcdf\netcdf\nc_inq_vlen(input_ncid input_xtype input_name input_datum_sizep input_base_nc_typep)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -885,16 +893,16 @@
 | `xtype`, `xtypeid` | Тип хранимого или передаваемого значения. Аргументы с окончанием p возвращают идентификатор типа там, где метод его создаёт/запрашивает. |
 | `memory`, `count`, `nelems`, `copy`, `copyp`, `data` | Массив значений с числом элементов для глубокого копирования/освобождения. Copyp получает новый буфер; тип позволяет обработать вложенные строки и variable-length значения. |
 
-- [`document\netcdf\nc_copy_data`](../../docs/core_catalog/bindings/document.lm2#L65325)
+- [`document\netcdf\nc_copy_data`](../../docs/core_catalog/bindings/document.lm2#L65329)
 
   Копировать вектор instance произвольного type. Это рекурсивно обходит instance верхнего уровня для копирования любых вложенных данных, таких как vlen, string и т. д.
 
   **Результат:** error code
 
-  **Форма вызова:**
+  **Форма вызова [`nc_copy_data`](../../docs/core_catalog/bindings/document.lm2#L65329):**
 
   ```lm2
-  document\netcdf\netcdf\nc_copy_data(ncid := input_ncid; xtypeid := input_xtypeid; memory := input_memory; count := input_count; copy := input_copy)
+  document\netcdf\netcdf\nc_copy_data(input_ncid input_xtypeid input_memory input_count input_copy)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -903,14 +911,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_478c57de784adbac).
 
-- [`document\netcdf\nc_copy_data_all`](../../docs/core_catalog/bindings/document.lm2#L65344)
+- [`document\netcdf\nc_copy_data_all`](../../docs/core_catalog/bindings/document.lm2#L65348)
 
   **Результат:** error code
 
-  **Форма вызова:**
+  **Форма вызова [`nc_copy_data_all`](../../docs/core_catalog/bindings/document.lm2#L65348):**
 
   ```lm2
-  document\netcdf\netcdf\nc_copy_data_all(ncid := input_ncid; xtypeid := input_xtypeid; memory := input_memory; count := input_count; copyp := input_copyp)
+  document\netcdf\netcdf\nc_copy_data_all(input_ncid input_xtypeid input_memory input_count input_copyp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -919,16 +927,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_80febe0712c8e96a).
 
-- [`document\netcdf\nc_free_string`](../../docs/core_catalog/bindings/document.lm2#L71471)
+- [`document\netcdf\nc_free_string`](../../docs/core_catalog/bindings/document.lm2#L71475)
 
   Когда вы читаете array instance строкового типа, библиотека выделяет место для хранения string в array (но не для самого array). В конечном итоге string должны быть освобождены, поэтому передайте pointer на array плюс количество элементов в array в эту function, когда вы закончите с данными, и она освободит все instance string. Вызывающий объект по-прежнему несет ответственность за освобождение самого array, если он был выделен динамически.
 
   **Результат:** ::NC_NOERR Нет ошибок.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_free_string`](../../docs/core_catalog/bindings/document.lm2#L71475):**
 
   ```lm2
-  document\netcdf\netcdf\nc_free_string(nelems := input_nelems; data := input_data)
+  document\netcdf\netcdf\nc_free_string(input_nelems input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -937,16 +945,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_955e3e5d165f1f62).
 
-- [`document\netcdf\nc_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L65574)
+- [`document\netcdf\nc_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L65578)
 
   Восстановить array instance произвольного type. Эта function предназначена для использования, например. nc_get_vara или вход, например. nc_put_vara. Эта function рекурсивно обходит instance верхнего уровня, чтобы восстановить любые вложенные данные, такие как vlen, string и т. д.
 
   **Результат:** error code
 
-  **Форма вызова:**
+  **Форма вызова [`nc_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L65578):**
 
   ```lm2
-  document\netcdf\netcdf\nc_reclaim_data(ncid := input_ncid; xtypeid := input_xtypeid; memory := input_memory; nelems := input_nelems)
+  document\netcdf\netcdf\nc_reclaim_data(input_ncid input_xtypeid input_memory input_nelems)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -955,14 +963,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_bfa47070e49547bd).
 
-- [`document\netcdf\nc_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L65583)
+- [`document\netcdf\nc_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L65587)
 
   **Результат:** error code
 
-  **Форма вызова:**
+  **Форма вызова [`nc_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L65587):**
 
   ```lm2
-  document\netcdf\netcdf\nc_reclaim_data_all(ncid := input_ncid; xtypeid := input_xtypeid; memory := input_memory; nelems := input_nelems)
+  document\netcdf\netcdf\nc_reclaim_data_all(input_ncid input_xtypeid input_memory input_nelems)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -973,7 +981,7 @@
 
 - [`document\netcdf\ncaux_copy_data`](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ecfbcbfadedf9650)
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `ncaux_copy_data`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [netcdf_aux.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L51)
 
@@ -981,22 +989,22 @@
 
 - [`document\netcdf\ncaux_copy_data_all`](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_fddf07b7e34051e8)
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `ncaux_copy_data_all`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [netcdf_aux.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L52)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_fddf07b7e34051e8).
 
-- [`document\netcdf\ncaux_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L69759)
+- [`document\netcdf\ncaux_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L69763)
 
   Восстановить вектор instance произвольного type. Предназначен для использования, напр. nc_get_vara или вход, например. nc_put_vara. Это рекурсивно обходит instance верхнего уровня, чтобы вернуть любые вложенные данные, такие как vlen, string и т. д.
 
   **Результат:** error code
 
-  **Форма вызова:**
+  **Форма вызова [`ncaux_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L69763):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_reclaim_data(ncid := input_ncid; xtype := input_xtype; memory := input_memory; count := input_count)
+  document\netcdf\netcdf\ncaux_reclaim_data(input_ncid input_xtype input_memory input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1005,16 +1013,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_a0bd1a559e17595b).
 
-- [`document\netcdf\ncaux_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L69769)
+- [`document\netcdf\ncaux_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L69773)
 
   Эта function является просто оберткой nc_reclaim_data_all.
 
   **Результат:** error code
 
-  **Форма вызова:**
+  **Форма вызова [`ncaux_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L69773):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_reclaim_data_all(ncid := input_ncid; xtype := input_xtype; memory := input_memory; count := input_count)
+  document\netcdf\netcdf\ncaux_reclaim_data_all(input_ncid input_xtype input_memory input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1032,16 +1040,16 @@
 | `xtype`, `typeidp`, `base_nc_typep`, `datatype` | Тип хранимого или передаваемого значения. Аргументы с окончанием p возвращают идентификатор типа там, где метод его создаёт/запрашивает. |
 | `size`, `nfieldsp`, `classp`, `ntypes`, `typeids`, `basetypep`, `alignp`, `datatype` | Места для размера, класса, базового типа и выравнивания; typeids/ntypes возвращают перечень пользовательских типов. |
 
-- [`document\netcdf\NC_NOTNC4_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L64853)
+- [`document\netcdf\NC_NOTNC4_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L64857)
 
   Получите идентификатор type из имени.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-  **Форма вызова:**
+  **Форма вызова [`NC_NOTNC4_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L64857):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_typeid(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  document\netcdf\netcdf\NC_NOTNC4_inq_typeid(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1050,16 +1058,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_5c41036cbd5a3589).
 
-- [`document\netcdf\NC_NOTNC4_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L70822)
+- [`document\netcdf\NC_NOTNC4_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L70826)
 
   Не реализовано для таблицы отправки.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-  **Форма вызова:**
+  **Форма вызова [`NC_NOTNC4_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L70826):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_typeids(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  document\netcdf\netcdf\NC_NOTNC4_inq_typeids(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1068,16 +1076,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_70f063beb029a845).
 
-- [`document\netcdf\NC_NOTNC4_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L65732)
+- [`document\netcdf\NC_NOTNC4_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L65736)
 
   Не реализовано для таблицы отправки.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-  **Форма вызова:**
+  **Форма вызова [`NC_NOTNC4_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L65736):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_user_type(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7)
+  document\netcdf\netcdf\NC_NOTNC4_inq_user_type(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1086,7 +1094,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_014567aa24d74df8).
 
-- [`document\netcdf\nc_inq_type`](../../docs/core_catalog/bindings/document.lm2#L65668)
+- [`document\netcdf\nc_inq_type`](../../docs/core_catalog/bindings/document.lm2#L65672)
 
   Получите имя и размер type.
 
@@ -1132,11 +1140,19 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
+  **Форма вызова [`nc_inq_type`](../../docs/core_catalog/bindings/document.lm2#L65672):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_inq_type(input_ncid input_xtype input_name input_size)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [dfile.c:1692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfile.c#L1692) · [netcdf.h:745](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L745)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_6c2680747e67b709).
 
-- [`document\netcdf\nc_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L64869)
+- [`document\netcdf\nc_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L64873)
 
   Получите идентификатор type по имени, которое может быть полным именем.
 
@@ -1146,10 +1162,10 @@
   ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
   ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L64873):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_typeid(ncid := input_ncid; name := input_name; typeidp := input_typeidp)
+  document\netcdf\netcdf\nc_inq_typeid(input_ncid input_name input_typeidp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1158,17 +1174,17 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_e24ec1da8e63afe6).
 
-- [`document\netcdf\nc_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L70862)
+- [`document\netcdf\nc_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L70866)
 
   Найдите все определяемые пользователем type для местоположения. При этом будут найдены все определяемые пользователем type в группе.
 
   **Результат:** ::NC_NOERR Нет ошибок.
   ::NC_EBADID Неверный NCID.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L70866):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_typeids(ncid := input_ncid; ntypes := input_ntypes; typeids := input_typeids)
+  document\netcdf\netcdf\nc_inq_typeids(input_ncid input_ntypes input_typeids)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1177,7 +1193,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_fa6751c816e4ec04).
 
-- [`document\netcdf\nc_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L65780)
+- [`document\netcdf\nc_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L65784)
 
   Узнайте о type, определяемом пользователем.
 
@@ -1187,10 +1203,10 @@
   ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
   ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L65784):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_user_type(ncid := input_ncid; xtype := input_xtype; name := input_name; size := input_size; base_nc_typep := input_base_nc_typep; nfieldsp := input_nfieldsp; classp := input_classp)
+  document\netcdf\netcdf\nc_inq_user_type(input_ncid input_xtype input_name input_size input_base_nc_typep input_nfieldsp input_classp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1199,12 +1215,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_14dea96e40318c1c).
 
-- [`document\netcdf\ncaux_inq_any_type`](../../docs/core_catalog/bindings/document.lm2#L65753)
+- [`document\netcdf\ncaux_inq_any_type`](../../docs/core_catalog/bindings/document.lm2#L65757)
 
-  **Форма вызова:**
+  **Форма вызова [`ncaux_inq_any_type`](../../docs/core_catalog/bindings/document.lm2#L65757):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_inq_any_type(ncid := input_ncid; typeid := input_typeid; name := input_name; size := input_size; basetypep := input_basetypep; nfieldsp := input_nfieldsp; classp := input_classp)
+  document\netcdf\netcdf\ncaux_inq_any_type(input_ncid input_typeid input_name input_size input_basetypep input_nfieldsp input_classp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1213,14 +1229,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_9c44967fa4688704).
 
-- [`document\netcdf\ncaux_type_alignment`](../../docs/core_catalog/bindings/document.lm2#L70363)
+- [`document\netcdf\ncaux_type_alignment`](../../docs/core_catalog/bindings/document.lm2#L70367)
 
   Берет любой type
 
-  **Форма вызова:**
+  **Форма вызова [`ncaux_type_alignment`](../../docs/core_catalog/bindings/document.lm2#L70367):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_type_alignment(xtype := input_xtype; ncid := input_ncid; alignp := input_alignp)
+  document\netcdf\netcdf\ncaux_type_alignment(input_xtype input_ncid input_alignp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1229,16 +1245,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_fc506059e074e545).
 
-- [`document\netcdf\nctypelen`](../../docs/core_catalog/bindings/document.lm2#L63623)
+- [`document\netcdf\nctypelen`](../../docs/core_catalog/bindings/document.lm2#L63627)
 
   Эта function v2 используется в программе nc_test.
 
   **Результат:** Длина type в byte или -1, если type не найден.
 
-  **Форма вызова:**
+  **Форма вызова [`nctypelen`](../../docs/core_catalog/bindings/document.lm2#L63627):**
 
   ```lm2
-  document\netcdf\netcdf\nctypelen(datatype := input_datatype)
+  document\netcdf\netcdf\nctypelen(input_datatype)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

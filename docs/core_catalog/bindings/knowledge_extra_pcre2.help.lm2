@@ -44,7 +44,7 @@ C99Help_knowledge_extra_pcre2:
             @c.pcre2_match_data_8: arg1
             return: c.uint32_t
             run:
-                return: text\regex\pcre2_get_ovector_count_8(arg1 := arg1)
+                return: text\regex\pcre2_get_ovector_count_8(arg1)
     ---
     Tests:
         []char: file "knowledge_extra_pcre2.help.lm2"
@@ -58,7 +58,7 @@ C99Help_knowledge_extra_pcre2:
             return: int
             check:
                 @c.pcre2_match_data_8: input00_00 arg1
-                c.uint32_t: actual00 C99Help_knowledge_extra_pcre2\Examples\usage\run(arg1 := input00_00)
+                c.uint32_t: actual00 C99Help_knowledge_extra_pcre2\Examples\usage\run(input00_00)
                 if: actual00 != (3)
                     return: 0
                 return: 1

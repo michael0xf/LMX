@@ -45,7 +45,7 @@ C99Help_pdf_extra_pdfio:
             @c.pdfio_array_t: a
             return: size_t
             run:
-                return: document\pdf\pdfioArrayGetSize(a := a)
+                return: document\pdf\pdfioArrayGetSize(a)
     ---
     Tests:
         []char: file "pdf_extra_pdfio.help.lm2"
@@ -59,7 +59,7 @@ C99Help_pdf_extra_pdfio:
             return: int
             check:
                 @c.pdfio_array_t: input00_00 a
-                size_t: actual00 C99Help_pdf_extra_pdfio\Examples\usage\run(a := input00_00)
+                size_t: actual00 C99Help_pdf_extra_pdfio\Examples\usage\run(input00_00)
                 if: actual00 != (2)
                     return: 0
                 return: 1

@@ -45,10 +45,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Return a pointer to the denominator.
 
-  **Call shape:**
+  **Call shape [`MP_DENOM_P`](../../docs/core_catalog/bindings/number.lm2#L390):**
 
   ```lm2
-  number\bigint\imath\MP_DENOM_P(Q := input_Q)
+  number\bigint\imath\MP_DENOM_P(input_Q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -61,10 +61,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Return a pointer to the numerator.
 
-  **Call shape:**
+  **Call shape [`MP_NUMER_P`](../../docs/core_catalog/bindings/number.lm2#L396):**
 
   ```lm2
-  number\bigint\imath\MP_NUMER_P(Q := input_Q)
+  number\bigint\imath\MP_NUMER_P(input_Q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -77,10 +77,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Reports the length in bytes of the buffer needed to convert `r` using the `mp_rat_to_decimal()` function with the specified `radix` and `prec`. The buffer size estimate may slightly exceed the actual required capacity.
 
-  **Call shape:**
+  **Call shape [`mp_rat_decimal_len`](../../docs/core_catalog/bindings/number.lm2#L1190):**
 
   ```lm2
-  number\bigint\imath\mp_rat_decimal_len(r := input_r; radix := input_radix; prec := input_prec)
+  number\bigint\imath\mp_rat_decimal_len(input_r input_radix input_prec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -93,10 +93,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Sets `ipart` to the integer part of `r` and `fpart` to the difference of `r - ipart`. If `r < 0` then the signs of `ipart` and `fpart` will also be negative, unless they are zero.
 
-  **Call shape:**
+  **Call shape [`mp_rat_decompose`](../../docs/core_catalog/bindings/number.lm2#L1080):**
 
   ```lm2
-  number\bigint\imath\mp_rat_decompose(r := input_r; ipart := input_ipart; fpart := input_fpart)
+  number\bigint\imath\mp_rat_decompose(input_r input_ipart input_fpart)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -109,10 +109,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Sets `z` to a copy of the denominator of `r`.
 
-  **Call shape:**
+  **Call shape [`mp_rat_denom`](../../docs/core_catalog/bindings/number.lm2#L1003):**
 
   ```lm2
-  number\bigint\imath\mp_rat_denom(r := input_r; z := input_z)
+  number\bigint\imath\mp_rat_denom(input_r input_z)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -125,10 +125,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Returns a pointer to the denominator of `r`.
 
-  **Call shape:**
+  **Call shape [`mp_rat_denom_ref`](../../docs/core_catalog/bindings/number.lm2#L521):**
 
   ```lm2
-  number\bigint\imath\mp_rat_denom_ref(r := input_r)
+  number\bigint\imath\mp_rat_denom_ref(input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -141,10 +141,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Sets `z` to a copy of the numerator of `r`.
 
-  **Call shape:**
+  **Call shape [`mp_rat_numer`](../../docs/core_catalog/bindings/number.lm2#L1010):**
 
   ```lm2
-  number\bigint\imath\mp_rat_numer(r := input_r; z := input_z)
+  number\bigint\imath\mp_rat_numer(input_r input_z)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -157,10 +157,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Returns a pointer to the numerator of `r`.
 
-  **Call shape:**
+  **Call shape [`mp_rat_numer_ref`](../../docs/core_catalog/bindings/number.lm2#L527):**
 
   ```lm2
-  number\bigint\imath\mp_rat_numer_ref(r := input_r)
+  number\bigint\imath\mp_rat_numer_ref(input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -173,10 +173,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Sets `r` to the value represented by a zero-terminated string `str` in the format `"z.ffff"` including a sign flag. It returns `MP_UNDEF` if the effective denominator is zero. If `end` is not NULL then `*end` is set to point to the first unconsumed character in the string, after parsing.
 
-  **Call shape:**
+  **Call shape [`mp_rat_read_cdecimal`](../../docs/core_catalog/bindings/number.lm2#L1138):**
 
   ```lm2
-  number\bigint\imath\mp_rat_read_cdecimal(r := input_r; radix := input_radix; str := input_str; end := input_end)
+  number\bigint\imath\mp_rat_read_cdecimal(input_r input_radix input_str input_end)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -189,10 +189,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Sets `r` to the value represented by a zero-terminated string `str` in the format `"n/d"` including a sign flag. It returns `MP_UNDEF` if the encoded denominator has value zero. If `end` is not NULL then `*end` is set to point to the first unconsumed character in the string, after parsing.
 
-  **Call shape:**
+  **Call shape [`mp_rat_read_cstring`](../../docs/core_catalog/bindings/number.lm2#L1149):**
 
   ```lm2
-  number\bigint\imath\mp_rat_read_cstring(r := input_r; radix := input_radix; str := input_str; end := input_end)
+  number\bigint\imath\mp_rat_read_cstring(input_r input_radix input_str input_end)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -205,10 +205,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Sets `r` to the value represented by a zero-terminated string `str` in the format `"z.ffff"` including a sign flag. It returns `MP_UNDEF` if the effective denominator is zero.
 
-  **Call shape:**
+  **Call shape [`mp_rat_read_decimal`](../../docs/core_catalog/bindings/number.lm2#L1110):**
 
   ```lm2
-  number\bigint\imath\mp_rat_read_decimal(r := input_r; radix := input_radix; str := input_str)
+  number\bigint\imath\mp_rat_read_decimal(input_r input_radix input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -221,10 +221,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Sets `r` to the value represented by a zero-terminated string `str` in the format `"n/d"` including a sign flag. It returns `MP_UNDEF` if the encoded denominator has value zero.
 
-  **Call shape:**
+  **Call shape [`mp_rat_read_string`](../../docs/core_catalog/bindings/number.lm2#L1119):**
 
   ```lm2
-  number\bigint\imath\mp_rat_read_string(r := input_r; radix := input_radix; str := input_str)
+  number\bigint\imath\mp_rat_read_string(input_r input_radix input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -237,10 +237,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Sets `r` to the value represented by a zero-terminated string `str` having one of the following formats, each with an optional leading sign flag:
 
-  **Call shape:**
+  **Call shape [`mp_rat_read_ustring`](../../docs/core_catalog/bindings/number.lm2#L1159):**
 
   ```lm2
-  number\bigint\imath\mp_rat_read_ustring(r := input_r; radix := input_radix; str := input_str; end := input_end)
+  number\bigint\imath\mp_rat_read_ustring(input_r input_radix input_str input_end)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -253,10 +253,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Sets the value of `r` to the ratio of signed `numer` to signed `denom`. It returns `MP_UNDEF` if `denom` is zero.
 
-  **Call shape:**
+  **Call shape [`mp_rat_set`](../../docs/core_catalog/bindings/number.lm2#L1026):**
 
   ```lm2
-  number\bigint\imath\mp_rat_set(r := input_r; numer := input_numer; denom := input_denom)
+  number\bigint\imath\mp_rat_set(input_r input_numer input_denom)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -269,10 +269,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Sets the value of `r` to the ratio of unsigned `numer` to unsigned `denom`. It returns `MP_UNDEF` if `denom` is zero.
 
-  **Call shape:**
+  **Call shape [`mp_rat_set_uvalue`](../../docs/core_catalog/bindings/number.lm2#L1293):**
 
   ```lm2
-  number\bigint\imath\mp_rat_set_uvalue(r := input_r; numer := input_numer; denom := input_denom)
+  number\bigint\imath\mp_rat_set_uvalue(input_r input_numer input_denom)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -285,10 +285,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Sets the value of `r` to the ratio of signed `numer` to signed `denom`. It returns `MP_UNDEF` if `denom` is zero.
 
-  **Call shape:**
+  **Call shape [`mp_rat_set_value`](../../docs/core_catalog/bindings/number.lm2#L1263):**
 
   ```lm2
-  number\bigint\imath\mp_rat_set_value(r := input_r; numer := input_numer; denom := input_denom)
+  number\bigint\imath\mp_rat_set_value(input_r input_numer input_denom)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -301,10 +301,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Reports the minimum number of characters required to represent `r` as a zero-terminated string in the given `radix`. Requires `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
-  **Call shape:**
+  **Call shape [`mp_rat_string_len`](../../docs/core_catalog/bindings/number.lm2#L1094):**
 
   ```lm2
-  number\bigint\imath\mp_rat_string_len(r := input_r; radix := input_radix)
+  number\bigint\imath\mp_rat_string_len(input_r input_radix)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -317,10 +317,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Converts the value of `r` to a string in decimal-point notation with the specified radix, writing no more than `limit` bytes of data to the given output buffer. It generates `prec` digits of precision, and requires `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
-  **Call shape:**
+  **Call shape [`mp_rat_to_decimal`](../../docs/core_catalog/bindings/number.lm2#L1213):**
 
   ```lm2
-  number\bigint\imath\mp_rat_to_decimal(r := input_r; radix := input_radix; prec := input_prec; round := input_round; str := input_str; limit := input_limit)
+  number\bigint\imath\mp_rat_to_decimal(input_r input_radix input_prec input_round input_str input_limit)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -333,10 +333,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Reports whether the numerator and denominator of `r` can be represented as small signed integers, and if so stores the corresponding values to `num` and `den`. It returns `MP_RANGE` if either cannot be so represented.
 
-  **Call shape:**
+  **Call shape [`mp_rat_to_ints`](../../docs/core_catalog/bindings/number.lm2#L1309):**
 
   ```lm2
-  number\bigint\imath\mp_rat_to_ints(r := input_r; num := input_num; den := input_den)
+  number\bigint\imath\mp_rat_to_ints(input_r input_num input_den)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -349,10 +349,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Converts `r` to a zero-terminated string of the format `"n/d"` with `n` and `d` in the specified radix and writing no more than `limit` bytes to the given output buffer `str`. The output of the numerator includes a sign flag if `r` is negative. Requires `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
-  **Call shape:**
+  **Call shape [`mp_rat_to_string`](../../docs/core_catalog/bindings/number.lm2#L1232):**
 
   ```lm2
-  number\bigint\imath\mp_rat_to_string(r := input_r; radix := input_radix; str := input_str; limit := input_limit)
+  number\bigint\imath\mp_rat_to_string(input_r input_radix input_str input_limit)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -375,10 +375,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Returns a pointer to a brief, human-readable, zero-terminated string describing `res`. The returned string is statically allocated and must not be freed by the caller.
 
-  **Call shape:**
+  **Call shape [`mp_error_string`](../../docs/core_catalog/bindings/number.lm2#L597):**
 
   ```lm2
-  number\bigint\imath\mp_error_string(res := input_res)
+  number\bigint\imath\mp_error_string(input_res)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -391,10 +391,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   error code to char* string
 
-  **Call shape:**
+  **Call shape [`mp_error_to_string`](../../docs/core_catalog/bindings/number.lm2#L1729):**
 
   ```lm2
-  number\bigint\libtommath\error_to_string(code := input_code)
+  number\bigint\libtommath\error_to_string(input_code)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -407,7 +407,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   export binary data
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mp_export`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [tommath.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L373) · [tommath.h:374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L374)
 
@@ -417,10 +417,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   read a bigint from a file stream in ASCII
 
-  **Call shape:**
+  **Call shape [`mp_fread`](../../docs/core_catalog/bindings/number.lm2#L2830):**
 
   ```lm2
-  number\bigint\libtommath\fread(a := input_a; radix := input_radix; stream := input_stream)
+  number\bigint\libtommath\fread(input_a input_radix input_stream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -433,10 +433,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   read signed bin, big endian, first byte is 0==positive or 1==negative
 
-  **Call shape:**
+  **Call shape [`mp_from_sbin`](../../docs/core_catalog/bindings/number.lm2#L2587):**
 
   ```lm2
-  number\bigint\libtommath\from_sbin(a := input_a; buf := input_buf; size := input_size)
+  number\bigint\libtommath\from_sbin(input_a input_buf input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -449,10 +449,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   reads a unsigned char array, assumes the msb is stored first [big endian]
 
-  **Call shape:**
+  **Call shape [`mp_from_ubin`](../../docs/core_catalog/bindings/number.lm2#L2595):**
 
   ```lm2
-  number\bigint\libtommath\from_ubin(a := input_a; buf := input_buf; size := input_size)
+  number\bigint\libtommath\from_ubin(input_a input_buf input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -463,10 +463,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
 - [`number\bigint\fwrite`](../../docs/core_catalog/bindings/number.lm2#L2091)
 
-  **Call shape:**
+  **Call shape [`mp_fwrite`](../../docs/core_catalog/bindings/number.lm2#L2091):**
 
   ```lm2
-  number\bigint\libtommath\fwrite(a := input_a; radix := input_radix; stream := input_stream)
+  number\bigint\libtommath\fwrite(input_a input_radix input_stream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -479,7 +479,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Checks the bit at position b and returns MP_YES if the bit is 1, MP_NO if it is 0 and MP_VAL in case of error
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mp_get_bit`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [tommath.h:444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L444) · [tommath.h:448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L448)
 
@@ -489,10 +489,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   get and set doubles
 
-  **Call shape:**
+  **Call shape [`mp_get_double`](../../docs/core_catalog/bindings/number.lm2#L1667):**
 
   ```lm2
-  number\bigint\libtommath\get_double(a := input_a)
+  number\bigint\libtommath\get_double(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -505,10 +505,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   get integer, set integer and init with integer (int32_t)
 
-  **Call shape:**
+  **Call shape [`mp_get_i32`](../../docs/core_catalog/bindings/number.lm2#L1576):**
 
   ```lm2
-  number\bigint\libtommath\get_i32(a := input_a)
+  number\bigint\libtommath\get_i32(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -521,10 +521,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   get integer, set integer and init with integer (int64_t)
 
-  **Call shape:**
+  **Call shape [`mp_get_i64`](../../docs/core_catalog/bindings/number.lm2#L1586):**
 
   ```lm2
-  number\bigint\libtommath\get_i64(a := input_a)
+  number\bigint\libtommath\get_i64(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -537,7 +537,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   get integer, set integer and init with integer (deprecated)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mp_get_int`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [tommath.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L354) · [tommath.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L355)
 
@@ -547,10 +547,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   get integer, set integer (long)
 
-  **Call shape:**
+  **Call shape [`mp_get_l`](../../docs/core_catalog/bindings/number.lm2#L1605):**
 
   ```lm2
-  number\bigint\libtommath\get_l(a := input_a)
+  number\bigint\libtommath\get_l(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -563,7 +563,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   get integer, set integer (long long)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mp_get_ll`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [tommath.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L340) · [tommath.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L341)
 
@@ -571,7 +571,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
 - [`number\bigint\get_long`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_e22a4119a07b9d1e)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mp_get_long`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [tommath.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L356)
 
@@ -579,7 +579,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
 - [`number\bigint\get_long_long`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_d8e24dc8034caa63)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mp_get_long_long`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [tommath.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L357)
 
@@ -589,10 +589,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   get magnitude
 
-  **Call shape:**
+  **Call shape [`mp_get_mag_u32`](../../docs/core_catalog/bindings/number.lm2#L1648):**
 
   ```lm2
-  number\bigint\libtommath\get_mag_u32(a := input_a)
+  number\bigint\libtommath\get_mag_u32(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -603,10 +603,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
 - [`number\bigint\get_mag_u64`](../../docs/core_catalog/bindings/number.lm2#L1657)
 
-  **Call shape:**
+  **Call shape [`mp_get_mag_u64`](../../docs/core_catalog/bindings/number.lm2#L1657):**
 
   ```lm2
-  number\bigint\libtommath\get_mag_u64(a := input_a)
+  number\bigint\libtommath\get_mag_u64(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -617,10 +617,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
 - [`number\bigint\get_mag_ul`](../../docs/core_catalog/bindings/number.lm2#L1595)
 
-  **Call shape:**
+  **Call shape [`mp_get_mag_ul`](../../docs/core_catalog/bindings/number.lm2#L1595):**
 
   ```lm2
-  number\bigint\libtommath\get_mag_ul(a := input_a)
+  number\bigint\libtommath\get_mag_ul(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -631,7 +631,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
 - [`number\bigint\get_mag_ull`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_80db944468b6045c)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mp_get_mag_ull`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [tommath.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L328)
 
@@ -641,7 +641,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   import binary data
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mp_import`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [tommath.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L377) · [tommath.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L378)
 
@@ -651,10 +651,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Returns the number of bytes to represent `z` in 2's complement binary.
 
-  **Call shape:**
+  **Call shape [`mp_int_binary_len`](../../docs/core_catalog/bindings/number.lm2#L329):**
 
   ```lm2
-  number\bigint\imath\mp_int_binary_len(z := input_z)
+  number\bigint\imath\mp_int_binary_len(input_z)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -667,10 +667,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Reads a 2's complement binary value from `buf` into `z`, where `len` is the length of the buffer. The contents of `buf` may be overwritten during processing, although they will be restored when the function returns.
 
-  **Call shape:**
+  **Call shape [`mp_int_read_binary`](../../docs/core_catalog/bindings/number.lm2#L632):**
 
   ```lm2
-  number\bigint\imath\mp_int_read_binary(z := input_z; buf := input_buf; len := input_len)
+  number\bigint\imath\mp_int_read_binary(input_z input_buf input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -683,10 +683,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Reads a string of ASCII digits in the specified `radix` from the zero terminated `str` provided into `z`. For values of `radix > 10`, the letters `A`..`Z` or `a`..`z` are accepted. Letters are interpreted without respect to case.
 
-  **Call shape:**
+  **Call shape [`mp_int_read_cstring`](../../docs/core_catalog/bindings/number.lm2#L731):**
 
   ```lm2
-  number\bigint\imath\mp_int_read_cstring(z := input_z; radix := input_radix; str := input_str; end := input_end)
+  number\bigint\imath\mp_int_read_cstring(input_z input_radix input_str input_end)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -699,10 +699,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Reads a string of ASCII digits in the specified `radix` from the zero terminated `str` provided into `z`. For values of `radix > 10`, the letters `A`..`Z` or `a`..`z` are accepted. Letters are interpreted without respect to case.
 
-  **Call shape:**
+  **Call shape [`mp_int_read_string`](../../docs/core_catalog/bindings/number.lm2#L712):**
 
   ```lm2
-  number\bigint\imath\mp_int_read_string(z := input_z; radix := input_radix; str := input_str)
+  number\bigint\imath\mp_int_read_string(input_z input_radix input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -715,10 +715,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Reads an unsigned binary value from `buf` into `z`, where `len` is the length of the buffer. The contents of `buf` are not modified during processing.
 
-  **Call shape:**
+  **Call shape [`mp_int_read_unsigned`](../../docs/core_catalog/bindings/number.lm2#L641):**
 
   ```lm2
-  number\bigint\imath\mp_int_read_unsigned(z := input_z; buf := input_buf; len := input_len)
+  number\bigint\imath\mp_int_read_unsigned(input_z input_buf input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -731,10 +731,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Sets `z` to the value of the specified unsigned `value`.
 
-  **Call shape:**
+  **Call shape [`mp_int_set_uvalue`](../../docs/core_catalog/bindings/number.lm2#L962):**
 
   ```lm2
-  number\bigint\imath\mp_int_set_uvalue(z := input_z; uvalue := input_uvalue)
+  number\bigint\imath\mp_int_set_uvalue(input_z input_uvalue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -747,10 +747,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Sets `z` to the value of the specified signed `value`.
 
-  **Call shape:**
+  **Call shape [`mp_int_set_value`](../../docs/core_catalog/bindings/number.lm2#L781):**
 
   ```lm2
-  number\bigint\imath\mp_int_set_value(z := input_z; value := input_value)
+  number\bigint\imath\mp_int_set_value(input_z input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -763,10 +763,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Reports the minimum number of characters required to represent `z` as a zero-terminated string in the given `radix`. Requires `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
-  **Call shape:**
+  **Call shape [`mp_int_string_len`](../../docs/core_catalog/bindings/number.lm2#L695):**
 
   ```lm2
-  number\bigint\imath\mp_int_string_len(z := input_z; radix := input_radix)
+  number\bigint\imath\mp_int_string_len(input_z input_radix)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -779,10 +779,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Converts `z` to 2's complement binary, writing at most `limit` bytes into the given `buf`. Returns `MP_TRUNC` if the buffer limit was too small to contain the whole value. If this occurs, the contents of buf will be effectively garbage, as the function uses the buffer as scratch space.
 
-  **Call shape:**
+  **Call shape [`mp_int_to_binary`](../../docs/core_catalog/bindings/number.lm2#L657):**
 
   ```lm2
-  number\bigint\imath\mp_int_to_binary(z := input_z; buf := input_buf; limit := input_limit)
+  number\bigint\imath\mp_int_to_binary(input_z input_buf input_limit)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -795,10 +795,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Returns `MP_OK` if `z` is representable as `mp_small`, else `MP_RANGE`. If `out` is not NULL, `*out` is set to the value of `z` when `MP_OK`.
 
-  **Call shape:**
+  **Call shape [`mp_int_to_int`](../../docs/core_catalog/bindings/number.lm2#L976):**
 
   ```lm2
-  number\bigint\imath\mp_int_to_int(z := input_z; out := input_out)
+  number\bigint\imath\mp_int_to_int(input_z input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -811,10 +811,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Converts `z` to a zero-terminated string of characters in the specified `radix`, writing at most `limit` characters to `str` including the terminating NUL value. A leading `-` is used to indicate a negative value.
 
-  **Call shape:**
+  **Call shape [`mp_int_to_string`](../../docs/core_catalog/bindings/number.lm2#L749):**
 
   ```lm2
-  number\bigint\imath\mp_int_to_string(z := input_z; radix := input_radix; str := input_str; limit := input_limit)
+  number\bigint\imath\mp_int_to_string(input_z input_radix input_str input_limit)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -827,10 +827,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Returns `MP_OK` if `z` is representable as `mp_usmall`, or `MP_RANGE`. If `out` is not NULL, `*out` is set to the value of `z` when `MP_OK`.
 
-  **Call shape:**
+  **Call shape [`mp_int_to_uint`](../../docs/core_catalog/bindings/number.lm2#L990):**
 
   ```lm2
-  number\bigint\imath\mp_int_to_uint(z := input_z; out := input_out)
+  number\bigint\imath\mp_int_to_uint(input_z input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -843,10 +843,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Converts the magnitude of `z` to unsigned binary, writing at most `limit` bytes into the given `buf`. The sign of `z` is ignored, but `z` is not modified. Returns `MP_TRUNC` if the buffer limit was too small to contain the whole value. If this occurs, the contents of `buf` will be effectively garbage, as the function uses the buffer as scratch space during conversion.
 
-  **Call shape:**
+  **Call shape [`mp_int_to_unsigned`](../../docs/core_catalog/bindings/number.lm2#L668):**
 
   ```lm2
-  number\bigint\imath\mp_int_to_unsigned(z := input_z; buf := input_buf; limit := input_limit)
+  number\bigint\imath\mp_int_to_unsigned(input_z input_buf input_limit)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -859,10 +859,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Returns the number of bytes required to represent `z` as an unsigned binary value in base 256.
 
-  **Call shape:**
+  **Call shape [`mp_int_unsigned_len`](../../docs/core_catalog/bindings/number.lm2#L341):**
 
   ```lm2
-  number\bigint\imath\mp_int_unsigned_len(z := input_z)
+  number\bigint\imath\mp_int_unsigned_len(input_z)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -875,10 +875,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   based on gmp's mpz_export. see http://gmplib.org/manual/Integer-Import-and-Export.html
 
-  **Call shape:**
+  **Call shape [`mp_pack`](../../docs/core_catalog/bindings/number.lm2#L2413):**
 
   ```lm2
-  number\bigint\libtommath\pack(rop := input_rop; maxcount := input_maxcount; written := input_written; order := input_order; size := input_size; endian := input_endian; nails := input_nails; op := input_op)
+  number\bigint\libtommath\pack(input_rop input_maxcount input_written input_order input_size input_endian input_nails input_op)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -891,10 +891,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   pack binary data
 
-  **Call shape:**
+  **Call shape [`mp_pack_count`](../../docs/core_catalog/bindings/number.lm2#L2388):**
 
   ```lm2
-  number\bigint\libtommath\pack_count(a := input_a; nails := input_nails; size := input_size)
+  number\bigint\libtommath\pack_count(input_a input_nails input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -907,10 +907,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   read a string [ASCII] in a given radix
 
-  **Call shape:**
+  **Call shape [`mp_read_radix`](../../docs/core_catalog/bindings/number.lm2#L2472):**
 
   ```lm2
-  number\bigint\libtommath\read_radix(a := input_a; str := input_str; radix := input_radix)
+  number\bigint\libtommath\read_radix(input_a input_str input_radix)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -921,7 +921,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
 - [`number\bigint\read_signed_bin`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_a9c9a7811d664895)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mp_read_signed_bin`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [tommath.h:740](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L740)
 
@@ -929,7 +929,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
 - [`number\bigint\read_unsigned_bin`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_a9efc5ed0670483a)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mp_read_unsigned_bin`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [tommath.h:735](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L735)
 
@@ -939,10 +939,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   set to single unsigned digit, up to MP_DIGIT_MAX
 
-  **Call shape:**
+  **Call shape [`mp_set`](../../docs/core_catalog/bindings/number.lm2#L2664):**
 
   ```lm2
-  number\bigint\libtommath\set(a := input_a; b := input_b)
+  number\bigint\libtommath\set(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -953,10 +953,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
 - [`number\bigint\set_double`](../../docs/core_catalog/bindings/number.lm2#L2722)
 
-  **Call shape:**
+  **Call shape [`mp_set_double`](../../docs/core_catalog/bindings/number.lm2#L2722):**
 
   ```lm2
-  number\bigint\libtommath\set_double(a := input_a; b := input_b)
+  number\bigint\libtommath\set_double(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -967,10 +967,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
 - [`number\bigint\set_i32`](../../docs/core_catalog/bindings/number.lm2#L2435)
 
-  **Call shape:**
+  **Call shape [`mp_set_i32`](../../docs/core_catalog/bindings/number.lm2#L2435):**
 
   ```lm2
-  number\bigint\libtommath\set_i32(a := input_a; b := input_b)
+  number\bigint\libtommath\set_i32(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -981,10 +981,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
 - [`number\bigint\set_i64`](../../docs/core_catalog/bindings/number.lm2#L2457)
 
-  **Call shape:**
+  **Call shape [`mp_set_i64`](../../docs/core_catalog/bindings/number.lm2#L2457):**
 
   ```lm2
-  number\bigint\libtommath\set_i64(a := input_a; b := input_b)
+  number\bigint\libtommath\set_i64(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -995,7 +995,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
 - [`number\bigint\set_int`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_5144b5e315e767c4)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mp_set_int`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [tommath.h:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L358)
 
@@ -1003,10 +1003,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
 - [`number\bigint\set_l`](../../docs/core_catalog/bindings/number.lm2#L2640)
 
-  **Call shape:**
+  **Call shape [`mp_set_l`](../../docs/core_catalog/bindings/number.lm2#L2640):**
 
   ```lm2
-  number\bigint\libtommath\set_l(a := input_a; b := input_b)
+  number\bigint\libtommath\set_l(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1017,7 +1017,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
 - [`number\bigint\set_ll`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_fca3e4b3bec760a3)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mp_set_ll`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [tommath.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L342)
 
@@ -1025,7 +1025,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
 - [`number\bigint\set_long`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_fe203695bb62caa7)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mp_set_long`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [tommath.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L359)
 
@@ -1033,7 +1033,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
 - [`number\bigint\set_long_long`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_cfef607d4d87abd1)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mp_set_long_long`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [tommath.h:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L360)
 
@@ -1043,10 +1043,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   get integer, set integer and init with integer, behaves like two complement for negative numbers (uint32_t)
 
-  **Call shape:**
+  **Call shape [`mp_set_u32`](../../docs/core_catalog/bindings/number.lm2#L2687):**
 
   ```lm2
-  number\bigint\libtommath\set_u32(a := input_a; b := input_b)
+  number\bigint\libtommath\set_u32(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1059,10 +1059,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   get integer, set integer and init with integer, behaves like two complement for negative numbers (uint64_t)
 
-  **Call shape:**
+  **Call shape [`mp_set_u64`](../../docs/core_catalog/bindings/number.lm2#L2710):**
 
   ```lm2
-  number\bigint\libtommath\set_u64(a := input_a; b := input_b)
+  number\bigint\libtommath\set_u64(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1075,10 +1075,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   get integer, set integer (unsigned long)
 
-  **Call shape:**
+  **Call shape [`mp_set_ul`](../../docs/core_catalog/bindings/number.lm2#L2618):**
 
   ```lm2
-  number\bigint\libtommath\set_ul(a := input_a; b := input_b)
+  number\bigint\libtommath\set_ul(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1091,7 +1091,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   get integer, set integer (unsigned long long)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mp_set_ull`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [tommath.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L345) · [tommath.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L347)
 
@@ -1101,10 +1101,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   stores a bignum as a ASCII string in a given radix (2..64)
 
-  **Call shape:**
+  **Call shape [`mp_to_radix`](../../docs/core_catalog/bindings/number.lm2#L2373):**
 
   ```lm2
-  number\bigint\libtommath\to_radix(a := input_a; str := input_str; maxlen := input_maxlen; written := input_written; radix := input_radix)
+  number\bigint\libtommath\to_radix(input_a input_str input_maxlen input_written input_radix)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1117,10 +1117,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   store in signed [big endian] format
 
-  **Call shape:**
+  **Call shape [`mp_to_sbin`](../../docs/core_catalog/bindings/number.lm2#L1864):**
 
   ```lm2
-  number\bigint\libtommath\to_sbin(a := input_a; buf := input_buf; maxlen := input_maxlen; written := input_written)
+  number\bigint\libtommath\to_sbin(input_a input_buf input_maxlen input_written)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1131,7 +1131,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
 - [`number\bigint\to_signed_bin`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_73221b50acdfd89c)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mp_to_signed_bin`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [tommath.h:741](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L741)
 
@@ -1139,7 +1139,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
 - [`number\bigint\to_signed_bin_n`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_129283116da75af2)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mp_to_signed_bin_n`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [tommath.h:742](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L742)
 
@@ -1149,10 +1149,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   store in unsigned [big endian] format
 
-  **Call shape:**
+  **Call shape [`mp_to_ubin`](../../docs/core_catalog/bindings/number.lm2#L1873):**
 
   ```lm2
-  number\bigint\libtommath\to_ubin(a := input_a; buf := input_buf; maxlen := input_maxlen; written := input_written)
+  number\bigint\libtommath\to_ubin(input_a input_buf input_maxlen input_written)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1163,7 +1163,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
 - [`number\bigint\to_unsigned_bin`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_dadc010eca5339ea)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mp_to_unsigned_bin`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [tommath.h:736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L736)
 
@@ -1171,7 +1171,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
 - [`number\bigint\to_unsigned_bin_n`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0ffb1d8448bd98fb)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mp_to_unsigned_bin_n`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [tommath.h:737](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L737)
 
@@ -1179,7 +1179,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
 - [`number\bigint\toradix`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c63dea798718a2c4)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mp_toradix`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [tommath.h:753](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L753)
 
@@ -1187,7 +1187,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
 - [`number\bigint\toradix_n`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_cae0ffc1e379c7a2)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mp_toradix_n`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [tommath.h:754](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L754)
 
@@ -1197,10 +1197,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   unpack binary data
 
-  **Call shape:**
+  **Call shape [`mp_unpack`](../../docs/core_catalog/bindings/number.lm2#L2853):**
 
   ```lm2
-  number\bigint\libtommath\unpack(rop := input_rop; count := input_count; order := input_order; size := input_size; endian := input_endian; nails := input_nails; op := input_op)
+  number\bigint\libtommath\unpack(input_rop input_count input_order input_size input_endian input_nails input_op)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1220,10 +1220,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
 - [`number\bigint\MP_SIGN`](../../docs/core_catalog/bindings/number.lm2#L21)
 
-  **Call shape:**
+  **Call shape [`MP_SIGN`](../../docs/core_catalog/bindings/number.lm2#L21):**
 
   ```lm2
-  number\bigint\imath\MP_SIGN(Z := input_Z)
+  number\bigint\imath\MP_SIGN(input_Z)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1236,10 +1236,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   trim unused digits
 
-  **Call shape:**
+  **Call shape [`mp_clamp`](../../docs/core_catalog/bindings/number.lm2#L2891):**
 
   ```lm2
-  number\bigint\libtommath\clamp(a := input_a)
+  number\bigint\libtommath\clamp(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1252,10 +1252,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   compare a to b
 
-  **Call shape:**
+  **Call shape [`mp_cmp`](../../docs/core_catalog/bindings/number.lm2#L1711):**
 
   ```lm2
-  number\bigint\libtommath\cmp(a := input_a; b := input_b)
+  number\bigint\libtommath\cmp(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1268,10 +1268,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   compare against a single digit
 
-  **Call shape:**
+  **Call shape [`mp_cmp_d`](../../docs/core_catalog/bindings/number.lm2#L2014):**
 
   ```lm2
-  number\bigint\libtommath\cmp_d(a := input_a; b := input_b)
+  number\bigint\libtommath\cmp_d(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1284,10 +1284,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   compare |a| to |b|
 
-  **Call shape:**
+  **Call shape [`mp_cmp_mag`](../../docs/core_catalog/bindings/number.lm2#L1718):**
 
   ```lm2
-  number\bigint\libtommath\cmp_mag(a := input_a; b := input_b)
+  number\bigint\libtommath\cmp_mag(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1300,10 +1300,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Returns the comparator of `a` and `b`.
 
-  **Call shape:**
+  **Call shape [`mp_int_compare`](../../docs/core_catalog/bindings/number.lm2#L75):**
 
   ```lm2
-  number\bigint\imath\mp_int_compare(a := input_a; b := input_b)
+  number\bigint\imath\mp_int_compare(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1316,10 +1316,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Returns the comparator of the magnitudes of `a` and `b`, disregarding their signs. Neither `a` nor `b` is modified by the comparison.
 
-  **Call shape:**
+  **Call shape [`mp_int_compare_unsigned`](../../docs/core_catalog/bindings/number.lm2#L83):**
 
   ```lm2
-  number\bigint\imath\mp_int_compare_unsigned(a := input_a; b := input_b)
+  number\bigint\imath\mp_int_compare_unsigned(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1332,10 +1332,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Returns the comparator of `z` and the unsigned value `uv`.
 
-  **Call shape:**
+  **Call shape [`mp_int_compare_uvalue`](../../docs/core_catalog/bindings/number.lm2#L943):**
 
   ```lm2
-  number\bigint\imath\mp_int_compare_uvalue(z := input_z; uv := input_uv)
+  number\bigint\imath\mp_int_compare_uvalue(input_z input_uv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1348,10 +1348,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Returns the comparator of `z` and the signed value `v`.
 
-  **Call shape:**
+  **Call shape [`mp_int_compare_value`](../../docs/core_catalog/bindings/number.lm2#L793):**
 
   ```lm2
-  number\bigint\imath\mp_int_compare_value(z := input_z; v := input_v)
+  number\bigint\imath\mp_int_compare_value(input_z input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1364,10 +1364,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Returns the comparator of `z` and zero.
 
-  **Call shape:**
+  **Call shape [`mp_int_compare_zero`](../../docs/core_catalog/bindings/number.lm2#L351):**
 
   ```lm2
-  number\bigint\imath\mp_int_compare_zero(z := input_z)
+  number\bigint\imath\mp_int_compare_zero(input_z)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1380,10 +1380,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Reports whether `z` is even, having remainder 0 when divided by 2.
 
-  **Call shape:**
+  **Call shape [`mp_int_is_even`](../../docs/core_catalog/bindings/number.lm2#L303):**
 
   ```lm2
-  number\bigint\imath\mp_int_is_even(z := input_z)
+  number\bigint\imath\mp_int_is_even(input_z)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1396,10 +1396,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Reports whether `z` is odd, having remainder 1 when divided by 2.
 
-  **Call shape:**
+  **Call shape [`mp_int_is_odd`](../../docs/core_catalog/bindings/number.lm2#L309):**
 
   ```lm2
-  number\bigint\imath\mp_int_is_odd(z := input_z)
+  number\bigint\imath\mp_int_is_odd(input_z)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1412,10 +1412,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Returns `k >= 0` such that `z` is `2^k`, if such a `k` exists. If no such `k` exists, the function returns -1.
 
-  **Call shape:**
+  **Call shape [`mp_int_is_pow2`](../../docs/core_catalog/bindings/number.lm2#L357):**
 
   ```lm2
-  number\bigint\imath\mp_int_is_pow2(z := input_z)
+  number\bigint\imath\mp_int_is_pow2(input_z)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1428,10 +1428,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   is number a square?
 
-  **Call shape:**
+  **Call shape [`mp_is_square`](../../docs/core_catalog/bindings/number.lm2#L2239):**
 
   ```lm2
-  number\bigint\libtommath\is_square(arg := input_arg; ret := input_ret)
+  number\bigint\libtommath\is_square(input_arg input_ret)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1444,10 +1444,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   ---> Basic Manipulations <---
 
-  **Call shape:**
+  **Call shape [`mp_iseven`](../../docs/core_catalog/bindings/number.lm2#L1621):**
 
   ```lm2
-  number\bigint\libtommath\iseven(a := input_a)
+  number\bigint\libtommath\iseven(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1458,10 +1458,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
 - [`number\bigint\isodd`](../../docs/core_catalog/bindings/number.lm2#L1626)
 
-  **Call shape:**
+  **Call shape [`mp_isodd`](../../docs/core_catalog/bindings/number.lm2#L1626):**
 
   ```lm2
-  number\bigint\libtommath\isodd(a := input_a)
+  number\bigint\libtommath\isodd(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1474,10 +1474,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Returns the comparator of `a` and `b`.
 
-  **Call shape:**
+  **Call shape [`mp_rat_compare`](../../docs/core_catalog/bindings/number.lm2#L408):**
 
   ```lm2
-  number\bigint\imath\mp_rat_compare(a := input_a; b := input_b)
+  number\bigint\imath\mp_rat_compare(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1490,10 +1490,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Returns the comparator of the magnitudes of `a` and `b`, disregarding their signs. Neither `a` nor `b` is modified by the comparison.
 
-  **Call shape:**
+  **Call shape [`mp_rat_compare_unsigned`](../../docs/core_catalog/bindings/number.lm2#L416):**
 
   ```lm2
-  number\bigint\imath\mp_rat_compare_unsigned(a := input_a; b := input_b)
+  number\bigint\imath\mp_rat_compare_unsigned(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1506,10 +1506,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Returns the comparator of `r` and the signed ratio `n / d`. It returns `MP_UNDEF` if `d` is zero.
 
-  **Call shape:**
+  **Call shape [`mp_rat_compare_value`](../../docs/core_catalog/bindings/number.lm2#L1277):**
 
   ```lm2
-  number\bigint\imath\mp_rat_compare_value(r := input_r; n := input_n; d := input_d)
+  number\bigint\imath\mp_rat_compare_value(input_r input_n input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1522,10 +1522,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Returns the comparator of `r` and zero.
 
-  **Call shape:**
+  **Call shape [`mp_rat_compare_zero`](../../docs/core_catalog/bindings/number.lm2#L563):**
 
   ```lm2
-  number\bigint\imath\mp_rat_compare_zero(r := input_r)
+  number\bigint\imath\mp_rat_compare_zero(input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1538,10 +1538,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Reports whether `r` is an integer, having canonical denominator 1.
 
-  **Call shape:**
+  **Call shape [`mp_rat_is_integer`](../../docs/core_catalog/bindings/number.lm2#L511):**
 
   ```lm2
-  number\bigint\imath\mp_rat_is_integer(r := input_r)
+  number\bigint\imath\mp_rat_is_integer(input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1554,10 +1554,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   Reports the sign of `r`.
 
-  **Call shape:**
+  **Call shape [`mp_rat_sign`](../../docs/core_catalog/bindings/number.lm2#L553):**
 
   ```lm2
-  number\bigint\imath\mp_rat_sign(r := input_r)
+  number\bigint\imath\mp_rat_sign(input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1568,7 +1568,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
 - [`number\bigint\signed_bin_size`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_4947d9db285bfb16)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mp_signed_bin_size`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [tommath.h:739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L739)
 
@@ -1578,10 +1578,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   shift right by a certain bit count with sign extension
 
-  **Call shape:**
+  **Call shape [`mp_signed_rsh`](../../docs/core_catalog/bindings/number.lm2#L2155):**
 
   ```lm2
-  number\bigint\libtommath\signed_rsh(a := input_a; b := input_b; c := input_c)
+  number\bigint\libtommath\signed_rsh(input_a input_b input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1603,7 +1603,7 @@ Examples:
         c.mp_int: z
         return: int
         run:
-            return: number\bigint\mp_int_compare_zero(z := z)
+            return: number\bigint\mp_int_compare_zero(z)
 ```
 
 Native inputs of this example:
@@ -1641,10 +1641,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   b = |a|
 
-  **Call shape:**
+  **Call shape [`mp_abs`](../../docs/core_catalog/bindings/number.lm2#L2288):**
 
   ```lm2
-  number\bigint\libtommath\abs(a := input_a; b := input_b)
+  number\bigint\libtommath\abs(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1657,10 +1657,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   c = a + b
 
-  **Call shape:**
+  **Call shape [`mp_add`](../../docs/core_catalog/bindings/number.lm2#L1888):**
 
   ```lm2
-  number\bigint\libtommath\add(a := input_a; b := input_b; c := input_c)
+  number\bigint\libtommath\add(input_a input_b input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1673,10 +1673,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   c = a + b
 
-  **Call shape:**
+  **Call shape [`mp_add_d`](../../docs/core_catalog/bindings/number.lm2#L2061):**
 
   ```lm2
-  number\bigint\libtommath\add_d(a := input_a; b := input_b; c := input_c)
+  number\bigint\libtommath\add_d(input_a input_b input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1689,10 +1689,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   d = a + b (mod c)
 
-  **Call shape:**
+  **Call shape [`mp_addmod`](../../docs/core_catalog/bindings/number.lm2#L1829):**
 
   ```lm2
-  number\bigint\libtommath\addmod(a := input_a; b := input_b; c := input_c; d := input_d)
+  number\bigint\libtommath\addmod(input_a input_b input_c input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1705,10 +1705,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   Decrement "a" by one like "a--". Changes input!
 
-  **Call shape:**
+  **Call shape [`mp_decr`](../../docs/core_catalog/bindings/number.lm2#L2864):**
 
   ```lm2
-  number\bigint\libtommath\decr(a := input_a)
+  number\bigint\libtommath\decr(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1721,10 +1721,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   a/b => cb + d == a
 
-  **Call shape:**
+  **Call shape [`mp_div`](../../docs/core_catalog/bindings/number.lm2#L1758):**
 
   ```lm2
-  number\bigint\libtommath\div(a := input_a; b := input_b; c := input_c; d := input_d)
+  number\bigint\libtommath\div(input_a input_b input_c input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1737,10 +1737,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   b = a/2
 
-  **Call shape:**
+  **Call shape [`mp_div_2`](../../docs/core_catalog/bindings/number.lm2#L2309):**
 
   ```lm2
-  number\bigint\libtommath\div_2(a := input_a; b := input_b)
+  number\bigint\libtommath\div_2(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1753,10 +1753,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   c = a / 2**b, implemented as c = a >> b
 
-  **Call shape:**
+  **Call shape [`mp_div_2d`](../../docs/core_catalog/bindings/number.lm2#L2172):**
 
   ```lm2
-  number\bigint\libtommath\div_2d(a := input_a; b := input_b; c := input_c; d := input_d)
+  number\bigint\libtommath\div_2d(input_a input_b input_c input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1769,7 +1769,7 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   a/3 => 3c + d == a
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mp_div_3`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [tommath.h:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L405) · [tommath.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L406)
 
@@ -1779,10 +1779,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   a/b => cb + d == a
 
-  **Call shape:**
+  **Call shape [`mp_div_d`](../../docs/core_catalog/bindings/number.lm2#L2031):**
 
   ```lm2
-  number\bigint\libtommath\div_d(a := input_a; b := input_b; c := input_c; d := input_d)
+  number\bigint\libtommath\div_d(input_a input_b input_c input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1795,10 +1795,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   Increment "a" by one like "a++". Changes input!
 
-  **Call shape:**
+  **Call shape [`mp_incr`](../../docs/core_catalog/bindings/number.lm2#L2870):**
 
   ```lm2
-  number\bigint\libtommath\incr(a := input_a)
+  number\bigint\libtommath\incr(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1811,10 +1811,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   Sets `c` to the absolute value of `a`.
 
-  **Call shape:**
+  **Call shape [`mp_int_abs`](../../docs/core_catalog/bindings/number.lm2#L202):**
 
   ```lm2
-  number\bigint\imath\mp_int_abs(a := input_a; c := input_c)
+  number\bigint\imath\mp_int_abs(input_a input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1827,10 +1827,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   Sets `c` to the sum of `a` and `b`.
 
-  **Call shape:**
+  **Call shape [`mp_int_add`](../../docs/core_catalog/bindings/number.lm2#L97):**
 
   ```lm2
-  number\bigint\imath\mp_int_add(a := input_a; b := input_b; c := input_c)
+  number\bigint\imath\mp_int_add(input_a input_b input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1843,10 +1843,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   Sets `c` to the sum of `a` and `value`.
 
-  **Call shape:**
+  **Call shape [`mp_int_add_value`](../../docs/core_catalog/bindings/number.lm2#L822):**
 
   ```lm2
-  number\bigint\imath\mp_int_add_value(a := input_a; value := input_value; c := input_c)
+  number\bigint\imath\mp_int_add_value(input_a input_value input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1859,10 +1859,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   Sets `q` and `r` to the quotient and remainder of `a / b`, so that the equation `a == b*q + r` is satisfied and `0 <= |r| < |b|`. Division by powers of 2 is detected and handled efficiently.
 
-  **Call shape:**
+  **Call shape [`mp_int_div`](../../docs/core_catalog/bindings/number.lm2#L190):**
 
   ```lm2
-  number\bigint\imath\mp_int_div(a := input_a; b := input_b; q := input_q; r := input_r)
+  number\bigint\imath\mp_int_div(input_a input_b input_q input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1875,10 +1875,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   Sets `q` and `r` to the quotient and remainder of `a / 2^p2`. This is a special case for division by powers of two that is more efficient than using ordinary division. Note that `mp_int_div()` will automatically handle this case, this function is for cases where you have only the exponent.
 
-  **Call shape:**
+  **Call shape [`mp_int_div_pow2`](../../docs/core_catalog/bindings/number.lm2#L880):**
 
   ```lm2
-  number\bigint\imath\mp_int_div_pow2(a := input_a; p2 := input_p2; q := input_q; r := input_r)
+  number\bigint\imath\mp_int_div_pow2(input_a input_p2 input_q input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1891,10 +1891,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   Sets `q` and `*r` to the quotient and remainder of `a / value`. Division by powers of 2 is detected and handled efficiently. The remainder is pinned to `0 <= *r < b`. Either of `q` or `r` may be NULL.
 
-  **Call shape:**
+  **Call shape [`mp_int_div_value`](../../docs/core_catalog/bindings/number.lm2#L915):**
 
   ```lm2
-  number\bigint\imath\mp_int_div_value(a := input_a; value := input_value; q := input_q; r := input_r)
+  number\bigint\imath\mp_int_div_value(input_a input_value input_q input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1907,10 +1907,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   Sets `c` to the remainder of `a / m`. It returns `MP_UNDEF` if `m == 0`, or `MP_RANGE` if `m < 0` . Otherwise the remainder is pinned to `0 <= c < m`.
 
-  **Call shape:**
+  **Call shape [`mp_int_mod`](../../docs/core_catalog/bindings/number.lm2#L267):**
 
   ```lm2
-  number\bigint\imath\mp_int_mod(a := input_a; m := input_m; c := input_c)
+  number\bigint\imath\mp_int_mod(input_a input_m input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1923,10 +1923,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   Sets `*r` to the remainder of `a / value`. The remainder is pinned to `0 <= r < value`.
 
-  **Call shape:**
+  **Call shape [`mp_int_mod_value`](../../docs/core_catalog/bindings/number.lm2#L930):**
 
   ```lm2
-  number\bigint\imath\mp_int_mod_value(a := input_a; value := input_value; r := input_r)
+  number\bigint\imath\mp_int_mod_value(input_a input_value input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1939,10 +1939,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   Sets `c` to the product of `a` and `b`.
 
-  **Call shape:**
+  **Call shape [`mp_int_mul`](../../docs/core_catalog/bindings/number.lm2#L129):**
 
   ```lm2
-  number\bigint\imath\mp_int_mul(a := input_a; b := input_b; c := input_c)
+  number\bigint\imath\mp_int_mul(input_a input_b input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1955,10 +1955,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   Sets `c` to the product of `a` and `2^p2`. Requires `p2 >= 0`.
 
-  **Call shape:**
+  **Call shape [`mp_int_mul_pow2`](../../docs/core_catalog/bindings/number.lm2#L808):**
 
   ```lm2
-  number\bigint\imath\mp_int_mul_pow2(a := input_a; p2 := input_p2; c := input_c)
+  number\bigint\imath\mp_int_mul_pow2(input_a input_p2 input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1971,10 +1971,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   Sets `c` to the product of `a` and `value`.
 
-  **Call shape:**
+  **Call shape [`mp_int_mul_value`](../../docs/core_catalog/bindings/number.lm2#L830):**
 
   ```lm2
-  number\bigint\imath\mp_int_mul_value(a := input_a; value := input_value; c := input_c)
+  number\bigint\imath\mp_int_mul_value(input_a input_value input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1987,10 +1987,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   Sets the number of digits below which multiplication will use the standard quadratic "schoolbook" multiplication algorithm rather than Karatsuba-Ofman. Requires `ndigits >= sizeof(mp_word)`.
 
-  **Call shape:**
+  **Call shape [`mp_int_multiply_threshold`](../../docs/core_catalog/bindings/number.lm2#L616):**
 
   ```lm2
-  number\bigint\imath\mp_int_multiply_threshold(ndigits := input_ndigits)
+  number\bigint\imath\mp_int_multiply_threshold(input_ndigits)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2003,10 +2003,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   Sets `c` to the additive inverse (negation) of `a`.
 
-  **Call shape:**
+  **Call shape [`mp_int_neg`](../../docs/core_catalog/bindings/number.lm2#L217):**
 
   ```lm2
-  number\bigint\imath\mp_int_neg(a := input_a; c := input_c)
+  number\bigint\imath\mp_int_neg(input_a input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2019,10 +2019,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   Sets `c` to the square of `a`.
 
-  **Call shape:**
+  **Call shape [`mp_int_sqr`](../../docs/core_catalog/bindings/number.lm2#L224):**
 
   ```lm2
-  number\bigint\imath\mp_int_sqr(a := input_a; c := input_c)
+  number\bigint\imath\mp_int_sqr(input_a input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2035,10 +2035,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   Sets `c` to the difference of `a` less `b`.
 
-  **Call shape:**
+  **Call shape [`mp_int_sub`](../../docs/core_catalog/bindings/number.lm2#L137):**
 
   ```lm2
-  number\bigint\imath\mp_int_sub(a := input_a; b := input_b; c := input_c)
+  number\bigint\imath\mp_int_sub(input_a input_b input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2051,10 +2051,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   Sets `c` to the difference of `a` less `value`.
 
-  **Call shape:**
+  **Call shape [`mp_int_sub_value`](../../docs/core_catalog/bindings/number.lm2#L838):**
 
   ```lm2
-  number\bigint\imath\mp_int_sub_value(a := input_a; value := input_value; c := input_c)
+  number\bigint\imath\mp_int_sub_value(input_a input_value input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2067,10 +2067,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   Sets `z` to zero. The allocated storage of `z` is not changed.
 
-  **Call shape:**
+  **Call shape [`mp_int_zero`](../../docs/core_catalog/bindings/number.lm2#L379):**
 
   ```lm2
-  number\bigint\imath\mp_int_zero(z := input_z)
+  number\bigint\imath\mp_int_zero(input_z)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2083,10 +2083,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   c = a mod b, 0 <= c < b
 
-  **Call shape:**
+  **Call shape [`mp_mod`](../../docs/core_catalog/bindings/number.lm2#L1928):**
 
   ```lm2
-  number\bigint\libtommath\mod(a := input_a; b := input_b; c := input_c)
+  number\bigint\libtommath\mod(input_a input_b input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2099,10 +2099,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   c = a mod 2**b
 
-  **Call shape:**
+  **Call shape [`mp_mod_2d`](../../docs/core_catalog/bindings/number.lm2#L2131):**
 
   ```lm2
-  number\bigint\libtommath\mod_2d(a := input_a; b := input_b; c := input_c)
+  number\bigint\libtommath\mod_2d(input_a input_b input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2115,10 +2115,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   c = a mod b, 0 <= c < b
 
-  **Call shape:**
+  **Call shape [`mp_mod_d`](../../docs/core_catalog/bindings/number.lm2#L2046):**
 
   ```lm2
-  number\bigint\libtommath\mod_d(a := input_a; b := input_b; c := input_c)
+  number\bigint\libtommath\mod_d(input_a input_b input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2131,10 +2131,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   c = a * b
 
-  **Call shape:**
+  **Call shape [`mp_mul`](../../docs/core_catalog/bindings/number.lm2#L1936):**
 
   ```lm2
-  number\bigint\libtommath\mul(a := input_a; b := input_b; c := input_c)
+  number\bigint\libtommath\mul(input_a input_b input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2147,10 +2147,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   b = a*2
 
-  **Call shape:**
+  **Call shape [`mp_mul_2`](../../docs/core_catalog/bindings/number.lm2#L2316):**
 
   ```lm2
-  number\bigint\libtommath\mul_2(a := input_a; b := input_b)
+  number\bigint\libtommath\mul_2(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2163,10 +2163,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   c = a * 2**b, implemented as c = a << b
 
-  **Call shape:**
+  **Call shape [`mp_mul_2d`](../../docs/core_catalog/bindings/number.lm2#L2139):**
 
   ```lm2
-  number\bigint\libtommath\mul_2d(a := input_a; b := input_b; c := input_c)
+  number\bigint\libtommath\mul_2d(input_a input_b input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2179,10 +2179,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   c = a * b
 
-  **Call shape:**
+  **Call shape [`mp_mul_d`](../../docs/core_catalog/bindings/number.lm2#L2069):**
 
   ```lm2
-  number\bigint\libtommath\mul_d(a := input_a; b := input_b; c := input_c)
+  number\bigint\libtommath\mul_d(input_a input_b input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2195,10 +2195,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   d = a * b (mod c)
 
-  **Call shape:**
+  **Call shape [`mp_mulmod`](../../docs/core_catalog/bindings/number.lm2#L1838):**
 
   ```lm2
-  number\bigint\libtommath\mulmod(a := input_a; b := input_b; c := input_c; d := input_d)
+  number\bigint\libtommath\mulmod(input_a input_b input_c input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2211,10 +2211,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   b = -a
 
-  **Call shape:**
+  **Call shape [`mp_neg`](../../docs/core_catalog/bindings/number.lm2#L2323):**
 
   ```lm2
-  number\bigint\libtommath\neg(a := input_a; b := input_b)
+  number\bigint\libtommath\neg(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2227,10 +2227,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   b = a*a
 
-  **Call shape:**
+  **Call shape [`mp_sqr`](../../docs/core_catalog/bindings/number.lm2#L2330):**
 
   ```lm2
-  number\bigint\libtommath\sqr(a := input_a; b := input_b)
+  number\bigint\libtommath\sqr(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2243,10 +2243,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   c = a - b
 
-  **Call shape:**
+  **Call shape [`mp_sub`](../../docs/core_catalog/bindings/number.lm2#L1960):**
 
   ```lm2
-  number\bigint\libtommath\sub(a := input_a; b := input_b; c := input_c)
+  number\bigint\libtommath\sub(input_a input_b input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2259,10 +2259,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   c = a - b
 
-  **Call shape:**
+  **Call shape [`mp_sub_d`](../../docs/core_catalog/bindings/number.lm2#L2077):**
 
   ```lm2
-  number\bigint\libtommath\sub_d(a := input_a; b := input_b; c := input_c)
+  number\bigint\libtommath\sub_d(input_a input_b input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2275,10 +2275,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   d = a - b (mod c)
 
-  **Call shape:**
+  **Call shape [`mp_submod`](../../docs/core_catalog/bindings/number.lm2#L1847):**
 
   ```lm2
-  number\bigint\libtommath\submod(a := input_a; b := input_b; c := input_c; d := input_d)
+  number\bigint\libtommath\submod(input_a input_b input_c input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2291,7 +2291,7 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   right shift with sign extension
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mp_tc_div_2d`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [tommath.h:465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L465) · [tommath.h:466](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L466)
 
@@ -2301,10 +2301,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   set to zero
 
-  **Call shape:**
+  **Call shape [`mp_zero`](../../docs/core_catalog/bindings/number.lm2#L2903):**
 
   ```lm2
-  number\bigint\libtommath\zero(a := input_a)
+  number\bigint\libtommath\zero(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2325,10 +2325,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   Sets `c` to the absolute value of `a`.
 
-  **Call shape:**
+  **Call shape [`mp_rat_abs`](../../docs/core_catalog/bindings/number.lm2#L466):**
 
   ```lm2
-  number\bigint\imath\mp_rat_abs(a := input_a; c := input_c)
+  number\bigint\imath\mp_rat_abs(input_a input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2341,10 +2341,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   Sets `c` to the sum of `a` and `b`.
 
-  **Call shape:**
+  **Call shape [`mp_rat_add`](../../docs/core_catalog/bindings/number.lm2#L430):**
 
   ```lm2
-  number\bigint\imath\mp_rat_add(a := input_a; b := input_b; c := input_c)
+  number\bigint\imath\mp_rat_add(input_a input_b input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2357,10 +2357,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   Sets `c` to the sum of `a` and integer `b`.
 
-  **Call shape:**
+  **Call shape [`mp_rat_add_int`](../../docs/core_catalog/bindings/number.lm2#L1041):**
 
   ```lm2
-  number\bigint\imath\mp_rat_add_int(a := input_a; b := input_b; c := input_c)
+  number\bigint\imath\mp_rat_add_int(input_a input_b input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2373,10 +2373,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   Sets `c` to the ratio `a / b` if that ratio is defined. It returns `MP_UNDEF` if `b` is zero.
 
-  **Call shape:**
+  **Call shape [`mp_rat_div`](../../docs/core_catalog/bindings/number.lm2#L438):**
 
   ```lm2
-  number\bigint\imath\mp_rat_div(a := input_a; b := input_b; c := input_c)
+  number\bigint\imath\mp_rat_div(input_a input_b input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2389,10 +2389,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   Sets `c` to the ratio `a / b` if that ratio is defined. It returns `MP_UNDEF` if `b` is zero.
 
-  **Call shape:**
+  **Call shape [`mp_rat_div_int`](../../docs/core_catalog/bindings/number.lm2#L1049):**
 
   ```lm2
-  number\bigint\imath\mp_rat_div_int(a := input_a; b := input_b; c := input_c)
+  number\bigint\imath\mp_rat_div_int(input_a input_b input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2405,10 +2405,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   Sets `c` to the product of `a` and `b`.
 
-  **Call shape:**
+  **Call shape [`mp_rat_mul`](../../docs/core_catalog/bindings/number.lm2#L446):**
 
   ```lm2
-  number\bigint\imath\mp_rat_mul(a := input_a; b := input_b; c := input_c)
+  number\bigint\imath\mp_rat_mul(input_a input_b input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2421,10 +2421,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   Sets `c` to the product of `a` and integer `b`.
 
-  **Call shape:**
+  **Call shape [`mp_rat_mul_int`](../../docs/core_catalog/bindings/number.lm2#L1057):**
 
   ```lm2
-  number\bigint\imath\mp_rat_mul_int(a := input_a; b := input_b; c := input_c)
+  number\bigint\imath\mp_rat_mul_int(input_a input_b input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2437,10 +2437,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   Sets `c` to the absolute value of `a`.
 
-  **Call shape:**
+  **Call shape [`mp_rat_neg`](../../docs/core_catalog/bindings/number.lm2#L481):**
 
   ```lm2
-  number\bigint\imath\mp_rat_neg(a := input_a; c := input_c)
+  number\bigint\imath\mp_rat_neg(input_a input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2453,10 +2453,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   Sets `c` to the reciprocal of `a` if the reciprocal is defined. It returns `MP_UNDEF` if `a` is zero.
 
-  **Call shape:**
+  **Call shape [`mp_rat_recip`](../../docs/core_catalog/bindings/number.lm2#L488):**
 
   ```lm2
-  number\bigint\imath\mp_rat_recip(a := input_a; c := input_c)
+  number\bigint\imath\mp_rat_recip(input_a input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2469,10 +2469,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   Sets `c` to the difference of `a` less `b`.
 
-  **Call shape:**
+  **Call shape [`mp_rat_sub`](../../docs/core_catalog/bindings/number.lm2#L454):**
 
   ```lm2
-  number\bigint\imath\mp_rat_sub(a := input_a; b := input_b; c := input_c)
+  number\bigint\imath\mp_rat_sub(input_a input_b input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2485,10 +2485,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   Sets `c` to the difference of `a` less integer `b`.
 
-  **Call shape:**
+  **Call shape [`mp_rat_sub_int`](../../docs/core_catalog/bindings/number.lm2#L1065):**
 
   ```lm2
-  number\bigint\imath\mp_rat_sub_int(a := input_a; b := input_b; c := input_c)
+  number\bigint\imath\mp_rat_sub_int(input_a input_b input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2501,10 +2501,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   Sets `r` to zero. The allocated storage of `r` is not changed.
 
-  **Call shape:**
+  **Call shape [`mp_rat_zero`](../../docs/core_catalog/bindings/number.lm2#L585):**
 
   ```lm2
-  number\bigint\imath\mp_rat_zero(r := input_r)
+  number\bigint\imath\mp_rat_zero(input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2525,10 +2525,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   two complement and
 
-  **Call shape:**
+  **Call shape [`mp_and`](../../docs/core_catalog/bindings/number.lm2#L1896):**
 
   ```lm2
-  number\bigint\libtommath\and(a := input_a; b := input_b; c := input_c)
+  number\bigint\libtommath\and(input_a input_b input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2541,10 +2541,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   Counts the number of lsbs which are zero before the first zero bit
 
-  **Call shape:**
+  **Call shape [`mp_cnt_lsb`](../../docs/core_catalog/bindings/number.lm2#L1677):**
 
   ```lm2
-  number\bigint\libtommath\cnt_lsb(a := input_a)
+  number\bigint\libtommath\cnt_lsb(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2557,10 +2557,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   b = ~a (bitwise not, two complement)
 
-  **Call shape:**
+  **Call shape [`mp_complement`](../../docs/core_catalog/bindings/number.lm2#L2295):**
 
   ```lm2
-  number\bigint\libtommath\complement(a := input_a; b := input_b)
+  number\bigint\libtommath\complement(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2573,10 +2573,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   ---> radix conversion <---
 
-  **Call shape:**
+  **Call shape [`mp_count_bits`](../../docs/core_catalog/bindings/number.lm2#L1683):**
 
   ```lm2
-  number\bigint\libtommath\count_bits(a := input_a)
+  number\bigint\libtommath\count_bits(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2589,10 +2589,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   Returns the number of significant bits in `z`.
 
-  **Call shape:**
+  **Call shape [`mp_int_count_bits`](../../docs/core_catalog/bindings/number.lm2#L335):**
 
   ```lm2
-  number\bigint\imath\mp_int_count_bits(z := input_z)
+  number\bigint\imath\mp_int_count_bits(input_z)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2605,10 +2605,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   left shift by "b" digits
 
-  **Call shape:**
+  **Call shape [`mp_lshd`](../../docs/core_catalog/bindings/number.lm2#L2766):**
 
   ```lm2
-  number\bigint\libtommath\lshd(a := input_a; b := input_b)
+  number\bigint\libtommath\lshd(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2621,10 +2621,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   two complement or
 
-  **Call shape:**
+  **Call shape [`mp_or`](../../docs/core_catalog/bindings/number.lm2#L1944):**
 
   ```lm2
-  number\bigint\libtommath\or(a := input_a; b := input_b; c := input_c)
+  number\bigint\libtommath\or(input_a input_b input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2637,10 +2637,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   right shift by "b" digits
 
-  **Call shape:**
+  **Call shape [`mp_rshd`](../../docs/core_catalog/bindings/number.lm2#L2784):**
 
   ```lm2
-  number\bigint\libtommath\rshd(a := input_a; b := input_b)
+  number\bigint\libtommath\rshd(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2653,7 +2653,7 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   c = a AND b (two complement)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mp_tc_and`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [tommath.h:458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L458) · [tommath.h:459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L459)
 
@@ -2663,7 +2663,7 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   c = a OR b (two complement)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mp_tc_or`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [tommath.h:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L454) · [tommath.h:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L455)
 
@@ -2673,7 +2673,7 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   c = a XOR b (two complement)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mp_tc_xor`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [tommath.h:450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L450) · [tommath.h:451](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L451)
 
@@ -2683,10 +2683,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   two complement xor
 
-  **Call shape:**
+  **Call shape [`mp_xor`](../../docs/core_catalog/bindings/number.lm2#L1968):**
 
   ```lm2
-  number\bigint\libtommath\xor(a := input_a; b := input_b; c := input_c)
+  number\bigint\libtommath\xor(input_a input_b input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2704,10 +2704,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   Sets the default number of digits allocated to an `mp_int` constructed by `mp_int_init_size()` with `prec == 0`. Allocations are rounded up to multiples of this value. `MP_DEFAULT_PREC` is the default value. Requires `ndigits > 0`.
 
-  **Call shape:**
+  **Call shape [`mp_int_default_precision`](../../docs/core_catalog/bindings/number.lm2#L609):**
 
   ```lm2
-  number\bigint\imath\mp_int_default_precision(ndigits := input_ndigits)
+  number\bigint\imath\mp_int_default_precision(input_ndigits)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2729,10 +2729,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   computes a = 2**b
 
-  **Call shape:**
+  **Call shape [`mp_2expt`](../../docs/core_catalog/bindings/number.lm2#L2773):**
 
   ```lm2
-  number\bigint\libtommath\op_2expt(a := input_a; b := input_b)
+  number\bigint\libtommath\op_2expt(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2743,7 +2743,7 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
 - [`number\bigint\expt_d`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_e51991dbf753d87d)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mp_expt_d`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [tommath.h:560](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L560)
 
@@ -2751,7 +2751,7 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
 - [`number\bigint\expt_d_ex`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_faa180432200c00b)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mp_expt_d_ex`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [tommath.h:561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L561)
 
@@ -2761,10 +2761,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   c = a**b
 
-  **Call shape:**
+  **Call shape [`mp_expt_n`](../../docs/core_catalog/bindings/number.lm2#L2123):**
 
   ```lm2
-  number\bigint\libtommath\expt_n(a := input_a; b := input_b; c := input_c)
+  number\bigint\libtommath\expt_n(input_a input_b input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2775,7 +2775,7 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
 - [`number\bigint\expt_u32`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_e96d4cc438076720)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mp_expt_u32`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [tommath.h:559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L559)
 
@@ -2785,10 +2785,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   Sets `c` to the value of `a` raised to the `b` power. It returns `MP_RANGE` if `b < 0`.
 
-  **Call shape:**
+  **Call shape [`mp_int_expt`](../../docs/core_catalog/bindings/number.lm2#L852):**
 
   ```lm2
-  number\bigint\imath\mp_int_expt(a := input_a; b := input_b; c := input_c)
+  number\bigint\imath\mp_int_expt(input_a input_b input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2801,10 +2801,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   Sets `c` to the value of `a` raised to the `b` power. It returns `MP_RANGE`) if `b < 0`.
 
-  **Call shape:**
+  **Call shape [`mp_int_expt_full`](../../docs/core_catalog/bindings/number.lm2#L105):**
 
   ```lm2
-  number\bigint\imath\mp_int_expt_full(a := input_a; b := input_b; c := input_c)
+  number\bigint\imath\mp_int_expt_full(input_a input_b input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2817,10 +2817,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   Sets `c` to the value of `a` raised to the `b` power. It returns `MP_RANGE` if `b < 0`.
 
-  **Call shape:**
+  **Call shape [`mp_int_expt_value`](../../docs/core_catalog/bindings/number.lm2#L1342):**
 
   ```lm2
-  number\bigint\imath\mp_int_expt_value(a := input_a; b := input_b; c := input_c)
+  number\bigint\imath\mp_int_expt_value(input_a input_b input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2833,10 +2833,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   Sets `c` to the greatest integer not less than the `b`th root of `a`, using Newton's root-finding algorithm. It returns `MP_UNDEF` if `a < 0` and `b` is even.
 
-  **Call shape:**
+  **Call shape [`mp_int_root`](../../docs/core_catalog/bindings/number.lm2#L861):**
 
   ```lm2
-  number\bigint\imath\mp_int_root(a := input_a; b := input_b; c := input_c)
+  number\bigint\imath\mp_int_root(input_a input_b input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2849,10 +2849,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   Sets `c` to the greatest integer not less than the square root of `a`. This is a special case of `mp_int_root()`.
 
-  **Call shape:**
+  **Call shape [`mp_int_sqrt`](../../docs/core_catalog/bindings/number.lm2#L232):**
 
   ```lm2
-  number\bigint\imath\mp_int_sqrt(a := input_a; c := input_c)
+  number\bigint\imath\mp_int_sqrt(input_a input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2865,10 +2865,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   Integer logarithm to integer base
 
-  **Call shape:**
+  **Call shape [`mp_log_n`](../../docs/core_catalog/bindings/number.lm2#L2187):**
 
   ```lm2
-  number\bigint\libtommath\log_n(a := input_a; base := input_base; c := input_c)
+  number\bigint\libtommath\log_n(input_a input_base input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2879,7 +2879,7 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
 - [`number\bigint\log_u32`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_77d4ecf2485fd4db)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mp_log_u32`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [tommath.h:555](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L555)
 
@@ -2887,7 +2887,7 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
 - [`number\bigint\n_root`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_d91ded948cc87e45)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mp_n_root`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [tommath.h:569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L569)
 
@@ -2895,7 +2895,7 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
 - [`number\bigint\n_root_ex`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c0e5e0c8808e062d)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mp_n_root_ex`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [tommath.h:570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L570)
 
@@ -2905,10 +2905,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   Sets `c` to the value of `a` raised to the `b` power. It returns `MP_RANGE` if `b < 0`.
 
-  **Call shape:**
+  **Call shape [`mp_rat_expt`](../../docs/core_catalog/bindings/number.lm2#L1247):**
 
   ```lm2
-  number\bigint\imath\mp_rat_expt(a := input_a; b := input_b; c := input_c)
+  number\bigint\imath\mp_rat_expt(input_a input_b input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2921,10 +2921,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   finds one of the b'th root of a, such that |c|**b <= |a|
 
-  **Call shape:**
+  **Call shape [`mp_root_n`](../../docs/core_catalog/bindings/number.lm2#L2147):**
 
   ```lm2
-  number\bigint\libtommath\root_n(a := input_a; b := input_b; c := input_c)
+  number\bigint\libtommath\root_n(input_a input_b input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2935,7 +2935,7 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
 - [`number\bigint\root_u32`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0b572148d32896ad)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mp_root_u32`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [tommath.h:568](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L568)
 
@@ -2945,10 +2945,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   special sqrt algo
 
-  **Call shape:**
+  **Call shape [`mp_sqrt`](../../docs/core_catalog/bindings/number.lm2#L2354):**
 
   ```lm2
-  number\bigint\libtommath\sqrt(arg := input_arg; ret := input_ret)
+  number\bigint\libtommath\sqrt(input_arg input_ret)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2977,10 +2977,10 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   returns 1 if a is a valid DR modulus
 
-  **Call shape:**
+  **Call shape [`mp_dr_is_modulus`](../../docs/core_catalog/bindings/number.lm2#L1615):**
 
   ```lm2
-  number\bigint\libtommath\dr_is_modulus(a := input_a)
+  number\bigint\libtommath\dr_is_modulus(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2993,10 +2993,10 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   reduces a modulo n using the Diminished Radix method
 
-  **Call shape:**
+  **Call shape [`mp_dr_reduce`](../../docs/core_catalog/bindings/number.lm2#L2572):**
 
   ```lm2
-  number\bigint\libtommath\dr_reduce(x := input_x; n := input_n; k := input_k)
+  number\bigint\libtommath\dr_reduce(input_x input_n input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3009,10 +3009,10 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   sets the value of "d" required for mp_dr_reduce
 
-  **Call shape:**
+  **Call shape [`mp_dr_setup`](../../docs/core_catalog/bindings/number.lm2#L2263):**
 
   ```lm2
-  number\bigint\libtommath\dr_setup(a := input_a; d := input_d)
+  number\bigint\libtommath\dr_setup(input_a input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3025,10 +3025,10 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   Y = G**X (mod P)
 
-  **Call shape:**
+  **Call shape [`mp_exptmod`](../../docs/core_catalog/bindings/number.lm2#L1813):**
 
   ```lm2
-  number\bigint\libtommath\exptmod(G := input_G; X := input_X; P := input_P; Y := input_Y)
+  number\bigint\libtommath\exptmod(input_G input_X input_P input_Y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3041,10 +3041,10 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   produces value such that U1*a + U2*b = U3
 
-  **Call shape:**
+  **Call shape [`mp_exteuclid`](../../docs/core_catalog/bindings/number.lm2#L2001):**
 
   ```lm2
-  number\bigint\libtommath\exteuclid(a := input_a; b := input_b; U1 := input_U1; U2 := input_U2; U3 := input_U3)
+  number\bigint\libtommath\exteuclid(input_a input_b input_U1 input_U2 input_U3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3057,10 +3057,10 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   c = (a, b)
 
-  **Call shape:**
+  **Call shape [`mp_gcd`](../../docs/core_catalog/bindings/number.lm2#L1904):**
 
   ```lm2
-  number\bigint\libtommath\gcd(a := input_a; b := input_b; c := input_c)
+  number\bigint\libtommath\gcd(input_a input_b input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3073,10 +3073,10 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   Reports whether `a` is divisible by `v`.
 
-  **Call shape:**
+  **Call shape [`mp_int_divisible_value`](../../docs/core_catalog/bindings/number.lm2#L762):**
 
   ```lm2
-  number\bigint\imath\mp_int_divisible_value(a := input_a; v := input_v)
+  number\bigint\imath\mp_int_divisible_value(input_a input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3089,10 +3089,10 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   Sets `c` to the greatest common divisor of `a` and `b`, and sets `x` and `y` to values satisfying Bezout's identity `gcd(a, b) = ax + by`.
 
-  **Call shape:**
+  **Call shape [`mp_int_egcd`](../../docs/core_catalog/bindings/number.lm2#L156):**
 
   ```lm2
-  number\bigint\imath\mp_int_egcd(a := input_a; b := input_b; c := input_c; x := input_x; y := input_y)
+  number\bigint\imath\mp_int_egcd(input_a input_b input_c input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3105,10 +3105,10 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   Sets `c` to the value of `a` raised to the `b` power, reduced modulo `m`. It returns `MP_RANGE` if `b < 0` or `MP_UNDEF` if `m == 0`.
 
-  **Call shape:**
+  **Call shape [`mp_int_exptmod`](../../docs/core_catalog/bindings/number.lm2#L173):**
 
   ```lm2
-  number\bigint\imath\mp_int_exptmod(a := input_a; b := input_b; m := input_m; c := input_c)
+  number\bigint\imath\mp_int_exptmod(input_a input_b input_m input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3121,10 +3121,10 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   Sets `c` to the value of `value` raised to the `b` power, modulo `m`. It returns `MP_RANGE` if `b < 0` or `MP_UNDEF` if `m == 0`.
 
-  **Call shape:**
+  **Call shape [`mp_int_exptmod_bvalue`](../../docs/core_catalog/bindings/number.lm2#L1327):**
 
   ```lm2
-  number\bigint\imath\mp_int_exptmod_bvalue(value := input_value; b := input_b; m := input_m; c := input_c)
+  number\bigint\imath\mp_int_exptmod_bvalue(input_value input_b input_m input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3137,10 +3137,10 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   Sets `c` to the value of `a` raised to the `value` power, modulo `m`. It returns `MP_RANGE` if `value < 0` or `MP_UNDEF` if `m == 0`.
 
-  **Call shape:**
+  **Call shape [`mp_int_exptmod_evalue`](../../docs/core_catalog/bindings/number.lm2#L897):**
 
   ```lm2
-  number\bigint\imath\mp_int_exptmod_evalue(a := input_a; value := input_value; m := input_m; c := input_c)
+  number\bigint\imath\mp_int_exptmod_evalue(input_a input_value input_m input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3153,10 +3153,10 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   Sets `c` to the value of `a` raised to the `b` power, reduced modulo `m`, given a precomputed reduction constant `mu` defined for Barrett's modular reduction algorithm.
 
-  **Call shape:**
+  **Call shape [`mp_int_exptmod_known`](../../docs/core_catalog/bindings/number.lm2#L63):**
 
   ```lm2
-  number\bigint\imath\mp_int_exptmod_known(a := input_a; b := input_b; m := input_m; mu := input_mu; c := input_c)
+  number\bigint\imath\mp_int_exptmod_known(input_a input_b input_m input_mu input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3169,10 +3169,10 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   Sets `c` to the greatest common divisor of `a` and `b`.
 
-  **Call shape:**
+  **Call shape [`mp_int_gcd`](../../docs/core_catalog/bindings/number.lm2#L113):**
 
   ```lm2
-  number\bigint\imath\mp_int_gcd(a := input_a; b := input_b; c := input_c)
+  number\bigint\imath\mp_int_gcd(input_a input_b input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3185,10 +3185,10 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   Sets `c` to the multiplicative inverse of `a` modulo `m`, if it exists. The least non-negative representative of the congruence class is computed.
 
-  **Call shape:**
+  **Call shape [`mp_int_invmod`](../../docs/core_catalog/bindings/number.lm2#L258):**
 
   ```lm2
-  number\bigint\imath\mp_int_invmod(a := input_a; m := input_m; c := input_c)
+  number\bigint\imath\mp_int_invmod(input_a input_m input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3201,10 +3201,10 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   Sets `c` to the least common multiple of `a` and `b`.
 
-  **Call shape:**
+  **Call shape [`mp_int_lcm`](../../docs/core_catalog/bindings/number.lm2#L121):**
 
   ```lm2
-  number\bigint\imath\mp_int_lcm(a := input_a; b := input_b; c := input_c)
+  number\bigint\imath\mp_int_lcm(input_a input_b input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3217,10 +3217,10 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   Sets `c` to the reduction constant for Barrett reduction by modulus `m`. Requires that `c` and `m` point to distinct locations.
 
-  **Call shape:**
+  **Call shape [`mp_int_redux_const`](../../docs/core_catalog/bindings/number.lm2#L280):**
 
   ```lm2
-  number\bigint\imath\mp_int_redux_const(m := input_m; c := input_c)
+  number\bigint\imath\mp_int_redux_const(input_m input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3233,10 +3233,10 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   c = 1/a (mod b)
 
-  **Call shape:**
+  **Call shape [`mp_invmod`](../../docs/core_catalog/bindings/number.lm2#L1912):**
 
   ```lm2
-  number\bigint\libtommath\invmod(a := input_a; b := input_b; c := input_c)
+  number\bigint\libtommath\invmod(input_a input_b input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3249,7 +3249,7 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   computes the jacobi c = (a | n) (or Legendre if b is prime)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mp_jacobi`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [tommath.h:581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L581) · [tommath.h:582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L582)
 
@@ -3259,10 +3259,10 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   computes the Kronecker symbol c = (a | p) (like jacobi() but with {a,p} in Z
 
-  **Call shape:**
+  **Call shape [`mp_kronecker`](../../docs/core_catalog/bindings/number.lm2#L1796):**
 
   ```lm2
-  number\bigint\libtommath\kronecker(a := input_a; p := input_p; c := input_c)
+  number\bigint\libtommath\kronecker(input_a input_p input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3275,10 +3275,10 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   c = [a, b] or (a*b)/(a, b)
 
-  **Call shape:**
+  **Call shape [`mp_lcm`](../../docs/core_catalog/bindings/number.lm2#L1920):**
 
   ```lm2
-  number\bigint\libtommath\lcm(a := input_a; b := input_b; c := input_c)
+  number\bigint\libtommath\lcm(input_a input_b input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3291,10 +3291,10 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   computes a = B**n mod b without division or multiplication useful for normalizing numbers in a Montgomery system.
 
-  **Call shape:**
+  **Call shape [`mp_montgomery_calc_normalization`](../../docs/core_catalog/bindings/number.lm2#L2493):**
 
   ```lm2
-  number\bigint\libtommath\montgomery_calc_normalization(a := input_a; b := input_b)
+  number\bigint\libtommath\montgomery_calc_normalization(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3307,10 +3307,10 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   computes x/R == x (mod N) via Montgomery Reduction
 
-  **Call shape:**
+  **Call shape [`mp_montgomery_reduce`](../../docs/core_catalog/bindings/number.lm2#L2558):**
 
   ```lm2
-  number\bigint\libtommath\montgomery_reduce(x := input_x; n := input_n; rho := input_rho)
+  number\bigint\libtommath\montgomery_reduce(input_x input_n input_rho)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3323,10 +3323,10 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   setups the montgomery reduction
 
-  **Call shape:**
+  **Call shape [`mp_montgomery_setup`](../../docs/core_catalog/bindings/number.lm2#L2275):**
 
   ```lm2
-  number\bigint\libtommath\montgomery_setup(n := input_n; rho := input_rho)
+  number\bigint\libtommath\montgomery_setup(input_n input_rho)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3339,10 +3339,10 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   performs one Fermat test of "a" using base "b". Sets result to 0 if composite or 1 if probable prime
 
-  **Call shape:**
+  **Call shape [`mp_prime_fermat`](../../docs/core_catalog/bindings/number.lm2#L1773):**
 
   ```lm2
-  number\bigint\libtommath\prime_fermat(a := input_a; b := input_b; result := input_result)
+  number\bigint\libtommath\prime_fermat(input_a input_b input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3355,10 +3355,10 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   performs one Frobenius test of "a" as described by Paul Underwood. Sets result to 0 if composite or 1 if probable prime
 
-  **Call shape:**
+  **Call shape [`mp_prime_frobenius_underwood`](../../docs/core_catalog/bindings/number.lm2#L2215):**
 
   ```lm2
-  number\bigint\libtommath\prime_frobenius_underwood(N := input_N; result := input_result)
+  number\bigint\libtommath\prime_frobenius_underwood(input_N input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3371,7 +3371,7 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   result=1 if a is divisible by one of the first PRIME_SIZE primes
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mp_prime_is_divisible`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [tommath.h:651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L651) · [tommath.h:652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L652)
 
@@ -3381,10 +3381,10 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   performs t random rounds of Miller-Rabin on "a" additional to bases 2 and 3. Also performs an initial sieve of trial division. Determines if "a" is prime with probability of error no more than (1/4)**t. Both a strong Lucas-Selfridge to complete the BPSW test and a separate Frobenius test are available at compile time. With t<0 a deterministic test is run for primes up to 318665857834031151167461. With t<13 (abs(t)-13) additional tests with sequential small primes are run starting at 43. Is Fips 186.4 compliant if called with t as computed by mp_prime_rabin_miller_trials();
 
-  **Call shape:**
+  **Call shape [`mp_prime_is_prime`](../../docs/core_catalog/bindings/number.lm2#L2108):**
 
   ```lm2
-  number\bigint\libtommath\prime_is_prime(a := input_a; t := input_t; result := input_result)
+  number\bigint\libtommath\prime_is_prime(input_a input_t input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3397,10 +3397,10 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   performs one Miller-Rabin test of "a" using base "b". Sets result to 0 if composite or 1 if probable prime
 
-  **Call shape:**
+  **Call shape [`mp_prime_miller_rabin`](../../docs/core_catalog/bindings/number.lm2#L1781):**
 
   ```lm2
-  number\bigint\libtommath\prime_miller_rabin(a := input_a; b := input_b; result := input_result)
+  number\bigint\libtommath\prime_miller_rabin(input_a input_b input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3413,10 +3413,10 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   finds the next prime after the number "a" using "t" trials of Miller-Rabin.
 
-  **Call shape:**
+  **Call shape [`mp_prime_next_prime`](../../docs/core_catalog/bindings/number.lm2#L2799):**
 
   ```lm2
-  number\bigint\libtommath\prime_next_prime(a := input_a; t := input_t; bbs_style := input_bbs_style)
+  number\bigint\libtommath\prime_next_prime(input_a input_t input_bbs_style)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3437,16 +3437,24 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   Source-grounded example from the component help. Expected result: 6. Execution: NOT_RUN.
 
+  **Call shape [`mp_prime_rabin_miller_trials`](../../docs/core_catalog/bindings/number.lm2#L1741):**
+
+  ```lm2
+  number\bigint\libtommath\prime_rabin_miller_trials(input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [bn_mp_prime_rabin_miller_trials.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_prime_rabin_miller_trials.c#L31) · [tommath.h:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L664)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_b86a2b9115a978ef).
 
 - [`number\bigint\prime_rand`](../../docs/core_catalog/bindings/number.lm2#L2815)
 
-  **Call shape:**
+  **Call shape [`mp_prime_rand`](../../docs/core_catalog/bindings/number.lm2#L2815):**
 
   ```lm2
-  number\bigint\libtommath\prime_rand(a := input_a; t := input_t; size := input_size; flags := input_flags)
+  number\bigint\libtommath\prime_rand(input_a input_t input_size input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3459,7 +3467,7 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   makes a truly random prime of a given size (bits),
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mp_prime_random_ex`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [tommath.h:713](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L713) · [tommath.h:726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L726)
 
@@ -3469,10 +3477,10 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   performs one strong Lucas-Selfridge test of "a". Sets result to 0 if composite or 1 if probable prime
 
-  **Call shape:**
+  **Call shape [`mp_prime_strong_lucas_selfridge`](../../docs/core_catalog/bindings/number.lm2#L2227):**
 
   ```lm2
-  number\bigint\libtommath\prime_strong_lucas_selfridge(a := input_a; result := input_result)
+  number\bigint\libtommath\prime_strong_lucas_selfridge(input_a input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3485,10 +3493,10 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   Barrett Reduction, computes a (mod b) with a precomputed value c
 
-  **Call shape:**
+  **Call shape [`mp_reduce`](../../docs/core_catalog/bindings/number.lm2#L2529):**
 
   ```lm2
-  number\bigint\libtommath\reduce(x := input_x; m := input_m; mu := input_mu)
+  number\bigint\libtommath\reduce(input_x input_m input_mu)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3501,10 +3509,10 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   reduces a modulo b where b is of the form 2**p - k [0 <= a]
 
-  **Call shape:**
+  **Call shape [`mp_reduce_2k`](../../docs/core_catalog/bindings/number.lm2#L2544):**
 
   ```lm2
-  number\bigint\libtommath\reduce_2k(a := input_a; n := input_n; d := input_d)
+  number\bigint\libtommath\reduce_2k(input_a input_n input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3517,10 +3525,10 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   reduces a modulo b where b is of the form 2**p - k [0 <= a]
 
-  **Call shape:**
+  **Call shape [`mp_reduce_2k_l`](../../docs/core_catalog/bindings/number.lm2#L2515):**
 
   ```lm2
-  number\bigint\libtommath\reduce_2k_l(a := input_a; n := input_n; d := input_d)
+  number\bigint\libtommath\reduce_2k_l(input_a input_n input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3533,10 +3541,10 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   determines k value for 2k reduction
 
-  **Call shape:**
+  **Call shape [`mp_reduce_2k_setup`](../../docs/core_catalog/bindings/number.lm2#L2252):**
 
   ```lm2
-  number\bigint\libtommath\reduce_2k_setup(a := input_a; d := input_d)
+  number\bigint\libtommath\reduce_2k_setup(input_a input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3549,10 +3557,10 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   determines k value for 2k reduction
 
-  **Call shape:**
+  **Call shape [`mp_reduce_2k_setup_l`](../../docs/core_catalog/bindings/number.lm2#L2342):**
 
   ```lm2
-  number\bigint\libtommath\reduce_2k_setup_l(a := input_a; d := input_d)
+  number\bigint\libtommath\reduce_2k_setup_l(input_a input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3565,10 +3573,10 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   returns true if a can be reduced with mp_reduce_2k
 
-  **Call shape:**
+  **Call shape [`mp_reduce_is_2k`](../../docs/core_catalog/bindings/number.lm2#L1632):**
 
   ```lm2
-  number\bigint\libtommath\reduce_is_2k(a := input_a)
+  number\bigint\libtommath\reduce_is_2k(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3581,10 +3589,10 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   returns true if a can be reduced with mp_reduce_2k_l
 
-  **Call shape:**
+  **Call shape [`mp_reduce_is_2k_l`](../../docs/core_catalog/bindings/number.lm2#L1638):**
 
   ```lm2
-  number\bigint\libtommath\reduce_is_2k_l(a := input_a)
+  number\bigint\libtommath\reduce_is_2k_l(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3597,10 +3605,10 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   used to setup the Barrett reduction for a given modulus b
 
-  **Call shape:**
+  **Call shape [`mp_reduce_setup`](../../docs/core_catalog/bindings/number.lm2#L2500):**
 
   ```lm2
-  number\bigint\libtommath\reduce_setup(a := input_a; b := input_b)
+  number\bigint\libtommath\reduce_setup(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3613,10 +3621,10 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   c = a * a (mod b)
 
-  **Call shape:**
+  **Call shape [`mp_sqrmod`](../../docs/core_catalog/bindings/number.lm2#L1952):**
 
   ```lm2
-  number\bigint\libtommath\sqrmod(a := input_a; b := input_b; c := input_c)
+  number\bigint\libtommath\sqrmod(input_a input_b input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3629,10 +3637,10 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   special sqrt (mod prime)
 
-  **Call shape:**
+  **Call shape [`mp_sqrtmod_prime`](../../docs/core_catalog/bindings/number.lm2#L1982):**
 
   ```lm2
-  number\bigint\libtommath\sqrtmod_prime(n := input_n; prime := input_prime; ret := input_ret)
+  number\bigint\libtommath\sqrtmod_prime(input_n input_prime input_ret)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3652,7 +3660,7 @@ Examples:
         int: size 2048
         return: int
         run:
-            return: number\bigint\prime_rabin_miller_trials(size := size)
+            return: number\bigint\prime_rabin_miller_trials(size)
 ```
 
 With these initialized values, the call in CODE is:
@@ -3676,10 +3684,10 @@ Test execution status: `NOT_RUN`.
 
   Reduces `r` in-place to lowest terms and canonical form.
 
-  **Call shape:**
+  **Call shape [`mp_rat_reduce`](../../docs/core_catalog/bindings/number.lm2#L543):**
 
   ```lm2
-  number\bigint\imath\mp_rat_reduce(r := input_r)
+  number\bigint\imath\mp_rat_reduce(input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3700,10 +3708,10 @@ Test execution status: `NOT_RUN`.
 
   makes a pseudo-random mp_int of a given size
 
-  **Call shape:**
+  **Call shape [`mp_rand`](../../docs/core_catalog/bindings/number.lm2#L2735):**
 
   ```lm2
-  number\bigint\libtommath\rand(a := input_a; digits := input_digits)
+  number\bigint\libtommath\rand(input_a input_digits)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3716,7 +3724,7 @@ Test execution status: `NOT_RUN`.
 
   makes a pseudo-random small int of a given size
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mp_rand_digit`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [tommath.h:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L427) · [tommath.h:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L428)
 
@@ -3726,10 +3734,10 @@ Test execution status: `NOT_RUN`.
 
   use custom random data source instead of source provided the platform
 
-  **Call shape:**
+  **Call shape [`mp_rand_source`](../../docs/core_catalog/bindings/number.lm2#L1565):**
 
   ```lm2
-  number\bigint\libtommath\rand_source(source := input_source)
+  number\bigint\libtommath\rand_source(input_source)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3754,10 +3762,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\bigint\MP_ALLOC`](../../docs/core_catalog/bindings/number.lm2#L30)
 
-  **Call shape:**
+  **Call shape [`MP_ALLOC`](../../docs/core_catalog/bindings/number.lm2#L30):**
 
   ```lm2
-  number\bigint\imath\MP_ALLOC(Z := input_Z)
+  number\bigint\imath\MP_ALLOC(input_Z)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3768,10 +3776,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\bigint\MP_DIGITS`](../../docs/core_catalog/bindings/number.lm2#L44)
 
-  **Call shape:**
+  **Call shape [`MP_DIGITS`](../../docs/core_catalog/bindings/number.lm2#L44):**
 
   ```lm2
-  number\bigint\imath\MP_DIGITS(Z := input_Z)
+  number\bigint\imath\MP_DIGITS(input_Z)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3782,10 +3790,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\bigint\MP_USED`](../../docs/core_catalog/bindings/number.lm2#L35)
 
-  **Call shape:**
+  **Call shape [`MP_USED`](../../docs/core_catalog/bindings/number.lm2#L35):**
 
   ```lm2
-  number\bigint\imath\MP_USED(Z := input_Z)
+  number\bigint\imath\MP_USED(input_Z)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3798,10 +3806,10 @@ Test execution status: `NOT_RUN`.
 
   free a bignum
 
-  **Call shape:**
+  **Call shape [`mp_clear`](../../docs/core_catalog/bindings/number.lm2#L2897):**
 
   ```lm2
-  number\bigint\libtommath\clear(a := input_a)
+  number\bigint\libtommath\clear(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3814,7 +3822,7 @@ Test execution status: `NOT_RUN`.
 
   clear a null terminated series of arguments
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `mp_clear_multi`:** variadic arguments require a finite typed specialization
 
   Source: [tommath.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L276) · [tommath.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L277)
 
@@ -3824,10 +3832,10 @@ Test execution status: `NOT_RUN`.
 
   copy, b = a
 
-  **Call shape:**
+  **Call shape [`mp_copy`](../../docs/core_catalog/bindings/number.lm2#L2302):**
 
   ```lm2
-  number\bigint\libtommath\copy(a := input_a; b := input_b)
+  number\bigint\libtommath\copy(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3840,10 +3848,10 @@ Test execution status: `NOT_RUN`.
 
   exchange two ints
 
-  **Call shape:**
+  **Call shape [`mp_exch`](../../docs/core_catalog/bindings/number.lm2#L2914):**
 
   ```lm2
-  number\bigint\libtommath\exch(a := input_a; b := input_b)
+  number\bigint\libtommath\exch(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3856,10 +3864,10 @@ Test execution status: `NOT_RUN`.
 
   grow an int to a given size
 
-  **Call shape:**
+  **Call shape [`mp_grow`](../../docs/core_catalog/bindings/number.lm2#L2747):**
 
   ```lm2
-  number\bigint\libtommath\grow(a := input_a; size := input_size)
+  number\bigint\libtommath\grow(input_a input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3872,10 +3880,10 @@ Test execution status: `NOT_RUN`.
 
   init a bignum
 
-  **Call shape:**
+  **Call shape [`mp_init`](../../docs/core_catalog/bindings/number.lm2#L2876):**
 
   ```lm2
-  number\bigint\libtommath\init(a := input_a)
+  number\bigint\libtommath\init(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3888,10 +3896,10 @@ Test execution status: `NOT_RUN`.
 
   inits and copies, a = b
 
-  **Call shape:**
+  **Call shape [`mp_init_copy`](../../docs/core_catalog/bindings/number.lm2#L2485):**
 
   ```lm2
-  number\bigint\libtommath\init_copy(a := input_a; b := input_b)
+  number\bigint\libtommath\init_copy(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3902,10 +3910,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\bigint\init_i32`](../../docs/core_catalog/bindings/number.lm2#L2425)
 
-  **Call shape:**
+  **Call shape [`mp_init_i32`](../../docs/core_catalog/bindings/number.lm2#L2425):**
 
   ```lm2
-  number\bigint\libtommath\init_i32(a := input_a; b := input_b)
+  number\bigint\libtommath\init_i32(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3916,10 +3924,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\bigint\init_i64`](../../docs/core_catalog/bindings/number.lm2#L2447)
 
-  **Call shape:**
+  **Call shape [`mp_init_i64`](../../docs/core_catalog/bindings/number.lm2#L2447):**
 
   ```lm2
-  number\bigint\libtommath\init_i64(a := input_a; b := input_b)
+  number\bigint\libtommath\init_i64(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3930,10 +3938,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\bigint\init_l`](../../docs/core_catalog/bindings/number.lm2#L2630)
 
-  **Call shape:**
+  **Call shape [`mp_init_l`](../../docs/core_catalog/bindings/number.lm2#L2630):**
 
   ```lm2
-  number\bigint\libtommath\init_l(a := input_a; b := input_b)
+  number\bigint\libtommath\init_l(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3944,7 +3952,7 @@ Test execution status: `NOT_RUN`.
 
 - [`number\bigint\init_ll`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_599af3be7720a827)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mp_init_ll`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [tommath.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L343)
 
@@ -3954,7 +3962,7 @@ Test execution status: `NOT_RUN`.
 
   init a null terminated series of arguments
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `mp_init_multi`:** variadic arguments require a finite typed specialization
 
   Source: [tommath.h:273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L273) · [tommath.h:274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L274)
 
@@ -3964,10 +3972,10 @@ Test execution status: `NOT_RUN`.
 
   initialize and set a digit
 
-  **Call shape:**
+  **Call shape [`mp_init_set`](../../docs/core_catalog/bindings/number.lm2#L2653):**
 
   ```lm2
-  number\bigint\libtommath\init_set(a := input_a; b := input_b)
+  number\bigint\libtommath\init_set(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3978,7 +3986,7 @@ Test execution status: `NOT_RUN`.
 
 - [`number\bigint\init_set_int`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_31a7332a96b2a366)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mp_init_set_int`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [tommath.h:361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L361)
 
@@ -3988,10 +3996,10 @@ Test execution status: `NOT_RUN`.
 
   init to a given number of digits
 
-  **Call shape:**
+  **Call shape [`mp_init_size`](../../docs/core_catalog/bindings/number.lm2#L2754):**
 
   ```lm2
-  number\bigint\libtommath\init_size(a := input_a; size := input_size)
+  number\bigint\libtommath\init_size(input_a input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4002,10 +4010,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\bigint\init_u32`](../../docs/core_catalog/bindings/number.lm2#L2676)
 
-  **Call shape:**
+  **Call shape [`mp_init_u32`](../../docs/core_catalog/bindings/number.lm2#L2676):**
 
   ```lm2
-  number\bigint\libtommath\init_u32(a := input_a; b := input_b)
+  number\bigint\libtommath\init_u32(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4016,10 +4024,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\bigint\init_u64`](../../docs/core_catalog/bindings/number.lm2#L2699)
 
-  **Call shape:**
+  **Call shape [`mp_init_u64`](../../docs/core_catalog/bindings/number.lm2#L2699):**
 
   ```lm2
-  number\bigint\libtommath\init_u64(a := input_a; b := input_b)
+  number\bigint\libtommath\init_u64(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4030,10 +4038,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\bigint\init_ul`](../../docs/core_catalog/bindings/number.lm2#L2607)
 
-  **Call shape:**
+  **Call shape [`mp_init_ul`](../../docs/core_catalog/bindings/number.lm2#L2607):**
 
   ```lm2
-  number\bigint\libtommath\init_ul(a := input_a; b := input_b)
+  number\bigint\libtommath\init_ul(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4044,7 +4052,7 @@ Test execution status: `NOT_RUN`.
 
 - [`number\bigint\init_ull`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c355d766de326d31)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mp_init_ull`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [tommath.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L348)
 
@@ -4054,7 +4062,7 @@ Test execution status: `NOT_RUN`.
 
   Allocates a fresh zero-valued `mpz_t` on the heap, returning NULL in case of error. The only possible error is out-of-memory.
 
-  **Call shape:**
+  **Call shape [`mp_int_alloc`](../../docs/core_catalog/bindings/number.lm2#L1353):**
 
   ```lm2
   number\bigint\imath\mp_int_alloc()
@@ -4070,10 +4078,10 @@ Test execution status: `NOT_RUN`.
 
   Releases the storage used by `z`.
 
-  **Call shape:**
+  **Call shape [`mp_int_clear`](../../docs/core_catalog/bindings/number.lm2#L366):**
 
   ```lm2
-  number\bigint\imath\mp_int_clear(z := input_z)
+  number\bigint\imath\mp_int_clear(input_z)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4086,10 +4094,10 @@ Test execution status: `NOT_RUN`.
 
   Replaces the value of `c` with a copy of the value of `a`. No new memory is allocated unless `a` has more significant digits than `c` has allocated.
 
-  **Call shape:**
+  **Call shape [`mp_int_copy`](../../docs/core_catalog/bindings/number.lm2#L210):**
 
   ```lm2
-  number\bigint\imath\mp_int_copy(a := input_a; c := input_c)
+  number\bigint\imath\mp_int_copy(input_a input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4102,10 +4110,10 @@ Test execution status: `NOT_RUN`.
 
   Releases the storage used by `z` and also `z` itself. This should only be used for `z` allocated by `mp_int_alloc()`.
 
-  **Call shape:**
+  **Call shape [`mp_int_free`](../../docs/core_catalog/bindings/number.lm2#L373):**
 
   ```lm2
-  number\bigint\imath\mp_int_free(z := input_z)
+  number\bigint\imath\mp_int_free(input_z)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4118,10 +4126,10 @@ Test execution status: `NOT_RUN`.
 
   Initializes `z` with 1-digit precision and sets it to zero. This function cannot fail unless `z == NULL`.
 
-  **Call shape:**
+  **Call shape [`mp_int_init`](../../docs/core_catalog/bindings/number.lm2#L319):**
 
   ```lm2
-  number\bigint\imath\mp_int_init(z := input_z)
+  number\bigint\imath\mp_int_init(input_z)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4134,10 +4142,10 @@ Test execution status: `NOT_RUN`.
 
   Initializes `z` to be a copy of an already-initialized value in `old`. The new copy does not share storage with the original.
 
-  **Call shape:**
+  **Call shape [`mp_int_init_copy`](../../docs/core_catalog/bindings/number.lm2#L293):**
 
   ```lm2
-  number\bigint\imath\mp_int_init_copy(z := input_z; old := input_old)
+  number\bigint\imath\mp_int_init_copy(input_z input_old)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4150,10 +4158,10 @@ Test execution status: `NOT_RUN`.
 
   Initializes `z` with at least `prec` digits of storage, and sets it to zero. If `prec` is zero, the default precision is used. In either case the size is rounded up to the nearest multiple of the word size.
 
-  **Call shape:**
+  **Call shape [`mp_int_init_size`](../../docs/core_catalog/bindings/number.lm2#L682):**
 
   ```lm2
-  number\bigint\imath\mp_int_init_size(z := input_z; prec := input_prec)
+  number\bigint\imath\mp_int_init_size(input_z input_prec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4166,10 +4174,10 @@ Test execution status: `NOT_RUN`.
 
   Initializes `z` to the specified unsigned `value` at default precision.
 
-  **Call shape:**
+  **Call shape [`mp_int_init_uvalue`](../../docs/core_catalog/bindings/number.lm2#L955):**
 
   ```lm2
-  number\bigint\imath\mp_int_init_uvalue(z := input_z; uvalue := input_uvalue)
+  number\bigint\imath\mp_int_init_uvalue(input_z input_uvalue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4182,10 +4190,10 @@ Test execution status: `NOT_RUN`.
 
   Initializes `z` to the specified signed `value` at default precision.
 
-  **Call shape:**
+  **Call shape [`mp_int_init_value`](../../docs/core_catalog/bindings/number.lm2#L774):**
 
   ```lm2
-  number\bigint\imath\mp_int_init_value(z := input_z; value := input_value)
+  number\bigint\imath\mp_int_init_value(input_z input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4198,10 +4206,10 @@ Test execution status: `NOT_RUN`.
 
   Swaps the values and storage between `a` and `c`.
 
-  **Call shape:**
+  **Call shape [`mp_int_swap`](../../docs/core_catalog/bindings/number.lm2#L243):**
 
   ```lm2
-  number\bigint\imath\mp_int_swap(a := input_a; c := input_c)
+  number\bigint\imath\mp_int_swap(input_a input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4214,10 +4222,10 @@ Test execution status: `NOT_RUN`.
 
   returns size of ASCII representation
 
-  **Call shape:**
+  **Call shape [`mp_radix_size`](../../docs/core_catalog/bindings/number.lm2#L2201):**
 
   ```lm2
-  number\bigint\libtommath\radix_size(a := input_a; radix := input_radix; size := input_size)
+  number\bigint\libtommath\radix_size(input_a input_radix input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4230,10 +4238,10 @@ Test execution status: `NOT_RUN`.
 
   get the size for an signed equivalent
 
-  **Call shape:**
+  **Call shape [`mp_sbin_size`](../../docs/core_catalog/bindings/number.lm2#L1693):**
 
   ```lm2
-  number\bigint\libtommath\sbin_size(a := input_a)
+  number\bigint\libtommath\sbin_size(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4246,10 +4254,10 @@ Test execution status: `NOT_RUN`.
 
   shrink ram required for a bignum
 
-  **Call shape:**
+  **Call shape [`mp_shrink`](../../docs/core_catalog/bindings/number.lm2#L2882):**
 
   ```lm2
-  number\bigint\libtommath\shrink(a := input_a)
+  number\bigint\libtommath\shrink(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4262,10 +4270,10 @@ Test execution status: `NOT_RUN`.
 
   get the size for an unsigned equivalent
 
-  **Call shape:**
+  **Call shape [`mp_ubin_size`](../../docs/core_catalog/bindings/number.lm2#L1699):**
 
   ```lm2
-  number\bigint\libtommath\ubin_size(a := input_a)
+  number\bigint\libtommath\ubin_size(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4276,7 +4284,7 @@ Test execution status: `NOT_RUN`.
 
 - [`number\bigint\unsigned_bin_size`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_191d70292c07264e)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mp_unsigned_bin_size`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [tommath.h:734](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L734)
 
@@ -4294,7 +4302,7 @@ Test execution status: `NOT_RUN`.
 
   Allocates a fresh zero-valued `mpq_t` on the heap, returning NULL in case of error. The only possible error is out-of-memory.
 
-  **Call shape:**
+  **Call shape [`mp_rat_alloc`](../../docs/core_catalog/bindings/number.lm2#L1363):**
 
   ```lm2
   number\bigint\imath\mp_rat_alloc()
@@ -4310,10 +4318,10 @@ Test execution status: `NOT_RUN`.
 
   Releases the storage used by `r`.
 
-  **Call shape:**
+  **Call shape [`mp_rat_clear`](../../docs/core_catalog/bindings/number.lm2#L572):**
 
   ```lm2
-  number\bigint\imath\mp_rat_clear(r := input_r)
+  number\bigint\imath\mp_rat_clear(input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4326,10 +4334,10 @@ Test execution status: `NOT_RUN`.
 
   Sets `c` to a copy of the value of `a`. No new memory is allocated unless a term of `a` has more significant digits than the corresponding term of `c` has allocated.
 
-  **Call shape:**
+  **Call shape [`mp_rat_copy`](../../docs/core_catalog/bindings/number.lm2#L474):**
 
   ```lm2
-  number\bigint\imath\mp_rat_copy(a := input_a; c := input_c)
+  number\bigint\imath\mp_rat_copy(input_a input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4342,10 +4350,10 @@ Test execution status: `NOT_RUN`.
 
   Releases the storage used by `r` and also `r` itself. This should only be used for `r` allocated by `mp_rat_alloc()`.
 
-  **Call shape:**
+  **Call shape [`mp_rat_free`](../../docs/core_catalog/bindings/number.lm2#L579):**
 
   ```lm2
-  number\bigint\imath\mp_rat_free(r := input_r)
+  number\bigint\imath\mp_rat_free(input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4358,10 +4366,10 @@ Test execution status: `NOT_RUN`.
 
   Initializes `r` with 1-digit precision and sets it to zero. This function cannot fail unless `r` is NULL.
 
-  **Call shape:**
+  **Call shape [`mp_rat_init`](../../docs/core_catalog/bindings/number.lm2#L537):**
 
   ```lm2
-  number\bigint\imath\mp_rat_init(r := input_r)
+  number\bigint\imath\mp_rat_init(input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4374,10 +4382,10 @@ Test execution status: `NOT_RUN`.
 
   Initializes `r` to be a copy of an already-initialized value in `old`. The new copy does not share storage with the original.
 
-  **Call shape:**
+  **Call shape [`mp_rat_init_copy`](../../docs/core_catalog/bindings/number.lm2#L501):**
 
   ```lm2
-  number\bigint\imath\mp_rat_init_copy(r := input_r; old := input_old)
+  number\bigint\imath\mp_rat_init_copy(input_r input_old)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4390,10 +4398,10 @@ Test execution status: `NOT_RUN`.
 
   Initializes `r` with at least `n_prec` digits of storage for the numerator and `d_prec` digits of storage for the denominator, and value zero.
 
-  **Call shape:**
+  **Call shape [`mp_rat_init_size`](../../docs/core_catalog/bindings/number.lm2#L1175):**
 
   ```lm2
-  number\bigint\imath\mp_rat_init_size(r := input_r; n_prec := input_n_prec; d_prec := input_d_prec)
+  number\bigint\imath\mp_rat_init_size(input_r input_n_prec input_d_prec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

@@ -1,0 +1,18 @@
+Counter:
+    int: calls 0
+
+Producer:
+    @: counter
+    int: value
+    return: int
+    produce:
+        counter\calls += 1
+        return: value
+
+Example:
+    int: value
+    return: @
+    run:
+        @: counter (int: calls 0)
+        int: saved Producer\produce(counter value)
+        return: (saved + saved; counter\calls)

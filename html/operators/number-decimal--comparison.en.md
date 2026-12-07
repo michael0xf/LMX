@@ -31,10 +31,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   Non-computational
 
-  **Call shape:**
+  **Call shape [`decDoubleClass`](../../docs/core_catalog/bindings/number.lm2#L3408):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleClass(arg1 := input_arg1)
+  number\decimal\decnumber\decDoubleClass(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -47,10 +47,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   Comparisons
 
-  **Call shape:**
+  **Call shape [`decDoubleCompare`](../../docs/core_catalog/bindings/number.lm2#L4429):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleCompare(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decDoubleCompare(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -61,66 +61,66 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\decDoubleCompareSignal`](../../docs/core_catalog/bindings/number.lm2#L4437)
 
-  **Call shape:**
+  **Call shape [`decDoubleCompareSignal`](../../docs/core_catalog/bindings/number.lm2#L4437):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleCompareSignal(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decDoubleCompareSignal(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decDouble.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L116)
+  Source: [decDouble.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L116) · [decBasic.c:1695](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1695)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_e4a024fb58323a1a).
 
 - [`number\decimal\decDoubleCompareTotal`](../../docs/core_catalog/bindings/number.lm2#L4364)
 
-  **Call shape:**
+  **Call shape [`decDoubleCompareTotal`](../../docs/core_catalog/bindings/number.lm2#L4364):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleCompareTotal(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decDoubleCompareTotal(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decDouble.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L117)
+  Source: [decDouble.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L117) · [decBasic.c:1722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1722)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_df373fc79bf7b89b).
 
 - [`number\decimal\decDoubleCompareTotalMag`](../../docs/core_catalog/bindings/number.lm2#L4371)
 
-  **Call shape:**
+  **Call shape [`decDoubleCompareTotalMag`](../../docs/core_catalog/bindings/number.lm2#L4371):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleCompareTotalMag(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decDoubleCompareTotalMag(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decDouble.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L118)
+  Source: [decDouble.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L118) · [decBasic.c:1788](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1788)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_43585de139fb4697).
 
 - [`number\decimal\decDoubleCopySign`](../../docs/core_catalog/bindings/number.lm2#L4378)
 
-  **Call shape:**
+  **Call shape [`decDoubleCopySign`](../../docs/core_catalog/bindings/number.lm2#L4378):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleCopySign(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decDoubleCopySign(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decDouble.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L125)
+  Source: [decDouble.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L125) · [decBasic.c:1855](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1855)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_0506323f97833766).
 
 - [`number\decimal\decDoubleIsCanonical`](../../docs/core_catalog/bindings/number.lm2#L3431)
 
-  **Call shape:**
+  **Call shape [`decDoubleIsCanonical`](../../docs/core_catalog/bindings/number.lm2#L3431):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleIsCanonical(arg1 := input_arg1)
+  number\decimal\decnumber\decDoubleIsCanonical(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -131,10 +131,10 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\decDoubleIsFinite`](../../docs/core_catalog/bindings/number.lm2#L3436)
 
-  **Call shape:**
+  **Call shape [`decDoubleIsFinite`](../../docs/core_catalog/bindings/number.lm2#L3436):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleIsFinite(arg1 := input_arg1)
+  number\decimal\decnumber\decDoubleIsFinite(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -145,10 +145,10 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\decDoubleIsInfinite`](../../docs/core_catalog/bindings/number.lm2#L3441)
 
-  **Call shape:**
+  **Call shape [`decDoubleIsInfinite`](../../docs/core_catalog/bindings/number.lm2#L3441):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleIsInfinite(arg1 := input_arg1)
+  number\decimal\decnumber\decDoubleIsInfinite(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -159,10 +159,10 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\decDoubleIsInteger`](../../docs/core_catalog/bindings/number.lm2#L3446)
 
-  **Call shape:**
+  **Call shape [`decDoubleIsInteger`](../../docs/core_catalog/bindings/number.lm2#L3446):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleIsInteger(arg1 := input_arg1)
+  number\decimal\decnumber\decDoubleIsInteger(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -173,10 +173,10 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\decDoubleIsLogical`](../../docs/core_catalog/bindings/number.lm2#L3451)
 
-  **Call shape:**
+  **Call shape [`decDoubleIsLogical`](../../docs/core_catalog/bindings/number.lm2#L3451):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleIsLogical(arg1 := input_arg1)
+  number\decimal\decnumber\decDoubleIsLogical(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -187,10 +187,10 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\decDoubleIsNaN`](../../docs/core_catalog/bindings/number.lm2#L3456)
 
-  **Call shape:**
+  **Call shape [`decDoubleIsNaN`](../../docs/core_catalog/bindings/number.lm2#L3456):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleIsNaN(arg1 := input_arg1)
+  number\decimal\decnumber\decDoubleIsNaN(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -201,10 +201,10 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\decDoubleIsNegative`](../../docs/core_catalog/bindings/number.lm2#L3461)
 
-  **Call shape:**
+  **Call shape [`decDoubleIsNegative`](../../docs/core_catalog/bindings/number.lm2#L3461):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleIsNegative(arg1 := input_arg1)
+  number\decimal\decnumber\decDoubleIsNegative(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -215,10 +215,10 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\decDoubleIsNormal`](../../docs/core_catalog/bindings/number.lm2#L3466)
 
-  **Call shape:**
+  **Call shape [`decDoubleIsNormal`](../../docs/core_catalog/bindings/number.lm2#L3466):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleIsNormal(arg1 := input_arg1)
+  number\decimal\decnumber\decDoubleIsNormal(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -229,10 +229,10 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\decDoubleIsPositive`](../../docs/core_catalog/bindings/number.lm2#L3471)
 
-  **Call shape:**
+  **Call shape [`decDoubleIsPositive`](../../docs/core_catalog/bindings/number.lm2#L3471):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleIsPositive(arg1 := input_arg1)
+  number\decimal\decnumber\decDoubleIsPositive(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -243,10 +243,10 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\decDoubleIsSignaling`](../../docs/core_catalog/bindings/number.lm2#L3476)
 
-  **Call shape:**
+  **Call shape [`decDoubleIsSignaling`](../../docs/core_catalog/bindings/number.lm2#L3476):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleIsSignaling(arg1 := input_arg1)
+  number\decimal\decnumber\decDoubleIsSignaling(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -257,10 +257,10 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\decDoubleIsSignalling`](../../docs/core_catalog/bindings/number.lm2#L3481)
 
-  **Call shape:**
+  **Call shape [`decDoubleIsSignalling`](../../docs/core_catalog/bindings/number.lm2#L3481):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleIsSignalling(arg1 := input_arg1)
+  number\decimal\decnumber\decDoubleIsSignalling(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -271,10 +271,10 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\decDoubleIsSigned`](../../docs/core_catalog/bindings/number.lm2#L3486)
 
-  **Call shape:**
+  **Call shape [`decDoubleIsSigned`](../../docs/core_catalog/bindings/number.lm2#L3486):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleIsSigned(arg1 := input_arg1)
+  number\decimal\decnumber\decDoubleIsSigned(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -285,10 +285,10 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\decDoubleIsSubnormal`](../../docs/core_catalog/bindings/number.lm2#L3491)
 
-  **Call shape:**
+  **Call shape [`decDoubleIsSubnormal`](../../docs/core_catalog/bindings/number.lm2#L3491):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleIsSubnormal(arg1 := input_arg1)
+  number\decimal\decnumber\decDoubleIsSubnormal(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -299,10 +299,10 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\decDoubleIsZero`](../../docs/core_catalog/bindings/number.lm2#L3496)
 
-  **Call shape:**
+  **Call shape [`decDoubleIsZero`](../../docs/core_catalog/bindings/number.lm2#L3496):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleIsZero(arg1 := input_arg1)
+  number\decimal\decnumber\decDoubleIsZero(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -313,85 +313,85 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\decDoubleMax`](../../docs/core_catalog/bindings/number.lm2#L4461)
 
-  **Call shape:**
+  **Call shape [`decDoubleMax`](../../docs/core_catalog/bindings/number.lm2#L4461):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleMax(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decDoubleMax(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decDouble.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L91)
+  Source: [decDouble.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L91) · [decBasic.c:2511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2511)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_2ce065a21db61d3a).
 
 - [`number\decimal\decDoubleMaxMag`](../../docs/core_catalog/bindings/number.lm2#L4469)
 
-  **Call shape:**
+  **Call shape [`decDoubleMaxMag`](../../docs/core_catalog/bindings/number.lm2#L4469):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleMaxMag(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decDoubleMaxMag(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decDouble.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L92)
+  Source: [decDouble.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L92) · [decBasic.c:2543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2543)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_fa1213c6f40e529e).
 
 - [`number\decimal\decDoubleMin`](../../docs/core_catalog/bindings/number.lm2#L4477)
 
-  **Call shape:**
+  **Call shape [`decDoubleMin`](../../docs/core_catalog/bindings/number.lm2#L4477):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleMin(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decDoubleMin(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decDouble.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L93)
+  Source: [decDouble.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L93) · [decBasic.c:2570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2570)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_10439ad64401696e).
 
 - [`number\decimal\decDoubleMinMag`](../../docs/core_catalog/bindings/number.lm2#L4485)
 
-  **Call shape:**
+  **Call shape [`decDoubleMinMag`](../../docs/core_catalog/bindings/number.lm2#L4485):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleMinMag(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decDoubleMinMag(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decDouble.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L94)
+  Source: [decDouble.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L94) · [decBasic.c:2602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2602)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_6b6bfe87e5664498).
 
 - [`number\decimal\decDoubleMinus`](../../docs/core_catalog/bindings/number.lm2#L4625)
 
-  **Call shape:**
+  **Call shape [`decDoubleMinus`](../../docs/core_catalog/bindings/number.lm2#L4625):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleMinus(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decDoubleMinus(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decDouble.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L95)
+  Source: [decDouble.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L95) · [decBasic.c:2629](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2629)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_b6b96432816e3d0a).
 
 - [`number\decimal\decDoubleSameQuantum`](../../docs/core_catalog/bindings/number.lm2#L3389)
 
-  **Call shape:**
+  **Call shape [`decDoubleSameQuantum`](../../docs/core_catalog/bindings/number.lm2#L3389):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleSameQuantum(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decDoubleSameQuantum(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decDouble.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L146)
+  Source: [decDouble.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L146) · [decBasic.c:3322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3322)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_de9c8b8a5f57a236).
 
@@ -399,10 +399,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   Format-dependent utilities
 
-  **Call shape:**
+  **Call shape [`decimal64IsCanonical`](../../docs/core_catalog/bindings/number.lm2#L3678):**
 
   ```lm2
-  number\decimal\decnumber\decimal64IsCanonical(arg1 := input_arg1)
+  number\decimal\decnumber\decimal64IsCanonical(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -426,10 +426,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   Utilities
 
-  **Call shape:**
+  **Call shape [`decNumberClass`](../../docs/core_catalog/bindings/number.lm2#L3864):**
 
   ```lm2
-  number\decimal\decnumber\decNumberClass(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decNumberClass(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -440,71 +440,71 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\decNumberCompare`](../../docs/core_catalog/bindings/number.lm2#L4982)
 
-  **Call shape:**
+  **Call shape [`decNumberCompare`](../../docs/core_catalog/bindings/number.lm2#L4982):**
 
   ```lm2
-  number\decimal\decnumber\decNumberCompare(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decNumberCompare(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decNumber.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L113)
+  Source: [decNumber.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L113) · [decNumber.c:846](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L846)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_48a8fb30259da612).
 
 - [`number\decimal\decNumberCompareSignal`](../../docs/core_catalog/bindings/number.lm2#L4990)
 
-  **Call shape:**
+  **Call shape [`decNumberCompareSignal`](../../docs/core_catalog/bindings/number.lm2#L4990):**
 
   ```lm2
-  number\decimal\decnumber\decNumberCompareSignal(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decNumberCompareSignal(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decNumber.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L114)
+  Source: [decNumber.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L114) · [decNumber.c:866](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L866)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_dcc5568685397e91).
 
 - [`number\decimal\decNumberCompareTotal`](../../docs/core_catalog/bindings/number.lm2#L4998)
 
-  **Call shape:**
+  **Call shape [`decNumberCompareTotal`](../../docs/core_catalog/bindings/number.lm2#L4998):**
 
   ```lm2
-  number\decimal\decnumber\decNumberCompareTotal(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decNumberCompareTotal(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decNumber.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L115)
+  Source: [decNumber.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L115) · [decNumber.c:886](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L886)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_9d9d1561aa80c83d).
 
 - [`number\decimal\decNumberCompareTotalMag`](../../docs/core_catalog/bindings/number.lm2#L5006)
 
-  **Call shape:**
+  **Call shape [`decNumberCompareTotalMag`](../../docs/core_catalog/bindings/number.lm2#L5006):**
 
   ```lm2
-  number\decimal\decnumber\decNumberCompareTotalMag(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decNumberCompareTotalMag(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decNumber.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L116)
+  Source: [decNumber.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L116) · [decNumber.c:907](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L907)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_295b071c8af3b68f).
 
 - [`number\decimal\decNumberCopySign`](../../docs/core_catalog/bindings/number.lm2#L4942)
 
-  **Call shape:**
+  **Call shape [`decNumberCopySign`](../../docs/core_catalog/bindings/number.lm2#L4942):**
 
   ```lm2
-  number\decimal\decnumber\decNumberCopySign(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decNumberCopySign(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decNumber.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L156)
+  Source: [decNumber.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L156) · [decNumber.c:3425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3425)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_240244022eaff9d4).
 
@@ -512,10 +512,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   Functions for testing decNumbers (normality depends on context)
 
-  **Call shape:**
+  **Call shape [`decNumberIsNormal`](../../docs/core_catalog/bindings/number.lm2#L3840):**
 
   ```lm2
-  number\decimal\decnumber\decNumberIsNormal(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decNumberIsNormal(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -526,108 +526,108 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\decNumberIsSubnormal`](../../docs/core_catalog/bindings/number.lm2#L3846)
 
-  **Call shape:**
+  **Call shape [`decNumberIsSubnormal`](../../docs/core_catalog/bindings/number.lm2#L3846):**
 
   ```lm2
-  number\decimal\decnumber\decNumberIsSubnormal(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decNumberIsSubnormal(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decNumber.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L166)
+  Source: [decNumber.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L166) · [decNumber.c:3530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3530)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_64b5c74b6749fbcd).
 
 - [`number\decimal\decNumberMax`](../../docs/core_catalog/bindings/number.lm2#L5030)
 
-  **Call shape:**
+  **Call shape [`decNumberMax`](../../docs/core_catalog/bindings/number.lm2#L5030):**
 
   ```lm2
-  number\decimal\decnumber\decNumberMax(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decNumberMax(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decNumber.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L125)
+  Source: [decNumber.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L125) · [decNumber.c:1525](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1525)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_99f1effb978a4964).
 
 - [`number\decimal\decNumberMaxMag`](../../docs/core_catalog/bindings/number.lm2#L5038)
 
-  **Call shape:**
+  **Call shape [`decNumberMaxMag`](../../docs/core_catalog/bindings/number.lm2#L5038):**
 
   ```lm2
-  number\decimal\decnumber\decNumberMaxMag(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decNumberMaxMag(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decNumber.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L126)
+  Source: [decNumber.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L126) · [decNumber.c:1548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1548)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_f3d8c1a3fb1c5518).
 
 - [`number\decimal\decNumberMin`](../../docs/core_catalog/bindings/number.lm2#L5046)
 
-  **Call shape:**
+  **Call shape [`decNumberMin`](../../docs/core_catalog/bindings/number.lm2#L5046):**
 
   ```lm2
-  number\decimal\decnumber\decNumberMin(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decNumberMin(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decNumber.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L127)
+  Source: [decNumber.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L127) · [decNumber.c:1571](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1571)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_064f0f7cdf65754d).
 
 - [`number\decimal\decNumberMinMag`](../../docs/core_catalog/bindings/number.lm2#L5054)
 
-  **Call shape:**
+  **Call shape [`decNumberMinMag`](../../docs/core_catalog/bindings/number.lm2#L5054):**
 
   ```lm2
-  number\decimal\decnumber\decNumberMinMag(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decNumberMinMag(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decNumber.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L128)
+  Source: [decNumber.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L128) · [decNumber.c:1594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1594)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_6b36e0c0f89b2ffe).
 
 - [`number\decimal\decNumberMinus`](../../docs/core_catalog/bindings/number.lm2#L4871)
 
-  **Call shape:**
+  **Call shape [`decNumberMinus`](../../docs/core_catalog/bindings/number.lm2#L4871):**
 
   ```lm2
-  number\decimal\decnumber\decNumberMinus(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decNumberMinus(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decNumber.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L129)
+  Source: [decNumber.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L129) · [decNumber.c:1617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1617)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_e1df28337a7e007f).
 
 - [`number\decimal\decNumberSameQuantum`](../../docs/core_catalog/bindings/number.lm2#L4949)
 
-  **Call shape:**
+  **Call shape [`decNumberSameQuantum`](../../docs/core_catalog/bindings/number.lm2#L4949):**
 
   ```lm2
-  number\decimal\decnumber\decNumberSameQuantum(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decNumberSameQuantum(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decNumber.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L141)
+  Source: [decNumber.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L141) · [decNumber.c:2565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2565)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_e19b2e669755bdc0).
 
 - [`number\decimal\check_nan`](../../docs/core_catalog/bindings/number.lm2#L8880)
 
-  **Call shape:**
+  **Call shape [`mpd_check_nan`](../../docs/core_catalog/bindings/number.lm2#L8880):**
 
   ```lm2
-  number\decimal\mpdecimal\check_nan(result := input_result; a := input_a; ctx := input_ctx)
+  number\decimal\mpdecimal\check_nan(input_result input_a input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -638,10 +638,10 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\check_nans`](../../docs/core_catalog/bindings/number.lm2#L7694)
 
-  **Call shape:**
+  **Call shape [`mpd_check_nans`](../../docs/core_catalog/bindings/number.lm2#L7694):**
 
   ```lm2
-  number\decimal\mpdecimal\check_nans(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+  number\decimal\mpdecimal\check_nans(input_result input_a input_b input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -654,10 +654,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   Class of an operand. Returns a pointer to the constant name.
 
-  **Call shape:**
+  **Call shape [`mpd_class`](../../docs/core_catalog/bindings/number.lm2#L6858):**
 
   ```lm2
-  number\decimal\mpdecimal\class(a := input_a; ctx := input_ctx)
+  number\decimal\mpdecimal\class(input_a input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -668,10 +668,10 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\cmp`](../../docs/core_catalog/bindings/number.lm2#L6799)
 
-  **Call shape:**
+  **Call shape [`mpd_cmp`](../../docs/core_catalog/bindings/number.lm2#L6799):**
 
   ```lm2
-  number\decimal\mpdecimal\cmp(a := input_a; b := input_b; ctx := input_ctx)
+  number\decimal\mpdecimal\cmp(input_a input_b input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -684,10 +684,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   Compare the operands using a total order.
 
-  **Call shape:**
+  **Call shape [`mpd_cmp_total`](../../docs/core_catalog/bindings/number.lm2#L6459):**
 
   ```lm2
-  number\decimal\mpdecimal\cmp_total(a := input_a; b := input_b)
+  number\decimal\mpdecimal\cmp_total(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -700,10 +700,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   Compare the magnitude of the operands using a total order.
 
-  **Call shape:**
+  **Call shape [`mpd_cmp_total_mag`](../../docs/core_catalog/bindings/number.lm2#L6466):**
 
   ```lm2
-  number\decimal\mpdecimal\cmp_total_mag(a := input_a; b := input_b)
+  number\decimal\mpdecimal\cmp_total_mag(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -714,10 +714,10 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\compare`](../../docs/core_catalog/bindings/number.lm2#L7702)
 
-  **Call shape:**
+  **Call shape [`mpd_compare`](../../docs/core_catalog/bindings/number.lm2#L7702):**
 
   ```lm2
-  number\decimal\mpdecimal\compare(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+  number\decimal\mpdecimal\compare(input_result input_a input_b input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -728,10 +728,10 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\compare_signal`](../../docs/core_catalog/bindings/number.lm2#L7710)
 
-  **Call shape:**
+  **Call shape [`mpd_compare_signal`](../../docs/core_catalog/bindings/number.lm2#L7710):**
 
   ```lm2
-  number\decimal\mpdecimal\compare_signal(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+  number\decimal\mpdecimal\compare_signal(input_result input_a input_b input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -744,10 +744,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   Compare a and b according to a total order, convert the usual integer result to a decimal and store it in 'result'. For convenience, the integer result of the comparison is returned.
 
-  **Call shape:**
+  **Call shape [`mpd_compare_total`](../../docs/core_catalog/bindings/number.lm2#L7607):**
 
   ```lm2
-  number\decimal\mpdecimal\compare_total(result := input_result; a := input_a; b := input_b)
+  number\decimal\mpdecimal\compare_total(input_result input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -760,10 +760,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   Compare the magnitude of a and b according to a total order, convert the the usual integer result to a decimal and store it in 'result'. For convenience, the integer result of the comparison is returned.
 
-  **Call shape:**
+  **Call shape [`mpd_compare_total_mag`](../../docs/core_catalog/bindings/number.lm2#L7616):**
 
   ```lm2
-  number\decimal\mpdecimal\compare_total_mag(result := input_result; a := input_a; b := input_b)
+  number\decimal\mpdecimal\compare_total_mag(input_result input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -774,10 +774,10 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\copy_sign`](../../docs/core_catalog/bindings/number.lm2#L7740)
 
-  **Call shape:**
+  **Call shape [`mpd_copy_sign`](../../docs/core_catalog/bindings/number.lm2#L7740):**
 
   ```lm2
-  number\decimal\mpdecimal\copy_sign(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+  number\decimal\mpdecimal\copy_sign(input_result input_a input_b input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -790,10 +790,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   Canonical
 
-  **Call shape:**
+  **Call shape [`mpd_iscanonical`](../../docs/core_catalog/bindings/number.lm2#L6524):**
 
   ```lm2
-  number\decimal\mpdecimal\iscanonical(dec := input_dec)
+  number\decimal\mpdecimal\iscanonical(input_dec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -806,10 +806,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   Data of decimal is const
 
-  **Call shape:**
+  **Call shape [`mpd_isconst_data`](../../docs/core_catalog/bindings/number.lm2#L6530):**
 
   ```lm2
-  number\decimal\mpdecimal\isconst_data(dec := input_dec)
+  number\decimal\mpdecimal\isconst_data(input_dec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -822,10 +822,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   Dynamic decimal
 
-  **Call shape:**
+  **Call shape [`mpd_isdynamic`](../../docs/core_catalog/bindings/number.lm2#L6536):**
 
   ```lm2
-  number\decimal\mpdecimal\isdynamic(dec := input_dec)
+  number\decimal\mpdecimal\isdynamic(input_dec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -838,10 +838,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   Data of decimal is dynamic
 
-  **Call shape:**
+  **Call shape [`mpd_isdynamic_data`](../../docs/core_catalog/bindings/number.lm2#L6542):**
 
   ```lm2
-  number\decimal\mpdecimal\isdynamic_data(dec := input_dec)
+  number\decimal\mpdecimal\isdynamic_data(input_dec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -854,10 +854,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   even decimal, only defined for integers
 
-  **Call shape:**
+  **Call shape [`mpd_iseven`](../../docs/core_catalog/bindings/number.lm2#L6548):**
 
   ```lm2
-  number\decimal\mpdecimal\iseven(dec := input_dec)
+  number\decimal\mpdecimal\iseven(input_dec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -870,10 +870,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   Finite
 
-  **Call shape:**
+  **Call shape [`mpd_isfinite`](../../docs/core_catalog/bindings/number.lm2#L6554):**
 
   ```lm2
-  number\decimal\mpdecimal\isfinite(dec := input_dec)
+  number\decimal\mpdecimal\isfinite(input_dec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -886,10 +886,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   Infinite
 
-  **Call shape:**
+  **Call shape [`mpd_isinfinite`](../../docs/core_catalog/bindings/number.lm2#L6560):**
 
   ```lm2
-  number\decimal\mpdecimal\isinfinite(dec := input_dec)
+  number\decimal\mpdecimal\isinfinite(input_dec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -902,10 +902,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   Integer
 
-  **Call shape:**
+  **Call shape [`mpd_isinteger`](../../docs/core_catalog/bindings/number.lm2#L6566):**
 
   ```lm2
-  number\decimal\mpdecimal\isinteger(dec := input_dec)
+  number\decimal\mpdecimal\isinteger(input_dec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -918,10 +918,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   NaN
 
-  **Call shape:**
+  **Call shape [`mpd_isnan`](../../docs/core_catalog/bindings/number.lm2#L6572):**
 
   ```lm2
-  number\decimal\mpdecimal\isnan(dec := input_dec)
+  number\decimal\mpdecimal\isnan(input_dec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -934,10 +934,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   Negative
 
-  **Call shape:**
+  **Call shape [`mpd_isnegative`](../../docs/core_catalog/bindings/number.lm2#L6578):**
 
   ```lm2
-  number\decimal\mpdecimal\isnegative(dec := input_dec)
+  number\decimal\mpdecimal\isnegative(input_dec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -950,10 +950,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   Normal
 
-  **Call shape:**
+  **Call shape [`mpd_isnormal`](../../docs/core_catalog/bindings/number.lm2#L6870):**
 
   ```lm2
-  number\decimal\mpdecimal\isnormal(dec := input_dec; ctx := input_ctx)
+  number\decimal\mpdecimal\isnormal(input_dec input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -966,10 +966,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   odd decimal, only defined for integers
 
-  **Call shape:**
+  **Call shape [`mpd_isodd`](../../docs/core_catalog/bindings/number.lm2#L6584):**
 
   ```lm2
-  number\decimal\mpdecimal\isodd(dec := input_dec)
+  number\decimal\mpdecimal\isodd(input_dec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -982,10 +982,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   odd coefficient
 
-  **Call shape:**
+  **Call shape [`mpd_isoddcoeff`](../../docs/core_catalog/bindings/number.lm2#L6590):**
 
   ```lm2
-  number\decimal\mpdecimal\isoddcoeff(dec := input_dec)
+  number\decimal\mpdecimal\isoddcoeff(input_dec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -998,10 +998,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   odd word
 
-  **Call shape:**
+  **Call shape [`mpd_isoddword`](../../docs/core_catalog/bindings/number.lm2#L6761):**
 
   ```lm2
-  number\decimal\mpdecimal\isoddword(word := input_word)
+  number\decimal\mpdecimal\isoddword(input_word)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1014,10 +1014,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   Positive
 
-  **Call shape:**
+  **Call shape [`mpd_ispositive`](../../docs/core_catalog/bindings/number.lm2#L6596):**
 
   ```lm2
-  number\decimal\mpdecimal\ispositive(dec := input_dec)
+  number\decimal\mpdecimal\ispositive(input_dec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1030,10 +1030,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   qNaN
 
-  **Call shape:**
+  **Call shape [`mpd_isqnan`](../../docs/core_catalog/bindings/number.lm2#L6602):**
 
   ```lm2
-  number\decimal\mpdecimal\isqnan(dec := input_dec)
+  number\decimal\mpdecimal\isqnan(input_dec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1046,10 +1046,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   Data of decimal is shared
 
-  **Call shape:**
+  **Call shape [`mpd_isshared_data`](../../docs/core_catalog/bindings/number.lm2#L6608):**
 
   ```lm2
-  number\decimal\mpdecimal\isshared_data(dec := input_dec)
+  number\decimal\mpdecimal\isshared_data(input_dec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1062,10 +1062,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   Signed
 
-  **Call shape:**
+  **Call shape [`mpd_issigned`](../../docs/core_catalog/bindings/number.lm2#L6614):**
 
   ```lm2
-  number\decimal\mpdecimal\issigned(dec := input_dec)
+  number\decimal\mpdecimal\issigned(input_dec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1078,10 +1078,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   sNaN
 
-  **Call shape:**
+  **Call shape [`mpd_issnan`](../../docs/core_catalog/bindings/number.lm2#L6620):**
 
   ```lm2
-  number\decimal\mpdecimal\issnan(dec := input_dec)
+  number\decimal\mpdecimal\issnan(input_dec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1094,10 +1094,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   Special
 
-  **Call shape:**
+  **Call shape [`mpd_isspecial`](../../docs/core_catalog/bindings/number.lm2#L6626):**
 
   ```lm2
-  number\decimal\mpdecimal\isspecial(dec := input_dec)
+  number\decimal\mpdecimal\isspecial(input_dec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1110,10 +1110,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   Static decimal
 
-  **Call shape:**
+  **Call shape [`mpd_isstatic`](../../docs/core_catalog/bindings/number.lm2#L6632):**
 
   ```lm2
-  number\decimal\mpdecimal\isstatic(dec := input_dec)
+  number\decimal\mpdecimal\isstatic(input_dec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1126,10 +1126,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   Data of decimal is static
 
-  **Call shape:**
+  **Call shape [`mpd_isstatic_data`](../../docs/core_catalog/bindings/number.lm2#L6638):**
 
   ```lm2
-  number\decimal\mpdecimal\isstatic_data(dec := input_dec)
+  number\decimal\mpdecimal\isstatic_data(input_dec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1142,10 +1142,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   Subnormal
 
-  **Call shape:**
+  **Call shape [`mpd_issubnormal`](../../docs/core_catalog/bindings/number.lm2#L6877):**
 
   ```lm2
-  number\decimal\mpdecimal\issubnormal(dec := input_dec; ctx := input_ctx)
+  number\decimal\mpdecimal\issubnormal(input_dec input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1158,10 +1158,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   Zero
 
-  **Call shape:**
+  **Call shape [`mpd_iszero`](../../docs/core_catalog/bindings/number.lm2#L6644):**
 
   ```lm2
-  number\decimal\mpdecimal\iszero(dec := input_dec)
+  number\decimal\mpdecimal\iszero(input_dec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1174,10 +1174,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   undefined for special numbers
 
-  **Call shape:**
+  **Call shape [`mpd_iszerocoeff`](../../docs/core_catalog/bindings/number.lm2#L6650):**
 
   ```lm2
-  number\decimal\mpdecimal\iszerocoeff(dec := input_dec)
+  number\decimal\mpdecimal\iszerocoeff(input_dec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1188,10 +1188,10 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\max`](../../docs/core_catalog/bindings/number.lm2#L7748)
 
-  **Call shape:**
+  **Call shape [`mpd_max`](../../docs/core_catalog/bindings/number.lm2#L7748):**
 
   ```lm2
-  number\decimal\mpdecimal\max(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+  number\decimal\mpdecimal\max(input_result input_a input_b input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1202,10 +1202,10 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\max_mag`](../../docs/core_catalog/bindings/number.lm2#L7756)
 
-  **Call shape:**
+  **Call shape [`mpd_max_mag`](../../docs/core_catalog/bindings/number.lm2#L7756):**
 
   ```lm2
-  number\decimal\mpdecimal\max_mag(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+  number\decimal\mpdecimal\max_mag(input_result input_a input_b input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1216,10 +1216,10 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\maxcoeff`](../../docs/core_catalog/bindings/number.lm2#L9505)
 
-  **Call shape:**
+  **Call shape [`mpd_maxcoeff`](../../docs/core_catalog/bindings/number.lm2#L9505):**
 
   ```lm2
-  number\decimal\mpdecimal\maxcoeff(result := input_result; ctx := input_ctx)
+  number\decimal\mpdecimal\maxcoeff(input_result input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1230,10 +1230,10 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\maxcontext`](../../docs/core_catalog/bindings/number.lm2#L9765)
 
-  **Call shape:**
+  **Call shape [`mpd_maxcontext`](../../docs/core_catalog/bindings/number.lm2#L9765):**
 
   ```lm2
-  number\decimal\mpdecimal\maxcontext(ctx := input_ctx)
+  number\decimal\mpdecimal\maxcontext(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1244,10 +1244,10 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\min`](../../docs/core_catalog/bindings/number.lm2#L7764)
 
-  **Call shape:**
+  **Call shape [`mpd_min`](../../docs/core_catalog/bindings/number.lm2#L7764):**
 
   ```lm2
-  number\decimal\mpdecimal\min(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+  number\decimal\mpdecimal\min(input_result input_a input_b input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1258,10 +1258,10 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\min_mag`](../../docs/core_catalog/bindings/number.lm2#L7772)
 
-  **Call shape:**
+  **Call shape [`mpd_min_mag`](../../docs/core_catalog/bindings/number.lm2#L7772):**
 
   ```lm2
-  number\decimal\mpdecimal\min_mag(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+  number\decimal\mpdecimal\min_mag(input_result input_a input_b input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1274,10 +1274,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   Reduce memory size for the coefficient to MPD_MINALLOC. In theory, realloc may fail even when reducing the memory size. But in that case the old memory area is always big enough, so checking for MPD_Malloc_error is not imperative.
 
-  **Call shape:**
+  **Call shape [`mpd_minalloc`](../../docs/core_catalog/bindings/number.lm2#L9802):**
 
   ```lm2
-  number\decimal\mpdecimal\minalloc(result := input_result)
+  number\decimal\mpdecimal\minalloc(input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1288,10 +1288,10 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\minus`](../../docs/core_catalog/bindings/number.lm2#L8983)
 
-  **Call shape:**
+  **Call shape [`mpd_minus`](../../docs/core_catalog/bindings/number.lm2#L8983):**
 
   ```lm2
-  number\decimal\mpdecimal\minus(result := input_result; a := input_a; ctx := input_ctx)
+  number\decimal\mpdecimal\minus(input_result input_a input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1304,10 +1304,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   quiet functions
 
-  **Call shape:**
+  **Call shape [`mpd_qcheck_nan`](../../docs/core_catalog/bindings/number.lm2#L8224):**
 
   ```lm2
-  number\decimal\mpdecimal\qcheck_nan(nanresult := input_nanresult; a := input_a; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qcheck_nan(input_nanresult input_a input_ctx input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1320,10 +1320,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   Check if either operand is NaN, copy to result and return 1 if this is the case. Copying can fail since NaNs are allowed to have a payload that does not fit in MPD_MINALLOC.
 
-  **Call shape:**
+  **Call shape [`mpd_qcheck_nans`](../../docs/core_catalog/bindings/number.lm2#L7950):**
 
   ```lm2
-  number\decimal\mpdecimal\qcheck_nans(nanresult := input_nanresult; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qcheck_nans(input_nanresult input_a input_b input_ctx input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1336,10 +1336,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   Compare two values and return an integer result.
 
-  **Call shape:**
+  **Call shape [`mpd_qcmp`](../../docs/core_catalog/bindings/number.lm2#L6829):**
 
   ```lm2
-  number\decimal\mpdecimal\qcmp(a := input_a; b := input_b; status := input_status)
+  number\decimal\mpdecimal\qcmp(input_a input_b input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1352,10 +1352,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   Compare a and b, convert the usual integer result to a decimal and store it in 'result'. For convenience, the integer result of the comparison is returned. Comparisons involving NaNs return NaN/INT_MAX.
 
-  **Call shape:**
+  **Call shape [`mpd_qcompare`](../../docs/core_catalog/bindings/number.lm2#L8020):**
 
   ```lm2
-  number\decimal\mpdecimal\qcompare(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qcompare(input_result input_a input_b input_ctx input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1368,10 +1368,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   Same as mpd_compare(), but signal for all NaNs, i.e. also for quiet NaNs.
 
-  **Call shape:**
+  **Call shape [`mpd_qcompare_signal`](../../docs/core_catalog/bindings/number.lm2#L8030):**
 
   ```lm2
-  number\decimal\mpdecimal\qcompare_signal(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qcompare_signal(input_result input_a input_b input_ctx input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1384,10 +1384,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   Maximum of the two operands. Attention: If one operand is a quiet NaN and the other is numeric, the numeric operand is returned. This may not be what one expects.
 
-  **Call shape:**
+  **Call shape [`mpd_qmax`](../../docs/core_catalog/bindings/number.lm2#L8068):**
 
   ```lm2
-  number\decimal\mpdecimal\qmax(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qmax(input_result input_a input_b input_ctx input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1400,10 +1400,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   Maximum magnitude: Same as mpd_max(), but compares the operands with their sign ignored.
 
-  **Call shape:**
+  **Call shape [`mpd_qmax_mag`](../../docs/core_catalog/bindings/number.lm2#L8078):**
 
   ```lm2
-  number\decimal\mpdecimal\qmax_mag(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qmax_mag(input_result input_a input_b input_ctx input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1416,10 +1416,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   Set the coefficient to all nines.
 
-  **Call shape:**
+  **Call shape [`mpd_qmaxcoeff`](../../docs/core_catalog/bindings/number.lm2#L7387):**
 
   ```lm2
-  number\decimal\mpdecimal\qmaxcoeff(result := input_result; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qmaxcoeff(input_result input_ctx input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1432,10 +1432,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   Minimum of the two operands. Attention: If one operand is a quiet NaN and the other is numeric, the numeric operand is returned. This may not be what one expects.
 
-  **Call shape:**
+  **Call shape [`mpd_qmin`](../../docs/core_catalog/bindings/number.lm2#L8089):**
 
   ```lm2
-  number\decimal\mpdecimal\qmin(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qmin(input_result input_a input_b input_ctx input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1448,10 +1448,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   Minimum magnitude: Same as mpd_min(), but compares the operands with their sign ignored.
 
-  **Call shape:**
+  **Call shape [`mpd_qmin_mag`](../../docs/core_catalog/bindings/number.lm2#L8099):**
 
   ```lm2
-  number\decimal\mpdecimal\qmin_mag(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qmin_mag(input_result input_a input_b input_ctx input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1464,10 +1464,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   Like the minus operator.
 
-  **Call shape:**
+  **Call shape [`mpd_qminus`](../../docs/core_catalog/bindings/number.lm2#L8318):**
 
   ```lm2
-  number\decimal\mpdecimal\qminus(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qminus(input_result input_a input_ctx input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1478,10 +1478,10 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\same_quantum`](../../docs/core_catalog/bindings/number.lm2#L6472)
 
-  **Call shape:**
+  **Call shape [`mpd_same_quantum`](../../docs/core_catalog/bindings/number.lm2#L6472):**
 
   ```lm2
-  number\decimal\mpdecimal\same_quantum(a := input_a; b := input_b)
+  number\decimal\mpdecimal\same_quantum(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1494,10 +1494,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   0 if dec is positive, 1 if dec is negative
 
-  **Call shape:**
+  **Call shape [`mpd_sign`](../../docs/core_catalog/bindings/number.lm2#L6508):**
 
   ```lm2
-  number\decimal\mpdecimal\sign(dec := input_dec)
+  number\decimal\mpdecimal\sign(input_dec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1510,10 +1510,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   copy sign from another decimal
 
-  **Call shape:**
+  **Call shape [`mpd_signcpy`](../../docs/core_catalog/bindings/number.lm2#L7418):**
 
   ```lm2
-  number\decimal\mpdecimal\signcpy(result := input_result; a := input_a)
+  number\decimal\mpdecimal\signcpy(input_result input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1534,10 +1534,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   Non-computational
 
-  **Call shape:**
+  **Call shape [`decQuadClass`](../../docs/core_catalog/bindings/number.lm2#L3532):**
 
   ```lm2
-  number\decimal\decnumber\decQuadClass(arg1 := input_arg1)
+  number\decimal\decnumber\decQuadClass(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1550,10 +1550,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   Comparisons
 
-  **Call shape:**
+  **Call shape [`decQuadCompare`](../../docs/core_catalog/bindings/number.lm2#L5312):**
 
   ```lm2
-  number\decimal\decnumber\decQuadCompare(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decQuadCompare(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1564,66 +1564,66 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\decQuadCompareSignal`](../../docs/core_catalog/bindings/number.lm2#L5320)
 
-  **Call shape:**
+  **Call shape [`decQuadCompareSignal`](../../docs/core_catalog/bindings/number.lm2#L5320):**
 
   ```lm2
-  number\decimal\decnumber\decQuadCompareSignal(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decQuadCompareSignal(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decQuad.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L138)
+  Source: [decQuad.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L138) · [decBasic.c:1695](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1695)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_6a6707d8706aa3ac).
 
 - [`number\decimal\decQuadCompareTotal`](../../docs/core_catalog/bindings/number.lm2#L5486)
 
-  **Call shape:**
+  **Call shape [`decQuadCompareTotal`](../../docs/core_catalog/bindings/number.lm2#L5486):**
 
   ```lm2
-  number\decimal\decnumber\decQuadCompareTotal(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decQuadCompareTotal(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decQuad.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L139)
+  Source: [decQuad.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L139) · [decBasic.c:1722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1722)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_53fcd9b15eaddb46).
 
 - [`number\decimal\decQuadCompareTotalMag`](../../docs/core_catalog/bindings/number.lm2#L5493)
 
-  **Call shape:**
+  **Call shape [`decQuadCompareTotalMag`](../../docs/core_catalog/bindings/number.lm2#L5493):**
 
   ```lm2
-  number\decimal\decnumber\decQuadCompareTotalMag(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decQuadCompareTotalMag(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decQuad.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L140)
+  Source: [decQuad.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L140) · [decBasic.c:1788](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1788)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_5171d1b1856921dc).
 
 - [`number\decimal\decQuadCopySign`](../../docs/core_catalog/bindings/number.lm2#L5500)
 
-  **Call shape:**
+  **Call shape [`decQuadCopySign`](../../docs/core_catalog/bindings/number.lm2#L5500):**
 
   ```lm2
-  number\decimal\decnumber\decQuadCopySign(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decQuadCopySign(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decQuad.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L147)
+  Source: [decQuad.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L147) · [decBasic.c:1855](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1855)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_15f94310d8d06b44).
 
 - [`number\decimal\decQuadIsCanonical`](../../docs/core_catalog/bindings/number.lm2#L3555)
 
-  **Call shape:**
+  **Call shape [`decQuadIsCanonical`](../../docs/core_catalog/bindings/number.lm2#L3555):**
 
   ```lm2
-  number\decimal\decnumber\decQuadIsCanonical(arg1 := input_arg1)
+  number\decimal\decnumber\decQuadIsCanonical(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1634,10 +1634,10 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\decQuadIsFinite`](../../docs/core_catalog/bindings/number.lm2#L3560)
 
-  **Call shape:**
+  **Call shape [`decQuadIsFinite`](../../docs/core_catalog/bindings/number.lm2#L3560):**
 
   ```lm2
-  number\decimal\decnumber\decQuadIsFinite(arg1 := input_arg1)
+  number\decimal\decnumber\decQuadIsFinite(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1648,10 +1648,10 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\decQuadIsInfinite`](../../docs/core_catalog/bindings/number.lm2#L3565)
 
-  **Call shape:**
+  **Call shape [`decQuadIsInfinite`](../../docs/core_catalog/bindings/number.lm2#L3565):**
 
   ```lm2
-  number\decimal\decnumber\decQuadIsInfinite(arg1 := input_arg1)
+  number\decimal\decnumber\decQuadIsInfinite(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1662,10 +1662,10 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\decQuadIsInteger`](../../docs/core_catalog/bindings/number.lm2#L3570)
 
-  **Call shape:**
+  **Call shape [`decQuadIsInteger`](../../docs/core_catalog/bindings/number.lm2#L3570):**
 
   ```lm2
-  number\decimal\decnumber\decQuadIsInteger(arg1 := input_arg1)
+  number\decimal\decnumber\decQuadIsInteger(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1676,10 +1676,10 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\decQuadIsLogical`](../../docs/core_catalog/bindings/number.lm2#L3575)
 
-  **Call shape:**
+  **Call shape [`decQuadIsLogical`](../../docs/core_catalog/bindings/number.lm2#L3575):**
 
   ```lm2
-  number\decimal\decnumber\decQuadIsLogical(arg1 := input_arg1)
+  number\decimal\decnumber\decQuadIsLogical(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1690,10 +1690,10 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\decQuadIsNaN`](../../docs/core_catalog/bindings/number.lm2#L3580)
 
-  **Call shape:**
+  **Call shape [`decQuadIsNaN`](../../docs/core_catalog/bindings/number.lm2#L3580):**
 
   ```lm2
-  number\decimal\decnumber\decQuadIsNaN(arg1 := input_arg1)
+  number\decimal\decnumber\decQuadIsNaN(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1704,10 +1704,10 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\decQuadIsNegative`](../../docs/core_catalog/bindings/number.lm2#L3585)
 
-  **Call shape:**
+  **Call shape [`decQuadIsNegative`](../../docs/core_catalog/bindings/number.lm2#L3585):**
 
   ```lm2
-  number\decimal\decnumber\decQuadIsNegative(arg1 := input_arg1)
+  number\decimal\decnumber\decQuadIsNegative(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1718,10 +1718,10 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\decQuadIsNormal`](../../docs/core_catalog/bindings/number.lm2#L3590)
 
-  **Call shape:**
+  **Call shape [`decQuadIsNormal`](../../docs/core_catalog/bindings/number.lm2#L3590):**
 
   ```lm2
-  number\decimal\decnumber\decQuadIsNormal(arg1 := input_arg1)
+  number\decimal\decnumber\decQuadIsNormal(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1732,10 +1732,10 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\decQuadIsPositive`](../../docs/core_catalog/bindings/number.lm2#L3595)
 
-  **Call shape:**
+  **Call shape [`decQuadIsPositive`](../../docs/core_catalog/bindings/number.lm2#L3595):**
 
   ```lm2
-  number\decimal\decnumber\decQuadIsPositive(arg1 := input_arg1)
+  number\decimal\decnumber\decQuadIsPositive(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1746,10 +1746,10 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\decQuadIsSignaling`](../../docs/core_catalog/bindings/number.lm2#L3600)
 
-  **Call shape:**
+  **Call shape [`decQuadIsSignaling`](../../docs/core_catalog/bindings/number.lm2#L3600):**
 
   ```lm2
-  number\decimal\decnumber\decQuadIsSignaling(arg1 := input_arg1)
+  number\decimal\decnumber\decQuadIsSignaling(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1760,10 +1760,10 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\decQuadIsSignalling`](../../docs/core_catalog/bindings/number.lm2#L3605)
 
-  **Call shape:**
+  **Call shape [`decQuadIsSignalling`](../../docs/core_catalog/bindings/number.lm2#L3605):**
 
   ```lm2
-  number\decimal\decnumber\decQuadIsSignalling(arg1 := input_arg1)
+  number\decimal\decnumber\decQuadIsSignalling(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1774,10 +1774,10 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\decQuadIsSigned`](../../docs/core_catalog/bindings/number.lm2#L3610)
 
-  **Call shape:**
+  **Call shape [`decQuadIsSigned`](../../docs/core_catalog/bindings/number.lm2#L3610):**
 
   ```lm2
-  number\decimal\decnumber\decQuadIsSigned(arg1 := input_arg1)
+  number\decimal\decnumber\decQuadIsSigned(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1788,10 +1788,10 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\decQuadIsSubnormal`](../../docs/core_catalog/bindings/number.lm2#L3615)
 
-  **Call shape:**
+  **Call shape [`decQuadIsSubnormal`](../../docs/core_catalog/bindings/number.lm2#L3615):**
 
   ```lm2
-  number\decimal\decnumber\decQuadIsSubnormal(arg1 := input_arg1)
+  number\decimal\decnumber\decQuadIsSubnormal(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1802,10 +1802,10 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\decQuadIsZero`](../../docs/core_catalog/bindings/number.lm2#L3620)
 
-  **Call shape:**
+  **Call shape [`decQuadIsZero`](../../docs/core_catalog/bindings/number.lm2#L3620):**
 
   ```lm2
-  number\decimal\decnumber\decQuadIsZero(arg1 := input_arg1)
+  number\decimal\decnumber\decQuadIsZero(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1816,85 +1816,85 @@ Numerical comparison, classification and total ordering of representations answe
 
 - [`number\decimal\decQuadMax`](../../docs/core_catalog/bindings/number.lm2#L5344)
 
-  **Call shape:**
+  **Call shape [`decQuadMax`](../../docs/core_catalog/bindings/number.lm2#L5344):**
 
   ```lm2
-  number\decimal\decnumber\decQuadMax(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decQuadMax(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decQuad.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L113)
+  Source: [decQuad.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L113) · [decBasic.c:2511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2511)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_d9f1bf633cf763ce).
 
 - [`number\decimal\decQuadMaxMag`](../../docs/core_catalog/bindings/number.lm2#L5352)
 
-  **Call shape:**
+  **Call shape [`decQuadMaxMag`](../../docs/core_catalog/bindings/number.lm2#L5352):**
 
   ```lm2
-  number\decimal\decnumber\decQuadMaxMag(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decQuadMaxMag(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decQuad.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L114)
+  Source: [decQuad.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L114) · [decBasic.c:2543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2543)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_f87f10d2dd7114db).
 
 - [`number\decimal\decQuadMin`](../../docs/core_catalog/bindings/number.lm2#L5360)
 
-  **Call shape:**
+  **Call shape [`decQuadMin`](../../docs/core_catalog/bindings/number.lm2#L5360):**
 
   ```lm2
-  number\decimal\decnumber\decQuadMin(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decQuadMin(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decQuad.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L115)
+  Source: [decQuad.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L115) · [decBasic.c:2570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2570)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_06fe49c682046e35).
 
 - [`number\decimal\decQuadMinMag`](../../docs/core_catalog/bindings/number.lm2#L5368)
 
-  **Call shape:**
+  **Call shape [`decQuadMinMag`](../../docs/core_catalog/bindings/number.lm2#L5368):**
 
   ```lm2
-  number\decimal\decnumber\decQuadMinMag(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decQuadMinMag(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decQuad.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L116)
+  Source: [decQuad.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L116) · [decBasic.c:2602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2602)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_4da224abc3359f56).
 
 - [`number\decimal\decQuadMinus`](../../docs/core_catalog/bindings/number.lm2#L5554)
 
-  **Call shape:**
+  **Call shape [`decQuadMinus`](../../docs/core_catalog/bindings/number.lm2#L5554):**
 
   ```lm2
-  number\decimal\decnumber\decQuadMinus(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decQuadMinus(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decQuad.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L117)
+  Source: [decQuad.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L117) · [decBasic.c:2629](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2629)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_18fe58ef3ee48548).
 
 - [`number\decimal\decQuadSameQuantum`](../../docs/core_catalog/bindings/number.lm2#L3513)
 
-  **Call shape:**
+  **Call shape [`decQuadSameQuantum`](../../docs/core_catalog/bindings/number.lm2#L3513):**
 
   ```lm2
-  number\decimal\decnumber\decQuadSameQuantum(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decQuadSameQuantum(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decQuad.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L168)
+  Source: [decQuad.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L168) · [decBasic.c:3322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3322)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_7cb9e2645af1a6b7).
 
@@ -1902,10 +1902,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   Format-dependent utilities
 
-  **Call shape:**
+  **Call shape [`decimal128IsCanonical`](../../docs/core_catalog/bindings/number.lm2#L3656):**
 
   ```lm2
-  number\decimal\decnumber\decimal128IsCanonical(arg1 := input_arg1)
+  number\decimal\decnumber\decimal128IsCanonical(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1923,10 +1923,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   Format-dependent utilities
 
-  **Call shape:**
+  **Call shape [`decimal32IsCanonical`](../../docs/core_catalog/bindings/number.lm2#L3667):**
 
   ```lm2
-  number\decimal\decnumber\decimal32IsCanonical(arg1 := input_arg1)
+  number\decimal\decnumber\decimal32IsCanonical(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

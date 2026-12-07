@@ -778,25 +778,20 @@ def _actuals(tokens: list[Token]) -> list[Expr]:
     if not tokens:
         return []
     segments = split_top_level(tokens)
+    has_semicolon = len(segments) > 1
     if not segments[-1]:
         segments.pop()
     if any(not segment for segment in segments):
         raise BootstrapError("skipped actual positions are outside the bootstrap subset", tokens[0])
     actuals: list[Expr] = []
     for segment in segments:
-        # A comma does not close the short right side of a := form (grammar 2.3).
-        for piece in split_top_level(segment, {","})[:-1]:
-            parts = split_top_level(piece, {":="})
-            if len(parts) > 1:
-                raise BootstrapError("comma does not close a := form; use ';' between actuals", piece[len(parts[0])])
-        if len(segment) >= 2 and segment[0].kind == "name" and segment[1].text == ":=":
-            actuals.append(Expr("named", segment[0].text, [parse_expression(segment[2:])], segment[0]))
-        else:
-            fields = _sequence(segment)
-            # a semicolon closes an open := form (grammar 2.3); without one it ends an anonymous Structure
-            if len(segments) > 1 and len(fields) != 1 and len(split_top_level(segment, {":="})) == 1:
-                raise BootstrapError("a multi-field semicolon actual segment is outside the bootstrap subset", segment[0])
-            actuals.extend(_named(item) for item in fields)
+        fields = _sequence(segment)
+        # := is an assignment operator. Space/comma boundaries separate complete
+        # Expressions; a semicolon creates a Structure, whose single field can
+        # unwrap during evaluation. A multi-field Structure stays one actual.
+        if has_semicolon and len(fields) != 1:
+            raise BootstrapError("a multi-field semicolon actual segment is outside the bootstrap subset", segment[0])
+        actuals.extend(_named(item) for item in fields)
     return actuals
 
 

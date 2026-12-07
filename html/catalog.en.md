@@ -2,6 +2,7 @@
 - [Grammar](LMX_grammar.en.md) — how to write data, expressions and Mix markup.
 - [Semantics](LMX_semantics.en.md) — values, types, calls and execution.
 - [Semantics through examples](LMX_semantics_guide.en.md) — from declarations to changes in a running program.
+- [Types and implementations](operators/types.en.md) — C99 representations, library-backed types and their implementation code.
 - [Comparative examples of design pattern implementations in LMX](patterns.en.md)
 - [Source code examples](examples.en.md) — calls, binding, arrays, expressions and failure handling.
 - [Language operators](operators.en.md) — basic operators and a reference organized by group.

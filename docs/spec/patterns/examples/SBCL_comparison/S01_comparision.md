@@ -98,7 +98,7 @@ Example:
     run:
         throws: copy(@sys\resize\throws)
         []int: calibrated []
-        sys\resize(calibrated; length(items))
+        sys\resize(calibrated, length(items))
         int: total 0
         int: i 0
         while: i < length(items)

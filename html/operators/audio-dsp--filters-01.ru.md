@@ -34,10 +34,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
 - [`audio\dsp\bessel_azpkf`](../../docs/core_catalog/bindings/audio.lm2#L28095)
 
-  **Форма вызова:**
+  **Форма вызова [`bessel_azpkf`](../../docs/core_catalog/bindings/audio.lm2#L28095):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bessel_azpkf(_n := input__n; _z := input__z; _p := input__p; _k := input__k)
+  audio\dsp\liquid_dsp\bessel_azpkf(input__n input__z input__p input__k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -50,10 +50,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   вычислить билинейное z-преобразование, используя полиномиальное разложение в числителе и знаменателе
 
-  **Форма вызова:**
+  **Форма вызова [`bilinear_nd`](../../docs/core_catalog/bindings/audio.lm2#L24994):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bilinear_nd(_b := input__b; _b_order := input__b_order; _a := input__a; _a_order := input__a_order; _m := input__m; _bd := input__bd; _ad := input__ad)
+  audio\dsp\liquid_dsp\bilinear_nd(input__b input__b_order input__a input__a_order input__m input__bd input__ad)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -66,10 +66,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   преобразовать аналоговую форму z/p/k в дискретную форму z/p/k (билинейное z-преобразование)
 
-  **Форма вызова:**
+  **Форма вызова [`bilinear_zpkf`](../../docs/core_catalog/bindings/audio.lm2#L24971):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bilinear_zpkf(_za := input__za; _nza := input__nza; _pa := input__pa; _npa := input__npa; _ka := input__ka; _m := input__m; _zd := input__zd; _pd := input__pd; _kd := input__kd)
+  audio\dsp\liquid_dsp\bilinear_zpkf(input__za input__nza input__pa input__npa input__ka input__m input__zd input__pd input__kd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -82,10 +82,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   вычислять аналоговые нули, полюса, усиление для определенных type фильтров
 
-  **Форма вызова:**
+  **Форма вызова [`butter_azpkf`](../../docs/core_catalog/bindings/audio.lm2#L28111):**
 
   ```lm2
-  audio\dsp\liquid_dsp\butter_azpkf(_n := input__n; _za := input__za; _pa := input__pa; _ka := input__ka)
+  audio\dsp\liquid_dsp\butter_azpkf(input__n input__za input__pa input__ka)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -98,10 +98,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Вычислите аналоговые нули, полюса, усиление фильтра нижних частот Чебышева type I, группируя комплексно-сопряженные элементы вместе. Если порядок фильтра нечетный, единственный вещественный полюс находится в конце array. В аналоговом фильтре Чебышева I рода нули отсутствуют. _za : выходные аналоговые нули [длина: 0] _pa : выходные аналоговые полюса [длина: _n] _ka : выходное аналоговое усиление
 
-  **Форма вызова:**
+  **Форма вызова [`cheby1_azpkf`](../../docs/core_catalog/bindings/audio.lm2#L27809):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cheby1_azpkf(_n := input__n; _ep := input__ep; _z := input__z; _p := input__p; _k := input__k)
+  audio\dsp\liquid_dsp\cheby1_azpkf(input__n input__ep input__z input__p input__k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -114,10 +114,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Вычислить аналоговые нули, полюса, усиление фильтра нижних частот Чебышева type II, группируя комплексно-сопряженные элементы вместе. Если порядок фильтра нечетный, единственный вещественный полюс находится в конце array. _ep : эпсилон, связанный с пульсациями в полосе задерживания _za : выходные аналоговые нули [длина: 2*floor(_n/2)] _pa : выходные аналоговые полюса [длина: _n] _ka : выходное аналоговое усиление
 
-  **Форма вызова:**
+  **Форма вызова [`cheby2_azpkf`](../../docs/core_catalog/bindings/audio.lm2#L27829):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cheby2_azpkf(_n := input__n; _es := input__es; _z := input__z; _p := input__p; _k := input__k)
+  audio\dsp\liquid_dsp\cheby2_azpkf(input__n input__es input__z input__p input__k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -128,10 +128,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
 - [`audio\dsp\ellip_azpkf`](../../docs/core_catalog/bindings/audio.lm2#L27770)
 
-  **Форма вызова:**
+  **Форма вызова [`ellip_azpkf`](../../docs/core_catalog/bindings/audio.lm2#L27770):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ellip_azpkf(_n := input__n; _ep := input__ep; _es := input__es; _z := input__z; _p := input__p; _k := input__k)
+  audio\dsp\liquid_dsp\ellip_azpkf(input__n input__ep input__es input__z input__p input__k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -144,10 +144,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   оценить заданное затухание в полосе задерживания фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`estimate_req_filter_As`](../../docs/core_catalog/bindings/audio.lm2#L22800):**
 
   ```lm2
-  audio\dsp\liquid_dsp\estimate_req_filter_As(_df := input__df; _n := input__n)
+  audio\dsp\liquid_dsp\estimate_req_filter_As(input__df input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -160,10 +160,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   оценить пропускную способность перехода фильтра, заданную
 
-  **Форма вызова:**
+  **Форма вызова [`estimate_req_filter_df`](../../docs/core_catalog/bindings/audio.lm2#L22788):**
 
   ```lm2
-  audio\dsp\liquid_dsp\estimate_req_filter_df(_as := input__as; _n := input__n)
+  audio\dsp\liquid_dsp\estimate_req_filter_df(input__as input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -176,10 +176,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   оценить требуемую длину фильтра с учетом
 
-  **Форма вызова:**
+  **Форма вызова [`estimate_req_filter_len`](../../docs/core_catalog/bindings/audio.lm2#L11536):**
 
   ```lm2
-  audio\dsp\liquid_dsp\estimate_req_filter_len(_df := input__df; _as := input__as)
+  audio\dsp\liquid_dsp\estimate_req_filter_len(input__df input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -192,10 +192,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Вычислить групповую задержку для фильтра FIR
 
-  **Форма вызова:**
+  **Форма вызова [`fir_group_delay`](../../docs/core_catalog/bindings/audio.lm2#L26426):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fir_group_delay(_h := input__h; _n := input__n; _fc := input__fc)
+  audio\dsp\liquid_dsp\fir_group_delay(input__h input__n input__fc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -208,10 +208,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`firdespm_copy`](../../docs/core_catalog/bindings/audio.lm2#L5952):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdespm_copy(_q := input__q)
+  audio\dsp\liquid_dsp\firdespm_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -224,10 +224,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   создать object firdespm
 
-  **Форма вызова:**
+  **Форма вызова [`firdespm_create`](../../docs/core_catalog/bindings/audio.lm2#L29192):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdespm_create(_h_len := input__h_len; _num_bands := input__num_bands; _bands := input__bands; _des := input__des; _weights := input__weights; _wtype := input__wtype; _btype := input__btype)
+  audio\dsp\liquid_dsp\firdespm_create(input__h_len input__num_bands input__bands input__des input__weights input__wtype input__btype)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -240,10 +240,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   создать object firdespm с определяемым пользователем callback
 
-  **Форма вызова:**
+  **Форма вызова [`firdespm_create_callback`](../../docs/core_catalog/bindings/audio.lm2#L29169):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdespm_create_callback(_h_len := input__h_len; _num_bands := input__num_bands; _bands := input__bands; _btype := input__btype; _callback := input__callback; _userdata := input__userdata)
+  audio\dsp\liquid_dsp\firdespm_create_callback(input__h_len input__num_bands input__bands input__btype input__callback input__userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -256,10 +256,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   уничтожить object firdespm
 
-  **Форма вызова:**
+  **Форма вызова [`firdespm_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5962):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdespm_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\firdespm_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -272,10 +272,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   выполнить проектирование фильтра, сохранив результат в _h
 
-  **Форма вызова:**
+  **Форма вызова [`firdespm_execute`](../../docs/core_catalog/bindings/audio.lm2#L14881):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdespm_execute(_q := input__q; _h := input__h)
+  audio\dsp\liquid_dsp\firdespm_execute(input__q input__h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -288,10 +288,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   выполнить проектирование фильтра для базового фильтра нижних частот
 
-  **Форма вызова:**
+  **Форма вызова [`firdespm_lowpass`](../../docs/core_catalog/bindings/audio.lm2#L27722):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdespm_lowpass(_n := input__n; _fc := input__fc; _as := input__as; _mu := input__mu; _h := input__h)
+  audio\dsp\liquid_dsp\firdespm_lowpass(input__n input__fc input__as input__mu input__h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -304,10 +304,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Распечатать внутренние данные object firdespm
 
-  **Форма вызова:**
+  **Форма вызова [`firdespm_print`](../../docs/core_catalog/bindings/audio.lm2#L5968):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdespm_print(_q := input__q)
+  audio\dsp\liquid_dsp\firdespm_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -320,10 +320,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   запустить проектирование фильтра (полный жизненный цикл object)
 
-  **Форма вызова:**
+  **Форма вызова [`firdespm_run`](../../docs/core_catalog/bindings/audio.lm2#L29217):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdespm_run(_h_len := input__h_len; _num_bands := input__num_bands; _bands := input__bands; _des := input__des; _weights := input__weights; _wtype := input__wtype; _btype := input__btype; _h := input__h)
+  audio\dsp\liquid_dsp\firdespm_run(input__h_len input__num_bands input__bands input__des input__weights input__wtype input__btype input__h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -336,10 +336,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Вычислить групповую задержку для фильтра IIR
 
-  **Форма вызова:**
+  **Форма вызова [`iir_group_delay`](../../docs/core_catalog/bindings/audio.lm2#L26738):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iir_group_delay(_b := input__b; _nb := input__nb; _a := input__a; _na := input__na; _fc := input__fc)
+  audio\dsp\liquid_dsp\iir_group_delay(input__b input__nb input__a input__na input__fc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -365,10 +365,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`firdecim_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5823):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_cccf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\firdecim_cccf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -381,10 +381,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте дециматор из внешних коэффициентов
 
-  **Форма вызова:**
+  **Форма вызова [`firdecim_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L28162):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_cccf_create(_M := input__M; _h := input__h; _h_len := input__h_len)
+  audio\dsp\liquid_dsp\firdecim_cccf_create(input__M input__h input__h_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -397,10 +397,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте дециматор из прототипа прототипа фильтра (окнная function Кайзера-Бесселя)
 
-  **Форма вызова:**
+  **Форма вызова [`firdecim_cccf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L28564):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_cccf_create_kaiser(_M := input__M; _m := input__m; _as := input__as)
+  audio\dsp\liquid_dsp\firdecim_cccf_create_kaiser(input__M input__m input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -413,10 +413,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создать object дециматора из прототипа фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`firdecim_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L23043):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_cccf_create_prototype(_type := input__type; _M := input__M; _m := input__m; _beta := input__beta; _dt := input__dt)
+  audio\dsp\liquid_dsp\firdecim_cccf_create_prototype(input__type input__M input__m input__beta input__dt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -429,10 +429,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Уничтожить object дециматора, освободив всю внутреннюю memory
 
-  **Форма вызова:**
+  **Форма вызова [`firdecim_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5833):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\firdecim_cccf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -445,10 +445,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполнить дециматор на входных выборках _M
 
-  **Форма вызова:**
+  **Форма вызова [`firdecim_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14703):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_cccf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\firdecim_cccf_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -461,10 +461,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполнить дециматор на блоке входных выборок _n*_M
 
-  **Форма вызова:**
+  **Форма вызова [`firdecim_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L14720):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_cccf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\firdecim_cccf_execute_block(input__q input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -477,10 +477,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Вычислить комплексную частотную характеристику \(H\) дециматора на основе коэффициентов фильтра прототипа на определенной частоте \(f_c\)
 
-  **Форма вызова:**
+  **Форма вызова [`firdecim_cccf_freqresp`](../../docs/core_catalog/bindings/audio.lm2#L14675):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_cccf_freqresp(_q := input__q; _fc := input__fc; _H := input__H)
+  audio\dsp\liquid_dsp\firdecim_cccf_freqresp(input__q input__fc input__H)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -493,10 +493,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Получить скорость прореживания как целое значение
 
-  **Форма вызова:**
+  **Форма вызова [`firdecim_cccf_get_decim_rate`](../../docs/core_catalog/bindings/audio.lm2#L5855):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_cccf_get_decim_rate(_q := input__q)
+  audio\dsp\liquid_dsp\firdecim_cccf_get_decim_rate(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -509,10 +509,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Получить выходное масштабирование для дециматора
 
-  **Форма вызова:**
+  **Форма вызова [`firdecim_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L14688):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_cccf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firdecim_cccf_get_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -525,10 +525,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Распечатать свойства object дециматора на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`firdecim_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L5839):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\firdecim_cccf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -541,10 +541,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Сбросить внутреннее состояние object дециматора
 
-  **Форма вызова:**
+  **Форма вызова [`firdecim_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5845):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_cccf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\firdecim_cccf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -557,10 +557,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Установить выходное масштабирование для дециматора
 
-  **Форма вызова:**
+  **Форма вызова [`firdecim_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L14659):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_cccf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firdecim_cccf_set_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -573,10 +573,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`firdecim_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5866):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_crcf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\firdecim_crcf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -589,10 +589,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте дециматор из внешних коэффициентов
 
-  **Форма вызова:**
+  **Форма вызова [`firdecim_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L28356):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_crcf_create(_M := input__M; _h := input__h; _h_len := input__h_len)
+  audio\dsp\liquid_dsp\firdecim_crcf_create(input__M input__h input__h_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -605,10 +605,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте дециматор из прототипа прототипа фильтра (окнная function Кайзера-Бесселя)
 
-  **Форма вызова:**
+  **Форма вызова [`firdecim_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L28578):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_crcf_create_kaiser(_M := input__M; _m := input__m; _as := input__as)
+  audio\dsp\liquid_dsp\firdecim_crcf_create_kaiser(input__M input__m input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -621,10 +621,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создать object дециматора из прототипа фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`firdecim_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L23061):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_crcf_create_prototype(_type := input__type; _M := input__M; _m := input__m; _beta := input__beta; _dt := input__dt)
+  audio\dsp\liquid_dsp\firdecim_crcf_create_prototype(input__type input__M input__m input__beta input__dt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -637,10 +637,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Уничтожить object дециматора, освободив всю внутреннюю memory
 
-  **Форма вызова:**
+  **Форма вызова [`firdecim_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5876):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_crcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\firdecim_crcf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -653,10 +653,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполнить дециматор на входных выборках _M
 
-  **Форма вызова:**
+  **Форма вызова [`firdecim_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14764):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_crcf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\firdecim_crcf_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -669,10 +669,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполнить дециматор на блоке входных выборок _n*_M
 
-  **Форма вызова:**
+  **Форма вызова [`firdecim_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L14781):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_crcf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\firdecim_crcf_execute_block(input__q input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -685,10 +685,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Вычислить комплексную частотную характеристику \(H\) дециматора на основе коэффициентов фильтра прототипа на определенной частоте \(f_c\)
 
-  **Форма вызова:**
+  **Форма вызова [`firdecim_crcf_freqresp`](../../docs/core_catalog/bindings/audio.lm2#L14749):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_crcf_freqresp(_q := input__q; _fc := input__fc; _H := input__H)
+  audio\dsp\liquid_dsp\firdecim_crcf_freqresp(input__q input__fc input__H)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -701,10 +701,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Получить скорость прореживания как целое значение
 
-  **Форма вызова:**
+  **Форма вызова [`firdecim_crcf_get_decim_rate`](../../docs/core_catalog/bindings/audio.lm2#L5898):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_crcf_get_decim_rate(_q := input__q)
+  audio\dsp\liquid_dsp\firdecim_crcf_get_decim_rate(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -717,10 +717,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Получить выходное масштабирование для дециматора
 
-  **Форма вызова:**
+  **Форма вызова [`firdecim_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L14794):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_crcf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firdecim_crcf_get_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -733,10 +733,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Распечатать свойства object дециматора на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`firdecim_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L5882):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_crcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\firdecim_crcf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -749,10 +749,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Сбросить внутреннее состояние object дециматора
 
-  **Форма вызова:**
+  **Форма вызова [`firdecim_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5888):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_crcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\firdecim_crcf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -765,10 +765,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Установить выходное масштабирование для дециматора
 
-  **Форма вызова:**
+  **Форма вызова [`firdecim_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L14733):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_crcf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firdecim_crcf_set_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -781,10 +781,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`firdecim_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5909):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_rrrf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\firdecim_rrrf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -797,10 +797,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте дециматор из внешних коэффициентов
 
-  **Форма вызова:**
+  **Форма вызова [`firdecim_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L28370):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_rrrf_create(_M := input__M; _h := input__h; _h_len := input__h_len)
+  audio\dsp\liquid_dsp\firdecim_rrrf_create(input__M input__h input__h_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -813,10 +813,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте дециматор из прототипа прототипа фильтра (окнная function Кайзера-Бесселя)
 
-  **Форма вызова:**
+  **Форма вызова [`firdecim_rrrf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L28592):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_rrrf_create_kaiser(_M := input__M; _m := input__m; _as := input__as)
+  audio\dsp\liquid_dsp\firdecim_rrrf_create_kaiser(input__M input__m input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -829,10 +829,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создать object дециматора из прототипа фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`firdecim_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L23079):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_rrrf_create_prototype(_type := input__type; _M := input__M; _m := input__m; _beta := input__beta; _dt := input__dt)
+  audio\dsp\liquid_dsp\firdecim_rrrf_create_prototype(input__type input__M input__m input__beta input__dt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -845,10 +845,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Уничтожить object дециматора, освободив всю внутреннюю memory
 
-  **Форма вызова:**
+  **Форма вызова [`firdecim_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5919):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_rrrf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\firdecim_rrrf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -861,10 +861,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполнить дециматор на входных выборках _M
 
-  **Форма вызова:**
+  **Форма вызова [`firdecim_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14851):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_rrrf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\firdecim_rrrf_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -877,10 +877,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполнить дециматор на блоке входных выборок _n*_M
 
-  **Форма вызова:**
+  **Форма вызова [`firdecim_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L14868):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_rrrf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\firdecim_rrrf_execute_block(input__q input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -893,10 +893,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Вычислить комплексную частотную характеристику \(H\) дециматора на основе коэффициентов фильтра прототипа на определенной частоте \(f_c\)
 
-  **Форма вызова:**
+  **Форма вызова [`firdecim_rrrf_freqresp`](../../docs/core_catalog/bindings/audio.lm2#L14823):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_rrrf_freqresp(_q := input__q; _fc := input__fc; _H := input__H)
+  audio\dsp\liquid_dsp\firdecim_rrrf_freqresp(input__q input__fc input__H)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -909,10 +909,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Получить скорость прореживания как целое значение
 
-  **Форма вызова:**
+  **Форма вызова [`firdecim_rrrf_get_decim_rate`](../../docs/core_catalog/bindings/audio.lm2#L5941):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_rrrf_get_decim_rate(_q := input__q)
+  audio\dsp\liquid_dsp\firdecim_rrrf_get_decim_rate(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -925,10 +925,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Получить выходное масштабирование для дециматора
 
-  **Форма вызова:**
+  **Форма вызова [`firdecim_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L14836):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_rrrf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firdecim_rrrf_get_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -941,10 +941,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Распечатать свойства object дециматора на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`firdecim_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L5925):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_rrrf_print(_q := input__q)
+  audio\dsp\liquid_dsp\firdecim_rrrf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -957,10 +957,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Сбросить внутреннее состояние object дециматора
 
-  **Форма вызова:**
+  **Форма вызова [`firdecim_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5931):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_rrrf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\firdecim_rrrf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -973,10 +973,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Установить выходное масштабирование для дециматора
 
-  **Форма вызова:**
+  **Форма вызова [`firdecim_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L14807):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_rrrf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firdecim_rrrf_set_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1002,10 +1002,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создать object фирфарроу
 
-  **Форма вызова:**
+  **Форма вызова [`firfarrow_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L28811):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_crcf_create(_h_len := input__h_len; _p := input__p; _fc := input__fc; _as := input__as)
+  audio\dsp\liquid_dsp\firfarrow_crcf_create(input__h_len input__p input__fc input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1018,10 +1018,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Уничтожить object «Фирфарроу», освободив всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`firfarrow_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5979):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_crcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\firfarrow_crcf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1034,10 +1034,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполнить внутреннее скалярное произведение firfarrow
 
-  **Форма вызова:**
+  **Форма вызова [`firfarrow_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14947):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_crcf_execute(_q := input__q; _y := input__y)
+  audio\dsp\liquid_dsp\firfarrow_crcf_execute(input__q input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1050,10 +1050,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполните фильтр Фиферроу на блоке образцов. Разрешена операция на месте (входной и выходной array могут использовать один и тот же pointer)
 
-  **Форма вызова:**
+  **Форма вызова [`firfarrow_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L14965):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_crcf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\firfarrow_crcf_execute_block(input__q input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1066,10 +1066,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Вычислить сложную частотную характеристику
 
-  **Форма вызова:**
+  **Форма вызова [`firfarrow_crcf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L14934):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_crcf_freqresponse(_q := input__q; _fc := input__fc; _H := input__H)
+  audio\dsp\liquid_dsp\firfarrow_crcf_freqresponse(input__q input__fc input__H)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1082,10 +1082,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Получить коэффициенты object фирфарроу
 
-  **Форма вызова:**
+  **Форма вызова [`firfarrow_crcf_get_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L14978):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_crcf_get_coefficients(_q := input__q; _h := input__h)
+  audio\dsp\liquid_dsp\firfarrow_crcf_get_coefficients(input__q input__h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1098,10 +1098,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Получить длину object firfarrow (количество нажатий фильтра)
 
-  **Форма вызова:**
+  **Форма вызова [`firfarrow_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L6001):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_crcf_get_length(_q := input__q)
+  audio\dsp\liquid_dsp\firfarrow_crcf_get_length(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1114,10 +1114,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Вычислить групповую задержку [примеры]
 
-  **Форма вызова:**
+  **Форма вызова [`firfarrow_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L14907):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_crcf_groupdelay(_q := input__q; _fc := input__fc)
+  audio\dsp\liquid_dsp\firfarrow_crcf_groupdelay(input__q input__fc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1130,10 +1130,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Распечатать внутренние свойства object firfarrow
 
-  **Форма вызова:**
+  **Форма вызова [`firfarrow_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L5985):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_crcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\firfarrow_crcf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1146,10 +1146,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Вставьте образец в object Firfarrow
 
-  **Форма вызова:**
+  **Форма вызова [`firfarrow_crcf_push`](../../docs/core_catalog/bindings/audio.lm2#L14894):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_crcf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\firfarrow_crcf_push(input__q input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1162,10 +1162,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Сбросить внутреннее состояние object Firfarrow
 
-  **Форма вызова:**
+  **Форма вызова [`firfarrow_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5991):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_crcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\firfarrow_crcf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1178,10 +1178,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Установить дробную задержку object Firfarrow
 
-  **Форма вызова:**
+  **Форма вызова [`firfarrow_crcf_set_delay`](../../docs/core_catalog/bindings/audio.lm2#L14919):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_crcf_set_delay(_q := input__q; _mu := input__mu)
+  audio\dsp\liquid_dsp\firfarrow_crcf_set_delay(input__q input__mu)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1194,10 +1194,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создать object фирфарроу
 
-  **Форма вызова:**
+  **Форма вызова [`firfarrow_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L28827):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_rrrf_create(_h_len := input__h_len; _p := input__p; _fc := input__fc; _as := input__as)
+  audio\dsp\liquid_dsp\firfarrow_rrrf_create(input__h_len input__p input__fc input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1210,10 +1210,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Уничтожить object «Фирфарроу», освободив всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`firfarrow_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6012):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_rrrf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\firfarrow_rrrf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1226,10 +1226,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполнить внутреннее скалярное произведение firfarrow
 
-  **Форма вызова:**
+  **Форма вызова [`firfarrow_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15055):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_rrrf_execute(_q := input__q; _y := input__y)
+  audio\dsp\liquid_dsp\firfarrow_rrrf_execute(input__q input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1242,10 +1242,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполните фильтр Фиферроу на блоке образцов. Разрешена операция на месте (входной и выходной array могут использовать один и тот же pointer)
 
-  **Форма вызова:**
+  **Форма вызова [`firfarrow_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15073):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_rrrf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\firfarrow_rrrf_execute_block(input__q input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1258,10 +1258,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Вычислить сложную частотную характеристику
 
-  **Форма вызова:**
+  **Форма вызова [`firfarrow_rrrf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L15030):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_rrrf_freqresponse(_q := input__q; _fc := input__fc; _H := input__H)
+  audio\dsp\liquid_dsp\firfarrow_rrrf_freqresponse(input__q input__fc input__H)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1274,10 +1274,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Получить коэффициенты object фирфарроу
 
-  **Форма вызова:**
+  **Форма вызова [`firfarrow_rrrf_get_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L15043):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_rrrf_get_coefficients(_q := input__q; _h := input__h)
+  audio\dsp\liquid_dsp\firfarrow_rrrf_get_coefficients(input__q input__h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1290,10 +1290,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Получить длину object firfarrow (количество нажатий фильтра)
 
-  **Форма вызова:**
+  **Форма вызова [`firfarrow_rrrf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L6034):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_rrrf_get_length(_q := input__q)
+  audio\dsp\liquid_dsp\firfarrow_rrrf_get_length(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1306,10 +1306,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Вычислить групповую задержку [примеры]
 
-  **Форма вызова:**
+  **Форма вызова [`firfarrow_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L14991):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_rrrf_groupdelay(_q := input__q; _fc := input__fc)
+  audio\dsp\liquid_dsp\firfarrow_rrrf_groupdelay(input__q input__fc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1322,10 +1322,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Распечатать внутренние свойства object firfarrow
 
-  **Форма вызова:**
+  **Форма вызова [`firfarrow_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L6018):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_rrrf_print(_q := input__q)
+  audio\dsp\liquid_dsp\firfarrow_rrrf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1338,10 +1338,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Вставьте образец в object Firfarrow
 
-  **Форма вызова:**
+  **Форма вызова [`firfarrow_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L15015):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_rrrf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\firfarrow_rrrf_push(input__q input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1354,10 +1354,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Сбросить внутреннее состояние object Firfarrow
 
-  **Форма вызова:**
+  **Форма вызова [`firfarrow_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6024):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_rrrf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\firfarrow_rrrf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1370,10 +1370,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Установить дробную задержку object Firfarrow
 
-  **Форма вызова:**
+  **Форма вызова [`firfarrow_rrrf_set_delay`](../../docs/core_catalog/bindings/audio.lm2#L15003):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_rrrf_set_delay(_q := input__q; _mu := input__mu)
+  audio\dsp\liquid_dsp\firfarrow_rrrf_set_delay(input__q input__mu)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1399,10 +1399,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6045):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\firfilt_cccf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1415,10 +1415,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Копирование внутренних коэффициентов во внешний buffer
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_cccf_copy_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L15154):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_copy_coefficients(_q := input__q; _h := input__h)
+  audio\dsp\liquid_dsp\firfilt_cccf_copy_coefficients(input__q input__h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1431,10 +1431,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте object фильтра с конечной импульсной характеристикой (firfilt), напрямую задав коэффициенты фильтра в array.
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L24569):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_create(_h := input__h; _n := input__n)
+  audio\dsp\liquid_dsp\firfilt_cccf_create(input__h input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1447,10 +1447,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте блокирующий фильтр DC из прототипа.
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_cccf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L27366):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_create_dc_blocker(_m := input__m; _as := input__as)
+  audio\dsp\liquid_dsp\firfilt_cccf_create_dc_blocker(input__m input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1463,10 +1463,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте object из прототипа алгоритма Паркса-Макклеллана.
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_cccf_create_firdespm`](../../docs/core_catalog/bindings/audio.lm2#L27479):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_create_firdespm(_h_len := input__h_len; _fc := input__fc; _as := input__as)
+  audio\dsp\liquid_dsp\firfilt_cccf_create_firdespm(input__h_len input__fc input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1479,10 +1479,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте object, используя оконный method sinc Кайзера-Бесселя.
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_cccf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L27655):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_create_kaiser(_n := input__n; _fc := input__fc; _as := input__as; _mu := input__mu)
+  audio\dsp\liquid_dsp\firfilt_cccf_create_kaiser(input__n input__fc input__as input__mu)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1495,10 +1495,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создать режекторный фильтр из прототипа
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_cccf_create_notch`](../../docs/core_catalog/bindings/audio.lm2#L27521):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_create_notch(_m := input__m; _as := input__as; _f0 := input__f0)
+  audio\dsp\liquid_dsp\firfilt_cccf_create_notch(input__m input__as input__f0)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1511,10 +1511,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создать прототип прямоугольного фильтра; то есть \( \vec{h} = \{ 1, 1, 1, \ldots 1 \} \)
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_cccf_create_rect`](../../docs/core_catalog/bindings/audio.lm2#L30363):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_create_rect(_n := input__n)
+  audio\dsp\liquid_dsp\firfilt_cccf_create_rect(input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1527,10 +1527,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте object на основе прототипа Найквиста с квадратным корнем. Длина фильтра будет равна \(2 k m + 1 \) выборок с задержкой \( k m + 1 \) выборок.
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_cccf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L23192):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_create_rnyquist(_type := input__type; _k := input__k; _m := input__m; _beta := input__beta; _mu := input__mu)
+  audio\dsp\liquid_dsp\firfilt_cccf_create_rnyquist(input__type input__k input__m input__beta input__mu)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1543,10 +1543,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Уничтожить object фильтра и освободить всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6065):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\firfilt_cccf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1559,10 +1559,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполнить векторное скалярное произведение внутреннего buffer и коэффициентов фильтра.
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15178):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_execute(_q := input__q; _y := input__y)
+  audio\dsp\liquid_dsp\firfilt_cccf_execute(input__q input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1575,10 +1575,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполнить фильтр на блоке входных выборок; разрешена операция на месте (_x и _y могут указывать на одно и то же место в memory)
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15226):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\firfilt_cccf_execute_block(input__q input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1591,10 +1591,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполнить фильтр по одной выборке, что эквивалентно push() и Execute().
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_cccf_execute_one`](../../docs/core_catalog/bindings/audio.lm2#L15113):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_execute_one(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\firfilt_cccf_execute_one(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1607,10 +1607,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Вычислите комплексную частотную характеристику object фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_cccf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L15141):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_freqresponse(_q := input__q; _fc := input__fc; _H := input__H)
+  audio\dsp\liquid_dsp\firfilt_cccf_freqresponse(input__q input__fc input__H)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1623,10 +1623,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Получить pointer на array коэффициентов
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_cccf_get_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L6055):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_get_coefficients(_q := input__q)
+  audio\dsp\liquid_dsp\firfilt_cccf_get_coefficients(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1639,10 +1639,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Получить длину object фильтра (количество внутренних коэффициентов)
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_cccf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L6087):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_get_length(_q := input__q)
+  audio\dsp\liquid_dsp\firfilt_cccf_get_length(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1655,10 +1655,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Получите выходное масштабирование для фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L15166):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firfilt_cccf_get_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1671,10 +1671,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Вычислить и вернуть групповую задержку object фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15126):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_groupdelay(_q := input__q; _fc := input__fc)
+  audio\dsp\liquid_dsp\firfilt_cccf_groupdelay(input__q input__fc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1687,10 +1687,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Вывести информацию об object фильтра на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L6071):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\firfilt_cccf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1703,10 +1703,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Поместите образец во внутренний buffer object фильтра.
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_cccf_push`](../../docs/core_catalog/bindings/audio.lm2#L15098):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\firfilt_cccf_push(input__q input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1719,10 +1719,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Воссоздайте object фильтра потенциально другой длины с другими коэффициентами. Если длина фильтра не изменяется, перераспределение memory не выполняется.
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_cccf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L15194):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_recreate(_q := input__q; _h := input__h; _n := input__n)
+  audio\dsp\liquid_dsp\firfilt_cccf_recreate(input__q input__h input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1735,10 +1735,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Сбросить внутренний buffer object фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6077):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\firfilt_cccf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1751,10 +1751,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Установите выходное масштабирование для фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L15086):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firfilt_cccf_set_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1767,10 +1767,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Записать блок выборок во внутренний buffer object фильтра.
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_cccf_write`](../../docs/core_catalog/bindings/audio.lm2#L15208):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_write(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\firfilt_cccf_write(input__q input__x input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1783,10 +1783,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6098):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\firfilt_crcf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1799,10 +1799,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Копирование внутренних коэффициентов во внешний buffer
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_crcf_copy_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L15353):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_copy_coefficients(_q := input__q; _h := input__h)
+  audio\dsp\liquid_dsp\firfilt_crcf_copy_coefficients(input__q input__h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1815,10 +1815,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте object фильтра с конечной импульсной характеристикой (firfilt), напрямую задав коэффициенты фильтра в array.
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L26306):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_create(_h := input__h; _n := input__n)
+  audio\dsp\liquid_dsp\firfilt_crcf_create(input__h input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1831,10 +1831,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте блокирующий фильтр DC из прототипа.
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_crcf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L27378):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_create_dc_blocker(_m := input__m; _as := input__as)
+  audio\dsp\liquid_dsp\firfilt_crcf_create_dc_blocker(input__m input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1847,10 +1847,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте object из прототипа алгоритма Паркса-Макклеллана.
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_crcf_create_firdespm`](../../docs/core_catalog/bindings/audio.lm2#L27493):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_create_firdespm(_h_len := input__h_len; _fc := input__fc; _as := input__as)
+  audio\dsp\liquid_dsp\firfilt_crcf_create_firdespm(input__h_len input__fc input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1863,10 +1863,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте object, используя оконный method sinc Кайзера-Бесселя.
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L27671):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_create_kaiser(_n := input__n; _fc := input__fc; _as := input__as; _mu := input__mu)
+  audio\dsp\liquid_dsp\firfilt_crcf_create_kaiser(input__n input__fc input__as input__mu)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1879,10 +1879,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создать режекторный фильтр из прототипа
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_crcf_create_notch`](../../docs/core_catalog/bindings/audio.lm2#L27535):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_create_notch(_m := input__m; _as := input__as; _f0 := input__f0)
+  audio\dsp\liquid_dsp\firfilt_crcf_create_notch(input__m input__as input__f0)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1895,10 +1895,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создать прототип прямоугольного фильтра; то есть \( \vec{h} = \{ 1, 1, 1, \ldots 1 \} \)
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_crcf_create_rect`](../../docs/core_catalog/bindings/audio.lm2#L30373):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_create_rect(_n := input__n)
+  audio\dsp\liquid_dsp\firfilt_crcf_create_rect(input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1911,10 +1911,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте object на основе прототипа Найквиста с квадратным корнем. Длина фильтра будет равна \(2 k m + 1 \) выборок с задержкой \( k m + 1 \) выборок.
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_crcf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L23211):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_create_rnyquist(_type := input__type; _k := input__k; _m := input__m; _beta := input__beta; _mu := input__mu)
+  audio\dsp\liquid_dsp\firfilt_crcf_create_rnyquist(input__type input__k input__m input__beta input__mu)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1927,10 +1927,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Уничтожить object фильтра и освободить всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6118):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\firfilt_crcf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1943,10 +1943,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполнить векторное скалярное произведение внутреннего buffer и коэффициентов фильтра.
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15307):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_execute(_q := input__q; _y := input__y)
+  audio\dsp\liquid_dsp\firfilt_crcf_execute(input__q input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1959,10 +1959,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполнить фильтр на блоке входных выборок; разрешена операция на месте (_x и _y могут указывать на одно и то же место в memory)
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15340):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\firfilt_crcf_execute_block(input__q input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1975,10 +1975,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполнить фильтр по одной выборке, что эквивалентно push() и Execute().
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_crcf_execute_one`](../../docs/core_catalog/bindings/audio.lm2#L15254):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_execute_one(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\firfilt_crcf_execute_one(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1991,10 +1991,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Вычислите комплексную частотную характеристику object фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_crcf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L15294):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_freqresponse(_q := input__q; _fc := input__fc; _H := input__H)
+  audio\dsp\liquid_dsp\firfilt_crcf_freqresponse(input__q input__fc input__H)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2007,10 +2007,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Получить pointer на array коэффициентов
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_crcf_get_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L6108):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_get_coefficients(_q := input__q)
+  audio\dsp\liquid_dsp\firfilt_crcf_get_coefficients(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2023,10 +2023,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Получить длину object фильтра (количество внутренних коэффициентов)
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L6140):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_get_length(_q := input__q)
+  audio\dsp\liquid_dsp\firfilt_crcf_get_length(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2039,10 +2039,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Получите выходное масштабирование для фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L15365):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firfilt_crcf_get_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2055,10 +2055,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Вычислить и вернуть групповую задержку object фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15267):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_groupdelay(_q := input__q; _fc := input__fc)
+  audio\dsp\liquid_dsp\firfilt_crcf_groupdelay(input__q input__fc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2071,10 +2071,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Вывести информацию об object фильтра на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L6124):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\firfilt_crcf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2087,10 +2087,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Поместите образец во внутренний buffer object фильтра.
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_crcf_push`](../../docs/core_catalog/bindings/audio.lm2#L15239):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\firfilt_crcf_push(input__q input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2103,10 +2103,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Воссоздайте object фильтра потенциально другой длины с другими коэффициентами. Если длина фильтра не изменяется, перераспределение memory не выполняется.
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_crcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L15381):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_recreate(_q := input__q; _h := input__h; _n := input__n)
+  audio\dsp\liquid_dsp\firfilt_crcf_recreate(input__q input__h input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2119,10 +2119,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Сбросить внутренний buffer object фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6130):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\firfilt_crcf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2135,10 +2135,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Установите выходное масштабирование для фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L15279):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firfilt_crcf_set_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2151,10 +2151,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Записать блок выборок во внутренний buffer object фильтра.
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_crcf_write`](../../docs/core_catalog/bindings/audio.lm2#L15322):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_write(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\firfilt_crcf_write(input__q input__x input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2167,10 +2167,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6151):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\firfilt_rrrf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2183,10 +2183,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Копирование внутренних коэффициентов во внешний buffer
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_rrrf_copy_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L15461):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_copy_coefficients(_q := input__q; _h := input__h)
+  audio\dsp\liquid_dsp\firfilt_rrrf_copy_coefficients(input__q input__h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2199,10 +2199,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте object фильтра с конечной импульсной характеристикой (firfilt), напрямую задав коэффициенты фильтра в array.
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L26319):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_create(_h := input__h; _n := input__n)
+  audio\dsp\liquid_dsp\firfilt_rrrf_create(input__h input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2215,10 +2215,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте блокирующий фильтр DC из прототипа.
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_rrrf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L27390):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_create_dc_blocker(_m := input__m; _as := input__as)
+  audio\dsp\liquid_dsp\firfilt_rrrf_create_dc_blocker(input__m input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2231,10 +2231,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте object из прототипа алгоритма Паркса-Макклеллана.
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_rrrf_create_firdespm`](../../docs/core_catalog/bindings/audio.lm2#L27507):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_create_firdespm(_h_len := input__h_len; _fc := input__fc; _as := input__as)
+  audio\dsp\liquid_dsp\firfilt_rrrf_create_firdespm(input__h_len input__fc input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2247,10 +2247,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте object, используя оконный method sinc Кайзера-Бесселя.
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_rrrf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L27687):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_create_kaiser(_n := input__n; _fc := input__fc; _as := input__as; _mu := input__mu)
+  audio\dsp\liquid_dsp\firfilt_rrrf_create_kaiser(input__n input__fc input__as input__mu)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2263,10 +2263,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создать режекторный фильтр из прототипа
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_rrrf_create_notch`](../../docs/core_catalog/bindings/audio.lm2#L27549):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_create_notch(_m := input__m; _as := input__as; _f0 := input__f0)
+  audio\dsp\liquid_dsp\firfilt_rrrf_create_notch(input__m input__as input__f0)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2279,10 +2279,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создать прототип прямоугольного фильтра; то есть \( \vec{h} = \{ 1, 1, 1, \ldots 1 \} \)
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_rrrf_create_rect`](../../docs/core_catalog/bindings/audio.lm2#L30383):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_create_rect(_n := input__n)
+  audio\dsp\liquid_dsp\firfilt_rrrf_create_rect(input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2295,10 +2295,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте object на основе прототипа Найквиста с квадратным корнем. Длина фильтра будет равна \(2 k m + 1 \) выборок с задержкой \( k m + 1 \) выборок.
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_rrrf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L23230):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_create_rnyquist(_type := input__type; _k := input__k; _m := input__m; _beta := input__beta; _mu := input__mu)
+  audio\dsp\liquid_dsp\firfilt_rrrf_create_rnyquist(input__type input__k input__m input__beta input__mu)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2311,10 +2311,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Уничтожить object фильтра и освободить всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6171):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\firfilt_rrrf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2327,10 +2327,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполнить векторное скалярное произведение внутреннего buffer и коэффициентов фильтра.
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15485):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_execute(_q := input__q; _y := input__y)
+  audio\dsp\liquid_dsp\firfilt_rrrf_execute(input__q input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2343,10 +2343,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполнить фильтр на блоке входных выборок; разрешена операция на месте (_x и _y могут указывать на одно и то же место в memory)
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15533):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\firfilt_rrrf_execute_block(input__q input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2359,10 +2359,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполнить фильтр по одной выборке, что эквивалентно push() и Execute().
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_rrrf_execute_one`](../../docs/core_catalog/bindings/audio.lm2#L15448):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_execute_one(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\firfilt_rrrf_execute_one(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2375,10 +2375,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Вычислите комплексную частотную характеристику object фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_rrrf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L15433):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_freqresponse(_q := input__q; _fc := input__fc; _H := input__H)
+  audio\dsp\liquid_dsp\firfilt_rrrf_freqresponse(input__q input__fc input__H)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2391,10 +2391,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Получить pointer на array коэффициентов
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_rrrf_get_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L6161):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_get_coefficients(_q := input__q)
+  audio\dsp\liquid_dsp\firfilt_rrrf_get_coefficients(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2407,10 +2407,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Получить длину object фильтра (количество внутренних коэффициентов)
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_rrrf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L6193):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_get_length(_q := input__q)
+  audio\dsp\liquid_dsp\firfilt_rrrf_get_length(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2423,10 +2423,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Получите выходное масштабирование для фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L15473):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firfilt_rrrf_get_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2439,10 +2439,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Вычислить и вернуть групповую задержку object фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15394):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_groupdelay(_q := input__q; _fc := input__fc)
+  audio\dsp\liquid_dsp\firfilt_rrrf_groupdelay(input__q input__fc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2455,10 +2455,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Вывести информацию об object фильтра на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L6177):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_print(_q := input__q)
+  audio\dsp\liquid_dsp\firfilt_rrrf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2471,10 +2471,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Поместите образец во внутренний buffer object фильтра.
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L15418):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\firfilt_rrrf_push(input__q input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2487,10 +2487,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Воссоздайте object фильтра потенциально другой длины с другими коэффициентами. Если длина фильтра не изменяется, перераспределение memory не выполняется.
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_rrrf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L15501):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_recreate(_q := input__q; _h := input__h; _n := input__n)
+  audio\dsp\liquid_dsp\firfilt_rrrf_recreate(input__q input__h input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2503,10 +2503,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Сбросить внутренний buffer object фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6183):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\firfilt_rrrf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2519,10 +2519,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Установите выходное масштабирование для фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L15406):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firfilt_rrrf_set_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2535,10 +2535,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Записать блок выборок во внутренний buffer object фильтра.
 
-  **Форма вызова:**
+  **Форма вызова [`firfilt_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L15515):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_write(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\firfilt_rrrf_write(input__q input__x input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2561,10 +2561,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполнить преобразование Гильберта (от сложного к реальному)
 
-  **Форма вызова:**
+  **Форма вызова [`firhilbf_c2r_execute`](../../docs/core_catalog/bindings/audio.lm2#L15565):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firhilbf_c2r_execute(_q := input__q; _x := input__x; _y0 := input__y0; _y1 := input__y1)
+  audio\dsp\liquid_dsp\firhilbf_c2r_execute(input__q input__x input__y0 input__y1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2577,10 +2577,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`firhilbf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6204):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firhilbf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\firhilbf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2593,10 +2593,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте object firhilb с определенной полудлиной фильтра и желаемым затуханием в полосе задерживания. Внутри object проектируется полуполосный фильтр, основанный на применении окна Кайзера-Бесселя к function sinc, чтобы гарантировать нули во всех смещенных от центра выборках с нечетным индексом.
 
-  **Форма вызова:**
+  **Форма вызова [`firhilbf_create`](../../docs/core_catalog/bindings/audio.lm2#L27404):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firhilbf_create(_m := input__m; _as := input__as)
+  audio\dsp\liquid_dsp\firhilbf_create(input__m input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2609,10 +2609,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполнить дециматор преобразования Гильберта (от вещественного к комплексному)
 
-  **Форма вызова:**
+  **Форма вызова [`firhilbf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L15612):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firhilbf_decim_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\firhilbf_decim_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2625,10 +2625,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполнить дециматор преобразования Гильберта (от вещественного к комплексному) на блоке выборок
 
-  **Форма вызова:**
+  **Форма вызова [`firhilbf_decim_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15629):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firhilbf_decim_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\firhilbf_decim_execute_block(input__q input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2641,10 +2641,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Уничтожьте преобразование Гильберта с конечной импульсной характеристикой, освободив всю внутренне выделенную memory и object.
 
-  **Форма вызова:**
+  **Форма вызова [`firhilbf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6214):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firhilbf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\firhilbf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2657,10 +2657,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполнить интерполятор преобразования Гильберта (от вещественного к комплексному)
 
-  **Форма вызова:**
+  **Форма вызова [`firhilbf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L15548):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firhilbf_interp_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\firhilbf_interp_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2673,10 +2673,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполнить интерполятор преобразования Гильберта (от комплексного к действительному) на блоке выборок
 
-  **Форма вызова:**
+  **Форма вызова [`firhilbf_interp_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15597):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firhilbf_interp_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\firhilbf_interp_execute_block(input__q input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2689,10 +2689,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Распечатать внутренние данные object firhilb на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`firhilbf_print`](../../docs/core_catalog/bindings/audio.lm2#L6220):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firhilbf_print(_q := input__q)
+  audio\dsp\liquid_dsp\firhilbf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2705,10 +2705,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполнить преобразование Гильберта (от вещественного к комплексному)
 
-  **Форма вызова:**
+  **Форма вызова [`firhilbf_r2c_execute`](../../docs/core_catalog/bindings/audio.lm2#L15580):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firhilbf_r2c_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\firhilbf_r2c_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2721,10 +2721,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Сбросить внутреннее состояние object firhilb
 
-  **Форма вызова:**
+  **Форма вызова [`firhilbf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6226):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firhilbf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\firhilbf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2750,10 +2750,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6237):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\firinterp_cccf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2766,10 +2766,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте интерполятор из внешних коэффициентов. Внутри интерполятор создает банк многофазных фильтров для эффективной реализации повторной выборки входного сигнала. Если длина входного фильтра не кратна коэффициенту интерполяции \(M\), object внутренне дополняет коэффициенты нулями для компенсации.
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L28178):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_create(_interp := input__interp; _h := input__h; _h_len := input__h_len)
+  audio\dsp\liquid_dsp\firinterp_cccf_create(input__interp input__h input__h_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2782,10 +2782,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте интерполятор из прототипа прототипа фильтра (оконная function Кайзера-Бесселя)
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_cccf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L28649):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_create_kaiser(_interp := input__interp; _m := input__m; _as := input__as)
+  audio\dsp\liquid_dsp\firinterp_cccf_create_kaiser(input__interp input__m input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2798,10 +2798,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте object линейного интерполятора
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_cccf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L30150):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_create_linear(_interp := input__interp)
+  audio\dsp\liquid_dsp\firinterp_cccf_create_linear(input__interp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2814,10 +2814,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте object интерполятора из прототипа фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L23097):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_create_prototype(_type := input__type; _interp := input__interp; _m := input__m; _beta := input__beta; _dt := input__dt)
+  audio\dsp\liquid_dsp\firinterp_cccf_create_prototype(input__type input__interp input__m input__beta input__dt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2830,10 +2830,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте object интерполятора окна
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_cccf_create_window`](../../docs/core_catalog/bindings/audio.lm2#L30116):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_create_window(_interp := input__interp; _m := input__m)
+  audio\dsp\liquid_dsp\firinterp_cccf_create_window(input__interp input__m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2846,10 +2846,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Уничтожить object фиринтерпа, освободив всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6247):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\firinterp_cccf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2862,10 +2862,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполнить интерполяцию на одном входном отсчете и записать \(M\) выходные отсчеты (\(M\) — коэффициент интерполяции)
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15657):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\firinterp_cccf_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2878,10 +2878,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполните интерполяцию на блоке входных выборок, увеличив частоту дискретизации входных данных на коэффициент интерполяции \(M\).
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15700):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\firinterp_cccf_execute_block(input__q input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2894,10 +2894,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполнить интерполяцию с нулевым входным значением (например, очистить внутреннее состояние)
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_cccf_flush`](../../docs/core_catalog/bindings/audio.lm2#L15682):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_flush(_q := input__q; _y := input__y)
+  audio\dsp\liquid_dsp\firinterp_cccf_flush(input__q input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2910,10 +2910,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Получить коэффициент интерполяции
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_cccf_get_interp_rate`](../../docs/core_catalog/bindings/audio.lm2#L6269):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_get_interp_rate(_q := input__q)
+  audio\dsp\liquid_dsp\firinterp_cccf_get_interp_rate(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2926,10 +2926,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Получите выходное масштабирование для интерполятора
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L15670):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firinterp_cccf_get_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2942,10 +2942,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Получить длину подфильтра (длину каждого многофазного фильтра)
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_cccf_get_sub_len`](../../docs/core_catalog/bindings/audio.lm2#L6275):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_get_sub_len(_q := input__q)
+  audio\dsp\liquid_dsp\firinterp_cccf_get_sub_len(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2958,10 +2958,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Распечатать внутренние свойства object fiinterp на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L6253):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\firinterp_cccf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2974,10 +2974,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Сбросить внутреннее состояние
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6259):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\firinterp_cccf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2990,10 +2990,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Установите выходное масштабирование для интерполятора
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L15642):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firinterp_cccf_set_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3006,10 +3006,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6286):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\firinterp_crcf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3022,10 +3022,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте интерполятор из внешних коэффициентов. Внутри интерполятор создает банк многофазных фильтров для эффективной реализации повторной выборки входного сигнала. Если длина входного фильтра не кратна коэффициенту интерполяции \(M\), object внутренне дополняет коэффициенты нулями для компенсации.
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L28386):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_create(_interp := input__interp; _h := input__h; _h_len := input__h_len)
+  audio\dsp\liquid_dsp\firinterp_crcf_create(input__interp input__h input__h_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3038,10 +3038,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте интерполятор из прототипа прототипа фильтра (оконная function Кайзера-Бесселя)
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L28663):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_create_kaiser(_interp := input__interp; _m := input__m; _as := input__as)
+  audio\dsp\liquid_dsp\firinterp_crcf_create_kaiser(input__interp input__m input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3054,10 +3054,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте object линейного интерполятора
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_crcf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L30160):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_create_linear(_interp := input__interp)
+  audio\dsp\liquid_dsp\firinterp_crcf_create_linear(input__interp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3070,10 +3070,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте object интерполятора из прототипа фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L23115):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_create_prototype(_type := input__type; _interp := input__interp; _m := input__m; _beta := input__beta; _dt := input__dt)
+  audio\dsp\liquid_dsp\firinterp_crcf_create_prototype(input__type input__interp input__m input__beta input__dt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3086,10 +3086,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте object интерполятора окна
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_crcf_create_window`](../../docs/core_catalog/bindings/audio.lm2#L30128):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_create_window(_interp := input__interp; _m := input__m)
+  audio\dsp\liquid_dsp\firinterp_crcf_create_window(input__interp input__m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3102,10 +3102,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Уничтожить object фиринтерпа, освободив всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6296):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\firinterp_crcf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3118,10 +3118,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполнить интерполяцию на одном входном отсчете и записать \(M\) выходные отсчеты (\(M\) — коэффициент интерполяции)
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15715):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\firinterp_crcf_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3134,10 +3134,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполните интерполяцию на блоке входных выборок, увеличив частоту дискретизации входных данных на коэффициент интерполяции \(M\).
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15759):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\firinterp_crcf_execute_block(input__q input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3150,10 +3150,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполнить интерполяцию с нулевым входным значением (например, очистить внутреннее состояние)
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_crcf_flush`](../../docs/core_catalog/bindings/audio.lm2#L15741):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_flush(_q := input__q; _y := input__y)
+  audio\dsp\liquid_dsp\firinterp_crcf_flush(input__q input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3166,10 +3166,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Получить коэффициент интерполяции
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_crcf_get_interp_rate`](../../docs/core_catalog/bindings/audio.lm2#L6318):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_get_interp_rate(_q := input__q)
+  audio\dsp\liquid_dsp\firinterp_crcf_get_interp_rate(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3182,10 +3182,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Получите выходное масштабирование для интерполятора
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L15772):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firinterp_crcf_get_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3198,10 +3198,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Получить длину подфильтра (длину каждого многофазного фильтра)
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_crcf_get_sub_len`](../../docs/core_catalog/bindings/audio.lm2#L6324):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_get_sub_len(_q := input__q)
+  audio\dsp\liquid_dsp\firinterp_crcf_get_sub_len(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3214,10 +3214,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Распечатать внутренние свойства object fiinterp на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L6302):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\firinterp_crcf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3230,10 +3230,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Сбросить внутреннее состояние
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6308):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\firinterp_crcf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3246,10 +3246,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Установите выходное масштабирование для интерполятора
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L15728):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firinterp_crcf_set_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3262,10 +3262,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6335):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\firinterp_rrrf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3278,10 +3278,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте интерполятор из внешних коэффициентов. Внутри интерполятор создает банк многофазных фильтров для эффективной реализации повторной выборки входного сигнала. Если длина входного фильтра не кратна коэффициенту интерполяции \(M\), object внутренне дополняет коэффициенты нулями для компенсации.
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L28402):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_create(_interp := input__interp; _h := input__h; _h_len := input__h_len)
+  audio\dsp\liquid_dsp\firinterp_rrrf_create(input__interp input__h input__h_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3294,10 +3294,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте интерполятор из прототипа прототипа фильтра (оконная function Кайзера-Бесселя)
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_rrrf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L28677):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_create_kaiser(_interp := input__interp; _m := input__m; _as := input__as)
+  audio\dsp\liquid_dsp\firinterp_rrrf_create_kaiser(input__interp input__m input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3310,10 +3310,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте object линейного интерполятора
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_rrrf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L30170):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_create_linear(_interp := input__interp)
+  audio\dsp\liquid_dsp\firinterp_rrrf_create_linear(input__interp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3326,10 +3326,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте object интерполятора из прототипа фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L23133):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_create_prototype(_type := input__type; _interp := input__interp; _m := input__m; _beta := input__beta; _dt := input__dt)
+  audio\dsp\liquid_dsp\firinterp_rrrf_create_prototype(input__type input__interp input__m input__beta input__dt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3342,10 +3342,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте object интерполятора окна
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_rrrf_create_window`](../../docs/core_catalog/bindings/audio.lm2#L30140):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_create_window(_interp := input__interp; _m := input__m)
+  audio\dsp\liquid_dsp\firinterp_rrrf_create_window(input__interp input__m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3358,10 +3358,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Уничтожить object фиринтерпа, освободив всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6345):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\firinterp_rrrf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3374,10 +3374,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполнить интерполяцию на одном входном отсчете и записать \(M\) выходные отсчеты (\(M\) — коэффициент интерполяции)
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15800):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\firinterp_rrrf_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3390,10 +3390,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполните интерполяцию на блоке входных выборок, увеличив частоту дискретизации входных данных на коэффициент интерполяции \(M\).
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15843):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\firinterp_rrrf_execute_block(input__q input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3406,10 +3406,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполнить интерполяцию с нулевым входным значением (например, очистить внутреннее состояние)
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_rrrf_flush`](../../docs/core_catalog/bindings/audio.lm2#L15825):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_flush(_q := input__q; _y := input__y)
+  audio\dsp\liquid_dsp\firinterp_rrrf_flush(input__q input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3422,10 +3422,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Получить коэффициент интерполяции
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_rrrf_get_interp_rate`](../../docs/core_catalog/bindings/audio.lm2#L6367):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_get_interp_rate(_q := input__q)
+  audio\dsp\liquid_dsp\firinterp_rrrf_get_interp_rate(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3438,10 +3438,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Получите выходное масштабирование для интерполятора
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L15813):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firinterp_rrrf_get_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3454,10 +3454,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Получить длину подфильтра (длину каждого многофазного фильтра)
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_rrrf_get_sub_len`](../../docs/core_catalog/bindings/audio.lm2#L6373):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_get_sub_len(_q := input__q)
+  audio\dsp\liquid_dsp\firinterp_rrrf_get_sub_len(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3470,10 +3470,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Распечатать внутренние свойства object fiinterp на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L6351):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_print(_q := input__q)
+  audio\dsp\liquid_dsp\firinterp_rrrf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3486,10 +3486,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Сбросить внутреннее состояние
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6357):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\firinterp_rrrf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3502,10 +3502,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Установите выходное масштабирование для интерполятора
 
-  **Форма вызова:**
+  **Форма вызова [`firinterp_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L15785):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firinterp_rrrf_set_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3531,10 +3531,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6384):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\firpfb_cccf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3547,10 +3547,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте object firpfb с подфильтрами _num_filters, каждый из которых имеет ровно _h_len/_num_filters коэффициенты из внешнего array коэффициентов, кратных _num_filters), _h_len >= _num_filters.
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L28193):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_create(_num_filters := input__num_filters; _h := input__h; _h_len := input__h_len)
+  audio\dsp\liquid_dsp\firpfb_cccf_create(input__num_filters input__h input__h_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3563,10 +3563,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте object firpfb с помощью method проектирования оконного синхрофильтра Кайзера-Бесселя, используя значения по умолчанию для частоты среза и затухания в полосе задерживания. Это эквивалентно: FIRPFB(_create_kaiser)(_M, _m, 0.5, 60.0) , который создает фильтр Найквиста на соответствующей частоте среза.
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30585):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_create_default(_num_filters := input__num_filters; _m := input__m)
+  audio\dsp\liquid_dsp\firpfb_cccf_create_default(input__num_filters input__m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3579,10 +3579,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создать на основе прототипа Найквиста производной с квадратным корнем
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_cccf_create_drnyquist`](../../docs/core_catalog/bindings/audio.lm2#L23469):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_create_drnyquist(_type := input__type; _num_filters := input__num_filters; _k := input__k; _m := input__m; _beta := input__beta)
+  audio\dsp\liquid_dsp\firpfb_cccf_create_drnyquist(input__type input__num_filters input__k input__m input__beta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3595,10 +3595,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте object firpfb, используя method проектирования оконного фильтра Sinc Кайзера-Бесселя.
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_cccf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L28859):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_create_kaiser(_num_filters := input__num_filters; _m := input__m; _fc := input__fc; _as := input__as)
+  audio\dsp\liquid_dsp\firpfb_cccf_create_kaiser(input__num_filters input__m input__fc input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3611,10 +3611,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте firpfb из прототипа Найквиста с квадратным корнем
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_cccf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L23479):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_create_rnyquist(_type := input__type; _num_filters := input__num_filters; _k := input__k; _m := input__m; _beta := input__beta)
+  audio\dsp\liquid_dsp\firpfb_cccf_create_rnyquist(input__type input__num_filters input__k input__m input__beta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3627,10 +3627,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Уничтожить object firpfb, освободив всю внутреннюю memory и уничтожив все внутренние object.
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6394):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\firpfb_cccf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3643,10 +3643,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполнить векторное скалярное произведение внутреннего buffer фильтра и коэффициентов, используя коэффициенты из подфильтра с index _i.
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15912):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_execute(_q := input__q; _i := input__i; _y := input__y)
+  audio\dsp\liquid_dsp\firpfb_cccf_execute(input__q input__i input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3659,10 +3659,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполните фильтр на блоке входных выборок, используя index _i. Разрешена операция на месте (_x и _y могут указывать на одно и то же место в memory)
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15950):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_execute_block(_q := input__q; _i := input__i; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\firpfb_cccf_execute_block(input__q input__i input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3675,10 +3675,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Получите выходное масштабирование для фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L15881):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firpfb_cccf_get_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3691,10 +3691,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Распечатать parameter object firpfb на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L6400):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\firpfb_cccf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3707,10 +3707,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Поместите образец во внутренний buffer object фильтра.
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_cccf_push`](../../docs/core_catalog/bindings/audio.lm2#L15868):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\firpfb_cccf_push(input__q input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3723,10 +3723,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Воссоздайте object firpfb потенциально другой длины с другими коэффициентами. Если длина фильтра не изменяется, перераспределение memory не выполняется. кратное _num_filters), _h_len >= _num_filters
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_cccf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L15930):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_recreate(_q := input__q; _num_filters := input__num_filters; _h := input__h; _h_len := input__h_len)
+  audio\dsp\liquid_dsp\firpfb_cccf_recreate(input__q input__num_filters input__h input__h_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3739,10 +3739,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Сбросить внутренний buffer object firpfb
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6406):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\firpfb_cccf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3755,10 +3755,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Установите выходное масштабирование для фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L15856):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firpfb_cccf_set_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3771,10 +3771,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Записать блок сэмплов во внутренний buffer object.
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_cccf_write`](../../docs/core_catalog/bindings/audio.lm2#L15896):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_write(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\firpfb_cccf_write(input__q input__x input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3787,10 +3787,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6417):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\firpfb_crcf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3803,10 +3803,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте object firpfb с подфильтрами _num_filters, каждый из которых имеет ровно _h_len/_num_filters коэффициенты из внешнего array коэффициентов, кратных _num_filters), _h_len >= _num_filters.
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L28417):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_create(_num_filters := input__num_filters; _h := input__h; _h_len := input__h_len)
+  audio\dsp\liquid_dsp\firpfb_crcf_create(input__num_filters input__h input__h_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3819,10 +3819,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте object firpfb с помощью method проектирования оконного синхрофильтра Кайзера-Бесселя, используя значения по умолчанию для частоты среза и затухания в полосе задерживания. Это эквивалентно: FIRPFB(_create_kaiser)(_M, _m, 0.5, 60.0) , который создает фильтр Найквиста на соответствующей частоте среза.
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30599):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_create_default(_num_filters := input__num_filters; _m := input__m)
+  audio\dsp\liquid_dsp\firpfb_crcf_create_default(input__num_filters input__m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3835,10 +3835,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создать на основе прототипа Найквиста производной с квадратным корнем
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_crcf_create_drnyquist`](../../docs/core_catalog/bindings/audio.lm2#L23497):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_create_drnyquist(_type := input__type; _num_filters := input__num_filters; _k := input__k; _m := input__m; _beta := input__beta)
+  audio\dsp\liquid_dsp\firpfb_crcf_create_drnyquist(input__type input__num_filters input__k input__m input__beta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3851,10 +3851,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте object firpfb, используя method проектирования оконного фильтра Sinc Кайзера-Бесселя.
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L28875):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_create_kaiser(_num_filters := input__num_filters; _m := input__m; _fc := input__fc; _as := input__as)
+  audio\dsp\liquid_dsp\firpfb_crcf_create_kaiser(input__num_filters input__m input__fc input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3867,10 +3867,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте firpfb из прототипа Найквиста с квадратным корнем
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_crcf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L23507):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_create_rnyquist(_type := input__type; _num_filters := input__num_filters; _k := input__k; _m := input__m; _beta := input__beta)
+  audio\dsp\liquid_dsp\firpfb_crcf_create_rnyquist(input__type input__num_filters input__k input__m input__beta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3883,10 +3883,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Уничтожить object firpfb, освободив всю внутреннюю memory и уничтожив все внутренние object.
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6427):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\firpfb_crcf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3899,10 +3899,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполнить векторное скалярное произведение внутреннего buffer фильтра и коэффициентов, используя коэффициенты из подфильтра с index _i.
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L16020):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_execute(_q := input__q; _i := input__i; _y := input__y)
+  audio\dsp\liquid_dsp\firpfb_crcf_execute(input__q input__i input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3915,10 +3915,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполните фильтр на блоке входных выборок, используя index _i. Разрешена операция на месте (_x и _y могут указывать на одно и то же место в memory)
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L16040):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_execute_block(_q := input__q; _i := input__i; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\firpfb_crcf_execute_block(input__q input__i input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3931,10 +3931,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Получите выходное масштабирование для фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L16004):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firpfb_crcf_get_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3947,10 +3947,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Распечатать parameter object firpfb на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L6433):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\firpfb_crcf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3963,10 +3963,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Поместите образец во внутренний buffer object фильтра.
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_crcf_push`](../../docs/core_catalog/bindings/audio.lm2#L15963):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\firpfb_crcf_push(input__q input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3979,10 +3979,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Воссоздайте object firpfb потенциально другой длины с другими коэффициентами. Если длина фильтра не изменяется, перераспределение memory не выполняется. кратное _num_filters), _h_len >= _num_filters
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_crcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L16058):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_recreate(_q := input__q; _num_filters := input__num_filters; _h := input__h; _h_len := input__h_len)
+  audio\dsp\liquid_dsp\firpfb_crcf_recreate(input__q input__num_filters input__h input__h_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3995,10 +3995,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Сбросить внутренний buffer object firpfb
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6439):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\firpfb_crcf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4011,10 +4011,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Установите выходное масштабирование для фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L15976):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firpfb_crcf_set_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4027,10 +4027,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Записать блок сэмплов во внутренний buffer object.
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_crcf_write`](../../docs/core_catalog/bindings/audio.lm2#L15991):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_write(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\firpfb_crcf_write(input__q input__x input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4043,10 +4043,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6450):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\firpfb_rrrf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4059,10 +4059,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте object firpfb с подфильтрами _num_filters, каждый из которых имеет ровно _h_len/_num_filters коэффициенты из внешнего array коэффициентов, кратных _num_filters), _h_len >= _num_filters.
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L28432):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_create(_num_filters := input__num_filters; _h := input__h; _h_len := input__h_len)
+  audio\dsp\liquid_dsp\firpfb_rrrf_create(input__num_filters input__h input__h_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4075,10 +4075,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте object firpfb с помощью method проектирования оконного синхрофильтра Кайзера-Бесселя, используя значения по умолчанию для частоты среза и затухания в полосе задерживания. Это эквивалентно: FIRPFB(_create_kaiser)(_M, _m, 0.5, 60.0) , который создает фильтр Найквиста на соответствующей частоте среза.
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30613):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_create_default(_num_filters := input__num_filters; _m := input__m)
+  audio\dsp\liquid_dsp\firpfb_rrrf_create_default(input__num_filters input__m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4091,10 +4091,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создать на основе прототипа Найквиста производной с квадратным корнем
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_rrrf_create_drnyquist`](../../docs/core_catalog/bindings/audio.lm2#L23525):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_create_drnyquist(_type := input__type; _num_filters := input__num_filters; _k := input__k; _m := input__m; _beta := input__beta)
+  audio\dsp\liquid_dsp\firpfb_rrrf_create_drnyquist(input__type input__num_filters input__k input__m input__beta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4107,10 +4107,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте object firpfb, используя method проектирования оконного фильтра Sinc Кайзера-Бесселя.
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_rrrf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L28891):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_create_kaiser(_num_filters := input__num_filters; _m := input__m; _fc := input__fc; _as := input__as)
+  audio\dsp\liquid_dsp\firpfb_rrrf_create_kaiser(input__num_filters input__m input__fc input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4123,10 +4123,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте firpfb из прототипа Найквиста с квадратным корнем
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_rrrf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L23535):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_create_rnyquist(_type := input__type; _num_filters := input__num_filters; _k := input__k; _m := input__m; _beta := input__beta)
+  audio\dsp\liquid_dsp\firpfb_rrrf_create_rnyquist(input__type input__num_filters input__k input__m input__beta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4139,10 +4139,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Уничтожить object firpfb, освободив всю внутреннюю memory и уничтожив все внутренние object.
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6460):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\firpfb_rrrf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4155,10 +4155,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполнить векторное скалярное произведение внутреннего buffer фильтра и коэффициентов, используя коэффициенты из подфильтра с index _i.
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L16127):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_execute(_q := input__q; _i := input__i; _y := input__y)
+  audio\dsp\liquid_dsp\firpfb_rrrf_execute(input__q input__i input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4171,10 +4171,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполните фильтр на блоке входных выборок, используя index _i. Разрешена операция на месте (_x и _y могут указывать на одно и то же место в memory)
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L16165):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_execute_block(_q := input__q; _i := input__i; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\firpfb_rrrf_execute_block(input__q input__i input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4187,10 +4187,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Получите выходное масштабирование для фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L16096):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firpfb_rrrf_get_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4203,10 +4203,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Распечатать parameter object firpfb на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L6466):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_print(_q := input__q)
+  audio\dsp\liquid_dsp\firpfb_rrrf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4219,10 +4219,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Поместите образец во внутренний buffer object фильтра.
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L16083):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\firpfb_rrrf_push(input__q input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4235,10 +4235,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Воссоздайте object firpfb потенциально другой длины с другими коэффициентами. Если длина фильтра не изменяется, перераспределение memory не выполняется. кратное _num_filters), _h_len >= _num_filters
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_rrrf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L16145):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_recreate(_q := input__q; _num_filters := input__num_filters; _h := input__h; _h_len := input__h_len)
+  audio\dsp\liquid_dsp\firpfb_rrrf_recreate(input__q input__num_filters input__h input__h_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4251,10 +4251,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Сбросить внутренний buffer object firpfb
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6472):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\firpfb_rrrf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4267,10 +4267,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Установите выходное масштабирование для фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L16071):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firpfb_rrrf_set_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4283,10 +4283,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Записать блок сэмплов во внутренний buffer object.
 
-  **Форма вызова:**
+  **Форма вызова [`firpfb_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L16111):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_write(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\firpfb_rrrf_write(input__q input__x input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4310,10 +4310,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Копировать object рекурсивно, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`firpfbch2_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6483):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch2_crcf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\firpfbch2_crcf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4326,10 +4326,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте object firpfbch2 с фильтром-прототипом из внешних коэффициентов.
 
-  **Форма вызова:**
+  **Форма вызова [`firpfbch2_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L23374):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch2_crcf_create(_type := input__type; _M := input__M; _m := input__m; _h := input__h)
+  audio\dsp\liquid_dsp\firpfbch2_crcf_create(input__type input__M input__m input__h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4342,10 +4342,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте object firpfbch2, используя прототип окна Kaiser.
 
-  **Форма вызова:**
+  **Форма вызова [`firpfbch2_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L22992):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch2_crcf_create_kaiser(_type := input__type; _M := input__M; _m := input__m; _As := input__As)
+  audio\dsp\liquid_dsp\firpfbch2_crcf_create_kaiser(input__type input__M input__m input__As)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4358,10 +4358,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Уничтожить object firpfbch2, освободив внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`firpfbch2_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6493):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch2_crcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\firpfbch2_crcf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4374,10 +4374,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполнить канализатор банка фильтров LIQUID_ANALYZER: вход: M/2, выход: M LIQUID_SYNTHESIZER: вход: M, выход: M/2
 
-  **Форма вызова:**
+  **Форма вызова [`firpfbch2_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L16180):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch2_crcf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\firpfbch2_crcf_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4390,10 +4390,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Получить количество каналов, М
 
-  **Форма вызова:**
+  **Форма вызова [`firpfbch2_crcf_get_M`](../../docs/core_catalog/bindings/audio.lm2#L6521):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch2_crcf_get_M(_q := input__q)
+  audio\dsp\liquid_dsp\firpfbch2_crcf_get_M(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4406,10 +4406,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Получить полудлину фильтра-прототипа, м
 
-  **Форма вызова:**
+  **Форма вызова [`firpfbch2_crcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L6527):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch2_crcf_get_m(_q := input__q)
+  audio\dsp\liquid_dsp\firpfbch2_crcf_get_m(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4422,10 +4422,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Получите type: LIQUID_ANALYZER или LIQUID_SYNTHESIZER.
 
-  **Форма вызова:**
+  **Форма вызова [`firpfbch2_crcf_get_type`](../../docs/core_catalog/bindings/audio.lm2#L6499):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch2_crcf_get_type(_q := input__q)
+  audio\dsp\liquid_dsp\firpfbch2_crcf_get_type(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4438,10 +4438,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Распечатать внутренние данные object firpfbch2
 
-  **Форма вызова:**
+  **Форма вызова [`firpfbch2_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L6505):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch2_crcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\firpfbch2_crcf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4454,10 +4454,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Сброс внутренних компонентов object firpfbch2
 
-  **Форма вызова:**
+  **Форма вызова [`firpfbch2_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6511):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch2_crcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\firpfbch2_crcf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4470,10 +4470,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполнить банк фильтров в качестве анализатора блока образцов.
 
-  **Форма вызова:**
+  **Форма вызова [`firpfbch_cccf_analyzer_execute`](../../docs/core_catalog/bindings/audio.lm2#L16195):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_cccf_analyzer_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\firpfbch_cccf_analyzer_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4486,10 +4486,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте object канализатора многофазного банка фильтров с конечной импульсной характеристикой из внешних коэффициентов
 
-  **Форма вызова:**
+  **Форма вызова [`firpfbch_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L23357):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_cccf_create(_type := input__type; _M := input__M; _p := input__p; _h := input__h)
+  audio\dsp\liquid_dsp\firpfbch_cccf_create(input__type input__M input__p input__h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4502,10 +4502,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте object-канализатор многофазного банка фильтров FIR с прототипом фильтра на основе оконного проекта Кайзера.
 
-  **Форма вызова:**
+  **Форма вызова [`firpfbch_cccf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L23008):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_cccf_create_kaiser(_type := input__type; _M := input__M; _m := input__m; _As := input__As)
+  audio\dsp\liquid_dsp\firpfbch_cccf_create_kaiser(input__type input__M input__m input__As)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4518,10 +4518,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте object канализатора многофазного банка фильтров FIR с прототипом фильтра корня-Найквиста.
 
-  **Форма вызова:**
+  **Форма вызова [`firpfbch_cccf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L23285):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_cccf_create_rnyquist(_type := input__type; _M := input__M; _m := input__m; _beta := input__beta; _ftype := input__ftype)
+  audio\dsp\liquid_dsp\firpfbch_cccf_create_rnyquist(input__type input__M input__m input__beta input__ftype)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4534,10 +4534,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Уничтожить object firpfbch
 
-  **Форма вызова:**
+  **Форма вызова [`firpfbch_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6538):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\firpfbch_cccf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4550,10 +4550,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Вывести внутренние parameter firpfbch на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`firpfbch_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L6544):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\firpfbch_cccf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4566,10 +4566,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Очистить/сбросить внутреннее состояние firpfbch
 
-  **Форма вызова:**
+  **Форма вызова [`firpfbch_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6550):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_cccf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\firpfbch_cccf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4582,10 +4582,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполнить банк фильтров как синтезатор на блоке сэмплов
 
-  **Форма вызова:**
+  **Форма вызова [`firpfbch_cccf_synthesizer_execute`](../../docs/core_catalog/bindings/audio.lm2#L16203):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_cccf_synthesizer_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\firpfbch_cccf_synthesizer_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4598,10 +4598,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполнить банк фильтров в качестве анализатора блока образцов.
 
-  **Форма вызова:**
+  **Форма вызова [`firpfbch_crcf_analyzer_execute`](../../docs/core_catalog/bindings/audio.lm2#L16218):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_crcf_analyzer_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\firpfbch_crcf_analyzer_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4614,10 +4614,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте object канализатора многофазного банка фильтров с конечной импульсной характеристикой из внешних коэффициентов
 
-  **Форма вызова:**
+  **Форма вызова [`firpfbch_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L23390):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_crcf_create(_type := input__type; _M := input__M; _p := input__p; _h := input__h)
+  audio\dsp\liquid_dsp\firpfbch_crcf_create(input__type input__M input__p input__h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4630,10 +4630,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте object-канализатор многофазного банка фильтров FIR с прототипом фильтра на основе оконного проекта Кайзера.
 
-  **Форма вызова:**
+  **Форма вызова [`firpfbch_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L23024):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_crcf_create_kaiser(_type := input__type; _M := input__M; _m := input__m; _As := input__As)
+  audio\dsp\liquid_dsp\firpfbch_crcf_create_kaiser(input__type input__M input__m input__As)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4646,10 +4646,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте object канализатора многофазного банка фильтров FIR с прототипом фильтра корня-Найквиста.
 
-  **Форма вызова:**
+  **Форма вызова [`firpfbch_crcf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L23303):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_crcf_create_rnyquist(_type := input__type; _M := input__M; _m := input__m; _beta := input__beta; _ftype := input__ftype)
+  audio\dsp\liquid_dsp\firpfbch_crcf_create_rnyquist(input__type input__M input__m input__beta input__ftype)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4662,10 +4662,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Уничтожить object firpfbch
 
-  **Форма вызова:**
+  **Форма вызова [`firpfbch_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6561):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_crcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\firpfbch_crcf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4678,10 +4678,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Вывести внутренние parameter firpfbch на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`firpfbch_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L6567):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_crcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\firpfbch_crcf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4694,10 +4694,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Очистить/сбросить внутреннее состояние firpfbch
 
-  **Форма вызова:**
+  **Форма вызова [`firpfbch_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6573):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_crcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\firpfbch_crcf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4710,10 +4710,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполнить банк фильтров как синтезатор на блоке сэмплов
 
-  **Форма вызова:**
+  **Форма вызова [`firpfbch_crcf_synthesizer_execute`](../../docs/core_catalog/bindings/audio.lm2#L16226):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_crcf_synthesizer_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\firpfbch_crcf_synthesizer_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4736,10 +4736,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте object канализатора передискретизации с рациональной скоростью (firpfbchr), напрямую задав коэффициенты фильтра.
 
-  **Форма вызова:**
+  **Форма вызова [`firpfbchr_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L29443):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbchr_crcf_create(_chans := input__chans; _decim := input__decim; _m := input__m; _h := input__h)
+  audio\dsp\liquid_dsp\firpfbchr_crcf_create(input__chans input__decim input__m input__h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4752,10 +4752,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Создайте object канализатора передискретизации с рациональной скоростью (firpfbchr), задав parameter конструкции фильтра для прототипа Кайзера.
 
-  **Форма вызова:**
+  **Форма вызова [`firpfbchr_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L29346):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbchr_crcf_create_kaiser(_chans := input__chans; _decim := input__decim; _m := input__m; _as := input__as)
+  audio\dsp\liquid_dsp\firpfbchr_crcf_create_kaiser(input__chans input__decim input__m input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4768,10 +4768,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Уничтожить object firpfbchr, освободив внутреннюю memory
 
-  **Форма вызова:**
+  **Форма вызова [`firpfbchr_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6584):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbchr_crcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\firpfbchr_crcf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4784,10 +4784,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Выполнить канализатор банка фильтров, записывая сложные выборки основной полосы для каждого канала в выходной array.
 
-  **Форма вызова:**
+  **Форма вызова [`firpfbchr_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L16251):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbchr_crcf_execute(_q := input__q; _y := input__y)
+  audio\dsp\liquid_dsp\firpfbchr_crcf_execute(input__q input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4798,10 +4798,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
 - [`audio\dsp\firpfbchr_crcf_get_M`](../../docs/core_catalog/bindings/audio.lm2#L6605)
 
-  **Форма вызова:**
+  **Форма вызова [`firpfbchr_crcf_get_M`](../../docs/core_catalog/bindings/audio.lm2#L6605):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbchr_crcf_get_M(_q := input__q)
+  audio\dsp\liquid_dsp\firpfbchr_crcf_get_M(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4812,10 +4812,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
 - [`audio\dsp\firpfbchr_crcf_get_P`](../../docs/core_catalog/bindings/audio.lm2#L6610)
 
-  **Форма вызова:**
+  **Форма вызова [`firpfbchr_crcf_get_P`](../../docs/core_catalog/bindings/audio.lm2#L6610):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbchr_crcf_get_P(_q := input__q)
+  audio\dsp\liquid_dsp\firpfbchr_crcf_get_P(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4828,10 +4828,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Получить коэффициент децимации для канализатора
 
-  **Форма вызова:**
+  **Форма вызова [`firpfbchr_crcf_get_decim_rate`](../../docs/core_catalog/bindings/audio.lm2#L6616):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbchr_crcf_get_decim_rate(_q := input__q)
+  audio\dsp\liquid_dsp\firpfbchr_crcf_get_decim_rate(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4844,10 +4844,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   получить полудлину прототипа фильтра канализатора
 
-  **Форма вызова:**
+  **Форма вызова [`firpfbchr_crcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L6622):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbchr_crcf_get_m(_q := input__q)
+  audio\dsp\liquid_dsp\firpfbchr_crcf_get_m(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4860,10 +4860,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Получить количество выходных каналов в канализаторе
 
-  **Форма вызова:**
+  **Форма вызова [`firpfbchr_crcf_get_num_channels`](../../docs/core_catalog/bindings/audio.lm2#L6628):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbchr_crcf_get_num_channels(_q := input__q)
+  audio\dsp\liquid_dsp\firpfbchr_crcf_get_num_channels(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4876,10 +4876,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Вывести внутренние данные object firpfbchr на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`firpfbchr_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L6590):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbchr_crcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\firpfbchr_crcf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4892,10 +4892,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Поместите buffer образцов в банк фильтров.
 
-  **Форма вызова:**
+  **Форма вызова [`firpfbchr_crcf_push`](../../docs/core_catalog/bindings/audio.lm2#L16239):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbchr_crcf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\firpfbchr_crcf_push(input__q input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4908,10 +4908,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   Сброс внутреннего состояния и buffer object firpfbchr
 
-  **Форма вызова:**
+  **Форма вызова [`firpfbchr_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6596):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbchr_crcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\firpfbchr_crcf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

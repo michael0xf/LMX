@@ -4,15 +4,17 @@ Pinned source version: `2.2.99 header version at pinned snapshot`. License: Apac
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_4a16a46d0f1341e9"></a>
 ## `fdb_blob_make`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `blob` | `fdb_blob_t` | blob object |
-| `value_buf` | `const void *` | value buffer |
+| `blob` | `c.fdb_blob_t` | blob object |
+| `value_buf` | `c.lmx_storage_extra_flashdb_readonly_void_0460b1d34e` | value buffer |
 | `buf_len` | `size_t` | buffer length |
 
 ```c
@@ -25,10 +27,10 @@ Make a blob object.
 
 **Result:** new blob object
 
-**Call shape:**
+**Call shape [`fdb_blob_make`](../db.lm2#L13175):**
 
 ```lm2
-db\flash\flashdb\fdb_blob_make(blob := input_blob; value_buf := input_value_buf; buf_len := input_buf_len)
+db\flash\flashdb\fdb_blob_make(input_blob input_value_buf input_buf_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -41,10 +43,10 @@ Source: [fdb_utils.c:212](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `fdb_db_t` | database object |
-| `blob` | `fdb_blob_t` | blob object |
+| `db` | `c.fdb_db_t` | database object |
+| `blob` | `c.fdb_blob_t` | blob object |
 
 ```c
 size_t fdb_blob_read ( fdb_db_t db , fdb_blob_t blob )
@@ -54,10 +56,10 @@ Read the blob object in database.
 
 **Result:** read length
 
-**Call shape:**
+**Call shape [`fdb_blob_read`](../db.lm2#L13189):**
 
 ```lm2
-db\flash\flashdb\fdb_blob_read(db := input_db; blob := input_blob)
+db\flash\flashdb\fdb_blob_read(input_db input_blob)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -70,10 +72,10 @@ Source: [fdb_utils.c:229](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `crc` | `uint32_t` | accumulated CRC32 value, must be 0 on first call |
-| `buf` | `const void *` | buffer to calculate CRC32 value for |
+| `crc` | `c.uint32_t` | accumulated CRC32 value, must be 0 on first call |
+| `buf` | `c.lmx_storage_extra_flashdb_readonly_void_0460b1d34e` | buffer to calculate CRC32 value for |
 | `size` | `size_t` | bytes in buffer |
 
 ```c
@@ -86,10 +88,10 @@ Calculate the CRC32 value of a memory buffer.
 
 **Result:** calculated CRC32 value
 
-**Call shape:**
+**Call shape [`fdb_calc_crc32`](../db.lm2#L13538):**
 
 ```lm2
-db\flash\flashdb\fdb_calc_crc32(crc := input_crc; buf := input_buf; size := input_size)
+db\flash\flashdb\fdb_calc_crc32(input_crc input_buf input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -102,10 +104,10 @@ Source: [fdb_utils.c:68](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `fdb_kvdb_t` | database object |
-| `key` | `const char *` | KV name |
+| `db` | `c.fdb_kvdb_t` | database object |
+| `key` | `c.lmx_storage_extra_flashdb_readonly_char_d065d4fb05` | KV name |
 
 ```c
 fdb_err_t fdb_kv_del ( fdb_kvdb_t db , const char * key )
@@ -115,10 +117,10 @@ Delete an KV.
 
 **Result:** result
 
-**Call shape:**
+**Call shape [`fdb_kv_del`](../db.lm2#L13294):**
 
 ```lm2
-db\flash\flashdb\fdb_kv_del(db := input_db; key := input_key)
+db\flash\flashdb\fdb_kv_del(input_db input_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -131,10 +133,10 @@ Source: [fdb_kvdb.c:1329](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `fdb_kvdb_t` | database object |
-| `key` | `const char *` | KV name |
+| `db` | `c.fdb_kvdb_t` | database object |
+| `key` | `c.lmx_storage_extra_flashdb_readonly_char_d065d4fb05` | KV name |
 
 ```c
 char * fdb_kv_get ( fdb_kvdb_t db , const char * key )
@@ -147,10 +149,10 @@ Get an KV value by key name.
 note: this function is NOT supported reentrant
 note: this function is DEPRECATED
 
-**Call shape:**
+**Call shape [`fdb_kv_get`](../db.lm2#L13307):**
 
 ```lm2
-db\flash\flashdb\fdb_kv_get(db := input_db; key := input_key)
+db\flash\flashdb\fdb_kv_get(input_db input_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -163,11 +165,11 @@ Source: [fdb_kvdb.c:781](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `fdb_kvdb_t` | database object |
-| `key` | `const char *` | KV name |
-| `blob` | `fdb_blob_t` | blob object |
+| `db` | `c.fdb_kvdb_t` | database object |
+| `key` | `c.lmx_storage_extra_flashdb_readonly_char_d065d4fb05` | KV name |
+| `blob` | `c.fdb_blob_t` | blob object |
 
 ```c
 size_t fdb_kv_get_blob ( fdb_kvdb_t db , const char * key , fdb_blob_t blob )
@@ -177,10 +179,10 @@ Get a blob KV value by key name.
 
 **Result:** the actually get size on successful
 
-**Call shape:**
+**Call shape [`fdb_kv_get_blob`](../db.lm2#L13338):**
 
 ```lm2
-db\flash\flashdb\fdb_kv_get_blob(db := input_db; key := input_key; blob := input_blob)
+db\flash\flashdb\fdb_kv_get_blob(input_db input_key input_blob)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -193,11 +195,11 @@ Source: [fdb_kvdb.c:752](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `fdb_kvdb_t` | database object |
-| `key` | `const char *` | KV name |
-| `kv` | `fdb_kv_t` | KV object |
+| `db` | `c.fdb_kvdb_t` | database object |
+| `key` | `c.lmx_storage_extra_flashdb_readonly_char_d065d4fb05` | KV name |
+| `kv` | `c.fdb_kv_t` | KV object |
 
 ```c
 fdb_kv_t fdb_kv_get_obj ( fdb_kvdb_t db , const char * key , fdb_kv_t kv )
@@ -207,10 +209,10 @@ Get a KV object by key name
 
 **Result:** KV object when is not NULL
 
-**Call shape:**
+**Call shape [`fdb_kv_get_obj`](../db.lm2#L13354):**
 
 ```lm2
-db\flash\flashdb\fdb_kv_get_obj(db := input_db; key := input_key; kv := input_kv)
+db\flash\flashdb\fdb_kv_get_obj(input_db input_key input_kv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -223,10 +225,10 @@ Source: [fdb_kvdb.c:706](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `fdb_kvdb_t` | database object |
-| `itr` | `fdb_kv_iterator_t` | the iterator structure |
+| `db` | `c.fdb_kvdb_t` | database object |
+| `itr` | `c.fdb_kv_iterator_t` | the iterator structure |
 
 ```c
 bool fdb_kv_iterate ( fdb_kvdb_t db , fdb_kv_iterator_t itr )
@@ -236,10 +238,10 @@ The KV database iterator.
 
 **Result:** false if iteration is ended, true if iteration is not ended.
 
-**Call shape:**
+**Call shape [`fdb_kv_iterate`](../db.lm2#L13231):**
 
 ```lm2
-db\flash\flashdb\fdb_kv_iterate(db := input_db; itr := input_itr)
+db\flash\flashdb\fdb_kv_iterate(input_db input_itr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -252,10 +254,10 @@ Source: [fdb_kvdb.c:1938](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `fdb_kvdb_t` | database object |
-| `itr` | `fdb_kv_iterator_t` | iterator structure to be initialized |
+| `db` | `c.fdb_kvdb_t` | database object |
+| `itr` | `c.fdb_kv_iterator_t` | iterator structure to be initialized |
 
 ```c
 fdb_kv_iterator_t fdb_kv_iterator_init ( fdb_kvdb_t db , fdb_kv_iterator_t itr )
@@ -265,10 +267,10 @@ The KV database initialization.
 
 **Result:** pointer to the iterator initialized.
 
-**Call shape:**
+**Call shape [`fdb_kv_iterator_init`](../db.lm2#L13244):**
 
 ```lm2
-db\flash\flashdb\fdb_kv_iterator_init(db := input_db; itr := input_itr)
+db\flash\flashdb\fdb_kv_iterator_init(input_db input_itr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -281,9 +283,9 @@ Source: [fdb_kvdb.c:1916](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `fdb_kvdb_t` | database object |
+| `db` | `c.fdb_kvdb_t` | database object |
 
 ```c
 void fdb_kv_print ( fdb_kvdb_t db )
@@ -293,10 +295,10 @@ Print all KV.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`fdb_kv_print`](../db.lm2#L13126):**
 
 ```lm2
-db\flash\flashdb\fdb_kv_print(db := input_db)
+db\flash\flashdb\fdb_kv_print(input_db)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -309,11 +311,11 @@ Source: [fdb_kvdb.c:1548](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `fdb_kvdb_t` | database object |
-| `key` | `const char *` | KV name |
-| `value` | `const char *` | KV value |
+| `db` | `c.fdb_kvdb_t` | database object |
+| `key` | `c.lmx_storage_extra_flashdb_readonly_char_d065d4fb05` | KV name |
+| `value` | `c.lmx_storage_extra_flashdb_readonly_char_d065d4fb05` | KV value |
 
 ```c
 fdb_err_t fdb_kv_set ( fdb_kvdb_t db , const char * key , const char * value )
@@ -326,10 +328,10 @@ If not find it in flash, then create it.
 
 **Result:** result
 
-**Call shape:**
+**Call shape [`fdb_kv_set`](../db.lm2#L13260):**
 
 ```lm2
-db\flash\flashdb\fdb_kv_set(db := input_db; key := input_key; value := input_value)
+db\flash\flashdb\fdb_kv_set(input_db input_key input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -342,11 +344,11 @@ Source: [fdb_kvdb.c:1421](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `fdb_kvdb_t` | database object |
-| `key` | `const char *` | KV name |
-| `blob` | `fdb_blob_t` | blob object |
+| `db` | `c.fdb_kvdb_t` | database object |
+| `key` | `c.lmx_storage_extra_flashdb_readonly_char_d065d4fb05` | KV name |
+| `blob` | `c.fdb_blob_t` | blob object |
 
 ```c
 fdb_err_t fdb_kv_set_blob ( fdb_kvdb_t db , const char * key , fdb_blob_t blob )
@@ -356,10 +358,10 @@ Set a blob KV. If it blob value is NULL, delete it. If not find it in flash, the
 
 **Result:** result
 
-**Call shape:**
+**Call shape [`fdb_kv_set_blob`](../db.lm2#L13323):**
 
 ```lm2
-db\flash\flashdb\fdb_kv_set_blob(db := input_db; key := input_key; blob := input_blob)
+db\flash\flashdb\fdb_kv_set_blob(input_db input_key input_blob)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -372,9 +374,9 @@ Source: [fdb_kvdb.c:1391](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `fdb_kvdb_t` | database object |
+| `db` | `c.fdb_kvdb_t` | database object |
 
 ```c
 fdb_err_t fdb_kv_set_default ( fdb_kvdb_t db )
@@ -384,10 +386,10 @@ recovery all KV to default.
 
 **Result:** result
 
-**Call shape:**
+**Call shape [`fdb_kv_set_default`](../db.lm2#L13103):**
 
 ```lm2
-db\flash\flashdb\fdb_kv_set_default(db := input_db)
+db\flash\flashdb\fdb_kv_set_default(input_db)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -400,10 +402,10 @@ Source: [fdb_kvdb.c:1488](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `kv` | `fdb_kv_t` | KV object |
-| `blob` | `fdb_blob_t` | blob object |
+| `kv` | `c.fdb_kv_t` | KV object |
+| `blob` | `c.fdb_blob_t` | blob object |
 
 ```c
 fdb_blob_t fdb_kv_to_blob ( fdb_kv_t kv , fdb_blob_t blob )
@@ -413,10 +415,10 @@ Convert the KV object to blob object
 
 **Result:** new blob object
 
-**Call shape:**
+**Call shape [`fdb_kv_to_blob`](../db.lm2#L13217):**
 
 ```lm2
-db\flash\flashdb\fdb_kv_to_blob(kv := input_kv; blob := input_blob)
+db\flash\flashdb\fdb_kv_to_blob(input_kv input_blob)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -429,9 +431,9 @@ Source: [fdb_kvdb.c:735](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `fdb_kvdb_t` | database object |
+| `db` | `c.fdb_kvdb_t` | database object |
 
 ```c
 fdb_err_t fdb_kvdb_check ( fdb_kvdb_t db )
@@ -441,10 +443,10 @@ The database inergrity check
 
 **Result:** result, FDB_NO_ERR: check OK
 
-**Call shape:**
+**Call shape [`fdb_kvdb_check`](../db.lm2#L13110):**
 
 ```lm2
-db\flash\flashdb\fdb_kvdb_check(db := input_db)
+db\flash\flashdb\fdb_kvdb_check(input_db)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -457,11 +459,11 @@ Source: [fdb_kvdb.c:1996](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `fdb_kvdb_t` | database object |
+| `db` | `c.fdb_kvdb_t` | database object |
 | `cmd` | `int` | the control command |
-| `arg` | `void *` | the argument |
+| `arg` | `@` | the argument |
 
 ```c
 void fdb_kvdb_control ( fdb_kvdb_t db , int cmd , void * arg )
@@ -471,10 +473,10 @@ This function will get or set some options of the database
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`fdb_kvdb_control`](../db.lm2#L13368):**
 
 ```lm2
-db\flash\flashdb\fdb_kvdb_control(db := input_db; cmd := input_cmd; arg := input_arg)
+db\flash\flashdb\fdb_kvdb_control(input_db input_cmd input_arg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -487,9 +489,9 @@ Source: [fdb_kvdb.c:1736](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `fdb_kvdb_t` | database object |
+| `db` | `c.fdb_kvdb_t` | database object |
 
 ```c
 fdb_err_t fdb_kvdb_deinit ( fdb_kvdb_t db )
@@ -499,10 +501,10 @@ The KV database initialization.
 
 **Result:** result
 
-**Call shape:**
+**Call shape [`fdb_kvdb_deinit`](../db.lm2#L13117):**
 
 ```lm2
-db\flash\flashdb\fdb_kvdb_deinit(db := input_db)
+db\flash\flashdb\fdb_kvdb_deinit(input_db)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -515,13 +517,13 @@ Source: [fdb_kvdb.c:1899](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `fdb_kvdb_t` | database object |
-| `name` | `const char *` | database name |
-| `path` | `const char *` | FAL mode: partition name, file mode: database saved directory path |
-| `default_kv` | `struct fdb_default_kv *` | the default KV set @see fdb_default_kv |
-| `user_data` | `void *` | user data |
+| `db` | `c.fdb_kvdb_t` | database object |
+| `name` | `c.lmx_storage_extra_flashdb_readonly_char_d065d4fb05` | database name |
+| `path` | `c.lmx_storage_extra_flashdb_readonly_char_d065d4fb05` | FAL mode: partition name, file mode: database saved directory path |
+| `default_kv` | `c.lmx_storage_extra_flashdb_struct_fdb_default_kv_df22e78474` | the default KV set @see fdb_default_kv |
+| `user_data` | `@` | user data |
 
 ```c
 fdb_err_t fdb_kvdb_init ( fdb_kvdb_t db , const char * name , const char * path , struct fdb_default_kv * default_kv , void * user_data )
@@ -533,10 +535,10 @@ The KV database initialization.
 
 **Result:** result
 
-**Call shape:**
+**Call shape [`fdb_kvdb_init`](../db.lm2#L13280):**
 
 ```lm2
-db\flash\flashdb\fdb_kvdb_init(db := input_db; name := input_name; path := input_path; default_kv := input_default_kv; user_data := input_user_data)
+db\flash\flashdb\fdb_kvdb_init(input_db input_name input_path input_default_kv input_user_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -549,11 +551,11 @@ Source: [fdb_kvdb.c:1800](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `fdb_tsdb_t` | database object |
+| `db` | `c.fdb_tsdb_t` | database object |
 | `cmd` | `int` | the control command |
-| `arg` | `void *` | the argument |
+| `arg` | `@` | the argument |
 
 ```c
 void fdb_tsdb_control ( fdb_tsdb_t db , int cmd , void * arg )
@@ -563,10 +565,10 @@ This function will get or set some options of the database
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`fdb_tsdb_control`](../db.lm2#L13508):**
 
 ```lm2
-db\flash\flashdb\fdb_tsdb_control(db := input_db; cmd := input_cmd; arg := input_arg)
+db\flash\flashdb\fdb_tsdb_control(input_db input_cmd input_arg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -579,9 +581,9 @@ Source: [fdb_tsdb.c:933](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `fdb_tsdb_t` | database object |
+| `db` | `c.fdb_tsdb_t` | database object |
 
 ```c
 fdb_err_t fdb_tsdb_deinit ( fdb_tsdb_t db )
@@ -591,10 +593,10 @@ The time series database deinitialization.
 
 **Result:** result
 
-**Call shape:**
+**Call shape [`fdb_tsdb_deinit`](../db.lm2#L13138):**
 
 ```lm2
-db\flash\flashdb\fdb_tsdb_deinit(db := input_db)
+db\flash\flashdb\fdb_tsdb_deinit(input_db)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -607,14 +609,14 @@ Source: [fdb_tsdb.c:1107](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `fdb_tsdb_t` | database object |
-| `name` | `const char *` | database name |
-| `path` | `const char *` | FAL mode: partition name, file mode: database saved directory path |
-| `get_time` | `fdb_get_time` | get current time function |
+| `db` | `c.fdb_tsdb_t` | database object |
+| `name` | `c.lmx_storage_extra_flashdb_readonly_char_d065d4fb05` | database name |
+| `path` | `c.lmx_storage_extra_flashdb_readonly_char_d065d4fb05` | FAL mode: partition name, file mode: database saved directory path |
+| `get_time` | `c.fdb_get_time` | get current time function |
 | `max_len` | `size_t` | maximum length of each log |
-| `user_data` | `void *` | user data |
+| `user_data` | `@` | user data |
 
 ```c
 fdb_err_t fdb_tsdb_init ( fdb_tsdb_t db , const char * name , const char * path , fdb_get_time get_time , size_t max_len , void * user_data )
@@ -624,10 +626,10 @@ The time series database initialization.
 
 **Result:** result
 
-**Call shape:**
+**Call shape [`fdb_tsdb_init`](../db.lm2#L13494):**
 
 ```lm2
-db\flash\flashdb\fdb_tsdb_init(db := input_db; name := input_name; path := input_path; get_time := input_get_time; max_len := input_max_len; user_data := input_user_data)
+db\flash\flashdb\fdb_tsdb_init(input_db input_name input_path input_get_time input_max_len input_user_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -640,10 +642,10 @@ Source: [fdb_tsdb.c:1008](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `fdb_tsdb_t` | database object |
-| `blob` | `fdb_blob_t` | log blob data |
+| `db` | `c.fdb_tsdb_t` | database object |
+| `blob` | `c.fdb_blob_t` | log blob data |
 
 ```c
 fdb_err_t fdb_tsl_append ( fdb_tsdb_t db , fdb_blob_t blob )
@@ -655,10 +657,10 @@ Append a new log to TSDB.
 
 **Result:** result
 
-**Call shape:**
+**Call shape [`fdb_tsl_append`](../db.lm2#L13382):**
 
 ```lm2
-db\flash\flashdb\fdb_tsl_append(db := input_db; blob := input_blob)
+db\flash\flashdb\fdb_tsl_append(input_db input_blob)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -671,11 +673,11 @@ Source: [fdb_tsdb.c:501](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `fdb_tsdb_t` | database object |
-| `blob` | `fdb_blob_t` | log blob data |
-| `timestamp` | `fdb_time_t` | Parameter of the source C declaration. |
+| `db` | `c.fdb_tsdb_t` | database object |
+| `blob` | `c.fdb_blob_t` | log blob data |
+| `timestamp` | `c.fdb_time_t` | — |
 
 ```c
 fdb_err_t fdb_tsl_append_with_ts ( fdb_tsdb_t db , fdb_blob_t blob , fdb_time_t timestamp )
@@ -685,10 +687,10 @@ Append a new log to TSDB with specific timestamp.
 
 **Result:** result
 
-**Call shape:**
+**Call shape [`fdb_tsl_append_with_ts`](../db.lm2#L13398):**
 
 ```lm2
-db\flash\flashdb\fdb_tsl_append_with_ts(db := input_db; blob := input_blob; timestamp := input_timestamp)
+db\flash\flashdb\fdb_tsl_append_with_ts(input_db input_blob input_timestamp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -701,9 +703,9 @@ Source: [fdb_tsdb.c:525](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `fdb_tsdb_t` | database object |
+| `db` | `c.fdb_tsdb_t` | database object |
 
 ```c
 void fdb_tsl_clean ( fdb_tsdb_t db )
@@ -715,10 +717,10 @@ Clean all the data in the TSDB.
 
 note: It's DANGEROUS. This operation is not reversible.
 
-**Call shape:**
+**Call shape [`fdb_tsl_clean`](../db.lm2#L13159):**
 
 ```lm2
-db\flash\flashdb\fdb_tsl_clean(db := input_db)
+db\flash\flashdb\fdb_tsl_clean(input_db)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -731,11 +733,11 @@ Source: [fdb_tsdb.c:919](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `fdb_tsdb_t` | database object |
-| `cb` | `fdb_tsl_cb` | callback |
-| `cb_arg` | `void *` | callback argument |
+| `db` | `c.fdb_tsdb_t` | database object |
+| `cb` | `c.fdb_tsl_cb` | callback |
+| `cb_arg` | `@` | callback argument |
 
 ```c
 void fdb_tsl_iter ( fdb_tsdb_t db , fdb_tsl_cb cb , void * cb_arg )
@@ -745,10 +747,10 @@ The TSDB iterator for each TSL.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`fdb_tsl_iter`](../db.lm2#L13448):**
 
 ```lm2
-db\flash\flashdb\fdb_tsl_iter(db := input_db; cb := input_cb; cb_arg := input_cb_arg)
+db\flash\flashdb\fdb_tsl_iter(input_db input_cb input_cb_arg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -761,13 +763,13 @@ Source: [fdb_tsdb.c:549](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `fdb_tsdb_t` | database object |
-| `from` | `fdb_time_t` | starting timestamp. It will be a reverse iterator when ending timestamp less than starting timestamp |
-| `to` | `fdb_time_t` | ending timestamp |
-| `cb` | `fdb_tsl_cb` | callback |
-| `cb_arg` | `void *` | Parameter of the source C declaration. |
+| `db` | `c.fdb_tsdb_t` | database object |
+| `from` | `c.fdb_time_t` | starting timestamp. It will be a reverse iterator when ending timestamp less than starting timestamp |
+| `to` | `c.fdb_time_t` | ending timestamp |
+| `cb` | `c.fdb_tsl_cb` | callback |
+| `cb_arg` | `@` | — |
 
 ```c
 void fdb_tsl_iter_by_time ( fdb_tsdb_t db , fdb_time_t from , fdb_time_t to , fdb_tsl_cb cb , void * cb_arg )
@@ -777,10 +779,10 @@ The TSDB iterator for each TSL by timestamp.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`fdb_tsl_iter_by_time`](../db.lm2#L13417):**
 
 ```lm2
-db\flash\flashdb\fdb_tsl_iter_by_time(db := input_db; from := input_from; to := input_to; cb := input_cb; cb_arg := input_cb_arg)
+db\flash\flashdb\fdb_tsl_iter_by_time(input_db input_from input_to input_cb input_cb_arg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -793,11 +795,11 @@ Source: [fdb_tsdb.c:682](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `fdb_tsdb_t` | database object |
-| `cb` | `fdb_tsl_cb` | callback |
-| `cb_arg` | `void *` | Parameter of the source C declaration. |
+| `db` | `c.fdb_tsdb_t` | database object |
+| `cb` | `c.fdb_tsl_cb` | callback |
+| `cb_arg` | `@` | — |
 
 ```c
 void fdb_tsl_iter_reverse ( fdb_tsdb_t db , fdb_tsl_cb cb , void * cb_arg )
@@ -807,10 +809,10 @@ The TSDB iterator for each TSL.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`fdb_tsl_iter_reverse`](../db.lm2#L13456):**
 
 ```lm2
-db\flash\flashdb\fdb_tsl_iter_reverse(db := input_db; cb := input_cb; cb_arg := input_cb_arg)
+db\flash\flashdb\fdb_tsl_iter_reverse(input_db input_cb input_cb_arg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -823,9 +825,9 @@ Source: [fdb_tsdb.c:599](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `fdb_tsdb_t` | database object |
+| `db` | `c.fdb_tsdb_t` | database object |
 
 ```c
 size_t fdb_tsl_max_blob_count ( fdb_tsdb_t db )
@@ -835,10 +837,10 @@ Get the maximum number of blobs that a TSL can hold, assuming all blobs are max_
 
 **Result:** the database capacity
 
-**Call shape:**
+**Call shape [`fdb_tsl_max_blob_count`](../db.lm2#L13150):**
 
 ```lm2
-db\flash\flashdb\fdb_tsl_max_blob_count(db := input_db)
+db\flash\flashdb\fdb_tsl_max_blob_count(input_db)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -851,12 +853,12 @@ Source: [fdb_tsdb.c:807](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `fdb_tsdb_t` | database object |
-| `from` | `fdb_time_t` | starting timestamp |
-| `to` | `fdb_time_t` | ending timestamp |
-| `status` | `fdb_tsl_status_t` | status |
+| `db` | `c.fdb_tsdb_t` | database object |
+| `from` | `c.fdb_time_t` | starting timestamp |
+| `to` | `c.fdb_time_t` | ending timestamp |
+| `status` | `c.fdb_tsl_status_t` | status |
 
 ```c
 size_t fdb_tsl_query_count ( fdb_tsdb_t db , fdb_time_t from , fdb_time_t to , fdb_tsl_status_t status )
@@ -866,10 +868,10 @@ Query some TSL's count by timestamp and status.
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`fdb_tsl_query_count`](../db.lm2#L13434):**
 
 ```lm2
-db\flash\flashdb\fdb_tsl_query_count(db := input_db; from := input_from; to := input_to; status := input_status)
+db\flash\flashdb\fdb_tsl_query_count(input_db input_from input_to input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -882,11 +884,11 @@ Source: [fdb_tsdb.c:782](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `fdb_tsdb_t` | database object |
-| `tsl` | `fdb_tsl_t` | TSL object |
-| `status` | `fdb_tsl_status_t` | status |
+| `db` | `c.fdb_tsdb_t` | database object |
+| `tsl` | `c.fdb_tsl_t` | TSL object |
+| `status` | `c.fdb_tsl_status_t` | status |
 
 ```c
 fdb_err_t fdb_tsl_set_status ( fdb_tsdb_t db , fdb_tsl_t tsl , fdb_tsl_status_t status )
@@ -896,10 +898,10 @@ Set the TSL status.
 
 **Result:** result
 
-**Call shape:**
+**Call shape [`fdb_tsl_set_status`](../db.lm2#L13472):**
 
 ```lm2
-db\flash\flashdb\fdb_tsl_set_status(db := input_db; tsl := input_tsl; status := input_status)
+db\flash\flashdb\fdb_tsl_set_status(input_db input_tsl input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -912,10 +914,10 @@ Source: [fdb_tsdb.c:829](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tsl` | `fdb_tsl_t` | TSL object |
-| `blob` | `fdb_blob_t` | blob object |
+| `tsl` | `c.fdb_tsl_t` | TSL object |
+| `blob` | `c.fdb_blob_t` | blob object |
 
 ```c
 fdb_blob_t fdb_tsl_to_blob ( fdb_tsl_t tsl , fdb_blob_t blob )
@@ -925,10 +927,10 @@ Convert the TSL object to blob object
 
 **Result:** new blob object
 
-**Call shape:**
+**Call shape [`fdb_tsl_to_blob`](../db.lm2#L13522):**
 
 ```lm2
-db\flash\flashdb\fdb_tsl_to_blob(tsl := input_tsl; blob := input_blob)
+db\flash\flashdb\fdb_tsl_to_blob(input_tsl input_blob)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -941,11 +943,11 @@ Source: [fdb_tsdb.c:849](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `fdb_db_t` | Parameter of the source C declaration. |
-| `lock` | `lmx_fdb_callback` | Parameter of the source C declaration. |
-| `unlock` | `lmx_fdb_callback` | Parameter of the source C declaration. |
+| `db` | `c.fdb_db_t` | — |
+| `lock` | `c.lmx_fdb_callback` | — |
+| `unlock` | `c.lmx_fdb_callback` | — |
 
 ```c
 static inline void lmx_fdb_set_callbacks ( fdb_db_t db , lmx_fdb_callback lock , lmx_fdb_callback unlock )
@@ -955,10 +957,10 @@ Set before initialization; use native typed fields, never void
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lmx_fdb_set_callbacks`](../db.lm2#L13203):**
 
 ```lm2
-db\flash\flashdb\lmx_fdb_set_callbacks(db := input_db; lock := input_lock; unlock := input_unlock)
+db\flash\flashdb\lmx_fdb_set_callbacks(input_db input_lock input_unlock)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

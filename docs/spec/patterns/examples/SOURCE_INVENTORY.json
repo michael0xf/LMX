@@ -20,7 +20,7 @@
         "characters_with_whitespace": 404,
         "nonblank_lines": 14,
         "utf8_bytes": 404,
-        "sha256": "676511d2104d7848e1a3daaa92142cc87836e3b2e9391ab4d4848670e9dde8c4"
+        "sha256": "11a74345f073f935d0a294c1178b4a87b62a8ce8a9be423c67ac19a18ef2b66e"
       }
     },
     {
@@ -53,7 +53,7 @@
         "characters_with_whitespace": 441,
         "nonblank_lines": 19,
         "utf8_bytes": 441,
-        "sha256": "b5f763c039e575adabff5733c2aff633f947a6c0d4637ae58f7b11e585abef27"
+        "sha256": "14df28723a550309f66b5e5d3e71ffd70793ea1b6d0e30d23c086ebaa199b800"
       }
     },
     {
@@ -75,7 +75,7 @@
         "characters_with_whitespace": 475,
         "nonblank_lines": 22,
         "utf8_bytes": 475,
-        "sha256": "a28f450322076e2dce753a84b6ae76ef54573295d7bd5cfd90cf0bb90e78fb28"
+        "sha256": "6e141033db14d8b9520e38deec8530d393dbb4ede972a2e50fea3df86140a709"
       }
     },
     {
@@ -93,11 +93,11 @@
       "file": "SBCL_comparison/alternatives/lmx/S23_core_memoize.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 314,
-        "characters_with_whitespace": 476,
+        "characters": 313,
+        "characters_with_whitespace": 475,
         "nonblank_lines": 23,
-        "utf8_bytes": 476,
-        "sha256": "b1e359c98c1042b5270d31c016252435048046074d956693bf926b5407a317f3"
+        "utf8_bytes": 475,
+        "sha256": "c7c00a9b294802cb0ce13b69be25caf681e55a7972a1648fb2a4738c419fa0c5"
       }
     },
     {
@@ -456,77 +456,77 @@
       "file": "SBCL_comparison/source/implementations/lmx/SI01.lmx",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 2425,
-        "characters_with_whitespace": 3809,
+        "characters": 2413,
+        "characters_with_whitespace": 3797,
         "nonblank_lines": 122,
-        "utf8_bytes": 3809,
-        "sha256": "ee63ca3b29aa74512207fd1d8b2e14e67acfda16d8e5be3ed84b914a6ce2f87b"
+        "utf8_bytes": 3797,
+        "sha256": "6bc996634e1779e6e3b66dbca2690dfc51e9b93884d9848768f667b3d2cb38be"
       }
     },
     {
       "file": "SBCL_comparison/source/implementations/lmx/SI02.lmx",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 1409,
-        "characters_with_whitespace": 2221,
+        "characters": 1406,
+        "characters_with_whitespace": 2218,
         "nonblank_lines": 82,
-        "utf8_bytes": 2221,
-        "sha256": "5f7a95f811f8782da46bb2590b1f4b3e3f399a05224a932a05952cef71801bcf"
+        "utf8_bytes": 2218,
+        "sha256": "2dcc2747388215e0bffb59d41a9303700ac120b435f0221417943578a769960a"
       }
     },
     {
       "file": "SBCL_comparison/source/implementations/lmx/SI03.lmx",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 1621,
-        "characters_with_whitespace": 3122,
+        "characters": 1603,
+        "characters_with_whitespace": 3104,
         "nonblank_lines": 89,
-        "utf8_bytes": 3122,
-        "sha256": "37185653502b4516aefaa6d23755ca9a9d605f3b2133de52d3a0c95d3c6e26de"
+        "utf8_bytes": 3104,
+        "sha256": "2aa71aaaa1ab117af02a8e8c9b5ab7d1f2f9706a45678491cb90758ab795303d"
       }
     },
     {
       "file": "SBCL_comparison/source/implementations/lmx/SI04.lmx",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 1720,
-        "characters_with_whitespace": 2611,
+        "characters": 1707,
+        "characters_with_whitespace": 2598,
         "nonblank_lines": 61,
-        "utf8_bytes": 2611,
-        "sha256": "b6841a495a841b679ebbf7f33e415135b7e6c4098da8caa5a8bb93bea480b0f0"
+        "utf8_bytes": 2598,
+        "sha256": "74b306fdac06e692b40aafb762b7aee7915c9b0602438d8495ce38b98212f5e9"
       }
     },
     {
       "file": "SBCL_comparison/source/implementations/lmx/SI05.lmx",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 500,
-        "characters_with_whitespace": 682,
+        "characters": 497,
+        "characters_with_whitespace": 679,
         "nonblank_lines": 18,
-        "utf8_bytes": 682,
-        "sha256": "06219f1c32ad86a0cdcf20af6bdaf4c3a01aa553dff94c1539e000c93ba8530f"
+        "utf8_bytes": 679,
+        "sha256": "998c29bdd3ff06f860085acd9e469aeb27ee37591ef31e4ada45517ce163641d"
       }
     },
     {
       "file": "SBCL_comparison/source/implementations/lmx/SI06.lmx",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 1134,
-        "characters_with_whitespace": 1617,
+        "characters": 1130,
+        "characters_with_whitespace": 1613,
         "nonblank_lines": 48,
-        "utf8_bytes": 1617,
-        "sha256": "50d59bc4c64e1cbb863f53d454329d874695e4570adeb73e9b804e6805a8ace8"
+        "utf8_bytes": 1613,
+        "sha256": "a3775aa5bcf59f610a2909cbc5e9686a194c0555f8891f2a8a068a82378f6556"
       }
     },
     {
       "file": "SBCL_comparison/source/implementations/lmx/shared_dependencies.lmx",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 15206,
-        "characters_with_whitespace": 23046,
+        "characters": 15160,
+        "characters_with_whitespace": 23000,
         "nonblank_lines": 796,
-        "utf8_bytes": 23099,
-        "sha256": "b56ae601cbf8f78cea7b016163e615b742b224f23e00f01d7a87272392960dd0"
+        "utf8_bytes": 23053,
+        "sha256": "4754fd24f48114980a52ed2293b9813bc5ff1d8e3aa49ebde8cdc3145568c81d"
       }
     },
     {
@@ -537,7 +537,7 @@
         "characters_with_whitespace": 304,
         "nonblank_lines": 15,
         "utf8_bytes": 304,
-        "sha256": "2e77f04da23d13eed1708e856337fd0a47f8de8d9875dcaf9df1dc20492898e9"
+        "sha256": "82b6ba026c0a9b265f3cedfe43357819596f2bb841e16d13eff584b237cf83f4"
       }
     },
     {
@@ -566,7 +566,7 @@
         "characters_with_whitespace": 404,
         "nonblank_lines": 14,
         "utf8_bytes": 404,
-        "sha256": "676511d2104d7848e1a3daaa92142cc87836e3b2e9391ab4d4848670e9dde8c4"
+        "sha256": "11a74345f073f935d0a294c1178b4a87b62a8ce8a9be423c67ac19a18ef2b66e"
       },
       "compared_styles": [
         {
@@ -688,11 +688,11 @@
       "file": "SBCL_comparison/source/lmx/S09.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 239,
-        "characters_with_whitespace": 327,
+        "characters": 236,
+        "characters_with_whitespace": 324,
         "nonblank_lines": 11,
-        "utf8_bytes": 327,
-        "sha256": "b2c525a821061d34ce58cbd217133c4c4216a24c274464b11c2c1816866de91b"
+        "utf8_bytes": 324,
+        "sha256": "e93c9bcdb01e3700a423933606dd416f7ee5ad23f74eccaa8a7bfdaa235d4572"
       },
       "compared_styles": [
         {
@@ -746,7 +746,7 @@
         "characters_with_whitespace": 251,
         "nonblank_lines": 12,
         "utf8_bytes": 251,
-        "sha256": "3cf8c5f0852dd092ee8b4df30307bcfbd006ac73bb088534583c10116abbcfc8"
+        "sha256": "611e9f40992d7b5f34d657861301610fa1dab0084a035bc4a6f6ff75ff49ed1a"
       },
       "compared_styles": [
         {
@@ -856,7 +856,7 @@
         "characters_with_whitespace": 179,
         "nonblank_lines": 7,
         "utf8_bytes": 179,
-        "sha256": "76d5bbdef43924103b4cc15feee2e7bf96ef40baa48ea93fe598cea36bfea0e6"
+        "sha256": "f0fb5b8bf570a8f8ddc208a92391b22d49188d150840b9057a9483fde9f9b620"
       },
       "compared_styles": [
         {
@@ -874,7 +874,7 @@
         "characters_with_whitespace": 574,
         "nonblank_lines": 25,
         "utf8_bytes": 574,
-        "sha256": "b0ce75b41476d3043e6abec22c29f394c0b51f3bce2b08520032dfb4631419fb"
+        "sha256": "17c0a72539db247919b2f83ac89da9112969855d9831c60dac082dc7d6da7030"
       },
       "compared_styles": [
         {
@@ -897,7 +897,7 @@
         "characters_with_whitespace": 449,
         "nonblank_lines": 18,
         "utf8_bytes": 449,
-        "sha256": "962a81e74a6b5d2ef67100e6a2b90879cb7aeab097a95a7555c7abd1be22ff61"
+        "sha256": "e04280bf56430f1a49c684ea4ba2e3d3e75b28fd97f064136f8cae7bc3f5e7ce"
       },
       "compared_styles": [
         {
@@ -916,11 +916,11 @@
       "file": "SBCL_comparison/source/lmx/S20.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 197,
-        "characters_with_whitespace": 297,
+        "characters": 196,
+        "characters_with_whitespace": 296,
         "nonblank_lines": 15,
-        "utf8_bytes": 297,
-        "sha256": "c049cb4385983059d426914b8ba59ab09200a82eae4b99503d2af9045d260a26"
+        "utf8_bytes": 296,
+        "sha256": "ec9ce0090b49aa2a70c085c0fafaa3320cb8a82ea862a88c150dec6c200d000b"
       },
       "compared_styles": [
         {
@@ -956,7 +956,7 @@
         "characters_with_whitespace": 1194,
         "nonblank_lines": 47,
         "utf8_bytes": 1194,
-        "sha256": "53676173c3b0fe0cccc33ae76fe87451577b124b7582b25b1019a6c6e5785e0b"
+        "sha256": "01f6385d952707f147623cea9a304af487fde764156e2ec3d8ef284d958eedcd"
       },
       "compared_styles": [
         {
@@ -992,7 +992,7 @@
         "characters_with_whitespace": 1033,
         "nonblank_lines": 46,
         "utf8_bytes": 1033,
-        "sha256": "2b2e0e8e230aeee254cda742d948c026b6147b87458160ac0b9ea162a2b4297b"
+        "sha256": "4e5581815a23951bdf3490f9113d1219d60f0d1e67a791428d2e7495d0616659"
       },
       "compared_styles": [
         {
@@ -1010,7 +1010,7 @@
         "characters_with_whitespace": 431,
         "nonblank_lines": 17,
         "utf8_bytes": 431,
-        "sha256": "91644cdbe4987fc72b08e289375888ce508b7f59c675d688934910b13b5a5ba3"
+        "sha256": "1f359e0d8e54d908c047bae0acf1d2aff801ae20c893723975f4f4beebcf61ad"
       },
       "compared_styles": [
         {
@@ -1024,11 +1024,11 @@
       "file": "SBCL_comparison/source/lmx/procedural/S02.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 319,
-        "characters_with_whitespace": 550,
+        "characters": 318,
+        "characters_with_whitespace": 549,
         "nonblank_lines": 20,
-        "utf8_bytes": 550,
-        "sha256": "79cb6ce101c657d63d9f421662dbe8592a6571613e6ceb0dec261be9a7d77d8f"
+        "utf8_bytes": 549,
+        "sha256": "b67412004350ad9adcb303a9dfcd2ef700731ef4a25495e6c740feb9298641a9"
       },
       "compared_styles": [
         {
@@ -1060,11 +1060,11 @@
       "file": "SBCL_comparison/source/lmx/procedural/S04.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 348,
-        "characters_with_whitespace": 554,
+        "characters": 347,
+        "characters_with_whitespace": 553,
         "nonblank_lines": 19,
-        "utf8_bytes": 554,
-        "sha256": "0e05bef6f6115e200669a0dc598f90b4ade2302ec536583554597fa6fe529677"
+        "utf8_bytes": 553,
+        "sha256": "49fa62c404f770fb0bb3e97d3f1a3e2ca89f11b66d98100d5830a570c83c9469"
       },
       "compared_styles": [
         {
@@ -1078,11 +1078,11 @@
       "file": "SBCL_comparison/source/lmx/procedural/S05.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 218,
-        "characters_with_whitespace": 364,
+        "characters": 216,
+        "characters_with_whitespace": 362,
         "nonblank_lines": 16,
-        "utf8_bytes": 364,
-        "sha256": "abf9dd4421829db765736dd0627fe427c3f737c3d028bbd4c0f622a797276cfe"
+        "utf8_bytes": 362,
+        "sha256": "fa9ac55d7d67da325bf2cd2c4f92d90878a6bd658ce72bfe74029c3eea2e48df"
       },
       "compared_styles": [
         {
@@ -1096,11 +1096,11 @@
       "file": "SBCL_comparison/source/lmx/procedural/S06.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 298,
-        "characters_with_whitespace": 511,
+        "characters": 297,
+        "characters_with_whitespace": 510,
         "nonblank_lines": 19,
-        "utf8_bytes": 511,
-        "sha256": "d091a667e42d0726181c6fc89ea7ef93b267c407b39c0f2df4a9dfd7e3a0204f"
+        "utf8_bytes": 510,
+        "sha256": "9ee6f25adb71705f08d7412c9eb5d9a286cbb053362f66ef26f6a2ef6ad12348"
       },
       "compared_styles": [
         {
@@ -1114,11 +1114,11 @@
       "file": "SBCL_comparison/source/lmx/procedural/S07.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 377,
-        "characters_with_whitespace": 692,
+        "characters": 376,
+        "characters_with_whitespace": 691,
         "nonblank_lines": 25,
-        "utf8_bytes": 692,
-        "sha256": "f6ba09ca31c988785a7eb85d843156f881d8ed0a50b37183537e420a00f25ba1"
+        "utf8_bytes": 691,
+        "sha256": "52fb9970182570c1e18a0199e6f1af9ff0fc028def385903285c975be738d3d7"
       },
       "compared_styles": [
         {
@@ -1132,11 +1132,11 @@
       "file": "SBCL_comparison/source/lmx/procedural/S08.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 507,
-        "characters_with_whitespace": 941,
+        "characters": 506,
+        "characters_with_whitespace": 940,
         "nonblank_lines": 31,
-        "utf8_bytes": 941,
-        "sha256": "6e299195e2d33ee7ab51dd11b8d26c0b552441061da7873f945a447792f3bf98"
+        "utf8_bytes": 940,
+        "sha256": "fca5c585a1df81476eaf184875fdbcaa87a4e16c10cc9a80497df3d53b650132"
       },
       "compared_styles": [
         {
@@ -1154,7 +1154,7 @@
         "characters_with_whitespace": 592,
         "nonblank_lines": 22,
         "utf8_bytes": 592,
-        "sha256": "a1519898df35f7da41d343c8be771dcefc8a3b5e955baee8c00dde3ea6b53396"
+        "sha256": "5824979b168a5eed2c4d4d21778f4e0c306fb60e6ccb856baa1e8fd1e4a0b9bf"
       },
       "compared_styles": [
         {
@@ -1172,7 +1172,7 @@
         "characters_with_whitespace": 475,
         "nonblank_lines": 22,
         "utf8_bytes": 475,
-        "sha256": "a28f450322076e2dce753a84b6ae76ef54573295d7bd5cfd90cf0bb90e78fb28"
+        "sha256": "6e141033db14d8b9520e38deec8530d393dbb4ede972a2e50fea3df86140a709"
       },
       "compared_styles": [
         {
@@ -1240,11 +1240,11 @@
       "file": "SBCL_comparison/source/lmx/procedural/S20.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 215,
-        "characters_with_whitespace": 326,
+        "characters": 214,
+        "characters_with_whitespace": 325,
         "nonblank_lines": 16,
-        "utf8_bytes": 326,
-        "sha256": "cfd0b37a4b449db68a960625e23e8b8ca7fbeb490f064a7036ab2eab0520b120"
+        "utf8_bytes": 325,
+        "sha256": "bb3b3ad901a6d89b32c960ec73cc378951e3c3aa1abbd86cebd218fe7ca7247d"
       },
       "compared_styles": [
         {
@@ -1280,7 +1280,7 @@
         "characters_with_whitespace": 807,
         "nonblank_lines": 34,
         "utf8_bytes": 807,
-        "sha256": "ede9d0a5d553ee57534b2a1b34eedc3c317ff43ef6a561e280d373602db82886"
+        "sha256": "07b374db4f07d62b1d9e8d6feed4de06848256d7e8df77cf210b88e59d13e07d"
       },
       "compared_styles": [
         {
@@ -1298,7 +1298,7 @@
         "characters_with_whitespace": 869,
         "nonblank_lines": 33,
         "utf8_bytes": 869,
-        "sha256": "bcf68835041e8f7b6c695f8b00c84c0892d092ab0de091969f4f3e917e973b95"
+        "sha256": "59ac293467652fd0004d7d4faca604015a92f0cb22b2289814797ef3bc09e4ff"
       },
       "compared_styles": [
         {
@@ -1699,7 +1699,7 @@
         "characters_with_whitespace": 311,
         "nonblank_lines": 12,
         "utf8_bytes": 311,
-        "sha256": "098b4b7f650736db23002473480f61a8328b25b46bb8e9e6aaf8858bd8e1b6f9"
+        "sha256": "30ae84ac306893d2d212d1f351907a30c46d1929435d6b9ef8fa32b54b9bcdb2"
       },
       "compared_styles": [
         {
@@ -1717,7 +1717,7 @@
         "characters_with_whitespace": 354,
         "nonblank_lines": 14,
         "utf8_bytes": 354,
-        "sha256": "93f059ae1bb5ecabc2dbe86204bbef8961305a6b5e700647f6d832c833767842"
+        "sha256": "a7e76e384f3b9851bf73c07ca19d88cbb1fd1116dad35a73f9d460ce46fda799"
       },
       "compared_styles": [
         {
@@ -1735,7 +1735,7 @@
         "characters_with_whitespace": 319,
         "nonblank_lines": 13,
         "utf8_bytes": 319,
-        "sha256": "3ecac2190be105933b369d970cd5df2f6d98c90cfd472023241fff74c00f1e94"
+        "sha256": "c5cc6229a38940daf396e0fb2eef812acac140621b2cf342f1fe1724aaa850cb"
       },
       "compared_styles": [
         {
@@ -1753,7 +1753,7 @@
         "characters_with_whitespace": 417,
         "nonblank_lines": 17,
         "utf8_bytes": 417,
-        "sha256": "2721d27caa6b7b1f3aa541652771195486138ae9a371e7e9a1738a6e33210cc5"
+        "sha256": "e70a2e25545406388f739f993128dcf6b85fb110983a917dd25e76bc1714d3cd"
       },
       "compared_styles": [
         {
@@ -1904,7 +1904,7 @@
         "characters_with_whitespace": 259,
         "nonblank_lines": 11,
         "utf8_bytes": 259,
-        "sha256": "81c61f50a26a05648d756ba5bf1d79412cd20d7a6318259975e023209fbd7351"
+        "sha256": "6205851f7129925934540b17d6cd7d5ce40e32779cab83d397eb1e69a147dd05"
       },
       "compared_styles": [
         {
@@ -1945,7 +1945,7 @@
         "characters_with_whitespace": 354,
         "nonblank_lines": 15,
         "utf8_bytes": 354,
-        "sha256": "cda2c95b019f18766d1e0b03935c48432e1b0f8316630ed7da6930fc6b089d43"
+        "sha256": "68132d60478e3214baf8e776cf4958ec127d11212d8064a930fe65b5b39b8f2b"
       },
       "compared_styles": [
         {
@@ -1991,7 +1991,7 @@
         "characters_with_whitespace": 269,
         "nonblank_lines": 11,
         "utf8_bytes": 269,
-        "sha256": "e5c4efe7c65b4003bc9eac99ec2bb42d753e426459cd6a6223ef2116cc858a97"
+        "sha256": "212523be3768e2134c9a956e3429afd35fbd3e5a4a709fe85bf02642608dd3ae"
       },
       "compared_styles": [
         {
@@ -2014,7 +2014,7 @@
         "characters_with_whitespace": 222,
         "nonblank_lines": 10,
         "utf8_bytes": 222,
-        "sha256": "da47f9648442899d020cf3e69710aff8b25672281775717b864a5bfd75b90a35"
+        "sha256": "241c4361be5edf04a2b8af75e6cca980c41d0380e61ee63e5b8496267d4b39c9"
       },
       "compared_styles": [
         {
@@ -2079,11 +2079,11 @@
       "file": "haskell_comparision/source/lmx/V02.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 161,
-        "characters_with_whitespace": 209,
+        "characters": 160,
+        "characters_with_whitespace": 208,
         "nonblank_lines": 6,
-        "utf8_bytes": 209,
-        "sha256": "2274a8ea6cabdd4d69e8670c0e3d60d781346e702946db3c7ec37cecf0c4302c"
+        "utf8_bytes": 208,
+        "sha256": "dd304be77b92a011017f1e147ad4f9d8c4f6745a853fd8a304f5102113f99ccb"
       },
       "compared_styles": [
         {
@@ -2101,7 +2101,7 @@
         "characters_with_whitespace": 473,
         "nonblank_lines": 22,
         "utf8_bytes": 473,
-        "sha256": "e8bd80ba43be8d3915e7b909667301159007dc009fcee5f90ae47cae69d120e4"
+        "sha256": "5295a4e3a25f27f3d70eb209c491f2877855f411d16bc22a4dc2bd4a42cdf7a1"
       },
       "compared_styles": [
         {
@@ -2142,7 +2142,7 @@
         "characters_with_whitespace": 957,
         "nonblank_lines": 39,
         "utf8_bytes": 957,
-        "sha256": "22891a4aa17037e6f3b8cc2d44e6174b0bbb2bf07cade4570913b0a6d0ba3171"
+        "sha256": "10f869858d845d1437ce254f3e59319ca2c45dffc6e6b4ec55671b233becc145"
       },
       "compared_styles": [
         {
@@ -2165,7 +2165,7 @@
         "characters_with_whitespace": 363,
         "nonblank_lines": 14,
         "utf8_bytes": 363,
-        "sha256": "728219099ff56a37b0977cff194184ae4b02bd08618952f4800cceac2a25b401"
+        "sha256": "1875eda8ed0ea350a7aa019cb324d0927f213d03891d10935982a01928b46415"
       },
       "compared_styles": [
         {
@@ -2179,11 +2179,11 @@
       "file": "haskell_comparision/source/lmx/procedural/H03.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 504,
-        "characters_with_whitespace": 751,
+        "characters": 503,
+        "characters_with_whitespace": 750,
         "nonblank_lines": 31,
-        "utf8_bytes": 751,
-        "sha256": "88ce588b7a96c852007d805ca2301350523d88249075ab7f88896181244b1079"
+        "utf8_bytes": 750,
+        "sha256": "22c734321b3cf833bab200f640ff5b1abcc395e8b5e329a28b9687ec76e3f346"
       },
       "compared_styles": [
         {
@@ -2201,7 +2201,7 @@
         "characters_with_whitespace": 423,
         "nonblank_lines": 17,
         "utf8_bytes": 423,
-        "sha256": "4405a277012d81a467b2f615498c26bb765de814a104fb8ca3fec51232c41b41"
+        "sha256": "ea980bc5e8ea83f37e4887598bcdac4d73e1185d9549a44e2f993de91d9324a7"
       },
       "compared_styles": [
         {
@@ -2219,7 +2219,7 @@
         "characters_with_whitespace": 451,
         "nonblank_lines": 19,
         "utf8_bytes": 451,
-        "sha256": "53d8489650db4b6d0dd98bc435b6d4b7d89d1a38f464cc92b9e771f04946019b"
+        "sha256": "ca7650856263c28367dbeee07dff22b1987a4ab4fd831a354e6cb11b9c70d0b1"
       },
       "compared_styles": [
         {
@@ -2255,7 +2255,7 @@
         "characters_with_whitespace": 260,
         "nonblank_lines": 11,
         "utf8_bytes": 260,
-        "sha256": "c3509b510013061b88c017c8c57b78334770bcda6073607bc656bc410f0615cd"
+        "sha256": "433ffdde91b87db2e0d61457b0d5fb3532b982cd5b8e30897c13ec9a5a7f09b6"
       },
       "compared_styles": [
         {
@@ -2291,7 +2291,7 @@
         "characters_with_whitespace": 505,
         "nonblank_lines": 24,
         "utf8_bytes": 505,
-        "sha256": "a258c1fd3af2e73c6b8ef37bdbd5dd877bc96acfacbf6113e85bca86e796573c"
+        "sha256": "589ab837dcd55913fa48e523f89e8cb41b39b5ff6b97f04efafcd0aea3dc4288"
       },
       "compared_styles": [
         {
@@ -2316,11 +2316,11 @@
       "file": "julia_comparison/library_comparisons/JI01.lmx",
       "layer": "implementation",
       "metrics": {
-        "characters": 5074,
-        "characters_with_whitespace": 8014,
+        "characters": 5049,
+        "characters_with_whitespace": 7989,
         "nonblank_lines": 279,
-        "utf8_bytes": 8014,
-        "sha256": "6500ee271868f3ac9a0d5140831eb990a1c120ec16a1057098d0094d8a6a8504"
+        "utf8_bytes": 7989,
+        "sha256": "3f0e8a4d9a5e7b2436371439ec628ee6e2a61af23293802464b6e63c17ebbb5a"
       }
     },
     {
@@ -2338,11 +2338,11 @@
       "file": "julia_comparison/library_comparisons/JI02.lmx",
       "layer": "implementation",
       "metrics": {
-        "characters": 3645,
-        "characters_with_whitespace": 5927,
+        "characters": 3624,
+        "characters_with_whitespace": 5906,
         "nonblank_lines": 182,
-        "utf8_bytes": 5927,
-        "sha256": "67df32123986a67d9eb332184ea60f25583f1fb670e4292d0c7ac2151ed5f4e2"
+        "utf8_bytes": 5906,
+        "sha256": "4762b92971441dcf2c15ff7d91eede624ee182f0b2685cc4fb970369e96ea4c7"
       }
     },
     {
@@ -2360,11 +2360,11 @@
       "file": "julia_comparison/library_comparisons/JI03.lmx",
       "layer": "implementation",
       "metrics": {
-        "characters": 2433,
-        "characters_with_whitespace": 3580,
+        "characters": 2412,
+        "characters_with_whitespace": 3559,
         "nonblank_lines": 87,
-        "utf8_bytes": 3580,
-        "sha256": "e87237d7ba3d66bedbb0b27091fad5e90b52b5da2c4b6bbcad65b64c76004209"
+        "utf8_bytes": 3559,
+        "sha256": "e5f4708038cbd54f01787596662baeafb4403ef9c42394c5c292bd8c0a0a3661"
       }
     },
     {
@@ -2382,11 +2382,11 @@
       "file": "julia_comparison/library_comparisons/JI04.lmx",
       "layer": "implementation",
       "metrics": {
-        "characters": 2369,
-        "characters_with_whitespace": 4428,
+        "characters": 2345,
+        "characters_with_whitespace": 4404,
         "nonblank_lines": 131,
-        "utf8_bytes": 4428,
-        "sha256": "12aa35321a30daaf430828c48711126ce0dc309c3bb8f3a42b289b69724baa74"
+        "utf8_bytes": 4404,
+        "sha256": "3b6d9e957a4b9c9ca83db431bac588c113692df9138645b7a00b0650ef316aae"
       }
     },
     {
@@ -2404,11 +2404,11 @@
       "file": "julia_comparison/library_comparisons/shared_dependencies.lmx",
       "layer": "implementation",
       "metrics": {
-        "characters": 15256,
-        "characters_with_whitespace": 22897,
+        "characters": 15209,
+        "characters_with_whitespace": 22850,
         "nonblank_lines": 802,
-        "utf8_bytes": 22950,
-        "sha256": "f1dba02e4d31c5d99f219fd31fac76e6b1bf8325b45605e9f5bdc0d09bbf0934"
+        "utf8_bytes": 22903,
+        "sha256": "d8b019ef4cf0a70e4ab679f3f73f079750f2ff016518e8d47fcdb098fff3d8f7"
       }
     },
     {
@@ -2712,11 +2712,11 @@
       "file": "julia_comparison/source/lmx/J01.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 111,
-        "characters_with_whitespace": 163,
+        "characters": 109,
+        "characters_with_whitespace": 161,
         "nonblank_lines": 8,
-        "utf8_bytes": 163,
-        "sha256": "ece57442600c2f4209b4b96c26bb7ccbfae0bd7161892ac408cda028bdb61cc9"
+        "utf8_bytes": 161,
+        "sha256": "50284a1353b2159e278684426a8498f3c577aea5c13cf3fa1b88d990a0094596"
       },
       "compared_styles": [
         {
@@ -2730,11 +2730,11 @@
       "file": "julia_comparison/source/lmx/J02.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 84,
-        "characters_with_whitespace": 136,
+        "characters": 82,
+        "characters_with_whitespace": 134,
         "nonblank_lines": 8,
-        "utf8_bytes": 136,
-        "sha256": "1ad2ca3056c224d44fd5aeaaa5a04b070f4cd6a4c1add130d515059c2e76ef65"
+        "utf8_bytes": 134,
+        "sha256": "bde9be24a2048ddbfdce49ea4c0b28baab4fd7806167caaef0f06abc6a033133"
       },
       "compared_styles": [
         {
@@ -2766,11 +2766,11 @@
       "file": "julia_comparison/source/lmx/J04.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 87,
-        "characters_with_whitespace": 132,
+        "characters": 86,
+        "characters_with_whitespace": 131,
         "nonblank_lines": 7,
-        "utf8_bytes": 132,
-        "sha256": "a4818f3511275332e50c738d2cd24ac892bf0b620980f633e0790d9e6635866a"
+        "utf8_bytes": 131,
+        "sha256": "f2d272215881eae4057594ca9b7514b136f61688fc83936b92717e280ff254d1"
       },
       "compared_styles": [
         {
@@ -2806,7 +2806,7 @@
         "characters_with_whitespace": 156,
         "nonblank_lines": 6,
         "utf8_bytes": 156,
-        "sha256": "def0d8f944366473b3bc8b59987f212728216687776d12c554c6241065fcc2c0"
+        "sha256": "e713f3e34c243bcdb35a014a00c33f2f94e17a66ce9deb5ee534986e7def4b0a"
       },
       "compared_styles": [
         {
@@ -2824,7 +2824,7 @@
         "characters_with_whitespace": 352,
         "nonblank_lines": 16,
         "utf8_bytes": 352,
-        "sha256": "1329661215e0dccfe8fc952bbf6a3a7c87b0ca04e375af7da14dafa3856b0478"
+        "sha256": "de56151bc107168afccfb8b1f2de67f0e0d8323a7fced1cc15311160ab19afd0"
       },
       "compared_styles": [
         {
@@ -2842,7 +2842,7 @@
         "characters_with_whitespace": 292,
         "nonblank_lines": 12,
         "utf8_bytes": 292,
-        "sha256": "c45fa349abb1ca40a4534ebb5900751b890e5a7d8f99e4b7522e7f1c9729600b"
+        "sha256": "1ea9248d1f0810d29ae216fe7efc62c71ede20bd43b41974bd49f633f7b9c2e0"
       },
       "compared_styles": [
         {
@@ -2860,7 +2860,7 @@
         "characters_with_whitespace": 358,
         "nonblank_lines": 16,
         "utf8_bytes": 358,
-        "sha256": "608d3ef6c4f63e16ba1b8fbe24f09fb5fd9b884139586e4a0eb9a71eefcae1c4"
+        "sha256": "4b8b22607f519f17f697840a16618e56839b68f44b99a03c83963a1cc98b4d7a"
       },
       "compared_styles": [
         {
@@ -2878,7 +2878,7 @@
         "characters_with_whitespace": 326,
         "nonblank_lines": 11,
         "utf8_bytes": 326,
-        "sha256": "0a4e90c6ac2562d8c2850d549cc184bfb12b5c19b0efe979ebe3d759a847a13a"
+        "sha256": "4a2fc08e5d21ecc2f5482110e9d52b74bc45c2ee90a62b6654d40f6c50288fe4"
       },
       "compared_styles": [
         {
@@ -2896,7 +2896,7 @@
         "characters_with_whitespace": 390,
         "nonblank_lines": 16,
         "utf8_bytes": 390,
-        "sha256": "3ab67164a38f467daecf643543ba6655d1fdd81b471ecb53f49be91cb0f69d7b"
+        "sha256": "493a7fc95ec2154a7f4cb4b91d709d0966cee416b85995664b0257025578a58b"
       },
       "compared_styles": [
         {
@@ -2914,7 +2914,7 @@
         "characters_with_whitespace": 235,
         "nonblank_lines": 11,
         "utf8_bytes": 235,
-        "sha256": "5ae9be9a770201a6d8b39220b99c1c58713a54cc200f9a2130f1889ea476737c"
+        "sha256": "8a92647c886ce27af2c2d23f6569fd58f1f76e04a013526d43160c7ac3b22bb7"
       },
       "compared_styles": [
         {
@@ -2932,7 +2932,7 @@
         "characters_with_whitespace": 373,
         "nonblank_lines": 14,
         "utf8_bytes": 373,
-        "sha256": "81e43d50be20b084c4507b91bb9adf1bb41ecde647dc8b383aa2eb6e1349c81a"
+        "sha256": "a9cebedb9556d4bfbc8b2f8d66dc8e55d8cd876168748a11cd6daa403cce3846"
       },
       "compared_styles": [
         {
@@ -2950,7 +2950,7 @@
         "characters_with_whitespace": 483,
         "nonblank_lines": 16,
         "utf8_bytes": 483,
-        "sha256": "34c9fb66e25472c897016b2c4c168874bbffb9fdb6e8b7f21127fc6d9f029a82"
+        "sha256": "66282edb18c03c9477d750665d7ac57fc309b6e028f6339a141f1013d5e7f2ec"
       },
       "compared_styles": [
         {
@@ -2968,7 +2968,7 @@
         "characters_with_whitespace": 276,
         "nonblank_lines": 13,
         "utf8_bytes": 276,
-        "sha256": "69b6008039af0ede60c0603054898180317bcf41f844e5b13f0d4dee562b9fbf"
+        "sha256": "3341e4e09eebb0eae90a316030828210b07ed9aae028ca98460393cc280ed812"
       },
       "compared_styles": [
         {
@@ -3000,11 +3000,11 @@
       "file": "julia_comparison/source/lmx/J17.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 193,
-        "characters_with_whitespace": 295,
+        "characters": 192,
+        "characters_with_whitespace": 294,
         "nonblank_lines": 12,
-        "utf8_bytes": 295,
-        "sha256": "7f523c38d4e85394833a011f3547459f5cb890676c7f3bc66db7fa45f9b96c66"
+        "utf8_bytes": 294,
+        "sha256": "869dbd1652f39e871c73e93c7f775ca3c3e18151d9be765551a301d31b9c56f9"
       },
       "compared_styles": [
         {
@@ -3018,11 +3018,11 @@
       "file": "julia_comparison/source/lmx/J18.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 109,
-        "characters_with_whitespace": 168,
+        "characters": 106,
+        "characters_with_whitespace": 165,
         "nonblank_lines": 9,
-        "utf8_bytes": 168,
-        "sha256": "1bc5bbcc5bb63c76923f1ea9636a8cbcd8cc566654628024661c7285bbf59a63"
+        "utf8_bytes": 165,
+        "sha256": "fd39884ff918f941a38b39e23ccbe3c269d873c00ff564cc0b51b4d97ca0e8ff"
       },
       "compared_styles": [
         {
@@ -3040,7 +3040,7 @@
         "characters_with_whitespace": 419,
         "nonblank_lines": 14,
         "utf8_bytes": 419,
-        "sha256": "979d92a3adb79dfd8c40e308544f5fcb6f661d915008cbd2923540b586d0e3f0"
+        "sha256": "017314b22421b6d368fd77cc00f67271dd44a5d386598457e7c3cc843404e820"
       },
       "compared_styles": [
         {
@@ -3054,11 +3054,11 @@
       "file": "julia_comparison/source/lmx/J20.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 294,
-        "characters_with_whitespace": 432,
+        "characters": 292,
+        "characters_with_whitespace": 430,
         "nonblank_lines": 17,
-        "utf8_bytes": 432,
-        "sha256": "c2ae57d6a4841b483d902a89e5b03a37c006d3414ff4a7411c633458e94a648e"
+        "utf8_bytes": 430,
+        "sha256": "702a3c2b639869d6b2b615fe5538624a4de8786dfd7f1db72b2bf00bfd96773a"
       },
       "compared_styles": [
         {
@@ -3090,11 +3090,11 @@
       "file": "julia_comparison/source/lmx/J22.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 157,
-        "characters_with_whitespace": 215,
+        "characters": 156,
+        "characters_with_whitespace": 214,
         "nonblank_lines": 7,
-        "utf8_bytes": 215,
-        "sha256": "3d58b335097ec3d83f26b7c5b5b1496d701c777ba958ef7997c2b6c5ebab4d41"
+        "utf8_bytes": 214,
+        "sha256": "6620d9d99aa3b07c0cf2552a01b9cf9b517d07890cbb670a5d61b7ef3ab72c7e"
       },
       "compared_styles": [
         {
@@ -3130,7 +3130,7 @@
         "characters_with_whitespace": 555,
         "nonblank_lines": 22,
         "utf8_bytes": 555,
-        "sha256": "6eff57f6307cafa045eb311828cc4ae87dd3d5d5cffe40b6e74c861f6cc65ce6"
+        "sha256": "bbf403458d11eb68d4658a088e16a0cefddc3270fb83b269ae12bfbca66394b6"
       },
       "compared_styles": [
         {
@@ -3148,7 +3148,7 @@
         "characters_with_whitespace": 295,
         "nonblank_lines": 10,
         "utf8_bytes": 295,
-        "sha256": "4f3b860b4d3e790e02b388fd0d551b7fc7eb0875cf759678c4e447ed06c89d3f"
+        "sha256": "8e6a627df46320b7fa857e39fc3f096de70e34df1d3b7e0c4e7f17dc244a7b04"
       },
       "compared_styles": [
         {
@@ -3202,7 +3202,7 @@
         "characters_with_whitespace": 608,
         "nonblank_lines": 20,
         "utf8_bytes": 608,
-        "sha256": "2bee05f68fce3cdbadb07c056601973e3227440562e0e846861e9efb498fd9c4"
+        "sha256": "ada161b58190d3f8a51404ef6fa3207c8866933d26471125459b51221ffafd3e"
       },
       "compared_styles": [
         {
@@ -3216,11 +3216,11 @@
       "file": "julia_comparison/source/lmx/procedural/J02.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 375,
-        "characters_with_whitespace": 521,
+        "characters": 372,
+        "characters_with_whitespace": 518,
         "nonblank_lines": 15,
-        "utf8_bytes": 521,
-        "sha256": "4f453d0fb4aceaf485493e0e489c52e2895419d1e62b3bc853976b601908b2d6"
+        "utf8_bytes": 518,
+        "sha256": "41a11114ee8e9e6e2bfea1c6211251249be6b5282f5a87363681422c0b9d4216"
       },
       "compared_styles": [
         {
@@ -3234,11 +3234,11 @@
       "file": "julia_comparison/source/lmx/procedural/J03.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 490,
-        "characters_with_whitespace": 751,
+        "characters": 485,
+        "characters_with_whitespace": 746,
         "nonblank_lines": 21,
-        "utf8_bytes": 751,
-        "sha256": "eaefe6011fc9e68e5a01ca85498e7e2ac4822d66c52ac4d78db34a0433640ef2"
+        "utf8_bytes": 746,
+        "sha256": "6865d0c0ecae950ee09cb3ab5a251fc2490542975599b6c05b4bc67ec8b2a31a"
       },
       "compared_styles": [
         {
@@ -3252,11 +3252,11 @@
       "file": "julia_comparison/source/lmx/procedural/J04.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 364,
-        "characters_with_whitespace": 534,
+        "characters": 362,
+        "characters_with_whitespace": 532,
         "nonblank_lines": 16,
-        "utf8_bytes": 534,
-        "sha256": "36342037b3388cf9dc30353af203090a1185ad83560258d2b01f051d4422614b"
+        "utf8_bytes": 532,
+        "sha256": "6f374435d5041a4e1c097564e6060c35be6cefd860e043bbabbc717499305dfd"
       },
       "compared_styles": [
         {
@@ -3292,7 +3292,7 @@
         "characters_with_whitespace": 473,
         "nonblank_lines": 17,
         "utf8_bytes": 473,
-        "sha256": "67f5bd39b1255094995f18a4845c80c28fe8c0f9954122f930ab1057c7e16a13"
+        "sha256": "9cad11e51f982b290b38420a8400190d321902d149d87bd08a8f9c12bdc9c3ca"
       },
       "compared_styles": [
         {
@@ -3328,7 +3328,7 @@
         "characters_with_whitespace": 413,
         "nonblank_lines": 17,
         "utf8_bytes": 413,
-        "sha256": "f9d2ee7d900e3b5b6dcff2383cddbb1e37d84046c6e013dd4b341d9a7af5ec14"
+        "sha256": "7ac09d23308f92869b759ae86f409ae9cb1e3c4b9cc54be1765957ab53d51ee6"
       },
       "compared_styles": [
         {
@@ -3364,7 +3364,7 @@
         "characters_with_whitespace": 489,
         "nonblank_lines": 17,
         "utf8_bytes": 489,
-        "sha256": "7a9e610243c1c79890fd8f8aeefa6c41e20c230b943550c623cdf076e5554953"
+        "sha256": "315d786d281e6a3a82be28f557ebaec997f553d7c6d4903b69f62787ea248adb"
       },
       "compared_styles": [
         {
@@ -3382,7 +3382,7 @@
         "characters_with_whitespace": 624,
         "nonblank_lines": 21,
         "utf8_bytes": 624,
-        "sha256": "ebb785c544fe656a23d4601fe661375f92d0116afa16b25b067e1b8fc66b4e24"
+        "sha256": "5d93cedf1f7ba6c8651bf01937b137a0fbb72d823c0d699e95e1d574c98f5332"
       },
       "compared_styles": [
         {
@@ -3396,11 +3396,11 @@
       "file": "julia_comparison/source/lmx/procedural/J12.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 415,
-        "characters_with_whitespace": 821,
+        "characters": 414,
+        "characters_with_whitespace": 820,
         "nonblank_lines": 25,
-        "utf8_bytes": 821,
-        "sha256": "e4051f0aa28da01cd1a0019756c4aefc92b1806cb5da218f4b6b6934d48f0137"
+        "utf8_bytes": 820,
+        "sha256": "c202cf66475478f3829e2306bafcb40b60ebfb5c50cdaaad1d4bf983a4aaf8e8"
       },
       "compared_styles": [
         {
@@ -3486,11 +3486,11 @@
       "file": "julia_comparison/source/lmx/procedural/J17.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 746,
-        "characters_with_whitespace": 1108,
+        "characters": 740,
+        "characters_with_whitespace": 1102,
         "nonblank_lines": 31,
-        "utf8_bytes": 1108,
-        "sha256": "5ff08b51903a3aa253f5526e1970356e5c464a249da510be2a4a70f0bbeae568"
+        "utf8_bytes": 1102,
+        "sha256": "8259d6058e2a0627bf15b991ac1729fe9a7587a1476b7884b890bb88ad605427"
       },
       "compared_styles": [
         {
@@ -3504,11 +3504,11 @@
       "file": "julia_comparison/source/lmx/procedural/J18.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 1014,
-        "characters_with_whitespace": 1504,
+        "characters": 1005,
+        "characters_with_whitespace": 1495,
         "nonblank_lines": 38,
-        "utf8_bytes": 1504,
-        "sha256": "5b2b913842838f7c81a37533250891f734880398961b6de6e41cd7f4bf88fe64"
+        "utf8_bytes": 1495,
+        "sha256": "27dcfca79dff496391373ba4f81d7599572237b7f0b0ce403c97b3825b4f5923"
       },
       "compared_styles": [
         {
@@ -3522,11 +3522,11 @@
       "file": "julia_comparison/source/lmx/procedural/J19.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 527,
-        "characters_with_whitespace": 907,
+        "characters": 522,
+        "characters_with_whitespace": 902,
         "nonblank_lines": 30,
-        "utf8_bytes": 907,
-        "sha256": "ef0b7a130b553659a436817007a0dd81f450bbb95d0b040e949c2f53808bdcfc"
+        "utf8_bytes": 902,
+        "sha256": "82b38ca4d4fd2096e0d3ac5eb13893a35d1ee3617a8f03317a3f6ede689592ed"
       },
       "compared_styles": [
         {
@@ -3540,11 +3540,11 @@
       "file": "julia_comparison/source/lmx/procedural/J20.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 574,
-        "characters_with_whitespace": 912,
+        "characters": 568,
+        "characters_with_whitespace": 906,
         "nonblank_lines": 25,
-        "utf8_bytes": 912,
-        "sha256": "6e2fe7894c34c1ee14be87fd8683ca03cfaebbe8054f81daf01a196e24ef78fe"
+        "utf8_bytes": 906,
+        "sha256": "691c4e5c907f10d8b620dc2863c0062d039b9799baaef426df0c6f5eee42ad29"
       },
       "compared_styles": [
         {
@@ -3558,11 +3558,11 @@
       "file": "julia_comparison/source/lmx/procedural/J21.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 876,
-        "characters_with_whitespace": 1497,
+        "characters": 867,
+        "characters_with_whitespace": 1488,
         "nonblank_lines": 44,
-        "utf8_bytes": 1497,
-        "sha256": "e137a5ef72039708e4d91057da2799f0b361ff6bd4a5b7a93bfcb8d322199963"
+        "utf8_bytes": 1488,
+        "sha256": "24a61a97f36dad41d77cb003fb779ba5dd3ff4962c9bb965095d63b8a7a25bbd"
       },
       "compared_styles": [
         {
@@ -3576,11 +3576,11 @@
       "file": "julia_comparison/source/lmx/procedural/J22.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 318,
-        "characters_with_whitespace": 556,
+        "characters": 317,
+        "characters_with_whitespace": 555,
         "nonblank_lines": 19,
-        "utf8_bytes": 556,
-        "sha256": "edc0f168966e03ea9220a9d87383468b9d1f2dd103a3ee8b640ae7ac35281afc"
+        "utf8_bytes": 555,
+        "sha256": "305a480b6d706c21afb4589859a8bf93c11ec3d715001b1d55d0827db39e3f86"
       },
       "compared_styles": [
         {
@@ -3594,11 +3594,11 @@
       "file": "julia_comparison/source/lmx/procedural/J23.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 735,
-        "characters_with_whitespace": 1233,
+        "characters": 730,
+        "characters_with_whitespace": 1228,
         "nonblank_lines": 38,
-        "utf8_bytes": 1233,
-        "sha256": "f864b72414cf633df11420d2e964315d069462c379746fe624c0e51af9718cec"
+        "utf8_bytes": 1228,
+        "sha256": "2a56a388e91d74d2961bc053dbcbf95f21d7f0b632a7500e4de6e10d54b0f5fd"
       },
       "compared_styles": [
         {
@@ -3616,7 +3616,7 @@
         "characters_with_whitespace": 459,
         "nonblank_lines": 17,
         "utf8_bytes": 459,
-        "sha256": "90f80826f840a22464caaf2c9fac3045d89e23efcfb07edc9b58350b8d843e20"
+        "sha256": "735261c32b31b8fd3009c1f07438426a8f4b7638e69e7d5e36b5a20822a3876e"
       },
       "compared_styles": [
         {
@@ -3630,11 +3630,11 @@
       "file": "julia_comparison/source/lmx/procedural/J25.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 333,
-        "characters_with_whitespace": 546,
+        "characters": 332,
+        "characters_with_whitespace": 545,
         "nonblank_lines": 20,
-        "utf8_bytes": 546,
-        "sha256": "fb8829bf9dcd7b34e7ebb34bcd5f5ef2b363d370f97aee7dd25dc05d4cc54958"
+        "utf8_bytes": 545,
+        "sha256": "be98e04b04eb1f1cac7c9fa02c2abace5aed3f8435061ef94048cd7d3a55a778"
       },
       "compared_styles": [
         {
@@ -3648,11 +3648,11 @@
       "file": "julia_comparison/source/lmx/procedural/J26.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 404,
-        "characters_with_whitespace": 677,
+        "characters": 403,
+        "characters_with_whitespace": 676,
         "nonblank_lines": 25,
-        "utf8_bytes": 677,
-        "sha256": "e7261f2c10224595282e956b1099050599d45b983375c77f1f702694368f1bf0"
+        "utf8_bytes": 676,
+        "sha256": "e70eecd7d28e31ddf5d9957792e6cdb9d6d216578272d4ee970121a567ee8605"
       },
       "compared_styles": [
         {
@@ -3666,11 +3666,11 @@
       "file": "julia_comparison/source/lmx/procedural/J27.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 242,
-        "characters_with_whitespace": 438,
+        "characters": 241,
+        "characters_with_whitespace": 437,
         "nonblank_lines": 18,
-        "utf8_bytes": 438,
-        "sha256": "95b6c9bb2e224c9f6336f79efa55cda12fa1fef5bf1e25ecb5d9621f322f5194"
+        "utf8_bytes": 437,
+        "sha256": "0dfa97f986d32e0f40f439531ee58876b6a17e5844c24f7692dc9491546e9134"
       },
       "compared_styles": [
         {
@@ -3838,11 +3838,11 @@
       "file": "libraries/lmx/ProceduralCapture.lm3",
       "layer": "implementation",
       "metrics": {
-        "characters": 282,
-        "characters_with_whitespace": 426,
+        "characters": 281,
+        "characters_with_whitespace": 425,
         "nonblank_lines": 18,
-        "utf8_bytes": 426,
-        "sha256": "05563ffbb677f64786487e6508233caebc4e9ed02052e919e31249092d8219e1"
+        "utf8_bytes": 425,
+        "sha256": "61d507358123613c5c5456d875b415f052762e59712150bdb953135be2e21810"
       }
     },
     {
@@ -3864,95 +3864,95 @@
         "characters_with_whitespace": 361,
         "nonblank_lines": 14,
         "utf8_bytes": 361,
-        "sha256": "3400d1e62b80a11405d303925a52ab80f6391f3bba2030cea93a97df397ba683"
+        "sha256": "a128f4e712002dcfe27110edd6ec914df18678816cdeb4e5db123c3fbb160bff"
       }
     },
     {
       "file": "perl_comparison/library_comparisons/shared_dependencies.lmx",
       "layer": "implementation",
       "metrics": {
-        "characters": 32723,
-        "characters_with_whitespace": 49605,
+        "characters": 32604,
+        "characters_with_whitespace": 49486,
         "nonblank_lines": 1647,
-        "utf8_bytes": 49658,
-        "sha256": "e5744fb0cd8b4b13db66201981be24dfb80b81d11ac3ecc93da50d8d8194409d"
+        "utf8_bytes": 49539,
+        "sha256": "93efc0148be472ccc8b08b0eddeffacf4240a5345340faaa9c678c5138fee1a1"
       }
     },
     {
       "file": "perl_comparison/library_comparisons/source/lmx/PI01.lmx",
       "layer": "implementation",
       "metrics": {
-        "characters": 2957,
-        "characters_with_whitespace": 4729,
+        "characters": 2939,
+        "characters_with_whitespace": 4711,
         "nonblank_lines": 160,
-        "utf8_bytes": 4729,
-        "sha256": "6bebacbe8d03d5991a5662c8859c2e7352d722af205a8c06754bbd314c416758"
+        "utf8_bytes": 4711,
+        "sha256": "0012506139d091fe634fdb1ea5e7ee351699d259b361350d2f5039a5f6893966"
       }
     },
     {
       "file": "perl_comparison/library_comparisons/source/lmx/PI02.lmx",
       "layer": "implementation",
       "metrics": {
-        "characters": 3405,
-        "characters_with_whitespace": 5079,
+        "characters": 3380,
+        "characters_with_whitespace": 5054,
         "nonblank_lines": 137,
-        "utf8_bytes": 5079,
-        "sha256": "28c6ce5159393c040fa184e0c2441e664207a33d85bf8323c15e85141027b6fe"
+        "utf8_bytes": 5054,
+        "sha256": "806fb13d3291aa44330dbf5901d3d640082ee9b07d3895e6c37712f7796a28d0"
       }
     },
     {
       "file": "perl_comparison/library_comparisons/source/lmx/PI03.lmx",
       "layer": "implementation",
       "metrics": {
-        "characters": 1621,
-        "characters_with_whitespace": 3122,
+        "characters": 1603,
+        "characters_with_whitespace": 3104,
         "nonblank_lines": 89,
-        "utf8_bytes": 3122,
-        "sha256": "37185653502b4516aefaa6d23755ca9a9d605f3b2133de52d3a0c95d3c6e26de"
+        "utf8_bytes": 3104,
+        "sha256": "2aa71aaaa1ab117af02a8e8c9b5ab7d1f2f9706a45678491cb90758ab795303d"
       }
     },
     {
       "file": "perl_comparison/library_comparisons/source/lmx/PI04.lmx",
       "layer": "implementation",
       "metrics": {
-        "characters": 748,
-        "characters_with_whitespace": 1305,
+        "characters": 742,
+        "characters_with_whitespace": 1299,
         "nonblank_lines": 42,
-        "utf8_bytes": 1305,
-        "sha256": "82bd39baeaf6d6e2ed607db6216e21511bbf4276a3eed15e95ce6788481f6f5e"
+        "utf8_bytes": 1299,
+        "sha256": "3b8e4745173be1cde59bc972553eb790aa3cd9ec478b1408b412c05799617350"
       }
     },
     {
       "file": "perl_comparison/library_comparisons/source/lmx/PI05.lmx",
       "layer": "implementation",
       "metrics": {
-        "characters": 71,
-        "characters_with_whitespace": 106,
+        "characters": 70,
+        "characters_with_whitespace": 105,
         "nonblank_lines": 6,
-        "utf8_bytes": 106,
-        "sha256": "4ed27df02fe433d37390af11adba8b6211a78882f8407bc15630ee82a3da4209"
+        "utf8_bytes": 105,
+        "sha256": "2f2c6200e00b32e42ead70e0c3ef6ff45b6af8ef880120aee31207c591a8b299"
       }
     },
     {
       "file": "perl_comparison/library_comparisons/source/lmx/PI06.lmx",
       "layer": "implementation",
       "metrics": {
-        "characters": 404,
-        "characters_with_whitespace": 563,
+        "characters": 401,
+        "characters_with_whitespace": 560,
         "nonblank_lines": 18,
-        "utf8_bytes": 563,
-        "sha256": "da47de8297b35ee33dacdc5b78131e96ec696d9966e49282bc0f2b17111756b9"
+        "utf8_bytes": 560,
+        "sha256": "4358e1157cd379ff1da5aca4d8f93ab7bc03274b521976994aad14d2bd69ab6d"
       }
     },
     {
       "file": "perl_comparison/library_comparisons/source/lmx/PI07.lmx",
       "layer": "implementation",
       "metrics": {
-        "characters": 8546,
-        "characters_with_whitespace": 12275,
+        "characters": 8517,
+        "characters_with_whitespace": 12246,
         "nonblank_lines": 371,
-        "utf8_bytes": 12275,
-        "sha256": "c35e8b3519e0efe64afea2f0eacac3eb751dd68c40a228e7c9064db8efa030b2"
+        "utf8_bytes": 12246,
+        "sha256": "eaac97a92bcd16091672f370709dfa620da8d3e78c02d7a9b5aaff3041dcab29"
       }
     },
     {
@@ -4058,7 +4058,7 @@
         "characters_with_whitespace": 205,
         "nonblank_lines": 7,
         "utf8_bytes": 205,
-        "sha256": "723340b1a22505072942e2d37f63c7618392644d1ecc6f7233787ff499e28a3e"
+        "sha256": "c175fa667cfca12e4c555c0b301a0ad9b306b1886fe38ea938ce5169f7dc0405"
       },
       "compared_styles": [
         {
@@ -4094,7 +4094,7 @@
         "characters_with_whitespace": 177,
         "nonblank_lines": 7,
         "utf8_bytes": 177,
-        "sha256": "0d930fa2cbd26deca19c3d20d561669f2c544861a023c0d2ab69194f1d4b3aae"
+        "sha256": "42ddb9db0894107ec155593883c7cd7732e00b8de950598a97599e4b7427c551"
       },
       "compared_styles": [
         {
@@ -4112,7 +4112,7 @@
         "characters_with_whitespace": 352,
         "nonblank_lines": 13,
         "utf8_bytes": 352,
-        "sha256": "cf7d6b0f624485e273743fee80ee6cba2413195fc323da552630325fb67ef4b2"
+        "sha256": "7f0c54e7bc3e874d6a9ba50dc7b930099fb0fa782909a2b14a70b92d77f5ca78"
       },
       "compared_styles": [
         {
@@ -4126,11 +4126,11 @@
       "file": "perl_comparison/source/lmx/P06.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 134,
-        "characters_with_whitespace": 187,
+        "characters": 132,
+        "characters_with_whitespace": 185,
         "nonblank_lines": 8,
-        "utf8_bytes": 187,
-        "sha256": "aa7919cec55e934618bd258b341433138950c25d98bfe0b5e7bdbf30764408d9"
+        "utf8_bytes": 185,
+        "sha256": "001e3c373c7c3ebf2e5ebb679a4d72e8987d22be1ade8fe2e30ba780608afb81"
       },
       "compared_styles": [
         {
@@ -4144,11 +4144,11 @@
       "file": "perl_comparison/source/lmx/P07.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 139,
-        "characters_with_whitespace": 210,
+        "characters": 136,
+        "characters_with_whitespace": 207,
         "nonblank_lines": 10,
-        "utf8_bytes": 210,
-        "sha256": "ac1024cea1e9254df904555b7ea63b58dc18a591cdb8afaaab98be4c0947b1db"
+        "utf8_bytes": 207,
+        "sha256": "fe27550142bf6d66c53a79ebe2fe55a4d6a496bd5bbc89414007fa393e1c77fa"
       },
       "compared_styles": [
         {
@@ -4166,7 +4166,7 @@
         "characters_with_whitespace": 495,
         "nonblank_lines": 19,
         "utf8_bytes": 495,
-        "sha256": "3e5e4ad238cc8efded3b6e9b026868b03092dd57e43538b34bb3e1c863030cf1"
+        "sha256": "af19a61e95b54bb1f7f7f71e5abf436aa35c0c0ebdaeea80775e0796ac9a244c"
       },
       "compared_styles": [
         {
@@ -4202,7 +4202,7 @@
         "characters_with_whitespace": 262,
         "nonblank_lines": 11,
         "utf8_bytes": 262,
-        "sha256": "98d7e7f7cb5123216c9a9eefbc4a3723a4a52a65b013380d681c7d96dde0a68d"
+        "sha256": "981c671c6657705e055f69e478f406a78ff3f7224e34a287216a08ccdcd9f6e8"
       },
       "compared_styles": [
         {
@@ -4220,7 +4220,7 @@
         "characters_with_whitespace": 329,
         "nonblank_lines": 16,
         "utf8_bytes": 329,
-        "sha256": "b032a9c53cb0fecf9570b3504e98ec2f66399851e0d47d5c1a1c597a92113700"
+        "sha256": "fd3f14327544cb37ed1f49445f2993d33388abec01aefb0a88326bfded0c9c45"
       },
       "compared_styles": [
         {
@@ -4234,11 +4234,11 @@
       "file": "perl_comparison/source/lmx/P12.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 110,
-        "characters_with_whitespace": 159,
+        "characters": 109,
+        "characters_with_whitespace": 158,
         "nonblank_lines": 7,
-        "utf8_bytes": 159,
-        "sha256": "1c2c1b40a9ce29bc1bb127e83855aebdf07125d67f10cf9c3364b2489577f6f8"
+        "utf8_bytes": 158,
+        "sha256": "1811b80cf5836c049a1c04562bf0ee332a8d8464869f6a8f6eda80d80d2c7bf7"
       },
       "compared_styles": [
         {
@@ -4257,11 +4257,11 @@
       "file": "perl_comparison/source/lmx/P13.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 108,
-        "characters_with_whitespace": 149,
+        "characters": 107,
+        "characters_with_whitespace": 148,
         "nonblank_lines": 6,
-        "utf8_bytes": 149,
-        "sha256": "0f3d09ecd4ccd2548f474d472146beb4d4764a53c99a675d9e2ef87c0db87142"
+        "utf8_bytes": 148,
+        "sha256": "7b942bd4555e44dca8d54204ea5082b2f37f8f57bf1856a3d292921de9edab41"
       },
       "compared_styles": [
         {
@@ -4279,7 +4279,7 @@
         "characters_with_whitespace": 353,
         "nonblank_lines": 13,
         "utf8_bytes": 353,
-        "sha256": "e128df09ac69d598f79bc8ce9124a8b12e323ff39f3b4fa6d4791e9fd864d74f"
+        "sha256": "cedc055e91fdedf47a6db8b1ca746bbe1c7cf417d7fab85d780b4c99d1aa19fa"
       },
       "compared_styles": [
         {
@@ -4297,7 +4297,7 @@
         "characters_with_whitespace": 462,
         "nonblank_lines": 13,
         "utf8_bytes": 462,
-        "sha256": "bbc63efccd6419735ca5771009e877dd9c7894dd3061002aeaf4dcbe1b17b829"
+        "sha256": "cbeecfcf7bd482ebc5cc8710a4d47abc9de2e0978d615d384b331a80ec588040"
       },
       "compared_styles": [
         {
@@ -4311,11 +4311,11 @@
       "file": "perl_comparison/source/lmx/P16.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 460,
-        "characters_with_whitespace": 579,
+        "characters": 458,
+        "characters_with_whitespace": 577,
         "nonblank_lines": 11,
-        "utf8_bytes": 579,
-        "sha256": "676c75c16e44c529b754042e85a900d93d6c84434e13240ffd2892e60248a062"
+        "utf8_bytes": 577,
+        "sha256": "053dfb2019fe30d3514d2f070bd34b1db3d1c1a089159e7ebcec935bf19b96f0"
       },
       "compared_styles": [
         {
@@ -4333,7 +4333,7 @@
         "characters_with_whitespace": 599,
         "nonblank_lines": 15,
         "utf8_bytes": 599,
-        "sha256": "8ef4b677683cfc6d3d919f02ddcc163952c144a93b372ccfc645a202252d7d7f"
+        "sha256": "06d7ff3d7f0a5b8b2c3d96f138207faa4d3ba383909b236e6ff64ef673827748"
       },
       "compared_styles": [
         {
@@ -4351,7 +4351,7 @@
         "characters_with_whitespace": 675,
         "nonblank_lines": 22,
         "utf8_bytes": 675,
-        "sha256": "bc9c740b3bb0b800216f8730005d4f4354706604c061d14400f6f413eea1416c"
+        "sha256": "eede7acc23e4b77718ea46b4565fb545781f5b9d9d71c0296eb18a93d61e666d"
       },
       "compared_styles": [
         {
@@ -4369,7 +4369,7 @@
         "characters_with_whitespace": 397,
         "nonblank_lines": 12,
         "utf8_bytes": 397,
-        "sha256": "7ac3ddc52620004f4dbd6825e744acb95f009dec8c4f954e45a870051f742788"
+        "sha256": "0a60872a5bdf9ce938a322876977f122d9d20fb1972ff263c296a34d290655ef"
       },
       "compared_styles": [
         {
@@ -4383,11 +4383,11 @@
       "file": "perl_comparison/source/lmx/P20.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 547,
-        "characters_with_whitespace": 692,
+        "characters": 546,
+        "characters_with_whitespace": 691,
         "nonblank_lines": 16,
-        "utf8_bytes": 692,
-        "sha256": "7a87ec96c58caa8ee9db388598d8e1240e78c24dc44123b58b6db5c9fb786b9e"
+        "utf8_bytes": 691,
+        "sha256": "8408b6231effa644356c860b0a4adf1f9d8f2c13ad6b24e4c5426f621a5dc3d5"
       },
       "compared_styles": [
         {
@@ -4401,11 +4401,11 @@
       "file": "perl_comparison/source/lmx/P21.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 133,
-        "characters_with_whitespace": 174,
+        "characters": 131,
+        "characters_with_whitespace": 172,
         "nonblank_lines": 6,
-        "utf8_bytes": 174,
-        "sha256": "e256dca8e8de4602277c8d3382693555d35860b1fbd30acaf40f54a65bc71fdb"
+        "utf8_bytes": 172,
+        "sha256": "6e5ea9b9e033455dbab5d09ef4a4a1f047128b5d9eee19ee997b349036930742"
       },
       "compared_styles": [
         {
@@ -4423,7 +4423,7 @@
         "characters_with_whitespace": 438,
         "nonblank_lines": 16,
         "utf8_bytes": 438,
-        "sha256": "cd5d333b37ae4e76dcd540ec9210c762e65f609d1f9e69e0ec646e73922e48af"
+        "sha256": "c616b26b75d2874c53451550272504ff5f10070ca0e5c2718f80032b546f1b16"
       },
       "compared_styles": [
         {
@@ -4441,7 +4441,7 @@
         "characters_with_whitespace": 447,
         "nonblank_lines": 19,
         "utf8_bytes": 447,
-        "sha256": "e2ceb13c13cc5b2c7ee8833791f6fa62a39ed3b9da04c4636fee006dad42411e"
+        "sha256": "1002a49238b93d6b7e2ab755d70b5a68a19a904a96e0394057ececf35377f913"
       },
       "compared_styles": [
         {
@@ -4455,11 +4455,11 @@
       "file": "perl_comparison/source/lmx/P24.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 682,
-        "characters_with_whitespace": 1149,
+        "characters": 680,
+        "characters_with_whitespace": 1147,
         "nonblank_lines": 47,
-        "utf8_bytes": 1149,
-        "sha256": "a1e03683e9414055ddf9029b1c9a38445e5c740993e7bf59525b5765ce9c02dc"
+        "utf8_bytes": 1147,
+        "sha256": "86420189b31766eb32d81659d296a7d88d4d2ec34da83a2d39983c96ac6fbe4c"
       },
       "compared_styles": [
         {
@@ -4488,7 +4488,7 @@
         "characters_with_whitespace": 333,
         "nonblank_lines": 14,
         "utf8_bytes": 333,
-        "sha256": "835313d8be8dd1164c48a82c3b9a6ee6d2c71babc8184c6e283e81f3d5bbb9a6"
+        "sha256": "54da809042bc96dc1e11864f42f8ed0541a33c3db15e71fa4b78714377795e5c"
       },
       "compared_styles": [
         {
@@ -4506,7 +4506,7 @@
         "characters_with_whitespace": 399,
         "nonblank_lines": 14,
         "utf8_bytes": 399,
-        "sha256": "b093110c18cfcce823e7f5b8ba81dd9a91f2e618dd5efffa449962974ef93f4d"
+        "sha256": "65041b7dec05df39a58325cfddf6ed9d552c3c54e400b76d6436775c432f74a5"
       },
       "compared_styles": [
         {
@@ -4542,7 +4542,7 @@
         "characters_with_whitespace": 399,
         "nonblank_lines": 15,
         "utf8_bytes": 399,
-        "sha256": "129662e20f22f06fbe6315aac44fd7125d8a11e2a70025554b7ed0cc6c3f35b3"
+        "sha256": "3f46352b65582eb0e0b522c33a576f273f45e8cfe81458bdbc9e5176746c8362"
       },
       "compared_styles": [
         {
@@ -4574,11 +4574,11 @@
       "file": "perl_comparison/source/lmx/procedural/P06.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 521,
-        "characters_with_whitespace": 699,
+        "characters": 519,
+        "characters_with_whitespace": 697,
         "nonblank_lines": 21,
-        "utf8_bytes": 699,
-        "sha256": "6db70867a276911217b5d05136c7a9b6fce237e8ed6ef13dd47c177cad81c089"
+        "utf8_bytes": 697,
+        "sha256": "b61ed8d1b82dca651799c02cbdf7eae429c4d14ff0f9fefe6049b499852623c0"
       },
       "compared_styles": [
         {
@@ -4592,11 +4592,11 @@
       "file": "perl_comparison/source/lmx/procedural/P07.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 1037,
-        "characters_with_whitespace": 1528,
+        "characters": 1028,
+        "characters_with_whitespace": 1519,
         "nonblank_lines": 38,
-        "utf8_bytes": 1528,
-        "sha256": "05e037c4593e47336cd994128458caab01f48255e53f34a04216068f8b2492f5"
+        "utf8_bytes": 1519,
+        "sha256": "2207c446efa4e9708f261fd687de07e9428d507603352c09d943d9b14a55adc6"
       },
       "compared_styles": [
         {
@@ -4610,11 +4610,11 @@
       "file": "perl_comparison/source/lmx/procedural/P08.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 709,
-        "characters_with_whitespace": 1165,
+        "characters": 702,
+        "characters_with_whitespace": 1158,
         "nonblank_lines": 34,
-        "utf8_bytes": 1165,
-        "sha256": "7d1735fc12032165d24addb295ad929b2ae702c9cb796d589e827cb216b3387e"
+        "utf8_bytes": 1158,
+        "sha256": "f0d54858e9632d734b9be5a1c37b92aec548ae235f966a7124d09b952e2f04cc"
       },
       "compared_styles": [
         {
@@ -4632,7 +4632,7 @@
         "characters_with_whitespace": 449,
         "nonblank_lines": 15,
         "utf8_bytes": 449,
-        "sha256": "b2501df734105bfc29601dc299290eae55ea03780a6e9c613a4c9e61c0c894c5"
+        "sha256": "3b1fd4cbb52063782637b86e5cf6ba167259bb7defaa4b381f33d4c0d3821645"
       },
       "compared_styles": [
         {
@@ -4650,7 +4650,7 @@
         "characters_with_whitespace": 526,
         "nonblank_lines": 18,
         "utf8_bytes": 526,
-        "sha256": "5ca78489fec55ee32dbb78ba94751956e8d9e0ef2b2ef5b70d6a702df5839632"
+        "sha256": "f6a4bd47e1acf2a16f7b6cf49dc7cde2b3c0b6c9bebeee1fd6ddfbd3ab474906"
       },
       "compared_styles": [
         {
@@ -4664,11 +4664,11 @@
       "file": "perl_comparison/source/lmx/procedural/P11.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 434,
-        "characters_with_whitespace": 717,
+        "characters": 432,
+        "characters_with_whitespace": 715,
         "nonblank_lines": 22,
-        "utf8_bytes": 717,
-        "sha256": "9a18ace752ebc7fc18b654ad88fd13091dd201154e7d93d50c46937d85539f1a"
+        "utf8_bytes": 715,
+        "sha256": "05d092b4a88f8db7c8002f29ddac72293818b331d3850ef9523095ad181d897e"
       },
       "compared_styles": [
         {
@@ -4682,11 +4682,11 @@
       "file": "perl_comparison/source/lmx/procedural/P13.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 840,
-        "characters_with_whitespace": 1379,
+        "characters": 835,
+        "characters_with_whitespace": 1374,
         "nonblank_lines": 41,
-        "utf8_bytes": 1379,
-        "sha256": "19cdb46ee01a9a1dec464a11970675ab83903db861c542e0836dfb067dedf4d2"
+        "utf8_bytes": 1374,
+        "sha256": "b04e222820e889f831dcf5a15af6071144c1cd87cfa9d2e26b7e4ef3361692e6"
       },
       "compared_styles": [
         {
@@ -4704,7 +4704,7 @@
         "characters_with_whitespace": 785,
         "nonblank_lines": 25,
         "utf8_bytes": 785,
-        "sha256": "aff28ced8fa1a25e23ca287d9171656a20cde3f5886e8808e5acabae53933d4f"
+        "sha256": "2356266dc7de62b3def9e1c80287e7cb174da6879139213a92609a53034507e5"
       },
       "compared_styles": [
         {
@@ -4718,11 +4718,11 @@
       "file": "perl_comparison/source/lmx/procedural/P15.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 583,
-        "characters_with_whitespace": 896,
+        "characters": 580,
+        "characters_with_whitespace": 893,
         "nonblank_lines": 27,
-        "utf8_bytes": 896,
-        "sha256": "b27aeb01d50b3a07beb1127ce96dc0f5d76aafa4cb2a8edc86ee13ff2fc9baaa"
+        "utf8_bytes": 893,
+        "sha256": "5c26b434369d7c61f89cdaa81cb81b873f249e49825d2f8bee59cfa5c2ddcb18"
       },
       "compared_styles": [
         {
@@ -4736,11 +4736,11 @@
       "file": "perl_comparison/source/lmx/procedural/P16.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 460,
-        "characters_with_whitespace": 811,
+        "characters": 459,
+        "characters_with_whitespace": 810,
         "nonblank_lines": 28,
-        "utf8_bytes": 811,
-        "sha256": "96a958b64728613409329486991f8d69d67e8e2bb43f5c998240328ff2200224"
+        "utf8_bytes": 810,
+        "sha256": "6f44693f4987b46fdb9e47e5bc8ca249718551e687bbc6f25748fd8735f84859"
       },
       "compared_styles": [
         {
@@ -4758,7 +4758,7 @@
         "characters_with_whitespace": 892,
         "nonblank_lines": 27,
         "utf8_bytes": 892,
-        "sha256": "0de0a1032ac0c902e9abb0a3eb25a5e3a3c23a365d6816d762a1ebc59e7467a6"
+        "sha256": "2c033d3f54189b4554bd4506293e50534080aeb3e6d668ab706ae31a00f5fde4"
       },
       "compared_styles": [
         {
@@ -4776,7 +4776,7 @@
         "characters_with_whitespace": 954,
         "nonblank_lines": 31,
         "utf8_bytes": 954,
-        "sha256": "9bf42df1cefdc6f4dc6df49e9572e5e872ede94fe0ef01843dc431a5d2e0340e"
+        "sha256": "52b99647bc52baf656a8c2d843a9be64319bebc6183d85c0b3c1b55690592a67"
       },
       "compared_styles": [
         {
@@ -4790,11 +4790,11 @@
       "file": "perl_comparison/source/lmx/procedural/P19.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 391,
-        "characters_with_whitespace": 755,
+        "characters": 389,
+        "characters_with_whitespace": 753,
         "nonblank_lines": 31,
-        "utf8_bytes": 755,
-        "sha256": "2f570f97d927a8676162be25ec32aeb85934a004673a42f5527543ec740e4484"
+        "utf8_bytes": 753,
+        "sha256": "319bfcb9a76d92fea8990c7e288a06a02b8361e26ac9e3eeb8ef027ad26c023e"
       },
       "compared_styles": [
         {
@@ -4808,11 +4808,11 @@
       "file": "perl_comparison/source/lmx/procedural/P20.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 638,
-        "characters_with_whitespace": 1113,
+        "characters": 637,
+        "characters_with_whitespace": 1112,
         "nonblank_lines": 35,
-        "utf8_bytes": 1113,
-        "sha256": "7693d9c29c95cf41aa449ae08bf72e6238b8d5094a5c035b456855e962208534"
+        "utf8_bytes": 1112,
+        "sha256": "122bea93041e00e4438da0cfc65f178a60e7def22f88a72047d94dcb3d6c93d7"
       },
       "compared_styles": [
         {
@@ -4830,7 +4830,7 @@
         "characters_with_whitespace": 554,
         "nonblank_lines": 21,
         "utf8_bytes": 554,
-        "sha256": "b3170b9e7a113ff55119bcee6df3e858421fe1c73afca720aba6d38a6b49850e"
+        "sha256": "b32817ba57a00aa92a2bbfa7b513d8d8146994777b470e4796b453c4ef01af6b"
       },
       "compared_styles": [
         {
@@ -4848,7 +4848,7 @@
         "characters_with_whitespace": 781,
         "nonblank_lines": 26,
         "utf8_bytes": 781,
-        "sha256": "ac7c62620468503f555b9e435b07f21eaca081eef3f83d40bf0636170b1dcc8b"
+        "sha256": "b1e444e997619fb9c15fb2e11fe24a97df9494da8972cb963f5657fe4ffb559e"
       },
       "compared_styles": [
         {
@@ -4866,7 +4866,7 @@
         "characters_with_whitespace": 659,
         "nonblank_lines": 25,
         "utf8_bytes": 659,
-        "sha256": "6dcc39a57fa1faad4f6e5099dedef956bc988fd13eb5a01f51ab24b875933f66"
+        "sha256": "7a2295e6465b2e83c6c8f7f688d548fdd833f6afd12852965ce4cbb2bc0771fd"
       },
       "compared_styles": [
         {
@@ -4880,11 +4880,11 @@
       "file": "perl_comparison/source/lmx/procedural/P24.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 803,
-        "characters_with_whitespace": 1323,
+        "characters": 801,
+        "characters_with_whitespace": 1321,
         "nonblank_lines": 54,
-        "utf8_bytes": 1323,
-        "sha256": "fc75977f5ff123c6c768f1cf23b6a65be97d0401620ac681ff442c6cc9e9d87a"
+        "utf8_bytes": 1321,
+        "sha256": "3ee9e71537f5731c5b1d9553802feba9751ace4d6407a6dac61048a2274e1c83"
       },
       "compared_styles": [
         {
@@ -5184,11 +5184,11 @@
       "file": "signatures/arrow_signatures.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 707,
-        "characters_with_whitespace": 886,
+        "characters": 705,
+        "characters_with_whitespace": 884,
         "nonblank_lines": 31,
-        "utf8_bytes": 886,
-        "sha256": "5e12690952ebe9c0a25862568dafff9e1e2e86a4e8af61affadf5d9937b7d3ee"
+        "utf8_bytes": 884,
+        "sha256": "745cb07607cbf8a26bf37579e5b0a8bb651e6cd9c0b13d8187787f314f771fef"
       }
     }
   ],

@@ -34,7 +34,7 @@ SOURCE = """Probe:
         uint64_t: second
         return: uint64_t
         measure:
-            return: guarded() + span\\between(first; clock\\read())
+            return: guarded() + span\\between(first, clock\\read())
         guarded:
             if: clock\\read() < first
                 return: 0U

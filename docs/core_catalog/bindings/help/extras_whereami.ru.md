@@ -4,16 +4,18 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_5f8b741ff264264e"></a>
 ## `wai_getExecutablePath`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `char *` | Параметр исходного C-объявления. |
-| `capacity` | `int` | Параметр исходного C-объявления. |
-| `dirname_length` | `int *` | Параметр исходного C-объявления. |
+| `out` | `@char` | — |
+| `capacity` | `int` | — |
+| `dirname_length` | `@int` | — |
 
 ```c
 int wai_getExecutablePath ( char * out , int capacity , int * dirname_length )
@@ -41,10 +43,10 @@ if (length > 0)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`wai_getExecutablePath`](../os.lm2#L5375):**
 
 ```lm2
-os\path\whereami\wai_getExecutablePath(out := input_out; capacity := input_capacity; dirname_length := input_dirname_length)
+os\path\whereami\wai_getExecutablePath(input_out input_capacity input_dirname_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -59,11 +61,11 @@ os\path\whereami\wai_getExecutablePath(out := input_out; capacity := input_capac
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `char *` | Параметр исходного C-объявления. |
-| `capacity` | `int` | Параметр исходного C-объявления. |
-| `dirname_length` | `int *` | Параметр исходного C-объявления. |
+| `out` | `@char` | — |
+| `capacity` | `int` | — |
+| `dirname_length` | `@int` | — |
 
 ```c
 int wai_getModulePath ( char * out , int capacity , int * dirname_length )
@@ -91,10 +93,10 @@ if (length > 0)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`wai_getModulePath`](../os.lm2#L5382):**
 
 ```lm2
-os\path\whereami\wai_getModulePath(out := input_out; capacity := input_capacity; dirname_length := input_dirname_length)
+os\path\whereami\wai_getModulePath(input_out input_capacity input_dirname_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

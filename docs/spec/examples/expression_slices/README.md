@@ -78,7 +78,7 @@ ConditionalReceiver:
     return: int
     run:
         throws: copy(@Unselected\fail\throws)
-        return: `?:`(0; Unselected\fail(); 42)
+        return: `?:`(0, Unselected\fail(), 42)
 ```
 
 ### 005_overlap_reverse.lm3

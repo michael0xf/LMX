@@ -44,7 +44,7 @@ C99Help_netsurf_extra_libcss:
             c.lmx_netsurf_extra_libcss_readonly_int_8569929f9f: a
             return: c.css_fixed
             run:
-                return: document\css\css_int_to_fixed(a := a)
+                return: document\css\css_int_to_fixed(a)
     ---
     Tests:
         []char: file "netsurf_extra_libcss.help.lm2"
@@ -58,7 +58,7 @@ C99Help_netsurf_extra_libcss:
             return: int
             check:
                 c.lmx_netsurf_extra_libcss_readonly_int_8569929f9f: input00_00 a
-                c.css_fixed: actual00 C99Help_netsurf_extra_libcss\Examples\usage\run(a := input00_00)
+                c.css_fixed: actual00 C99Help_netsurf_extra_libcss\Examples\usage\run(input00_00)
                 if: actual00 != (2048)
                     return: 0
                 return: 1

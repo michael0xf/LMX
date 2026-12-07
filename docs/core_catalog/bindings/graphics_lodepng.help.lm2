@@ -44,7 +44,7 @@ C99Help_graphics_lodepng:
             c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3: info
             return: unsigned
             run:
-                return: image\lodepng_get_bpp(info := info)
+                return: image\lodepng_get_bpp(info)
     ---
     Tests:
         []char: file "graphics_lodepng.help.lm2"
@@ -58,7 +58,7 @@ C99Help_graphics_lodepng:
             return: int
             check:
                 c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3: input00_00 info
-                unsigned: actual00 C99Help_graphics_lodepng\Examples\usage\run(info := input00_00)
+                unsigned: actual00 C99Help_graphics_lodepng\Examples\usage\run(input00_00)
                 if: actual00 != (32)
                     return: 0
                 return: 1

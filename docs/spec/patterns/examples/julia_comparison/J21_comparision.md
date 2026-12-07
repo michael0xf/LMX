@@ -43,7 +43,7 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 876 | 1497 | 44 |
+| LMX процедурный | 867 | 1488 | 44 |
 | LMX функциональный | 106 | 145 | 6 |
 | Julia | <span style="color:#176233"><u>83</u></span> | 98 | 4 |
 
@@ -63,7 +63,7 @@ Example:
         bigint: count 0
         int: i 0
         while: i < length(batches)
-            @: part FxSeqRead\read(batches; i)
+            @: part FxSeqRead\read(batches i)
             @: info FxSeqInfo\get(part)
             if: i = 0
                 kind := info\arrayType
@@ -73,32 +73,32 @@ Example:
             i += 1
         if: uniform = 0
             kind := []@
-        @: out FxSeqAllocate\make(kind; 0)
+        @: out FxSeqAllocate\make(kind 0)
         @: info FxSeqInfo\get(out)
         if: count > info\maxLength
             throw: SequenceSize()
         int: size count
-        sys\resize(out; size)
+        sys\resize(out size)
         int: at 0
         i := 0
         while: i < length(batches)
-            @: part FxSeqRead\read(batches; i)
+            @: part FxSeqRead\read(batches i)
             int: j 0
             while: j < length(part)
-                @: item FxSeqRead\read(part; j)
+                @: item FxSeqRead\read(part j)
                 int: k 0
-                while: k < at && FxValueSame\test(FxSeqRead\read(out; k); item; 0) = 0
+                while: k < at && FxValueSame\test(FxSeqRead\read(out k), item, 0) = 0
                     k += 1
                 if: k = at
-                    FxSeqStore\write(out; at; item)
+                    FxSeqStore\write(out at item)
                     at += 1
                 j += 1
             i += 1
-        sys\resize(out; at)
+        sys\resize(out at)
         return: out
 ```
 
-[Полный исходник](source/lmx/procedural/J21.lm3). 876 непробельных символов; 44 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/J21.lm3). 867 непробельных символов; 44 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 

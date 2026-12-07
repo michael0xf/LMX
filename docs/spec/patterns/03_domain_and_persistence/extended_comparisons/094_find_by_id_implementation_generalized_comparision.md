@@ -27,8 +27,8 @@ FxFindFirst:
         @: heldAccepts accepts
         int: i 0
         while: i < count
-            @: value FxSeqRead\read(heldItems; i)
-            @: accepted FxApply\apply(heldAccepts; FxOne\make(value))
+            @: value FxSeqRead\read(heldItems i)
+            @: accepted FxApply\apply(heldAccepts, FxOne\make(value))
             if: FxSeqPredicate\truth(accepted) != 0
                 return: FxSome\some(value := value)
             i += 1
@@ -77,7 +77,7 @@ public static class FirstMatch {
 
 | Язык | Непробельные символы |
 | --- | ---: |
-| LMX | 393 |
+| LMX | 392 |
 | Python | 153 |
 | C# | 336 |
 

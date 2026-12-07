@@ -58,9 +58,9 @@ ExternalOps:
     const: int: PRIORITY 70
     return: @
     mipMax:
-        return: Solvers\maximize(\left; \right)
+        return: Solvers\maximize(\left, \right)
     cutBetween:
-        return: Solvers\minCut(\left; \right)
+        return: Solvers\minCut(\left, \right)
 ```
 
 В методе вызывающего `import: ExternalOps` вводит оба имени из примеров. Приоритет 70 выбран для этих двух операций. В показанных вызовах depth опущен. Каждый элемент группы, полученной через `\right`, сохраняет собственный тип, поэтому матрица занимает одну позицию, как и строка. [Контракт операнда и пример объявления](../../LMX_semantics.ru.md#prepared-operands).

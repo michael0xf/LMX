@@ -80,9 +80,9 @@ Example:
     int: side
     return: @
     run:
-        @: rectangle (merge(@Rectangle; ()))
+        @: rectangle (merge(@Rectangle, ()))
         rectangle := parent(@rectangle\area)
-        @: square (merge(@Square; ()))
+        @: square (merge(@Square, ()))
         square := parent(@square\area)
         rectangle\width := width
         rectangle\height := height

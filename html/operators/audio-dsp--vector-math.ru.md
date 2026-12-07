@@ -38,7 +38,7 @@ MatrixProduct:
     unsigned: columns
     return: int
     run:
-        return: audio\dsp\liquid_dsp\matrixf_mul(_x := x; _rx := rows; _cx := inner; _y := y; _ry := inner; _cy := columns; _z := z; _rz := rows; _cz := columns)
+        return: audio\dsp\liquid_dsp\matrixf_mul(_x := x, _rx := rows, _cx := inner, _y := y, _ry := inner, _cy := columns, _z := z, _rz := rows, _cz := columns)
 ```
 
 Шаблон передаёт указатели и размеры непосредственно в DATA адаптера и возвращает его нативный `int`; буферы здесь не выделяются. Статус исполнения: `NOT_RUN`.
@@ -63,10 +63,10 @@ MatrixProduct:
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`dotprod_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5024):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\dotprod_cccf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -79,10 +79,10 @@ MatrixProduct:
 
   Создать object векторного скалярного произведения
 
-  **Форма вызова:**
+  **Форма вызова [`dotprod_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L24619):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_create(_v := input__v; _n := input__n)
+  audio\dsp\liquid_dsp\dotprod_cccf_create(input__v input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -95,10 +95,10 @@ MatrixProduct:
 
   Создайте векторный object скалярного произведения с коэффициентами, обращенными во времени
 
-  **Форма вызова:**
+  **Форма вызова [`dotprod_cccf_create_rev`](../../docs/core_catalog/bindings/audio.lm2#L24626):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_create_rev(_v := input__v; _n := input__n)
+  audio\dsp\liquid_dsp\dotprod_cccf_create_rev(input__v input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -111,10 +111,10 @@ MatrixProduct:
 
   Уничтожить object dotprod, освободив всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`dotprod_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5034):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\dotprod_cccf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -127,10 +127,10 @@ MatrixProduct:
 
   Выполнить скалярное произведение во входном array
 
-  **Форма вызова:**
+  **Форма вызова [`dotprod_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13374):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\dotprod_cccf_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -143,10 +143,10 @@ MatrixProduct:
 
   Распечатать внутренние данные object dotprod на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`dotprod_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L5040):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\dotprod_cccf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -159,10 +159,10 @@ MatrixProduct:
 
   Воссоздайте object скалярного произведения потенциально другой длины с другими коэффициентами. Если длина object скалярного произведения не изменяется, перераспределение memory не вызывается.
 
-  **Форма вызова:**
+  **Форма вызова [`dotprod_cccf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L13390):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_recreate(_q := input__q; _v := input__v; _n := input__n)
+  audio\dsp\liquid_dsp\dotprod_cccf_recreate(input__q input__v input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -175,10 +175,10 @@ MatrixProduct:
 
   Воссоздайте object скалярного произведения потенциально другой длины с другими коэффициентами. Если длина object скалярного произведения не изменяется, перераспределение memory не вызывается. Коэффициенты фильтра сохраняются в обратном порядке.
 
-  **Форма вызова:**
+  **Форма вызова [`dotprod_cccf_recreate_rev`](../../docs/core_catalog/bindings/audio.lm2#L13400):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_recreate_rev(_q := input__q; _v := input__v; _n := input__n)
+  audio\dsp\liquid_dsp\dotprod_cccf_recreate_rev(input__q input__v input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -191,10 +191,10 @@ MatrixProduct:
 
   Запустите скалярное произведение без создания object. Это менее эффективно, чем создание object, поскольку это неоптимизированная переносимая реализация, которая не использует преимущества расширений процессора. Он предназначен для обеспечения основы для сравнения производительности и удобного способа вызова операции скалярного произведения, когда быстрая операция не требуется.
 
-  **Форма вызова:**
+  **Форма вызова [`dotprod_cccf_run`](../../docs/core_catalog/bindings/audio.lm2#L24445):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_run(_v := input__v; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\dotprod_cccf_run(input__v input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -207,10 +207,10 @@ MatrixProduct:
 
   Это обеспечивает ту же неоптимизированную операцию, что и описанный выше method run(), но с развертыванием цикла в 4. Это немного быстрее, чем «run()», без развертывания цикла.
 
-  **Форма вызова:**
+  **Форма вызова [`dotprod_cccf_run4`](../../docs/core_catalog/bindings/audio.lm2#L24455):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_run4(_v := input__v; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\dotprod_cccf_run4(input__v input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -223,10 +223,10 @@ MatrixProduct:
 
   Выберите method выполнения во время выполнения. Это устанавливается автоматически во время создания object; однако перенос этого method в общедоступный позволяет пользователю отменить автоматический выбор и упрощает внутреннее тестирование.
 
-  **Форма вызова:**
+  **Форма вызова [`dotprod_cccf_runtime_select`](../../docs/core_catalog/bindings/audio.lm2#L13359):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_runtime_select(_q := input__q; _select := input__select)
+  audio\dsp\liquid_dsp\dotprod_cccf_runtime_select(input__q input__select)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -239,10 +239,10 @@ MatrixProduct:
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`dotprod_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5051):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\dotprod_crcf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -255,10 +255,10 @@ MatrixProduct:
 
   Создать object векторного скалярного произведения
 
-  **Форма вызова:**
+  **Форма вызова [`dotprod_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L26349):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_create(_v := input__v; _n := input__n)
+  audio\dsp\liquid_dsp\dotprod_crcf_create(input__v input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -271,10 +271,10 @@ MatrixProduct:
 
   Создайте векторный object скалярного произведения с коэффициентами, обращенными во времени
 
-  **Форма вызова:**
+  **Форма вызова [`dotprod_crcf_create_rev`](../../docs/core_catalog/bindings/audio.lm2#L26356):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_create_rev(_v := input__v; _n := input__n)
+  audio\dsp\liquid_dsp\dotprod_crcf_create_rev(input__v input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -287,10 +287,10 @@ MatrixProduct:
 
   Уничтожить object dotprod, освободив всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`dotprod_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5061):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\dotprod_crcf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -303,10 +303,10 @@ MatrixProduct:
 
   Выполнить скалярное произведение во входном array
 
-  **Форма вызова:**
+  **Форма вызова [`dotprod_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13429):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\dotprod_crcf_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -319,10 +319,10 @@ MatrixProduct:
 
   Распечатать внутренние данные object dotprod на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`dotprod_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L5067):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\dotprod_crcf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -335,10 +335,10 @@ MatrixProduct:
 
   Воссоздайте object скалярного произведения потенциально другой длины с другими коэффициентами. Если длина object скалярного произведения не изменяется, перераспределение memory не вызывается.
 
-  **Форма вызова:**
+  **Форма вызова [`dotprod_crcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L13445):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_recreate(_q := input__q; _v := input__v; _n := input__n)
+  audio\dsp\liquid_dsp\dotprod_crcf_recreate(input__q input__v input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -351,10 +351,10 @@ MatrixProduct:
 
   Воссоздайте object скалярного произведения потенциально другой длины с другими коэффициентами. Если длина object скалярного произведения не изменяется, перераспределение memory не вызывается. Коэффициенты фильтра сохраняются в обратном порядке.
 
-  **Форма вызова:**
+  **Форма вызова [`dotprod_crcf_recreate_rev`](../../docs/core_catalog/bindings/audio.lm2#L13455):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_recreate_rev(_q := input__q; _v := input__v; _n := input__n)
+  audio\dsp\liquid_dsp\dotprod_crcf_recreate_rev(input__q input__v input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -367,10 +367,10 @@ MatrixProduct:
 
   Запустите скалярное произведение без создания object. Это менее эффективно, чем создание object, поскольку это неоптимизированная переносимая реализация, которая не использует преимущества расширений процессора. Он предназначен для обеспечения основы для сравнения производительности и удобного способа вызова операции скалярного произведения, когда быстрая операция не требуется.
 
-  **Форма вызова:**
+  **Форма вызова [`dotprod_crcf_run`](../../docs/core_catalog/bindings/audio.lm2#L26000):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_run(_v := input__v; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\dotprod_crcf_run(input__v input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -383,10 +383,10 @@ MatrixProduct:
 
   Это обеспечивает ту же неоптимизированную операцию, что и описанный выше method run(), но с развертыванием цикла в 4. Это немного быстрее, чем «run()», без развертывания цикла.
 
-  **Форма вызова:**
+  **Форма вызова [`dotprod_crcf_run4`](../../docs/core_catalog/bindings/audio.lm2#L26010):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_run4(_v := input__v; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\dotprod_crcf_run4(input__v input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -399,10 +399,10 @@ MatrixProduct:
 
   Выберите method выполнения во время выполнения. Это устанавливается автоматически во время создания object; однако перенос этого method в общедоступный позволяет пользователю отменить автоматический выбор и упрощает внутреннее тестирование.
 
-  **Форма вызова:**
+  **Форма вызова [`dotprod_crcf_runtime_select`](../../docs/core_catalog/bindings/audio.lm2#L13414):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_runtime_select(_q := input__q; _select := input__select)
+  audio\dsp\liquid_dsp\dotprod_crcf_runtime_select(input__q input__select)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -415,10 +415,10 @@ MatrixProduct:
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`dotprod_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5078):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\dotprod_rrrf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -431,10 +431,10 @@ MatrixProduct:
 
   Создать object векторного скалярного произведения
 
-  **Форма вызова:**
+  **Форма вызова [`dotprod_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L26368):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_create(_v := input__v; _n := input__n)
+  audio\dsp\liquid_dsp\dotprod_rrrf_create(input__v input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -447,10 +447,10 @@ MatrixProduct:
 
   Создайте векторный object скалярного произведения с коэффициентами, обращенными во времени
 
-  **Форма вызова:**
+  **Форма вызова [`dotprod_rrrf_create_rev`](../../docs/core_catalog/bindings/audio.lm2#L26375):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_create_rev(_v := input__v; _n := input__n)
+  audio\dsp\liquid_dsp\dotprod_rrrf_create_rev(input__v input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -463,10 +463,10 @@ MatrixProduct:
 
   Уничтожить object dotprod, освободив всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`dotprod_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5088):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\dotprod_rrrf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -479,10 +479,10 @@ MatrixProduct:
 
   Выполнить скалярное произведение во входном array
 
-  **Форма вызова:**
+  **Форма вызова [`dotprod_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13484):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\dotprod_rrrf_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -495,10 +495,10 @@ MatrixProduct:
 
   Распечатать внутренние данные object dotprod на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`dotprod_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L5094):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_print(_q := input__q)
+  audio\dsp\liquid_dsp\dotprod_rrrf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -511,10 +511,10 @@ MatrixProduct:
 
   Воссоздайте object скалярного произведения потенциально другой длины с другими коэффициентами. Если длина object скалярного произведения не изменяется, перераспределение memory не вызывается.
 
-  **Форма вызова:**
+  **Форма вызова [`dotprod_rrrf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L13500):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_recreate(_q := input__q; _v := input__v; _n := input__n)
+  audio\dsp\liquid_dsp\dotprod_rrrf_recreate(input__q input__v input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -527,10 +527,10 @@ MatrixProduct:
 
   Воссоздайте object скалярного произведения потенциально другой длины с другими коэффициентами. Если длина object скалярного произведения не изменяется, перераспределение memory не вызывается. Коэффициенты фильтра сохраняются в обратном порядке.
 
-  **Форма вызова:**
+  **Форма вызова [`dotprod_rrrf_recreate_rev`](../../docs/core_catalog/bindings/audio.lm2#L13510):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_recreate_rev(_q := input__q; _v := input__v; _n := input__n)
+  audio\dsp\liquid_dsp\dotprod_rrrf_recreate_rev(input__q input__v input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -543,10 +543,10 @@ MatrixProduct:
 
   Запустите скалярное произведение без создания object. Это менее эффективно, чем создание object, поскольку это неоптимизированная переносимая реализация, которая не использует преимущества расширений процессора. Он предназначен для обеспечения основы для сравнения производительности и удобного способа вызова операции скалярного произведения, когда быстрая операция не требуется.
 
-  **Форма вызова:**
+  **Форма вызова [`dotprod_rrrf_run`](../../docs/core_catalog/bindings/audio.lm2#L26199):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_run(_v := input__v; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\dotprod_rrrf_run(input__v input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -559,10 +559,10 @@ MatrixProduct:
 
   Это обеспечивает ту же неоптимизированную операцию, что и описанный выше method run(), но с развертыванием цикла в 4. Это немного быстрее, чем «run()», без развертывания цикла.
 
-  **Форма вызова:**
+  **Форма вызова [`dotprod_rrrf_run4`](../../docs/core_catalog/bindings/audio.lm2#L26209):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_run4(_v := input__v; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\dotprod_rrrf_run4(input__v input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -575,10 +575,10 @@ MatrixProduct:
 
   Выберите method выполнения во время выполнения. Это устанавливается автоматически во время создания object; однако перенос этого method в общедоступный позволяет пользователю отменить автоматический выбор и упрощает внутреннее тестирование.
 
-  **Форма вызова:**
+  **Форма вызова [`dotprod_rrrf_runtime_select`](../../docs/core_catalog/bindings/audio.lm2#L13469):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_runtime_select(_q := input__q; _select := input__select)
+  audio\dsp\liquid_dsp\dotprod_rrrf_runtime_select(input__q input__select)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -591,10 +591,10 @@ MatrixProduct:
 
   вычислить двоичное скалярное произведение двух целых чисел
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_bdotprod`](../../docs/core_catalog/bindings/audio.lm2#L30803):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_bdotprod(_x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\liquid_bdotprod(input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -607,10 +607,10 @@ MatrixProduct:
 
   вычислить двоичные скалярные произведения на битовых словах 16
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_bdotprod_uint16`](../../docs/core_catalog/bindings/audio.lm2#L11217):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_bdotprod_uint16(_x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\liquid_bdotprod_uint16(input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -623,10 +623,10 @@ MatrixProduct:
 
   вычислить двоичные скалярные произведения на битовых словах 32
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_bdotprod_uint32`](../../docs/core_catalog/bindings/audio.lm2#L11246):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_bdotprod_uint32(_x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\liquid_bdotprod_uint32(input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -639,10 +639,10 @@ MatrixProduct:
 
   вычислить двоичные скалярные произведения на битовых словах 8
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_bdotprod_uint8`](../../docs/core_catalog/bindings/audio.lm2#L11275):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_bdotprod_uint8(_x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\liquid_bdotprod_uint8(input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -653,10 +653,10 @@ MatrixProduct:
 
 - [`audio\dsp\liquid_sumsqcf`](../../docs/core_catalog/bindings/audio.lm2#L24637)
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_sumsqcf`](../../docs/core_catalog/bindings/audio.lm2#L24637):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_sumsqcf(_v := input__v; _n := input__n)
+  audio\dsp\liquid_dsp\liquid_sumsqcf(input__v input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -669,10 +669,10 @@ MatrixProduct:
 
   method суммы квадратов
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_sumsqf`](../../docs/core_catalog/bindings/audio.lm2#L26387):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_sumsqf(_v := input__v; _n := input__n)
+  audio\dsp\liquid_dsp\liquid_sumsqf(input__v input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -695,10 +695,10 @@ MatrixProduct:
 
   сравнить два значения (например, qsort), float single precision
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_compare_float`](../../docs/core_catalog/bindings/audio.lm2#L7983):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_compare_float(_a := input__a; _b := input__b)
+  audio\dsp\liquid_dsp\liquid_compare_float(input__a input__b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -711,10 +711,10 @@ MatrixProduct:
 
   Вычислите абсолютное значение каждого элемента: y[i] = |x[i]|
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_vectorcf_abs`](../../docs/core_catalog/bindings/audio.lm2#L25041):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorcf_abs(_x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\liquid_vectorcf_abs(input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -727,10 +727,10 @@ MatrixProduct:
 
   Добавляем каждый элемент поточечно: z[i] = x[i] + y[i]
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_vectorcf_add`](../../docs/core_catalog/bindings/audio.lm2#L24486):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorcf_add(_x := input__x; _y := input__y; _n := input__n; _z := input__z)
+  audio\dsp\liquid_dsp\liquid_vectorcf_add(input__x input__y input__n input__z)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -743,10 +743,10 @@ MatrixProduct:
 
   Добавьте скаляр к каждому элементу: y[i] = x[i] + c
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_vectorcf_addscalar`](../../docs/core_catalog/bindings/audio.lm2#L24699):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorcf_addscalar(_x := input__x; _n := input__n; _c := input__c; _y := input__y)
+  audio\dsp\liquid_dsp\liquid_vectorcf_addscalar(input__x input__n input__c input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -759,10 +759,10 @@ MatrixProduct:
 
   Вычислите угол каждого элемента: theta[i] = arg{ x[i] }
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_vectorcf_carg`](../../docs/core_catalog/bindings/audio.lm2#L25028):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorcf_carg(_x := input__x; _n := input__n; _theta := input__theta)
+  audio\dsp\liquid_dsp\liquid_vectorcf_carg(input__x input__n input__theta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -775,10 +775,10 @@ MatrixProduct:
 
   Вычислите комплексное вращение фаз: x[i] = exp{j theta[i]}
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_vectorcf_cexpj`](../../docs/core_catalog/bindings/audio.lm2#L26542):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorcf_cexpj(_theta := input__theta; _n := input__n; _x := input__x)
+  audio\dsp\liquid_dsp\liquid_vectorcf_cexpj(input__theta input__n input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -791,7 +791,7 @@ MatrixProduct:
 
   Инициализировать вектор скаляром: x[i] = c (скаляр)
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `liquid_vectorcf_init`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [liquid.h:11030](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11030) · [liquid.h:11093](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11093)
 
@@ -801,10 +801,10 @@ MatrixProduct:
 
   Умножьте каждый элемент поточечно: z[i] = x[i] * y[i]
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_vectorcf_mul`](../../docs/core_catalog/bindings/audio.lm2#L24495):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorcf_mul(_x := input__x; _y := input__y; _n := input__n; _z := input__z)
+  audio\dsp\liquid_dsp\liquid_vectorcf_mul(input__x input__y input__n input__z)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -817,10 +817,10 @@ MatrixProduct:
 
   Умножьте каждый элемент на скаляр: y[i] = x[i] * c
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_vectorcf_mulscalar`](../../docs/core_catalog/bindings/audio.lm2#L24708):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorcf_mulscalar(_x := input__x; _n := input__n; _c := input__c; _y := input__y)
+  audio\dsp\liquid_dsp\liquid_vectorcf_mulscalar(input__x input__n input__c input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -833,10 +833,10 @@ MatrixProduct:
 
   Вычислите норму l-2: sqrt{ sum{ |x|^2 } }
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_vectorcf_norm`](../../docs/core_catalog/bindings/audio.lm2#L24649):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorcf_norm(_x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\liquid_vectorcf_norm(input__x input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -849,10 +849,10 @@ MatrixProduct:
 
   Масштабируйте элементы вектора по норме l-2: y[i] = x[i]/norm(x)
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_vectorcf_normalize`](../../docs/core_catalog/bindings/audio.lm2#L24894):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorcf_normalize(_x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\liquid_vectorcf_normalize(input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -865,7 +865,7 @@ MatrixProduct:
 
   Вычислить норму l-p: { sum{ |x|^p } }^(1/p)
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `liquid_vectorcf_pnorm`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [liquid.h:11082](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11082) · [liquid.h:11093](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11093)
 
@@ -875,7 +875,7 @@ MatrixProduct:
 
   Вычислите сумму квадратов: sum{ |x|^2 }
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `liquid_vectorcf_sumsq`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [liquid.h:11074](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11074) · [liquid.h:11093](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11093)
 
@@ -885,10 +885,10 @@ MatrixProduct:
 
   Вычислите абсолютное значение каждого элемента: y[i] = |x[i]|
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_vectorf_abs`](../../docs/core_catalog/bindings/audio.lm2#L26627):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorf_abs(_x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\liquid_vectorf_abs(input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -901,10 +901,10 @@ MatrixProduct:
 
   Добавляем каждый элемент поточечно: z[i] = x[i] + y[i]
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_vectorf_add`](../../docs/core_catalog/bindings/audio.lm2#L26240):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorf_add(_x := input__x; _y := input__y; _n := input__n; _z := input__z)
+  audio\dsp\liquid_dsp\liquid_vectorf_add(input__x input__y input__n input__z)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -917,10 +917,10 @@ MatrixProduct:
 
   Добавьте скаляр к каждому элементу: y[i] = x[i] + c
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_vectorf_addscalar`](../../docs/core_catalog/bindings/audio.lm2#L26473):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorf_addscalar(_x := input__x; _n := input__n; _c := input__c; _y := input__y)
+  audio\dsp\liquid_dsp\liquid_vectorf_addscalar(input__x input__n input__c input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -933,10 +933,10 @@ MatrixProduct:
 
   Вычислите угол каждого элемента: theta[i] = arg{ x[i] }
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_vectorf_carg`](../../docs/core_catalog/bindings/audio.lm2#L26600):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorf_carg(_x := input__x; _n := input__n; _theta := input__theta)
+  audio\dsp\liquid_dsp\liquid_vectorf_carg(input__x input__n input__theta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -949,10 +949,10 @@ MatrixProduct:
 
   Вычислите комплексное вращение фаз: x[i] = exp{j theta[i]}
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_vectorf_cexpj`](../../docs/core_catalog/bindings/audio.lm2#L26587):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorf_cexpj(_theta := input__theta; _n := input__n; _x := input__x)
+  audio\dsp\liquid_dsp\liquid_vectorf_cexpj(input__theta input__n input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -965,7 +965,7 @@ MatrixProduct:
 
   Инициализировать вектор скаляром: x[i] = c (скаляр)
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `liquid_vectorf_init`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [liquid.h:11030](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11030) · [liquid.h:11092](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11092)
 
@@ -975,10 +975,10 @@ MatrixProduct:
 
   Умножьте каждый элемент поточечно: z[i] = x[i] * y[i]
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_vectorf_mul`](../../docs/core_catalog/bindings/audio.lm2#L26249):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorf_mul(_x := input__x; _y := input__y; _n := input__n; _z := input__z)
+  audio\dsp\liquid_dsp\liquid_vectorf_mul(input__x input__y input__n input__z)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -991,10 +991,10 @@ MatrixProduct:
 
   Умножьте каждый элемент на скаляр: y[i] = x[i] * c
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_vectorf_mulscalar`](../../docs/core_catalog/bindings/audio.lm2#L26482):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorf_mulscalar(_x := input__x; _n := input__n; _c := input__c; _y := input__y)
+  audio\dsp\liquid_dsp\liquid_vectorf_mulscalar(input__x input__n input__c input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1007,10 +1007,10 @@ MatrixProduct:
 
   Вычислите норму l-2: sqrt{ sum{ |x|^2 } }
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_vectorf_norm`](../../docs/core_catalog/bindings/audio.lm2#L26399):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorf_norm(_x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\liquid_vectorf_norm(input__x input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1023,10 +1023,10 @@ MatrixProduct:
 
   Масштабируйте элементы вектора по норме l-2: y[i] = x[i]/norm(x)
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_vectorf_normalize`](../../docs/core_catalog/bindings/audio.lm2#L26635):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorf_normalize(_x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\liquid_vectorf_normalize(input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1039,7 +1039,7 @@ MatrixProduct:
 
   Вычислить норму l-p: { sum{ |x|^p } }^(1/p)
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `liquid_vectorf_pnorm`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [liquid.h:11082](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11082) · [liquid.h:11092](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11092)
 
@@ -1049,7 +1049,7 @@ MatrixProduct:
 
   Вычислите сумму квадратов: sum{ |x|^2 }
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `liquid_vectorf_sumsq`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [liquid.h:11074](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11074) · [liquid.h:11092](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11092)
 
@@ -1067,10 +1067,10 @@ MatrixProduct:
 
   добавить сообщение журнала в регистратор с переменными argument
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_vlog`](../../docs/core_catalog/bindings/audio.lm2#L18239):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vlog(_q := input__q; _level := input__level; _file := input__file; _line := input__line; _format := input__format; _ap := input__ap)
+  audio\dsp\liquid_dsp\liquid_vlog(input__q input__level input__file input__line input__format input__ap)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1093,10 +1093,10 @@ MatrixProduct:
 
   Выполните поточечное сложение между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохраняя результат в выходной матрице \(\vec{Z}\). То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j}+\vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
-  **Форма вызова:**
+  **Форма вызова [`matrix_add`](../../docs/core_catalog/bindings/audio.lm2#L25418):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_add(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrix_add(input__x input__y input__z input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1109,10 +1109,10 @@ MatrixProduct:
 
   Дополните две матрицы \(\vec{X}\) и \(\vec{Y}\), сохранив результат в \(\vec{Z}\) примечание: _rz = _rx = _ry, _rx = _ry и _cz = _cx + _cy
 
-  **Форма вызова:**
+  **Форма вызова [`matrix_aug`](../../docs/core_catalog/bindings/audio.lm2#L25902):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_aug(_x := input__x; _rx := input__rx; _cx := input__cx; _y := input__y; _ry := input__ry; _cy := input__cy; _z := input__z; _rz := input__rz; _cz := input__cz)
+  audio\dsp\liquid_dsp\matrix_aug(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1125,10 +1125,10 @@ MatrixProduct:
 
   Решите линейную систему уравнений method сопряженных градиентов.
 
-  **Форма вызова:**
+  **Форма вызова [`matrix_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L25632):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_cgsolve(_A := input__A; _n := input__n; _b := input__b; _x := input__x; _opts := input__opts)
+  audio\dsp\liquid_dsp\matrix_cgsolve(input__A input__n input__b input__x input__opts)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1141,10 +1141,10 @@ MatrixProduct:
 
   Вычислите разложение Холецкого симметричной/эрмитовой положительно определенной матрицы как \( \vec{A} = \vec{L}\vec{L}^T \)
 
-  **Форма вызова:**
+  **Форма вызова [`matrix_chol`](../../docs/core_catalog/bindings/audio.lm2#L25583):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_chol(_a := input__a; _n := input__n; _l := input__l)
+  audio\dsp\liquid_dsp\matrix_chol(input__a input__n input__l)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1157,10 +1157,10 @@ MatrixProduct:
 
   Вычислить определитель квадратной матрицы \(\vec{X}\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrix_det`](../../docs/core_catalog/bindings/audio.lm2#L25678):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_det(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrix_det(input__x input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1173,10 +1173,10 @@ MatrixProduct:
 
   Решите \(\vec{X} = \vec{Y} \vec{Z}\) для \(\vec{Z}\) для квадратных матриц размера \(n\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrix_div`](../../docs/core_catalog/bindings/audio.lm2#L25397):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_div(_x := input__x; _y := input__y; _z := input__z; _n := input__n)
+  audio\dsp\liquid_dsp\matrix_div(input__x input__y input__z input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1189,10 +1189,10 @@ MatrixProduct:
 
   Сгенерируйте единичную квадратную матрицу размера \(n\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrix_eye`](../../docs/core_catalog/bindings/audio.lm2#L25537):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_eye(_x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\matrix_eye(input__x input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1205,10 +1205,10 @@ MatrixProduct:
 
   Выполните исключение Гаусса-Жордана на матрице \(\vec{X}\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrix_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L25692):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_gjelim(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrix_gjelim(input__x input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1221,10 +1221,10 @@ MatrixProduct:
 
   Выполните ортонормировку с помощью алгоритма Грама-Шмидта.
 
-  **Форма вызова:**
+  **Форма вызова [`matrix_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L25757):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_gramschmidt(_A := input__A; _r := input__r; _c := input__c; _v := input__v)
+  audio\dsp\liquid_dsp\matrix_gramschmidt(input__A input__r input__c input__v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1237,10 +1237,10 @@ MatrixProduct:
 
   Вычислите эрмитово транспонирование на месте матрицы \(\vec{X}\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrix_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L25700):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_hermitian(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrix_hermitian(input__x input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1253,10 +1253,10 @@ MatrixProduct:
 
   Вычислите \(\vec{X}^H\vec{X}\) на матрице \(m \times n\). Результатом является матрица \(n \times n\).
 
-  **Форма вызова:**
+  **Форма вызова [`matrix_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L25773):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_hermitian_mul(_x := input__x; _m := input__m; _n := input__n; _xHx := input__xHx)
+  audio\dsp\liquid_dsp\matrix_hermitian_mul(input__x input__m input__n input__xHx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1269,10 +1269,10 @@ MatrixProduct:
 
   Вычислить обратную квадратную матрицу \(\vec{X}\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrix_inv`](../../docs/core_catalog/bindings/audio.lm2#L25708):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_inv(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrix_inv(input__x input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1285,10 +1285,10 @@ MatrixProduct:
 
   Решите линейную систему \(n\) уравнений: \(\vec{A}\vec{x} = \vec{b}\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrix_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L25642):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_linsolve(_A := input__A; _n := input__n; _b := input__b; _x := input__x; _opts := input__opts)
+  audio\dsp\liquid_dsp\matrix_linsolve(input__A input__n input__b input__x input__opts)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1301,10 +1301,10 @@ MatrixProduct:
 
   Выполните разложение L/U/P, используя method Краута.
 
-  **Форма вызова:**
+  **Форма вызова [`matrix_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L25863):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_ludecomp_crout(_x := input__x; _rx := input__rx; _cx := input__cx; _l := input__l; _u := input__u; _p := input__p)
+  audio\dsp\liquid_dsp\matrix_ludecomp_crout(input__x input__rx input__cx input__l input__u input__p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1317,10 +1317,10 @@ MatrixProduct:
 
   Выполните разложение L/U/P, method Дулитла.
 
-  **Форма вызова:**
+  **Форма вызова [`matrix_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L25874):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_ludecomp_doolittle(_x := input__x; _rx := input__rx; _cx := input__cx; _l := input__l; _u := input__u; _p := input__p)
+  audio\dsp\liquid_dsp\matrix_ludecomp_doolittle(input__x input__rx input__cx input__l input__u input__p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1333,10 +1333,10 @@ MatrixProduct:
 
   Умножьте две матрицы \(\vec{X}\) и \(\vec{Y}\), сохранив результат в \(\vec{Z}\). примечание: _rz = _rx, _cz = _cy и _cx = _ry
 
-  **Форма вызова:**
+  **Форма вызова [`matrix_mul`](../../docs/core_catalog/bindings/audio.lm2#L25917):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_mul(_x := input__x; _rx := input__rx; _cx := input__cx; _y := input__y; _ry := input__ry; _cy := input__cy; _z := input__z; _rz := input__rz; _cz := input__cz)
+  audio\dsp\liquid_dsp\matrix_mul(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1349,10 +1349,10 @@ MatrixProduct:
 
   Вычислите \(\vec{X}\vec{X}^H\) на матрице \(m \times n\). Результатом является матрица \(m \times m\).
 
-  **Форма вызова:**
+  **Форма вызова [`matrix_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L25805):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_mul_hermitian(_x := input__x; _m := input__m; _n := input__n; _xxH := input__xxH)
+  audio\dsp\liquid_dsp\matrix_mul_hermitian(input__x input__m input__n input__xxH)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1365,10 +1365,10 @@ MatrixProduct:
 
   Вычислите \(\vec{X}\vec{X}^T\) на матрице \(m \times n\). Результатом является матрица \(m \times m\).
 
-  **Форма вызова:**
+  **Форма вызова [`matrix_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L25821):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_mul_transpose(_x := input__x; _m := input__m; _n := input__n; _xxT := input__xxT)
+  audio\dsp\liquid_dsp\matrix_mul_transpose(input__x input__m input__n input__xxT)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1381,10 +1381,10 @@ MatrixProduct:
 
   Сгенерируйте матрицу размера \(n\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrix_ones`](../../docs/core_catalog/bindings/audio.lm2#L25716):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_ones(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrix_ones(input__x input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1397,10 +1397,10 @@ MatrixProduct:
 
   Выполнить поточечное деление между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохранив результат в выходной матрице \(\vec{Z}\) То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j}/\vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
-  **Форма вызова:**
+  **Форма вызова [`matrix_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L25430):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_pdiv(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrix_pdiv(input__x input__y input__z input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1413,10 +1413,10 @@ MatrixProduct:
 
   Поворот на элементе \(\vec{X}_{i,j}\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrix_pivot`](../../docs/core_catalog/bindings/audio.lm2#L25936):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_pivot(_x := input__x; _r := input__r; _c := input__c; _i := input__i; _j := input__j)
+  audio\dsp\liquid_dsp\matrix_pivot(input__x input__r input__c input__i input__j)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1429,10 +1429,10 @@ MatrixProduct:
 
   Выполните поточечное умножение между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохранив результат в выходной матрице \(\vec{Z}\) То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j} \vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
-  **Форма вызова:**
+  **Форма вызова [`matrix_pmul`](../../docs/core_catalog/bindings/audio.lm2#L25442):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_pmul(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrix_pmul(input__x input__y input__z input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1445,10 +1445,10 @@ MatrixProduct:
 
   Распечатать array как матрицу на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`matrix_print`](../../docs/core_catalog/bindings/audio.lm2#L25724):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_print(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrix_print(input__x input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1461,10 +1461,10 @@ MatrixProduct:
 
   Выполните разложение Q/R с использованием алгоритма Грама-Шмидта так, чтобы \( \vec{A} = \vec{Q} \vec{R} \) и \( \vec{Q}^T \vec{Q} = \vec{I}_n \) и \(\vec{R\}\) является диагональной \(m \times m\) матрицей. Примечание: все матрицы квадратные.
 
-  **Форма вызова:**
+  **Форма вызова [`matrix_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L25842):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_qrdecomp_gramschmidt(_a := input__a; _m := input__m; _n := input__n; _q := input__q; _r := input__r)
+  audio\dsp\liquid_dsp\matrix_qrdecomp_gramschmidt(input__a input__m input__n input__q input__r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1477,10 +1477,10 @@ MatrixProduct:
 
   Выполнить поточечное вычитание между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохранив результат в выходной матрице \(\vec{Z}\) То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j}-\vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
-  **Форма вызова:**
+  **Форма вызова [`matrix_sub`](../../docs/core_catalog/bindings/audio.lm2#L25454):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_sub(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrix_sub(input__x input__y input__z input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1493,10 +1493,10 @@ MatrixProduct:
 
   Поменять местами строки _r1 и _r2 матрицы \(\vec{X}\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrix_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L25954):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_swaprows(_x := input__x; _r := input__r; _c := input__c; _r1 := input__r1; _r2 := input__r2)
+  audio\dsp\liquid_dsp\matrix_swaprows(input__x input__r input__c input__r1 input__r2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1509,10 +1509,10 @@ MatrixProduct:
 
   Вычислить транспонирование матрицы \(\vec{X}\) на месте
 
-  **Форма вызова:**
+  **Форма вызова [`matrix_trans`](../../docs/core_catalog/bindings/audio.lm2#L25732):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_trans(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrix_trans(input__x input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1525,10 +1525,10 @@ MatrixProduct:
 
   Вычислите \(\vec{X}^T\vec{X}\) на матрице \(m \times n\). Результатом является матрица \(n \times n\).
 
-  **Форма вызова:**
+  **Форма вызова [`matrix_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L25789):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_transpose_mul(_x := input__x; _m := input__m; _n := input__n; _xTx := input__xTx)
+  audio\dsp\liquid_dsp\matrix_transpose_mul(input__x input__m input__n input__xTx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1541,10 +1541,10 @@ MatrixProduct:
 
   Сгенерируйте матрицу, состоящую из всех нулей, размером \(n\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrix_zeros`](../../docs/core_catalog/bindings/audio.lm2#L25740):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_zeros(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrix_zeros(input__x input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1557,10 +1557,10 @@ MatrixProduct:
 
   Выполните поточечное сложение между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохраняя результат в выходной матрице \(\vec{Z}\). То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j}+\vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixc_add`](../../docs/core_catalog/bindings/audio.lm2#L23666):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_add(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixc_add(input__x input__y input__z input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1573,10 +1573,10 @@ MatrixProduct:
 
   Дополните две матрицы \(\vec{X}\) и \(\vec{Y}\), сохранив результат в \(\vec{Z}\) примечание: _rz = _rx = _ry, _rx = _ry и _cz = _cx + _cy
 
-  **Форма вызова:**
+  **Форма вызова [`matrixc_aug`](../../docs/core_catalog/bindings/audio.lm2#L24032):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_aug(_x := input__x; _rx := input__rx; _cx := input__cx; _y := input__y; _ry := input__ry; _cy := input__cy; _z := input__z; _rz := input__rz; _cz := input__cz)
+  audio\dsp\liquid_dsp\matrixc_aug(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1589,10 +1589,10 @@ MatrixProduct:
 
   Решите линейную систему уравнений method сопряженных градиентов.
 
-  **Форма вызова:**
+  **Форма вызова [`matrixc_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L23857):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_cgsolve(_A := input__A; _n := input__n; _b := input__b; _x := input__x; _opts := input__opts)
+  audio\dsp\liquid_dsp\matrixc_cgsolve(input__A input__n input__b input__x input__opts)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1605,10 +1605,10 @@ MatrixProduct:
 
   Вычислите разложение Холецкого симметричной/эрмитовой положительно определенной матрицы как \( \vec{A} = \vec{L}\vec{L}^T \)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixc_chol`](../../docs/core_catalog/bindings/audio.lm2#L23883):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_chol(_a := input__a; _n := input__n; _l := input__l)
+  audio\dsp\liquid_dsp\matrixc_chol(input__a input__n input__l)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1621,10 +1621,10 @@ MatrixProduct:
 
   Вычислить определитель квадратной матрицы \(\vec{X}\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixc_det`](../../docs/core_catalog/bindings/audio.lm2#L23942):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_det(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixc_det(input__x input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1637,10 +1637,10 @@ MatrixProduct:
 
   Решите \(\vec{X} = \vec{Y} \vec{Z}\) для \(\vec{Z}\) для квадратных матриц размера \(n\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixc_div`](../../docs/core_catalog/bindings/audio.lm2#L23719):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_div(_x := input__x; _y := input__y; _z := input__z; _n := input__n)
+  audio\dsp\liquid_dsp\matrixc_div(input__x input__y input__z input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1653,10 +1653,10 @@ MatrixProduct:
 
   Сгенерируйте единичную квадратную матрицу размера \(n\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixc_eye`](../../docs/core_catalog/bindings/audio.lm2#L23802):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_eye(_x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\matrixc_eye(input__x input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1669,10 +1669,10 @@ MatrixProduct:
 
   Выполните исключение Гаусса-Жордана на матрице \(\vec{X}\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixc_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L23956):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_gjelim(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixc_gjelim(input__x input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1685,10 +1685,10 @@ MatrixProduct:
 
   Выполните ортонормировку с помощью алгоритма Грама-Шмидта.
 
-  **Форма вызова:**
+  **Форма вызова [`matrixc_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L24117):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_gramschmidt(_A := input__A; _r := input__r; _c := input__c; _v := input__v)
+  audio\dsp\liquid_dsp\matrixc_gramschmidt(input__A input__r input__c input__v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1701,10 +1701,10 @@ MatrixProduct:
 
   Вычислите эрмитово транспонирование на месте матрицы \(\vec{X}\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixc_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L23964):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_hermitian(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixc_hermitian(input__x input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1717,10 +1717,10 @@ MatrixProduct:
 
   Вычислите \(\vec{X}^H\vec{X}\) на матрице \(m \times n\). Результатом является матрица \(n \times n\).
 
-  **Форма вызова:**
+  **Форма вызова [`matrixc_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L24133):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_hermitian_mul(_x := input__x; _m := input__m; _n := input__n; _xHx := input__xHx)
+  audio\dsp\liquid_dsp\matrixc_hermitian_mul(input__x input__m input__n input__xHx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1733,10 +1733,10 @@ MatrixProduct:
 
   Вычислить обратную квадратную матрицу \(\vec{X}\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixc_inv`](../../docs/core_catalog/bindings/audio.lm2#L23972):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_inv(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixc_inv(input__x input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1749,10 +1749,10 @@ MatrixProduct:
 
   Решите линейную систему \(n\) уравнений: \(\vec{A}\vec{x} = \vec{b}\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixc_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L23867):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_linsolve(_A := input__A; _n := input__n; _b := input__b; _x := input__x; _opts := input__opts)
+  audio\dsp\liquid_dsp\matrixc_linsolve(input__A input__n input__b input__x input__opts)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1765,10 +1765,10 @@ MatrixProduct:
 
   Выполните разложение L/U/P, используя method Краута.
 
-  **Форма вызова:**
+  **Форма вызова [`matrixc_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L24068):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_ludecomp_crout(_x := input__x; _rx := input__rx; _cx := input__cx; _l := input__l; _u := input__u; _p := input__p)
+  audio\dsp\liquid_dsp\matrixc_ludecomp_crout(input__x input__rx input__cx input__l input__u input__p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1781,10 +1781,10 @@ MatrixProduct:
 
   Выполните разложение L/U/P, method Дулитла.
 
-  **Форма вызова:**
+  **Форма вызова [`matrixc_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L24079):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_ludecomp_doolittle(_x := input__x; _rx := input__rx; _cx := input__cx; _l := input__l; _u := input__u; _p := input__p)
+  audio\dsp\liquid_dsp\matrixc_ludecomp_doolittle(input__x input__rx input__cx input__l input__u input__p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1797,10 +1797,10 @@ MatrixProduct:
 
   Умножьте две матрицы \(\vec{X}\) и \(\vec{Y}\), сохранив результат в \(\vec{Z}\). примечание: _rz = _rx, _cz = _cy и _cx = _ry
 
-  **Форма вызова:**
+  **Форма вызова [`matrixc_mul`](../../docs/core_catalog/bindings/audio.lm2#L24047):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_mul(_x := input__x; _rx := input__rx; _cx := input__cx; _y := input__y; _ry := input__ry; _cy := input__cy; _z := input__z; _rz := input__rz; _cz := input__cz)
+  audio\dsp\liquid_dsp\matrixc_mul(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1813,10 +1813,10 @@ MatrixProduct:
 
   Вычислите \(\vec{X}\vec{X}^H\) на матрице \(m \times n\). Результатом является матрица \(m \times m\).
 
-  **Форма вызова:**
+  **Форма вызова [`matrixc_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L24165):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_mul_hermitian(_x := input__x; _m := input__m; _n := input__n; _xxH := input__xxH)
+  audio\dsp\liquid_dsp\matrixc_mul_hermitian(input__x input__m input__n input__xxH)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1829,10 +1829,10 @@ MatrixProduct:
 
   Вычислите \(\vec{X}\vec{X}^T\) на матрице \(m \times n\). Результатом является матрица \(m \times m\).
 
-  **Форма вызова:**
+  **Форма вызова [`matrixc_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L24181):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_mul_transpose(_x := input__x; _m := input__m; _n := input__n; _xxT := input__xxT)
+  audio\dsp\liquid_dsp\matrixc_mul_transpose(input__x input__m input__n input__xxT)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1845,10 +1845,10 @@ MatrixProduct:
 
   Сгенерируйте матрицу размера \(n\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixc_ones`](../../docs/core_catalog/bindings/audio.lm2#L23980):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_ones(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixc_ones(input__x input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1861,10 +1861,10 @@ MatrixProduct:
 
   Выполнить поточечное деление между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохранив результат в выходной матрице \(\vec{Z}\) То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j}/\vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixc_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L23678):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_pdiv(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixc_pdiv(input__x input__y input__z input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1877,10 +1877,10 @@ MatrixProduct:
 
   Поворот на элементе \(\vec{X}_{i,j}\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixc_pivot`](../../docs/core_catalog/bindings/audio.lm2#L24200):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_pivot(_x := input__x; _r := input__r; _c := input__c; _i := input__i; _j := input__j)
+  audio\dsp\liquid_dsp\matrixc_pivot(input__x input__r input__c input__i input__j)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1893,10 +1893,10 @@ MatrixProduct:
 
   Выполните поточечное умножение между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохранив результат в выходной матрице \(\vec{Z}\) То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j} \vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixc_pmul`](../../docs/core_catalog/bindings/audio.lm2#L23690):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_pmul(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixc_pmul(input__x input__y input__z input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1909,10 +1909,10 @@ MatrixProduct:
 
   Распечатать array как матрицу на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`matrixc_print`](../../docs/core_catalog/bindings/audio.lm2#L23988):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_print(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixc_print(input__x input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1925,10 +1925,10 @@ MatrixProduct:
 
   Выполните разложение Q/R с использованием алгоритма Грама-Шмидта так, чтобы \( \vec{A} = \vec{Q} \vec{R} \) и \( \vec{Q}^T \vec{Q} = \vec{I}_n \) и \(\vec{R\}\) является диагональной \(m \times m\) матрицей. Примечание: все матрицы квадратные.
 
-  **Форма вызова:**
+  **Форма вызова [`matrixc_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L24100):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_qrdecomp_gramschmidt(_a := input__a; _m := input__m; _n := input__n; _q := input__q; _r := input__r)
+  audio\dsp\liquid_dsp\matrixc_qrdecomp_gramschmidt(input__a input__m input__n input__q input__r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1941,10 +1941,10 @@ MatrixProduct:
 
   Выполнить поточечное вычитание между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохранив результат в выходной матрице \(\vec{Z}\) То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j}-\vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixc_sub`](../../docs/core_catalog/bindings/audio.lm2#L23702):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_sub(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixc_sub(input__x input__y input__z input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1957,10 +1957,10 @@ MatrixProduct:
 
   Поменять местами строки _r1 и _r2 матрицы \(\vec{X}\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixc_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L24218):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_swaprows(_x := input__x; _r := input__r; _c := input__c; _r1 := input__r1; _r2 := input__r2)
+  audio\dsp\liquid_dsp\matrixc_swaprows(input__x input__r input__c input__r1 input__r2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1973,10 +1973,10 @@ MatrixProduct:
 
   Вычислить транспонирование матрицы \(\vec{X}\) на месте
 
-  **Форма вызова:**
+  **Форма вызова [`matrixc_trans`](../../docs/core_catalog/bindings/audio.lm2#L23996):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_trans(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixc_trans(input__x input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1989,10 +1989,10 @@ MatrixProduct:
 
   Вычислите \(\vec{X}^T\vec{X}\) на матрице \(m \times n\). Результатом является матрица \(n \times n\).
 
-  **Форма вызова:**
+  **Форма вызова [`matrixc_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L24149):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_transpose_mul(_x := input__x; _m := input__m; _n := input__n; _xTx := input__xTx)
+  audio\dsp\liquid_dsp\matrixc_transpose_mul(input__x input__m input__n input__xTx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2005,10 +2005,10 @@ MatrixProduct:
 
   Сгенерируйте матрицу, состоящую из всех нулей, размером \(n\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixc_zeros`](../../docs/core_catalog/bindings/audio.lm2#L24004):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_zeros(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixc_zeros(input__x input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2021,10 +2021,10 @@ MatrixProduct:
 
   Выполните поточечное сложение между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохраняя результат в выходной матрице \(\vec{Z}\). То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j}+\vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixf_add`](../../docs/core_catalog/bindings/audio.lm2#L26067):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_add(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixf_add(input__x input__y input__z input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2037,10 +2037,10 @@ MatrixProduct:
 
   Дополните две матрицы \(\vec{X}\) и \(\vec{Y}\), сохранив результат в \(\vec{Z}\) примечание: _rz = _rx = _ry, _rx = _ry и _cz = _cx + _cy
 
-  **Форма вызова:**
+  **Форма вызова [`matrixf_aug`](../../docs/core_catalog/bindings/audio.lm2#L27093):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_aug(_x := input__x; _rx := input__rx; _cx := input__cx; _y := input__y; _ry := input__ry; _cy := input__cy; _z := input__z; _rz := input__rz; _cz := input__cz)
+  audio\dsp\liquid_dsp\matrixf_aug(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2053,10 +2053,10 @@ MatrixProduct:
 
   Решите линейную систему уравнений method сопряженных градиентов.
 
-  **Форма вызова:**
+  **Форма вызова [`matrixf_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L26670):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_cgsolve(_A := input__A; _n := input__n; _b := input__b; _x := input__x; _opts := input__opts)
+  audio\dsp\liquid_dsp\matrixf_cgsolve(input__A input__n input__b input__x input__opts)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2069,10 +2069,10 @@ MatrixProduct:
 
   Вычислите разложение Холецкого симметричной/эрмитовой положительно определенной матрицы как \( \vec{A} = \vec{L}\vec{L}^T \)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixf_chol`](../../docs/core_catalog/bindings/audio.lm2#L26558):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_chol(_a := input__a; _n := input__n; _l := input__l)
+  audio\dsp\liquid_dsp\matrixf_chol(input__a input__n input__l)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2085,10 +2085,10 @@ MatrixProduct:
 
   Вычислить определитель квадратной матрицы \(\vec{X}\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixf_det`](../../docs/core_catalog/bindings/audio.lm2#L26835):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_det(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixf_det(input__x input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2101,10 +2101,10 @@ MatrixProduct:
 
   Решите \(\vec{X} = \vec{Y} \vec{Z}\) для \(\vec{Z}\) для квадратных матриц размера \(n\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixf_div`](../../docs/core_catalog/bindings/audio.lm2#L26046):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_div(_x := input__x; _y := input__y; _z := input__z; _n := input__n)
+  audio\dsp\liquid_dsp\matrixf_div(input__x input__y input__z input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2117,10 +2117,10 @@ MatrixProduct:
 
   Сгенерируйте единичную квадратную матрицу размера \(n\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixf_eye`](../../docs/core_catalog/bindings/audio.lm2#L26411):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_eye(_x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\matrixf_eye(input__x input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2133,10 +2133,10 @@ MatrixProduct:
 
   Выполните исключение Гаусса-Жордана на матрице \(\vec{X}\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixf_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L26849):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_gjelim(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixf_gjelim(input__x input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2149,10 +2149,10 @@ MatrixProduct:
 
   Выполните ортонормировку с помощью алгоритма Грама-Шмидта.
 
-  **Форма вызова:**
+  **Форма вызова [`matrixf_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L26914):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_gramschmidt(_A := input__A; _r := input__r; _c := input__c; _v := input__v)
+  audio\dsp\liquid_dsp\matrixf_gramschmidt(input__A input__r input__c input__v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2165,10 +2165,10 @@ MatrixProduct:
 
   Вычислите эрмитово транспонирование на месте матрицы \(\vec{X}\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixf_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L26857):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_hermitian(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixf_hermitian(input__x input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2181,10 +2181,10 @@ MatrixProduct:
 
   Вычислите \(\vec{X}^H\vec{X}\) на матрице \(m \times n\). Результатом является матрица \(n \times n\).
 
-  **Форма вызова:**
+  **Форма вызова [`matrixf_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L26930):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_hermitian_mul(_x := input__x; _m := input__m; _n := input__n; _xHx := input__xHx)
+  audio\dsp\liquid_dsp\matrixf_hermitian_mul(input__x input__m input__n input__xHx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2197,10 +2197,10 @@ MatrixProduct:
 
   Вычислить обратную квадратную матрицу \(\vec{X}\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixf_inv`](../../docs/core_catalog/bindings/audio.lm2#L26865):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_inv(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixf_inv(input__x input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2213,10 +2213,10 @@ MatrixProduct:
 
   Решите линейную систему \(n\) уравнений: \(\vec{A}\vec{x} = \vec{b}\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixf_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L26680):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_linsolve(_A := input__A; _n := input__n; _b := input__b; _x := input__x; _opts := input__opts)
+  audio\dsp\liquid_dsp\matrixf_linsolve(input__A input__n input__b input__x input__opts)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2229,10 +2229,10 @@ MatrixProduct:
 
   Выполните разложение L/U/P, используя method Краута.
 
-  **Форма вызова:**
+  **Форма вызова [`matrixf_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L27054):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_ludecomp_crout(_x := input__x; _rx := input__rx; _cx := input__cx; _l := input__l; _u := input__u; _p := input__p)
+  audio\dsp\liquid_dsp\matrixf_ludecomp_crout(input__x input__rx input__cx input__l input__u input__p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2245,10 +2245,10 @@ MatrixProduct:
 
   Выполните разложение L/U/P, method Дулитла.
 
-  **Форма вызова:**
+  **Форма вызова [`matrixf_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L27065):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_ludecomp_doolittle(_x := input__x; _rx := input__rx; _cx := input__cx; _l := input__l; _u := input__u; _p := input__p)
+  audio\dsp\liquid_dsp\matrixf_ludecomp_doolittle(input__x input__rx input__cx input__l input__u input__p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2261,10 +2261,10 @@ MatrixProduct:
 
   Умножьте две матрицы \(\vec{X}\) и \(\vec{Y}\), сохранив результат в \(\vec{Z}\). примечание: _rz = _rx, _cz = _cy и _cx = _ry
 
-  **Форма вызова:**
+  **Форма вызова [`matrixf_mul`](../../docs/core_catalog/bindings/audio.lm2#L27108):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_mul(_x := input__x; _rx := input__rx; _cx := input__cx; _y := input__y; _ry := input__ry; _cy := input__cy; _z := input__z; _rz := input__rz; _cz := input__cz)
+  audio\dsp\liquid_dsp\matrixf_mul(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2277,10 +2277,10 @@ MatrixProduct:
 
   Вычислите \(\vec{X}\vec{X}^H\) на матрице \(m \times n\). Результатом является матрица \(m \times m\).
 
-  **Форма вызова:**
+  **Форма вызова [`matrixf_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L26962):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_mul_hermitian(_x := input__x; _m := input__m; _n := input__n; _xxH := input__xxH)
+  audio\dsp\liquid_dsp\matrixf_mul_hermitian(input__x input__m input__n input__xxH)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2293,10 +2293,10 @@ MatrixProduct:
 
   Вычислите \(\vec{X}\vec{X}^T\) на матрице \(m \times n\). Результатом является матрица \(m \times m\).
 
-  **Форма вызова:**
+  **Форма вызова [`matrixf_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L26978):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_mul_transpose(_x := input__x; _m := input__m; _n := input__n; _xxT := input__xxT)
+  audio\dsp\liquid_dsp\matrixf_mul_transpose(input__x input__m input__n input__xxT)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2309,10 +2309,10 @@ MatrixProduct:
 
   Сгенерируйте матрицу размера \(n\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixf_ones`](../../docs/core_catalog/bindings/audio.lm2#L26873):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_ones(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixf_ones(input__x input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2325,10 +2325,10 @@ MatrixProduct:
 
   Выполнить поточечное деление между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохранив результат в выходной матрице \(\vec{Z}\) То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j}/\vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixf_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L26079):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_pdiv(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixf_pdiv(input__x input__y input__z input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2341,10 +2341,10 @@ MatrixProduct:
 
   Поворот на элементе \(\vec{X}_{i,j}\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixf_pivot`](../../docs/core_catalog/bindings/audio.lm2#L27127):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_pivot(_x := input__x; _r := input__r; _c := input__c; _i := input__i; _j := input__j)
+  audio\dsp\liquid_dsp\matrixf_pivot(input__x input__r input__c input__i input__j)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2357,10 +2357,10 @@ MatrixProduct:
 
   Выполните поточечное умножение между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохранив результат в выходной матрице \(\vec{Z}\) То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j} \vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixf_pmul`](../../docs/core_catalog/bindings/audio.lm2#L26091):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_pmul(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixf_pmul(input__x input__y input__z input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2373,10 +2373,10 @@ MatrixProduct:
 
   Распечатать array как матрицу на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`matrixf_print`](../../docs/core_catalog/bindings/audio.lm2#L26881):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_print(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixf_print(input__x input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2389,10 +2389,10 @@ MatrixProduct:
 
   Выполните разложение Q/R с использованием алгоритма Грама-Шмидта так, чтобы \( \vec{A} = \vec{Q} \vec{R} \) и \( \vec{Q}^T \vec{Q} = \vec{I}_n \) и \(\vec{R\}\) является диагональной \(m \times m\) матрицей. Примечание: все матрицы квадратные.
 
-  **Форма вызова:**
+  **Форма вызова [`matrixf_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L26999):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_qrdecomp_gramschmidt(_a := input__a; _m := input__m; _n := input__n; _q := input__q; _r := input__r)
+  audio\dsp\liquid_dsp\matrixf_qrdecomp_gramschmidt(input__a input__m input__n input__q input__r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2405,10 +2405,10 @@ MatrixProduct:
 
   Выполнить поточечное вычитание между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохранив результат в выходной матрице \(\vec{Z}\) То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j}-\vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixf_sub`](../../docs/core_catalog/bindings/audio.lm2#L26103):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_sub(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixf_sub(input__x input__y input__z input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2421,10 +2421,10 @@ MatrixProduct:
 
   Поменять местами строки _r1 и _r2 матрицы \(\vec{X}\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixf_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L27145):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_swaprows(_x := input__x; _r := input__r; _c := input__c; _r1 := input__r1; _r2 := input__r2)
+  audio\dsp\liquid_dsp\matrixf_swaprows(input__x input__r input__c input__r1 input__r2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2437,10 +2437,10 @@ MatrixProduct:
 
   Вычислить транспонирование матрицы \(\vec{X}\) на месте
 
-  **Форма вызова:**
+  **Форма вызова [`matrixf_trans`](../../docs/core_catalog/bindings/audio.lm2#L26889):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_trans(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixf_trans(input__x input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2453,10 +2453,10 @@ MatrixProduct:
 
   Вычислите \(\vec{X}^T\vec{X}\) на матрице \(m \times n\). Результатом является матрица \(n \times n\).
 
-  **Форма вызова:**
+  **Форма вызова [`matrixf_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L26946):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_transpose_mul(_x := input__x; _m := input__m; _n := input__n; _xTx := input__xTx)
+  audio\dsp\liquid_dsp\matrixf_transpose_mul(input__x input__m input__n input__xTx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2469,10 +2469,10 @@ MatrixProduct:
 
   Сгенерируйте матрицу, состоящую из всех нулей, размером \(n\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixf_zeros`](../../docs/core_catalog/bindings/audio.lm2#L26897):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_zeros(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixf_zeros(input__x input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2495,10 +2495,10 @@ MatrixProduct:
 
   Выполните поточечное сложение между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохраняя результат в выходной матрице \(\vec{Z}\). То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j}+\vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixcf_add`](../../docs/core_catalog/bindings/audio.lm2#L24286):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_add(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixcf_add(input__x input__y input__z input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2511,10 +2511,10 @@ MatrixProduct:
 
   Дополните две матрицы \(\vec{X}\) и \(\vec{Y}\), сохранив результат в \(\vec{Z}\) примечание: _rz = _rx = _ry, _rx = _ry и _cz = _cx + _cy
 
-  **Форма вызова:**
+  **Форма вызова [`matrixcf_aug`](../../docs/core_catalog/bindings/audio.lm2#L25160):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_aug(_x := input__x; _rx := input__rx; _cx := input__cx; _y := input__y; _ry := input__ry; _cy := input__cy; _z := input__z; _rz := input__rz; _cz := input__cz)
+  audio\dsp\liquid_dsp\matrixcf_aug(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2527,10 +2527,10 @@ MatrixProduct:
 
   Решите линейную систему уравнений method сопряженных градиентов.
 
-  **Форма вызова:**
+  **Форма вызова [`matrixcf_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L24913):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_cgsolve(_A := input__A; _n := input__n; _b := input__b; _x := input__x; _opts := input__opts)
+  audio\dsp\liquid_dsp\matrixcf_cgsolve(input__A input__n input__b input__x input__opts)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2543,10 +2543,10 @@ MatrixProduct:
 
   Вычислите разложение Холецкого симметричной/эрмитовой положительно определенной матрицы как \( \vec{A} = \vec{L}\vec{L}^T \)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixcf_chol`](../../docs/core_catalog/bindings/audio.lm2#L24837):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_chol(_a := input__a; _n := input__n; _l := input__l)
+  audio\dsp\liquid_dsp\matrixcf_chol(input__a input__n input__l)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2559,10 +2559,10 @@ MatrixProduct:
 
   Вычислить определитель квадратной матрицы \(\vec{X}\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixcf_det`](../../docs/core_catalog/bindings/audio.lm2#L25070):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_det(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixcf_det(input__x input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2575,10 +2575,10 @@ MatrixProduct:
 
   Решите \(\vec{X} = \vec{Y} \vec{Z}\) для \(\vec{Z}\) для квадратных матриц размера \(n\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixcf_div`](../../docs/core_catalog/bindings/audio.lm2#L24246):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_div(_x := input__x; _y := input__y; _z := input__z; _n := input__n)
+  audio\dsp\liquid_dsp\matrixcf_div(input__x input__y input__z input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2591,10 +2591,10 @@ MatrixProduct:
 
   Сгенерируйте единичную квадратную матрицу размера \(n\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixcf_eye`](../../docs/core_catalog/bindings/audio.lm2#L24668):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_eye(_x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\matrixcf_eye(input__x input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2607,10 +2607,10 @@ MatrixProduct:
 
   Выполните исключение Гаусса-Жордана на матрице \(\vec{X}\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixcf_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L25084):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_gjelim(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixcf_gjelim(input__x input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2623,10 +2623,10 @@ MatrixProduct:
 
   Выполните ортонормировку с помощью алгоритма Грама-Шмидта.
 
-  **Форма вызова:**
+  **Форма вызова [`matrixcf_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L25245):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_gramschmidt(_A := input__A; _r := input__r; _c := input__c; _v := input__v)
+  audio\dsp\liquid_dsp\matrixcf_gramschmidt(input__A input__r input__c input__v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2639,10 +2639,10 @@ MatrixProduct:
 
   Вычислите эрмитово транспонирование на месте матрицы \(\vec{X}\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixcf_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L25092):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_hermitian(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixcf_hermitian(input__x input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2655,10 +2655,10 @@ MatrixProduct:
 
   Вычислите \(\vec{X}^H\vec{X}\) на матрице \(m \times n\). Результатом является матрица \(n \times n\).
 
-  **Форма вызова:**
+  **Форма вызова [`matrixcf_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L25261):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_hermitian_mul(_x := input__x; _m := input__m; _n := input__n; _xHx := input__xHx)
+  audio\dsp\liquid_dsp\matrixcf_hermitian_mul(input__x input__m input__n input__xHx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2671,10 +2671,10 @@ MatrixProduct:
 
   Вычислить обратную квадратную матрицу \(\vec{X}\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixcf_inv`](../../docs/core_catalog/bindings/audio.lm2#L25100):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_inv(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixcf_inv(input__x input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2687,10 +2687,10 @@ MatrixProduct:
 
   Решите линейную систему \(n\) уравнений: \(\vec{A}\vec{x} = \vec{b}\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixcf_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L24923):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_linsolve(_A := input__A; _n := input__n; _b := input__b; _x := input__x; _opts := input__opts)
+  audio\dsp\liquid_dsp\matrixcf_linsolve(input__A input__n input__b input__x input__opts)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2703,10 +2703,10 @@ MatrixProduct:
 
   Выполните разложение L/U/P, используя method Краута.
 
-  **Форма вызова:**
+  **Форма вызова [`matrixcf_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L25217):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_ludecomp_crout(_x := input__x; _rx := input__rx; _cx := input__cx; _l := input__l; _u := input__u; _p := input__p)
+  audio\dsp\liquid_dsp\matrixcf_ludecomp_crout(input__x input__rx input__cx input__l input__u input__p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2719,10 +2719,10 @@ MatrixProduct:
 
   Выполните разложение L/U/P, method Дулитла.
 
-  **Форма вызова:**
+  **Форма вызова [`matrixcf_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L25228):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_ludecomp_doolittle(_x := input__x; _rx := input__rx; _cx := input__cx; _l := input__l; _u := input__u; _p := input__p)
+  audio\dsp\liquid_dsp\matrixcf_ludecomp_doolittle(input__x input__rx input__cx input__l input__u input__p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2735,10 +2735,10 @@ MatrixProduct:
 
   Умножьте две матрицы \(\vec{X}\) и \(\vec{Y}\), сохранив результат в \(\vec{Z}\). примечание: _rz = _rx, _cz = _cy и _cx = _ry
 
-  **Форма вызова:**
+  **Форма вызова [`matrixcf_mul`](../../docs/core_catalog/bindings/audio.lm2#L25175):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_mul(_x := input__x; _rx := input__rx; _cx := input__cx; _y := input__y; _ry := input__ry; _cy := input__cy; _z := input__z; _rz := input__rz; _cz := input__cz)
+  audio\dsp\liquid_dsp\matrixcf_mul(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2751,10 +2751,10 @@ MatrixProduct:
 
   Вычислите \(\vec{X}\vec{X}^H\) на матрице \(m \times n\). Результатом является матрица \(m \times m\).
 
-  **Форма вызова:**
+  **Форма вызова [`matrixcf_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L25293):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_mul_hermitian(_x := input__x; _m := input__m; _n := input__n; _xxH := input__xxH)
+  audio\dsp\liquid_dsp\matrixcf_mul_hermitian(input__x input__m input__n input__xxH)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2767,10 +2767,10 @@ MatrixProduct:
 
   Вычислите \(\vec{X}\vec{X}^T\) на матрице \(m \times n\). Результатом является матрица \(m \times m\).
 
-  **Форма вызова:**
+  **Форма вызова [`matrixcf_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L25309):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_mul_transpose(_x := input__x; _m := input__m; _n := input__n; _xxT := input__xxT)
+  audio\dsp\liquid_dsp\matrixcf_mul_transpose(input__x input__m input__n input__xxT)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2783,10 +2783,10 @@ MatrixProduct:
 
   Сгенерируйте матрицу размера \(n\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixcf_ones`](../../docs/core_catalog/bindings/audio.lm2#L25108):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_ones(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixcf_ones(input__x input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2799,10 +2799,10 @@ MatrixProduct:
 
   Выполнить поточечное деление между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохранив результат в выходной матрице \(\vec{Z}\) То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j}/\vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixcf_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L24298):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_pdiv(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixcf_pdiv(input__x input__y input__z input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2815,10 +2815,10 @@ MatrixProduct:
 
   Поворот на элементе \(\vec{X}_{i,j}\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixcf_pivot`](../../docs/core_catalog/bindings/audio.lm2#L25328):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_pivot(_x := input__x; _r := input__r; _c := input__c; _i := input__i; _j := input__j)
+  audio\dsp\liquid_dsp\matrixcf_pivot(input__x input__r input__c input__i input__j)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2831,10 +2831,10 @@ MatrixProduct:
 
   Выполните поточечное умножение между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохранив результат в выходной матрице \(\vec{Z}\) То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j} \vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixcf_pmul`](../../docs/core_catalog/bindings/audio.lm2#L24310):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_pmul(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixcf_pmul(input__x input__y input__z input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2847,10 +2847,10 @@ MatrixProduct:
 
   Распечатать array как матрицу на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`matrixcf_print`](../../docs/core_catalog/bindings/audio.lm2#L25116):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_print(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixcf_print(input__x input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2863,10 +2863,10 @@ MatrixProduct:
 
   Выполните разложение Q/R с использованием алгоритма Грама-Шмидта так, чтобы \( \vec{A} = \vec{Q} \vec{R} \) и \( \vec{Q}^T \vec{Q} = \vec{I}_n \) и \(\vec{R\}\) является диагональной \(m \times m\) матрицей. Примечание: все матрицы квадратные.
 
-  **Форма вызова:**
+  **Форма вызова [`matrixcf_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L25196):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_qrdecomp_gramschmidt(_a := input__a; _m := input__m; _n := input__n; _q := input__q; _r := input__r)
+  audio\dsp\liquid_dsp\matrixcf_qrdecomp_gramschmidt(input__a input__m input__n input__q input__r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2879,10 +2879,10 @@ MatrixProduct:
 
   Выполнить поточечное вычитание между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохранив результат в выходной матрице \(\vec{Z}\) То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j}-\vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixcf_sub`](../../docs/core_catalog/bindings/audio.lm2#L24322):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_sub(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixcf_sub(input__x input__y input__z input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2895,10 +2895,10 @@ MatrixProduct:
 
   Поменять местами строки _r1 и _r2 матрицы \(\vec{X}\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixcf_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L25346):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_swaprows(_x := input__x; _r := input__r; _c := input__c; _r1 := input__r1; _r2 := input__r2)
+  audio\dsp\liquid_dsp\matrixcf_swaprows(input__x input__r input__c input__r1 input__r2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2911,10 +2911,10 @@ MatrixProduct:
 
   Вычислить транспонирование матрицы \(\vec{X}\) на месте
 
-  **Форма вызова:**
+  **Форма вызова [`matrixcf_trans`](../../docs/core_catalog/bindings/audio.lm2#L25124):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_trans(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixcf_trans(input__x input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2927,10 +2927,10 @@ MatrixProduct:
 
   Вычислите \(\vec{X}^T\vec{X}\) на матрице \(m \times n\). Результатом является матрица \(n \times n\).
 
-  **Форма вызова:**
+  **Форма вызова [`matrixcf_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L25277):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_transpose_mul(_x := input__x; _m := input__m; _n := input__n; _xTx := input__xTx)
+  audio\dsp\liquid_dsp\matrixcf_transpose_mul(input__x input__m input__n input__xTx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2943,10 +2943,10 @@ MatrixProduct:
 
   Сгенерируйте матрицу, состоящую из всех нулей, размером \(n\)
 
-  **Форма вызова:**
+  **Форма вызова [`matrixcf_zeros`](../../docs/core_catalog/bindings/audio.lm2#L25132):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_zeros(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixcf_zeros(input__x input__r input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2969,10 +2969,10 @@ MatrixProduct:
 
   Найдите комплексные корни многочлена. _p : полиномиальные коэффициенты, [размер: _n x 1] _k : полиномиальная длина
 
-  **Форма вызова:**
+  **Форма вызова [`poly_findroots`](../../docs/core_catalog/bindings/audio.lm2#L25567):**
 
   ```lm2
-  audio\dsp\liquid_dsp\poly_findroots(_poly := input__poly; _n := input__n; _roots := input__roots)
+  audio\dsp\liquid_dsp\poly_findroots(input__poly input__n input__roots)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2985,7 +2985,7 @@ MatrixProduct:
 
   Найдите комплексные корни многочлена, используя method Бэрстоу.
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `poly_findroots_bairstow`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [liquid.h:8131](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8131) · [liquid.h:8156](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8156)
 
@@ -2995,10 +2995,10 @@ MatrixProduct:
 
   Выполните аппроксимацию полиномом по методу наименьших квадратов для dataset
 
-  **Форма вызова:**
+  **Форма вызова [`poly_fit`](../../docs/core_catalog/bindings/audio.lm2#L25524):**
 
   ```lm2
-  audio\dsp\liquid_dsp\poly_fit(_x := input__x; _y := input__y; _n := input__n; _p := input__p; _k := input__k)
+  audio\dsp\liquid_dsp\poly_fit(input__x input__y input__n input__p input__k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3011,10 +3011,10 @@ MatrixProduct:
 
   Выполните точную подгонку полинома Лагранжа к dataset
 
-  **Форма вызова:**
+  **Форма вызова [`poly_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L25505):**
 
   ```lm2
-  audio\dsp\liquid_dsp\poly_fit_lagrange(_x := input__x; _y := input__y; _n := input__n; _p := input__p)
+  audio\dsp\liquid_dsp\poly_fit_lagrange(input__x input__y input__n input__p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3027,10 +3027,10 @@ MatrixProduct:
 
   Вычислите подгонку полинома Лагранжа в барицентрической форме.
 
-  **Форма вызова:**
+  **Форма вызова [`poly_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L25613):**
 
   ```lm2
-  audio\dsp\liquid_dsp\poly_fit_lagrange_barycentric(_x := input__x; _n := input__n; _w := input__w)
+  audio\dsp\liquid_dsp\poly_fit_lagrange_barycentric(input__x input__n input__w)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3043,10 +3043,10 @@ MatrixProduct:
 
   Разложите умножение двух многочленов \( (a[0] + a[1]x + a[2]x^2 + ...) (b[0] + b[1]x + b[2]x^2 + ...) \) as \( c[0] + c[1]x + c[2]x^2 + ... + c[n]x^n \) где order(c) = order(a) + порядок(b) + 1 и, следовательно, длина(c) = длина(a) + длина(b) - 1
 
-  **Форма вызова:**
+  **Форма вызова [`poly_mul`](../../docs/core_catalog/bindings/audio.lm2#L25663):**
 
   ```lm2
-  audio\dsp\liquid_dsp\poly_mul(_a := input__a; _order_a := input__order_a; _b := input__b; _order_b := input__order_b; _c := input__c)
+  audio\dsp\liquid_dsp\poly_mul(input__a input__order_a input__b input__order_b input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3059,10 +3059,10 @@ MatrixProduct:
 
   Оценить полином _p по значению _x
 
-  **Форма вызова:**
+  **Форма вызова [`poly_val`](../../docs/core_catalog/bindings/audio.lm2#L25552):**
 
   ```lm2
-  audio\dsp\liquid_dsp\poly_val(_p := input__p; _k := input__k; _x := input__x)
+  audio\dsp\liquid_dsp\poly_val(input__p input__k input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3075,10 +3075,10 @@ MatrixProduct:
 
   Выполните интерполяцию полинома Лагранжа с помощью барицентрической формы весов.
 
-  **Форма вызова:**
+  **Форма вызова [`poly_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L25380):**
 
   ```lm2
-  audio\dsp\liquid_dsp\poly_val_lagrange_barycentric(_x := input__x; _y := input__y; _w := input__w; _x0 := input__x0; _n := input__n)
+  audio\dsp\liquid_dsp\poly_val_lagrange_barycentric(input__x input__y input__w input__x0 input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3091,10 +3091,10 @@ MatrixProduct:
 
   Найдите комплексные корни многочлена. _p : полиномиальные коэффициенты, [размер: _n x 1] _k : полиномиальная длина
 
-  **Форма вызова:**
+  **Форма вызова [`polyc_findroots`](../../docs/core_catalog/bindings/audio.lm2#L23897):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyc_findroots(_poly := input__poly; _n := input__n; _roots := input__roots)
+  audio\dsp\liquid_dsp\polyc_findroots(input__poly input__n input__roots)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3107,7 +3107,7 @@ MatrixProduct:
 
   Найдите комплексные корни многочлена, используя method Бэрстоу.
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `polyc_findroots_bairstow`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [liquid.h:8131](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8131) · [liquid.h:8164](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8164)
 
@@ -3117,10 +3117,10 @@ MatrixProduct:
 
   Выполните аппроксимацию полиномом по методу наименьших квадратов для dataset
 
-  **Форма вызова:**
+  **Форма вызова [`polyc_fit`](../../docs/core_catalog/bindings/audio.lm2#L23789):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyc_fit(_x := input__x; _y := input__y; _n := input__n; _p := input__p; _k := input__k)
+  audio\dsp\liquid_dsp\polyc_fit(input__x input__y input__n input__p input__k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3133,10 +3133,10 @@ MatrixProduct:
 
   Выполните точную подгонку полинома Лагранжа к dataset
 
-  **Форма вызова:**
+  **Форма вызова [`polyc_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L23753):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyc_fit_lagrange(_x := input__x; _y := input__y; _n := input__n; _p := input__p)
+  audio\dsp\liquid_dsp\polyc_fit_lagrange(input__x input__y input__n input__p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3149,10 +3149,10 @@ MatrixProduct:
 
   Вычислите подгонку полинома Лагранжа в барицентрической форме.
 
-  **Форма вызова:**
+  **Форма вызова [`polyc_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L23927):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyc_fit_lagrange_barycentric(_x := input__x; _n := input__n; _w := input__w)
+  audio\dsp\liquid_dsp\polyc_fit_lagrange_barycentric(input__x input__n input__w)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3165,10 +3165,10 @@ MatrixProduct:
 
   Разложите умножение двух многочленов \( (a[0] + a[1]x + a[2]x^2 + ...) (b[0] + b[1]x + b[2]x^2 + ...) \) as \( c[0] + c[1]x + c[2]x^2 + ... + c[n]x^n \) где order(c) = order(a) + порядок(b) + 1 и, следовательно, длина(c) = длина(a) + длина(b) - 1
 
-  **Форма вызова:**
+  **Форма вызова [`polyc_mul`](../../docs/core_catalog/bindings/audio.lm2#L23838):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyc_mul(_a := input__a; _order_a := input__order_a; _b := input__b; _order_b := input__order_b; _c := input__c)
+  audio\dsp\liquid_dsp\polyc_mul(input__a input__order_a input__b input__order_b input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3181,10 +3181,10 @@ MatrixProduct:
 
   Оценить полином _p по значению _x
 
-  **Форма вызова:**
+  **Форма вызова [`polyc_val`](../../docs/core_catalog/bindings/audio.lm2#L23817):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyc_val(_p := input__p; _k := input__k; _x := input__x)
+  audio\dsp\liquid_dsp\polyc_val(input__p input__k input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3197,10 +3197,10 @@ MatrixProduct:
 
   Выполните интерполяцию полинома Лагранжа с помощью барицентрической формы весов.
 
-  **Форма вызова:**
+  **Форма вызова [`polyc_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L23645):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyc_val_lagrange_barycentric(_x := input__x; _y := input__y; _w := input__w; _x0 := input__x0; _n := input__n)
+  audio\dsp\liquid_dsp\polyc_val_lagrange_barycentric(input__x input__y input__w input__x0 input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3213,10 +3213,10 @@ MatrixProduct:
 
   Найдите комплексные корни многочлена. _p : полиномиальные коэффициенты, [размер: _n x 1] _k : полиномиальная длина
 
-  **Форма вызова:**
+  **Форма вызова [`polycf_findroots`](../../docs/core_catalog/bindings/audio.lm2#L24851):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polycf_findroots(_poly := input__poly; _n := input__n; _roots := input__roots)
+  audio\dsp\liquid_dsp\polycf_findroots(input__poly input__n input__roots)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3229,7 +3229,7 @@ MatrixProduct:
 
   Найдите комплексные корни многочлена, используя method Бэрстоу.
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `polycf_findroots_bairstow`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [liquid.h:8131](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8131) · [liquid.h:8168](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8168)
 
@@ -3239,10 +3239,10 @@ MatrixProduct:
 
   Выполните аппроксимацию полиномом по методу наименьших квадратов для dataset
 
-  **Форма вызова:**
+  **Форма вызова [`polycf_fit`](../../docs/core_catalog/bindings/audio.lm2#L24388):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polycf_fit(_x := input__x; _y := input__y; _n := input__n; _p := input__p; _k := input__k)
+  audio\dsp\liquid_dsp\polycf_fit(input__x input__y input__n input__p input__k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3255,10 +3255,10 @@ MatrixProduct:
 
   Выполните точную подгонку полинома Лагранжа к dataset
 
-  **Форма вызова:**
+  **Форма вызова [`polycf_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L24471):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polycf_fit_lagrange(_x := input__x; _y := input__y; _n := input__n; _p := input__p)
+  audio\dsp\liquid_dsp\polycf_fit_lagrange(input__x input__y input__n input__p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3271,10 +3271,10 @@ MatrixProduct:
 
   Вычислите подгонку полинома Лагранжа в барицентрической форме.
 
-  **Форма вызова:**
+  **Форма вызова [`polycf_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L24881):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polycf_fit_lagrange_barycentric(_x := input__x; _n := input__n; _w := input__w)
+  audio\dsp\liquid_dsp\polycf_fit_lagrange_barycentric(input__x input__n input__w)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3287,10 +3287,10 @@ MatrixProduct:
 
   Разложите умножение двух многочленов \( (a[0] + a[1]x + a[2]x^2 + ...) (b[0] + b[1]x + b[2]x^2 + ...) \) as \( c[0] + c[1]x + c[2]x^2 + ... + c[n]x^n \) где order(c) = order(a) + порядок(b) + 1 и, следовательно, длина(c) = длина(a) + длина(b) - 1
 
-  **Форма вызова:**
+  **Форма вызова [`polycf_mul`](../../docs/core_catalog/bindings/audio.lm2#L24944):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polycf_mul(_a := input__a; _order_a := input__order_a; _b := input__b; _order_b := input__order_b; _c := input__c)
+  audio\dsp\liquid_dsp\polycf_mul(input__a input__order_a input__b input__order_b input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3303,10 +3303,10 @@ MatrixProduct:
 
   Оценить полином _p по значению _x
 
-  **Форма вызова:**
+  **Форма вызова [`polycf_val`](../../docs/core_catalog/bindings/audio.lm2#L24683):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polycf_val(_p := input__p; _k := input__k; _x := input__x)
+  audio\dsp\liquid_dsp\polycf_val(input__p input__k input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3319,10 +3319,10 @@ MatrixProduct:
 
   Выполните интерполяцию полинома Лагранжа с помощью барицентрической формы весов.
 
-  **Форма вызова:**
+  **Форма вызова [`polycf_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L24265):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polycf_val_lagrange_barycentric(_x := input__x; _y := input__y; _w := input__w; _x0 := input__x0; _n := input__n)
+  audio\dsp\liquid_dsp\polycf_val_lagrange_barycentric(input__x input__y input__w input__x0 input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3335,10 +3335,10 @@ MatrixProduct:
 
   Найдите комплексные корни многочлена. _p : полиномиальные коэффициенты, [размер: _n x 1] _k : полиномиальная длина
 
-  **Форма вызова:**
+  **Форма вызова [`polyf_findroots`](../../docs/core_catalog/bindings/audio.lm2#L26529):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyf_findroots(_poly := input__poly; _n := input__n; _roots := input__roots)
+  audio\dsp\liquid_dsp\polyf_findroots(input__poly input__n input__roots)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3351,7 +3351,7 @@ MatrixProduct:
 
   Найдите комплексные корни многочлена, используя method Бэрстоу.
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `polyf_findroots_bairstow`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [liquid.h:8131](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8131) · [liquid.h:8160](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8160)
 
@@ -3361,10 +3361,10 @@ MatrixProduct:
 
   Выполните аппроксимацию полиномом по методу наименьших квадратов для dataset
 
-  **Форма вызова:**
+  **Форма вызова [`polyf_fit`](../../docs/core_catalog/bindings/audio.lm2#L26268):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyf_fit(_x := input__x; _y := input__y; _n := input__n; _p := input__p; _k := input__k)
+  audio\dsp\liquid_dsp\polyf_fit(input__x input__y input__n input__p input__k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3377,10 +3377,10 @@ MatrixProduct:
 
   Выполните точную подгонку полинома Лагранжа к dataset
 
-  **Форма вызова:**
+  **Форма вызова [`polyf_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L26225):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyf_fit_lagrange(_x := input__x; _y := input__y; _n := input__n; _p := input__p)
+  audio\dsp\liquid_dsp\polyf_fit_lagrange(input__x input__y input__n input__p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3393,10 +3393,10 @@ MatrixProduct:
 
   Вычислите подгонку полинома Лагранжа в барицентрической форме.
 
-  **Форма вызова:**
+  **Форма вызова [`polyf_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L26614):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyf_fit_lagrange_barycentric(_x := input__x; _n := input__n; _w := input__w)
+  audio\dsp\liquid_dsp\polyf_fit_lagrange_barycentric(input__x input__n input__w)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3409,10 +3409,10 @@ MatrixProduct:
 
   Разложите умножение двух многочленов \( (a[0] + a[1]x + a[2]x^2 + ...) (b[0] + b[1]x + b[2]x^2 + ...) \) as \( c[0] + c[1]x + c[2]x^2 + ... + c[n]x^n \) где order(c) = order(a) + порядок(b) + 1 и, следовательно, длина(c) = длина(a) + длина(b) - 1
 
-  **Форма вызова:**
+  **Форма вызова [`polyf_mul`](../../docs/core_catalog/bindings/audio.lm2#L26778):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyf_mul(_a := input__a; _order_a := input__order_a; _b := input__b; _order_b := input__order_b; _c := input__c)
+  audio\dsp\liquid_dsp\polyf_mul(input__a input__order_a input__b input__order_b input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3425,10 +3425,10 @@ MatrixProduct:
 
   Оценить полином _p по значению _x
 
-  **Форма вызова:**
+  **Форма вызова [`polyf_val`](../../docs/core_catalog/bindings/audio.lm2#L26440):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyf_val(_p := input__p; _k := input__k; _x := input__x)
+  audio\dsp\liquid_dsp\polyf_val(input__p input__k input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3441,10 +3441,10 @@ MatrixProduct:
 
   Выполните интерполяцию полинома Лагранжа с помощью барицентрической формы весов.
 
-  **Форма вызова:**
+  **Форма вызова [`polyf_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L26029):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyf_val_lagrange_barycentric(_x := input__x; _y := input__y; _w := input__w; _x0 := input__x0; _n := input__n)
+  audio\dsp\liquid_dsp\polyf_val_lagrange_barycentric(input__x input__y input__w input__x0 input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3467,10 +3467,10 @@ MatrixProduct:
 
   Обнулить все элементы и сохранить выделенную memory
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixb_clear`](../../docs/core_catalog/bindings/audio.lm2#L10143):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_clear(_q := input__q)
+  audio\dsp\liquid_dsp\smatrixb_clear(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3483,10 +3483,10 @@ MatrixProduct:
 
   Создайте \(M \times N\) разреженную матрицу, инициализированную нулями.
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixb_create`](../../docs/core_catalog/bindings/audio.lm2#L30216):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_create(_m := input__m; _n := input__n)
+  audio\dsp\liquid_dsp\smatrixb_create(input__m input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3499,10 +3499,10 @@ MatrixProduct:
 
   Создайте \(M \times N\) разреженную матрицу, инициализированную в array.
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixb_create_array`](../../docs/core_catalog/bindings/audio.lm2#L18662):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_create_array(_x := input__x; _m := input__m; _n := input__n)
+  audio\dsp\liquid_dsp\smatrixb_create_array(input__x input__m input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3515,10 +3515,10 @@ MatrixProduct:
 
   Удалить элемент по index, освободив memory
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixb_delete`](../../docs/core_catalog/bindings/audio.lm2#L21341):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_delete(_q := input__q; _m := input__m; _n := input__n)
+  audio\dsp\liquid_dsp\smatrixb_delete(input__q input__m input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3531,10 +3531,10 @@ MatrixProduct:
 
   Уничтожить object, освободив всю внутреннюю memory
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixb_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10149):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\smatrixb_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3547,10 +3547,10 @@ MatrixProduct:
 
   Инициализировать единичную матрицу; установите для всех диагональных элементов значение 1, для всех остальных — 0. Это делается как с квадратными, так и с неквадратными матрицами.
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixb_eye`](../../docs/core_catalog/bindings/audio.lm2#L10156):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_eye(_q := input__q)
+  audio\dsp\liquid_dsp\smatrixb_eye(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3563,10 +3563,10 @@ MatrixProduct:
 
   Получить значение из матрицы в указанной строке и столбце
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixb_get`](../../docs/core_catalog/bindings/audio.lm2#L21327):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_get(_q := input__q; _m := input__m; _n := input__n)
+  audio\dsp\liquid_dsp\smatrixb_get(input__q input__m input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3579,10 +3579,10 @@ MatrixProduct:
 
   Вставьте элемент по index, выделив memory по мере необходимости.
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixb_insert`](../../docs/core_catalog/bindings/audio.lm2#L21366):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_insert(_q := input__q; _m := input__m; _n := input__n; _v := input__v)
+  audio\dsp\liquid_dsp\smatrixb_insert(input__q input__m input__n input__v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3595,10 +3595,10 @@ MatrixProduct:
 
   Определите, установлено ли значение (выделенная memory)
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixb_isset`](../../docs/core_catalog/bindings/audio.lm2#L21349):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_isset(_q := input__q; _m := input__m; _n := input__n)
+  audio\dsp\liquid_dsp\smatrixb_isset(input__q input__m input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3611,10 +3611,10 @@ MatrixProduct:
 
   Умножьте две разреженные матрицы, \( \vec{Z} = \vec{X} \vec{Y} \)
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixb_mul`](../../docs/core_catalog/bindings/audio.lm2#L10188):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_mul(_x := input__x; _y := input__y; _z := input__z)
+  audio\dsp\liquid_dsp\smatrixb_mul(input__x input__y input__z)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3627,10 +3627,10 @@ MatrixProduct:
 
   матричные перекрестные method
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixb_mulf`](../../docs/core_catalog/bindings/audio.lm2#L21312):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_mulf(_A := input__A; _x := input__x; _mx := input__mx; _nx := input__nx; _y := input__y; _my := input__my; _ny := input__ny)
+  audio\dsp\liquid_dsp\smatrixb_mulf(input__A input__x input__mx input__nx input__y input__my input__ny)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3643,10 +3643,10 @@ MatrixProduct:
 
   Распечатать разреженную матрицу в компактной форме на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixb_print`](../../docs/core_catalog/bindings/audio.lm2#L10162):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_print(_q := input__q)
+  audio\dsp\liquid_dsp\smatrixb_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3659,10 +3659,10 @@ MatrixProduct:
 
   Обнулить все элементы и очистить memory
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixb_reset`](../../docs/core_catalog/bindings/audio.lm2#L10174):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_reset(_q := input__q)
+  audio\dsp\liquid_dsp\smatrixb_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3675,10 +3675,10 @@ MatrixProduct:
 
   Установите значение в матрице в указанной строке и столбце, при необходимости выделив memory.
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixb_set`](../../docs/core_catalog/bindings/audio.lm2#L21375):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_set(_q := input__q; _m := input__m; _n := input__n; _v := input__v)
+  audio\dsp\liquid_dsp\smatrixb_set(input__q input__m input__n input__v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3691,10 +3691,10 @@ MatrixProduct:
 
   Получить размер разреженной матрицы (количество строк и столбцов)
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixb_size`](../../docs/core_catalog/bindings/audio.lm2#L21274):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_size(_q := input__q; _m := input__m; _n := input__n)
+  audio\dsp\liquid_dsp\smatrixb_size(input__q input__m input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3707,10 +3707,10 @@ MatrixProduct:
 
   Умножьте разреженную матрицу на вектор
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixb_vmul`](../../docs/core_catalog/bindings/audio.lm2#L21259):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_vmul(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\smatrixb_vmul(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3723,10 +3723,10 @@ MatrixProduct:
 
   умножить разреженную двоичную матрицу на вектор с плавающей запятой
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixb_vmulf`](../../docs/core_catalog/bindings/audio.lm2#L21289):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_vmulf(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\smatrixb_vmulf(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3739,10 +3739,10 @@ MatrixProduct:
 
   Обнулить все элементы и сохранить выделенную memory
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixf_clear`](../../docs/core_catalog/bindings/audio.lm2#L10199):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_clear(_q := input__q)
+  audio\dsp\liquid_dsp\smatrixf_clear(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3755,10 +3755,10 @@ MatrixProduct:
 
   Создайте \(M \times N\) разреженную матрицу, инициализированную нулями.
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixf_create`](../../docs/core_catalog/bindings/audio.lm2#L30228):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_create(_m := input__m; _n := input__n)
+  audio\dsp\liquid_dsp\smatrixf_create(input__m input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3771,10 +3771,10 @@ MatrixProduct:
 
   Создайте \(M \times N\) разреженную матрицу, инициализированную в array.
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixf_create_array`](../../docs/core_catalog/bindings/audio.lm2#L26821):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_create_array(_x := input__x; _m := input__m; _n := input__n)
+  audio\dsp\liquid_dsp\smatrixf_create_array(input__x input__m input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3787,10 +3787,10 @@ MatrixProduct:
 
   Удалить элемент по index, освободив memory
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixf_delete`](../../docs/core_catalog/bindings/audio.lm2#L21434):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_delete(_q := input__q; _m := input__m; _n := input__n)
+  audio\dsp\liquid_dsp\smatrixf_delete(input__q input__m input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3803,10 +3803,10 @@ MatrixProduct:
 
   Уничтожить object, освободив всю внутреннюю memory
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10205):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\smatrixf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3819,10 +3819,10 @@ MatrixProduct:
 
   Инициализировать единичную матрицу; установите для всех диагональных элементов значение 1, для всех остальных — 0. Это делается как с квадратными, так и с неквадратными матрицами.
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixf_eye`](../../docs/core_catalog/bindings/audio.lm2#L10212):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_eye(_q := input__q)
+  audio\dsp\liquid_dsp\smatrixf_eye(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3835,10 +3835,10 @@ MatrixProduct:
 
   Получить значение из матрицы в указанной строке и столбце
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixf_get`](../../docs/core_catalog/bindings/audio.lm2#L21420):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_get(_q := input__q; _m := input__m; _n := input__n)
+  audio\dsp\liquid_dsp\smatrixf_get(input__q input__m input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3851,10 +3851,10 @@ MatrixProduct:
 
   Вставьте элемент по index, выделив memory по мере необходимости.
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixf_insert`](../../docs/core_catalog/bindings/audio.lm2#L21459):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_insert(_q := input__q; _m := input__m; _n := input__n; _v := input__v)
+  audio\dsp\liquid_dsp\smatrixf_insert(input__q input__m input__n input__v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3867,10 +3867,10 @@ MatrixProduct:
 
   Определите, установлено ли значение (выделенная memory)
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixf_isset`](../../docs/core_catalog/bindings/audio.lm2#L21442):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_isset(_q := input__q; _m := input__m; _n := input__n)
+  audio\dsp\liquid_dsp\smatrixf_isset(input__q input__m input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3883,10 +3883,10 @@ MatrixProduct:
 
   Умножьте две разреженные матрицы, \( \vec{Z} = \vec{X} \vec{Y} \)
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixf_mul`](../../docs/core_catalog/bindings/audio.lm2#L10244):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_mul(_x := input__x; _y := input__y; _z := input__z)
+  audio\dsp\liquid_dsp\smatrixf_mul(input__x input__y input__z)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3899,10 +3899,10 @@ MatrixProduct:
 
   Распечатать разреженную матрицу в компактной форме на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixf_print`](../../docs/core_catalog/bindings/audio.lm2#L10218):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_print(_q := input__q)
+  audio\dsp\liquid_dsp\smatrixf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3915,10 +3915,10 @@ MatrixProduct:
 
   Обнулить все элементы и очистить memory
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10230):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\smatrixf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3931,10 +3931,10 @@ MatrixProduct:
 
   Установите значение в матрице в указанной строке и столбце, при необходимости выделив memory.
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixf_set`](../../docs/core_catalog/bindings/audio.lm2#L21468):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_set(_q := input__q; _m := input__m; _n := input__n; _v := input__v)
+  audio\dsp\liquid_dsp\smatrixf_set(input__q input__m input__n input__v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3947,10 +3947,10 @@ MatrixProduct:
 
   Получить размер разреженной матрицы (количество строк и столбцов)
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixf_size`](../../docs/core_catalog/bindings/audio.lm2#L21390):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_size(_q := input__q; _m := input__m; _n := input__n)
+  audio\dsp\liquid_dsp\smatrixf_size(input__q input__m input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3963,10 +3963,10 @@ MatrixProduct:
 
   Умножьте разреженную матрицу на вектор
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixf_vmul`](../../docs/core_catalog/bindings/audio.lm2#L21405):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_vmul(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\smatrixf_vmul(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3979,10 +3979,10 @@ MatrixProduct:
 
   Обнулить все элементы и сохранить выделенную memory
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixi_clear`](../../docs/core_catalog/bindings/audio.lm2#L10255):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_clear(_q := input__q)
+  audio\dsp\liquid_dsp\smatrixi_clear(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3995,10 +3995,10 @@ MatrixProduct:
 
   Создайте \(M \times N\) разреженную матрицу, инициализированную нулями.
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixi_create`](../../docs/core_catalog/bindings/audio.lm2#L30240):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_create(_m := input__m; _n := input__n)
+  audio\dsp\liquid_dsp\smatrixi_create(input__m input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4011,10 +4011,10 @@ MatrixProduct:
 
   Создайте \(M \times N\) разреженную матрицу, инициализированную в array.
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixi_create_array`](../../docs/core_catalog/bindings/audio.lm2#L18326):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_create_array(_x := input__x; _m := input__m; _n := input__n)
+  audio\dsp\liquid_dsp\smatrixi_create_array(input__x input__m input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4027,10 +4027,10 @@ MatrixProduct:
 
   Удалить элемент по index, освободив memory
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixi_delete`](../../docs/core_catalog/bindings/audio.lm2#L21527):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_delete(_q := input__q; _m := input__m; _n := input__n)
+  audio\dsp\liquid_dsp\smatrixi_delete(input__q input__m input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4043,10 +4043,10 @@ MatrixProduct:
 
   Уничтожить object, освободив всю внутреннюю memory
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixi_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10261):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\smatrixi_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4059,10 +4059,10 @@ MatrixProduct:
 
   Инициализировать единичную матрицу; установите для всех диагональных элементов значение 1, для всех остальных — 0. Это делается как с квадратными, так и с неквадратными матрицами.
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixi_eye`](../../docs/core_catalog/bindings/audio.lm2#L10268):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_eye(_q := input__q)
+  audio\dsp\liquid_dsp\smatrixi_eye(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4075,10 +4075,10 @@ MatrixProduct:
 
   Получить значение из матрицы в указанной строке и столбце
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixi_get`](../../docs/core_catalog/bindings/audio.lm2#L21513):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_get(_q := input__q; _m := input__m; _n := input__n)
+  audio\dsp\liquid_dsp\smatrixi_get(input__q input__m input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4091,10 +4091,10 @@ MatrixProduct:
 
   Вставьте элемент по index, выделив memory по мере необходимости.
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixi_insert`](../../docs/core_catalog/bindings/audio.lm2#L21552):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_insert(_q := input__q; _m := input__m; _n := input__n; _v := input__v)
+  audio\dsp\liquid_dsp\smatrixi_insert(input__q input__m input__n input__v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4107,10 +4107,10 @@ MatrixProduct:
 
   Определите, установлено ли значение (выделенная memory)
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixi_isset`](../../docs/core_catalog/bindings/audio.lm2#L21535):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_isset(_q := input__q; _m := input__m; _n := input__n)
+  audio\dsp\liquid_dsp\smatrixi_isset(input__q input__m input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4123,10 +4123,10 @@ MatrixProduct:
 
   Умножьте две разреженные матрицы, \( \vec{Z} = \vec{X} \vec{Y} \)
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixi_mul`](../../docs/core_catalog/bindings/audio.lm2#L10300):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_mul(_x := input__x; _y := input__y; _z := input__z)
+  audio\dsp\liquid_dsp\smatrixi_mul(input__x input__y input__z)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4139,10 +4139,10 @@ MatrixProduct:
 
   Распечатать разреженную матрицу в компактной форме на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixi_print`](../../docs/core_catalog/bindings/audio.lm2#L10274):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_print(_q := input__q)
+  audio\dsp\liquid_dsp\smatrixi_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4155,10 +4155,10 @@ MatrixProduct:
 
   Обнулить все элементы и очистить memory
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixi_reset`](../../docs/core_catalog/bindings/audio.lm2#L10286):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_reset(_q := input__q)
+  audio\dsp\liquid_dsp\smatrixi_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4171,10 +4171,10 @@ MatrixProduct:
 
   Установите значение в матрице в указанной строке и столбце, при необходимости выделив memory.
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixi_set`](../../docs/core_catalog/bindings/audio.lm2#L21561):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_set(_q := input__q; _m := input__m; _n := input__n; _v := input__v)
+  audio\dsp\liquid_dsp\smatrixi_set(input__q input__m input__n input__v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4187,10 +4187,10 @@ MatrixProduct:
 
   Получить размер разреженной матрицы (количество строк и столбцов)
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixi_size`](../../docs/core_catalog/bindings/audio.lm2#L21498):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_size(_q := input__q; _m := input__m; _n := input__n)
+  audio\dsp\liquid_dsp\smatrixi_size(input__q input__m input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4203,10 +4203,10 @@ MatrixProduct:
 
   Умножьте разреженную матрицу на вектор
 
-  **Форма вызова:**
+  **Форма вызова [`smatrixi_vmul`](../../docs/core_catalog/bindings/audio.lm2#L21483):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_vmul(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\smatrixi_vmul(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

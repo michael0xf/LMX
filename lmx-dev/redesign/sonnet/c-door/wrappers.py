@@ -15,8 +15,10 @@ from pathlib import Path
 
 repo = Path(os.environ.get("LMX_REPO") or Path(__file__).resolve().parents[4])
 sys.path.insert(0, str(repo / "lmx-dev/bootstrap"))
+sys.path.insert(0, str(repo / "docs/core_catalog/tools"))
 sys.setrecursionlimit(100000)
-from syntax import lex, parse_source
+from syntax import _ExpressionParser, lex, parse_source
+from call_syntax import format_actuals
 
 SKIP_FILES = {("kernel", "memory.lm2")}            # the wrapper bodies keep the door
 
@@ -61,7 +63,7 @@ def raw_spans(line, tokens):
 
 
 def split_actuals(tokens, lo, hi):
-    """Top-level actuals between lo and hi (exclusive), separated by ; or ,"""
+    """Read ordinary Expressions; legacy one-field Structures may unwrap."""
     parts, depth, start = [], 0, lo
     for k in range(lo, hi):
         text = tokens[k].text
@@ -69,11 +71,24 @@ def split_actuals(tokens, lo, hi):
             depth += 1
         elif text in (")", "]", "}"):
             depth -= 1
-        elif depth == 0 and text in (";", ","):
+        elif depth == 0 and text == ";":
             parts.append((start, k))
             start = k + 1
     parts.append((start, hi))
-    return [p for p in parts if p[0] < p[1]] if hi > lo else []
+    actuals = []
+    for start, end in parts:
+        parser = _ExpressionParser(tokens[start:end])
+        fields = []
+        while parser.peek() is not None:
+            begin = parser.pos
+            parser.expression()
+            fields.append((start + begin, start + parser.pos))
+            if parser.peek() is not None and parser.peek().text == ",":
+                parser.take()
+        if len(parts) > 1 and len(fields) != 1:
+            raise ValueError("A multi-field semicolon Structure is not a list of C actuals")
+        actuals.extend(fields)
+    return actuals
 
 
 class Rewriter:
@@ -141,7 +156,7 @@ class Rewriter:
         actuals = [self.render(line, tokens, raw, a, b) for a, b in parts]
         self.stats[name] += 1
         if name in SIMPLE:
-            return "%s(%s)" % (SIMPLE[name], "; ".join(actuals)), close
+            return "%s(%s)" % (SIMPLE[name], format_actuals(actuals)), close
         if name in ATOMIC:
             place = "".join(tokens[k].text for k in range(parts[0][0], parts[0][1]))
             order = "".join(tokens[k].text for k in range(parts[-1][0], parts[-1][1]))
@@ -162,17 +177,17 @@ class Rewriter:
                     self.problems.append((tokens[i].line, "release store of a counter"))
                 if family == "cell" and not release:
                     self.problems.append((tokens[i].line, "relaxed store of a cell"))
-                return "Memory\\%s\\%s(%s; %s)" % (group, "release" if release else "store", actuals[0], actuals[1]), close
+                return "Memory\\%s\\%s(%s)" % (group, "release" if release else "store", format_actuals(actuals[:2])), close
             if family != "flag" or not acquire:
                 self.problems.append((tokens[i].line, "exchange outside the flag acquire form"))
                 return None
-            return "Memory\\flag_value_to_int\\exchange(%s; %s)" % (actuals[0], actuals[1]), close
+            return "Memory\\flag_value_to_int\\exchange(%s)" % format_actuals(actuals[:2]), close
         if name == "fread":
-            return "Platform\\stream_bytes_count\\read(%s; %s; %s)" % (actuals[3], actuals[0], actuals[2]), close
+            return "Platform\\stream_bytes_count\\read(%s)" % format_actuals([actuals[3], actuals[0], actuals[2]]), close
         if name == "fwrite":
-            return "Platform\\stream_bytes_count\\write(%s; %s; %s)" % (actuals[3], actuals[0], actuals[2]), close
+            return "Platform\\stream_bytes_count\\write(%s)" % format_actuals([actuals[3], actuals[0], actuals[2]]), close
         if name == "fputs":
-            return "Platform\\stream_text\\write(%s; %s)" % (actuals[1], actuals[0]), close
+            return "Platform\\stream_text\\write(%s)" % format_actuals([actuals[1], actuals[0]]), close
         if name == "printf":
             self.problems.append((tokens[i].line, "printf is rewritten by hand"))
             return None

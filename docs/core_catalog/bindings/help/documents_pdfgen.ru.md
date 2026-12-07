@@ -4,22 +4,24 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_2c32cb1db1b808a6"></a>
 ## `pdf_add_barcode`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF Документ для добавления штрих-кода |
-| `page` | `struct pdf_object *` | Страница для добавления штрих-кода (NULL => последняя добавленная страница) |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF Документ для добавления штрих-кода |
+| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Страница для добавления штрих-кода (NULL => последняя добавленная страница) |
 | `code` | `int` | type добавляемого штрих-кода (PDF_BARCODE_xxx) |
 | `x` | `float` | offset X для размещения штрих-кода |
 | `y` | `float` | offset по оси Y для размещения штрих-кода |
 | `width` | `float` | Ширина штрих-кода |
 | `height` | `float` | Высота штрих-кода |
-| `string` | `const char *` | Содержимое штрих-кода |
-| `colour` | `uint32_t` | Цвет для рисования штрих-кода |
+| `string` | `c.lmx_documents_pdfgen_readonly_char_c880666b6f` | Содержимое штрих-кода |
+| `colour` | `c.uint32_t` | Цвет для рисования штрих-кода |
 
 ```c
 int pdf_add_barcode ( struct pdf_doc * pdf , struct pdf_object * page , int code , float x , float y , float width , float height , const char * string , uint32_t colour )
@@ -29,10 +31,10 @@ int pdf_add_barcode ( struct pdf_doc * pdf , struct pdf_object * page , int code
 
 **Результат:** < 0 в случае неудачи, >= 0 в случае успеха.
 
-**Форма вызова:**
+**Форма вызова [`pdf_add_barcode`](../document.lm2#L89747):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_barcode(pdf := input_pdf; page := input_page; code := input_code; x := input_x; y := input_y; width := input_width; height := input_height; string := input_string; colour := input_colour)
+document\pdf\pdfgen\pdf_add_barcode(input_pdf input_page input_code input_x input_y input_width input_height input_string input_colour)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -45,12 +47,12 @@ document\pdf\pdfgen\pdf_add_barcode(pdf := input_pdf; page := input_page; code :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF Документ, к которому нужно добавить закладку |
-| `page` | `struct pdf_object *` | Страница для перехода к закладке (или NULL для последней добавленной страницы) |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF Документ, к которому нужно добавить закладку |
+| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Страница для перехода к закладке (или NULL для последней добавленной страницы) |
 | `parent` | `int` | ID ранее созданной закладки, которая является родительской для этой. -1, если это должна быть закладка верхнего уровня. |
-| `name` | `const char *` | string для связи с закладкой |
+| `name` | `c.lmx_documents_pdfgen_readonly_char_c880666b6f` | string для связи с закладкой |
 
 ```c
 int pdf_add_bookmark ( struct pdf_doc * pdf , struct pdf_object * page , int parent , const char * name )
@@ -60,10 +62,10 @@ int pdf_add_bookmark ( struct pdf_doc * pdf , struct pdf_object * page , int par
 
 **Результат:** < 0 в случае неудачи, новый идентификатор закладки в случае успеха
 
-**Форма вызова:**
+**Форма вызова [`pdf_add_bookmark`](../document.lm2#L89654):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_bookmark(pdf := input_pdf; page := input_page; parent := input_parent; name := input_name)
+document\pdf\pdfgen\pdf_add_bookmark(input_pdf input_page input_parent input_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -76,16 +78,16 @@ document\pdf\pdfgen\pdf_add_bookmark(pdf := input_pdf; page := input_page; paren
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF документ для добавления |
-| `page` | `struct pdf_object *` | Страница для добавления object (NULL => последняя добавленная страница) |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF документ для добавления |
+| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Страница для добавления object (NULL => последняя добавленная страница) |
 | `x` | `float` | offset X центра круга |
 | `y` | `float` | offset Y от центра круга |
 | `radius` | `float` | Радиус круга |
 | `width` | `float` | Ширина обводки контура круга |
-| `colour` | `uint32_t` | Цвет для рисования контура круга |
-| `fill_colour` | `uint32_t` | Цвет, чтобы заполнить круг |
+| `colour` | `c.uint32_t` | Цвет для рисования контура круга |
+| `fill_colour` | `c.uint32_t` | Цвет, чтобы заполнить круг |
 
 ```c
 int pdf_add_circle ( struct pdf_doc * pdf , struct pdf_object * page , float x , float y , float radius , float width , uint32_t colour , uint32_t fill_colour )
@@ -95,10 +97,10 @@ int pdf_add_circle ( struct pdf_doc * pdf , struct pdf_object * page , float x ,
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`pdf_add_circle`](../document.lm2#L89895):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_circle(pdf := input_pdf; page := input_page; x := input_x; y := input_y; radius := input_radius; width := input_width; colour := input_colour; fill_colour := input_fill_colour)
+document\pdf\pdfgen\pdf_add_circle(input_pdf input_page input_x input_y input_radius input_width input_colour input_fill_colour)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -111,10 +113,10 @@ document\pdf\pdfgen\pdf_add_circle(pdf := input_pdf; page := input_page; x := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF документ для добавления |
-| `page` | `struct pdf_object *` | Страница для добавления object (NULL => последняя добавленная страница) |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF документ для добавления |
+| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Страница для добавления object (NULL => последняя добавленная страница) |
 | `x1` | `float` | offset X начальной точки кривой |
 | `y1` | `float` | offset по оси Y начальной точки кривой |
 | `x2` | `float` | offset X конечной точки кривой |
@@ -124,7 +126,7 @@ document\pdf\pdfgen\pdf_add_circle(pdf := input_pdf; page := input_page; x := in
 | `xq2` | `float` | offset X второго элемента управления кривой |
 | `yq2` | `float` | offset Y второго элемента управления кривой |
 | `width` | `float` | Ширина кривой |
-| `colour` | `uint32_t` | Цвет для рисования кривой |
+| `colour` | `c.uint32_t` | Цвет для рисования кривой |
 
 ```c
 int pdf_add_cubic_bezier ( struct pdf_doc * pdf , struct pdf_object * page , float x1 , float y1 , float x2 , float y2 , float xq1 , float yq1 , float xq2 , float yq2 , float width , uint32_t colour )
@@ -134,10 +136,10 @@ int pdf_add_cubic_bezier ( struct pdf_doc * pdf , struct pdf_object * page , flo
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`pdf_add_cubic_bezier`](../document.lm2#L89583):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_cubic_bezier(pdf := input_pdf; page := input_page; x1 := input_x1; y1 := input_y1; x2 := input_x2; y2 := input_y2; xq1 := input_xq1; yq1 := input_yq1; xq2 := input_xq2; yq2 := input_yq2; width := input_width; colour := input_colour)
+document\pdf\pdfgen\pdf_add_cubic_bezier(input_pdf input_page input_x1 input_y1 input_x2 input_y2 input_xq1 input_yq1 input_xq2 input_yq2 input_width input_colour)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -150,15 +152,15 @@ document\pdf\pdfgen\pdf_add_cubic_bezier(pdf := input_pdf; page := input_page; x
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF документ для добавления |
-| `page` | `struct pdf_object *` | Страница для добавления object (NULL => последняя добавленная страница) |
-| `operations` | `struct pdf_path_operation *` | array операций рисования |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF документ для добавления |
+| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Страница для добавления object (NULL => последняя добавленная страница) |
+| `operations` | `c.lmx_documents_pdfgen_struct_pdf_path_operation_944d11464a` | array операций рисования |
 | `operation_count` | `int` | Количество операций |
 | `stroke_width` | `float` | Ширина хода |
-| `stroke_colour` | `uint32_t` | Цвет обводки кривой |
-| `fill_colour` | `uint32_t` | Цвет для заполнения пути |
+| `stroke_colour` | `c.uint32_t` | Цвет обводки кривой |
+| `fill_colour` | `c.uint32_t` | Цвет для заполнения пути |
 
 ```c
 int pdf_add_custom_path ( struct pdf_doc * pdf , struct pdf_object * page , struct pdf_path_operation * operations , int operation_count , float stroke_width , uint32_t stroke_colour , uint32_t fill_colour )
@@ -168,10 +170,10 @@ int pdf_add_custom_path ( struct pdf_doc * pdf , struct pdf_object * page , stru
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`pdf_add_custom_path`](../document.lm2#L89821):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_custom_path(pdf := input_pdf; page := input_page; operations := input_operations; operation_count := input_operation_count; stroke_width := input_stroke_width; stroke_colour := input_stroke_colour; fill_colour := input_fill_colour)
+document\pdf\pdfgen\pdf_add_custom_path(input_pdf input_page input_operations input_operation_count input_stroke_width input_stroke_colour input_fill_colour)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -184,17 +186,17 @@ document\pdf\pdfgen\pdf_add_custom_path(pdf := input_pdf; page := input_page; op
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF документ для добавления |
-| `page` | `struct pdf_object *` | Страница для добавления object (NULL => последняя добавленная страница) |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF документ для добавления |
+| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Страница для добавления object (NULL => последняя добавленная страница) |
 | `x` | `float` | offset X центра эллипса |
 | `y` | `float` | offset Y центра эллипса |
 | `xradius` | `float` | Радиус эллипса по оси X |
 | `yradius` | `float` | Радиус эллипса по оси Y |
 | `width` | `float` | Ширина контура эллипса |
-| `colour` | `uint32_t` | Цвет для рисования контура эллипса |
-| `fill_colour` | `uint32_t` | Цвет для заполнения эллипса |
+| `colour` | `c.uint32_t` | Цвет для рисования контура эллипса |
+| `fill_colour` | `c.uint32_t` | Цвет для заполнения эллипса |
 
 ```c
 int pdf_add_ellipse ( struct pdf_doc * pdf , struct pdf_object * page , float x , float y , float xradius , float yradius , float width , uint32_t colour , uint32_t fill_colour )
@@ -204,10 +206,10 @@ int pdf_add_ellipse ( struct pdf_doc * pdf , struct pdf_object * page , float x 
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`pdf_add_ellipse`](../document.lm2#L89635):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_ellipse(pdf := input_pdf; page := input_page; x := input_x; y := input_y; xradius := input_xradius; yradius := input_yradius; width := input_width; colour := input_colour; fill_colour := input_fill_colour)
+document\pdf\pdfgen\pdf_add_ellipse(input_pdf input_page input_x input_y input_xradius input_yradius input_width input_colour input_fill_colour)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -220,15 +222,15 @@ document\pdf\pdfgen\pdf_add_ellipse(pdf := input_pdf; page := input_page; x := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF документ для добавления |
-| `page` | `struct pdf_object *` | Страница для добавления object (NULL => последняя добавленная страница) |
-| `x` | `float [ ]` | array offset X точек, составляющих многоугольник |
-| `y` | `float [ ]` | array offset Y точек, составляющих многоугольник |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF документ для добавления |
+| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Страница для добавления object (NULL => последняя добавленная страница) |
+| `x` | `c.lmx_documents_pdfgen_float_1b787d57d0` | array offset X точек, составляющих многоугольник |
+| `y` | `c.lmx_documents_pdfgen_float_1b787d57d0` | array offset Y точек, составляющих многоугольник |
 | `count` | `int` | Количество точек, составляющих многоугольник |
 | `border_width` | `float` | Ширина границы полигона |
-| `colour` | `uint32_t` | Цвет для рисования многоугольника |
+| `colour` | `c.uint32_t` | Цвет для рисования многоугольника |
 
 ```c
 int pdf_add_filled_polygon ( struct pdf_doc * pdf , struct pdf_object * page , float x [ ] , float y [ ] , int count , float border_width , uint32_t colour )
@@ -238,10 +240,10 @@ int pdf_add_filled_polygon ( struct pdf_doc * pdf , struct pdf_object * page , f
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`pdf_add_filled_polygon`](../document.lm2#L89919):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_filled_polygon(pdf := input_pdf; page := input_page; x := input_x; y := input_y; count := input_count; border_width := input_border_width; colour := input_colour)
+document\pdf\pdfgen\pdf_add_filled_polygon(input_pdf input_page input_x input_y input_count input_border_width input_colour)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -254,16 +256,16 @@ document\pdf\pdfgen\pdf_add_filled_polygon(pdf := input_pdf; page := input_page;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF документ для добавления |
-| `page` | `struct pdf_object *` | Страница для добавления object (NULL => последняя добавленная страница) |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF документ для добавления |
+| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Страница для добавления object (NULL => последняя добавленная страница) |
 | `x` | `float` | offset по X для начала прямоугольника |
 | `y` | `float` | offset по оси Y для начала прямоугольника |
 | `width` | `float` | Ширина прямоугольника |
 | `height` | `float` | Высота прямоугольника |
 | `border_width` | `float` | Ширина границы прямоугольника |
-| `colour` | `uint32_t` | Цвет для рисования прямоугольника |
+| `colour` | `c.uint32_t` | Цвет для рисования прямоугольника |
 
 ```c
 int pdf_add_filled_rectangle ( struct pdf_doc * pdf , struct pdf_object * page , float x , float y , float width , float height , float border_width , uint32_t colour )
@@ -273,10 +275,10 @@ int pdf_add_filled_rectangle ( struct pdf_doc * pdf , struct pdf_object * page ,
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`pdf_add_filled_rectangle`](../document.lm2#L89705):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_filled_rectangle(pdf := input_pdf; page := input_page; x := input_x; y := input_y; width := input_width; height := input_height; border_width := input_border_width; colour := input_colour)
+document\pdf\pdfgen\pdf_add_filled_rectangle(input_pdf input_page input_x input_y input_width input_height input_border_width input_colour)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -289,15 +291,15 @@ document\pdf\pdfgen\pdf_add_filled_rectangle(pdf := input_pdf; page := input_pag
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF документ, в который нужно добавить изображение. |
-| `page` | `struct pdf_object *` | Страница для добавления изображения (NULL => последняя добавленная страница) |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF документ, в который нужно добавить изображение. |
+| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Страница для добавления изображения (NULL => последняя добавленная страница) |
 | `x` | `float` | offset по X для размещения изображения |
 | `y` | `float` | offset по оси Y для размещения изображения |
 | `display_width` | `float` | Отображаемая ширина изображения |
 | `display_height` | `float` | Отображаемая высота изображения |
-| `data` | `const uint8_t *` | byte данных изображения |
+| `data` | `c.lmx_documents_pdfgen_readonly_uint8_t_1c04943b29` | byte данных изображения |
 | `len` | `size_t` | Длина данных |
 
 ```c
@@ -308,10 +310,10 @@ int pdf_add_image_data ( struct pdf_doc * pdf , struct pdf_object * page , float
 
 **Результат:** < 0 в случае неудачи, >= 0 в случае успеха.
 
-**Форма вызова:**
+**Форма вызова [`pdf_add_image_data`](../document.lm2#L90018):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_image_data(pdf := input_pdf; page := input_page; x := input_x; y := input_y; display_width := input_display_width; display_height := input_display_height; data := input_data; len := input_len)
+document\pdf\pdfgen\pdf_add_image_data(input_pdf input_page input_x input_y input_display_width input_display_height input_data input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -324,15 +326,15 @@ document\pdf\pdfgen\pdf_add_image_data(pdf := input_pdf; page := input_page; x :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF Документ, к которому нужно добавить закладку |
-| `page` | `struct pdf_object *` | Страница для добавления BMP (NULL => последняя добавленная страница) |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF Документ, к которому нужно добавить закладку |
+| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Страница для добавления BMP (NULL => последняя добавленная страница) |
 | `x` | `float` | offset X для размещения BMP. |
 | `y` | `float` | offset по оси Y для размещения BMP. |
 | `display_width` | `float` | Отображаемая ширина изображения |
 | `display_height` | `float` | Отображаемая высота изображения |
-| `image_filename` | `const char *` | Имя файла изображения для отображения |
+| `image_filename` | `c.lmx_documents_pdfgen_readonly_char_c880666b6f` | Имя файла изображения для отображения |
 
 ```c
 int pdf_add_image_file ( struct pdf_doc * pdf , struct pdf_object * page , float x , float y , float display_width , float display_height , const char * image_filename )
@@ -342,10 +344,10 @@ int pdf_add_image_file ( struct pdf_doc * pdf , struct pdf_object * page , float
 
 **Результат:** < 0 в случае неудачи, >= 0 в случае успеха.
 
-**Форма вызова:**
+**Форма вызова [`pdf_add_image_file`](../document.lm2#L90042):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_image_file(pdf := input_pdf; page := input_page; x := input_x; y := input_y; display_width := input_display_width; display_height := input_display_height; image_filename := input_image_filename)
+document\pdf\pdfgen\pdf_add_image_file(input_pdf input_page input_x input_y input_display_width input_display_height input_image_filename)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -358,16 +360,16 @@ document\pdf\pdfgen\pdf_add_image_file(pdf := input_pdf; page := input_page; x :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF документ для добавления |
-| `page` | `struct pdf_object *` | Страница для добавления object (NULL => последняя добавленная страница) |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF документ для добавления |
+| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Страница для добавления object (NULL => последняя добавленная страница) |
 | `x1` | `float` | offset X начала строки |
 | `y1` | `float` | offset Y начала строки |
 | `x2` | `float` | offset X конца строки |
 | `y2` | `float` | offset Y конца строки |
 | `width` | `float` | Ширина линии |
-| `colour` | `uint32_t` | Цвет для рисования линии |
+| `colour` | `c.uint32_t` | Цвет для рисования линии |
 
 ```c
 int pdf_add_line ( struct pdf_doc * pdf , struct pdf_object * page , float x1 , float y1 , float x2 , float y2 , float width , uint32_t colour )
@@ -377,10 +379,10 @@ int pdf_add_line ( struct pdf_doc * pdf , struct pdf_object * page , float x1 , 
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`pdf_add_line`](../document.lm2#L89680):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_line(pdf := input_pdf; page := input_page; x1 := input_x1; y1 := input_y1; x2 := input_x2; y2 := input_y2; width := input_width; colour := input_colour)
+document\pdf\pdfgen\pdf_add_line(input_pdf input_page input_x1 input_y1 input_x2 input_y2 input_width input_colour)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -393,15 +395,15 @@ document\pdf\pdfgen\pdf_add_line(pdf := input_pdf; page := input_page; x1 := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF документ для добавления |
-| `page` | `struct pdf_object *` | Страница для добавления object (NULL => последняя добавленная страница) |
-| `x` | `float [ ]` | array offset X для точек, составляющих многоугольник |
-| `y` | `float [ ]` | array offset Y для точек, составляющих многоугольник |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF документ для добавления |
+| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Страница для добавления object (NULL => последняя добавленная страница) |
+| `x` | `c.lmx_documents_pdfgen_float_1b787d57d0` | array offset X для точек, составляющих многоугольник |
+| `y` | `c.lmx_documents_pdfgen_float_1b787d57d0` | array offset Y для точек, составляющих многоугольник |
 | `count` | `int` | Количество точек, составляющих многоугольник |
 | `border_width` | `float` | Ширина границы полигона |
-| `colour` | `uint32_t` | Цвет для рисования многоугольника |
+| `colour` | `c.uint32_t` | Цвет для рисования многоугольника |
 
 ```c
 int pdf_add_polygon ( struct pdf_doc * pdf , struct pdf_object * page , float x [ ] , float y [ ] , int count , float border_width , uint32_t colour )
@@ -411,10 +413,10 @@ int pdf_add_polygon ( struct pdf_doc * pdf , struct pdf_object * page , float x 
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`pdf_add_polygon`](../document.lm2#L89932):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_polygon(pdf := input_pdf; page := input_page; x := input_x; y := input_y; count := input_count; border_width := input_border_width; colour := input_colour)
+document\pdf\pdfgen\pdf_add_polygon(input_pdf input_page input_x input_y input_count input_border_width input_colour)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -427,10 +429,10 @@ document\pdf\pdfgen\pdf_add_polygon(pdf := input_pdf; page := input_page; x := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF документ для добавления |
-| `page` | `struct pdf_object *` | Страница для добавления object (NULL => последняя добавленная страница) |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF документ для добавления |
+| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Страница для добавления object (NULL => последняя добавленная страница) |
 | `x1` | `float` | offset X начальной точки кривой |
 | `y1` | `float` | offset по оси Y начальной точки кривой |
 | `x2` | `float` | offset X конечной точки кривой |
@@ -438,7 +440,7 @@ document\pdf\pdfgen\pdf_add_polygon(pdf := input_pdf; page := input_page; x := i
 | `xq1` | `float` | offset X контрольной точки кривой |
 | `yq1` | `float` | offset по оси Y контрольной точки кривой |
 | `width` | `float` | Ширина кривой |
-| `colour` | `uint32_t` | Цвет для рисования кривой |
+| `colour` | `c.uint32_t` | Цвет для рисования кривой |
 
 ```c
 int pdf_add_quadratic_bezier ( struct pdf_doc * pdf , struct pdf_object * page , float x1 , float y1 , float x2 , float y2 , float xq1 , float yq1 , float width , uint32_t colour )
@@ -448,10 +450,10 @@ int pdf_add_quadratic_bezier ( struct pdf_doc * pdf , struct pdf_object * page ,
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`pdf_add_quadratic_bezier`](../document.lm2#L89869):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_quadratic_bezier(pdf := input_pdf; page := input_page; x1 := input_x1; y1 := input_y1; x2 := input_x2; y2 := input_y2; xq1 := input_xq1; yq1 := input_yq1; width := input_width; colour := input_colour)
+document\pdf\pdfgen\pdf_add_quadratic_bezier(input_pdf input_page input_x1 input_y1 input_x2 input_y2 input_xq1 input_yq1 input_width input_colour)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -464,16 +466,16 @@ document\pdf\pdfgen\pdf_add_quadratic_bezier(pdf := input_pdf; page := input_pag
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF документ для добавления |
-| `page` | `struct pdf_object *` | Страница для добавления object (NULL => последняя добавленная страница) |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF документ для добавления |
+| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Страница для добавления object (NULL => последняя добавленная страница) |
 | `x` | `float` | offset по X для начала прямоугольника |
 | `y` | `float` | offset по оси Y для начала прямоугольника |
 | `width` | `float` | Ширина прямоугольника |
 | `height` | `float` | Высота прямоугольника |
 | `border_width` | `float` | Ширина границы прямоугольника |
-| `colour` | `uint32_t` | Цвет для рисования прямоугольника |
+| `colour` | `c.uint32_t` | Цвет для рисования прямоугольника |
 
 ```c
 int pdf_add_rectangle ( struct pdf_doc * pdf , struct pdf_object * page , float x , float y , float width , float height , float border_width , uint32_t colour )
@@ -483,10 +485,10 @@ int pdf_add_rectangle ( struct pdf_doc * pdf , struct pdf_object * page , float 
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`pdf_add_rectangle`](../document.lm2#L89719):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_rectangle(pdf := input_pdf; page := input_page; x := input_x; y := input_y; width := input_width; height := input_height; border_width := input_border_width; colour := input_colour)
+document\pdf\pdfgen\pdf_add_rectangle(input_pdf input_page input_x input_y input_width input_height input_border_width input_colour)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -499,15 +501,15 @@ document\pdf\pdfgen\pdf_add_rectangle(pdf := input_pdf; page := input_page; x :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF документ, в который нужно добавить изображение. |
-| `page` | `struct pdf_object *` | Страница для добавления изображения (NULL => последняя добавленная страница) |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF документ, в который нужно добавить изображение. |
+| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Страница для добавления изображения (NULL => последняя добавленная страница) |
 | `x` | `float` | offset по X для размещения изображения |
 | `y` | `float` | offset по оси Y для размещения изображения |
 | `display_width` | `float` | Отображаемая ширина изображения |
 | `display_height` | `float` | Отображаемая высота изображения |
-| `data` | `const uint8_t *` | RGB данные для добавления |
+| `data` | `c.lmx_documents_pdfgen_readonly_uint8_t_1c04943b29` | RGB данные для добавления |
 | `width` | `unsigned` | ширина изображения в пикселях |
 | `height` | `unsigned` | высота изображения в пикселях |
 
@@ -519,10 +521,10 @@ int pdf_add_rgb24 ( struct pdf_doc * pdf , struct pdf_object * page , float x , 
 
 **Результат:** < 0 в случае неудачи, >= 0 в случае успеха.
 
-**Форма вызова:**
+**Форма вызова [`pdf_add_rgb24`](../document.lm2#L89797):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_rgb24(pdf := input_pdf; page := input_page; x := input_x; y := input_y; display_width := input_display_width; display_height := input_display_height; data := input_data; width := input_width; height := input_height)
+document\pdf\pdfgen\pdf_add_rgb24(input_pdf input_page input_x input_y input_display_width input_display_height input_data input_width input_height)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -535,15 +537,15 @@ document\pdf\pdfgen\pdf_add_rgb24(pdf := input_pdf; page := input_page; x := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF документ для добавления |
-| `page` | `struct pdf_object *` | Страница для добавления object (NULL => последняя добавленная страница) |
-| `text` | `const char *` | string для отображения |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF документ для добавления |
+| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Страница для добавления object (NULL => последняя добавленная страница) |
+| `text` | `c.lmx_documents_pdfgen_readonly_char_c880666b6f` | string для отображения |
 | `size` | `float` | Размер шрифта |
 | `xoff` | `float` | X место, куда его положить |
 | `yoff` | `float` | Y место, куда его положить |
-| `colour` | `uint32_t` | Цвет для рисования текста |
+| `colour` | `c.uint32_t` | Цвет для рисования текста |
 
 ```c
 int pdf_add_text ( struct pdf_doc * pdf , struct pdf_object * page , const char * text , float size , float xoff , float yoff , uint32_t colour )
@@ -553,10 +555,10 @@ int pdf_add_text ( struct pdf_doc * pdf , struct pdf_object * page , const char 
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`pdf_add_text`](../document.lm2#L89607):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_text(pdf := input_pdf; page := input_page; text := input_text; size := input_size; xoff := input_xoff; yoff := input_yoff; colour := input_colour)
+document\pdf\pdfgen\pdf_add_text(input_pdf input_page input_text input_size input_xoff input_yoff input_colour)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -569,18 +571,18 @@ document\pdf\pdfgen\pdf_add_text(pdf := input_pdf; page := input_page; text := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF документ для добавления |
-| `page` | `struct pdf_object *` | Страница для добавления object (NULL => последняя добавленная страница) |
-| `text` | `const char *` | string для отображения |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF документ для добавления |
+| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Страница для добавления object (NULL => последняя добавленная страница) |
+| `text` | `c.lmx_documents_pdfgen_readonly_char_c880666b6f` | string для отображения |
 | `size` | `float` | Размер шрифта |
 | `xoff` | `float` | X место, куда его положить |
 | `yoff` | `float` | Y место, куда его положить |
-| `colour` | `uint32_t` | Цвет для рисования текста |
+| `colour` | `c.uint32_t` | Цвет для рисования текста |
 | `wrap_width` | `float` | Ширина, на которую следует переносить текст |
 | `align` | `int` | alignment текста (см. PDF_ALIGN_xxx) |
-| `height` | `float *` | Сохраните окончательную высоту завернутого текста здесь (optional). |
+| `height` | `@float` | Сохраните окончательную высоту завернутого текста здесь (optional). |
 
 ```c
 int pdf_add_text_wrap ( struct pdf_doc * pdf , struct pdf_object * page , const char * text , float size , float xoff , float yoff , uint32_t colour , float wrap_width , int align , float * height )
@@ -590,10 +592,10 @@ int pdf_add_text_wrap ( struct pdf_doc * pdf , struct pdf_object * page , const 
 
 **Результат:** < 0 в случае неудачи, >= 0 в случае успеха.
 
-**Форма вызова:**
+**Форма вызова [`pdf_add_text_wrap`](../document.lm2#L89992):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_text_wrap(pdf := input_pdf; page := input_page; text := input_text; size := input_size; xoff := input_xoff; yoff := input_yoff; colour := input_colour; wrap_width := input_wrap_width; align := input_align; height := input_height)
+document\pdf\pdfgen\pdf_add_text_wrap(input_pdf input_page input_text input_size input_xoff input_yoff input_colour input_wrap_width input_align input_height)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -606,9 +608,9 @@ document\pdf\pdfgen\pdf_add_text_wrap(pdf := input_pdf; page := input_page; text
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF Документ, к которому нужно добавить страницу. |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF Документ, к которому нужно добавить страницу. |
 
 ```c
 struct pdf_object * pdf_append_page ( struct pdf_doc * pdf )
@@ -618,10 +620,10 @@ struct pdf_object * pdf_append_page ( struct pdf_doc * pdf )
 
 **Результат:** новый object страницы
 
-**Форма вызова:**
+**Форма вызова [`pdf_append_page`](../document.lm2#L89520):**
 
 ```lm2
-document\pdf\pdfgen\pdf_append_page(pdf := input_pdf)
+document\pdf\pdfgen\pdf_append_page(input_pdf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -634,9 +636,9 @@ document\pdf\pdfgen\pdf_append_page(pdf := input_pdf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | pdf-документ, чтобы удалить сообщение об ошибке |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | pdf-документ, чтобы удалить сообщение об ошибке |
 
 ```c
 void pdf_clear_err ( struct pdf_doc * pdf )
@@ -646,10 +648,10 @@ void pdf_clear_err ( struct pdf_doc * pdf )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pdf_clear_err`](../document.lm2#L89529):**
 
 ```lm2
-document\pdf\pdfgen\pdf_clear_err(pdf := input_pdf)
+document\pdf\pdfgen\pdf_clear_err(input_pdf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -662,11 +664,11 @@ document\pdf\pdfgen\pdf_clear_err(pdf := input_pdf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
 | `width` | `float` | Ширина страницы |
 | `height` | `float` | Высота страницы |
-| `info` | `const struct pdf_info *` | Дополнительная информация, которая должна быть помещена в заголовок PDF. |
+| `info` | `c.lmx_documents_pdfgen_readonly_struct_pdf_info_567d5b681f` | Дополнительная информация, которая должна быть помещена в заголовок PDF. |
 
 ```c
 struct pdf_doc * pdf_create ( float width , float height , const struct pdf_info * info )
@@ -676,10 +678,10 @@ struct pdf_doc * pdf_create ( float width , float height , const struct pdf_info
 
 **Результат:** object документа PDF или NULL в случае сбоя.
 
-**Форма вызова:**
+**Форма вызова [`pdf_create`](../document.lm2#L90072):**
 
 ```lm2
-document\pdf\pdfgen\pdf_create(width := input_width; height := input_height; info := input_info)
+document\pdf\pdfgen\pdf_create(input_width input_height input_info)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -692,9 +694,9 @@ document\pdf\pdfgen\pdf_create(width := input_width; height := input_height; inf
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | Документ PDF для очистки. |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | Документ PDF для очистки. |
 
 ```c
 void pdf_destroy ( struct pdf_doc * pdf )
@@ -704,10 +706,10 @@ void pdf_destroy ( struct pdf_doc * pdf )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pdf_destroy`](../document.lm2#L89535):**
 
 ```lm2
-document\pdf\pdfgen\pdf_destroy(pdf := input_pdf)
+document\pdf\pdfgen\pdf_destroy(input_pdf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -720,10 +722,10 @@ document\pdf\pdfgen\pdf_destroy(pdf := input_pdf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `const struct pdf_doc *` | pdf-документ для получения сообщения об ошибке |
-| `errval` | `int *` | необязательный pointer на integer, которое будет установлено в error code |
+| `pdf` | `c.lmx_documents_pdfgen_readonly_struct_pdf_doc_fc57d5c53a` | pdf-документ для получения сообщения об ошибке |
+| `errval` | `@int` | необязательный pointer на integer, которое будет установлено в error code |
 
 ```c
 const char * pdf_get_err ( const struct pdf_doc * pdf , int * errval )
@@ -733,10 +735,10 @@ const char * pdf_get_err ( const struct pdf_doc * pdf , int * errval )
 
 **Результат:** NULL, если нет сообщения об ошибке, в противном случае строковое описание ошибки.
 
-**Форма вызова:**
+**Форма вызова [`pdf_get_err`](../document.lm2#L89549):**
 
 ```lm2
-document\pdf\pdfgen\pdf_get_err(pdf := input_pdf; errval := input_errval)
+document\pdf\pdfgen\pdf_get_err(input_pdf input_errval)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -749,13 +751,13 @@ document\pdf\pdfgen\pdf_get_err(pdf := input_pdf; errval := input_errval)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | Документ PDF |
-| `font_name` | `const char *` | Имя шрифта, ширину которого нужно получить. Это должен быть один из стандартных шрифтов PDF: Courier, Courier-Bold, Courier-BoldOblique, Courier-Oblique, Helvetica, Helvetica-Bold, Helvetica-BoldOblique, Helvetica-Oblique, Times-Roman, Times-Bold, Times-Italic, Times-BoldItalic, Символ или ZapfDingbats |
-| `text` | `const char *` | Текст для определения ширины |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | Документ PDF |
+| `font_name` | `c.lmx_documents_pdfgen_readonly_char_c880666b6f` | Имя шрифта, ширину которого нужно получить. Это должен быть один из стандартных шрифтов PDF: Courier, Courier-Bold, Courier-BoldOblique, Courier-Oblique, Helvetica, Helvetica-Bold, Helvetica-BoldOblique, Helvetica-Oblique, Times-Roman, Times-Bold, Times-Italic, Times-BoldItalic, Символ или ZapfDingbats |
+| `text` | `c.lmx_documents_pdfgen_readonly_char_c880666b6f` | Текст для определения ширины |
 | `size` | `float` | Размер текста, в пунктах |
-| `text_width` | `float *` | область для хранения рассчитанной ширины |
+| `text_width` | `@float` | область для хранения рассчитанной ширины |
 
 ```c
 int pdf_get_font_text_width ( struct pdf_doc * pdf , const char * font_name , const char * text , float size , float * text_width )
@@ -765,10 +767,10 @@ int pdf_get_font_text_width ( struct pdf_doc * pdf , const char * font_name , co
 
 **Результат:** < 0 в случае неудачи, 0 в случае успеха.
 
-**Форма вызова:**
+**Форма вызова [`pdf_get_font_text_width`](../document.lm2#L89769):**
 
 ```lm2
-document\pdf\pdfgen\pdf_get_font_text_width(pdf := input_pdf; font_name := input_font_name; text := input_text; size := input_size; text_width := input_text_width)
+document\pdf\pdfgen\pdf_get_font_text_width(input_pdf input_font_name input_text input_size input_text_width)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -781,9 +783,9 @@ document\pdf\pdfgen\pdf_get_font_text_width(pdf := input_pdf; font_name := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `const struct pdf_doc *` | PDF документ, чтобы получить высоту |
+| `pdf` | `c.lmx_documents_pdfgen_readonly_struct_pdf_doc_fc57d5c53a` | PDF документ, чтобы получить высоту |
 
 ```c
 float pdf_height ( const struct pdf_doc * pdf )
@@ -793,10 +795,10 @@ float pdf_height ( const struct pdf_doc * pdf )
 
 **Результат:** высота документа PDF (в пунктах)
 
-**Форма вызова:**
+**Форма вызова [`pdf_height`](../document.lm2#L89501):**
 
 ```lm2
-document\pdf\pdfgen\pdf_height(pdf := input_pdf)
+document\pdf\pdfgen\pdf_height(input_pdf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -809,10 +811,10 @@ document\pdf\pdfgen\pdf_height(pdf := input_pdf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF документ, которому принадлежит страница. |
-| `page` | `struct pdf_object *` | object возвращен из `pdf_append_page` |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF документ, которому принадлежит страница. |
+| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | object возвращен из `pdf_append_page` |
 | `width` | `float` | Ширина страницы в пунктах |
 | `height` | `float` | Высота страницы в пунктах |
 
@@ -824,10 +826,10 @@ int pdf_page_set_size ( struct pdf_doc * pdf , struct pdf_object * page , float 
 
 **Результат:** < 0 в случае неудачи, 0 в случае успеха.
 
-**Форма вызова:**
+**Форма вызова [`pdf_page_set_size`](../document.lm2#L89839):**
 
 ```lm2
-document\pdf\pdfgen\pdf_page_set_size(pdf := input_pdf; page := input_page; width := input_width; height := input_height)
+document\pdf\pdfgen\pdf_page_set_size(input_pdf input_page input_width input_height)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -840,10 +842,10 @@ document\pdf\pdfgen\pdf_page_set_size(pdf := input_pdf; page := input_page; widt
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF документ для сохранения. |
-| `filename` | `const char *` | Имя файла для хранения PDF (NULL для стандартного вывода) |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF документ для сохранения. |
+| `filename` | `c.lmx_documents_pdfgen_readonly_char_c880666b6f` | Имя файла для хранения PDF (NULL для стандартного вывода) |
 
 ```c
 int pdf_save ( struct pdf_doc * pdf , const char * filename )
@@ -853,10 +855,10 @@ int pdf_save ( struct pdf_doc * pdf , const char * filename )
 
 **Результат:** < 0 в случае неудачи, >= 0 в случае успеха.
 
-**Форма вызова:**
+**Форма вызова [`pdf_save`](../document.lm2#L89946):**
 
 ```lm2
-document\pdf\pdfgen\pdf_save(pdf := input_pdf; filename := input_filename)
+document\pdf\pdfgen\pdf_save(input_pdf input_filename)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -869,10 +871,10 @@ document\pdf\pdfgen\pdf_save(pdf := input_pdf; filename := input_filename)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF документ для сохранения. |
-| `fp` | `FILE *` | FILE pointer для хранения данных (должен быть доступен для записи) |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF документ для сохранения. |
+| `fp` | `@c.FILE` | FILE pointer для хранения данных (должен быть доступен для записи) |
 
 ```c
 int pdf_save_file ( struct pdf_doc * pdf , FILE * fp )
@@ -882,10 +884,10 @@ int pdf_save_file ( struct pdf_doc * pdf , FILE * fp )
 
 **Результат:** < 0 в случае неудачи, >= 0 в случае успеха.
 
-**Форма вызова:**
+**Форма вызова [`pdf_save_file`](../document.lm2#L90056):**
 
 ```lm2
-document\pdf\pdfgen\pdf_save_file(pdf := input_pdf; fp := input_fp)
+document\pdf\pdfgen\pdf_save_file(input_pdf input_fp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -898,10 +900,10 @@ document\pdf\pdfgen\pdf_save_file(pdf := input_pdf; fp := input_fp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | Документ PDF для обновления шрифта |
-| `font` | `const char *` | Новый шрифт для использования. Это должен быть один из стандартных шрифтов PDF: Courier, Courier-Bold, Courier-BoldOblique, Courier-Oblique, Helvetica, Helvetica-Bold, Helvetica-BoldOblique, Helvetica-Oblique, Times-Roman, Times-Bold, Times-Italic, Times-BoldItalic, Символ или ZapfDingbats |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | Документ PDF для обновления шрифта |
+| `font` | `c.lmx_documents_pdfgen_readonly_char_c880666b6f` | Новый шрифт для использования. Это должен быть один из стандартных шрифтов PDF: Courier, Courier-Bold, Courier-BoldOblique, Courier-Oblique, Helvetica, Helvetica-Bold, Helvetica-BoldOblique, Helvetica-Oblique, Times-Roman, Times-Bold, Times-Italic, Times-BoldItalic, Символ или ZapfDingbats |
 
 ```c
 int pdf_set_font ( struct pdf_doc * pdf , const char * font )
@@ -911,10 +913,10 @@ int pdf_set_font ( struct pdf_doc * pdf , const char * font )
 
 **Результат:** < 0 в случае неудачи, 0 в случае успеха.
 
-**Форма вызова:**
+**Форма вызова [`pdf_set_font`](../document.lm2#L89962):**
 
 ```lm2
-document\pdf\pdfgen\pdf_set_font(pdf := input_pdf; font := input_font)
+document\pdf\pdfgen\pdf_set_font(input_pdf input_font)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -927,9 +929,9 @@ document\pdf\pdfgen\pdf_set_font(pdf := input_pdf; font := input_font)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `const struct pdf_doc *` | PDF, чтобы получить ширину |
+| `pdf` | `c.lmx_documents_pdfgen_readonly_struct_pdf_doc_fc57d5c53a` | PDF, чтобы получить ширину |
 
 ```c
 float pdf_width ( const struct pdf_doc * pdf )
@@ -939,10 +941,10 @@ float pdf_width ( const struct pdf_doc * pdf )
 
 **Результат:** ширина документа PDF (в пунктах)
 
-**Форма вызова:**
+**Форма вызова [`pdf_width`](../document.lm2#L89508):**
 
 ```lm2
-document\pdf\pdfgen\pdf_width(pdf := input_pdf)
+document\pdf\pdfgen\pdf_width(input_pdf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

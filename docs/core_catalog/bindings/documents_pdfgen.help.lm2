@@ -44,7 +44,7 @@ C99Help_documents_pdfgen:
             c.lmx_documents_pdfgen_readonly_struct_pdf_doc_fc57d5c53a: pdf
             return: float
             run:
-                return: document\pdf\pdf_width(pdf := pdf)
+                return: document\pdf\pdf_width(pdf)
     ---
     Tests:
         []char: file "documents_pdfgen.help.lm2"
@@ -58,7 +58,7 @@ C99Help_documents_pdfgen:
             return: int
             check:
                 c.lmx_documents_pdfgen_readonly_struct_pdf_doc_fc57d5c53a: input00_00 pdf
-                float: actual00 C99Help_documents_pdfgen\Examples\usage\run(pdf := input00_00)
+                float: actual00 C99Help_documents_pdfgen\Examples\usage\run(input00_00)
                 if: actual00 != (300.0)
                     return: 0
                 return: 1

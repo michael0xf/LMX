@@ -4,18 +4,20 @@ Pinned source version: `1.0.3; pinned upstream commit`. License: SGI-B-2.0.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_978eb2430789b8f5"></a>
 ## `tessAddContour`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tess` | `TESStesselator *` | Parameter of the source C declaration. |
-| `size` | `int` | Parameter of the source C declaration. |
-| `pointer` | `const void *` | Parameter of the source C declaration. |
-| `stride` | `int` | Parameter of the source C declaration. |
-| `count` | `int` | Parameter of the source C declaration. |
+| `tess` | `@c.TESStesselator` | pointer to tesselator object. |
+| `size` | `int` | number of coordinates per vertex. Must be 2 or 3. |
+| `pointer` | `c.lmx_text_hash_extra_libtess2_readonly_void_7811f1cbdc` | pointer to the first coordinate of the first vertex in the array. |
+| `stride` | `int` | defines offset in bytes between consecutive vertices. |
+| `count` | `int` | number of vertices in contour. |
 
 ```c
 void tessAddContour ( TESStesselator * tess , int size , const void * pointer , int stride , int count )
@@ -25,15 +27,15 @@ tessAddContour() - Adds a contour to be tesselated. The type of the vertex coord
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`tessAddContour`](../geo.lm2#L4663):**
 
 ```lm2
-geo\tessellation\libtess2\tessAddContour(tess := input_tess; size := input_size; pointer := input_pointer; stride := input_stride; count := input_count)
+geo\tessellation\libtess2\tessAddContour(input_tess input_size input_pointer input_stride input_count)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tesselator.h:200](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L200) · [tesselator.h:208](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L208)
+Source: [tesselator.h:200](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L200) · [tesselator.h:208](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L208) · [tesselator.h:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h#L207) · [tesselator.h:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h#L205) · [tesselator.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h#L204) · [tesselator.h:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h#L206) · [tesselator.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h#L203)
 
 
 <a id="method-capi_5e43d201f0e80eea"></a>
@@ -41,9 +43,9 @@ Source: [tesselator.h:200](https://github.com/memononen/libtess2/blob/8dbd6483e9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tess` | `TESStesselator *` | Parameter of the source C declaration. |
+| `tess` | `@c.TESStesselator` | pointer to tesselator object to be deleted. |
 
 ```c
 void tessDeleteTess ( TESStesselator * tess )
@@ -53,15 +55,15 @@ tessDeleteTess() - Deletes a tesselator. Parameters: tess - pointer to tesselato
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`tessDeleteTess`](../geo.lm2#L4780):**
 
 ```lm2
-geo\tessellation\libtess2\tessDeleteTess(tess := input_tess)
+geo\tessellation\libtess2\tessDeleteTess(input_tess)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tesselator.h:195](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L195) · [tesselator.h:198](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L198)
+Source: [tesselator.h:195](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L195) · [tesselator.h:198](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L198) · [tesselator.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h#L197)
 
 
 <a id="method-capi_91d3e09bf582cb8b"></a>
@@ -69,9 +71,9 @@ Source: [tesselator.h:195](https://github.com/memononen/libtess2/blob/8dbd6483e9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tess` | `TESStesselator *` | Parameter of the source C declaration. |
+| `tess` | `@c.TESStesselator` | — |
 
 ```c
 int tessGetElementCount ( TESStesselator * tess )
@@ -81,10 +83,10 @@ tessGetElementCount() - Returns number of elements in the the tesselated output.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`tessGetElementCount`](../geo.lm2#L4765):**
 
 ```lm2
-geo\tessellation\libtess2\tessGetElementCount(tess := input_tess)
+geo\tessellation\libtess2\tessGetElementCount(input_tess)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -97,9 +99,9 @@ Source: [tesselator.h:241](https://github.com/memononen/libtess2/blob/8dbd6483e9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tess` | `TESStesselator *` | Parameter of the source C declaration. |
+| `tess` | `@c.TESStesselator` | — |
 
 ```c
 const TESSindex * tessGetElements ( TESStesselator * tess )
@@ -109,10 +111,10 @@ tessGetElements() - Returns pointer to the first element.
 
 **Native result:** `const TESSindex *`.
 
-**Call shape:**
+**Call shape [`tessGetElements`](../geo.lm2#L4737):**
 
 ```lm2
-geo\tessellation\libtess2\tessGetElements(tess := input_tess)
+geo\tessellation\libtess2\tessGetElements(input_tess)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -125,9 +127,9 @@ Source: [tesselator.h:244](https://github.com/memononen/libtess2/blob/8dbd6483e9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tess` | `TESStesselator *` | Parameter of the source C declaration. |
+| `tess` | `@c.TESStesselator` | — |
 
 ```c
 TESSstatus tessGetStatus ( TESStesselator * tess )
@@ -137,10 +139,10 @@ Return the success or failure status. If tessTesselate fails (or will fail, e.g.
 
 **Native result:** `TESSstatus`.
 
-**Call shape:**
+**Call shape [`tessGetStatus`](../geo.lm2#L4727):**
 
 ```lm2
-geo\tessellation\libtess2\tessGetStatus(tess := input_tess)
+geo\tessellation\libtess2\tessGetStatus(input_tess)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -153,9 +155,9 @@ Source: [tesselator.h:253](https://github.com/memononen/libtess2/blob/8dbd6483e9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tess` | `TESStesselator *` | Parameter of the source C declaration. |
+| `tess` | `@c.TESStesselator` | — |
 
 ```c
 int tessGetVertexCount ( TESStesselator * tess )
@@ -165,10 +167,10 @@ tessGetVertexCount() - Returns number of vertices in the tesselated output.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`tessGetVertexCount`](../geo.lm2#L4771):**
 
 ```lm2
-geo\tessellation\libtess2\tessGetVertexCount(tess := input_tess)
+geo\tessellation\libtess2\tessGetVertexCount(input_tess)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -181,9 +183,9 @@ Source: [tesselator.h:229](https://github.com/memononen/libtess2/blob/8dbd6483e9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tess` | `TESStesselator *` | Parameter of the source C declaration. |
+| `tess` | `@c.TESStesselator` | — |
 
 ```c
 const TESSindex * tessGetVertexIndices ( TESStesselator * tess )
@@ -193,10 +195,10 @@ tessGetVertexIndices() - Returns pointer to first vertex index. Vertex indices c
 
 **Native result:** `const TESSindex *`.
 
-**Call shape:**
+**Call shape [`tessGetVertexIndices`](../geo.lm2#L4745):**
 
 ```lm2
-geo\tessellation\libtess2\tessGetVertexIndices(tess := input_tess)
+geo\tessellation\libtess2\tessGetVertexIndices(input_tess)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -209,9 +211,9 @@ Source: [tesselator.h:235](https://github.com/memononen/libtess2/blob/8dbd6483e9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tess` | `TESStesselator *` | Parameter of the source C declaration. |
+| `tess` | `@c.TESStesselator` | — |
 
 ```c
 const TESSreal * tessGetVertices ( TESStesselator * tess )
@@ -221,10 +223,10 @@ tessGetVertices() - Returns pointer to first coordinate of first vertex.
 
 **Native result:** `const TESSreal *`.
 
-**Call shape:**
+**Call shape [`tessGetVertices`](../geo.lm2#L4755):**
 
 ```lm2
-geo\tessellation\libtess2\tessGetVertices(tess := input_tess)
+geo\tessellation\libtess2\tessGetVertices(input_tess)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -237,9 +239,9 @@ Source: [tesselator.h:232](https://github.com/memononen/libtess2/blob/8dbd6483e9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `alloc` | `TESSalloc *` | Parameter of the source C declaration. |
+| `alloc` | `@c.TESSalloc` | pointer to a filled TESSalloc struct or NULL to use default malloc based allocator. |
 
 ```c
 TESStesselator * tessNewTess ( TESSalloc * alloc )
@@ -254,15 +256,15 @@ alloc - pointer to a filled TESSalloc struct or NULL to use default malloc based
 
 **Result:** new tesselator object.
 
-**Call shape:**
+**Call shape [`tessNewTess`](../geo.lm2#L4714):**
 
 ```lm2
-geo\tessellation\libtess2\tessNewTess(alloc := input_alloc)
+geo\tessellation\libtess2\tessNewTess(input_alloc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tesselator.h:180](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L180) · [tesselator.h:193](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L193)
+Source: [tesselator.h:180](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L180) · [tesselator.h:193](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L193) · [tesselator.h:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h#L190)
 
 
 <a id="method-capi_62ed488404da0ee2"></a>
@@ -270,11 +272,11 @@ Source: [tesselator.h:180](https://github.com/memononen/libtess2/blob/8dbd6483e9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tess` | `TESStesselator *` | Parameter of the source C declaration. |
-| `option` | `int` | Parameter of the source C declaration. |
-| `value` | `int` | Parameter of the source C declaration. |
+| `tess` | `@c.TESStesselator` | — |
+| `option` | `int` | one of TessOption |
+| `value` | `int` | 1 if enabled, 0 if disabled. |
 
 ```c
 void tessSetOption ( TESStesselator * tess , int option , int value )
@@ -284,15 +286,15 @@ tessSetOption() - Toggles optional tessellation parameters Parameters: option - 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`tessSetOption`](../geo.lm2#L4678):**
 
 ```lm2
-geo\tessellation\libtess2\tessSetOption(tess := input_tess; option := input_option; value := input_value)
+geo\tessellation\libtess2\tessSetOption(input_tess input_option input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tesselator.h:210](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L210) · [tesselator.h:214](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L214)
+Source: [tesselator.h:210](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L210) · [tesselator.h:214](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L214) · [tesselator.h:212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h#L212) · [tesselator.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h#L213)
 
 
 <a id="method-capi_c8e1f5868b0f5b0f"></a>
@@ -300,14 +302,14 @@ Source: [tesselator.h:210](https://github.com/memononen/libtess2/blob/8dbd6483e9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tess` | `TESStesselator *` | Parameter of the source C declaration. |
-| `windingRule` | `int` | Parameter of the source C declaration. |
-| `elementType` | `int` | Parameter of the source C declaration. |
-| `polySize` | `int` | Parameter of the source C declaration. |
-| `vertexSize` | `int` | Parameter of the source C declaration. |
-| `normal` | `const TESSreal *` | Parameter of the source C declaration. |
+| `tess` | `@c.TESStesselator` | pointer to tesselator object. |
+| `windingRule` | `int` | winding rules used for tesselation, must be one of TessWindingRule. |
+| `elementType` | `int` | defines the tesselation result element type, must be one of TessElementType. |
+| `polySize` | `int` | defines maximum vertices per polygons if output is polygons. |
+| `vertexSize` | `int` | defines the number of coordinates in tesselation result vertex, must be 2 or 3. |
+| `normal` | `c.lmx_text_hash_extra_libtess2_readonly_TESSreal_bf67506ee9` | defines the normal of the input contours, of null the normal is calculated automatically. |
 
 ```c
 int tessTesselate ( TESStesselator * tess , int windingRule , int elementType , int polySize , int vertexSize , const TESSreal * normal )
@@ -318,12 +320,12 @@ tessTesselate() - tesselate contours. Parameters: tess - pointer to tesselator o
 **Result:** 1 if succeed, 0 if failed (tessGetStatus can be used after to get a more
 specific failure status)
 
-**Call shape:**
+**Call shape [`tessTesselate`](../geo.lm2#L4702):**
 
 ```lm2
-geo\tessellation\libtess2\tessTesselate(tess := input_tess; windingRule := input_windingRule; elementType := input_elementType; polySize := input_polySize; vertexSize := input_vertexSize; normal := input_normal)
+geo\tessellation\libtess2\tessTesselate(input_tess input_windingRule input_elementType input_polySize input_vertexSize input_normal)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tesselator.h:216](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L216) · [tesselator.h:227](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L227)
+Source: [tesselator.h:216](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L216) · [tesselator.h:227](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L227) · [tesselator.h:220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h#L220) · [tesselator.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h#L223) · [tesselator.h:221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h#L221) · [tesselator.h:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h#L218) · [tesselator.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h#L222) · [tesselator.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h#L219)

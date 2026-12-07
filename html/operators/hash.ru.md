@@ -42,10 +42,10 @@
 
   Копирует один `XXH32_state_t` в другой.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH32_copyState`](../../docs/core_catalog/bindings/hash.lm2#L2182):**
 
   ```lm2
-  hash\xxhash_modern\XXH32_copyState(dst_state := input_dst_state; src_state := input_src_state)
+  hash\xxhash_modern\XXH32_copyState(input_dst_state input_src_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -61,7 +61,7 @@
   **Результат:** Выделенный pointer `XXH32_state_t` в случае успеха.
   `NULL` при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH32_createState`](../../docs/core_catalog/bindings/hash.lm2#L2240):**
 
   ```lm2
   hash\xxhash_modern\XXH32_createState()
@@ -79,10 +79,10 @@
 
   **Результат:** `XXH_OK`.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH32_freeState`](../../docs/core_catalog/bindings/hash.lm2#L2270):**
 
   ```lm2
-  hash\xxhash_modern\XXH32_freeState(statePtr := input_statePtr)
+  hash\xxhash_modern\XXH32_freeState(input_statePtr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -95,10 +95,10 @@
 
   Устанавливает начальное состояние аккумулятора для XXH32().
 
-  **Форма вызова:**
+  **Форма вызова [`XXH32_initAccs`](../../docs/core_catalog/bindings/hash.lm2#L2207):**
 
   ```lm2
-  hash\xxhash_modern\XXH32_initAccs(acc := input_acc; seed := input_seed)
+  hash\xxhash_modern\XXH32_initAccs(input_acc input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -114,10 +114,10 @@
   **Результат:** `XXH_OK` об успехе.
   `XXH_ERROR` при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH32_reset`](../../docs/core_catalog/bindings/hash.lm2#L2154):**
 
   ```lm2
-  hash\xxhash_modern\XXH32_reset(statePtr := input_statePtr; seed := input_seed)
+  hash\xxhash_modern\XXH32_reset(input_statePtr input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -133,10 +133,10 @@
   **Результат:** `XXH_OK` об успехе.
   `XXH_ERROR` при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH32_update`](../../docs/core_catalog/bindings/hash.lm2#L2170):**
 
   ```lm2
-  hash\xxhash_modern\XXH32_update(statePtr := input_statePtr; input := input_input; length := input_length)
+  hash\xxhash_modern\XXH32_update(input_statePtr input_input input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -163,10 +163,10 @@
   **Результат:** `XXH_OK` об успехе.
   `XXH_ERROR` при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_128bits_reset`](../../docs/core_catalog/bindings/hash.lm2#L603):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_128bits_reset(statePtr := input_statePtr)
+  hash\xxhash_modern\XXH3_128bits_reset(input_statePtr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -186,10 +186,10 @@
   Подобно одноразовому API, `secretSize` , должно быть >= `XXH3_SECRET_SIZE_MIN`, а качество создаваемых хеш-значений зависит от энтропии секрета (содержимое секрета должно выглядеть как набор случайных byte).
   Если вы сомневаетесь в случайности кандидата `secret`, рассмотрите возможность использования вместо него `XXH3_generateSecret()` (см. ниже).
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_128bits_reset_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L998):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_128bits_reset_withSecret(statePtr := input_statePtr; secret := input_secret; secretSize := input_secretSize)
+  hash\xxhash_modern\XXH3_128bits_reset_withSecret(input_statePtr input_secret input_secretSize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -205,10 +205,10 @@
   **Результат:** `XXH_OK` об успехе.
   `XXH_ERROR` при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_128bits_reset_withSecretandSeed`](../../docs/core_catalog/bindings/hash.lm2#L922):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_128bits_reset_withSecretandSeed(statePtr := input_statePtr; secret := input_secret; secretSize := input_secretSize; seed64 := input_seed64)
+  hash\xxhash_modern\XXH3_128bits_reset_withSecretandSeed(input_statePtr input_secret input_secretSize input_seed64)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -224,10 +224,10 @@
   **Результат:** `XXH_OK` об успехе.
   `XXH_ERROR` при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_128bits_reset_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L946):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_128bits_reset_withSeed(statePtr := input_statePtr; seed := input_seed)
+  hash\xxhash_modern\XXH3_128bits_reset_withSeed(input_statePtr input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -243,10 +243,10 @@
   **Результат:** `XXH_OK` об успехе.
   `XXH_ERROR` при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_128bits_update`](../../docs/core_catalog/bindings/hash.lm2#L970):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_128bits_update(statePtr := input_statePtr; input := input_input; length := input_length)
+  hash\xxhash_modern\XXH3_128bits_update(input_statePtr input_input input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -262,10 +262,10 @@
   **Результат:** `XXH_OK` об успехе.
   `XXH_ERROR` при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_64bits_reset`](../../docs/core_catalog/bindings/hash.lm2#L610):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_64bits_reset(statePtr := input_statePtr)
+  hash\xxhash_modern\XXH3_64bits_reset(input_statePtr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -281,10 +281,10 @@
   **Результат:** `XXH_OK` об успехе.
   `XXH_ERROR` при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_64bits_reset_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1007):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_64bits_reset_withSecret(statePtr := input_statePtr; secret := input_secret; secretSize := input_secretSize)
+  hash\xxhash_modern\XXH3_64bits_reset_withSecret(input_statePtr input_secret input_secretSize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -300,10 +300,10 @@
   **Результат:** `XXH_OK` об успехе.
   `XXH_ERROR` при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_64bits_reset_withSecretandSeed`](../../docs/core_catalog/bindings/hash.lm2#L932):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_64bits_reset_withSecretandSeed(statePtr := input_statePtr; secret := input_secret; secretSize := input_secretSize; seed64 := input_seed64)
+  hash\xxhash_modern\XXH3_64bits_reset_withSecretandSeed(input_statePtr input_secret input_secretSize input_seed64)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -319,10 +319,10 @@
   **Результат:** `XXH_OK` об успехе.
   `XXH_ERROR` при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_64bits_reset_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L954):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_64bits_reset_withSeed(statePtr := input_statePtr; seed := input_seed)
+  hash\xxhash_modern\XXH3_64bits_reset_withSeed(input_statePtr input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -338,10 +338,10 @@
   **Результат:** `XXH_OK` об успехе.
   `XXH_ERROR` при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_64bits_update`](../../docs/core_catalog/bindings/hash.lm2#L979):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_64bits_update(statePtr := input_statePtr; input := input_input; length := input_length)
+  hash\xxhash_modern\XXH3_64bits_update(input_statePtr input_input input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -354,10 +354,10 @@
 
   Копирует один `XXH3_state_t` в другой.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_copyState`](../../docs/core_catalog/bindings/hash.lm2#L904):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_copyState(dst_state := input_dst_state; src_state := input_src_state)
+  hash\xxhash_modern\XXH3_copyState(input_dst_state input_src_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -368,7 +368,7 @@
 
 - [`hash\XXH3_createState`](../../docs/core_catalog/bindings/hash.lm2#L2248)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_createState`](../../docs/core_catalog/bindings/hash.lm2#L2248):**
 
   ```lm2
   hash\xxhash_modern\XXH3_createState()
@@ -382,15 +382,15 @@
 
 - [`hash\XXH3_freeState`](../../docs/core_catalog/bindings/hash.lm2#L2280)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_freeState`](../../docs/core_catalog/bindings/hash.lm2#L2280):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_freeState(statePtr := input_statePtr)
+  hash\xxhash_modern\XXH3_freeState(input_statePtr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [xxhash.h:1238](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1238)
+  Источник: [xxhash.h:1238](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1238) · [xxhash.h:6587](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xxhash/xxhash.h#L6587)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.ru.md#method-capi_06463f115aee73fc).
 
@@ -398,10 +398,10 @@
 
   Эта function принимает f_acc и f_scramble в качестве function pointer, что позволяет реализовать несколько вариантов с разными этапами ускорения и скремблирования. Это особенно полезно для реализации нескольких вариантов векторов с разными внутренними function.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_update`](../../docs/core_catalog/bindings/hash.lm2#L880):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_update(state := input_state; input := input_input; len := input_len; f_acc := input_f_acc; f_scramble := input_f_scramble)
+  hash\xxhash_modern\XXH3_update(input_state input_input input_len input_f_acc input_f_scramble)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -414,10 +414,10 @@
 
   Эту процедуру используют как XXH3_64bits_update, так и XXH3_128bits_update.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_update_regular`](../../docs/core_catalog/bindings/hash.lm2#L1021):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_update_regular(state := input_state; input := input_input; len := input_len)
+  hash\xxhash_modern\XXH3_update_regular(input_state input_input input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -441,10 +441,10 @@
 
   Копирует один `XXH64_state_t` в другой.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH64_copyState`](../../docs/core_catalog/bindings/hash.lm2#L1075):**
 
   ```lm2
-  hash\xxhash_modern\XXH64_copyState(dst_state := input_dst_state; src_state := input_src_state)
+  hash\xxhash_modern\XXH64_copyState(input_dst_state input_src_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -460,7 +460,7 @@
   **Результат:** Выделенный pointer `XXH64_state_t` в случае успеха.
   `NULL` при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH64_createState`](../../docs/core_catalog/bindings/hash.lm2#L2258):**
 
   ```lm2
   hash\xxhash_modern\XXH64_createState()
@@ -478,10 +478,10 @@
 
   **Результат:** Окончательный хеш
 
-  **Форма вызова:**
+  **Форма вызова [`XXH64_finalize`](../../docs/core_catalog/bindings/hash.lm2#L2093):**
 
   ```lm2
-  hash\xxhash_modern\XXH64_finalize(hash := input_hash; ptr := input_ptr; len := input_len; align := input_align)
+  hash\xxhash_modern\XXH64_finalize(input_hash input_ptr input_len input_align)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -496,10 +496,10 @@
 
   **Результат:** `XXH_OK`.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH64_freeState`](../../docs/core_catalog/bindings/hash.lm2#L2292):**
 
   ```lm2
-  hash\xxhash_modern\XXH64_freeState(statePtr := input_statePtr)
+  hash\xxhash_modern\XXH64_freeState(input_statePtr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -512,10 +512,10 @@
 
   Устанавливает начальное состояние аккумулятора для XXH64().
 
-  **Форма вызова:**
+  **Форма вызова [`XXH64_initAccs`](../../docs/core_catalog/bindings/hash.lm2#L2219):**
 
   ```lm2
-  hash\xxhash_modern\XXH64_initAccs(acc := input_acc; seed := input_seed)
+  hash\xxhash_modern\XXH64_initAccs(input_acc input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -531,10 +531,10 @@
   **Результат:** `XXH_OK` об успехе.
   `XXH_ERROR` при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH64_reset`](../../docs/core_catalog/bindings/hash.lm2#L1047):**
 
   ```lm2
-  hash\xxhash_modern\XXH64_reset(statePtr := input_statePtr; seed := input_seed)
+  hash\xxhash_modern\XXH64_reset(input_statePtr input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -550,10 +550,10 @@
   **Результат:** `XXH_OK` об успехе.
   `XXH_ERROR` при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH64_update`](../../docs/core_catalog/bindings/hash.lm2#L1063):**
 
   ```lm2
-  hash\xxhash_modern\XXH64_update(statePtr := input_statePtr; input := input_input; length := input_length)
+  hash\xxhash_modern\XXH64_update(input_statePtr input_input input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -577,10 +577,10 @@
 
   Доработка MD4. Завершает операцию дайджеста сообщения MD4, записывая дайджест сообщения и обнуляя context.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_md4_final`](../../docs/core_catalog/bindings/hash.lm2#L135):**
 
   ```lm2
-  hash\apr_util\md4_final(digest := input_digest; context := input_context)
+  hash\apr_util\md4_final(input_digest input_context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -593,10 +593,10 @@
 
   MD4 Инициализируйте. Начинает операцию MD4, записывая новый context.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_md4_init`](../../docs/core_catalog/bindings/hash.lm2#L343):**
 
   ```lm2
-  hash\apr_util\md4_init(context := input_context)
+  hash\apr_util\md4_init(input_context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -609,10 +609,10 @@
 
   MD4 блокирует операцию обновления. Продолжите операцию дайджеста сообщения MD4, обрабатывая другой блок сообщения и обновляя context.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_md4_update`](../../docs/core_catalog/bindings/hash.lm2#L260):**
 
   ```lm2
-  hash\apr_util\md4_update(context := input_context; input := input_input; inputLen := input_inputLen)
+  hash\apr_util\md4_update(input_context input_input input_inputLen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -625,10 +625,10 @@
 
   Доработка MD5. Завершает операцию дайджеста сообщения MD5, записывая дайджест сообщения и обнуляя context.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_md5_final`](../../docs/core_catalog/bindings/hash.lm2#L163):**
 
   ```lm2
-  hash\apr_util\md5_final(digest := input_digest; context := input_context)
+  hash\apr_util\md5_final(input_digest input_context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -641,10 +641,10 @@
 
   MD5 Инициализируйте. Начинает операцию MD5, записывая новый context.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_md5_init`](../../docs/core_catalog/bindings/hash.lm2#L354):**
 
   ```lm2
-  hash\apr_util\md5_init(context := input_context)
+  hash\apr_util\md5_init(input_context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -657,10 +657,10 @@
 
   MD5 блокирует операцию обновления. Продолжите операцию дайджеста сообщения MD5, обрабатывая другой блок сообщения и обновляя context.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_md5_update`](../../docs/core_catalog/bindings/hash.lm2#L290):**
 
   ```lm2
-  hash\apr_util\md5_update(context := input_context; input := input_input; inputLen := input_inputLen)
+  hash\apr_util\md5_update(input_context input_input input_inputLen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -673,10 +673,10 @@
 
   Завершить расчет дайджеста SHA.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_sha1_final`](../../docs/core_catalog/bindings/hash.lm2#L190):**
 
   ```lm2
-  hash\apr_util\sha1_final(digest := input_digest; context := input_context)
+  hash\apr_util\sha1_final(input_digest input_context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -689,10 +689,10 @@
 
   Инициализируйте дайджест SHA.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_sha1_init`](../../docs/core_catalog/bindings/hash.lm2#L364):**
 
   ```lm2
-  hash\apr_util\sha1_init(context := input_context)
+  hash\apr_util\sha1_init(input_context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -705,10 +705,10 @@
 
   Обновите дайджест SHA.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_sha1_update`](../../docs/core_catalog/bindings/hash.lm2#L318):**
 
   ```lm2
-  hash\apr_util\sha1_update(context := input_context; input := input_input; inputLen := input_inputLen)
+  hash\apr_util\sha1_update(input_context input_input input_inputLen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -721,10 +721,10 @@
 
   Обновите дайджест SHA двоичными данными.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_sha1_update_binary`](../../docs/core_catalog/bindings/hash.lm2#L332):**
 
   ```lm2
-  hash\apr_util\sha1_update_binary(context := input_context; input := input_input; inputLen := input_inputLen)
+  hash\apr_util\sha1_update_binary(input_context input_input input_inputLen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -737,10 +737,10 @@
 
   Настройка перевода MDr4. Предоставляет handle перевода APR, который будет использоваться для перевода содержимого перед вычислением дайджеста.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_md4_set_xlate`](../../docs/core_catalog/bindings/hash.lm2#L274):**
 
   ```lm2
-  hash\apr_util\md4_set_xlate(context := input_context; xlate := input_xlate)
+  hash\apr_util\md4_set_xlate(input_context input_xlate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -774,10 +774,10 @@
 
   **Результат:** значение контрольной суммы CRC-16  всех блоков в dataset.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_crc16`](../../docs/core_catalog/bindings/hash.lm2#L538):**
 
   ```lm2
-  hash\sdl\crc16(crc := input_crc; data := input_data; len := input_len)
+  hash\sdl\crc16(input_crc input_data input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -792,10 +792,10 @@
 
   **Результат:** значение контрольной суммы CRC-32  всех блоков в dataset.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_crc32`](../../docs/core_catalog/bindings/hash.lm2#L554):**
 
   ```lm2
-  hash\sdl\crc32(crc := input_crc; data := input_data; len := input_len)
+  hash\sdl\crc32(input_crc input_data input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -810,10 +810,10 @@
 
   **Результат:** битовое хэш-значение Murmur3 32.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_murmur3_32`](../../docs/core_catalog/bindings/hash.lm2#L570):**
 
   ```lm2
-  hash\sdl\murmur3_32(data := input_data; len := input_len; seed := input_seed)
+  hash\sdl\murmur3_32(input_data input_len input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -826,10 +826,10 @@
 
   Выполняет невыровненную векторную загрузку и меняет местами ее byte с прямым порядком byte.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH_vec_loadu`](../../docs/core_catalog/bindings/hash.lm2#L748):**
 
   ```lm2
-  hash\xxhash_modern\XXH_vec_loadu(ptr := input_ptr)
+  hash\xxhash_modern\XXH_vec_loadu(input_ptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -840,10 +840,10 @@
 
 - [`hash\XXH_vec_mule`](../../docs/core_catalog/bindings/hash.lm2#L793)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH_vec_mule`](../../docs/core_catalog/bindings/hash.lm2#L793):**
 
   ```lm2
-  hash\xxhash_modern\XXH_vec_mule(a := input_a; b := input_b)
+  hash\xxhash_modern\XXH_vec_mule(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -856,10 +856,10 @@
 
   Адаптировано из https://github.com/google/highwayhash/blob/master/highwayhash/hh_vsx.h.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH_vec_mulo`](../../docs/core_catalog/bindings/hash.lm2#L800):**
 
   ```lm2
-  hash\xxhash_modern\XXH_vec_mulo(a := input_a; b := input_b)
+  hash\xxhash_modern\XXH_vec_mulo(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -872,10 +872,10 @@
 
   Полифилл для POWER9() из vec_revb().
 
-  **Форма вызова:**
+  **Форма вызова [`XXH_vec_revb`](../../docs/core_catalog/bindings/hash.lm2#L840):**
 
   ```lm2
-  hash\xxhash_modern\XXH_vec_revb(val := input_val)
+  hash\xxhash_modern\XXH_vec_revb(input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -890,7 +890,7 @@
 
   **Результат:** `XXH_VERSION_NUMBER` вызываемой библиотеки.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH_versionNumber`](../../docs/core_catalog/bindings/hash.lm2#L2230):**
 
   ```lm2
   hash\xxhash_modern\XXH_versionNumber()
@@ -906,10 +906,10 @@
 
   `vld1q_u64`, но быстрее и безопаснее для alignment.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH_vld1q_u64`](../../docs/core_catalog/bindings/hash.lm2#L781):**
 
   ```lm2
-  hash\xxhash_modern\XXH_vld1q_u64(ptr := input_ptr)
+  hash\xxhash_modern\XXH_vld1q_u64(input_ptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -922,10 +922,10 @@
 
   XXH_vmlal_low_u32 Предположим, что compiler преобразует это в vmlal_high_u32 на aarch64.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH_vmlal_high_u32`](../../docs/core_catalog/bindings/hash.lm2#L2067):**
 
   ```lm2
-  hash\xxhash_modern\XXH_vmlal_high_u32(acc := input_acc; lhs := input_lhs; rhs := input_rhs)
+  hash\xxhash_modern\XXH_vmlal_high_u32(input_acc input_lhs input_rhs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -938,10 +938,10 @@
 
   `vmlal_u32` на нижней и старшей половинах вектора.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH_vmlal_low_u32`](../../docs/core_catalog/bindings/hash.lm2#L2075):**
 
   ```lm2
-  hash\xxhash_modern\XXH_vmlal_low_u32(acc := input_acc; lhs := input_lhs; rhs := input_rhs)
+  hash\xxhash_modern\XXH_vmlal_low_u32(input_acc input_lhs input_rhs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -954,10 +954,10 @@
 
   Кажется, по какой-то причине код на GCC получается немного лучше.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH_xorshift64`](../../docs/core_catalog/bindings/hash.lm2#L2106):**
 
   ```lm2
-  hash\xxhash_modern\XXH_xorshift64(v64 := input_v64; shift := input_shift)
+  hash\xxhash_modern\XXH_xorshift64(input_v64 input_shift)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -970,10 +970,10 @@
 
   Зашифруйте пароль с помощью алгоритма bcrypt
 
-  **Форма вызова:**
+  **Форма вызова [`apr_bcrypt_encode`](../../docs/core_catalog/bindings/hash.lm2#L74):**
 
   ```lm2
-  hash\apr_util\bcrypt_encode(pw := input_pw; count := input_count; salt := input_salt; salt_len := input_salt_len; out := input_out; out_len := input_out_len)
+  hash\apr_util\bcrypt_encode(input_pw input_count input_salt input_salt_len input_out input_out_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -986,10 +986,10 @@
 
   MD5 за один шаг
 
-  **Форма вызова:**
+  **Форма вызова [`apr_md5`](../../docs/core_catalog/bindings/hash.lm2#L178):**
 
   ```lm2
-  hash\apr_util\md5(digest := input_digest; input := input_input; inputLen := input_inputLen)
+  hash\apr_util\md5(input_digest input_input input_inputLen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1002,10 +1002,10 @@
 
   Зашифруйте пароль, используя алгоритм MD5.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_md5_encode`](../../docs/core_catalog/bindings/hash.lm2#L38):**
 
   ```lm2
-  hash\apr_util\md5_encode(password := input_password; salt := input_salt; result := input_result; nbytes := input_nbytes)
+  hash\apr_util\md5_encode(input_password input_salt input_result input_nbytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1018,10 +1018,10 @@
 
   Настройка перевода MD5. Предоставляет handle перевода APR, который будет использоваться для перевода содержимого перед вычислением дайджеста.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_md5_set_xlate`](../../docs/core_catalog/bindings/hash.lm2#L304):**
 
   ```lm2
-  hash\apr_util\md5_set_xlate(context := input_context; xlate := input_xlate)
+  hash\apr_util\md5_set_xlate(input_context input_xlate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1034,10 +1034,10 @@
 
   Проверка хешей, созданных алгоритмами, поддерживаемыми APR: md5, bcrypt и sha1. хеши, созданные с помощью crypt, поддерживаются только на платформах, поддерживающих crypt(3), поэтому не полагайтесь на эту function, если вы не уверены, что ваше приложение будет запускаться только на платформах, которые ее поддерживают. На платформах, которые не поддерживают crypt(3), это возвращается к сравнению string открытого текста.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_password_validate`](../../docs/core_catalog/bindings/hash.lm2#L21):**
 
   ```lm2
-  hash\apr_util\password_validate(passwd := input_passwd; hash := input_hash)
+  hash\apr_util\password_validate(input_passwd input_hash)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1050,10 +1050,10 @@
 
   Предоставьте средство SHA1 для шифрования/кодирования пароля в виде открытого текста таким образом, чтобы файл паролей был совместим с теми, которые обычно используются в установках Netscape Web и ldap.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_sha1_base64`](../../docs/core_catalog/bindings/hash.lm2#L53):**
 
   ```lm2
-  hash\apr_util\sha1_base64(clear := input_clear; len := input_len; out := input_out)
+  hash\apr_util\sha1_base64(input_clear input_len input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1068,10 +1068,10 @@
 
   **Результат:** Хэш-значение в виде 64-битного integer без знака.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_siphash`](../../docs/core_catalog/bindings/hash.lm2#L122):**
 
   ```lm2
-  hash\apr_util\siphash(src := input_src; len := input_len; key := input_key; c := input_c; d := input_d)
+  hash\apr_util\siphash(input_src input_len input_key input_c input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1086,10 +1086,10 @@
 
   **Результат:** Хэш-значение в виде 64-битного integer без знака.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_siphash24`](../../docs/core_catalog/bindings/hash.lm2#L91):**
 
   ```lm2
-  hash\apr_util\siphash24(src := input_src; len := input_len; key := input_key)
+  hash\apr_util\siphash24(input_src input_len input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1104,10 +1104,10 @@
 
   **Результат:** Хэш-значение в виде 64-битного integer без знака.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_siphash24_auth`](../../docs/core_catalog/bindings/hash.lm2#L232):**
 
   ```lm2
-  hash\apr_util\siphash24_auth(out := input_out; src := input_src; len := input_len; key := input_key)
+  hash\apr_util\siphash24_auth(input_out input_src input_len input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1122,10 +1122,10 @@
 
   **Результат:** Хэш-значение в виде 64-битного integer без знака.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_siphash48`](../../docs/core_catalog/bindings/hash.lm2#L101):**
 
   ```lm2
-  hash\apr_util\siphash48(src := input_src; len := input_len; key := input_key)
+  hash\apr_util\siphash48(input_src input_len input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1140,10 +1140,10 @@
 
   **Результат:** Хэш-значение в виде 64-битного integer без знака.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_siphash48_auth`](../../docs/core_catalog/bindings/hash.lm2#L244):**
 
   ```lm2
-  hash\apr_util\siphash48_auth(out := input_out; src := input_src; len := input_len; key := input_key)
+  hash\apr_util\siphash48_auth(input_out input_src input_len input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1158,10 +1158,10 @@
 
   **Результат:** Хэш-значение в виде 64-битного integer без знака.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_siphash_auth`](../../docs/core_catalog/bindings/hash.lm2#L213):**
 
   ```lm2
-  hash\apr_util\siphash_auth(out := input_out; src := input_src; len := input_len; key := input_key; c := input_c; d := input_d)
+  hash\apr_util\siphash_auth(input_out input_src input_len input_key input_c input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1174,10 +1174,10 @@
 
   /////////////////////////////////////////////////////////////
 
-  **Форма вызова:**
+  **Форма вызова [`gb_adler32`](../../docs/core_catalog/bindings/hash.lm2#L424):**
 
   ```lm2
-  hash\gb\adler32(data := input_data; len := input_len)
+  hash\gb\adler32(input_data input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1188,10 +1188,10 @@
 
 - [`hash\crc32`](../../docs/core_catalog/bindings/hash.lm2#L430)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_crc32`](../../docs/core_catalog/bindings/hash.lm2#L430):**
 
   ```lm2
-  hash\gb\crc32(data := input_data; len := input_len)
+  hash\gb\crc32(input_data input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1202,10 +1202,10 @@
 
 - [`hash\crc64`](../../docs/core_catalog/bindings/hash.lm2#L460)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_crc64`](../../docs/core_catalog/bindings/hash.lm2#L460):**
 
   ```lm2
-  hash\gb\crc64(data := input_data; len := input_len)
+  hash\gb\crc64(input_data input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1216,10 +1216,10 @@
 
 - [`hash\fnv32`](../../docs/core_catalog/bindings/hash.lm2#L436)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_fnv32`](../../docs/core_catalog/bindings/hash.lm2#L436):**
 
   ```lm2
-  hash\gb\fnv32(data := input_data; len := input_len)
+  hash\gb\fnv32(input_data input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1230,10 +1230,10 @@
 
 - [`hash\fnv32a`](../../docs/core_catalog/bindings/hash.lm2#L442)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_fnv32a`](../../docs/core_catalog/bindings/hash.lm2#L442):**
 
   ```lm2
-  hash\gb\fnv32a(data := input_data; len := input_len)
+  hash\gb\fnv32a(input_data input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1244,10 +1244,10 @@
 
 - [`hash\fnv64`](../../docs/core_catalog/bindings/hash.lm2#L466)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_fnv64`](../../docs/core_catalog/bindings/hash.lm2#L466):**
 
   ```lm2
-  hash\gb\fnv64(data := input_data; len := input_len)
+  hash\gb\fnv64(input_data input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1258,10 +1258,10 @@
 
 - [`hash\fnv64a`](../../docs/core_catalog/bindings/hash.lm2#L472)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_fnv64a`](../../docs/core_catalog/bindings/hash.lm2#L472):**
 
   ```lm2
-  hash\gb\fnv64a(data := input_data; len := input_len)
+  hash\gb\fnv64a(input_data input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1274,10 +1274,10 @@
 
   Начальное значение по умолчанию 0x9747b28c. Примечание (счет): я предпочитаю использовать murmur64 для большинства хэшей.
 
-  **Форма вызова:**
+  **Форма вызова [`gb_murmur32`](../../docs/core_catalog/bindings/hash.lm2#L449):**
 
   ```lm2
-  hash\gb\murmur32(data := input_data; len := input_len)
+  hash\gb\murmur32(input_data input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1288,10 +1288,10 @@
 
 - [`hash\murmur32_seed`](../../docs/core_catalog/bindings/hash.lm2#L492)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_murmur32_seed`](../../docs/core_catalog/bindings/hash.lm2#L492):**
 
   ```lm2
-  hash\gb\murmur32_seed(data := input_data; len := input_len; seed := input_seed)
+  hash\gb\murmur32_seed(input_data input_len input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1302,10 +1302,10 @@
 
 - [`hash\murmur64`](../../docs/core_catalog/bindings/hash.lm2#L478)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_murmur64`](../../docs/core_catalog/bindings/hash.lm2#L478):**
 
   ```lm2
-  hash\gb\murmur64(data := input_data; len := input_len)
+  hash\gb\murmur64(input_data input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1316,10 +1316,10 @@
 
 - [`hash\murmur64_seed`](../../docs/core_catalog/bindings/hash.lm2#L506)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_murmur64_seed`](../../docs/core_catalog/bindings/hash.lm2#L506):**
 
   ```lm2
-  hash\gb\murmur64_seed(data := input_data; len := input_len; seed := input_seed)
+  hash\gb\murmur64_seed(input_data input_len input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1332,10 +1332,10 @@
 
   Вычисление дайджеста MD4
 
-  **Форма вызова:**
+  **Форма вызова [`apr_md4`](../../docs/core_catalog/bindings/hash.lm2#L150):**
 
   ```lm2
-  hash\apr_util\md4(digest := input_digest; input := input_input; inputLen := input_inputLen)
+  hash\apr_util\md4(input_digest input_input input_inputLen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1363,10 +1363,10 @@
 
   **Результат:** Вычисленное значение 128-bit XXH3.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH128`](../../docs/core_catalog/bindings/hash.lm2#L1186):**
 
   ```lm2
-  hash\xxhash_modern\XXH128(data := input_data; len := input_len; seed := input_seed)
+  hash\xxhash_modern\XXH128(input_data input_len input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1385,10 +1385,10 @@
 
   Это эквивалентно `XXH3_128bits_withSeed`() с начальным значением `0`, однако производительность может быть несколько выше из-за постоянного распространения значений по умолчанию.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_128bits`](../../docs/core_catalog/bindings/hash.lm2#L1235):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_128bits(data := input_data; len := input_len)
+  hash\xxhash_modern\XXH3_128bits(input_data input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1403,10 +1403,10 @@
 
   **Результат:** Вычисленное хэш-значение XXH3 128-bit для этого состояния.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_128bits_digest`](../../docs/core_catalog/bindings/hash.lm2#L634):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_128bits_digest(statePtr := input_statePtr)
+  hash\xxhash_modern\XXH3_128bits_digest(input_statePtr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1432,10 +1432,10 @@
   Еще одним преимуществом использования XXH3_generateSecret() является то, что он гарантирует, что все bit в исходном блоке byte будут влиять на каждый bit вывода.
   Это не обязательно так при непосредственном использовании большого количества byte, поскольку при хешировании входных данных _small_ используется только часть секрета.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_128bits_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1170):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_128bits_withSecret(data := input_data; len := input_len; secret := input_secret; secretSize := input_secretSize)
+  hash\xxhash_modern\XXH3_128bits_withSecret(input_data input_len input_secret input_secretSize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1451,10 +1451,10 @@
   **Результат:** `XXH_OK` об успехе.
   `XXH_ERROR` при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_128bits_withSecretandSeed`](../../docs/core_catalog/bindings/hash.lm2#L1126):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_128bits_withSecretandSeed(input := input_input; length := input_length; secret := input_secret; secretSize := input_secretSize; seed64 := input_seed64)
+  hash\xxhash_modern\XXH3_128bits_withSecretandSeed(input_input input_length input_secret input_secretSize input_seed64)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1469,10 +1469,10 @@
 
   **Результат:** Вычисленный битовый вариант 128 значения XXH3.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_128bits_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L1195):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_128bits_withSeed(data := input_data; len := input_len; seed := input_seed)
+  hash\xxhash_modern\XXH3_128bits_withSeed(input_data input_len input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1487,10 +1487,10 @@
 
   **Результат:** Вычисленное 64-битное хеш-значение XXH3.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_64bits`](../../docs/core_catalog/bindings/hash.lm2#L1248):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_64bits(input := input_input; length := input_length)
+  hash\xxhash_modern\XXH3_64bits(input_input input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1505,10 +1505,10 @@
 
   **Результат:** Вычисленное хеш-значение XXH3 64-bit для этого состояния.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_64bits_digest`](../../docs/core_catalog/bindings/hash.lm2#L645):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_64bits_digest(statePtr := input_statePtr)
+  hash\xxhash_modern\XXH3_64bits_digest(input_statePtr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1523,10 +1523,10 @@
 
   **Результат:** Вычисленное 64-битное хеш-значение XXH3.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_64bits_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1144):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_64bits_withSecret(data := input_data; len := input_len; secret := input_secret; secretSize := input_secretSize)
+  hash\xxhash_modern\XXH3_64bits_withSecret(input_data input_len input_secret input_secretSize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1539,10 +1539,10 @@
 
   Вычисляет 64/128-битовый вариант хэша XXH3 `data.`.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_64bits_withSecretandSeed`](../../docs/core_catalog/bindings/hash.lm2#L1107):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_64bits_withSecretandSeed(data := input_data; len := input_len; secret := input_secret; secretSize := input_secretSize; seed := input_seed)
+  hash\xxhash_modern\XXH3_64bits_withSecretandSeed(input_data input_len input_secret input_secretSize input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1557,10 +1557,10 @@
 
   **Результат:** Вычисленное 64-битное хеш-значение XXH3.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_64bits_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L1210):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_64bits_withSeed(input := input_input; length := input_length; seed := input_seed)
+  hash\xxhash_modern\XXH3_64bits_withSeed(input_input input_length input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1571,10 +1571,10 @@
 
 - [`hash\XXH3_combine16`](../../docs/core_catalog/bindings/hash.lm2#L2117)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_combine16`](../../docs/core_catalog/bindings/hash.lm2#L2117):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_combine16(dst := input_dst; h128 := input_h128)
+  hash\xxhash_modern\XXH3_combine16(input_dst input_h128)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1585,10 +1585,10 @@
 
 - [`hash\XXH3_digest_long`](../../docs/core_catalog/bindings/hash.lm2#L2195)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_digest_long`](../../docs/core_catalog/bindings/hash.lm2#L2195):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_digest_long(acc := input_acc; state := input_state; secret := input_secret)
+  hash\xxhash_modern\XXH3_digest_long(input_acc input_state input_secret)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1636,6 +1636,14 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
+  **Форма вызова [`XXH3_generateSecret`](../../docs/core_catalog/bindings/hash.lm2#L1272):**
+
+  ```lm2
+  hash\xxhash_modern\XXH3_generateSecret(input_secretBuffer input_secretSize input_customSeed input_customSeedSize)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [xxhash.h:1837](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1837) · [xxhash.h:1895](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1895)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.ru.md#method-capi_8cc758caf46133f6).
@@ -1676,6 +1684,14 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
+  **Форма вызова [`XXH3_generateSecret_fromSeed`](../../docs/core_catalog/bindings/hash.lm2#L1285):**
+
+  ```lm2
+  hash\xxhash_modern\XXH3_generateSecret_fromSeed(input_secretBuffer input_seed)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [xxhash.h:1897](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1897) · [xxhash.h:1935](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1935)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.ru.md#method-capi_5022c866a9fdd82d).
@@ -1684,10 +1700,10 @@
 
   Скалярный раунд для `XXH3_accumulate_512_scalar`().
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_scalarRound`](../../docs/core_catalog/bindings/hash.lm2#L1844):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_scalarRound(acc := input_acc; input := input_input; secret := input_secret; lane := input_lane)
+  hash\xxhash_modern\XXH3_scalarRound(input_acc input_input input_secret input_lane)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1698,10 +1714,10 @@
 
 - [`hash\XXH3_scalarScrambleRound`](../../docs/core_catalog/bindings/hash.lm2#L1828)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_scalarScrambleRound`](../../docs/core_catalog/bindings/hash.lm2#L1828):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_scalarScrambleRound(acc := input_acc; secret := input_secret; lane := input_lane)
+  hash\xxhash_modern\XXH3_scalarScrambleRound(input_acc input_secret input_lane)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1712,10 +1728,10 @@
 
 - [`hash\XXH3_initCustomSecret_rvv`](../../docs/core_catalog/bindings/hash.lm2#L1809)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_initCustomSecret_rvv`](../../docs/core_catalog/bindings/hash.lm2#L1809):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_initCustomSecret_rvv(customSecret := input_customSecret; seed64 := input_seed64)
+  hash\xxhash_modern\XXH3_initCustomSecret_rvv(input_customSecret input_seed64)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1726,10 +1742,10 @@
 
 - [`hash\XXH3_initCustomSecret_scalar`](../../docs/core_catalog/bindings/hash.lm2#L1815)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_initCustomSecret_scalar`](../../docs/core_catalog/bindings/hash.lm2#L1815):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_initCustomSecret_scalar(customSecret := input_customSecret; seed64 := input_seed64)
+  hash\xxhash_modern\XXH3_initCustomSecret_scalar(input_customSecret input_seed64)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1756,10 +1772,10 @@
 
   Немного медленнее, чем XXH3_mix16B, но лучше обрабатывает умножение на ноль.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH128_mix32B`](../../docs/core_catalog/bindings/hash.lm2#L859):**
 
   ```lm2
-  hash\xxhash_modern\XXH128_mix32B(acc := input_acc; input_1 := input_input_1; input_2 := input_input_2; secret := input_secret; seed := input_seed)
+  hash\xxhash_modern\XXH128_mix32B(input_acc input_input_1 input_input_2 input_secret input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1770,10 +1786,10 @@
 
 - [`hash\XXH3_128bits_internal`](../../docs/core_catalog/bindings/hash.lm2#L1547)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_128bits_internal`](../../docs/core_catalog/bindings/hash.lm2#L1547):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_128bits_internal(input := input_input; len := input_len; seed64 := input_seed64; secret := input_secret; secretLen := input_secretLen; f_hl128 := input_f_hl128)
+  hash\xxhash_modern\XXH3_128bits_internal(input_input input_len input_seed64 input_secret input_secretLen input_f_hl128)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1784,10 +1800,10 @@
 
 - [`hash\XXH3_64bits_internal`](../../docs/core_catalog/bindings/hash.lm2#L1305)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_64bits_internal`](../../docs/core_catalog/bindings/hash.lm2#L1305):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_64bits_internal(input := input_input; len := input_len; seed64 := input_seed64; secret := input_secret; secretLen := input_secretLen; f_hashLong := input_f_hashLong)
+  hash\xxhash_modern\XXH3_64bits_internal(input_input input_len input_seed64 input_secret input_secretLen input_f_hashLong)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1798,10 +1814,10 @@
 
 - [`hash\XXH3_accumulate_512_avx2`](../../docs/core_catalog/bindings/hash.lm2#L1858)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_accumulate_512_avx2`](../../docs/core_catalog/bindings/hash.lm2#L1858):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_accumulate_512_avx2(acc := input_acc; input := input_input; secret := input_secret)
+  hash\xxhash_modern\XXH3_accumulate_512_avx2(input_acc input_input input_secret)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1812,10 +1828,10 @@
 
 - [`hash\XXH3_accumulate_512_avx512`](../../docs/core_catalog/bindings/hash.lm2#L1871)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_accumulate_512_avx512`](../../docs/core_catalog/bindings/hash.lm2#L1871):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_accumulate_512_avx512(acc := input_acc; input := input_input; secret := input_secret)
+  hash\xxhash_modern\XXH3_accumulate_512_avx512(input_acc input_input input_secret)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1826,10 +1842,10 @@
 
 - [`hash\XXH3_accumulate_512_lasx`](../../docs/core_catalog/bindings/hash.lm2#L1896)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_accumulate_512_lasx`](../../docs/core_catalog/bindings/hash.lm2#L1896):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_accumulate_512_lasx(acc := input_acc; input := input_input; secret := input_secret)
+  hash\xxhash_modern\XXH3_accumulate_512_lasx(input_acc input_input input_secret)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1840,10 +1856,10 @@
 
 - [`hash\XXH3_accumulate_512_lsx`](../../docs/core_catalog/bindings/hash.lm2#L1903)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_accumulate_512_lsx`](../../docs/core_catalog/bindings/hash.lm2#L1903):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_accumulate_512_lsx(acc := input_acc; input := input_input; secret := input_secret)
+  hash\xxhash_modern\XXH3_accumulate_512_lsx(input_acc input_input input_secret)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1856,10 +1872,10 @@
 
   Цикл массовой обработки для NEON и WASM SIMD128..
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_accumulate_512_neon`](../../docs/core_catalog/bindings/hash.lm2#L1911):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_accumulate_512_neon(acc := input_acc; input := input_input; secret := input_secret)
+  hash\xxhash_modern\XXH3_accumulate_512_neon(input_acc input_input input_secret)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1870,10 +1886,10 @@
 
 - [`hash\XXH3_accumulate_512_rvv`](../../docs/core_catalog/bindings/hash.lm2#L1918)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_accumulate_512_rvv`](../../docs/core_catalog/bindings/hash.lm2#L1918):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_accumulate_512_rvv(acc := input_acc; input := input_input; secret := input_secret)
+  hash\xxhash_modern\XXH3_accumulate_512_rvv(input_acc input_input input_secret)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1886,10 +1902,10 @@
 
   Обрабатывает блок byte данных 64, используя скалярный путь.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_accumulate_512_scalar`](../../docs/core_catalog/bindings/hash.lm2#L1926):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_accumulate_512_scalar(acc := input_acc; input := input_input; secret := input_secret)
+  hash\xxhash_modern\XXH3_accumulate_512_scalar(input_acc input_input input_secret)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1900,10 +1916,10 @@
 
 - [`hash\XXH3_accumulate_512_sse2`](../../docs/core_catalog/bindings/hash.lm2#L1884)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_accumulate_512_sse2`](../../docs/core_catalog/bindings/hash.lm2#L1884):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_accumulate_512_sse2(acc := input_acc; input := input_input; secret := input_secret)
+  hash\xxhash_modern\XXH3_accumulate_512_sse2(input_acc input_input input_secret)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1914,10 +1930,10 @@
 
 - [`hash\XXH3_accumulate_512_sve`](../../docs/core_catalog/bindings/hash.lm2#L1933)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_accumulate_512_sve`](../../docs/core_catalog/bindings/hash.lm2#L1933):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_accumulate_512_sve(acc := input_acc; input := input_input; secret := input_secret)
+  hash\xxhash_modern\XXH3_accumulate_512_sve(input_acc input_input input_secret)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1928,10 +1944,10 @@
 
 - [`hash\XXH3_accumulate_512_vsx`](../../docs/core_catalog/bindings/hash.lm2#L1940)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_accumulate_512_vsx`](../../docs/core_catalog/bindings/hash.lm2#L1940):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_accumulate_512_vsx(acc := input_acc; input := input_input; secret := input_secret)
+  hash\xxhash_modern\XXH3_accumulate_512_vsx(input_acc input_input input_secret)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1942,10 +1958,10 @@
 
 - [`hash\XXH3_accumulate_sve`](../../docs/core_catalog/bindings/hash.lm2#L2031)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_accumulate_sve`](../../docs/core_catalog/bindings/hash.lm2#L2031):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_accumulate_sve(acc := input_acc; input := input_input; secret := input_secret; nbStripes := input_nbStripes)
+  hash\xxhash_modern\XXH3_accumulate_sve(input_acc input_input input_secret input_nbStripes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1960,10 +1976,10 @@
 
   **Результат:** pointer за концом `input` после обработки
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_consumeStripes`](../../docs/core_catalog/bindings/hash.lm2#L2016):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_consumeStripes(acc := input_acc; nbStripesSoFarPtr := input_nbStripesSoFarPtr; nbStripesPerBlock := input_nbStripesPerBlock; input := input_input; nbStripes := input_nbStripes; secret := input_secret; secretLimit := input_secretLimit; f_acc := input_f_acc; f_scramble := input_f_scramble)
+  hash\xxhash_modern\XXH3_consumeStripes(input_acc input_nbStripesSoFarPtr input_nbStripesPerBlock input_input input_nbStripes input_secret input_secretLimit input_f_acc input_f_scramble)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1976,10 +1992,10 @@
 
   Для производительности важно, чтобы XXH3_hashLong() не был встроенным.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_hashLong_128b_default`](../../docs/core_catalog/bindings/hash.lm2#L1343):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_hashLong_128b_default(input := input_input; len := input_len; seed64 := input_seed64; secret := input_secret; secretLen := input_secretLen)
+  hash\xxhash_modern\XXH3_hashLong_128b_default(input_input input_len input_seed64 input_secret input_secretLen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1990,10 +2006,10 @@
 
 - [`hash\XXH3_hashLong_128b_internal`](../../docs/core_catalog/bindings/hash.lm2#L1443)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_hashLong_128b_internal`](../../docs/core_catalog/bindings/hash.lm2#L1443):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_hashLong_128b_internal(input := input_input; len := input_len; secret := input_secret; secretSize := input_secretSize; f_acc := input_f_acc; f_scramble := input_f_scramble)
+  hash\xxhash_modern\XXH3_hashLong_128b_internal(input_input input_len input_secret input_secretSize input_f_acc input_f_scramble)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2006,10 +2022,10 @@
 
   Для производительности важно передать compiler `secretLen` (когда он статический), чтобы он мог правильно оптимизировать векторизованный цикл.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_hashLong_128b_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1325):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_hashLong_128b_withSecret(input := input_input; len := input_len; seed64 := input_seed64; secret := input_secret; secretLen := input_secretLen)
+  hash\xxhash_modern\XXH3_hashLong_128b_withSecret(input_input input_len input_seed64 input_secret input_secretLen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2022,10 +2038,10 @@
 
   Для производительности важно, чтобы XXH3_hashLong не был встроенным.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_hashLong_128b_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L1505):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_hashLong_128b_withSeed(input := input_input; len := input_len; seed64 := input_seed64; secret := input_secret; secretLen := input_secretLen)
+  hash\xxhash_modern\XXH3_hashLong_128b_withSeed(input_input input_len input_seed64 input_secret input_secretLen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2036,10 +2052,10 @@
 
 - [`hash\XXH3_hashLong_128b_withSeed_internal`](../../docs/core_catalog/bindings/hash.lm2#L1463)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_hashLong_128b_withSeed_internal`](../../docs/core_catalog/bindings/hash.lm2#L1463):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_hashLong_128b_withSeed_internal(input := input_input; len := input_len; seed64 := input_seed64; f_acc := input_f_acc; f_scramble := input_f_scramble; f_initSec := input_f_initSec)
+  hash\xxhash_modern\XXH3_hashLong_128b_withSeed_internal(input_input input_len input_seed64 input_f_acc input_f_scramble input_f_initSec)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2052,10 +2068,10 @@
 
   С точки зрения производительности предпочтительно, чтобы XXH3_hashLong не был встроенным, поскольку это приводит к уменьшению размера function для небольших данных и упрощению кэширования инструкций. Обратите внимание, что внутри этой function no_inline мы встраиваем внутренний цикл и предоставляем статически определенный секретный размер, позволяющий оптимизировать векторный цикл.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_hashLong_64b_default`](../../docs/core_catalog/bindings/hash.lm2#L1385):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_hashLong_64b_default(input := input_input; len := input_len; seed64 := input_seed64; secret := input_secret; secretLen := input_secretLen)
+  hash\xxhash_modern\XXH3_hashLong_64b_default(input_input input_len input_seed64 input_secret input_secretLen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2066,10 +2082,10 @@
 
 - [`hash\XXH3_hashLong_64b_internal`](../../docs/core_catalog/bindings/hash.lm2#L1423)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_hashLong_64b_internal`](../../docs/core_catalog/bindings/hash.lm2#L1423):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_hashLong_64b_internal(input := input_input; len := input_len; secret := input_secret; secretSize := input_secretSize; f_acc := input_f_acc; f_scramble := input_f_scramble)
+  hash\xxhash_modern\XXH3_hashLong_64b_internal(input_input input_len input_secret input_secretSize input_f_acc input_f_scramble)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2082,10 +2098,10 @@
 
   Для производительности важно передавать размер секрета (когда он статический), чтобы compiler мог правильно оптимизировать векторизованный цикл. Это существенно влияет на производительность ключей "medium" (<1 KB)  при использовании набора инструкций AVX. Когда размер секрета неизвестен или на GCC 12 , где сочетание NO_INLINE и FORCE_INLINE нарушается - да, это XXH_NO_INLINE.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_hashLong_64b_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1365):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_hashLong_64b_withSecret(input := input_input; len := input_len; seed64 := input_seed64; secret := input_secret; secretLen := input_secretLen)
+  hash\xxhash_modern\XXH3_hashLong_64b_withSecret(input_input input_len input_seed64 input_secret input_secretLen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2098,10 +2114,10 @@
 
   Для производительности важно, чтобы XXH3_hashLong не был встроенным.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_hashLong_64b_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L1403):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_hashLong_64b_withSeed(input := input_input; len := input_len; seed := input_seed; secret := input_secret; secretLen := input_secretLen)
+  hash\xxhash_modern\XXH3_hashLong_64b_withSeed(input_input input_len input_seed input_secret input_secretLen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2114,10 +2130,10 @@
 
   Создайте собственный ключ на основе изменения XXH3_kSecret по умолчанию с начальным значением, а затем используйте этот ключ для хеширования в длинном режиме.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_hashLong_64b_withSeed_internal`](../../docs/core_catalog/bindings/hash.lm2#L1527):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_hashLong_64b_withSeed_internal(input := input_input; len := input_len; seed := input_seed; f_acc := input_f_acc; f_scramble := input_f_scramble; f_initSec := input_f_initSec)
+  hash\xxhash_modern\XXH3_hashLong_64b_withSeed_internal(input_input input_len input_seed input_f_acc input_f_scramble input_f_initSec)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2128,10 +2144,10 @@
 
 - [`hash\XXH3_hashLong_internal_loop`](../../docs/core_catalog/bindings/hash.lm2#L2052)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_hashLong_internal_loop`](../../docs/core_catalog/bindings/hash.lm2#L2052):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_hashLong_internal_loop(acc := input_acc; input := input_input; len := input_len; secret := input_secret; secretSize := input_secretSize; f_acc := input_f_acc; f_scramble := input_f_scramble)
+  hash\xxhash_modern\XXH3_hashLong_internal_loop(input_acc input_input input_len input_secret input_secretSize input_f_acc input_f_scramble)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2144,10 +2160,10 @@
 
   Допущение: размер `secret` >= XXH3_SECRET_SIZE_MIN.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_len_0to16_128b`](../../docs/core_catalog/bindings/hash.lm2#L1698):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_len_0to16_128b(input := input_input; len := input_len; secret := input_secret; seed := input_seed)
+  hash\xxhash_modern\XXH3_len_0to16_128b(input_input input_len input_secret input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2158,10 +2174,10 @@
 
 - [`hash\XXH3_len_0to16_64b`](../../docs/core_catalog/bindings/hash.lm2#L1740)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_len_0to16_64b`](../../docs/core_catalog/bindings/hash.lm2#L1740):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_len_0to16_64b(input := input_input; len := input_len; secret := input_secret; seed := input_seed)
+  hash\xxhash_modern\XXH3_len_0to16_64b(input_input input_len input_secret input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2172,10 +2188,10 @@
 
 - [`hash\XXH3_len_129to240_128b`](../../docs/core_catalog/bindings/hash.lm2#L1638)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_len_129to240_128b`](../../docs/core_catalog/bindings/hash.lm2#L1638):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_len_129to240_128b(input := input_input; len := input_len; secret := input_secret; secretSize := input_secretSize; seed := input_seed)
+  hash\xxhash_modern\XXH3_len_129to240_128b(input_input input_len input_secret input_secretSize input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2186,10 +2202,10 @@
 
 - [`hash\XXH3_len_129to240_64b`](../../docs/core_catalog/bindings/hash.lm2#L1611)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_len_129to240_64b`](../../docs/core_catalog/bindings/hash.lm2#L1611):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_len_129to240_64b(input := input_input; len := input_len; secret := input_secret; secretSize := input_secretSize; seed := input_seed)
+  hash\xxhash_modern\XXH3_len_129to240_64b(input_input input_len input_secret input_secretSize input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2200,10 +2216,10 @@
 
 - [`hash\XXH3_len_17to128_128b`](../../docs/core_catalog/bindings/hash.lm2#L1647)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_len_17to128_128b`](../../docs/core_catalog/bindings/hash.lm2#L1647):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_len_17to128_128b(input := input_input; len := input_len; secret := input_secret; secretSize := input_secretSize; seed := input_seed)
+  hash\xxhash_modern\XXH3_len_17to128_128b(input_input input_len input_secret input_secretSize input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2216,10 +2232,10 @@
 
   Для ключей среднего диапазона XXH3 использует вариант Mum-hash.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_len_17to128_64b`](../../docs/core_catalog/bindings/hash.lm2#L1621):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_len_17to128_64b(input := input_input; len := input_len; secret := input_secret; secretSize := input_secretSize; seed := input_seed)
+  hash\xxhash_modern\XXH3_len_17to128_64b(input_input input_len input_secret input_secretSize input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2232,10 +2248,10 @@
 
   ======================================= XXH3 128 bits (также известный как вариант XXH128) ========================================== XXH3 с bit 128 имеет лучшее смешивание и прочность, чем вариант с bit 64, даже не считая значительно большего размер вывода.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_len_1to3_128b`](../../docs/core_catalog/bindings/hash.lm2#L1709):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_len_1to3_128b(input := input_input; len := input_len; secret := input_secret; seed := input_seed)
+  hash\xxhash_modern\XXH3_len_1to3_128b(input_input input_len input_secret input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2248,10 +2264,10 @@
 
   При очень коротких длинах входных данных недостаточно, чтобы полностью скрыть секреты или использовать весь секрет.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_len_1to3_64b`](../../docs/core_catalog/bindings/hash.lm2#L1749):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_len_1to3_64b(input := input_input; len := input_len; secret := input_secret; seed := input_seed)
+  hash\xxhash_modern\XXH3_len_1to3_64b(input_input input_len input_secret input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2262,10 +2278,10 @@
 
 - [`hash\XXH3_len_4to8_128b`](../../docs/core_catalog/bindings/hash.lm2#L1717)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_len_4to8_128b`](../../docs/core_catalog/bindings/hash.lm2#L1717):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_len_4to8_128b(input := input_input; len := input_len; secret := input_secret; seed := input_seed)
+  hash\xxhash_modern\XXH3_len_4to8_128b(input_input input_len input_secret input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2276,10 +2292,10 @@
 
 - [`hash\XXH3_len_4to8_64b`](../../docs/core_catalog/bindings/hash.lm2#L1757)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_len_4to8_64b`](../../docs/core_catalog/bindings/hash.lm2#L1757):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_len_4to8_64b(input := input_input; len := input_len; secret := input_secret; seed := input_seed)
+  hash\xxhash_modern\XXH3_len_4to8_64b(input_input input_len input_secret input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2290,10 +2306,10 @@
 
 - [`hash\XXH3_len_9to16_128b`](../../docs/core_catalog/bindings/hash.lm2#L1725)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_len_9to16_128b`](../../docs/core_catalog/bindings/hash.lm2#L1725):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_len_9to16_128b(input := input_input; len := input_len; secret := input_secret; seed := input_seed)
+  hash\xxhash_modern\XXH3_len_9to16_128b(input_input input_len input_secret input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2304,10 +2320,10 @@
 
 - [`hash\XXH3_len_9to16_64b`](../../docs/core_catalog/bindings/hash.lm2#L1765)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_len_9to16_64b`](../../docs/core_catalog/bindings/hash.lm2#L1765):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_len_9to16_64b(input := input_input; len := input_len; secret := input_secret; seed := input_seed)
+  hash\xxhash_modern\XXH3_len_9to16_64b(input_input input_len input_secret input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2320,10 +2336,10 @@
 
   DISCLAIMER: путь кода среднего размера, построенный на XXH3_mix16B() (длины от 17 до 240), имеет известные проблемы с коллизиями. XXH3 — это некриптографический хеш: устойчивость к коллизиям не является одной из его гарантий, а начальное число (или пользовательский секрет) только делает преднамеренные коллизии *усложняющими*, но не является границей безопасности. Тем не менее, эти недостатки документированы здесь, чтобы пользователи, полагающиеся на начальное значение низкой вероятности столкновения для каждой пары, знали, чего ожидать.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_mix16B`](../../docs/core_catalog/bindings/hash.lm2#L1593):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_mix16B(input := input_input; secret := input_secret; seed64 := input_seed64)
+  hash\xxhash_modern\XXH3_mix16B(input_input input_secret input_seed64)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2334,10 +2350,10 @@
 
 - [`hash\XXH3_mix2Accs`](../../docs/core_catalog/bindings/hash.lm2#L1575)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_mix2Accs`](../../docs/core_catalog/bindings/hash.lm2#L1575):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_mix2Accs(acc := input_acc; secret := input_secret)
+  hash\xxhash_modern\XXH3_mix2Accs(input_acc input_secret)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2348,7 +2364,7 @@
 
 - [`hash\XXH3_scrambleAcc_avx2`](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_de4f1a92b1b8b1e1)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `XXH3_scrambleAcc_avx2`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [xxhash.h:5177](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5177)
 
@@ -2358,7 +2374,7 @@
 
   XXH3_scrambleAcc: шифрует аккумуляторы для улучшения смешивания.
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `XXH3_scrambleAcc_avx512`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [xxhash.h:5067](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5067) · [xxhash.h:5089](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5089)
 
@@ -2366,7 +2382,7 @@
 
 - [`hash\XXH3_scrambleAcc_lasx`](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_e30849b89f0144a5)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `XXH3_scrambleAcc_lasx`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [xxhash.h:5856](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5856)
 
@@ -2374,7 +2390,7 @@
 
 - [`hash\XXH3_scrambleAcc_lsx`](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_1680c2be9980631b)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `XXH3_scrambleAcc_lsx`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [xxhash.h:5792](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5792)
 
@@ -2382,7 +2398,7 @@
 
 - [`hash\XXH3_scrambleAcc_neon`](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_b880b90303149929)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `XXH3_scrambleAcc_neon`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [xxhash.h:5519](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5519)
 
@@ -2390,7 +2406,7 @@
 
 - [`hash\XXH3_scrambleAcc_rvv`](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_97f4f147cc069c63)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `XXH3_scrambleAcc_rvv`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [xxhash.h:5939](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5939)
 
@@ -2400,10 +2416,10 @@
 
   Перемешивает аккумуляторы после прочтения большого фрагмента.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_scrambleAcc_scalar`](../../docs/core_catalog/bindings/hash.lm2#L1952):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_scrambleAcc_scalar(acc := input_acc; secret := input_secret)
+  hash\xxhash_modern\XXH3_scrambleAcc_scalar(input_acc input_secret)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2414,7 +2430,7 @@
 
 - [`hash\XXH3_scrambleAcc_sse2`](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_d523b2b61a48315e)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `XXH3_scrambleAcc_sse2`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [xxhash.h:5284](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5284)
 
@@ -2422,7 +2438,7 @@
 
 - [`hash\XXH3_scrambleAcc_vsx`](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_6cebb4ceafdbe727)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `XXH3_scrambleAcc_vsx`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [xxhash.h:5614](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5614)
 
@@ -2434,10 +2450,10 @@
 
   **Результат:** 64-битовое произведение младших bit 32 `x` и `y.`
 
-  **Форма вызова:**
+  **Форма вызова [`XXH_mult32to64`](../../docs/core_catalog/bindings/hash.lm2#L829):**
 
   ```lm2
-  hash\xxhash_modern\XXH_mult32to64(x := input_x; y := input_y)
+  hash\xxhash_modern\XXH_mult32to64(input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2450,10 +2466,10 @@
 
   В XXH3_scalarRound(), GCC  и Clang есть аналогичная проблема с кодогенерацией, когда они выдают лишнюю mask и полное умножение-сложение 64-bit (MADD X-форма).
 
-  **Форма вызова:**
+  **Форма вызова [`XXH_mult32to64_add64`](../../docs/core_catalog/bindings/hash.lm2#L816):**
 
   ```lm2
-  hash\xxhash_modern\XXH_mult32to64_add64(lhs := input_lhs; rhs := input_rhs; acc := input_acc)
+  hash\xxhash_modern\XXH_mult32to64_add64(input_lhs input_rhs input_acc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2464,10 +2480,10 @@
 
 - [`hash\XXH_readBE32`](../../docs/core_catalog/bindings/hash.lm2#L717)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH_readBE32`](../../docs/core_catalog/bindings/hash.lm2#L717):**
 
   ```lm2
-  hash\xxhash_modern\XXH_readBE32(memPtr := input_memPtr)
+  hash\xxhash_modern\XXH_readBE32(input_memPtr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2478,10 +2494,10 @@
 
 - [`hash\XXH_readBE64`](../../docs/core_catalog/bindings/hash.lm2#L732)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH_readBE64`](../../docs/core_catalog/bindings/hash.lm2#L732):**
 
   ```lm2
-  hash\xxhash_modern\XXH_readBE64(memPtr := input_memPtr)
+  hash\xxhash_modern\XXH_readBE64(input_memPtr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2494,10 +2510,10 @@
 
   XXH_FORCE_MEMORY_ACCESS==3  — это загрузка со сдвигом байтов, не зависящая от порядка байтов.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH_readLE32`](../../docs/core_catalog/bindings/hash.lm2#L723):**
 
   ```lm2
-  hash\xxhash_modern\XXH_readLE32(memPtr := input_memPtr)
+  hash\xxhash_modern\XXH_readLE32(input_memPtr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2508,10 +2524,10 @@
 
 - [`hash\XXH_readLE32_align`](../../docs/core_catalog/bindings/hash.lm2#L1475)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH_readLE32_align`](../../docs/core_catalog/bindings/hash.lm2#L1475):**
 
   ```lm2
-  hash\xxhash_modern\XXH_readLE32_align(ptr := input_ptr; align := input_align)
+  hash\xxhash_modern\XXH_readLE32_align(input_ptr input_align)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2524,10 +2540,10 @@
 
   XXH_FORCE_MEMORY_ACCESS==3  — это загрузка со сдвигом байтов, не зависящая от порядка байтов.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH_readLE64`](../../docs/core_catalog/bindings/hash.lm2#L738):**
 
   ```lm2
-  hash\xxhash_modern\XXH_readLE64(memPtr := input_memPtr)
+  hash\xxhash_modern\XXH_readLE64(input_memPtr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2538,10 +2554,10 @@
 
 - [`hash\XXH_readLE64_align`](../../docs/core_catalog/bindings/hash.lm2#L1486)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH_readLE64_align`](../../docs/core_catalog/bindings/hash.lm2#L1486):**
 
   ```lm2
-  hash\xxhash_modern\XXH_readLE64_align(ptr := input_ptr; align := input_align)
+  hash\xxhash_modern\XXH_readLE64_align(input_ptr input_align)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2552,10 +2568,10 @@
 
 - [`hash\XXH_writeLE64`](../../docs/core_catalog/bindings/hash.lm2#L2128)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH_writeLE64`](../../docs/core_catalog/bindings/hash.lm2#L2128):**
 
   ```lm2
-  hash\xxhash_modern\XXH_writeLE64(dst := input_dst; v64 := input_v64)
+  hash\xxhash_modern\XXH_writeLE64(input_dst input_v64)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2566,10 +2582,10 @@
 
 - [`hash\XXH3_initCustomSecret_avx2`](../../docs/core_catalog/bindings/hash.lm2#L1788)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_initCustomSecret_avx2`](../../docs/core_catalog/bindings/hash.lm2#L1788):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_initCustomSecret_avx2(customSecret := input_customSecret; seed64 := input_seed64)
+  hash\xxhash_modern\XXH3_initCustomSecret_avx2(input_customSecret input_seed64)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2580,10 +2596,10 @@
 
 - [`hash\XXH3_initCustomSecret_avx512`](../../docs/core_catalog/bindings/hash.lm2#L1799)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_initCustomSecret_avx512`](../../docs/core_catalog/bindings/hash.lm2#L1799):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_initCustomSecret_avx512(customSecret := input_customSecret; seed64 := input_seed64)
+  hash\xxhash_modern\XXH3_initCustomSecret_avx512(input_customSecret input_seed64)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2594,10 +2610,10 @@
 
 - [`hash\XXH3_initCustomSecret_sse2`](../../docs/core_catalog/bindings/hash.lm2#L1777)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH3_initCustomSecret_sse2`](../../docs/core_catalog/bindings/hash.lm2#L1777):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_initCustomSecret_sse2(customSecret := input_customSecret; seed64 := input_seed64)
+  hash\xxhash_modern\XXH3_initCustomSecret_sse2(input_customSecret input_seed64)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2623,10 +2639,10 @@
 
   **Результат:** Вычисленное значение 32-bit xxHash32.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH32`](../../docs/core_catalog/bindings/hash.lm2#L1563):**
 
   ```lm2
-  hash\xxhash_modern\XXH32(input := input_input; length := input_length; seed := input_seed)
+  hash\xxhash_modern\XXH32(input_input input_length input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2641,10 +2657,10 @@
 
   **Результат:** конечный pointer ввода.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH32_consumeLong`](../../docs/core_catalog/bindings/hash.lm2#L1970):**
 
   ```lm2
-  hash\xxhash_modern\XXH32_consumeLong(acc := input_acc; input := input_input; len := input_len; align := input_align)
+  hash\xxhash_modern\XXH32_consumeLong(input_acc input_input input_len input_align)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2659,10 +2675,10 @@
 
   **Результат:** Вычисленное значение 32-bit xxHash32 из этого состояния.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH32_digest`](../../docs/core_catalog/bindings/hash.lm2#L707):**
 
   ```lm2
-  hash\xxhash_modern\XXH32_digest(statePtr := input_statePtr)
+  hash\xxhash_modern\XXH32_digest(input_statePtr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2673,10 +2689,10 @@
 
 - [`hash\XXH32_endian_align`](../../docs/core_catalog/bindings/hash.lm2#L1681)
 
-  **Форма вызова:**
+  **Форма вызова [`XXH32_endian_align`](../../docs/core_catalog/bindings/hash.lm2#L1681):**
 
   ```lm2
-  hash\xxhash_modern\XXH32_endian_align(input := input_input; len := input_len; seed := input_seed; align := input_align)
+  hash\xxhash_modern\XXH32_endian_align(input_input input_len input_seed input_align)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2689,10 +2705,10 @@
 
   Объединяет дорожки аккумулятора для XXH32().
 
-  **Форма вызова:**
+  **Форма вызова [`XXH32_mergeAccs`](../../docs/core_catalog/bindings/hash.lm2#L759):**
 
   ```lm2
-  hash\xxhash_modern\XXH32_mergeAccs(acc := input_acc)
+  hash\xxhash_modern\XXH32_mergeAccs(input_acc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2716,7 +2732,7 @@ Examples:
         c.XXH32_hash_t: seed
         return: c.lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH32_hash_t_578fed0766
         run:
-            return: hash\XXH32(input := input; length := length; seed := seed)
+            return: hash\XXH32(input length seed)
 ```
 
 Нативные входы этого примера:
@@ -2754,10 +2770,10 @@ Examples:
 
   **Результат:** Вычисленное значение 64-bit xxHash64.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH64`](../../docs/core_catalog/bindings/hash.lm2#L1219):**
 
   ```lm2
-  hash\xxhash_modern\XXH64(input := input_input; length := input_length; seed := input_seed)
+  hash\xxhash_modern\XXH64(input_input input_length input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2772,10 +2788,10 @@ Examples:
 
   **Результат:** конечный pointer ввода.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH64_consumeLong`](../../docs/core_catalog/bindings/hash.lm2#L1988):**
 
   ```lm2
-  hash\xxhash_modern\XXH64_consumeLong(acc := input_acc; input := input_input; len := input_len; align := input_align)
+  hash\xxhash_modern\XXH64_consumeLong(input_acc input_input input_len input_align)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2790,10 +2806,10 @@ Examples:
 
   **Результат:** Вычисленное значение 64-bit xxHash64 из этого состояния.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH64_digest`](../../docs/core_catalog/bindings/hash.lm2#L669):**
 
   ```lm2
-  hash\xxhash_modern\XXH64_digest(statePtr := input_statePtr)
+  hash\xxhash_modern\XXH64_digest(input_statePtr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2808,10 +2824,10 @@ Examples:
 
   **Результат:** Рассчитанный хэш.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH64_endian_align`](../../docs/core_catalog/bindings/hash.lm2#L1665):**
 
   ```lm2
-  hash\xxhash_modern\XXH64_endian_align(input := input_input; len := input_len; seed := input_seed; align := input_align)
+  hash\xxhash_modern\XXH64_endian_align(input_input input_len input_seed input_align)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2824,10 +2840,10 @@ Examples:
 
   Объединяет дорожки аккумулятора для XXH64().
 
-  **Форма вызова:**
+  **Форма вызова [`XXH64_mergeAccs`](../../docs/core_catalog/bindings/hash.lm2#L770):**
 
   ```lm2
-  hash\xxhash_modern\XXH64_mergeAccs(acc := input_acc)
+  hash\xxhash_modern\XXH64_mergeAccs(input_acc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2850,10 +2866,10 @@ Examples:
 
   Преобразует `XXH128_hash_t` в `XXH128_canonical_t` с прямым порядком байтов.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH128_canonicalFromHash`](../../docs/core_catalog/bindings/hash.lm2#L892):**
 
   ```lm2
-  hash\xxhash_modern\XXH128_canonicalFromHash(dst := input_dst; hash := input_hash)
+  hash\xxhash_modern\XXH128_canonicalFromHash(input_dst input_hash)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2870,10 +2886,10 @@ Examples:
   =0 if `h128_1` == `h128_2`
   <0 if `h128_1`  < `h128_2`
 
-  **Форма вызова:**
+  **Форма вызова [`XXH128_cmp`](../../docs/core_catalog/bindings/hash.lm2#L683):**
 
   ```lm2
-  hash\xxhash_modern\XXH128_cmp(h128_1 := input_h128_1; h128_2 := input_h128_2)
+  hash\xxhash_modern\XXH128_cmp(input_h128_1 input_h128_2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2888,10 +2904,10 @@ Examples:
 
   **Результат:** Преобразованный хеш.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH128_hashFromCanonical`](../../docs/core_catalog/bindings/hash.lm2#L622):**
 
   ```lm2
-  hash\xxhash_modern\XXH128_hashFromCanonical(src := input_src)
+  hash\xxhash_modern\XXH128_hashFromCanonical(input_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2907,10 +2923,10 @@ Examples:
   **Результат:** `1`, если `h1` и `h2` равны.
   `0`, если это не так.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH128_isEqual`](../../docs/core_catalog/bindings/hash.lm2#L591):**
 
   ```lm2
-  hash\xxhash_modern\XXH128_isEqual(h1 := input_h1; h2 := input_h2)
+  hash\xxhash_modern\XXH128_isEqual(input_h1 input_h2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2923,10 +2939,10 @@ Examples:
 
   Преобразует `XXH32_hash_t` в `XXH32_canonical_t` с прямым порядком байтов.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH32_canonicalFromHash`](../../docs/core_catalog/bindings/hash.lm2#L2140):**
 
   ```lm2
-  hash\xxhash_modern\XXH32_canonicalFromHash(dst := input_dst; hash := input_hash)
+  hash\xxhash_modern\XXH32_canonicalFromHash(input_dst input_hash)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2941,10 +2957,10 @@ Examples:
 
   **Результат:** Преобразованный хеш.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH32_hashFromCanonical`](../../docs/core_catalog/bindings/hash.lm2#L695):**
 
   ```lm2
-  hash\xxhash_modern\XXH32_hashFromCanonical(src := input_src)
+  hash\xxhash_modern\XXH32_hashFromCanonical(input_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2957,10 +2973,10 @@ Examples:
 
   Преобразует `XXH64_hash_t` в `XXH64_canonical_t` с прямым порядком байтов.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH64_canonicalFromHash`](../../docs/core_catalog/bindings/hash.lm2#L1033):**
 
   ```lm2
-  hash\xxhash_modern\XXH64_canonicalFromHash(dst := input_dst; hash := input_hash)
+  hash\xxhash_modern\XXH64_canonicalFromHash(input_dst input_hash)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2975,10 +2991,10 @@ Examples:
 
   **Результат:** Преобразованный хеш.
 
-  **Форма вызова:**
+  **Форма вызова [`XXH64_hashFromCanonical`](../../docs/core_catalog/bindings/hash.lm2#L657):**
 
   ```lm2
-  hash\xxhash_modern\XXH64_hashFromCanonical(src := input_src)
+  hash\xxhash_modern\XXH64_hashFromCanonical(input_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

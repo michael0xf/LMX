@@ -4,13 +4,13 @@ Work:
     int: id
     int: cents
     mark:
-        node\dirty\set(id; cents)
+        node\dirty\set(id cents)
     writeAll:
         @: rows node\dirty\entries()
         int: i 0
         while: i < length(rows)
             @: row rows[i]
-            node\db\upsert(row\id; row\cents)
+            node\db\upsert(row\id row\cents)
             i += 1
     ---
     flush:

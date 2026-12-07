@@ -49,7 +49,7 @@ C99Help_bundles_extra_cute_aseprite:
             @: mem_ctx
             return: @c.ase_t
             run:
-                return: image\sprite\cute_aseprite_load_from_file(path := path; mem_ctx := mem_ctx)
+                return: image\sprite\cute_aseprite_load_from_file(path mem_ctx)
     ---
     Tests:
         []char: file "bundles_extra_cute_aseprite.help.lm2"
@@ -65,7 +65,7 @@ C99Help_bundles_extra_cute_aseprite:
             check:
                 c.lmx_bundles_extra_cute_aseprite_readonly_char_c40be75f2c: input00_00 path
                 @: input00_01 mem_ctx
-                @c.ase_t: actual00 C99Help_bundles_extra_cute_aseprite\Examples\usage\run(path := input00_00; mem_ctx := input00_01)
+                @c.ase_t: actual00 C99Help_bundles_extra_cute_aseprite\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != 0
                     return: 0
                 return: 1

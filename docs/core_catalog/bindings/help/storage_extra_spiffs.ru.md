@@ -4,15 +4,17 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_987d276ada44983a"></a>
 ## `SPIFFS_buffer_bytes_for_cache`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `spiffs *` | Параметр исходного C-объявления. |
-| `num_pages` | `u32_t` | Параметр исходного C-объявления. |
+| `fs` | `@c.spiffs` | — |
+| `num_pages` | `c.u32_t` | — |
 
 ```c
 u32_t SPIFFS_buffer_bytes_for_cache ( spiffs * fs , u32_t num_pages )
@@ -22,10 +24,10 @@ u32_t SPIFFS_buffer_bytes_for_cache ( spiffs * fs , u32_t num_pages )
 
 **Native result:** `u32_t`.
 
-**Форма вызова:**
+**Форма вызова [`SPIFFS_buffer_bytes_for_cache`](../fs.lm2#L3553):**
 
 ```lm2
-fs\spiffs\SPIFFS_buffer_bytes_for_cache(fs := input_fs; num_pages := input_num_pages)
+fs\spiffs\SPIFFS_buffer_bytes_for_cache(input_fs input_num_pages)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -38,10 +40,10 @@ fs\spiffs\SPIFFS_buffer_bytes_for_cache(fs := input_fs; num_pages := input_num_p
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `spiffs *` | Параметр исходного C-объявления. |
-| `num_descs` | `u32_t` | Параметр исходного C-объявления. |
+| `fs` | `@c.spiffs` | — |
+| `num_descs` | `c.u32_t` | — |
 
 ```c
 u32_t SPIFFS_buffer_bytes_for_filedescs ( spiffs * fs , u32_t num_descs )
@@ -51,10 +53,10 @@ u32_t SPIFFS_buffer_bytes_for_filedescs ( spiffs * fs , u32_t num_descs )
 
 **Native result:** `u32_t`.
 
-**Форма вызова:**
+**Форма вызова [`SPIFFS_buffer_bytes_for_filedescs`](../fs.lm2#L3541):**
 
 ```lm2
-fs\spiffs\SPIFFS_buffer_bytes_for_filedescs(fs := input_fs; num_descs := input_num_descs)
+fs\spiffs\SPIFFS_buffer_bytes_for_filedescs(input_fs input_num_descs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -67,10 +69,10 @@ fs\spiffs\SPIFFS_buffer_bytes_for_filedescs(fs := input_fs; num_descs := input_n
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `spiffs *` | структура файловой системы |
-| `bytes` | `u32_t` | количество byte данных файла для сопоставления |
+| `fs` | `@c.spiffs` | структура файловой системы |
+| `bytes` | `c.u32_t` | количество byte данных файла для сопоставления |
 
 ```c
 s32_t SPIFFS_bytes_to_ix_map_entries ( spiffs * fs , u32_t bytes )
@@ -80,10 +82,10 @@ s32_t SPIFFS_bytes_to_ix_map_entries ( spiffs * fs , u32_t bytes )
 
 **Результат:** необходимое количество элементов в array spiffs_page_ix, необходимое для отображения заданного количества byte в файле
 
-**Форма вызова:**
+**Форма вызова [`SPIFFS_bytes_to_ix_map_entries`](../fs.lm2#L3514):**
 
 ```lm2
-fs\spiffs\SPIFFS_bytes_to_ix_map_entries(fs := input_fs; bytes := input_bytes)
+fs\spiffs\SPIFFS_bytes_to_ix_map_entries(input_fs input_bytes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -96,9 +98,9 @@ fs\spiffs\SPIFFS_bytes_to_ix_map_entries(fs := input_fs; bytes := input_bytes)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `spiffs *` | структура файловой системы |
+| `fs` | `@c.spiffs` | структура файловой системы |
 
 ```c
 s32_t SPIFFS_check ( spiffs * fs )
@@ -108,10 +110,10 @@ s32_t SPIFFS_check ( spiffs * fs )
 
 **Native result:** `s32_t`.
 
-**Форма вызова:**
+**Форма вызова [`SPIFFS_check`](../fs.lm2#L3625):**
 
 ```lm2
-fs\spiffs\SPIFFS_check(fs := input_fs)
+fs\spiffs\SPIFFS_check(input_fs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -124,9 +126,9 @@ fs\spiffs\SPIFFS_check(fs := input_fs)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `spiffs *` | структура файловой системы |
+| `fs` | `@c.spiffs` | структура файловой системы |
 
 ```c
 void SPIFFS_clearerr ( spiffs * fs )
@@ -136,10 +138,10 @@ void SPIFFS_clearerr ( spiffs * fs )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`SPIFFS_clearerr`](../fs.lm2#L3662):**
 
 ```lm2
-fs\spiffs\SPIFFS_clearerr(fs := input_fs)
+fs\spiffs\SPIFFS_clearerr(input_fs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -152,10 +154,10 @@ fs\spiffs\SPIFFS_clearerr(fs := input_fs)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `spiffs *` | структура файловой системы |
-| `fh` | `spiffs_file` | дескриптор файла, который нужно закрыть |
+| `fs` | `@c.spiffs` | структура файловой системы |
+| `fh` | `c.spiffs_file` | дескриптор файла, который нужно закрыть |
 
 ```c
 s32_t SPIFFS_close ( spiffs * fs , spiffs_file fh )
@@ -165,10 +167,10 @@ s32_t SPIFFS_close ( spiffs * fs , spiffs_file fh )
 
 **Native result:** `s32_t`.
 
-**Форма вызова:**
+**Форма вызова [`SPIFFS_close`](../fs.lm2#L3276):**
 
 ```lm2
-fs\spiffs\SPIFFS_close(fs := input_fs; fh := input_fh)
+fs\spiffs\SPIFFS_close(input_fs input_fh)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -181,9 +183,9 @@ fs\spiffs\SPIFFS_close(fs := input_fs; fh := input_fh)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `spiffs_DIR *` | stream каталога, который нужно закрыть |
+| `d` | `@c.spiffs_DIR` | stream каталога, который нужно закрыть |
 
 ```c
 s32_t SPIFFS_closedir ( spiffs_DIR * d )
@@ -193,10 +195,10 @@ s32_t SPIFFS_closedir ( spiffs_DIR * d )
 
 **Native result:** `s32_t`.
 
-**Форма вызова:**
+**Форма вызова [`SPIFFS_closedir`](../fs.lm2#L3679):**
 
 ```lm2
-fs\spiffs\SPIFFS_closedir(d := input_d)
+fs\spiffs\SPIFFS_closedir(input_d)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -209,11 +211,11 @@ fs\spiffs\SPIFFS_closedir(d := input_d)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `spiffs *` | структура файловой системы |
-| `path` | `const char *` | путь нового файла |
-| `mode` | `spiffs_mode` | игнорируется, для соответствия posix |
+| `fs` | `@c.spiffs` | структура файловой системы |
+| `path` | `c.lmx_storage_extra_spiffs_readonly_char_37c7de8107` | путь нового файла |
+| `mode` | `c.spiffs_mode` | игнорируется, для соответствия posix |
 
 ```c
 s32_t SPIFFS_creat ( spiffs * fs , const char * path , spiffs_mode mode )
@@ -223,10 +225,10 @@ s32_t SPIFFS_creat ( spiffs * fs , const char * path , spiffs_mode mode )
 
 **Native result:** `s32_t`.
 
-**Форма вызова:**
+**Форма вызова [`SPIFFS_creat`](../fs.lm2#L3162):**
 
 ```lm2
-fs\spiffs\SPIFFS_creat(fs := input_fs; path := input_path; mode := input_mode)
+fs\spiffs\SPIFFS_creat(input_fs input_path input_mode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -239,10 +241,10 @@ fs\spiffs\SPIFFS_creat(fs := input_fs; path := input_path; mode := input_mode)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `spiffs *` | структура файловой системы |
-| `fh` | `spiffs_file` | дескриптор файла для проверки |
+| `fs` | `@c.spiffs` | структура файловой системы |
+| `fh` | `c.spiffs_file` | дескриптор файла для проверки |
 
 ```c
 s32_t SPIFFS_eof ( spiffs * fs , spiffs_file fh )
@@ -252,10 +254,10 @@ s32_t SPIFFS_eof ( spiffs * fs , spiffs_file fh )
 
 **Native result:** `s32_t`.
 
-**Форма вызова:**
+**Форма вызова [`SPIFFS_eof`](../fs.lm2#L3283):**
 
 ```lm2
-fs\spiffs\SPIFFS_eof(fs := input_fs; fh := input_fh)
+fs\spiffs\SPIFFS_eof(input_fs input_fh)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -268,9 +270,9 @@ fs\spiffs\SPIFFS_eof(fs := input_fs; fh := input_fh)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `spiffs *` | структура файловой системы |
+| `fs` | `@c.spiffs` | структура файловой системы |
 
 ```c
 s32_t SPIFFS_errno ( spiffs * fs )
@@ -280,10 +282,10 @@ s32_t SPIFFS_errno ( spiffs * fs )
 
 **Native result:** `s32_t`.
 
-**Форма вызова:**
+**Форма вызова [`SPIFFS_errno`](../fs.lm2#L3631):**
 
 ```lm2
-fs\spiffs\SPIFFS_errno(fs := input_fs)
+fs\spiffs\SPIFFS_errno(input_fs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -296,10 +298,10 @@ fs\spiffs\SPIFFS_errno(fs := input_fs)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `spiffs *` | структура файловой системы |
-| `fh` | `spiffs_file` | дескриптор файла для очистки |
+| `fs` | `@c.spiffs` | структура файловой системы |
+| `fh` | `c.spiffs_file` | дескриптор файла для очистки |
 
 ```c
 s32_t SPIFFS_fflush ( spiffs * fs , spiffs_file fh )
@@ -309,10 +311,10 @@ s32_t SPIFFS_fflush ( spiffs * fs , spiffs_file fh )
 
 **Native result:** `s32_t`.
 
-**Форма вызова:**
+**Форма вызова [`SPIFFS_fflush`](../fs.lm2#L3290):**
 
 ```lm2
-fs\spiffs\SPIFFS_fflush(fs := input_fs; fh := input_fh)
+fs\spiffs\SPIFFS_fflush(input_fs input_fh)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -325,9 +327,9 @@ fs\spiffs\SPIFFS_fflush(fs := input_fs; fh := input_fh)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `spiffs *` | структура файловой системы |
+| `fs` | `@c.spiffs` | структура файловой системы |
 
 ```c
 s32_t SPIFFS_format ( spiffs * fs )
@@ -341,10 +343,10 @@ NB: форматирование неудобно. Из-за обратной с
 
 **Native result:** `s32_t`.
 
-**Форма вызова:**
+**Форма вызова [`SPIFFS_format`](../fs.lm2#L3637):**
 
 ```lm2
-fs\spiffs\SPIFFS_format(fs := input_fs)
+fs\spiffs\SPIFFS_format(input_fs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -357,10 +359,10 @@ fs\spiffs\SPIFFS_format(fs := input_fs)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `spiffs *` | структура файловой системы |
-| `fh` | `spiffs_file` | дескриптор файла, который нужно удалить |
+| `fs` | `@c.spiffs` | структура файловой системы |
+| `fh` | `c.spiffs_file` | дескриптор файла, который нужно удалить |
 
 ```c
 s32_t SPIFFS_fremove ( spiffs * fs , spiffs_file fh )
@@ -370,10 +372,10 @@ s32_t SPIFFS_fremove ( spiffs * fs , spiffs_file fh )
 
 **Native result:** `s32_t`.
 
-**Форма вызова:**
+**Форма вызова [`SPIFFS_fremove`](../fs.lm2#L3297):**
 
 ```lm2
-fs\spiffs\SPIFFS_fremove(fs := input_fs; fh := input_fh)
+fs\spiffs\SPIFFS_fremove(input_fs input_fh)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -386,11 +388,11 @@ fs\spiffs\SPIFFS_fremove(fs := input_fs; fh := input_fh)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `spiffs *` | структура файловой системы |
-| `fh` | `spiffs_file` | дескриптор файла для статистики |
-| `s` | `spiffs_stat *` | структура статистики для заполнения |
+| `fs` | `@c.spiffs` | структура файловой системы |
+| `fh` | `c.spiffs_file` | дескриптор файла для статистики |
+| `s` | `@c.spiffs_stat` | структура статистики для заполнения |
 
 ```c
 s32_t SPIFFS_fstat ( spiffs * fs , spiffs_file fh , spiffs_stat * s )
@@ -400,10 +402,10 @@ s32_t SPIFFS_fstat ( spiffs * fs , spiffs_file fh , spiffs_stat * s )
 
 **Native result:** `s32_t`.
 
-**Форма вызова:**
+**Форма вызова [`SPIFFS_fstat`](../fs.lm2#L3464):**
 
 ```lm2
-fs\spiffs\SPIFFS_fstat(fs := input_fs; fh := input_fh; s := input_s)
+fs\spiffs\SPIFFS_fstat(input_fs input_fh input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -416,11 +418,11 @@ fs\spiffs\SPIFFS_fstat(fs := input_fs; fh := input_fh; s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `spiffs *` | структура файловой системы |
-| `fh` | `spiffs_file` | дескриптор файла, который нужно обрезать |
-| `new_size` | `u32_t` | новый размер должен быть меньше существующего размера файла |
+| `fs` | `@c.spiffs` | структура файловой системы |
+| `fh` | `c.spiffs_file` | дескриптор файла, который нужно обрезать |
+| `new_size` | `c.u32_t` | новый размер должен быть меньше существующего размера файла |
 
 ```c
 s32_t SPIFFS_ftruncate ( spiffs * fs , spiffs_file fh , u32_t new_size )
@@ -430,10 +432,10 @@ s32_t SPIFFS_ftruncate ( spiffs * fs , spiffs_file fh , u32_t new_size )
 
 **Результат:** 0 в случае успеха, в противном случае — error code.
 
-**Форма вызова:**
+**Форма вызова [`SPIFFS_ftruncate`](../fs.lm2#L3365):**
 
 ```lm2
-fs\spiffs\SPIFFS_ftruncate(fs := input_fs; fh := input_fh; new_size := input_new_size)
+fs\spiffs\SPIFFS_ftruncate(input_fs input_fh input_new_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -446,11 +448,11 @@ fs\spiffs\SPIFFS_ftruncate(fs := input_fs; fh := input_fh; new_size := input_new
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `spiffs *` | структура файловой системы |
-| `fh` | `spiffs_file` | file handle |
-| `meta` | `const void *` | новые метаданные. должна иметь длину SPIFFS_OBJ_META_LEN byte. |
+| `fs` | `@c.spiffs` | структура файловой системы |
+| `fh` | `c.spiffs_file` | file handle |
+| `meta` | `c.lmx_storage_extra_spiffs_readonly_void_4ea8a15844` | новые метаданные. должна иметь длину SPIFFS_OBJ_META_LEN byte. |
 
 ```c
 s32_t SPIFFS_fupdate_meta ( spiffs * fs , spiffs_file fh , const void * meta )
@@ -460,10 +462,10 @@ s32_t SPIFFS_fupdate_meta ( spiffs * fs , spiffs_file fh , const void * meta )
 
 **Native result:** `s32_t`.
 
-**Форма вызова:**
+**Форма вызова [`SPIFFS_fupdate_meta`](../fs.lm2#L3329):**
 
 ```lm2
-fs\spiffs\SPIFFS_fupdate_meta(fs := input_fs; fh := input_fh; meta := input_meta)
+fs\spiffs\SPIFFS_fupdate_meta(input_fs input_fh input_meta)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -476,10 +478,10 @@ fs\spiffs\SPIFFS_fupdate_meta(fs := input_fs; fh := input_fh; meta := input_meta
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `spiffs *` | структура файловой системы |
-| `size` | `u32_t` | количество byte, которое должно быть освобождено |
+| `fs` | `@c.spiffs` | структура файловой системы |
+| `size` | `c.u32_t` | количество byte, которое должно быть освобождено |
 
 ```c
 s32_t SPIFFS_gc ( spiffs * fs , u32_t size )
@@ -493,10 +495,10 @@ NB: garbage collector вызывается автоматически, когд�
 
 **Native result:** `s32_t`.
 
-**Форма вызова:**
+**Форма вызова [`SPIFFS_gc`](../fs.lm2#L3568):**
 
 ```lm2
-fs\spiffs\SPIFFS_gc(fs := input_fs; size := input_size)
+fs\spiffs\SPIFFS_gc(input_fs input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -509,10 +511,10 @@ fs\spiffs\SPIFFS_gc(fs := input_fs; size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `spiffs *` | структура файловой системы |
-| `max_free_pages` | `u16_t` | максимальное разрешенное количество свободных страниц в блоке |
+| `fs` | `@c.spiffs` | структура файловой системы |
+| `max_free_pages` | `c.u16_t` | максимальное разрешенное количество свободных страниц в блоке |
 
 ```c
 s32_t SPIFFS_gc_quick ( spiffs * fs , u16_t max_free_pages )
@@ -530,10 +532,10 @@ NB: garbage collector вызывается автоматически, когд�
 
 **Native result:** `s32_t`.
 
-**Форма вызова:**
+**Форма вызова [`SPIFFS_gc_quick`](../fs.lm2#L3499):**
 
 ```lm2
-fs\spiffs\SPIFFS_gc_quick(fs := input_fs; max_free_pages := input_max_free_pages)
+fs\spiffs\SPIFFS_gc_quick(input_fs input_max_free_pages)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -546,11 +548,11 @@ fs\spiffs\SPIFFS_gc_quick(fs := input_fs; max_free_pages := input_max_free_pages
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `spiffs *` | структура файловой системы |
-| `total` | `u32_t *` | общее количество byte в файловой системе |
-| `used` | `u32_t *` | используемое количество byte в файловой системе |
+| `fs` | `@c.spiffs` | структура файловой системы |
+| `total` | `@c.u32_t` | общее количество byte в файловой системе |
+| `used` | `@c.u32_t` | используемое количество byte в файловой системе |
 
 ```c
 s32_t SPIFFS_info ( spiffs * fs , u32_t * total , u32_t * used )
@@ -560,10 +562,10 @@ s32_t SPIFFS_info ( spiffs * fs , u32_t * total , u32_t * used )
 
 **Native result:** `s32_t`.
 
-**Форма вызова:**
+**Форма вызова [`SPIFFS_info`](../fs.lm2#L3614):**
 
 ```lm2
-fs\spiffs\SPIFFS_info(fs := input_fs; total := input_total; used := input_used)
+fs\spiffs\SPIFFS_info(input_fs input_total input_used)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -576,14 +578,14 @@ fs\spiffs\SPIFFS_info(fs := input_fs; total := input_total; used := input_used)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `spiffs *` | структура файловой системы |
-| `fh` | `spiffs_file` | file handle для сопоставления |
-| `map` | `spiffs_ix_map *` | структура spiffs_ix_map, описывающая карту index |
-| `offset` | `u32_t` | абсолютное offset файла, где начинать карту index |
-| `len` | `u32_t` | длина отображения в фактических byte файла |
-| `map_buf` | `spiffs_page_ix *` | buffer array для поиска данных — количество необходимых элементов в array можно получить из function SPIFFS_bytes_to_ix_map_entries, учитывая длину |
+| `fs` | `@c.spiffs` | структура файловой системы |
+| `fh` | `c.spiffs_file` | file handle для сопоставления |
+| `map` | `@c.spiffs_ix_map` | структура spiffs_ix_map, описывающая карту index |
+| `offset` | `c.u32_t` | абсолютное offset файла, где начинать карту index |
+| `len` | `c.u32_t` | длина отображения в фактических byte файла |
+| `map_buf` | `@c.spiffs_page_ix` | buffer array для поиска данных — количество необходимых элементов в array можно получить из function SPIFFS_bytes_to_ix_map_entries, учитывая длину |
 
 ```c
 s32_t SPIFFS_ix_map ( spiffs * fs , spiffs_file fh , spiffs_ix_map * map , u32_t offset , u32_t len , spiffs_page_ix * map_buf )
@@ -593,10 +595,10 @@ s32_t SPIFFS_ix_map ( spiffs * fs , spiffs_file fh , spiffs_ix_map * map , u32_t
 
 **Native result:** `s32_t`.
 
-**Форма вызова:**
+**Форма вызова [`SPIFFS_ix_map`](../fs.lm2#L3449):**
 
 ```lm2
-fs\spiffs\SPIFFS_ix_map(fs := input_fs; fh := input_fh; map := input_map; offset := input_offset; len := input_len; map_buf := input_map_buf)
+fs\spiffs\SPIFFS_ix_map(input_fs input_fh input_map input_offset input_len input_map_buf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -609,10 +611,10 @@ fs\spiffs\SPIFFS_ix_map(fs := input_fs; fh := input_fh; map := input_map; offset
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `spiffs *` | структура файловой системы |
-| `map_page_ix_entries` | `u32_t` | количество записей в array spiffs_page_ix |
+| `fs` | `@c.spiffs` | структура файловой системы |
+| `map_page_ix_entries` | `c.u32_t` | количество записей в array spiffs_page_ix |
 
 ```c
 s32_t SPIFFS_ix_map_entries_to_bytes ( spiffs * fs , u32_t map_page_ix_entries )
@@ -622,10 +624,10 @@ s32_t SPIFFS_ix_map_entries_to_bytes ( spiffs * fs , u32_t map_page_ix_entries )
 
 **Результат:** количество данных файла в byte, которые могут быть сопоставлены с учетом buffer карты, имеющего заданное количество записей spiffs_page_ix
 
-**Форма вызова:**
+**Форма вызова [`SPIFFS_ix_map_entries_to_bytes`](../fs.lm2#L3529):**
 
 ```lm2
-fs\spiffs\SPIFFS_ix_map_entries_to_bytes(fs := input_fs; map_page_ix_entries := input_map_page_ix_entries)
+fs\spiffs\SPIFFS_ix_map_entries_to_bytes(input_fs input_map_page_ix_entries)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -638,11 +640,11 @@ fs\spiffs\SPIFFS_ix_map_entries_to_bytes(fs := input_fs; map_page_ix_entries := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `spiffs *` | структура файловой системы |
-| `fh` | `spiffs_file` | handle сопоставленного файла для переназначения |
-| `offs` | `u32_t` | Параметр исходного C-объявления. |
+| `fs` | `@c.spiffs` | структура файловой системы |
+| `fh` | `c.spiffs_file` | handle сопоставленного файла для переназначения |
+| `offs` | `c.u32_t` | — |
 
 ```c
 s32_t SPIFFS_ix_remap ( spiffs * fs , spiffs_file fh , u32_t offs )
@@ -652,10 +654,10 @@ s32_t SPIFFS_ix_remap ( spiffs * fs , spiffs_file fh , u32_t offs )
 
 **Native result:** `s32_t`.
 
-**Форма вызова:**
+**Форма вызова [`SPIFFS_ix_remap`](../fs.lm2#L3380):**
 
 ```lm2
-fs\spiffs\SPIFFS_ix_remap(fs := input_fs; fh := input_fh; offs := input_offs)
+fs\spiffs\SPIFFS_ix_remap(input_fs input_fh input_offs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -668,10 +670,10 @@ fs\spiffs\SPIFFS_ix_remap(fs := input_fs; fh := input_fh; offs := input_offs)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `spiffs *` | структура файловой системы |
-| `fh` | `spiffs_file` | file handle для отмены сопоставления |
+| `fs` | `@c.spiffs` | структура файловой системы |
+| `fh` | `c.spiffs_file` | file handle для отмены сопоставления |
 
 ```c
 s32_t SPIFFS_ix_unmap ( spiffs * fs , spiffs_file fh )
@@ -681,10 +683,10 @@ s32_t SPIFFS_ix_unmap ( spiffs * fs , spiffs_file fh )
 
 **Native result:** `s32_t`.
 
-**Форма вызова:**
+**Форма вызова [`SPIFFS_ix_unmap`](../fs.lm2#L3307):**
 
 ```lm2
-fs\spiffs\SPIFFS_ix_unmap(fs := input_fs; fh := input_fh)
+fs\spiffs\SPIFFS_ix_unmap(input_fs input_fh)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -697,11 +699,11 @@ fs\spiffs\SPIFFS_ix_unmap(fs := input_fs; fh := input_fh)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `spiffs *` | структура файловой системы |
-| `fh` | `spiffs_file` | дескриптор файла |
-| `offs` | `s32_t` | сколько/куда переместить offset |
+| `fs` | `@c.spiffs` | структура файловой системы |
+| `fh` | `c.spiffs_file` | дескриптор файла |
+| `offs` | `c.s32_t` | сколько/куда переместить offset |
 | `whence` | `int` | если SPIFFS_SEEK_SET, offset файла должно быть установлено в byte offset. Если SPIFFS_SEEK_CUR, offset файла должно быть установлено в его текущее местоположение плюс offset. Если SPIFFS_SEEK_END, offset файла должно быть установлено в размер файла плюс offset, которое должно быть отрицательным. |
 
 ```c
@@ -712,10 +714,10 @@ s32_t SPIFFS_lseek ( spiffs * fs , spiffs_file fh , s32_t offs , int whence )
 
 **Native result:** `s32_t`.
 
-**Форма вызова:**
+**Форма вызова [`SPIFFS_lseek`](../fs.lm2#L3349):**
 
 ```lm2
-fs\spiffs\SPIFFS_lseek(fs := input_fs; fh := input_fh; offs := input_offs; whence := input_whence)
+fs\spiffs\SPIFFS_lseek(input_fs input_fh input_offs input_whence)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -728,16 +730,16 @@ fs\spiffs\SPIFFS_lseek(fs := input_fs; fh := input_fh; offs := input_offs; whenc
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `spiffs *` | структура файловой системы |
-| `config` | `spiffs_config *` | физическая и логическая конфигурация файловой системы |
-| `work` | `u8_t *` | рабочий buffer memory, содержащий byte 2*config->log_page_size, используемые во всех операциях с файловой системой. |
-| `fd_space` | `u8_t *` | memory для file descriptor |
-| `fd_space_size` | `u32_t` | размер memory file descriptor |
-| `cache` | `void *` | memory для cache, может быть нулевой |
-| `cache_size` | `u32_t` | размер cache |
-| `check_cb_f` | `spiffs_check_callback` | callback для создания отчетов во время проверок согласованности |
+| `fs` | `@c.spiffs` | структура файловой системы |
+| `config` | `@c.spiffs_config` | физическая и логическая конфигурация файловой системы |
+| `work` | `@c.u8_t` | рабочий buffer memory, содержащий byte 2*config->log_page_size, используемые во всех операциях с файловой системой. |
+| `fd_space` | `@c.u8_t` | memory для file descriptor |
+| `fd_space_size` | `c.u32_t` | размер memory file descriptor |
+| `cache` | `@` | memory для cache, может быть нулевой |
+| `cache_size` | `c.u32_t` | размер cache |
+| `check_cb_f` | `c.spiffs_check_callback` | callback для создания отчетов во время проверок согласованности |
 
 ```c
 s32_t SPIFFS_mount ( spiffs * fs , spiffs_config * config , u8_t * work , u8_t * fd_space , u32_t fd_space_size , void * cache , u32_t cache_size , spiffs_check_callback check_cb_f )
@@ -747,10 +749,10 @@ s32_t SPIFFS_mount ( spiffs * fs , spiffs_config * config , u8_t * work , u8_t *
 
 **Native result:** `s32_t`.
 
-**Форма вызова:**
+**Форма вызова [`SPIFFS_mount`](../fs.lm2#L3596):**
 
 ```lm2
-fs\spiffs\SPIFFS_mount(fs := input_fs; config := input_config; work := input_work; fd_space := input_fd_space; fd_space_size := input_fd_space_size; cache := input_cache; cache_size := input_cache_size; check_cb_f := input_check_cb_f)
+fs\spiffs\SPIFFS_mount(input_fs input_config input_work input_fd_space input_fd_space_size input_cache input_cache_size input_check_cb_f)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -763,9 +765,9 @@ fs\spiffs\SPIFFS_mount(fs := input_fs; config := input_config; work := input_wor
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `spiffs *` | структура файловой системы |
+| `fs` | `@c.spiffs` | структура файловой системы |
 
 ```c
 u8_t SPIFFS_mounted ( spiffs * fs )
@@ -775,10 +777,10 @@ u8_t SPIFFS_mounted ( spiffs * fs )
 
 **Native result:** `u8_t`.
 
-**Форма вызова:**
+**Форма вызова [`SPIFFS_mounted`](../fs.lm2#L3653):**
 
 ```lm2
-fs\spiffs\SPIFFS_mounted(fs := input_fs)
+fs\spiffs\SPIFFS_mounted(input_fs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -791,12 +793,12 @@ fs\spiffs\SPIFFS_mounted(fs := input_fs)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `spiffs *` | структура файловой системы |
-| `path` | `const char *` | путь нового файла |
-| `flags` | `spiffs_flags` | flag для команды открытия могут быть комбинацией SPIFFS_O_APPEND, SPIFFS_O_TRUNC, SPIFFS_O_CREAT, SPIFFS_O_RDONLY, SPIFFS_O_WRONLY, SPIFFS_O_RDWR, SPIFFS_O_DIRECT, SPIFFS_O_EXCL |
-| `mode` | `spiffs_mode` | игнорируется, для соответствия posix |
+| `fs` | `@c.spiffs` | структура файловой системы |
+| `path` | `c.lmx_storage_extra_spiffs_readonly_char_37c7de8107` | путь нового файла |
+| `flags` | `c.spiffs_flags` | flag для команды открытия могут быть комбинацией SPIFFS_O_APPEND, SPIFFS_O_TRUNC, SPIFFS_O_CREAT, SPIFFS_O_RDONLY, SPIFFS_O_WRONLY, SPIFFS_O_RDWR, SPIFFS_O_DIRECT, SPIFFS_O_EXCL |
+| `mode` | `c.spiffs_mode` | игнорируется, для соответствия posix |
 
 ```c
 spiffs_file SPIFFS_open ( spiffs * fs , const char * path , spiffs_flags flags , spiffs_mode mode )
@@ -806,10 +808,10 @@ spiffs_file SPIFFS_open ( spiffs * fs , const char * path , spiffs_flags flags ,
 
 **Native result:** `spiffs_file`.
 
-**Форма вызова:**
+**Форма вызова [`SPIFFS_open`](../fs.lm2#L3227):**
 
 ```lm2
-fs\spiffs\SPIFFS_open(fs := input_fs; path := input_path; flags := input_flags; mode := input_mode)
+fs\spiffs\SPIFFS_open(input_fs input_path input_flags input_mode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -822,12 +824,12 @@ fs\spiffs\SPIFFS_open(fs := input_fs; path := input_path; flags := input_flags; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `spiffs *` | структура файловой системы |
-| `e` | `struct spiffs_dirent *` | запись в каталоге файла |
-| `flags` | `spiffs_flags` | flag для команды открытия могут представлять собой комбинации SPIFFS_APPEND, SPIFFS_TRUNC, SPIFFS_CREAT, SPIFFS_RD_ONLY, SPIFFS_WR_ONLY, SPIFFS_RDWR, SPIFFS_DIRECT. SPIFFS_CREAT , в этом случае они не будут иметь никакого эффекта. |
-| `mode` | `spiffs_mode` | игнорируется, для соответствия posix |
+| `fs` | `@c.spiffs` | структура файловой системы |
+| `e` | `c.lmx_storage_extra_spiffs_struct_spiffs_dirent_c962c16e26` | запись в каталоге файла |
+| `flags` | `c.spiffs_flags` | flag для команды открытия могут представлять собой комбинации SPIFFS_APPEND, SPIFFS_TRUNC, SPIFFS_CREAT, SPIFFS_RD_ONLY, SPIFFS_WR_ONLY, SPIFFS_RDWR, SPIFFS_DIRECT. SPIFFS_CREAT , в этом случае они не будут иметь никакого эффекта. |
+| `mode` | `c.spiffs_mode` | игнорируется, для соответствия posix |
 
 ```c
 spiffs_file SPIFFS_open_by_dirent ( spiffs * fs , struct spiffs_dirent * e , spiffs_flags flags , spiffs_mode mode )
@@ -837,10 +839,10 @@ spiffs_file SPIFFS_open_by_dirent ( spiffs * fs , struct spiffs_dirent * e , spi
 
 **Native result:** `spiffs_file`.
 
-**Форма вызова:**
+**Форма вызова [`SPIFFS_open_by_dirent`](../fs.lm2#L3263):**
 
 ```lm2
-fs\spiffs\SPIFFS_open_by_dirent(fs := input_fs; e := input_e; flags := input_flags; mode := input_mode)
+fs\spiffs\SPIFFS_open_by_dirent(input_fs input_e input_flags input_mode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -853,12 +855,12 @@ fs\spiffs\SPIFFS_open_by_dirent(fs := input_fs; e := input_e; flags := input_fla
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `spiffs *` | структура файловой системы |
-| `page_ix` | `spiffs_page_ix` | index страницы |
-| `flags` | `spiffs_flags` | flag для команды открытия могут представлять собой комбинации SPIFFS_APPEND, SPIFFS_TRUNC, SPIFFS_CREAT, SPIFFS_RD_ONLY, SPIFFS_WR_ONLY, SPIFFS_RDWR, SPIFFS_DIRECT. SPIFFS_CREAT , в этом случае они не будут иметь никакого эффекта. |
-| `mode` | `spiffs_mode` | игнорируется, для соответствия posix |
+| `fs` | `@c.spiffs` | структура файловой системы |
+| `page_ix` | `c.spiffs_page_ix` | index страницы |
+| `flags` | `c.spiffs_flags` | flag для команды открытия могут представлять собой комбинации SPIFFS_APPEND, SPIFFS_TRUNC, SPIFFS_CREAT, SPIFFS_RD_ONLY, SPIFFS_WR_ONLY, SPIFFS_RDWR, SPIFFS_DIRECT. SPIFFS_CREAT , в этом случае они не будут иметь никакого эффекта. |
+| `mode` | `c.spiffs_mode` | игнорируется, для соответствия posix |
 
 ```c
 spiffs_file SPIFFS_open_by_page ( spiffs * fs , spiffs_page_ix page_ix , spiffs_flags flags , spiffs_mode mode )
@@ -868,10 +870,10 @@ spiffs_file SPIFFS_open_by_page ( spiffs * fs , spiffs_page_ix page_ix , spiffs_
 
 **Native result:** `spiffs_file`.
 
-**Форма вызова:**
+**Форма вызова [`SPIFFS_open_by_page`](../fs.lm2#L3484):**
 
 ```lm2
-fs\spiffs\SPIFFS_open_by_page(fs := input_fs; page_ix := input_page_ix; flags := input_flags; mode := input_mode)
+fs\spiffs\SPIFFS_open_by_page(input_fs input_page_ix input_flags input_mode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -884,11 +886,11 @@ fs\spiffs\SPIFFS_open_by_page(fs := input_fs; page_ix := input_page_ix; flags :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `spiffs *` | структура файловой системы |
-| `name` | `const char *` | название каталога |
-| `d` | `spiffs_DIR *` | pointer stream каталога, который необходимо заполнить |
+| `fs` | `@c.spiffs` | структура файловой системы |
+| `name` | `c.lmx_storage_extra_spiffs_readonly_char_37c7de8107` | название каталога |
+| `d` | `@c.spiffs_DIR` | pointer stream каталога, который необходимо заполнить |
 
 ```c
 spiffs_DIR * SPIFFS_opendir ( spiffs * fs , const char * name , spiffs_DIR * d )
@@ -898,10 +900,10 @@ spiffs_DIR * SPIFFS_opendir ( spiffs * fs , const char * name , spiffs_DIR * d )
 
 **Native result:** `spiffs_DIR *`.
 
-**Форма вызова:**
+**Форма вызова [`SPIFFS_opendir`](../fs.lm2#L3179):**
 
 ```lm2
-fs\spiffs\SPIFFS_opendir(fs := input_fs; name := input_name; d := input_d)
+fs\spiffs\SPIFFS_opendir(input_fs input_name input_d)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -914,9 +916,9 @@ fs\spiffs\SPIFFS_opendir(fs := input_fs; name := input_name; d := input_d)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `spiffs_config *` | основные части физической и логической конфигурации файловой системы. |
+| `config` | `@c.spiffs_config` | основные части физической и логической конфигурации файловой системы. |
 
 ```c
 s32_t SPIFFS_probe_fs ( spiffs_config * config )
@@ -938,10 +940,10 @@ phys_addr, log_page_size,  и log_block_size.
 
 **Native result:** `s32_t`.
 
-**Форма вызова:**
+**Форма вызова [`SPIFFS_probe_fs`](../fs.lm2#L3691):**
 
 ```lm2
-fs\spiffs\SPIFFS_probe_fs(config := input_config)
+fs\spiffs\SPIFFS_probe_fs(input_config)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -954,12 +956,12 @@ fs\spiffs\SPIFFS_probe_fs(config := input_config)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `spiffs *` | структура файловой системы |
-| `fh` | `spiffs_file` | дескриптор файла |
-| `buf` | `void *` | куда поместить прочитанные данные |
-| `len` | `s32_t` | сколько читать |
+| `fs` | `@c.spiffs` | структура файловой системы |
+| `fh` | `c.spiffs_file` | дескриптор файла |
+| `buf` | `@` | куда поместить прочитанные данные |
+| `len` | `c.s32_t` | сколько читать |
 
 ```c
 s32_t SPIFFS_read ( spiffs * fs , spiffs_file fh , void * buf , s32_t len )
@@ -969,10 +971,10 @@ s32_t SPIFFS_read ( spiffs * fs , spiffs_file fh , void * buf , s32_t len )
 
 **Результат:** количество прочитанных byte или -1 в случае ошибки
 
-**Форма вызова:**
+**Форма вызова [`SPIFFS_read`](../fs.lm2#L3414):**
 
 ```lm2
-fs\spiffs\SPIFFS_read(fs := input_fs; fh := input_fh; buf := input_buf; len := input_len)
+fs\spiffs\SPIFFS_read(input_fs input_fh input_buf input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -985,10 +987,10 @@ fs\spiffs\SPIFFS_read(fs := input_fs; fh := input_fh; buf := input_buf; len := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `spiffs_DIR *` | pointer на stream каталога |
-| `e` | `struct spiffs_dirent *` | прямая структура, которая будет заполнена |
+| `d` | `@c.spiffs_DIR` | pointer на stream каталога |
+| `e` | `c.lmx_storage_extra_spiffs_struct_spiffs_dirent_c962c16e26` | прямая структура, которая будет заполнена |
 
 ```c
 struct spiffs_dirent * SPIFFS_readdir ( spiffs_DIR * d , struct spiffs_dirent * e )
@@ -998,10 +1000,10 @@ struct spiffs_dirent * SPIFFS_readdir ( spiffs_DIR * d , struct spiffs_dirent * 
 
 **Результат:** null, если ошибка или конец stream, иначе возвращается указанный адрес
 
-**Форма вызова:**
+**Форма вызова [`SPIFFS_readdir`](../fs.lm2#L3134):**
 
 ```lm2
-fs\spiffs\SPIFFS_readdir(d := input_d; e := input_e)
+fs\spiffs\SPIFFS_readdir(input_d input_e)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1014,10 +1016,10 @@ fs\spiffs\SPIFFS_readdir(d := input_d; e := input_e)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `spiffs *` | структура файловой системы |
-| `path` | `const char *` | путь к файлу, который нужно удалить |
+| `fs` | `@c.spiffs` | структура файловой системы |
+| `path` | `c.lmx_storage_extra_spiffs_readonly_char_37c7de8107` | путь к файлу, который нужно удалить |
 
 ```c
 s32_t SPIFFS_remove ( spiffs * fs , const char * path )
@@ -1027,10 +1029,10 @@ s32_t SPIFFS_remove ( spiffs * fs , const char * path )
 
 **Native result:** `s32_t`.
 
-**Форма вызова:**
+**Форма вызова [`SPIFFS_remove`](../fs.lm2#L3147):**
 
 ```lm2
-fs\spiffs\SPIFFS_remove(fs := input_fs; path := input_path)
+fs\spiffs\SPIFFS_remove(input_fs input_path)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1043,11 +1045,11 @@ fs\spiffs\SPIFFS_remove(fs := input_fs; path := input_path)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `spiffs *` | структура файловой системы |
-| `old` | `const char *` | путь к файлу для переименования |
-| `newPath` | `const char *` | новый путь к файлу |
+| `fs` | `@c.spiffs` | структура файловой системы |
+| `old` | `c.lmx_storage_extra_spiffs_readonly_char_37c7de8107` | путь к файлу для переименования |
+| `newPath` | `c.lmx_storage_extra_spiffs_readonly_char_37c7de8107` | новый путь к файлу |
 
 ```c
 s32_t SPIFFS_rename ( spiffs * fs , const char * old , const char * newPath )
@@ -1057,10 +1059,10 @@ s32_t SPIFFS_rename ( spiffs * fs , const char * old , const char * newPath )
 
 **Native result:** `s32_t`.
 
-**Форма вызова:**
+**Форма вызова [`SPIFFS_rename`](../fs.lm2#L3242):**
 
 ```lm2
-fs\spiffs\SPIFFS_rename(fs := input_fs; old := input_old; newPath := input_newPath)
+fs\spiffs\SPIFFS_rename(input_fs input_old input_newPath)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1073,10 +1075,10 @@ fs\spiffs\SPIFFS_rename(fs := input_fs; old := input_old; newPath := input_newPa
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `spiffs *` | структура файловой системы |
-| `cb_func` | `spiffs_file_callback` | callback при файловых операциях |
+| `fs` | `@c.spiffs` | структура файловой системы |
+| `cb_func` | `c.spiffs_file_callback` | callback при файловых операциях |
 
 ```c
 s32_t SPIFFS_set_file_callback_func ( spiffs * fs , spiffs_file_callback cb_func )
@@ -1086,10 +1088,10 @@ s32_t SPIFFS_set_file_callback_func ( spiffs * fs , spiffs_file_callback cb_func
 
 **Native result:** `s32_t`.
 
-**Форма вызова:**
+**Форма вызова [`SPIFFS_set_file_callback_func`](../fs.lm2#L3396):**
 
 ```lm2
-fs\spiffs\SPIFFS_set_file_callback_func(fs := input_fs; cb_func := input_cb_func)
+fs\spiffs\SPIFFS_set_file_callback_func(input_fs input_cb_func)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1102,11 +1104,11 @@ fs\spiffs\SPIFFS_set_file_callback_func(fs := input_fs; cb_func := input_cb_func
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `spiffs *` | структура файловой системы |
-| `path` | `const char *` | путь к файлу stat |
-| `s` | `spiffs_stat *` | структура статистики для заполнения |
+| `fs` | `@c.spiffs` | структура файловой системы |
+| `path` | `c.lmx_storage_extra_spiffs_readonly_char_37c7de8107` | путь к файлу stat |
+| `s` | `@c.spiffs_stat` | структура статистики для заполнения |
 
 ```c
 s32_t SPIFFS_stat ( spiffs * fs , const char * path , spiffs_stat * s )
@@ -1116,10 +1118,10 @@ s32_t SPIFFS_stat ( spiffs * fs , const char * path , spiffs_stat * s )
 
 **Native result:** `s32_t`.
 
-**Форма вызова:**
+**Форма вызова [`SPIFFS_stat`](../fs.lm2#L3194):**
 
 ```lm2
-fs\spiffs\SPIFFS_stat(fs := input_fs; path := input_path; s := input_s)
+fs\spiffs\SPIFFS_stat(input_fs input_path input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1132,10 +1134,10 @@ fs\spiffs\SPIFFS_stat(fs := input_fs; path := input_path; s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `spiffs *` | структура файловой системы |
-| `fh` | `spiffs_file` | дескриптор файла для проверки |
+| `fs` | `@c.spiffs` | структура файловой системы |
+| `fh` | `c.spiffs_file` | дескриптор файла для проверки |
 
 ```c
 s32_t SPIFFS_tell ( spiffs * fs , spiffs_file fh )
@@ -1145,10 +1147,10 @@ s32_t SPIFFS_tell ( spiffs * fs , spiffs_file fh )
 
 **Native result:** `s32_t`.
 
-**Форма вызова:**
+**Форма вызова [`SPIFFS_tell`](../fs.lm2#L3314):**
 
 ```lm2
-fs\spiffs\SPIFFS_tell(fs := input_fs; fh := input_fh)
+fs\spiffs\SPIFFS_tell(input_fs input_fh)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1161,9 +1163,9 @@ fs\spiffs\SPIFFS_tell(fs := input_fs; fh := input_fh)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `spiffs *` | структура файловой системы |
+| `fs` | `@c.spiffs` | структура файловой системы |
 
 ```c
 void SPIFFS_unmount ( spiffs * fs )
@@ -1173,10 +1175,10 @@ void SPIFFS_unmount ( spiffs * fs )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`SPIFFS_unmount`](../fs.lm2#L3668):**
 
 ```lm2
-fs\spiffs\SPIFFS_unmount(fs := input_fs)
+fs\spiffs\SPIFFS_unmount(input_fs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1189,11 +1191,11 @@ fs\spiffs\SPIFFS_unmount(fs := input_fs)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `spiffs *` | структура файловой системы |
-| `name` | `const char *` | Параметр исходного C-объявления. |
-| `meta` | `const void *` | новые метаданные. должна иметь длину SPIFFS_OBJ_META_LEN byte. |
+| `fs` | `@c.spiffs` | структура файловой системы |
+| `name` | `c.lmx_storage_extra_spiffs_readonly_char_37c7de8107` | — |
+| `meta` | `c.lmx_storage_extra_spiffs_readonly_void_4ea8a15844` | новые метаданные. должна иметь длину SPIFFS_OBJ_META_LEN byte. |
 
 ```c
 s32_t SPIFFS_update_meta ( spiffs * fs , const char * name , const void * meta )
@@ -1203,10 +1205,10 @@ s32_t SPIFFS_update_meta ( spiffs * fs , const char * name , const void * meta )
 
 **Native result:** `s32_t`.
 
-**Форма вызова:**
+**Форма вызова [`SPIFFS_update_meta`](../fs.lm2#L3209):**
 
 ```lm2
-fs\spiffs\SPIFFS_update_meta(fs := input_fs; name := input_name; meta := input_meta)
+fs\spiffs\SPIFFS_update_meta(input_fs input_name input_meta)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1219,9 +1221,9 @@ fs\spiffs\SPIFFS_update_meta(fs := input_fs; name := input_name; meta := input_m
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `spiffs *` | структура файловой системы |
+| `fs` | `@c.spiffs` | структура файловой системы |
 
 ```c
 s32_t SPIFFS_vis ( spiffs * fs )
@@ -1231,10 +1233,10 @@ s32_t SPIFFS_vis ( spiffs * fs )
 
 **Native result:** `s32_t`.
 
-**Форма вызова:**
+**Форма вызова [`SPIFFS_vis`](../fs.lm2#L3643):**
 
 ```lm2
-fs\spiffs\SPIFFS_vis(fs := input_fs)
+fs\spiffs\SPIFFS_vis(input_fs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1247,12 +1249,12 @@ fs\spiffs\SPIFFS_vis(fs := input_fs)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `spiffs *` | структура файловой системы |
-| `fh` | `spiffs_file` | дескриптор файла |
-| `buf` | `void *` | данные для записи |
-| `len` | `s32_t` | сколько написать |
+| `fs` | `@c.spiffs` | структура файловой системы |
+| `fh` | `c.spiffs_file` | дескриптор файла |
+| `buf` | `@` | данные для записи |
+| `len` | `c.s32_t` | сколько написать |
 
 ```c
 s32_t SPIFFS_write ( spiffs * fs , spiffs_file fh , void * buf , s32_t len )
@@ -1262,10 +1264,10 @@ s32_t SPIFFS_write ( spiffs * fs , spiffs_file fh , void * buf , s32_t len )
 
 **Результат:** количество записанных byte или -1 в случае ошибки
 
-**Форма вызова:**
+**Форма вызова [`SPIFFS_write`](../fs.lm2#L3424):**
 
 ```lm2
-fs\spiffs\SPIFFS_write(fs := input_fs; fh := input_fh; buf := input_buf; len := input_len)
+fs\spiffs\SPIFFS_write(input_fs input_fh input_buf input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

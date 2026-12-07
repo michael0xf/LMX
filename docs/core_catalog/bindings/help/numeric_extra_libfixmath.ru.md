@@ -4,14 +4,16 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_f581149da0d44ac4"></a>
 ## `fix16_abs`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `fix16_t` | Параметр исходного C-объявления. |
+| `x` | `c.fix16_t` | — |
 
 ```c
 static inline fix16_t fix16_abs ( fix16_t x )
@@ -23,10 +25,10 @@ static inline fix16_t fix16_abs ( fix16_t x )
 
 **Native result:** `fix16_t`.
 
-**Форма вызова:**
+**Форма вызова [`fix16_abs`](../number.lm2#L11211):**
 
 ```lm2
-number\fixed\libfixmath\fix16_abs(x := input_x)
+number\fixed\libfixmath\fix16_abs(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -39,9 +41,9 @@ number\fixed\libfixmath\fix16_abs(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inValue` | `fix16_t` | Параметр исходного C-объявления. |
+| `inValue` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_acos ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
@@ -51,10 +53,10 @@ extern fix16_t fix16_acos ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Форма вызова:**
+**Форма вызова [`fix16_acos`](../number.lm2#L11139):**
 
 ```lm2
-number\fixed\libfixmath\fix16_acos(inValue := input_inValue)
+number\fixed\libfixmath\fix16_acos(input_inValue)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -67,10 +69,10 @@ number\fixed\libfixmath\fix16_acos(inValue := input_inValue)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `fix16_t` | Параметр исходного C-объявления. |
-| `b` | `fix16_t` | Параметр исходного C-объявления. |
+| `a` | `c.fix16_t` | — |
+| `b` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_add ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
@@ -80,10 +82,10 @@ extern fix16_t fix16_add ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Форма вызова:**
+**Форма вызова [`fix16_add`](../number.lm2#L11040):**
 
 ```lm2
-number\fixed\libfixmath\fix16_add(a := input_a; b := input_b)
+number\fixed\libfixmath\fix16_add(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -96,9 +98,9 @@ number\fixed\libfixmath\fix16_add(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inValue` | `fix16_t` | Параметр исходного C-объявления. |
+| `inValue` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_asin ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
@@ -108,10 +110,10 @@ extern fix16_t fix16_asin ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Форма вызова:**
+**Форма вызова [`fix16_asin`](../number.lm2#L11145):**
 
 ```lm2
-number\fixed\libfixmath\fix16_asin(inValue := input_inValue)
+number\fixed\libfixmath\fix16_asin(input_inValue)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -124,9 +126,9 @@ number\fixed\libfixmath\fix16_asin(inValue := input_inValue)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inValue` | `fix16_t` | Параметр исходного C-объявления. |
+| `inValue` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_atan ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
@@ -136,10 +138,10 @@ extern fix16_t fix16_atan ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Форма вызова:**
+**Форма вызова [`fix16_atan`](../number.lm2#L11151):**
 
 ```lm2
-number\fixed\libfixmath\fix16_atan(inValue := input_inValue)
+number\fixed\libfixmath\fix16_atan(input_inValue)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -152,10 +154,10 @@ number\fixed\libfixmath\fix16_atan(inValue := input_inValue)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inY` | `fix16_t` | Параметр исходного C-объявления. |
-| `inX` | `fix16_t` | Параметр исходного C-объявления. |
+| `inY` | `c.fix16_t` | — |
+| `inX` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_atan2 ( fix16_t inY , fix16_t inX ) FIXMATH_FUNC_ATTRS
@@ -165,10 +167,10 @@ extern fix16_t fix16_atan2 ( fix16_t inY , fix16_t inX ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Форма вызова:**
+**Форма вызова [`fix16_atan2`](../number.lm2#L11181):**
 
 ```lm2
-number\fixed\libfixmath\fix16_atan2(inY := input_inY; inX := input_inX)
+number\fixed\libfixmath\fix16_atan2(input_inY input_inX)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -181,9 +183,9 @@ number\fixed\libfixmath\fix16_atan2(inY := input_inY; inX := input_inX)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `fix16_t` | Параметр исходного C-объявления. |
+| `x` | `c.fix16_t` | — |
 
 ```c
 static inline fix16_t fix16_ceil ( fix16_t x )
@@ -191,10 +193,10 @@ static inline fix16_t fix16_ceil ( fix16_t x )
 
 **Native result:** `fix16_t`.
 
-**Форма вызова:**
+**Форма вызова [`fix16_ceil`](../number.lm2#L11216):**
 
 ```lm2
-number\fixed\libfixmath\fix16_ceil(x := input_x)
+number\fixed\libfixmath\fix16_ceil(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -209,11 +211,11 @@ number\fixed\libfixmath\fix16_ceil(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `fix16_t` | Параметр исходного C-объявления. |
-| `lo` | `fix16_t` | Параметр исходного C-объявления. |
-| `hi` | `fix16_t` | Параметр исходного C-объявления. |
+| `x` | `c.fix16_t` | — |
+| `lo` | `c.fix16_t` | — |
+| `hi` | `c.fix16_t` | — |
 
 ```c
 static inline fix16_t fix16_clamp ( fix16_t x , fix16_t lo , fix16_t hi )
@@ -221,10 +223,10 @@ static inline fix16_t fix16_clamp ( fix16_t x , fix16_t lo , fix16_t hi )
 
 **Native result:** `fix16_t`.
 
-**Форма вызова:**
+**Форма вызова [`fix16_clamp`](../number.lm2#L11252):**
 
 ```lm2
-number\fixed\libfixmath\fix16_clamp(x := input_x; lo := input_lo; hi := input_hi)
+number\fixed\libfixmath\fix16_clamp(input_x input_lo input_hi)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -239,9 +241,9 @@ number\fixed\libfixmath\fix16_clamp(x := input_x; lo := input_lo; hi := input_hi
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inAngle` | `fix16_t` | Параметр исходного C-объявления. |
+| `inAngle` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_cos ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
@@ -251,10 +253,10 @@ extern fix16_t fix16_cos ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Форма вызова:**
+**Форма вызова [`fix16_cos`](../number.lm2#L11078):**
 
 ```lm2
-number\fixed\libfixmath\fix16_cos(inAngle := input_inAngle)
+number\fixed\libfixmath\fix16_cos(input_inAngle)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -267,9 +269,9 @@ number\fixed\libfixmath\fix16_cos(inAngle := input_inAngle)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `degrees` | `fix16_t` | Параметр исходного C-объявления. |
+| `degrees` | `c.fix16_t` | — |
 
 ```c
 static inline fix16_t fix16_deg_to_rad ( fix16_t degrees )
@@ -277,10 +279,10 @@ static inline fix16_t fix16_deg_to_rad ( fix16_t degrees )
 
 **Native result:** `fix16_t`.
 
-**Форма вызова:**
+**Форма вызова [`fix16_deg_to_rad`](../number.lm2#L11068):**
 
 ```lm2
-number\fixed\libfixmath\fix16_deg_to_rad(degrees := input_degrees)
+number\fixed\libfixmath\fix16_deg_to_rad(input_degrees)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -295,10 +297,10 @@ number\fixed\libfixmath\fix16_deg_to_rad(degrees := input_degrees)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inArg0` | `fix16_t` | Параметр исходного C-объявления. |
-| `inArg1` | `fix16_t` | Параметр исходного C-объявления. |
+| `inArg0` | `c.fix16_t` | — |
+| `inArg1` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_div ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
@@ -311,10 +313,10 @@ extern fix16_t fix16_div ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Форма вызова:**
+**Форма вызова [`fix16_div`](../number.lm2#L11108):**
 
 ```lm2
-number\fixed\libfixmath\fix16_div(inArg0 := input_inArg0; inArg1 := input_inArg1)
+number\fixed\libfixmath\fix16_div(input_inArg0 input_inArg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -327,9 +329,9 @@ number\fixed\libfixmath\fix16_div(inArg0 := input_inArg0; inArg1 := input_inArg1
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inValue` | `fix16_t` | Параметр исходного C-объявления. |
+| `inValue` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_exp ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
@@ -339,10 +341,10 @@ extern fix16_t fix16_exp ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Форма вызова:**
+**Форма вызова [`fix16_exp`](../number.lm2#L11157):**
 
 ```lm2
-number\fixed\libfixmath\fix16_exp(inValue := input_inValue)
+number\fixed\libfixmath\fix16_exp(input_inValue)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -355,9 +357,9 @@ number\fixed\libfixmath\fix16_exp(inValue := input_inValue)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `fix16_t` | Параметр исходного C-объявления. |
+| `x` | `c.fix16_t` | — |
 
 ```c
 static inline fix16_t fix16_floor ( fix16_t x )
@@ -365,10 +367,10 @@ static inline fix16_t fix16_floor ( fix16_t x )
 
 **Native result:** `fix16_t`.
 
-**Форма вызова:**
+**Форма вызова [`fix16_floor`](../number.lm2#L11221):**
 
 ```lm2
-number\fixed\libfixmath\fix16_floor(x := input_x)
+number\fixed\libfixmath\fix16_floor(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -383,9 +385,9 @@ number\fixed\libfixmath\fix16_floor(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `double` | Параметр исходного C-объявления. |
+| `a` | `double` | — |
 
 ```c
 static inline fix16_t fix16_from_dbl ( double a )
@@ -393,10 +395,10 @@ static inline fix16_t fix16_from_dbl ( double a )
 
 **Native result:** `fix16_t`.
 
-**Форма вызова:**
+**Форма вызова [`fix16_from_dbl`](../number.lm2#L11333):**
 
 ```lm2
-number\fixed\libfixmath\fix16_from_dbl(a := input_a)
+number\fixed\libfixmath\fix16_from_dbl(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -411,9 +413,9 @@ number\fixed\libfixmath\fix16_from_dbl(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `float` | Параметр исходного C-объявления. |
+| `a` | `float` | — |
 
 ```c
 static inline fix16_t fix16_from_float ( float a )
@@ -421,10 +423,10 @@ static inline fix16_t fix16_from_float ( float a )
 
 **Native result:** `fix16_t`.
 
-**Форма вызова:**
+**Форма вызова [`fix16_from_float`](../number.lm2#L11343):**
 
 ```lm2
-number\fixed\libfixmath\fix16_from_float(a := input_a)
+number\fixed\libfixmath\fix16_from_float(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -439,9 +441,9 @@ number\fixed\libfixmath\fix16_from_float(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `int` | Параметр исходного C-объявления. |
+| `a` | `int` | — |
 
 ```c
 static inline fix16_t fix16_from_int ( int a )
@@ -451,10 +453,10 @@ function преобразования между fix16_t и float/integer. Он�
 
 **Native result:** `fix16_t`.
 
-**Форма вызова:**
+**Форма вызова [`fix16_from_int`](../number.lm2#L11355):**
 
 ```lm2
-number\fixed\libfixmath\fix16_from_int(a := input_a)
+number\fixed\libfixmath\fix16_from_int(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -467,9 +469,9 @@ number\fixed\libfixmath\fix16_from_int(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `const char *` | Параметр исходного C-объявления. |
+| `buf` | `c.lmx_numeric_extra_libfixmath_readonly_char_0d7e747b47` | — |
 
 ```c
 extern fix16_t fix16_from_str ( const char * buf )
@@ -479,10 +481,10 @@ extern fix16_t fix16_from_str ( const char * buf )
 
 **Native result:** `fix16_t`.
 
-**Форма вызова:**
+**Форма вызова [`fix16_from_str`](../number.lm2#L11299):**
 
 ```lm2
-number\fixed\libfixmath\fix16_from_str(buf := input_buf)
+number\fixed\libfixmath\fix16_from_str(input_buf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -495,11 +497,11 @@ number\fixed\libfixmath\fix16_from_str(buf := input_buf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inArg0` | `fix16_t` | Параметр исходного C-объявления. |
-| `inArg1` | `fix16_t` | Параметр исходного C-объявления. |
-| `inFract` | `uint16_t` | Параметр исходного C-объявления. |
+| `inArg0` | `c.fix16_t` | — |
+| `inArg1` | `c.fix16_t` | — |
+| `inFract` | `c.uint16_t` | — |
 
 ```c
 extern fix16_t fix16_lerp16 ( fix16_t inArg0 , fix16_t inArg1 , uint16_t inFract ) FIXMATH_FUNC_ATTRS
@@ -507,10 +509,10 @@ extern fix16_t fix16_lerp16 ( fix16_t inArg0 , fix16_t inArg1 , uint16_t inFract
 
 **Native result:** `fix16_t`.
 
-**Форма вызова:**
+**Форма вызова [`fix16_lerp16`](../number.lm2#L11369):**
 
 ```lm2
-number\fixed\libfixmath\fix16_lerp16(inArg0 := input_inArg0; inArg1 := input_inArg1; inFract := input_inFract)
+number\fixed\libfixmath\fix16_lerp16(input_inArg0 input_inArg1 input_inFract)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -525,11 +527,11 @@ number\fixed\libfixmath\fix16_lerp16(inArg0 := input_inArg0; inArg1 := input_inA
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inArg0` | `fix16_t` | Параметр исходного C-объявления. |
-| `inArg1` | `fix16_t` | Параметр исходного C-объявления. |
-| `inFract` | `uint32_t` | Параметр исходного C-объявления. |
+| `inArg0` | `c.fix16_t` | — |
+| `inArg1` | `c.fix16_t` | — |
+| `inFract` | `c.uint32_t` | — |
 
 ```c
 extern fix16_t fix16_lerp32 ( fix16_t inArg0 , fix16_t inArg1 , uint32_t inFract ) FIXMATH_FUNC_ATTRS
@@ -537,10 +539,10 @@ extern fix16_t fix16_lerp32 ( fix16_t inArg0 , fix16_t inArg1 , uint32_t inFract
 
 **Native result:** `fix16_t`.
 
-**Форма вызова:**
+**Форма вызова [`fix16_lerp32`](../number.lm2#L11383):**
 
 ```lm2
-number\fixed\libfixmath\fix16_lerp32(inArg0 := input_inArg0; inArg1 := input_inArg1; inFract := input_inFract)
+number\fixed\libfixmath\fix16_lerp32(input_inArg0 input_inArg1 input_inFract)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -555,11 +557,11 @@ number\fixed\libfixmath\fix16_lerp32(inArg0 := input_inArg0; inArg1 := input_inA
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inArg0` | `fix16_t` | Параметр исходного C-объявления. |
-| `inArg1` | `fix16_t` | Параметр исходного C-объявления. |
-| `inFract` | `uint8_t` | Параметр исходного C-объявления. |
+| `inArg0` | `c.fix16_t` | — |
+| `inArg1` | `c.fix16_t` | — |
+| `inFract` | `c.uint8_t` | — |
 
 ```c
 extern fix16_t fix16_lerp8 ( fix16_t inArg0 , fix16_t inArg1 , uint8_t inFract ) FIXMATH_FUNC_ATTRS
@@ -569,10 +571,10 @@ extern fix16_t fix16_lerp8 ( fix16_t inArg0 , fix16_t inArg1 , uint8_t inFract )
 
 **Native result:** `fix16_t`.
 
-**Форма вызова:**
+**Форма вызова [`fix16_lerp8`](../number.lm2#L11398):**
 
 ```lm2
-number\fixed\libfixmath\fix16_lerp8(inArg0 := input_inArg0; inArg1 := input_inArg1; inFract := input_inFract)
+number\fixed\libfixmath\fix16_lerp8(input_inArg0 input_inArg1 input_inFract)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -585,9 +587,9 @@ number\fixed\libfixmath\fix16_lerp8(inArg0 := input_inArg0; inArg1 := input_inAr
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inValue` | `fix16_t` | Параметр исходного C-объявления. |
+| `inValue` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_log ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
@@ -597,10 +599,10 @@ extern fix16_t fix16_log ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Форма вызова:**
+**Форма вызова [`fix16_log`](../number.lm2#L11163):**
 
 ```lm2
-number\fixed\libfixmath\fix16_log(inValue := input_inValue)
+number\fixed\libfixmath\fix16_log(input_inValue)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -613,9 +615,9 @@ number\fixed\libfixmath\fix16_log(inValue := input_inValue)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `fix16_t` | Параметр исходного C-объявления. |
+| `x` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_log2 ( fix16_t x ) FIXMATH_FUNC_ATTRS
@@ -634,10 +636,10 @@ extern fix16_t fix16_log2 ( fix16_t x ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Форма вызова:**
+**Форма вызова [`fix16_log2`](../number.lm2#L11227):**
 
 ```lm2
-number\fixed\libfixmath\fix16_log2(x := input_x)
+number\fixed\libfixmath\fix16_log2(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -650,10 +652,10 @@ number\fixed\libfixmath\fix16_log2(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `fix16_t` | Параметр исходного C-объявления. |
-| `y` | `fix16_t` | Параметр исходного C-объявления. |
+| `x` | `c.fix16_t` | — |
+| `y` | `c.fix16_t` | — |
 
 ```c
 static inline fix16_t fix16_max ( fix16_t x , fix16_t y )
@@ -661,10 +663,10 @@ static inline fix16_t fix16_max ( fix16_t x , fix16_t y )
 
 **Native result:** `fix16_t`.
 
-**Форма вызова:**
+**Форма вызова [`fix16_max`](../number.lm2#L11263):**
 
 ```lm2
-number\fixed\libfixmath\fix16_max(x := input_x; y := input_y)
+number\fixed\libfixmath\fix16_max(input_x input_y)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -679,10 +681,10 @@ number\fixed\libfixmath\fix16_max(x := input_x; y := input_y)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `fix16_t` | Параметр исходного C-объявления. |
-| `y` | `fix16_t` | Параметр исходного C-объявления. |
+| `x` | `c.fix16_t` | — |
+| `y` | `c.fix16_t` | — |
 
 ```c
 static inline fix16_t fix16_min ( fix16_t x , fix16_t y )
@@ -690,10 +692,10 @@ static inline fix16_t fix16_min ( fix16_t x , fix16_t y )
 
 **Native result:** `fix16_t`.
 
-**Форма вызова:**
+**Форма вызова [`fix16_min`](../number.lm2#L11269):**
 
 ```lm2
-number\fixed\libfixmath\fix16_min(x := input_x; y := input_y)
+number\fixed\libfixmath\fix16_min(input_x input_y)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -708,10 +710,10 @@ number\fixed\libfixmath\fix16_min(x := input_x; y := input_y)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `fix16_t` | Параметр исходного C-объявления. |
-| `y` | `fix16_t` | Параметр исходного C-объявления. |
+| `x` | `c.fix16_t` | — |
+| `y` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_mod ( fix16_t x , fix16_t y ) FIXMATH_FUNC_ATTRS
@@ -721,10 +723,10 @@ extern fix16_t fix16_mod ( fix16_t x , fix16_t y ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Форма вызова:**
+**Форма вызова [`fix16_mod`](../number.lm2#L11276):**
 
 ```lm2
-number\fixed\libfixmath\fix16_mod(x := input_x; y := input_y)
+number\fixed\libfixmath\fix16_mod(input_x input_y)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -737,10 +739,10 @@ number\fixed\libfixmath\fix16_mod(x := input_x; y := input_y)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inArg0` | `fix16_t` | Параметр исходного C-объявления. |
-| `inArg1` | `fix16_t` | Параметр исходного C-объявления. |
+| `inArg0` | `c.fix16_t` | — |
+| `inArg1` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_mul ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
@@ -750,10 +752,10 @@ extern fix16_t fix16_mul ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Форма вызова:**
+**Форма вызова [`fix16_mul`](../number.lm2#L11115):**
 
 ```lm2
-number\fixed\libfixmath\fix16_mul(inArg0 := input_inArg0; inArg1 := input_inArg1)
+number\fixed\libfixmath\fix16_mul(input_inArg0 input_inArg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -766,9 +768,9 @@ number\fixed\libfixmath\fix16_mul(inArg0 := input_inArg0; inArg1 := input_inArg1
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `radians` | `fix16_t` | Параметр исходного C-объявления. |
+| `radians` | `c.fix16_t` | — |
 
 ```c
 static inline fix16_t fix16_rad_to_deg ( fix16_t radians )
@@ -776,10 +778,10 @@ static inline fix16_t fix16_rad_to_deg ( fix16_t radians )
 
 **Native result:** `fix16_t`.
 
-**Форма вызова:**
+**Форма вызова [`fix16_rad_to_deg`](../number.lm2#L11199):**
 
 ```lm2
-number\fixed\libfixmath\fix16_rad_to_deg(radians := input_radians)
+number\fixed\libfixmath\fix16_rad_to_deg(input_radians)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -794,10 +796,10 @@ number\fixed\libfixmath\fix16_rad_to_deg(radians := input_radians)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `fix16_t` | Параметр исходного C-объявления. |
-| `b` | `fix16_t` | Параметр исходного C-объявления. |
+| `a` | `c.fix16_t` | — |
+| `b` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_sadd ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
@@ -807,10 +809,10 @@ extern fix16_t fix16_sadd ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Форма вызова:**
+**Форма вызова [`fix16_sadd`](../number.lm2#L11047):**
 
 ```lm2
-number\fixed\libfixmath\fix16_sadd(a := input_a; b := input_b)
+number\fixed\libfixmath\fix16_sadd(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -823,10 +825,10 @@ number\fixed\libfixmath\fix16_sadd(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inArg0` | `fix16_t` | Параметр исходного C-объявления. |
-| `inArg1` | `fix16_t` | Параметр исходного C-объявления. |
+| `inArg0` | `c.fix16_t` | — |
+| `inArg1` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_sdiv ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
@@ -838,10 +840,10 @@ extern fix16_t fix16_sdiv ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Форма вызова:**
+**Форма вызова [`fix16_sdiv`](../number.lm2#L11122):**
 
 ```lm2
-number\fixed\libfixmath\fix16_sdiv(inArg0 := input_inArg0; inArg1 := input_inArg1)
+number\fixed\libfixmath\fix16_sdiv(input_inArg0 input_inArg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -854,9 +856,9 @@ number\fixed\libfixmath\fix16_sdiv(inArg0 := input_inArg0; inArg1 := input_inArg
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inAngle` | `fix16_t` | Параметр исходного C-объявления. |
+| `inAngle` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_sin ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
@@ -866,10 +868,10 @@ extern fix16_t fix16_sin ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Форма вызова:**
+**Форма вызова [`fix16_sin`](../number.lm2#L11084):**
 
 ```lm2
-number\fixed\libfixmath\fix16_sin(inAngle := input_inAngle)
+number\fixed\libfixmath\fix16_sin(input_inAngle)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -882,9 +884,9 @@ number\fixed\libfixmath\fix16_sin(inAngle := input_inAngle)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inAngle` | `fix16_t` | Параметр исходного C-объявления. |
+| `inAngle` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_sin_parabola ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
@@ -894,10 +896,10 @@ extern fix16_t fix16_sin_parabola ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Форма вызова:**
+**Форма вызова [`fix16_sin_parabola`](../number.lm2#L11090):**
 
 ```lm2
-number\fixed\libfixmath\fix16_sin_parabola(inAngle := input_inAngle)
+number\fixed\libfixmath\fix16_sin_parabola(input_inAngle)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -910,9 +912,9 @@ number\fixed\libfixmath\fix16_sin_parabola(inAngle := input_inAngle)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `fix16_t` | Параметр исходного C-объявления. |
+| `x` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_slog2 ( fix16_t x ) FIXMATH_FUNC_ATTRS
@@ -924,10 +926,10 @@ extern fix16_t fix16_slog2 ( fix16_t x ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Форма вызова:**
+**Форма вызова [`fix16_slog2`](../number.lm2#L11233):**
 
 ```lm2
-number\fixed\libfixmath\fix16_slog2(x := input_x)
+number\fixed\libfixmath\fix16_slog2(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -940,10 +942,10 @@ number\fixed\libfixmath\fix16_slog2(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inArg0` | `fix16_t` | Параметр исходного C-объявления. |
-| `inArg1` | `fix16_t` | Параметр исходного C-объявления. |
+| `inArg0` | `c.fix16_t` | — |
+| `inArg1` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_smul ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
@@ -955,10 +957,10 @@ extern fix16_t fix16_smul ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Форма вызова:**
+**Форма вызова [`fix16_smul`](../number.lm2#L11129):**
 
 ```lm2
-number\fixed\libfixmath\fix16_smul(inArg0 := input_inArg0; inArg1 := input_inArg1)
+number\fixed\libfixmath\fix16_smul(input_inArg0 input_inArg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -971,9 +973,9 @@ number\fixed\libfixmath\fix16_smul(inArg0 := input_inArg0; inArg1 := input_inArg
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `fix16_t` | Параметр исходного C-объявления. |
+| `x` | `c.fix16_t` | — |
 
 ```c
 static inline fix16_t fix16_sq ( fix16_t x )
@@ -983,10 +985,10 @@ static inline fix16_t fix16_sq ( fix16_t x )
 
 **Native result:** `fix16_t`.
 
-**Форма вызова:**
+**Форма вызова [`fix16_sq`](../number.lm2#L11239):**
 
 ```lm2
-number\fixed\libfixmath\fix16_sq(x := input_x)
+number\fixed\libfixmath\fix16_sq(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -999,9 +1001,9 @@ number\fixed\libfixmath\fix16_sq(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inValue` | `fix16_t` | Параметр исходного C-объявления. |
+| `inValue` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_sqrt ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
@@ -1016,10 +1018,10 @@ extern fix16_t fix16_sqrt ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Форма вызова:**
+**Форма вызова [`fix16_sqrt`](../number.lm2#L11169):**
 
 ```lm2
-number\fixed\libfixmath\fix16_sqrt(inValue := input_inValue)
+number\fixed\libfixmath\fix16_sqrt(input_inValue)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1032,10 +1034,10 @@ number\fixed\libfixmath\fix16_sqrt(inValue := input_inValue)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `fix16_t` | Параметр исходного C-объявления. |
-| `b` | `fix16_t` | Параметр исходного C-объявления. |
+| `a` | `c.fix16_t` | — |
+| `b` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_ssub ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
@@ -1043,10 +1045,10 @@ extern fix16_t fix16_ssub ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Форма вызова:**
+**Форма вызова [`fix16_ssub`](../number.lm2#L11053):**
 
 ```lm2
-number\fixed\libfixmath\fix16_ssub(a := input_a; b := input_b)
+number\fixed\libfixmath\fix16_ssub(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1061,10 +1063,10 @@ number\fixed\libfixmath\fix16_ssub(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `fix16_t` | Параметр исходного C-объявления. |
-| `b` | `fix16_t` | Параметр исходного C-объявления. |
+| `a` | `c.fix16_t` | — |
+| `b` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_sub ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
@@ -1072,10 +1074,10 @@ extern fix16_t fix16_sub ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Форма вызова:**
+**Форма вызова [`fix16_sub`](../number.lm2#L11059):**
 
 ```lm2
-number\fixed\libfixmath\fix16_sub(a := input_a; b := input_b)
+number\fixed\libfixmath\fix16_sub(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1090,9 +1092,9 @@ number\fixed\libfixmath\fix16_sub(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inAngle` | `fix16_t` | Параметр исходного C-объявления. |
+| `inAngle` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_tan ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
@@ -1102,10 +1104,10 @@ extern fix16_t fix16_tan ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Форма вызова:**
+**Форма вызова [`fix16_tan`](../number.lm2#L11096):**
 
 ```lm2
-number\fixed\libfixmath\fix16_tan(inAngle := input_inAngle)
+number\fixed\libfixmath\fix16_tan(input_inAngle)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1118,9 +1120,9 @@ number\fixed\libfixmath\fix16_tan(inAngle := input_inAngle)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `fix16_t` | Параметр исходного C-объявления. |
+| `a` | `c.fix16_t` | — |
 
 ```c
 static inline double fix16_to_dbl ( fix16_t a )
@@ -1128,10 +1130,10 @@ static inline double fix16_to_dbl ( fix16_t a )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`fix16_to_dbl`](../number.lm2#L11009):**
 
 ```lm2
-number\fixed\libfixmath\fix16_to_dbl(a := input_a)
+number\fixed\libfixmath\fix16_to_dbl(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1146,9 +1148,9 @@ number\fixed\libfixmath\fix16_to_dbl(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `fix16_t` | Параметр исходного C-объявления. |
+| `a` | `c.fix16_t` | — |
 
 ```c
 static inline float fix16_to_float ( fix16_t a )
@@ -1156,10 +1158,10 @@ static inline float fix16_to_float ( fix16_t a )
 
 **Native result:** `float`.
 
-**Форма вызова:**
+**Форма вызова [`fix16_to_float`](../number.lm2#L11018):**
 
 ```lm2
-number\fixed\libfixmath\fix16_to_float(a := input_a)
+number\fixed\libfixmath\fix16_to_float(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1174,9 +1176,9 @@ number\fixed\libfixmath\fix16_to_float(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `fix16_t` | Параметр исходного C-объявления. |
+| `a` | `c.fix16_t` | — |
 
 ```c
 static inline int fix16_to_int ( fix16_t a )
@@ -1184,10 +1186,10 @@ static inline int fix16_to_int ( fix16_t a )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`fix16_to_int`](../number.lm2#L11027):**
 
 ```lm2
-number\fixed\libfixmath\fix16_to_int(a := input_a)
+number\fixed\libfixmath\fix16_to_int(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1202,11 +1204,11 @@ number\fixed\libfixmath\fix16_to_int(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `fix16_t` | Параметр исходного C-объявления. |
-| `buf` | `char *` | Параметр исходного C-объявления. |
-| `decimals` | `int` | Параметр исходного C-объявления. |
+| `value` | `c.fix16_t` | — |
+| `buf` | `@char` | — |
+| `decimals` | `int` | — |
 
 ```c
 extern void fix16_to_str ( fix16_t value , char * buf , int decimals )
@@ -1216,10 +1218,10 @@ extern void fix16_to_str ( fix16_t value , char * buf , int decimals )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`fix16_to_str`](../number.lm2#L11412):**
 
 ```lm2
-number\fixed\libfixmath\fix16_to_str(value := input_value; buf := input_buf; decimals := input_decimals)
+number\fixed\libfixmath\fix16_to_str(input_value input_buf input_decimals)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1232,9 +1234,9 @@ number\fixed\libfixmath\fix16_to_str(value := input_value; buf := input_buf; dec
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `in` | `fix16_t` | Параметр исходного C-объявления. |
+| `in` | `c.fix16_t` | — |
 
 ```c
 static inline uint32_t fix_abs ( fix16_t in )
@@ -1242,10 +1244,10 @@ static inline uint32_t fix_abs ( fix16_t in )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`fix_abs`](../number.lm2#L11190):**
 
 ```lm2
-number\fixed\libfixmath\fix_abs(in := input_in)
+number\fixed\libfixmath\fix_abs(input_in)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1260,10 +1262,10 @@ number\fixed\libfixmath\fix_abs(in := input_in)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inNumerator` | `uint32_t` | unsigned integer числитель |
-| `inDenominator` | `uint32_t` | unsigned integer знаменатель |
+| `inNumerator` | `c.uint32_t` | unsigned integer числитель |
+| `inDenominator` | `c.uint32_t` | unsigned integer знаменатель |
 
 ```c
 extern fract32_t fract32_create ( uint32_t inNumerator , uint32_t inDenominator )
@@ -1273,10 +1275,10 @@ extern fract32_t fract32_create ( uint32_t inNumerator , uint32_t inDenominator 
 
 **Результат:** дробь, используя заданные числитель и знаменатель
 
-**Форма вызова:**
+**Форма вызова [`fract32_create`](../number.lm2#L11313):**
 
 ```lm2
-number\fixed\libfixmath\fract32_create(inNumerator := input_inNumerator; inDenominator := input_inDenominator)
+number\fixed\libfixmath\fract32_create(input_inNumerator input_inDenominator)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1289,9 +1291,9 @@ number\fixed\libfixmath\fract32_create(inNumerator := input_inNumerator; inDenom
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inFract` | `fract32_t` | Параметр исходного C-объявления. |
+| `inFract` | `c.fract32_t` | — |
 
 ```c
 extern fract32_t fract32_invert ( fract32_t inFract )
@@ -1301,10 +1303,10 @@ extern fract32_t fract32_invert ( fract32_t inFract )
 
 **Native result:** `fract32_t`.
 
-**Форма вызова:**
+**Форма вызова [`fract32_invert`](../number.lm2#L11287):**
 
 ```lm2
-number\fixed\libfixmath\fract32_invert(inFract := input_inFract)
+number\fixed\libfixmath\fract32_invert(input_inFract)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1317,10 +1319,10 @@ number\fixed\libfixmath\fract32_invert(inFract := input_inFract)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inVal` | `int32_t` | Параметр исходного C-объявления. |
-| `inFract` | `fract32_t` | Параметр исходного C-объявления. |
+| `inVal` | `c.int32_t` | — |
+| `inFract` | `c.fract32_t` | — |
 
 ```c
 extern int32_t fract32_smul ( int32_t inVal , fract32_t inFract )
@@ -1330,10 +1332,10 @@ extern int32_t fract32_smul ( int32_t inVal , fract32_t inFract )
 
 **Native result:** `int32_t`.
 
-**Форма вызова:**
+**Форма вызова [`fract32_smul`](../number.lm2#L11426):**
 
 ```lm2
-number\fixed\libfixmath\fract32_smul(inVal := input_inVal; inFract := input_inFract)
+number\fixed\libfixmath\fract32_smul(input_inVal input_inFract)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1346,10 +1348,10 @@ number\fixed\libfixmath\fract32_smul(inVal := input_inVal; inFract := input_inFr
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inVal` | `uint32_t` | Параметр исходного C-объявления. |
-| `inFract` | `fract32_t` | Параметр исходного C-объявления. |
+| `inVal` | `c.uint32_t` | — |
+| `inFract` | `c.fract32_t` | — |
 
 ```c
 extern uint32_t fract32_usmul ( uint32_t inVal , fract32_t inFract )
@@ -1359,10 +1361,10 @@ extern uint32_t fract32_usmul ( uint32_t inVal , fract32_t inFract )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`fract32_usmul`](../number.lm2#L11440):**
 
 ```lm2
-number\fixed\libfixmath\fract32_usmul(inVal := input_inVal; inFract := input_inFract)
+number\fixed\libfixmath\fract32_usmul(input_inVal input_inFract)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1375,9 +1377,9 @@ number\fixed\libfixmath\fract32_usmul(inVal := input_inVal; inFract := input_inF
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inVal` | `uint32_t` | Параметр исходного C-объявления. |
+| `inVal` | `c.uint32_t` | — |
 
 ```c
 extern uint32_t uint32_log2 ( uint32_t inVal )
@@ -1387,10 +1389,10 @@ extern uint32_t uint32_log2 ( uint32_t inVal )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`uint32_log2`](../number.lm2#L11323):**
 
 ```lm2
-number\fixed\libfixmath\uint32_log2(inVal := input_inVal)
+number\fixed\libfixmath\uint32_log2(input_inVal)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

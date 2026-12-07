@@ -32,10 +32,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **Result:** value from the row, or NULL if col is out of bounds.
 
-  **Call shape:**
+  **Call shape [`apr_dbd_get_entry`](../../docs/core_catalog/bindings/db.lm2#L17997):**
 
   ```lm2
-  db\sql\apr_util\dbd_get_entry(driver := input_driver; row := input_row; col := input_col)
+  db\sql\apr_util\dbd_get_entry(input_driver input_row input_col)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -50,10 +50,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **Result:** 0 for success, -1 for rownum out of range or data finished
 
-  **Call shape:**
+  **Call shape [`apr_dbd_get_row`](../../docs/core_catalog/bindings/db.lm2#L17839):**
 
   ```lm2
-  db\sql\apr_util\dbd_get_row(driver := input_driver; pool := input_pool; res := input_res; row := input_row; rownum := input_rownum)
+  db\sql\apr_util\dbd_get_row(input_driver input_pool input_res input_row input_rownum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -66,10 +66,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * CAPI3REF: Result Values From A Query * KEYWORDS: {column access functions} * METHOD: sqlite3_stmt * * Summary: * <table border=0 cellpadding=0 cellspacing=0> * <tr><td> sqlite3_column_blob <td>→<td>BLOB result * <tr><td> sqlite3_column_double <td>→<td>REAL result * <tr><td> sqlite3_column_int <td>→<td>32-bit INTEGER result * <tr><td> sqlite3_column_int64 <td>→<td>64-bit INTEGER result * <tr><td> sqlite3_column_text <td>→<td>UTF-8 TEXT result * <tr><td> sqlite3_column_text16 <td>→<td>UTF-16 TEXT result * <tr><td> sqlite3_column_value <td>→<td>The result as an * [sqlite3_value|unprotected sqlite3_value] object. * <tr><td> <td> <td> * <tr><td> sqlite3_column_bytes <td>→<td>Size of a BLOB * or a UTF-8 TEXT result in bytes * <tr><td> sqlite3_column_bytes16 * <td>→ <td>Size of UTF-16 * TEXT in bytes * <tr><td> sqlite3_column_type <td>→<td>Default * datatype of the result * </table> * * Details: * * ^These routines return information about a single column of the current * result row of a query. ^In every case the first argument is a pointer * to the [prepared statement] that is being evaluated (the [sqlite3_stmt*] * that was returned from [sqlite3_prepare_v2()] or one of its variants) * and the second argument is the index of the column for which information * should be returned. ^The leftmost column of the result set has the index 0. * ^The number of columns in the result can be determined using * [sqlite3_column_count()]. * * If the SQL statement does not currently point to a valid row, or if the * column index is out of range, the result is undefined. * These routines may only be called when the most recent call to * [sqlite3_step()] has returned [SQLITE_ROW] and neither * [sqlite3_reset()] nor [sqlite3_finalize()] have been called subsequently. * If any of these routines are called after [sqlite3_reset()] or * [sqlite3_finalize()] or after [sqlite3_step()] has returned * something other than [SQLITE_ROW], the results are undefined. * If [sqlite3_step()] or [sqlite3_reset()] or [sqlite3_finalize()] * are called from a different thread while any of these routines * are pending, then the results are undefined. * * The first six interfaces (_blob, _double, _int, _int64, _text, and _text16) * each return the value of a result column in a specific data format. If * the result column is not initially in the requested format (for example, * if the query returns an integer but the sqlite3_column_text() interface * is used to extract the value) then an automatic type conversion is performed. * * ^The sqlite3_column_type() routine returns the * [SQLITE_INTEGER | datatype code] for the initial data type * of the result column. ^The returned value is one of [SQLITE_INTEGER], * [SQLITE_FLOAT], [SQLITE_TEXT], [SQLITE_BLOB], or [SQLITE_NULL]. * The return value of sqlite3_column_type() can be used to decide which * of the first six interface should be used to extract the column value. * The value returned by sqlite3_column_type() is only meaningful if no * automatic type conversions have occurred for the value in question. * After a type conversion, the result of calling sqlite3_column_type() * is undefined, though harmless. Future * versions of SQLite may change the behavior of sqlite3_column_type() * following a type conversion. * * If the result is a BLOB or a TEXT string, then the sqlite3_column_bytes() * or sqlite3_column_bytes16() interfaces can be used to determine the size * of that BLOB or string. * * ^If the result is a BLOB or UTF-8 string then the sqlite3_column_bytes() * routine returns the number of bytes in that BLOB or string. * ^If the result is a UTF-16 string, then sqlite3_column_bytes() converts * the string to UTF-8 and then returns the number of bytes. * ^If the result is a numeric value then sqlite3_column_bytes() uses * [sqlite3_snprintf()] to convert that value to a UTF-8 string and returns * the number of bytes in that string. * ^If the result is NULL, then sqlite3_column_bytes() returns zero. * * ^If the result is a BLOB or UTF-16 string then the sqlite3_column_bytes16() * routine returns the number of bytes in that BLOB or string. * ^If the result is a UTF-8 string, then sqlite3_column_bytes16() converts * the string to UTF-16 and then returns the number of bytes. * ^If the result is a numeric value then sqlite3_column_bytes16() uses * [sqlite3_snprintf()] to convert that value to a UTF-16 string and returns * the number of bytes in that string. * ^If the result is NULL, then sqlite3_column_bytes16() returns zero. * * ^The values returned by [sqlite3_column_bytes()] and * [sqlite3_column_bytes16()] do not include the zero terminators at the end * of the string. ^For clarity: the values returned by * [sqlite3_column_bytes()] and [sqlite3_column_bytes16()] are the number of * bytes in the string, not the number of characters. * * ^Strings returned by sqlite3_column_text() and sqlite3_column_text16(), * even empty strings, are always zero-terminated. ^The return * value from sqlite3_column_blob() for a zero-length BLOB is a NULL pointer. * * ^Strings returned by sqlite3_column_text16() always have the endianness * which is native to the platform, regardless of the text encoding set * for the database. * * Warning: ^The object returned by [sqlite3_column_value()] is an * [unprotected sqlite3_value] object. In a multithreaded environment, * an unprotected sqlite3_value object may only be used safely with * [sqlite3_bind_value()] and [sqlite3_result_value()]. * If the [unprotected sqlite3_value] object returned by * [sqlite3_column_value()] is used in any other way, including calls * to routines like [sqlite3_value_int()], [sqlite3_value_text()], * or [sqlite3_value_bytes()], the behavior is not threadsafe. * Hence, the sqlite3_column_value() interface * is normally only useful within the implementation of * [application-defined SQL functions] or [virtual tables], not within * top-level application code. * * These routines may attempt to convert the datatype of the result. * ^For example, if the internal representation is FLOAT and a text result * is requested, [sqlite3_snprintf()] is used internally to perform the * conversion automatically. ^(The following table details the conversions * that are applied: * * * <table border="1"> * <tr><th> Internal Type <th> Requested Type <th> Conversion * * <tr><td> NULL <td> INTEGER <td> Result is 0 * <tr><td> NULL <td> FLOAT <td> Result is 0.0 * <tr><td> NULL <td> TEXT <td> Result is a NULL pointer * <tr><td> NULL <td> BLOB <td> Result is a NULL pointer * <tr><td> INTEGER <td> FLOAT <td> Convert from integer to float * <tr><td> INTEGER <td> TEXT <td> ASCII rendering of the integer * <tr><td> INTEGER <td> BLOB <td> Same as INTEGER->TEXT * <tr><td> FLOAT <td> INTEGER <td> [CAST] to INTEGER * <tr><td> FLOAT <td> TEXT <td> ASCII rendering of the float * <tr><td> FLOAT <td> BLOB <td> [CAST] to BLOB * <tr><td> TEXT <td> INTEGER <td> [CAST] to INTEGER * <tr><td> TEXT <td> FLOAT <td> [CAST] to REAL * <tr><td> TEXT <td> BLOB <td> No change * <tr><td> BLOB <td> INTEGER <td> [CAST] to INTEGER * <tr><td> BLOB <td> FLOAT <td> [CAST] to REAL * <tr><td> BLOB <td> TEXT <td> [CAST] to TEXT, ensure zero terminator * </table> * )^ * * Note that when type conversions occur, pointers returned by prior * calls to sqlite3_column_blob(), sqlite3_column_text(), and/or * sqlite3_column_text16() may be invalidated. * Type conversions and pointer invalidations might occur * in the following cases: * * <ul> * <li> The initial content is a BLOB and sqlite3_column_text() or * sqlite3_column_text16() is called. A zero-terminator might * need to be added to the string.</li> * <li> The initial content is UTF-8 text and sqlite3_column_bytes16() or * sqlite3_column_text16() is called. The content must be converted * to UTF-16.</li> * <li> The initial content is UTF-16 text and sqlite3_column_bytes() or * sqlite3_column_text() is called. The content must be converted * to UTF-8.</li> * </ul> * * ^Conversions between UTF-16be and UTF-16le are always done in place and do * not invalidate a prior pointer, though of course the content of the buffer * that the prior pointer references will have been modified. Other kinds * of conversion are done in place when it is possible, but sometimes they * are not possible and in those cases prior pointers are invalidated. * * The safest policy is to invoke these routines * in one of the following ways: * * <ul> * <li>sqlite3_column_text() followed by sqlite3_column_bytes()</li> * <li>sqlite3_column_blob() followed by sqlite3_column_bytes()</li> * <li>sqlite3_column_text16() followed by sqlite3_column_bytes16()</li> * </ul> * * In other words, you should call sqlite3_column_text(), * sqlite3_column_blob(), or sqlite3_column_text16() first to force the result * into the desired format, then invoke sqlite3_column_bytes() or * sqlite3_column_bytes16() to find the size of the result. Do not mix calls * to sqlite3_column_text() or sqlite3_column_blob() with calls to * sqlite3_column_bytes16(), and do not mix calls to sqlite3_column_text16() * with calls to sqlite3_column_bytes(). * * ^The pointers returned are valid until a type conversion occurs as * described above, or until [sqlite3_step()] or [sqlite3_reset()] or * [sqlite3_finalize()] is called. ^The memory space used to hold strings * and BLOBs is freed automatically. Do not pass the pointers returned * from [sqlite3_column_blob()], [sqlite3_column_text()], etc. into * [sqlite3_free()]. * * As long as the input parameters are correct, these routines will only * fail if an out-of-memory error occurs during a format conversion. * Only the following subset of interfaces are subject to out-of-memory * errors: * * <ul> * <li> sqlite3_column_blob() * <li> sqlite3_column_text() * <li> sqlite3_column_text16() * <li> sqlite3_column_bytes() * <li> sqlite3_column_bytes16() * </ul> * * If an out-of-memory error occurs, then the return value from these * routines is the same as if the column had contained an SQL NULL value. * Valid SQL NULL returns can be distinguished from out-of-memory errors * by invoking the [sqlite3_errcode()] immediately after the suspect * return value is obtained and before any * other SQLite interface is called on the same [database connection].
 
-  **Call shape:**
+  **Call shape [`sqlite3_column_blob`](../../docs/core_catalog/bindings/db.lm2#L23815):**
 
   ```lm2
-  db\sql\sqlite3\column_blob(arg1 := input_arg1; iCol := input_iCol)
+  db\sql\sqlite3\column_blob(input_arg1 input_iCol)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -80,10 +80,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\column_bytes`](../../docs/core_catalog/bindings/db.lm2#L23854)
 
-  **Call shape:**
+  **Call shape [`sqlite3_column_bytes`](../../docs/core_catalog/bindings/db.lm2#L23854):**
 
   ```lm2
-  db\sql\sqlite3\column_bytes(arg1 := input_arg1; iCol := input_iCol)
+  db\sql\sqlite3\column_bytes(input_arg1 input_iCol)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -94,10 +94,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\column_bytes16`](../../docs/core_catalog/bindings/db.lm2#L23860)
 
-  **Call shape:**
+  **Call shape [`sqlite3_column_bytes16`](../../docs/core_catalog/bindings/db.lm2#L23860):**
 
   ```lm2
-  db\sql\sqlite3\column_bytes16(arg1 := input_arg1; iCol := input_iCol)
+  db\sql\sqlite3\column_bytes16(input_arg1 input_iCol)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -110,10 +110,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * CAPI3REF: Number Of Columns In A Result Set * METHOD: sqlite3_stmt * * ^Return the number of columns in the result set returned by the * [prepared statement]. ^If this routine returns 0, that means the * [prepared statement] returns no data (for example an [UPDATE]). * ^However, just because this routine returns a positive number does not * mean that one or more rows of data will be returned. ^A SELECT statement * will always have a positive sqlite3_column_count() but depending on the * WHERE clause constraints and the table content, it might return no rows. * * See also: [sqlite3_data_count()]
 
-  **Call shape:**
+  **Call shape [`sqlite3_column_count`](../../docs/core_catalog/bindings/db.lm2#L25148):**
 
   ```lm2
-  db\sql\sqlite3\column_count(pStmt := input_pStmt)
+  db\sql\sqlite3\column_count(input_pStmt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -126,10 +126,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * CAPI3REF: Source Of Data In A Query Result * METHOD: sqlite3_stmt * * ^These routines provide a means to determine the database, table, and * table column that is the origin of a particular result column in a * [SELECT] statement. * ^The name of the database or table or column can be returned as * either a UTF-8 or UTF-16 string. ^The _database_ routines return * the database name, the _table_ routines return the table name, and * the origin_ routines return the column name. * ^The returned string is valid until the [prepared statement] is destroyed * using [sqlite3_finalize()] or until the statement is automatically * reprepared by the first call to [sqlite3_step()] for a particular run * or until the same information is requested * again in a different encoding. * * ^The names returned are the original un-aliased names of the * database, table, and column. * * ^The first argument to these interfaces is a [prepared statement]. * ^These functions return information about the Nth result column returned by * the statement, where N is the second function argument. * ^The left-most column is column 0 for these routines. * * ^If the Nth column returned by the statement is an expression or * subquery and is not a column value, then all of these functions return * NULL. ^These routines might also return NULL if a memory allocation error * occurs. ^Otherwise, they return the name of the attached database, table, * or column that query result column was extracted from. * * ^As with all other SQLite APIs, those whose names end with "16" return * UTF-16 encoded strings and the other functions return UTF-8. * * ^These APIs are only available if the library was compiled with the * [SQLITE_ENABLE_COLUMN_METADATA] C-preprocessor symbol. * * If two or more threads call one or more * [sqlite3_column_database_name | column metadata interfaces] * for the same [prepared statement] and result column * at the same time then the results are undefined.
 
-  **Call shape:**
+  **Call shape [`sqlite3_column_database_name`](../../docs/core_catalog/bindings/db.lm2#L23724):**
 
   ```lm2
-  db\sql\sqlite3\column_database_name(arg1 := input_arg1; arg2 := input_arg2)
+  db\sql\sqlite3\column_database_name(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -140,10 +140,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\column_database_name16`](../../docs/core_catalog/bindings/db.lm2#L23761)
 
-  **Call shape:**
+  **Call shape [`sqlite3_column_database_name16`](../../docs/core_catalog/bindings/db.lm2#L23761):**
 
   ```lm2
-  db\sql\sqlite3\column_database_name16(arg1 := input_arg1; arg2 := input_arg2)
+  db\sql\sqlite3\column_database_name16(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -156,10 +156,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * CAPI3REF: Declared Datatype Of A Query Result * METHOD: sqlite3_stmt * * ^(The first parameter is a [prepared statement]. * If this statement is a [SELECT] statement and the Nth column of the * returned result set of that [SELECT] is a table column (not an * expression or subquery) then the declared type of the table * column is returned.)^ ^If the Nth column of the result set is an * expression or subquery, then a NULL pointer is returned. * ^The returned string is always UTF-8 encoded. * * ^(For example, given the database schema: * * CREATE TABLE t1(c1 VARIANT); * * and the following statement to be compiled: * * SELECT c1 + 1, c1 FROM t1; * * this routine would return the string "VARIANT" for the second result * column (i==1), and a NULL pointer for the first result column (i==0).)^ * * ^SQLite uses dynamic run-time typing. ^So just because a column * is declared to contain a particular type does not mean that the * data stored in that column is of the declared type. SQLite is * strongly typed, but the typing is dynamic not static. ^Type * is associated with individual values, not with the containers * used to hold those values.
 
-  **Call shape:**
+  **Call shape [`sqlite3_column_decltype`](../../docs/core_catalog/bindings/db.lm2#L23733):**
 
   ```lm2
-  db\sql\sqlite3\column_decltype(arg1 := input_arg1; arg2 := input_arg2)
+  db\sql\sqlite3\column_decltype(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -170,10 +170,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\column_decltype16`](../../docs/core_catalog/bindings/db.lm2#L23767)
 
-  **Call shape:**
+  **Call shape [`sqlite3_column_decltype16`](../../docs/core_catalog/bindings/db.lm2#L23767):**
 
   ```lm2
-  db\sql\sqlite3\column_decltype16(arg1 := input_arg1; arg2 := input_arg2)
+  db\sql\sqlite3\column_decltype16(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -184,10 +184,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\column_double`](../../docs/core_catalog/bindings/db.lm2#L23843)
 
-  **Call shape:**
+  **Call shape [`sqlite3_column_double`](../../docs/core_catalog/bindings/db.lm2#L23843):**
 
   ```lm2
-  db\sql\sqlite3\column_double(arg1 := input_arg1; iCol := input_iCol)
+  db\sql\sqlite3\column_double(input_arg1 input_iCol)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -198,10 +198,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\column_int`](../../docs/core_catalog/bindings/db.lm2#L23866)
 
-  **Call shape:**
+  **Call shape [`sqlite3_column_int`](../../docs/core_catalog/bindings/db.lm2#L23866):**
 
   ```lm2
-  db\sql\sqlite3\column_int(arg1 := input_arg1; iCol := input_iCol)
+  db\sql\sqlite3\column_int(input_arg1 input_iCol)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -212,10 +212,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\column_int64`](../../docs/core_catalog/bindings/db.lm2#L23832)
 
-  **Call shape:**
+  **Call shape [`sqlite3_column_int64`](../../docs/core_catalog/bindings/db.lm2#L23832):**
 
   ```lm2
-  db\sql\sqlite3\column_int64(arg1 := input_arg1; iCol := input_iCol)
+  db\sql\sqlite3\column_int64(input_arg1 input_iCol)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -228,10 +228,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * CAPI3REF: Column Names In A Result Set * METHOD: sqlite3_stmt * * ^These routines return the name assigned to a particular column * in the result set of a [SELECT] statement. ^The sqlite3_column_name() * interface returns a pointer to a zero-terminated UTF-8 string * and sqlite3_column_name16() returns a pointer to a zero-terminated * UTF-16 string. ^The first parameter is the [prepared statement] * that implements the [SELECT] statement. ^The second parameter is the * column number. ^The leftmost column is number 0. * * ^The returned string pointer is valid until either the [prepared statement] * is destroyed by [sqlite3_finalize()] or until the statement is automatically * reprepared by the first call to [sqlite3_step()] for a particular run * or until the next call to * sqlite3_column_name() or sqlite3_column_name16() on the same column. * * ^If sqlite3_malloc() fails during the processing of either routine * (for example during a conversion from UTF-8 to UTF-16) then a * NULL pointer is returned. * * ^The name of a result column is the value of the "AS" clause for * that column, if there is an AS clause. If there is no AS clause * then the name of the column is unspecified and may change from * one release of SQLite to the next.
 
-  **Call shape:**
+  **Call shape [`sqlite3_column_name`](../../docs/core_catalog/bindings/db.lm2#L23689):**
 
   ```lm2
-  db\sql\sqlite3\column_name(arg1 := input_arg1; N := input_N)
+  db\sql\sqlite3\column_name(input_arg1 input_N)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -242,10 +242,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\column_name16`](../../docs/core_catalog/bindings/db.lm2#L23700)
 
-  **Call shape:**
+  **Call shape [`sqlite3_column_name16`](../../docs/core_catalog/bindings/db.lm2#L23700):**
 
   ```lm2
-  db\sql\sqlite3\column_name16(arg1 := input_arg1; N := input_N)
+  db\sql\sqlite3\column_name16(input_arg1 input_N)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -258,10 +258,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * Return the name of the table column from which a result column derives. * NULL is returned if the result column is an expression or constant or * anything else which is not an unambiguous reference to a database column.
 
-  **Call shape:**
+  **Call shape [`sqlite3_column_origin_name`](../../docs/core_catalog/bindings/db.lm2#L23742):**
 
   ```lm2
-  db\sql\sqlite3\column_origin_name(arg1 := input_arg1; arg2 := input_arg2)
+  db\sql\sqlite3\column_origin_name(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -272,10 +272,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\column_origin_name16`](../../docs/core_catalog/bindings/db.lm2#L23773)
 
-  **Call shape:**
+  **Call shape [`sqlite3_column_origin_name16`](../../docs/core_catalog/bindings/db.lm2#L23773):**
 
   ```lm2
-  db\sql\sqlite3\column_origin_name16(arg1 := input_arg1; arg2 := input_arg2)
+  db\sql\sqlite3\column_origin_name16(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -288,10 +288,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * Return the name of the table from which a result column derives. * NULL is returned if the result column is an expression or constant or * anything else which is not an unambiguous reference to a database column.
 
-  **Call shape:**
+  **Call shape [`sqlite3_column_table_name`](../../docs/core_catalog/bindings/db.lm2#L23750):**
 
   ```lm2
-  db\sql\sqlite3\column_table_name(arg1 := input_arg1; arg2 := input_arg2)
+  db\sql\sqlite3\column_table_name(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -302,10 +302,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\column_table_name16`](../../docs/core_catalog/bindings/db.lm2#L23779)
 
-  **Call shape:**
+  **Call shape [`sqlite3_column_table_name16`](../../docs/core_catalog/bindings/db.lm2#L23779):**
 
   ```lm2
-  db\sql\sqlite3\column_table_name16(arg1 := input_arg1; arg2 := input_arg2)
+  db\sql\sqlite3\column_table_name16(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -316,10 +316,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\column_text`](../../docs/core_catalog/bindings/db.lm2#L23801)
 
-  **Call shape:**
+  **Call shape [`sqlite3_column_text`](../../docs/core_catalog/bindings/db.lm2#L23801):**
 
   ```lm2
-  db\sql\sqlite3\column_text(arg1 := input_arg1; iCol := input_iCol)
+  db\sql\sqlite3\column_text(input_arg1 input_iCol)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -330,10 +330,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\column_text16`](../../docs/core_catalog/bindings/db.lm2#L23821)
 
-  **Call shape:**
+  **Call shape [`sqlite3_column_text16`](../../docs/core_catalog/bindings/db.lm2#L23821):**
 
   ```lm2
-  db\sql\sqlite3\column_text16(arg1 := input_arg1; iCol := input_iCol)
+  db\sql\sqlite3\column_text16(input_arg1 input_iCol)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -344,10 +344,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\column_type`](../../docs/core_catalog/bindings/db.lm2#L23872)
 
-  **Call shape:**
+  **Call shape [`sqlite3_column_type`](../../docs/core_catalog/bindings/db.lm2#L23872):**
 
   ```lm2
-  db\sql\sqlite3\column_type(arg1 := input_arg1; iCol := input_iCol)
+  db\sql\sqlite3\column_type(input_arg1 input_iCol)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -358,10 +358,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\column_value`](../../docs/core_catalog/bindings/db.lm2#L23883)
 
-  **Call shape:**
+  **Call shape [`sqlite3_column_value`](../../docs/core_catalog/bindings/db.lm2#L23883):**
 
   ```lm2
-  db\sql\sqlite3\column_value(arg1 := input_arg1; iCol := input_iCol)
+  db\sql\sqlite3\column_value(input_arg1 input_iCol)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -380,10 +380,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * CAPI3REF: Obtaining SQL Values * METHOD: sqlite3_value * * Summary: * <table border=0 cellpadding=0 cellspacing=0> * <tr><td> sqlite3_value_blob <td>→<td>BLOB value * <tr><td> sqlite3_value_double <td>→<td>REAL value * <tr><td> sqlite3_value_int <td>→<td>32-bit INTEGER value * <tr><td> sqlite3_value_int64 <td>→<td>64-bit INTEGER value * <tr><td> sqlite3_value_pointer <td>→<td>Pointer value * <tr><td> sqlite3_value_text <td>→<td>UTF-8 TEXT value * <tr><td> sqlite3_value_text16 <td>→<td>UTF-16 TEXT value in * the native byteorder * <tr><td> sqlite3_value_text16be <td>→<td>UTF-16be TEXT value * <tr><td> sqlite3_value_text16le <td>→<td>UTF-16le TEXT value * <tr><td> <td> <td> * <tr><td> sqlite3_value_bytes <td>→<td>Size of a BLOB * or a UTF-8 TEXT in bytes * <tr><td> sqlite3_value_bytes16 * <td>→ <td>Size of UTF-16 * TEXT in bytes * <tr><td> sqlite3_value_type <td>→<td>Default * datatype of the value * <tr><td> sqlite3_value_numeric_type * <td>→ <td>Best numeric datatype of the value * <tr><td> sqlite3_value_nochange * <td>→ <td>True if the column is unchanged in an UPDATE * against a virtual table. * <tr><td> sqlite3_value_frombind * <td>→ <td>True if value originated from a [bound parameter] * </table> * * Details: * * These routines extract type, size, and content information from * [protected sqlite3_value] objects. Protected sqlite3_value objects * are used to pass parameter information into the functions that * implement [application-defined SQL functions] and [virtual tables]. * * These routines work only with [protected sqlite3_value] objects. * Any attempt to use these routines on an [unprotected sqlite3_value] * is not threadsafe. * * ^These routines work just like the corresponding [column access functions] * except that these routines take a single [protected sqlite3_value] object * pointer instead of a [sqlite3_stmt*] pointer and an integer column number. * * ^The sqlite3_value_text16() interface extracts a UTF-16 string * in the native byte-order of the host machine. ^The * sqlite3_value_text16be() and sqlite3_value_text16le() interfaces * extract UTF-16 strings as big-endian and little-endian respectively. * * ^If [sqlite3_value] object V was initialized * using [sqlite3_bind_pointer(S,I,P,X,D)] or [sqlite3_result_pointer(C,P,X,D)] * and if X and Y are strings that compare equal according to strcmp(X,Y), * then sqlite3_value_pointer(V,Y) will return the pointer P. ^Otherwise, * sqlite3_value_pointer(V,Y) returns a NULL. The sqlite3_bind_pointer() * routine is part of the [pointer passing interface] added for SQLite 3.20.0. * * ^(The sqlite3_value_type(V) interface returns the * [SQLITE_INTEGER | datatype code] for the initial datatype of the * [sqlite3_value] object V. The returned value is one of [SQLITE_INTEGER], * [SQLITE_FLOAT], [SQLITE_TEXT], [SQLITE_BLOB], or [SQLITE_NULL].)^ * Other interfaces might change the datatype for an sqlite3_value object. * For example, if the datatype is initially SQLITE_INTEGER and * sqlite3_value_text(V) is called to extract a text value for that * integer, then subsequent calls to sqlite3_value_type(V) might return * SQLITE_TEXT. Whether or not a persistent internal datatype conversion * occurs is undefined and may change from one release of SQLite to the next. * * ^(The sqlite3_value_numeric_type() interface attempts to apply * numeric affinity to the value. This means that an attempt is * made to convert the value to an integer or floating point. If * such a conversion is possible without loss of information (in other * words, if the value is a string that looks like a number) * then the conversion is performed. Otherwise no conversion occurs. * The [SQLITE_INTEGER | datatype] after conversion is returned.)^ * * ^Within the [xUpdate] method of a [virtual table], the * sqlite3_value_nochange(X) interface returns true if and only if * the column corresponding to X is unchanged by the UPDATE operation * that the xUpdate method call was invoked to implement and if * the prior [xColumn] method call that was invoked to extract * the value for that column returned without setting a result (probably * because it queried [sqlite3_vtab_nochange()] and found that the column * was unchanging). ^Within an [xUpdate] method, any value for which * sqlite3_value_nochange(X) is true will in all other respects appear * to be a NULL value. If sqlite3_value_nochange(X) is invoked anywhere other * than within an [xUpdate] method call for an UPDATE statement, then * the return value is arbitrary and meaningless. * * ^The sqlite3_value_frombind(X) interface returns non-zero if the * value X originated from one of the [sqlite3_bind_int|sqlite3_bind()] * interfaces. ^If X comes from an SQL literal value, or a table column, * or an expression, then sqlite3_value_frombind(X) returns zero. * * Please pay particular attention to the fact that the pointer returned * from [sqlite3_value_blob()], [sqlite3_value_text()], or * [sqlite3_value_text16()] can be invalidated by a subsequent call to * [sqlite3_value_bytes()], [sqlite3_value_bytes16()], [sqlite3_value_text()], * or [sqlite3_value_text16()]. * * These routines must be called from the same thread as * the SQL function that supplied the [sqlite3_value*] parameters. * * As long as the input parameter is correct, these routines can only * fail if an out-of-memory error occurs while trying to do a * UTF8→UTF16 or UTF16→UTF8 conversion. * If an out-of-memory error occurs, then the return value from these * routines is the same as if the column had contained an SQL NULL value. * If the input sqlite3_value was not obtained from [sqlite3_value_dup()], * then valid SQL NULL returns can also be distinguished from * out-of-memory errors after extracting the value * by invoking the [sqlite3_errcode()] immediately after the suspicious * return value is obtained and before any * other SQLite interface is called on the same [database connection]. * If the input sqlite3_value was obtained from sqlite3_value_dup() then * it is disconnected from the database connection and so sqlite3_errcode() * will not work. * In that case, the only way to distinguish an out-of-memory * condition from a true SQL NULL is to invoke sqlite3_value_type() on the * input to see if it is NULL prior to trying to extract the value.
 
-  **Call shape:**
+  **Call shape [`sqlite3_value_blob`](../../docs/core_catalog/bindings/db.lm2#L25280):**
 
   ```lm2
-  db\sql\sqlite3\value_blob(arg1 := input_arg1)
+  db\sql\sqlite3\value_blob(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -394,10 +394,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\value_bytes`](../../docs/core_catalog/bindings/db.lm2#L25322)
 
-  **Call shape:**
+  **Call shape [`sqlite3_value_bytes`](../../docs/core_catalog/bindings/db.lm2#L25322):**
 
   ```lm2
-  db\sql\sqlite3\value_bytes(arg1 := input_arg1)
+  db\sql\sqlite3\value_bytes(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -408,10 +408,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\value_bytes16`](../../docs/core_catalog/bindings/db.lm2#L25327)
 
-  **Call shape:**
+  **Call shape [`sqlite3_value_bytes16`](../../docs/core_catalog/bindings/db.lm2#L25327):**
 
   ```lm2
-  db\sql\sqlite3\value_bytes16(arg1 := input_arg1)
+  db\sql\sqlite3\value_bytes16(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -422,10 +422,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\value_double`](../../docs/core_catalog/bindings/db.lm2#L25313)
 
-  **Call shape:**
+  **Call shape [`sqlite3_value_double`](../../docs/core_catalog/bindings/db.lm2#L25313):**
 
   ```lm2
-  db\sql\sqlite3\value_double(arg1 := input_arg1)
+  db\sql\sqlite3\value_double(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -438,10 +438,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * CAPI3REF: Copy And Free SQL Values * METHOD: sqlite3_value * * ^The sqlite3_value_dup(V) interface makes a copy of the [sqlite3_value] * object V and returns a pointer to that copy. ^The [sqlite3_value] returned * is a [protected sqlite3_value] object even if the input is not. * ^The sqlite3_value_dup(V) interface returns NULL if V is NULL or if a * memory allocation fails. ^If V is a [pointer value], then the result * of sqlite3_value_dup(V) is a NULL value. * * ^The sqlite3_value_free(V) interface frees an [sqlite3_value] object * previously obtained from [sqlite3_value_dup()]. ^If V is a NULL pointer * then sqlite3_value_free(V) is a harmless no-op.
 
-  **Call shape:**
+  **Call shape [`sqlite3_value_dup`](../../docs/core_catalog/bindings/db.lm2#L20668):**
 
   ```lm2
-  db\sql\sqlite3\value_dup(arg1 := input_arg1)
+  db\sql\sqlite3\value_dup(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -454,10 +454,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * CAPI3REF: Report the internal text encoding state of an sqlite3_value object * METHOD: sqlite3_value * * ^(The sqlite3_value_encoding(X) interface returns one of [SQLITE_UTF8], * [SQLITE_UTF16BE], or [SQLITE_UTF16LE] according to the current text encoding * of the value X, assuming that X has type TEXT.)^ If sqlite3_value_type(X) * returns something other than SQLITE_TEXT, then the return value from * sqlite3_value_encoding(X) is meaningless. ^Calls to * [sqlite3_value_text(X)], [sqlite3_value_text16(X)], * [sqlite3_value_text16be(X)], * [sqlite3_value_text16le(X)], [sqlite3_value_bytes(X)], or * [sqlite3_value_bytes16(X)] might change the encoding of the value X and * thus change the return from subsequent calls to sqlite3_value_encoding(X). * * This routine is intended for used by applications that test and validate * the SQLite implementation. This routine is inquiring about the opaque * internal state of an [sqlite3_value] object. Ordinary applications should * not need to know what the internal state of an sqlite3_value object is and * hence should not need to use this interface.
 
-  **Call shape:**
+  **Call shape [`sqlite3_value_encoding`](../../docs/core_catalog/bindings/db.lm2#L25336):**
 
   ```lm2
-  db\sql\sqlite3\value_encoding(arg1 := input_arg1)
+  db\sql\sqlite3\value_encoding(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -470,10 +470,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   Destroy an sqlite3_value object previously obtained from * sqlite3_value_dup().
 
-  **Call shape:**
+  **Call shape [`sqlite3_value_free`](../../docs/core_catalog/bindings/db.lm2#L25390):**
 
   ```lm2
-  db\sql\sqlite3\value_free(arg1 := input_arg1)
+  db\sql\sqlite3\value_free(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -484,10 +484,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\value_int`](../../docs/core_catalog/bindings/db.lm2#L25347)
 
-  **Call shape:**
+  **Call shape [`sqlite3_value_int`](../../docs/core_catalog/bindings/db.lm2#L25347):**
 
   ```lm2
-  db\sql\sqlite3\value_int(arg1 := input_arg1)
+  db\sql\sqlite3\value_int(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -498,10 +498,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\value_int64`](../../docs/core_catalog/bindings/db.lm2#L25304)
 
-  **Call shape:**
+  **Call shape [`sqlite3_value_int64`](../../docs/core_catalog/bindings/db.lm2#L25304):**
 
   ```lm2
-  db\sql\sqlite3\value_int64(arg1 := input_arg1)
+  db\sql\sqlite3\value_int64(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -514,10 +514,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   Return true if a parameter to xUpdate represents an unchanged column
 
-  **Call shape:**
+  **Call shape [`sqlite3_value_nochange`](../../docs/core_catalog/bindings/db.lm2#L25353):**
 
   ```lm2
-  db\sql\sqlite3\value_nochange(arg1 := input_arg1)
+  db\sql\sqlite3\value_nochange(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -530,10 +530,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * Try to convert the type of a function argument or a result column * into a numeric representation. Use either INTEGER or REAL whichever * is appropriate. But only do the conversion if it is possible without * loss of information and return the revised type of the argument.
 
-  **Call shape:**
+  **Call shape [`sqlite3_value_numeric_type`](../../docs/core_catalog/bindings/db.lm2#L25361):**
 
   ```lm2
-  db\sql\sqlite3\value_numeric_type(arg1 := input_arg1)
+  db\sql\sqlite3\value_numeric_type(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -544,10 +544,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\value_pointer`](../../docs/core_catalog/bindings/db.lm2#L24294)
 
-  **Call shape:**
+  **Call shape [`sqlite3_value_pointer`](../../docs/core_catalog/bindings/db.lm2#L24294):**
 
   ```lm2
-  db\sql\sqlite3\value_pointer(arg1 := input_arg1; arg2 := input_arg2)
+  db\sql\sqlite3\value_pointer(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -560,10 +560,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * CAPI3REF: Finding The Subtype Of SQL Values * METHOD: sqlite3_value * * The sqlite3_value_subtype(V) function returns the subtype for * an [application-defined SQL function] argument V. The subtype * information can be used to pass a limited amount of context from * one SQL function to another. Use the [sqlite3_result_subtype()] * routine to set the subtype for the return value of an SQL function. * * Every [application-defined SQL function] that invokes this interface * should include the [SQLITE_SUBTYPE] property in the text * encoding argument when the function is [sqlite3_create_function|registered]. * If the [SQLITE_SUBTYPE] property is omitted, then sqlite3_value_subtype() * might return zero instead of the upstream subtype in some corner cases.
 
-  **Call shape:**
+  **Call shape [`sqlite3_value_subtype`](../../docs/core_catalog/bindings/db.lm2#L25381):**
 
   ```lm2
-  db\sql\sqlite3\value_subtype(arg1 := input_arg1)
+  db\sql\sqlite3\value_subtype(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -574,10 +574,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\value_text`](../../docs/core_catalog/bindings/db.lm2#L25267)
 
-  **Call shape:**
+  **Call shape [`sqlite3_value_text`](../../docs/core_catalog/bindings/db.lm2#L25267):**
 
   ```lm2
-  db\sql\sqlite3\value_text(arg1 := input_arg1)
+  db\sql\sqlite3\value_text(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -588,10 +588,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\value_text16`](../../docs/core_catalog/bindings/db.lm2#L25285)
 
-  **Call shape:**
+  **Call shape [`sqlite3_value_text16`](../../docs/core_catalog/bindings/db.lm2#L25285):**
 
   ```lm2
-  db\sql\sqlite3\value_text16(arg1 := input_arg1)
+  db\sql\sqlite3\value_text16(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -602,10 +602,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\value_text16be`](../../docs/core_catalog/bindings/db.lm2#L25290)
 
-  **Call shape:**
+  **Call shape [`sqlite3_value_text16be`](../../docs/core_catalog/bindings/db.lm2#L25290):**
 
   ```lm2
-  db\sql\sqlite3\value_text16be(arg1 := input_arg1)
+  db\sql\sqlite3\value_text16be(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -616,10 +616,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\value_text16le`](../../docs/core_catalog/bindings/db.lm2#L25295)
 
-  **Call shape:**
+  **Call shape [`sqlite3_value_text16le`](../../docs/core_catalog/bindings/db.lm2#L25295):**
 
   ```lm2
-  db\sql\sqlite3\value_text16le(arg1 := input_arg1)
+  db\sql\sqlite3\value_text16le(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -632,10 +632,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   EVIDENCE-OF: R-12793-43283 Every value in SQLite has one of five * fundamental datatypes: 64-bit signed integer 64-bit IEEE floating * point number string BLOB NULL
 
-  **Call shape:**
+  **Call shape [`sqlite3_value_type`](../../docs/core_catalog/bindings/db.lm2#L25368):**
 
   ```lm2
-  db\sql\sqlite3\value_type(arg1 := input_arg1)
+  db\sql\sqlite3\value_type(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -654,10 +654,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * CAPI3REF: Setting The Result Of An SQL Function * METHOD: sqlite3_context * * These routines are used by the xFunc or xFinal callbacks that * implement SQL functions and aggregates. See * [sqlite3_create_function()] and [sqlite3_create_function16()] * for additional information. * * These functions work very much like the [parameter binding] family of * functions used to bind values to host parameters in prepared statements. * Refer to the [SQL parameter] documentation for additional information. * * ^The sqlite3_result_blob() interface sets the result from * an application-defined function to be the BLOB whose content is pointed * to by the second parameter and which is N bytes long where N is the * third parameter. * * ^The sqlite3_result_zeroblob(C,N) and sqlite3_result_zeroblob64(C,N) * interfaces set the result of the application-defined function to be * a BLOB containing all zero bytes and N bytes in size. The * zeroblob64(C,N) interface returns a [result code], which is normally * [SQLITE_OK] but might be some other value if the requested operation * could not be complete, for example if insufficient memory is available * or if the value of N is out of range. * * ^The sqlite3_result_double() interface sets the result from * an application-defined function to be a floating point value specified * by its 2nd argument. * * ^The sqlite3_result_error() and sqlite3_result_error16() functions * cause the implemented SQL function to throw an exception. * ^SQLite uses the string pointed to by the * 2nd parameter of sqlite3_result_error() or sqlite3_result_error16() * as the text of an error message. ^SQLite interprets the error * message string from sqlite3_result_error() as UTF-8. ^SQLite * interprets the string from sqlite3_result_error16() as UTF-16 using * the same [byte-order determination rules] as [sqlite3_bind_text16()]. * ^If the third parameter to sqlite3_result_error() * or sqlite3_result_error16() is negative then SQLite takes as the error * message all text up through the first zero character. * ^If the third parameter to sqlite3_result_error() or * sqlite3_result_error16() is non-negative then SQLite takes that many * bytes (not characters) from the 2nd parameter as the error message. * ^The sqlite3_result_error() and sqlite3_result_error16() * routines make a private copy of the error message text before * they return. Hence, the calling function can deallocate or * modify the text after they return without harm. * ^The sqlite3_result_error_code() function changes the error code * returned by SQLite as a result of an error in a function. ^By default, * the error code is SQLITE_ERROR. ^A subsequent call to sqlite3_result_error() * or sqlite3_result_error16() resets the error code to SQLITE_ERROR. * * ^The sqlite3_result_error_toobig() interface causes SQLite to throw an * error indicating that a string or BLOB is too long to represent. * * ^The sqlite3_result_error_nomem() interface causes SQLite to throw an * error indicating that a memory allocation failed. * * ^The sqlite3_result_int() interface sets the return value * of the application-defined function to be the 32-bit signed integer * value given in the 2nd argument. * ^The sqlite3_result_int64() interface sets the return value * of the application-defined function to be the 64-bit signed integer * value given in the 2nd argument. * * ^The sqlite3_result_null() interface sets the return value * of the application-defined function to be NULL. * * ^The sqlite3_result_text(), sqlite3_result_text16(), * sqlite3_result_text16le(), and sqlite3_result_text16be() interfaces * set the return value of the application-defined function to be * a text string which is represented as UTF-8, UTF-16 native byte order, * UTF-16 little endian, or UTF-16 big endian, respectively. * ^The sqlite3_result_text64(C,Z,N,D,E) interface sets the return value of an * application-defined function to be a text string in an encoding * specified the E parameter, which must be one * of [SQLITE_UTF8], [SQLITE_UTF8_ZT], [SQLITE_UTF16], [SQLITE_UTF16BE], * or [SQLITE_UTF16LE]. ^The special value [SQLITE_UTF8_ZT] means that * the result text is both UTF-8 and zero-terminated. In other words, * SQLITE_UTF8_ZT means that the Z array holds at least N+1 bytes and that * the Z[N] is zero. * ^SQLite takes the text result from the application from * the 2nd parameter of the sqlite3_result_text* interfaces. * ^If the 3rd parameter to any of the sqlite3_result_text* interfaces * other than sqlite3_result_text64() is negative, then SQLite computes * the string length itself by searching the 2nd parameter for the first * zero character. * ^If the 3rd parameter to the sqlite3_result_text* interfaces * is non-negative, then as many bytes (not characters) of the text * pointed to by the 2nd parameter are taken as the application-defined * function result. If the 3rd parameter is non-negative, then it * must be the byte offset into the string where the NUL terminator would * appear if the string were NUL terminated. If any NUL characters occur * in the string at a byte offset that is less than the value of the 3rd * parameter, then the resulting string will contain embedded NULs and the * result of expressions operating on strings with embedded NULs is undefined. * ^If the 4th parameter to the sqlite3_result_text* interfaces * or sqlite3_result_blob is a non-NULL pointer, then SQLite calls that * function as the destructor on the text or BLOB result when it has * finished using that result. * ^If the 4th parameter to the sqlite3_result_text* interfaces or to * sqlite3_result_blob is the special constant SQLITE_STATIC, then SQLite * assumes that the text or BLOB result is in constant space and does not * copy the content of the parameter nor call a destructor on the content * when it has finished using that result. * ^If the 4th parameter to the sqlite3_result_text* interfaces * or sqlite3_result_blob is the special constant SQLITE_TRANSIENT * then SQLite makes a copy of the result into space obtained * from [sqlite3_malloc()] before it returns. * * ^For the sqlite3_result_text16(), sqlite3_result_text16le(), and * sqlite3_result_text16be() routines, and for sqlite3_result_text64() * when the encoding is not UTF8, if the input UTF16 begins with a * byte-order mark (BOM, U+FEFF) then the BOM is removed from the * string and the rest of the string is interpreted according to the * byte-order specified by the BOM. ^The byte-order specified by * the BOM at the beginning of the text overrides the byte-order * specified by the interface procedure. ^So, for example, if * sqlite3_result_text16le() is invoked with text that begins * with bytes 0xfe, 0xff (a big-endian byte-order mark) then the * first two bytes of input are skipped and the remaining input * is interpreted as UTF16BE text. * * ^For UTF16 input text to the sqlite3_result_text16(), * sqlite3_result_text16be(), sqlite3_result_text16le(), and * sqlite3_result_text64() routines, if the text contains invalid * UTF16 characters, the invalid characters might be converted * into the unicode replacement character, U+FFFD. * * ^The sqlite3_result_value() interface sets the result of * the application-defined function to be a copy of the * [unprotected sqlite3_value] object specified by the 2nd parameter. ^The * sqlite3_result_value() interface makes a copy of the [sqlite3_value] * so that the [sqlite3_value] specified in the parameter may change or * be deallocated after sqlite3_result_value() returns without harm. * ^A [protected sqlite3_value] object may always be used where an * [unprotected sqlite3_value] object is required, so either * kind of [sqlite3_value] object can be used with this interface. * * ^The sqlite3_result_pointer(C,P,T,D) interface sets the result to an * SQL NULL value, just like [sqlite3_result_null(C)], except that it * also associates the host-language pointer P or type T with that * NULL value such that the pointer can be retrieved within an * [application-defined SQL function] using [sqlite3_value_pointer()]. * ^If the D parameter is not NULL, then it is a pointer to a destructor * for the P parameter. ^SQLite invokes D with P as its only argument * when SQLite is finished with P. The T parameter should be a static * string and preferably a string literal. The sqlite3_result_pointer() * routine is part of the [pointer passing interface] added for SQLite 3.20.0. * * If these routines are called from within a different thread * than the one containing the application-defined function that received * the [sqlite3_context] pointer, the results are undefined.
 
-  **Call shape:**
+  **Call shape [`sqlite3_result_blob`](../../docs/core_catalog/bindings/db.lm2#L22838):**
 
   ```lm2
-  db\sql\sqlite3\result_blob(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  db\sql\sqlite3\result_blob(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -668,10 +668,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\result_blob64`](../../docs/core_catalog/bindings/db.lm2#L22877)
 
-  **Call shape:**
+  **Call shape [`sqlite3_result_blob64`](../../docs/core_catalog/bindings/db.lm2#L22877):**
 
   ```lm2
-  db\sql\sqlite3\result_blob64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  db\sql\sqlite3\result_blob64(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -682,10 +682,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\result_double`](../../docs/core_catalog/bindings/db.lm2#L22924)
 
-  **Call shape:**
+  **Call shape [`sqlite3_result_double`](../../docs/core_catalog/bindings/db.lm2#L22924):**
 
   ```lm2
-  db\sql\sqlite3\result_double(arg1 := input_arg1; arg2 := input_arg2)
+  db\sql\sqlite3\result_double(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -696,10 +696,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\result_error`](../../docs/core_catalog/bindings/db.lm2#L22819)
 
-  **Call shape:**
+  **Call shape [`sqlite3_result_error`](../../docs/core_catalog/bindings/db.lm2#L22819):**
 
   ```lm2
-  db\sql\sqlite3\result_error(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  db\sql\sqlite3\result_error(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -710,10 +710,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\result_error16`](../../docs/core_catalog/bindings/db.lm2#L22890)
 
-  **Call shape:**
+  **Call shape [`sqlite3_result_error16`](../../docs/core_catalog/bindings/db.lm2#L22890):**
 
   ```lm2
-  db\sql\sqlite3\result_error16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  db\sql\sqlite3\result_error16(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -724,10 +724,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\result_error_code`](../../docs/core_catalog/bindings/db.lm2#L22950)
 
-  **Call shape:**
+  **Call shape [`sqlite3_result_error_code`](../../docs/core_catalog/bindings/db.lm2#L22950):**
 
   ```lm2
-  db\sql\sqlite3\result_error_code(arg1 := input_arg1; arg2 := input_arg2)
+  db\sql\sqlite3\result_error_code(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -740,10 +740,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   Cause the SQL function to raise an SQLITE_NOMEM error.
 
-  **Call shape:**
+  **Call shape [`sqlite3_result_error_nomem`](../../docs/core_catalog/bindings/db.lm2#L24872):**
 
   ```lm2
-  db\sql\sqlite3\result_error_nomem(arg1 := input_arg1)
+  db\sql\sqlite3\result_error_nomem(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -756,10 +756,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   Cause the SQL function to raise an SQLITE_TOOBIG error.
 
-  **Call shape:**
+  **Call shape [`sqlite3_result_error_toobig`](../../docs/core_catalog/bindings/db.lm2#L24878):**
 
   ```lm2
-  db\sql\sqlite3\result_error_toobig(arg1 := input_arg1)
+  db\sql\sqlite3\result_error_toobig(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -770,10 +770,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\result_int`](../../docs/core_catalog/bindings/db.lm2#L22956)
 
-  **Call shape:**
+  **Call shape [`sqlite3_result_int`](../../docs/core_catalog/bindings/db.lm2#L22956):**
 
   ```lm2
-  db\sql\sqlite3\result_int(arg1 := input_arg1; arg2 := input_arg2)
+  db\sql\sqlite3\result_int(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -784,10 +784,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\result_int64`](../../docs/core_catalog/bindings/db.lm2#L22901)
 
-  **Call shape:**
+  **Call shape [`sqlite3_result_int64`](../../docs/core_catalog/bindings/db.lm2#L22901):**
 
   ```lm2
-  db\sql\sqlite3\result_int64(arg1 := input_arg1; arg2 := input_arg2)
+  db\sql\sqlite3\result_int64(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -798,10 +798,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\result_null`](../../docs/core_catalog/bindings/db.lm2#L24883)
 
-  **Call shape:**
+  **Call shape [`sqlite3_result_null`](../../docs/core_catalog/bindings/db.lm2#L24883):**
 
   ```lm2
-  db\sql\sqlite3\result_null(arg1 := input_arg1)
+  db\sql\sqlite3\result_null(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -812,10 +812,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\result_pointer`](../../docs/core_catalog/bindings/db.lm2#L23015)
 
-  **Call shape:**
+  **Call shape [`sqlite3_result_pointer`](../../docs/core_catalog/bindings/db.lm2#L23015):**
 
   ```lm2
-  db\sql\sqlite3\result_pointer(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  db\sql\sqlite3\result_pointer(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -828,10 +828,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * CAPI3REF: Return A Dynamic String From an SQL Function * * The [sqlite3_result_str(C,S,F)] interface causes the * [sqlite3_str|dynamic string] S to become the return value for the * application-defined function or virtual table that uses * [sqlite3_context] C. The F flag can be one of [SQLITE_COPY] * or [SQLITE_XFER] or [SQLITE_FINISH]. * * If the dynamic string is invalid or incomplete due to an out-of-memory * or string-too-large error, then this routine transfers that error * over to the SQL function. * * If the F argument is SQLITE_COPY, then a copy of the dynamic string * content is made and the dynamic string object is unchanged. * If the F argument is SQLITE_XFER, then ownership of the content * in the dynamic is transferred to the SQL function (via a pointer copy * rather than a string copy) and the dynamic string is reset to an * empty string. The SQLITE_FINISH value for F works like SQLITE_RESET * except that it also invokes the [sqlite3_str_free(S)] destructor * on the dynamic string object.
 
-  **Call shape:**
+  **Call shape [`sqlite3_result_str`](../../docs/core_catalog/bindings/db.lm2#L23031):**
 
   ```lm2
-  db\sql\sqlite3\result_str(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  db\sql\sqlite3\result_str(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -844,10 +844,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * CAPI3REF: Setting The Subtype Of An SQL Function * METHOD: sqlite3_context * * The sqlite3_result_subtype(C,T) function causes the subtype of * the result from the [application-defined SQL function] with * [sqlite3_context] C to be the value T. Only the lower 8 bits * of the subtype T are preserved in current versions of SQLite; * higher order bits are discarded. * The number of subtype bytes preserved by SQLite might increase * in future releases of SQLite. * * Every [application-defined SQL function] that invokes this interface * should include the [SQLITE_RESULT_SUBTYPE] property in its * text encoding argument when the SQL function is * [sqlite3_create_function|registered]. If the [SQLITE_RESULT_SUBTYPE] * property is omitted from the function that invokes sqlite3_result_subtype(), * then in some cases the sqlite3_result_subtype() might fail to set * the result subtype. * * If SQLite is compiled with -DSQLITE_STRICT_SUBTYPE=1, then any * SQL function that invokes the sqlite3_result_subtype() interface * and that does not have the SQLITE_RESULT_SUBTYPE property will raise * an error. Future versions of SQLite might enable -DSQLITE_STRICT_SUBTYPE=1 * by default.
 
-  **Call shape:**
+  **Call shape [`sqlite3_result_subtype`](../../docs/core_catalog/bindings/db.lm2#L23056):**
 
   ```lm2
-  db\sql\sqlite3\result_subtype(arg1 := input_arg1; arg2 := input_arg2)
+  db\sql\sqlite3\result_subtype(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -858,10 +858,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\result_text`](../../docs/core_catalog/bindings/db.lm2#L22806)
 
-  **Call shape:**
+  **Call shape [`sqlite3_result_text`](../../docs/core_catalog/bindings/db.lm2#L22806):**
 
   ```lm2
-  db\sql\sqlite3\result_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  db\sql\sqlite3\result_text(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -872,10 +872,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\result_text16`](../../docs/core_catalog/bindings/db.lm2#L22846)
 
-  **Call shape:**
+  **Call shape [`sqlite3_result_text16`](../../docs/core_catalog/bindings/db.lm2#L22846):**
 
   ```lm2
-  db\sql\sqlite3\result_text16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  db\sql\sqlite3\result_text16(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -886,10 +886,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\result_text16be`](../../docs/core_catalog/bindings/db.lm2#L22854)
 
-  **Call shape:**
+  **Call shape [`sqlite3_result_text16be`](../../docs/core_catalog/bindings/db.lm2#L22854):**
 
   ```lm2
-  db\sql\sqlite3\result_text16be(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  db\sql\sqlite3\result_text16be(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -900,10 +900,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\result_text16le`](../../docs/core_catalog/bindings/db.lm2#L22862)
 
-  **Call shape:**
+  **Call shape [`sqlite3_result_text16le`](../../docs/core_catalog/bindings/db.lm2#L22862):**
 
   ```lm2
-  db\sql\sqlite3\result_text16le(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  db\sql\sqlite3\result_text16le(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -914,10 +914,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\result_text64`](../../docs/core_catalog/bindings/db.lm2#L22791)
 
-  **Call shape:**
+  **Call shape [`sqlite3_result_text64`](../../docs/core_catalog/bindings/db.lm2#L22791):**
 
   ```lm2
-  db\sql\sqlite3\result_text64(arg1 := input_arg1; z := input_z; n := input_n; arg4 := input_arg4; encoding := input_encoding)
+  db\sql\sqlite3\result_text64(input_arg1 input_z input_n input_arg4 input_encoding)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -928,10 +928,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\result_value`](../../docs/core_catalog/bindings/db.lm2#L23042)
 
-  **Call shape:**
+  **Call shape [`sqlite3_result_value`](../../docs/core_catalog/bindings/db.lm2#L23042):**
 
   ```lm2
-  db\sql\sqlite3\result_value(arg1 := input_arg1; arg2 := input_arg2)
+  db\sql\sqlite3\result_value(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -942,10 +942,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\result_zeroblob`](../../docs/core_catalog/bindings/db.lm2#L22981)
 
-  **Call shape:**
+  **Call shape [`sqlite3_result_zeroblob`](../../docs/core_catalog/bindings/db.lm2#L22981):**
 
   ```lm2
-  db\sql\sqlite3\result_zeroblob(arg1 := input_arg1; n := input_n)
+  db\sql\sqlite3\result_zeroblob(input_arg1 input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -956,10 +956,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\result_zeroblob64`](../../docs/core_catalog/bindings/db.lm2#L22913)
 
-  **Call shape:**
+  **Call shape [`sqlite3_result_zeroblob64`](../../docs/core_catalog/bindings/db.lm2#L22913):**
 
   ```lm2
-  db\sql\sqlite3\result_zeroblob64(arg1 := input_arg1; n := input_n)
+  db\sql\sqlite3\result_zeroblob64(input_arg1 input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -979,10 +979,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\PQbinaryTuples`](../../docs/core_catalog/bindings/db.lm2#L18341)
 
-  **Call shape:**
+  **Call shape [`PQbinaryTuples`](../../docs/core_catalog/bindings/db.lm2#L18341):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQbinaryTuples(res := input_res)
+  db\sql\postgresql_libpq\PQbinaryTuples(input_res)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1015,16 +1015,24 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL и conninfo в argv либо PG* environment; по умолчанию dbname=postgres.
 
+  **Call shape [`PQclear`](../../docs/core_catalog/bindings/db.lm2#L20215):**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQclear(input_res)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [fe-exec.c:722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L722) · [libpq-fe.h:622](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L622)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_90fbffab2fd99ea4).
 
 - [`db\sql\PQcmdStatus`](../../docs/core_catalog/bindings/db.lm2#L20199)
 
-  **Call shape:**
+  **Call shape [`PQcmdStatus`](../../docs/core_catalog/bindings/db.lm2#L20199):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQcmdStatus(res := input_res)
+  db\sql\postgresql_libpq\PQcmdStatus(input_res)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1037,10 +1045,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   PQcmdTuples - If the last command was INSERT/UPDATE/DELETE/MERGE/MOVE/FETCH/COPY, return a string containing the number of inserted/affected tuples. If not, return "".
 
-  **Call shape:**
+  **Call shape [`PQcmdTuples`](../../docs/core_catalog/bindings/db.lm2#L20206):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQcmdTuples(res := input_res)
+  db\sql\postgresql_libpq\PQcmdTuples(input_res)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1053,10 +1061,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   PQcopyResult
 
-  **Call shape:**
+  **Call shape [`PQcopyResult`](../../docs/core_catalog/bindings/db.lm2#L18712):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQcopyResult(src := input_src; flags := input_flags)
+  db\sql\postgresql_libpq\PQcopyResult(input_src input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1067,10 +1075,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\PQfformat`](../../docs/core_catalog/bindings/db.lm2#L18647)
 
-  **Call shape:**
+  **Call shape [`PQfformat`](../../docs/core_catalog/bindings/db.lm2#L18647):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQfformat(res := input_res; field_num := input_field_num)
+  db\sql\postgresql_libpq\PQfformat(input_res input_field_num)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1083,10 +1091,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   Fires RESULTCREATE events for an application-created PGresult.
 
-  **Call shape:**
+  **Call shape [`PQfireResultCreateEvents`](../../docs/core_catalog/bindings/db.lm2#L19698):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQfireResultCreateEvents(conn := input_conn; res := input_res)
+  db\sql\postgresql_libpq\PQfireResultCreateEvents(input_conn input_res)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1097,10 +1105,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\PQfmod`](../../docs/core_catalog/bindings/db.lm2#L18653)
 
-  **Call shape:**
+  **Call shape [`PQfmod`](../../docs/core_catalog/bindings/db.lm2#L18653):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQfmod(res := input_res; field_num := input_field_num)
+  db\sql\postgresql_libpq\PQfmod(input_res input_field_num)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1133,6 +1141,14 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL и conninfo в argv либо PG* environment; по умолчанию dbname=postgres.
 
+  **Call shape [`PQfname`](../../docs/core_catalog/bindings/db.lm2#L18677):**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQfname(input_res input_field_num)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [fe-exec.c:3594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L3594) · [libpq-fe.h:592](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L592)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_19121871f8b2c522).
@@ -1161,16 +1177,24 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL; сначала выполнить соседний testlibpq3.sql в отдельной тестовой БД.
 
+  **Call shape [`PQfnumber`](../../docs/core_catalog/bindings/db.lm2#L18571):**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQfnumber(input_res input_field_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [fe-exec.c:3608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L3608) · [libpq-fe.h:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L593)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_4678cef32a8d0a90).
 
 - [`db\sql\PQfsize`](../../docs/core_catalog/bindings/db.lm2#L18659)
 
-  **Call shape:**
+  **Call shape [`PQfsize`](../../docs/core_catalog/bindings/db.lm2#L18659):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQfsize(res := input_res; field_num := input_field_num)
+  db\sql\postgresql_libpq\PQfsize(input_res input_field_num)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1181,10 +1205,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\PQftype`](../../docs/core_catalog/bindings/db.lm2#L18636)
 
-  **Call shape:**
+  **Call shape [`PQftype`](../../docs/core_catalog/bindings/db.lm2#L18636):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQftype(res := input_res; field_num := input_field_num)
+  db\sql\postgresql_libpq\PQftype(input_res input_field_num)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1197,10 +1221,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   PQgetisnull: returns the null status of a field value.
 
-  **Call shape:**
+  **Call shape [`PQgetisnull`](../../docs/core_catalog/bindings/db.lm2#L18727):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQgetisnull(res := input_res; tup_num := input_tup_num; field_num := input_field_num)
+  db\sql\postgresql_libpq\PQgetisnull(input_res input_tup_num input_field_num)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1233,6 +1257,14 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL; сначала выполнить соседний testlibpq3.sql в отдельной тестовой БД.
 
+  **Call shape [`PQgetlength`](../../docs/core_catalog/bindings/db.lm2#L18735):**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQgetlength(input_res input_tup_num input_field_num)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [fe-exec.c:3914](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L3914) · [libpq-fe.h:605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L605)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_7901027b43865f89).
@@ -1261,6 +1293,14 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL и conninfo в argv либо PG* environment; по умолчанию dbname=postgres.
 
+  **Call shape [`PQgetvalue`](../../docs/core_catalog/bindings/db.lm2#L18749):**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQgetvalue(input_res input_tup_num input_field_num)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [fe-exec.c:3902](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L3902) · [libpq-fe.h:604](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L604)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_71f5881f91148b30).
@@ -1269,10 +1309,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   Create and manipulate PGresults
 
-  **Call shape:**
+  **Call shape [`PQmakeEmptyPGresult`](../../docs/core_catalog/bindings/db.lm2#L18914):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQmakeEmptyPGresult(conn := input_conn; status := input_status)
+  db\sql\postgresql_libpq\PQmakeEmptyPGresult(input_conn input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1303,6 +1343,14 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL и conninfo в argv либо PG* environment; по умолчанию dbname=postgres.
 
+  **Call shape [`PQnfields`](../../docs/core_catalog/bindings/db.lm2#L18346):**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQnfields(input_res)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [libpq-fe.h:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L590) · [testlibpq.c:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/postgresql/src/test/examples/testlibpq.c#L104)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_8d25bcfd3a33d199).
@@ -1329,6 +1377,14 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL и conninfo в argv либо PG* environment; по умолчанию dbname=postgres.
 
+  **Call shape [`PQntuples`](../../docs/core_catalog/bindings/db.lm2#L18357):**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQntuples(input_res)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [libpq-fe.h:589](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L589) · [testlibpq.c:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/postgresql/src/test/examples/testlibpq.c#L110)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_71abeabd8e94a5cd).
@@ -1337,10 +1393,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   pqResultAlloc - exported routine to allocate local storage in a PGresult.
 
-  **Call shape:**
+  **Call shape [`PQresultAlloc`](../../docs/core_catalog/bindings/db.lm2#L19833):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQresultAlloc(res := input_res; nBytes := input_nBytes)
+  db\sql\postgresql_libpq\PQresultAlloc(input_res input_nBytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1351,10 +1407,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\PQresultErrorField`](../../docs/core_catalog/bindings/db.lm2#L18688)
 
-  **Call shape:**
+  **Call shape [`PQresultErrorField`](../../docs/core_catalog/bindings/db.lm2#L18688):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQresultErrorField(res := input_res; fieldcode := input_fieldcode)
+  db\sql\postgresql_libpq\PQresultErrorField(input_res input_fieldcode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1365,10 +1421,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\PQresultErrorMessage`](../../docs/core_catalog/bindings/db.lm2#L18372)
 
-  **Call shape:**
+  **Call shape [`PQresultErrorMessage`](../../docs/core_catalog/bindings/db.lm2#L18372):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQresultErrorMessage(res := input_res)
+  db\sql\postgresql_libpq\PQresultErrorMessage(input_res)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1381,10 +1437,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   Gets the PGresult instance data for the provided proc.
 
-  **Call shape:**
+  **Call shape [`PQresultInstanceData`](../../docs/core_catalog/bindings/db.lm2#L18604):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQresultInstanceData(result := input_result; proc := input_proc)
+  db\sql\postgresql_libpq\PQresultInstanceData(input_result input_proc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1397,10 +1453,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   PQresultMemorySize - Returns total space allocated for the PGresult.
 
-  **Call shape:**
+  **Call shape [`PQresultMemorySize`](../../docs/core_catalog/bindings/db.lm2#L18382):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQresultMemorySize(res := input_res)
+  db\sql\postgresql_libpq\PQresultMemorySize(input_res)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1413,10 +1469,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   Sets the PGresult instance data for the provided proc to data.
 
-  **Call shape:**
+  **Call shape [`PQresultSetInstanceData`](../../docs/core_catalog/bindings/db.lm2#L19784):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQresultSetInstanceData(result := input_result; proc := input_proc; data := input_data)
+  db\sql\postgresql_libpq\PQresultSetInstanceData(input_result input_proc input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1449,16 +1505,24 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL и conninfo в argv либо PG* environment; по умолчанию dbname=postgres.
 
+  **Call shape [`PQresultStatus`](../../docs/core_catalog/bindings/db.lm2#L18322):**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQresultStatus(input_res)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [fe-exec.c:3439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L3439) · [libpq-fe.h:581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L581)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_7caee68362a66b3e).
 
 - [`db\sql\PQresultVerboseErrorMessage`](../../docs/core_catalog/bindings/db.lm2#L18618)
 
-  **Call shape:**
+  **Call shape [`PQresultVerboseErrorMessage`](../../docs/core_catalog/bindings/db.lm2#L18618):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQresultVerboseErrorMessage(res := input_res; verbosity := input_verbosity; show_context := input_show_context)
+  db\sql\postgresql_libpq\PQresultVerboseErrorMessage(input_res input_verbosity input_show_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1471,10 +1535,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   Sets the value for a tuple field. The tup_num must be less than or equal to PQntuples(res). If it is equal, a new tuple is created and added to the result. Returns a non-zero value for success and zero for failure. (On failure, we report the specific problem via pqInternalNotice.)
 
-  **Call shape:**
+  **Call shape [`PQsetvalue`](../../docs/core_catalog/bindings/db.lm2#L19805):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsetvalue(res := input_res; tup_num := input_tup_num; field_num := input_field_num; value := input_value; len := input_len)
+  db\sql\postgresql_libpq\PQsetvalue(input_res input_tup_num input_field_num input_value input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1489,10 +1553,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **Result:** APR_SUCCESS on success, APR_ENOENT if data is NULL or APR_EGENERAL
 
-  **Call shape:**
+  **Call shape [`apr_dbd_datum_get`](../../docs/core_catalog/bindings/db.lm2#L17899):**
 
   ```lm2
-  db\sql\apr_util\dbd_datum_get(driver := input_driver; row := input_row; col := input_col; type := input_type; data := input_data)
+  db\sql\apr_util\dbd_datum_get(input_driver input_row input_col input_type input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1507,10 +1571,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **Result:** number of columns
 
-  **Call shape:**
+  **Call shape [`apr_dbd_num_cols`](../../docs/core_catalog/bindings/db.lm2#L17775):**
 
   ```lm2
-  db\sql\apr_util\dbd_num_cols(driver := input_driver; res := input_res)
+  db\sql\apr_util\dbd_num_cols(input_driver input_res)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1525,10 +1589,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **Result:** number of rows, or -1 if the results are asynchronous
 
-  **Call shape:**
+  **Call shape [`apr_dbd_num_tuples`](../../docs/core_catalog/bindings/db.lm2#L17783):**
 
   ```lm2
-  db\sql\apr_util\dbd_num_tuples(driver := input_driver; res := input_res)
+  db\sql\apr_util\dbd_num_tuples(input_driver input_res)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1549,7 +1613,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\PQgetAuthDataHook`](../../docs/core_catalog/bindings/db.lm2#L19873)
 
-  **Call shape:**
+  **Call shape [`PQgetAuthDataHook`](../../docs/core_catalog/bindings/db.lm2#L19873):**
 
   ```lm2
   db\sql\postgresql_libpq\PQgetAuthDataHook()
@@ -1565,10 +1629,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   request a cancel structure
 
-  **Call shape:**
+  **Call shape [`PQgetCancel`](../../docs/core_catalog/bindings/db.lm2#L20127):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQgetCancel(conn := input_conn)
+  db\sql\postgresql_libpq\PQgetCancel(input_conn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1581,10 +1645,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   PQgetCopyData - read a row of data from the backend during COPY OUT or COPY BOTH
 
-  **Call shape:**
+  **Call shape [`PQgetCopyData`](../../docs/core_catalog/bindings/db.lm2#L19769):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQgetCopyData(conn := input_conn; buffer := input_buffer; async := input_async)
+  db\sql\postgresql_libpq\PQgetCopyData(input_conn input_buffer input_async)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1597,7 +1661,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   Get current time in the form PQsocketPoll wants
 
-  **Call shape:**
+  **Call shape [`PQgetCurrentTimeUSec`](../../docs/core_catalog/bindings/db.lm2#L19891):**
 
   ```lm2
   db\sql\postgresql_libpq\PQgetCurrentTimeUSec()
@@ -1613,10 +1677,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   PQgetResult Get the next PGresult produced by a query. Returns NULL if no query work remains or an error has occurred (e.g. out of memory).
 
-  **Call shape:**
+  **Call shape [`PQgetResult`](../../docs/core_catalog/bindings/db.lm2#L20158):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQgetResult(conn := input_conn)
+  db\sql\postgresql_libpq\PQgetResult(input_conn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1629,7 +1693,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   Dummy versions of OpenSSL key password hook functions, when built without OpenSSL.
 
-  **Call shape:**
+  **Call shape [`PQgetSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L19882):**
 
   ```lm2
   db\sql\postgresql_libpq\PQgetSSLKeyPassHook_OpenSSL()
@@ -1645,10 +1709,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   Returns GSSAPI context if GSSAPI is in use
 
-  **Call shape:**
+  **Call shape [`PQgetgssctx`](../../docs/core_catalog/bindings/db.lm2#L20110):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQgetgssctx(conn := input_conn)
+  db\sql\postgresql_libpq\PQgetgssctx(input_conn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1668,10 +1732,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   the line ended within `length` bytes.)
   1 in other cases (i.e., the buffer was filled before \n is reached)
 
-  **Call shape:**
+  **Call shape [`PQgetline`](../../docs/core_catalog/bindings/db.lm2#L19754):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQgetline(conn := input_conn; buffer := input_buffer; length := input_length)
+  db\sql\postgresql_libpq\PQgetline(input_conn input_buffer input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1696,10 +1760,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   The returned data is *not* null-terminated.
 
-  **Call shape:**
+  **Call shape [`PQgetlineAsync`](../../docs/core_catalog/bindings/db.lm2#L19737):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQgetlineAsync(conn := input_conn; buffer := input_buffer; bufsize := input_bufsize)
+  db\sql\postgresql_libpq\PQgetlineAsync(input_conn input_buffer input_bufsize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1712,10 +1776,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   Get the OpenSSL structure associated with a connection. Returns NULL for unencrypted connections or if any other TLS library is in use.
 
-  **Call shape:**
+  **Call shape [`PQgetssl`](../../docs/core_catalog/bindings/db.lm2#L20117):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQgetssl(conn := input_conn)
+  db\sql\postgresql_libpq\PQgetssl(input_conn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1728,10 +1792,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   old and ugly
 
-  **Call shape:**
+  **Call shape [`PQoidStatus`](../../docs/core_catalog/bindings/db.lm2#L18367):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQoidStatus(res := input_res)
+  db\sql\postgresql_libpq\PQoidStatus(input_res)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1744,10 +1808,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   new and improved
 
-  **Call shape:**
+  **Call shape [`PQoidValue`](../../docs/core_catalog/bindings/db.lm2#L18332):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQoidValue(res := input_res)
+  db\sql\postgresql_libpq\PQoidValue(input_res)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1760,10 +1824,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   Select chunked results processing mode
 
-  **Call shape:**
+  **Call shape [`PQsetChunkedRowsMode`](../../docs/core_catalog/bindings/db.lm2#L19498):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsetChunkedRowsMode(conn := input_conn; chunkSize := input_chunkSize)
+  db\sql\postgresql_libpq\PQsetChunkedRowsMode(input_conn input_chunkSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1776,10 +1840,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   PQsetResultAttrs
 
-  **Call shape:**
+  **Call shape [`PQsetResultAttrs`](../../docs/core_catalog/bindings/db.lm2#L19820):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsetResultAttrs(res := input_res; numAttributes := input_numAttributes; attDescs := input_attDescs)
+  db\sql\postgresql_libpq\PQsetResultAttrs(input_res input_numAttributes input_attDescs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1792,10 +1856,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   Select row-by-row processing mode
 
-  **Call shape:**
+  **Call shape [`PQsetSingleRowMode`](../../docs/core_catalog/bindings/db.lm2#L20094):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsetSingleRowMode(conn := input_conn)
+  db\sql\postgresql_libpq\PQsetSingleRowMode(input_conn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1808,10 +1872,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * CAPI3REF: Return The Size Of An Open BLOB * METHOD: sqlite3_blob * * ^Returns the size in bytes of the BLOB accessible via the * successfully opened [BLOB handle] in its only argument. ^The * incremental blob I/O routines can only read or overwrite existing * blob content; they cannot change the size of a blob. * * This routine only works on a [BLOB handle] which has been created * by a prior successful call to [sqlite3_blob_open()] and which has not * been closed by [sqlite3_blob_close()]. Passing any other pointer in * to this routine results in undefined and probably undesirable behavior.
 
-  **Call shape:**
+  **Call shape [`sqlite3_blob_bytes`](../../docs/core_catalog/bindings/db.lm2#L24774):**
 
   ```lm2
-  db\sql\sqlite3\blob_bytes(arg1 := input_arg1)
+  db\sql\sqlite3\blob_bytes(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1824,10 +1888,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * CAPI3REF: Close A BLOB Handle * DESTRUCTOR: sqlite3_blob * * ^This function closes an open [BLOB handle]. ^(The BLOB handle is closed * unconditionally. Even if this routine returns an error code, the * handle is still closed.)^ * * ^If the blob handle being closed was opened for read-write access, and if * the database is in auto-commit mode and there are no other open read-write * blob handles or active write statements, the current transaction is * committed. ^If an error occurs while committing the transaction, an error * code is returned and the transaction rolled back. * * Calling this function with an argument that is not a NULL pointer or an * open blob handle results in undefined behavior. ^Calling this routine * with a null pointer (such as would be returned by a failed call to * [sqlite3_blob_open()]) is a harmless no-op. ^Otherwise, if this function * is passed a valid open blob handle, the values returned by the * sqlite3_errcode() and sqlite3_errmsg() functions are set before returning.
 
-  **Call shape:**
+  **Call shape [`sqlite3_blob_close`](../../docs/core_catalog/bindings/db.lm2#L24782):**
 
   ```lm2
-  db\sql\sqlite3\blob_close(arg1 := input_arg1)
+  db\sql\sqlite3\blob_close(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1840,10 +1904,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * CAPI3REF: Open A BLOB For Incremental I/O * METHOD: sqlite3 * CONSTRUCTOR: sqlite3_blob * * ^(This interfaces opens a [BLOB handle | handle] to the BLOB located * in row iRow, column zColumn, table zTable in database zDb; * in other words, the same BLOB that would be selected by: * * * SELECT zColumn FROM zDb.zTable WHERE [rowid] = iRow; * )^ * * ^(Parameter zDb is not the filename that contains the database, but * rather the symbolic name of the database. For attached databases, this is * the name that appears after the AS keyword in the [ATTACH] statement. * For the main database file, the database name is "main". For TEMP * tables, the database name is "temp".)^ * * ^If the flags parameter is non-zero, then the BLOB is opened for read * and write access. ^If the flags parameter is zero, the BLOB is opened for * read-only access. * * ^(On success, [SQLITE_OK] is returned and the new [BLOB handle] is stored * in *ppBlob. Otherwise an [error code] is returned and, unless the error * code is SQLITE_MISUSE, *ppBlob is set to NULL.)^ ^This means that, provided * the API is not misused, it is always safe to call [sqlite3_blob_close()] * on *ppBlob after this function returns. * * This function fails with SQLITE_ERROR if any of the following are true: * <ul> * <li> ^(Database zDb does not exist)^, * <li> ^(Table zTable does not exist within database zDb)^, * <li> ^(Table zTable is a WITHOUT ROWID table)^, * <li> ^(Column zColumn does not exist)^, * <li> ^(Row iRow is not present in the table)^, * <li> ^(The specified column of row iRow contains a value that is not * a TEXT or BLOB value)^, * <li> ^(Column zColumn is part of an index, PRIMARY KEY or UNIQUE * constraint and the blob is being opened for read/write access)^, * <li> ^([foreign key constraints | Foreign key constraints] are enabled, * column zColumn is part of a [child key] definition and the blob is * being opened for read/write access)^. * </ul> * * ^Unless it returns SQLITE_MISUSE, this function sets the * [database connection] error code and message accessible via * [sqlite3_errcode()] and [sqlite3_errmsg()] and related functions. * * A BLOB referenced by sqlite3_blob_open() may be read using the * [sqlite3_blob_read()] interface and modified by using * [sqlite3_blob_write()]. The [BLOB handle] can be moved to a * different row of the same table using the [sqlite3_blob_reopen()] * interface. However, the column, table, or database of a [BLOB handle] * cannot be changed after the [BLOB handle] is opened. * * ^(If the row that a BLOB handle points to is modified by an * [UPDATE], [DELETE], or by [ON CONFLICT] side-effects * then the BLOB handle is marked as "expired". * This is true if any column of the row is changed, even a column * other than the one the BLOB handle is open on.)^ * ^Calls to [sqlite3_blob_read()] and [sqlite3_blob_write()] for * an expired BLOB handle fail with a return code of [SQLITE_ABORT]. * ^(Changes written into a BLOB prior to the BLOB expiring are not * rolled back by the expiration of the BLOB. Such changes will eventually * commit if the transaction continues to completion.)^ * * ^Use the [sqlite3_blob_bytes()] interface to determine the size of * the opened blob. ^The size of a blob may not be changed by this * interface. Use the [UPDATE] SQL command to change the size of a * blob. * * ^The [sqlite3_bind_zeroblob()] and [sqlite3_result_zeroblob()] interfaces * and the built-in [zeroblob] SQL function may be used to create a * zero-filled blob to read or write using the incremental-blob interface. * * To avoid a resource leak, every open [BLOB handle] should eventually * be released by a call to [sqlite3_blob_close()]. * * See also: [sqlite3_blob_close()], * [sqlite3_blob_reopen()], [sqlite3_blob_read()], * [sqlite3_blob_bytes()], [sqlite3_blob_write()].
 
-  **Call shape:**
+  **Call shape [`sqlite3_blob_open`](../../docs/core_catalog/bindings/db.lm2#L21833):**
 
   ```lm2
-  db\sql\sqlite3\blob_open(arg1 := input_arg1; zDb := input_zDb; zTable := input_zTable; zColumn := input_zColumn; iRow := input_iRow; flags := input_flags; ppBlob := input_ppBlob)
+  db\sql\sqlite3\blob_open(input_arg1 input_zDb input_zTable input_zColumn input_iRow input_flags input_ppBlob)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1856,10 +1920,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * CAPI3REF: Read Data From A BLOB Incrementally * METHOD: sqlite3_blob * * ^(This function is used to read data from an open [BLOB handle] into a * caller-supplied buffer. N bytes of data are copied into buffer Z * from the open BLOB, starting at offset iOffset.)^ * * ^If offset iOffset is less than N bytes from the end of the BLOB, * [SQLITE_ERROR] is returned and no data is read. ^If N or iOffset is * less than zero, [SQLITE_ERROR] is returned and no data is read. * ^The size of the blob (and hence the maximum value of N+iOffset) * can be determined using the [sqlite3_blob_bytes()] interface. * * ^An attempt to read from an expired [BLOB handle] fails with an * error code of [SQLITE_ABORT]. * * ^(On success, sqlite3_blob_read() returns SQLITE_OK. * Otherwise, an [error code] or an [extended error code] is returned.)^ * * This routine only works on a [BLOB handle] which has been created * by a prior successful call to [sqlite3_blob_open()] and which has not * been closed by [sqlite3_blob_close()]. Passing any other pointer in * to this routine results in undefined and probably undesirable behavior. * * See also: [sqlite3_blob_write()].
 
-  **Call shape:**
+  **Call shape [`sqlite3_blob_read`](../../docs/core_catalog/bindings/db.lm2#L21375):**
 
   ```lm2
-  db\sql\sqlite3\blob_read(arg1 := input_arg1; Z := input_Z; N := input_N; iOffset := input_iOffset)
+  db\sql\sqlite3\blob_read(input_arg1 input_Z input_N input_iOffset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1872,10 +1936,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * CAPI3REF: Move a BLOB Handle to a New Row * METHOD: sqlite3_blob * * ^This function is used to move an existing [BLOB handle] so that it points * to a different row of the same database table. ^The new row is identified * by the rowid value passed as the second argument. Only the row can be * changed. ^The database, table and column on which the blob handle is open * remain the same. Moving an existing [BLOB handle] to a new row is * faster than closing the existing handle and opening a new one. * * ^(The new row must meet the same criteria as for [sqlite3_blob_open()] - * it must exist and there must be either a blob or text value stored in * the nominated column.)^ ^If the new row is not present in the table, or if * it does not contain a blob or text value, or if another error occurs, an * SQLite error code is returned and the blob handle is considered aborted. * ^All subsequent calls to [sqlite3_blob_read()], [sqlite3_blob_write()] or * [sqlite3_blob_reopen()] on an aborted blob handle immediately return * SQLITE_ABORT. ^Calling [sqlite3_blob_bytes()] on an aborted blob handle * always returns zero. * * ^This function sets the database handle error code and message.
 
-  **Call shape:**
+  **Call shape [`sqlite3_blob_reopen`](../../docs/core_catalog/bindings/db.lm2#L21355):**
 
   ```lm2
-  db\sql\sqlite3\blob_reopen(arg1 := input_arg1; arg2 := input_arg2)
+  db\sql\sqlite3\blob_reopen(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1888,10 +1952,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * CAPI3REF: Write Data Into A BLOB Incrementally * METHOD: sqlite3_blob * * ^(This function is used to write data into an open [BLOB handle] from a * caller-supplied buffer. N bytes of data are copied from the buffer Z * into the open BLOB, starting at offset iOffset.)^ * * ^(On success, sqlite3_blob_write() returns SQLITE_OK. * Otherwise, an [error code] or an [extended error code] is returned.)^ * ^Unless SQLITE_MISUSE is returned, this function sets the * [database connection] error code and message accessible via * [sqlite3_errcode()] and [sqlite3_errmsg()] and related functions. * * ^If the [BLOB handle] passed as the first argument was not opened for * writing (the flags parameter to [sqlite3_blob_open()] was zero), * this function returns [SQLITE_READONLY]. * * This function may only modify the contents of the BLOB; it is * not possible to increase the size of a BLOB using this API. * ^If offset iOffset is less than N bytes from the end of the BLOB, * [SQLITE_ERROR] is returned and no data is written. The size of the * BLOB (and hence the maximum value of N+iOffset) can be determined * using the [sqlite3_blob_bytes()] interface. ^If N or iOffset are less * than zero [SQLITE_ERROR] is returned and no data is written. * * ^An attempt to write to an expired [BLOB handle] fails with an * error code of [SQLITE_ABORT]. ^Writes to the BLOB that occurred * before the [BLOB handle] expired are not rolled back by the * expiration of the handle, though of course those changes might * have been overwritten by the statement that expired the BLOB handle * or by other independent statements. * * This routine only works on a [BLOB handle] which has been created * by a prior successful call to [sqlite3_blob_open()] and which has not * been closed by [sqlite3_blob_close()]. Passing any other pointer in * to this routine results in undefined and probably undesirable behavior. * * See also: [sqlite3_blob_read()].
 
-  **Call shape:**
+  **Call shape [`sqlite3_blob_write`](../../docs/core_catalog/bindings/db.lm2#L21339):**
 
   ```lm2
-  db\sql\sqlite3\blob_write(arg1 := input_arg1; z := input_z; n := input_n; iOffset := input_iOffset)
+  db\sql\sqlite3\blob_write(input_arg1 input_z input_n input_iOffset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1904,10 +1968,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * CAPI3REF: Count The Number Of Rows Modified * METHOD: sqlite3 * * ^These functions return the number of rows modified, inserted or * deleted by the most recently completed INSERT, UPDATE or DELETE * statement on the database connection specified by the only parameter. * The two functions are identical except for the type of the return value * and that if the number of rows modified by the most recent INSERT, UPDATE, * or DELETE is greater than the maximum value supported by type "int", then * the return value of sqlite3_changes() is undefined. ^Executing any other * type of SQL statement does not modify the value returned by these functions. * For the purposes of this interface, a CREATE TABLE AS SELECT statement * does not count as an INSERT, UPDATE or DELETE statement and hence the rows * added to the new table by the CREATE TABLE AS SELECT statement are not * counted. * * ^Only changes made directly by the INSERT, UPDATE or DELETE statement are * considered - auxiliary changes caused by [CREATE TRIGGER | triggers], * [foreign key actions] or [REPLACE] constraint resolution are not counted. * * Changes to a view that are intercepted by * [INSTEAD OF trigger | INSTEAD OF triggers] are not counted. ^The value * returned by sqlite3_changes() immediately after an INSERT, UPDATE or * DELETE statement run on a view is always zero. Only changes made to real * tables are counted. * * Things are more complicated if the sqlite3_changes() function is * executed while a trigger program is running. This may happen if the * program uses the [changes() SQL function], or if some other callback * function invokes sqlite3_changes() directly. Essentially: * * <ul> * <li> ^(Before entering a trigger program the value returned by * sqlite3_changes() function is saved. After the trigger program * has finished, the original value is restored.)^ * * <li> ^(Within a trigger program each INSERT, UPDATE and DELETE * statement sets the value returned by sqlite3_changes() * upon completion as normal. Of course, this value will not include * any changes performed by sub-triggers, as the sqlite3_changes() * value will be saved and restored after each sub-trigger has run.)^ * </ul> * * ^This means that if the changes() SQL function (or similar) is used * by the first INSERT, UPDATE or DELETE statement within a trigger, it * returns the value as set when the calling statement began executing. * ^If it is used by the second or subsequent such statement within a trigger * program, the value returned reflects the number of rows modified by the * previous INSERT, UPDATE or DELETE statement within the same trigger. * * If a separate thread makes changes on the same database connection * while [sqlite3_changes()] is running then the value returned * is unpredictable and not meaningful. * * See also: * <ul> * <li> the [sqlite3_total_changes()] interface * <li> the [count_changes pragma] * <li> the [changes() SQL function] * <li> the [data_version pragma] * </ul>
 
-  **Call shape:**
+  **Call shape [`sqlite3_changes`](../../docs/core_catalog/bindings/db.lm2#L24583):**
 
   ```lm2
-  db\sql\sqlite3\changes(arg1 := input_arg1)
+  db\sql\sqlite3\changes(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1920,10 +1984,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * Return the number of changes in the most recently executed DML * statement.
 
-  **Call shape:**
+  **Call shape [`sqlite3_changes64`](../../docs/core_catalog/bindings/db.lm2#L24555):**
 
   ```lm2
-  db\sql\sqlite3\changes64(arg1 := input_arg1)
+  db\sql\sqlite3\changes64(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1936,10 +2000,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * CAPI3REF: Number of columns in a result set * METHOD: sqlite3_stmt * * ^The sqlite3_data_count(P) interface returns the number of columns in the * current row of the result set of [prepared statement] P. * ^If prepared statement P does not have results ready to return * (via calls to the [sqlite3_column_int | sqlite3_column()] family of * interfaces) then sqlite3_data_count(P) returns 0. * ^The sqlite3_data_count(P) routine also returns 0 if P is a NULL pointer. * ^The sqlite3_data_count(P) routine returns 0 if the previous call to * [sqlite3_step](P) returned [SQLITE_DONE]. ^The sqlite3_data_count(P) * will return non-zero if previous call to [sqlite3_step](P) returned * [SQLITE_ROW], except in the case of the [PRAGMA incremental_vacuum] * where it always returns zero since each step of that multi-step * pragma returns 0 columns of data. * * See also: [sqlite3_column_count()]
 
-  **Call shape:**
+  **Call shape [`sqlite3_data_count`](../../docs/core_catalog/bindings/db.lm2#L25156):**
 
   ```lm2
-  db\sql\sqlite3\data_count(pStmt := input_pStmt)
+  db\sql\sqlite3\data_count(input_pStmt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1952,10 +2016,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * CAPI3REF: Enable Or Disable Extended Result Codes * METHOD: sqlite3 * * ^The sqlite3_extended_result_codes() routine enables or disables the * [extended result codes] feature of SQLite. ^The extended result * codes are disabled by default for historical compatibility.
 
-  **Call shape:**
+  **Call shape [`sqlite3_extended_result_codes`](../../docs/core_catalog/bindings/db.lm2#L23137):**
 
   ```lm2
-  db\sql\sqlite3\extended_result_codes(arg1 := input_arg1; onoff := input_onoff)
+  db\sql\sqlite3\extended_result_codes(input_arg1 input_onoff)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1968,10 +2032,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * CAPI3REF: Last Insert Rowid * METHOD: sqlite3 * * ^Each entry in most SQLite tables (except for [WITHOUT ROWID] tables) * has a unique 64-bit signed * integer key called the [ROWID | "rowid"]. ^The rowid is always available * as an undeclared column named ROWID, OID, or _ROWID_ as long as those * names are not also used by explicitly declared columns. ^If * the table has a column of type [INTEGER PRIMARY KEY] then that column * is another alias for the rowid. * * ^The sqlite3_last_insert_rowid(D) interface usually returns the [rowid] of * the most recent successful [INSERT] into a rowid table or [virtual table] * on database connection D. ^Inserts into [WITHOUT ROWID] tables are not * recorded. ^If no successful [INSERT]s into rowid tables have ever occurred * on the database connection D, then sqlite3_last_insert_rowid(D) returns * zero. * * As well as being set automatically as rows are inserted into database * tables, the value returned by this function may be set explicitly by * [sqlite3_set_last_insert_rowid()] * * Some virtual table implementations may INSERT rows into rowid tables as * part of committing a transaction (e.g. to flush data accumulated in memory * to disk). In this case subsequent calls to this function return the rowid * associated with these internal INSERT operations, which leads to * unintuitive results. Virtual table implementations that do write to rowid * tables in this way can avoid this problem by restoring the original * rowid value using [sqlite3_set_last_insert_rowid()] before returning * control to the user. * * ^(If an [INSERT] occurs within a trigger then this routine will * return the [rowid] of the inserted row as long as the trigger is * running. Once the trigger program ends, the value returned * by this routine reverts to what it was before the trigger was fired.)^ * * ^An [INSERT] that fails due to a constraint violation is not a * successful [INSERT] and does not change the value returned by this * routine. ^Thus INSERT OR FAIL, INSERT OR IGNORE, INSERT OR ROLLBACK, * and INSERT OR ABORT make no changes to the return value of this * routine when their insertion fails. ^(When INSERT OR REPLACE * encounters a constraint violation, it does not fail. The * INSERT continues to completion after deleting rows that caused * the constraint problem so INSERT OR REPLACE will always change * the return value of this interface.)^ * * ^For the purposes of this routine, an [INSERT] is considered to * be successful even if it is subsequently rolled back. * * This function is accessible to SQL statements via the * [last_insert_rowid() SQL function]. * * If a separate thread performs a new [INSERT] on the same * database connection while the [sqlite3_last_insert_rowid()] * function is running and thus changes the last insert [rowid], * then the value returned by [sqlite3_last_insert_rowid()] is * unpredictable and might not equal either the old or the new * last insert [rowid].
 
-  **Call shape:**
+  **Call shape [`sqlite3_last_insert_rowid`](../../docs/core_catalog/bindings/db.lm2#L24564):**
 
   ```lm2
-  db\sql\sqlite3\last_insert_rowid(arg1 := input_arg1)
+  db\sql\sqlite3\last_insert_rowid(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1984,10 +2048,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * This function is designed to be called from within a pre-update callback * only.
 
-  **Call shape:**
+  **Call shape [`sqlite3_preupdate_blobwrite`](../../docs/core_catalog/bindings/db.lm2#L24636):**
 
   ```lm2
-  db\sql\sqlite3\preupdate_blobwrite(arg1 := input_arg1)
+  db\sql\sqlite3\preupdate_blobwrite(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2000,10 +2064,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * CAPI3REF: Set the Last Insert Rowid value. * METHOD: sqlite3 * * The sqlite3_set_last_insert_rowid(D, R) method allows the application to * set the value returned by calling sqlite3_last_insert_rowid(D) to R * without inserting a row into the database.
 
-  **Call shape:**
+  **Call shape [`sqlite3_set_last_insert_rowid`](../../docs/core_catalog/bindings/db.lm2#L22426):**
 
   ```lm2
-  db\sql\sqlite3\set_last_insert_rowid(arg1 := input_arg1; arg2 := input_arg2)
+  db\sql\sqlite3\set_last_insert_rowid(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2016,10 +2080,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   Return the current value for p
 
-  **Call shape:**
+  **Call shape [`sqlite3_str_value`](../../docs/core_catalog/bindings/db.lm2#L25243):**
 
   ```lm2
-  db\sql\sqlite3\str_value(arg1 := input_arg1)
+  db\sql\sqlite3\str_value(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2032,10 +2096,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * CAPI3REF: Extract Metadata About A Column Of A Table * METHOD: sqlite3 * * ^(The sqlite3_table_column_metadata(X,D,T,C,....) routine returns * information about column C of table T in database D * on [database connection] X.)^ ^The sqlite3_table_column_metadata() * interface returns SQLITE_OK and fills in the non-NULL pointers in * the final five arguments with appropriate values if the specified * column exists. ^The sqlite3_table_column_metadata() interface returns * SQLITE_ERROR if the specified column does not exist. * ^If the column-name parameter to sqlite3_table_column_metadata() is a * NULL pointer, then this routine simply checks for the existence of the * table and returns SQLITE_OK if the table exists and SQLITE_ERROR if it * does not. If the table name parameter T in a call to * sqlite3_table_column_metadata(X,D,T,C,...) is NULL then the result is * undefined behavior. * * ^The column is identified by the second, third and fourth parameters to * this function. ^(The second parameter is either the name of the database * (i.e. "main", "temp", or an attached database) containing the specified * table or NULL.)^ ^If it is NULL, then all attached databases are searched * for the table using the same algorithm used by the database engine to * resolve unqualified table references. * * ^The third and fourth parameters to this function are the table and column * name of the desired column, respectively. * * ^Metadata is returned by writing to the memory locations passed as the 5th * and subsequent parameters to this function. ^Any of these arguments may be * NULL, in which case the corresponding element of metadata is omitted. * * ^( * <table border="1"> * <tr><th> Parameter <th> Output Type <th> Description * * <tr><td> 5th <td> const char* <td> Data type * <tr><td> 6th <td> const char* <td> Name of default collation sequence * <tr><td> 7th <td> int <td> True if column has a NOT NULL constraint * <tr><td> 8th <td> int <td> True if column is part of the PRIMARY KEY * <tr><td> 9th <td> int <td> True if column is [AUTOINCREMENT] * </table> * )^ * * ^The memory pointed to by the character pointers returned for the * declaration type and collation sequence is valid until the next * call to any SQLite API function. * * ^If the specified table is actually a view, an [error code] is returned. * * ^If the specified column is "rowid", "oid" or "_rowid_" and the table * is not a [WITHOUT ROWID] table and an * [INTEGER PRIMARY KEY] column has been explicitly declared, then the output * parameters are set for the explicitly declared column. ^(If there is no * [INTEGER PRIMARY KEY] column, then the outputs * for the [rowid] are set as follows: * * * data type: "INTEGER" * collation sequence: "BINARY" * not null: 0 * primary key: 1 * auto increment: 0 * )^ * * ^This function causes all database schemas to be read from disk and * parsed, if that has not already been done, and returns an error if * any errors are encountered while loading the schema.
 
-  **Call shape:**
+  **Call shape [`sqlite3_table_column_metadata`](../../docs/core_catalog/bindings/db.lm2#L21685):**
 
   ```lm2
-  db\sql\sqlite3\table_column_metadata(db := input_db; zDbName := input_zDbName; zTableName := input_zTableName; zColumnName := input_zColumnName; pzDataType := input_pzDataType; pzCollSeq := input_pzCollSeq; pNotNull := input_pNotNull; pPrimaryKey := input_pPrimaryKey; pAutoinc := input_pAutoinc)
+  db\sql\sqlite3\table_column_metadata(input_db input_zDbName input_zTableName input_zColumnName input_pzDataType input_pzCollSeq input_pNotNull input_pPrimaryKey input_pAutoinc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2048,10 +2112,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * CAPI3REF: Total Number Of Rows Modified * METHOD: sqlite3 * * ^These functions return the total number of rows inserted, modified or * deleted by all [INSERT], [UPDATE] or [DELETE] statements completed * since the database connection was opened, including those executed as * part of trigger programs. The two functions are identical except for the * type of the return value and that if the number of rows modified by the * connection exceeds the maximum value supported by type "int", then * the return value of sqlite3_total_changes() is undefined. ^Executing * any other type of SQL statement does not affect the value returned by * sqlite3_total_changes(). * * ^Changes made as part of [foreign key actions] are included in the * count, but those made as part of REPLACE constraint resolution are * not. ^Changes to a view that are intercepted by INSTEAD OF triggers * are not counted. * * The [sqlite3_total_changes(D)] interface only reports the number * of rows that changed due to SQL statement run against database * connection D. Any changes by other database connections are ignored. * To detect changes against a database file from other database * connections use the [PRAGMA data_version] command or the * [SQLITE_FCNTL_DATA_VERSION] [file control]. * * If a separate thread makes changes on the same database connection * while [sqlite3_total_changes()] is running then the value * returned is unpredictable and not meaningful. * * See also: * <ul> * <li> the [sqlite3_changes()] interface * <li> the [count_changes pragma] * <li> the [changes() SQL function] * <li> the [data_version pragma] * <li> the [SQLITE_FCNTL_DATA_VERSION] [file control] * </ul>
 
-  **Call shape:**
+  **Call shape [`sqlite3_total_changes`](../../docs/core_catalog/bindings/db.lm2#L24669):**
 
   ```lm2
-  db\sql\sqlite3\total_changes(arg1 := input_arg1)
+  db\sql\sqlite3\total_changes(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2064,10 +2128,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * Return the number of changes since the database handle was opened.
 
-  **Call shape:**
+  **Call shape [`sqlite3_total_changes64`](../../docs/core_catalog/bindings/db.lm2#L24570):**
 
   ```lm2
-  db\sql\sqlite3\total_changes64(arg1 := input_arg1)
+  db\sql\sqlite3\total_changes64(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2080,10 +2144,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * CAPI3REF: Constraint values in xBestIndex() * METHOD: sqlite3_index_info * * This API may only be used from within the [xBestIndex|xBestIndex method] * of a [virtual table] implementation. The result of calling this interface * from outside of an xBestIndex method are undefined and probably harmful. * * ^When the sqlite3_vtab_rhs_value(P,J,V) interface is invoked from within * the [xBestIndex] method of a [virtual table] implementation, with P being * a copy of the [sqlite3_index_info] object pointer passed into xBestIndex and * J being a 0-based index into P->aConstraint[], then this routine * attempts to set *V to the value of the right-hand operand of * that constraint if the right-hand operand is known. ^If the * right-hand operand is not known, then *V is set to a NULL pointer. * ^The sqlite3_vtab_rhs_value(P,J,V) interface returns SQLITE_OK if * and only if *V is set to a value. ^The sqlite3_vtab_rhs_value(P,J,V) * inteface returns SQLITE_NOTFOUND if the right-hand side of the J-th * constraint is not available. ^The sqlite3_vtab_rhs_value() interface * can return a result code other than SQLITE_OK or SQLITE_NOTFOUND if * something goes wrong. * * The sqlite3_vtab_rhs_value() interface is usually only successful if * the right-hand operand of a constraint is a literal value in the original * SQL statement. If the right-hand operand is an expression or a reference * to some other column or a [host parameter], then sqlite3_vtab_rhs_value() * will probably return [SQLITE_NOTFOUND]. * * ^(Some constraints, such as [SQLITE_INDEX_CONSTRAINT_ISNULL] and * [SQLITE_INDEX_CONSTRAINT_ISNOTNULL], have no right-hand operand. For such * constraints, sqlite3_vtab_rhs_value() always returns SQLITE_NOTFOUND.)^ * * ^The [sqlite3_value] object returned in *V is a protected sqlite3_value * and remains valid for the duration of the xBestIndex method call. * ^When xBestIndex returns, the sqlite3_value object returned by * sqlite3_vtab_rhs_value() is automatically deallocated. * * The "_rhs_" in the name of this routine is an abbreviation for * "Right-Hand Side".
 
-  **Call shape:**
+  **Call shape [`sqlite3_vtab_rhs_value`](../../docs/core_catalog/bindings/db.lm2#L23107):**
 
   ```lm2
-  db\sql\sqlite3\vtab_rhs_value(arg1 := input_arg1; arg2 := input_arg2; ppVal := input_ppVal)
+  db\sql\sqlite3\vtab_rhs_value(input_arg1 input_arg2 input_ppVal)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2096,10 +2160,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * CAPI3REF: Add a blob to a changegroup * * This function is similar to sqlite3changegroup_change_int64(). It configures * the currently accumulated change with a blob value instead of a 64-bit * integer. Parameter pVal points to a buffer containing the blob. Parameter * nVal is the size of the blob in bytes.
 
-  **Call shape:**
+  **Call shape [`sqlite3changegroup_change_blob`](../../docs/core_catalog/bindings/db.lm2#L22537):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changegroup_change_blob(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; pVal := input_pVal; nVal := input_nVal)
+  db\sql\sqlite3\sqlite3changegroup_change_blob(input_arg1 input_arg2 input_arg3 input_pVal input_nVal)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2112,10 +2176,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * CAPI3REF: Apply A Changeset To A Database * * Apply a changeset or patchset to a database. These functions attempt to * update the "main" database attached to handle db with the changes found in * the changeset passed via the second and third arguments. * * All changes made by these functions are enclosed in a savepoint transaction. * If any other error (aside from a constraint failure when attempting to * write to the target database) occurs, then the savepoint transaction is * rolled back, restoring the target database to its original state, and an * SQLite error code returned. Additionally, starting with version 3.51.0, * an error code and error message that may be accessed using the * [sqlite3_errcode()] and [sqlite3_errmsg()] APIs are left in the database * handle. * * The fourth argument (xFilter) passed to these functions is the "filter * callback". This may be passed NULL, in which case all changes in the * changeset are applied to the database. For sqlite3changeset_apply() and * sqlite3_changeset_apply_v2(), if it is not NULL, then it is invoked once * for each table affected by at least one change in the changeset. In this * case the table name is passed as the second argument, and a copy of * the context pointer passed as the sixth argument to apply() or apply_v2() * as the first. If the "filter callback" returns zero, then no attempt is * made to apply any changes to the table. Otherwise, if the return value is * non-zero, all changes related to the table are attempted. * * For sqlite3_changeset_apply_v3(), the xFilter callback is invoked once * per change. The second argument in this case is an sqlite3_changeset_iter * that may be queried using the usual APIs for the details of the current * change. If the "filter callback" returns zero in this case, then no attempt * is made to apply the current change. If it returns non-zero, the change * is applied. * * For each table that is not excluded by the filter callback, this function * tests that the target database contains a compatible table. A table is * considered compatible if all of the following are true: * * <ul> * <li> The table has the same name as the name recorded in the * changeset, and * <li> The table has at least as many columns as recorded in the * changeset, and * <li> The table has primary key columns in the same position as * recorded in the changeset. * </ul> * * If there is no compatible table, it is not an error, but none of the * changes associated with the table are applied. A warning message is issued * via the sqlite3_log() mechanism with the error code SQLITE_SCHEMA. At most * one such warning is issued for each table in the changeset. * * For each change for which there is a compatible table, an attempt is made * to modify the table contents according to each UPDATE, INSERT or DELETE * change that is not excluded by a filter callback. If a change cannot be * applied cleanly, the conflict handler function passed as the fifth argument * to sqlite3changeset_apply() may be invoked. A description of exactly when * the conflict handler is invoked for each type of change is below. * * Unlike the xFilter argument, xConflict may not be passed NULL. The results * of passing anything other than a valid function pointer as the xConflict * argument are undefined. * * Each time the conflict handler function is invoked, it must return one * of [SQLITE_CHANGESET_OMIT], [SQLITE_CHANGESET_ABORT] or * [SQLITE_CHANGESET_REPLACE]. SQLITE_CHANGESET_REPLACE may only be returned * if the second argument passed to the conflict handler is either * SQLITE_CHANGESET_DATA or SQLITE_CHANGESET_CONFLICT. If the conflict-handler * returns an illegal value, any changes already made are rolled back and * the call to sqlite3changeset_apply() returns SQLITE_MISUSE. Different * actions are taken by sqlite3changeset_apply() depending on the value * returned by each invocation of the conflict-handler function. Refer to * the documentation for the three * [SQLITE_CHANGESET_OMIT|available return values] for details. * * <dl> * <dt>DELETE Changes<dd> * For each DELETE change, the function checks if the target database * contains a row with the same primary key value (or values) as the * original row values stored in the changeset. If it does, and the values * stored in all non-primary key columns also match the values stored in * the changeset the row is deleted from the target database. * * If a row with matching primary key values is found, but one or more of * the non-primary key fields contains a value different from the original * row value stored in the changeset, the conflict-handler function is * invoked with [SQLITE_CHANGESET_DATA] as the second argument. If the * database table has more columns than are recorded in the changeset, * only the values of those non-primary key fields are compared against * the current database contents - any trailing database table columns * are ignored. * * If no row with matching primary key values is found in the database, * the conflict-handler function is invoked with [SQLITE_CHANGESET_NOTFOUND] * passed as the second argument. * * If the DELETE operation is attempted, but SQLite returns SQLITE_CONSTRAINT * (which can only happen if a foreign key constraint is violated), the * conflict-handler function is invoked with [SQLITE_CHANGESET_CONSTRAINT] * passed as the second argument. This includes the case where the DELETE * operation is attempted because an earlier call to the conflict handler * function returned [SQLITE_CHANGESET_REPLACE]. * * <dt>INSERT Changes<dd> * For each INSERT change, an attempt is made to insert the new row into * the database. If the changeset row contains fewer fields than the * database table, the trailing fields are populated with their default * values. * * If the attempt to insert the row fails because the database already * contains a row with the same primary key values, the conflict handler * function is invoked with the second argument set to * [SQLITE_CHANGESET_CONFLICT]. * * If the attempt to insert the row fails because of some other constraint * violation (e.g. NOT NULL or UNIQUE), the conflict handler function is * invoked with the second argument set to [SQLITE_CHANGESET_CONSTRAINT]. * This includes the case where the INSERT operation is re-attempted because * an earlier call to the conflict handler function returned * [SQLITE_CHANGESET_REPLACE]. * * <dt>UPDATE Changes<dd> * For each UPDATE change, the function checks if the target database * contains a row with the same primary key value (or values) as the * original row values stored in the changeset. If it does, and the values * stored in all modified non-primary key columns also match the values * stored in the changeset the row is updated within the target database. * * If a row with matching primary key values is found, but one or more of * the modified non-primary key fields contains a value different from an * original row value stored in the changeset, the conflict-handler function * is invoked with [SQLITE_CHANGESET_DATA] as the second argument. Since * UPDATE changes only contain values for non-primary key fields that are * to be modified, only those fields need to match the original values to * avoid the SQLITE_CHANGESET_DATA conflict-handler callback. * * If no row with matching primary key values is found in the database, * the conflict-handler function is invoked with [SQLITE_CHANGESET_NOTFOUND] * passed as the second argument. * * If the UPDATE operation is attempted, but SQLite returns * SQLITE_CONSTRAINT, the conflict-handler function is invoked with * [SQLITE_CHANGESET_CONSTRAINT] passed as the second argument. * This includes the case where the UPDATE operation is attempted after * an earlier call to the conflict handler function returned * [SQLITE_CHANGESET_REPLACE]. * </dl> * * It is safe to execute SQL statements, including those that write to the * table that the callback related to, from within the xConflict callback. * This can be used to further customize the application's conflict * resolution strategy. * * If the output parameters (ppRebase) and (pnRebase) are non-NULL and * the input is a changeset (not a patchset), then sqlite3changeset_apply_v2() * may set (*ppRebase) to point to a "rebase" that may be used with the * sqlite3_rebaser APIs buffer before returning. In this case (*pnRebase) * is set to the size of the buffer in bytes. It is the responsibility of the * caller to eventually free any such buffer using sqlite3_free(). The buffer * is only allocated and populated if one or more conflicts were encountered * while applying the patchset. See comments surrounding the sqlite3_rebaser * APIs for further details. * * The behavior of sqlite3changeset_apply_v2() and its streaming equivalent * may be modified by passing a combination of * [SQLITE_CHANGESETAPPLY_NOSAVEPOINT | supported flags] as the 9th parameter. * * Note that the sqlite3changeset_apply_v2() API is still experimental * and therefore subject to change.
 
-  **Call shape:**
+  **Call shape [`sqlite3changeset_apply`](../../docs/core_catalog/bindings/db.lm2#L23276):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_apply(db := input_db; nChangeset := input_nChangeset; pChangeset := input_pChangeset; xFilter := input_xFilter; xConflict := input_xConflict; pCtx := input_pCtx)
+  db\sql\sqlite3\sqlite3changeset_apply(input_db input_nChangeset input_pChangeset input_xFilter input_xConflict input_pCtx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2128,10 +2192,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * CAPI3REF: Streaming Versions of API functions. * * The six streaming API xxx_strm() functions serve similar purposes to the * corresponding non-streaming API functions: * * <table border=1 style="margin-left:8ex;margin-right:8ex"> * <tr><th>Streaming function<th>Non-streaming equivalent</th> * <tr><td>sqlite3changeset_apply_strm<td>[sqlite3changeset_apply] * <tr><td>sqlite3changeset_apply_strm_v2<td>[sqlite3changeset_apply_v2] * <tr><td>sqlite3changeset_concat_strm<td>[sqlite3changeset_concat] * <tr><td>sqlite3changeset_invert_strm<td>[sqlite3changeset_invert] * <tr><td>sqlite3changeset_start_strm<td>[sqlite3changeset_start] * <tr><td>sqlite3session_changeset_strm<td>[sqlite3session_changeset] * <tr><td>sqlite3session_patchset_strm<td>[sqlite3session_patchset] * </table> * * Non-streaming functions that accept changesets (or patchsets) as input * require that the entire changeset be stored in a single buffer in memory. * Similarly, those that return a changeset or patchset do so by returning * a pointer to a single large buffer allocated using sqlite3_malloc(). * Normally this is convenient. However, if an application running in a * low-memory environment is required to handle very large changesets, the * large contiguous memory allocations required can become onerous. * * In order to avoid this problem, instead of a single large buffer, input * is passed to a streaming API functions by way of a callback function that * the sessions module invokes to incrementally request input data as it is * required. In all cases, a pair of API function parameters such as * * * int nChangeset, * void *pChangeset, * * * Is replaced by: * * * int (*xInput)(void *pIn, void *pData, int *pnData), * void *pIn, * * * Each time the xInput callback is invoked by the sessions module, the first * argument passed is a copy of the supplied pIn context pointer. The second * argument, pData, points to a buffer (*pnData) bytes in size. Assuming no * error occurs the xInput method should copy up to (*pnData) bytes of data * into the buffer and set (*pnData) to the actual number of bytes copied * before returning SQLITE_OK. If the input is completely exhausted, (*pnData) * should be set to zero to indicate this. Or, if an error occurs, an SQLite * error code should be returned. In all cases, if an xInput callback returns * an error, all processing is abandoned and the streaming API function * returns a copy of the error code to the caller. * * In the case of sqlite3changeset_start_strm(), the xInput callback may be * invoked by the sessions module at any point during the lifetime of the * iterator. If such an xInput callback returns an error, the iterator enters * an error state, whereby all subsequent calls to iterator functions * immediately fail with the same error code as returned by xInput. * * Similarly, streaming API functions that return changesets (or patchsets) * return them in chunks by way of a callback function instead of via a * pointer to a single large buffer. In this case, a pair of parameters such * as: * * * int *pnChangeset, * void **ppChangeset, * * * Is replaced by: * * * int (*xOutput)(void *pOut, const void *pData, int nData), * void *pOut * * * The xOutput callback is invoked zero or more times to return data to * the application. The first parameter passed to each call is a copy of the * pOut pointer supplied by the application. The second parameter, pData, * points to a buffer nData bytes in size containing the chunk of output * data being returned. If the xOutput callback successfully processes the * supplied data, it should return SQLITE_OK to indicate success. Otherwise, * it should return some other SQLite error code. In this case processing * is immediately abandoned and the streaming API function returns a copy * of the xOutput error code to the application. * * The sessions module never invokes an xOutput callback with the third * parameter set to a value less than or equal to zero. Other than this, * no guarantees are made as to the size of the chunks of data returned.
 
-  **Call shape:**
+  **Call shape [`sqlite3changeset_apply_strm`](../../docs/core_catalog/bindings/db.lm2#L21451):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_apply_strm(db := input_db; xInput := input_xInput; pIn := input_pIn; xFilter := input_xFilter; xConflict := input_xConflict; pCtx := input_pCtx)
+  db\sql\sqlite3\sqlite3changeset_apply_strm(input_db input_xInput input_pIn input_xFilter input_xConflict input_pCtx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2142,57 +2206,57 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\sqlite3changeset_apply_v2`](../../docs/core_catalog/bindings/db.lm2#L23302)
 
-  **Call shape:**
+  **Call shape [`sqlite3changeset_apply_v2`](../../docs/core_catalog/bindings/db.lm2#L23302):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_apply_v2(db := input_db; nChangeset := input_nChangeset; pChangeset := input_pChangeset; xFilter := input_xFilter; xConflict := input_xConflict; pCtx := input_pCtx; ppRebase := input_ppRebase; pnRebase := input_pnRebase; flags := input_flags)
+  db\sql\sqlite3\sqlite3changeset_apply_v2(input_db input_nChangeset input_pChangeset input_xFilter input_xConflict input_pCtx input_ppRebase input_pnRebase input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [sqlite3.h:12882](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12882)
+  Source: [sqlite3.h:12882](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12882) · [sqlite3.c:13204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13204)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_9715fb4863f9bb44).
 
 - [`db\sql\sqlite3changeset_apply_v2_strm`](../../docs/core_catalog/bindings/db.lm2#L21503)
 
-  **Call shape:**
+  **Call shape [`sqlite3changeset_apply_v2_strm`](../../docs/core_catalog/bindings/db.lm2#L21503):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_apply_v2_strm(db := input_db; xInput := input_xInput; pIn := input_pIn; xFilter := input_xFilter; xConflict := input_xConflict; pCtx := input_pCtx; ppRebase := input_ppRebase; pnRebase := input_pnRebase; flags := input_flags)
+  db\sql\sqlite3\sqlite3changeset_apply_v2_strm(input_db input_xInput input_pIn input_xFilter input_xConflict input_pCtx input_ppRebase input_pnRebase input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [sqlite3.h:13330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13330)
+  Source: [sqlite3.h:13330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13330) · [sqlite3.c:13652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13652)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_b9b94555b853dfc4).
 
 - [`db\sql\sqlite3changeset_apply_v3`](../../docs/core_catalog/bindings/db.lm2#L23328)
 
-  **Call shape:**
+  **Call shape [`sqlite3changeset_apply_v3`](../../docs/core_catalog/bindings/db.lm2#L23328):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_apply_v3(db := input_db; nChangeset := input_nChangeset; pChangeset := input_pChangeset; xFilter := input_xFilter; xConflict := input_xConflict; pCtx := input_pCtx; ppRebase := input_ppRebase; pnRebase := input_pnRebase; flags := input_flags)
+  db\sql\sqlite3\sqlite3changeset_apply_v3(input_db input_nChangeset input_pChangeset input_xFilter input_xConflict input_pCtx input_ppRebase input_pnRebase input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [sqlite3.h:12899](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12899)
+  Source: [sqlite3.h:12899](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12899) · [sqlite3.c:13221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13221)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_72c0973cb270bed6).
 
 - [`db\sql\sqlite3changeset_apply_v3_strm`](../../docs/core_catalog/bindings/db.lm2#L21477)
 
-  **Call shape:**
+  **Call shape [`sqlite3changeset_apply_v3_strm`](../../docs/core_catalog/bindings/db.lm2#L21477):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_apply_v3_strm(db := input_db; xInput := input_xInput; pIn := input_pIn; xFilter := input_xFilter; xConflict := input_xConflict; pCtx := input_pCtx; ppRebase := input_ppRebase; pnRebase := input_pnRebase; flags := input_flags)
+  db\sql\sqlite3\sqlite3changeset_apply_v3_strm(input_db input_xInput input_pIn input_xFilter input_xConflict input_pCtx input_ppRebase input_pnRebase input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [sqlite3.h:13347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13347)
+  Source: [sqlite3.h:13347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13347) · [sqlite3.c:13669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13669)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_595edb9f3f6503cf).
 
@@ -2200,10 +2264,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * CAPI3REF: Concatenate Two Changeset Objects * * This function is used to concatenate two changesets, A and B, into a * single changeset. The result is a changeset equivalent to applying * changeset A followed by changeset B. * * This function combines the two input changesets using an * sqlite3_changegroup object. Calling it produces similar results as the * following code fragment: * * * sqlite3_changegroup *pGrp; * rc = sqlite3_changegroup_new(&pGrp); * if( rc==SQLITE_OK ) rc = sqlite3changegroup_add(pGrp, nA, pA); * if( rc==SQLITE_OK ) rc = sqlite3changegroup_add(pGrp, nB, pB); * if( rc==SQLITE_OK ){ * rc = sqlite3changegroup_output(pGrp, pnOut, ppOut); * }else{ * *ppOut = 0; * *pnOut = 0; * } * * * Refer to the sqlite3_changegroup documentation below for details.
 
-  **Call shape:**
+  **Call shape [`sqlite3changeset_concat`](../../docs/core_catalog/bindings/db.lm2#L21224):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_concat(nA := input_nA; pA := input_pA; nB := input_nB; pB := input_pB; pnOut := input_pnOut; ppOut := input_ppOut)
+  db\sql\sqlite3\sqlite3changeset_concat(input_nA input_pA input_nB input_pB input_pnOut input_ppOut)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2216,10 +2280,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * Streaming version of sqlite3changeset_concat().
 
-  **Call shape:**
+  **Call shape [`sqlite3changeset_concat_strm`](../../docs/core_catalog/bindings/db.lm2#L20889):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_concat_strm(xInputA := input_xInputA; pInA := input_pInA; xInputB := input_xInputB; pInB := input_pInB; xOutput := input_xOutput; pOut := input_pOut)
+  db\sql\sqlite3\sqlite3changeset_concat_strm(input_xInputA input_pInA input_xInputB input_pInB input_xOutput input_pOut)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2232,10 +2296,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * CAPI3REF: Obtain Conflicting Row Values From A Changeset Iterator * METHOD: sqlite3_changeset_iter * * This function should only be used with iterator objects passed to a * conflict-handler callback by [sqlite3changeset_apply()] with either * [SQLITE_CHANGESET_DATA] or [SQLITE_CHANGESET_CONFLICT]. If this function * is called on any other iterator, [SQLITE_MISUSE] is returned and *ppValue * is set to NULL. * * Argument iVal must be greater than or equal to 0, and less than the number * of columns in the table affected by the current change. Otherwise, * [SQLITE_RANGE] is returned and *ppValue is set to NULL. * * If successful, this function sets *ppValue to point to a protected * sqlite3_value object containing the iVal'th value from the * "conflicting row" associated with the current conflict-handler callback * and returns SQLITE_OK. * * If some other error occurs (e.g. an OOM condition), an SQLite error code * is returned and *ppValue is set to NULL.
 
-  **Call shape:**
+  **Call shape [`sqlite3changeset_conflict`](../../docs/core_catalog/bindings/db.lm2#L22736):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_conflict(pIter := input_pIter; iVal := input_iVal; ppValue := input_ppValue)
+  db\sql\sqlite3\sqlite3changeset_conflict(input_pIter input_iVal input_ppValue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2248,10 +2312,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * CAPI3REF: Finalize A Changeset Iterator * METHOD: sqlite3_changeset_iter * * This function is used to finalize an iterator allocated with * [sqlite3changeset_start()]. * * This function should only be called on iterators created using the * [sqlite3changeset_start()] function. If an application calls this * function with an iterator passed to a conflict-handler by * [sqlite3changeset_apply()], [SQLITE_MISUSE] is immediately returned and the * call has no effect. * * If an error was encountered within a call to an sqlite3changeset_xxx() * function (for example an [SQLITE_CORRUPT] in [sqlite3changeset_next()] or an * [SQLITE_NOMEM] in [sqlite3changeset_new()]) then an error code corresponding * to that error is returned by this function. Otherwise, SQLITE_OK is * returned. This is to allow the following pattern (pseudo-code): * * * sqlite3changeset_start(); * while( SQLITE_ROW==sqlite3changeset_next() ){ * // Do something with change. * } * rc = sqlite3changeset_finalize(); * if( rc!=SQLITE_OK ){ * // An error has occurred * } *
 
-  **Call shape:**
+  **Call shape [`sqlite3changeset_finalize`](../../docs/core_catalog/bindings/db.lm2#L24806):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_finalize(pIter := input_pIter)
+  db\sql\sqlite3\sqlite3changeset_finalize(input_pIter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2264,10 +2328,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * CAPI3REF: Determine The Number Of Foreign Key Constraint Violations * METHOD: sqlite3_changeset_iter * * This function may only be called with an iterator passed to an * SQLITE_CHANGESET_FOREIGN_KEY conflict handler callback. In this case * it sets the output variable to the total number of known foreign key * violations in the destination database and returns SQLITE_OK. * * In all other cases this function returns SQLITE_MISUSE.
 
-  **Call shape:**
+  **Call shape [`sqlite3changeset_fk_conflicts`](../../docs/core_catalog/bindings/db.lm2#L22774):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_fk_conflicts(pIter := input_pIter; pnOut := input_pnOut)
+  db\sql\sqlite3\sqlite3changeset_fk_conflicts(input_pIter input_pnOut)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2280,10 +2344,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * CAPI3REF: Invert A Changeset * * This function is used to "invert" a changeset object. Applying an inverted * changeset to a database reverses the effects of applying the uninverted * changeset. Specifically: * * <ul> * <li> Each DELETE change is changed to an INSERT, and * <li> Each INSERT change is changed to a DELETE, and * <li> For each UPDATE change, the old.* and new.* values are exchanged. * </ul> * * This function does not change the order in which changes appear within * the changeset. It merely reverses the sense of each individual change. * * If successful, a pointer to a buffer containing the inverted changeset * is stored in *ppOut, the size of the same buffer is stored in *pnOut, and * SQLITE_OK is returned. If an error occurs, both *pnOut and *ppOut are * zeroed and an SQLite error code returned. * * It is the responsibility of the caller to eventually call sqlite3_free() * on the *ppOut pointer to free the buffer allocation following a successful * call to this function. * * WARNING/TODO: This function currently assumes that the input is a valid * changeset. If it is not, the results are undefined.
 
-  **Call shape:**
+  **Call shape [`sqlite3changeset_invert`](../../docs/core_catalog/bindings/db.lm2#L21171):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_invert(nIn := input_nIn; pIn := input_pIn; pnOut := input_pnOut; ppOut := input_ppOut)
+  db\sql\sqlite3\sqlite3changeset_invert(input_nIn input_pIn input_pnOut input_ppOut)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2296,10 +2360,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * Streaming version of sqlite3changeset_invert().
 
-  **Call shape:**
+  **Call shape [`sqlite3changeset_invert_strm`](../../docs/core_catalog/bindings/db.lm2#L20906):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_invert_strm(xInput := input_xInput; pIn := input_pIn; xOutput := input_xOutput; pOut := input_pOut)
+  db\sql\sqlite3\sqlite3changeset_invert_strm(input_xInput input_pIn input_xOutput input_pOut)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2312,10 +2376,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * CAPI3REF: Obtain new.* Values From A Changeset Iterator * METHOD: sqlite3_changeset_iter * * The pIter argument passed to this function may either be an iterator * passed to a conflict-handler by [sqlite3changeset_apply()], or an iterator * created by [sqlite3changeset_start()]. In the latter case, the most recent * call to [sqlite3changeset_next()] must have returned SQLITE_ROW. * Furthermore, it may only be called if the type of change that the iterator * currently points to is either [SQLITE_UPDATE] or [SQLITE_INSERT]. Otherwise, * this function returns [SQLITE_MISUSE] and sets *ppValue to NULL. * * Argument iVal must be greater than or equal to 0, and less than the number * of columns in the table affected by the current change. Otherwise, * [SQLITE_RANGE] is returned and *ppValue is set to NULL. * * If successful, this function sets *ppValue to point to a protected * sqlite3_value object containing the iVal'th value from the vector of * new row values stored as part of the UPDATE or INSERT change and * returns SQLITE_OK. If the change is an UPDATE and does not include * a new value for the requested column, *ppValue is set to NULL and * SQLITE_OK returned. The name of the function comes from the fact that * this is similar to the "new.*" columns available to update or delete * triggers. * * If some other error occurs (e.g. an OOM condition), an SQLite error code * is returned and *ppValue is set to NULL.
 
-  **Call shape:**
+  **Call shape [`sqlite3changeset_new`](../../docs/core_catalog/bindings/db.lm2#L22747):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_new(pIter := input_pIter; iVal := input_iVal; ppValue := input_ppValue)
+  db\sql\sqlite3\sqlite3changeset_new(input_pIter input_iVal input_ppValue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2328,10 +2392,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * CAPI3REF: Advance A Changeset Iterator * METHOD: sqlite3_changeset_iter * * This function may only be used with iterators created by the function * [sqlite3changeset_start()]. If it is called on an iterator passed to * a conflict-handler callback by [sqlite3changeset_apply()], SQLITE_MISUSE * is returned and the call has no effect. * * Immediately after an iterator is created by sqlite3changeset_start(), it * does not point to any change in the changeset. Assuming the changeset * is not empty, the first call to this function advances the iterator to * point to the first change in the changeset. Each subsequent call advances * the iterator to point to the next change in the changeset (if any). If * no error occurs and the iterator points to a valid change after a call * to sqlite3changeset_next() has advanced it, SQLITE_ROW is returned. * Otherwise, if all changes in the changeset have already been visited, * SQLITE_DONE is returned. * * If an error occurs, an SQLite error code is returned. Possible error * codes include SQLITE_CORRUPT (if the changeset buffer is corrupt) or * SQLITE_NOMEM.
 
-  **Call shape:**
+  **Call shape [`sqlite3changeset_next`](../../docs/core_catalog/bindings/db.lm2#L24815):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_next(pIter := input_pIter)
+  db\sql\sqlite3\sqlite3changeset_next(input_pIter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2344,10 +2408,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * CAPI3REF: Obtain old.* Values From A Changeset Iterator * METHOD: sqlite3_changeset_iter * * The pIter argument passed to this function may either be an iterator * passed to a conflict-handler by [sqlite3changeset_apply()], or an iterator * created by [sqlite3changeset_start()]. In the latter case, the most recent * call to [sqlite3changeset_next()] must have returned SQLITE_ROW. * Furthermore, it may only be called if the type of change that the iterator * currently points to is either [SQLITE_DELETE] or [SQLITE_UPDATE]. Otherwise, * this function returns [SQLITE_MISUSE] and sets *ppValue to NULL. * * Argument iVal must be greater than or equal to 0, and less than the number * of columns in the table affected by the current change. Otherwise, * [SQLITE_RANGE] is returned and *ppValue is set to NULL. * * If successful, this function sets *ppValue to point to a protected * sqlite3_value object containing the iVal'th value from the vector of * original row values stored as part of the UPDATE or DELETE change and * returns SQLITE_OK. The name of the function comes from the fact that this * is similar to the "old.*" columns available to update or delete triggers. * * If some other error occurs (e.g. an OOM condition), an SQLite error code * is returned and *ppValue is set to NULL.
 
-  **Call shape:**
+  **Call shape [`sqlite3changeset_old`](../../docs/core_catalog/bindings/db.lm2#L22758):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_old(pIter := input_pIter; iVal := input_iVal; ppValue := input_ppValue)
+  db\sql\sqlite3\sqlite3changeset_old(input_pIter input_iVal input_ppValue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2360,10 +2424,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * CAPI3REF: Obtain The Current Operation From A Changeset Iterator * METHOD: sqlite3_changeset_iter * * The pIter argument passed to this function may either be an iterator * passed to a conflict-handler by [sqlite3changeset_apply()], or an iterator * created by [sqlite3changeset_start()]. In the latter case, the most recent * call to [sqlite3changeset_next()] must have returned [SQLITE_ROW]. If this * is not the case, this function returns [SQLITE_MISUSE]. * * Arguments pOp, pnCol and pzTab may not be NULL. Upon return, three * outputs are set through these pointers: * * *pOp is set to one of [SQLITE_INSERT], [SQLITE_DELETE] or [SQLITE_UPDATE], * depending on the type of change that the iterator currently points to; * * *pnCol is set to the number of columns in the table affected by the change; and * * *pzTab is set to point to a nul-terminated utf-8 encoded string containing * the name of the table affected by the current change. The buffer remains * valid until either sqlite3changeset_next() is called on the iterator * or until the conflict-handler function returns. * * If pbIndirect is not NULL, then *pbIndirect is set to true (1) if the change * is an indirect change, or false (0) otherwise. See the documentation for * [sqlite3session_indirect()] for a description of direct and indirect * changes. * * If no error occurs, SQLITE_OK is returned. If an error does occur, an * SQLite error code is returned. The values of the output variables may not * be trusted in this case.
 
-  **Call shape:**
+  **Call shape [`sqlite3changeset_op`](../../docs/core_catalog/bindings/db.lm2#L22701):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_op(pIter := input_pIter; pzTab := input_pzTab; pnCol := input_pnCol; pOp := input_pOp; pbIndirect := input_pbIndirect)
+  db\sql\sqlite3\sqlite3changeset_op(input_pIter input_pzTab input_pnCol input_pOp input_pbIndirect)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2376,10 +2440,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * CAPI3REF: Obtain The Primary Key Definition Of A Table * METHOD: sqlite3_changeset_iter * * For each modified table, a changeset includes the following: * * <ul> * <li> The number of columns in the table, and * <li> Which of those columns make up the tables PRIMARY KEY. * </ul> * * This function is used to find which columns comprise the PRIMARY KEY of * the table modified by the change that iterator pIter currently points to. * If successful, *pabPK is set to point to an array of nCol entries, where * nCol is the number of columns in the table. Elements of *pabPK are set to * 0x01 if the corresponding column is part of the tables primary key, or * 0x00 if it is not. * * If argument pnCol is not NULL, then *pnCol is set to the number of columns * in the table. * * If this function is called when the iterator does not point to a valid * entry, SQLITE_MISUSE is returned and the output variables zeroed. Otherwise, * SQLITE_OK is returned and the output variables populated as described * above.
 
-  **Call shape:**
+  **Call shape [`sqlite3changeset_pk`](../../docs/core_catalog/bindings/db.lm2#L22718):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_pk(pIter := input_pIter; pabPK := input_pabPK; pnCol := input_pnCol)
+  db\sql\sqlite3\sqlite3changeset_pk(input_pIter input_pabPK input_pnCol)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2392,10 +2456,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * CAPI3REF: Create An Iterator To Traverse A Changeset * CONSTRUCTOR: sqlite3_changeset_iter * * Create an iterator used to iterate through the contents of a changeset. * If successful, *pp is set to point to the iterator handle and SQLITE_OK * is returned. Otherwise, if an error occurs, *pp is set to zero and an * SQLite error code is returned. * * The following functions can be used to advance and query a changeset * iterator created by this function: * * <ul> * <li> [sqlite3changeset_next()] * <li> [sqlite3changeset_op()] * <li> [sqlite3changeset_new()] * <li> [sqlite3changeset_old()] * </ul> * * It is the responsibility of the caller to eventually destroy the iterator * by passing it to [sqlite3changeset_finalize()]. The buffer containing the * changeset (pChangeset) must remain valid until after the iterator is * destroyed. * * Assuming the changeset blob was created by one of the * [sqlite3session_changeset()], [sqlite3changeset_concat()] or * [sqlite3changeset_invert()] functions, all changes within the changeset * that apply to a single table are grouped together. This means that when * an application iterates through a changeset using an iterator created by * this function, all changes that relate to a single table are visited * consecutively. There is no chance that the iterator will visit a change * the applies to table X, then one for table Y, and then later on visit * another change for table X. * * The behavior of sqlite3changeset_start_v2() and its streaming equivalent * may be modified by passing a combination of * [SQLITE_CHANGESETSTART_INVERT | supported flags] as the 4th parameter. * * Note that the sqlite3changeset_start_v2() API is still experimental * and therefore subject to change.
 
-  **Call shape:**
+  **Call shape [`sqlite3changeset_start`](../../docs/core_catalog/bindings/db.lm2#L24379):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_start(pp := input_pp; nChangeset := input_nChangeset; pChangeset := input_pChangeset)
+  db\sql\sqlite3\sqlite3changeset_start(input_pp input_nChangeset input_pChangeset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2406,43 +2470,43 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
 - [`db\sql\sqlite3changeset_start_strm`](../../docs/core_catalog/bindings/db.lm2#L24345)
 
-  **Call shape:**
+  **Call shape [`sqlite3changeset_start_strm`](../../docs/core_catalog/bindings/db.lm2#L24345):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_start_strm(pp := input_pp; xInput := input_xInput; pIn := input_pIn)
+  db\sql\sqlite3\sqlite3changeset_start_strm(input_pp input_xInput input_pIn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [sqlite3.h:13378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13378)
+  Source: [sqlite3.h:13378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13378) · [sqlite3.c:238509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L238509)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_74ecb37d53d2478e).
 
 - [`db\sql\sqlite3changeset_start_v2`](../../docs/core_catalog/bindings/db.lm2#L24395)
 
-  **Call shape:**
+  **Call shape [`sqlite3changeset_start_v2`](../../docs/core_catalog/bindings/db.lm2#L24395):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_start_v2(pp := input_pp; nChangeset := input_nChangeset; pChangeset := input_pChangeset; flags := input_flags)
+  db\sql\sqlite3\sqlite3changeset_start_v2(input_pp input_nChangeset input_pChangeset input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [sqlite3.h:12147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12147)
+  Source: [sqlite3.h:12147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12147) · [sqlite3.c:12472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12472)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_7beb97cc4d50636a).
 
 - [`db\sql\sqlite3changeset_start_v2_strm`](../../docs/core_catalog/bindings/db.lm2#L24361)
 
-  **Call shape:**
+  **Call shape [`sqlite3changeset_start_v2_strm`](../../docs/core_catalog/bindings/db.lm2#L24361):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_start_v2_strm(pp := input_pp; xInput := input_xInput; pIn := input_pIn; flags := input_flags)
+  db\sql\sqlite3\sqlite3changeset_start_v2_strm(input_pp input_xInput input_pIn input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [sqlite3.h:13383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13383)
+  Source: [sqlite3.h:13383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13383) · [sqlite3.c:238516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L238516)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_59fcfe3a3f1a6abd).
 
@@ -2450,10 +2514,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * CAPI3REF: Generate A Changeset From A Session Object * METHOD: sqlite3_session * * Obtain a changeset containing changes to the tables attached to the * session object passed as the first argument. If successful, * set *ppChangeset to point to a buffer containing the changeset * and *pnChangeset to the size of the changeset in bytes before returning * SQLITE_OK. If an error occurs, set both *ppChangeset and *pnChangeset to * zero and return an SQLite error code. * * A changeset consists of zero or more INSERT, UPDATE and/or DELETE changes, * each representing a change to a single row of an attached table. An INSERT * change contains the values of each field of a new database row. A DELETE * contains the original values of each field of a deleted database row. An * UPDATE change contains the original values of each field of an updated * database row along with the updated values for each updated non-primary-key * column. It is not possible for an UPDATE change to represent a change that * modifies the values of primary key columns. If such a change is made, it * is represented in a changeset as a DELETE followed by an INSERT. * * Changes are not recorded for rows that have NULL values stored in one or * more of their PRIMARY KEY columns. If such a row is inserted or deleted, * no corresponding change is present in the changesets returned by this * function. If an existing row with one or more NULL values stored in * PRIMARY KEY columns is updated so that all PRIMARY KEY columns are non-NULL, * only an INSERT is appears in the changeset. Similarly, if an existing row * with non-NULL PRIMARY KEY values is updated so that one or more of its * PRIMARY KEY columns are set to NULL, the resulting changeset contains a * DELETE change only. * * The contents of a changeset may be traversed using an iterator created * using the [sqlite3changeset_start()] API. A changeset may be applied to * a database with a compatible schema using the [sqlite3changeset_apply()] * API. * * Within a changeset generated by this function, all changes related to a * single table are grouped together. In other words, when iterating through * a changeset or when applying a changeset to a database, all changes related * to a single table are processed before moving on to the next table. Tables * are sorted in the same order in which they were attached (or auto-attached) * to the sqlite3_session object. The order in which the changes related to * a single table are stored is undefined. * * Following a successful call to this function, it is the responsibility of * the caller to eventually free the buffer that *ppChangeset points to using * [sqlite3_free()]. * * <h3>Changeset Generation</h3> * * Once a table has been attached to a session object, the session object * records the primary key values of all new rows inserted into the table. * It also records the original primary key and other column values of any * deleted or updated rows. For each unique primary key value, data is only * recorded once - the first time a row with said primary key is inserted, * updated or deleted in the lifetime of the session. * * There is one exception to the previous paragraph: when a row is inserted, * updated or deleted, if one or more of its primary key columns contain a * NULL value, no record of the change is made. * * The session object therefore accumulates two types of records - those * that consist of primary key values only (created when the user inserts * a new record) and those that consist of the primary key values and the * original values of other table columns (created when the users deletes * or updates a record). * * When this function is called, the requested changeset is created using * both the accumulated records and the current contents of the database * file. Specifically: * * <ul> * <li> For each record generated by an insert, the database is queried * for a row with a matching primary key. If one is found, an INSERT * change is added to the changeset. If no such row is found, no change * is added to the changeset. * * <li> For each record generated by an update or delete, the database is * queried for a row with a matching primary key. If such a row is * found and one or more of the non-primary key fields have been * modified from their original values, an UPDATE change is added to * the changeset. Or, if no such row is found in the table, a DELETE * change is added to the changeset. If there is a row with a matching * primary key in the database, but all fields contain their original * values, no change is added to the changeset. * </ul> * * This means, amongst other things, that if a row is inserted and then later * deleted while a session object is active, neither the insert nor the delete * will be present in the changeset. Or if a row is deleted and then later a * row with the same primary key values inserted while a session object is * active, the resulting changeset will contain an UPDATE change instead of * a DELETE and an INSERT. * * When a session object is disabled (see the [sqlite3session_enable()] API), * it does not accumulate records when rows are inserted, updated or deleted. * This may appear to have some counter-intuitive effects if a single row * is written to more than once during a session. For example, if a row * is inserted while a session object is enabled, then later deleted while * the same session object is disabled, no INSERT record will appear in the * changeset, even though the delete took place while the session was disabled. * Or, if one field of a row is updated while a session is enabled, and * then another field of the same row is updated while the session is disabled, * the resulting changeset will contain an UPDATE change that updates both * fields.
 
-  **Call shape:**
+  **Call shape [`sqlite3session_changeset`](../../docs/core_catalog/bindings/db.lm2#L23640):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3session_changeset(pSession := input_pSession; pnChangeset := input_pnChangeset; ppChangeset := input_ppChangeset)
+  db\sql\sqlite3\sqlite3session_changeset(input_pSession input_pnChangeset input_ppChangeset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2466,10 +2530,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * CAPI3REF: Return An Upper-limit For The Size Of The Changeset * METHOD: sqlite3_session * * By default, this function always returns 0. For it to return * a useful result, the sqlite3_session object must have been configured * to enable this API using sqlite3session_object_config() with the * SQLITE_SESSION_OBJCONFIG_SIZE verb. * * When enabled, this function returns an upper limit, in bytes, for the size * of the changeset that might be produced if sqlite3session_changeset() were * called. The final changeset size might be equal to or smaller than the * size in bytes returned by this function.
 
-  **Call shape:**
+  **Call shape [`sqlite3session_changeset_size`](../../docs/core_catalog/bindings/db.lm2#L24970):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3session_changeset_size(pSession := input_pSession)
+  db\sql\sqlite3\sqlite3session_changeset_size(input_pSession)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2482,10 +2546,10 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   * Streaming version of sqlite3session_changeset().
 
-  **Call shape:**
+  **Call shape [`sqlite3session_changeset_strm`](../../docs/core_catalog/bindings/db.lm2#L23532):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3session_changeset_strm(pSession := input_pSession; xOutput := input_xOutput; pOut := input_pOut)
+  db\sql\sqlite3\sqlite3session_changeset_strm(input_pSession input_xOutput input_pOut)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

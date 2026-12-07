@@ -8,4 +8,4 @@ Example:
         if: length(left) != length(right)
             throw: SequenceSize()
         @: scores fuse(2 * left + right * right)
-        return: compress(scores; scores >= limit)
+        return: compress(scores, scores >= limit)

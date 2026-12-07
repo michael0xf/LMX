@@ -20,14 +20,14 @@ Trace:
         return: @
         open:
             throws: copy(@Trace\lib\code\throws)
-            lib\code(1; 2)
+            lib\code(1 2)
         return: Resource
     Action:
         @: resource
         return: int
         use:
             throws: copy(@Trace\lib\code\throws)
-            lib\code(2; 1)
+            lib\code(2 1)
         return: resource\value + resource\width
     Release:
         @: resource

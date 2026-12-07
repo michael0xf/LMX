@@ -4,14 +4,16 @@ Pinned source version: `snapshot 6f23cc0848d1`. License: MIT AND BSD-2-Clause AN
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_611d815c6d5a9e84"></a>
 ## `lmx_ea_abs`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `int` | Parameter of the source C declaration. |
+| `value` | `int` | — |
 
 ```c
 int lmx_ea_abs ( int value )
@@ -27,10 +29,10 @@ math\ea_libc\lmx_ea_abs(-17)
 
 Source-grounded example from the component help. Expected result: 17. Execution: NOT_RUN.
 
-**Call shape:**
+**Call shape [`lmx_ea_abs`](../math.lm2#L1388):**
 
 ```lm2
-math\ea_libc\lmx_ea_abs(value := input_value)
+math\ea_libc\lmx_ea_abs(input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -45,13 +47,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `const void *` | Parameter of the source C declaration. |
-| `base` | `const void *` | Parameter of the source C declaration. |
-| `count` | `size_t` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
-| `compare` | `int ( * ) ( const void * , const void * )` | Parameter of the source C declaration. |
+| `key` | `c.lmx_bundles_extra_ea_libc_readonly_void_977e1835b1` | — |
+| `base` | `c.lmx_bundles_extra_ea_libc_readonly_void_977e1835b1` | — |
+| `count` | `size_t` | — |
+| `size` | `size_t` | — |
+| `compare` | `c.lmx_bundles_extra_ea_libc_int_readonly_void_readonly_void_bdd57819e8` | — |
 
 ```c
 void * lmx_ea_bsearch ( const void * key , const void * base , size_t count , size_t size , int ( * compare ) ( const void * , const void * ) )
@@ -59,10 +61,10 @@ void * lmx_ea_bsearch ( const void * key , const void * base , size_t count , si
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`lmx_ea_bsearch`](../seq.lm2#L1945):**
 
 ```lm2
-seq\ea_libc\lmx_ea_bsearch(key := input_key; base := input_base; count := input_count; size := input_size; compare := input_compare)
+seq\ea_libc\lmx_ea_bsearch(input_key input_base input_count input_size input_compare)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -77,10 +79,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `count` | `size_t` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
+| `count` | `size_t` | — |
+| `size` | `size_t` | — |
 
 ```c
 void * lmx_ea_calloc ( size_t count , size_t size )
@@ -88,10 +90,10 @@ void * lmx_ea_calloc ( size_t count , size_t size )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`lmx_ea_calloc`](../os.lm2#L3685):**
 
 ```lm2
-os\memory\ea_libc\lmx_ea_calloc(count := input_count; size := input_size)
+os\memory\ea_libc\lmx_ea_calloc(input_count input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -106,10 +108,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `int` | Parameter of the source C declaration. |
-| `b` | `int` | Parameter of the source C declaration. |
+| `a` | `int` | — |
+| `b` | `int` | — |
 
 ```c
 div_t lmx_ea_div ( int a , int b )
@@ -117,10 +119,10 @@ div_t lmx_ea_div ( int a , int b )
 
 **Native result:** `div_t`.
 
-**Call shape:**
+**Call shape [`lmx_ea_div`](../math.lm2#L1379):**
 
 ```lm2
-math\ea_libc\lmx_ea_div(a := input_a; b := input_b)
+math\ea_libc\lmx_ea_div(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -135,9 +137,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `double` | Parameter of the source C declaration. |
+| `value` | `double` | — |
 
 ```c
 double lmx_ea_fabs ( double value )
@@ -145,10 +147,10 @@ double lmx_ea_fabs ( double value )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`lmx_ea_fabs`](../math.lm2#L1357):**
 
 ```lm2
-math\ea_libc\lmx_ea_fabs(value := input_value)
+math\ea_libc\lmx_ea_fabs(input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -163,9 +165,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `float` | Parameter of the source C declaration. |
+| `value` | `float` | — |
 
 ```c
 float lmx_ea_fabsf ( float value )
@@ -173,10 +175,10 @@ float lmx_ea_fabsf ( float value )
 
 **Native result:** `float`.
 
-**Call shape:**
+**Call shape [`lmx_ea_fabsf`](../math.lm2#L1367):**
 
 ```lm2
-math\ea_libc\lmx_ea_fabsf(value := input_value)
+math\ea_libc\lmx_ea_fabsf(input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -191,9 +193,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `int` | Parameter of the source C declaration. |
+| `value` | `int` | — |
 
 ```c
 int lmx_ea_fls ( int value )
@@ -201,10 +203,10 @@ int lmx_ea_fls ( int value )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_ea_fls`](../math.lm2#L1393):**
 
 ```lm2
-math\ea_libc\lmx_ea_fls(value := input_value)
+math\ea_libc\lmx_ea_fls(input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -219,9 +221,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `long` | Parameter of the source C declaration. |
+| `value` | `c.long` | — |
 
 ```c
 int lmx_ea_flsl ( long value )
@@ -229,10 +231,10 @@ int lmx_ea_flsl ( long value )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_ea_flsl`](../math.lm2#L1347):**
 
 ```lm2
-math\ea_libc\lmx_ea_flsl(value := input_value)
+math\ea_libc\lmx_ea_flsl(input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -247,9 +249,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `long long` | Parameter of the source C declaration. |
+| `value` | `c.lmx_bundles_extra_ea_libc_long_long_83c60dc631` | — |
 
 ```c
 int lmx_ea_flsll ( long long value )
@@ -257,10 +259,10 @@ int lmx_ea_flsll ( long long value )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_ea_flsll`](../math.lm2#L1317):**
 
 ```lm2
-math\ea_libc\lmx_ea_flsll(value := input_value)
+math\ea_libc\lmx_ea_flsll(input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -275,12 +277,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `base` | `void *` | Parameter of the source C declaration. |
-| `count` | `size_t` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
-| `compare` | `int ( * ) ( const void * , const void * )` | Parameter of the source C declaration. |
+| `base` | `@` | — |
+| `count` | `size_t` | — |
+| `size` | `size_t` | — |
+| `compare` | `c.lmx_bundles_extra_ea_libc_int_readonly_void_readonly_void_bdd57819e8` | — |
 
 ```c
 int lmx_ea_heapsort ( void * base , size_t count , size_t size , int ( * compare ) ( const void * , const void * ) )
@@ -288,10 +290,10 @@ int lmx_ea_heapsort ( void * base , size_t count , size_t size , int ( * compare
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_ea_heapsort`](../seq.lm2#L1961):**
 
 ```lm2
-seq\ea_libc\lmx_ea_heapsort(base := input_base; count := input_count; size := input_size; compare := input_compare)
+seq\ea_libc\lmx_ea_heapsort(input_base input_count input_size input_compare)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -306,13 +308,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `base` | `void *` | Parameter of the source C declaration. |
-| `count` | `size_t` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
-| `context` | `void *` | Parameter of the source C declaration. |
-| `compare` | `int ( * ) ( void * , const void * , const void * )` | Parameter of the source C declaration. |
+| `base` | `@` | — |
+| `count` | `size_t` | — |
+| `size` | `size_t` | — |
+| `context` | `@` | — |
+| `compare` | `c.lmx_bundles_extra_ea_libc_int_void_readonly_void_readonly_void_23ac475e4e` | — |
 
 ```c
 int lmx_ea_heapsort_r ( void * base , size_t count , size_t size , void * context , int ( * compare ) ( void * , const void * , const void * ) )
@@ -320,10 +322,10 @@ int lmx_ea_heapsort_r ( void * base , size_t count , size_t size , void * contex
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_ea_heapsort_r`](../seq.lm2#L1993):**
 
 ```lm2
-seq\ea_libc\lmx_ea_heapsort_r(base := input_base; count := input_count; size := input_size; context := input_context; compare := input_compare)
+seq\ea_libc\lmx_ea_heapsort_r(input_base input_count input_size input_context input_compare)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -338,9 +340,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `intmax_t` | Parameter of the source C declaration. |
+| `value` | `c.intmax_t` | — |
 
 ```c
 intmax_t lmx_ea_imaxabs ( intmax_t value )
@@ -348,10 +350,10 @@ intmax_t lmx_ea_imaxabs ( intmax_t value )
 
 **Native result:** `intmax_t`.
 
-**Call shape:**
+**Call shape [`lmx_ea_imaxabs`](../math.lm2#L1287):**
 
 ```lm2
-math\ea_libc\lmx_ea_imaxabs(value := input_value)
+math\ea_libc\lmx_ea_imaxabs(input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -366,10 +368,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `intmax_t` | Parameter of the source C declaration. |
-| `b` | `intmax_t` | Parameter of the source C declaration. |
+| `a` | `c.intmax_t` | — |
+| `b` | `c.intmax_t` | — |
 
 ```c
 imaxdiv_t lmx_ea_imaxdiv ( intmax_t a , intmax_t b )
@@ -377,10 +379,10 @@ imaxdiv_t lmx_ea_imaxdiv ( intmax_t a , intmax_t b )
 
 **Native result:** `imaxdiv_t`.
 
-**Call shape:**
+**Call shape [`lmx_ea_imaxdiv`](../math.lm2#L1278):**
 
 ```lm2
-math\ea_libc\lmx_ea_imaxdiv(a := input_a; b := input_b)
+math\ea_libc\lmx_ea_imaxdiv(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -395,9 +397,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ch` | `int` | Parameter of the source C declaration. |
+| `ch` | `int` | — |
 
 ```c
 int lmx_ea_isalnum ( int ch )
@@ -405,10 +407,10 @@ int lmx_ea_isalnum ( int ch )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_ea_isalnum`](../text.lm2#L1307):**
 
 ```lm2
-text\ea_libc\lmx_ea_isalnum(ch := input_ch)
+text\ea_libc\lmx_ea_isalnum(input_ch)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -423,9 +425,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ch` | `int` | Parameter of the source C declaration. |
+| `ch` | `int` | — |
 
 ```c
 int lmx_ea_isalpha ( int ch )
@@ -433,10 +435,10 @@ int lmx_ea_isalpha ( int ch )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_ea_isalpha`](../text.lm2#L1312):**
 
 ```lm2
-text\ea_libc\lmx_ea_isalpha(ch := input_ch)
+text\ea_libc\lmx_ea_isalpha(input_ch)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -451,9 +453,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ch` | `int` | Parameter of the source C declaration. |
+| `ch` | `int` | — |
 
 ```c
 int lmx_ea_isascii ( int ch )
@@ -461,10 +463,10 @@ int lmx_ea_isascii ( int ch )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_ea_isascii`](../text.lm2#L1317):**
 
 ```lm2
-text\ea_libc\lmx_ea_isascii(ch := input_ch)
+text\ea_libc\lmx_ea_isascii(input_ch)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -479,9 +481,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ch` | `int` | Parameter of the source C declaration. |
+| `ch` | `int` | — |
 
 ```c
 int lmx_ea_isblank ( int ch )
@@ -489,10 +491,10 @@ int lmx_ea_isblank ( int ch )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_ea_isblank`](../text.lm2#L1322):**
 
 ```lm2
-text\ea_libc\lmx_ea_isblank(ch := input_ch)
+text\ea_libc\lmx_ea_isblank(input_ch)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -507,9 +509,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ch` | `int` | Parameter of the source C declaration. |
+| `ch` | `int` | — |
 
 ```c
 int lmx_ea_iscntrl ( int ch )
@@ -517,10 +519,10 @@ int lmx_ea_iscntrl ( int ch )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_ea_iscntrl`](../text.lm2#L1327):**
 
 ```lm2
-text\ea_libc\lmx_ea_iscntrl(ch := input_ch)
+text\ea_libc\lmx_ea_iscntrl(input_ch)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -535,9 +537,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ch` | `int` | Parameter of the source C declaration. |
+| `ch` | `int` | — |
 
 ```c
 int lmx_ea_isdigit ( int ch )
@@ -545,10 +547,10 @@ int lmx_ea_isdigit ( int ch )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_ea_isdigit`](../text.lm2#L1332):**
 
 ```lm2
-text\ea_libc\lmx_ea_isdigit(ch := input_ch)
+text\ea_libc\lmx_ea_isdigit(input_ch)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -563,9 +565,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ch` | `int` | Parameter of the source C declaration. |
+| `ch` | `int` | — |
 
 ```c
 int lmx_ea_isgraph ( int ch )
@@ -573,10 +575,10 @@ int lmx_ea_isgraph ( int ch )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_ea_isgraph`](../text.lm2#L1337):**
 
 ```lm2
-text\ea_libc\lmx_ea_isgraph(ch := input_ch)
+text\ea_libc\lmx_ea_isgraph(input_ch)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -591,9 +593,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ch` | `int` | Parameter of the source C declaration. |
+| `ch` | `int` | — |
 
 ```c
 int lmx_ea_islower ( int ch )
@@ -601,10 +603,10 @@ int lmx_ea_islower ( int ch )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_ea_islower`](../text.lm2#L1342):**
 
 ```lm2
-text\ea_libc\lmx_ea_islower(ch := input_ch)
+text\ea_libc\lmx_ea_islower(input_ch)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -619,9 +621,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ch` | `int` | Parameter of the source C declaration. |
+| `ch` | `int` | — |
 
 ```c
 int lmx_ea_isprint ( int ch )
@@ -629,10 +631,10 @@ int lmx_ea_isprint ( int ch )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_ea_isprint`](../text.lm2#L1347):**
 
 ```lm2
-text\ea_libc\lmx_ea_isprint(ch := input_ch)
+text\ea_libc\lmx_ea_isprint(input_ch)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -647,9 +649,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ch` | `int` | Parameter of the source C declaration. |
+| `ch` | `int` | — |
 
 ```c
 int lmx_ea_ispunct ( int ch )
@@ -657,10 +659,10 @@ int lmx_ea_ispunct ( int ch )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_ea_ispunct`](../text.lm2#L1352):**
 
 ```lm2
-text\ea_libc\lmx_ea_ispunct(ch := input_ch)
+text\ea_libc\lmx_ea_ispunct(input_ch)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -675,9 +677,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ch` | `int` | Parameter of the source C declaration. |
+| `ch` | `int` | — |
 
 ```c
 int lmx_ea_isspace ( int ch )
@@ -685,10 +687,10 @@ int lmx_ea_isspace ( int ch )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_ea_isspace`](../text.lm2#L1357):**
 
 ```lm2
-text\ea_libc\lmx_ea_isspace(ch := input_ch)
+text\ea_libc\lmx_ea_isspace(input_ch)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -703,9 +705,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ch` | `int` | Parameter of the source C declaration. |
+| `ch` | `int` | — |
 
 ```c
 int lmx_ea_isupper ( int ch )
@@ -713,10 +715,10 @@ int lmx_ea_isupper ( int ch )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_ea_isupper`](../text.lm2#L1362):**
 
 ```lm2
-text\ea_libc\lmx_ea_isupper(ch := input_ch)
+text\ea_libc\lmx_ea_isupper(input_ch)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -731,9 +733,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `lmx_ea_wint_t` | Parameter of the source C declaration. |
+| `codepoint` | `c.lmx_ea_wint_t` | — |
 
 ```c
 int lmx_ea_iswalnum ( lmx_ea_wint_t codepoint )
@@ -741,10 +743,10 @@ int lmx_ea_iswalnum ( lmx_ea_wint_t codepoint )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_ea_iswalnum`](../text.lm2#L8489):**
 
 ```lm2
-text\unicode\ea_libc\lmx_ea_iswalnum(codepoint := input_codepoint)
+text\unicode\ea_libc\lmx_ea_iswalnum(input_codepoint)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -759,9 +761,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `lmx_ea_wint_t` | Parameter of the source C declaration. |
+| `codepoint` | `c.lmx_ea_wint_t` | — |
 
 ```c
 int lmx_ea_iswalpha ( lmx_ea_wint_t codepoint )
@@ -769,10 +771,10 @@ int lmx_ea_iswalpha ( lmx_ea_wint_t codepoint )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_ea_iswalpha`](../text.lm2#L8494):**
 
 ```lm2
-text\unicode\ea_libc\lmx_ea_iswalpha(codepoint := input_codepoint)
+text\unicode\ea_libc\lmx_ea_iswalpha(input_codepoint)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -787,9 +789,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `lmx_ea_wint_t` | Parameter of the source C declaration. |
+| `codepoint` | `c.lmx_ea_wint_t` | — |
 
 ```c
 int lmx_ea_iswblank ( lmx_ea_wint_t codepoint )
@@ -797,10 +799,10 @@ int lmx_ea_iswblank ( lmx_ea_wint_t codepoint )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_ea_iswblank`](../text.lm2#L8499):**
 
 ```lm2
-text\unicode\ea_libc\lmx_ea_iswblank(codepoint := input_codepoint)
+text\unicode\ea_libc\lmx_ea_iswblank(input_codepoint)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -815,9 +817,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `lmx_ea_wint_t` | Parameter of the source C declaration. |
+| `codepoint` | `c.lmx_ea_wint_t` | — |
 
 ```c
 int lmx_ea_iswcntrl ( lmx_ea_wint_t codepoint )
@@ -825,10 +827,10 @@ int lmx_ea_iswcntrl ( lmx_ea_wint_t codepoint )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_ea_iswcntrl`](../text.lm2#L8504):**
 
 ```lm2
-text\unicode\ea_libc\lmx_ea_iswcntrl(codepoint := input_codepoint)
+text\unicode\ea_libc\lmx_ea_iswcntrl(input_codepoint)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -843,9 +845,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `lmx_ea_wint_t` | Parameter of the source C declaration. |
+| `codepoint` | `c.lmx_ea_wint_t` | — |
 
 ```c
 int lmx_ea_iswdigit ( lmx_ea_wint_t codepoint )
@@ -853,10 +855,10 @@ int lmx_ea_iswdigit ( lmx_ea_wint_t codepoint )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_ea_iswdigit`](../text.lm2#L8509):**
 
 ```lm2
-text\unicode\ea_libc\lmx_ea_iswdigit(codepoint := input_codepoint)
+text\unicode\ea_libc\lmx_ea_iswdigit(input_codepoint)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -871,9 +873,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `lmx_ea_wint_t` | Parameter of the source C declaration. |
+| `codepoint` | `c.lmx_ea_wint_t` | — |
 
 ```c
 int lmx_ea_iswgraph ( lmx_ea_wint_t codepoint )
@@ -881,10 +883,10 @@ int lmx_ea_iswgraph ( lmx_ea_wint_t codepoint )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_ea_iswgraph`](../text.lm2#L8514):**
 
 ```lm2
-text\unicode\ea_libc\lmx_ea_iswgraph(codepoint := input_codepoint)
+text\unicode\ea_libc\lmx_ea_iswgraph(input_codepoint)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -899,9 +901,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `lmx_ea_wint_t` | Parameter of the source C declaration. |
+| `codepoint` | `c.lmx_ea_wint_t` | — |
 
 ```c
 int lmx_ea_iswlower ( lmx_ea_wint_t codepoint )
@@ -909,10 +911,10 @@ int lmx_ea_iswlower ( lmx_ea_wint_t codepoint )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_ea_iswlower`](../text.lm2#L8519):**
 
 ```lm2
-text\unicode\ea_libc\lmx_ea_iswlower(codepoint := input_codepoint)
+text\unicode\ea_libc\lmx_ea_iswlower(input_codepoint)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -927,9 +929,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `lmx_ea_wint_t` | Parameter of the source C declaration. |
+| `codepoint` | `c.lmx_ea_wint_t` | — |
 
 ```c
 int lmx_ea_iswprint ( lmx_ea_wint_t codepoint )
@@ -937,10 +939,10 @@ int lmx_ea_iswprint ( lmx_ea_wint_t codepoint )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_ea_iswprint`](../text.lm2#L8524):**
 
 ```lm2
-text\unicode\ea_libc\lmx_ea_iswprint(codepoint := input_codepoint)
+text\unicode\ea_libc\lmx_ea_iswprint(input_codepoint)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -955,9 +957,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `lmx_ea_wint_t` | Parameter of the source C declaration. |
+| `codepoint` | `c.lmx_ea_wint_t` | — |
 
 ```c
 int lmx_ea_iswpunct ( lmx_ea_wint_t codepoint )
@@ -965,10 +967,10 @@ int lmx_ea_iswpunct ( lmx_ea_wint_t codepoint )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_ea_iswpunct`](../text.lm2#L8529):**
 
 ```lm2
-text\unicode\ea_libc\lmx_ea_iswpunct(codepoint := input_codepoint)
+text\unicode\ea_libc\lmx_ea_iswpunct(input_codepoint)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -983,9 +985,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `lmx_ea_wint_t` | Parameter of the source C declaration. |
+| `codepoint` | `c.lmx_ea_wint_t` | — |
 
 ```c
 int lmx_ea_iswspace ( lmx_ea_wint_t codepoint )
@@ -993,10 +995,10 @@ int lmx_ea_iswspace ( lmx_ea_wint_t codepoint )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_ea_iswspace`](../text.lm2#L8534):**
 
 ```lm2
-text\unicode\ea_libc\lmx_ea_iswspace(codepoint := input_codepoint)
+text\unicode\ea_libc\lmx_ea_iswspace(input_codepoint)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1011,9 +1013,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `lmx_ea_wint_t` | Parameter of the source C declaration. |
+| `codepoint` | `c.lmx_ea_wint_t` | — |
 
 ```c
 int lmx_ea_iswupper ( lmx_ea_wint_t codepoint )
@@ -1021,10 +1023,10 @@ int lmx_ea_iswupper ( lmx_ea_wint_t codepoint )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_ea_iswupper`](../text.lm2#L8539):**
 
 ```lm2
-text\unicode\ea_libc\lmx_ea_iswupper(codepoint := input_codepoint)
+text\unicode\ea_libc\lmx_ea_iswupper(input_codepoint)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1039,9 +1041,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `lmx_ea_wint_t` | Parameter of the source C declaration. |
+| `codepoint` | `c.lmx_ea_wint_t` | — |
 
 ```c
 int lmx_ea_iswxdigit ( lmx_ea_wint_t codepoint )
@@ -1049,10 +1051,10 @@ int lmx_ea_iswxdigit ( lmx_ea_wint_t codepoint )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_ea_iswxdigit`](../text.lm2#L8544):**
 
 ```lm2
-text\unicode\ea_libc\lmx_ea_iswxdigit(codepoint := input_codepoint)
+text\unicode\ea_libc\lmx_ea_iswxdigit(input_codepoint)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1067,9 +1069,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ch` | `int` | Parameter of the source C declaration. |
+| `ch` | `int` | — |
 
 ```c
 int lmx_ea_isxdigit ( int ch )
@@ -1077,10 +1079,10 @@ int lmx_ea_isxdigit ( int ch )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_ea_isxdigit`](../text.lm2#L1367):**
 
 ```lm2
-text\ea_libc\lmx_ea_isxdigit(ch := input_ch)
+text\ea_libc\lmx_ea_isxdigit(input_ch)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1095,9 +1097,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `long` | Parameter of the source C declaration. |
+| `value` | `c.long` | — |
 
 ```c
 long lmx_ea_labs ( long value )
@@ -1105,10 +1107,10 @@ long lmx_ea_labs ( long value )
 
 **Native result:** `long`.
 
-**Call shape:**
+**Call shape [`lmx_ea_labs`](../math.lm2#L1338):**
 
 ```lm2
-math\ea_libc\lmx_ea_labs(value := input_value)
+math\ea_libc\lmx_ea_labs(input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1123,10 +1125,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `long` | Parameter of the source C declaration. |
-| `b` | `long` | Parameter of the source C declaration. |
+| `a` | `c.long` | — |
+| `b` | `c.long` | — |
 
 ```c
 ldiv_t lmx_ea_ldiv ( long a , long b )
@@ -1134,10 +1136,10 @@ ldiv_t lmx_ea_ldiv ( long a , long b )
 
 **Native result:** `ldiv_t`.
 
-**Call shape:**
+**Call shape [`lmx_ea_ldiv`](../math.lm2#L1329):**
 
 ```lm2
-math\ea_libc\lmx_ea_ldiv(a := input_a; b := input_b)
+math\ea_libc\lmx_ea_ldiv(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1152,9 +1154,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `long long` | Parameter of the source C declaration. |
+| `value` | `c.lmx_bundles_extra_ea_libc_long_long_83c60dc631` | — |
 
 ```c
 long long lmx_ea_llabs ( long long value )
@@ -1162,10 +1164,10 @@ long long lmx_ea_llabs ( long long value )
 
 **Native result:** `long long`.
 
-**Call shape:**
+**Call shape [`lmx_ea_llabs`](../math.lm2#L1308):**
 
 ```lm2
-math\ea_libc\lmx_ea_llabs(value := input_value)
+math\ea_libc\lmx_ea_llabs(input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1180,10 +1182,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `long long` | Parameter of the source C declaration. |
-| `b` | `long long` | Parameter of the source C declaration. |
+| `a` | `c.lmx_bundles_extra_ea_libc_long_long_83c60dc631` | — |
+| `b` | `c.lmx_bundles_extra_ea_libc_long_long_83c60dc631` | — |
 
 ```c
 lldiv_t lmx_ea_lldiv ( long long a , long long b )
@@ -1191,10 +1193,10 @@ lldiv_t lmx_ea_lldiv ( long long a , long long b )
 
 **Native result:** `lldiv_t`.
 
-**Call shape:**
+**Call shape [`lmx_ea_lldiv`](../math.lm2#L1299):**
 
 ```lm2
-math\ea_libc\lmx_ea_lldiv(a := input_a; b := input_b)
+math\ea_libc\lmx_ea_lldiv(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1209,11 +1211,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const void *` | Parameter of the source C declaration. |
-| `value` | `int` | Parameter of the source C declaration. |
-| `n` | `size_t` | Parameter of the source C declaration. |
+| `src` | `c.lmx_bundles_extra_ea_libc_readonly_void_977e1835b1` | — |
+| `value` | `int` | — |
+| `n` | `size_t` | — |
 
 ```c
 void * lmx_ea_memchr ( const void * src , int value , size_t n )
@@ -1221,10 +1223,10 @@ void * lmx_ea_memchr ( const void * src , int value , size_t n )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`lmx_ea_memchr`](../os.lm2#L3615):**
 
 ```lm2
-os\memory\ea_libc\lmx_ea_memchr(src := input_src; value := input_value; n := input_n)
+os\memory\ea_libc\lmx_ea_memchr(input_src input_value input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1239,11 +1241,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const void *` | Parameter of the source C declaration. |
-| `b` | `const void *` | Parameter of the source C declaration. |
-| `n` | `size_t` | Parameter of the source C declaration. |
+| `a` | `c.lmx_bundles_extra_ea_libc_readonly_void_977e1835b1` | — |
+| `b` | `c.lmx_bundles_extra_ea_libc_readonly_void_977e1835b1` | — |
+| `n` | `size_t` | — |
 
 ```c
 int lmx_ea_memcmp ( const void * a , const void * b , size_t n )
@@ -1251,10 +1253,10 @@ int lmx_ea_memcmp ( const void * a , const void * b , size_t n )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_ea_memcmp`](../os.lm2#L3601):**
 
 ```lm2
-os\memory\ea_libc\lmx_ea_memcmp(a := input_a; b := input_b; n := input_n)
+os\memory\ea_libc\lmx_ea_memcmp(input_a input_b input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1269,11 +1271,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dst` | `void *` | Parameter of the source C declaration. |
-| `src` | `const void *` | Parameter of the source C declaration. |
-| `n` | `size_t` | Parameter of the source C declaration. |
+| `dst` | `@` | — |
+| `src` | `c.lmx_bundles_extra_ea_libc_readonly_void_977e1835b1` | — |
+| `n` | `size_t` | — |
 
 ```c
 void * lmx_ea_memcpy ( void * dst , const void * src , size_t n )
@@ -1281,10 +1283,10 @@ void * lmx_ea_memcpy ( void * dst , const void * src , size_t n )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`lmx_ea_memcpy`](../os.lm2#L3652):**
 
 ```lm2
-os\memory\ea_libc\lmx_ea_memcpy(dst := input_dst; src := input_src; n := input_n)
+os\memory\ea_libc\lmx_ea_memcpy(input_dst input_src input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1299,12 +1301,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `hay` | `const void *` | Parameter of the source C declaration. |
-| `hay_n` | `size_t` | Parameter of the source C declaration. |
-| `needle` | `const void *` | Parameter of the source C declaration. |
-| `needle_n` | `size_t` | Parameter of the source C declaration. |
+| `hay` | `c.lmx_bundles_extra_ea_libc_readonly_void_977e1835b1` | — |
+| `hay_n` | `size_t` | — |
+| `needle` | `c.lmx_bundles_extra_ea_libc_readonly_void_977e1835b1` | — |
+| `needle_n` | `size_t` | — |
 
 ```c
 void * lmx_ea_memmem ( const void * hay , size_t hay_n , const void * needle , size_t needle_n )
@@ -1312,10 +1314,10 @@ void * lmx_ea_memmem ( const void * hay , size_t hay_n , const void * needle , s
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`lmx_ea_memmem`](../os.lm2#L3638):**
 
 ```lm2
-os\memory\ea_libc\lmx_ea_memmem(hay := input_hay; hay_n := input_hay_n; needle := input_needle; needle_n := input_needle_n)
+os\memory\ea_libc\lmx_ea_memmem(input_hay input_hay_n input_needle input_needle_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1330,11 +1332,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dst` | `void *` | Parameter of the source C declaration. |
-| `src` | `const void *` | Parameter of the source C declaration. |
-| `n` | `size_t` | Parameter of the source C declaration. |
+| `dst` | `@` | — |
+| `src` | `c.lmx_bundles_extra_ea_libc_readonly_void_977e1835b1` | — |
+| `n` | `size_t` | — |
 
 ```c
 void * lmx_ea_memmove ( void * dst , const void * src , size_t n )
@@ -1342,10 +1344,10 @@ void * lmx_ea_memmove ( void * dst , const void * src , size_t n )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`lmx_ea_memmove`](../os.lm2#L3659):**
 
 ```lm2
-os\memory\ea_libc\lmx_ea_memmove(dst := input_dst; src := input_src; n := input_n)
+os\memory\ea_libc\lmx_ea_memmove(input_dst input_src input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1360,11 +1362,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const void *` | Parameter of the source C declaration. |
-| `value` | `int` | Parameter of the source C declaration. |
-| `n` | `size_t` | Parameter of the source C declaration. |
+| `src` | `c.lmx_bundles_extra_ea_libc_readonly_void_977e1835b1` | — |
+| `value` | `int` | — |
+| `n` | `size_t` | — |
 
 ```c
 void * lmx_ea_memrchr ( const void * src , int value , size_t n )
@@ -1372,10 +1374,10 @@ void * lmx_ea_memrchr ( const void * src , int value , size_t n )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`lmx_ea_memrchr`](../os.lm2#L3622):**
 
 ```lm2
-os\memory\ea_libc\lmx_ea_memrchr(src := input_src; value := input_value; n := input_n)
+os\memory\ea_libc\lmx_ea_memrchr(input_src input_value input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1390,11 +1392,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dst` | `void *` | Parameter of the source C declaration. |
-| `value` | `int` | Parameter of the source C declaration. |
-| `n` | `size_t` | Parameter of the source C declaration. |
+| `dst` | `@` | — |
+| `value` | `int` | — |
+| `n` | `size_t` | — |
 
 ```c
 void * lmx_ea_memset ( void * dst , int value , size_t n )
@@ -1402,10 +1404,10 @@ void * lmx_ea_memset ( void * dst , int value , size_t n )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`lmx_ea_memset`](../os.lm2#L3673):**
 
 ```lm2
-os\memory\ea_libc\lmx_ea_memset(dst := input_dst; value := input_value; n := input_n)
+os\memory\ea_libc\lmx_ea_memset(input_dst input_value input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1420,12 +1422,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `base` | `void *` | Parameter of the source C declaration. |
-| `count` | `size_t` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
-| `compare` | `int ( * ) ( const void * , const void * )` | Parameter of the source C declaration. |
+| `base` | `@` | — |
+| `count` | `size_t` | — |
+| `size` | `size_t` | — |
+| `compare` | `c.lmx_bundles_extra_ea_libc_int_readonly_void_readonly_void_bdd57819e8` | — |
 
 ```c
 void lmx_ea_qsort ( void * base , size_t count , size_t size , int ( * compare ) ( const void * , const void * ) )
@@ -1433,10 +1435,10 @@ void lmx_ea_qsort ( void * base , size_t count , size_t size , int ( * compare )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lmx_ea_qsort`](../seq.lm2#L1975):**
 
 ```lm2
-seq\ea_libc\lmx_ea_qsort(base := input_base; count := input_count; size := input_size; compare := input_compare)
+seq\ea_libc\lmx_ea_qsort(input_base input_count input_size input_compare)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1451,13 +1453,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `base` | `void *` | Parameter of the source C declaration. |
-| `count` | `size_t` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
-| `context` | `void *` | Parameter of the source C declaration. |
-| `compare` | `int ( * ) ( void * , const void * , const void * )` | Parameter of the source C declaration. |
+| `base` | `@` | — |
+| `count` | `size_t` | — |
+| `size` | `size_t` | — |
+| `context` | `@` | — |
+| `compare` | `c.lmx_bundles_extra_ea_libc_int_void_readonly_void_readonly_void_23ac475e4e` | — |
 
 ```c
 void lmx_ea_qsort_r ( void * base , size_t count , size_t size , void * context , int ( * compare ) ( void * , const void * , const void * ) )
@@ -1465,10 +1467,10 @@ void lmx_ea_qsort_r ( void * base , size_t count , size_t size , void * context 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lmx_ea_qsort_r`](../seq.lm2#L2009):**
 
 ```lm2
-seq\ea_libc\lmx_ea_qsort_r(base := input_base; count := input_count; size := input_size; context := input_context; compare := input_compare)
+seq\ea_libc\lmx_ea_qsort_r(input_base input_count input_size input_context input_compare)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1491,7 +1493,7 @@ int lmx_ea_rand ( void )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_ea_rand`](../random.lm2#L207):**
 
 ```lm2
 random\ea_libc\lmx_ea_rand()
@@ -1509,9 +1511,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `unsigned int *` | Parameter of the source C declaration. |
+| `state` | `c.lmx_bundles_extra_ea_libc_unsigned_int_deb30ac336` | — |
 
 ```c
 int lmx_ea_rand_r ( unsigned int * state )
@@ -1519,10 +1521,10 @@ int lmx_ea_rand_r ( unsigned int * state )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_ea_rand_r`](../random.lm2#L198):**
 
 ```lm2
-random\ea_libc\lmx_ea_rand_r(state := input_state)
+random\ea_libc\lmx_ea_rand_r(input_state)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1537,9 +1539,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `seed` | `unsigned int` | Parameter of the source C declaration. |
+| `seed` | `unsigned` | — |
 
 ```c
 void lmx_ea_srand ( unsigned int seed )
@@ -1547,10 +1549,10 @@ void lmx_ea_srand ( unsigned int seed )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lmx_ea_srand`](../random.lm2#L216):**
 
 ```lm2
-random\ea_libc\lmx_ea_srand(seed := input_seed)
+random\ea_libc\lmx_ea_srand(input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1565,10 +1567,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const char *` | Parameter of the source C declaration. |
-| `c` | `int` | Parameter of the source C declaration. |
+| `s` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `c` | `int` | — |
 
 ```c
 char * lmx_ea_strchr ( const char * s , int c )
@@ -1576,10 +1578,10 @@ char * lmx_ea_strchr ( const char * s , int c )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`lmx_ea_strchr`](../text.lm2#L1421):**
 
 ```lm2
-text\ea_libc\lmx_ea_strchr(s := input_s; c := input_c)
+text\ea_libc\lmx_ea_strchr(input_s input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1594,10 +1596,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const char *` | Parameter of the source C declaration. |
-| `c` | `int` | Parameter of the source C declaration. |
+| `s` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `c` | `int` | — |
 
 ```c
 char * lmx_ea_strchrnul ( const char * s , int c )
@@ -1605,10 +1607,10 @@ char * lmx_ea_strchrnul ( const char * s , int c )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`lmx_ea_strchrnul`](../text.lm2#L1427):**
 
 ```lm2
-text\ea_libc\lmx_ea_strchrnul(s := input_s; c := input_c)
+text\ea_libc\lmx_ea_strchrnul(input_s input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1623,10 +1625,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const char *` | Parameter of the source C declaration. |
-| `b` | `const char *` | Parameter of the source C declaration. |
+| `a` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `b` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
 
 ```c
 int lmx_ea_strcmp ( const char * a , const char * b )
@@ -1634,10 +1636,10 @@ int lmx_ea_strcmp ( const char * a , const char * b )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_ea_strcmp`](../text.lm2#L1229):**
 
 ```lm2
-text\ea_libc\lmx_ea_strcmp(a := input_a; b := input_b)
+text\ea_libc\lmx_ea_strcmp(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1652,10 +1654,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const char *` | Parameter of the source C declaration. |
-| `b` | `const char *` | Parameter of the source C declaration. |
+| `a` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `b` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
 
 ```c
 int lmx_ea_strcoll ( const char * a , const char * b )
@@ -1663,10 +1665,10 @@ int lmx_ea_strcoll ( const char * a , const char * b )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_ea_strcoll`](../text.lm2#L1235):**
 
 ```lm2
-text\ea_libc\lmx_ea_strcoll(a := input_a; b := input_b)
+text\ea_libc\lmx_ea_strcoll(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1681,10 +1683,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const char *` | Parameter of the source C declaration. |
-| `reject` | `const char *` | Parameter of the source C declaration. |
+| `s` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `reject` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
 
 ```c
 size_t lmx_ea_strcspn ( const char * s , const char * reject )
@@ -1692,10 +1694,10 @@ size_t lmx_ea_strcspn ( const char * s , const char * reject )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`lmx_ea_strcspn`](../text.lm2#L1279):**
 
 ```lm2
-text\ea_libc\lmx_ea_strcspn(s := input_s; reject := input_reject)
+text\ea_libc\lmx_ea_strcspn(input_s input_reject)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1710,9 +1712,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const char *` | Parameter of the source C declaration. |
+| `s` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
 
 ```c
 char * lmx_ea_strdup ( const char * s )
@@ -1720,10 +1722,10 @@ char * lmx_ea_strdup ( const char * s )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`lmx_ea_strdup`](../text.lm2#L1288):**
 
 ```lm2
-text\ea_libc\lmx_ea_strdup(s := input_s)
+text\ea_libc\lmx_ea_strdup(input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1738,9 +1740,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const char *` | Parameter of the source C declaration. |
+| `s` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
 
 ```c
 size_t lmx_ea_strlen ( const char * s )
@@ -1748,10 +1750,10 @@ size_t lmx_ea_strlen ( const char * s )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`lmx_ea_strlen`](../text.lm2#L1297):**
 
 ```lm2
-text\ea_libc\lmx_ea_strlen(s := input_s)
+text\ea_libc\lmx_ea_strlen(input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1766,11 +1768,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const char *` | Parameter of the source C declaration. |
-| `b` | `const char *` | Parameter of the source C declaration. |
-| `n` | `size_t` | Parameter of the source C declaration. |
+| `a` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `b` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `n` | `size_t` | — |
 
 ```c
 int lmx_ea_strncmp ( const char * a , const char * b , size_t n )
@@ -1778,10 +1780,10 @@ int lmx_ea_strncmp ( const char * a , const char * b , size_t n )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_ea_strncmp`](../text.lm2#L1396):**
 
 ```lm2
-text\ea_libc\lmx_ea_strncmp(a := input_a; b := input_b; n := input_n)
+text\ea_libc\lmx_ea_strncmp(input_a input_b input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1796,10 +1798,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const char *` | Parameter of the source C declaration. |
-| `n` | `size_t` | Parameter of the source C declaration. |
+| `s` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `n` | `size_t` | — |
 
 ```c
 char * lmx_ea_strndup ( const char * s , size_t n )
@@ -1807,10 +1809,10 @@ char * lmx_ea_strndup ( const char * s , size_t n )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`lmx_ea_strndup`](../text.lm2#L1483):**
 
 ```lm2
-text\ea_libc\lmx_ea_strndup(s := input_s; n := input_n)
+text\ea_libc\lmx_ea_strndup(input_s input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1825,10 +1827,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const char *` | Parameter of the source C declaration. |
-| `max_n` | `size_t` | Parameter of the source C declaration. |
+| `s` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `max_n` | `size_t` | — |
 
 ```c
 size_t lmx_ea_strnlen ( const char * s , size_t max_n )
@@ -1836,10 +1838,10 @@ size_t lmx_ea_strnlen ( const char * s , size_t max_n )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`lmx_ea_strnlen`](../text.lm2#L1472):**
 
 ```lm2
-text\ea_libc\lmx_ea_strnlen(s := input_s; max_n := input_max_n)
+text\ea_libc\lmx_ea_strnlen(input_s input_max_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1854,11 +1856,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const char *` | Parameter of the source C declaration. |
-| `needle` | `const char *` | Parameter of the source C declaration. |
-| `n` | `size_t` | Parameter of the source C declaration. |
+| `s` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `needle` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `n` | `size_t` | — |
 
 ```c
 char * lmx_ea_strnstr ( const char * s , const char * needle , size_t n )
@@ -1866,10 +1868,10 @@ char * lmx_ea_strnstr ( const char * s , const char * needle , size_t n )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`lmx_ea_strnstr`](../text.lm2#L1409):**
 
 ```lm2
-text\ea_libc\lmx_ea_strnstr(s := input_s; needle := input_needle; n := input_n)
+text\ea_libc\lmx_ea_strnstr(input_s input_needle input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1884,10 +1886,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const char *` | Parameter of the source C declaration. |
-| `accept` | `const char *` | Parameter of the source C declaration. |
+| `s` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `accept` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
 
 ```c
 char * lmx_ea_strpbrk ( const char * s , const char * accept )
@@ -1895,10 +1897,10 @@ char * lmx_ea_strpbrk ( const char * s , const char * accept )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`lmx_ea_strpbrk`](../text.lm2#L1246):**
 
 ```lm2
-text\ea_libc\lmx_ea_strpbrk(s := input_s; accept := input_accept)
+text\ea_libc\lmx_ea_strpbrk(input_s input_accept)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1913,10 +1915,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const char *` | Parameter of the source C declaration. |
-| `c` | `int` | Parameter of the source C declaration. |
+| `s` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `c` | `int` | — |
 
 ```c
 char * lmx_ea_strrchr ( const char * s , int c )
@@ -1924,10 +1926,10 @@ char * lmx_ea_strrchr ( const char * s , int c )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`lmx_ea_strrchr`](../text.lm2#L1433):**
 
 ```lm2
-text\ea_libc\lmx_ea_strrchr(s := input_s; c := input_c)
+text\ea_libc\lmx_ea_strrchr(input_s input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1942,10 +1944,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const char *` | Parameter of the source C declaration. |
-| `accept` | `const char *` | Parameter of the source C declaration. |
+| `s` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `accept` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
 
 ```c
 size_t lmx_ea_strspn ( const char * s , const char * accept )
@@ -1953,10 +1955,10 @@ size_t lmx_ea_strspn ( const char * s , const char * accept )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`lmx_ea_strspn`](../text.lm2#L1257):**
 
 ```lm2
-text\ea_libc\lmx_ea_strspn(s := input_s; accept := input_accept)
+text\ea_libc\lmx_ea_strspn(input_s input_accept)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1971,10 +1973,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const char *` | Parameter of the source C declaration. |
-| `needle` | `const char *` | Parameter of the source C declaration. |
+| `s` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `needle` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
 
 ```c
 char * lmx_ea_strstr ( const char * s , const char * needle )
@@ -1982,10 +1984,10 @@ char * lmx_ea_strstr ( const char * s , const char * needle )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`lmx_ea_strstr`](../text.lm2#L1268):**
 
 ```lm2
-text\ea_libc\lmx_ea_strstr(s := input_s; needle := input_needle)
+text\ea_libc\lmx_ea_strstr(input_s input_needle)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2000,10 +2002,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `char *` | Parameter of the source C declaration. |
-| `delimiters` | `const char *` | Parameter of the source C declaration. |
+| `s` | `@char` | — |
+| `delimiters` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
 
 ```c
 char * lmx_ea_strtok ( char * s , const char * delimiters )
@@ -2011,10 +2013,10 @@ char * lmx_ea_strtok ( char * s , const char * delimiters )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`lmx_ea_strtok`](../text.lm2#L1495):**
 
 ```lm2
-text\ea_libc\lmx_ea_strtok(s := input_s; delimiters := input_delimiters)
+text\ea_libc\lmx_ea_strtok(input_s input_delimiters)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2029,11 +2031,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `char *` | Parameter of the source C declaration. |
-| `delimiters` | `const char *` | Parameter of the source C declaration. |
-| `state` | `char * *` | Parameter of the source C declaration. |
+| `s` | `@char` | — |
+| `delimiters` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `state` | `@@char` | — |
 
 ```c
 char * lmx_ea_strtok_r ( char * s , const char * delimiters , char * * state )
@@ -2041,10 +2043,10 @@ char * lmx_ea_strtok_r ( char * s , const char * delimiters , char * * state )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`lmx_ea_strtok_r`](../text.lm2#L1509):**
 
 ```lm2
-text\ea_libc\lmx_ea_strtok_r(s := input_s; delimiters := input_delimiters; state := input_state)
+text\ea_libc\lmx_ea_strtok_r(input_s input_delimiters input_state)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2059,11 +2061,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const char *` | Parameter of the source C declaration. |
-| `end` | `char * *` | Parameter of the source C declaration. |
-| `base` | `int` | Parameter of the source C declaration. |
+| `s` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `end` | `@@char` | — |
+| `base` | `int` | — |
 
 ```c
 long long lmx_ea_strtoll ( const char * s , char * * end , int base )
@@ -2071,10 +2073,10 @@ long long lmx_ea_strtoll ( const char * s , char * * end , int base )
 
 **Native result:** `long long`.
 
-**Call shape:**
+**Call shape [`lmx_ea_strtoll`](../text.lm2#L1447):**
 
 ```lm2
-text\ea_libc\lmx_ea_strtoll(s := input_s; end := input_end; base := input_base)
+text\ea_libc\lmx_ea_strtoll(input_s input_end input_base)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2089,11 +2091,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const char *` | Parameter of the source C declaration. |
-| `end` | `char * *` | Parameter of the source C declaration. |
-| `base` | `int` | Parameter of the source C declaration. |
+| `s` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `end` | `@@char` | — |
+| `base` | `int` | — |
 
 ```c
 unsigned long long lmx_ea_strtoull ( const char * s , char * * end , int base )
@@ -2101,10 +2103,10 @@ unsigned long long lmx_ea_strtoull ( const char * s , char * * end , int base )
 
 **Native result:** `unsigned long long`.
 
-**Call shape:**
+**Call shape [`lmx_ea_strtoull`](../text.lm2#L1460):**
 
 ```lm2
-text\ea_libc\lmx_ea_strtoull(s := input_s; end := input_end; base := input_base)
+text\ea_libc\lmx_ea_strtoull(input_s input_end input_base)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2119,9 +2121,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ch` | `int` | Parameter of the source C declaration. |
+| `ch` | `int` | — |
 
 ```c
 int lmx_ea_toascii ( int ch )
@@ -2129,10 +2131,10 @@ int lmx_ea_toascii ( int ch )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_ea_toascii`](../text.lm2#L1372):**
 
 ```lm2
-text\ea_libc\lmx_ea_toascii(ch := input_ch)
+text\ea_libc\lmx_ea_toascii(input_ch)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2147,9 +2149,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ch` | `int` | Parameter of the source C declaration. |
+| `ch` | `int` | — |
 
 ```c
 int lmx_ea_tolower ( int ch )
@@ -2157,10 +2159,10 @@ int lmx_ea_tolower ( int ch )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_ea_tolower`](../text.lm2#L1377):**
 
 ```lm2
-text\ea_libc\lmx_ea_tolower(ch := input_ch)
+text\ea_libc\lmx_ea_tolower(input_ch)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2175,9 +2177,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ch` | `int` | Parameter of the source C declaration. |
+| `ch` | `int` | — |
 
 ```c
 int lmx_ea_toupper ( int ch )
@@ -2185,10 +2187,10 @@ int lmx_ea_toupper ( int ch )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_ea_toupper`](../text.lm2#L1382):**
 
 ```lm2
-text\ea_libc\lmx_ea_toupper(ch := input_ch)
+text\ea_libc\lmx_ea_toupper(input_ch)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2203,9 +2205,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `lmx_ea_wint_t` | Parameter of the source C declaration. |
+| `codepoint` | `c.lmx_ea_wint_t` | — |
 
 ```c
 lmx_ea_wint_t lmx_ea_towlower ( lmx_ea_wint_t codepoint )
@@ -2213,10 +2215,10 @@ lmx_ea_wint_t lmx_ea_towlower ( lmx_ea_wint_t codepoint )
 
 **Native result:** `lmx_ea_wint_t`.
 
-**Call shape:**
+**Call shape [`lmx_ea_towlower`](../text.lm2#L8475):**
 
 ```lm2
-text\unicode\ea_libc\lmx_ea_towlower(codepoint := input_codepoint)
+text\unicode\ea_libc\lmx_ea_towlower(input_codepoint)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2231,9 +2233,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `lmx_ea_wint_t` | Parameter of the source C declaration. |
+| `codepoint` | `c.lmx_ea_wint_t` | — |
 
 ```c
 lmx_ea_wint_t lmx_ea_towupper ( lmx_ea_wint_t codepoint )
@@ -2241,10 +2243,10 @@ lmx_ea_wint_t lmx_ea_towupper ( lmx_ea_wint_t codepoint )
 
 **Native result:** `lmx_ea_wint_t`.
 
-**Call shape:**
+**Call shape [`lmx_ea_towupper`](../text.lm2#L8480):**
 
 ```lm2
-text\unicode\ea_libc\lmx_ea_towupper(codepoint := input_codepoint)
+text\unicode\ea_libc\lmx_ea_towupper(input_codepoint)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2259,10 +2261,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `text` | `const lmx_ea_wchar_t *` | Parameter of the source C declaration. |
-| `count` | `size_t` | Parameter of the source C declaration. |
+| `text` | `c.lmx_bundles_extra_ea_libc_readonly_lmx_ea_wchar_t_55b07ed1d9` | — |
+| `count` | `size_t` | — |
 
 ```c
 int lmx_ea_wcswidth ( const lmx_ea_wchar_t * text , size_t count )
@@ -2270,10 +2272,10 @@ int lmx_ea_wcswidth ( const lmx_ea_wchar_t * text , size_t count )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_ea_wcswidth`](../text.lm2#L8556):**
 
 ```lm2
-text\unicode\ea_libc\lmx_ea_wcswidth(text := input_text; count := input_count)
+text\unicode\ea_libc\lmx_ea_wcswidth(input_text input_count)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2288,9 +2290,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `lmx_ea_wchar_t` | Parameter of the source C declaration. |
+| `codepoint` | `c.lmx_ea_wchar_t` | — |
 
 ```c
 int lmx_ea_wcwidth ( lmx_ea_wchar_t codepoint )
@@ -2298,10 +2300,10 @@ int lmx_ea_wcwidth ( lmx_ea_wchar_t codepoint )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_ea_wcwidth`](../text.lm2#L8465):**
 
 ```lm2
-text\unicode\ea_libc\lmx_ea_wcwidth(codepoint := input_codepoint)
+text\unicode\ea_libc\lmx_ea_wcwidth(input_codepoint)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

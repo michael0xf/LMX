@@ -36,10 +36,10 @@ In Q16.16, one unit is encoded as the integer `65536`: divide the encoding by `6
 
 - [`number\fixed\fix16_deg_to_rad`](../../docs/core_catalog/bindings/number.lm2#L11068)
 
-  **Call shape:**
+  **Call shape [`fix16_deg_to_rad`](../../docs/core_catalog/bindings/number.lm2#L11068):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_deg_to_rad(degrees := input_degrees)
+  number\fixed\libfixmath\fix16_deg_to_rad(input_degrees)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -50,10 +50,10 @@ In Q16.16, one unit is encoded as the integer `65536`: divide the encoding by `6
 
 - [`number\fixed\fix16_from_dbl`](../../docs/core_catalog/bindings/number.lm2#L11333)
 
-  **Call shape:**
+  **Call shape [`fix16_from_dbl`](../../docs/core_catalog/bindings/number.lm2#L11333):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_from_dbl(a := input_a)
+  number\fixed\libfixmath\fix16_from_dbl(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -64,10 +64,10 @@ In Q16.16, one unit is encoded as the integer `65536`: divide the encoding by `6
 
 - [`number\fixed\fix16_from_float`](../../docs/core_catalog/bindings/number.lm2#L11343)
 
-  **Call shape:**
+  **Call shape [`fix16_from_float`](../../docs/core_catalog/bindings/number.lm2#L11343):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_from_float(a := input_a)
+  number\fixed\libfixmath\fix16_from_float(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -80,10 +80,10 @@ In Q16.16, one unit is encoded as the integer `65536`: divide the encoding by `6
 
   Conversion functions between fix16_t and float/integer. These are inlined to allow compiler to optimize away constant numbers
 
-  **Call shape:**
+  **Call shape [`fix16_from_int`](../../docs/core_catalog/bindings/number.lm2#L11355):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_from_int(a := input_a)
+  number\fixed\libfixmath\fix16_from_int(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -96,10 +96,10 @@ In Q16.16, one unit is encoded as the integer `65536`: divide the encoding by `6
 
   Convert string to a fix16_t value Ignores spaces at beginning and end. Returns fix16_overflow if value is too large or there were garbage characters.
 
-  **Call shape:**
+  **Call shape [`fix16_from_str`](../../docs/core_catalog/bindings/number.lm2#L11299):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_from_str(buf := input_buf)
+  number\fixed\libfixmath\fix16_from_str(input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -110,10 +110,10 @@ In Q16.16, one unit is encoded as the integer `65536`: divide the encoding by `6
 
 - [`number\fixed\fix16_rad_to_deg`](../../docs/core_catalog/bindings/number.lm2#L11199)
 
-  **Call shape:**
+  **Call shape [`fix16_rad_to_deg`](../../docs/core_catalog/bindings/number.lm2#L11199):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_rad_to_deg(radians := input_radians)
+  number\fixed\libfixmath\fix16_rad_to_deg(input_radians)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -124,10 +124,10 @@ In Q16.16, one unit is encoded as the integer `65536`: divide the encoding by `6
 
 - [`number\fixed\fix16_to_dbl`](../../docs/core_catalog/bindings/number.lm2#L11009)
 
-  **Call shape:**
+  **Call shape [`fix16_to_dbl`](../../docs/core_catalog/bindings/number.lm2#L11009):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_to_dbl(a := input_a)
+  number\fixed\libfixmath\fix16_to_dbl(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -138,10 +138,10 @@ In Q16.16, one unit is encoded as the integer `65536`: divide the encoding by `6
 
 - [`number\fixed\fix16_to_float`](../../docs/core_catalog/bindings/number.lm2#L11018)
 
-  **Call shape:**
+  **Call shape [`fix16_to_float`](../../docs/core_catalog/bindings/number.lm2#L11018):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_to_float(a := input_a)
+  number\fixed\libfixmath\fix16_to_float(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -152,10 +152,10 @@ In Q16.16, one unit is encoded as the integer `65536`: divide the encoding by `6
 
 - [`number\fixed\fix16_to_int`](../../docs/core_catalog/bindings/number.lm2#L11027)
 
-  **Call shape:**
+  **Call shape [`fix16_to_int`](../../docs/core_catalog/bindings/number.lm2#L11027):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_to_int(a := input_a)
+  number\fixed\libfixmath\fix16_to_int(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -168,10 +168,10 @@ In Q16.16, one unit is encoded as the integer `65536`: divide the encoding by `6
 
   Convert fix16_t value to a string. Required buffer length for largest values is 13 bytes.
 
-  **Call shape:**
+  **Call shape [`fix16_to_str`](../../docs/core_catalog/bindings/number.lm2#L11412):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_to_str(value := input_value; buf := input_buf; decimals := input_decimals)
+  number\fixed\libfixmath\fix16_to_str(input_value input_buf input_decimals)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -193,7 +193,7 @@ Examples:
         c.fix16_t: a
         return: float
         run:
-            return: number\fixed\fix16_to_float(a := a)
+            return: number\fixed\fix16_to_float(a)
 ```
 
 Native inputs of this example:
@@ -219,10 +219,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\fixed\fix16_clamp`](../../docs/core_catalog/bindings/number.lm2#L11252)
 
-  **Call shape:**
+  **Call shape [`fix16_clamp`](../../docs/core_catalog/bindings/number.lm2#L11252):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_clamp(x := input_x; lo := input_lo; hi := input_hi)
+  number\fixed\libfixmath\fix16_clamp(input_x input_lo input_hi)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -233,10 +233,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\fixed\fix16_max`](../../docs/core_catalog/bindings/number.lm2#L11263)
 
-  **Call shape:**
+  **Call shape [`fix16_max`](../../docs/core_catalog/bindings/number.lm2#L11263):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_max(x := input_x; y := input_y)
+  number\fixed\libfixmath\fix16_max(input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -247,10 +247,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\fixed\fix16_min`](../../docs/core_catalog/bindings/number.lm2#L11269)
 
-  **Call shape:**
+  **Call shape [`fix16_min`](../../docs/core_catalog/bindings/number.lm2#L11269):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_min(x := input_x; y := input_y)
+  number\fixed\libfixmath\fix16_min(input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -275,10 +275,10 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   Macro for defining fix16_t constant values. The functions above can't be used from e.g. global variable initializers, and their names are quite long also. This macro is useful for constants springled alongside code, e.g. F16(1.234).
 
-  **Call shape:**
+  **Call shape [`fix16_abs`](../../docs/core_catalog/bindings/number.lm2#L11211):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_abs(x := input_x)
+  number\fixed\libfixmath\fix16_abs(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -291,10 +291,10 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   Subtraction and addition with overflow detection. The versions without overflow detection are inlined in the header.
 
-  **Call shape:**
+  **Call shape [`fix16_add`](../../docs/core_catalog/bindings/number.lm2#L11040):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_add(a := input_a; b := input_b)
+  number\fixed\libfixmath\fix16_add(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -307,10 +307,10 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   Divides the first given fix16_t by the second and returns the result.
 
-  **Call shape:**
+  **Call shape [`fix16_div`](../../docs/core_catalog/bindings/number.lm2#L11108):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_div(inArg0 := input_inArg0; inArg1 := input_inArg1)
+  number\fixed\libfixmath\fix16_div(input_inArg0 input_inArg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -321,10 +321,10 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
 - [`number\fixed\fix16_lerp16`](../../docs/core_catalog/bindings/number.lm2#L11369)
 
-  **Call shape:**
+  **Call shape [`fix16_lerp16`](../../docs/core_catalog/bindings/number.lm2#L11369):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_lerp16(inArg0 := input_inArg0; inArg1 := input_inArg1; inFract := input_inFract)
+  number\fixed\libfixmath\fix16_lerp16(input_inArg0 input_inArg1 input_inFract)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -335,10 +335,10 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
 - [`number\fixed\fix16_lerp32`](../../docs/core_catalog/bindings/number.lm2#L11383)
 
-  **Call shape:**
+  **Call shape [`fix16_lerp32`](../../docs/core_catalog/bindings/number.lm2#L11383):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_lerp32(inArg0 := input_inArg0; inArg1 := input_inArg1; inFract := input_inFract)
+  number\fixed\libfixmath\fix16_lerp32(input_inArg0 input_inArg1 input_inFract)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -351,10 +351,10 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   Returns the linear interpolation: (inArg0 * (1 - inFract)) + (inArg1 * inFract)
 
-  **Call shape:**
+  **Call shape [`fix16_lerp8`](../../docs/core_catalog/bindings/number.lm2#L11398):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_lerp8(inArg0 := input_inArg0; inArg1 := input_inArg1; inFract := input_inFract)
+  number\fixed\libfixmath\fix16_lerp8(input_inArg0 input_inArg1 input_inFract)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -367,10 +367,10 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   Divides the first given fix16_t by the second and returns the result.
 
-  **Call shape:**
+  **Call shape [`fix16_mod`](../../docs/core_catalog/bindings/number.lm2#L11276):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_mod(x := input_x; y := input_y)
+  number\fixed\libfixmath\fix16_mod(input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -383,10 +383,10 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   Multiplies the two given fix16_t's and returns the result.
 
-  **Call shape:**
+  **Call shape [`fix16_mul`](../../docs/core_catalog/bindings/number.lm2#L11115):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_mul(inArg0 := input_inArg0; inArg1 := input_inArg1)
+  number\fixed\libfixmath\fix16_mul(input_inArg0 input_inArg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -399,10 +399,10 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   Saturating arithmetic
 
-  **Call shape:**
+  **Call shape [`fix16_sadd`](../../docs/core_catalog/bindings/number.lm2#L11047):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_sadd(a := input_a; b := input_b)
+  number\fixed\libfixmath\fix16_sadd(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -415,10 +415,10 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   Performs a saturated division (overflow-protected) of the first fix16_t by the second and returns the result.
 
-  **Call shape:**
+  **Call shape [`fix16_sdiv`](../../docs/core_catalog/bindings/number.lm2#L11122):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_sdiv(inArg0 := input_inArg0; inArg1 := input_inArg1)
+  number\fixed\libfixmath\fix16_sdiv(input_inArg0 input_inArg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -431,10 +431,10 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   Performs a saturated multiplication (overflow-protected) of the two given fix16_t's and returns the result.
 
-  **Call shape:**
+  **Call shape [`fix16_smul`](../../docs/core_catalog/bindings/number.lm2#L11129):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_smul(inArg0 := input_inArg0; inArg1 := input_inArg1)
+  number\fixed\libfixmath\fix16_smul(input_inArg0 input_inArg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -447,10 +447,10 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   Returns the square of the given fix16_t.
 
-  **Call shape:**
+  **Call shape [`fix16_sq`](../../docs/core_catalog/bindings/number.lm2#L11239):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_sq(x := input_x)
+  number\fixed\libfixmath\fix16_sq(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -461,10 +461,10 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
 - [`number\fixed\fix16_ssub`](../../docs/core_catalog/bindings/number.lm2#L11053)
 
-  **Call shape:**
+  **Call shape [`fix16_ssub`](../../docs/core_catalog/bindings/number.lm2#L11053):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_ssub(a := input_a; b := input_b)
+  number\fixed\libfixmath\fix16_ssub(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -475,10 +475,10 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
 - [`number\fixed\fix16_sub`](../../docs/core_catalog/bindings/number.lm2#L11059)
 
-  **Call shape:**
+  **Call shape [`fix16_sub`](../../docs/core_catalog/bindings/number.lm2#L11059):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_sub(a := input_a; b := input_b)
+  number\fixed\libfixmath\fix16_sub(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -489,10 +489,10 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
 - [`number\fixed\fix_abs`](../../docs/core_catalog/bindings/number.lm2#L11190)
 
-  **Call shape:**
+  **Call shape [`fix_abs`](../../docs/core_catalog/bindings/number.lm2#L11190):**
 
   ```lm2
-  number\fixed\libfixmath\fix_abs(in := input_in)
+  number\fixed\libfixmath\fix_abs(input_in)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -505,10 +505,10 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   Inverts the given fraction, swapping the numerator and the denominator.
 
-  **Call shape:**
+  **Call shape [`fract32_invert`](../../docs/core_catalog/bindings/number.lm2#L11287):**
 
   ```lm2
-  number\fixed\libfixmath\fract32_invert(inFract := input_inFract)
+  number\fixed\libfixmath\fract32_invert(input_inFract)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -521,10 +521,10 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   Performs saturated (overflow-protected) multiplication with the two given fractions and returns the result as a signed integer.
 
-  **Call shape:**
+  **Call shape [`fract32_smul`](../../docs/core_catalog/bindings/number.lm2#L11426):**
 
   ```lm2
-  number\fixed\libfixmath\fract32_smul(inVal := input_inVal; inFract := input_inFract)
+  number\fixed\libfixmath\fract32_smul(input_inVal input_inFract)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -537,10 +537,10 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   Performs unsigned saturated (overflow-protected) multiplication with the two given fractions and returns the result as an unsigned integer.
 
-  **Call shape:**
+  **Call shape [`fract32_usmul`](../../docs/core_catalog/bindings/number.lm2#L11440):**
 
   ```lm2
-  number\fixed\libfixmath\fract32_usmul(inVal := input_inVal; inFract := input_inFract)
+  number\fixed\libfixmath\fract32_usmul(input_inVal input_inFract)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -558,10 +558,10 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   Performs an unsigned log-base2 on the specified unsigned integer and returns the result.
 
-  **Call shape:**
+  **Call shape [`uint32_log2`](../../docs/core_catalog/bindings/number.lm2#L11323):**
 
   ```lm2
-  number\fixed\libfixmath\uint32_log2(inVal := input_inVal)
+  number\fixed\libfixmath\uint32_log2(input_inVal)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -577,10 +577,10 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
 - [`number\fixed\fix16_ceil`](../../docs/core_catalog/bindings/number.lm2#L11216)
 
-  **Call shape:**
+  **Call shape [`fix16_ceil`](../../docs/core_catalog/bindings/number.lm2#L11216):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_ceil(x := input_x)
+  number\fixed\libfixmath\fix16_ceil(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -591,10 +591,10 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
 - [`number\fixed\fix16_floor`](../../docs/core_catalog/bindings/number.lm2#L11221)
 
-  **Call shape:**
+  **Call shape [`fix16_floor`](../../docs/core_catalog/bindings/number.lm2#L11221):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_floor(x := input_x)
+  number\fixed\libfixmath\fix16_floor(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -615,10 +615,10 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   Returns the arccosine of the given fix16_t.
 
-  **Call shape:**
+  **Call shape [`fix16_acos`](../../docs/core_catalog/bindings/number.lm2#L11139):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_acos(inValue := input_inValue)
+  number\fixed\libfixmath\fix16_acos(input_inValue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -631,10 +631,10 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   Returns the arcsine of the given fix16_t.
 
-  **Call shape:**
+  **Call shape [`fix16_asin`](../../docs/core_catalog/bindings/number.lm2#L11145):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_asin(inValue := input_inValue)
+  number\fixed\libfixmath\fix16_asin(input_inValue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -647,10 +647,10 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   Returns the arctangent of the given fix16_t.
 
-  **Call shape:**
+  **Call shape [`fix16_atan`](../../docs/core_catalog/bindings/number.lm2#L11151):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_atan(inValue := input_inValue)
+  number\fixed\libfixmath\fix16_atan(input_inValue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -663,10 +663,10 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   Returns the arctangent of inY/inX.
 
-  **Call shape:**
+  **Call shape [`fix16_atan2`](../../docs/core_catalog/bindings/number.lm2#L11181):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_atan2(inY := input_inY; inX := input_inX)
+  number\fixed\libfixmath\fix16_atan2(input_inY input_inX)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -679,10 +679,10 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   Returns the cosine of the given fix16_t.
 
-  **Call shape:**
+  **Call shape [`fix16_cos`](../../docs/core_catalog/bindings/number.lm2#L11078):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_cos(inAngle := input_inAngle)
+  number\fixed\libfixmath\fix16_cos(input_inAngle)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -695,10 +695,10 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   Returns the sine of the given fix16_t.
 
-  **Call shape:**
+  **Call shape [`fix16_sin`](../../docs/core_catalog/bindings/number.lm2#L11084):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_sin(inAngle := input_inAngle)
+  number\fixed\libfixmath\fix16_sin(input_inAngle)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -711,10 +711,10 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   Returns the sine of the given fix16_t.
 
-  **Call shape:**
+  **Call shape [`fix16_sin_parabola`](../../docs/core_catalog/bindings/number.lm2#L11090):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_sin_parabola(inAngle := input_inAngle)
+  number\fixed\libfixmath\fix16_sin_parabola(input_inAngle)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -727,10 +727,10 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   Returns the tangent of the given fix16_t.
 
-  **Call shape:**
+  **Call shape [`fix16_tan`](../../docs/core_catalog/bindings/number.lm2#L11096):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_tan(inAngle := input_inAngle)
+  number\fixed\libfixmath\fix16_tan(input_inAngle)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -748,10 +748,10 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   Returns the exponent (e^) of the given fix16_t.
 
-  **Call shape:**
+  **Call shape [`fix16_exp`](../../docs/core_catalog/bindings/number.lm2#L11157):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_exp(inValue := input_inValue)
+  number\fixed\libfixmath\fix16_exp(input_inValue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -764,10 +764,10 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   Returns the natural logarithm of the given fix16_t.
 
-  **Call shape:**
+  **Call shape [`fix16_log`](../../docs/core_catalog/bindings/number.lm2#L11163):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_log(inValue := input_inValue)
+  number\fixed\libfixmath\fix16_log(input_inValue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -780,10 +780,10 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   Returns the base 2 logarithm of the given fix16_t.
 
-  **Call shape:**
+  **Call shape [`fix16_log2`](../../docs/core_catalog/bindings/number.lm2#L11227):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_log2(x := input_x)
+  number\fixed\libfixmath\fix16_log2(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -796,10 +796,10 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   Returns the saturated base 2 logarithm of the given fix16_t.
 
-  **Call shape:**
+  **Call shape [`fix16_slog2`](../../docs/core_catalog/bindings/number.lm2#L11233):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_slog2(x := input_x)
+  number\fixed\libfixmath\fix16_slog2(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -812,10 +812,10 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   Returns the square root of the given fix16_t.
 
-  **Call shape:**
+  **Call shape [`fix16_sqrt`](../../docs/core_catalog/bindings/number.lm2#L11169):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_sqrt(inValue := input_inValue)
+  number\fixed\libfixmath\fix16_sqrt(input_inValue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -835,10 +835,10 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   **Result:** a fraction using the given numerator and denominator
 
-  **Call shape:**
+  **Call shape [`fract32_create`](../../docs/core_catalog/bindings/number.lm2#L11313):**
 
   ```lm2
-  number\fixed\libfixmath\fract32_create(inNumerator := input_inNumerator; inDenominator := input_inDenominator)
+  number\fixed\libfixmath\fract32_create(input_inNumerator input_inDenominator)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

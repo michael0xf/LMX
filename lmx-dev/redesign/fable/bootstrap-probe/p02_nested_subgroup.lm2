@@ -38,6 +38,6 @@ probe:
         int: full 0
         int: later 0
     run:
-        Seen\fits := buffer\limit_used\take(4; 2)
-        Seen\full := buffer\limit_used\take(4; 4)
-        Seen\later := buffer\limit_used\take_before(4; 2)
+        Seen\fits := buffer\limit_used\take(4 2)
+        Seen\full := buffer\limit_used\take(4 4)
+        Seen\later := buffer\limit_used\take_before(4 2)

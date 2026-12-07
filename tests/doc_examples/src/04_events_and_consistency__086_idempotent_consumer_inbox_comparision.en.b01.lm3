@@ -1,0 +1,14 @@
+InboxMessage:
+    @: db
+    @: broker
+    int: subscriber
+    int: eventId
+    int: delta
+    apply:
+        if: db\tryInsert(subscriber eventId)
+            db\addBalance(delta)
+    ---
+    receiveEvent:
+        throws: copy(@partial\throws)
+        db\atomic(body := partial(@apply, (db; broker; subscriber; eventId; delta)))
+        broker\ack(eventId)

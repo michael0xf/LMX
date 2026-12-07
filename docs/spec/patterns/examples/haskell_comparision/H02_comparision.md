@@ -22,8 +22,8 @@ SignatureProbe:
     return: int
     run:
         @PairOperation: selected @Candidate\encode
-        int: first selected(a := 2; b := 7)
-        int: second Candidate\encode(a := 2; b := 7)
+        int: first selected(a := 2, b := 7)
+        int: second Candidate\encode(a := 2, b := 7)
         return: first * 100 + second
 ```
 
@@ -45,7 +45,7 @@ SignatureProbe:
     return: int
     run:
         @PairOperation: selected @Candidate\encode
-        return: selected(a := 2; b := 7) * 100 + Candidate\encode(a := 2; b := 7)
+        return: selected(a := 2, b := 7) * 100 + Candidate\encode(a := 2, b := 7)
 ```
 
 [Полный исходник](source/lmx/H02.lm3). 216 непробельных символов; 12 непустых строк. Все объявления и Throws включены.

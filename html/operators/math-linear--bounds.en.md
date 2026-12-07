@@ -32,10 +32,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   Calculates the dotproduct of two vectors of size n. If overflow happens, returns fix16_overflow.
 
-  **Call shape:**
+  **Call shape [`fa16_dot`](../../docs/core_catalog/bindings/math.lm2#L30976):**
 
   ```lm2
-  math\linear\libfixmatrix\fa16_dot(a := input_a; a_stride := input_a_stride; b := input_b; b_stride := input_b_stride; n := input_n)
+  math\linear\libfixmatrix\fa16_dot(input_a input_a_stride input_b input_b_stride input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -48,10 +48,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   Calculates the norm of a vector of size n.
 
-  **Call shape:**
+  **Call shape [`fa16_norm`](../../docs/core_catalog/bindings/math.lm2#L30991):**
 
   ```lm2
-  math\linear\libfixmatrix\fa16_norm(a := input_a; a_stride := input_a_stride; n := input_n)
+  math\linear\libfixmatrix\fa16_norm(input_a input_a_stride input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -64,10 +64,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   Unalias function arguments using a temporary storage if necessary (not really related to arrays, but common to fixquat/fixvector/fixmatrix)
 
-  **Call shape:**
+  **Call shape [`fa16_unalias`](../../docs/core_catalog/bindings/math.lm2#L31010):**
 
   ```lm2
-  math\linear\libfixmatrix\fa16_unalias(dest := input_dest; a := input_a; b := input_b; tmp := input_tmp; size := input_size)
+  math\linear\libfixmatrix\fa16_unalias(input_dest input_a input_b input_tmp input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -90,10 +90,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   check if two AABB intersects
 
-  **Call shape:**
+  **Call shape [`glm_aabb2d_aabb`](../../docs/core_catalog/bindings/math.lm2#L9751):**
 
   ```lm2
-  math\linear\cglm\aabb2d_aabb(aabb := input_aabb; other := input_other)
+  math\linear\cglm\aabb2d_aabb(input_aabb input_other)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -106,10 +106,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   computes center point of AABB
 
-  **Call shape:**
+  **Call shape [`glm_aabb2d_center`](../../docs/core_catalog/bindings/math.lm2#L18312):**
 
   ```lm2
-  math\linear\cglm\aabb2d_center(aabb := input_aabb; dest := input_dest)
+  math\linear\cglm\aabb2d_center(input_aabb input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -122,10 +122,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   check if AABB intersects with a circle
 
-  **Call shape:**
+  **Call shape [`glm_aabb2d_circle`](../../docs/core_catalog/bindings/math.lm2#L18367):**
 
   ```lm2
-  math\linear\cglm\aabb2d_circle(aabb := input_aabb; c := input_c)
+  math\linear\cglm\aabb2d_circle(input_aabb input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -138,10 +138,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   check if AABB contains other AABB
 
-  **Call shape:**
+  **Call shape [`glm_aabb2d_contains`](../../docs/core_catalog/bindings/math.lm2#L9758):**
 
   ```lm2
-  math\linear\cglm\aabb2d_contains(aabb := input_aabb; other := input_other)
+  math\linear\cglm\aabb2d_contains(input_aabb input_other)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -154,10 +154,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   copy all members of [aabb] to [dest]
 
-  **Call shape:**
+  **Call shape [`glm_aabb2d_copy`](../../docs/core_catalog/bindings/math.lm2#L9733):**
 
   ```lm2
-  math\linear\cglm\aabb2d_copy(aabb := input_aabb; dest := input_dest)
+  math\linear\cglm\aabb2d_copy(input_aabb input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -170,10 +170,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   crops a bounding aabb with another one.
 
-  **Call shape:**
+  **Call shape [`glm_aabb2d_crop`](../../docs/core_catalog/bindings/math.lm2#L9715):**
 
   ```lm2
-  math\linear\cglm\aabb2d_crop(aabb := input_aabb; cropAabb := input_cropAabb; dest := input_dest)
+  math\linear\cglm\aabb2d_crop(input_aabb input_cropAabb input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -186,10 +186,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   crops a bounding aabb with another one.
 
-  **Call shape:**
+  **Call shape [`glm_aabb2d_crop_until`](../../docs/core_catalog/bindings/math.lm2#L9694):**
 
   ```lm2
-  math\linear\cglm\aabb2d_crop_until(aabb := input_aabb; cropAabb := input_cropAabb; clampAabb := input_clampAabb; dest := input_dest)
+  math\linear\cglm\aabb2d_crop_until(input_aabb input_cropAabb input_clampAabb input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -202,10 +202,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   distance between of min and max
 
-  **Call shape:**
+  **Call shape [`glm_aabb2d_diag`](../../docs/core_catalog/bindings/math.lm2#L9804):**
 
   ```lm2
-  math\linear\cglm\aabb2d_diag(aabb := input_aabb)
+  math\linear\cglm\aabb2d_diag(input_aabb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -218,10 +218,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   invalidate AABB min and max values
 
-  **Call shape:**
+  **Call shape [`glm_aabb2d_invalidate`](../../docs/core_catalog/bindings/math.lm2#L9829):**
 
   ```lm2
-  math\linear\cglm\aabb2d_invalidate(aabb := input_aabb)
+  math\linear\cglm\aabb2d_invalidate(input_aabb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -234,10 +234,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   check if AABB is valid or not
 
-  **Call shape:**
+  **Call shape [`glm_aabb2d_isvalid`](../../docs/core_catalog/bindings/math.lm2#L9785):**
 
   ```lm2
-  math\linear\cglm\aabb2d_isvalid(aabb := input_aabb)
+  math\linear\cglm\aabb2d_isvalid(input_aabb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -250,10 +250,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   merges two AABB bounding aabb and creates new one
 
-  **Call shape:**
+  **Call shape [`glm_aabb2d_merge`](../../docs/core_catalog/bindings/math.lm2#L9672):**
 
   ```lm2
-  math\linear\cglm\aabb2d_merge(aabb1 := input_aabb1; aabb2 := input_aabb2; dest := input_dest)
+  math\linear\cglm\aabb2d_merge(input_aabb1 input_aabb2 input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -266,10 +266,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   check if point is inside of AABB
 
-  **Call shape:**
+  **Call shape [`glm_aabb2d_point`](../../docs/core_catalog/bindings/math.lm2#L18343):**
 
   ```lm2
-  math\linear\cglm\aabb2d_point(aabb := input_aabb; point := input_point)
+  math\linear\cglm\aabb2d_point(input_aabb input_point)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -282,10 +282,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   radius of sphere which surrounds AABB
 
-  **Call shape:**
+  **Call shape [`glm_aabb2d_radius`](../../docs/core_catalog/bindings/math.lm2#L9810):**
 
   ```lm2
-  math\linear\cglm\aabb2d_radius(aabb := input_aabb)
+  math\linear\cglm\aabb2d_radius(input_aabb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -298,10 +298,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   size of aabb
 
-  **Call shape:**
+  **Call shape [`glm_aabb2d_sizev`](../../docs/core_catalog/bindings/math.lm2#L18319):**
 
   ```lm2
-  math\linear\cglm\aabb2d_sizev(aabb := input_aabb; dest := input_dest)
+  math\linear\cglm\aabb2d_sizev(input_aabb input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -314,10 +314,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   apply transform to Axis-Aligned Bounding aabb
 
-  **Call shape:**
+  **Call shape [`glm_aabb2d_transform`](../../docs/core_catalog/bindings/math.lm2#L18293):**
 
   ```lm2
-  math\linear\cglm\aabb2d_transform(aabb := input_aabb; m := input_m; dest := input_dest)
+  math\linear\cglm\aabb2d_transform(input_aabb input_m input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -330,10 +330,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   make [aabb] zero
 
-  **Call shape:**
+  **Call shape [`glm_aabb2d_zero`](../../docs/core_catalog/bindings/math.lm2#L9835):**
 
   ```lm2
-  math\linear\cglm\aabb2d_zero(aabb := input_aabb)
+  math\linear\cglm\aabb2d_zero(input_aabb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -346,10 +346,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   check if two AABB intersects
 
-  **Call shape:**
+  **Call shape [`glm_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L9922):**
 
   ```lm2
-  math\linear\cglm\aabb_aabb(box := input_box; other := input_other)
+  math\linear\cglm\aabb_aabb(input_box input_other)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -362,10 +362,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   computes center point of AABB
 
-  **Call shape:**
+  **Call shape [`glm_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L18548):**
 
   ```lm2
-  math\linear\cglm\aabb_center(box := input_box; dest := input_dest)
+  math\linear\cglm\aabb_center(input_box input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -378,10 +378,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   check if AABB contains other AABB
 
-  **Call shape:**
+  **Call shape [`glm_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L9929):**
 
   ```lm2
-  math\linear\cglm\aabb_contains(box := input_box; other := input_other)
+  math\linear\cglm\aabb_contains(input_box input_other)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -394,10 +394,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   crops a bounding box with another one.
 
-  **Call shape:**
+  **Call shape [`glm_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L9903):**
 
   ```lm2
-  math\linear\cglm\aabb_crop(box := input_box; cropBox := input_cropBox; dest := input_dest)
+  math\linear\cglm\aabb_crop(input_box input_cropBox input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -410,10 +410,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   crops a bounding box with another one.
 
-  **Call shape:**
+  **Call shape [`glm_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L9882):**
 
   ```lm2
-  math\linear\cglm\aabb_crop_until(box := input_box; cropBox := input_cropBox; clampBox := input_clampBox; dest := input_dest)
+  math\linear\cglm\aabb_crop_until(input_box input_cropBox input_clampBox input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -426,10 +426,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   invalidate AABB min and max values
 
-  **Call shape:**
+  **Call shape [`glm_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L10000):**
 
   ```lm2
-  math\linear\cglm\aabb_invalidate(box := input_box)
+  math\linear\cglm\aabb_invalidate(input_box)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -442,10 +442,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   check if AABB is valid or not
 
-  **Call shape:**
+  **Call shape [`glm_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L9956):**
 
   ```lm2
-  math\linear\cglm\aabb_isvalid(box := input_box)
+  math\linear\cglm\aabb_isvalid(input_box)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -458,10 +458,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   merges two AABB bounding box and creates new one
 
-  **Call shape:**
+  **Call shape [`glm_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L9860):**
 
   ```lm2
-  math\linear\cglm\aabb_merge(box1 := input_box1; box2 := input_box2; dest := input_dest)
+  math\linear\cglm\aabb_merge(input_box1 input_box2 input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -474,10 +474,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   check if point is inside of AABB
 
-  **Call shape:**
+  **Call shape [`glm_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L18566):**
 
   ```lm2
-  math\linear\cglm\aabb_point(box := input_box; point := input_point)
+  math\linear\cglm\aabb_point(input_box input_point)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -488,10 +488,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
 - [`math\linear\aabb_print`](../../docs/core_catalog/bindings/math.lm2#L18417)
 
-  **Call shape:**
+  **Call shape [`glm_aabb_print`](../../docs/core_catalog/bindings/math.lm2#L18417):**
 
   ```lm2
-  math\linear\cglm\aabb_print(bbox := input_bbox; tag := input_tag; ostream := input_ostream)
+  math\linear\cglm\aabb_print(input_bbox input_tag input_ostream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -504,10 +504,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   radius of sphere which surrounds AABB
 
-  **Call shape:**
+  **Call shape [`glm_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L9975):**
 
   ```lm2
-  math\linear\cglm\aabb_radius(box := input_box)
+  math\linear\cglm\aabb_radius(input_box)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -520,10 +520,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   distance between of min and max
 
-  **Call shape:**
+  **Call shape [`glm_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L9981):**
 
   ```lm2
-  math\linear\cglm\aabb_size(box := input_box)
+  math\linear\cglm\aabb_size(input_box)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -536,10 +536,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   check if AABB intersects with sphere
 
-  **Call shape:**
+  **Call shape [`glm_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L18590):**
 
   ```lm2
-  math\linear\cglm\aabb_sphere(box := input_box; s := input_s)
+  math\linear\cglm\aabb_sphere(input_box input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -552,10 +552,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   apply transform to Axis-Aligned Bounding Box
 
-  **Call shape:**
+  **Call shape [`glm_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L18529):**
 
   ```lm2
-  math\linear\cglm\aabb_transform(box := input_box; m := input_m; dest := input_dest)
+  math\linear\cglm\aabb_transform(input_box input_m input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -566,211 +566,211 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
 - [`math\linear\glmc_aabb2d_aabb`](../../docs/core_catalog/bindings/math.lm2#L9769)
 
-  **Call shape:**
+  **Call shape [`glmc_aabb2d_aabb`](../../docs/core_catalog/bindings/math.lm2#L9769):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_aabb(aabb := input_aabb; other := input_other)
+  math\linear\cglm\glmc_aabb2d_aabb(input_aabb input_other)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [aabb2d.h:72](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L72)
+  Source: [aabb2d.h:72](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L72) · [aabb2d.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/aabb2d.c#L88)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_69a995d926fbb135).
 
 - [`math\linear\glmc_aabb2d_center`](../../docs/core_catalog/bindings/math.lm2#L18325)
 
-  **Call shape:**
+  **Call shape [`glmc_aabb2d_center`](../../docs/core_catalog/bindings/math.lm2#L18325):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_center(aabb := input_aabb; dest := input_dest)
+  math\linear\cglm\glmc_aabb2d_center(input_aabb input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [aabb2d.h:68](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L68)
+  Source: [aabb2d.h:68](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L68) · [aabb2d.c:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/aabb2d.c#L82)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d22106a823580d46).
 
 - [`math\linear\glmc_aabb2d_circle`](../../docs/core_catalog/bindings/math.lm2#L18378)
 
-  **Call shape:**
+  **Call shape [`glmc_aabb2d_circle`](../../docs/core_catalog/bindings/math.lm2#L18378):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_circle(aabb := input_aabb; s := input_s)
+  math\linear\cglm\glmc_aabb2d_circle(input_aabb input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [aabb2d.h:84](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L84)
+  Source: [aabb2d.h:84](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L84) · [aabb2d.c:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/aabb2d.c#L106)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e1fced1a645b8278).
 
 - [`math\linear\glmc_aabb2d_contains`](../../docs/core_catalog/bindings/math.lm2#L9775)
 
-  **Call shape:**
+  **Call shape [`glmc_aabb2d_contains`](../../docs/core_catalog/bindings/math.lm2#L9775):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_contains(aabb := input_aabb; other := input_other)
+  math\linear\cglm\glmc_aabb2d_contains(input_aabb input_other)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [aabb2d.h:80](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L80)
+  Source: [aabb2d.h:80](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L80) · [aabb2d.c:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/aabb2d.c#L100)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_71c1c5a79016cd4b).
 
 - [`math\linear\glmc_aabb2d_copy`](../../docs/core_catalog/bindings/math.lm2#L9739)
 
-  **Call shape:**
+  **Call shape [`glmc_aabb2d_copy`](../../docs/core_catalog/bindings/math.lm2#L9739):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_copy(aabb := input_aabb; dest := input_dest)
+  math\linear\cglm\glmc_aabb2d_copy(input_aabb input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [aabb2d.h:25](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L25)
+  Source: [aabb2d.h:25](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L25) · [aabb2d.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/aabb2d.c#L19)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3092f31a0c6382f7).
 
 - [`math\linear\glmc_aabb2d_crop`](../../docs/core_catalog/bindings/math.lm2#L9722)
 
-  **Call shape:**
+  **Call shape [`glmc_aabb2d_crop`](../../docs/core_catalog/bindings/math.lm2#L9722):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_crop(aabb := input_aabb; cropAabb := input_cropAabb; dest := input_dest)
+  math\linear\cglm\glmc_aabb2d_crop(input_aabb input_cropAabb input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [aabb2d.h:37](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L37)
+  Source: [aabb2d.h:37](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L37) · [aabb2d.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/aabb2d.c#L37)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0ab4772e9b5274e8).
 
 - [`math\linear\glmc_aabb2d_crop_until`](../../docs/core_catalog/bindings/math.lm2#L9702)
 
-  **Call shape:**
+  **Call shape [`glmc_aabb2d_crop_until`](../../docs/core_catalog/bindings/math.lm2#L9702):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_crop_until(aabb := input_aabb; cropAabb := input_cropAabb; clampAabb := input_clampAabb; dest := input_dest)
+  math\linear\cglm\glmc_aabb2d_crop_until(input_aabb input_cropAabb input_clampAabb input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [aabb2d.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L41)
+  Source: [aabb2d.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L41) · [aabb2d.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/aabb2d.c#L43)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7929d382702227cd).
 
 - [`math\linear\glmc_aabb2d_diag`](../../docs/core_catalog/bindings/math.lm2#L9815)
 
-  **Call shape:**
+  **Call shape [`glmc_aabb2d_diag`](../../docs/core_catalog/bindings/math.lm2#L9815):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_diag(aabb := input_aabb)
+  math\linear\cglm\glmc_aabb2d_diag(input_aabb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [aabb2d.h:56](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L56)
+  Source: [aabb2d.h:56](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L56) · [aabb2d.c:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/aabb2d.c#L64)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8910433192d20747).
 
 - [`math\linear\glmc_aabb2d_invalidate`](../../docs/core_catalog/bindings/math.lm2#L9840)
 
-  **Call shape:**
+  **Call shape [`glmc_aabb2d_invalidate`](../../docs/core_catalog/bindings/math.lm2#L9840):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_invalidate(aabb := input_aabb)
+  math\linear\cglm\glmc_aabb2d_invalidate(input_aabb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [aabb2d.h:48](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L48)
+  Source: [aabb2d.h:48](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L48) · [aabb2d.c:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/aabb2d.c#L52)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c88db1c999ba7b2a).
 
 - [`math\linear\glmc_aabb2d_isvalid`](../../docs/core_catalog/bindings/math.lm2#L9794)
 
-  **Call shape:**
+  **Call shape [`glmc_aabb2d_isvalid`](../../docs/core_catalog/bindings/math.lm2#L9794):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_isvalid(aabb := input_aabb)
+  math\linear\cglm\glmc_aabb2d_isvalid(input_aabb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [aabb2d.h:52](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L52)
+  Source: [aabb2d.h:52](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L52) · [aabb2d.c:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/aabb2d.c#L58)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3037a517dbcfddb1).
 
 - [`math\linear\glmc_aabb2d_merge`](../../docs/core_catalog/bindings/math.lm2#L9679)
 
-  **Call shape:**
+  **Call shape [`glmc_aabb2d_merge`](../../docs/core_catalog/bindings/math.lm2#L9679):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_merge(aabb1 := input_aabb1; aabb2 := input_aabb2; dest := input_dest)
+  math\linear\cglm\glmc_aabb2d_merge(input_aabb1 input_aabb2 input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [aabb2d.h:33](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L33)
+  Source: [aabb2d.h:33](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L33) · [aabb2d.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/aabb2d.c#L31)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_efd88be539aafa85).
 
 - [`math\linear\glmc_aabb2d_point`](../../docs/core_catalog/bindings/math.lm2#L18354)
 
-  **Call shape:**
+  **Call shape [`glmc_aabb2d_point`](../../docs/core_catalog/bindings/math.lm2#L18354):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_point(aabb := input_aabb; point := input_point)
+  math\linear\cglm\glmc_aabb2d_point(input_aabb input_point)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [aabb2d.h:76](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L76)
+  Source: [aabb2d.h:76](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L76) · [aabb2d.c:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/aabb2d.c#L94)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e8cef601fd8cb849).
 
 - [`math\linear\glmc_aabb2d_radius`](../../docs/core_catalog/bindings/math.lm2#L9820)
 
-  **Call shape:**
+  **Call shape [`glmc_aabb2d_radius`](../../docs/core_catalog/bindings/math.lm2#L9820):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_radius(aabb := input_aabb)
+  math\linear\cglm\glmc_aabb2d_radius(input_aabb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [aabb2d.h:64](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L64)
+  Source: [aabb2d.h:64](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L64) · [aabb2d.c:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/aabb2d.c#L76)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f32ee43e2dde2b08).
 
 - [`math\linear\glmc_aabb2d_sizev`](../../docs/core_catalog/bindings/math.lm2#L18331)
 
-  **Call shape:**
+  **Call shape [`glmc_aabb2d_sizev`](../../docs/core_catalog/bindings/math.lm2#L18331):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_sizev(aabb := input_aabb; dest := input_dest)
+  math\linear\cglm\glmc_aabb2d_sizev(input_aabb input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [aabb2d.h:60](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L60)
+  Source: [aabb2d.h:60](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L60) · [aabb2d.c:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/aabb2d.c#L70)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9d7a566c2adcad47).
 
 - [`math\linear\glmc_aabb2d_transform`](../../docs/core_catalog/bindings/math.lm2#L18300)
 
-  **Call shape:**
+  **Call shape [`glmc_aabb2d_transform`](../../docs/core_catalog/bindings/math.lm2#L18300):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_transform(aabb := input_aabb; m := input_m; dest := input_dest)
+  math\linear\cglm\glmc_aabb2d_transform(input_aabb input_m input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [aabb2d.h:29](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L29)
+  Source: [aabb2d.h:29](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L29) · [aabb2d.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/aabb2d.c#L25)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_701a98564c199162).
 
@@ -778,10 +778,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   DEPRECATED! use _diag
 
-  **Call shape:**
+  **Call shape [`glmc_aabb2d_zero`](../../docs/core_catalog/bindings/math.lm2#L9846):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_zero(aabb := input_aabb)
+  math\linear\cglm\glmc_aabb2d_zero(input_aabb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -792,183 +792,183 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
 - [`math\linear\glmc_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L9940)
 
-  **Call shape:**
+  **Call shape [`glmc_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L9940):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_aabb(box := input_box; other := input_other)
+  math\linear\cglm\glmc_aabb_aabb(input_box input_other)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [box.h:61](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L61)
+  Source: [box.h:61](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L61) · [box.c:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/box.c#L76)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_701275b47c4f527e).
 
 - [`math\linear\glmc_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L18554)
 
-  **Call shape:**
+  **Call shape [`glmc_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L18554):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_center(box := input_box; dest := input_dest)
+  math\linear\cglm\glmc_aabb_center(input_box input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [box.h:57](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L57)
+  Source: [box.h:57](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L57) · [box.c:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/box.c#L70)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_afd745a2f1ba8ca3).
 
 - [`math\linear\glmc_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L9946)
 
-  **Call shape:**
+  **Call shape [`glmc_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L9946):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_contains(box := input_box; other := input_other)
+  math\linear\cglm\glmc_aabb_contains(input_box input_other)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [box.h:69](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L69)
+  Source: [box.h:69](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L69) · [box.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/box.c#L88)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b3739c87a6bf21f0).
 
 - [`math\linear\glmc_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L9910)
 
-  **Call shape:**
+  **Call shape [`glmc_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L9910):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_crop(box := input_box; cropBox := input_cropBox; dest := input_dest)
+  math\linear\cglm\glmc_aabb_crop(input_box input_cropBox input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [box.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L26)
+  Source: [box.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L26) · [box.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/box.c#L25)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1bb2dd3cc444f10f).
 
 - [`math\linear\glmc_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L9890)
 
-  **Call shape:**
+  **Call shape [`glmc_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L9890):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_crop_until(box := input_box; cropBox := input_cropBox; clampBox := input_clampBox; dest := input_dest)
+  math\linear\cglm\glmc_aabb_crop_until(input_box input_cropBox input_clampBox input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [box.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L30)
+  Source: [box.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L30) · [box.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/box.c#L31)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6d1232b70b8d96aa).
 
 - [`math\linear\glmc_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L10005)
 
-  **Call shape:**
+  **Call shape [`glmc_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L10005):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_invalidate(box := input_box)
+  math\linear\cglm\glmc_aabb_invalidate(input_box)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [box.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L41)
+  Source: [box.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L41) · [box.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/box.c#L46)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_48a6d45004febaf5).
 
 - [`math\linear\glmc_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L9965)
 
-  **Call shape:**
+  **Call shape [`glmc_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L9965):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_isvalid(box := input_box)
+  math\linear\cglm\glmc_aabb_isvalid(input_box)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [box.h:45](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L45)
+  Source: [box.h:45](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L45) · [box.c:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/box.c#L52)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1e6e2f1b49b2ec0f).
 
 - [`math\linear\glmc_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L9867)
 
-  **Call shape:**
+  **Call shape [`glmc_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L9867):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_merge(box1 := input_box1; box2 := input_box2; dest := input_dest)
+  math\linear\cglm\glmc_aabb_merge(input_box1 input_box2 input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [box.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L22)
+  Source: [box.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L22) · [box.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/box.c#L19)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8bab67cf938fd728).
 
 - [`math\linear\glmc_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L18577)
 
-  **Call shape:**
+  **Call shape [`glmc_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L18577):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_point(box := input_box; point := input_point)
+  math\linear\cglm\glmc_aabb_point(input_box input_point)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [box.h:65](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L65)
+  Source: [box.h:65](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L65) · [box.c:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/box.c#L82)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_23a3dc4c534e98f5).
 
 - [`math\linear\glmc_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L9986)
 
-  **Call shape:**
+  **Call shape [`glmc_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L9986):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_radius(box := input_box)
+  math\linear\cglm\glmc_aabb_radius(input_box)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [box.h:53](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L53)
+  Source: [box.h:53](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L53) · [box.c:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/box.c#L64)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2a45d861b958b5e5).
 
 - [`math\linear\glmc_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L9991)
 
-  **Call shape:**
+  **Call shape [`glmc_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L9991):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_size(box := input_box)
+  math\linear\cglm\glmc_aabb_size(input_box)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [box.h:49](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L49)
+  Source: [box.h:49](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L49) · [box.c:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/box.c#L58)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2e4a6a4288f13c1b).
 
 - [`math\linear\glmc_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L18601)
 
-  **Call shape:**
+  **Call shape [`glmc_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L18601):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_sphere(box := input_box; s := input_s)
+  math\linear\cglm\glmc_aabb_sphere(input_box input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [box.h:73](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L73)
+  Source: [box.h:73](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L73) · [box.c:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/box.c#L94)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fa45c4ecfd0e6fb9).
 
 - [`math\linear\glmc_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L18536)
 
-  **Call shape:**
+  **Call shape [`glmc_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L18536):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_transform(box := input_box; m := input_m; dest := input_dest)
+  math\linear\cglm\glmc_aabb_transform(input_box input_m input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [box.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L18)
+  Source: [box.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L18) · [box.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/box.c#L13)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5dbc9cccb13019cc).
 
@@ -976,10 +976,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   apply transform to Axis-Aligned Bounding Box
 
-  **Call shape:**
+  **Call shape [`glms_aabb2d_`](../../docs/core_catalog/bindings/math.lm2#L11418):**
 
   ```lm2
-  math\linear\cglm\glms_aabb2d_(arg1 := input_arg1)
+  math\linear\cglm\glms_aabb2d_(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -992,10 +992,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   apply transform to Axis-Aligned Bounding Box
 
-  **Call shape:**
+  **Call shape [`glms_aabb_`](../../docs/core_catalog/bindings/math.lm2#L11424):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_(arg1 := input_arg1)
+  math\linear\cglm\glms_aabb_(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1006,10 +1006,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
 - [`math\linear\glms_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L10055)
 
-  **Call shape:**
+  **Call shape [`glms_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L10055):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_aabb(box := input_box; other := input_other)
+  math\linear\cglm\glms_aabb_aabb(input_box input_other)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1020,10 +1020,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
 - [`math\linear\glms_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L10122)
 
-  **Call shape:**
+  **Call shape [`glms_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L10122):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_center(box := input_box)
+  math\linear\cglm\glms_aabb_center(input_box)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1034,10 +1034,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
 - [`math\linear\glms_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L10061)
 
-  **Call shape:**
+  **Call shape [`glms_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L10061):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_contains(box := input_box; other := input_other)
+  math\linear\cglm\glms_aabb_contains(input_box input_other)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1048,10 +1048,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
 - [`math\linear\glms_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L10044)
 
-  **Call shape:**
+  **Call shape [`glms_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L10044):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_crop(box := input_box; cropBox := input_cropBox; dest := input_dest)
+  math\linear\cglm\glms_aabb_crop(input_box input_cropBox input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1062,10 +1062,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
 - [`math\linear\glms_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L10032)
 
-  **Call shape:**
+  **Call shape [`glms_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L10032):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_crop_until(box := input_box; cropBox := input_cropBox; clampBox := input_clampBox; dest := input_dest)
+  math\linear\cglm\glms_aabb_crop_until(input_box input_cropBox input_clampBox input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1076,10 +1076,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
 - [`math\linear\glms_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L10144)
 
-  **Call shape:**
+  **Call shape [`glms_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L10144):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_invalidate(box := input_box)
+  math\linear\cglm\glms_aabb_invalidate(input_box)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1090,10 +1090,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
 - [`math\linear\glms_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L10070)
 
-  **Call shape:**
+  **Call shape [`glms_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L10070):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_isvalid(box := input_box)
+  math\linear\cglm\glms_aabb_isvalid(input_box)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1104,10 +1104,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
 - [`math\linear\glms_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L10018)
 
-  **Call shape:**
+  **Call shape [`glms_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L10018):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_merge(box1 := input_box1; box2 := input_box2; dest := input_dest)
+  math\linear\cglm\glms_aabb_merge(input_box1 input_box2 input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1118,10 +1118,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
 - [`math\linear\glms_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L18828)
 
-  **Call shape:**
+  **Call shape [`glms_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L18828):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_point(box := input_box; point := input_point)
+  math\linear\cglm\glms_aabb_point(input_box input_point)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1132,10 +1132,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
 - [`math\linear\glms_aabb_print`](../../docs/core_catalog/bindings/math.lm2#L18791)
 
-  **Call shape:**
+  **Call shape [`glms_aabb_print`](../../docs/core_catalog/bindings/math.lm2#L18791):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_print(bbox := input_bbox; tag := input_tag; ostream := input_ostream)
+  math\linear\cglm\glms_aabb_print(input_bbox input_tag input_ostream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1146,10 +1146,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
 - [`math\linear\glms_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L10131)
 
-  **Call shape:**
+  **Call shape [`glms_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L10131):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_radius(box := input_box)
+  math\linear\cglm\glms_aabb_radius(input_box)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1160,10 +1160,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
 - [`math\linear\glms_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L10136)
 
-  **Call shape:**
+  **Call shape [`glms_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L10136):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_size(box := input_box)
+  math\linear\cglm\glms_aabb_size(input_box)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1174,10 +1174,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
 - [`math\linear\glms_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L18840)
 
-  **Call shape:**
+  **Call shape [`glms_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L18840):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_sphere(box := input_box; s := input_s)
+  math\linear\cglm\glms_aabb_sphere(input_box input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1188,10 +1188,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
 - [`math\linear\glms_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L18816)
 
-  **Call shape:**
+  **Call shape [`glms_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L18816):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_transform(box := input_box; m := input_m; dest := input_dest)
+  math\linear\cglm\glms_aabb_transform(input_box input_m input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1214,10 +1214,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   point using t by 𝐏(𝑡)=𝐀+𝑡𝐛
 
-  **Call shape:**
+  **Call shape [`glm_ray_at`](../../docs/core_catalog/bindings/math.lm2#L24460):**
 
   ```lm2
-  math\linear\cglm\ray_at(orig := input_orig; dir := input_dir; t := input_t; point := input_point)
+  math\linear\cglm\ray_at(input_orig input_dir input_t input_point)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1232,10 +1232,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   **Result:** whether there is intersection
 
-  **Call shape:**
+  **Call shape [`glm_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L24207):**
 
   ```lm2
-  math\linear\cglm\ray_triangle(origin := input_origin; direction := input_direction; v0 := input_v0; v1 := input_v1; v2 := input_v2; d := input_d)
+  math\linear\cglm\ray_triangle(input_origin input_direction input_v0 input_v1 input_v2 input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1246,29 +1246,29 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
 - [`math\linear\glmc_ray_at`](../../docs/core_catalog/bindings/math.lm2#L24451)
 
-  **Call shape:**
+  **Call shape [`glmc_ray_at`](../../docs/core_catalog/bindings/math.lm2#L24451):**
 
   ```lm2
-  math\linear\cglm\glmc_ray_at(orig := input_orig; dir := input_dir; t := input_t; point := input_point)
+  math\linear\cglm\glmc_ray_at(input_orig input_dir input_t input_point)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ray.h:35](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/ray.h#L35)
+  Source: [ray.h:35](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/ray.h#L35) · [ray.c:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/ray.c#L27)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a9d1be2722ee1fbd).
 
 - [`math\linear\glmc_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L24226)
 
-  **Call shape:**
+  **Call shape [`glmc_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L24226):**
 
   ```lm2
-  math\linear\cglm\glmc_ray_triangle(origin := input_origin; direction := input_direction; v0 := input_v0; v1 := input_v1; v2 := input_v2; d := input_d)
+  math\linear\cglm\glmc_ray_triangle(input_origin input_direction input_v0 input_v1 input_v2 input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ray.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/ray.h#L18)
+  Source: [ray.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/ray.h#L18) · [ray.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/ray.c#L6)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_aa6b57a94c99d110).
 
@@ -1278,10 +1278,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   **Result:** whether there is intersection
 
-  **Call shape:**
+  **Call shape [`glms_ray_`](../../docs/core_catalog/bindings/math.lm2#L11436):**
 
   ```lm2
-  math\linear\cglm\glms_ray_(arg1 := input_arg1)
+  math\linear\cglm\glms_ray_(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1292,10 +1292,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
 - [`math\linear\glms_ray_at`](../../docs/core_catalog/bindings/math.lm2#L25214)
 
-  **Call shape:**
+  **Call shape [`glms_ray_at`](../../docs/core_catalog/bindings/math.lm2#L25214):**
 
   ```lm2
-  math\linear\cglm\glms_ray_at(orig := input_orig; dir := input_dir; t := input_t)
+  math\linear\cglm\glms_ray_at(input_orig input_dir input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1306,10 +1306,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
 - [`math\linear\glms_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L25134)
 
-  **Call shape:**
+  **Call shape [`glms_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L25134):**
 
   ```lm2
-  math\linear\cglm\glms_ray_triangle(origin := input_origin; direction := input_direction; v0 := input_v0; v1 := input_v1; v2 := input_v2; d := input_d)
+  math\linear\cglm\glms_ray_triangle(input_origin input_direction input_v0 input_v1 input_v2 input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1334,10 +1334,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   **Result:** whether there is intersection
 
-  **Call shape:**
+  **Call shape [`glm_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L24270):**
 
   ```lm2
-  math\linear\cglm\ray_sphere(origin := input_origin; dir := input_dir; s := input_s; t1 := input_t1; t2 := input_t2)
+  math\linear\cglm\ray_sphere(input_origin input_dir input_s input_t1 input_t2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1350,10 +1350,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   merges two spheres and creates a new one
 
-  **Call shape:**
+  **Call shape [`glm_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L14575):**
 
   ```lm2
-  math\linear\cglm\sphere_merge(s1 := input_s1; s2 := input_s2; dest := input_dest)
+  math\linear\cglm\sphere_merge(input_s1 input_s2 input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1366,10 +1366,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   check if sphere intersects with point
 
-  **Call shape:**
+  **Call shape [`glm_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L25489):**
 
   ```lm2
-  math\linear\cglm\sphere_point(s := input_s; point := input_point)
+  math\linear\cglm\sphere_point(input_s input_point)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1384,10 +1384,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   **Result:** returns radii
 
-  **Call shape:**
+  **Call shape [`glm_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L14614):**
 
   ```lm2
-  math\linear\cglm\sphere_radii(s := input_s)
+  math\linear\cglm\sphere_radii(input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1400,10 +1400,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   check if two sphere intersects
 
-  **Call shape:**
+  **Call shape [`glm_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L14587):**
 
   ```lm2
-  math\linear\cglm\sphere_sphere(s1 := input_s1; s2 := input_s2)
+  math\linear\cglm\sphere_sphere(input_s1 input_s2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1416,10 +1416,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   apply transform to sphere, it is just wrapper for glm_mat4_mulv3
 
-  **Call shape:**
+  **Call shape [`glm_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L25465):**
 
   ```lm2
-  math\linear\cglm\sphere_transform(s := input_s; m := input_m; dest := input_dest)
+  math\linear\cglm\sphere_transform(input_s input_m input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1430,94 +1430,94 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
 - [`math\linear\glmc_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L24287)
 
-  **Call shape:**
+  **Call shape [`glmc_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L24287):**
 
   ```lm2
-  math\linear\cglm\glmc_ray_sphere(origin := input_origin; dir := input_dir; s := input_s; t1 := input_t1; t2 := input_t2)
+  math\linear\cglm\glmc_ray_sphere(input_origin input_dir input_s input_t1 input_t2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ray.h:27](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/ray.h#L27)
+  Source: [ray.h:27](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/ray.h#L27) · [ray.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/ray.c#L17)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_28493b2c09dad03b).
 
 - [`math\linear\glmc_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L14567)
 
-  **Call shape:**
+  **Call shape [`glmc_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L14567):**
 
   ```lm2
-  math\linear\cglm\glmc_sphere_merge(s1 := input_s1; s2 := input_s2; dest := input_dest)
+  math\linear\cglm\glmc_sphere_merge(input_s1 input_s2 input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [sphere.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/sphere.h#L26)
+  Source: [sphere.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/sphere.h#L26) · [sphere.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/sphere.c#L25)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b76fd02cf9369839).
 
 - [`math\linear\glmc_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L25500)
 
-  **Call shape:**
+  **Call shape [`glmc_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L25500):**
 
   ```lm2
-  math\linear\cglm\glmc_sphere_point(s := input_s; point := input_point)
+  math\linear\cglm\glmc_sphere_point(input_s input_point)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [sphere.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/sphere.h#L34)
+  Source: [sphere.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/sphere.h#L34) · [sphere.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/sphere.c#L37)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5be135cb6187089f).
 
 - [`math\linear\glmc_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L14607)
 
-  **Call shape:**
+  **Call shape [`glmc_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L14607):**
 
   ```lm2
-  math\linear\cglm\glmc_sphere_radii(s := input_s)
+  math\linear\cglm\glmc_sphere_radii(input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [sphere.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/sphere.h#L18)
+  Source: [sphere.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/sphere.h#L18) · [sphere.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/sphere.c#L13)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_77b5287c87616db1).
 
 - [`math\linear\glmc_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L14598)
 
-  **Call shape:**
+  **Call shape [`glmc_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L14598):**
 
   ```lm2
-  math\linear\cglm\glmc_sphere_sphere(s1 := input_s1; s2 := input_s2)
+  math\linear\cglm\glmc_sphere_sphere(input_s1 input_s2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [sphere.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/sphere.h#L30)
+  Source: [sphere.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/sphere.h#L30) · [sphere.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/sphere.c#L31)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d83aa1e10050efb5).
 
 - [`math\linear\glmc_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L25457)
 
-  **Call shape:**
+  **Call shape [`glmc_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L25457):**
 
   ```lm2
-  math\linear\cglm\glmc_sphere_transform(s := input_s; m := input_m; dest := input_dest)
+  math\linear\cglm\glmc_sphere_transform(input_s input_m input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [sphere.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/sphere.h#L22)
+  Source: [sphere.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/sphere.h#L22) · [sphere.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/sphere.c#L19)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9df210a308d27562).
 
 - [`math\linear\glms_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L25152)
 
-  **Call shape:**
+  **Call shape [`glms_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L25152):**
 
   ```lm2
-  math\linear\cglm\glms_ray_sphere(origin := input_origin; dir := input_dir; s := input_s; t1 := input_t1; t2 := input_t2)
+  math\linear\cglm\glms_ray_sphere(input_origin input_dir input_s input_t1 input_t2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1530,10 +1530,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   merges two spheres and creates a new one
 
-  **Call shape:**
+  **Call shape [`glms_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L15170):**
 
   ```lm2
-  math\linear\cglm\glms_sphere_merge(s1 := input_s1; s2 := input_s2)
+  math\linear\cglm\glms_sphere_merge(input_s1 input_s2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1546,10 +1546,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   check if sphere intersects with point
 
-  **Call shape:**
+  **Call shape [`glms_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L25968):**
 
   ```lm2
-  math\linear\cglm\glms_sphere_point(s := input_s; point := input_point)
+  math\linear\cglm\glms_sphere_point(input_s input_point)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1564,10 +1564,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   **Result:** returns radii
 
-  **Call shape:**
+  **Call shape [`glms_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L15193):**
 
   ```lm2
-  math\linear\cglm\glms_sphere_radii(s := input_s)
+  math\linear\cglm\glms_sphere_radii(input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1580,10 +1580,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   check if two sphere intersects
 
-  **Call shape:**
+  **Call shape [`glms_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L15182):**
 
   ```lm2
-  math\linear\cglm\glms_sphere_sphere(s1 := input_s1; s2 := input_s2)
+  math\linear\cglm\glms_sphere_sphere(input_s1 input_s2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1598,10 +1598,10 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   **Result:** transformed sphere
 
-  **Call shape:**
+  **Call shape [`glms_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L25941):**
 
   ```lm2
-  math\linear\cglm\glms_sphere_transform(s := input_s; m := input_m)
+  math\linear\cglm\glms_sphere_transform(input_s input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

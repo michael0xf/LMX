@@ -37,10 +37,10 @@
 
   Надувание формы.
 
-  **Форма вызова:**
+  **Форма вызова [`c2Inflate`](../../docs/core_catalog/bindings/geo.lm2#L888):**
 
   ```lm2
-  geo\collision\cute_c2\c2Inflate(shape := input_shape; type := input_type; skin_factor := input_skin_factor)
+  geo\collision\cute_c2\c2Inflate(input_shape input_type input_skin_factor)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -51,10 +51,10 @@
 
 - [`geo\collision\c2Project`](../../docs/core_catalog/bindings/geo.lm2#L566)
 
-  **Форма вызова:**
+  **Форма вызова [`c2Project`](../../docs/core_catalog/bindings/geo.lm2#L566):**
 
   ```lm2
-  geo\collision\cute_c2\c2Project(h := input_h; p := input_p)
+  geo\collision\cute_c2\c2Project(input_h input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -65,10 +65,10 @@
 
 - [`geo\collision\c2Transform`](../../docs/core_catalog/bindings/geo.lm2#L685)
 
-  **Форма вызова:**
+  **Форма вызова [`c2Transform`](../../docs/core_catalog/bindings/geo.lm2#L685):**
 
   ```lm2
-  geo\collision\cute_c2\c2Transform(p := input_p; radians := input_radians)
+  geo\collision\cute_c2\c2Transform(input_p input_radians)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -91,10 +91,10 @@
 
 - [`geo\collision\c2CastRay`](../../docs/core_catalog/bindings/geo.lm2#L554)
 
-  **Форма вызова:**
+  **Форма вызова [`c2CastRay`](../../docs/core_catalog/bindings/geo.lm2#L554):**
 
   ```lm2
-  geo\collision\cute_c2\c2CastRay(A := input_A; B := input_B; bx := input_bx; typeB := input_typeB; out := input_out)
+  geo\collision\cute_c2\c2CastRay(input_A input_B input_bx input_typeB input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -105,10 +105,10 @@
 
 - [`geo\collision\c2Collide`](../../docs/core_catalog/bindings/geo.lm2#L837)
 
-  **Форма вызова:**
+  **Форма вызова [`c2Collide`](../../docs/core_catalog/bindings/geo.lm2#L837):**
 
   ```lm2
-  geo\collision\cute_c2\c2Collide(A := input_A; ax := input_ax; typeA := input_typeA; B := input_B; bx := input_bx; typeB := input_typeB; m := input_m)
+  geo\collision\cute_c2\c2Collide(input_A input_ax input_typeA input_B input_bx input_typeB input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -121,10 +121,10 @@
 
   Общие процедуры обнаружения коллизий, полезные для игр, которые хотят использовать некоторый полиморфизм для написания более общего кода. Внутренне вызывает различные вышеуказанные function. Для AABB/кругов/капсул ax и bx игнорируются. Для полигонов ax и bx могут определять трансформации модели в мир (только для полигонов) или быть NULL для тождественных преобразований.
 
-  **Форма вызова:**
+  **Форма вызова [`c2Collided`](../../docs/core_catalog/bindings/geo.lm2#L861):**
 
   ```lm2
-  geo\collision\cute_c2\c2Collided(A := input_A; ax := input_ax; typeA := input_typeA; B := input_B; bx := input_bx; typeB := input_typeB)
+  geo\collision\cute_c2\c2Collided(input_A input_ax input_typeA input_B input_bx input_typeB)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -137,10 +137,10 @@
 
   Это расширенная function, предназначенная для людей, которые знают, что делают.
 
-  **Форма вызова:**
+  **Форма вызова [`c2GJK`](../../docs/core_catalog/bindings/geo.lm2#L789):**
 
   ```lm2
-  geo\collision\cute_c2\c2GJK(A := input_A; typeA := input_typeA; ax_ptr := input_ax_ptr; B := input_B; typeB := input_typeB; bx_ptr := input_bx_ptr; outA := input_outA; outB := input_outB; use_radius := input_use_radius; iterations := input_iterations; cache := input_cache)
+  geo\collision\cute_c2\c2GJK(input_A input_typeA input_ax_ptr input_B input_typeB input_bx_ptr input_outA input_outB input_use_radius input_iterations input_cache)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -151,10 +151,10 @@
 
 - [`geo\collision\c2Intersect`](../../docs/core_catalog/bindings/geo.lm2#L656)
 
-  **Форма вызова:**
+  **Форма вызова [`c2Intersect`](../../docs/core_catalog/bindings/geo.lm2#L656):**
 
   ```lm2
-  geo\collision\cute_c2\c2Intersect(a := input_a; b := input_b; da := input_da; db := input_db)
+  geo\collision\cute_c2\c2Intersect(input_a input_b input_da input_db)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -167,10 +167,10 @@
 
   Возвращает true, если интересуют два заданных object.
 
-  **Форма вызова:**
+  **Форма вызова [`ccdGJKIntersect`](../../docs/core_catalog/bindings/geo.lm2#L1265):**
 
   ```lm2
-  geo\collision\libccd\ccdGJKIntersect(obj1 := input_obj1; obj2 := input_obj2; ccd := input_ccd)
+  geo\collision\libccd\ccdGJKIntersect(input_obj1 input_obj2 input_ccd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -183,10 +183,10 @@
 
   Вычисляет проникновение obj2 в obj1. Возвращается глубина проникновения, направление и положение. Это значит, что если obj2 переводится на глубину расстояния в направлении dir, то object будут иметь соприкасающийся контакт, pos должна быть позицией в глобальных координатах, где должна иметь место сила.
 
-  **Форма вызова:**
+  **Форма вызова [`ccdGJKPenetration`](../../docs/core_catalog/bindings/geo.lm2#L1315):**
 
   ```lm2
-  geo\collision\libccd\ccdGJKPenetration(obj1 := input_obj1; obj2 := input_obj2; ccd := input_ccd; depth := input_depth; dir := input_dir; pos := input_pos)
+  geo\collision\libccd\ccdGJKPenetration(input_obj1 input_obj2 input_ccd input_depth input_dir input_pos)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -199,10 +199,10 @@
 
   Эта function вычисляет вектор разделения двух object. Вектор разделения — это минимальный перевод obj2 для разделения obj1 и obj2 (без пересечения). Возвращает 0, если obj1 и obj2 пересекаются и sep заполнен вектором перевода. Если obj1 и obj2 не пересекаются, возвращается -1. Если memory allocation не удалось, возвращается -2.
 
-  **Форма вызова:**
+  **Форма вызова [`ccdGJKSeparate`](../../docs/core_catalog/bindings/geo.lm2#L1292):**
 
   ```lm2
-  geo\collision\libccd\ccdGJKSeparate(obj1 := input_obj1; obj2 := input_obj2; ccd := input_ccd; sep := input_sep)
+  geo\collision\libccd\ccdGJKSeparate(input_obj1 input_obj2 input_ccd input_sep)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -215,10 +215,10 @@
 
   Возвращает true, если два заданных object пересекаются — используется алгоритм MPR.
 
-  **Форма вызова:**
+  **Форма вызова [`ccdMPRIntersect`](../../docs/core_catalog/bindings/geo.lm2#L1273):**
 
   ```lm2
-  geo\collision\libccd\ccdMPRIntersect(obj1 := input_obj1; obj2 := input_obj2; ccd := input_ccd)
+  geo\collision\libccd\ccdMPRIntersect(input_obj1 input_obj2 input_ccd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -242,7 +242,7 @@ Examples:
         c.lmx_text_hash_extra_libccd_readonly_ccd_t_fddb32579d: ccd
         return: int
         run:
-            return: geo\collision\ccdGJKIntersect(obj1 := obj1; obj2 := obj2; ccd := ccd)
+            return: geo\collision\ccdGJKIntersect(obj1 obj2 ccd)
 ```
 
 Нативные входы этого примера:
@@ -277,10 +277,10 @@ Examples:
 
 - [`geo\collision\c2AABBtoAABB`](../../docs/core_catalog/bindings/geo.lm2#L22)
 
-  **Форма вызова:**
+  **Форма вызова [`c2AABBtoAABB`](../../docs/core_catalog/bindings/geo.lm2#L22):**
 
   ```lm2
-  geo\collision\cute_c2\c2AABBtoAABB(A := input_A; B := input_B)
+  geo\collision\cute_c2\c2AABBtoAABB(input_A input_B)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -291,10 +291,10 @@ Examples:
 
 - [`geo\collision\c2AABBtoAABBManifold`](../../docs/core_catalog/bindings/geo.lm2#L283)
 
-  **Форма вызова:**
+  **Форма вызова [`c2AABBtoAABBManifold`](../../docs/core_catalog/bindings/geo.lm2#L283):**
 
   ```lm2
-  geo\collision\cute_c2\c2AABBtoAABBManifold(A := input_A; B := input_B; m := input_m)
+  geo\collision\cute_c2\c2AABBtoAABBManifold(input_A input_B input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -305,10 +305,10 @@ Examples:
 
 - [`geo\collision\c2AABBtoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L295)
 
-  **Форма вызова:**
+  **Форма вызова [`c2AABBtoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L295):**
 
   ```lm2
-  geo\collision\cute_c2\c2AABBtoCapsule(A := input_A; B := input_B)
+  geo\collision\cute_c2\c2AABBtoCapsule(input_A input_B)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -319,10 +319,10 @@ Examples:
 
 - [`geo\collision\c2AABBtoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L308)
 
-  **Форма вызова:**
+  **Форма вызова [`c2AABBtoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L308):**
 
   ```lm2
-  geo\collision\cute_c2\c2AABBtoCapsuleManifold(A := input_A; B := input_B; m := input_m)
+  geo\collision\cute_c2\c2AABBtoCapsuleManifold(input_A input_B input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -333,10 +333,10 @@ Examples:
 
 - [`geo\collision\c2AABBtoPoly`](../../docs/core_catalog/bindings/geo.lm2#L322)
 
-  **Форма вызова:**
+  **Форма вызова [`c2AABBtoPoly`](../../docs/core_catalog/bindings/geo.lm2#L322):**
 
   ```lm2
-  geo\collision\cute_c2\c2AABBtoPoly(A := input_A; B := input_B; bx := input_bx)
+  geo\collision\cute_c2\c2AABBtoPoly(input_A input_B input_bx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -349,10 +349,10 @@ Examples:
 
   Формирует c2Poly и использует c2PolytoPolyManifold.
 
-  **Форма вызова:**
+  **Форма вызова [`c2AABBtoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L338):**
 
   ```lm2
-  geo\collision\cute_c2\c2AABBtoPolyManifold(A := input_A; B := input_B; bx := input_bx; m := input_m)
+  geo\collision\cute_c2\c2AABBtoPolyManifold(input_A input_B input_bx input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -363,10 +363,10 @@ Examples:
 
 - [`geo\collision\c2CapsuletoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L34)
 
-  **Форма вызова:**
+  **Форма вызова [`c2CapsuletoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L34):**
 
   ```lm2
-  geo\collision\cute_c2\c2CapsuletoCapsule(A := input_A; B := input_B)
+  geo\collision\cute_c2\c2CapsuletoCapsule(input_A input_B)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -377,10 +377,10 @@ Examples:
 
 - [`geo\collision\c2CapsuletoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L351)
 
-  **Форма вызова:**
+  **Форма вызова [`c2CapsuletoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L351):**
 
   ```lm2
-  geo\collision\cute_c2\c2CapsuletoCapsuleManifold(A := input_A; B := input_B; m := input_m)
+  geo\collision\cute_c2\c2CapsuletoCapsuleManifold(input_A input_B input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -391,10 +391,10 @@ Examples:
 
 - [`geo\collision\c2CapsuletoPoly`](../../docs/core_catalog/bindings/geo.lm2#L365)
 
-  **Форма вызова:**
+  **Форма вызова [`c2CapsuletoPoly`](../../docs/core_catalog/bindings/geo.lm2#L365):**
 
   ```lm2
-  geo\collision\cute_c2\c2CapsuletoPoly(A := input_A; B := input_B; bx := input_bx)
+  geo\collision\cute_c2\c2CapsuletoPoly(input_A input_B input_bx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -405,10 +405,10 @@ Examples:
 
 - [`geo\collision\c2CapsuletoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L380)
 
-  **Форма вызова:**
+  **Форма вызова [`c2CapsuletoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L380):**
 
   ```lm2
-  geo\collision\cute_c2\c2CapsuletoPolyManifold(A := input_A; B := input_B; bx := input_bx; m := input_m)
+  geo\collision\cute_c2\c2CapsuletoPolyManifold(input_A input_B input_bx input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -419,10 +419,10 @@ Examples:
 
 - [`geo\collision\c2CircletoAABB`](../../docs/core_catalog/bindings/geo.lm2#L392)
 
-  **Форма вызова:**
+  **Форма вызова [`c2CircletoAABB`](../../docs/core_catalog/bindings/geo.lm2#L392):**
 
   ```lm2
-  geo\collision\cute_c2\c2CircletoAABB(A := input_A; B := input_B)
+  geo\collision\cute_c2\c2CircletoAABB(input_A input_B)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -433,10 +433,10 @@ Examples:
 
 - [`geo\collision\c2CircletoAABBManifold`](../../docs/core_catalog/bindings/geo.lm2#L405)
 
-  **Форма вызова:**
+  **Форма вызова [`c2CircletoAABBManifold`](../../docs/core_catalog/bindings/geo.lm2#L405):**
 
   ```lm2
-  geo\collision\cute_c2\c2CircletoAABBManifold(A := input_A; B := input_B; m := input_m)
+  geo\collision\cute_c2\c2CircletoAABBManifold(input_A input_B input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -449,10 +449,10 @@ Examples:
 
   См.: https://randygaul.github.io/math/collision-detection/2014/07/01/Distance-Point-to-Line-Segment.html.
 
-  **Форма вызова:**
+  **Форма вызова [`c2CircletoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L418):**
 
   ```lm2
-  geo\collision\cute_c2\c2CircletoCapsule(A := input_A; B := input_B)
+  geo\collision\cute_c2\c2CircletoCapsule(input_A input_B)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -463,10 +463,10 @@ Examples:
 
 - [`geo\collision\c2CircletoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L431)
 
-  **Форма вызова:**
+  **Форма вызова [`c2CircletoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L431):**
 
   ```lm2
-  geo\collision\cute_c2\c2CircletoCapsuleManifold(A := input_A; B := input_B; m := input_m)
+  geo\collision\cute_c2\c2CircletoCapsuleManifold(input_A input_B input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -479,10 +479,10 @@ Examples:
 
   boolean обнаружение столкновений, эти версии работают быстрее, чем версии коллектора, но дают только результат YES/нет результата.
 
-  **Форма вызова:**
+  **Форма вызова [`c2CircletoCircle`](../../docs/core_catalog/bindings/geo.lm2#L47):**
 
   ```lm2
-  geo\collision\cute_c2\c2CircletoCircle(A := input_A; B := input_B)
+  geo\collision\cute_c2\c2CircletoCircle(input_A input_B)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -495,10 +495,10 @@ Examples:
 
   создание многообразия. Эти function (обычно) медленнее, чем boolean версии, но вычисляют одну или две точки, представляющие плоскость контакта. Эта информация обычно необходима для разрешения и предотвращения столкновений фигур. Если конфликта не произошло, элемент счетчика структуры коллектора устанавливается на 0.
 
-  **Форма вызова:**
+  **Форма вызова [`c2CircletoCircleManifold`](../../docs/core_catalog/bindings/geo.lm2#L447):**
 
   ```lm2
-  geo\collision\cute_c2\c2CircletoCircleManifold(A := input_A; B := input_B; m := input_m)
+  geo\collision\cute_c2\c2CircletoCircleManifold(input_A input_B input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -509,10 +509,10 @@ Examples:
 
 - [`geo\collision\c2CircletoPoly`](../../docs/core_catalog/bindings/geo.lm2#L476)
 
-  **Форма вызова:**
+  **Форма вызова [`c2CircletoPoly`](../../docs/core_catalog/bindings/geo.lm2#L476):**
 
   ```lm2
-  geo\collision\cute_c2\c2CircletoPoly(A := input_A; B := input_B; bx := input_bx)
+  geo\collision\cute_c2\c2CircletoPoly(input_A input_B input_bx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -523,10 +523,10 @@ Examples:
 
 - [`geo\collision\c2CircletoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L462)
 
-  **Форма вызова:**
+  **Форма вызова [`c2CircletoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L462):**
 
   ```lm2
-  geo\collision\cute_c2\c2CircletoPolyManifold(A := input_A; B := input_B; bx := input_bx; m := input_m)
+  geo\collision\cute_c2\c2CircletoPolyManifold(input_A input_B input_bx input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -539,10 +539,10 @@ Examples:
 
   Вычисляет двумерную выпуклую оболочку. Ничего не будет делать, если подано менее двух вертов. Если указано более C2_MAX_POLYGON_VERTS, дополнительные параметры игнорируются.
 
-  **Форма вызова:**
+  **Форма вызова [`c2Hull`](../../docs/core_catalog/bindings/geo.lm2#L902):**
 
   ```lm2
-  geo\collision\cute_c2\c2Hull(verts := input_verts; count := input_count)
+  geo\collision\cute_c2\c2Hull(input_verts input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -555,10 +555,10 @@ Examples:
 
   запускает c2Hull и c2Norms, предполагает, что для p->verts и p->count установлены действительные значения
 
-  **Форма вызова:**
+  **Форма вызова [`c2MakePoly`](../../docs/core_catalog/bindings/geo.lm2#L954):**
 
   ```lm2
-  geo\collision\cute_c2\c2MakePoly(p := input_p)
+  geo\collision\cute_c2\c2MakePoly(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -569,10 +569,10 @@ Examples:
 
 - [`geo\collision\c2PolytoPoly`](../../docs/core_catalog/bindings/geo.lm2#L758)
 
-  **Форма вызова:**
+  **Форма вызова [`c2PolytoPoly`](../../docs/core_catalog/bindings/geo.lm2#L758):**
 
   ```lm2
-  geo\collision\cute_c2\c2PolytoPoly(A := input_A; ax := input_ax; B := input_B; bx := input_bx)
+  geo\collision\cute_c2\c2PolytoPoly(input_A input_ax input_B input_bx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -585,10 +585,10 @@ Examples:
 
   Полный обзор алгоритма см. в лекции Дирка Грегориуса 2013 GDC  по теореме о разделяющей оси. Краткое описание: Испытание A на гранях B, испытание B на гранях A. Определить опорную и инцидентную формы (обозначенные r и i соответственно). Определить опорную грань как ось минимального проникновения. Найти падающую грань, которая наиболее антинормальна. Обрезать инцидентную грань по боковым плоскостям эталонной грани. Сохранять все точки позади эталонной грани.
 
-  **Форма вызова:**
+  **Форма вызова [`c2PolytoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L742):**
 
   ```lm2
-  geo\collision\cute_c2\c2PolytoPolyManifold(A := input_A; ax := input_ax; B := input_B; bx := input_bx; m := input_m)
+  geo\collision\cute_c2\c2PolytoPolyManifold(input_A input_ax input_B input_bx input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -599,10 +599,10 @@ Examples:
 
 - [`geo\collision\c2RaytoAABB`](../../docs/core_catalog/bindings/geo.lm2#L490)
 
-  **Форма вызова:**
+  **Форма вызова [`c2RaytoAABB`](../../docs/core_catalog/bindings/geo.lm2#L490):**
 
   ```lm2
-  geo\collision\cute_c2\c2RaytoAABB(A := input_A; B := input_B; out := input_out)
+  geo\collision\cute_c2\c2RaytoAABB(input_A input_B input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -613,10 +613,10 @@ Examples:
 
 - [`geo\collision\c2RaytoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L504)
 
-  **Форма вызова:**
+  **Форма вызова [`c2RaytoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L504):**
 
   ```lm2
-  geo\collision\cute_c2\c2RaytoCapsule(A := input_A; B := input_B; out := input_out)
+  geo\collision\cute_c2\c2RaytoCapsule(input_A input_B input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -629,10 +629,10 @@ Examples:
 
   Вывод операций с лучами помещается в структуру c2Raycast, которая представляет местоположение попадания луча. параметр out не содержит значимой информации, если эти функции возвращают 0
 
-  **Форма вызова:**
+  **Форма вызова [`c2RaytoCircle`](../../docs/core_catalog/bindings/geo.lm2#L520):**
 
   ```lm2
-  geo\collision\cute_c2\c2RaytoCircle(A := input_A; B := input_B; out := input_out)
+  geo\collision\cute_c2\c2RaytoCircle(input_A input_B input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -643,10 +643,10 @@ Examples:
 
 - [`geo\collision\c2RaytoPoly`](../../docs/core_catalog/bindings/geo.lm2#L536)
 
-  **Форма вызова:**
+  **Форма вызова [`c2RaytoPoly`](../../docs/core_catalog/bindings/geo.lm2#L536):**
 
   ```lm2
-  geo\collision\cute_c2\c2RaytoPoly(A := input_A; B := input_B; bx_ptr := input_bx_ptr; out := input_out)
+  geo\collision\cute_c2\c2RaytoPoly(input_A input_B input_bx_ptr input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -669,7 +669,7 @@ Examples:
         c.c2Circle: B
         return: int
         run:
-            return: geo\collision\c2CircletoCircle(A := A; B := B)
+            return: geo\collision\c2CircletoCircle(A B)
 ```
 
 Нативные входы этого примера:
@@ -698,10 +698,10 @@ Examples:
 
 - [`geo\collision\c2Dot`](../../docs/core_catalog/bindings/geo.lm2#L227)
 
-  **Форма вызова:**
+  **Форма вызова [`c2Dot`](../../docs/core_catalog/bindings/geo.lm2#L227):**
 
   ```lm2
-  geo\collision\cute_c2\c2Dot(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2Dot(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -712,10 +712,10 @@ Examples:
 
 - [`geo\collision\ccdQuatSetAngleAxis`](../../docs/core_catalog/bindings/geo.lm2#L1372)
 
-  **Форма вызова:**
+  **Форма вызова [`ccdQuatSetAngleAxis`](../../docs/core_catalog/bindings/geo.lm2#L1372):**
 
   ```lm2
-  geo\collision\libccd\ccdQuatSetAngleAxis(q := input_q; angle := input_angle; axis := input_axis)
+  geo\collision\libccd\ccdQuatSetAngleAxis(input_q input_angle input_axis)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -728,10 +728,10 @@ Examples:
 
   Перекрестное произведение: d = a x b.
 
-  **Форма вызова:**
+  **Форма вызова [`ccdVec3Cross`](../../docs/core_catalog/bindings/geo.lm2#L1506):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3Cross(d := input_d; a := input_a; b := input_b)
+  geo\collision\libccd\ccdVec3Cross(input_d input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -744,10 +744,10 @@ Examples:
 
   Скалярное произведение двух векторов.
 
-  **Форма вызова:**
+  **Форма вызова [`ccdVec3Dot`](../../docs/core_catalog/bindings/geo.lm2#L1161):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3Dot(a := input_a; b := input_b)
+  geo\collision\libccd\ccdVec3Dot(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -760,10 +760,10 @@ Examples:
 
   Возвращает расстояние^2 от точки P до сегмента ab. Если свидетель не NULL, он заполняется координатами точки, от которой было вычислено расстояние до точки P.
 
-  **Форма вызова:**
+  **Форма вызова [`ccdVec3PointSegmentDist2`](../../docs/core_catalog/bindings/geo.lm2#L1216):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3PointSegmentDist2(P := input_P; a := input_a; b := input_b; witness := input_witness)
+  geo\collision\libccd\ccdVec3PointSegmentDist2(input_P input_a input_b input_witness)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -776,10 +776,10 @@ Examples:
 
   Возвращает расстояние^2 точки P от треугольника, образованного тройкой a, b, c. Если указан вектор-свидетель, он заполняется координатами точки, от которой было вычислено расстояние до точки P.
 
-  **Форма вызова:**
+  **Форма вызова [`ccdVec3PointTriDist2`](../../docs/core_catalog/bindings/geo.lm2#L1236):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3PointTriDist2(P := input_P; a := input_a; b := input_b; c := input_c; witness := input_witness)
+  geo\collision\libccd\ccdVec3PointTriDist2(input_P input_a input_b input_c input_witness)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -800,10 +800,10 @@ Examples:
 
 - [`geo\collision\c2Absv`](../../docs/core_catalog/bindings/geo.lm2#L118)
 
-  **Форма вызова:**
+  **Форма вызова [`c2Absv`](../../docs/core_catalog/bindings/geo.lm2#L118):**
 
   ```lm2
-  geo\collision\cute_c2\c2Absv(a := input_a)
+  geo\collision\cute_c2\c2Absv(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -814,10 +814,10 @@ Examples:
 
 - [`geo\collision\c2Add`](../../docs/core_catalog/bindings/geo.lm2#L186)
 
-  **Форма вызова:**
+  **Форма вызова [`c2Add`](../../docs/core_catalog/bindings/geo.lm2#L186):**
 
   ```lm2
-  geo\collision\cute_c2\c2Add(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2Add(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -828,10 +828,10 @@ Examples:
 
 - [`geo\collision\c2BBVerts`](../../docs/core_catalog/bindings/geo.lm2#L913)
 
-  **Форма вызова:**
+  **Форма вызова [`c2BBVerts`](../../docs/core_catalog/bindings/geo.lm2#L913):**
 
   ```lm2
-  geo\collision\cute_c2\c2BBVerts(out := input_out; bb := input_bb)
+  geo\collision\cute_c2\c2BBVerts(input_out input_bb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -842,10 +842,10 @@ Examples:
 
 - [`geo\collision\c2CCW90`](../../docs/core_catalog/bindings/geo.lm2#L123)
 
-  **Форма вызова:**
+  **Форма вызова [`c2CCW90`](../../docs/core_catalog/bindings/geo.lm2#L123):**
 
   ```lm2
-  geo\collision\cute_c2\c2CCW90(a := input_a)
+  geo\collision\cute_c2\c2CCW90(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -856,10 +856,10 @@ Examples:
 
 - [`geo\collision\c2Clampv`](../../docs/core_catalog/bindings/geo.lm2#L156)
 
-  **Форма вызова:**
+  **Форма вызова [`c2Clampv`](../../docs/core_catalog/bindings/geo.lm2#L156):**
 
   ```lm2
-  geo\collision\cute_c2\c2Clampv(a := input_a; lo := input_lo; hi := input_hi)
+  geo\collision\cute_c2\c2Clampv(input_a input_lo input_hi)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -870,10 +870,10 @@ Examples:
 
 - [`geo\collision\c2Det2`](../../docs/core_catalog/bindings/geo.lm2#L221)
 
-  **Форма вызова:**
+  **Форма вызова [`c2Det2`](../../docs/core_catalog/bindings/geo.lm2#L221):**
 
   ```lm2
-  geo\collision\cute_c2\c2Det2(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2Det2(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -884,10 +884,10 @@ Examples:
 
 - [`geo\collision\c2Dist`](../../docs/core_catalog/bindings/geo.lm2#L577)
 
-  **Форма вызова:**
+  **Форма вызова [`c2Dist`](../../docs/core_catalog/bindings/geo.lm2#L577):**
 
   ```lm2
-  geo\collision\cute_c2\c2Dist(h := input_h; p := input_p)
+  geo\collision\cute_c2\c2Dist(input_h input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -898,10 +898,10 @@ Examples:
 
 - [`geo\collision\c2Div`](../../docs/core_catalog/bindings/geo.lm2#L668)
 
-  **Форма вызова:**
+  **Форма вызова [`c2Div`](../../docs/core_catalog/bindings/geo.lm2#L668):**
 
   ```lm2
-  geo\collision\cute_c2\c2Div(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2Div(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -912,10 +912,10 @@ Examples:
 
 - [`geo\collision\c2Hmax`](../../docs/core_catalog/bindings/geo.lm2#L165)
 
-  **Форма вызова:**
+  **Форма вызова [`c2Hmax`](../../docs/core_catalog/bindings/geo.lm2#L165):**
 
   ```lm2
-  geo\collision\cute_c2\c2Hmax(a := input_a)
+  geo\collision\cute_c2\c2Hmax(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -926,10 +926,10 @@ Examples:
 
 - [`geo\collision\c2Hmin`](../../docs/core_catalog/bindings/geo.lm2#L170)
 
-  **Форма вызова:**
+  **Форма вызова [`c2Hmin`](../../docs/core_catalog/bindings/geo.lm2#L170):**
 
   ```lm2
-  geo\collision\cute_c2\c2Hmin(a := input_a)
+  geo\collision\cute_c2\c2Hmin(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -940,10 +940,10 @@ Examples:
 
 - [`geo\collision\c2Len`](../../docs/core_catalog/bindings/geo.lm2#L175)
 
-  **Форма вызова:**
+  **Форма вызова [`c2Len`](../../docs/core_catalog/bindings/geo.lm2#L175):**
 
   ```lm2
-  geo\collision\cute_c2\c2Len(a := input_a)
+  geo\collision\cute_c2\c2Len(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -954,10 +954,10 @@ Examples:
 
 - [`geo\collision\c2Lerp`](../../docs/core_catalog/bindings/geo.lm2#L640)
 
-  **Форма вызова:**
+  **Форма вызова [`c2Lerp`](../../docs/core_catalog/bindings/geo.lm2#L640):**
 
   ```lm2
-  geo\collision\cute_c2\c2Lerp(a := input_a; b := input_b; t := input_t)
+  geo\collision\cute_c2\c2Lerp(input_a input_b input_t)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -968,10 +968,10 @@ Examples:
 
 - [`geo\collision\c2Maxv`](../../docs/core_catalog/bindings/geo.lm2#L192)
 
-  **Форма вызова:**
+  **Форма вызова [`c2Maxv`](../../docs/core_catalog/bindings/geo.lm2#L192):**
 
   ```lm2
-  geo\collision\cute_c2\c2Maxv(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2Maxv(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -982,10 +982,10 @@ Examples:
 
 - [`geo\collision\c2Minv`](../../docs/core_catalog/bindings/geo.lm2#L198)
 
-  **Форма вызова:**
+  **Форма вызова [`c2Minv`](../../docs/core_catalog/bindings/geo.lm2#L198):**
 
   ```lm2
-  geo\collision\cute_c2\c2Minv(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2Minv(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -996,10 +996,10 @@ Examples:
 
 - [`geo\collision\c2Mulmm`](../../docs/core_catalog/bindings/geo.lm2#L70)
 
-  **Форма вызова:**
+  **Форма вызова [`c2Mulmm`](../../docs/core_catalog/bindings/geo.lm2#L70):**
 
   ```lm2
-  geo\collision\cute_c2\c2Mulmm(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2Mulmm(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1010,10 +1010,10 @@ Examples:
 
 - [`geo\collision\c2MulmmT`](../../docs/core_catalog/bindings/geo.lm2#L76)
 
-  **Форма вызова:**
+  **Форма вызова [`c2MulmmT`](../../docs/core_catalog/bindings/geo.lm2#L76):**
 
   ```lm2
-  geo\collision\cute_c2\c2MulmmT(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2MulmmT(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1024,10 +1024,10 @@ Examples:
 
 - [`geo\collision\c2Mulmv`](../../docs/core_catalog/bindings/geo.lm2#L589)
 
-  **Форма вызова:**
+  **Форма вызова [`c2Mulmv`](../../docs/core_catalog/bindings/geo.lm2#L589):**
 
   ```lm2
-  geo\collision\cute_c2\c2Mulmv(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2Mulmv(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1038,10 +1038,10 @@ Examples:
 
 - [`geo\collision\c2MulmvT`](../../docs/core_catalog/bindings/geo.lm2#L595)
 
-  **Форма вызова:**
+  **Форма вызова [`c2MulmvT`](../../docs/core_catalog/bindings/geo.lm2#L595):**
 
   ```lm2
-  geo\collision\cute_c2\c2MulmvT(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2MulmvT(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1052,10 +1052,10 @@ Examples:
 
 - [`geo\collision\c2Mulrr`](../../docs/core_catalog/bindings/geo.lm2#L88)
 
-  **Форма вызова:**
+  **Форма вызова [`c2Mulrr`](../../docs/core_catalog/bindings/geo.lm2#L88):**
 
   ```lm2
-  geo\collision\cute_c2\c2Mulrr(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2Mulrr(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1066,10 +1066,10 @@ Examples:
 
 - [`geo\collision\c2MulrrT`](../../docs/core_catalog/bindings/geo.lm2#L94)
 
-  **Форма вызова:**
+  **Форма вызова [`c2MulrrT`](../../docs/core_catalog/bindings/geo.lm2#L94):**
 
   ```lm2
-  geo\collision\cute_c2\c2MulrrT(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2MulrrT(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1080,10 +1080,10 @@ Examples:
 
 - [`geo\collision\c2Mulrv`](../../docs/core_catalog/bindings/geo.lm2#L607)
 
-  **Форма вызова:**
+  **Форма вызова [`c2Mulrv`](../../docs/core_catalog/bindings/geo.lm2#L607):**
 
   ```lm2
-  geo\collision\cute_c2\c2Mulrv(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2Mulrv(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1094,10 +1094,10 @@ Examples:
 
 - [`geo\collision\c2MulrvT`](../../docs/core_catalog/bindings/geo.lm2#L613)
 
-  **Форма вызова:**
+  **Форма вызова [`c2MulrvT`](../../docs/core_catalog/bindings/geo.lm2#L613):**
 
   ```lm2
-  geo\collision\cute_c2\c2MulrvT(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2MulrvT(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1108,10 +1108,10 @@ Examples:
 
 - [`geo\collision\c2Mulvs`](../../docs/core_catalog/bindings/geo.lm2#L674)
 
-  **Форма вызова:**
+  **Форма вызова [`c2Mulvs`](../../docs/core_catalog/bindings/geo.lm2#L674):**
 
   ```lm2
-  geo\collision\cute_c2\c2Mulvs(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2Mulvs(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1122,10 +1122,10 @@ Examples:
 
 - [`geo\collision\c2Mulvv`](../../docs/core_catalog/bindings/geo.lm2#L204)
 
-  **Форма вызова:**
+  **Форма вызова [`c2Mulvv`](../../docs/core_catalog/bindings/geo.lm2#L204):**
 
   ```lm2
-  geo\collision\cute_c2\c2Mulvv(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2Mulvv(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1136,10 +1136,10 @@ Examples:
 
 - [`geo\collision\c2Mulxh`](../../docs/core_catalog/bindings/geo.lm2#L697)
 
-  **Форма вызова:**
+  **Форма вызова [`c2Mulxh`](../../docs/core_catalog/bindings/geo.lm2#L697):**
 
   ```lm2
-  geo\collision\cute_c2\c2Mulxh(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2Mulxh(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1150,10 +1150,10 @@ Examples:
 
 - [`geo\collision\c2MulxhT`](../../docs/core_catalog/bindings/geo.lm2#L703)
 
-  **Форма вызова:**
+  **Форма вызова [`c2MulxhT`](../../docs/core_catalog/bindings/geo.lm2#L703):**
 
   ```lm2
-  geo\collision\cute_c2\c2MulxhT(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2MulxhT(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1164,10 +1164,10 @@ Examples:
 
 - [`geo\collision\c2Mulxv`](../../docs/core_catalog/bindings/geo.lm2#L715)
 
-  **Форма вызова:**
+  **Форма вызова [`c2Mulxv`](../../docs/core_catalog/bindings/geo.lm2#L715):**
 
   ```lm2
-  geo\collision\cute_c2\c2Mulxv(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2Mulxv(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1178,10 +1178,10 @@ Examples:
 
 - [`geo\collision\c2MulxvT`](../../docs/core_catalog/bindings/geo.lm2#L721)
 
-  **Форма вызова:**
+  **Форма вызова [`c2MulxvT`](../../docs/core_catalog/bindings/geo.lm2#L721):**
 
   ```lm2
-  geo\collision\cute_c2\c2MulxvT(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2MulxvT(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1192,10 +1192,10 @@ Examples:
 
 - [`geo\collision\c2Mulxx`](../../docs/core_catalog/bindings/geo.lm2#L239)
 
-  **Форма вызова:**
+  **Форма вызова [`c2Mulxx`](../../docs/core_catalog/bindings/geo.lm2#L239):**
 
   ```lm2
-  geo\collision\cute_c2\c2Mulxx(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2Mulxx(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1206,10 +1206,10 @@ Examples:
 
 - [`geo\collision\c2MulxxT`](../../docs/core_catalog/bindings/geo.lm2#L245)
 
-  **Форма вызова:**
+  **Форма вызова [`c2MulxxT`](../../docs/core_catalog/bindings/geo.lm2#L245):**
 
   ```lm2
-  geo\collision\cute_c2\c2MulxxT(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2MulxxT(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1220,10 +1220,10 @@ Examples:
 
 - [`geo\collision\c2Neg`](../../docs/core_catalog/bindings/geo.lm2#L128)
 
-  **Форма вызова:**
+  **Форма вызова [`c2Neg`](../../docs/core_catalog/bindings/geo.lm2#L128):**
 
   ```lm2
-  geo\collision\cute_c2\c2Neg(a := input_a)
+  geo\collision\cute_c2\c2Neg(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1234,10 +1234,10 @@ Examples:
 
 - [`geo\collision\c2Norm`](../../docs/core_catalog/bindings/geo.lm2#L133)
 
-  **Форма вызова:**
+  **Форма вызова [`c2Norm`](../../docs/core_catalog/bindings/geo.lm2#L133):**
 
   ```lm2
-  geo\collision\cute_c2\c2Norm(a := input_a)
+  geo\collision\cute_c2\c2Norm(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1248,10 +1248,10 @@ Examples:
 
 - [`geo\collision\c2Norms`](../../docs/core_catalog/bindings/geo.lm2#L926)
 
-  **Форма вызова:**
+  **Форма вызова [`c2Norms`](../../docs/core_catalog/bindings/geo.lm2#L926):**
 
   ```lm2
-  geo\collision\cute_c2\c2Norms(verts := input_verts; norms := input_norms; count := input_count)
+  geo\collision\cute_c2\c2Norms(input_verts input_norms input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1264,10 +1264,10 @@ Examples:
 
   полупространственные операции
 
-  **Форма вызова:**
+  **Форма вызова [`c2Origin`](../../docs/core_catalog/bindings/geo.lm2#L58):**
 
   ```lm2
-  geo\collision\cute_c2\c2Origin(h := input_h)
+  geo\collision\cute_c2\c2Origin(input_h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1278,10 +1278,10 @@ Examples:
 
 - [`geo\collision\c2Parallel`](../../docs/core_catalog/bindings/geo.lm2#L627)
 
-  **Форма вызова:**
+  **Форма вызова [`c2Parallel`](../../docs/core_catalog/bindings/geo.lm2#L627):**
 
   ```lm2
-  geo\collision\cute_c2\c2Parallel(a := input_a; b := input_b; kTol := input_kTol)
+  geo\collision\cute_c2\c2Parallel(input_a input_b input_kTol)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1294,10 +1294,10 @@ Examples:
 
   ротация
 
-  **Форма вызова:**
+  **Форма вызова [`c2Rot`](../../docs/core_catalog/bindings/geo.lm2#L256):**
 
   ```lm2
-  geo\collision\cute_c2\c2Rot(radians := input_radians)
+  geo\collision\cute_c2\c2Rot(input_radians)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1308,7 +1308,7 @@ Examples:
 
 - [`geo\collision\c2RotIdentity`](../../docs/core_catalog/bindings/geo.lm2#L935)
 
-  **Форма вызова:**
+  **Форма вызова [`c2RotIdentity`](../../docs/core_catalog/bindings/geo.lm2#L935):**
 
   ```lm2
   geo\collision\cute_c2\c2RotIdentity()
@@ -1322,10 +1322,10 @@ Examples:
 
 - [`geo\collision\c2RotX`](../../docs/core_catalog/bindings/geo.lm2#L103)
 
-  **Форма вызова:**
+  **Форма вызова [`c2RotX`](../../docs/core_catalog/bindings/geo.lm2#L103):**
 
   ```lm2
-  geo\collision\cute_c2\c2RotX(r := input_r)
+  geo\collision\cute_c2\c2RotX(input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1336,10 +1336,10 @@ Examples:
 
 - [`geo\collision\c2RotY`](../../docs/core_catalog/bindings/geo.lm2#L108)
 
-  **Форма вызова:**
+  **Форма вызова [`c2RotY`](../../docs/core_catalog/bindings/geo.lm2#L108):**
 
   ```lm2
-  geo\collision\cute_c2\c2RotY(r := input_r)
+  geo\collision\cute_c2\c2RotY(input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1350,10 +1350,10 @@ Examples:
 
 - [`geo\collision\c2SafeNorm`](../../docs/core_catalog/bindings/geo.lm2#L138)
 
-  **Форма вызова:**
+  **Форма вызова [`c2SafeNorm`](../../docs/core_catalog/bindings/geo.lm2#L138):**
 
   ```lm2
-  geo\collision\cute_c2\c2SafeNorm(a := input_a)
+  geo\collision\cute_c2\c2SafeNorm(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1364,10 +1364,10 @@ Examples:
 
 - [`geo\collision\c2SinCos`](../../docs/core_catalog/bindings/geo.lm2#L874)
 
-  **Форма вызова:**
+  **Форма вызова [`c2SinCos`](../../docs/core_catalog/bindings/geo.lm2#L874):**
 
   ```lm2
-  geo\collision\cute_c2\c2SinCos(radians := input_radians; s := input_s; c := input_c)
+  geo\collision\cute_c2\c2SinCos(input_radians input_s input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1378,10 +1378,10 @@ Examples:
 
 - [`geo\collision\c2Skew`](../../docs/core_catalog/bindings/geo.lm2#L143)
 
-  **Форма вызова:**
+  **Форма вызова [`c2Skew`](../../docs/core_catalog/bindings/geo.lm2#L143):**
 
   ```lm2
-  geo\collision\cute_c2\c2Skew(a := input_a)
+  geo\collision\cute_c2\c2Skew(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1392,10 +1392,10 @@ Examples:
 
 - [`geo\collision\c2Sub`](../../docs/core_catalog/bindings/geo.lm2#L210)
 
-  **Форма вызова:**
+  **Форма вызова [`c2Sub`](../../docs/core_catalog/bindings/geo.lm2#L210):**
 
   ```lm2
-  geo\collision\cute_c2\c2Sub(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2Sub(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1408,10 +1408,10 @@ Examples:
 
   Это расширенная function, предназначенная для людей, которые знают, что делают.
 
-  **Форма вызова:**
+  **Форма вызова [`c2TOI`](../../docs/core_catalog/bindings/geo.lm2#L816):**
 
   ```lm2
-  geo\collision\cute_c2\c2TOI(A := input_A; typeA := input_typeA; ax_ptr := input_ax_ptr; vA := input_vA; B := input_B; typeB := input_typeB; bx_ptr := input_bx_ptr; vB := input_vB; use_radius := input_use_radius)
+  geo\collision\cute_c2\c2TOI(input_A input_typeA input_ax_ptr input_vA input_B input_typeB input_bx_ptr input_vB input_use_radius)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1424,10 +1424,10 @@ Examples:
 
   Остальные function в части, содержащей только заголовок, предназначены для внутреннего использования и используют личные соглашения об именах автора. Рекомендуется использовать собственную математическую библиотеку вместо встроенной в cute_c2, но для тех, кому интересно или интересно попробовать ее, вот подробности:
 
-  **Форма вызова:**
+  **Форма вызова [`c2V`](../../docs/core_catalog/bindings/geo.lm2#L270):**
 
   ```lm2
-  geo\collision\cute_c2\c2V(x := input_x; y := input_y)
+  geo\collision\cute_c2\c2V(input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1440,7 +1440,7 @@ Examples:
 
   трансформировать операции
 
-  **Форма вызова:**
+  **Форма вызова [`c2xIdentity`](../../docs/core_catalog/bindings/geo.lm2#L944):**
 
   ```lm2
   geo\collision\cute_c2\c2xIdentity()
@@ -1456,10 +1456,10 @@ Examples:
 
   Возвращает true, если a и b равны. *
 
-  **Форма вызова:**
+  **Форма вызова [`ccdEq`](../../docs/core_catalog/bindings/geo.lm2#L1109):**
 
   ```lm2
-  geo\collision\libccd\ccdEq(a := input_a; b := input_b)
+  geo\collision\libccd\ccdEq(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1472,10 +1472,10 @@ Examples:
 
   Первое направление по умолчанию.
 
-  **Форма вызова:**
+  **Форма вызова [`ccdFirstDirDefault`](../../docs/core_catalog/bindings/geo.lm2#L1250):**
 
   ```lm2
-  geo\collision\libccd\ccdFirstDirDefault(o1 := input_o1; o2 := input_o2; dir := input_dir)
+  geo\collision\libccd\ccdFirstDirDefault(input_o1 input_o2 input_dir)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1488,10 +1488,10 @@ Examples:
 
   Возвращает true, если val равно нулю. *
 
-  **Форма вызова:**
+  **Форма вызова [`ccdIsZero`](../../docs/core_catalog/bindings/geo.lm2#L1119):**
 
   ```lm2
-  geo\collision\libccd\ccdIsZero(val := input_val)
+  geo\collision\libccd\ccdIsZero(input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1504,10 +1504,10 @@ Examples:
 
   Вычисляет проникновение obj2 в obj1. Возвращаются глубина проникновения, направление и положение, т. е. если obj2 перемещается по вычисленной глубине в результирующем направлении, obj1 и obj2 будут иметь соприкасающийся контакт. Позиция — это точка в глобальных координатах, где должна иметь место сила.
 
-  **Форма вызова:**
+  **Форма вызова [`ccdMPRPenetration`](../../docs/core_catalog/bindings/geo.lm2#L1328):**
 
   ```lm2
-  geo\collision\libccd\ccdMPRPenetration(obj1 := input_obj1; obj2 := input_obj2; ccd := input_ccd; depth := input_depth; dir := input_dir; pos := input_pos)
+  geo\collision\libccd\ccdMPRPenetration(input_obj1 input_obj2 input_ccd input_depth input_dir input_pos)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1518,10 +1518,10 @@ Examples:
 
 - [`geo\collision\ccdQuatCopy`](../../docs/core_catalog/bindings/geo.lm2#L1410)
 
-  **Форма вызова:**
+  **Форма вызова [`ccdQuatCopy`](../../docs/core_catalog/bindings/geo.lm2#L1410):**
 
   ```lm2
-  geo\collision\libccd\ccdQuatCopy(dest := input_dest; src := input_src)
+  geo\collision\libccd\ccdQuatCopy(input_dest input_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1534,10 +1534,10 @@ Examples:
 
   Инвертирует кватернион. В случае успеха возвращает 0.
 
-  **Форма вызова:**
+  **Форма вызова [`ccdQuatInvert`](../../docs/core_catalog/bindings/geo.lm2#L1531):**
 
   ```lm2
-  geo\collision\libccd\ccdQuatInvert(q := input_q)
+  geo\collision\libccd\ccdQuatInvert(input_q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1548,10 +1548,10 @@ Examples:
 
 - [`geo\collision\ccdQuatInvert2`](../../docs/core_catalog/bindings/geo.lm2#L1399)
 
-  **Форма вызова:**
+  **Форма вызова [`ccdQuatInvert2`](../../docs/core_catalog/bindings/geo.lm2#L1399):**
 
   ```lm2
-  geo\collision\libccd\ccdQuatInvert2(dest := input_dest; src := input_src)
+  geo\collision\libccd\ccdQuatInvert2(input_dest input_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1562,10 +1562,10 @@ Examples:
 
 - [`geo\collision\ccdQuatLen`](../../docs/core_catalog/bindings/geo.lm2#L1135)
 
-  **Форма вызова:**
+  **Форма вызова [`ccdQuatLen`](../../docs/core_catalog/bindings/geo.lm2#L1135):**
 
   ```lm2
-  geo\collision\libccd\ccdQuatLen(q := input_q)
+  geo\collision\libccd\ccdQuatLen(input_q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1578,10 +1578,10 @@ Examples:
 
   * INLINES ***
 
-  **Форма вызова:**
+  **Форма вызова [`ccdQuatLen2`](../../docs/core_catalog/bindings/geo.lm2#L1141):**
 
   ```lm2
-  geo\collision\libccd\ccdQuatLen2(q := input_q)
+  geo\collision\libccd\ccdQuatLen2(input_q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1594,10 +1594,10 @@ Examples:
 
   q = q * q2
 
-  **Форма вызова:**
+  **Форма вызова [`ccdQuatMul`](../../docs/core_catalog/bindings/geo.lm2#L1422):**
 
   ```lm2
-  geo\collision\libccd\ccdQuatMul(q := input_q; q2 := input_q2)
+  geo\collision\libccd\ccdQuatMul(input_q input_q2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1610,10 +1610,10 @@ Examples:
 
   д = а * б
 
-  **Форма вызова:**
+  **Форма вызова [`ccdQuatMul2`](../../docs/core_catalog/bindings/geo.lm2#L1387):**
 
   ```lm2
-  geo\collision\libccd\ccdQuatMul2(q := input_q; a := input_a; b := input_b)
+  geo\collision\libccd\ccdQuatMul2(input_q input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1624,10 +1624,10 @@ Examples:
 
 - [`geo\collision\ccdQuatNormalize`](../../docs/core_catalog/bindings/geo.lm2#L1536)
 
-  **Форма вызова:**
+  **Форма вызова [`ccdQuatNormalize`](../../docs/core_catalog/bindings/geo.lm2#L1536):**
 
   ```lm2
-  geo\collision\libccd\ccdQuatNormalize(q := input_q)
+  geo\collision\libccd\ccdQuatNormalize(input_q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1640,10 +1640,10 @@ Examples:
 
   Поворот вектора v на кватернион q.
 
-  **Форма вызова:**
+  **Форма вызова [`ccdQuatRotVec`](../../docs/core_catalog/bindings/geo.lm2#L1464):**
 
   ```lm2
-  geo\collision\libccd\ccdQuatRotVec(v := input_v; q := input_q)
+  geo\collision\libccd\ccdQuatRotVec(input_v input_q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1654,10 +1654,10 @@ Examples:
 
 - [`geo\collision\ccdQuatScale`](../../docs/core_catalog/bindings/geo.lm2#L1340)
 
-  **Форма вызова:**
+  **Форма вызова [`ccdQuatScale`](../../docs/core_catalog/bindings/geo.lm2#L1340):**
 
   ```lm2
-  geo\collision\libccd\ccdQuatScale(q := input_q; k := input_k)
+  geo\collision\libccd\ccdQuatScale(input_q input_k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1668,10 +1668,10 @@ Examples:
 
 - [`geo\collision\ccdQuatSet`](../../docs/core_catalog/bindings/geo.lm2#L1358)
 
-  **Форма вызова:**
+  **Форма вызова [`ccdQuatSet`](../../docs/core_catalog/bindings/geo.lm2#L1358):**
 
   ```lm2
-  geo\collision\libccd\ccdQuatSet(q := input_q; x := input_x; y := input_y; z := input_z; w := input_w)
+  geo\collision\libccd\ccdQuatSet(input_q input_x input_y input_z input_w)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1684,10 +1684,10 @@ Examples:
 
   Возвращает знак значения.
 
-  **Форма вызова:**
+  **Форма вызова [`ccdSign`](../../docs/core_catalog/bindings/geo.lm2#L1125):**
 
   ```lm2
-  geo\collision\libccd\ccdSign(val := input_val)
+  geo\collision\libccd\ccdSign(input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1700,10 +1700,10 @@ Examples:
 
   Добавляет координаты вектора w к вектору v. v = v + w
 
-  **Форма вызова:**
+  **Форма вызова [`ccdVec3Add`](../../docs/core_catalog/bindings/geo.lm2#L1477):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3Add(v := input_v; w := input_w)
+  geo\collision\libccd\ccdVec3Add(input_v input_w)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1716,10 +1716,10 @@ Examples:
 
   v = ш
 
-  **Форма вызова:**
+  **Форма вызова [`ccdVec3Copy`](../../docs/core_catalog/bindings/geo.lm2#L1484):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3Copy(v := input_v; w := input_w)
+  geo\collision\libccd\ccdVec3Copy(input_v input_w)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1732,10 +1732,10 @@ Examples:
 
   Возвращает расстояние между a и b.
 
-  **Форма вызова:**
+  **Форма вызова [`ccdVec3Dist2`](../../docs/core_catalog/bindings/geo.lm2#L1154):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3Dist2(a := input_a; b := input_b)
+  geo\collision\libccd\ccdVec3Dist2(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1748,10 +1748,10 @@ Examples:
 
   Возвращает true, если a и b равны.
 
-  **Форма вызова:**
+  **Форма вызова [`ccdVec3Eq`](../../docs/core_catalog/bindings/geo.lm2#L1173):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3Eq(a := input_a; b := input_b)
+  geo\collision\libccd\ccdVec3Eq(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1764,10 +1764,10 @@ Examples:
 
   Возвращает квадрат длины вектора.
 
-  **Форма вызова:**
+  **Форма вызова [`ccdVec3Len2`](../../docs/core_catalog/bindings/geo.lm2#L1183):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3Len2(v := input_v)
+  geo\collision\libccd\ccdVec3Len2(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1780,10 +1780,10 @@ Examples:
 
   Нормализует заданный вектор к единичной длине.
 
-  **Форма вызова:**
+  **Форма вызова [`ccdVec3Normalize`](../../docs/core_catalog/bindings/geo.lm2#L1547):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3Normalize(d := input_d)
+  geo\collision\libccd\ccdVec3Normalize(input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1796,10 +1796,10 @@ Examples:
 
   д = д*к;
 
-  **Форма вызова:**
+  **Форма вызова [`ccdVec3Scale`](../../docs/core_catalog/bindings/geo.lm2#L1435):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3Scale(d := input_d; k := input_k)
+  geo\collision\libccd\ccdVec3Scale(input_d input_k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1810,10 +1810,10 @@ Examples:
 
 - [`geo\collision\ccdVec3Set`](../../docs/core_catalog/bindings/geo.lm2#L1451)
 
-  **Форма вызова:**
+  **Форма вызова [`ccdVec3Set`](../../docs/core_catalog/bindings/geo.lm2#L1451):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3Set(v := input_v; x := input_x; y := input_y; z := input_z)
+  geo\collision\libccd\ccdVec3Set(input_v input_x input_y input_z)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1826,10 +1826,10 @@ Examples:
 
   Вычитает координаты вектора w из вектора v. v = v - w
 
-  **Форма вызова:**
+  **Форма вызова [`ccdVec3Sub`](../../docs/core_catalog/bindings/geo.lm2#L1491):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3Sub(v := input_v; w := input_w)
+  geo\collision\libccd\ccdVec3Sub(input_v input_w)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1842,10 +1842,10 @@ Examples:
 
   д = v - ш
 
-  **Форма вызова:**
+  **Форма вызова [`ccdVec3Sub2`](../../docs/core_catalog/bindings/geo.lm2#L1520):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3Sub2(d := input_d; v := input_v; w := input_w)
+  geo\collision\libccd\ccdVec3Sub2(input_d input_v input_w)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1856,10 +1856,10 @@ Examples:
 
 - [`geo\collision\ccdVec3X`](../../docs/core_catalog/bindings/geo.lm2#L1188)
 
-  **Форма вызова:**
+  **Форма вызова [`ccdVec3X`](../../docs/core_catalog/bindings/geo.lm2#L1188):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3X(v := input_v)
+  geo\collision\libccd\ccdVec3X(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1870,10 +1870,10 @@ Examples:
 
 - [`geo\collision\ccdVec3Y`](../../docs/core_catalog/bindings/geo.lm2#L1193)
 
-  **Форма вызова:**
+  **Форма вызова [`ccdVec3Y`](../../docs/core_catalog/bindings/geo.lm2#L1193):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3Y(v := input_v)
+  geo\collision\libccd\ccdVec3Y(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1884,10 +1884,10 @@ Examples:
 
 - [`geo\collision\ccdVec3Z`](../../docs/core_catalog/bindings/geo.lm2#L1198)
 
-  **Форма вызова:**
+  **Форма вызова [`ccdVec3Z`](../../docs/core_catalog/bindings/geo.lm2#L1198):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3Z(v := input_v)
+  geo\collision\libccd\ccdVec3Z(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

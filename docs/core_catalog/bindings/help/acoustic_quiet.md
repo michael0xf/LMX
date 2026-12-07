@@ -4,17 +4,19 @@ Pinned source version: `pinned snapshot 2019-11-15`. License: BSD-3-Clause.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_9a2d321a9ed965e3"></a>
 ## `constrained_write`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `sample_t *` | Parameter of the source C declaration. |
-| `src_len` | `size_t` | Parameter of the source C declaration. |
-| `dst` | `sample_t *` | Parameter of the source C declaration. |
-| `dest_len` | `size_t` | Parameter of the source C declaration. |
+| `src` | `@c.sample_t` | — |
+| `src_len` | `size_t` | — |
+| `dst` | `@c.sample_t` | — |
+| `dest_len` | `size_t` | — |
 
 ```c
 size_t constrained_write ( sample_t * src , size_t src_len , sample_t * dst , size_t dest_len )
@@ -22,10 +24,10 @@ size_t constrained_write ( sample_t * src , size_t src_len , sample_t * dst , si
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`constrained_write`](../audio.lm2#L50984):**
 
 ```lm2
-audio\modem\quiet\constrained_write(src := input_src; src_len := input_src_len; dst := input_dst; dest_len := input_dest_len)
+audio\modem\quiet\constrained_write(input_src input_src_len input_dst input_dest_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -40,9 +42,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `decoder *` | Parameter of the source C declaration. |
+| `d` | `@c.decoder` | — |
 
 ```c
 static size_t decoder_max_len ( decoder * d )
@@ -50,10 +52,10 @@ static size_t decoder_max_len ( decoder * d )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`decoder_max_len`](../audio.lm2#L50994):**
 
 ```lm2
-audio\modem\quiet\decoder_max_len(d := input_d)
+audio\modem\quiet\decoder_max_len(input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -68,10 +70,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `opt` | `const decoder_options *` | Parameter of the source C declaration. |
-| `d` | `decoder *` | Parameter of the source C declaration. |
+| `opt` | `c.lmx_acoustic_quiet_readonly_decoder_options_b50fed3e5e` | — |
+| `d` | `@c.decoder` | — |
 
 ```c
 static void decoder_modem_create ( const decoder_options * opt , decoder * d )
@@ -79,10 +81,10 @@ static void decoder_modem_create ( const decoder_options * opt , decoder * d )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`decoder_modem_create`](../audio.lm2#L50438):**
 
 ```lm2
-audio\modem\quiet\decoder_modem_create(opt := input_opt; d := input_d)
+audio\modem\quiet\decoder_modem_create(input_opt input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -97,10 +99,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `opt` | `const decoder_options *` | Parameter of the source C declaration. |
-| `d` | `decoder *` | Parameter of the source C declaration. |
+| `opt` | `c.lmx_acoustic_quiet_readonly_decoder_options_b50fed3e5e` | — |
+| `d` | `@c.decoder` | — |
 
 ```c
 static void decoder_ofdm_create ( const decoder_options * opt , decoder * d )
@@ -108,10 +110,10 @@ static void decoder_ofdm_create ( const decoder_options * opt , decoder * d )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`decoder_ofdm_create`](../audio.lm2#L50444):**
 
 ```lm2
-audio\modem\quiet\decoder_ofdm_create(opt := input_opt; d := input_d)
+audio\modem\quiet\decoder_ofdm_create(input_opt input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -126,15 +128,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `header` | `unsigned char *` | Parameter of the source C declaration. |
-| `header_valid` | `int` | Parameter of the source C declaration. |
-| `payload` | `unsigned char *` | Parameter of the source C declaration. |
-| `payload_len` | `unsigned int` | Parameter of the source C declaration. |
-| `payload_valid` | `int` | Parameter of the source C declaration. |
-| `stats` | `framesyncstats_s` | Parameter of the source C declaration. |
-| `dvoid` | `void *` | Parameter of the source C declaration. |
+| `header` | `c.lmx_acoustic_quiet_unsigned_char_f4a82e5a1c` | — |
+| `header_valid` | `int` | — |
+| `payload` | `c.lmx_acoustic_quiet_unsigned_char_f4a82e5a1c` | — |
+| `payload_len` | `unsigned` | — |
+| `payload_valid` | `int` | — |
+| `stats` | `c.framesyncstats_s` | — |
+| `dvoid` | `@` | — |
 
 ```c
 static int decoder_on_decode ( unsigned char * header , int header_valid , unsigned char * payload , unsigned int payload_len , int payload_valid , framesyncstats_s stats , void * dvoid )
@@ -142,10 +144,10 @@ static int decoder_on_decode ( unsigned char * header , int header_valid , unsig
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`decoder_on_decode`](../audio.lm2#L50566):**
 
 ```lm2
-audio\modem\quiet\decoder_on_decode(header := input_header; header_valid := input_header_valid; payload := input_payload; payload_len := input_payload_len; payload_valid := input_payload_valid; stats := input_stats; dvoid := input_dvoid)
+audio\modem\quiet\decoder_on_decode(input_header input_header_valid input_payload input_payload_len input_payload_valid input_stats input_dvoid)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -160,9 +162,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `opt` | `const demodulator_options *` | Parameter of the source C declaration. |
+| `opt` | `c.lmx_acoustic_quiet_readonly_demodulator_options_7040995030` | — |
 
 ```c
 demodulator * demodulator_create ( const demodulator_options * opt )
@@ -170,10 +172,10 @@ demodulator * demodulator_create ( const demodulator_options * opt )
 
 **Native result:** `demodulator *`.
 
-**Call shape:**
+**Call shape [`demodulator_create`](../audio.lm2#L50340):**
 
 ```lm2
-audio\modem\quiet\demodulator_create(opt := input_opt)
+audio\modem\quiet\demodulator_create(input_opt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -188,9 +190,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `demodulator *` | Parameter of the source C declaration. |
+| `d` | `@c.demodulator` | — |
 
 ```c
 void demodulator_destroy ( demodulator * d )
@@ -198,10 +200,10 @@ void demodulator_destroy ( demodulator * d )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`demodulator_destroy`](../audio.lm2#L51003):**
 
 ```lm2
-audio\modem\quiet\demodulator_destroy(d := input_d)
+audio\modem\quiet\demodulator_destroy(input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -216,10 +218,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `demodulator *` | Parameter of the source C declaration. |
-| `symbols` | `float complex *` | Parameter of the source C declaration. |
+| `d` | `@c.demodulator` | — |
+| `symbols` | `c.lmx_acoustic_quiet_float_complex_d9cda165d8` | — |
 
 ```c
 size_t demodulator_flush ( demodulator * d , float complex * symbols )
@@ -227,10 +229,10 @@ size_t demodulator_flush ( demodulator * d , float complex * symbols )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`demodulator_flush`](../audio.lm2#L50631):**
 
 ```lm2
-audio\modem\quiet\demodulator_flush(d := input_d; symbols := input_symbols)
+audio\modem\quiet\demodulator_flush(input_d input_symbols)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -245,9 +247,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `const demodulator *` | Parameter of the source C declaration. |
+| `d` | `c.lmx_acoustic_quiet_readonly_demodulator_95ab3fea88` | — |
 
 ```c
 size_t demodulator_flush_symbol_len ( const demodulator * d )
@@ -255,10 +257,10 @@ size_t demodulator_flush_symbol_len ( const demodulator * d )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`demodulator_flush_symbol_len`](../audio.lm2#L50330):**
 
 ```lm2
-audio\modem\quiet\demodulator_flush_symbol_len(d := input_d)
+audio\modem\quiet\demodulator_flush_symbol_len(input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -273,12 +275,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `demodulator *` | Parameter of the source C declaration. |
-| `samples` | `const sample_t *` | Parameter of the source C declaration. |
-| `sample_len` | `size_t` | Parameter of the source C declaration. |
-| `symbols` | `float complex *` | Parameter of the source C declaration. |
+| `d` | `@c.demodulator` | — |
+| `samples` | `c.lmx_acoustic_quiet_readonly_sample_t_17e818e938` | — |
+| `sample_len` | `size_t` | — |
+| `symbols` | `c.lmx_acoustic_quiet_float_complex_d9cda165d8` | — |
 
 ```c
 size_t demodulator_recv ( demodulator * d , const sample_t * samples , size_t sample_len , float complex * symbols )
@@ -286,10 +288,10 @@ size_t demodulator_recv ( demodulator * d , const sample_t * samples , size_t sa
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`demodulator_recv`](../audio.lm2#L50647):**
 
 ```lm2
-audio\modem\quiet\demodulator_recv(d := input_d; samples := input_samples; sample_len := input_sample_len; symbols := input_symbols)
+audio\modem\quiet\demodulator_recv(input_d input_samples input_sample_len input_symbols)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -304,10 +306,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `e` | `encoder *` | Parameter of the source C declaration. |
-| `requested_length` | `size_t` | Parameter of the source C declaration. |
+| `e` | `@c.encoder` | — |
+| `requested_length` | `size_t` | — |
 
 ```c
 static size_t encoder_fillsymbols ( encoder * e , size_t requested_length )
@@ -315,10 +317,10 @@ static size_t encoder_fillsymbols ( encoder * e , size_t requested_length )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`encoder_fillsymbols`](../audio.lm2#L50659):**
 
 ```lm2
-audio\modem\quiet\encoder_fillsymbols(e := input_e; requested_length := input_requested_length)
+audio\modem\quiet\encoder_fillsymbols(input_e input_requested_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -333,9 +335,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `e` | `encoder *` | Parameter of the source C declaration. |
+| `e` | `@c.encoder` | — |
 
 ```c
 static int encoder_is_assembled ( encoder * e )
@@ -343,10 +345,10 @@ static int encoder_is_assembled ( encoder * e )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`encoder_is_assembled`](../audio.lm2#L51013):**
 
 ```lm2
-audio\modem\quiet\encoder_is_assembled(e := input_e)
+audio\modem\quiet\encoder_is_assembled(input_e)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -361,10 +363,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `opt` | `const encoder_options *` | Parameter of the source C declaration. |
-| `e` | `encoder *` | Parameter of the source C declaration. |
+| `opt` | `c.lmx_acoustic_quiet_readonly_encoder_options_490d56ad9a` | — |
+| `e` | `@c.encoder` | — |
 
 ```c
 static void encoder_modem_create ( const encoder_options * opt , encoder * e )
@@ -372,10 +374,10 @@ static void encoder_modem_create ( const encoder_options * opt , encoder * e )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`encoder_modem_create`](../audio.lm2#L50455):**
 
 ```lm2
-audio\modem\quiet\encoder_modem_create(opt := input_opt; e := input_e)
+audio\modem\quiet\encoder_modem_create(input_opt input_e)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -390,10 +392,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `opt` | `const encoder_options *` | Parameter of the source C declaration. |
-| `e` | `encoder *` | Parameter of the source C declaration. |
+| `opt` | `c.lmx_acoustic_quiet_readonly_encoder_options_490d56ad9a` | — |
+| `e` | `@c.encoder` | — |
 
 ```c
 static void encoder_ofdm_create ( const encoder_options * opt , encoder * e )
@@ -401,10 +403,10 @@ static void encoder_ofdm_create ( const encoder_options * opt , encoder * e )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`encoder_ofdm_create`](../audio.lm2#L50461):**
 
 ```lm2
-audio\modem\quiet\encoder_ofdm_create(opt := input_opt; e := input_e)
+audio\modem\quiet\encoder_ofdm_create(input_opt input_e)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -419,9 +421,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `opt` | `const modulator_options *` | Parameter of the source C declaration. |
+| `opt` | `c.lmx_acoustic_quiet_readonly_modulator_options_60667fe389` | — |
 
 ```c
 modulator * modulator_create ( const modulator_options * opt )
@@ -429,10 +431,10 @@ modulator * modulator_create ( const modulator_options * opt )
 
 **Native result:** `modulator *`.
 
-**Call shape:**
+**Call shape [`modulator_create`](../audio.lm2#L50350):**
 
 ```lm2
-audio\modem\quiet\modulator_create(opt := input_opt)
+audio\modem\quiet\modulator_create(input_opt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -447,9 +449,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `modulator *` | Parameter of the source C declaration. |
+| `m` | `@c.modulator` | — |
 
 ```c
 void modulator_destroy ( modulator * m )
@@ -457,10 +459,10 @@ void modulator_destroy ( modulator * m )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`modulator_destroy`](../audio.lm2#L51031):**
 
 ```lm2
-audio\modem\quiet\modulator_destroy(m := input_m)
+audio\modem\quiet\modulator_destroy(input_m)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -475,12 +477,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `modulator *` | Parameter of the source C declaration. |
-| `symbols` | `const float complex *` | Parameter of the source C declaration. |
-| `symbol_len` | `size_t` | Parameter of the source C declaration. |
-| `samples` | `sample_t *` | Parameter of the source C declaration. |
+| `m` | `@c.modulator` | — |
+| `symbols` | `c.lmx_acoustic_quiet_readonly_float_complex_4b3e84d33a` | — |
+| `symbol_len` | `size_t` | — |
+| `samples` | `@c.sample_t` | — |
 
 ```c
 size_t modulator_emit ( modulator * m , const float complex * symbols , size_t symbol_len , sample_t * samples )
@@ -490,10 +492,10 @@ modulator_emit assumes that samples is large enough to store symbol_len * sample
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`modulator_emit`](../audio.lm2#L50677):**
 
 ```lm2
-audio\modem\quiet\modulator_emit(m := input_m; symbols := input_symbols; symbol_len := input_symbol_len; samples := input_samples)
+audio\modem\quiet\modulator_emit(input_m input_symbols input_symbol_len input_samples)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -506,10 +508,10 @@ Source: [modulator.c:47](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `modulator *` | Parameter of the source C declaration. |
-| `samples` | `sample_t *` | Parameter of the source C declaration. |
+| `m` | `@c.modulator` | — |
+| `samples` | `@c.sample_t` | — |
 
 ```c
 size_t modulator_flush ( modulator * m , sample_t * samples )
@@ -517,10 +519,10 @@ size_t modulator_flush ( modulator * m , sample_t * samples )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`modulator_flush`](../audio.lm2#L50689):**
 
 ```lm2
-audio\modem\quiet\modulator_flush(m := input_m; samples := input_samples)
+audio\modem\quiet\modulator_flush(input_m input_samples)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -535,9 +537,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `modulator *` | Parameter of the source C declaration. |
+| `m` | `@c.modulator` | — |
 
 ```c
 size_t modulator_flush_sample_len ( modulator * m )
@@ -545,10 +547,10 @@ size_t modulator_flush_sample_len ( modulator * m )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`modulator_flush_sample_len`](../audio.lm2#L51023):**
 
 ```lm2
-audio\modem\quiet\modulator_flush_sample_len(m := input_m)
+audio\modem\quiet\modulator_flush_sample_len(input_m)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -563,9 +565,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `modulator *` | Parameter of the source C declaration. |
+| `m` | `@c.modulator` | — |
 
 ```c
 void modulator_reset ( modulator * m )
@@ -573,10 +575,10 @@ void modulator_reset ( modulator * m )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`modulator_reset`](../audio.lm2#L51036):**
 
 ```lm2
-audio\modem\quiet\modulator_reset(m := input_m)
+audio\modem\quiet\modulator_reset(input_m)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -591,10 +593,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `const modulator *` | Parameter of the source C declaration. |
-| `symbol_len` | `size_t` | Parameter of the source C declaration. |
+| `m` | `c.lmx_acoustic_quiet_readonly_modulator_ac6ed4c9ae` | — |
+| `symbol_len` | `size_t` | — |
 
 ```c
 size_t modulator_sample_len ( const modulator * m , size_t symbol_len )
@@ -602,10 +604,10 @@ size_t modulator_sample_len ( const modulator * m , size_t symbol_len )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`modulator_sample_len`](../audio.lm2#L50484):**
 
 ```lm2
-audio\modem\quiet\modulator_sample_len(m := input_m; symbol_len := input_symbol_len)
+audio\modem\quiet\modulator_sample_len(input_m input_symbol_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -620,10 +622,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `const modulator *` | Parameter of the source C declaration. |
-| `sample_len` | `size_t` | Parameter of the source C declaration. |
+| `m` | `c.lmx_acoustic_quiet_readonly_modulator_ac6ed4c9ae` | — |
+| `sample_len` | `size_t` | — |
 
 ```c
 size_t modulator_symbol_len ( const modulator * m , size_t sample_len )
@@ -631,10 +633,10 @@ size_t modulator_symbol_len ( const modulator * m , size_t sample_len )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`modulator_symbol_len`](../audio.lm2#L50473):**
 
 ```lm2
-audio\modem\quiet\modulator_symbol_len(m := input_m; sample_len := input_sample_len)
+audio\modem\quiet\modulator_symbol_len(input_m input_sample_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -649,9 +651,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `opt` | `const ofdm_options *` | Parameter of the source C declaration. |
+| `opt` | `c.lmx_acoustic_quiet_readonly_ofdm_options_37ee9958f0` | — |
 
 ```c
 unsigned char * ofdm_subcarriers_create ( const ofdm_options * opt )
@@ -659,10 +661,10 @@ unsigned char * ofdm_subcarriers_create ( const ofdm_options * opt )
 
 **Native result:** `unsigned char *`.
 
-**Call shape:**
+**Call shape [`ofdm_subcarriers_create`](../audio.lm2#L50360):**
 
 ```lm2
-audio\modem\quiet\ofdm_subcarriers_create(opt := input_opt)
+audio\modem\quiet\ofdm_subcarriers_create(input_opt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -677,9 +679,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `const quiet_decoder *` | decoder object  quiet_decoder_checksum_fails returns the total number of frames decoded but which failed checksum across the lifetime of the decoder. |
+| `d` | `c.lmx_acoustic_quiet_readonly_quiet_decoder_9e86214692` | decoder object  quiet_decoder_checksum_fails returns the total number of frames decoded but which failed checksum across the lifetime of the decoder. |
 
 ```c
 unsigned int quiet_decoder_checksum_fails ( const quiet_decoder * d )
@@ -689,10 +691,10 @@ Return number of failed frames
 
 **Result:** Total number of frames received with failed checksums
 
-**Call shape:**
+**Call shape [`quiet_decoder_checksum_fails`](../audio.lm2#L50373):**
 
 ```lm2
-audio\modem\quiet\quiet_decoder_checksum_fails(d := input_d)
+audio\modem\quiet\quiet_decoder_checksum_fails(input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -705,9 +707,9 @@ Source: [quiet.h:1074](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `quiet_decoder *` | decoder object  quiet_decoder_close closes the decoder object. Future calls to quiet_decoder_consume will still attempt the decoding process but will not enqueue any decoded frames into the receive queue, e.g. they become cpu-expensive no-ops. Any previously enqueued frames can still be read out by quiet_decoder_recv, and once the receive queue is empty, quiet_decoder_recv will set the last error to quiet_closed. |
+| `d` | `@c.quiet_decoder` | decoder object  quiet_decoder_close closes the decoder object. Future calls to quiet_decoder_consume will still attempt the decoding process but will not enqueue any decoded frames into the receive queue, e.g. they become cpu-expensive no-ops. Any previously enqueued frames can still be read out by quiet_decoder_recv, and once the receive queue is empty, quiet_decoder_recv will set the last error to quiet_closed. |
 
 ```c
 void quiet_decoder_close ( quiet_decoder * d )
@@ -717,10 +719,10 @@ Close decoder
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`quiet_decoder_close`](../audio.lm2#L51075):**
 
 ```lm2
-audio\modem\quiet\quiet_decoder_close(d := input_d)
+audio\modem\quiet\quiet_decoder_close(input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -733,10 +735,10 @@ Source: [quiet.h:1060](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `quiet_decoder *` | decoder object |
-| `samplebuf` | `const quiet_sample_t *` | array of samples received from sound card |
+| `d` | `@c.quiet_decoder` | decoder object |
+| `samplebuf` | `c.lmx_acoustic_quiet_readonly_quiet_sample_t_2fa9d0cbc3` | array of samples received from sound card |
 | `sample_len` | `size_t` | number of samples in samplebuf  quiet_decoder_consume consumes sound samples and decodes them to frames. These can be samples obtained directly from a sound file, a soundcard's microphone, or any other source which can receive quiet_sample_t (float).  If you are using a soundcard, it is recommended to use the largest block size offered. Typically, this is 16384 samples. Larger block sizes will help hide uneven latencies in the decoding process and ensure smoother reception at the cost of longer latencies. |
 
 ```c
@@ -747,10 +749,10 @@ Feed received sound samples to decoder
 
 **Result:** number of samples consumed, or 0 if the decoder is closed
 
-**Call shape:**
+**Call shape [`quiet_decoder_consume`](../audio.lm2#L50709):**
 
 ```lm2
-audio\modem\quiet\quiet_decoder_consume(d := input_d; samplebuf := input_samplebuf; sample_len := input_sample_len)
+audio\modem\quiet\quiet_decoder_consume(input_d input_samplebuf input_sample_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -763,10 +765,10 @@ Source: [quiet.h:1008](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `quiet_decoder *` | decoder object |
-| `num_frames` | `size_t *` | number of frames at returned pointer  quiet_decoder_consume_stats returns detailed info about the decoding process from the last call to quiet_decoder_consume_stats. It will save information on up to 8 frames. This includes frames which failed checksum. If quiet_decoder_consume found more than 8 frames, then information on only the first 8 frames will be saved.  In order to use this functionality, quiet_decoder_enable_stats must be called on the decoder object before calling quiet_decoder_consume.  This function must be called from the same thread that calls quiet_decoder_consume. |
+| `d` | `@c.quiet_decoder` | decoder object |
+| `num_frames` | `@size_t` | number of frames at returned pointer  quiet_decoder_consume_stats returns detailed info about the decoding process from the last call to quiet_decoder_consume_stats. It will save information on up to 8 frames. This includes frames which failed checksum. If quiet_decoder_consume found more than 8 frames, then information on only the first 8 frames will be saved.  In order to use this functionality, quiet_decoder_enable_stats must be called on the decoder object before calling quiet_decoder_consume.  This function must be called from the same thread that calls quiet_decoder_consume. |
 
 ```c
 const quiet_decoder_frame_stats * quiet_decoder_consume_stats ( quiet_decoder * d , size_t * num_frames )
@@ -777,10 +779,10 @@ Fetch stats from last call to quiet_decoder_consume
 **Result:** quiet_decoder_frame_stats which is an array of structs containing
 stats info, num_frames long
 
-**Call shape:**
+**Call shape [`quiet_decoder_consume_stats`](../audio.lm2#L50779):**
 
 ```lm2
-audio\modem\quiet\quiet_decoder_consume_stats(d := input_d; num_frames := input_num_frames)
+audio\modem\quiet\quiet_decoder_consume_stats(input_d input_num_frames)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -793,9 +795,9 @@ Source: [quiet.h:1085](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `opt` | `const quiet_decoder_options *` | quiet_decoder_options containing decoder configuration |
+| `opt` | `c.lmx_acoustic_quiet_readonly_quiet_decoder_options_6e0043b654` | quiet_decoder_options containing decoder configuration |
 | `sample_rate` | `float` | Sample rate that decoder will consume at  quiet_decoder_create creates and initializes a new libquiet decoder for a given set of options and sample rate.  It is recommended to use the default sample rate of your device in order to avoid any possible implicit resampling, which can distort samples. |
 
 ```c
@@ -806,10 +808,10 @@ Create decoder
 
 **Result:** pointer to new decoder object, or NULL if creation failed.
 
-**Call shape:**
+**Call shape [`quiet_decoder_create`](../audio.lm2#L50500):**
 
 ```lm2
-audio\modem\quiet\quiet_decoder_create(opt := input_opt; sample_rate := input_sample_rate)
+audio\modem\quiet\quiet_decoder_create(input_opt input_sample_rate)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -822,9 +824,9 @@ Source: [quiet.h:924](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `quiet_decoder *` | decoder object  quiet_decoder_destroy releases all resources allocated by the quiet_decoder. After calling this function, the user should not call any other decoder functions on the decoder. |
+| `d` | `@c.quiet_decoder` | decoder object  quiet_decoder_destroy releases all resources allocated by the quiet_decoder. After calling this function, the user should not call any other decoder functions on the decoder. |
 
 ```c
 void quiet_decoder_destroy ( quiet_decoder * d )
@@ -834,10 +836,10 @@ Destroy decoder
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`quiet_decoder_destroy`](../audio.lm2#L51083):**
 
 ```lm2
-audio\modem\quiet\quiet_decoder_destroy(d := input_d)
+audio\modem\quiet\quiet_decoder_destroy(input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -850,9 +852,9 @@ Source: [quiet.h:1137](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `quiet_decoder *` | decoder object  quiet_decoder_disable_stats frees all memory associated with stats collection. |
+| `d` | `@c.quiet_decoder` | decoder object  quiet_decoder_disable_stats frees all memory associated with stats collection. |
 
 ```c
 void quiet_decoder_disable_stats ( quiet_decoder * d )
@@ -862,10 +864,10 @@ Disable stats collection
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`quiet_decoder_disable_stats`](../audio.lm2#L51090):**
 
 ```lm2
-audio\modem\quiet\quiet_decoder_disable_stats(d := input_d)
+audio\modem\quiet\quiet_decoder_disable_stats(input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -878,9 +880,9 @@ Source: [quiet.h:1124](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `quiet_decoder *` | decoder object  quiet_decoder_enable_stats allocates the required memory needed to save symbol and other information on each frame decode. Italso adds a small overhead needed to copy this information into an internal buffer.  By default, stats collection is disabled. Therefore, if the user would like to use quiet_decoder_consume_stats, then they must first call quiet_decoder_enable_stats. |
+| `d` | `@c.quiet_decoder` | decoder object  quiet_decoder_enable_stats allocates the required memory needed to save symbol and other information on each frame decode. Italso adds a small overhead needed to copy this information into an internal buffer.  By default, stats collection is disabled. Therefore, if the user would like to use quiet_decoder_consume_stats, then they must first call quiet_decoder_enable_stats. |
 
 ```c
 void quiet_decoder_enable_stats ( quiet_decoder * d )
@@ -890,10 +892,10 @@ Enable stats collection
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`quiet_decoder_enable_stats`](../audio.lm2#L51099):**
 
 ```lm2
-audio\modem\quiet\quiet_decoder_enable_stats(d := input_d)
+audio\modem\quiet\quiet_decoder_enable_stats(input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -906,9 +908,9 @@ Source: [quiet.h:1110](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `quiet_decoder *` | decoder object  quiet_decoder_flush empties out all internal buffers and attempts to decode them  This function need only be called after the sound stream has stopped. It is especially useful for reading from sound files where there are no trailing samples to "push" the decoded data through the decoder's filters |
+| `d` | `@c.quiet_decoder` | decoder object  quiet_decoder_flush empties out all internal buffers and attempts to decode them  This function need only be called after the sound stream has stopped. It is especially useful for reading from sound files where there are no trailing samples to "push" the decoded data through the decoder's filters |
 
 ```c
 void quiet_decoder_flush ( quiet_decoder * d )
@@ -918,10 +920,10 @@ Flush existing state through decoder
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`quiet_decoder_flush`](../audio.lm2#L51108):**
 
 ```lm2
-audio\modem\quiet\quiet_decoder_flush(d := input_d)
+audio\modem\quiet\quiet_decoder_flush(input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -934,9 +936,9 @@ Source: [quiet.h:1047](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `quiet_decoder *` | decoder object  quiet_decoder_frame_in_progress determines if a frame is likely in the process of being received. It inspects information in the decoding process and will be relevant to the last call to quiet_decoder_consume. There is no guarantee of accuracy from this function, and both false-negatives and false-positives can occur.  The output of this function can be useful to avoid collisions when two pairs of encoders/decoders share the same channel, e.g. in half-duplex.  This function must be called from the same thread which calls quiet_decoder_consume. |
+| `d` | `@c.quiet_decoder` | decoder object  quiet_decoder_frame_in_progress determines if a frame is likely in the process of being received. It inspects information in the decoding process and will be relevant to the last call to quiet_decoder_consume. There is no guarantee of accuracy from this function, and both false-negatives and false-positives can occur.  The output of this function can be useful to avoid collisions when two pairs of encoders/decoders share the same channel, e.g. in half-duplex.  This function must be called from the same thread which calls quiet_decoder_consume. |
 
 ```c
 bool quiet_decoder_frame_in_progress ( quiet_decoder * d )
@@ -946,10 +948,10 @@ Check if a frame is likely being received
 
 **Result:** true if a frame is likely being received
 
-**Call shape:**
+**Call shape [`quiet_decoder_frame_in_progress`](../audio.lm2#L51053):**
 
 ```lm2
-audio\modem\quiet\quiet_decoder_frame_in_progress(d := input_d)
+audio\modem\quiet\quiet_decoder_frame_in_progress(input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -962,10 +964,10 @@ Source: [quiet.h:1027](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `FILE *` | file pointer which contains a valid JSON libquiet profile set |
-| `profilename` | `const char *` | the string key of the profile to fetch  libquiet's configuration options are fairly numerous, and testing can be frustrating when configuration requires recompilation. For this reason, libquiet provides a JSON file containing multiple sets of configuration -- profiles -- and functions to read and validate them.  Each profile provides access to every option contained in quiet_encoder_options/quiet_decoder_options. It is hoped that this will give good default options and provide a starting place for users to tune new profiles.  quiet_decoder_profile_file reads the profile given by profilename from the file pointer and returns the corresponding quiet_decoder_options. |
+| `f` | `@c.FILE` | file pointer which contains a valid JSON libquiet profile set |
+| `profilename` | `c.lmx_acoustic_quiet_readonly_char_d044f57fea` | the string key of the profile to fetch  libquiet's configuration options are fairly numerous, and testing can be frustrating when configuration requires recompilation. For this reason, libquiet provides a JSON file containing multiple sets of configuration -- profiles -- and functions to read and validate them.  Each profile provides access to every option contained in quiet_encoder_options/quiet_decoder_options. It is hoped that this will give good default options and provide a starting place for users to tune new profiles.  quiet_decoder_profile_file reads the profile given by profilename from the file pointer and returns the corresponding quiet_decoder_options. |
 
 ```c
 quiet_decoder_options * quiet_decoder_profile_file ( FILE * f , const char * profilename )
@@ -976,10 +978,10 @@ Get decoder profile from file
 **Result:** a pointer to an initialized quiet_decoder_options or NULL if
 decoding failed. must be freed by caller (with free()).
 
-**Call shape:**
+**Call shape [`quiet_decoder_profile_file`](../audio.lm2#L50587):**
 
 ```lm2
-audio\modem\quiet\quiet_decoder_profile_file(f := input_f; profilename := input_profilename)
+audio\modem\quiet\quiet_decoder_profile_file(input_f input_profilename)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -992,10 +994,10 @@ Source: [quiet.h:557](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fname` | `const char *` | path to a file which will be opened and read, must contain a valid JSON liquiet profile set |
-| `profilename` | `const char *` | the string key of the profile to fetch  quiet_decoder_profile_filename reads the profile given by profilename from the file located at filename and returns the corresponding quiet_decoder_options. |
+| `fname` | `c.lmx_acoustic_quiet_readonly_char_d044f57fea` | path to a file which will be opened and read, must contain a valid JSON liquiet profile set |
+| `profilename` | `c.lmx_acoustic_quiet_readonly_char_d044f57fea` | the string key of the profile to fetch  quiet_decoder_profile_filename reads the profile given by profilename from the file located at filename and returns the corresponding quiet_decoder_options. |
 
 ```c
 quiet_decoder_options * quiet_decoder_profile_filename ( const char * fname , const char * profilename )
@@ -1006,10 +1008,10 @@ Get decoder profile from filename
 **Result:** a pointer to an initialized quiet_decoder_options or NULL if
 decoding failed. must be freed by caller (with free()).
 
-**Call shape:**
+**Call shape [`quiet_decoder_profile_filename`](../audio.lm2#L50273):**
 
 ```lm2
-audio\modem\quiet\quiet_decoder_profile_filename(fname := input_fname; profilename := input_profilename)
+audio\modem\quiet\quiet_decoder_profile_filename(input_fname input_profilename)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1022,10 +1024,10 @@ Source: [quiet.h:581](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const char *` | a string containing a valid JSON libquiet profile set |
-| `profilename` | `const char *` | the string key of the profile to fetch  quiet_decoder_profile_str reads the profile given by profilename from the input and returns the corresponding quiet_decoder_options. |
+| `input` | `c.lmx_acoustic_quiet_readonly_char_d044f57fea` | a string containing a valid JSON libquiet profile set |
+| `profilename` | `c.lmx_acoustic_quiet_readonly_char_d044f57fea` | the string key of the profile to fetch  quiet_decoder_profile_str reads the profile given by profilename from the input and returns the corresponding quiet_decoder_options. |
 
 ```c
 quiet_decoder_options * quiet_decoder_profile_str ( const char * input , const char * profilename )
@@ -1036,10 +1038,10 @@ Get decoder profile from string
 **Result:** a pointer to an initialized quiet_decoder_options or NULL if
 decoding failed. must be freed by caller (with free()).
 
-**Call shape:**
+**Call shape [`quiet_decoder_profile_str`](../audio.lm2#L50305):**
 
 ```lm2
-audio\modem\quiet\quiet_decoder_profile_str(input := input_input; profilename := input_profilename)
+audio\modem\quiet\quiet_decoder_profile_str(input_input input_profilename)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1052,10 +1054,10 @@ Source: [quiet.h:597](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `quiet_decoder *` | decoder object |
-| `data` | `uint8_t *` | user buffer which quiet will write received frame into |
+| `d` | `@c.quiet_decoder` | decoder object |
+| `data` | `@c.uint8_t` | user buffer which quiet will write received frame into |
 | `len` | `size_t` | length of user-supplied buffer  quiet_decoder_recv reads one frame from the decoder's receive buffer. By default, this is a nonblocking call and will fail quickly if no frames are ready to be received. However, if quiet_decoder_set_blocking is called prior to this call, then it will wait for as much as the timeout specified there until it can read a frame.  If the user's supplied buffer is smaller than the length of the received frame, then only `len` bytes will be copied to `data`. The remaining bytes will be discarded.  This function will never return frames for which the checksum has failed.  If libquiet was built and linked with pthread, then this function may be called from any thread, and by multiple threads concurrently.  quiet_decoder_recv will return 0 if the decoder has been closed and the receive queue is empty.  quiet_decoder_recv will return a negative value and set the last error to quiet_timedout if blocking mode is enabled and no frame could be read before the timeout.  quiet_decoder_recv will return a negative value and set the last error to quiet_would_block if nonblocking mode is enabled and no frame was available. |
 
 ```c
@@ -1067,10 +1069,10 @@ Try to receive a single frame
 **Result:** number of bytes written to buffer, 0 at EOF, or -1 if no frames
 available
 
-**Call shape:**
+**Call shape [`quiet_decoder_recv`](../audio.lm2#L50760):**
 
 ```lm2
-audio\modem\quiet\quiet_decoder_recv(d := input_d; data := input_data; len := input_len)
+audio\modem\quiet\quiet_decoder_recv(input_d input_data input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1083,9 +1085,9 @@ Source: [quiet.h:939](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `quiet_decoder *` | Parameter of the source C declaration. |
+| `d` | `@c.quiet_decoder` | — |
 
 ```c
 const quiet_decoder_frame_stats * quiet_decoder_recv_stats ( quiet_decoder * d )
@@ -1093,10 +1095,10 @@ const quiet_decoder_frame_stats * quiet_decoder_recv_stats ( quiet_decoder * d )
 
 **Native result:** `const quiet_decoder_frame_stats *`.
 
-**Call shape:**
+**Call shape [`quiet_decoder_recv_stats`](../audio.lm2#L51062):**
 
 ```lm2
-audio\modem\quiet\quiet_decoder_recv_stats(d := input_d)
+audio\modem\quiet\quiet_decoder_recv_stats(input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1111,11 +1113,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `quiet_decoder *` | decoder object |
-| `sec` | `time_t` | time_t number of seconds to block for |
-| `nano` | `long` | long number of nanoseconds to block for  quiet_decoder_set_blocking changes the behavior of quiet_decoder_recv so that it will block until a frame can be read. It will block for approximately (nano + 1000000000*sec) nanoseconds.  If `sec` and `nano` are both 0, then quiet_decoder_recv will block indefinitely until a frame is received.  This function is only supported on systems with pthread. Calling quiet_decoder_set_blocking on a host without pthread will assert false. |
+| `d` | `@c.quiet_decoder` | decoder object |
+| `sec` | `c.time_t` | time_t number of seconds to block for |
+| `nano` | `c.long` | long number of nanoseconds to block for  quiet_decoder_set_blocking changes the behavior of quiet_decoder_recv so that it will block until a frame can be read. It will block for approximately (nano + 1000000000*sec) nanoseconds.  If `sec` and `nano` are both 0, then quiet_decoder_recv will block indefinitely until a frame is received.  This function is only supported on systems with pthread. Calling quiet_decoder_set_blocking on a host without pthread will assert false. |
 
 ```c
 void quiet_decoder_set_blocking ( quiet_decoder * d , time_t sec , long nano )
@@ -1125,10 +1127,10 @@ Set blocking mode of quiet_decoder_recv
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`quiet_decoder_set_blocking`](../audio.lm2#L50727):**
 
 ```lm2
-audio\modem\quiet\quiet_decoder_set_blocking(d := input_d; sec := input_sec; nano := input_nano)
+audio\modem\quiet\quiet_decoder_set_blocking(input_d input_sec input_nano)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1141,9 +1143,9 @@ Source: [quiet.h:976](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `quiet_decoder *` | decoder object  quiet_decoder_set_nonblocking changes the behavior of quiet_decoder_recv so that it will not block if it cannot read a frame. This function restores the default behavior after quiet_decoder_set_blocking has been called. |
+| `d` | `@c.quiet_decoder` | decoder object  quiet_decoder_set_nonblocking changes the behavior of quiet_decoder_recv so that it will not block if it cannot read a frame. This function restores the default behavior after quiet_decoder_set_blocking has been called. |
 
 ```c
 void quiet_decoder_set_nonblocking ( quiet_decoder * d )
@@ -1153,10 +1155,10 @@ Set nonblocking mode of quiet_decoder_recv
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`quiet_decoder_set_nonblocking`](../audio.lm2#L51116):**
 
 ```lm2
-audio\modem\quiet\quiet_decoder_set_nonblocking(d := input_d)
+audio\modem\quiet\quiet_decoder_set_nonblocking(input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1169,11 +1171,11 @@ Source: [quiet.h:996](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `quiet_decoder *` | Parameter of the source C declaration. |
-| `sec` | `time_t` | Parameter of the source C declaration. |
-| `nano` | `long` | Parameter of the source C declaration. |
+| `d` | `@c.quiet_decoder` | — |
+| `sec` | `c.time_t` | — |
+| `nano` | `c.long` | — |
 
 ```c
 void quiet_decoder_set_stats_blocking ( quiet_decoder * d , time_t sec , long nano )
@@ -1181,10 +1183,10 @@ void quiet_decoder_set_stats_blocking ( quiet_decoder * d , time_t sec , long na
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`quiet_decoder_set_stats_blocking`](../audio.lm2#L50734):**
 
 ```lm2
-audio\modem\quiet\quiet_decoder_set_stats_blocking(d := input_d; sec := input_sec; nano := input_nano)
+audio\modem\quiet\quiet_decoder_set_stats_blocking(input_d input_sec input_nano)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1199,9 +1201,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `quiet_decoder *` | Parameter of the source C declaration. |
+| `d` | `@c.quiet_decoder` | — |
 
 ```c
 void quiet_decoder_set_stats_nonblocking ( quiet_decoder * d )
@@ -1209,10 +1211,10 @@ void quiet_decoder_set_stats_nonblocking ( quiet_decoder * d )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`quiet_decoder_set_stats_nonblocking`](../audio.lm2#L51121):**
 
 ```lm2
-audio\modem\quiet\quiet_decoder_set_stats_nonblocking(d := input_d)
+audio\modem\quiet\quiet_decoder_set_stats_nonblocking(input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1227,9 +1229,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `e` | `quiet_encoder *` | encoder object |
+| `e` | `@c.quiet_encoder` | encoder object |
 | `sample_len` | `size_t` | size of sample block  quiet_encoder_clamp_frame_len enables a mode in the encoder which prevents data frames from overlapping multiple blocks of samples, e.g. multiple calls to quiet_encoder_emit. This can be very convenient if your environment cannot keep up in realtime due to e.g. GC pauses. The transmission of data will succeed as long as the blocks of samples are played out smoothly (gaps between blocks are ok, gaps within blocks are not ok).  Calling this with the size of your sample block will clamp the frame length of this encoder and toggle the `is_close_frame` flag which will ensure that sample blocks will always end in silence. This will never result in a frame length longer than the one provided in the creation of the encoder, but it may result in a shorter frame length. |
 
 ```c
@@ -1240,10 +1242,10 @@ Clamp frame length to largest possible for sample length
 
 **Result:** the new frame length
 
-**Call shape:**
+**Call shape [`quiet_encoder_clamp_frame_len`](../audio.lm2#L50885):**
 
 ```lm2
-audio\modem\quiet\quiet_encoder_clamp_frame_len(e := input_e; sample_len := input_sample_len)
+audio\modem\quiet\quiet_encoder_clamp_frame_len(input_e input_sample_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1256,9 +1258,9 @@ Source: [quiet.h:822](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `e` | `quiet_encoder *` | encoder object  quiet_encoder_close closes the encoder object. This has the effect of rejecting any future calls to quiet_encoder_send. Any previously queued frames will be written by quiet_encoder_emit. Once the send queue is empty, quiet_encoder_emit will set last error to quiet_closed. |
+| `e` | `@c.quiet_encoder` | encoder object  quiet_encoder_close closes the encoder object. This has the effect of rejecting any future calls to quiet_encoder_send. Any previously queued frames will be written by quiet_encoder_emit. Once the send queue is empty, quiet_encoder_emit will set last error to quiet_closed. |
 
 ```c
 void quiet_encoder_close ( quiet_encoder * e )
@@ -1268,10 +1270,10 @@ Close encoder
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`quiet_encoder_close`](../audio.lm2#L51133):**
 
 ```lm2
-audio\modem\quiet\quiet_encoder_close(e := input_e)
+audio\modem\quiet\quiet_encoder_close(input_e)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1284,9 +1286,9 @@ Source: [quiet.h:895](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `opt` | `const quiet_encoder_options *` | quiet_encoder_options containing encoder configuration |
+| `opt` | `c.lmx_acoustic_quiet_readonly_quiet_encoder_options_0fd2d46adb` | quiet_encoder_options containing encoder configuration |
 | `sample_rate` | `float` | Sample rate that encoder will generate at  quiet_encoder_create creates and initializes a new libquiet encoder for a given set of options and sample rate. As libquiet makes use of its own resampler, it is suggested to use the default sample rate of your device, so as to not invoke any implicit resamplers. |
 
 ```c
@@ -1297,10 +1299,10 @@ Create encoder
 
 **Result:** pointer to a new encoder object, or NULL if creation failed
 
-**Call shape:**
+**Call shape [`quiet_encoder_create`](../audio.lm2#L50516):**
 
 ```lm2
-audio\modem\quiet\quiet_encoder_create(opt := input_opt; sample_rate := input_sample_rate)
+audio\modem\quiet\quiet_encoder_create(input_opt input_sample_rate)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1313,9 +1315,9 @@ Source: [quiet.h:708](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `e` | `quiet_encoder *` | encoder object  quiet_encoder_destroy releases all resources allocated by the quiet_encoder. After calling this function, the user should not call any other encoder functions on the quiet_encoder. |
+| `e` | `@c.quiet_encoder` | encoder object  quiet_encoder_destroy releases all resources allocated by the quiet_encoder. After calling this function, the user should not call any other encoder functions on the quiet_encoder. |
 
 ```c
 void quiet_encoder_destroy ( quiet_encoder * e )
@@ -1325,10 +1327,10 @@ Destroy encoder
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`quiet_encoder_destroy`](../audio.lm2#L51141):**
 
 ```lm2
-audio\modem\quiet\quiet_encoder_destroy(e := input_e)
+audio\modem\quiet\quiet_encoder_destroy(input_e)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1341,10 +1343,10 @@ Source: [quiet.h:907](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `e` | `quiet_encoder *` | encoder object |
-| `samplebuf` | `quiet_sample_t *` | user-provided array where samples will be written |
+| `e` | `@c.quiet_encoder` | encoder object |
+| `samplebuf` | `@c.quiet_sample_t` | user-provided array where samples will be written |
 | `samplebuf_len` | `size_t` | length of user-provided array  quiet_encoder_emit fills a block of samples pointed to by samplebuf by reading frames from its transmit queue and encoding them into sound by using the configuration specified at creation. These samples can be written out directly to a file or soundcard.  If you are using a soundcard, you will have to carefully choose the sample size block. Typically, the largest size is 16384 samples. Larger block sizes will help hide uneven latencies in the encoding process and ensure smoother transmission at the cost of longer latencies.  quiet_encoder_emit may return fewer than the number of samples requested. Unlike quiet_encoder_send, quiet_encoder_emit does not block, even when blocking mode is enabled. This is because soundcard interfaces typically require realtime sample generation.  If quiet_encoder_emit returns 0, then the transmit queue is closed and empty, and no future calls to quiet_encoder_emit will retrieve any more samples. |
 
 ```c
@@ -1365,10 +1367,10 @@ is empty and there are no frames ready to send, but the queue is still
 open. If and only if the queue is *closed* and has been completely read,
 quiet_encoder_emit will return 0 to signal EOF.
 
-**Call shape:**
+**Call shape [`quiet_encoder_emit`](../audio.lm2#L50853):**
 
 ```lm2
-audio\modem\quiet\quiet_encoder_emit(e := input_e; samplebuf := input_samplebuf; samplebuf_len := input_samplebuf_len)
+audio\modem\quiet\quiet_encoder_emit(input_e input_samplebuf input_samplebuf_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1381,9 +1383,9 @@ Source: [quiet.h:853](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `e` | `const quiet_encoder *` | encoder object |
+| `e` | `c.lmx_acoustic_quiet_readonly_quiet_encoder_faa4b1bb8a` | encoder object |
 
 ```c
 size_t quiet_encoder_get_frame_len ( const quiet_encoder * e )
@@ -1394,10 +1396,10 @@ Retrieve encoder frame length
 **Result:** encoder's maximum frame length, e.g. the largest length that can
 be passed to quiet_encoder_send
 
-**Call shape:**
+**Call shape [`quiet_encoder_get_frame_len`](../audio.lm2#L50385):**
 
 ```lm2
-audio\modem\quiet\quiet_encoder_get_frame_len(e := input_e)
+audio\modem\quiet\quiet_encoder_get_frame_len(input_e)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1410,10 +1412,10 @@ Source: [quiet.h:844](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `FILE *` | file pointer which contains a valid JSON libquiet profile set |
-| `profilename` | `const char *` | the string key of the profile to fetch  quiet_encoder_profile_file reads the profile given by profilename from the file pointer and returns the corresponding quiet_encoder_options. |
+| `f` | `@c.FILE` | file pointer which contains a valid JSON libquiet profile set |
+| `profilename` | `c.lmx_acoustic_quiet_readonly_char_d044f57fea` | the string key of the profile to fetch  quiet_encoder_profile_file reads the profile given by profilename from the file pointer and returns the corresponding quiet_encoder_options. |
 
 ```c
 quiet_encoder_options * quiet_encoder_profile_file ( FILE * f , const char * profilename )
@@ -1424,10 +1426,10 @@ Get encoder profile from file
 **Result:** a pointer to an initialized quiet_encoder_options or NULL if
 decoding failed. must be freed by caller (with free()).
 
-**Call shape:**
+**Call shape [`quiet_encoder_profile_file`](../audio.lm2#L50602):**
 
 ```lm2
-audio\modem\quiet\quiet_encoder_profile_file(f := input_f; profilename := input_profilename)
+audio\modem\quiet\quiet_encoder_profile_file(input_f input_profilename)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1440,10 +1442,10 @@ Source: [quiet.h:611](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fname` | `const char *` | path to a file which will be opened and read, must contain a valid JSON liquiet profile set |
-| `profilename` | `const char *` | the string key of the profile to fetch  quiet_encoder_profile_filename reads the profile given by profilename from the file located at filename and returns the corresponding quiet_encoder_options. |
+| `fname` | `c.lmx_acoustic_quiet_readonly_char_d044f57fea` | path to a file which will be opened and read, must contain a valid JSON liquiet profile set |
+| `profilename` | `c.lmx_acoustic_quiet_readonly_char_d044f57fea` | the string key of the profile to fetch  quiet_encoder_profile_filename reads the profile given by profilename from the file located at filename and returns the corresponding quiet_encoder_options. |
 
 ```c
 quiet_encoder_options * quiet_encoder_profile_filename ( const char * fname , const char * profilename )
@@ -1454,10 +1456,10 @@ Get encoder profile from filename
 **Result:** a pointer to an initialized quiet_encoder_options or NULL if
 decoding failed. must be freed by caller (with free()).
 
-**Call shape:**
+**Call shape [`quiet_encoder_profile_filename`](../audio.lm2#L50290):**
 
 ```lm2
-audio\modem\quiet\quiet_encoder_profile_filename(fname := input_fname; profilename := input_profilename)
+audio\modem\quiet\quiet_encoder_profile_filename(input_fname input_profilename)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1470,10 +1472,10 @@ Source: [quiet.h:625](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const char *` | a string containing a valid JSON libquiet profile set |
-| `profilename` | `const char *` | the string key of the profile to fetch  quiet_encoder_profile_str reads the profile given by profilename from the input and returns the corresponding quiet_encoder_options. |
+| `input` | `c.lmx_acoustic_quiet_readonly_char_d044f57fea` | a string containing a valid JSON libquiet profile set |
+| `profilename` | `c.lmx_acoustic_quiet_readonly_char_d044f57fea` | the string key of the profile to fetch  quiet_encoder_profile_str reads the profile given by profilename from the input and returns the corresponding quiet_encoder_options. |
 
 ```c
 quiet_encoder_options * quiet_encoder_profile_str ( const char * input , const char * profilename )
@@ -1484,10 +1486,10 @@ Get encoder profile from string
 **Result:** a pointer to an initialized quiet_encoder_options or NULL if
 decoding failed. must be freed by caller (with free()).
 
-**Call shape:**
+**Call shape [`quiet_encoder_profile_str`](../audio.lm2#L50320):**
 
 ```lm2
-audio\modem\quiet\quiet_encoder_profile_str(input := input_input; profilename := input_profilename)
+audio\modem\quiet\quiet_encoder_profile_str(input_input input_profilename)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1500,10 +1502,10 @@ Source: [quiet.h:641](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `e` | `quiet_encoder *` | Parameter of the source C declaration. |
-| `data_len` | `size_t` | Parameter of the source C declaration. |
+| `e` | `@c.quiet_encoder` | — |
+| `data_len` | `size_t` | — |
 
 ```c
 static size_t quiet_encoder_sample_len ( quiet_encoder * e , size_t data_len )
@@ -1511,10 +1513,10 @@ static size_t quiet_encoder_sample_len ( quiet_encoder * e , size_t data_len )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`quiet_encoder_sample_len`](../audio.lm2#L50865):**
 
 ```lm2
-audio\modem\quiet\quiet_encoder_sample_len(e := input_e; data_len := input_data_len)
+audio\modem\quiet\quiet_encoder_sample_len(input_e input_data_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1529,10 +1531,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `e` | `quiet_encoder *` | encoder object |
-| `buf` | `const void *` | user buffer containing the frame payload |
+| `e` | `@c.quiet_encoder` | encoder object |
+| `buf` | `c.lmx_acoustic_quiet_readonly_void_70226c5b75` | user buffer containing the frame payload |
 | `len` | `size_t` | the number of bytes in buf  quiet_encoder_send copies the frame provided by the user to an internal transmit queue. By default, this is a nonblocking call and will fail if the queue is full. However, if quiet_encoder_set_blocking has been called first, then it will wait for as much as the timeout length specified there if the frame cannot be immediately written.  The frame provided must be no longer than the maximum frame length of the encoder. If the frame is longer, it will be rejected entirely, and no data will be transmitted.  If libquiet was built and linked with pthread, then this function may be called from any thread, and by multiple threads concurrently.  quiet_encoder_send will return 0 if the queue is closed to signal EOF.  quiet_encoder_send will return a negative value and set the last error to quiet_timedout if the send queue is full and no space was made before the timeout  quiet_encoder_send will return a negative value and set the last error to quiet_would_block if the send queue is full and the encoder is in nonblocking mode |
 
 ```c
@@ -1544,10 +1546,10 @@ Send a single frame
 **Result:** the number of bytes copied from the buffer, 0 if the queue
 is closed, or -1 if sending failed
 
-**Call shape:**
+**Call shape [`quiet_encoder_send`](../audio.lm2#L50804):**
 
 ```lm2
-audio\modem\quiet\quiet_encoder_send(e := input_e; buf := input_buf; len := input_len)
+audio\modem\quiet\quiet_encoder_send(input_e input_buf input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1560,11 +1562,11 @@ Source: [quiet.h:722](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `e` | `quiet_encoder *` | encoder object |
-| `sec` | `time_t` | time_t number of seconds to block for |
-| `nano` | `long` | long number of nanoseconds to block for  quiet_encoder_set_blocking changes the behavior of quiet_encoder_send so that it will block until a frame can be written. It will block for approximately (nano + 1000000000*sec) nanoseconds.  If `sec` and `nano` are both 0, then quiet_encoder_send will block indefinitely until a frame is sent.  This function is only supported on systems with pthread. Calling quiet_encoder_set_blocking on a host without pthread will assert false. |
+| `e` | `@c.quiet_encoder` | encoder object |
+| `sec` | `c.time_t` | time_t number of seconds to block for |
+| `nano` | `c.long` | long number of nanoseconds to block for  quiet_encoder_set_blocking changes the behavior of quiet_encoder_send so that it will block until a frame can be written. It will block for approximately (nano + 1000000000*sec) nanoseconds.  If `sec` and `nano` are both 0, then quiet_encoder_send will block indefinitely until a frame is sent.  This function is only supported on systems with pthread. Calling quiet_encoder_set_blocking on a host without pthread will assert false. |
 
 ```c
 void quiet_encoder_set_blocking ( quiet_encoder * e , time_t sec , long nano )
@@ -1574,10 +1576,10 @@ Set blocking mode of quiet_encoder_send
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`quiet_encoder_set_blocking`](../audio.lm2#L50822):**
 
 ```lm2
-audio\modem\quiet\quiet_encoder_set_blocking(e := input_e; sec := input_sec; nano := input_nano)
+audio\modem\quiet\quiet_encoder_set_blocking(input_e input_sec input_nano)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1590,11 +1592,11 @@ Source: [quiet.h:756](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `e` | `quiet_encoder *` | encoder object |
-| `sec` | `time_t` | time_t number of seconds to block for |
-| `nano` | `long` | long number of nanoseconds to block for  quiet_encoder_set_emit_blocking changes quiet_encoder_emit so that it will block until a frame is read. It will block for approximately (nano + 1000000000*sec) nanoseconds.  quiet_encoder_emit may emit some empty (silence) samples if one frame is available but more frames are needed for the full length of the block given to quiet_encoder_emit. That is, quiet_encoder_emit will not block the tail of one frame while waiting for the next.  If `sec` and `nano` are both 0, then quiet_encoder_emit will block indefinitely until a frame is read.  This function is only supported on systems with pthread. Calling quiet_encoder_set_blocking on a host without pthread will assert false. |
+| `e` | `@c.quiet_encoder` | encoder object |
+| `sec` | `c.time_t` | time_t number of seconds to block for |
+| `nano` | `c.long` | long number of nanoseconds to block for  quiet_encoder_set_emit_blocking changes quiet_encoder_emit so that it will block until a frame is read. It will block for approximately (nano + 1000000000*sec) nanoseconds.  quiet_encoder_emit may emit some empty (silence) samples if one frame is available but more frames are needed for the full length of the block given to quiet_encoder_emit. That is, quiet_encoder_emit will not block the tail of one frame while waiting for the next.  If `sec` and `nano` are both 0, then quiet_encoder_emit will block indefinitely until a frame is read.  This function is only supported on systems with pthread. Calling quiet_encoder_set_blocking on a host without pthread will assert false. |
 
 ```c
 void quiet_encoder_set_emit_blocking ( quiet_encoder * e , time_t sec , long nano )
@@ -1604,7 +1606,7 @@ Set blocking mode of quiet_encoder_emit
 
 **Native result:** `void`.
 
-**Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+**Call form `quiet_encoder_set_emit_blocking`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
 Source: [quiet.h:788](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L788) · [quiet.h:809](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L809)
 
@@ -1614,9 +1616,9 @@ Source: [quiet.h:788](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `e` | `quiet_encoder *` | encoder object  quiet_encoder_set_emit_nonblocking changes the behavior of quiet_encoder_emit so that it will not block if it cannot read a frame. This function restores the default behavior after quiet_encoder_set_emit_blocking has been called. |
+| `e` | `@c.quiet_encoder` | encoder object  quiet_encoder_set_emit_nonblocking changes the behavior of quiet_encoder_emit so that it will not block if it cannot read a frame. This function restores the default behavior after quiet_encoder_set_emit_blocking has been called. |
 
 ```c
 void quiet_encoder_set_emit_nonblocking ( quiet_encoder * e )
@@ -1626,7 +1628,7 @@ Set nonblocking mode of quiet_encoder_emit
 
 **Native result:** `void`.
 
-**Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+**Call form `quiet_encoder_set_emit_nonblocking`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
 Source: [quiet.h:811](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L811) · [quiet.h:820](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L820)
 
@@ -1636,9 +1638,9 @@ Source: [quiet.h:811](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `e` | `quiet_encoder *` | encoder object  quiet_encoder_set_nonblocking changes the behavior of quiet_encoder_send so that it will not block if it cannot write a frame. This function restores the default behavior after quiet_encoder_set_blocking has been called. |
+| `e` | `@c.quiet_encoder` | encoder object  quiet_encoder_set_nonblocking changes the behavior of quiet_encoder_send so that it will not block if it cannot write a frame. This function restores the default behavior after quiet_encoder_set_blocking has been called. |
 
 ```c
 void quiet_encoder_set_nonblocking ( quiet_encoder * e )
@@ -1648,10 +1650,10 @@ Set nonblocking mode of quiet_encoder_send
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`quiet_encoder_set_nonblocking`](../audio.lm2#L51149):**
 
 ```lm2
-audio\modem\quiet\quiet_encoder_set_nonblocking(e := input_e)
+audio\modem\quiet\quiet_encoder_set_nonblocking(input_e)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1678,7 +1680,7 @@ to the thread where this is called.
 
 **Native result:** `quiet_error`.
 
-**Call form:** C99 f() does not establish the argument contract
+**Call form `quiet_get_last_error`:** C99 f() does not establish the argument contract
 
 Source: [quiet.h:32](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L32) · [quiet.h:39](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L39)
 
@@ -1688,10 +1690,10 @@ Source: [quiet.h:32](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bf
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `FILE *` | file pointer which contains a valid JSON file |
-| `numkeys` | `size_t *` | return value for number of keys found  quiet_profile_keys_file reads the JSON file and fetches the keys from the top-level dictionary. It does not perform validation on the profiles themselves, which could be invalid. |
+| `f` | `@c.FILE` | file pointer which contains a valid JSON file |
+| `numkeys` | `@size_t` | return value for number of keys found  quiet_profile_keys_file reads the JSON file and fetches the keys from the top-level dictionary. It does not perform validation on the profiles themselves, which could be invalid. |
 
 ```c
 char * * quiet_profile_keys_file ( FILE * f , size_t * numkeys )
@@ -1703,10 +1705,10 @@ Get list of profile keys from file
 must be freed by caller (with free()). the length of this array will be
 written to numkeys.
 
-**Call shape:**
+**Call shape [`quiet_profile_keys_file`](../audio.lm2#L50619):**
 
 ```lm2
-audio\modem\quiet\quiet_profile_keys_file(f := input_f; numkeys := input_numkeys)
+audio\modem\quiet\quiet_profile_keys_file(input_f input_numkeys)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1719,10 +1721,10 @@ Source: [quiet.h:655](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fname` | `const char *` | path to a file which will be opened and read, must contain a valid JSON file |
-| `numkeys` | `size_t *` | return value for number of keys found  quiet_profile_keys_filename reads the JSON file found at fname and fetches the keys from the top-level dictionary. It does not perform validation on the profiles themselves, which could be invalid. |
+| `fname` | `c.lmx_acoustic_quiet_readonly_char_d044f57fea` | path to a file which will be opened and read, must contain a valid JSON file |
+| `numkeys` | `@size_t` | return value for number of keys found  quiet_profile_keys_filename reads the JSON file found at fname and fetches the keys from the top-level dictionary. It does not perform validation on the profiles themselves, which could be invalid. |
 
 ```c
 char * * quiet_profile_keys_filename ( const char * fname , size_t * numkeys )
@@ -1734,10 +1736,10 @@ Get list of profile keys from filename
 must be freed by caller (with free()). the length of this array will be
 written to numkeys.
 
-**Call shape:**
+**Call shape [`quiet_profile_keys_filename`](../audio.lm2#L50411):**
 
 ```lm2
-audio\modem\quiet\quiet_profile_keys_filename(fname := input_fname; numkeys := input_numkeys)
+audio\modem\quiet\quiet_profile_keys_filename(input_fname input_numkeys)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1750,10 +1752,10 @@ Source: [quiet.h:670](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const char *` | a string containing a valid JSON file |
-| `numkeys` | `size_t *` | return value for number of keys found  quiet_profile_keys_str reads the JSON in input and fetches the keys from the top-level dictionary. It does not perform validation on the profiles themselves, which could be invalid. |
+| `input` | `c.lmx_acoustic_quiet_readonly_char_d044f57fea` | a string containing a valid JSON file |
+| `numkeys` | `@size_t` | return value for number of keys found  quiet_profile_keys_str reads the JSON in input and fetches the keys from the top-level dictionary. It does not perform validation on the profiles themselves, which could be invalid. |
 
 ```c
 char * * quiet_profile_keys_str ( const char * input , size_t * numkeys )
@@ -1765,10 +1767,10 @@ Get list of profile keys from string
 must be freed by caller (with free()). the length of this array will be
 written to numkeys.
 
-**Call shape:**
+**Call shape [`quiet_profile_keys_str`](../audio.lm2#L50427):**
 
 ```lm2
-audio\modem\quiet\quiet_profile_keys_str(input := input_input; numkeys := input_numkeys)
+audio\modem\quiet\quiet_profile_keys_str(input_input input_numkeys)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1781,9 +1783,9 @@ Source: [quiet.h:686](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `err` | `quiet_error` | Parameter of the source C declaration. |
+| `err` | `c.quiet_error` | — |
 
 ```c
 void quiet_set_last_error ( quiet_error err )
@@ -1791,10 +1793,10 @@ void quiet_set_last_error ( quiet_error err )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`quiet_set_last_error`](../audio.lm2#L50394):**
 
 ```lm2
-audio\modem\quiet\quiet_set_last_error(err := input_err)
+audio\modem\quiet\quiet_set_last_error(input_err)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1809,10 +1811,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `ring *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
+| `r` | `@c.ring` | — |
+| `len` | `size_t` | — |
 
 ```c
 void ring_advance_reader ( ring * r , size_t len )
@@ -1822,10 +1824,10 @@ must be called with lock held
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ring_advance_reader`](../audio.lm2#L50968):**
 
 ```lm2
-audio\modem\quiet\ring_advance_reader(r := input_r; len := input_len)
+audio\modem\quiet\ring_advance_reader(input_r input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1838,11 +1840,11 @@ Source: [ring_blocking.c:353](https://github.com/quiet/quiet/blob/b64a058ed40a49
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `const ring *` | Parameter of the source C declaration. |
-| `p` | `uint8_t *` | Parameter of the source C declaration. |
-| `adv` | `size_t` | Parameter of the source C declaration. |
+| `r` | `c.lmx_acoustic_quiet_readonly_ring_19a8838d1d` | — |
+| `p` | `@c.uint8_t` | — |
+| `adv` | `size_t` | — |
 
 ```c
 uint8_t * ring_calculate_advance ( const ring * r , uint8_t * p , size_t adv )
@@ -1850,10 +1852,10 @@ uint8_t * ring_calculate_advance ( const ring * r , uint8_t * p , size_t adv )
 
 **Native result:** `uint8_t *`.
 
-**Call shape:**
+**Call shape [`ring_calculate_advance`](../audio.lm2#L50544):**
 
 ```lm2
-audio\modem\quiet\ring_calculate_advance(r := input_r; p := input_p; adv := input_adv)
+audio\modem\quiet\ring_calculate_advance(input_r input_p input_adv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1868,11 +1870,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `const ring *` | Parameter of the source C declaration. |
-| `src` | `const uint8_t *` | Parameter of the source C declaration. |
-| `dst` | `const uint8_t *` | Parameter of the source C declaration. |
+| `r` | `c.lmx_acoustic_quiet_readonly_ring_19a8838d1d` | — |
+| `src` | `c.lmx_acoustic_quiet_readonly_uint8_t_d218b8c32e` | — |
+| `dst` | `c.lmx_acoustic_quiet_readonly_uint8_t_d218b8c32e` | — |
 
 ```c
 size_t ring_calculate_distance ( const ring * r , const uint8_t * src , const uint8_t * dst )
@@ -1880,10 +1882,10 @@ size_t ring_calculate_distance ( const ring * r , const uint8_t * src , const ui
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ring_calculate_distance`](../audio.lm2#L50530):**
 
 ```lm2
-audio\modem\quiet\ring_calculate_distance(r := input_r; src := input_src; dst := input_dst)
+audio\modem\quiet\ring_calculate_distance(input_r input_src input_dst)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1898,9 +1900,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `ring *` | Parameter of the source C declaration. |
+| `r` | `@c.ring` | — |
 
 ```c
 void ring_close ( ring * r )
@@ -1910,10 +1912,10 @@ must be called with lock held
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ring_close`](../audio.lm2#L51178):**
 
 ```lm2
-audio\modem\quiet\ring_close(r := input_r)
+audio\modem\quiet\ring_close(input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1926,9 +1928,9 @@ Source: [ring_blocking.c:346](https://github.com/quiet/quiet/blob/b64a058ed40a49
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `length` | `size_t` | Parameter of the source C declaration. |
+| `length` | `size_t` | — |
 
 ```c
 ring * ring_create ( size_t length )
@@ -1936,10 +1938,10 @@ ring * ring_create ( size_t length )
 
 **Native result:** `ring *`.
 
-**Call shape:**
+**Call shape [`ring_create`](../audio.lm2#L51230):**
 
 ```lm2
-audio\modem\quiet\ring_create(length := input_length)
+audio\modem\quiet\ring_create(input_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1954,9 +1956,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `ring *` | Parameter of the source C declaration. |
+| `r` | `@c.ring` | — |
 
 ```c
 void ring_destroy ( ring * r )
@@ -1966,10 +1968,10 @@ pointers equal -- can write all, read none write == read - 1 -- can read all, wr
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ring_destroy`](../audio.lm2#L51184):**
 
 ```lm2
-audio\modem\quiet\ring_destroy(r := input_r)
+audio\modem\quiet\ring_destroy(input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1982,9 +1984,9 @@ Source: [ring.c:19](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `ring *` | Parameter of the source C declaration. |
+| `r` | `@c.ring` | — |
 
 ```c
 bool ring_is_closed ( ring * r )
@@ -1994,10 +1996,10 @@ must be called with lock held
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`ring_is_closed`](../audio.lm2#L51160):**
 
 ```lm2
-audio\modem\quiet\ring_is_closed(r := input_r)
+audio\modem\quiet\ring_is_closed(input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2010,11 +2012,11 @@ Source: [ring_blocking.c:358](https://github.com/quiet/quiet/blob/b64a058ed40a49
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `ring *` | Parameter of the source C declaration. |
-| `dst` | `void *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
+| `r` | `@c.ring` | — |
+| `dst` | `@` | — |
+| `len` | `size_t` | — |
 
 ```c
 ssize_t ring_read ( ring * r , void * dst , size_t len )
@@ -2024,10 +2026,10 @@ must be called with lock held
 
 **Native result:** `ssize_t`.
 
-**Call shape:**
+**Call shape [`ring_read`](../audio.lm2#L50944):**
 
 ```lm2
-audio\modem\quiet\ring_read(r := input_r; dst := input_dst; len := input_len)
+audio\modem\quiet\ring_read(input_r input_dst input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2040,9 +2042,9 @@ Source: [ring_blocking.c:292](https://github.com/quiet/quiet/blob/b64a058ed40a49
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `ring *` | Parameter of the source C declaration. |
+| `r` | `@c.ring` | — |
 
 ```c
 void ring_reader_lock ( ring * r )
@@ -2052,10 +2054,10 @@ there's only one mutex here, but this api allows us to mimic atomic ring
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ring_reader_lock`](../audio.lm2#L51190):**
 
 ```lm2
-audio\modem\quiet\ring_reader_lock(r := input_r)
+audio\modem\quiet\ring_reader_lock(input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2068,9 +2070,9 @@ Source: [ring_blocking.h:67](https://github.com/quiet/quiet/blob/b64a058ed40a49a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `ring *` | Parameter of the source C declaration. |
+| `r` | `@c.ring` | — |
 
 ```c
 void ring_reader_unlock ( ring * r )
@@ -2078,10 +2080,10 @@ void ring_reader_unlock ( ring * r )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ring_reader_unlock`](../audio.lm2#L51195):**
 
 ```lm2
-audio\modem\quiet\ring_reader_unlock(r := input_r)
+audio\modem\quiet\ring_reader_unlock(input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2096,11 +2098,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `ring *` | Parameter of the source C declaration. |
-| `sec` | `time_t` | Parameter of the source C declaration. |
-| `nano` | `long` | Parameter of the source C declaration. |
+| `r` | `@c.ring` | — |
+| `sec` | `c.time_t` | — |
+| `nano` | `c.long` | — |
 
 ```c
 void ring_set_reader_blocking ( ring * r , time_t sec , long nano )
@@ -2110,10 +2112,10 @@ must be called with lock held
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ring_set_reader_blocking`](../audio.lm2#L50921):**
 
 ```lm2
-audio\modem\quiet\ring_set_reader_blocking(r := input_r; sec := input_sec; nano := input_nano)
+audio\modem\quiet\ring_set_reader_blocking(input_r input_sec input_nano)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2126,9 +2128,9 @@ Source: [ring_blocking.c:106](https://github.com/quiet/quiet/blob/b64a058ed40a49
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `ring *` | Parameter of the source C declaration. |
+| `r` | `@c.ring` | — |
 
 ```c
 void ring_set_reader_nonblocking ( ring * r )
@@ -2138,10 +2140,10 @@ must be called with lock held
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ring_set_reader_nonblocking`](../audio.lm2#L51201):**
 
 ```lm2
-audio\modem\quiet\ring_set_reader_nonblocking(r := input_r)
+audio\modem\quiet\ring_set_reader_nonblocking(input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2154,11 +2156,11 @@ Source: [ring_blocking.c:111](https://github.com/quiet/quiet/blob/b64a058ed40a49
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `ring *` | Parameter of the source C declaration. |
-| `sec` | `time_t` | Parameter of the source C declaration. |
-| `nano` | `long` | Parameter of the source C declaration. |
+| `r` | `@c.ring` | — |
+| `sec` | `c.time_t` | — |
+| `nano` | `c.long` | — |
 
 ```c
 void ring_set_writer_blocking ( ring * r , time_t sec , long nano )
@@ -2168,10 +2170,10 @@ must be called with lock held
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ring_set_writer_blocking`](../audio.lm2#L50929):**
 
 ```lm2
-audio\modem\quiet\ring_set_writer_blocking(r := input_r; sec := input_sec; nano := input_nano)
+audio\modem\quiet\ring_set_writer_blocking(input_r input_sec input_nano)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2184,9 +2186,9 @@ Source: [ring_blocking.c:116](https://github.com/quiet/quiet/blob/b64a058ed40a49
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `ring *` | Parameter of the source C declaration. |
+| `r` | `@c.ring` | — |
 
 ```c
 void ring_set_writer_nonblocking ( ring * r )
@@ -2196,10 +2198,10 @@ must be called with lock held
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ring_set_writer_nonblocking`](../audio.lm2#L51207):**
 
 ```lm2
-audio\modem\quiet\ring_set_writer_nonblocking(r := input_r)
+audio\modem\quiet\ring_set_writer_nonblocking(input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2212,11 +2214,11 @@ Source: [ring_blocking.c:121](https://github.com/quiet/quiet/blob/b64a058ed40a49
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `ring *` | Parameter of the source C declaration. |
-| `buf` | `const void *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
+| `r` | `@c.ring` | — |
+| `buf` | `c.lmx_acoustic_quiet_readonly_void_70226c5b75` | — |
+| `len` | `size_t` | — |
 
 ```c
 ssize_t ring_write ( ring * r , const void * buf , size_t len )
@@ -2226,10 +2228,10 @@ must be called with lock held
 
 **Native result:** `ssize_t`.
 
-**Call shape:**
+**Call shape [`ring_write`](../audio.lm2#L50900):**
 
 ```lm2
-audio\modem\quiet\ring_write(r := input_r; buf := input_buf; len := input_len)
+audio\modem\quiet\ring_write(input_r input_buf input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2242,11 +2244,11 @@ Source: [ring_blocking.c:126](https://github.com/quiet/quiet/blob/b64a058ed40a49
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `ring *` | Parameter of the source C declaration. |
-| `buf` | `const void *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
+| `r` | `@c.ring` | — |
+| `buf` | `c.lmx_acoustic_quiet_readonly_void_70226c5b75` | — |
+| `len` | `size_t` | — |
 
 ```c
 ssize_t ring_write_partial ( ring * r , const void * buf , size_t len )
@@ -2254,10 +2256,10 @@ ssize_t ring_write_partial ( ring * r , const void * buf , size_t len )
 
 **Native result:** `ssize_t`.
 
-**Call shape:**
+**Call shape [`ring_write_partial`](../audio.lm2#L50907):**
 
 ```lm2
-audio\modem\quiet\ring_write_partial(r := input_r; buf := input_buf; len := input_len)
+audio\modem\quiet\ring_write_partial(input_r input_buf input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2272,9 +2274,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `ring *` | Parameter of the source C declaration. |
+| `r` | `@c.ring` | — |
 
 ```c
 ssize_t ring_write_partial_commit ( ring * r )
@@ -2282,10 +2284,10 @@ ssize_t ring_write_partial_commit ( ring * r )
 
 **Native result:** `ssize_t`.
 
-**Call shape:**
+**Call shape [`ring_write_partial_commit`](../audio.lm2#L51169):**
 
 ```lm2
-audio\modem\quiet\ring_write_partial_commit(r := input_r)
+audio\modem\quiet\ring_write_partial_commit(input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2300,10 +2302,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `ring *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
+| `r` | `@c.ring` | — |
+| `len` | `size_t` | — |
 
 ```c
 ssize_t ring_write_partial_init ( ring * r , size_t len )
@@ -2313,10 +2315,10 @@ must be called with lock held
 
 **Native result:** `ssize_t`.
 
-**Call shape:**
+**Call shape [`ring_write_partial_init`](../audio.lm2#L50957):**
 
 ```lm2
-audio\modem\quiet\ring_write_partial_init(r := input_r; len := input_len)
+audio\modem\quiet\ring_write_partial_init(input_r input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2329,9 +2331,9 @@ Source: [ring_blocking.c:192](https://github.com/quiet/quiet/blob/b64a058ed40a49
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `ring *` | Parameter of the source C declaration. |
+| `r` | `@c.ring` | — |
 
 ```c
 void ring_writer_lock ( ring * r )
@@ -2341,10 +2343,10 @@ lock functions ring_atomic supports one reader and one writer simultaneously wit
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ring_writer_lock`](../audio.lm2#L51215):**
 
 ```lm2
-audio\modem\quiet\ring_writer_lock(r := input_r)
+audio\modem\quiet\ring_writer_lock(input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2357,9 +2359,9 @@ Source: [ring_atomic.h:46](https://github.com/quiet/quiet/blob/b64a058ed40a49a8f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `ring *` | Parameter of the source C declaration. |
+| `r` | `@c.ring` | — |
 
 ```c
 void ring_writer_unlock ( ring * r )
@@ -2367,10 +2369,10 @@ void ring_writer_unlock ( ring * r )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ring_writer_unlock`](../audio.lm2#L51220):**
 
 ```lm2
-audio\modem\quiet\ring_writer_unlock(r := input_r)
+audio\modem\quiet\ring_writer_unlock(input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

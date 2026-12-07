@@ -32,10 +32,10 @@ A Kalman filter alternates state prediction with measurement correction. Set dim
 
   Initializes the Kalman Filter
 
-  **Call shape:**
+  **Call shape [`kalman_filter_initialize`](../../docs/core_catalog/bindings/math.lm2#L1497):**
 
   ```lm2
-  math\filter\fixkalman\kalman_filter_initialize(kf := input_kf; num_states := input_num_states; num_inputs := input_num_inputs)
+  math\filter\fixkalman\kalman_filter_initialize(input_kf input_num_states input_num_inputs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -48,10 +48,10 @@ A Kalman filter alternates state prediction with measurement correction. Set dim
 
   Initializes the Kalman Filter
 
-  **Call shape:**
+  **Call shape [`kalman_filter_initialize_uc`](../../docs/core_catalog/bindings/math.lm2#L1542):**
 
   ```lm2
-  math\filter\fixkalman\kalman_filter_initialize_uc(kf := input_kf; num_states := input_num_states)
+  math\filter\fixkalman\kalman_filter_initialize_uc(input_kf input_num_states)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -64,10 +64,10 @@ A Kalman filter alternates state prediction with measurement correction. Set dim
 
   Sets the measurement vector
 
-  **Call shape:**
+  **Call shape [`kalman_observation_initialize`](../../docs/core_catalog/bindings/math.lm2#L1469):**
 
   ```lm2
-  math\filter\fixkalman\kalman_observation_initialize(kfm := input_kfm; num_states := input_num_states; num_observations := input_num_observations)
+  math\filter\fixkalman\kalman_observation_initialize(input_kfm input_num_states input_num_observations)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -91,10 +91,10 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   Performs the time update / prediction step of only the state vector
 
-  **Call shape:**
+  **Call shape [`kalman_predict_x_uc`](../../docs/core_catalog/bindings/math.lm2#L1454):**
 
   ```lm2
-  math\filter\fixkalman\kalman_predict_x_uc(kf := input_kf)
+  math\filter\fixkalman\kalman_predict_x_uc(input_kf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -107,10 +107,10 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   Performs the time update / prediction step of only the state vector
 
-  **Call shape:**
+  **Call shape [`kalman_predict_x`](../../docs/core_catalog/bindings/math.lm2#L1437):**
 
   ```lm2
-  math\filter\fixkalman\kalman_predict_x(kf := input_kf)
+  math\filter\fixkalman\kalman_predict_x(input_kf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -123,10 +123,10 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   Performs the time update / prediction step.
 
-  **Call shape:**
+  **Call shape [`kalman_predict_uc`](../../docs/core_catalog/bindings/math.lm2#L1749):**
 
   ```lm2
-  math\filter\fixkalman\kalman_predict_uc(kf := input_kf)
+  math\filter\fixkalman\kalman_predict_uc(input_kf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -139,10 +139,10 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   Performs the time update / prediction step.
 
-  **Call shape:**
+  **Call shape [`kalman_predict_tuned_uc`](../../docs/core_catalog/bindings/math.lm2#L1598):**
 
   ```lm2
-  math\filter\fixkalman\kalman_predict_tuned_uc(kf := input_kf; lambda := input_lambda)
+  math\filter\fixkalman\kalman_predict_tuned_uc(input_kf input_lambda)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -155,10 +155,10 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   Performs the time update / prediction step.
 
-  **Call shape:**
+  **Call shape [`kalman_predict_tuned`](../../docs/core_catalog/bindings/math.lm2#L1557):**
 
   ```lm2
-  math\filter\fixkalman\kalman_predict_tuned(kf := input_kf; lambda := input_lambda)
+  math\filter\fixkalman\kalman_predict_tuned(input_kf input_lambda)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -171,10 +171,10 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   Performs the time update / prediction step of only the state covariance matrix
 
-  **Call shape:**
+  **Call shape [`kalman_predict_P_uc`](../../docs/core_catalog/bindings/math.lm2#L1448):**
 
   ```lm2
-  math\filter\fixkalman\kalman_predict_P_uc(kf := input_kf)
+  math\filter\fixkalman\kalman_predict_P_uc(input_kf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -187,10 +187,10 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   Performs the time update / prediction step of only the state covariance matrix
 
-  **Call shape:**
+  **Call shape [`kalman_predict_P_tuned_uc`](../../docs/core_catalog/bindings/math.lm2#L1529):**
 
   ```lm2
-  math\filter\fixkalman\kalman_predict_P_tuned_uc(kf := input_kf; lambda := input_lambda)
+  math\filter\fixkalman\kalman_predict_P_tuned_uc(input_kf input_lambda)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -203,10 +203,10 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   Performs the time update / prediction step of only the state covariance matrix
 
-  **Call shape:**
+  **Call shape [`kalman_predict_P_tuned`](../../docs/core_catalog/bindings/math.lm2#L1482):**
 
   ```lm2
-  math\filter\fixkalman\kalman_predict_P_tuned(kf := input_kf; lambda := input_lambda)
+  math\filter\fixkalman\kalman_predict_P_tuned(input_kf input_lambda)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -219,10 +219,10 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   Performs the time update / prediction step of only the state covariance matrix
 
-  **Call shape:**
+  **Call shape [`kalman_predict_P`](../../docs/core_catalog/bindings/math.lm2#L1431):**
 
   ```lm2
-  math\filter\fixkalman\kalman_predict_P(kf := input_kf)
+  math\filter\fixkalman\kalman_predict_P(input_kf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -235,10 +235,10 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   Performs the time update / prediction step.
 
-  **Call shape:**
+  **Call shape [`kalman_predict`](../../docs/core_catalog/bindings/math.lm2#L1652):**
 
   ```lm2
-  math\filter\fixkalman\kalman_predict(kf := input_kf)
+  math\filter\fixkalman\kalman_predict(input_kf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -251,10 +251,10 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   Performs the time update / prediction step of only the state vector with integration.
 
-  **Call shape:**
+  **Call shape [`kalman_cpredict_x_uc`](../../docs/core_catalog/bindings/math.lm2#L1517):**
 
   ```lm2
-  math\filter\fixkalman\kalman_cpredict_x_uc(kf := input_kf; deltaT := input_deltaT)
+  math\filter\fixkalman\kalman_cpredict_x_uc(input_kf input_deltaT)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -267,10 +267,10 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   Performs the continous-time filter time update / prediction step with integration.
 
-  **Call shape:**
+  **Call shape [`kalman_cpredict_uc`](../../docs/core_catalog/bindings/math.lm2#L1584):**
 
   ```lm2
-  math\filter\fixkalman\kalman_cpredict_uc(kf := input_kf; deltaT := input_deltaT)
+  math\filter\fixkalman\kalman_cpredict_uc(input_kf input_deltaT)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -283,10 +283,10 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   Performs the continuous-time time update / prediction step of only the state covariance matrix with integration.
 
-  **Call shape:**
+  **Call shape [`kalman_cpredict_P_uc`](../../docs/core_catalog/bindings/math.lm2#L1510):**
 
   ```lm2
-  math\filter\fixkalman\kalman_cpredict_P_uc(kf := input_kf; deltaT := input_deltaT)
+  math\filter\fixkalman\kalman_cpredict_P_uc(input_kf input_deltaT)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -299,10 +299,10 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   Performs the measurement update step.
 
-  **Call shape:**
+  **Call shape [`kalman_correct_uc`](../../docs/core_catalog/bindings/math.lm2#L1611):**
 
   ```lm2
-  math\filter\fixkalman\kalman_correct_uc(kf := input_kf; kfm := input_kfm)
+  math\filter\fixkalman\kalman_correct_uc(input_kf input_kfm)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -315,10 +315,10 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   Performs the measurement update step.
 
-  **Call shape:**
+  **Call shape [`kalman_correct`](../../docs/core_catalog/bindings/math.lm2#L1570):**
 
   ```lm2
-  math\filter\fixkalman\kalman_correct(kf := input_kf; kfm := input_kfm)
+  math\filter\fixkalman\kalman_correct(input_kf input_kfm)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -340,10 +340,10 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   **Result:** The process noise vector.
 
-  **Call shape:**
+  **Call shape [`kalman_get_system_process_noise_uc`](../../docs/core_catalog/bindings/math.lm2#L1739):**
 
   ```lm2
-  math\filter\fixkalman\kalman_get_system_process_noise_uc(kf := input_kf)
+  math\filter\fixkalman\kalman_get_system_process_noise_uc(input_kf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -358,10 +358,10 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   **Result:** The process noise matrix R.
 
-  **Call shape:**
+  **Call shape [`kalman_get_observation_process_noise`](../../docs/core_catalog/bindings/math.lm2#L1623):**
 
   ```lm2
-  math\filter\fixkalman\kalman_get_observation_process_noise(kfm := input_kfm)
+  math\filter\fixkalman\kalman_get_observation_process_noise(input_kfm)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -376,10 +376,10 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   **Result:** The input covariance matrix.
 
-  **Call shape:**
+  **Call shape [`kalman_get_input_covariance`](../../docs/core_catalog/bindings/math.lm2#L1663):**
 
   ```lm2
-  math\filter\fixkalman\kalman_get_input_covariance(kf := input_kf)
+  math\filter\fixkalman\kalman_get_input_covariance(input_kf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -394,10 +394,10 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   **Result:** The input transition matrix B.
 
-  **Call shape:**
+  **Call shape [`kalman_get_input_transition`](../../docs/core_catalog/bindings/math.lm2#L1670):**
 
   ```lm2
-  math\filter\fixkalman\kalman_get_input_transition(kf := input_kf)
+  math\filter\fixkalman\kalman_get_input_transition(input_kf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -412,10 +412,10 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   **Result:** The input vector u.
 
-  **Call shape:**
+  **Call shape [`kalman_get_input_vector`](../../docs/core_catalog/bindings/math.lm2#L1677):**
 
   ```lm2
-  math\filter\fixkalman\kalman_get_input_vector(kf := input_kf)
+  math\filter\fixkalman\kalman_get_input_vector(input_kf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -430,10 +430,10 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   **Result:** The measurement transformation matrix H.
 
-  **Call shape:**
+  **Call shape [`kalman_get_observation_transformation`](../../docs/core_catalog/bindings/math.lm2#L1641):**
 
   ```lm2
-  math\filter\fixkalman\kalman_get_observation_transformation(kfm := input_kfm)
+  math\filter\fixkalman\kalman_get_observation_transformation(input_kfm)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -448,10 +448,10 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   **Result:** The measurement vector z.
 
-  **Call shape:**
+  **Call shape [`kalman_get_observation_vector`](../../docs/core_catalog/bindings/math.lm2#L1630):**
 
   ```lm2
-  math\filter\fixkalman\kalman_get_observation_vector(kfm := input_kfm)
+  math\filter\fixkalman\kalman_get_observation_vector(input_kfm)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -466,10 +466,10 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   **Result:** The state transition matrix A.
 
-  **Call shape:**
+  **Call shape [`kalman_get_state_transition`](../../docs/core_catalog/bindings/math.lm2#L1684):**
 
   ```lm2
-  math\filter\fixkalman\kalman_get_state_transition(kf := input_kf)
+  math\filter\fixkalman\kalman_get_state_transition(input_kf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -484,10 +484,10 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   **Result:** The state transition matrix A.
 
-  **Call shape:**
+  **Call shape [`kalman_get_state_transition_uc`](../../docs/core_catalog/bindings/math.lm2#L1714):**
 
   ```lm2
-  math\filter\fixkalman\kalman_get_state_transition_uc(kf := input_kf)
+  math\filter\fixkalman\kalman_get_state_transition_uc(input_kf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -502,10 +502,10 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   **Result:** The state vector x.
 
-  **Call shape:**
+  **Call shape [`kalman_get_state_vector`](../../docs/core_catalog/bindings/math.lm2#L1691):**
 
   ```lm2
-  math\filter\fixkalman\kalman_get_state_vector(kf := input_kf)
+  math\filter\fixkalman\kalman_get_state_vector(input_kf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -520,10 +520,10 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   **Result:** The state vector x.
 
-  **Call shape:**
+  **Call shape [`kalman_get_state_vector_uc`](../../docs/core_catalog/bindings/math.lm2#L1721):**
 
   ```lm2
-  math\filter\fixkalman\kalman_get_state_vector_uc(kf := input_kf)
+  math\filter\fixkalman\kalman_get_state_vector_uc(input_kf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -538,10 +538,10 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   **Result:** The system covariance matrix.
 
-  **Call shape:**
+  **Call shape [`kalman_get_system_covariance`](../../docs/core_catalog/bindings/math.lm2#L1702):**
 
   ```lm2
-  math\filter\fixkalman\kalman_get_system_covariance(kf := input_kf)
+  math\filter\fixkalman\kalman_get_system_covariance(input_kf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -556,10 +556,10 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   **Result:** The system covariance matrix.
 
-  **Call shape:**
+  **Call shape [`kalman_get_system_covariance_uc`](../../docs/core_catalog/bindings/math.lm2#L1732):**
 
   ```lm2
-  math\filter\fixkalman\kalman_get_system_covariance_uc(kf := input_kf)
+  math\filter\fixkalman\kalman_get_system_covariance_uc(input_kf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -581,7 +581,7 @@ Examples:
         @c.kalman16_t: kf
         return: c.lmx_control_extra_fixkalman_LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INL_1e970e6540
         run:
-            return: math\filter\kalman_get_state_vector(kf := kf)
+            return: math\filter\kalman_get_state_vector(kf)
 ```
 
 Native inputs of this example:

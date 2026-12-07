@@ -4,14 +4,16 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_26bc3456e01e54cb"></a>
 ## `sqlite3_activate_cerod`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zPassPhrase` | `const char *` | Параметр исходного C-объявления. |
+| `zPassPhrase` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | Фраза активации |
 
 ```c
 SQLITE_API void sqlite3_activate_cerod ( const char * zPassPhrase )
@@ -21,15 +23,15 @@ SQLITE_API void sqlite3_activate_cerod ( const char * zPassPhrase )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_activate_cerod`](../db.lm2#L20641):**
 
 ```lm2
-db\sql\sqlite3\activate_cerod(zPassPhrase := input_zPassPhrase)
+db\sql\sqlite3\activate_cerod(input_zPassPhrase)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:6831](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6831) · [sqlite3.h:6835](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6835)
+Источник: [sqlite3.h:6831](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6831) · [sqlite3.h:6835](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6835) · [sqlite3.c:7157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L7157)
 
 
 <a id="method-capi_e1cc24bef5c63f33"></a>
@@ -37,10 +39,10 @@ db\sql\sqlite3\activate_cerod(zPassPhrase := input_zPassPhrase)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_context *` | Параметр исходного C-объявления. |
-| `nBytes` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_context` | — |
+| `nBytes` | `int` | — |
 
 ```c
 SQLITE_API void * sqlite3_aggregate_context ( sqlite3_context * , int nBytes )
@@ -54,10 +56,10 @@ SQLITE_API void * sqlite3_aggregate_context ( sqlite3_context * , int nBytes )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_aggregate_context`](../db.lm2#L22971):**
 
 ```lm2
-db\sql\sqlite3\aggregate_context(arg1 := input_arg1; nBytes := input_nBytes)
+db\sql\sqlite3\aggregate_context(input_arg1 input_nBytes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -70,9 +72,9 @@ db\sql\sqlite3\aggregate_context(arg1 := input_arg1; nBytes := input_nBytes)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_context *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_context` | — |
 
 ```c
 SQLITE_API SQLITE_DEPRECATED int sqlite3_aggregate_count ( sqlite3_context * )
@@ -90,10 +92,10 @@ SQLITE_API SQLITE_DEPRECATED int sqlite3_aggregate_count ( sqlite3_context * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_aggregate_count`](../db.lm2#L24829):**
 
 ```lm2
-db\sql\sqlite3\aggregate_count(arg1 := input_arg1)
+db\sql\sqlite3\aggregate_count(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -106,9 +108,9 @@ db\sql\sqlite3\aggregate_count(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xEntryPoint` | `void ( * ) ( void )` | Параметр исходного C-объявления. |
+| `xEntryPoint` | `c.lmx_base_sqlite3_void_void_a5f7e597cd` | — |
 
 ```c
 SQLITE_API int sqlite3_auto_extension ( void ( * xEntryPoint ) ( void ) )
@@ -121,10 +123,10 @@ SQLITE_API int sqlite3_auto_extension ( void ( * xEntryPoint ) ( void ) )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_auto_extension`](../db.lm2#L20694):**
 
 ```lm2
-db\sql\sqlite3\auto_extension(xEntryPoint := input_xEntryPoint)
+db\sql\sqlite3\auto_extension(input_xEntryPoint)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -137,12 +139,12 @@ db\sql\sqlite3\auto_extension(xEntryPoint := input_xEntryPoint)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `arg2` | `unsigned int ( * ) ( void * , const char * , unsigned int , unsigned int , unsigned int )` | Параметр исходного C-объявления. |
-| `arg3` | `void *` | Параметр исходного C-объявления. |
-| `arg4` | `void ( * ) ( void * )` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | — |
+| `arg2` | `c.lmx_base_sqlite3_unsigned_int_void_readonly_char_unsigned_int_uns_2794cb1e03` | — |
+| `arg3` | `@` | — |
+| `arg4` | `c.lmx_base_sqlite3_void_void_b555a50139` | — |
 
 ```c
 SQLITE_API int sqlite3_autovacuum_pages ( sqlite3 * db , unsigned int ( * ) ( void * , const char * , unsigned int , unsigned int , unsigned int ) , void * , void ( * ) ( void * ) )
@@ -152,10 +154,10 @@ SQLITE_API int sqlite3_autovacuum_pages ( sqlite3 * db , unsigned int ( * ) ( vo
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_autovacuum_pages`](../db.lm2#L22311):**
 
 ```lm2
-db\sql\sqlite3\autovacuum_pages(db := input_db; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+db\sql\sqlite3\autovacuum_pages(input_db input_arg2 input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -168,9 +170,9 @@ db\sql\sqlite3\autovacuum_pages(db := input_db; arg2 := input_arg2; arg3 := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `sqlite3_backup *` | Параметр исходного C-объявления. |
+| `p` | `@c.sqlite3_backup` | — |
 
 ```c
 SQLITE_API int sqlite3_backup_finish ( sqlite3_backup * p )
@@ -180,10 +182,10 @@ SQLITE_API int sqlite3_backup_finish ( sqlite3_backup * p )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_backup_finish`](../db.lm2#L24748):**
 
 ```lm2
-db\sql\sqlite3\backup_finish(p := input_p)
+db\sql\sqlite3\backup_finish(input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -196,12 +198,12 @@ db\sql\sqlite3\backup_finish(p := input_p)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pDest` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `zDestName` | `const char *` | Параметр исходного C-объявления. |
-| `pSource` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `zSourceName` | `const char *` | Параметр исходного C-объявления. |
+| `pDest` | `@c.sqlite3` | Handle целевой database |
+| `zDestName` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | Имя целевой database |
+| `pSource` | `@c.sqlite3` | Handle исходной database |
+| `zSourceName` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | Имя исходной database |
 
 ```c
 SQLITE_API sqlite3_backup * sqlite3_backup_init ( sqlite3 * pDest , const char * zDestName , sqlite3 * pSource , const char * zSourceName )
@@ -211,15 +213,15 @@ SQLITE_API sqlite3_backup * sqlite3_backup_init ( sqlite3 * pDest , const char *
 
 **Native result:** `sqlite3_backup *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_backup_init`](../db.lm2#L22122):**
 
 ```lm2
-db\sql\sqlite3\backup_init(pDest := input_pDest; zDestName := input_zDestName; pSource := input_pSource; zSourceName := input_zSourceName)
+db\sql\sqlite3\backup_init(input_pDest input_zDestName input_pSource input_zSourceName)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:9640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9640) · [sqlite3.h:9836](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9836)
+Источник: [sqlite3.h:9640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9640) · [sqlite3.h:9836](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9836) · [sqlite3.c:10158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L10158) · [sqlite3.c:10160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L10160) · [sqlite3.c:10159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L10159) · [sqlite3.c:10161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L10161)
 
 
 <a id="method-capi_634eb57b6bb82d58"></a>
@@ -227,9 +229,9 @@ db\sql\sqlite3\backup_init(pDest := input_pDest; zDestName := input_zDestName; p
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `sqlite3_backup *` | Параметр исходного C-объявления. |
+| `p` | `@c.sqlite3_backup` | — |
 
 ```c
 SQLITE_API int sqlite3_backup_pagecount ( sqlite3_backup * p )
@@ -239,10 +241,10 @@ SQLITE_API int sqlite3_backup_pagecount ( sqlite3_backup * p )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_backup_pagecount`](../db.lm2#L24754):**
 
 ```lm2
-db\sql\sqlite3\backup_pagecount(p := input_p)
+db\sql\sqlite3\backup_pagecount(input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -255,9 +257,9 @@ db\sql\sqlite3\backup_pagecount(p := input_p)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `sqlite3_backup *` | Параметр исходного C-объявления. |
+| `p` | `@c.sqlite3_backup` | — |
 
 ```c
 SQLITE_API int sqlite3_backup_remaining ( sqlite3_backup * p )
@@ -267,10 +269,10 @@ SQLITE_API int sqlite3_backup_remaining ( sqlite3_backup * p )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_backup_remaining`](../db.lm2#L24760):**
 
 ```lm2
-db\sql\sqlite3\backup_remaining(p := input_p)
+db\sql\sqlite3\backup_remaining(input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -283,10 +285,10 @@ db\sql\sqlite3\backup_remaining(p := input_p)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `sqlite3_backup *` | Параметр исходного C-объявления. |
-| `nPage` | `int` | Параметр исходного C-объявления. |
+| `p` | `@c.sqlite3_backup` | — |
+| `nPage` | `int` | — |
 
 ```c
 SQLITE_API int sqlite3_backup_step ( sqlite3_backup * p , int nPage )
@@ -296,10 +298,10 @@ SQLITE_API int sqlite3_backup_step ( sqlite3_backup * p , int nPage )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_backup_step`](../db.lm2#L21320):**
 
 ```lm2
-db\sql\sqlite3\backup_step(p := input_p; nPage := input_nPage)
+db\sql\sqlite3\backup_step(input_p input_nPage)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -312,13 +314,13 @@ db\sql\sqlite3\backup_step(p := input_p; nPage := input_nPage)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
-| `arg3` | `const void *` | Параметр исходного C-объявления. |
-| `n` | `int` | Параметр исходного C-объявления. |
-| `arg5` | `void ( * ) ( void * )` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
+| `arg2` | `int` | — |
+| `arg3` | `c.lmx_base_sqlite3_readonly_void_428a846f61` | — |
+| `n` | `int` | — |
+| `arg5` | `c.lmx_base_sqlite3_void_void_b555a50139` | — |
 
 ```c
 SQLITE_API int sqlite3_bind_blob ( sqlite3_stmt * , int , const void * , int n , void ( * ) ( void * ) )
@@ -330,10 +332,10 @@ SQLITE_API int sqlite3_bind_blob ( sqlite3_stmt * , int , const void * , int n ,
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_bind_blob`](../db.lm2#L23988):**
 
 ```lm2
-db\sql\sqlite3\bind_blob(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; n := input_n; arg5 := input_arg5)
+db\sql\sqlite3\bind_blob(input_arg1 input_arg2 input_arg3 input_n input_arg5)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -346,13 +348,13 @@ db\sql\sqlite3\bind_blob(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_a
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
-| `arg3` | `const void *` | Параметр исходного C-объявления. |
-| `arg4` | `sqlite3_uint64` | Параметр исходного C-объявления. |
-| `arg5` | `void ( * ) ( void * )` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
+| `arg2` | `int` | — |
+| `arg3` | `c.lmx_base_sqlite3_readonly_void_428a846f61` | — |
+| `arg4` | `c.sqlite3_uint64` | — |
+| `arg5` | `c.lmx_base_sqlite3_void_void_b555a50139` | — |
 
 ```c
 SQLITE_API int sqlite3_bind_blob64 ( sqlite3_stmt * , int , const void * , sqlite3_uint64 , void ( * ) ( void * ) )
@@ -360,10 +362,10 @@ SQLITE_API int sqlite3_bind_blob64 ( sqlite3_stmt * , int , const void * , sqlit
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_bind_blob64`](../db.lm2#L24006):**
 
 ```lm2
-db\sql\sqlite3\bind_blob64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+db\sql\sqlite3\bind_blob64(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -378,11 +380,11 @@ db\sql\sqlite3\bind_blob64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
-| `arg3` | `double` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
+| `arg2` | `int` | — |
+| `arg3` | `double` | — |
 
 ```c
 SQLITE_API int sqlite3_bind_double ( sqlite3_stmt * , int , double )
@@ -390,10 +392,10 @@ SQLITE_API int sqlite3_bind_double ( sqlite3_stmt * , int , double )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_bind_double`](../db.lm2#L24048):**
 
 ```lm2
-db\sql\sqlite3\bind_double(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+db\sql\sqlite3\bind_double(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -408,11 +410,11 @@ db\sql\sqlite3\bind_double(arg1 := input_arg1; arg2 := input_arg2; arg3 := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
+| `arg2` | `int` | — |
+| `arg3` | `int` | — |
 
 ```c
 SQLITE_API int sqlite3_bind_int ( sqlite3_stmt * , int , int )
@@ -420,10 +422,10 @@ SQLITE_API int sqlite3_bind_int ( sqlite3_stmt * , int , int )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_bind_int`](../db.lm2#L24062):**
 
 ```lm2
-db\sql\sqlite3\bind_int(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+db\sql\sqlite3\bind_int(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -438,11 +440,11 @@ db\sql\sqlite3\bind_int(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_ar
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
-| `arg3` | `sqlite3_int64` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
+| `arg2` | `int` | — |
+| `arg3` | `c.sqlite3_int64` | — |
 
 ```c
 SQLITE_API int sqlite3_bind_int64 ( sqlite3_stmt * , int , sqlite3_int64 )
@@ -450,10 +452,10 @@ SQLITE_API int sqlite3_bind_int64 ( sqlite3_stmt * , int , sqlite3_int64 )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_bind_int64`](../db.lm2#L24020):**
 
 ```lm2
-db\sql\sqlite3\bind_int64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+db\sql\sqlite3\bind_int64(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -468,10 +470,10 @@ db\sql\sqlite3\bind_int64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
+| `arg2` | `int` | — |
 
 ```c
 SQLITE_API int sqlite3_bind_null ( sqlite3_stmt * , int )
@@ -479,10 +481,10 @@ SQLITE_API int sqlite3_bind_null ( sqlite3_stmt * , int )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_bind_null`](../db.lm2#L23790):**
 
 ```lm2
-db\sql\sqlite3\bind_null(arg1 := input_arg1; arg2 := input_arg2)
+db\sql\sqlite3\bind_null(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -497,9 +499,9 @@ db\sql\sqlite3\bind_null(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
 
 ```c
 SQLITE_API int sqlite3_bind_parameter_count ( sqlite3_stmt * )
@@ -512,10 +514,10 @@ SQLITE_API int sqlite3_bind_parameter_count ( sqlite3_stmt * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_bind_parameter_count`](../db.lm2#L25057):**
 
 ```lm2
-db\sql\sqlite3\bind_parameter_count(arg1 := input_arg1)
+db\sql\sqlite3\bind_parameter_count(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -528,10 +530,10 @@ db\sql\sqlite3\bind_parameter_count(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
-| `zName` | `const char *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
+| `zName` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
 
 ```c
 SQLITE_API int sqlite3_bind_parameter_index ( sqlite3_stmt * , const char * zName )
@@ -541,10 +543,10 @@ SQLITE_API int sqlite3_bind_parameter_index ( sqlite3_stmt * , const char * zNam
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_bind_parameter_index`](../db.lm2#L23673):**
 
 ```lm2
-db\sql\sqlite3\bind_parameter_index(arg1 := input_arg1; zName := input_zName)
+db\sql\sqlite3\bind_parameter_index(input_arg1 input_zName)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -557,10 +559,10 @@ db\sql\sqlite3\bind_parameter_index(arg1 := input_arg1; zName := input_zName)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
+| `arg2` | `int` | — |
 
 ```c
 SQLITE_API const char * sqlite3_bind_parameter_name ( sqlite3_stmt * , int )
@@ -575,10 +577,10 @@ SQLITE_API const char * sqlite3_bind_parameter_name ( sqlite3_stmt * , int )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_bind_parameter_name`](../db.lm2#L23714):**
 
 ```lm2
-db\sql\sqlite3\bind_parameter_name(arg1 := input_arg1; arg2 := input_arg2)
+db\sql\sqlite3\bind_parameter_name(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -591,13 +593,13 @@ db\sql\sqlite3\bind_parameter_name(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
-| `arg3` | `void *` | Параметр исходного C-объявления. |
-| `arg4` | `const char *` | Параметр исходного C-объявления. |
-| `arg5` | `void ( * ) ( void * )` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
+| `arg2` | `int` | — |
+| `arg3` | `@` | — |
+| `arg4` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `arg5` | `c.lmx_base_sqlite3_void_void_b555a50139` | — |
 
 ```c
 SQLITE_API int sqlite3_bind_pointer ( sqlite3_stmt * , int , void * , const char * , void ( * ) ( void * ) )
@@ -605,10 +607,10 @@ SQLITE_API int sqlite3_bind_pointer ( sqlite3_stmt * , int , void * , const char
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_bind_pointer`](../db.lm2#L24148):**
 
 ```lm2
-db\sql\sqlite3\bind_pointer(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+db\sql\sqlite3\bind_pointer(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -623,13 +625,13 @@ db\sql\sqlite3\bind_pointer(arg1 := input_arg1; arg2 := input_arg2; arg3 := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
-| `arg4` | `int` | Параметр исходного C-объявления. |
-| `arg5` | `void ( * ) ( void * )` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
+| `arg2` | `int` | — |
+| `arg3` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `arg4` | `int` | — |
+| `arg5` | `c.lmx_base_sqlite3_void_void_b555a50139` | — |
 
 ```c
 SQLITE_API int sqlite3_bind_text ( sqlite3_stmt * , int , const char * , int , void ( * ) ( void * ) )
@@ -637,10 +639,10 @@ SQLITE_API int sqlite3_bind_text ( sqlite3_stmt * , int , const char * , int , v
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_bind_text`](../db.lm2#L23916):**
 
 ```lm2
-db\sql\sqlite3\bind_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+db\sql\sqlite3\bind_text(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -655,13 +657,13 @@ db\sql\sqlite3\bind_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_a
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
-| `arg3` | `const void *` | Параметр исходного C-объявления. |
-| `arg4` | `int` | Параметр исходного C-объявления. |
-| `arg5` | `void ( * ) ( void * )` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
+| `arg2` | `int` | — |
+| `arg3` | `c.lmx_base_sqlite3_readonly_void_428a846f61` | — |
+| `arg4` | `int` | — |
+| `arg5` | `c.lmx_base_sqlite3_void_void_b555a50139` | — |
 
 ```c
 SQLITE_API int sqlite3_bind_text16 ( sqlite3_stmt * , int , const void * , int , void ( * ) ( void * ) )
@@ -669,10 +671,10 @@ SQLITE_API int sqlite3_bind_text16 ( sqlite3_stmt * , int , const void * , int ,
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_bind_text16`](../db.lm2#L23968):**
 
 ```lm2
-db\sql\sqlite3\bind_text16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+db\sql\sqlite3\bind_text16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -687,14 +689,14 @@ db\sql\sqlite3\bind_text16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
-| `arg4` | `sqlite3_uint64` | Параметр исходного C-объявления. |
-| `arg5` | `void ( * ) ( void * )` | Параметр исходного C-объявления. |
-| `encoding` | `unsigned char` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
+| `arg2` | `int` | — |
+| `arg3` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `arg4` | `c.sqlite3_uint64` | — |
+| `arg5` | `c.lmx_base_sqlite3_void_void_b555a50139` | — |
+| `encoding` | `c.lmx_base_sqlite3_unsigned_char_1bb8688fef` | — |
 
 ```c
 SQLITE_API int sqlite3_bind_text64 ( sqlite3_stmt * , int , const char * , sqlite3_uint64 , void ( * ) ( void * ) , unsigned char encoding )
@@ -702,10 +704,10 @@ SQLITE_API int sqlite3_bind_text64 ( sqlite3_stmt * , int , const char * , sqlit
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_bind_text64`](../db.lm2#L23936):**
 
 ```lm2
-db\sql\sqlite3\bind_text64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; encoding := input_encoding)
+db\sql\sqlite3\bind_text64(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_encoding)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -720,11 +722,11 @@ db\sql\sqlite3\bind_text64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
-| `arg3` | `const sqlite3_value *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
+| `arg2` | `int` | — |
+| `arg3` | `c.lmx_base_sqlite3_readonly_sqlite3_value_640cd85e7d` | — |
 
 ```c
 SQLITE_API int sqlite3_bind_value ( sqlite3_stmt * , int , const sqlite3_value * )
@@ -732,10 +734,10 @@ SQLITE_API int sqlite3_bind_value ( sqlite3_stmt * , int , const sqlite3_value *
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_bind_value`](../db.lm2#L23950):**
 
 ```lm2
-db\sql\sqlite3\bind_value(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+db\sql\sqlite3\bind_value(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -750,11 +752,11 @@ db\sql\sqlite3\bind_value(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
-| `n` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
+| `arg2` | `int` | — |
+| `n` | `int` | — |
 
 ```c
 SQLITE_API int sqlite3_bind_zeroblob ( sqlite3_stmt * , int , int n )
@@ -762,10 +764,10 @@ SQLITE_API int sqlite3_bind_zeroblob ( sqlite3_stmt * , int , int n )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_bind_zeroblob`](../db.lm2#L24075):**
 
 ```lm2
-db\sql\sqlite3\bind_zeroblob(arg1 := input_arg1; arg2 := input_arg2; n := input_n)
+db\sql\sqlite3\bind_zeroblob(input_arg1 input_arg2 input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -780,11 +782,11 @@ db\sql\sqlite3\bind_zeroblob(arg1 := input_arg1; arg2 := input_arg2; n := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
-| `arg3` | `sqlite3_uint64` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
+| `arg2` | `int` | — |
+| `arg3` | `c.sqlite3_uint64` | — |
 
 ```c
 SQLITE_API int sqlite3_bind_zeroblob64 ( sqlite3_stmt * , int , sqlite3_uint64 )
@@ -792,10 +794,10 @@ SQLITE_API int sqlite3_bind_zeroblob64 ( sqlite3_stmt * , int , sqlite3_uint64 )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_bind_zeroblob64`](../db.lm2#L24034):**
 
 ```lm2
-db\sql\sqlite3\bind_zeroblob64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+db\sql\sqlite3\bind_zeroblob64(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -810,9 +812,9 @@ db\sql\sqlite3\bind_zeroblob64(arg1 := input_arg1; arg2 := input_arg2; arg3 := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_blob *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_blob` | — |
 
 ```c
 SQLITE_API int sqlite3_blob_bytes ( sqlite3_blob * )
@@ -827,10 +829,10 @@ SQLITE_API int sqlite3_blob_bytes ( sqlite3_blob * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_blob_bytes`](../db.lm2#L24774):**
 
 ```lm2
-db\sql\sqlite3\blob_bytes(arg1 := input_arg1)
+db\sql\sqlite3\blob_bytes(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -843,9 +845,9 @@ db\sql\sqlite3\blob_bytes(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_blob *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_blob` | — |
 
 ```c
 SQLITE_API int sqlite3_blob_close ( sqlite3_blob * )
@@ -858,10 +860,10 @@ SQLITE_API int sqlite3_blob_close ( sqlite3_blob * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_blob_close`](../db.lm2#L24782):**
 
 ```lm2
-db\sql\sqlite3\blob_close(arg1 := input_arg1)
+db\sql\sqlite3\blob_close(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -874,15 +876,15 @@ db\sql\sqlite3\blob_close(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `zDb` | `const char *` | Параметр исходного C-объявления. |
-| `zTable` | `const char *` | Параметр исходного C-объявления. |
-| `zColumn` | `const char *` | Параметр исходного C-объявления. |
-| `iRow` | `sqlite3_int64` | Параметр исходного C-объявления. |
-| `flags` | `int` | Параметр исходного C-объявления. |
-| `ppBlob` | `sqlite3_blob * *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
+| `zDb` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `zTable` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `zColumn` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `iRow` | `c.sqlite3_int64` | — |
+| `flags` | `int` | — |
+| `ppBlob` | `@@c.sqlite3_blob` | — |
 
 ```c
 SQLITE_API int sqlite3_blob_open ( sqlite3 * , const char * zDb , const char * zTable , const char * zColumn , sqlite3_int64 iRow , int flags , sqlite3_blob * * ppBlob )
@@ -892,10 +894,10 @@ SQLITE_API int sqlite3_blob_open ( sqlite3 * , const char * zDb , const char * z
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_blob_open`](../db.lm2#L21833):**
 
 ```lm2
-db\sql\sqlite3\blob_open(arg1 := input_arg1; zDb := input_zDb; zTable := input_zTable; zColumn := input_zColumn; iRow := input_iRow; flags := input_flags; ppBlob := input_ppBlob)
+db\sql\sqlite3\blob_open(input_arg1 input_zDb input_zTable input_zColumn input_iRow input_flags input_ppBlob)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -908,12 +910,12 @@ db\sql\sqlite3\blob_open(arg1 := input_arg1; zDb := input_zDb; zTable := input_z
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_blob *` | Параметр исходного C-объявления. |
-| `Z` | `void *` | Параметр исходного C-объявления. |
-| `N` | `int` | Параметр исходного C-объявления. |
-| `iOffset` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_blob` | — |
+| `Z` | `@` | — |
+| `N` | `int` | — |
+| `iOffset` | `int` | — |
 
 ```c
 SQLITE_API int sqlite3_blob_read ( sqlite3_blob * , void * Z , int N , int iOffset )
@@ -925,10 +927,10 @@ SQLITE_API int sqlite3_blob_read ( sqlite3_blob * , void * Z , int N , int iOffs
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_blob_read`](../db.lm2#L21375):**
 
 ```lm2
-db\sql\sqlite3\blob_read(arg1 := input_arg1; Z := input_Z; N := input_N; iOffset := input_iOffset)
+db\sql\sqlite3\blob_read(input_arg1 input_Z input_N input_iOffset)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -941,10 +943,10 @@ db\sql\sqlite3\blob_read(arg1 := input_arg1; Z := input_Z; N := input_N; iOffset
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_blob *` | Параметр исходного C-объявления. |
-| `arg2` | `sqlite3_int64` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_blob` | — |
+| `arg2` | `c.sqlite3_int64` | — |
 
 ```c
 SQLITE_API int sqlite3_blob_reopen ( sqlite3_blob * , sqlite3_int64 )
@@ -963,10 +965,10 @@ SQLITE_API int sqlite3_blob_reopen ( sqlite3_blob * , sqlite3_int64 )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_blob_reopen`](../db.lm2#L21355):**
 
 ```lm2
-db\sql\sqlite3\blob_reopen(arg1 := input_arg1; arg2 := input_arg2)
+db\sql\sqlite3\blob_reopen(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -979,12 +981,12 @@ db\sql\sqlite3\blob_reopen(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_blob *` | Параметр исходного C-объявления. |
-| `z` | `const void *` | Параметр исходного C-объявления. |
-| `n` | `int` | Параметр исходного C-объявления. |
-| `iOffset` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_blob` | — |
+| `z` | `c.lmx_base_sqlite3_readonly_void_428a846f61` | — |
+| `n` | `int` | — |
+| `iOffset` | `int` | — |
 
 ```c
 SQLITE_API int sqlite3_blob_write ( sqlite3_blob * , const void * z , int n , int iOffset )
@@ -996,10 +998,10 @@ SQLITE_API int sqlite3_blob_write ( sqlite3_blob * , const void * z , int n , in
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_blob_write`](../db.lm2#L21339):**
 
 ```lm2
-db\sql\sqlite3\blob_write(arg1 := input_arg1; z := input_z; n := input_n; iOffset := input_iOffset)
+db\sql\sqlite3\blob_write(input_arg1 input_z input_n input_iOffset)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1012,11 +1014,11 @@ db\sql\sqlite3\blob_write(arg1 := input_arg1; z := input_z; n := input_n; iOffse
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `arg2` | `int ( * ) ( void * , int )` | Параметр исходного C-объявления. |
-| `arg3` | `void *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
+| `arg2` | `c.lmx_base_sqlite3_int_void_int_c3c83daf93` | — |
+| `arg3` | `@` | — |
 
 ```c
 SQLITE_API int sqlite3_busy_handler ( sqlite3 * , int ( * ) ( void * , int ) , void * )
@@ -1029,10 +1031,10 @@ SQLITE_API int sqlite3_busy_handler ( sqlite3 * , int ( * ) ( void * , int ) , v
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_busy_handler`](../db.lm2#L21410):**
 
 ```lm2
-db\sql\sqlite3\busy_handler(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+db\sql\sqlite3\busy_handler(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1045,10 +1047,10 @@ db\sql\sqlite3\busy_handler(arg1 := input_arg1; arg2 := input_arg2; arg3 := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `ms` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
+| `ms` | `int` | — |
 
 ```c
 SQLITE_API int sqlite3_busy_timeout ( sqlite3 * , int ms )
@@ -1061,10 +1063,10 @@ SQLITE_API int sqlite3_busy_timeout ( sqlite3 * , int ms )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_busy_timeout`](../db.lm2#L23123):**
 
 ```lm2
-db\sql\sqlite3\busy_timeout(arg1 := input_arg1; ms := input_ms)
+db\sql\sqlite3\busy_timeout(input_arg1 input_ms)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1077,9 +1079,9 @@ db\sql\sqlite3\busy_timeout(arg1 := input_arg1; ms := input_ms)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xEntryPoint` | `void ( * ) ( void )` | Параметр исходного C-объявления. |
+| `xEntryPoint` | `c.lmx_base_sqlite3_void_void_a5f7e597cd` | — |
 
 ```c
 SQLITE_API int sqlite3_cancel_auto_extension ( void ( * xEntryPoint ) ( void ) )
@@ -1097,10 +1099,10 @@ SQLITE_API int sqlite3_cancel_auto_extension ( void ( * xEntryPoint ) ( void ) )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_cancel_auto_extension`](../db.lm2#L20703):**
 
 ```lm2
-db\sql\sqlite3\cancel_auto_extension(xEntryPoint := input_xEntryPoint)
+db\sql\sqlite3\cancel_auto_extension(input_xEntryPoint)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1113,14 +1115,14 @@ db\sql\sqlite3\cancel_auto_extension(xEntryPoint := input_xEntryPoint)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStmt` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
-| `i` | `int` | Параметр исходного C-объявления. |
-| `aData` | `void *` | Параметр исходного C-объявления. |
-| `nData` | `int` | Параметр исходного C-объявления. |
-| `mFlags` | `int` | Параметр исходного C-объявления. |
-| `xDel` | `void ( * ) ( void * )` | Параметр исходного C-объявления. |
+| `pStmt` | `@c.sqlite3_stmt` | Statement для binding |
+| `i` | `int` | Index параметра |
+| `aData` | `@` | Pointer на данные array |
+| `nData` | `int` | Число элементов данных |
+| `mFlags` | `int` | Flags CARRAY |
+| `xDel` | `c.lmx_base_sqlite3_void_void_b555a50139` | Destructor для aData |
 
 ```c
 SQLITE_API int sqlite3_carray_bind ( sqlite3_stmt * pStmt , int i , void * aData , int nData , int mFlags , void ( * xDel ) ( void * ) )
@@ -1130,15 +1132,15 @@ SQLITE_API int sqlite3_carray_bind ( sqlite3_stmt * pStmt , int i , void * aData
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_carray_bind`](../db.lm2#L24170):**
 
 ```lm2
-db\sql\sqlite3\carray_bind(pStmt := input_pStmt; i := input_i; aData := input_aData; nData := input_nData; mFlags := input_mFlags; xDel := input_xDel)
+db\sql\sqlite3\carray_bind(input_pStmt input_i input_aData input_nData input_mFlags input_xDel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.c:235028](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L235028) · [sqlite3.h:11413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11413)
+Источник: [sqlite3.c:235028](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L235028) · [sqlite3.h:11413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11413) · [sqlite3.c:11737](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11737) · [sqlite3.c:11736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11736) · [sqlite3.c:11739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11739) · [sqlite3.c:11738](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11738) · [sqlite3.c:11735](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11735) · [sqlite3.c:11740](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11740)
 
 
 <a id="method-capi_2e2b77e247af4594"></a>
@@ -1146,15 +1148,15 @@ db\sql\sqlite3\carray_bind(pStmt := input_pStmt; i := input_i; aData := input_aD
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStmt` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
-| `i` | `int` | Параметр исходного C-объявления. |
-| `aData` | `void *` | Параметр исходного C-объявления. |
-| `nData` | `int` | Параметр исходного C-объявления. |
-| `mFlags` | `int` | Параметр исходного C-объявления. |
-| `xDel` | `void ( * ) ( void * )` | Параметр исходного C-объявления. |
-| `pDel` | `void *` | Параметр исходного C-объявления. |
+| `pStmt` | `@c.sqlite3_stmt` | Statement для binding |
+| `i` | `int` | Index параметра |
+| `aData` | `@` | Pointer на данные array |
+| `nData` | `int` | Число элементов данных |
+| `mFlags` | `int` | Flags CARRAY |
+| `xDel` | `c.lmx_base_sqlite3_void_void_b555a50139` | Destructor для aData |
+| `pDel` | `@` | Необязательный аргумент xDel() |
 
 ```c
 SQLITE_API int sqlite3_carray_bind_v2 ( sqlite3_stmt * pStmt , int i , void * aData , int nData , int mFlags , void ( * xDel ) ( void * ) , void * pDel )
@@ -1178,15 +1180,15 @@ SQLITE_API int sqlite3_carray_bind_v2 ( sqlite3_stmt * pStmt , int i , void * aD
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_carray_bind_v2`](../db.lm2#L24196):**
 
 ```lm2
-db\sql\sqlite3\carray_bind_v2(pStmt := input_pStmt; i := input_i; aData := input_aData; nData := input_nData; mFlags := input_mFlags; xDel := input_xDel; pDel := input_pDel)
+db\sql\sqlite3\carray_bind_v2(input_pStmt input_i input_aData input_nData input_mFlags input_xDel input_pDel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.c:234913](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L234913) · [sqlite3.h:11374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11374) · [sqlite3.h:11404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11404)
+Источник: [sqlite3.c:234913](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L234913) · [sqlite3.h:11374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11374) · [sqlite3.h:11404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11404) · [sqlite3.c:11728](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11728) · [sqlite3.c:11727](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11727) · [sqlite3.c:11730](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11730) · [sqlite3.c:11729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11729) · [sqlite3.c:11732](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11732) · [sqlite3.c:11726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11726) · [sqlite3.c:11731](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11731)
 
 
 <a id="method-capi_4665cd5c4b862c8b"></a>
@@ -1194,9 +1196,9 @@ db\sql\sqlite3\carray_bind_v2(pStmt := input_pStmt; i := input_i; aData := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
 
 ```c
 SQLITE_API int sqlite3_changes ( sqlite3 * )
@@ -1206,10 +1208,10 @@ SQLITE_API int sqlite3_changes ( sqlite3 * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_changes`](../db.lm2#L24583):**
 
 ```lm2
-db\sql\sqlite3\changes(arg1 := input_arg1)
+db\sql\sqlite3\changes(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1222,9 +1224,9 @@ db\sql\sqlite3\changes(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
 
 ```c
 SQLITE_API sqlite3_int64 sqlite3_changes64 ( sqlite3 * )
@@ -1234,10 +1236,10 @@ SQLITE_API sqlite3_int64 sqlite3_changes64 ( sqlite3 * )
 
 **Native result:** `sqlite3_int64`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_changes64`](../db.lm2#L24555):**
 
 ```lm2
-db\sql\sqlite3\changes64(arg1 := input_arg1)
+db\sql\sqlite3\changes64(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1250,9 +1252,9 @@ db\sql\sqlite3\changes64(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
 
 ```c
 SQLITE_API int sqlite3_clear_bindings ( sqlite3_stmt * )
@@ -1264,10 +1266,10 @@ SQLITE_API int sqlite3_clear_bindings ( sqlite3_stmt * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_clear_bindings`](../db.lm2#L25065):**
 
 ```lm2
-db\sql\sqlite3\clear_bindings(arg1 := input_arg1)
+db\sql\sqlite3\clear_bindings(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1280,9 +1282,9 @@ db\sql\sqlite3\clear_bindings(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
 
 ```c
 SQLITE_API int sqlite3_close ( sqlite3 * )
@@ -1300,10 +1302,10 @@ SQLITE_API int sqlite3_close ( sqlite3 * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_close`](../db.lm2#L24592):**
 
 ```lm2
-db\sql\sqlite3\close(arg1 := input_arg1)
+db\sql\sqlite3\close(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1316,9 +1318,9 @@ db\sql\sqlite3\close(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
 
 ```c
 SQLITE_API int sqlite3_close_v2 ( sqlite3 * )
@@ -1326,10 +1328,10 @@ SQLITE_API int sqlite3_close_v2 ( sqlite3 * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_close_v2`](../db.lm2#L24597):**
 
 ```lm2
-db\sql\sqlite3\close_v2(arg1 := input_arg1)
+db\sql\sqlite3\close_v2(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1344,11 +1346,11 @@ db\sql\sqlite3\close_v2(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `arg2` | `void *` | Параметр исходного C-объявления. |
-| `arg3` | `void ( * ) ( void * , sqlite3 * , int eTextRep , const char * )` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
+| `arg2` | `@` | — |
+| `arg3` | `c.lmx_base_sqlite3_void_void_sqlite3_int_eTextRep_readonly_char_645fde224d` | — |
 
 ```c
 SQLITE_API int sqlite3_collation_needed ( sqlite3 * , void * , void ( * ) ( void * , sqlite3 * , int eTextRep , const char * ) )
@@ -1361,10 +1363,10 @@ SQLITE_API int sqlite3_collation_needed ( sqlite3 * , void * , void ( * ) ( void
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_collation_needed`](../db.lm2#L23468):**
 
 ```lm2
-db\sql\sqlite3\collation_needed(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+db\sql\sqlite3\collation_needed(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1377,11 +1379,11 @@ db\sql\sqlite3\collation_needed(arg1 := input_arg1; arg2 := input_arg2; arg3 := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `arg2` | `void *` | Параметр исходного C-объявления. |
-| `arg3` | `void ( * ) ( void * , sqlite3 * , int eTextRep , const void * )` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
+| `arg2` | `@` | — |
+| `arg3` | `c.lmx_base_sqlite3_void_void_sqlite3_int_eTextRep_readonly_void_ddf67b3cbf` | — |
 
 ```c
 SQLITE_API int sqlite3_collation_needed16 ( sqlite3 * , void * , void ( * ) ( void * , sqlite3 * , int eTextRep , const void * ) )
@@ -1391,10 +1393,10 @@ SQLITE_API int sqlite3_collation_needed16 ( sqlite3 * , void * , void ( * ) ( vo
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_collation_needed16`](../db.lm2#L23484):**
 
 ```lm2
-db\sql\sqlite3\collation_needed16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+db\sql\sqlite3\collation_needed16(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1407,10 +1409,10 @@ db\sql\sqlite3\collation_needed16(arg1 := input_arg1; arg2 := input_arg2; arg3 :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
-| `iCol` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
+| `iCol` | `int` | — |
 
 ```c
 SQLITE_API const void * sqlite3_column_blob ( sqlite3_stmt * , int iCol )
@@ -1424,10 +1426,10 @@ SQLITE_API const void * sqlite3_column_blob ( sqlite3_stmt * , int iCol )
 
 **Native result:** `const void *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_column_blob`](../db.lm2#L23815):**
 
 ```lm2
-db\sql\sqlite3\column_blob(arg1 := input_arg1; iCol := input_iCol)
+db\sql\sqlite3\column_blob(input_arg1 input_iCol)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1440,10 +1442,10 @@ db\sql\sqlite3\column_blob(arg1 := input_arg1; iCol := input_iCol)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
-| `iCol` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
+| `iCol` | `int` | — |
 
 ```c
 SQLITE_API int sqlite3_column_bytes ( sqlite3_stmt * , int iCol )
@@ -1451,10 +1453,10 @@ SQLITE_API int sqlite3_column_bytes ( sqlite3_stmt * , int iCol )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_column_bytes`](../db.lm2#L23854):**
 
 ```lm2
-db\sql\sqlite3\column_bytes(arg1 := input_arg1; iCol := input_iCol)
+db\sql\sqlite3\column_bytes(input_arg1 input_iCol)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1469,10 +1471,10 @@ db\sql\sqlite3\column_bytes(arg1 := input_arg1; iCol := input_iCol)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
-| `iCol` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
+| `iCol` | `int` | — |
 
 ```c
 SQLITE_API int sqlite3_column_bytes16 ( sqlite3_stmt * , int iCol )
@@ -1480,10 +1482,10 @@ SQLITE_API int sqlite3_column_bytes16 ( sqlite3_stmt * , int iCol )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_column_bytes16`](../db.lm2#L23860):**
 
 ```lm2
-db\sql\sqlite3\column_bytes16(arg1 := input_arg1; iCol := input_iCol)
+db\sql\sqlite3\column_bytes16(input_arg1 input_iCol)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1498,9 +1500,9 @@ db\sql\sqlite3\column_bytes16(arg1 := input_arg1; iCol := input_iCol)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStmt` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
+| `pStmt` | `@c.sqlite3_stmt` | — |
 
 ```c
 SQLITE_API int sqlite3_column_count ( sqlite3_stmt * pStmt )
@@ -1512,10 +1514,10 @@ SQLITE_API int sqlite3_column_count ( sqlite3_stmt * pStmt )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_column_count`](../db.lm2#L25148):**
 
 ```lm2
-db\sql\sqlite3\column_count(pStmt := input_pStmt)
+db\sql\sqlite3\column_count(input_pStmt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1528,10 +1530,10 @@ db\sql\sqlite3\column_count(pStmt := input_pStmt)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
+| `arg2` | `int` | — |
 
 ```c
 SQLITE_API const char * sqlite3_column_database_name ( sqlite3_stmt * , int )
@@ -1545,10 +1547,10 @@ SQLITE_API const char * sqlite3_column_database_name ( sqlite3_stmt * , int )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_column_database_name`](../db.lm2#L23724):**
 
 ```lm2
-db\sql\sqlite3\column_database_name(arg1 := input_arg1; arg2 := input_arg2)
+db\sql\sqlite3\column_database_name(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1561,10 +1563,10 @@ db\sql\sqlite3\column_database_name(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
+| `arg2` | `int` | — |
 
 ```c
 SQLITE_API const void * sqlite3_column_database_name16 ( sqlite3_stmt * , int )
@@ -1572,10 +1574,10 @@ SQLITE_API const void * sqlite3_column_database_name16 ( sqlite3_stmt * , int )
 
 **Native result:** `const void *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_column_database_name16`](../db.lm2#L23761):**
 
 ```lm2
-db\sql\sqlite3\column_database_name16(arg1 := input_arg1; arg2 := input_arg2)
+db\sql\sqlite3\column_database_name16(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1590,10 +1592,10 @@ db\sql\sqlite3\column_database_name16(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
+| `arg2` | `int` | — |
 
 ```c
 SQLITE_API const char * sqlite3_column_decltype ( sqlite3_stmt * , int )
@@ -1606,10 +1608,10 @@ SQLITE_API const char * sqlite3_column_decltype ( sqlite3_stmt * , int )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_column_decltype`](../db.lm2#L23733):**
 
 ```lm2
-db\sql\sqlite3\column_decltype(arg1 := input_arg1; arg2 := input_arg2)
+db\sql\sqlite3\column_decltype(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1622,10 +1624,10 @@ db\sql\sqlite3\column_decltype(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
+| `arg2` | `int` | — |
 
 ```c
 SQLITE_API const void * sqlite3_column_decltype16 ( sqlite3_stmt * , int )
@@ -1633,10 +1635,10 @@ SQLITE_API const void * sqlite3_column_decltype16 ( sqlite3_stmt * , int )
 
 **Native result:** `const void *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_column_decltype16`](../db.lm2#L23767):**
 
 ```lm2
-db\sql\sqlite3\column_decltype16(arg1 := input_arg1; arg2 := input_arg2)
+db\sql\sqlite3\column_decltype16(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1651,10 +1653,10 @@ db\sql\sqlite3\column_decltype16(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
-| `iCol` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
+| `iCol` | `int` | — |
 
 ```c
 SQLITE_API double sqlite3_column_double ( sqlite3_stmt * , int iCol )
@@ -1662,10 +1664,10 @@ SQLITE_API double sqlite3_column_double ( sqlite3_stmt * , int iCol )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_column_double`](../db.lm2#L23843):**
 
 ```lm2
-db\sql\sqlite3\column_double(arg1 := input_arg1; iCol := input_iCol)
+db\sql\sqlite3\column_double(input_arg1 input_iCol)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1680,10 +1682,10 @@ db\sql\sqlite3\column_double(arg1 := input_arg1; iCol := input_iCol)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
-| `iCol` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
+| `iCol` | `int` | — |
 
 ```c
 SQLITE_API int sqlite3_column_int ( sqlite3_stmt * , int iCol )
@@ -1691,10 +1693,10 @@ SQLITE_API int sqlite3_column_int ( sqlite3_stmt * , int iCol )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_column_int`](../db.lm2#L23866):**
 
 ```lm2
-db\sql\sqlite3\column_int(arg1 := input_arg1; iCol := input_iCol)
+db\sql\sqlite3\column_int(input_arg1 input_iCol)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1709,10 +1711,10 @@ db\sql\sqlite3\column_int(arg1 := input_arg1; iCol := input_iCol)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
-| `iCol` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
+| `iCol` | `int` | — |
 
 ```c
 SQLITE_API sqlite3_int64 sqlite3_column_int64 ( sqlite3_stmt * , int iCol )
@@ -1720,10 +1722,10 @@ SQLITE_API sqlite3_int64 sqlite3_column_int64 ( sqlite3_stmt * , int iCol )
 
 **Native result:** `sqlite3_int64`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_column_int64`](../db.lm2#L23832):**
 
 ```lm2
-db\sql\sqlite3\column_int64(arg1 := input_arg1; iCol := input_iCol)
+db\sql\sqlite3\column_int64(input_arg1 input_iCol)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1738,10 +1740,10 @@ db\sql\sqlite3\column_int64(arg1 := input_arg1; iCol := input_iCol)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
-| `N` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
+| `N` | `int` | — |
 
 ```c
 SQLITE_API const char * sqlite3_column_name ( sqlite3_stmt * , int N )
@@ -1754,10 +1756,10 @@ SQLITE_API const char * sqlite3_column_name ( sqlite3_stmt * , int N )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_column_name`](../db.lm2#L23689):**
 
 ```lm2
-db\sql\sqlite3\column_name(arg1 := input_arg1; N := input_N)
+db\sql\sqlite3\column_name(input_arg1 input_N)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1770,10 +1772,10 @@ db\sql\sqlite3\column_name(arg1 := input_arg1; N := input_N)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
-| `N` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
+| `N` | `int` | — |
 
 ```c
 SQLITE_API const void * sqlite3_column_name16 ( sqlite3_stmt * , int N )
@@ -1781,10 +1783,10 @@ SQLITE_API const void * sqlite3_column_name16 ( sqlite3_stmt * , int N )
 
 **Native result:** `const void *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_column_name16`](../db.lm2#L23700):**
 
 ```lm2
-db\sql\sqlite3\column_name16(arg1 := input_arg1; N := input_N)
+db\sql\sqlite3\column_name16(input_arg1 input_N)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1799,10 +1801,10 @@ db\sql\sqlite3\column_name16(arg1 := input_arg1; N := input_N)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
+| `arg2` | `int` | — |
 
 ```c
 SQLITE_API const char * sqlite3_column_origin_name ( sqlite3_stmt * , int )
@@ -1812,10 +1814,10 @@ SQLITE_API const char * sqlite3_column_origin_name ( sqlite3_stmt * , int )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_column_origin_name`](../db.lm2#L23742):**
 
 ```lm2
-db\sql\sqlite3\column_origin_name(arg1 := input_arg1; arg2 := input_arg2)
+db\sql\sqlite3\column_origin_name(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1828,10 +1830,10 @@ db\sql\sqlite3\column_origin_name(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
+| `arg2` | `int` | — |
 
 ```c
 SQLITE_API const void * sqlite3_column_origin_name16 ( sqlite3_stmt * , int )
@@ -1839,10 +1841,10 @@ SQLITE_API const void * sqlite3_column_origin_name16 ( sqlite3_stmt * , int )
 
 **Native result:** `const void *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_column_origin_name16`](../db.lm2#L23773):**
 
 ```lm2
-db\sql\sqlite3\column_origin_name16(arg1 := input_arg1; arg2 := input_arg2)
+db\sql\sqlite3\column_origin_name16(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1857,10 +1859,10 @@ db\sql\sqlite3\column_origin_name16(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
+| `arg2` | `int` | — |
 
 ```c
 SQLITE_API const char * sqlite3_column_table_name ( sqlite3_stmt * , int )
@@ -1870,10 +1872,10 @@ SQLITE_API const char * sqlite3_column_table_name ( sqlite3_stmt * , int )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_column_table_name`](../db.lm2#L23750):**
 
 ```lm2
-db\sql\sqlite3\column_table_name(arg1 := input_arg1; arg2 := input_arg2)
+db\sql\sqlite3\column_table_name(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1886,10 +1888,10 @@ db\sql\sqlite3\column_table_name(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
+| `arg2` | `int` | — |
 
 ```c
 SQLITE_API const void * sqlite3_column_table_name16 ( sqlite3_stmt * , int )
@@ -1897,10 +1899,10 @@ SQLITE_API const void * sqlite3_column_table_name16 ( sqlite3_stmt * , int )
 
 **Native result:** `const void *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_column_table_name16`](../db.lm2#L23779):**
 
 ```lm2
-db\sql\sqlite3\column_table_name16(arg1 := input_arg1; arg2 := input_arg2)
+db\sql\sqlite3\column_table_name16(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1915,10 +1917,10 @@ db\sql\sqlite3\column_table_name16(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
-| `iCol` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
+| `iCol` | `int` | — |
 
 ```c
 SQLITE_API const unsigned char * sqlite3_column_text ( sqlite3_stmt * , int iCol )
@@ -1926,10 +1928,10 @@ SQLITE_API const unsigned char * sqlite3_column_text ( sqlite3_stmt * , int iCol
 
 **Native result:** `const unsigned char *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_column_text`](../db.lm2#L23801):**
 
 ```lm2
-db\sql\sqlite3\column_text(arg1 := input_arg1; iCol := input_iCol)
+db\sql\sqlite3\column_text(input_arg1 input_iCol)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1944,10 +1946,10 @@ db\sql\sqlite3\column_text(arg1 := input_arg1; iCol := input_iCol)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
-| `iCol` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
+| `iCol` | `int` | — |
 
 ```c
 SQLITE_API const void * sqlite3_column_text16 ( sqlite3_stmt * , int iCol )
@@ -1955,10 +1957,10 @@ SQLITE_API const void * sqlite3_column_text16 ( sqlite3_stmt * , int iCol )
 
 **Native result:** `const void *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_column_text16`](../db.lm2#L23821):**
 
 ```lm2
-db\sql\sqlite3\column_text16(arg1 := input_arg1; iCol := input_iCol)
+db\sql\sqlite3\column_text16(input_arg1 input_iCol)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1973,10 +1975,10 @@ db\sql\sqlite3\column_text16(arg1 := input_arg1; iCol := input_iCol)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
-| `iCol` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
+| `iCol` | `int` | — |
 
 ```c
 SQLITE_API int sqlite3_column_type ( sqlite3_stmt * , int iCol )
@@ -1984,10 +1986,10 @@ SQLITE_API int sqlite3_column_type ( sqlite3_stmt * , int iCol )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_column_type`](../db.lm2#L23872):**
 
 ```lm2
-db\sql\sqlite3\column_type(arg1 := input_arg1; iCol := input_iCol)
+db\sql\sqlite3\column_type(input_arg1 input_iCol)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2002,10 +2004,10 @@ db\sql\sqlite3\column_type(arg1 := input_arg1; iCol := input_iCol)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
-| `iCol` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
+| `iCol` | `int` | — |
 
 ```c
 SQLITE_API sqlite3_value * sqlite3_column_value ( sqlite3_stmt * , int iCol )
@@ -2013,10 +2015,10 @@ SQLITE_API sqlite3_value * sqlite3_column_value ( sqlite3_stmt * , int iCol )
 
 **Native result:** `sqlite3_value *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_column_value`](../db.lm2#L23883):**
 
 ```lm2
-db\sql\sqlite3\column_value(arg1 := input_arg1; iCol := input_iCol)
+db\sql\sqlite3\column_value(input_arg1 input_iCol)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2031,11 +2033,11 @@ db\sql\sqlite3\column_value(arg1 := input_arg1; iCol := input_iCol)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `arg2` | `int ( * ) ( void * )` | Параметр исходного C-объявления. |
-| `arg3` | `void *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | Присоединить hook к этой database |
+| `arg2` | `c.lmx_base_sqlite3_int_void_5e0d76229c` | Функция, вызываемая при каждом commit |
+| `arg3` | `@` | Аргумент функции |
 
 ```c
 SQLITE_API void * sqlite3_commit_hook ( sqlite3 * , int ( * ) ( void * ) , void * )
@@ -2045,15 +2047,15 @@ SQLITE_API void * sqlite3_commit_hook ( sqlite3 * , int ( * ) ( void * ) , void 
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_commit_hook`](../db.lm2#L21393):**
 
 ```lm2
-db\sql\sqlite3\commit_hook(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+db\sql\sqlite3\commit_hook(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:7164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7164) · [sqlite3.h:7211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7211)
+Источник: [sqlite3.h:7164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7164) · [sqlite3.h:7211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7211) · [sqlite3.c:190724](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190724) · [sqlite3.c:190725](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190725) · [sqlite3.c:190726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190726)
 
 
 <a id="method-capi_5ef40bfcfae99a6b"></a>
@@ -2061,9 +2063,9 @@ db\sql\sqlite3\commit_hook(arg1 := input_arg1; arg2 := input_arg2; arg3 := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `N` | `int` | Параметр исходного C-объявления. |
+| `N` | `int` | — |
 
 ```c
 SQLITE_API const char * sqlite3_compileoption_get ( int N )
@@ -2073,10 +2075,10 @@ SQLITE_API const char * sqlite3_compileoption_get ( int N )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_compileoption_get`](../db.lm2#L20778):**
 
 ```lm2
-db\sql\sqlite3\compileoption_get(N := input_N)
+db\sql\sqlite3\compileoption_get(input_N)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2089,9 +2091,9 @@ db\sql\sqlite3\compileoption_get(N := input_N)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zOptName` | `const char *` | Параметр исходного C-объявления. |
+| `zOptName` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
 
 ```c
 SQLITE_API int sqlite3_compileoption_used ( const char * zOptName )
@@ -2107,10 +2109,10 @@ SQLITE_API int sqlite3_compileoption_used ( const char * zOptName )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_compileoption_used`](../db.lm2#L20632):**
 
 ```lm2
-db\sql\sqlite3\compileoption_used(zOptName := input_zOptName)
+db\sql\sqlite3\compileoption_used(input_zOptName)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2123,9 +2125,9 @@ db\sql\sqlite3\compileoption_used(zOptName := input_zOptName)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sql` | `const char *` | Параметр исходного C-объявления. |
+| `sql` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
 
 ```c
 SQLITE_API int sqlite3_complete ( const char * sql )
@@ -2135,10 +2137,10 @@ SQLITE_API int sqlite3_complete ( const char * sql )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_complete`](../db.lm2#L20607):**
 
 ```lm2
-db\sql\sqlite3\complete(sql := input_sql)
+db\sql\sqlite3\complete(input_sql)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2151,9 +2153,9 @@ db\sql\sqlite3\complete(sql := input_sql)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sql` | `const void *` | Параметр исходного C-объявления. |
+| `sql` | `c.lmx_base_sqlite3_readonly_void_428a846f61` | — |
 
 ```c
 SQLITE_API int sqlite3_complete16 ( const void * sql )
@@ -2163,10 +2165,10 @@ SQLITE_API int sqlite3_complete16 ( const void * sql )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_complete16`](../db.lm2#L20680):**
 
 ```lm2
-db\sql\sqlite3\complete16(sql := input_sql)
+db\sql\sqlite3\complete16(input_sql)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2179,12 +2181,12 @@ db\sql\sqlite3\complete16(sql := input_sql)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `arg1` | `int` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 SQLITE_API int sqlite3_config ( int , ... )
@@ -2194,7 +2196,7 @@ SQLITE_API int sqlite3_config ( int , ... )
 
 **Native result:** `int`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `sqlite3_config`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [sqlite3.h:1694](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L1694) · [sqlite3.h:1729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L1729)
 
@@ -2204,9 +2206,9 @@ SQLITE_API int sqlite3_config ( int , ... )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_context *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_context` | — |
 
 ```c
 SQLITE_API sqlite3 * sqlite3_context_db_handle ( sqlite3_context * )
@@ -2225,10 +2227,10 @@ SQLITE_API sqlite3 * sqlite3_context_db_handle ( sqlite3_context * )
 
 **Native result:** `sqlite3 *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_context_db_handle`](../db.lm2#L24863):**
 
 ```lm2
-db\sql\sqlite3\context_db_handle(arg1 := input_arg1)
+db\sql\sqlite3\context_db_handle(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2241,13 +2243,13 @@ db\sql\sqlite3\context_db_handle(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `zName` | `const char *` | Параметр исходного C-объявления. |
-| `eTextRep` | `int` | Параметр исходного C-объявления. |
-| `pArg` | `void *` | Параметр исходного C-объявления. |
-| `xCompare` | `int ( * ) ( void * , int , const void * , int , const void * )` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
+| `zName` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `eTextRep` | `int` | — |
+| `pArg` | `@` | — |
+| `xCompare` | `c.lmx_base_sqlite3_int_void_int_readonly_void_int_readonly_void_025e73da02` | — |
 
 ```c
 SQLITE_API int sqlite3_create_collation ( sqlite3 * , const char * zName , int eTextRep , void * pArg , int ( * xCompare ) ( void * , int , const void * , int , const void * ) )
@@ -2259,10 +2261,10 @@ SQLITE_API int sqlite3_create_collation ( sqlite3 * , const char * zName , int e
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_create_collation`](../db.lm2#L22027):**
 
 ```lm2
-db\sql\sqlite3\create_collation(arg1 := input_arg1; zName := input_zName; eTextRep := input_eTextRep; pArg := input_pArg; xCompare := input_xCompare)
+db\sql\sqlite3\create_collation(input_arg1 input_zName input_eTextRep input_pArg input_xCompare)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2275,13 +2277,13 @@ db\sql\sqlite3\create_collation(arg1 := input_arg1; zName := input_zName; eTextR
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `zName` | `const void *` | Параметр исходного C-объявления. |
-| `eTextRep` | `int` | Параметр исходного C-объявления. |
-| `pArg` | `void *` | Параметр исходного C-объявления. |
-| `xCompare` | `int ( * ) ( void * , int , const void * , int , const void * )` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
+| `zName` | `c.lmx_base_sqlite3_readonly_void_428a846f61` | — |
+| `eTextRep` | `int` | — |
+| `pArg` | `@` | — |
+| `xCompare` | `c.lmx_base_sqlite3_int_void_int_readonly_void_int_readonly_void_025e73da02` | — |
 
 ```c
 SQLITE_API int sqlite3_create_collation16 ( sqlite3 * , const void * zName , int eTextRep , void * pArg , int ( * xCompare ) ( void * , int , const void * , int , const void * ) )
@@ -2291,10 +2293,10 @@ SQLITE_API int sqlite3_create_collation16 ( sqlite3 * , const void * zName , int
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_create_collation16`](../db.lm2#L22291):**
 
 ```lm2
-db\sql\sqlite3\create_collation16(arg1 := input_arg1; zName := input_zName; eTextRep := input_eTextRep; pArg := input_pArg; xCompare := input_xCompare)
+db\sql\sqlite3\create_collation16(input_arg1 input_zName input_eTextRep input_pArg input_xCompare)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2307,14 +2309,14 @@ db\sql\sqlite3\create_collation16(arg1 := input_arg1; zName := input_zName; eTex
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `zName` | `const char *` | Параметр исходного C-объявления. |
-| `eTextRep` | `int` | Параметр исходного C-объявления. |
-| `pArg` | `void *` | Параметр исходного C-объявления. |
-| `xCompare` | `int ( * ) ( void * , int , const void * , int , const void * )` | Параметр исходного C-объявления. |
-| `xDestroy` | `void ( * ) ( void * )` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
+| `zName` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `eTextRep` | `int` | — |
+| `pArg` | `@` | — |
+| `xCompare` | `c.lmx_base_sqlite3_int_void_int_readonly_void_int_readonly_void_025e73da02` | — |
+| `xDestroy` | `c.lmx_base_sqlite3_void_void_b555a50139` | — |
 
 ```c
 SQLITE_API int sqlite3_create_collation_v2 ( sqlite3 * , const char * zName , int eTextRep , void * pArg , int ( * xCompare ) ( void * , int , const void * , int , const void * ) , void ( * xDestroy ) ( void * ) )
@@ -2324,10 +2326,10 @@ SQLITE_API int sqlite3_create_collation_v2 ( sqlite3 * , const char * zName , in
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_create_collation_v2`](../db.lm2#L21985):**
 
 ```lm2
-db\sql\sqlite3\create_collation_v2(arg1 := input_arg1; zName := input_zName; eTextRep := input_eTextRep; pArg := input_pArg; xCompare := input_xCompare; xDestroy := input_xDestroy)
+db\sql\sqlite3\create_collation_v2(input_arg1 input_zName input_eTextRep input_pArg input_xCompare input_xDestroy)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2340,13 +2342,13 @@ db\sql\sqlite3\create_collation_v2(arg1 := input_arg1; zName := input_zName; eTe
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zDatabase` | `const char *` | Параметр исходного C-объявления. |
-| `zJournal` | `const char *` | Параметр исходного C-объявления. |
-| `zWal` | `const char *` | Параметр исходного C-объявления. |
-| `nParam` | `int` | Параметр исходного C-объявления. |
-| `azParam` | `const char * *` | Параметр исходного C-объявления. |
+| `zDatabase` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `zJournal` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `zWal` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `nParam` | `int` | — |
+| `azParam` | `c.lmx_base_sqlite3_readonly_char_9a9fab45b0` | — |
 
 ```c
 SQLITE_API sqlite3_filename sqlite3_create_filename ( const char * zDatabase , const char * zJournal , const char * zWal , int nParam , const char * * azParam )
@@ -2364,10 +2366,10 @@ SQLITE_API sqlite3_filename sqlite3_create_filename ( const char * zDatabase , c
 
 **Native result:** `sqlite3_filename`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_create_filename`](../db.lm2#L20928):**
 
 ```lm2
-db\sql\sqlite3\create_filename(zDatabase := input_zDatabase; zJournal := input_zJournal; zWal := input_zWal; nParam := input_nParam; azParam := input_azParam)
+db\sql\sqlite3\create_filename(input_zDatabase input_zJournal input_zWal input_nParam input_azParam)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2380,16 +2382,16 @@ db\sql\sqlite3\create_filename(zDatabase := input_zDatabase; zJournal := input_z
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `zFunctionName` | `const char *` | Параметр исходного C-объявления. |
-| `nArg` | `int` | Параметр исходного C-объявления. |
-| `eTextRep` | `int` | Параметр исходного C-объявления. |
-| `pApp` | `void *` | Параметр исходного C-объявления. |
-| `xFunc` | `void ( * ) ( sqlite3_context * , int , sqlite3_value * * )` | Параметр исходного C-объявления. |
-| `xStep` | `void ( * ) ( sqlite3_context * , int , sqlite3_value * * )` | Параметр исходного C-объявления. |
-| `xFinal` | `void ( * ) ( sqlite3_context * )` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | — |
+| `zFunctionName` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `nArg` | `int` | — |
+| `eTextRep` | `int` | — |
+| `pApp` | `@` | — |
+| `xFunc` | `c.lmx_base_sqlite3_void_sqlite3_context_int_sqlite3_value_d369980ec4` | — |
+| `xStep` | `c.lmx_base_sqlite3_void_sqlite3_context_int_sqlite3_value_d369980ec4` | — |
+| `xFinal` | `c.lmx_base_sqlite3_void_sqlite3_context_a293159b18` | — |
 
 ```c
 SQLITE_API int sqlite3_create_function ( sqlite3 * db , const char * zFunctionName , int nArg , int eTextRep , void * pApp , void ( * xFunc ) ( sqlite3_context * , int , sqlite3_value * * ) , void ( * xStep ) ( sqlite3_context * , int , sqlite3_value * * ) , void ( * xFinal ) ( sqlite3_context * ) )
@@ -2401,10 +2403,10 @@ SQLITE_API int sqlite3_create_function ( sqlite3 * db , const char * zFunctionNa
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_create_function`](../db.lm2#L21938):**
 
 ```lm2
-db\sql\sqlite3\create_function(db := input_db; zFunctionName := input_zFunctionName; nArg := input_nArg; eTextRep := input_eTextRep; pApp := input_pApp; xFunc := input_xFunc; xStep := input_xStep; xFinal := input_xFinal)
+db\sql\sqlite3\create_function(input_db input_zFunctionName input_nArg input_eTextRep input_pApp input_xFunc input_xStep input_xFinal)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2417,16 +2419,16 @@ db\sql\sqlite3\create_function(db := input_db; zFunctionName := input_zFunctionN
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `zFunctionName` | `const void *` | Параметр исходного C-объявления. |
-| `nArg` | `int` | Параметр исходного C-объявления. |
-| `eTextRep` | `int` | Параметр исходного C-объявления. |
-| `pApp` | `void *` | Параметр исходного C-объявления. |
-| `xFunc` | `void ( * ) ( sqlite3_context * , int , sqlite3_value * * )` | Параметр исходного C-объявления. |
-| `xStep` | `void ( * ) ( sqlite3_context * , int , sqlite3_value * * )` | Параметр исходного C-объявления. |
-| `xFinal` | `void ( * ) ( sqlite3_context * )` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | — |
+| `zFunctionName` | `c.lmx_base_sqlite3_readonly_void_428a846f61` | — |
+| `nArg` | `int` | — |
+| `eTextRep` | `int` | — |
+| `pApp` | `@` | — |
+| `xFunc` | `c.lmx_base_sqlite3_void_sqlite3_context_int_sqlite3_value_d369980ec4` | — |
+| `xStep` | `c.lmx_base_sqlite3_void_sqlite3_context_int_sqlite3_value_d369980ec4` | — |
+| `xFinal` | `c.lmx_base_sqlite3_void_sqlite3_context_a293159b18` | — |
 
 ```c
 SQLITE_API int sqlite3_create_function16 ( sqlite3 * db , const void * zFunctionName , int nArg , int eTextRep , void * pApp , void ( * xFunc ) ( sqlite3_context * , int , sqlite3_value * * ) , void ( * xStep ) ( sqlite3_context * , int , sqlite3_value * * ) , void ( * xFinal ) ( sqlite3_context * ) )
@@ -2434,10 +2436,10 @@ SQLITE_API int sqlite3_create_function16 ( sqlite3 * db , const void * zFunction
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_create_function16`](../db.lm2#L22272):**
 
 ```lm2
-db\sql\sqlite3\create_function16(db := input_db; zFunctionName := input_zFunctionName; nArg := input_nArg; eTextRep := input_eTextRep; pApp := input_pApp; xFunc := input_xFunc; xStep := input_xStep; xFinal := input_xFinal)
+db\sql\sqlite3\create_function16(input_db input_zFunctionName input_nArg input_eTextRep input_pApp input_xFunc input_xStep input_xFinal)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2452,17 +2454,17 @@ db\sql\sqlite3\create_function16(db := input_db; zFunctionName := input_zFunctio
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `zFunctionName` | `const char *` | Параметр исходного C-объявления. |
-| `nArg` | `int` | Параметр исходного C-объявления. |
-| `eTextRep` | `int` | Параметр исходного C-объявления. |
-| `pApp` | `void *` | Параметр исходного C-объявления. |
-| `xFunc` | `void ( * ) ( sqlite3_context * , int , sqlite3_value * * )` | Параметр исходного C-объявления. |
-| `xStep` | `void ( * ) ( sqlite3_context * , int , sqlite3_value * * )` | Параметр исходного C-объявления. |
-| `xFinal` | `void ( * ) ( sqlite3_context * )` | Параметр исходного C-объявления. |
-| `xDestroy` | `void ( * ) ( void * )` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | — |
+| `zFunctionName` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `nArg` | `int` | — |
+| `eTextRep` | `int` | — |
+| `pApp` | `@` | — |
+| `xFunc` | `c.lmx_base_sqlite3_void_sqlite3_context_int_sqlite3_value_d369980ec4` | — |
+| `xStep` | `c.lmx_base_sqlite3_void_sqlite3_context_int_sqlite3_value_d369980ec4` | — |
+| `xFinal` | `c.lmx_base_sqlite3_void_sqlite3_context_a293159b18` | — |
+| `xDestroy` | `c.lmx_base_sqlite3_void_void_b555a50139` | — |
 
 ```c
 SQLITE_API int sqlite3_create_function_v2 ( sqlite3 * db , const char * zFunctionName , int nArg , int eTextRep , void * pApp , void ( * xFunc ) ( sqlite3_context * , int , sqlite3_value * * ) , void ( * xStep ) ( sqlite3_context * , int , sqlite3_value * * ) , void ( * xFinal ) ( sqlite3_context * ) , void ( * xDestroy ) ( void * ) )
@@ -2470,10 +2472,10 @@ SQLITE_API int sqlite3_create_function_v2 ( sqlite3 * db , const char * zFunctio
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_create_function_v2`](../db.lm2#L21964):**
 
 ```lm2
-db\sql\sqlite3\create_function_v2(db := input_db; zFunctionName := input_zFunctionName; nArg := input_nArg; eTextRep := input_eTextRep; pApp := input_pApp; xFunc := input_xFunc; xStep := input_xStep; xFinal := input_xFinal; xDestroy := input_xDestroy)
+db\sql\sqlite3\create_function_v2(input_db input_zFunctionName input_nArg input_eTextRep input_pApp input_xFunc input_xStep input_xFinal input_xDestroy)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2488,12 +2490,12 @@ db\sql\sqlite3\create_function_v2(db := input_db; zFunctionName := input_zFuncti
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `zName` | `const char *` | Параметр исходного C-объявления. |
-| `p` | `const sqlite3_module *` | Параметр исходного C-объявления. |
-| `pClientData` | `void *` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | SQLite connection для регистрации module |
+| `zName` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | Имя module |
+| `p` | `c.lmx_base_sqlite3_readonly_sqlite3_module_08bcb43c95` | Методы module |
+| `pClientData` | `@` | Client data для xCreate/xConnect |
 
 ```c
 SQLITE_API int sqlite3_create_module ( sqlite3 * db , const char * zName , const sqlite3_module * p , void * pClientData )
@@ -2503,15 +2505,15 @@ SQLITE_API int sqlite3_create_module ( sqlite3 * db , const char * zName , const
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_create_module`](../db.lm2#L21655):**
 
 ```lm2
-db\sql\sqlite3\create_module(db := input_db; zName := input_zName; p := input_p; pClientData := input_pClientData)
+db\sql\sqlite3\create_module(input_db input_zName input_p input_pClientData)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:7984](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7984) · [sqlite3.h:8016](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8016)
+Источник: [sqlite3.h:7984](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7984) · [sqlite3.h:8016](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8016) · [sqlite3.c:8338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L8338) · [sqlite3.c:8340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L8340) · [sqlite3.c:8341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L8341) · [sqlite3.c:8339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L8339)
 
 
 <a id="method-capi_9eb114e65b7ef038"></a>
@@ -2519,13 +2521,13 @@ db\sql\sqlite3\create_module(db := input_db; zName := input_zName; p := input_p;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `zName` | `const char *` | Параметр исходного C-объявления. |
-| `p` | `const sqlite3_module *` | Параметр исходного C-объявления. |
-| `pClientData` | `void *` | Параметр исходного C-объявления. |
-| `xDestroy` | `void ( * ) ( void * )` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | SQLite connection для регистрации module |
+| `zName` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | Имя module |
+| `p` | `c.lmx_base_sqlite3_readonly_sqlite3_module_08bcb43c95` | Методы module |
+| `pClientData` | `@` | Client data для xCreate/xConnect |
+| `xDestroy` | `c.lmx_base_sqlite3_void_void_b555a50139` | Функция destructor для module |
 
 ```c
 SQLITE_API int sqlite3_create_module_v2 ( sqlite3 * db , const char * zName , const sqlite3_module * p , void * pClientData , void ( * xDestroy ) ( void * ) )
@@ -2533,17 +2535,15 @@ SQLITE_API int sqlite3_create_module_v2 ( sqlite3 * db , const char * zName , co
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_create_module_v2`](../db.lm2#L21721):**
 
 ```lm2
-db\sql\sqlite3\create_module_v2(db := input_db; zName := input_zName; p := input_p; pClientData := input_pClientData; xDestroy := input_xDestroy)
+db\sql\sqlite3\create_module_v2(input_db input_zName input_p input_pClientData input_xDestroy)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:8022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8022)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [sqlite3.h:8022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8022) · [sqlite3.c:8344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L8344) · [sqlite3.c:8346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L8346) · [sqlite3.c:8347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L8347) · [sqlite3.c:8348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L8348) · [sqlite3.c:8345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L8345)
 
 
 <a id="method-capi_4b7674e6e82f4ae7"></a>
@@ -2551,18 +2551,18 @@ db\sql\sqlite3\create_module_v2(db := input_db; zName := input_zName; p := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `zFunctionName` | `const char *` | Параметр исходного C-объявления. |
-| `nArg` | `int` | Параметр исходного C-объявления. |
-| `eTextRep` | `int` | Параметр исходного C-объявления. |
-| `pApp` | `void *` | Параметр исходного C-объявления. |
-| `xStep` | `void ( * ) ( sqlite3_context * , int , sqlite3_value * * )` | Параметр исходного C-объявления. |
-| `xFinal` | `void ( * ) ( sqlite3_context * )` | Параметр исходного C-объявления. |
-| `xValue` | `void ( * ) ( sqlite3_context * )` | Параметр исходного C-объявления. |
-| `xInverse` | `void ( * ) ( sqlite3_context * , int , sqlite3_value * * )` | Параметр исходного C-объявления. |
-| `xDestroy` | `void ( * ) ( void * )` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | — |
+| `zFunctionName` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `nArg` | `int` | — |
+| `eTextRep` | `int` | — |
+| `pApp` | `@` | — |
+| `xStep` | `c.lmx_base_sqlite3_void_sqlite3_context_int_sqlite3_value_d369980ec4` | — |
+| `xFinal` | `c.lmx_base_sqlite3_void_sqlite3_context_a293159b18` | — |
+| `xValue` | `c.lmx_base_sqlite3_void_sqlite3_context_a293159b18` | — |
+| `xInverse` | `c.lmx_base_sqlite3_void_sqlite3_context_int_sqlite3_value_d369980ec4` | — |
+| `xDestroy` | `c.lmx_base_sqlite3_void_void_b555a50139` | — |
 
 ```c
 SQLITE_API int sqlite3_create_window_function ( sqlite3 * db , const char * zFunctionName , int nArg , int eTextRep , void * pApp , void ( * xStep ) ( sqlite3_context * , int , sqlite3_value * * ) , void ( * xFinal ) ( sqlite3_context * ) , void ( * xValue ) ( sqlite3_context * ) , void ( * xInverse ) ( sqlite3_context * , int , sqlite3_value * * ) , void ( * xDestroy ) ( void * ) )
@@ -2570,10 +2570,10 @@ SQLITE_API int sqlite3_create_window_function ( sqlite3 * db , const char * zFun
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_create_window_function`](../db.lm2#L21910):**
 
 ```lm2
-db\sql\sqlite3\create_window_function(db := input_db; zFunctionName := input_zFunctionName; nArg := input_nArg; eTextRep := input_eTextRep; pApp := input_pApp; xStep := input_xStep; xFinal := input_xFinal; xValue := input_xValue; xInverse := input_xInverse; xDestroy := input_xDestroy)
+db\sql\sqlite3\create_window_function(input_db input_zFunctionName input_nArg input_eTextRep input_pApp input_xStep input_xFinal input_xValue input_xInverse input_xDestroy)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2588,9 +2588,9 @@ db\sql\sqlite3\create_window_function(db := input_db; zFunctionName := input_zFu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStmt` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
+| `pStmt` | `@c.sqlite3_stmt` | — |
 
 ```c
 SQLITE_API int sqlite3_data_count ( sqlite3_stmt * pStmt )
@@ -2603,10 +2603,10 @@ SQLITE_API int sqlite3_data_count ( sqlite3_stmt * pStmt )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_data_count`](../db.lm2#L25156):**
 
 ```lm2
-db\sql\sqlite3\data_count(pStmt := input_pStmt)
+db\sql\sqlite3\data_count(input_pStmt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2619,9 +2619,9 @@ db\sql\sqlite3\data_count(pStmt := input_pStmt)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const char *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
 
 ```c
 SQLITE_API sqlite3_file * sqlite3_database_file_object ( const char * )
@@ -2635,10 +2635,10 @@ SQLITE_API sqlite3_file * sqlite3_database_file_object ( const char * )
 
 **Native result:** `sqlite3_file *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_database_file_object`](../db.lm2#L20581):**
 
 ```lm2
-db\sql\sqlite3\database_file_object(arg1 := input_arg1)
+db\sql\sqlite3\database_file_object(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2651,9 +2651,9 @@ db\sql\sqlite3\database_file_object(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
 
 ```c
 SQLITE_API int sqlite3_db_cacheflush ( sqlite3 * )
@@ -2666,10 +2666,10 @@ SQLITE_API int sqlite3_db_cacheflush ( sqlite3 * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_db_cacheflush`](../db.lm2#L24606):**
 
 ```lm2
-db\sql\sqlite3\db_cacheflush(arg1 := input_arg1)
+db\sql\sqlite3\db_cacheflush(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2682,13 +2682,13 @@ db\sql\sqlite3\db_cacheflush(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `op` | `int` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
+| `op` | `int` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 SQLITE_API int sqlite3_db_config ( sqlite3 * , int op , ... )
@@ -2698,7 +2698,7 @@ SQLITE_API int sqlite3_db_config ( sqlite3 * , int op , ... )
 
 **Native result:** `int`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `sqlite3_db_config`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [sqlite3.h:1731](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L1731) · [sqlite3.h:1748](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L1748)
 
@@ -2708,10 +2708,10 @@ SQLITE_API int sqlite3_db_config ( sqlite3 * , int op , ... )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `zDbName` | `const char *` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | — |
+| `zDbName` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
 
 ```c
 SQLITE_API sqlite3_filename sqlite3_db_filename ( sqlite3 * db , const char * zDbName )
@@ -2724,10 +2724,10 @@ SQLITE_API sqlite3_filename sqlite3_db_filename ( sqlite3 * db , const char * zD
 
 **Native result:** `sqlite3_filename`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_db_filename`](../db.lm2#L21597):**
 
 ```lm2
-db\sql\sqlite3\db_filename(db := input_db; zDbName := input_zDbName)
+db\sql\sqlite3\db_filename(input_db input_zDbName)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2740,9 +2740,9 @@ db\sql\sqlite3\db_filename(db := input_db; zDbName := input_zDbName)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
 
 ```c
 SQLITE_API sqlite3 * sqlite3_db_handle ( sqlite3_stmt * )
@@ -2757,10 +2757,10 @@ SQLITE_API sqlite3 * sqlite3_db_handle ( sqlite3_stmt * )
 
 **Native result:** `sqlite3 *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_db_handle`](../db.lm2#L25105):**
 
 ```lm2
-db\sql\sqlite3\db_handle(arg1 := input_arg1)
+db\sql\sqlite3\db_handle(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2773,9 +2773,9 @@ db\sql\sqlite3\db_handle(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
 
 ```c
 SQLITE_API sqlite3_mutex * sqlite3_db_mutex ( sqlite3 * )
@@ -2787,10 +2787,10 @@ SQLITE_API sqlite3_mutex * sqlite3_db_mutex ( sqlite3 * )
 
 **Native result:** `sqlite3_mutex *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_db_mutex`](../db.lm2#L24689):**
 
 ```lm2
-db\sql\sqlite3\db_mutex(arg1 := input_arg1)
+db\sql\sqlite3\db_mutex(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2803,10 +2803,10 @@ db\sql\sqlite3\db_mutex(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `N` | `int` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | — |
+| `N` | `int` | — |
 
 ```c
 SQLITE_API const char * sqlite3_db_name ( sqlite3 * db , int N )
@@ -2819,10 +2819,10 @@ SQLITE_API const char * sqlite3_db_name ( sqlite3 * db , int N )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_db_name`](../db.lm2#L23152):**
 
 ```lm2
-db\sql\sqlite3\db_name(db := input_db; N := input_N)
+db\sql\sqlite3\db_name(input_db input_N)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2835,10 +2835,10 @@ db\sql\sqlite3\db_name(db := input_db; N := input_N)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `zDbName` | `const char *` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | — |
+| `zDbName` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
 
 ```c
 SQLITE_API int sqlite3_db_readonly ( sqlite3 * db , const char * zDbName )
@@ -2851,10 +2851,10 @@ SQLITE_API int sqlite3_db_readonly ( sqlite3 * db , const char * zDbName )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_db_readonly`](../db.lm2#L21611):**
 
 ```lm2
-db\sql\sqlite3\db_readonly(db := input_db; zDbName := input_zDbName)
+db\sql\sqlite3\db_readonly(input_db input_zDbName)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2867,9 +2867,9 @@ db\sql\sqlite3\db_readonly(db := input_db; zDbName := input_zDbName)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
 
 ```c
 SQLITE_API int sqlite3_db_release_memory ( sqlite3 * )
@@ -2882,10 +2882,10 @@ SQLITE_API int sqlite3_db_release_memory ( sqlite3 * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_db_release_memory`](../db.lm2#L24615):**
 
 ```lm2
-db\sql\sqlite3\db_release_memory(arg1 := input_arg1)
+db\sql\sqlite3\db_release_memory(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2898,13 +2898,13 @@ db\sql\sqlite3\db_release_memory(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `op` | `int` | Параметр исходного C-объявления. |
-| `pCur` | `int *` | Параметр исходного C-объявления. |
-| `pHiwtr` | `int *` | Параметр исходного C-объявления. |
-| `resetFlg` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | Database connection, status которого запрашивается |
+| `op` | `int` | Команда запроса status |
+| `pCur` | `@int` | Здесь записывается текущее значение |
+| `pHiwtr` | `@int` | Здесь записывается high-water mark |
+| `resetFlg` | `int` | Сбросить high-water mark, если true |
 
 ```c
 SQLITE_API int sqlite3_db_status ( sqlite3 * , int op , int * pCur , int * pHiwtr , int resetFlg )
@@ -2914,15 +2914,15 @@ SQLITE_API int sqlite3_db_status ( sqlite3 * , int op , int * pCur , int * pHiwt
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_db_status`](../db.lm2#L23367):**
 
 ```lm2
-db\sql\sqlite3\db_status(arg1 := input_arg1; op := input_op; pCur := input_pCur; pHiwtr := input_pHiwtr; resetFlg := input_resetFlg)
+db\sql\sqlite3\db_status(input_arg1 input_op input_pCur input_pHiwtr input_resetFlg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:9120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9120) · [sqlite3.h:9151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9151)
+Источник: [sqlite3.h:9120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9120) · [sqlite3.h:9151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9151) · [sqlite3.c:25735](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L25735) · [sqlite3.c:25736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L25736) · [sqlite3.c:25737](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L25737) · [sqlite3.c:25738](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L25738) · [sqlite3.c:25739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L25739)
 
 
 <a id="method-capi_0c0ccfdab8d73ac1"></a>
@@ -2930,13 +2930,13 @@ db\sql\sqlite3\db_status(arg1 := input_arg1; op := input_op; pCur := input_pCur;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
-| `arg3` | `sqlite3_int64 *` | Параметр исходного C-объявления. |
-| `arg4` | `sqlite3_int64 *` | Параметр исходного C-объявления. |
-| `arg5` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | Database connection, status которого запрашивается |
+| `arg2` | `int` | Команда запроса status |
+| `arg3` | `@c.sqlite3_int64` | Здесь записывается текущее значение |
+| `arg4` | `@c.sqlite3_int64` | Здесь записывается high-water mark |
+| `arg5` | `int` | Сбросить high-water mark, если true |
 
 ```c
 SQLITE_API int sqlite3_db_status64 ( sqlite3 * , int , sqlite3_int64 * , sqlite3_int64 * , int )
@@ -2944,17 +2944,15 @@ SQLITE_API int sqlite3_db_status64 ( sqlite3 * , int , sqlite3_int64 * , sqlite3
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_db_status64`](../db.lm2#L23346):**
 
 ```lm2
-db\sql\sqlite3\db_status64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+db\sql\sqlite3\db_status64(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:9152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9152)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [sqlite3.h:9152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9152) · [sqlite3.c:25512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L25512) · [sqlite3.c:25513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L25513) · [sqlite3.c:25514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L25514) · [sqlite3.c:25515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L25515) · [sqlite3.c:25516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L25516)
 
 
 <a id="method-capi_9bec26b758685e98"></a>
@@ -2962,10 +2960,10 @@ db\sql\sqlite3\db_status64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `zSQL` | `const char *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
+| `zSQL` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
 
 ```c
 SQLITE_API int sqlite3_declare_vtab ( sqlite3 * , const char * zSQL )
@@ -2979,10 +2977,10 @@ SQLITE_API int sqlite3_declare_vtab ( sqlite3 * , const char * zSQL )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_declare_vtab`](../db.lm2#L21567):**
 
 ```lm2
-db\sql\sqlite3\declare_vtab(arg1 := input_arg1; zSQL := input_zSQL)
+db\sql\sqlite3\declare_vtab(input_arg1 input_zSQL)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2995,14 +2993,14 @@ db\sql\sqlite3\declare_vtab(arg1 := input_arg1; zSQL := input_zSQL)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `zSchema` | `const char *` | Параметр исходного C-объявления. |
-| `pData` | `unsigned char *` | Параметр исходного C-объявления. |
-| `szDb` | `sqlite3_int64` | Параметр исходного C-объявления. |
-| `szBuf` | `sqlite3_int64` | Параметр исходного C-объявления. |
-| `mFlags` | `unsigned` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | Database connection |
+| `zSchema` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | Какую DB открыть заново с результатом deserialization |
+| `pData` | `c.lmx_base_sqlite3_unsigned_char_d92aae100d` | Сериализованное содержимое database |
+| `szDb` | `c.sqlite3_int64` | Число bytes в deserialization |
+| `szBuf` | `c.sqlite3_int64` | Общий размер buffer pData[] |
+| `mFlags` | `unsigned` | Zero или больше flags SQLITE_DESERIALIZE_* |
 
 ```c
 SQLITE_API int sqlite3_deserialize ( sqlite3 * db , const char * zSchema , unsigned char * pData , sqlite3_int64 szDb , sqlite3_int64 szBuf , unsigned mFlags )
@@ -3012,15 +3010,15 @@ SQLITE_API int sqlite3_deserialize ( sqlite3 * db , const char * zSchema , unsig
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_deserialize`](../db.lm2#L21765):**
 
 ```lm2
-db\sql\sqlite3\deserialize(db := input_db; zSchema := input_zSchema; pData := input_pData; szDb := input_szDb; szBuf := input_szBuf; mFlags := input_mFlags)
+db\sql\sqlite3\deserialize(input_db input_zSchema input_pData input_szDb input_szBuf input_mFlags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:11285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11285) · [sqlite3.h:11340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11340)
+Источник: [sqlite3.h:11285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11285) · [sqlite3.h:11340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11340) · [sqlite3.c:11662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11662) · [sqlite3.c:11667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11667) · [sqlite3.c:11664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11664) · [sqlite3.c:11666](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11666) · [sqlite3.c:11665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11665) · [sqlite3.c:11663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11663)
 
 
 <a id="method-capi_72642a09848bf6db"></a>
@@ -3028,10 +3026,10 @@ db\sql\sqlite3\deserialize(db := input_db; zSchema := input_zSchema; pData := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `azKeep` | `const char * *` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | Удалить modules из этого connection |
+| `azKeep` | `c.lmx_base_sqlite3_readonly_char_9a9fab45b0` | За исключением перечисленных здесь: они не удаляются |
 
 ```c
 SQLITE_API int sqlite3_drop_modules ( sqlite3 * db , const char * * azKeep )
@@ -3044,15 +3042,15 @@ SQLITE_API int sqlite3_drop_modules ( sqlite3 * db , const char * * azKeep )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_drop_modules`](../db.lm2#L21537):**
 
 ```lm2
-db\sql\sqlite3\drop_modules(db := input_db; azKeep := input_azKeep)
+db\sql\sqlite3\drop_modules(input_db input_azKeep)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.c:162740](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L162740) · [sqlite3.h:8030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8030) · [sqlite3.h:8042](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8042)
+Источник: [sqlite3.c:162740](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L162740) · [sqlite3.h:8030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8030) · [sqlite3.h:8042](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8042) · [sqlite3.c:8365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L8365) · [sqlite3.c:8364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L8364)
 
 
 <a id="method-capi_765210a3574f3ad4"></a>
@@ -3060,10 +3058,10 @@ db\sql\sqlite3\drop_modules(db := input_db; azKeep := input_azKeep)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `onoff` | `int` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | — |
+| `onoff` | `int` | — |
 
 ```c
 SQLITE_API int sqlite3_enable_load_extension ( sqlite3 * db , int onoff )
@@ -3076,10 +3074,10 @@ SQLITE_API int sqlite3_enable_load_extension ( sqlite3 * db , int onoff )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_enable_load_extension`](../db.lm2#L23181):**
 
 ```lm2
-db\sql\sqlite3\enable_load_extension(db := input_db; onoff := input_onoff)
+db\sql\sqlite3\enable_load_extension(input_db input_onoff)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3092,9 +3090,9 @@ db\sql\sqlite3\enable_load_extension(db := input_db; onoff := input_onoff)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `int` | — |
 
 ```c
 SQLITE_API int sqlite3_enable_shared_cache ( int )
@@ -3110,10 +3108,10 @@ SQLITE_API int sqlite3_enable_shared_cache ( int )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_enable_shared_cache`](../db.lm2#L20802):**
 
 ```lm2
-db\sql\sqlite3\enable_shared_cache(arg1 := input_arg1)
+db\sql\sqlite3\enable_shared_cache(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3126,9 +3124,9 @@ db\sql\sqlite3\enable_shared_cache(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | — |
 
 ```c
 SQLITE_API int sqlite3_errcode ( sqlite3 * db )
@@ -3141,10 +3139,10 @@ SQLITE_API int sqlite3_errcode ( sqlite3 * db )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_errcode`](../db.lm2#L24726):**
 
 ```lm2
-db\sql\sqlite3\errcode(db := input_db)
+db\sql\sqlite3\errcode(input_db)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3157,9 +3155,9 @@ db\sql\sqlite3\errcode(db := input_db)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
 
 ```c
 SQLITE_API const char * sqlite3_errmsg ( sqlite3 * )
@@ -3169,10 +3167,10 @@ SQLITE_API const char * sqlite3_errmsg ( sqlite3 * )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_errmsg`](../db.lm2#L24535):**
 
 ```lm2
-db\sql\sqlite3\errmsg(arg1 := input_arg1)
+db\sql\sqlite3\errmsg(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3185,9 +3183,9 @@ db\sql\sqlite3\errmsg(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
 
 ```c
 SQLITE_API const void * sqlite3_errmsg16 ( sqlite3 * )
@@ -3197,10 +3195,10 @@ SQLITE_API const void * sqlite3_errmsg16 ( sqlite3 * )
 
 **Native result:** `const void *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_errmsg16`](../db.lm2#L24545):**
 
 ```lm2
-db\sql\sqlite3\errmsg16(arg1 := input_arg1)
+db\sql\sqlite3\errmsg16(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3213,9 +3211,9 @@ db\sql\sqlite3\errmsg16(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | — |
 
 ```c
 SQLITE_API int sqlite3_error_offset ( sqlite3 * db )
@@ -3225,10 +3223,10 @@ SQLITE_API int sqlite3_error_offset ( sqlite3 * db )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_error_offset`](../db.lm2#L24732):**
 
 ```lm2
-db\sql\sqlite3\error_offset(db := input_db)
+db\sql\sqlite3\error_offset(input_db)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3241,9 +3239,9 @@ db\sql\sqlite3\error_offset(db := input_db)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `int` | — |
 
 ```c
 SQLITE_API const char * sqlite3_errstr ( int )
@@ -3253,10 +3251,10 @@ SQLITE_API const char * sqlite3_errstr ( int )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_errstr`](../db.lm2#L20831):**
 
 ```lm2
-db\sql\sqlite3\errstr(arg1 := input_arg1)
+db\sql\sqlite3\errstr(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3269,13 +3267,13 @@ db\sql\sqlite3\errstr(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `sql` | `const char *` | Параметр исходного C-объявления. |
-| `callback` | `int ( * ) ( void * , int , char * * , char * * )` | Параметр исходного C-объявления. |
-| `arg4` | `void *` | Параметр исходного C-объявления. |
-| `errmsg` | `char * *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | Открытая database |
+| `sql` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | SQL для выполнения |
+| `callback` | `c.lmx_base_sqlite3_int_void_int_char_char_29586fd5df` | Callback function |
+| `arg4` | `@` | 1-й аргумент callback |
+| `errmsg` | `@@char` | Здесь записывается error msg |
 
 ```c
 SQLITE_API int sqlite3_exec ( sqlite3 * , const char * sql , int ( * callback ) ( void * , int , char * * , char * * ) , void * , char * * errmsg )
@@ -3285,15 +3283,15 @@ SQLITE_API int sqlite3_exec ( sqlite3 * , const char * sql , int ( * callback ) 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_exec`](../db.lm2#L21787):**
 
 ```lm2
-db\sql\sqlite3\exec(arg1 := input_arg1; sql := input_sql; callback := input_callback; arg4 := input_arg4; errmsg := input_errmsg)
+db\sql\sqlite3\exec(input_arg1 input_sql input_callback input_arg4 input_errmsg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L366) · [sqlite3.h:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L430)
+Источник: [sqlite3.h:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L366) · [sqlite3.h:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L430) · [sqlite3.c:752](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L752) · [sqlite3.c:755](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L755) · [sqlite3.c:754](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L754) · [sqlite3.c:756](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L756) · [sqlite3.c:753](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L753)
 
 
 <a id="method-capi_feeaf216fc5af292"></a>
@@ -3301,9 +3299,9 @@ db\sql\sqlite3\exec(arg1 := input_arg1; sql := input_sql; callback := input_call
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStmt` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
+| `pStmt` | `@c.sqlite3_stmt` | — |
 
 ```c
 SQLITE_API char * sqlite3_expanded_sql ( sqlite3_stmt * pStmt )
@@ -3313,10 +3311,10 @@ SQLITE_API char * sqlite3_expanded_sql ( sqlite3_stmt * pStmt )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_expanded_sql`](../db.lm2#L25205):**
 
 ```lm2
-db\sql\sqlite3\expanded_sql(pStmt := input_pStmt)
+db\sql\sqlite3\expanded_sql(input_pStmt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3329,9 +3327,9 @@ db\sql\sqlite3\expanded_sql(pStmt := input_pStmt)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
 
 ```c
 SQLITE_API SQLITE_DEPRECATED int sqlite3_expired ( sqlite3_stmt * )
@@ -3341,10 +3339,10 @@ SQLITE_API SQLITE_DEPRECATED int sqlite3_expired ( sqlite3_stmt * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_expired`](../db.lm2#L25074):**
 
 ```lm2
-db\sql\sqlite3\expired(arg1 := input_arg1)
+db\sql\sqlite3\expired(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3357,9 +3355,9 @@ db\sql\sqlite3\expired(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | — |
 
 ```c
 SQLITE_API int sqlite3_extended_errcode ( sqlite3 * db )
@@ -3367,10 +3365,10 @@ SQLITE_API int sqlite3_extended_errcode ( sqlite3 * db )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_extended_errcode`](../db.lm2#L24737):**
 
 ```lm2
-db\sql\sqlite3\extended_errcode(db := input_db)
+db\sql\sqlite3\extended_errcode(input_db)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3385,10 +3383,10 @@ db\sql\sqlite3\extended_errcode(db := input_db)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `onoff` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
+| `onoff` | `int` | — |
 
 ```c
 SQLITE_API int sqlite3_extended_result_codes ( sqlite3 * , int onoff )
@@ -3400,10 +3398,10 @@ SQLITE_API int sqlite3_extended_result_codes ( sqlite3 * , int onoff )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_extended_result_codes`](../db.lm2#L23137):**
 
 ```lm2
-db\sql\sqlite3\extended_result_codes(arg1 := input_arg1; onoff := input_onoff)
+db\sql\sqlite3\extended_result_codes(input_arg1 input_onoff)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3416,12 +3414,12 @@ db\sql\sqlite3\extended_result_codes(arg1 := input_arg1; onoff := input_onoff)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `zDbName` | `const char *` | Параметр исходного C-объявления. |
-| `op` | `int` | Параметр исходного C-объявления. |
-| `arg4` | `void *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
+| `zDbName` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `op` | `int` | — |
+| `arg4` | `@` | — |
 
 ```c
 SQLITE_API int sqlite3_file_control ( sqlite3 * , const char * zDbName , int op , void * )
@@ -3433,10 +3431,10 @@ SQLITE_API int sqlite3_file_control ( sqlite3 * , const char * zDbName , int op 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_file_control`](../db.lm2#L22047):**
 
 ```lm2
-db\sql\sqlite3\file_control(arg1 := input_arg1; zDbName := input_zDbName; op := input_op; arg4 := input_arg4)
+db\sql\sqlite3\file_control(input_arg1 input_zDbName input_op input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3449,9 +3447,9 @@ db\sql\sqlite3\file_control(arg1 := input_arg1; zDbName := input_zDbName; op := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_filename` | Параметр исходного C-объявления. |
+| `arg1` | `c.sqlite3_filename` | — |
 
 ```c
 SQLITE_API const char * sqlite3_filename_database ( sqlite3_filename )
@@ -3461,10 +3459,10 @@ SQLITE_API const char * sqlite3_filename_database ( sqlite3_filename )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_filename_database`](../db.lm2#L20716):**
 
 ```lm2
-db\sql\sqlite3\filename_database(arg1 := input_arg1)
+db\sql\sqlite3\filename_database(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3477,9 +3475,9 @@ db\sql\sqlite3\filename_database(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_filename` | Параметр исходного C-объявления. |
+| `arg1` | `c.sqlite3_filename` | — |
 
 ```c
 SQLITE_API const char * sqlite3_filename_journal ( sqlite3_filename )
@@ -3487,10 +3485,10 @@ SQLITE_API const char * sqlite3_filename_journal ( sqlite3_filename )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_filename_journal`](../db.lm2#L20721):**
 
 ```lm2
-db\sql\sqlite3\filename_journal(arg1 := input_arg1)
+db\sql\sqlite3\filename_journal(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3505,9 +3503,9 @@ db\sql\sqlite3\filename_journal(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_filename` | Параметр исходного C-объявления. |
+| `arg1` | `c.sqlite3_filename` | — |
 
 ```c
 SQLITE_API const char * sqlite3_filename_wal ( sqlite3_filename )
@@ -3515,10 +3513,10 @@ SQLITE_API const char * sqlite3_filename_wal ( sqlite3_filename )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_filename_wal`](../db.lm2#L20726):**
 
 ```lm2
-db\sql\sqlite3\filename_wal(arg1 := input_arg1)
+db\sql\sqlite3\filename_wal(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3533,9 +3531,9 @@ db\sql\sqlite3\filename_wal(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStmt` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
+| `pStmt` | `@c.sqlite3_stmt` | — |
 
 ```c
 SQLITE_API int sqlite3_finalize ( sqlite3_stmt * pStmt )
@@ -3553,10 +3551,10 @@ SQLITE_API int sqlite3_finalize ( sqlite3_stmt * pStmt )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_finalize`](../db.lm2#L25165):**
 
 ```lm2
-db\sql\sqlite3\finalize(pStmt := input_pStmt)
+db\sql\sqlite3\finalize(input_pStmt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3569,9 +3567,9 @@ db\sql\sqlite3\finalize(pStmt := input_pStmt)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `void *` | Параметр исходного C-объявления. |
+| `arg1` | `@` | — |
 
 ```c
 SQLITE_API void sqlite3_free ( void * )
@@ -3581,10 +3579,10 @@ SQLITE_API void sqlite3_free ( void * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_free`](../db.lm2#L24524):**
 
 ```lm2
-db\sql\sqlite3\free(arg1 := input_arg1)
+db\sql\sqlite3\free(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3597,9 +3595,9 @@ db\sql\sqlite3\free(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_filename` | Параметр исходного C-объявления. |
+| `arg1` | `c.sqlite3_filename` | — |
 
 ```c
 SQLITE_API void sqlite3_free_filename ( sqlite3_filename )
@@ -3607,10 +3605,10 @@ SQLITE_API void sqlite3_free_filename ( sqlite3_filename )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_free_filename`](../db.lm2#L20734):**
 
 ```lm2
-db\sql\sqlite3\free_filename(arg1 := input_arg1)
+db\sql\sqlite3\free_filename(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3625,9 +3623,9 @@ db\sql\sqlite3\free_filename(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `result` | `char * *` | Параметр исходного C-объявления. |
+| `result` | `@@char` | Результат, возвращённый sqlite3_get_table() |
 
 ```c
 SQLITE_API void sqlite3_free_table ( char * * result )
@@ -3635,17 +3633,15 @@ SQLITE_API void sqlite3_free_table ( char * * result )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_free_table`](../db.lm2#L25437):**
 
 ```lm2
-db\sql\sqlite3\free_table(result := input_result)
+db\sql\sqlite3\free_table(input_result)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:3212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3212)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [sqlite3.h:3212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3212) · [sqlite3.c:158863](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L158863)
 
 
 <a id="method-capi_1c39635259c472c1"></a>
@@ -3653,9 +3649,9 @@ db\sql\sqlite3\free_table(result := input_result)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
 
 ```c
 SQLITE_API int sqlite3_get_autocommit ( sqlite3 * )
@@ -3670,10 +3666,10 @@ SQLITE_API int sqlite3_get_autocommit ( sqlite3 * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_get_autocommit`](../db.lm2#L24624):**
 
 ```lm2
-db\sql\sqlite3\get_autocommit(arg1 := input_arg1)
+db\sql\sqlite3\get_autocommit(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3686,10 +3682,10 @@ db\sql\sqlite3\get_autocommit(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_context *` | Параметр исходного C-объявления. |
-| `N` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_context` | — |
+| `N` | `int` | — |
 
 ```c
 SQLITE_API void * sqlite3_get_auxdata ( sqlite3_context * , int N )
@@ -3708,10 +3704,10 @@ SQLITE_API void * sqlite3_get_auxdata ( sqlite3_context * , int N )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_get_auxdata`](../db.lm2#L22940):**
 
 ```lm2
-db\sql\sqlite3\get_auxdata(arg1 := input_arg1; N := input_N)
+db\sql\sqlite3\get_auxdata(input_arg1 input_N)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3724,10 +3720,10 @@ db\sql\sqlite3\get_auxdata(arg1 := input_arg1; N := input_N)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
+| `arg2` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
 
 ```c
 SQLITE_API void * sqlite3_get_clientdata ( sqlite3 * , const char * )
@@ -3739,10 +3735,10 @@ SQLITE_API void * sqlite3_get_clientdata ( sqlite3 * , const char * )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_get_clientdata`](../db.lm2#L21553):**
 
 ```lm2
-db\sql\sqlite3\get_clientdata(arg1 := input_arg1; arg2 := input_arg2)
+db\sql\sqlite3\get_clientdata(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3755,14 +3751,14 @@ db\sql\sqlite3\get_clientdata(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `zSql` | `const char *` | Параметр исходного C-объявления. |
-| `pazResult` | `char * * *` | Параметр исходного C-объявления. |
-| `pnRow` | `int *` | Параметр исходного C-объявления. |
-| `pnColumn` | `int *` | Параметр исходного C-объявления. |
-| `pzErrmsg` | `char * *` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | Открытая database |
+| `zSql` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | SQL для выполнения |
+| `pazResult` | `@@@char` | Результаты query |
+| `pnRow` | `@int` | Здесь записывается число result rows |
+| `pnColumn` | `@int` | Здесь записывается число result columns |
+| `pzErrmsg` | `@@char` | Здесь записывается error msg |
 
 ```c
 SQLITE_API int sqlite3_get_table ( sqlite3 * db , const char * zSql , char * * * pazResult , int * pnRow , int * pnColumn , char * * pzErrmsg )
@@ -3772,15 +3768,15 @@ SQLITE_API int sqlite3_get_table ( sqlite3 * db , const char * zSql , char * * *
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_get_table`](../db.lm2#L22183):**
 
 ```lm2
-db\sql\sqlite3\get_table(db := input_db; zSql := input_zSql; pazResult := input_pazResult; pnRow := input_pnRow; pnColumn := input_pnColumn; pzErrmsg := input_pzErrmsg)
+db\sql\sqlite3\get_table(input_db input_zSql input_pazResult input_pnRow input_pnColumn input_pzErrmsg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:3131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3131) · [sqlite3.h:3204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3204)
+Источник: [sqlite3.h:3131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3131) · [sqlite3.h:3204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3204) · [sqlite3.c:3526](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L3526) · [sqlite3.c:3528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L3528) · [sqlite3.c:3530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L3530) · [sqlite3.c:3529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L3529) · [sqlite3.c:3531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L3531) · [sqlite3.c:3527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L3527)
 
 
 <a id="method-capi_185bb9f6d8abe17a"></a>
@@ -3798,7 +3794,7 @@ SQLITE_API SQLITE_DEPRECATED int sqlite3_global_recover ( void )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_global_recover`](../db.lm2#L24434):**
 
 ```lm2
 db\sql\sqlite3\global_recover()
@@ -3814,9 +3810,9 @@ db\sql\sqlite3\global_recover()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `N` | `sqlite3_int64` | Параметр исходного C-объявления. |
+| `N` | `c.sqlite3_int64` | — |
 
 ```c
 SQLITE_API sqlite3_int64 sqlite3_hard_heap_limit64 ( sqlite3_int64 N )
@@ -3826,10 +3822,10 @@ SQLITE_API sqlite3_int64 sqlite3_hard_heap_limit64 ( sqlite3_int64 N )
 
 **Native result:** `sqlite3_int64`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_hard_heap_limit64`](../db.lm2#L20748):**
 
 ```lm2
-db\sql\sqlite3\hard_heap_limit64(N := input_N)
+db\sql\sqlite3\hard_heap_limit64(input_N)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3842,9 +3838,9 @@ db\sql\sqlite3\hard_heap_limit64(N := input_N)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sql` | `const char *` | Параметр исходного C-объявления. |
+| `sql` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
 
 ```c
 SQLITE_API sqlite3_int64 sqlite3_incomplete ( const char * sql )
@@ -3854,10 +3850,10 @@ SQLITE_API sqlite3_int64 sqlite3_incomplete ( const char * sql )
 
 **Native result:** `sqlite3_int64`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_incomplete`](../db.lm2#L20594):**
 
 ```lm2
-db\sql\sqlite3\incomplete(sql := input_sql)
+db\sql\sqlite3\incomplete(input_sql)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3880,7 +3876,7 @@ SQLITE_API int sqlite3_initialize ( void )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_initialize`](../db.lm2#L24443):**
 
 ```lm2
 db\sql\sqlite3\initialize()
@@ -3896,9 +3892,9 @@ db\sql\sqlite3\initialize()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
 
 ```c
 SQLITE_API void sqlite3_interrupt ( sqlite3 * )
@@ -3910,10 +3906,10 @@ SQLITE_API void sqlite3_interrupt ( sqlite3 * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_interrupt`](../db.lm2#L24713):**
 
 ```lm2
-db\sql\sqlite3\interrupt(arg1 := input_arg1)
+db\sql\sqlite3\interrupt(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3926,9 +3922,9 @@ db\sql\sqlite3\interrupt(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
 
 ```c
 SQLITE_API int sqlite3_is_interrupted ( sqlite3 * )
@@ -3938,10 +3934,10 @@ SQLITE_API int sqlite3_is_interrupted ( sqlite3 * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_is_interrupted`](../db.lm2#L24630):**
 
 ```lm2
-db\sql\sqlite3\is_interrupted(arg1 := input_arg1)
+db\sql\sqlite3\is_interrupted(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3954,10 +3950,10 @@ db\sql\sqlite3\is_interrupted(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const char *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `arg2` | `int` | — |
 
 ```c
 SQLITE_API int sqlite3_keyword_check ( const char * , int )
@@ -3965,10 +3961,10 @@ SQLITE_API int sqlite3_keyword_check ( const char * , int )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_keyword_check`](../db.lm2#L20982):**
 
 ```lm2
-db\sql\sqlite3\keyword_check(arg1 := input_arg1; arg2 := input_arg2)
+db\sql\sqlite3\keyword_check(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3993,7 +3989,7 @@ SQLITE_API int sqlite3_keyword_count ( void )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_keyword_count`](../db.lm2#L24451):**
 
 ```lm2
 db\sql\sqlite3\keyword_count()
@@ -4009,11 +4005,11 @@ db\sql\sqlite3\keyword_count()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | Параметр исходного C-объявления. |
-| `arg2` | `const char * *` | Параметр исходного C-объявления. |
-| `arg3` | `int *` | Параметр исходного C-объявления. |
+| `arg1` | `int` | — |
+| `arg2` | `c.lmx_base_sqlite3_readonly_char_9a9fab45b0` | — |
+| `arg3` | `@int` | — |
 
 ```c
 SQLITE_API int sqlite3_keyword_name ( int , const char * * , int * )
@@ -4021,10 +4017,10 @@ SQLITE_API int sqlite3_keyword_name ( int , const char * * , int * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_keyword_name`](../db.lm2#L21151):**
 
 ```lm2
-db\sql\sqlite3\keyword_name(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+db\sql\sqlite3\keyword_name(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4039,9 +4035,9 @@ db\sql\sqlite3\keyword_name(arg1 := input_arg1; arg2 := input_arg2; arg3 := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
 
 ```c
 SQLITE_API sqlite3_int64 sqlite3_last_insert_rowid ( sqlite3 * )
@@ -4053,10 +4049,10 @@ SQLITE_API sqlite3_int64 sqlite3_last_insert_rowid ( sqlite3 * )
 
 **Native result:** `sqlite3_int64`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_last_insert_rowid`](../db.lm2#L24564):**
 
 ```lm2
-db\sql\sqlite3\last_insert_rowid(arg1 := input_arg1)
+db\sql\sqlite3\last_insert_rowid(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4079,7 +4075,7 @@ SQLITE_API const char * sqlite3_libversion ( void )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_libversion`](../db.lm2#L24406):**
 
 ```lm2
 db\sql\sqlite3\libversion()
@@ -4113,7 +4109,7 @@ db\sql\sqlite3\libversion_number()
 
 Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 3054001. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_libversion_number`](../db.lm2#L24458):**
 
 ```lm2
 db\sql\sqlite3\libversion_number()
@@ -4129,11 +4125,11 @@ db\sql\sqlite3\libversion_number()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `id` | `int` | Параметр исходного C-объявления. |
-| `newVal` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
+| `id` | `int` | — |
+| `newVal` | `int` | — |
 
 ```c
 SQLITE_API int sqlite3_limit ( sqlite3 * , int id , int newVal )
@@ -4152,10 +4148,10 @@ SQLITE_API int sqlite3_limit ( sqlite3 * , int id , int newVal )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_limit`](../db.lm2#L23235):**
 
 ```lm2
-db\sql\sqlite3\limit(arg1 := input_arg1; id := input_id; newVal := input_newVal)
+db\sql\sqlite3\limit(input_arg1 input_id input_newVal)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4168,12 +4164,12 @@ db\sql\sqlite3\limit(arg1 := input_arg1; id := input_id; newVal := input_newVal)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `zFile` | `const char *` | Параметр исходного C-объявления. |
-| `zProc` | `const char *` | Параметр исходного C-объявления. |
-| `pzErrMsg` | `char * *` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | Загрузить extension в это database connection |
+| `zFile` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | Имя shared library с extension |
+| `zProc` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | Entry point. Если 0, выводится из zFile |
+| `pzErrMsg` | `@@char` | Если не 0, сюда записывается error message. |
 
 ```c
 SQLITE_API int sqlite3_load_extension ( sqlite3 * db , const char * zFile , const char * zProc , char * * pzErrMsg )
@@ -4183,15 +4179,15 @@ SQLITE_API int sqlite3_load_extension ( sqlite3 * db , const char * zFile , cons
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_load_extension`](../db.lm2#L21741):**
 
 ```lm2
-db\sql\sqlite3\load_extension(db := input_db; zFile := input_zFile; zProc := input_zProc; pzErrMsg := input_pzErrMsg)
+db\sql\sqlite3\load_extension(input_db input_zFile input_zProc input_pzErrMsg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:7579](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7579) · [sqlite3.h:7623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7623)
+Источник: [sqlite3.h:7579](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7579) · [sqlite3.h:7623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7623) · [sqlite3.c:7945](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L7945) · [sqlite3.c:7948](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L7948) · [sqlite3.c:7946](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L7946) · [sqlite3.c:7947](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L7947)
 
 
 <a id="method-capi_fa80c4e4839a61cb"></a>
@@ -4199,13 +4195,13 @@ db\sql\sqlite3\load_extension(db := input_db; zFile := input_zFile; zProc := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iErrCode` | `int` | Параметр исходного C-объявления. |
-| `zFormat` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `iErrCode` | `int` | — |
+| `zFormat` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 SQLITE_API void sqlite3_log ( int iErrCode , const char * zFormat , ... )
@@ -4215,7 +4211,7 @@ SQLITE_API void sqlite3_log ( int iErrCode , const char * zFormat , ... )
 
 **Native result:** `void`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `sqlite3_log`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [sqlite3.h:10020](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10020) · [sqlite3.h:10041](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10041)
 
@@ -4225,9 +4221,9 @@ SQLITE_API void sqlite3_log ( int iErrCode , const char * zFormat , ... )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `int` | — |
 
 ```c
 SQLITE_API void * sqlite3_malloc ( int )
@@ -4241,10 +4237,10 @@ SQLITE_API void * sqlite3_malloc ( int )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_malloc`](../db.lm2#L20844):**
 
 ```lm2
-db\sql\sqlite3\malloc(arg1 := input_arg1)
+db\sql\sqlite3\malloc(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4257,9 +4253,9 @@ db\sql\sqlite3\malloc(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_uint64` | Параметр исходного C-объявления. |
+| `arg1` | `c.sqlite3_uint64` | — |
 
 ```c
 SQLITE_API void * sqlite3_malloc64 ( sqlite3_uint64 )
@@ -4267,10 +4263,10 @@ SQLITE_API void * sqlite3_malloc64 ( sqlite3_uint64 )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_malloc64`](../db.lm2#L20767):**
 
 ```lm2
-db\sql\sqlite3\malloc64(arg1 := input_arg1)
+db\sql\sqlite3\malloc64(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4285,11 +4281,11 @@ db\sql\sqlite3\malloc64(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `void ( * ) ( void * , sqlite3_int64 , int )` | Параметр исходного C-объявления. |
-| `arg2` | `void *` | Параметр исходного C-объявления. |
-| `arg3` | `sqlite3_int64` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_base_sqlite3_void_void_sqlite3_int64_int_0e60e6c3af` | — |
+| `arg2` | `@` | — |
+| `arg3` | `c.sqlite3_int64` | — |
 
 ```c
 SQLITE_API SQLITE_DEPRECATED int sqlite3_memory_alarm ( void ( * ) ( void * , sqlite3_int64 , int ) , void * , sqlite3_int64 )
@@ -4297,10 +4293,10 @@ SQLITE_API SQLITE_DEPRECATED int sqlite3_memory_alarm ( void ( * ) ( void * , sq
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_memory_alarm`](../db.lm2#L21081):**
 
 ```lm2
-db\sql\sqlite3\memory_alarm(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+db\sql\sqlite3\memory_alarm(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4315,9 +4311,9 @@ db\sql\sqlite3\memory_alarm(arg1 := input_arg1; arg2 := input_arg2; arg3 := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `resetFlag` | `int` | Параметр исходного C-объявления. |
+| `resetFlag` | `int` | — |
 
 ```c
 SQLITE_API sqlite3_int64 sqlite3_memory_highwater ( int resetFlag )
@@ -4327,10 +4323,10 @@ SQLITE_API sqlite3_int64 sqlite3_memory_highwater ( int resetFlag )
 
 **Native result:** `sqlite3_int64`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_memory_highwater`](../db.lm2#L20868):**
 
 ```lm2
-db\sql\sqlite3\memory_highwater(resetFlag := input_resetFlag)
+db\sql\sqlite3\memory_highwater(input_resetFlag)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4355,7 +4351,7 @@ SQLITE_API sqlite3_int64 sqlite3_memory_used ( void )
 
 **Native result:** `sqlite3_int64`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_memory_used`](../db.lm2#L24424):**
 
 ```lm2
 db\sql\sqlite3\memory_used()
@@ -4371,12 +4367,12 @@ db\sql\sqlite3\memory_used()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 SQLITE_API char * sqlite3_mprintf ( const char * , ... )
@@ -4386,7 +4382,7 @@ SQLITE_API char * sqlite3_mprintf ( const char * , ... )
 
 **Native result:** `char *`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `sqlite3_mprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [sqlite3.h:3214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3214) · [sqlite3.h:3254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3254)
 
@@ -4396,9 +4392,9 @@ SQLITE_API char * sqlite3_mprintf ( const char * , ... )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `void *` | Параметр исходного C-объявления. |
+| `arg1` | `@` | — |
 
 ```c
 SQLITE_API sqlite3_uint64 sqlite3_msize ( void * )
@@ -4406,10 +4402,10 @@ SQLITE_API sqlite3_uint64 sqlite3_msize ( void * )
 
 **Native result:** `sqlite3_uint64`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_msize`](../db.lm2#L24515):**
 
 ```lm2
-db\sql\sqlite3\msize(arg1 := input_arg1)
+db\sql\sqlite3\msize(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4424,9 +4420,9 @@ db\sql\sqlite3\msize(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `int` | — |
 
 ```c
 SQLITE_API sqlite3_mutex * sqlite3_mutex_alloc ( int )
@@ -4438,10 +4434,10 @@ SQLITE_API sqlite3_mutex * sqlite3_mutex_alloc ( int )
 
 **Native result:** `sqlite3_mutex *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_mutex_alloc`](../db.lm2#L20857):**
 
 ```lm2
-db\sql\sqlite3\mutex_alloc(arg1 := input_arg1)
+db\sql\sqlite3\mutex_alloc(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4454,9 +4450,9 @@ db\sql\sqlite3\mutex_alloc(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_mutex *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_mutex` | — |
 
 ```c
 SQLITE_API void sqlite3_mutex_enter ( sqlite3_mutex * )
@@ -4466,10 +4462,10 @@ SQLITE_API void sqlite3_mutex_enter ( sqlite3_mutex * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_mutex_enter`](../db.lm2#L24930):**
 
 ```lm2
-db\sql\sqlite3\mutex_enter(arg1 := input_arg1)
+db\sql\sqlite3\mutex_enter(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4482,9 +4478,9 @@ db\sql\sqlite3\mutex_enter(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_mutex *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_mutex` | — |
 
 ```c
 SQLITE_API void sqlite3_mutex_free ( sqlite3_mutex * )
@@ -4494,10 +4490,10 @@ SQLITE_API void sqlite3_mutex_free ( sqlite3_mutex * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_mutex_free`](../db.lm2#L24936):**
 
 ```lm2
-db\sql\sqlite3\mutex_free(arg1 := input_arg1)
+db\sql\sqlite3\mutex_free(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4510,9 +4506,9 @@ db\sql\sqlite3\mutex_free(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_mutex *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_mutex` | — |
 
 ```c
 SQLITE_API int sqlite3_mutex_held ( sqlite3_mutex * )
@@ -4528,10 +4524,10 @@ SQLITE_API int sqlite3_mutex_held ( sqlite3_mutex * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_mutex_held`](../db.lm2#L24909):**
 
 ```lm2
-db\sql\sqlite3\mutex_held(arg1 := input_arg1)
+db\sql\sqlite3\mutex_held(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4544,9 +4540,9 @@ db\sql\sqlite3\mutex_held(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_mutex *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_mutex` | — |
 
 ```c
 SQLITE_API void sqlite3_mutex_leave ( sqlite3_mutex * )
@@ -4556,10 +4552,10 @@ SQLITE_API void sqlite3_mutex_leave ( sqlite3_mutex * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_mutex_leave`](../db.lm2#L24944):**
 
 ```lm2
-db\sql\sqlite3\mutex_leave(arg1 := input_arg1)
+db\sql\sqlite3\mutex_leave(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4572,9 +4568,9 @@ db\sql\sqlite3\mutex_leave(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_mutex *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_mutex` | — |
 
 ```c
 SQLITE_API int sqlite3_mutex_notheld ( sqlite3_mutex * )
@@ -4582,10 +4578,10 @@ SQLITE_API int sqlite3_mutex_notheld ( sqlite3_mutex * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_mutex_notheld`](../db.lm2#L24914):**
 
 ```lm2
-db\sql\sqlite3\mutex_notheld(arg1 := input_arg1)
+db\sql\sqlite3\mutex_notheld(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4600,9 +4596,9 @@ db\sql\sqlite3\mutex_notheld(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_mutex *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_mutex` | — |
 
 ```c
 SQLITE_API int sqlite3_mutex_try ( sqlite3_mutex * )
@@ -4612,10 +4608,10 @@ SQLITE_API int sqlite3_mutex_try ( sqlite3_mutex * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_mutex_try`](../db.lm2#L24921):**
 
 ```lm2
-db\sql\sqlite3\mutex_try(arg1 := input_arg1)
+db\sql\sqlite3\mutex_try(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4628,10 +4624,10 @@ db\sql\sqlite3\mutex_try(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pDb` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `pStmt` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
+| `pDb` | `@c.sqlite3` | — |
+| `pStmt` | `@c.sqlite3_stmt` | — |
 
 ```c
 SQLITE_API sqlite3_stmt * sqlite3_next_stmt ( sqlite3 * pDb , sqlite3_stmt * pStmt )
@@ -4646,10 +4642,10 @@ SQLITE_API sqlite3_stmt * sqlite3_next_stmt ( sqlite3 * pDb , sqlite3_stmt * pSt
 
 **Native result:** `sqlite3_stmt *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_next_stmt`](../db.lm2#L23500):**
 
 ```lm2
-db\sql\sqlite3\next_stmt(pDb := input_pDb; pStmt := input_pStmt)
+db\sql\sqlite3\next_stmt(input_pDb input_pStmt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4662,9 +4658,9 @@ db\sql\sqlite3\next_stmt(pDb := input_pDb; pStmt := input_pStmt)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStmt` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
+| `pStmt` | `@c.sqlite3_stmt` | — |
 
 ```c
 SQLITE_API const char * sqlite3_normalized_sql ( sqlite3_stmt * pStmt )
@@ -4674,10 +4670,10 @@ SQLITE_API const char * sqlite3_normalized_sql ( sqlite3_stmt * pStmt )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_normalized_sql`](../db.lm2#L25126):**
 
 ```lm2
-db\sql\sqlite3\normalized_sql(pStmt := input_pStmt)
+db\sql\sqlite3\normalized_sql(input_pStmt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4690,10 +4686,10 @@ db\sql\sqlite3\normalized_sql(pStmt := input_pStmt)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const char *` | Параметр исходного C-объявления. |
-| `ppDb` | `sqlite3 * *` | Параметр исходного C-объявления. |
+| `filename` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `ppDb` | `@@c.sqlite3` | — |
 
 ```c
 SQLITE_API int sqlite3_open ( const char * filename , sqlite3 * * ppDb )
@@ -4705,10 +4701,10 @@ SQLITE_API int sqlite3_open ( const char * filename , sqlite3 * * ppDb )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_open`](../db.lm2#L20998):**
 
 ```lm2
-db\sql\sqlite3\open(filename := input_filename; ppDb := input_ppDb)
+db\sql\sqlite3\open(input_filename input_ppDb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4721,10 +4717,10 @@ db\sql\sqlite3\open(filename := input_filename; ppDb := input_ppDb)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const void *` | Параметр исходного C-объявления. |
-| `ppDb` | `sqlite3 * *` | Параметр исходного C-объявления. |
+| `filename` | `c.lmx_base_sqlite3_readonly_void_428a846f61` | Имя файла database (UTF-16) |
+| `ppDb` | `@@c.sqlite3` | [out] SQLite db handle |
 
 ```c
 SQLITE_API int sqlite3_open16 ( const void * filename , sqlite3 * * ppDb )
@@ -4734,15 +4730,15 @@ SQLITE_API int sqlite3_open16 ( const void * filename , sqlite3 * * ppDb )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_open16`](../db.lm2#L21027):**
 
 ```lm2
-db\sql\sqlite3\open16(filename := input_filename; ppDb := input_ppDb)
+db\sql\sqlite3\open16(input_filename input_ppDb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.c:192121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192121) · [sqlite3.h:4032](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4032)
+Источник: [sqlite3.c:192121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192121) · [sqlite3.h:4032](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4032) · [sqlite3.c:4354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4354) · [sqlite3.c:4355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4355)
 
 
 <a id="method-capi_bfa0ea99e1c243fe"></a>
@@ -4750,12 +4746,12 @@ db\sql\sqlite3\open16(filename := input_filename; ppDb := input_ppDb)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const char *` | Параметр исходного C-объявления. |
-| `ppDb` | `sqlite3 * *` | Параметр исходного C-объявления. |
-| `flags` | `int` | Параметр исходного C-объявления. |
-| `zVfs` | `const char *` | Параметр исходного C-объявления. |
+| `filename` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | Имя файла database (UTF-8) |
+| `ppDb` | `@@c.sqlite3` | [out] SQLite db handle |
+| `flags` | `int` | Flags |
+| `zVfs` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | Имя используемого VFS module |
 
 ```c
 SQLITE_API int sqlite3_open_v2 ( const char * filename , sqlite3 * * ppDb , int flags , const char * zVfs )
@@ -4763,17 +4759,15 @@ SQLITE_API int sqlite3_open_v2 ( const char * filename , sqlite3 * * ppDb , int 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_open_v2`](../db.lm2#L21014):**
 
 ```lm2
-db\sql\sqlite3\open_v2(filename := input_filename; ppDb := input_ppDb; flags := input_flags; zVfs := input_zVfs)
+db\sql\sqlite3\open_v2(input_filename input_ppDb input_flags input_zVfs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:4036](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4036)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [sqlite3.h:4036](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4036) · [sqlite3.c:4358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4358) · [sqlite3.c:4360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4360) · [sqlite3.c:4359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4359) · [sqlite3.c:4361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4361)
 
 
 <a id="method-capi_ce974760397ae970"></a>
@@ -4791,7 +4785,7 @@ SQLITE_API int sqlite3_os_end ( void )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_os_end`](../db.lm2#L24465):**
 
 ```lm2
 db\sql\sqlite3\os_end()
@@ -4815,7 +4809,7 @@ SQLITE_API int sqlite3_os_init ( void )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_os_init`](../db.lm2#L24470):**
 
 ```lm2
 db\sql\sqlite3\os_init()
@@ -4833,11 +4827,11 @@ db\sql\sqlite3\os_init()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `zFuncName` | `const char *` | Параметр исходного C-объявления. |
-| `nArg` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
+| `zFuncName` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `nArg` | `int` | — |
 
 ```c
 SQLITE_API int sqlite3_overload_function ( sqlite3 * , const char * zFuncName , int nArg )
@@ -4858,10 +4852,10 @@ SQLITE_API int sqlite3_overload_function ( sqlite3 * , const char * zFuncName , 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_overload_function`](../db.lm2#L21851):**
 
 ```lm2
-db\sql\sqlite3\overload_function(arg1 := input_arg1; zFuncName := input_zFuncName; nArg := input_nArg)
+db\sql\sqlite3\overload_function(input_arg1 input_zFuncName input_nArg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4874,13 +4868,13 @@ db\sql\sqlite3\overload_function(arg1 := input_arg1; zFuncName := input_zFuncNam
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `zSql` | `const char *` | Параметр исходного C-объявления. |
-| `nByte` | `int` | Параметр исходного C-объявления. |
-| `ppStmt` | `sqlite3_stmt * *` | Параметр исходного C-объявления. |
-| `pzTail` | `const char * *` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | Handle database. |
+| `zSql` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | SQL statement в UTF-8. |
+| `nByte` | `int` | Длина zSql в bytes. |
+| `ppStmt` | `@@c.sqlite3_stmt` | [out] Pointer на prepared statement |
+| `pzTail` | `c.lmx_base_sqlite3_readonly_char_9a9fab45b0` | [out] Конец разобранной string |
 
 ```c
 SQLITE_API int sqlite3_prepare ( sqlite3 * db , const char * zSql , int nByte , sqlite3_stmt * * ppStmt , const char * * pzTail )
@@ -4890,15 +4884,15 @@ SQLITE_API int sqlite3_prepare ( sqlite3 * db , const char * zSql , int nByte , 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_prepare`](../db.lm2#L21873):**
 
 ```lm2
-db\sql\sqlite3\prepare(db := input_db; zSql := input_zSql; nByte := input_nByte; ppStmt := input_ppStmt; pzTail := input_pzTail)
+db\sql\sqlite3\prepare(input_db input_zSql input_nByte input_ppStmt input_pzTail)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:4537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4537) · [sqlite3.h:4644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4644)
+Источник: [sqlite3.h:4537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4537) · [sqlite3.h:4644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4644) · [sqlite3.c:149377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L149377) · [sqlite3.c:149379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L149379) · [sqlite3.c:149380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L149380) · [sqlite3.c:149381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L149381) · [sqlite3.c:149378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L149378)
 
 
 <a id="method-capi_82c2148ebd0bdb9f"></a>
@@ -4906,13 +4900,13 @@ db\sql\sqlite3\prepare(db := input_db; zSql := input_zSql; nByte := input_nByte;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `zSql` | `const void *` | Параметр исходного C-объявления. |
-| `nByte` | `int` | Параметр исходного C-объявления. |
-| `ppStmt` | `sqlite3_stmt * *` | Параметр исходного C-объявления. |
-| `pzTail` | `const void * *` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | Handle database |
+| `zSql` | `c.lmx_base_sqlite3_readonly_void_428a846f61` | SQL statement в UTF-16 |
+| `nByte` | `int` | Максимальная длина zSql в bytes. |
+| `ppStmt` | `@@c.sqlite3_stmt` | [out] Handle statement |
+| `pzTail` | `c.lmx_base_sqlite3_readonly_void_930052d2ad` | [out] Pointer на неиспользованную часть zSql |
 
 ```c
 SQLITE_API int sqlite3_prepare16 ( sqlite3 * db , const void * zSql , int nByte , sqlite3_stmt * * ppStmt , const void * * pzTail )
@@ -4920,17 +4914,15 @@ SQLITE_API int sqlite3_prepare16 ( sqlite3 * db , const void * zSql , int nByte 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_prepare16`](../db.lm2#L22219):**
 
 ```lm2
-db\sql\sqlite3\prepare16(db := input_db; zSql := input_zSql; nByte := input_nByte; ppStmt := input_ppStmt; pzTail := input_pzTail)
+db\sql\sqlite3\prepare16(input_db input_zSql input_nByte input_ppStmt input_pzTail)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:4666](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4666)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [sqlite3.h:4666](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4666) · [sqlite3.c:4988](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4988) · [sqlite3.c:4990](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4990) · [sqlite3.c:4991](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4991) · [sqlite3.c:4992](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4992) · [sqlite3.c:4989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4989)
 
 
 <a id="method-capi_a0f38d1799dc3709"></a>
@@ -4938,13 +4930,13 @@ db\sql\sqlite3\prepare16(db := input_db; zSql := input_zSql; nByte := input_nByt
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `zSql` | `const void *` | Параметр исходного C-объявления. |
-| `nByte` | `int` | Параметр исходного C-объявления. |
-| `ppStmt` | `sqlite3_stmt * *` | Параметр исходного C-объявления. |
-| `pzTail` | `const void * *` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | Handle database |
+| `zSql` | `c.lmx_base_sqlite3_readonly_void_428a846f61` | SQL statement в UTF-16 |
+| `nByte` | `int` | Максимальная длина zSql в bytes. |
+| `ppStmt` | `@@c.sqlite3_stmt` | [out] Handle statement |
+| `pzTail` | `c.lmx_base_sqlite3_readonly_void_930052d2ad` | [out] Pointer на неиспользованную часть zSql |
 
 ```c
 SQLITE_API int sqlite3_prepare16_v2 ( sqlite3 * db , const void * zSql , int nByte , sqlite3_stmt * * ppStmt , const void * * pzTail )
@@ -4952,17 +4944,15 @@ SQLITE_API int sqlite3_prepare16_v2 ( sqlite3 * db , const void * zSql , int nBy
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_prepare16_v2`](../db.lm2#L22228):**
 
 ```lm2
-db\sql\sqlite3\prepare16_v2(db := input_db; zSql := input_zSql; nByte := input_nByte; ppStmt := input_ppStmt; pzTail := input_pzTail)
+db\sql\sqlite3\prepare16_v2(input_db input_zSql input_nByte input_ppStmt input_pzTail)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:4673](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4673)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [sqlite3.h:4673](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4673) · [sqlite3.c:4995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4995) · [sqlite3.c:4997](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4997) · [sqlite3.c:4998](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4998) · [sqlite3.c:4999](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4999) · [sqlite3.c:4996](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4996)
 
 
 <a id="method-capi_504403d036672ca8"></a>
@@ -4970,14 +4960,14 @@ db\sql\sqlite3\prepare16_v2(db := input_db; zSql := input_zSql; nByte := input_n
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `zSql` | `const void *` | Параметр исходного C-объявления. |
-| `nByte` | `int` | Параметр исходного C-объявления. |
-| `prepFlags` | `unsigned int` | Параметр исходного C-объявления. |
-| `ppStmt` | `sqlite3_stmt * *` | Параметр исходного C-объявления. |
-| `pzTail` | `const void * *` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | Handle database |
+| `zSql` | `c.lmx_base_sqlite3_readonly_void_428a846f61` | SQL statement в UTF-16 |
+| `nByte` | `int` | Максимальная длина zSql в bytes. |
+| `prepFlags` | `unsigned` | Zero или больше flags SQLITE_PREPARE_ |
+| `ppStmt` | `@@c.sqlite3_stmt` | [out] Handle statement |
+| `pzTail` | `c.lmx_base_sqlite3_readonly_void_930052d2ad` | [out] Pointer на неиспользованную часть zSql |
 
 ```c
 SQLITE_API int sqlite3_prepare16_v3 ( sqlite3 * db , const void * zSql , int nByte , unsigned int prepFlags , sqlite3_stmt * * ppStmt , const void * * pzTail )
@@ -4985,17 +4975,15 @@ SQLITE_API int sqlite3_prepare16_v3 ( sqlite3 * db , const void * zSql , int nBy
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_prepare16_v3`](../db.lm2#L22248):**
 
 ```lm2
-db\sql\sqlite3\prepare16_v3(db := input_db; zSql := input_zSql; nByte := input_nByte; prepFlags := input_prepFlags; ppStmt := input_ppStmt; pzTail := input_pzTail)
+db\sql\sqlite3\prepare16_v3(input_db input_zSql input_nByte input_prepFlags input_ppStmt input_pzTail)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:4680](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4680)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [sqlite3.h:4680](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4680) · [sqlite3.c:5002](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L5002) · [sqlite3.c:5004](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L5004) · [sqlite3.c:5006](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L5006) · [sqlite3.c:5005](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L5005) · [sqlite3.c:5007](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L5007) · [sqlite3.c:5003](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L5003)
 
 
 <a id="method-capi_21c8419b9f214b37"></a>
@@ -5003,13 +4991,13 @@ db\sql\sqlite3\prepare16_v3(db := input_db; zSql := input_zSql; nByte := input_n
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `zSql` | `const char *` | Параметр исходного C-объявления. |
-| `nByte` | `int` | Параметр исходного C-объявления. |
-| `ppStmt` | `sqlite3_stmt * *` | Параметр исходного C-объявления. |
-| `pzTail` | `const char * *` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | Handle database |
+| `zSql` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | SQL statement в UTF-8 |
+| `nByte` | `int` | Максимальная длина zSql в bytes. |
+| `ppStmt` | `@@c.sqlite3_stmt` | [out] Handle statement |
+| `pzTail` | `c.lmx_base_sqlite3_readonly_char_9a9fab45b0` | [out] Pointer на неиспользованную часть zSql |
 
 ```c
 SQLITE_API int sqlite3_prepare_v2 ( sqlite3 * db , const char * zSql , int nByte , sqlite3_stmt * * ppStmt , const char * * pzTail )
@@ -5017,17 +5005,15 @@ SQLITE_API int sqlite3_prepare_v2 ( sqlite3 * db , const char * zSql , int nByte
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_prepare_v2`](../db.lm2#L21882):**
 
 ```lm2
-db\sql\sqlite3\prepare_v2(db := input_db; zSql := input_zSql; nByte := input_nByte; ppStmt := input_ppStmt; pzTail := input_pzTail)
+db\sql\sqlite3\prepare_v2(input_db input_zSql input_nByte input_ppStmt input_pzTail)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:4651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4651)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [sqlite3.h:4651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4651) · [sqlite3.c:4973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4973) · [sqlite3.c:4975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4975) · [sqlite3.c:4976](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4976) · [sqlite3.c:4977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4977) · [sqlite3.c:4974](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4974)
 
 
 <a id="method-capi_807b9b2c6ae18481"></a>
@@ -5035,14 +5021,14 @@ db\sql\sqlite3\prepare_v2(db := input_db; zSql := input_zSql; nByte := input_nBy
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `zSql` | `const char *` | Параметр исходного C-объявления. |
-| `nByte` | `int` | Параметр исходного C-объявления. |
-| `prepFlags` | `unsigned int` | Параметр исходного C-объявления. |
-| `ppStmt` | `sqlite3_stmt * *` | Параметр исходного C-объявления. |
-| `pzTail` | `const char * *` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | Handle database |
+| `zSql` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | SQL statement в UTF-8 |
+| `nByte` | `int` | Максимальная длина zSql в bytes. |
+| `prepFlags` | `unsigned` | Zero или больше flags SQLITE_PREPARE_ |
+| `ppStmt` | `@@c.sqlite3_stmt` | [out] Handle statement |
+| `pzTail` | `c.lmx_base_sqlite3_readonly_char_9a9fab45b0` | [out] Pointer на неиспользованную часть zSql |
 
 ```c
 SQLITE_API int sqlite3_prepare_v3 ( sqlite3 * db , const char * zSql , int nByte , unsigned int prepFlags , sqlite3_stmt * * ppStmt , const char * * pzTail )
@@ -5050,17 +5036,15 @@ SQLITE_API int sqlite3_prepare_v3 ( sqlite3 * db , const char * zSql , int nByte
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_prepare_v3`](../db.lm2#L22005):**
 
 ```lm2
-db\sql\sqlite3\prepare_v3(db := input_db; zSql := input_zSql; nByte := input_nByte; prepFlags := input_prepFlags; ppStmt := input_ppStmt; pzTail := input_pzTail)
+db\sql\sqlite3\prepare_v3(input_db input_zSql input_nByte input_prepFlags input_ppStmt input_pzTail)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:4658](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4658)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [sqlite3.h:4658](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4658) · [sqlite3.c:4980](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4980) · [sqlite3.c:4982](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4982) · [sqlite3.c:4984](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4984) · [sqlite3.c:4983](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4983) · [sqlite3.c:4985](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4985) · [sqlite3.c:4981](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4981)
 
 
 <a id="method-capi_ddfbf9f3d5b9cbc2"></a>
@@ -5068,9 +5052,9 @@ db\sql\sqlite3\prepare_v3(db := input_db; zSql := input_zSql; nByte := input_nBy
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
 
 ```c
 SQLITE_API int sqlite3_preupdate_blobwrite ( sqlite3 * )
@@ -5080,10 +5064,10 @@ SQLITE_API int sqlite3_preupdate_blobwrite ( sqlite3 * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_preupdate_blobwrite`](../db.lm2#L24636):**
 
 ```lm2
-db\sql\sqlite3\preupdate_blobwrite(arg1 := input_arg1)
+db\sql\sqlite3\preupdate_blobwrite(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5096,9 +5080,9 @@ db\sql\sqlite3\preupdate_blobwrite(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
 
 ```c
 SQLITE_API int sqlite3_preupdate_count ( sqlite3 * )
@@ -5108,10 +5092,10 @@ SQLITE_API int sqlite3_preupdate_count ( sqlite3 * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_preupdate_count`](../db.lm2#L24643):**
 
 ```lm2
-db\sql\sqlite3\preupdate_count(arg1 := input_arg1)
+db\sql\sqlite3\preupdate_count(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5124,9 +5108,9 @@ db\sql\sqlite3\preupdate_count(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
 
 ```c
 SQLITE_API int sqlite3_preupdate_depth ( sqlite3 * )
@@ -5136,10 +5120,10 @@ SQLITE_API int sqlite3_preupdate_depth ( sqlite3 * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_preupdate_depth`](../db.lm2#L24652):**
 
 ```lm2
-db\sql\sqlite3\preupdate_depth(arg1 := input_arg1)
+db\sql\sqlite3\preupdate_depth(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5152,11 +5136,11 @@ db\sql\sqlite3\preupdate_depth(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `xPreUpdate` | `void ( * ) ( void * pCtx , sqlite3 * db , int op , char const * zDb , char const * zName , sqlite3_int64 iKey1 , sqlite3_int64 iKey2 )` | Параметр исходного C-объявления. |
-| `arg3` | `void *` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | — |
+| `xPreUpdate` | `c.lmx_base_sqlite3_void_void_pCtx_sqlite3_db_int_op_char_readonly_z_c3e62bc87b` | — |
+| `arg3` | `@` | — |
 
 ```c
 SQLITE_API void * sqlite3_preupdate_hook ( sqlite3 * db , void ( * xPreUpdate ) ( void * pCtx , sqlite3 * db , int op , char const * zDb , char const * zName , sqlite3_int64 iKey1 , sqlite3_int64 iKey2 ) , void * )
@@ -5166,10 +5150,10 @@ SQLITE_API void * sqlite3_preupdate_hook ( sqlite3 * db , void ( * xPreUpdate ) 
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_preupdate_hook`](../db.lm2#L22380):**
 
 ```lm2
-db\sql\sqlite3\preupdate_hook(db := input_db; xPreUpdate := input_xPreUpdate; arg3 := input_arg3)
+db\sql\sqlite3\preupdate_hook(input_db input_xPreUpdate input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5182,11 +5166,11 @@ db\sql\sqlite3\preupdate_hook(db := input_db; xPreUpdate := input_xPreUpdate; ar
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
-| `arg3` | `sqlite3_value * *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
+| `arg2` | `int` | — |
+| `arg3` | `@@c.sqlite3_value` | — |
 
 ```c
 SQLITE_API int sqlite3_preupdate_new ( sqlite3 * , int , sqlite3_value * * )
@@ -5196,10 +5180,10 @@ SQLITE_API int sqlite3_preupdate_new ( sqlite3 * , int , sqlite3_value * * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_preupdate_new`](../db.lm2#L23383):**
 
 ```lm2
-db\sql\sqlite3\preupdate_new(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+db\sql\sqlite3\preupdate_new(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5212,11 +5196,11 @@ db\sql\sqlite3\preupdate_new(arg1 := input_arg1; arg2 := input_arg2; arg3 := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
-| `arg3` | `sqlite3_value * *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
+| `arg2` | `int` | — |
+| `arg3` | `@@c.sqlite3_value` | — |
 
 ```c
 SQLITE_API int sqlite3_preupdate_old ( sqlite3 * , int , sqlite3_value * * )
@@ -5226,10 +5210,10 @@ SQLITE_API int sqlite3_preupdate_old ( sqlite3 * , int , sqlite3_value * * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_preupdate_old`](../db.lm2#L23392):**
 
 ```lm2
-db\sql\sqlite3\preupdate_old(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+db\sql\sqlite3\preupdate_old(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5242,11 +5226,11 @@ db\sql\sqlite3\preupdate_old(arg1 := input_arg1; arg2 := input_arg2; arg3 := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `xProfile` | `void ( * ) ( void * , const char * , sqlite3_uint64 )` | Параметр исходного C-объявления. |
-| `arg3` | `void *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
+| `xProfile` | `c.lmx_base_sqlite3_void_void_readonly_char_sqlite3_uint64_69cb298742` | — |
+| `arg3` | `@` | — |
 
 ```c
 SQLITE_API SQLITE_DEPRECATED void * sqlite3_profile ( sqlite3 * , void ( * xProfile ) ( void * , const char * , sqlite3_uint64 ) , void * )
@@ -5254,10 +5238,10 @@ SQLITE_API SQLITE_DEPRECATED void * sqlite3_profile ( sqlite3 * , void ( * xProf
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_profile`](../db.lm2#L22412):**
 
 ```lm2
-db\sql\sqlite3\profile(arg1 := input_arg1; xProfile := input_xProfile; arg3 := input_arg3)
+db\sql\sqlite3\profile(input_arg1 input_xProfile input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5272,12 +5256,12 @@ db\sql\sqlite3\profile(arg1 := input_arg1; xProfile := input_xProfile; arg3 := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
-| `arg3` | `int ( * ) ( void * )` | Параметр исходного C-объявления. |
-| `arg4` | `void *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
+| `arg2` | `int` | — |
+| `arg3` | `c.lmx_base_sqlite3_int_void_5e0d76229c` | — |
+| `arg4` | `@` | — |
 
 ```c
 SQLITE_API void sqlite3_progress_handler ( sqlite3 * , int , int ( * ) ( void * ) , void * )
@@ -5291,10 +5275,10 @@ SQLITE_API void sqlite3_progress_handler ( sqlite3 * , int , int ( * ) ( void * 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_progress_handler`](../db.lm2#L23200):**
 
 ```lm2
-db\sql\sqlite3\progress_handler(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+db\sql\sqlite3\progress_handler(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5307,10 +5291,10 @@ db\sql\sqlite3\progress_handler(arg1 := input_arg1; arg2 := input_arg2; arg3 := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `N` | `int` | Параметр исходного C-объявления. |
-| `P` | `void *` | Параметр исходного C-объявления. |
+| `N` | `int` | — |
+| `P` | `@` | — |
 
 ```c
 SQLITE_API void sqlite3_randomness ( int N , void * P )
@@ -5322,10 +5306,10 @@ SQLITE_API void sqlite3_randomness ( int N , void * P )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_randomness`](../db.lm2#L21186):**
 
 ```lm2
-db\sql\sqlite3\randomness(N := input_N; P := input_P)
+db\sql\sqlite3\randomness(input_N input_P)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5338,10 +5322,10 @@ db\sql\sqlite3\randomness(N := input_N; P := input_P)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `void *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@` | — |
+| `arg2` | `int` | — |
 
 ```c
 SQLITE_API void * sqlite3_realloc ( void * , int )
@@ -5351,10 +5335,10 @@ SQLITE_API void * sqlite3_realloc ( void * , int )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_realloc`](../db.lm2#L21307):**
 
 ```lm2
-db\sql\sqlite3\realloc(arg1 := input_arg1; arg2 := input_arg2)
+db\sql\sqlite3\realloc(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5367,10 +5351,10 @@ db\sql\sqlite3\realloc(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `void *` | Параметр исходного C-объявления. |
-| `arg2` | `sqlite3_uint64` | Параметр исходного C-объявления. |
+| `arg1` | `@` | — |
+| `arg2` | `c.sqlite3_uint64` | — |
 
 ```c
 SQLITE_API void * sqlite3_realloc64 ( void * , sqlite3_uint64 )
@@ -5378,10 +5362,10 @@ SQLITE_API void * sqlite3_realloc64 ( void * , sqlite3_uint64 )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_realloc64`](../db.lm2#L21293):**
 
 ```lm2
-db\sql\sqlite3\realloc64(arg1 := input_arg1; arg2 := input_arg2)
+db\sql\sqlite3\realloc64(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5396,9 +5380,9 @@ db\sql\sqlite3\realloc64(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `int` | — |
 
 ```c
 SQLITE_API int sqlite3_release_memory ( int )
@@ -5412,10 +5396,10 @@ SQLITE_API int sqlite3_release_memory ( int )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_release_memory`](../db.lm2#L20811):**
 
 ```lm2
-db\sql\sqlite3\release_memory(arg1 := input_arg1)
+db\sql\sqlite3\release_memory(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5428,9 +5412,9 @@ db\sql\sqlite3\release_memory(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStmt` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
+| `pStmt` | `@c.sqlite3_stmt` | — |
 
 ```c
 SQLITE_API int sqlite3_reset ( sqlite3_stmt * pStmt )
@@ -5447,10 +5431,10 @@ SQLITE_API int sqlite3_reset ( sqlite3_stmt * pStmt )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_reset`](../db.lm2#L25174):**
 
 ```lm2
-db\sql\sqlite3\reset(pStmt := input_pStmt)
+db\sql\sqlite3\reset(input_pStmt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5475,7 +5459,7 @@ SQLITE_API void sqlite3_reset_auto_extension ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_reset_auto_extension`](../db.lm2#L24497):**
 
 ```lm2
 db\sql\sqlite3\reset_auto_extension()
@@ -5491,12 +5475,12 @@ db\sql\sqlite3\reset_auto_extension()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const void *` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
-| `arg4` | `void ( * ) ( void * )` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_context` | — |
+| `arg2` | `c.lmx_base_sqlite3_readonly_void_428a846f61` | — |
+| `arg3` | `int` | — |
+| `arg4` | `c.lmx_base_sqlite3_void_void_b555a50139` | — |
 
 ```c
 SQLITE_API void sqlite3_result_blob ( sqlite3_context * , const void * , int , void ( * ) ( void * ) )
@@ -5506,10 +5490,10 @@ SQLITE_API void sqlite3_result_blob ( sqlite3_context * , const void * , int , v
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_result_blob`](../db.lm2#L22838):**
 
 ```lm2
-db\sql\sqlite3\result_blob(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+db\sql\sqlite3\result_blob(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5522,12 +5506,12 @@ db\sql\sqlite3\result_blob(arg1 := input_arg1; arg2 := input_arg2; arg3 := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const void *` | Параметр исходного C-объявления. |
-| `arg3` | `sqlite3_uint64` | Параметр исходного C-объявления. |
-| `arg4` | `void ( * ) ( void * )` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_context` | — |
+| `arg2` | `c.lmx_base_sqlite3_readonly_void_428a846f61` | — |
+| `arg3` | `c.sqlite3_uint64` | — |
+| `arg4` | `c.lmx_base_sqlite3_void_void_b555a50139` | — |
 
 ```c
 SQLITE_API void sqlite3_result_blob64 ( sqlite3_context * , const void * , sqlite3_uint64 , void ( * ) ( void * ) )
@@ -5535,10 +5519,10 @@ SQLITE_API void sqlite3_result_blob64 ( sqlite3_context * , const void * , sqlit
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_result_blob64`](../db.lm2#L22877):**
 
 ```lm2
-db\sql\sqlite3\result_blob64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+db\sql\sqlite3\result_blob64(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5553,10 +5537,10 @@ db\sql\sqlite3\result_blob64(arg1 := input_arg1; arg2 := input_arg2; arg3 := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_context *` | Параметр исходного C-объявления. |
-| `arg2` | `double` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_context` | — |
+| `arg2` | `double` | — |
 
 ```c
 SQLITE_API void sqlite3_result_double ( sqlite3_context * , double )
@@ -5564,10 +5548,10 @@ SQLITE_API void sqlite3_result_double ( sqlite3_context * , double )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_result_double`](../db.lm2#L22924):**
 
 ```lm2
-db\sql\sqlite3\result_double(arg1 := input_arg1; arg2 := input_arg2)
+db\sql\sqlite3\result_double(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5582,11 +5566,11 @@ db\sql\sqlite3\result_double(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_context` | — |
+| `arg2` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `arg3` | `int` | — |
 
 ```c
 SQLITE_API void sqlite3_result_error ( sqlite3_context * , const char * , int )
@@ -5594,10 +5578,10 @@ SQLITE_API void sqlite3_result_error ( sqlite3_context * , const char * , int )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_result_error`](../db.lm2#L22819):**
 
 ```lm2
-db\sql\sqlite3\result_error(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+db\sql\sqlite3\result_error(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5612,11 +5596,11 @@ db\sql\sqlite3\result_error(arg1 := input_arg1; arg2 := input_arg2; arg3 := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const void *` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_context` | — |
+| `arg2` | `c.lmx_base_sqlite3_readonly_void_428a846f61` | — |
+| `arg3` | `int` | — |
 
 ```c
 SQLITE_API void sqlite3_result_error16 ( sqlite3_context * , const void * , int )
@@ -5624,10 +5608,10 @@ SQLITE_API void sqlite3_result_error16 ( sqlite3_context * , const void * , int 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_result_error16`](../db.lm2#L22890):**
 
 ```lm2
-db\sql\sqlite3\result_error16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+db\sql\sqlite3\result_error16(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5642,10 +5626,10 @@ db\sql\sqlite3\result_error16(arg1 := input_arg1; arg2 := input_arg2; arg3 := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_context *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_context` | — |
+| `arg2` | `int` | — |
 
 ```c
 SQLITE_API void sqlite3_result_error_code ( sqlite3_context * , int )
@@ -5653,10 +5637,10 @@ SQLITE_API void sqlite3_result_error_code ( sqlite3_context * , int )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_result_error_code`](../db.lm2#L22950):**
 
 ```lm2
-db\sql\sqlite3\result_error_code(arg1 := input_arg1; arg2 := input_arg2)
+db\sql\sqlite3\result_error_code(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5671,9 +5655,9 @@ db\sql\sqlite3\result_error_code(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_context *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_context` | — |
 
 ```c
 SQLITE_API void sqlite3_result_error_nomem ( sqlite3_context * )
@@ -5683,10 +5667,10 @@ SQLITE_API void sqlite3_result_error_nomem ( sqlite3_context * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_result_error_nomem`](../db.lm2#L24872):**
 
 ```lm2
-db\sql\sqlite3\result_error_nomem(arg1 := input_arg1)
+db\sql\sqlite3\result_error_nomem(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5699,9 +5683,9 @@ db\sql\sqlite3\result_error_nomem(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_context *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_context` | — |
 
 ```c
 SQLITE_API void sqlite3_result_error_toobig ( sqlite3_context * )
@@ -5711,10 +5695,10 @@ SQLITE_API void sqlite3_result_error_toobig ( sqlite3_context * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_result_error_toobig`](../db.lm2#L24878):**
 
 ```lm2
-db\sql\sqlite3\result_error_toobig(arg1 := input_arg1)
+db\sql\sqlite3\result_error_toobig(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5727,10 +5711,10 @@ db\sql\sqlite3\result_error_toobig(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_context *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_context` | — |
+| `arg2` | `int` | — |
 
 ```c
 SQLITE_API void sqlite3_result_int ( sqlite3_context * , int )
@@ -5738,10 +5722,10 @@ SQLITE_API void sqlite3_result_int ( sqlite3_context * , int )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_result_int`](../db.lm2#L22956):**
 
 ```lm2
-db\sql\sqlite3\result_int(arg1 := input_arg1; arg2 := input_arg2)
+db\sql\sqlite3\result_int(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5756,10 +5740,10 @@ db\sql\sqlite3\result_int(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_context *` | Параметр исходного C-объявления. |
-| `arg2` | `sqlite3_int64` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_context` | — |
+| `arg2` | `c.sqlite3_int64` | — |
 
 ```c
 SQLITE_API void sqlite3_result_int64 ( sqlite3_context * , sqlite3_int64 )
@@ -5767,10 +5751,10 @@ SQLITE_API void sqlite3_result_int64 ( sqlite3_context * , sqlite3_int64 )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_result_int64`](../db.lm2#L22901):**
 
 ```lm2
-db\sql\sqlite3\result_int64(arg1 := input_arg1; arg2 := input_arg2)
+db\sql\sqlite3\result_int64(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5785,9 +5769,9 @@ db\sql\sqlite3\result_int64(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_context *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_context` | — |
 
 ```c
 SQLITE_API void sqlite3_result_null ( sqlite3_context * )
@@ -5795,10 +5779,10 @@ SQLITE_API void sqlite3_result_null ( sqlite3_context * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_result_null`](../db.lm2#L24883):**
 
 ```lm2
-db\sql\sqlite3\result_null(arg1 := input_arg1)
+db\sql\sqlite3\result_null(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5813,12 +5797,12 @@ db\sql\sqlite3\result_null(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_context *` | Параметр исходного C-объявления. |
-| `arg2` | `void *` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
-| `arg4` | `void ( * ) ( void * )` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_context` | — |
+| `arg2` | `@` | — |
+| `arg3` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `arg4` | `c.lmx_base_sqlite3_void_void_b555a50139` | — |
 
 ```c
 SQLITE_API void sqlite3_result_pointer ( sqlite3_context * , void * , const char * , void ( * ) ( void * ) )
@@ -5826,10 +5810,10 @@ SQLITE_API void sqlite3_result_pointer ( sqlite3_context * , void * , const char
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_result_pointer`](../db.lm2#L23015):**
 
 ```lm2
-db\sql\sqlite3\result_pointer(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+db\sql\sqlite3\result_pointer(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5844,11 +5828,11 @@ db\sql\sqlite3\result_pointer(arg1 := input_arg1; arg2 := input_arg2; arg3 := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_context *` | Параметр исходного C-объявления. |
-| `arg2` | `sqlite3_str *` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_context` | — |
+| `arg2` | `@c.sqlite3_str` | — |
+| `arg3` | `int` | — |
 
 ```c
 SQLITE_API void sqlite3_result_str ( sqlite3_context * , sqlite3_str * , int )
@@ -5878,10 +5862,10 @@ SQLITE_API void sqlite3_result_str ( sqlite3_context * , sqlite3_str * , int )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_result_str`](../db.lm2#L23031):**
 
 ```lm2
-db\sql\sqlite3\result_str(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+db\sql\sqlite3\result_str(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5894,10 +5878,10 @@ db\sql\sqlite3\result_str(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_context *` | Параметр исходного C-объявления. |
-| `arg2` | `unsigned int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_context` | — |
+| `arg2` | `unsigned` | — |
 
 ```c
 SQLITE_API void sqlite3_result_subtype ( sqlite3_context * , unsigned int )
@@ -5907,10 +5891,10 @@ SQLITE_API void sqlite3_result_subtype ( sqlite3_context * , unsigned int )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_result_subtype`](../db.lm2#L23056):**
 
 ```lm2
-db\sql\sqlite3\result_subtype(arg1 := input_arg1; arg2 := input_arg2)
+db\sql\sqlite3\result_subtype(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5923,12 +5907,12 @@ db\sql\sqlite3\result_subtype(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
-| `arg4` | `void ( * ) ( void * )` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_context` | — |
+| `arg2` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `arg3` | `int` | — |
+| `arg4` | `c.lmx_base_sqlite3_void_void_b555a50139` | — |
 
 ```c
 SQLITE_API void sqlite3_result_text ( sqlite3_context * , const char * , int , void ( * ) ( void * ) )
@@ -5936,10 +5920,10 @@ SQLITE_API void sqlite3_result_text ( sqlite3_context * , const char * , int , v
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_result_text`](../db.lm2#L22806):**
 
 ```lm2
-db\sql\sqlite3\result_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+db\sql\sqlite3\result_text(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5954,12 +5938,12 @@ db\sql\sqlite3\result_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const void *` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
-| `arg4` | `void ( * ) ( void * )` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_context` | — |
+| `arg2` | `c.lmx_base_sqlite3_readonly_void_428a846f61` | — |
+| `arg3` | `int` | — |
+| `arg4` | `c.lmx_base_sqlite3_void_void_b555a50139` | — |
 
 ```c
 SQLITE_API void sqlite3_result_text16 ( sqlite3_context * , const void * , int , void ( * ) ( void * ) )
@@ -5967,10 +5951,10 @@ SQLITE_API void sqlite3_result_text16 ( sqlite3_context * , const void * , int ,
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_result_text16`](../db.lm2#L22846):**
 
 ```lm2
-db\sql\sqlite3\result_text16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+db\sql\sqlite3\result_text16(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5985,12 +5969,12 @@ db\sql\sqlite3\result_text16(arg1 := input_arg1; arg2 := input_arg2; arg3 := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const void *` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
-| `arg4` | `void ( * ) ( void * )` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_context` | — |
+| `arg2` | `c.lmx_base_sqlite3_readonly_void_428a846f61` | — |
+| `arg3` | `int` | — |
+| `arg4` | `c.lmx_base_sqlite3_void_void_b555a50139` | — |
 
 ```c
 SQLITE_API void sqlite3_result_text16be ( sqlite3_context * , const void * , int , void ( * ) ( void * ) )
@@ -5998,10 +5982,10 @@ SQLITE_API void sqlite3_result_text16be ( sqlite3_context * , const void * , int
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_result_text16be`](../db.lm2#L22854):**
 
 ```lm2
-db\sql\sqlite3\result_text16be(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+db\sql\sqlite3\result_text16be(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6016,12 +6000,12 @@ db\sql\sqlite3\result_text16be(arg1 := input_arg1; arg2 := input_arg2; arg3 := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const void *` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
-| `arg4` | `void ( * ) ( void * )` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_context` | — |
+| `arg2` | `c.lmx_base_sqlite3_readonly_void_428a846f61` | — |
+| `arg3` | `int` | — |
+| `arg4` | `c.lmx_base_sqlite3_void_void_b555a50139` | — |
 
 ```c
 SQLITE_API void sqlite3_result_text16le ( sqlite3_context * , const void * , int , void ( * ) ( void * ) )
@@ -6029,10 +6013,10 @@ SQLITE_API void sqlite3_result_text16le ( sqlite3_context * , const void * , int
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_result_text16le`](../db.lm2#L22862):**
 
 ```lm2
-db\sql\sqlite3\result_text16le(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+db\sql\sqlite3\result_text16le(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6047,13 +6031,13 @@ db\sql\sqlite3\result_text16le(arg1 := input_arg1; arg2 := input_arg2; arg3 := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_context *` | Параметр исходного C-объявления. |
-| `z` | `const char *` | Параметр исходного C-объявления. |
-| `n` | `sqlite3_uint64` | Параметр исходного C-объявления. |
-| `arg4` | `void ( * ) ( void * )` | Параметр исходного C-объявления. |
-| `encoding` | `unsigned char` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_context` | — |
+| `z` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `n` | `c.sqlite3_uint64` | — |
+| `arg4` | `c.lmx_base_sqlite3_void_void_b555a50139` | — |
+| `encoding` | `c.lmx_base_sqlite3_unsigned_char_1bb8688fef` | — |
 
 ```c
 SQLITE_API void sqlite3_result_text64 ( sqlite3_context * , const char * z , sqlite3_uint64 n , void ( * ) ( void * ) , unsigned char encoding )
@@ -6061,10 +6045,10 @@ SQLITE_API void sqlite3_result_text64 ( sqlite3_context * , const char * z , sql
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_result_text64`](../db.lm2#L22791):**
 
 ```lm2
-db\sql\sqlite3\result_text64(arg1 := input_arg1; z := input_z; n := input_n; arg4 := input_arg4; encoding := input_encoding)
+db\sql\sqlite3\result_text64(input_arg1 input_z input_n input_arg4 input_encoding)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6079,10 +6063,10 @@ db\sql\sqlite3\result_text64(arg1 := input_arg1; z := input_z; n := input_n; arg
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_context *` | Параметр исходного C-объявления. |
-| `arg2` | `sqlite3_value *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_context` | — |
+| `arg2` | `@c.sqlite3_value` | — |
 
 ```c
 SQLITE_API void sqlite3_result_value ( sqlite3_context * , sqlite3_value * )
@@ -6090,10 +6074,10 @@ SQLITE_API void sqlite3_result_value ( sqlite3_context * , sqlite3_value * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_result_value`](../db.lm2#L23042):**
 
 ```lm2
-db\sql\sqlite3\result_value(arg1 := input_arg1; arg2 := input_arg2)
+db\sql\sqlite3\result_value(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6108,10 +6092,10 @@ db\sql\sqlite3\result_value(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_context *` | Параметр исходного C-объявления. |
-| `n` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_context` | — |
+| `n` | `int` | — |
 
 ```c
 SQLITE_API void sqlite3_result_zeroblob ( sqlite3_context * , int n )
@@ -6119,10 +6103,10 @@ SQLITE_API void sqlite3_result_zeroblob ( sqlite3_context * , int n )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_result_zeroblob`](../db.lm2#L22981):**
 
 ```lm2
-db\sql\sqlite3\result_zeroblob(arg1 := input_arg1; n := input_n)
+db\sql\sqlite3\result_zeroblob(input_arg1 input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6137,10 +6121,10 @@ db\sql\sqlite3\result_zeroblob(arg1 := input_arg1; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_context *` | Параметр исходного C-объявления. |
-| `n` | `sqlite3_uint64` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_context` | — |
+| `n` | `c.sqlite3_uint64` | — |
 
 ```c
 SQLITE_API int sqlite3_result_zeroblob64 ( sqlite3_context * , sqlite3_uint64 n )
@@ -6148,10 +6132,10 @@ SQLITE_API int sqlite3_result_zeroblob64 ( sqlite3_context * , sqlite3_uint64 n 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_result_zeroblob64`](../db.lm2#L22913):**
 
 ```lm2
-db\sql\sqlite3\result_zeroblob64(arg1 := input_arg1; n := input_n)
+db\sql\sqlite3\result_zeroblob64(input_arg1 input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6166,11 +6150,11 @@ db\sql\sqlite3\result_zeroblob64(arg1 := input_arg1; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `arg2` | `void ( * ) ( void * )` | Параметр исходного C-объявления. |
-| `arg3` | `void *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | Присоединить hook к этой database |
+| `arg2` | `c.lmx_base_sqlite3_void_void_b555a50139` | Callback function |
+| `arg3` | `@` | Аргумент функции |
 
 ```c
 SQLITE_API void * sqlite3_rollback_hook ( sqlite3 * , void ( * ) ( void * ) , void * )
@@ -6178,17 +6162,15 @@ SQLITE_API void * sqlite3_rollback_hook ( sqlite3 * , void ( * ) ( void * ) , vo
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_rollback_hook`](../db.lm2#L22343):**
 
 ```lm2
-db\sql\sqlite3\rollback_hook(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+db\sql\sqlite3\rollback_hook(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:7212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7212)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [sqlite3.h:7212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7212) · [sqlite3.c:190774](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190774) · [sqlite3.c:190775](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190775) · [sqlite3.c:190776](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190776)
 
 
 <a id="method-capi_e38ac8e358bae14f"></a>
@@ -6196,12 +6178,12 @@ db\sql\sqlite3\rollback_hook(arg1 := input_arg1; arg2 := input_arg2; arg3 := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `zGeom` | `const char *` | Параметр исходного C-объявления. |
-| `xGeom` | `int ( * ) ( sqlite3_rtree_geometry * , int , sqlite3_rtree_dbl * , int * )` | Параметр исходного C-объявления. |
-| `pContext` | `void *` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | — |
+| `zGeom` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `xGeom` | `c.lmx_base_sqlite3_int_sqlite3_rtree_geometry_int_sqlite3_rtree_dbl_ab49038e3a` | — |
+| `pContext` | `@` | — |
 
 ```c
 SQLITE_API int sqlite3_rtree_geometry_callback ( sqlite3 * db , const char * zGeom , int ( * xGeom ) ( sqlite3_rtree_geometry * , int , sqlite3_rtree_dbl * , int * ) , void * pContext )
@@ -6211,10 +6193,10 @@ SQLITE_API int sqlite3_rtree_geometry_callback ( sqlite3 * db , const char * zGe
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_rtree_geometry_callback`](../db.lm2#L21703):**
 
 ```lm2
-db\sql\sqlite3\rtree_geometry_callback(db := input_db; zGeom := input_zGeom; xGeom := input_xGeom; pContext := input_pContext)
+db\sql\sqlite3\rtree_geometry_callback(input_db input_zGeom input_xGeom input_pContext)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6227,13 +6209,13 @@ db\sql\sqlite3\rtree_geometry_callback(db := input_db; zGeom := input_zGeom; xGe
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `zQueryFunc` | `const char *` | Параметр исходного C-объявления. |
-| `xQueryFunc` | `int ( * ) ( sqlite3_rtree_query_info * )` | Параметр исходного C-объявления. |
-| `pContext` | `void *` | Параметр исходного C-объявления. |
-| `xDestructor` | `void ( * ) ( void * )` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | Зарегистрировать SQL function на этом connection |
+| `zQueryFunc` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | Имя новой SQL function |
+| `xQueryFunc` | `c.lmx_base_sqlite3_int_sqlite3_rtree_query_info_69287b5d81` | Callback |
+| `pContext` | `@` | Дополнительные данные, передаваемые callback |
+| `xDestructor` | `c.lmx_base_sqlite3_void_void_b555a50139` | Destructor для дополнительных данных |
 
 ```c
 SQLITE_API int sqlite3_rtree_query_callback ( sqlite3 * db , const char * zQueryFunc , int ( * xQueryFunc ) ( sqlite3_rtree_query_info * ) , void * pContext , void ( * xDestructor ) ( void * ) )
@@ -6243,15 +6225,15 @@ SQLITE_API int sqlite3_rtree_query_callback ( sqlite3 * db , const char * zQuery
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_rtree_query_callback`](../db.lm2#L21807):**
 
 ```lm2
-db\sql\sqlite3\rtree_query_callback(db := input_db; zQueryFunc := input_zQueryFunc; xQueryFunc := input_xQueryFunc; pContext := input_pContext; xDestructor := input_xDestructor)
+db\sql\sqlite3\rtree_query_callback(input_db input_zQueryFunc input_xQueryFunc input_pContext input_xDestructor)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:11529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11529) · [sqlite3.h:11535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11535)
+Источник: [sqlite3.h:11529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11529) · [sqlite3.h:11535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11535) · [sqlite3.c:226052](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L226052) · [sqlite3.c:226055](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L226055) · [sqlite3.c:226056](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L226056) · [sqlite3.c:226054](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L226054) · [sqlite3.c:226053](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L226053)
 
 
 <a id="method-capi_21963b4fe6f427d7"></a>
@@ -6259,12 +6241,12 @@ db\sql\sqlite3\rtree_query_callback(db := input_db; zQueryFunc := input_zQueryFu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `zSchema` | `const char *` | Параметр исходного C-объявления. |
-| `piSize` | `sqlite3_int64 *` | Параметр исходного C-объявления. |
-| `mFlags` | `unsigned int` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | Database connection |
+| `zSchema` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | Какую DB сериализовать, например "main", "temp", ... |
+| `piSize` | `@c.sqlite3_int64` | Здесь записывается размер DB, если не NULL |
+| `mFlags` | `unsigned` | Zero или больше flags SQLITE_SERIALIZE_* |
 
 ```c
 SQLITE_API unsigned char * sqlite3_serialize ( sqlite3 * db , const char * zSchema , sqlite3_int64 * piSize , unsigned int mFlags )
@@ -6274,15 +6256,15 @@ SQLITE_API unsigned char * sqlite3_serialize ( sqlite3 * db , const char * zSche
 
 **Native result:** `unsigned char *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_serialize`](../db.lm2#L22141):**
 
 ```lm2
-db\sql\sqlite3\serialize(db := input_db; zSchema := input_zSchema; piSize := input_piSize; mFlags := input_mFlags)
+db\sql\sqlite3\serialize(input_db input_zSchema input_piSize input_mFlags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:11218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11218) · [sqlite3.h:11262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11262)
+Источник: [sqlite3.h:11218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11218) · [sqlite3.h:11262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11262) · [sqlite3.c:11584](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11584) · [sqlite3.c:11587](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11587) · [sqlite3.c:11586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11586) · [sqlite3.c:11585](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11585)
 
 
 <a id="method-capi_a63dd1bfb65d2ed0"></a>
@@ -6290,11 +6272,11 @@ db\sql\sqlite3\serialize(db := input_db; zSchema := input_zSchema; piSize := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `xAuth` | `int ( * ) ( void * , int , const char * , const char * , const char * , const char * )` | Параметр исходного C-объявления. |
-| `pUserData` | `void *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
+| `xAuth` | `c.lmx_base_sqlite3_int_void_int_readonly_char_readonly_char_readonl_a7cad05d9b` | — |
+| `pUserData` | `@` | — |
 
 ```c
 SQLITE_API int sqlite3_set_authorizer ( sqlite3 * , int ( * xAuth ) ( void * , int , const char * , const char * , const char * , const char * ) , void * pUserData )
@@ -6348,10 +6330,10 @@ SQLITE_API int sqlite3_set_authorizer ( sqlite3 * , int ( * xAuth ) ( void * , i
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_set_authorizer`](../db.lm2#L21428):**
 
 ```lm2
-db\sql\sqlite3\set_authorizer(arg1 := input_arg1; xAuth := input_xAuth; pUserData := input_pUserData)
+db\sql\sqlite3\set_authorizer(input_arg1 input_xAuth input_pUserData)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6364,12 +6346,12 @@ db\sql\sqlite3\set_authorizer(arg1 := input_arg1; xAuth := input_xAuth; pUserDat
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_context *` | Параметр исходного C-объявления. |
-| `N` | `int` | Параметр исходного C-объявления. |
-| `arg3` | `void *` | Параметр исходного C-объявления. |
-| `arg4` | `void ( * ) ( void * )` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_context` | — |
+| `N` | `int` | — |
+| `arg3` | `@` | — |
+| `arg4` | `c.lmx_base_sqlite3_void_void_b555a50139` | — |
 
 ```c
 SQLITE_API void sqlite3_set_auxdata ( sqlite3_context * , int N , void * , void ( * ) ( void * ) )
@@ -6379,10 +6361,10 @@ SQLITE_API void sqlite3_set_auxdata ( sqlite3_context * , int N , void * , void 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_set_auxdata`](../db.lm2#L23000):**
 
 ```lm2
-db\sql\sqlite3\set_auxdata(arg1 := input_arg1; N := input_N; arg3 := input_arg3; arg4 := input_arg4)
+db\sql\sqlite3\set_auxdata(input_arg1 input_N input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6395,12 +6377,12 @@ db\sql\sqlite3\set_auxdata(arg1 := input_arg1; N := input_N; arg3 := input_arg3;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `void *` | Параметр исходного C-объявления. |
-| `arg4` | `void ( * ) ( void * )` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | Присоединить client data к этому connection |
+| `arg2` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | Имя client data |
+| `arg3` | `@` | Сами client data |
+| `arg4` | `c.lmx_base_sqlite3_void_void_b555a50139` | Destructor |
 
 ```c
 SQLITE_API int sqlite3_set_clientdata ( sqlite3 * , const char * , void * , void ( * ) ( void * ) )
@@ -6408,17 +6390,15 @@ SQLITE_API int sqlite3_set_clientdata ( sqlite3 * , const char * , void * , void
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_set_clientdata`](../db.lm2#L22085):**
 
 ```lm2
-db\sql\sqlite3\set_clientdata(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+db\sql\sqlite3\set_clientdata(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:6461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6461)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [sqlite3.h:6461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6461) · [sqlite3.c:192296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192296) · [sqlite3.c:192297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192297) · [sqlite3.c:192298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192298) · [sqlite3.c:192299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192299)
 
 
 <a id="method-capi_203900cc7807ae42"></a>
@@ -6426,11 +6406,11 @@ db\sql\sqlite3\set_clientdata(arg1 := input_arg1; arg2 := input_arg2; arg3 := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `errcode` | `int` | Параметр исходного C-объявления. |
-| `zErrMsg` | `const char *` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | — |
+| `errcode` | `int` | — |
+| `zErrMsg` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
 
 ```c
 SQLITE_API int sqlite3_set_errmsg ( sqlite3 * db , int errcode , const char * zErrMsg )
@@ -6446,10 +6426,10 @@ SQLITE_API int sqlite3_set_errmsg ( sqlite3 * db , int errcode , const char * zE
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_set_errmsg`](../db.lm2#L23218):**
 
 ```lm2
-db\sql\sqlite3\set_errmsg(db := input_db; errcode := input_errcode; zErrMsg := input_zErrMsg)
+db\sql\sqlite3\set_errmsg(input_db input_errcode input_zErrMsg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6462,10 +6442,10 @@ db\sql\sqlite3\set_errmsg(db := input_db; errcode := input_errcode; zErrMsg := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `arg2` | `sqlite3_int64` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
+| `arg2` | `c.sqlite3_int64` | — |
 
 ```c
 SQLITE_API void sqlite3_set_last_insert_rowid ( sqlite3 * , sqlite3_int64 )
@@ -6477,10 +6457,10 @@ SQLITE_API void sqlite3_set_last_insert_rowid ( sqlite3 * , sqlite3_int64 )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_set_last_insert_rowid`](../db.lm2#L22426):**
 
 ```lm2
-db\sql\sqlite3\set_last_insert_rowid(arg1 := input_arg1; arg2 := input_arg2)
+db\sql\sqlite3\set_last_insert_rowid(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6493,11 +6473,11 @@ db\sql\sqlite3\set_last_insert_rowid(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `ms` | `int` | Параметр исходного C-объявления. |
-| `flags` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
+| `ms` | `int` | — |
+| `flags` | `int` | — |
 
 ```c
 SQLITE_API int sqlite3_setlk_timeout ( sqlite3 * , int ms , int flags )
@@ -6509,10 +6489,10 @@ SQLITE_API int sqlite3_setlk_timeout ( sqlite3 * , int ms , int flags )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_setlk_timeout`](../db.lm2#L23252):**
 
 ```lm2
-db\sql\sqlite3\setlk_timeout(arg1 := input_arg1; ms := input_ms; flags := input_flags)
+db\sql\sqlite3\setlk_timeout(input_arg1 input_ms input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6535,7 +6515,7 @@ SQLITE_API int sqlite3_shutdown ( void )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_shutdown`](../db.lm2#L24479):**
 
 ```lm2
 db\sql\sqlite3\shutdown()
@@ -6551,9 +6531,9 @@ db\sql\sqlite3\shutdown()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `int` | — |
 
 ```c
 SQLITE_API int sqlite3_sleep ( int )
@@ -6565,10 +6545,10 @@ SQLITE_API int sqlite3_sleep ( int )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_sleep`](../db.lm2#L20820):**
 
 ```lm2
-db\sql\sqlite3\sleep(arg1 := input_arg1)
+db\sql\sqlite3\sleep(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6581,10 +6561,10 @@ db\sql\sqlite3\sleep(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p1` | `sqlite3_snapshot *` | Параметр исходного C-объявления. |
-| `p2` | `sqlite3_snapshot *` | Параметр исходного C-объявления. |
+| `p1` | `@c.sqlite3_snapshot` | — |
+| `p2` | `@c.sqlite3_snapshot` | — |
 
 ```c
 SQLITE_API int sqlite3_snapshot_cmp ( sqlite3_snapshot * p1 , sqlite3_snapshot * p2 )
@@ -6597,10 +6577,10 @@ SQLITE_API int sqlite3_snapshot_cmp ( sqlite3_snapshot * p1 , sqlite3_snapshot *
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_snapshot_cmp`](../db.lm2#L25028):**
 
 ```lm2
-db\sql\sqlite3\snapshot_cmp(p1 := input_p1; p2 := input_p2)
+db\sql\sqlite3\snapshot_cmp(input_p1 input_p2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6613,9 +6593,9 @@ db\sql\sqlite3\snapshot_cmp(p1 := input_p1; p2 := input_p2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_snapshot *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_snapshot` | — |
 
 ```c
 SQLITE_API void sqlite3_snapshot_free ( sqlite3_snapshot * )
@@ -6627,10 +6607,10 @@ SQLITE_API void sqlite3_snapshot_free ( sqlite3_snapshot * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_snapshot_free`](../db.lm2#L25013):**
 
 ```lm2
-db\sql\sqlite3\snapshot_free(arg1 := input_arg1)
+db\sql\sqlite3\snapshot_free(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6643,11 +6623,11 @@ db\sql\sqlite3\snapshot_free(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `zSchema` | `const char *` | Параметр исходного C-объявления. |
-| `ppSnapshot` | `sqlite3_snapshot * *` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | — |
+| `zSchema` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `ppSnapshot` | `@@c.sqlite3_snapshot` | — |
 
 ```c
 SQLITE_API int sqlite3_snapshot_get ( sqlite3 * db , const char * zSchema , sqlite3_snapshot * * ppSnapshot )
@@ -6660,10 +6640,10 @@ SQLITE_API int sqlite3_snapshot_get ( sqlite3 * db , const char * zSchema , sqli
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_snapshot_get`](../db.lm2#L22159):**
 
 ```lm2
-db\sql\sqlite3\snapshot_get(db := input_db; zSchema := input_zSchema; ppSnapshot := input_ppSnapshot)
+db\sql\sqlite3\snapshot_get(input_db input_zSchema input_ppSnapshot)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6676,11 +6656,11 @@ db\sql\sqlite3\snapshot_get(db := input_db; zSchema := input_zSchema; ppSnapshot
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `zSchema` | `const char *` | Параметр исходного C-объявления. |
-| `pSnapshot` | `sqlite3_snapshot *` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | — |
+| `zSchema` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `pSnapshot` | `@c.sqlite3_snapshot` | — |
 
 ```c
 SQLITE_API int sqlite3_snapshot_open ( sqlite3 * db , const char * zSchema , sqlite3_snapshot * pSnapshot )
@@ -6692,10 +6672,10 @@ SQLITE_API int sqlite3_snapshot_open ( sqlite3 * db , const char * zSchema , sql
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_snapshot_open`](../db.lm2#L22201):**
 
 ```lm2
-db\sql\sqlite3\snapshot_open(db := input_db; zSchema := input_zSchema; pSnapshot := input_pSnapshot)
+db\sql\sqlite3\snapshot_open(input_db input_zSchema input_pSnapshot)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6708,10 +6688,10 @@ db\sql\sqlite3\snapshot_open(db := input_db; zSchema := input_zSchema; pSnapshot
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `zDb` | `const char *` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | — |
+| `zDb` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
 
 ```c
 SQLITE_API int sqlite3_snapshot_recover ( sqlite3 * db , const char * zDb )
@@ -6724,10 +6704,10 @@ SQLITE_API int sqlite3_snapshot_recover ( sqlite3 * db , const char * zDb )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_snapshot_recover`](../db.lm2#L21626):**
 
 ```lm2
-db\sql\sqlite3\snapshot_recover(db := input_db; zDb := input_zDb)
+db\sql\sqlite3\snapshot_recover(input_db input_zDb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6740,14 +6720,14 @@ db\sql\sqlite3\snapshot_recover(db := input_db; zDb := input_zDb)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | Параметр исходного C-объявления. |
-| `arg2` | `char *` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `arg1` | `int` | — |
+| `arg2` | `@char` | — |
+| `arg3` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 SQLITE_API char * sqlite3_snprintf ( int , char * , const char * , ... )
@@ -6755,7 +6735,7 @@ SQLITE_API char * sqlite3_snprintf ( int , char * , const char * , ... )
 
 **Native result:** `char *`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `sqlite3_snprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [sqlite3.h:3256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3256)
 
@@ -6767,9 +6747,9 @@ SQLITE_API char * sqlite3_snprintf ( int , char * , const char * , ... )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `N` | `int` | Параметр исходного C-объявления. |
+| `N` | `int` | — |
 
 ```c
 SQLITE_API SQLITE_DEPRECATED void sqlite3_soft_heap_limit ( int N )
@@ -6779,10 +6759,10 @@ SQLITE_API SQLITE_DEPRECATED void sqlite3_soft_heap_limit ( int N )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_soft_heap_limit`](../db.lm2#L20789):**
 
 ```lm2
-db\sql\sqlite3\soft_heap_limit(N := input_N)
+db\sql\sqlite3\soft_heap_limit(input_N)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6795,9 +6775,9 @@ db\sql\sqlite3\soft_heap_limit(N := input_N)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `N` | `sqlite3_int64` | Параметр исходного C-объявления. |
+| `N` | `c.sqlite3_int64` | — |
 
 ```c
 SQLITE_API sqlite3_int64 sqlite3_soft_heap_limit64 ( sqlite3_int64 N )
@@ -6817,10 +6797,10 @@ SQLITE_API sqlite3_int64 sqlite3_soft_heap_limit64 ( sqlite3_int64 N )
 
 **Native result:** `sqlite3_int64`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_soft_heap_limit64`](../db.lm2#L20757):**
 
 ```lm2
-db\sql\sqlite3\soft_heap_limit64(N := input_N)
+db\sql\sqlite3\soft_heap_limit64(input_N)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6843,7 +6823,7 @@ SQLITE_API const char * sqlite3_sourceid ( void )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_sourceid`](../db.lm2#L24412):**
 
 ```lm2
 db\sql\sqlite3\sourceid()
@@ -6859,9 +6839,9 @@ db\sql\sqlite3\sourceid()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStmt` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
+| `pStmt` | `@c.sqlite3_stmt` | — |
 
 ```c
 SQLITE_API const char * sqlite3_sql ( sqlite3_stmt * pStmt )
@@ -6873,10 +6853,10 @@ SQLITE_API const char * sqlite3_sql ( sqlite3_stmt * pStmt )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_sql`](../db.lm2#L25135):**
 
 ```lm2
-db\sql\sqlite3\sql(pStmt := input_pStmt)
+db\sql\sqlite3\sql(input_pStmt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6889,12 +6869,12 @@ db\sql\sqlite3\sql(pStmt := input_pStmt)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `op` | `int` | Параметр исходного C-объявления. |
-| `pCurrent` | `int *` | Параметр исходного C-объявления. |
-| `pHighwater` | `int *` | Параметр исходного C-объявления. |
-| `resetFlag` | `int` | Параметр исходного C-объявления. |
+| `op` | `int` | — |
+| `pCurrent` | `@int` | — |
+| `pHighwater` | `@int` | — |
+| `resetFlag` | `int` | — |
 
 ```c
 SQLITE_API int sqlite3_status ( int op , int * pCurrent , int * pHighwater , int resetFlag )
@@ -6904,10 +6884,10 @@ SQLITE_API int sqlite3_status ( int op , int * pCurrent , int * pHighwater , int
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_status`](../db.lm2#L21281):**
 
 ```lm2
-db\sql\sqlite3\status(op := input_op; pCurrent := input_pCurrent; pHighwater := input_pHighwater; resetFlag := input_resetFlag)
+db\sql\sqlite3\status(input_op input_pCurrent input_pHighwater input_resetFlag)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6920,12 +6900,12 @@ db\sql\sqlite3\status(op := input_op; pCurrent := input_pCurrent; pHighwater := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `op` | `int` | Параметр исходного C-объявления. |
-| `pCurrent` | `sqlite3_int64 *` | Параметр исходного C-объявления. |
-| `pHighwater` | `sqlite3_int64 *` | Параметр исходного C-объявления. |
-| `resetFlag` | `int` | Параметр исходного C-объявления. |
+| `op` | `int` | — |
+| `pCurrent` | `@c.sqlite3_int64` | — |
+| `pHighwater` | `@c.sqlite3_int64` | — |
+| `resetFlag` | `int` | — |
 
 ```c
 SQLITE_API int sqlite3_status64 ( int op , sqlite3_int64 * pCurrent , sqlite3_int64 * pHighwater , int resetFlag )
@@ -6935,10 +6915,10 @@ SQLITE_API int sqlite3_status64 ( int op , sqlite3_int64 * pCurrent , sqlite3_in
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_status64`](../db.lm2#L21241):**
 
 ```lm2
-db\sql\sqlite3\status64(op := input_op; pCurrent := input_pCurrent; pHighwater := input_pHighwater; resetFlag := input_resetFlag)
+db\sql\sqlite3\status64(input_op input_pCurrent input_pHighwater input_resetFlag)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6951,9 +6931,9 @@ db\sql\sqlite3\status64(op := input_op; pCurrent := input_pCurrent; pHighwater :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
 
 ```c
 SQLITE_API int sqlite3_step ( sqlite3_stmt * )
@@ -6967,10 +6947,10 @@ SQLITE_API int sqlite3_step ( sqlite3_stmt * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_step`](../db.lm2#L25083):**
 
 ```lm2
-db\sql\sqlite3\step(arg1 := input_arg1)
+db\sql\sqlite3\step(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6983,9 +6963,9 @@ db\sql\sqlite3\step(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
 
 ```c
 SQLITE_API int sqlite3_stmt_busy ( sqlite3_stmt * )
@@ -6997,10 +6977,10 @@ SQLITE_API int sqlite3_stmt_busy ( sqlite3_stmt * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_stmt_busy`](../db.lm2#L25092):**
 
 ```lm2
-db\sql\sqlite3\stmt_busy(arg1 := input_arg1)
+db\sql\sqlite3\stmt_busy(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7013,10 +6993,10 @@ db\sql\sqlite3\stmt_busy(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStmt` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
-| `eMode` | `int` | Параметр исходного C-объявления. |
+| `pStmt` | `@c.sqlite3_stmt` | — |
+| `eMode` | `int` | — |
 
 ```c
 SQLITE_API int sqlite3_stmt_explain ( sqlite3_stmt * pStmt , int eMode )
@@ -7028,10 +7008,10 @@ SQLITE_API int sqlite3_stmt_explain ( sqlite3_stmt * pStmt , int eMode )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_stmt_explain`](../db.lm2#L23898):**
 
 ```lm2
-db\sql\sqlite3\stmt_explain(pStmt := input_pStmt; eMode := input_eMode)
+db\sql\sqlite3\stmt_explain(input_pStmt input_eMode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7044,9 +7024,9 @@ db\sql\sqlite3\stmt_explain(pStmt := input_pStmt; eMode := input_eMode)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStmt` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
+| `pStmt` | `@c.sqlite3_stmt` | — |
 
 ```c
 SQLITE_API int sqlite3_stmt_isexplain ( sqlite3_stmt * pStmt )
@@ -7059,10 +7039,10 @@ SQLITE_API int sqlite3_stmt_isexplain ( sqlite3_stmt * pStmt )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_stmt_isexplain`](../db.lm2#L25183):**
 
 ```lm2
-db\sql\sqlite3\stmt_isexplain(pStmt := input_pStmt)
+db\sql\sqlite3\stmt_isexplain(input_pStmt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7075,9 +7055,9 @@ db\sql\sqlite3\stmt_isexplain(pStmt := input_pStmt)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStmt` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
+| `pStmt` | `@c.sqlite3_stmt` | — |
 
 ```c
 SQLITE_API int sqlite3_stmt_readonly ( sqlite3_stmt * pStmt )
@@ -7090,10 +7070,10 @@ SQLITE_API int sqlite3_stmt_readonly ( sqlite3_stmt * pStmt )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_stmt_readonly`](../db.lm2#L25192):**
 
 ```lm2
-db\sql\sqlite3\stmt_readonly(pStmt := input_pStmt)
+db\sql\sqlite3\stmt_readonly(input_pStmt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7106,12 +7086,12 @@ db\sql\sqlite3\stmt_readonly(pStmt := input_pStmt)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStmt` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
-| `idx` | `int` | Параметр исходного C-объявления. |
-| `iScanStatusOp` | `int` | Параметр исходного C-объявления. |
-| `pOut` | `void *` | Параметр исходного C-объявления. |
+| `pStmt` | `@c.sqlite3_stmt` | Prepared statement, для которого запрашиваются сведения |
+| `idx` | `int` | Index loop для отчёта |
+| `iScanStatusOp` | `int` | Запрашиваемые сведения. SQLITE_SCANSTAT_* |
+| `pOut` | `@` | Здесь записывается результат |
 
 ```c
 SQLITE_API int sqlite3_stmt_scanstatus ( sqlite3_stmt * pStmt , int idx , int iScanStatusOp , void * pOut )
@@ -7121,15 +7101,15 @@ SQLITE_API int sqlite3_stmt_scanstatus ( sqlite3_stmt * pStmt , int idx , int iS
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_stmt_scanstatus`](../db.lm2#L24130):**
 
 ```lm2
-db\sql\sqlite3\stmt_scanstatus(pStmt := input_pStmt; idx := input_idx; iScanStatusOp := input_iScanStatusOp; pOut := input_pOut)
+db\sql\sqlite3\stmt_scanstatus(input_pStmt input_idx input_iScanStatusOp input_pOut)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:10788](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10788) · [sqlite3.h:10826](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10826)
+Источник: [sqlite3.h:10788](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10788) · [sqlite3.h:10826](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10826) · [sqlite3.c:11150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11150) · [sqlite3.c:11149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11149) · [sqlite3.c:11151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11151) · [sqlite3.c:11148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11148)
 
 
 <a id="method-capi_be9efe1182b5deca"></a>
@@ -7137,9 +7117,9 @@ db\sql\sqlite3\stmt_scanstatus(pStmt := input_pStmt; idx := input_idx; iScanStat
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
 
 ```c
 SQLITE_API void sqlite3_stmt_scanstatus_reset ( sqlite3_stmt * )
@@ -7151,10 +7131,10 @@ SQLITE_API void sqlite3_stmt_scanstatus_reset ( sqlite3_stmt * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_stmt_scanstatus_reset`](../db.lm2#L25116):**
 
 ```lm2
-db\sql\sqlite3\stmt_scanstatus_reset(arg1 := input_arg1)
+db\sql\sqlite3\stmt_scanstatus_reset(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7167,13 +7147,13 @@ db\sql\sqlite3\stmt_scanstatus_reset(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStmt` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
-| `idx` | `int` | Параметр исходного C-объявления. |
-| `iScanStatusOp` | `int` | Параметр исходного C-объявления. |
-| `flags` | `int` | Параметр исходного C-объявления. |
-| `pOut` | `void *` | Параметр исходного C-объявления. |
+| `pStmt` | `@c.sqlite3_stmt` | Prepared statement, для которого запрашиваются сведения |
+| `idx` | `int` | Index loop для отчёта |
+| `iScanStatusOp` | `int` | Запрашиваемые сведения. SQLITE_SCANSTAT_* |
+| `flags` | `int` | Маска flags, определённых ниже |
+| `pOut` | `@` | Здесь записывается результат |
 
 ```c
 SQLITE_API int sqlite3_stmt_scanstatus_v2 ( sqlite3_stmt * pStmt , int idx , int iScanStatusOp , int flags , void * pOut )
@@ -7181,17 +7161,15 @@ SQLITE_API int sqlite3_stmt_scanstatus_v2 ( sqlite3_stmt * pStmt , int idx , int
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_stmt_scanstatus_v2`](../db.lm2#L24110):**
 
 ```lm2
-db\sql\sqlite3\stmt_scanstatus_v2(pStmt := input_pStmt; idx := input_idx; iScanStatusOp := input_iScanStatusOp; flags := input_flags; pOut := input_pOut)
+db\sql\sqlite3\stmt_scanstatus_v2(input_pStmt input_idx input_iScanStatusOp input_flags input_pOut)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:10832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10832)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [sqlite3.h:10832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10832) · [sqlite3.c:11157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11157) · [sqlite3.c:11156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11156) · [sqlite3.c:11155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11155) · [sqlite3.c:11158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11158) · [sqlite3.c:11154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11154)
 
 
 <a id="method-capi_07fee3bab546c83b"></a>
@@ -7199,11 +7177,11 @@ db\sql\sqlite3\stmt_scanstatus_v2(pStmt := input_pStmt; idx := input_idx; iScanS
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
-| `op` | `int` | Параметр исходного C-объявления. |
-| `resetFlg` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
+| `op` | `int` | — |
+| `resetFlg` | `int` | — |
 
 ```c
 SQLITE_API int sqlite3_stmt_status ( sqlite3_stmt * , int op , int resetFlg )
@@ -7215,10 +7193,10 @@ SQLITE_API int sqlite3_stmt_status ( sqlite3_stmt * , int op , int resetFlg )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_stmt_status`](../db.lm2#L24092):**
 
 ```lm2
-db\sql\sqlite3\stmt_status(arg1 := input_arg1; op := input_op; resetFlg := input_resetFlg)
+db\sql\sqlite3\stmt_status(input_arg1 input_op input_resetFlg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7231,11 +7209,11 @@ db\sql\sqlite3\stmt_status(arg1 := input_arg1; op := input_op; resetFlg := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_str *` | Параметр исходного C-объявления. |
-| `zIn` | `const char *` | Параметр исходного C-объявления. |
-| `N` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_str` | — |
+| `zIn` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `N` | `int` | — |
 
 ```c
 SQLITE_API void sqlite3_str_append ( sqlite3_str * , const char * zIn , int N )
@@ -7245,10 +7223,10 @@ SQLITE_API void sqlite3_str_append ( sqlite3_str * , const char * zIn , int N )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_str_append`](../db.lm2#L24236):**
 
 ```lm2
-db\sql\sqlite3\str_append(arg1 := input_arg1; zIn := input_zIn; N := input_N)
+db\sql\sqlite3\str_append(input_arg1 input_zIn input_N)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7261,10 +7239,10 @@ db\sql\sqlite3\str_append(arg1 := input_arg1; zIn := input_zIn; N := input_N)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_str *` | Параметр исходного C-объявления. |
-| `zIn` | `const char *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_str` | — |
+| `zIn` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
 
 ```c
 SQLITE_API void sqlite3_str_appendall ( sqlite3_str * , const char * zIn )
@@ -7274,10 +7252,10 @@ SQLITE_API void sqlite3_str_appendall ( sqlite3_str * , const char * zIn )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_str_appendall`](../db.lm2#L24208):**
 
 ```lm2
-db\sql\sqlite3\str_appendall(arg1 := input_arg1; zIn := input_zIn)
+db\sql\sqlite3\str_appendall(input_arg1 input_zIn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7290,11 +7268,11 @@ db\sql\sqlite3\str_appendall(arg1 := input_arg1; zIn := input_zIn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_str *` | Параметр исходного C-объявления. |
-| `N` | `int` | Параметр исходного C-объявления. |
-| `C` | `char` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_str` | — |
+| `N` | `int` | — |
+| `C` | `char` | — |
 
 ```c
 SQLITE_API void sqlite3_str_appendchar ( sqlite3_str * , int N , char C )
@@ -7304,10 +7282,10 @@ SQLITE_API void sqlite3_str_appendchar ( sqlite3_str * , int N , char C )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_str_appendchar`](../db.lm2#L24262):**
 
 ```lm2
-db\sql\sqlite3\str_appendchar(arg1 := input_arg1; N := input_N; C := input_C)
+db\sql\sqlite3\str_appendchar(input_arg1 input_N input_C)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7320,13 +7298,13 @@ db\sql\sqlite3\str_appendchar(arg1 := input_arg1; N := input_N; C := input_C)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_str *` | Параметр исходного C-объявления. |
-| `zFormat` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_str` | — |
+| `zFormat` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 SQLITE_API void sqlite3_str_appendf ( sqlite3_str * , const char * zFormat , ... )
@@ -7336,7 +7314,7 @@ SQLITE_API void sqlite3_str_appendf ( sqlite3_str * , const char * zFormat , ...
 
 **Native result:** `void`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `sqlite3_str_appendf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [sqlite3.h:8930](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8930) · [sqlite3.h:8966](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8966)
 
@@ -7346,9 +7324,9 @@ SQLITE_API void sqlite3_str_appendf ( sqlite3_str * , const char * zFormat , ...
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_str *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_str` | — |
 
 ```c
 SQLITE_API int sqlite3_str_errcode ( sqlite3_str * )
@@ -7360,10 +7338,10 @@ SQLITE_API int sqlite3_str_errcode ( sqlite3_str * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_str_errcode`](../db.lm2#L25218):**
 
 ```lm2
-db\sql\sqlite3\str_errcode(arg1 := input_arg1)
+db\sql\sqlite3\str_errcode(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7376,9 +7354,9 @@ db\sql\sqlite3\str_errcode(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_str *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_str` | — |
 
 ```c
 SQLITE_API char * sqlite3_str_finish ( sqlite3_str * )
@@ -7390,10 +7368,10 @@ SQLITE_API char * sqlite3_str_finish ( sqlite3_str * )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_str_finish`](../db.lm2#L25237):**
 
 ```lm2
-db\sql\sqlite3\str_finish(arg1 := input_arg1)
+db\sql\sqlite3\str_finish(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7406,9 +7384,9 @@ db\sql\sqlite3\str_finish(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_str *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_str` | — |
 
 ```c
 SQLITE_API void sqlite3_str_free ( sqlite3_str * )
@@ -7418,10 +7396,10 @@ SQLITE_API void sqlite3_str_free ( sqlite3_str * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_str_free`](../db.lm2#L25252):**
 
 ```lm2
-db\sql\sqlite3\str_free(arg1 := input_arg1)
+db\sql\sqlite3\str_free(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7434,9 +7412,9 @@ db\sql\sqlite3\str_free(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_str *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_str` | — |
 
 ```c
 SQLITE_API int sqlite3_str_length ( sqlite3_str * )
@@ -7446,10 +7424,10 @@ SQLITE_API int sqlite3_str_length ( sqlite3_str * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_str_length`](../db.lm2#L25224):**
 
 ```lm2
-db\sql\sqlite3\str_length(arg1 := input_arg1)
+db\sql\sqlite3\str_length(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7462,9 +7440,9 @@ db\sql\sqlite3\str_length(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
 
 ```c
 SQLITE_API sqlite3_str * sqlite3_str_new ( sqlite3 * )
@@ -7476,10 +7454,10 @@ SQLITE_API sqlite3_str * sqlite3_str_new ( sqlite3 * )
 
 **Native result:** `sqlite3_str *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_str_new`](../db.lm2#L24702):**
 
 ```lm2
-db\sql\sqlite3\str_new(arg1 := input_arg1)
+db\sql\sqlite3\str_new(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7492,9 +7470,9 @@ db\sql\sqlite3\str_new(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_str *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_str` | — |
 
 ```c
 SQLITE_API void sqlite3_str_reset ( sqlite3_str * )
@@ -7502,10 +7480,10 @@ SQLITE_API void sqlite3_str_reset ( sqlite3_str * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_str_reset`](../db.lm2#L25257):**
 
 ```lm2
-db\sql\sqlite3\str_reset(arg1 := input_arg1)
+db\sql\sqlite3\str_reset(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7520,10 +7498,10 @@ db\sql\sqlite3\str_reset(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_str *` | Параметр исходного C-объявления. |
-| `N` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_str` | — |
+| `N` | `int` | — |
 
 ```c
 SQLITE_API void sqlite3_str_truncate ( sqlite3_str * , int N )
@@ -7533,10 +7511,10 @@ SQLITE_API void sqlite3_str_truncate ( sqlite3_str * , int N )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_str_truncate`](../db.lm2#L24248):**
 
 ```lm2
-db\sql\sqlite3\str_truncate(arg1 := input_arg1; N := input_N)
+db\sql\sqlite3\str_truncate(input_arg1 input_N)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7549,9 +7527,9 @@ db\sql\sqlite3\str_truncate(arg1 := input_arg1; N := input_N)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_str *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_str` | — |
 
 ```c
 SQLITE_API char * sqlite3_str_value ( sqlite3_str * )
@@ -7561,10 +7539,10 @@ SQLITE_API char * sqlite3_str_value ( sqlite3_str * )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_str_value`](../db.lm2#L25243):**
 
 ```lm2
-db\sql\sqlite3\str_value(arg1 := input_arg1)
+db\sql\sqlite3\str_value(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7577,11 +7555,11 @@ db\sql\sqlite3\str_value(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_str *` | Параметр исходного C-объявления. |
-| `zFormat` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `va_list` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_str` | Здесь накапливаются результаты |
+| `zFormat` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | Format string |
+| `arg3` | `c.va_list` | Аргументы |
 
 ```c
 SQLITE_API void sqlite3_str_vappendf ( sqlite3_str * , const char * zFormat , va_list )
@@ -7589,17 +7567,15 @@ SQLITE_API void sqlite3_str_vappendf ( sqlite3_str * , const char * zFormat , va
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_str_vappendf`](../db.lm2#L24221):**
 
 ```lm2
-db\sql\sqlite3\str_vappendf(arg1 := input_arg1; zFormat := input_zFormat; arg3 := input_arg3)
+db\sql\sqlite3\str_vappendf(input_arg1 input_zFormat input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:8967](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8967)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [sqlite3.h:8967](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8967) · [sqlite3.c:32938](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L32938) · [sqlite3.c:32940](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L32940) · [sqlite3.c:32939](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L32939)
 
 
 <a id="method-capi_20ad0f89442680c7"></a>
@@ -7607,10 +7583,10 @@ db\sql\sqlite3\str_vappendf(arg1 := input_arg1; zFormat := input_zFormat; arg3 :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zGlob` | `const char *` | Параметр исходного C-объявления. |
-| `zStr` | `const char *` | Параметр исходного C-объявления. |
+| `zGlob` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `zStr` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
 
 ```c
 SQLITE_API int sqlite3_strglob ( const char * zGlob , const char * zStr )
@@ -7635,10 +7611,10 @@ SQLITE_API int sqlite3_strglob ( const char * zGlob , const char * zStr )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_strglob`](../db.lm2#L20619):**
 
 ```lm2
-db\sql\sqlite3\strglob(zGlob := input_zGlob; zStr := input_zStr)
+db\sql\sqlite3\strglob(input_zGlob input_zStr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7651,10 +7627,10 @@ db\sql\sqlite3\strglob(zGlob := input_zGlob; zStr := input_zStr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const char *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `arg2` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
 
 ```c
 SQLITE_API int sqlite3_stricmp ( const char * , const char * )
@@ -7673,10 +7649,10 @@ SQLITE_API int sqlite3_stricmp ( const char * , const char * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_stricmp`](../db.lm2#L20568):**
 
 ```lm2
-db\sql\sqlite3\stricmp(arg1 := input_arg1; arg2 := input_arg2)
+db\sql\sqlite3\stricmp(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7689,11 +7665,11 @@ db\sql\sqlite3\stricmp(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zGlob` | `const char *` | Параметр исходного C-объявления. |
-| `zStr` | `const char *` | Параметр исходного C-объявления. |
-| `cEsc` | `unsigned int` | Параметр исходного C-объявления. |
+| `zGlob` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `zStr` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `cEsc` | `unsigned` | — |
 
 ```c
 SQLITE_API int sqlite3_strlike ( const char * zGlob , const char * zStr , unsigned int cEsc )
@@ -7724,10 +7700,10 @@ SQLITE_API int sqlite3_strlike ( const char * zGlob , const char * zStr , unsign
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_strlike`](../db.lm2#L20943):**
 
 ```lm2
-db\sql\sqlite3\strlike(zGlob := input_zGlob; zStr := input_zStr; cEsc := input_cEsc)
+db\sql\sqlite3\strlike(input_zGlob input_zStr input_cEsc)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7740,11 +7716,11 @@ db\sql\sqlite3\strlike(zGlob := input_zGlob; zStr := input_zStr; cEsc := input_c
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const char *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `arg2` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `arg3` | `int` | — |
 
 ```c
 SQLITE_API int sqlite3_strnicmp ( const char * , const char * , int )
@@ -7752,10 +7728,10 @@ SQLITE_API int sqlite3_strnicmp ( const char * , const char * , int )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_strnicmp`](../db.lm2#L20957):**
 
 ```lm2
-db\sql\sqlite3\strnicmp(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+db\sql\sqlite3\strnicmp(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7770,9 +7746,9 @@ db\sql\sqlite3\strnicmp(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_ar
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
 
 ```c
 SQLITE_API int sqlite3_system_errno ( sqlite3 * )
@@ -7782,10 +7758,10 @@ SQLITE_API int sqlite3_system_errno ( sqlite3 * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_system_errno`](../db.lm2#L24660):**
 
 ```lm2
-db\sql\sqlite3\system_errno(arg1 := input_arg1)
+db\sql\sqlite3\system_errno(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7798,17 +7774,17 @@ db\sql\sqlite3\system_errno(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `zDbName` | `const char *` | Параметр исходного C-объявления. |
-| `zTableName` | `const char *` | Параметр исходного C-объявления. |
-| `zColumnName` | `const char *` | Параметр исходного C-объявления. |
-| `pzDataType` | `char const * *` | Параметр исходного C-объявления. |
-| `pzCollSeq` | `char const * *` | Параметр исходного C-объявления. |
-| `pNotNull` | `int *` | Параметр исходного C-объявления. |
-| `pPrimaryKey` | `int *` | Параметр исходного C-объявления. |
-| `pAutoinc` | `int *` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | Handle connection |
+| `zDbName` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | Имя database или NULL |
+| `zTableName` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | Имя table |
+| `zColumnName` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | Имя column |
+| `pzDataType` | `c.lmx_base_sqlite3_char_const_bd44712a20` | OUTPUT: объявленный data type |
+| `pzCollSeq` | `c.lmx_base_sqlite3_char_const_bd44712a20` | OUTPUT: имя collation sequence |
+| `pNotNull` | `@int` | OUTPUT: True, если существует constraint NOT NULL |
+| `pPrimaryKey` | `@int` | OUTPUT: True, если column входит в PK |
+| `pAutoinc` | `@int` | OUTPUT: True, если column является auto-increment |
 
 ```c
 SQLITE_API int sqlite3_table_column_metadata ( sqlite3 * db , const char * zDbName , const char * zTableName , const char * zColumnName , char const * * pzDataType , char const * * pzCollSeq , int * pNotNull , int * pPrimaryKey , int * pAutoinc )
@@ -7818,15 +7794,15 @@ SQLITE_API int sqlite3_table_column_metadata ( sqlite3 * db , const char * zDbNa
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_table_column_metadata`](../db.lm2#L21685):**
 
 ```lm2
-db\sql\sqlite3\table_column_metadata(db := input_db; zDbName := input_zDbName; zTableName := input_zTableName; zColumnName := input_zColumnName; pzDataType := input_pzDataType; pzCollSeq := input_pzCollSeq; pNotNull := input_pNotNull; pPrimaryKey := input_pPrimaryKey; pAutoinc := input_pAutoinc)
+db\sql\sqlite3\table_column_metadata(input_db input_zDbName input_zTableName input_zColumnName input_pzDataType input_pzCollSeq input_pNotNull input_pPrimaryKey input_pAutoinc)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:7498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7498) · [sqlite3.h:7567](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7567)
+Источник: [sqlite3.h:7498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7498) · [sqlite3.h:7567](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7567) · [sqlite3.c:7889](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L7889) · [sqlite3.c:7897](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L7897) · [sqlite3.c:7895](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L7895) · [sqlite3.c:7896](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L7896) · [sqlite3.c:7894](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L7894) · [sqlite3.c:7893](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L7893) · [sqlite3.c:7892](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L7892) · [sqlite3.c:7890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L7890) · [sqlite3.c:7891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L7891)
 
 
 <a id="method-capi_3621e8f42a778bb4"></a>
@@ -7834,12 +7810,12 @@ db\sql\sqlite3\table_column_metadata(db := input_db; zDbName := input_zDbName; z
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `op` | `int` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `op` | `int` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 SQLITE_API int sqlite3_test_control ( int op , ... )
@@ -7849,7 +7825,7 @@ SQLITE_API int sqlite3_test_control ( int op , ... )
 
 **Native result:** `int`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `sqlite3_test_control`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [sqlite3.h:8711](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8711) · [sqlite3.h:8728](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8728)
 
@@ -7869,7 +7845,7 @@ SQLITE_API SQLITE_DEPRECATED void sqlite3_thread_cleanup ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_thread_cleanup`](../db.lm2#L24505):**
 
 ```lm2
 db\sql\sqlite3\thread_cleanup()
@@ -7899,7 +7875,7 @@ SQLITE_API int sqlite3_threadsafe ( void )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_threadsafe`](../db.lm2#L24488):**
 
 ```lm2
 db\sql\sqlite3\threadsafe()
@@ -7915,9 +7891,9 @@ db\sql\sqlite3\threadsafe()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
 
 ```c
 SQLITE_API int sqlite3_total_changes ( sqlite3 * )
@@ -7927,10 +7903,10 @@ SQLITE_API int sqlite3_total_changes ( sqlite3 * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_total_changes`](../db.lm2#L24669):**
 
 ```lm2
-db\sql\sqlite3\total_changes(arg1 := input_arg1)
+db\sql\sqlite3\total_changes(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7943,9 +7919,9 @@ db\sql\sqlite3\total_changes(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
 
 ```c
 SQLITE_API sqlite3_int64 sqlite3_total_changes64 ( sqlite3 * )
@@ -7955,10 +7931,10 @@ SQLITE_API sqlite3_int64 sqlite3_total_changes64 ( sqlite3 * )
 
 **Native result:** `sqlite3_int64`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_total_changes64`](../db.lm2#L24570):**
 
 ```lm2
-db\sql\sqlite3\total_changes64(arg1 := input_arg1)
+db\sql\sqlite3\total_changes64(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7971,11 +7947,11 @@ db\sql\sqlite3\total_changes64(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `xTrace` | `void ( * ) ( void * , const char * )` | Параметр исходного C-объявления. |
-| `arg3` | `void *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
+| `xTrace` | `c.lmx_base_sqlite3_void_void_readonly_char_d841a46553` | — |
+| `arg3` | `@` | — |
 
 ```c
 SQLITE_API SQLITE_DEPRECATED void * sqlite3_trace ( sqlite3 * , void ( * xTrace ) ( void * , const char * ) , void * )
@@ -7992,10 +7968,10 @@ SQLITE_API SQLITE_DEPRECATED void * sqlite3_trace ( sqlite3 * , void ( * xTrace 
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_trace`](../db.lm2#L22398):**
 
 ```lm2
-db\sql\sqlite3\trace(arg1 := input_arg1; xTrace := input_xTrace; arg3 := input_arg3)
+db\sql\sqlite3\trace(input_arg1 input_xTrace input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8008,12 +7984,12 @@ db\sql\sqlite3\trace(arg1 := input_arg1; xTrace := input_xTrace; arg3 := input_a
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `uMask` | `unsigned` | Параметр исходного C-объявления. |
-| `xCallback` | `int ( * ) ( unsigned , void * , void * , void * )` | Параметр исходного C-объявления. |
-| `pCtx` | `void *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | Отслеживать этот connection |
+| `uMask` | `unsigned` | Маска отслеживаемых events |
+| `xCallback` | `c.lmx_base_sqlite3_int_unsigned_void_void_void_a2f6c3c455` | Вызываемый callback |
+| `pCtx` | `@` | Context |
 
 ```c
 SQLITE_API int sqlite3_trace_v2 ( sqlite3 * , unsigned uMask , int ( * xCallback ) ( unsigned , void * , void * , void * ) , void * pCtx )
@@ -8023,15 +7999,15 @@ SQLITE_API int sqlite3_trace_v2 ( sqlite3 * , unsigned uMask , int ( * xCallback
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_trace_v2`](../db.lm2#L24282):**
 
 ```lm2
-db\sql\sqlite3\trace_v2(arg1 := input_arg1; uMask := input_uMask; xCallback := input_xCallback; pCtx := input_pCtx)
+db\sql\sqlite3\trace_v2(input_arg1 input_uMask input_xCallback input_pCtx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:3671](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3671) · [sqlite3.h:3702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3702)
+Источник: [sqlite3.h:3671](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3671) · [sqlite3.h:3702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3702) · [sqlite3.c:190664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190664) · [sqlite3.c:190667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190667) · [sqlite3.c:190665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190665) · [sqlite3.c:190666](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190666)
 
 
 <a id="method-capi_424b9c201b1e612b"></a>
@@ -8039,10 +8015,10 @@ db\sql\sqlite3\trace_v2(arg1 := input_arg1; uMask := input_uMask; xCallback := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
-| `arg2` | `sqlite3_stmt *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_stmt` | — |
+| `arg2` | `@c.sqlite3_stmt` | — |
 
 ```c
 SQLITE_API SQLITE_DEPRECATED int sqlite3_transfer_bindings ( sqlite3_stmt * , sqlite3_stmt * )
@@ -8052,10 +8028,10 @@ SQLITE_API SQLITE_DEPRECATED int sqlite3_transfer_bindings ( sqlite3_stmt * , sq
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_transfer_bindings`](../db.lm2#L25044):**
 
 ```lm2
-db\sql\sqlite3\transfer_bindings(arg1 := input_arg1; arg2 := input_arg2)
+db\sql\sqlite3\transfer_bindings(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8068,10 +8044,10 @@ db\sql\sqlite3\transfer_bindings(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `zSchema` | `const char *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
+| `zSchema` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
 
 ```c
 SQLITE_API int sqlite3_txn_state ( sqlite3 * , const char * zSchema )
@@ -8084,10 +8060,10 @@ SQLITE_API int sqlite3_txn_state ( sqlite3 * , const char * zSchema )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_txn_state`](../db.lm2#L21582):**
 
 ```lm2
-db\sql\sqlite3\txn_state(arg1 := input_arg1; zSchema := input_zSchema)
+db\sql\sqlite3\txn_state(input_arg1 input_zSchema)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8100,11 +8076,11 @@ db\sql\sqlite3\txn_state(arg1 := input_arg1; zSchema := input_zSchema)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pBlocked` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `xNotify` | `void ( * ) ( void * * apArg , int nArg )` | Параметр исходного C-объявления. |
-| `pNotifyArg` | `void *` | Параметр исходного C-объявления. |
+| `pBlocked` | `@c.sqlite3` | Ожидающий connection |
+| `xNotify` | `c.lmx_base_sqlite3_void_void_apArg_int_nArg_024b1a022b` | Вызываемая callback function |
+| `pNotifyArg` | `@` | Аргумент, передаваемый xNotify |
 
 ```c
 SQLITE_API int sqlite3_unlock_notify ( sqlite3 * pBlocked , void ( * xNotify ) ( void * * apArg , int nArg ) , void * pNotifyArg )
@@ -8114,15 +8090,15 @@ SQLITE_API int sqlite3_unlock_notify ( sqlite3 * pBlocked , void ( * xNotify ) (
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_unlock_notify`](../db.lm2#L22329):**
 
 ```lm2
-db\sql\sqlite3\unlock_notify(pBlocked := input_pBlocked; xNotify := input_xNotify; pNotifyArg := input_pNotifyArg)
+db\sql\sqlite3\unlock_notify(input_pBlocked input_xNotify input_pNotifyArg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:9847](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9847) · [sqlite3.h:9962](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9962)
+Источник: [sqlite3.h:9847](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9847) · [sqlite3.h:9962](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9962) · [sqlite3.c:10284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L10284) · [sqlite3.c:10286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L10286) · [sqlite3.c:10285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L10285)
 
 
 <a id="method-capi_91317f692dd5b388"></a>
@@ -8130,11 +8106,11 @@ db\sql\sqlite3\unlock_notify(pBlocked := input_pBlocked; xNotify := input_xNotif
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `arg2` | `void ( * ) ( void * , int , char const * , char const * , sqlite3_int64 )` | Параметр исходного C-объявления. |
-| `arg3` | `void *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
+| `arg2` | `c.lmx_base_sqlite3_void_void_int_char_readonly_char_readonly_sqlite_858eb32d80` | — |
+| `arg3` | `@` | — |
 
 ```c
 SQLITE_API void * sqlite3_update_hook ( sqlite3 * , void ( * ) ( void * , int , char const * , char const * , sqlite3_int64 ) , void * )
@@ -8144,10 +8120,10 @@ SQLITE_API void * sqlite3_update_hook ( sqlite3 * , void ( * ) ( void * , int , 
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_update_hook`](../db.lm2#L22361):**
 
 ```lm2
-db\sql\sqlite3\update_hook(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+db\sql\sqlite3\update_hook(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8160,11 +8136,11 @@ db\sql\sqlite3\update_hook(arg1 := input_arg1; arg2 := input_arg2; arg3 := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `sqlite3_filename` | Параметр исходного C-объявления. |
-| `zParam` | `const char *` | Параметр исходного C-объявления. |
-| `bDefault` | `int` | Параметр исходного C-объявления. |
+| `z` | `c.sqlite3_filename` | — |
+| `zParam` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `bDefault` | `int` | — |
 
 ```c
 SQLITE_API int sqlite3_uri_boolean ( sqlite3_filename z , const char * zParam , int bDefault )
@@ -8172,10 +8148,10 @@ SQLITE_API int sqlite3_uri_boolean ( sqlite3_filename z , const char * zParam , 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_uri_boolean`](../db.lm2#L21125):**
 
 ```lm2
-db\sql\sqlite3\uri_boolean(z := input_z; zParam := input_zParam; bDefault := input_bDefault)
+db\sql\sqlite3\uri_boolean(input_z input_zParam input_bDefault)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8190,11 +8166,11 @@ db\sql\sqlite3\uri_boolean(z := input_z; zParam := input_zParam; bDefault := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_filename` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `sqlite3_int64` | Параметр исходного C-объявления. |
+| `arg1` | `c.sqlite3_filename` | — |
+| `arg2` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `arg3` | `c.sqlite3_int64` | — |
 
 ```c
 SQLITE_API sqlite3_int64 sqlite3_uri_int64 ( sqlite3_filename , const char * , sqlite3_int64 )
@@ -8202,10 +8178,10 @@ SQLITE_API sqlite3_int64 sqlite3_uri_int64 ( sqlite3_filename , const char * , s
 
 **Native result:** `sqlite3_int64`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_uri_int64`](../db.lm2#L21111):**
 
 ```lm2
-db\sql\sqlite3\uri_int64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+db\sql\sqlite3\uri_int64(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8220,10 +8196,10 @@ db\sql\sqlite3\uri_int64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_a
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `sqlite3_filename` | Параметр исходного C-объявления. |
-| `N` | `int` | Параметр исходного C-объявления. |
+| `z` | `c.sqlite3_filename` | — |
+| `N` | `int` | — |
 
 ```c
 SQLITE_API const char * sqlite3_uri_key ( sqlite3_filename z , int N )
@@ -8231,10 +8207,10 @@ SQLITE_API const char * sqlite3_uri_key ( sqlite3_filename z , int N )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_uri_key`](../db.lm2#L21137):**
 
 ```lm2
-db\sql\sqlite3\uri_key(z := input_z; N := input_N)
+db\sql\sqlite3\uri_key(input_z input_N)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8249,10 +8225,10 @@ db\sql\sqlite3\uri_key(z := input_z; N := input_N)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `sqlite3_filename` | Параметр исходного C-объявления. |
-| `zParam` | `const char *` | Параметр исходного C-объявления. |
+| `z` | `c.sqlite3_filename` | — |
+| `zParam` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
 
 ```c
 SQLITE_API const char * sqlite3_uri_parameter ( sqlite3_filename z , const char * zParam )
@@ -8262,10 +8238,10 @@ SQLITE_API const char * sqlite3_uri_parameter ( sqlite3_filename z , const char 
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_uri_parameter`](../db.lm2#L21097):**
 
 ```lm2
-db\sql\sqlite3\uri_parameter(z := input_z; zParam := input_zParam)
+db\sql\sqlite3\uri_parameter(input_z input_zParam)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8278,9 +8254,9 @@ db\sql\sqlite3\uri_parameter(z := input_z; zParam := input_zParam)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_context *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_context` | — |
 
 ```c
 SQLITE_API void * sqlite3_user_data ( sqlite3_context * )
@@ -8293,10 +8269,10 @@ SQLITE_API void * sqlite3_user_data ( sqlite3_context * )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_user_data`](../db.lm2#L24850):**
 
 ```lm2
-db\sql\sqlite3\user_data(arg1 := input_arg1)
+db\sql\sqlite3\user_data(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8309,9 +8285,9 @@ db\sql\sqlite3\user_data(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_value *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_value` | — |
 
 ```c
 SQLITE_API const void * sqlite3_value_blob ( sqlite3_value * )
@@ -8325,10 +8301,10 @@ SQLITE_API const void * sqlite3_value_blob ( sqlite3_value * )
 
 **Native result:** `const void *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_value_blob`](../db.lm2#L25280):**
 
 ```lm2
-db\sql\sqlite3\value_blob(arg1 := input_arg1)
+db\sql\sqlite3\value_blob(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8341,9 +8317,9 @@ db\sql\sqlite3\value_blob(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_value *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_value` | — |
 
 ```c
 SQLITE_API int sqlite3_value_bytes ( sqlite3_value * )
@@ -8351,10 +8327,10 @@ SQLITE_API int sqlite3_value_bytes ( sqlite3_value * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_value_bytes`](../db.lm2#L25322):**
 
 ```lm2
-db\sql\sqlite3\value_bytes(arg1 := input_arg1)
+db\sql\sqlite3\value_bytes(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8369,9 +8345,9 @@ db\sql\sqlite3\value_bytes(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_value *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_value` | — |
 
 ```c
 SQLITE_API int sqlite3_value_bytes16 ( sqlite3_value * )
@@ -8379,10 +8355,10 @@ SQLITE_API int sqlite3_value_bytes16 ( sqlite3_value * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_value_bytes16`](../db.lm2#L25327):**
 
 ```lm2
-db\sql\sqlite3\value_bytes16(arg1 := input_arg1)
+db\sql\sqlite3\value_bytes16(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8397,9 +8373,9 @@ db\sql\sqlite3\value_bytes16(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_value *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_value` | — |
 
 ```c
 SQLITE_API double sqlite3_value_double ( sqlite3_value * )
@@ -8407,10 +8383,10 @@ SQLITE_API double sqlite3_value_double ( sqlite3_value * )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_value_double`](../db.lm2#L25313):**
 
 ```lm2
-db\sql\sqlite3\value_double(arg1 := input_arg1)
+db\sql\sqlite3\value_double(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8425,9 +8401,9 @@ db\sql\sqlite3\value_double(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const sqlite3_value *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_base_sqlite3_readonly_sqlite3_value_640cd85e7d` | — |
 
 ```c
 SQLITE_API sqlite3_value * sqlite3_value_dup ( const sqlite3_value * )
@@ -8439,10 +8415,10 @@ SQLITE_API sqlite3_value * sqlite3_value_dup ( const sqlite3_value * )
 
 **Native result:** `sqlite3_value *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_value_dup`](../db.lm2#L20668):**
 
 ```lm2
-db\sql\sqlite3\value_dup(arg1 := input_arg1)
+db\sql\sqlite3\value_dup(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8455,9 +8431,9 @@ db\sql\sqlite3\value_dup(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_value *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_value` | — |
 
 ```c
 SQLITE_API int sqlite3_value_encoding ( sqlite3_value * )
@@ -8467,10 +8443,10 @@ SQLITE_API int sqlite3_value_encoding ( sqlite3_value * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_value_encoding`](../db.lm2#L25336):**
 
 ```lm2
-db\sql\sqlite3\value_encoding(arg1 := input_arg1)
+db\sql\sqlite3\value_encoding(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8483,9 +8459,9 @@ db\sql\sqlite3\value_encoding(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_value *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_value` | — |
 
 ```c
 SQLITE_API void sqlite3_value_free ( sqlite3_value * )
@@ -8495,10 +8471,10 @@ SQLITE_API void sqlite3_value_free ( sqlite3_value * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_value_free`](../db.lm2#L25390):**
 
 ```lm2
-db\sql\sqlite3\value_free(arg1 := input_arg1)
+db\sql\sqlite3\value_free(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8511,9 +8487,9 @@ db\sql\sqlite3\value_free(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_value *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_value` | — |
 
 ```c
 SQLITE_API int sqlite3_value_frombind ( sqlite3_value * )
@@ -8523,10 +8499,10 @@ SQLITE_API int sqlite3_value_frombind ( sqlite3_value * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_value_frombind`](../db.lm2#L25342):**
 
 ```lm2
-db\sql\sqlite3\value_frombind(arg1 := input_arg1)
+db\sql\sqlite3\value_frombind(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8539,9 +8515,9 @@ db\sql\sqlite3\value_frombind(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_value *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_value` | — |
 
 ```c
 SQLITE_API int sqlite3_value_int ( sqlite3_value * )
@@ -8549,10 +8525,10 @@ SQLITE_API int sqlite3_value_int ( sqlite3_value * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_value_int`](../db.lm2#L25347):**
 
 ```lm2
-db\sql\sqlite3\value_int(arg1 := input_arg1)
+db\sql\sqlite3\value_int(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8567,9 +8543,9 @@ db\sql\sqlite3\value_int(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_value *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_value` | — |
 
 ```c
 SQLITE_API sqlite3_int64 sqlite3_value_int64 ( sqlite3_value * )
@@ -8577,10 +8553,10 @@ SQLITE_API sqlite3_int64 sqlite3_value_int64 ( sqlite3_value * )
 
 **Native result:** `sqlite3_int64`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_value_int64`](../db.lm2#L25304):**
 
 ```lm2
-db\sql\sqlite3\value_int64(arg1 := input_arg1)
+db\sql\sqlite3\value_int64(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8595,9 +8571,9 @@ db\sql\sqlite3\value_int64(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_value *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_value` | — |
 
 ```c
 SQLITE_API int sqlite3_value_nochange ( sqlite3_value * )
@@ -8607,10 +8583,10 @@ SQLITE_API int sqlite3_value_nochange ( sqlite3_value * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_value_nochange`](../db.lm2#L25353):**
 
 ```lm2
-db\sql\sqlite3\value_nochange(arg1 := input_arg1)
+db\sql\sqlite3\value_nochange(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8623,9 +8599,9 @@ db\sql\sqlite3\value_nochange(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_value *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_value` | — |
 
 ```c
 SQLITE_API int sqlite3_value_numeric_type ( sqlite3_value * )
@@ -8635,10 +8611,10 @@ SQLITE_API int sqlite3_value_numeric_type ( sqlite3_value * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_value_numeric_type`](../db.lm2#L25361):**
 
 ```lm2
-db\sql\sqlite3\value_numeric_type(arg1 := input_arg1)
+db\sql\sqlite3\value_numeric_type(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8651,10 +8627,10 @@ db\sql\sqlite3\value_numeric_type(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_value *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_value` | — |
+| `arg2` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
 
 ```c
 SQLITE_API void * sqlite3_value_pointer ( sqlite3_value * , const char * )
@@ -8662,10 +8638,10 @@ SQLITE_API void * sqlite3_value_pointer ( sqlite3_value * , const char * )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_value_pointer`](../db.lm2#L24294):**
 
 ```lm2
-db\sql\sqlite3\value_pointer(arg1 := input_arg1; arg2 := input_arg2)
+db\sql\sqlite3\value_pointer(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8680,9 +8656,9 @@ db\sql\sqlite3\value_pointer(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_value *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_value` | — |
 
 ```c
 SQLITE_API unsigned int sqlite3_value_subtype ( sqlite3_value * )
@@ -8692,10 +8668,10 @@ SQLITE_API unsigned int sqlite3_value_subtype ( sqlite3_value * )
 
 **Native result:** `unsigned int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_value_subtype`](../db.lm2#L25381):**
 
 ```lm2
-db\sql\sqlite3\value_subtype(arg1 := input_arg1)
+db\sql\sqlite3\value_subtype(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8708,9 +8684,9 @@ db\sql\sqlite3\value_subtype(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_value *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_value` | — |
 
 ```c
 SQLITE_API const unsigned char * sqlite3_value_text ( sqlite3_value * )
@@ -8718,10 +8694,10 @@ SQLITE_API const unsigned char * sqlite3_value_text ( sqlite3_value * )
 
 **Native result:** `const unsigned char *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_value_text`](../db.lm2#L25267):**
 
 ```lm2
-db\sql\sqlite3\value_text(arg1 := input_arg1)
+db\sql\sqlite3\value_text(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8736,9 +8712,9 @@ db\sql\sqlite3\value_text(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_value *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_value` | — |
 
 ```c
 SQLITE_API const void * sqlite3_value_text16 ( sqlite3_value * )
@@ -8746,10 +8722,10 @@ SQLITE_API const void * sqlite3_value_text16 ( sqlite3_value * )
 
 **Native result:** `const void *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_value_text16`](../db.lm2#L25285):**
 
 ```lm2
-db\sql\sqlite3\value_text16(arg1 := input_arg1)
+db\sql\sqlite3\value_text16(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8764,9 +8740,9 @@ db\sql\sqlite3\value_text16(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_value *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_value` | — |
 
 ```c
 SQLITE_API const void * sqlite3_value_text16be ( sqlite3_value * )
@@ -8774,10 +8750,10 @@ SQLITE_API const void * sqlite3_value_text16be ( sqlite3_value * )
 
 **Native result:** `const void *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_value_text16be`](../db.lm2#L25290):**
 
 ```lm2
-db\sql\sqlite3\value_text16be(arg1 := input_arg1)
+db\sql\sqlite3\value_text16be(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8792,9 +8768,9 @@ db\sql\sqlite3\value_text16be(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_value *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_value` | — |
 
 ```c
 SQLITE_API const void * sqlite3_value_text16le ( sqlite3_value * )
@@ -8802,10 +8778,10 @@ SQLITE_API const void * sqlite3_value_text16le ( sqlite3_value * )
 
 **Native result:** `const void *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_value_text16le`](../db.lm2#L25295):**
 
 ```lm2
-db\sql\sqlite3\value_text16le(arg1 := input_arg1)
+db\sql\sqlite3\value_text16le(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8820,9 +8796,9 @@ db\sql\sqlite3\value_text16le(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_value *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_value` | — |
 
 ```c
 SQLITE_API int sqlite3_value_type ( sqlite3_value * )
@@ -8832,10 +8808,10 @@ EVIDENCE-OF: R-12793-43283 Каждое значение в SQLite имеет о
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_value_type`](../db.lm2#L25368):**
 
 ```lm2
-db\sql\sqlite3\value_type(arg1 := input_arg1)
+db\sql\sqlite3\value_type(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8848,9 +8824,9 @@ db\sql\sqlite3\value_type(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zVfsName` | `const char *` | Параметр исходного C-объявления. |
+| `zVfsName` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
 
 ```c
 SQLITE_API sqlite3_vfs * sqlite3_vfs_find ( const char * zVfsName )
@@ -8863,10 +8839,10 @@ SQLITE_API sqlite3_vfs * sqlite3_vfs_find ( const char * zVfsName )
 
 **Native result:** `sqlite3_vfs *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_vfs_find`](../db.lm2#L20654):**
 
 ```lm2
-db\sql\sqlite3\vfs_find(zVfsName := input_zVfsName)
+db\sql\sqlite3\vfs_find(input_zVfsName)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8879,10 +8855,10 @@ db\sql\sqlite3\vfs_find(zVfsName := input_zVfsName)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_vfs *` | Параметр исходного C-объявления. |
-| `makeDflt` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_vfs` | — |
+| `makeDflt` | `int` | — |
 
 ```c
 SQLITE_API int sqlite3_vfs_register ( sqlite3_vfs * , int makeDflt )
@@ -8892,10 +8868,10 @@ SQLITE_API int sqlite3_vfs_register ( sqlite3_vfs * , int makeDflt )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_vfs_register`](../db.lm2#L24331):**
 
 ```lm2
-db\sql\sqlite3\vfs_register(arg1 := input_arg1; makeDflt := input_makeDflt)
+db\sql\sqlite3\vfs_register(input_arg1 input_makeDflt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8908,9 +8884,9 @@ db\sql\sqlite3\vfs_register(arg1 := input_arg1; makeDflt := input_makeDflt)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_vfs *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_vfs` | — |
 
 ```c
 SQLITE_API int sqlite3_vfs_unregister ( sqlite3_vfs * )
@@ -8920,10 +8896,10 @@ SQLITE_API int sqlite3_vfs_unregister ( sqlite3_vfs * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_vfs_unregister`](../db.lm2#L25401):**
 
 ```lm2
-db\sql\sqlite3\vfs_unregister(arg1 := input_arg1)
+db\sql\sqlite3\vfs_unregister(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8936,10 +8912,10 @@ db\sql\sqlite3\vfs_unregister(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const char *` | Параметр исходного C-объявления. |
-| `arg2` | `va_list` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `arg2` | `c.va_list` | — |
 
 ```c
 SQLITE_API char * sqlite3_vmprintf ( const char * , va_list )
@@ -8949,10 +8925,10 @@ SQLITE_API char * sqlite3_vmprintf ( const char * , va_list )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_vmprintf`](../db.lm2#L20970):**
 
 ```lm2
-db\sql\sqlite3\vmprintf(arg1 := input_arg1; arg2 := input_arg2)
+db\sql\sqlite3\vmprintf(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8965,12 +8941,12 @@ db\sql\sqlite3\vmprintf(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | Параметр исходного C-объявления. |
-| `arg2` | `char *` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
-| `arg4` | `va_list` | Параметр исходного C-объявления. |
+| `arg1` | `int` | — |
+| `arg2` | `@char` | — |
+| `arg3` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `arg4` | `c.va_list` | — |
 
 ```c
 SQLITE_API char * sqlite3_vsnprintf ( int , char * , const char * , va_list )
@@ -8984,10 +8960,10 @@ sqlite3_vsnprintf() — вариант с переменным числом argu
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_vsnprintf`](../db.lm2#L21261):**
 
 ```lm2
-db\sql\sqlite3\vsnprintf(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+db\sql\sqlite3\vsnprintf(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9000,10 +8976,10 @@ db\sql\sqlite3\vsnprintf(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_a
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_index_info *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_index_info` | — |
+| `arg2` | `int` | — |
 
 ```c
 SQLITE_API const char * sqlite3_vtab_collation ( sqlite3_index_info * , int )
@@ -9027,10 +9003,10 @@ SQLITE_API const char * sqlite3_vtab_collation ( sqlite3_index_info * , int )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_vtab_collation`](../db.lm2#L23072):**
 
 ```lm2
-db\sql\sqlite3\vtab_collation(arg1 := input_arg1; arg2 := input_arg2)
+db\sql\sqlite3\vtab_collation(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9043,13 +9019,13 @@ db\sql\sqlite3\vtab_collation(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `op` | `int` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
+| `op` | `int` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 SQLITE_API int sqlite3_vtab_config ( sqlite3 * , int op , ... )
@@ -9059,7 +9035,7 @@ SQLITE_API int sqlite3_vtab_config ( sqlite3 * , int op , ... )
 
 **Native result:** `int`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `sqlite3_vtab_config`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [sqlite3.h:10271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10271) · [sqlite3.h:10289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10289)
 
@@ -9069,9 +9045,9 @@ SQLITE_API int sqlite3_vtab_config ( sqlite3 * , int op , ... )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_index_info *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_index_info` | — |
 
 ```c
 SQLITE_API int sqlite3_vtab_distinct ( sqlite3_index_info * )
@@ -9083,10 +9059,10 @@ SQLITE_API int sqlite3_vtab_distinct ( sqlite3_index_info * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_vtab_distinct`](../db.lm2#L24896):**
 
 ```lm2
-db\sql\sqlite3\vtab_distinct(arg1 := input_arg1)
+db\sql\sqlite3\vtab_distinct(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9099,11 +9075,11 @@ db\sql\sqlite3\vtab_distinct(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_index_info *` | Параметр исходного C-объявления. |
-| `iCons` | `int` | Параметр исходного C-объявления. |
-| `bHandle` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_index_info` | — |
+| `iCons` | `int` | — |
+| `bHandle` | `int` | — |
 
 ```c
 SQLITE_API int sqlite3_vtab_in ( sqlite3_index_info * , int iCons , int bHandle )
@@ -9117,10 +9093,10 @@ SQLITE_API int sqlite3_vtab_in ( sqlite3_index_info * , int iCons , int bHandle 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_vtab_in`](../db.lm2#L23090):**
 
 ```lm2
-db\sql\sqlite3\vtab_in(arg1 := input_arg1; iCons := input_iCons; bHandle := input_bHandle)
+db\sql\sqlite3\vtab_in(input_arg1 input_iCons input_bHandle)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9133,10 +9109,10 @@ db\sql\sqlite3\vtab_in(arg1 := input_arg1; iCons := input_iCons; bHandle := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pVal` | `sqlite3_value *` | Параметр исходного C-объявления. |
-| `ppOut` | `sqlite3_value * *` | Параметр исходного C-объявления. |
+| `pVal` | `@c.sqlite3_value` | — |
+| `ppOut` | `@@c.sqlite3_value` | — |
 
 ```c
 SQLITE_API int sqlite3_vtab_in_first ( sqlite3_value * pVal , sqlite3_value * * ppOut )
@@ -9149,10 +9125,10 @@ SQLITE_API int sqlite3_vtab_in_first ( sqlite3_value * pVal , sqlite3_value * * 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_vtab_in_first`](../db.lm2#L24309):**
 
 ```lm2
-db\sql\sqlite3\vtab_in_first(pVal := input_pVal; ppOut := input_ppOut)
+db\sql\sqlite3\vtab_in_first(input_pVal input_ppOut)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9165,10 +9141,10 @@ db\sql\sqlite3\vtab_in_first(pVal := input_pVal; ppOut := input_ppOut)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pVal` | `sqlite3_value *` | Параметр исходного C-объявления. |
-| `ppOut` | `sqlite3_value * *` | Параметр исходного C-объявления. |
+| `pVal` | `@c.sqlite3_value` | — |
+| `ppOut` | `@@c.sqlite3_value` | — |
 
 ```c
 SQLITE_API int sqlite3_vtab_in_next ( sqlite3_value * pVal , sqlite3_value * * ppOut )
@@ -9178,10 +9154,10 @@ SQLITE_API int sqlite3_vtab_in_next ( sqlite3_value * pVal , sqlite3_value * * p
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_vtab_in_next`](../db.lm2#L24317):**
 
 ```lm2
-db\sql\sqlite3\vtab_in_next(pVal := input_pVal; ppOut := input_ppOut)
+db\sql\sqlite3\vtab_in_next(input_pVal input_ppOut)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9194,9 +9170,9 @@ db\sql\sqlite3\vtab_in_next(pVal := input_pVal; ppOut := input_ppOut)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_context *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_context` | — |
 
 ```c
 SQLITE_API int sqlite3_vtab_nochange ( sqlite3_context * )
@@ -9219,10 +9195,10 @@ SQLITE_API int sqlite3_vtab_nochange ( sqlite3_context * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_vtab_nochange`](../db.lm2#L24837):**
 
 ```lm2
-db\sql\sqlite3\vtab_nochange(arg1 := input_arg1)
+db\sql\sqlite3\vtab_nochange(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9235,9 +9211,9 @@ db\sql\sqlite3\vtab_nochange(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | — |
 
 ```c
 SQLITE_API int sqlite3_vtab_on_conflict ( sqlite3 * )
@@ -9253,10 +9229,10 @@ SQLITE_API int sqlite3_vtab_on_conflict ( sqlite3 * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_vtab_on_conflict`](../db.lm2#L24677):**
 
 ```lm2
-db\sql\sqlite3\vtab_on_conflict(arg1 := input_arg1)
+db\sql\sqlite3\vtab_on_conflict(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9269,11 +9245,11 @@ db\sql\sqlite3\vtab_on_conflict(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_index_info *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
-| `ppVal` | `sqlite3_value * *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_index_info` | Копия первого аргумента xBestIndex |
+| `arg2` | `int` | Constraint, для которого требуется RHS |
+| `ppVal` | `@@c.sqlite3_value` | Здесь записывается извлечённое значение |
 
 ```c
 SQLITE_API int sqlite3_vtab_rhs_value ( sqlite3_index_info * , int , sqlite3_value * * ppVal )
@@ -9283,15 +9259,15 @@ SQLITE_API int sqlite3_vtab_rhs_value ( sqlite3_index_info * , int , sqlite3_val
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_vtab_rhs_value`](../db.lm2#L23107):**
 
 ```lm2
-db\sql\sqlite3\vtab_rhs_value(arg1 := input_arg1; arg2 := input_arg2; ppVal := input_ppVal)
+db\sql\sqlite3\vtab_rhs_value(input_arg1 input_arg2 input_ppVal)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:10656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10656) · [sqlite3.h:10696](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10696)
+Источник: [sqlite3.h:10656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10656) · [sqlite3.h:10696](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10696) · [sqlite3.c:174304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L174304) · [sqlite3.c:174305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L174305) · [sqlite3.c:174306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L174306)
 
 
 <a id="method-capi_80d10de21a109dd1"></a>
@@ -9299,10 +9275,10 @@ db\sql\sqlite3\vtab_rhs_value(arg1 := input_arg1; arg2 := input_arg2; ppVal := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `N` | `int` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | — |
+| `N` | `int` | — |
 
 ```c
 SQLITE_API int sqlite3_wal_autocheckpoint ( sqlite3 * db , int N )
@@ -9322,10 +9298,10 @@ SQLITE_API int sqlite3_wal_autocheckpoint ( sqlite3 * db , int N )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_wal_autocheckpoint`](../db.lm2#L23167):**
 
 ```lm2
-db\sql\sqlite3\wal_autocheckpoint(db := input_db; N := input_N)
+db\sql\sqlite3\wal_autocheckpoint(input_db input_N)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9338,10 +9314,10 @@ db\sql\sqlite3\wal_autocheckpoint(db := input_db; N := input_N)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `zDb` | `const char *` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | — |
+| `zDb` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
 
 ```c
 SQLITE_API int sqlite3_wal_checkpoint ( sqlite3 * db , const char * zDb )
@@ -9355,10 +9331,10 @@ SQLITE_API int sqlite3_wal_checkpoint ( sqlite3 * db , const char * zDb )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_wal_checkpoint`](../db.lm2#L21636):**
 
 ```lm2
-db\sql\sqlite3\wal_checkpoint(db := input_db; zDb := input_zDb)
+db\sql\sqlite3\wal_checkpoint(input_db input_zDb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9371,13 +9347,13 @@ db\sql\sqlite3\wal_checkpoint(db := input_db; zDb := input_zDb)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `zDb` | `const char *` | Параметр исходного C-объявления. |
-| `eMode` | `int` | Параметр исходного C-объявления. |
-| `pnLog` | `int *` | Параметр исходного C-объявления. |
-| `pnCkpt` | `int *` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | Handle database |
+| `zDb` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | Имя подключённой database либо NULL. |
+| `eMode` | `int` | Значение SQLITE_CHECKPOINT_* |
+| `pnLog` | `@int` | [out] Размер WAL log в frames. |
+| `pnCkpt` | `@int` | [out] Общее число frames, обработанных checkpoint. |
 
 ```c
 SQLITE_API int sqlite3_wal_checkpoint_v2 ( sqlite3 * db , const char * zDb , int eMode , int * pnLog , int * pnCkpt )
@@ -9387,15 +9363,15 @@ SQLITE_API int sqlite3_wal_checkpoint_v2 ( sqlite3 * db , const char * zDb , int
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_wal_checkpoint_v2`](../db.lm2#L22069):**
 
 ```lm2
-db\sql\sqlite3\wal_checkpoint_v2(db := input_db; zDb := input_zDb; eMode := input_eMode; pnLog := input_pnLog; pnCkpt := input_pnCkpt)
+db\sql\sqlite3\wal_checkpoint_v2(input_db input_zDb input_eMode input_pnLog input_pnCkpt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:10151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10151) · [sqlite3.h:10248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10248)
+Источник: [sqlite3.h:10151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10151) · [sqlite3.h:10248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10248) · [sqlite3.c:10570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L10570) · [sqlite3.c:10572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L10572) · [sqlite3.c:10574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L10574) · [sqlite3.c:10573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L10573) · [sqlite3.c:10571](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L10571)
 
 
 <a id="method-capi_5f23495b42d7a29c"></a>
@@ -9403,11 +9379,11 @@ db\sql\sqlite3\wal_checkpoint_v2(db := input_db; zDb := input_zDb; eMode := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `arg2` | `int ( * ) ( void * , sqlite3 * , const char * , int )` | Параметр исходного C-объявления. |
-| `arg3` | `void *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3` | Присоединить hook к этому db handle |
+| `arg2` | `c.lmx_base_sqlite3_int_void_sqlite3_readonly_char_int_e180ec8ce7` | — |
+| `arg3` | `@` | Первый аргумент, передаваемый xCallback() |
 
 ```c
 SQLITE_API void * sqlite3_wal_hook ( sqlite3 * , int ( * ) ( void * , sqlite3 * , const char * , int ) , void * )
@@ -9417,15 +9393,15 @@ SQLITE_API void * sqlite3_wal_hook ( sqlite3 * , int ( * ) ( void * , sqlite3 * 
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_wal_hook`](../db.lm2#L21521):**
 
 ```lm2
-db\sql\sqlite3\wal_hook(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+db\sql\sqlite3\wal_hook(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:10043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10043) · [sqlite3.h:10091](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10091)
+Источник: [sqlite3.h:10043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10043) · [sqlite3.h:10091](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10091) · [sqlite3.c:190904](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190904) · [sqlite3.c:190906](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190906)
 
 
 <a id="method-capi_da662ed5374069b1"></a>
@@ -9433,10 +9409,10 @@ db\sql\sqlite3\wal_hook(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_ar
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `unsigned long` | Параметр исходного C-объявления. |
-| `zValue` | `void *` | Параметр исходного C-объявления. |
+| `type` | `c.lmx_base_sqlite3_unsigned_long_9d1d720163` | Identifier directory, которая устанавливается или сбрасывается |
+| `zValue` | `@` | Новое значение устанавливаемой или сбрасываемой directory |
 
 ```c
 SQLITE_API int sqlite3_win32_set_directory ( unsigned long type , void * zValue )
@@ -9446,15 +9422,15 @@ SQLITE_API int sqlite3_win32_set_directory ( unsigned long type , void * zValue 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_win32_set_directory`](../db.lm2#L21067):**
 
 ```lm2
-db\sql\sqlite3\win32_set_directory(type := input_type; zValue := input_zValue)
+db\sql\sqlite3\win32_set_directory(input_type input_zValue)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:6961](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6961) · [sqlite3.h:6980](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6980)
+Источник: [sqlite3.h:6961](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6961) · [sqlite3.h:6980](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6980) · [sqlite3.c:7302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L7302) · [sqlite3.c:7303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L7303)
 
 
 <a id="method-capi_ce2543d7f21944af"></a>
@@ -9462,10 +9438,10 @@ db\sql\sqlite3\win32_set_directory(type := input_type; zValue := input_zValue)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `unsigned long` | Параметр исходного C-объявления. |
-| `zValue` | `const void *` | Параметр исходного C-объявления. |
+| `type` | `c.lmx_base_sqlite3_unsigned_long_9d1d720163` | Identifier directory, которая устанавливается или сбрасывается |
+| `zValue` | `c.lmx_base_sqlite3_readonly_void_428a846f61` | Новое значение устанавливаемой или сбрасываемой directory |
 
 ```c
 SQLITE_API int sqlite3_win32_set_directory16 ( unsigned long type , const void * zValue )
@@ -9473,17 +9449,15 @@ SQLITE_API int sqlite3_win32_set_directory16 ( unsigned long type , const void *
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_win32_set_directory16`](../db.lm2#L21039):**
 
 ```lm2
-db\sql\sqlite3\win32_set_directory16(type := input_type; zValue := input_zValue)
+db\sql\sqlite3\win32_set_directory16(input_type input_zValue)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:6985](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6985)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [sqlite3.h:6985](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6985) · [sqlite3.c:50648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L50648) · [sqlite3.c:50649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L50649)
 
 
 <a id="method-capi_244c77aa1bf150a4"></a>
@@ -9491,10 +9465,10 @@ db\sql\sqlite3\win32_set_directory16(type := input_type; zValue := input_zValue)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `unsigned long` | Параметр исходного C-объявления. |
-| `zValue` | `const char *` | Параметр исходного C-объявления. |
+| `type` | `c.lmx_base_sqlite3_unsigned_long_9d1d720163` | Identifier directory, которая устанавливается или сбрасывается |
+| `zValue` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | Новое значение устанавливаемой или сбрасываемой directory |
 
 ```c
 SQLITE_API int sqlite3_win32_set_directory8 ( unsigned long type , const char * zValue )
@@ -9502,17 +9476,15 @@ SQLITE_API int sqlite3_win32_set_directory8 ( unsigned long type , const char * 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_win32_set_directory8`](../db.lm2#L21051):**
 
 ```lm2
-db\sql\sqlite3\win32_set_directory8(type := input_type; zValue := input_zValue)
+db\sql\sqlite3\win32_set_directory8(input_type input_zValue)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:6984](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6984)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [sqlite3.h:6984](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6984) · [sqlite3.c:50604](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L50604) · [sqlite3.c:50605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L50605)
 
 
 <a id="method-capi_a4a5f269247467f5"></a>
@@ -9520,11 +9492,11 @@ db\sql\sqlite3\win32_set_directory8(type := input_type; zValue := input_zValue)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_changegroup *` | Параметр исходного C-объявления. |
-| `nData` | `int` | Параметр исходного C-объявления. |
-| `pData` | `void *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_changegroup` | — |
+| `nData` | `int` | — |
+| `pData` | `@` | — |
 
 ```c
 SQLITE_API int sqlite3changegroup_add ( sqlite3_changegroup * , int nData , void * pData )
@@ -9537,10 +9509,10 @@ SQLITE_API int sqlite3changegroup_add ( sqlite3_changegroup * , int nData , void
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3changegroup_add`](../db.lm2#L22609):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changegroup_add(arg1 := input_arg1; nData := input_nData; pData := input_pData)
+db\sql\sqlite3\sqlite3changegroup_add(input_arg1 input_nData input_pData)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9553,10 +9525,10 @@ db\sql\sqlite3\sqlite3changegroup_add(arg1 := input_arg1; nData := input_nData; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_changegroup *` | Параметр исходного C-объявления. |
-| `arg2` | `sqlite3_changeset_iter *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_changegroup` | — |
+| `arg2` | `@c.sqlite3_changeset_iter` | — |
 
 ```c
 SQLITE_API int sqlite3changegroup_add_change ( sqlite3_changegroup * , sqlite3_changeset_iter * )
@@ -9568,10 +9540,10 @@ SQLITE_API int sqlite3changegroup_add_change ( sqlite3_changegroup * , sqlite3_c
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3changegroup_add_change`](../db.lm2#L22661):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changegroup_add_change(arg1 := input_arg1; arg2 := input_arg2)
+db\sql\sqlite3\sqlite3changegroup_add_change(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9584,11 +9556,11 @@ db\sql\sqlite3\sqlite3changegroup_add_change(arg1 := input_arg1; arg2 := input_a
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_changegroup *` | Параметр исходного C-объявления. |
-| `xInput` | `int ( * ) ( void * pIn , void * pData , int * pnData )` | Параметр исходного C-объявления. |
-| `pIn` | `void *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_changegroup` | — |
+| `xInput` | `c.lmx_base_sqlite3_int_void_pIn_void_pData_int_pnData_20e0c6be17` | — |
+| `pIn` | `@` | — |
 
 ```c
 SQLITE_API int sqlite3changegroup_add_strm ( sqlite3_changegroup * , int ( * xInput ) ( void * pIn , void * pData , int * pnData ) , void * pIn )
@@ -9598,10 +9570,10 @@ SQLITE_API int sqlite3changegroup_add_strm ( sqlite3_changegroup * , int ( * xIn
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3changegroup_add_strm`](../db.lm2#L22441):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changegroup_add_strm(arg1 := input_arg1; xInput := input_xInput; pIn := input_pIn)
+db\sql\sqlite3\sqlite3changegroup_add_strm(input_arg1 input_xInput input_pIn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9614,13 +9586,13 @@ db\sql\sqlite3\sqlite3changegroup_add_strm(arg1 := input_arg1; xInput := input_x
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_changegroup *` | Параметр исходного C-объявления. |
-| `eOp` | `int` | Параметр исходного C-объявления. |
-| `zTab` | `const char *` | Параметр исходного C-объявления. |
-| `bIndirect` | `int` | Параметр исходного C-объявления. |
-| `pzErr` | `char * *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_changegroup` | — |
+| `eOp` | `int` | — |
+| `zTab` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `bIndirect` | `int` | — |
+| `pzErr` | `@@char` | — |
 
 ```c
 SQLITE_API int sqlite3changegroup_change_begin ( sqlite3_changegroup * , int eOp , const char * zTab , int bIndirect , char * * pzErr )
@@ -9632,10 +9604,10 @@ SQLITE_API int sqlite3changegroup_change_begin ( sqlite3_changegroup * , int eOp
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3changegroup_change_begin`](../db.lm2#L22478):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changegroup_change_begin(arg1 := input_arg1; eOp := input_eOp; zTab := input_zTab; bIndirect := input_bIndirect; pzErr := input_pzErr)
+db\sql\sqlite3\sqlite3changegroup_change_begin(input_arg1 input_eOp input_zTab input_bIndirect input_pzErr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9648,13 +9620,13 @@ db\sql\sqlite3\sqlite3changegroup_change_begin(arg1 := input_arg1; eOp := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_changegroup *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
-| `pVal` | `const void *` | Параметр исходного C-объявления. |
-| `nVal` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_changegroup` | — |
+| `arg2` | `int` | — |
+| `arg3` | `int` | — |
+| `pVal` | `c.lmx_base_sqlite3_readonly_void_428a846f61` | — |
+| `nVal` | `int` | — |
 
 ```c
 SQLITE_API int sqlite3changegroup_change_blob ( sqlite3_changegroup * , int , int , const void * pVal , int nVal )
@@ -9666,10 +9638,10 @@ SQLITE_API int sqlite3changegroup_change_blob ( sqlite3_changegroup * , int , in
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3changegroup_change_blob`](../db.lm2#L22537):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changegroup_change_blob(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; pVal := input_pVal; nVal := input_nVal)
+db\sql\sqlite3\sqlite3changegroup_change_blob(input_arg1 input_arg2 input_arg3 input_pVal input_nVal)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9682,12 +9654,12 @@ db\sql\sqlite3\sqlite3changegroup_change_blob(arg1 := input_arg1; arg2 := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_changegroup *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
-| `arg4` | `double` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_changegroup` | — |
+| `arg2` | `int` | — |
+| `arg3` | `int` | — |
+| `arg4` | `double` | — |
 
 ```c
 SQLITE_API int sqlite3changegroup_change_double ( sqlite3_changegroup * , int , int , double )
@@ -9699,10 +9671,10 @@ SQLITE_API int sqlite3changegroup_change_double ( sqlite3_changegroup * , int , 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3changegroup_change_double`](../db.lm2#L22576):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changegroup_change_double(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+db\sql\sqlite3\sqlite3changegroup_change_double(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9715,11 +9687,11 @@ db\sql\sqlite3\sqlite3changegroup_change_double(arg1 := input_arg1; arg2 := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_changegroup *` | Параметр исходного C-объявления. |
-| `bDiscard` | `int` | Параметр исходного C-объявления. |
-| `pzErr` | `char * *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_changegroup` | — |
+| `bDiscard` | `int` | — |
+| `pzErr` | `@@char` | — |
 
 ```c
 SQLITE_API int sqlite3changegroup_change_finish ( sqlite3_changegroup * , int bDiscard , char * * pzErr )
@@ -9731,10 +9703,10 @@ SQLITE_API int sqlite3changegroup_change_finish ( sqlite3_changegroup * , int bD
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3changegroup_change_finish`](../db.lm2#L22627):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changegroup_change_finish(arg1 := input_arg1; bDiscard := input_bDiscard; pzErr := input_pzErr)
+db\sql\sqlite3\sqlite3changegroup_change_finish(input_arg1 input_bDiscard input_pzErr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9747,12 +9719,12 @@ db\sql\sqlite3\sqlite3changegroup_change_finish(arg1 := input_arg1; bDiscard := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_changegroup *` | Параметр исходного C-объявления. |
-| `bNew` | `int` | Параметр исходного C-объявления. |
-| `iCol` | `int` | Параметр исходного C-объявления. |
-| `iVal` | `sqlite3_int64` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_changegroup` | — |
+| `bNew` | `int` | — |
+| `iCol` | `int` | — |
+| `iVal` | `c.sqlite3_int64` | — |
 
 ```c
 SQLITE_API int sqlite3changegroup_change_int64 ( sqlite3_changegroup * , int bNew , int iCol , sqlite3_int64 iVal )
@@ -9764,10 +9736,10 @@ SQLITE_API int sqlite3changegroup_change_int64 ( sqlite3_changegroup * , int bNe
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3changegroup_change_int64`](../db.lm2#L22557):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changegroup_change_int64(arg1 := input_arg1; bNew := input_bNew; iCol := input_iCol; iVal := input_iVal)
+db\sql\sqlite3\sqlite3changegroup_change_int64(input_arg1 input_bNew input_iCol input_iVal)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9780,11 +9752,11 @@ db\sql\sqlite3\sqlite3changegroup_change_int64(arg1 := input_arg1; bNew := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_changegroup *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_changegroup` | — |
+| `arg2` | `int` | — |
+| `arg3` | `int` | — |
 
 ```c
 SQLITE_API int sqlite3changegroup_change_null ( sqlite3_changegroup * , int , int )
@@ -9796,10 +9768,10 @@ SQLITE_API int sqlite3changegroup_change_null ( sqlite3_changegroup * , int , in
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3changegroup_change_null`](../db.lm2#L22495):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changegroup_change_null(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+db\sql\sqlite3\sqlite3changegroup_change_null(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9812,13 +9784,13 @@ db\sql\sqlite3\sqlite3changegroup_change_null(arg1 := input_arg1; arg2 := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_changegroup *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
-| `pVal` | `const char *` | Параметр исходного C-объявления. |
-| `nVal` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_changegroup` | — |
+| `arg2` | `int` | — |
+| `arg3` | `int` | — |
+| `pVal` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `nVal` | `int` | — |
 
 ```c
 SQLITE_API int sqlite3changegroup_change_text ( sqlite3_changegroup * , int , int , const char * pVal , int nVal )
@@ -9830,10 +9802,10 @@ SQLITE_API int sqlite3changegroup_change_text ( sqlite3_changegroup * , int , in
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3changegroup_change_text`](../db.lm2#L22516):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changegroup_change_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; pVal := input_pVal; nVal := input_nVal)
+db\sql\sqlite3\sqlite3changegroup_change_text(input_arg1 input_arg2 input_arg3 input_pVal input_nVal)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9846,11 +9818,11 @@ db\sql\sqlite3\sqlite3changegroup_change_text(arg1 := input_arg1; arg2 := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_changegroup *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
-| `pArg` | `void *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_changegroup` | — |
+| `arg2` | `int` | — |
+| `pArg` | `@` | — |
 
 ```c
 SQLITE_API int sqlite3changegroup_config ( sqlite3_changegroup * , int , void * pArg )
@@ -9862,10 +9834,10 @@ SQLITE_API int sqlite3changegroup_config ( sqlite3_changegroup * , int , void * 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3changegroup_config`](../db.lm2#L22592):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changegroup_config(arg1 := input_arg1; arg2 := input_arg2; pArg := input_pArg)
+db\sql\sqlite3\sqlite3changegroup_config(input_arg1 input_arg2 input_pArg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9878,9 +9850,9 @@ db\sql\sqlite3\sqlite3changegroup_config(arg1 := input_arg1; arg2 := input_arg2;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_changegroup *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_changegroup` | — |
 
 ```c
 SQLITE_API void sqlite3changegroup_delete ( sqlite3_changegroup * )
@@ -9892,10 +9864,10 @@ SQLITE_API void sqlite3changegroup_delete ( sqlite3_changegroup * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3changegroup_delete`](../db.lm2#L24792):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changegroup_delete(arg1 := input_arg1)
+db\sql\sqlite3\sqlite3changegroup_delete(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9908,9 +9880,9 @@ db\sql\sqlite3\sqlite3changegroup_delete(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pp` | `sqlite3_changegroup * *` | Параметр исходного C-объявления. |
+| `pp` | `@@c.sqlite3_changegroup` | — |
 
 ```c
 SQLITE_API int sqlite3changegroup_new ( sqlite3_changegroup * * pp )
@@ -9922,10 +9894,10 @@ SQLITE_API int sqlite3changegroup_new ( sqlite3_changegroup * * pp )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3changegroup_new`](../db.lm2#L25415):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changegroup_new(pp := input_pp)
+db\sql\sqlite3\sqlite3changegroup_new(input_pp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9938,11 +9910,11 @@ db\sql\sqlite3\sqlite3changegroup_new(pp := input_pp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_changegroup *` | Параметр исходного C-объявления. |
-| `pnData` | `int *` | Параметр исходного C-объявления. |
-| `ppData` | `void * *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_changegroup` | — |
+| `pnData` | `@int` | [out] Размер выходного buffer в bytes |
+| `ppData` | `@@` | [out] Pointer на выходной buffer |
 
 ```c
 SQLITE_API int sqlite3changegroup_output ( sqlite3_changegroup * , int * pnData , void * * ppData )
@@ -9955,15 +9927,15 @@ SQLITE_API int sqlite3changegroup_output ( sqlite3_changegroup * , int * pnData 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3changegroup_output`](../db.lm2#L22679):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changegroup_output(arg1 := input_arg1; pnData := input_pnData; ppData := input_ppData)
+db\sql\sqlite3\sqlite3changegroup_output(input_arg1 input_pnData input_ppData)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.c:241902](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241902) · [sqlite3.h:12660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12660) · [sqlite3.h:12685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12685)
+Источник: [sqlite3.c:241902](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241902) · [sqlite3.h:12660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12660) · [sqlite3.h:12685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12685) · [sqlite3.c:13008](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13008) · [sqlite3.c:13009](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13009)
 
 
 <a id="method-capi_a92f59441818cabf"></a>
@@ -9971,11 +9943,11 @@ db\sql\sqlite3\sqlite3changegroup_output(arg1 := input_arg1; pnData := input_pnD
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_changegroup *` | Параметр исходного C-объявления. |
-| `xOutput` | `int ( * ) ( void * pOut , const void * pData , int nData )` | Параметр исходного C-объявления. |
-| `pOut` | `void *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_changegroup` | — |
+| `xOutput` | `c.lmx_base_sqlite3_int_void_pOut_readonly_void_pData_int_nData_d692c7f9e1` | — |
+| `pOut` | `@` | — |
 
 ```c
 SQLITE_API int sqlite3changegroup_output_strm ( sqlite3_changegroup * , int ( * xOutput ) ( void * pOut , const void * pData , int nData ) , void * pOut )
@@ -9985,10 +9957,10 @@ SQLITE_API int sqlite3changegroup_output_strm ( sqlite3_changegroup * , int ( * 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3changegroup_output_strm`](../db.lm2#L22456):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changegroup_output_strm(arg1 := input_arg1; xOutput := input_xOutput; pOut := input_pOut)
+db\sql\sqlite3\sqlite3changegroup_output_strm(input_arg1 input_xOutput input_pOut)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10001,11 +9973,11 @@ db\sql\sqlite3\sqlite3changegroup_output_strm(arg1 := input_arg1; xOutput := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_changegroup *` | Параметр исходного C-объявления. |
-| `arg2` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `zDb` | `const char *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_changegroup` | — |
+| `arg2` | `@c.sqlite3` | — |
+| `zDb` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
 
 ```c
 SQLITE_API int sqlite3changegroup_schema ( sqlite3_changegroup * , sqlite3 * , const char * zDb )
@@ -10017,10 +9989,10 @@ SQLITE_API int sqlite3changegroup_schema ( sqlite3_changegroup * , sqlite3 * , c
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3changegroup_schema`](../db.lm2#L22645):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changegroup_schema(arg1 := input_arg1; arg2 := input_arg2; zDb := input_zDb)
+db\sql\sqlite3\sqlite3changegroup_schema(input_arg1 input_arg2 input_zDb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10033,14 +10005,14 @@ db\sql\sqlite3\sqlite3changegroup_schema(arg1 := input_arg1; arg2 := input_arg2;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `nChangeset` | `int` | Параметр исходного C-объявления. |
-| `pChangeset` | `void *` | Параметр исходного C-объявления. |
-| `xFilter` | `int ( * ) ( void * pCtx , const char * zTab )` | Параметр исходного C-объявления. |
-| `xConflict` | `int ( * ) ( void * pCtx , int eConflict , sqlite3_changeset_iter * p )` | Параметр исходного C-объявления. |
-| `pCtx` | `void *` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | Применить изменение к "main" db этого handle |
+| `nChangeset` | `int` | Размер changeset в bytes |
+| `pChangeset` | `@` | Blob changeset |
+| `xFilter` | `c.lmx_base_sqlite3_int_void_pCtx_readonly_char_zTab_07bd7f1d64` | — |
+| `xConflict` | `c.lmx_base_sqlite3_int_void_pCtx_int_eConflict_sqlite3_changeset_it_89f6264503` | — |
+| `pCtx` | `@` | Первый аргумент, передаваемый xConflict |
 
 ```c
 SQLITE_API int sqlite3changeset_apply ( sqlite3 * db , int nChangeset , void * pChangeset , int ( * xFilter ) ( void * pCtx , const char * zTab ) , int ( * xConflict ) ( void * pCtx , int eConflict , sqlite3_changeset_iter * p ) , void * pCtx )
@@ -10050,15 +10022,15 @@ SQLITE_API int sqlite3changeset_apply ( sqlite3 * db , int nChangeset , void * p
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3changeset_apply`](../db.lm2#L23276):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_apply(db := input_db; nChangeset := input_nChangeset; pChangeset := input_pChangeset; xFilter := input_xFilter; xConflict := input_xConflict; pCtx := input_pCtx)
+db\sql\sqlite3\sqlite3changeset_apply(input_db input_nChangeset input_pChangeset input_xFilter input_xConflict input_pCtx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:12697](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12697) · [sqlite3.h:12867](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12867)
+Источник: [sqlite3.h:12697](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12697) · [sqlite3.h:12867](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12867) · [sqlite3.c:13189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13189) · [sqlite3.c:13190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13190) · [sqlite3.c:13191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13191) · [sqlite3.c:13201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13201)
 
 
 <a id="method-capi_fb4bab4136f11582"></a>
@@ -10066,14 +10038,14 @@ db\sql\sqlite3\sqlite3changeset_apply(db := input_db; nChangeset := input_nChang
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `xInput` | `int ( * ) ( void * pIn , void * pData , int * pnData )` | Параметр исходного C-объявления. |
-| `pIn` | `void *` | Параметр исходного C-объявления. |
-| `xFilter` | `int ( * ) ( void * pCtx , const char * zTab )` | Параметр исходного C-объявления. |
-| `xConflict` | `int ( * ) ( void * pCtx , int eConflict , sqlite3_changeset_iter * p )` | Параметр исходного C-объявления. |
-| `pCtx` | `void *` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | Применить изменение к "main" db этого handle |
+| `xInput` | `c.lmx_base_sqlite3_int_void_pIn_void_pData_int_pnData_20e0c6be17` | Входная функция |
+| `pIn` | `@` | Первый arg для xInput |
+| `xFilter` | `c.lmx_base_sqlite3_int_void_pCtx_readonly_char_zTab_07bd7f1d64` | — |
+| `xConflict` | `c.lmx_base_sqlite3_int_void_pCtx_int_eConflict_sqlite3_changeset_it_89f6264503` | — |
+| `pCtx` | `@` | Первый аргумент, передаваемый xConflict |
 
 ```c
 SQLITE_API int sqlite3changeset_apply_strm ( sqlite3 * db , int ( * xInput ) ( void * pIn , void * pData , int * pnData ) , void * pIn , int ( * xFilter ) ( void * pCtx , const char * zTab ) , int ( * xConflict ) ( void * pCtx , int eConflict , sqlite3_changeset_iter * p ) , void * pCtx )
@@ -10083,15 +10055,15 @@ SQLITE_API int sqlite3changeset_apply_strm ( sqlite3 * db , int ( * xInput ) ( v
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3changeset_apply_strm`](../db.lm2#L21451):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_apply_strm(db := input_db; xInput := input_xInput; pIn := input_pIn; xFilter := input_xFilter; xConflict := input_xConflict; pCtx := input_pCtx)
+db\sql\sqlite3\sqlite3changeset_apply_strm(input_db input_xInput input_pIn input_xFilter input_xConflict input_pCtx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:13225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13225) · [sqlite3.h:13315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13315)
+Источник: [sqlite3.h:13225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13225) · [sqlite3.h:13315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13315) · [sqlite3.c:13637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13637) · [sqlite3.c:13649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13649) · [sqlite3.c:13639](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13639) · [sqlite3.c:13638](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13638)
 
 
 <a id="method-capi_9715fb4863f9bb44"></a>
@@ -10099,17 +10071,17 @@ db\sql\sqlite3\sqlite3changeset_apply_strm(db := input_db; xInput := input_xInpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `nChangeset` | `int` | Параметр исходного C-объявления. |
-| `pChangeset` | `void *` | Параметр исходного C-объявления. |
-| `xFilter` | `int ( * ) ( void * pCtx , const char * zTab )` | Параметр исходного C-объявления. |
-| `xConflict` | `int ( * ) ( void * pCtx , int eConflict , sqlite3_changeset_iter * p )` | Параметр исходного C-объявления. |
-| `pCtx` | `void *` | Параметр исходного C-объявления. |
-| `ppRebase` | `void * *` | Параметр исходного C-объявления. |
-| `pnRebase` | `int *` | Параметр исходного C-объявления. |
-| `flags` | `int` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | Применить изменение к "main" db этого handle |
+| `nChangeset` | `int` | Размер changeset в bytes |
+| `pChangeset` | `@` | Blob changeset |
+| `xFilter` | `c.lmx_base_sqlite3_int_void_pCtx_readonly_char_zTab_07bd7f1d64` | — |
+| `xConflict` | `c.lmx_base_sqlite3_int_void_pCtx_int_eConflict_sqlite3_changeset_it_89f6264503` | — |
+| `pCtx` | `@` | Первый аргумент, передаваемый xConflict |
+| `ppRebase` | `@@` | — |
+| `pnRebase` | `@int` | [out] Данные rebase |
+| `flags` | `int` | Flags SESSION_CHANGESETAPPLY_* |
 
 ```c
 SQLITE_API int sqlite3changeset_apply_v2 ( sqlite3 * db , int nChangeset , void * pChangeset , int ( * xFilter ) ( void * pCtx , const char * zTab ) , int ( * xConflict ) ( void * pCtx , int eConflict , sqlite3_changeset_iter * p ) , void * pCtx , void * * ppRebase , int * pnRebase , int flags )
@@ -10117,17 +10089,15 @@ SQLITE_API int sqlite3changeset_apply_v2 ( sqlite3 * db , int nChangeset , void 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3changeset_apply_v2`](../db.lm2#L23302):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_apply_v2(db := input_db; nChangeset := input_nChangeset; pChangeset := input_pChangeset; xFilter := input_xFilter; xConflict := input_xConflict; pCtx := input_pCtx; ppRebase := input_ppRebase; pnRebase := input_pnRebase; flags := input_flags)
+db\sql\sqlite3\sqlite3changeset_apply_v2(input_db input_nChangeset input_pChangeset input_xFilter input_xConflict input_pCtx input_ppRebase input_pnRebase input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:12882](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12882)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [sqlite3.h:12882](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12882) · [sqlite3.c:13204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13204) · [sqlite3.c:13218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13218) · [sqlite3.c:13205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13205) · [sqlite3.c:13206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13206) · [sqlite3.c:13216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13216) · [sqlite3.c:13217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13217)
 
 
 <a id="method-capi_b9b94555b853dfc4"></a>
@@ -10135,17 +10105,17 @@ db\sql\sqlite3\sqlite3changeset_apply_v2(db := input_db; nChangeset := input_nCh
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `xInput` | `int ( * ) ( void * pIn , void * pData , int * pnData )` | Параметр исходного C-объявления. |
-| `pIn` | `void *` | Параметр исходного C-объявления. |
-| `xFilter` | `int ( * ) ( void * pCtx , const char * zTab )` | Параметр исходного C-объявления. |
-| `xConflict` | `int ( * ) ( void * pCtx , int eConflict , sqlite3_changeset_iter * p )` | Параметр исходного C-объявления. |
-| `pCtx` | `void *` | Параметр исходного C-объявления. |
-| `ppRebase` | `void * *` | Параметр исходного C-объявления. |
-| `pnRebase` | `int *` | Параметр исходного C-объявления. |
-| `flags` | `int` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | Применить изменение к "main" db этого handle |
+| `xInput` | `c.lmx_base_sqlite3_int_void_pIn_void_pData_int_pnData_20e0c6be17` | Входная функция |
+| `pIn` | `@` | Первый arg для xInput |
+| `xFilter` | `c.lmx_base_sqlite3_int_void_pCtx_readonly_char_zTab_07bd7f1d64` | — |
+| `xConflict` | `c.lmx_base_sqlite3_int_void_pCtx_int_eConflict_sqlite3_changeset_it_89f6264503` | — |
+| `pCtx` | `@` | Первый аргумент, передаваемый xConflict |
+| `ppRebase` | `@@` | — |
+| `pnRebase` | `@int` | — |
+| `flags` | `int` | — |
 
 ```c
 SQLITE_API int sqlite3changeset_apply_v2_strm ( sqlite3 * db , int ( * xInput ) ( void * pIn , void * pData , int * pnData ) , void * pIn , int ( * xFilter ) ( void * pCtx , const char * zTab ) , int ( * xConflict ) ( void * pCtx , int eConflict , sqlite3_changeset_iter * p ) , void * pCtx , void * * ppRebase , int * pnRebase , int flags )
@@ -10153,17 +10123,15 @@ SQLITE_API int sqlite3changeset_apply_v2_strm ( sqlite3 * db , int ( * xInput ) 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3changeset_apply_v2_strm`](../db.lm2#L21503):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_apply_v2_strm(db := input_db; xInput := input_xInput; pIn := input_pIn; xFilter := input_xFilter; xConflict := input_xConflict; pCtx := input_pCtx; ppRebase := input_ppRebase; pnRebase := input_pnRebase; flags := input_flags)
+db\sql\sqlite3\sqlite3changeset_apply_v2_strm(input_db input_xInput input_pIn input_xFilter input_xConflict input_pCtx input_ppRebase input_pnRebase input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:13330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13330)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [sqlite3.h:13330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13330) · [sqlite3.c:13652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13652) · [sqlite3.c:13664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13664) · [sqlite3.c:13654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13654) · [sqlite3.c:13653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13653)
 
 
 <a id="method-capi_72c0973cb270bed6"></a>
@@ -10171,17 +10139,17 @@ db\sql\sqlite3\sqlite3changeset_apply_v2_strm(db := input_db; xInput := input_xI
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `nChangeset` | `int` | Параметр исходного C-объявления. |
-| `pChangeset` | `void *` | Параметр исходного C-объявления. |
-| `xFilter` | `int ( * ) ( void * pCtx , sqlite3_changeset_iter * p )` | Параметр исходного C-объявления. |
-| `xConflict` | `int ( * ) ( void * pCtx , int eConflict , sqlite3_changeset_iter * p )` | Параметр исходного C-объявления. |
-| `pCtx` | `void *` | Параметр исходного C-объявления. |
-| `ppRebase` | `void * *` | Параметр исходного C-объявления. |
-| `pnRebase` | `int *` | Параметр исходного C-объявления. |
-| `flags` | `int` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | Применить изменение к "main" db этого handle |
+| `nChangeset` | `int` | Размер changeset в bytes |
+| `pChangeset` | `@` | Blob changeset |
+| `xFilter` | `c.lmx_base_sqlite3_int_void_pCtx_sqlite3_changeset_iter_p_5d05fc16c2` | — |
+| `xConflict` | `c.lmx_base_sqlite3_int_void_pCtx_int_eConflict_sqlite3_changeset_it_89f6264503` | — |
+| `pCtx` | `@` | Первый аргумент, передаваемый xConflict |
+| `ppRebase` | `@@` | — |
+| `pnRebase` | `@int` | [out] Данные rebase |
+| `flags` | `int` | Flags SESSION_CHANGESETAPPLY_* |
 
 ```c
 SQLITE_API int sqlite3changeset_apply_v3 ( sqlite3 * db , int nChangeset , void * pChangeset , int ( * xFilter ) ( void * pCtx , sqlite3_changeset_iter * p ) , int ( * xConflict ) ( void * pCtx , int eConflict , sqlite3_changeset_iter * p ) , void * pCtx , void * * ppRebase , int * pnRebase , int flags )
@@ -10189,17 +10157,15 @@ SQLITE_API int sqlite3changeset_apply_v3 ( sqlite3 * db , int nChangeset , void 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3changeset_apply_v3`](../db.lm2#L23328):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_apply_v3(db := input_db; nChangeset := input_nChangeset; pChangeset := input_pChangeset; xFilter := input_xFilter; xConflict := input_xConflict; pCtx := input_pCtx; ppRebase := input_ppRebase; pnRebase := input_pnRebase; flags := input_flags)
+db\sql\sqlite3\sqlite3changeset_apply_v3(input_db input_nChangeset input_pChangeset input_xFilter input_xConflict input_pCtx input_ppRebase input_pnRebase input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:12899](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12899)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [sqlite3.h:12899](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12899) · [sqlite3.c:13221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13221) · [sqlite3.c:13235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13235) · [sqlite3.c:13222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13222) · [sqlite3.c:13223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13223) · [sqlite3.c:13233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13233) · [sqlite3.c:13234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13234)
 
 
 <a id="method-capi_595edb9f3f6503cf"></a>
@@ -10207,17 +10173,17 @@ db\sql\sqlite3\sqlite3changeset_apply_v3(db := input_db; nChangeset := input_nCh
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `xInput` | `int ( * ) ( void * pIn , void * pData , int * pnData )` | Параметр исходного C-объявления. |
-| `pIn` | `void *` | Параметр исходного C-объявления. |
-| `xFilter` | `int ( * ) ( void * pCtx , sqlite3_changeset_iter * p )` | Параметр исходного C-объявления. |
-| `xConflict` | `int ( * ) ( void * pCtx , int eConflict , sqlite3_changeset_iter * p )` | Параметр исходного C-объявления. |
-| `pCtx` | `void *` | Параметр исходного C-объявления. |
-| `ppRebase` | `void * *` | Параметр исходного C-объявления. |
-| `pnRebase` | `int *` | Параметр исходного C-объявления. |
-| `flags` | `int` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | Применить изменение к "main" db этого handle |
+| `xInput` | `c.lmx_base_sqlite3_int_void_pIn_void_pData_int_pnData_20e0c6be17` | Входная функция |
+| `pIn` | `@` | Первый arg для xInput |
+| `xFilter` | `c.lmx_base_sqlite3_int_void_pCtx_sqlite3_changeset_iter_p_5d05fc16c2` | — |
+| `xConflict` | `c.lmx_base_sqlite3_int_void_pCtx_int_eConflict_sqlite3_changeset_it_89f6264503` | — |
+| `pCtx` | `@` | Первый аргумент, передаваемый xConflict |
+| `ppRebase` | `@@` | — |
+| `pnRebase` | `@int` | — |
+| `flags` | `int` | — |
 
 ```c
 SQLITE_API int sqlite3changeset_apply_v3_strm ( sqlite3 * db , int ( * xInput ) ( void * pIn , void * pData , int * pnData ) , void * pIn , int ( * xFilter ) ( void * pCtx , sqlite3_changeset_iter * p ) , int ( * xConflict ) ( void * pCtx , int eConflict , sqlite3_changeset_iter * p ) , void * pCtx , void * * ppRebase , int * pnRebase , int flags )
@@ -10225,17 +10191,15 @@ SQLITE_API int sqlite3changeset_apply_v3_strm ( sqlite3 * db , int ( * xInput ) 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3changeset_apply_v3_strm`](../db.lm2#L21477):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_apply_v3_strm(db := input_db; xInput := input_xInput; pIn := input_pIn; xFilter := input_xFilter; xConflict := input_xConflict; pCtx := input_pCtx; ppRebase := input_ppRebase; pnRebase := input_pnRebase; flags := input_flags)
+db\sql\sqlite3\sqlite3changeset_apply_v3_strm(input_db input_xInput input_pIn input_xFilter input_xConflict input_pCtx input_ppRebase input_pnRebase input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:13347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13347)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [sqlite3.h:13347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13347) · [sqlite3.c:13669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13669) · [sqlite3.c:13681](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13681) · [sqlite3.c:13671](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13671) · [sqlite3.c:13670](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13670)
 
 
 <a id="method-capi_a5b97924f2735d66"></a>
@@ -10243,14 +10207,14 @@ db\sql\sqlite3\sqlite3changeset_apply_v3_strm(db := input_db; xInput := input_xI
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nA` | `int` | Параметр исходного C-объявления. |
-| `pA` | `void *` | Параметр исходного C-объявления. |
-| `nB` | `int` | Параметр исходного C-объявления. |
-| `pB` | `void *` | Параметр исходного C-объявления. |
-| `pnOut` | `int *` | Параметр исходного C-объявления. |
-| `ppOut` | `void * *` | Параметр исходного C-объявления. |
+| `nA` | `int` | Число bytes в buffer pA |
+| `pA` | `@` | Pointer на buffer с changeset A |
+| `nB` | `int` | Число bytes в buffer pB |
+| `pB` | `@` | Pointer на buffer с changeset B |
+| `pnOut` | `@int` | [out] Число bytes в выходном changeset |
+| `ppOut` | `@@` | [out] Buffer с выходным changeset |
 
 ```c
 SQLITE_API int sqlite3changeset_concat ( int nA , void * pA , int nB , void * pB , int * pnOut , void * * ppOut )
@@ -10260,15 +10224,15 @@ SQLITE_API int sqlite3changeset_concat ( int nA , void * pA , int nB , void * pB
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3changeset_concat`](../db.lm2#L21224):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_concat(nA := input_nA; pA := input_pA; nB := input_nB; pB := input_pB; pnOut := input_pnOut; ppOut := input_ppOut)
+db\sql\sqlite3\sqlite3changeset_concat(input_nA input_pA input_nB input_pB input_pnOut input_ppOut)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:12440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12440) · [sqlite3.h:12466](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12466)
+Источник: [sqlite3.h:12440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12440) · [sqlite3.h:12466](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12466) · [sqlite3.c:12788](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12788) · [sqlite3.c:12790](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12790) · [sqlite3.c:12789](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12789) · [sqlite3.c:12791](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12791) · [sqlite3.c:12792](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12792) · [sqlite3.c:12793](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12793)
 
 
 <a id="method-capi_40efc865792e0cf3"></a>
@@ -10276,14 +10240,14 @@ db\sql\sqlite3\sqlite3changeset_concat(nA := input_nA; pA := input_pA; nB := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xInputA` | `int ( * ) ( void * pIn , void * pData , int * pnData )` | Параметр исходного C-объявления. |
-| `pInA` | `void *` | Параметр исходного C-объявления. |
-| `xInputB` | `int ( * ) ( void * pIn , void * pData , int * pnData )` | Параметр исходного C-объявления. |
-| `pInB` | `void *` | Параметр исходного C-объявления. |
-| `xOutput` | `int ( * ) ( void * pOut , const void * pData , int nData )` | Параметр исходного C-объявления. |
-| `pOut` | `void *` | Параметр исходного C-объявления. |
+| `xInputA` | `c.lmx_base_sqlite3_int_void_pIn_void_pData_int_pnData_20e0c6be17` | — |
+| `pInA` | `@` | — |
+| `xInputB` | `c.lmx_base_sqlite3_int_void_pIn_void_pData_int_pnData_20e0c6be17` | — |
+| `pInB` | `@` | — |
+| `xOutput` | `c.lmx_base_sqlite3_int_void_pOut_readonly_void_pData_int_nData_d692c7f9e1` | — |
+| `pOut` | `@` | — |
 
 ```c
 SQLITE_API int sqlite3changeset_concat_strm ( int ( * xInputA ) ( void * pIn , void * pData , int * pnData ) , void * pInA , int ( * xInputB ) ( void * pIn , void * pData , int * pnData ) , void * pInB , int ( * xOutput ) ( void * pOut , const void * pData , int nData ) , void * pOut )
@@ -10293,10 +10257,10 @@ SQLITE_API int sqlite3changeset_concat_strm ( int ( * xInputA ) ( void * pIn , v
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3changeset_concat_strm`](../db.lm2#L20889):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_concat_strm(xInputA := input_xInputA; pInA := input_pInA; xInputB := input_xInputB; pInB := input_pInB; xOutput := input_xOutput; pOut := input_pOut)
+db\sql\sqlite3\sqlite3changeset_concat_strm(input_xInputA input_pInA input_xInputB input_pInB input_xOutput input_pOut)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10309,11 +10273,11 @@ db\sql\sqlite3\sqlite3changeset_concat_strm(xInputA := input_xInputA; pInA := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pIter` | `sqlite3_changeset_iter *` | Параметр исходного C-объявления. |
-| `iVal` | `int` | Параметр исходного C-объявления. |
-| `ppValue` | `sqlite3_value * *` | Параметр исходного C-объявления. |
+| `pIter` | `@c.sqlite3_changeset_iter` | Iterator changeset |
+| `iVal` | `int` | Номер column. |
+| `ppValue` | `@@c.sqlite3_value` | [out] Значение из конфликтующей row. |
 
 ```c
 SQLITE_API int sqlite3changeset_conflict ( sqlite3_changeset_iter * pIter , int iVal , sqlite3_value * * ppValue )
@@ -10323,15 +10287,15 @@ SQLITE_API int sqlite3changeset_conflict ( sqlite3_changeset_iter * pIter , int 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3changeset_conflict`](../db.lm2#L22736):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_conflict(pIter := input_pIter; iVal := input_iVal; ppValue := input_ppValue)
+db\sql\sqlite3\sqlite3changeset_conflict(input_pIter input_iVal input_ppValue)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:12330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12330) · [sqlite3.h:12352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12352)
+Источник: [sqlite3.h:12330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12330) · [sqlite3.h:12352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12352) · [sqlite3.c:12675](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12675) · [sqlite3.c:12674](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12674) · [sqlite3.c:12676](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12676)
 
 
 <a id="method-capi_0aed3cbcfdb4f057"></a>
@@ -10339,9 +10303,9 @@ db\sql\sqlite3\sqlite3changeset_conflict(pIter := input_pIter; iVal := input_iVa
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pIter` | `sqlite3_changeset_iter *` | Параметр исходного C-объявления. |
+| `pIter` | `@c.sqlite3_changeset_iter` | — |
 
 ```c
 SQLITE_API int sqlite3changeset_finalize ( sqlite3_changeset_iter * pIter )
@@ -10356,10 +10320,10 @@ SQLITE_API int sqlite3changeset_finalize ( sqlite3_changeset_iter * pIter )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3changeset_finalize`](../db.lm2#L24806):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_finalize(pIter := input_pIter)
+db\sql\sqlite3\sqlite3changeset_finalize(input_pIter)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10372,10 +10336,10 @@ db\sql\sqlite3\sqlite3changeset_finalize(pIter := input_pIter)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pIter` | `sqlite3_changeset_iter *` | Параметр исходного C-объявления. |
-| `pnOut` | `int *` | Параметр исходного C-объявления. |
+| `pIter` | `@c.sqlite3_changeset_iter` | Iterator changeset |
+| `pnOut` | `@int` | [out] Число нарушений FK |
 
 ```c
 SQLITE_API int sqlite3changeset_fk_conflicts ( sqlite3_changeset_iter * pIter , int * pnOut )
@@ -10385,15 +10349,15 @@ SQLITE_API int sqlite3changeset_fk_conflicts ( sqlite3_changeset_iter * pIter , 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3changeset_fk_conflicts`](../db.lm2#L22774):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_fk_conflicts(pIter := input_pIter; pnOut := input_pnOut)
+db\sql\sqlite3\sqlite3changeset_fk_conflicts(input_pIter input_pnOut)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:12358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12358) · [sqlite3.h:12369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12369)
+Источник: [sqlite3.h:12358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12358) · [sqlite3.h:12369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12369) · [sqlite3.c:12691](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12691) · [sqlite3.c:12692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12692)
 
 
 <a id="method-capi_96d4744114fe1b7c"></a>
@@ -10401,12 +10365,12 @@ db\sql\sqlite3\sqlite3changeset_fk_conflicts(pIter := input_pIter; pnOut := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nIn` | `int` | Параметр исходного C-объявления. |
-| `pIn` | `const void *` | Параметр исходного C-объявления. |
-| `pnOut` | `int *` | Параметр исходного C-объявления. |
-| `ppOut` | `void * *` | Параметр исходного C-объявления. |
+| `nIn` | `int` | Число входных bytes |
+| `pIn` | `c.lmx_base_sqlite3_readonly_void_428a846f61` | Входной changeset |
+| `pnOut` | `@int` | [out] Число bytes в выходном changeset |
+| `ppOut` | `@@` | [out] Инверсия input. |
 
 ```c
 SQLITE_API int sqlite3changeset_invert ( int nIn , const void * pIn , int * pnOut , void * * ppOut )
@@ -10416,15 +10380,15 @@ SQLITE_API int sqlite3changeset_invert ( int nIn , const void * pIn , int * pnOu
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3changeset_invert`](../db.lm2#L21171):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_invert(nIn := input_nIn; pIn := input_pIn; pnOut := input_pnOut; ppOut := input_ppOut)
+db\sql\sqlite3\sqlite3changeset_invert(input_nIn input_pIn input_pnOut input_ppOut)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:12407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12407) · [sqlite3.h:12435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12435)
+Источник: [sqlite3.h:12407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12407) · [sqlite3.h:12435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12435) · [sqlite3.c:239390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L239390) · [sqlite3.c:12757](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12757) · [sqlite3.c:239392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L239392) · [sqlite3.c:12758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12758)
 
 
 <a id="method-capi_093543dbe7a05d04"></a>
@@ -10432,12 +10396,12 @@ db\sql\sqlite3\sqlite3changeset_invert(nIn := input_nIn; pIn := input_pIn; pnOut
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xInput` | `int ( * ) ( void * pIn , void * pData , int * pnData )` | Параметр исходного C-объявления. |
-| `pIn` | `void *` | Параметр исходного C-объявления. |
-| `xOutput` | `int ( * ) ( void * pOut , const void * pData , int nData )` | Параметр исходного C-объявления. |
-| `pOut` | `void *` | Параметр исходного C-объявления. |
+| `xInput` | `c.lmx_base_sqlite3_int_void_pIn_void_pData_int_pnData_20e0c6be17` | — |
+| `pIn` | `@` | — |
+| `xOutput` | `c.lmx_base_sqlite3_int_void_pOut_readonly_void_pData_int_nData_d692c7f9e1` | — |
+| `pOut` | `@` | — |
 
 ```c
 SQLITE_API int sqlite3changeset_invert_strm ( int ( * xInput ) ( void * pIn , void * pData , int * pnData ) , void * pIn , int ( * xOutput ) ( void * pOut , const void * pData , int nData ) , void * pOut )
@@ -10447,10 +10411,10 @@ SQLITE_API int sqlite3changeset_invert_strm ( int ( * xInput ) ( void * pIn , vo
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3changeset_invert_strm`](../db.lm2#L20906):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_invert_strm(xInput := input_xInput; pIn := input_pIn; xOutput := input_xOutput; pOut := input_pOut)
+db\sql\sqlite3\sqlite3changeset_invert_strm(input_xInput input_pIn input_xOutput input_pOut)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10463,11 +10427,11 @@ db\sql\sqlite3\sqlite3changeset_invert_strm(xInput := input_xInput; pIn := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pIter` | `sqlite3_changeset_iter *` | Параметр исходного C-объявления. |
-| `iVal` | `int` | Параметр исходного C-объявления. |
-| `ppValue` | `sqlite3_value * *` | Параметр исходного C-объявления. |
+| `pIter` | `@c.sqlite3_changeset_iter` | Iterator changeset |
+| `iVal` | `int` | Номер column. |
+| `ppValue` | `@@c.sqlite3_value` | [out] Новое value либо NULL pointer. |
 
 ```c
 SQLITE_API int sqlite3changeset_new ( sqlite3_changeset_iter * pIter , int iVal , sqlite3_value * * ppValue )
@@ -10477,15 +10441,15 @@ SQLITE_API int sqlite3changeset_new ( sqlite3_changeset_iter * pIter , int iVal 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3changeset_new`](../db.lm2#L22747):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_new(pIter := input_pIter; iVal := input_iVal; ppValue := input_ppValue)
+db\sql\sqlite3\sqlite3changeset_new(input_pIter input_iVal input_ppValue)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:12296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12296) · [sqlite3.h:12324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12324)
+Источник: [sqlite3.h:12296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12296) · [sqlite3.h:12324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12324) · [sqlite3.c:12647](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12647) · [sqlite3.c:12646](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12646) · [sqlite3.c:12648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12648)
 
 
 <a id="method-capi_4cdd98d5f127deb5"></a>
@@ -10493,9 +10457,9 @@ db\sql\sqlite3\sqlite3changeset_new(pIter := input_pIter; iVal := input_iVal; pp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pIter` | `sqlite3_changeset_iter *` | Параметр исходного C-объявления. |
+| `pIter` | `@c.sqlite3_changeset_iter` | — |
 
 ```c
 SQLITE_API int sqlite3changeset_next ( sqlite3_changeset_iter * pIter )
@@ -10512,10 +10476,10 @@ SQLITE_API int sqlite3changeset_next ( sqlite3_changeset_iter * pIter )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3changeset_next`](../db.lm2#L24815):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_next(pIter := input_pIter)
+db\sql\sqlite3\sqlite3changeset_next(input_pIter)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10528,11 +10492,11 @@ db\sql\sqlite3\sqlite3changeset_next(pIter := input_pIter)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pIter` | `sqlite3_changeset_iter *` | Параметр исходного C-объявления. |
-| `iVal` | `int` | Параметр исходного C-объявления. |
-| `ppValue` | `sqlite3_value * *` | Параметр исходного C-объявления. |
+| `pIter` | `@c.sqlite3_changeset_iter` | Iterator changeset |
+| `iVal` | `int` | Номер column. |
+| `ppValue` | `@@c.sqlite3_value` | [out] Прежнее value либо NULL pointer. |
 
 ```c
 SQLITE_API int sqlite3changeset_old ( sqlite3_changeset_iter * pIter , int iVal , sqlite3_value * * ppValue )
@@ -10542,15 +10506,15 @@ SQLITE_API int sqlite3changeset_old ( sqlite3_changeset_iter * pIter , int iVal 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3changeset_old`](../db.lm2#L22758):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_old(pIter := input_pIter; iVal := input_iVal; ppValue := input_ppValue)
+db\sql\sqlite3\sqlite3changeset_old(input_pIter input_iVal input_ppValue)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:12265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12265) · [sqlite3.h:12290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12290)
+Источник: [sqlite3.h:12265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12265) · [sqlite3.h:12290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12290) · [sqlite3.c:12613](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12613) · [sqlite3.c:12612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12612) · [sqlite3.c:12614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12614)
 
 
 <a id="method-capi_f38f3cbff0d2debf"></a>
@@ -10558,13 +10522,13 @@ db\sql\sqlite3\sqlite3changeset_old(pIter := input_pIter; iVal := input_iVal; pp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pIter` | `sqlite3_changeset_iter *` | Параметр исходного C-объявления. |
-| `pzTab` | `const char * *` | Параметр исходного C-объявления. |
-| `pnCol` | `int *` | Параметр исходного C-объявления. |
-| `pOp` | `int *` | Параметр исходного C-объявления. |
-| `pbIndirect` | `int *` | Параметр исходного C-объявления. |
+| `pIter` | `@c.sqlite3_changeset_iter` | Объект iterator |
+| `pzTab` | `c.lmx_base_sqlite3_readonly_char_9a9fab45b0` | [out] Pointer на имя table. |
+| `pnCol` | `@int` | [out] Число columns в table. |
+| `pOp` | `@int` | [out] SQLITE_INSERT, DELETE или UPDATE. |
+| `pbIndirect` | `@int` | [out] True для изменения 'indirect'. |
 
 ```c
 SQLITE_API int sqlite3changeset_op ( sqlite3_changeset_iter * pIter , const char * * pzTab , int * pnCol , int * pOp , int * pbIndirect )
@@ -10574,15 +10538,15 @@ SQLITE_API int sqlite3changeset_op ( sqlite3_changeset_iter * pIter , const char
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3changeset_op`](../db.lm2#L22701):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_op(pIter := input_pIter; pzTab := input_pzTab; pnCol := input_pnCol; pOp := input_pOp; pbIndirect := input_pbIndirect)
+db\sql\sqlite3\sqlite3changeset_op(input_pIter input_pzTab input_pnCol input_pOp input_pbIndirect)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:12193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12193) · [sqlite3.h:12225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12225)
+Источник: [sqlite3.h:12193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12193) · [sqlite3.h:12225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12225) · [sqlite3.c:12547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12547) · [sqlite3.c:12550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12550) · [sqlite3.c:12551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12551) · [sqlite3.c:12549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12549) · [sqlite3.c:12548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12548)
 
 
 <a id="method-capi_5af7c2d3301e164d"></a>
@@ -10590,11 +10554,11 @@ db\sql\sqlite3\sqlite3changeset_op(pIter := input_pIter; pzTab := input_pzTab; p
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pIter` | `sqlite3_changeset_iter *` | Параметр исходного C-объявления. |
-| `pabPK` | `unsigned char * *` | Параметр исходного C-объявления. |
-| `pnCol` | `int *` | Параметр исходного C-объявления. |
+| `pIter` | `@c.sqlite3_changeset_iter` | Объект iterator |
+| `pabPK` | `c.lmx_base_sqlite3_unsigned_char_fb7aa4a2ac` | [out] Array boolean: true для columns первичного ключа (PK). |
+| `pnCol` | `@int` | [out] Число entries в output array. |
 
 ```c
 SQLITE_API int sqlite3changeset_pk ( sqlite3_changeset_iter * pIter , unsigned char * * pabPK , int * pnCol )
@@ -10604,15 +10568,15 @@ SQLITE_API int sqlite3changeset_pk ( sqlite3_changeset_iter * pIter , unsigned c
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3changeset_pk`](../db.lm2#L22718):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_pk(pIter := input_pIter; pabPK := input_pabPK; pnCol := input_pnCol)
+db\sql\sqlite3\sqlite3changeset_pk(input_pIter input_pabPK input_pnCol)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:12233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12233) · [sqlite3.h:12259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12259)
+Источник: [sqlite3.h:12233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12233) · [sqlite3.h:12259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12259) · [sqlite3.c:12581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12581) · [sqlite3.c:12582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12582) · [sqlite3.c:12583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12583)
 
 
 <a id="method-capi_a616881b876f3ef7"></a>
@@ -10620,11 +10584,11 @@ db\sql\sqlite3\sqlite3changeset_pk(pIter := input_pIter; pabPK := input_pabPK; p
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pp` | `sqlite3_changeset_iter * *` | Параметр исходного C-объявления. |
-| `nChangeset` | `int` | Параметр исходного C-объявления. |
-| `pChangeset` | `void *` | Параметр исходного C-объявления. |
+| `pp` | `@@c.sqlite3_changeset_iter` | [out] Новый handle changeset iterator |
+| `nChangeset` | `int` | Размер changeset blob в bytes |
+| `pChangeset` | `@` | Pointer на blob с changeset |
 
 ```c
 SQLITE_API int sqlite3changeset_start ( sqlite3_changeset_iter * * pp , int nChangeset , void * pChangeset )
@@ -10634,15 +10598,15 @@ SQLITE_API int sqlite3changeset_start ( sqlite3_changeset_iter * * pp , int nCha
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3changeset_start`](../db.lm2#L24379):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_start(pp := input_pp; nChangeset := input_nChangeset; pChangeset := input_pChangeset)
+db\sql\sqlite3\sqlite3changeset_start(input_pp input_nChangeset input_pChangeset)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:12101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12101) · [sqlite3.h:12142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12142)
+Источник: [sqlite3.h:12101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12101) · [sqlite3.h:12142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12142) · [sqlite3.c:12465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12465) · [sqlite3.c:12466](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12466) · [sqlite3.c:12464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12464)
 
 
 <a id="method-capi_74ecb37d53d2478e"></a>
@@ -10650,11 +10614,11 @@ db\sql\sqlite3\sqlite3changeset_start(pp := input_pp; nChangeset := input_nChang
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pp` | `sqlite3_changeset_iter * *` | Параметр исходного C-объявления. |
-| `xInput` | `int ( * ) ( void * pIn , void * pData , int * pnData )` | Параметр исходного C-объявления. |
-| `pIn` | `void *` | Параметр исходного C-объявления. |
+| `pp` | `@@c.sqlite3_changeset_iter` | [out] Handle changeset iterator |
+| `xInput` | `c.lmx_base_sqlite3_int_void_pIn_void_pData_int_pnData_20e0c6be17` | — |
+| `pIn` | `@` | — |
 
 ```c
 SQLITE_API int sqlite3changeset_start_strm ( sqlite3_changeset_iter * * pp , int ( * xInput ) ( void * pIn , void * pData , int * pnData ) , void * pIn )
@@ -10662,17 +10626,15 @@ SQLITE_API int sqlite3changeset_start_strm ( sqlite3_changeset_iter * * pp , int
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3changeset_start_strm`](../db.lm2#L24345):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_start_strm(pp := input_pp; xInput := input_xInput; pIn := input_pIn)
+db\sql\sqlite3\sqlite3changeset_start_strm(input_pp input_xInput input_pIn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:13378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13378)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [sqlite3.h:13378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13378) · [sqlite3.c:238509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L238509)
 
 
 <a id="method-capi_7beb97cc4d50636a"></a>
@@ -10680,12 +10642,12 @@ db\sql\sqlite3\sqlite3changeset_start_strm(pp := input_pp; xInput := input_xInpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pp` | `sqlite3_changeset_iter * *` | Параметр исходного C-объявления. |
-| `nChangeset` | `int` | Параметр исходного C-объявления. |
-| `pChangeset` | `void *` | Параметр исходного C-объявления. |
-| `flags` | `int` | Параметр исходного C-объявления. |
+| `pp` | `@@c.sqlite3_changeset_iter` | [out] Новый handle changeset iterator |
+| `nChangeset` | `int` | Размер changeset blob в bytes |
+| `pChangeset` | `@` | Pointer на blob с changeset |
+| `flags` | `int` | Flags SESSION_CHANGESETSTART_* |
 
 ```c
 SQLITE_API int sqlite3changeset_start_v2 ( sqlite3_changeset_iter * * pp , int nChangeset , void * pChangeset , int flags )
@@ -10693,17 +10655,15 @@ SQLITE_API int sqlite3changeset_start_v2 ( sqlite3_changeset_iter * * pp , int n
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3changeset_start_v2`](../db.lm2#L24395):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_start_v2(pp := input_pp; nChangeset := input_nChangeset; pChangeset := input_pChangeset; flags := input_flags)
+db\sql\sqlite3\sqlite3changeset_start_v2(input_pp input_nChangeset input_pChangeset input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:12147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12147)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [sqlite3.h:12147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12147) · [sqlite3.c:12472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12472) · [sqlite3.c:12470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12470) · [sqlite3.c:12471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12471) · [sqlite3.c:12469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12469)
 
 
 <a id="method-capi_59fcfe3a3f1a6abd"></a>
@@ -10711,12 +10671,12 @@ db\sql\sqlite3\sqlite3changeset_start_v2(pp := input_pp; nChangeset := input_nCh
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pp` | `sqlite3_changeset_iter * *` | Параметр исходного C-объявления. |
-| `xInput` | `int ( * ) ( void * pIn , void * pData , int * pnData )` | Параметр исходного C-объявления. |
-| `pIn` | `void *` | Параметр исходного C-объявления. |
-| `flags` | `int` | Параметр исходного C-объявления. |
+| `pp` | `@@c.sqlite3_changeset_iter` | [out] Handle changeset iterator |
+| `xInput` | `c.lmx_base_sqlite3_int_void_pIn_void_pData_int_pnData_20e0c6be17` | — |
+| `pIn` | `@` | — |
+| `flags` | `int` | — |
 
 ```c
 SQLITE_API int sqlite3changeset_start_v2_strm ( sqlite3_changeset_iter * * pp , int ( * xInput ) ( void * pIn , void * pData , int * pnData ) , void * pIn , int flags )
@@ -10724,17 +10684,15 @@ SQLITE_API int sqlite3changeset_start_v2_strm ( sqlite3_changeset_iter * * pp , 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3changeset_start_v2_strm`](../db.lm2#L24361):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_start_v2_strm(pp := input_pp; xInput := input_xInput; pIn := input_pIn; flags := input_flags)
+db\sql\sqlite3\sqlite3changeset_start_v2_strm(input_pp input_xInput input_pIn input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:13383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13383)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [sqlite3.h:13383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13383) · [sqlite3.c:238516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L238516)
 
 
 <a id="method-capi_f2a3208cfcb6b88d"></a>
@@ -10742,11 +10700,11 @@ db\sql\sqlite3\sqlite3changeset_start_v2_strm(pp := input_pp; xInput := input_xI
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_rebaser *` | Параметр исходного C-объявления. |
-| `nRebase` | `int` | Параметр исходного C-объявления. |
-| `pRebase` | `const void *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_rebaser` | — |
+| `nRebase` | `int` | — |
+| `pRebase` | `c.lmx_base_sqlite3_readonly_void_428a846f61` | — |
 
 ```c
 SQLITE_API int sqlite3rebaser_configure ( sqlite3_rebaser * , int nRebase , const void * pRebase )
@@ -10758,10 +10716,10 @@ SQLITE_API int sqlite3rebaser_configure ( sqlite3_rebaser * , int nRebase , cons
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3rebaser_configure`](../db.lm2#L23450):**
 
 ```lm2
-db\sql\sqlite3\sqlite3rebaser_configure(arg1 := input_arg1; nRebase := input_nRebase; pRebase := input_pRebase)
+db\sql\sqlite3\sqlite3rebaser_configure(input_arg1 input_nRebase input_pRebase)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10774,9 +10732,9 @@ db\sql\sqlite3\sqlite3rebaser_configure(arg1 := input_arg1; nRebase := input_nRe
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ppNew` | `sqlite3_rebaser * *` | Параметр исходного C-объявления. |
+| `ppNew` | `@@c.sqlite3_rebaser` | — |
 
 ```c
 SQLITE_API int sqlite3rebaser_create ( sqlite3_rebaser * * ppNew )
@@ -10788,10 +10746,10 @@ SQLITE_API int sqlite3rebaser_create ( sqlite3_rebaser * * ppNew )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3rebaser_create`](../db.lm2#L25428):**
 
 ```lm2
-db\sql\sqlite3\sqlite3rebaser_create(ppNew := input_ppNew)
+db\sql\sqlite3\sqlite3rebaser_create(input_ppNew)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10804,9 +10762,9 @@ db\sql\sqlite3\sqlite3rebaser_create(ppNew := input_ppNew)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `sqlite3_rebaser *` | Параметр исходного C-объявления. |
+| `p` | `@c.sqlite3_rebaser` | — |
 
 ```c
 SQLITE_API void sqlite3rebaser_delete ( sqlite3_rebaser * p )
@@ -10818,10 +10776,10 @@ SQLITE_API void sqlite3rebaser_delete ( sqlite3_rebaser * p )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3rebaser_delete`](../db.lm2#L24956):**
 
 ```lm2
-db\sql\sqlite3\sqlite3rebaser_delete(p := input_p)
+db\sql\sqlite3\sqlite3rebaser_delete(input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10834,13 +10792,13 @@ db\sql\sqlite3\sqlite3rebaser_delete(p := input_p)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_rebaser *` | Параметр исходного C-объявления. |
-| `nIn` | `int` | Параметр исходного C-объявления. |
-| `pIn` | `const void *` | Параметр исходного C-объявления. |
-| `pnOut` | `int *` | Параметр исходного C-объявления. |
-| `ppOut` | `void * *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_rebaser` | — |
+| `nIn` | `int` | — |
+| `pIn` | `c.lmx_base_sqlite3_readonly_void_428a846f61` | — |
+| `pnOut` | `@int` | — |
+| `ppOut` | `@@` | — |
 
 ```c
 SQLITE_API int sqlite3rebaser_rebase ( sqlite3_rebaser * , int nIn , const void * pIn , int * pnOut , void * * ppOut )
@@ -10852,10 +10810,10 @@ SQLITE_API int sqlite3rebaser_rebase ( sqlite3_rebaser * , int nIn , const void 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3rebaser_rebase`](../db.lm2#L23433):**
 
 ```lm2
-db\sql\sqlite3\sqlite3rebaser_rebase(arg1 := input_arg1; nIn := input_nIn; pIn := input_pIn; pnOut := input_pnOut; ppOut := input_ppOut)
+db\sql\sqlite3\sqlite3rebaser_rebase(input_arg1 input_nIn input_pIn input_pnOut input_ppOut)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10868,13 +10826,13 @@ db\sql\sqlite3\sqlite3rebaser_rebase(arg1 := input_arg1; nIn := input_nIn; pIn :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pRebaser` | `sqlite3_rebaser *` | Параметр исходного C-объявления. |
-| `xInput` | `int ( * ) ( void * pIn , void * pData , int * pnData )` | Параметр исходного C-объявления. |
-| `pIn` | `void *` | Параметр исходного C-объявления. |
-| `xOutput` | `int ( * ) ( void * pOut , const void * pData , int nData )` | Параметр исходного C-объявления. |
-| `pOut` | `void *` | Параметр исходного C-объявления. |
+| `pRebaser` | `@c.sqlite3_rebaser` | — |
+| `xInput` | `c.lmx_base_sqlite3_int_void_pIn_void_pData_int_pnData_20e0c6be17` | — |
+| `pIn` | `@` | — |
+| `xOutput` | `c.lmx_base_sqlite3_int_void_pOut_readonly_void_pData_int_nData_d692c7f9e1` | — |
+| `pOut` | `@` | — |
 
 ```c
 SQLITE_API int sqlite3rebaser_rebase_strm ( sqlite3_rebaser * pRebaser , int ( * xInput ) ( void * pIn , void * pData , int * pnData ) , void * pIn , int ( * xOutput ) ( void * pOut , const void * pData , int nData ) , void * pOut )
@@ -10884,10 +10842,10 @@ SQLITE_API int sqlite3rebaser_rebase_strm ( sqlite3_rebaser * pRebaser , int ( *
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3rebaser_rebase_strm`](../db.lm2#L23411):**
 
 ```lm2
-db\sql\sqlite3\sqlite3rebaser_rebase_strm(pRebaser := input_pRebaser; xInput := input_xInput; pIn := input_pIn; xOutput := input_xOutput; pOut := input_pOut)
+db\sql\sqlite3\sqlite3rebaser_rebase_strm(input_pRebaser input_xInput input_pIn input_xOutput input_pOut)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10900,10 +10858,10 @@ db\sql\sqlite3\sqlite3rebaser_rebase_strm(pRebaser := input_pRebaser; xInput := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSession` | `sqlite3_session *` | Параметр исходного C-объявления. |
-| `zTab` | `const char *` | Параметр исходного C-объявления. |
+| `pSession` | `@c.sqlite3_session` | Объект session |
+| `zTab` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | Имя table |
 
 ```c
 SQLITE_API int sqlite3session_attach ( sqlite3_session * pSession , const char * zTab )
@@ -10913,15 +10871,15 @@ SQLITE_API int sqlite3session_attach ( sqlite3_session * pSession , const char *
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3session_attach`](../db.lm2#L23575):**
 
 ```lm2
-db\sql\sqlite3\sqlite3session_attach(pSession := input_pSession; zTab := input_zTab)
+db\sql\sqlite3\sqlite3session_attach(input_pSession input_zTab)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:11765](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11765) · [sqlite3.h:11823](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11823)
+Источник: [sqlite3.h:11765](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11765) · [sqlite3.h:11823](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11823) · [sqlite3.c:12145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12145) · [sqlite3.c:12146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12146)
 
 
 <a id="method-capi_089aeb07975260ce"></a>
@@ -10929,11 +10887,11 @@ db\sql\sqlite3\sqlite3session_attach(pSession := input_pSession; zTab := input_z
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSession` | `sqlite3_session *` | Параметр исходного C-объявления. |
-| `pnChangeset` | `int *` | Параметр исходного C-объявления. |
-| `ppChangeset` | `void * *` | Параметр исходного C-объявления. |
+| `pSession` | `@c.sqlite3_session` | Объект session |
+| `pnChangeset` | `@int` | [out] Размер buffer по *ppChangeset |
+| `ppChangeset` | `@@` | [out] Buffer с changeset |
 
 ```c
 SQLITE_API int sqlite3session_changeset ( sqlite3_session * pSession , int * pnChangeset , void * * ppChangeset )
@@ -10943,15 +10901,15 @@ SQLITE_API int sqlite3session_changeset ( sqlite3_session * pSession , int * pnC
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3session_changeset`](../db.lm2#L23640):**
 
 ```lm2
-db\sql\sqlite3\sqlite3session_changeset(pSession := input_pSession; pnChangeset := input_pnChangeset; ppChangeset := input_ppChangeset)
+db\sql\sqlite3\sqlite3session_changeset(input_pSession input_pnChangeset input_ppChangeset)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:11847](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11847) · [sqlite3.h:11953](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11953)
+Источник: [sqlite3.h:11847](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11847) · [sqlite3.h:11953](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11953) · [sqlite3.c:12275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12275) · [sqlite3.c:12276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12276) · [sqlite3.c:12277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12277)
 
 
 <a id="method-capi_a1d51bebcc7916a6"></a>
@@ -10959,9 +10917,9 @@ db\sql\sqlite3\sqlite3session_changeset(pSession := input_pSession; pnChangeset 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSession` | `sqlite3_session *` | Параметр исходного C-объявления. |
+| `pSession` | `@c.sqlite3_session` | — |
 
 ```c
 SQLITE_API sqlite3_int64 sqlite3session_changeset_size ( sqlite3_session * pSession )
@@ -10973,10 +10931,10 @@ SQLITE_API sqlite3_int64 sqlite3session_changeset_size ( sqlite3_session * pSess
 
 **Native result:** `sqlite3_int64`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3session_changeset_size`](../db.lm2#L24970):**
 
 ```lm2
-db\sql\sqlite3\sqlite3session_changeset_size(pSession := input_pSession)
+db\sql\sqlite3\sqlite3session_changeset_size(input_pSession)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10989,11 +10947,11 @@ db\sql\sqlite3\sqlite3session_changeset_size(pSession := input_pSession)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSession` | `sqlite3_session *` | Параметр исходного C-объявления. |
-| `xOutput` | `int ( * ) ( void * pOut , const void * pData , int nData )` | Параметр исходного C-объявления. |
-| `pOut` | `void *` | Параметр исходного C-объявления. |
+| `pSession` | `@c.sqlite3_session` | — |
+| `xOutput` | `c.lmx_base_sqlite3_int_void_pOut_readonly_void_pData_int_nData_d692c7f9e1` | — |
+| `pOut` | `@` | — |
 
 ```c
 SQLITE_API int sqlite3session_changeset_strm ( sqlite3_session * pSession , int ( * xOutput ) ( void * pOut , const void * pData , int nData ) , void * pOut )
@@ -11003,10 +10961,10 @@ SQLITE_API int sqlite3session_changeset_strm ( sqlite3_session * pSession , int 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3session_changeset_strm`](../db.lm2#L23532):**
 
 ```lm2
-db\sql\sqlite3\sqlite3session_changeset_strm(pSession := input_pSession; xOutput := input_xOutput; pOut := input_pOut)
+db\sql\sqlite3\sqlite3session_changeset_strm(input_pSession input_xOutput input_pOut)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11019,10 +10977,10 @@ db\sql\sqlite3\sqlite3session_changeset_strm(pSession := input_pSession; xOutput
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `op` | `int` | Параметр исходного C-объявления. |
-| `pArg` | `void *` | Параметр исходного C-объявления. |
+| `op` | `int` | — |
+| `pArg` | `@` | — |
 
 ```c
 SQLITE_API int sqlite3session_config ( int op , void * pArg )
@@ -11034,10 +10992,10 @@ SQLITE_API int sqlite3session_config ( int op , void * pArg )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3session_config`](../db.lm2#L21201):**
 
 ```lm2
-db\sql\sqlite3\sqlite3session_config(op := input_op; pArg := input_pArg)
+db\sql\sqlite3\sqlite3session_config(input_op input_pArg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11050,11 +11008,11 @@ db\sql\sqlite3\sqlite3session_config(op := input_op; pArg := input_pArg)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `zDb` | `const char *` | Параметр исходного C-объявления. |
-| `ppSession` | `sqlite3_session * *` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | Handle database |
+| `zDb` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | Имя database, например "main". |
+| `ppSession` | `@@c.sqlite3_session` | [out] Новый session object. |
 
 ```c
 SQLITE_API int sqlite3session_create ( sqlite3 * db , const char * zDb , sqlite3_session * * ppSession )
@@ -11064,15 +11022,15 @@ SQLITE_API int sqlite3session_create ( sqlite3 * db , const char * zDb , sqlite3
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3session_create`](../db.lm2#L22102):**
 
 ```lm2
-db\sql\sqlite3\sqlite3session_create(db := input_db; zDb := input_zDb; ppSession := input_ppSession)
+db\sql\sqlite3\sqlite3session_create(input_db input_zDb input_ppSession)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:11617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11617) · [sqlite3.h:11648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11648)
+Источник: [sqlite3.h:11617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11617) · [sqlite3.h:11648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11648) · [sqlite3.c:11970](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11970) · [sqlite3.c:11972](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11972) · [sqlite3.c:11971](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11971)
 
 
 <a id="method-capi_d2ffd7ed60140f23"></a>
@@ -11080,9 +11038,9 @@ db\sql\sqlite3\sqlite3session_create(db := input_db; zDb := input_zDb; ppSession
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSession` | `sqlite3_session *` | Параметр исходного C-объявления. |
+| `pSession` | `@c.sqlite3_session` | — |
 
 ```c
 SQLITE_API void sqlite3session_delete ( sqlite3_session * pSession )
@@ -11094,10 +11052,10 @@ SQLITE_API void sqlite3session_delete ( sqlite3_session * pSession )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3session_delete`](../db.lm2#L25001):**
 
 ```lm2
-db\sql\sqlite3\sqlite3session_delete(pSession := input_pSession)
+db\sql\sqlite3\sqlite3session_delete(input_pSession)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11110,12 +11068,12 @@ db\sql\sqlite3\sqlite3session_delete(pSession := input_pSession)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSession` | `sqlite3_session *` | Параметр исходного C-объявления. |
-| `zFromDb` | `const char *` | Параметр исходного C-объявления. |
-| `zTbl` | `const char *` | Параметр исходного C-объявления. |
-| `pzErrMsg` | `char * *` | Параметр исходного C-объявления. |
+| `pSession` | `@c.sqlite3_session` | — |
+| `zFromDb` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `zTbl` | `c.lmx_base_sqlite3_readonly_char_d617fb5d23` | — |
+| `pzErrMsg` | `@@char` | — |
 
 ```c
 SQLITE_API int sqlite3session_diff ( sqlite3_session * pSession , const char * zFromDb , const char * zTbl , char * * pzErrMsg )
@@ -11125,10 +11083,10 @@ SQLITE_API int sqlite3session_diff ( sqlite3_session * pSession , const char * z
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3session_diff`](../db.lm2#L23560):**
 
 ```lm2
-db\sql\sqlite3\sqlite3session_diff(pSession := input_pSession; zFromDb := input_zFromDb; zTbl := input_zTbl; pzErrMsg := input_pzErrMsg)
+db\sql\sqlite3\sqlite3session_diff(input_pSession input_zFromDb input_zTbl input_pzErrMsg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11141,10 +11099,10 @@ db\sql\sqlite3\sqlite3session_diff(pSession := input_pSession; zFromDb := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSession` | `sqlite3_session *` | Параметр исходного C-объявления. |
-| `bEnable` | `int` | Параметр исходного C-объявления. |
+| `pSession` | `@c.sqlite3_session` | — |
+| `bEnable` | `int` | — |
 
 ```c
 SQLITE_API int sqlite3session_enable ( sqlite3_session * pSession , int bEnable )
@@ -11156,10 +11114,10 @@ SQLITE_API int sqlite3session_enable ( sqlite3_session * pSession , int bEnable 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3session_enable`](../db.lm2#L23590):**
 
 ```lm2
-db\sql\sqlite3\sqlite3session_enable(pSession := input_pSession; bEnable := input_bEnable)
+db\sql\sqlite3\sqlite3session_enable(input_pSession input_bEnable)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11172,10 +11130,10 @@ db\sql\sqlite3\sqlite3session_enable(pSession := input_pSession; bEnable := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSession` | `sqlite3_session *` | Параметр исходного C-объявления. |
-| `bIndirect` | `int` | Параметр исходного C-объявления. |
+| `pSession` | `@c.sqlite3_session` | — |
+| `bIndirect` | `int` | — |
 
 ```c
 SQLITE_API int sqlite3session_indirect ( sqlite3_session * pSession , int bIndirect )
@@ -11187,10 +11145,10 @@ SQLITE_API int sqlite3session_indirect ( sqlite3_session * pSession , int bIndir
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3session_indirect`](../db.lm2#L23605):**
 
 ```lm2
-db\sql\sqlite3\sqlite3session_indirect(pSession := input_pSession; bIndirect := input_bIndirect)
+db\sql\sqlite3\sqlite3session_indirect(input_pSession input_bIndirect)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11203,9 +11161,9 @@ db\sql\sqlite3\sqlite3session_indirect(pSession := input_pSession; bIndirect := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSession` | `sqlite3_session *` | Параметр исходного C-объявления. |
+| `pSession` | `@c.sqlite3_session` | — |
 
 ```c
 SQLITE_API int sqlite3session_isempty ( sqlite3_session * pSession )
@@ -11218,10 +11176,10 @@ SQLITE_API int sqlite3session_isempty ( sqlite3_session * pSession )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3session_isempty`](../db.lm2#L24989):**
 
 ```lm2
-db\sql\sqlite3\sqlite3session_isempty(pSession := input_pSession)
+db\sql\sqlite3\sqlite3session_isempty(input_pSession)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11234,9 +11192,9 @@ db\sql\sqlite3\sqlite3session_isempty(pSession := input_pSession)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSession` | `sqlite3_session *` | Параметр исходного C-объявления. |
+| `pSession` | `@c.sqlite3_session` | — |
 
 ```c
 SQLITE_API sqlite3_int64 sqlite3session_memory_used ( sqlite3_session * pSession )
@@ -11248,10 +11206,10 @@ SQLITE_API sqlite3_int64 sqlite3session_memory_used ( sqlite3_session * pSession
 
 **Native result:** `sqlite3_int64`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3session_memory_used`](../db.lm2#L24977):**
 
 ```lm2
-db\sql\sqlite3\sqlite3session_memory_used(pSession := input_pSession)
+db\sql\sqlite3\sqlite3session_memory_used(input_pSession)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11264,11 +11222,11 @@ db\sql\sqlite3\sqlite3session_memory_used(pSession := input_pSession)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_session *` | Параметр исходного C-объявления. |
-| `op` | `int` | Параметр исходного C-объявления. |
-| `pArg` | `void *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.sqlite3_session` | — |
+| `op` | `int` | — |
+| `pArg` | `@` | — |
 
 ```c
 SQLITE_API int sqlite3session_object_config ( sqlite3_session * , int op , void * pArg )
@@ -11280,10 +11238,10 @@ SQLITE_API int sqlite3session_object_config ( sqlite3_session * , int op , void 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3session_object_config`](../db.lm2#L23622):**
 
 ```lm2
-db\sql\sqlite3\sqlite3session_object_config(arg1 := input_arg1; op := input_op; pArg := input_pArg)
+db\sql\sqlite3\sqlite3session_object_config(input_arg1 input_op input_pArg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11296,11 +11254,11 @@ db\sql\sqlite3\sqlite3session_object_config(arg1 := input_arg1; op := input_op; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSession` | `sqlite3_session *` | Параметр исходного C-объявления. |
-| `pnPatchset` | `int *` | Параметр исходного C-объявления. |
-| `ppPatchset` | `void * *` | Параметр исходного C-объявления. |
+| `pSession` | `@c.sqlite3_session` | Объект session |
+| `pnPatchset` | `@int` | [out] Размер buffer по *ppPatchset |
+| `ppPatchset` | `@@` | [out] Buffer с patchset |
 
 ```c
 SQLITE_API int sqlite3session_patchset ( sqlite3_session * pSession , int * pnPatchset , void * * ppPatchset )
@@ -11310,15 +11268,15 @@ SQLITE_API int sqlite3session_patchset ( sqlite3_session * pSession , int * pnPa
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3session_patchset`](../db.lm2#L23657):**
 
 ```lm2
-db\sql\sqlite3\sqlite3session_patchset(pSession := input_pSession; pnPatchset := input_pnPatchset; ppPatchset := input_ppPatchset)
+db\sql\sqlite3\sqlite3session_patchset(input_pSession input_pnPatchset input_ppPatchset)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:12041](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12041) · [sqlite3.h:12070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12070)
+Источник: [sqlite3.h:12041](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12041) · [sqlite3.h:12070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12070) · [sqlite3.c:12392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12392) · [sqlite3.c:12393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12393) · [sqlite3.c:12394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12394)
 
 
 <a id="method-capi_faa40046c9489353"></a>
@@ -11326,11 +11284,11 @@ db\sql\sqlite3\sqlite3session_patchset(pSession := input_pSession; pnPatchset :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSession` | `sqlite3_session *` | Параметр исходного C-объявления. |
-| `xOutput` | `int ( * ) ( void * pOut , const void * pData , int nData )` | Параметр исходного C-объявления. |
-| `pOut` | `void *` | Параметр исходного C-объявления. |
+| `pSession` | `@c.sqlite3_session` | — |
+| `xOutput` | `c.lmx_base_sqlite3_int_void_pOut_readonly_void_pData_int_nData_d692c7f9e1` | — |
+| `pOut` | `@` | — |
 
 ```c
 SQLITE_API int sqlite3session_patchset_strm ( sqlite3_session * pSession , int ( * xOutput ) ( void * pOut , const void * pData , int nData ) , void * pOut )
@@ -11340,10 +11298,10 @@ SQLITE_API int sqlite3session_patchset_strm ( sqlite3_session * pSession , int (
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3session_patchset_strm`](../db.lm2#L23540):**
 
 ```lm2
-db\sql\sqlite3\sqlite3session_patchset_strm(pSession := input_pSession; xOutput := input_xOutput; pOut := input_pOut)
+db\sql\sqlite3\sqlite3session_patchset_strm(input_pSession input_xOutput input_pOut)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11356,11 +11314,11 @@ db\sql\sqlite3\sqlite3session_patchset_strm(pSession := input_pSession; xOutput 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSession` | `sqlite3_session *` | Параметр исходного C-объявления. |
-| `xFilter` | `int ( * ) ( void * pCtx , const char * zTab )` | Параметр исходного C-объявления. |
-| `pCtx` | `void *` | Параметр исходного C-объявления. |
+| `pSession` | `@c.sqlite3_session` | Объект session |
+| `xFilter` | `c.lmx_base_sqlite3_int_void_pCtx_readonly_char_zTab_07bd7f1d64` | — |
+| `pCtx` | `@` | Первый аргумент, передаваемый xFilter |
 
 ```c
 SQLITE_API void sqlite3session_table_filter ( sqlite3_session * pSession , int ( * xFilter ) ( void * pCtx , const char * zTab ) , void * pCtx )
@@ -11370,12 +11328,12 @@ SQLITE_API void sqlite3session_table_filter ( sqlite3_session * pSession , int (
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3session_table_filter`](../db.lm2#L23517):**
 
 ```lm2
-db\sql\sqlite3\sqlite3session_table_filter(pSession := input_pSession; xFilter := input_xFilter; pCtx := input_pCtx)
+db\sql\sqlite3\sqlite3session_table_filter(input_pSession input_xFilter input_pCtx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:11828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11828) · [sqlite3.h:11838](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11838)
+Источник: [sqlite3.h:11828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11828) · [sqlite3.h:11838](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11838) · [sqlite3.c:12165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12165) · [sqlite3.c:12160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12160)

@@ -248,7 +248,7 @@ A VALUE slice retains its ordinary fresh-selection contract unless a View is exp
 ```lmx
 @: scores fuse(2 * left + right * right)
 @: mask scores >= limit
-return: compress(scores; mask)
+return: compress(scores mask)
 ```
 
 `fuse` consumes RAW Expression. Its initial guarantee covers Scalar and Map→Map with a fresh final result and no materialized intermediate Array results. Supported input access maps, actual types, numerical boundaries, demand and observable failure order are preserved. Matrix products, reductions, arbitrary callbacks, streaming stores and all View maps are not automatically admitted.

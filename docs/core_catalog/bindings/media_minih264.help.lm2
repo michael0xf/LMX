@@ -57,7 +57,7 @@ C99Help_media_minih264:
             @int: sizeof_scratch
             return: int
             run:
-                return: video\H264E_sizeof(param := param; sizeof_persist := sizeof_persist; sizeof_scratch := sizeof_scratch)
+                return: video\H264E_sizeof(param sizeof_persist sizeof_scratch)
     ---
     Tests:
         []char: file "media_minih264.help.lm2"
@@ -90,13 +90,13 @@ C99Help_media_minih264:
                 c.lmx_media_minih264_readonly_H264E_create_param_t_b7702f6ef8: input00_00 param
                 @int: input00_01 sizeof_persist
                 @int: input00_02 sizeof_scratch
-                int: actual00 C99Help_media_minih264\Examples\usage\run(param := input00_00; sizeof_persist := input00_01; sizeof_scratch := input00_02)
+                int: actual00 C99Help_media_minih264\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (5)
                     return: 0
-                int: observed0PersistentSizeUnchanged savedPersistentSizeUnchanged(input0 := input00_00; input1 := input00_01; input2 := input00_02; nativeResult := actual00)
+                int: observed0PersistentSizeUnchanged savedPersistentSizeUnchanged(input00_00 input00_01 input00_02 actual00)
                 if: observed0PersistentSizeUnchanged != (77)
                     return: 0
-                int: observed0ScratchSizeUnchanged savedScratchSizeUnchanged(input0 := input00_00; input1 := input00_01; input2 := input00_02; nativeResult := actual00)
+                int: observed0ScratchSizeUnchanged savedScratchSizeUnchanged(input00_00 input00_01 input00_02 actual00)
                 if: observed0ScratchSizeUnchanged != (88)
                     return: 0
                 return: 1

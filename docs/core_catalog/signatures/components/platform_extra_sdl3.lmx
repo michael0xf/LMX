@@ -1019,6 +1019,11 @@ C99SignatureData_platform_extra_sdl3:
         int: arg_stride
         int: arg_count
         @BridgeAbi\Pointer: arg_pointer
+    d_22ab2abb08a6cb5b3e82:
+        @BridgeAbi\Pointer: arg_dst
+        @BridgeAbi\Pointer: arg_src
+        size_t: arg_dst_bytes
+        return: size_t
     d_22ca4a31dc829154d830:
         unsigned: arg_bindingindex
         unsigned: arg_divisor
@@ -1564,11 +1569,6 @@ C99SignatureData_platform_extra_sdl3:
         unsigned: arg_target
         double: arg_s
         double: arg_t
-    d_345d0a2ba79e6594fc7d:
-        @BridgeAbi\NativeValue: arg_dst
-        @BridgeAbi\NativeValue: arg_src
-        size_t: arg_len
-        return: @BridgeAbi\Pointer
     d_347c78bef19fa5353a5c:
         unsigned: arg_components
     d_34806ecbadaa50ace54f:
@@ -4240,11 +4240,6 @@ C99SignatureData_platform_extra_sdl3:
     d_919b28a90081fb438d48:
         unsigned: arg_type
         unsigned: arg_color
-    d_919edbe88e3ae64ad670:
-        @BridgeAbi\NativeValue: arg_dst
-        @BridgeAbi\Pointer: arg_src
-        size_t: arg_dst_bytes
-        return: size_t
     d_91a1a90f69d2f022ec99:
         @BridgeAbi\NativeValue: arg_factor
     d_91b12e1a6ca1ee70e317:
@@ -4963,12 +4958,6 @@ C99SignatureData_platform_extra_sdl3:
         @BridgeAbi\Pointer: arg_external_win_ids
         @BridgeAbi\NativeValue: arg_num_entries
         return: unsigned
-    d_ac6b07dacb0c344cec79:
-        @BridgeAbi\NativeValue: arg_text
-        size_t: arg_maxlen
-        @BridgeAbi\Pointer: arg_fmt
-        @BridgeAbi\VaList: arg_ap
-        return: int
     d_ac898fb3b29211351f91:
         unsigned: arg_category
         unsigned: arg_severity
@@ -5054,6 +5043,11 @@ C99SignatureData_platform_extra_sdl3:
         @BridgeAbi\Pointer: arg_indirect
         int: arg_primcount
         int: arg_stride
+    d_b01175cc6b7e4b760b56:
+        @BridgeAbi\Pointer: arg_dst
+        int: arg_c
+        size_t: arg_len
+        return: @BridgeAbi\Pointer
     d_b051c58b33f33e12d040:
         unsigned: arg_program
         unsigned: arg_programInterface
@@ -5261,11 +5255,6 @@ C99SignatureData_platform_extra_sdl3:
         unsigned: arg_format
         int: arg_stride
         @BridgeAbi\Pointer: arg_pointer
-    d_b73248d0ac4512fa1710:
-        @BridgeAbi\NativeValue: arg_dst
-        @BridgeAbi\Pointer: arg_src
-        size_t: arg_maxlen
-        return: size_t
     d_b742bfe61b8750f781a3:
         @BridgeAbi\Pointer: arg_context
         @BridgeAbi\Pointer: arg_event
@@ -5730,6 +5719,11 @@ C99SignatureData_platform_extra_sdl3:
         @BridgeAbi\Pointer: arg_v
     d_c7debf23a6d7daf962bd:
         unsigned: arg_queryHandle
+    d_c8083059cb4944dbb824:
+        @BridgeAbi\Pointer: arg_dst
+        @BridgeAbi\Pointer: arg_src
+        size_t: arg_len
+        return: @BridgeAbi\Pointer
     d_c80c468258e626455a69:
         @BridgeAbi\NativeValue: arg_external_win_id
         @BridgeAbi\Pointer: arg_window_attributes
@@ -6599,11 +6593,6 @@ C99SignatureData_platform_extra_sdl3:
     d_e6e6dc0a8d7109456134:
         unsigned: arg_modeRGB
         unsigned: arg_modeAlpha
-    d_e6f08f599dcb106a9da5:
-        @BridgeAbi\NativeValue: arg_dst
-        int: arg_c
-        size_t: arg_len
-        return: @BridgeAbi\Pointer
     d_e7034279946560459d47:
         unsigned: arg_fence
     d_e70e9e3effaee91252e2:
@@ -6709,6 +6698,12 @@ C99SignatureData_platform_extra_sdl3:
         @BridgeAbi\Pointer: arg_first
         @BridgeAbi\Pointer: arg_count
         int: arg_drawcount
+    d_eab645aa3cda90214d11:
+        @BridgeAbi\Pointer: arg_text
+        size_t: arg_maxlen
+        @BridgeAbi\Pointer: arg_fmt
+        @BridgeAbi\VaList: arg_ap
+        return: int
     d_eaebbcd6d37dafbc0069:
         unsigned: arg_texture
         int: arg_level
@@ -7141,6 +7136,11 @@ C99SignatureData_platform_extra_sdl3:
         unsigned: arg_count
     d_f66fc72a6f1a4783ff29:
         int: arg_stride
+    d_f69abb3b480150f35c09:
+        @BridgeAbi\Pointer: arg_dst
+        @BridgeAbi\Pointer: arg_src
+        size_t: arg_maxlen
+        return: size_t
     d_f6ef2d121a5f1502fd2e:
         unsigned: arg_face
         unsigned: arg_mask
@@ -13353,9 +13353,9 @@ C99Signatures_platform_extra_sdl3:
         SDL_ltoa :: text\sdl\mixed_c_long_ref_char_int\value_str_radix_to_ref_char
         SDL_malloc :: os\memory\sdl\size_t\size_to_c_lmx_platform_extra_sdl3_SDL_MALLOC_void_5de6b18061
         SDL_memcmp :: os\memory\sdl\mixed_c_lmx_platform_extra_sdl3_readonly_void_5af3955e71_c_lmx_platf_c95a76e76d14\s1_s2_len_to_int
-        SDL_memcpy :: C99SignatureData_platform_extra_sdl3\d_345d0a2ba79e6594fc7d
-        SDL_memmove :: C99SignatureData_platform_extra_sdl3\d_345d0a2ba79e6594fc7d
-        SDL_memset :: C99SignatureData_platform_extra_sdl3\d_e6f08f599dcb106a9da5
+        SDL_memcpy :: C99SignatureData_platform_extra_sdl3\d_c8083059cb4944dbb824
+        SDL_memmove :: C99SignatureData_platform_extra_sdl3\d_c8083059cb4944dbb824
+        SDL_memset :: C99SignatureData_platform_extra_sdl3\d_b01175cc6b7e4b760b56
         SDL_memset4 :: os\memory\sdl\mixed_ref__c_Uint32_size_t\dst_val_dwords
         SDL_modf :: math\sdl\mixed_double_ref_double\xy
         SDL_modff :: math\sdl\mixed_float_ref_float\xy
@@ -13389,8 +13389,8 @@ C99Signatures_platform_extra_sdl3:
         SDL_strchr :: text\sdl\mixed_c_lmx_platform_extra_sdl3_readonly_char_4145bd7116_int\str_c_to_ref_char
         SDL_strcmp :: text\sdl\c_lmx_platform_extra_sdl3_readonly_char_4145bd7116\str1_str2_to_int
         SDL_strdup_61e0d5479bf73690 :: text\sdl\c_lmx_platform_extra_sdl3_readonly_char_4145bd7116\str_to_c_lmx_platform_extra_sdl3_SDL_MALLOC_char_7edbcfc308
-        SDL_strlcat_1d8465f49144ab5e :: C99SignatureData_platform_extra_sdl3\d_b73248d0ac4512fa1710
-        SDL_strlcpy_6bfecf8331e20cb2 :: C99SignatureData_platform_extra_sdl3\d_b73248d0ac4512fa1710
+        SDL_strlcat_1d8465f49144ab5e :: C99SignatureData_platform_extra_sdl3\d_f69abb3b480150f35c09
+        SDL_strlcpy_6bfecf8331e20cb2 :: C99SignatureData_platform_extra_sdl3\d_f69abb3b480150f35c09
         SDL_strlen :: text\sdl\c_lmx_platform_extra_sdl3_readonly_char_4145bd7116\str_to_size_t
         SDL_strlwr :: text\sdl\ref_char\str
         SDL_strncasecmp :: text\sdl\mixed_c_lmx_platform_extra_sdl3_readonly_char_4145bd7116_c_lmx_platf_3fbef9ade029\str1_str2_maxlen_to_int
@@ -13419,18 +13419,18 @@ C99Signatures_platform_extra_sdl3:
         SDL_ulltoa :: text\sdl\mixed_c_lmx_platform_extra_sdl3_unsigned_long_long_74e6e754b8_ref_char_int\value_str_radix_to_ref_char
         SDL_ultoa :: text\sdl\mixed_c_lmx_platform_extra_sdl3_unsigned_long_7aea88bb4e_ref_char_int\value_str_radix_to_ref_char
         SDL_unsetenv_unsafe :: os\sdl\c_lmx_platform_extra_sdl3_readonly_char_4145bd7116\name_to_int
-        SDL_utf8strlcpy :: C99SignatureData_platform_extra_sdl3\d_919edbe88e3ae64ad670
+        SDL_utf8strlcpy :: C99SignatureData_platform_extra_sdl3\d_22ab2abb08a6cb5b3e82
         SDL_utf8strlen :: text\unicode\sdl\c_lmx_platform_extra_sdl3_readonly_char_4145bd7116\str_to_size_t
         SDL_utf8strnlen :: text\unicode\sdl\mixed_c_lmx_platform_extra_sdl3_readonly_char_4145bd7116_size_t\str_bytes_to_size_t
         SDL_vasprintf :: text\sdl\mixed_ref_ref_char_c_lmx_platform_extra_sdl3_SDL_PRINTF_FORMAT_STRIN_f0b64b3d10a7\strp_fmt_ap_to_int
-        SDL_vsnprintf :: C99SignatureData_platform_extra_sdl3\d_ac6b07dacb0c344cec79
+        SDL_vsnprintf :: C99SignatureData_platform_extra_sdl3\d_eab645aa3cda90214d11
         SDL_vsscanf :: text\sdl\mixed_c_lmx_platform_extra_sdl3_readonly_char_4145bd7116_c_lmx_platf_3f90a01fd79e\text_fmt_ap_to_int
-        SDL_vswprintf :: C99SignatureData_platform_extra_sdl3\d_ac6b07dacb0c344cec79
+        SDL_vswprintf :: C99SignatureData_platform_extra_sdl3\d_eab645aa3cda90214d11
         SDL_wcscasecmp :: text\unicode\sdl\c_lmx_platform_extra_sdl3_readonly_wchar_t_43ef877d81\str1_str2_to_int
         SDL_wcscmp :: text\unicode\sdl\c_lmx_platform_extra_sdl3_readonly_wchar_t_43ef877d81\str1_str2_to_int
         SDL_wcsdup :: text\unicode\sdl\c_lmx_platform_extra_sdl3_readonly_wchar_t_43ef877d81\wstr_to_ref_c_wchar_t
-        SDL_wcslcat_b6bdd411022220bd :: C99SignatureData_platform_extra_sdl3\d_b73248d0ac4512fa1710
-        SDL_wcslcpy_5a93a0f7c9fda842 :: C99SignatureData_platform_extra_sdl3\d_b73248d0ac4512fa1710
+        SDL_wcslcat_b6bdd411022220bd :: C99SignatureData_platform_extra_sdl3\d_f69abb3b480150f35c09
+        SDL_wcslcpy_5a93a0f7c9fda842 :: C99SignatureData_platform_extra_sdl3\d_f69abb3b480150f35c09
         SDL_wcslen :: text\unicode\sdl\c_lmx_platform_extra_sdl3_readonly_wchar_t_43ef877d81\wstr_to_size_t
         SDL_wcsncasecmp :: text\unicode\sdl\mixed_c_lmx_platform_extra_sdl3_readonly_wchar_t_43ef877d81_c_lmx_pl_3cfc0379dac0\str1_str2_maxlen_to_int
         SDL_wcsncmp :: text\unicode\sdl\mixed_c_lmx_platform_extra_sdl3_readonly_wchar_t_43ef877d81_c_lmx_pl_3cfc0379dac0\str1_str2_maxlen_to_int

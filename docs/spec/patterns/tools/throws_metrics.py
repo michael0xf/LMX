@@ -316,7 +316,7 @@ def _self_test():
         ('strings', 'F:\n    []char: text "throws: A B"\n    # throws: A B\n', 0),
         ('comments', 'F:\n    throws: A B # throws: C D\n', 1),
         ('multiline', 'F:\n    throws:\n        Zeta\n        Alpha\n', len('Alpha')),
-        ('opaque', 'F:\n    throws: choose(A; B)\n', 0),
+        ('opaque', 'F:\n    throws: choose(A B)\n', 0),
         ('reference_text', 'F:\n    throws: copy(@FxThrows\\call) Other\n', len('Other')),
         ('order', 'Throws: Zeta Alpha Beta\n', len('AlphaBeta')),
         ('duplicate', 'F:\n    throws: Same Same\n', len('Same')),

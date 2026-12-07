@@ -59,14 +59,14 @@ def main():
         check(code.count('Trace\\events := Trace\\events * 10 + x')==1,'084/'+style+': one shared trace update')
         check('    lib:\n        int: x\n        int: failureMode\n' in code
               and '            eval(x)\n' in code and 'if: Trace\\mode = failureMode' in code
-              and 'lib\\code(1; 2)' in code and 'lib\\code(2; 1)' in code and 'lib\\eval(3)' in code
+              and 'lib\\code(1 2)' in code and 'lib\\code(2 1)' in code and 'lib\\eval(3)' in code
               and not re.search(r'\bint: x [123]\b',code),
               '084/'+style+': explicit shared trace inputs and failure mode')
     check('while: n > 0' in by[83]['lmx_variants']['procedural']['code'],'083 procedural: actual iterative parity state')
     check(by[83]['lmx_variants']['functional']['code'].count('return: more(')==1,'083 functional: one shared step body')
     trampoline=by[83]['lmx_variants']['functional']['code']
     check('    lib:\n        int: x\n        int: n\n        @: next\n        f:\n' in trampoline
-          and 'return: lib\\f(1; n; @oddStep)' in trampoline and 'return: lib\\f(0; n; @evenStep)' in trampoline
+          and 'return: lib\\f(1, n, @oddStep)' in trampoline and 'return: lib\\f(0, n, @evenStep)' in trampoline
           and 'int: x 1' not in trampoline and 'int: x 0' not in trampoline,
           '083 functional: x, n and next are explicit arguments to the single shared lib/f body')
     check(trampoline.startswith('Trampoline:\n') and '    evenStep:\n' in trampoline

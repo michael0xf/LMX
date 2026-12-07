@@ -18,5 +18,5 @@ probe:
         int: source_x 0
     run:
         Seen\defaults := plus()
-        Seen\named := plus(first := 2; second := 8)
+        Seen\named := plus(first := 2, second := 8)
         Seen\source_x := actual\x

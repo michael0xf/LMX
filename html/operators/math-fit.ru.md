@@ -35,10 +35,10 @@
 
 - [`math\fit\lmstr1`](../../docs/core_catalog/bindings/math.lm2#L2324)
 
-  **Форма вызова:**
+  **Форма вызова [`lmstr1`](../../docs/core_catalog/bindings/math.lm2#L2324):**
 
   ```lm2
-  math\fit\cminpack\lmstr1(fcnderstr_mn := input_fcnderstr_mn; p := input_p; m := input_m; n := input_n; x := input_x; fvec := input_fvec; fjac := input_fjac; ldfjac := input_ldfjac; tol := input_tol; ipvt := input_ipvt; wa := input_wa; lwa := input_lwa)
+  math\fit\cminpack\lmstr1(input_fcnderstr_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_tol input_ipvt input_wa input_lwa)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -49,10 +49,10 @@
 
 - [`math\fit\lmstr`](../../docs/core_catalog/bindings/math.lm2#L2292)
 
-  **Форма вызова:**
+  **Форма вызова [`lmstr`](../../docs/core_catalog/bindings/math.lm2#L2292):**
 
   ```lm2
-  math\fit\cminpack\lmstr(fcnderstr_mn := input_fcnderstr_mn; p := input_p; m := input_m; n := input_n; x := input_x; fvec := input_fvec; fjac := input_fjac; ldfjac := input_ldfjac; ftol := input_ftol; xtol := input_xtol; gtol := input_gtol; maxfev := input_maxfev; diag := input_diag; mode := input_mode; factor := input_factor; nprint := input_nprint; nfev := input_nfev; njev := input_njev; ipvt := input_ipvt; qtf := input_qtf; wa1 := input_wa1; wa2 := input_wa2; wa3 := input_wa3; wa4 := input_wa4)
+  math\fit\cminpack\lmstr(input_fcnderstr_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_ftol input_xtol input_gtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -63,10 +63,10 @@
 
 - [`math\fit\hybrj1`](../../docs/core_catalog/bindings/math.lm2#L2236)
 
-  **Форма вызова:**
+  **Форма вызова [`hybrj1`](../../docs/core_catalog/bindings/math.lm2#L2236):**
 
   ```lm2
-  math\fit\cminpack\hybrj1(fcnder_nn := input_fcnder_nn; p := input_p; n := input_n; x := input_x; fvec := input_fvec; fjac := input_fjac; ldfjac := input_ldfjac; tol := input_tol; wa := input_wa; lwa := input_lwa)
+  math\fit\cminpack\hybrj1(input_fcnder_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_tol input_wa input_lwa)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -77,10 +77,10 @@
 
 - [`math\fit\hybrj`](../../docs/core_catalog/bindings/math.lm2#L2208)
 
-  **Форма вызова:**
+  **Форма вызова [`hybrj`](../../docs/core_catalog/bindings/math.lm2#L2208):**
 
   ```lm2
-  math\fit\cminpack\hybrj(fcnder_nn := input_fcnder_nn; p := input_p; n := input_n; x := input_x; fvec := input_fvec; fjac := input_fjac; ldfjac := input_ldfjac; xtol := input_xtol; maxfev := input_maxfev; diag := input_diag; mode := input_mode; factor := input_factor; nprint := input_nprint; nfev := input_nfev; njev := input_njev; r := input_r; lr := input_lr; qtf := input_qtf; wa1 := input_wa1; wa2 := input_wa2; wa3 := input_wa3; wa4 := input_wa4)
+  math\fit\cminpack\hybrj(input_fcnder_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_xtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_r input_lr input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -91,10 +91,10 @@
 
 - [`math\fit\hybrd1`](../../docs/core_catalog/bindings/math.lm2#L2068)
 
-  **Форма вызова:**
+  **Форма вызова [`hybrd1`](../../docs/core_catalog/bindings/math.lm2#L2068):**
 
   ```lm2
-  math\fit\cminpack\hybrd1(fcn_nn := input_fcn_nn; p := input_p; n := input_n; x := input_x; fvec := input_fvec; tol := input_tol; wa := input_wa; lwa := input_lwa)
+  math\fit\cminpack\hybrd1(input_fcn_nn input_p input_n input_x input_fvec input_tol input_wa input_lwa)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -105,10 +105,10 @@
 
 - [`math\fit\hybrd`](../../docs/core_catalog/bindings/math.lm2#L2044)
 
-  **Форма вызова:**
+  **Форма вызова [`hybrd`](../../docs/core_catalog/bindings/math.lm2#L2044):**
 
   ```lm2
-  math\fit\cminpack\hybrd(fcn_nn := input_fcn_nn; p := input_p; n := input_n; x := input_x; fvec := input_fvec; xtol := input_xtol; maxfev := input_maxfev; ml := input_ml; mu := input_mu; epsfcn := input_epsfcn; diag := input_diag; mode := input_mode; factor := input_factor; nprint := input_nprint; nfev := input_nfev; fjac := input_fjac; ldfjac := input_ldfjac; r := input_r; lr := input_lr; qtf := input_qtf; wa1 := input_wa1; wa2 := input_wa2; wa3 := input_wa3; wa4 := input_wa4)
+  math\fit\cminpack\hybrd(input_fcn_nn input_p input_n input_x input_fvec input_xtol input_maxfev input_ml input_mu input_epsfcn input_diag input_mode input_factor input_nprint input_nfev input_fjac input_ldfjac input_r input_lr input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -119,10 +119,10 @@
 
 - [`math\fit\lmder`](../../docs/core_catalog/bindings/math.lm2#L2156)
 
-  **Форма вызова:**
+  **Форма вызова [`lmder`](../../docs/core_catalog/bindings/math.lm2#L2156):**
 
   ```lm2
-  math\fit\cminpack\lmder(fcnder_mn := input_fcnder_mn; p := input_p; m := input_m; n := input_n; x := input_x; fvec := input_fvec; fjac := input_fjac; ldfjac := input_ldfjac; ftol := input_ftol; xtol := input_xtol; gtol := input_gtol; maxfev := input_maxfev; diag := input_diag; mode := input_mode; factor := input_factor; nprint := input_nprint; nfev := input_nfev; njev := input_njev; ipvt := input_ipvt; qtf := input_qtf; wa1 := input_wa1; wa2 := input_wa2; wa3 := input_wa3; wa4 := input_wa4)
+  math\fit\cminpack\lmder(input_fcnder_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_ftol input_xtol input_gtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -133,10 +133,10 @@
 
 - [`math\fit\lmder1`](../../docs/core_catalog/bindings/math.lm2#L2100)
 
-  **Форма вызова:**
+  **Форма вызова [`lmder1`](../../docs/core_catalog/bindings/math.lm2#L2100):**
 
   ```lm2
-  math\fit\cminpack\lmder1(fcnder_mn := input_fcnder_mn; p := input_p; m := input_m; n := input_n; x := input_x; fvec := input_fvec; fjac := input_fjac; ldfjac := input_ldfjac; tol := input_tol; ipvt := input_ipvt; wa := input_wa; lwa := input_lwa)
+  math\fit\cminpack\lmder1(input_fcnder_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_tol input_ipvt input_wa input_lwa)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -147,10 +147,10 @@
 
 - [`math\fit\lmdif`](../../docs/core_catalog/bindings/math.lm2#L1928)
 
-  **Форма вызова:**
+  **Форма вызова [`lmdif`](../../docs/core_catalog/bindings/math.lm2#L1928):**
 
   ```lm2
-  math\fit\cminpack\lmdif(fcn_mn := input_fcn_mn; p := input_p; m := input_m; n := input_n; x := input_x; fvec := input_fvec; ftol := input_ftol; xtol := input_xtol; gtol := input_gtol; maxfev := input_maxfev; epsfcn := input_epsfcn; diag := input_diag; mode := input_mode; factor := input_factor; nprint := input_nprint; nfev := input_nfev; fjac := input_fjac; ldfjac := input_ldfjac; ipvt := input_ipvt; qtf := input_qtf; wa1 := input_wa1; wa2 := input_wa2; wa3 := input_wa3; wa4 := input_wa4)
+  math\fit\cminpack\lmdif(input_fcn_mn input_p input_m input_n input_x input_fvec input_ftol input_xtol input_gtol input_maxfev input_epsfcn input_diag input_mode input_factor input_nprint input_nfev input_fjac input_ldfjac input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -161,10 +161,10 @@
 
 - [`math\fit\lmdif1`](../../docs/core_catalog/bindings/math.lm2#L1956)
 
-  **Форма вызова:**
+  **Форма вызова [`lmdif1`](../../docs/core_catalog/bindings/math.lm2#L1956):**
 
   ```lm2
-  math\fit\cminpack\lmdif1(fcn_mn := input_fcn_mn; p := input_p; m := input_m; n := input_n; x := input_x; fvec := input_fvec; tol := input_tol; iwa := input_iwa; wa := input_wa; lwa := input_lwa)
+  math\fit\cminpack\lmdif1(input_fcn_mn input_p input_m input_n input_x input_fvec input_tol input_iwa input_wa input_lwa)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -177,10 +177,10 @@
 
   Объявления прототипов внешних function
 
-  **Форма вызова:**
+  **Форма вызова [`mpfit`](../../docs/core_catalog/bindings/math.lm2#L2672):**
 
   ```lm2
-  math\fit\cmpfit\mpfit(funct := input_funct; m := input_m; npar := input_npar; xall := input_xall; pars := input_pars; config := input_config; private_data := input_private_data; result := input_result)
+  math\fit\cmpfit\mpfit(input_funct input_m input_npar input_xall input_pars input_config input_private_data input_result)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -209,7 +209,7 @@ Examples:
         @c.mp_result: result
         return: int
         run:
-            return: math\fit\mpfit(funct := funct; m := m; npar := npar; xall := xall; pars := pars; config := config; private_data := private_data; result := result)
+            return: math\fit\mpfit(funct m npar xall pars config private_data result)
 ```
 
 Нативные входы этого примера:
@@ -250,10 +250,10 @@ Examples:
 
 - [`math\fit\chkder`](../../docs/core_catalog/bindings/math.lm2#L2388)
 
-  **Форма вызова:**
+  **Форма вызова [`chkder`](../../docs/core_catalog/bindings/math.lm2#L2388):**
 
   ```lm2
-  math\fit\cminpack\chkder(m := input_m; n := input_n; x := input_x; fvec := input_fvec; fjac := input_fjac; ldfjac := input_ldfjac; xp := input_xp; fvecp := input_fvecp; mode := input_mode; err := input_err)
+  math\fit\cminpack\chkder(input_m input_n input_x input_fvec input_fjac input_ldfjac input_xp input_fvecp input_mode input_err)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -264,10 +264,10 @@ Examples:
 
 - [`math\fit\covar`](../../docs/core_catalog/bindings/math.lm2#L2596)
 
-  **Форма вызова:**
+  **Форма вызова [`covar`](../../docs/core_catalog/bindings/math.lm2#L2596):**
 
   ```lm2
-  math\fit\cminpack\covar(n := input_n; r := input_r; ldr := input_ldr; ipvt := input_ipvt; tol := input_tol; wa := input_wa)
+  math\fit\cminpack\covar(input_n input_r input_ldr input_ipvt input_tol input_wa)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -278,10 +278,10 @@ Examples:
 
 - [`math\fit\covar1`](../../docs/core_catalog/bindings/math.lm2#L2412)
 
-  **Форма вызова:**
+  **Форма вызова [`covar1`](../../docs/core_catalog/bindings/math.lm2#L2412):**
 
   ```lm2
-  math\fit\cminpack\covar1(m := input_m; n := input_n; fsumsq := input_fsumsq; r := input_r; ldr := input_ldr; ipvt := input_ipvt; tol := input_tol; wa := input_wa)
+  math\fit\cminpack\covar1(input_m input_n input_fsumsq input_r input_ldr input_ipvt input_tol input_wa)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -292,10 +292,10 @@ Examples:
 
 - [`math\fit\dogleg`](../../docs/core_catalog/bindings/math.lm2#L2361)
 
-  **Форма вызова:**
+  **Форма вызова [`dogleg`](../../docs/core_catalog/bindings/math.lm2#L2361):**
 
   ```lm2
-  math\fit\cminpack\dogleg(n := input_n; r := input_r; lr := input_lr; diag := input_diag; qtb := input_qtb; delta := input_delta; x := input_x; wa1 := input_wa1; wa2 := input_wa2)
+  math\fit\cminpack\dogleg(input_n input_r input_lr input_diag input_qtb input_delta input_x input_wa1 input_wa2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -306,10 +306,10 @@ Examples:
 
 - [`math\fit\dpmpar`](../../docs/core_catalog/bindings/math.lm2#L1844)
 
-  **Форма вызова:**
+  **Форма вызова [`dpmpar`](../../docs/core_catalog/bindings/math.lm2#L1844):**
 
   ```lm2
-  math\fit\cminpack\dpmpar(i := input_i)
+  math\fit\cminpack\dpmpar(input_i)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -320,10 +320,10 @@ Examples:
 
 - [`math\fit\enorm`](../../docs/core_catalog/bindings/math.lm2#L2336)
 
-  **Форма вызова:**
+  **Форма вызова [`enorm`](../../docs/core_catalog/bindings/math.lm2#L2336):**
 
   ```lm2
-  math\fit\cminpack\enorm(n := input_n; x := input_x)
+  math\fit\cminpack\enorm(input_n input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -334,10 +334,10 @@ Examples:
 
 - [`math\fit\fdjac1`](../../docs/core_catalog/bindings/math.lm2#L1988)
 
-  **Форма вызова:**
+  **Форма вызова [`fdjac1`](../../docs/core_catalog/bindings/math.lm2#L1988):**
 
   ```lm2
-  math\fit\cminpack\fdjac1(fcn_nn := input_fcn_nn; p := input_p; n := input_n; x := input_x; fvec := input_fvec; fjac := input_fjac; ldfjac := input_ldfjac; ml := input_ml; mu := input_mu; epsfcn := input_epsfcn; wa1 := input_wa1; wa2 := input_wa2)
+  math\fit\cminpack\fdjac1(input_fcn_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_ml input_mu input_epsfcn input_wa1 input_wa2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -348,10 +348,10 @@ Examples:
 
 - [`math\fit\fdjac2`](../../docs/core_catalog/bindings/math.lm2#L1872)
 
-  **Форма вызова:**
+  **Форма вызова [`fdjac2`](../../docs/core_catalog/bindings/math.lm2#L1872):**
 
   ```lm2
-  math\fit\cminpack\fdjac2(fcn_mn := input_fcn_mn; p := input_p; m := input_m; n := input_n; x := input_x; fvec := input_fvec; fjac := input_fjac; ldfjac := input_ldfjac; epsfcn := input_epsfcn; wa := input_wa)
+  math\fit\cminpack\fdjac2(input_fcn_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_epsfcn input_wa)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -362,10 +362,10 @@ Examples:
 
 - [`math\fit\lmpar`](../../docs/core_catalog/bindings/math.lm2#L2552)
 
-  **Форма вызова:**
+  **Форма вызова [`lmpar`](../../docs/core_catalog/bindings/math.lm2#L2552):**
 
   ```lm2
-  math\fit\cminpack\lmpar(n := input_n; r := input_r; ldr := input_ldr; ipvt := input_ipvt; diag := input_diag; qtb := input_qtb; delta := input_delta; par := input_par; x := input_x; sdiag := input_sdiag; wa1 := input_wa1; wa2 := input_wa2)
+  math\fit\cminpack\lmpar(input_n input_r input_ldr input_ipvt input_diag input_qtb input_delta input_par input_x input_sdiag input_wa1 input_wa2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -376,10 +376,10 @@ Examples:
 
 - [`math\fit\qform`](../../docs/core_catalog/bindings/math.lm2#L2498)
 
-  **Форма вызова:**
+  **Форма вызова [`qform`](../../docs/core_catalog/bindings/math.lm2#L2498):**
 
   ```lm2
-  math\fit\cminpack\qform(m := input_m; n := input_n; q := input_q; ldq := input_ldq; wa := input_wa)
+  math\fit\cminpack\qform(input_m input_n input_q input_ldq input_wa)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -390,10 +390,10 @@ Examples:
 
 - [`math\fit\qrfac`](../../docs/core_catalog/bindings/math.lm2#L2481)
 
-  **Форма вызова:**
+  **Форма вызова [`qrfac`](../../docs/core_catalog/bindings/math.lm2#L2481):**
 
   ```lm2
-  math\fit\cminpack\qrfac(m := input_m; n := input_n; a := input_a; lda := input_lda; pivot := input_pivot; ipvt := input_ipvt; lipvt := input_lipvt; rdiag := input_rdiag; acnorm := input_acnorm; wa := input_wa)
+  math\fit\cminpack\qrfac(input_m input_n input_a input_lda input_pivot input_ipvt input_lipvt input_rdiag input_acnorm input_wa)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -404,10 +404,10 @@ Examples:
 
 - [`math\fit\qrsolv`](../../docs/core_catalog/bindings/math.lm2#L2577)
 
-  **Форма вызова:**
+  **Форма вызова [`qrsolv`](../../docs/core_catalog/bindings/math.lm2#L2577):**
 
   ```lm2
-  math\fit\cminpack\qrsolv(n := input_n; r := input_r; ldr := input_ldr; ipvt := input_ipvt; diag := input_diag; qtb := input_qtb; x := input_x; sdiag := input_sdiag; wa := input_wa)
+  math\fit\cminpack\qrsolv(input_n input_r input_ldr input_ipvt input_diag input_qtb input_x input_sdiag input_wa)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -418,10 +418,10 @@ Examples:
 
 - [`math\fit\r1mpyq`](../../docs/core_catalog/bindings/math.lm2#L2431)
 
-  **Форма вызова:**
+  **Форма вызова [`r1mpyq`](../../docs/core_catalog/bindings/math.lm2#L2431):**
 
   ```lm2
-  math\fit\cminpack\r1mpyq(m := input_m; n := input_n; a := input_a; lda := input_lda; v := input_v; w := input_w)
+  math\fit\cminpack\r1mpyq(input_m input_n input_a input_lda input_v input_w)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -432,10 +432,10 @@ Examples:
 
 - [`math\fit\r1updt`](../../docs/core_catalog/bindings/math.lm2#L2454)
 
-  **Форма вызова:**
+  **Форма вызова [`r1updt`](../../docs/core_catalog/bindings/math.lm2#L2454):**
 
   ```lm2
-  math\fit\cminpack\r1updt(m := input_m; n := input_n; s := input_s; ls := input_ls; u := input_u; v := input_v; w := input_w; sing := input_sing)
+  math\fit\cminpack\r1updt(input_m input_n input_s input_ls input_u input_v input_w input_sing)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -446,10 +446,10 @@ Examples:
 
 - [`math\fit\rwupdt`](../../docs/core_catalog/bindings/math.lm2#L2521)
 
-  **Форма вызова:**
+  **Форма вызова [`rwupdt`](../../docs/core_catalog/bindings/math.lm2#L2521):**
 
   ```lm2
-  math\fit\cminpack\rwupdt(n := input_n; r := input_r; ldr := input_ldr; w := input_w; b := input_b; alpha := input_alpha; cos := input_cos; sin := input_sin)
+  math\fit\cminpack\rwupdt(input_n input_r input_ldr input_w input_b input_alpha input_cos input_sin)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -472,7 +472,7 @@ Examples:
         c.lmx_numeric_extra_cminpack_readonly_double_4d0578473b: x
         return: double
         run:
-            return: math\fit\enorm(n := n; x := x)
+            return: math\fit\enorm(n x)
 ```
 
 Нативные входы этого примера:

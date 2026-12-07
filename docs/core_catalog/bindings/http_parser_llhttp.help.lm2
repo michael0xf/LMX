@@ -44,7 +44,7 @@ C99Help_http_parser_llhttp:
             @c.llhttp_t: parser
             return: c.uint8_t
             run:
-                return: net\http\llhttp_get_http_major(parser := parser)
+                return: net\http\llhttp_get_http_major(parser)
     ---
     Tests:
         []char: file "http_parser_llhttp.help.lm2"
@@ -58,7 +58,7 @@ C99Help_http_parser_llhttp:
             return: int
             check:
                 @c.llhttp_t: input00_00 parser
-                c.uint8_t: actual00 C99Help_http_parser_llhttp\Examples\usage\run(parser := input00_00)
+                c.uint8_t: actual00 C99Help_http_parser_llhttp\Examples\usage\run(input00_00)
                 if: actual00 != (1)
                     return: 0
                 return: 1

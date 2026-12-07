@@ -27,7 +27,7 @@ Core:
     quote:
         return: quantity * price()
     demo:
-        return: quote(2; @Adapters\memory) + quote(2; @Adapters\alternate)
+        return: quote(2, @Adapters\memory) + quote(2, @Adapters\alternate)
 ```
 
 Вызов Core\demo(). price — явно supplied callable; ни глобального service locator, ни поиска реализации по имени нет.

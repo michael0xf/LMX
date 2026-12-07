@@ -45,10 +45,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Should always be called, to initialize a fresh WebPAnimEncoderOptions structure before modification. Returns false in case of version mismatch. WebPAnimEncoderOptionsInit() must have succeeded before using the 'enc_options' object.
 
-  **Call shape:**
+  **Call shape [`WebPAnimEncoderOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L62986):**
 
   ```lm2
-  image\libwebp\WebPAnimEncoderOptionsInit(enc_options := input_enc_options)
+  image\libwebp\WebPAnimEncoderOptionsInit(input_enc_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -61,10 +61,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Internal, version-checked, entry point.
 
-  **Call shape:**
+  **Call shape [`WebPAnimEncoderOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L62299):**
 
   ```lm2
-  image\libwebp\WebPAnimEncoderOptionsInitInternal(arg1 := input_arg1; arg2 := input_arg2)
+  image\libwebp\WebPAnimEncoderOptionsInitInternal(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -77,10 +77,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Should always be called, to initialize a fresh WebPConfig structure before modification. Returns false in case of version mismatch. WebPConfigInit() must have succeeded before using the 'config' object. Note that the default values are lossless=0 and quality=75.
 
-  **Call shape:**
+  **Call shape [`WebPConfigInit`](../../docs/core_catalog/bindings/image.lm2#L63026):**
 
   ```lm2
-  image\libwebp\WebPConfigInit(config := input_config)
+  image\libwebp\WebPConfigInit(input_config)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -93,10 +93,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Internal, version-checked, entry point
 
-  **Call shape:**
+  **Call shape [`WebPConfigInitInternal`](../../docs/core_catalog/bindings/image.lm2#L62407):**
 
   ```lm2
-  image\libwebp\WebPConfigInitInternal(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  image\libwebp\WebPConfigInitInternal(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -109,10 +109,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Activate the lossless compression mode with the desired efficiency level between 0 (fastest, lowest compression) and 9 (slower, best compression). A good default level is '6', providing a fair tradeoff between compression speed and final compressed size. This function will overwrite several fields from config: 'method', 'quality' and 'lossless'. Returns false in case of parameter error.
 
-  **Call shape:**
+  **Call shape [`WebPConfigLosslessPreset`](../../docs/core_catalog/bindings/image.lm2#L62423):**
 
   ```lm2
-  image\libwebp\WebPConfigLosslessPreset(config := input_config; level := input_level)
+  image\libwebp\WebPConfigLosslessPreset(input_config input_level)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -125,10 +125,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   This function will initialize the configuration according to a predefined set of parameters (referred to by 'preset') and a given quality factor. This function can be called as a replacement to WebPConfigInit(). Will return false in case of error.
 
-  **Call shape:**
+  **Call shape [`WebPConfigPreset`](../../docs/core_catalog/bindings/image.lm2#L62390):**
 
   ```lm2
-  image\libwebp\WebPConfigPreset(config := input_config; preset := input_preset; quality := input_quality)
+  image\libwebp\WebPConfigPreset(input_config input_preset input_quality)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -141,10 +141,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   The following must be called first before any use.
 
-  **Call shape:**
+  **Call shape [`WebPMemoryWriterInit`](../../docs/core_catalog/bindings/image.lm2#L63153):**
 
   ```lm2
-  image\libwebp\WebPMemoryWriterInit(writer := input_writer)
+  image\libwebp\WebPMemoryWriterInit(input_writer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -157,10 +157,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   ------------------------------------------------------------------------------ WebPPicture utils
 
-  **Call shape:**
+  **Call shape [`WebPPictureAlloc`](../../docs/core_catalog/bindings/image.lm2#L63186):**
 
   ```lm2
-  image\libwebp\WebPPictureAlloc(picture := input_picture)
+  image\libwebp\WebPPictureAlloc(input_picture)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -173,10 +173,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Copy the pixels of *src into *dst, using WebPPictureAlloc. Upon return, *dst will fully own the copied pixels (this is not a view). The 'dst' picture need not be initialized as its content is overwritten. Returns false in case of memory allocation error.
 
-  **Call shape:**
+  **Call shape [`WebPPictureCopy`](../../docs/core_catalog/bindings/image.lm2#L61673):**
 
   ```lm2
-  image\libwebp\WebPPictureCopy(src := input_src; dst := input_dst)
+  image\libwebp\WebPPictureCopy(input_src input_dst)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -189,10 +189,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   self-crops a picture to the rectangle defined by top/left/width/height. Returns false in case of memory allocation error, or if the rectangle is outside of the source picture. The rectangle for the view is defined by the top-left corner pixel coordinates (left, top) as well as its width and height. This rectangle must be fully be comprised inside the 'src' source picture. If the source picture uses the YUV420 colorspace, the top and left coordinates will be snapped to even values.
 
-  **Call shape:**
+  **Call shape [`WebPPictureCrop`](../../docs/core_catalog/bindings/image.lm2#L62800):**
 
   ```lm2
-  image\libwebp\WebPPictureCrop(picture := input_picture; left := input_left; top := input_top; width := input_width; height := input_height)
+  image\libwebp\WebPPictureCrop(input_picture input_left input_top input_width input_height)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -205,10 +205,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Variants of the above, but taking BGR(A|X) input.
 
-  **Call shape:**
+  **Call shape [`WebPPictureImportBGR`](../../docs/core_catalog/bindings/image.lm2#L62665):**
 
   ```lm2
-  image\libwebp\WebPPictureImportBGR(picture := input_picture; bgr := input_bgr; bgr_stride := input_bgr_stride)
+  image\libwebp\WebPPictureImportBGR(input_picture input_bgr input_bgr_stride)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -219,10 +219,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
 - [`image\WebPPictureImportBGRA`](../../docs/core_catalog/bindings/image.lm2#L62678)
 
-  **Call shape:**
+  **Call shape [`WebPPictureImportBGRA`](../../docs/core_catalog/bindings/image.lm2#L62678):**
 
   ```lm2
-  image\libwebp\WebPPictureImportBGRA(picture := input_picture; bgra := input_bgra; bgra_stride := input_bgra_stride)
+  image\libwebp\WebPPictureImportBGRA(input_picture input_bgra input_bgra_stride)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -233,10 +233,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
 - [`image\WebPPictureImportBGRX`](../../docs/core_catalog/bindings/image.lm2#L62691)
 
-  **Call shape:**
+  **Call shape [`WebPPictureImportBGRX`](../../docs/core_catalog/bindings/image.lm2#L62691):**
 
   ```lm2
-  image\libwebp\WebPPictureImportBGRX(picture := input_picture; bgrx := input_bgrx; bgrx_stride := input_bgrx_stride)
+  image\libwebp\WebPPictureImportBGRX(input_picture input_bgrx input_bgrx_stride)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -249,10 +249,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Colorspace conversion function to import RGB samples. Previous buffer will be free'd, if any. *rgb buffer should have a size of at least height * rgb_stride. Returns false in case of memory error.
 
-  **Call shape:**
+  **Call shape [`WebPPictureImportRGB`](../../docs/core_catalog/bindings/image.lm2#L62706):**
 
   ```lm2
-  image\libwebp\WebPPictureImportRGB(picture := input_picture; rgb := input_rgb; rgb_stride := input_rgb_stride)
+  image\libwebp\WebPPictureImportRGB(input_picture input_rgb input_rgb_stride)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -265,10 +265,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Same, but for RGBA buffer.
 
-  **Call shape:**
+  **Call shape [`WebPPictureImportRGBA`](../../docs/core_catalog/bindings/image.lm2#L62720):**
 
   ```lm2
-  image\libwebp\WebPPictureImportRGBA(picture := input_picture; rgba := input_rgba; rgba_stride := input_rgba_stride)
+  image\libwebp\WebPPictureImportRGBA(input_picture input_rgba input_rgba_stride)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -281,10 +281,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Same, but for RGBA buffer. Imports the RGB direct from the 32-bit format input buffer ignoring the alpha channel. Avoids needing to copy the data to a temporary 24-bit RGB buffer to import the RGB only.
 
-  **Call shape:**
+  **Call shape [`WebPPictureImportRGBX`](../../docs/core_catalog/bindings/image.lm2#L62735):**
 
   ```lm2
-  image\libwebp\WebPPictureImportRGBX(picture := input_picture; rgbx := input_rgbx; rgbx_stride := input_rgbx_stride)
+  image\libwebp\WebPPictureImportRGBX(input_picture input_rgbx input_rgbx_stride)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -297,10 +297,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Should always be called, to initialize the structure. Returns false in case of version mismatch. WebPPictureInit() must have succeeded before using the 'picture' object. Note that, by default, use_argb is false and colorspace is WEBP_YUV420.
 
-  **Call shape:**
+  **Call shape [`WebPPictureInit`](../../docs/core_catalog/bindings/image.lm2#L63176):**
 
   ```lm2
-  image\libwebp\WebPPictureInit(picture := input_picture)
+  image\libwebp\WebPPictureInit(input_picture)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -313,10 +313,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Internal, version-checked, entry point
 
-  **Call shape:**
+  **Call shape [`WebPPictureInitInternal`](../../docs/core_catalog/bindings/image.lm2#L62761):**
 
   ```lm2
-  image\libwebp\WebPPictureInitInternal(arg1 := input_arg1; arg2 := input_arg2)
+  image\libwebp\WebPPictureInitInternal(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -329,10 +329,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Rescale a picture to new dimension width x height. If either 'width' or 'height' (but not both) is 0 the corresponding dimension will be calculated preserving the aspect ratio. No gamma correction is applied. Returns false in case of error (invalid parameter or insufficient memory).
 
-  **Call shape:**
+  **Call shape [`WebPPictureRescale`](../../docs/core_catalog/bindings/image.lm2#L62778):**
 
   ```lm2
-  image\libwebp\WebPPictureRescale(picture := input_picture; width := input_width; height := input_height)
+  image\libwebp\WebPPictureRescale(input_picture input_width input_height)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -345,10 +345,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Extracts a view from 'src' picture into 'dst'. The rectangle for the view is defined by the top-left corner pixel coordinates (left, top) as well as its width and height. This rectangle must be fully be comprised inside the 'src' source picture. If the source picture uses the YUV420 colorspace, the top and left coordinates will be snapped to even values. Picture 'src' must out-live 'dst' picture. Self-extraction of view is allowed ('src' equal to 'dst') as a mean of fast-cropping (but note that doing so, the original dimension will be lost). Picture 'dst' need not be initialized with WebPPictureInit() if it is different from 'src', since its content will be overwritten. Returns false in case of invalid parameters.
 
-  **Call shape:**
+  **Call shape [`WebPPictureView`](../../docs/core_catalog/bindings/image.lm2#L61658):**
 
   ```lm2
-  image\libwebp\WebPPictureView(src := input_src; left := input_left; top := input_top; width := input_width; height := input_height; dst := input_dst)
+  image\libwebp\WebPPictureView(input_src input_left input_top input_width input_height input_dst)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -361,10 +361,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Returns true if 'config' is non-NULL and all configuration parameters are within their valid ranges.
 
-  **Call shape:**
+  **Call shape [`WebPValidateConfig`](../../docs/core_catalog/bindings/image.lm2#L61078):**
 
   ```lm2
-  image\libwebp\WebPValidateConfig(config := input_config)
+  image\libwebp\WebPValidateConfig(input_config)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -375,10 +375,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
 - [`image\lodepng_compress_settings_init`](../../docs/core_catalog/bindings/image.lm2#L64399)
 
-  **Call shape:**
+  **Call shape [`lodepng_compress_settings_init`](../../docs/core_catalog/bindings/image.lm2#L64399):**
 
   ```lm2
-  image\lodepng\lodepng_compress_settings_init(settings := input_settings)
+  image\lodepng\lodepng_compress_settings_init(input_settings)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -389,10 +389,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
 - [`image\lodepng_decompress_settings_init`](../../docs/core_catalog/bindings/image.lm2#L64417)
 
-  **Call shape:**
+  **Call shape [`lodepng_decompress_settings_init`](../../docs/core_catalog/bindings/image.lm2#L64417):**
 
   ```lm2
-  image\lodepng\lodepng_decompress_settings_init(settings := input_settings)
+  image\lodepng\lodepng_decompress_settings_init(input_settings)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -403,10 +403,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
 - [`image\lodepng_encoder_settings_init`](../../docs/core_catalog/bindings/image.lm2#L64426)
 
-  **Call shape:**
+  **Call shape [`lodepng_encoder_settings_init`](../../docs/core_catalog/bindings/image.lm2#L64426):**
 
   ```lm2
-  image\lodepng\lodepng_encoder_settings_init(settings := input_settings)
+  image\lodepng\lodepng_encoder_settings_init(input_settings)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -436,10 +436,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   **Result:** On error, returns false and frame->error_code is set appropriately.
   Otherwise, returns true.
 
-  **Call shape:**
+  **Call shape [`WebPAnimEncoderAdd`](../../docs/core_catalog/bindings/image.lm2#L62356):**
 
   ```lm2
-  image\libwebp\WebPAnimEncoderAdd(enc := input_enc; frame := input_frame; timestamp_ms := input_timestamp_ms; config := input_config)
+  image\libwebp\WebPAnimEncoderAdd(input_enc input_frame input_timestamp_ms input_config)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -454,10 +454,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   **Result:** True on success.
 
-  **Call shape:**
+  **Call shape [`WebPAnimEncoderAssemble`](../../docs/core_catalog/bindings/image.lm2#L62373):**
 
   ```lm2
-  image\libwebp\WebPAnimEncoderAssemble(enc := input_enc; webp_data := input_webp_data)
+  image\libwebp\WebPAnimEncoderAssemble(input_enc input_webp_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -470,10 +470,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Deletes the WebPAnimEncoder object. Parameters: enc - (in/out) object to be deleted
 
-  **Call shape:**
+  **Call shape [`WebPAnimEncoderDelete`](../../docs/core_catalog/bindings/image.lm2#L62973):**
 
   ```lm2
-  image\libwebp\WebPAnimEncoderDelete(enc := input_enc)
+  image\libwebp\WebPAnimEncoderDelete(input_enc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -490,10 +490,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   WEBP_MUX_NOT_FOUND - If enc does not contain a chunk with the given fourcc.
   WEBP_MUX_OK - on success.
 
-  **Call shape:**
+  **Call shape [`WebPAnimEncoderDeleteChunk`](../../docs/core_catalog/bindings/image.lm2#L62335):**
 
   ```lm2
-  image\libwebp\WebPAnimEncoderDeleteChunk(enc := input_enc; fourcc := input_fourcc)
+  image\libwebp\WebPAnimEncoderDeleteChunk(input_enc input_fourcc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -510,10 +510,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   WEBP_MUX_NOT_FOUND - If enc does not contain a chunk with the given id.
   WEBP_MUX_OK - on success.
 
-  **Call shape:**
+  **Call shape [`WebPAnimEncoderGetChunk`](../../docs/core_catalog/bindings/image.lm2#L61225):**
 
   ```lm2
-  image\libwebp\WebPAnimEncoderGetChunk(enc := input_enc; fourcc := input_fourcc; chunk_data := input_chunk_data)
+  image\libwebp\WebPAnimEncoderGetChunk(input_enc input_fourcc input_chunk_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -529,10 +529,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   **Result:** NULL if 'enc' is NULL. Otherwise, returns the error string if the last call
   to 'enc' had an error, or an empty string if the last call was a success.
 
-  **Call shape:**
+  **Call shape [`WebPAnimEncoderGetError`](../../docs/core_catalog/bindings/image.lm2#L62964):**
 
   ```lm2
-  image\libwebp\WebPAnimEncoderGetError(enc := input_enc)
+  image\libwebp\WebPAnimEncoderGetError(input_enc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -548,10 +548,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   **Result:** A pointer to the newly created WebPAnimEncoder object.
   Or NULL in case of memory error.
 
-  **Call shape:**
+  **Call shape [`WebPAnimEncoderNew`](../../docs/core_catalog/bindings/image.lm2#L62236):**
 
   ```lm2
-  image\libwebp\WebPAnimEncoderNew(width := input_width; height := input_height; enc_options := input_enc_options)
+  image\libwebp\WebPAnimEncoderNew(input_width input_height input_enc_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -564,10 +564,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Internal, version-checked, entry point.
 
-  **Call shape:**
+  **Call shape [`WebPAnimEncoderNewInternal`](../../docs/core_catalog/bindings/image.lm2#L62253):**
 
   ```lm2
-  image\libwebp\WebPAnimEncoderNewInternal(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  image\libwebp\WebPAnimEncoderNewInternal(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -584,10 +584,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   WEBP_MUX_MEMORY_ERROR - on memory allocation error.
   WEBP_MUX_OK - on success.
 
-  **Call shape:**
+  **Call shape [`WebPAnimEncoderSetChunk`](../../docs/core_catalog/bindings/image.lm2#L62318):**
 
   ```lm2
-  image\libwebp\WebPAnimEncoderSetChunk(enc := input_enc; fourcc := input_fourcc; chunk_data := input_chunk_data; copy_data := input_copy_data)
+  image\libwebp\WebPAnimEncoderSetChunk(input_enc input_fourcc input_chunk_data input_copy_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -618,10 +618,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   ------------------------------------------------------------------------------ Main call
 
-  **Call shape:**
+  **Call shape [`WebPEncode`](../../docs/core_catalog/bindings/image.lm2#L61238):**
 
   ```lm2
-  image\libwebp\WebPEncode(config := input_config; picture := input_picture)
+  image\libwebp\WebPEncode(input_config input_picture)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -632,10 +632,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
 - [`image\WebPEncodeBGR`](../../docs/core_catalog/bindings/image.lm2#L61693)
 
-  **Call shape:**
+  **Call shape [`WebPEncodeBGR`](../../docs/core_catalog/bindings/image.lm2#L61693):**
 
   ```lm2
-  image\libwebp\WebPEncodeBGR(bgr := input_bgr; width := input_width; height := input_height; stride := input_stride; quality_factor := input_quality_factor; output := input_output)
+  image\libwebp\WebPEncodeBGR(input_bgr input_width input_height input_stride input_quality_factor input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -646,10 +646,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
 - [`image\WebPEncodeBGRA`](../../docs/core_catalog/bindings/image.lm2#L61712)
 
-  **Call shape:**
+  **Call shape [`WebPEncodeBGRA`](../../docs/core_catalog/bindings/image.lm2#L61712):**
 
   ```lm2
-  image\libwebp\WebPEncodeBGRA(bgra := input_bgra; width := input_width; height := input_height; stride := input_stride; quality_factor := input_quality_factor; output := input_output)
+  image\libwebp\WebPEncodeBGRA(input_bgra input_width input_height input_stride input_quality_factor input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -660,10 +660,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
 - [`image\WebPEncodeLosslessBGR`](../../docs/core_catalog/bindings/image.lm2#L61770)
 
-  **Call shape:**
+  **Call shape [`WebPEncodeLosslessBGR`](../../docs/core_catalog/bindings/image.lm2#L61770):**
 
   ```lm2
-  image\libwebp\WebPEncodeLosslessBGR(bgr := input_bgr; width := input_width; height := input_height; stride := input_stride; output := input_output)
+  image\libwebp\WebPEncodeLosslessBGR(input_bgr input_width input_height input_stride input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -674,10 +674,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
 - [`image\WebPEncodeLosslessBGRA`](../../docs/core_catalog/bindings/image.lm2#L61787)
 
-  **Call shape:**
+  **Call shape [`WebPEncodeLosslessBGRA`](../../docs/core_catalog/bindings/image.lm2#L61787):**
 
   ```lm2
-  image\libwebp\WebPEncodeLosslessBGRA(bgra := input_bgra; width := input_width; height := input_height; stride := input_stride; output := input_output)
+  image\libwebp\WebPEncodeLosslessBGRA(input_bgra input_width input_height input_stride input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -690,10 +690,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   These functions are the equivalent of the above, but compressing in a lossless manner. Files are usually larger than lossy format, but will not suffer any compression loss. Note these functions, like the lossy versions, use the library's default settings. For lossless this means 'exact' is disabled. RGB values in transparent areas will be modified to improve compression. To avoid this, use WebPEncode() and set WebPConfig::exact to 1.
 
-  **Call shape:**
+  **Call shape [`WebPEncodeLosslessRGB`](../../docs/core_catalog/bindings/image.lm2#L61807):**
 
   ```lm2
-  image\libwebp\WebPEncodeLosslessRGB(rgb := input_rgb; width := input_width; height := input_height; stride := input_stride; output := input_output)
+  image\libwebp\WebPEncodeLosslessRGB(input_rgb input_width input_height input_stride input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -704,10 +704,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
 - [`image\WebPEncodeLosslessRGBA`](../../docs/core_catalog/bindings/image.lm2#L61824)
 
-  **Call shape:**
+  **Call shape [`WebPEncodeLosslessRGBA`](../../docs/core_catalog/bindings/image.lm2#L61824):**
 
   ```lm2
-  image\libwebp\WebPEncodeLosslessRGBA(rgba := input_rgba; width := input_width; height := input_height; stride := input_stride; output := input_output)
+  image\libwebp\WebPEncodeLosslessRGBA(input_rgba input_width input_height input_stride input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -720,10 +720,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   ------------------------------------------------------------------------------ One-stop-shop call! No questions asked:
 
-  **Call shape:**
+  **Call shape [`WebPEncodeRGB`](../../docs/core_catalog/bindings/image.lm2#L61733):**
 
   ```lm2
-  image\libwebp\WebPEncodeRGB(rgb := input_rgb; width := input_width; height := input_height; stride := input_stride; quality_factor := input_quality_factor; output := input_output)
+  image\libwebp\WebPEncodeRGB(input_rgb input_width input_height input_stride input_quality_factor input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -734,10 +734,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
 - [`image\WebPEncodeRGBA`](../../docs/core_catalog/bindings/image.lm2#L61752)
 
-  **Call shape:**
+  **Call shape [`WebPEncodeRGBA`](../../docs/core_catalog/bindings/image.lm2#L61752):**
 
   ```lm2
-  image\libwebp\WebPEncodeRGBA(rgba := input_rgba; width := input_width; height := input_height; stride := input_stride; quality_factor := input_quality_factor; output := input_output)
+  image\libwebp\WebPEncodeRGBA(input_rgba input_width input_height input_stride input_quality_factor input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -750,7 +750,7 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Return the encoder's version number, packed in hexadecimal using 8bits for each of major/minor/revision. E.g: v2.5.7 is 0x020507.
 
-  **Call shape:**
+  **Call shape [`WebPGetEncoderVersion`](../../docs/core_catalog/bindings/image.lm2#L62902):**
 
   ```lm2
   image\libwebp\WebPGetEncoderVersion()
@@ -786,6 +786,14 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: zlib. Execution: NOT_RUN. Source prerequisites: Имена входного/выходного файла задаются аргументами.
 
+  **Call shape [`lodepng_encode`](../../docs/core_catalog/bindings/image.lm2#L63848):**
+
+  ```lm2
+  image\lodepng\lodepng_encode(input_out input_outsize input_image input_w input_h input_state)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [lodepng.h:1014](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1014) · [lodepng.h:1015](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1015)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_ed4873d25120d1e5).
@@ -794,10 +802,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Same as lodepng_encode_memory, but always encodes from 24-bit RGB raw image.
 
-  **Call shape:**
+  **Call shape [`lodepng_encode24`](../../docs/core_catalog/bindings/image.lm2#L63988):**
 
   ```lm2
-  image\lodepng\lodepng_encode24(out := input_out; outsize := input_outsize; image := input_image; w := input_w; h := input_h)
+  image\lodepng\lodepng_encode24(input_out input_outsize input_image input_w input_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -810,10 +818,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Same as lodepng_encode_file, but always encodes from 24-bit RGB raw image.
 
-  **Call shape:**
+  **Call shape [`lodepng_encode24_file`](../../docs/core_catalog/bindings/image.lm2#L63722):**
 
   ```lm2
-  image\lodepng\lodepng_encode24_file(filename := input_filename; image := input_image; w := input_w; h := input_h)
+  image\lodepng\lodepng_encode24_file(input_filename input_image input_w input_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -846,6 +854,14 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: zlib. Execution: NOT_RUN. Source prerequisites: Имена входного/выходного файла задаются аргументами.
 
+  **Call shape [`lodepng_encode32`](../../docs/core_catalog/bindings/image.lm2#L63998):**
+
+  ```lm2
+  image\lodepng\lodepng_encode32(input_out input_outsize input_image input_w input_h)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [lodepng.h:212](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L212) · [lodepng.h:213](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L213)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_15df76dd4fba9072).
@@ -874,6 +890,14 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: zlib. Execution: NOT_RUN. Source prerequisites: Имена входного/выходного файла задаются аргументами.
 
+  **Call shape [`lodepng_encode32_file`](../../docs/core_catalog/bindings/image.lm2#L63731):**
+
+  ```lm2
+  image\lodepng\lodepng_encode32_file(input_filename input_image input_w input_h)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [lodepng.h:233](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L233) · [lodepng.h:237](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L237)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_83cc33ae18519da7).
@@ -882,10 +906,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Converts raw pixel data into a PNG file on disk. Same as the other encode functions, but instead takes a filename as output.
 
-  **Call shape:**
+  **Call shape [`lodepng_encode_file`](../../docs/core_catalog/bindings/image.lm2#L63705):**
 
   ```lm2
-  image\lodepng\lodepng_encode_file(filename := input_filename; image := input_image; w := input_w; h := input_h; colortype := input_colortype; bitdepth := input_bitdepth)
+  image\lodepng\lodepng_encode_file(input_filename input_image input_w input_h input_colortype input_bitdepth)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -900,10 +924,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   **Result:** LodePNG error code (0 means no error).
 
-  **Call shape:**
+  **Call shape [`lodepng_encode_memory`](../../docs/core_catalog/bindings/image.lm2#L63905):**
 
   ```lm2
-  image\lodepng\lodepng_encode_memory(out := input_out; outsize := input_outsize; image := input_image; w := input_w; h := input_h; colortype := input_colortype; bitdepth := input_bitdepth)
+  image\lodepng\lodepng_encode_memory(input_out input_outsize input_image input_w input_h input_colortype input_bitdepth)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -916,10 +940,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Compresses data with Zlib. Reallocates the out buffer and appends the data. Zlib adds a small header and trailer around the deflate data. The data is output in the format of the zlib specification. Either, *out must be NULL and *outsize must be 0, or, *out must be a valid buffer and *outsize its size in bytes. out must be freed by user after usage.
 
-  **Call shape:**
+  **Call shape [`lodepng_zlib_compress`](../../docs/core_catalog/bindings/image.lm2#L63969):**
 
   ```lm2
-  image\lodepng\lodepng_zlib_compress(out := input_out; outsize := input_outsize; in := input_in; insize := input_insize; settings := input_settings)
+  image\lodepng\lodepng_zlib_compress(input_out input_outsize input_in input_insize input_settings)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -932,10 +956,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Decompresses Zlib data. Reallocates the out buffer and appends the data. The data must be according to the zlib specification. Either, *out must be NULL and *outsize must be 0, or, *out must be a valid buffer and *outsize its size in bytes. out must be freed by user after usage.
 
-  **Call shape:**
+  **Call shape [`lodepng_zlib_decompress`](../../docs/core_catalog/bindings/image.lm2#L63879):**
 
   ```lm2
-  image\lodepng\lodepng_zlib_decompress(out := input_out; outsize := input_outsize; in := input_in; insize := input_insize; settings := input_settings)
+  image\lodepng\lodepng_zlib_decompress(input_out input_outsize input_in input_insize input_settings)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -948,10 +972,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Encode raw RGB or RGBA pixels into a QOI image in memory.
 
-  **Call shape:**
+  **Call shape [`qoi_encode`](../../docs/core_catalog/bindings/image.lm2#L65391):**
 
   ```lm2
-  image\qoi\qoi_encode(data := input_data; desc := input_desc; out_len := input_out_len)
+  image\qoi\qoi_encode(input_data input_desc input_out_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -962,10 +986,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
 - [`image\spng_encode_chunks`](../../docs/core_catalog/bindings/image.lm2#L60889)
 
-  **Call shape:**
+  **Call shape [`spng_encode_chunks`](../../docs/core_catalog/bindings/image.lm2#L60889):**
 
   ```lm2
-  image\libspng\spng_encode_chunks(ctx := input_ctx)
+  image\libspng\spng_encode_chunks(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -998,16 +1022,24 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
 
+  **Call shape [`spng_encode_image`](../../docs/core_catalog/bindings/image.lm2#L60295):**
+
+  ```lm2
+  image\libspng\spng_encode_image(input_ctx input_img input_len input_fmt input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [spng.h:476](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L476) · [spng.h:477](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L477)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_07743c075eb49b7e).
 
 - [`image\spng_encode_row`](../../docs/core_catalog/bindings/image.lm2#L60262)
 
-  **Call shape:**
+  **Call shape [`spng_encode_row`](../../docs/core_catalog/bindings/image.lm2#L60262):**
 
   ```lm2
-  image\libspng\spng_encode_row(ctx := input_ctx; row := input_row; len := input_len)
+  image\libspng\spng_encode_row(input_ctx input_row input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1020,10 +1052,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Progressive encode
 
-  **Call shape:**
+  **Call shape [`spng_encode_scanline`](../../docs/core_catalog/bindings/image.lm2#L60276):**
 
   ```lm2
-  image\libspng\spng_encode_scanline(ctx := input_ctx; scanline := input_scanline; len := input_len)
+  image\libspng\spng_encode_scanline(input_ctx input_scanline input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1034,10 +1066,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
 - [`image\stb_compress_bc4_block`](../../docs/core_catalog/bindings/image.lm2#L68835)
 
-  **Call shape:**
+  **Call shape [`stb_compress_bc4_block`](../../docs/core_catalog/bindings/image.lm2#L68835):**
 
   ```lm2
-  image\stb\stb_compress_bc4_block(dest := input_dest; src_r_one_byte_per_pixel := input_src_r_one_byte_per_pixel)
+  image\stb\stb_compress_bc4_block(input_dest input_src_r_one_byte_per_pixel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1048,10 +1080,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
 - [`image\stb_compress_bc5_block`](../../docs/core_catalog/bindings/image.lm2#L68846)
 
-  **Call shape:**
+  **Call shape [`stb_compress_bc5_block`](../../docs/core_catalog/bindings/image.lm2#L68846):**
 
   ```lm2
-  image\stb\stb_compress_bc5_block(dest := input_dest; src_rg_two_byte_per_pixel := input_src_rg_two_byte_per_pixel)
+  image\stb\stb_compress_bc5_block(input_dest input_src_rg_two_byte_per_pixel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1062,10 +1094,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
 - [`image\stb_compress_dxt_block`](../../docs/core_catalog/bindings/image.lm2#L68862)
 
-  **Call shape:**
+  **Call shape [`stb_compress_dxt_block`](../../docs/core_catalog/bindings/image.lm2#L68862):**
 
   ```lm2
-  image\stb\stb_compress_dxt_block(dest := input_dest; src_rgba_four_bytes_per_pixel := input_src_rgba_four_bytes_per_pixel; alpha := input_alpha; mode := input_mode)
+  image\stb\stb_compress_dxt_block(input_dest input_src_rgba_four_bytes_per_pixel input_alpha input_mode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1101,10 +1133,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SaveBMP`](../../docs/core_catalog/bindings/image.lm2#L67089):**
 
   ```lm2
-  image\sdl\SaveBMP(surface := input_surface; file := input_file)
+  image\sdl\SaveBMP(input_surface input_file)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1120,10 +1152,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SaveBMP_IO`](../../docs/core_catalog/bindings/image.lm2#L67279):**
 
   ```lm2
-  image\sdl\SaveBMP_IO(surface := input_surface; dst := input_dst; closeio := input_closeio)
+  image\sdl\SaveBMP_IO(input_surface input_dst input_closeio)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1139,10 +1171,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SavePNG`](../../docs/core_catalog/bindings/image.lm2#L67097):**
 
   ```lm2
-  image\sdl\SavePNG(surface := input_surface; file := input_file)
+  image\sdl\SavePNG(input_surface input_file)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1158,10 +1190,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SavePNG_IO`](../../docs/core_catalog/bindings/image.lm2#L67288):**
 
   ```lm2
-  image\sdl\SavePNG_IO(surface := input_surface; dst := input_dst; closeio := input_closeio)
+  image\sdl\SavePNG_IO(input_surface input_dst input_closeio)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1177,10 +1209,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_WriteSurfacePixel`](../../docs/core_catalog/bindings/image.lm2#L67173):**
 
   ```lm2
-  image\sdl\WriteSurfacePixel(surface := input_surface; x := input_x; y := input_y; r := input_r; g := input_g; b := input_b; a := input_a)
+  image\sdl\WriteSurfacePixel(input_surface input_x input_y input_r input_g input_b input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1196,10 +1228,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_WriteSurfacePixelFloat`](../../docs/core_catalog/bindings/image.lm2#L67197):**
 
   ```lm2
-  image\sdl\WriteSurfacePixelFloat(surface := input_surface; x := input_x; y := input_y; r := input_r; g := input_g; b := input_b; a := input_a)
+  image\sdl\WriteSurfacePixelFloat(input_surface input_x input_y input_r input_g input_b input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1212,10 +1244,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   The custom writer to be used with WebPMemoryWriter as custom_ptr. Upon completion, writer.mem and writer.size will hold the coded data. writer.mem must be freed by calling WebPMemoryWriterClear.
 
-  **Call shape:**
+  **Call shape [`WebPMemoryWrite`](../../docs/core_catalog/bindings/image.lm2#L61872):**
 
   ```lm2
-  image\libwebp\WebPMemoryWrite(data := input_data; data_size := input_data_size; picture := input_picture)
+  image\libwebp\WebPMemoryWrite(input_data input_data_size input_picture)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1228,10 +1260,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   The following must be called to deallocate writer->mem memory. The 'writer' object itself is not deallocated.
 
-  **Call shape:**
+  **Call shape [`WebPMemoryWriterClear`](../../docs/core_catalog/bindings/image.lm2#L63147):**
 
   ```lm2
-  image\libwebp\WebPMemoryWriterClear(writer := input_writer)
+  image\libwebp\WebPMemoryWriterClear(input_writer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1244,10 +1276,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   A decent "default" function, ready to use out-of-the-box. Saves out an easy to parse text formatted info file along with an atlas image. `names` param can be optionally NULL.
 
-  **Call shape:**
+  **Call shape [`cp_default_save_atlas`](../../docs/core_catalog/bindings/image.lm2#L2056):**
 
   ```lm2
-  image\cute_png\cp_default_save_atlas(out_path_image := input_out_path_image; out_path_atlas_txt := input_out_path_atlas_txt; atlas := input_atlas; imgs := input_imgs; img_count := input_img_count; names := input_names)
+  image\cute_png\cp_default_save_atlas(input_out_path_image input_out_path_atlas_txt input_atlas input_imgs input_img_count input_names)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1258,10 +1290,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
 - [`image\cp_save_png`](../../docs/core_catalog/bindings/image.lm2#L2034)
 
-  **Call shape:**
+  **Call shape [`cp_save_png`](../../docs/core_catalog/bindings/image.lm2#L2034):**
 
   ```lm2
-  image\cute_png\cp_save_png(file_name := input_file_name; img := input_img)
+  image\cute_png\cp_save_png(input_file_name input_img)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1274,10 +1306,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Saves a png file to memory. Call CUTE_PNG_FREE on .data when done.
 
-  **Call shape:**
+  **Call shape [`cp_save_png_to_memory`](../../docs/core_catalog/bindings/image.lm2#L2010):**
 
   ```lm2
-  image\cute_png\cp_save_png_to_memory(img := input_img)
+  image\cute_png\cp_save_png_to_memory(input_img)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1315,6 +1347,14 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: zlib. Execution: NOT_RUN. Source prerequisites: Имена входного/выходного файла задаются аргументами.
 
+  **Call shape [`lodepng_save_file`](../../docs/core_catalog/bindings/image.lm2#L63775):**
+
+  ```lm2
+  image\lodepng\lodepng_save_file(input_buffer input_buffersize input_filename)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [lodepng.h:1181](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1181) · [lodepng.h:1192](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1192)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_cb9fea4228524dbd).
@@ -1343,16 +1383,24 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Входной PNG/QOI и выходное имя с расширением .png либо .qoi.
 
+  **Call shape [`qoi_write`](../../docs/core_catalog/bindings/image.lm2#L65360):**
+
+  ```lm2
+  image\qoi\qoi_write(input_filename input_data input_desc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [qoi.h:245](https://github.com/phoboslab/qoi/blob/ffb2d2cb74a1de60819b21b939f7209aa53e91c1/qoi.h#L245) · [qoi.h:252](https://github.com/phoboslab/qoi/blob/ffb2d2cb74a1de60819b21b939f7209aa53e91c1/qoi.h#L252)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_qoi.md#method-capi_fcd773a6b86139d2).
 
 - [`image\stbi_flip_vertically_on_write`](../../docs/core_catalog/bindings/image.lm2#L68039)
 
-  **Call shape:**
+  **Call shape [`stbi_flip_vertically_on_write`](../../docs/core_catalog/bindings/image.lm2#L68039):**
 
   ```lm2
-  image\stb\stbi_flip_vertically_on_write(flip_boolean := input_flip_boolean)
+  image\stb\stbi_flip_vertically_on_write(input_flip_boolean)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1363,10 +1411,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
 - [`image\stbi_write_bmp`](../../docs/core_catalog/bindings/image.lm2#L68176)
 
-  **Call shape:**
+  **Call shape [`stbi_write_bmp`](../../docs/core_catalog/bindings/image.lm2#L68176):**
 
   ```lm2
-  image\stb\stbi_write_bmp(filename := input_filename; w := input_w; h := input_h; comp := input_comp; data := input_data)
+  image\stb\stbi_write_bmp(input_filename input_w input_h input_comp input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1377,10 +1425,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
 - [`image\stbi_write_bmp_strided`](../../docs/core_catalog/bindings/image.lm2#L68223)
 
-  **Call shape:**
+  **Call shape [`stbi_write_bmp_strided`](../../docs/core_catalog/bindings/image.lm2#L68223):**
 
   ```lm2
-  image\stb\stbi_write_bmp_strided(filename := input_filename; w := input_w; h := input_h; comp := input_comp; data := input_data; stride_in_bytes := input_stride_in_bytes)
+  image\stb\stbi_write_bmp_strided(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1391,10 +1439,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
 - [`image\stbi_write_bmp_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L69502)
 
-  **Call shape:**
+  **Call shape [`stbi_write_bmp_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L69502):**
 
   ```lm2
-  image\stb\stbi_write_bmp_strided_to_func(func := input_func; context := input_context; w := input_w; h := input_h; comp := input_comp; data := input_data; stride_in_bytes := input_stride_in_bytes)
+  image\stb\stbi_write_bmp_strided_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1405,10 +1453,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
 - [`image\stbi_write_bmp_to_func`](../../docs/core_catalog/bindings/image.lm2#L69586)
 
-  **Call shape:**
+  **Call shape [`stbi_write_bmp_to_func`](../../docs/core_catalog/bindings/image.lm2#L69586):**
 
   ```lm2
-  image\stb\stbi_write_bmp_to_func(func := input_func; context := input_context; w := input_w; h := input_h; comp := input_comp; data := input_data)
+  image\stb\stbi_write_bmp_to_func(input_func input_context input_w input_h input_comp input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1419,10 +1467,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
 - [`image\stbi_write_hdr`](../../docs/core_catalog/bindings/image.lm2#L68203)
 
-  **Call shape:**
+  **Call shape [`stbi_write_hdr`](../../docs/core_catalog/bindings/image.lm2#L68203):**
 
   ```lm2
-  image\stb\stbi_write_hdr(filename := input_filename; w := input_w; h := input_h; comp := input_comp; data := input_data)
+  image\stb\stbi_write_hdr(input_filename input_w input_h input_comp input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1433,10 +1481,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
 - [`image\stbi_write_hdr_strided`](../../docs/core_catalog/bindings/image.lm2#L68263)
 
-  **Call shape:**
+  **Call shape [`stbi_write_hdr_strided`](../../docs/core_catalog/bindings/image.lm2#L68263):**
 
   ```lm2
-  image\stb\stbi_write_hdr_strided(filename := input_filename; w := input_w; h := input_h; comp := input_comp; data := input_data; stride_in_bytes := input_stride_in_bytes)
+  image\stb\stbi_write_hdr_strided(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1447,10 +1495,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
 - [`image\stbi_write_hdr_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L69546)
 
-  **Call shape:**
+  **Call shape [`stbi_write_hdr_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L69546):**
 
   ```lm2
-  image\stb\stbi_write_hdr_strided_to_func(func := input_func; context := input_context; w := input_w; h := input_h; comp := input_comp; data := input_data; stride_in_bytes := input_stride_in_bytes)
+  image\stb\stbi_write_hdr_strided_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1461,10 +1509,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
 - [`image\stbi_write_hdr_to_func`](../../docs/core_catalog/bindings/image.lm2#L69566)
 
-  **Call shape:**
+  **Call shape [`stbi_write_hdr_to_func`](../../docs/core_catalog/bindings/image.lm2#L69566):**
 
   ```lm2
-  image\stb\stbi_write_hdr_to_func(func := input_func; context := input_context; w := input_w; h := input_h; comp := input_comp; data := input_data)
+  image\stb\stbi_write_hdr_to_func(input_func input_context input_w input_h input_comp input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1475,10 +1523,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
 - [`image\stbi_write_jpg`](../../docs/core_catalog/bindings/image.lm2#L68158)
 
-  **Call shape:**
+  **Call shape [`stbi_write_jpg`](../../docs/core_catalog/bindings/image.lm2#L68158):**
 
   ```lm2
-  image\stb\stbi_write_jpg(filename := input_filename; x := input_x; y := input_y; comp := input_comp; data := input_data; quality := input_quality)
+  image\stb\stbi_write_jpg(input_filename input_x input_y input_comp input_data input_quality)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1489,10 +1537,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
 - [`image\stbi_write_jpg_strided`](../../docs/core_catalog/bindings/image.lm2#L68285)
 
-  **Call shape:**
+  **Call shape [`stbi_write_jpg_strided`](../../docs/core_catalog/bindings/image.lm2#L68285):**
 
   ```lm2
-  image\stb\stbi_write_jpg_strided(filename := input_filename; x := input_x; y := input_y; comp := input_comp; data := input_data; stride_in_bytes := input_stride_in_bytes; quality := input_quality)
+  image\stb\stbi_write_jpg_strided(input_filename input_x input_y input_comp input_data input_stride_in_bytes input_quality)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1503,10 +1551,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
 - [`image\stbi_write_jpg_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L69480)
 
-  **Call shape:**
+  **Call shape [`stbi_write_jpg_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L69480):**
 
   ```lm2
-  image\stb\stbi_write_jpg_strided_to_func(func := input_func; context := input_context; x := input_x; y := input_y; comp := input_comp; data := input_data; stride_in_bytes := input_stride_in_bytes; quality := input_quality)
+  image\stb\stbi_write_jpg_strided_to_func(input_func input_context input_x input_y input_comp input_data input_stride_in_bytes input_quality)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1517,10 +1565,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
 - [`image\stbi_write_jpg_to_func`](../../docs/core_catalog/bindings/image.lm2#L69618)
 
-  **Call shape:**
+  **Call shape [`stbi_write_jpg_to_func`](../../docs/core_catalog/bindings/image.lm2#L69618):**
 
   ```lm2
-  image\stb\stbi_write_jpg_to_func(func := input_func; context := input_context; x := input_x; y := input_y; comp := input_comp; data := input_data; quality := input_quality)
+  image\stb\stbi_write_jpg_to_func(input_func input_context input_x input_y input_comp input_data input_quality)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1531,10 +1579,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
 - [`image\stbi_write_png`](../../docs/core_catalog/bindings/image.lm2#L68233)
 
-  **Call shape:**
+  **Call shape [`stbi_write_png`](../../docs/core_catalog/bindings/image.lm2#L68233):**
 
   ```lm2
-  image\stb\stbi_write_png(filename := input_filename; w := input_w; h := input_h; comp := input_comp; data := input_data; stride_in_bytes := input_stride_in_bytes)
+  image\stb\stbi_write_png(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1545,10 +1593,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
 - [`image\stbi_write_png_to_func`](../../docs/core_catalog/bindings/image.lm2#L69513)
 
-  **Call shape:**
+  **Call shape [`stbi_write_png_to_func`](../../docs/core_catalog/bindings/image.lm2#L69513):**
 
   ```lm2
-  image\stb\stbi_write_png_to_func(func := input_func; context := input_context; w := input_w; h := input_h; comp := input_comp; data := input_data; stride_in_bytes := input_stride_in_bytes)
+  image\stb\stbi_write_png_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1559,10 +1607,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
 - [`image\stbi_write_tga`](../../docs/core_catalog/bindings/image.lm2#L68185)
 
-  **Call shape:**
+  **Call shape [`stbi_write_tga`](../../docs/core_catalog/bindings/image.lm2#L68185):**
 
   ```lm2
-  image\stb\stbi_write_tga(filename := input_filename; w := input_w; h := input_h; comp := input_comp; data := input_data)
+  image\stb\stbi_write_tga(input_filename input_w input_h input_comp input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1573,10 +1621,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
 - [`image\stbi_write_tga_strided`](../../docs/core_catalog/bindings/image.lm2#L68243)
 
-  **Call shape:**
+  **Call shape [`stbi_write_tga_strided`](../../docs/core_catalog/bindings/image.lm2#L68243):**
 
   ```lm2
-  image\stb\stbi_write_tga_strided(filename := input_filename; w := input_w; h := input_h; comp := input_comp; data := input_data; stride_in_bytes := input_stride_in_bytes)
+  image\stb\stbi_write_tga_strided(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1587,10 +1635,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
 - [`image\stbi_write_tga_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L69524)
 
-  **Call shape:**
+  **Call shape [`stbi_write_tga_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L69524):**
 
   ```lm2
-  image\stb\stbi_write_tga_strided_to_func(func := input_func; context := input_context; w := input_w; h := input_h; comp := input_comp; data := input_data; stride_in_bytes := input_stride_in_bytes)
+  image\stb\stbi_write_tga_strided_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1601,10 +1649,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
 - [`image\stbi_write_tga_to_func`](../../docs/core_catalog/bindings/image.lm2#L69596)
 
-  **Call shape:**
+  **Call shape [`stbi_write_tga_to_func`](../../docs/core_catalog/bindings/image.lm2#L69596):**
 
   ```lm2
-  image\stb\stbi_write_tga_to_func(func := input_func; context := input_context; w := input_w; h := input_h; comp := input_comp; data := input_data)
+  image\stb\stbi_write_tga_to_func(input_func input_context input_w input_h input_comp input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1630,10 +1678,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Remove the transparency information (if present) by blending the color with the background color 'background_rgb' (specified as 24bit RGB triplet). After this call, all alpha values are reset to 0xff.
 
-  **Call shape:**
+  **Call shape [`WebPBlendAlpha`](../../docs/core_catalog/bindings/image.lm2#L62748):**
 
   ```lm2
-  image\libwebp\WebPBlendAlpha(picture := input_picture; background_rgb := input_background_rgb)
+  image\libwebp\WebPBlendAlpha(input_picture input_background_rgb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1646,10 +1694,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Helper function: given a width x height plane of RGBA or YUV(A) samples clean-up or smoothen the YUV or RGB samples under fully transparent area, to help compressibility (no guarantee, though).
 
-  **Call shape:**
+  **Call shape [`WebPCleanupTransparentArea`](../../docs/core_catalog/bindings/image.lm2#L63219):**
 
   ```lm2
-  image\libwebp\WebPCleanupTransparentArea(picture := input_picture)
+  image\libwebp\WebPCleanupTransparentArea(input_picture)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1662,10 +1710,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Converts picture->argb data to the YUV420A format. The 'colorspace' parameter is deprecated and should be equal to WEBP_YUV420. Upon return, picture->use_argb is set to false. The presence of real non-opaque transparent values is detected, and 'colorspace' will be adjusted accordingly. Note that this method is lossy. Returns false in case of error.
 
-  **Call shape:**
+  **Call shape [`WebPPictureARGBToYUVA`](../../docs/core_catalog/bindings/image.lm2#L62634):**
 
   ```lm2
-  image\libwebp\WebPPictureARGBToYUVA(picture := input_picture; arg2 := input_arg2)
+  image\libwebp\WebPPictureARGBToYUVA(input_picture input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1678,10 +1726,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Same as WebPPictureARGBToYUVA(), but the conversion is done using pseudo-random dithering with a strength 'dithering' between 0.0 (no dithering) and 1.0 (maximum dithering). This is useful for photographic picture.
 
-  **Call shape:**
+  **Call shape [`WebPPictureARGBToYUVADithered`](../../docs/core_catalog/bindings/image.lm2#L62650):**
 
   ```lm2
-  image\libwebp\WebPPictureARGBToYUVADithered(picture := input_picture; colorspace := input_colorspace; dithering := input_dithering)
+  image\libwebp\WebPPictureARGBToYUVADithered(input_picture input_colorspace input_dithering)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1694,10 +1742,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Compute PSNR, SSIM or LSIM distortion metric between two pictures. Results are in dB, stored in result[] in the B/G/R/A/All order. The distortion is always performed using ARGB samples. Hence if the input is YUV(A), the picture will be internally converted to ARGB (just for the measurement). Warning: this function is rather CPU-intensive.
 
-  **Call shape:**
+  **Call shape [`WebPPictureDistortion`](../../docs/core_catalog/bindings/image.lm2#L61634):**
 
   ```lm2
-  image\libwebp\WebPPictureDistortion(src := input_src; ref := input_ref; metric_type := input_metric_type; result := input_result)
+  image\libwebp\WebPPictureDistortion(input_src input_ref input_metric_type input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1710,10 +1758,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Release the memory allocated by WebPPictureAlloc() or WebPPictureImport*(). Note that this function does _not_ free the memory used by the 'picture' object itself. Besides memory (which is reclaimed) all other fields of 'picture' are preserved.
 
-  **Call shape:**
+  **Call shape [`WebPPictureFree`](../../docs/core_catalog/bindings/image.lm2#L63227):**
 
   ```lm2
-  image\libwebp\WebPPictureFree(picture := input_picture)
+  image\libwebp\WebPPictureFree(input_picture)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1726,10 +1774,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Scan the picture 'picture' for the presence of non fully opaque alpha values. Returns true in such case. Otherwise returns false (indicating that the alpha plane can be ignored altogether e.g.).
 
-  **Call shape:**
+  **Call shape [`WebPPictureHasTransparency`](../../docs/core_catalog/bindings/image.lm2#L61113):**
 
   ```lm2
-  image\libwebp\WebPPictureHasTransparency(picture := input_picture)
+  image\libwebp\WebPPictureHasTransparency(input_picture)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1742,10 +1790,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Returns true if the 'picture' is actually a view and therefore does not own the memory for pixels.
 
-  **Call shape:**
+  **Call shape [`WebPPictureIsView`](../../docs/core_catalog/bindings/image.lm2#L61119):**
 
   ```lm2
-  image\libwebp\WebPPictureIsView(picture := input_picture)
+  image\libwebp\WebPPictureIsView(input_picture)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1758,10 +1806,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Performs 'sharp' RGBA->YUVA420 downsampling and colorspace conversion Downsampling is handled with extra care in case of color clipping. This method is roughly 2x slower than WebPPictureARGBToYUVA() but produces better and sharper YUV representation. Returns false in case of error.
 
-  **Call shape:**
+  **Call shape [`WebPPictureSharpARGBToYUVA`](../../docs/core_catalog/bindings/image.lm2#L63194):**
 
   ```lm2
-  image\libwebp\WebPPictureSharpARGBToYUVA(picture := input_picture)
+  image\libwebp\WebPPictureSharpARGBToYUVA(input_picture)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1774,10 +1822,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   kept for backward compatibility:
 
-  **Call shape:**
+  **Call shape [`WebPPictureSmartARGBToYUVA`](../../docs/core_catalog/bindings/image.lm2#L63200):**
 
   ```lm2
-  image\libwebp\WebPPictureSmartARGBToYUVA(picture := input_picture)
+  image\libwebp\WebPPictureSmartARGBToYUVA(input_picture)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1790,10 +1838,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Converts picture->yuv to picture->argb and sets picture->use_argb to true. The input format must be YUV_420 or YUV_420A. The conversion from YUV420 to ARGB incurs a small loss too. Note that the use of this colorspace is discouraged if one has access to the raw ARGB samples, since using YUV420 is comparatively lossy. Returns false in case of error.
 
-  **Call shape:**
+  **Call shape [`WebPPictureYUVAToARGB`](../../docs/core_catalog/bindings/image.lm2#L63209):**
 
   ```lm2
-  image\libwebp\WebPPictureYUVAToARGB(picture := input_picture)
+  image\libwebp\WebPPictureYUVAToARGB(input_picture)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1806,10 +1854,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Compute the single distortion for packed planes of samples. 'src' will be compared to 'ref', and the raw distortion stored into '*distortion'. The refined metric (log(MSE), log(1 - ssim),...' will be stored in '*result'. 'x_step' is the horizontal stride (in bytes) between samples. 'src/ref_stride' is the byte distance between rows. Returns false in case of error (bad parameter, memory allocation error, ...).
 
-  **Call shape:**
+  **Call shape [`WebPPlaneDistortion`](../../docs/core_catalog/bindings/image.lm2#L61856):**
 
   ```lm2
-  image\libwebp\WebPPlaneDistortion(src := input_src; src_stride := input_src_stride; ref := input_ref; ref_stride := input_ref_stride; width := input_width; height := input_height; x_step := input_x_step; type := input_type; distortion := input_distortion; result := input_result)
+  image\libwebp\WebPPlaneDistortion(input_src input_src_stride input_ref input_ref_stride input_width input_height input_x_step input_type input_distortion input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1833,10 +1881,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Compress a buffer with deflate. See RFC 1951. Out buffer must be freed after use.
 
-  **Call shape:**
+  **Call shape [`lodepng_deflate`](../../docs/core_catalog/bindings/image.lm2#L63957):**
 
   ```lm2
-  image\lodepng\lodepng_deflate(out := input_out; outsize := input_outsize; in := input_in; insize := input_insize; settings := input_settings)
+  image\lodepng\lodepng_deflate(input_out input_outsize input_in input_insize input_settings)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1849,10 +1897,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Find length-limited Huffman code for given frequencies. This function is in the public interface only for tests, it's used internally by lodepng_deflate.
 
-  **Call shape:**
+  **Call shape [`lodepng_huffman_code_lengths`](../../docs/core_catalog/bindings/image.lm2#L64326):**
 
   ```lm2
-  image\lodepng\lodepng_huffman_code_lengths(lengths := input_lengths; frequencies := input_frequencies; numcodes := input_numcodes; maxbitlen := input_maxbitlen)
+  image\lodepng\lodepng_huffman_code_lengths(input_lengths input_frequencies input_numcodes input_maxbitlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1873,10 +1921,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
 - [`image\stbiw_convert_wchar_to_utf8`](../../docs/core_catalog/bindings/image.lm2#L70174)
 
-  **Call shape:**
+  **Call shape [`stbiw_convert_wchar_to_utf8`](../../docs/core_catalog/bindings/image.lm2#L70174):**
 
   ```lm2
-  image\stb\stbiw_convert_wchar_to_utf8(buffer := input_buffer; bufferlen := input_bufferlen; input := input_input)
+  image\stb\stbiw_convert_wchar_to_utf8(input_buffer input_bufferlen input_input)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

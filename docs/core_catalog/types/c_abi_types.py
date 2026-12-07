@@ -166,7 +166,8 @@ def classify_c_type(c_type: str, *, component: str, parameter: dict | None = Non
             "conversion": "resolve_exact_typedef_before_call", "status": "REQUIRES_TYPE_RESOLUTION",
             "requirements": ["selected compiler/header/build profile; exact source declaration remains authoritative"]}
     if parameter.get("variadic") or source == "...":
-        plan.update(kind="variadic", abi_family="finite_varargs", lmx_type="[]@", conversion="finite_typed_specialization", status="REQUIRES_VARARGS_SPECIALIZATION")
+        plan.update(kind="variadic", abi_family="finite_varargs", lmx_type="[]lmx", conversion="finite_typed_specialization", status="REQUIRES_VARARGS_SPECIALIZATION")
+        plan["requirements"].append("one ordinary []lmx array argument; native specialization consumes its typed elements in order")
         plan["requirements"].append("default argument promotions; exact fixed specialization; no generic va_list from graph")
         return plan
     if callback_shape is not None:

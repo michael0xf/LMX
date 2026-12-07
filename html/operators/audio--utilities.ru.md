@@ -30,10 +30,10 @@
 
 - [`audio\cs_error_as_string`](../../docs/core_catalog/bindings/audio.lm2#L760)
 
-  **Форма вызова:**
+  **Форма вызова [`cs_error_as_string`](../../docs/core_catalog/bindings/audio.lm2#L760):**
 
   ```lm2
-  audio\cute_sound\cs_error_as_string(error := input_error)
+  audio\cute_sound\cs_error_as_string(input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -44,10 +44,10 @@
 
 - [`audio\ma_log_callback_init`](../../docs/core_catalog/bindings/audio.lm2#L41234)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_log_callback_init`](../../docs/core_catalog/bindings/audio.lm2#L41234):**
 
   ```lm2
-  audio\miniaudio\ma_log_callback_init(onLog := input_onLog; pUserData := input_pUserData)
+  audio\miniaudio\ma_log_callback_init(input_onLog input_pUserData)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -58,10 +58,10 @@
 
 - [`audio\ma_log_init`](../../docs/core_catalog/bindings/audio.lm2#L38465)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_log_init`](../../docs/core_catalog/bindings/audio.lm2#L38465):**
 
   ```lm2
-  audio\miniaudio\ma_log_init(pAllocationCallbacks := input_pAllocationCallbacks; pLog := input_pLog)
+  audio\miniaudio\ma_log_init(input_pAllocationCallbacks input_pLog)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -74,10 +74,10 @@
 
   Преобразует уровень журнала в string.
 
-  **Форма вызова:**
+  **Форма вызова [`ma_log_level_to_string`](../../docs/core_catalog/bindings/audio.lm2#L38361):**
 
   ```lm2
-  audio\miniaudio\ma_log_level_to_string(logLevel := input_logLevel)
+  audio\miniaudio\ma_log_level_to_string(input_logLevel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -88,10 +88,10 @@
 
 - [`audio\ma_log_post`](../../docs/core_catalog/bindings/audio.lm2#L43783)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_log_post`](../../docs/core_catalog/bindings/audio.lm2#L43783):**
 
   ```lm2
-  audio\miniaudio\ma_log_post(pLog := input_pLog; level := input_level; pMessage := input_pMessage)
+  audio\miniaudio\ma_log_post(input_pLog input_level input_pMessage)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -102,7 +102,7 @@
 
 - [`audio\ma_log_postf`](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_eacdc321e51c8240)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `ma_log_postf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [miniaudio.h:4588](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4588)
 
@@ -110,10 +110,10 @@
 
 - [`audio\ma_log_postv`](../../docs/core_catalog/bindings/audio.lm2#L43799)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_log_postv`](../../docs/core_catalog/bindings/audio.lm2#L43799):**
 
   ```lm2
-  audio\miniaudio\ma_log_postv(pLog := input_pLog; level := input_level; pFormat := input_pFormat; args := input_args)
+  audio\miniaudio\ma_log_postv(input_pLog input_level input_pFormat input_args)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -124,10 +124,10 @@
 
 - [`audio\ma_log_register_callback`](../../docs/core_catalog/bindings/audio.lm2#L43763)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_log_register_callback`](../../docs/core_catalog/bindings/audio.lm2#L43763):**
 
   ```lm2
-  audio\miniaudio\ma_log_register_callback(pLog := input_pLog; callback := input_callback)
+  audio\miniaudio\ma_log_register_callback(input_pLog input_callback)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -138,10 +138,10 @@
 
 - [`audio\ma_log_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47715)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_log_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47715):**
 
   ```lm2
-  audio\miniaudio\ma_log_uninit(pLog := input_pLog)
+  audio\miniaudio\ma_log_uninit(input_pLog)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -152,10 +152,10 @@
 
 - [`audio\ma_log_unregister_callback`](../../docs/core_catalog/bindings/audio.lm2#L43769)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_log_unregister_callback`](../../docs/core_catalog/bindings/audio.lm2#L43769):**
 
   ```lm2
-  audio\miniaudio\ma_log_unregister_callback(pLog := input_pLog; callback := input_callback)
+  audio\miniaudio\ma_log_unregister_callback(input_pLog input_callback)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -168,10 +168,10 @@
 
   Получает удобочитаемое описание данного результирующего кода.
 
-  **Форма вызова:**
+  **Форма вызова [`ma_result_description`](../../docs/core_catalog/bindings/audio.lm2#L38247):**
 
   ```lm2
-  audio\miniaudio\ma_result_description(result := input_result)
+  audio\miniaudio\ma_result_description(input_result)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -184,10 +184,10 @@
 
   Получает версию miniaudio в виде отдельных целых чисел. Каждый компонент может иметь номер NULL, если он не требуется.
 
-  **Форма вызова:**
+  **Форма вызова [`ma_version`](../../docs/core_catalog/bindings/audio.lm2#L48139):**
 
   ```lm2
-  audio\miniaudio\ma_version(pMajor := input_pMajor; pMinor := input_pMinor; pRevision := input_pRevision)
+  audio\miniaudio\ma_version(input_pMajor input_pMinor input_pRevision)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -200,7 +200,7 @@
 
   Получает версию miniaudio в виде string, которая может быть полезна для целей ведения журнала.
 
-  **Форма вызова:**
+  **Форма вызова [`ma_version_string`](../../docs/core_catalog/bindings/audio.lm2#L47163):**
 
   ```lm2
   audio\miniaudio\ma_version_string()
@@ -224,10 +224,10 @@
 
   play_frequency_in_Hz зависит от ваших аудиофайлов, 44100 является типичным.
 
-  **Форма вызова:**
+  **Форма вызова [`cs_init`](../../docs/core_catalog/bindings/audio.lm2#L1114):**
 
   ```lm2
-  audio\cute_sound\cs_init(play_frequency_in_Hz := input_play_frequency_in_Hz; user_allocator_context := input_user_allocator_context)
+  audio\cute_sound\cs_init(input_play_frequency_in_Hz input_user_allocator_context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -238,7 +238,7 @@
 
 - [`audio\cs_shutdown`](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.md#method-capi_fb6989d73ee1817e)
 
-  **Форма вызова:** Объявление f() в C99 не задаёт требования к argument
+  **Форма вызова `cs_shutdown`:** Объявление f() в C99 не задаёт требования к argument
 
   Источник: [cute_sound.h:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L205)
 
@@ -257,10 +257,10 @@
 
   Настройте callback, когда текущая песня завершает воспроизведение. Это будет вызвано из thread микшера, а это значит, что вам придется иметь дело с многопоточным callback, если вы создали отдельный thread микширования.
 
-  **Форма вызова:**
+  **Форма вызова [`cs_on_music_finished_callback`](../../docs/core_catalog/bindings/audio.lm2#L1030):**
 
   ```lm2
-  audio\cute_sound\cs_on_music_finished_callback(on_finish := input_on_finish; udata := input_udata)
+  audio\cute_sound\cs_on_music_finished_callback(input_on_finish input_udata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -273,10 +273,10 @@
 
   Настройте callback по окончании воспроизведения звука. Это будет вызвано из thread микшера, а это значит, что вам придется иметь дело с многопоточным callback, если вы создали отдельный thread микширования.
 
-  **Форма вызова:**
+  **Форма вызова [`cs_on_sound_finished_callback`](../../docs/core_catalog/bindings/audio.lm2#L1017):**
 
   ```lm2
-  audio\cute_sound\cs_on_sound_finished_callback(on_finish := input_on_finish; udata := input_udata)
+  audio\cute_sound\cs_on_sound_finished_callback(input_on_finish input_udata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -309,6 +309,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Указанные пользователем звуковые файлы и устройство вывода. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
 
+  **Форма вызова [`ma_event_init`](../../docs/core_catalog/bindings/audio.lm2#L47629):**
+
+  ```lm2
+  audio\miniaudio\ma_event_init(input_pEvent)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [miniaudio.h:6227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6227) · [miniaudio.h:6230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6230)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_e02146d541f2a062).
@@ -337,6 +345,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Указанные пользователем звуковые файлы и устройство вывода. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
 
+  **Форма вызова [`ma_event_signal`](../../docs/core_catalog/bindings/audio.lm2#L47635):**
+
+  ```lm2
+  audio\miniaudio\ma_event_signal(input_pEvent)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [miniaudio.h:6242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6242) · [miniaudio.h:6245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6245)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_084e5f1ad934ac5d).
@@ -345,10 +361,10 @@
 
   Деинициализирует событие автоматического сброса.
 
-  **Форма вызова:**
+  **Форма вызова [`ma_event_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47650):**
 
   ```lm2
-  audio\miniaudio\ma_event_uninit(pEvent := input_pEvent)
+  audio\miniaudio\ma_event_uninit(input_pEvent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -381,6 +397,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Указанные пользователем звуковые файлы и устройство вывода. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
 
+  **Форма вызова [`ma_event_wait`](../../docs/core_catalog/bindings/audio.lm2#L47641):**
+
+  ```lm2
+  audio\miniaudio\ma_event_wait(input_pEvent)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [miniaudio.h:6237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6237) · [miniaudio.h:6240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6240)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_5bd7ab5bcf113319).
@@ -389,10 +413,10 @@
 
   Счетчик приращений.
 
-  **Форма вызова:**
+  **Форма вызова [`ma_fence_acquire`](../../docs/core_catalog/bindings/audio.lm2#L47661):**
 
   ```lm2
-  audio\miniaudio\ma_fence_acquire(pFence := input_pFence)
+  audio\miniaudio\ma_fence_acquire(input_pFence)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -403,10 +427,10 @@
 
 - [`audio\ma_fence_init`](../../docs/core_catalog/bindings/audio.lm2#L47666)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_fence_init`](../../docs/core_catalog/bindings/audio.lm2#L47666):**
 
   ```lm2
-  audio\miniaudio\ma_fence_init(pFence := input_pFence)
+  audio\miniaudio\ma_fence_init(input_pFence)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -419,10 +443,10 @@
 
   Декремент счетчика.
 
-  **Форма вызова:**
+  **Форма вызова [`ma_fence_release`](../../docs/core_catalog/bindings/audio.lm2#L47672):**
 
   ```lm2
-  audio\miniaudio\ma_fence_release(pFence := input_pFence)
+  audio\miniaudio\ma_fence_release(input_pFence)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -433,10 +457,10 @@
 
 - [`audio\ma_fence_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47686)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_fence_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47686):**
 
   ```lm2
-  audio\miniaudio\ma_fence_uninit(pFence := input_pFence)
+  audio\miniaudio\ma_fence_uninit(input_pFence)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -449,10 +473,10 @@
 
   Подождите, пока счетчик достигнет 0.
 
-  **Форма вызова:**
+  **Форма вызова [`ma_fence_wait`](../../docs/core_catalog/bindings/audio.lm2#L47678):**
 
   ```lm2
-  audio\miniaudio\ma_fence_wait(pFence := input_pFence)
+  audio\miniaudio\ma_fence_wait(input_pFence)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -465,10 +489,10 @@
 
   Создает mutex.
 
-  **Форма вызова:**
+  **Форма вызова [`ma_mutex_init`](../../docs/core_catalog/bindings/audio.lm2#L47756):**
 
   ```lm2
-  audio\miniaudio\ma_mutex_init(pMutex := input_pMutex)
+  audio\miniaudio\ma_mutex_init(input_pMutex)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -481,10 +505,10 @@
 
   Блокирует mutex с бесконечным timeout.
 
-  **Форма вызова:**
+  **Форма вызова [`ma_mutex_lock`](../../docs/core_catalog/bindings/audio.lm2#L47765):**
 
   ```lm2
-  audio\miniaudio\ma_mutex_lock(pMutex := input_pMutex)
+  audio\miniaudio\ma_mutex_lock(input_pMutex)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -497,10 +521,10 @@
 
   Удаляет mutex.
 
-  **Форма вызова:**
+  **Форма вызова [`ma_mutex_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47771):**
 
   ```lm2
-  audio\miniaudio\ma_mutex_uninit(pMutex := input_pMutex)
+  audio\miniaudio\ma_mutex_uninit(input_pMutex)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -513,10 +537,10 @@
 
   Разблокирует mutex.
 
-  **Форма вызова:**
+  **Форма вызова [`ma_mutex_unlock`](../../docs/core_catalog/bindings/audio.lm2#L47777):**
 
   ```lm2
-  audio\miniaudio\ma_mutex_unlock(pMutex := input_pMutex)
+  audio\miniaudio\ma_mutex_unlock(input_pMutex)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -527,10 +551,10 @@
 
 - [`audio\ma_semaphore_init`](../../docs/core_catalog/bindings/audio.lm2#L41462)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_semaphore_init`](../../docs/core_catalog/bindings/audio.lm2#L41462):**
 
   ```lm2
-  audio\miniaudio\ma_semaphore_init(initialValue := input_initialValue; pSemaphore := input_pSemaphore)
+  audio\miniaudio\ma_semaphore_init(input_initialValue input_pSemaphore)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -541,10 +565,10 @@
 
 - [`audio\ma_semaphore_release`](../../docs/core_catalog/bindings/audio.lm2#L48026)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_semaphore_release`](../../docs/core_catalog/bindings/audio.lm2#L48026):**
 
   ```lm2
-  audio\miniaudio\ma_semaphore_release(pSemaphore := input_pSemaphore)
+  audio\miniaudio\ma_semaphore_release(input_pSemaphore)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -555,10 +579,10 @@
 
 - [`audio\ma_semaphore_uninit`](../../docs/core_catalog/bindings/audio.lm2#L48039)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_semaphore_uninit`](../../docs/core_catalog/bindings/audio.lm2#L48039):**
 
   ```lm2
-  audio\miniaudio\ma_semaphore_uninit(pSemaphore := input_pSemaphore)
+  audio\miniaudio\ma_semaphore_uninit(input_pSemaphore)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -569,10 +593,10 @@
 
 - [`audio\ma_semaphore_wait`](../../docs/core_catalog/bindings/audio.lm2#L48031)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_semaphore_wait`](../../docs/core_catalog/bindings/audio.lm2#L48031):**
 
   ```lm2
-  audio\miniaudio\ma_semaphore_wait(pSemaphore := input_pSemaphore)
+  audio\miniaudio\ma_semaphore_wait(input_pSemaphore)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -585,10 +609,10 @@
 
   Блокирует спин-lock.
 
-  **Форма вызова:**
+  **Форма вызова [`ma_spinlock_lock`](../../docs/core_catalog/bindings/audio.lm2#L38154):**
 
   ```lm2
-  audio\miniaudio\ma_spinlock_lock(pSpinlock := input_pSpinlock)
+  audio\miniaudio\ma_spinlock_lock(input_pSpinlock)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -601,10 +625,10 @@
 
   Блокирует спин-lock, но не вызывает метод Give() при цикле.
 
-  **Форма вызова:**
+  **Форма вызова [`ma_spinlock_lock_noyield`](../../docs/core_catalog/bindings/audio.lm2#L38160):**
 
   ```lm2
-  audio\miniaudio\ma_spinlock_lock_noyield(pSpinlock := input_pSpinlock)
+  audio\miniaudio\ma_spinlock_lock_noyield(input_pSpinlock)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -617,10 +641,10 @@
 
   Разблокирует спин-блокировку.
 
-  **Форма вызова:**
+  **Форма вызова [`ma_spinlock_unlock`](../../docs/core_catalog/bindings/audio.lm2#L38166):**
 
   ```lm2
-  audio\miniaudio\ma_spinlock_unlock(pSpinlock := input_pSpinlock)
+  audio\miniaudio\ma_spinlock_unlock(input_pSpinlock)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -642,10 +666,10 @@
 
   Free — это выровненный buffer malloc.
 
-  **Форма вызова:**
+  **Форма вызова [`ma_aligned_free`](../../docs/core_catalog/bindings/audio.lm2#L41474):**
 
   ```lm2
-  audio\miniaudio\ma_aligned_free(p := input_p; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_aligned_free(input_p input_pAllocationCallbacks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -658,10 +682,10 @@
 
   Выполняет alignment malloc, предполагая, что alignment представляет собой степень 2.
 
-  **Форма вызова:**
+  **Форма вызова [`ma_aligned_malloc`](../../docs/core_catalog/bindings/audio.lm2#L47133):**
 
   ```lm2
-  audio\miniaudio\ma_aligned_malloc(sz := input_sz; alignment := input_alignment; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_aligned_malloc(input_sz input_alignment input_pAllocationCallbacks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -674,10 +698,10 @@
 
   calloc()
 
-  **Форма вызова:**
+  **Форма вызова [`ma_calloc`](../../docs/core_catalog/bindings/audio.lm2#L47095):**
 
   ```lm2
-  audio\miniaudio\ma_calloc(sz := input_sz; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_calloc(input_sz input_pAllocationCallbacks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -690,10 +714,10 @@
 
   free()
 
-  **Форма вызова:**
+  **Форма вызова [`ma_free`](../../docs/core_catalog/bindings/audio.lm2#L41481):**
 
   ```lm2
-  audio\miniaudio\ma_free(p := input_p; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_free(input_p input_pAllocationCallbacks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -726,6 +750,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Системное аудиоустройство; аргументы указаны в программе. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
 
+  **Форма вызова [`ma_malloc`](../../docs/core_catalog/bindings/audio.lm2#L47102):**
+
+  ```lm2
+  audio\miniaudio\ma_malloc(input_sz input_pAllocationCallbacks)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [miniaudio.h:6122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6122) · [miniaudio.h:6125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6125)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_de71c0397be9a43b).
@@ -734,10 +766,10 @@
 
   realloc()
 
-  **Форма вызова:**
+  **Форма вызова [`ma_realloc`](../../docs/core_catalog/bindings/audio.lm2#L41934):**
 
   ```lm2
-  audio\miniaudio\ma_realloc(p := input_p; sz := input_sz; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_realloc(input_p input_sz input_pAllocationCallbacks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -748,10 +780,10 @@
 
 - [`audio\ma_slot_allocator_alloc`](../../docs/core_catalog/bindings/audio.lm2#L45581)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_slot_allocator_alloc`](../../docs/core_catalog/bindings/audio.lm2#L45581):**
 
   ```lm2
-  audio\miniaudio\ma_slot_allocator_alloc(pAllocator := input_pAllocator; pSlot := input_pSlot)
+  audio\miniaudio\ma_slot_allocator_alloc(input_pAllocator input_pSlot)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -762,10 +794,10 @@
 
 - [`audio\ma_slot_allocator_config_init`](../../docs/core_catalog/bindings/audio.lm2#L38291)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_slot_allocator_config_init`](../../docs/core_catalog/bindings/audio.lm2#L38291):**
 
   ```lm2
-  audio\miniaudio\ma_slot_allocator_config_init(capacity := input_capacity)
+  audio\miniaudio\ma_slot_allocator_config_init(input_capacity)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -776,10 +808,10 @@
 
 - [`audio\ma_slot_allocator_free`](../../docs/core_catalog/bindings/audio.lm2#L45569)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_slot_allocator_free`](../../docs/core_catalog/bindings/audio.lm2#L45569):**
 
   ```lm2
-  audio\miniaudio\ma_slot_allocator_free(pAllocator := input_pAllocator; slot := input_slot)
+  audio\miniaudio\ma_slot_allocator_free(input_pAllocator input_slot)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -790,10 +822,10 @@
 
 - [`audio\ma_slot_allocator_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L40269)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_slot_allocator_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L40269):**
 
   ```lm2
-  audio\miniaudio\ma_slot_allocator_get_heap_size(pConfig := input_pConfig; pHeapSizeInBytes := input_pHeapSizeInBytes)
+  audio\miniaudio\ma_slot_allocator_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -804,10 +836,10 @@
 
 - [`audio\ma_slot_allocator_init`](../../docs/core_catalog/bindings/audio.lm2#L40257)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_slot_allocator_init`](../../docs/core_catalog/bindings/audio.lm2#L40257):**
 
   ```lm2
-  audio\miniaudio\ma_slot_allocator_init(pConfig := input_pConfig; pAllocationCallbacks := input_pAllocationCallbacks; pAllocator := input_pAllocator)
+  audio\miniaudio\ma_slot_allocator_init(input_pConfig input_pAllocationCallbacks input_pAllocator)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -818,10 +850,10 @@
 
 - [`audio\ma_slot_allocator_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L40243)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_slot_allocator_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L40243):**
 
   ```lm2
-  audio\miniaudio\ma_slot_allocator_init_preallocated(pConfig := input_pConfig; pHeap := input_pHeap; pAllocator := input_pAllocator)
+  audio\miniaudio\ma_slot_allocator_init_preallocated(input_pConfig input_pHeap input_pAllocator)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -832,10 +864,10 @@
 
 - [`audio\ma_slot_allocator_uninit`](../../docs/core_catalog/bindings/audio.lm2#L45557)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_slot_allocator_uninit`](../../docs/core_catalog/bindings/audio.lm2#L45557):**
 
   ```lm2
-  audio\miniaudio\ma_slot_allocator_uninit(pAllocator := input_pAllocator; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_slot_allocator_uninit(input_pAllocator input_pAllocationCallbacks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -856,10 +888,10 @@
 
 - [`audio\ma_async_notification_event_init`](../../docs/core_catalog/bindings/audio.lm2#L47291)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_async_notification_event_init`](../../docs/core_catalog/bindings/audio.lm2#L47291):**
 
   ```lm2
-  audio\miniaudio\ma_async_notification_event_init(pNotificationEvent := input_pNotificationEvent)
+  audio\miniaudio\ma_async_notification_event_init(input_pNotificationEvent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -870,10 +902,10 @@
 
 - [`audio\ma_async_notification_event_signal`](../../docs/core_catalog/bindings/audio.lm2#L47296)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_async_notification_event_signal`](../../docs/core_catalog/bindings/audio.lm2#L47296):**
 
   ```lm2
-  audio\miniaudio\ma_async_notification_event_signal(pNotificationEvent := input_pNotificationEvent)
+  audio\miniaudio\ma_async_notification_event_signal(input_pNotificationEvent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -884,10 +916,10 @@
 
 - [`audio\ma_async_notification_event_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47301)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_async_notification_event_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47301):**
 
   ```lm2
-  audio\miniaudio\ma_async_notification_event_uninit(pNotificationEvent := input_pNotificationEvent)
+  audio\miniaudio\ma_async_notification_event_uninit(input_pNotificationEvent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -898,10 +930,10 @@
 
 - [`audio\ma_async_notification_event_wait`](../../docs/core_catalog/bindings/audio.lm2#L47306)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_async_notification_event_wait`](../../docs/core_catalog/bindings/audio.lm2#L47306):**
 
   ```lm2
-  audio\miniaudio\ma_async_notification_event_wait(pNotificationEvent := input_pNotificationEvent)
+  audio\miniaudio\ma_async_notification_event_wait(input_pNotificationEvent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -912,10 +944,10 @@
 
 - [`audio\ma_async_notification_poll_init`](../../docs/core_catalog/bindings/audio.lm2#L47316)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_async_notification_poll_init`](../../docs/core_catalog/bindings/audio.lm2#L47316):**
 
   ```lm2
-  audio\miniaudio\ma_async_notification_poll_init(pNotificationPoll := input_pNotificationPoll)
+  audio\miniaudio\ma_async_notification_poll_init(input_pNotificationPoll)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -926,10 +958,10 @@
 
 - [`audio\ma_async_notification_poll_is_signalled`](../../docs/core_catalog/bindings/audio.lm2#L37157)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_async_notification_poll_is_signalled`](../../docs/core_catalog/bindings/audio.lm2#L37157):**
 
   ```lm2
-  audio\miniaudio\ma_async_notification_poll_is_signalled(pNotificationPoll := input_pNotificationPoll)
+  audio\miniaudio\ma_async_notification_poll_is_signalled(input_pNotificationPoll)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -940,10 +972,10 @@
 
 - [`audio\ma_async_notification_signal`](../../docs/core_catalog/bindings/audio.lm2#L47281)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_async_notification_signal`](../../docs/core_catalog/bindings/audio.lm2#L47281):**
 
   ```lm2
-  audio\miniaudio\ma_async_notification_signal(pNotification := input_pNotification)
+  audio\miniaudio\ma_async_notification_signal(input_pNotification)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -954,10 +986,10 @@
 
 - [`audio\ma_job_init`](../../docs/core_catalog/bindings/audio.lm2#L38257)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_job_init`](../../docs/core_catalog/bindings/audio.lm2#L38257):**
 
   ```lm2
-  audio\miniaudio\ma_job_init(code := input_code)
+  audio\miniaudio\ma_job_init(input_code)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -968,10 +1000,10 @@
 
 - [`audio\ma_job_process`](../../docs/core_catalog/bindings/audio.lm2#L47696)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_job_process`](../../docs/core_catalog/bindings/audio.lm2#L47696):**
 
   ```lm2
-  audio\miniaudio\ma_job_process(pJob := input_pJob)
+  audio\miniaudio\ma_job_process(input_pJob)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -982,10 +1014,10 @@
 
 - [`audio\ma_job_queue_config_init`](../../docs/core_catalog/bindings/audio.lm2#L38351)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_job_queue_config_init`](../../docs/core_catalog/bindings/audio.lm2#L38351):**
 
   ```lm2
-  audio\miniaudio\ma_job_queue_config_init(flags := input_flags; capacity := input_capacity)
+  audio\miniaudio\ma_job_queue_config_init(input_flags input_capacity)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -996,10 +1028,10 @@
 
 - [`audio\ma_job_queue_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L39555)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_job_queue_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L39555):**
 
   ```lm2
-  audio\miniaudio\ma_job_queue_get_heap_size(pConfig := input_pConfig; pHeapSizeInBytes := input_pHeapSizeInBytes)
+  audio\miniaudio\ma_job_queue_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1010,10 +1042,10 @@
 
 - [`audio\ma_job_queue_init`](../../docs/core_catalog/bindings/audio.lm2#L39529)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_job_queue_init`](../../docs/core_catalog/bindings/audio.lm2#L39529):**
 
   ```lm2
-  audio\miniaudio\ma_job_queue_init(pConfig := input_pConfig; pAllocationCallbacks := input_pAllocationCallbacks; pQueue := input_pQueue)
+  audio\miniaudio\ma_job_queue_init(input_pConfig input_pAllocationCallbacks input_pQueue)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1024,10 +1056,10 @@
 
 - [`audio\ma_job_queue_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L39543)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_job_queue_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L39543):**
 
   ```lm2
-  audio\miniaudio\ma_job_queue_init_preallocated(pConfig := input_pConfig; pHeap := input_pHeap; pQueue := input_pQueue)
+  audio\miniaudio\ma_job_queue_init_preallocated(input_pConfig input_pHeap input_pQueue)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1040,10 +1072,10 @@
 
   Возвращает MA_CANCELLED, если следующее задание завершается.
 
-  **Форма вызова:**
+  **Форма вызова [`ma_job_queue_next`](../../docs/core_catalog/bindings/audio.lm2#L43696):**
 
   ```lm2
-  audio\miniaudio\ma_job_queue_next(pQueue := input_pQueue; pJob := input_pJob)
+  audio\miniaudio\ma_job_queue_next(input_pQueue input_pJob)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1054,10 +1086,10 @@
 
 - [`audio\ma_job_queue_post`](../../docs/core_catalog/bindings/audio.lm2#L43683)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_job_queue_post`](../../docs/core_catalog/bindings/audio.lm2#L43683):**
 
   ```lm2
-  audio\miniaudio\ma_job_queue_post(pQueue := input_pQueue; pJob := input_pJob)
+  audio\miniaudio\ma_job_queue_post(input_pQueue input_pJob)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1068,10 +1100,10 @@
 
 - [`audio\ma_job_queue_uninit`](../../docs/core_catalog/bindings/audio.lm2#L43671)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_job_queue_uninit`](../../docs/core_catalog/bindings/audio.lm2#L43671):**
 
   ```lm2
-  audio\miniaudio\ma_job_queue_uninit(pQueue := input_pQueue; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_job_queue_uninit(input_pQueue input_pAllocationCallbacks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

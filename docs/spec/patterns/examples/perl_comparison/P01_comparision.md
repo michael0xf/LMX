@@ -49,7 +49,7 @@ Example:
     run:
         throws: copy(@sys\resize\throws)
         []int: out []
-        sys\resize(out; length(items))
+        sys\resize(out, length(items))
         int: total 0
         int: i 0
         while: i < length(items)

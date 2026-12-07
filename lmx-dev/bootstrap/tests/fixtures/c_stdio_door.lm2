@@ -7,7 +7,7 @@ probe:
         int: eof 0
     run:
         @: stream c.tmpfile()
-        c.fputs("AB"; stream)
+        c.fputs("AB" stream)
         c.rewind(stream)
         Seen\first := c.fgetc(stream)
         Seen\second := c.fgetc(stream)

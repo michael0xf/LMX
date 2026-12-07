@@ -4,14 +4,16 @@ Pinned source version: `v1.1`. License: Zlib.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_29328a620c741055"></a>
 ## `cnd_broadcast`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cond` | `cnd_t *` | A condition variable object. |
+| `cond` | `@c.cnd_t` | A condition variable object. |
 
 ```c
 int cnd_broadcast ( cnd_t * cond )
@@ -22,10 +24,10 @@ Broadcast a condition variable. Unblocks all of the threads that are blocked on 
 **Result:** `thrd_success` on success, or `thrd_error` if the request could
 not be honored.
 
-**Call shape:**
+**Call shape [`cnd_broadcast`](../os.lm2#L10710):**
 
 ```lm2
-os\thread\tinycthread\cnd_broadcast(cond := input_cond)
+os\thread\tinycthread\cnd_broadcast(input_cond)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -38,9 +40,9 @@ Source: [tinycthread.h:271](https://github.com/tinycthread/tinycthread/blob/8d16
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cond` | `cnd_t *` | A condition variable object. |
+| `cond` | `@c.cnd_t` | A condition variable object. |
 
 ```c
 void cnd_destroy ( cnd_t * cond )
@@ -50,10 +52,10 @@ Release any resources used by the given condition variable.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cnd_destroy`](../os.lm2#L10735):**
 
 ```lm2
-os\thread\tinycthread\cnd_destroy(cond := input_cond)
+os\thread\tinycthread\cnd_destroy(input_cond)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -66,9 +68,9 @@ Source: [tinycthread.h:256](https://github.com/tinycthread/tinycthread/blob/8d16
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cond` | `cnd_t *` | A condition variable object. |
+| `cond` | `@c.cnd_t` | A condition variable object. |
 
 ```c
 int cnd_init ( cnd_t * cond )
@@ -79,10 +81,10 @@ Create a condition variable object.
 **Result:** `thrd_success` on success, or `thrd_error` if the request could
 not be honored.
 
-**Call shape:**
+**Call shape [`cnd_init`](../os.lm2#L10717):**
 
 ```lm2
-os\thread\tinycthread\cnd_init(cond := input_cond)
+os\thread\tinycthread\cnd_init(input_cond)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -95,9 +97,9 @@ Source: [tinycthread.h:249](https://github.com/tinycthread/tinycthread/blob/8d16
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cond` | `cnd_t *` | A condition variable object. |
+| `cond` | `@c.cnd_t` | A condition variable object. |
 
 ```c
 int cnd_signal ( cnd_t * cond )
@@ -108,10 +110,10 @@ Signal a condition variable. Unblocks one of the threads that are blocked on the
 **Result:** `thrd_success` on success, or `thrd_error` if the request could
 not be honored.
 
-**Call shape:**
+**Call shape [`cnd_signal`](../os.lm2#L10726):**
 
 ```lm2
-os\thread\tinycthread\cnd_signal(cond := input_cond)
+os\thread\tinycthread\cnd_signal(input_cond)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -124,11 +126,11 @@ Source: [tinycthread.h:261](https://github.com/tinycthread/tinycthread/blob/8d16
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cond` | `cnd_t *` | A condition variable object. |
-| `mtx` | `mtx_t *` | A mutex object. |
-| `ts` | `const struct timespec *` | Parameter of the source C declaration. |
+| `cond` | `@c.cnd_t` | A condition variable object. |
+| `mtx` | `@c.mtx_t` | A mutex object. |
+| `ts` | `c.lmx_systems_tinycthread_readonly_struct_timespec_2867bf18b5` | — |
 
 ```c
 int cnd_timedwait ( cnd_t * cond , mtx_t * mtx , const struct timespec * ts )
@@ -139,10 +141,10 @@ Wait for a condition variable to become signaled. The function atomically unlock
 **Result:** `thrd_success` upon success, or `thrd_timeout` if the time
 specified in the call was reached without acquiring the requested resource, or
 
-**Call shape:**
+**Call shape [`cnd_timedwait`](../os.lm2#L10616):**
 
 ```lm2
-os\thread\tinycthread\cnd_timedwait(cond := input_cond; mtx := input_mtx; ts := input_ts)
+os\thread\tinycthread\cnd_timedwait(input_cond input_mtx input_ts)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -155,10 +157,10 @@ Source: [tinycthread.h:293](https://github.com/tinycthread/tinycthread/blob/8d16
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cond` | `cnd_t *` | A condition variable object. |
-| `mtx` | `mtx_t *` | A mutex object. |
+| `cond` | `@c.cnd_t` | A condition variable object. |
+| `mtx` | `@c.mtx_t` | A mutex object. |
 
 ```c
 int cnd_wait ( cnd_t * cond , mtx_t * mtx )
@@ -169,10 +171,10 @@ Wait for a condition variable to become signaled. The function atomically unlock
 **Result:** `thrd_success` on success, or `thrd_error` if the request could
 not be honored.
 
-**Call shape:**
+**Call shape [`cnd_wait`](../os.lm2#L10597):**
 
 ```lm2
-os\thread\tinycthread\cnd_wait(cond := input_cond; mtx := input_mtx)
+os\thread\tinycthread\cnd_wait(input_cond input_mtx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -185,9 +187,9 @@ Source: [tinycthread.h:281](https://github.com/tinycthread/tinycthread/blob/8d16
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mtx` | `mtx_t *` | A mutex object. |
+| `mtx` | `@c.mtx_t` | A mutex object. |
 
 ```c
 void mtx_destroy ( mtx_t * mtx )
@@ -197,10 +199,10 @@ Release any resources used by the given mutex.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mtx_destroy`](../os.lm2#L10773):**
 
 ```lm2
-os\thread\tinycthread\mtx_destroy(mtx := input_mtx)
+os\thread\tinycthread\mtx_destroy(input_mtx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -213,9 +215,9 @@ Source: [tinycthread.h:202](https://github.com/tinycthread/tinycthread/blob/8d16
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mtx` | `mtx_t *` | A mutex object. |
+| `mtx` | `@c.mtx_t` | A mutex object. |
 | `type` | `int` | Bit-mask that must have one of the following six values: |
 
 ```c
@@ -229,10 +231,10 @@ Standard, good-to-have defines
 **Result:** `thrd_success` on success, or `thrd_error` if the request could
 not be honored.
 
-**Call shape:**
+**Call shape [`mtx_init`](../os.lm2#L10645):**
 
 ```lm2
-os\thread\tinycthread\mtx_init(mtx := input_mtx; type := input_type)
+os\thread\tinycthread\mtx_init(input_mtx input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -245,9 +247,9 @@ Source: [tinycthread.c:39](https://github.com/tinycthread/tinycthread/blob/8d160
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mtx` | `mtx_t *` | A mutex object. |
+| `mtx` | `@c.mtx_t` | A mutex object. |
 
 ```c
 int mtx_lock ( mtx_t * mtx )
@@ -258,10 +260,10 @@ Lock the given mutex. Blocks until the given mutex can be locked. If the mutex i
 **Result:** `thrd_success` on success, or `thrd_error` if the request could
 not be honored.
 
-**Call shape:**
+**Call shape [`mtx_lock`](../os.lm2#L10748):**
 
 ```lm2
-os\thread\tinycthread\mtx_lock(mtx := input_mtx)
+os\thread\tinycthread\mtx_lock(input_mtx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -274,10 +276,10 @@ Source: [tinycthread.h:207](https://github.com/tinycthread/tinycthread/blob/8d16
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mtx` | `mtx_t *` | Parameter of the source C declaration. |
-| `ts` | `const struct timespec *` | Parameter of the source C declaration. |
+| `mtx` | `@c.mtx_t` | — |
+| `ts` | `c.lmx_systems_tinycthread_readonly_struct_timespec_2867bf18b5` | — |
 
 ```c
 int mtx_timedlock ( mtx_t * mtx , const struct timespec * ts )
@@ -287,10 +289,10 @@ NOT YET IMPLEMENTED.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mtx_timedlock`](../os.lm2#L10629):**
 
 ```lm2
-os\thread\tinycthread\mtx_timedlock(mtx := input_mtx; ts := input_ts)
+os\thread\tinycthread\mtx_timedlock(input_mtx input_ts)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -303,9 +305,9 @@ Source: [tinycthread.h:217](https://github.com/tinycthread/tinycthread/blob/8d16
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mtx` | `mtx_t *` | A mutex object. |
+| `mtx` | `@c.mtx_t` | A mutex object. |
 
 ```c
 int mtx_trylock ( mtx_t * mtx )
@@ -317,10 +319,10 @@ Try to lock the given mutex. The specified mutex shall support either test and r
 requested is already in use, or `thrd_error` if the request could not be
 honored.
 
-**Call shape:**
+**Call shape [`mtx_trylock`](../os.lm2#L10757):**
 
 ```lm2
-os\thread\tinycthread\mtx_trylock(mtx := input_mtx)
+os\thread\tinycthread\mtx_trylock(input_mtx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -333,9 +335,9 @@ Source: [tinycthread.h:221](https://github.com/tinycthread/tinycthread/blob/8d16
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mtx` | `mtx_t *` | A mutex object. |
+| `mtx` | `@c.mtx_t` | A mutex object. |
 
 ```c
 int mtx_unlock ( mtx_t * mtx )
@@ -346,10 +348,10 @@ Unlock the given mutex.
 **Result:** `thrd_success` on success, or `thrd_error` if the request could
 not be honored.
 
-**Call shape:**
+**Call shape [`mtx_unlock`](../os.lm2#L10764):**
 
 ```lm2
-os\thread\tinycthread\mtx_unlock(mtx := input_mtx)
+os\thread\tinycthread\mtx_unlock(input_mtx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -362,11 +364,11 @@ Source: [tinycthread.h:231](https://github.com/tinycthread/tinycthread/blob/8d16
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `thr` | `thrd_t *` | Identifier of the newly created thread. |
-| `func` | `thrd_start_t` | A function pointer to the function that will be executed in the new thread. |
-| `arg` | `void *` | An argument to the thread function. |
+| `thr` | `@c.thrd_t` | Identifier of the newly created thread. |
+| `func` | `c.thrd_start_t` | A function pointer to the function that will be executed in the new thread. |
+| `arg` | `@` | An argument to the thread function. |
 
 ```c
 int thrd_create ( thrd_t * thr , thrd_start_t func , void * arg )
@@ -402,10 +404,10 @@ int main()
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN.
 
-**Call shape:**
+**Call shape [`thrd_create`](../os.lm2#L10662):**
 
 ```lm2
-os\thread\tinycthread\thrd_create(thr := input_thr; func := input_func; arg := input_arg)
+os\thread\tinycthread\thrd_create(input_thr input_func input_arg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -428,7 +430,7 @@ Identify the calling thread.
 
 **Result:** The identifier of the calling thread.
 
-**Call shape:**
+**Call shape [`thrd_current`](../os.lm2#L10687):**
 
 ```lm2
 os\thread\tinycthread\thrd_current()
@@ -444,9 +446,9 @@ Source: [tinycthread.h:338](https://github.com/tinycthread/tinycthread/blob/8d16
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `thr` | `thrd_t` | Parameter of the source C declaration. |
+| `thr` | `c.thrd_t` | — |
 
 ```c
 int thrd_detach ( thrd_t thr )
@@ -456,10 +458,10 @@ NOT YET IMPLEMENTED.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`thrd_detach`](../os.lm2#L10504):**
 
 ```lm2
-os\thread\tinycthread\thrd_detach(thr := input_thr)
+os\thread\tinycthread\thrd_detach(input_thr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -472,10 +474,10 @@ Source: [tinycthread.h:343](https://github.com/tinycthread/tinycthread/blob/8d16
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `thr0` | `thrd_t` | Parameter of the source C declaration. |
-| `thr1` | `thrd_t` | Parameter of the source C declaration. |
+| `thr0` | `c.thrd_t` | — |
+| `thr1` | `c.thrd_t` | — |
 
 ```c
 int thrd_equal ( thrd_t thr0 , thrd_t thr1 )
@@ -486,10 +488,10 @@ Compare two thread identifiers. The function determines if two thread identifier
 **Result:** Zero if the two thread identifiers refer to different threads.
 Otherwise a nonzero value is returned.
 
-**Call shape:**
+**Call shape [`thrd_equal`](../os.lm2#L10494):**
 
 ```lm2
-os\thread\tinycthread\thrd_equal(thr0 := input_thr0; thr1 := input_thr1)
+os\thread\tinycthread\thrd_equal(input_thr0 input_thr1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -502,7 +504,7 @@ Source: [tinycthread.h:347](https://github.com/tinycthread/tinycthread/blob/8d16
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
 | `res` | `int` | Result code of the calling thread. |
 
@@ -514,10 +516,10 @@ Terminate execution of the calling thread.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`thrd_exit`](../os.lm2#L10535):**
 
 ```lm2
-os\thread\tinycthread\thrd_exit(res := input_res)
+os\thread\tinycthread\thrd_exit(input_res)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -530,10 +532,10 @@ Source: [tinycthread.h:354](https://github.com/tinycthread/tinycthread/blob/8d16
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `thr` | `thrd_t` | The thread to join with. |
-| `res` | `int *` | If this pointer is not NULL, the function will store the result code of the given thread in the integer pointed to by `res.` |
+| `thr` | `c.thrd_t` | The thread to join with. |
+| `res` | `@int` | If this pointer is not NULL, the function will store the result code of the given thread in the integer pointed to by `res.` |
 
 ```c
 int thrd_join ( thrd_t thr , int * res )
@@ -561,10 +563,10 @@ not be honored.
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN.
 
-**Call shape:**
+**Call shape [`thrd_join`](../os.lm2#L10567):**
 
 ```lm2
-os\thread\tinycthread\thrd_join(thr := input_thr; res := input_res)
+os\thread\tinycthread\thrd_join(input_thr input_res)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -577,10 +579,10 @@ Source: [tinycthread.h:359](https://github.com/tinycthread/tinycthread/blob/8d16
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `time_point` | `const struct timespec *` | A point in time at which the thread will resume (absolute time). |
-| `remaining` | `struct timespec *` | If non-NULL, this parameter will hold the remaining time until time_point upon return. This will typically be zero, but if the thread was woken up by a signal that is not ignored before time_point was reached `remaining` will hold a positive time. |
+| `time_point` | `c.lmx_systems_tinycthread_readonly_struct_timespec_2867bf18b5` | A point in time at which the thread will resume (absolute time). |
+| `remaining` | `c.lmx_systems_tinycthread_struct_timespec_267a937256` | If non-NULL, this parameter will hold the remaining time until time_point upon return. This will typically be zero, but if the thread was woken up by a signal that is not ignored before time_point was reached `remaining` will hold a positive time. |
 
 ```c
 int thrd_sleep ( const struct timespec * time_point , struct timespec * remaining )
@@ -590,10 +592,10 @@ Put the calling thread to sleep. Suspend execution of the calling thread.
 
 **Result:** 0 (zero) on successful sleep, or -1 if an interrupt occurred.
 
-**Call shape:**
+**Call shape [`thrd_sleep`](../os.lm2#L10551):**
 
 ```lm2
-os\thread\tinycthread\thrd_sleep(time_point := input_time_point; remaining := input_remaining)
+os\thread\tinycthread\thrd_sleep(input_time_point input_remaining)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -616,7 +618,7 @@ Yield execution to another thread. Permit other threads to run, even if the curr
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`thrd_yield`](../os.lm2#L10696):**
 
 ```lm2
 os\thread\tinycthread\thrd_yield()
@@ -632,10 +634,10 @@ Source: [tinycthread.h:382](https://github.com/tinycthread/tinycthread/blob/8d16
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `tss_t *` | The unique key identifier that will be set if the function is successful. |
-| `dtor` | `tss_dtor_t` | Destructor function. This can be NULL. |
+| `key` | `@c.tss_t` | The unique key identifier that will be set if the function is successful. |
+| `dtor` | `c.tss_dtor_t` | Destructor function. This can be NULL. |
 
 ```c
 int tss_create ( tss_t * key , tss_dtor_t dtor )
@@ -650,10 +652,10 @@ note: The destructor function is not supported under Windows. If `dtor` is
 not NULL when calling this function under Windows, the function will fail
 and return `thrd_error`.
 
-**Call shape:**
+**Call shape [`tss_create`](../os.lm2#L10676):**
 
 ```lm2
-os\thread\tinycthread\tss_create(key := input_key; dtor := input_dtor)
+os\thread\tinycthread\tss_create(input_key input_dtor)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -666,9 +668,9 @@ Source: [tinycthread.h:400](https://github.com/tinycthread/tinycthread/blob/8d16
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `tss_t` | The key that shall be deleted. |
+| `key` | `c.tss_t` | The key that shall be deleted. |
 
 ```c
 void tss_delete ( tss_t key )
@@ -678,10 +680,10 @@ Delete a thread-specific storage. The function releases any resources used by th
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`tss_delete`](../os.lm2#L10525):**
 
 ```lm2
-os\thread\tinycthread\tss_delete(key := input_key)
+os\thread\tinycthread\tss_delete(input_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -694,9 +696,9 @@ Source: [tinycthread.h:412](https://github.com/tinycthread/tinycthread/blob/8d16
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `tss_t` | The thread-specific storage identifier. |
+| `key` | `c.tss_t` | The thread-specific storage identifier. |
 
 ```c
 void * tss_get ( tss_t key )
@@ -707,10 +709,10 @@ Get the value for a thread-specific storage.
 **Result:** The value for the current thread held in the given thread-specific
 storage.
 
-**Call shape:**
+**Call shape [`tss_get`](../os.lm2#L10516):**
 
 ```lm2
-os\thread\tinycthread\tss_get(key := input_key)
+os\thread\tinycthread\tss_get(input_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -723,10 +725,10 @@ Source: [tinycthread.h:419](https://github.com/tinycthread/tinycthread/blob/8d16
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `tss_t` | The thread-specific storage identifier. |
-| `val` | `void *` | The value of the thread-specific storage to set for the current thread. |
+| `key` | `c.tss_t` | The thread-specific storage identifier. |
+| `val` | `@` | The value of the thread-specific storage to set for the current thread. |
 
 ```c
 int tss_set ( tss_t key , void * val )
@@ -737,10 +739,10 @@ Set the value for a thread-specific storage.
 **Result:** `thrd_success` on success, or `thrd_error` if the request could
 not be honored.
 
-**Call shape:**
+**Call shape [`tss_set`](../os.lm2#L10581):**
 
 ```lm2
-os\thread\tinycthread\tss_set(key := input_key; val := input_val)
+os\thread\tinycthread\tss_set(input_key input_val)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

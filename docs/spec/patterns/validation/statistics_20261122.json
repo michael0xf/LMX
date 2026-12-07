@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-05",
+  "date": "2026-12-07",
   "method": "Complete nonwhitespace Unicode codepoints, nonblank lines and UTF-8 bytes; all declarations, Throws arguments and copy references are included. Where lmx_variants are declared, procedural and functional are both compared under one contract; their compatibility LMX listing is not a third comparison. Equal minimal forms share one physical source and retain both style metrics. Implementation comparisons use one common body with dependencies counted separately. Other published controls retain their declared comparison scope. No size-based style selection, runtime execution or performance claim.",
   "groups": [
     {
@@ -108,10 +108,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 273,
+              "characters": 272,
               "nonblank_lines": 19,
-              "utf8_bytes": 412,
-              "sha256": "6de2e9fa3d57136dc9261c868eaf71e6c6fbf2b0f4f11f8a9632bd8ce7d909b0"
+              "utf8_bytes": 411,
+              "sha256": "5f959f4879912da97b32ca35c113b20ccc2f7e49ef05a5756694439ed61ee844"
             },
             "TypeScript": {
               "characters": 402,
@@ -137,10 +137,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 120,
+              "characters": 119,
               "nonblank_lines": 12,
-              "utf8_bytes": 222,
-              "sha256": "00daa19789c7d0c7181f546ee6e8739e16b0170a7d6e7afc87603fee173078c1"
+              "utf8_bytes": 221,
+              "sha256": "9933945c2273214e112fc65f0ba49d81ae977110df1cb7e2d09461373ab497f7"
             },
             "TypeScript": {
               "characters": 147,
@@ -218,9 +218,9 @@
       "totals": {
         "scenario": {
           "LMX": {
-            "characters": 1312,
+            "characters": 1310,
             "nonblank_lines": 107,
-            "utf8_bytes": 2090
+            "utf8_bytes": 2088
           },
           "TypeScript": {
             "characters": 1802,
@@ -341,7 +341,7 @@
               "characters": 183,
               "nonblank_lines": 14,
               "utf8_bytes": 276,
-              "sha256": "6d5ac400aa6848154f2ab2e12dddb7ffb1a59ae248fb290538c290c20ab2f166"
+              "sha256": "51067d6a38f4587aa1a69b62a6c448a8f751c656e95113d4823257179c5e57ea"
             },
             "Java": {
               "characters": 264,
@@ -367,10 +367,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 301,
+              "characters": 300,
               "nonblank_lines": 22,
-              "utf8_bytes": 455,
-              "sha256": "995d8091e2064bd6aa9e5315bb3e11f362f04be30bf181f95e49f8e9c08e4942"
+              "utf8_bytes": 454,
+              "sha256": "6435edc2f2fc0cf9db1d1f756954f6a2a5986ade600959184dff6894156dd9c1"
             },
             "Java": {
               "characters": 341,
@@ -399,7 +399,7 @@
               "characters": 236,
               "nonblank_lines": 20,
               "utf8_bytes": 367,
-              "sha256": "70e493af175b46a4adf70c40d6c5d8d5efa84d2918494862d0e318caa64ff7c1"
+              "sha256": "719527ce2487cea1df069a927d7942183f172d8f84b3c18c5dbf512b608a945d"
             },
             "Java": {
               "characters": 363,
@@ -428,7 +428,7 @@
               "characters": 186,
               "nonblank_lines": 11,
               "utf8_bytes": 259,
-              "sha256": "e8d2f467a070511c7df62002c3a4827ea0286d9fb957887bce848bbe781d3953"
+              "sha256": "39dceb31cd1c613bc5e417a707d4b63af02f578812ecbe4ffdb5367c23eca99b"
             },
             "Java": {
               "characters": 241,
@@ -457,7 +457,7 @@
               "characters": 215,
               "nonblank_lines": 13,
               "utf8_bytes": 304,
-              "sha256": "8bb1e5e61b50af4a0be181bef04dfd01129e364f908e0e4c399ca59b5b39b81e"
+              "sha256": "cd34bda2a4c267e227cd06a67c9729f59364722c5bd143dcd808b95d55f58d2e"
             },
             "Java": {
               "characters": 263,
@@ -516,10 +516,10 @@
           ],
           "metrics": {
             "LMX": {
-              "characters": 370,
+              "characters": 369,
               "nonblank_lines": 18,
-              "utf8_bytes": 570,
-              "sha256": "1a58d35379c001eb88de5088cdddb050fe441e827dce2fa4c79685d76d07ced1"
+              "utf8_bytes": 569,
+              "sha256": "bb2e8b08c9f1b699ffff0d95cbcb65b554760bf28063c87ad5eae2308e61ba42"
             },
             "Java": {
               "characters": 215,
@@ -655,9 +655,9 @@
       "totals": {
         "scenario": {
           "LMX": {
-            "characters": 2516,
+            "characters": 2515,
             "nonblank_lines": 177,
-            "utf8_bytes": 3822
+            "utf8_bytes": 3821
           },
           "Java": {
             "characters": 2939,
@@ -706,9 +706,9 @@
         },
         "implementation": {
           "LMX": {
-            "characters": 370,
+            "characters": 369,
             "nonblank_lines": 18,
-            "utf8_bytes": 570
+            "utf8_bytes": 569
           },
           "Java": {
             "characters": 215,
@@ -751,7 +751,7 @@
               "characters": 258,
               "nonblank_lines": 18,
               "utf8_bytes": 418,
-              "sha256": "6d1608c4e46b47b3bdbc02a0d885a483febe7c59c5498f5ee190ba2fa30bd150"
+              "sha256": "4dae2c048236be123dfd7b7fea786c7cdf641f4496fe39ca3313ad19d84fb56d"
             },
             "Python": {
               "characters": 189,
@@ -779,10 +779,10 @@
           ],
           "metrics": {
             "LMX": {
-              "characters": 393,
+              "characters": 392,
               "nonblank_lines": 20,
-              "utf8_bytes": 611,
-              "sha256": "f12261ed3a3b56df771733796c399180980ffe96f9c39e4f2d68a1c8bbe7761d"
+              "utf8_bytes": 610,
+              "sha256": "b510dfe0070224c47d70fed86dc18f5410eb44c1662aa0e601c854518f37d920"
             },
             "Python": {
               "characters": 68,
@@ -808,10 +808,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 226,
+              "characters": 224,
               "nonblank_lines": 18,
-              "utf8_bytes": 379,
-              "sha256": "2617072d1926f46feac8bd69ab0973c4d6d11e31bbb8c41089bf1c1df6bae7e9"
+              "utf8_bytes": 377,
+              "sha256": "08a7150e09e66168ff8ea17b259d0e2211b3ab744681c7e2f8e9b78a7a3cd234"
             },
             "Python": {
               "characters": 233,
@@ -837,10 +837,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 245,
+              "characters": 244,
               "nonblank_lines": 17,
-              "utf8_bytes": 376,
-              "sha256": "484322150575fc7ec8772161c2f687efa9f73a0c0ba62ad5125f869aba635e00"
+              "utf8_bytes": 375,
+              "sha256": "2f068fa4d27aefdd15a5258e34b829c74c9710b5b9ed3a11a903d9996e9e48c9"
             },
             "Python": {
               "characters": 260,
@@ -866,10 +866,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 159,
+              "characters": 158,
               "nonblank_lines": 12,
-              "utf8_bytes": 257,
-              "sha256": "7199c300dca6ed89e6985f697c54917401dd41313ba1c0094d98d01da2f81e54"
+              "utf8_bytes": 256,
+              "sha256": "514efc3494327ebe7c9b289847437255958d73183274eee56b4c12bbbb1f4fa1"
             },
             "Python": {
               "characters": 229,
@@ -895,10 +895,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 169,
+              "characters": 166,
               "nonblank_lines": 9,
-              "utf8_bytes": 243,
-              "sha256": "a5c5fc7aed4a3047ab10ffcd607bda706421b945f7c6abe5b0ce866b9e6e720d"
+              "utf8_bytes": 240,
+              "sha256": "dd79070b310a685bff9251991a42e30c7cc0fc45947b68a2439843062d5cba84"
             },
             "Python": {
               "characters": 214,
@@ -924,10 +924,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 121,
+              "characters": 119,
               "nonblank_lines": 7,
-              "utf8_bytes": 174,
-              "sha256": "00ded1dd56e712611ed6b8cb26777e19b26843c4e9316aa5c76adf2aece79a36"
+              "utf8_bytes": 172,
+              "sha256": "c644db6e03497188a4b661808b5265405c97ccdf0ac5f8ce89b600cde8a9f080"
             },
             "Python": {
               "characters": 176,
@@ -953,10 +953,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 198,
+              "characters": 197,
               "nonblank_lines": 17,
-              "utf8_bytes": 304,
-              "sha256": "00e195e51d60beea20b15171d00fd4f3414cb24b6eaf9e337bd94008cc5926b7"
+              "utf8_bytes": 303,
+              "sha256": "35da891e34cdd0b86dee8515590be9cf6e4203caf15ea9329a90385bbc225b54"
             },
             "Python": {
               "characters": 214,
@@ -985,7 +985,7 @@
               "characters": 137,
               "nonblank_lines": 8,
               "utf8_bytes": 188,
-              "sha256": "f86291102b99b68e88d00b178a569ce123d07b63c2aeb36d95780deefff87176"
+              "sha256": "0f3670965526fbd541f2894df6a7a068c3705e63d859da0aff01efb0f825dff7"
             },
             "Python": {
               "characters": 145,
@@ -1043,7 +1043,7 @@
               "characters": 294,
               "nonblank_lines": 16,
               "utf8_bytes": 444,
-              "sha256": "fd2161f92575e9290db00be2edbb6184c56feb7d90b097901e23f41de41c5cef"
+              "sha256": "6e4d335c575a3c14943e1d8a28e7db8e37a1951bb0c15881c734d8069d58f5f7"
             },
             "Python": {
               "characters": 222,
@@ -1101,7 +1101,7 @@
               "characters": 250,
               "nonblank_lines": 12,
               "utf8_bytes": 343,
-              "sha256": "15fbedd1e8528f0b034bab7d3dfe88dd7473ba400b2c99cd5820256e8393b987"
+              "sha256": "48a0a060388640aedd197bf8a5f9a231e25996e0dd2b20bdd29a9db7cf39ec14"
             },
             "Python": {
               "characters": 150,
@@ -1130,7 +1130,7 @@
               "characters": 98,
               "nonblank_lines": 9,
               "utf8_bytes": 162,
-              "sha256": "1e76895134732b990a03cec2d49af2ecb1d3458018edca94f96a8438f0f57f18"
+              "sha256": "9be33de0c4cdf6f095fa29c542af717ecda1c9f859c42104b3e50e08e48ee37a"
             },
             "Python": {
               "characters": 148,
@@ -1185,10 +1185,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 178,
+              "characters": 176,
               "nonblank_lines": 10,
-              "utf8_bytes": 265,
-              "sha256": "3217e15262c7b530245b6d5613a9c676bc60ed71f77f58e02346fd5dbc33c3bf"
+              "utf8_bytes": 263,
+              "sha256": "dfae5bbc029cc209a0f851245c2a3a528455f4bf37f8c34234a1c0e7c2505ce0"
             },
             "Python": {
               "characters": 254,
@@ -1247,10 +1247,10 @@
           ],
           "metrics": {
             "LMX": {
-              "characters": 1561,
+              "characters": 1558,
               "nonblank_lines": 64,
-              "utf8_bytes": 2336,
-              "sha256": "196999fd6e81f30d10d2dcd7aab0663e7f7ca0e3a88b5a924f7048c8c1e337bf"
+              "utf8_bytes": 2333,
+              "sha256": "f0cf31ad6eb1e6549163def1851603f4cd9b5f362fe5bf99291368b4065e1ef7"
             },
             "Python": {
               "characters": 83,
@@ -1281,7 +1281,7 @@
               "characters": 569,
               "nonblank_lines": 27,
               "utf8_bytes": 828,
-              "sha256": "180cda42922dda233dd9dcb2ccfc57c1404f02397b642b7a5c3356499dd2c0c8"
+              "sha256": "9f68903b24180a7c5c9a0ee63e1c6f80683ad28af1294a36326940e9b7e368aa"
             },
             "Python": {
               "characters": 213,
@@ -1309,10 +1309,10 @@
           ],
           "metrics": {
             "LMX": {
-              "characters": 299,
+              "characters": 295,
               "nonblank_lines": 15,
-              "utf8_bytes": 427,
-              "sha256": "1f7dd028c6f5a9f59eb4fbac416d2ef6b7cea5a97c021362fe9899e9029e5134"
+              "utf8_bytes": 423,
+              "sha256": "60f516a558bb6e2ae4552deaca7229ae4b25ca766e02f755dc657dae4c977bdf"
             },
             "Python": {
               "characters": 268,
@@ -1338,10 +1338,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 114,
+              "characters": 112,
               "nonblank_lines": 9,
-              "utf8_bytes": 182,
-              "sha256": "75a24463eb702522d1ba6c934aa88a8c24a1215d8b004c849c08e75caf15ea39"
+              "utf8_bytes": 180,
+              "sha256": "0a5b0ffdadbd3b7ed61eeba682574f58e041af5b16d5def05d6431c4ccc31334"
             },
             "Python": {
               "characters": 100,
@@ -1367,10 +1367,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 200,
+              "characters": 194,
               "nonblank_lines": 14,
-              "utf8_bytes": 294,
-              "sha256": "70450368b9bdd61f916d2f4e7bb3f823984ed74f95e6337c035efcaa9e568ca0"
+              "utf8_bytes": 288,
+              "sha256": "f4768b606a4a3feb9cc5d0c0d61995f6281c2d138761d64c8813b14d0b7adbc0"
             },
             "Python": {
               "characters": 295,
@@ -1390,9 +1390,9 @@
       "totals": {
         "scenario": {
           "LMX": {
-            "characters": 2797,
+            "characters": 2777,
             "nonblank_lines": 190,
-            "utf8_bytes": 4311
+            "utf8_bytes": 4291
           },
           "Python": {
             "characters": 3137,
@@ -1441,9 +1441,9 @@
         },
         "implementation": {
           "LMX": {
-            "characters": 2253,
+            "characters": 2245,
             "nonblank_lines": 99,
-            "utf8_bytes": 3374
+            "utf8_bytes": 3366
           },
           "Python": {
             "characters": 419,
@@ -1510,10 +1510,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 248,
+              "characters": 247,
               "nonblank_lines": 18,
-              "utf8_bytes": 413,
-              "sha256": "ce4490105071fab8a7479fbe14dfd1e07d41fec56c620868123d1bf6d95bb432"
+              "utf8_bytes": 412,
+              "sha256": "0f64969f2cc99b662b5c99d8ab97f3077501769499c2d56d99ff85ae64d87cfa"
             },
             "Java": {
               "characters": 372,
@@ -1568,10 +1568,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 393,
+              "characters": 390,
               "nonblank_lines": 22,
-              "utf8_bytes": 585,
-              "sha256": "da9049199924ca089c9634531e4b5f03b82589193fde836b4621a3ba0af53308"
+              "utf8_bytes": 582,
+              "sha256": "806211788a1f297edf2127a078145de4b001661a8551064f947c9c61768ceafe"
             },
             "Java": {
               "characters": 563,
@@ -1629,7 +1629,7 @@
               "characters": 171,
               "nonblank_lines": 11,
               "utf8_bytes": 265,
-              "sha256": "d45a68402eaa544a698db01e3adb0c07892c05b63d0dc4ae32583fd1bd23a9f1"
+              "sha256": "42b9c2893177f2bf76947af45032b1a51257a2dff9cab2509e997c4158200535"
             },
             "Java": {
               "characters": 291,
@@ -1655,10 +1655,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 199,
+              "characters": 197,
               "nonblank_lines": 12,
-              "utf8_bytes": 298,
-              "sha256": "78385f69fd5dcbbbc7e6909bbdc8f3757314c5a77e5cf4fc96dabc5b4c2b32c5"
+              "utf8_bytes": 296,
+              "sha256": "696c3fa804e97b93674045825da5a8e96395497789e4b0b44fbaf2d3ec1618f9"
             },
             "Java": {
               "characters": 319,
@@ -1713,10 +1713,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 252,
+              "characters": 251,
               "nonblank_lines": 14,
-              "utf8_bytes": 357,
-              "sha256": "4c1bca722081124d90c1a13d7f263bd703c1cc9cc0100a05ecd0705b40094bff"
+              "utf8_bytes": 356,
+              "sha256": "986357e91d9ebeea0840ccaafd59d29a197fdd942cc606f4de936053268245d2"
             },
             "Java": {
               "characters": 337,
@@ -1736,9 +1736,9 @@
       "totals": {
         "scenario": {
           "LMX": {
-            "characters": 2419,
+            "characters": 2412,
             "nonblank_lines": 162,
-            "utf8_bytes": 3876
+            "utf8_bytes": 3869
           },
           "Java": {
             "characters": 3422,
@@ -1861,7 +1861,7 @@
               "characters": 264,
               "nonblank_lines": 13,
               "utf8_bytes": 375,
-              "sha256": "a368b18343099d161f16d188fb881116f1e568470371b456f8b097a85e336aea"
+              "sha256": "1c9041434acff02992f6f132d3ad4ed817e7cb15482de2e1297a2955b845e16d"
             },
             "Go": {
               "characters": 112,
@@ -1890,10 +1890,10 @@
           ],
           "metrics": {
             "LMX": {
-              "characters": 717,
+              "characters": 715,
               "nonblank_lines": 36,
-              "utf8_bytes": 1108,
-              "sha256": "58e4b19f78a03121efffddf14fdabfc51da2f6c8e5331fc0fb9f7d979eccd4f5"
+              "utf8_bytes": 1106,
+              "sha256": "cdca193c027e8b2c5625839e11a28fb66babee5e87ddf33f21d5ae6d9756c507"
             },
             "Go": {
               "characters": 276,
@@ -1948,10 +1948,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 189,
+              "characters": 187,
               "nonblank_lines": 10,
-              "utf8_bytes": 277,
-              "sha256": "61eef87b7c9c7b71d69639899d39ba2a6bb4e982ce8dea11c8fefd5937b34f97"
+              "utf8_bytes": 275,
+              "sha256": "1cacd0a8d9b17a6a4041870da37f41f153bf1861e73b910fcae82a2b560d2b6b"
             },
             "Go": {
               "characters": 227,
@@ -2037,10 +2037,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 220,
+              "characters": 219,
               "nonblank_lines": 8,
-              "utf8_bytes": 280,
-              "sha256": "2cd55e1fe1a8378e6d2c3e74378897c851352364aa02280c3dc8fe7b276130f6"
+              "utf8_bytes": 279,
+              "sha256": "5697d6cf342a47117ee474861666f642bf41e0eb72f3193fe93323c55beac11c"
             },
             "Go": {
               "characters": 177,
@@ -2234,9 +2234,9 @@
       "totals": {
         "scenario": {
           "LMX": {
-            "characters": 1795,
+            "characters": 1793,
             "nonblank_lines": 150,
-            "utf8_bytes": 3069
+            "utf8_bytes": 3067
           },
           "Go": {
             "characters": 2047,
@@ -2268,9 +2268,9 @@
         },
         "shared_implementation_client": {
           "LMX": {
-            "characters": 484,
+            "characters": 483,
             "nonblank_lines": 21,
-            "utf8_bytes": 655
+            "utf8_bytes": 654
           },
           "Go": {
             "characters": 289,
@@ -2285,9 +2285,9 @@
         },
         "implementation": {
           "LMX": {
-            "characters": 717,
+            "characters": 715,
             "nonblank_lines": 36,
-            "utf8_bytes": 1108
+            "utf8_bytes": 1106
           },
           "Go": {
             "characters": 276,
@@ -2470,10 +2470,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 140,
+              "characters": 138,
               "nonblank_lines": 11,
-              "utf8_bytes": 217,
-              "sha256": "74f6ce0587bce895d7134f0f2dc34d726903895d255fac35f62f40e248f28aa1"
+              "utf8_bytes": 215,
+              "sha256": "789862d6036274311a41125eba007064f14543ae9a7656f80c7610b8d84c3ba8"
             },
             "Go": {
               "characters": 214,
@@ -2499,10 +2499,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 268,
+              "characters": 267,
               "nonblank_lines": 21,
-              "utf8_bytes": 451,
-              "sha256": "2ea827638b00cb005448be8b2110fff045364ad48f1b9f66749b85646b265235"
+              "utf8_bytes": 450,
+              "sha256": "a4cefc2487de56078cbd1cfe49d74b2c392817a24546640d247c3fc1946f3403"
             },
             "Go": {
               "characters": 256,
@@ -2560,7 +2560,7 @@
               "characters": 316,
               "nonblank_lines": 22,
               "utf8_bytes": 523,
-              "sha256": "d15e6d018737727a0f400bc94ad36ab013a2d230bba69abaf039c4f1441cecbe"
+              "sha256": "9f4930fc415215666ad5975bf15ea9fe4f9b212bcadfea282af8e663a3aa96e3"
             },
             "Go": {
               "characters": 517,
@@ -2644,10 +2644,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 907,
+              "characters": 901,
               "nonblank_lines": 52,
-              "utf8_bytes": 1398,
-              "sha256": "2c5577a9f6ae2163fd85d288d8461aa571b33d15c26033da0986a38d14681bc2"
+              "utf8_bytes": 1392,
+              "sha256": "b1ecc659ae014bb42e509999c2a041b768dcf065ef78ce42908a8dd888e9276a"
             },
             "Go": {
               "characters": 799,
@@ -2673,10 +2673,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 1072,
+              "characters": 1067,
               "nonblank_lines": 64,
-              "utf8_bytes": 1820,
-              "sha256": "fab111f51198260ba55bfe284fae917baab851a6f3788d51a75bdcec6a8ce3d3"
+              "utf8_bytes": 1815,
+              "sha256": "565ed87064d665edf0181199d50dd35dd56d3d96980fe0f5389d699de49388fd"
             },
             "Go": {
               "characters": 936,
@@ -2702,10 +2702,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 1482,
+              "characters": 1478,
               "nonblank_lines": 80,
-              "utf8_bytes": 2294,
-              "sha256": "ca93fc682a144d0b311562305360528821cb818ee045e320366ce459f65cd382"
+              "utf8_bytes": 2290,
+              "sha256": "2494d6cb1a76004207736297afe0a9eb7a463cd478553715e273cc8658bee698"
             },
             "Go": {
               "characters": 1233,
@@ -2731,10 +2731,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 837,
+              "characters": 832,
               "nonblank_lines": 49,
-              "utf8_bytes": 1326,
-              "sha256": "3c88ccadd4673edde0e6493ae94374a30204e0cfb976bbb020c483037883bfa8"
+              "utf8_bytes": 1321,
+              "sha256": "f6101b4ea0d5dcf079927366b4ec1fe248499e1c7deb8ddba61ef980e31a27ec"
             },
             "Go": {
               "characters": 1031,
@@ -2754,9 +2754,9 @@
       "totals": {
         "scenario": {
           "LMX": {
-            "characters": 6418,
+            "characters": 6395,
             "nonblank_lines": 420,
-            "utf8_bytes": 10485
+            "utf8_bytes": 10462
           },
           "Go": {
             "characters": 6651,
@@ -2903,10 +2903,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 253,
+              "characters": 252,
               "nonblank_lines": 19,
-              "utf8_bytes": 411,
-              "sha256": "02b0a99d22e953c2ee2bd1d6dbfafd8198c86e3508c0be14fbe51629180a3841"
+              "utf8_bytes": 410,
+              "sha256": "8fd6105c2f79672f6082ddcb057b76f9fcc6e22525b2f5aef88cfc5375b85b5c"
             },
             "Java": {
               "characters": 208,
@@ -3013,9 +3013,9 @@
       "totals": {
         "scenario": {
           "LMX": {
-            "characters": 796,
+            "characters": 795,
             "nonblank_lines": 66,
-            "utf8_bytes": 1322
+            "utf8_bytes": 1321
           },
           "Java": {
             "characters": 1445,
@@ -3223,7 +3223,7 @@
               "characters": 211,
               "nonblank_lines": 17,
               "utf8_bytes": 336,
-              "sha256": "90574eeefc424297ee1a1b56da6286a2883195a3d403f067458aeda5d8961d6c"
+              "sha256": "ea3e35a935ffd10208fb5f1074fc3b4bdd9139be022fecbdee00aaf9e0bc8a24"
             },
             "Java": {
               "characters": 155,
@@ -3281,7 +3281,7 @@
               "characters": 178,
               "nonblank_lines": 13,
               "utf8_bytes": 255,
-              "sha256": "c4743d80c097e0664d211c3a1afe6943bc738698e481bd48193eaa88ecacda7b"
+              "sha256": "4373bd3c98ab846b138474d6d489dd00918d51631867dce01e8245e1f3f39331"
             },
             "Java": {
               "characters": 238,
@@ -3548,7 +3548,7 @@
               "characters": 389,
               "nonblank_lines": 26,
               "utf8_bytes": 593,
-              "sha256": "4847886cea861294a8d8af768b8362102472efbe971f6d915c57ca7b6450069f"
+              "sha256": "282bc5c867aa94c03d19f24f991427c6128df0e524b106d75cb532839c633262"
             },
             "Haskell": {
               "characters": 271,
@@ -3580,7 +3580,7 @@
               "characters": 357,
               "nonblank_lines": 26,
               "utf8_bytes": 609,
-              "sha256": "650bab7e9776524fc5f90420708c2a83af119fdd62702818e04bf48418f89bd3"
+              "sha256": "683b84af9fe9266da660b23299c49e0666ea75a6edff02db48b5f18cec9f2e10"
             },
             "Haskell": {
               "characters": 307,
@@ -3617,7 +3617,7 @@
                 "characters_with_whitespace": 609,
                 "nonblank_lines": 26,
                 "utf8_bytes": 609,
-                "sha256": "650bab7e9776524fc5f90420708c2a83af119fdd62702818e04bf48418f89bd3"
+                "sha256": "683b84af9fe9266da660b23299c49e0666ea75a6edff02db48b5f18cec9f2e10"
               }
             }
           },
@@ -3627,7 +3627,7 @@
           ],
           "lmx_legacy_role": "compatibility_mirror_not_separate_comparison",
           "style_relation": "distinct",
-          "style_note": "Договор клиента — parity конечного неотрицательного n: 0→1, 1→0, 100001→0. Процедурный цикл хранит состояние; функциональный вариант показывает настоящий trampoline и два шага с общим телом. Полная общая реализация trampoline остаётся отдельно в092. Общий шаг Trampoline\\lib\\f получает x, n и next явно: evenStep и oddStep вызывают lib\\f(1; n; @oddStep) и lib\\f(0; n; @evenStep). Тело алгоритма по-прежнему одно."
+          "style_note": "Договор клиента — parity конечного неотрицательного n: 0→1, 1→0, 100001→0. Процедурный цикл хранит состояние; функциональный вариант показывает настоящий trampoline и два шага с общим телом. Полная общая реализация trampoline остаётся отдельно в092. Общий шаг Trampoline\\lib\\f получает x, n и next явно: evenStep и oddStep вызывают lib\\f(1, n, @oddStep) и lib\\f(0, n, @evenStep). Тело алгоритма по-прежнему одно."
         },
         {
           "id": 92,
@@ -3641,10 +3641,10 @@
           ],
           "metrics": {
             "LMX": {
-              "characters": 560,
+              "characters": 559,
               "nonblank_lines": 33,
-              "utf8_bytes": 855,
-              "sha256": "04961ba59a79c71971a966d60e51c8d747c72af04f16a7a66844befdbbf171f8"
+              "utf8_bytes": 854,
+              "sha256": "38d8bd79a60898bc3f10aad0d587b6ea5d3a4d140a596f49ef1f25a82e50018d"
             },
             "Haskell": {
               "characters": 198,
@@ -3672,10 +3672,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 625,
+              "characters": 623,
               "nonblank_lines": 47,
-              "utf8_bytes": 1146,
-              "sha256": "0d771080ced6c2ac980bcda3c2d148af4f32a7125e97642157975a7b5b476ba6"
+              "utf8_bytes": 1144,
+              "sha256": "b4a51f0b0fca945c344e19d7ed4edf5febbd84e51186f0c01413a72b025ed5cf"
             },
             "Haskell": {
               "characters": 642,
@@ -3696,11 +3696,11 @@
               "contract_id": "functional/084",
               "runtime_execution": "NOT_RUN",
               "metrics": {
-                "characters": 747,
-                "characters_with_whitespace": 1324,
+                "characters": 745,
+                "characters_with_whitespace": 1322,
                 "nonblank_lines": 56,
-                "utf8_bytes": 1324,
-                "sha256": "5f94d1bf2063e3f591e35febcd3068fea8b77941be66fb82c2295bcb0ebc570b"
+                "utf8_bytes": 1322,
+                "sha256": "cfb2d78aa11d2f66534d15abf36d478e24ce9d30c8a69a0c2ff0ad764d19bcf3"
               }
             },
             "functional": {
@@ -3708,11 +3708,11 @@
               "contract_id": "functional/084",
               "runtime_execution": "NOT_RUN",
               "metrics": {
-                "characters": 625,
-                "characters_with_whitespace": 1146,
+                "characters": 623,
+                "characters_with_whitespace": 1144,
                 "nonblank_lines": 47,
-                "utf8_bytes": 1146,
-                "sha256": "0d771080ced6c2ac980bcda3c2d148af4f32a7125e97642157975a7b5b476ba6"
+                "utf8_bytes": 1144,
+                "sha256": "b4a51f0b0fca945c344e19d7ed4edf5febbd84e51186f0c01413a72b025ed5cf"
               }
             }
           },
@@ -3722,7 +3722,7 @@
           ],
           "lmx_legacy_role": "compatibility_mirror_not_separate_comparison",
           "style_relation": "distinct",
-          "style_note": "Процедурный вариант содержит весь Around и использует finally/catch с исходным ResourceFailure. Функциональный вызывает общий bracket; его закрытый набор callback-ошибок обрабатывается без сравнения имени. Порядок acquire/action/release и журналы одинаковы. Общие Trace\\lib\\eval и Trace\\lib\\code имеют явные входы x и failureMode: acquire вызывает lib\\code(1; 2), action — lib\\code(2; 1), release — lib\\eval(3). code передаёт x в eval(x), а обновление журнала явно читает и пишет Trace\\events. Договор отказов и освобождение ресурса сохранены."
+          "style_note": "Процедурный вариант содержит весь Around и использует finally/catch с исходным ResourceFailure. Функциональный вызывает общий bracket; его закрытый набор callback-ошибок обрабатывается без сравнения имени. Порядок acquire/action/release и журналы одинаковы. Общие Trace\\lib\\eval и Trace\\lib\\code имеют явные входы x и failureMode: acquire вызывает lib\\code(1 2), action — lib\\code(2 1), release — lib\\eval(3). code передаёт x в eval(x), а обновление журнала явно читает и пишет Trace\\events. Договор отказов и освобождение ресурса сохранены."
         },
         {
           "id": 98,
@@ -3736,10 +3736,10 @@
           ],
           "metrics": {
             "LMX": {
-              "characters": 404,
+              "characters": 401,
               "nonblank_lines": 18,
-              "utf8_bytes": 563,
-              "sha256": "da47de8297b35ee33dacdc5b78131e96ec696d9966e49282bc0f2b17111756b9"
+              "utf8_bytes": 560,
+              "sha256": "4358e1157cd379ff1da5aca4d8f93ab7bc03274b521976994aad14d2bd69ab6d"
             },
             "Haskell": {
               "characters": 390,
@@ -3791,11 +3791,11 @@
               "contract_id": "functional/085",
               "runtime_execution": "NOT_RUN",
               "metrics": {
-                "characters": 502,
-                "characters_with_whitespace": 749,
+                "characters": 501,
+                "characters_with_whitespace": 748,
                 "nonblank_lines": 31,
-                "utf8_bytes": 749,
-                "sha256": "7eaacb8a7d1f065ae5e9bf6ed1c9246da256aac955f40cde8fe466ce812ac99b"
+                "utf8_bytes": 748,
+                "sha256": "84d9b8a30f6c0e9750a9f841c6e242a6827c5b4ea7874937b843782db37c11fa"
               }
             },
             "functional": {
@@ -3832,10 +3832,10 @@
           ],
           "metrics": {
             "LMX": {
-              "characters": 500,
+              "characters": 497,
               "nonblank_lines": 18,
-              "utf8_bytes": 682,
-              "sha256": "06219f1c32ad86a0cdcf20af6bdaf4c3a01aa553dff94c1539e000c93ba8530f"
+              "utf8_bytes": 679,
+              "sha256": "998c29bdd3ff06f860085acd9e469aeb27ee37591ef31e4ada45517ce163641d"
             },
             "Haskell": {
               "characters": 699,
@@ -3872,9 +3872,9 @@
         },
         "usage": {
           "LMX": {
-            "characters": 1372,
+            "characters": 1370,
             "nonblank_lines": 97,
-            "utf8_bytes": 2343
+            "utf8_bytes": 2341
           },
           "Haskell": {
             "characters": 1205,
@@ -3906,9 +3906,9 @@
         },
         "implementation": {
           "LMX": {
-            "characters": 1853,
+            "characters": 1846,
             "nonblank_lines": 95,
-            "utf8_bytes": 2693
+            "utf8_bytes": 2686
           },
           "Haskell": {
             "characters": 1558,
@@ -3942,14 +3942,14 @@
         },
         "usage": {
           "procedural": {
-            "characters": 1522,
+            "characters": 1519,
             "nonblank_lines": 111,
-            "utf8_bytes": 2596
+            "utf8_bytes": 2593
           },
           "functional": {
-            "characters": 1372,
+            "characters": 1370,
             "nonblank_lines": 97,
-            "utf8_bytes": 2343
+            "utf8_bytes": 2341
           }
         },
         "shared_implementation_client": {
@@ -3999,10 +3999,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 820,
+              "characters": 810,
               "nonblank_lines": 35,
-              "utf8_bytes": 1156,
-              "sha256": "2c936c3f1c56dfa79cd7f87dd8f04a3bc14fea16236709ac6670a7a4ea420919"
+              "utf8_bytes": 1146,
+              "sha256": "c6c19241593dde2c8e3de298ec651449b169baf1a9194ce191d476c2f466c0b0"
             },
             "Python": {
               "characters": 182,
@@ -4025,7 +4025,7 @@
               "closure_sources": [
                 "../LMX_Fn_Receivers/src/lowerBound.lmx"
               ],
-              "entry": "FxLowerBound\\lowerBound(items; needleRecord; less)",
+              "entry": "FxLowerBound\\lowerBound(items needleRecord less)",
               "metrics_status": "CURRENT_FULL_SOURCE",
               "p0_status": "NOT_RUN",
               "runtime_status": "NOT_RUN",
@@ -4038,11 +4038,11 @@
               "source_file_is_fragment": false,
               "runtime_execution": "NOT_RUN",
               "metrics": {
-                "characters": 508,
-                "characters_with_whitespace": 795,
+                "characters": 506,
+                "characters_with_whitespace": 793,
                 "nonblank_lines": 25,
-                "utf8_bytes": 795,
-                "sha256": "ea3073392078492aa0d258b704cead93968a1a44a5eb60690a52d1c6ad374a1b"
+                "utf8_bytes": 793,
+                "sha256": "1a5da7df1036161fe3a8ababad1db0359c16998ca363a8e7a46b6a17fdfe485f"
               }
             },
             "functional": {
@@ -4052,24 +4052,24 @@
               "closure_sources": [
                 "examples/lmx/100_lower_bound.lm3"
               ],
-              "entry": "LowerBound\\run(items; needleRecord; less)",
+              "entry": "LowerBound\\run(items needleRecord less)",
               "metrics_status": "CURRENT_FULL_SOURCE",
               "p0_status": "NOT_RUN",
               "runtime_status": "NOT_RUN",
               "source_file": "examples/lmx/100_lower_bound.lm3",
               "entry_source_file": "examples/lmx/100_lower_bound.lm3",
-              "fragment_code": "LowerBoundStep:\n    @: items\n    @: needle\n    @: less\n    int: low\n    int: high\n    return: int\n    search:\n        throws: copy(@FxSeqRead\\read\\throws) copy(@FxApply\\apply\\throws) copy(@FxSeqPredicate\\truth\\throws)\n        int: begin low\n        int: finish high\n        if: begin >= finish\n            return: begin\n        @: sourceItems items\n        @: searchKey needle\n        @: comparator less\n        int: middle begin + (finish - begin) / 2\n        @: item FxSeqRead\\read(sourceItems; middle)\n        @: flag FxApply\\apply(comparator; FxTwo\\make(item; searchKey))\n        if: FxSeqPredicate\\truth(flag) != 0\n            return: search(sourceItems; searchKey; comparator; middle + 1; finish)\n        return: search(sourceItems; searchKey; comparator; begin; middle)\n\nLowerBound:\n    @: items\n    @: needle\n    @: less\n    return: int\n    run:\n        throws: copy(@FxSeqInfo\\get\\throws) copy(@LowerBoundStep\\search\\throws)\n        @: sourceItems items\n        FxSeqInfo\\get(sourceItems)\n        int: count length(sourceItems)\n        if: count = 0\n            return: 0\n        return: LowerBoundStep\\search(sourceItems; needle; less; 0; count)\n",
+              "fragment_code": "LowerBoundStep:\n    @: items\n    @: needle\n    @: less\n    int: low\n    int: high\n    return: int\n    search:\n        throws: copy(@FxSeqRead\\read\\throws) copy(@FxApply\\apply\\throws) copy(@FxSeqPredicate\\truth\\throws)\n        int: begin low\n        int: finish high\n        if: begin >= finish\n            return: begin\n        @: sourceItems items\n        @: searchKey needle\n        @: comparator less\n        int: middle begin + (finish - begin) / 2\n        @: item FxSeqRead\\read(sourceItems middle)\n        @: flag FxApply\\apply(comparator, FxTwo\\make(item searchKey))\n        if: FxSeqPredicate\\truth(flag) != 0\n            return: search(sourceItems, searchKey, comparator, middle + 1, finish)\n        return: search(sourceItems searchKey comparator begin middle)\n\nLowerBound:\n    @: items\n    @: needle\n    @: less\n    return: int\n    run:\n        throws: copy(@FxSeqInfo\\get\\throws) copy(@LowerBoundStep\\search\\throws)\n        @: sourceItems items\n        FxSeqInfo\\get(sourceItems)\n        int: count length(sourceItems)\n        if: count = 0\n            return: 0\n        return: LowerBoundStep\\search(sourceItems needle less 0 count)\n",
               "source_files": [
                 "examples/lmx/100_lower_bound.lm3"
               ],
               "source_file_is_fragment": false,
               "runtime_execution": "NOT_RUN",
               "metrics": {
-                "characters": 820,
-                "characters_with_whitespace": 1156,
+                "characters": 810,
+                "characters_with_whitespace": 1146,
                 "nonblank_lines": 35,
-                "utf8_bytes": 1156,
-                "sha256": "2c936c3f1c56dfa79cd7f87dd8f04a3bc14fea16236709ac6670a7a4ea420919"
+                "utf8_bytes": 1146,
+                "sha256": "c6c19241593dde2c8e3de298ec651449b169baf1a9194ce191d476c2f466c0b0"
               }
             }
           },
@@ -4091,10 +4091,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 1413,
+              "characters": 1411,
               "nonblank_lines": 65,
-              "utf8_bytes": 1985,
-              "sha256": "b6792b5ba93ddd77acc552b8ae60544f6d30cde07963853607edab61cf1e4112"
+              "utf8_bytes": 1983,
+              "sha256": "da705514c9e1147920960be22dca5b9b2bf02d451a24ce2b4c693caec55b2a7e"
             },
             "Python": {
               "characters": 293,
@@ -4121,13 +4121,13 @@
                 "examples/lmx/common/101_breadth_first_search.lm3",
                 "examples/lmx/procedural/101_breadth_first_search.lm3"
               ],
-              "entry": "BreadthFirst\\run(graph; start; BfsProcedural\\run)",
+              "entry": "BreadthFirst\\run(graph start BfsProcedural\\run)",
               "metrics_status": "CURRENT_FULL_SOURCE",
               "p0_status": "NOT_RUN",
               "runtime_status": "NOT_RUN",
               "source_file": "examples/lmx/procedural/101_breadth_first_search.lm3",
               "entry_source_file": "examples/lmx/procedural/101_breadth_first_search.lm3",
-              "fragment_code": "BfsProcedural:\n    @: state\n    return: int\n    run:\n        throws: copy(@BfsDiscover\\run\\throws)\n        while: state\\head < state\\tail\n            int: vertex state\\queue[state\\head]\n            state\\head += 1\n            state\\nextDistance := state\\distance[vertex] + 1\n            @: row state\\graph[vertex]\n            int: i 0\n            while: i < length(row)\n                state\\tail := BfsDiscover\\run(state; state\\tail; row[i])\n                i += 1\n        ---\n        return: 0\n",
+              "fragment_code": "BfsProcedural:\n    @: state\n    return: int\n    run:\n        throws: copy(@BfsDiscover\\run\\throws)\n        while: state\\head < state\\tail\n            int: vertex state\\queue[state\\head]\n            state\\head += 1\n            state\\nextDistance := state\\distance[vertex] + 1\n            @: row state\\graph[vertex]\n            int: i 0\n            while: i < length(row)\n                state\\tail := BfsDiscover\\run(state, state\\tail, row[i])\n                i += 1\n        ---\n        return: 0\n",
               "source_files": [
                 "examples/lmx/common/array.lm3",
                 "examples/lmx/common/101_breadth_first_search.lm3",
@@ -4136,11 +4136,11 @@
               "source_file_is_fragment": true,
               "runtime_execution": "NOT_RUN",
               "metrics": {
-                "characters": 1259,
-                "characters_with_whitespace": 1856,
+                "characters": 1257,
+                "characters_with_whitespace": 1854,
                 "nonblank_lines": 62,
-                "utf8_bytes": 1856,
-                "sha256": "f83a25b42ec120f76d944aeb49b11c7412afd1dc6de19c60431216d2ada44521"
+                "utf8_bytes": 1854,
+                "sha256": "eee98532de6ab4cc721594fc2168910cd2cd44d72b672bdd27982e8e09637430"
               }
             },
             "functional": {
@@ -4154,13 +4154,13 @@
                 "examples/lmx/common/101_breadth_first_search.lm3",
                 "examples/lmx/101_breadth_first_search.lm3"
               ],
-              "entry": "BreadthFirst\\run(graph; start; BfsFunctional\\run)",
+              "entry": "BreadthFirst\\run(graph start BfsFunctional\\run)",
               "metrics_status": "CURRENT_FULL_SOURCE",
               "p0_status": "NOT_RUN",
               "runtime_status": "NOT_RUN",
               "source_file": "examples/lmx/101_breadth_first_search.lm3",
               "entry_source_file": "examples/lmx/101_breadth_first_search.lm3",
-              "fragment_code": "BfsVisit:\n    @: state\n    return: int\n    next:\n        throws: copy(@foldl\\throws) copy(@partial\\throws) Stop ReceiverIndex\n        if: state\\head = state\\tail\n            throw: Stop()\n        int: vertex state\\queue[state\\head]\n        state\\head += 1\n        state\\nextDistance := state\\distance[vertex] + 1\n        state\\tail := \\foldl(state\\graph[vertex]; (state\\tail record); partial(@BfsDiscover\\run; (state)))\n        return: vertex\n\nBfsFunctional:\n    @: state\n    return: int\n    run:\n        throws: copy(@collect\\throws) copy(@partial\\throws)\n        collect(partial(@BfsVisit\\next; (state)))\n        return: 0\n",
+              "fragment_code": "BfsVisit:\n    @: state\n    return: int\n    next:\n        throws: copy(@foldl\\throws) copy(@partial\\throws) Stop ReceiverIndex\n        if: state\\head = state\\tail\n            throw: Stop()\n        int: vertex state\\queue[state\\head]\n        state\\head += 1\n        state\\nextDistance := state\\distance[vertex] + 1\n        state\\tail := \\foldl(state\\graph[vertex], (state\\tail record), partial(@BfsDiscover\\run, (state)))\n        return: vertex\n\nBfsFunctional:\n    @: state\n    return: int\n    run:\n        throws: copy(@collect\\throws) copy(@partial\\throws)\n        collect(partial(@BfsVisit\\next, (state)))\n        return: 0\n",
               "source_files": [
                 "examples/lmx/common/array.lm3",
                 "examples/lmx/common/101_breadth_first_search.lm3",
@@ -4169,11 +4169,11 @@
               "source_file_is_fragment": true,
               "runtime_execution": "NOT_RUN",
               "metrics": {
-                "characters": 1413,
-                "characters_with_whitespace": 1985,
+                "characters": 1411,
+                "characters_with_whitespace": 1983,
                 "nonblank_lines": 65,
-                "utf8_bytes": 1985,
-                "sha256": "b6792b5ba93ddd77acc552b8ae60544f6d30cde07963853607edab61cf1e4112"
+                "utf8_bytes": 1983,
+                "sha256": "da705514c9e1147920960be22dca5b9b2bf02d451a24ce2b4c693caec55b2a7e"
               }
             }
           },
@@ -4195,10 +4195,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 1829,
+              "characters": 1826,
               "nonblank_lines": 89,
-              "utf8_bytes": 2580,
-              "sha256": "58b6219a98ad7cd6a097bbfa01c41f868d0cb129e28f7229d5a4180db3946bef"
+              "utf8_bytes": 2577,
+              "sha256": "129834925e1550b52e5339a258bfd1919cc8dd28c1c2f51bb30497a59491bc6f"
             },
             "Python": {
               "characters": 333,
@@ -4225,13 +4225,13 @@
                 "examples/lmx/common/102_topological_sort.lm3",
                 "examples/lmx/procedural/102_topological_sort.lm3"
               ],
-              "entry": "Topological\\run(graph; TopoProcedural\\run)",
+              "entry": "Topological\\run(graph TopoProcedural\\run)",
               "metrics_status": "CURRENT_FULL_SOURCE",
               "p0_status": "NOT_RUN",
               "runtime_status": "NOT_RUN",
               "source_file": "examples/lmx/procedural/102_topological_sort.lm3",
               "entry_source_file": "examples/lmx/procedural/102_topological_sort.lm3",
-              "fragment_code": "TopoProcedural:\n    @: state\n    return: int\n    run:\n        throws: copy(@TopoCount\\run\\throws) copy(@TopoEnqueue\\run\\throws) copy(@TopoRemove\\run\\throws)\n        int: i 0\n        while: i < state\\n\n            @: row state\\graph[i]\n            int: j 0\n            while: j < length(row)\n                TopoCount\\run(state; 0; row[j])\n                j += 1\n            i += 1\n        i := 0\n        while: i < state\\n\n            TopoEnqueue\\run(state; i)\n            i += 1\n        while: state\\head < state\\tail\n            @: row state\\graph[state\\queue[state\\head]]\n            state\\head += 1\n            int: j 0\n            while: j < length(row)\n                state\\tail := TopoRemove\\run(state; state\\tail; row[j])\n                j += 1\n        ---\n        return: 0\n",
+              "fragment_code": "TopoProcedural:\n    @: state\n    return: int\n    run:\n        throws: copy(@TopoCount\\run\\throws) copy(@TopoEnqueue\\run\\throws) copy(@TopoRemove\\run\\throws)\n        int: i 0\n        while: i < state\\n\n            @: row state\\graph[i]\n            int: j 0\n            while: j < length(row)\n                TopoCount\\run(state, 0, row[j])\n                j += 1\n            i += 1\n        i := 0\n        while: i < state\\n\n            TopoEnqueue\\run(state i)\n            i += 1\n        while: state\\head < state\\tail\n            @: row state\\graph[state\\queue[state\\head]]\n            state\\head += 1\n            int: j 0\n            while: j < length(row)\n                state\\tail := TopoRemove\\run(state, state\\tail, row[j])\n                j += 1\n        ---\n        return: 0\n",
               "source_files": [
                 "examples/lmx/common/array.lm3",
                 "examples/lmx/common/102_topological_sort.lm3",
@@ -4240,11 +4240,11 @@
               "source_file_is_fragment": true,
               "runtime_execution": "NOT_RUN",
               "metrics": {
-                "characters": 1579,
-                "characters_with_whitespace": 2437,
+                "characters": 1576,
+                "characters_with_whitespace": 2434,
                 "nonblank_lines": 88,
-                "utf8_bytes": 2437,
-                "sha256": "84ad64d205f242c8b6691bdf50668f7cc27e4fdfc41533dfb58c1b9f7e0d5405"
+                "utf8_bytes": 2434,
+                "sha256": "a03469d6172ca690bab811fa217f8e4088a4eda973a975085651b32d46d1450c"
               }
             },
             "functional": {
@@ -4258,13 +4258,13 @@
                 "examples/lmx/common/102_topological_sort.lm3",
                 "examples/lmx/102_topological_sort.lm3"
               ],
-              "entry": "Topological\\run(graph; TopoFunctional\\run)",
+              "entry": "Topological\\run(graph TopoFunctional\\run)",
               "metrics_status": "CURRENT_FULL_SOURCE",
               "p0_status": "NOT_RUN",
               "runtime_status": "NOT_RUN",
               "source_file": "examples/lmx/102_topological_sort.lm3",
               "entry_source_file": "examples/lmx/102_topological_sort.lm3",
-              "fragment_code": "TopoRow:\n    @: state\n    @: row\n    return: int\n    count:\n        throws: copy(@foldl\\throws) copy(@partial\\throws)\n        return: \\foldl(row; (0 record); partial(@TopoCount\\run; (state)))\n\nTopoVisit:\n    @: state\n    return: int\n    next:\n        throws: copy(@foldl\\throws) copy(@partial\\throws) Stop ReceiverIndex\n        if: state\\head = state\\tail\n            throw: Stop()\n        int: vertex state\\queue[state\\head]\n        state\\head += 1\n        state\\tail := \\foldl(state\\graph[vertex]; (state\\tail record); partial(@TopoRemove\\run; (state)))\n        return: vertex\n\nTopoFunctional:\n    @: state\n    return: int\n    run:\n        throws: copy(@map\\throws) copy(@range\\throws) copy(@collect\\throws) copy(@partial\\throws)\n        map(state\\graph; partial(@TopoRow\\count; (state)))\n        map(range(0; state\\n); partial(@TopoEnqueue\\run; (state)))\n        collect(partial(@TopoVisit\\next; (state)))\n        return: 0\n",
+              "fragment_code": "TopoRow:\n    @: state\n    @: row\n    return: int\n    count:\n        throws: copy(@foldl\\throws) copy(@partial\\throws)\n        return: \\foldl(row, (0 record), partial(@TopoCount\\run, (state)))\n\nTopoVisit:\n    @: state\n    return: int\n    next:\n        throws: copy(@foldl\\throws) copy(@partial\\throws) Stop ReceiverIndex\n        if: state\\head = state\\tail\n            throw: Stop()\n        int: vertex state\\queue[state\\head]\n        state\\head += 1\n        state\\tail := \\foldl(state\\graph[vertex], (state\\tail record), partial(@TopoRemove\\run, (state)))\n        return: vertex\n\nTopoFunctional:\n    @: state\n    return: int\n    run:\n        throws: copy(@map\\throws) copy(@range\\throws) copy(@collect\\throws) copy(@partial\\throws)\n        map(state\\graph, partial(@TopoRow\\count, (state)))\n        map(range(0 state\\n), partial(@TopoEnqueue\\run, (state)))\n        collect(partial(@TopoVisit\\next, (state)))\n        return: 0\n",
               "source_files": [
                 "examples/lmx/common/array.lm3",
                 "examples/lmx/common/102_topological_sort.lm3",
@@ -4273,11 +4273,11 @@
               "source_file_is_fragment": true,
               "runtime_execution": "NOT_RUN",
               "metrics": {
-                "characters": 1829,
-                "characters_with_whitespace": 2580,
+                "characters": 1826,
+                "characters_with_whitespace": 2577,
                 "nonblank_lines": 89,
-                "utf8_bytes": 2580,
-                "sha256": "58b6219a98ad7cd6a097bbfa01c41f868d0cb129e28f7229d5a4180db3946bef"
+                "utf8_bytes": 2577,
+                "sha256": "129834925e1550b52e5339a258bfd1919cc8dd28c1c2f51bb30497a59491bc6f"
               }
             }
           },
@@ -4299,10 +4299,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 1678,
+              "characters": 1674,
               "nonblank_lines": 82,
-              "utf8_bytes": 2372,
-              "sha256": "3516a83c18c74908a6f49540c25a9c378398c6d040a7bf7af2dd8ae4e53384eb"
+              "utf8_bytes": 2368,
+              "sha256": "2f1576be7cacdb697bd6744436722b92fdda405d421bbc87e8ae8655421d6ff8"
             },
             "C++": {
               "characters": 578,
@@ -4329,13 +4329,13 @@
                 "examples/lmx/common/103_union_find.lm3",
                 "examples/lmx/procedural/103_union_find.lm3"
               ],
-              "entry": "UnionFind\\run(n; pairs; DsuProcedural\\run)",
+              "entry": "UnionFind\\run(n pairs DsuProcedural\\run)",
               "metrics_status": "CURRENT_FULL_SOURCE",
               "p0_status": "NOT_RUN",
               "runtime_status": "NOT_RUN",
               "source_file": "examples/lmx/procedural/103_union_find.lm3",
               "entry_source_file": "examples/lmx/procedural/103_union_find.lm3",
-              "fragment_code": "DsuProcedural:\n    @: state\n    return: int\n    run:\n        throws: copy(@DsuInitialize\\run\\throws) copy(@DsuJoin\\run\\throws) copy(@DsuEmit\\run\\throws)\n        int: vertex 0\n        while: vertex < state\\n\n            DsuInitialize\\run(state; vertex)\n            vertex += 1\n        int: count state\\n\n        int: i 0\n        while: i < length(state\\pairs)\n            count := DsuJoin\\run(state; count; state\\pairs[i])\n            i += 1\n        vertex := 0\n        while: vertex < state\\n\n            DsuEmit\\run(state; vertex)\n            vertex += 1\n        return: count\n",
+              "fragment_code": "DsuProcedural:\n    @: state\n    return: int\n    run:\n        throws: copy(@DsuInitialize\\run\\throws) copy(@DsuJoin\\run\\throws) copy(@DsuEmit\\run\\throws)\n        int: vertex 0\n        while: vertex < state\\n\n            DsuInitialize\\run(state vertex)\n            vertex += 1\n        int: count state\\n\n        int: i 0\n        while: i < length(state\\pairs)\n            count := DsuJoin\\run(state, count, state\\pairs[i])\n            i += 1\n        vertex := 0\n        while: vertex < state\\n\n            DsuEmit\\run(state vertex)\n            vertex += 1\n        return: count\n",
               "source_files": [
                 "examples/lmx/common/array.lm3",
                 "examples/lmx/common/103_union_find.lm3",
@@ -4344,11 +4344,11 @@
               "source_file_is_fragment": true,
               "runtime_execution": "NOT_RUN",
               "metrics": {
-                "characters": 1724,
-                "characters_with_whitespace": 2538,
+                "characters": 1719,
+                "characters_with_whitespace": 2533,
                 "nonblank_lines": 91,
-                "utf8_bytes": 2538,
-                "sha256": "4b35e42860d76f4440b35d092166064578179020dc5a3411bc35f90f83af035a"
+                "utf8_bytes": 2533,
+                "sha256": "c593579e4ff1ba772006114baf24a832ea14174b5d01bab0894784a61b44b0ea"
               }
             },
             "functional": {
@@ -4362,13 +4362,13 @@
                 "examples/lmx/common/103_union_find.lm3",
                 "examples/lmx/103_union_find.lm3"
               ],
-              "entry": "UnionFind\\run(n; pairs; DsuFunctional\\run)",
+              "entry": "UnionFind\\run(n pairs DsuFunctional\\run)",
               "metrics_status": "CURRENT_FULL_SOURCE",
               "p0_status": "NOT_RUN",
               "runtime_status": "NOT_RUN",
               "source_file": "examples/lmx/103_union_find.lm3",
               "entry_source_file": "examples/lmx/103_union_find.lm3",
-              "fragment_code": "DsuFunctional:\n    @: state\n    return: int\n    run:\n        throws: copy(@range\\throws) copy(@map\\throws) copy(@foldl\\throws) copy(@partial\\throws)\n        @: vertices range(0; state\\n)\n        map(vertices; partial(@DsuInitialize\\run; (state)))\n        int: count \\foldl(state\\pairs; (state\\n record); partial(@DsuJoin\\run; (state)))\n        map(vertices; partial(@DsuEmit\\run; (state)))\n        return: count\n",
+              "fragment_code": "DsuFunctional:\n    @: state\n    return: int\n    run:\n        throws: copy(@range\\throws) copy(@map\\throws) copy(@foldl\\throws) copy(@partial\\throws)\n        @: vertices range(0 state\\n)\n        map(vertices, partial(@DsuInitialize\\run, (state)))\n        int: count \\foldl(state\\pairs, (state\\n record), partial(@DsuJoin\\run, (state)))\n        map(vertices, partial(@DsuEmit\\run, (state)))\n        return: count\n",
               "source_files": [
                 "examples/lmx/common/array.lm3",
                 "examples/lmx/common/103_union_find.lm3",
@@ -4377,11 +4377,11 @@
               "source_file_is_fragment": true,
               "runtime_execution": "NOT_RUN",
               "metrics": {
-                "characters": 1678,
-                "characters_with_whitespace": 2372,
+                "characters": 1674,
+                "characters_with_whitespace": 2368,
                 "nonblank_lines": 82,
-                "utf8_bytes": 2372,
-                "sha256": "3516a83c18c74908a6f49540c25a9c378398c6d040a7bf7af2dd8ae4e53384eb"
+                "utf8_bytes": 2368,
+                "sha256": "2f1576be7cacdb697bd6744436722b92fdda405d421bbc87e8ae8655421d6ff8"
               }
             }
           },
@@ -4403,10 +4403,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 1530,
+              "characters": 1525,
               "nonblank_lines": 70,
-              "utf8_bytes": 2168,
-              "sha256": "3e90f68f92bd8adedf156c3bb82905e4a67ca8c07608bf1495e6a8ee301a472e"
+              "utf8_bytes": 2163,
+              "sha256": "d401787cdc4b90e919daf5a100c28e6da8c1a0580371497a5204e64f9337b447"
             },
             "Python": {
               "characters": 296,
@@ -4432,13 +4432,13 @@
                 "examples/lmx/common/104_edit_distance.lm3",
                 "examples/lmx/procedural/104_edit_distance.lm3"
               ],
-              "entry": "EditDistance\\run(left; right; same)",
+              "entry": "EditDistance\\run(left right same)",
               "metrics_status": "CURRENT_FULL_SOURCE",
               "p0_status": "NOT_RUN",
               "runtime_status": "NOT_RUN",
               "source_file": "examples/lmx/procedural/104_edit_distance.lm3",
               "entry_source_file": "examples/lmx/procedural/104_edit_distance.lm3",
-              "fragment_code": "EditDistance:\n    @: left\n    @: right\n    @: same\n    return: int\n    run:\n        throws: copy(@FxSeqAllocate\\make\\throws) copy(@EditCell\\value\\throws)\n        @: state EditPrepare\\make(left; right; same)\n        int: m length(right)\n        state\\previous := FxSeqAllocate\\make([]int; m + 1)\n        int: j 0\n        while: j <= m\n            state\\previous[j] := j\n            j += 1\n        state\\i := 1\n        while: state\\i <= length(left)\n            state\\current := FxSeqAllocate\\make([]int; m + 1)\n            state\\current[0] := state\\i\n            j := 1\n            while: j <= m\n                state\\current[j] := EditCell\\value(state; state\\current[j - 1]; j)\n                j += 1\n            state\\previous := state\\current\n            state\\i += 1\n        return: state\\previous[m]\n",
+              "fragment_code": "EditDistance:\n    @: left\n    @: right\n    @: same\n    return: int\n    run:\n        throws: copy(@FxSeqAllocate\\make\\throws) copy(@EditCell\\value\\throws)\n        @: state EditPrepare\\make(left right same)\n        int: m length(right)\n        state\\previous := FxSeqAllocate\\make([]int, m + 1)\n        int: j 0\n        while: j <= m\n            state\\previous[j] := j\n            j += 1\n        state\\i := 1\n        while: state\\i <= length(left)\n            state\\current := FxSeqAllocate\\make([]int, m + 1)\n            state\\current[0] := state\\i\n            j := 1\n            while: j <= m\n                state\\current[j] := EditCell\\value(state, state\\current[j - 1], j)\n                j += 1\n            state\\previous := state\\current\n            state\\i += 1\n        return: state\\previous[m]\n",
               "source_files": [
                 "examples/lmx/common/104_edit_distance.lm3",
                 "examples/lmx/procedural/104_edit_distance.lm3"
@@ -4446,11 +4446,11 @@
               "source_file_is_fragment": true,
               "runtime_execution": "NOT_RUN",
               "metrics": {
-                "characters": 1197,
-                "characters_with_whitespace": 1856,
+                "characters": 1194,
+                "characters_with_whitespace": 1853,
                 "nonblank_lines": 62,
-                "utf8_bytes": 1856,
-                "sha256": "432f2f9a8cd08f4cff545b858cdbdd1e018ee3a67da006055f1042742c261350"
+                "utf8_bytes": 1853,
+                "sha256": "61edf55c8a39fabd62bacd99e4d8aa3ae30855e768613a72b8365adcfb7f1a06"
               }
             },
             "functional": {
@@ -4463,13 +4463,13 @@
                 "examples/lmx/common/104_edit_distance.lm3",
                 "examples/lmx/104_edit_distance.lm3"
               ],
-              "entry": "EditDistance\\run(left; right; same)",
+              "entry": "EditDistance\\run(left right same)",
               "metrics_status": "CURRENT_FULL_SOURCE",
               "p0_status": "NOT_RUN",
               "runtime_status": "NOT_RUN",
               "source_file": "examples/lmx/104_edit_distance.lm3",
               "entry_source_file": "examples/lmx/104_edit_distance.lm3",
-              "fragment_code": "EditWrite:\n    @: state\n    int: west\n    int: j\n    return: int\n    cell:\n        throws: copy(@EditCell\\value\\throws)\n        state\\current[j] := EditCell\\value(state; west; j)\n        return: state\\current[j]\n\nEditRow:\n    @: state\n    @: previous\n    int: i\n    return: @\n    build:\n        throws: copy(@FxSeqAllocate\\make\\throws) copy(@range\\throws) copy(@foldl\\throws) copy(@partial\\throws) ReceiverIndex\n        state\\previous := previous\n        state\\i := i\n        state\\current := FxSeqAllocate\\make([]int; length(state\\right) + 1)\n        state\\current[0] := i\n        foldl(range(1; length(state\\right) + 1); (i record); partial(@EditWrite\\cell; (state)))\n        return: state\\current\n\nEditDistance:\n    @: left\n    @: right\n    @: same\n    return: int\n    run:\n        throws: copy(@range\\throws) copy(@foldl\\throws) copy(@partial\\throws) ReceiverIndex\n        @: state EditPrepare\\make(left; right; same)\n        @: initial range(0; length(right) + 1)\n        @: previous \\foldl(range(1; length(left) + 1); (initial record); partial(@EditRow\\build; (state)))\n        return: previous[length(right)]\n",
+              "fragment_code": "EditWrite:\n    @: state\n    int: west\n    int: j\n    return: int\n    cell:\n        throws: copy(@EditCell\\value\\throws)\n        state\\current[j] := EditCell\\value(state west j)\n        return: state\\current[j]\n\nEditRow:\n    @: state\n    @: previous\n    int: i\n    return: @\n    build:\n        throws: copy(@FxSeqAllocate\\make\\throws) copy(@range\\throws) copy(@foldl\\throws) copy(@partial\\throws) ReceiverIndex\n        state\\previous := previous\n        state\\i := i\n        state\\current := FxSeqAllocate\\make([]int, length(state\\right) + 1)\n        state\\current[0] := i\n        foldl(range(1, length(state\\right) + 1), (i record), partial(@EditWrite\\cell, (state)))\n        return: state\\current\n\nEditDistance:\n    @: left\n    @: right\n    @: same\n    return: int\n    run:\n        throws: copy(@range\\throws) copy(@foldl\\throws) copy(@partial\\throws) ReceiverIndex\n        @: state EditPrepare\\make(left right same)\n        @: initial range(0, length(right) + 1)\n        @: previous \\foldl(range(1, length(left) + 1), (initial record), partial(@EditRow\\build, (state)))\n        return: previous[length(right)]\n",
               "source_files": [
                 "examples/lmx/common/104_edit_distance.lm3",
                 "examples/lmx/104_edit_distance.lm3"
@@ -4477,11 +4477,11 @@
               "source_file_is_fragment": true,
               "runtime_execution": "NOT_RUN",
               "metrics": {
-                "characters": 1530,
-                "characters_with_whitespace": 2168,
+                "characters": 1525,
+                "characters_with_whitespace": 2163,
                 "nonblank_lines": 70,
-                "utf8_bytes": 2168,
-                "sha256": "3e90f68f92bd8adedf156c3bb82905e4a67ca8c07608bf1495e6a8ee301a472e"
+                "utf8_bytes": 2163,
+                "sha256": "d401787cdc4b90e919daf5a100c28e6da8c1a0580371497a5204e64f9337b447"
               }
             }
           },
@@ -4503,10 +4503,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 1683,
+              "characters": 1680,
               "nonblank_lines": 76,
-              "utf8_bytes": 2368,
-              "sha256": "3abde63cabb5626f266e9058a8624601ef9378ded22b0232efe90c3a041a40ed"
+              "utf8_bytes": 2365,
+              "sha256": "efce02c9ebd86b632ef58119a0b2cd97cc84ba53e39ce95c28e40041a68805eb"
             },
             "Python": {
               "characters": 443,
@@ -4533,13 +4533,13 @@
                 "examples/lmx/common/105_dijkstra.lm3",
                 "examples/lmx/procedural/105_dijkstra.lm3"
               ],
-              "entry": "Dijkstra\\run(graph; start; DijkstraProcedural\\run)",
+              "entry": "Dijkstra\\run(graph start DijkstraProcedural\\run)",
               "metrics_status": "CURRENT_FULL_SOURCE",
               "p0_status": "NOT_RUN",
               "runtime_status": "NOT_RUN",
               "source_file": "examples/lmx/procedural/105_dijkstra.lm3",
               "entry_source_file": "examples/lmx/procedural/105_dijkstra.lm3",
-              "fragment_code": "DijkstraProcedural:\n    @: state\n    return: int\n    run:\n        throws: copy(@DijkstraPick\\run\\throws) copy(@DijkstraRelax\\run\\throws)\n        int: step 0\n        while: step < state\\n\n            state\\best := -1\n            int: vertex 0\n            while: vertex < state\\n\n                state\\best := DijkstraPick\\run(state; state\\best; vertex)\n                vertex += 1\n            if: state\\best = -1\n                return: 0\n            state\\settled[state\\best] := 1\n            @: row state\\graph[state\\best]\n            int: i 0\n            while: i < length(row)\n                DijkstraRelax\\run(state; 0; row[i])\n                i += 1\n            step += 1\n        return: 0\n",
+              "fragment_code": "DijkstraProcedural:\n    @: state\n    return: int\n    run:\n        throws: copy(@DijkstraPick\\run\\throws) copy(@DijkstraRelax\\run\\throws)\n        int: step 0\n        while: step < state\\n\n            state\\best := -1\n            int: vertex 0\n            while: vertex < state\\n\n                state\\best := DijkstraPick\\run(state state\\best vertex)\n                vertex += 1\n            if: state\\best = -1\n                return: 0\n            state\\settled[state\\best] := 1\n            @: row state\\graph[state\\best]\n            int: i 0\n            while: i < length(row)\n                DijkstraRelax\\run(state, 0, row[i])\n                i += 1\n            step += 1\n        return: 0\n",
               "source_files": [
                 "examples/lmx/common/array.lm3",
                 "examples/lmx/common/105_dijkstra.lm3",
@@ -4548,11 +4548,11 @@
               "source_file_is_fragment": true,
               "runtime_execution": "NOT_RUN",
               "metrics": {
-                "characters": 1592,
-                "characters_with_whitespace": 2415,
+                "characters": 1588,
+                "characters_with_whitespace": 2411,
                 "nonblank_lines": 80,
-                "utf8_bytes": 2415,
-                "sha256": "77d5c711633e71153c940dc176950965fefde664c86ba899d08618df14e3a222"
+                "utf8_bytes": 2411,
+                "sha256": "8dcb207873ab5f1efc40977af35ee1300cfeee68d6fa23ae27f29053730f82cc"
               }
             },
             "functional": {
@@ -4566,13 +4566,13 @@
                 "examples/lmx/common/105_dijkstra.lm3",
                 "examples/lmx/105_dijkstra.lm3"
               ],
-              "entry": "Dijkstra\\run(graph; start; DijkstraFunctional\\run)",
+              "entry": "Dijkstra\\run(graph start DijkstraFunctional\\run)",
               "metrics_status": "CURRENT_FULL_SOURCE",
               "p0_status": "NOT_RUN",
               "runtime_status": "NOT_RUN",
               "source_file": "examples/lmx/105_dijkstra.lm3",
               "entry_source_file": "examples/lmx/105_dijkstra.lm3",
-              "fragment_code": "DijkstraStep:\n    @: state\n    return: int\n    next:\n        throws: copy(@range\\throws) copy(@foldl\\throws) copy(@partial\\throws) ReceiverIndex Stop\n        state\\best := \\foldl(range(0; state\\n); (-1 record); partial(@DijkstraPick\\run; (state)))\n        if: state\\best = -1\n            throw: Stop()\n        state\\settled[state\\best] := 1\n        foldl(state\\graph[state\\best]; (0 record); partial(@DijkstraRelax\\run; (state)))\n        return: state\\best\n\nDijkstraFunctional:\n    @: state\n    return: int\n    run:\n        throws: copy(@collect\\throws) copy(@partial\\throws)\n        collect(partial(@DijkstraStep\\next; (state)))\n        return: 0\n",
+              "fragment_code": "DijkstraStep:\n    @: state\n    return: int\n    next:\n        throws: copy(@range\\throws) copy(@foldl\\throws) copy(@partial\\throws) ReceiverIndex Stop\n        state\\best := \\foldl(range(0 state\\n), (-1 record), partial(@DijkstraPick\\run, (state)))\n        if: state\\best = -1\n            throw: Stop()\n        state\\settled[state\\best] := 1\n        foldl(state\\graph[state\\best], (0 record), partial(@DijkstraRelax\\run, (state)))\n        return: state\\best\n\nDijkstraFunctional:\n    @: state\n    return: int\n    run:\n        throws: copy(@collect\\throws) copy(@partial\\throws)\n        collect(partial(@DijkstraStep\\next, (state)))\n        return: 0\n",
               "source_files": [
                 "examples/lmx/common/array.lm3",
                 "examples/lmx/common/105_dijkstra.lm3",
@@ -4581,11 +4581,11 @@
               "source_file_is_fragment": true,
               "runtime_execution": "NOT_RUN",
               "metrics": {
-                "characters": 1683,
-                "characters_with_whitespace": 2368,
+                "characters": 1680,
+                "characters_with_whitespace": 2365,
                 "nonblank_lines": 76,
-                "utf8_bytes": 2368,
-                "sha256": "3abde63cabb5626f266e9058a8624601ef9378ded22b0232efe90c3a041a40ed"
+                "utf8_bytes": 2365,
+                "sha256": "efce02c9ebd86b632ef58119a0b2cd97cc84ba53e39ce95c28e40041a68805eb"
               }
             }
           },
@@ -4601,9 +4601,9 @@
       "totals": {
         "scenario": {
           "LMX": {
-            "characters": 8953,
+            "characters": 8926,
             "nonblank_lines": 417,
-            "utf8_bytes": 12629
+            "utf8_bytes": 12602
           },
           "Python": {
             "characters": 1547,
@@ -4716,14 +4716,14 @@
       "lmx_style_totals": {
         "scenario": {
           "procedural": {
-            "characters": 7859,
+            "characters": 7840,
             "nonblank_lines": 408,
-            "utf8_bytes": 11897
+            "utf8_bytes": 11878
           },
           "functional": {
-            "characters": 8953,
+            "characters": 8926,
             "nonblank_lines": 417,
-            "utf8_bytes": 12629
+            "utf8_bytes": 12602
           }
         },
         "usage": {
@@ -4784,10 +4784,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 1166,
+              "characters": 1163,
               "nonblank_lines": 66,
-              "utf8_bytes": 1752,
-              "sha256": "52737943f65751a705473b155adebe556d7b5674641086f8023da7c5b4e5a8d1"
+              "utf8_bytes": 1749,
+              "sha256": "97c6c47241c5625d8c16cff6b47d553e52c4cfec99a58f2bc16f72ec1bcb5b33"
             },
             "C++": {
               "characters": 516,
@@ -4816,11 +4816,11 @@
               "parser_execution": "NOT_RUN",
               "metrics_status": "CURRENT_FULL_SOURCE",
               "metrics": {
-                "characters": 917,
-                "characters_with_whitespace": 1503,
+                "characters": 915,
+                "characters_with_whitespace": 1501,
                 "nonblank_lines": 58,
-                "utf8_bytes": 1503,
-                "sha256": "d99f7557ad66826f31506417abc7db7896511de2c42d6c2ed48f95ad5bd7cdf2"
+                "utf8_bytes": 1501,
+                "sha256": "c51c1b3f65023c37c6a78ff8c7dfd4995d4e551696ee531b20d5827546e8e19f"
               }
             },
             "functional": {
@@ -4836,11 +4836,11 @@
               "parser_execution": "NOT_RUN",
               "metrics_status": "CURRENT_FULL_SOURCE",
               "metrics": {
-                "characters": 1166,
-                "characters_with_whitespace": 1752,
+                "characters": 1163,
+                "characters_with_whitespace": 1749,
                 "nonblank_lines": 66,
-                "utf8_bytes": 1752,
-                "sha256": "52737943f65751a705473b155adebe556d7b5674641086f8023da7c5b4e5a8d1"
+                "utf8_bytes": 1749,
+                "sha256": "97c6c47241c5625d8c16cff6b47d553e52c4cfec99a58f2bc16f72ec1bcb5b33"
               }
             }
           },
@@ -4862,10 +4862,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 776,
+              "characters": 775,
               "nonblank_lines": 47,
-              "utf8_bytes": 1175,
-              "sha256": "fcd870ce286670036fa3614f405ff646d3d040dd586843bc55044b39e7ead1bf"
+              "utf8_bytes": 1174,
+              "sha256": "483a200907021ad45e227c832a44e8f2e81f96778ab752c621aad5db52d7f885"
             },
             "C++": {
               "characters": 555,
@@ -4894,11 +4894,11 @@
               "parser_execution": "NOT_RUN",
               "metrics_status": "CURRENT_FULL_SOURCE",
               "metrics": {
-                "characters": 832,
-                "characters_with_whitespace": 1314,
+                "characters": 831,
+                "characters_with_whitespace": 1313,
                 "nonblank_lines": 53,
-                "utf8_bytes": 1314,
-                "sha256": "9c6ef00e93120789f7f5569bd9b62d437c39a1af36df0bff819aed0a7cb6d246"
+                "utf8_bytes": 1313,
+                "sha256": "fd81d8f008f76f54c3455676bd614857263b912e6db6d8924c7d8388d4a8a99a"
               }
             },
             "functional": {
@@ -4914,11 +4914,11 @@
               "parser_execution": "NOT_RUN",
               "metrics_status": "CURRENT_FULL_SOURCE",
               "metrics": {
-                "characters": 776,
-                "characters_with_whitespace": 1175,
+                "characters": 775,
+                "characters_with_whitespace": 1174,
                 "nonblank_lines": 47,
-                "utf8_bytes": 1175,
-                "sha256": "fcd870ce286670036fa3614f405ff646d3d040dd586843bc55044b39e7ead1bf"
+                "utf8_bytes": 1174,
+                "sha256": "483a200907021ad45e227c832a44e8f2e81f96778ab752c621aad5db52d7f885"
               }
             }
           },
@@ -4940,10 +4940,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 1106,
+              "characters": 1104,
               "nonblank_lines": 61,
-              "utf8_bytes": 1658,
-              "sha256": "21ce3aa11cd0faae8e79c52e590970cf78aaeea56dcfe94a295321cbf67516f2"
+              "utf8_bytes": 1656,
+              "sha256": "1d31ce497b3405900a71c0ca2470e05c461cbb65dc8b32ec45c408aca94aba42"
             },
             "C++": {
               "characters": 713,
@@ -4972,11 +4972,11 @@
               "parser_execution": "NOT_RUN",
               "metrics_status": "CURRENT_FULL_SOURCE",
               "metrics": {
-                "characters": 942,
-                "characters_with_whitespace": 1500,
+                "characters": 941,
+                "characters_with_whitespace": 1499,
                 "nonblank_lines": 54,
-                "utf8_bytes": 1500,
-                "sha256": "412fb442198f44e022338e57517ac0a18907e9ab66c3e5575ae325d854e579b4"
+                "utf8_bytes": 1499,
+                "sha256": "4e2f218b95cc188f938e4d6c2652e34673d32a89002b7925f19ef60668436c2a"
               }
             },
             "functional": {
@@ -4992,11 +4992,11 @@
               "parser_execution": "NOT_RUN",
               "metrics_status": "CURRENT_FULL_SOURCE",
               "metrics": {
-                "characters": 1106,
-                "characters_with_whitespace": 1658,
+                "characters": 1104,
+                "characters_with_whitespace": 1656,
                 "nonblank_lines": 61,
-                "utf8_bytes": 1658,
-                "sha256": "21ce3aa11cd0faae8e79c52e590970cf78aaeea56dcfe94a295321cbf67516f2"
+                "utf8_bytes": 1656,
+                "sha256": "1d31ce497b3405900a71c0ca2470e05c461cbb65dc8b32ec45c408aca94aba42"
               }
             }
           },
@@ -5012,9 +5012,9 @@
       "totals": {
         "scenario": {
           "LMX": {
-            "characters": 3048,
+            "characters": 3042,
             "nonblank_lines": 174,
-            "utf8_bytes": 4585
+            "utf8_bytes": 4579
           },
           "C++": {
             "characters": 1784,
@@ -5107,14 +5107,14 @@
       "lmx_style_totals": {
         "scenario": {
           "procedural": {
-            "characters": 2691,
+            "characters": 2687,
             "nonblank_lines": 165,
-            "utf8_bytes": 4317
+            "utf8_bytes": 4313
           },
           "functional": {
-            "characters": 3048,
+            "characters": 3042,
             "nonblank_lines": 174,
-            "utf8_bytes": 4585
+            "utf8_bytes": 4579
           }
         },
         "usage": {
@@ -5316,9 +5316,9 @@
       ],
       "fairness_note": "Сравнивается полная реализация заявленного компонента; runtime и стандартные языковые примитивы не разворачиваются.",
       "characters": {
-        "core": 560
+        "core": 559
       },
-      "selected_characters": 560,
+      "selected_characters": 559,
       "primary_role": "published_control_under_declared_scope"
     },
     {
@@ -5362,10 +5362,10 @@
       ],
       "fairness_note": "Оба подхода сохраняют один сценарий и три результата; локальный Around включён полностью. Прямой именованный отказ и упакованный generic failure — разные подходы. Основным является кратчайший полный сопоставимый листинг, а не автоматически клиент core.",
       "characters": {
-        "procedural": 747,
-        "functional": 625
+        "procedural": 745,
+        "functional": 623
       },
-      "selected_characters": 625,
+      "selected_characters": 623,
       "primary_role": "compatibility_mirror_not_separate_comparison",
       "comparison_variants": [
         "procedural",
@@ -5413,9 +5413,9 @@
       ],
       "fairness_note": "Сравнивается полная реализация заявленного компонента; runtime и стандартные языковые примитивы не разворачиваются.",
       "characters": {
-        "core": 404
+        "core": 401
       },
-      "selected_characters": 404,
+      "selected_characters": 401,
       "primary_role": "published_control_under_declared_scope"
     },
     {
@@ -5459,7 +5459,7 @@
       ],
       "fairness_note": "LMX вызывает компонент текущего ядра; контрольный язык использует реальную стандартную библиотеку, установленный пакет или собственный синтаксис. Самописные модули соседнего сравнения не импортируются.",
       "characters": {
-        "procedural": 502,
+        "procedural": 501,
         "functional": 207
       },
       "selected_characters": 207,
@@ -5510,9 +5510,9 @@
       ],
       "fairness_note": "Сравнивается полная реализация заявленного компонента; runtime и стандартные языковые примитивы не разворачиваются.",
       "characters": {
-        "core": 500
+        "core": 497
       },
-      "selected_characters": 500,
+      "selected_characters": 497,
       "primary_role": "published_control_under_declared_scope"
     },
     {
@@ -5556,10 +5556,10 @@
       ],
       "fairness_note": "",
       "characters": {
-        "procedural": 508,
-        "functional": 820
+        "procedural": 506,
+        "functional": 810
       },
-      "selected_characters": 820,
+      "selected_characters": 810,
       "primary_role": "compatibility_mirror_not_separate_comparison",
       "comparison_variants": [
         "procedural",
@@ -5578,10 +5578,10 @@
       ],
       "fairness_note": "",
       "characters": {
-        "procedural": 1259,
-        "functional": 1413
+        "procedural": 1257,
+        "functional": 1411
       },
-      "selected_characters": 1413,
+      "selected_characters": 1411,
       "primary_role": "compatibility_mirror_not_separate_comparison",
       "comparison_variants": [
         "procedural",
@@ -5600,10 +5600,10 @@
       ],
       "fairness_note": "",
       "characters": {
-        "procedural": 1579,
-        "functional": 1829
+        "procedural": 1576,
+        "functional": 1826
       },
-      "selected_characters": 1829,
+      "selected_characters": 1826,
       "primary_role": "compatibility_mirror_not_separate_comparison",
       "comparison_variants": [
         "procedural",
@@ -5622,10 +5622,10 @@
       ],
       "fairness_note": "",
       "characters": {
-        "procedural": 1724,
-        "functional": 1678
+        "procedural": 1719,
+        "functional": 1674
       },
-      "selected_characters": 1678,
+      "selected_characters": 1674,
       "primary_role": "compatibility_mirror_not_separate_comparison",
       "comparison_variants": [
         "procedural",
@@ -5644,10 +5644,10 @@
       ],
       "fairness_note": "",
       "characters": {
-        "procedural": 1197,
-        "functional": 1530
+        "procedural": 1194,
+        "functional": 1525
       },
-      "selected_characters": 1530,
+      "selected_characters": 1525,
       "primary_role": "compatibility_mirror_not_separate_comparison",
       "comparison_variants": [
         "procedural",
@@ -5666,10 +5666,10 @@
       ],
       "fairness_note": "",
       "characters": {
-        "procedural": 1592,
-        "functional": 1683
+        "procedural": 1588,
+        "functional": 1680
       },
-      "selected_characters": 1683,
+      "selected_characters": 1680,
       "primary_role": "compatibility_mirror_not_separate_comparison",
       "comparison_variants": [
         "procedural",
@@ -5688,10 +5688,10 @@
       ],
       "fairness_note": "",
       "characters": {
-        "procedural": 917,
-        "functional": 1166
+        "procedural": 915,
+        "functional": 1163
       },
-      "selected_characters": 1166,
+      "selected_characters": 1163,
       "primary_role": "compatibility_mirror_not_separate_comparison",
       "comparison_variants": [
         "procedural",
@@ -5710,10 +5710,10 @@
       ],
       "fairness_note": "",
       "characters": {
-        "procedural": 832,
-        "functional": 776
+        "procedural": 831,
+        "functional": 775
       },
-      "selected_characters": 776,
+      "selected_characters": 775,
       "primary_role": "compatibility_mirror_not_separate_comparison",
       "comparison_variants": [
         "procedural",
@@ -5732,10 +5732,10 @@
       ],
       "fairness_note": "",
       "characters": {
-        "procedural": 942,
-        "functional": 1106
+        "procedural": 941,
+        "functional": 1104
       },
-      "selected_characters": 1106,
+      "selected_characters": 1104,
       "primary_role": "compatibility_mirror_not_separate_comparison",
       "comparison_variants": [
         "procedural",
@@ -5761,9 +5761,9 @@
       "helper_source": "05_cloud_and_resilience/097_retry_library_implementation_comparision.md",
       "costs": {
         "LMX": {
-          "helper_once": 717,
-          "clients": 484,
-          "complete_component": 1201
+          "helper_once": 715,
+          "clients": 483,
+          "complete_component": 1198
         },
         "Go": {
           "helper_once": 276,
@@ -5781,15 +5781,15 @@
           "usage_id": 39,
           "language": "LMX",
           "client_characters": 264,
-          "helper_characters": 717,
-          "complete_component_characters": 981
+          "helper_characters": 715,
+          "complete_component_characters": 979
         },
         {
           "usage_id": 45,
           "language": "LMX",
-          "client_characters": 220,
-          "helper_characters": 717,
-          "complete_component_characters": 937
+          "client_characters": 219,
+          "helper_characters": 715,
+          "complete_component_characters": 934
         },
         {
           "usage_id": 39,
@@ -5925,7 +5925,7 @@
       "characters": 216,
       "nonblank_lines": 12,
       "utf8_bytes": 311,
-      "sha256": "098b4b7f650736db23002473480f61a8328b25b46bb8e9e6aaf8858bd8e1b6f9",
+      "sha256": "30ae84ac306893d2d212d1f351907a30c46d1929435d6b9ef8fa32b54b9bcdb2",
       "procedural_archived": false,
       "lmx_variants": {
         "procedural": {
@@ -5940,7 +5940,7 @@
             "characters_with_whitespace": 363,
             "nonblank_lines": 14,
             "utf8_bytes": 363,
-            "sha256": "728219099ff56a37b0977cff194184ae4b02bd08618952f4800cceac2a25b401"
+            "sha256": "1875eda8ed0ea350a7aa019cb324d0927f213d03891d10935982a01928b46415"
           }
         },
         "functional": {
@@ -5955,7 +5955,7 @@
             "characters_with_whitespace": 311,
             "nonblank_lines": 12,
             "utf8_bytes": 311,
-            "sha256": "098b4b7f650736db23002473480f61a8328b25b46bb8e9e6aaf8858bd8e1b6f9"
+            "sha256": "30ae84ac306893d2d212d1f351907a30c46d1929435d6b9ef8fa32b54b9bcdb2"
           }
         }
       },
@@ -5973,7 +5973,7 @@
       "characters": 242,
       "nonblank_lines": 14,
       "utf8_bytes": 354,
-      "sha256": "93f059ae1bb5ecabc2dbe86204bbef8961305a6b5e700647f6d832c833767842",
+      "sha256": "a7e76e384f3b9851bf73c07ca19d88cbb1fd1116dad35a73f9d460ce46fda799",
       "procedural_archived": false,
       "lmx_variants": {
         "procedural": {
@@ -5984,11 +5984,11 @@
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true,
           "metrics": {
-            "characters": 504,
-            "characters_with_whitespace": 751,
+            "characters": 503,
+            "characters_with_whitespace": 750,
             "nonblank_lines": 31,
-            "utf8_bytes": 751,
-            "sha256": "88ce588b7a96c852007d805ca2301350523d88249075ab7f88896181244b1079"
+            "utf8_bytes": 750,
+            "sha256": "22c734321b3cf833bab200f640ff5b1abcc395e8b5e329a28b9687ec76e3f346"
           }
         },
         "functional": {
@@ -6003,7 +6003,7 @@
             "characters_with_whitespace": 354,
             "nonblank_lines": 14,
             "utf8_bytes": 354,
-            "sha256": "93f059ae1bb5ecabc2dbe86204bbef8961305a6b5e700647f6d832c833767842"
+            "sha256": "a7e76e384f3b9851bf73c07ca19d88cbb1fd1116dad35a73f9d460ce46fda799"
           }
         }
       },
@@ -6021,7 +6021,7 @@
       "characters": 206,
       "nonblank_lines": 13,
       "utf8_bytes": 319,
-      "sha256": "3ecac2190be105933b369d970cd5df2f6d98c90cfd472023241fff74c00f1e94",
+      "sha256": "c5cc6229a38940daf396e0fb2eef812acac140621b2cf342f1fe1724aaa850cb",
       "procedural_archived": false,
       "lmx_variants": {
         "procedural": {
@@ -6036,7 +6036,7 @@
             "characters_with_whitespace": 423,
             "nonblank_lines": 17,
             "utf8_bytes": 423,
-            "sha256": "4405a277012d81a467b2f615498c26bb765de814a104fb8ca3fec51232c41b41"
+            "sha256": "ea980bc5e8ea83f37e4887598bcdac4d73e1185d9549a44e2f993de91d9324a7"
           }
         },
         "functional": {
@@ -6051,7 +6051,7 @@
             "characters_with_whitespace": 319,
             "nonblank_lines": 13,
             "utf8_bytes": 319,
-            "sha256": "3ecac2190be105933b369d970cd5df2f6d98c90cfd472023241fff74c00f1e94"
+            "sha256": "c5cc6229a38940daf396e0fb2eef812acac140621b2cf342f1fe1724aaa850cb"
           }
         }
       },
@@ -6069,7 +6069,7 @@
       "characters": 257,
       "nonblank_lines": 17,
       "utf8_bytes": 417,
-      "sha256": "2721d27caa6b7b1f3aa541652771195486138ae9a371e7e9a1738a6e33210cc5",
+      "sha256": "e70a2e25545406388f739f993128dcf6b85fb110983a917dd25e76bc1714d3cd",
       "procedural_archived": false,
       "lmx_variants": {
         "procedural": {
@@ -6084,7 +6084,7 @@
             "characters_with_whitespace": 451,
             "nonblank_lines": 19,
             "utf8_bytes": 451,
-            "sha256": "53d8489650db4b6d0dd98bc435b6d4b7d89d1a38f464cc92b9e771f04946019b"
+            "sha256": "ca7650856263c28367dbeee07dff22b1987a4ab4fd831a354e6cb11b9c70d0b1"
           }
         },
         "functional": {
@@ -6099,7 +6099,7 @@
             "characters_with_whitespace": 417,
             "nonblank_lines": 17,
             "utf8_bytes": 417,
-            "sha256": "2721d27caa6b7b1f3aa541652771195486138ae9a371e7e9a1738a6e33210cc5"
+            "sha256": "e70a2e25545406388f739f993128dcf6b85fb110983a917dd25e76bc1714d3cd"
           }
         }
       },
@@ -6405,7 +6405,7 @@
       "characters": 185,
       "nonblank_lines": 11,
       "utf8_bytes": 259,
-      "sha256": "81c61f50a26a05648d756ba5bf1d79412cd20d7a6318259975e023209fbd7351",
+      "sha256": "6205851f7129925934540b17d6cd7d5ce40e32779cab83d397eb1e69a147dd05",
       "procedural_archived": false,
       "lmx_variants": {
         "procedural": {
@@ -6420,7 +6420,7 @@
             "characters_with_whitespace": 260,
             "nonblank_lines": 11,
             "utf8_bytes": 260,
-            "sha256": "c3509b510013061b88c017c8c57b78334770bcda6073607bc656bc410f0615cd"
+            "sha256": "433ffdde91b87db2e0d61457b0d5fb3532b982cd5b8e30897c13ec9a5a7f09b6"
           }
         },
         "functional": {
@@ -6435,7 +6435,7 @@
             "characters_with_whitespace": 259,
             "nonblank_lines": 11,
             "utf8_bytes": 259,
-            "sha256": "81c61f50a26a05648d756ba5bf1d79412cd20d7a6318259975e023209fbd7351"
+            "sha256": "6205851f7129925934540b17d6cd7d5ce40e32779cab83d397eb1e69a147dd05"
           }
         }
       },
@@ -6501,7 +6501,7 @@
       "characters": 232,
       "nonblank_lines": 15,
       "utf8_bytes": 354,
-      "sha256": "cda2c95b019f18766d1e0b03935c48432e1b0f8316630ed7da6930fc6b089d43",
+      "sha256": "68132d60478e3214baf8e776cf4958ec127d11212d8064a930fe65b5b39b8f2b",
       "procedural_archived": false,
       "lmx_variants": {
         "procedural": {
@@ -6516,7 +6516,7 @@
             "characters_with_whitespace": 354,
             "nonblank_lines": 15,
             "utf8_bytes": 354,
-            "sha256": "cda2c95b019f18766d1e0b03935c48432e1b0f8316630ed7da6930fc6b089d43"
+            "sha256": "68132d60478e3214baf8e776cf4958ec127d11212d8064a930fe65b5b39b8f2b"
           }
         },
         "functional": {
@@ -6531,7 +6531,7 @@
             "characters_with_whitespace": 354,
             "nonblank_lines": 15,
             "utf8_bytes": 354,
-            "sha256": "cda2c95b019f18766d1e0b03935c48432e1b0f8316630ed7da6930fc6b089d43"
+            "sha256": "68132d60478e3214baf8e776cf4958ec127d11212d8064a930fe65b5b39b8f2b"
           }
         }
       },
@@ -6597,7 +6597,7 @@
       "characters": 196,
       "nonblank_lines": 11,
       "utf8_bytes": 269,
-      "sha256": "e5c4efe7c65b4003bc9eac99ec2bb42d753e426459cd6a6223ef2116cc858a97",
+      "sha256": "212523be3768e2134c9a956e3429afd35fbd3e5a4a709fe85bf02642608dd3ae",
       "procedural_archived": false,
       "lmx_variants": {
         "procedural": {
@@ -6612,7 +6612,7 @@
             "characters_with_whitespace": 269,
             "nonblank_lines": 11,
             "utf8_bytes": 269,
-            "sha256": "e5c4efe7c65b4003bc9eac99ec2bb42d753e426459cd6a6223ef2116cc858a97"
+            "sha256": "212523be3768e2134c9a956e3429afd35fbd3e5a4a709fe85bf02642608dd3ae"
           }
         },
         "functional": {
@@ -6627,7 +6627,7 @@
             "characters_with_whitespace": 269,
             "nonblank_lines": 11,
             "utf8_bytes": 269,
-            "sha256": "e5c4efe7c65b4003bc9eac99ec2bb42d753e426459cd6a6223ef2116cc858a97"
+            "sha256": "212523be3768e2134c9a956e3429afd35fbd3e5a4a709fe85bf02642608dd3ae"
           }
         }
       },
@@ -6645,7 +6645,7 @@
       "characters": 146,
       "nonblank_lines": 10,
       "utf8_bytes": 222,
-      "sha256": "da47f9648442899d020cf3e69710aff8b25672281775717b864a5bfd75b90a35",
+      "sha256": "241c4361be5edf04a2b8af75e6cca980c41d0380e61ee63e5b8496267d4b39c9",
       "procedural_archived": false,
       "lmx_variants": {
         "procedural": {
@@ -6660,7 +6660,7 @@
             "characters_with_whitespace": 222,
             "nonblank_lines": 10,
             "utf8_bytes": 222,
-            "sha256": "da47f9648442899d020cf3e69710aff8b25672281775717b864a5bfd75b90a35"
+            "sha256": "241c4361be5edf04a2b8af75e6cca980c41d0380e61ee63e5b8496267d4b39c9"
           }
         },
         "functional": {
@@ -6675,7 +6675,7 @@
             "characters_with_whitespace": 222,
             "nonblank_lines": 10,
             "utf8_bytes": 222,
-            "sha256": "da47f9648442899d020cf3e69710aff8b25672281775717b864a5bfd75b90a35"
+            "sha256": "241c4361be5edf04a2b8af75e6cca980c41d0380e61ee63e5b8496267d4b39c9"
           }
         }
       },
@@ -6786,10 +6786,10 @@
     {
       "id": "V02",
       "source": "examples/haskell_comparision/source/lmx/V02.lm3",
-      "characters": 161,
+      "characters": 160,
       "nonblank_lines": 6,
-      "utf8_bytes": 209,
-      "sha256": "2274a8ea6cabdd4d69e8670c0e3d60d781346e702946db3c7ec37cecf0c4302c",
+      "utf8_bytes": 208,
+      "sha256": "dd304be77b92a011017f1e147ad4f9d8c4f6745a853fd8a304f5102113f99ccb",
       "procedural_archived": false,
       "lmx_variants": {
         "procedural": {
@@ -6815,11 +6815,11 @@
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true,
           "metrics": {
-            "characters": 161,
-            "characters_with_whitespace": 209,
+            "characters": 160,
+            "characters_with_whitespace": 208,
             "nonblank_lines": 6,
-            "utf8_bytes": 209,
-            "sha256": "2274a8ea6cabdd4d69e8670c0e3d60d781346e702946db3c7ec37cecf0c4302c"
+            "utf8_bytes": 208,
+            "sha256": "dd304be77b92a011017f1e147ad4f9d8c4f6745a853fd8a304f5102113f99ccb"
           }
         }
       },
@@ -6837,7 +6837,7 @@
       "characters": 299,
       "nonblank_lines": 22,
       "utf8_bytes": 473,
-      "sha256": "e8bd80ba43be8d3915e7b909667301159007dc009fcee5f90ae47cae69d120e4",
+      "sha256": "5295a4e3a25f27f3d70eb209c491f2877855f411d16bc22a4dc2bd4a42cdf7a1",
       "procedural_archived": false,
       "lmx_variants": {
         "procedural": {
@@ -6852,7 +6852,7 @@
             "characters_with_whitespace": 505,
             "nonblank_lines": 24,
             "utf8_bytes": 505,
-            "sha256": "a258c1fd3af2e73c6b8ef37bdbd5dd877bc96acfacbf6113e85bca86e796573c"
+            "sha256": "589ab837dcd55913fa48e523f89e8cb41b39b5ff6b97f04efafcd0aea3dc4288"
           }
         },
         "functional": {
@@ -6867,7 +6867,7 @@
             "characters_with_whitespace": 473,
             "nonblank_lines": 22,
             "utf8_bytes": 473,
-            "sha256": "e8bd80ba43be8d3915e7b909667301159007dc009fcee5f90ae47cae69d120e4"
+            "sha256": "5295a4e3a25f27f3d70eb209c491f2877855f411d16bc22a4dc2bd4a42cdf7a1"
           }
         }
       },
@@ -6933,7 +6933,7 @@
       "characters": 596,
       "nonblank_lines": 39,
       "utf8_bytes": 957,
-      "sha256": "22891a4aa17037e6f3b8cc2d44e6174b0bbb2bf07cade4570913b0a6d0ba3171",
+      "sha256": "10f869858d845d1437ce254f3e59319ca2c45dffc6e6b4ec55671b233becc145",
       "procedural_archived": false,
       "lmx_variants": {
         "procedural": {
@@ -6948,7 +6948,7 @@
             "characters_with_whitespace": 957,
             "nonblank_lines": 39,
             "utf8_bytes": 957,
-            "sha256": "22891a4aa17037e6f3b8cc2d44e6174b0bbb2bf07cade4570913b0a6d0ba3171"
+            "sha256": "10f869858d845d1437ce254f3e59319ca2c45dffc6e6b4ec55671b233becc145"
           }
         },
         "functional": {
@@ -6963,7 +6963,7 @@
             "characters_with_whitespace": 957,
             "nonblank_lines": 39,
             "utf8_bytes": 957,
-            "sha256": "22891a4aa17037e6f3b8cc2d44e6174b0bbb2bf07cade4570913b0a6d0ba3171"
+            "sha256": "10f869858d845d1437ce254f3e59319ca2c45dffc6e6b4ec55671b233becc145"
           }
         }
       },
@@ -7019,14 +7019,14 @@
           "characters_with_whitespace": 363,
           "nonblank_lines": 14,
           "utf8_bytes": 363,
-          "sha256": "728219099ff56a37b0977cff194184ae4b02bd08618952f4800cceac2a25b401"
+          "sha256": "1875eda8ed0ea350a7aa019cb324d0927f213d03891d10935982a01928b46415"
         },
         "functional": {
           "characters": 216,
           "characters_with_whitespace": 311,
           "nonblank_lines": 12,
           "utf8_bytes": 311,
-          "sha256": "098b4b7f650736db23002473480f61a8328b25b46bb8e9e6aaf8858bd8e1b6f9"
+          "sha256": "30ae84ac306893d2d212d1f351907a30c46d1929435d6b9ef8fa32b54b9bcdb2"
         },
         "foreign": {
           "characters": 332,
@@ -7042,18 +7042,18 @@
         "status": "complete_pair",
         "style_relation": "distinct",
         "procedural": {
-          "characters": 504,
-          "characters_with_whitespace": 751,
+          "characters": 503,
+          "characters_with_whitespace": 750,
           "nonblank_lines": 31,
-          "utf8_bytes": 751,
-          "sha256": "88ce588b7a96c852007d805ca2301350523d88249075ab7f88896181244b1079"
+          "utf8_bytes": 750,
+          "sha256": "22c734321b3cf833bab200f640ff5b1abcc395e8b5e329a28b9687ec76e3f346"
         },
         "functional": {
           "characters": 242,
           "characters_with_whitespace": 354,
           "nonblank_lines": 14,
           "utf8_bytes": 354,
-          "sha256": "93f059ae1bb5ecabc2dbe86204bbef8961305a6b5e700647f6d832c833767842"
+          "sha256": "a7e76e384f3b9851bf73c07ca19d88cbb1fd1116dad35a73f9d460ce46fda799"
         },
         "foreign": {
           "characters": 137,
@@ -7073,14 +7073,14 @@
           "characters_with_whitespace": 423,
           "nonblank_lines": 17,
           "utf8_bytes": 423,
-          "sha256": "4405a277012d81a467b2f615498c26bb765de814a104fb8ca3fec51232c41b41"
+          "sha256": "ea980bc5e8ea83f37e4887598bcdac4d73e1185d9549a44e2f993de91d9324a7"
         },
         "functional": {
           "characters": 206,
           "characters_with_whitespace": 319,
           "nonblank_lines": 13,
           "utf8_bytes": 319,
-          "sha256": "3ecac2190be105933b369d970cd5df2f6d98c90cfd472023241fff74c00f1e94"
+          "sha256": "c5cc6229a38940daf396e0fb2eef812acac140621b2cf342f1fe1724aaa850cb"
         },
         "foreign": {
           "characters": 162,
@@ -7100,14 +7100,14 @@
           "characters_with_whitespace": 451,
           "nonblank_lines": 19,
           "utf8_bytes": 451,
-          "sha256": "53d8489650db4b6d0dd98bc435b6d4b7d89d1a38f464cc92b9e771f04946019b"
+          "sha256": "ca7650856263c28367dbeee07dff22b1987a4ab4fd831a354e6cb11b9c70d0b1"
         },
         "functional": {
           "characters": 257,
           "characters_with_whitespace": 417,
           "nonblank_lines": 17,
           "utf8_bytes": 417,
-          "sha256": "2721d27caa6b7b1f3aa541652771195486138ae9a371e7e9a1738a6e33210cc5"
+          "sha256": "e70a2e25545406388f739f993128dcf6b85fb110983a917dd25e76bc1714d3cd"
         },
         "foreign": {
           "characters": 362,
@@ -7235,14 +7235,14 @@
           "characters_with_whitespace": 260,
           "nonblank_lines": 11,
           "utf8_bytes": 260,
-          "sha256": "c3509b510013061b88c017c8c57b78334770bcda6073607bc656bc410f0615cd"
+          "sha256": "433ffdde91b87db2e0d61457b0d5fb3532b982cd5b8e30897c13ec9a5a7f09b6"
         },
         "functional": {
           "characters": 185,
           "characters_with_whitespace": 259,
           "nonblank_lines": 11,
           "utf8_bytes": 259,
-          "sha256": "81c61f50a26a05648d756ba5bf1d79412cd20d7a6318259975e023209fbd7351"
+          "sha256": "6205851f7129925934540b17d6cd7d5ce40e32779cab83d397eb1e69a147dd05"
         },
         "foreign": {
           "characters": 293,
@@ -7289,14 +7289,14 @@
           "characters_with_whitespace": 354,
           "nonblank_lines": 15,
           "utf8_bytes": 354,
-          "sha256": "cda2c95b019f18766d1e0b03935c48432e1b0f8316630ed7da6930fc6b089d43"
+          "sha256": "68132d60478e3214baf8e776cf4958ec127d11212d8064a930fe65b5b39b8f2b"
         },
         "functional": {
           "characters": 232,
           "characters_with_whitespace": 354,
           "nonblank_lines": 15,
           "utf8_bytes": 354,
-          "sha256": "cda2c95b019f18766d1e0b03935c48432e1b0f8316630ed7da6930fc6b089d43"
+          "sha256": "68132d60478e3214baf8e776cf4958ec127d11212d8064a930fe65b5b39b8f2b"
         },
         "foreign": {
           "characters": 568,
@@ -7343,14 +7343,14 @@
           "characters_with_whitespace": 269,
           "nonblank_lines": 11,
           "utf8_bytes": 269,
-          "sha256": "e5c4efe7c65b4003bc9eac99ec2bb42d753e426459cd6a6223ef2116cc858a97"
+          "sha256": "212523be3768e2134c9a956e3429afd35fbd3e5a4a709fe85bf02642608dd3ae"
         },
         "functional": {
           "characters": 196,
           "characters_with_whitespace": 269,
           "nonblank_lines": 11,
           "utf8_bytes": 269,
-          "sha256": "e5c4efe7c65b4003bc9eac99ec2bb42d753e426459cd6a6223ef2116cc858a97"
+          "sha256": "212523be3768e2134c9a956e3429afd35fbd3e5a4a709fe85bf02642608dd3ae"
         },
         "foreign": {
           "characters": 909,
@@ -7370,14 +7370,14 @@
           "characters_with_whitespace": 222,
           "nonblank_lines": 10,
           "utf8_bytes": 222,
-          "sha256": "da47f9648442899d020cf3e69710aff8b25672281775717b864a5bfd75b90a35"
+          "sha256": "241c4361be5edf04a2b8af75e6cca980c41d0380e61ee63e5b8496267d4b39c9"
         },
         "functional": {
           "characters": 146,
           "characters_with_whitespace": 222,
           "nonblank_lines": 10,
           "utf8_bytes": 222,
-          "sha256": "da47f9648442899d020cf3e69710aff8b25672281775717b864a5bfd75b90a35"
+          "sha256": "241c4361be5edf04a2b8af75e6cca980c41d0380e61ee63e5b8496267d4b39c9"
         },
         "foreign": {
           "characters": 911,
@@ -7481,11 +7481,11 @@
           "sha256": "7b2ede7752f8dfe0e5636e0e543ab32f5242d47d9aa056815733bd07eefd07ce"
         },
         "functional": {
-          "characters": 161,
-          "characters_with_whitespace": 209,
+          "characters": 160,
+          "characters_with_whitespace": 208,
           "nonblank_lines": 6,
-          "utf8_bytes": 209,
-          "sha256": "2274a8ea6cabdd4d69e8670c0e3d60d781346e702946db3c7ec37cecf0c4302c"
+          "utf8_bytes": 208,
+          "sha256": "dd304be77b92a011017f1e147ad4f9d8c4f6745a853fd8a304f5102113f99ccb"
         },
         "foreign": {
           "characters": 146,
@@ -7505,14 +7505,14 @@
           "characters_with_whitespace": 505,
           "nonblank_lines": 24,
           "utf8_bytes": 505,
-          "sha256": "a258c1fd3af2e73c6b8ef37bdbd5dd877bc96acfacbf6113e85bca86e796573c"
+          "sha256": "589ab837dcd55913fa48e523f89e8cb41b39b5ff6b97f04efafcd0aea3dc4288"
         },
         "functional": {
           "characters": 299,
           "characters_with_whitespace": 473,
           "nonblank_lines": 22,
           "utf8_bytes": 473,
-          "sha256": "e8bd80ba43be8d3915e7b909667301159007dc009fcee5f90ae47cae69d120e4"
+          "sha256": "5295a4e3a25f27f3d70eb209c491f2877855f411d16bc22a4dc2bd4a42cdf7a1"
         },
         "foreign": {
           "characters": 459,
@@ -7559,14 +7559,14 @@
           "characters_with_whitespace": 957,
           "nonblank_lines": 39,
           "utf8_bytes": 957,
-          "sha256": "22891a4aa17037e6f3b8cc2d44e6174b0bbb2bf07cade4570913b0a6d0ba3171"
+          "sha256": "10f869858d845d1437ce254f3e59319ca2c45dffc6e6b4ec55671b233becc145"
         },
         "functional": {
           "characters": 596,
           "characters_with_whitespace": 957,
           "nonblank_lines": 39,
           "utf8_bytes": 957,
-          "sha256": "22891a4aa17037e6f3b8cc2d44e6174b0bbb2bf07cade4570913b0a6d0ba3171"
+          "sha256": "10f869858d845d1437ce254f3e59319ca2c45dffc6e6b4ec55671b233becc145"
         },
         "foreign": {
           "characters": 885,
@@ -7661,13 +7661,13 @@
           "characters": 184,
           "nonblank_lines": 10,
           "utf8_bytes": 270,
-          "sha256": "5894c0acf0e7413ae66e710edc3ee227b5373814e8c692be53c2b0b3ff30aeb9"
+          "sha256": "8dacbc8a8dbbb20a15d99081e676efb3ff4272dde6c0f3eb9bead644b16a15c7"
         },
         "lmx": {
-          "characters": 2053,
+          "characters": 2051,
           "nonblank_lines": 165,
-          "utf8_bytes": 3435,
-          "sha256": "c96c5dc1d69604a85c00302fc84d69e1fd5683c98f8457bd1279393ed043a752"
+          "utf8_bytes": 3433,
+          "sha256": "5a1a9ba94ec115ed8f1514bea38f02f97c2737e27d16a44ba5f46e09fec7fea9"
         },
         "haskell": {
           "characters": 79,
@@ -7752,16 +7752,16 @@
           "LMX_Fn_Receivers/src/sequences_core.lmx"
         ],
         "lmx_entry": {
-          "characters": 500,
+          "characters": 497,
           "nonblank_lines": 18,
-          "utf8_bytes": 682,
-          "sha256": "06219f1c32ad86a0cdcf20af6bdaf4c3a01aa553dff94c1539e000c93ba8530f"
+          "utf8_bytes": 679,
+          "sha256": "998c29bdd3ff06f860085acd9e469aeb27ee37591ef31e4ada45517ce163641d"
         },
         "lmx": {
-          "characters": 15473,
+          "characters": 15425,
           "nonblank_lines": 798,
-          "utf8_bytes": 23383,
-          "sha256": "9ab86060c737382a782133f955268751f2972338ee8203929a78096ac0f5ddb7"
+          "utf8_bytes": 23335,
+          "sha256": "05fc0986d508c59af1634a35d0c03f8cb65e9d24bba29d9a636eaff5ae502c38"
         },
         "haskell": {
           "characters": 699,
@@ -7839,16 +7839,16 @@
           "LMX_Fn_Receivers/src/sequences_core.lmx"
         ],
         "lmx_entry": {
-          "characters": 454,
+          "characters": 452,
           "nonblank_lines": 16,
-          "utf8_bytes": 620,
-          "sha256": "4652a73fd712e701065b19dde0f5c2362ec926a0cb8961082c0480765e68e477"
+          "utf8_bytes": 618,
+          "sha256": "9c0d890486201a73238ba294314d6d1f4aee3d75d5a900c4fa5b86182787ef3a"
         },
         "lmx": {
-          "characters": 13575,
+          "characters": 13532,
           "nonblank_lines": 719,
-          "utf8_bytes": 20720,
-          "sha256": "94ca15b09699df137c99ebe6e1ed970d586e5e8336e88f5b147554aac3fa9dfa"
+          "utf8_bytes": 20677,
+          "sha256": "94c50c5ba10d6ffd6c591ad42a3675a9d068edb33bc6d55d9fd6fa5615d29211"
         },
         "haskell": {
           "characters": 389,
@@ -7929,16 +7929,16 @@
           "LMX_Fn_Receivers/src/sequences_core.lmx"
         ],
         "lmx_entry": {
-          "characters": 1022,
+          "characters": 1021,
           "nonblank_lines": 47,
-          "utf8_bytes": 1475,
-          "sha256": "6c3b71dd66881409f9ce5da9b5241af9b7c9d21a9d584dbf1216aa9b35eb7bd4"
+          "utf8_bytes": 1474,
+          "sha256": "e1531f4b020719e4eb47be954493d100973b422df92fa1853b0ef34bde2c6830"
         },
         "lmx": {
-          "characters": 13856,
+          "characters": 13815,
           "nonblank_lines": 732,
-          "utf8_bytes": 21148,
-          "sha256": "b080de94007ff24b451dbecb4675996894e31ce083eef177c43b89ec0c6c560e"
+          "utf8_bytes": 21107,
+          "sha256": "a44a12ccf84246cc2b01a1cdadf344207e566ec24c5d812a3da427e635ea2367"
         },
         "haskell": {
           "characters": 1309,
@@ -8050,16 +8050,16 @@
             "LMX_Fn_Receivers/src/sequences_core.lmx"
           ],
           "lmx_entry": {
-            "characters": 344,
+            "characters": 343,
             "nonblank_lines": 16,
-            "utf8_bytes": 542,
-            "sha256": "47a5d87462cf4f56945ea5f8bf2fb1a7373196c740b7993dee74fe6187d37f2c"
+            "utf8_bytes": 541,
+            "sha256": "fb0d282df7e14aab17e490972eb3204acdaf18ada56ecdefa8f2a9638bb90403"
           },
           "lmx": {
-            "characters": 13178,
+            "characters": 13137,
             "nonblank_lines": 701,
-            "utf8_bytes": 20215,
-            "sha256": "6905dfe23ee03b6ee2c7981f51e1f0784fab21f6ac0dc583a440a9fbbef582ef"
+            "utf8_bytes": 20174,
+            "sha256": "82d9964ebbf01f4fd8fe6dd1b7d018b70e784d0bafd5b2bb046043401e3c37b8"
           },
           "different_failure_api": true,
           "included_in_primary_metric": false
@@ -8119,9 +8119,9 @@
           "FxBind"
         ],
         "primary": {
-          "characters": 421,
-          "lines": 28,
-          "utf8_bytes": 638
+          "characters": 389,
+          "lines": 26,
+          "utf8_bytes": 593
         },
         "shared_definitions": [
           "FxAppend",
@@ -8156,9 +8156,9 @@
           "FxTypeTokens"
         ],
         "shared": {
-          "characters": 8621,
-          "lines": 500,
-          "utf8_bytes": 13366
+          "characters": 8372,
+          "lines": 487,
+          "utf8_bytes": 13024
         },
         "external_or_failure_identifiers": [
           "FxArity",
@@ -8186,47 +8186,47 @@
             "characters": 184,
             "lines": 10,
             "utf8_bytes": 270,
-            "sha256": "5894c0acf0e7413ae66e710edc3ee227b5373814e8c692be53c2b0b3ff30aeb9"
+            "sha256": "8dacbc8a8dbbb20a15d99081e676efb3ff4272dde6c0f3eb9bead644b16a15c7"
           },
           {
             "name": "FxBind",
             "source": "src/containers.lmx",
-            "characters": 208,
-            "lines": 12,
-            "utf8_bytes": 308,
-            "sha256": "b6ca797a197c09b7dc7999bcfbbb216f7fad9d96cd5695951591a2c0603d9b29"
+            "characters": 190,
+            "lines": 11,
+            "utf8_bytes": 283,
+            "sha256": "b8d6d41b86c3cc93d7709885221f10b9f8e7c46a51b472cbdbfa55e1058df862"
           },
           {
             "name": "FxBindChain",
             "source": "src/monadic_forms.lmx",
-            "characters": 285,
-            "lines": 18,
-            "utf8_bytes": 471,
-            "sha256": "e26d62b75bec4e1d3084006f1da889bc75e1a1e88cfb8010e77ea56d03849dd3"
+            "characters": 254,
+            "lines": 17,
+            "utf8_bytes": 431,
+            "sha256": "01eb3d91afcb422efc20d9023c4c2fd1c24e961869501aad7c49ba69cd954f24"
           },
           {
             "name": "FxBindOperandTail",
             "source": "src/monadic_forms.lmx",
-            "characters": 83,
-            "lines": 5,
-            "utf8_bytes": 110,
-            "sha256": "ca33d97656ef0d6d02d5adcbf08f26c472f4e5997951216a7e218bddc0a48e6d"
+            "characters": 69,
+            "lines": 4,
+            "utf8_bytes": 90,
+            "sha256": "2c3b2119d00d8d54504745f63d90134b94b8246389895d2114d44e5989e82893"
           },
           {
             "name": "FxBuild",
             "source": "src/generic_functions.lmx",
-            "characters": 357,
+            "characters": 352,
             "lines": 15,
-            "utf8_bytes": 489,
-            "sha256": "5e7f65004ce1091e0d4c33bafed648ca8c360163c1361d0f070a3f3e3809b2f9"
+            "utf8_bytes": 484,
+            "sha256": "6d71e4092e14b7220734ee7b8ba59123610d5ff55d490341e71271a5f530f93b"
           },
           {
             "name": "FxCaptureFailures",
             "source": "src/generic_functions.lmx",
-            "characters": 122,
+            "characters": 121,
             "lines": 7,
-            "utf8_bytes": 177,
-            "sha256": "ad417bcc5ac099680c668045a3f5bc1f00b07df00a131fbb8698d9054a872870"
+            "utf8_bytes": 176,
+            "sha256": "1d1f30e5a69566377eb65cb839d8ee0b5e582d8f9f685f2ad9b45ab0939f28d1"
           },
           {
             "name": "FxCaptureOne",
@@ -8255,34 +8255,34 @@
           {
             "name": "FxFailures",
             "source": "src/generic_runtime.lmx",
-            "characters": 170,
+            "characters": 169,
             "lines": 8,
-            "utf8_bytes": 286,
-            "sha256": "f334924b701dfc3007701c4f4c8c659899d174233e139bc2143e73129bd491e1"
+            "utf8_bytes": 285,
+            "sha256": "bcb962788db28c28dea5db35bb995708e932c974aeb819a425b2eb71dd9fae29"
           },
           {
             "name": "FxFormat",
             "source": "src/coreStandardText.lmx",
-            "characters": 570,
+            "characters": 566,
             "lines": 29,
-            "utf8_bytes": 919,
-            "sha256": "6b77dce938c8ff1bdeaa0d6376d46383eb9b874e2594df08cd41ce88d6e48571"
+            "utf8_bytes": 915,
+            "sha256": "34b88068cc96bfe813e9b050c516a31d8ef7c3b8f420a508f2dc4033fc48a09e"
           },
           {
             "name": "FxIndices",
             "source": "src/adapter_frames.lmx",
-            "characters": 200,
+            "characters": 199,
             "lines": 15,
-            "utf8_bytes": 351,
-            "sha256": "4b9186f32e24a86497eac004cb95376000d148de4a9ba6603ebe01b46f028692"
+            "utf8_bytes": 350,
+            "sha256": "1cd82bfa0416cafaba8524e4bed96082d1052e01483d57e7fcdfa3cc21d410bb"
           },
           {
             "name": "FxLabels",
             "source": "src/generic_functions.lmx",
-            "characters": 233,
+            "characters": 232,
             "lines": 14,
-            "utf8_bytes": 373,
-            "sha256": "07dbd46fb837c048448b0f88b11723906e2d47a2d809de5e53b8da3253a4f5d2"
+            "utf8_bytes": 372,
+            "sha256": "cd51202ba6369a932a649922130bb5f03468cdbbb2bc7ea74d8f11805b7c38c3"
           },
           {
             "name": "FxMaybe",
@@ -8295,18 +8295,18 @@
           {
             "name": "FxMaybeActive",
             "source": "src/monadic_forms.lmx",
-            "characters": 79,
-            "lines": 6,
-            "utf8_bytes": 113,
-            "sha256": "bd20241a8384b1b5b01b537e4c913d9648a0660744b635d171317c4758ad993a"
+            "characters": 65,
+            "lines": 5,
+            "utf8_bytes": 93,
+            "sha256": "e9188cdd88199f2f1aaeed68840fc21ed1e1ea7201e9af3a53e7ca0f7dbfbcf9"
           },
           {
             "name": "FxMaybeBindOperand",
             "source": "src/monadic_forms.lmx",
-            "characters": 167,
-            "lines": 8,
-            "utf8_bytes": 223,
-            "sha256": "c4a36b05cb28dbadd4c20a9763806a4dc8aecb2e0c46f8bce6a501d8f96fa506"
+            "characters": 154,
+            "lines": 7,
+            "utf8_bytes": 204,
+            "sha256": "b278145a405662b95eec5e1152b55d2c49d5766db893397b4ee6472910b78dde"
           },
           {
             "name": "FxNone",
@@ -8319,10 +8319,10 @@
           {
             "name": "FxOne",
             "source": "src/generic_runtime.lmx",
-            "characters": 81,
+            "characters": 80,
             "lines": 8,
-            "utf8_bytes": 141,
-            "sha256": "f6113a6bcf843f70d562f74b31553e942e0d53a31313e928023c434872cd6c21"
+            "utf8_bytes": 140,
+            "sha256": "731ab2e595333256ccdadc824fc36398c12278c8a6fb32b0a18d48eec72fd7a5"
           },
           {
             "name": "FxOwnPolicy",
@@ -8330,15 +8330,15 @@
             "characters": 478,
             "lines": 16,
             "utf8_bytes": 646,
-            "sha256": "e3fe3212358995ae797bd68c7c8fd127a5fb5194bbb3cdbf0430b4ba2a26c5ea"
+            "sha256": "ddf79561476814f692b009aee75d9ad1b7a6ba87948ebc4ad93760e7519b0008"
           },
           {
             "name": "FxRecordAdapter",
             "source": "src/generic_functions.lmx",
-            "characters": 957,
-            "lines": 34,
-            "utf8_bytes": 1339,
-            "sha256": "80ddd33e8dac4992444e9eba35e519697e96ca2cdcf69c4f31525513d8fb2214"
+            "characters": 927,
+            "lines": 32,
+            "utf8_bytes": 1289,
+            "sha256": "a88a3dc85b2b9080c4c45317616fef4cb24f5c7177e189290c455c8450bcb789"
           },
           {
             "name": "FxRecordAdapterState",
@@ -8359,66 +8359,66 @@
           {
             "name": "FxRecordOperands",
             "source": "src/generic_functions.lmx",
-            "characters": 106,
-            "lines": 8,
-            "utf8_bytes": 154,
-            "sha256": "f248cd53fe26e119b8382d761b65f6e96f29392097573eadeb07185418218634"
+            "characters": 93,
+            "lines": 7,
+            "utf8_bytes": 135,
+            "sha256": "30bc6c2b22ac7edff2c7fc128b695c2142e68d490349c41d1f4d8397bd0ec44e"
           },
           {
             "name": "FxSeqAllocate",
             "source": "src/sequences_core.lmx",
-            "characters": 262,
-            "lines": 15,
-            "utf8_bytes": 400,
-            "sha256": "1082b89ffa03c0f5f7c9742d1cad48d6e6d93069824bd3f8a2c884540ea97329"
+            "characters": 238,
+            "lines": 14,
+            "utf8_bytes": 369,
+            "sha256": "c39251bd9de105efe4254347c427e6bda8af1ede3d9ea55bcdf2b79738a7d53a"
           },
           {
             "name": "FxSeqConcat",
             "source": "src/sequences.lmx",
-            "characters": 919,
-            "lines": 47,
-            "utf8_bytes": 1554,
-            "sha256": "ea582807a3bbb6754d93c789d88fbc4ccfc01949f525a2254bed1907dac85b76"
+            "characters": 899,
+            "lines": 46,
+            "utf8_bytes": 1528,
+            "sha256": "29ba2632a07f3a87be0ebacd92643d2f0e6a21a80f3e2b82966fd994f5c07386"
           },
           {
             "name": "FxSeqInfo",
             "source": "src/sequences_core.lmx",
-            "characters": 115,
-            "lines": 7,
-            "utf8_bytes": 161,
-            "sha256": "073b4c5fefea93e5e74f65f74dfe6edf805c0d70cb0a75b79615eeda5778d088"
+            "characters": 100,
+            "lines": 6,
+            "utf8_bytes": 140,
+            "sha256": "e57ff1719f6d294e792be799bc2eefc42e856c665a5913c87da1c8fe96bd4a77"
           },
           {
             "name": "FxSeqRead",
             "source": "src/sequences_core.lmx",
-            "characters": 160,
-            "lines": 8,
-            "utf8_bytes": 218,
-            "sha256": "3a254b93dbbb368710512ad7fa190840fa4a4ca75a69cfc4c25304c82fbfec6e"
+            "characters": 140,
+            "lines": 7,
+            "utf8_bytes": 191,
+            "sha256": "135d51fc4e83affce4d006278afec941a77260f449fdda2abc2a4984e9b69948"
           },
           {
             "name": "FxSeqReverse",
             "source": "src/sequences.lmx",
-            "characters": 304,
-            "lines": 15,
-            "utf8_bytes": 461,
-            "sha256": "5b605dfe1bbd708a2232355575cd893d6d0e22a954c0760137b3a4650f26bad5"
+            "characters": 288,
+            "lines": 14,
+            "utf8_bytes": 439,
+            "sha256": "6b7a9a6a4f580bef948ccf7574e328213c80849aa337c62c859568e78e4c73c2"
           },
           {
             "name": "FxSeqSize",
             "source": "src/sequences_core.lmx",
-            "characters": 198,
-            "lines": 13,
-            "utf8_bytes": 320,
-            "sha256": "dd472a768435a38f6cbeceaadfb445a5494dace2d0e89d6d4e8a9253a788427c"
+            "characters": 175,
+            "lines": 12,
+            "utf8_bytes": 289,
+            "sha256": "a15a9d7510882c6e0b6e2ea20332d9017bb0a28de4572d2fbcba5365db13e795"
           },
           {
             "name": "FxSome",
             "source": "src/containers.lmx",
-            "characters": 128,
-            "lines": 9,
-            "utf8_bytes": 200,
-            "sha256": "6be6e6f63b74ae874995f101ade083030c297c5e2f6e7f934b80931e7edc3180"
+            "characters": 114,
+            "lines": 8,
+            "utf8_bytes": 180,
+            "sha256": "a57dd72df42f856fa0b3d9def7b793526d05cca3b6f133ed757d05faef14f0aa"
           },
           {
             "name": "FxThrows",
@@ -8431,10 +8431,10 @@
           {
             "name": "FxTry",
             "source": "src/generic_runtime.lmx",
-            "characters": 163,
+            "characters": 161,
             "lines": 8,
-            "utf8_bytes": 222,
-            "sha256": "79e3a339ecb10e7e413fa5603c85baed81e7017d9e3031c5af18f3088918abf0"
+            "utf8_bytes": 220,
+            "sha256": "d662618a32aebeff25d776dc6b1ce03fc3c3c07c85ea259c3d5316eeb59992c7"
           },
           {
             "name": "FxTypeTokens",
@@ -8455,9 +8455,9 @@
           "FxTrampoline"
         ],
         "primary": {
-          "characters": 574,
-          "lines": 34,
-          "utf8_bytes": 875
+          "characters": 559,
+          "lines": 33,
+          "utf8_bytes": 854
         },
         "shared_definitions": [
           "FxAppend",
@@ -8488,9 +8488,9 @@
           "FxTypeTokens"
         ],
         "shared": {
-          "characters": 8007,
-          "lines": 463,
-          "utf8_bytes": 12445
+          "characters": 7830,
+          "lines": 454,
+          "utf8_bytes": 12202
         },
         "external_or_failure_identifiers": [
           "FxArity",
@@ -8518,7 +8518,7 @@
             "characters": 184,
             "lines": 10,
             "utf8_bytes": 270,
-            "sha256": "5894c0acf0e7413ae66e710edc3ee227b5373814e8c692be53c2b0b3ff30aeb9"
+            "sha256": "8dacbc8a8dbbb20a15d99081e676efb3ff4272dde6c0f3eb9bead644b16a15c7"
           },
           {
             "name": "FxBounce",
@@ -8531,18 +8531,18 @@
           {
             "name": "FxBuild",
             "source": "src/generic_functions.lmx",
-            "characters": 357,
+            "characters": 352,
             "lines": 15,
-            "utf8_bytes": 489,
-            "sha256": "5e7f65004ce1091e0d4c33bafed648ca8c360163c1361d0f070a3f3e3809b2f9"
+            "utf8_bytes": 484,
+            "sha256": "6d71e4092e14b7220734ee7b8ba59123610d5ff55d490341e71271a5f530f93b"
           },
           {
             "name": "FxCaptureFailures",
             "source": "src/generic_functions.lmx",
-            "characters": 122,
+            "characters": 121,
             "lines": 7,
-            "utf8_bytes": 177,
-            "sha256": "ad417bcc5ac099680c668045a3f5bc1f00b07df00a131fbb8698d9054a872870"
+            "utf8_bytes": 176,
+            "sha256": "1d1f30e5a69566377eb65cb839d8ee0b5e582d8f9f685f2ad9b45ab0939f28d1"
           },
           {
             "name": "FxCaptureOne",
@@ -8571,42 +8571,42 @@
           {
             "name": "FxDone",
             "source": "src/containers.lmx",
-            "characters": 131,
-            "lines": 9,
-            "utf8_bytes": 206,
-            "sha256": "434a705b7e14cbd441f99302377ca02cc249300e72214938f3e8ab1b56305416"
+            "characters": 117,
+            "lines": 8,
+            "utf8_bytes": 186,
+            "sha256": "14838cf607112be7d9622feb9610454a3a0dc6c78368c89c38626f40abe05dc7"
           },
           {
             "name": "FxFailures",
             "source": "src/generic_runtime.lmx",
-            "characters": 170,
+            "characters": 169,
             "lines": 8,
-            "utf8_bytes": 286,
-            "sha256": "f334924b701dfc3007701c4f4c8c659899d174233e139bc2143e73129bd491e1"
+            "utf8_bytes": 285,
+            "sha256": "bcb962788db28c28dea5db35bb995708e932c974aeb819a425b2eb71dd9fae29"
           },
           {
             "name": "FxFormat",
             "source": "src/coreStandardText.lmx",
-            "characters": 570,
+            "characters": 566,
             "lines": 29,
-            "utf8_bytes": 919,
-            "sha256": "6b77dce938c8ff1bdeaa0d6376d46383eb9b874e2594df08cd41ce88d6e48571"
+            "utf8_bytes": 915,
+            "sha256": "34b88068cc96bfe813e9b050c516a31d8ef7c3b8f420a508f2dc4033fc48a09e"
           },
           {
             "name": "FxIndices",
             "source": "src/adapter_frames.lmx",
-            "characters": 200,
+            "characters": 199,
             "lines": 15,
-            "utf8_bytes": 351,
-            "sha256": "4b9186f32e24a86497eac004cb95376000d148de4a9ba6603ebe01b46f028692"
+            "utf8_bytes": 350,
+            "sha256": "1cd82bfa0416cafaba8524e4bed96082d1052e01483d57e7fcdfa3cc21d410bb"
           },
           {
             "name": "FxLabels",
             "source": "src/generic_functions.lmx",
-            "characters": 233,
+            "characters": 232,
             "lines": 14,
-            "utf8_bytes": 373,
-            "sha256": "07dbd46fb837c048448b0f88b11723906e2d47a2d809de5e53b8da3253a4f5d2"
+            "utf8_bytes": 372,
+            "sha256": "cd51202ba6369a932a649922130bb5f03468cdbbb2bc7ea74d8f11805b7c38c3"
           },
           {
             "name": "FxMore",
@@ -8619,10 +8619,10 @@
           {
             "name": "FxOne",
             "source": "src/generic_runtime.lmx",
-            "characters": 81,
+            "characters": 80,
             "lines": 8,
-            "utf8_bytes": 141,
-            "sha256": "f6113a6bcf843f70d562f74b31553e942e0d53a31313e928023c434872cd6c21"
+            "utf8_bytes": 140,
+            "sha256": "731ab2e595333256ccdadc824fc36398c12278c8a6fb32b0a18d48eec72fd7a5"
           },
           {
             "name": "FxOwnPolicy",
@@ -8630,15 +8630,15 @@
             "characters": 478,
             "lines": 16,
             "utf8_bytes": 646,
-            "sha256": "e3fe3212358995ae797bd68c7c8fd127a5fb5194bbb3cdbf0430b4ba2a26c5ea"
+            "sha256": "ddf79561476814f692b009aee75d9ad1b7a6ba87948ebc4ad93760e7519b0008"
           },
           {
             "name": "FxRecordAdapter",
             "source": "src/generic_functions.lmx",
-            "characters": 957,
-            "lines": 34,
-            "utf8_bytes": 1339,
-            "sha256": "80ddd33e8dac4992444e9eba35e519697e96ca2cdcf69c4f31525513d8fb2214"
+            "characters": 927,
+            "lines": 32,
+            "utf8_bytes": 1289,
+            "sha256": "a88a3dc85b2b9080c4c45317616fef4cb24f5c7177e189290c455c8450bcb789"
           },
           {
             "name": "FxRecordAdapterState",
@@ -8659,58 +8659,58 @@
           {
             "name": "FxRecordOperands",
             "source": "src/generic_functions.lmx",
-            "characters": 106,
-            "lines": 8,
-            "utf8_bytes": 154,
-            "sha256": "f248cd53fe26e119b8382d761b65f6e96f29392097573eadeb07185418218634"
+            "characters": 93,
+            "lines": 7,
+            "utf8_bytes": 135,
+            "sha256": "30bc6c2b22ac7edff2c7fc128b695c2142e68d490349c41d1f4d8397bd0ec44e"
           },
           {
             "name": "FxSeqAllocate",
             "source": "src/sequences_core.lmx",
-            "characters": 262,
-            "lines": 15,
-            "utf8_bytes": 400,
-            "sha256": "1082b89ffa03c0f5f7c9742d1cad48d6e6d93069824bd3f8a2c884540ea97329"
+            "characters": 238,
+            "lines": 14,
+            "utf8_bytes": 369,
+            "sha256": "c39251bd9de105efe4254347c427e6bda8af1ede3d9ea55bcdf2b79738a7d53a"
           },
           {
             "name": "FxSeqConcat",
             "source": "src/sequences.lmx",
-            "characters": 919,
-            "lines": 47,
-            "utf8_bytes": 1554,
-            "sha256": "ea582807a3bbb6754d93c789d88fbc4ccfc01949f525a2254bed1907dac85b76"
+            "characters": 899,
+            "lines": 46,
+            "utf8_bytes": 1528,
+            "sha256": "29ba2632a07f3a87be0ebacd92643d2f0e6a21a80f3e2b82966fd994f5c07386"
           },
           {
             "name": "FxSeqInfo",
             "source": "src/sequences_core.lmx",
-            "characters": 115,
-            "lines": 7,
-            "utf8_bytes": 161,
-            "sha256": "073b4c5fefea93e5e74f65f74dfe6edf805c0d70cb0a75b79615eeda5778d088"
+            "characters": 100,
+            "lines": 6,
+            "utf8_bytes": 140,
+            "sha256": "e57ff1719f6d294e792be799bc2eefc42e856c665a5913c87da1c8fe96bd4a77"
           },
           {
             "name": "FxSeqRead",
             "source": "src/sequences_core.lmx",
-            "characters": 160,
-            "lines": 8,
-            "utf8_bytes": 218,
-            "sha256": "3a254b93dbbb368710512ad7fa190840fa4a4ca75a69cfc4c25304c82fbfec6e"
+            "characters": 140,
+            "lines": 7,
+            "utf8_bytes": 191,
+            "sha256": "135d51fc4e83affce4d006278afec941a77260f449fdda2abc2a4984e9b69948"
           },
           {
             "name": "FxSeqReverse",
             "source": "src/sequences.lmx",
-            "characters": 304,
-            "lines": 15,
-            "utf8_bytes": 461,
-            "sha256": "5b605dfe1bbd708a2232355575cd893d6d0e22a954c0760137b3a4650f26bad5"
+            "characters": 288,
+            "lines": 14,
+            "utf8_bytes": 439,
+            "sha256": "6b7a9a6a4f580bef948ccf7574e328213c80849aa337c62c859568e78e4c73c2"
           },
           {
             "name": "FxSeqSize",
             "source": "src/sequences_core.lmx",
-            "characters": 198,
-            "lines": 13,
-            "utf8_bytes": 320,
-            "sha256": "dd472a768435a38f6cbeceaadfb445a5494dace2d0e89d6d4e8a9253a788427c"
+            "characters": 175,
+            "lines": 12,
+            "utf8_bytes": 289,
+            "sha256": "a15a9d7510882c6e0b6e2ea20332d9017bb0a28de4572d2fbcba5365db13e795"
           },
           {
             "name": "FxThrows",
@@ -8723,18 +8723,18 @@
           {
             "name": "FxTrampoline",
             "source": "src/containers.lmx",
-            "characters": 190,
+            "characters": 189,
             "lines": 10,
-            "utf8_bytes": 282,
-            "sha256": "d7de570e7d9866e740e459f3f0cac956868f8a4cedfb537211a8382744441289"
+            "utf8_bytes": 281,
+            "sha256": "938df3f461c6a7821e3a392cbb393245c9eef80883e7372d8a0425c742bfc3e4"
           },
           {
             "name": "FxTry",
             "source": "src/generic_runtime.lmx",
-            "characters": 163,
+            "characters": 161,
             "lines": 8,
-            "utf8_bytes": 222,
-            "sha256": "79e3a339ecb10e7e413fa5603c85baed81e7017d9e3031c5af18f3088918abf0"
+            "utf8_bytes": 220,
+            "sha256": "d662618a32aebeff25d776dc6b1ce03fc3c3c07c85ea259c3d5316eeb59992c7"
           },
           {
             "name": "FxTypeTokens",
@@ -8752,9 +8752,9 @@
           "FxAround"
         ],
         "primary": {
-          "characters": 404,
+          "characters": 401,
           "lines": 18,
-          "utf8_bytes": 563
+          "utf8_bytes": 560
         },
         "shared_definitions": [
           "FxAppend",
@@ -8768,9 +8768,9 @@
           "FxTry"
         ],
         "shared": {
-          "characters": 3848,
-          "lines": 263,
-          "utf8_bytes": 6294
+          "characters": 3744,
+          "lines": 258,
+          "utf8_bytes": 6156
         },
         "external_or_failure_identifiers": [
           "FxArity",
@@ -8798,55 +8798,55 @@
             "characters": 184,
             "lines": 10,
             "utf8_bytes": 270,
-            "sha256": "5894c0acf0e7413ae66e710edc3ee227b5373814e8c692be53c2b0b3ff30aeb9"
+            "sha256": "8dacbc8a8dbbb20a15d99081e676efb3ff4272dde6c0f3eb9bead644b16a15c7"
           },
           {
             "name": "FxAround",
             "source": "src/generic_wrappers.lmx",
-            "characters": 404,
+            "characters": 401,
             "lines": 18,
-            "utf8_bytes": 563,
-            "sha256": "da47de8297b35ee33dacdc5b78131e96ec696d9966e49282bc0f2b17111756b9"
+            "utf8_bytes": 560,
+            "sha256": "4358e1157cd379ff1da5aca4d8f93ab7bc03274b521976994aad14d2bd69ab6d"
           },
           {
             "name": "FxSeqAllocate",
             "source": "src/sequences_core.lmx",
-            "characters": 262,
-            "lines": 15,
-            "utf8_bytes": 400,
-            "sha256": "1082b89ffa03c0f5f7c9742d1cad48d6e6d93069824bd3f8a2c884540ea97329"
+            "characters": 238,
+            "lines": 14,
+            "utf8_bytes": 369,
+            "sha256": "c39251bd9de105efe4254347c427e6bda8af1ede3d9ea55bcdf2b79738a7d53a"
           },
           {
             "name": "FxSeqConcat",
             "source": "src/sequences.lmx",
-            "characters": 919,
-            "lines": 47,
-            "utf8_bytes": 1554,
-            "sha256": "ea582807a3bbb6754d93c789d88fbc4ccfc01949f525a2254bed1907dac85b76"
+            "characters": 899,
+            "lines": 46,
+            "utf8_bytes": 1528,
+            "sha256": "29ba2632a07f3a87be0ebacd92643d2f0e6a21a80f3e2b82966fd994f5c07386"
           },
           {
             "name": "FxSeqInfo",
             "source": "src/sequences_core.lmx",
-            "characters": 115,
-            "lines": 7,
-            "utf8_bytes": 161,
-            "sha256": "073b4c5fefea93e5e74f65f74dfe6edf805c0d70cb0a75b79615eeda5778d088"
+            "characters": 100,
+            "lines": 6,
+            "utf8_bytes": 140,
+            "sha256": "e57ff1719f6d294e792be799bc2eefc42e856c665a5913c87da1c8fe96bd4a77"
           },
           {
             "name": "FxSeqRead",
             "source": "src/sequences_core.lmx",
-            "characters": 160,
-            "lines": 8,
-            "utf8_bytes": 218,
-            "sha256": "3a254b93dbbb368710512ad7fa190840fa4a4ca75a69cfc4c25304c82fbfec6e"
+            "characters": 140,
+            "lines": 7,
+            "utf8_bytes": 191,
+            "sha256": "135d51fc4e83affce4d006278afec941a77260f449fdda2abc2a4984e9b69948"
           },
           {
             "name": "FxSeqSize",
             "source": "src/sequences_core.lmx",
-            "characters": 198,
-            "lines": 13,
-            "utf8_bytes": 320,
-            "sha256": "dd472a768435a38f6cbeceaadfb445a5494dace2d0e89d6d4e8a9253a788427c"
+            "characters": 175,
+            "lines": 12,
+            "utf8_bytes": 289,
+            "sha256": "a15a9d7510882c6e0b6e2ea20332d9017bb0a28de4572d2fbcba5365db13e795"
           },
           {
             "name": "FxThrows",
@@ -8859,10 +8859,10 @@
           {
             "name": "FxTry",
             "source": "src/generic_runtime.lmx",
-            "characters": 163,
+            "characters": 161,
             "lines": 8,
-            "utf8_bytes": 222,
-            "sha256": "79e3a339ecb10e7e413fa5603c85baed81e7017d9e3031c5af18f3088918abf0"
+            "utf8_bytes": 220,
+            "sha256": "d662618a32aebeff25d776dc6b1ce03fc3c3c07c85ea259c3d5316eeb59992c7"
           }
         ]
       },
@@ -8872,9 +8872,9 @@
           "FxPartial"
         ],
         "primary": {
-          "characters": 500,
+          "characters": 497,
           "lines": 18,
-          "utf8_bytes": 682
+          "utf8_bytes": 679
         },
         "shared_definitions": [
           "FxAppend",
@@ -8927,9 +8927,9 @@
           "FxWrap"
         ],
         "shared": {
-          "characters": 15250,
-          "lines": 795,
-          "utf8_bytes": 23087
+          "characters": 14928,
+          "lines": 780,
+          "utf8_bytes": 22655
         },
         "external_or_failure_identifiers": [
           "FxArity",
@@ -8957,7 +8957,7 @@
             "characters": 184,
             "lines": 10,
             "utf8_bytes": 270,
-            "sha256": "5894c0acf0e7413ae66e710edc3ee227b5373814e8c692be53c2b0b3ff30aeb9"
+            "sha256": "8dacbc8a8dbbb20a15d99081e676efb3ff4272dde6c0f3eb9bead644b16a15c7"
           },
           {
             "name": "FxBooleanToken",
@@ -8970,18 +8970,18 @@
           {
             "name": "FxBuild",
             "source": "src/generic_functions.lmx",
-            "characters": 357,
+            "characters": 352,
             "lines": 15,
-            "utf8_bytes": 489,
-            "sha256": "5e7f65004ce1091e0d4c33bafed648ca8c360163c1361d0f070a3f3e3809b2f9"
+            "utf8_bytes": 484,
+            "sha256": "6d71e4092e14b7220734ee7b8ba59123610d5ff55d490341e71271a5f530f93b"
           },
           {
             "name": "FxCaptureFailures",
             "source": "src/generic_functions.lmx",
-            "characters": 122,
+            "characters": 121,
             "lines": 7,
-            "utf8_bytes": 177,
-            "sha256": "ad417bcc5ac099680c668045a3f5bc1f00b07df00a131fbb8698d9054a872870"
+            "utf8_bytes": 176,
+            "sha256": "1d1f30e5a69566377eb65cb839d8ee0b5e582d8f9f685f2ad9b45ab0939f28d1"
           },
           {
             "name": "FxCaptureOne",
@@ -8994,10 +8994,10 @@
           {
             "name": "FxCapturePrefix",
             "source": "src/generic_functions.lmx",
-            "characters": 377,
+            "characters": 376,
             "lines": 17,
-            "utf8_bytes": 545,
-            "sha256": "45f8c9adb20b9631337983eaf7853c6a4ae3de009a00bec5900ac713457fda4c"
+            "utf8_bytes": 544,
+            "sha256": "d838b8f82544f61e37ff9a08b0a79557652539963827870cc650964eb73eb6e9"
           },
           {
             "name": "FxConcat",
@@ -9018,10 +9018,10 @@
           {
             "name": "FxEqualFields",
             "source": "src/coreComparisonGroups.lmx",
-            "characters": 286,
-            "lines": 18,
-            "utf8_bytes": 459,
-            "sha256": "522cb60448e5823341bc04054141f6aa3f49936a5b6d91d0df2a3b9a4a721004"
+            "characters": 266,
+            "lines": 17,
+            "utf8_bytes": 432,
+            "sha256": "ae30a617d6bd92430dfccc988e79e951db7fb1c8c7d1817578d1a747f6c80149"
           },
           {
             "name": "FxEqualityTypes",
@@ -9034,26 +9034,26 @@
           {
             "name": "FxFailureFilter",
             "source": "src/generic_runtime.lmx",
-            "characters": 259,
+            "characters": 257,
             "lines": 17,
-            "utf8_bytes": 443,
-            "sha256": "aaaf6f3a179b6ea71963e8cdaff78ec33644acab436d37fa422b6c5ea573117a"
+            "utf8_bytes": 441,
+            "sha256": "e628173d3eeeb9f81bd52f1215ebd17f0cdc122c36d889c89480236adba794ee"
           },
           {
             "name": "FxFailures",
             "source": "src/generic_runtime.lmx",
-            "characters": 170,
+            "characters": 169,
             "lines": 8,
-            "utf8_bytes": 286,
-            "sha256": "f334924b701dfc3007701c4f4c8c659899d174233e139bc2143e73129bd491e1"
+            "utf8_bytes": 285,
+            "sha256": "bcb962788db28c28dea5db35bb995708e932c974aeb819a425b2eb71dd9fae29"
           },
           {
             "name": "FxFormat",
             "source": "src/coreStandardText.lmx",
-            "characters": 570,
+            "characters": 566,
             "lines": 29,
-            "utf8_bytes": 919,
-            "sha256": "6b77dce938c8ff1bdeaa0d6376d46383eb9b874e2594df08cd41ce88d6e48571"
+            "utf8_bytes": 915,
+            "sha256": "34b88068cc96bfe813e9b050c516a31d8ef7c3b8f420a508f2dc4033fc48a09e"
           },
           {
             "name": "FxForwardEngine",
@@ -9074,10 +9074,10 @@
           {
             "name": "FxFrameAttempt",
             "source": "src/adapter_frames.lmx",
-            "characters": 110,
+            "characters": 109,
             "lines": 6,
-            "utf8_bytes": 149,
-            "sha256": "39873d0830ac7fbd7b3002bcffecb5736b1a238b74331bd870cc336f69d0b48a"
+            "utf8_bytes": 148,
+            "sha256": "f2fc37d0a9b3743457b5cd8029c46d363981a360db19c0390666deba40ad3ac5"
           },
           {
             "name": "FxFullPolicy",
@@ -9085,31 +9085,31 @@
             "characters": 216,
             "lines": 8,
             "utf8_bytes": 281,
-            "sha256": "208009bab2429dba689bdd394852148ec42da476500fab13833cce8c386ed93d"
+            "sha256": "59e860bd5de8e0f45e04edc3a66e15ed57d042eb9c7939daaa7747f9d9ff5f20"
           },
           {
             "name": "FxIndices",
             "source": "src/adapter_frames.lmx",
-            "characters": 200,
+            "characters": 199,
             "lines": 15,
-            "utf8_bytes": 351,
-            "sha256": "4b9186f32e24a86497eac004cb95376000d148de4a9ba6603ebe01b46f028692"
+            "utf8_bytes": 350,
+            "sha256": "1cd82bfa0416cafaba8524e4bed96082d1052e01483d57e7fcdfa3cc21d410bb"
           },
           {
             "name": "FxLabels",
             "source": "src/generic_functions.lmx",
-            "characters": 233,
+            "characters": 232,
             "lines": 14,
-            "utf8_bytes": 373,
-            "sha256": "07dbd46fb837c048448b0f88b11723906e2d47a2d809de5e53b8da3253a4f5d2"
+            "utf8_bytes": 372,
+            "sha256": "cd51202ba6369a932a649922130bb5f03468cdbbb2bc7ea74d8f11805b7c38c3"
           },
           {
             "name": "FxOne",
             "source": "src/generic_runtime.lmx",
-            "characters": 81,
+            "characters": 80,
             "lines": 8,
-            "utf8_bytes": 141,
-            "sha256": "f6113a6bcf843f70d562f74b31553e942e0d53a31313e928023c434872cd6c21"
+            "utf8_bytes": 140,
+            "sha256": "731ab2e595333256ccdadc824fc36398c12278c8a6fb32b0a18d48eec72fd7a5"
           },
           {
             "name": "FxOwnPolicy",
@@ -9117,23 +9117,23 @@
             "characters": 478,
             "lines": 16,
             "utf8_bytes": 646,
-            "sha256": "e3fe3212358995ae797bd68c7c8fd127a5fb5194bbb3cdbf0430b4ba2a26c5ea"
+            "sha256": "ddf79561476814f692b009aee75d9ad1b7a6ba87948ebc4ad93760e7519b0008"
           },
           {
             "name": "FxPartial",
             "source": "src/generic_functions.lmx",
-            "characters": 500,
+            "characters": 497,
             "lines": 18,
-            "utf8_bytes": 682,
-            "sha256": "06219f1c32ad86a0cdcf20af6bdaf4c3a01aa553dff94c1539e000c93ba8530f"
+            "utf8_bytes": 679,
+            "sha256": "998c29bdd3ff06f860085acd9e469aeb27ee37591ef31e4ada45517ce163641d"
           },
           {
             "name": "FxPredicate",
             "source": "src/generic_combinators.lmx",
-            "characters": 377,
+            "characters": 376,
             "lines": 11,
-            "utf8_bytes": 481,
-            "sha256": "8cd47ca66f716ab9332029651836c26c21a3c160d414e412c33fe83a6861639f"
+            "utf8_bytes": 480,
+            "sha256": "bf47977bbe20edefbb7e64e833ae7a96078937789b08a1f188c630f95bb76e72"
           },
           {
             "name": "FxPredicateEngine",
@@ -9146,18 +9146,18 @@
           {
             "name": "FxPrefixPolicy",
             "source": "src/adapter_frames.lmx",
-            "characters": 283,
+            "characters": 282,
             "lines": 12,
-            "utf8_bytes": 394,
-            "sha256": "16650775ae457543f9f9bc1e9919e6b53cb6a543831912d99d75fe61abe26c63"
+            "utf8_bytes": 393,
+            "sha256": "404667a1f03eec4d3fa420175a1579506834d60d6ccf29d75a2d5e780ca0c7e1"
           },
           {
             "name": "FxRecordAdapter",
             "source": "src/generic_functions.lmx",
-            "characters": 957,
-            "lines": 34,
-            "utf8_bytes": 1339,
-            "sha256": "80ddd33e8dac4992444e9eba35e519697e96ca2cdcf69c4f31525513d8fb2214"
+            "characters": 927,
+            "lines": 32,
+            "utf8_bytes": 1289,
+            "sha256": "a88a3dc85b2b9080c4c45317616fef4cb24f5c7177e189290c455c8450bcb789"
           },
           {
             "name": "FxRecordConstructor",
@@ -9170,90 +9170,90 @@
           {
             "name": "FxRecordOperands",
             "source": "src/generic_functions.lmx",
-            "characters": 106,
-            "lines": 8,
-            "utf8_bytes": 154,
-            "sha256": "f248cd53fe26e119b8382d761b65f6e96f29392097573eadeb07185418218634"
+            "characters": 93,
+            "lines": 7,
+            "utf8_bytes": 135,
+            "sha256": "30bc6c2b22ac7edff2c7fc128b695c2142e68d490349c41d1f4d8397bd0ec44e"
           },
           {
             "name": "FxSeqAllocate",
             "source": "src/sequences_core.lmx",
-            "characters": 262,
-            "lines": 15,
-            "utf8_bytes": 400,
-            "sha256": "1082b89ffa03c0f5f7c9742d1cad48d6e6d93069824bd3f8a2c884540ea97329"
+            "characters": 238,
+            "lines": 14,
+            "utf8_bytes": 369,
+            "sha256": "c39251bd9de105efe4254347c427e6bda8af1ede3d9ea55bcdf2b79738a7d53a"
           },
           {
             "name": "FxSeqBounds",
             "source": "src/sequences_core.lmx",
-            "characters": 220,
-            "lines": 12,
-            "utf8_bytes": 325,
-            "sha256": "dbdc48443dead96e983f9f920f99a55272ac64a79d6e396e24a730a2b479b953"
+            "characters": 197,
+            "lines": 11,
+            "utf8_bytes": 294,
+            "sha256": "8fee6ee1f9e33a943c4938ee981b1b4e65d166d1d2df08f81400645c90f03d14"
           },
           {
             "name": "FxSeqConcat",
             "source": "src/sequences.lmx",
-            "characters": 919,
-            "lines": 47,
-            "utf8_bytes": 1554,
-            "sha256": "ea582807a3bbb6754d93c789d88fbc4ccfc01949f525a2254bed1907dac85b76"
+            "characters": 899,
+            "lines": 46,
+            "utf8_bytes": 1528,
+            "sha256": "29ba2632a07f3a87be0ebacd92643d2f0e6a21a80f3e2b82966fd994f5c07386"
           },
           {
             "name": "FxSeqInfo",
             "source": "src/sequences_core.lmx",
-            "characters": 115,
-            "lines": 7,
-            "utf8_bytes": 161,
-            "sha256": "073b4c5fefea93e5e74f65f74dfe6edf805c0d70cb0a75b79615eeda5778d088"
+            "characters": 100,
+            "lines": 6,
+            "utf8_bytes": 140,
+            "sha256": "e57ff1719f6d294e792be799bc2eefc42e856c665a5913c87da1c8fe96bd4a77"
           },
           {
             "name": "FxSeqPredicate",
             "source": "src/sequences_core.lmx",
-            "characters": 169,
-            "lines": 11,
-            "utf8_bytes": 263,
-            "sha256": "b508b4ebf16ad462f6dbc32b79ee15695c7a3b4361a4acbe818257fc66b22736"
+            "characters": 155,
+            "lines": 10,
+            "utf8_bytes": 243,
+            "sha256": "99a9eeb6c9e66baea233e12508333c934d144ab0aa9ce3f74f9ff6ffe4207e2d"
           },
           {
             "name": "FxSeqRead",
             "source": "src/sequences_core.lmx",
-            "characters": 160,
-            "lines": 8,
-            "utf8_bytes": 218,
-            "sha256": "3a254b93dbbb368710512ad7fa190840fa4a4ca75a69cfc4c25304c82fbfec6e"
+            "characters": 140,
+            "lines": 7,
+            "utf8_bytes": 191,
+            "sha256": "135d51fc4e83affce4d006278afec941a77260f449fdda2abc2a4984e9b69948"
           },
           {
             "name": "FxSeqReverse",
             "source": "src/sequences.lmx",
-            "characters": 304,
-            "lines": 15,
-            "utf8_bytes": 461,
-            "sha256": "5b605dfe1bbd708a2232355575cd893d6d0e22a954c0760137b3a4650f26bad5"
+            "characters": 288,
+            "lines": 14,
+            "utf8_bytes": 439,
+            "sha256": "6b7a9a6a4f580bef948ccf7574e328213c80849aa337c62c859568e78e4c73c2"
           },
           {
             "name": "FxSeqSize",
             "source": "src/sequences_core.lmx",
-            "characters": 198,
-            "lines": 13,
-            "utf8_bytes": 320,
-            "sha256": "dd472a768435a38f6cbeceaadfb445a5494dace2d0e89d6d4e8a9253a788427c"
+            "characters": 175,
+            "lines": 12,
+            "utf8_bytes": 289,
+            "sha256": "a15a9d7510882c6e0b6e2ea20332d9017bb0a28de4572d2fbcba5365db13e795"
           },
           {
             "name": "FxSeqSlice",
             "source": "src/sequences.lmx",
-            "characters": 343,
-            "lines": 17,
-            "utf8_bytes": 514,
-            "sha256": "bd4a68e22c1386d6468012089758a9c782bbe9dbd9c318572556090d2a59cae3"
+            "characters": 317,
+            "lines": 16,
+            "utf8_bytes": 480,
+            "sha256": "ef511181240b4d3572b4ac6fbf92d64214c003f0b4bcbfad0fbc3bc07852eeee"
           },
           {
             "name": "FxSequenceDifference",
             "source": "src/coreStandardLisp.lmx",
-            "characters": 790,
-            "lines": 37,
-            "utf8_bytes": 1219,
-            "sha256": "8741cec91c0851cdb04b83218e7cc6545f25fd4eb411b10bcd14d8e68144f8a2"
+            "characters": 765,
+            "lines": 36,
+            "utf8_bytes": 1186,
+            "sha256": "a770acc60683344edb330be4fc027796850c34e1262111b1f8da046da4ba54c8"
           },
           {
             "name": "FxSignatures",
@@ -9261,7 +9261,7 @@
             "characters": 211,
             "lines": 10,
             "utf8_bytes": 296,
-            "sha256": "5295f9f51303478b2254d4ffbd9bdc2c064da85447d29a39ff14d629b89978c5"
+            "sha256": "84d736758b7d13d82c9ac31643db7cab38ebbc423a2ac7b1b5a98be807496b3b"
           },
           {
             "name": "FxSlice",
@@ -9269,23 +9269,23 @@
             "characters": 251,
             "lines": 12,
             "utf8_bytes": 373,
-            "sha256": "51fe7b160d08a1d2d54d15a30667feb91324ca140fb6d8cf209f08d8ec1d6d3e"
+            "sha256": "61a151a2e78579b9acf49e1356bed7d31976291c804bb032311336b08a336ff4"
           },
           {
             "name": "FxSourcePolicy",
             "source": "src/adapter_frames.lmx",
-            "characters": 1089,
+            "characters": 1088,
             "lines": 46,
-            "utf8_bytes": 1691,
-            "sha256": "1908313c7452b38ef56b50e8d49403d1ae937b471e041c7fd02f3c9c44dc67b1"
+            "utf8_bytes": 1690,
+            "sha256": "1b748de434dfd4333c32804effa830d2457573b482d9624eb07f0f6fbfb19f0e"
           },
           {
             "name": "FxStageFailures",
             "source": "src/generic_functions.lmx",
-            "characters": 300,
+            "characters": 299,
             "lines": 11,
-            "utf8_bytes": 403,
-            "sha256": "de1658efb0245d13d57c58fee63d8892f537d67e4f6026a1b6acdd1fa13847ee"
+            "utf8_bytes": 402,
+            "sha256": "036932d08063c8e3ad8cfdde055daa192011042c934299efdd2ca9a7ec076786"
           },
           {
             "name": "FxThrows",
@@ -9298,18 +9298,18 @@
           {
             "name": "FxTry",
             "source": "src/generic_runtime.lmx",
-            "characters": 163,
+            "characters": 161,
             "lines": 8,
-            "utf8_bytes": 222,
-            "sha256": "79e3a339ecb10e7e413fa5603c85baed81e7017d9e3031c5af18f3088918abf0"
+            "utf8_bytes": 220,
+            "sha256": "d662618a32aebeff25d776dc6b1ce03fc3c3c07c85ea259c3d5316eeb59992c7"
           },
           {
             "name": "FxTwo",
             "source": "src/generic_runtime.lmx",
-            "characters": 103,
+            "characters": 102,
             "lines": 10,
-            "utf8_bytes": 180,
-            "sha256": "ff9b679b8755d2443fec0a85546698918465273e4264d5c12e58326f6dc16dab"
+            "utf8_bytes": 179,
+            "sha256": "6af33f8e2141ce38dbeca7dbe507a204c5a9df5adaf6b4855597110ebcf0f836"
           },
           {
             "name": "FxTypeTokens",
@@ -9322,18 +9322,18 @@
           {
             "name": "FxValueSame",
             "source": "src/generic_runtime.lmx",
-            "characters": 497,
-            "lines": 23,
-            "utf8_bytes": 738,
-            "sha256": "b44ef9fab2b0e16d9dfdc4e99c7234b07f12fe15386c27a225bc6cd00f5f9441"
+            "characters": 475,
+            "lines": 22,
+            "utf8_bytes": 709,
+            "sha256": "36be73f9b2578168738bdc7f234d3334e7c56526a90d2770160c7992890ba854"
           },
           {
             "name": "FxWrap",
             "source": "src/generic_runtime.lmx",
-            "characters": 940,
+            "characters": 934,
             "lines": 27,
-            "utf8_bytes": 1248,
-            "sha256": "946b1d8fc16edb9ee670605397edf149ff0fb871bc6beb3c7720b314e7bc3850"
+            "utf8_bytes": 1242,
+            "sha256": "6b95134cc8c973eb7f8779629ffb5778b35c5bad24b9915001e8ebff43c64787"
           }
         ]
       },
@@ -9348,9 +9348,9 @@
           "FxLambda"
         ],
         "primary": {
-          "characters": 1493,
+          "characters": 1481,
           "lines": 57,
-          "utf8_bytes": 2071
+          "utf8_bytes": 2059
         },
         "shared_definitions": [
           "FxAppend",
@@ -9402,9 +9402,9 @@
           "FxWrap"
         ],
         "shared": {
-          "characters": 14748,
-          "lines": 774,
-          "utf8_bytes": 22367
+          "characters": 14428,
+          "lines": 759,
+          "utf8_bytes": 21937
         },
         "external_or_failure_identifiers": [
           "FxArity",
@@ -9432,7 +9432,7 @@
             "characters": 184,
             "lines": 10,
             "utf8_bytes": 270,
-            "sha256": "5894c0acf0e7413ae66e710edc3ee227b5373814e8c692be53c2b0b3ff30aeb9"
+            "sha256": "8dacbc8a8dbbb20a15d99081e676efb3ff4272dde6c0f3eb9bead644b16a15c7"
           },
           {
             "name": "FxBooleanToken",
@@ -9445,18 +9445,18 @@
           {
             "name": "FxBuild",
             "source": "src/generic_functions.lmx",
-            "characters": 357,
+            "characters": 352,
             "lines": 15,
-            "utf8_bytes": 489,
-            "sha256": "5e7f65004ce1091e0d4c33bafed648ca8c360163c1361d0f070a3f3e3809b2f9"
+            "utf8_bytes": 484,
+            "sha256": "6d71e4092e14b7220734ee7b8ba59123610d5ff55d490341e71271a5f530f93b"
           },
           {
             "name": "FxCaptureFailures",
             "source": "src/generic_functions.lmx",
-            "characters": 122,
+            "characters": 121,
             "lines": 7,
-            "utf8_bytes": 177,
-            "sha256": "ad417bcc5ac099680c668045a3f5bc1f00b07df00a131fbb8698d9054a872870"
+            "utf8_bytes": 176,
+            "sha256": "1d1f30e5a69566377eb65cb839d8ee0b5e582d8f9f685f2ad9b45ab0939f28d1"
           },
           {
             "name": "FxCaptureOne",
@@ -9493,10 +9493,10 @@
           {
             "name": "FxEqualFields",
             "source": "src/coreComparisonGroups.lmx",
-            "characters": 286,
-            "lines": 18,
-            "utf8_bytes": 459,
-            "sha256": "522cb60448e5823341bc04054141f6aa3f49936a5b6d91d0df2a3b9a4a721004"
+            "characters": 266,
+            "lines": 17,
+            "utf8_bytes": 432,
+            "sha256": "ae30a617d6bd92430dfccc988e79e951db7fb1c8c7d1817578d1a747f6c80149"
           },
           {
             "name": "FxEqualityTypes",
@@ -9509,26 +9509,26 @@
           {
             "name": "FxFailureFilter",
             "source": "src/generic_runtime.lmx",
-            "characters": 259,
+            "characters": 257,
             "lines": 17,
-            "utf8_bytes": 443,
-            "sha256": "aaaf6f3a179b6ea71963e8cdaff78ec33644acab436d37fa422b6c5ea573117a"
+            "utf8_bytes": 441,
+            "sha256": "e628173d3eeeb9f81bd52f1215ebd17f0cdc122c36d889c89480236adba794ee"
           },
           {
             "name": "FxFailures",
             "source": "src/generic_runtime.lmx",
-            "characters": 170,
+            "characters": 169,
             "lines": 8,
-            "utf8_bytes": 286,
-            "sha256": "f334924b701dfc3007701c4f4c8c659899d174233e139bc2143e73129bd491e1"
+            "utf8_bytes": 285,
+            "sha256": "bcb962788db28c28dea5db35bb995708e932c974aeb819a425b2eb71dd9fae29"
           },
           {
             "name": "FxFormat",
             "source": "src/coreStandardText.lmx",
-            "characters": 570,
+            "characters": 566,
             "lines": 29,
-            "utf8_bytes": 919,
-            "sha256": "6b77dce938c8ff1bdeaa0d6376d46383eb9b874e2594df08cd41ce88d6e48571"
+            "utf8_bytes": 915,
+            "sha256": "34b88068cc96bfe813e9b050c516a31d8ef7c3b8f420a508f2dc4033fc48a09e"
           },
           {
             "name": "FxForwardEngine",
@@ -9549,10 +9549,10 @@
           {
             "name": "FxFrameAttempt",
             "source": "src/adapter_frames.lmx",
-            "characters": 110,
+            "characters": 109,
             "lines": 6,
-            "utf8_bytes": 149,
-            "sha256": "39873d0830ac7fbd7b3002bcffecb5736b1a238b74331bd870cc336f69d0b48a"
+            "utf8_bytes": 148,
+            "sha256": "f2fc37d0a9b3743457b5cd8029c46d363981a360db19c0390666deba40ad3ac5"
           },
           {
             "name": "FxFrameRead",
@@ -9560,7 +9560,7 @@
             "characters": 158,
             "lines": 8,
             "utf8_bytes": 220,
-            "sha256": "d349b76d5593755f75d9880a297c2cc8f622f5386e8fc5e207ab436446839b10"
+            "sha256": "2791dbc39823008a8246c961047580dda8ccbc5c422de53d683434f939f528a9"
           },
           {
             "name": "FxFullPolicy",
@@ -9568,55 +9568,55 @@
             "characters": 216,
             "lines": 8,
             "utf8_bytes": 281,
-            "sha256": "208009bab2429dba689bdd394852148ec42da476500fab13833cce8c386ed93d"
+            "sha256": "59e860bd5de8e0f45e04edc3a66e15ed57d042eb9c7939daaa7747f9d9ff5f20"
           },
           {
             "name": "FxIndices",
             "source": "src/adapter_frames.lmx",
-            "characters": 200,
+            "characters": 199,
             "lines": 15,
-            "utf8_bytes": 351,
-            "sha256": "4b9186f32e24a86497eac004cb95376000d148de4a9ba6603ebe01b46f028692"
+            "utf8_bytes": 350,
+            "sha256": "1cd82bfa0416cafaba8524e4bed96082d1052e01483d57e7fcdfa3cc21d410bb"
           },
           {
             "name": "FxLabels",
             "source": "src/generic_functions.lmx",
-            "characters": 233,
+            "characters": 232,
             "lines": 14,
-            "utf8_bytes": 373,
-            "sha256": "07dbd46fb837c048448b0f88b11723906e2d47a2d809de5e53b8da3253a4f5d2"
+            "utf8_bytes": 372,
+            "sha256": "cd51202ba6369a932a649922130bb5f03468cdbbb2bc7ea74d8f11805b7c38c3"
           },
           {
             "name": "FxLambda",
             "source": "src/generic_functions.lmx",
-            "characters": 179,
+            "characters": 177,
             "lines": 8,
-            "utf8_bytes": 243,
-            "sha256": "efc6c9e5ab155de7058652fe03b8da50cd852b15d1d7296546ad13cb15290897"
+            "utf8_bytes": 241,
+            "sha256": "dade1237f4106a057a48bca80f2c32b1799e193d9941d4d0042e6dab915b0ef6"
           },
           {
             "name": "FxLambdaMiddleEngine",
             "source": "src/generic_functions.lmx",
-            "characters": 408,
+            "characters": 407,
             "lines": 13,
-            "utf8_bytes": 529,
-            "sha256": "49005f717920c3510cc8c620a5b3b7d97c72b5759430cb321243967da185fb4e"
+            "utf8_bytes": 528,
+            "sha256": "c0045320d86fb8d7472b1fdf3982c0941324c71185b2e311a0bf52ea706c6af4"
           },
           {
             "name": "FxLambdaStages",
             "source": "src/generic_functions.lmx",
-            "characters": 853,
+            "characters": 844,
             "lines": 31,
-            "utf8_bytes": 1214,
-            "sha256": "428832eb5357ef5c9119130ed12a7f73ad682f4f6d9dc8e47f8fefc55a3111f6"
+            "utf8_bytes": 1205,
+            "sha256": "f684bed9ce20ed18a04ace9516735baa63fdbbb114ccb363f2ad944a68f6b801"
           },
           {
             "name": "FxOne",
             "source": "src/generic_runtime.lmx",
-            "characters": 81,
+            "characters": 80,
             "lines": 8,
-            "utf8_bytes": 141,
-            "sha256": "f6113a6bcf843f70d562f74b31553e942e0d53a31313e928023c434872cd6c21"
+            "utf8_bytes": 140,
+            "sha256": "731ab2e595333256ccdadc824fc36398c12278c8a6fb32b0a18d48eec72fd7a5"
           },
           {
             "name": "FxOwnPolicy",
@@ -9624,15 +9624,15 @@
             "characters": 478,
             "lines": 16,
             "utf8_bytes": 646,
-            "sha256": "e3fe3212358995ae797bd68c7c8fd127a5fb5194bbb3cdbf0430b4ba2a26c5ea"
+            "sha256": "ddf79561476814f692b009aee75d9ad1b7a6ba87948ebc4ad93760e7519b0008"
           },
           {
             "name": "FxPredicate",
             "source": "src/generic_combinators.lmx",
-            "characters": 377,
+            "characters": 376,
             "lines": 11,
-            "utf8_bytes": 481,
-            "sha256": "8cd47ca66f716ab9332029651836c26c21a3c160d414e412c33fe83a6861639f"
+            "utf8_bytes": 480,
+            "sha256": "bf47977bbe20edefbb7e64e833ae7a96078937789b08a1f188c630f95bb76e72"
           },
           {
             "name": "FxPredicateEngine",
@@ -9645,10 +9645,10 @@
           {
             "name": "FxRecordAdapter",
             "source": "src/generic_functions.lmx",
-            "characters": 957,
-            "lines": 34,
-            "utf8_bytes": 1339,
-            "sha256": "80ddd33e8dac4992444e9eba35e519697e96ca2cdcf69c4f31525513d8fb2214"
+            "characters": 927,
+            "lines": 32,
+            "utf8_bytes": 1289,
+            "sha256": "a88a3dc85b2b9080c4c45317616fef4cb24f5c7177e189290c455c8450bcb789"
           },
           {
             "name": "FxRecordConstructor",
@@ -9661,90 +9661,90 @@
           {
             "name": "FxRecordOperands",
             "source": "src/generic_functions.lmx",
-            "characters": 106,
-            "lines": 8,
-            "utf8_bytes": 154,
-            "sha256": "f248cd53fe26e119b8382d761b65f6e96f29392097573eadeb07185418218634"
+            "characters": 93,
+            "lines": 7,
+            "utf8_bytes": 135,
+            "sha256": "30bc6c2b22ac7edff2c7fc128b695c2142e68d490349c41d1f4d8397bd0ec44e"
           },
           {
             "name": "FxSeqAllocate",
             "source": "src/sequences_core.lmx",
-            "characters": 262,
-            "lines": 15,
-            "utf8_bytes": 400,
-            "sha256": "1082b89ffa03c0f5f7c9742d1cad48d6e6d93069824bd3f8a2c884540ea97329"
+            "characters": 238,
+            "lines": 14,
+            "utf8_bytes": 369,
+            "sha256": "c39251bd9de105efe4254347c427e6bda8af1ede3d9ea55bcdf2b79738a7d53a"
           },
           {
             "name": "FxSeqBounds",
             "source": "src/sequences_core.lmx",
-            "characters": 220,
-            "lines": 12,
-            "utf8_bytes": 325,
-            "sha256": "dbdc48443dead96e983f9f920f99a55272ac64a79d6e396e24a730a2b479b953"
+            "characters": 197,
+            "lines": 11,
+            "utf8_bytes": 294,
+            "sha256": "8fee6ee1f9e33a943c4938ee981b1b4e65d166d1d2df08f81400645c90f03d14"
           },
           {
             "name": "FxSeqConcat",
             "source": "src/sequences.lmx",
-            "characters": 919,
-            "lines": 47,
-            "utf8_bytes": 1554,
-            "sha256": "ea582807a3bbb6754d93c789d88fbc4ccfc01949f525a2254bed1907dac85b76"
+            "characters": 899,
+            "lines": 46,
+            "utf8_bytes": 1528,
+            "sha256": "29ba2632a07f3a87be0ebacd92643d2f0e6a21a80f3e2b82966fd994f5c07386"
           },
           {
             "name": "FxSeqInfo",
             "source": "src/sequences_core.lmx",
-            "characters": 115,
-            "lines": 7,
-            "utf8_bytes": 161,
-            "sha256": "073b4c5fefea93e5e74f65f74dfe6edf805c0d70cb0a75b79615eeda5778d088"
+            "characters": 100,
+            "lines": 6,
+            "utf8_bytes": 140,
+            "sha256": "e57ff1719f6d294e792be799bc2eefc42e856c665a5913c87da1c8fe96bd4a77"
           },
           {
             "name": "FxSeqPredicate",
             "source": "src/sequences_core.lmx",
-            "characters": 169,
-            "lines": 11,
-            "utf8_bytes": 263,
-            "sha256": "b508b4ebf16ad462f6dbc32b79ee15695c7a3b4361a4acbe818257fc66b22736"
+            "characters": 155,
+            "lines": 10,
+            "utf8_bytes": 243,
+            "sha256": "99a9eeb6c9e66baea233e12508333c934d144ab0aa9ce3f74f9ff6ffe4207e2d"
           },
           {
             "name": "FxSeqRead",
             "source": "src/sequences_core.lmx",
-            "characters": 160,
-            "lines": 8,
-            "utf8_bytes": 218,
-            "sha256": "3a254b93dbbb368710512ad7fa190840fa4a4ca75a69cfc4c25304c82fbfec6e"
+            "characters": 140,
+            "lines": 7,
+            "utf8_bytes": 191,
+            "sha256": "135d51fc4e83affce4d006278afec941a77260f449fdda2abc2a4984e9b69948"
           },
           {
             "name": "FxSeqReverse",
             "source": "src/sequences.lmx",
-            "characters": 304,
-            "lines": 15,
-            "utf8_bytes": 461,
-            "sha256": "5b605dfe1bbd708a2232355575cd893d6d0e22a954c0760137b3a4650f26bad5"
+            "characters": 288,
+            "lines": 14,
+            "utf8_bytes": 439,
+            "sha256": "6b7a9a6a4f580bef948ccf7574e328213c80849aa337c62c859568e78e4c73c2"
           },
           {
             "name": "FxSeqSize",
             "source": "src/sequences_core.lmx",
-            "characters": 198,
-            "lines": 13,
-            "utf8_bytes": 320,
-            "sha256": "dd472a768435a38f6cbeceaadfb445a5494dace2d0e89d6d4e8a9253a788427c"
+            "characters": 175,
+            "lines": 12,
+            "utf8_bytes": 289,
+            "sha256": "a15a9d7510882c6e0b6e2ea20332d9017bb0a28de4572d2fbcba5365db13e795"
           },
           {
             "name": "FxSeqSlice",
             "source": "src/sequences.lmx",
-            "characters": 343,
-            "lines": 17,
-            "utf8_bytes": 514,
-            "sha256": "bd4a68e22c1386d6468012089758a9c782bbe9dbd9c318572556090d2a59cae3"
+            "characters": 317,
+            "lines": 16,
+            "utf8_bytes": 480,
+            "sha256": "ef511181240b4d3572b4ac6fbf92d64214c003f0b4bcbfad0fbc3bc07852eeee"
           },
           {
             "name": "FxSequenceDifference",
             "source": "src/coreStandardLisp.lmx",
-            "characters": 790,
-            "lines": 37,
-            "utf8_bytes": 1219,
-            "sha256": "8741cec91c0851cdb04b83218e7cc6545f25fd4eb411b10bcd14d8e68144f8a2"
+            "characters": 765,
+            "lines": 36,
+            "utf8_bytes": 1186,
+            "sha256": "a770acc60683344edb330be4fc027796850c34e1262111b1f8da046da4ba54c8"
           },
           {
             "name": "FxSignatures",
@@ -9752,7 +9752,7 @@
             "characters": 211,
             "lines": 10,
             "utf8_bytes": 296,
-            "sha256": "5295f9f51303478b2254d4ffbd9bdc2c064da85447d29a39ff14d629b89978c5"
+            "sha256": "84d736758b7d13d82c9ac31643db7cab38ebbc423a2ac7b1b5a98be807496b3b"
           },
           {
             "name": "FxSlice",
@@ -9760,23 +9760,23 @@
             "characters": 251,
             "lines": 12,
             "utf8_bytes": 373,
-            "sha256": "51fe7b160d08a1d2d54d15a30667feb91324ca140fb6d8cf209f08d8ec1d6d3e"
+            "sha256": "61a151a2e78579b9acf49e1356bed7d31976291c804bb032311336b08a336ff4"
           },
           {
             "name": "FxSourcePolicy",
             "source": "src/adapter_frames.lmx",
-            "characters": 1089,
+            "characters": 1088,
             "lines": 46,
-            "utf8_bytes": 1691,
-            "sha256": "1908313c7452b38ef56b50e8d49403d1ae937b471e041c7fd02f3c9c44dc67b1"
+            "utf8_bytes": 1690,
+            "sha256": "1b748de434dfd4333c32804effa830d2457573b482d9624eb07f0f6fbfb19f0e"
           },
           {
             "name": "FxStageFailures",
             "source": "src/generic_functions.lmx",
-            "characters": 300,
+            "characters": 299,
             "lines": 11,
-            "utf8_bytes": 403,
-            "sha256": "de1658efb0245d13d57c58fee63d8892f537d67e4f6026a1b6acdd1fa13847ee"
+            "utf8_bytes": 402,
+            "sha256": "036932d08063c8e3ad8cfdde055daa192011042c934299efdd2ca9a7ec076786"
           },
           {
             "name": "FxThrows",
@@ -9789,18 +9789,18 @@
           {
             "name": "FxTry",
             "source": "src/generic_runtime.lmx",
-            "characters": 163,
+            "characters": 161,
             "lines": 8,
-            "utf8_bytes": 222,
-            "sha256": "79e3a339ecb10e7e413fa5603c85baed81e7017d9e3031c5af18f3088918abf0"
+            "utf8_bytes": 220,
+            "sha256": "d662618a32aebeff25d776dc6b1ce03fc3c3c07c85ea259c3d5316eeb59992c7"
           },
           {
             "name": "FxTwo",
             "source": "src/generic_runtime.lmx",
-            "characters": 103,
+            "characters": 102,
             "lines": 10,
-            "utf8_bytes": 180,
-            "sha256": "ff9b679b8755d2443fec0a85546698918465273e4264d5c12e58326f6dc16dab"
+            "utf8_bytes": 179,
+            "sha256": "6af33f8e2141ce38dbeca7dbe507a204c5a9df5adaf6b4855597110ebcf0f836"
           },
           {
             "name": "FxTypeTokens",
@@ -9813,18 +9813,18 @@
           {
             "name": "FxValueSame",
             "source": "src/generic_runtime.lmx",
-            "characters": 497,
-            "lines": 23,
-            "utf8_bytes": 738,
-            "sha256": "b44ef9fab2b0e16d9dfdc4e99c7234b07f12fe15386c27a225bc6cd00f5f9441"
+            "characters": 475,
+            "lines": 22,
+            "utf8_bytes": 709,
+            "sha256": "36be73f9b2578168738bdc7f234d3334e7c56526a90d2770160c7992890ba854"
           },
           {
             "name": "FxWrap",
             "source": "src/generic_runtime.lmx",
-            "characters": 940,
+            "characters": 934,
             "lines": 27,
-            "utf8_bytes": 1248,
-            "sha256": "946b1d8fc16edb9ee670605397edf149ff0fb871bc6beb3c7720b314e7bc3850"
+            "utf8_bytes": 1242,
+            "sha256": "6b95134cc8c973eb7f8779629ffb5778b35c5bad24b9915001e8ebff43c64787"
           }
         ]
       }
@@ -9900,14 +9900,14 @@
       "FxWrap"
     ],
     "unique_required_total": {
-      "characters": 19477,
-      "lines": 998,
-      "utf8_bytes": 29142
+      "characters": 19018,
+      "lines": 976,
+      "utf8_bytes": 28527
     },
     "unique_shared_excluding_all_primary": {
-      "characters": 16085,
-      "lines": 843,
-      "utf8_bytes": 24308
+      "characters": 15691,
+      "lines": 824,
+      "utf8_bytes": 23777
     },
     "public_bundle": [
       {
@@ -9996,11 +9996,11 @@
         "file": "02_strategy_comparison.md",
         "metrics": {
           "LMX": {
-            "characters": 209,
+            "characters": 207,
             "nonblank_lines": 15,
-            "utf8_bytes": 330,
-            "sha256": "8e274f823b736f9cda98e25d9fef5c1c644e65014278e289ddfdab0c08e4074c",
-            "total_characters": 330,
+            "utf8_bytes": 328,
+            "sha256": "a2cabfdcca2af072086a6dd7489b4478ceeaca6c268d58297de9d0232ae205eb",
+            "total_characters": 328,
             "physical_lines": 15
           },
           "Python": {
@@ -10068,7 +10068,7 @@
             "characters": 324,
             "nonblank_lines": 22,
             "utf8_bytes": 516,
-            "sha256": "2926ec28a7a06491b5c679bbe5961e67f7f218f2eb9939cea74ea0c01828214b",
+            "sha256": "a025ac8352b0693ab1a5724691e820a79ceba8540de0382fa515e78442b992d3",
             "total_characters": 516,
             "physical_lines": 23
           },
@@ -10134,11 +10134,11 @@
         "file": "04_adapter_comparison.md",
         "metrics": {
           "LMX": {
-            "characters": 163,
+            "characters": 161,
             "nonblank_lines": 14,
-            "utf8_bytes": 251,
-            "sha256": "76faa7130f9ccfad25422514716dd8ea0603f26d50d439e06ba12c5c8f3c24cf",
-            "total_characters": 251,
+            "utf8_bytes": 249,
+            "sha256": "86a6920a43c929bd35ad6182a8cd1411e2ebfd4df52bda44e2177304f657f8d6",
+            "total_characters": 249,
             "physical_lines": 15
           },
           "Python": {
@@ -10344,7 +10344,7 @@
             "characters": 204,
             "nonblank_lines": 17,
             "utf8_bytes": 326,
-            "sha256": "3267cd5bb23faf69e5d743233b5965014c703e969d6a976c137e1bba022a015f",
+            "sha256": "46c128b1469e69c4e0d7fd2da9e4795dce9fd87029ebc8530a459e82294e9b4e",
             "total_characters": 326,
             "physical_lines": 18
           },
@@ -10413,7 +10413,7 @@
             "characters": 247,
             "nonblank_lines": 17,
             "utf8_bytes": 381,
-            "sha256": "cc18ad090909ac38a2a710d1427abb650f02f68edf0c09cbee06af06619e97a5",
+            "sha256": "9ee04b8a609ef53996453197487ff0e657b8df152c81e129d29cb51f9ee2e213",
             "total_characters": 381,
             "physical_lines": 17
           },
@@ -10620,7 +10620,7 @@
             "characters": 309,
             "nonblank_lines": 24,
             "utf8_bytes": 531,
-            "sha256": "79899605ca7b4503395ac9cd91ca0e955731410d8c6b96e1fbbe4884e0c6e110",
+            "sha256": "4ea98435498452c877f4ba72efe078f3b60d869c6703afc8552a5650bd666245",
             "total_characters": 531,
             "physical_lines": 24
           },
@@ -10689,7 +10689,7 @@
             "characters": 301,
             "nonblank_lines": 18,
             "utf8_bytes": 457,
-            "sha256": "ee9525cdc3605c74548115dd4e100a0fd7040bb864eb2b816bfcfdaa6eaf4ebd",
+            "sha256": "dcc46b2fc339a2b55ccef56a02abf6e1d83642bb25dc8754ade4d05ffc3d3159",
             "total_characters": 457,
             "physical_lines": 19
           },
@@ -10824,11 +10824,11 @@
         "file": "14_facade_comparison.md",
         "metrics": {
           "LMX": {
-            "characters": 209,
+            "characters": 205,
             "nonblank_lines": 14,
-            "utf8_bytes": 319,
-            "sha256": "909b224f67152752303cff739ab3246419f9f7dc9c1d095f91a7977d9ab83749",
-            "total_characters": 319,
+            "utf8_bytes": 315,
+            "sha256": "44bd648b521e3c3351eacb7b400a0df41f9c1eb67563ea7554e002f75773546e",
+            "total_characters": 315,
             "physical_lines": 14
           },
           "Python": {
@@ -10896,7 +10896,7 @@
             "characters": 360,
             "nonblank_lines": 24,
             "utf8_bytes": 575,
-            "sha256": "312f0542d927fe6831214fe059c841c95e9801e3eda3e7eab053ba65e8dd3496",
+            "sha256": "46263f37345f7d44d18ee47cf95d6faf3a301b1b5f468f5b353d907bc107d8d2",
             "total_characters": 575,
             "physical_lines": 24
           },
@@ -10965,7 +10965,7 @@
             "characters": 181,
             "nonblank_lines": 11,
             "utf8_bytes": 276,
-            "sha256": "bed7b58ad5c3809e153539919a6fac0d33672a1c62a2ac175636420adaf68b6a",
+            "sha256": "1f7a2a629a2941e158231097052fb467cb5091e59b6190a42af2047d949a7e7c",
             "total_characters": 276,
             "physical_lines": 11
           },
@@ -11034,7 +11034,7 @@
             "characters": 343,
             "nonblank_lines": 26,
             "utf8_bytes": 573,
-            "sha256": "46d1fccd4d76973fde08d2ac594538cbff2a6f0522a598c82e2982c91118d0ac",
+            "sha256": "f599d1ac256fdc69cfb849a861b25ecf8a681054506658baad59092546a326a6",
             "total_characters": 573,
             "physical_lines": 26
           },
@@ -11100,11 +11100,11 @@
         "file": "18_bridge_comparison.md",
         "metrics": {
           "LMX": {
-            "characters": 319,
+            "characters": 315,
             "nonblank_lines": 23,
-            "utf8_bytes": 522,
-            "sha256": "566f9e0d97ebe4dff5c36a806c1322e5dee2600907813c8bca1c98f6f2310c52",
-            "total_characters": 522,
+            "utf8_bytes": 518,
+            "sha256": "acb2394070ec47ef1e4eefc93f32d5c422e310094153754c77983fd55c6900f1",
+            "total_characters": 518,
             "physical_lines": 23
           },
           "Python": {
@@ -11241,7 +11241,7 @@
             "characters": 433,
             "nonblank_lines": 28,
             "utf8_bytes": 631,
-            "sha256": "8d7fb2f98aac291824d15f11d2563a06aa42b5b0f7e9bf77fac756fd32a1cee3",
+            "sha256": "117294b763823a102fc1ffc2a84905f003dc807437e3a799c96e829937f37818",
             "total_characters": 631,
             "physical_lines": 32
           },
@@ -11379,7 +11379,7 @@
             "characters": 355,
             "nonblank_lines": 27,
             "utf8_bytes": 611,
-            "sha256": "92c63bf6787ccc86e8cd92e29bdb798829190df81ae23524b862b13103cc45fa",
+            "sha256": "21bca090643fa1a7a090f471926f8f4a0f5179146211644695d1c64661a7cf9f",
             "total_characters": 611,
             "physical_lines": 28
           },
@@ -11512,7 +11512,7 @@
       }
     ],
     "total_characters": {
-      "LMX": 6126,
+      "LMX": 6114,
       "Python": 6870,
       "Java": 9809,
       "C++": 7743,
@@ -11525,13 +11525,13 @@
   "receiver_library": {
     "public_receivers": 215,
     "assembled": {
-      "characters": 265988,
+      "characters": 265324,
       "nonblank_lines": 10510,
-      "utf8_bytes": 383106,
-      "sha256": "b4fc9c518ca8568daab876da14e61c9f76dd1b5e4b5d711457ba29148e039484"
+      "utf8_bytes": 382442,
+      "sha256": "01b1a403fb1a954dd327a952b8639c7d88c11c67625d284a56605ae7e745e010"
     },
-    "assembled_file_utf8_bytes": 383107,
-    "assembled_file_sha256": "9e167b8349c0c4b06721bbb867c679278a20c4024de8dbde88b5443621a55e34",
+    "assembled_file_utf8_bytes": 382443,
+    "assembled_file_sha256": "2ef6bb7dd3053912ad294b115016825700d6166ec7c88cd732c8e9e5a4c02c04",
     "runtime_executed": false
   }
 }

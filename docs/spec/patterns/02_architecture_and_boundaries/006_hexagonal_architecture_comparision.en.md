@@ -27,7 +27,7 @@ Core:
     quote:
         return: quantity * price()
     demo:
-        return: quote(2; @Adapters\memory) + quote(2; @Adapters\alternate)
+        return: quote(2, @Adapters\memory) + quote(2, @Adapters\alternate)
 ```
 
 Call Core\demo(). price is an explicitly supplied callable; there is neither a global service locator nor lookup of an implementation by name.

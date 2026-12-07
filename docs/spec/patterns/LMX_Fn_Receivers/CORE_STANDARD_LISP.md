@@ -99,7 +99,7 @@ O(nm) в худшем случае; обещания KMP или универса
 
 ## Один callable как обычный операнд Expression
 
-`asOperand(operation; priority)` строит обычный callable с определённым
+`asOperand(operation priority)` строит обычный callable с определённым
 заголовком. Для нуля или одного входа источника используется prefix
 `depth/right`; для двух и более — infix `left/depth/right`. Вход `right` всегда
 один. Источник с двумя входами получает левое и правое значения; у источника
@@ -121,7 +121,7 @@ Example:
     return: int
     run:
         throws: copy(@FxThrows\selection)
-        @: myOp asOperand(@Numbers\add; sys\priority("+"))
+        @: myOp asOperand(@Numbers\add, sys\priority("+"))
         return: 1 myOp (2 3 4 5)
 ```
 

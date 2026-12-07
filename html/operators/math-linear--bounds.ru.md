@@ -32,10 +32,10 @@
 
   Вычисляет скалярное произведение двух векторов размера n. Если происходит переполнение, возвращается fix16_overflow.
 
-  **Форма вызова:**
+  **Форма вызова [`fa16_dot`](../../docs/core_catalog/bindings/math.lm2#L30976):**
 
   ```lm2
-  math\linear\libfixmatrix\fa16_dot(a := input_a; a_stride := input_a_stride; b := input_b; b_stride := input_b_stride; n := input_n)
+  math\linear\libfixmatrix\fa16_dot(input_a input_a_stride input_b input_b_stride input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -48,10 +48,10 @@
 
   Вычисляет норму вектора размера n.
 
-  **Форма вызова:**
+  **Форма вызова [`fa16_norm`](../../docs/core_catalog/bindings/math.lm2#L30991):**
 
   ```lm2
-  math\linear\libfixmatrix\fa16_norm(a := input_a; a_stride := input_a_stride; n := input_n)
+  math\linear\libfixmatrix\fa16_norm(input_a input_a_stride input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -64,10 +64,10 @@
 
   argument function Unalias используют временное storage, если это необходимо (на самом деле это не связано с array, но является общим для fixquat/fixvector/fixmatrix)
 
-  **Форма вызова:**
+  **Форма вызова [`fa16_unalias`](../../docs/core_catalog/bindings/math.lm2#L31010):**
 
   ```lm2
-  math\linear\libfixmatrix\fa16_unalias(dest := input_dest; a := input_a; b := input_b; tmp := input_tmp; size := input_size)
+  math\linear\libfixmatrix\fa16_unalias(input_dest input_a input_b input_tmp input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -90,10 +90,10 @@
 
   проверьте, пересекаются ли два AABB
 
-  **Форма вызова:**
+  **Форма вызова [`glm_aabb2d_aabb`](../../docs/core_catalog/bindings/math.lm2#L9751):**
 
   ```lm2
-  math\linear\cglm\aabb2d_aabb(aabb := input_aabb; other := input_other)
+  math\linear\cglm\aabb2d_aabb(input_aabb input_other)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -106,10 +106,10 @@
 
   вычисляет центральную точку AABB
 
-  **Форма вызова:**
+  **Форма вызова [`glm_aabb2d_center`](../../docs/core_catalog/bindings/math.lm2#L18312):**
 
   ```lm2
-  math\linear\cglm\aabb2d_center(aabb := input_aabb; dest := input_dest)
+  math\linear\cglm\aabb2d_center(input_aabb input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -122,10 +122,10 @@
 
   проверьте, пересекается ли AABB с окружностью
 
-  **Форма вызова:**
+  **Форма вызова [`glm_aabb2d_circle`](../../docs/core_catalog/bindings/math.lm2#L18367):**
 
   ```lm2
-  math\linear\cglm\aabb2d_circle(aabb := input_aabb; c := input_c)
+  math\linear\cglm\aabb2d_circle(input_aabb input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -138,10 +138,10 @@
 
   проверьте, содержит ли AABB другой AABB
 
-  **Форма вызова:**
+  **Форма вызова [`glm_aabb2d_contains`](../../docs/core_catalog/bindings/math.lm2#L9758):**
 
   ```lm2
-  math\linear\cglm\aabb2d_contains(aabb := input_aabb; other := input_other)
+  math\linear\cglm\aabb2d_contains(input_aabb input_other)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -154,10 +154,10 @@
 
   скопировать все member [aabb] в [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_aabb2d_copy`](../../docs/core_catalog/bindings/math.lm2#L9733):**
 
   ```lm2
-  math\linear\cglm\aabb2d_copy(aabb := input_aabb; dest := input_dest)
+  math\linear\cglm\aabb2d_copy(input_aabb input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -170,10 +170,10 @@
 
   обрезает ограничивающий aabb другим.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_aabb2d_crop`](../../docs/core_catalog/bindings/math.lm2#L9715):**
 
   ```lm2
-  math\linear\cglm\aabb2d_crop(aabb := input_aabb; cropAabb := input_cropAabb; dest := input_dest)
+  math\linear\cglm\aabb2d_crop(input_aabb input_cropAabb input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -186,10 +186,10 @@
 
   обрезает ограничивающий aabb другим.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_aabb2d_crop_until`](../../docs/core_catalog/bindings/math.lm2#L9694):**
 
   ```lm2
-  math\linear\cglm\aabb2d_crop_until(aabb := input_aabb; cropAabb := input_cropAabb; clampAabb := input_clampAabb; dest := input_dest)
+  math\linear\cglm\aabb2d_crop_until(input_aabb input_cropAabb input_clampAabb input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -202,10 +202,10 @@
 
   расстояние между мин и макс
 
-  **Форма вызова:**
+  **Форма вызова [`glm_aabb2d_diag`](../../docs/core_catalog/bindings/math.lm2#L9804):**
 
   ```lm2
-  math\linear\cglm\aabb2d_diag(aabb := input_aabb)
+  math\linear\cglm\aabb2d_diag(input_aabb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -218,10 +218,10 @@
 
   сделать недействительными минимальное и максимальное значения AABB
 
-  **Форма вызова:**
+  **Форма вызова [`glm_aabb2d_invalidate`](../../docs/core_catalog/bindings/math.lm2#L9829):**
 
   ```lm2
-  math\linear\cglm\aabb2d_invalidate(aabb := input_aabb)
+  math\linear\cglm\aabb2d_invalidate(input_aabb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -234,10 +234,10 @@
 
   проверьте, действителен ли AABB или нет
 
-  **Форма вызова:**
+  **Форма вызова [`glm_aabb2d_isvalid`](../../docs/core_catalog/bindings/math.lm2#L9785):**
 
   ```lm2
-  math\linear\cglm\aabb2d_isvalid(aabb := input_aabb)
+  math\linear\cglm\aabb2d_isvalid(input_aabb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -250,10 +250,10 @@
 
   объединяет два AABB, ограничивающие aabb, и создает новый
 
-  **Форма вызова:**
+  **Форма вызова [`glm_aabb2d_merge`](../../docs/core_catalog/bindings/math.lm2#L9672):**
 
   ```lm2
-  math\linear\cglm\aabb2d_merge(aabb1 := input_aabb1; aabb2 := input_aabb2; dest := input_dest)
+  math\linear\cglm\aabb2d_merge(input_aabb1 input_aabb2 input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -266,10 +266,10 @@
 
   проверьте, находится ли точка внутри AABB
 
-  **Форма вызова:**
+  **Форма вызова [`glm_aabb2d_point`](../../docs/core_catalog/bindings/math.lm2#L18343):**
 
   ```lm2
-  math\linear\cglm\aabb2d_point(aabb := input_aabb; point := input_point)
+  math\linear\cglm\aabb2d_point(input_aabb input_point)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -282,10 +282,10 @@
 
   радиус сферы, окружающей AABB
 
-  **Форма вызова:**
+  **Форма вызова [`glm_aabb2d_radius`](../../docs/core_catalog/bindings/math.lm2#L9810):**
 
   ```lm2
-  math\linear\cglm\aabb2d_radius(aabb := input_aabb)
+  math\linear\cglm\aabb2d_radius(input_aabb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -298,10 +298,10 @@
 
   размер аабба
 
-  **Форма вызова:**
+  **Форма вызова [`glm_aabb2d_sizev`](../../docs/core_catalog/bindings/math.lm2#L18319):**
 
   ```lm2
-  math\linear\cglm\aabb2d_sizev(aabb := input_aabb; dest := input_dest)
+  math\linear\cglm\aabb2d_sizev(input_aabb input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -314,10 +314,10 @@
 
   применить преобразование к границе по оси aabb
 
-  **Форма вызова:**
+  **Форма вызова [`glm_aabb2d_transform`](../../docs/core_catalog/bindings/math.lm2#L18293):**
 
   ```lm2
-  math\linear\cglm\aabb2d_transform(aabb := input_aabb; m := input_m; dest := input_dest)
+  math\linear\cglm\aabb2d_transform(input_aabb input_m input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -330,10 +330,10 @@
 
   сделать [aabb] нулевым
 
-  **Форма вызова:**
+  **Форма вызова [`glm_aabb2d_zero`](../../docs/core_catalog/bindings/math.lm2#L9835):**
 
   ```lm2
-  math\linear\cglm\aabb2d_zero(aabb := input_aabb)
+  math\linear\cglm\aabb2d_zero(input_aabb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -346,10 +346,10 @@
 
   проверьте, пересекаются ли два AABB
 
-  **Форма вызова:**
+  **Форма вызова [`glm_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L9922):**
 
   ```lm2
-  math\linear\cglm\aabb_aabb(box := input_box; other := input_other)
+  math\linear\cglm\aabb_aabb(input_box input_other)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -362,10 +362,10 @@
 
   вычисляет центральную точку AABB
 
-  **Форма вызова:**
+  **Форма вызова [`glm_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L18548):**
 
   ```lm2
-  math\linear\cglm\aabb_center(box := input_box; dest := input_dest)
+  math\linear\cglm\aabb_center(input_box input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -378,10 +378,10 @@
 
   проверьте, содержит ли AABB другой AABB
 
-  **Форма вызова:**
+  **Форма вызова [`glm_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L9929):**
 
   ```lm2
-  math\linear\cglm\aabb_contains(box := input_box; other := input_other)
+  math\linear\cglm\aabb_contains(input_box input_other)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -394,10 +394,10 @@
 
   обрезает ограничивающую рамку другой.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L9903):**
 
   ```lm2
-  math\linear\cglm\aabb_crop(box := input_box; cropBox := input_cropBox; dest := input_dest)
+  math\linear\cglm\aabb_crop(input_box input_cropBox input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -410,10 +410,10 @@
 
   обрезает ограничивающую рамку другой.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L9882):**
 
   ```lm2
-  math\linear\cglm\aabb_crop_until(box := input_box; cropBox := input_cropBox; clampBox := input_clampBox; dest := input_dest)
+  math\linear\cglm\aabb_crop_until(input_box input_cropBox input_clampBox input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -426,10 +426,10 @@
 
   сделать недействительными минимальное и максимальное значения AABB
 
-  **Форма вызова:**
+  **Форма вызова [`glm_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L10000):**
 
   ```lm2
-  math\linear\cglm\aabb_invalidate(box := input_box)
+  math\linear\cglm\aabb_invalidate(input_box)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -442,10 +442,10 @@
 
   проверьте, действителен ли AABB или нет
 
-  **Форма вызова:**
+  **Форма вызова [`glm_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L9956):**
 
   ```lm2
-  math\linear\cglm\aabb_isvalid(box := input_box)
+  math\linear\cglm\aabb_isvalid(input_box)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -458,10 +458,10 @@
 
   объединяет две ограничивающие рамки AABB и создает новую
 
-  **Форма вызова:**
+  **Форма вызова [`glm_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L9860):**
 
   ```lm2
-  math\linear\cglm\aabb_merge(box1 := input_box1; box2 := input_box2; dest := input_dest)
+  math\linear\cglm\aabb_merge(input_box1 input_box2 input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -474,10 +474,10 @@
 
   проверьте, находится ли точка внутри AABB
 
-  **Форма вызова:**
+  **Форма вызова [`glm_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L18566):**
 
   ```lm2
-  math\linear\cglm\aabb_point(box := input_box; point := input_point)
+  math\linear\cglm\aabb_point(input_box input_point)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -488,10 +488,10 @@
 
 - [`math\linear\aabb_print`](../../docs/core_catalog/bindings/math.lm2#L18417)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_aabb_print`](../../docs/core_catalog/bindings/math.lm2#L18417):**
 
   ```lm2
-  math\linear\cglm\aabb_print(bbox := input_bbox; tag := input_tag; ostream := input_ostream)
+  math\linear\cglm\aabb_print(input_bbox input_tag input_ostream)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -504,10 +504,10 @@
 
   радиус сферы, окружающей AABB
 
-  **Форма вызова:**
+  **Форма вызова [`glm_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L9975):**
 
   ```lm2
-  math\linear\cglm\aabb_radius(box := input_box)
+  math\linear\cglm\aabb_radius(input_box)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -520,10 +520,10 @@
 
   расстояние между мин и макс
 
-  **Форма вызова:**
+  **Форма вызова [`glm_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L9981):**
 
   ```lm2
-  math\linear\cglm\aabb_size(box := input_box)
+  math\linear\cglm\aabb_size(input_box)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -536,10 +536,10 @@
 
   проверьте, пересекается ли AABB со сферой
 
-  **Форма вызова:**
+  **Форма вызова [`glm_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L18590):**
 
   ```lm2
-  math\linear\cglm\aabb_sphere(box := input_box; s := input_s)
+  math\linear\cglm\aabb_sphere(input_box input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -552,10 +552,10 @@
 
   применить преобразование к ограничивающей рамке, выровненной по оси
 
-  **Форма вызова:**
+  **Форма вызова [`glm_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L18529):**
 
   ```lm2
-  math\linear\cglm\aabb_transform(box := input_box; m := input_m; dest := input_dest)
+  math\linear\cglm\aabb_transform(input_box input_m input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -566,211 +566,211 @@
 
 - [`math\linear\glmc_aabb2d_aabb`](../../docs/core_catalog/bindings/math.lm2#L9769)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_aabb2d_aabb`](../../docs/core_catalog/bindings/math.lm2#L9769):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_aabb(aabb := input_aabb; other := input_other)
+  math\linear\cglm\glmc_aabb2d_aabb(input_aabb input_other)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [aabb2d.h:72](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L72)
+  Источник: [aabb2d.h:72](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L72) · [aabb2d.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/aabb2d.c#L88)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_69a995d926fbb135).
 
 - [`math\linear\glmc_aabb2d_center`](../../docs/core_catalog/bindings/math.lm2#L18325)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_aabb2d_center`](../../docs/core_catalog/bindings/math.lm2#L18325):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_center(aabb := input_aabb; dest := input_dest)
+  math\linear\cglm\glmc_aabb2d_center(input_aabb input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [aabb2d.h:68](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L68)
+  Источник: [aabb2d.h:68](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L68) · [aabb2d.c:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/aabb2d.c#L82)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d22106a823580d46).
 
 - [`math\linear\glmc_aabb2d_circle`](../../docs/core_catalog/bindings/math.lm2#L18378)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_aabb2d_circle`](../../docs/core_catalog/bindings/math.lm2#L18378):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_circle(aabb := input_aabb; s := input_s)
+  math\linear\cglm\glmc_aabb2d_circle(input_aabb input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [aabb2d.h:84](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L84)
+  Источник: [aabb2d.h:84](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L84) · [aabb2d.c:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/aabb2d.c#L106)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e1fced1a645b8278).
 
 - [`math\linear\glmc_aabb2d_contains`](../../docs/core_catalog/bindings/math.lm2#L9775)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_aabb2d_contains`](../../docs/core_catalog/bindings/math.lm2#L9775):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_contains(aabb := input_aabb; other := input_other)
+  math\linear\cglm\glmc_aabb2d_contains(input_aabb input_other)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [aabb2d.h:80](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L80)
+  Источник: [aabb2d.h:80](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L80) · [aabb2d.c:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/aabb2d.c#L100)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_71c1c5a79016cd4b).
 
 - [`math\linear\glmc_aabb2d_copy`](../../docs/core_catalog/bindings/math.lm2#L9739)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_aabb2d_copy`](../../docs/core_catalog/bindings/math.lm2#L9739):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_copy(aabb := input_aabb; dest := input_dest)
+  math\linear\cglm\glmc_aabb2d_copy(input_aabb input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [aabb2d.h:25](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L25)
+  Источник: [aabb2d.h:25](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L25) · [aabb2d.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/aabb2d.c#L19)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_3092f31a0c6382f7).
 
 - [`math\linear\glmc_aabb2d_crop`](../../docs/core_catalog/bindings/math.lm2#L9722)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_aabb2d_crop`](../../docs/core_catalog/bindings/math.lm2#L9722):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_crop(aabb := input_aabb; cropAabb := input_cropAabb; dest := input_dest)
+  math\linear\cglm\glmc_aabb2d_crop(input_aabb input_cropAabb input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [aabb2d.h:37](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L37)
+  Источник: [aabb2d.h:37](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L37) · [aabb2d.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/aabb2d.c#L37)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0ab4772e9b5274e8).
 
 - [`math\linear\glmc_aabb2d_crop_until`](../../docs/core_catalog/bindings/math.lm2#L9702)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_aabb2d_crop_until`](../../docs/core_catalog/bindings/math.lm2#L9702):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_crop_until(aabb := input_aabb; cropAabb := input_cropAabb; clampAabb := input_clampAabb; dest := input_dest)
+  math\linear\cglm\glmc_aabb2d_crop_until(input_aabb input_cropAabb input_clampAabb input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [aabb2d.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L41)
+  Источник: [aabb2d.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L41) · [aabb2d.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/aabb2d.c#L43)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7929d382702227cd).
 
 - [`math\linear\glmc_aabb2d_diag`](../../docs/core_catalog/bindings/math.lm2#L9815)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_aabb2d_diag`](../../docs/core_catalog/bindings/math.lm2#L9815):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_diag(aabb := input_aabb)
+  math\linear\cglm\glmc_aabb2d_diag(input_aabb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [aabb2d.h:56](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L56)
+  Источник: [aabb2d.h:56](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L56) · [aabb2d.c:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/aabb2d.c#L64)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_8910433192d20747).
 
 - [`math\linear\glmc_aabb2d_invalidate`](../../docs/core_catalog/bindings/math.lm2#L9840)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_aabb2d_invalidate`](../../docs/core_catalog/bindings/math.lm2#L9840):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_invalidate(aabb := input_aabb)
+  math\linear\cglm\glmc_aabb2d_invalidate(input_aabb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [aabb2d.h:48](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L48)
+  Источник: [aabb2d.h:48](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L48) · [aabb2d.c:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/aabb2d.c#L52)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c88db1c999ba7b2a).
 
 - [`math\linear\glmc_aabb2d_isvalid`](../../docs/core_catalog/bindings/math.lm2#L9794)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_aabb2d_isvalid`](../../docs/core_catalog/bindings/math.lm2#L9794):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_isvalid(aabb := input_aabb)
+  math\linear\cglm\glmc_aabb2d_isvalid(input_aabb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [aabb2d.h:52](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L52)
+  Источник: [aabb2d.h:52](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L52) · [aabb2d.c:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/aabb2d.c#L58)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_3037a517dbcfddb1).
 
 - [`math\linear\glmc_aabb2d_merge`](../../docs/core_catalog/bindings/math.lm2#L9679)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_aabb2d_merge`](../../docs/core_catalog/bindings/math.lm2#L9679):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_merge(aabb1 := input_aabb1; aabb2 := input_aabb2; dest := input_dest)
+  math\linear\cglm\glmc_aabb2d_merge(input_aabb1 input_aabb2 input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [aabb2d.h:33](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L33)
+  Источник: [aabb2d.h:33](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L33) · [aabb2d.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/aabb2d.c#L31)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_efd88be539aafa85).
 
 - [`math\linear\glmc_aabb2d_point`](../../docs/core_catalog/bindings/math.lm2#L18354)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_aabb2d_point`](../../docs/core_catalog/bindings/math.lm2#L18354):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_point(aabb := input_aabb; point := input_point)
+  math\linear\cglm\glmc_aabb2d_point(input_aabb input_point)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [aabb2d.h:76](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L76)
+  Источник: [aabb2d.h:76](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L76) · [aabb2d.c:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/aabb2d.c#L94)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e8cef601fd8cb849).
 
 - [`math\linear\glmc_aabb2d_radius`](../../docs/core_catalog/bindings/math.lm2#L9820)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_aabb2d_radius`](../../docs/core_catalog/bindings/math.lm2#L9820):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_radius(aabb := input_aabb)
+  math\linear\cglm\glmc_aabb2d_radius(input_aabb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [aabb2d.h:64](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L64)
+  Источник: [aabb2d.h:64](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L64) · [aabb2d.c:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/aabb2d.c#L76)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f32ee43e2dde2b08).
 
 - [`math\linear\glmc_aabb2d_sizev`](../../docs/core_catalog/bindings/math.lm2#L18331)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_aabb2d_sizev`](../../docs/core_catalog/bindings/math.lm2#L18331):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_sizev(aabb := input_aabb; dest := input_dest)
+  math\linear\cglm\glmc_aabb2d_sizev(input_aabb input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [aabb2d.h:60](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L60)
+  Источник: [aabb2d.h:60](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L60) · [aabb2d.c:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/aabb2d.c#L70)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9d7a566c2adcad47).
 
 - [`math\linear\glmc_aabb2d_transform`](../../docs/core_catalog/bindings/math.lm2#L18300)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_aabb2d_transform`](../../docs/core_catalog/bindings/math.lm2#L18300):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_transform(aabb := input_aabb; m := input_m; dest := input_dest)
+  math\linear\cglm\glmc_aabb2d_transform(input_aabb input_m input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [aabb2d.h:29](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L29)
+  Источник: [aabb2d.h:29](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L29) · [aabb2d.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/aabb2d.c#L25)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_701a98564c199162).
 
@@ -778,10 +778,10 @@
 
   устарел! используйте _diag
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_aabb2d_zero`](../../docs/core_catalog/bindings/math.lm2#L9846):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_zero(aabb := input_aabb)
+  math\linear\cglm\glmc_aabb2d_zero(input_aabb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -792,183 +792,183 @@
 
 - [`math\linear\glmc_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L9940)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L9940):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_aabb(box := input_box; other := input_other)
+  math\linear\cglm\glmc_aabb_aabb(input_box input_other)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [box.h:61](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L61)
+  Источник: [box.h:61](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L61) · [box.c:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/box.c#L76)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_701275b47c4f527e).
 
 - [`math\linear\glmc_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L18554)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L18554):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_center(box := input_box; dest := input_dest)
+  math\linear\cglm\glmc_aabb_center(input_box input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [box.h:57](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L57)
+  Источник: [box.h:57](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L57) · [box.c:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/box.c#L70)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_afd745a2f1ba8ca3).
 
 - [`math\linear\glmc_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L9946)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L9946):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_contains(box := input_box; other := input_other)
+  math\linear\cglm\glmc_aabb_contains(input_box input_other)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [box.h:69](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L69)
+  Источник: [box.h:69](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L69) · [box.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/box.c#L88)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b3739c87a6bf21f0).
 
 - [`math\linear\glmc_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L9910)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L9910):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_crop(box := input_box; cropBox := input_cropBox; dest := input_dest)
+  math\linear\cglm\glmc_aabb_crop(input_box input_cropBox input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [box.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L26)
+  Источник: [box.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L26) · [box.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/box.c#L25)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_1bb2dd3cc444f10f).
 
 - [`math\linear\glmc_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L9890)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L9890):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_crop_until(box := input_box; cropBox := input_cropBox; clampBox := input_clampBox; dest := input_dest)
+  math\linear\cglm\glmc_aabb_crop_until(input_box input_cropBox input_clampBox input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [box.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L30)
+  Источник: [box.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L30) · [box.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/box.c#L31)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6d1232b70b8d96aa).
 
 - [`math\linear\glmc_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L10005)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L10005):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_invalidate(box := input_box)
+  math\linear\cglm\glmc_aabb_invalidate(input_box)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [box.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L41)
+  Источник: [box.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L41) · [box.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/box.c#L46)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_48a6d45004febaf5).
 
 - [`math\linear\glmc_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L9965)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L9965):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_isvalid(box := input_box)
+  math\linear\cglm\glmc_aabb_isvalid(input_box)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [box.h:45](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L45)
+  Источник: [box.h:45](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L45) · [box.c:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/box.c#L52)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_1e6e2f1b49b2ec0f).
 
 - [`math\linear\glmc_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L9867)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L9867):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_merge(box1 := input_box1; box2 := input_box2; dest := input_dest)
+  math\linear\cglm\glmc_aabb_merge(input_box1 input_box2 input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [box.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L22)
+  Источник: [box.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L22) · [box.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/box.c#L19)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_8bab67cf938fd728).
 
 - [`math\linear\glmc_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L18577)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L18577):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_point(box := input_box; point := input_point)
+  math\linear\cglm\glmc_aabb_point(input_box input_point)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [box.h:65](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L65)
+  Источник: [box.h:65](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L65) · [box.c:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/box.c#L82)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_23a3dc4c534e98f5).
 
 - [`math\linear\glmc_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L9986)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L9986):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_radius(box := input_box)
+  math\linear\cglm\glmc_aabb_radius(input_box)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [box.h:53](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L53)
+  Источник: [box.h:53](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L53) · [box.c:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/box.c#L64)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_2a45d861b958b5e5).
 
 - [`math\linear\glmc_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L9991)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L9991):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_size(box := input_box)
+  math\linear\cglm\glmc_aabb_size(input_box)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [box.h:49](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L49)
+  Источник: [box.h:49](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L49) · [box.c:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/box.c#L58)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_2e4a6a4288f13c1b).
 
 - [`math\linear\glmc_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L18601)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L18601):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_sphere(box := input_box; s := input_s)
+  math\linear\cglm\glmc_aabb_sphere(input_box input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [box.h:73](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L73)
+  Источник: [box.h:73](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L73) · [box.c:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/box.c#L94)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_fa45c4ecfd0e6fb9).
 
 - [`math\linear\glmc_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L18536)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L18536):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_transform(box := input_box; m := input_m; dest := input_dest)
+  math\linear\cglm\glmc_aabb_transform(input_box input_m input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [box.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L18)
+  Источник: [box.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L18) · [box.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/box.c#L13)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5dbc9cccb13019cc).
 
@@ -976,10 +976,10 @@
 
   применить преобразование к ограничивающей рамке, выровненной по оси
 
-  **Форма вызова:**
+  **Форма вызова [`glms_aabb2d_`](../../docs/core_catalog/bindings/math.lm2#L11418):**
 
   ```lm2
-  math\linear\cglm\glms_aabb2d_(arg1 := input_arg1)
+  math\linear\cglm\glms_aabb2d_(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -992,10 +992,10 @@
 
   применить преобразование к ограничивающей рамке, выровненной по оси
 
-  **Форма вызова:**
+  **Форма вызова [`glms_aabb_`](../../docs/core_catalog/bindings/math.lm2#L11424):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_(arg1 := input_arg1)
+  math\linear\cglm\glms_aabb_(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1006,10 +1006,10 @@
 
 - [`math\linear\glms_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L10055)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L10055):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_aabb(box := input_box; other := input_other)
+  math\linear\cglm\glms_aabb_aabb(input_box input_other)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1020,10 +1020,10 @@
 
 - [`math\linear\glms_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L10122)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L10122):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_center(box := input_box)
+  math\linear\cglm\glms_aabb_center(input_box)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1034,10 +1034,10 @@
 
 - [`math\linear\glms_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L10061)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L10061):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_contains(box := input_box; other := input_other)
+  math\linear\cglm\glms_aabb_contains(input_box input_other)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1048,10 +1048,10 @@
 
 - [`math\linear\glms_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L10044)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L10044):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_crop(box := input_box; cropBox := input_cropBox; dest := input_dest)
+  math\linear\cglm\glms_aabb_crop(input_box input_cropBox input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1062,10 +1062,10 @@
 
 - [`math\linear\glms_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L10032)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L10032):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_crop_until(box := input_box; cropBox := input_cropBox; clampBox := input_clampBox; dest := input_dest)
+  math\linear\cglm\glms_aabb_crop_until(input_box input_cropBox input_clampBox input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1076,10 +1076,10 @@
 
 - [`math\linear\glms_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L10144)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L10144):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_invalidate(box := input_box)
+  math\linear\cglm\glms_aabb_invalidate(input_box)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1090,10 +1090,10 @@
 
 - [`math\linear\glms_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L10070)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L10070):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_isvalid(box := input_box)
+  math\linear\cglm\glms_aabb_isvalid(input_box)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1104,10 +1104,10 @@
 
 - [`math\linear\glms_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L10018)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L10018):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_merge(box1 := input_box1; box2 := input_box2; dest := input_dest)
+  math\linear\cglm\glms_aabb_merge(input_box1 input_box2 input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1118,10 +1118,10 @@
 
 - [`math\linear\glms_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L18828)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L18828):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_point(box := input_box; point := input_point)
+  math\linear\cglm\glms_aabb_point(input_box input_point)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1132,10 +1132,10 @@
 
 - [`math\linear\glms_aabb_print`](../../docs/core_catalog/bindings/math.lm2#L18791)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_aabb_print`](../../docs/core_catalog/bindings/math.lm2#L18791):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_print(bbox := input_bbox; tag := input_tag; ostream := input_ostream)
+  math\linear\cglm\glms_aabb_print(input_bbox input_tag input_ostream)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1146,10 +1146,10 @@
 
 - [`math\linear\glms_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L10131)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L10131):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_radius(box := input_box)
+  math\linear\cglm\glms_aabb_radius(input_box)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1160,10 +1160,10 @@
 
 - [`math\linear\glms_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L10136)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L10136):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_size(box := input_box)
+  math\linear\cglm\glms_aabb_size(input_box)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1174,10 +1174,10 @@
 
 - [`math\linear\glms_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L18840)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L18840):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_sphere(box := input_box; s := input_s)
+  math\linear\cglm\glms_aabb_sphere(input_box input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1188,10 +1188,10 @@
 
 - [`math\linear\glms_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L18816)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L18816):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_transform(box := input_box; m := input_m; dest := input_dest)
+  math\linear\cglm\glms_aabb_transform(input_box input_m input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1214,10 +1214,10 @@
 
   укажите точку с помощью t на 𝐏(𝑡)=𝐀+𝑡𝐛
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ray_at`](../../docs/core_catalog/bindings/math.lm2#L24460):**
 
   ```lm2
-  math\linear\cglm\ray_at(orig := input_orig; dir := input_dir; t := input_t; point := input_point)
+  math\linear\cglm\ray_at(input_orig input_dir input_t input_point)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1232,10 +1232,10 @@
 
   **Результат:** есть ли пересечение
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L24207):**
 
   ```lm2
-  math\linear\cglm\ray_triangle(origin := input_origin; direction := input_direction; v0 := input_v0; v1 := input_v1; v2 := input_v2; d := input_d)
+  math\linear\cglm\ray_triangle(input_origin input_direction input_v0 input_v1 input_v2 input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1246,29 +1246,29 @@
 
 - [`math\linear\glmc_ray_at`](../../docs/core_catalog/bindings/math.lm2#L24451)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_ray_at`](../../docs/core_catalog/bindings/math.lm2#L24451):**
 
   ```lm2
-  math\linear\cglm\glmc_ray_at(orig := input_orig; dir := input_dir; t := input_t; point := input_point)
+  math\linear\cglm\glmc_ray_at(input_orig input_dir input_t input_point)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [ray.h:35](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/ray.h#L35)
+  Источник: [ray.h:35](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/ray.h#L35) · [ray.c:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/ray.c#L27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_a9d1be2722ee1fbd).
 
 - [`math\linear\glmc_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L24226)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L24226):**
 
   ```lm2
-  math\linear\cglm\glmc_ray_triangle(origin := input_origin; direction := input_direction; v0 := input_v0; v1 := input_v1; v2 := input_v2; d := input_d)
+  math\linear\cglm\glmc_ray_triangle(input_origin input_direction input_v0 input_v1 input_v2 input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [ray.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/ray.h#L18)
+  Источник: [ray.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/ray.h#L18) · [ray.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/ray.c#L6)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_aa6b57a94c99d110).
 
@@ -1278,10 +1278,10 @@
 
   **Результат:** есть ли пересечение
 
-  **Форма вызова:**
+  **Форма вызова [`glms_ray_`](../../docs/core_catalog/bindings/math.lm2#L11436):**
 
   ```lm2
-  math\linear\cglm\glms_ray_(arg1 := input_arg1)
+  math\linear\cglm\glms_ray_(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1292,10 +1292,10 @@
 
 - [`math\linear\glms_ray_at`](../../docs/core_catalog/bindings/math.lm2#L25214)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_ray_at`](../../docs/core_catalog/bindings/math.lm2#L25214):**
 
   ```lm2
-  math\linear\cglm\glms_ray_at(orig := input_orig; dir := input_dir; t := input_t)
+  math\linear\cglm\glms_ray_at(input_orig input_dir input_t)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1306,10 +1306,10 @@
 
 - [`math\linear\glms_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L25134)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L25134):**
 
   ```lm2
-  math\linear\cglm\glms_ray_triangle(origin := input_origin; direction := input_direction; v0 := input_v0; v1 := input_v1; v2 := input_v2; d := input_d)
+  math\linear\cglm\glms_ray_triangle(input_origin input_direction input_v0 input_v1 input_v2 input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1334,10 +1334,10 @@
 
   **Результат:** есть ли пересечение
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L24270):**
 
   ```lm2
-  math\linear\cglm\ray_sphere(origin := input_origin; dir := input_dir; s := input_s; t1 := input_t1; t2 := input_t2)
+  math\linear\cglm\ray_sphere(input_origin input_dir input_s input_t1 input_t2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1350,10 +1350,10 @@
 
   объединяет две сферы и создает новую
 
-  **Форма вызова:**
+  **Форма вызова [`glm_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L14575):**
 
   ```lm2
-  math\linear\cglm\sphere_merge(s1 := input_s1; s2 := input_s2; dest := input_dest)
+  math\linear\cglm\sphere_merge(input_s1 input_s2 input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1366,10 +1366,10 @@
 
   проверить, пересекается ли сфера с точкой
 
-  **Форма вызова:**
+  **Форма вызова [`glm_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L25489):**
 
   ```lm2
-  math\linear\cglm\sphere_point(s := input_s; point := input_point)
+  math\linear\cglm\sphere_point(input_s input_point)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1384,10 +1384,10 @@
 
   **Результат:** возвращает радиусы
 
-  **Форма вызова:**
+  **Форма вызова [`glm_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L14614):**
 
   ```lm2
-  math\linear\cglm\sphere_radii(s := input_s)
+  math\linear\cglm\sphere_radii(input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1400,10 +1400,10 @@
 
   проверить, пересекаются ли две сферы
 
-  **Форма вызова:**
+  **Форма вызова [`glm_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L14587):**
 
   ```lm2
-  math\linear\cglm\sphere_sphere(s1 := input_s1; s2 := input_s2)
+  math\linear\cglm\sphere_sphere(input_s1 input_s2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1416,10 +1416,10 @@
 
   применить преобразование к сфере, это просто оболочка для glm_mat4_mulv3
 
-  **Форма вызова:**
+  **Форма вызова [`glm_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L25465):**
 
   ```lm2
-  math\linear\cglm\sphere_transform(s := input_s; m := input_m; dest := input_dest)
+  math\linear\cglm\sphere_transform(input_s input_m input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1430,94 +1430,94 @@
 
 - [`math\linear\glmc_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L24287)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L24287):**
 
   ```lm2
-  math\linear\cglm\glmc_ray_sphere(origin := input_origin; dir := input_dir; s := input_s; t1 := input_t1; t2 := input_t2)
+  math\linear\cglm\glmc_ray_sphere(input_origin input_dir input_s input_t1 input_t2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [ray.h:27](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/ray.h#L27)
+  Источник: [ray.h:27](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/ray.h#L27) · [ray.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/ray.c#L17)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_28493b2c09dad03b).
 
 - [`math\linear\glmc_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L14567)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L14567):**
 
   ```lm2
-  math\linear\cglm\glmc_sphere_merge(s1 := input_s1; s2 := input_s2; dest := input_dest)
+  math\linear\cglm\glmc_sphere_merge(input_s1 input_s2 input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [sphere.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/sphere.h#L26)
+  Источник: [sphere.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/sphere.h#L26) · [sphere.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/sphere.c#L25)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b76fd02cf9369839).
 
 - [`math\linear\glmc_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L25500)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L25500):**
 
   ```lm2
-  math\linear\cglm\glmc_sphere_point(s := input_s; point := input_point)
+  math\linear\cglm\glmc_sphere_point(input_s input_point)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [sphere.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/sphere.h#L34)
+  Источник: [sphere.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/sphere.h#L34) · [sphere.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/sphere.c#L37)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5be135cb6187089f).
 
 - [`math\linear\glmc_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L14607)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L14607):**
 
   ```lm2
-  math\linear\cglm\glmc_sphere_radii(s := input_s)
+  math\linear\cglm\glmc_sphere_radii(input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [sphere.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/sphere.h#L18)
+  Источник: [sphere.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/sphere.h#L18) · [sphere.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/sphere.c#L13)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_77b5287c87616db1).
 
 - [`math\linear\glmc_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L14598)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L14598):**
 
   ```lm2
-  math\linear\cglm\glmc_sphere_sphere(s1 := input_s1; s2 := input_s2)
+  math\linear\cglm\glmc_sphere_sphere(input_s1 input_s2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [sphere.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/sphere.h#L30)
+  Источник: [sphere.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/sphere.h#L30) · [sphere.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/sphere.c#L31)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d83aa1e10050efb5).
 
 - [`math\linear\glmc_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L25457)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L25457):**
 
   ```lm2
-  math\linear\cglm\glmc_sphere_transform(s := input_s; m := input_m; dest := input_dest)
+  math\linear\cglm\glmc_sphere_transform(input_s input_m input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [sphere.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/sphere.h#L22)
+  Источник: [sphere.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/sphere.h#L22) · [sphere.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/sphere.c#L19)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9df210a308d27562).
 
 - [`math\linear\glms_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L25152)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L25152):**
 
   ```lm2
-  math\linear\cglm\glms_ray_sphere(origin := input_origin; dir := input_dir; s := input_s; t1 := input_t1; t2 := input_t2)
+  math\linear\cglm\glms_ray_sphere(input_origin input_dir input_s input_t1 input_t2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1530,10 +1530,10 @@
 
   объединяет две сферы и создает новую
 
-  **Форма вызова:**
+  **Форма вызова [`glms_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L15170):**
 
   ```lm2
-  math\linear\cglm\glms_sphere_merge(s1 := input_s1; s2 := input_s2)
+  math\linear\cglm\glms_sphere_merge(input_s1 input_s2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1546,10 +1546,10 @@
 
   проверить, пересекается ли сфера с точкой
 
-  **Форма вызова:**
+  **Форма вызова [`glms_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L25968):**
 
   ```lm2
-  math\linear\cglm\glms_sphere_point(s := input_s; point := input_point)
+  math\linear\cglm\glms_sphere_point(input_s input_point)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1564,10 +1564,10 @@
 
   **Результат:** возвращает радиусы
 
-  **Форма вызова:**
+  **Форма вызова [`glms_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L15193):**
 
   ```lm2
-  math\linear\cglm\glms_sphere_radii(s := input_s)
+  math\linear\cglm\glms_sphere_radii(input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1580,10 +1580,10 @@
 
   проверить, пересекаются ли две сферы
 
-  **Форма вызова:**
+  **Форма вызова [`glms_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L15182):**
 
   ```lm2
-  math\linear\cglm\glms_sphere_sphere(s1 := input_s1; s2 := input_s2)
+  math\linear\cglm\glms_sphere_sphere(input_s1 input_s2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1598,10 +1598,10 @@
 
   **Результат:** трансформированная сфера
 
-  **Форма вызова:**
+  **Форма вызова [`glms_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L25941):**
 
   ```lm2
-  math\linear\cglm\glms_sphere_transform(s := input_s; m := input_m)
+  math\linear\cglm\glms_sphere_transform(input_s input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

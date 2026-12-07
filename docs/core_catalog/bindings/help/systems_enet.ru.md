@@ -4,15 +4,17 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_19318b3d400c50b3"></a>
 ## `enet_address_get_host`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `address` | `const ENetAddress *` | адрес, используемый для обратного поиска |
-| `hostName` | `char *` | место назначения для имени не должно быть NULL |
+| `address` | `c.lmx_systems_enet_readonly_ENetAddress_fdb31ae9f4` | адрес, используемый для обратного поиска |
+| `hostName` | `@char` | место назначения для имени не должно быть NULL |
 | `nameLength` | `size_t` | максимальная длина hostName. |
 
 ```c
@@ -23,10 +25,10 @@ ENET_API int enet_address_get_host ( const ENetAddress * address , char * hostNa
 
 **Результат:** имя хоста, заканчивающееся нулем, в hostName в случае успеха 0 в случае успеха < 0 в случае неудачи
 
-**Форма вызова:**
+**Форма вызова [`enet_address_get_host`](../net.lm2#L6695):**
 
 ```lm2
-net\enet\enet_address_get_host(address := input_address; hostName := input_hostName; nameLength := input_nameLength)
+net\enet\enet_address_get_host(input_address input_hostName input_nameLength)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -39,10 +41,10 @@ net\enet\enet_address_get_host(address := input_address; hostName := input_hostN
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `address` | `const ENetAddress *` | адрес напечатан |
-| `hostName` | `char *` | место назначения для имени не должно быть NULL |
+| `address` | `c.lmx_systems_enet_readonly_ENetAddress_fdb31ae9f4` | адрес напечатан |
+| `hostName` | `@char` | место назначения для имени не должно быть NULL |
 | `nameLength` | `size_t` | максимальная длина hostName. |
 
 ```c
@@ -53,10 +55,10 @@ ENET_API int enet_address_get_host_ip ( const ENetAddress * address , char * hos
 
 **Результат:** имя хоста, заканчивающееся нулем, в hostName в случае успеха 0 в случае успеха < 0 в случае неудачи
 
-**Форма вызова:**
+**Форма вызова [`enet_address_get_host_ip`](../net.lm2#L6704):**
 
 ```lm2
-net\enet\enet_address_get_host_ip(address := input_address; hostName := input_hostName; nameLength := input_nameLength)
+net\enet\enet_address_get_host_ip(input_address input_hostName input_nameLength)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -69,10 +71,10 @@ net\enet\enet_address_get_host_ip(address := input_address; hostName := input_ho
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `address` | `ENetAddress *` | пункт назначения для сохранения разрешенного адреса |
-| `hostName` | `const char *` | имя хоста для поиска |
+| `address` | `@c.ENetAddress` | пункт назначения для сохранения разрешенного адреса |
+| `hostName` | `c.lmx_systems_enet_readonly_char_e3289c5034` | имя хоста для поиска |
 
 ```c
 ENET_API int enet_address_set_host ( ENetAddress * address , const char * hostName )
@@ -82,10 +84,10 @@ ENET_API int enet_address_set_host ( ENetAddress * address , const char * hostNa
 
 **Результат:** 0 в случае успеха < 0 в случае сбоя адрес данного hostName в адресе в случае успеха
 
-**Форма вызова:**
+**Форма вызова [`enet_address_set_host`](../net.lm2#L6810):**
 
 ```lm2
-net\enet\enet_address_set_host(address := input_address; hostName := input_hostName)
+net\enet\enet_address_set_host(input_address input_hostName)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -98,10 +100,10 @@ net\enet\enet_address_set_host(address := input_address; hostName := input_hostN
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `address` | `ENetAddress *` | место назначения для хранения проанализированного адреса IP |
-| `hostName` | `const char *` | IP адрес для анализа |
+| `address` | `@c.ENetAddress` | место назначения для хранения проанализированного адреса IP |
+| `hostName` | `c.lmx_systems_enet_readonly_char_e3289c5034` | IP адрес для анализа |
 
 ```c
 ENET_API int enet_address_set_host_ip ( ENetAddress * address , const char * hostName )
@@ -111,10 +113,10 @@ ENET_API int enet_address_set_host_ip ( ENetAddress * address , const char * hos
 
 **Результат:** 0 в случае успеха < 0 в случае сбоя адрес данного hostName в адресе в случае успеха
 
-**Форма вызова:**
+**Форма вызова [`enet_address_set_host_ip`](../net.lm2#L6819):**
 
 ```lm2
-net\enet\enet_address_set_host_ip(address := input_address; hostName := input_hostName)
+net\enet\enet_address_set_host_ip(input_address input_hostName)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -127,10 +129,10 @@ net\enet\enet_address_set_host_ip(address := input_address; hostName := input_ho
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const ENetBuffer *` | Параметр исходного C-объявления. |
-| `arg2` | `size_t` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_systems_enet_readonly_ENetBuffer_8f3dd7dd8e` | — |
+| `arg2` | `size_t` | — |
 
 ```c
 ENET_API enet_uint32 enet_crc32 ( const ENetBuffer * , size_t )
@@ -138,10 +140,10 @@ ENET_API enet_uint32 enet_crc32 ( const ENetBuffer * , size_t )
 
 **Native result:** `enet_uint32`.
 
-**Форма вызова:**
+**Форма вызова [`enet_crc32`](../net.lm2#L6740):**
 
 ```lm2
-net\enet\enet_crc32(arg1 := input_arg1; arg2 := input_arg2)
+net\enet\enet_crc32(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -166,7 +168,7 @@ ENET_API void enet_deinitialize ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`enet_deinitialize`](../net.lm2#L7175):**
 
 ```lm2
 net\enet\enet_deinitialize()
@@ -182,9 +184,9 @@ net\enet\enet_deinitialize()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `void *` | Параметр исходного C-объявления. |
+| `arg1` | `@` | — |
 
 ```c
 extern void enet_free ( void * )
@@ -192,10 +194,10 @@ extern void enet_free ( void * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`enet_free`](../net.lm2#L7184):**
 
 ```lm2
-net\enet\enet_free(arg1 := input_arg1)
+net\enet\enet_free(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -210,11 +212,11 @@ net\enet\enet_free(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetHost *` | хост для настройки |
-| `arg2` | `enet_uint32` | новая входящая полоса пропускания |
-| `arg3` | `enet_uint32` | новая исходящая полоса пропускания |
+| `arg1` | `@c.ENetHost` | хост для настройки |
+| `arg2` | `c.enet_uint32` | новая входящая полоса пропускания |
+| `arg3` | `c.enet_uint32` | новая исходящая полоса пропускания |
 
 ```c
 ENET_API void enet_host_bandwidth_limit ( ENetHost * , enet_uint32 , enet_uint32 )
@@ -224,10 +226,10 @@ ENET_API void enet_host_bandwidth_limit ( ENetHost * , enet_uint32 , enet_uint32
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`enet_host_bandwidth_limit`](../net.lm2#L6834):**
 
 ```lm2
-net\enet\enet_host_bandwidth_limit(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+net\enet\enet_host_bandwidth_limit(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -240,9 +242,9 @@ net\enet\enet_host_bandwidth_limit(arg1 := input_arg1; arg2 := input_arg2; arg3 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetHost *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.ENetHost` | — |
 
 ```c
 extern void enet_host_bandwidth_throttle ( ENetHost * )
@@ -250,10 +252,10 @@ extern void enet_host_bandwidth_throttle ( ENetHost * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`enet_host_bandwidth_throttle`](../net.lm2#L7207):**
 
 ```lm2
-net\enet\enet_host_bandwidth_throttle(arg1 := input_arg1)
+net\enet\enet_host_bandwidth_throttle(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -268,11 +270,11 @@ net\enet\enet_host_bandwidth_throttle(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetHost *` | хост, на который будет транслироваться packet |
-| `arg2` | `enet_uint8` | канал, на котором будет транслироваться |
-| `arg3` | `ENetPacket *` | packet для трансляции |
+| `arg1` | `@c.ENetHost` | хост, на который будет транслироваться packet |
+| `arg2` | `c.enet_uint8` | канал, на котором будет транслироваться |
+| `arg3` | `@c.ENetPacket` | packet для трансляции |
 
 ```c
 ENET_API void enet_host_broadcast ( ENetHost * , enet_uint8 , ENetPacket * )
@@ -282,10 +284,10 @@ ENET_API void enet_host_broadcast ( ENetHost * , enet_uint8 , ENetPacket * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`enet_host_broadcast`](../net.lm2#L6848):**
 
 ```lm2
-net\enet\enet_host_broadcast(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+net\enet\enet_host_broadcast(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -298,9 +300,9 @@ net\enet\enet_host_broadcast(arg1 := input_arg1; arg2 := input_arg2; arg3 := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetHost *` | хост для ограничения |
+| `arg1` | `@c.ENetHost` | хост для ограничения |
 | `arg2` | `size_t` | максимальное количество разрешенных каналов; если 0, то это эквивалентно ENET_PROTOCOL_MAXIMUM_CHANNEL_COUNT |
 
 ```c
@@ -311,10 +313,10 @@ ENET_API void enet_host_channel_limit ( ENetHost * , size_t )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`enet_host_channel_limit`](../net.lm2#L6923):**
 
 ```lm2
-net\enet\enet_host_channel_limit(arg1 := input_arg1; arg2 := input_arg2)
+net\enet\enet_host_channel_limit(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -327,10 +329,10 @@ net\enet\enet_host_channel_limit(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetHost *` | хост для проверки событий |
-| `arg2` | `ENetEvent *` | structure события, в которой будут размещены сведения о событии, если они доступны |
+| `arg1` | `@c.ENetHost` | хост для проверки событий |
+| `arg2` | `@c.ENetEvent` | structure события, в которой будут размещены сведения о событии, если они доступны |
 
 ```c
 ENET_API int enet_host_check_events ( ENetHost * , ENetEvent * )
@@ -340,10 +342,10 @@ ENET_API int enet_host_check_events ( ENetHost * , ENetEvent * )
 
 **Результат:** > 0, если событие было отправлено. 0, если событий нет. < 0 в случае сбоя.
 
-**Форма вызова:**
+**Форма вызова [`enet_host_check_events`](../net.lm2#L6893):**
 
 ```lm2
-net\enet\enet_host_check_events(arg1 := input_arg1; arg2 := input_arg2)
+net\enet\enet_host_check_events(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -356,10 +358,10 @@ net\enet\enet_host_check_events(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetHost *` | хост, чтобы включить или отключить сжатие для |
-| `arg2` | `const ENetCompressor *` | callback для компрессора packet; если NULL, то сжатие отключено |
+| `arg1` | `@c.ENetHost` | хост, чтобы включить или отключить сжатие для |
+| `arg2` | `c.lmx_systems_enet_readonly_ENetCompressor_eb59873d95` | callback для компрессора packet; если NULL, то сжатие отключено |
 
 ```c
 ENET_API void enet_host_compress ( ENetHost * , const ENetCompressor * )
@@ -369,10 +371,10 @@ ENET_API void enet_host_compress ( ENetHost * , const ENetCompressor * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`enet_host_compress`](../net.lm2#L6879):**
 
 ```lm2
-net\enet\enet_host_compress(arg1 := input_arg1; arg2 := input_arg2)
+net\enet\enet_host_compress(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -385,9 +387,9 @@ net\enet\enet_host_compress(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `host` | `ENetHost *` | хост, чтобы включить кодер диапазона для |
+| `host` | `@c.ENetHost` | хост, чтобы включить кодер диапазона для |
 
 ```c
 ENET_API int enet_host_compress_with_range_coder ( ENetHost * host )
@@ -397,10 +399,10 @@ ENET_API int enet_host_compress_with_range_coder ( ENetHost * host )
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`enet_host_compress_with_range_coder`](../net.lm2#L7230):**
 
 ```lm2
-net\enet\enet_host_compress_with_range_coder(host := input_host)
+net\enet\enet_host_compress_with_range_coder(input_host)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -413,12 +415,12 @@ net\enet\enet_host_compress_with_range_coder(host := input_host)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetHost *` | хост ищет соединение |
-| `arg2` | `const ENetAddress *` | пункт назначения для связи |
+| `arg1` | `@c.ENetHost` | хост ищет соединение |
+| `arg2` | `c.lmx_systems_enet_readonly_ENetAddress_fdb31ae9f4` | пункт назначения для связи |
 | `arg3` | `size_t` | количество каналов для выделения |
-| `arg4` | `enet_uint32` | пользовательские данные, передаваемые принимающему хосту |
+| `arg4` | `c.enet_uint32` | пользовательские данные, передаваемые принимающему хосту |
 
 ```c
 ENET_API ENetPeer * enet_host_connect ( ENetHost * , const ENetAddress * , size_t , enet_uint32 )
@@ -428,10 +430,10 @@ ENET_API ENetPeer * enet_host_connect ( ENetHost * , const ENetAddress * , size_
 
 **Результат:** одноранговый узел, представляющий внешний хост в случае успеха, NULL в случае неудачи
 
-**Форма вызова:**
+**Форма вызова [`enet_host_connect`](../net.lm2#L6867):**
 
 ```lm2
-net\enet\enet_host_connect(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+net\enet\enet_host_connect(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -444,13 +446,13 @@ net\enet\enet_host_connect(arg1 := input_arg1; arg2 := input_arg2; arg3 := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const ENetAddress *` | адрес, по которому другие узлы могут подключаться к этому хосту.  Если NULL, ни один одноранговый узел не может подключиться к хосту. |
+| `arg1` | `c.lmx_systems_enet_readonly_ENetAddress_fdb31ae9f4` | адрес, по которому другие узлы могут подключаться к этому хосту.  Если NULL, ни один одноранговый узел не может подключиться к хосту. |
 | `arg2` | `size_t` | максимальное количество пиров, которое должно быть выделено для хоста. |
 | `arg3` | `size_t` | максимальное количество разрешенных каналов; если 0, то это эквивалентно ENET_PROTOCOL_MAXIMUM_CHANNEL_COUNT |
-| `arg4` | `enet_uint32` | нисходящая полоса пропускания хоста в byte/секунду; если 0, ENet предполагает неограниченную пропускную способность. |
-| `arg5` | `enet_uint32` | восходящая полоса пропускания хоста в byte/секунду; если 0, ENet предполагает неограниченную пропускную способность. |
+| `arg4` | `c.enet_uint32` | нисходящая полоса пропускания хоста в byte/секунду; если 0, ENet предполагает неограниченную пропускную способность. |
+| `arg5` | `c.enet_uint32` | восходящая полоса пропускания хоста в byte/секунду; если 0, ENet предполагает неограниченную пропускную способность. |
 
 ```c
 ENET_API ENetHost * enet_host_create ( const ENetAddress * , size_t , size_t , enet_uint32 , enet_uint32 )
@@ -462,10 +464,10 @@ ENet будет стратегически отбрасывать packet на о
 
 **Результат:** хост в случае успеха и NULL в случае неудачи
 
-**Форма вызова:**
+**Форма вызова [`enet_host_create`](../net.lm2#L6728):**
 
 ```lm2
-net\enet\enet_host_create(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+net\enet\enet_host_create(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -478,9 +480,9 @@ net\enet\enet_host_create(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetHost *` | pointer на хост, который нужно уничтожить |
+| `arg1` | `@c.ENetHost` | pointer на хост, который нужно уничтожить |
 
 ```c
 ENET_API void enet_host_destroy ( ENetHost * )
@@ -490,10 +492,10 @@ ENET_API void enet_host_destroy ( ENetHost * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`enet_host_destroy`](../net.lm2#L7213):**
 
 ```lm2
-net\enet\enet_host_destroy(arg1 := input_arg1)
+net\enet\enet_host_destroy(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -506,9 +508,9 @@ net\enet\enet_host_destroy(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetHost *` | хост для промывки |
+| `arg1` | `@c.ENetHost` | хост для промывки |
 
 ```c
 ENET_API void enet_host_flush ( ENetHost * )
@@ -520,10 +522,10 @@ ENET_API void enet_host_flush ( ENetHost * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`enet_host_flush`](../net.lm2#L7219):**
 
 ```lm2
-net\enet\enet_host_flush(arg1 := input_arg1)
+net\enet\enet_host_flush(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -536,9 +538,9 @@ net\enet\enet_host_flush(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetHost *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.ENetHost` | — |
 
 ```c
 extern enet_uint32 enet_host_random ( ENetHost * )
@@ -546,10 +548,10 @@ extern enet_uint32 enet_host_random ( ENetHost * )
 
 **Native result:** `enet_uint32`.
 
-**Форма вызова:**
+**Форма вызова [`enet_host_random`](../net.lm2#L7199):**
 
 ```lm2
-net\enet\enet_host_random(arg1 := input_arg1)
+net\enet\enet_host_random(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -572,7 +574,7 @@ extern enet_uint32 enet_host_random_seed ( void )
 
 **Native result:** `enet_uint32`.
 
-**Форма вызова:**
+**Форма вызова [`enet_host_random_seed`](../net.lm2#L7143):**
 
 ```lm2
 net\enet\enet_host_random_seed()
@@ -590,11 +592,11 @@ net\enet\enet_host_random_seed()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetHost *` | хост для обслуживания |
-| `arg2` | `ENetEvent *` | structure событий, в которой будут размещены сведения о событии, если оно произойдет. Если событие == NULL, то никакие события не будут доставлены. |
-| `arg3` | `enet_uint32` | количество миллисекунд, в течение которых ENet должен ожидать событий |
+| `arg1` | `@c.ENetHost` | хост для обслуживания |
+| `arg2` | `@c.ENetEvent` | structure событий, в которой будут размещены сведения о событии, если оно произойдет. Если событие == NULL, то никакие события не будут доставлены. |
+| `arg3` | `c.enet_uint32` | количество миллисекунд, в течение которых ENet должен ожидать событий |
 
 ```c
 ENET_API int enet_host_service ( ENetHost * , ENetEvent * , enet_uint32 )
@@ -606,10 +608,10 @@ enet_host_service следует вызывать достаточно регу�
 
 **Результат:** > 0, если событие произошло в течение указанного периода времени. 0, если событие не произошло. < 0 в случае сбоя.
 
-**Форма вызова:**
+**Форма вызова [`enet_host_service`](../net.lm2#L6910):**
 
 ```lm2
-net\enet\enet_host_service(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+net\enet\enet_host_service(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -632,7 +634,7 @@ ENET_API int enet_initialize ( void )
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`enet_initialize`](../net.lm2#L7159):**
 
 ```lm2
 net\enet\enet_initialize()
@@ -648,10 +650,10 @@ net\enet\enet_initialize()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `version` | `ENetVersion` | необходимо указать константу ENET_VERSION, чтобы ENet знал, какую версию структуры ENetCallbacks использовать. |
-| `inits` | `const ENetCallbacks *` | переопределяемые пользователем callback, где любые callback NULL будут использовать значения по умолчанию ENet |
+| `version` | `c.ENetVersion` | необходимо указать константу ENET_VERSION, чтобы ENet знал, какую версию структуры ENetCallbacks использовать. |
+| `inits` | `c.lmx_systems_enet_readonly_ENetCallbacks_f54725b6d1` | переопределяемые пользователем callback, где любые callback NULL будут использовать значения по умолчанию ENet |
 
 ```c
 ENET_API int enet_initialize_with_callbacks ( ENetVersion version , const ENetCallbacks * inits )
@@ -661,10 +663,10 @@ ENET_API int enet_initialize_with_callbacks ( ENetVersion version , const ENetCa
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`enet_initialize_with_callbacks`](../net.lm2#L6679):**
 
 ```lm2
-net\enet\enet_initialize_with_callbacks(version := input_version; inits := input_inits)
+net\enet\enet_initialize_with_callbacks(input_version input_inits)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -687,7 +689,7 @@ ENET_API ENetVersion enet_linked_version ( void )
 
 **Результат:** номер версии
 
-**Форма вызова:**
+**Форма вызова [`enet_linked_version`](../net.lm2#L7135):**
 
 ```lm2
 net\enet\enet_linked_version()
@@ -703,9 +705,9 @@ net\enet\enet_linked_version()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetList *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.ENetList` | — |
 
 ```c
 extern void enet_list_clear ( ENetList * )
@@ -713,10 +715,10 @@ extern void enet_list_clear ( ENetList * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`enet_list_clear`](../net.lm2#L7248):**
 
 ```lm2
-net\enet\enet_list_clear(arg1 := input_arg1)
+net\enet\enet_list_clear(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -731,10 +733,10 @@ net\enet\enet_list_clear(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetListIterator` | Параметр исходного C-объявления. |
-| `arg2` | `void *` | Параметр исходного C-объявления. |
+| `arg1` | `c.ENetListIterator` | — |
+| `arg2` | `@` | — |
 
 ```c
 extern ENetListIterator enet_list_insert ( ENetListIterator , void * )
@@ -742,10 +744,10 @@ extern ENetListIterator enet_list_insert ( ENetListIterator , void * )
 
 **Native result:** `ENetListIterator`.
 
-**Форма вызова:**
+**Форма вызова [`enet_list_insert`](../net.lm2#L6493):**
 
 ```lm2
-net\enet\enet_list_insert(arg1 := input_arg1; arg2 := input_arg2)
+net\enet\enet_list_insert(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -760,11 +762,11 @@ net\enet\enet_list_insert(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetListIterator` | Параметр исходного C-объявления. |
-| `arg2` | `void *` | Параметр исходного C-объявления. |
-| `arg3` | `void *` | Параметр исходного C-объявления. |
+| `arg1` | `c.ENetListIterator` | — |
+| `arg2` | `@` | — |
+| `arg3` | `@` | — |
 
 ```c
 extern ENetListIterator enet_list_move ( ENetListIterator , void * , void * )
@@ -772,10 +774,10 @@ extern ENetListIterator enet_list_move ( ENetListIterator , void * , void * )
 
 **Native result:** `ENetListIterator`.
 
-**Форма вызова:**
+**Форма вызова [`enet_list_move`](../net.lm2#L6507):**
 
 ```lm2
-net\enet\enet_list_move(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+net\enet\enet_list_move(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -790,9 +792,9 @@ net\enet\enet_list_move(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_ar
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetListIterator` | Параметр исходного C-объявления. |
+| `arg1` | `c.ENetListIterator` | — |
 
 ```c
 extern void * enet_list_remove ( ENetListIterator )
@@ -800,10 +802,10 @@ extern void * enet_list_remove ( ENetListIterator )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`enet_list_remove`](../net.lm2#L6442):**
 
 ```lm2
-net\enet\enet_list_remove(arg1 := input_arg1)
+net\enet\enet_list_remove(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -818,9 +820,9 @@ net\enet\enet_list_remove(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetList *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.ENetList` | — |
 
 ```c
 extern size_t enet_list_size ( ENetList * )
@@ -828,10 +830,10 @@ extern size_t enet_list_size ( ENetList * )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`enet_list_size`](../net.lm2#L7240):**
 
 ```lm2
-net\enet\enet_list_size(arg1 := input_arg1)
+net\enet\enet_list_size(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -846,9 +848,9 @@ net\enet\enet_list_size(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `size_t` | Параметр исходного C-объявления. |
+| `arg1` | `size_t` | — |
 
 ```c
 extern void * enet_malloc ( size_t )
@@ -856,10 +858,10 @@ extern void * enet_malloc ( size_t )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`enet_malloc`](../net.lm2#L7311):**
 
 ```lm2
-net\enet\enet_malloc(arg1 := input_arg1)
+net\enet\enet_malloc(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -874,11 +876,11 @@ net\enet\enet_malloc(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const void *` | исходное содержимое данных packet; данные packet останутся неинициализированными, если данные имеют вид NULL. |
+| `arg1` | `c.lmx_systems_enet_readonly_void_e93a2fbaaf` | исходное содержимое данных packet; данные packet останутся неинициализированными, если данные имеют вид NULL. |
 | `arg2` | `size_t` | размер данных, выделенных для этого packet |
-| `arg3` | `enet_uint32` | flag для этого packet, как описано для structure ENetPacket. |
+| `arg3` | `c.enet_uint32` | flag для этого packet, как описано для structure ENetPacket. |
 
 ```c
 ENET_API ENetPacket * enet_packet_create ( const void * , size_t , enet_uint32 )
@@ -888,10 +890,10 @@ ENET_API ENetPacket * enet_packet_create ( const void * , size_t , enet_uint32 )
 
 **Результат:** packet в случае успеха, NULL в случае неудачи
 
-**Форма вызова:**
+**Форма вызова [`enet_packet_create`](../net.lm2#L6757):**
 
 ```lm2
-net\enet\enet_packet_create(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+net\enet\enet_packet_create(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -904,9 +906,9 @@ net\enet\enet_packet_create(arg1 := input_arg1; arg2 := input_arg2; arg3 := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetPacket *` | packet, подлежащий уничтожению |
+| `arg1` | `@c.ENetPacket` | packet, подлежащий уничтожению |
 
 ```c
 ENET_API void enet_packet_destroy ( ENetPacket * )
@@ -916,10 +918,10 @@ ENET_API void enet_packet_destroy ( ENetPacket * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`enet_packet_destroy`](../net.lm2#L7258):**
 
 ```lm2
-net\enet\enet_packet_destroy(arg1 := input_arg1)
+net\enet\enet_packet_destroy(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -932,9 +934,9 @@ net\enet\enet_packet_destroy(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetPacket *` | packet для изменения размера |
+| `arg1` | `@c.ENetPacket` | packet для изменения размера |
 | `arg2` | `size_t` | новый размер пакетных данных |
 
 ```c
@@ -945,10 +947,10 @@ ENET_API int enet_packet_resize ( ENetPacket * , size_t )
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`enet_packet_resize`](../net.lm2#L6937):**
 
 ```lm2
-net\enet\enet_packet_resize(arg1 := input_arg1; arg2 := input_arg2)
+net\enet\enet_packet_resize(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -961,10 +963,10 @@ net\enet\enet_packet_resize(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetPeer *` | одноранговый узел для запроса отключения |
-| `arg2` | `enet_uint32` | данные, описывающие отключение |
+| `arg1` | `@c.ENetPeer` | одноранговый узел для запроса отключения |
+| `arg2` | `c.enet_uint32` | данные, описывающие отключение |
 
 ```c
 ENET_API void enet_peer_disconnect ( ENetPeer * , enet_uint32 )
@@ -974,10 +976,10 @@ ENET_API void enet_peer_disconnect ( ENetPeer * , enet_uint32 )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`enet_peer_disconnect`](../net.lm2#L6961):**
 
 ```lm2
-net\enet\enet_peer_disconnect(arg1 := input_arg1; arg2 := input_arg2)
+net\enet\enet_peer_disconnect(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -990,10 +992,10 @@ net\enet\enet_peer_disconnect(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetPeer *` | одноранговый узел для запроса отключения |
-| `arg2` | `enet_uint32` | данные, описывающие отключение |
+| `arg1` | `@c.ENetPeer` | одноранговый узел для запроса отключения |
+| `arg2` | `c.enet_uint32` | данные, описывающие отключение |
 
 ```c
 ENET_API void enet_peer_disconnect_later ( ENetPeer * , enet_uint32 )
@@ -1003,10 +1005,10 @@ ENET_API void enet_peer_disconnect_later ( ENetPeer * , enet_uint32 )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`enet_peer_disconnect_later`](../net.lm2#L6969):**
 
 ```lm2
-net\enet\enet_peer_disconnect_later(arg1 := input_arg1; arg2 := input_arg2)
+net\enet\enet_peer_disconnect_later(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1019,10 +1021,10 @@ net\enet\enet_peer_disconnect_later(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetPeer *` | одноранговый узел для отключения |
-| `arg2` | `enet_uint32` | данные, описывающие отключение |
+| `arg1` | `@c.ENetPeer` | одноранговый узел для отключения |
+| `arg2` | `c.enet_uint32` | данные, описывающие отключение |
 
 ```c
 ENET_API void enet_peer_disconnect_now ( ENetPeer * , enet_uint32 )
@@ -1032,10 +1034,10 @@ ENET_API void enet_peer_disconnect_now ( ENetPeer * , enet_uint32 )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`enet_peer_disconnect_now`](../net.lm2#L6978):**
 
 ```lm2
-net\enet\enet_peer_disconnect_now(arg1 := input_arg1; arg2 := input_arg2)
+net\enet\enet_peer_disconnect_now(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1048,11 +1050,11 @@ net\enet\enet_peer_disconnect_now(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetPeer *` | Параметр исходного C-объявления. |
-| `arg2` | `ENetChannel *` | Параметр исходного C-объявления. |
-| `arg3` | `ENetIncomingCommand *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.ENetPeer` | — |
+| `arg2` | `@c.ENetChannel` | — |
+| `arg3` | `@c.ENetIncomingCommand` | — |
 
 ```c
 extern void enet_peer_dispatch_incoming_reliable_commands ( ENetPeer * , ENetChannel * , ENetIncomingCommand * )
@@ -1060,10 +1062,10 @@ extern void enet_peer_dispatch_incoming_reliable_commands ( ENetPeer * , ENetCha
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`enet_peer_dispatch_incoming_reliable_commands`](../net.lm2#L7092):**
 
 ```lm2
-net\enet\enet_peer_dispatch_incoming_reliable_commands(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+net\enet\enet_peer_dispatch_incoming_reliable_commands(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1078,11 +1080,11 @@ net\enet\enet_peer_dispatch_incoming_reliable_commands(arg1 := input_arg1; arg2 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetPeer *` | Параметр исходного C-объявления. |
-| `arg2` | `ENetChannel *` | Параметр исходного C-объявления. |
-| `arg3` | `ENetIncomingCommand *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.ENetPeer` | — |
+| `arg2` | `@c.ENetChannel` | — |
+| `arg3` | `@c.ENetIncomingCommand` | — |
 
 ```c
 extern void enet_peer_dispatch_incoming_unreliable_commands ( ENetPeer * , ENetChannel * , ENetIncomingCommand * )
@@ -1090,10 +1092,10 @@ extern void enet_peer_dispatch_incoming_unreliable_commands ( ENetPeer * , ENetC
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`enet_peer_dispatch_incoming_unreliable_commands`](../net.lm2#L7099):**
 
 ```lm2
-net\enet\enet_peer_dispatch_incoming_unreliable_commands(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+net\enet\enet_peer_dispatch_incoming_unreliable_commands(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1108,9 +1110,9 @@ net\enet\enet_peer_dispatch_incoming_unreliable_commands(arg1 := input_arg1; arg
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetPeer *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.ENetPeer` | — |
 
 ```c
 extern int enet_peer_has_outgoing_commands ( ENetPeer * )
@@ -1118,10 +1120,10 @@ extern int enet_peer_has_outgoing_commands ( ENetPeer * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`enet_peer_has_outgoing_commands`](../net.lm2#L7268):**
 
 ```lm2
-net\enet\enet_peer_has_outgoing_commands(arg1 := input_arg1)
+net\enet\enet_peer_has_outgoing_commands(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1136,9 +1138,9 @@ net\enet\enet_peer_has_outgoing_commands(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetPeer *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.ENetPeer` | — |
 
 ```c
 extern void enet_peer_on_connect ( ENetPeer * )
@@ -1146,10 +1148,10 @@ extern void enet_peer_on_connect ( ENetPeer * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`enet_peer_on_connect`](../net.lm2#L7276):**
 
 ```lm2
-net\enet\enet_peer_on_connect(arg1 := input_arg1)
+net\enet\enet_peer_on_connect(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1164,9 +1166,9 @@ net\enet\enet_peer_on_connect(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetPeer *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.ENetPeer` | — |
 
 ```c
 extern void enet_peer_on_disconnect ( ENetPeer * )
@@ -1174,10 +1176,10 @@ extern void enet_peer_on_disconnect ( ENetPeer * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`enet_peer_on_disconnect`](../net.lm2#L7281):**
 
 ```lm2
-net\enet\enet_peer_on_disconnect(arg1 := input_arg1)
+net\enet\enet_peer_on_disconnect(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1192,9 +1194,9 @@ net\enet\enet_peer_on_disconnect(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetPeer *` | место назначения для запроса ping |
+| `arg1` | `@c.ENetPeer` | место назначения для запроса ping |
 
 ```c
 ENET_API void enet_peer_ping ( ENetPeer * )
@@ -1204,10 +1206,10 @@ ENET_API void enet_peer_ping ( ENetPeer * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`enet_peer_ping`](../net.lm2#L7289):**
 
 ```lm2
-net\enet\enet_peer_ping(arg1 := input_arg1)
+net\enet\enet_peer_ping(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1220,10 +1222,10 @@ net\enet\enet_peer_ping(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetPeer *` | партнер для корректировки |
-| `arg2` | `enet_uint32` | интервал отправки пингов; по умолчанию ENET_PEER_PING_INTERVAL, если 0 |
+| `arg1` | `@c.ENetPeer` | партнер для корректировки |
+| `arg2` | `c.enet_uint32` | интервал отправки пингов; по умолчанию ENET_PEER_PING_INTERVAL, если 0 |
 
 ```c
 ENET_API void enet_peer_ping_interval ( ENetPeer * , enet_uint32 )
@@ -1235,10 +1237,10 @@ ENET_API void enet_peer_ping_interval ( ENetPeer * , enet_uint32 )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`enet_peer_ping_interval`](../net.lm2#L6985):**
 
 ```lm2
-net\enet\enet_peer_ping_interval(arg1 := input_arg1; arg2 := input_arg2)
+net\enet\enet_peer_ping_interval(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1251,11 +1253,11 @@ net\enet\enet_peer_ping_interval(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetPeer *` | Параметр исходного C-объявления. |
-| `arg2` | `const ENetProtocol *` | Параметр исходного C-объявления. |
-| `arg3` | `enet_uint16` | Параметр исходного C-объявления. |
+| `arg1` | `@c.ENetPeer` | — |
+| `arg2` | `c.lmx_systems_enet_readonly_ENetProtocol_7eb833921d` | — |
+| `arg3` | `c.enet_uint16` | — |
 
 ```c
 extern ENetAcknowledgement * enet_peer_queue_acknowledgement ( ENetPeer * , const ENetProtocol * , enet_uint16 )
@@ -1263,10 +1265,10 @@ extern ENetAcknowledgement * enet_peer_queue_acknowledgement ( ENetPeer * , cons
 
 **Native result:** `ENetAcknowledgement *`.
 
-**Форма вызова:**
+**Форма вызова [`enet_peer_queue_acknowledgement`](../net.lm2#L7041):**
 
 ```lm2
-net\enet\enet_peer_queue_acknowledgement(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+net\enet\enet_peer_queue_acknowledgement(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1281,14 +1283,14 @@ net\enet\enet_peer_queue_acknowledgement(arg1 := input_arg1; arg2 := input_arg2;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetPeer *` | Параметр исходного C-объявления. |
-| `arg2` | `const ENetProtocol *` | Параметр исходного C-объявления. |
-| `arg3` | `const void *` | Параметр исходного C-объявления. |
-| `arg4` | `size_t` | Параметр исходного C-объявления. |
-| `arg5` | `enet_uint32` | Параметр исходного C-объявления. |
-| `arg6` | `enet_uint32` | Параметр исходного C-объявления. |
+| `arg1` | `@c.ENetPeer` | — |
+| `arg2` | `c.lmx_systems_enet_readonly_ENetProtocol_7eb833921d` | — |
+| `arg3` | `c.lmx_systems_enet_readonly_void_e93a2fbaaf` | — |
+| `arg4` | `size_t` | — |
+| `arg5` | `c.enet_uint32` | — |
+| `arg6` | `c.enet_uint32` | — |
 
 ```c
 extern ENetIncomingCommand * enet_peer_queue_incoming_command ( ENetPeer * , const ENetProtocol * , const void * , size_t , enet_uint32 , enet_uint32 )
@@ -1296,10 +1298,10 @@ extern ENetIncomingCommand * enet_peer_queue_incoming_command ( ENetPeer * , con
 
 **Native result:** `ENetIncomingCommand *`.
 
-**Форма вызова:**
+**Форма вызова [`enet_peer_queue_incoming_command`](../net.lm2#L7079):**
 
 ```lm2
-net\enet\enet_peer_queue_incoming_command(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6)
+net\enet\enet_peer_queue_incoming_command(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1314,13 +1316,13 @@ net\enet\enet_peer_queue_incoming_command(arg1 := input_arg1; arg2 := input_arg2
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetPeer *` | Параметр исходного C-объявления. |
-| `arg2` | `const ENetProtocol *` | Параметр исходного C-объявления. |
-| `arg3` | `ENetPacket *` | Параметр исходного C-объявления. |
-| `arg4` | `enet_uint32` | Параметр исходного C-объявления. |
-| `arg5` | `enet_uint16` | Параметр исходного C-объявления. |
+| `arg1` | `@c.ENetPeer` | — |
+| `arg2` | `c.lmx_systems_enet_readonly_ENetProtocol_7eb833921d` | — |
+| `arg3` | `@c.ENetPacket` | — |
+| `arg4` | `c.enet_uint32` | — |
+| `arg5` | `c.enet_uint16` | — |
 
 ```c
 extern ENetOutgoingCommand * enet_peer_queue_outgoing_command ( ENetPeer * , const ENetProtocol * , ENetPacket * , enet_uint32 , enet_uint16 )
@@ -1328,10 +1330,10 @@ extern ENetOutgoingCommand * enet_peer_queue_outgoing_command ( ENetPeer * , con
 
 **Native result:** `ENetOutgoingCommand *`.
 
-**Форма вызова:**
+**Форма вызова [`enet_peer_queue_outgoing_command`](../net.lm2#L7059):**
 
 ```lm2
-net\enet\enet_peer_queue_outgoing_command(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+net\enet\enet_peer_queue_outgoing_command(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1346,10 +1348,10 @@ net\enet\enet_peer_queue_outgoing_command(arg1 := input_arg1; arg2 := input_arg2
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetPeer *` | одноранговый узел для удаления packet из очереди |
-| `channelID` | `enet_uint8 *` | удерживает канал ID канала, на котором packet был получен в случае успеха |
+| `arg1` | `@c.ENetPeer` | одноранговый узел для удаления packet из очереди |
+| `channelID` | `@c.enet_uint8` | удерживает канал ID канала, на котором packet был получен в случае успеха |
 
 ```c
 ENET_API ENetPacket * enet_peer_receive ( ENetPeer * , enet_uint8 * channelID )
@@ -1359,10 +1361,10 @@ ENET_API ENetPacket * enet_peer_receive ( ENetPeer * , enet_uint8 * channelID )
 
 **Результат:** pointer на packet или NULL, если нет доступных входящих packet в очереди
 
-**Форма вызова:**
+**Форма вызова [`enet_peer_receive`](../net.lm2#L7124):**
 
 ```lm2
-net\enet\enet_peer_receive(arg1 := input_arg1; channelID := input_channelID)
+net\enet\enet_peer_receive(input_arg1 input_channelID)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1375,9 +1377,9 @@ net\enet\enet_peer_receive(arg1 := input_arg1; channelID := input_channelID)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetPeer *` | одноранговый узел для принудительного отключения |
+| `arg1` | `@c.ENetPeer` | одноранговый узел для принудительного отключения |
 
 ```c
 ENET_API void enet_peer_reset ( ENetPeer * )
@@ -1387,10 +1389,10 @@ ENET_API void enet_peer_reset ( ENetPeer * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`enet_peer_reset`](../net.lm2#L7296):**
 
 ```lm2
-net\enet\enet_peer_reset(arg1 := input_arg1)
+net\enet\enet_peer_reset(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1403,9 +1405,9 @@ net\enet\enet_peer_reset(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetPeer *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.ENetPeer` | — |
 
 ```c
 extern void enet_peer_reset_queues ( ENetPeer * )
@@ -1413,10 +1415,10 @@ extern void enet_peer_reset_queues ( ENetPeer * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`enet_peer_reset_queues`](../net.lm2#L7301):**
 
 ```lm2
-net\enet\enet_peer_reset_queues(arg1 := input_arg1)
+net\enet\enet_peer_reset_queues(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1431,11 +1433,11 @@ net\enet\enet_peer_reset_queues(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetPeer *` | пункт назначения для packet |
-| `arg2` | `enet_uint8` | канал, по которому можно отправить |
-| `arg3` | `ENetPacket *` | packet для отправки |
+| `arg1` | `@c.ENetPeer` | пункт назначения для packet |
+| `arg2` | `c.enet_uint8` | канал, по которому можно отправить |
+| `arg3` | `@c.ENetPacket` | packet для отправки |
 
 ```c
 ENET_API int enet_peer_send ( ENetPeer * , enet_uint8 , ENetPacket * )
@@ -1447,10 +1449,10 @@ ENET_API int enet_peer_send ( ENetPeer * , enet_uint8 , ENetPacket * )
 
 **Результат:** 0 в случае успеха < 0 в случае неудачи
 
-**Форма вызова:**
+**Форма вызова [`enet_peer_send`](../net.lm2#L7027):**
 
 ```lm2
-net\enet\enet_peer_send(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+net\enet\enet_peer_send(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1463,10 +1465,10 @@ net\enet\enet_peer_send(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_ar
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetPeer *` | Параметр исходного C-объявления. |
-| `arg2` | `ENetOutgoingCommand *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.ENetPeer` | — |
+| `arg2` | `@c.ENetOutgoingCommand` | — |
 
 ```c
 extern void enet_peer_setup_outgoing_command ( ENetPeer * , ENetOutgoingCommand * )
@@ -1474,10 +1476,10 @@ extern void enet_peer_setup_outgoing_command ( ENetPeer * , ENetOutgoingCommand 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`enet_peer_setup_outgoing_command`](../net.lm2#L7110):**
 
 ```lm2
-net\enet\enet_peer_setup_outgoing_command(arg1 := input_arg1; arg2 := input_arg2)
+net\enet\enet_peer_setup_outgoing_command(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1492,10 +1494,10 @@ net\enet\enet_peer_setup_outgoing_command(arg1 := input_arg1; arg2 := input_arg2
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetPeer *` | Параметр исходного C-объявления. |
-| `arg2` | `enet_uint32` | Параметр исходного C-объявления. |
+| `arg1` | `@c.ENetPeer` | — |
+| `arg2` | `c.enet_uint32` | — |
 
 ```c
 extern int enet_peer_throttle ( ENetPeer * , enet_uint32 )
@@ -1503,10 +1505,10 @@ extern int enet_peer_throttle ( ENetPeer * , enet_uint32 )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`enet_peer_throttle`](../net.lm2#L6949):**
 
 ```lm2
-net\enet\enet_peer_throttle(arg1 := input_arg1; arg2 := input_arg2)
+net\enet\enet_peer_throttle(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1521,12 +1523,12 @@ net\enet\enet_peer_throttle(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetPeer *` | одноранговый узел для настройки |
-| `arg2` | `enet_uint32` | интервал в миллисекундах, в течение которого измеряется наименьшее среднее значение RTT; значение по умолчанию — ENET_PEER_PACKET_THROTTLE_INTERVAL. |
-| `arg3` | `enet_uint32` | скорость, с которой увеличивается вероятность дросселирования, поскольку среднее значение RTT снижается |
-| `arg4` | `enet_uint32` | скорость уменьшения вероятности дросселирования по мере увеличения среднего значения RTT |
+| `arg1` | `@c.ENetPeer` | одноранговый узел для настройки |
+| `arg2` | `c.enet_uint32` | интервал в миллисекундах, в течение которого измеряется наименьшее среднее значение RTT; значение по умолчанию — ENET_PEER_PACKET_THROTTLE_INTERVAL. |
+| `arg3` | `c.enet_uint32` | скорость, с которой увеличивается вероятность дросселирования, поскольку среднее значение RTT снижается |
+| `arg4` | `c.enet_uint32` | скорость уменьшения вероятности дросселирования по мере увеличения среднего значения RTT |
 
 ```c
 ENET_API void enet_peer_throttle_configure ( ENetPeer * , enet_uint32 , enet_uint32 , enet_uint32 )
@@ -1539,10 +1541,10 @@ ENET_API void enet_peer_throttle_configure ( ENetPeer * , enet_uint32 , enet_uin
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`enet_peer_throttle_configure`](../net.lm2#L7002):**
 
 ```lm2
-net\enet\enet_peer_throttle_configure(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+net\enet\enet_peer_throttle_configure(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1555,12 +1557,12 @@ net\enet\enet_peer_throttle_configure(arg1 := input_arg1; arg2 := input_arg2; ar
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetPeer *` | партнер для корректировки |
-| `arg2` | `enet_uint32` | лимит timeout; по умолчанию ENET_PEER_TIMEOUT_LIMIT, если 0 |
-| `arg3` | `enet_uint32` | минимальный timeout; по умолчанию ENET_PEER_TIMEOUT_MINIMUM, если 0 |
-| `arg4` | `enet_uint32` | максимальный timeout; по умолчанию ENET_PEER_TIMEOUT_MAXIMUM, если 0 |
+| `arg1` | `@c.ENetPeer` | партнер для корректировки |
+| `arg2` | `c.enet_uint32` | лимит timeout; по умолчанию ENET_PEER_TIMEOUT_LIMIT, если 0 |
+| `arg3` | `c.enet_uint32` | минимальный timeout; по умолчанию ENET_PEER_TIMEOUT_MINIMUM, если 0 |
+| `arg4` | `c.enet_uint32` | максимальный timeout; по умолчанию ENET_PEER_TIMEOUT_MAXIMUM, если 0 |
 
 ```c
 ENET_API void enet_peer_timeout ( ENetPeer * , enet_uint32 , enet_uint32 , enet_uint32 )
@@ -1572,10 +1574,10 @@ parameter timeout управляет тем, как и когда партнер
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`enet_peer_timeout`](../net.lm2#L7011):**
 
 ```lm2
-net\enet\enet_peer_timeout(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+net\enet\enet_peer_timeout(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1588,9 +1590,9 @@ net\enet\enet_peer_timeout(arg1 := input_arg1; arg2 := input_arg2; arg3 := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `enet_uint8` | Параметр исходного C-объявления. |
+| `arg1` | `c.enet_uint8` | — |
 
 ```c
 extern size_t enet_protocol_command_size ( enet_uint8 )
@@ -1598,10 +1600,10 @@ extern size_t enet_protocol_command_size ( enet_uint8 )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`enet_protocol_command_size`](../net.lm2#L6481):**
 
 ```lm2
-net\enet\enet_protocol_command_size(arg1 := input_arg1)
+net\enet\enet_protocol_command_size(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1616,14 +1618,14 @@ net\enet\enet_protocol_command_size(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `void *` | Параметр исходного C-объявления. |
-| `arg2` | `const ENetBuffer *` | Параметр исходного C-объявления. |
-| `arg3` | `size_t` | Параметр исходного C-объявления. |
-| `arg4` | `size_t` | Параметр исходного C-объявления. |
-| `arg5` | `enet_uint8 *` | Параметр исходного C-объявления. |
-| `arg6` | `size_t` | Параметр исходного C-объявления. |
+| `arg1` | `@` | — |
+| `arg2` | `c.lmx_systems_enet_readonly_ENetBuffer_8f3dd7dd8e` | — |
+| `arg3` | `size_t` | — |
+| `arg4` | `size_t` | — |
+| `arg5` | `@c.enet_uint8` | — |
+| `arg6` | `size_t` | — |
 
 ```c
 ENET_API size_t enet_range_coder_compress ( void * , const ENetBuffer * , size_t , size_t , enet_uint8 * , size_t )
@@ -1631,10 +1633,10 @@ ENET_API size_t enet_range_coder_compress ( void * , const ENetBuffer * , size_t
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`enet_range_coder_compress`](../net.lm2#L6777):**
 
 ```lm2
-net\enet\enet_range_coder_compress(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6)
+net\enet\enet_range_coder_compress(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1657,7 +1659,7 @@ ENET_API void * enet_range_coder_create ( void )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`enet_range_coder_create`](../net.lm2#L7167):**
 
 ```lm2
 net\enet\enet_range_coder_create()
@@ -1675,13 +1677,13 @@ net\enet\enet_range_coder_create()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `void *` | Параметр исходного C-объявления. |
-| `arg2` | `const enet_uint8 *` | Параметр исходного C-объявления. |
-| `arg3` | `size_t` | Параметр исходного C-объявления. |
-| `arg4` | `enet_uint8 *` | Параметр исходного C-объявления. |
-| `arg5` | `size_t` | Параметр исходного C-объявления. |
+| `arg1` | `@` | — |
+| `arg2` | `c.lmx_systems_enet_readonly_enet_uint8_5ef4140f8f` | — |
+| `arg3` | `size_t` | — |
+| `arg4` | `@c.enet_uint8` | — |
+| `arg5` | `size_t` | — |
 
 ```c
 ENET_API size_t enet_range_coder_decompress ( void * , const enet_uint8 * , size_t , enet_uint8 * , size_t )
@@ -1689,10 +1691,10 @@ ENET_API size_t enet_range_coder_decompress ( void * , const enet_uint8 * , size
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`enet_range_coder_decompress`](../net.lm2#L6795):**
 
 ```lm2
-net\enet\enet_range_coder_decompress(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+net\enet\enet_range_coder_decompress(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1707,9 +1709,9 @@ net\enet\enet_range_coder_decompress(arg1 := input_arg1; arg2 := input_arg2; arg
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `void *` | Параметр исходного C-объявления. |
+| `arg1` | `@` | — |
 
 ```c
 ENET_API void enet_range_coder_destroy ( void * )
@@ -1717,10 +1719,10 @@ ENET_API void enet_range_coder_destroy ( void * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`enet_range_coder_destroy`](../net.lm2#L7189):**
 
 ```lm2
-net\enet\enet_range_coder_destroy(arg1 := input_arg1)
+net\enet\enet_range_coder_destroy(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1735,10 +1737,10 @@ net\enet\enet_range_coder_destroy(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetSocket` | Параметр исходного C-объявления. |
-| `arg2` | `ENetAddress *` | Параметр исходного C-объявления. |
+| `arg1` | `c.ENetSocket` | — |
+| `arg2` | `@c.ENetAddress` | — |
 
 ```c
 ENET_API ENetSocket enet_socket_accept ( ENetSocket , ENetAddress * )
@@ -1746,10 +1748,10 @@ ENET_API ENetSocket enet_socket_accept ( ENetSocket , ENetAddress * )
 
 **Native result:** `ENetSocket`.
 
-**Форма вызова:**
+**Форма вызова [`enet_socket_accept`](../net.lm2#L6605):**
 
 ```lm2
-net\enet\enet_socket_accept(arg1 := input_arg1; arg2 := input_arg2)
+net\enet\enet_socket_accept(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1764,10 +1766,10 @@ net\enet\enet_socket_accept(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetSocket` | Параметр исходного C-объявления. |
-| `arg2` | `const ENetAddress *` | Параметр исходного C-объявления. |
+| `arg1` | `c.ENetSocket` | — |
+| `arg2` | `c.lmx_systems_enet_readonly_ENetAddress_fdb31ae9f4` | — |
 
 ```c
 ENET_API int enet_socket_bind ( ENetSocket , const ENetAddress * )
@@ -1775,10 +1777,10 @@ ENET_API int enet_socket_bind ( ENetSocket , const ENetAddress * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`enet_socket_bind`](../net.lm2#L6559):**
 
 ```lm2
-net\enet\enet_socket_bind(arg1 := input_arg1; arg2 := input_arg2)
+net\enet\enet_socket_bind(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1793,10 +1795,10 @@ net\enet\enet_socket_bind(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetSocket` | Параметр исходного C-объявления. |
-| `arg2` | `const ENetAddress *` | Параметр исходного C-объявления. |
+| `arg1` | `c.ENetSocket` | — |
+| `arg2` | `c.lmx_systems_enet_readonly_ENetAddress_fdb31ae9f4` | — |
 
 ```c
 ENET_API int enet_socket_connect ( ENetSocket , const ENetAddress * )
@@ -1804,10 +1806,10 @@ ENET_API int enet_socket_connect ( ENetSocket , const ENetAddress * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`enet_socket_connect`](../net.lm2#L6565):**
 
 ```lm2
-net\enet\enet_socket_connect(arg1 := input_arg1; arg2 := input_arg2)
+net\enet\enet_socket_connect(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1822,9 +1824,9 @@ net\enet\enet_socket_connect(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetSocketType` | Параметр исходного C-объявления. |
+| `arg1` | `c.ENetSocketType` | — |
 
 ```c
 ENET_API ENetSocket enet_socket_create ( ENetSocketType )
@@ -1832,10 +1834,10 @@ ENET_API ENetSocket enet_socket_create ( ENetSocketType )
 
 **Native result:** `ENetSocket`.
 
-**Форма вызова:**
+**Форма вызова [`enet_socket_create`](../net.lm2#L6461):**
 
 ```lm2
-net\enet\enet_socket_create(arg1 := input_arg1)
+net\enet\enet_socket_create(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1850,9 +1852,9 @@ net\enet\enet_socket_create(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetSocket` | Параметр исходного C-объявления. |
+| `arg1` | `c.ENetSocket` | — |
 
 ```c
 ENET_API void enet_socket_destroy ( ENetSocket )
@@ -1860,10 +1862,10 @@ ENET_API void enet_socket_destroy ( ENetSocket )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`enet_socket_destroy`](../net.lm2#L6451):**
 
 ```lm2
-net\enet\enet_socket_destroy(arg1 := input_arg1)
+net\enet\enet_socket_destroy(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1878,10 +1880,10 @@ net\enet\enet_socket_destroy(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetSocket` | Параметр исходного C-объявления. |
-| `arg2` | `ENetAddress *` | Параметр исходного C-объявления. |
+| `arg1` | `c.ENetSocket` | — |
+| `arg2` | `@c.ENetAddress` | — |
 
 ```c
 ENET_API int enet_socket_get_address ( ENetSocket , ENetAddress * )
@@ -1889,10 +1891,10 @@ ENET_API int enet_socket_get_address ( ENetSocket , ENetAddress * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`enet_socket_get_address`](../net.lm2#L6616):**
 
 ```lm2
-net\enet\enet_socket_get_address(arg1 := input_arg1; arg2 := input_arg2)
+net\enet\enet_socket_get_address(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1907,11 +1909,11 @@ net\enet\enet_socket_get_address(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetSocket` | Параметр исходного C-объявления. |
-| `arg2` | `ENetSocketOption` | Параметр исходного C-объявления. |
-| `arg3` | `int *` | Параметр исходного C-объявления. |
+| `arg1` | `c.ENetSocket` | — |
+| `arg2` | `c.ENetSocketOption` | — |
+| `arg3` | `@int` | — |
 
 ```c
 ENET_API int enet_socket_get_option ( ENetSocket , ENetSocketOption , int * )
@@ -1919,10 +1921,10 @@ ENET_API int enet_socket_get_option ( ENetSocket , ENetSocketOption , int * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`enet_socket_get_option`](../net.lm2#L6535):**
 
 ```lm2
-net\enet\enet_socket_get_option(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+net\enet\enet_socket_get_option(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1937,10 +1939,10 @@ net\enet\enet_socket_get_option(arg1 := input_arg1; arg2 := input_arg2; arg3 := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetSocket` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.ENetSocket` | — |
+| `arg2` | `int` | — |
 
 ```c
 ENET_API int enet_socket_listen ( ENetSocket , int )
@@ -1948,10 +1950,10 @@ ENET_API int enet_socket_listen ( ENetSocket , int )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`enet_socket_listen`](../net.lm2#L6593):**
 
 ```lm2
-net\enet\enet_socket_listen(arg1 := input_arg1; arg2 := input_arg2)
+net\enet\enet_socket_listen(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1966,12 +1968,12 @@ net\enet\enet_socket_listen(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetSocket` | Параметр исходного C-объявления. |
-| `arg2` | `ENetAddress *` | Параметр исходного C-объявления. |
-| `arg3` | `ENetBuffer *` | Параметр исходного C-объявления. |
-| `arg4` | `size_t` | Параметр исходного C-объявления. |
+| `arg1` | `c.ENetSocket` | — |
+| `arg2` | `@c.ENetAddress` | — |
+| `arg3` | `@c.ENetBuffer` | — |
+| `arg4` | `size_t` | — |
 
 ```c
 ENET_API int enet_socket_receive ( ENetSocket , ENetAddress * , ENetBuffer * , size_t )
@@ -1979,10 +1981,10 @@ ENET_API int enet_socket_receive ( ENetSocket , ENetAddress * , ENetBuffer * , s
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`enet_socket_receive`](../net.lm2#L6632):**
 
 ```lm2
-net\enet\enet_socket_receive(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+net\enet\enet_socket_receive(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1997,12 +1999,12 @@ net\enet\enet_socket_receive(arg1 := input_arg1; arg2 := input_arg2; arg3 := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetSocket` | Параметр исходного C-объявления. |
-| `arg2` | `const ENetAddress *` | Параметр исходного C-объявления. |
-| `arg3` | `const ENetBuffer *` | Параметр исходного C-объявления. |
-| `arg4` | `size_t` | Параметр исходного C-объявления. |
+| `arg1` | `c.ENetSocket` | — |
+| `arg2` | `c.lmx_systems_enet_readonly_ENetAddress_fdb31ae9f4` | — |
+| `arg3` | `c.lmx_systems_enet_readonly_ENetBuffer_8f3dd7dd8e` | — |
+| `arg4` | `size_t` | — |
 
 ```c
 ENET_API int enet_socket_send ( ENetSocket , const ENetAddress * , const ENetBuffer * , size_t )
@@ -2010,10 +2012,10 @@ ENET_API int enet_socket_send ( ENetSocket , const ENetAddress * , const ENetBuf
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`enet_socket_send`](../net.lm2#L6581):**
 
 ```lm2
-net\enet\enet_socket_send(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+net\enet\enet_socket_send(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2028,11 +2030,11 @@ net\enet\enet_socket_send(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetSocket` | Параметр исходного C-объявления. |
-| `arg2` | `ENetSocketOption` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.ENetSocket` | — |
+| `arg2` | `c.ENetSocketOption` | — |
+| `arg3` | `int` | — |
 
 ```c
 ENET_API int enet_socket_set_option ( ENetSocket , ENetSocketOption , int )
@@ -2040,10 +2042,10 @@ ENET_API int enet_socket_set_option ( ENetSocket , ENetSocketOption , int )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`enet_socket_set_option`](../net.lm2#L6521):**
 
 ```lm2
-net\enet\enet_socket_set_option(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+net\enet\enet_socket_set_option(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2058,10 +2060,10 @@ net\enet\enet_socket_set_option(arg1 := input_arg1; arg2 := input_arg2; arg3 := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetSocket` | Параметр исходного C-объявления. |
-| `arg2` | `ENetSocketShutdown` | Параметр исходного C-объявления. |
+| `arg1` | `c.ENetSocket` | — |
+| `arg2` | `c.ENetSocketShutdown` | — |
 
 ```c
 ENET_API int enet_socket_shutdown ( ENetSocket , ENetSocketShutdown )
@@ -2069,10 +2071,10 @@ ENET_API int enet_socket_shutdown ( ENetSocket , ENetSocketShutdown )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`enet_socket_shutdown`](../net.lm2#L6547):**
 
 ```lm2
-net\enet\enet_socket_shutdown(arg1 := input_arg1; arg2 := input_arg2)
+net\enet\enet_socket_shutdown(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2087,11 +2089,11 @@ net\enet\enet_socket_shutdown(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetSocket` | Параметр исходного C-объявления. |
-| `arg2` | `enet_uint32 *` | Параметр исходного C-объявления. |
-| `arg3` | `enet_uint32` | Параметр исходного C-объявления. |
+| `arg1` | `c.ENetSocket` | — |
+| `arg2` | `@c.enet_uint32` | — |
+| `arg3` | `c.enet_uint32` | — |
 
 ```c
 ENET_API int enet_socket_wait ( ENetSocket , enet_uint32 * , enet_uint32 )
@@ -2099,10 +2101,10 @@ ENET_API int enet_socket_wait ( ENetSocket , enet_uint32 * , enet_uint32 )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`enet_socket_wait`](../net.lm2#L6662):**
 
 ```lm2
-net\enet\enet_socket_wait(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+net\enet\enet_socket_wait(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2117,12 +2119,12 @@ net\enet\enet_socket_wait(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ENetSocket` | Параметр исходного C-объявления. |
-| `arg2` | `ENetSocketSet *` | Параметр исходного C-объявления. |
-| `arg3` | `ENetSocketSet *` | Параметр исходного C-объявления. |
-| `arg4` | `enet_uint32` | Параметр исходного C-объявления. |
+| `arg1` | `c.ENetSocket` | — |
+| `arg2` | `@c.ENetSocketSet` | — |
+| `arg3` | `@c.ENetSocketSet` | — |
+| `arg4` | `c.enet_uint32` | — |
 
 ```c
 ENET_API int enet_socketset_select ( ENetSocket , ENetSocketSet * , ENetSocketSet * , enet_uint32 )
@@ -2130,10 +2132,10 @@ ENET_API int enet_socketset_select ( ENetSocket , ENetSocketSet * , ENetSocketSe
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`enet_socketset_select`](../net.lm2#L6648):**
 
 ```lm2
-net\enet\enet_socketset_select(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+net\enet\enet_socketset_select(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2158,7 +2160,7 @@ ENET_API enet_uint32 enet_time_get ( void )
 
 **Native result:** `enet_uint32`.
 
-**Форма вызова:**
+**Форма вызова [`enet_time_get`](../net.lm2#L7149):**
 
 ```lm2
 net\enet\enet_time_get()
@@ -2174,9 +2176,9 @@ net\enet\enet_time_get()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `enet_uint32` | Параметр исходного C-объявления. |
+| `arg1` | `c.enet_uint32` | — |
 
 ```c
 ENET_API void enet_time_set ( enet_uint32 )
@@ -2186,10 +2188,10 @@ ENET_API void enet_time_set ( enet_uint32 )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`enet_time_set`](../net.lm2#L6471):**
 
 ```lm2
-net\enet\enet_time_set(arg1 := input_arg1)
+net\enet\enet_time_set(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

@@ -90,7 +90,7 @@ def declaration_fixtures():
             ("bson_prefix_return_mismatch", {**bson, "return_type": "double"})):
         outcomes.append({"case": label, "pass": bool(native.describe(changed, plan)["requirements"])})
     for label, source, rejected in (
-            ("ordinary_sub_method", "sub:\n    return: c.subtract(a; b)\n", False),
+            ("ordinary_sub_method", "sub:\n    return: c.subtract(a b)\n", False),
             ("ordinary_fn_method", "fn: # ordinary graph name\n    return: c.value()\n", False),
             ("ordinary_required_method", "required:\n    c.value()\n", False),
             ("legacy_sub_declaration", "sub: subtract (int: a; int: b) int\n", True),
@@ -235,7 +235,9 @@ def main():
         if eid not in index:
             errors.append(eid + ": fixed native declaration has no wrapper")
             continue
-        for line_key, path_key in (("body_line", "body_path"), ("data_line", "data_path"), ("alias_line", "alias_path"), ("public_line", "public_path")):
+        for line_key, path_key in (("body_line", "body_path"), ("data_line", "data_path"), ("alias_line", "alias_path"), ("public_line", "public_path"), ("prefixed_line", "prefixed_path")):
+            if not row.get(path_key):
+                continue
             if row[line_key] != locations[row["adapter_file"]].get(row[path_key]):
                 errors.append(eid + ": link does not target the first " + path_key)
         data = []
@@ -251,13 +253,20 @@ def main():
         if data != wanted:
             errors.append(eid + ": shared DATA differs from complete native contract")
         code = [line.strip() for line in block(row, "body_line")[1:] if line.strip() and not line.lstrip().startswith(("#", "---"))]
-        call = ("return: " if expected["return"] else "") + expected["native_gate"] + "(" + "; ".join(f["name"] for f in expected["data"]) + ")"
+        call = ("return: " if expected["return"] else "") + expected["native_gate"] + "(" + " ".join(f["name"] for f in expected["data"]) + ")"
         if code != [call]:
             errors.append(eid + ": body is not the one ordered direct native call")
-        for path_key, line_key in (("alias_path", "alias_line"), ("public_path", "public_line")):
+        for path_key, line_key in (("alias_path", "alias_line"), ("public_path", "public_line"), ("prefixed_path", "prefixed_line")):
+            if not row.get(path_key):
+                continue
             name = row[path_key].rsplit("\\", 1)[-1]
             line = lines[row["adapter_file"]][row[line_key] - 1].strip()
-            if not line.startswith("@") or not line.endswith(": " + name + " " + row["body_path"]):
+            target = row["body_path"]
+            if path_key == "public_path" and row.get("default_path"):
+                target = row.get("default_target_path", target)
+                if target != row.get("prefixed_path", row["body_path"]):
+                    errors.append(eid + ": default alias does not select its library-prefixed reference")
+            if not line.startswith("@") or not line.endswith(": " + name + " " + target):
                 errors.append(eid + ": alias does not reference its exact native body")
         if row["body_path"] not in row["old_routes"]:
             errors.append(eid + ": current native route would change the next index projection")

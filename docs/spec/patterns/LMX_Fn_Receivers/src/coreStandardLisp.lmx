@@ -31,7 +31,7 @@ FxKeyIndex:
         throws: copy(@FxThrows\predicate) FxShape
         @: heldSource source
         int: heldStride stride
-        int: size FxKeyShape\count(heldSource; heldStride)
+        int: size FxKeyShape\count(heldSource heldStride)
         if: size = 0
             return: -1
         @: heldKey key
@@ -39,17 +39,17 @@ FxKeyIndex:
         int: heldField field
         int: i 0
         while: i < size
-            @: candidate FxSeqRead\read(heldSource; i)
+            @: candidate FxSeqRead\read(heldSource i)
             int: usable 1
             if: heldField >= 0
                 FxSeqInfo\get(candidate)
                 if: length(candidate) = 0
                     usable := 0
                 else:
-                    candidate := FxSeqRead\read(candidate; heldField)
+                    candidate := FxSeqRead\read(candidate heldField)
             ---
             if: usable != 0
-                if: FxValueSame\test(heldKey; candidate; heldSame) != 0
+                if: FxValueSame\test(heldKey candidate heldSame) != 0
                     return: i
             ---
             i += heldStride
@@ -65,10 +65,10 @@ FxAssoc:
         throws: copy(@FxThrows\predicate) FxShape
         if: keyIndex < 0
             throw: ReceiverIndex()
-        int: i FxKeyIndex\find(rows; key; same; field := keyIndex)
+        int: i FxKeyIndex\find(rows, key, same, field := keyIndex)
         if: i < 0
             return: FxNone\none()
-        return: FxSome\some(value := FxSeqRead\read(rows; i))
+        return: FxSome\some(value := FxSeqRead\read(rows i))
 
 FxPairlis:
     @: keys
@@ -80,7 +80,7 @@ FxPairlis:
         int: count FxKeyShape\count(keys)
         if: FxKeyShape\count(values) != count
             throw: FxShape()
-        @: pairs FxZip\zip(keys; values)
+        @: pairs FxZip\zip(keys values)
         return: FxSeqConcat\concat(parts := (pairs; tail))
 
 FxGetProperty:
@@ -90,10 +90,10 @@ FxGetProperty:
     return: @
     getProperty:
         throws: copy(@FxThrows\predicate) FxShape
-        int: i FxKeyIndex\find(properties; key; same; stride := 2)
+        int: i FxKeyIndex\find(properties, key, same, stride := 2)
         if: i < 0
             return: FxNone\none()
-        return: FxSome\some(value := FxSeqRead\read(properties; i + 1))
+        return: FxSome\some(value := FxSeqRead\read(properties, i + 1))
 
 FxSetProperty:
     @: properties
@@ -103,11 +103,11 @@ FxSetProperty:
     return: @
     setProperty:
         throws: copy(@FxThrows\predicate) FxShape SequenceElement SequenceSize
-        int: i FxKeyIndex\find(properties; key; same; stride := 2)
+        int: i FxKeyIndex\find(properties, key, same, stride := 2)
         if: i < 0
             int: end length(properties)
-            return: FxSeqReplaceRange\replaceRange(properties; end; end; FxTwo\make(key; value))
-        return: FxSeqReplaceRange\replaceRange(properties; i + 1; i + 2; FxOne\make(value))
+            return: FxSeqReplaceRange\replaceRange(properties, end, end, FxTwo\make(key value))
+        return: FxSeqReplaceRange\replaceRange(properties, i + 1, i + 2, FxOne\make(value))
 
 FxRemoveProperty:
     @: properties
@@ -116,10 +116,10 @@ FxRemoveProperty:
     return: int
     removeProperty:
         throws: copy(@FxThrows\predicate) FxShape SequenceElement SequenceSize
-        int: i FxKeyIndex\find(properties; key; same; stride := 2)
+        int: i FxKeyIndex\find(properties, key, same, stride := 2)
         if: i < 0
             return: 0
-        FxSeqReplaceRange\replaceRange(properties; i; i + 2; ())
+        FxSeqReplaceRange\replaceRange(properties, i, i + 2, ())
         return: 1
 
 FxPropertyMatch:
@@ -134,15 +134,15 @@ FxGetProperties:
     return: @
     getProperties:
         throws: copy(@FxThrows\predicate) FxShape
-        int: size FxKeyShape\count(properties; 2)
+        int: size FxKeyShape\count(properties 2)
         FxSeqInfo\get(indicators)
         int: i 0
         while: i < size
-            @: key FxSeqRead\read(properties; i)
-            if: FxKeyIndex\find(indicators; key; same) >= 0
+            @: key FxSeqRead\read(properties i)
+            if: FxKeyIndex\find(indicators key same) >= 0
                 @: match (@: key 0; @: value 0; int: index 0)
                 match\key := key
-                match\value := FxSeqRead\read(properties; i + 1)
+                match\value := FxSeqRead\read(properties, i + 1)
                 match\index := i
                 return: FxSome\some(value := match)
             i += 2
@@ -179,8 +179,8 @@ FxSequenceDifference:
         int: i 0
         while: i < heldCount
             if: FxValueSame\test(
-                FxSeqRead\read(heldFirst; heldFirstStart + i);
-                FxSeqRead\read(heldSecond; heldSecondStart + i);
+                FxSeqRead\read(heldFirst, heldFirstStart + i),
+                FxSeqRead\read(heldSecond, heldSecondStart + i),
                 heldSame
             ) = 0
                 return: i
@@ -199,7 +199,7 @@ FxMismatch:
         int: count length(first)
         if: length(second) < count
             count := length(second)
-        int: i FxSequenceDifference\find(first; second; same; 0; count)
+        int: i FxSequenceDifference\find(first second same 0 count)
         if: i < 0 && length(first) != length(second)
             i := count
         if: i < 0
@@ -218,7 +218,7 @@ FxSearchSequence:
         int: size length(items)
         if: start < 0 || start > size
             throw: ReceiverIndex()
-        int: i FxSequenceSearch\search(items; pattern; start; 0; same)
+        int: i FxSequenceSearch\search(items pattern start 0 same)
         if: i < 0
             return: FxNone\none()
         return: FxSome\some(value := (i FxRecordOperands\record))
@@ -234,7 +234,7 @@ FxSubstitute:
         @: heldItems items
         @: info FxSeqInfo\get(heldItems)
         int: count length(heldItems)
-        @: result FxSeqAllocate\make(info\arrayType; count)
+        @: result FxSeqAllocate\make(info\arrayType count)
         if: count = 0
             return: result
         @: heldOldValue oldValue
@@ -242,10 +242,10 @@ FxSubstitute:
         @: heldSame same
         int: i 0
         while: i < count
-            @: value FxSeqRead\read(heldItems; i)
-            if: FxValueSame\test(heldOldValue; value; heldSame)
+            @: value FxSeqRead\read(heldItems i)
+            if: FxValueSame\test(heldOldValue value heldSame)
                 value := heldNewValue
-            FxSeqStore\write(result; i; value)
+            FxSeqStore\write(result i value)
             i += 1
         return: result
 
@@ -280,7 +280,7 @@ FxOperandValueEngine:
         if: heldState\count >= 2
             depthIndex := 1
             rightIndex := 2
-        @: right \FxFrameRead\read(heldFrame; rightIndex)
+        @: right \FxFrameRead\read(heldFrame rightIndex)
         []@: args []
         if: heldState\count < 2
             if: heldState\count = 0
@@ -288,29 +288,29 @@ FxOperandValueEngine:
                     throw: FxArity()
                 ---
             else:
-                sys\resize(args; 1)
+                sys\resize(args 1)
                 args[0] := right
             ---
         else:
-            @: left \FxFrameRead\read(heldFrame; 0)
+            @: left \FxFrameRead\read(heldFrame 0)
             if: heldState\count = 2
-                sys\resize(args; 2)
-                args := RxLogicalArguments\collect(left := left; right := right)
+                sys\resize(args 2)
+                args := RxLogicalArguments\collect(left := left, right := right)
             else:
                 @: tail \right
-                sys\resize(args; length(tail) + 1)
+                sys\resize(args, length(tail) + 1)
                 args[0] := left
                 int: i 0
                 while: i < length(tail)
                     args[i + 1] := tail[i]
                     i += 1
         ---
-        @: depthSlot FxKernel\frameSlot(heldFrame; depthIndex; demand := 0)
+        @: depthSlot FxKernel\frameSlot(heldFrame, depthIndex, demand := 0)
         if: depthSlot\supplied = 0
-            return: FxApply\apply(heldState\target; args)
-        int: depth \FxFrameRead\read(heldFrame; depthIndex)
-        @: context FxKernel\operandDepthContext(heldFrame; args)
-        return: FxArrayDepth\apply(context; depth; args)
+            return: FxApply\apply(heldState\target args)
+        int: depth \FxFrameRead\read(heldFrame depthIndex)
+        @: context FxKernel\operandDepthContext(heldFrame args)
+        return: FxArrayDepth\apply(context depth args)
 
 FxAsOperand:
     @: operation
@@ -324,13 +324,13 @@ FxAsOperand:
         @: labels ("depth"; "right")
         @: infixLabels ("left"; "depth"; "right")
         if: count >= 2
-            sys\resize(inputTypes; 3)
+            sys\resize(inputTypes 3)
             inputTypes := [FxKernel\normalizeType(FxOperandInputTypes[0]) FxKernel\normalizeType(FxOperandInputTypes[1]) FxKernel\normalizeType(FxOperandInputTypes[2])]
             labels := infixLabels
         @: noResult FxKernel\normalizeType(void)
-        @: inputs FxKernel\signatureData(inputTypes; noResult; labels)
-        @: output FxKernel\signatureData((); source\resultType; ())
-        []char: properties FxConcat\concat("const: int: PRIORITY "; FxFormat\format(priority))
+        @: inputs FxKernel\signatureData(inputTypes noResult labels)
+        @: output FxKernel\signatureData((), source\resultType, ())
+        []char: properties FxConcat\concat("const: int: PRIORITY ", FxFormat\format(priority))
         @: readyProperties sys\fromLmx(properties)
         @: data (
             copy(inputs)
@@ -339,5 +339,5 @@ FxAsOperand:
         )
         Operand :: data
         @: state (@: target operation; int: count count)
-        @: policy merge(FxOwnPolicy\make(@Operand); (@: operandDepthSource operation))
-        return: FxWrap\make(@Operand; @FxOperandValueEngine\run; state; source\throws; policy)
+        @: policy merge(FxOwnPolicy\make(@Operand), (@: operandDepthSource operation))
+        return: FxWrap\make(@Operand, @FxOperandValueEngine\run, state, source\throws, policy)

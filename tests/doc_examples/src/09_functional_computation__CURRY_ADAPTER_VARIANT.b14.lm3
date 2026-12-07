@@ -1,0 +1,8 @@
+FxLambda:
+    @: operation
+    return: @
+    lambda:
+        throws: copy(@FxThrows\adapter)
+        @: info FxKernel\signature(subject := operation)
+        @: emptyPrefix ()
+        return: FxLambdaStages\build(operation info emptyPrefix)

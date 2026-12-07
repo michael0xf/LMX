@@ -39,7 +39,7 @@ C99Help_base_cephes:
             double: x 0.0
             return: double
             run:
-                return: math\erf(x := x)
+                return: math\erf(x)
     ---
     Tests:
         []char: file "base_cephes.help.lm2"
@@ -52,7 +52,7 @@ C99Help_base_cephes:
             return: int
             check:
                 double: input00_00 0.0
-                double: actual00 C99Help_base_cephes\Examples\usage\run(x := input00_00)
+                double: actual00 C99Help_base_cephes\Examples\usage\run(input00_00)
                 if: actual00 != (0.0)
                     return: 0
                 return: 1

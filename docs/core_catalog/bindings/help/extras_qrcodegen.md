@@ -4,15 +4,17 @@ Pinned source version: `v1.8.0`. License: MIT.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_32335b1553244aae"></a>
 ## `qrcodegen_calcSegmentBufferSize`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mode` | `enum qrcodegen_Mode` | Parameter of the source C declaration. |
-| `numChars` | `size_t` | Parameter of the source C declaration. |
+| `mode` | `c.lmx_extras_qrcodegen_enum_qrcodegen_Mode_6770e514b1` | — |
+| `numChars` | `size_t` | — |
 
 ```c
 size_t qrcodegen_calcSegmentBufferSize ( enum qrcodegen_Mode mode , size_t numChars )
@@ -44,10 +46,10 @@ Public function - see documentation comment in header file.
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
 
-**Call shape:**
+**Call shape [`qrcodegen_calcSegmentBufferSize`](../image.lm2#L1605):**
 
 ```lm2
-image\code\qrcodegen\qrcodegen_calcSegmentBufferSize(mode := input_mode; numChars := input_numChars)
+image\code\qrcodegen\qrcodegen_calcSegmentBufferSize(input_mode input_numChars)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -60,16 +62,16 @@ Source: [qrcodegen.c:831](https://github.com/nayuki/QR-Code-generator/blob/720f6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dataAndTemp` | `uint8_t [ ]` | Parameter of the source C declaration. |
-| `dataLen` | `size_t` | Parameter of the source C declaration. |
-| `qrcode` | `uint8_t [ ]` | Parameter of the source C declaration. |
-| `ecl` | `enum qrcodegen_Ecc` | Parameter of the source C declaration. |
-| `minVersion` | `int` | Parameter of the source C declaration. |
-| `maxVersion` | `int` | Parameter of the source C declaration. |
-| `mask` | `enum qrcodegen_Mask` | Parameter of the source C declaration. |
-| `boostEcl` | `bool` | Parameter of the source C declaration. |
+| `dataAndTemp` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
+| `dataLen` | `size_t` | — |
+| `qrcode` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
+| `ecl` | `c.lmx_extras_qrcodegen_enum_qrcodegen_Ecc_f578c6c33e` | — |
+| `minVersion` | `int` | — |
+| `maxVersion` | `int` | — |
+| `mask` | `c.lmx_extras_qrcodegen_enum_qrcodegen_Mask_7ed4c1e45c` | — |
+| `boostEcl` | `c.bool` | — |
 
 ```c
 bool qrcodegen_encodeBinary ( uint8_t dataAndTemp [ ] , size_t dataLen , uint8_t qrcode [ ] , enum qrcodegen_Ecc ecl , int minVersion , int maxVersion , enum qrcodegen_Mask mask , bool boostEcl )
@@ -111,10 +113,10 @@ Public function - see documentation comment in header file.
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`qrcodegen_encodeBinary`](../image.lm2#L1764):**
 
 ```lm2
-image\code\qrcodegen\qrcodegen_encodeBinary(dataAndTemp := input_dataAndTemp; dataLen := input_dataLen; qrcode := input_qrcode; ecl := input_ecl; minVersion := input_minVersion; maxVersion := input_maxVersion; mask := input_mask; boostEcl := input_boostEcl)
+image\code\qrcodegen\qrcodegen_encodeBinary(input_dataAndTemp input_dataLen input_qrcode input_ecl input_minVersion input_maxVersion input_mask input_boostEcl)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -127,13 +129,13 @@ Source: [qrcodegen.c:166](https://github.com/nayuki/QR-Code-generator/blob/720f6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `segs` | `const struct qrcodegen_Segment [ ]` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `ecl` | `enum qrcodegen_Ecc` | Parameter of the source C declaration. |
-| `tempBuffer` | `uint8_t [ ]` | Parameter of the source C declaration. |
-| `qrcode` | `uint8_t [ ]` | Parameter of the source C declaration. |
+| `segs` | `c.lmx_extras_qrcodegen_readonly_struct_qrcodegen_Segment_a547d66b88` | — |
+| `len` | `size_t` | — |
+| `ecl` | `c.lmx_extras_qrcodegen_enum_qrcodegen_Ecc_f578c6c33e` | — |
+| `tempBuffer` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
+| `qrcode` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
 
 ```c
 bool qrcodegen_encodeSegments ( const struct qrcodegen_Segment segs [ ] , size_t len , enum qrcodegen_Ecc ecl , uint8_t tempBuffer [ ] , uint8_t qrcode [ ] )
@@ -191,10 +193,10 @@ Public function - see documentation comment in header file.
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
 
-**Call shape:**
+**Call shape [`qrcodegen_encodeSegments`](../image.lm2#L1705):**
 
 ```lm2
-image\code\qrcodegen\qrcodegen_encodeSegments(segs := input_segs; len := input_len; ecl := input_ecl; tempBuffer := input_tempBuffer; qrcode := input_qrcode)
+image\code\qrcodegen\qrcodegen_encodeSegments(input_segs input_len input_ecl input_tempBuffer input_qrcode)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -207,17 +209,17 @@ Source: [qrcodegen.c:195](https://github.com/nayuki/QR-Code-generator/blob/720f6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `segs` | `const struct qrcodegen_Segment [ ]` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `ecl` | `enum qrcodegen_Ecc` | Parameter of the source C declaration. |
-| `minVersion` | `int` | Parameter of the source C declaration. |
-| `maxVersion` | `int` | Parameter of the source C declaration. |
-| `mask` | `enum qrcodegen_Mask` | Parameter of the source C declaration. |
-| `boostEcl` | `bool` | Parameter of the source C declaration. |
-| `tempBuffer` | `uint8_t [ ]` | Parameter of the source C declaration. |
-| `qrcode` | `uint8_t [ ]` | Parameter of the source C declaration. |
+| `segs` | `c.lmx_extras_qrcodegen_readonly_struct_qrcodegen_Segment_a547d66b88` | — |
+| `len` | `size_t` | — |
+| `ecl` | `c.lmx_extras_qrcodegen_enum_qrcodegen_Ecc_f578c6c33e` | — |
+| `minVersion` | `int` | — |
+| `maxVersion` | `int` | — |
+| `mask` | `c.lmx_extras_qrcodegen_enum_qrcodegen_Mask_7ed4c1e45c` | — |
+| `boostEcl` | `c.bool` | — |
+| `tempBuffer` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
+| `qrcode` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
 
 ```c
 bool qrcodegen_encodeSegmentsAdvanced ( const struct qrcodegen_Segment segs [ ] , size_t len , enum qrcodegen_Ecc ecl , int minVersion , int maxVersion , enum qrcodegen_Mask mask , bool boostEcl , uint8_t tempBuffer [ ] , uint8_t qrcode [ ] )
@@ -259,10 +261,10 @@ Public function - see documentation comment in header file.
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`qrcodegen_encodeSegmentsAdvanced`](../image.lm2#L1685):**
 
 ```lm2
-image\code\qrcodegen\qrcodegen_encodeSegmentsAdvanced(segs := input_segs; len := input_len; ecl := input_ecl; minVersion := input_minVersion; maxVersion := input_maxVersion; mask := input_mask; boostEcl := input_boostEcl; tempBuffer := input_tempBuffer; qrcode := input_qrcode)
+image\code\qrcodegen\qrcodegen_encodeSegmentsAdvanced(input_segs input_len input_ecl input_minVersion input_maxVersion input_mask input_boostEcl input_tempBuffer input_qrcode)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -275,16 +277,16 @@ Source: [qrcodegen.c:203](https://github.com/nayuki/QR-Code-generator/blob/720f6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `text` | `const char *` | Parameter of the source C declaration. |
-| `tempBuffer` | `uint8_t [ ]` | Parameter of the source C declaration. |
-| `qrcode` | `uint8_t [ ]` | Parameter of the source C declaration. |
-| `ecl` | `enum qrcodegen_Ecc` | Parameter of the source C declaration. |
-| `minVersion` | `int` | Parameter of the source C declaration. |
-| `maxVersion` | `int` | Parameter of the source C declaration. |
-| `mask` | `enum qrcodegen_Mask` | Parameter of the source C declaration. |
-| `boostEcl` | `bool` | Parameter of the source C declaration. |
+| `text` | `c.lmx_extras_qrcodegen_readonly_char_e2ed270516` | — |
+| `tempBuffer` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
+| `qrcode` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
+| `ecl` | `c.lmx_extras_qrcodegen_enum_qrcodegen_Ecc_f578c6c33e` | — |
+| `minVersion` | `int` | — |
+| `maxVersion` | `int` | — |
+| `mask` | `c.lmx_extras_qrcodegen_enum_qrcodegen_Mask_7ed4c1e45c` | — |
+| `boostEcl` | `c.bool` | — |
 
 ```c
 bool qrcodegen_encodeText ( const char * text , uint8_t tempBuffer [ ] , uint8_t qrcode [ ] , enum qrcodegen_Ecc ecl , int minVersion , int maxVersion , enum qrcodegen_Mask mask , bool boostEcl )
@@ -348,10 +350,10 @@ Public function - see documentation comment in header file.
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
 
-**Call shape:**
+**Call shape [`qrcodegen_encodeText`](../image.lm2#L1631):**
 
 ```lm2
-image\code\qrcodegen\qrcodegen_encodeText(text := input_text; tempBuffer := input_tempBuffer; qrcode := input_qrcode; ecl := input_ecl; minVersion := input_minVersion; maxVersion := input_maxVersion; mask := input_mask; boostEcl := input_boostEcl)
+image\code\qrcodegen\qrcodegen_encodeText(input_text input_tempBuffer input_qrcode input_ecl input_minVersion input_maxVersion input_mask input_boostEcl)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -364,11 +366,11 @@ Source: [qrcodegen.c:128](https://github.com/nayuki/QR-Code-generator/blob/720f6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `qrcode` | `const uint8_t [ ]` | Parameter of the source C declaration. |
-| `x` | `int` | Parameter of the source C declaration. |
-| `y` | `int` | Parameter of the source C declaration. |
+| `qrcode` | `c.lmx_extras_qrcodegen_readonly_uint8_t_7eb4deef57` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
 
 ```c
 bool qrcodegen_getModule ( const uint8_t qrcode [ ] , int x , int y )
@@ -398,10 +400,10 @@ static void printQr(const uint8_t qrcode[]) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
 
-**Call shape:**
+**Call shape [`qrcodegen_getModule`](../image.lm2#L1722):**
 
 ```lm2
-image\code\qrcodegen\qrcodegen_getModule(qrcode := input_qrcode; x := input_x; y := input_y)
+image\code\qrcodegen\qrcodegen_getModule(input_qrcode input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -414,9 +416,9 @@ Source: [qrcodegen.c:761](https://github.com/nayuki/QR-Code-generator/blob/720f6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `qrcode` | `const uint8_t [ ]` | Parameter of the source C declaration. |
+| `qrcode` | `c.lmx_extras_qrcodegen_readonly_uint8_t_7eb4deef57` | — |
 
 ```c
 int qrcodegen_getSize ( const uint8_t qrcode [ ] )
@@ -448,10 +450,10 @@ static void printQr(const uint8_t qrcode[]) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
 
-**Call shape:**
+**Call shape [`qrcodegen_getSize`](../image.lm2#L1589):**
 
 ```lm2
-image\code\qrcodegen\qrcodegen_getSize(qrcode := input_qrcode)
+image\code\qrcodegen\qrcodegen_getSize(input_qrcode)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -464,9 +466,9 @@ Source: [qrcodegen.c:751](https://github.com/nayuki/QR-Code-generator/blob/720f6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `text` | `const char *` | Parameter of the source C declaration. |
+| `text` | `c.lmx_extras_qrcodegen_readonly_char_e2ed270516` | — |
 
 ```c
 bool qrcodegen_isAlphanumeric ( const char * text )
@@ -478,10 +480,10 @@ Public function - see documentation comment in header file.
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`qrcodegen_isAlphanumeric`](../image.lm2#L1569):**
 
 ```lm2
-image\code\qrcodegen\qrcodegen_isAlphanumeric(text := input_text)
+image\code\qrcodegen\qrcodegen_isAlphanumeric(input_text)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -494,9 +496,9 @@ Source: [qrcodegen.c:820](https://github.com/nayuki/QR-Code-generator/blob/720f6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `text` | `const char *` | Parameter of the source C declaration. |
+| `text` | `c.lmx_extras_qrcodegen_readonly_char_e2ed270516` | — |
 
 ```c
 bool qrcodegen_isNumeric ( const char * text )
@@ -508,10 +510,10 @@ Public function - see documentation comment in header file.
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`qrcodegen_isNumeric`](../image.lm2#L1576):**
 
 ```lm2
-image\code\qrcodegen\qrcodegen_isNumeric(text := input_text)
+image\code\qrcodegen\qrcodegen_isNumeric(input_text)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -524,10 +526,10 @@ Source: [qrcodegen.c:809](https://github.com/nayuki/QR-Code-generator/blob/720f6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `text` | `const char *` | Parameter of the source C declaration. |
-| `buf` | `uint8_t [ ]` | Parameter of the source C declaration. |
+| `text` | `c.lmx_extras_qrcodegen_readonly_char_e2ed270516` | — |
+| `buf` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
 
 ```c
 struct qrcodegen_Segment qrcodegen_makeAlphanumeric ( const char * text , uint8_t buf [ ] )
@@ -559,10 +561,10 @@ if (ok)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
 
-**Call shape:**
+**Call shape [`qrcodegen_makeAlphanumeric`](../image.lm2#L1657):**
 
 ```lm2
-image\code\qrcodegen\qrcodegen_makeAlphanumeric(text := input_text; buf := input_buf)
+image\code\qrcodegen\qrcodegen_makeAlphanumeric(input_text input_buf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -575,11 +577,11 @@ Source: [qrcodegen.c:924](https://github.com/nayuki/QR-Code-generator/blob/720f6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const uint8_t [ ]` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `buf` | `uint8_t [ ]` | Parameter of the source C declaration. |
+| `data` | `c.lmx_extras_qrcodegen_readonly_uint8_t_7eb4deef57` | — |
+| `len` | `size_t` | — |
+| `buf` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
 
 ```c
 struct qrcodegen_Segment qrcodegen_makeBytes ( const uint8_t data [ ] , size_t len , uint8_t buf [ ] )
@@ -611,10 +613,10 @@ free(segBuf1);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
 
-**Call shape:**
+**Call shape [`qrcodegen_makeBytes`](../image.lm2#L1738):**
 
 ```lm2
-image\code\qrcodegen\qrcodegen_makeBytes(data := input_data; len := input_len; buf := input_buf)
+image\code\qrcodegen\qrcodegen_makeBytes(input_data input_len input_buf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -627,10 +629,10 @@ Source: [qrcodegen.c:875](https://github.com/nayuki/QR-Code-generator/blob/720f6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `assignVal` | `long` | Parameter of the source C declaration. |
-| `buf` | `uint8_t [ ]` | Parameter of the source C declaration. |
+| `assignVal` | `c.long` | — |
+| `buf` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
 
 ```c
 struct qrcodegen_Segment qrcodegen_makeEci ( long assignVal , uint8_t buf [ ] )
@@ -642,10 +644,10 @@ Public function - see documentation comment in header file.
 
 **Native result:** `struct qrcodegen_Segment`.
 
-**Call shape:**
+**Call shape [`qrcodegen_makeEci`](../image.lm2#L1778):**
 
 ```lm2
-image\code\qrcodegen\qrcodegen_makeEci(assignVal := input_assignVal; buf := input_buf)
+image\code\qrcodegen\qrcodegen_makeEci(input_assignVal input_buf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -658,10 +660,10 @@ Source: [qrcodegen.c:958](https://github.com/nayuki/QR-Code-generator/blob/720f6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `digits` | `const char *` | Parameter of the source C declaration. |
-| `buf` | `uint8_t [ ]` | Parameter of the source C declaration. |
+| `digits` | `c.lmx_extras_qrcodegen_readonly_char_e2ed270516` | — |
+| `buf` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
 
 ```c
 struct qrcodegen_Segment qrcodegen_makeNumeric ( const char * digits , uint8_t buf [ ] )
@@ -693,10 +695,10 @@ Public function - see documentation comment in header file.
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
 
-**Call shape:**
+**Call shape [`qrcodegen_makeNumeric`](../image.lm2#L1644):**
 
 ```lm2
-image\code\qrcodegen\qrcodegen_makeNumeric(digits := input_digits; buf := input_buf)
+image\code\qrcodegen\qrcodegen_makeNumeric(input_digits input_buf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

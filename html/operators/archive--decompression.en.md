@@ -34,10 +34,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
 - [`archive\AesCbc_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5085)
 
-  **Call shape:**
+  **Call shape [`AesCbc_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5085):**
 
   ```lm2
-  archive\lzma_sdk\AesCbc_Decode(ivAes := input_ivAes; data := input_data; numBlocks := input_numBlocks)
+  archive\lzma_sdk\AesCbc_Decode(input_ivAes input_data input_numBlocks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -48,10 +48,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
 - [`archive\AesCbc_Decode_HW`](../../docs/core_catalog/bindings/archive.lm2#L5092)
 
-  **Call shape:**
+  **Call shape [`AesCbc_Decode_HW`](../../docs/core_catalog/bindings/archive.lm2#L5092):**
 
   ```lm2
-  archive\lzma_sdk\AesCbc_Decode_HW(ivAes := input_ivAes; data := input_data; numBlocks := input_numBlocks)
+  archive\lzma_sdk\AesCbc_Decode_HW(input_ivAes input_data input_numBlocks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -62,10 +62,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
 - [`archive\AesCbc_Decode_HW_256`](../../docs/core_catalog/bindings/archive.lm2#L5099)
 
-  **Call shape:**
+  **Call shape [`AesCbc_Decode_HW_256`](../../docs/core_catalog/bindings/archive.lm2#L5099):**
 
   ```lm2
-  archive\lzma_sdk\AesCbc_Decode_HW_256(ivAes := input_ivAes; data := input_data; numBlocks := input_numBlocks)
+  archive\lzma_sdk\AesCbc_Decode_HW_256(input_ivAes input_data input_numBlocks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -79,10 +79,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
   **Result:** SZ_OK
   SZ_ERROR_DATA : if data in 5 starting bytes of BCJ2_STREAM_RC stream are not correct
 
-  **Call shape:**
+  **Call shape [`Bcj2Dec_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5399):**
 
   ```lm2
-  archive\lzma_sdk\Bcj2Dec_Decode(p := input_p)
+  archive\lzma_sdk\Bcj2Dec_Decode(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -95,10 +95,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   Note: Bcj2Dec_Init() sets (CBcj2Dec::ip = 0) if (ip != 0) property is required, the caller must set CBcj2Dec::ip after Bcj2Dec_Init()
 
-  **Call shape:**
+  **Call shape [`Bcj2Dec_Init`](../../docs/core_catalog/bindings/archive.lm2#L5409):**
 
   ```lm2
-  archive\lzma_sdk\Bcj2Dec_Init(p := input_p)
+  archive\lzma_sdk\Bcj2Dec_Init(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -109,10 +109,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
 - [`archive\Delta_Decode`](../../docs/core_catalog/bindings/archive.lm2#L3995)
 
-  **Call shape:**
+  **Call shape [`Delta_Decode`](../../docs/core_catalog/bindings/archive.lm2#L3995):**
 
   ```lm2
-  archive\lzma_sdk\Delta_Decode(state := input_state; delta := input_delta; data := input_data; size := input_size)
+  archive\lzma_sdk\Delta_Decode(input_state input_delta input_data input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -137,10 +137,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
   **Result:** : minimum ring buffer size,
   or 0 if there is an error (invalid maxBlockSize).
 
-  **Call shape:**
+  **Call shape [`LZ4_decoderRingBufferSize`](../../docs/core_catalog/bindings/archive.lm2#L971):**
 
   ```lm2
-  archive\lz4\decoderRingBufferSize(maxBlockSize := input_maxBlockSize)
+  archive\lz4\decoderRingBufferSize(input_maxBlockSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -153,10 +153,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   init to single-thread mode
 
-  **Call shape:**
+  **Call shape [`Lzma2DecMtProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L5550):**
 
   ```lm2
-  archive\lzma_sdk\Lzma2DecMtProps_Init(p := input_p)
+  archive\lzma_sdk\Lzma2DecMtProps_Init(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -169,10 +169,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   Lzma86_GetUnpackSize: In: src - input data srcLen - input data size Out: unpackSize - size of uncompressed stream Return code: SZ_OK - OK SZ_ERROR_INPUT_EOF - Error in headers
 
-  **Call shape:**
+  **Call shape [`Lzma86_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L3500):**
 
   ```lm2
-  archive\lzma_sdk\Lzma86_GetUnpackSize(src := input_src; srcLen := input_srcLen; unpackSize := input_unpackSize)
+  archive\lzma_sdk\Lzma86_GetUnpackSize(input_src input_srcLen input_unpackSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -188,10 +188,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
   **Result:** SZ_OK
   SZ_ERROR_UNSUPPORTED - Unsupported properties
 
-  **Call shape:**
+  **Call shape [`LzmaProps_Decode`](../../docs/core_catalog/bindings/archive.lm2#L4272):**
 
   ```lm2
-  archive\lzma_sdk\LzmaProps_Decode(p := input_p; data := input_data; size := input_size)
+  archive\lzma_sdk\LzmaProps_Decode(input_p input_data input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -202,10 +202,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
 - [`archive\SzAr_GetFolderUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L3573)
 
-  **Call shape:**
+  **Call shape [`SzAr_GetFolderUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L3573):**
 
   ```lm2
-  archive\lzma_sdk\SzAr_GetFolderUnpackSize(p := input_p; folderIndex := input_folderIndex)
+  archive\lzma_sdk\SzAr_GetFolderUnpackSize(input_p input_folderIndex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -216,10 +216,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
 - [`archive\XzDecMtProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L5952)
 
-  **Call shape:**
+  **Call shape [`XzDecMtProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L5952):**
 
   ```lm2
-  archive\lzma_sdk\XzDecMtProps_Init(p := input_p)
+  archive\lzma_sdk\XzDecMtProps_Init(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -232,10 +232,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   XzUnpacker_GetExtraSize() returns then number of unconfirmed bytes, if it's in (XZ_STATE_STREAM_HEADER) state or in (XZ_STATE_STREAM_PADDING) state. These bytes can be some data after xz archive, or it can be start of new xz stream.
 
-  **Call shape:**
+  **Call shape [`XzUnpacker_GetExtraSize`](../../docs/core_catalog/bindings/archive.lm2#L2958):**
 
   ```lm2
-  archive\lzma_sdk\XzUnpacker_GetExtraSize(p := input_p)
+  archive\lzma_sdk\XzUnpacker_GetExtraSize(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -246,10 +246,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
 - [`archive\Xz_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L2929)
 
-  **Call shape:**
+  **Call shape [`Xz_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L2929):**
 
   ```lm2
-  archive\lzma_sdk\Xz_GetUnpackSize(p := input_p)
+  archive\lzma_sdk\Xz_GetUnpackSize(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -260,10 +260,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
 - [`archive\Xzs_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L2973)
 
-  **Call shape:**
+  **Call shape [`Xzs_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L2973):**
 
   ```lm2
-  archive\lzma_sdk\Xzs_GetUnpackSize(p := input_p)
+  archive\lzma_sdk\Xzs_GetUnpackSize(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -276,10 +276,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   < when frame content size is not known, pass in frameContentSize == ZSTD_CONTENTSIZE_UNKNOWN
 
-  **Call shape:**
+  **Call shape [`ZSTD_decodingBufferSize_min`](../../docs/core_catalog/bindings/archive.lm2#L11506):**
 
   ```lm2
-  archive\zstd\decodingBufferSize_min(windowSize := input_windowSize; frameContentSize := input_frameContentSize)
+  archive\zstd\decodingBufferSize_min(input_windowSize input_frameContentSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -302,10 +302,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
   note 3  : when the decompressed size field isn't available, the upper-bound for that frame is calculated by:
   upper-bound = # blocks * min(128 KB, Window_Size)
 
-  **Call shape:**
+  **Call shape [`ZSTD_decompressBound`](../../docs/core_catalog/bindings/archive.lm2#L11679):**
 
   ```lm2
-  archive\zstd\decompressBound(src := input_src; srcSize := input_srcSize)
+  archive\zstd\decompressBound(input_src input_srcSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -336,10 +336,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
   read each contained frame header.  This is fast as most of the data is skipped,
   however it does mean that all frame data must be present and valid.
 
-  **Call shape:**
+  **Call shape [`ZSTD_findDecompressedSize`](../../docs/core_catalog/bindings/archive.lm2#L11699):**
 
   ```lm2
-  archive\zstd\findDecompressedSize(src := input_src; srcSize := input_srcSize)
+  archive\zstd\findDecompressedSize(input_src input_srcSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -350,7 +350,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
 - [`archive\getDecompressedSize`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_a30eb585b0e111be)
 
-  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Call form `ZSTD_getDecompressedSize`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
   Source: [zstd.h:214](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L214)
 
@@ -358,10 +358,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
 - [`archive\nextSrcSizeToDecompress`](../../docs/core_catalog/bindings/archive.lm2#L13453)
 
-  **Call shape:**
+  **Call shape [`ZSTD_nextSrcSizeToDecompress`](../../docs/core_catalog/bindings/archive.lm2#L13453):**
 
   ```lm2
-  archive\zstd\nextSrcSizeToDecompress(dctx := input_dctx)
+  archive\zstd\nextSrcSizeToDecompress(input_dctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -389,10 +389,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **Result:** : if != 0, there was an error during context creation.
 
-  **Call shape:**
+  **Call shape [`LZ4F_createDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2185):**
 
   ```lm2
-  archive\lz4\LZ4F_createDecompressionContext(dctxPtr := input_dctxPtr; version := input_version)
+  archive\lz4\LZ4F_createDecompressionContext(input_dctxPtr input_version)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -403,10 +403,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
 - [`archive\LZ4F_createDecompressionContext_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1011)
 
-  **Call shape:**
+  **Call shape [`LZ4F_createDecompressionContext_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1011):**
 
   ```lm2
-  archive\lz4\LZ4F_createDecompressionContext_advanced(customMem := input_customMem; version := input_version)
+  archive\lz4\LZ4F_createDecompressionContext_advanced(input_customMem input_version)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -417,10 +417,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
 - [`archive\LZ4F_freeDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2433)
 
-  **Call shape:**
+  **Call shape [`LZ4F_freeDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2433):**
 
   ```lm2
-  archive\lz4\LZ4F_freeDecompressionContext(dctx := input_dctx)
+  archive\lz4\LZ4F_freeDecompressionContext(input_dctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -433,10 +433,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   added in v1.8.0 In case of an error, the context is left in "undefined" state. In which case, it's necessary to reset it, before re-using it. This method can also be used to abruptly stop any unfinished decompression, and start a new one using same context resources.
 
-  **Call shape:**
+  **Call shape [`LZ4F_resetDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2444):**
 
   ```lm2
-  archive\lz4\LZ4F_resetDecompressionContext(dctx := input_dctx)
+  archive\lz4\LZ4F_resetDecompressionContext(input_dctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -449,7 +449,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   ===== streaming decompression functions =====
 
-  **Call shape:**
+  **Call shape [`LZ4_createStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L2343):**
 
   ```lm2
   archive\lz4\createStreamDecode()
@@ -463,10 +463,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
 - [`archive\freeStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L2465)
 
-  **Call shape:**
+  **Call shape [`LZ4_freeStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L2465):**
 
   ```lm2
-  archive\lz4\freeStreamDecode(LZ4_stream := input_LZ4_stream)
+  archive\lz4\freeStreamDecode(input_LZ4_stream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -479,10 +479,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   Z7_DECLARE_HANDLE(CLzma2DecMtHandle)
 
-  **Call shape:**
+  **Call shape [`Lzma2DecMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L2868):**
 
   ```lm2
-  archive\lzma_sdk\Lzma2DecMt_Create(alloc := input_alloc; allocMid := input_allocMid)
+  archive\lzma_sdk\Lzma2DecMt_Create(input_alloc input_allocMid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -493,10 +493,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
 - [`archive\Lzma2DecMt_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L2755)
 
-  **Call shape:**
+  **Call shape [`Lzma2DecMt_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L2755):**
 
   ```lm2
-  archive\lzma_sdk\Lzma2DecMt_Destroy(p := input_p)
+  archive\lzma_sdk\Lzma2DecMt_Destroy(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -507,10 +507,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
 - [`archive\Lzma2DecMt_Init`](../../docs/core_catalog/bindings/archive.lm2#L2993)
 
-  **Call shape:**
+  **Call shape [`Lzma2DecMt_Init`](../../docs/core_catalog/bindings/archive.lm2#L2993):**
 
   ```lm2
-  archive\lzma_sdk\Lzma2DecMt_Init(pp := input_pp; prop := input_prop; props := input_props; outDataSize := input_outDataSize; finishMode := input_finishMode; inStream := input_inStream)
+  archive\lzma_sdk\Lzma2DecMt_Init(input_pp input_prop input_props input_outDataSize input_finishMode input_inStream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -521,10 +521,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
 - [`archive\Lzma2Dec_Allocate`](../../docs/core_catalog/bindings/archive.lm2#L4092)
 
-  **Call shape:**
+  **Call shape [`Lzma2Dec_Allocate`](../../docs/core_catalog/bindings/archive.lm2#L4092):**
 
   ```lm2
-  archive\lzma_sdk\Lzma2Dec_Allocate(p := input_p; prop := input_prop; alloc := input_alloc)
+  archive\lzma_sdk\Lzma2Dec_Allocate(input_p input_prop input_alloc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -535,10 +535,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
 - [`archive\Lzma2Dec_AllocateProbs`](../../docs/core_catalog/bindings/archive.lm2#L4099)
 
-  **Call shape:**
+  **Call shape [`Lzma2Dec_AllocateProbs`](../../docs/core_catalog/bindings/archive.lm2#L4099):**
 
   ```lm2
-  archive\lzma_sdk\Lzma2Dec_AllocateProbs(p := input_p; prop := input_prop; alloc := input_alloc)
+  archive\lzma_sdk\Lzma2Dec_AllocateProbs(input_p input_prop input_alloc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -549,10 +549,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
 - [`archive\Lzma2Dec_Init`](../../docs/core_catalog/bindings/archive.lm2#L5540)
 
-  **Call shape:**
+  **Call shape [`Lzma2Dec_Init`](../../docs/core_catalog/bindings/archive.lm2#L5540):**
 
   ```lm2
-  archive\lzma_sdk\Lzma2Dec_Init(p := input_p)
+  archive\lzma_sdk\Lzma2Dec_Init(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -563,10 +563,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
 - [`archive\LzmaDec_Allocate`](../../docs/core_catalog/bindings/archive.lm2#L4220)
 
-  **Call shape:**
+  **Call shape [`LzmaDec_Allocate`](../../docs/core_catalog/bindings/archive.lm2#L4220):**
 
   ```lm2
-  archive\lzma_sdk\LzmaDec_Allocate(p := input_p; props := input_props; propsSize := input_propsSize; alloc := input_alloc)
+  archive\lzma_sdk\LzmaDec_Allocate(input_p input_props input_propsSize input_alloc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -579,10 +579,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   There are two variants to allocate state for Dictionary Interface: 1) LzmaDec_Allocate / LzmaDec_Free 2) LzmaDec_AllocateProbs / LzmaDec_FreeProbs You can use variant 2, if you set dictionary buffer manually. For Buffer Interface you must always use variant 1.
 
-  **Call shape:**
+  **Call shape [`LzmaDec_AllocateProbs`](../../docs/core_catalog/bindings/archive.lm2#L4231):**
 
   ```lm2
-  archive\lzma_sdk\LzmaDec_AllocateProbs(p := input_p; props := input_props; propsSize := input_propsSize; alloc := input_alloc)
+  archive\lzma_sdk\LzmaDec_AllocateProbs(input_p input_props input_propsSize input_alloc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -593,10 +593,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
 - [`archive\LzmaDec_Free`](../../docs/core_catalog/bindings/archive.lm2#L4174)
 
-  **Call shape:**
+  **Call shape [`LzmaDec_Free`](../../docs/core_catalog/bindings/archive.lm2#L4174):**
 
   ```lm2
-  archive\lzma_sdk\LzmaDec_Free(p := input_p; alloc := input_alloc)
+  archive\lzma_sdk\LzmaDec_Free(input_p input_alloc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -607,10 +607,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
 - [`archive\LzmaDec_FreeProbs`](../../docs/core_catalog/bindings/archive.lm2#L4180)
 
-  **Call shape:**
+  **Call shape [`LzmaDec_FreeProbs`](../../docs/core_catalog/bindings/archive.lm2#L4180):**
 
   ```lm2
-  archive\lzma_sdk\LzmaDec_FreeProbs(p := input_p; alloc := input_alloc)
+  archive\lzma_sdk\LzmaDec_FreeProbs(input_p input_alloc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -621,10 +621,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
 - [`archive\LzmaDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L5573)
 
-  **Call shape:**
+  **Call shape [`LzmaDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L5573):**
 
   ```lm2
-  archive\lzma_sdk\LzmaDec_Init(p := input_p)
+  archive\lzma_sdk\LzmaDec_Init(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -635,10 +635,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
 - [`archive\MtDecThread_FreeInBufs`](../../docs/core_catalog/bindings/archive.lm2#L5743)
 
-  **Call shape:**
+  **Call shape [`MtDecThread_FreeInBufs`](../../docs/core_catalog/bindings/archive.lm2#L5743):**
 
   ```lm2
-  archive\lzma_sdk\MtDecThread_FreeInBufs(t := input_t)
+  archive\lzma_sdk\MtDecThread_FreeInBufs(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -651,10 +651,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   Ppmd7a_* : original PPMdH
 
-  **Call shape:**
+  **Call shape [`Ppmd7a_RangeDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L5829):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7a_RangeDec_Init(p := input_p)
+  archive\lzma_sdk\Ppmd7a_RangeDec_Init(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -667,10 +667,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   Ppmd7z_* : modified PPMdH with 7z Range Coder
 
-  **Call shape:**
+  **Call shape [`Ppmd7z_RangeDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L5835):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7z_RangeDec_Init(p := input_p)
+  archive\lzma_sdk\Ppmd7z_RangeDec_Init(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -681,10 +681,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
 - [`archive\XzDecMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L2879)
 
-  **Call shape:**
+  **Call shape [`XzDecMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L2879):**
 
   ```lm2
-  archive\lzma_sdk\XzDecMt_Create(alloc := input_alloc; allocMid := input_allocMid)
+  archive\lzma_sdk\XzDecMt_Create(input_alloc input_allocMid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -695,10 +695,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
 - [`archive\XzDecMt_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L2792)
 
-  **Call shape:**
+  **Call shape [`XzDecMt_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L2792):**
 
   ```lm2
-  archive\lzma_sdk\XzDecMt_Destroy(p := input_p)
+  archive\lzma_sdk\XzDecMt_Destroy(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -709,10 +709,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
 - [`archive\XzUnpacker_Free`](../../docs/core_catalog/bindings/archive.lm2#L5997)
 
-  **Call shape:**
+  **Call shape [`XzUnpacker_Free`](../../docs/core_catalog/bindings/archive.lm2#L5997):**
 
   ```lm2
-  archive\lzma_sdk\XzUnpacker_Free(p := input_p)
+  archive\lzma_sdk\XzUnpacker_Free(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -723,10 +723,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
 - [`archive\XzUnpacker_Init`](../../docs/core_catalog/bindings/archive.lm2#L6002)
 
-  **Call shape:**
+  **Call shape [`XzUnpacker_Init`](../../docs/core_catalog/bindings/archive.lm2#L6002):**
 
   ```lm2
-  archive\lzma_sdk\XzUnpacker_Init(p := input_p)
+  archive\lzma_sdk\XzUnpacker_Init(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -739,10 +739,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   Allocate a decoder with an input buffer of INPUT_BUFFER_SIZE bytes, an expansion buffer size of 2^WINDOW_SZ2, and a lookahead size of 2^lookahead_sz2. (The window buffer and lookahead sizes must match the settings used when the data was compressed.) Returns NULL on error.
 
-  **Call shape:**
+  **Call shape [`heatshrink_decoder_alloc`](../../docs/core_catalog/bindings/archive.lm2#L40):**
 
   ```lm2
-  archive\heatshrink\heatshrink_decoder_alloc(input_buffer_size := input_input_buffer_size; expansion_buffer_sz2 := input_expansion_buffer_sz2; lookahead_sz2 := input_lookahead_sz2)
+  archive\heatshrink\heatshrink_decoder_alloc(input_input_buffer_size input_expansion_buffer_sz2 input_lookahead_sz2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -755,10 +755,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   Free a decoder.
 
-  **Call shape:**
+  **Call shape [`heatshrink_decoder_free`](../../docs/core_catalog/bindings/archive.lm2#L131):**
 
   ```lm2
-  archive\heatshrink\heatshrink_decoder_free(hsd := input_hsd)
+  archive\heatshrink\heatshrink_decoder_free(input_hsd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -771,10 +771,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   Reset a decoder.
 
-  **Call shape:**
+  **Call shape [`heatshrink_decoder_reset`](../../docs/core_catalog/bindings/archive.lm2#L137):**
 
   ```lm2
-  archive\heatshrink\heatshrink_decoder_reset(hsd := input_hsd)
+  archive\heatshrink\heatshrink_decoder_reset(input_hsd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -787,10 +787,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   strm provides memory allocation functions in zalloc and zfree, or Z_NULL to use the library memory allocation functions.
 
-  **Call shape:**
+  **Call shape [`inflateBackInit_`](../../docs/core_catalog/bindings/archive.lm2#L10772):**
 
   ```lm2
-  archive\zlib\inflateBackInit_(strm := input_strm; windowBits := input_windowBits; window := input_window; version := input_version; stream_size := input_stream_size)
+  archive\zlib\inflateBackInit_(input_strm input_windowBits input_window input_version input_stream_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -803,10 +803,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   Compatiblity with zlib API. See called functions for documentation
 
-  **Call shape:**
+  **Call shape [`inflateInit`](../../docs/core_catalog/bindings/archive.lm2#L6792):**
 
   ```lm2
-  archive\miniz\inflateInit(pStream := input_pStream)
+  archive\miniz\inflateInit(input_pStream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -817,10 +817,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
 - [`archive\inflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L7285)
 
-  **Call shape:**
+  **Call shape [`inflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L7285):**
 
   ```lm2
-  archive\miniz\inflateInit2(pStream := input_pStream; window_bits := input_window_bits)
+  archive\miniz\inflateInit2(input_pStream input_window_bits)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -831,10 +831,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
 - [`archive\inflateInit2_`](../../docs/core_catalog/bindings/archive.lm2#L10752)
 
-  **Call shape:**
+  **Call shape [`inflateInit2_`](../../docs/core_catalog/bindings/archive.lm2#L10752):**
 
   ```lm2
-  archive\zlib\inflateInit2_(strm := input_strm; windowBits := input_windowBits; version := input_version; stream_size := input_stream_size)
+  archive\zlib\inflateInit2_(input_strm input_windowBits input_version input_stream_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -845,10 +845,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
 - [`archive\inflateInit_`](../../docs/core_catalog/bindings/archive.lm2#L10623)
 
-  **Call shape:**
+  **Call shape [`inflateInit_`](../../docs/core_catalog/bindings/archive.lm2#L10623):**
 
   ```lm2
-  archive\zlib\inflateInit_(strm := input_strm; version := input_version; stream_size := input_stream_size)
+  archive\zlib\inflateInit_(input_strm input_version input_stream_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -861,10 +861,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   This function is equivalent to inflateEnd followed by inflateInit, but does not free and reallocate the internal decompression state. The stream will keep attributes that may have been set by inflateInit2. total_in, total_out, adler, and msg are initialized.
 
-  **Call shape:**
+  **Call shape [`inflateReset2`](../../docs/core_catalog/bindings/archive.lm2#L10720):**
 
   ```lm2
-  archive\zlib\inflateReset2(strm := input_strm; windowBits := input_windowBits)
+  archive\zlib\inflateReset2(input_strm input_windowBits)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -875,10 +875,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
 - [`archive\inflateResetKeep`](../../docs/core_catalog/bindings/archive.lm2#L10086)
 
-  **Call shape:**
+  **Call shape [`inflateResetKeep`](../../docs/core_catalog/bindings/archive.lm2#L10086):**
 
   ```lm2
-  archive\zlib\inflateResetKeep(arg1 := input_arg1)
+  archive\zlib\inflateResetKeep(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -889,10 +889,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
 - [`archive\inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L6797)
 
-  **Call shape:**
+  **Call shape [`inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L6797):**
 
   ```lm2
-  archive\miniz\inflateReset(pStream := input_pStream)
+  archive\miniz\inflateReset(input_pStream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -905,10 +905,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   Initializes a decompressor.
 
-  **Call shape:**
+  **Call shape [`mz_inflateInit`](../../docs/core_catalog/bindings/archive.lm2#L6822):**
 
   ```lm2
-  archive\miniz\mz_inflateInit(pStream := input_pStream)
+  archive\miniz\mz_inflateInit(input_pStream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -921,10 +921,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   window_bits must be MZ_DEFAULT_WINDOW_BITS (to parse zlib header/footer) or -MZ_DEFAULT_WINDOW_BITS (raw deflate).
 
-  **Call shape:**
+  **Call shape [`mz_inflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L7293):**
 
   ```lm2
-  archive\miniz\mz_inflateInit2(pStream := input_pStream; window_bits := input_window_bits)
+  archive\miniz\mz_inflateInit2(input_pStream input_window_bits)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -937,10 +937,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   Quickly resets a compressor without having to reallocate anything. Same as calling mz_inflateEnd() followed by mz_inflateInit()/mz_inflateInit2().
 
-  **Call shape:**
+  **Call shape [`mz_inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L6829):**
 
   ```lm2
-  archive\miniz\mz_inflateReset(pStream := input_pStream)
+  archive\miniz\mz_inflateReset(input_pStream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -953,7 +953,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   structure size and allocation mechanism.
 
-  **Call shape:**
+  **Call shape [`tinfl_decompressor_alloc`](../../docs/core_catalog/bindings/archive.lm2#L8359):**
 
   ```lm2
   archive\miniz\tinfl_decompressor_alloc()
@@ -967,10 +967,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
 - [`archive\tinfl_decompressor_free`](../../docs/core_catalog/bindings/archive.lm2#L8554)
 
-  **Call shape:**
+  **Call shape [`tinfl_decompressor_free`](../../docs/core_catalog/bindings/archive.lm2#L8554):**
 
   ```lm2
-  archive\miniz\tinfl_decompressor_free(pDecomp := input_pDecomp)
+  archive\miniz\tinfl_decompressor_free(input_pDecomp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -983,10 +983,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   Sets the destination stream as a complete copy of the source stream.
 
-  **Call shape:**
+  **Call shape [`inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L10172):**
 
   ```lm2
-  archive\zlib\inflateReset(strm := input_strm)
+  archive\zlib\inflateReset(input_strm)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1011,10 +1011,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   stable since v1.10 Same as LZ4F_decompress(), using a predefined dictionary. Dictionary is used "in place", without any preprocessing. * It must remain accessible throughout the entire frame decoding.
 
-  **Call shape:**
+  **Call shape [`LZ4F_decompress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1663):**
 
   ```lm2
-  archive\lz4\LZ4F_decompress_usingDict(dctxPtr := input_dctxPtr; dstBuffer := input_dstBuffer; dstSizePtr := input_dstSizePtr; srcBuffer := input_srcBuffer; srcSizePtr := input_srcSizePtr; dict := input_dict; dictSize := input_dictSize; decompressOptionsPtr := input_decompressOptionsPtr)
+  archive\lz4\LZ4F_decompress_usingDict(input_dctxPtr input_dstBuffer input_dstSizePtr input_srcBuffer input_srcSizePtr input_dict input_dictSize input_decompressOptionsPtr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1025,7 +1025,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
 - [`archive\decompress_fast_usingDict`](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_413c69d70ce27de1)
 
-  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Call form `LZ4_decompress_fast_usingDict`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
   Source: [lz4.h:857](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L857)
 
@@ -1035,10 +1035,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   Behaves the same as LZ4_decompress_safe_partial() with the added ability to specify a memory segment for past data. Performance tip : Decompression speed can be substantially increased when dst == dictStart + dictSize.
 
-  **Call shape:**
+  **Call shape [`LZ4_decompress_safe_partial_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1110):**
 
   ```lm2
-  archive\lz4\decompress_safe_partial_usingDict(src := input_src; dst := input_dst; compressedSize := input_compressedSize; targetOutputSize := input_targetOutputSize; maxOutputSize := input_maxOutputSize; dictStart := input_dictStart; dictSize := input_dictSize)
+  archive\lz4\decompress_safe_partial_usingDict(input_src input_dst input_compressedSize input_targetOutputSize input_maxOutputSize input_dictStart input_dictSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1051,10 +1051,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   Works the same as a combination of LZ4_setStreamDecode() followed by LZ4_decompress_safe_continue() However, it's stateless: it doesn't need any LZ4_streamDecode_t state. Dictionary is presumed stable : it must remain accessible and unmodified during decompression. Performance tip : Decompression speed can be substantially increased when dst == dictStart + dictSize.
 
-  **Call shape:**
+  **Call shape [`LZ4_decompress_safe_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1086):**
 
   ```lm2
-  archive\lz4\decompress_safe_usingDict(src := input_src; dst := input_dst; srcSize := input_srcSize; dstCapacity := input_dstCapacity; dictStart := input_dictStart; dictSize := input_dictSize)
+  archive\lz4\decompress_safe_usingDict(input_src input_dst input_srcSize input_dstCapacity input_dictStart input_dictSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1065,10 +1065,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
 - [`archive\decompressBegin_usingDDict`](../../docs/core_catalog/bindings/archive.lm2#L12886)
 
-  **Call shape:**
+  **Call shape [`ZSTD_decompressBegin_usingDDict`](../../docs/core_catalog/bindings/archive.lm2#L12886):**
 
   ```lm2
-  archive\zstd\decompressBegin_usingDDict(dctx := input_dctx; ddict := input_ddict)
+  archive\zstd\decompressBegin_usingDDict(input_dctx input_ddict)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1079,10 +1079,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
 - [`archive\decompressBegin_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L12966)
 
-  **Call shape:**
+  **Call shape [`ZSTD_decompressBegin_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L12966):**
 
   ```lm2
-  archive\zstd\decompressBegin_usingDict(dctx := input_dctx; dict := input_dict; dictSize := input_dictSize)
+  archive\zstd\decompressBegin_usingDict(input_dctx input_dict input_dictSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1115,6 +1115,14 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
+  **Call shape [`ZSTD_decompress_usingDDict`](../../docs/core_catalog/bindings/archive.lm2#L13072):**
+
+  ```lm2
+  archive\zstd\decompress_usingDDict(input_dctx input_dst input_dstCapacity input_src input_srcSize input_ddict)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [zstd.h:1072](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1072) · [zstd.h:1078](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1078)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_9300c14320bcd1df).
@@ -1123,10 +1131,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   Decompression using a known Dictionary. Dictionary must be identical to the one used during compression. Note : This function loads the dictionary, resulting in significant startup delay. It's intended for a dictionary used only once. Note : When `dict == NULL || dictSize < 8` no dictionary is used. Note : The streaming session of @dctx is reset first, as with ZSTD_DCtx_reset(dctx, ZSTD_reset_session_only).
 
-  **Call shape:**
+  **Call shape [`ZSTD_decompress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L13016):**
 
   ```lm2
-  archive\zstd\decompress_usingDict(dctx := input_dctx; dst := input_dst; dstCapacity := input_dstCapacity; src := input_src; srcSize := input_srcSize; dict := input_dict; dictSize := input_dictSize)
+  archive\zstd\decompress_usingDict(input_dctx input_dst input_dstCapacity input_src input_srcSize input_dict input_dictSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1139,10 +1147,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   Initializes the decompression dictionary from the given uncompressed byte sequence. This function must be called immediately after a call of inflate, if that call returned Z_NEED_DICT. The dictionary chosen by the compressor can be determined from the Adler-32 value returned by that call of inflate. The compressor and decompressor must use exactly the same dictionary (see deflateSetDictionary). For raw inflate, this function can be called at any time to set the dictionary. If the provided dictionary is smaller than the window and there is already data in the window, then the provided dictionary will amend what's there. The application must insure that the dictionary that was used for compression is provided.
 
-  **Call shape:**
+  **Call shape [`inflateGetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L10889):**
 
   ```lm2
-  archive\zlib\inflateGetDictionary(strm := input_strm; dictionary := input_dictionary; dictLength := input_dictLength)
+  archive\zlib\inflateGetDictionary(input_strm input_dictionary input_dictLength)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1155,10 +1163,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   ZEXTERN int ZEXPORT inflateInit2(z_streamp strm, int windowBits);
 
-  **Call shape:**
+  **Call shape [`inflateSetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L10609):**
 
   ```lm2
-  archive\zlib\inflateSetDictionary(strm := input_strm; dictionary := input_dictionary; dictLength := input_dictLength)
+  archive\zlib\inflateSetDictionary(input_strm input_dictionary input_dictLength)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1183,7 +1191,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
 - [`archive\decompress_fast_continue`](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_03c649b8bd70e8f7)
 
-  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Call form `LZ4_decompress_fast_continue`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
   Source: [lz4.h:855](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L855)
 
@@ -1219,10 +1227,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
   save the last 64KB of decoded data into a safe buffer where it can't be modified during decompression,
   then indicate where this data is saved using LZ4_setStreamDecode(), before decompressing next block.
 
-  **Call shape:**
+  **Call shape [`LZ4_decompress_safe_continue`](../../docs/core_catalog/bindings/archive.lm2#L1817):**
 
   ```lm2
-  archive\lz4\decompress_safe_continue(LZ4_streamDecode := input_LZ4_streamDecode; src := input_src; dst := input_dst; srcSize := input_srcSize; dstCapacity := input_dstCapacity)
+  archive\lz4\decompress_safe_continue(input_LZ4_streamDecode input_src input_dst input_srcSize input_dstCapacity)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1237,10 +1245,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **Result:** : 1 if OK, 0 if error
 
-  **Call shape:**
+  **Call shape [`LZ4_setStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L1779):**
 
   ```lm2
-  archive\lz4\setStreamDecode(LZ4_streamDecode := input_LZ4_streamDecode; dictionary := input_dictionary; dictSize := input_dictSize)
+  archive\lz4\setStreamDecode(input_LZ4_streamDecode input_dictionary input_dictSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1276,10 +1284,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
   contains some another data. In that case you can call XzUnpacker_GetExtraSize()
   function to get real size of xz stream.
 
-  **Call shape:**
+  **Call shape [`XzUnpacker_Code`](../../docs/core_catalog/bindings/archive.lm2#L4943):**
 
   ```lm2
-  archive\lzma_sdk\XzUnpacker_Code(p := input_p; dest := input_dest; destLen := input_destLen; src := input_src; srcLen := input_srcLen; srcFinished := input_srcFinished; finishMode := input_finishMode; status := input_status)
+  archive\lzma_sdk\XzUnpacker_Code(input_p input_dest input_destLen input_src input_srcLen input_srcFinished input_finishMode input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1290,10 +1298,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
 - [`archive\XzUnpacker_CodeFull`](../../docs/core_catalog/bindings/archive.lm2#L4965)
 
-  **Call shape:**
+  **Call shape [`XzUnpacker_CodeFull`](../../docs/core_catalog/bindings/archive.lm2#L4965):**
 
   ```lm2
-  archive\lzma_sdk\XzUnpacker_CodeFull(p := input_p; dest := input_dest; destLen := input_destLen; src := input_src; srcLen := input_srcLen; finishMode := input_finishMode; status := input_status)
+  archive\lzma_sdk\XzUnpacker_CodeFull(input_p input_dest input_destLen input_src input_srcLen input_finishMode input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1304,10 +1312,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
 - [`archive\XzUnpacker_Construct`](../../docs/core_catalog/bindings/archive.lm2#L4907)
 
-  **Call shape:**
+  **Call shape [`XzUnpacker_Construct`](../../docs/core_catalog/bindings/archive.lm2#L4907):**
 
   ```lm2
-  archive\lzma_sdk\XzUnpacker_Construct(p := input_p; alloc := input_alloc)
+  archive\lzma_sdk\XzUnpacker_Construct(input_p input_alloc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1318,10 +1326,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
 - [`archive\XzUnpacker_IsBlockFinished`](../../docs/core_catalog/bindings/archive.lm2#L2939)
 
-  **Call shape:**
+  **Call shape [`XzUnpacker_IsBlockFinished`](../../docs/core_catalog/bindings/archive.lm2#L2939):**
 
   ```lm2
-  archive\lzma_sdk\XzUnpacker_IsBlockFinished(p := input_p)
+  archive\lzma_sdk\XzUnpacker_IsBlockFinished(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1334,10 +1342,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   If you decode full xz stream(s), then you can call XzUnpacker_IsStreamWasFinished() after successful XzUnpacker_CodeFull() or after last call of XzUnpacker_Code().
 
-  **Call shape:**
+  **Call shape [`XzUnpacker_IsStreamWasFinished`](../../docs/core_catalog/bindings/archive.lm2#L2946):**
 
   ```lm2
-  archive\lzma_sdk\XzUnpacker_IsStreamWasFinished(p := input_p)
+  archive\lzma_sdk\XzUnpacker_IsStreamWasFinished(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1350,10 +1358,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   for random block decoding: XzUnpacker_Init(); set CXzUnpacker::streamFlags XzUnpacker_PrepareToRandomBlockDecoding() loop { XzUnpacker_Code() XzUnpacker_IsBlockFinished() }
 
-  **Call shape:**
+  **Call shape [`XzUnpacker_PrepareToRandomBlockDecoding`](../../docs/core_catalog/bindings/archive.lm2#L6009):**
 
   ```lm2
-  archive\lzma_sdk\XzUnpacker_PrepareToRandomBlockDecoding(p := input_p)
+  archive\lzma_sdk\XzUnpacker_PrepareToRandomBlockDecoding(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1364,10 +1372,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
 - [`archive\XzUnpacker_SetOutBuf`](../../docs/core_catalog/bindings/archive.lm2#L4978)
 
-  **Call shape:**
+  **Call shape [`XzUnpacker_SetOutBuf`](../../docs/core_catalog/bindings/archive.lm2#L4978):**
 
   ```lm2
-  archive\lzma_sdk\XzUnpacker_SetOutBuf(p := input_p; outBuf := input_outBuf; outBufSize := input_outBufSize)
+  archive\lzma_sdk\XzUnpacker_SetOutBuf(input_p input_outBuf input_outBufSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1380,10 +1388,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   Initialize the bufferless decoder to start a new frame without a dictionary. Decompression parameters must be configured before calling this function. Call this function, ZSTD_decompressBegin_usingDict(), or ZSTD_decompressBegin_usingDDict() before the first ZSTD_decompressContinue() call for each frame, including after ZSTD_DCtx_reset(). Use the dictionary-taking variants when the frame requires a dictionary.
 
-  **Call shape:**
+  **Call shape [`ZSTD_decompressBegin`](../../docs/core_catalog/bindings/archive.lm2#L13442):**
 
   ```lm2
-  archive\zstd\decompressBegin(dctx := input_dctx)
+  archive\zstd\decompressBegin(input_dctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1396,10 +1404,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   Decode the next part of a frame initialized with ZSTD_decompressBegin() or one of its dictionary-taking variants. This function does not initialize the decoder. After finishing a frame or resetting the session, initialize the decoder again before calling this function for a new frame.
 
-  **Call shape:**
+  **Call shape [`ZSTD_decompressContinue`](../../docs/core_catalog/bindings/archive.lm2#L13037):**
 
   ```lm2
-  archive\zstd\decompressContinue(dctx := input_dctx; dst := input_dst; dstCapacity := input_dstCapacity; src := input_src; srcSize := input_srcSize)
+  archive\zstd\decompressContinue(input_dctx input_dst input_dstCapacity input_src input_srcSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1445,6 +1453,14 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
+  **Call shape [`ZSTD_decompressStream`](../../docs/core_catalog/bindings/archive.lm2#L13138):**
+
+  ```lm2
+  archive\zstd\decompressStream(input_zds input_output input_input)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [zstd.h:956](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L956) · [zstd.h:981](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L981)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_679d14c1ce5224b2).
@@ -1453,10 +1469,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   Same as ZSTD_decompressStream(), but using only integral types as arguments. This can be helpful for binders from dynamic languages which have troubles handling structures containing memory pointers.
 
-  **Call shape:**
+  **Call shape [`ZSTD_decompressStream_simpleArgs`](../../docs/core_catalog/bindings/archive.lm2#L13096):**
 
   ```lm2
-  archive\zstd\decompressStream_simpleArgs(dctx := input_dctx; dst := input_dst; dstCapacity := input_dstCapacity; dstPos := input_dstPos; src := input_src; srcSize := input_srcSize; srcPos := input_srcPos)
+  archive\zstd\decompressStream_simpleArgs(input_dctx input_dst input_dstCapacity input_dstPos input_src input_srcSize input_srcPos)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1469,10 +1485,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   Notify the dencoder that the input stream is finished. If the return value is HSDR_FINISH_MORE, there is still more output, so call heatshrink_decoder_poll and repeat.
 
-  **Call shape:**
+  **Call shape [`heatshrink_decoder_finish`](../../docs/core_catalog/bindings/archive.lm2#L122):**
 
   ```lm2
-  archive\heatshrink\heatshrink_decoder_finish(hsd := input_hsd)
+  archive\heatshrink\heatshrink_decoder_finish(input_hsd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1485,10 +1501,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   Poll for output from the decoder, copying at most OUT_BUF_SIZE bytes into OUT_BUF (setting *OUTPUT_SIZE to the actual amount copied).
 
-  **Call shape:**
+  **Call shape [`heatshrink_decoder_poll`](../../docs/core_catalog/bindings/archive.lm2#L75):**
 
   ```lm2
-  archive\heatshrink\heatshrink_decoder_poll(hsd := input_hsd; out_buf := input_out_buf; out_buf_size := input_out_buf_size; output_size := input_output_size)
+  archive\heatshrink\heatshrink_decoder_poll(input_hsd input_out_buf input_out_buf_size input_output_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1501,10 +1517,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   Sink at most SIZE bytes from IN_BUF into the decoder. *INPUT_SIZE is set to indicate how many bytes were actually sunk (in case a buffer was filled).
 
-  **Call shape:**
+  **Call shape [`heatshrink_decoder_sink`](../../docs/core_catalog/bindings/archive.lm2#L58):**
 
   ```lm2
-  archive\heatshrink\heatshrink_decoder_sink(hsd := input_hsd; in_buf := input_in_buf; size := input_size; input_size := input_input_size)
+  archive\heatshrink\heatshrink_decoder_sink(input_hsd input_in_buf input_size input_input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1517,10 +1533,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   inflateBack() does a raw inflate with a single call using a call-back interface for input and output. This is potentially more efficient than inflate() for file i/o applications, in that it avoids copying between the output and the sliding window by simply making the window itself the output buffer. inflate() can be faster on modern CPUs when used with large buffers. inflateBack() trusts the application to not change the output buffer passed by the output function, at least until inflateBack() returns.
 
-  **Call shape:**
+  **Call shape [`inflateBackEnd`](../../docs/core_catalog/bindings/archive.lm2#L10158):**
 
   ```lm2
-  archive\zlib\inflateBackEnd(strm := input_strm)
+  archive\zlib\inflateBackEnd(input_strm)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1531,10 +1547,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
 - [`archive\inflateCodesUsed`](../../docs/core_catalog/bindings/archive.lm2#L10072)
 
-  **Call shape:**
+  **Call shape [`inflateCodesUsed`](../../docs/core_catalog/bindings/archive.lm2#L10072):**
 
   ```lm2
-  archive\zlib\inflateCodesUsed(arg1 := input_arg1)
+  archive\zlib\inflateCodesUsed(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1547,10 +1563,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   Skips invalid compressed data until a possible full flush point (see above for the description of deflate with Z_FULL_FLUSH) can be found, or until all available input is skipped. No output is provided.
 
-  **Call shape:**
+  **Call shape [`inflateCopy`](../../docs/core_catalog/bindings/archive.lm2#L10118):**
 
   ```lm2
-  archive\zlib\inflateCopy(dest := input_dest; source := input_source)
+  archive\zlib\inflateCopy(input_dest input_source)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1563,10 +1579,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   This function is the same as inflateReset, but it also permits changing the wrap and window size requests. The windowBits parameter is interpreted the same as it is for inflateInit2. If the window size is changed, then the memory allocated for the window is freed, and the window will be reallocated by inflate() if needed.
 
-  **Call shape:**
+  **Call shape [`inflatePrime`](../../docs/core_catalog/bindings/archive.lm2#L10799):**
 
   ```lm2
-  archive\zlib\inflatePrime(strm := input_strm; bits := input_bits; value := input_value)
+  archive\zlib\inflatePrime(input_strm input_bits input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1577,10 +1593,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
 - [`archive\inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L6786)
 
-  **Call shape:**
+  **Call shape [`inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L6786):**
 
   ```lm2
-  archive\miniz\inflateEnd(pStream := input_pStream)
+  archive\miniz\inflateEnd(input_pStream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1593,10 +1609,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   Deinitializes a decompressor.
 
-  **Call shape:**
+  **Call shape [`mz_inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L6816):**
 
   ```lm2
-  archive\miniz\mz_inflateEnd(pStream := input_pStream)
+  archive\miniz\mz_inflateEnd(input_pStream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1609,10 +1625,10 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   inflate decompresses as much data as possible, and stops when the input buffer becomes empty or the output buffer becomes full. It may introduce some output latency (reading input without producing any output) except when forced to flush.
 
-  **Call shape:**
+  **Call shape [`inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L10166):**
 
   ```lm2
-  archive\zlib\inflateEnd(strm := input_strm)
+  archive\zlib\inflateEnd(input_strm)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1634,7 +1650,7 @@ Examples:
         @c.heatshrink_decoder: hsd
         return: c.HSD_finish_res
         run:
-            return: archive\heatshrink_decoder_finish(hsd := hsd)
+            return: archive\heatshrink_decoder_finish(hsd)
 ```
 
 Native inputs of this example:
@@ -1692,10 +1708,10 @@ Test execution status: `NOT_RUN`.
   the bytes consumed and produced before the error, but produced bytes may be invalid.
   After an error, dctx is not resumable: call LZ4F_resetDecompressionContext() before reusing it.
 
-  **Call shape:**
+  **Call shape [`LZ4F_decompress`](../../docs/core_catalog/bindings/archive.lm2#L1697):**
 
   ```lm2
-  archive\lz4\LZ4F_decompress(dctx := input_dctx; dstBuffer := input_dstBuffer; dstSizePtr := input_dstSizePtr; srcBuffer := input_srcBuffer; srcSizePtr := input_srcSizePtr; dOptPtr := input_dOptPtr)
+  archive\lz4\LZ4F_decompress(input_dctx input_dstBuffer input_dstSizePtr input_srcBuffer input_srcSizePtr input_dOptPtr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1706,9 +1722,9 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\decompress_fast`](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_20884cc781464c6c)
 
-  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Call form `LZ4_decompress_fast`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
-  Source: [lz4.h:852](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L852)
+  Source: [lz4.h:852](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L852) · [lz4.h:839](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lz4/lib/lz4.h#L839)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_20884cc781464c6c).
 
@@ -1730,10 +1746,10 @@ Test execution status: `NOT_RUN`.
   The implementation is free to send / store / derive this information in whichever way is most beneficial.
   If there is a need for a different format which bundles together both compressed data and its metadata, consider looking at lz4frame.h instead.
 
-  **Call shape:**
+  **Call shape [`LZ4_decompress_safe`](../../docs/core_catalog/bindings/archive.lm2#L1040):**
 
   ```lm2
-  archive\lz4\decompress_safe(src := input_src; dst := input_dst; compressedSize := input_compressedSize; dstCapacity := input_dstCapacity)
+  archive\lz4\decompress_safe(input_src input_dst input_compressedSize input_dstCapacity)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1772,10 +1788,10 @@ Test execution status: `NOT_RUN`.
   then targetOutputSize **MUST** be <= block's decompressed size.
   Otherwise, *silent corruption will occur*.
 
-  **Call shape:**
+  **Call shape [`LZ4_decompress_safe_partial`](../../docs/core_catalog/bindings/archive.lm2#L1185):**
 
   ```lm2
-  archive\lz4\decompress_safe_partial(src := input_src; dst := input_dst; srcSize := input_srcSize; targetOutputSize := input_targetOutputSize; dstCapacity := input_dstCapacity)
+  archive\lz4\decompress_safe_partial(input_src input_dst input_srcSize input_targetOutputSize input_dstCapacity)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1788,10 +1804,10 @@ Test execution status: `NOT_RUN`.
 
   v1.8.2+ (experimental) Opt. Parser will favor decompression speed over compression ratio. Only applicable to levels >= LZ4HC_CLEVEL_OPT_MIN. The setting is preserved by LZ4_resetStreamHC_fast() and LZ4_loadDictHC(), it is reset by LZ4_initStreamHC().
 
-  **Call shape:**
+  **Call shape [`LZ4_favorDecompressionSpeed`](../../docs/core_catalog/bindings/archive.lm2#L1911):**
 
   ```lm2
-  archive\lz4\favorDecompressionSpeed(LZ4_streamHCPtr := input_LZ4_streamHCPtr; favor := input_favor)
+  archive\lz4\favorDecompressionSpeed(input_LZ4_streamHCPtr input_favor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1802,24 +1818,24 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\Lzma2DecMt_Decode`](../../docs/core_catalog/bindings/archive.lm2#L3021)
 
-  **Call shape:**
+  **Call shape [`Lzma2DecMt_Decode`](../../docs/core_catalog/bindings/archive.lm2#L3021):**
 
   ```lm2
-  archive\lzma_sdk\Lzma2DecMt_Decode(p := input_p; prop := input_prop; props := input_props; outStream := input_outStream; outDataSize := input_outDataSize; finishMode := input_finishMode; inStream := input_inStream; inProcessed := input_inProcessed; isMT := input_isMT; progress := input_progress)
+  archive\lzma_sdk\Lzma2DecMt_Decode(input_p input_prop input_props input_outStream input_outDataSize input_finishMode input_inStream input_inProcessed input_isMT input_progress)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [Lzma2DecMt.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L48)
+  Source: [Lzma2DecMt.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L48) · [Lzma2DecMt.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L53)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_69d76e2ac2570be0).
 
 - [`archive\Lzma2DecMt_Read`](../../docs/core_catalog/bindings/archive.lm2#L3037)
 
-  **Call shape:**
+  **Call shape [`Lzma2DecMt_Read`](../../docs/core_catalog/bindings/archive.lm2#L3037):**
 
   ```lm2
-  archive\lzma_sdk\Lzma2DecMt_Read(pp := input_pp; data := input_data; outSize := input_outSize; inStreamProcessed := input_inStreamProcessed)
+  archive\lzma_sdk\Lzma2DecMt_Read(input_pp input_data input_outSize input_inStreamProcessed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1830,10 +1846,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\Lzma2Dec_DecodeToBuf`](../../docs/core_catalog/bindings/archive.lm2#L4163)
 
-  **Call shape:**
+  **Call shape [`Lzma2Dec_DecodeToBuf`](../../docs/core_catalog/bindings/archive.lm2#L4163):**
 
   ```lm2
-  archive\lzma_sdk\Lzma2Dec_DecodeToBuf(p := input_p; dest := input_dest; destLen := input_destLen; src := input_src; srcLen := input_srcLen; finishMode := input_finishMode; status := input_status)
+  archive\lzma_sdk\Lzma2Dec_DecodeToBuf(input_p input_dest input_destLen input_src input_srcLen input_finishMode input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1853,10 +1869,10 @@ Test execution status: `NOT_RUN`.
   LZMA_STATUS_NEEDS_MORE_INPUT
   SZ_ERROR_DATA - Data error
 
-  **Call shape:**
+  **Call shape [`Lzma2Dec_DecodeToDic`](../../docs/core_catalog/bindings/archive.lm2#L4123):**
 
   ```lm2
-  archive\lzma_sdk\Lzma2Dec_DecodeToDic(p := input_p; dicLimit := input_dicLimit; src := input_src; srcLen := input_srcLen; finishMode := input_finishMode; status := input_status)
+  archive\lzma_sdk\Lzma2Dec_DecodeToDic(input_p input_dicLimit input_src input_srcLen input_finishMode input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1867,15 +1883,15 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\Lzma2Dec_Parse`](../../docs/core_catalog/bindings/archive.lm2#L4141)
 
-  **Call shape:**
+  **Call shape [`Lzma2Dec_Parse`](../../docs/core_catalog/bindings/archive.lm2#L4141):**
 
   ```lm2
-  archive\lzma_sdk\Lzma2Dec_Parse(p := input_p; outSize := input_outSize; src := input_src; srcLen := input_srcLen; checkFinishBlock := input_checkFinishBlock)
+  archive\lzma_sdk\Lzma2Dec_Parse(input_p input_outSize input_src input_srcLen input_checkFinishBlock)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [Lzma2Dec.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Dec.h#L79)
+  Source: [Lzma2Dec.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Dec.h#L79) · [Lzma2Dec.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Dec.h#L82)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_af80a79fc8a3bcc2).
 
@@ -1892,10 +1908,10 @@ Test execution status: `NOT_RUN`.
   SZ_ERROR_UNSUPPORTED - Unsupported properties
   SZ_ERROR_INPUT_EOF - It needs more bytes in input buffer (src).
 
-  **Call shape:**
+  **Call shape [`Lzma2Decode`](../../docs/core_catalog/bindings/archive.lm2#L3897):**
 
   ```lm2
-  archive\lzma_sdk\Lzma2Decode(dest := input_dest; destLen := input_destLen; src := input_src; srcLen := input_srcLen; prop := input_prop; finishMode := input_finishMode; status := input_status; alloc := input_alloc)
+  archive\lzma_sdk\Lzma2Decode(input_dest input_destLen input_src input_srcLen input_prop input_finishMode input_status input_alloc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1908,10 +1924,10 @@ Test execution status: `NOT_RUN`.
 
   Lzma86_Decode: In: dest - output data destLen - output data size src - input data srcLen - input data size Out: destLen - processed output size srcLen - processed input size Return code: SZ_OK - OK SZ_ERROR_DATA - Data error SZ_ERROR_MEM - Memory allocation error SZ_ERROR_UNSUPPORTED - unsupported file SZ_ERROR_INPUT_EOF - it needs more bytes in input buffer
 
-  **Call shape:**
+  **Call shape [`Lzma86_Decode`](../../docs/core_catalog/bindings/archive.lm2#L3868):**
 
   ```lm2
-  archive\lzma_sdk\Lzma86_Decode(dest := input_dest; destLen := input_destLen; src := input_src; srcLen := input_srcLen)
+  archive\lzma_sdk\Lzma86_Decode(input_dest input_destLen input_src input_srcLen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1924,10 +1940,10 @@ Test execution status: `NOT_RUN`.
 
   It's zlib-like interface. See LzmaDec_DecodeToDic description for information about STEPS and return results, but you must use LzmaDec_DecodeToBuf instead of LzmaDec_DecodeToDic and you don't need to work with CLzmaDec variables manually.
 
-  **Call shape:**
+  **Call shape [`LzmaDec_DecodeToBuf`](../../docs/core_catalog/bindings/archive.lm2#L4256):**
 
   ```lm2
-  archive\lzma_sdk\LzmaDec_DecodeToBuf(p := input_p; dest := input_dest; destLen := input_destLen; src := input_src; srcLen := input_srcLen; finishMode := input_finishMode; status := input_status)
+  archive\lzma_sdk\LzmaDec_DecodeToBuf(input_p input_dest input_destLen input_src input_srcLen input_finishMode input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1949,10 +1965,10 @@ Test execution status: `NOT_RUN`.
   SZ_ERROR_DATA - Data error
   SZ_ERROR_FAIL - Some unexpected error: internal error of code, memory corruption or hardware failure
 
-  **Call shape:**
+  **Call shape [`LzmaDec_DecodeToDic`](../../docs/core_catalog/bindings/archive.lm2#L4204):**
 
   ```lm2
-  archive\lzma_sdk\LzmaDec_DecodeToDic(p := input_p; dicLimit := input_dicLimit; src := input_src; srcLen := input_srcLen; finishMode := input_finishMode; status := input_status)
+  archive\lzma_sdk\LzmaDec_DecodeToDic(input_p input_dicLimit input_src input_srcLen input_finishMode input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1976,10 +1992,10 @@ Test execution status: `NOT_RUN`.
   SZ_ERROR_INPUT_EOF - It needs more bytes in input buffer (src).
   SZ_ERROR_FAIL - Some unexpected error: internal error of code, memory corruption or hardware failure
 
-  **Call shape:**
+  **Call shape [`LzmaDecode`](../../docs/core_catalog/bindings/archive.lm2#L3928):**
 
   ```lm2
-  archive\lzma_sdk\LzmaDecode(dest := input_dest; destLen := input_destLen; src := input_src; srcLen := input_srcLen; propData := input_propData; propSize := input_propSize; finishMode := input_finishMode; status := input_status; alloc := input_alloc)
+  archive\lzma_sdk\LzmaDecode(input_dest input_destLen input_src input_srcLen input_propData input_propSize input_finishMode input_status input_alloc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1992,10 +2008,10 @@ Test execution status: `NOT_RUN`.
 
   MtDec_Code() returns: SZ_OK - in most cases MY_SRes_HRESULT_FROM_WRes(WRes_error) - in case of unexpected error in threading function
 
-  **Call shape:**
+  **Call shape [`MtDec_Code`](../../docs/core_catalog/bindings/archive.lm2#L5703):**
 
   ```lm2
-  archive\lzma_sdk\MtDec_Code(p := input_p)
+  archive\lzma_sdk\MtDec_Code(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2006,10 +2022,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\MtDec_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5729)
 
-  **Call shape:**
+  **Call shape [`MtDec_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5729):**
 
   ```lm2
-  archive\lzma_sdk\MtDec_Construct(p := input_p)
+  archive\lzma_sdk\MtDec_Construct(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2020,10 +2036,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\MtDec_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L5734)
 
-  **Call shape:**
+  **Call shape [`MtDec_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L5734):**
 
   ```lm2
-  archive\lzma_sdk\MtDec_Destruct(p := input_p)
+  archive\lzma_sdk\MtDec_Destruct(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2034,10 +2050,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\MtDec_GetCrossBuff`](../../docs/core_catalog/bindings/archive.lm2#L5721)
 
-  **Call shape:**
+  **Call shape [`MtDec_GetCrossBuff`](../../docs/core_catalog/bindings/archive.lm2#L5721):**
 
   ```lm2
-  archive\lzma_sdk\MtDec_GetCrossBuff(p := input_p)
+  archive\lzma_sdk\MtDec_GetCrossBuff(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2048,10 +2064,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\MtDec_PrepareRead`](../../docs/core_catalog/bindings/archive.lm2#L5712)
 
-  **Call shape:**
+  **Call shape [`MtDec_PrepareRead`](../../docs/core_catalog/bindings/archive.lm2#L5712):**
 
   ```lm2
-  archive\lzma_sdk\MtDec_PrepareRead(p := input_p)
+  archive\lzma_sdk\MtDec_PrepareRead(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2062,10 +2078,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\MtDec_Read`](../../docs/core_catalog/bindings/archive.lm2#L4415)
 
-  **Call shape:**
+  **Call shape [`MtDec_Read`](../../docs/core_catalog/bindings/archive.lm2#L4415):**
 
   ```lm2
-  archive\lzma_sdk\MtDec_Read(p := input_p; inLim := input_inLim)
+  archive\lzma_sdk\MtDec_Read(input_p input_inLim)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2076,10 +2092,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\Ppmd7a_DecodeSymbol`](../../docs/core_catalog/bindings/archive.lm2#L5777)
 
-  **Call shape:**
+  **Call shape [`Ppmd7a_DecodeSymbol`](../../docs/core_catalog/bindings/archive.lm2#L5777):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7a_DecodeSymbol(p := input_p)
+  archive\lzma_sdk\Ppmd7a_DecodeSymbol(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2092,10 +2108,10 @@ Test execution status: `NOT_RUN`.
 
   Z7_FORCE_INLINE static
 
-  **Call shape:**
+  **Call shape [`Ppmd7z_DecodeSymbol`](../../docs/core_catalog/bindings/archive.lm2#L5783):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7z_DecodeSymbol(p := input_p)
+  archive\lzma_sdk\Ppmd7z_DecodeSymbol(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2106,10 +2122,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\SzAr_DecodeFolder`](../../docs/core_catalog/bindings/archive.lm2#L3595)
 
-  **Call shape:**
+  **Call shape [`SzAr_DecodeFolder`](../../docs/core_catalog/bindings/archive.lm2#L3595):**
 
   ```lm2
-  archive\lzma_sdk\SzAr_DecodeFolder(p := input_p; folderIndex := input_folderIndex; stream := input_stream; startPos := input_startPos; outBuffer := input_outBuffer; outSize := input_outSize; allocMain := input_allocMain)
+  archive\lzma_sdk\SzAr_DecodeFolder(input_p input_folderIndex input_stream input_startPos input_outBuffer input_outSize input_allocMain)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2122,10 +2138,10 @@ Test execution status: `NOT_RUN`.
 
   XzDecMt_Decode() SRes: it's combined decoding result. It also is equal to stat->CombinedRes.
 
-  **Call shape:**
+  **Call shape [`XzDecMt_Decode`](../../docs/core_catalog/bindings/archive.lm2#L3207):**
 
   ```lm2
-  archive\lzma_sdk\XzDecMt_Decode(p := input_p; props := input_props; outDataSize := input_outDataSize; finishMode := input_finishMode; outStream := input_outStream; inStream := input_inStream; stat := input_stat; isMT := input_isMT; progress := input_progress)
+  archive\lzma_sdk\XzDecMt_Decode(input_p input_props input_outDataSize input_finishMode input_outStream input_inStream input_stat input_isMT input_progress)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2161,13 +2177,21 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
+  **Call shape [`ZSTD_decompress`](../../docs/core_catalog/bindings/archive.lm2#L12174):**
+
+  ```lm2
+  archive\zstd\decompress(input_dst input_dstCapacity input_src input_compressedSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [zstd.h:164](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L164) · [zstd.h:173](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L173)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_ad16ae631e328c4a).
 
 - [`archive\decompressBlock`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_bf8b1a4f34d984b4)
 
-  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Call form `ZSTD_decompressBlock`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
   Source: [zstd.h:3287](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3287)
 
@@ -2177,10 +2201,10 @@ Test execution status: `NOT_RUN`.
 
   Same as ZSTD_decompress(), requires an allocated ZSTD_DCtx. Compatible with sticky parameters (see below). The streaming session of @dctx is reset first, as with ZSTD_DCtx_reset(dctx, ZSTD_reset_session_only). See ZSTD_DCtx_refPrefix() for the effect on a referenced prefix.
 
-  **Call shape:**
+  **Call shape [`ZSTD_decompressDCtx`](../../docs/core_catalog/bindings/archive.lm2#L13049):**
 
   ```lm2
-  archive\zstd\decompressDCtx(dctx := input_dctx; dst := input_dst; dstCapacity := input_dstCapacity; src := input_src; srcSize := input_srcSize)
+  archive\zstd\decompressDCtx(input_dctx input_dst input_dstCapacity input_src input_srcSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2195,10 +2219,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** The decompression margin or an error that can be checked with ZSTD_isError().
 
-  **Call shape:**
+  **Call shape [`ZSTD_decompressionMargin`](../../docs/core_catalog/bindings/archive.lm2#L11725):**
 
   ```lm2
-  archive\zstd\decompressionMargin(src := input_src; srcSize := input_srcSize)
+  archive\zstd\decompressionMargin(input_src input_srcSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2211,10 +2235,10 @@ Test execution status: `NOT_RUN`.
 
   strm provides the memory allocation functions and window buffer on input, and provides information on the unused input on return. For Z_DATA_ERROR returns, strm will also provide an error message.
 
-  **Call shape:**
+  **Call shape [`inflateBack`](../../docs/core_catalog/bindings/archive.lm2#L10585):**
 
   ```lm2
-  archive\zlib\inflateBack(strm := input_strm; in := input_in; in_desc := input_in_desc; out := input_out; out_desc := input_out_desc)
+  archive\zlib\inflateBack(input_strm input_in input_in_desc input_out input_out_desc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2227,10 +2251,10 @@ Test execution status: `NOT_RUN`.
 
   This function returns two values, one in the lower 16 bits of the return value, and the other in the remaining upper bits, obtained by shifting the return value down 16 bits. If the upper value is -1 and the lower value is zero, then inflate() is currently decoding information outside of a block. If the upper value is -1 and the lower value is non-zero, then inflate is in the middle of a stored block, with the lower value equaling the number of bytes from the input remaining to copy. If the upper value is not -1, then it is the number of bits back from the current bit position in the input of the code (literal or length/distance pair) currently being processed. In that case the lower value is the number of bytes already emitted for that code.
 
-  **Call shape:**
+  **Call shape [`inflateGetHeader`](../../docs/core_catalog/bindings/archive.lm2#L10565):**
 
   ```lm2
-  archive\zlib\inflateGetHeader(strm := input_strm; head := input_head)
+  archive\zlib\inflateGetHeader(input_strm input_head)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2243,10 +2267,10 @@ Test execution status: `NOT_RUN`.
 
   This function inserts bits in the inflate input stream. The intent is to use inflatePrime() to start inflating at a bit position in the middle of a byte. The provided bits will be used before any bytes are used from next_in. This function should be used with raw inflate, before the first inflate() call, after inflateInit2() or inflateReset(). It can also be used after an inflate() return indicates the end of a deflate block or header when using Z_BLOCK. bits must be less than or equal to 16, and that many of the least significant bits of value will be inserted in the input. The other bits in value can be non-zero, and will be ignored.
 
-  **Call shape:**
+  **Call shape [`inflateMark`](../../docs/core_catalog/bindings/archive.lm2#L10131):**
 
   ```lm2
-  archive\zlib\inflateMark(strm := input_strm)
+  archive\zlib\inflateMark(input_strm)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2259,10 +2283,10 @@ Test execution status: `NOT_RUN`.
 
   Returns the sliding dictionary being maintained by inflate. dictLength is set to the number of bytes in the dictionary, and that many bytes are copied to dictionary. dictionary must have enough space, where 32768 bytes is always enough. If inflateGetDictionary() is called with dictionary equal to Z_NULL, then only the dictionary length is returned, and nothing is copied. Similarly, if dictLength is Z_NULL, then it is not set.
 
-  **Call shape:**
+  **Call shape [`inflateSync`](../../docs/core_catalog/bindings/archive.lm2#L10181):**
 
   ```lm2
-  archive\zlib\inflateSync(strm := input_strm)
+  archive\zlib\inflateSync(input_strm)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2275,10 +2299,10 @@ Test execution status: `NOT_RUN`.
 
   Returns true if inflate is currently at the end of a block generated by Z_SYNC_FLUSH or Z_FULL_FLUSH. This function is used by one PPP implementation to provide an additional safety check. PPP uses Z_SYNC_FLUSH but removes the length bytes of the resulting empty stored block. When decompressing, PPP checks that at the end of input packet, inflate is waiting for these length bytes.
 
-  **Call shape:**
+  **Call shape [`inflateSyncPoint`](../../docs/core_catalog/bindings/archive.lm2#L10095):**
 
   ```lm2
-  archive\zlib\inflateSyncPoint(arg1 := input_arg1)
+  archive\zlib\inflateSyncPoint(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2289,10 +2313,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\inflateUndermine`](../../docs/core_catalog/bindings/archive.lm2#L10666)
 
-  **Call shape:**
+  **Call shape [`inflateUndermine`](../../docs/core_catalog/bindings/archive.lm2#L10666):**
 
   ```lm2
-  archive\zlib\inflateUndermine(arg1 := input_arg1; arg2 := input_arg2)
+  archive\zlib\inflateUndermine(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2303,10 +2327,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\inflateValidate`](../../docs/core_catalog/bindings/archive.lm2#L10672)
 
-  **Call shape:**
+  **Call shape [`inflateValidate`](../../docs/core_catalog/bindings/archive.lm2#L10672):**
 
   ```lm2
-  archive\zlib\inflateValidate(arg1 := input_arg1; arg2 := input_arg2)
+  archive\zlib\inflateValidate(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2317,15 +2341,15 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\inflate`](../../docs/core_catalog/bindings/archive.lm2#L7239)
 
-  **Call shape:**
+  **Call shape [`inflate`](../../docs/core_catalog/bindings/archive.lm2#L7239):**
 
   ```lm2
-  archive\miniz\inflate(pStream := input_pStream; flush := input_flush)
+  archive\miniz\inflate(input_pStream input_flush)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniz.h:557](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L557)
+  Source: [miniz.h:557](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L557) · [miniz.h:557](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz.h#L557)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_cd94906b923cea9d).
 
@@ -2333,10 +2357,10 @@ Test execution status: `NOT_RUN`.
 
   with more input data, or with more room in the output buffer (except when using single call decompression, described above).
 
-  **Call shape:**
+  **Call shape [`mz_inflate`](../../docs/core_catalog/bindings/archive.lm2#L7255):**
 
   ```lm2
-  archive\miniz\mz_inflate(pStream := input_pStream; flush := input_flush)
+  archive\miniz\mz_inflate(input_pStream input_flush)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2349,10 +2373,10 @@ Test execution status: `NOT_RUN`.
 
   This is a universal API, i.e. it can be used as a building block to build any desired higher level decompression API. In the limit case, it can be called once per every byte input or output.
 
-  **Call shape:**
+  **Call shape [`tinfl_decompress`](../../docs/core_catalog/bindings/archive.lm2#L8331):**
 
   ```lm2
-  archive\miniz\tinfl_decompress(r := input_r; pIn_buf_next := input_pIn_buf_next; pIn_buf_size := input_pIn_buf_size; pOut_buf_start := input_pOut_buf_start; pOut_buf_next := input_pOut_buf_next; pOut_buf_size := input_pOut_buf_size; decomp_flags := input_decomp_flags)
+  archive\miniz\tinfl_decompress(input_r input_pIn_buf_next input_pIn_buf_size input_pOut_buf_start input_pOut_buf_next input_pOut_buf_size input_decomp_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2363,10 +2387,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\tinfl_decompress_mem_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L7045)
 
-  **Call shape:**
+  **Call shape [`tinfl_decompress_mem_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L7045):**
 
   ```lm2
-  archive\miniz\tinfl_decompress_mem_to_callback(pIn_buf := input_pIn_buf; pIn_buf_size := input_pIn_buf_size; pPut_buf_func := input_pPut_buf_func; pPut_buf_user := input_pPut_buf_user; flags := input_flags)
+  archive\miniz\tinfl_decompress_mem_to_callback(input_pIn_buf input_pIn_buf_size input_pPut_buf_func input_pPut_buf_user input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2379,10 +2403,10 @@ Test execution status: `NOT_RUN`.
 
   The caller must call mz_free() on the returned block when it's no longer needed.
 
-  **Call shape:**
+  **Call shape [`tinfl_decompress_mem_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L7108):**
 
   ```lm2
-  archive\miniz\tinfl_decompress_mem_to_heap(pSrc_buf := input_pSrc_buf; src_buf_len := input_src_buf_len; pOut_len := input_pOut_len; flags := input_flags)
+  archive\miniz\tinfl_decompress_mem_to_heap(input_pSrc_buf input_src_buf_len input_pOut_len input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2395,10 +2419,10 @@ Test execution status: `NOT_RUN`.
 
   Returns TINFL_DECOMPRESS_MEM_TO_MEM_FAILED on failure, or the number of bytes written on success.
 
-  **Call shape:**
+  **Call shape [`tinfl_decompress_mem_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L7412):**
 
   ```lm2
-  archive\miniz\tinfl_decompress_mem_to_mem(pOut_buf := input_pOut_buf; out_buf_len := input_out_buf_len; pSrc_buf := input_pSrc_buf; src_buf_len := input_src_buf_len; flags := input_flags)
+  archive\miniz\tinfl_decompress_mem_to_mem(input_pOut_buf input_out_buf_len input_pSrc_buf input_src_buf_len input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2446,10 +2470,10 @@ Test execution status: `NOT_RUN`.
   when flush is set to Z_FINISH, inflate() cannot return Z_OK.  Instead it
   will return Z_BUF_ERROR if it has not reached the end of the stream.
 
-  **Call shape:**
+  **Call shape [`inflate`](../../docs/core_catalog/bindings/archive.lm2#L10706):**
 
   ```lm2
-  archive\zlib\inflate(strm := input_strm; flush := input_flush)
+  archive\zlib\inflate(input_strm input_flush)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2468,10 +2492,10 @@ Test execution status: `NOT_RUN`.
   SZ_ERROR_UNSUPPORTED - Unsupported properties
   SZ_ERROR_INPUT_EOF   - it needs more bytes in input buffer (src)
 
-  **Call shape:**
+  **Call shape [`LzmaUncompress`](../../docs/core_catalog/bindings/archive.lm2#L3658):**
 
   ```lm2
-  archive\lzma_sdk\LzmaUncompress(dest := input_dest; destLen := input_destLen; src := input_src; srcLen := input_srcLen; props := input_props; propsSize := input_propsSize)
+  archive\lzma_sdk\LzmaUncompress(input_dest input_destLen input_src input_srcLen input_props input_propsSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

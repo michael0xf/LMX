@@ -3,4 +3,4 @@ Example:
     return: @
     run:
         throws: copy(@compress\throws) copy(@unique\throws)
-        return: unique(compress(xs; xs % 2 != 0))
+        return: unique(compress(xs, xs % 2 != 0))

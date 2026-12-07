@@ -4,15 +4,17 @@ Pinned source version: `pre-ai`. License: Unlicense.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_e6711380456bad58"></a>
 ## `utf8casecmp`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src1` | `const utf8_int8_t *` | Parameter of the source C declaration. |
-| `src2` | `const utf8_int8_t *` | Parameter of the source C declaration. |
+| `src1` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `src2` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure int utf8casecmp ( const utf8_int8_t * src1 , const utf8_int8_t * src2 )
@@ -22,10 +24,10 @@ Return less than 0, 0, greater than 0 if src1 < src2, src1 == src2, src1 > src2 
 
 **Native result:** `utf8_nonnull utf8_pure int`.
 
-**Call shape:**
+**Call shape [`utf8casecmp`](../text.lm2#L10209):**
 
 ```lm2
-text\utf8\utf8casecmp(src1 := input_src1; src2 := input_src2)
+text\utf8\utf8casecmp(input_src1 input_src2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -38,10 +40,10 @@ Source: [utf8.h:133](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `haystack` | `const utf8_int8_t *` | Parameter of the source C declaration. |
-| `needle` | `const utf8_int8_t *` | Parameter of the source C declaration. |
+| `haystack` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `needle` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8casestr ( const utf8_int8_t * haystack , const utf8_int8_t * needle )
@@ -51,10 +53,10 @@ The position of the utf8 string needle in the utf8 string haystack, case insensi
 
 **Native result:** `utf8_nonnull utf8_pure utf8_int8_t *`.
 
-**Call shape:**
+**Call shape [`utf8casestr`](../text.lm2#L10190):**
 
 ```lm2
-text\utf8\utf8casestr(haystack := input_haystack; needle := input_needle)
+text\utf8\utf8casestr(input_haystack input_needle)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -67,10 +69,10 @@ Source: [utf8.h:238](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dst` | `utf8_int8_t * utf8_restrict` | Parameter of the source C declaration. |
-| `src` | `const utf8_int8_t * utf8_restrict` | Parameter of the source C declaration. |
+| `dst` | `c.lmx_text_paths_utf8_utf8_int8_t_utf8_restrict_dd885451ca` | — |
+| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_utf8_restrict_f6152d184c` | — |
 
 ```c
 utf8_nonnull utf8_weak utf8_int8_t * utf8cat ( utf8_int8_t * utf8_restrict dst , const utf8_int8_t * utf8_restrict src )
@@ -80,10 +82,10 @@ Append the utf8 string src onto the utf8 string dst.
 
 **Native result:** `utf8_nonnull utf8_weak utf8_int8_t *`.
 
-**Call shape:**
+**Call shape [`utf8cat`](../text.lm2#L10560):**
 
 ```lm2
-text\utf8\utf8cat(dst := input_dst; src := input_src)
+text\utf8\utf8cat(input_dst input_src)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -96,11 +98,11 @@ Source: [utf8.h:138](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `utf8_int8_t *` | Parameter of the source C declaration. |
-| `chr` | `utf8_int32_t` | Parameter of the source C declaration. |
-| `n` | `size_t` | Parameter of the source C declaration. |
+| `str` | `@c.utf8_int8_t` | — |
+| `chr` | `c.utf8_int32_t` | — |
+| `n` | `size_t` | — |
 
 ```c
 utf8_nonnull utf8_weak utf8_int8_t * utf8catcodepoint ( utf8_int8_t * str , utf8_int32_t chr , size_t n )
@@ -110,10 +112,10 @@ Write a codepoint to the given string, and return the address to the next place 
 
 **Native result:** `utf8_nonnull utf8_weak utf8_int8_t *`.
 
-**Call shape:**
+**Call shape [`utf8catcodepoint`](../text.lm2#L10598):**
 
 ```lm2
-text\utf8\utf8catcodepoint(str := input_str; chr := input_chr; n := input_n)
+text\utf8\utf8catcodepoint(input_str input_chr input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -126,10 +128,10 @@ Source: [utf8.h:270](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const utf8_int8_t *` | Parameter of the source C declaration. |
-| `chr` | `utf8_int32_t` | Parameter of the source C declaration. |
+| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `chr` | `c.utf8_int32_t` | — |
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8chr ( const utf8_int8_t * src , utf8_int32_t chr )
@@ -139,10 +141,10 @@ Find the first match of the utf8 codepoint chr in the utf8 string src.
 
 **Native result:** `utf8_nonnull utf8_pure utf8_int8_t *`.
 
-**Call shape:**
+**Call shape [`utf8chr`](../text.lm2#L10422):**
 
 ```lm2
-text\utf8\utf8chr(src := input_src; chr := input_chr)
+text\utf8\utf8chr(input_src input_chr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -155,10 +157,10 @@ Source: [utf8.h:142](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src1` | `const utf8_int8_t *` | Parameter of the source C declaration. |
-| `src2` | `const utf8_int8_t *` | Parameter of the source C declaration. |
+| `src1` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `src2` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure int utf8cmp ( const utf8_int8_t * src1 , const utf8_int8_t * src2 )
@@ -168,10 +170,10 @@ Return less than 0, 0, greater than 0 if src1 < src2, src1 == src2, src1 > src2 
 
 **Native result:** `utf8_nonnull utf8_pure int`.
 
-**Call shape:**
+**Call shape [`utf8cmp`](../text.lm2#L10216):**
 
 ```lm2
-text\utf8\utf8cmp(src1 := input_src1; src2 := input_src2)
+text\utf8\utf8cmp(input_src1 input_src2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -184,10 +186,10 @@ Source: [utf8.h:146](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const utf8_int8_t * utf8_restrict` | Parameter of the source C declaration. |
-| `out_codepoint` | `utf8_int32_t * utf8_restrict` | Parameter of the source C declaration. |
+| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_utf8_restrict_f6152d184c` | — |
+| `out_codepoint` | `c.lmx_text_paths_utf8_utf8_int32_t_utf8_restrict_fb09d07712` | — |
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_int8_t * utf8codepoint ( const utf8_int8_t * utf8_restrict str , utf8_int32_t * utf8_restrict out_codepoint )
@@ -197,10 +199,10 @@ Sets out_codepoint to the current utf8 codepoint in str, and returns the address
 
 **Native result:** `utf8_nonnull utf8_int8_t *`.
 
-**Call shape:**
+**Call shape [`utf8codepoint`](../text.lm2#L10513):**
 
 ```lm2
-text\utf8\utf8codepoint(str := input_str; out_codepoint := input_out_codepoint)
+text\utf8\utf8codepoint(input_str input_out_codepoint)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -213,9 +215,9 @@ Source: [utf8.h:257](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const utf8_int8_t *` | Parameter of the source C declaration. |
+| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
 
 ```c
 utf8_constexpr14 utf8_nonnull size_t utf8codepointcalcsize ( const utf8_int8_t * str )
@@ -225,10 +227,10 @@ Calculates the size of the next utf8 codepoint in str.
 
 **Native result:** `utf8_nonnull size_t`.
 
-**Call shape:**
+**Call shape [`utf8codepointcalcsize`](../text.lm2#L10276):**
 
 ```lm2
-text\utf8\utf8codepointcalcsize(str := input_str)
+text\utf8\utf8codepointcalcsize(input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -241,9 +243,9 @@ Source: [utf8.h:263](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `chr` | `utf8_int32_t` | Parameter of the source C declaration. |
+| `chr` | `c.utf8_int32_t` | — |
 
 ```c
 utf8_constexpr14 size_t utf8codepointsize ( utf8_int32_t chr )
@@ -253,10 +255,10 @@ Returns the size of the given codepoint in bytes.
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`utf8codepointsize`](../text.lm2#L10352):**
 
 ```lm2
-text\utf8\utf8codepointsize(chr := input_chr)
+text\utf8\utf8codepointsize(input_chr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -269,10 +271,10 @@ Source: [utf8.h:267](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src1` | `const utf8_int8_t *` | Parameter of the source C declaration. |
-| `src2` | `const utf8_int8_t *` | Parameter of the source C declaration. |
+| `src1` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `src2` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
 
 ```c
 utf8_constexpr14_impl int utf8coll ( const utf8_int8_t * src1 , const utf8_int8_t * src2 )
@@ -280,7 +282,7 @@ utf8_constexpr14_impl int utf8coll ( const utf8_int8_t * src1 , const utf8_int8_
 
 **Native result:** `utf8_constexpr14_impl int`.
 
-**Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+**Call form `utf8coll`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
 Source: [utf8.h:429](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L429)
 
@@ -292,10 +294,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dst` | `utf8_int8_t * utf8_restrict` | Parameter of the source C declaration. |
-| `src` | `const utf8_int8_t * utf8_restrict` | Parameter of the source C declaration. |
+| `dst` | `c.lmx_text_paths_utf8_utf8_int8_t_utf8_restrict_dd885451ca` | — |
+| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_utf8_restrict_f6152d184c` | — |
 
 ```c
 utf8_nonnull utf8_weak utf8_int8_t * utf8cpy ( utf8_int8_t * utf8_restrict dst , const utf8_int8_t * utf8_restrict src )
@@ -305,10 +307,10 @@ Copy the utf8 string src onto the memory allocated in dst.
 
 **Native result:** `utf8_nonnull utf8_weak utf8_int8_t *`.
 
-**Call shape:**
+**Call shape [`utf8cpy`](../text.lm2#L10567):**
 
 ```lm2
-text\utf8\utf8cpy(dst := input_dst; src := input_src)
+text\utf8\utf8cpy(input_dst input_src)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -321,10 +323,10 @@ Source: [utf8.h:151](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const utf8_int8_t *` | Parameter of the source C declaration. |
-| `reject` | `const utf8_int8_t *` | Parameter of the source C declaration. |
+| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `reject` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8cspn ( const utf8_int8_t * src , const utf8_int8_t * reject )
@@ -334,10 +336,10 @@ Number of utf8 codepoints in the utf8 string src that consists entirely of utf8 
 
 **Native result:** `utf8_nonnull utf8_pure size_t`.
 
-**Call shape:**
+**Call shape [`utf8cspn`](../text.lm2#L10242):**
 
 ```lm2
-text\utf8\utf8cspn(src := input_src; reject := input_reject)
+text\utf8\utf8cspn(input_src input_reject)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -350,9 +352,9 @@ Source: [utf8.h:155](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const utf8_int8_t *` | Parameter of the source C declaration. |
+| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
 
 ```c
 utf8_weak utf8_int8_t * utf8dup ( const utf8_int8_t * src )
@@ -362,10 +364,10 @@ Duplicate the utf8 string src by getting its size, malloc'ing a new buffer copyi
 
 **Native result:** `utf8_weak utf8_int8_t *`.
 
-**Call shape:**
+**Call shape [`utf8dup`](../text.lm2#L10253):**
 
 ```lm2
-text\utf8\utf8dup(src := input_src)
+text\utf8\utf8dup(input_src)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -378,11 +380,11 @@ Source: [utf8.h:160](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const utf8_int8_t *` | Parameter of the source C declaration. |
-| `alloc_func_ptr` | `utf8_int8_t * ( * ) ( utf8_int8_t * , size_t )` | Parameter of the source C declaration. |
-| `user_data` | `utf8_int8_t *` | Parameter of the source C declaration. |
+| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `alloc_func_ptr` | `c.lmx_text_paths_utf8_utf8_int8_t_utf8_int8_t_size_t_ecb2704dbb` | — |
+| `user_data` | `@c.utf8_int8_t` | — |
 
 ```c
 utf8_weak utf8_int8_t * utf8dup_ex ( const utf8_int8_t * src , utf8_int8_t * ( * alloc_func_ptr ) ( utf8_int8_t * , size_t ) , utf8_int8_t * user_data )
@@ -392,10 +394,10 @@ Duplicate the utf8 string src by getting its size, calling alloc_func_ptr to cop
 
 **Native result:** `utf8_weak utf8_int8_t *`.
 
-**Call shape:**
+**Call shape [`utf8dup_ex`](../text.lm2#L10384):**
 
 ```lm2
-text\utf8\utf8dup_ex(src := input_src; alloc_func_ptr := input_alloc_func_ptr; user_data := input_user_data)
+text\utf8\utf8dup_ex(input_src input_alloc_func_ptr input_user_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -408,9 +410,9 @@ Source: [utf8.h:301](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const utf8_int8_t *` | Parameter of the source C declaration. |
+| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
 
 ```c
 utf8_constexpr14_impl utf8_int8_t * utf8fry ( const utf8_int8_t * str )
@@ -418,7 +420,7 @@ utf8_constexpr14_impl utf8_int8_t * utf8fry ( const utf8_int8_t * str )
 
 **Native result:** `utf8_constexpr14_impl utf8_int8_t *`.
 
-**Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+**Call form `utf8fry`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
 Source: [utf8.h:540](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L540)
 
@@ -430,9 +432,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `chr` | `utf8_int32_t` | Parameter of the source C declaration. |
+| `chr` | `c.utf8_int32_t` | — |
 
 ```c
 utf8_constexpr14 int utf8islower ( utf8_int32_t chr )
@@ -442,10 +444,10 @@ Returns 1 if the given character is lowercase, or 0 if it is not.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`utf8islower`](../text.lm2#L10336):**
 
 ```lm2
-text\utf8\utf8islower(chr := input_chr)
+text\utf8\utf8islower(input_chr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -458,9 +460,9 @@ Source: [utf8.h:277](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `chr` | `utf8_int32_t` | Parameter of the source C declaration. |
+| `chr` | `c.utf8_int32_t` | — |
 
 ```c
 utf8_constexpr14 int utf8isupper ( utf8_int32_t chr )
@@ -470,10 +472,10 @@ Returns 1 if the given character is uppercase, or 0 if it is not.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`utf8isupper`](../text.lm2#L10342):**
 
 ```lm2
-text\utf8\utf8isupper(chr := input_chr)
+text\utf8\utf8isupper(input_chr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -486,9 +488,9 @@ Source: [utf8.h:280](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const utf8_int8_t *` | Parameter of the source C declaration. |
+| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8len ( const utf8_int8_t * str )
@@ -498,10 +500,10 @@ Number of utf8 codepoints in the utf8 string str, excluding the null terminating
 
 **Native result:** `utf8_nonnull utf8_pure size_t`.
 
-**Call shape:**
+**Call shape [`utf8len`](../text.lm2#L10286):**
 
 ```lm2
-text\utf8\utf8len(str := input_str)
+text\utf8\utf8len(input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -514,9 +516,9 @@ Source: [utf8.h:164](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `utf8_int8_t * utf8_restrict` | Parameter of the source C declaration. |
+| `str` | `c.lmx_text_paths_utf8_utf8_int8_t_utf8_restrict_dd885451ca` | — |
 
 ```c
 utf8_nonnull utf8_weak void utf8lwr ( utf8_int8_t * utf8_restrict str )
@@ -526,10 +528,10 @@ Transform the given string into all lowercase codepoints.
 
 **Native result:** `utf8_nonnull utf8_weak void`.
 
-**Call shape:**
+**Call shape [`utf8lwr`](../text.lm2#L10319):**
 
 ```lm2
-text\utf8\utf8lwr(str := input_str)
+text\utf8\utf8lwr(input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -542,9 +544,9 @@ Source: [utf8.h:283](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cp` | `utf8_int32_t` | Parameter of the source C declaration. |
+| `cp` | `c.utf8_int32_t` | — |
 
 ```c
 utf8_constexpr14 utf8_int32_t utf8lwrcodepoint ( utf8_int32_t cp )
@@ -554,10 +556,10 @@ Make a codepoint lower case if possible.
 
 **Native result:** `utf8_int32_t`.
 
-**Call shape:**
+**Call shape [`utf8lwrcodepoint`](../text.lm2#L10362):**
 
 ```lm2
-text\utf8\utf8lwrcodepoint(cp := input_cp)
+text\utf8\utf8lwrcodepoint(input_cp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -570,10 +572,10 @@ Source: [utf8.h:289](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `utf8_int8_t *` | Parameter of the source C declaration. |
-| `replacement` | `const utf8_int32_t` | Parameter of the source C declaration. |
+| `str` | `@c.utf8_int8_t` | — |
+| `replacement` | `c.lmx_text_paths_utf8_readonly_utf8_int32_t_be9c6dec25` | — |
 
 ```c
 utf8_nonnull utf8_weak int utf8makevalid ( utf8_int8_t * str , const utf8_int32_t replacement )
@@ -583,10 +585,10 @@ Given a null-terminated string, makes the string valid by replacing invalid code
 
 **Native result:** `utf8_nonnull utf8_weak int`.
 
-**Call shape:**
+**Call shape [`utf8makevalid`](../text.lm2#L10581):**
 
 ```lm2
-text\utf8\utf8makevalid(str := input_str; replacement := input_replacement)
+text\utf8\utf8makevalid(input_str input_replacement)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -599,11 +601,11 @@ Source: [utf8.h:252](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src1` | `const utf8_int8_t *` | Parameter of the source C declaration. |
-| `src2` | `const utf8_int8_t *` | Parameter of the source C declaration. |
-| `n` | `size_t` | Parameter of the source C declaration. |
+| `src1` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `src2` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `n` | `size_t` | — |
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure int utf8ncasecmp ( const utf8_int8_t * src1 , const utf8_int8_t * src2 , size_t n )
@@ -613,10 +615,10 @@ Return less than 0, 0, greater than 0 if src1 < src2, src1 == src2, src1 > src2 
 
 **Native result:** `utf8_nonnull utf8_pure int`.
 
-**Call shape:**
+**Call shape [`utf8ncasecmp`](../text.lm2#L10400):**
 
 ```lm2
-text\utf8\utf8ncasecmp(src1 := input_src1; src2 := input_src2; n := input_n)
+text\utf8\utf8ncasecmp(input_src1 input_src2 input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -629,11 +631,11 @@ Source: [utf8.h:172](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dst` | `utf8_int8_t * utf8_restrict` | Parameter of the source C declaration. |
-| `src` | `const utf8_int8_t * utf8_restrict` | Parameter of the source C declaration. |
-| `n` | `size_t` | Parameter of the source C declaration. |
+| `dst` | `c.lmx_text_paths_utf8_utf8_int8_t_utf8_restrict_dd885451ca` | — |
+| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_utf8_restrict_f6152d184c` | — |
+| `n` | `size_t` | — |
 
 ```c
 utf8_nonnull utf8_weak utf8_int8_t * utf8ncat ( utf8_int8_t * utf8_restrict dst , const utf8_int8_t * utf8_restrict src , size_t n )
@@ -643,10 +645,10 @@ Append the utf8 string src onto the utf8 string dst, writing at most n+1 bytes. 
 
 **Native result:** `utf8_nonnull utf8_weak utf8_int8_t *`.
 
-**Call shape:**
+**Call shape [`utf8ncat`](../text.lm2#L10537):**
 
 ```lm2
-text\utf8\utf8ncat(dst := input_dst; src := input_src; n := input_n)
+text\utf8\utf8ncat(input_dst input_src input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -659,11 +661,11 @@ Source: [utf8.h:178](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src1` | `const utf8_int8_t *` | Parameter of the source C declaration. |
-| `src2` | `const utf8_int8_t *` | Parameter of the source C declaration. |
-| `n` | `size_t` | Parameter of the source C declaration. |
+| `src1` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `src2` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `n` | `size_t` | — |
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure int utf8ncmp ( const utf8_int8_t * src1 , const utf8_int8_t * src2 , size_t n )
@@ -673,10 +675,10 @@ Return less than 0, 0, greater than 0 if src1 < src2, src1 == src2, src1 > src2 
 
 **Native result:** `utf8_nonnull utf8_pure int`.
 
-**Call shape:**
+**Call shape [`utf8ncmp`](../text.lm2#L10409):**
 
 ```lm2
-text\utf8\utf8ncmp(src1 := input_src1; src2 := input_src2; n := input_n)
+text\utf8\utf8ncmp(input_src1 input_src2 input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -689,11 +691,11 @@ Source: [utf8.h:185](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dst` | `utf8_int8_t * utf8_restrict` | Parameter of the source C declaration. |
-| `src` | `const utf8_int8_t * utf8_restrict` | Parameter of the source C declaration. |
-| `n` | `size_t` | Parameter of the source C declaration. |
+| `dst` | `c.lmx_text_paths_utf8_utf8_int8_t_utf8_restrict_dd885451ca` | — |
+| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_utf8_restrict_f6152d184c` | — |
+| `n` | `size_t` | — |
 
 ```c
 utf8_nonnull utf8_weak utf8_int8_t * utf8ncpy ( utf8_int8_t * utf8_restrict dst , const utf8_int8_t * utf8_restrict src , size_t n )
@@ -703,10 +705,10 @@ Copy the utf8 string src onto the memory allocated in dst. Copies at most n byte
 
 **Native result:** `utf8_nonnull utf8_weak utf8_int8_t *`.
 
-**Call shape:**
+**Call shape [`utf8ncpy`](../text.lm2#L10547):**
 
 ```lm2
-text\utf8\utf8ncpy(dst := input_dst; src := input_src; n := input_n)
+text\utf8\utf8ncpy(input_dst input_src input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -719,10 +721,10 @@ Source: [utf8.h:191](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const utf8_int8_t *` | Parameter of the source C declaration. |
-| `n` | `size_t` | Parameter of the source C declaration. |
+| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `n` | `size_t` | — |
 
 ```c
 utf8_weak utf8_int8_t * utf8ndup ( const utf8_int8_t * src , size_t n )
@@ -734,10 +736,10 @@ Returns a new string if successful, 0 otherwise
 
 **Native result:** `utf8_weak utf8_int8_t *`.
 
-**Call shape:**
+**Call shape [`utf8ndup`](../text.lm2#L10449):**
 
 ```lm2
-text\utf8\utf8ndup(src := input_src; n := input_n)
+text\utf8\utf8ndup(input_src input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -750,12 +752,12 @@ Source: [utf8.h:201](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const utf8_int8_t *` | Parameter of the source C declaration. |
-| `n` | `size_t` | Parameter of the source C declaration. |
-| `alloc_func_ptr` | `utf8_int8_t * ( * ) ( utf8_int8_t * , size_t )` | Parameter of the source C declaration. |
-| `user_data` | `utf8_int8_t *` | Parameter of the source C declaration. |
+| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `n` | `size_t` | — |
+| `alloc_func_ptr` | `c.lmx_text_paths_utf8_utf8_int8_t_utf8_int8_t_size_t_ecb2704dbb` | — |
+| `user_data` | `@c.utf8_int8_t` | — |
 
 ```c
 utf8_weak utf8_int8_t * utf8ndup_ex ( const utf8_int8_t * src , size_t n , utf8_int8_t * ( * alloc_func_ptr ) ( utf8_int8_t * , size_t ) , utf8_int8_t * user_data )
@@ -767,10 +769,10 @@ Returns a new string if successful, 0 otherwise.
 
 **Native result:** `utf8_weak utf8_int8_t *`.
 
-**Call shape:**
+**Call shape [`utf8ndup_ex`](../text.lm2#L10499):**
 
 ```lm2
-text\utf8\utf8ndup_ex(src := input_src; n := input_n; alloc_func_ptr := input_alloc_func_ptr; user_data := input_user_data)
+text\utf8\utf8ndup_ex(input_src input_n input_alloc_func_ptr input_user_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -783,10 +785,10 @@ Source: [utf8.h:309](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const utf8_int8_t *` | Parameter of the source C declaration. |
-| `n` | `size_t` | Parameter of the source C declaration. |
+| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `n` | `size_t` | — |
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8nlen ( const utf8_int8_t * str , size_t n )
@@ -796,10 +798,10 @@ Similar to utf8len, except that only at most n bytes of src are looked.
 
 **Native result:** `utf8_nonnull utf8_pure size_t`.
 
-**Call shape:**
+**Call shape [`utf8nlen`](../text.lm2#L10461):**
 
 ```lm2
-text\utf8\utf8nlen(str := input_str; n := input_n)
+text\utf8\utf8nlen(input_str input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -812,10 +814,10 @@ Source: [utf8.h:168](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const utf8_int8_t *` | Parameter of the source C declaration. |
-| `n` | `size_t` | Parameter of the source C declaration. |
+| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `n` | `size_t` | — |
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8nsize_lazy ( const utf8_int8_t * str , size_t n )
@@ -825,10 +827,10 @@ Similar to utf8size, except that only at most n bytes of src are looked and the 
 
 **Native result:** `utf8_nonnull utf8_pure size_t`.
 
-**Call shape:**
+**Call shape [`utf8nsize_lazy`](../text.lm2#L10469):**
 
 ```lm2
-text\utf8\utf8nsize_lazy(str := input_str; n := input_n)
+text\utf8\utf8nsize_lazy(input_str input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -841,10 +843,10 @@ Source: [utf8.h:224](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const utf8_int8_t *` | Parameter of the source C declaration. |
-| `n` | `size_t` | Parameter of the source C declaration. |
+| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `n` | `size_t` | — |
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8nvalid ( const utf8_int8_t * str , size_t n )
@@ -854,10 +856,10 @@ Similar to utf8valid, except that only at most n bytes of src are looked.
 
 **Native result:** `utf8_nonnull utf8_pure utf8_int8_t *`.
 
-**Call shape:**
+**Call shape [`utf8nvalid`](../text.lm2#L10481):**
 
 ```lm2
-text\utf8\utf8nvalid(str := input_str; n := input_n)
+text\utf8\utf8nvalid(input_str input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -870,10 +872,10 @@ Source: [utf8.h:248](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const utf8_int8_t *` | Parameter of the source C declaration. |
-| `accept` | `const utf8_int8_t *` | Parameter of the source C declaration. |
+| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `accept` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8pbrk ( const utf8_int8_t * str , const utf8_int8_t * accept )
@@ -883,10 +885,10 @@ Locates the first occurrence in the utf8 string str of any byte in the utf8 stri
 
 **Native result:** `utf8_nonnull utf8_pure utf8_int8_t *`.
 
-**Call shape:**
+**Call shape [`utf8pbrk`](../text.lm2#L10266):**
 
 ```lm2
-text\utf8\utf8pbrk(str := input_str; accept := input_accept)
+text\utf8\utf8pbrk(input_str input_accept)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -899,10 +901,10 @@ Source: [utf8.h:207](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const utf8_int8_t *` | Parameter of the source C declaration. |
-| `chr` | `int` | Parameter of the source C declaration. |
+| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `chr` | `int` | — |
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8rchr ( const utf8_int8_t * src , int chr )
@@ -912,10 +914,10 @@ Find the last match of the utf8 codepoint chr in the utf8 string src.
 
 **Native result:** `utf8_nonnull utf8_pure utf8_int8_t *`.
 
-**Call shape:**
+**Call shape [`utf8rchr`](../text.lm2#L10435):**
 
 ```lm2
-text\utf8\utf8rchr(src := input_src; chr := input_chr)
+text\utf8\utf8rchr(input_src input_chr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -928,10 +930,10 @@ Source: [utf8.h:212](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const utf8_int8_t * utf8_restrict` | Parameter of the source C declaration. |
-| `out_codepoint` | `utf8_int32_t * utf8_restrict` | Parameter of the source C declaration. |
+| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_utf8_restrict_f6152d184c` | — |
+| `out_codepoint` | `c.lmx_text_paths_utf8_utf8_int32_t_utf8_restrict_fb09d07712` | — |
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_int8_t * utf8rcodepoint ( const utf8_int8_t * utf8_restrict str , utf8_int32_t * utf8_restrict out_codepoint )
@@ -941,10 +943,10 @@ Sets out_codepoint to the current utf8 codepoint in str, and returns the address
 
 **Native result:** `utf8_nonnull utf8_int8_t *`.
 
-**Call shape:**
+**Call shape [`utf8rcodepoint`](../text.lm2#L10521):**
 
 ```lm2
-text\utf8\utf8rcodepoint(str := input_str; out_codepoint := input_out_codepoint)
+text\utf8\utf8rcodepoint(input_str input_out_codepoint)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -957,9 +959,9 @@ Source: [utf8.h:295](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const utf8_int8_t *` | Parameter of the source C declaration. |
+| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8size ( const utf8_int8_t * str )
@@ -969,10 +971,10 @@ Number of bytes in the utf8 string str, including the null terminating byte.
 
 **Native result:** `utf8_nonnull utf8_pure size_t`.
 
-**Call shape:**
+**Call shape [`utf8size`](../text.lm2#L10292):**
 
 ```lm2
-text\utf8\utf8size(str := input_str)
+text\utf8\utf8size(input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -985,9 +987,9 @@ Source: [utf8.h:216](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const utf8_int8_t *` | Parameter of the source C declaration. |
+| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8size_lazy ( const utf8_int8_t * str )
@@ -997,10 +999,10 @@ Similar to utf8size, except that the null terminating byte is excluded.
 
 **Native result:** `utf8_nonnull utf8_pure size_t`.
 
-**Call shape:**
+**Call shape [`utf8size_lazy`](../text.lm2#L10298):**
 
 ```lm2
-text\utf8\utf8size_lazy(str := input_str)
+text\utf8\utf8size_lazy(input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1013,10 +1015,10 @@ Source: [utf8.h:220](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const utf8_int8_t *` | Parameter of the source C declaration. |
-| `accept` | `const utf8_int8_t *` | Parameter of the source C declaration. |
+| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `accept` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8spn ( const utf8_int8_t * src , const utf8_int8_t * accept )
@@ -1026,10 +1028,10 @@ Number of utf8 codepoints in the utf8 string src that consists entirely of utf8 
 
 **Native result:** `utf8_nonnull utf8_pure size_t`.
 
-**Call shape:**
+**Call shape [`utf8spn`](../text.lm2#L10229):**
 
 ```lm2
-text\utf8\utf8spn(src := input_src; accept := input_accept)
+text\utf8\utf8spn(input_src input_accept)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1042,10 +1044,10 @@ Source: [utf8.h:229](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `haystack` | `const utf8_int8_t *` | Parameter of the source C declaration. |
-| `needle` | `const utf8_int8_t *` | Parameter of the source C declaration. |
+| `haystack` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `needle` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8str ( const utf8_int8_t * haystack , const utf8_int8_t * needle )
@@ -1055,10 +1057,10 @@ The position of the utf8 string needle in the utf8 string haystack.
 
 **Native result:** `utf8_nonnull utf8_pure utf8_int8_t *`.
 
-**Call shape:**
+**Call shape [`utf8str`](../text.lm2#L10197):**
 
 ```lm2
-text\utf8\utf8str(haystack := input_haystack; needle := input_needle)
+text\utf8\utf8str(input_haystack input_needle)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1071,9 +1073,9 @@ Source: [utf8.h:234](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `utf8_int8_t * utf8_restrict` | Parameter of the source C declaration. |
+| `str` | `c.lmx_text_paths_utf8_utf8_int8_t_utf8_restrict_dd885451ca` | — |
 
 ```c
 utf8_nonnull utf8_weak void utf8upr ( utf8_int8_t * utf8_restrict str )
@@ -1083,10 +1085,10 @@ Transform the given string into all uppercase codepoints.
 
 **Native result:** `utf8_nonnull utf8_weak void`.
 
-**Call shape:**
+**Call shape [`utf8upr`](../text.lm2#L10325):**
 
 ```lm2
-text\utf8\utf8upr(str := input_str)
+text\utf8\utf8upr(input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1099,9 +1101,9 @@ Source: [utf8.h:286](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cp` | `utf8_int32_t` | Parameter of the source C declaration. |
+| `cp` | `c.utf8_int32_t` | — |
 
 ```c
 utf8_constexpr14 utf8_int32_t utf8uprcodepoint ( utf8_int32_t cp )
@@ -1111,10 +1113,10 @@ Make a codepoint upper case if possible.
 
 **Native result:** `utf8_int32_t`.
 
-**Call shape:**
+**Call shape [`utf8uprcodepoint`](../text.lm2#L10368):**
 
 ```lm2
-text\utf8\utf8uprcodepoint(cp := input_cp)
+text\utf8\utf8uprcodepoint(input_cp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1127,9 +1129,9 @@ Source: [utf8.h:292](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const utf8_int8_t *` | Parameter of the source C declaration. |
+| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8valid ( const utf8_int8_t * str )
@@ -1139,10 +1141,10 @@ Return 0 on success, or the position of the invalid utf8 codepoint on failure.
 
 **Native result:** `utf8_nonnull utf8_pure utf8_int8_t *`.
 
-**Call shape:**
+**Call shape [`utf8valid`](../text.lm2#L10308):**
 
 ```lm2
-text\utf8\utf8valid(str := input_str)
+text\utf8\utf8valid(input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

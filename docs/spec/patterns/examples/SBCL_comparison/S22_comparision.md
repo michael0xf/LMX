@@ -90,11 +90,11 @@ Work:
     return: int
     use:
         throws: ResourceFailure
-        Event\run(1; mode = 2)
+        Event\run(1, mode = 2)
         @: resource @Resource
         finally:
-            Event\run(3; mode = 3 || mode = 4)
-        Event\run(2; mode = 1 || mode = 4)
+            Event\run(3, mode = 3 || mode = 4)
+        Event\run(2, mode = 1 || mode = 4)
         return: resource\value + resource\width
 
 Example:
@@ -136,7 +136,7 @@ Acquire:
     return: @
     open:
         throws: copy(@Event\run\throws)
-        Event\run(1; mode = 2)
+        Event\run(1, mode = 2)
         return: Resource
 
 Action:
@@ -145,7 +145,7 @@ Action:
     return: int
     use:
         throws: copy(@Event\run\throws)
-        Event\run(2; mode = 1 || mode = 4)
+        Event\run(2, mode = 1 || mode = 4)
         return: resource\value + resource\width
 
 Release:
@@ -153,7 +153,7 @@ Release:
     @: resource
     close:
         throws: copy(@Event\run\throws)
-        Event\run(3; mode = 3 || mode = 4)
+        Event\run(3, mode = 3 || mode = 4)
 
 Example:
     int: mode
@@ -161,7 +161,7 @@ Example:
     run:
         throws: copy(@bracket\throws) copy(@partial\throws)
         Event\events := 0
-        int: result \bracket(partial(@Acquire\open; (mode)); partial(@Release\close; (mode)); partial(@Action\use; (mode)))
+        int: result \bracket(partial(@Acquire\open, (mode)), partial(@Release\close, (mode)), partial(@Action\use, (mode)))
         return: (result; Event\events)
         catch:
             @: outcome

@@ -229,6 +229,7 @@ function actuals(tokens) {
     return [];
   }
   const segments = splitTopLevel(tokens);
+  const hasSemicolon = segments.length > 1;
   if (segments[segments.length - 1].length === 0) {
     segments.pop();
   }
@@ -237,21 +238,16 @@ function actuals(tokens) {
   }
   const arguments_ = [];
   for (const segment of segments) {
-    if (segment.length >= 2 && segment[0].kind === "name" && segment[1].text === ":=") {
-      if (splitTopLevel(segment.slice(2), new Set([","])).length > 1) {
-        throw new LMXParseError("comma does not close a named actual; use ';' between actuals", segment[1]);
-      }
-      const value = parseExpression(segment.slice(2));
-      arguments_.push(new Expr("named", segment[0].text, [value], segment[0]));
-    } else {
-      const fields = sequence(segment);
-      if (segments.length > 1 && fields.length !== 1) {
-        throw new LMXParseError("a multi-field semicolon actual segment is outside the bootstrap subset", segment[0]);
-      }
-      if (fields.some((item) => item.kind === "binary" && item.value === ":=")) {
-        throw new LMXParseError("a named actual needs its own ';'-terminated field", segment[0]);
-      }
-      for (const field of fields) {
+    const fields = sequence(segment);
+    // Assignment is an Expression. Semicolons retain Structure boundaries;
+    // only single-field segments can unwrap in this bootstrap subset.
+    if (hasSemicolon && fields.length !== 1) {
+      throw new LMXParseError("a multi-field semicolon actual segment is outside the bootstrap subset", segment[0]);
+    }
+    for (const field of fields) {
+      if (field.kind === "binary" && field.value === ":=" && field.args[0].kind === "name") {
+        arguments_.push(new Expr("named", field.args[0].value, [field.args[1]], field.args[0].token));
+      } else {
         arguments_.push(field);
       }
     }

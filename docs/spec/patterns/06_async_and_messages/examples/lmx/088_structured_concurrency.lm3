@@ -19,4 +19,4 @@ ScopeMessage:
             node\total += value
         node\remaining -= 1
         if: node\remaining = 0
-            result\finish(1 - node\failed; node\total)
+            result\finish(1 - node\failed, node\total)

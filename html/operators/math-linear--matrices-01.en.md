@@ -36,10 +36,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Copy mat2 (mat) to mat2 (dest).
 
-  **Call shape:**
+  **Call shape [`glm_mat2_copy`](../../docs/core_catalog/bindings/math.lm2#L10282):**
 
   ```lm2
-  math\linear\cglm\mat2_copy(mat := input_mat; dest := input_dest)
+  math\linear\cglm\mat2_copy(input_mat input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -54,10 +54,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Result:** [out] mat2 determinant (float)
 
-  **Call shape:**
+  **Call shape [`glm_mat2_det`](../../docs/core_catalog/bindings/math.lm2#L10210):**
 
   ```lm2
-  math\linear\cglm\mat2_det(m := input_m)
+  math\linear\cglm\mat2_det(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -81,6 +81,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`glm_mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L10241):**
+
+  ```lm2
+  math\linear\cglm\mat2_identity(input_m)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [mat2.h:86](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat2.h#L86) · [mat2.h:104](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat2.h#L104)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9c3f3e38929f839a).
@@ -89,10 +97,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Given an array of mat2’s (mats) make each matrix an identity matrix.
 
-  **Call shape:**
+  **Call shape [`glm_mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17943):**
 
   ```lm2
-  math\linear\cglm\mat2_identity_array(mats := input_mats; count := input_count)
+  math\linear\cglm\mat2_identity_array(input_mats input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -105,10 +113,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Inverse mat2 (mat) and store in mat2 (dest).
 
-  **Call shape:**
+  **Call shape [`glm_mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L10289):**
 
   ```lm2
-  math\linear\cglm\mat2_inv(mat := input_mat; dest := input_dest)
+  math\linear\cglm\mat2_inv(input_mat input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -121,10 +129,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Create mat2 (dest) from pointer (src).
 
-  **Call shape:**
+  **Call shape [`glm_mat2_make`](../../docs/core_catalog/bindings/math.lm2#L18063):**
 
   ```lm2
-  math\linear\cglm\mat2_make(src := input_src; dest := input_dest)
+  math\linear\cglm\mat2_make(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -146,6 +154,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`glm_mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L10189):**
+
+  ```lm2
+  math\linear\cglm\mat2_mul(input_m1 input_m2 input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [mat2.h:138](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat2.h#L138) · [mat2.h:154](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat2.h#L154)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4a8802fe7ec36935).
@@ -154,10 +170,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Multiply mat2 (m) by vec2 (v) and store in vec2 (dest).
 
-  **Call shape:**
+  **Call shape [`glm_mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L19127):**
 
   ```lm2
-  math\linear\cglm\mat2_mulv(m := input_m; v := input_v; dest := input_dest)
+  math\linear\cglm\mat2_mulv(input_m input_v input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -168,10 +184,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\mat2_print`](../../docs/core_catalog/bindings/math.lm2#L19106)
 
-  **Call shape:**
+  **Call shape [`glm_mat2_print`](../../docs/core_catalog/bindings/math.lm2#L19106):**
 
   ```lm2
-  math\linear\cglm\mat2_print(matrix := input_matrix; ostream := input_ostream)
+  math\linear\cglm\mat2_print(input_matrix input_ostream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -186,10 +202,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Result:** [out] Scalar value (float, 1x1)
 
-  **Call shape:**
+  **Call shape [`glm_mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L22990):**
 
   ```lm2
-  math\linear\cglm\mat2_rmc(r := input_r; m := input_m; c := input_c)
+  math\linear\cglm\mat2_rmc(input_r input_m input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -202,10 +218,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Multiply mat2 (m) by scalar constant (s).
 
-  **Call shape:**
+  **Call shape [`glm_mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L19145):**
 
   ```lm2
-  math\linear\cglm\mat2_scale(m := input_m; s := input_s)
+  math\linear\cglm\mat2_scale(input_m input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -218,10 +234,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Swap two columns in mat2 (mat) and store in same matrix.
 
-  **Call shape:**
+  **Call shape [`glm_mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L19166):**
 
   ```lm2
-  math\linear\cglm\mat2_swap_col(mat := input_mat; col1 := input_col1; col2 := input_col2)
+  math\linear\cglm\mat2_swap_col(input_mat input_col1 input_col2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -234,10 +250,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Swap two rows in mat2 (mat) and store in same matrix.
 
-  **Call shape:**
+  **Call shape [`glm_mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L19186):**
 
   ```lm2
-  math\linear\cglm\mat2_swap_row(mat := input_mat; row1 := input_row1; row2 := input_row2)
+  math\linear\cglm\mat2_swap_row(input_mat input_row1 input_row2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -252,10 +268,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Result:** [out] mat2 trace (float)
 
-  **Call shape:**
+  **Call shape [`glm_mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L10217):**
 
   ```lm2
-  math\linear\cglm\mat2_trace(m := input_m)
+  math\linear\cglm\mat2_trace(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -268,10 +284,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Transpose mat2 (m) and store result in the same matrix.
 
-  **Call shape:**
+  **Call shape [`glm_mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L10247):**
 
   ```lm2
-  math\linear\cglm\mat2_transpose(m := input_m)
+  math\linear\cglm\mat2_transpose(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -284,10 +300,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Transpose mat2 (mat) and store in mat2 (dest).
 
-  **Call shape:**
+  **Call shape [`glm_mat2_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L10296):**
 
   ```lm2
-  math\linear\cglm\mat2_transpose_to(mat := input_mat; dest := input_dest)
+  math\linear\cglm\mat2_transpose_to(input_mat input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -300,10 +316,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Zero out the mat2 (m).
 
-  **Call shape:**
+  **Call shape [`glm_mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L10253):**
 
   ```lm2
-  math\linear\cglm\mat2_zero(m := input_m)
+  math\linear\cglm\mat2_zero(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -314,225 +330,225 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glmc_mat2_copy`](../../docs/core_catalog/bindings/math.lm2#L10263)
 
-  **Call shape:**
+  **Call shape [`glmc_mat2_copy`](../../docs/core_catalog/bindings/math.lm2#L10263):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_copy(mat := input_mat; dest := input_dest)
+  math\linear\cglm\glmc_mat2_copy(input_mat input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L22)
+  Source: [mat2.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L22) · [mat2.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2.c#L19)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b7bd561aa40736ac).
 
 - [`math\linear\glmc_mat2_det`](../../docs/core_catalog/bindings/math.lm2#L10198)
 
-  **Call shape:**
+  **Call shape [`glmc_mat2_det`](../../docs/core_catalog/bindings/math.lm2#L10198):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_det(m := input_m)
+  math\linear\cglm\glmc_mat2_det(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2.h:74](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L74)
+  Source: [mat2.h:74](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L74) · [mat2.c:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2.c#L91)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_af4afefffc387157).
 
 - [`math\linear\glmc_mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L10225)
 
-  **Call shape:**
+  **Call shape [`glmc_mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L10225):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_identity(m := input_m)
+  math\linear\cglm\glmc_mat2_identity(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L26)
+  Source: [mat2.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L26) · [mat2.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2.c#L25)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_adeac3dd48300e22).
 
 - [`math\linear\glmc_mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17936)
 
-  **Call shape:**
+  **Call shape [`glmc_mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17936):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_identity_array(mats := input_mats; count := input_count)
+  math\linear\cglm\glmc_mat2_identity_array(input_mats input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L30)
+  Source: [mat2.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L30) · [mat2.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2.c#L31)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_83f9238c645af402).
 
 - [`math\linear\glmc_mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L10269)
 
-  **Call shape:**
+  **Call shape [`glmc_mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L10269):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_inv(mat := input_mat; dest := input_dest)
+  math\linear\cglm\glmc_mat2_inv(input_mat input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2.h:58](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L58)
+  Source: [mat2.h:58](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L58) · [mat2.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2.c#L73)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_874ac504dc20b2d7).
 
 - [`math\linear\glmc_mat2_make`](../../docs/core_catalog/bindings/math.lm2#L18056)
 
-  **Call shape:**
+  **Call shape [`glmc_mat2_make`](../../docs/core_catalog/bindings/math.lm2#L18056):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_make(src := input_src; dest := input_dest)
+  math\linear\cglm\glmc_mat2_make(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L18)
+  Source: [mat2.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L18) · [mat2.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2.c#L13)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a3a5e692150c5595).
 
 - [`math\linear\glmc_mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L10181)
 
-  **Call shape:**
+  **Call shape [`glmc_mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L10181):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_mul(m1 := input_m1; m2 := input_m2; dest := input_dest)
+  math\linear\cglm\glmc_mat2_mul(input_m1 input_m2 input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L38)
+  Source: [mat2.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L38) · [mat2.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2.c#L43)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_438a6c54540ced63).
 
 - [`math\linear\glmc_mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L19119)
 
-  **Call shape:**
+  **Call shape [`glmc_mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L19119):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_mulv(m := input_m; v := input_v; dest := input_dest)
+  math\linear\cglm\glmc_mat2_mulv(input_m input_v input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2.h:42](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L42)
+  Source: [mat2.h:42](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L42) · [mat2.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2.c#L49)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_93990afef9a656a3).
 
 - [`math\linear\glmc_mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L22981)
 
-  **Call shape:**
+  **Call shape [`glmc_mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L22981):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_rmc(r := input_r; m := input_m; c := input_c)
+  math\linear\cglm\glmc_mat2_rmc(input_r input_m input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2.h:78](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L78)
+  Source: [mat2.h:78](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L78) · [mat2.c:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2.c#L103)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9be60d9dea4dafb3).
 
 - [`math\linear\glmc_mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L19138)
 
-  **Call shape:**
+  **Call shape [`glmc_mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L19138):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_scale(m := input_m; s := input_s)
+  math\linear\cglm\glmc_mat2_scale(input_m input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2.h:54](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L54)
+  Source: [mat2.h:54](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L54) · [mat2.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2.c#L67)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0eaec5229288133e).
 
 - [`math\linear\glmc_mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L19158)
 
-  **Call shape:**
+  **Call shape [`glmc_mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L19158):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_swap_col(mat := input_mat; col1 := input_col1; col2 := input_col2)
+  math\linear\cglm\glmc_mat2_swap_col(input_mat input_col1 input_col2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2.h:62](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L62)
+  Source: [mat2.h:62](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L62) · [mat2.c:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2.c#L79)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_36b586c2af6f5616).
 
 - [`math\linear\glmc_mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L19178)
 
-  **Call shape:**
+  **Call shape [`glmc_mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L19178):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_swap_row(mat := input_mat; row1 := input_row1; row2 := input_row2)
+  math\linear\cglm\glmc_mat2_swap_row(input_mat input_row1 input_row2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2.h:66](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L66)
+  Source: [mat2.h:66](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L66) · [mat2.c:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2.c#L85)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a52d6324415fd947).
 
 - [`math\linear\glmc_mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L10203)
 
-  **Call shape:**
+  **Call shape [`glmc_mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L10203):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_trace(m := input_m)
+  math\linear\cglm\glmc_mat2_trace(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2.h:70](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L70)
+  Source: [mat2.h:70](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L70) · [mat2.c:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2.c#L97)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9aefa6e6f419d2bf).
 
 - [`math\linear\glmc_mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L10230)
 
-  **Call shape:**
+  **Call shape [`glmc_mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L10230):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_transpose(m := input_m)
+  math\linear\cglm\glmc_mat2_transpose(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2.h:50](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L50)
+  Source: [mat2.h:50](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L50) · [mat2.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2.c#L61)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0494805f5214cfd3).
 
 - [`math\linear\glmc_mat2_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L10275)
 
-  **Call shape:**
+  **Call shape [`glmc_mat2_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L10275):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_transpose_to(mat := input_mat; dest := input_dest)
+  math\linear\cglm\glmc_mat2_transpose_to(input_mat input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2.h:46](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L46)
+  Source: [mat2.h:46](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L46) · [mat2.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2.c#L55)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8d1a203f86ec8e9d).
 
 - [`math\linear\glmc_mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L10235)
 
-  **Call shape:**
+  **Call shape [`glmc_mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L10235):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_zero(m := input_m)
+  math\linear\cglm\glmc_mat2_zero(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L34)
+  Source: [mat2.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L34) · [mat2.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2.c#L37)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_25fefc31a227158f).
 
@@ -542,10 +558,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Result:** [out] r   constructed mat2s from raw pointer
 
-  **Call shape:**
+  **Call shape [`glms_mat2_`](../../docs/core_catalog/bindings/math.lm2#L10168):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_(arg1 := input_arg1)
+  math\linear\cglm\glms_mat2_(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -556,10 +572,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat2_det`](../../docs/core_catalog/bindings/math.lm2#L10331)
 
-  **Call shape:**
+  **Call shape [`glms_mat2_det`](../../docs/core_catalog/bindings/math.lm2#L10331):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_det(m := input_m)
+  math\linear\cglm\glms_mat2_det(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -570,7 +586,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L27678)
 
-  **Call shape:**
+  **Call shape [`glms_mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L27678):**
 
   ```lm2
   math\linear\cglm\glms_mat2_identity()
@@ -584,10 +600,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17954)
 
-  **Call shape:**
+  **Call shape [`glms_mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17954):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_identity_array(mats := input_mats; count := input_count)
+  math\linear\cglm\glms_mat2_identity_array(input_mats input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -598,10 +614,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L10306)
 
-  **Call shape:**
+  **Call shape [`glms_mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L10306):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_inv(m := input_m)
+  math\linear\cglm\glms_mat2_inv(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -612,10 +628,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat2_make`](../../docs/core_catalog/bindings/math.lm2#L9550)
 
-  **Call shape:**
+  **Call shape [`glms_mat2_make`](../../docs/core_catalog/bindings/math.lm2#L9550):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_make(src := input_src)
+  math\linear\cglm\glms_mat2_make(input_src)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -626,10 +642,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L10322)
 
-  **Call shape:**
+  **Call shape [`glms_mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L10322):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_mul(m1 := input_m1; m2 := input_m2)
+  math\linear\cglm\glms_mat2_mul(input_m1 input_m2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -640,10 +656,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L19198)
 
-  **Call shape:**
+  **Call shape [`glms_mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L19198):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_mulv(m := input_m; v := input_v)
+  math\linear\cglm\glms_mat2_mulv(input_m input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -654,10 +670,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L23356)
 
-  **Call shape:**
+  **Call shape [`glms_mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L23356):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_rmc(r := input_r; m := input_m; c := input_c)
+  math\linear\cglm\glms_mat2_rmc(input_r input_m input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -668,10 +684,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L19210)
 
-  **Call shape:**
+  **Call shape [`glms_mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L19210):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_scale(m := input_m; s := input_s)
+  math\linear\cglm\glms_mat2_scale(input_m input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -682,10 +698,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L19224)
 
-  **Call shape:**
+  **Call shape [`glms_mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L19224):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_swap_col(mat := input_mat; col1 := input_col1; col2 := input_col2)
+  math\linear\cglm\glms_mat2_swap_col(input_mat input_col1 input_col2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -696,10 +712,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L19237)
 
-  **Call shape:**
+  **Call shape [`glms_mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L19237):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_swap_row(mat := input_mat; row1 := input_row1; row2 := input_row2)
+  math\linear\cglm\glms_mat2_swap_row(input_mat input_row1 input_row2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -710,10 +726,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L10336)
 
-  **Call shape:**
+  **Call shape [`glms_mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L10336):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_trace(m := input_m)
+  math\linear\cglm\glms_mat2_trace(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -724,10 +740,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L10311)
 
-  **Call shape:**
+  **Call shape [`glms_mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L10311):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_transpose(m := input_m)
+  math\linear\cglm\glms_mat2_transpose(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -738,7 +754,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L27683)
 
-  **Call shape:**
+  **Call shape [`glms_mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L27683):**
 
   ```lm2
   math\linear\cglm\glms_mat2_zero()
@@ -763,10 +779,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Copy mat2x3 (src) to mat2x3 (dest).
 
-  **Call shape:**
+  **Call shape [`glm_mat2x3_copy`](../../docs/core_catalog/bindings/math.lm2#L10368):**
 
   ```lm2
-  math\linear\cglm\mat2x3_copy(src := input_src; dest := input_dest)
+  math\linear\cglm\mat2x3_copy(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -779,10 +795,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Create mat2x3 (dest) from pointer (src).
 
-  **Call shape:**
+  **Call shape [`glm_mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L18081):**
 
   ```lm2
-  math\linear\cglm\mat2x3_make(src := input_src; dest := input_dest)
+  math\linear\cglm\mat2x3_make(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -803,6 +819,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`glm_mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L19276):**
+
+  ```lm2
+  math\linear\cglm\mat2x3_mul(input_m1 input_m2 input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [mat2x3.h:76](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat2x3.h#L76) · [mat2x3.h:89](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat2x3.h#L89)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0fab656baeaa16c6).
@@ -811,10 +835,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Multiply mat2x3 (m) by vec2 (v) and store in vec3 (dest).
 
-  **Call shape:**
+  **Call shape [`glm_mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19297):**
 
   ```lm2
-  math\linear\cglm\mat2x3_mulv(m := input_m; v := input_v; dest := input_dest)
+  math\linear\cglm\mat2x3_mulv(input_m input_v input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -827,10 +851,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Multiply mat2x3 (m) by scalar constant (s).
 
-  **Call shape:**
+  **Call shape [`glm_mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L19315):**
 
   ```lm2
-  math\linear\cglm\mat2x3_scale(m := input_m; s := input_s)
+  math\linear\cglm\mat2x3_scale(input_m input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -843,10 +867,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Transpose mat2x3 (src) and store in mat3x2 (dest).
 
-  **Call shape:**
+  **Call shape [`glm_mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L19255):**
 
   ```lm2
-  math\linear\cglm\mat2x3_transpose(src := input_src; dest := input_dest)
+  math\linear\cglm\mat2x3_transpose(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -859,10 +883,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Zero out the mat2x3 (m).
 
-  **Call shape:**
+  **Call shape [`glm_mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L10351):**
 
   ```lm2
-  math\linear\cglm\mat2x3_zero(m := input_m)
+  math\linear\cglm\mat2x3_zero(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -875,10 +899,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Copy mat2x4 (src) to mat2x4 (dest).
 
-  **Call shape:**
+  **Call shape [`glm_mat2x4_copy`](../../docs/core_catalog/bindings/math.lm2#L10410):**
 
   ```lm2
-  math\linear\cglm\mat2x4_copy(src := input_src; dest := input_dest)
+  math\linear\cglm\mat2x4_copy(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -891,10 +915,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Create mat2x4 (dest) from pointer (src).
 
-  **Call shape:**
+  **Call shape [`glm_mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L18099):**
 
   ```lm2
-  math\linear\cglm\mat2x4_make(src := input_src; dest := input_dest)
+  math\linear\cglm\mat2x4_make(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -915,6 +939,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`glm_mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L19390):**
+
+  ```lm2
+  math\linear\cglm\mat2x4_mul(input_m1 input_m2 input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [mat2x4.h:79](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat2x4.h#L79) · [mat2x4.h:92](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat2x4.h#L92)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1cef7bab150ea43c).
@@ -923,10 +955,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Multiply mat2x4 (m) by vec2 (v) and store in vec4 (dest).
 
-  **Call shape:**
+  **Call shape [`glm_mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L19411):**
 
   ```lm2
-  math\linear\cglm\mat2x4_mulv(m := input_m; v := input_v; dest := input_dest)
+  math\linear\cglm\mat2x4_mulv(input_m input_v input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -939,10 +971,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Multiply mat2x4 (m) by scalar constant (s).
 
-  **Call shape:**
+  **Call shape [`glm_mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L19429):**
 
   ```lm2
-  math\linear\cglm\mat2x4_scale(m := input_m; s := input_s)
+  math\linear\cglm\mat2x4_scale(input_m input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -955,10 +987,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Transpose mat2x4 (src) and store in mat4x2 (dest).
 
-  **Call shape:**
+  **Call shape [`glm_mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L19369):**
 
   ```lm2
-  math\linear\cglm\mat2x4_transpose(src := input_src; dest := input_dest)
+  math\linear\cglm\mat2x4_transpose(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -971,10 +1003,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Zero out the mat2x4 (m).
 
-  **Call shape:**
+  **Call shape [`glm_mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L10393):**
 
   ```lm2
-  math\linear\cglm\mat2x4_zero(m := input_m)
+  math\linear\cglm\mat2x4_zero(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -987,10 +1019,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Copy mat3x2 (src) to mat3x2 (dest).
 
-  **Call shape:**
+  **Call shape [`glm_mat3x2_copy`](../../docs/core_catalog/bindings/math.lm2#L10665):**
 
   ```lm2
-  math\linear\cglm\mat3x2_copy(src := input_src; dest := input_dest)
+  math\linear\cglm\mat3x2_copy(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1003,10 +1035,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Create mat3x2 (dest) from pointer (src).
 
-  **Call shape:**
+  **Call shape [`glm_mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L18135):**
 
   ```lm2
-  math\linear\cglm\mat3x2_make(src := input_src; dest := input_dest)
+  math\linear\cglm\mat3x2_make(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1027,6 +1059,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`glm_mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L20046):**
+
+  ```lm2
+  math\linear\cglm\mat3x2_mul(input_m1 input_m2 input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [mat3x2.h:78](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat3x2.h#L78) · [mat3x2.h:91](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat3x2.h#L91)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4e42a53e227ec464).
@@ -1035,10 +1075,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Multiply mat3x2 (m) by vec3 (v) and store in vec2 (dest).
 
-  **Call shape:**
+  **Call shape [`glm_mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L20067):**
 
   ```lm2
-  math\linear\cglm\mat3x2_mulv(m := input_m; v := input_v; dest := input_dest)
+  math\linear\cglm\mat3x2_mulv(input_m input_v input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1051,10 +1091,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Multiply mat3x2 (m) by scalar constant (s).
 
-  **Call shape:**
+  **Call shape [`glm_mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L20085):**
 
   ```lm2
-  math\linear\cglm\mat3x2_scale(m := input_m; s := input_s)
+  math\linear\cglm\mat3x2_scale(input_m input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1067,10 +1107,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Transpose mat3x2 (src) and store in mat2x3 (dest).
 
-  **Call shape:**
+  **Call shape [`glm_mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L20025):**
 
   ```lm2
-  math\linear\cglm\mat3x2_transpose(src := input_src; dest := input_dest)
+  math\linear\cglm\mat3x2_transpose(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1083,10 +1123,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Zero out the mat3x2 (m).
 
-  **Call shape:**
+  **Call shape [`glm_mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L10648):**
 
   ```lm2
-  math\linear\cglm\mat3x2_zero(m := input_m)
+  math\linear\cglm\mat3x2_zero(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1099,10 +1139,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Copy mat3x4 (src) to mat3x4 (dest).
 
-  **Call shape:**
+  **Call shape [`glm_mat3x4_copy`](../../docs/core_catalog/bindings/math.lm2#L10707):**
 
   ```lm2
-  math\linear\cglm\mat3x4_copy(src := input_src; dest := input_dest)
+  math\linear\cglm\mat3x4_copy(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1115,10 +1155,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Create mat3x4 (dest) from pointer (src).
 
-  **Call shape:**
+  **Call shape [`glm_mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L18153):**
 
   ```lm2
-  math\linear\cglm\mat3x4_make(src := input_src; dest := input_dest)
+  math\linear\cglm\mat3x4_make(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1139,6 +1179,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`glm_mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L20160):**
+
+  ```lm2
+  math\linear\cglm\mat3x4_mul(input_m1 input_m2 input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [mat3x4.h:86](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat3x4.h#L86) · [mat3x4.h:99](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat3x4.h#L99)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_758ee3a8a1f096e3).
@@ -1147,10 +1195,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Multiply mat3x4 (m) by vec3 (v) and store in vec4 (dest).
 
-  **Call shape:**
+  **Call shape [`glm_mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L20181):**
 
   ```lm2
-  math\linear\cglm\mat3x4_mulv(m := input_m; v := input_v; dest := input_dest)
+  math\linear\cglm\mat3x4_mulv(input_m input_v input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1163,10 +1211,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Multiply mat3x4 (m) by scalar constant (s).
 
-  **Call shape:**
+  **Call shape [`glm_mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L20199):**
 
   ```lm2
-  math\linear\cglm\mat3x4_scale(m := input_m; s := input_s)
+  math\linear\cglm\mat3x4_scale(input_m input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1179,10 +1227,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Transpose mat3x4 (src) and store in mat4x3 (dest).
 
-  **Call shape:**
+  **Call shape [`glm_mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L20139):**
 
   ```lm2
-  math\linear\cglm\mat3x4_transpose(src := input_src; dest := input_dest)
+  math\linear\cglm\mat3x4_transpose(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1195,10 +1243,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Zero out the mat3x4 (m).
 
-  **Call shape:**
+  **Call shape [`glm_mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L10690):**
 
   ```lm2
-  math\linear\cglm\mat3x4_zero(m := input_m)
+  math\linear\cglm\mat3x4_zero(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1211,10 +1259,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Copy mat4x2 (src) to mat4x2 (dest).
 
-  **Call shape:**
+  **Call shape [`glm_mat4x2_copy`](../../docs/core_catalog/bindings/math.lm2#L11334):**
 
   ```lm2
-  math\linear\cglm\mat4x2_copy(src := input_src; dest := input_dest)
+  math\linear\cglm\mat4x2_copy(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1227,10 +1275,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Create mat4x2 (dest) from pointer (src).
 
-  **Call shape:**
+  **Call shape [`glm_mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L18189):**
 
   ```lm2
-  math\linear\cglm\mat4x2_make(src := input_src; dest := input_dest)
+  math\linear\cglm\mat4x2_make(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1251,6 +1299,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`glm_mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L22767):**
+
+  ```lm2
+  math\linear\cglm\mat4x2_mul(input_m1 input_m2 input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [mat4x2.h:82](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat4x2.h#L82) · [mat4x2.h:95](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat4x2.h#L95)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_291e523f41d01abf).
@@ -1259,10 +1315,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Multiply mat4x2 (m) by vec4 (v) and store in vec2 (dest).
 
-  **Call shape:**
+  **Call shape [`glm_mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L22788):**
 
   ```lm2
-  math\linear\cglm\mat4x2_mulv(m := input_m; v := input_v; dest := input_dest)
+  math\linear\cglm\mat4x2_mulv(input_m input_v input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1275,10 +1331,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Multiply mat4x2 (m) by scalar constant (s).
 
-  **Call shape:**
+  **Call shape [`glm_mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L22806):**
 
   ```lm2
-  math\linear\cglm\mat4x2_scale(m := input_m; s := input_s)
+  math\linear\cglm\mat4x2_scale(input_m input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1291,10 +1347,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Transpose mat4x2 (src) and store in mat2x4 (dest).
 
-  **Call shape:**
+  **Call shape [`glm_mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L22736):**
 
   ```lm2
-  math\linear\cglm\mat4x2_transpose(m := input_m; dest := input_dest)
+  math\linear\cglm\mat4x2_transpose(input_m input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1307,10 +1363,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Zero out the mat4x2 (m).
 
-  **Call shape:**
+  **Call shape [`glm_mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L11317):**
 
   ```lm2
-  math\linear\cglm\mat4x2_zero(m := input_m)
+  math\linear\cglm\mat4x2_zero(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1323,10 +1379,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Copy mat4x3 (src) to mat4x3 (dest).
 
-  **Call shape:**
+  **Call shape [`glm_mat4x3_copy`](../../docs/core_catalog/bindings/math.lm2#L11376):**
 
   ```lm2
-  math\linear\cglm\mat4x3_copy(src := input_src; dest := input_dest)
+  math\linear\cglm\mat4x3_copy(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1339,10 +1395,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Create mat4x3 (dest) from pointer (src).
 
-  **Call shape:**
+  **Call shape [`glm_mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L18207):**
 
   ```lm2
-  math\linear\cglm\mat4x3_make(src := input_src; dest := input_dest)
+  math\linear\cglm\mat4x3_make(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1363,6 +1419,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`glm_mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L22881):**
+
+  ```lm2
+  math\linear\cglm\mat4x3_mul(input_m1 input_m2 input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [mat4x3.h:87](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat4x3.h#L87) · [mat4x3.h:100](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat4x3.h#L100)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ed22010a4e210767).
@@ -1371,10 +1435,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Multiply mat4x3 (m) by vec4 (v) and store in vec3 (dest).
 
-  **Call shape:**
+  **Call shape [`glm_mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L22902):**
 
   ```lm2
-  math\linear\cglm\mat4x3_mulv(m := input_m; v := input_v; dest := input_dest)
+  math\linear\cglm\mat4x3_mulv(input_m input_v input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1387,10 +1451,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Multiply mat4x3 (m) by scalar constant (s).
 
-  **Call shape:**
+  **Call shape [`glm_mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L22920):**
 
   ```lm2
-  math\linear\cglm\mat4x3_scale(m := input_m; s := input_s)
+  math\linear\cglm\mat4x3_scale(input_m input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1403,10 +1467,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Transpose mat4x3 (src) and store in mat3x4 (dest).
 
-  **Call shape:**
+  **Call shape [`glm_mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L22860):**
 
   ```lm2
-  math\linear\cglm\mat4x3_transpose(src := input_src; dest := input_dest)
+  math\linear\cglm\mat4x3_transpose(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1419,10 +1483,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Zero out the mat4x3 (m).
 
-  **Call shape:**
+  **Call shape [`glm_mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L11359):**
 
   ```lm2
-  math\linear\cglm\mat4x3_zero(m := input_m)
+  math\linear\cglm\mat4x3_zero(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1433,94 +1497,94 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glmc_mat2x3_copy`](../../docs/core_catalog/bindings/math.lm2#L10361)
 
-  **Call shape:**
+  **Call shape [`glmc_mat2x3_copy`](../../docs/core_catalog/bindings/math.lm2#L10361):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x3_copy(src := input_src; dest := input_dest)
+  math\linear\cglm\glmc_mat2x3_copy(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2x3.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x3.h#L18)
+  Source: [mat2x3.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x3.h#L18) · [mat2x3.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2x3.c#L13)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_671769b4484fe302).
 
 - [`math\linear\glmc_mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L18074)
 
-  **Call shape:**
+  **Call shape [`glmc_mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L18074):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x3_make(src := input_src; dest := input_dest)
+  math\linear\cglm\glmc_mat2x3_make(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2x3.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x3.h#L26)
+  Source: [mat2x3.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x3.h#L26) · [mat2x3.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2x3.c#L25)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_91512155a8df7e99).
 
 - [`math\linear\glmc_mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L19268)
 
-  **Call shape:**
+  **Call shape [`glmc_mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L19268):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x3_mul(m1 := input_m1; m2 := input_m2; dest := input_dest)
+  math\linear\cglm\glmc_mat2x3_mul(input_m1 input_m2 input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2x3.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x3.h#L30)
+  Source: [mat2x3.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x3.h#L30) · [mat2x3.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2x3.c#L31)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e746da63cc56c528).
 
 - [`math\linear\glmc_mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19289)
 
-  **Call shape:**
+  **Call shape [`glmc_mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19289):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x3_mulv(m := input_m; v := input_v; dest := input_dest)
+  math\linear\cglm\glmc_mat2x3_mulv(input_m input_v input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2x3.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x3.h#L34)
+  Source: [mat2x3.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x3.h#L34) · [mat2x3.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2x3.c#L37)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_dcec8ccb272f8df4).
 
 - [`math\linear\glmc_mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L19308)
 
-  **Call shape:**
+  **Call shape [`glmc_mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L19308):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x3_scale(m := input_m; s := input_s)
+  math\linear\cglm\glmc_mat2x3_scale(input_m input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2x3.h:42](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x3.h#L42)
+  Source: [mat2x3.h:42](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x3.h#L42) · [mat2x3.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2x3.c#L49)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d4880231784e246e).
 
 - [`math\linear\glmc_mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L19248)
 
-  **Call shape:**
+  **Call shape [`glmc_mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L19248):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x3_transpose(src := input_src; dest := input_dest)
+  math\linear\cglm\glmc_mat2x3_transpose(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2x3.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x3.h#L38)
+  Source: [mat2x3.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x3.h#L38) · [mat2x3.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2x3.c#L43)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8c965d24fddeb85e).
 
 - [`math\linear\glmc_mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L10345)
 
-  **Call shape:**
+  **Call shape [`glmc_mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L10345):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x3_zero(m := input_m)
+  math\linear\cglm\glmc_mat2x3_zero(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1531,94 +1595,94 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glmc_mat2x4_copy`](../../docs/core_catalog/bindings/math.lm2#L10403)
 
-  **Call shape:**
+  **Call shape [`glmc_mat2x4_copy`](../../docs/core_catalog/bindings/math.lm2#L10403):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x4_copy(src := input_src; dest := input_dest)
+  math\linear\cglm\glmc_mat2x4_copy(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2x4.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x4.h#L18)
+  Source: [mat2x4.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x4.h#L18) · [mat2x4.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2x4.c#L13)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_aa5ebbcaa355c663).
 
 - [`math\linear\glmc_mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L18092)
 
-  **Call shape:**
+  **Call shape [`glmc_mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L18092):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x4_make(src := input_src; dest := input_dest)
+  math\linear\cglm\glmc_mat2x4_make(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2x4.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x4.h#L26)
+  Source: [mat2x4.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x4.h#L26) · [mat2x4.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2x4.c#L25)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2e4523752bef6a3c).
 
 - [`math\linear\glmc_mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L19382)
 
-  **Call shape:**
+  **Call shape [`glmc_mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L19382):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x4_mul(m1 := input_m1; m2 := input_m2; dest := input_dest)
+  math\linear\cglm\glmc_mat2x4_mul(input_m1 input_m2 input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2x4.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x4.h#L30)
+  Source: [mat2x4.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x4.h#L30) · [mat2x4.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2x4.c#L31)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5e5d6bb7d84f4cc6).
 
 - [`math\linear\glmc_mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L19403)
 
-  **Call shape:**
+  **Call shape [`glmc_mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L19403):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x4_mulv(m := input_m; v := input_v; dest := input_dest)
+  math\linear\cglm\glmc_mat2x4_mulv(input_m input_v input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2x4.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x4.h#L34)
+  Source: [mat2x4.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x4.h#L34) · [mat2x4.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2x4.c#L37)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a9cf2a3b7153ef35).
 
 - [`math\linear\glmc_mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L19422)
 
-  **Call shape:**
+  **Call shape [`glmc_mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L19422):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x4_scale(m := input_m; s := input_s)
+  math\linear\cglm\glmc_mat2x4_scale(input_m input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2x4.h:42](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x4.h#L42)
+  Source: [mat2x4.h:42](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x4.h#L42) · [mat2x4.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2x4.c#L49)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_26f0c13ff2cb0419).
 
 - [`math\linear\glmc_mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L19362)
 
-  **Call shape:**
+  **Call shape [`glmc_mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L19362):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x4_transpose(src := input_src; dest := input_dest)
+  math\linear\cglm\glmc_mat2x4_transpose(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2x4.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x4.h#L38)
+  Source: [mat2x4.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x4.h#L38) · [mat2x4.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2x4.c#L43)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d55d065dede6b89b).
 
 - [`math\linear\glmc_mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L10387)
 
-  **Call shape:**
+  **Call shape [`glmc_mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L10387):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x4_zero(m := input_m)
+  math\linear\cglm\glmc_mat2x4_zero(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1629,94 +1693,94 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glmc_mat3x2_copy`](../../docs/core_catalog/bindings/math.lm2#L10658)
 
-  **Call shape:**
+  **Call shape [`glmc_mat3x2_copy`](../../docs/core_catalog/bindings/math.lm2#L10658):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x2_copy(src := input_src; dest := input_dest)
+  math\linear\cglm\glmc_mat3x2_copy(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3x2.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x2.h#L18)
+  Source: [mat3x2.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x2.h#L18) · [mat3x2.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3x2.c#L13)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b2ac8bef7b055f18).
 
 - [`math\linear\glmc_mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L18128)
 
-  **Call shape:**
+  **Call shape [`glmc_mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L18128):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x2_make(src := input_src; dest := input_dest)
+  math\linear\cglm\glmc_mat3x2_make(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3x2.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x2.h#L26)
+  Source: [mat3x2.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x2.h#L26) · [mat3x2.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3x2.c#L25)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d011905d742796c6).
 
 - [`math\linear\glmc_mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L20038)
 
-  **Call shape:**
+  **Call shape [`glmc_mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L20038):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x2_mul(m1 := input_m1; m2 := input_m2; dest := input_dest)
+  math\linear\cglm\glmc_mat3x2_mul(input_m1 input_m2 input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3x2.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x2.h#L30)
+  Source: [mat3x2.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x2.h#L30) · [mat3x2.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3x2.c#L31)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e471ed098ed32b06).
 
 - [`math\linear\glmc_mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L20059)
 
-  **Call shape:**
+  **Call shape [`glmc_mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L20059):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x2_mulv(m := input_m; v := input_v; dest := input_dest)
+  math\linear\cglm\glmc_mat3x2_mulv(input_m input_v input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3x2.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x2.h#L34)
+  Source: [mat3x2.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x2.h#L34) · [mat3x2.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3x2.c#L37)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f6bc94be61280169).
 
 - [`math\linear\glmc_mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L20078)
 
-  **Call shape:**
+  **Call shape [`glmc_mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L20078):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x2_scale(m := input_m; s := input_s)
+  math\linear\cglm\glmc_mat3x2_scale(input_m input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3x2.h:42](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x2.h#L42)
+  Source: [mat3x2.h:42](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x2.h#L42) · [mat3x2.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3x2.c#L49)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_27bb171056f57dae).
 
 - [`math\linear\glmc_mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L20018)
 
-  **Call shape:**
+  **Call shape [`glmc_mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L20018):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x2_transpose(src := input_src; dest := input_dest)
+  math\linear\cglm\glmc_mat3x2_transpose(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3x2.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x2.h#L38)
+  Source: [mat3x2.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x2.h#L38) · [mat3x2.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3x2.c#L43)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b1ff72f0b4bc9f37).
 
 - [`math\linear\glmc_mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L10642)
 
-  **Call shape:**
+  **Call shape [`glmc_mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L10642):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x2_zero(m := input_m)
+  math\linear\cglm\glmc_mat3x2_zero(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1727,94 +1791,94 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glmc_mat3x4_copy`](../../docs/core_catalog/bindings/math.lm2#L10700)
 
-  **Call shape:**
+  **Call shape [`glmc_mat3x4_copy`](../../docs/core_catalog/bindings/math.lm2#L10700):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x4_copy(src := input_src; dest := input_dest)
+  math\linear\cglm\glmc_mat3x4_copy(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3x4.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x4.h#L18)
+  Source: [mat3x4.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x4.h#L18) · [mat3x4.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3x4.c#L13)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0c5ccd630d095aec).
 
 - [`math\linear\glmc_mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L18146)
 
-  **Call shape:**
+  **Call shape [`glmc_mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L18146):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x4_make(src := input_src; dest := input_dest)
+  math\linear\cglm\glmc_mat3x4_make(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3x4.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x4.h#L26)
+  Source: [mat3x4.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x4.h#L26) · [mat3x4.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3x4.c#L25)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_addf70237b710827).
 
 - [`math\linear\glmc_mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L20152)
 
-  **Call shape:**
+  **Call shape [`glmc_mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L20152):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x4_mul(m1 := input_m1; m2 := input_m2; dest := input_dest)
+  math\linear\cglm\glmc_mat3x4_mul(input_m1 input_m2 input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3x4.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x4.h#L30)
+  Source: [mat3x4.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x4.h#L30) · [mat3x4.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3x4.c#L31)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2fb7ecc1b0d45f51).
 
 - [`math\linear\glmc_mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L20173)
 
-  **Call shape:**
+  **Call shape [`glmc_mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L20173):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x4_mulv(m := input_m; v := input_v; dest := input_dest)
+  math\linear\cglm\glmc_mat3x4_mulv(input_m input_v input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3x4.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x4.h#L34)
+  Source: [mat3x4.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x4.h#L34) · [mat3x4.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3x4.c#L37)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a5c2885b99079cc7).
 
 - [`math\linear\glmc_mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L20192)
 
-  **Call shape:**
+  **Call shape [`glmc_mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L20192):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x4_scale(m := input_m; s := input_s)
+  math\linear\cglm\glmc_mat3x4_scale(input_m input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3x4.h:42](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x4.h#L42)
+  Source: [mat3x4.h:42](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x4.h#L42) · [mat3x4.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3x4.c#L49)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_add4aca5f17ab9c1).
 
 - [`math\linear\glmc_mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L20132)
 
-  **Call shape:**
+  **Call shape [`glmc_mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L20132):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x4_transpose(src := input_src; dest := input_dest)
+  math\linear\cglm\glmc_mat3x4_transpose(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3x4.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x4.h#L38)
+  Source: [mat3x4.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x4.h#L38) · [mat3x4.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3x4.c#L43)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4ecd1f023ffcff76).
 
 - [`math\linear\glmc_mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L10684)
 
-  **Call shape:**
+  **Call shape [`glmc_mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L10684):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x4_zero(m := input_m)
+  math\linear\cglm\glmc_mat3x4_zero(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1825,94 +1889,94 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glmc_mat4x2_copy`](../../docs/core_catalog/bindings/math.lm2#L11327)
 
-  **Call shape:**
+  **Call shape [`glmc_mat4x2_copy`](../../docs/core_catalog/bindings/math.lm2#L11327):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x2_copy(src := input_src; dest := input_dest)
+  math\linear\cglm\glmc_mat4x2_copy(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4x2.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x2.h#L18)
+  Source: [mat4x2.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x2.h#L18) · [mat4x2.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4x2.c#L13)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_256c6bc471282264).
 
 - [`math\linear\glmc_mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L18182)
 
-  **Call shape:**
+  **Call shape [`glmc_mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L18182):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x2_make(src := input_src; dest := input_dest)
+  math\linear\cglm\glmc_mat4x2_make(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4x2.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x2.h#L26)
+  Source: [mat4x2.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x2.h#L26) · [mat4x2.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4x2.c#L25)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b4b06746283ae183).
 
 - [`math\linear\glmc_mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L22759)
 
-  **Call shape:**
+  **Call shape [`glmc_mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L22759):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x2_mul(m1 := input_m1; m2 := input_m2; dest := input_dest)
+  math\linear\cglm\glmc_mat4x2_mul(input_m1 input_m2 input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4x2.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x2.h#L30)
+  Source: [mat4x2.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x2.h#L30) · [mat4x2.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4x2.c#L31)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fb841791ecfc10af).
 
 - [`math\linear\glmc_mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L22780)
 
-  **Call shape:**
+  **Call shape [`glmc_mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L22780):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x2_mulv(m := input_m; v := input_v; dest := input_dest)
+  math\linear\cglm\glmc_mat4x2_mulv(input_m input_v input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4x2.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x2.h#L34)
+  Source: [mat4x2.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x2.h#L34) · [mat4x2.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4x2.c#L37)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8c6e854fe796cf6f).
 
 - [`math\linear\glmc_mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L22799)
 
-  **Call shape:**
+  **Call shape [`glmc_mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L22799):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x2_scale(m := input_m; s := input_s)
+  math\linear\cglm\glmc_mat4x2_scale(input_m input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4x2.h:42](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x2.h#L42)
+  Source: [mat4x2.h:42](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x2.h#L42) · [mat4x2.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4x2.c#L49)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_760b770845e3bd8f).
 
 - [`math\linear\glmc_mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L22746)
 
-  **Call shape:**
+  **Call shape [`glmc_mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L22746):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x2_transpose(src := input_src; dest := input_dest)
+  math\linear\cglm\glmc_mat4x2_transpose(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4x2.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x2.h#L38)
+  Source: [mat4x2.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x2.h#L38) · [mat4x2.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4x2.c#L43)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_04511c863dd9bd21).
 
 - [`math\linear\glmc_mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L11311)
 
-  **Call shape:**
+  **Call shape [`glmc_mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L11311):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x2_zero(m := input_m)
+  math\linear\cglm\glmc_mat4x2_zero(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1923,94 +1987,94 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glmc_mat4x3_copy`](../../docs/core_catalog/bindings/math.lm2#L11369)
 
-  **Call shape:**
+  **Call shape [`glmc_mat4x3_copy`](../../docs/core_catalog/bindings/math.lm2#L11369):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x3_copy(src := input_src; dest := input_dest)
+  math\linear\cglm\glmc_mat4x3_copy(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4x3.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x3.h#L18)
+  Source: [mat4x3.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x3.h#L18) · [mat4x3.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4x3.c#L13)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_baadb54ca976da8e).
 
 - [`math\linear\glmc_mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L18200)
 
-  **Call shape:**
+  **Call shape [`glmc_mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L18200):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x3_make(src := input_src; dest := input_dest)
+  math\linear\cglm\glmc_mat4x3_make(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4x3.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x3.h#L26)
+  Source: [mat4x3.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x3.h#L26) · [mat4x3.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4x3.c#L25)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9fd873cba96338ef).
 
 - [`math\linear\glmc_mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L22873)
 
-  **Call shape:**
+  **Call shape [`glmc_mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L22873):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x3_mul(m1 := input_m1; m2 := input_m2; dest := input_dest)
+  math\linear\cglm\glmc_mat4x3_mul(input_m1 input_m2 input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4x3.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x3.h#L30)
+  Source: [mat4x3.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x3.h#L30) · [mat4x3.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4x3.c#L31)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6dc8596a9fdbc404).
 
 - [`math\linear\glmc_mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L22894)
 
-  **Call shape:**
+  **Call shape [`glmc_mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L22894):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x3_mulv(m := input_m; v := input_v; dest := input_dest)
+  math\linear\cglm\glmc_mat4x3_mulv(input_m input_v input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4x3.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x3.h#L34)
+  Source: [mat4x3.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x3.h#L34) · [mat4x3.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4x3.c#L37)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5f18bce21b2bd967).
 
 - [`math\linear\glmc_mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L22913)
 
-  **Call shape:**
+  **Call shape [`glmc_mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L22913):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x3_scale(m := input_m; s := input_s)
+  math\linear\cglm\glmc_mat4x3_scale(input_m input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4x3.h:42](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x3.h#L42)
+  Source: [mat4x3.h:42](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x3.h#L42) · [mat4x3.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4x3.c#L49)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ba4caad737f6e512).
 
 - [`math\linear\glmc_mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L22853)
 
-  **Call shape:**
+  **Call shape [`glmc_mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L22853):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x3_transpose(src := input_src; dest := input_dest)
+  math\linear\cglm\glmc_mat4x3_transpose(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4x3.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x3.h#L38)
+  Source: [mat4x3.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x3.h#L38) · [mat4x3.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4x3.c#L43)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b157181eec73afb1).
 
 - [`math\linear\glmc_mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L11353)
 
-  **Call shape:**
+  **Call shape [`glmc_mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L11353):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x3_zero(m := input_m)
+  math\linear\cglm\glmc_mat4x3_zero(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2025,10 +2089,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Result:** [out] dest constructed mat2x3s from raw pointer
 
-  **Call shape:**
+  **Call shape [`glms_mat2x3_`](../../docs/core_catalog/bindings/math.lm2#L15661):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x3_(arg1 := input_arg1)
+  math\linear\cglm\glms_mat2x3_(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2039,10 +2103,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L9559)
 
-  **Call shape:**
+  **Call shape [`glms_mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L9559):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x3_make(src := input_src)
+  math\linear\cglm\glms_mat2x3_make(input_src)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2053,10 +2117,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L19327)
 
-  **Call shape:**
+  **Call shape [`glms_mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L19327):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x3_mul(m1 := input_m1; m2 := input_m2)
+  math\linear\cglm\glms_mat2x3_mul(input_m1 input_m2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2067,10 +2131,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19339)
 
-  **Call shape:**
+  **Call shape [`glms_mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19339):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x3_mulv(m := input_m; v := input_v)
+  math\linear\cglm\glms_mat2x3_mulv(input_m input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2081,10 +2145,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L19351)
 
-  **Call shape:**
+  **Call shape [`glms_mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L19351):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x3_scale(m := input_m; s := input_s)
+  math\linear\cglm\glms_mat2x3_scale(input_m input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2095,10 +2159,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L10378)
 
-  **Call shape:**
+  **Call shape [`glms_mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L10378):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x3_transpose(m := input_m)
+  math\linear\cglm\glms_mat2x3_transpose(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2109,7 +2173,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L27691)
 
-  **Call shape:**
+  **Call shape [`glms_mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L27691):**
 
   ```lm2
   math\linear\cglm\glms_mat2x3_zero()
@@ -2127,10 +2191,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Result:** [out] dest constructed mat2x4s from raw pointer
 
-  **Call shape:**
+  **Call shape [`glms_mat2x4_`](../../docs/core_catalog/bindings/math.lm2#L15672):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x4_(arg1 := input_arg1)
+  math\linear\cglm\glms_mat2x4_(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2141,10 +2205,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L9568)
 
-  **Call shape:**
+  **Call shape [`glms_mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L9568):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x4_make(src := input_src)
+  math\linear\cglm\glms_mat2x4_make(input_src)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2155,10 +2219,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L19441)
 
-  **Call shape:**
+  **Call shape [`glms_mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L19441):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x4_mul(m1 := input_m1; m2 := input_m2)
+  math\linear\cglm\glms_mat2x4_mul(input_m1 input_m2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2169,10 +2233,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L19453)
 
-  **Call shape:**
+  **Call shape [`glms_mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L19453):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x4_mulv(m := input_m; v := input_v)
+  math\linear\cglm\glms_mat2x4_mulv(input_m input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2183,10 +2247,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L19465)
 
-  **Call shape:**
+  **Call shape [`glms_mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L19465):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x4_scale(m := input_m; s := input_s)
+  math\linear\cglm\glms_mat2x4_scale(input_m input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2197,10 +2261,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L10420)
 
-  **Call shape:**
+  **Call shape [`glms_mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L10420):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x4_transpose(m := input_m)
+  math\linear\cglm\glms_mat2x4_transpose(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2211,7 +2275,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L27699)
 
-  **Call shape:**
+  **Call shape [`glms_mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L27699):**
 
   ```lm2
   math\linear\cglm\glms_mat2x4_zero()
@@ -2229,10 +2293,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Result:** [out] dest constructed mat3x2s from raw pointer
 
-  **Call shape:**
+  **Call shape [`glms_mat3x2_`](../../docs/core_catalog/bindings/math.lm2#L15683):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x2_(arg1 := input_arg1)
+  math\linear\cglm\glms_mat3x2_(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2243,10 +2307,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L9586)
 
-  **Call shape:**
+  **Call shape [`glms_mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L9586):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x2_make(src := input_src)
+  math\linear\cglm\glms_mat3x2_make(input_src)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2257,10 +2321,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L20097)
 
-  **Call shape:**
+  **Call shape [`glms_mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L20097):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x2_mul(m1 := input_m1; m2 := input_m2)
+  math\linear\cglm\glms_mat3x2_mul(input_m1 input_m2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2271,10 +2335,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L20109)
 
-  **Call shape:**
+  **Call shape [`glms_mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L20109):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x2_mulv(m := input_m; v := input_v)
+  math\linear\cglm\glms_mat3x2_mulv(input_m input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2285,10 +2349,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L20121)
 
-  **Call shape:**
+  **Call shape [`glms_mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L20121):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x2_scale(m := input_m; s := input_s)
+  math\linear\cglm\glms_mat3x2_scale(input_m input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2299,10 +2363,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L10675)
 
-  **Call shape:**
+  **Call shape [`glms_mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L10675):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x2_transpose(m := input_m)
+  math\linear\cglm\glms_mat3x2_transpose(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2313,7 +2377,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L27720)
 
-  **Call shape:**
+  **Call shape [`glms_mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L27720):**
 
   ```lm2
   math\linear\cglm\glms_mat3x2_zero()
@@ -2331,10 +2395,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Result:** [out] dest constructed mat3x4s from raw pointer
 
-  **Call shape:**
+  **Call shape [`glms_mat3x4_`](../../docs/core_catalog/bindings/math.lm2#L15694):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x4_(arg1 := input_arg1)
+  math\linear\cglm\glms_mat3x4_(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2345,10 +2409,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L9595)
 
-  **Call shape:**
+  **Call shape [`glms_mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L9595):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x4_make(src := input_src)
+  math\linear\cglm\glms_mat3x4_make(input_src)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2359,10 +2423,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L20211)
 
-  **Call shape:**
+  **Call shape [`glms_mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L20211):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x4_mul(m1 := input_m1; m2 := input_m2)
+  math\linear\cglm\glms_mat3x4_mul(input_m1 input_m2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2373,10 +2437,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L20223)
 
-  **Call shape:**
+  **Call shape [`glms_mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L20223):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x4_mulv(m := input_m; v := input_v)
+  math\linear\cglm\glms_mat3x4_mulv(input_m input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2387,10 +2451,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L20235)
 
-  **Call shape:**
+  **Call shape [`glms_mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L20235):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x4_scale(m := input_m; s := input_s)
+  math\linear\cglm\glms_mat3x4_scale(input_m input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2401,10 +2465,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L10717)
 
-  **Call shape:**
+  **Call shape [`glms_mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L10717):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x4_transpose(m := input_m)
+  math\linear\cglm\glms_mat3x4_transpose(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2415,7 +2479,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L27728)
 
-  **Call shape:**
+  **Call shape [`glms_mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L27728):**
 
   ```lm2
   math\linear\cglm\glms_mat3x4_zero()
@@ -2445,10 +2509,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Result:** simd_float3x3
 
-  **Call shape:**
+  **Call shape [`glm_mat3_applesimd`](../../docs/core_catalog/bindings/math.lm2#L10469):**
 
   ```lm2
-  math\linear\cglm\mat3_applesimd(m := input_m)
+  math\linear\cglm\mat3_applesimd(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2461,10 +2525,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   copy all members of [mat] to [dest]
 
-  **Call shape:**
+  **Call shape [`glm_mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L10522):**
 
   ```lm2
-  math\linear\cglm\mat3_copy(mat := input_mat; dest := input_dest)
+  math\linear\cglm\mat3_copy(input_mat input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2479,10 +2543,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Result:** determinant
 
-  **Call shape:**
+  **Call shape [`glm_mat3_det`](../../docs/core_catalog/bindings/math.lm2#L10545):**
 
   ```lm2
-  math\linear\cglm\mat3_det(mat := input_mat)
+  math\linear\cglm\mat3_det(input_mat)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2506,6 +2570,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`glm_mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L10565):**
+
+  ```lm2
+  math\linear\cglm\mat3_identity(input_mat)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [mat3.h:88](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat3.h#L88) · [mat3.h:104](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat3.h#L104)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_bf24e4ec330d3006).
@@ -2514,10 +2586,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   make given matrix array's each element identity matrix
 
-  **Call shape:**
+  **Call shape [`glm_mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17972):**
 
   ```lm2
-  math\linear\cglm\mat3_identity_array(mat := input_mat; count := input_count)
+  math\linear\cglm\mat3_identity_array(input_mat input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2530,10 +2602,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   inverse mat3 and store in dest
 
-  **Call shape:**
+  **Call shape [`glm_mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L10529):**
 
   ```lm2
-  math\linear\cglm\mat3_inv(mat := input_mat; dest := input_dest)
+  math\linear\cglm\mat3_inv(input_mat input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2546,10 +2618,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Create mat3 matrix from pointer
 
-  **Call shape:**
+  **Call shape [`glm_mat3_make`](../../docs/core_catalog/bindings/math.lm2#L18117):**
 
   ```lm2
-  math\linear\cglm\mat3_make(src := input_src; dest := input_dest)
+  math\linear\cglm\mat3_make(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2571,6 +2643,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`glm_mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L10441):**
+
+  ```lm2
+  math\linear\cglm\mat3_mul(input_m1 input_m2 input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [mat3.h:140](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat3.h#L140) · [mat3.h:156](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat3.h#L156)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_efef3286a4e91ac1).
@@ -2579,10 +2659,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   multiply mat3 with vec3 (column vector) and store in dest vector
 
-  **Call shape:**
+  **Call shape [`glm_mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19635):**
 
   ```lm2
-  math\linear\cglm\mat3_mulv(m := input_m; v := input_v; dest := input_dest)
+  math\linear\cglm\mat3_mulv(input_m input_v input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2593,10 +2673,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\mat3_print`](../../docs/core_catalog/bindings/math.lm2#L19482)
 
-  **Call shape:**
+  **Call shape [`glm_mat3_print`](../../docs/core_catalog/bindings/math.lm2#L19482):**
 
   ```lm2
-  math\linear\cglm\mat3_print(matrix := input_matrix; ostream := input_ostream)
+  math\linear\cglm\mat3_print(input_matrix input_ostream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2611,10 +2691,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Result:** scalar value e.g. Matrix1x1
 
-  **Call shape:**
+  **Call shape [`glm_mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L23589):**
 
   ```lm2
-  math\linear\cglm\mat3_rmc(r := input_r; m := input_m; c := input_c)
+  math\linear\cglm\mat3_rmc(input_r input_m input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2627,10 +2707,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   scale (multiply with scalar) matrix
 
-  **Call shape:**
+  **Call shape [`glm_mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L19738):**
 
   ```lm2
-  math\linear\cglm\mat3_scale(m := input_m; s := input_s)
+  math\linear\cglm\mat3_scale(input_m input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2643,10 +2723,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   swap two matrix columns
 
-  **Call shape:**
+  **Call shape [`glm_mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L19830):**
 
   ```lm2
-  math\linear\cglm\mat3_swap_col(mat := input_mat; col1 := input_col1; col2 := input_col2)
+  math\linear\cglm\mat3_swap_col(input_mat input_col1 input_col2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2659,10 +2739,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   swap two matrix rows
 
-  **Call shape:**
+  **Call shape [`glm_mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L19850):**
 
   ```lm2
-  math\linear\cglm\mat3_swap_row(mat := input_mat; row1 := input_row1; row2 := input_row2)
+  math\linear\cglm\mat3_swap_row(input_mat input_row1 input_row2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2675,10 +2755,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Create mat3 matrix from texture transform parameters
 
-  **Call shape:**
+  **Call shape [`glm_mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L27360):**
 
   ```lm2
-  math\linear\cglm\mat3_textrans(sx := input_sx; sy := input_sy; rot := input_rot; tx := input_tx; ty := input_ty; dest := input_dest)
+  math\linear\cglm\mat3_textrans(input_sx input_sy input_rot input_tx input_ty input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2691,10 +2771,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   trace of matrix
 
-  **Call shape:**
+  **Call shape [`glm_mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L10484):**
 
   ```lm2
-  math\linear\cglm\mat3_trace(m := input_m)
+  math\linear\cglm\mat3_trace(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2707,10 +2787,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   transpose mat3 and store result in same matrix
 
-  **Call shape:**
+  **Call shape [`glm_mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L10498):**
 
   ```lm2
-  math\linear\cglm\mat3_transpose(m := input_m)
+  math\linear\cglm\mat3_transpose(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2723,10 +2803,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   transpose mat3 and store in dest
 
-  **Call shape:**
+  **Call shape [`glm_mat3_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L10458):**
 
   ```lm2
-  math\linear\cglm\mat3_transpose_to(m := input_m; dest := input_dest)
+  math\linear\cglm\mat3_transpose_to(input_m input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2739,10 +2819,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   make given matrix zero.
 
-  **Call shape:**
+  **Call shape [`glm_mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L10571):**
 
   ```lm2
-  math\linear\cglm\mat3_zero(mat := input_mat)
+  math\linear\cglm\mat3_zero(input_mat)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2755,10 +2835,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   DEPRECATED! use _copy, _ucopy versions
 
-  **Call shape:**
+  **Call shape [`glmc_mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L10509):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_copy(mat := input_mat; dest := input_dest)
+  math\linear\cglm\glmc_mat3_copy(input_mat input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2769,108 +2849,108 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glmc_mat3_det`](../../docs/core_catalog/bindings/math.lm2#L10538)
 
-  **Call shape:**
+  **Call shape [`glmc_mat3_det`](../../docs/core_catalog/bindings/math.lm2#L10538):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_det(mat := input_mat)
+  math\linear\cglm\glmc_mat3_det(input_mat)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3.h:65](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L65)
+  Source: [mat3.h:65](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L65) · [mat3.c:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3.c#L79)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_33b9866f3eedd53d).
 
 - [`math\linear\glmc_mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L10553)
 
-  **Call shape:**
+  **Call shape [`glmc_mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L10553):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_identity(mat := input_mat)
+  math\linear\cglm\glmc_mat3_identity(input_mat)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3.h:25](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L25)
+  Source: [mat3.h:25](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L25) · [mat3.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3.c#L19)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_29915ee3524ca1a1).
 
 - [`math\linear\glmc_mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17965)
 
-  **Call shape:**
+  **Call shape [`glmc_mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17965):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_identity_array(mat := input_mat; count := input_count)
+  math\linear\cglm\glmc_mat3_identity_array(input_mat input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3.h:33](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L33)
+  Source: [mat3.h:33](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L33) · [mat3.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3.c#L31)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d7c19a0846022f58).
 
 - [`math\linear\glmc_mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L10515)
 
-  **Call shape:**
+  **Call shape [`glmc_mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L10515):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_inv(mat := input_mat; dest := input_dest)
+  math\linear\cglm\glmc_mat3_inv(input_mat input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3.h:69](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L69)
+  Source: [mat3.h:69](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L69) · [mat3.c:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3.c#L85)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e0aed49bfad3207d).
 
 - [`math\linear\glmc_mat3_make`](../../docs/core_catalog/bindings/math.lm2#L18110)
 
-  **Call shape:**
+  **Call shape [`glmc_mat3_make`](../../docs/core_catalog/bindings/math.lm2#L18110):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_make(src := input_src; dest := input_dest)
+  math\linear\cglm\glmc_mat3_make(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3.h:85](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L85)
+  Source: [mat3.h:85](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L85) · [mat3.c:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3.c#L109)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_227a28c1a0345835).
 
 - [`math\linear\glmc_mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L10433)
 
-  **Call shape:**
+  **Call shape [`glmc_mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L10433):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_mul(m1 := input_m1; m2 := input_m2; dest := input_dest)
+  math\linear\cglm\glmc_mat3_mul(input_m1 input_m2 input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3.h:37](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L37)
+  Source: [mat3.h:37](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L37) · [mat3.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3.c#L37)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0e36b6d451fbfa3f).
 
 - [`math\linear\glmc_mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19620)
 
-  **Call shape:**
+  **Call shape [`glmc_mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19620):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_mulv(m := input_m; v := input_v; dest := input_dest)
+  math\linear\cglm\glmc_mat3_mulv(input_m input_v input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3.h:49](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L49)
+  Source: [mat3.h:49](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L49) · [mat3.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3.c#L55)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3a6bb55efb4e1ce0).
 
 - [`math\linear\glmc_mat3_print`](../../docs/core_catalog/bindings/math.lm2#L19476)
 
-  **Call shape:**
+  **Call shape [`glmc_mat3_print`](../../docs/core_catalog/bindings/math.lm2#L19476):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_print(matrix := input_matrix; ostream := input_ostream)
+  math\linear\cglm\glmc_mat3_print(input_matrix input_ostream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2881,136 +2961,136 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glmc_mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L23580)
 
-  **Call shape:**
+  **Call shape [`glmc_mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L23580):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_rmc(r := input_r; m := input_m; c := input_c)
+  math\linear\cglm\glmc_mat3_rmc(input_r input_m input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3.h:81](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L81)
+  Source: [mat3.h:81](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L81) · [mat3.c:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3.c#L103)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8aea5f5cb894f095).
 
 - [`math\linear\glmc_mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L19725)
 
-  **Call shape:**
+  **Call shape [`glmc_mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L19725):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_scale(m := input_m; s := input_s)
+  math\linear\cglm\glmc_mat3_scale(input_m input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3.h:61](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L61)
+  Source: [mat3.h:61](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L61) · [mat3.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3.c#L73)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4deb030113f99327).
 
 - [`math\linear\glmc_mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L19822)
 
-  **Call shape:**
+  **Call shape [`glmc_mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L19822):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_swap_col(mat := input_mat; col1 := input_col1; col2 := input_col2)
+  math\linear\cglm\glmc_mat3_swap_col(input_mat input_col1 input_col2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3.h:73](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L73)
+  Source: [mat3.h:73](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L73) · [mat3.c:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3.c#L91)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_36e921260a161123).
 
 - [`math\linear\glmc_mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L19842)
 
-  **Call shape:**
+  **Call shape [`glmc_mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L19842):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_swap_row(mat := input_mat; row1 := input_row1; row2 := input_row2)
+  math\linear\cglm\glmc_mat3_swap_row(input_mat input_row1 input_row2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3.h:77](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L77)
+  Source: [mat3.h:77](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L77) · [mat3.c:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3.c#L97)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ed714067a123c365).
 
 - [`math\linear\glmc_mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L27349)
 
-  **Call shape:**
+  **Call shape [`glmc_mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L27349):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_textrans(sx := input_sx; sy := input_sy; rot := input_rot; tx := input_tx; ty := input_ty; dest := input_dest)
+  math\linear\cglm\glmc_mat3_textrans(input_sx input_sy input_rot input_tx input_ty input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3.h:89](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L89)
+  Source: [mat3.h:89](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L89) · [mat3.c:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3.c#L115)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_22b0ba1d4c8f828d).
 
 - [`math\linear\glmc_mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L10478)
 
-  **Call shape:**
+  **Call shape [`glmc_mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L10478):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_trace(m := input_m)
+  math\linear\cglm\glmc_mat3_trace(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3.h:53](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L53)
+  Source: [mat3.h:53](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L53) · [mat3.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3.c#L61)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_384399c82e553aa3).
 
 - [`math\linear\glmc_mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L10492)
 
-  **Call shape:**
+  **Call shape [`glmc_mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L10492):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_transpose(m := input_m)
+  math\linear\cglm\glmc_mat3_transpose(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3.h:45](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L45)
+  Source: [mat3.h:45](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L45) · [mat3.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3.c#L49)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_473e366fb18751b6).
 
 - [`math\linear\glmc_mat3_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L10451)
 
-  **Call shape:**
+  **Call shape [`glmc_mat3_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L10451):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_transpose_to(m := input_m; dest := input_dest)
+  math\linear\cglm\glmc_mat3_transpose_to(input_m input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L41)
+  Source: [mat3.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L41) · [mat3.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3.c#L43)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_11be9ec591e502a8).
 
 - [`math\linear\glmc_mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L10558)
 
-  **Call shape:**
+  **Call shape [`glmc_mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L10558):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_zero(mat := input_mat)
+  math\linear\cglm\glmc_mat3_zero(input_mat)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3.h:29](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L29)
+  Source: [mat3.h:29](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L29) · [mat3.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3.c#L25)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ba907eaecc72ee1b).
 
 - [`math\linear\glms_mat3_`](../../docs/core_catalog/bindings/math.lm2#L7769)
 
-  **Call shape:**
+  **Call shape [`glms_mat3_`](../../docs/core_catalog/bindings/math.lm2#L7769):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_(arg1 := input_arg1)
+  math\linear\cglm\glms_mat3_(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3021,10 +3101,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L10619)
 
-  **Call shape:**
+  **Call shape [`glms_mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L10619):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_copy(mat := input_mat)
+  math\linear\cglm\glms_mat3_copy(input_mat)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3035,10 +3115,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat3_det`](../../docs/core_catalog/bindings/math.lm2#L10633)
 
-  **Call shape:**
+  **Call shape [`glms_mat3_det`](../../docs/core_catalog/bindings/math.lm2#L10633):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_det(mat := input_mat)
+  math\linear\cglm\glms_mat3_det(input_mat)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3049,7 +3129,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L27707)
 
-  **Call shape:**
+  **Call shape [`glms_mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L27707):**
 
   ```lm2
   math\linear\cglm\glms_mat3_identity()
@@ -3063,10 +3143,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17983)
 
-  **Call shape:**
+  **Call shape [`glms_mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17983):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_identity_array(mat := input_mat; count := input_count)
+  math\linear\cglm\glms_mat3_identity_array(input_mat input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3077,10 +3157,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L10624)
 
-  **Call shape:**
+  **Call shape [`glms_mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L10624):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_inv(mat := input_mat)
+  math\linear\cglm\glms_mat3_inv(input_mat)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3091,10 +3171,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat3_make`](../../docs/core_catalog/bindings/math.lm2#L9577)
 
-  **Call shape:**
+  **Call shape [`glms_mat3_make`](../../docs/core_catalog/bindings/math.lm2#L9577):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_make(src := input_src)
+  math\linear\cglm\glms_mat3_make(input_src)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3105,10 +3185,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L10592)
 
-  **Call shape:**
+  **Call shape [`glms_mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L10592):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_mul(m1 := input_m1; m2 := input_m2)
+  math\linear\cglm\glms_mat3_mul(input_m1 input_m2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3119,10 +3199,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19907)
 
-  **Call shape:**
+  **Call shape [`glms_mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19907):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_mulv(m := input_m; v := input_v)
+  math\linear\cglm\glms_mat3_mulv(input_m input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3133,10 +3213,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat3_print`](../../docs/core_catalog/bindings/math.lm2#L19861)
 
-  **Call shape:**
+  **Call shape [`glms_mat3_print`](../../docs/core_catalog/bindings/math.lm2#L19861):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_print(matrix := input_matrix; ostream := input_ostream)
+  math\linear\cglm\glms_mat3_print(input_matrix input_ostream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3147,10 +3227,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L25008)
 
-  **Call shape:**
+  **Call shape [`glms_mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L25008):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_rmc(r := input_r; m := input_m; c := input_c)
+  math\linear\cglm\glms_mat3_rmc(input_r input_m input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3161,10 +3241,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L19946)
 
-  **Call shape:**
+  **Call shape [`glms_mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L19946):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_scale(m := input_m; s := input_s)
+  math\linear\cglm\glms_mat3_scale(input_m input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3175,10 +3255,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L19994)
 
-  **Call shape:**
+  **Call shape [`glms_mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L19994):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_swap_col(mat := input_mat; col1 := input_col1; col2 := input_col2)
+  math\linear\cglm\glms_mat3_swap_col(input_mat input_col1 input_col2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3189,10 +3269,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L20007)
 
-  **Call shape:**
+  **Call shape [`glms_mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L20007):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_swap_row(mat := input_mat; row1 := input_row1; row2 := input_row2)
+  math\linear\cglm\glms_mat3_swap_row(input_mat input_row1 input_row2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3203,10 +3283,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L16306)
 
-  **Call shape:**
+  **Call shape [`glms_mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L16306):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_textrans(sx := input_sx; sy := input_sy; rot := input_rot; tx := input_tx; ty := input_ty)
+  math\linear\cglm\glms_mat3_textrans(input_sx input_sy input_rot input_tx input_ty)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3217,10 +3297,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L10610)
 
-  **Call shape:**
+  **Call shape [`glms_mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L10610):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_trace(m := input_m)
+  math\linear\cglm\glms_mat3_trace(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3231,10 +3311,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L10581)
 
-  **Call shape:**
+  **Call shape [`glms_mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L10581):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_transpose(m := input_m)
+  math\linear\cglm\glms_mat3_transpose(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3245,7 +3325,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L27712)
 
-  **Call shape:**
+  **Call shape [`glms_mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L27712):**
 
   ```lm2
   math\linear\cglm\glms_mat3_zero()
@@ -3275,10 +3355,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Result:** simd_float4x4
 
-  **Call shape:**
+  **Call shape [`glm_mat4_applesimd`](../../docs/core_catalog/bindings/math.lm2#L10817):**
 
   ```lm2
-  math\linear\cglm\mat4_applesimd(m := input_m)
+  math\linear\cglm\mat4_applesimd(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3291,10 +3371,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   copy all members of [mat] to [dest]
 
-  **Call shape:**
+  **Call shape [`glm_mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L10899):**
 
   ```lm2
-  math\linear\cglm\mat4_copy(mat := input_mat; dest := input_dest)
+  math\linear\cglm\mat4_copy(input_mat input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3309,10 +3389,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Result:** determinant
 
-  **Call shape:**
+  **Call shape [`glm_mat4_det`](../../docs/core_catalog/bindings/math.lm2#L10936):**
 
   ```lm2
-  math\linear\cglm\mat4_det(mat := input_mat)
+  math\linear\cglm\mat4_det(input_mat)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3336,6 +3416,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`glm_mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L10967):**
+
+  ```lm2
+  math\linear\cglm\mat4_identity(input_mat)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [mat4.h:153](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat4.h#L153) · [mat4.h:169](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat4.h#L169)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_355bd679d6a80ea4).
@@ -3344,10 +3432,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   make given matrix array's each element identity matrix
 
-  **Call shape:**
+  **Call shape [`glm_mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L18001):**
 
   ```lm2
-  math\linear\cglm\mat4_identity_array(mat := input_mat; count := input_count)
+  math\linear\cglm\mat4_identity_array(input_mat input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3360,10 +3448,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   copy mat3 to mat4's upper-left
 
-  **Call shape:**
+  **Call shape [`glm_mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L19500):**
 
   ```lm2
-  math\linear\cglm\mat4_ins3(mat := input_mat; dest := input_dest)
+  math\linear\cglm\mat4_ins3(input_mat input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3376,10 +3464,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   inverse mat4 and store in dest
 
-  **Call shape:**
+  **Call shape [`glm_mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L10906):**
 
   ```lm2
-  math\linear\cglm\mat4_inv(mat := input_mat; dest := input_dest)
+  math\linear\cglm\mat4_inv(input_mat input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3392,10 +3480,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   inverse mat4 and store in dest
 
-  **Call shape:**
+  **Call shape [`glm_mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L10913):**
 
   ```lm2
-  math\linear\cglm\mat4_inv_fast(mat := input_mat; dest := input_dest)
+  math\linear\cglm\mat4_inv_fast(input_mat input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3408,10 +3496,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Create mat4 matrix from pointer
 
-  **Call shape:**
+  **Call shape [`glm_mat4_make`](../../docs/core_catalog/bindings/math.lm2#L18171):**
 
   ```lm2
-  math\linear\cglm\mat4_make(src := input_src; dest := input_dest)
+  math\linear\cglm\mat4_make(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3433,6 +3521,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`glm_mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L10753):**
+
+  ```lm2
+  math\linear\cglm\mat4_mul(input_m1 input_m2 input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [mat4.h:301](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat4.h#L301) · [mat4.h:317](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat4.h#L317)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a4cc7e27221a3f88).
@@ -3451,6 +3547,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`glm_mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L18022):**
+
+  ```lm2
+  math\linear\cglm\mat4_mulN(input_matrices input_len input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [mat4.h:356](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat4.h#L356) · [mat4.h:377](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat4.h#L377)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_86f17b27f15a4441).
@@ -3459,10 +3563,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   multiply mat4 with vec4 (column vector) and store in dest vector
 
-  **Call shape:**
+  **Call shape [`glm_mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L21240):**
 
   ```lm2
-  math\linear\cglm\mat4_mulv(m := input_m; v := input_v; dest := input_dest)
+  math\linear\cglm\mat4_mulv(input_m input_v input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3475,10 +3579,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   multiply vector with mat4
 
-  **Call shape:**
+  **Call shape [`glm_mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L21195):**
 
   ```lm2
-  math\linear\cglm\mat4_mulv3(m := input_m; v := input_v; last := input_last; dest := input_dest)
+  math\linear\cglm\mat4_mulv3(input_m input_v input_last input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3491,10 +3595,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   copy upper-left of mat4 to mat3
 
-  **Call shape:**
+  **Call shape [`glm_mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L20909):**
 
   ```lm2
-  math\linear\cglm\mat4_pick3(mat := input_mat; dest := input_dest)
+  math\linear\cglm\mat4_pick3(input_mat input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3507,10 +3611,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   copy upper-left of mat4 to mat3 (transposed)
 
-  **Call shape:**
+  **Call shape [`glm_mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L20916):**
 
   ```lm2
-  math\linear\cglm\mat4_pick3t(mat := input_mat; dest := input_dest)
+  math\linear\cglm\mat4_pick3t(input_mat input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3521,10 +3625,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\mat4_print`](../../docs/core_catalog/bindings/math.lm2#L20252)
 
-  **Call shape:**
+  **Call shape [`glm_mat4_print`](../../docs/core_catalog/bindings/math.lm2#L20252):**
 
   ```lm2
-  math\linear\cglm\mat4_print(matrix := input_matrix; ostream := input_ostream)
+  math\linear\cglm\mat4_print(input_matrix input_ostream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3539,10 +3643,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Result:** scalar value e.g. B(s)
 
-  **Call shape:**
+  **Call shape [`glm_mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L25445):**
 
   ```lm2
-  math\linear\cglm\mat4_rmc(r := input_r; m := input_m; c := input_c)
+  math\linear\cglm\mat4_rmc(input_r input_m input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3555,10 +3659,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   scale (multiply with scalar) matrix
 
-  **Call shape:**
+  **Call shape [`glm_mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L21372):**
 
   ```lm2
-  math\linear\cglm\mat4_scale(m := input_m; s := input_s)
+  math\linear\cglm\mat4_scale(input_m input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3571,10 +3675,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   scale (multiply with scalar) matrix without simd optimization
 
-  **Call shape:**
+  **Call shape [`glm_mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L21379):**
 
   ```lm2
-  math\linear\cglm\mat4_scale_p(m := input_m; s := input_s)
+  math\linear\cglm\mat4_scale_p(input_m input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3587,10 +3691,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   swap two matrix columns
 
-  **Call shape:**
+  **Call shape [`glm_mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L21819):**
 
   ```lm2
-  math\linear\cglm\mat4_swap_col(mat := input_mat; col1 := input_col1; col2 := input_col2)
+  math\linear\cglm\mat4_swap_col(input_mat input_col1 input_col2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3603,10 +3707,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   swap two matrix rows
 
-  **Call shape:**
+  **Call shape [`glm_mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L21839):**
 
   ```lm2
-  math\linear\cglm\mat4_swap_row(mat := input_mat; row1 := input_row1; row2 := input_row2)
+  math\linear\cglm\mat4_swap_row(input_mat input_row1 input_row2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3619,10 +3723,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Create mat4 matrix from texture transform parameters
 
-  **Call shape:**
+  **Call shape [`glm_mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L27390):**
 
   ```lm2
-  math\linear\cglm\mat4_textrans(sx := input_sx; sy := input_sy; rot := input_rot; tx := input_tx; ty := input_ty; dest := input_dest)
+  math\linear\cglm\mat4_textrans(input_sx input_sy input_rot input_tx input_ty input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3635,10 +3739,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   trace of matrix
 
-  **Call shape:**
+  **Call shape [`glm_mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L10837):**
 
   ```lm2
-  math\linear\cglm\mat4_trace(m := input_m)
+  math\linear\cglm\mat4_trace(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3651,10 +3755,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   trace of matrix (rotation part)
 
-  **Call shape:**
+  **Call shape [`glm_mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L10843):**
 
   ```lm2
-  math\linear\cglm\mat4_trace3(m := input_m)
+  math\linear\cglm\mat4_trace3(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3667,10 +3771,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   transpose mat4 and store result in same matrix
 
-  **Call shape:**
+  **Call shape [`glm_mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L10857):**
 
   ```lm2
-  math\linear\cglm\mat4_transpose(m := input_m)
+  math\linear\cglm\mat4_transpose(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3683,10 +3787,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   transpose mat4 and store in dest
 
-  **Call shape:**
+  **Call shape [`glm_mat4_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L10786):**
 
   ```lm2
-  math\linear\cglm\mat4_transpose_to(m := input_m; dest := input_dest)
+  math\linear\cglm\mat4_transpose_to(input_m input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3699,10 +3803,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   copy all members of [mat] to [dest]
 
-  **Call shape:**
+  **Call shape [`glm_mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L10920):**
 
   ```lm2
-  math\linear\cglm\mat4_ucopy(mat := input_mat; dest := input_dest)
+  math\linear\cglm\mat4_ucopy(input_mat input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3715,10 +3819,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   make given matrix zero.
 
-  **Call shape:**
+  **Call shape [`glm_mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L10973):**
 
   ```lm2
-  math\linear\cglm\mat4_zero(mat := input_mat)
+  math\linear\cglm\mat4_zero(input_mat)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3731,10 +3835,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   define a picking region
 
-  **Call shape:**
+  **Call shape [`glm_pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L23014):**
 
   ```lm2
-  math\linear\cglm\pickmatrix(center := input_center; size := input_size; vp := input_vp; dest := input_dest)
+  math\linear\cglm\pickmatrix(input_center input_size input_vp input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3745,108 +3849,108 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glmc_mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L10867)
 
-  **Call shape:**
+  **Call shape [`glmc_mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L10867):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_copy(mat := input_mat; dest := input_dest)
+  math\linear\cglm\glmc_mat4_copy(input_mat input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L26)
+  Source: [mat4.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L26) · [mat4.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L19)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3213789def1336b3).
 
 - [`math\linear\glmc_mat4_det`](../../docs/core_catalog/bindings/math.lm2#L10929)
 
-  **Call shape:**
+  **Call shape [`glmc_mat4_det`](../../docs/core_catalog/bindings/math.lm2#L10929):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_det(mat := input_mat)
+  math\linear\cglm\glmc_mat4_det(input_mat)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:98](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L98)
+  Source: [mat4.h:98](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L98) · [mat4.c:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L127)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_bdabbf5d261364c6).
 
 - [`math\linear\glmc_mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L10949)
 
-  **Call shape:**
+  **Call shape [`glmc_mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L10949):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_identity(mat := input_mat)
+  math\linear\cglm\glmc_mat4_identity(input_mat)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L30)
+  Source: [mat4.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L30) · [mat4.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L25)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6a30d7bdaa044b41).
 
 - [`math\linear\glmc_mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17994)
 
-  **Call shape:**
+  **Call shape [`glmc_mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17994):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_identity_array(mat := input_mat; count := input_count)
+  math\linear\cglm\glmc_mat4_identity_array(input_mat input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L34)
+  Source: [mat4.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L34) · [mat4.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L31)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2c896128b3ac1588).
 
 - [`math\linear\glmc_mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L19493)
 
-  **Call shape:**
+  **Call shape [`glmc_mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L19493):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_ins3(mat := input_mat; dest := input_dest)
+  math\linear\cglm\glmc_mat4_ins3(input_mat input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:50](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L50)
+  Source: [mat4.h:50](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L50) · [mat4.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L55)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d96d2043e94ead5b).
 
 - [`math\linear\glmc_mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L10873)
 
-  **Call shape:**
+  **Call shape [`glmc_mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L10873):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_inv(mat := input_mat; dest := input_dest)
+  math\linear\cglm\glmc_mat4_inv(input_mat input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:102](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L102)
+  Source: [mat4.h:102](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L102) · [mat4.c:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L133)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a73f0eddbc6b3015).
 
 - [`math\linear\glmc_mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L10879)
 
-  **Call shape:**
+  **Call shape [`glmc_mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L10879):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_inv_fast(mat := input_mat; dest := input_dest)
+  math\linear\cglm\glmc_mat4_inv_fast(input_mat input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:110](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L110)
+  Source: [mat4.h:110](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L110) · [mat4.c:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L145)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_80c9827f779ecbd5).
 
 - [`math\linear\glmc_mat4_inv_precise`](../../docs/core_catalog/bindings/math.lm2#L10885)
 
-  **Call shape:**
+  **Call shape [`glmc_mat4_inv_precise`](../../docs/core_catalog/bindings/math.lm2#L10885):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_inv_precise(mat := input_mat; dest := input_dest)
+  math\linear\cglm\glmc_mat4_inv_precise(input_mat input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3857,108 +3961,108 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glmc_mat4_make`](../../docs/core_catalog/bindings/math.lm2#L18164)
 
-  **Call shape:**
+  **Call shape [`glmc_mat4_make`](../../docs/core_catalog/bindings/math.lm2#L18164):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_make(src := input_src; dest := input_dest)
+  math\linear\cglm\glmc_mat4_make(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:126](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L126)
+  Source: [mat4.h:126](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L126) · [mat4.c:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L169)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6498661a64de2cfe).
 
 - [`math\linear\glmc_mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L10730)
 
-  **Call shape:**
+  **Call shape [`glmc_mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L10730):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_mul(m1 := input_m1; m2 := input_m2; dest := input_dest)
+  math\linear\cglm\glmc_mat4_mul(input_m1 input_m2 input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:54](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L54)
+  Source: [mat4.h:54](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L54) · [mat4.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L61)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9a2f5f2d3ef418d1).
 
 - [`math\linear\glmc_mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L18014)
 
-  **Call shape:**
+  **Call shape [`glmc_mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L18014):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_mulN(matrices := input_matrices; len := input_len; dest := input_dest)
+  math\linear\cglm\glmc_mat4_mulN(input_matrices input_len input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:58](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L58)
+  Source: [mat4.h:58](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L58) · [mat4.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L67)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4cacc0a6447e835d).
 
 - [`math\linear\glmc_mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L21232)
 
-  **Call shape:**
+  **Call shape [`glmc_mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L21232):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_mulv(m := input_m; v := input_v; dest := input_dest)
+  math\linear\cglm\glmc_mat4_mulv(input_m input_v input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:62](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L62)
+  Source: [mat4.h:62](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L62) · [mat4.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L73)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_db52befa28de7620).
 
 - [`math\linear\glmc_mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L21186)
 
-  **Call shape:**
+  **Call shape [`glmc_mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L21186):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_mulv3(m := input_m; v := input_v; last := input_last; dest := input_dest)
+  math\linear\cglm\glmc_mat4_mulv3(input_m input_v input_last input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:66](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L66)
+  Source: [mat4.h:66](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L66) · [mat4.c:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L79)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d682f19e481a33ca).
 
 - [`math\linear\glmc_mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L20896)
 
-  **Call shape:**
+  **Call shape [`glmc_mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L20896):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_pick3(mat := input_mat; dest := input_dest)
+  math\linear\cglm\glmc_mat4_pick3(input_mat input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:42](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L42)
+  Source: [mat4.h:42](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L42) · [mat4.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L43)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a5699a557d462ccc).
 
 - [`math\linear\glmc_mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L20902)
 
-  **Call shape:**
+  **Call shape [`glmc_mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L20902):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_pick3t(mat := input_mat; dest := input_dest)
+  math\linear\cglm\glmc_mat4_pick3t(input_mat input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:46](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L46)
+  Source: [mat4.h:46](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L46) · [mat4.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L49)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f3efd4daa396ab53).
 
 - [`math\linear\glmc_mat4_print`](../../docs/core_catalog/bindings/math.lm2#L20246)
 
-  **Call shape:**
+  **Call shape [`glmc_mat4_print`](../../docs/core_catalog/bindings/math.lm2#L20246):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_print(matrix := input_matrix; ostream := input_ostream)
+  math\linear\cglm\glmc_mat4_print(input_matrix input_ostream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3969,141 +4073,141 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glmc_mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L25436)
 
-  **Call shape:**
+  **Call shape [`glmc_mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L25436):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_rmc(r := input_r; m := input_m; c := input_c)
+  math\linear\cglm\glmc_mat4_rmc(input_r input_m input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:122](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L122)
+  Source: [mat4.h:122](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L122) · [mat4.c:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L163)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a10cc9eb078f1c4e).
 
 - [`math\linear\glmc_mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L21353)
 
-  **Call shape:**
+  **Call shape [`glmc_mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L21353):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_scale(m := input_m; s := input_s)
+  math\linear\cglm\glmc_mat4_scale(input_m input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:94](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L94)
+  Source: [mat4.h:94](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L94) · [mat4.c:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L121)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_428e2320b986de07).
 
 - [`math\linear\glmc_mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L21359)
 
-  **Call shape:**
+  **Call shape [`glmc_mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L21359):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_scale_p(m := input_m; s := input_s)
+  math\linear\cglm\glmc_mat4_scale_p(input_m input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:90](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L90)
+  Source: [mat4.h:90](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L90) · [mat4.c:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L115)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_aa6bdb924b2f1511).
 
 - [`math\linear\glmc_mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L21811)
 
-  **Call shape:**
+  **Call shape [`glmc_mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L21811):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_swap_col(mat := input_mat; col1 := input_col1; col2 := input_col2)
+  math\linear\cglm\glmc_mat4_swap_col(input_mat input_col1 input_col2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:114](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L114)
+  Source: [mat4.h:114](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L114) · [mat4.c:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L151)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_33321eeebb3119f4).
 
 - [`math\linear\glmc_mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L21831)
 
-  **Call shape:**
+  **Call shape [`glmc_mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L21831):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_swap_row(mat := input_mat; row1 := input_row1; row2 := input_row2)
+  math\linear\cglm\glmc_mat4_swap_row(input_mat input_row1 input_row2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:118](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L118)
+  Source: [mat4.h:118](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L118) · [mat4.c:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L157)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d8acca9b7a7a1e82).
 
 - [`math\linear\glmc_mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L27379)
 
-  **Call shape:**
+  **Call shape [`glmc_mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L27379):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_textrans(sx := input_sx; sy := input_sy; rot := input_rot; tx := input_tx; ty := input_ty; dest := input_dest)
+  math\linear\cglm\glmc_mat4_textrans(input_sx input_sy input_rot input_tx input_ty input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:130](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L130)
+  Source: [mat4.h:130](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L130) · [mat4.c:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L175)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f3047d557bed9743).
 
 - [`math\linear\glmc_mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L10826)
 
-  **Call shape:**
+  **Call shape [`glmc_mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L10826):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_trace(m := input_m)
+  math\linear\cglm\glmc_mat4_trace(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:70](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L70)
+  Source: [mat4.h:70](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L70) · [mat4.c:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L85)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_aedf7fd8481f08bb).
 
 - [`math\linear\glmc_mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L10831)
 
-  **Call shape:**
+  **Call shape [`glmc_mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L10831):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_trace3(m := input_m)
+  math\linear\cglm\glmc_mat4_trace3(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:74](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L74)
+  Source: [mat4.h:74](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L74) · [mat4.c:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L91)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_90d3ea895843d49a).
 
 - [`math\linear\glmc_mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L10851)
 
-  **Call shape:**
+  **Call shape [`glmc_mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L10851):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_transpose(m := input_m)
+  math\linear\cglm\glmc_mat4_transpose(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:86](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L86)
+  Source: [mat4.h:86](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L86) · [mat4.c:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L109)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6ab2824c086d3789).
 
 - [`math\linear\glmc_mat4_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L10779)
 
-  **Call shape:**
+  **Call shape [`glmc_mat4_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L10779):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_transpose_to(m := input_m; dest := input_dest)
+  math\linear\cglm\glmc_mat4_transpose_to(input_m input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:82](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L82)
+  Source: [mat4.h:82](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L82) · [mat4.c:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L103)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9eeb2a24b86b8ffb).
 
@@ -4111,10 +4215,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   DEPRECATED! use _copy, _ucopy versions
 
-  **Call shape:**
+  **Call shape [`glmc_mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L10892):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_ucopy(mat := input_mat; dest := input_dest)
+  math\linear\cglm\glmc_mat4_ucopy(input_mat input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4125,38 +4229,38 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glmc_mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L10954)
 
-  **Call shape:**
+  **Call shape [`glmc_mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L10954):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_zero(mat := input_mat)
+  math\linear\cglm\glmc_mat4_zero(input_mat)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L38)
+  Source: [mat4.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L38) · [mat4.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L37)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_01c42f042c6e41b3).
 
 - [`math\linear\glmc_pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L23005)
 
-  **Call shape:**
+  **Call shape [`glmc_pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L23005):**
 
   ```lm2
-  math\linear\cglm\glmc_pickmatrix(center := input_center; size := input_size; vp := input_vp; dest := input_dest)
+  math\linear\cglm\glmc_pickmatrix(input_center input_size input_vp input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [project.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/project.h#L34)
+  Source: [project.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/project.h#L34) · [project.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/project.c#L37)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_249d66d86f0357b2).
 
 - [`math\linear\glms_mat4_`](../../docs/core_catalog/bindings/math.lm2#L7787)
 
-  **Call shape:**
+  **Call shape [`glms_mat4_`](../../docs/core_catalog/bindings/math.lm2#L7787):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_(arg1 := input_arg1)
+  math\linear\cglm\glms_mat4_(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4167,10 +4271,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L11196)
 
-  **Call shape:**
+  **Call shape [`glms_mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L11196):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_copy(mat := input_mat)
+  math\linear\cglm\glms_mat4_copy(input_mat)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4181,10 +4285,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat4_det`](../../docs/core_catalog/bindings/math.lm2#L11234)
 
-  **Call shape:**
+  **Call shape [`glms_mat4_det`](../../docs/core_catalog/bindings/math.lm2#L11234):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_det(mat := input_mat)
+  math\linear\cglm\glms_mat4_det(input_mat)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4195,7 +4299,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L27736)
 
-  **Call shape:**
+  **Call shape [`glms_mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L27736):**
 
   ```lm2
   math\linear\cglm\glms_mat4_identity()
@@ -4209,10 +4313,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L18033)
 
-  **Call shape:**
+  **Call shape [`glms_mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L18033):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_identity_array(mat := input_mat; count := input_count)
+  math\linear\cglm\glms_mat4_identity_array(input_mat input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4223,10 +4327,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L19873)
 
-  **Call shape:**
+  **Call shape [`glms_mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L19873):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_ins3(mat := input_mat; dest := input_dest)
+  math\linear\cglm\glms_mat4_ins3(input_mat input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4237,10 +4341,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L11201)
 
-  **Call shape:**
+  **Call shape [`glms_mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L11201):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_inv(mat := input_mat)
+  math\linear\cglm\glms_mat4_inv(input_mat)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4251,10 +4355,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L11206)
 
-  **Call shape:**
+  **Call shape [`glms_mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L11206):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_inv_fast(mat := input_mat)
+  math\linear\cglm\glms_mat4_inv_fast(input_mat)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4265,10 +4369,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat4_make`](../../docs/core_catalog/bindings/math.lm2#L9604)
 
-  **Call shape:**
+  **Call shape [`glms_mat4_make`](../../docs/core_catalog/bindings/math.lm2#L9604):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_make(src := input_src)
+  math\linear\cglm\glms_mat4_make(input_src)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4279,10 +4383,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L11119)
 
-  **Call shape:**
+  **Call shape [`glms_mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L11119):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_mul(m1 := input_m1; m2 := input_m2)
+  math\linear\cglm\glms_mat4_mul(input_m1 input_m2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4293,10 +4397,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L18045)
 
-  **Call shape:**
+  **Call shape [`glms_mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L18045):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_mulN(matrices := input_matrices; len := input_len)
+  math\linear\cglm\glms_mat4_mulN(input_matrices input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4307,10 +4411,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L22348)
 
-  **Call shape:**
+  **Call shape [`glms_mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L22348):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_mulv(m := input_m; v := input_v)
+  math\linear\cglm\glms_mat4_mulv(input_m input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4321,10 +4425,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L22308)
 
-  **Call shape:**
+  **Call shape [`glms_mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L22308):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_mulv3(m := input_m; v := input_v; last := input_last)
+  math\linear\cglm\glms_mat4_mulv3(input_m input_v input_last)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4335,10 +4439,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L11220)
 
-  **Call shape:**
+  **Call shape [`glms_mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L11220):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_pick3(mat := input_mat)
+  math\linear\cglm\glms_mat4_pick3(input_mat)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4349,10 +4453,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L11225)
 
-  **Call shape:**
+  **Call shape [`glms_mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L11225):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_pick3t(mat := input_mat)
+  math\linear\cglm\glms_mat4_pick3t(input_mat)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4365,10 +4469,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Functions: CGLM_INLINE void glms_mat4_print(mat4s matrix, FILE *ostream); CGLM_INLINE void glms_mat3_print(mat3s matrix, FILE *ostream); CGLM_INLINE void glms_vec4_print(vec4s vec, FILE *ostream); CGLM_INLINE void glms_ivec4_print(ivec3s vec, FILE *ostream); CGLM_INLINE void glms_vec3_print(vec3s vec, FILE *ostream); CGLM_INLINE void glms_ivec3_print(ivec3s vec, FILE *ostream); CGLM_INLINE void glms_vec2_print(vec2s vec, FILE *ostream); CGLM_INLINE void glms_ivec2_print(ivec3s vec, FILE *ostream); CGLM_INLINE void glms_versor_print(versor vec, FILE *ostream); CGLM_INLINE void glms_aabb_print(vec3s bbox[2], const char *tag, FILE *ostream);
 
-  **Call shape:**
+  **Call shape [`glms_mat4_print`](../../docs/core_catalog/bindings/math.lm2#L21854):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_print(matrix := input_matrix; ostream := input_ostream)
+  math\linear\cglm\glms_mat4_print(input_matrix input_ostream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4379,10 +4483,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L25955)
 
-  **Call shape:**
+  **Call shape [`glms_mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L25955):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_rmc(r := input_r; m := input_m; c := input_c)
+  math\linear\cglm\glms_mat4_rmc(input_r input_m input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4393,10 +4497,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L22439)
 
-  **Call shape:**
+  **Call shape [`glms_mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L22439):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_scale(m := input_m; s := input_s)
+  math\linear\cglm\glms_mat4_scale(input_m input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4407,10 +4511,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L22445)
 
-  **Call shape:**
+  **Call shape [`glms_mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L22445):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_scale_p(m := input_m; s := input_s)
+  math\linear\cglm\glms_mat4_scale_p(input_m input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4421,10 +4525,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L22711)
 
-  **Call shape:**
+  **Call shape [`glms_mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L22711):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_swap_col(mat := input_mat; col1 := input_col1; col2 := input_col2)
+  math\linear\cglm\glms_mat4_swap_col(input_mat input_col1 input_col2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4435,10 +4539,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L22724)
 
-  **Call shape:**
+  **Call shape [`glms_mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L22724):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_swap_row(mat := input_mat; row1 := input_row1; row2 := input_row2)
+  math\linear\cglm\glms_mat4_swap_row(input_mat input_row1 input_row2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4449,10 +4553,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L16323)
 
-  **Call shape:**
+  **Call shape [`glms_mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L16323):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_textrans(sx := input_sx; sy := input_sy; rot := input_rot; tx := input_tx; ty := input_ty)
+  math\linear\cglm\glms_mat4_textrans(input_sx input_sy input_rot input_tx input_ty)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4463,10 +4567,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L11182)
 
-  **Call shape:**
+  **Call shape [`glms_mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L11182):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_trace(m := input_m)
+  math\linear\cglm\glms_mat4_trace(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4477,10 +4581,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L11187)
 
-  **Call shape:**
+  **Call shape [`glms_mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L11187):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_trace3(m := input_m)
+  math\linear\cglm\glms_mat4_trace3(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4491,10 +4595,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L11108)
 
-  **Call shape:**
+  **Call shape [`glms_mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L11108):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_transpose(m := input_m)
+  math\linear\cglm\glms_mat4_transpose(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4505,10 +4609,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L11211)
 
-  **Call shape:**
+  **Call shape [`glms_mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L11211):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_ucopy(mat := input_mat)
+  math\linear\cglm\glms_mat4_ucopy(input_mat)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4519,7 +4623,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
 - [`math\linear\glms_mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L27741)
 
-  **Call shape:**
+  **Call shape [`glms_mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L27741):**
 
   ```lm2
   math\linear\cglm\glms_mat4_zero()

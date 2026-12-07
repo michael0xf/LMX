@@ -11,7 +11,7 @@ MakeAdder:
     int: first
     return: @
     make:
-        @: owner (merge(@AdderPrototype; ()))
+        @: owner (merge(@AdderPrototype, ()))
         owner := parent(@owner\Add)
         owner\first := first
         return: @owner\Add\add

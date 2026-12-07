@@ -58,13 +58,13 @@ CODE R0, внутренность `D` — DATA (`selfbuild/tests/graph/call_prod
 `dev/structural_call/opus/s1-controls/`.
 
 1. **Раннее короткое имя — отказ** (`a1_short_before.lm2`). В DATA `D` дочернее `Before` с
-   `return: SumContext\sum(first := 2; second := 3)` написано выше `const: SumContext(…)`. Ранее видимой привязки
+   `return: SumContext\sum(first := 2, second := 3)` написано выше `const: SumContext(…)`. Ранее видимой привязки
    `SumContext` нет: отказ разрешения короткого имени. Расписка — три вещи (Fable, раздел 18): gdb на native-бинарнике —
    отказ чтения имени `SumContext` с ответом 3 и ни одного входа в `sum`; interp отвечает 3; парная `a2` той же формы
    даёт 5. Выход 1 сам по себе отказа имени не доказывает.
 2. **Явный путь к SumContext — 5** (`a2_path_before.lm2`). Тот же порядок записей; `Before` достигает `sum` явным
    путём по физическим полям от уже доступной базы: имя `D` внутри собственного объявления не предполагается видимым,
-   база передаётся входом `@: base 0` — `D\Before(base := D)`, путь `base\const\SumContext\sum(first := 2; second := 3)`
+   база передаётся входом `@: base 0` — `D\Before(base := D)`, путь `base\const\SumContext\sum(first := 2, second := 3)`
    (шаги: вход `base`, запись `const` по её собственному слову, `SumContext`, `sum`). Трасса:
    достигнутый `sum` — тот самый узел построенного графа (поле `const` → `SumContext` → `sum` записи `D`).
 3. **Вызов после объявления — 5** (`a3_short_after.lm2`). `After` ниже `const:`, короткое имя.

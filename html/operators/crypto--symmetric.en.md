@@ -43,10 +43,10 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   **Result:** The next block counter: initial ctr plus ceil(text_size / 64), in the declared unsigned counter type. It is not an authentication result.
 
-  **Call shape:**
+  **Call shape [`crypto_chacha20_djb`](../../docs/core_catalog/bindings/crypto.lm2#L24050):**
 
   ```lm2
-  crypto\monocypher\crypto_chacha20_djb(cipher_text := input_cipher_text; plain_text := input_plain_text; text_size := input_text_size; key := input_key; nonce := input_nonce; ctr := input_ctr)
+  crypto\monocypher\crypto_chacha20_djb(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -61,10 +61,10 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   **Result:** No C return value; the result is written to out.
 
-  **Call shape:**
+  **Call shape [`crypto_chacha20_h`](../../docs/core_catalog/bindings/crypto.lm2#L23674):**
 
   ```lm2
-  crypto\monocypher\crypto_chacha20_h(out := input_out; key := input_key; in := input_in)
+  crypto\monocypher\crypto_chacha20_h(input_out input_key input_in)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -79,10 +79,10 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   **Result:** The next block counter: initial ctr plus ceil(text_size / 64), in the declared unsigned counter type. It is not an authentication result.
 
-  **Call shape:**
+  **Call shape [`crypto_chacha20_ietf`](../../docs/core_catalog/bindings/crypto.lm2#L24077):**
 
   ```lm2
-  crypto\monocypher\crypto_chacha20_ietf(cipher_text := input_cipher_text; plain_text := input_plain_text; text_size := input_text_size; key := input_key; nonce := input_nonce; ctr := input_ctr)
+  crypto\monocypher\crypto_chacha20_ietf(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -97,10 +97,10 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   **Result:** The next block counter: initial ctr plus ceil(text_size / 64), in the declared unsigned counter type. It is not an authentication result.
 
-  **Call shape:**
+  **Call shape [`crypto_chacha20_x`](../../docs/core_catalog/bindings/crypto.lm2#L24104):**
 
   ```lm2
-  crypto\monocypher\crypto_chacha20_x(cipher_text := input_cipher_text; plain_text := input_plain_text; text_size := input_text_size; key := input_key; nonce := input_nonce; ctr := input_ctr)
+  crypto\monocypher\crypto_chacha20_x(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -111,10 +111,10 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
 - [`crypto\crypto_core_hchacha20`](../../docs/core_catalog/bindings/crypto.lm2#L3090)
 
-  **Call shape:**
+  **Call shape [`crypto_core_hchacha20`](../../docs/core_catalog/bindings/crypto.lm2#L3090):**
 
   ```lm2
-  crypto\libsodium\crypto_core_hchacha20(out := input_out; in := input_in; k := input_k; c := input_c)
+  crypto\libsodium\crypto_core_hchacha20(input_out input_in input_k input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -125,7 +125,7 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
 - [`crypto\crypto_core_hchacha20_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6610)
 
-  **Call shape:**
+  **Call shape [`crypto_core_hchacha20_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6610):**
 
   ```lm2
   crypto\libsodium\crypto_core_hchacha20_constbytes()
@@ -139,7 +139,7 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
 - [`crypto\crypto_core_hchacha20_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6615)
 
-  **Call shape:**
+  **Call shape [`crypto_core_hchacha20_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6615):**
 
   ```lm2
   crypto\libsodium\crypto_core_hchacha20_inputbytes()
@@ -153,7 +153,7 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
 - [`crypto\crypto_core_hchacha20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6620)
 
-  **Call shape:**
+  **Call shape [`crypto_core_hchacha20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6620):**
 
   ```lm2
   crypto\libsodium\crypto_core_hchacha20_keybytes()
@@ -167,7 +167,7 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
 - [`crypto\crypto_core_hchacha20_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6625)
 
-  **Call shape:**
+  **Call shape [`crypto_core_hchacha20_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6625):**
 
   ```lm2
   crypto\libsodium\crypto_core_hchacha20_outputbytes()
@@ -183,10 +183,10 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   ChaCha20 with a 64-bit nonce and a 64-bit counter, as originally designed
 
-  **Call shape:**
+  **Call shape [`crypto_stream_chacha20`](../../docs/core_catalog/bindings/crypto.lm2#L2925):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_chacha20(c := input_c; clen := input_clen; n := input_n; k := input_k)
+  crypto\libsodium\crypto_stream_chacha20(input_c input_clen input_n input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -197,15 +197,15 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
 - [`crypto\crypto_stream_chacha20_ietf`](../../docs/core_catalog/bindings/crypto.lm2#L2933)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_chacha20_ietf`](../../docs/core_catalog/bindings/crypto.lm2#L2933):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_chacha20_ietf(c := input_c; clen := input_clen; n := input_n; k := input_k)
+  crypto\libsodium\crypto_stream_chacha20_ietf(input_c input_clen input_n input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_stream_chacha20.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_chacha20.h#L75)
+  Source: [crypto_stream_chacha20.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_chacha20.h#L75) · [stream_chacha20.c:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/chacha20/stream_chacha20.c#L126)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d7242f529a0e2c55).
 
@@ -213,7 +213,7 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   ChaCha20 with a 96-bit nonce and a 32-bit counter (IETF)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_chacha20_ietf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7675):**
 
   ```lm2
   crypto\libsodium\crypto_stream_chacha20_ietf_keybytes()
@@ -227,21 +227,21 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
 - [`crypto\crypto_stream_chacha20_ietf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2127)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_chacha20_ietf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2127):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_chacha20_ietf_keygen(k := input_k)
+  crypto\libsodium\crypto_stream_chacha20_ietf_keygen(input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_stream_chacha20.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_chacha20.h#L93)
+  Source: [crypto_stream_chacha20.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_chacha20.h#L93) · [stream_chacha20.c:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/chacha20/stream_chacha20.c#L159)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f2bc6d32c93487a0).
 
 - [`crypto\crypto_stream_chacha20_ietf_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7680)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_chacha20_ietf_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7680):**
 
   ```lm2
   crypto\libsodium\crypto_stream_chacha20_ietf_messagebytes_max()
@@ -255,7 +255,7 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
 - [`crypto\crypto_stream_chacha20_ietf_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7685)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_chacha20_ietf_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7685):**
 
   ```lm2
   crypto\libsodium\crypto_stream_chacha20_ietf_noncebytes()
@@ -269,35 +269,35 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
 - [`crypto\crypto_stream_chacha20_ietf_xor`](../../docs/core_catalog/bindings/crypto.lm2#L2689)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_chacha20_ietf_xor`](../../docs/core_catalog/bindings/crypto.lm2#L2689):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_chacha20_ietf_xor(c := input_c; m := input_m; mlen := input_mlen; n := input_n; k := input_k)
+  crypto\libsodium\crypto_stream_chacha20_ietf_xor(input_c input_m input_mlen input_n input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_stream_chacha20.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_chacha20.h#L80)
+  Source: [crypto_stream_chacha20.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_chacha20.h#L80) · [stream_chacha20.c:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/chacha20/stream_chacha20.c#L149)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7f2c83ecd18380a7).
 
 - [`crypto\crypto_stream_chacha20_ietf_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L3449)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_chacha20_ietf_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L3449):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_chacha20_ietf_xor_ic(c := input_c; m := input_m; mlen := input_mlen; n := input_n; ic := input_ic; k := input_k)
+  crypto\libsodium\crypto_stream_chacha20_ietf_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_stream_chacha20.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_chacha20.h#L86)
+  Source: [crypto_stream_chacha20.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_chacha20.h#L86) · [stream_chacha20.c:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/chacha20/stream_chacha20.c#L136)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_6855d3d0f9239fd2).
 
 - [`crypto\crypto_stream_chacha20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7690)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_chacha20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7690):**
 
   ```lm2
   crypto\libsodium\crypto_stream_chacha20_keybytes()
@@ -311,21 +311,21 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
 - [`crypto\crypto_stream_chacha20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2118)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_chacha20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2118):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_chacha20_keygen(k := input_k)
+  crypto\libsodium\crypto_stream_chacha20_keygen(input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_stream_chacha20.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_chacha20.h#L56)
+  Source: [crypto_stream_chacha20.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_chacha20.h#L56) · [stream_chacha20.c:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/chacha20/stream_chacha20.c#L165)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_1c603cdfcc8b93a8).
 
 - [`crypto\crypto_stream_chacha20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7695)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_chacha20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7695):**
 
   ```lm2
   crypto\libsodium\crypto_stream_chacha20_messagebytes_max()
@@ -339,7 +339,7 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
 - [`crypto\crypto_stream_chacha20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7700)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_chacha20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7700):**
 
   ```lm2
   crypto\libsodium\crypto_stream_chacha20_noncebytes()
@@ -353,49 +353,49 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
 - [`crypto\crypto_stream_chacha20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L2698)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_chacha20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L2698):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_chacha20_xor(c := input_c; m := input_m; mlen := input_mlen; n := input_n; k := input_k)
+  crypto\libsodium\crypto_stream_chacha20_xor(input_c input_m input_mlen input_n input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_stream_chacha20.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_chacha20.h#L43)
+  Source: [crypto_stream_chacha20.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_chacha20.h#L43) · [stream_chacha20.c:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/chacha20/stream_chacha20.c#L82)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_9a6dce278186bbe7).
 
 - [`crypto\crypto_stream_chacha20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L3861)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_chacha20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L3861):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_chacha20_xor_ic(c := input_c; m := input_m; mlen := input_mlen; n := input_n; ic := input_ic; k := input_k)
+  crypto\libsodium\crypto_stream_chacha20_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_stream_chacha20.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_chacha20.h#L49)
+  Source: [crypto_stream_chacha20.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_chacha20.h#L49) · [stream_chacha20.c:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/chacha20/stream_chacha20.c#L70)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_08cd364944ae1414).
 
 - [`crypto\crypto_stream_xchacha20`](../../docs/core_catalog/bindings/crypto.lm2#L2967)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_xchacha20`](../../docs/core_catalog/bindings/crypto.lm2#L2967):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_xchacha20(c := input_c; clen := input_clen; n := input_n; k := input_k)
+  crypto\libsodium\crypto_stream_xchacha20(input_c input_clen input_n input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_stream_xchacha20.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_xchacha20.h#L36)
+  Source: [crypto_stream_xchacha20.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_xchacha20.h#L36) · [stream_xchacha20.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/xchacha20/stream_xchacha20.c#L29)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8ebc10ecdff6a2d8).
 
 - [`crypto\crypto_stream_xchacha20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7766)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_xchacha20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7766):**
 
   ```lm2
   crypto\libsodium\crypto_stream_xchacha20_keybytes()
@@ -409,21 +409,21 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
 - [`crypto\crypto_stream_xchacha20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2163)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_xchacha20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2163):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_xchacha20_keygen(k := input_k)
+  crypto\libsodium\crypto_stream_xchacha20_keygen(input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_stream_xchacha20.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_xchacha20.h#L54)
+  Source: [crypto_stream_xchacha20.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_xchacha20.h#L54) · [stream_xchacha20.c:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/xchacha20/stream_xchacha20.c#L64)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_ceb4864399c58710).
 
 - [`crypto\crypto_stream_xchacha20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7771)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_xchacha20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7771):**
 
   ```lm2
   crypto\libsodium\crypto_stream_xchacha20_messagebytes_max()
@@ -437,7 +437,7 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
 - [`crypto\crypto_stream_xchacha20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7776)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_xchacha20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7776):**
 
   ```lm2
   crypto\libsodium\crypto_stream_xchacha20_noncebytes()
@@ -451,29 +451,29 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
 - [`crypto\crypto_stream_xchacha20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L2734)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_xchacha20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L2734):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_xchacha20_xor(c := input_c; m := input_m; mlen := input_mlen; n := input_n; k := input_k)
+  crypto\libsodium\crypto_stream_xchacha20_xor(input_c input_m input_mlen input_n input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_stream_xchacha20.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_xchacha20.h#L41)
+  Source: [crypto_stream_xchacha20.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_xchacha20.h#L41) · [stream_xchacha20.c:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/xchacha20/stream_xchacha20.c#L57)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_819352fda1fcf165).
 
 - [`crypto\crypto_stream_xchacha20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L3881)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_xchacha20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L3881):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_xchacha20_xor_ic(c := input_c; m := input_m; mlen := input_mlen; n := input_n; ic := input_ic; k := input_k)
+  crypto\libsodium\crypto_stream_xchacha20_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_stream_xchacha20.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_xchacha20.h#L47)
+  Source: [crypto_stream_xchacha20.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_xchacha20.h#L47) · [stream_xchacha20.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/xchacha20/stream_xchacha20.c#L45)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_20679c5c83c220a6).
 
@@ -487,10 +487,10 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
   counter wrap.
   A negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_chacha20_crypt`](../../docs/core_catalog/bindings/crypto.lm2#L11981):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chacha20_crypt(key := input_key; nonce := input_nonce; counter := input_counter; size := input_size; input := input_input; output := input_output)
+  crypto\mbedtls\mbedtls_chacha20_crypt(input_key input_nonce input_counter input_size input_input input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -503,10 +503,10 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   This function releases and clears the specified ChaCha20 context.
 
-  **Call shape:**
+  **Call shape [`mbedtls_chacha20_free`](../../docs/core_catalog/bindings/crypto.lm2#L20994):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chacha20_free(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_chacha20_free(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -519,10 +519,10 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   This function initializes the specified ChaCha20 context.
 
-  **Call shape:**
+  **Call shape [`mbedtls_chacha20_init`](../../docs/core_catalog/bindings/crypto.lm2#L21000):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chacha20_init(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_chacha20_init(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -538,10 +538,10 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
   **Result:** `0` on success.
   `1` on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_chacha20_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10140):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chacha20_self_test(verbose := input_verbose)
+  crypto\mbedtls\mbedtls_chacha20_self_test(input_verbose)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -557,10 +557,10 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
   **Result:** `0` on success.
   #MBEDTLS_ERR_CHACHA20_BAD_INPUT_DATA if ctx or key is NULL.
 
-  **Call shape:**
+  **Call shape [`mbedtls_chacha20_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L14846):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chacha20_setkey(ctx := input_ctx; key := input_key)
+  crypto\mbedtls\mbedtls_chacha20_setkey(input_ctx input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -577,10 +577,10 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
   #MBEDTLS_ERR_CHACHA20_BAD_INPUT_DATA if ctx or nonce is
   NULL.
 
-  **Call shape:**
+  **Call shape [`mbedtls_chacha20_starts`](../../docs/core_catalog/bindings/crypto.lm2#L14831):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chacha20_starts(ctx := input_ctx; nonce := input_nonce; counter := input_counter)
+  crypto\mbedtls\mbedtls_chacha20_starts(input_ctx input_nonce input_counter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -599,10 +599,10 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
   counter wrap.
   A negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_chacha20_update`](../../docs/core_catalog/bindings/crypto.lm2#L14867):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chacha20_update(ctx := input_ctx; size := input_size; input := input_input; output := input_output)
+  crypto\mbedtls\mbedtls_chacha20_update(input_ctx input_size input_input input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -625,10 +625,10 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   version 20080912 D. J. Bernstein Public domain.
 
-  **Call shape:**
+  **Call shape [`crypto_core_hsalsa20`](../../docs/core_catalog/bindings/crypto.lm2#L3099):**
 
   ```lm2
-  crypto\libsodium\crypto_core_hsalsa20(out := input_out; in := input_in; k := input_k; c := input_c)
+  crypto\libsodium\crypto_core_hsalsa20(input_out input_in input_k input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -639,7 +639,7 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
 - [`crypto\crypto_core_hsalsa20_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6630)
 
-  **Call shape:**
+  **Call shape [`crypto_core_hsalsa20_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6630):**
 
   ```lm2
   crypto\libsodium\crypto_core_hsalsa20_constbytes()
@@ -653,7 +653,7 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
 - [`crypto\crypto_core_hsalsa20_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6635)
 
-  **Call shape:**
+  **Call shape [`crypto_core_hsalsa20_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6635):**
 
   ```lm2
   crypto\libsodium\crypto_core_hsalsa20_inputbytes()
@@ -667,7 +667,7 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
 - [`crypto\crypto_core_hsalsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6640)
 
-  **Call shape:**
+  **Call shape [`crypto_core_hsalsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6640):**
 
   ```lm2
   crypto\libsodium\crypto_core_hsalsa20_keybytes()
@@ -681,7 +681,7 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
 - [`crypto\crypto_core_hsalsa20_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6645)
 
-  **Call shape:**
+  **Call shape [`crypto_core_hsalsa20_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6645):**
 
   ```lm2
   crypto\libsodium\crypto_core_hsalsa20_outputbytes()
@@ -695,10 +695,10 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
 - [`crypto\crypto_core_salsa20`](../../docs/core_catalog/bindings/crypto.lm2#L3107)
 
-  **Call shape:**
+  **Call shape [`crypto_core_salsa20`](../../docs/core_catalog/bindings/crypto.lm2#L3107):**
 
   ```lm2
-  crypto\libsodium\crypto_core_salsa20(out := input_out; in := input_in; k := input_k; c := input_c)
+  crypto\libsodium\crypto_core_salsa20(input_out input_in input_k input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -711,10 +711,10 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   LCOV_EXCL_START
 
-  **Call shape:**
+  **Call shape [`crypto_core_salsa2012`](../../docs/core_catalog/bindings/crypto.lm2#L3116):**
 
   ```lm2
-  crypto\libsodium\crypto_core_salsa2012(out := input_out; in := input_in; k := input_k; c := input_c)
+  crypto\libsodium\crypto_core_salsa2012(input_out input_in input_k input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -725,7 +725,7 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
 - [`crypto\crypto_core_salsa2012_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6675)
 
-  **Call shape:**
+  **Call shape [`crypto_core_salsa2012_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6675):**
 
   ```lm2
   crypto\libsodium\crypto_core_salsa2012_constbytes()
@@ -739,7 +739,7 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
 - [`crypto\crypto_core_salsa2012_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6680)
 
-  **Call shape:**
+  **Call shape [`crypto_core_salsa2012_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6680):**
 
   ```lm2
   crypto\libsodium\crypto_core_salsa2012_inputbytes()
@@ -753,7 +753,7 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
 - [`crypto\crypto_core_salsa2012_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6685)
 
-  **Call shape:**
+  **Call shape [`crypto_core_salsa2012_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6685):**
 
   ```lm2
   crypto\libsodium\crypto_core_salsa2012_keybytes()
@@ -767,7 +767,7 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
 - [`crypto\crypto_core_salsa2012_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6690)
 
-  **Call shape:**
+  **Call shape [`crypto_core_salsa2012_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6690):**
 
   ```lm2
   crypto\libsodium\crypto_core_salsa2012_outputbytes()
@@ -781,10 +781,10 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
 - [`crypto\crypto_core_salsa208`](../../docs/core_catalog/bindings/crypto.lm2#L3124)
 
-  **Call shape:**
+  **Call shape [`crypto_core_salsa208`](../../docs/core_catalog/bindings/crypto.lm2#L3124):**
 
   ```lm2
-  crypto\libsodium\crypto_core_salsa208(out := input_out; in := input_in; k := input_k; c := input_c)
+  crypto\libsodium\crypto_core_salsa208(input_out input_in input_k input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -795,7 +795,7 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
 - [`crypto\crypto_core_salsa208_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6695)
 
-  **Call shape:**
+  **Call shape [`crypto_core_salsa208_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6695):**
 
   ```lm2
   crypto\libsodium\crypto_core_salsa208_constbytes()
@@ -809,7 +809,7 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
 - [`crypto\crypto_core_salsa208_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6700)
 
-  **Call shape:**
+  **Call shape [`crypto_core_salsa208_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6700):**
 
   ```lm2
   crypto\libsodium\crypto_core_salsa208_inputbytes()
@@ -823,7 +823,7 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
 - [`crypto\crypto_core_salsa208_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6705)
 
-  **Call shape:**
+  **Call shape [`crypto_core_salsa208_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6705):**
 
   ```lm2
   crypto\libsodium\crypto_core_salsa208_keybytes()
@@ -837,7 +837,7 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
 - [`crypto\crypto_core_salsa208_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6710)
 
-  **Call shape:**
+  **Call shape [`crypto_core_salsa208_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6710):**
 
   ```lm2
   crypto\libsodium\crypto_core_salsa208_outputbytes()
@@ -851,7 +851,7 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
 - [`crypto\crypto_core_salsa20_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6715)
 
-  **Call shape:**
+  **Call shape [`crypto_core_salsa20_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6715):**
 
   ```lm2
   crypto\libsodium\crypto_core_salsa20_constbytes()
@@ -865,7 +865,7 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
 - [`crypto\crypto_core_salsa20_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6720)
 
-  **Call shape:**
+  **Call shape [`crypto_core_salsa20_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6720):**
 
   ```lm2
   crypto\libsodium\crypto_core_salsa20_inputbytes()
@@ -879,7 +879,7 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
 - [`crypto\crypto_core_salsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6725)
 
-  **Call shape:**
+  **Call shape [`crypto_core_salsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6725):**
 
   ```lm2
   crypto\libsodium\crypto_core_salsa20_keybytes()
@@ -893,7 +893,7 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
 - [`crypto\crypto_core_salsa20_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6730)
 
-  **Call shape:**
+  **Call shape [`crypto_core_salsa20_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6730):**
 
   ```lm2
   crypto\libsodium\crypto_core_salsa20_outputbytes()
@@ -907,15 +907,15 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
 - [`crypto\crypto_stream_salsa20`](../../docs/core_catalog/bindings/crypto.lm2#L2941)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_salsa20`](../../docs/core_catalog/bindings/crypto.lm2#L2941):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa20(c := input_c; clen := input_clen; n := input_n; k := input_k)
+  crypto\libsodium\crypto_stream_salsa20(input_c input_clen input_n input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_stream_salsa20.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_salsa20.h#L36)
+  Source: [crypto_stream_salsa20.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_salsa20.h#L36) · [stream_salsa20.c:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/salsa20/stream_salsa20.c#L53)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_6c2e3e83075b992a).
 
@@ -923,10 +923,10 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   version 20140420 D. J. Bernstein Public domain.
 
-  **Call shape:**
+  **Call shape [`crypto_stream_salsa2012`](../../docs/core_catalog/bindings/crypto.lm2#L2950):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa2012(c := input_c; clen := input_clen; n := input_n; k := input_k)
+  crypto\libsodium\crypto_stream_salsa2012(input_c input_clen input_n input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -937,7 +937,7 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
 - [`crypto\crypto_stream_salsa2012_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7720)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_salsa2012_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7720):**
 
   ```lm2
   crypto\libsodium\crypto_stream_salsa2012_keybytes()
@@ -951,21 +951,21 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
 - [`crypto\crypto_stream_salsa2012_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2136)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_salsa2012_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2136):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa2012_keygen(k := input_k)
+  crypto\libsodium\crypto_stream_salsa2012_keygen(input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_stream_salsa2012.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_salsa2012.h#L46)
+  Source: [crypto_stream_salsa2012.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_salsa2012.h#L46) · [stream_salsa2012.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/salsa2012/stream_salsa2012.c#L22)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b261ded5f138e606).
 
 - [`crypto\crypto_stream_salsa2012_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7725)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_salsa2012_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7725):**
 
   ```lm2
   crypto\libsodium\crypto_stream_salsa2012_messagebytes_max()
@@ -979,7 +979,7 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
 - [`crypto\crypto_stream_salsa2012_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7730)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_salsa2012_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7730):**
 
   ```lm2
   crypto\libsodium\crypto_stream_salsa2012_noncebytes()
@@ -993,15 +993,15 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
 - [`crypto\crypto_stream_salsa2012_xor`](../../docs/core_catalog/bindings/crypto.lm2#L2707)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_salsa2012_xor`](../../docs/core_catalog/bindings/crypto.lm2#L2707):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa2012_xor(c := input_c; m := input_m; mlen := input_mlen; n := input_n; k := input_k)
+  crypto\libsodium\crypto_stream_salsa2012_xor(input_c input_m input_mlen input_n input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_stream_salsa2012.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_salsa2012.h#L40)
+  Source: [crypto_stream_salsa2012.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_salsa2012.h#L40) · [stream_salsa2012_ref.c:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/salsa2012/ref/stream_salsa2012_ref.c#L59)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b157686558d233bc).
 
@@ -1009,10 +1009,10 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   LCOV_EXCL_START
 
-  **Call shape:**
+  **Call shape [`crypto_stream_salsa208`](../../docs/core_catalog/bindings/crypto.lm2#L2959):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa208(c := input_c; clen := input_clen; n := input_n; k := input_k)
+  crypto\libsodium\crypto_stream_salsa208(input_c input_clen input_n input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1025,7 +1025,7 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   LCOV_EXCL_START
 
-  **Call shape:**
+  **Call shape [`crypto_stream_salsa208_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7736):**
 
   ```lm2
   crypto\libsodium\crypto_stream_salsa208_keybytes()
@@ -1039,21 +1039,21 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
 - [`crypto\crypto_stream_salsa208_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2145)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_salsa208_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2145):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa208_keygen(k := input_k)
+  crypto\libsodium\crypto_stream_salsa208_keygen(input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_stream_salsa208.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_salsa208.h#L49)
+  Source: [crypto_stream_salsa208.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_salsa208.h#L49) · [stream_salsa208.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/salsa208/stream_salsa208.c#L24)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_4df8cba490295d0d).
 
 - [`crypto\crypto_stream_salsa208_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7741)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_salsa208_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7741):**
 
   ```lm2
   crypto\libsodium\crypto_stream_salsa208_messagebytes_max()
@@ -1067,7 +1067,7 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
 - [`crypto\crypto_stream_salsa208_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7746)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_salsa208_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7746):**
 
   ```lm2
   crypto\libsodium\crypto_stream_salsa208_noncebytes()
@@ -1081,21 +1081,21 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
 - [`crypto\crypto_stream_salsa208_xor`](../../docs/core_catalog/bindings/crypto.lm2#L2716)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_salsa208_xor`](../../docs/core_catalog/bindings/crypto.lm2#L2716):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa208_xor(c := input_c; m := input_m; mlen := input_mlen; n := input_n; k := input_k)
+  crypto\libsodium\crypto_stream_salsa208_xor(input_c input_m input_mlen input_n input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_stream_salsa208.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_salsa208.h#L43)
+  Source: [crypto_stream_salsa208.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_salsa208.h#L43) · [stream_salsa208_ref.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/salsa208/ref/stream_salsa208_ref.c#L61)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_99a03131d0fc3b0d).
 
 - [`crypto\crypto_stream_salsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7751)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_salsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7751):**
 
   ```lm2
   crypto\libsodium\crypto_stream_salsa20_keybytes()
@@ -1109,21 +1109,21 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
 - [`crypto\crypto_stream_salsa20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2154)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_salsa20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2154):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa20_keygen(k := input_k)
+  crypto\libsodium\crypto_stream_salsa20_keygen(input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_stream_salsa20.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_salsa20.h#L54)
+  Source: [crypto_stream_salsa20.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_salsa20.h#L54) · [stream_salsa20.c:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/salsa20/stream_salsa20.c#L76)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_fb35c69ad7695ce3).
 
 - [`crypto\crypto_stream_salsa20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7756)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_salsa20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7756):**
 
   ```lm2
   crypto\libsodium\crypto_stream_salsa20_messagebytes_max()
@@ -1137,7 +1137,7 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
 - [`crypto\crypto_stream_salsa20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7761)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_salsa20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7761):**
 
   ```lm2
   crypto\libsodium\crypto_stream_salsa20_noncebytes()
@@ -1151,49 +1151,49 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
 - [`crypto\crypto_stream_salsa20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L2725)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_salsa20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L2725):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa20_xor(c := input_c; m := input_m; mlen := input_mlen; n := input_n; k := input_k)
+  crypto\libsodium\crypto_stream_salsa20_xor(input_c input_m input_mlen input_n input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_stream_salsa20.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_salsa20.h#L41)
+  Source: [crypto_stream_salsa20.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_salsa20.h#L41) · [stream_salsa20.c:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/salsa20/stream_salsa20.c#L69)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_a258c60c035ea761).
 
 - [`crypto\crypto_stream_salsa20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L3871)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_salsa20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L3871):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa20_xor_ic(c := input_c; m := input_m; mlen := input_mlen; n := input_n; ic := input_ic; k := input_k)
+  crypto\libsodium\crypto_stream_salsa20_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_stream_salsa20.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_salsa20.h#L47)
+  Source: [crypto_stream_salsa20.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_salsa20.h#L47) · [stream_salsa20.c:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/salsa20/stream_salsa20.c#L60)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_aaf1bc3caad986ce).
 
 - [`crypto\crypto_stream_xsalsa20`](../../docs/core_catalog/bindings/crypto.lm2#L2975)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_xsalsa20`](../../docs/core_catalog/bindings/crypto.lm2#L2975):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_xsalsa20(c := input_c; clen := input_clen; n := input_n; k := input_k)
+  crypto\libsodium\crypto_stream_xsalsa20(input_c input_clen input_n input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_stream_xsalsa20.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_xsalsa20.h#L36)
+  Source: [crypto_stream_xsalsa20.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_xsalsa20.h#L36) · [stream_xsalsa20.c:8](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/xsalsa20/stream_xsalsa20.c#L8)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f66d96d5d562ffe9).
 
 - [`crypto\crypto_stream_xsalsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7781)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_xsalsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7781):**
 
   ```lm2
   crypto\libsodium\crypto_stream_xsalsa20_keybytes()
@@ -1207,21 +1207,21 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
 - [`crypto\crypto_stream_xsalsa20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2172)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_xsalsa20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2172):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_xsalsa20_keygen(k := input_k)
+  crypto\libsodium\crypto_stream_xsalsa20_keygen(input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_stream_xsalsa20.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_xsalsa20.h#L54)
+  Source: [crypto_stream_xsalsa20.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_xsalsa20.h#L54) · [stream_xsalsa20.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/xsalsa20/stream_xsalsa20.c#L62)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_847fef1b6787e704).
 
 - [`crypto\crypto_stream_xsalsa20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7786)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_xsalsa20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7786):**
 
   ```lm2
   crypto\libsodium\crypto_stream_xsalsa20_messagebytes_max()
@@ -1235,7 +1235,7 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
 - [`crypto\crypto_stream_xsalsa20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7791)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_xsalsa20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7791):**
 
   ```lm2
   crypto\libsodium\crypto_stream_xsalsa20_noncebytes()
@@ -1249,29 +1249,29 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
 - [`crypto\crypto_stream_xsalsa20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L2752)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_xsalsa20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L2752):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_xsalsa20_xor(c := input_c; m := input_m; mlen := input_mlen; n := input_n; k := input_k)
+  crypto\libsodium\crypto_stream_xsalsa20_xor(input_c input_m input_mlen input_n input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_stream_xsalsa20.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_xsalsa20.h#L41)
+  Source: [crypto_stream_xsalsa20.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_xsalsa20.h#L41) · [stream_xsalsa20.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/xsalsa20/stream_xsalsa20.c#L37)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_4a347cd530edef59).
 
 - [`crypto\crypto_stream_xsalsa20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L3891)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_xsalsa20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L3891):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_xsalsa20_xor_ic(c := input_c; m := input_m; mlen := input_mlen; n := input_n; ic := input_ic; k := input_k)
+  crypto\libsodium\crypto_stream_xsalsa20_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_stream_xsalsa20.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_xsalsa20.h#L47)
+  Source: [crypto_stream_xsalsa20.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_xsalsa20.h#L47) · [stream_xsalsa20.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/xsalsa20/stream_xsalsa20.c#L22)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_0dbc69dc8e510604).
 
@@ -1286,7 +1286,7 @@ This family transforms addresses with a selected key; variants differ in input f
 
 - [`crypto\crypto_ipcrypt_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6860)
 
-  **Call shape:**
+  **Call shape [`crypto_ipcrypt_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6860):**
 
   ```lm2
   crypto\libsodium\crypto_ipcrypt_bytes()
@@ -1300,10 +1300,10 @@ This family transforms addresses with a selected key; variants differ in input f
 
 - [`crypto\crypto_ipcrypt_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4750)
 
-  **Call shape:**
+  **Call shape [`crypto_ipcrypt_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4750):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_decrypt(out := input_out; in := input_in; k := input_k)
+  crypto\libsodium\crypto_ipcrypt_decrypt(input_out input_in input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1314,10 +1314,10 @@ This family transforms addresses with a selected key; variants differ in input f
 
 - [`crypto\crypto_ipcrypt_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4757)
 
-  **Call shape:**
+  **Call shape [`crypto_ipcrypt_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4757):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_encrypt(out := input_out; in := input_in; k := input_k)
+  crypto\libsodium\crypto_ipcrypt_encrypt(input_out input_in input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1328,7 +1328,7 @@ This family transforms addresses with a selected key; variants differ in input f
 
 - [`crypto\crypto_ipcrypt_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6865)
 
-  **Call shape:**
+  **Call shape [`crypto_ipcrypt_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6865):**
 
   ```lm2
   crypto\libsodium\crypto_ipcrypt_keybytes()
@@ -1342,10 +1342,10 @@ This family transforms addresses with a selected key; variants differ in input f
 
 - [`crypto\crypto_ipcrypt_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L1992)
 
-  **Call shape:**
+  **Call shape [`crypto_ipcrypt_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L1992):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_keygen(k := input_k)
+  crypto\libsodium\crypto_ipcrypt_keygen(input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1356,10 +1356,10 @@ This family transforms addresses with a selected key; variants differ in input f
 
 - [`crypto\crypto_ipcrypt_nd_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4798)
 
-  **Call shape:**
+  **Call shape [`crypto_ipcrypt_nd_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4798):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_nd_decrypt(out := input_out; in := input_in; k := input_k)
+  crypto\libsodium\crypto_ipcrypt_nd_decrypt(input_out input_in input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1370,10 +1370,10 @@ This family transforms addresses with a selected key; variants differ in input f
 
 - [`crypto\crypto_ipcrypt_nd_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4813)
 
-  **Call shape:**
+  **Call shape [`crypto_ipcrypt_nd_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4813):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_nd_encrypt(out := input_out; in := input_in; t := input_t; k := input_k)
+  crypto\libsodium\crypto_ipcrypt_nd_encrypt(input_out input_in input_t input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1384,7 +1384,7 @@ This family transforms addresses with a selected key; variants differ in input f
 
 - [`crypto\crypto_ipcrypt_nd_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6870)
 
-  **Call shape:**
+  **Call shape [`crypto_ipcrypt_nd_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6870):**
 
   ```lm2
   crypto\libsodium\crypto_ipcrypt_nd_inputbytes()
@@ -1398,7 +1398,7 @@ This family transforms addresses with a selected key; variants differ in input f
 
 - [`crypto\crypto_ipcrypt_nd_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6875)
 
-  **Call shape:**
+  **Call shape [`crypto_ipcrypt_nd_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6875):**
 
   ```lm2
   crypto\libsodium\crypto_ipcrypt_nd_keybytes()
@@ -1412,10 +1412,10 @@ This family transforms addresses with a selected key; variants differ in input f
 
 - [`crypto\crypto_ipcrypt_nd_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2010)
 
-  **Call shape:**
+  **Call shape [`crypto_ipcrypt_nd_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2010):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_nd_keygen(k := input_k)
+  crypto\libsodium\crypto_ipcrypt_nd_keygen(input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1426,7 +1426,7 @@ This family transforms addresses with a selected key; variants differ in input f
 
 - [`crypto\crypto_ipcrypt_nd_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6880)
 
-  **Call shape:**
+  **Call shape [`crypto_ipcrypt_nd_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6880):**
 
   ```lm2
   crypto\libsodium\crypto_ipcrypt_nd_outputbytes()
@@ -1440,7 +1440,7 @@ This family transforms addresses with a selected key; variants differ in input f
 
 - [`crypto\crypto_ipcrypt_nd_tweakbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6885)
 
-  **Call shape:**
+  **Call shape [`crypto_ipcrypt_nd_tweakbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6885):**
 
   ```lm2
   crypto\libsodium\crypto_ipcrypt_nd_tweakbytes()
@@ -1454,10 +1454,10 @@ This family transforms addresses with a selected key; variants differ in input f
 
 - [`crypto\crypto_ipcrypt_ndx_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4770)
 
-  **Call shape:**
+  **Call shape [`crypto_ipcrypt_ndx_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4770):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_ndx_decrypt(out := input_out; in := input_in; k := input_k)
+  crypto\libsodium\crypto_ipcrypt_ndx_decrypt(input_out input_in input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1468,10 +1468,10 @@ This family transforms addresses with a selected key; variants differ in input f
 
 - [`crypto\crypto_ipcrypt_ndx_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4785)
 
-  **Call shape:**
+  **Call shape [`crypto_ipcrypt_ndx_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4785):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_ndx_encrypt(out := input_out; in := input_in; t := input_t; k := input_k)
+  crypto\libsodium\crypto_ipcrypt_ndx_encrypt(input_out input_in input_t input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1482,7 +1482,7 @@ This family transforms addresses with a selected key; variants differ in input f
 
 - [`crypto\crypto_ipcrypt_ndx_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6890)
 
-  **Call shape:**
+  **Call shape [`crypto_ipcrypt_ndx_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6890):**
 
   ```lm2
   crypto\libsodium\crypto_ipcrypt_ndx_inputbytes()
@@ -1496,7 +1496,7 @@ This family transforms addresses with a selected key; variants differ in input f
 
 - [`crypto\crypto_ipcrypt_ndx_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6895)
 
-  **Call shape:**
+  **Call shape [`crypto_ipcrypt_ndx_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6895):**
 
   ```lm2
   crypto\libsodium\crypto_ipcrypt_ndx_keybytes()
@@ -1510,10 +1510,10 @@ This family transforms addresses with a selected key; variants differ in input f
 
 - [`crypto\crypto_ipcrypt_ndx_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2001)
 
-  **Call shape:**
+  **Call shape [`crypto_ipcrypt_ndx_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2001):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_ndx_keygen(k := input_k)
+  crypto\libsodium\crypto_ipcrypt_ndx_keygen(input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1524,7 +1524,7 @@ This family transforms addresses with a selected key; variants differ in input f
 
 - [`crypto\crypto_ipcrypt_ndx_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6900)
 
-  **Call shape:**
+  **Call shape [`crypto_ipcrypt_ndx_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6900):**
 
   ```lm2
   crypto\libsodium\crypto_ipcrypt_ndx_outputbytes()
@@ -1538,7 +1538,7 @@ This family transforms addresses with a selected key; variants differ in input f
 
 - [`crypto\crypto_ipcrypt_ndx_tweakbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6905)
 
-  **Call shape:**
+  **Call shape [`crypto_ipcrypt_ndx_tweakbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6905):**
 
   ```lm2
   crypto\libsodium\crypto_ipcrypt_ndx_tweakbytes()
@@ -1552,7 +1552,7 @@ This family transforms addresses with a selected key; variants differ in input f
 
 - [`crypto\crypto_ipcrypt_pfx_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6910)
 
-  **Call shape:**
+  **Call shape [`crypto_ipcrypt_pfx_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6910):**
 
   ```lm2
   crypto\libsodium\crypto_ipcrypt_pfx_bytes()
@@ -1566,10 +1566,10 @@ This family transforms addresses with a selected key; variants differ in input f
 
 - [`crypto\crypto_ipcrypt_pfx_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4826)
 
-  **Call shape:**
+  **Call shape [`crypto_ipcrypt_pfx_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4826):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_pfx_decrypt(out := input_out; in := input_in; k := input_k)
+  crypto\libsodium\crypto_ipcrypt_pfx_decrypt(input_out input_in input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1580,10 +1580,10 @@ This family transforms addresses with a selected key; variants differ in input f
 
 - [`crypto\crypto_ipcrypt_pfx_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4833)
 
-  **Call shape:**
+  **Call shape [`crypto_ipcrypt_pfx_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4833):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_pfx_encrypt(out := input_out; in := input_in; k := input_k)
+  crypto\libsodium\crypto_ipcrypt_pfx_encrypt(input_out input_in input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1594,7 +1594,7 @@ This family transforms addresses with a selected key; variants differ in input f
 
 - [`crypto\crypto_ipcrypt_pfx_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6915)
 
-  **Call shape:**
+  **Call shape [`crypto_ipcrypt_pfx_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6915):**
 
   ```lm2
   crypto\libsodium\crypto_ipcrypt_pfx_keybytes()
@@ -1608,10 +1608,10 @@ This family transforms addresses with a selected key; variants differ in input f
 
 - [`crypto\crypto_ipcrypt_pfx_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2019)
 
-  **Call shape:**
+  **Call shape [`crypto_ipcrypt_pfx_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2019):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_pfx_keygen(k := input_k)
+  crypto\libsodium\crypto_ipcrypt_pfx_keygen(input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1631,21 +1631,21 @@ Functions produce a byte stream or combine it with a message using XOR.
 
 - [`crypto\crypto_stream`](../../docs/core_catalog/bindings/crypto.lm2#L2916)
 
-  **Call shape:**
+  **Call shape [`crypto_stream`](../../docs/core_catalog/bindings/crypto.lm2#L2916):**
 
   ```lm2
-  crypto\libsodium\crypto_stream(c := input_c; clen := input_clen; n := input_n; k := input_k)
+  crypto\libsodium\crypto_stream(input_c input_clen input_n input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_stream.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream.h#L41)
+  Source: [crypto_stream.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream.h#L41) · [crypto_stream.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/crypto_stream.c#L30)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_e96bfbf04d6e3d84).
 
 - [`crypto\crypto_stream_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7705)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7705):**
 
   ```lm2
   crypto\libsodium\crypto_stream_keybytes()
@@ -1659,21 +1659,21 @@ Functions produce a byte stream or combine it with a message using XOR.
 
 - [`crypto\crypto_stream_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2109)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2109):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_keygen(k := input_k)
+  crypto\libsodium\crypto_stream_keygen(input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_stream.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream.h#L52)
+  Source: [crypto_stream.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream.h#L52) · [crypto_stream.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/crypto_stream.c#L45)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_56570987913717a4).
 
 - [`crypto\crypto_stream_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7710)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7710):**
 
   ```lm2
   crypto\libsodium\crypto_stream_messagebytes_max()
@@ -1687,7 +1687,7 @@ Functions produce a byte stream or combine it with a message using XOR.
 
 - [`crypto\crypto_stream_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7715)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7715):**
 
   ```lm2
   crypto\libsodium\crypto_stream_noncebytes()
@@ -1701,7 +1701,7 @@ Functions produce a byte stream or combine it with a message using XOR.
 
 - [`crypto\crypto_stream_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6145)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6145):**
 
   ```lm2
   crypto\libsodium\crypto_stream_primitive()
@@ -1715,15 +1715,15 @@ Functions produce a byte stream or combine it with a message using XOR.
 
 - [`crypto\crypto_stream_xor`](../../docs/core_catalog/bindings/crypto.lm2#L2743)
 
-  **Call shape:**
+  **Call shape [`crypto_stream_xor`](../../docs/core_catalog/bindings/crypto.lm2#L2743):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_xor(c := input_c; m := input_m; mlen := input_mlen; n := input_n; k := input_k)
+  crypto\libsodium\crypto_stream_xor(input_c input_m input_mlen input_n input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_stream.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream.h#L46)
+  Source: [crypto_stream.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream.h#L46) · [crypto_stream.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/crypto_stream.c#L38)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_a6d2bf04cf9b6cf2).
 
@@ -1748,10 +1748,10 @@ The mode defines block processing, the IV and state between message chunks.
   #MBEDTLS_ERR_AES_INVALID_INPUT_LENGTH
   on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_aes_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L14076):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_crypt_cbc(ctx := input_ctx; mode := input_mode; length := input_length; iv := input_iv; input := input_input; output := input_output)
+  crypto\mbedtls\mbedtls_aes_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1766,10 +1766,10 @@ The mode defines block processing, the IV and state between message chunks.
 
   **Result:** `0` on success.
 
-  **Call shape:**
+  **Call shape [`mbedtls_aes_crypt_cfb128`](../../docs/core_catalog/bindings/crypto.lm2#L14118):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_crypt_cfb128(ctx := input_ctx; mode := input_mode; length := input_length; iv_off := input_iv_off; iv := input_iv; input := input_input; output := input_output)
+  crypto\mbedtls\mbedtls_aes_crypt_cfb128(input_ctx input_mode input_length input_iv_off input_iv input_input input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1784,10 +1784,10 @@ The mode defines block processing, the IV and state between message chunks.
 
   **Result:** `0` on success.
 
-  **Call shape:**
+  **Call shape [`mbedtls_aes_crypt_cfb8`](../../docs/core_catalog/bindings/crypto.lm2#L14091):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_crypt_cfb8(ctx := input_ctx; mode := input_mode; length := input_length; iv := input_iv; input := input_input; output := input_output)
+  crypto\mbedtls\mbedtls_aes_crypt_cfb8(input_ctx input_mode input_length input_iv input_input input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1802,10 +1802,10 @@ The mode defines block processing, the IV and state between message chunks.
 
   **Result:** `0` on success.
 
-  **Call shape:**
+  **Call shape [`mbedtls_aes_crypt_ctr`](../../docs/core_catalog/bindings/crypto.lm2#L14147):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_crypt_ctr(ctx := input_ctx; length := input_length; nc_off := input_nc_off; nonce_counter := input_nonce_counter; stream_block := input_stream_block; input := input_input; output := input_output)
+  crypto\mbedtls\mbedtls_aes_crypt_ctr(input_ctx input_length input_nc_off input_nonce_counter input_stream_block input_input input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1820,10 +1820,10 @@ The mode defines block processing, the IV and state between message chunks.
 
   **Result:** `0` on success.
 
-  **Call shape:**
+  **Call shape [`mbedtls_aes_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L14050):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_crypt_ecb(ctx := input_ctx; mode := input_mode; input := input_input; output := input_output)
+  crypto\mbedtls\mbedtls_aes_crypt_ecb(input_ctx input_mode input_input input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1838,10 +1838,10 @@ The mode defines block processing, the IV and state between message chunks.
 
   **Result:** `0` on success.
 
-  **Call shape:**
+  **Call shape [`mbedtls_aes_crypt_ofb`](../../docs/core_catalog/bindings/crypto.lm2#L14172):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_crypt_ofb(ctx := input_ctx; length := input_length; iv_off := input_iv_off; iv := input_iv; input := input_input; output := input_output)
+  crypto\mbedtls\mbedtls_aes_crypt_ofb(input_ctx input_length input_iv_off input_iv input_input input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1859,10 +1859,10 @@ The mode defines block processing, the IV and state between message chunks.
   smaller than an AES block in size (16 Bytes) or if \p
   length is larger than 2^20 blocks (16 MiB).
 
-  **Call shape:**
+  **Call shape [`mbedtls_aes_crypt_xts`](../../docs/core_catalog/bindings/crypto.lm2#L14230):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_crypt_xts(ctx := input_ctx; mode := input_mode; length := input_length; data_unit := input_data_unit; input := input_input; output := input_output)
+  crypto\mbedtls\mbedtls_aes_crypt_xts(input_ctx input_mode input_length input_data_unit input_input input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1875,10 +1875,10 @@ The mode defines block processing, the IV and state between message chunks.
 
   This function releases and clears the specified AES context.
 
-  **Call shape:**
+  **Call shape [`mbedtls_aes_free`](../../docs/core_catalog/bindings/crypto.lm2#L20875):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_free(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_aes_free(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1891,10 +1891,10 @@ The mode defines block processing, the IV and state between message chunks.
 
   This function initializes the specified AES context.
 
-  **Call shape:**
+  **Call shape [`mbedtls_aes_init`](../../docs/core_catalog/bindings/crypto.lm2#L20881):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_init(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_aes_init(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1910,10 +1910,10 @@ The mode defines block processing, the IV and state between message chunks.
   **Result:** `0` on success.
   `1` on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_aes_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10305):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_self_test(verbose := input_verbose)
+  crypto\mbedtls\mbedtls_aes_self_test(input_verbose)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1929,10 +1929,10 @@ The mode defines block processing, the IV and state between message chunks.
   **Result:** `0` on success.
   #MBEDTLS_ERR_AES_INVALID_KEY_LENGTH on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_aes_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L13992):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_setkey_dec(ctx := input_ctx; key := input_key; keybits := input_keybits)
+  crypto\mbedtls\mbedtls_aes_setkey_dec(input_ctx input_key input_keybits)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1948,10 +1948,10 @@ The mode defines block processing, the IV and state between message chunks.
   **Result:** `0` on success.
   #MBEDTLS_ERR_AES_INVALID_KEY_LENGTH on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_aes_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L14002):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_setkey_enc(ctx := input_ctx; key := input_key; keybits := input_keybits)
+  crypto\mbedtls\mbedtls_aes_setkey_enc(input_ctx input_key input_keybits)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1964,10 +1964,10 @@ The mode defines block processing, the IV and state between message chunks.
 
   This function releases and clears the specified AES XTS context.
 
-  **Call shape:**
+  **Call shape [`mbedtls_aes_xts_free`](../../docs/core_catalog/bindings/crypto.lm2#L20892):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_xts_free(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_aes_xts_free(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1980,10 +1980,10 @@ The mode defines block processing, the IV and state between message chunks.
 
   This function initializes the specified AES XTS context.
 
-  **Call shape:**
+  **Call shape [`mbedtls_aes_xts_init`](../../docs/core_catalog/bindings/crypto.lm2#L20898):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_xts_init(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_aes_xts_init(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1999,10 +1999,10 @@ The mode defines block processing, the IV and state between message chunks.
   **Result:** `0` on success.
   #MBEDTLS_ERR_AES_INVALID_KEY_LENGTH on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_aes_xts_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L14190):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_xts_setkey_dec(ctx := input_ctx; key := input_key; keybits := input_keybits)
+  crypto\mbedtls\mbedtls_aes_xts_setkey_dec(input_ctx input_key input_keybits)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2018,10 +2018,10 @@ The mode defines block processing, the IV and state between message chunks.
   **Result:** `0` on success.
   #MBEDTLS_ERR_AES_INVALID_KEY_LENGTH on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_aes_xts_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L14201):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_xts_setkey_enc(ctx := input_ctx; key := input_key; keybits := input_keybits)
+  crypto\mbedtls\mbedtls_aes_xts_setkey_enc(input_ctx input_key input_keybits)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2036,10 +2036,10 @@ The mode defines block processing, the IV and state between message chunks.
 
   **Result:** `0` on success.
 
-  **Call shape:**
+  **Call shape [`mbedtls_internal_aes_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L14019):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_internal_aes_decrypt(ctx := input_ctx; input := input_input; output := input_output)
+  crypto\mbedtls\mbedtls_internal_aes_decrypt(input_ctx input_input input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2054,10 +2054,10 @@ The mode defines block processing, the IV and state between message chunks.
 
   **Result:** `0` on success.
 
-  **Call shape:**
+  **Call shape [`mbedtls_internal_aes_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L14029):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_internal_aes_encrypt(ctx := input_ctx; input := input_input; output := input_output)
+  crypto\mbedtls\mbedtls_internal_aes_encrypt(input_ctx input_input input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2068,7 +2068,7 @@ The mode defines block processing, the IV and state between message chunks.
 
 - [`crypto\runtime_has_aesni`](../../docs/core_catalog/bindings/crypto.lm2#L5997)
 
-  **Call shape:**
+  **Call shape [`sodium_runtime_has_aesni`](../../docs/core_catalog/bindings/crypto.lm2#L5997):**
 
   ```lm2
   crypto\libsodium\runtime_has_aesni()
@@ -2100,10 +2100,10 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
   **Result:** `0` on success.
   A negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_aria_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L14301):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aria_crypt_cbc(ctx := input_ctx; mode := input_mode; length := input_length; iv := input_iv; input := input_input; output := input_output)
+  crypto\mbedtls\mbedtls_aria_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2119,10 +2119,10 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
   **Result:** `0` on success.
   A negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_aria_crypt_cfb128`](../../docs/core_catalog/bindings/crypto.lm2#L14330):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aria_crypt_cfb128(ctx := input_ctx; mode := input_mode; length := input_length; iv_off := input_iv_off; iv := input_iv; input := input_input; output := input_output)
+  crypto\mbedtls\mbedtls_aria_crypt_cfb128(input_ctx input_mode input_length input_iv_off input_iv input_input input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2138,10 +2138,10 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
   **Result:** `0` on success.
   A negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_aria_crypt_ctr`](../../docs/core_catalog/bindings/crypto.lm2#L14360):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aria_crypt_ctr(ctx := input_ctx; length := input_length; nc_off := input_nc_off; nonce_counter := input_nonce_counter; stream_block := input_stream_block; input := input_input; output := input_output)
+  crypto\mbedtls\mbedtls_aria_crypt_ctr(input_ctx input_length input_nc_off input_nonce_counter input_stream_block input_input input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2157,10 +2157,10 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
   **Result:** `0` on success.
   A negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_aria_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L14247):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aria_crypt_ecb(ctx := input_ctx; input := input_input; output := input_output)
+  crypto\mbedtls\mbedtls_aria_crypt_ecb(input_ctx input_input input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2173,10 +2173,10 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
 
   This function releases and clears the specified ARIA context.
 
-  **Call shape:**
+  **Call shape [`mbedtls_aria_free`](../../docs/core_catalog/bindings/crypto.lm2#L20909):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aria_free(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_aria_free(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2189,10 +2189,10 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
 
   This function initializes the specified ARIA context.
 
-  **Call shape:**
+  **Call shape [`mbedtls_aria_init`](../../docs/core_catalog/bindings/crypto.lm2#L20915):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aria_init(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_aria_init(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2207,10 +2207,10 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
 
   **Result:** `0` on success, or `1` on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_aria_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10112):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aria_self_test(verbose := input_verbose)
+  crypto\mbedtls\mbedtls_aria_self_test(input_verbose)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2226,10 +2226,10 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
   **Result:** `0` on success.
   A negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_aria_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L14264):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aria_setkey_dec(ctx := input_ctx; key := input_key; keybits := input_keybits)
+  crypto\mbedtls\mbedtls_aria_setkey_dec(input_ctx input_key input_keybits)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2245,10 +2245,10 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
   **Result:** `0` on success.
   A negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_aria_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L14274):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aria_setkey_enc(ctx := input_ctx; key := input_key; keybits := input_keybits)
+  crypto\mbedtls\mbedtls_aria_setkey_enc(input_ctx input_key input_keybits)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2264,10 +2264,10 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
   **Result:** Non-zero if the IV size is variable, `0` otherwise.
   `0` if the given pointer is `NULL.`
 
-  **Call shape:**
+  **Call shape [`mbedtls_cipher_info_has_variable_iv_size`](../../docs/core_catalog/bindings/crypto.lm2#L9242):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_info_has_variable_iv_size(info := input_info)
+  crypto\mbedtls\mbedtls_cipher_info_has_variable_iv_size(input_info)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2283,10 +2283,10 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
   **Result:** Non-zero if the key length is variable, `0` otherwise.
   `0` if the given pointer is `NULL.`
 
-  **Call shape:**
+  **Call shape [`mbedtls_cipher_info_has_variable_key_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L9249):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_info_has_variable_key_bitlen(info := input_info)
+  crypto\mbedtls\mbedtls_cipher_info_has_variable_key_bitlen(input_info)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2314,10 +2314,10 @@ After key setup, the selected mode processes message blocks.
   **Result:** `0` if successful.
   A negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_camellia_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L14512):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_camellia_crypt_cbc(ctx := input_ctx; mode := input_mode; length := input_length; iv := input_iv; input := input_input; output := input_output)
+  crypto\mbedtls\mbedtls_camellia_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2333,10 +2333,10 @@ After key setup, the selected mode processes message blocks.
   **Result:** `0` if successful.
   A negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_camellia_crypt_cfb128`](../../docs/core_catalog/bindings/crypto.lm2#L14540):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_camellia_crypt_cfb128(ctx := input_ctx; mode := input_mode; length := input_length; iv_off := input_iv_off; iv := input_iv; input := input_input; output := input_output)
+  crypto\mbedtls\mbedtls_camellia_crypt_cfb128(input_ctx input_mode input_length input_iv_off input_iv input_input input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2352,10 +2352,10 @@ After key setup, the selected mode processes message blocks.
   **Result:** `0` if successful.
   A negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_camellia_crypt_ctr`](../../docs/core_catalog/bindings/crypto.lm2#L14567):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_camellia_crypt_ctr(ctx := input_ctx; length := input_length; nc_off := input_nc_off; nonce_counter := input_nonce_counter; stream_block := input_stream_block; input := input_input; output := input_output)
+  crypto\mbedtls\mbedtls_camellia_crypt_ctr(input_ctx input_length input_nc_off input_nonce_counter input_stream_block input_input input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2371,10 +2371,10 @@ After key setup, the selected mode processes message blocks.
   **Result:** `0` if successful.
   A negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_camellia_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L14487):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_camellia_crypt_ecb(ctx := input_ctx; mode := input_mode; input := input_input; output := input_output)
+  crypto\mbedtls\mbedtls_camellia_crypt_ecb(input_ctx input_mode input_input input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2387,10 +2387,10 @@ After key setup, the selected mode processes message blocks.
 
   Clear a CAMELLIA context.
 
-  **Call shape:**
+  **Call shape [`mbedtls_camellia_free`](../../docs/core_catalog/bindings/crypto.lm2#L20959):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_camellia_free(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_camellia_free(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2403,10 +2403,10 @@ After key setup, the selected mode processes message blocks.
 
   Initialize a CAMELLIA context.
 
-  **Call shape:**
+  **Call shape [`mbedtls_camellia_init`](../../docs/core_catalog/bindings/crypto.lm2#L20965):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_camellia_init(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_camellia_init(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2421,10 +2421,10 @@ After key setup, the selected mode processes message blocks.
 
   **Result:** 0 if successful, or 1 if the test failed
 
-  **Call shape:**
+  **Call shape [`mbedtls_camellia_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10126):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_camellia_self_test(verbose := input_verbose)
+  crypto\mbedtls\mbedtls_camellia_self_test(input_verbose)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2440,10 +2440,10 @@ After key setup, the selected mode processes message blocks.
   **Result:** `0` if successful.
   A negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_camellia_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L14460):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_camellia_setkey_dec(ctx := input_ctx; key := input_key; keybits := input_keybits)
+  crypto\mbedtls\mbedtls_camellia_setkey_dec(input_ctx input_key input_keybits)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2459,10 +2459,10 @@ After key setup, the selected mode processes message blocks.
   **Result:** `0` if successful.
   A negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_camellia_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L14469):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_camellia_setkey_enc(ctx := input_ctx; key := input_key; keybits := input_keybits)
+  crypto\mbedtls\mbedtls_camellia_setkey_enc(input_ctx input_key input_keybits)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2492,10 +2492,10 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Result:** `0` on success.
   A specific error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_cipher_check_tag`](../../docs/core_catalog/bindings/crypto.lm2#L15293):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_check_tag(ctx := input_ctx; tag := input_tag; tag_len := input_tag_len)
+  crypto\mbedtls\mbedtls_cipher_check_tag(input_ctx input_tag input_tag_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2517,10 +2517,10 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   while decrypting.
   A cipher-specific error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_cipher_crypt`](../../docs/core_catalog/bindings/crypto.lm2#L15116):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_crypt(ctx := input_ctx; iv := input_iv; iv_len := input_iv_len; input := input_input; ilen := input_ilen; output := input_output; olen := input_olen)
+  crypto\mbedtls\mbedtls_cipher_crypt(input_ctx input_iv input_iv_len input_input input_ilen input_output input_olen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2563,6 +2563,14 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`mbedtls_cipher_finish`](../../docs/core_catalog/bindings/crypto.lm2#L15316):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_cipher_finish(input_ctx input_output input_olen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [cipher.h:970](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L970) · [cipher.h:1011](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L1011)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_12f978ee0e7dce9c).
@@ -2579,10 +2587,10 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   expecting a full block but not receiving one.
   A cipher-specific error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_cipher_finish_padded`](../../docs/core_catalog/bindings/crypto.lm2#L15341):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_finish_padded(ctx := input_ctx; output := input_output; olen := input_olen; invalid_padding := input_invalid_padding)
+  crypto\mbedtls\mbedtls_cipher_finish_padded(input_ctx input_output input_olen input_invalid_padding)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2615,6 +2623,14 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`mbedtls_cipher_free`](../../docs/core_catalog/bindings/crypto.lm2#L21047):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_cipher_free(input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [cipher.h:600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L600) · [cipher.h:609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L609)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5f4f7a6546379d0d).
@@ -2627,10 +2643,10 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   `1` if the cipher is a stream cipher.
   `0` if `ctx` has not been initialized.
 
-  **Call shape:**
+  **Call shape [`mbedtls_cipher_get_block_size`](../../docs/core_catalog/bindings/crypto.lm2#L9196):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_get_block_size(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_cipher_get_block_size(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2666,6 +2682,14 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`mbedtls_cipher_get_cipher_mode`](../../docs/core_catalog/bindings/crypto.lm2#L9142):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_cipher_get_cipher_mode(input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [cipher.h:695](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L695) · [cipher.h:704](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L704)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_49bcac531bfceebd).
@@ -2678,10 +2702,10 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   `0` for ciphers not using an IV or a nonce.
   The actual size if an IV has been set.
 
-  **Call shape:**
+  **Call shape [`mbedtls_cipher_get_iv_size`](../../docs/core_catalog/bindings/crypto.lm2#L9177):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_get_iv_size(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_cipher_get_iv_size(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2718,6 +2742,14 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`mbedtls_cipher_get_key_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L9184):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_cipher_get_key_bitlen(input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [cipher.h:776](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L776) · [cipher.h:785](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L785)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cdc0d9d0fb3c8982).
@@ -2729,10 +2761,10 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Result:** The name of the cipher.
   NULL if `ctx` has not been not initialized.
 
-  **Call shape:**
+  **Call shape [`mbedtls_cipher_get_name`](../../docs/core_catalog/bindings/crypto.lm2#L9131):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_get_name(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_cipher_get_name(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2748,10 +2780,10 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Result:** The type of operation: #MBEDTLS_ENCRYPT or #MBEDTLS_DECRYPT.
   #MBEDTLS_OPERATION_NONE if `ctx` has not been initialized.
 
-  **Call shape:**
+  **Call shape [`mbedtls_cipher_get_operation`](../../docs/core_catalog/bindings/crypto.lm2#L9165):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_get_operation(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_cipher_get_operation(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2787,6 +2819,14 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`mbedtls_cipher_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L9153):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_cipher_get_type(input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [cipher.h:739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L739) · [cipher.h:747](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L747)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8b179796b1a2fc1d).
@@ -2799,10 +2839,10 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   given `cipher_name.`
   `NULL` if the associated cipher information is not found.
 
-  **Call shape:**
+  **Call shape [`mbedtls_cipher_info_from_string`](../../docs/core_catalog/bindings/crypto.lm2#L9083):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_info_from_string(cipher_name := input_cipher_name)
+  crypto\mbedtls\mbedtls_cipher_info_from_string(input_cipher_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2839,6 +2879,14 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`mbedtls_cipher_info_from_type`](../../docs/core_catalog/bindings/crypto.lm2#L9288):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_cipher_info_from_type(input_cipher_type)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [cipher.h:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L405) · [cipher.h:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L415)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_dcf590484b53af57).
@@ -2851,10 +2899,10 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   given `cipher_id.`
   `NULL` if the associated cipher information is not found.
 
-  **Call shape:**
+  **Call shape [`mbedtls_cipher_info_from_values`](../../docs/core_catalog/bindings/crypto.lm2#L10627):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_info_from_values(cipher_id := input_cipher_id; key_bitlen := input_key_bitlen; mode := input_mode)
+  crypto\mbedtls\mbedtls_cipher_info_from_values(input_cipher_id input_key_bitlen input_mode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2871,10 +2919,10 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   `1` if the cipher is a stream cipher.
   `0` if `info` is `NULL.`
 
-  **Call shape:**
+  **Call shape [`mbedtls_cipher_info_get_block_size`](../../docs/core_catalog/bindings/crypto.lm2#L9260):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_info_get_block_size(info := input_info)
+  crypto\mbedtls\mbedtls_cipher_info_get_block_size(input_info)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2891,10 +2939,10 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   `0` for ciphers not using an IV or a nonce.
   `0` if `info` is `NULL.`
 
-  **Call shape:**
+  **Call shape [`mbedtls_cipher_info_get_iv_size`](../../docs/core_catalog/bindings/crypto.lm2#L9267):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_info_get_iv_size(info := input_info)
+  crypto\mbedtls\mbedtls_cipher_info_get_iv_size(input_info)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2912,10 +2960,10 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   For DES, this includes the parity bits.
   `0` if `info` is `NULL.`
 
-  **Call shape:**
+  **Call shape [`mbedtls_cipher_info_get_key_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L9275):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_info_get_key_bitlen(info := input_info)
+  crypto\mbedtls\mbedtls_cipher_info_get_key_bitlen(input_info)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2931,10 +2979,10 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Result:** The cipher mode (`MBEDTLS_MODE_xxx`).
   #MBEDTLS_MODE_NONE if `info` is `NULL.`
 
-  **Call shape:**
+  **Call shape [`mbedtls_cipher_info_get_mode`](../../docs/core_catalog/bindings/crypto.lm2#L9220):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_info_get_mode(info := input_info)
+  crypto\mbedtls\mbedtls_cipher_info_get_mode(input_info)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2971,6 +3019,14 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`mbedtls_cipher_info_get_name`](../../docs/core_catalog/bindings/crypto.lm2#L9209):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_cipher_info_get_name(input_info)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [cipher.h:494](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L494) · [cipher.h:505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L505)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2baa5c43db5e7dc3).
@@ -2982,10 +3038,10 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Result:** The full cipher identifier (`MBEDTLS_CIPHER_xxx`).
   #MBEDTLS_CIPHER_NONE if `info` is `NULL.`
 
-  **Call shape:**
+  **Call shape [`mbedtls_cipher_info_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L9231):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_info_get_type(info := input_info)
+  crypto\mbedtls\mbedtls_cipher_info_get_type(input_info)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3018,6 +3074,14 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`mbedtls_cipher_init`](../../docs/core_catalog/bindings/crypto.lm2#L21053):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_cipher_init(input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [cipher.h:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L593) · [cipher.h:598](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L598)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5405aee85c4e6ff5).
@@ -3029,7 +3093,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Result:** A statically-allocated array of cipher identifiers
   of type cipher_type_t. The last entry is zero.
 
-  **Call shape:**
+  **Call shape [`mbedtls_cipher_list`](../../docs/core_catalog/bindings/crypto.lm2#L20611):**
 
   ```lm2
   crypto\mbedtls\mbedtls_cipher_list()
@@ -3069,6 +3133,14 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`mbedtls_cipher_reset`](../../docs/core_catalog/bindings/crypto.lm2#L21036):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_cipher_reset(input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [cipher.h:883](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L883) · [cipher.h:916](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L916)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3d501e3ac9f4d9ec).
@@ -3101,6 +3173,14 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`mbedtls_cipher_set_iv`](../../docs/core_catalog/bindings/crypto.lm2#L15258):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_cipher_set_iv(input_ctx input_iv input_iv_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [cipher.h:855](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L855) · [cipher.h:879](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L879)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_58779f49ed6ac044).
@@ -3115,10 +3195,10 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   #MBEDTLS_ERR_CIPHER_BAD_INPUT_DATA if the cipher mode
   does not support padding.
 
-  **Call shape:**
+  **Call shape [`mbedtls_cipher_set_padding_mode`](../../docs/core_catalog/bindings/crypto.lm2#L15390):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_set_padding_mode(ctx := input_ctx; mode := input_mode)
+  crypto\mbedtls\mbedtls_cipher_set_padding_mode(input_ctx input_mode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3156,6 +3236,14 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`mbedtls_cipher_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L15208):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_cipher_setkey(input_ctx input_key input_key_bitlen input_operation)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [cipher.h:814](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L814) · [cipher.h:830](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L830)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c8ce7dbff99b5d37).
@@ -3190,6 +3278,14 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`mbedtls_cipher_setup`](../../docs/core_catalog/bindings/crypto.lm2#L15037):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_cipher_setup(input_ctx input_cipher_info)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [cipher.h:612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L612) · [cipher.h:638](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L638)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5afa9db0ac1f81d8).
@@ -3204,10 +3300,10 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   #MBEDTLS_ERR_CIPHER_ALLOC_FAILED if allocation of the
   cipher-specific context fails.
 
-  **Call shape:**
+  **Call shape [`mbedtls_cipher_setup_psa`](../../docs/core_catalog/bindings/crypto.lm2#L15056):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_setup_psa(ctx := input_ctx; cipher_info := input_cipher_info; taglen := input_taglen)
+  crypto\mbedtls\mbedtls_cipher_setup_psa(input_ctx input_cipher_info input_taglen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3247,6 +3343,14 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`mbedtls_cipher_update`](../../docs/core_catalog/bindings/crypto.lm2#L15084):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_cipher_update(input_ctx input_input input_ilen input_output input_olen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [cipher.h:935](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L935) · [cipher.h:965](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L965)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_083dd5f2ce287d85).
@@ -3277,6 +3381,14 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+
+  **Call shape [`mbedtls_cipher_update_ad`](../../docs/core_catalog/bindings/crypto.lm2#L15225):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_cipher_update_ad(input_ctx input_ad input_ad_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [cipher.h:919](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L919) · [cipher.h:931](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L931)
 
@@ -3309,6 +3421,14 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`mbedtls_cipher_write_tag`](../../docs/core_catalog/bindings/crypto.lm2#L15374):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_cipher_write_tag(input_ctx input_tag input_tag_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [cipher.h:1062](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L1062) · [cipher.h:1079](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L1079)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cb9f563a19685326).
@@ -3319,10 +3439,10 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   **Result:** 1 if the PSA can handle `cipher_alg`, 0 otherwise.
 
-  **Call shape:**
+  **Call shape [`psa_can_do_cipher`](../../docs/core_catalog/bindings/crypto.lm2#L13812):**
 
   ```lm2
-  crypto\mbedtls\psa_can_do_cipher(key_type := input_key_type; cipher_alg := input_cipher_alg)
+  crypto\mbedtls\psa_can_do_cipher(input_key_type input_cipher_alg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3344,10 +3464,10 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_cipher_abort`](../../docs/core_catalog/bindings/crypto.lm2#L21742):**
 
   ```lm2
-  crypto\mbedtls\psa_cipher_abort(operation := input_operation)
+  crypto\mbedtls\psa_cipher_abort(input_operation)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3377,10 +3497,10 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_cipher_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L13313):**
 
   ```lm2
-  crypto\mbedtls\psa_cipher_decrypt(key := input_key; alg := input_alg; input := input_input; input_length := input_input_length; output := input_output; output_size := input_output_size; output_length := input_output_length)
+  crypto\mbedtls\psa_cipher_decrypt(input_key input_alg input_input input_input_length input_output input_output_size input_output_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3410,10 +3530,10 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_cipher_decrypt_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19509):**
 
   ```lm2
-  crypto\mbedtls\psa_cipher_decrypt_setup(operation := input_operation; key := input_key; alg := input_alg)
+  crypto\mbedtls\psa_cipher_decrypt_setup(input_operation input_key input_alg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3443,10 +3563,10 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_cipher_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L13335):**
 
   ```lm2
-  crypto\mbedtls\psa_cipher_encrypt(key := input_key; alg := input_alg; input := input_input; input_length := input_input_length; output := input_output; output_size := input_output_size; output_length := input_output_length)
+  crypto\mbedtls\psa_cipher_encrypt(input_key input_alg input_input input_input_length input_output input_output_size input_output_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3476,10 +3596,10 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_cipher_encrypt_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19527):**
 
   ```lm2
-  crypto\mbedtls\psa_cipher_encrypt_setup(operation := input_operation; key := input_key; alg := input_alg)
+  crypto\mbedtls\psa_cipher_encrypt_setup(input_operation input_key input_alg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3516,10 +3636,10 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_cipher_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19576):**
 
   ```lm2
-  crypto\mbedtls\psa_cipher_finish(operation := input_operation; output := input_output; output_size := input_output_size; output_length := input_output_length)
+  crypto\mbedtls\psa_cipher_finish(input_operation input_output input_output_size input_output_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3548,10 +3668,10 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_cipher_generate_iv`](../../docs/core_catalog/bindings/crypto.lm2#L19550):**
 
   ```lm2
-  crypto\mbedtls\psa_cipher_generate_iv(operation := input_operation; iv := input_iv; iv_size := input_iv_size; iv_length := input_iv_length)
+  crypto\mbedtls\psa_cipher_generate_iv(input_operation input_iv input_iv_size input_iv_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3564,7 +3684,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   Return an initial value for a cipher operation object.
 
-  **Call shape:**
+  **Call shape [`psa_cipher_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20692):**
 
   ```lm2
   crypto\mbedtls\psa_cipher_operation_init()
@@ -3597,10 +3717,10 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_cipher_set_iv`](../../docs/core_catalog/bindings/crypto.lm2#L19484):**
 
   ```lm2
-  crypto\mbedtls\psa_cipher_set_iv(operation := input_operation; iv := input_iv; iv_length := input_iv_length)
+  crypto\mbedtls\psa_cipher_set_iv(input_operation input_iv input_iv_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3629,10 +3749,10 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_cipher_update`](../../docs/core_catalog/bindings/crypto.lm2#L19462):**
 
   ```lm2
-  crypto\mbedtls\psa_cipher_update(operation := input_operation; input := input_input; input_length := input_input_length; output := input_output; output_size := input_output_size; output_length := input_output_length)
+  crypto\mbedtls\psa_cipher_update(input_operation input_input input_input_length input_output input_output_size input_output_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3647,10 +3767,10 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   **Result:** Returns APR_ENOTIMPL if not supported.
 
-  **Call shape:**
+  **Call shape [`apr_crypto_block_cleanup`](../../docs/core_catalog/bindings/crypto.lm2#L338):**
 
   ```lm2
-  crypto\apr_util\crypto_block_cleanup(ctx := input_ctx)
+  crypto\apr_util\crypto_block_cleanup(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3666,10 +3786,10 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Result:** APR_ECRYPT if an error occurred. Returns APR_ENOTIMPL if
   not implemented.
 
-  **Call shape:**
+  **Call shape [`apr_crypto_block_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L100):**
 
   ```lm2
-  crypto\apr_util\crypto_block_decrypt(out := input_out; outlen := input_outlen; in := input_in; inlen := input_inlen; ctx := input_ctx)
+  crypto\apr_util\crypto_block_decrypt(input_out input_outlen input_in input_inlen input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3687,10 +3807,10 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   formatted.
   APR_ENOTIMPL if not implemented.
 
-  **Call shape:**
+  **Call shape [`apr_crypto_block_decrypt_finish`](../../docs/core_catalog/bindings/crypto.lm2#L129):**
 
   ```lm2
-  crypto\apr_util\crypto_block_decrypt_finish(out := input_out; outlen := input_outlen; ctx := input_ctx)
+  crypto\apr_util\crypto_block_decrypt_finish(input_out input_outlen input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3707,10 +3827,10 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   Returns APR_EINIT if the backend failed to initialise the context. Returns
   APR_ENOTIMPL if not implemented.
 
-  **Call shape:**
+  **Call shape [`apr_crypto_block_decrypt_init`](../../docs/core_catalog/bindings/crypto.lm2#L212):**
 
   ```lm2
-  crypto\apr_util\crypto_block_decrypt_init(ctx := input_ctx; blockSize := input_blockSize; iv := input_iv; key := input_key; p := input_p)
+  crypto\apr_util\crypto_block_decrypt_init(input_ctx input_blockSize input_iv input_key input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3726,10 +3846,10 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Result:** APR_ECRYPT if an error occurred. Returns APR_ENOTIMPL if
   not implemented.
 
-  **Call shape:**
+  **Call shape [`apr_crypto_block_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L111):**
 
   ```lm2
-  crypto\apr_util\crypto_block_encrypt(out := input_out; outlen := input_outlen; in := input_in; inlen := input_inlen; ctx := input_ctx)
+  crypto\apr_util\crypto_block_encrypt(input_out input_outlen input_in input_inlen input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3747,10 +3867,10 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   formatted.
   APR_ENOTIMPL if not implemented.
 
-  **Call shape:**
+  **Call shape [`apr_crypto_block_encrypt_finish`](../../docs/core_catalog/bindings/crypto.lm2#L140):**
 
   ```lm2
-  crypto\apr_util\crypto_block_encrypt_finish(out := input_out; outlen := input_outlen; ctx := input_ctx)
+  crypto\apr_util\crypto_block_encrypt_finish(input_out input_outlen input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3767,10 +3887,10 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   Returns APR_EINIT if the backend failed to initialise the context. Returns
   APR_ENOTIMPL if not implemented.
 
-  **Call shape:**
+  **Call shape [`apr_crypto_block_encrypt_init`](../../docs/core_catalog/bindings/crypto.lm2#L191):**
 
   ```lm2
-  crypto\apr_util\crypto_block_encrypt_init(ctx := input_ctx; iv := input_iv; key := input_key; blockSize := input_blockSize; p := input_p)
+  crypto\apr_util\crypto_block_encrypt_init(input_ctx input_iv input_key input_blockSize input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3795,10 +3915,10 @@ This family contains key setup, key-property checks and block processing.
 
   **Result:** 0 if successful, or MBEDTLS_ERR_DES_INVALID_INPUT_LENGTH
 
-  **Call shape:**
+  **Call shape [`mbedtls_des3_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L15609):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des3_crypt_cbc(ctx := input_ctx; mode := input_mode; length := input_length; iv := input_iv; input := input_input; output := input_output)
+  crypto\mbedtls\mbedtls_des3_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3813,10 +3933,10 @@ This family contains key setup, key-property checks and block processing.
 
   **Result:** 0 if successful
 
-  **Call shape:**
+  **Call shape [`mbedtls_des3_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L15565):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des3_crypt_ecb(ctx := input_ctx; input := input_input; output := input_output)
+  crypto\mbedtls\mbedtls_des3_crypt_ecb(input_ctx input_input input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3829,10 +3949,10 @@ This family contains key setup, key-property checks and block processing.
 
   Clear Triple-DES context
 
-  **Call shape:**
+  **Call shape [`mbedtls_des3_free`](../../docs/core_catalog/bindings/crypto.lm2#L21080):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des3_free(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_des3_free(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3845,10 +3965,10 @@ This family contains key setup, key-property checks and block processing.
 
   Initialize Triple-DES context
 
-  **Call shape:**
+  **Call shape [`mbedtls_des3_init`](../../docs/core_catalog/bindings/crypto.lm2#L21086):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des3_init(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_des3_init(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3863,10 +3983,10 @@ This family contains key setup, key-property checks and block processing.
 
   **Result:** 0
 
-  **Call shape:**
+  **Call shape [`mbedtls_des3_set2key_dec`](../../docs/core_catalog/bindings/crypto.lm2#L15579):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des3_set2key_dec(ctx := input_ctx; key := input_key)
+  crypto\mbedtls\mbedtls_des3_set2key_dec(input_ctx input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3881,10 +4001,10 @@ This family contains key setup, key-property checks and block processing.
 
   **Result:** 0
 
-  **Call shape:**
+  **Call shape [`mbedtls_des3_set2key_enc`](../../docs/core_catalog/bindings/crypto.lm2#L15587):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des3_set2key_enc(ctx := input_ctx; key := input_key)
+  crypto\mbedtls\mbedtls_des3_set2key_enc(input_ctx input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3899,10 +4019,10 @@ This family contains key setup, key-property checks and block processing.
 
   **Result:** 0
 
-  **Call shape:**
+  **Call shape [`mbedtls_des3_set3key_dec`](../../docs/core_catalog/bindings/crypto.lm2#L15541):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des3_set3key_dec(ctx := input_ctx; key := input_key)
+  crypto\mbedtls\mbedtls_des3_set3key_dec(input_ctx input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3917,10 +4037,10 @@ This family contains key setup, key-property checks and block processing.
 
   **Result:** 0
 
-  **Call shape:**
+  **Call shape [`mbedtls_des3_set3key_enc`](../../docs/core_catalog/bindings/crypto.lm2#L15549):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des3_set3key_enc(ctx := input_ctx; key := input_key)
+  crypto\mbedtls\mbedtls_des3_set3key_enc(input_ctx input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3933,10 +4053,10 @@ This family contains key setup, key-property checks and block processing.
 
   DES-CBC buffer encryption/decryption
 
-  **Call shape:**
+  **Call shape [`mbedtls_des_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L15668):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des_crypt_cbc(ctx := input_ctx; mode := input_mode; length := input_length; iv := input_iv; input := input_input; output := input_output)
+  crypto\mbedtls\mbedtls_des_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3951,10 +4071,10 @@ This family contains key setup, key-property checks and block processing.
 
   **Result:** 0 if successful
 
-  **Call shape:**
+  **Call shape [`mbedtls_des_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L15625):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des_crypt_ecb(ctx := input_ctx; input := input_input; output := input_output)
+  crypto\mbedtls\mbedtls_des_crypt_ecb(input_ctx input_input input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3967,10 +4087,10 @@ This family contains key setup, key-property checks and block processing.
 
   Clear DES context
 
-  **Call shape:**
+  **Call shape [`mbedtls_des_free`](../../docs/core_catalog/bindings/crypto.lm2#L21096):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des_free(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_des_free(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3983,10 +4103,10 @@ This family contains key setup, key-property checks and block processing.
 
   Initialize DES context
 
-  **Call shape:**
+  **Call shape [`mbedtls_des_init`](../../docs/core_catalog/bindings/crypto.lm2#L21102):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des_init(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_des_init(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4001,10 +4121,10 @@ This family contains key setup, key-property checks and block processing.
 
   **Result:** 0 is parity was ok, 1 if parity was not correct.
 
-  **Call shape:**
+  **Call shape [`mbedtls_des_key_check_key_parity`](../../docs/core_catalog/bindings/crypto.lm2#L9798):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des_key_check_key_parity(key := input_key)
+  crypto\mbedtls\mbedtls_des_key_check_key_parity(input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4019,10 +4139,10 @@ This family contains key setup, key-property checks and block processing.
 
   **Result:** 0 if no weak key was found, 1 if a weak key was identified.
 
-  **Call shape:**
+  **Call shape [`mbedtls_des_key_check_weak`](../../docs/core_catalog/bindings/crypto.lm2#L9805):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des_key_check_weak(key := input_key)
+  crypto\mbedtls\mbedtls_des_key_check_weak(input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4035,10 +4155,10 @@ This family contains key setup, key-property checks and block processing.
 
   Set key parity on the given key to odd.
 
-  **Call shape:**
+  **Call shape [`mbedtls_des_key_set_parity`](../../docs/core_catalog/bindings/crypto.lm2#L9815):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des_key_set_parity(key := input_key)
+  crypto\mbedtls\mbedtls_des_key_set_parity(input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4053,10 +4173,10 @@ This family contains key setup, key-property checks and block processing.
 
   **Result:** 0 if successful, or 1 if the test failed
 
-  **Call shape:**
+  **Call shape [`mbedtls_des_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10312):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des_self_test(verbose := input_verbose)
+  crypto\mbedtls\mbedtls_des_self_test(input_verbose)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4069,10 +4189,10 @@ This family contains key setup, key-property checks and block processing.
 
   Internal function for key expansion. (Only exposed to allow overriding it, see MBEDTLS_DES_SETKEY_ALT)
 
-  **Call shape:**
+  **Call shape [`mbedtls_des_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L12145):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des_setkey(SK := input_SK; key := input_key)
+  crypto\mbedtls\mbedtls_des_setkey(input_SK input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4087,10 +4207,10 @@ This family contains key setup, key-property checks and block processing.
 
   **Result:** 0
 
-  **Call shape:**
+  **Call shape [`mbedtls_des_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L15639):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des_setkey_dec(ctx := input_ctx; key := input_key)
+  crypto\mbedtls\mbedtls_des_setkey_dec(input_ctx input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4105,10 +4225,10 @@ This family contains key setup, key-property checks and block processing.
 
   **Result:** 0
 
-  **Call shape:**
+  **Call shape [`mbedtls_des_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L15647):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des_setkey_enc(ctx := input_ctx; key := input_key)
+  crypto\mbedtls\mbedtls_des_setkey_enc(input_ctx input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4129,10 +4249,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
 
-  **Call shape:**
+  **Call shape [`mbedtls_oid_get_cipher_alg`](../../docs/core_catalog/bindings/crypto.lm2#L10483):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_cipher_alg(oid := input_oid; cipher_alg := input_cipher_alg)
+  crypto\mbedtls\mbedtls_oid_get_cipher_alg(input_oid input_cipher_alg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

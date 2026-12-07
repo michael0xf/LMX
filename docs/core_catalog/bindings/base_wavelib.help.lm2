@@ -39,7 +39,7 @@ C99Help_base_wavelib:
             int: N 8
             return: int
             run:
-                return: math\transform\getCWTScaleLength(N := N)
+                return: math\transform\getCWTScaleLength(N)
     ---
     Tests:
         []char: file "base_wavelib.help.lm2"
@@ -52,7 +52,7 @@ C99Help_base_wavelib:
             return: int
             check:
                 int: input00_00 8
-                int: actual00 C99Help_base_wavelib\Examples\usage\run(N := input00_00)
+                int: actual00 C99Help_base_wavelib\Examples\usage\run(input00_00)
                 if: actual00 != (4)
                     return: 0
                 return: 1

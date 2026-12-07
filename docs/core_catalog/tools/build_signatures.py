@@ -160,10 +160,10 @@ class CallbackBuilders:
         if any(item[0] == method for item in group["methods"]):
             raise ValueError("Duplicate callback builder method: " + method)
         call = ("BridgeSignatureFrameCallbackBuild\\make(target := target" if frame else
-                "BridgeSignatureCallbackBuild\\make(target := target; targetSignature := " + target)
-        call += ("; nativeSignature := nativeSignature; sourceContract := " + evidence_path
-                 + "; sourceId := " + catalog.q(source_id)
-                 + "; context := context; owner := owner; lifetime := lifetime)")
+                "BridgeSignatureCallbackBuild\\make(target := target, targetSignature := " + target)
+        call += (", nativeSignature := nativeSignature, sourceContract := " + evidence_path
+                 + ", sourceId := " + catalog.q(source_id)
+                 + ", context := context, owner := owner, lifetime := lifetime)")
         group["methods"].append((method, call))
         return self.root + "\\" + section + "\\" + group["label"] + "\\" + method
 

@@ -67,10 +67,10 @@
 
   привязать buffer данных к запросу (запрос в настоящее время не должен иметь привязки к buffer, должен вызываться из callback ответа
 
-  **Форма вызова:**
+  **Форма вызова [`sfetch_bind_buffer`](../../docs/core_catalog/bindings/image.lm2#L53263):**
 
   ```lm2
-  image\gpu\sokol\sfetch_bind_buffer(h := input_h; buffer := input_buffer)
+  image\gpu\sokol\sfetch_bind_buffer(input_h input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -83,10 +83,10 @@
 
   отменить запрос, который находится в стадии выполнения (вызовет callback ответа с помощью .cancelled + .finished)
 
-  **Форма вызова:**
+  **Форма вызова [`sfetch_cancel`](../../docs/core_catalog/bindings/image.lm2#L51444):**
 
   ```lm2
-  image\gpu\sokol\sfetch_cancel(h := input_h)
+  image\gpu\sokol\sfetch_cancel(input_h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -99,10 +99,10 @@
 
   продолжить приостановленный запрос
 
-  **Форма вызова:**
+  **Форма вызова [`sfetch_continue`](../../docs/core_catalog/bindings/image.lm2#L51450):**
 
   ```lm2
-  image\gpu\sokol\sfetch_continue(h := input_h)
+  image\gpu\sokol\sfetch_continue(input_h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -115,7 +115,7 @@
 
   получить структуру desc, переданную в sfetch_setup()
 
-  **Форма вызова:**
+  **Форма вызова [`sfetch_desc`](../../docs/core_catalog/bindings/image.lm2#L54226):**
 
   ```lm2
   image\gpu\sokol\sfetch_desc()
@@ -131,7 +131,7 @@
 
   выполняет покадровую работу, перемещает запросы в thread IO и из них, а также вызывает callback ответов
 
-  **Форма вызова:**
+  **Форма вызова [`sfetch_dowork`](../../docs/core_catalog/bindings/image.lm2#L54581):**
 
   ```lm2
   image\gpu\sokol\sfetch_dowork()
@@ -147,10 +147,10 @@
 
   вернуть true, если handle действителен *и* запрос активен
 
-  **Форма вызова:**
+  **Форма вызова [`sfetch_handle_valid`](../../docs/core_catalog/bindings/image.lm2#L51424):**
 
   ```lm2
-  image\gpu\sokol\sfetch_handle_valid(h := input_h)
+  image\gpu\sokol\sfetch_handle_valid(input_h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -163,7 +163,7 @@
 
   вернуть значение значения конфигурации реализации SFETCH_MAX_PATH
 
-  **Форма вызова:**
+  **Форма вызова [`sfetch_max_path`](../../docs/core_catalog/bindings/image.lm2#L54477):**
 
   ```lm2
   image\gpu\sokol\sfetch_max_path()
@@ -179,7 +179,7 @@
 
   вернуть максимальный размер пользовательских данных в byte (SFETCH_MAX_USERDATA_UINT64 * sizeof(uint64_t))
 
-  **Форма вызова:**
+  **Форма вызова [`sfetch_max_userdata_bytes`](../../docs/core_catalog/bindings/image.lm2#L54483):**
 
   ```lm2
   image\gpu\sokol\sfetch_max_userdata_bytes()
@@ -195,10 +195,10 @@
 
   приостановить запрос (будет вызывать callback ответа каждый frame с .paused)
 
-  **Форма вызова:**
+  **Форма вызова [`sfetch_pause`](../../docs/core_catalog/bindings/image.lm2#L51456):**
 
   ```lm2
-  image\gpu\sokol\sfetch_pause(h := input_h)
+  image\gpu\sokol\sfetch_pause(input_h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -211,10 +211,10 @@
 
   отправить запрос на выборку, получить handle для обратного запроса
 
-  **Форма вызова:**
+  **Форма вызова [`sfetch_send`](../../docs/core_catalog/bindings/image.lm2#L50979):**
 
   ```lm2
-  image\gpu\sokol\sfetch_send(request := input_request)
+  image\gpu\sokol\sfetch_send(input_request)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -227,10 +227,10 @@
 
   настройка sokol-fetch (может вызываться в нескольких thread)
 
-  **Форма вызова:**
+  **Форма вызова [`sfetch_setup`](../../docs/core_catalog/bindings/image.lm2#L50968):**
 
   ```lm2
-  image\gpu\sokol\sfetch_setup(desc := input_desc)
+  image\gpu\sokol\sfetch_setup(input_desc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -243,7 +243,7 @@
 
   отказаться от context sokol-fetch
 
-  **Форма вызова:**
+  **Форма вызова [`sfetch_shutdown`](../../docs/core_catalog/bindings/image.lm2#L54587):**
 
   ```lm2
   image\gpu\sokol\sfetch_shutdown()
@@ -259,10 +259,10 @@
 
   очищает «binding buffer» запроса, возвращает pointer предыдущего buffer (может быть 0), должен вызываться из callback ответа
 
-  **Форма вызова:**
+  **Форма вызова [`sfetch_unbind_buffer`](../../docs/core_catalog/bindings/image.lm2#L51435):**
 
   ```lm2
-  image\gpu\sokol\sfetch_unbind_buffer(h := input_h)
+  image\gpu\sokol\sfetch_unbind_buffer(input_h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -275,7 +275,7 @@
 
   вернуть true, если sokol-fetch настроен
 
-  **Форма вызова:**
+  **Форма вызова [`sfetch_valid`](../../docs/core_catalog/bindings/image.lm2#L53962):**
 
   ```lm2
   image\gpu\sokol\sfetch_valid()
@@ -303,10 +303,10 @@
 
 - [`image\gpu\sshape_box_sizes`](../../docs/core_catalog/bindings/image.lm2#L53456)
 
-  **Форма вызова:**
+  **Форма вызова [`sshape_box_sizes`](../../docs/core_catalog/bindings/image.lm2#L53456):**
 
   ```lm2
-  image\gpu\sokol\sshape_box_sizes(tiles := input_tiles; vertex_size := input_vertex_size)
+  image\gpu\sokol\sshape_box_sizes(input_tiles input_vertex_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -317,10 +317,10 @@
 
 - [`image\gpu\sshape_build_box`](../../docs/core_catalog/bindings/image.lm2#L53847)
 
-  **Форма вызова:**
+  **Форма вызова [`sshape_build_box`](../../docs/core_catalog/bindings/image.lm2#L53847):**
 
   ```lm2
-  image\gpu\sokol\sshape_build_box(state := input_state; params := input_params)
+  image\gpu\sokol\sshape_build_box(input_state input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -331,10 +331,10 @@
 
 - [`image\gpu\sshape_build_cylinder`](../../docs/core_catalog/bindings/image.lm2#L53858)
 
-  **Форма вызова:**
+  **Форма вызова [`sshape_build_cylinder`](../../docs/core_catalog/bindings/image.lm2#L53858):**
 
   ```lm2
-  image\gpu\sokol\sshape_build_cylinder(state := input_state; params := input_params)
+  image\gpu\sokol\sshape_build_cylinder(input_state input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -347,10 +347,10 @@
 
   function построения фигур
 
-  **Форма вызова:**
+  **Форма вызова [`sshape_build_plane`](../../docs/core_catalog/bindings/image.lm2#L53870):**
 
   ```lm2
-  image\gpu\sokol\sshape_build_plane(state := input_state; params := input_params)
+  image\gpu\sokol\sshape_build_plane(input_state input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -361,10 +361,10 @@
 
 - [`image\gpu\sshape_build_sphere`](../../docs/core_catalog/bindings/image.lm2#L53881)
 
-  **Форма вызова:**
+  **Форма вызова [`sshape_build_sphere`](../../docs/core_catalog/bindings/image.lm2#L53881):**
 
   ```lm2
-  image\gpu\sokol\sshape_build_sphere(state := input_state; params := input_params)
+  image\gpu\sokol\sshape_build_sphere(input_state input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -375,10 +375,10 @@
 
 - [`image\gpu\sshape_build_torus`](../../docs/core_catalog/bindings/image.lm2#L53892)
 
-  **Форма вызова:**
+  **Форма вызова [`sshape_build_torus`](../../docs/core_catalog/bindings/image.lm2#L53892):**
 
   ```lm2
-  image\gpu\sokol\sshape_build_torus(state := input_state; params := input_params)
+  image\gpu\sokol\sshape_build_torus(input_state input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -389,10 +389,10 @@
 
 - [`image\gpu\sshape_color_3b`](../../docs/core_catalog/bindings/image.lm2#L52260)
 
-  **Форма вызова:**
+  **Форма вызова [`sshape_color_3b`](../../docs/core_catalog/bindings/image.lm2#L52260):**
 
   ```lm2
-  image\gpu\sokol\sshape_color_3b(r := input_r; g := input_g; b := input_b)
+  image\gpu\sokol\sshape_color_3b(input_r input_g input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -403,10 +403,10 @@
 
 - [`image\gpu\sshape_color_3f`](../../docs/core_catalog/bindings/image.lm2#L52488)
 
-  **Форма вызова:**
+  **Форма вызова [`sshape_color_3f`](../../docs/core_catalog/bindings/image.lm2#L52488):**
 
   ```lm2
-  image\gpu\sokol\sshape_color_3f(r := input_r; g := input_g; b := input_b)
+  image\gpu\sokol\sshape_color_3f(input_r input_g input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -417,10 +417,10 @@
 
 - [`image\gpu\sshape_color_4b`](../../docs/core_catalog/bindings/image.lm2#L52318)
 
-  **Форма вызова:**
+  **Форма вызова [`sshape_color_4b`](../../docs/core_catalog/bindings/image.lm2#L52318):**
 
   ```lm2
-  image\gpu\sokol\sshape_color_4b(r := input_r; g := input_g; b := input_b; a := input_a)
+  image\gpu\sokol\sshape_color_4b(input_r input_g input_b input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -433,10 +433,10 @@
 
   вспомогательные function для создания упакованного значения цвета из чисел с плавающей запятой или byte
 
-  **Форма вызова:**
+  **Форма вызова [`sshape_color_4f`](../../docs/core_catalog/bindings/image.lm2#L52523):**
 
   ```lm2
-  image\gpu\sokol\sshape_color_4f(r := input_r; g := input_g; b := input_b; a := input_a)
+  image\gpu\sokol\sshape_color_4f(input_r input_g input_b input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -447,10 +447,10 @@
 
 - [`image\gpu\sshape_color_vertex_attr_state`](../../docs/core_catalog/bindings/image.lm2#L51256)
 
-  **Форма вызова:**
+  **Форма вызова [`sshape_color_vertex_attr_state`](../../docs/core_catalog/bindings/image.lm2#L51256):**
 
   ```lm2
-  image\gpu\sokol\sshape_color_vertex_attr_state(state := input_state)
+  image\gpu\sokol\sshape_color_vertex_attr_state(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -461,10 +461,10 @@
 
 - [`image\gpu\sshape_cylinder_sizes`](../../docs/core_catalog/bindings/image.lm2#L53437)
 
-  **Форма вызова:**
+  **Форма вызова [`sshape_cylinder_sizes`](../../docs/core_catalog/bindings/image.lm2#L53437):**
 
   ```lm2
-  image\gpu\sokol\sshape_cylinder_sizes(slices := input_slices; stacks := input_stacks; vertex_size := input_vertex_size)
+  image\gpu\sokol\sshape_cylinder_sizes(input_slices input_stacks input_vertex_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -477,10 +477,10 @@
 
   извлечь структуры desc sokol-gfx и диапазоны примитивов из состояния сборки
 
-  **Форма вызова:**
+  **Форма вызова [`sshape_element_range`](../../docs/core_catalog/bindings/image.lm2#L51290):**
 
   ```lm2
-  image\gpu\sokol\sshape_element_range(state := input_state)
+  image\gpu\sokol\sshape_element_range(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -491,10 +491,10 @@
 
 - [`image\gpu\sshape_index_buffer_desc`](../../docs/core_catalog/bindings/image.lm2#L51242)
 
-  **Форма вызова:**
+  **Форма вызова [`sshape_index_buffer_desc`](../../docs/core_catalog/bindings/image.lm2#L51242):**
 
   ```lm2
-  image\gpu\sokol\sshape_index_buffer_desc(state := input_state)
+  image\gpu\sokol\sshape_index_buffer_desc(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -507,10 +507,10 @@
 
   function адаптера для заполнения матричной структуры из универсального float[16] array
 
-  **Форма вызова:**
+  **Форма вызова [`sshape_mat4`](../../docs/core_catalog/bindings/image.lm2#L50827):**
 
   ```lm2
-  image\gpu\sokol\sshape_mat4(m := input_m)
+  image\gpu\sokol\sshape_mat4(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -521,10 +521,10 @@
 
 - [`image\gpu\sshape_mat4_transpose`](../../docs/core_catalog/bindings/image.lm2#L50832)
 
-  **Форма вызова:**
+  **Форма вызова [`sshape_mat4_transpose`](../../docs/core_catalog/bindings/image.lm2#L50832):**
 
   ```lm2
-  image\gpu\sokol\sshape_mat4_transpose(m := input_m)
+  image\gpu\sokol\sshape_mat4_transpose(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -535,10 +535,10 @@
 
 - [`image\gpu\sshape_normal_vertex_attr_state`](../../docs/core_catalog/bindings/image.lm2#L51261)
 
-  **Форма вызова:**
+  **Форма вызова [`sshape_normal_vertex_attr_state`](../../docs/core_catalog/bindings/image.lm2#L51261):**
 
   ```lm2
-  image\gpu\sokol\sshape_normal_vertex_attr_state(state := input_state)
+  image\gpu\sokol\sshape_normal_vertex_attr_state(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -551,10 +551,10 @@
 
   запросить требуемые размеры buffer vertex и index в byte
 
-  **Форма вызова:**
+  **Форма вызова [`sshape_plane_sizes`](../../docs/core_catalog/bindings/image.lm2#L53463):**
 
   ```lm2
-  image\gpu\sokol\sshape_plane_sizes(tiles := input_tiles; vertex_size := input_vertex_size)
+  image\gpu\sokol\sshape_plane_sizes(input_tiles input_vertex_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -565,10 +565,10 @@
 
 - [`image\gpu\sshape_position_vertex_attr_state`](../../docs/core_catalog/bindings/image.lm2#L51266)
 
-  **Форма вызова:**
+  **Форма вызова [`sshape_position_vertex_attr_state`](../../docs/core_catalog/bindings/image.lm2#L51266):**
 
   ```lm2
-  image\gpu\sokol\sshape_position_vertex_attr_state(state := input_state)
+  image\gpu\sokol\sshape_position_vertex_attr_state(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -579,10 +579,10 @@
 
 - [`image\gpu\sshape_sphere_sizes`](../../docs/core_catalog/bindings/image.lm2#L53444)
 
-  **Форма вызова:**
+  **Форма вызова [`sshape_sphere_sizes`](../../docs/core_catalog/bindings/image.lm2#L53444):**
 
   ```lm2
-  image\gpu\sokol\sshape_sphere_sizes(slices := input_slices; stacks := input_stacks; vertex_size := input_vertex_size)
+  image\gpu\sokol\sshape_sphere_sizes(input_slices input_stacks input_vertex_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -593,10 +593,10 @@
 
 - [`image\gpu\sshape_texcoord_vertex_attr_state`](../../docs/core_catalog/bindings/image.lm2#L51271)
 
-  **Форма вызова:**
+  **Форма вызова [`sshape_texcoord_vertex_attr_state`](../../docs/core_catalog/bindings/image.lm2#L51271):**
 
   ```lm2
-  image\gpu\sokol\sshape_texcoord_vertex_attr_state(state := input_state)
+  image\gpu\sokol\sshape_texcoord_vertex_attr_state(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -607,10 +607,10 @@
 
 - [`image\gpu\sshape_torus_sizes`](../../docs/core_catalog/bindings/image.lm2#L53424)
 
-  **Форма вызова:**
+  **Форма вызова [`sshape_torus_sizes`](../../docs/core_catalog/bindings/image.lm2#L53424):**
 
   ```lm2
-  image\gpu\sokol\sshape_torus_sizes(sides := input_sides; rings := input_rings; vertex_size := input_vertex_size)
+  image\gpu\sokol\sshape_torus_sizes(input_sides input_rings input_vertex_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -621,10 +621,10 @@
 
 - [`image\gpu\sshape_vertex_buffer_desc`](../../docs/core_catalog/bindings/image.lm2#L51247)
 
-  **Форма вызова:**
+  **Форма вызова [`sshape_vertex_buffer_desc`](../../docs/core_catalog/bindings/image.lm2#L51247):**
 
   ```lm2
-  image\gpu\sokol\sshape_vertex_buffer_desc(state := input_state)
+  image\gpu\sokol\sshape_vertex_buffer_desc(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -635,10 +635,10 @@
 
 - [`image\gpu\sshape_vertex_buffer_layout_state`](../../docs/core_catalog/bindings/image.lm2#L51280)
 
-  **Форма вызова:**
+  **Форма вызова [`sshape_vertex_buffer_layout_state`](../../docs/core_catalog/bindings/image.lm2#L51280):**
 
   ```lm2
-  image\gpu\sokol\sshape_vertex_buffer_layout_state(state := input_state)
+  image\gpu\sokol\sshape_vertex_buffer_layout_state(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -651,10 +651,10 @@
 
   вычислить размер vertex с учетом необязательных компонентов
 
-  **Форма вызова:**
+  **Форма вызова [`sshape_vertex_size`](../../docs/core_catalog/bindings/image.lm2#L51232):**
 
   ```lm2
-  image\gpu\sokol\sshape_vertex_size(components := input_components)
+  image\gpu\sokol\sshape_vertex_size(input_components)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -682,10 +682,10 @@ Transform feedback записывает выходы обработки верш
 
   Выбор и обратная связь
 
-  **Форма вызова:**
+  **Форма вызова [`glFeedbackBuffer`](../../docs/core_catalog/bindings/image.lm2#L26813):**
 
   ```lm2
-  image\gpu\sdl\glFeedbackBuffer(size := input_size; type := input_type; buffer := input_buffer)
+  image\gpu\sdl\glFeedbackBuffer(input_size input_type input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -696,10 +696,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glFeedbackBufferxOES`](../../docs/core_catalog/bindings/image.lm2#L26651)
 
-  **Форма вызова:**
+  **Форма вызова [`glFeedbackBufferxOES`](../../docs/core_catalog/bindings/image.lm2#L26651):**
 
   ```lm2
-  image\gpu\sdl\glFeedbackBufferxOES(n := input_n; type := input_type; buffer := input_buffer)
+  image\gpu\sdl\glFeedbackBufferxOES(input_n input_type input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -719,49 +719,49 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glBeginTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L3655)
 
-  **Форма вызова:**
+  **Форма вызова [`glBeginTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L3655):**
 
   ```lm2
-  image\gpu\sdl\glBeginTransformFeedback(primitiveMode := input_primitiveMode)
+  image\gpu\sdl\glBeginTransformFeedback(input_primitiveMode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:1508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1508)
+  Источник: [SDL_opengl_glext.h:1508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1508) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_794737f03d20cd01).
 
 - [`image\gpu\glBeginTransformFeedbackEXT`](../../docs/core_catalog/bindings/image.lm2#L3660)
 
-  **Форма вызова:**
+  **Форма вызова [`glBeginTransformFeedbackEXT`](../../docs/core_catalog/bindings/image.lm2#L3660):**
 
   ```lm2
-  image\gpu\sdl\glBeginTransformFeedbackEXT(primitiveMode := input_primitiveMode)
+  image\gpu\sdl\glBeginTransformFeedbackEXT(input_primitiveMode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:9022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L9022)
+  Источник: [SDL_opengl_glext.h:9022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L9022) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d728824b544aa206).
 
 - [`image\gpu\glBeginTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L3665)
 
-  **Форма вызова:**
+  **Форма вызова [`glBeginTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L3665):**
 
   ```lm2
-  image\gpu\sdl\glBeginTransformFeedbackNV(primitiveMode := input_primitiveMode)
+  image\gpu\sdl\glBeginTransformFeedbackNV(input_primitiveMode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:11728](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11728)
+  Источник: [SDL_opengl_glext.h:11728](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11728) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6bf24e74ec6b96ac).
 
 - [`image\gpu\glEndTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L44188)
 
-  **Форма вызова:**
+  **Форма вызова [`glEndTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L44188):**
 
   ```lm2
   image\gpu\sdl\glEndTransformFeedback()
@@ -775,7 +775,7 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glEndTransformFeedbackEXT`](../../docs/core_catalog/bindings/image.lm2#L44193)
 
-  **Форма вызова:**
+  **Форма вызова [`glEndTransformFeedbackEXT`](../../docs/core_catalog/bindings/image.lm2#L44193):**
 
   ```lm2
   image\gpu\sdl\glEndTransformFeedbackEXT()
@@ -789,7 +789,7 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glEndTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L44198)
 
-  **Форма вызова:**
+  **Форма вызова [`glEndTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L44198):**
 
   ```lm2
   image\gpu\sdl\glEndTransformFeedbackNV()
@@ -803,7 +803,7 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glPauseTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L44248)
 
-  **Форма вызова:**
+  **Форма вызова [`glPauseTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L44248):**
 
   ```lm2
   image\gpu\sdl\glPauseTransformFeedback()
@@ -817,7 +817,7 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glPauseTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L44253)
 
-  **Форма вызова:**
+  **Форма вызова [`glPauseTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L44253):**
 
   ```lm2
   image\gpu\sdl\glPauseTransformFeedbackNV()
@@ -831,7 +831,7 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glResumeTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L44288)
 
-  **Форма вызова:**
+  **Форма вызова [`glResumeTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L44288):**
 
   ```lm2
   image\gpu\sdl\glResumeTransformFeedback()
@@ -845,7 +845,7 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glResumeTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L44293)
 
-  **Форма вызова:**
+  **Форма вызова [`glResumeTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L44293):**
 
   ```lm2
   image\gpu\sdl\glResumeTransformFeedbackNV()
@@ -873,94 +873,94 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glActiveVaryingNV`](../../docs/core_catalog/bindings/image.lm2#L40147)
 
-  **Форма вызова:**
+  **Форма вызова [`glActiveVaryingNV`](../../docs/core_catalog/bindings/image.lm2#L40147):**
 
   ```lm2
-  image\gpu\sdl\glActiveVaryingNV(program := input_program; name := input_name)
+  image\gpu\sdl\glActiveVaryingNV(input_program input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:11735](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11735)
+  Источник: [SDL_opengl_glext.h:11735](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11735) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0ded9bbce6353872).
 
 - [`image\gpu\glGetActiveVaryingNV`](../../docs/core_catalog/bindings/image.lm2#L39536)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetActiveVaryingNV`](../../docs/core_catalog/bindings/image.lm2#L39536):**
 
   ```lm2
-  image\gpu\sdl\glGetActiveVaryingNV(program := input_program; index := input_index; bufSize := input_bufSize; length := input_length; size := input_size; type := input_type; name := input_name)
+  image\gpu\sdl\glGetActiveVaryingNV(input_program input_index input_bufSize input_length input_size input_type input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:11737](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11737)
+  Источник: [SDL_opengl_glext.h:11737](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11737) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4409ef4827000905).
 
 - [`image\gpu\glGetTransformFeedbackVarying`](../../docs/core_catalog/bindings/image.lm2#L39547)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetTransformFeedbackVarying`](../../docs/core_catalog/bindings/image.lm2#L39547):**
 
   ```lm2
-  image\gpu\sdl\glGetTransformFeedbackVarying(program := input_program; index := input_index; bufSize := input_bufSize; length := input_length; size := input_size; type := input_type; name := input_name)
+  image\gpu\sdl\glGetTransformFeedbackVarying(input_program input_index input_bufSize input_length input_size input_type input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:1513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1513)
+  Источник: [SDL_opengl_glext.h:1513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1513) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9f61c1f2010ee61e).
 
 - [`image\gpu\glGetTransformFeedbackVaryingEXT`](../../docs/core_catalog/bindings/image.lm2#L39558)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetTransformFeedbackVaryingEXT`](../../docs/core_catalog/bindings/image.lm2#L39558):**
 
   ```lm2
-  image\gpu\sdl\glGetTransformFeedbackVaryingEXT(program := input_program; index := input_index; bufSize := input_bufSize; length := input_length; size := input_size; type := input_type; name := input_name)
+  image\gpu\sdl\glGetTransformFeedbackVaryingEXT(input_program input_index input_bufSize input_length input_size input_type input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:9028](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L9028)
+  Источник: [SDL_opengl_glext.h:9028](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L9028) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2ae1cd954221c000).
 
 - [`image\gpu\glGetTransformFeedbackVaryingNV`](../../docs/core_catalog/bindings/image.lm2#L40041)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetTransformFeedbackVaryingNV`](../../docs/core_catalog/bindings/image.lm2#L40041):**
 
   ```lm2
-  image\gpu\sdl\glGetTransformFeedbackVaryingNV(program := input_program; index := input_index; location := input_location)
+  image\gpu\sdl\glGetTransformFeedbackVaryingNV(input_program input_index input_location)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:11738](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11738)
+  Источник: [SDL_opengl_glext.h:11738](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11738) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_60a39b3dddf81d85).
 
 - [`image\gpu\glGetVaryingLocationNV`](../../docs/core_catalog/bindings/image.lm2#L40136)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetVaryingLocationNV`](../../docs/core_catalog/bindings/image.lm2#L40136):**
 
   ```lm2
-  image\gpu\sdl\glGetVaryingLocationNV(program := input_program; name := input_name)
+  image\gpu\sdl\glGetVaryingLocationNV(input_program input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:11736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11736)
+  Источник: [SDL_opengl_glext.h:11736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11736) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8c892fc37d2a92d3).
 
 - [`image\gpu\glTransformFeedbackAttribsNV`](../../docs/core_catalog/bindings/image.lm2#L27057)
 
-  **Форма вызова:**
+  **Форма вызова [`glTransformFeedbackAttribsNV`](../../docs/core_catalog/bindings/image.lm2#L27057):**
 
   ```lm2
-  image\gpu\sdl\glTransformFeedbackAttribsNV(count := input_count; attribs := input_attribs; bufferMode := input_bufferMode)
+  image\gpu\sdl\glTransformFeedbackAttribsNV(input_count input_attribs input_bufferMode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -971,38 +971,38 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glTransformFeedbackBufferBase`](../../docs/core_catalog/bindings/image.lm2#L7701)
 
-  **Форма вызова:**
+  **Форма вызова [`glTransformFeedbackBufferBase`](../../docs/core_catalog/bindings/image.lm2#L7701):**
 
   ```lm2
-  image\gpu\sdl\glTransformFeedbackBufferBase(xfb := input_xfb; index := input_index; buffer := input_buffer)
+  image\gpu\sdl\glTransformFeedbackBufferBase(input_xfb input_index input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:3019](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3019)
+  Источник: [SDL_opengl_glext.h:3019](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3019) · [glTransformFeedbackBufferBase.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTransformFeedbackBufferBase.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d8bd04977e7a4846).
 
 - [`image\gpu\glTransformFeedbackBufferRange`](../../docs/core_catalog/bindings/image.lm2#L39765)
 
-  **Форма вызова:**
+  **Форма вызова [`glTransformFeedbackBufferRange`](../../docs/core_catalog/bindings/image.lm2#L39765):**
 
   ```lm2
-  image\gpu\sdl\glTransformFeedbackBufferRange(xfb := input_xfb; index := input_index; buffer := input_buffer; offset := input_offset; size := input_size)
+  image\gpu\sdl\glTransformFeedbackBufferRange(input_xfb input_index input_buffer input_offset input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:3020](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3020)
+  Источник: [SDL_opengl_glext.h:3020](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3020) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_72a27dc53e1d78dd).
 
 - [`image\gpu\glTransformFeedbackStreamAttribsNV`](../../docs/core_catalog/bindings/image.lm2#L27043)
 
-  **Форма вызова:**
+  **Форма вызова [`glTransformFeedbackStreamAttribsNV`](../../docs/core_catalog/bindings/image.lm2#L27043):**
 
   ```lm2
-  image\gpu\sdl\glTransformFeedbackStreamAttribsNV(count := input_count; attribs := input_attribs; nbuffers := input_nbuffers; bufstreams := input_bufstreams; bufferMode := input_bufferMode)
+  image\gpu\sdl\glTransformFeedbackStreamAttribsNV(input_count input_attribs input_nbuffers input_bufstreams input_bufferMode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1013,43 +1013,43 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glTransformFeedbackVaryings`](../../docs/core_catalog/bindings/image.lm2#L37139)
 
-  **Форма вызова:**
+  **Форма вызова [`glTransformFeedbackVaryings`](../../docs/core_catalog/bindings/image.lm2#L37139):**
 
   ```lm2
-  image\gpu\sdl\glTransformFeedbackVaryings(program := input_program; count := input_count; varyings := input_varyings; bufferMode := input_bufferMode)
+  image\gpu\sdl\glTransformFeedbackVaryings(input_program input_count input_varyings input_bufferMode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:1512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1512)
+  Источник: [SDL_opengl_glext.h:1512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1512) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6df4732aa48fdfc4).
 
 - [`image\gpu\glTransformFeedbackVaryingsEXT`](../../docs/core_catalog/bindings/image.lm2#L37147)
 
-  **Форма вызова:**
+  **Форма вызова [`glTransformFeedbackVaryingsEXT`](../../docs/core_catalog/bindings/image.lm2#L37147):**
 
   ```lm2
-  image\gpu\sdl\glTransformFeedbackVaryingsEXT(program := input_program; count := input_count; varyings := input_varyings; bufferMode := input_bufferMode)
+  image\gpu\sdl\glTransformFeedbackVaryingsEXT(input_program input_count input_varyings input_bufferMode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:9027](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L9027)
+  Источник: [SDL_opengl_glext.h:9027](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L9027) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5ebbf81d0149b5dc).
 
 - [`image\gpu\glTransformFeedbackVaryingsNV`](../../docs/core_catalog/bindings/image.lm2#L37492)
 
-  **Форма вызова:**
+  **Форма вызова [`glTransformFeedbackVaryingsNV`](../../docs/core_catalog/bindings/image.lm2#L37492):**
 
   ```lm2
-  image\gpu\sdl\glTransformFeedbackVaryingsNV(program := input_program; count := input_count; locations := input_locations; bufferMode := input_bufferMode)
+  image\gpu\sdl\glTransformFeedbackVaryingsNV(input_program input_count input_locations input_bufferMode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:11734](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11734)
+  Источник: [SDL_opengl_glext.h:11734](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11734) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_73666372c3842a65).
 
@@ -1065,99 +1065,99 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glDrawTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L20741)
 
-  **Форма вызова:**
+  **Форма вызова [`glDrawTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L20741):**
 
   ```lm2
-  image\gpu\sdl\glDrawTransformFeedback(mode := input_mode; id := input_id)
+  image\gpu\sdl\glDrawTransformFeedback(input_mode input_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:2096](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2096)
+  Источник: [SDL_opengl_glext.h:2096](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2096) · [glDrawTransformFeedback.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDrawTransformFeedback.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1040d0cb0e0793c5).
 
 - [`image\gpu\glDrawTransformFeedbackEXT`](../../docs/core_catalog/bindings/image.lm2#L20758)
 
-  **Форма вызова:**
+  **Форма вызова [`glDrawTransformFeedbackEXT`](../../docs/core_catalog/bindings/image.lm2#L20758):**
 
   ```lm2
-  image\gpu\sdl\glDrawTransformFeedbackEXT(mode := input_mode; id := input_id)
+  image\gpu\sdl\glDrawTransformFeedbackEXT(input_mode input_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengles2_gl2ext.h:1402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1402)
+  Источник: [SDL_opengles2_gl2ext.h:1402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1402) · [glDrawTransformFeedback.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDrawTransformFeedback.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8db91860aed816ea).
 
 - [`image\gpu\glDrawTransformFeedbackInstanced`](../../docs/core_catalog/bindings/image.lm2#L21454)
 
-  **Форма вызова:**
+  **Форма вызова [`glDrawTransformFeedbackInstanced`](../../docs/core_catalog/bindings/image.lm2#L21454):**
 
   ```lm2
-  image\gpu\sdl\glDrawTransformFeedbackInstanced(mode := input_mode; id := input_id; instancecount := input_instancecount)
+  image\gpu\sdl\glDrawTransformFeedbackInstanced(input_mode input_id input_instancecount)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:2458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2458)
+  Источник: [SDL_opengl_glext.h:2458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2458) · [glDrawTransformFeedbackInstanced.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDrawTransformFeedbackInstanced.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_48e218ba4f593c3e).
 
 - [`image\gpu\glDrawTransformFeedbackInstancedEXT`](../../docs/core_catalog/bindings/image.lm2#L21467)
 
-  **Форма вызова:**
+  **Форма вызова [`glDrawTransformFeedbackInstancedEXT`](../../docs/core_catalog/bindings/image.lm2#L21467):**
 
   ```lm2
-  image\gpu\sdl\glDrawTransformFeedbackInstancedEXT(mode := input_mode; id := input_id; instancecount := input_instancecount)
+  image\gpu\sdl\glDrawTransformFeedbackInstancedEXT(input_mode input_id input_instancecount)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengles2_gl2ext.h:1403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1403)
+  Источник: [SDL_opengles2_gl2ext.h:1403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1403) · [glDrawTransformFeedbackInstanced.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDrawTransformFeedbackInstanced.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f9fb5efd40009dbe).
 
 - [`image\gpu\glDrawTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L20747)
 
-  **Форма вызова:**
+  **Форма вызова [`glDrawTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L20747):**
 
   ```lm2
-  image\gpu\sdl\glDrawTransformFeedbackNV(mode := input_mode; id := input_id)
+  image\gpu\sdl\glDrawTransformFeedbackNV(input_mode input_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:11763](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11763)
+  Источник: [SDL_opengl_glext.h:11763](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11763) · [glDrawTransformFeedback.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDrawTransformFeedback.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_78b84074e5a3917c).
 
 - [`image\gpu\glDrawTransformFeedbackStream`](../../docs/core_catalog/bindings/image.lm2#L21786)
 
-  **Форма вызова:**
+  **Форма вызова [`glDrawTransformFeedbackStream`](../../docs/core_catalog/bindings/image.lm2#L21786):**
 
   ```lm2
-  image\gpu\sdl\glDrawTransformFeedbackStream(mode := input_mode; id := input_id; stream := input_stream)
+  image\gpu\sdl\glDrawTransformFeedbackStream(input_mode input_id input_stream)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:2097](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2097)
+  Источник: [SDL_opengl_glext.h:2097](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2097) · [glDrawTransformFeedbackStream.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDrawTransformFeedbackStream.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_496f55aea08673c0).
 
 - [`image\gpu\glDrawTransformFeedbackStreamInstanced`](../../docs/core_catalog/bindings/image.lm2#L21970)
 
-  **Форма вызова:**
+  **Форма вызова [`glDrawTransformFeedbackStreamInstanced`](../../docs/core_catalog/bindings/image.lm2#L21970):**
 
   ```lm2
-  image\gpu\sdl\glDrawTransformFeedbackStreamInstanced(mode := input_mode; id := input_id; stream := input_stream; instancecount := input_instancecount)
+  image\gpu\sdl\glDrawTransformFeedbackStreamInstanced(input_mode input_id input_stream input_instancecount)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:2459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2459)
+  Источник: [SDL_opengl_glext.h:2459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2459) · [glDrawTransformFeedbackStreamInstanced.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDrawTransformFeedbackStreamInstanced.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_be00e1f6d12d45b3).
 
@@ -1175,169 +1175,169 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glBindTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L20843)
 
-  **Форма вызова:**
+  **Форма вызова [`glBindTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L20843):**
 
   ```lm2
-  image\gpu\sdl\glBindTransformFeedback(target := input_target; id := input_id)
+  image\gpu\sdl\glBindTransformFeedback(input_target input_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:2090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2090)
+  Источник: [SDL_opengl_glext.h:2090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2090) · [glBindTransformFeedback.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindTransformFeedback.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b7dbe54fa29b426b).
 
 - [`image\gpu\glBindTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L20849)
 
-  **Форма вызова:**
+  **Форма вызова [`glBindTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L20849):**
 
   ```lm2
-  image\gpu\sdl\glBindTransformFeedbackNV(target := input_target; id := input_id)
+  image\gpu\sdl\glBindTransformFeedbackNV(input_target input_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:11757](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11757)
+  Источник: [SDL_opengl_glext.h:11757](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11757) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c69a9d6d12a5c4f9).
 
 - [`image\gpu\glCreateTransformFeedbacks`](../../docs/core_catalog/bindings/image.lm2#L27786)
 
-  **Форма вызова:**
+  **Форма вызова [`glCreateTransformFeedbacks`](../../docs/core_catalog/bindings/image.lm2#L27786):**
 
   ```lm2
-  image\gpu\sdl\glCreateTransformFeedbacks(n := input_n; ids := input_ids)
+  image\gpu\sdl\glCreateTransformFeedbacks(input_n input_ids)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:3018](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3018)
+  Источник: [SDL_opengl_glext.h:3018](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3018) · [glCreateTransformFeedbacks.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glCreateTransformFeedbacks.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_276c5977203af395).
 
 - [`image\gpu\glDeleteTransformFeedbacks`](../../docs/core_catalog/bindings/image.lm2#L27177)
 
-  **Форма вызова:**
+  **Форма вызова [`glDeleteTransformFeedbacks`](../../docs/core_catalog/bindings/image.lm2#L27177):**
 
   ```lm2
-  image\gpu\sdl\glDeleteTransformFeedbacks(n := input_n; ids := input_ids)
+  image\gpu\sdl\glDeleteTransformFeedbacks(input_n input_ids)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:2091](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2091)
+  Источник: [SDL_opengl_glext.h:2091](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2091) · [glDeleteTransformFeedbacks.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDeleteTransformFeedbacks.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_658ce86beb49197d).
 
 - [`image\gpu\glDeleteTransformFeedbacksNV`](../../docs/core_catalog/bindings/image.lm2#L27183)
 
-  **Форма вызова:**
+  **Форма вызова [`glDeleteTransformFeedbacksNV`](../../docs/core_catalog/bindings/image.lm2#L27183):**
 
   ```lm2
-  image\gpu\sdl\glDeleteTransformFeedbacksNV(n := input_n; ids := input_ids)
+  image\gpu\sdl\glDeleteTransformFeedbacksNV(input_n input_ids)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:11758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11758)
+  Источник: [SDL_opengl_glext.h:11758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11758) · [glDeleteTransformFeedbacks.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDeleteTransformFeedbacks.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a3e6a929f9c00245).
 
 - [`image\gpu\glGenTransformFeedbacks`](../../docs/core_catalog/bindings/image.lm2#L27810)
 
-  **Форма вызова:**
+  **Форма вызова [`glGenTransformFeedbacks`](../../docs/core_catalog/bindings/image.lm2#L27810):**
 
   ```lm2
-  image\gpu\sdl\glGenTransformFeedbacks(n := input_n; ids := input_ids)
+  image\gpu\sdl\glGenTransformFeedbacks(input_n input_ids)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:2092](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2092)
+  Источник: [SDL_opengl_glext.h:2092](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2092) · [glGenTransformFeedbacks.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGenTransformFeedbacks.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_91b1b1531e7d923f).
 
 - [`image\gpu\glGenTransformFeedbacksNV`](../../docs/core_catalog/bindings/image.lm2#L27816)
 
-  **Форма вызова:**
+  **Форма вызова [`glGenTransformFeedbacksNV`](../../docs/core_catalog/bindings/image.lm2#L27816):**
 
   ```lm2
-  image\gpu\sdl\glGenTransformFeedbacksNV(n := input_n; ids := input_ids)
+  image\gpu\sdl\glGenTransformFeedbacksNV(input_n input_ids)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:11759](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11759)
+  Источник: [SDL_opengl_glext.h:11759](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11759) · [glGenTransformFeedbacks.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGenTransformFeedbacks.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cedb857cb3dce773).
 
 - [`image\gpu\glGetTransformFeedbacki64_v`](../../docs/core_catalog/bindings/image.lm2#L31522)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetTransformFeedbacki64_v`](../../docs/core_catalog/bindings/image.lm2#L31522):**
 
   ```lm2
-  image\gpu\sdl\glGetTransformFeedbacki64_v(xfb := input_xfb; pname := input_pname; index := input_index; param := input_param)
+  image\gpu\sdl\glGetTransformFeedbacki64_v(input_xfb input_pname input_index input_param)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:3023](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3023)
+  Источник: [SDL_opengl_glext.h:3023](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3023) · [glGetTransformFeedback.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetTransformFeedback.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_530dccaa29b4296a).
 
 - [`image\gpu\glGetTransformFeedbacki_v`](../../docs/core_catalog/bindings/image.lm2#L31506)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetTransformFeedbacki_v`](../../docs/core_catalog/bindings/image.lm2#L31506):**
 
   ```lm2
-  image\gpu\sdl\glGetTransformFeedbacki_v(xfb := input_xfb; pname := input_pname; index := input_index; param := input_param)
+  image\gpu\sdl\glGetTransformFeedbacki_v(input_xfb input_pname input_index input_param)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:3022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3022)
+  Источник: [SDL_opengl_glext.h:3022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3022) · [glGetTransformFeedback.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetTransformFeedback.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ececf2be88d287cd).
 
 - [`image\gpu\glGetTransformFeedbackiv`](../../docs/core_catalog/bindings/image.lm2#L32674)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetTransformFeedbackiv`](../../docs/core_catalog/bindings/image.lm2#L32674):**
 
   ```lm2
-  image\gpu\sdl\glGetTransformFeedbackiv(xfb := input_xfb; pname := input_pname; param := input_param)
+  image\gpu\sdl\glGetTransformFeedbackiv(input_xfb input_pname input_param)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:3021](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3021)
+  Источник: [SDL_opengl_glext.h:3021](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3021) · [glGetTransformFeedback.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetTransformFeedback.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c98c7b2e70a026ad).
 
 - [`image\gpu\glIsTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L6679)
 
-  **Форма вызова:**
+  **Форма вызова [`glIsTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L6679):**
 
   ```lm2
-  image\gpu\sdl\glIsTransformFeedback(id := input_id)
+  image\gpu\sdl\glIsTransformFeedback(input_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:2093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2093)
+  Источник: [SDL_opengl_glext.h:2093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2093) · [glIsTransformFeedback.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glIsTransformFeedback.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_804a145b1a094811).
 
 - [`image\gpu\glIsTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L6684)
 
-  **Форма вызова:**
+  **Форма вызова [`glIsTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L6684):**
 
   ```lm2
-  image\gpu\sdl\glIsTransformFeedbackNV(id := input_id)
+  image\gpu\sdl\glIsTransformFeedbackNV(input_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:11760](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11760)
+  Источник: [SDL_opengl_glext.h:11760](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11760) · [glIsTransformFeedback.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glIsTransformFeedback.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_07788fe4cab6ebe6).
 
@@ -1360,10 +1360,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glDeformSGIX`](../../docs/core_catalog/bindings/image.lm2#L2424)
 
-  **Форма вызова:**
+  **Форма вызова [`glDeformSGIX`](../../docs/core_catalog/bindings/image.lm2#L2424):**
 
   ```lm2
-  image\gpu\sdl\glDeformSGIX(mask := input_mask)
+  image\gpu\sdl\glDeformSGIX(input_mask)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1374,10 +1374,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glDeformationMap3dSGIX`](../../docs/core_catalog/bindings/image.lm2#L11839)
 
-  **Форма вызова:**
+  **Форма вызова [`glDeformationMap3dSGIX`](../../docs/core_catalog/bindings/image.lm2#L11839):**
 
   ```lm2
-  image\gpu\sdl\glDeformationMap3dSGIX(target := input_target; u1 := input_u1; u2 := input_u2; ustride := input_ustride; uorder := input_uorder; v1 := input_v1; v2 := input_v2; vstride := input_vstride; vorder := input_vorder; w1 := input_w1; w2 := input_w2; wstride := input_wstride; worder := input_worder; points := input_points)
+  image\gpu\sdl\glDeformationMap3dSGIX(input_target input_u1 input_u2 input_ustride input_uorder input_v1 input_v2 input_vstride input_vorder input_w1 input_w2 input_wstride input_worder input_points)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1388,10 +1388,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glDeformationMap3fSGIX`](../../docs/core_catalog/bindings/image.lm2#L16796)
 
-  **Форма вызова:**
+  **Форма вызова [`glDeformationMap3fSGIX`](../../docs/core_catalog/bindings/image.lm2#L16796):**
 
   ```lm2
-  image\gpu\sdl\glDeformationMap3fSGIX(target := input_target; u1 := input_u1; u2 := input_u2; ustride := input_ustride; uorder := input_uorder; v1 := input_v1; v2 := input_v2; vstride := input_vstride; vorder := input_vorder; w1 := input_w1; w2 := input_w2; wstride := input_wstride; worder := input_worder; points := input_points)
+  image\gpu\sdl\glDeformationMap3fSGIX(input_target input_u1 input_u2 input_ustride input_uorder input_v1 input_v2 input_vstride input_vorder input_w1 input_w2 input_wstride input_worder input_points)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1402,66 +1402,66 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glEvalCoord1d`](../../docs/core_catalog/bindings/image.lm2#L3027)
 
-  **Форма вызова:**
+  **Форма вызова [`glEvalCoord1d`](../../docs/core_catalog/bindings/image.lm2#L3027):**
 
   ```lm2
-  image\gpu\sdl\glEvalCoord1d(u := input_u)
+  image\gpu\sdl\glEvalCoord1d(input_u)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl.h:1424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1424)
+  Источник: [SDL_opengl.h:1424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1424) · [glEvalCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glEvalCoord.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a64f8ac7be1306ed).
 
 - [`image\gpu\glEvalCoord1dv`](../../docs/core_catalog/bindings/image.lm2#L8158)
 
-  **Форма вызова:**
+  **Форма вызова [`glEvalCoord1dv`](../../docs/core_catalog/bindings/image.lm2#L8158):**
 
   ```lm2
-  image\gpu\sdl\glEvalCoord1dv(u := input_u)
+  image\gpu\sdl\glEvalCoord1dv(input_u)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl.h:1427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1427)
+  Источник: [SDL_opengl.h:1427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1427) · [glEvalCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glEvalCoord.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c3c4fc845653dd07).
 
 - [`image\gpu\glEvalCoord1f`](../../docs/core_catalog/bindings/image.lm2#L5023)
 
-  **Форма вызова:**
+  **Форма вызова [`glEvalCoord1f`](../../docs/core_catalog/bindings/image.lm2#L5023):**
 
   ```lm2
-  image\gpu\sdl\glEvalCoord1f(u := input_u)
+  image\gpu\sdl\glEvalCoord1f(input_u)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl.h:1425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1425)
+  Источник: [SDL_opengl.h:1425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1425) · [glEvalCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glEvalCoord.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ccb486a08f72e1d9).
 
 - [`image\gpu\glEvalCoord1fv`](../../docs/core_catalog/bindings/image.lm2#L8607)
 
-  **Форма вызова:**
+  **Форма вызова [`glEvalCoord1fv`](../../docs/core_catalog/bindings/image.lm2#L8607):**
 
   ```lm2
-  image\gpu\sdl\glEvalCoord1fv(u := input_u)
+  image\gpu\sdl\glEvalCoord1fv(input_u)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl.h:1428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1428)
+  Источник: [SDL_opengl.h:1428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1428) · [glEvalCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glEvalCoord.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b8cf0521d5d4cda6).
 
 - [`image\gpu\glEvalCoord1xOES`](../../docs/core_catalog/bindings/image.lm2#L4278)
 
-  **Форма вызова:**
+  **Форма вызова [`glEvalCoord1xOES`](../../docs/core_catalog/bindings/image.lm2#L4278):**
 
   ```lm2
-  image\gpu\sdl\glEvalCoord1xOES(u := input_u)
+  image\gpu\sdl\glEvalCoord1xOES(input_u)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1472,10 +1472,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glEvalCoord1xvOES`](../../docs/core_catalog/bindings/image.lm2#L8335)
 
-  **Форма вызова:**
+  **Форма вызова [`glEvalCoord1xvOES`](../../docs/core_catalog/bindings/image.lm2#L8335):**
 
   ```lm2
-  image\gpu\sdl\glEvalCoord1xvOES(coords := input_coords)
+  image\gpu\sdl\glEvalCoord1xvOES(input_coords)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1486,66 +1486,66 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glEvalCoord2d`](../../docs/core_catalog/bindings/image.lm2#L3038)
 
-  **Форма вызова:**
+  **Форма вызова [`glEvalCoord2d`](../../docs/core_catalog/bindings/image.lm2#L3038):**
 
   ```lm2
-  image\gpu\sdl\glEvalCoord2d(u := input_u; v := input_v)
+  image\gpu\sdl\glEvalCoord2d(input_u input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl.h:1430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1430)
+  Источник: [SDL_opengl.h:1430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1430) · [glEvalCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glEvalCoord.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_95aeb6079ae64946).
 
 - [`image\gpu\glEvalCoord2dv`](../../docs/core_catalog/bindings/image.lm2#L8163)
 
-  **Форма вызова:**
+  **Форма вызова [`glEvalCoord2dv`](../../docs/core_catalog/bindings/image.lm2#L8163):**
 
   ```lm2
-  image\gpu\sdl\glEvalCoord2dv(u := input_u)
+  image\gpu\sdl\glEvalCoord2dv(input_u)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl.h:1433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1433)
+  Источник: [SDL_opengl.h:1433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1433) · [glEvalCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glEvalCoord.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_68ed0921cbb5ca37).
 
 - [`image\gpu\glEvalCoord2f`](../../docs/core_catalog/bindings/image.lm2#L5034)
 
-  **Форма вызова:**
+  **Форма вызова [`glEvalCoord2f`](../../docs/core_catalog/bindings/image.lm2#L5034):**
 
   ```lm2
-  image\gpu\sdl\glEvalCoord2f(u := input_u; v := input_v)
+  image\gpu\sdl\glEvalCoord2f(input_u input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl.h:1431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1431)
+  Источник: [SDL_opengl.h:1431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1431) · [glEvalCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glEvalCoord.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_39e511e01d3a8f1b).
 
 - [`image\gpu\glEvalCoord2fv`](../../docs/core_catalog/bindings/image.lm2#L8612)
 
-  **Форма вызова:**
+  **Форма вызова [`glEvalCoord2fv`](../../docs/core_catalog/bindings/image.lm2#L8612):**
 
   ```lm2
-  image\gpu\sdl\glEvalCoord2fv(u := input_u)
+  image\gpu\sdl\glEvalCoord2fv(input_u)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl.h:1434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1434)
+  Источник: [SDL_opengl.h:1434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1434) · [glEvalCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glEvalCoord.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_afc0df96cf6af7b1).
 
 - [`image\gpu\glEvalCoord2xOES`](../../docs/core_catalog/bindings/image.lm2#L4289)
 
-  **Форма вызова:**
+  **Форма вызова [`glEvalCoord2xOES`](../../docs/core_catalog/bindings/image.lm2#L4289):**
 
   ```lm2
-  image\gpu\sdl\glEvalCoord2xOES(u := input_u; v := input_v)
+  image\gpu\sdl\glEvalCoord2xOES(input_u input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1556,10 +1556,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glEvalCoord2xvOES`](../../docs/core_catalog/bindings/image.lm2#L8340)
 
-  **Форма вызова:**
+  **Форма вызова [`glEvalCoord2xvOES`](../../docs/core_catalog/bindings/image.lm2#L8340):**
 
   ```lm2
-  image\gpu\sdl\glEvalCoord2xvOES(coords := input_coords)
+  image\gpu\sdl\glEvalCoord2xvOES(input_coords)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1570,10 +1570,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glEvalMapsNV`](../../docs/core_catalog/bindings/image.lm2#L3834)
 
-  **Форма вызова:**
+  **Форма вызова [`glEvalMapsNV`](../../docs/core_catalog/bindings/image.lm2#L3834):**
 
   ```lm2
-  image\gpu\sdl\glEvalMapsNV(target := input_target; mode := input_mode)
+  image\gpu\sdl\glEvalMapsNV(input_target input_mode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1584,63 +1584,63 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glEvalMesh1`](../../docs/core_catalog/bindings/image.lm2#L17628)
 
-  **Форма вызова:**
+  **Форма вызова [`glEvalMesh1`](../../docs/core_catalog/bindings/image.lm2#L17628):**
 
   ```lm2
-  image\gpu\sdl\glEvalMesh1(mode := input_mode; i1 := input_i1; i2 := input_i2)
+  image\gpu\sdl\glEvalMesh1(input_mode input_i1 input_i2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl.h:1448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1448)
+  Источник: [SDL_opengl.h:1448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1448) · [glEvalMesh.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glEvalMesh.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_bb00eb7ca95eff01).
 
 - [`image\gpu\glEvalMesh2`](../../docs/core_catalog/bindings/image.lm2#L17733)
 
-  **Форма вызова:**
+  **Форма вызова [`glEvalMesh2`](../../docs/core_catalog/bindings/image.lm2#L17733):**
 
   ```lm2
-  image\gpu\sdl\glEvalMesh2(mode := input_mode; i1 := input_i1; i2 := input_i2; j1 := input_j1; j2 := input_j2)
+  image\gpu\sdl\glEvalMesh2(input_mode input_i1 input_i2 input_j1 input_j2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl.h:1450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1450)
+  Источник: [SDL_opengl.h:1450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1450) · [glEvalMesh.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glEvalMesh.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a1dd2024079a2d94).
 
 - [`image\gpu\glEvalPoint1`](../../docs/core_catalog/bindings/image.lm2#L5524)
 
-  **Форма вызова:**
+  **Форма вызова [`glEvalPoint1`](../../docs/core_catalog/bindings/image.lm2#L5524):**
 
   ```lm2
-  image\gpu\sdl\glEvalPoint1(i := input_i)
+  image\gpu\sdl\glEvalPoint1(input_i)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl.h:1444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1444)
+  Источник: [SDL_opengl.h:1444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1444) · [glEvalPoint.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glEvalPoint.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2a3df4d89ab5d012).
 
 - [`image\gpu\glEvalPoint2`](../../docs/core_catalog/bindings/image.lm2#L5535)
 
-  **Форма вызова:**
+  **Форма вызова [`glEvalPoint2`](../../docs/core_catalog/bindings/image.lm2#L5535):**
 
   ```lm2
-  image\gpu\sdl\glEvalPoint2(i := input_i; j := input_j)
+  image\gpu\sdl\glEvalPoint2(input_i input_j)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl.h:1446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1446)
+  Источник: [SDL_opengl.h:1446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1446) · [glEvalPoint.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glEvalPoint.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a8ef124f9ea7a474).
 
 - [`image\gpu\glEvaluateDepthValuesARB`](../../docs/core_catalog/bindings/image.lm2#L44208)
 
-  **Форма вызова:**
+  **Форма вызова [`glEvaluateDepthValuesARB`](../../docs/core_catalog/bindings/image.lm2#L44208):**
 
   ```lm2
   image\gpu\sdl\glEvaluateDepthValuesARB()
@@ -1654,10 +1654,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glLoadIdentityDeformationMapSGIX`](../../docs/core_catalog/bindings/image.lm2#L2429)
 
-  **Форма вызова:**
+  **Форма вызова [`glLoadIdentityDeformationMapSGIX`](../../docs/core_catalog/bindings/image.lm2#L2429):**
 
   ```lm2
-  image\gpu\sdl\glLoadIdentityDeformationMapSGIX(mask := input_mask)
+  image\gpu\sdl\glLoadIdentityDeformationMapSGIX(input_mask)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1670,10 +1670,10 @@ Transform feedback записывает выходы обработки верш
 
   оценщики
 
-  **Форма вызова:**
+  **Форма вызова [`glMap1d`](../../docs/core_catalog/bindings/image.lm2#L11888):**
 
   ```lm2
-  image\gpu\sdl\glMap1d(target := input_target; u1 := input_u1; u2 := input_u2; stride := input_stride; order := input_order; points := input_points)
+  image\gpu\sdl\glMap1d(input_target input_u1 input_u2 input_stride input_order input_points)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1684,108 +1684,108 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glMap1f`](../../docs/core_catalog/bindings/image.lm2#L16844)
 
-  **Форма вызова:**
+  **Форма вызова [`glMap1f`](../../docs/core_catalog/bindings/image.lm2#L16844):**
 
   ```lm2
-  image\gpu\sdl\glMap1f(target := input_target; u1 := input_u1; u2 := input_u2; stride := input_stride; order := input_order; points := input_points)
+  image\gpu\sdl\glMap1f(input_target input_u1 input_u2 input_stride input_order input_points)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl.h:1407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1407)
+  Источник: [SDL_opengl.h:1407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1407) · [glMap1.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMap1.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c3f66c8dfdfb521e).
 
 - [`image\gpu\glMap1xOES`](../../docs/core_catalog/bindings/image.lm2#L16414)
 
-  **Форма вызова:**
+  **Форма вызова [`glMap1xOES`](../../docs/core_catalog/bindings/image.lm2#L16414):**
 
   ```lm2
-  image\gpu\sdl\glMap1xOES(target := input_target; u1 := input_u1; u2 := input_u2; stride := input_stride; order := input_order; points := input_points)
+  image\gpu\sdl\glMap1xOES(input_target input_u1 input_u2 input_stride input_order input_points)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:5585](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5585)
+  Источник: [SDL_opengl_glext.h:5585](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5585) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_43acdef80ecfc02b).
 
 - [`image\gpu\glMap2d`](../../docs/core_catalog/bindings/image.lm2#L11867)
 
-  **Форма вызова:**
+  **Форма вызова [`glMap2d`](../../docs/core_catalog/bindings/image.lm2#L11867):**
 
   ```lm2
-  image\gpu\sdl\glMap2d(target := input_target; u1 := input_u1; u2 := input_u2; ustride := input_ustride; uorder := input_uorder; v1 := input_v1; v2 := input_v2; vstride := input_vstride; vorder := input_vorder; points := input_points)
+  image\gpu\sdl\glMap2d(input_target input_u1 input_u2 input_ustride input_uorder input_v1 input_v2 input_vstride input_vorder input_points)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl.h:1411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1411)
+  Источник: [SDL_opengl.h:1411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1411) · [glMap2.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMap2.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1177683a7d49e711).
 
 - [`image\gpu\glMap2f`](../../docs/core_catalog/bindings/image.lm2#L16824)
 
-  **Форма вызова:**
+  **Форма вызова [`glMap2f`](../../docs/core_catalog/bindings/image.lm2#L16824):**
 
   ```lm2
-  image\gpu\sdl\glMap2f(target := input_target; u1 := input_u1; u2 := input_u2; ustride := input_ustride; uorder := input_uorder; v1 := input_v1; v2 := input_v2; vstride := input_vstride; vorder := input_vorder; points := input_points)
+  image\gpu\sdl\glMap2f(input_target input_u1 input_u2 input_ustride input_uorder input_v1 input_v2 input_vstride input_vorder input_points)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl.h:1415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1415)
+  Источник: [SDL_opengl.h:1415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1415) · [glMap2.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMap2.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_84ea7c16661f6cd1).
 
 - [`image\gpu\glMap2xOES`](../../docs/core_catalog/bindings/image.lm2#L16442)
 
-  **Форма вызова:**
+  **Форма вызова [`glMap2xOES`](../../docs/core_catalog/bindings/image.lm2#L16442):**
 
   ```lm2
-  image\gpu\sdl\glMap2xOES(target := input_target; u1 := input_u1; u2 := input_u2; ustride := input_ustride; uorder := input_uorder; v1 := input_v1; v2 := input_v2; vstride := input_vstride; vorder := input_vorder; points := input_points)
+  image\gpu\sdl\glMap2xOES(input_target input_u1 input_u2 input_ustride input_uorder input_v1 input_v2 input_vstride input_vorder input_points)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:5586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5586)
+  Источник: [SDL_opengl_glext.h:5586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5586) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_48d593ee93588f17).
 
 - [`image\gpu\glMapGrid1d`](../../docs/core_catalog/bindings/image.lm2#L24685)
 
-  **Форма вызова:**
+  **Форма вызова [`glMapGrid1d`](../../docs/core_catalog/bindings/image.lm2#L24685):**
 
   ```lm2
-  image\gpu\sdl\glMapGrid1d(un := input_un; u1 := input_u1; u2 := input_u2)
+  image\gpu\sdl\glMapGrid1d(input_un input_u1 input_u2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl.h:1436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1436)
+  Источник: [SDL_opengl.h:1436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1436) · [glMapGrid.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMapGrid.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4c52c6ea0b3023c5).
 
 - [`image\gpu\glMapGrid1f`](../../docs/core_catalog/bindings/image.lm2#L25048)
 
-  **Форма вызова:**
+  **Форма вызова [`glMapGrid1f`](../../docs/core_catalog/bindings/image.lm2#L25048):**
 
   ```lm2
-  image\gpu\sdl\glMapGrid1f(un := input_un; u1 := input_u1; u2 := input_u2)
+  image\gpu\sdl\glMapGrid1f(input_un input_u1 input_u2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl.h:1437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1437)
+  Источник: [SDL_opengl.h:1437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1437) · [glMapGrid.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMapGrid.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_370815cd738862fb).
 
 - [`image\gpu\glMapGrid1xOES`](../../docs/core_catalog/bindings/image.lm2#L24978)
 
-  **Форма вызова:**
+  **Форма вызова [`glMapGrid1xOES`](../../docs/core_catalog/bindings/image.lm2#L24978):**
 
   ```lm2
-  image\gpu\sdl\glMapGrid1xOES(n := input_n; u1 := input_u1; u2 := input_u2)
+  image\gpu\sdl\glMapGrid1xOES(input_n input_u1 input_u2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1796,38 +1796,38 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glMapGrid2d`](../../docs/core_catalog/bindings/image.lm2#L24739)
 
-  **Форма вызова:**
+  **Форма вызова [`glMapGrid2d`](../../docs/core_catalog/bindings/image.lm2#L24739):**
 
   ```lm2
-  image\gpu\sdl\glMapGrid2d(un := input_un; u1 := input_u1; u2 := input_u2; vn := input_vn; v1 := input_v1; v2 := input_v2)
+  image\gpu\sdl\glMapGrid2d(input_un input_u1 input_u2 input_vn input_v1 input_v2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl.h:1439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1439)
+  Источник: [SDL_opengl.h:1439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1439) · [glMapGrid.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMapGrid.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_806237beadb61246).
 
 - [`image\gpu\glMapGrid2f`](../../docs/core_catalog/bindings/image.lm2#L25119)
 
-  **Форма вызова:**
+  **Форма вызова [`glMapGrid2f`](../../docs/core_catalog/bindings/image.lm2#L25119):**
 
   ```lm2
-  image\gpu\sdl\glMapGrid2f(un := input_un; u1 := input_u1; u2 := input_u2; vn := input_vn; v1 := input_v1; v2 := input_v2)
+  image\gpu\sdl\glMapGrid2f(input_un input_u1 input_u2 input_vn input_v1 input_v2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl.h:1441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1441)
+  Источник: [SDL_opengl.h:1441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1441) · [glMapGrid.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMapGrid.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_edaf50311ce7efb5).
 
 - [`image\gpu\glMapGrid2xOES`](../../docs/core_catalog/bindings/image.lm2#L24996)
 
-  **Форма вызова:**
+  **Форма вызова [`glMapGrid2xOES`](../../docs/core_catalog/bindings/image.lm2#L24996):**
 
   ```lm2
-  image\gpu\sdl\glMapGrid2xOES(n := input_n; u1 := input_u1; u2 := input_u2; v1 := input_v1; v2 := input_v2)
+  image\gpu\sdl\glMapGrid2xOES(input_n input_u1 input_u2 input_v1 input_v2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1838,10 +1838,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glMapParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L15029)
 
-  **Форма вызова:**
+  **Форма вызова [`glMapParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L15029):**
 
   ```lm2
-  image\gpu\sdl\glMapParameterfvNV(target := input_target; pname := input_pname; params := input_params)
+  image\gpu\sdl\glMapParameterfvNV(input_target input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1852,10 +1852,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glMapParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L15170)
 
-  **Форма вызова:**
+  **Форма вызова [`glMapParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L15170):**
 
   ```lm2
-  image\gpu\sdl\glMapParameterivNV(target := input_target; pname := input_pname; params := input_params)
+  image\gpu\sdl\glMapParameterivNV(input_target input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1866,66 +1866,66 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glPatchParameterfv`](../../docs/core_catalog/bindings/image.lm2#L23355)
 
-  **Форма вызова:**
+  **Форма вызова [`glPatchParameterfv`](../../docs/core_catalog/bindings/image.lm2#L23355):**
 
   ```lm2
-  image\gpu\sdl\glPatchParameterfv(pname := input_pname; values := input_values)
+  image\gpu\sdl\glPatchParameterfv(input_pname input_values)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:2089](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2089)
+  Источник: [SDL_opengl_glext.h:2089](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2089) · [glPatchParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glPatchParameter.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_597336087d6d6c52).
 
 - [`image\gpu\glPatchParameteri`](../../docs/core_catalog/bindings/image.lm2#L17033)
 
-  **Форма вызова:**
+  **Форма вызова [`glPatchParameteri`](../../docs/core_catalog/bindings/image.lm2#L17033):**
 
   ```lm2
-  image\gpu\sdl\glPatchParameteri(pname := input_pname; value := input_value)
+  image\gpu\sdl\glPatchParameteri(input_pname input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:2088](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2088)
+  Источник: [SDL_opengl_glext.h:2088](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2088) · [glPatchParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glPatchParameter.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f7c9e1cb7fbd5ef8).
 
 - [`image\gpu\glPatchParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L17044)
 
-  **Форма вызова:**
+  **Форма вызова [`glPatchParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L17044):**
 
   ```lm2
-  image\gpu\sdl\glPatchParameteriEXT(pname := input_pname; value := input_value)
+  image\gpu\sdl\glPatchParameteriEXT(input_pname input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengles2_gl2ext.h:2096](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L2096)
+  Источник: [SDL_opengles2_gl2ext.h:2096](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L2096) · [glPatchParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glPatchParameter.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_309c7cae4d7f8ae6).
 
 - [`image\gpu\glPatchParameteriOES`](../../docs/core_catalog/bindings/image.lm2#L17050)
 
-  **Форма вызова:**
+  **Форма вызова [`glPatchParameteriOES`](../../docs/core_catalog/bindings/image.lm2#L17050):**
 
   ```lm2
-  image\gpu\sdl\glPatchParameteriOES(pname := input_pname; value := input_value)
+  image\gpu\sdl\glPatchParameteriOES(input_pname input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengles2_gl2ext.h:569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L569)
+  Источник: [SDL_opengles2_gl2ext.h:569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L569) · [glPatchParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glPatchParameter.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4ed481da0a19364b).
 
 - [`image\gpu\glReferencePlaneSGIX`](../../docs/core_catalog/bindings/image.lm2#L8121)
 
-  **Форма вызова:**
+  **Форма вызова [`glReferencePlaneSGIX`](../../docs/core_catalog/bindings/image.lm2#L8121):**
 
   ```lm2
-  image\gpu\sdl\glReferencePlaneSGIX(equation := input_equation)
+  image\gpu\sdl\glReferencePlaneSGIX(input_equation)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1936,10 +1936,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glTessellationFactorAMD`](../../docs/core_catalog/bindings/image.lm2#L4491)
 
-  **Форма вызова:**
+  **Форма вызова [`glTessellationFactorAMD`](../../docs/core_catalog/bindings/image.lm2#L4491):**
 
   ```lm2
-  image\gpu\sdl\glTessellationFactorAMD(factor := input_factor)
+  image\gpu\sdl\glTessellationFactorAMD(input_factor)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1950,10 +1950,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glTessellationModeAMD`](../../docs/core_catalog/bindings/image.lm2#L3495)
 
-  **Форма вызова:**
+  **Форма вызова [`glTessellationModeAMD`](../../docs/core_catalog/bindings/image.lm2#L3495):**
 
   ```lm2
-  image\gpu\sdl\glTessellationModeAMD(mode := input_mode)
+  image\gpu\sdl\glTessellationModeAMD(input_mode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1964,10 +1964,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glMapControlPointsNV`](../../docs/core_catalog/bindings/image.lm2#L21260)
 
-  **Форма вызова:**
+  **Форма вызова [`glMapControlPointsNV`](../../docs/core_catalog/bindings/image.lm2#L21260):**
 
   ```lm2
-  image\gpu\sdl\glMapControlPointsNV(target := input_target; index := input_index; type := input_type; ustride := input_ustride; vstride := input_vstride; uorder := input_uorder; vorder := input_vorder; packed := input_packed; points := input_points)
+  image\gpu\sdl\glMapControlPointsNV(input_target input_index input_type input_ustride input_vstride input_uorder input_vorder input_packed input_points)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1978,10 +1978,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glPNTrianglesfATI`](../../docs/core_catalog/bindings/image.lm2#L16477)
 
-  **Форма вызова:**
+  **Форма вызова [`glPNTrianglesfATI`](../../docs/core_catalog/bindings/image.lm2#L16477):**
 
   ```lm2
-  image\gpu\sdl\glPNTrianglesfATI(pname := input_pname; param := input_param)
+  image\gpu\sdl\glPNTrianglesfATI(input_pname input_param)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1992,10 +1992,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glPNTrianglesiATI`](../../docs/core_catalog/bindings/image.lm2#L16951)
 
-  **Форма вызова:**
+  **Форма вызова [`glPNTrianglesiATI`](../../docs/core_catalog/bindings/image.lm2#L16951):**
 
   ```lm2
-  image\gpu\sdl\glPNTrianglesiATI(pname := input_pname; param := input_param)
+  image\gpu\sdl\glPNTrianglesiATI(input_pname input_param)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2026,10 +2026,10 @@ Transform feedback записывает выходы обработки верш
 
   Вызовите этот метод, чтобы возобновить работу GPU на Xbox при получении события SDL_EVENT_WILL_ENTER_FOREGROUND.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GDKResumeGPU`](../../docs/core_catalog/bindings/image.lm2#L44635):**
 
   ```lm2
-  image\gpu\sdl\GDKResumeGPU(device := input_device)
+  image\gpu\sdl\GDKResumeGPU(input_device)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2040,10 +2040,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glBeginVideoCaptureNV`](../../docs/core_catalog/bindings/image.lm2#L7672)
 
-  **Форма вызова:**
+  **Форма вызова [`glBeginVideoCaptureNV`](../../docs/core_catalog/bindings/image.lm2#L7672):**
 
   ```lm2
-  image\gpu\sdl\glBeginVideoCaptureNV(video_capture_slot := input_video_capture_slot)
+  image\gpu\sdl\glBeginVideoCaptureNV(input_video_capture_slot)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2054,10 +2054,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glBindVideoCaptureStreamBufferNV`](../../docs/core_catalog/bindings/image.lm2#L38572)
 
-  **Форма вызова:**
+  **Форма вызова [`glBindVideoCaptureStreamBufferNV`](../../docs/core_catalog/bindings/image.lm2#L38572):**
 
   ```lm2
-  image\gpu\sdl\glBindVideoCaptureStreamBufferNV(video_capture_slot := input_video_capture_slot; stream := input_stream; frame_region := input_frame_region; offset := input_offset)
+  image\gpu\sdl\glBindVideoCaptureStreamBufferNV(input_video_capture_slot input_stream input_frame_region input_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2068,24 +2068,24 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glBindVideoCaptureStreamTextureNV`](../../docs/core_catalog/bindings/image.lm2#L38494)
 
-  **Форма вызова:**
+  **Форма вызова [`glBindVideoCaptureStreamTextureNV`](../../docs/core_catalog/bindings/image.lm2#L38494):**
 
   ```lm2
-  image\gpu\sdl\glBindVideoCaptureStreamTextureNV(video_capture_slot := input_video_capture_slot; stream := input_stream; frame_region := input_frame_region; target := input_target; texture := input_texture)
+  image\gpu\sdl\glBindVideoCaptureStreamTextureNV(input_video_capture_slot input_stream input_frame_region input_target input_texture)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:12216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L12216)
+  Источник: [SDL_opengl_glext.h:12216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L12216) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_08f6fccffaf40760).
 
 - [`image\gpu\glEndVideoCaptureNV`](../../docs/core_catalog/bindings/image.lm2#L7677)
 
-  **Форма вызова:**
+  **Форма вызова [`glEndVideoCaptureNV`](../../docs/core_catalog/bindings/image.lm2#L7677):**
 
   ```lm2
-  image\gpu\sdl\glEndVideoCaptureNV(video_capture_slot := input_video_capture_slot)
+  image\gpu\sdl\glEndVideoCaptureNV(input_video_capture_slot)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2096,10 +2096,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glGetVideoCaptureStreamdvNV`](../../docs/core_catalog/bindings/image.lm2#L38703)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetVideoCaptureStreamdvNV`](../../docs/core_catalog/bindings/image.lm2#L38703):**
 
   ```lm2
-  image\gpu\sdl\glGetVideoCaptureStreamdvNV(video_capture_slot := input_video_capture_slot; stream := input_stream; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetVideoCaptureStreamdvNV(input_video_capture_slot input_stream input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2110,10 +2110,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glGetVideoCaptureStreamfvNV`](../../docs/core_catalog/bindings/image.lm2#L38719)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetVideoCaptureStreamfvNV`](../../docs/core_catalog/bindings/image.lm2#L38719):**
 
   ```lm2
-  image\gpu\sdl\glGetVideoCaptureStreamfvNV(video_capture_slot := input_video_capture_slot; stream := input_stream; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetVideoCaptureStreamfvNV(input_video_capture_slot input_stream input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2124,10 +2124,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glGetVideoCaptureStreamivNV`](../../docs/core_catalog/bindings/image.lm2#L38803)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetVideoCaptureStreamivNV`](../../docs/core_catalog/bindings/image.lm2#L38803):**
 
   ```lm2
-  image\gpu\sdl\glGetVideoCaptureStreamivNV(video_capture_slot := input_video_capture_slot; stream := input_stream; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetVideoCaptureStreamivNV(input_video_capture_slot input_stream input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2138,10 +2138,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glGetVideoCaptureivNV`](../../docs/core_catalog/bindings/image.lm2#L32648)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetVideoCaptureivNV`](../../docs/core_catalog/bindings/image.lm2#L32648):**
 
   ```lm2
-  image\gpu\sdl\glGetVideoCaptureivNV(video_capture_slot := input_video_capture_slot; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetVideoCaptureivNV(input_video_capture_slot input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2152,7 +2152,7 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glLGPUInterlockNVX`](../../docs/core_catalog/bindings/image.lm2#L44238)
 
-  **Форма вызова:**
+  **Форма вызова [`glLGPUInterlockNVX`](../../docs/core_catalog/bindings/image.lm2#L44238):**
 
   ```lm2
   image\gpu\sdl\glLGPUInterlockNVX()
@@ -2166,10 +2166,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glPresentFrameDualFillNV`](../../docs/core_catalog/bindings/image.lm2#L38305)
 
-  **Форма вызова:**
+  **Форма вызова [`glPresentFrameDualFillNV`](../../docs/core_catalog/bindings/image.lm2#L38305):**
 
   ```lm2
-  image\gpu\sdl\glPresentFrameDualFillNV(video_slot := input_video_slot; minPresentTime := input_minPresentTime; beginPresentTimeId := input_beginPresentTimeId; presentDurationId := input_presentDurationId; type := input_type; target0 := input_target0; fill0 := input_fill0; target1 := input_target1; fill1 := input_fill1; target2 := input_target2; fill2 := input_fill2; target3 := input_target3; fill3 := input_fill3)
+  image\gpu\sdl\glPresentFrameDualFillNV(input_video_slot input_minPresentTime input_beginPresentTimeId input_presentDurationId input_type input_target0 input_fill0 input_target1 input_fill1 input_target2 input_fill2 input_target3 input_fill3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2180,10 +2180,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glPresentFrameKeyedNV`](../../docs/core_catalog/bindings/image.lm2#L38271)
 
-  **Форма вызова:**
+  **Форма вызова [`glPresentFrameKeyedNV`](../../docs/core_catalog/bindings/image.lm2#L38271):**
 
   ```lm2
-  image\gpu\sdl\glPresentFrameKeyedNV(video_slot := input_video_slot; minPresentTime := input_minPresentTime; beginPresentTimeId := input_beginPresentTimeId; presentDurationId := input_presentDurationId; type := input_type; target0 := input_target0; fill0 := input_fill0; key0 := input_key0; target1 := input_target1; fill1 := input_fill1; key1 := input_key1)
+  image\gpu\sdl\glPresentFrameKeyedNV(input_video_slot input_minPresentTime input_beginPresentTimeId input_presentDurationId input_type input_target0 input_fill0 input_key0 input_target1 input_fill1 input_key1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2194,7 +2194,7 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glVDPAUFiniNV`](../../docs/core_catalog/bindings/image.lm2#L44323)
 
-  **Форма вызова:**
+  **Форма вызова [`glVDPAUFiniNV`](../../docs/core_catalog/bindings/image.lm2#L44323):**
 
   ```lm2
   image\gpu\sdl\glVDPAUFiniNV()
@@ -2208,10 +2208,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glVDPAUGetSurfaceivNV`](../../docs/core_catalog/bindings/image.lm2#L41118)
 
-  **Форма вызова:**
+  **Форма вызова [`glVDPAUGetSurfaceivNV`](../../docs/core_catalog/bindings/image.lm2#L41118):**
 
   ```lm2
-  image\gpu\sdl\glVDPAUGetSurfaceivNV(surface := input_surface; pname := input_pname; count := input_count; length := input_length; values := input_values)
+  image\gpu\sdl\glVDPAUGetSurfaceivNV(input_surface input_pname input_count input_length input_values)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2222,10 +2222,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glVDPAUInitNV`](../../docs/core_catalog/bindings/image.lm2#L9312)
 
-  **Форма вызова:**
+  **Форма вызова [`glVDPAUInitNV`](../../docs/core_catalog/bindings/image.lm2#L9312):**
 
   ```lm2
-  image\gpu\sdl\glVDPAUInitNV(vdpDevice := input_vdpDevice; getProcAddress := input_getProcAddress)
+  image\gpu\sdl\glVDPAUInitNV(input_vdpDevice input_getProcAddress)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2236,10 +2236,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glVDPAUIsSurfaceNV`](../../docs/core_catalog/bindings/image.lm2#L7860)
 
-  **Форма вызова:**
+  **Форма вызова [`glVDPAUIsSurfaceNV`](../../docs/core_catalog/bindings/image.lm2#L7860):**
 
   ```lm2
-  image\gpu\sdl\glVDPAUIsSurfaceNV(surface := input_surface)
+  image\gpu\sdl\glVDPAUIsSurfaceNV(input_surface)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2250,10 +2250,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glVDPAUMapSurfacesNV`](../../docs/core_catalog/bindings/image.lm2#L27546)
 
-  **Форма вызова:**
+  **Форма вызова [`glVDPAUMapSurfacesNV`](../../docs/core_catalog/bindings/image.lm2#L27546):**
 
   ```lm2
-  image\gpu\sdl\glVDPAUMapSurfacesNV(numSurfaces := input_numSurfaces; surfaces := input_surfaces)
+  image\gpu\sdl\glVDPAUMapSurfacesNV(input_numSurfaces input_surfaces)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2264,10 +2264,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glVDPAURegisterOutputSurfaceNV`](../../docs/core_catalog/bindings/image.lm2#L41495)
 
-  **Форма вызова:**
+  **Форма вызова [`glVDPAURegisterOutputSurfaceNV`](../../docs/core_catalog/bindings/image.lm2#L41495):**
 
   ```lm2
-  image\gpu\sdl\glVDPAURegisterOutputSurfaceNV(vdpSurface := input_vdpSurface; target := input_target; numTextureNames := input_numTextureNames; textureNames := input_textureNames)
+  image\gpu\sdl\glVDPAURegisterOutputSurfaceNV(input_vdpSurface input_target input_numTextureNames input_textureNames)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2278,10 +2278,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glVDPAURegisterVideoSurfaceNV`](../../docs/core_catalog/bindings/image.lm2#L41503)
 
-  **Форма вызова:**
+  **Форма вызова [`glVDPAURegisterVideoSurfaceNV`](../../docs/core_catalog/bindings/image.lm2#L41503):**
 
   ```lm2
-  image\gpu\sdl\glVDPAURegisterVideoSurfaceNV(vdpSurface := input_vdpSurface; target := input_target; numTextureNames := input_numTextureNames; textureNames := input_textureNames)
+  image\gpu\sdl\glVDPAURegisterVideoSurfaceNV(input_vdpSurface input_target input_numTextureNames input_textureNames)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2292,10 +2292,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glVDPAURegisterVideoSurfaceWithPictureStructureNV`](../../docs/core_catalog/bindings/image.lm2#L41479)
 
-  **Форма вызова:**
+  **Форма вызова [`glVDPAURegisterVideoSurfaceWithPictureStructureNV`](../../docs/core_catalog/bindings/image.lm2#L41479):**
 
   ```lm2
-  image\gpu\sdl\glVDPAURegisterVideoSurfaceWithPictureStructureNV(vdpSurface := input_vdpSurface; target := input_target; numTextureNames := input_numTextureNames; textureNames := input_textureNames; isFrameStructure := input_isFrameStructure)
+  image\gpu\sdl\glVDPAURegisterVideoSurfaceWithPictureStructureNV(input_vdpSurface input_target input_numTextureNames input_textureNames input_isFrameStructure)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2306,10 +2306,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glVDPAUSurfaceAccessNV`](../../docs/core_catalog/bindings/image.lm2#L41100)
 
-  **Форма вызова:**
+  **Форма вызова [`glVDPAUSurfaceAccessNV`](../../docs/core_catalog/bindings/image.lm2#L41100):**
 
   ```lm2
-  image\gpu\sdl\glVDPAUSurfaceAccessNV(surface := input_surface; access := input_access)
+  image\gpu\sdl\glVDPAUSurfaceAccessNV(input_surface input_access)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2320,10 +2320,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glVDPAUUnmapSurfacesNV`](../../docs/core_catalog/bindings/image.lm2#L27535)
 
-  **Форма вызова:**
+  **Форма вызова [`glVDPAUUnmapSurfacesNV`](../../docs/core_catalog/bindings/image.lm2#L27535):**
 
   ```lm2
-  image\gpu\sdl\glVDPAUUnmapSurfacesNV(numSurface := input_numSurface; surfaces := input_surfaces)
+  image\gpu\sdl\glVDPAUUnmapSurfacesNV(input_numSurface input_surfaces)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2334,10 +2334,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glVDPAUUnregisterSurfaceNV`](../../docs/core_catalog/bindings/image.lm2#L7869)
 
-  **Форма вызова:**
+  **Форма вызова [`glVDPAUUnregisterSurfaceNV`](../../docs/core_catalog/bindings/image.lm2#L7869):**
 
   ```lm2
-  image\gpu\sdl\glVDPAUUnregisterSurfaceNV(surface := input_surface)
+  image\gpu\sdl\glVDPAUUnregisterSurfaceNV(input_surface)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2348,10 +2348,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glVideoCaptureNV`](../../docs/core_catalog/bindings/image.lm2#L41088)
 
-  **Форма вызова:**
+  **Форма вызова [`glVideoCaptureNV`](../../docs/core_catalog/bindings/image.lm2#L41088):**
 
   ```lm2
-  image\gpu\sdl\glVideoCaptureNV(video_capture_slot := input_video_capture_slot; sequence_num := input_sequence_num; capture_time := input_capture_time)
+  image\gpu\sdl\glVideoCaptureNV(input_video_capture_slot input_sequence_num input_capture_time)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2362,10 +2362,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glVideoCaptureStreamParameterdvNV`](../../docs/core_catalog/bindings/image.lm2#L38624)
 
-  **Форма вызова:**
+  **Форма вызова [`glVideoCaptureStreamParameterdvNV`](../../docs/core_catalog/bindings/image.lm2#L38624):**
 
   ```lm2
-  image\gpu\sdl\glVideoCaptureStreamParameterdvNV(video_capture_slot := input_video_capture_slot; stream := input_stream; pname := input_pname; params := input_params)
+  image\gpu\sdl\glVideoCaptureStreamParameterdvNV(input_video_capture_slot input_stream input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2376,10 +2376,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glVideoCaptureStreamParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L38655)
 
-  **Форма вызова:**
+  **Форма вызова [`glVideoCaptureStreamParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L38655):**
 
   ```lm2
-  image\gpu\sdl\glVideoCaptureStreamParameterfvNV(video_capture_slot := input_video_capture_slot; stream := input_stream; pname := input_pname; params := input_params)
+  image\gpu\sdl\glVideoCaptureStreamParameterfvNV(input_video_capture_slot input_stream input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2390,10 +2390,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glVideoCaptureStreamParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L38671)
 
-  **Форма вызова:**
+  **Форма вызова [`glVideoCaptureStreamParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L38671):**
 
   ```lm2
-  image\gpu\sdl\glVideoCaptureStreamParameterivNV(video_capture_slot := input_video_capture_slot; stream := input_stream; pname := input_pname; params := input_params)
+  image\gpu\sdl\glVideoCaptureStreamParameterivNV(input_video_capture_slot input_stream input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2417,10 +2417,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glDeleteNamesAMD`](../../docs/core_catalog/bindings/image.lm2#L22571)
 
-  **Форма вызова:**
+  **Форма вызова [`glDeleteNamesAMD`](../../docs/core_catalog/bindings/image.lm2#L22571):**
 
   ```lm2
-  image\gpu\sdl\glDeleteNamesAMD(identifier := input_identifier; num := input_num; names := input_names)
+  image\gpu\sdl\glDeleteNamesAMD(input_identifier input_num input_names)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2431,10 +2431,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glGenNamesAMD`](../../docs/core_catalog/bindings/image.lm2#L22856)
 
-  **Форма вызова:**
+  **Форма вызова [`glGenNamesAMD`](../../docs/core_catalog/bindings/image.lm2#L22856):**
 
   ```lm2
-  image\gpu\sdl\glGenNamesAMD(identifier := input_identifier; num := input_num; names := input_names)
+  image\gpu\sdl\glGenNamesAMD(input_identifier input_num input_names)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2445,10 +2445,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glGenSymbolsEXT`](../../docs/core_catalog/bindings/image.lm2#L12328)
 
-  **Форма вызова:**
+  **Форма вызова [`glGenSymbolsEXT`](../../docs/core_catalog/bindings/image.lm2#L12328):**
 
   ```lm2
-  image\gpu\sdl\glGenSymbolsEXT(datatype := input_datatype; storagetype := input_storagetype; range := input_range; components := input_components)
+  image\gpu\sdl\glGenSymbolsEXT(input_datatype input_storagetype input_range input_components)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2459,7 +2459,7 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glInitNames`](../../docs/core_catalog/bindings/image.lm2#L44351)
 
-  **Форма вызова:**
+  **Форма вызова [`glInitNames`](../../docs/core_catalog/bindings/image.lm2#L44351):**
 
   ```lm2
   image\gpu\sdl\glInitNames()
@@ -2473,38 +2473,38 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glLoadName`](../../docs/core_catalog/bindings/image.lm2#L7023)
 
-  **Форма вызова:**
+  **Форма вызова [`glLoadName`](../../docs/core_catalog/bindings/image.lm2#L7023):**
 
   ```lm2
-  image\gpu\sdl\glLoadName(name := input_name)
+  image\gpu\sdl\glLoadName(input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl.h:1478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1478)
+  Источник: [SDL_opengl.h:1478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1478) · [glLoadName.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glLoadName.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0386971c6f83ca3e).
 
 - [`image\gpu\glPassThrough`](../../docs/core_catalog/bindings/image.lm2#L5001)
 
-  **Форма вызова:**
+  **Форма вызова [`glPassThrough`](../../docs/core_catalog/bindings/image.lm2#L5001):**
 
   ```lm2
-  image\gpu\sdl\glPassThrough(token := input_token)
+  image\gpu\sdl\glPassThrough(input_token)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl.h:1472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1472)
+  Источник: [SDL_opengl.h:1472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1472) · [glPassThrough.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glPassThrough.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_53cf5e0798c18dcf).
 
 - [`image\gpu\glPassThroughxOES`](../../docs/core_catalog/bindings/image.lm2#L4269)
 
-  **Форма вызова:**
+  **Форма вызова [`glPassThroughxOES`](../../docs/core_catalog/bindings/image.lm2#L4269):**
 
   ```lm2
-  image\gpu\sdl\glPassThroughxOES(token := input_token)
+  image\gpu\sdl\glPassThroughxOES(input_token)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2515,7 +2515,7 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glPopName`](../../docs/core_catalog/bindings/image.lm2#L44377)
 
-  **Форма вызова:**
+  **Форма вызова [`glPopName`](../../docs/core_catalog/bindings/image.lm2#L44377):**
 
   ```lm2
   image\gpu\sdl\glPopName()
@@ -2529,43 +2529,43 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\glPushName`](../../docs/core_catalog/bindings/image.lm2#L7028)
 
-  **Форма вызова:**
+  **Форма вызова [`glPushName`](../../docs/core_catalog/bindings/image.lm2#L7028):**
 
   ```lm2
-  image\gpu\sdl\glPushName(name := input_name)
+  image\gpu\sdl\glPushName(input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl.h:1480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1480)
+  Источник: [SDL_opengl.h:1480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1480) · [glPushName.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glPushName.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_885dea56f973d072).
 
 - [`image\gpu\glRenderMode`](../../docs/core_catalog/bindings/image.lm2#L3441)
 
-  **Форма вызова:**
+  **Форма вызова [`glRenderMode`](../../docs/core_catalog/bindings/image.lm2#L3441):**
 
   ```lm2
-  image\gpu\sdl\glRenderMode(mode := input_mode)
+  image\gpu\sdl\glRenderMode(input_mode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl.h:866](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L866)
+  Источник: [SDL_opengl.h:866](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L866) · [glRenderMode.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glRenderMode.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ff9de020440cf6a6).
 
 - [`image\gpu\glSelectBuffer`](../../docs/core_catalog/bindings/image.lm2#L28007)
 
-  **Форма вызова:**
+  **Форма вызова [`glSelectBuffer`](../../docs/core_catalog/bindings/image.lm2#L28007):**
 
   ```lm2
-  image\gpu\sdl\glSelectBuffer(size := input_size; buffer := input_buffer)
+  image\gpu\sdl\glSelectBuffer(input_size input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl.h:1474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1474)
+  Источник: [SDL_opengl.h:1474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1474) · [glSelectBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glSelectBuffer.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e1fa51d37b8bdc57).
 
@@ -2587,10 +2587,10 @@ Transform feedback записывает выходы обработки верш
 
   установить новый размер виртуального холста в пикселях экрана
 
-  **Форма вызова:**
+  **Форма вызова [`sdtx_canvas`](../../docs/core_catalog/bindings/image.lm2#L52576):**
 
   ```lm2
-  image\gpu\sokol\sdtx_canvas(w := input_w; h := input_h)
+  image\gpu\sokol\sdtx_canvas(input_w input_h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2601,10 +2601,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\sdtx_color1i`](../../docs/core_catalog/bindings/image.lm2#L52187)
 
-  **Форма вызова:**
+  **Форма вызова [`sdtx_color1i`](../../docs/core_catalog/bindings/image.lm2#L52187):**
 
   ```lm2
-  image\gpu\sokol\sdtx_color1i(rgba := input_rgba)
+  image\gpu\sokol\sdtx_color1i(input_rgba)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2617,10 +2617,10 @@ Transform feedback записывает выходы обработки верш
 
   установить текущий цвет текста
 
-  **Форма вызова:**
+  **Форма вызова [`sdtx_color3b`](../../docs/core_catalog/bindings/image.lm2#L52273):**
 
   ```lm2
-  image\gpu\sokol\sdtx_color3b(r := input_r; g := input_g; b := input_b)
+  image\gpu\sokol\sdtx_color3b(input_r input_g input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2631,10 +2631,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\sdtx_color3f`](../../docs/core_catalog/bindings/image.lm2#L52500)
 
-  **Форма вызова:**
+  **Форма вызова [`sdtx_color3f`](../../docs/core_catalog/bindings/image.lm2#L52500):**
 
   ```lm2
-  image\gpu\sokol\sdtx_color3f(r := input_r; g := input_g; b := input_b)
+  image\gpu\sokol\sdtx_color3f(input_r input_g input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2645,10 +2645,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\sdtx_color4b`](../../docs/core_catalog/bindings/image.lm2#L52332)
 
-  **Форма вызова:**
+  **Форма вызова [`sdtx_color4b`](../../docs/core_catalog/bindings/image.lm2#L52332):**
 
   ```lm2
-  image\gpu\sokol\sdtx_color4b(r := input_r; g := input_g; b := input_b; a := input_a)
+  image\gpu\sokol\sdtx_color4b(input_r input_g input_b input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2659,10 +2659,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\sdtx_color4f`](../../docs/core_catalog/bindings/image.lm2#L52537)
 
-  **Форма вызова:**
+  **Форма вызова [`sdtx_color4f`](../../docs/core_catalog/bindings/image.lm2#L52537):**
 
   ```lm2
-  image\gpu\sokol\sdtx_color4f(r := input_r; g := input_g; b := input_b; a := input_a)
+  image\gpu\sokol\sdtx_color4f(input_r input_g input_b input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2673,10 +2673,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\sdtx_context_draw`](../../docs/core_catalog/bindings/image.lm2#L51357)
 
-  **Форма вызова:**
+  **Форма вызова [`sdtx_context_draw`](../../docs/core_catalog/bindings/image.lm2#L51357):**
 
   ```lm2
-  image\gpu\sokol\sdtx_context_draw(ctx := input_ctx)
+  image\gpu\sokol\sdtx_context_draw(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2687,10 +2687,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\sdtx_context_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L53213)
 
-  **Форма вызова:**
+  **Форма вызова [`sdtx_context_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L53213):**
 
   ```lm2
-  image\gpu\sokol\sdtx_context_draw_layer(ctx := input_ctx; layer_id := input_layer_id)
+  image\gpu\sokol\sdtx_context_draw_layer(input_ctx input_layer_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2701,7 +2701,7 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\sdtx_crlf`](../../docs/core_catalog/bindings/image.lm2#L54552)
 
-  **Форма вызова:**
+  **Форма вызова [`sdtx_crlf`](../../docs/core_catalog/bindings/image.lm2#L54552):**
 
   ```lm2
   image\gpu\sokol\sdtx_crlf()
@@ -2715,7 +2715,7 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\sdtx_default_context`](../../docs/core_catalog/bindings/image.lm2#L54169)
 
-  **Форма вызова:**
+  **Форма вызова [`sdtx_default_context`](../../docs/core_catalog/bindings/image.lm2#L54169):**
 
   ```lm2
   image\gpu\sokol\sdtx_default_context()
@@ -2729,10 +2729,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\sdtx_destroy_context`](../../docs/core_catalog/bindings/image.lm2#L51362)
 
-  **Форма вызова:**
+  **Форма вызова [`sdtx_destroy_context`](../../docs/core_catalog/bindings/image.lm2#L51362):**
 
   ```lm2
-  image\gpu\sokol\sdtx_destroy_context(ctx := input_ctx)
+  image\gpu\sokol\sdtx_destroy_context(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2745,7 +2745,7 @@ Transform feedback записывает выходы обработки верш
 
   function рисования (вызов внутри прохода рендеринга sokol-gfx)
 
-  **Форма вызова:**
+  **Форма вызова [`sdtx_draw`](../../docs/core_catalog/bindings/image.lm2#L54558):**
 
   ```lm2
   image\gpu\sokol\sdtx_draw()
@@ -2759,10 +2759,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\sdtx_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L52909)
 
-  **Форма вызова:**
+  **Форма вызова [`sdtx_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L52909):**
 
   ```lm2
-  image\gpu\sokol\sdtx_draw_layer(layer_id := input_layer_id)
+  image\gpu\sokol\sdtx_draw_layer(input_layer_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2775,10 +2775,10 @@ Transform feedback записывает выходы обработки верш
 
   переключиться на другой шрифт
 
-  **Форма вызова:**
+  **Форма вызова [`sdtx_font`](../../docs/core_catalog/bindings/image.lm2#L52869):**
 
   ```lm2
-  image\gpu\sokol\sdtx_font(font_index := input_font_index)
+  image\gpu\sokol\sdtx_font(input_font_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2789,7 +2789,7 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\sdtx_font_c64`](../../docs/core_catalog/bindings/image.lm2#L54182)
 
-  **Форма вызова:**
+  **Форма вызова [`sdtx_font_c64`](../../docs/core_catalog/bindings/image.lm2#L54182):**
 
   ```lm2
   image\gpu\sokol\sdtx_font_c64()
@@ -2803,7 +2803,7 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\sdtx_font_cpc`](../../docs/core_catalog/bindings/image.lm2#L54187)
 
-  **Форма вызова:**
+  **Форма вызова [`sdtx_font_cpc`](../../docs/core_catalog/bindings/image.lm2#L54187):**
 
   ```lm2
   image\gpu\sokol\sdtx_font_cpc()
@@ -2819,7 +2819,7 @@ Transform feedback записывает выходы обработки верш
 
   встроенные данные шрифта (используйте для заполнения sdtx_desc.font[])
 
-  **Форма вызова:**
+  **Форма вызова [`sdtx_font_kc853`](../../docs/core_catalog/bindings/image.lm2#L54193):**
 
   ```lm2
   image\gpu\sokol\sdtx_font_kc853()
@@ -2833,7 +2833,7 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\sdtx_font_kc854`](../../docs/core_catalog/bindings/image.lm2#L54198)
 
-  **Форма вызова:**
+  **Форма вызова [`sdtx_font_kc854`](../../docs/core_catalog/bindings/image.lm2#L54198):**
 
   ```lm2
   image\gpu\sokol\sdtx_font_kc854()
@@ -2847,7 +2847,7 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\sdtx_font_oric`](../../docs/core_catalog/bindings/image.lm2#L54203)
 
-  **Форма вызова:**
+  **Форма вызова [`sdtx_font_oric`](../../docs/core_catalog/bindings/image.lm2#L54203):**
 
   ```lm2
   image\gpu\sokol\sdtx_font_oric()
@@ -2861,7 +2861,7 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\sdtx_font_z1013`](../../docs/core_catalog/bindings/image.lm2#L54208)
 
-  **Форма вызова:**
+  **Форма вызова [`sdtx_font_z1013`](../../docs/core_catalog/bindings/image.lm2#L54208):**
 
   ```lm2
   image\gpu\sokol\sdtx_font_z1013()
@@ -2877,7 +2877,7 @@ Transform feedback записывает выходы обработки верш
 
   Помощник по binding языка: получить внутренний buffer format printf
 
-  **Форма вызова:**
+  **Форма вызова [`sdtx_get_cleared_fmt_buffer`](../../docs/core_catalog/bindings/image.lm2#L54217):**
 
   ```lm2
   image\gpu\sokol\sdtx_get_cleared_fmt_buffer()
@@ -2891,7 +2891,7 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\sdtx_get_context`](../../docs/core_catalog/bindings/image.lm2#L54174)
 
-  **Форма вызова:**
+  **Форма вызова [`sdtx_get_context`](../../docs/core_catalog/bindings/image.lm2#L54174):**
 
   ```lm2
   image\gpu\sokol\sdtx_get_context()
@@ -2907,7 +2907,7 @@ Transform feedback записывает выходы обработки верш
 
   function перемещения курсора (относительно начала координат в символьной сетке)
 
-  **Форма вызова:**
+  **Форма вызова [`sdtx_home`](../../docs/core_catalog/bindings/image.lm2#L54564):**
 
   ```lm2
   image\gpu\sokol\sdtx_home()
@@ -2923,10 +2923,10 @@ Transform feedback записывает выходы обработки верш
 
   переключить слой рендеринга
 
-  **Форма вызова:**
+  **Форма вызова [`sdtx_layer`](../../docs/core_catalog/bindings/image.lm2#L52915):**
 
   ```lm2
-  image\gpu\sokol\sdtx_layer(layer_id := input_layer_id)
+  image\gpu\sokol\sdtx_layer(input_layer_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2939,10 +2939,10 @@ Transform feedback записывает выходы обработки верш
 
   контекстные function
 
-  **Форма вызова:**
+  **Форма вызова [`sdtx_make_context`](../../docs/core_catalog/bindings/image.lm2#L50927):**
 
   ```lm2
-  image\gpu\sokol\sdtx_make_context(desc := input_desc)
+  image\gpu\sokol\sdtx_make_context(input_desc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2953,10 +2953,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\sdtx_move`](../../docs/core_catalog/bindings/image.lm2#L52384)
 
-  **Форма вызова:**
+  **Форма вызова [`sdtx_move`](../../docs/core_catalog/bindings/image.lm2#L52384):**
 
   ```lm2
-  image\gpu\sokol\sdtx_move(dx := input_dx; dy := input_dy)
+  image\gpu\sokol\sdtx_move(input_dx input_dy)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2967,10 +2967,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\sdtx_move_x`](../../docs/core_catalog/bindings/image.lm2#L52392)
 
-  **Форма вызова:**
+  **Форма вызова [`sdtx_move_x`](../../docs/core_catalog/bindings/image.lm2#L52392):**
 
   ```lm2
-  image\gpu\sokol\sdtx_move_x(dx := input_dx)
+  image\gpu\sokol\sdtx_move_x(input_dx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2981,10 +2981,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\sdtx_move_y`](../../docs/core_catalog/bindings/image.lm2#L52400)
 
-  **Форма вызова:**
+  **Форма вызова [`sdtx_move_y`](../../docs/core_catalog/bindings/image.lm2#L52400):**
 
   ```lm2
-  image\gpu\sokol\sdtx_move_y(dy := input_dy)
+  image\gpu\sokol\sdtx_move_y(input_dy)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2997,10 +2997,10 @@ Transform feedback записывает выходы обработки верш
 
   установить новое начало координат в сетке символов
 
-  **Форма вызова:**
+  **Форма вызова [`sdtx_origin`](../../docs/core_catalog/bindings/image.lm2#L52595):**
 
   ```lm2
-  image\gpu\sokol\sdtx_origin(x := input_x; y := input_y)
+  image\gpu\sokol\sdtx_origin(input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3011,10 +3011,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\sdtx_pos`](../../docs/core_catalog/bindings/image.lm2#L52601)
 
-  **Форма вызова:**
+  **Форма вызова [`sdtx_pos`](../../docs/core_catalog/bindings/image.lm2#L52601):**
 
   ```lm2
-  image\gpu\sokol\sdtx_pos(x := input_x; y := input_y)
+  image\gpu\sokol\sdtx_pos(input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3025,10 +3025,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\sdtx_pos_x`](../../docs/core_catalog/bindings/image.lm2#L52584)
 
-  **Форма вызова:**
+  **Форма вызова [`sdtx_pos_x`](../../docs/core_catalog/bindings/image.lm2#L52584):**
 
   ```lm2
-  image\gpu\sokol\sdtx_pos_x(x := input_x)
+  image\gpu\sokol\sdtx_pos_x(input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3039,10 +3039,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\sdtx_pos_y`](../../docs/core_catalog/bindings/image.lm2#L52831)
 
-  **Форма вызова:**
+  **Форма вызова [`sdtx_pos_y`](../../docs/core_catalog/bindings/image.lm2#L52831):**
 
   ```lm2
-  image\gpu\sokol\sdtx_pos_y(y := input_y)
+  image\gpu\sokol\sdtx_pos_y(input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3053,7 +3053,7 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\sdtx_printf`](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_3f19a11d23165678)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `sdtx_printf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [sokol_debugtext.h:754](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_debugtext.h#L754)
 
@@ -3063,10 +3063,10 @@ Transform feedback записывает выходы обработки верш
 
   рендеринг текста
 
-  **Форма вызова:**
+  **Форма вызова [`sdtx_putc`](../../docs/core_catalog/bindings/image.lm2#L52350):**
 
   ```lm2
-  image\gpu\sokol\sdtx_putc(c := input_c)
+  image\gpu\sokol\sdtx_putc(input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3077,10 +3077,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\sdtx_putr`](../../docs/core_catalog/bindings/image.lm2#L52983)
 
-  **Форма вызова:**
+  **Форма вызова [`sdtx_putr`](../../docs/core_catalog/bindings/image.lm2#L52983):**
 
   ```lm2
-  image\gpu\sokol\sdtx_putr(str := input_str; len := input_len)
+  image\gpu\sokol\sdtx_putr(input_str input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3091,10 +3091,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\sdtx_puts`](../../docs/core_catalog/bindings/image.lm2#L50816)
 
-  **Форма вызова:**
+  **Форма вызова [`sdtx_puts`](../../docs/core_catalog/bindings/image.lm2#L50816):**
 
   ```lm2
-  image\gpu\sokol\sdtx_puts(str := input_str)
+  image\gpu\sokol\sdtx_puts(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3105,10 +3105,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\sdtx_set_context`](../../docs/core_catalog/bindings/image.lm2#L51367)
 
-  **Форма вызова:**
+  **Форма вызова [`sdtx_set_context`](../../docs/core_catalog/bindings/image.lm2#L51367):**
 
   ```lm2
-  image\gpu\sokol\sdtx_set_context(ctx := input_ctx)
+  image\gpu\sokol\sdtx_set_context(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3121,10 +3121,10 @@ Transform feedback записывает выходы обработки верш
 
   инициализация/выключение
 
-  **Форма вызова:**
+  **Форма вызова [`sdtx_setup`](../../docs/core_catalog/bindings/image.lm2#L50937):**
 
   ```lm2
-  image\gpu\sokol\sdtx_setup(desc := input_desc)
+  image\gpu\sokol\sdtx_setup(input_desc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3135,7 +3135,7 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\sdtx_shutdown`](../../docs/core_catalog/bindings/image.lm2#L54569)
 
-  **Форма вызова:**
+  **Форма вызова [`sdtx_shutdown`](../../docs/core_catalog/bindings/image.lm2#L54569):**
 
   ```lm2
   image\gpu\sokol\sdtx_shutdown()
@@ -3149,10 +3149,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\sdtx_vprintf`](../../docs/core_catalog/bindings/image.lm2#L52972)
 
-  **Форма вызова:**
+  **Форма вызова [`sdtx_vprintf`](../../docs/core_catalog/bindings/image.lm2#L52972):**
 
   ```lm2
-  image\gpu\sokol\sdtx_vprintf(fmt := input_fmt; args := input_args)
+  image\gpu\sokol\sdtx_vprintf(input_fmt input_args)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3174,10 +3174,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\stm_diff`](../../docs/core_catalog/bindings/image.lm2#L52213)
 
-  **Форма вызова:**
+  **Форма вызова [`stm_diff`](../../docs/core_catalog/bindings/image.lm2#L52213):**
 
   ```lm2
-  image\gpu\sokol\stm_diff(new_ticks := input_new_ticks; old_ticks := input_old_ticks)
+  image\gpu\sokol\stm_diff(input_new_ticks input_old_ticks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3188,10 +3188,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\stm_laptime`](../../docs/core_catalog/bindings/image.lm2#L54759)
 
-  **Форма вызова:**
+  **Форма вызова [`stm_laptime`](../../docs/core_catalog/bindings/image.lm2#L54759):**
 
   ```lm2
-  image\gpu\sokol\stm_laptime(last_time := input_last_time)
+  image\gpu\sokol\stm_laptime(input_last_time)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3202,10 +3202,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\stm_ms`](../../docs/core_catalog/bindings/image.lm2#L52231)
 
-  **Форма вызова:**
+  **Форма вызова [`stm_ms`](../../docs/core_catalog/bindings/image.lm2#L52231):**
 
   ```lm2
-  image\gpu\sokol\stm_ms(ticks := input_ticks)
+  image\gpu\sokol\stm_ms(input_ticks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3216,7 +3216,7 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\stm_now`](../../docs/core_catalog/bindings/image.lm2#L54390)
 
-  **Форма вызова:**
+  **Форма вызова [`stm_now`](../../docs/core_catalog/bindings/image.lm2#L54390):**
 
   ```lm2
   image\gpu\sokol\stm_now()
@@ -3230,10 +3230,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\stm_ns`](../../docs/core_catalog/bindings/image.lm2#L52236)
 
-  **Форма вызова:**
+  **Форма вызова [`stm_ns`](../../docs/core_catalog/bindings/image.lm2#L52236):**
 
   ```lm2
-  image\gpu\sokol\stm_ns(ticks := input_ticks)
+  image\gpu\sokol\stm_ns(input_ticks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3244,10 +3244,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\stm_round_to_common_refresh_rate`](../../docs/core_catalog/bindings/image.lm2#L52202)
 
-  **Форма вызова:**
+  **Форма вызова [`stm_round_to_common_refresh_rate`](../../docs/core_catalog/bindings/image.lm2#L52202):**
 
   ```lm2
-  image\gpu\sokol\stm_round_to_common_refresh_rate(frame_ticks := input_frame_ticks)
+  image\gpu\sokol\stm_round_to_common_refresh_rate(input_frame_ticks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3258,10 +3258,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\stm_sec`](../../docs/core_catalog/bindings/image.lm2#L52241)
 
-  **Форма вызова:**
+  **Форма вызова [`stm_sec`](../../docs/core_catalog/bindings/image.lm2#L52241):**
 
   ```lm2
-  image\gpu\sokol\stm_sec(ticks := input_ticks)
+  image\gpu\sokol\stm_sec(input_ticks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3272,7 +3272,7 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\stm_setup`](../../docs/core_catalog/bindings/image.lm2#L54738)
 
-  **Форма вызова:**
+  **Форма вызова [`stm_setup`](../../docs/core_catalog/bindings/image.lm2#L54738):**
 
   ```lm2
   image\gpu\sokol\stm_setup()
@@ -3286,10 +3286,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\stm_since`](../../docs/core_catalog/bindings/image.lm2#L52222)
 
-  **Форма вызова:**
+  **Форма вызова [`stm_since`](../../docs/core_catalog/bindings/image.lm2#L52222):**
 
   ```lm2
-  image\gpu\sokol\stm_since(start_ticks := input_start_ticks)
+  image\gpu\sokol\stm_since(input_start_ticks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3300,10 +3300,10 @@ Transform feedback записывает выходы обработки верш
 
 - [`image\gpu\stm_us`](../../docs/core_catalog/bindings/image.lm2#L52246)
 
-  **Форма вызова:**
+  **Форма вызова [`stm_us`](../../docs/core_catalog/bindings/image.lm2#L52246):**
 
   ```lm2
-  image\gpu\sokol\stm_us(ticks := input_ticks)
+  image\gpu\sokol\stm_us(input_ticks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3328,10 +3328,10 @@ Transform feedback записывает выходы обработки верш
 
   вернуть true, если значение ключа равно "true", "yes", "on"  или существующий ключ не имеет значения
 
-  **Форма вызова:**
+  **Форма вызова [`sargs_boolean`](../../docs/core_catalog/bindings/image.lm2#L50750):**
 
   ```lm2
-  image\gpu\sokol\sargs_boolean(key := input_key)
+  image\gpu\sokol\sargs_boolean(input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3344,10 +3344,10 @@ Transform feedback записывает выходы обработки верш
 
   вернуть true, если val arg соответствует значению, связанному с ключом
 
-  **Форма вызова:**
+  **Форма вызова [`sargs_equals`](../../docs/core_catalog/bindings/image.lm2#L50788):**
 
   ```lm2
-  image\gpu\sokol\sargs_equals(key := input_key; val := input_val)
+  image\gpu\sokol\sargs_equals(input_key input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3360,10 +3360,10 @@ Transform feedback записывает выходы обработки верш
 
   проверить, существует ли argument по имени ключа
 
-  **Форма вызова:**
+  **Форма вызова [`sargs_exists`](../../docs/core_catalog/bindings/image.lm2#L50756):**
 
   ```lm2
-  image\gpu\sokol\sargs_exists(key := input_key)
+  image\gpu\sokol\sargs_exists(input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3376,10 +3376,10 @@ Transform feedback записывает выходы обработки верш
 
   получить index аргумента по имени ключа, вернуть -1, если он не существует
 
-  **Форма вызова:**
+  **Форма вызова [`sargs_find`](../../docs/core_catalog/bindings/image.lm2#L50776):**
 
   ```lm2
-  image\gpu\sokol\sargs_find(key := input_key)
+  image\gpu\sokol\sargs_find(input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3392,7 +3392,7 @@ Transform feedback записывает выходы обработки верш
 
   true между sargs_setup() и sargs_shutdown()
 
-  **Форма вызова:**
+  **Форма вызова [`sargs_isvalid`](../../docs/core_catalog/bindings/image.lm2#L53956):**
 
   ```lm2
   image\gpu\sokol\sargs_isvalid()
@@ -3408,10 +3408,10 @@ Transform feedback записывает выходы обработки верш
 
   получить ключевое имя argument по index или пустую string
 
-  **Форма вызова:**
+  **Форма вызова [`sargs_key_at`](../../docs/core_catalog/bindings/image.lm2#L52885):**
 
   ```lm2
-  image\gpu\sokol\sargs_key_at(index := input_index)
+  image\gpu\sokol\sargs_key_at(input_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3424,7 +3424,7 @@ Transform feedback записывает выходы обработки верш
 
   получить количество проанализированных argument
 
-  **Форма вызова:**
+  **Форма вызова [`sargs_num_args`](../../docs/core_catalog/bindings/image.lm2#L54471):**
 
   ```lm2
   image\gpu\sokol\sargs_num_args()
@@ -3440,10 +3440,10 @@ Transform feedback записывает выходы обработки верш
 
   настройка сокол-args
 
-  **Форма вызова:**
+  **Форма вызова [`sargs_setup`](../../docs/core_catalog/bindings/image.lm2#L50895):**
 
   ```lm2
-  image\gpu\sokol\sargs_setup(desc := input_desc)
+  image\gpu\sokol\sargs_setup(input_desc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3456,7 +3456,7 @@ Transform feedback записывает выходы обработки верш
 
   завершение работы sokol-args
 
-  **Форма вызова:**
+  **Форма вызова [`sargs_shutdown`](../../docs/core_catalog/bindings/image.lm2#L54541):**
 
   ```lm2
   image\gpu\sokol\sargs_shutdown()
@@ -3472,10 +3472,10 @@ Transform feedback записывает выходы обработки верш
 
   получить значение по имени ключа, вернуть пустую string, если ключ не существует или существующий ключ не имеет значения
 
-  **Форма вызова:**
+  **Форма вызова [`sargs_value`](../../docs/core_catalog/bindings/image.lm2#L50766):**
 
   ```lm2
-  image\gpu\sokol\sargs_value(key := input_key)
+  image\gpu\sokol\sargs_value(input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3488,10 +3488,10 @@ Transform feedback записывает выходы обработки верш
 
   получить string значения argument по index или пустую string
 
-  **Форма вызова:**
+  **Форма вызова [`sargs_value_at`](../../docs/core_catalog/bindings/image.lm2#L52891):**
 
   ```lm2
-  image\gpu\sokol\sargs_value_at(index := input_index)
+  image\gpu\sokol\sargs_value_at(input_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3504,10 +3504,10 @@ Transform feedback записывает выходы обработки верш
 
   получить значение по имени ключа, вернуть значение по умолчанию, если ключ не существует или не имеет значения
 
-  **Форма вызова:**
+  **Форма вызова [`sargs_value_def`](../../docs/core_catalog/bindings/image.lm2#L50740):**
 
   ```lm2
-  image\gpu\sokol\sargs_value_def(key := input_key; def := input_def)
+  image\gpu\sokol\sargs_value_def(input_key input_def)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

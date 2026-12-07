@@ -43,7 +43,7 @@ C99Help_knowledge_extra_libdmtx:
             c.lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d: v
             return: double
             run:
-                return: image\barcode\dmtxVector2Mag(v := v)
+                return: image\barcode\dmtxVector2Mag(v)
     ---
     Tests:
         []char: file "knowledge_extra_libdmtx.help.lm2"
@@ -57,7 +57,7 @@ C99Help_knowledge_extra_libdmtx:
             return: int
             check:
                 c.lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d: input00_00 v
-                double: actual00 C99Help_knowledge_extra_libdmtx\Examples\usage\run(v := input00_00)
+                double: actual00 C99Help_knowledge_extra_libdmtx\Examples\usage\run(input00_00)
                 if: actual00 != (5.0)
                     return: 0
                 return: 1

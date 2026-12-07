@@ -4,14 +4,16 @@ Pinned source version: `5.0`. License: MIT.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_9130f56d572409ce"></a>
 ## `GetSystemTimeAsFileTime`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `struct _FILETIME *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_stc_struct__FILETIME_e21fa1bd2e` | — |
 
 ```c
 _c_LINKC void GetSystemTimeAsFileTime ( struct _FILETIME * )
@@ -19,10 +21,10 @@ _c_LINKC void GetSystemTimeAsFileTime ( struct _FILETIME * )
 
 **Native result:** `_c_LINKC void`.
 
-**Call shape:**
+**Call shape [`GetSystemTimeAsFileTime`](../seq.lm2#L5232):**
 
 ```lm2
-seq\stc\GetSystemTimeAsFileTime(arg1 := input_arg1)
+seq\stc\GetSystemTimeAsFileTime(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -37,9 +39,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `unsigned long` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_stc_unsigned_long_c80fe07128` | — |
 
 ```c
 _c_LINKC void Sleep ( unsigned long )
@@ -47,10 +49,10 @@ _c_LINKC void Sleep ( unsigned long )
 
 **Native result:** `_c_LINKC void`.
 
-**Call shape:**
+**Call shape [`Sleep`](../seq.lm2#L5252):**
 
 ```lm2
-seq\stc\Sleep(arg1 := input_arg1)
+seq\stc\Sleep(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -65,10 +67,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `const void *` | Parameter of the source C declaration. |
-| `len` | `isize` | Parameter of the source C declaration. |
+| `key` | `c.lmx_base_stc_readonly_void_b723c06951` | — |
+| `len` | `c.isize` | — |
 
 ```c
 STC_INLINE size_t c_basehash_n ( const void * key , isize len )
@@ -78,10 +80,10 @@ General functions
 
 **Native result:** `STC_INLINE size_t`.
 
-**Call shape:**
+**Call shape [`c_basehash_n`](../seq.lm2#L5778):**
 
 ```lm2
-seq\stc\c_basehash_n(key := input_key; len := input_len)
+seq\stc\c_basehash_n(input_key input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -94,10 +96,10 @@ Source: [common.h:238](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `const void *` | Parameter of the source C declaration. |
-| `len` | `isize` | Parameter of the source C declaration. |
+| `key` | `c.lmx_base_stc_readonly_void_b723c06951` | — |
+| `len` | `c.isize` | — |
 
 ```c
 STC_INLINE size_t c_hash_n ( const void * key , isize len )
@@ -105,10 +107,10 @@ STC_INLINE size_t c_hash_n ( const void * key , isize len )
 
 **Native result:** `STC_INLINE size_t`.
 
-**Call shape:**
+**Call shape [`c_hash_n`](../seq.lm2#L5784):**
 
 ```lm2
-seq\stc\c_hash_n(key := input_key; len := input_len)
+seq\stc\c_hash_n(input_key input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -123,9 +125,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const char *` | Parameter of the source C declaration. |
+| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
 
 ```c
 STC_INLINE size_t c_hash_str ( const char * str )
@@ -133,10 +135,10 @@ STC_INLINE size_t c_hash_str ( const char * str )
 
 **Native result:** `STC_INLINE size_t`.
 
-**Call shape:**
+**Call shape [`c_hash_str`](../seq.lm2#L5091):**
 
 ```lm2
-seq\stc\c_hash_str(str := input_str)
+seq\stc\c_hash_str(input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -151,9 +153,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `isize` | Parameter of the source C declaration. |
+| `n` | `c.isize` | — |
 
 ```c
 STC_INLINE isize c_next_pow2 ( isize n )
@@ -163,10 +165,10 @@ get next power of two
 
 **Native result:** `STC_INLINE isize`.
 
-**Call shape:**
+**Call shape [`c_next_pow2`](../seq.lm2#L5030):**
 
 ```lm2
-seq\stc\c_next_pow2(n := input_n)
+seq\stc\c_next_pow2(input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -179,9 +181,9 @@ Source: [common.h:284](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `uintptr_t` | Parameter of the source C declaration. |
+| `x` | `c.uintptr_t` | — |
 
 ```c
 STC_INLINE int c_popcount ( uintptr_t x )
@@ -217,10 +219,10 @@ cbits_drop(&bset);
 
 **Native result:** `STC_INLINE int`.
 
-**Call shape:**
+**Call shape [`c_popcount`](../seq.lm2#L5299):**
 
 ```lm2
-seq\stc\c_popcount(x := input_x)
+seq\stc\c_popcount(input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -233,12 +235,12 @@ Source: [cbits.h:23](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a02
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const char *` | Parameter of the source C declaration. |
-| `slen` | `isize` | Parameter of the source C declaration. |
-| `needle` | `const char *` | Parameter of the source C declaration. |
-| `nlen` | `isize` | Parameter of the source C declaration. |
+| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `slen` | `c.isize` | — |
+| `needle` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `nlen` | `c.isize` | — |
 
 ```c
 STC_INLINE char * c_strnstrn ( const char * str , isize slen , const char * needle , isize nlen )
@@ -246,10 +248,10 @@ STC_INLINE char * c_strnstrn ( const char * str , isize slen , const char * need
 
 **Native result:** `STC_INLINE char *`.
 
-**Call shape:**
+**Call shape [`c_strnstrn`](../seq.lm2#L5606):**
 
 ```lm2
-seq\stc\c_strnstrn(str := input_str; slen := input_slen; needle := input_needle; nlen := input_nlen)
+seq\stc\c_strnstrn(input_str input_slen input_needle input_nlen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -264,9 +266,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `other` | `cbits` | Parameter of the source C declaration. |
+| `other` | `c.cbits` | — |
 
 ```c
 STC_INLINE cbits cbits_clone ( cbits other )
@@ -274,10 +276,10 @@ STC_INLINE cbits cbits_clone ( cbits other )
 
 **Native result:** `STC_INLINE cbits`.
 
-**Call shape:**
+**Call shape [`cbits_clone`](../seq.lm2#L4918):**
 
 ```lm2
-seq\stc\cbits_clone(other := input_other)
+seq\stc\cbits_clone(input_other)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -292,10 +294,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `cbits *` | Parameter of the source C declaration. |
-| `other` | `const cbits *` | Parameter of the source C declaration. |
+| `self` | `@c.cbits` | — |
+| `other` | `c.lmx_base_stc_readonly_cbits_1d1dbd428b` | — |
 
 ```c
 STC_INLINE cbits * cbits_copy ( cbits * self , const cbits * other )
@@ -303,10 +305,10 @@ STC_INLINE cbits * cbits_copy ( cbits * self , const cbits * other )
 
 **Native result:** `STC_INLINE cbits *`.
 
-**Call shape:**
+**Call shape [`cbits_copy`](../seq.lm2#L5975):**
 
 ```lm2
-seq\stc\cbits_copy(self := input_self; other := input_other)
+seq\stc\cbits_copy(input_self input_other)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -321,9 +323,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `cbits *` | Parameter of the source C declaration. |
+| `self` | `@c.cbits` | — |
 
 ```c
 STC_INLINE void cbits_drop ( cbits * self )
@@ -331,10 +333,10 @@ STC_INLINE void cbits_drop ( cbits * self )
 
 **Native result:** `STC_INLINE void`.
 
-**Call shape:**
+**Call shape [`cbits_drop`](../seq.lm2#L6230):**
 
 ```lm2
-seq\stc\cbits_drop(self := input_self)
+seq\stc\cbits_drop(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -349,9 +351,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `cbits *` | Parameter of the source C declaration. |
+| `self` | `@c.cbits` | — |
 
 ```c
 STC_INLINE cbits cbits_move ( cbits * self )
@@ -359,10 +361,10 @@ STC_INLINE cbits cbits_move ( cbits * self )
 
 **Native result:** `STC_INLINE cbits`.
 
-**Call shape:**
+**Call shape [`cbits_move`](../seq.lm2#L6222):**
 
 ```lm2
-seq\stc\cbits_move(self := input_self)
+seq\stc\cbits_move(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -377,11 +379,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `cbits *` | Parameter of the source C declaration. |
-| `size` | `const isize` | Parameter of the source C declaration. |
-| `value` | `const bool` | Parameter of the source C declaration. |
+| `self` | `@c.cbits` | — |
+| `size` | `c.lmx_base_stc_readonly_isize_d1416f9f96` | — |
+| `value` | `c.lmx_base_stc_readonly_bool_427790f5ef` | — |
 
 ```c
 STC_INLINE bool cbits_resize ( cbits * self , const isize size , const bool value )
@@ -389,10 +391,10 @@ STC_INLINE bool cbits_resize ( cbits * self , const isize size , const bool valu
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape:**
+**Call shape [`cbits_resize`](../seq.lm2#L5989):**
 
 ```lm2
-seq\stc\cbits_resize(self := input_self; size := input_size; value := input_value)
+seq\stc\cbits_resize(input_self input_size input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -407,10 +409,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `cbits *` | Parameter of the source C declaration. |
-| `value` | `const bool` | Parameter of the source C declaration. |
+| `self` | `@c.cbits` | — |
+| `value` | `c.lmx_base_stc_readonly_bool_427790f5ef` | — |
 
 ```c
 STC_INLINE void cbits_set_all ( cbits * self , const bool value )
@@ -418,10 +420,10 @@ STC_INLINE void cbits_set_all ( cbits * self , const bool value )
 
 **Native result:** `STC_INLINE void`.
 
-**Call shape:**
+**Call shape [`cbits_set_all`](../seq.lm2#L5963):**
 
 ```lm2
-seq\stc\cbits_set_all(self := input_self; value := input_value)
+seq\stc\cbits_set_all(input_self input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -436,10 +438,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `cbits *` | Parameter of the source C declaration. |
-| `pattern` | `const uintptr_t` | Parameter of the source C declaration. |
+| `self` | `@c.cbits` | — |
+| `pattern` | `c.lmx_base_stc_readonly_uintptr_t_aeadeec9f8` | — |
 
 ```c
 STC_INLINE void cbits_set_pattern ( cbits * self , const uintptr_t pattern )
@@ -447,10 +449,10 @@ STC_INLINE void cbits_set_pattern ( cbits * self , const uintptr_t pattern )
 
 **Native result:** `STC_INLINE void`.
 
-**Call shape:**
+**Call shape [`cbits_set_pattern`](../seq.lm2#L6000):**
 
 ```lm2
-seq\stc\cbits_set_pattern(self := input_self; pattern := input_pattern)
+seq\stc\cbits_set_pattern(input_self input_pattern)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -465,9 +467,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `const cbits *` | Parameter of the source C declaration. |
+| `self` | `c.lmx_base_stc_readonly_cbits_1d1dbd428b` | — |
 
 ```c
 STC_INLINE isize cbits_size ( const cbits * self )
@@ -475,10 +477,10 @@ STC_INLINE isize cbits_size ( const cbits * self )
 
 **Native result:** `STC_INLINE isize`.
 
-**Call shape:**
+**Call shape [`cbits_size`](../seq.lm2#L5040):**
 
 ```lm2
-seq\stc\cbits_size(self := input_self)
+seq\stc\cbits_size(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -493,10 +495,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `cbits *` | Parameter of the source C declaration. |
-| `other` | `cbits` | Parameter of the source C declaration. |
+| `self` | `@c.cbits` | — |
+| `other` | `c.cbits` | — |
 
 ```c
 STC_INLINE cbits * cbits_take ( cbits * self , cbits other )
@@ -504,10 +506,10 @@ STC_INLINE cbits * cbits_take ( cbits * self , cbits other )
 
 **Native result:** `STC_INLINE cbits *`.
 
-**Call shape:**
+**Call shape [`cbits_take`](../seq.lm2#L5952):**
 
 ```lm2
-seq\stc\cbits_take(self := input_self; other := input_other)
+seq\stc\cbits_take(input_self input_other)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -522,10 +524,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `size` | `const isize` | Parameter of the source C declaration. |
-| `pattern` | `const uintptr_t` | Parameter of the source C declaration. |
+| `size` | `c.lmx_base_stc_readonly_isize_d1416f9f96` | — |
+| `pattern` | `c.lmx_base_stc_readonly_uintptr_t_aeadeec9f8` | — |
 
 ```c
 STC_INLINE cbits cbits_with_pattern ( const isize size , const uintptr_t pattern )
@@ -533,10 +535,10 @@ STC_INLINE cbits cbits_with_pattern ( const isize size , const uintptr_t pattern
 
 **Native result:** `STC_INLINE cbits`.
 
-**Call shape:**
+**Call shape [`cbits_with_pattern`](../seq.lm2#L5753):**
 
 ```lm2
-seq\stc\cbits_with_pattern(size := input_size; pattern := input_pattern)
+seq\stc\cbits_with_pattern(input_size input_pattern)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -551,10 +553,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `size` | `const isize` | Parameter of the source C declaration. |
-| `value` | `const bool` | Parameter of the source C declaration. |
+| `size` | `c.lmx_base_stc_readonly_isize_d1416f9f96` | — |
+| `value` | `c.lmx_base_stc_readonly_bool_427790f5ef` | — |
 
 ```c
 STC_INLINE cbits cbits_with_size ( const isize size , const bool value )
@@ -562,10 +564,10 @@ STC_INLINE cbits cbits_with_size ( const isize size , const bool value )
 
 **Native result:** `STC_INLINE cbits`.
 
-**Call shape:**
+**Call shape [`cbits_with_size`](../seq.lm2#L5765):**
 
 ```lm2
-seq\stc\cbits_with_size(size := input_size; value := input_value)
+seq\stc\cbits_with_size(input_size input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -580,9 +582,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sec` | `double` | Parameter of the source C declaration. |
+| `sec` | `double` | — |
 
 ```c
 static inline cco_timer cco_make_timer_sec ( double sec )
@@ -590,10 +592,10 @@ static inline cco_timer cco_make_timer_sec ( double sec )
 
 **Native result:** `cco_timer`.
 
-**Call shape:**
+**Call shape [`cco_make_timer_sec`](../seq.lm2#L5347):**
 
 ```lm2
-seq\stc\cco_make_timer_sec(sec := input_sec)
+seq\stc\cco_make_timer_sec(input_sec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -608,9 +610,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `cco_timer *` | Parameter of the source C declaration. |
+| `tm` | `@c.cco_timer` | — |
 
 ```c
 static inline void cco_restart_timer ( cco_timer * tm )
@@ -618,10 +620,10 @@ static inline void cco_restart_timer ( cco_timer * tm )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cco_restart_timer`](../seq.lm2#L6262):**
 
 ```lm2
-seq\stc\cco_restart_timer(tm := input_tm)
+seq\stc\cco_restart_timer(input_tm)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -636,9 +638,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sec` | `double` | Parameter of the source C declaration. |
+| `sec` | `double` | — |
 
 ```c
 static inline void cco_sleep_sec ( double sec )
@@ -646,10 +648,10 @@ static inline void cco_sleep_sec ( double sec )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cco_sleep_sec`](../seq.lm2#L5355):**
 
 ```lm2
-seq\stc\cco_sleep_sec(sec := input_sec)
+seq\stc\cco_sleep_sec(input_sec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -664,10 +666,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `cco_timer *` | Parameter of the source C declaration. |
-| `sec` | `double` | Parameter of the source C declaration. |
+| `tm` | `@c.cco_timer` | — |
+| `sec` | `double` | — |
 
 ```c
 static inline void cco_start_timer_sec ( cco_timer * tm , double sec )
@@ -675,10 +677,10 @@ static inline void cco_start_timer_sec ( cco_timer * tm , double sec )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cco_start_timer_sec`](../seq.lm2#L6011):**
 
 ```lm2
-seq\stc\cco_start_timer_sec(tm := input_tm; sec := input_sec)
+seq\stc\cco_start_timer_sec(input_tm input_sec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -693,9 +695,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `co` | `struct cco_taskrunner *` | Parameter of the source C declaration. |
+| `co` | `c.lmx_base_stc_struct_cco_taskrunner_4c48348ea3` | — |
 
 ```c
 extern int cco_taskrunner ( struct cco_taskrunner * co )
@@ -703,10 +705,10 @@ extern int cco_taskrunner ( struct cco_taskrunner * co )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`cco_taskrunner`](../seq.lm2#L5242):**
 
 ```lm2
-seq\stc\cco_taskrunner(co := input_co)
+seq\stc\cco_taskrunner(input_co)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -731,7 +733,7 @@ static inline double cco_time ( void )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`cco_time`](../seq.lm2#L6202):**
 
 ```lm2
 seq\stc\cco_time()
@@ -747,9 +749,9 @@ Source: [coroutine.h:378](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `cco_timer *` | Parameter of the source C declaration. |
+| `tm` | `@c.cco_timer` | — |
 
 ```c
 static inline double cco_timer_elapsed_sec ( cco_timer * tm )
@@ -757,10 +759,10 @@ static inline double cco_timer_elapsed_sec ( cco_timer * tm )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`cco_timer_elapsed_sec`](../seq.lm2#L6249):**
 
 ```lm2
-seq\stc\cco_timer_elapsed_sec(tm := input_tm)
+seq\stc\cco_timer_elapsed_sec(input_tm)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -775,9 +777,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `cco_timer *` | Parameter of the source C declaration. |
+| `tm` | `@c.cco_timer` | — |
 
 ```c
 static inline bool cco_timer_expired ( cco_timer * tm )
@@ -785,10 +787,10 @@ static inline bool cco_timer_expired ( cco_timer * tm )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cco_timer_expired`](../seq.lm2#L6240):**
 
 ```lm2
-seq\stc\cco_timer_expired(tm := input_tm)
+seq\stc\cco_timer_expired(input_tm)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -803,9 +805,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `cco_timer *` | Parameter of the source C declaration. |
+| `tm` | `@c.cco_timer` | — |
 
 ```c
 static inline double cco_timer_remaining_sec ( cco_timer * tm )
@@ -813,10 +815,10 @@ static inline double cco_timer_remaining_sec ( cco_timer * tm )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`cco_timer_remaining_sec`](../seq.lm2#L6254):**
 
 ```lm2
-seq\stc\cco_timer_remaining_sec(tm := input_tm)
+seq\stc\cco_timer_remaining_sec(input_tm)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -831,13 +833,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `opt` | `coption *` | output; must be initialized to coption_init() on first call |
-| `argc` | `int` | Parameter of the source C declaration. |
-| `argv` | `char * [ ]` | Parameter of the source C declaration. |
-| `shortopts` | `const char *` | Parameter of the source C declaration. |
-| `longopts` | `const coption_long *` | Parameter of the source C declaration. |
+| `opt` | `@c.coption` | output; must be initialized to coption_init() on first call |
+| `argc` | `int` | — |
+| `argv` | `c.lmx_base_stc_char_eb4b1a70be` | — |
+| `shortopts` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `longopts` | `c.lmx_base_stc_readonly_coption_long_4add846c90` | — |
 
 ```c
 static int coption_get ( coption * opt , int argc , char * argv [ ] , const char * shortopts , const coption_long * longopts )
@@ -847,10 +849,10 @@ static int coption_get ( coption * opt , int argc , char * argv [ ] , const char
 -1 if argv[] is fully processed; '?' for an unknown option or
 an ambiguous long option; ':' if an option argument is missing
 
-**Call shape:**
+**Call shape [`coption_get`](../seq.lm2#L6031):**
 
 ```lm2
-seq\stc\coption_get(opt := input_opt; argc := input_argc; argv := input_argv; shortopts := input_shortopts; longopts := input_longopts)
+seq\stc\coption_get(input_opt input_argc input_argv input_shortopts input_longopts)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -871,7 +873,7 @@ static inline coption coption_init ( void )
 
 **Native result:** `coption`.
 
-**Call shape:**
+**Call shape [`coption_init`](../seq.lm2#L6177):**
 
 ```lm2
 seq\stc\coption_init()
@@ -889,11 +891,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `argv` | `char * [ ]` | Parameter of the source C declaration. |
-| `j` | `int` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
+| `argv` | `c.lmx_base_stc_char_eb4b1a70be` | — |
+| `j` | `int` | — |
+| `n` | `int` | — |
 
 ```c
 static void coption_permute_ ( char * argv [ ] , int j , int n )
@@ -903,10 +905,10 @@ move argv[j] over n elements to the left
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`coption_permute_`](../seq.lm2#L5542):**
 
 ```lm2
-seq\stc\coption_permute_(argv := input_argv; j := input_j; n := input_n)
+seq\stc\coption_permute_(input_argv input_j input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -919,9 +921,9 @@ Source: [coption.h:94](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `seed` | `uint32_t` | Parameter of the source C declaration. |
+| `seed` | `c.uint32_t` | — |
 
 ```c
 STC_INLINE crand32 crand32_from ( uint32_t seed )
@@ -929,10 +931,10 @@ STC_INLINE crand32 crand32_from ( uint32_t seed )
 
 **Native result:** `STC_INLINE crand32`.
 
-**Call shape:**
+**Call shape [`crand32_from`](../seq.lm2#L5262):**
 
 ```lm2
-seq\stc\crand32_from(seed := input_seed)
+seq\stc\crand32_from(input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -947,10 +949,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `low` | `int32_t` | Parameter of the source C declaration. |
-| `high` | `int32_t` | Parameter of the source C declaration. |
+| `low` | `c.int32_t` | — |
+| `high` | `c.int32_t` | — |
 
 ```c
 STC_INLINE crand32_uniform_dist crand32_make_uniform ( int32_t low , int32_t high )
@@ -958,10 +960,10 @@ STC_INLINE crand32_uniform_dist crand32_make_uniform ( int32_t low , int32_t hig
 
 **Native result:** `STC_INLINE crand32_uniform_dist`.
 
-**Call shape:**
+**Call shape [`crand32_make_uniform`](../seq.lm2#L5007):**
 
 ```lm2
-seq\stc\crand32_make_uniform(low := input_low; high := input_high)
+seq\stc\crand32_make_uniform(input_low input_high)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -984,7 +986,7 @@ STC_INLINE double crand32_real ( void )
 
 **Native result:** `STC_INLINE double`.
 
-**Call shape:**
+**Call shape [`crand32_real`](../seq.lm2#L6207):**
 
 ```lm2
 seq\stc\crand32_real()
@@ -1002,10 +1004,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rng` | `crand32 *` | Parameter of the source C declaration. |
-| `stream` | `uint32_t` | Parameter of the source C declaration. |
+| `rng` | `@c.crand32` | — |
+| `stream` | `c.uint32_t` | — |
 
 ```c
 STC_INLINE double crand32_real_r ( crand32 * rng , uint32_t stream )
@@ -1013,10 +1015,10 @@ STC_INLINE double crand32_real_r ( crand32 * rng , uint32_t stream )
 
 **Native result:** `STC_INLINE double`.
 
-**Call shape:**
+**Call shape [`crand32_real_r`](../seq.lm2#L6065):**
 
 ```lm2
-seq\stc\crand32_real_r(rng := input_rng; stream := input_stream)
+seq\stc\crand32_real_r(input_rng input_stream)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1031,9 +1033,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `seed` | `uint32_t` | Parameter of the source C declaration. |
+| `seed` | `c.uint32_t` | — |
 
 ```c
 STC_INLINE void crand32_seed ( uint32_t seed )
@@ -1041,10 +1043,10 @@ STC_INLINE void crand32_seed ( uint32_t seed )
 
 **Native result:** `STC_INLINE void`.
 
-**Call shape:**
+**Call shape [`crand32_seed`](../seq.lm2#L5270):**
 
 ```lm2
-seq\stc\crand32_seed(seed := input_seed)
+seq\stc\crand32_seed(input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1059,10 +1061,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rng` | `crand32 *` | Parameter of the source C declaration. |
-| `seed` | `uint32_t` | Parameter of the source C declaration. |
+| `rng` | `@c.crand32` | — |
+| `seed` | `c.uint32_t` | — |
 
 ```c
 STC_INLINE void crand32_seed_r ( crand32 * rng , uint32_t seed )
@@ -1070,10 +1072,10 @@ STC_INLINE void crand32_seed_r ( crand32 * rng , uint32_t seed )
 
 **Native result:** `STC_INLINE void`.
 
-**Call shape:**
+**Call shape [`crand32_seed_r`](../seq.lm2#L6042):**
 
 ```lm2
-seq\stc\crand32_seed_r(rng := input_rng; seed := input_seed)
+seq\stc\crand32_seed_r(input_rng input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1096,7 +1098,7 @@ STC_INLINE uint32_t crand32_uint ( void )
 
 **Native result:** `STC_INLINE uint32_t`.
 
-**Call shape:**
+**Call shape [`crand32_uint`](../seq.lm2#L6185):**
 
 ```lm2
 seq\stc\crand32_uint()
@@ -1114,10 +1116,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rng` | `crand32 *` | Parameter of the source C declaration. |
-| `stream` | `uint32_t` | Parameter of the source C declaration. |
+| `rng` | `@c.crand32` | — |
+| `stream` | `c.uint32_t` | — |
 
 ```c
 STC_INLINE uint32_t crand32_uint_r ( crand32 * rng , uint32_t stream )
@@ -1127,10 +1129,10 @@ Minimum period length 2^32 per stream. 2^31 streams (odd numbers only)
 
 **Native result:** `STC_INLINE uint32_t`.
 
-**Call shape:**
+**Call shape [`crand32_uint_r`](../seq.lm2#L6054):**
 
 ```lm2
-seq\stc\crand32_uint_r(rng := input_rng; stream := input_stream)
+seq\stc\crand32_uint_r(input_rng input_stream)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1143,9 +1145,9 @@ Source: [random.h:164](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `crand32_uniform_dist *` | Parameter of the source C declaration. |
+| `d` | `@c.crand32_uniform_dist` | — |
 
 ```c
 STC_INLINE int64_t crand32_uniform ( crand32_uniform_dist * d )
@@ -1153,10 +1155,10 @@ STC_INLINE int64_t crand32_uniform ( crand32_uniform_dist * d )
 
 **Native result:** `STC_INLINE int64_t`.
 
-**Call shape:**
+**Call shape [`crand32_uniform`](../seq.lm2#L6272):**
 
 ```lm2
-seq\stc\crand32_uniform(d := input_d)
+seq\stc\crand32_uniform(input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1171,11 +1173,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rng` | `crand32 *` | Parameter of the source C declaration. |
-| `stream` | `uint32_t` | Parameter of the source C declaration. |
-| `d` | `crand32_uniform_dist *` | Parameter of the source C declaration. |
+| `rng` | `@c.crand32` | — |
+| `stream` | `c.uint32_t` | — |
+| `d` | `@c.crand32_uniform_dist` | — |
 
 ```c
 STC_INLINE int32_t crand32_uniform_r ( crand32 * rng , uint32_t stream , crand32_uniform_dist * d )
@@ -1183,10 +1185,10 @@ STC_INLINE int32_t crand32_uniform_r ( crand32 * rng , uint32_t stream , crand32
 
 **Native result:** `STC_INLINE int32_t`.
 
-**Call shape:**
+**Call shape [`crand32_uniform_r`](../seq.lm2#L6079):**
 
 ```lm2
-seq\stc\crand32_uniform_r(rng := input_rng; stream := input_stream; d := input_d)
+seq\stc\crand32_uniform_r(input_rng input_stream input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1201,9 +1203,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `seed` | `uint64_t` | Parameter of the source C declaration. |
+| `seed` | `c.uint64_t` | — |
 
 ```c
 STC_INLINE crand64 crand64_from ( uint64_t seed )
@@ -1211,10 +1213,10 @@ STC_INLINE crand64 crand64_from ( uint64_t seed )
 
 **Native result:** `STC_INLINE crand64`.
 
-**Call shape:**
+**Call shape [`crand64_from`](../seq.lm2#L5280):**
 
 ```lm2
-seq\stc\crand64_from(seed := input_seed)
+seq\stc\crand64_from(input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1229,10 +1231,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `low` | `int64_t` | Parameter of the source C declaration. |
-| `high` | `int64_t` | Parameter of the source C declaration. |
+| `low` | `c.int64_t` | — |
+| `high` | `c.int64_t` | — |
 
 ```c
 STC_INLINE crand64_uniform_dist crand64_make_uniform ( int64_t low , int64_t high )
@@ -1240,10 +1242,10 @@ STC_INLINE crand64_uniform_dist crand64_make_uniform ( int64_t low , int64_t hig
 
 **Native result:** `STC_INLINE crand64_uniform_dist`.
 
-**Call shape:**
+**Call shape [`crand64_make_uniform`](../seq.lm2#L5019):**
 
 ```lm2
-seq\stc\crand64_make_uniform(low := input_low; high := input_high)
+seq\stc\crand64_make_uniform(input_low input_high)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1258,9 +1260,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `crand64_normal_dist *` | Parameter of the source C declaration. |
+| `d` | `@c.crand64_normal_dist` | — |
 
 ```c
 STC_API double crand64_normal ( crand64_normal_dist * d )
@@ -1268,10 +1270,10 @@ STC_API double crand64_normal ( crand64_normal_dist * d )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`crand64_normal`](../seq.lm2#L6282):**
 
 ```lm2
-seq\stc\crand64_normal(d := input_d)
+seq\stc\crand64_normal(input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1286,11 +1288,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rng` | `crand64 *` | Parameter of the source C declaration. |
-| `stream` | `uint64_t` | Parameter of the source C declaration. |
-| `d` | `crand64_normal_dist *` | Parameter of the source C declaration. |
+| `rng` | `@c.crand64` | — |
+| `stream` | `c.uint64_t` | — |
+| `d` | `@c.crand64_normal_dist` | — |
 
 ```c
 STC_API double crand64_normal_r ( crand64 * rng , uint64_t stream , crand64_normal_dist * d )
@@ -1298,10 +1300,10 @@ STC_API double crand64_normal_r ( crand64 * rng , uint64_t stream , crand64_norm
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`crand64_normal_r`](../seq.lm2#L6127):**
 
 ```lm2
-seq\stc\crand64_normal_r(rng := input_rng; stream := input_stream; d := input_d)
+seq\stc\crand64_normal_r(input_rng input_stream input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1324,7 +1326,7 @@ STC_INLINE double crand64_real ( void )
 
 **Native result:** `STC_INLINE double`.
 
-**Call shape:**
+**Call shape [`crand64_real`](../seq.lm2#L6212):**
 
 ```lm2
 seq\stc\crand64_real()
@@ -1342,10 +1344,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rng` | `crand64 *` | Parameter of the source C declaration. |
-| `stream` | `uint64_t` | Parameter of the source C declaration. |
+| `rng` | `@c.crand64` | — |
+| `stream` | `c.uint64_t` | — |
 
 ```c
 STC_INLINE double crand64_real_r ( crand64 * rng , uint64_t stream )
@@ -1353,10 +1355,10 @@ STC_INLINE double crand64_real_r ( crand64 * rng , uint64_t stream )
 
 **Native result:** `STC_INLINE double`.
 
-**Call shape:**
+**Call shape [`crand64_real_r`](../seq.lm2#L6113):**
 
 ```lm2
-seq\stc\crand64_real_r(rng := input_rng; stream := input_stream)
+seq\stc\crand64_real_r(input_rng input_stream)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1371,9 +1373,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `seed` | `uint64_t` | Parameter of the source C declaration. |
+| `seed` | `c.uint64_t` | — |
 
 ```c
 STC_INLINE void crand64_seed ( uint64_t seed )
@@ -1381,10 +1383,10 @@ STC_INLINE void crand64_seed ( uint64_t seed )
 
 **Native result:** `STC_INLINE void`.
 
-**Call shape:**
+**Call shape [`crand64_seed`](../seq.lm2#L5288):**
 
 ```lm2
-seq\stc\crand64_seed(seed := input_seed)
+seq\stc\crand64_seed(input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1399,10 +1401,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rng` | `crand64 *` | Parameter of the source C declaration. |
-| `seed` | `uint64_t` | Parameter of the source C declaration. |
+| `rng` | `@c.crand64` | — |
+| `seed` | `c.uint64_t` | — |
 
 ```c
 STC_INLINE void crand64_seed_r ( crand64 * rng , uint64_t seed )
@@ -1410,10 +1412,10 @@ STC_INLINE void crand64_seed_r ( crand64 * rng , uint64_t seed )
 
 **Native result:** `STC_INLINE void`.
 
-**Call shape:**
+**Call shape [`crand64_seed_r`](../seq.lm2#L6090):**
 
 ```lm2
-seq\stc\crand64_seed_r(rng := input_rng; seed := input_seed)
+seq\stc\crand64_seed_r(input_rng input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1436,7 +1438,7 @@ STC_INLINE uint64_t crand64_uint ( void )
 
 **Native result:** `STC_INLINE uint64_t`.
 
-**Call shape:**
+**Call shape [`crand64_uint`](../seq.lm2#L6193):**
 
 ```lm2
 seq\stc\crand64_uint()
@@ -1454,10 +1456,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rng` | `crand64 *` | Parameter of the source C declaration. |
-| `stream` | `uint64_t` | Parameter of the source C declaration. |
+| `rng` | `@c.crand64` | — |
+| `stream` | `c.uint64_t` | — |
 
 ```c
 STC_INLINE uint64_t crand64_uint_r ( crand64 * rng , uint64_t stream )
@@ -1467,10 +1469,10 @@ Minimum period length 2^64 per stream. 2^63 streams (odd numbers only)
 
 **Native result:** `STC_INLINE uint64_t`.
 
-**Call shape:**
+**Call shape [`crand64_uint_r`](../seq.lm2#L6102):**
 
 ```lm2
-seq\stc\crand64_uint_r(rng := input_rng; stream := input_stream)
+seq\stc\crand64_uint_r(input_rng input_stream)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1483,9 +1485,9 @@ Source: [random.h:81](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `crand64_uniform_dist *` | Parameter of the source C declaration. |
+| `d` | `@c.crand64_uniform_dist` | — |
 
 ```c
 STC_INLINE int64_t crand64_uniform ( crand64_uniform_dist * d )
@@ -1493,10 +1495,10 @@ STC_INLINE int64_t crand64_uniform ( crand64_uniform_dist * d )
 
 **Native result:** `STC_INLINE int64_t`.
 
-**Call shape:**
+**Call shape [`crand64_uniform`](../seq.lm2#L6292):**
 
 ```lm2
-seq\stc\crand64_uniform(d := input_d)
+seq\stc\crand64_uniform(input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1511,11 +1513,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rng` | `crand64 *` | Parameter of the source C declaration. |
-| `stream` | `uint64_t` | Parameter of the source C declaration. |
-| `d` | `crand64_uniform_dist *` | Parameter of the source C declaration. |
+| `rng` | `@c.crand64` | — |
+| `stream` | `c.uint64_t` | — |
+| `d` | `@c.crand64_uniform_dist` | — |
 
 ```c
 STC_INLINE int64_t crand64_uniform_r ( crand64 * rng , uint64_t stream , crand64_uniform_dist * d )
@@ -1523,10 +1525,10 @@ STC_INLINE int64_t crand64_uniform_r ( crand64 * rng , uint64_t stream , crand64
 
 **Native result:** `STC_INLINE int64_t`.
 
-**Call shape:**
+**Call shape [`crand64_uniform_r`](../seq.lm2#L6141):**
 
 ```lm2
-seq\stc\crand64_uniform_r(rng := input_rng; stream := input_stream; d := input_d)
+seq\stc\crand64_uniform_r(input_rng input_stream input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1541,9 +1543,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `re` | `const cregex *` | Parameter of the source C declaration. |
+| `re` | `c.lmx_base_stc_readonly_cregex_ffa9f507e9` | — |
 
 ```c
 int cregex_captures ( const cregex * re )
@@ -1553,10 +1555,10 @@ number of capture groups in a regex pattern, excluding the full match capture (0
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`cregex_captures`](../seq.lm2#L5102):**
 
 ```lm2
-seq\stc\cregex_captures(re := input_re)
+seq\stc\cregex_captures(input_re)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1569,10 +1571,10 @@ Source: [cregex.h:108](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `re` | `cregex *` | Parameter of the source C declaration. |
-| `pattern` | `const char *` | Parameter of the source C declaration. |
+| `re` | `@c.cregex` | — |
+| `pattern` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
 
 ```c
 STC_INLINE int cregex_compile ( cregex * re , const char * pattern )
@@ -1580,10 +1582,10 @@ STC_INLINE int cregex_compile ( cregex * re , const char * pattern )
 
 **Native result:** `STC_INLINE int`.
 
-**Call shape:**
+**Call shape [`cregex_compile`](../seq.lm2#L6153):**
 
 ```lm2
-seq\stc\cregex_compile(re := input_re; pattern := input_pattern)
+seq\stc\cregex_compile(input_re input_pattern)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1598,11 +1600,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `re` | `cregex *` | Parameter of the source C declaration. |
-| `pattern` | `const char *` | Parameter of the source C declaration. |
-| `cflags` | `int` | Parameter of the source C declaration. |
+| `re` | `@c.cregex` | — |
+| `pattern` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `cflags` | `int` | — |
 
 ```c
 int cregex_compile_pro ( cregex * re , const char * pattern , int cflags )
@@ -1615,10 +1617,10 @@ API functions
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`cregex_compile_pro`](../seq.lm2#L6168):**
 
 ```lm2
-seq\stc\cregex_compile_pro(re := input_re; pattern := input_pattern; cflags := input_cflags)
+seq\stc\cregex_compile_pro(input_re input_pattern input_cflags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1631,9 +1633,9 @@ Source: [cregex_prv.c:1271](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `re` | `cregex *` | Parameter of the source C declaration. |
+| `re` | `@c.cregex` | — |
 
 ```c
 void cregex_drop ( cregex * re )
@@ -1643,10 +1645,10 @@ destroy regex
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cregex_drop`](../seq.lm2#L6302):**
 
 ```lm2
-seq\stc\cregex_drop(re := input_re)
+seq\stc\cregex_drop(input_re)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1659,9 +1661,9 @@ Source: [cregex.h:162](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pattern` | `const char *` | Parameter of the source C declaration. |
+| `pattern` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
 
 ```c
 STC_INLINE cregex cregex_from ( const char * pattern )
@@ -1669,10 +1671,10 @@ STC_INLINE cregex cregex_from ( const char * pattern )
 
 **Native result:** `STC_INLINE cregex`.
 
-**Call shape:**
+**Call shape [`cregex_from`](../seq.lm2#L5063):**
 
 ```lm2
-seq\stc\cregex_from(pattern := input_pattern)
+seq\stc\cregex_from(input_pattern)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1687,10 +1689,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `re` | `const cregex *` | Parameter of the source C declaration. |
-| `input` | `const char *` | Parameter of the source C declaration. |
+| `re` | `c.lmx_base_stc_readonly_cregex_ffa9f507e9` | — |
+| `input` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
 
 ```c
 STC_INLINE bool cregex_is_match ( const cregex * re , const char * input )
@@ -1698,10 +1700,10 @@ STC_INLINE bool cregex_is_match ( const cregex * re , const char * input )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape:**
+**Call shape [`cregex_is_match`](../seq.lm2#L5741):**
 
 ```lm2
-seq\stc\cregex_is_match(re := input_re; input := input_input)
+seq\stc\cregex_is_match(input_re input_input)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1716,10 +1718,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pattern` | `const char *` | Parameter of the source C declaration. |
-| `cflags` | `int` | Parameter of the source C declaration. |
+| `pattern` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `cflags` | `int` | — |
 
 ```c
 STC_INLINE cregex cregex_make ( const char * pattern , int cflags )
@@ -1729,10 +1731,10 @@ construct and return a regex from a pattern. return CREG_OK, or negative error c
 
 **Native result:** `STC_INLINE cregex`.
 
-**Call shape:**
+**Call shape [`cregex_make`](../seq.lm2#L5634):**
 
 ```lm2
-seq\stc\cregex_make(pattern := input_pattern; cflags := input_cflags)
+seq\stc\cregex_make(input_pattern input_cflags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1745,11 +1747,11 @@ Source: [cregex.h:98](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `re` | `const cregex *` | Parameter of the source C declaration. |
-| `input` | `const char *` | Parameter of the source C declaration. |
-| `match` | `csview [ ]` | Parameter of the source C declaration. |
+| `re` | `c.lmx_base_stc_readonly_cregex_ffa9f507e9` | — |
+| `input` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `match` | `c.lmx_base_stc_csview_a6facdaed8` | — |
 
 ```c
 STC_INLINE int cregex_match ( const cregex * re , const char * input , csview match [ ] )
@@ -1757,10 +1759,10 @@ STC_INLINE int cregex_match ( const cregex * re , const char * input , csview ma
 
 **Native result:** `STC_INLINE int`.
 
-**Call shape:**
+**Call shape [`cregex_match`](../seq.lm2#L5705):**
 
 ```lm2
-seq\stc\cregex_match(re := input_re; input := input_input; match := input_match)
+seq\stc\cregex_match(input_re input_input input_match)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1775,11 +1777,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pattern` | `const char *` | Parameter of the source C declaration. |
-| `input` | `const char *` | Parameter of the source C declaration. |
-| `match` | `csview [ ]` | Parameter of the source C declaration. |
+| `pattern` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `input` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `match` | `c.lmx_base_stc_csview_a6facdaed8` | — |
 
 ```c
 int cregex_match_aio ( const char * pattern , const char * input , csview match [ ] )
@@ -1789,10 +1791,10 @@ match + compile RE pattern
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`cregex_match_aio`](../seq.lm2#L5621):**
 
 ```lm2
-seq\stc\cregex_match_aio(pattern := input_pattern; input := input_input; match := input_match)
+seq\stc\cregex_match_aio(input_pattern input_input input_match)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1805,11 +1807,11 @@ Source: [cregex.h:138](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `re` | `const cregex *` | Parameter of the source C declaration. |
-| `input` | `const char *` | Parameter of the source C declaration. |
-| `match` | `csview [ ]` | Parameter of the source C declaration. |
+| `re` | `c.lmx_base_stc_readonly_cregex_ffa9f507e9` | — |
+| `input` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `match` | `c.lmx_base_stc_csview_a6facdaed8` | — |
 
 ```c
 STC_INLINE int cregex_match_next ( const cregex * re , const char * input , csview match [ ] )
@@ -1817,10 +1819,10 @@ STC_INLINE int cregex_match_next ( const cregex * re , const char * input , csvi
 
 **Native result:** `STC_INLINE int`.
 
-**Call shape:**
+**Call shape [`cregex_match_next`](../seq.lm2#L5712):**
 
 ```lm2
-seq\stc\cregex_match_next(re := input_re; input := input_input; match := input_match)
+seq\stc\cregex_match_next(input_re input_input input_match)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1835,11 +1837,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `re` | `const cregex *` | Parameter of the source C declaration. |
-| `input` | `csview` | Parameter of the source C declaration. |
-| `match` | `csview [ ]` | Parameter of the source C declaration. |
+| `re` | `c.lmx_base_stc_readonly_cregex_ffa9f507e9` | — |
+| `input` | `c.csview` | — |
+| `match` | `c.lmx_base_stc_csview_a6facdaed8` | — |
 
 ```c
 STC_INLINE int cregex_match_next_sv ( const cregex * re , csview input , csview match [ ] )
@@ -1847,10 +1849,10 @@ STC_INLINE int cregex_match_next_sv ( const cregex * re , csview input , csview 
 
 **Native result:** `STC_INLINE int`.
 
-**Call shape:**
+**Call shape [`cregex_match_next_sv`](../seq.lm2#L5648):**
 
 ```lm2
-seq\stc\cregex_match_next_sv(re := input_re; input := input_input; match := input_match)
+seq\stc\cregex_match_next_sv(input_re input_input input_match)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1865,12 +1867,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `re` | `const cregex *` | Parameter of the source C declaration. |
-| `input` | `const char *` | Parameter of the source C declaration. |
-| `match` | `csview [ ]` | Parameter of the source C declaration. |
-| `mflags` | `int` | Parameter of the source C declaration. |
+| `re` | `c.lmx_base_stc_readonly_cregex_ffa9f507e9` | — |
+| `input` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `match` | `c.lmx_base_stc_csview_a6facdaed8` | — |
+| `mflags` | `int` | — |
 
 ```c
 int cregex_match_pro ( const cregex * re , const char * input , csview match [ ] , int mflags )
@@ -1880,10 +1882,10 @@ return CREG_OK, CREG_NOMATCH or CREG_MATCHERROR.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`cregex_match_pro`](../seq.lm2#L5729):**
 
 ```lm2
-seq\stc\cregex_match_pro(re := input_re; input := input_input; match := input_match; mflags := input_mflags)
+seq\stc\cregex_match_pro(input_re input_input input_match input_mflags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1896,11 +1898,11 @@ Source: [cregex.h:112](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `re` | `const cregex *` | Parameter of the source C declaration. |
-| `input` | `csview` | Parameter of the source C declaration. |
-| `match` | `csview [ ]` | Parameter of the source C declaration. |
+| `re` | `c.lmx_base_stc_readonly_cregex_ffa9f507e9` | — |
+| `input` | `c.csview` | — |
+| `match` | `c.lmx_base_stc_csview_a6facdaed8` | — |
 
 ```c
 STC_INLINE int cregex_match_sv ( const cregex * re , csview input , csview match [ ] )
@@ -1908,10 +1910,10 @@ STC_INLINE int cregex_match_sv ( const cregex * re , csview input , csview match
 
 **Native result:** `STC_INLINE int`.
 
-**Call shape:**
+**Call shape [`cregex_match_sv`](../seq.lm2#L5655):**
 
 ```lm2
-seq\stc\cregex_match_sv(re := input_re; input := input_input; match := input_match)
+seq\stc\cregex_match_sv(input_re input_input input_match)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1926,11 +1928,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `re` | `const cregex *` | Parameter of the source C declaration. |
-| `input` | `const char *` | Parameter of the source C declaration. |
-| `replace` | `const char *` | Parameter of the source C declaration. |
+| `re` | `c.lmx_base_stc_readonly_cregex_ffa9f507e9` | — |
+| `input` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `replace` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
 
 ```c
 STC_INLINE cstr cregex_replace ( const cregex * re , const char * input , const char * replace )
@@ -1940,10 +1942,10 @@ replace const char* input with replace using regular expression pattern
 
 **Native result:** `STC_INLINE cstr`.
 
-**Call shape:**
+**Call shape [`cregex_replace`](../seq.lm2#L5691):**
 
 ```lm2
-seq\stc\cregex_replace(re := input_re; input := input_input; replace := input_replace)
+seq\stc\cregex_replace(input_re input_input input_replace)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1956,11 +1958,11 @@ Source: [cregex.h:146](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pattern` | `const char *` | Parameter of the source C declaration. |
-| `input` | `const char *` | Parameter of the source C declaration. |
-| `replace` | `const char *` | Parameter of the source C declaration. |
+| `pattern` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `input` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `replace` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
 
 ```c
 STC_INLINE cstr cregex_replace_aio ( const char * pattern , const char * input , const char * replace )
@@ -1968,10 +1970,10 @@ STC_INLINE cstr cregex_replace_aio ( const char * pattern , const char * input ,
 
 **Native result:** `STC_INLINE cstr`.
 
-**Call shape:**
+**Call shape [`cregex_replace_aio`](../seq.lm2#L5054):**
 
 ```lm2
-seq\stc\cregex_replace_aio(pattern := input_pattern; input := input_input; replace := input_replace)
+seq\stc\cregex_replace_aio(input_pattern input_input input_replace)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1986,14 +1988,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pattern` | `const char *` | Parameter of the source C declaration. |
-| `input` | `csview` | Parameter of the source C declaration. |
-| `replace` | `const char *` | Parameter of the source C declaration. |
-| `count` | `int` | Parameter of the source C declaration. |
-| `transform` | `bool ( * ) ( int group , csview match , cstr * result )` | Parameter of the source C declaration. |
-| `crflags` | `int` | Parameter of the source C declaration. |
+| `pattern` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `input` | `c.csview` | — |
+| `replace` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `count` | `int` | — |
+| `transform` | `c.lmx_base_stc_bool_int_group_csview_match_cstr_result_7c7b81e2b9` | — |
+| `crflags` | `int` | — |
 
 ```c
 cstr cregex_replace_aio_pro ( const char * pattern , csview input , const char * replace , int count , bool ( * transform ) ( int group , csview match , cstr * result ) , int crflags )
@@ -2003,10 +2005,10 @@ replace + compile RE pattern, and extra arguments
 
 **Native result:** `cstr`.
 
-**Call shape:**
+**Call shape [`cregex_replace_aio_pro`](../seq.lm2#L5563):**
 
 ```lm2
-seq\stc\cregex_replace_aio_pro(pattern := input_pattern; input := input_input; replace := input_replace; count := input_count; transform := input_transform; crflags := input_crflags)
+seq\stc\cregex_replace_aio_pro(input_pattern input_input input_replace input_count input_transform input_crflags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2019,14 +2021,14 @@ Source: [cregex.h:153](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `re` | `const cregex *` | Parameter of the source C declaration. |
-| `input` | `csview` | Parameter of the source C declaration. |
-| `replace` | `const char *` | Parameter of the source C declaration. |
-| `count` | `int` | Parameter of the source C declaration. |
-| `transform` | `bool ( * ) ( int group , csview match , cstr * result )` | Parameter of the source C declaration. |
-| `rflags` | `int` | Parameter of the source C declaration. |
+| `re` | `c.lmx_base_stc_readonly_cregex_ffa9f507e9` | — |
+| `input` | `c.csview` | — |
+| `replace` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `count` | `int` | — |
+| `transform` | `c.lmx_base_stc_bool_int_group_csview_match_cstr_result_7c7b81e2b9` | — |
+| `rflags` | `int` | — |
 
 ```c
 cstr cregex_replace_pro ( const cregex * re , csview input , const char * replace , int count , bool ( * transform ) ( int group , csview match , cstr * result ) , int rflags )
@@ -2036,10 +2038,10 @@ replace csview input with replace using regular expression pattern
 
 **Native result:** `cstr`.
 
-**Call shape:**
+**Call shape [`cregex_replace_pro`](../seq.lm2#L5676):**
 
 ```lm2
-seq\stc\cregex_replace_pro(re := input_re; input := input_input; replace := input_replace; count := input_count; transform := input_transform; rflags := input_rflags)
+seq\stc\cregex_replace_pro(input_re input_input input_replace input_count input_transform input_rflags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2052,10 +2054,10 @@ Source: [cregex.h:142](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `csview_iter` | Parameter of the source C declaration. |
-| `u8pos` | `isize` | Parameter of the source C declaration. |
+| `it` | `c.csview_iter` | — |
+| `u8pos` | `c.isize` | — |
 
 ```c
 csview_iter csview_advance ( csview_iter it , isize u8pos )
@@ -2065,10 +2067,10 @@ csview is a non-zero-terminated string view.
 
 **Native result:** `csview_iter`.
 
-**Call shape:**
+**Call shape [`csview_advance`](../seq.lm2#L5528):**
 
 ```lm2
-seq\stc\csview_advance(it := input_it; u8pos := input_u8pos)
+seq\stc\csview_advance(input_it input_u8pos)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2081,9 +2083,9 @@ Source: [csview.h:23](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `const csview *` | Parameter of the source C declaration. |
+| `self` | `c.lmx_base_stc_readonly_csview_31848a0567` | — |
 
 ```c
 STC_INLINE csview_iter csview_begin ( const csview * self )
@@ -2093,10 +2095,10 @@ utf8 iterator
 
 **Native result:** `STC_INLINE csview_iter`.
 
-**Call shape:**
+**Call shape [`csview_begin`](../seq.lm2#L5113):**
 
 ```lm2
-seq\stc\csview_begin(self := input_self)
+seq\stc\csview_begin(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2109,9 +2111,9 @@ Source: [csview.h:108](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `csview *` | Parameter of the source C declaration. |
+| `self` | `@c.csview` | — |
 
 ```c
 STC_INLINE void csview_clear ( csview * self )
@@ -2119,10 +2121,10 @@ STC_INLINE void csview_clear ( csview * self )
 
 **Native result:** `STC_INLINE void`.
 
-**Call shape:**
+**Call shape [`csview_clear`](../seq.lm2#L6311):**
 
 ```lm2
-seq\stc\csview_clear(self := input_self)
+seq\stc\csview_clear(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2137,10 +2139,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `const csview *` | Parameter of the source C declaration. |
-| `y` | `const csview *` | Parameter of the source C declaration. |
+| `x` | `c.lmx_base_stc_readonly_csview_31848a0567` | — |
+| `y` | `c.lmx_base_stc_readonly_csview_31848a0567` | — |
 
 ```c
 STC_INLINE int csview_cmp ( const csview * x , const csview * y )
@@ -2150,10 +2152,10 @@ STC_INLINE int csview_cmp ( const csview * x , const csview * y )
 
 **Native result:** `STC_INLINE int`.
 
-**Call shape:**
+**Call shape [`csview_cmp`](../seq.lm2#L5156):**
 
 ```lm2
-seq\stc\csview_cmp(x := input_x; y := input_y)
+seq\stc\csview_cmp(input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2166,10 +2168,10 @@ Source: [csview.h:141](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | Parameter of the source C declaration. |
-| `str` | `const char *` | Parameter of the source C declaration. |
+| `sv` | `c.csview` | — |
+| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
 
 ```c
 STC_INLINE bool csview_contains ( csview sv , const char * str )
@@ -2177,10 +2179,10 @@ STC_INLINE bool csview_contains ( csview sv , const char * str )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape:**
+**Call shape [`csview_contains`](../seq.lm2#L5454):**
 
 ```lm2
-seq\stc\csview_contains(sv := input_sv; str := input_str)
+seq\stc\csview_contains(input_sv input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2195,9 +2197,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `const csview *` | Parameter of the source C declaration. |
+| `self` | `c.lmx_base_stc_readonly_csview_31848a0567` | — |
 
 ```c
 STC_INLINE csview_iter csview_end ( const csview * self )
@@ -2205,10 +2207,10 @@ STC_INLINE csview_iter csview_end ( const csview * self )
 
 **Native result:** `STC_INLINE csview_iter`.
 
-**Call shape:**
+**Call shape [`csview_end`](../seq.lm2#L5118):**
 
 ```lm2
-seq\stc\csview_end(self := input_self)
+seq\stc\csview_end(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2223,10 +2225,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | Parameter of the source C declaration. |
-| `str` | `const char *` | Parameter of the source C declaration. |
+| `sv` | `c.csview` | — |
+| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
 
 ```c
 STC_INLINE bool csview_ends_with ( csview sv , const char * str )
@@ -2234,10 +2236,10 @@ STC_INLINE bool csview_ends_with ( csview sv , const char * str )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape:**
+**Call shape [`csview_ends_with`](../seq.lm2#L5460):**
 
 ```lm2
-seq\stc\csview_ends_with(sv := input_sv; str := input_str)
+seq\stc\csview_ends_with(input_sv input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2252,10 +2254,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `const csview *` | Parameter of the source C declaration. |
-| `y` | `const csview *` | Parameter of the source C declaration. |
+| `x` | `c.lmx_base_stc_readonly_csview_31848a0567` | — |
+| `y` | `c.lmx_base_stc_readonly_csview_31848a0567` | — |
 
 ```c
 STC_INLINE bool csview_eq ( const csview * x , const csview * y )
@@ -2263,10 +2265,10 @@ STC_INLINE bool csview_eq ( const csview * x , const csview * y )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape:**
+**Call shape [`csview_eq`](../seq.lm2#L5138):**
 
 ```lm2
-seq\stc\csview_eq(x := input_x; y := input_y)
+seq\stc\csview_eq(input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2281,10 +2283,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | Parameter of the source C declaration. |
-| `str` | `const char *` | Parameter of the source C declaration. |
+| `sv` | `c.csview` | — |
+| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
 
 ```c
 STC_INLINE bool csview_equals ( csview sv , const char * str )
@@ -2292,10 +2294,10 @@ STC_INLINE bool csview_equals ( csview sv , const char * str )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape:**
+**Call shape [`csview_equals`](../seq.lm2#L5466):**
 
 ```lm2
-seq\stc\csview_equals(sv := input_sv; str := input_str)
+seq\stc\csview_equals(input_sv input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2310,10 +2312,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sv1` | `csview` | Parameter of the source C declaration. |
-| `sv2` | `csview` | Parameter of the source C declaration. |
+| `sv1` | `c.csview` | — |
+| `sv2` | `c.csview` | — |
 
 ```c
 STC_INLINE bool csview_equals_sv ( csview sv1 , csview sv2 )
@@ -2321,10 +2323,10 @@ STC_INLINE bool csview_equals_sv ( csview sv1 , csview sv2 )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape:**
+**Call shape [`csview_equals_sv`](../seq.lm2#L4949):**
 
 ```lm2
-seq\stc\csview_equals_sv(sv1 := input_sv1; sv2 := input_sv2)
+seq\stc\csview_equals_sv(input_sv1 input_sv2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2339,10 +2341,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | Parameter of the source C declaration. |
-| `str` | `const char *` | Parameter of the source C declaration. |
+| `sv` | `c.csview` | — |
+| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
 
 ```c
 STC_INLINE isize csview_find ( csview sv , const char * str )
@@ -2350,10 +2352,10 @@ STC_INLINE isize csview_find ( csview sv , const char * str )
 
 **Native result:** `STC_INLINE isize`.
 
-**Call shape:**
+**Call shape [`csview_find`](../seq.lm2#L5501):**
 
 ```lm2
-seq\stc\csview_find(sv := input_sv; str := input_str)
+seq\stc\csview_find(input_sv input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2368,10 +2370,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | Parameter of the source C declaration. |
-| `search` | `csview` | Parameter of the source C declaration. |
+| `sv` | `c.csview` | — |
+| `search` | `c.csview` | — |
 
 ```c
 STC_INLINE isize csview_find_sv ( csview sv , csview search )
@@ -2379,10 +2381,10 @@ STC_INLINE isize csview_find_sv ( csview sv , csview search )
 
 **Native result:** `STC_INLINE isize`.
 
-**Call shape:**
+**Call shape [`csview_find_sv`](../seq.lm2#L4967):**
 
 ```lm2
-seq\stc\csview_find_sv(sv := input_sv; search := input_search)
+seq\stc\csview_find_sv(input_sv input_search)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2397,9 +2399,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const char *` | Parameter of the source C declaration. |
+| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
 
 ```c
 STC_INLINE csview csview_from ( const char * str )
@@ -2407,10 +2409,10 @@ STC_INLINE csview csview_from ( const char * str )
 
 **Native result:** `STC_INLINE csview`.
 
-**Call shape:**
+**Call shape [`csview_from`](../seq.lm2#L5072):**
 
 ```lm2
-seq\stc\csview_from(str := input_str)
+seq\stc\csview_from(input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2425,9 +2427,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `const csview *` | Parameter of the source C declaration. |
+| `self` | `c.lmx_base_stc_readonly_csview_31848a0567` | — |
 
 ```c
 STC_INLINE size_t csview_hash ( const csview * self )
@@ -2435,10 +2437,10 @@ STC_INLINE size_t csview_hash ( const csview * self )
 
 **Native result:** `STC_INLINE size_t`.
 
-**Call shape:**
+**Call shape [`csview_hash`](../seq.lm2#L5127):**
 
 ```lm2
-seq\stc\csview_hash(self := input_self)
+seq\stc\csview_hash(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2453,10 +2455,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `const csview *` | Parameter of the source C declaration. |
-| `y` | `const csview *` | Parameter of the source C declaration. |
+| `x` | `c.lmx_base_stc_readonly_csview_31848a0567` | — |
+| `y` | `c.lmx_base_stc_readonly_csview_31848a0567` | — |
 
 ```c
 STC_INLINE int csview_icmp ( const csview * x , const csview * y )
@@ -2464,10 +2466,10 @@ STC_INLINE int csview_icmp ( const csview * x , const csview * y )
 
 **Native result:** `STC_INLINE int`.
 
-**Call shape:**
+**Call shape [`csview_icmp`](../seq.lm2#L5162):**
 
 ```lm2
-seq\stc\csview_icmp(x := input_x; y := input_y)
+seq\stc\csview_icmp(input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2482,10 +2484,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | Parameter of the source C declaration. |
-| `str` | `const char *` | Parameter of the source C declaration. |
+| `sv` | `c.csview` | — |
+| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
 
 ```c
 STC_INLINE bool csview_iends_with ( csview sv , const char * str )
@@ -2493,10 +2495,10 @@ STC_INLINE bool csview_iends_with ( csview sv , const char * str )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape:**
+**Call shape [`csview_iends_with`](../seq.lm2#L5472):**
 
 ```lm2
-seq\stc\csview_iends_with(sv := input_sv; str := input_str)
+seq\stc\csview_iends_with(input_sv input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2511,10 +2513,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `const csview *` | Parameter of the source C declaration. |
-| `y` | `const csview *` | Parameter of the source C declaration. |
+| `x` | `c.lmx_base_stc_readonly_csview_31848a0567` | — |
+| `y` | `c.lmx_base_stc_readonly_csview_31848a0567` | — |
 
 ```c
 STC_INLINE bool csview_ieq ( const csview * x , const csview * y )
@@ -2522,10 +2524,10 @@ STC_INLINE bool csview_ieq ( const csview * x , const csview * y )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape:**
+**Call shape [`csview_ieq`](../seq.lm2#L5144):**
 
 ```lm2
-seq\stc\csview_ieq(x := input_x; y := input_y)
+seq\stc\csview_ieq(input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2540,10 +2542,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | Parameter of the source C declaration. |
-| `str` | `const char *` | Parameter of the source C declaration. |
+| `sv` | `c.csview` | — |
+| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
 
 ```c
 STC_INLINE bool csview_iequals ( csview sv , const char * str )
@@ -2551,10 +2553,10 @@ STC_INLINE bool csview_iequals ( csview sv , const char * str )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape:**
+**Call shape [`csview_iequals`](../seq.lm2#L5478):**
 
 ```lm2
-seq\stc\csview_iequals(sv := input_sv; str := input_str)
+seq\stc\csview_iequals(input_sv input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2569,10 +2571,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sv1` | `csview` | Parameter of the source C declaration. |
-| `sv2` | `csview` | Parameter of the source C declaration. |
+| `sv1` | `c.csview` | — |
+| `sv2` | `c.csview` | — |
 
 ```c
 STC_INLINE bool csview_iequals_sv ( csview sv1 , csview sv2 )
@@ -2582,10 +2584,10 @@ STC_INLINE bool csview_iequals_sv ( csview sv1 , csview sv2 )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape:**
+**Call shape [`csview_iequals_sv`](../seq.lm2#L4956):**
 
 ```lm2
-seq\stc\csview_iequals_sv(sv1 := input_sv1; sv2 := input_sv2)
+seq\stc\csview_iequals_sv(input_sv1 input_sv2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2598,9 +2600,9 @@ Source: [csview.h:152](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | Parameter of the source C declaration. |
+| `sv` | `c.csview` | — |
 
 ```c
 STC_INLINE bool csview_is_empty ( csview sv )
@@ -2608,10 +2610,10 @@ STC_INLINE bool csview_is_empty ( csview sv )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape:**
+**Call shape [`csview_is_empty`](../seq.lm2#L4976):**
 
 ```lm2
-seq\stc\csview_is_empty(sv := input_sv)
+seq\stc\csview_is_empty(input_sv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2626,10 +2628,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | Parameter of the source C declaration. |
-| `str` | `const char *` | Parameter of the source C declaration. |
+| `sv` | `c.csview` | — |
+| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
 
 ```c
 STC_INLINE bool csview_istarts_with ( csview sv , const char * str )
@@ -2637,10 +2639,10 @@ STC_INLINE bool csview_istarts_with ( csview sv , const char * str )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape:**
+**Call shape [`csview_istarts_with`](../seq.lm2#L5484):**
 
 ```lm2
-seq\stc\csview_istarts_with(sv := input_sv; str := input_str)
+seq\stc\csview_istarts_with(input_sv input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2655,9 +2657,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `csview_iter *` | Parameter of the source C declaration. |
+| `it` | `@c.csview_iter` | — |
 
 ```c
 STC_INLINE void csview_next ( csview_iter * it )
@@ -2665,10 +2667,10 @@ STC_INLINE void csview_next ( csview_iter * it )
 
 **Native result:** `STC_INLINE void`.
 
-**Call shape:**
+**Call shape [`csview_next`](../seq.lm2#L6320):**
 
 ```lm2
-seq\stc\csview_next(it := input_it)
+seq\stc\csview_next(input_it)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2683,9 +2685,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | Parameter of the source C declaration. |
+| `sv` | `c.csview` | — |
 
 ```c
 STC_INLINE isize csview_size ( csview sv )
@@ -2693,10 +2695,10 @@ STC_INLINE isize csview_size ( csview sv )
 
 **Native result:** `STC_INLINE isize`.
 
-**Call shape:**
+**Call shape [`csview_size`](../seq.lm2#L4990):**
 
 ```lm2
-seq\stc\csview_size(sv := input_sv)
+seq\stc\csview_size(input_sv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2711,11 +2713,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | Parameter of the source C declaration. |
-| `p1` | `isize` | Parameter of the source C declaration. |
-| `p2` | `isize` | Parameter of the source C declaration. |
+| `sv` | `c.csview` | — |
+| `p1` | `c.isize` | — |
+| `p2` | `c.isize` | — |
 
 ```c
 STC_INLINE csview csview_slice ( csview sv , isize p1 , isize p2 )
@@ -2723,10 +2725,10 @@ STC_INLINE csview csview_slice ( csview sv , isize p1 , isize p2 )
 
 **Native result:** `STC_INLINE csview`.
 
-**Call shape:**
+**Call shape [`csview_slice`](../seq.lm2#L5403):**
 
 ```lm2
-seq\stc\csview_slice(sv := input_sv; p1 := input_p1; p2 := input_p2)
+seq\stc\csview_slice(input_sv input_p1 input_p2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2741,10 +2743,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | Parameter of the source C declaration. |
-| `str` | `const char *` | Parameter of the source C declaration. |
+| `sv` | `c.csview` | — |
+| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
 
 ```c
 STC_INLINE bool csview_starts_with ( csview sv , const char * str )
@@ -2752,10 +2754,10 @@ STC_INLINE bool csview_starts_with ( csview sv , const char * str )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape:**
+**Call shape [`csview_starts_with`](../seq.lm2#L5490):**
 
 ```lm2
-seq\stc\csview_starts_with(sv := input_sv; str := input_str)
+seq\stc\csview_starts_with(input_sv input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2770,11 +2772,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | Parameter of the source C declaration. |
-| `pos` | `isize` | Parameter of the source C declaration. |
-| `len` | `isize` | Parameter of the source C declaration. |
+| `sv` | `c.csview` | — |
+| `pos` | `c.isize` | — |
+| `len` | `c.isize` | — |
 
 ```c
 STC_INLINE csview csview_subview ( csview sv , isize pos , isize len )
@@ -2782,10 +2784,10 @@ STC_INLINE csview csview_subview ( csview sv , isize pos , isize len )
 
 **Native result:** `STC_INLINE csview`.
 
-**Call shape:**
+**Call shape [`csview_subview`](../seq.lm2#L5416):**
 
 ```lm2
-seq\stc\csview_subview(sv := input_sv; pos := input_pos; len := input_len)
+seq\stc\csview_subview(input_sv input_pos input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2800,11 +2802,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | Parameter of the source C declaration. |
-| `pos` | `isize` | Parameter of the source C declaration. |
-| `n` | `isize` | Parameter of the source C declaration. |
+| `sv` | `c.csview` | — |
+| `pos` | `c.isize` | — |
+| `n` | `c.isize` | — |
 
 ```c
 csview csview_subview_pro ( csview sv , isize pos , isize n )
@@ -2812,10 +2814,10 @@ csview csview_subview_pro ( csview sv , isize pos , isize n )
 
 **Native result:** `csview`.
 
-**Call shape:**
+**Call shape [`csview_subview_pro`](../seq.lm2#L5429):**
 
 ```lm2
-seq\stc\csview_subview_pro(sv := input_sv; pos := input_pos; n := input_n)
+seq\stc\csview_subview_pro(input_sv input_pos input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2830,10 +2832,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | Parameter of the source C declaration. |
-| `len` | `isize` | Parameter of the source C declaration. |
+| `sv` | `c.csview` | — |
+| `len` | `c.isize` | — |
 
 ```c
 STC_INLINE csview csview_tail ( csview sv , isize len )
@@ -2841,10 +2843,10 @@ STC_INLINE csview csview_tail ( csview sv , isize len )
 
 **Native result:** `STC_INLINE csview`.
 
-**Call shape:**
+**Call shape [`csview_tail`](../seq.lm2#L5367):**
 
 ```lm2
-seq\stc\csview_tail(sv := input_sv; len := input_len)
+seq\stc\csview_tail(input_sv input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2859,11 +2861,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | Parameter of the source C declaration. |
-| `sep` | `const char *` | Parameter of the source C declaration. |
-| `pos` | `isize *` | Parameter of the source C declaration. |
+| `sv` | `c.csview` | — |
+| `sep` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `pos` | `@c.isize` | — |
 
 ```c
 csview csview_token ( csview sv , const char * sep , isize * pos )
@@ -2871,10 +2873,10 @@ csview csview_token ( csview sv , const char * sep , isize * pos )
 
 **Native result:** `csview`.
 
-**Call shape:**
+**Call shape [`csview_token`](../seq.lm2#L5515):**
 
 ```lm2
-seq\stc\csview_token(sv := input_sv; sep := input_sep; pos := input_pos)
+seq\stc\csview_token(input_sv input_sep input_pos)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2889,9 +2891,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | Parameter of the source C declaration. |
+| `sv` | `c.csview` | — |
 
 ```c
 STC_INLINE csview csview_trim ( csview sv )
@@ -2899,10 +2901,10 @@ STC_INLINE csview csview_trim ( csview sv )
 
 **Native result:** `STC_INLINE csview`.
 
-**Call shape:**
+**Call shape [`csview_trim`](../seq.lm2#L4928):**
 
 ```lm2
-seq\stc\csview_trim(sv := input_sv)
+seq\stc\csview_trim(input_sv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2917,9 +2919,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | Parameter of the source C declaration. |
+| `sv` | `c.csview` | — |
 
 ```c
 STC_INLINE csview csview_trim_end ( csview sv )
@@ -2927,10 +2929,10 @@ STC_INLINE csview csview_trim_end ( csview sv )
 
 **Native result:** `STC_INLINE csview`.
 
-**Call shape:**
+**Call shape [`csview_trim_end`](../seq.lm2#L4933):**
 
 ```lm2
-seq\stc\csview_trim_end(sv := input_sv)
+seq\stc\csview_trim_end(input_sv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2945,9 +2947,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | Parameter of the source C declaration. |
+| `sv` | `c.csview` | — |
 
 ```c
 STC_INLINE csview csview_trim_start ( csview sv )
@@ -2955,10 +2957,10 @@ STC_INLINE csview csview_trim_start ( csview sv )
 
 **Native result:** `STC_INLINE csview`.
 
-**Call shape:**
+**Call shape [`csview_trim_start`](../seq.lm2#L4938):**
 
 ```lm2
-seq\stc\csview_trim_start(sv := input_sv)
+seq\stc\csview_trim_start(input_sv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2973,10 +2975,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | Parameter of the source C declaration. |
-| `u8pos` | `isize` | Parameter of the source C declaration. |
+| `sv` | `c.csview` | — |
+| `u8pos` | `c.isize` | — |
 
 ```c
 csview_iter csview_u8_at ( csview sv , isize u8pos )
@@ -2984,10 +2986,10 @@ csview_iter csview_u8_at ( csview sv , isize u8pos )
 
 **Native result:** `csview_iter`.
 
-**Call shape:**
+**Call shape [`csview_u8_at`](../seq.lm2#L5389):**
 
 ```lm2
-seq\stc\csview_u8_at(sv := input_sv; u8pos := input_u8pos)
+seq\stc\csview_u8_at(input_sv input_u8pos)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3002,11 +3004,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const char *` | Parameter of the source C declaration. |
-| `u8pos` | `isize` | Parameter of the source C declaration. |
-| `u8len` | `isize` | Parameter of the source C declaration. |
+| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `u8pos` | `c.isize` | — |
+| `u8len` | `c.isize` | — |
 
 ```c
 STC_INLINE csview csview_u8_from ( const char * str , isize u8pos , isize u8len )
@@ -3016,10 +3018,10 @@ utf8
 
 **Native result:** `STC_INLINE csview`.
 
-**Call shape:**
+**Call shape [`csview_u8_from`](../seq.lm2#L5590):**
 
 ```lm2
-seq\stc\csview_u8_from(str := input_str; u8pos := input_u8pos; u8len := input_u8len)
+seq\stc\csview_u8_from(input_str input_u8pos input_u8len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3032,9 +3034,9 @@ Source: [csview.h:123](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | Parameter of the source C declaration. |
+| `sv` | `c.csview` | — |
 
 ```c
 STC_INLINE isize csview_u8_size ( csview sv )
@@ -3042,10 +3044,10 @@ STC_INLINE isize csview_u8_size ( csview sv )
 
 **Native result:** `STC_INLINE isize`.
 
-**Call shape:**
+**Call shape [`csview_u8_size`](../seq.lm2#L4995):**
 
 ```lm2
-seq\stc\csview_u8_size(sv := input_sv)
+seq\stc\csview_u8_size(input_sv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3060,11 +3062,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | Parameter of the source C declaration. |
-| `u8pos` | `isize` | Parameter of the source C declaration. |
-| `u8len` | `isize` | Parameter of the source C declaration. |
+| `sv` | `c.csview` | — |
+| `u8pos` | `c.isize` | — |
+| `u8len` | `c.isize` | — |
 
 ```c
 csview csview_u8_subview ( csview sv , isize u8pos , isize u8len )
@@ -3072,10 +3074,10 @@ csview csview_u8_subview ( csview sv , isize u8pos , isize u8len )
 
 **Native result:** `csview`.
 
-**Call shape:**
+**Call shape [`csview_u8_subview`](../seq.lm2#L5442):**
 
 ```lm2
-seq\stc\csview_u8_subview(sv := input_sv; u8pos := input_u8pos; u8len := input_u8len)
+seq\stc\csview_u8_subview(input_sv input_u8pos input_u8len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3090,10 +3092,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | Parameter of the source C declaration. |
-| `u8len` | `isize` | Parameter of the source C declaration. |
+| `sv` | `c.csview` | — |
+| `u8len` | `c.isize` | — |
 
 ```c
 csview csview_u8_tail ( csview sv , isize u8len )
@@ -3101,10 +3103,10 @@ csview csview_u8_tail ( csview sv , isize u8len )
 
 **Native result:** `csview`.
 
-**Call shape:**
+**Call shape [`csview_u8_tail`](../seq.lm2#L5378):**
 
 ```lm2
-seq\stc\csview_u8_tail(sv := input_sv; u8len := input_u8len)
+seq\stc\csview_u8_tail(input_sv input_u8len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3119,9 +3121,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | Parameter of the source C declaration. |
+| `sv` | `c.csview` | — |
 
 ```c
 STC_INLINE bool csview_u8_valid ( csview sv )
@@ -3129,10 +3131,10 @@ STC_INLINE bool csview_u8_valid ( csview sv )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape:**
+**Call shape [`csview_u8_valid`](../seq.lm2#L4981):**
 
 ```lm2
-seq\stc\csview_u8_valid(sv := input_sv)
+seq\stc\csview_u8_valid(input_sv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3147,10 +3149,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const char *` | Parameter of the source C declaration. |
-| `n` | `isize` | Parameter of the source C declaration. |
+| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `n` | `c.isize` | — |
 
 ```c
 STC_INLINE csview csview_with_n ( const char * str , isize n )
@@ -3158,10 +3160,10 @@ STC_INLINE csview csview_with_n ( const char * str , isize n )
 
 **Native result:** `STC_INLINE csview`.
 
-**Call shape:**
+**Call shape [`csview_with_n`](../seq.lm2#L5575):**
 
 ```lm2
-seq\stc\csview_with_n(str := input_str; n := input_n)
+seq\stc\csview_with_n(input_str input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3176,10 +3178,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `zsview_iter` | Parameter of the source C declaration. |
-| `u8pos` | `isize` | Parameter of the source C declaration. |
+| `it` | `c.zsview_iter` | — |
+| `u8pos` | `c.isize` | — |
 
 ```c
 STC_INLINE zsview_iter zsview_advance ( zsview_iter it , isize u8pos )
@@ -3187,10 +3189,10 @@ STC_INLINE zsview_iter zsview_advance ( zsview_iter it , isize u8pos )
 
 **Native result:** `STC_INLINE zsview_iter`.
 
-**Call shape:**
+**Call shape [`zsview_advance`](../seq.lm2#L5940):**
 
 ```lm2
-seq\stc\zsview_advance(it := input_it; u8pos := input_u8pos)
+seq\stc\zsview_advance(input_it input_u8pos)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3205,9 +3207,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `const zsview *` | Parameter of the source C declaration. |
+| `self` | `c.lmx_base_stc_readonly_zsview_d799bee34d` | — |
 
 ```c
 STC_INLINE zsview_iter zsview_begin ( const zsview * self )
@@ -3217,10 +3219,10 @@ utf8 iterator
 
 **Native result:** `STC_INLINE zsview_iter`.
 
-**Call shape:**
+**Call shape [`zsview_begin`](../seq.lm2#L5173):**
 
 ```lm2
-seq\stc\zsview_begin(self := input_self)
+seq\stc\zsview_begin(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3233,9 +3235,9 @@ Source: [zsview.h:116](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `zsview *` | Parameter of the source C declaration. |
+| `self` | `@c.zsview` | — |
 
 ```c
 STC_INLINE void zsview_clear ( zsview * self )
@@ -3243,10 +3245,10 @@ STC_INLINE void zsview_clear ( zsview * self )
 
 **Native result:** `STC_INLINE void`.
 
-**Call shape:**
+**Call shape [`zsview_clear`](../seq.lm2#L6329):**
 
 ```lm2
-seq\stc\zsview_clear(self := input_self)
+seq\stc\zsview_clear(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3261,10 +3263,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `const zsview *` | Parameter of the source C declaration. |
-| `y` | `const zsview *` | Parameter of the source C declaration. |
+| `x` | `c.lmx_base_stc_readonly_zsview_d799bee34d` | — |
+| `y` | `c.lmx_base_stc_readonly_zsview_d799bee34d` | — |
 
 ```c
 STC_INLINE int zsview_cmp ( const zsview * x , const zsview * y )
@@ -3272,10 +3274,10 @@ STC_INLINE int zsview_cmp ( const zsview * x , const zsview * y )
 
 **Native result:** `STC_INLINE int`.
 
-**Call shape:**
+**Call shape [`zsview_cmp`](../seq.lm2#L5216):**
 
 ```lm2
-seq\stc\zsview_cmp(x := input_x; y := input_y)
+seq\stc\zsview_cmp(input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3290,10 +3292,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `zsview` | Parameter of the source C declaration. |
-| `str` | `const char *` | Parameter of the source C declaration. |
+| `zs` | `c.zsview` | — |
+| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
 
 ```c
 STC_INLINE bool zsview_contains ( zsview zs , const char * str )
@@ -3301,10 +3303,10 @@ STC_INLINE bool zsview_contains ( zsview zs , const char * str )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape:**
+**Call shape [`zsview_contains`](../seq.lm2#L5891):**
 
 ```lm2
-seq\stc\zsview_contains(zs := input_zs; str := input_str)
+seq\stc\zsview_contains(input_zs input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3319,9 +3321,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `const zsview *` | Parameter of the source C declaration. |
+| `self` | `c.lmx_base_stc_readonly_zsview_d799bee34d` | — |
 
 ```c
 STC_INLINE zsview_iter zsview_end ( const zsview * self )
@@ -3329,10 +3331,10 @@ STC_INLINE zsview_iter zsview_end ( const zsview * self )
 
 **Native result:** `STC_INLINE zsview_iter`.
 
-**Call shape:**
+**Call shape [`zsview_end`](../seq.lm2#L5178):**
 
 ```lm2
-seq\stc\zsview_end(self := input_self)
+seq\stc\zsview_end(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3347,10 +3349,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `zsview` | Parameter of the source C declaration. |
-| `str` | `const char *` | Parameter of the source C declaration. |
+| `zs` | `c.zsview` | — |
+| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
 
 ```c
 STC_INLINE bool zsview_ends_with ( zsview zs , const char * str )
@@ -3358,10 +3360,10 @@ STC_INLINE bool zsview_ends_with ( zsview zs , const char * str )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape:**
+**Call shape [`zsview_ends_with`](../seq.lm2#L5897):**
 
 ```lm2
-seq\stc\zsview_ends_with(zs := input_zs; str := input_str)
+seq\stc\zsview_ends_with(input_zs input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3376,10 +3378,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `const zsview *` | Parameter of the source C declaration. |
-| `y` | `const zsview *` | Parameter of the source C declaration. |
+| `x` | `c.lmx_base_stc_readonly_zsview_d799bee34d` | — |
+| `y` | `c.lmx_base_stc_readonly_zsview_d799bee34d` | — |
 
 ```c
 STC_INLINE bool zsview_eq ( const zsview * x , const zsview * y )
@@ -3387,10 +3389,10 @@ STC_INLINE bool zsview_eq ( const zsview * x , const zsview * y )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape:**
+**Call shape [`zsview_eq`](../seq.lm2#L5199):**
 
 ```lm2
-seq\stc\zsview_eq(x := input_x; y := input_y)
+seq\stc\zsview_eq(input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3405,10 +3407,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `zsview` | Parameter of the source C declaration. |
-| `str` | `const char *` | Parameter of the source C declaration. |
+| `zs` | `c.zsview` | — |
+| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
 
 ```c
 STC_INLINE bool zsview_equals ( zsview zs , const char * str )
@@ -3416,10 +3418,10 @@ STC_INLINE bool zsview_equals ( zsview zs , const char * str )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape:**
+**Call shape [`zsview_equals`](../seq.lm2#L5903):**
 
 ```lm2
-seq\stc\zsview_equals(zs := input_zs; str := input_str)
+seq\stc\zsview_equals(input_zs input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3434,10 +3436,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `zsview` | Parameter of the source C declaration. |
-| `search` | `const char *` | Parameter of the source C declaration. |
+| `zs` | `c.zsview` | — |
+| `search` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
 
 ```c
 STC_INLINE isize zsview_find ( zsview zs , const char * search )
@@ -3445,10 +3447,10 @@ STC_INLINE isize zsview_find ( zsview zs , const char * search )
 
 **Native result:** `STC_INLINE isize`.
 
-**Call shape:**
+**Call shape [`zsview_find`](../seq.lm2#L5880):**
 
 ```lm2
-seq\stc\zsview_find(zs := input_zs; search := input_search)
+seq\stc\zsview_find(input_zs input_search)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3463,9 +3465,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const char *` | Parameter of the source C declaration. |
+| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
 
 ```c
 STC_INLINE zsview zsview_from ( const char * str )
@@ -3475,10 +3477,10 @@ zsview is a zero-terminated string view.
 
 **Native result:** `STC_INLINE zsview`.
 
-**Call shape:**
+**Call shape [`zsview_from`](../seq.lm2#L5082):**
 
 ```lm2
-seq\stc\zsview_from(str := input_str)
+seq\stc\zsview_from(input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3491,10 +3493,10 @@ Source: [zsview.h:24](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `zsview` | Parameter of the source C declaration. |
-| `pos` | `isize` | Parameter of the source C declaration. |
+| `zs` | `c.zsview` | — |
+| `pos` | `c.isize` | — |
 
 ```c
 STC_INLINE zsview zsview_from_pos ( zsview zs , isize pos )
@@ -3502,10 +3504,10 @@ STC_INLINE zsview zsview_from_pos ( zsview zs , isize pos )
 
 **Native result:** `STC_INLINE zsview`.
 
-**Call shape:**
+**Call shape [`zsview_from_pos`](../seq.lm2#L5807):**
 
 ```lm2
-seq\stc\zsview_from_pos(zs := input_zs; pos := input_pos)
+seq\stc\zsview_from_pos(input_zs input_pos)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3520,9 +3522,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `const zsview *` | Parameter of the source C declaration. |
+| `self` | `c.lmx_base_stc_readonly_zsview_d799bee34d` | — |
 
 ```c
 STC_INLINE size_t zsview_hash ( const zsview * self )
@@ -3532,10 +3534,10 @@ STC_INLINE size_t zsview_hash ( const zsview * self )
 
 **Native result:** `STC_INLINE size_t`.
 
-**Call shape:**
+**Call shape [`zsview_hash`](../seq.lm2#L5188):**
 
 ```lm2
-seq\stc\zsview_hash(self := input_self)
+seq\stc\zsview_hash(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3548,10 +3550,10 @@ Source: [zsview.h:139](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `const zsview *` | Parameter of the source C declaration. |
-| `y` | `const zsview *` | Parameter of the source C declaration. |
+| `x` | `c.lmx_base_stc_readonly_zsview_d799bee34d` | — |
+| `y` | `c.lmx_base_stc_readonly_zsview_d799bee34d` | — |
 
 ```c
 STC_INLINE int zsview_icmp ( const zsview * x , const zsview * y )
@@ -3559,10 +3561,10 @@ STC_INLINE int zsview_icmp ( const zsview * x , const zsview * y )
 
 **Native result:** `STC_INLINE int`.
 
-**Call shape:**
+**Call shape [`zsview_icmp`](../seq.lm2#L5222):**
 
 ```lm2
-seq\stc\zsview_icmp(x := input_x; y := input_y)
+seq\stc\zsview_icmp(input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3577,10 +3579,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `zsview` | Parameter of the source C declaration. |
-| `str` | `const char *` | Parameter of the source C declaration. |
+| `zs` | `c.zsview` | — |
+| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
 
 ```c
 STC_INLINE bool zsview_iends_with ( zsview zs , const char * str )
@@ -3588,10 +3590,10 @@ STC_INLINE bool zsview_iends_with ( zsview zs , const char * str )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape:**
+**Call shape [`zsview_iends_with`](../seq.lm2#L5909):**
 
 ```lm2
-seq\stc\zsview_iends_with(zs := input_zs; str := input_str)
+seq\stc\zsview_iends_with(input_zs input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3606,10 +3608,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `const zsview *` | Parameter of the source C declaration. |
-| `y` | `const zsview *` | Parameter of the source C declaration. |
+| `x` | `c.lmx_base_stc_readonly_zsview_d799bee34d` | — |
+| `y` | `c.lmx_base_stc_readonly_zsview_d799bee34d` | — |
 
 ```c
 STC_INLINE bool zsview_ieq ( const zsview * x , const zsview * y )
@@ -3617,10 +3619,10 @@ STC_INLINE bool zsview_ieq ( const zsview * x , const zsview * y )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape:**
+**Call shape [`zsview_ieq`](../seq.lm2#L5205):**
 
 ```lm2
-seq\stc\zsview_ieq(x := input_x; y := input_y)
+seq\stc\zsview_ieq(input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3635,10 +3637,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `zsview` | Parameter of the source C declaration. |
-| `str` | `const char *` | Parameter of the source C declaration. |
+| `zs` | `c.zsview` | — |
+| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
 
 ```c
 STC_INLINE bool zsview_iequals ( zsview zs , const char * str )
@@ -3648,10 +3650,10 @@ STC_INLINE bool zsview_iequals ( zsview zs , const char * str )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape:**
+**Call shape [`zsview_iequals`](../seq.lm2#L5916):**
 
 ```lm2
-seq\stc\zsview_iequals(zs := input_zs; str := input_str)
+seq\stc\zsview_iequals(input_zs input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3664,9 +3666,9 @@ Source: [zsview.h:156](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `zsview` | Parameter of the source C declaration. |
+| `zs` | `c.zsview` | — |
 
 ```c
 STC_INLINE bool zsview_is_empty ( zsview zs )
@@ -3674,10 +3676,10 @@ STC_INLINE bool zsview_is_empty ( zsview zs )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape:**
+**Call shape [`zsview_is_empty`](../seq.lm2#L5309):**
 
 ```lm2
-seq\stc\zsview_is_empty(zs := input_zs)
+seq\stc\zsview_is_empty(input_zs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3692,10 +3694,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `zsview` | Parameter of the source C declaration. |
-| `str` | `const char *` | Parameter of the source C declaration. |
+| `zs` | `c.zsview` | — |
+| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
 
 ```c
 STC_INLINE bool zsview_istarts_with ( zsview zs , const char * str )
@@ -3703,10 +3705,10 @@ STC_INLINE bool zsview_istarts_with ( zsview zs , const char * str )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape:**
+**Call shape [`zsview_istarts_with`](../seq.lm2#L5922):**
 
 ```lm2
-seq\stc\zsview_istarts_with(zs := input_zs; str := input_str)
+seq\stc\zsview_istarts_with(input_zs input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3721,9 +3723,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `zsview_iter *` | Parameter of the source C declaration. |
+| `it` | `@c.zsview_iter` | — |
 
 ```c
 STC_INLINE void zsview_next ( zsview_iter * it )
@@ -3731,10 +3733,10 @@ STC_INLINE void zsview_next ( zsview_iter * it )
 
 **Native result:** `STC_INLINE void`.
 
-**Call shape:**
+**Call shape [`zsview_next`](../seq.lm2#L6338):**
 
 ```lm2
-seq\stc\zsview_next(it := input_it)
+seq\stc\zsview_next(input_it)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3749,9 +3751,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `zsview` | Parameter of the source C declaration. |
+| `zs` | `c.zsview` | — |
 
 ```c
 STC_INLINE isize zsview_size ( zsview zs )
@@ -3759,10 +3761,10 @@ STC_INLINE isize zsview_size ( zsview zs )
 
 **Native result:** `STC_INLINE isize`.
 
-**Call shape:**
+**Call shape [`zsview_size`](../seq.lm2#L5332):**
 
 ```lm2
-seq\stc\zsview_size(zs := input_zs)
+seq\stc\zsview_size(input_zs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3777,10 +3779,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `zsview` | Parameter of the source C declaration. |
-| `str` | `const char *` | Parameter of the source C declaration. |
+| `zs` | `c.zsview` | — |
+| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
 
 ```c
 STC_INLINE bool zsview_starts_with ( zsview zs , const char * str )
@@ -3788,10 +3790,10 @@ STC_INLINE bool zsview_starts_with ( zsview zs , const char * str )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape:**
+**Call shape [`zsview_starts_with`](../seq.lm2#L5928):**
 
 ```lm2
-seq\stc\zsview_starts_with(zs := input_zs; str := input_str)
+seq\stc\zsview_starts_with(input_zs input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3806,11 +3808,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `zsview` | Parameter of the source C declaration. |
-| `pos` | `isize` | Parameter of the source C declaration. |
-| `len` | `isize` | Parameter of the source C declaration. |
+| `zs` | `c.zsview` | — |
+| `pos` | `c.isize` | — |
+| `len` | `c.isize` | — |
 
 ```c
 STC_INLINE csview zsview_subview ( zsview zs , isize pos , isize len )
@@ -3818,10 +3820,10 @@ STC_INLINE csview zsview_subview ( zsview zs , isize pos , isize len )
 
 **Native result:** `STC_INLINE csview`.
 
-**Call shape:**
+**Call shape [`zsview_subview`](../seq.lm2#L5855):**
 
 ```lm2
-seq\stc\zsview_subview(zs := input_zs; pos := input_pos; len := input_len)
+seq\stc\zsview_subview(input_zs input_pos input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3836,9 +3838,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `zsview` | Parameter of the source C declaration. |
+| `zs` | `c.zsview` | — |
 
 ```c
 STC_INLINE csview zsview_sv ( zsview zs )
@@ -3846,10 +3848,10 @@ STC_INLINE csview zsview_sv ( zsview zs )
 
 **Native result:** `STC_INLINE csview`.
 
-**Call shape:**
+**Call shape [`zsview_sv`](../seq.lm2#L5323):**
 
 ```lm2
-seq\stc\zsview_sv(zs := input_zs)
+seq\stc\zsview_sv(input_zs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3864,10 +3866,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `zsview` | Parameter of the source C declaration. |
-| `len` | `isize` | Parameter of the source C declaration. |
+| `zs` | `c.zsview` | — |
+| `len` | `c.isize` | — |
 
 ```c
 STC_INLINE zsview zsview_tail ( zsview zs , isize len )
@@ -3875,10 +3877,10 @@ STC_INLINE zsview zsview_tail ( zsview zs , isize len )
 
 **Native result:** `STC_INLINE zsview`.
 
-**Call shape:**
+**Call shape [`zsview_tail`](../seq.lm2#L5796):**
 
 ```lm2
-seq\stc\zsview_tail(zs := input_zs; len := input_len)
+seq\stc\zsview_tail(input_zs input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3893,10 +3895,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `zsview` | Parameter of the source C declaration. |
-| `u8pos` | `isize` | Parameter of the source C declaration. |
+| `zs` | `c.zsview` | — |
+| `u8pos` | `c.isize` | — |
 
 ```c
 STC_INLINE zsview_iter zsview_u8_at ( zsview zs , isize u8pos )
@@ -3904,10 +3906,10 @@ STC_INLINE zsview_iter zsview_u8_at ( zsview zs , isize u8pos )
 
 **Native result:** `STC_INLINE zsview_iter`.
 
-**Call shape:**
+**Call shape [`zsview_u8_at`](../seq.lm2#L5841):**
 
 ```lm2
-seq\stc\zsview_u8_at(zs := input_zs; u8pos := input_u8pos)
+seq\stc\zsview_u8_at(input_zs input_u8pos)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3922,10 +3924,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `zsview` | Parameter of the source C declaration. |
-| `u8pos` | `isize` | Parameter of the source C declaration. |
+| `zs` | `c.zsview` | — |
+| `u8pos` | `c.isize` | — |
 
 ```c
 STC_INLINE zsview zsview_u8_from_pos ( zsview zs , isize u8pos )
@@ -3935,10 +3937,10 @@ utf8
 
 **Native result:** `STC_INLINE zsview`.
 
-**Call shape:**
+**Call shape [`zsview_u8_from_pos`](../seq.lm2#L5830):**
 
 ```lm2
-seq\stc\zsview_u8_from_pos(zs := input_zs; u8pos := input_u8pos)
+seq\stc\zsview_u8_from_pos(input_zs input_u8pos)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3951,9 +3953,9 @@ Source: [zsview.h:87](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `zsview` | Parameter of the source C declaration. |
+| `zs` | `c.zsview` | — |
 
 ```c
 STC_INLINE isize zsview_u8_size ( zsview zs )
@@ -3961,10 +3963,10 @@ STC_INLINE isize zsview_u8_size ( zsview zs )
 
 **Native result:** `STC_INLINE isize`.
 
-**Call shape:**
+**Call shape [`zsview_u8_size`](../seq.lm2#L5337):**
 
 ```lm2
-seq\stc\zsview_u8_size(zs := input_zs)
+seq\stc\zsview_u8_size(input_zs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3979,11 +3981,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `zsview` | Parameter of the source C declaration. |
-| `u8pos` | `isize` | Parameter of the source C declaration. |
-| `u8len` | `isize` | Parameter of the source C declaration. |
+| `zs` | `c.zsview` | — |
+| `u8pos` | `c.isize` | — |
+| `u8len` | `c.isize` | — |
 
 ```c
 STC_INLINE csview zsview_u8_subview ( zsview zs , isize u8pos , isize u8len )
@@ -3991,10 +3993,10 @@ STC_INLINE csview zsview_u8_subview ( zsview zs , isize u8pos , isize u8len )
 
 **Native result:** `STC_INLINE csview`.
 
-**Call shape:**
+**Call shape [`zsview_u8_subview`](../seq.lm2#L5868):**
 
 ```lm2
-seq\stc\zsview_u8_subview(zs := input_zs; u8pos := input_u8pos; u8len := input_u8len)
+seq\stc\zsview_u8_subview(input_zs input_u8pos input_u8len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4009,10 +4011,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `zsview` | Parameter of the source C declaration. |
-| `u8len` | `isize` | Parameter of the source C declaration. |
+| `zs` | `c.zsview` | — |
+| `u8len` | `c.isize` | — |
 
 ```c
 STC_INLINE zsview zsview_u8_tail ( zsview zs , isize u8len )
@@ -4020,10 +4022,10 @@ STC_INLINE zsview zsview_u8_tail ( zsview zs , isize u8len )
 
 **Native result:** `STC_INLINE zsview`.
 
-**Call shape:**
+**Call shape [`zsview_u8_tail`](../seq.lm2#L5818):**
 
 ```lm2
-seq\stc\zsview_u8_tail(zs := input_zs; u8len := input_u8len)
+seq\stc\zsview_u8_tail(input_zs input_u8len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4038,9 +4040,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `zsview` | Parameter of the source C declaration. |
+| `zs` | `c.zsview` | — |
 
 ```c
 STC_INLINE bool zsview_u8_valid ( zsview zs )
@@ -4048,10 +4050,10 @@ STC_INLINE bool zsview_u8_valid ( zsview zs )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape:**
+**Call shape [`zsview_u8_valid`](../seq.lm2#L5314):**
 
 ```lm2
-seq\stc\zsview_u8_valid(zs := input_zs)
+seq\stc\zsview_u8_valid(input_zs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

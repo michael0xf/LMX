@@ -4,14 +4,16 @@ Pinned source version: `v2.4`. License: MIT OR Unlicense.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_a98b7ab22c3a203c"></a>
 ## `msf_gif_begin`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `MsfGifState *` | Parameter of the source C declaration. |
+| `handle` | `@c.MsfGifState` | — |
 | `width` | `int` | Image width in pixels. |
 | `height` | `int` | Image height in pixels. |
 
@@ -21,10 +23,10 @@ int msf_gif_begin ( MsfGifState * handle , int width , int height )
 
 **Result:** Non-zero on success, 0 on error.
 
-**Call shape:**
+**Call shape [`msf_gif_begin`](../image.lm2#L64647):**
 
 ```lm2
-image\msf_gif\msf_gif_begin(handle := input_handle; width := input_width; height := input_height)
+image\msf_gif\msf_gif_begin(input_handle input_width input_height)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -37,13 +39,13 @@ Source: [msf_gif.h:114](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `MsfGifState *` | Parameter of the source C declaration. |
-| `width` | `int` | Parameter of the source C declaration. |
-| `height` | `int` | Parameter of the source C declaration. |
-| `func` | `MsfGifFileWriteFunc` | Parameter of the source C declaration. |
-| `filePointer` | `void *` | Parameter of the source C declaration. |
+| `handle` | `@c.MsfGifState` | — |
+| `width` | `int` | — |
+| `height` | `int` | — |
+| `func` | `c.MsfGifFileWriteFunc` | — |
+| `filePointer` | `@` | — |
 
 ```c
 int msf_gif_begin_to_file ( MsfGifState * handle , int width , int height , MsfGifFileWriteFunc func , void * filePointer )
@@ -53,10 +55,10 @@ TO-FILE FUNCTIONS These functions are equivalent to the ones above, but they wri
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`msf_gif_begin_to_file`](../image.lm2#L64669):**
 
 ```lm2
-image\msf_gif\msf_gif_begin_to_file(handle := input_handle; width := input_width; height := input_height; func := input_func; filePointer := input_filePointer)
+image\msf_gif\msf_gif_begin_to_file(input_handle input_width input_height input_func input_filePointer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -69,9 +71,9 @@ Source: [msf_gif.h:162](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `MsfGifState *` | Parameter of the source C declaration. |
+| `handle` | `@c.MsfGifState` | — |
 
 ```c
 MsfGifResult msf_gif_end ( MsfGifState * handle )
@@ -80,10 +82,10 @@ MsfGifResult msf_gif_end ( MsfGifState * handle )
 **Result:** A block of memory containing the gif file data, or NULL on error.
 You are responsible for freeing this via `msf_gif_free()`.
 
-**Call shape:**
+**Call shape [`msf_gif_end`](../image.lm2#L64718):**
 
 ```lm2
-image\msf_gif\msf_gif_end(handle := input_handle)
+image\msf_gif\msf_gif_end(input_handle)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -96,9 +98,9 @@ Source: [msf_gif.h:140](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `MsfGifState *` | Parameter of the source C declaration. |
+| `handle` | `@c.MsfGifState` | — |
 
 ```c
 int msf_gif_end_to_file ( MsfGifState * handle )
@@ -106,10 +108,10 @@ int msf_gif_end_to_file ( MsfGifState * handle )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`msf_gif_end_to_file`](../image.lm2#L64727):**
 
 ```lm2
-image\msf_gif\msf_gif_end_to_file(handle := input_handle)
+image\msf_gif\msf_gif_end_to_file(input_handle)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -124,10 +126,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `MsfGifState *` | Parameter of the source C declaration. |
-| `pixelData` | `uint8_t *` | Pointer to raw framebuffer data. Rows must be contiguous in memory, in RGBA8 format (or BGRA8 if you have set `msf_gif_bgra_flag = true`). Note: This function does NOT free `pixelData`. You must free it yourself afterwards. |
+| `handle` | `@c.MsfGifState` | — |
+| `pixelData` | `@c.uint8_t` | Pointer to raw framebuffer data. Rows must be contiguous in memory, in RGBA8 format (or BGRA8 if you have set `msf_gif_bgra_flag = true`). Note: This function does NOT free `pixelData`. You must free it yourself afterwards. |
 | `centiSecondsPerFrame` | `int` | How many hundredths of a second this frame should be displayed for. Note: This being specified in centiseconds is a limitation of the GIF format. |
 | `quality` | `int` | This parameter limits the maximum color accuracy for quantization. Actual color accuracy varies dynamically based on how many colors are used in the frame. `quality` is clamped between 1 and 16. The recommended default is 16. Lowering this value can result in smaller gifs and slightly faster exports, but the resulting gifs may look noticeably worse with a more extreme dither pattern. |
 | `pitchInBytes` | `int` | The number of bytes from the beginning of one row of pixels to the beginning of the next. If zero, the rows will be assumed to be contiguous (equivalent to `width * 4`). If negative, the rows will be reversed, thus flipping the image vertically. Regardless, `pixelData` should always point to the *first* row in memory, not the last. |
@@ -138,10 +140,10 @@ int msf_gif_frame ( MsfGifState * handle , uint8_t * pixelData , int centiSecond
 
 **Result:** Non-zero on success, 0 on error.
 
-**Call shape:**
+**Call shape [`msf_gif_frame`](../image.lm2#L64697):**
 
 ```lm2
-image\msf_gif\msf_gif_frame(handle := input_handle; pixelData := input_pixelData; centiSecondsPerFrame := input_centiSecondsPerFrame; quality := input_quality; pitchInBytes := input_pitchInBytes)
+image\msf_gif\msf_gif_frame(input_handle input_pixelData input_centiSecondsPerFrame input_quality input_pitchInBytes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -154,13 +156,13 @@ Source: [msf_gif.h:121](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `MsfGifState *` | Parameter of the source C declaration. |
-| `pixelData` | `uint8_t *` | Parameter of the source C declaration. |
-| `centiSecondsPerFrame` | `int` | Parameter of the source C declaration. |
-| `quality` | `int` | Parameter of the source C declaration. |
-| `pitchInBytes` | `int` | Parameter of the source C declaration. |
+| `handle` | `@c.MsfGifState` | — |
+| `pixelData` | `@c.uint8_t` | — |
+| `centiSecondsPerFrame` | `int` | — |
+| `quality` | `int` | — |
+| `pitchInBytes` | `int` | — |
 
 ```c
 int msf_gif_frame_to_file ( MsfGifState * handle , uint8_t * pixelData , int centiSecondsPerFrame , int quality , int pitchInBytes )
@@ -168,10 +170,10 @@ int msf_gif_frame_to_file ( MsfGifState * handle , uint8_t * pixelData , int cen
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`msf_gif_frame_to_file`](../image.lm2#L64706):**
 
 ```lm2
-image\msf_gif\msf_gif_frame_to_file(handle := input_handle; pixelData := input_pixelData; centiSecondsPerFrame := input_centiSecondsPerFrame; quality := input_quality; pitchInBytes := input_pitchInBytes)
+image\msf_gif\msf_gif_frame_to_file(input_handle input_pixelData input_centiSecondsPerFrame input_quality input_pitchInBytes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -186,9 +188,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `MsfGifResult` | The MsfGifResult struct, verbatim as it was returned from `msf_gif_end()`. |
+| `result` | `c.MsfGifResult` | The MsfGifResult struct, verbatim as it was returned from `msf_gif_end()`. |
 
 ```c
 void msf_gif_free ( MsfGifResult result )
@@ -196,10 +198,10 @@ void msf_gif_free ( MsfGifResult result )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`msf_gif_free`](../image.lm2#L64632):**
 
 ```lm2
-image\msf_gif\msf_gif_free(result := input_result)
+image\msf_gif\msf_gif_free(input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Differentiate a function's own contract from nearby unrelated prose."""
 from pathlib import Path
+from copy import deepcopy
 import json
 import subprocess
 import sys
@@ -10,7 +11,7 @@ import unittest
 from method_help import (HelpTranslations, MethodHelp, TRANSLATION_FORMAT,
                          comment_definition_index, declaration_comment,
                          declaration_surfaces, macro_declaration_comment, macro_definitions,
-                         load_translations, parse_comment, record_translation_sources,
+                         display_examples, enrich_binding_contracts, load_translations, parse_comment, record_translation_sources,
                          render_help_pages, render_markdown, source_file, usage_occurrences)
 
 
@@ -142,6 +143,25 @@ class MethodHelpTests(unittest.TestCase):
                                 check=True, capture_output=True, text=True, timeout=2)
         self.assertEqual(result.stdout.strip(), '1')
 
+    def test_generated_call_shapes_and_written_actual_boundaries(self):
+        helper = MethodHelp.__new__(MethodHelp)
+        helper.project = Path(__file__).parent
+        helper.definition_indexes = {"test:library": {}}
+        helper.supplements, helper.usage, helper.records = {}, {}, {}
+        entry = {"id": "capi_call", "component": "test:library", "name": "combine",
+                 "parameters": [{"name": name, "c_type": "int"} for name in ("a", "b")],
+                 "return_type": "int", "signature": "int combine(int a, int b)"}
+        binding = {"public_path": "test\\combine", "data": [
+            {"name": name, "type": "int"} for name in ("a", "b")], "return": "int"}
+        for actuals, expected in ((["1", "2"], "test\\combine(1 2)"),
+                                  (["a + 1", "b"], "test\\combine(a + 1, b)")):
+            with self.subTest(actuals=actuals):
+                helper.topics = {"capi_call": {"direct_cases": [{"args_lmx": actuals}]}}
+                record = helper.register(entry, binding)
+                examples = {example["kind"]: example["code"] for example in record["examples"]}
+                self.assertEqual(examples["written_lmx"], expected)
+                self.assertEqual(examples["call_shape"], "test\\combine(input_a input_b)")
+
 
 class MethodHelpTranslationTests(unittest.TestCase):
     def setUp(self):
@@ -149,7 +169,7 @@ class MethodHelpTranslationTests(unittest.TestCase):
             "id": "capi_example", "component": "test:library", "symbol": "read_bytes",
             "help_file": "bindings/help/test_library.md", "help_anchor": "method-capi_example",
             "signature": "int read_bytes ( const char * input )", "return_type": "int",
-            "arguments": [{"name": "input", "c_type": "const char *", "description": "Input bytes."}],
+            "arguments": [{"name": "input", "c_name": "input", "type": "@c.Input", "c_type": "const char *", "description": "Input bytes."}],
             "summary": "Read the input.", "details": "The input remains owned by the caller.",
             "returns": "Number of bytes read.", "notes": "Zero is a valid result.",
             "native_build_requirements": ["Enable the native library."],
@@ -178,7 +198,7 @@ class MethodHelpTranslationTests(unittest.TestCase):
             self.assertIn(translated, rendered)
             self.assertNotIn(source, rendered)
         for native in (self.record["signature"], self.record["examples"][0]["code"],
-                       "method-capi_example", "`read_bytes`", "`const char *`", "`input`",
+                       "method-capi_example", "`read_bytes`", "`@c.Input`", "`input`",
                        "[api.h:7](https://example.test/api.h#L7)", "https://example.test/manual"):
             self.assertIn(native, rendered)
         self.assertEqual(set(record_translation_sources(self.record)), set(self.text))
@@ -227,6 +247,117 @@ class MethodHelpTranslationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Invalid method-help translations"):
                 load_translations(path)
         load_translations.cache_clear()
+
+
+    def test_local_argument_translation_and_unmapped_type_do_not_invent_facts(self):
+        self.record["arguments"][0].update(description_ru="Байты для чтения.", type="")
+        translations = dict(self.text)
+        del translations["Input bytes."]
+        rendered = render_markdown(self.record, "ru", translations=HelpTranslations(translations))
+        self.assertIn("| Имя | Тип LMX | Назначение |", rendered)
+        self.assertIn("| `input` | — | Байты для чтения. |", rendered)
+        self.assertNotIn("Input bytes.", set(record_translation_sources(self.record)))
+        self.assertNotIn("[" + "`read_bytes`" + "]", rendered)
+        self.record["arguments"][0].update(description="", description_ru="")
+        rendered = render_markdown(self.record, "en")
+        self.assertIn("| `input` | — | — |", rendered)
+        self.assertNotIn("Parameter of the source C declaration", rendered)
+
+    def test_call_shape_links_first_declaration_from_full_and_compact_cards(self):
+        self.record.update(available=True, adapter_source={
+            "path": "bindings/io.lm2", "line": 17, "body_path": "io\\native\\read_bytes"})
+        self.record["examples"][0]["kind"] = "call_shape"
+        for language, title in (("en", "Call shape"), ("ru", "Форма вызова")):
+            with self.subTest(language=language):
+                full = render_markdown(self.record, language, translations=HelpTranslations(self.text))
+                compact = render_markdown(self.record, language, compact=True, translations=HelpTranslations(self.text))
+                self.assertIn("**" + title + " [`read_bytes`](../io.lm2#L17):**", full)
+                self.assertIn("**" + title + " [`read_bytes`](../../docs/core_catalog/bindings/io.lm2#L17):**", compact)
+                self.assertIn(self.record["examples"][0]["code"], full)
+
+    def test_call_shape_survives_a_full_set_of_upstream_examples(self):
+        self.record.update(available=True, adapter_source={
+            "path": "bindings/io.lm2", "line": 17, "body_path": "io\\native\\read_bytes"})
+        upstream = [{"kind": "upstream_documentation", "language": "c",
+                     "code": "upstream_example_" + str(number) + "();",
+                     "note": "Upstream note " + str(number) + "."} for number in range(4)]
+        shape = {"kind": "call_shape", "language": "lm2", "code": "io\\read_bytes(value)",
+                 "note": "Prepared call shape."}
+        self.record["examples"] = upstream + [shape]
+        before = deepcopy(self.record)
+        translations = dict(self.text)
+        translations.update({upstream[0]["note"]: "Первый исходный пример.",
+                             upstream[1]["note"]: "Второй исходный пример.",
+                             shape["note"]: "Подготовленная форма вызова."})
+        required = set(record_translation_sources(self.record))
+        self.assertIn(shape["note"], required)
+        self.assertNotIn(upstream[2]["note"], required)
+        self.assertNotIn(upstream[3]["note"], required)
+        for language in ("en", "ru"):
+            with self.subTest(language=language):
+                full = render_markdown(self.record, language, translations=HelpTranslations(translations))
+                compact = render_markdown(self.record, language, compact=True,
+                                          translations=HelpTranslations(translations))
+                self.assertEqual([example["code"] for example in display_examples(self.record)],
+                                 [upstream[0]["code"], upstream[1]["code"], shape["code"]])
+                self.assertIn(upstream[0]["code"], full)
+                self.assertIn(upstream[1]["code"], full)
+                self.assertNotIn(upstream[2]["code"], full)
+                self.assertIn(shape["code"], full)
+                self.assertIn("[`read_bytes`](../io.lm2#L17)", full)
+                self.assertLess(full.index(upstream[0]["code"]), full.index(upstream[1]["code"]))
+                self.assertLess(full.index(upstream[1]["code"]), full.index(shape["code"]))
+                self.assertIn(upstream[0]["code"], compact)
+                self.assertNotIn(upstream[1]["code"], compact)
+                self.assertIn(shape["code"], compact)
+                self.assertIn("[`read_bytes`](../../docs/core_catalog/bindings/io.lm2#L17)", compact)
+                self.assertEqual(compact.count(shape["code"]), 1)
+        self.assertEqual(self.record, before)
+
+    def test_a_lone_call_shape_is_not_duplicated(self):
+        shape = dict(self.record["examples"][0], kind="call_shape")
+        self.record["examples"] = [shape]
+        for compact in (False, True):
+            self.assertEqual(display_examples(self.record, compact), [shape])
+
+    def test_binding_projection_checks_formal_identity_and_uses_exact_data_type(self):
+        self.record["available"] = True
+        binding = {
+            "component": "test:library", "symbol": "read_bytes",
+            "data": [{"name": "input", "type": "c.ConstByteInput"}],
+            "parameter_mapping": [{"name": "input", "c_name": "input", "c_type": "const char *"}],
+            "adapter_file": "bindings/io.lm2", "body_line": 17,
+            "body_path": "io\\native\\read_bytes", "alias_line": 47,
+        }
+        original = deepcopy(self.record)
+        records = {self.record["id"]: self.record}
+        index = {"entries": {self.record["id"]: binding}, "unavailable": {}}
+        projected = enrich_binding_contracts(records, index)[self.record["id"]]
+        self.assertEqual(projected["arguments"][0]["type"], "c.ConstByteInput")
+        self.assertEqual(projected["adapter_source"]["line"], 17)
+        self.assertEqual(self.record, original)
+        for changes in ({"name": "other"}, {"c_type": "char *"}):
+            with self.subTest(changes=changes):
+                bad = deepcopy(records)
+                bad[self.record["id"]]["arguments"][0].update(changes)
+                with self.assertRaisesRegex(ValueError, "parameter differs"):
+                    enrich_binding_contracts(bad, index)
+        self.record["available"] = False
+        self.record["adapter_source"] = projected["adapter_source"]
+        self.record["arguments"].append({"name": "varargs", "c_name": "varargs", "type": "old_guess", "c_type": "...", "description": ""})
+        unresolved = enrich_binding_contracts(records, {"entries": {}, "unavailable": {self.record["id"]: binding}})[self.record["id"]]
+        self.assertNotIn("adapter_source", unresolved)
+        self.assertEqual(unresolved["arguments"][0]["type"], "c.ConstByteInput")
+        self.assertEqual(unresolved["arguments"][1]["type"], "")
+        binding["data"].append({"name": "varargs", "type": "[]lmx"})
+        binding["parameter_mapping"].append({"name": "varargs", "c_name": "varargs", "c_type": "..."})
+        self.record["argument_contract"] = "variadic"
+        projected = enrich_binding_contracts(records, {"entries": {}, "unavailable": {self.record["id"]: binding}})[self.record["id"]]
+        self.assertEqual(projected["arguments"][1]["type"], "[]lmx")
+        self.assertFalse(projected["available"])
+        rendered = render_markdown(projected)
+        self.assertIn("| `varargs` | `[]lmx` |", rendered)
+        self.assertIn("one `[]lmx` array argument", rendered)
 
 
 if __name__ == "__main__":

@@ -4,15 +4,17 @@ Pinned source version: `1.02`. License: zlib (selected alternative; public-domai
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_3b197b4c8378747a"></a>
 ## `cute_atomic_add`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `atomic` | `cute_atomic_int_t *` | Parameter of the source C declaration. |
-| `addend` | `int` | Parameter of the source C declaration. |
+| `atomic` | `@c.cute_atomic_int_t` | — |
+| `addend` | `int` | — |
 
 ```c
 int cute_atomic_add ( cute_atomic_int_t * atomic , int addend )
@@ -22,10 +24,10 @@ Atomics implementation. Use SDL3's implementation if available, otherwise WIN32 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`cute_atomic_add`](../os.lm2#L8672):**
 
 ```lm2
-os\thread\cute_sync\cute_atomic_add(atomic := input_atomic; addend := input_addend)
+os\thread\cute_sync\cute_atomic_add(input_atomic input_addend)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -38,11 +40,11 @@ Source: [cute_sync.h:395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `atomic` | `cute_atomic_int_t *` | Parameter of the source C declaration. |
-| `expected` | `int` | Parameter of the source C declaration. |
-| `value` | `int` | Parameter of the source C declaration. |
+| `atomic` | `@c.cute_atomic_int_t` | — |
+| `expected` | `int` | — |
+| `value` | `int` | — |
 
 ```c
 int cute_atomic_cas ( cute_atomic_int_t * atomic , int expected , int value )
@@ -52,10 +54,10 @@ Atomically sets `atomic` to `value` if `expected` equals `atomic`. Returns 1 of 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`cute_atomic_cas`](../os.lm2#L8699):**
 
 ```lm2
-os\thread\cute_sync\cute_atomic_cas(atomic := input_atomic; expected := input_expected; value := input_value)
+os\thread\cute_sync\cute_atomic_cas(input_atomic input_expected input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -68,9 +70,9 @@ Source: [cute_sync.h:202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `atomic` | `cute_atomic_int_t *` | Parameter of the source C declaration. |
+| `atomic` | `@c.cute_atomic_int_t` | — |
 
 ```c
 int cute_atomic_get ( cute_atomic_int_t * atomic )
@@ -80,10 +82,10 @@ Atomically fetches the value at `atomic`.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`cute_atomic_get`](../os.lm2#L8766):**
 
 ```lm2
-os\thread\cute_sync\cute_atomic_get(atomic := input_atomic)
+os\thread\cute_sync\cute_atomic_get(input_atomic)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -96,11 +98,11 @@ Source: [cute_sync.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `atomic` | `void * *` | Parameter of the source C declaration. |
-| `expected` | `void *` | Parameter of the source C declaration. |
-| `value` | `void *` | Parameter of the source C declaration. |
+| `atomic` | `@@` | — |
+| `expected` | `@` | — |
+| `value` | `@` | — |
 
 ```c
 int cute_atomic_ptr_cas ( void * * atomic , void * expected , void * value )
@@ -110,10 +112,10 @@ Atomically sets `atomic` to `value` if `expected` equals `atomic`. Returns 1 of 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`cute_atomic_ptr_cas`](../os.lm2#L8755):**
 
 ```lm2
-os\thread\cute_sync\cute_atomic_ptr_cas(atomic := input_atomic; expected := input_expected; value := input_value)
+os\thread\cute_sync\cute_atomic_ptr_cas(input_atomic input_expected input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -126,9 +128,9 @@ Source: [cute_sync.h:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `atomic` | `void * *` | Parameter of the source C declaration. |
+| `atomic` | `@@` | — |
 
 ```c
 void * cute_atomic_ptr_get ( void * * atomic )
@@ -138,10 +140,10 @@ Atomically fetches the value at `atomic`.
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`cute_atomic_ptr_get`](../os.lm2#L8963):**
 
 ```lm2
-os\thread\cute_sync\cute_atomic_ptr_get(atomic := input_atomic)
+os\thread\cute_sync\cute_atomic_ptr_get(input_atomic)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -154,10 +156,10 @@ Source: [cute_sync.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `atomic` | `void * *` | Parameter of the source C declaration. |
-| `value` | `void *` | Parameter of the source C declaration. |
+| `atomic` | `@@` | — |
+| `value` | `@` | — |
 
 ```c
 void * cute_atomic_ptr_set ( void * * atomic , void * value )
@@ -167,10 +169,10 @@ Atomically sets `value` at `atomic` and returns the old value at `atomic`.
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`cute_atomic_ptr_set`](../os.lm2#L8740):**
 
 ```lm2
-os\thread\cute_sync\cute_atomic_ptr_set(atomic := input_atomic; value := input_value)
+os\thread\cute_sync\cute_atomic_ptr_set(input_atomic input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -183,10 +185,10 @@ Source: [cute_sync.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `atomic` | `cute_atomic_int_t *` | Parameter of the source C declaration. |
-| `value` | `int` | Parameter of the source C declaration. |
+| `atomic` | `@c.cute_atomic_int_t` | — |
+| `value` | `int` | — |
 
 ```c
 int cute_atomic_set ( cute_atomic_int_t * atomic , int value )
@@ -196,10 +198,10 @@ Atomically sets `value` at `atomic` and returns the old value at `atomic`.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`cute_atomic_set`](../os.lm2#L8684):**
 
 ```lm2
-os\thread\cute_sync\cute_atomic_set(atomic := input_atomic; value := input_value)
+os\thread\cute_sync\cute_atomic_set(input_atomic input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -222,7 +224,7 @@ Returns the size of CPU's L1's cache line size in bytes.
 
 **Native result:** `int`.
 
-**Call form:** C99 f() does not establish the argument contract
+**Call form `cute_cacheline_size`:** C99 f() does not establish the argument contract
 
 Source: [cute_sync.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L177) · [cute_sync.h:180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L180)
 
@@ -242,7 +244,7 @@ Returns the number of CPU cores on the machine. Can be affected my machine depen
 
 **Native result:** `int`.
 
-**Call form:** C99 f() does not establish the argument contract
+**Call form `cute_core_count`:** C99 f() does not establish the argument contract
 
 Source: [cute_sync.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L171) · [cute_sync.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L175)
 
@@ -262,7 +264,7 @@ Constructs a condition variable, used to sleep or wake threads.
 
 **Native result:** `cute_cv_t`.
 
-**Call form:** C99 f() does not establish the argument contract
+**Call form `cute_cv_create`:** C99 f() does not establish the argument contract
 
 Source: [cute_sync.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L99) · [cute_sync.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L102)
 
@@ -272,9 +274,9 @@ Source: [cute_sync.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cv` | `cute_cv_t *` | Parameter of the source C declaration. |
+| `cv` | `@c.cute_cv_t` | — |
 
 ```c
 void cute_cv_destroy ( cute_cv_t * cv )
@@ -282,10 +284,10 @@ void cute_cv_destroy ( cute_cv_t * cv )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cute_cv_destroy`](../os.lm2#L8793):**
 
 ```lm2
-os\thread\cute_sync\cute_cv_destroy(cv := input_cv)
+os\thread\cute_sync\cute_cv_destroy(input_cv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -300,10 +302,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cv` | `cute_cv_t *` | Parameter of the source C declaration. |
-| `mutex` | `cute_mutex_t *` | Parameter of the source C declaration. |
+| `cv` | `@c.cute_cv_t` | — |
+| `mutex` | `@c.cute_mutex_t` | — |
 
 ```c
 int cute_cv_wait ( cute_cv_t * cv , cute_mutex_t * mutex )
@@ -313,10 +315,10 @@ Places a thread to wait on the condition variable. Returns 1 on success, zero ot
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`cute_cv_wait`](../os.lm2#L8712):**
 
 ```lm2
-os\thread\cute_sync\cute_cv_wait(cv := input_cv; mutex := input_mutex)
+os\thread\cute_sync\cute_cv_wait(input_cv input_mutex)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -329,9 +331,9 @@ Source: [cute_sync.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cv` | `cute_cv_t *` | Parameter of the source C declaration. |
+| `cv` | `@c.cute_cv_t` | — |
 
 ```c
 int cute_cv_wake_all ( cute_cv_t * cv )
@@ -341,10 +343,10 @@ Signals all sleeping threads to wake that are waiting on the condition variable.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`cute_cv_wake_all`](../os.lm2#L8778):**
 
 ```lm2
-os\thread\cute_sync\cute_cv_wake_all(cv := input_cv)
+os\thread\cute_sync\cute_cv_wake_all(input_cv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -357,9 +359,9 @@ Source: [cute_sync.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cv` | `cute_cv_t *` | Parameter of the source C declaration. |
+| `cv` | `@c.cute_cv_t` | — |
 
 ```c
 int cute_cv_wake_one ( cute_cv_t * cv )
@@ -369,10 +371,10 @@ Signals a single thread to wake that are waiting on the condition variable. Retu
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`cute_cv_wake_one`](../os.lm2#L8785):**
 
 ```lm2
-os\thread\cute_sync\cute_cv_wake_one(cv := input_cv)
+os\thread\cute_sync\cute_cv_wake_one(input_cv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -385,9 +387,9 @@ Source: [cute_sync.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `cute_mutex_t *` | Parameter of the source C declaration. |
+| `mutex` | `@c.cute_mutex_t` | — |
 
 ```c
 int cute_lock ( cute_mutex_t * mutex )
@@ -397,10 +399,10 @@ Returns 1 on success, zero otherwise.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`cute_lock`](../os.lm2#L8804):**
 
 ```lm2
-os\thread\cute_sync\cute_lock(mutex := input_mutex)
+os\thread\cute_sync\cute_lock(input_mutex)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -423,7 +425,7 @@ Creates an unlocked mutex.
 
 **Native result:** `cute_mutex_t`.
 
-**Call form:** C99 f() does not establish the argument contract
+**Call form `cute_mutex_create`:** C99 f() does not establish the argument contract
 
 Source: [cute_sync.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L77) · [cute_sync.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L80)
 
@@ -433,9 +435,9 @@ Source: [cute_sync.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `cute_mutex_t *` | Parameter of the source C declaration. |
+| `mutex` | `@c.cute_mutex_t` | — |
 
 ```c
 void cute_mutex_destroy ( cute_mutex_t * mutex )
@@ -443,10 +445,10 @@ void cute_mutex_destroy ( cute_mutex_t * mutex )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cute_mutex_destroy`](../os.lm2#L8824):**
 
 ```lm2
-os\thread\cute_sync\cute_mutex_destroy(mutex := input_mutex)
+os\thread\cute_sync\cute_mutex_destroy(input_mutex)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -471,7 +473,7 @@ Returns the size of the machine's RAM in megabytes.
 
 **Native result:** `int`.
 
-**Call form:** C99 f() does not establish the argument contract
+**Call form `cute_ram_size`:** C99 f() does not establish the argument contract
 
 Source: [cute_sync.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L182) · [cute_sync.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L185)
 
@@ -481,9 +483,9 @@ Source: [cute_sync.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rw` | `cute_rw_lock_t *` | Parameter of the source C declaration. |
+| `rw` | `@c.cute_rw_lock_t` | — |
 
 ```c
 void cute_read_lock ( cute_rw_lock_t * rw )
@@ -493,10 +495,10 @@ Locks for reading. Many simultaneous readers are allowed.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cute_read_lock`](../os.lm2#L8834):**
 
 ```lm2
-os\thread\cute_sync\cute_read_lock(rw := input_rw)
+os\thread\cute_sync\cute_read_lock(input_rw)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -509,9 +511,9 @@ Source: [cute_sync.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rw` | `cute_rw_lock_t *` | Parameter of the source C declaration. |
+| `rw` | `@c.cute_rw_lock_t` | — |
 
 ```c
 void cute_read_unlock ( cute_rw_lock_t * rw )
@@ -521,10 +523,10 @@ Undoes a single call to `cute_read_lock`.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cute_read_unlock`](../os.lm2#L8840):**
 
 ```lm2
-os\thread\cute_sync\cute_read_unlock(rw := input_rw)
+os\thread\cute_sync\cute_read_unlock(input_rw)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -547,7 +549,7 @@ Constructs an unlocked mutual exclusion read/write lock. The `rw` lock can safel
 
 **Native result:** `cute_rw_lock_t`.
 
-**Call form:** C99 f() does not establish the argument contract
+**Call form `cute_rw_lock_create`:** C99 f() does not establish the argument contract
 
 Source: [cute_sync.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L233) · [cute_sync.h:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L237)
 
@@ -557,9 +559,9 @@ Source: [cute_sync.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rw` | `cute_rw_lock_t *` | Parameter of the source C declaration. |
+| `rw` | `@c.cute_rw_lock_t` | — |
 
 ```c
 void cute_rw_lock_destroy ( cute_rw_lock_t * rw )
@@ -569,10 +571,10 @@ Destroys the internal semaphores, and mutex.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cute_rw_lock_destroy`](../os.lm2#L8846):**
 
 ```lm2
-os\thread\cute_sync\cute_rw_lock_destroy(rw := input_rw)
+os\thread\cute_sync\cute_rw_lock_destroy(input_rw)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -585,9 +587,9 @@ Source: [cute_sync.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `initial_count` | `int` | Parameter of the source C declaration. |
+| `initial_count` | `int` | — |
 
 ```c
 cute_semaphore_t cute_semaphore_create ( int initial_count )
@@ -597,10 +599,10 @@ Creates a semaphore with an initial internal value of `initial_count`. Returns N
 
 **Native result:** `cute_semaphore_t`.
 
-**Call shape:**
+**Call shape [`cute_semaphore_create`](../os.lm2#L8630):**
 
 ```lm2
-os\thread\cute_sync\cute_semaphore_create(initial_count := input_initial_count)
+os\thread\cute_sync\cute_semaphore_create(input_initial_count)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -613,9 +615,9 @@ Source: [cute_sync.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `semaphore` | `cute_semaphore_t *` | Parameter of the source C declaration. |
+| `semaphore` | `@c.cute_semaphore_t` | — |
 
 ```c
 void cute_semaphore_destroy ( cute_semaphore_t * semaphore )
@@ -623,10 +625,10 @@ void cute_semaphore_destroy ( cute_semaphore_t * semaphore )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cute_semaphore_destroy`](../os.lm2#L8896):**
 
 ```lm2
-os\thread\cute_sync\cute_semaphore_destroy(semaphore := input_semaphore)
+os\thread\cute_sync\cute_semaphore_destroy(input_semaphore)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -641,9 +643,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `semaphore` | `cute_semaphore_t *` | Parameter of the source C declaration. |
+| `semaphore` | `@c.cute_semaphore_t` | — |
 
 ```c
 int cute_semaphore_post ( cute_semaphore_t * semaphore )
@@ -653,10 +655,10 @@ Automically increments the semaphore's value and then wakes a sleeping thread. R
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`cute_semaphore_post`](../os.lm2#L8870):**
 
 ```lm2
-os\thread\cute_sync\cute_semaphore_post(semaphore := input_semaphore)
+os\thread\cute_sync\cute_semaphore_post(input_semaphore)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -669,9 +671,9 @@ Source: [cute_sync.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `semaphore` | `cute_semaphore_t *` | Parameter of the source C declaration. |
+| `semaphore` | `@c.cute_semaphore_t` | — |
 
 ```c
 int cute_semaphore_try ( cute_semaphore_t * semaphore )
@@ -681,10 +683,10 @@ Non-blocking version of `cute_semaphore_wait`. Returns 1 on success, zero otherw
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`cute_semaphore_try`](../os.lm2#L8876):**
 
 ```lm2
-os\thread\cute_sync\cute_semaphore_try(semaphore := input_semaphore)
+os\thread\cute_sync\cute_semaphore_try(input_semaphore)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -697,9 +699,9 @@ Source: [cute_sync.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `semaphore` | `cute_semaphore_t *` | Parameter of the source C declaration. |
+| `semaphore` | `@c.cute_semaphore_t` | — |
 
 ```c
 int cute_semaphore_value ( cute_semaphore_t * semaphore )
@@ -707,10 +709,10 @@ int cute_semaphore_value ( cute_semaphore_t * semaphore )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`cute_semaphore_value`](../os.lm2#L8881):**
 
 ```lm2
-os\thread\cute_sync\cute_semaphore_value(semaphore := input_semaphore)
+os\thread\cute_sync\cute_semaphore_value(input_semaphore)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -725,9 +727,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `semaphore` | `cute_semaphore_t *` | Parameter of the source C declaration. |
+| `semaphore` | `@c.cute_semaphore_t` | — |
 
 ```c
 int cute_semaphore_wait ( cute_semaphore_t * semaphore )
@@ -737,10 +739,10 @@ Suspends the calling thread's execution unless the semaphore's value is positive
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`cute_semaphore_wait`](../os.lm2#L8888):**
 
 ```lm2
-os\thread\cute_sync\cute_semaphore_wait(semaphore := input_semaphore)
+os\thread\cute_sync\cute_semaphore_wait(input_semaphore)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -753,11 +755,11 @@ Source: [cute_sync.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `cute_thread_fn` | Parameter of the source C declaration. |
-| `name` | `const char *` | Parameter of the source C declaration. |
-| `udata` | `void *` | Parameter of the source C declaration. |
+| `func` | `c.cute_thread_fn` | — |
+| `name` | `c.lmx_bundles_extra_cute_sync_readonly_char_232e6cf982` | — |
+| `udata` | `@` | — |
 
 ```c
 cute_thread_t * cute_thread_create ( cute_thread_fn func , const char * name , void * udata )
@@ -765,10 +767,10 @@ cute_thread_t * cute_thread_create ( cute_thread_fn func , const char * name , v
 
 **Native result:** `cute_thread_t *`.
 
-**Call shape:**
+**Call shape [`cute_thread_create`](../os.lm2#L8644):**
 
 ```lm2
-os\thread\cute_sync\cute_thread_create(func := input_func; name := input_name; udata := input_udata)
+os\thread\cute_sync\cute_thread_create(input_func input_name input_udata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -783,9 +785,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `thread` | `cute_thread_t *` | Parameter of the source C declaration. |
+| `thread` | `@c.cute_thread_t` | — |
 
 ```c
 void cute_thread_detach ( cute_thread_t * thread )
@@ -795,10 +797,10 @@ An optimization, meaning the thread will never have `cute_thread_wait` called on
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cute_thread_detach`](../os.lm2#L8929):**
 
 ```lm2
-os\thread\cute_sync\cute_thread_detach(thread := input_thread)
+os\thread\cute_sync\cute_thread_detach(input_thread)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -811,9 +813,9 @@ Source: [cute_sync.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `thread` | `cute_thread_t *` | Parameter of the source C declaration. |
+| `thread` | `@c.cute_thread_t` | — |
 
 ```c
 cute_thread_id_t cute_thread_get_id ( cute_thread_t * thread )
@@ -821,10 +823,10 @@ cute_thread_id_t cute_thread_get_id ( cute_thread_t * thread )
 
 **Native result:** `cute_thread_id_t`.
 
-**Call shape:**
+**Call shape [`cute_thread_get_id`](../os.lm2#L8906):**
 
 ```lm2
-os\thread\cute_sync\cute_thread_get_id(thread := input_thread)
+os\thread\cute_sync\cute_thread_get_id(input_thread)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -847,7 +849,7 @@ cute_thread_id_t cute_thread_id ( )
 
 **Native result:** `cute_thread_id_t`.
 
-**Call form:** C99 f() does not establish the argument contract
+**Call form `cute_thread_id`:** C99 f() does not establish the argument contract
 
 Source: [cute_sync.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L161)
 
@@ -859,9 +861,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `thread` | `cute_thread_t *` | Parameter of the source C declaration. |
+| `thread` | `@c.cute_thread_t` | — |
 
 ```c
 int cute_thread_wait ( cute_thread_t * thread )
@@ -871,10 +873,10 @@ Waits until the thread exits (unless it has already exited), and returns the thr
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`cute_thread_wait`](../os.lm2#L8918):**
 
 ```lm2
-os\thread\cute_sync\cute_thread_wait(thread := input_thread)
+os\thread\cute_sync\cute_thread_wait(input_thread)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -887,11 +889,11 @@ Source: [cute_sync.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `cute_threadpool_t *` | Parameter of the source C declaration. |
-| `func` | `void ( * ) ( void * )` | Parameter of the source C declaration. |
-| `param` | `void *` | Parameter of the source C declaration. |
+| `pool` | `@c.cute_threadpool_t` | — |
+| `func` | `c.lmx_bundles_extra_cute_sync_void_void_de52bd7e9a` | — |
+| `param` | `@` | — |
 
 ```c
 void cute_threadpool_add_task ( cute_threadpool_t * pool , void ( * func ) ( void * ) , void * param )
@@ -901,10 +903,10 @@ Atomically adds a single task to the internal task stack (FIFO order). The task 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cute_threadpool_add_task`](../os.lm2#L8727):**
 
 ```lm2
-os\thread\cute_sync\cute_threadpool_add_task(pool := input_pool; func := input_func; param := input_param)
+os\thread\cute_sync\cute_threadpool_add_task(input_pool input_func input_param)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -917,10 +919,10 @@ Source: [cute_sync.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `thread_count` | `int` | Parameter of the source C declaration. |
-| `mem_ctx` | `void *` | Parameter of the source C declaration. |
+| `thread_count` | `int` | — |
+| `mem_ctx` | `@` | — |
 
 ```c
 cute_threadpool_t * cute_threadpool_create ( int thread_count , void * mem_ctx )
@@ -936,10 +938,10 @@ Makes a modest attempt at memory aligning to avoid false sharing, as an optimiza
 
 **Native result:** `cute_threadpool_t *`.
 
-**Call shape:**
+**Call shape [`cute_threadpool_create`](../os.lm2#L8658):**
 
 ```lm2
-os\thread\cute_sync\cute_threadpool_create(thread_count := input_thread_count; mem_ctx := input_mem_ctx)
+os\thread\cute_sync\cute_threadpool_create(input_thread_count input_mem_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -952,9 +954,9 @@ Source: [cute_sync.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `cute_threadpool_t *` | Parameter of the source C declaration. |
+| `pool` | `@c.cute_threadpool_t` | — |
 
 ```c
 void cute_threadpool_destroy ( cute_threadpool_t * pool )
@@ -964,10 +966,10 @@ Cleans up all resources created from `cute_threadpool_create`.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cute_threadpool_destroy`](../os.lm2#L8939):**
 
 ```lm2
-os\thread\cute_sync\cute_threadpool_destroy(pool := input_pool)
+os\thread\cute_sync\cute_threadpool_destroy(input_pool)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -980,9 +982,9 @@ Source: [cute_sync.h:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `cute_threadpool_t *` | Parameter of the source C declaration. |
+| `pool` | `@c.cute_threadpool_t` | — |
 
 ```c
 void cute_threadpool_kick ( cute_threadpool_t * pool )
@@ -992,10 +994,10 @@ Wakes internal threads to perform tasks and immediately returns.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cute_threadpool_kick`](../os.lm2#L8945):**
 
 ```lm2
-os\thread\cute_sync\cute_threadpool_kick(pool := input_pool)
+os\thread\cute_sync\cute_threadpool_kick(input_pool)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1008,9 +1010,9 @@ Source: [cute_sync.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `cute_threadpool_t *` | Parameter of the source C declaration. |
+| `pool` | `@c.cute_threadpool_t` | — |
 
 ```c
 void cute_threadpool_kick_and_wait ( cute_threadpool_t * pool )
@@ -1020,10 +1022,10 @@ Wakes internal threads to perform tasks, and waits for all tasks to complete bef
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cute_threadpool_kick_and_wait`](../os.lm2#L8952):**
 
 ```lm2
-os\thread\cute_sync\cute_threadpool_kick_and_wait(pool := input_pool)
+os\thread\cute_sync\cute_threadpool_kick_and_wait(input_pool)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1036,9 +1038,9 @@ Source: [cute_sync.h:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `cute_mutex_t *` | Parameter of the source C declaration. |
+| `mutex` | `@c.cute_mutex_t` | — |
 
 ```c
 int cute_trylock ( cute_mutex_t * mutex )
@@ -1048,10 +1050,10 @@ Attempts to lock the mutex without blocking. Returns one if lock was acquired, o
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`cute_trylock`](../os.lm2#L8810):**
 
 ```lm2
-os\thread\cute_sync\cute_trylock(mutex := input_mutex)
+os\thread\cute_sync\cute_trylock(input_mutex)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1064,9 +1066,9 @@ Source: [cute_sync.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `cute_mutex_t *` | Parameter of the source C declaration. |
+| `mutex` | `@c.cute_mutex_t` | — |
 
 ```c
 int cute_unlock ( cute_mutex_t * mutex )
@@ -1076,10 +1078,10 @@ Returns 1 on success, zero otherwise.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`cute_unlock`](../os.lm2#L8816):**
 
 ```lm2
-os\thread\cute_sync\cute_unlock(mutex := input_mutex)
+os\thread\cute_sync\cute_unlock(input_mutex)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1092,9 +1094,9 @@ Source: [cute_sync.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rw` | `cute_rw_lock_t *` | Parameter of the source C declaration. |
+| `rw` | `@c.cute_rw_lock_t` | — |
 
 ```c
 void cute_write_lock ( cute_rw_lock_t * rw )
@@ -1107,10 +1109,10 @@ Will wait for active readers to call `cute_read_unlock`, or for active writers t
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cute_write_lock`](../os.lm2#L8852):**
 
 ```lm2
-os\thread\cute_sync\cute_write_lock(rw := input_rw)
+os\thread\cute_sync\cute_write_lock(input_rw)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1123,9 +1125,9 @@ Source: [cute_sync.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rw` | `cute_rw_lock_t *` | Parameter of the source C declaration. |
+| `rw` | `@c.cute_rw_lock_t` | — |
 
 ```c
 void cute_write_unlock ( cute_rw_lock_t * rw )
@@ -1135,10 +1137,10 @@ Undoes a single call to `cute_write_lock`.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cute_write_unlock`](../os.lm2#L8858):**
 
 ```lm2
-os\thread\cute_sync\cute_write_unlock(rw := input_rw)
+os\thread\cute_sync\cute_write_unlock(input_rw)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

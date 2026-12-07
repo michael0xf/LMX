@@ -23,7 +23,7 @@ RouterMessage:
         if: id < 0 || length(targets) = 0
             throw: Shard()
         int: index id % length(targets)
-        return: transport\get(targets[index]; id)
+        return: transport\get(targets[index], id)
 ```
 
 RouterMessage owns the targets table and receives requests. transport.get(target,id) is a synchronous profile of the documented HTTP transport: target contains endpoint+route, and the result is obtained after Message intake/execution on the shard. This is a separate explicitly supplied adapter, not a built-in HTTP singleton.

@@ -15,12 +15,12 @@ Dijkstra:
         @: state (@: graph 0; int: n 0; @: distance 0; @: settled 0; int: best -1)
         state\graph := graph
         state\n := length(graph)
-        state\distance := AlgorithmArray\make([]bigint; state\n; (-1 record))
-        state\settled := AlgorithmArray\make([]int; state\n; (0 record))
+        state\distance := AlgorithmArray\make([]bigint, state\n, (-1 record))
+        state\settled := AlgorithmArray\make([]int, state\n, (0 record))
         if: state\n = 0
             return: state\distance
         state\distance[start] := 0
-        FxApply\apply(traverse; FxOne\make(state))
+        FxApply\apply(traverse, FxOne\make(state))
         return: state\distance
 
 DijkstraPick:

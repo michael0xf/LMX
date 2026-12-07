@@ -4,16 +4,18 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_a4a44249e1e80267"></a>
 ## `tlsf_add_pool`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tlsf` | `tlsf_t` | Параметр исходного C-объявления. |
-| `mem` | `void *` | Параметр исходного C-объявления. |
-| `bytes` | `size_t` | Параметр исходного C-объявления. |
+| `tlsf` | `c.tlsf_t` | — |
+| `mem` | `@` | — |
+| `bytes` | `size_t` | — |
 
 ```c
 pool_t tlsf_add_pool ( tlsf_t tlsf , void * mem , size_t bytes )
@@ -23,10 +25,10 @@ pool_t tlsf_add_pool ( tlsf_t tlsf , void * mem , size_t bytes )
 
 **Native result:** `pool_t`.
 
-**Форма вызова:**
+**Форма вызова [`tlsf_add_pool`](../os.lm2#L4513):**
 
 ```lm2
-os\memory\tlsf\tlsf_add_pool(tlsf := input_tlsf; mem := input_mem; bytes := input_bytes)
+os\memory\tlsf\tlsf_add_pool(input_tlsf input_mem input_bytes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -55,7 +57,7 @@ os\memory\tlsf\tlsf_align_size()
 
 Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 8. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`tlsf_align_size`](../os.lm2#L4578):**
 
 ```lm2
 os\memory\tlsf\tlsf_align_size()
@@ -81,7 +83,7 @@ size_t tlsf_alloc_overhead ( void )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`tlsf_alloc_overhead`](../os.lm2#L4583):**
 
 ```lm2
 os\memory\tlsf\tlsf_alloc_overhead()
@@ -99,9 +101,9 @@ os\memory\tlsf\tlsf_alloc_overhead()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ptr` | `void *` | Параметр исходного C-объявления. |
+| `ptr` | `@` | — |
 
 ```c
 size_t tlsf_block_size ( void * ptr )
@@ -111,10 +113,10 @@ size_t tlsf_block_size ( void * ptr )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`tlsf_block_size`](../os.lm2#L4627):**
 
 ```lm2
-os\memory\tlsf\tlsf_block_size(ptr := input_ptr)
+os\memory\tlsf\tlsf_block_size(input_ptr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -135,7 +137,7 @@ size_t tlsf_block_size_max ( void )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`tlsf_block_size_max`](../os.lm2#L4588):**
 
 ```lm2
 os\memory\tlsf\tlsf_block_size_max()
@@ -161,7 +163,7 @@ size_t tlsf_block_size_min ( void )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`tlsf_block_size_min`](../os.lm2#L4593):**
 
 ```lm2
 os\memory\tlsf\tlsf_block_size_min()
@@ -179,9 +181,9 @@ os\memory\tlsf\tlsf_block_size_min()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tlsf` | `tlsf_t` | Параметр исходного C-объявления. |
+| `tlsf` | `c.tlsf_t` | — |
 
 ```c
 int tlsf_check ( tlsf_t tlsf )
@@ -191,10 +193,10 @@ int tlsf_check ( tlsf_t tlsf )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`tlsf_check`](../os.lm2#L4455):**
 
 ```lm2
-os\memory\tlsf\tlsf_check(tlsf := input_tlsf)
+os\memory\tlsf\tlsf_check(input_tlsf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -207,9 +209,9 @@ os\memory\tlsf\tlsf_check(tlsf := input_tlsf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `pool_t` | Параметр исходного C-объявления. |
+| `pool` | `c.pool_t` | — |
 
 ```c
 int tlsf_check_pool ( pool_t pool )
@@ -217,10 +219,10 @@ int tlsf_check_pool ( pool_t pool )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`tlsf_check_pool`](../os.lm2#L4435):**
 
 ```lm2
-os\memory\tlsf\tlsf_check_pool(pool := input_pool)
+os\memory\tlsf\tlsf_check_pool(input_pool)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -235,9 +237,9 @@ os\memory\tlsf\tlsf_check_pool(pool := input_pool)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mem` | `void *` | Параметр исходного C-объявления. |
+| `mem` | `@` | — |
 
 ```c
 tlsf_t tlsf_create ( void * mem )
@@ -247,10 +249,10 @@ tlsf_t tlsf_create ( void * mem )
 
 **Native result:** `tlsf_t`.
 
-**Форма вызова:**
+**Форма вызова [`tlsf_create`](../os.lm2#L4617):**
 
 ```lm2
-os\memory\tlsf\tlsf_create(mem := input_mem)
+os\memory\tlsf\tlsf_create(input_mem)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -263,10 +265,10 @@ os\memory\tlsf\tlsf_create(mem := input_mem)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mem` | `void *` | Параметр исходного C-объявления. |
-| `bytes` | `size_t` | Параметр исходного C-объявления. |
+| `mem` | `@` | — |
+| `bytes` | `size_t` | — |
 
 ```c
 tlsf_t tlsf_create_with_pool ( void * mem , size_t bytes )
@@ -274,10 +276,10 @@ tlsf_t tlsf_create_with_pool ( void * mem , size_t bytes )
 
 **Native result:** `tlsf_t`.
 
-**Форма вызова:**
+**Форма вызова [`tlsf_create_with_pool`](../os.lm2#L4569):**
 
 ```lm2
-os\memory\tlsf\tlsf_create_with_pool(mem := input_mem; bytes := input_bytes)
+os\memory\tlsf\tlsf_create_with_pool(input_mem input_bytes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -292,9 +294,9 @@ os\memory\tlsf\tlsf_create_with_pool(mem := input_mem; bytes := input_bytes)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tlsf` | `tlsf_t` | Параметр исходного C-объявления. |
+| `tlsf` | `c.tlsf_t` | — |
 
 ```c
 void tlsf_destroy ( tlsf_t tlsf )
@@ -302,10 +304,10 @@ void tlsf_destroy ( tlsf_t tlsf )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`tlsf_destroy`](../os.lm2#L4463):**
 
 ```lm2
-os\memory\tlsf\tlsf_destroy(tlsf := input_tlsf)
+os\memory\tlsf\tlsf_destroy(input_tlsf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -320,10 +322,10 @@ os\memory\tlsf\tlsf_destroy(tlsf := input_tlsf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tlsf` | `tlsf_t` | Параметр исходного C-объявления. |
-| `ptr` | `void *` | Параметр исходного C-объявления. |
+| `tlsf` | `c.tlsf_t` | — |
+| `ptr` | `@` | — |
 
 ```c
 void tlsf_free ( tlsf_t tlsf , void * ptr )
@@ -331,10 +333,10 @@ void tlsf_free ( tlsf_t tlsf , void * ptr )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`tlsf_free`](../os.lm2#L4498):**
 
 ```lm2
-os\memory\tlsf\tlsf_free(tlsf := input_tlsf; ptr := input_ptr)
+os\memory\tlsf\tlsf_free(input_tlsf input_ptr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -349,9 +351,9 @@ os\memory\tlsf\tlsf_free(tlsf := input_tlsf; ptr := input_ptr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tlsf` | `tlsf_t` | Параметр исходного C-объявления. |
+| `tlsf` | `c.tlsf_t` | — |
 
 ```c
 pool_t tlsf_get_pool ( tlsf_t tlsf )
@@ -359,10 +361,10 @@ pool_t tlsf_get_pool ( tlsf_t tlsf )
 
 **Native result:** `pool_t`.
 
-**Форма вызова:**
+**Форма вызова [`tlsf_get_pool`](../os.lm2#L4445):**
 
 ```lm2
-os\memory\tlsf\tlsf_get_pool(tlsf := input_tlsf)
+os\memory\tlsf\tlsf_get_pool(input_tlsf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -377,10 +379,10 @@ os\memory\tlsf\tlsf_get_pool(tlsf := input_tlsf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tlsf` | `tlsf_t` | Параметр исходного C-объявления. |
-| `bytes` | `size_t` | Параметр исходного C-объявления. |
+| `tlsf` | `c.tlsf_t` | — |
+| `bytes` | `size_t` | — |
 
 ```c
 void * tlsf_malloc ( tlsf_t tlsf , size_t bytes )
@@ -390,10 +392,10 @@ malloc/memalign/realloc/free замены.
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`tlsf_malloc`](../os.lm2#L4543):**
 
 ```lm2
-os\memory\tlsf\tlsf_malloc(tlsf := input_tlsf; bytes := input_bytes)
+os\memory\tlsf\tlsf_malloc(input_tlsf input_bytes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -406,11 +408,11 @@ os\memory\tlsf\tlsf_malloc(tlsf := input_tlsf; bytes := input_bytes)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tlsf` | `tlsf_t` | Параметр исходного C-объявления. |
-| `align` | `size_t` | Параметр исходного C-объявления. |
-| `bytes` | `size_t` | Параметр исходного C-объявления. |
+| `tlsf` | `c.tlsf_t` | — |
+| `align` | `size_t` | — |
+| `bytes` | `size_t` | — |
 
 ```c
 void * tlsf_memalign ( tlsf_t tlsf , size_t align , size_t bytes )
@@ -418,10 +420,10 @@ void * tlsf_memalign ( tlsf_t tlsf , size_t align , size_t bytes )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`tlsf_memalign`](../os.lm2#L4557):**
 
 ```lm2
-os\memory\tlsf\tlsf_memalign(tlsf := input_tlsf; align := input_align; bytes := input_bytes)
+os\memory\tlsf\tlsf_memalign(input_tlsf input_align input_bytes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -446,7 +448,7 @@ size_t tlsf_pool_overhead ( void )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`tlsf_pool_overhead`](../os.lm2#L4600):**
 
 ```lm2
 os\memory\tlsf\tlsf_pool_overhead()
@@ -462,11 +464,11 @@ os\memory\tlsf\tlsf_pool_overhead()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tlsf` | `tlsf_t` | Параметр исходного C-объявления. |
-| `ptr` | `void *` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
+| `tlsf` | `c.tlsf_t` | — |
+| `ptr` | `@` | — |
+| `size` | `size_t` | — |
 
 ```c
 void * tlsf_realloc ( tlsf_t tlsf , void * ptr , size_t size )
@@ -482,10 +484,10 @@ void * tlsf_realloc ( tlsf_t tlsf , void * ptr , size_t size )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`tlsf_realloc`](../os.lm2#L4530):**
 
 ```lm2
-os\memory\tlsf\tlsf_realloc(tlsf := input_tlsf; ptr := input_ptr; size := input_size)
+os\memory\tlsf\tlsf_realloc(input_tlsf input_ptr input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -498,10 +500,10 @@ os\memory\tlsf\tlsf_realloc(tlsf := input_tlsf; ptr := input_ptr; size := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tlsf` | `tlsf_t` | Параметр исходного C-объявления. |
-| `pool` | `pool_t` | Параметр исходного C-объявления. |
+| `tlsf` | `c.tlsf_t` | — |
+| `pool` | `c.pool_t` | — |
 
 ```c
 void tlsf_remove_pool ( tlsf_t tlsf , pool_t pool )
@@ -509,10 +511,10 @@ void tlsf_remove_pool ( tlsf_t tlsf , pool_t pool )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`tlsf_remove_pool`](../os.lm2#L4487):**
 
 ```lm2
-os\memory\tlsf\tlsf_remove_pool(tlsf := input_tlsf; pool := input_pool)
+os\memory\tlsf\tlsf_remove_pool(input_tlsf input_pool)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -540,7 +542,7 @@ size_t tlsf_size ( void )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`tlsf_size`](../os.lm2#L4606):**
 
 ```lm2
 os\memory\tlsf\tlsf_size()
@@ -556,11 +558,11 @@ os\memory\tlsf\tlsf_size()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `pool_t` | Параметр исходного C-объявления. |
-| `walker` | `tlsf_walker` | Параметр исходного C-объявления. |
-| `user` | `void *` | Параметр исходного C-объявления. |
+| `pool` | `c.pool_t` | — |
+| `walker` | `c.tlsf_walker` | — |
+| `user` | `@` | — |
 
 ```c
 void tlsf_walk_pool ( pool_t pool , tlsf_walker walker , void * user )
@@ -568,10 +570,10 @@ void tlsf_walk_pool ( pool_t pool , tlsf_walker walker , void * user )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`tlsf_walk_pool`](../os.lm2#L4476):**
 
 ```lm2
-os\memory\tlsf\tlsf_walk_pool(pool := input_pool; walker := input_walker; user := input_user)
+os\memory\tlsf\tlsf_walk_pool(input_pool input_walker input_user)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

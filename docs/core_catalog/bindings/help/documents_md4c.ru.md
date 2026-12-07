@@ -4,19 +4,21 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_cc00007eea7cd145"></a>
 ## `md_html`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `const MD_CHAR *` | Параметр исходного C-объявления. |
-| `input_size` | `MD_SIZE` | Параметр исходного C-объявления. |
-| `process_output` | `void ( * ) ( const MD_CHAR * , MD_SIZE , void * )` | Параметр исходного C-объявления. |
-| `userdata` | `void *` | Параметр исходного C-объявления. |
-| `parser_flags` | `unsigned` | Параметр исходного C-объявления. |
-| `renderer_flags` | `unsigned` | Параметр исходного C-объявления. |
+| `input` | `c.lmx_documents_md4c_readonly_MD_CHAR_1575fb7c5c` | — |
+| `input_size` | `c.MD_SIZE` | — |
+| `process_output` | `c.lmx_documents_md4c_void_readonly_MD_CHAR_MD_SIZE_void_5b518aa4b7` | — |
+| `userdata` | `@` | — |
+| `parser_flags` | `unsigned` | — |
+| `renderer_flags` | `unsigned` | — |
 
 ```c
 int md_html ( const MD_CHAR * input , MD_SIZE input_size , void ( * process_output ) ( const MD_CHAR * , MD_SIZE , void * ) , void * userdata , unsigned parser_flags , unsigned renderer_flags )
@@ -57,10 +59,10 @@ if(ret != 0) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Markdown из stdin или указанного файла.
 
-**Форма вызова:**
+**Форма вызова [`md_html`](../document.lm2#L62318):**
 
 ```lm2
-document\markup\md4c\md_html(input := input_input; input_size := input_input_size; process_output := input_process_output; userdata := input_userdata; parser_flags := input_parser_flags; renderer_flags := input_renderer_flags)
+document\markup\md4c\md_html(input_input input_input_size input_process_output input_userdata input_parser_flags input_renderer_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -73,12 +75,12 @@ document\markup\md4c\md_html(input := input_input; input_size := input_input_siz
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text` | `const MD_CHAR *` | Параметр исходного C-объявления. |
-| `size` | `MD_SIZE` | Параметр исходного C-объявления. |
-| `parser` | `const MD_PARSER *` | Параметр исходного C-объявления. |
-| `userdata` | `void *` | Параметр исходного C-объявления. |
+| `text` | `c.lmx_documents_md4c_readonly_MD_CHAR_1575fb7c5c` | — |
+| `size` | `c.MD_SIZE` | — |
+| `parser` | `c.lmx_documents_md4c_readonly_MD_PARSER_2815142f06` | — |
+| `userdata` | `@` | — |
 
 ```c
 int md_parse ( const MD_CHAR * text , MD_SIZE size , const MD_PARSER * parser , void * userdata )
@@ -94,10 +96,10 @@ int md_parse ( const MD_CHAR * text , MD_SIZE size , const MD_PARSER * parser , 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`md_parse`](../document.lm2#L62337):**
 
 ```lm2
-document\markup\md4c\md_parse(text := input_text; size := input_size; parser := input_parser; userdata := input_userdata)
+document\markup\md4c\md_parse(input_text input_size input_parser input_userdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

@@ -28,8 +28,8 @@ The selected driver is part of the fixture, not a special entry point. The root 
 
 | Style | Ordinary call after startup |
 | --- | --- |
-| Procedural | `UnionFind\run(n; pairs; DsuProcedural\run)` |
-| Functional | `UnionFind\run(n; pairs; DsuFunctional\run)` |
+| Procedural | `UnionFind\run(n pairs DsuProcedural\run)` |
+| Functional | `UnionFind\run(n pairs DsuFunctional\run)` |
 
 [Shared AlgorithmArray — complete body](README.md#общая-подготовка-массива), [source](examples/lmx/common/array.lm3), allocates an array and explicitly fills it using [core fill](../LMX_Fn_Receivers/src/fill.lmx). Its body is included once in the complete boundary of each style. It does not assume a zero-valued resize result and does not hide the task algorithm.
 
@@ -55,10 +55,10 @@ UnionFind:
         @: state (int: n 0; @: pairs 0; @: parent 0; @: size 0; @: labels 0)
         state\n := n
         state\pairs := pairs
-        state\parent := FxSeqAllocate\make([]int; n)
-        state\size := AlgorithmArray\make([]int; n; (1 record))
-        state\labels := FxSeqAllocate\make([]int; n)
-        FxApply\apply(traverse; FxOne\make(state))
+        state\parent := FxSeqAllocate\make([]int, n)
+        state\size := AlgorithmArray\make([]int, n, (1 record))
+        state\labels := FxSeqAllocate\make([]int, n)
+        FxApply\apply(traverse, FxOne\make(state))
         return: state\labels
 
 DsuInitialize:
@@ -88,8 +88,8 @@ DsuJoin:
     return: int
     run:
         throws: copy(@DsuRoot\run\throws)
-        int: a DsuRoot\run(state; pair[0])
-        int: b DsuRoot\run(state; pair[1])
+        int: a DsuRoot\run(state, pair[0])
+        int: b DsuRoot\run(state, pair[1])
         if: a = b
             return: count
         if: state\size[a] < state\size[b]
@@ -104,7 +104,7 @@ DsuEmit:
     return: int
     run:
         throws: copy(@DsuRoot\run\throws)
-        state\labels[vertex] := DsuRoot\run(state; vertex)
+        state\labels[vertex] := DsuRoot\run(state vertex)
         return: state\labels[vertex]
 ```
 
@@ -120,16 +120,16 @@ DsuProcedural:
         throws: copy(@DsuInitialize\run\throws) copy(@DsuJoin\run\throws) copy(@DsuEmit\run\throws)
         int: vertex 0
         while: vertex < state\n
-            DsuInitialize\run(state; vertex)
+            DsuInitialize\run(state vertex)
             vertex += 1
         int: count state\n
         int: i 0
         while: i < length(state\pairs)
-            count := DsuJoin\run(state; count; state\pairs[i])
+            count := DsuJoin\run(state, count, state\pairs[i])
             i += 1
         vertex := 0
         while: vertex < state\n
-            DsuEmit\run(state; vertex)
+            DsuEmit\run(state vertex)
             vertex += 1
         return: count
 ```
@@ -144,10 +144,10 @@ DsuFunctional:
     return: int
     run:
         throws: copy(@range\throws) copy(@map\throws) copy(@foldl\throws) copy(@partial\throws)
-        @: vertices range(0; state\n)
-        map(vertices; partial(@DsuInitialize\run; (state)))
-        int: count \foldl(state\pairs; (state\n record); partial(@DsuJoin\run; (state)))
-        map(vertices; partial(@DsuEmit\run; (state)))
+        @: vertices range(0 state\n)
+        map(vertices, partial(@DsuInitialize\run, (state)))
+        int: count \foldl(state\pairs, (state\n record), partial(@DsuJoin\run, (state)))
+        map(vertices, partial(@DsuEmit\run, (state)))
         return: count
 ```
 
@@ -239,8 +239,8 @@ The programs in other languages were checked with a [reproducible runner](tests/
 
 | Form | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX — procedural | 1724 | 91 |
-| LMX — functional | 1678 | 82 |
+| LMX — procedural | 1719 | 91 |
+| LMX — functional | 1674 | 82 |
 | C++ | <span style="color:#176233"><u>578</u></span> | 23 |
 | Java | 608 | 28 |
 

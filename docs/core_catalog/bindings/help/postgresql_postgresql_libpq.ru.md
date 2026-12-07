@@ -4,14 +4,16 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_5107febc49b524a0"></a>
 ## `PQbackendPID`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `const PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern int PQbackendPID ( const PGconn * conn )
@@ -19,10 +21,10 @@ extern int PQbackendPID ( const PGconn * conn )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQbackendPID`](../db.lm2#L18211):**
 
 ```lm2
-db\sql\postgresql_libpq\PQbackendPID(conn := input_conn)
+db\sql\postgresql_libpq\PQbackendPID(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -37,9 +39,9 @@ db\sql\postgresql_libpq\PQbackendPID(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `const PGresult *` | Параметр исходного C-объявления. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
 
 ```c
 extern int PQbinaryTuples ( const PGresult * res )
@@ -47,10 +49,10 @@ extern int PQbinaryTuples ( const PGresult * res )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQbinaryTuples`](../db.lm2#L18341):**
 
 ```lm2
-db\sql\postgresql_libpq\PQbinaryTuples(res := input_res)
+db\sql\postgresql_libpq\PQbinaryTuples(input_res)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -65,11 +67,11 @@ db\sql\postgresql_libpq\PQbinaryTuples(res := input_res)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cancel` | `PGcancel *` | Параметр исходного C-объявления. |
-| `errbuf` | `char *` | Параметр исходного C-объявления. |
-| `errbufsize` | `int` | Параметр исходного C-объявления. |
+| `cancel` | `@c.PGcancel` | — |
+| `errbuf` | `@char` | — |
+| `errbufsize` | `int` | — |
 
 ```c
 extern int PQcancel ( PGcancel * cancel , char * errbuf , int errbufsize )
@@ -91,10 +93,10 @@ malloc/free часто не являются реентерабельными, �
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQcancel`](../db.lm2#L18901):**
 
 ```lm2
-db\sql\postgresql_libpq\PQcancel(cancel := input_cancel; errbuf := input_errbuf; errbufsize := input_errbufsize)
+db\sql\postgresql_libpq\PQcancel(input_cancel input_errbuf input_errbufsize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -107,9 +109,9 @@ db\sql\postgresql_libpq\PQcancel(cancel := input_cancel; errbuf := input_errbuf;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cancelConn` | `PGcancelConn *` | Параметр исходного C-объявления. |
+| `cancelConn` | `@c.PGcancelConn` | — |
 
 ```c
 extern int PQcancelBlocking ( PGcancelConn * cancelConn )
@@ -124,10 +126,10 @@ PQcancelBlocking
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQcancelBlocking`](../db.lm2#L19962):**
 
 ```lm2
-db\sql\postgresql_libpq\PQcancelBlocking(cancelConn := input_cancelConn)
+db\sql\postgresql_libpq\PQcancelBlocking(input_cancelConn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -140,9 +142,9 @@ db\sql\postgresql_libpq\PQcancelBlocking(cancelConn := input_cancelConn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern PGcancelConn * PQcancelCreate ( PGconn * conn )
@@ -158,10 +160,10 @@ PQcancelCreate
 
 **Native result:** `PGcancelConn *`.
 
-**Форма вызова:**
+**Форма вызова [`PQcancelCreate`](../db.lm2#L20137):**
 
 ```lm2
-db\sql\postgresql_libpq\PQcancelCreate(conn := input_conn)
+db\sql\postgresql_libpq\PQcancelCreate(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -174,9 +176,9 @@ db\sql\postgresql_libpq\PQcancelCreate(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cancelConn` | `const PGcancelConn *` | Параметр исходного C-объявления. |
+| `cancelConn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGcancelConn_f680df6ad3` | — |
 
 ```c
 extern char * PQcancelErrorMessage ( const PGcancelConn * cancelConn )
@@ -188,10 +190,10 @@ PQcancelErrorMessage
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`PQcancelErrorMessage`](../db.lm2#L18174):**
 
 ```lm2
-db\sql\postgresql_libpq\PQcancelErrorMessage(cancelConn := input_cancelConn)
+db\sql\postgresql_libpq\PQcancelErrorMessage(input_cancelConn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -204,9 +206,9 @@ db\sql\postgresql_libpq\PQcancelErrorMessage(cancelConn := input_cancelConn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cancelConn` | `PGcancelConn *` | Параметр исходного C-объявления. |
+| `cancelConn` | `@c.PGcancelConn` | — |
 
 ```c
 extern void PQcancelFinish ( PGcancelConn * cancelConn )
@@ -218,10 +220,10 @@ PQcancelFinish
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`PQcancelFinish`](../db.lm2#L19977):**
 
 ```lm2
-db\sql\postgresql_libpq\PQcancelFinish(cancelConn := input_cancelConn)
+db\sql\postgresql_libpq\PQcancelFinish(input_cancelConn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -234,9 +236,9 @@ db\sql\postgresql_libpq\PQcancelFinish(cancelConn := input_cancelConn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cancelConn` | `PGcancelConn *` | Параметр исходного C-объявления. |
+| `cancelConn` | `@c.PGcancelConn` | — |
 
 ```c
 extern PostgresPollingStatusType PQcancelPoll ( PGcancelConn * cancelConn )
@@ -250,10 +252,10 @@ PQcancelPoll
 
 **Native result:** `PostgresPollingStatusType`.
 
-**Форма вызова:**
+**Форма вызова [`PQcancelPoll`](../db.lm2#L19952):**
 
 ```lm2
-db\sql\postgresql_libpq\PQcancelPoll(cancelConn := input_cancelConn)
+db\sql\postgresql_libpq\PQcancelPoll(input_cancelConn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -266,9 +268,9 @@ db\sql\postgresql_libpq\PQcancelPoll(cancelConn := input_cancelConn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cancelConn` | `PGcancelConn *` | Параметр исходного C-объявления. |
+| `cancelConn` | `@c.PGcancelConn` | — |
 
 ```c
 extern void PQcancelReset ( PGcancelConn * cancelConn )
@@ -280,10 +282,10 @@ PQcancelReset
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`PQcancelReset`](../db.lm2#L19983):**
 
 ```lm2
-db\sql\postgresql_libpq\PQcancelReset(cancelConn := input_cancelConn)
+db\sql\postgresql_libpq\PQcancelReset(input_cancelConn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -296,9 +298,9 @@ db\sql\postgresql_libpq\PQcancelReset(cancelConn := input_cancelConn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cancelConn` | `const PGcancelConn *` | Параметр исходного C-объявления. |
+| `cancelConn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGcancelConn_f680df6ad3` | — |
 
 ```c
 extern int PQcancelSocket ( const PGcancelConn * cancelConn )
@@ -310,10 +312,10 @@ PQcancelSocket
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQcancelSocket`](../db.lm2#L18164):**
 
 ```lm2
-db\sql\postgresql_libpq\PQcancelSocket(cancelConn := input_cancelConn)
+db\sql\postgresql_libpq\PQcancelSocket(input_cancelConn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -326,9 +328,9 @@ db\sql\postgresql_libpq\PQcancelSocket(cancelConn := input_cancelConn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cancelConn` | `PGcancelConn *` | Параметр исходного C-объявления. |
+| `cancelConn` | `@c.PGcancelConn` | — |
 
 ```c
 extern int PQcancelStart ( PGcancelConn * cancelConn )
@@ -342,10 +344,10 @@ PQcancelStart
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQcancelStart`](../db.lm2#L19968):**
 
 ```lm2
-db\sql\postgresql_libpq\PQcancelStart(cancelConn := input_cancelConn)
+db\sql\postgresql_libpq\PQcancelStart(input_cancelConn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -358,9 +360,9 @@ db\sql\postgresql_libpq\PQcancelStart(cancelConn := input_cancelConn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cancelConn` | `const PGcancelConn *` | Параметр исходного C-объявления. |
+| `cancelConn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGcancelConn_f680df6ad3` | — |
 
 ```c
 extern ConnStatusType PQcancelStatus ( const PGcancelConn * cancelConn )
@@ -372,10 +374,10 @@ PQcancelStatus
 
 **Native result:** `ConnStatusType`.
 
-**Форма вызова:**
+**Форма вызова [`PQcancelStatus`](../db.lm2#L18154):**
 
 ```lm2
-db\sql\postgresql_libpq\PQcancelStatus(cancelConn := input_cancelConn)
+db\sql\postgresql_libpq\PQcancelStatus(input_cancelConn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -388,11 +390,11 @@ db\sql\postgresql_libpq\PQcancelStatus(cancelConn := input_cancelConn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `user` | `const char *` | Параметр исходного C-объявления. |
-| `passwd` | `const char *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `user` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `passwd` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern PGresult * PQchangePassword ( PGconn * conn , const char * user , const char * passwd )
@@ -410,10 +412,10 @@ PQresultStatus() следует вызывать для проверки return 
 
 **Native result:** `PGresult *`.
 
-**Форма вызова:**
+**Форма вызова [`PQchangePassword`](../db.lm2#L19118):**
 
 ```lm2
-db\sql\postgresql_libpq\PQchangePassword(conn := input_conn; user := input_user; passwd := input_passwd)
+db\sql\postgresql_libpq\PQchangePassword(input_conn input_user input_passwd)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -426,9 +428,9 @@ db\sql\postgresql_libpq\PQchangePassword(conn := input_conn; user := input_user;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `PGresult *` | Параметр исходного C-объявления. |
+| `res` | `@c.PGresult` | — |
 
 ```c
 extern void PQclear ( PGresult * res )
@@ -460,10 +462,10 @@ if (PQresultStatus(res) != PGRES_TUPLES_OK)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL и conninfo в argv либо переменных окружения PG*; по умолчанию dbname=postgres.
 
-**Форма вызова:**
+**Форма вызова [`PQclear`](../db.lm2#L20215):**
 
 ```lm2
-db\sql\postgresql_libpq\PQclear(res := input_res)
+db\sql\postgresql_libpq\PQclear(input_res)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -476,9 +478,9 @@ db\sql\postgresql_libpq\PQclear(res := input_res)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `const PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern int PQclientEncoding ( const PGconn * conn )
@@ -486,10 +488,10 @@ extern int PQclientEncoding ( const PGconn * conn )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQclientEncoding`](../db.lm2#L18216):**
 
 ```lm2
-db\sql\postgresql_libpq\PQclientEncoding(conn := input_conn)
+db\sql\postgresql_libpq\PQclientEncoding(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -504,10 +506,10 @@ db\sql\postgresql_libpq\PQclientEncoding(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `portal` | `const char *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `portal` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern PGresult * PQclosePortal ( PGconn * conn , const char * portal )
@@ -519,10 +521,10 @@ PQclosePortal Закрыть ранее созданный портал.
 
 **Native result:** `PGresult *`.
 
-**Форма вызова:**
+**Форма вызова [`PQclosePortal`](../db.lm2#L19302):**
 
 ```lm2
-db\sql\postgresql_libpq\PQclosePortal(conn := input_conn; portal := input_portal)
+db\sql\postgresql_libpq\PQclosePortal(input_conn input_portal)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -535,10 +537,10 @@ db\sql\postgresql_libpq\PQclosePortal(conn := input_conn; portal := input_portal
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `stmt` | `const char *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `stmt` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern PGresult * PQclosePrepared ( PGconn * conn , const char * stmt )
@@ -553,10 +555,10 @@ PQclosePrepared Закрыть ранее подготовленный опер�
 
 **Native result:** `PGresult *`.
 
-**Форма вызова:**
+**Форма вызова [`PQclosePrepared`](../db.lm2#L19368):**
 
 ```lm2
-db\sql\postgresql_libpq\PQclosePrepared(conn := input_conn; stmt := input_stmt)
+db\sql\postgresql_libpq\PQclosePrepared(input_conn input_stmt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -569,9 +571,9 @@ db\sql\postgresql_libpq\PQclosePrepared(conn := input_conn; stmt := input_stmt)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `PGresult *` | Параметр исходного C-объявления. |
+| `res` | `@c.PGresult` | — |
 
 ```c
 extern char * PQcmdStatus ( PGresult * res )
@@ -579,10 +581,10 @@ extern char * PQcmdStatus ( PGresult * res )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`PQcmdStatus`](../db.lm2#L20199):**
 
 ```lm2
-db\sql\postgresql_libpq\PQcmdStatus(res := input_res)
+db\sql\postgresql_libpq\PQcmdStatus(input_res)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -597,9 +599,9 @@ db\sql\postgresql_libpq\PQcmdStatus(res := input_res)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `PGresult *` | Параметр исходного C-объявления. |
+| `res` | `@c.PGresult` | — |
 
 ```c
 extern char * PQcmdTuples ( PGresult * res )
@@ -611,10 +613,10 @@ XXX: вероятно, это должно вернуть int.
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`PQcmdTuples`](../db.lm2#L20206):**
 
 ```lm2
-db\sql\postgresql_libpq\PQcmdTuples(res := input_res)
+db\sql\postgresql_libpq\PQcmdTuples(input_res)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -646,7 +648,7 @@ PQconndefaults
 
 **Native result:** `PQconninfoOption *`.
 
-**Форма вызова:**
+**Форма вызова [`PQconndefaults`](../db.lm2#L19921):**
 
 ```lm2
 db\sql\postgresql_libpq\PQconndefaults()
@@ -662,9 +664,9 @@ db\sql\postgresql_libpq\PQconndefaults()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern PostgresPollingStatusType PQconnectPoll ( PGconn * conn )
@@ -689,10 +691,10 @@ o Если ваш сервер хочет использовать аутент�
 
 **Native result:** `PostgresPollingStatusType`.
 
-**Форма вызова:**
+**Форма вызова [`PQconnectPoll`](../db.lm2#L19994):**
 
 ```lm2
-db\sql\postgresql_libpq\PQconnectPoll(conn := input_conn)
+db\sql\postgresql_libpq\PQconnectPoll(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -705,9 +707,9 @@ db\sql\postgresql_libpq\PQconnectPoll(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conninfo` | `const char *` | Параметр исходного C-объявления. |
+| `conninfo` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern PGconn * PQconnectStart ( const char * conninfo )
@@ -727,10 +729,10 @@ PQconnectStart
 
 **Native result:** `PGconn *`.
 
-**Форма вызова:**
+**Форма вызова [`PQconnectStart`](../db.lm2#L18403):**
 
 ```lm2
-db\sql\postgresql_libpq\PQconnectStart(conninfo := input_conninfo)
+db\sql\postgresql_libpq\PQconnectStart(input_conninfo)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -743,11 +745,11 @@ db\sql\postgresql_libpq\PQconnectStart(conninfo := input_conninfo)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `keywords` | `const char * const *` | Параметр исходного C-объявления. |
-| `values` | `const char * const *` | Параметр исходного C-объявления. |
-| `expand_dbname` | `int` | Параметр исходного C-объявления. |
+| `keywords` | `c.lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8` | — |
+| `values` | `c.lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8` | — |
+| `expand_dbname` | `int` | — |
 
 ```c
 extern PGconn * PQconnectStartParams ( const char * const * keywords , const char * const * values , int expand_dbname )
@@ -765,10 +767,10 @@ PQconnectStartParams
 
 **Native result:** `PGconn *`.
 
-**Форма вызова:**
+**Форма вызова [`PQconnectStartParams`](../db.lm2#L18818):**
 
 ```lm2
-db\sql\postgresql_libpq\PQconnectStartParams(keywords := input_keywords; values := input_values; expand_dbname := input_expand_dbname)
+db\sql\postgresql_libpq\PQconnectStartParams(input_keywords input_values input_expand_dbname)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -781,9 +783,9 @@ db\sql\postgresql_libpq\PQconnectStartParams(keywords := input_keywords; values 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conninfo` | `const char *` | Параметр исходного C-объявления. |
+| `conninfo` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern PGconn * PQconnectdb ( const char * conninfo )
@@ -828,10 +830,10 @@ if (PQstatus(conn) != CONNECTION_OK)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL и conninfo в argv либо переменных окружения PG*; по умолчанию dbname=postgres.
 
-**Форма вызова:**
+**Форма вызова [`PQconnectdb`](../db.lm2#L18409):**
 
 ```lm2
-db\sql\postgresql_libpq\PQconnectdb(conninfo := input_conninfo)
+db\sql\postgresql_libpq\PQconnectdb(input_conninfo)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -844,11 +846,11 @@ db\sql\postgresql_libpq\PQconnectdb(conninfo := input_conninfo)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `keywords` | `const char * const *` | Параметр исходного C-объявления. |
-| `values` | `const char * const *` | Параметр исходного C-объявления. |
-| `expand_dbname` | `int` | Параметр исходного C-объявления. |
+| `keywords` | `c.lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8` | — |
+| `values` | `c.lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8` | — |
+| `expand_dbname` | `int` | — |
 
 ```c
 extern PGconn * PQconnectdbParams ( const char * const * keywords , const char * const * values , int expand_dbname )
@@ -873,10 +875,10 @@ const char *values[] = {"value1", "value2", NULL}
 
 **Native result:** `PGconn *`.
 
-**Форма вызова:**
+**Форма вызова [`PQconnectdbParams`](../db.lm2#L18826):**
 
 ```lm2
-db\sql\postgresql_libpq\PQconnectdbParams(keywords := input_keywords; values := input_values; expand_dbname := input_expand_dbname)
+db\sql\postgresql_libpq\PQconnectdbParams(input_keywords input_values input_expand_dbname)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -889,9 +891,9 @@ db\sql\postgresql_libpq\PQconnectdbParams(keywords := input_keywords; values := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `const PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern int PQconnectionNeedsPassword ( const PGconn * conn )
@@ -899,10 +901,10 @@ extern int PQconnectionNeedsPassword ( const PGconn * conn )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQconnectionNeedsPassword`](../db.lm2#L18221):**
 
 ```lm2
-db\sql\postgresql_libpq\PQconnectionNeedsPassword(conn := input_conn)
+db\sql\postgresql_libpq\PQconnectionNeedsPassword(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -917,9 +919,9 @@ db\sql\postgresql_libpq\PQconnectionNeedsPassword(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `const PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern int PQconnectionUsedGSSAPI ( const PGconn * conn )
@@ -927,10 +929,10 @@ extern int PQconnectionUsedGSSAPI ( const PGconn * conn )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQconnectionUsedGSSAPI`](../db.lm2#L18226):**
 
 ```lm2
-db\sql\postgresql_libpq\PQconnectionUsedGSSAPI(conn := input_conn)
+db\sql\postgresql_libpq\PQconnectionUsedGSSAPI(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -945,9 +947,9 @@ db\sql\postgresql_libpq\PQconnectionUsedGSSAPI(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `const PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern int PQconnectionUsedPassword ( const PGconn * conn )
@@ -955,10 +957,10 @@ extern int PQconnectionUsedPassword ( const PGconn * conn )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQconnectionUsedPassword`](../db.lm2#L18231):**
 
 ```lm2
-db\sql\postgresql_libpq\PQconnectionUsedPassword(conn := input_conn)
+db\sql\postgresql_libpq\PQconnectionUsedPassword(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -973,9 +975,9 @@ db\sql\postgresql_libpq\PQconnectionUsedPassword(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern PQconninfoOption * PQconninfo ( PGconn * conn )
@@ -987,10 +989,10 @@ extern PQconninfoOption * PQconninfo ( PGconn * conn )
 
 **Native result:** `PQconninfoOption *`.
 
-**Форма вызова:**
+**Форма вызова [`PQconninfo`](../db.lm2#L20168):**
 
 ```lm2
-db\sql\postgresql_libpq\PQconninfo(conn := input_conn)
+db\sql\postgresql_libpq\PQconninfo(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1003,9 +1005,9 @@ db\sql\postgresql_libpq\PQconninfo(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `connOptions` | `PQconninfoOption *` | Параметр исходного C-объявления. |
+| `connOptions` | `@c.PQconninfoOption` | — |
 
 ```c
 extern void PQconninfoFree ( PQconninfoOption * connOptions )
@@ -1015,10 +1017,10 @@ extern void PQconninfoFree ( PQconninfoOption * connOptions )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`PQconninfoFree`](../db.lm2#L20225):**
 
 ```lm2
-db\sql\postgresql_libpq\PQconninfoFree(connOptions := input_connOptions)
+db\sql\postgresql_libpq\PQconninfoFree(input_connOptions)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1031,10 +1033,10 @@ db\sql\postgresql_libpq\PQconninfoFree(connOptions := input_connOptions)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conninfo` | `const char *` | Параметр исходного C-объявления. |
-| `errmsg` | `char * *` | Параметр исходного C-объявления. |
+| `conninfo` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `errmsg` | `@@char` | — |
 
 ```c
 extern PQconninfoOption * PQconninfoParse ( const char * conninfo , char * * errmsg )
@@ -1053,10 +1055,10 @@ PQconninfoParse
 
 **Native result:** `PQconninfoOption *`.
 
-**Форма вызова:**
+**Форма вызова [`PQconninfoParse`](../db.lm2#L18789):**
 
 ```lm2
-db\sql\postgresql_libpq\PQconninfoParse(conninfo := input_conninfo; errmsg := input_errmsg)
+db\sql\postgresql_libpq\PQconninfoParse(input_conninfo input_errmsg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1069,9 +1071,9 @@ db\sql\postgresql_libpq\PQconninfoParse(conninfo := input_conninfo; errmsg := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern int PQconsumeInput ( PGconn * conn )
@@ -1101,10 +1103,10 @@ while ((notify = PQnotifies(conn)) != NULL)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL и четыре команды NOTIFY TBL2 из второго клиента; дополнительный SQL-файл показывает вариант с rule.
 
-**Форма вызова:**
+**Форма вызова [`PQconsumeInput`](../db.lm2#L20019):**
 
 ```lm2
-db\sql\postgresql_libpq\PQconsumeInput(conn := input_conn)
+db\sql\postgresql_libpq\PQconsumeInput(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1117,10 +1119,10 @@ db\sql\postgresql_libpq\PQconsumeInput(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const PGresult *` | Параметр исходного C-объявления. |
-| `flags` | `int` | Параметр исходного C-объявления. |
+| `src` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `flags` | `int` | — |
 
 ```c
 extern PGresult * PQcopyResult ( const PGresult * src , int flags )
@@ -1145,10 +1147,10 @@ PG_COPYRES_NOTICEHOOKS — скопируйте перехватчики уве�
 
 **Native result:** `PGresult *`.
 
-**Форма вызова:**
+**Форма вызова [`PQcopyResult`](../db.lm2#L18712):**
 
 ```lm2
-db\sql\postgresql_libpq\PQcopyResult(src := input_src; flags := input_flags)
+db\sql\postgresql_libpq\PQcopyResult(input_src input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1161,9 +1163,9 @@ db\sql\postgresql_libpq\PQcopyResult(src := input_src; flags := input_flags)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `const PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern char * PQdb ( const PGconn * conn )
@@ -1175,10 +1177,10 @@ function доступа для object PGconn
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`PQdb`](../db.lm2#L18270):**
 
 ```lm2
-db\sql\postgresql_libpq\PQdb(conn := input_conn)
+db\sql\postgresql_libpq\PQdb(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1191,11 +1193,11 @@ db\sql\postgresql_libpq\PQdb(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `PGauthData` | Параметр исходного C-объявления. |
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `data` | `void *` | Параметр исходного C-объявления. |
+| `type` | `c.PGauthData` | — |
+| `conn` | `@c.PGconn` | — |
+| `data` | `@` | — |
 
 ```c
 extern int PQdefaultAuthDataHook ( PGauthData type , PGconn * conn , void * data )
@@ -1203,10 +1205,10 @@ extern int PQdefaultAuthDataHook ( PGauthData type , PGconn * conn , void * data
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQdefaultAuthDataHook`](../db.lm2#L18516):**
 
 ```lm2
-db\sql\postgresql_libpq\PQdefaultAuthDataHook(type := input_type; conn := input_conn; data := input_data)
+db\sql\postgresql_libpq\PQdefaultAuthDataHook(input_type input_conn input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1221,11 +1223,11 @@ db\sql\postgresql_libpq\PQdefaultAuthDataHook(type := input_type; conn := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `char *` | Параметр исходного C-объявления. |
-| `size` | `int` | Параметр исходного C-объявления. |
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
+| `buf` | `@char` | — |
+| `size` | `int` | — |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern int PQdefaultSSLKeyPassHook_OpenSSL ( char * buf , int size , PGconn * conn )
@@ -1235,10 +1237,10 @@ extern int PQdefaultSSLKeyPassHook_OpenSSL ( char * buf , int size , PGconn * co
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQdefaultSSLKeyPassHook_OpenSSL`](../db.lm2#L19864):**
 
 ```lm2
-db\sql\postgresql_libpq\PQdefaultSSLKeyPassHook_OpenSSL(buf := input_buf; size := input_size; conn := input_conn)
+db\sql\postgresql_libpq\PQdefaultSSLKeyPassHook_OpenSSL(input_buf input_size input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1251,10 +1253,10 @@ db\sql\postgresql_libpq\PQdefaultSSLKeyPassHook_OpenSSL(buf := input_buf; size :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `portal` | `const char *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `portal` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern PGresult * PQdescribePortal ( PGconn * conn , const char * portal )
@@ -1267,10 +1269,10 @@ DECLARE CURSOR .
 
 **Native result:** `PGresult *`.
 
-**Форма вызова:**
+**Форма вызова [`PQdescribePortal`](../db.lm2#L19309):**
 
 ```lm2
-db\sql\postgresql_libpq\PQdescribePortal(conn := input_conn; portal := input_portal)
+db\sql\postgresql_libpq\PQdescribePortal(input_conn input_portal)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1283,10 +1285,10 @@ db\sql\postgresql_libpq\PQdescribePortal(conn := input_conn; portal := input_por
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `stmt` | `const char *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `stmt` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern PGresult * PQdescribePrepared ( PGconn * conn , const char * stmt )
@@ -1302,10 +1304,10 @@ PQdescribePrepared Получить информацию о ранее подг�
 
 **Native result:** `PGresult *`.
 
-**Форма вызова:**
+**Форма вызова [`PQdescribePrepared`](../db.lm2#L19375):**
 
 ```lm2
-db\sql\postgresql_libpq\PQdescribePrepared(conn := input_conn; stmt := input_stmt)
+db\sql\postgresql_libpq\PQdescribePrepared(input_conn input_stmt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1318,14 +1320,14 @@ db\sql\postgresql_libpq\PQdescribePrepared(conn := input_conn; stmt := input_stm
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `const PGresult *` | Параметр исходного C-объявления. |
-| `fp` | `FILE *` | Параметр исходного C-объявления. |
-| `fillAlign` | `int` | Параметр исходного C-объявления. |
-| `fieldSep` | `const char *` | Параметр исходного C-объявления. |
-| `printHeader` | `int` | Параметр исходного C-объявления. |
-| `quiet` | `int` | Параметр исходного C-объявления. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `fp` | `@c.FILE` | Куда направлять вывод. |
+| `fillAlign` | `int` | Дополнять поля пробелами. |
+| `fieldSep` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | Разделитель полей. |
+| `printHeader` | `int` | Выводить ли headers. |
+| `quiet` | `int` | — |
 
 ```c
 extern void PQdisplayTuples ( const PGresult * res , FILE * fp , int fillAlign , const char * fieldSep , int printHeader , int quiet )
@@ -1335,15 +1337,15 @@ extern void PQdisplayTuples ( const PGresult * res , FILE * fp , int fillAlign ,
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`PQdisplayTuples`](../db.lm2#L18591):**
 
 ```lm2
-db\sql\postgresql_libpq\PQdisplayTuples(res := input_res; fp := input_fp; fillAlign := input_fillAlign; fieldSep := input_fieldSep; printHeader := input_printHeader; quiet := input_quiet)
+db\sql\postgresql_libpq\PQdisplayTuples(input_res input_fp input_fillAlign input_fieldSep input_printHeader input_quiet)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [libpq-fe.h:668](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L668) · [libpq-fe.h:671](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L671)
+Источник: [libpq-fe.h:668](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L668) · [libpq-fe.h:671](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L671) · [fe-print.c:608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-print.c#L608) · [fe-print.c:607](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-print.c#L607) · [fe-print.c:606](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-print.c#L606) · [fe-print.c:609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-print.c#L609)
 
 
 <a id="method-capi_05556c4ba271a7d9"></a>
@@ -1351,10 +1353,10 @@ db\sql\postgresql_libpq\PQdisplayTuples(res := input_res; fp := input_fp; fillAl
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const char *` | Параметр исходного C-объявления. |
-| `encoding` | `int` | Параметр исходного C-объявления. |
+| `s` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `encoding` | `int` | — |
 
 ```c
 extern int PQdsplen ( const char * s , int encoding )
@@ -1366,10 +1368,10 @@ extern int PQdsplen ( const char * s , int encoding )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQdsplen`](../db.lm2#L18762):**
 
 ```lm2
-db\sql\postgresql_libpq\PQdsplen(s := input_s; encoding := input_encoding)
+db\sql\postgresql_libpq\PQdsplen(input_s input_encoding)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1382,10 +1384,10 @@ db\sql\postgresql_libpq\PQdsplen(s := input_s; encoding := input_encoding)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `passwd` | `const char *` | Параметр исходного C-объявления. |
-| `user` | `const char *` | Параметр исходного C-объявления. |
+| `passwd` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `user` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern char * PQencryptPassword ( const char * passwd , const char * user )
@@ -1397,10 +1399,10 @@ PQencryptPassword — экспортированная процедура шиф
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`PQencryptPassword`](../db.lm2#L18431):**
 
 ```lm2
-db\sql\postgresql_libpq\PQencryptPassword(passwd := input_passwd; user := input_user)
+db\sql\postgresql_libpq\PQencryptPassword(input_passwd input_user)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1413,12 +1415,12 @@ db\sql\postgresql_libpq\PQencryptPassword(passwd := input_passwd; user := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `passwd` | `const char *` | Параметр исходного C-объявления. |
-| `user` | `const char *` | Параметр исходного C-объявления. |
-| `algorithm` | `const char *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `passwd` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `user` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `algorithm` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern char * PQencryptPasswordConn ( PGconn * conn , const char * passwd , const char * user , const char * algorithm )
@@ -1435,10 +1437,10 @@ return value представляет собой string malloc.  Клиент м
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`PQencryptPasswordConn`](../db.lm2#L19222):**
 
 ```lm2
-db\sql\postgresql_libpq\PQencryptPasswordConn(conn := input_conn; passwd := input_passwd; user := input_user; algorithm := input_algorithm)
+db\sql\postgresql_libpq\PQencryptPasswordConn(input_conn input_passwd input_user input_algorithm)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1451,9 +1453,9 @@ db\sql\postgresql_libpq\PQencryptPasswordConn(conn := input_conn; passwd := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern int PQendcopy ( PGconn * conn )
@@ -1465,10 +1467,10 @@ PQendcopy После завершения части передачи данны
 
 **Результат:** 0 в случае успеха 1 в случае неудачи
 
-**Форма вызова:**
+**Форма вызова [`PQendcopy`](../db.lm2#L20027):**
 
 ```lm2
-db\sql\postgresql_libpq\PQendcopy(conn := input_conn)
+db\sql\postgresql_libpq\PQendcopy(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1481,9 +1483,9 @@ db\sql\postgresql_libpq\PQendcopy(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern int PQenterPipelineMode ( PGconn * conn )
@@ -1505,10 +1507,10 @@ PQenterPipelineMode Переводит неактивное соединение
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQenterPipelineMode`](../db.lm2#L20033):**
 
 ```lm2
-db\sql\postgresql_libpq\PQenterPipelineMode(conn := input_conn)
+db\sql\postgresql_libpq\PQenterPipelineMode(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1533,7 +1535,7 @@ extern int PQenv2encoding ( void )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQenv2encoding`](../db.lm2#L19900):**
 
 ```lm2
 db\sql\postgresql_libpq\PQenv2encoding()
@@ -1549,9 +1551,9 @@ db\sql\postgresql_libpq\PQenv2encoding()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `const PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern char * PQerrorMessage ( const PGconn * conn )
@@ -1579,10 +1581,10 @@ if (PQresultStatus(res) != PGRES_TUPLES_OK)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL и conninfo в argv либо переменных окружения PG*; по умолчанию dbname=postgres.
 
-**Форма вызова:**
+**Форма вызова [`PQerrorMessage`](../db.lm2#L18275):**
 
 ```lm2
-db\sql\postgresql_libpq\PQerrorMessage(conn := input_conn)
+db\sql\postgresql_libpq\PQerrorMessage(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1597,11 +1599,11 @@ db\sql\postgresql_libpq\PQerrorMessage(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `from` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `from_length` | `size_t` | Параметр исходного C-объявления. |
-| `to_length` | `size_t *` | Параметр исходного C-объявления. |
+| `from` | `c.lmx_postgresql_postgresql_libpq_readonly_unsigned_char_44704e9f8f` | — |
+| `from_length` | `size_t` | — |
+| `to_length` | `@size_t` | — |
 
 ```c
 extern unsigned char * PQescapeBytea ( const unsigned char * from , size_t from_length , size_t * to_length )
@@ -1609,10 +1611,10 @@ extern unsigned char * PQescapeBytea ( const unsigned char * from , size_t from_
 
 **Native result:** `unsigned char *`.
 
-**Форма вызова:**
+**Форма вызова [`PQescapeBytea`](../db.lm2#L18840):**
 
 ```lm2
-db\sql\postgresql_libpq\PQescapeBytea(from := input_from; from_length := input_from_length; to_length := input_to_length)
+db\sql\postgresql_libpq\PQescapeBytea(input_from input_from_length input_to_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1627,12 +1629,12 @@ db\sql\postgresql_libpq\PQescapeBytea(from := input_from; from_length := input_f
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `from` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `from_length` | `size_t` | Параметр исходного C-объявления. |
-| `to_length` | `size_t *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `from` | `c.lmx_postgresql_postgresql_libpq_readonly_unsigned_char_44704e9f8f` | — |
+| `from_length` | `size_t` | — |
+| `to_length` | `@size_t` | — |
 
 ```c
 extern unsigned char * PQescapeByteaConn ( PGconn * conn , const unsigned char * from , size_t from_length , size_t * to_length )
@@ -1640,10 +1642,10 @@ extern unsigned char * PQescapeByteaConn ( PGconn * conn , const unsigned char *
 
 **Native result:** `unsigned char *`.
 
-**Форма вызова:**
+**Форма вызова [`PQescapeByteaConn`](../db.lm2#L19473):**
 
 ```lm2
-db\sql\postgresql_libpq\PQescapeByteaConn(conn := input_conn; from := input_from; from_length := input_from_length; to_length := input_to_length)
+db\sql\postgresql_libpq\PQescapeByteaConn(input_conn input_from input_from_length input_to_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1658,11 +1660,11 @@ db\sql\postgresql_libpq\PQescapeByteaConn(conn := input_conn; from := input_from
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `str` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `str` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `len` | `size_t` | — |
 
 ```c
 extern char * PQescapeIdentifier ( PGconn * conn , const char * str , size_t len )
@@ -1670,10 +1672,10 @@ extern char * PQescapeIdentifier ( PGconn * conn , const char * str , size_t len
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`PQescapeIdentifier`](../db.lm2#L19450):**
 
 ```lm2
-db\sql\postgresql_libpq\PQescapeIdentifier(conn := input_conn; str := input_str; len := input_len)
+db\sql\postgresql_libpq\PQescapeIdentifier(input_conn input_str input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1688,11 +1690,11 @@ db\sql\postgresql_libpq\PQescapeIdentifier(conn := input_conn; str := input_str;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `str` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `str` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `len` | `size_t` | — |
 
 ```c
 extern char * PQescapeLiteral ( PGconn * conn , const char * str , size_t len )
@@ -1700,10 +1702,10 @@ extern char * PQescapeLiteral ( PGconn * conn , const char * str , size_t len )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`PQescapeLiteral`](../db.lm2#L19457):**
 
 ```lm2
-db\sql\postgresql_libpq\PQescapeLiteral(conn := input_conn; str := input_str; len := input_len)
+db\sql\postgresql_libpq\PQescapeLiteral(input_conn input_str input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1718,11 +1720,11 @@ db\sql\postgresql_libpq\PQescapeLiteral(conn := input_conn; str := input_str; le
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `to` | `char *` | Параметр исходного C-объявления. |
-| `from` | `const char *` | Параметр исходного C-объявления. |
-| `length` | `size_t` | Параметр исходного C-объявления. |
+| `to` | `@char` | — |
+| `from` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `length` | `size_t` | — |
 
 ```c
 extern size_t PQescapeString ( char * to , const char * from , size_t length )
@@ -1732,10 +1734,10 @@ extern size_t PQescapeString ( char * to , const char * from , size_t length )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`PQescapeString`](../db.lm2#L19848):**
 
 ```lm2
-db\sql\postgresql_libpq\PQescapeString(to := input_to; from := input_from; length := input_length)
+db\sql\postgresql_libpq\PQescapeString(input_to input_from input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1748,13 +1750,13 @@ db\sql\postgresql_libpq\PQescapeString(to := input_to; from := input_from; lengt
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `to` | `char *` | Параметр исходного C-объявления. |
-| `from` | `const char *` | Параметр исходного C-объявления. |
-| `length` | `size_t` | Параметр исходного C-объявления. |
-| `error` | `int *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `to` | `@char` | — |
+| `from` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `length` | `size_t` | — |
+| `error` | `@int` | — |
 
 ```c
 extern size_t PQescapeStringConn ( PGconn * conn , char * to , const char * from , size_t length , int * error )
@@ -1764,10 +1766,10 @@ extern size_t PQescapeStringConn ( PGconn * conn , char * to , const char * from
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`PQescapeStringConn`](../db.lm2#L19717):**
 
 ```lm2
-db\sql\postgresql_libpq\PQescapeStringConn(conn := input_conn; to := input_to; from := input_from; length := input_length; error := input_error)
+db\sql\postgresql_libpq\PQescapeStringConn(input_conn input_to input_from input_length input_error)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1780,10 +1782,10 @@ db\sql\postgresql_libpq\PQescapeStringConn(conn := input_conn; to := input_to; f
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `query` | `const char *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `query` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern PGresult * PQexec ( PGconn * conn , const char * query )
@@ -1819,10 +1821,10 @@ if (PQresultStatus(res) != PGRES_TUPLES_OK)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL и conninfo в argv либо переменных окружения PG*; по умолчанию dbname=postgres.
 
-**Форма вызова:**
+**Форма вызова [`PQexec`](../db.lm2#L19335):**
 
 ```lm2
-db\sql\postgresql_libpq\PQexec(conn := input_conn; query := input_query)
+db\sql\postgresql_libpq\PQexec(input_conn input_query)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1835,16 +1837,16 @@ db\sql\postgresql_libpq\PQexec(conn := input_conn; query := input_query)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `command` | `const char *` | Параметр исходного C-объявления. |
-| `nParams` | `int` | Параметр исходного C-объявления. |
-| `paramTypes` | `const Oid *` | Параметр исходного C-объявления. |
-| `paramValues` | `const char * const *` | Параметр исходного C-объявления. |
-| `paramLengths` | `const int *` | Параметр исходного C-объявления. |
-| `paramFormats` | `const int *` | Параметр исходного C-объявления. |
-| `resultFormat` | `int` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `command` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `nParams` | `int` | — |
+| `paramTypes` | `c.lmx_postgresql_postgresql_libpq_readonly_Oid_7a296059db` | — |
+| `paramValues` | `c.lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8` | — |
+| `paramLengths` | `c.lmx_postgresql_postgresql_libpq_readonly_int_1ad58123de` | — |
+| `paramFormats` | `c.lmx_postgresql_postgresql_libpq_readonly_int_1ad58123de` | — |
+| `resultFormat` | `int` | — |
 
 ```c
 extern PGresult * PQexecParams ( PGconn * conn , const char * command , int nParams , const Oid * paramTypes , const char * const * paramValues , const int * paramLengths , const int * paramFormats , int resultFormat )
@@ -1874,10 +1876,10 @@ res = PQexecParams(conn,
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL; сначала выполните соседний testlibpq3.sql в отдельной тестовой БД.
 
-**Форма вызова:**
+**Форма вызова [`PQexecParams`](../db.lm2#L19181):**
 
 ```lm2
-db\sql\postgresql_libpq\PQexecParams(conn := input_conn; command := input_command; nParams := input_nParams; paramTypes := input_paramTypes; paramValues := input_paramValues; paramLengths := input_paramLengths; paramFormats := input_paramFormats; resultFormat := input_resultFormat)
+db\sql\postgresql_libpq\PQexecParams(input_conn input_command input_nParams input_paramTypes input_paramValues input_paramLengths input_paramFormats input_resultFormat)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1890,15 +1892,15 @@ db\sql\postgresql_libpq\PQexecParams(conn := input_conn; command := input_comman
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `stmtName` | `const char *` | Параметр исходного C-объявления. |
-| `nParams` | `int` | Параметр исходного C-объявления. |
-| `paramValues` | `const char * const *` | Параметр исходного C-объявления. |
-| `paramLengths` | `const int *` | Параметр исходного C-объявления. |
-| `paramFormats` | `const int *` | Параметр исходного C-объявления. |
-| `resultFormat` | `int` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `stmtName` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `nParams` | `int` | — |
+| `paramValues` | `c.lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8` | — |
+| `paramLengths` | `c.lmx_postgresql_postgresql_libpq_readonly_int_1ad58123de` | — |
+| `paramFormats` | `c.lmx_postgresql_postgresql_libpq_readonly_int_1ad58123de` | — |
+| `resultFormat` | `int` | — |
 
 ```c
 extern PGresult * PQexecPrepared ( PGconn * conn , const char * stmtName , int nParams , const char * const * paramValues , const int * paramLengths , const int * paramFormats , int resultFormat )
@@ -1908,10 +1910,10 @@ PQexecPrepared Как и PQexec, но выполняет заранее подг
 
 **Native result:** `PGresult *`.
 
-**Форма вызова:**
+**Форма вызова [`PQexecPrepared`](../db.lm2#L19080):**
 
 ```lm2
-db\sql\postgresql_libpq\PQexecPrepared(conn := input_conn; stmtName := input_stmtName; nParams := input_nParams; paramValues := input_paramValues; paramLengths := input_paramLengths; paramFormats := input_paramFormats; resultFormat := input_resultFormat)
+db\sql\postgresql_libpq\PQexecPrepared(input_conn input_stmtName input_nParams input_paramValues input_paramLengths input_paramFormats input_resultFormat)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1924,9 +1926,9 @@ db\sql\postgresql_libpq\PQexecPrepared(conn := input_conn; stmtName := input_stm
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern int PQexitPipelineMode ( PGconn * conn )
@@ -1940,10 +1942,10 @@ PQexitPipelineMode Завершить режим конвейера и верн�
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQexitPipelineMode`](../db.lm2#L20039):**
 
 ```lm2
-db\sql\postgresql_libpq\PQexitPipelineMode(conn := input_conn)
+db\sql\postgresql_libpq\PQexitPipelineMode(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1956,10 +1958,10 @@ db\sql\postgresql_libpq\PQexitPipelineMode(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `const PGresult *` | Параметр исходного C-объявления. |
-| `field_num` | `int` | Параметр исходного C-объявления. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `field_num` | `int` | — |
 
 ```c
 extern int PQfformat ( const PGresult * res , int field_num )
@@ -1967,10 +1969,10 @@ extern int PQfformat ( const PGresult * res , int field_num )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQfformat`](../db.lm2#L18647):**
 
 ```lm2
-db\sql\postgresql_libpq\PQfformat(res := input_res; field_num := input_field_num)
+db\sql\postgresql_libpq\PQfformat(input_res input_field_num)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1985,9 +1987,9 @@ db\sql\postgresql_libpq\PQfformat(res := input_res; field_num := input_field_num
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern void PQfinish ( PGconn * conn )
@@ -2019,10 +2021,10 @@ main(int argc, char **argv)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL и conninfo в argv либо переменных окружения PG*; по умолчанию dbname=postgres.
 
-**Форма вызова:**
+**Форма вызова [`PQfinish`](../db.lm2#L20177):**
 
 ```lm2
-db\sql\postgresql_libpq\PQfinish(conn := input_conn)
+db\sql\postgresql_libpq\PQfinish(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2035,10 +2037,10 @@ db\sql\postgresql_libpq\PQfinish(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `res` | `PGresult *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `res` | `@c.PGresult` | — |
 
 ```c
 extern int PQfireResultCreateEvents ( PGconn * conn , PGresult * res )
@@ -2052,10 +2054,10 @@ argument conn может быть NULL, если процедуры обрабо
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQfireResultCreateEvents`](../db.lm2#L19698):**
 
 ```lm2
-db\sql\postgresql_libpq\PQfireResultCreateEvents(conn := input_conn; res := input_res)
+db\sql\postgresql_libpq\PQfireResultCreateEvents(input_conn input_res)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2068,9 +2070,9 @@ db\sql\postgresql_libpq\PQfireResultCreateEvents(conn := input_conn; res := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern int PQflush ( PGconn * conn )
@@ -2082,10 +2084,10 @@ extern int PQflush ( PGconn * conn )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQflush`](../db.lm2#L20045):**
 
 ```lm2
-db\sql\postgresql_libpq\PQflush(conn := input_conn)
+db\sql\postgresql_libpq\PQflush(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2098,10 +2100,10 @@ db\sql\postgresql_libpq\PQflush(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `const PGresult *` | Параметр исходного C-объявления. |
-| `field_num` | `int` | Параметр исходного C-объявления. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `field_num` | `int` | — |
 
 ```c
 extern int PQfmod ( const PGresult * res , int field_num )
@@ -2109,10 +2111,10 @@ extern int PQfmod ( const PGresult * res , int field_num )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQfmod`](../db.lm2#L18653):**
 
 ```lm2
-db\sql\postgresql_libpq\PQfmod(res := input_res; field_num := input_field_num)
+db\sql\postgresql_libpq\PQfmod(input_res input_field_num)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2127,15 +2129,15 @@ db\sql\postgresql_libpq\PQfmod(res := input_res; field_num := input_field_num)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `fnid` | `int` | Параметр исходного C-объявления. |
-| `result_buf` | `int *` | Параметр исходного C-объявления. |
-| `result_len` | `int *` | Параметр исходного C-объявления. |
-| `result_is_int` | `int` | Параметр исходного C-объявления. |
-| `args` | `const PQArgBlock *` | Параметр исходного C-объявления. |
-| `nargs` | `int` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | Соединение с backend. |
+| `fnid` | `int` | OID вызываемой function. |
+| `result_buf` | `@int` | Pointer на result buffer. |
+| `result_len` | `@int` | Сюда записывается фактическая length результата. |
+| `result_is_int` | `int` | Если result — integer, должно быть 1; иначе — 0. |
+| `args` | `c.lmx_postgresql_postgresql_libpq_readonly_PQArgBlock_d1db5c040a` | Pointer на array arguments function; каждый содержит length, признак integer и value/pointer. |
+| `nargs` | `int` | Число arguments в array args. |
 
 ```c
 extern PGresult * PQfn ( PGconn * conn , int fnid , int * result_buf , int * result_len , int result_is_int , const PQArgBlock * args , int nargs )
@@ -2155,15 +2157,15 @@ NULL при сбое связи.  conn->errorMessage будет установл
 
 **Native result:** `PGresult *`.
 
-**Форма вызова:**
+**Форма вызова [`PQfn`](../db.lm2#L19658):**
 
 ```lm2
-db\sql\postgresql_libpq\PQfn(conn := input_conn; fnid := input_fnid; result_buf := input_result_buf; result_len := input_result_len; result_is_int := input_result_is_int; args := input_args; nargs := input_nargs)
+db\sql\postgresql_libpq\PQfn(input_conn input_fnid input_result_buf input_result_len input_result_is_int input_args input_nargs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [fe-exec.c:2975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2975) · [libpq-fe.h:569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L569) · [libpq-fe.h:573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L573)
+Источник: [fe-exec.c:2975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2975) · [libpq-fe.h:569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L569) · [libpq-fe.h:573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L573) · [fe-exec.c:2984](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2984) · [fe-exec.c:2978](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2978) · [fe-exec.c:2979](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2979) · [fe-exec.c:2986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2986) · [fe-exec.c:2980](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2980) · [fe-exec.c:2982](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2982) · [fe-exec.c:2981](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2981)
 
 
 <a id="method-capi_19121871f8b2c522"></a>
@@ -2171,10 +2173,10 @@ db\sql\postgresql_libpq\PQfn(conn := input_conn; fnid := input_fnid; result_buf 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `const PGresult *` | Параметр исходного C-объявления. |
-| `field_num` | `int` | Параметр исходного C-объявления. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `field_num` | `int` | — |
 
 ```c
 extern char * PQfname ( const PGresult * res , int field_num )
@@ -2204,10 +2206,10 @@ for (i = 0; i < PQntuples(res); i++)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL и conninfo в argv либо переменных окружения PG*; по умолчанию dbname=postgres.
 
-**Форма вызова:**
+**Форма вызова [`PQfname`](../db.lm2#L18677):**
 
 ```lm2
-db\sql\postgresql_libpq\PQfname(res := input_res; field_num := input_field_num)
+db\sql\postgresql_libpq\PQfname(input_res input_field_num)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2220,10 +2222,10 @@ db\sql\postgresql_libpq\PQfname(res := input_res; field_num := input_field_num)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `const PGresult *` | Параметр исходного C-объявления. |
-| `field_name` | `const char *` | Параметр исходного C-объявления. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `field_name` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern int PQfnumber ( const PGresult * res , const char * field_name )
@@ -2258,10 +2260,10 @@ for (i = 0; i < PQntuples(res); i++)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL; сначала выполните соседний testlibpq3.sql в отдельной тестовой БД.
 
-**Форма вызова:**
+**Форма вызова [`PQfnumber`](../db.lm2#L18571):**
 
 ```lm2
-db\sql\postgresql_libpq\PQfnumber(res := input_res; field_name := input_field_name)
+db\sql\postgresql_libpq\PQfnumber(input_res input_field_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2274,9 +2276,9 @@ db\sql\postgresql_libpq\PQfnumber(res := input_res; field_name := input_field_na
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cancel` | `PGcancel *` | Параметр исходного C-объявления. |
+| `cancel` | `@c.PGcancel` | — |
 
 ```c
 extern void PQfreeCancel ( PGcancel * cancel )
@@ -2288,10 +2290,10 @@ PQfreeCancel: освободить structure отмены
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`PQfreeCancel`](../db.lm2#L19941):**
 
 ```lm2
-db\sql\postgresql_libpq\PQfreeCancel(cancel := input_cancel)
+db\sql\postgresql_libpq\PQfreeCancel(input_cancel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2304,9 +2306,9 @@ db\sql\postgresql_libpq\PQfreeCancel(cancel := input_cancel)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ptr` | `void *` | Параметр исходного C-объявления. |
+| `ptr` | `@` | — |
 
 ```c
 extern void PQfreemem ( void * ptr )
@@ -2340,10 +2342,10 @@ fprintf(stderr, "Done.\n");
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL и четыре команды NOTIFY TBL2 из второго клиента; дополнительный SQL-файл показывает вариант с rule.
 
-**Форма вызова:**
+**Форма вызова [`PQfreemem`](../db.lm2#L19931):**
 
 ```lm2
-db\sql\postgresql_libpq\PQfreemem(ptr := input_ptr)
+db\sql\postgresql_libpq\PQfreemem(input_ptr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2356,10 +2358,10 @@ db\sql\postgresql_libpq\PQfreemem(ptr := input_ptr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `const PGresult *` | Параметр исходного C-объявления. |
-| `field_num` | `int` | Параметр исходного C-объявления. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `field_num` | `int` | — |
 
 ```c
 extern int PQfsize ( const PGresult * res , int field_num )
@@ -2367,10 +2369,10 @@ extern int PQfsize ( const PGresult * res , int field_num )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQfsize`](../db.lm2#L18659):**
 
 ```lm2
-db\sql\postgresql_libpq\PQfsize(res := input_res; field_num := input_field_num)
+db\sql\postgresql_libpq\PQfsize(input_res input_field_num)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2385,10 +2387,10 @@ db\sql\postgresql_libpq\PQfsize(res := input_res; field_num := input_field_num)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `const PGresult *` | Параметр исходного C-объявления. |
-| `field_num` | `int` | Параметр исходного C-объявления. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `field_num` | `int` | — |
 
 ```c
 extern Oid PQftable ( const PGresult * res , int field_num )
@@ -2396,10 +2398,10 @@ extern Oid PQftable ( const PGresult * res , int field_num )
 
 **Native result:** `Oid`.
 
-**Форма вызова:**
+**Форма вызова [`PQftable`](../db.lm2#L18630):**
 
 ```lm2
-db\sql\postgresql_libpq\PQftable(res := input_res; field_num := input_field_num)
+db\sql\postgresql_libpq\PQftable(input_res input_field_num)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2414,10 +2416,10 @@ db\sql\postgresql_libpq\PQftable(res := input_res; field_num := input_field_num)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `const PGresult *` | Параметр исходного C-объявления. |
-| `field_num` | `int` | Параметр исходного C-объявления. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `field_num` | `int` | — |
 
 ```c
 extern int PQftablecol ( const PGresult * res , int field_num )
@@ -2425,10 +2427,10 @@ extern int PQftablecol ( const PGresult * res , int field_num )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQftablecol`](../db.lm2#L18665):**
 
 ```lm2
-db\sql\postgresql_libpq\PQftablecol(res := input_res; field_num := input_field_num)
+db\sql\postgresql_libpq\PQftablecol(input_res input_field_num)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2443,10 +2445,10 @@ db\sql\postgresql_libpq\PQftablecol(res := input_res; field_num := input_field_n
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `const PGresult *` | Параметр исходного C-объявления. |
-| `field_num` | `int` | Параметр исходного C-объявления. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `field_num` | `int` | — |
 
 ```c
 extern Oid PQftype ( const PGresult * res , int field_num )
@@ -2454,10 +2456,10 @@ extern Oid PQftype ( const PGresult * res , int field_num )
 
 **Native result:** `Oid`.
 
-**Форма вызова:**
+**Форма вызова [`PQftype`](../db.lm2#L18636):**
 
 ```lm2
-db\sql\postgresql_libpq\PQftype(res := input_res; field_num := input_field_num)
+db\sql\postgresql_libpq\PQftype(input_res input_field_num)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2472,9 +2474,9 @@ db\sql\postgresql_libpq\PQftype(res := input_res; field_num := input_field_num)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `const PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern int PQfullProtocolVersion ( const PGconn * conn )
@@ -2482,10 +2484,10 @@ extern int PQfullProtocolVersion ( const PGconn * conn )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQfullProtocolVersion`](../db.lm2#L18236):**
 
 ```lm2
-db\sql\postgresql_libpq\PQfullProtocolVersion(conn := input_conn)
+db\sql\postgresql_libpq\PQfullProtocolVersion(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2508,7 +2510,7 @@ extern PQauthDataHook_type PQgetAuthDataHook ( void )
 
 **Native result:** `PQauthDataHook_type`.
 
-**Форма вызова:**
+**Форма вызова [`PQgetAuthDataHook`](../db.lm2#L19873):**
 
 ```lm2
 db\sql\postgresql_libpq\PQgetAuthDataHook()
@@ -2526,9 +2528,9 @@ db\sql\postgresql_libpq\PQgetAuthDataHook()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern PGcancel * PQgetCancel ( PGconn * conn )
@@ -2542,10 +2544,10 @@ PQgetCancel: получить structure PGcancel, соответствующую
 
 **Native result:** `PGcancel *`.
 
-**Форма вызова:**
+**Форма вызова [`PQgetCancel`](../db.lm2#L20127):**
 
 ```lm2
-db\sql\postgresql_libpq\PQgetCancel(conn := input_conn)
+db\sql\postgresql_libpq\PQgetCancel(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2558,11 +2560,11 @@ db\sql\postgresql_libpq\PQgetCancel(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `buffer` | `char * *` | Параметр исходного C-объявления. |
-| `async` | `int` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `buffer` | `@@char` | — |
+| `async` | `int` | — |
 
 ```c
 extern int PQgetCopyData ( PGconn * conn , char * * buffer , int async )
@@ -2575,10 +2577,10 @@ PQgetCopyData — чтение строки данных из серверной
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQgetCopyData`](../db.lm2#L19769):**
 
 ```lm2
-db\sql\postgresql_libpq\PQgetCopyData(conn := input_conn; buffer := input_buffer; async := input_async)
+db\sql\postgresql_libpq\PQgetCopyData(input_conn input_buffer input_async)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2605,7 +2607,7 @@ PQgetCurrentTimeUSec: получить текущее время с точнос
 
 **Native result:** `pg_usec_time_t`.
 
-**Форма вызова:**
+**Форма вызова [`PQgetCurrentTimeUSec`](../db.lm2#L19891):**
 
 ```lm2
 db\sql\postgresql_libpq\PQgetCurrentTimeUSec()
@@ -2621,9 +2623,9 @@ db\sql\postgresql_libpq\PQgetCurrentTimeUSec()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern PGresult * PQgetResult ( PGconn * conn )
@@ -2635,10 +2637,10 @@ PQgetResult Получите следующий результат PGresult, п�
 
 **Native result:** `PGresult *`.
 
-**Форма вызова:**
+**Форма вызова [`PQgetResult`](../db.lm2#L20158):**
 
 ```lm2
-db\sql\postgresql_libpq\PQgetResult(conn := input_conn)
+db\sql\postgresql_libpq\PQgetResult(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2661,7 +2663,7 @@ extern PQsslKeyPassHook_OpenSSL_type PQgetSSLKeyPassHook_OpenSSL ( void )
 
 **Native result:** `PQsslKeyPassHook_OpenSSL_type`.
 
-**Форма вызова:**
+**Форма вызова [`PQgetSSLKeyPassHook_OpenSSL`](../db.lm2#L19882):**
 
 ```lm2
 db\sql\postgresql_libpq\PQgetSSLKeyPassHook_OpenSSL()
@@ -2677,9 +2679,9 @@ db\sql\postgresql_libpq\PQgetSSLKeyPassHook_OpenSSL()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern void * PQgetgssctx ( PGconn * conn )
@@ -2689,10 +2691,10 @@ extern void * PQgetgssctx ( PGconn * conn )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`PQgetgssctx`](../db.lm2#L20110):**
 
 ```lm2
-db\sql\postgresql_libpq\PQgetgssctx(conn := input_conn)
+db\sql\postgresql_libpq\PQgetgssctx(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2705,11 +2707,11 @@ db\sql\postgresql_libpq\PQgetgssctx(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `const PGresult *` | Параметр исходного C-объявления. |
-| `tup_num` | `int` | Параметр исходного C-объявления. |
-| `field_num` | `int` | Параметр исходного C-объявления. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `tup_num` | `int` | — |
+| `field_num` | `int` | — |
 
 ```c
 extern int PQgetisnull ( const PGresult * res , int tup_num , int field_num )
@@ -2719,10 +2721,10 @@ PQgetisnull: возвращает нулевой статус значения f
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQgetisnull`](../db.lm2#L18727):**
 
 ```lm2
-db\sql\postgresql_libpq\PQgetisnull(res := input_res; tup_num := input_tup_num; field_num := input_field_num)
+db\sql\postgresql_libpq\PQgetisnull(input_res input_tup_num input_field_num)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2735,11 +2737,11 @@ db\sql\postgresql_libpq\PQgetisnull(res := input_res; tup_num := input_tup_num; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `const PGresult *` | Параметр исходного C-объявления. |
-| `tup_num` | `int` | Параметр исходного C-объявления. |
-| `field_num` | `int` | Параметр исходного C-объявления. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `tup_num` | `int` | — |
+| `field_num` | `int` | — |
 
 ```c
 extern int PQgetlength ( const PGresult * res , int tup_num , int field_num )
@@ -2769,10 +2771,10 @@ printf(" b = (%d bytes) ", blen);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL; сначала выполните соседний testlibpq3.sql в отдельной тестовой БД.
 
-**Форма вызова:**
+**Форма вызова [`PQgetlength`](../db.lm2#L18735):**
 
 ```lm2
-db\sql\postgresql_libpq\PQgetlength(res := input_res; tup_num := input_tup_num; field_num := input_field_num)
+db\sql\postgresql_libpq\PQgetlength(input_res input_tup_num input_field_num)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2785,11 +2787,11 @@ db\sql\postgresql_libpq\PQgetlength(res := input_res; tup_num := input_tup_num; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `buffer` | `char *` | Параметр исходного C-объявления. |
-| `length` | `int` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `buffer` | `@char` | — |
+| `length` | `int` | — |
 
 ```c
 extern int PQgetline ( PGconn * conn , char * buffer , int length )
@@ -2810,10 +2812,10 @@ PQgetline считывает символы до `length`-1  (например, 
 
 **Результат:** EOF, если ошибка (например, заданы недопустимые argument) 0, если достигнут EOL (т. е. был прочитан \n) (это необходимо для обратной совместимости — эта процедура всегда возвращает EOF или 0, предполагая, что строка заканчивается внутри `length` byte.) 1 в других случаях (т. е. buffer был заполнен до достижения \n)
 
-**Форма вызова:**
+**Форма вызова [`PQgetline`](../db.lm2#L19754):**
 
 ```lm2
-db\sql\postgresql_libpq\PQgetline(conn := input_conn; buffer := input_buffer; length := input_length)
+db\sql\postgresql_libpq\PQgetline(input_conn input_buffer input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2826,11 +2828,11 @@ db\sql\postgresql_libpq\PQgetline(conn := input_conn; buffer := input_buffer; le
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `buffer` | `char *` | Параметр исходного C-объявления. |
-| `bufsize` | `int` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `buffer` | `@char` | — |
+| `bufsize` | `int` | — |
 
 ```c
 extern int PQgetlineAsync ( PGconn * conn , char * buffer , int bufsize )
@@ -2851,10 +2853,10 @@ PQgetlineAsync — получает строку данных COPY без бло
 
 Возвращенные данные *не* завершаются нулем.
 
-**Форма вызова:**
+**Форма вызова [`PQgetlineAsync`](../db.lm2#L19737):**
 
 ```lm2
-db\sql\postgresql_libpq\PQgetlineAsync(conn := input_conn; buffer := input_buffer; bufsize := input_bufsize)
+db\sql\postgresql_libpq\PQgetlineAsync(input_conn input_buffer input_bufsize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2867,9 +2869,9 @@ db\sql\postgresql_libpq\PQgetlineAsync(conn := input_conn; buffer := input_buffe
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern void * PQgetssl ( PGconn * conn )
@@ -2879,10 +2881,10 @@ extern void * PQgetssl ( PGconn * conn )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`PQgetssl`](../db.lm2#L20117):**
 
 ```lm2
-db\sql\postgresql_libpq\PQgetssl(conn := input_conn)
+db\sql\postgresql_libpq\PQgetssl(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2895,11 +2897,11 @@ db\sql\postgresql_libpq\PQgetssl(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `const PGresult *` | Параметр исходного C-объявления. |
-| `tup_num` | `int` | Параметр исходного C-объявления. |
-| `field_num` | `int` | Параметр исходного C-объявления. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `tup_num` | `int` | — |
+| `field_num` | `int` | — |
 
 ```c
 extern char * PQgetvalue ( const PGresult * res , int tup_num , int field_num )
@@ -2929,10 +2931,10 @@ res = PQexec(conn, "CLOSE myportal");
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL и conninfo в argv либо переменных окружения PG*; по умолчанию dbname=postgres.
 
-**Форма вызова:**
+**Форма вызова [`PQgetvalue`](../db.lm2#L18749):**
 
 ```lm2
-db\sql\postgresql_libpq\PQgetvalue(res := input_res; tup_num := input_tup_num; field_num := input_field_num)
+db\sql\postgresql_libpq\PQgetvalue(input_res input_tup_num input_field_num)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2945,9 +2947,9 @@ db\sql\postgresql_libpq\PQgetvalue(res := input_res; tup_num := input_tup_num; f
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern int PQgssEncInUse ( PGconn * conn )
@@ -2959,10 +2961,10 @@ extern int PQgssEncInUse ( PGconn * conn )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQgssEncInUse`](../db.lm2#L20051):**
 
 ```lm2
-db\sql\postgresql_libpq\PQgssEncInUse(conn := input_conn)
+db\sql\postgresql_libpq\PQgssEncInUse(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2975,9 +2977,9 @@ db\sql\postgresql_libpq\PQgssEncInUse(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `const PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern char * PQhost ( const PGconn * conn )
@@ -2985,10 +2987,10 @@ extern char * PQhost ( const PGconn * conn )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`PQhost`](../db.lm2#L18280):**
 
 ```lm2
-db\sql\postgresql_libpq\PQhost(conn := input_conn)
+db\sql\postgresql_libpq\PQhost(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3003,9 +3005,9 @@ db\sql\postgresql_libpq\PQhost(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `const PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern char * PQhostaddr ( const PGconn * conn )
@@ -3013,10 +3015,10 @@ extern char * PQhostaddr ( const PGconn * conn )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`PQhostaddr`](../db.lm2#L18285):**
 
 ```lm2
-db\sql\postgresql_libpq\PQhostaddr(conn := input_conn)
+db\sql\postgresql_libpq\PQhostaddr(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3031,10 +3033,10 @@ db\sql\postgresql_libpq\PQhostaddr(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `do_ssl` | `int` | Параметр исходного C-объявления. |
-| `do_crypto` | `int` | Параметр исходного C-объявления. |
+| `do_ssl` | `int` | — |
+| `do_crypto` | `int` | — |
 
 ```c
 extern void PQinitOpenSSL ( int do_ssl , int do_crypto )
@@ -3046,10 +3048,10 @@ extern void PQinitOpenSSL ( int do_ssl , int do_crypto )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`PQinitOpenSSL`](../db.lm2#L18484):**
 
 ```lm2
-db\sql\postgresql_libpq\PQinitOpenSSL(do_ssl := input_do_ssl; do_crypto := input_do_crypto)
+db\sql\postgresql_libpq\PQinitOpenSSL(input_do_ssl input_do_crypto)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3062,9 +3064,9 @@ db\sql\postgresql_libpq\PQinitOpenSSL(do_ssl := input_do_ssl; do_crypto := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `do_init` | `int` | Параметр исходного C-объявления. |
+| `do_init` | `int` | — |
 
 ```c
 extern void PQinitSSL ( int do_init )
@@ -3076,10 +3078,10 @@ extern void PQinitSSL ( int do_init )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`PQinitSSL`](../db.lm2#L18473):**
 
 ```lm2
-db\sql\postgresql_libpq\PQinitSSL(do_init := input_do_init)
+db\sql\postgresql_libpq\PQinitSSL(input_do_init)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3092,10 +3094,10 @@ db\sql\postgresql_libpq\PQinitSSL(do_init := input_do_init)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `const PGconn *` | Параметр исходного C-объявления. |
-| `proc` | `PGEventProc` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `proc` | `c.PGEventProc` | — |
 
 ```c
 extern void * PQinstanceData ( const PGconn * conn , PGEventProc proc )
@@ -3107,10 +3109,10 @@ extern void * PQinstanceData ( const PGconn * conn , PGEventProc proc )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`PQinstanceData`](../db.lm2#L18529):**
 
 ```lm2
-db\sql\postgresql_libpq\PQinstanceData(conn := input_conn; proc := input_proc)
+db\sql\postgresql_libpq\PQinstanceData(input_conn input_proc)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3123,9 +3125,9 @@ db\sql\postgresql_libpq\PQinstanceData(conn := input_conn; proc := input_proc)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern int PQisBusy ( PGconn * conn )
@@ -3137,10 +3139,10 @@ PQisBusy Возвращает true, если PQgetResult блокирует ож
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQisBusy`](../db.lm2#L20057):**
 
 ```lm2
-db\sql\postgresql_libpq\PQisBusy(conn := input_conn)
+db\sql\postgresql_libpq\PQisBusy(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3153,9 +3155,9 @@ db\sql\postgresql_libpq\PQisBusy(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `const PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern int PQisnonblocking ( const PGconn * conn )
@@ -3165,10 +3167,10 @@ extern int PQisnonblocking ( const PGconn * conn )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQisnonblocking`](../db.lm2#L18242):**
 
 ```lm2
-db\sql\postgresql_libpq\PQisnonblocking(conn := input_conn)
+db\sql\postgresql_libpq\PQisnonblocking(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3191,7 +3193,7 @@ libpq является thread-safe?
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQisthreadsafe`](../db.lm2#L19906):**
 
 ```lm2
 db\sql\postgresql_libpq\PQisthreadsafe()
@@ -3219,7 +3221,7 @@ PQlibVersion: вернуть номер версии libpq.
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQlibVersion`](../db.lm2#L19912):**
 
 ```lm2
 db\sql\postgresql_libpq\PQlibVersion()
@@ -3235,10 +3237,10 @@ db\sql\postgresql_libpq\PQlibVersion()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `status` | `ExecStatusType` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `status` | `c.ExecStatusType` | — |
 
 ```c
 extern PGresult * PQmakeEmptyPGresult ( PGconn * conn , ExecStatusType status )
@@ -3253,10 +3255,10 @@ PQmakeEmptyPGresult возвращает вновь выделенный ини�
 
 **Native result:** `PGresult *`.
 
-**Форма вызова:**
+**Форма вызова [`PQmakeEmptyPGresult`](../db.lm2#L18914):**
 
 ```lm2
-db\sql\postgresql_libpq\PQmakeEmptyPGresult(conn := input_conn; status := input_status)
+db\sql\postgresql_libpq\PQmakeEmptyPGresult(input_conn input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3269,10 +3271,10 @@ db\sql\postgresql_libpq\PQmakeEmptyPGresult(conn := input_conn; status := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const char *` | Параметр исходного C-объявления. |
-| `encoding` | `int` | Параметр исходного C-объявления. |
+| `s` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `encoding` | `int` | — |
 
 ```c
 extern int PQmblen ( const char * s , int encoding )
@@ -3284,10 +3286,10 @@ extern int PQmblen ( const char * s , int encoding )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQmblen`](../db.lm2#L18769):**
 
 ```lm2
-db\sql\postgresql_libpq\PQmblen(s := input_s; encoding := input_encoding)
+db\sql\postgresql_libpq\PQmblen(input_s input_encoding)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3300,10 +3302,10 @@ db\sql\postgresql_libpq\PQmblen(s := input_s; encoding := input_encoding)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const char *` | Параметр исходного C-объявления. |
-| `encoding` | `int` | Параметр исходного C-объявления. |
+| `s` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `encoding` | `int` | — |
 
 ```c
 extern int PQmblenBounded ( const char * s , int encoding )
@@ -3315,10 +3317,10 @@ extern int PQmblenBounded ( const char * s , int encoding )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQmblenBounded`](../db.lm2#L18776):**
 
 ```lm2
-db\sql\postgresql_libpq\PQmblenBounded(s := input_s; encoding := input_encoding)
+db\sql\postgresql_libpq\PQmblenBounded(input_s input_encoding)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3331,9 +3333,9 @@ db\sql\postgresql_libpq\PQmblenBounded(s := input_s; encoding := input_encoding)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `const PGresult *` | Параметр исходного C-объявления. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
 
 ```c
 extern int PQnfields ( const PGresult * res )
@@ -3361,10 +3363,10 @@ for (i = 0; i < PQntuples(res); i++)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL и conninfo в argv либо переменных окружения PG*; по умолчанию dbname=postgres.
 
-**Форма вызова:**
+**Форма вызова [`PQnfields`](../db.lm2#L18346):**
 
 ```lm2
-db\sql\postgresql_libpq\PQnfields(res := input_res)
+db\sql\postgresql_libpq\PQnfields(input_res)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3379,9 +3381,9 @@ db\sql\postgresql_libpq\PQnfields(res := input_res)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern PGnotify * PQnotifies ( PGconn * conn )
@@ -3419,10 +3421,10 @@ while ((notify = PQnotifies(conn)) != NULL)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL и четыре команды NOTIFY TBL2 из второго клиента; дополнительный SQL-файл показывает вариант с rule.
 
-**Форма вызова:**
+**Форма вызова [`PQnotifies`](../db.lm2#L20147):**
 
 ```lm2
-db\sql\postgresql_libpq\PQnotifies(conn := input_conn)
+db\sql\postgresql_libpq\PQnotifies(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3435,9 +3437,9 @@ db\sql\postgresql_libpq\PQnotifies(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `const PGresult *` | Параметр исходного C-объявления. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
 
 ```c
 extern int PQnparams ( const PGresult * res )
@@ -3447,10 +3449,10 @@ PQnparams: возвращает количество входных parameter п
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQnparams`](../db.lm2#L18352):**
 
 ```lm2
-db\sql\postgresql_libpq\PQnparams(res := input_res)
+db\sql\postgresql_libpq\PQnparams(input_res)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3463,9 +3465,9 @@ db\sql\postgresql_libpq\PQnparams(res := input_res)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `const PGresult *` | Параметр исходного C-объявления. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
 
 ```c
 extern int PQntuples ( const PGresult * res )
@@ -3493,10 +3495,10 @@ PQclear(res);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL и conninfo в argv либо переменных окружения PG*; по умолчанию dbname=postgres.
 
-**Форма вызова:**
+**Форма вызова [`PQntuples`](../db.lm2#L18357):**
 
 ```lm2
-db\sql\postgresql_libpq\PQntuples(res := input_res)
+db\sql\postgresql_libpq\PQntuples(input_res)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3511,9 +3513,9 @@ db\sql\postgresql_libpq\PQntuples(res := input_res)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `const PGresult *` | Параметр исходного C-объявления. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
 
 ```c
 extern char * PQoidStatus ( const PGresult * res )
@@ -3525,10 +3527,10 @@ PQoidStatus — если последней командой был INSERT, ве
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`PQoidStatus`](../db.lm2#L18367):**
 
 ```lm2
-db\sql\postgresql_libpq\PQoidStatus(res := input_res)
+db\sql\postgresql_libpq\PQoidStatus(input_res)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3541,9 +3543,9 @@ db\sql\postgresql_libpq\PQoidStatus(res := input_res)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `const PGresult *` | Параметр исходного C-объявления. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
 
 ```c
 extern Oid PQoidValue ( const PGresult * res )
@@ -3555,10 +3557,10 @@ PQoidValue — возможно, предпочтительная форма п�
 
 **Native result:** `Oid`.
 
-**Форма вызова:**
+**Форма вызова [`PQoidValue`](../db.lm2#L18332):**
 
 ```lm2
-db\sql\postgresql_libpq\PQoidValue(res := input_res)
+db\sql\postgresql_libpq\PQoidValue(input_res)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3571,9 +3573,9 @@ db\sql\postgresql_libpq\PQoidValue(res := input_res)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `const PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern char * PQoptions ( const PGconn * conn )
@@ -3581,10 +3583,10 @@ extern char * PQoptions ( const PGconn * conn )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`PQoptions`](../db.lm2#L18290):**
 
 ```lm2
-db\sql\postgresql_libpq\PQoptions(conn := input_conn)
+db\sql\postgresql_libpq\PQoptions(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3599,10 +3601,10 @@ db\sql\postgresql_libpq\PQoptions(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `const PGconn *` | Параметр исходного C-объявления. |
-| `paramName` | `const char *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `paramName` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern const char * PQparameterStatus ( const PGconn * conn , const char * paramName )
@@ -3610,10 +3612,10 @@ extern const char * PQparameterStatus ( const PGconn * conn , const char * param
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`PQparameterStatus`](../db.lm2#L18541):**
 
 ```lm2
-db\sql\postgresql_libpq\PQparameterStatus(conn := input_conn; paramName := input_paramName)
+db\sql\postgresql_libpq\PQparameterStatus(input_conn input_paramName)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3628,10 +3630,10 @@ db\sql\postgresql_libpq\PQparameterStatus(conn := input_conn; paramName := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `const PGresult *` | Параметр исходного C-объявления. |
-| `param_num` | `int` | Параметр исходного C-объявления. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `param_num` | `int` | — |
 
 ```c
 extern Oid PQparamtype ( const PGresult * res , int param_num )
@@ -3641,10 +3643,10 @@ PQparamtype: возвращает type Oid указанного parameter опе
 
 **Native result:** `Oid`.
 
-**Форма вызова:**
+**Форма вызова [`PQparamtype`](../db.lm2#L18700):**
 
 ```lm2
-db\sql\postgresql_libpq\PQparamtype(res := input_res; param_num := input_param_num)
+db\sql\postgresql_libpq\PQparamtype(input_res input_param_num)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3657,9 +3659,9 @@ db\sql\postgresql_libpq\PQparamtype(res := input_res; param_num := input_param_n
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `const PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern char * PQpass ( const PGconn * conn )
@@ -3667,10 +3669,10 @@ extern char * PQpass ( const PGconn * conn )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`PQpass`](../db.lm2#L18295):**
 
 ```lm2
-db\sql\postgresql_libpq\PQpass(conn := input_conn)
+db\sql\postgresql_libpq\PQpass(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3685,9 +3687,9 @@ db\sql\postgresql_libpq\PQpass(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conninfo` | `const char *` | Параметр исходного C-объявления. |
+| `conninfo` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern PGPing PQping ( const char * conninfo )
@@ -3699,10 +3701,10 @@ PQping
 
 **Native result:** `PGPing`.
 
-**Форма вызова:**
+**Форма вызова [`PQping`](../db.lm2#L18393):**
 
 ```lm2
-db\sql\postgresql_libpq\PQping(conninfo := input_conninfo)
+db\sql\postgresql_libpq\PQping(input_conninfo)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3715,11 +3717,11 @@ db\sql\postgresql_libpq\PQping(conninfo := input_conninfo)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `keywords` | `const char * const *` | Параметр исходного C-объявления. |
-| `values` | `const char * const *` | Параметр исходного C-объявления. |
-| `expand_dbname` | `int` | Параметр исходного C-объявления. |
+| `keywords` | `c.lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8` | — |
+| `values` | `c.lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8` | — |
+| `expand_dbname` | `int` | — |
 
 ```c
 extern PGPing PQpingParams ( const char * const * keywords , const char * const * values , int expand_dbname )
@@ -3731,10 +3733,10 @@ PQpingParams
 
 **Native result:** `PGPing`.
 
-**Форма вызова:**
+**Форма вызова [`PQpingParams`](../db.lm2#L18804):**
 
 ```lm2
-db\sql\postgresql_libpq\PQpingParams(keywords := input_keywords; values := input_values; expand_dbname := input_expand_dbname)
+db\sql\postgresql_libpq\PQpingParams(input_keywords input_values input_expand_dbname)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3747,9 +3749,9 @@ db\sql\postgresql_libpq\PQpingParams(keywords := input_keywords; values := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `const PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern PGpipelineStatus PQpipelineStatus ( const PGconn * conn )
@@ -3757,10 +3759,10 @@ extern PGpipelineStatus PQpipelineStatus ( const PGconn * conn )
 
 **Native result:** `PGpipelineStatus`.
 
-**Форма вызова:**
+**Форма вызова [`PQpipelineStatus`](../db.lm2#L18202):**
 
 ```lm2
-db\sql\postgresql_libpq\PQpipelineStatus(conn := input_conn)
+db\sql\postgresql_libpq\PQpipelineStatus(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3775,9 +3777,9 @@ db\sql\postgresql_libpq\PQpipelineStatus(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern int PQpipelineSync ( PGconn * conn )
@@ -3787,10 +3789,10 @@ PQpipelineSync Отправьте сообщение синхронизации 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQpipelineSync`](../db.lm2#L20063):**
 
 ```lm2
-db\sql\postgresql_libpq\PQpipelineSync(conn := input_conn)
+db\sql\postgresql_libpq\PQpipelineSync(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3803,9 +3805,9 @@ db\sql\postgresql_libpq\PQpipelineSync(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `const PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern char * PQport ( const PGconn * conn )
@@ -3813,10 +3815,10 @@ extern char * PQport ( const PGconn * conn )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`PQport`](../db.lm2#L18300):**
 
 ```lm2
-db\sql\postgresql_libpq\PQport(conn := input_conn)
+db\sql\postgresql_libpq\PQport(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3831,13 +3833,13 @@ db\sql\postgresql_libpq\PQport(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `stmtName` | `const char *` | Параметр исходного C-объявления. |
-| `query` | `const char *` | Параметр исходного C-объявления. |
-| `nParams` | `int` | Параметр исходного C-объявления. |
-| `paramTypes` | `const Oid *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `stmtName` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `query` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `nParams` | `int` | — |
+| `paramTypes` | `c.lmx_postgresql_postgresql_libpq_readonly_Oid_7a296059db` | — |
 
 ```c
 extern PGresult * PQprepare ( PGconn * conn , const char * stmtName , const char * query , int nParams , const Oid * paramTypes )
@@ -3851,10 +3853,10 @@ PQprepare Создает подготовленный оператор, отпр
 
 **Native result:** `PGresult *`.
 
-**Форма вызова:**
+**Форма вызова [`PQprepare`](../db.lm2#L19156):**
 
 ```lm2
-db\sql\postgresql_libpq\PQprepare(conn := input_conn; stmtName := input_stmtName; query := input_query; nParams := input_nParams; paramTypes := input_paramTypes)
+db\sql\postgresql_libpq\PQprepare(input_conn input_stmtName input_query input_nParams input_paramTypes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3867,11 +3869,11 @@ db\sql\postgresql_libpq\PQprepare(conn := input_conn; stmtName := input_stmtName
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fout` | `FILE *` | Параметр исходного C-объявления. |
-| `res` | `const PGresult *` | Параметр исходного C-объявления. |
-| `po` | `const PQprintOpt *` | Параметр исходного C-объявления. |
+| `fout` | `@c.FILE` | Output stream. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `po` | `c.lmx_postgresql_postgresql_libpq_readonly_PQprintOpt_4beae41861` | — |
 
 ```c
 extern void PQprint ( FILE * fout , const PGresult * res , const PQprintOpt * po )
@@ -3889,15 +3891,15 @@ PQprintOpt — это typedef (structure), содержащая различны
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`PQprint`](../db.lm2#L18886):**
 
 ```lm2
-db\sql\postgresql_libpq\PQprint(fout := input_fout; res := input_res; po := input_po)
+db\sql\postgresql_libpq\PQprint(input_fout input_res input_po)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [fe-print.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-print.c#L55) · [libpq-fe.h:662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L662) · [libpq-fe.h:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L664)
+Источник: [fe-print.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-print.c#L55) · [libpq-fe.h:662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L662) · [libpq-fe.h:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L664) · [libpq-fe.h:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L664)
 
 
 <a id="method-capi_de477fb6bc7fe76f"></a>
@@ -3905,13 +3907,13 @@ db\sql\postgresql_libpq\PQprint(fout := input_fout; res := input_res; po := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `const PGresult *` | Параметр исходного C-объявления. |
-| `fout` | `FILE *` | Параметр исходного C-объявления. |
-| `PrintAttNames` | `int` | Параметр исходного C-объявления. |
-| `TerseOutput` | `int` | Параметр исходного C-объявления. |
-| `colWidth` | `int` | Параметр исходного C-объявления. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `fout` | `@c.FILE` | Output stream. |
+| `PrintAttNames` | `int` | Выводить ли имена attributes. |
+| `TerseOutput` | `int` | Выводить ли вертикальные разделители. |
+| `colWidth` | `int` | Ширина column; 0 означает переменную ширину. |
 
 ```c
 extern void PQprintTuples ( const PGresult * res , FILE * fout , int PrintAttNames , int TerseOutput , int colWidth )
@@ -3919,17 +3921,15 @@ extern void PQprintTuples ( const PGresult * res , FILE * fout , int PrintAttNam
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`PQprintTuples`](../db.lm2#L18558):**
 
 ```lm2
-db\sql\postgresql_libpq\PQprintTuples(res := input_res; fout := input_fout; PrintAttNames := input_PrintAttNames; TerseOutput := input_TerseOutput; colWidth := input_colWidth)
+db\sql\postgresql_libpq\PQprintTuples(input_res input_fout input_PrintAttNames input_TerseOutput input_colWidth)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [libpq-fe.h:678](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L678)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [libpq-fe.h:678](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L678) · [fe-print.c:704](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-print.c#L704) · [fe-print.c:705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-print.c#L705) · [fe-print.c:706](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-print.c#L706) · [fe-print.c:703](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-print.c#L703)
 
 
 <a id="method-capi_1536917162c64970"></a>
@@ -3937,9 +3937,9 @@ db\sql\postgresql_libpq\PQprintTuples(res := input_res; fout := input_fout; Prin
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `const PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern int PQprotocolVersion ( const PGconn * conn )
@@ -3947,10 +3947,10 @@ extern int PQprotocolVersion ( const PGconn * conn )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQprotocolVersion`](../db.lm2#L18247):**
 
 ```lm2
-db\sql\postgresql_libpq\PQprotocolVersion(conn := input_conn)
+db\sql\postgresql_libpq\PQprotocolVersion(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3965,11 +3965,11 @@ db\sql\postgresql_libpq\PQprotocolVersion(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `buffer` | `const char *` | Параметр исходного C-объявления. |
-| `nbytes` | `int` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `buffer` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `nbytes` | `int` | — |
 
 ```c
 extern int PQputCopyData ( PGconn * conn , const char * buffer , int nbytes )
@@ -3983,10 +3983,10 @@ PQputCopyData — отправка некоторых данных на серв
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQputCopyData`](../db.lm2#L19428):**
 
 ```lm2
-db\sql\postgresql_libpq\PQputCopyData(conn := input_conn; buffer := input_buffer; nbytes := input_nbytes)
+db\sql\postgresql_libpq\PQputCopyData(input_conn input_buffer input_nbytes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3999,10 +3999,10 @@ db\sql\postgresql_libpq\PQputCopyData(conn := input_conn; buffer := input_buffer
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `errormsg` | `const char *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `errormsg` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern int PQputCopyEnd ( PGconn * conn , const char * errormsg )
@@ -4016,10 +4016,10 @@ PQputCopyEnd — отправить индикацию EOF на серверну
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQputCopyEnd`](../db.lm2#L19257):**
 
 ```lm2
-db\sql\postgresql_libpq\PQputCopyEnd(conn := input_conn; errormsg := input_errormsg)
+db\sql\postgresql_libpq\PQputCopyEnd(input_conn input_errormsg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4032,10 +4032,10 @@ db\sql\postgresql_libpq\PQputCopyEnd(conn := input_conn; errormsg := input_error
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `string` | `const char *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `string` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern int PQputline ( PGconn * conn , const char * string )
@@ -4047,10 +4047,10 @@ PQputline — отправляет string на сервер во время COPY
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQputline`](../db.lm2#L19387):**
 
 ```lm2
-db\sql\postgresql_libpq\PQputline(conn := input_conn; string := input_string)
+db\sql\postgresql_libpq\PQputline(input_conn input_string)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4063,11 +4063,11 @@ db\sql\postgresql_libpq\PQputline(conn := input_conn; string := input_string)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `buffer` | `const char *` | Параметр исходного C-объявления. |
-| `nbytes` | `int` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `buffer` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `nbytes` | `int` | — |
 
 ```c
 extern int PQputnbytes ( PGconn * conn , const char * buffer , int nbytes )
@@ -4077,10 +4077,10 @@ PQputnbytes — аналогично PQputline, но buffer не обязате�
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQputnbytes`](../db.lm2#L19436):**
 
 ```lm2
-db\sql\postgresql_libpq\PQputnbytes(conn := input_conn; buffer := input_buffer; nbytes := input_nbytes)
+db\sql\postgresql_libpq\PQputnbytes(input_conn input_buffer input_nbytes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4093,12 +4093,12 @@ db\sql\postgresql_libpq\PQputnbytes(conn := input_conn; buffer := input_buffer; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `proc` | `PGEventProc` | Параметр исходного C-объявления. |
-| `name` | `const char *` | Параметр исходного C-объявления. |
-| `passThrough` | `void *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `proc` | `c.PGEventProc` | — |
+| `name` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `passThrough` | `@` | — |
 
 ```c
 extern int PQregisterEventProc ( PGconn * conn , PGEventProc proc , const char * name , void * passThrough )
@@ -4119,10 +4119,10 @@ argument passThrough представляет собой pointer на прило
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQregisterEventProc`](../db.lm2#L18999):**
 
 ```lm2
-db\sql\postgresql_libpq\PQregisterEventProc(conn := input_conn; proc := input_proc; name := input_name; passThrough := input_passThrough)
+db\sql\postgresql_libpq\PQregisterEventProc(input_conn input_proc input_name input_passThrough)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4135,9 +4135,9 @@ db\sql\postgresql_libpq\PQregisterEventProc(conn := input_conn; proc := input_pr
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `newhandler` | `pgthreadlock_t` | Параметр исходного C-объявления. |
+| `newhandler` | `c.pgthreadlock_t` | — |
 
 ```c
 extern pgthreadlock_t PQregisterThreadLock ( pgthreadlock_t newhandler )
@@ -4145,10 +4145,10 @@ extern pgthreadlock_t PQregisterThreadLock ( pgthreadlock_t newhandler )
 
 **Native result:** `pgthreadlock_t`.
 
-**Форма вызова:**
+**Форма вызова [`PQregisterThreadLock`](../db.lm2#L18463):**
 
 ```lm2
-db\sql\postgresql_libpq\PQregisterThreadLock(newhandler := input_newhandler)
+db\sql\postgresql_libpq\PQregisterThreadLock(input_newhandler)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4163,9 +4163,9 @@ db\sql\postgresql_libpq\PQregisterThreadLock(newhandler := input_newhandler)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern int PQrequestCancel ( PGconn * conn )
@@ -4183,10 +4183,10 @@ PQrequestCancel: старая, не thread-safe function для запроса �
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQrequestCancel`](../db.lm2#L20069):**
 
 ```lm2
-db\sql\postgresql_libpq\PQrequestCancel(conn := input_conn)
+db\sql\postgresql_libpq\PQrequestCancel(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4199,9 +4199,9 @@ db\sql\postgresql_libpq\PQrequestCancel(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `status` | `ExecStatusType` | Параметр исходного C-объявления. |
+| `status` | `c.ExecStatusType` | — |
 
 ```c
 extern char * PQresStatus ( ExecStatusType status )
@@ -4209,10 +4209,10 @@ extern char * PQresStatus ( ExecStatusType status )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`PQresStatus`](../db.lm2#L18125):**
 
 ```lm2
-db\sql\postgresql_libpq\PQresStatus(status := input_status)
+db\sql\postgresql_libpq\PQresStatus(input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4227,9 +4227,9 @@ db\sql\postgresql_libpq\PQresStatus(status := input_status)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern void PQreset ( PGconn * conn )
@@ -4241,10 +4241,10 @@ PQreset: сбрасывает соединение с серверной час�
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`PQreset`](../db.lm2#L20183):**
 
 ```lm2
-db\sql\postgresql_libpq\PQreset(conn := input_conn)
+db\sql\postgresql_libpq\PQreset(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4257,9 +4257,9 @@ db\sql\postgresql_libpq\PQreset(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern PostgresPollingStatusType PQresetPoll ( PGconn * conn )
@@ -4269,10 +4269,10 @@ PQresetPoll: сбрасывает соединение с серверной ч�
 
 **Native result:** `PostgresPollingStatusType`.
 
-**Форма вызова:**
+**Форма вызова [`PQresetPoll`](../db.lm2#L20000):**
 
 ```lm2
-db\sql\postgresql_libpq\PQresetPoll(conn := input_conn)
+db\sql\postgresql_libpq\PQresetPoll(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4285,9 +4285,9 @@ db\sql\postgresql_libpq\PQresetPoll(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern int PQresetStart ( PGconn * conn )
@@ -4300,10 +4300,10 @@ PQresetStart:
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQresetStart`](../db.lm2#L20075):**
 
 ```lm2
-db\sql\postgresql_libpq\PQresetStart(conn := input_conn)
+db\sql\postgresql_libpq\PQresetStart(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4316,10 +4316,10 @@ db\sql\postgresql_libpq\PQresetStart(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `PGresult *` | Параметр исходного C-объявления. |
-| `nBytes` | `size_t` | Параметр исходного C-объявления. |
+| `res` | `@c.PGresult` | — |
+| `nBytes` | `size_t` | — |
 
 ```c
 extern void * PQresultAlloc ( PGresult * res , size_t nBytes )
@@ -4331,10 +4331,10 @@ pqResultAlloc — экспортированная процедура выдел
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`PQresultAlloc`](../db.lm2#L19833):**
 
 ```lm2
-db\sql\postgresql_libpq\PQresultAlloc(res := input_res; nBytes := input_nBytes)
+db\sql\postgresql_libpq\PQresultAlloc(input_res input_nBytes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4347,10 +4347,10 @@ db\sql\postgresql_libpq\PQresultAlloc(res := input_res; nBytes := input_nBytes)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `const PGresult *` | Параметр исходного C-объявления. |
-| `fieldcode` | `int` | Параметр исходного C-объявления. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `fieldcode` | `int` | — |
 
 ```c
 extern char * PQresultErrorField ( const PGresult * res , int fieldcode )
@@ -4358,10 +4358,10 @@ extern char * PQresultErrorField ( const PGresult * res , int fieldcode )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`PQresultErrorField`](../db.lm2#L18688):**
 
 ```lm2
-db\sql\postgresql_libpq\PQresultErrorField(res := input_res; fieldcode := input_fieldcode)
+db\sql\postgresql_libpq\PQresultErrorField(input_res input_fieldcode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4376,9 +4376,9 @@ db\sql\postgresql_libpq\PQresultErrorField(res := input_res; fieldcode := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `const PGresult *` | Параметр исходного C-объявления. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
 
 ```c
 extern char * PQresultErrorMessage ( const PGresult * res )
@@ -4386,10 +4386,10 @@ extern char * PQresultErrorMessage ( const PGresult * res )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`PQresultErrorMessage`](../db.lm2#L18372):**
 
 ```lm2
-db\sql\postgresql_libpq\PQresultErrorMessage(res := input_res)
+db\sql\postgresql_libpq\PQresultErrorMessage(input_res)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4404,10 +4404,10 @@ db\sql\postgresql_libpq\PQresultErrorMessage(res := input_res)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `result` | `const PGresult *` | Параметр исходного C-объявления. |
-| `proc` | `PGEventProc` | Параметр исходного C-объявления. |
+| `result` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `proc` | `c.PGEventProc` | — |
 
 ```c
 extern void * PQresultInstanceData ( const PGresult * result , PGEventProc proc )
@@ -4419,10 +4419,10 @@ extern void * PQresultInstanceData ( const PGresult * result , PGEventProc proc 
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`PQresultInstanceData`](../db.lm2#L18604):**
 
 ```lm2
-db\sql\postgresql_libpq\PQresultInstanceData(result := input_result; proc := input_proc)
+db\sql\postgresql_libpq\PQresultInstanceData(input_result input_proc)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4435,9 +4435,9 @@ db\sql\postgresql_libpq\PQresultInstanceData(result := input_result; proc := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `const PGresult *` | Параметр исходного C-объявления. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
 
 ```c
 extern size_t PQresultMemorySize ( const PGresult * res )
@@ -4447,10 +4447,10 @@ PQresultMemorySize — возвращает общий объем простра
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`PQresultMemorySize`](../db.lm2#L18382):**
 
 ```lm2
-db\sql\postgresql_libpq\PQresultMemorySize(res := input_res)
+db\sql\postgresql_libpq\PQresultMemorySize(input_res)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4463,11 +4463,11 @@ db\sql\postgresql_libpq\PQresultMemorySize(res := input_res)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `result` | `PGresult *` | Параметр исходного C-объявления. |
-| `proc` | `PGEventProc` | Параметр исходного C-объявления. |
-| `data` | `void *` | Параметр исходного C-объявления. |
+| `result` | `@c.PGresult` | — |
+| `proc` | `c.PGEventProc` | — |
+| `data` | `@` | — |
 
 ```c
 extern int PQresultSetInstanceData ( PGresult * result , PGEventProc proc , void * data )
@@ -4480,10 +4480,10 @@ extern int PQresultSetInstanceData ( PGresult * result , PGEventProc proc , void
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQresultSetInstanceData`](../db.lm2#L19784):**
 
 ```lm2
-db\sql\postgresql_libpq\PQresultSetInstanceData(result := input_result; proc := input_proc; data := input_data)
+db\sql\postgresql_libpq\PQresultSetInstanceData(input_result input_proc input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4496,9 +4496,9 @@ db\sql\postgresql_libpq\PQresultSetInstanceData(result := input_result; proc := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `const PGresult *` | Параметр исходного C-объявления. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
 
 ```c
 extern ExecStatusType PQresultStatus ( const PGresult * res )
@@ -4530,10 +4530,10 @@ if (PQresultStatus(res) != PGRES_TUPLES_OK)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL и conninfo в argv либо переменных окружения PG*; по умолчанию dbname=postgres.
 
-**Форма вызова:**
+**Форма вызова [`PQresultStatus`](../db.lm2#L18322):**
 
 ```lm2
-db\sql\postgresql_libpq\PQresultStatus(res := input_res)
+db\sql\postgresql_libpq\PQresultStatus(input_res)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4546,11 +4546,11 @@ db\sql\postgresql_libpq\PQresultStatus(res := input_res)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `const PGresult *` | Параметр исходного C-объявления. |
-| `verbosity` | `PGVerbosity` | Параметр исходного C-объявления. |
-| `show_context` | `PGContextVisibility` | Параметр исходного C-объявления. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `verbosity` | `c.PGVerbosity` | — |
+| `show_context` | `c.PGContextVisibility` | — |
 
 ```c
 extern char * PQresultVerboseErrorMessage ( const PGresult * res , PGVerbosity verbosity , PGContextVisibility show_context )
@@ -4558,10 +4558,10 @@ extern char * PQresultVerboseErrorMessage ( const PGresult * res , PGVerbosity v
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`PQresultVerboseErrorMessage`](../db.lm2#L18618):**
 
 ```lm2
-db\sql\postgresql_libpq\PQresultVerboseErrorMessage(res := input_res; verbosity := input_verbosity; show_context := input_show_context)
+db\sql\postgresql_libpq\PQresultVerboseErrorMessage(input_res input_verbosity input_show_context)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4576,10 +4576,10 @@ db\sql\postgresql_libpq\PQresultVerboseErrorMessage(res := input_res; verbosity 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `portal` | `const char *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `portal` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern int PQsendClosePortal ( PGconn * conn , const char * portal )
@@ -4589,10 +4589,10 @@ PQsendClosePortal Отправьте команду закрытия порта�
 
 **Результат:** 1 в случае успешной отправки 0 в случае ошибки (установлен conn->errorMessage)
 
-**Форма вызова:**
+**Форма вызова [`PQsendClosePortal`](../db.lm2#L19282):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsendClosePortal(conn := input_conn; portal := input_portal)
+db\sql\postgresql_libpq\PQsendClosePortal(input_conn input_portal)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4605,10 +4605,10 @@ db\sql\postgresql_libpq\PQsendClosePortal(conn := input_conn; portal := input_po
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `stmt` | `const char *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `stmt` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern int PQsendClosePrepared ( PGconn * conn , const char * stmt )
@@ -4618,10 +4618,10 @@ PQsendClosePrepared Отправьте команду Close Statement, но не
 
 **Результат:** 1 в случае успешной отправки 0 в случае ошибки (установлен conn->errorMessage)
 
-**Форма вызова:**
+**Форма вызова [`PQsendClosePrepared`](../db.lm2#L19348):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsendClosePrepared(conn := input_conn; stmt := input_stmt)
+db\sql\postgresql_libpq\PQsendClosePrepared(input_conn input_stmt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4634,10 +4634,10 @@ db\sql\postgresql_libpq\PQsendClosePrepared(conn := input_conn; stmt := input_st
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `portal` | `const char *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `portal` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern int PQsendDescribePortal ( PGconn * conn , const char * portal )
@@ -4647,10 +4647,10 @@ PQsendDescribePortal Отправьте команду описания порт
 
 **Результат:** 1 в случае успешной отправки 0 в случае ошибки (установлен conn->errorMessage)
 
-**Форма вызова:**
+**Форма вызова [`PQsendDescribePortal`](../db.lm2#L19290):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsendDescribePortal(conn := input_conn; portal := input_portal)
+db\sql\postgresql_libpq\PQsendDescribePortal(input_conn input_portal)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4663,10 +4663,10 @@ db\sql\postgresql_libpq\PQsendDescribePortal(conn := input_conn; portal := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `stmt` | `const char *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `stmt` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern int PQsendDescribePrepared ( PGconn * conn , const char * stmt )
@@ -4676,10 +4676,10 @@ PQsendDescribePrepared Отправьте команду описания опе
 
 **Результат:** 1 в случае успешной отправки 0 в случае ошибки (установлен conn->errorMessage)
 
-**Форма вызова:**
+**Форма вызова [`PQsendDescribePrepared`](../db.lm2#L19356):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsendDescribePrepared(conn := input_conn; stmt := input_stmt)
+db\sql\postgresql_libpq\PQsendDescribePrepared(input_conn input_stmt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4692,9 +4692,9 @@ db\sql\postgresql_libpq\PQsendDescribePrepared(conn := input_conn; stmt := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern int PQsendFlushRequest ( PGconn * conn )
@@ -4704,10 +4704,10 @@ PQsendFlushRequest Отправьте серверу запрос на очис�
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQsendFlushRequest`](../db.lm2#L20082):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsendFlushRequest(conn := input_conn)
+db\sql\postgresql_libpq\PQsendFlushRequest(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4720,9 +4720,9 @@ db\sql\postgresql_libpq\PQsendFlushRequest(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern int PQsendPipelineSync ( PGconn * conn )
@@ -4732,10 +4732,10 @@ PQsendPipelineSync Отправка сообщения синхронизаци�
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQsendPipelineSync`](../db.lm2#L20088):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsendPipelineSync(conn := input_conn)
+db\sql\postgresql_libpq\PQsendPipelineSync(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4748,13 +4748,13 @@ db\sql\postgresql_libpq\PQsendPipelineSync(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `stmtName` | `const char *` | Параметр исходного C-объявления. |
-| `query` | `const char *` | Параметр исходного C-объявления. |
-| `nParams` | `int` | Параметр исходного C-объявления. |
-| `paramTypes` | `const Oid *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `stmtName` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `query` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `nParams` | `int` | — |
+| `paramTypes` | `c.lmx_postgresql_postgresql_libpq_readonly_Oid_7a296059db` | — |
 
 ```c
 extern int PQsendPrepare ( PGconn * conn , const char * stmtName , const char * query , int nParams , const Oid * paramTypes )
@@ -4764,10 +4764,10 @@ PQsendPrepare Отправьте сообщение синтаксическог
 
 **Результат:** 1 в случае успешной отправки 0 в случае ошибки (установлен conn->errorMessage)
 
-**Форма вызова:**
+**Форма вызова [`PQsendPrepare`](../db.lm2#L19138):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsendPrepare(conn := input_conn; stmtName := input_stmtName; query := input_query; nParams := input_nParams; paramTypes := input_paramTypes)
+db\sql\postgresql_libpq\PQsendPrepare(input_conn input_stmtName input_query input_nParams input_paramTypes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4780,10 +4780,10 @@ db\sql\postgresql_libpq\PQsendPrepare(conn := input_conn; stmtName := input_stmt
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `query` | `const char *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `query` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern int PQsendQuery ( PGconn * conn , const char * query )
@@ -4797,10 +4797,10 @@ PQsendQuery Отправьте запрос, но не ждите его зав�
 
 PQsendQueryContinue — это неэкспортируемая версия, которая ведет себя идентично, за исключением того, что она не сбрасывает conn->errorMessage.
 
-**Форма вызова:**
+**Форма вызова [`PQsendQuery`](../db.lm2#L19323):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsendQuery(conn := input_conn; query := input_query)
+db\sql\postgresql_libpq\PQsendQuery(input_conn input_query)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4813,16 +4813,16 @@ db\sql\postgresql_libpq\PQsendQuery(conn := input_conn; query := input_query)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `command` | `const char *` | Параметр исходного C-объявления. |
-| `nParams` | `int` | Параметр исходного C-объявления. |
-| `paramTypes` | `const Oid *` | Параметр исходного C-объявления. |
-| `paramValues` | `const char * const *` | Параметр исходного C-объявления. |
-| `paramLengths` | `const int *` | Параметр исходного C-объявления. |
-| `paramFormats` | `const int *` | Параметр исходного C-объявления. |
-| `resultFormat` | `int` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `command` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `nParams` | `int` | — |
+| `paramTypes` | `c.lmx_postgresql_postgresql_libpq_readonly_Oid_7a296059db` | — |
+| `paramValues` | `c.lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8` | — |
+| `paramLengths` | `c.lmx_postgresql_postgresql_libpq_readonly_int_1ad58123de` | — |
+| `paramFormats` | `c.lmx_postgresql_postgresql_libpq_readonly_int_1ad58123de` | — |
+| `resultFormat` | `int` | — |
 
 ```c
 extern int PQsendQueryParams ( PGconn * conn , const char * command , int nParams , const Oid * paramTypes , const char * const * paramValues , const int * paramLengths , const int * paramFormats , int resultFormat )
@@ -4832,10 +4832,10 @@ PQsendQueryParams Как и PQsendQuery, но использует расшир�
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQsendQueryParams`](../db.lm2#L19205):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsendQueryParams(conn := input_conn; command := input_command; nParams := input_nParams; paramTypes := input_paramTypes; paramValues := input_paramValues; paramLengths := input_paramLengths; paramFormats := input_paramFormats; resultFormat := input_resultFormat)
+db\sql\postgresql_libpq\PQsendQueryParams(input_conn input_command input_nParams input_paramTypes input_paramValues input_paramLengths input_paramFormats input_resultFormat)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4848,15 +4848,15 @@ db\sql\postgresql_libpq\PQsendQueryParams(conn := input_conn; command := input_c
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `stmtName` | `const char *` | Параметр исходного C-объявления. |
-| `nParams` | `int` | Параметр исходного C-объявления. |
-| `paramValues` | `const char * const *` | Параметр исходного C-объявления. |
-| `paramLengths` | `const int *` | Параметр исходного C-объявления. |
-| `paramFormats` | `const int *` | Параметр исходного C-объявления. |
-| `resultFormat` | `int` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `stmtName` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `nParams` | `int` | — |
+| `paramValues` | `c.lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8` | — |
+| `paramLengths` | `c.lmx_postgresql_postgresql_libpq_readonly_int_1ad58123de` | — |
+| `paramFormats` | `c.lmx_postgresql_postgresql_libpq_readonly_int_1ad58123de` | — |
+| `resultFormat` | `int` | — |
 
 ```c
 extern int PQsendQueryPrepared ( PGconn * conn , const char * stmtName , int nParams , const char * const * paramValues , const int * paramLengths , const int * paramFormats , int resultFormat )
@@ -4866,10 +4866,10 @@ PQsendQueryPrepared Как и PQsendQuery, но выполняет заране�
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQsendQueryPrepared`](../db.lm2#L19103):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsendQueryPrepared(conn := input_conn; stmtName := input_stmtName; nParams := input_nParams; paramValues := input_paramValues; paramLengths := input_paramLengths; paramFormats := input_paramFormats; resultFormat := input_resultFormat)
+db\sql\postgresql_libpq\PQsendQueryPrepared(input_conn input_stmtName input_nParams input_paramValues input_paramLengths input_paramFormats input_resultFormat)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4882,9 +4882,9 @@ db\sql\postgresql_libpq\PQsendQueryPrepared(conn := input_conn; stmtName := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `const PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern int PQserverVersion ( const PGconn * conn )
@@ -4892,10 +4892,10 @@ extern int PQserverVersion ( const PGconn * conn )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQserverVersion`](../db.lm2#L18252):**
 
 ```lm2
-db\sql\postgresql_libpq\PQserverVersion(conn := input_conn)
+db\sql\postgresql_libpq\PQserverVersion(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4910,9 +4910,9 @@ db\sql\postgresql_libpq\PQserverVersion(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hook` | `PQauthDataHook_type` | Параметр исходного C-объявления. |
+| `hook` | `c.PQauthDataHook_type` | — |
 
 ```c
 extern void PQsetAuthDataHook ( PQauthDataHook_type hook )
@@ -4920,10 +4920,10 @@ extern void PQsetAuthDataHook ( PQauthDataHook_type hook )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`PQsetAuthDataHook`](../db.lm2#L18134):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetAuthDataHook(hook := input_hook)
+db\sql\postgresql_libpq\PQsetAuthDataHook(input_hook)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4938,10 +4938,10 @@ db\sql\postgresql_libpq\PQsetAuthDataHook(hook := input_hook)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `chunkSize` | `int` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `chunkSize` | `int` | — |
 
 ```c
 extern int PQsetChunkedRowsMode ( PGconn * conn , int chunkSize )
@@ -4951,10 +4951,10 @@ extern int PQsetChunkedRowsMode ( PGconn * conn , int chunkSize )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQsetChunkedRowsMode`](../db.lm2#L19498):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetChunkedRowsMode(conn := input_conn; chunkSize := input_chunkSize)
+db\sql\postgresql_libpq\PQsetChunkedRowsMode(input_conn input_chunkSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4967,10 +4967,10 @@ db\sql\postgresql_libpq\PQsetChunkedRowsMode(conn := input_conn; chunkSize := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `encoding` | `const char *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `encoding` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern int PQsetClientEncoding ( PGconn * conn , const char * encoding )
@@ -4978,10 +4978,10 @@ extern int PQsetClientEncoding ( PGconn * conn , const char * encoding )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQsetClientEncoding`](../db.lm2#L19245):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetClientEncoding(conn := input_conn; encoding := input_encoding)
+db\sql\postgresql_libpq\PQsetClientEncoding(input_conn input_encoding)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4996,10 +4996,10 @@ db\sql\postgresql_libpq\PQsetClientEncoding(conn := input_conn; encoding := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `show_context` | `PGContextVisibility` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `show_context` | `c.PGContextVisibility` | — |
 
 ```c
 extern PGContextVisibility PQsetErrorContextVisibility ( PGconn * conn , PGContextVisibility show_context )
@@ -5009,10 +5009,10 @@ extern PGContextVisibility PQsetErrorContextVisibility ( PGconn * conn , PGConte
 
 **Native result:** `PGContextVisibility`.
 
-**Форма вызова:**
+**Форма вызова [`PQsetErrorContextVisibility`](../db.lm2#L18982):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetErrorContextVisibility(conn := input_conn; show_context := input_show_context)
+db\sql\postgresql_libpq\PQsetErrorContextVisibility(input_conn input_show_context)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5025,10 +5025,10 @@ db\sql\postgresql_libpq\PQsetErrorContextVisibility(conn := input_conn; show_con
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `verbosity` | `PGVerbosity` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `verbosity` | `c.PGVerbosity` | — |
 
 ```c
 extern PGVerbosity PQsetErrorVerbosity ( PGconn * conn , PGVerbosity verbosity )
@@ -5038,10 +5038,10 @@ extern PGVerbosity PQsetErrorVerbosity ( PGconn * conn , PGVerbosity verbosity )
 
 **Native result:** `PGVerbosity`.
 
-**Форма вызова:**
+**Форма вызова [`PQsetErrorVerbosity`](../db.lm2#L19027):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetErrorVerbosity(conn := input_conn; verbosity := input_verbosity)
+db\sql\postgresql_libpq\PQsetErrorVerbosity(input_conn input_verbosity)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5054,11 +5054,11 @@ db\sql\postgresql_libpq\PQsetErrorVerbosity(conn := input_conn; verbosity := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `proc` | `PGEventProc` | Параметр исходного C-объявления. |
-| `data` | `void *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `proc` | `c.PGEventProc` | — |
+| `data` | `@` | — |
 
 ```c
 extern int PQsetInstanceData ( PGconn * conn , PGEventProc proc , void * data )
@@ -5071,10 +5071,10 @@ extern int PQsetInstanceData ( PGconn * conn , PGEventProc proc , void * data )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQsetInstanceData`](../db.lm2#L19014):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetInstanceData(conn := input_conn; proc := input_proc; data := input_data)
+db\sql\postgresql_libpq\PQsetInstanceData(input_conn input_proc input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5087,11 +5087,11 @@ db\sql\postgresql_libpq\PQsetInstanceData(conn := input_conn; proc := input_proc
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `proc` | `PQnoticeProcessor` | Параметр исходного C-объявления. |
-| `arg` | `void *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `proc` | `c.PQnoticeProcessor` | — |
+| `arg` | `@` | — |
 
 ```c
 extern PQnoticeProcessor PQsetNoticeProcessor ( PGconn * conn , PQnoticeProcessor proc , void * arg )
@@ -5099,10 +5099,10 @@ extern PQnoticeProcessor PQsetNoticeProcessor ( PGconn * conn , PQnoticeProcesso
 
 **Native result:** `PQnoticeProcessor`.
 
-**Форма вызова:**
+**Форма вызова [`PQsetNoticeProcessor`](../db.lm2#L19041):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetNoticeProcessor(conn := input_conn; proc := input_proc; arg := input_arg)
+db\sql\postgresql_libpq\PQsetNoticeProcessor(input_conn input_proc input_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5117,11 +5117,11 @@ db\sql\postgresql_libpq\PQsetNoticeProcessor(conn := input_conn; proc := input_p
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `proc` | `PQnoticeReceiver` | Параметр исходного C-объявления. |
-| `arg` | `void *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `proc` | `c.PQnoticeReceiver` | — |
+| `arg` | `@` | — |
 
 ```c
 extern PQnoticeReceiver PQsetNoticeReceiver ( PGconn * conn , PQnoticeReceiver proc , void * arg )
@@ -5131,10 +5131,10 @@ extern PQnoticeReceiver PQsetNoticeReceiver ( PGconn * conn , PQnoticeReceiver p
 
 **Native result:** `PQnoticeReceiver`.
 
-**Форма вызова:**
+**Форма вызова [`PQsetNoticeReceiver`](../db.lm2#L19056):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetNoticeReceiver(conn := input_conn; proc := input_proc; arg := input_arg)
+db\sql\postgresql_libpq\PQsetNoticeReceiver(input_conn input_proc input_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5147,11 +5147,11 @@ db\sql\postgresql_libpq\PQsetNoticeReceiver(conn := input_conn; proc := input_pr
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `PGresult *` | Параметр исходного C-объявления. |
-| `numAttributes` | `int` | Параметр исходного C-объявления. |
-| `attDescs` | `PGresAttDesc *` | Параметр исходного C-объявления. |
+| `res` | `@c.PGresult` | — |
+| `numAttributes` | `int` | — |
+| `attDescs` | `@c.PGresAttDesc` | — |
 
 ```c
 extern int PQsetResultAttrs ( PGresult * res , int numAttributes , PGresAttDesc * attDescs )
@@ -5163,10 +5163,10 @@ PQsetResultAttrs
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQsetResultAttrs`](../db.lm2#L19820):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetResultAttrs(res := input_res; numAttributes := input_numAttributes; attDescs := input_attDescs)
+db\sql\postgresql_libpq\PQsetResultAttrs(input_res input_numAttributes input_attDescs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5179,9 +5179,9 @@ db\sql\postgresql_libpq\PQsetResultAttrs(res := input_res; numAttributes := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hook` | `PQsslKeyPassHook_OpenSSL_type` | Параметр исходного C-объявления. |
+| `hook` | `c.PQsslKeyPassHook_OpenSSL_type` | — |
 
 ```c
 extern void PQsetSSLKeyPassHook_OpenSSL ( PQsslKeyPassHook_OpenSSL_type hook )
@@ -5189,10 +5189,10 @@ extern void PQsetSSLKeyPassHook_OpenSSL ( PQsslKeyPassHook_OpenSSL_type hook )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`PQsetSSLKeyPassHook_OpenSSL`](../db.lm2#L18143):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetSSLKeyPassHook_OpenSSL(hook := input_hook)
+db\sql\postgresql_libpq\PQsetSSLKeyPassHook_OpenSSL(input_hook)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5207,9 +5207,9 @@ db\sql\postgresql_libpq\PQsetSSLKeyPassHook_OpenSSL(hook := input_hook)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern int PQsetSingleRowMode ( PGconn * conn )
@@ -5219,10 +5219,10 @@ extern int PQsetSingleRowMode ( PGconn * conn )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQsetSingleRowMode`](../db.lm2#L20094):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetSingleRowMode(conn := input_conn)
+db\sql\postgresql_libpq\PQsetSingleRowMode(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5235,10 +5235,10 @@ db\sql\postgresql_libpq\PQsetSingleRowMode(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `flags` | `int` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `flags` | `int` | — |
 
 ```c
 extern void PQsetTraceFlags ( PGconn * conn , int flags )
@@ -5250,10 +5250,10 @@ extern void PQsetTraceFlags ( PGconn * conn , int flags )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`PQsetTraceFlags`](../db.lm2#L19540):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetTraceFlags(conn := input_conn; flags := input_flags)
+db\sql\postgresql_libpq\PQsetTraceFlags(input_conn input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5266,15 +5266,15 @@ db\sql\postgresql_libpq\PQsetTraceFlags(conn := input_conn; flags := input_flags
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pghost` | `const char *` | Параметр исходного C-объявления. |
-| `pgport` | `const char *` | Параметр исходного C-объявления. |
-| `pgoptions` | `const char *` | Параметр исходного C-объявления. |
-| `pgtty` | `const char *` | Параметр исходного C-объявления. |
-| `dbName` | `const char *` | Параметр исходного C-объявления. |
-| `login` | `const char *` | Параметр исходного C-объявления. |
-| `pwd` | `const char *` | Параметр исходного C-объявления. |
+| `pghost` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `pgport` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `pgoptions` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `pgtty` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `dbName` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `login` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `pwd` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern PGconn * PQsetdbLogin ( const char * pghost , const char * pgport , const char * pgoptions , const char * pgtty , const char * dbName , const char * login , const char * pwd )
@@ -5291,10 +5291,10 @@ extern PGconn * PQsetdbLogin ( const char * pghost , const char * pgport , const
 
 **Native result:** `PGconn *`.
 
-**Форма вызова:**
+**Форма вызова [`PQsetdbLogin`](../db.lm2#L18453):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetdbLogin(pghost := input_pghost; pgport := input_pgport; pgoptions := input_pgoptions; pgtty := input_pgtty; dbName := input_dbName; login := input_login; pwd := input_pwd)
+db\sql\postgresql_libpq\PQsetdbLogin(input_pghost input_pgport input_pgoptions input_pgtty input_dbName input_login input_pwd)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5307,10 +5307,10 @@ db\sql\postgresql_libpq\PQsetdbLogin(pghost := input_pghost; pgport := input_pgp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `arg` | `int` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `arg` | `int` | — |
 
 ```c
 extern int PQsetnonblocking ( PGconn * conn , int arg )
@@ -5324,10 +5324,10 @@ PQsetnonblocking:
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQsetnonblocking`](../db.lm2#L19486):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetnonblocking(conn := input_conn; arg := input_arg)
+db\sql\postgresql_libpq\PQsetnonblocking(input_conn input_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5340,13 +5340,13 @@ db\sql\postgresql_libpq\PQsetnonblocking(conn := input_conn; arg := input_arg)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `PGresult *` | Параметр исходного C-объявления. |
-| `tup_num` | `int` | Параметр исходного C-объявления. |
-| `field_num` | `int` | Параметр исходного C-объявления. |
-| `value` | `char *` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
+| `res` | `@c.PGresult` | — |
+| `tup_num` | `int` | — |
+| `field_num` | `int` | — |
+| `value` | `@char` | — |
+| `len` | `int` | — |
 
 ```c
 extern int PQsetvalue ( PGresult * res , int tup_num , int field_num , char * value , int len )
@@ -5356,10 +5356,10 @@ extern int PQsetvalue ( PGresult * res , int tup_num , int field_num , char * va
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQsetvalue`](../db.lm2#L19805):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetvalue(res := input_res; tup_num := input_tup_num; field_num := input_field_num; value := input_value; len := input_len)
+db\sql\postgresql_libpq\PQsetvalue(input_res input_tup_num input_field_num input_value input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5372,9 +5372,9 @@ db\sql\postgresql_libpq\PQsetvalue(res := input_res; tup_num := input_tup_num; f
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `const PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern int PQsocket ( const PGconn * conn )
@@ -5404,10 +5404,10 @@ FD_SET(sock, &input_mask);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL и четыре команды NOTIFY TBL2 из второго клиента; дополнительный SQL-файл показывает вариант с rule.
 
-**Форма вызова:**
+**Форма вызова [`PQsocket`](../db.lm2#L18260):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsocket(conn := input_conn)
+db\sql\postgresql_libpq\PQsocket(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5420,12 +5420,12 @@ db\sql\postgresql_libpq\PQsocket(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sock` | `int` | Параметр исходного C-объявления. |
-| `forRead` | `int` | Параметр исходного C-объявления. |
-| `forWrite` | `int` | Параметр исходного C-объявления. |
-| `end_time` | `pg_usec_time_t` | Параметр исходного C-объявления. |
+| `sock` | `int` | — |
+| `forRead` | `int` | — |
+| `forWrite` | `int` | — |
+| `end_time` | `c.pg_usec_time_t` | — |
 
 ```c
 extern int PQsocketPoll ( int sock , int forRead , int forWrite , pg_usec_time_t end_time )
@@ -5441,10 +5441,10 @@ timeout бесконечен, если end_time равен -1.  timeout прои
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQsocketPoll`](../db.lm2#L18872):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsocketPoll(sock := input_sock; forRead := input_forRead; forWrite := input_forWrite; end_time := input_end_time)
+db\sql\postgresql_libpq\PQsocketPoll(input_sock input_forRead input_forWrite input_end_time)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5457,10 +5457,10 @@ db\sql\postgresql_libpq\PQsocketPoll(sock := input_sock; forRead := input_forRea
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `attribute_name` | `const char *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `attribute_name` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern const char * PQsslAttribute ( PGconn * conn , const char * attribute_name )
@@ -5468,10 +5468,10 @@ extern const char * PQsslAttribute ( PGconn * conn , const char * attribute_name
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`PQsslAttribute`](../db.lm2#L19234):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsslAttribute(conn := input_conn; attribute_name := input_attribute_name)
+db\sql\postgresql_libpq\PQsslAttribute(input_conn input_attribute_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5486,9 +5486,9 @@ db\sql\postgresql_libpq\PQsslAttribute(conn := input_conn; attribute_name := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern const char * const * PQsslAttributeNames ( PGconn * conn )
@@ -5496,10 +5496,10 @@ extern const char * const * PQsslAttributeNames ( PGconn * conn )
 
 **Native result:** `const char * const *`.
 
-**Форма вызова:**
+**Форма вызова [`PQsslAttributeNames`](../db.lm2#L20009):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsslAttributeNames(conn := input_conn)
+db\sql\postgresql_libpq\PQsslAttributeNames(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5514,9 +5514,9 @@ db\sql\postgresql_libpq\PQsslAttributeNames(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern int PQsslInUse ( PGconn * conn )
@@ -5526,10 +5526,10 @@ SSL информационные function
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`PQsslInUse`](../db.lm2#L20100):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsslInUse(conn := input_conn)
+db\sql\postgresql_libpq\PQsslInUse(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5542,10 +5542,10 @@ db\sql\postgresql_libpq\PQsslInUse(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `struct_name` | `const char *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `struct_name` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern void * PQsslStruct ( PGconn * conn , const char * struct_name )
@@ -5553,10 +5553,10 @@ extern void * PQsslStruct ( PGconn * conn , const char * struct_name )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`PQsslStruct`](../db.lm2#L19398):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsslStruct(conn := input_conn; struct_name := input_struct_name)
+db\sql\postgresql_libpq\PQsslStruct(input_conn input_struct_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5571,9 +5571,9 @@ db\sql\postgresql_libpq\PQsslStruct(conn := input_conn; struct_name := input_str
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `const PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern ConnStatusType PQstatus ( const PGconn * conn )
@@ -5601,10 +5601,10 @@ res = PQexec(conn,
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL и conninfo в argv либо переменных окружения PG*; по умолчанию dbname=postgres.
 
-**Форма вызова:**
+**Форма вызова [`PQstatus`](../db.lm2#L18184):**
 
 ```lm2
-db\sql\postgresql_libpq\PQstatus(conn := input_conn)
+db\sql\postgresql_libpq\PQstatus(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5619,10 +5619,10 @@ db\sql\postgresql_libpq\PQstatus(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `debug_port` | `FILE *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `debug_port` | `@c.FILE` | — |
 
 ```c
 extern void PQtrace ( PGconn * conn , FILE * debug_port )
@@ -5634,10 +5634,10 @@ extern void PQtrace ( PGconn * conn , FILE * debug_port )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`PQtrace`](../db.lm2#L19685):**
 
 ```lm2
-db\sql\postgresql_libpq\PQtrace(conn := input_conn; debug_port := input_debug_port)
+db\sql\postgresql_libpq\PQtrace(input_conn input_debug_port)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5650,9 +5650,9 @@ db\sql\postgresql_libpq\PQtrace(conn := input_conn; debug_port := input_debug_po
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `const PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern PGTransactionStatusType PQtransactionStatus ( const PGconn * conn )
@@ -5660,10 +5660,10 @@ extern PGTransactionStatusType PQtransactionStatus ( const PGconn * conn )
 
 **Native result:** `PGTransactionStatusType`.
 
-**Форма вызова:**
+**Форма вызова [`PQtransactionStatus`](../db.lm2#L18193):**
 
 ```lm2
-db\sql\postgresql_libpq\PQtransactionStatus(conn := input_conn)
+db\sql\postgresql_libpq\PQtransactionStatus(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5678,9 +5678,9 @@ db\sql\postgresql_libpq\PQtransactionStatus(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `const PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern char * PQtty ( const PGconn * conn )
@@ -5690,10 +5690,10 @@ extern char * PQtty ( const PGconn * conn )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`PQtty`](../db.lm2#L18306):**
 
 ```lm2
-db\sql\postgresql_libpq\PQtty(conn := input_conn)
+db\sql\postgresql_libpq\PQtty(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5706,10 +5706,10 @@ db\sql\postgresql_libpq\PQtty(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strtext` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `retbuflen` | `size_t *` | Параметр исходного C-объявления. |
+| `strtext` | `c.lmx_postgresql_postgresql_libpq_readonly_unsigned_char_44704e9f8f` | — |
+| `retbuflen` | `@size_t` | — |
 
 ```c
 extern unsigned char * PQunescapeBytea ( const unsigned char * strtext , size_t * retbuflen )
@@ -5722,10 +5722,10 @@ PQunescapeBytea — преобразует строковое представл
 
 **Native result:** `unsigned char *`.
 
-**Форма вызова:**
+**Форма вызова [`PQunescapeBytea`](../db.lm2#L18855):**
 
 ```lm2
-db\sql\postgresql_libpq\PQunescapeBytea(strtext := input_strtext; retbuflen := input_retbuflen)
+db\sql\postgresql_libpq\PQunescapeBytea(input_strtext input_retbuflen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5738,9 +5738,9 @@ db\sql\postgresql_libpq\PQunescapeBytea(strtext := input_strtext; retbuflen := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern void PQuntrace ( PGconn * conn )
@@ -5750,10 +5750,10 @@ extern void PQuntrace ( PGconn * conn )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`PQuntrace`](../db.lm2#L20189):**
 
 ```lm2
-db\sql\postgresql_libpq\PQuntrace(conn := input_conn)
+db\sql\postgresql_libpq\PQuntrace(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5766,9 +5766,9 @@ db\sql\postgresql_libpq\PQuntrace(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `const PGconn *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern char * PQuser ( const PGconn * conn )
@@ -5776,10 +5776,10 @@ extern char * PQuser ( const PGconn * conn )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`PQuser`](../db.lm2#L18311):**
 
 ```lm2
-db\sql\postgresql_libpq\PQuser(conn := input_conn)
+db\sql\postgresql_libpq\PQuser(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5794,10 +5794,10 @@ db\sql\postgresql_libpq\PQuser(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `fd` | `int` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `fd` | `int` | — |
 
 ```c
 extern int lo_close ( PGconn * conn , int fd )
@@ -5809,10 +5809,10 @@ lo_close закрывает существующий большой object.
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lo_close`](../db.lm2#L19522):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_close(conn := input_conn; fd := input_fd)
+db\sql\postgresql_libpq\lo_close(input_conn input_fd)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5825,10 +5825,10 @@ db\sql\postgresql_libpq\lo_close(conn := input_conn; fd := input_fd)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `mode` | `int` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `mode` | `int` | — |
 
 ```c
 extern Oid lo_creat ( PGconn * conn , int mode )
@@ -5840,10 +5840,10 @@ lo_creat создать новый большой object, режим игнор�
 
 **Native result:** `Oid`.
 
-**Форма вызова:**
+**Форма вызова [`lo_creat`](../db.lm2#L19552):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_creat(conn := input_conn; mode := input_mode)
+db\sql\postgresql_libpq\lo_creat(input_conn input_mode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5856,10 +5856,10 @@ db\sql\postgresql_libpq\lo_creat(conn := input_conn; mode := input_mode)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `lobjId` | `Oid` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `lobjId` | `c.Oid` | — |
 
 ```c
 extern Oid lo_create ( PGconn * conn , Oid lobjId )
@@ -5871,10 +5871,10 @@ lo_create создает новый большой object, если lobjId не 
 
 **Native result:** `Oid`.
 
-**Форма вызова:**
+**Форма вызова [`lo_create`](../db.lm2#L18927):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_create(conn := input_conn; lobjId := input_lobjId)
+db\sql\postgresql_libpq\lo_create(input_conn input_lobjId)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5887,11 +5887,11 @@ db\sql\postgresql_libpq\lo_create(conn := input_conn; lobjId := input_lobjId)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `lobjId` | `Oid` | Параметр исходного C-объявления. |
-| `filename` | `const char *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `lobjId` | `c.Oid` | — |
+| `filename` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern int lo_export ( PGconn * conn , Oid lobjId , const char * filename )
@@ -5901,10 +5901,10 @@ lo_export — экспортирует (инверсию) большой object.
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lo_export`](../db.lm2#L18954):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_export(conn := input_conn; lobjId := input_lobjId; filename := input_filename)
+db\sql\postgresql_libpq\lo_export(input_conn input_lobjId input_filename)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5917,10 +5917,10 @@ db\sql\postgresql_libpq\lo_export(conn := input_conn; lobjId := input_lobjId; fi
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `filename` | `const char *` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `filename` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern Oid lo_import ( PGconn * conn , const char * filename )
@@ -5932,10 +5932,10 @@ lo_import — импортирует файл как (инверсный) бол
 
 **Native result:** `Oid`.
 
-**Форма вызова:**
+**Форма вызова [`lo_import`](../db.lm2#L19269):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_import(conn := input_conn; filename := input_filename)
+db\sql\postgresql_libpq\lo_import(input_conn input_filename)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5948,11 +5948,11 @@ db\sql\postgresql_libpq\lo_import(conn := input_conn; filename := input_filename
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `filename` | `const char *` | Параметр исходного C-объявления. |
-| `lobjId` | `Oid` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `filename` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `lobjId` | `c.Oid` | — |
 
 ```c
 extern Oid lo_import_with_oid ( PGconn * conn , const char * filename , Oid lobjId )
@@ -5964,10 +5964,10 @@ lo_import_with_oid — импортирует файл как (инверсны�
 
 **Native result:** `Oid`.
 
-**Форма вызова:**
+**Форма вызова [`lo_import_with_oid`](../db.lm2#L19413):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_import_with_oid(conn := input_conn; filename := input_filename; lobjId := input_lobjId)
+db\sql\postgresql_libpq\lo_import_with_oid(input_conn input_filename input_lobjId)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5980,12 +5980,12 @@ db\sql\postgresql_libpq\lo_import_with_oid(conn := input_conn; filename := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `fd` | `int` | Параметр исходного C-объявления. |
-| `offset` | `int` | Параметр исходного C-объявления. |
-| `whence` | `int` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `fd` | `int` | — |
+| `offset` | `int` | — |
+| `whence` | `int` | — |
 
 ```c
 extern int lo_lseek ( PGconn * conn , int fd , int offset , int whence )
@@ -5995,10 +5995,10 @@ lo_lseek изменить текущее местоположение чтени
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lo_lseek`](../db.lm2#L19618):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_lseek(conn := input_conn; fd := input_fd; offset := input_offset; whence := input_whence)
+db\sql\postgresql_libpq\lo_lseek(input_conn input_fd input_offset input_whence)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6011,12 +6011,12 @@ db\sql\postgresql_libpq\lo_lseek(conn := input_conn; fd := input_fd; offset := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `fd` | `int` | Параметр исходного C-объявления. |
-| `offset` | `int64_t` | Параметр исходного C-объявления. |
-| `whence` | `int` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `fd` | `int` | — |
+| `offset` | `c.int64_t` | — |
+| `whence` | `int` | — |
 
 ```c
 extern int64_t lo_lseek64 ( PGconn * conn , int fd , int64_t offset , int whence )
@@ -6026,10 +6026,10 @@ lo_lseek64 изменить текущее местоположение чтен
 
 **Native result:** `int64_t`.
 
-**Форма вызова:**
+**Форма вызова [`lo_lseek64`](../db.lm2#L19584):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_lseek64(conn := input_conn; fd := input_fd; offset := input_offset; whence := input_whence)
+db\sql\postgresql_libpq\lo_lseek64(input_conn input_fd input_offset input_whence)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6042,11 +6042,11 @@ db\sql\postgresql_libpq\lo_lseek64(conn := input_conn; fd := input_fd; offset :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `lobjId` | `Oid` | Параметр исходного C-объявления. |
-| `mode` | `int` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `lobjId` | `c.Oid` | — |
+| `mode` | `int` | — |
 
 ```c
 extern int lo_open ( PGconn * conn , Oid lobjId , int mode )
@@ -6060,10 +6060,10 @@ lo_open открывает существующий большой object.
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lo_open`](../db.lm2#L18969):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_open(conn := input_conn; lobjId := input_lobjId; mode := input_mode)
+db\sql\postgresql_libpq\lo_open(input_conn input_lobjId input_mode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6076,12 +6076,12 @@ db\sql\postgresql_libpq\lo_open(conn := input_conn; lobjId := input_lobjId; mode
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `fd` | `int` | Параметр исходного C-объявления. |
-| `buf` | `char *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `fd` | `int` | — |
+| `buf` | `@char` | — |
+| `len` | `size_t` | — |
 
 ```c
 extern int lo_read ( PGconn * conn , int fd , char * buf , size_t len )
@@ -6094,10 +6094,10 @@ CALLER должен был выделить достаточно места дл
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lo_read`](../db.lm2#L19635):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_read(conn := input_conn; fd := input_fd; buf := input_buf; len := input_len)
+db\sql\postgresql_libpq\lo_read(input_conn input_fd input_buf input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6110,10 +6110,10 @@ db\sql\postgresql_libpq\lo_read(conn := input_conn; fd := input_fd; buf := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `fd` | `int` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `fd` | `int` | — |
 
 ```c
 extern int lo_tell ( PGconn * conn , int fd )
@@ -6123,10 +6123,10 @@ lo_tell возвращает текущее местоположение пои�
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lo_tell`](../db.lm2#L19529):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_tell(conn := input_conn; fd := input_fd)
+db\sql\postgresql_libpq\lo_tell(input_conn input_fd)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6139,10 +6139,10 @@ db\sql\postgresql_libpq\lo_tell(conn := input_conn; fd := input_fd)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `fd` | `int` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `fd` | `int` | — |
 
 ```c
 extern int64_t lo_tell64 ( PGconn * conn , int fd )
@@ -6152,10 +6152,10 @@ lo_tell64 возвращает текущее местоположение по�
 
 **Native result:** `int64_t`.
 
-**Форма вызова:**
+**Форма вызова [`lo_tell64`](../db.lm2#L19510):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_tell64(conn := input_conn; fd := input_fd)
+db\sql\postgresql_libpq\lo_tell64(input_conn input_fd)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6168,11 +6168,11 @@ db\sql\postgresql_libpq\lo_tell64(conn := input_conn; fd := input_fd)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `fd` | `int` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `fd` | `int` | — |
+| `len` | `size_t` | — |
 
 ```c
 extern int lo_truncate ( PGconn * conn , int fd , size_t len )
@@ -6184,10 +6184,10 @@ lo_truncate усекает существующий большой object до �
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lo_truncate`](../db.lm2#L19673):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_truncate(conn := input_conn; fd := input_fd; len := input_len)
+db\sql\postgresql_libpq\lo_truncate(input_conn input_fd input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6200,11 +6200,11 @@ db\sql\postgresql_libpq\lo_truncate(conn := input_conn; fd := input_fd; len := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `fd` | `int` | Параметр исходного C-объявления. |
-| `len` | `int64_t` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `fd` | `int` | — |
+| `len` | `c.int64_t` | — |
 
 ```c
 extern int lo_truncate64 ( PGconn * conn , int fd , int64_t len )
@@ -6216,10 +6216,10 @@ lo_truncate64 усекает существующий большой object до
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lo_truncate64`](../db.lm2#L19567):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_truncate64(conn := input_conn; fd := input_fd; len := input_len)
+db\sql\postgresql_libpq\lo_truncate64(input_conn input_fd input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6232,10 +6232,10 @@ db\sql\postgresql_libpq\lo_truncate64(conn := input_conn; fd := input_fd; len :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `lobjId` | `Oid` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `lobjId` | `c.Oid` | — |
 
 ```c
 extern int lo_unlink ( PGconn * conn , Oid lobjId )
@@ -6245,10 +6245,10 @@ lo_unlink удалить файл
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lo_unlink`](../db.lm2#L18939):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_unlink(conn := input_conn; lobjId := input_lobjId)
+db\sql\postgresql_libpq\lo_unlink(input_conn input_lobjId)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6261,12 +6261,12 @@ db\sql\postgresql_libpq\lo_unlink(conn := input_conn; lobjId := input_lobjId)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `PGconn *` | Параметр исходного C-объявления. |
-| `fd` | `int` | Параметр исходного C-объявления. |
-| `buf` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
+| `conn` | `@c.PGconn` | — |
+| `fd` | `int` | — |
+| `buf` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `len` | `size_t` | — |
 
 ```c
 extern int lo_write ( PGconn * conn , int fd , const char * buf , size_t len )
@@ -6278,10 +6278,10 @@ lo_write записать len byte buf в большой object fd
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lo_write`](../db.lm2#L19601):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_write(conn := input_conn; fd := input_fd; buf := input_buf; len := input_len)
+db\sql\postgresql_libpq\lo_write(input_conn input_fd input_buf input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6294,9 +6294,9 @@ db\sql\postgresql_libpq\lo_write(conn := input_conn; fd := input_fd; buf := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `const char *` | Параметр исходного C-объявления. |
+| `name` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern int pg_char_to_encoding ( const char * name )
@@ -6310,10 +6310,10 @@ extern int pg_char_to_encoding ( const char * name )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`pg_char_to_encoding`](../db.lm2#L18419):**
 
 ```lm2
-db\sql\postgresql_libpq\pg_char_to_encoding(name := input_name)
+db\sql\postgresql_libpq\pg_char_to_encoding(input_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6326,9 +6326,9 @@ db\sql\postgresql_libpq\pg_char_to_encoding(name := input_name)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoding` | `int` | Параметр исходного C-объявления. |
+| `encoding` | `int` | — |
 
 ```c
 extern const char * pg_encoding_to_char ( int encoding )
@@ -6336,10 +6336,10 @@ extern const char * pg_encoding_to_char ( int encoding )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`pg_encoding_to_char`](../db.lm2#L18502):**
 
 ```lm2
-db\sql\postgresql_libpq\pg_encoding_to_char(encoding := input_encoding)
+db\sql\postgresql_libpq\pg_encoding_to_char(input_encoding)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6354,9 +6354,9 @@ db\sql\postgresql_libpq\pg_encoding_to_char(encoding := input_encoding)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoding` | `int` | Параметр исходного C-объявления. |
+| `encoding` | `int` | — |
 
 ```c
 extern int pg_valid_server_encoding_id ( int encoding )
@@ -6364,10 +6364,10 @@ extern int pg_valid_server_encoding_id ( int encoding )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`pg_valid_server_encoding_id`](../db.lm2#L18493):**
 
 ```lm2
-db\sql\postgresql_libpq\pg_valid_server_encoding_id(encoding := input_encoding)
+db\sql\postgresql_libpq\pg_valid_server_encoding_id(input_encoding)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

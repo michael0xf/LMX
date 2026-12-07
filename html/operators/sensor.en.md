@@ -35,10 +35,10 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 
   Close a sensor previously opened with SDL_OpenSensor().
 
-  **Call shape:**
+  **Call shape [`SDL_CloseSensor`](../../docs/core_catalog/bindings/sensor.lm2#L885):**
 
   ```lm2
-  sensor\sdl\CloseSensor(sensor := input_sensor)
+  sensor\sdl\CloseSensor(input_sensor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -54,10 +54,10 @@ Open a sensor and obtain measurements before passing them to an orientation esti
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetSensorData`](../../docs/core_catalog/bindings/sensor.lm2#L811):**
 
   ```lm2
-  sensor\sdl\GetSensorData(sensor := input_sensor; data := input_data; num_values := input_num_values)
+  sensor\sdl\GetSensorData(input_sensor input_data input_num_values)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -73,10 +73,10 @@ Open a sensor and obtain measurements before passing them to an orientation esti
   **Result:** an SDL_Sensor object or NULL on failure; call SDL_GetError() for
   more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetSensorFromID`](../../docs/core_catalog/bindings/sensor.lm2#L788):**
 
   ```lm2
-  sensor\sdl\GetSensorFromID(instance_id := input_instance_id)
+  sensor\sdl\GetSensorFromID(input_instance_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -92,10 +92,10 @@ Open a sensor and obtain measurements before passing them to an orientation esti
   **Result:** the sensor instance ID, or 0 on failure; call SDL_GetError() for
   more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetSensorID`](../../docs/core_catalog/bindings/sensor.lm2#L843):**
 
   ```lm2
-  sensor\sdl\GetSensorID(sensor := input_sensor)
+  sensor\sdl\GetSensorID(input_sensor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -111,10 +111,10 @@ Open a sensor and obtain measurements before passing them to an orientation esti
   **Result:** the sensor name or NULL on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetSensorName`](../../docs/core_catalog/bindings/sensor.lm2#L865):**
 
   ```lm2
-  sensor\sdl\GetSensorName(sensor := input_sensor)
+  sensor\sdl\GetSensorName(input_sensor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -129,10 +129,10 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 
   **Result:** the sensor name, or NULL if `instance_id` is not valid.
 
-  **Call shape:**
+  **Call shape [`SDL_GetSensorNameForID`](../../docs/core_catalog/bindings/sensor.lm2#L766):**
 
   ```lm2
-  sensor\sdl\GetSensorNameForID(instance_id := input_instance_id)
+  sensor\sdl\GetSensorNameForID(input_instance_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -147,10 +147,10 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 
   **Result:** the sensor platform dependent type, or -1 if `sensor` is NULL.
 
-  **Call shape:**
+  **Call shape [`SDL_GetSensorNonPortableType`](../../docs/core_catalog/bindings/sensor.lm2#L876):**
 
   ```lm2
-  sensor\sdl\GetSensorNonPortableType(sensor := input_sensor)
+  sensor\sdl\GetSensorNonPortableType(input_sensor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -166,10 +166,10 @@ Open a sensor and obtain measurements before passing them to an orientation esti
   **Result:** the sensor platform dependent type, or -1 if `instance_id` is not
   valid.
 
-  **Call shape:**
+  **Call shape [`SDL_GetSensorNonPortableTypeForID`](../../docs/core_catalog/bindings/sensor.lm2#L777):**
 
   ```lm2
-  sensor\sdl\GetSensorNonPortableTypeForID(instance_id := input_instance_id)
+  sensor\sdl\GetSensorNonPortableTypeForID(input_instance_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -185,10 +185,10 @@ Open a sensor and obtain measurements before passing them to an orientation esti
   **Result:** a valid property ID on success or 0 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetSensorProperties`](../../docs/core_catalog/bindings/sensor.lm2#L832):**
 
   ```lm2
-  sensor\sdl\GetSensorProperties(sensor := input_sensor)
+  sensor\sdl\GetSensorProperties(input_sensor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -204,10 +204,10 @@ Open a sensor and obtain measurements before passing them to an orientation esti
   **Result:** the SDL_SensorType type, or `SDL_SENSOR_INVALID` if `sensor` is
   NULL.
 
-  **Call shape:**
+  **Call shape [`SDL_GetSensorType`](../../docs/core_catalog/bindings/sensor.lm2#L854):**
 
   ```lm2
-  sensor\sdl\GetSensorType(sensor := input_sensor)
+  sensor\sdl\GetSensorType(input_sensor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -223,10 +223,10 @@ Open a sensor and obtain measurements before passing them to an orientation esti
   **Result:** the SDL_SensorType, or `SDL_SENSOR_INVALID` if `instance_id` is
   not valid.
 
-  **Call shape:**
+  **Call shape [`SDL_GetSensorTypeForID`](../../docs/core_catalog/bindings/sensor.lm2#L755):**
 
   ```lm2
-  sensor\sdl\GetSensorTypeForID(instance_id := input_instance_id)
+  sensor\sdl\GetSensorTypeForID(input_instance_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -243,10 +243,10 @@ Open a sensor and obtain measurements before passing them to an orientation esti
   call SDL_GetError() for more information. This should be freed
   with SDL_free() when it is no longer needed.
 
-  **Call shape:**
+  **Call shape [`SDL_GetSensors`](../../docs/core_catalog/bindings/sensor.lm2#L898):**
 
   ```lm2
-  sensor\sdl\GetSensors(count := input_count)
+  sensor\sdl\GetSensors(input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -262,10 +262,10 @@ Open a sensor and obtain measurements before passing them to an orientation esti
   **Result:** an SDL_Sensor object or NULL on failure; call SDL_GetError() for
   more information.
 
-  **Call shape:**
+  **Call shape [`SDL_OpenSensor`](../../docs/core_catalog/bindings/sensor.lm2#L795):**
 
   ```lm2
-  sensor\sdl\OpenSensor(instance_id := input_instance_id)
+  sensor\sdl\OpenSensor(input_instance_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -278,7 +278,7 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 
   Update the current state of the open sensors.
 
-  **Call shape:**
+  **Call shape [`SDL_UpdateSensors`](../../docs/core_catalog/bindings/sensor.lm2#L820):**
 
   ```lm2
   sensor\sdl\UpdateSensors()
@@ -309,10 +309,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   **Result:** Earth acceleration in g.
 
-  **Call shape:**
+  **Call shape [`FusionAhrsGetEarthAcceleration`](../../docs/core_catalog/bindings/sensor.lm2#L81):**
 
   ```lm2
-  sensor\fusion\FusionAhrsGetEarthAcceleration(ahrs := input_ahrs)
+  sensor\fusion\FusionAhrsGetEarthAcceleration(input_ahrs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -327,10 +327,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   **Result:** Flags.
 
-  **Call shape:**
+  **Call shape [`FusionAhrsGetFlags`](../../docs/core_catalog/bindings/sensor.lm2#L48):**
 
   ```lm2
-  sensor\fusion\FusionAhrsGetFlags(ahrs := input_ahrs)
+  sensor\fusion\FusionAhrsGetFlags(input_ahrs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -345,10 +345,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   **Result:** Direction of gravity as a unit vector.
 
-  **Call shape:**
+  **Call shape [`FusionAhrsGetGravity`](../../docs/core_catalog/bindings/sensor.lm2#L88):**
 
   ```lm2
-  sensor\fusion\FusionAhrsGetGravity(ahrs := input_ahrs)
+  sensor\fusion\FusionAhrsGetGravity(input_ahrs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -363,10 +363,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   **Result:** Internal states.
 
-  **Call shape:**
+  **Call shape [`FusionAhrsGetInternalStates`](../../docs/core_catalog/bindings/sensor.lm2#L59):**
 
   ```lm2
-  sensor\fusion\FusionAhrsGetInternalStates(ahrs := input_ahrs)
+  sensor\fusion\FusionAhrsGetInternalStates(input_ahrs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -381,10 +381,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   **Result:** Linear acceleration in g.
 
-  **Call shape:**
+  **Call shape [`FusionAhrsGetLinearAcceleration`](../../docs/core_catalog/bindings/sensor.lm2#L95):**
 
   ```lm2
-  sensor\fusion\FusionAhrsGetLinearAcceleration(ahrs := input_ahrs)
+  sensor\fusion\FusionAhrsGetLinearAcceleration(input_ahrs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -399,10 +399,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   **Result:** Quaternion.
 
-  **Call shape:**
+  **Call shape [`FusionAhrsGetQuaternion`](../../docs/core_catalog/bindings/sensor.lm2#L70):**
 
   ```lm2
-  sensor\fusion\FusionAhrsGetQuaternion(ahrs := input_ahrs)
+  sensor\fusion\FusionAhrsGetQuaternion(input_ahrs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -415,10 +415,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   Initialises the AHRS structure.
 
-  **Call shape:**
+  **Call shape [`FusionAhrsInitialise`](../../docs/core_catalog/bindings/sensor.lm2#L13):**
 
   ```lm2
-  sensor\fusion\FusionAhrsInitialise(ahrs := input_ahrs)
+  sensor\fusion\FusionAhrsInitialise(input_ahrs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -431,10 +431,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   Restarts the AHRS algorithm.
 
-  **Call shape:**
+  **Call shape [`FusionAhrsRestart`](../../docs/core_catalog/bindings/sensor.lm2#L19):**
 
   ```lm2
-  sensor\fusion\FusionAhrsRestart(ahrs := input_ahrs)
+  sensor\fusion\FusionAhrsRestart(input_ahrs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -447,10 +447,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   Sets the heading.
 
-  **Call shape:**
+  **Call shape [`FusionAhrsSetHeading`](../../docs/core_catalog/bindings/sensor.lm2#L446):**
 
   ```lm2
-  sensor\fusion\FusionAhrsSetHeading(ahrs := input_ahrs; heading := input_heading)
+  sensor\fusion\FusionAhrsSetHeading(input_ahrs input_heading)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -463,10 +463,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   Sets the quaternion.
 
-  **Call shape:**
+  **Call shape [`FusionAhrsSetQuaternion`](../../docs/core_catalog/bindings/sensor.lm2#L470):**
 
   ```lm2
-  sensor\fusion\FusionAhrsSetQuaternion(ahrs := input_ahrs; quaternion := input_quaternion)
+  sensor\fusion\FusionAhrsSetQuaternion(input_ahrs input_quaternion)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -479,10 +479,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   Sets the sample period. The sample period must be approximately equal to the current settings. This function is intended to be called before each algorithm update to compensate for gyroscope sample clock errors.
 
-  **Call shape:**
+  **Call shape [`FusionAhrsSetSamplePeriod`](../../docs/core_catalog/bindings/sensor.lm2#L458):**
 
   ```lm2
-  sensor\fusion\FusionAhrsSetSamplePeriod(ahrs := input_ahrs; samplePeriod := input_samplePeriod)
+  sensor\fusion\FusionAhrsSetSamplePeriod(input_ahrs input_samplePeriod)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -495,10 +495,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   Sets the settings.
 
-  **Call shape:**
+  **Call shape [`FusionAhrsSetSettings`](../../docs/core_catalog/bindings/sensor.lm2#L388):**
 
   ```lm2
-  sensor\fusion\FusionAhrsSetSettings(ahrs := input_ahrs; settings := input_settings)
+  sensor\fusion\FusionAhrsSetSettings(input_ahrs input_settings)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -511,10 +511,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   Skips startup. This function is intended to be called before the first algorithm update when the initial orientation is already known.
 
-  **Call shape:**
+  **Call shape [`FusionAhrsSkipStartup`](../../docs/core_catalog/bindings/sensor.lm2#L26):**
 
   ```lm2
-  sensor\fusion\FusionAhrsSkipStartup(ahrs := input_ahrs)
+  sensor\fusion\FusionAhrsSkipStartup(input_ahrs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -527,10 +527,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   Updates the AHRS algorithm using the gyroscope, accelerometer, and magnetometer.
 
-  **Call shape:**
+  **Call shape [`FusionAhrsUpdate`](../../docs/core_catalog/bindings/sensor.lm2#L404):**
 
   ```lm2
-  sensor\fusion\FusionAhrsUpdate(ahrs := input_ahrs; gyroscope := input_gyroscope; accelerometer := input_accelerometer; magnetometer := input_magnetometer)
+  sensor\fusion\FusionAhrsUpdate(input_ahrs input_gyroscope input_accelerometer input_magnetometer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -543,10 +543,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   Updates the AHRS algorithm using the gyroscope, accelerometer, and an external measurement of heading.
 
-  **Call shape:**
+  **Call shape [`FusionAhrsUpdateExternalHeading`](../../docs/core_catalog/bindings/sensor.lm2#L420):**
 
   ```lm2
-  sensor\fusion\FusionAhrsUpdateExternalHeading(ahrs := input_ahrs; gyroscope := input_gyroscope; accelerometer := input_accelerometer; heading := input_heading)
+  sensor\fusion\FusionAhrsUpdateExternalHeading(input_ahrs input_gyroscope input_accelerometer input_heading)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -559,10 +559,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   Updates the AHRS algorithm using the gyroscope and accelerometer.
 
-  **Call shape:**
+  **Call shape [`FusionAhrsUpdateNoMagnetometer`](../../docs/core_catalog/bindings/sensor.lm2#L434):**
 
   ```lm2
-  sensor\fusion\FusionAhrsUpdateNoMagnetometer(ahrs := input_ahrs; gyroscope := input_gyroscope; accelerometer := input_accelerometer)
+  sensor\fusion\FusionAhrsUpdateNoMagnetometer(input_ahrs input_gyroscope input_accelerometer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -577,10 +577,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   **Result:** Gyroscope offset in degrees per second.
 
-  **Call shape:**
+  **Call shape [`FusionBiasGetOffset`](../../docs/core_catalog/bindings/sensor.lm2#L107):**
 
   ```lm2
-  sensor\fusion\FusionBiasGetOffset(bias := input_bias)
+  sensor\fusion\FusionBiasGetOffset(input_bias)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -593,10 +593,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   Initialises the bias structure.
 
-  **Call shape:**
+  **Call shape [`FusionBiasInitialise`](../../docs/core_catalog/bindings/sensor.lm2#L36):**
 
   ```lm2
-  sensor\fusion\FusionBiasInitialise(bias := input_bias)
+  sensor\fusion\FusionBiasInitialise(input_bias)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -609,10 +609,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   Sets the gyroscope offset.
 
-  **Call shape:**
+  **Call shape [`FusionBiasSetOffset`](../../docs/core_catalog/bindings/sensor.lm2#L497):**
 
   ```lm2
-  sensor\fusion\FusionBiasSetOffset(bias := input_bias; offset := input_offset)
+  sensor\fusion\FusionBiasSetOffset(input_bias input_offset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -625,10 +625,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   Sets the settings.
 
-  **Call shape:**
+  **Call shape [`FusionBiasSetSettings`](../../docs/core_catalog/bindings/sensor.lm2#L509):**
 
   ```lm2
-  sensor\fusion\FusionBiasSetSettings(bias := input_bias; settings := input_settings)
+  sensor\fusion\FusionBiasSetSettings(input_bias input_settings)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -643,10 +643,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   **Result:** Offset-corrected gyroscope in degrees per second.
 
-  **Call shape:**
+  **Call shape [`FusionBiasUpdate`](../../docs/core_catalog/bindings/sensor.lm2#L485):**
 
   ```lm2
-  sensor\fusion\FusionBiasUpdate(bias := input_bias; gyroscope := input_gyroscope)
+  sensor\fusion\FusionBiasUpdate(input_bias input_gyroscope)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -661,10 +661,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   **Result:** Magnetic heading in degrees.
 
-  **Call shape:**
+  **Call shape [`FusionCompass`](../../docs/core_catalog/bindings/sensor.lm2#L643):**
 
   ```lm2
-  sensor\fusion\FusionCompass(accelerometer := input_accelerometer; magnetometer := input_magnetometer; convention := input_convention)
+  sensor\fusion\FusionCompass(input_accelerometer input_magnetometer input_convention)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -679,10 +679,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   **Result:** Calibrated gyroscope or accelerometer.
 
-  **Call shape:**
+  **Call shape [`FusionModelInertial`](../../docs/core_catalog/bindings/sensor.lm2#L599):**
 
   ```lm2
-  sensor\fusion\FusionModelInertial(uncalibrated := input_uncalibrated; misalignment := input_misalignment; sensitivity := input_sensitivity; offset := input_offset)
+  sensor\fusion\FusionModelInertial(input_uncalibrated input_misalignment input_sensitivity input_offset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -697,10 +697,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   **Result:** Calibrated magnetometer.
 
-  **Call shape:**
+  **Call shape [`FusionModelMagnetic`](../../docs/core_catalog/bindings/sensor.lm2#L581):**
 
   ```lm2
-  sensor\fusion\FusionModelMagnetic(uncalibrated := input_uncalibrated; softIronMatrix := input_softIronMatrix; hardIronOffset := input_hardIronOffset)
+  sensor\fusion\FusionModelMagnetic(input_uncalibrated input_softIronMatrix input_hardIronOffset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -724,10 +724,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   **Result:** Arc sine of the value.
 
-  **Call shape:**
+  **Call shape [`FusionArcSin`](../../docs/core_catalog/bindings/sensor.lm2#L364):**
 
   ```lm2
-  sensor\fusion\FusionArcSin(value := input_value)
+  sensor\fusion\FusionArcSin(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -750,6 +750,14 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   Source-grounded example from the component help. Expected result: 3.141592653589793. Execution: NOT_RUN.
 
+  **Call shape [`FusionDegreesToRadians`](../../docs/core_catalog/bindings/sensor.lm2#L342):**
+
+  ```lm2
+  sensor\fusion\FusionDegreesToRadians(input_degrees)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [FusionMath.h:118](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L118) · [FusionMath.h:123](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L123)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_dfee8ba25a523c7d).
@@ -760,10 +768,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   **Result:** Reciprocal of the square root of x.
 
-  **Call shape:**
+  **Call shape [`FusionFastInverseSqrt`](../../docs/core_catalog/bindings/sensor.lm2#L376):**
 
   ```lm2
-  sensor\fusion\FusionFastInverseSqrt(x := input_x)
+  sensor\fusion\FusionFastInverseSqrt(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -778,10 +786,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   **Result:** Multiplication of a matrix and a vector.
 
-  **Call shape:**
+  **Call shape [`FusionMatrixMultiply`](../../docs/core_catalog/bindings/sensor.lm2#L523):**
 
   ```lm2
-  sensor\fusion\FusionMatrixMultiply(m := input_m; v := input_v)
+  sensor\fusion\FusionMatrixMultiply(input_m input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -796,10 +804,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   **Result:** Scaled matrix.
 
-  **Call shape:**
+  **Call shape [`FusionMatrixScale`](../../docs/core_catalog/bindings/sensor.lm2#L537):**
 
   ```lm2
-  sensor\fusion\FusionMatrixScale(m := input_m; s := input_s)
+  sensor\fusion\FusionMatrixScale(input_m input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -814,10 +822,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   **Result:** Sum of two quaternions.
 
-  **Call shape:**
+  **Call shape [`FusionQuaternionAdd`](../../docs/core_catalog/bindings/sensor.lm2#L133):**
 
   ```lm2
-  sensor\fusion\FusionQuaternionAdd(a := input_a; b := input_b)
+  sensor\fusion\FusionQuaternionAdd(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -832,10 +840,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   **Result:** Hadamard (element-wise) product.
 
-  **Call shape:**
+  **Call shape [`FusionQuaternionHadamard`](../../docs/core_catalog/bindings/sensor.lm2#L141):**
 
   ```lm2
-  sensor\fusion\FusionQuaternionHadamard(a := input_a; b := input_b)
+  sensor\fusion\FusionQuaternionHadamard(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -850,10 +858,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   **Result:** Quaternion norm.
 
-  **Call shape:**
+  **Call shape [`FusionQuaternionNorm`](../../docs/core_catalog/bindings/sensor.lm2#L193):**
 
   ```lm2
-  sensor\fusion\FusionQuaternionNorm(q := input_q)
+  sensor\fusion\FusionQuaternionNorm(input_q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -868,10 +876,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   **Result:** Quaternion norm squared.
 
-  **Call shape:**
+  **Call shape [`FusionQuaternionNormSquared`](../../docs/core_catalog/bindings/sensor.lm2#L200):**
 
   ```lm2
-  sensor\fusion\FusionQuaternionNormSquared(q := input_q)
+  sensor\fusion\FusionQuaternionNormSquared(input_q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -886,10 +894,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   **Result:** Normalised quaternion.
 
-  **Call shape:**
+  **Call shape [`FusionQuaternionNormalise`](../../docs/core_catalog/bindings/sensor.lm2#L182):**
 
   ```lm2
-  sensor\fusion\FusionQuaternionNormalise(q := input_q)
+  sensor\fusion\FusionQuaternionNormalise(input_q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -904,10 +912,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   **Result:** Quaternion product.
 
-  **Call shape:**
+  **Call shape [`FusionQuaternionProduct`](../../docs/core_catalog/bindings/sensor.lm2#L149):**
 
   ```lm2
-  sensor\fusion\FusionQuaternionProduct(a := input_a; b := input_b)
+  sensor\fusion\FusionQuaternionProduct(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -922,10 +930,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   **Result:** Scaled quaternion.
 
-  **Call shape:**
+  **Call shape [`FusionQuaternionScale`](../../docs/core_catalog/bindings/sensor.lm2#L565):**
 
   ```lm2
-  sensor\fusion\FusionQuaternionScale(q := input_q; s := input_s)
+  sensor\fusion\FusionQuaternionScale(input_q input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -940,10 +948,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   **Result:** Sum of the elements.
 
-  **Call shape:**
+  **Call shape [`FusionQuaternionSum`](../../docs/core_catalog/bindings/sensor.lm2#L207):**
 
   ```lm2
-  sensor\fusion\FusionQuaternionSum(q := input_q)
+  sensor\fusion\FusionQuaternionSum(input_q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -958,10 +966,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   **Result:** Euler angles.
 
-  **Call shape:**
+  **Call shape [`FusionQuaternionToEuler`](../../docs/core_catalog/bindings/sensor.lm2#L160):**
 
   ```lm2
-  sensor\fusion\FusionQuaternionToEuler(q := input_q)
+  sensor\fusion\FusionQuaternionToEuler(input_q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -976,10 +984,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   **Result:** Rotation matrix.
 
-  **Call shape:**
+  **Call shape [`FusionQuaternionToMatrix`](../../docs/core_catalog/bindings/sensor.lm2#L171):**
 
   ```lm2
-  sensor\fusion\FusionQuaternionToMatrix(q := input_q)
+  sensor\fusion\FusionQuaternionToMatrix(input_q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -994,10 +1002,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   **Result:** Quaternion-vector product.
 
-  **Call shape:**
+  **Call shape [`FusionQuaternionVectorProduct`](../../docs/core_catalog/bindings/sensor.lm2#L551):**
 
   ```lm2
-  sensor\fusion\FusionQuaternionVectorProduct(q := input_q; v := input_v)
+  sensor\fusion\FusionQuaternionVectorProduct(input_q input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1012,10 +1020,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   **Result:** Degrees.
 
-  **Call shape:**
+  **Call shape [`FusionRadiansToDegrees`](../../docs/core_catalog/bindings/sensor.lm2#L353):**
 
   ```lm2
-  sensor\fusion\FusionRadiansToDegrees(radians := input_radians)
+  sensor\fusion\FusionRadiansToDegrees(input_radians)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1030,10 +1038,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   **Result:** Sum of two vectors.
 
-  **Call shape:**
+  **Call shape [`FusionVectorAdd`](../../docs/core_catalog/bindings/sensor.lm2#L233):**
 
   ```lm2
-  sensor\fusion\FusionVectorAdd(a := input_a; b := input_b)
+  sensor\fusion\FusionVectorAdd(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1048,10 +1056,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   **Result:** Cross product.
 
-  **Call shape:**
+  **Call shape [`FusionVectorCross`](../../docs/core_catalog/bindings/sensor.lm2#L241):**
 
   ```lm2
-  sensor\fusion\FusionVectorCross(a := input_a; b := input_b)
+  sensor\fusion\FusionVectorCross(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1066,10 +1074,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   **Result:** Dot product.
 
-  **Call shape:**
+  **Call shape [`FusionVectorDot`](../../docs/core_catalog/bindings/sensor.lm2#L283):**
 
   ```lm2
-  sensor\fusion\FusionVectorDot(a := input_a; b := input_b)
+  sensor\fusion\FusionVectorDot(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1084,10 +1092,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   **Result:** True if the vectors are equal.
 
-  **Call shape:**
+  **Call shape [`FusionVectorEqual`](../../docs/core_catalog/bindings/sensor.lm2#L270):**
 
   ```lm2
-  sensor\fusion\FusionVectorEqual(a := input_a; b := input_b)
+  sensor\fusion\FusionVectorEqual(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1102,10 +1110,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   **Result:** Hadamard (element-wise) product.
 
-  **Call shape:**
+  **Call shape [`FusionVectorHadamard`](../../docs/core_catalog/bindings/sensor.lm2#L249):**
 
   ```lm2
-  sensor\fusion\FusionVectorHadamard(a := input_a; b := input_b)
+  sensor\fusion\FusionVectorHadamard(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1120,10 +1128,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   **Result:** True if the vector is zero.
 
-  **Call shape:**
+  **Call shape [`FusionVectorIsZero`](../../docs/core_catalog/bindings/sensor.lm2#L305):**
 
   ```lm2
-  sensor\fusion\FusionVectorIsZero(v := input_v)
+  sensor\fusion\FusionVectorIsZero(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1138,10 +1146,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   **Result:** Vector magnitude.
 
-  **Call shape:**
+  **Call shape [`FusionVectorNorm`](../../docs/core_catalog/bindings/sensor.lm2#L316):**
 
   ```lm2
-  sensor\fusion\FusionVectorNorm(v := input_v)
+  sensor\fusion\FusionVectorNorm(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1156,10 +1164,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   **Result:** Vector magnitude squared.
 
-  **Call shape:**
+  **Call shape [`FusionVectorNormSquared`](../../docs/core_catalog/bindings/sensor.lm2#L323):**
 
   ```lm2
-  sensor\fusion\FusionVectorNormSquared(v := input_v)
+  sensor\fusion\FusionVectorNormSquared(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1174,10 +1182,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   **Result:** Normalised vector.
 
-  **Call shape:**
+  **Call shape [`FusionVectorNormalise`](../../docs/core_catalog/bindings/sensor.lm2#L294):**
 
   ```lm2
-  sensor\fusion\FusionVectorNormalise(v := input_v)
+  sensor\fusion\FusionVectorNormalise(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1192,10 +1200,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   **Result:** Scaled vector.
 
-  **Call shape:**
+  **Call shape [`FusionVectorScale`](../../docs/core_catalog/bindings/sensor.lm2#L627):**
 
   ```lm2
-  sensor\fusion\FusionVectorScale(v := input_v; s := input_s)
+  sensor\fusion\FusionVectorScale(input_v input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1210,10 +1218,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   **Result:** Subtraction of two vectors.
 
-  **Call shape:**
+  **Call shape [`FusionVectorSubtract`](../../docs/core_catalog/bindings/sensor.lm2#L257):**
 
   ```lm2
-  sensor\fusion\FusionVectorSubtract(a := input_a; b := input_b)
+  sensor\fusion\FusionVectorSubtract(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1228,10 +1236,10 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   **Result:** Sum of the elements.
 
-  **Call shape:**
+  **Call shape [`FusionVectorSum`](../../docs/core_catalog/bindings/sensor.lm2#L330):**
 
   ```lm2
-  sensor\fusion\FusionVectorSum(v := input_v)
+  sensor\fusion\FusionVectorSum(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1251,7 +1259,7 @@ Examples:
         c.lmx_control_extra_fusion_readonly_float_b970c677c6: degrees 180.0
         return: float
         run:
-            return: sensor\FusionDegreesToRadians(degrees := degrees)
+            return: sensor\FusionDegreesToRadians(degrees)
 ```
 
 With these initialized values, the call in CODE is:
@@ -1280,10 +1288,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** String representation of the earth axes convention.
 
-  **Call shape:**
+  **Call shape [`FusionConventionToString`](../../docs/core_catalog/bindings/sensor.lm2#L119):**
 
   ```lm2
-  sensor\fusion\FusionConventionToString(convention := input_convention)
+  sensor\fusion\FusionConventionToString(input_convention)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1298,10 +1306,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** Sensor remapped to the body frame.
 
-  **Call shape:**
+  **Call shape [`FusionRemap`](../../docs/core_catalog/bindings/sensor.lm2#L613):**
 
   ```lm2
-  sensor\fusion\FusionRemap(sensor := input_sensor; alignment := input_alignment)
+  sensor\fusion\FusionRemap(input_sensor input_alignment)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1316,10 +1324,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** String representation of the alignment.
 
-  **Call shape:**
+  **Call shape [`FusionRemapAlignmentToString`](../../docs/core_catalog/bindings/sensor.lm2#L219):**
 
   ```lm2
-  sensor\fusion\FusionRemapAlignmentToString(alignment := input_alignment)
+  sensor\fusion\FusionRemapAlignmentToString(input_alignment)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

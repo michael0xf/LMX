@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L112019) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
+| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L112023) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
 
 ## Содержание
 
@@ -29,17 +29,17 @@ XPath вычисляется относительно контекста док�
 | `ctxt`, `ctx`, `node` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `str`, `comp`, `res`, `node` | Текст выражения или скомпилированная форма и место результата. Node/here/origin задают узлы контекста XPath/XPointer. |
 
-- [`document\xpath\xmlXPathCompile`](../../docs/core_catalog/bindings/document.lm2#L112063)
+- [`document\xpath\xmlXPathCompile`](../../docs/core_catalog/bindings/document.lm2#L112067)
 
   Отдельные точки входа для компиляции/оценки.
 
   **Результат:** xmlXPathCompExpr, полученный в результате компиляции, или NULL.
   вызывающий абонент должен освободить object.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathCompile`](../../docs/core_catalog/bindings/document.lm2#L112067):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCompile(str := input_str)
+  document\xpath\libxml2\xmlXPathCompile(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -48,17 +48,17 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_cdde3f736adcc364).
 
-- [`document\xpath\xmlXPathCompiledEval`](../../docs/core_catalog/bindings/document.lm2#L112403)
+- [`document\xpath\xmlXPathCompiledEval`](../../docs/core_catalog/bindings/document.lm2#L112407)
 
   Оцените предварительно скомпилированное выражение XPath в данном context.
 
   **Результат:** xmlXPathObject, полученный в результате оценки, или NULL.
   вызывающий абонент должен освободить object.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathCompiledEval`](../../docs/core_catalog/bindings/document.lm2#L112407):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCompiledEval(comp := input_comp; ctx := input_ctx)
+  document\xpath\libxml2\xmlXPathCompiledEval(input_comp input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -67,16 +67,16 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9a911a2a16af39d4).
 
-- [`document\xpath\xmlXPathCompiledEvalToBoolean`](../../docs/core_catalog/bindings/document.lm2#L112416)
+- [`document\xpath\xmlXPathCompiledEvalToBoolean`](../../docs/core_catalog/bindings/document.lm2#L112420)
 
   Применяет function XPath boolean() к результату данного скомпилированного выражения.
 
   **Результат:** 1, если выражение имеет значение true, 0, если оно имеет значение false, и -1 в случае API и внутренних ошибок.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathCompiledEvalToBoolean`](../../docs/core_catalog/bindings/document.lm2#L112420):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCompiledEvalToBoolean(comp := input_comp; ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathCompiledEvalToBoolean(input_comp input_ctxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -85,17 +85,17 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b6beadce387b8b16).
 
-- [`document\xpath\xmlXPathCtxtCompile`](../../docs/core_catalog/bindings/document.lm2#L112584)
+- [`document\xpath\xmlXPathCtxtCompile`](../../docs/core_catalog/bindings/document.lm2#L112588)
 
   Скомпилируйте выражение XPath
 
   **Результат:** xmlXPathCompExpr, полученный в результате компиляции, или NULL.
   вызывающий абонент должен освободить object.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathCtxtCompile`](../../docs/core_catalog/bindings/document.lm2#L112588):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCtxtCompile(ctxt := input_ctxt; str := input_str)
+  document\xpath\libxml2\xmlXPathCtxtCompile(input_ctxt input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -104,17 +104,17 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1cde4a4f540369a4).
 
-- [`document\xpath\xmlXPathEval`](../../docs/core_catalog/bindings/document.lm2#L112192)
+- [`document\xpath\xmlXPathEval`](../../docs/core_catalog/bindings/document.lm2#L112196)
 
   Оцените путь к местоположению XPath в данном context.
 
   **Результат:** xmlXPathObject, полученный в результате оценки, или NULL.
   вызывающий абонент должен освободить object.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathEval`](../../docs/core_catalog/bindings/document.lm2#L112196):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathEval(str := input_str; ctx := input_ctx)
+  document\xpath\libxml2\xmlXPathEval(input_str input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -123,14 +123,14 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_05f04405e4ef547e).
 
-- [`document\xpath\xmlXPathEvalExpr`](../../docs/core_catalog/bindings/document.lm2#L113539)
+- [`document\xpath\xmlXPathEvalExpr`](../../docs/core_catalog/bindings/document.lm2#L113543)
 
   Разберите и оцените выражение XPath в заданном context, а затем поместите результат в stack context.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathEvalExpr`](../../docs/core_catalog/bindings/document.lm2#L113543):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathEvalExpr(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathEvalExpr(input_ctxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -139,17 +139,17 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ccce85227b0a0dff).
 
-- [`document\xpath\xmlXPathEvalExpression`](../../docs/core_catalog/bindings/document.lm2#L112205)
+- [`document\xpath\xmlXPathEvalExpression`](../../docs/core_catalog/bindings/document.lm2#L112209)
 
   Псевдоним #xmlXPathEval.
 
   **Результат:** xmlXPathObject, полученный в результате оценки, или NULL.
   вызывающий абонент должен освободить object.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathEvalExpression`](../../docs/core_catalog/bindings/document.lm2#L112209):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathEvalExpression(str := input_str; ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathEvalExpression(input_str input_ctxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -158,16 +158,16 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f18f8f8f1b24992a).
 
-- [`document\xpath\xmlXPathEvalPredicate`](../../docs/core_catalog/bindings/document.lm2#L112663)
+- [`document\xpath\xmlXPathEvalPredicate`](../../docs/core_catalog/bindings/document.lm2#L112667)
 
   Оцените результат предиката для текущего узла. PredicateExpr оценивается путем вычисления выражения Expr и преобразования результата в boolean значение. Если результатом является число, результат будет преобразован в true, если число равно положению узла context в списке узлов context (как возвращается function позиции), и будет преобразован в false в противном случае; если результат не является числом, то результат будет преобразован, как при вызове boolean function.
 
   **Результат:** 1, если предикат истинен, 0 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathEvalPredicate`](../../docs/core_catalog/bindings/document.lm2#L112667):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathEvalPredicate(ctxt := input_ctxt; res := input_res)
+  document\xpath\libxml2\xmlXPathEvalPredicate(input_ctxt input_res)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -176,16 +176,16 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_877716a89a8a41e1).
 
-- [`document\xpath\xmlXPathEvaluatePredicateResult`](../../docs/core_catalog/bindings/document.lm2#L113083)
+- [`document\xpath\xmlXPathEvaluatePredicateResult`](../../docs/core_catalog/bindings/document.lm2#L113087)
 
   Оцените результат предиката для текущего узла. PredicateExpr оценивается путем вычисления выражения Expr и преобразования результата в boolean значение. Если результатом является число, результат будет преобразован в true, если число равно положению узла context в списке узлов context (как возвращается function позиции), и будет преобразован в false в противном случае; если результат не является числом, то результат будет преобразован, как при вызове boolean function.
 
   **Результат:** 1, если предикат истинен, 0 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathEvaluatePredicateResult`](../../docs/core_catalog/bindings/document.lm2#L113087):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathEvaluatePredicateResult(ctxt := input_ctxt; res := input_res)
+  document\xpath\libxml2\xmlXPathEvaluatePredicateResult(input_ctxt input_res)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -194,14 +194,14 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ce46a79b1678cd8d).
 
-- [`document\xpath\xmlXPathFreeParserContext`](../../docs/core_catalog/bindings/document.lm2#L113654)
+- [`document\xpath\xmlXPathFreeParserContext`](../../docs/core_catalog/bindings/document.lm2#L113658)
 
   Освободите xmlXPathParserContext
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathFreeParserContext`](../../docs/core_catalog/bindings/document.lm2#L113658):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathFreeParserContext(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathFreeParserContext(input_ctxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -210,16 +210,16 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f6ffa4c6534c95f1).
 
-- [`document\xpath\xmlXPathNewParserContext`](../../docs/core_catalog/bindings/document.lm2#L112218)
+- [`document\xpath\xmlXPathNewParserContext`](../../docs/core_catalog/bindings/document.lm2#L112222)
 
   Утилиты для расширения XPath.
 
   **Результат:** только что выделенный xmlXPathParserContext.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathNewParserContext`](../../docs/core_catalog/bindings/document.lm2#L112222):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNewParserContext(str := input_str; ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathNewParserContext(input_str input_ctxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -228,17 +228,17 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_25e3ec6c863ae240).
 
-- [`document\xpath\xmlXPathNodeEval`](../../docs/core_catalog/bindings/document.lm2#L112375)
+- [`document\xpath\xmlXPathNodeEval`](../../docs/core_catalog/bindings/document.lm2#L112379)
 
   Оцените путь к местоположению XPath в данном context. Узел 'node' установлен как узел context. Узел context не восстанавливается.
 
   **Результат:** xmlXPathObject, полученный в результате оценки, или NULL.
   вызывающий абонент должен освободить object.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathNodeEval`](../../docs/core_catalog/bindings/document.lm2#L112379):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeEval(node := input_node; str := input_str; ctx := input_ctx)
+  document\xpath\libxml2\xmlXPathNodeEval(input_node input_str input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -247,16 +247,16 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_06f4053e27efa3fa).
 
-- [`document\xpath\xmlXPathParseNCName`](../../docs/core_catalog/bindings/document.lm2#L113597)
+- [`document\xpath\xmlXPathParseNCName`](../../docs/core_catalog/bindings/document.lm2#L113601)
 
   Разберите неколонизированное имя XML.
 
   **Результат:** имя NC или NULL
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathParseNCName`](../../docs/core_catalog/bindings/document.lm2#L113601):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathParseNCName(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathParseNCName(input_ctxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -265,16 +265,16 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3e63b02e20dce665).
 
-- [`document\xpath\xmlXPathParseName`](../../docs/core_catalog/bindings/document.lm2#L113604)
+- [`document\xpath\xmlXPathParseName`](../../docs/core_catalog/bindings/document.lm2#L113608)
 
   проанализировать имя XML
 
   **Результат:** имя или NULL
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathParseName`](../../docs/core_catalog/bindings/document.lm2#L113608):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathParseName(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathParseName(input_ctxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -283,16 +283,16 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d8ec8d917df5d928).
 
-- [`document\xpath\xmlXPathStringEvalNumber`](../../docs/core_catalog/bindings/document.lm2#L112052)
+- [`document\xpath\xmlXPathStringEvalNumber`](../../docs/core_catalog/bindings/document.lm2#L112056)
 
   Существующие function.
 
   **Результат:** значение double.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathStringEvalNumber`](../../docs/core_catalog/bindings/document.lm2#L112056):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathStringEvalNumber(str := input_str)
+  document\xpath\libxml2\xmlXPathStringEvalNumber(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -311,16 +311,16 @@ XPath вычисляется относительно контекста док�
 | `cur`, `ctxt`, `node`, `ctx` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `val`, `ns`, `nodes`, `obj`, `nodes1`, `nodes2`, `node1`, `node2` | Набор узлов, отдельный узел или два набора для сравнения/объединения. Namespace-узлы сохраняют связь с тем элементом, которому они принадлежат. |
 
-- [`document\xpath\xmlXPathCastNodeSetToBoolean`](../../docs/core_catalog/bindings/document.lm2#L113332)
+- [`document\xpath\xmlXPathCastNodeSetToBoolean`](../../docs/core_catalog/bindings/document.lm2#L113336)
 
   Преобразует набор узлов в его boolean значение
 
   **Результат:** boolean значение
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathCastNodeSetToBoolean`](../../docs/core_catalog/bindings/document.lm2#L113336):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastNodeSetToBoolean(ns := input_ns)
+  document\xpath\libxml2\xmlXPathCastNodeSetToBoolean(input_ns)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -329,16 +329,16 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f3ed04a706cc6cd7).
 
-- [`document\xpath\xmlXPathCastNodeSetToNumber`](../../docs/core_catalog/bindings/document.lm2#L113321)
+- [`document\xpath\xmlXPathCastNodeSetToNumber`](../../docs/core_catalog/bindings/document.lm2#L113325)
 
   Преобразует набор узлов в его числовое значение
 
   **Результат:** числовое значение
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathCastNodeSetToNumber`](../../docs/core_catalog/bindings/document.lm2#L113325):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastNodeSetToNumber(ns := input_ns)
+  document\xpath\libxml2\xmlXPathCastNodeSetToNumber(input_ns)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -347,16 +347,16 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_25b561b39584d0f0).
 
-- [`document\xpath\xmlXPathCastNodeSetToString`](../../docs/core_catalog/bindings/document.lm2#L113343)
+- [`document\xpath\xmlXPathCastNodeSetToString`](../../docs/core_catalog/bindings/document.lm2#L113347)
 
   Преобразует набор узлов в его строковое значение.
 
   **Результат:** вновь выделенная string.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathCastNodeSetToString`](../../docs/core_catalog/bindings/document.lm2#L113347):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastNodeSetToString(ns := input_ns)
+  document\xpath\libxml2\xmlXPathCastNodeSetToString(input_ns)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -365,16 +365,16 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fd6b329b6a767b3c).
 
-- [`document\xpath\xmlXPathCastNodeToNumber`](../../docs/core_catalog/bindings/document.lm2#L113178)
+- [`document\xpath\xmlXPathCastNodeToNumber`](../../docs/core_catalog/bindings/document.lm2#L113182)
 
   Преобразует узел в его числовое значение
 
   **Результат:** числовое значение
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathCastNodeToNumber`](../../docs/core_catalog/bindings/document.lm2#L113182):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastNodeToNumber(node := input_node)
+  document\xpath\libxml2\xmlXPathCastNodeToNumber(input_node)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -383,16 +383,16 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a106e1bdb5922f71).
 
-- [`document\xpath\xmlXPathCastNodeToString`](../../docs/core_catalog/bindings/document.lm2#L113189)
+- [`document\xpath\xmlXPathCastNodeToString`](../../docs/core_catalog/bindings/document.lm2#L113193)
 
   Преобразует узел в его строковое значение.
 
   **Результат:** вновь выделенная string.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathCastNodeToString`](../../docs/core_catalog/bindings/document.lm2#L113193):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastNodeToString(node := input_node)
+  document\xpath\libxml2\xmlXPathCastNodeToString(input_node)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -401,16 +401,16 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_116b5d79e91d9071).
 
-- [`document\xpath\xmlXPathCmpNodes`](../../docs/core_catalog/bindings/document.lm2#L113167)
+- [`document\xpath\xmlXPathCmpNodes`](../../docs/core_catalog/bindings/document.lm2#L113171)
 
   Сравните два узла по порядку документов
 
   **Результат:** -2 в случае ошибки 1, если первая точка < второй точки, 0, если это тот же узел, -1 в противном случае
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathCmpNodes`](../../docs/core_catalog/bindings/document.lm2#L113171):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCmpNodes(node1 := input_node1; node2 := input_node2)
+  document\xpath\libxml2\xmlXPathCmpNodes(input_node1 input_node2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -419,14 +419,14 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_56129da47233a563).
 
-- [`document\xpath\xmlXPathFreeNodeSet`](../../docs/core_catalog/bindings/document.lm2#L113352)
+- [`document\xpath\xmlXPathFreeNodeSet`](../../docs/core_catalog/bindings/document.lm2#L113356)
 
   Освободите соединение NodeSet (а не сами узлы!).
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathFreeNodeSet`](../../docs/core_catalog/bindings/document.lm2#L113356):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathFreeNodeSet(obj := input_obj)
+  document\xpath\libxml2\xmlXPathFreeNodeSet(input_obj)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -435,14 +435,14 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_acb145861f2a8318).
 
-- [`document\xpath\xmlXPathFreeNodeSetList`](../../docs/core_catalog/bindings/document.lm2#L113456)
+- [`document\xpath\xmlXPathFreeNodeSetList`](../../docs/core_catalog/bindings/document.lm2#L113460)
 
   Освободите xmlXPathObject `obj` , но не освобождайте object в списке, вопреки #xmlXPathFreeObject.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathFreeNodeSetList`](../../docs/core_catalog/bindings/document.lm2#L113460):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathFreeNodeSetList(obj := input_obj)
+  document\xpath\libxml2\xmlXPathFreeNodeSetList(input_obj)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -451,16 +451,16 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ff00d1e738ce1b1a).
 
-- [`document\xpath\xmlXPathHasSameNodes`](../../docs/core_catalog/bindings/document.lm2#L113310)
+- [`document\xpath\xmlXPathHasSameNodes`](../../docs/core_catalog/bindings/document.lm2#L113314)
 
   Реализует EXSLT — устанавливает function «имеют одинаковые узлы»: boolean set:has-same-node(node-set, node-set)
 
   **Результат:** true (1), если `nodes1` имеет общий узел с `nodes2`, false (0) в противном случае
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathHasSameNodes`](../../docs/core_catalog/bindings/document.lm2#L113314):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathHasSameNodes(nodes1 := input_nodes1; nodes2 := input_nodes2)
+  document\xpath\libxml2\xmlXPathHasSameNodes(input_nodes1 input_nodes2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -469,16 +469,16 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4f6bdd608ed8ea6f).
 
-- [`document\xpath\xmlXPathIsNodeType`](../../docs/core_catalog/bindings/document.lm2#L112041)
+- [`document\xpath\xmlXPathIsNodeType`](../../docs/core_catalog/bindings/document.lm2#L112045)
 
   Имя задано как NodeType.
 
   **Результат:** 1, если истинно, 0 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathIsNodeType`](../../docs/core_catalog/bindings/document.lm2#L112045):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathIsNodeType(name := input_name)
+  document\xpath\libxml2\xmlXPathIsNodeType(input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -487,16 +487,16 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2e9f22d3a65b966a).
 
-- [`document\xpath\xmlXPathNewNodeSet`](../../docs/core_catalog/bindings/document.lm2#L113211)
+- [`document\xpath\xmlXPathNewNodeSet`](../../docs/core_catalog/bindings/document.lm2#L113215)
 
   Создайте новый xmlXPathObject type NodeSet и инициализируйте его одним узлом `val`.
 
   **Результат:** вновь созданный object.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathNewNodeSet`](../../docs/core_catalog/bindings/document.lm2#L113215):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNewNodeSet(val := input_val)
+  document\xpath\libxml2\xmlXPathNewNodeSet(input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -505,16 +505,16 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_acd886ae37d91a79).
 
-- [`document\xpath\xmlXPathNewNodeSetList`](../../docs/core_catalog/bindings/document.lm2#L113386)
+- [`document\xpath\xmlXPathNewNodeSetList`](../../docs/core_catalog/bindings/document.lm2#L113390)
 
   Создайте новый xmlXPathObject type NodeSet и инициализируйте его с помощью Nodeset `val`.
 
   **Результат:** вновь созданный object.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathNewNodeSetList`](../../docs/core_catalog/bindings/document.lm2#L113390):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNewNodeSetList(val := input_val)
+  document\xpath\libxml2\xmlXPathNewNodeSetList(input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -523,16 +523,16 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e6655b0ffa4d6089).
 
-- [`document\xpath\xmlXPathNextAncestor`](../../docs/core_catalog/bindings/document.lm2#L112954)
+- [`document\xpath\xmlXPathNextAncestor`](../../docs/core_catalog/bindings/document.lm2#L112958)
 
   function обхода для направления "ancestor": родительская ось содержит предков контекстного узла; предки узла context состоят из родителя узла context и родителя родительского узла и так далее; узлы упорядочены в обратном порядке документа; таким образом, родительским узлом является первый узел на оси, а родительским узлом является второй узел на оси.
 
   **Результат:** следующий элемент после этой оси
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathNextAncestor`](../../docs/core_catalog/bindings/document.lm2#L112958):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextAncestor(ctxt := input_ctxt; cur := input_cur)
+  document\xpath\libxml2\xmlXPathNextAncestor(input_ctxt input_cur)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -541,16 +541,16 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2331c8f066389730).
 
-- [`document\xpath\xmlXPathNextAncestorOrSelf`](../../docs/core_catalog/bindings/document.lm2#L112964)
+- [`document\xpath\xmlXPathNextAncestorOrSelf`](../../docs/core_catalog/bindings/document.lm2#L112968)
 
   function обхода для направления "ancestor-or-self". Ось «предок-или-сам» содержит узел context и предков узла context в обратном порядке документа; таким образом, узел context является первым узлом на оси, а родительский узел узла context — вторым; родительский элемент здесь определяется так же, как и родительская ось.
 
   **Результат:** следующий элемент после этой оси
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathNextAncestorOrSelf`](../../docs/core_catalog/bindings/document.lm2#L112968):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextAncestorOrSelf(ctxt := input_ctxt; cur := input_cur)
+  document\xpath\libxml2\xmlXPathNextAncestorOrSelf(input_ctxt input_cur)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -559,16 +559,16 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_136db254f5501e96).
 
-- [`document\xpath\xmlXPathNextAttribute`](../../docs/core_catalog/bindings/document.lm2#L112972)
+- [`document\xpath\xmlXPathNextAttribute`](../../docs/core_catalog/bindings/document.lm2#L112976)
 
   function обхода для направления "attribute" TODO: поддержка DTD, унаследованных атрибутов по умолчанию.
 
   **Результат:** следующий элемент после этой оси
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathNextAttribute`](../../docs/core_catalog/bindings/document.lm2#L112976):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextAttribute(ctxt := input_ctxt; cur := input_cur)
+  document\xpath\libxml2\xmlXPathNextAttribute(input_ctxt input_cur)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -577,16 +577,16 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_dd9a70a3927f7735).
 
-- [`document\xpath\xmlXPathNextChild`](../../docs/core_catalog/bindings/document.lm2#L112981)
+- [`document\xpath\xmlXPathNextChild`](../../docs/core_catalog/bindings/document.lm2#L112985)
 
   function обхода для направления "child" Дочерняя ось содержит дочерние элементы контекстного узла в порядке документа.
 
   **Результат:** следующий элемент после этой оси
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathNextChild`](../../docs/core_catalog/bindings/document.lm2#L112985):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextChild(ctxt := input_ctxt; cur := input_cur)
+  document\xpath\libxml2\xmlXPathNextChild(input_ctxt input_cur)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -595,16 +595,16 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f1dccd4e627be737).
 
-- [`document\xpath\xmlXPathNextDescendant`](../../docs/core_catalog/bindings/document.lm2#L112990)
+- [`document\xpath\xmlXPathNextDescendant`](../../docs/core_catalog/bindings/document.lm2#L112994)
 
   function обхода для направления "descendant": ось потомков содержит потомков узла context в порядке документа; потомок — ребенок или ребенок ребенка и так далее.
 
   **Результат:** следующий элемент после этой оси
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathNextDescendant`](../../docs/core_catalog/bindings/document.lm2#L112994):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextDescendant(ctxt := input_ctxt; cur := input_cur)
+  document\xpath\libxml2\xmlXPathNextDescendant(input_ctxt input_cur)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -613,16 +613,16 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6c2406e78c225d37).
 
-- [`document\xpath\xmlXPathNextDescendantOrSelf`](../../docs/core_catalog/bindings/document.lm2#L113000)
+- [`document\xpath\xmlXPathNextDescendantOrSelf`](../../docs/core_catalog/bindings/document.lm2#L113004)
 
   function обхода для направления "descendant-or-self": ось «потомок-или-сам» содержит узел context и потомков узла context в порядке документа; таким образом, узел context является первым узлом на оси, а первый дочерний узел узла context является вторым узлом на оси.
 
   **Результат:** следующий элемент после этой оси
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathNextDescendantOrSelf`](../../docs/core_catalog/bindings/document.lm2#L113004):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextDescendantOrSelf(ctxt := input_ctxt; cur := input_cur)
+  document\xpath\libxml2\xmlXPathNextDescendantOrSelf(input_ctxt input_cur)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -631,16 +631,16 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6e55cd2b621363fb).
 
-- [`document\xpath\xmlXPathNextFollowing`](../../docs/core_catalog/bindings/document.lm2#L113010)
+- [`document\xpath\xmlXPathNextFollowing`](../../docs/core_catalog/bindings/document.lm2#L113014)
 
   function обхода для направления "following" Следующая ось содержит все узлы в том же документе, что и узел context, которые находятся после узла context в порядке документа, исключая любых потомков и исключая узлы атрибутов и узлы namespace; узлы упорядочены в порядке документа
 
   **Результат:** следующий элемент после этой оси
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathNextFollowing`](../../docs/core_catalog/bindings/document.lm2#L113014):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextFollowing(ctxt := input_ctxt; cur := input_cur)
+  document\xpath\libxml2\xmlXPathNextFollowing(input_ctxt input_cur)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -649,16 +649,16 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a473f1ba26ce3eb4).
 
-- [`document\xpath\xmlXPathNextFollowingSibling`](../../docs/core_catalog/bindings/document.lm2#L113019)
+- [`document\xpath\xmlXPathNextFollowingSibling`](../../docs/core_catalog/bindings/document.lm2#L113023)
 
   function обхода для направления "following-sibling" Ось следующих одноуровневых элементов содержит следующие одноуровневые элементы контекстного узла в порядке документа.
 
   **Результат:** следующий элемент после этой оси
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathNextFollowingSibling`](../../docs/core_catalog/bindings/document.lm2#L113023):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextFollowingSibling(ctxt := input_ctxt; cur := input_cur)
+  document\xpath\libxml2\xmlXPathNextFollowingSibling(input_ctxt input_cur)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -667,16 +667,16 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ce6af3d7716ad6c0).
 
-- [`document\xpath\xmlXPathNextNamespace`](../../docs/core_catalog/bindings/document.lm2#L113029)
+- [`document\xpath\xmlXPathNextNamespace`](../../docs/core_catalog/bindings/document.lm2#L113033)
 
   function обхода для направления "namespace": ось namespace содержит узлы namespace контекстного узла; порядок узлов на этой оси определяется реализацией; ось будет пустой, если узел context не является элементом
 
   **Результат:** следующий элемент после этой оси
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathNextNamespace`](../../docs/core_catalog/bindings/document.lm2#L113033):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextNamespace(ctxt := input_ctxt; cur := input_cur)
+  document\xpath\libxml2\xmlXPathNextNamespace(input_ctxt input_cur)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -685,16 +685,16 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4c0179b31e930ceb).
 
-- [`document\xpath\xmlXPathNextParent`](../../docs/core_catalog/bindings/document.lm2#L113038)
+- [`document\xpath\xmlXPathNextParent`](../../docs/core_catalog/bindings/document.lm2#L113042)
 
   function обхода для направления "parent". Родительская ось содержит родительский узел контекстного узла, если таковой имеется.
 
   **Результат:** следующий элемент после этой оси
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathNextParent`](../../docs/core_catalog/bindings/document.lm2#L113042):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextParent(ctxt := input_ctxt; cur := input_cur)
+  document\xpath\libxml2\xmlXPathNextParent(input_ctxt input_cur)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -703,16 +703,16 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b18b68d3c34a7b6e).
 
-- [`document\xpath\xmlXPathNextPreceding`](../../docs/core_catalog/bindings/document.lm2#L113048)
+- [`document\xpath\xmlXPathNextPreceding`](../../docs/core_catalog/bindings/document.lm2#L113052)
 
   function обхода для направления "preceding": предыдущая ось содержит все узлы в том же документе, что и узел context, которые находятся перед узлом context в порядке документа, исключая любых предков и исключая узлы атрибутов и узлы namespace; узлы упорядочены в обратном порядке документа
 
   **Результат:** следующий элемент после этой оси
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathNextPreceding`](../../docs/core_catalog/bindings/document.lm2#L113052):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextPreceding(ctxt := input_ctxt; cur := input_cur)
+  document\xpath\libxml2\xmlXPathNextPreceding(input_ctxt input_cur)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -721,16 +721,16 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9e53e7962b56187d).
 
-- [`document\xpath\xmlXPathNextPrecedingSibling`](../../docs/core_catalog/bindings/document.lm2#L113058)
+- [`document\xpath\xmlXPathNextPrecedingSibling`](../../docs/core_catalog/bindings/document.lm2#L113062)
 
   function обхода для направления "preceding-sibling". Ось предшествующих одноуровневых элементов содержит предшествующих одноуровневых элементов контекстного узла в обратном порядке документа; первый предыдущий брат находится первым на оси; родственный узел, предшествующий этому узлу, является вторым на оси и так далее.
 
   **Результат:** следующий элемент после этой оси
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathNextPrecedingSibling`](../../docs/core_catalog/bindings/document.lm2#L113062):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextPrecedingSibling(ctxt := input_ctxt; cur := input_cur)
+  document\xpath\libxml2\xmlXPathNextPrecedingSibling(input_ctxt input_cur)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -739,16 +739,16 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_13da1c9cc7da54f3).
 
-- [`document\xpath\xmlXPathNextSelf`](../../docs/core_catalog/bindings/document.lm2#L113066)
+- [`document\xpath\xmlXPathNextSelf`](../../docs/core_catalog/bindings/document.lm2#L113070)
 
   Некоторые процедуры навигации по осям.
 
   **Результат:** следующий элемент после этой оси
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathNextSelf`](../../docs/core_catalog/bindings/document.lm2#L113070):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextSelf(ctxt := input_ctxt; cur := input_cur)
+  document\xpath\libxml2\xmlXPathNextSelf(input_ctxt input_cur)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -757,16 +757,16 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bbe4a51e2831d3f2).
 
-- [`document\xpath\xmlXPathNodeLeading`](../../docs/core_catalog/bindings/document.lm2#L112314)
+- [`document\xpath\xmlXPathNodeLeading`](../../docs/core_catalog/bindings/document.lm2#L112318)
 
   Реализует function EXSLT - Sets Leading(): набор узлов set:leading (набор узлов, набор узлов) `nodes` сортируется по порядку документов, затем вызывается exslSetsNodeLeadingSorted.
 
   **Результат:** узлы в `nodes`, которые предшествуют `node` в порядке документа, `nodes`, если `node` — это NULL, или пустой набор узлов, если `nodes` не содержит `node`.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathNodeLeading`](../../docs/core_catalog/bindings/document.lm2#L112318):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeLeading(nodes := input_nodes; node := input_node)
+  document\xpath\libxml2\xmlXPathNodeLeading(input_nodes input_node)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -775,16 +775,16 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_39110766223f5863).
 
-- [`document\xpath\xmlXPathNodeLeadingSorted`](../../docs/core_catalog/bindings/document.lm2#L112323)
+- [`document\xpath\xmlXPathNodeLeadingSorted`](../../docs/core_catalog/bindings/document.lm2#L112327)
 
   Реализует function EXSLT - Sets Leading(): набор узлов set:leading (набор узлов, набор узлов)
 
   **Результат:** узлы в `nodes`, которые предшествуют `node` в порядке документа, `nodes`, если `node` — это NULL, или пустой набор узлов, если `nodes` не содержит `node`.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathNodeLeadingSorted`](../../docs/core_catalog/bindings/document.lm2#L112327):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeLeadingSorted(nodes := input_nodes; node := input_node)
+  document\xpath\libxml2\xmlXPathNodeLeadingSorted(input_nodes input_node)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -793,16 +793,16 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_be4688766d06f67c).
 
-- [`document\xpath\xmlXPathNodeSetAdd`](../../docs/core_catalog/bindings/document.lm2#L112272)
+- [`document\xpath\xmlXPathNodeSetAdd`](../../docs/core_catalog/bindings/document.lm2#L112276)
 
   добавить новый xmlNode в существующий NodeSet
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathNodeSetAdd`](../../docs/core_catalog/bindings/document.lm2#L112276):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeSetAdd(cur := input_cur; val := input_val)
+  document\xpath\libxml2\xmlXPathNodeSetAdd(input_cur input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -811,16 +811,16 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_be79368613a74724).
 
-- [`document\xpath\xmlXPathNodeSetAddNs`](../../docs/core_catalog/bindings/document.lm2#L112358)
+- [`document\xpath\xmlXPathNodeSetAddNs`](../../docs/core_catalog/bindings/document.lm2#L112362)
 
   добавить новый узел namespace в существующий NodeSet
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathNodeSetAddNs`](../../docs/core_catalog/bindings/document.lm2#L112362):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeSetAddNs(cur := input_cur; node := input_node; ns := input_ns)
+  document\xpath\libxml2\xmlXPathNodeSetAddNs(input_cur input_node input_ns)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -829,16 +829,16 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7f45c6352b08c814).
 
-- [`document\xpath\xmlXPathNodeSetAddUnique`](../../docs/core_catalog/bindings/document.lm2#L112280)
+- [`document\xpath\xmlXPathNodeSetAddUnique`](../../docs/core_catalog/bindings/document.lm2#L112284)
 
   добавьте новый xmlNode к существующей оптимизированной версии NodeSet, когда мы уверены, что узел еще не находится в наборе.
 
   **Результат:** 0 в случае успеха и -1 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathNodeSetAddUnique`](../../docs/core_catalog/bindings/document.lm2#L112284):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeSetAddUnique(cur := input_cur; val := input_val)
+  document\xpath\libxml2\xmlXPathNodeSetAddUnique(input_cur input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -847,16 +847,16 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_df0d656c26476ca5).
 
-- [`document\xpath\xmlXPathNodeSetContains`](../../docs/core_catalog/bindings/document.lm2#L112288)
+- [`document\xpath\xmlXPathNodeSetContains`](../../docs/core_catalog/bindings/document.lm2#L112292)
 
   Обработка NodeSet.
 
   **Результат:** true (1), если `cur` содержит `val`, false (0) в противном случае
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathNodeSetContains`](../../docs/core_catalog/bindings/document.lm2#L112292):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeSetContains(cur := input_cur; val := input_val)
+  document\xpath\libxml2\xmlXPathNodeSetContains(input_cur input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -865,16 +865,16 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_37a92dca2c59c8d2).
 
-- [`document\xpath\xmlXPathNodeSetCreate`](../../docs/core_catalog/bindings/document.lm2#L113200)
+- [`document\xpath\xmlXPathNodeSetCreate`](../../docs/core_catalog/bindings/document.lm2#L113204)
 
   Создайте новый xmlNodeSet type double и значения `val`.
 
   **Результат:** вновь созданный object.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathNodeSetCreate`](../../docs/core_catalog/bindings/document.lm2#L113204):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeSetCreate(val := input_val)
+  document\xpath\libxml2\xmlXPathNodeSetCreate(input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -883,14 +883,14 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0b55797bd5a7bccb).
 
-- [`document\xpath\xmlXPathNodeSetDel`](../../docs/core_catalog/bindings/document.lm2#L112299)
+- [`document\xpath\xmlXPathNodeSetDel`](../../docs/core_catalog/bindings/document.lm2#L112303)
 
   Удаляет xmlNode из существующего NodeSet.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathNodeSetDel`](../../docs/core_catalog/bindings/document.lm2#L112303):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeSetDel(cur := input_cur; val := input_val)
+  document\xpath\libxml2\xmlXPathNodeSetDel(input_cur input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -899,14 +899,14 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_986eea66308cb631).
 
-- [`document\xpath\xmlXPathNodeSetFreeNs`](../../docs/core_catalog/bindings/document.lm2#L113403)
+- [`document\xpath\xmlXPathNodeSetFreeNs`](../../docs/core_catalog/bindings/document.lm2#L113407)
 
   Действительно внутренние function
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathNodeSetFreeNs`](../../docs/core_catalog/bindings/document.lm2#L113407):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeSetFreeNs(ns := input_ns)
+  document\xpath\libxml2\xmlXPathNodeSetFreeNs(input_ns)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -915,16 +915,16 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_461a7a5a5683b0ba).
 
-- [`document\xpath\xmlXPathNodeSetMerge`](../../docs/core_catalog/bindings/document.lm2#L113375)
+- [`document\xpath\xmlXPathNodeSetMerge`](../../docs/core_catalog/bindings/document.lm2#L113379)
 
   Объединяет два набора узлов, все узлы из `val2` добавляются в `val1`, если `val1` равен NULL, создается новый набор и копируется из `val2`.
 
   **Результат:** `val1` после расширения или NULL в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathNodeSetMerge`](../../docs/core_catalog/bindings/document.lm2#L113379):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeSetMerge(val1 := input_val1; val2 := input_val2)
+  document\xpath\libxml2\xmlXPathNodeSetMerge(input_val1 input_val2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -933,14 +933,14 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_24d6dd3e31fdba9b).
 
-- [`document\xpath\xmlXPathNodeSetRemove`](../../docs/core_catalog/bindings/document.lm2#L112258)
+- [`document\xpath\xmlXPathNodeSetRemove`](../../docs/core_catalog/bindings/document.lm2#L112262)
 
   Удаляет запись из существующего списка NodeSet.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathNodeSetRemove`](../../docs/core_catalog/bindings/document.lm2#L112262):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeSetRemove(cur := input_cur; val := input_val)
+  document\xpath\libxml2\xmlXPathNodeSetRemove(input_cur input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -949,14 +949,14 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_09695513173c5723).
 
-- [`document\xpath\xmlXPathNodeSetSort`](../../docs/core_catalog/bindings/document.lm2#L113361)
+- [`document\xpath\xmlXPathNodeSetSort`](../../docs/core_catalog/bindings/document.lm2#L113365)
 
   Сортировка набора узлов в порядке документа
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathNodeSetSort`](../../docs/core_catalog/bindings/document.lm2#L113365):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeSetSort(set := input_set)
+  document\xpath\libxml2\xmlXPathNodeSetSort(input_set)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -965,16 +965,16 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_886b5f1e3dfb4eff).
 
-- [`document\xpath\xmlXPathNodeTrailing`](../../docs/core_catalog/bindings/document.lm2#L112333)
+- [`document\xpath\xmlXPathNodeTrailing`](../../docs/core_catalog/bindings/document.lm2#L112337)
 
   Реализует function EXSLT - Sets Trailing(): набор узлов set:trailing (набор узлов, набор узлов) `nodes` сортируется по порядку документов, затем вызывается #xmlXPathNodeTrailingSorted.
 
   **Результат:** узлы в `nodes`, следующие за `node` в порядке документа, `nodes`, если `node` — это NULL, или пустой набор узлов, если `nodes` не содержит `node`.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathNodeTrailing`](../../docs/core_catalog/bindings/document.lm2#L112337):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeTrailing(nodes := input_nodes; node := input_node)
+  document\xpath\libxml2\xmlXPathNodeTrailing(input_nodes input_node)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -983,16 +983,16 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b767a34a8dcc5104).
 
-- [`document\xpath\xmlXPathNodeTrailingSorted`](../../docs/core_catalog/bindings/document.lm2#L112342)
+- [`document\xpath\xmlXPathNodeTrailingSorted`](../../docs/core_catalog/bindings/document.lm2#L112346)
 
   Реализует function EXSLT - Sets Trailing(): набор узлов set:trailing (набор узлов, набор узлов)
 
   **Результат:** узлы в `nodes`, следующие за `node` в порядке документа, `nodes`, если `node` — это NULL, или пустой набор узлов, если `nodes` не содержит `node`.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathNodeTrailingSorted`](../../docs/core_catalog/bindings/document.lm2#L112346):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeTrailingSorted(nodes := input_nodes; node := input_node)
+  document\xpath\libxml2\xmlXPathNodeTrailingSorted(input_nodes input_node)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1001,16 +1001,16 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ee19794d50863a75).
 
-- [`document\xpath\xmlXPathPopNodeSet`](../../docs/core_catalog/bindings/document.lm2#L113622)
+- [`document\xpath\xmlXPathPopNodeSet`](../../docs/core_catalog/bindings/document.lm2#L113626)
 
   Извлекает набор узлов из stack, при необходимости обрабатывая преобразование. Проверьте ошибку с помощью xmlXPathCheckError.
 
   **Результат:** набор узлов
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathPopNodeSet`](../../docs/core_catalog/bindings/document.lm2#L113626):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathPopNodeSet(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathPopNodeSet(input_ctxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1019,14 +1019,14 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_61bb15b5aec05125).
 
-- [`document\xpath\xmlXPathRoot`](../../docs/core_catalog/bindings/document.lm2#L113674)
+- [`document\xpath\xmlXPathRoot`](../../docs/core_catalog/bindings/document.lm2#L113678)
 
   Инициализировать context в корне документа
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathRoot`](../../docs/core_catalog/bindings/document.lm2#L113678):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRoot(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathRoot(input_ctxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1035,16 +1035,16 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_aa50f9986cec588a).
 
-- [`document\xpath\xmlXPathSetContextNode`](../../docs/core_catalog/bindings/document.lm2#L112389)
+- [`document\xpath\xmlXPathSetContextNode`](../../docs/core_catalog/bindings/document.lm2#L112393)
 
   Устанавливает 'node' в качестве узла context. Узел должен находиться в том же документе, что и узел, связанный с context.
 
   **Результат:** -1 в случае ошибки или 0 в случае успеха.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathSetContextNode`](../../docs/core_catalog/bindings/document.lm2#L112393):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathSetContextNode(node := input_node; ctx := input_ctx)
+  document\xpath\libxml2\xmlXPathSetContextNode(input_node input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1053,16 +1053,16 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_da87d1812cc2e5eb).
 
-- [`document\xpath\xmlXPathWrapNodeSet`](../../docs/core_catalog/bindings/document.lm2#L113393)
+- [`document\xpath\xmlXPathWrapNodeSet`](../../docs/core_catalog/bindings/document.lm2#L113397)
 
   Оберните Nodeset `val` в новый xmlXPathObject.
 
   **Результат:** вновь созданный object.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathWrapNodeSet`](../../docs/core_catalog/bindings/document.lm2#L113397):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathWrapNodeSet(val := input_val)
+  document\xpath\libxml2\xmlXPathWrapNodeSet(input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1083,16 +1083,16 @@ XPath работает с boolean, числами, строками и набо�
 | `doc` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `val`, `obj`, `doc` | Исходный scalar или XPath-объект для создания, преобразования, копирования или освобождения значения. |
 
-- [`document\xpath\xmlXPathCastBooleanToNumber`](../../docs/core_catalog/bindings/document.lm2#L112156)
+- [`document\xpath\xmlXPathCastBooleanToNumber`](../../docs/core_catalog/bindings/document.lm2#L112160)
 
   Преобразует boolean значение в его числовое значение
 
   **Результат:** числовое значение
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathCastBooleanToNumber`](../../docs/core_catalog/bindings/document.lm2#L112160):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastBooleanToNumber(val := input_val)
+  document\xpath\libxml2\xmlXPathCastBooleanToNumber(input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1101,16 +1101,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a05f83467d7971d8).
 
-- [`document\xpath\xmlXPathCastBooleanToString`](../../docs/core_catalog/bindings/document.lm2#L112167)
+- [`document\xpath\xmlXPathCastBooleanToString`](../../docs/core_catalog/bindings/document.lm2#L112171)
 
   Преобразует boolean значение в его строковое значение.
 
   **Результат:** вновь выделенная string.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathCastBooleanToString`](../../docs/core_catalog/bindings/document.lm2#L112171):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastBooleanToString(val := input_val)
+  document\xpath\libxml2\xmlXPathCastBooleanToString(input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1119,16 +1119,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b5ae4b443fec12b4).
 
-- [`document\xpath\xmlXPathCastNumberToBoolean`](../../docs/core_catalog/bindings/document.lm2#L112108)
+- [`document\xpath\xmlXPathCastNumberToBoolean`](../../docs/core_catalog/bindings/document.lm2#L112112)
 
   function преобразования к базовым type.
 
   **Результат:** boolean значение
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathCastNumberToBoolean`](../../docs/core_catalog/bindings/document.lm2#L112112):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastNumberToBoolean(val := input_val)
+  document\xpath\libxml2\xmlXPathCastNumberToBoolean(input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1137,16 +1137,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_10e4a52b4b19d563).
 
-- [`document\xpath\xmlXPathCastNumberToString`](../../docs/core_catalog/bindings/document.lm2#L112133)
+- [`document\xpath\xmlXPathCastNumberToString`](../../docs/core_catalog/bindings/document.lm2#L112137)
 
   Преобразует число в его строковое значение.
 
   **Результат:** вновь выделенная string.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathCastNumberToString`](../../docs/core_catalog/bindings/document.lm2#L112137):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastNumberToString(val := input_val)
+  document\xpath\libxml2\xmlXPathCastNumberToString(input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1155,16 +1155,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_195a69b43767252b).
 
-- [`document\xpath\xmlXPathCastStringToBoolean`](../../docs/core_catalog/bindings/document.lm2#L112085)
+- [`document\xpath\xmlXPathCastStringToBoolean`](../../docs/core_catalog/bindings/document.lm2#L112089)
 
   Преобразует string в ее boolean значение
 
   **Результат:** boolean значение
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathCastStringToBoolean`](../../docs/core_catalog/bindings/document.lm2#L112089):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastStringToBoolean(val := input_val)
+  document\xpath\libxml2\xmlXPathCastStringToBoolean(input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1173,16 +1173,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4667d218bb4e32c5).
 
-- [`document\xpath\xmlXPathCastStringToNumber`](../../docs/core_catalog/bindings/document.lm2#L112074)
+- [`document\xpath\xmlXPathCastStringToNumber`](../../docs/core_catalog/bindings/document.lm2#L112078)
 
   Преобразует string в ее числовое значение
 
   **Результат:** числовое значение
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathCastStringToNumber`](../../docs/core_catalog/bindings/document.lm2#L112078):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastStringToNumber(val := input_val)
+  document\xpath\libxml2\xmlXPathCastStringToNumber(input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1191,16 +1191,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8fe9af47c9ddcbb9).
 
-- [`document\xpath\xmlXPathCastToBoolean`](../../docs/core_catalog/bindings/document.lm2#L113516)
+- [`document\xpath\xmlXPathCastToBoolean`](../../docs/core_catalog/bindings/document.lm2#L113520)
 
   Преобразует object XPath в его boolean значение.
 
   **Результат:** boolean значение
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathCastToBoolean`](../../docs/core_catalog/bindings/document.lm2#L113520):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastToBoolean(val := input_val)
+  document\xpath\libxml2\xmlXPathCastToBoolean(input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1209,16 +1209,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f6870f8a049d661b).
 
-- [`document\xpath\xmlXPathCastToNumber`](../../docs/core_catalog/bindings/document.lm2#L113505)
+- [`document\xpath\xmlXPathCastToNumber`](../../docs/core_catalog/bindings/document.lm2#L113509)
 
   Преобразует object XPath в его числовое значение.
 
   **Результат:** числовое значение
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathCastToNumber`](../../docs/core_catalog/bindings/document.lm2#L113509):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastToNumber(val := input_val)
+  document\xpath\libxml2\xmlXPathCastToNumber(input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1227,17 +1227,17 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e26ae488f0bc4148).
 
-- [`document\xpath\xmlXPathCastToString`](../../docs/core_catalog/bindings/document.lm2#L113528)
+- [`document\xpath\xmlXPathCastToString`](../../docs/core_catalog/bindings/document.lm2#L113532)
 
   Преобразует существующий object в его эквивалент string().
 
   **Результат:** выделенное строковое значение object NULL в случае ошибки.
   Вызывающий object должен освободить строковую memory с помощью #xmlFree.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathCastToString`](../../docs/core_catalog/bindings/document.lm2#L113532):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastToString(val := input_val)
+  document\xpath\libxml2\xmlXPathCastToString(input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1246,16 +1246,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_00236b0e20cce53d).
 
-- [`document\xpath\xmlXPathConvertBoolean`](../../docs/core_catalog/bindings/document.lm2#L113473)
+- [`document\xpath\xmlXPathConvertBoolean`](../../docs/core_catalog/bindings/document.lm2#L113477)
 
   Преобразует существующий object в его эквивалент boolean().
 
   **Результат:** новый object, старый освобождается (или операция производится непосредственно на `val`)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathConvertBoolean`](../../docs/core_catalog/bindings/document.lm2#L113477):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathConvertBoolean(val := input_val)
+  document\xpath\libxml2\xmlXPathConvertBoolean(input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1264,16 +1264,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2acaa376cfcc080d).
 
-- [`document\xpath\xmlXPathConvertNumber`](../../docs/core_catalog/bindings/document.lm2#L113480)
+- [`document\xpath\xmlXPathConvertNumber`](../../docs/core_catalog/bindings/document.lm2#L113484)
 
   Преобразует существующий object в его эквивалент Number().
 
   **Результат:** новый object, старый освобождается (или операция производится непосредственно на `val`)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathConvertNumber`](../../docs/core_catalog/bindings/document.lm2#L113484):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathConvertNumber(val := input_val)
+  document\xpath\libxml2\xmlXPathConvertNumber(input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1282,16 +1282,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_df3bff6e94cb740c).
 
-- [`document\xpath\xmlXPathConvertString`](../../docs/core_catalog/bindings/document.lm2#L113487)
+- [`document\xpath\xmlXPathConvertString`](../../docs/core_catalog/bindings/document.lm2#L113491)
 
   Преобразует существующий object в его эквивалент string().
 
   **Результат:** новый object, старый освобождается (или операция производится непосредственно на `val`)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathConvertString`](../../docs/core_catalog/bindings/document.lm2#L113491):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathConvertString(val := input_val)
+  document\xpath\libxml2\xmlXPathConvertString(input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1300,14 +1300,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_52745d11ac5d3f19).
 
-- [`document\xpath\xmlXPathFreeObject`](../../docs/core_catalog/bindings/document.lm2#L113462)
+- [`document\xpath\xmlXPathFreeObject`](../../docs/core_catalog/bindings/document.lm2#L113466)
 
   Освободите object xmlXPathObject.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathFreeObject`](../../docs/core_catalog/bindings/document.lm2#L113466):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathFreeObject(obj := input_obj)
+  document\xpath\libxml2\xmlXPathFreeObject(input_obj)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1316,16 +1316,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_08781d7b1eb50e03).
 
-- [`document\xpath\xmlXPathNewBoolean`](../../docs/core_catalog/bindings/document.lm2#L112178)
+- [`document\xpath\xmlXPathNewBoolean`](../../docs/core_catalog/bindings/document.lm2#L112182)
 
   Создайте новый xmlXPathObject boolean type и значения `val`.
 
   **Результат:** вновь созданный object.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathNewBoolean`](../../docs/core_catalog/bindings/document.lm2#L112182):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNewBoolean(val := input_val)
+  document\xpath\libxml2\xmlXPathNewBoolean(input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1334,16 +1334,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ddaa744c9a8c0bbc).
 
-- [`document\xpath\xmlXPathNewCString`](../../docs/core_catalog/bindings/document.lm2#L112029)
+- [`document\xpath\xmlXPathNewCString`](../../docs/core_catalog/bindings/document.lm2#L112033)
 
   Создайте новый xmlXPathObject строкового type и значения `val`.
 
   **Результат:** вновь созданный object.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathNewCString`](../../docs/core_catalog/bindings/document.lm2#L112033):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNewCString(val := input_val)
+  document\xpath\libxml2\xmlXPathNewCString(input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1352,16 +1352,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_970e87f2db9a8ee6).
 
-- [`document\xpath\xmlXPathNewContext`](../../docs/core_catalog/bindings/document.lm2#L113153)
+- [`document\xpath\xmlXPathNewContext`](../../docs/core_catalog/bindings/document.lm2#L113157)
 
   Обработка context.
 
   **Результат:** только что выделенный xmlXPathContext. Звонящему необходимо будет освободить его.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathNewContext`](../../docs/core_catalog/bindings/document.lm2#L113157):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNewContext(doc := input_doc)
+  document\xpath\libxml2\xmlXPathNewContext(input_doc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1370,16 +1370,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_62e510159010a5a5).
 
-- [`document\xpath\xmlXPathNewFloat`](../../docs/core_catalog/bindings/document.lm2#L112144)
+- [`document\xpath\xmlXPathNewFloat`](../../docs/core_catalog/bindings/document.lm2#L112148)
 
   Создайте новый xmlXPathObject type double и значения `val`.
 
   **Результат:** вновь созданный object.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathNewFloat`](../../docs/core_catalog/bindings/document.lm2#L112148):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNewFloat(val := input_val)
+  document\xpath\libxml2\xmlXPathNewFloat(input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1388,16 +1388,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c8ca06727aabc0a7).
 
-- [`document\xpath\xmlXPathNewString`](../../docs/core_catalog/bindings/document.lm2#L112096)
+- [`document\xpath\xmlXPathNewString`](../../docs/core_catalog/bindings/document.lm2#L112100)
 
   Создайте новый xmlXPathObject строкового type и значения `val`.
 
   **Результат:** вновь созданный object.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathNewString`](../../docs/core_catalog/bindings/document.lm2#L112100):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNewString(val := input_val)
+  document\xpath\libxml2\xmlXPathNewString(input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1406,16 +1406,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_69c5a9b02645e019).
 
-- [`document\xpath\xmlXPathNewValueTree`](../../docs/core_catalog/bindings/document.lm2#L113218)
+- [`document\xpath\xmlXPathNewValueTree`](../../docs/core_catalog/bindings/document.lm2#L113222)
 
   Создайте новый xmlXPathObject type Value Tree (XSLT) и инициализируйте его корнем дерева `val`.
 
   **Результат:** вновь созданный object.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathNewValueTree`](../../docs/core_catalog/bindings/document.lm2#L113222):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNewValueTree(val := input_val)
+  document\xpath\libxml2\xmlXPathNewValueTree(input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1424,16 +1424,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_916be68c045dea84).
 
-- [`document\xpath\xmlXPathObjectCopy`](../../docs/core_catalog/bindings/document.lm2#L113494)
+- [`document\xpath\xmlXPathObjectCopy`](../../docs/core_catalog/bindings/document.lm2#L113498)
 
   выделить новую копию данного object
 
   **Результат:** вновь созданный object.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathObjectCopy`](../../docs/core_catalog/bindings/document.lm2#L113498):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathObjectCopy(val := input_val)
+  document\xpath\libxml2\xmlXPathObjectCopy(input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1442,16 +1442,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7f2f6f65f4a9fc94).
 
-- [`document\xpath\xmlXPathWrapCString`](../../docs/core_catalog/bindings/document.lm2#L113700)
+- [`document\xpath\xmlXPathWrapCString`](../../docs/core_catalog/bindings/document.lm2#L113704)
 
   Обертывает string в object XPath.
 
   **Результат:** вновь созданный object.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathWrapCString`](../../docs/core_catalog/bindings/document.lm2#L113704):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathWrapCString(val := input_val)
+  document\xpath\libxml2\xmlXPathWrapCString(input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1460,16 +1460,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6d630772d77ab21b).
 
-- [`document\xpath\xmlXPathWrapExternal`](../../docs/core_catalog/bindings/document.lm2#L113118)
+- [`document\xpath\xmlXPathWrapExternal`](../../docs/core_catalog/bindings/document.lm2#L113122)
 
   Обертывает данные `val` в object XPath.
 
   **Результат:** вновь созданный object.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathWrapExternal`](../../docs/core_catalog/bindings/document.lm2#L113122):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathWrapExternal(val := input_val)
+  document\xpath\libxml2\xmlXPathWrapExternal(input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1478,16 +1478,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_438112e64db2329e).
 
-- [`document\xpath\xmlXPathWrapString`](../../docs/core_catalog/bindings/document.lm2#L113130)
+- [`document\xpath\xmlXPathWrapString`](../../docs/core_catalog/bindings/document.lm2#L113134)
 
   Обертывает string `val` в object XPath.
 
   **Результат:** вновь созданный object.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathWrapString`](../../docs/core_catalog/bindings/document.lm2#L113134):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathWrapString(val := input_val)
+  document\xpath\libxml2\xmlXPathWrapString(input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1503,14 +1503,14 @@ XPath работает с boolean, числами, строками и набо�
 | `ctxt` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `ctxt`, `nargs` | Контекст вычисления XPath и число аргументов встроенной функции. Сами значения берутся со стека этого контекста. |
 
-- [`document\xpath\xmlXPathConcatFunction`](../../docs/core_catalog/bindings/document.lm2#L112720)
+- [`document\xpath\xmlXPathConcatFunction`](../../docs/core_catalog/bindings/document.lm2#L112724)
 
   Реализуйте function concat() XPath string concat(string, string, string*) function concat возвращает объединение своих argument.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathConcatFunction`](../../docs/core_catalog/bindings/document.lm2#L112724):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathConcatFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathConcatFunction(input_ctxt input_nargs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1519,14 +1519,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_49ff79a23fcc23f2).
 
-- [`document\xpath\xmlXPathContainsFunction`](../../docs/core_catalog/bindings/document.lm2#L112728)
+- [`document\xpath\xmlXPathContainsFunction`](../../docs/core_catalog/bindings/document.lm2#L112732)
 
   Реализуйте function contains() XPath boolean contains(string, string). function contains возвращает true, если первая string argument содержит вторую string argument, и в противном случае возвращает false.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathContainsFunction`](../../docs/core_catalog/bindings/document.lm2#L112732):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathContainsFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathContainsFunction(input_ctxt input_nargs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1535,14 +1535,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2f64303b40b0e401).
 
-- [`document\xpath\xmlXPathNormalizeFunction`](../../docs/core_catalog/bindings/document.lm2#L112806)
+- [`document\xpath\xmlXPathNormalizeFunction`](../../docs/core_catalog/bindings/document.lm2#L112810)
 
   Реализуйте function XPath normalize-space(): string normalize-space(string?) function normalize-space возвращает string argument с пробелами, нормализованными путем удаления начальных и конечных пробелов и замены последовательности символов пробелов одним пробелом. Пробельные символы аналогичны разрешенным в версии S в XML. Если argument опущен, по умолчанию используется узел context, преобразованный в string, другими словами, значение узла context.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathNormalizeFunction`](../../docs/core_catalog/bindings/document.lm2#L112810):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNormalizeFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathNormalizeFunction(input_ctxt input_nargs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1551,16 +1551,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2cc126567ad30170).
 
-- [`document\xpath\xmlXPathPopString`](../../docs/core_catalog/bindings/document.lm2#L113611)
+- [`document\xpath\xmlXPathPopString`](../../docs/core_catalog/bindings/document.lm2#L113615)
 
   Извлекает string из stack, при необходимости обрабатывая преобразование. Проверьте ошибку с помощью xmlXPathCheckError.
 
   **Результат:** string
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathPopString`](../../docs/core_catalog/bindings/document.lm2#L113615):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathPopString(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathPopString(input_ctxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1569,14 +1569,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_81f9709d689c93e5).
 
-- [`document\xpath\xmlXPathStartsWithFunction`](../../docs/core_catalog/bindings/document.lm2#L112847)
+- [`document\xpath\xmlXPathStartsWithFunction`](../../docs/core_catalog/bindings/document.lm2#L112851)
 
   Реализуйте function XPath Begins-with() Boolean Begins-With(string, String) function Begins-with возвращает true, если первая string argument начинается со второй string argument, и в противном случае возвращает false.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathStartsWithFunction`](../../docs/core_catalog/bindings/document.lm2#L112851):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathStartsWithFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathStartsWithFunction(input_ctxt input_nargs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1585,14 +1585,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3eacab7ca5a47cf6).
 
-- [`document\xpath\xmlXPathStringFunction`](../../docs/core_catalog/bindings/document.lm2#L112857)
+- [`document\xpath\xmlXPathStringFunction`](../../docs/core_catalog/bindings/document.lm2#L112861)
 
   Реализуйте function XPath string() string string(object?) function string преобразует object в string следующим образом: — Набор узлов преобразуется в string путем возврата значения узла в наборе узлов, который находится первым в порядке документа. Если набор узлов пуст, возвращается пустая string. - Число преобразуется в string следующим образом: + NaN преобразуется в string NaN + положительный ноль преобразуется в string 0 + отрицательный ноль преобразуется в string 0 + положительная бесконечность преобразуется в string Infinity + отрицательная бесконечность преобразуется в string -Infinity + если число является целым, то число представляется в десятичной форме как число без десятичной точки и без ведущих нулей, ему предшествует знак минус (-), если число отрицательное + в противном случае число представляется в десятичной форме как число, включающее десятичную точку, по крайней мере, с одной цифрой перед десятичной точкой и хотя бы с одной цифрой после десятичной точки, которому предшествует знак минус (-), если число отрицательное; перед десятичной запятой не должно быть ведущих нулей, за исключением, возможно, одной обязательной цифры непосредственно перед десятичной запятой; Помимо одной обязательной цифры после десятичной точки, должно быть столько цифр, но только столько, сколько необходимо, чтобы однозначно отличить число от всех других числовых значений IEEE 754 . - boolean значение false преобразуется в string false. boolean значение true преобразуется в string true.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathStringFunction`](../../docs/core_catalog/bindings/document.lm2#L112861):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathStringFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathStringFunction(input_ctxt input_nargs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1601,14 +1601,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d168a95d067ec269).
 
-- [`document\xpath\xmlXPathStringLengthFunction`](../../docs/core_catalog/bindings/document.lm2#L112866)
+- [`document\xpath\xmlXPathStringLengthFunction`](../../docs/core_catalog/bindings/document.lm2#L112870)
 
   Реализуйте function XPath string-length(). string-length(string?) String-length возвращает количество символов в string (см. [3.6 Strings]). Если argument опущен, по умолчанию используется узел context, преобразованный в string, другими словами, значение узла context.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathStringLengthFunction`](../../docs/core_catalog/bindings/document.lm2#L112870):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathStringLengthFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathStringLengthFunction(input_ctxt input_nargs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1617,14 +1617,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_77616555082f0edb).
 
-- [`document\xpath\xmlXPathSubstringAfterFunction`](../../docs/core_catalog/bindings/document.lm2#L112876)
+- [`document\xpath\xmlXPathSubstringAfterFunction`](../../docs/core_catalog/bindings/document.lm2#L112880)
 
   Реализуйте function XPath substring-after() string substring-after(string, string) function substring-after возвращает подстроку первой string argument, которая следует за первым вхождением второй string argument в первую string argument, или пустую string, если первая string argument не содержит вторую string argument. Например, substring-after("1999/04/01","/") returns 04/01, и substring-after("1999/04/01","19") returns 99/04/01.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathSubstringAfterFunction`](../../docs/core_catalog/bindings/document.lm2#L112880):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathSubstringAfterFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathSubstringAfterFunction(input_ctxt input_nargs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1633,14 +1633,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_244a98e0817d89e9).
 
-- [`document\xpath\xmlXPathSubstringBeforeFunction`](../../docs/core_catalog/bindings/document.lm2#L112886)
+- [`document\xpath\xmlXPathSubstringBeforeFunction`](../../docs/core_catalog/bindings/document.lm2#L112890)
 
   Реализуйте function XPath substring-before() string substring-before(string, string) function substring-before возвращает подстроку первой string argument, которая предшествует первому вхождению второй string argument в первую string argument, или пустую string, если первая string argument не содержит вторую string argument. Например, substring-before("1999/04/01","/")  возвращает 1999.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathSubstringBeforeFunction`](../../docs/core_catalog/bindings/document.lm2#L112890):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathSubstringBeforeFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathSubstringBeforeFunction(input_ctxt input_nargs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1649,14 +1649,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0a58b934577d8299).
 
-- [`document\xpath\xmlXPathSubstringFunction`](../../docs/core_catalog/bindings/document.lm2#L112896)
+- [`document\xpath\xmlXPathSubstringFunction`](../../docs/core_catalog/bindings/document.lm2#L112900)
 
   Реализуйте function XPath substring() string substring(string, Number, Number?) function substring возвращает подстроку первого argument, начиная с позиции, указанной во втором argument, с длиной, указанной в третьем argument. Например, substring("12345",2,3)  возвращает "234". Если третий argument не указан, она возвращает подстроку, начиная с позиции, указанной во втором argument, и продолжая до конца string. Например, substring("12345",2)  возвращает "2345". Точнее, каждый символ string (см. [3.6 Strings]) имеет числовую позицию: позиция первого символа — 1, позиция второго символа — 2 и т. д. Возвращаемая подстрока содержит те символы, у которых позиция символа больше или равна второму argument и, если указан третий argument, меньше суммы использованных второго и третьего argument; для приведенного выше следуйте стандартным правилам IEEE 754 . Таким образом: - substring("12345", 1.5, 2.6) returns "234" - substring("12345", 0, 3) returns "12" - substring("12345", 0 div 0, 3) returns. "" - подстрока("12345", 1, 0 div 0) возвращает "" - подстрока("12345", -42, 1 div 0) возвращает "12345" - подстрока("12345", -1 div 0, 1 div 0) возвращает ""
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathSubstringFunction`](../../docs/core_catalog/bindings/document.lm2#L112900):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathSubstringFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathSubstringFunction(input_ctxt input_nargs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1665,14 +1665,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_05d0c3bfdc5a6f6c).
 
-- [`document\xpath\xmlXPathTranslateFunction`](../../docs/core_catalog/bindings/document.lm2#L112913)
+- [`document\xpath\xmlXPathTranslateFunction`](../../docs/core_catalog/bindings/document.lm2#L112917)
 
   Реализуйте function Translate() XPath stringtranslate(string, string, string) function перевода возвращает первую string argument, в которой вхождения символов во второй string argument заменены символом в соответствующей позиции в третьей string argument. Например, write("bar","abc","ABC") возвращает string BAr. Если во второй string argument есть символ, а в соответствующей позиции в третьей string argument нет символа (поскольку вторая string argument длиннее третьей string argument), то вхождения этого символа в первую string argument удаляются. Например, Translation("--aaa--","abc-","ABC") возвращает "AAA". Если символ встречается во втором argument более одного раза string, то первое вхождение определяет символ замены. Если третья string argument длиннее второй string argument, лишние символы игнорируются.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathTranslateFunction`](../../docs/core_catalog/bindings/document.lm2#L112917):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathTranslateFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathTranslateFunction(input_ctxt input_nargs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1689,14 +1689,14 @@ XPath работает с boolean, числами, строками и набо�
 | `ctxt`, `nargs` | Контекст вычисления XPath и число аргументов встроенной функции. Сами значения берутся со стека этого контекста. |
 | `name`, `f`, `ns_uri`, `funcCtxt`, `output`, `depth` | Имя с namespace для функции/переменной, её значение или обработчик. Prefix регистрирует namespace, options настраивает контекст, output/depth задают диагностический вывод. |
 
-- [`document\xpath\xmlXPathBooleanFunction`](../../docs/core_catalog/bindings/document.lm2#L112704)
+- [`document\xpath\xmlXPathBooleanFunction`](../../docs/core_catalog/bindings/document.lm2#L112708)
 
   Реализация function boolean() XPath boolean boolean(object) boolean function преобразует свой argument в boolean значение следующим образом: - число истинно тогда и только тогда, когда оно не является ни положительным, ни отрицательным нулем, ни NaN - набор узлов истинен тогда и только тогда, когда он не пуст - string истинна тогда и только тогда, когда ее длина не равна нулю
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathBooleanFunction`](../../docs/core_catalog/bindings/document.lm2#L112708):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathBooleanFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathBooleanFunction(input_ctxt input_nargs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1705,14 +1705,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8f7f00ae00512800).
 
-- [`document\xpath\xmlXPathCeilingFunction`](../../docs/core_catalog/bindings/document.lm2#L112712)
+- [`document\xpath\xmlXPathCeilingFunction`](../../docs/core_catalog/bindings/document.lm2#L112716)
 
   Реализуйте function потолок() XPath. Number потолочная function возвращает наименьшее (ближайшее к отрицательной бесконечности) число, которое не меньше argument и является integer.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathCeilingFunction`](../../docs/core_catalog/bindings/document.lm2#L112716):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCeilingFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathCeilingFunction(input_ctxt input_nargs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1721,14 +1721,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_daa165285cffb5b4).
 
-- [`document\xpath\xmlXPathCountFunction`](../../docs/core_catalog/bindings/document.lm2#L112735)
+- [`document\xpath\xmlXPathCountFunction`](../../docs/core_catalog/bindings/document.lm2#L112739)
 
   Реализуйте function count() XPath count(node-set)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathCountFunction`](../../docs/core_catalog/bindings/document.lm2#L112739):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCountFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathCountFunction(input_ctxt input_nargs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1737,14 +1737,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_834d9d0809ec9251).
 
-- [`document\xpath\xmlXPathDebugDumpObject`](../../docs/core_catalog/bindings/document.lm2#L112246)
+- [`document\xpath\xmlXPathDebugDumpObject`](../../docs/core_catalog/bindings/document.lm2#L112250)
 
   Дамп содержимого object для целей отладки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathDebugDumpObject`](../../docs/core_catalog/bindings/document.lm2#L112250):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathDebugDumpObject(output := input_output; cur := input_cur; depth := input_depth)
+  document\xpath\libxml2\xmlXPathDebugDumpObject(input_output input_cur input_depth)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1753,14 +1753,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a0750809b71b23cd).
 
-- [`document\xpath\xmlXPathFalseFunction`](../../docs/core_catalog/bindings/document.lm2#L112742)
+- [`document\xpath\xmlXPathFalseFunction`](../../docs/core_catalog/bindings/document.lm2#L112746)
 
   Реализуйте function false() XPath boolean false()
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathFalseFunction`](../../docs/core_catalog/bindings/document.lm2#L112746):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathFalseFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathFalseFunction(input_ctxt input_nargs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1769,14 +1769,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4ba0554ab5bdf235).
 
-- [`document\xpath\xmlXPathFloorFunction`](../../docs/core_catalog/bindings/document.lm2#L112750)
+- [`document\xpath\xmlXPathFloorFunction`](../../docs/core_catalog/bindings/document.lm2#L112754)
 
   Реализуйте function Floor() XPath. number Floor(number) function Floor возвращает наибольшее (ближайшее к положительной бесконечности) число, которое не превышает argument и является integer.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathFloorFunction`](../../docs/core_catalog/bindings/document.lm2#L112754):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathFloorFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathFloorFunction(input_ctxt input_nargs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1785,16 +1785,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c3165c93a8a12102).
 
-- [`document\xpath\xmlXPathFunctionLookup`](../../docs/core_catalog/bindings/document.lm2#L112544)
+- [`document\xpath\xmlXPathFunctionLookup`](../../docs/core_catalog/bindings/document.lm2#L112548)
 
   Найдите в array Function context данную function.
 
   **Результат:** xmlXPathFunction или NULL, если не найден
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathFunctionLookup`](../../docs/core_catalog/bindings/document.lm2#L112548):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathFunctionLookup(ctxt := input_ctxt; name := input_name)
+  document\xpath\libxml2\xmlXPathFunctionLookup(input_ctxt input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1803,16 +1803,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fd9ec30bb864cc57).
 
-- [`document\xpath\xmlXPathFunctionLookupNS`](../../docs/core_catalog/bindings/document.lm2#L112432)
+- [`document\xpath\xmlXPathFunctionLookupNS`](../../docs/core_catalog/bindings/document.lm2#L112436)
 
   Найдите в array Function context данную function.
 
   **Результат:** xmlXPathFunction или NULL, если не найден
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathFunctionLookupNS`](../../docs/core_catalog/bindings/document.lm2#L112436):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathFunctionLookupNS(ctxt := input_ctxt; name := input_name; ns_uri := input_ns_uri)
+  document\xpath\libxml2\xmlXPathFunctionLookupNS(input_ctxt input_name input_ns_uri)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1821,14 +1821,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0d0de7de8028571b).
 
-- [`document\xpath\xmlXPathIdFunction`](../../docs/core_catalog/bindings/document.lm2#L112760)
+- [`document\xpath\xmlXPathIdFunction`](../../docs/core_catalog/bindings/document.lm2#L112764)
 
   Реализуйте function id() XPath node-set id(object). function id выбирает элементы по их уникальному ID (см. [5.2.1 Unique IDs]). Если argument id имеет type набора узлов, то результатом является объединение результата применения id к строковому значению каждого из узлов в наборе узлов argument. Если argument id имеет любой другой type, он преобразуется в string, как если бы это был вызов строковой function; string разбивается на список token, разделенных пробелами (пробелами является любая последовательность символов, соответствующая продукции S); результатом является набор узлов, содержащий элементы в том же документе, что и узел context, который имеет уникальный ID, равный любому из token в списке.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathIdFunction`](../../docs/core_catalog/bindings/document.lm2#L112764):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathIdFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathIdFunction(input_ctxt input_nargs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1837,14 +1837,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4fb4df294a906b5f).
 
-- [`document\xpath\xmlXPathLangFunction`](../../docs/core_catalog/bindings/document.lm2#L112770)
+- [`document\xpath\xmlXPathLangFunction`](../../docs/core_catalog/bindings/document.lm2#L112774)
 
   Реализуйте function lang() XPath boolean lang(string) function lang возвращает true или false в зависимости от того, совпадает ли язык узла context, указанный атрибутами xml:lang, с языком, указанным в string argument, или является его подъязыком. Язык узла context определяется значением атрибута xml:lang на узле context или, если узел context не имеет атрибута xml:lang, значением атрибута xml:lang на ближайшем предке узла context, который имеет атрибут xml:lang. Если такого атрибута нет, lang возвращает false. Если такой атрибут существует, то lang возвращает true, если значение атрибута равно регистру argument, игнорирующему регистр, или если существует какой-либо суффикс, начинающийся с -, такой, что значение атрибута равно argument, игнорирующему этот суффикс значения атрибута и игнорирующему регистр.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathLangFunction`](../../docs/core_catalog/bindings/document.lm2#L112774):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathLangFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathLangFunction(input_ctxt input_nargs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1853,14 +1853,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fa608e8d0606b372).
 
-- [`document\xpath\xmlXPathLastFunction`](../../docs/core_catalog/bindings/document.lm2#L112777)
+- [`document\xpath\xmlXPathLastFunction`](../../docs/core_catalog/bindings/document.lm2#L112781)
 
   Официальное ядро function XPath.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathLastFunction`](../../docs/core_catalog/bindings/document.lm2#L112781):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathLastFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathLastFunction(input_ctxt input_nargs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1869,14 +1869,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_76aeed998620556b).
 
-- [`document\xpath\xmlXPathLocalNameFunction`](../../docs/core_catalog/bindings/document.lm2#L112787)
+- [`document\xpath\xmlXPathLocalNameFunction`](../../docs/core_catalog/bindings/document.lm2#L112791)
 
   Реализуйте function local-name() XPath string local-name(node-set?) function local-name возвращает string, содержащую локальную часть имени узла в argument node-set, который находится первым в порядке документа. Если набор узлов пуст или первый узел не имеет имени, возвращается пустая string. Если argument опущен, по умолчанию используется узел context.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathLocalNameFunction`](../../docs/core_catalog/bindings/document.lm2#L112791):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathLocalNameFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathLocalNameFunction(input_ctxt input_nargs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1885,14 +1885,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b2b0d15d8f6776da).
 
-- [`document\xpath\xmlXPathNamespaceURIFunction`](../../docs/core_catalog/bindings/document.lm2#L112796)
+- [`document\xpath\xmlXPathNamespaceURIFunction`](../../docs/core_catalog/bindings/document.lm2#L112800)
 
   Реализуйте function namespace-uri() XPath string namespace-uri(node-set?) function namespace-uri возвращает string, содержащую namespace URI расширенного имени узла в argument node-set, который является первым в порядке документа. Если набор узлов пуст, первый узел не имеет имени или расширенное имя не имеет namespace URI, возвращается пустая string. Если argument опущен, по умолчанию используется узел context.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathNamespaceURIFunction`](../../docs/core_catalog/bindings/document.lm2#L112800):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNamespaceURIFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathNamespaceURIFunction(input_ctxt input_nargs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1901,14 +1901,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1661075d068378ba).
 
-- [`document\xpath\xmlXPathNotFunction`](../../docs/core_catalog/bindings/document.lm2#L112814)
+- [`document\xpath\xmlXPathNotFunction`](../../docs/core_catalog/bindings/document.lm2#L112818)
 
   Реализуйте function XPath not() boolean not(boolean) function not возвращает true, если ее argument имеет значение false, и false в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathNotFunction`](../../docs/core_catalog/bindings/document.lm2#L112818):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNotFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathNotFunction(input_ctxt input_nargs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1917,14 +1917,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9d29b9e7ef9c3202).
 
-- [`document\xpath\xmlXPathNumberFunction`](../../docs/core_catalog/bindings/document.lm2#L112821)
+- [`document\xpath\xmlXPathNumberFunction`](../../docs/core_catalog/bindings/document.lm2#L112825)
 
   Реализуйте function номер () XPath номер (object?)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathNumberFunction`](../../docs/core_catalog/bindings/document.lm2#L112825):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNumberFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathNumberFunction(input_ctxt input_nargs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1933,7 +1933,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fbcb0dbcee036416).
 
-- [`document\xpath\xmlXPathPopBoolean`](../../docs/core_catalog/bindings/document.lm2#L113575)
+- [`document\xpath\xmlXPathPopBoolean`](../../docs/core_catalog/bindings/document.lm2#L113579)
 
   Получите узел context context XPath.
 
@@ -1941,10 +1941,10 @@ XPath работает с boolean, числами, строками и набо�
 
   boolean значение
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathPopBoolean`](../../docs/core_catalog/bindings/document.lm2#L113579):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathPopBoolean(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathPopBoolean(input_ctxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1953,16 +1953,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1e3725aded023d02).
 
-- [`document\xpath\xmlXPathPopExternal`](../../docs/core_catalog/bindings/document.lm2#L113586)
+- [`document\xpath\xmlXPathPopExternal`](../../docs/core_catalog/bindings/document.lm2#L113590)
 
   Извлекает внешний object из stack, при необходимости обрабатывая преобразование. Проверьте ошибку с помощью xmlXPathCheckError.
 
   **Результат:** object
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathPopExternal`](../../docs/core_catalog/bindings/document.lm2#L113590):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathPopExternal(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathPopExternal(input_ctxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1971,16 +1971,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_26b350dd73930988).
 
-- [`document\xpath\xmlXPathPopNumber`](../../docs/core_catalog/bindings/document.lm2#L113550)
+- [`document\xpath\xmlXPathPopNumber`](../../docs/core_catalog/bindings/document.lm2#L113554)
 
   Извлекает число из stack, при необходимости обрабатывая преобразование. Проверьте ошибку с помощью xmlXPathCheckError.
 
   **Результат:** число
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathPopNumber`](../../docs/core_catalog/bindings/document.lm2#L113554):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathPopNumber(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathPopNumber(input_ctxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1989,14 +1989,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_52e00a71d1694920).
 
-- [`document\xpath\xmlXPathPositionFunction`](../../docs/core_catalog/bindings/document.lm2#L112830)
+- [`document\xpath\xmlXPathPositionFunction`](../../docs/core_catalog/bindings/document.lm2#L112834)
 
   Реализуйте function позиции() XPath номер позиции() function позиции возвращает позицию узла context в списке узлов context. Первая позиция — 1, поэтому последняя позиция будет равна последней().
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathPositionFunction`](../../docs/core_catalog/bindings/document.lm2#L112834):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathPositionFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathPositionFunction(input_ctxt input_nargs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2005,12 +2005,12 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5a6efa668ae9d674).
 
-- [`document\xpath\xmlXPathRegisterAllFunctions`](../../docs/core_catalog/bindings/document.lm2#L113428)
+- [`document\xpath\xmlXPathRegisterAllFunctions`](../../docs/core_catalog/bindings/document.lm2#L113432)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathRegisterAllFunctions`](../../docs/core_catalog/bindings/document.lm2#L113432):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisterAllFunctions(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathRegisterAllFunctions(input_ctxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2019,16 +2019,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c14c33b83b1bf2c8).
 
-- [`document\xpath\xmlXPathRegisterFunc`](../../docs/core_catalog/bindings/document.lm2#L112478)
+- [`document\xpath\xmlXPathRegisterFunc`](../../docs/core_catalog/bindings/document.lm2#L112482)
 
   Зарегистрируйте новую function. Если `f` равен NULL, регистрация function отменяется.
 
   **Результат:** 0 в случае успеха, -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathRegisterFunc`](../../docs/core_catalog/bindings/document.lm2#L112482):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisterFunc(ctxt := input_ctxt; name := input_name; f := input_f)
+  document\xpath\libxml2\xmlXPathRegisterFunc(input_ctxt input_name input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2037,14 +2037,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_288cdb32cc5dcebd).
 
-- [`document\xpath\xmlXPathRegisterFuncLookup`](../../docs/core_catalog/bindings/document.lm2#L112613)
+- [`document\xpath\xmlXPathRegisterFuncLookup`](../../docs/core_catalog/bindings/document.lm2#L112617)
 
   function переадресации поиска.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathRegisterFuncLookup`](../../docs/core_catalog/bindings/document.lm2#L112617):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisterFuncLookup(ctxt := input_ctxt; f := input_f; funcCtxt := input_funcCtxt)
+  document\xpath\libxml2\xmlXPathRegisterFuncLookup(input_ctxt input_f input_funcCtxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2053,16 +2053,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_603fcd6b59623764).
 
-- [`document\xpath\xmlXPathRegisterFuncNS`](../../docs/core_catalog/bindings/document.lm2#L112530)
+- [`document\xpath\xmlXPathRegisterFuncNS`](../../docs/core_catalog/bindings/document.lm2#L112534)
 
   Зарегистрируйте новую function. Если `f` равен NULL, регистрация function отменяется.
 
   **Результат:** 0 в случае успеха, -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathRegisterFuncNS`](../../docs/core_catalog/bindings/document.lm2#L112534):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisterFuncNS(ctxt := input_ctxt; name := input_name; ns_uri := input_ns_uri; f := input_f)
+  document\xpath\libxml2\xmlXPathRegisterFuncNS(input_ctxt input_name input_ns_uri input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2071,14 +2071,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7bedef9adde3b3ba).
 
-- [`document\xpath\xmlXPathRegisteredFuncsCleanup`](../../docs/core_catalog/bindings/document.lm2#L113434)
+- [`document\xpath\xmlXPathRegisteredFuncsCleanup`](../../docs/core_catalog/bindings/document.lm2#L113438)
 
   Очистка данных context XPath, связанных с зарегистрированными function.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathRegisteredFuncsCleanup`](../../docs/core_catalog/bindings/document.lm2#L113438):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisteredFuncsCleanup(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathRegisteredFuncsCleanup(input_ctxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2087,14 +2087,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bd1ac4478c72dc6c).
 
-- [`document\xpath\xmlXPathRoundFunction`](../../docs/core_catalog/bindings/document.lm2#L112839)
+- [`document\xpath\xmlXPathRoundFunction`](../../docs/core_catalog/bindings/document.lm2#L112843)
 
   Реализуйте function XPath round(). round(number) function round возвращает число, ближайшее к argument и являющееся integer. Если таких чисел два, то возвращается то, которое ближе всего к положительной бесконечности.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathRoundFunction`](../../docs/core_catalog/bindings/document.lm2#L112843):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRoundFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathRoundFunction(input_ctxt input_nargs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2103,14 +2103,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_07551d2f160be7ae).
 
-- [`document\xpath\xmlXPathSumFunction`](../../docs/core_catalog/bindings/document.lm2#L112904)
+- [`document\xpath\xmlXPathSumFunction`](../../docs/core_catalog/bindings/document.lm2#L112908)
 
   Реализуйте function sum() XPath. sum(node-set) function sum возвращает сумму значений узлов в argument node-set.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathSumFunction`](../../docs/core_catalog/bindings/document.lm2#L112908):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathSumFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathSumFunction(input_ctxt input_nargs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2119,14 +2119,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e397fa5142837424).
 
-- [`document\xpath\xmlXPathTrueFunction`](../../docs/core_catalog/bindings/document.lm2#L112920)
+- [`document\xpath\xmlXPathTrueFunction`](../../docs/core_catalog/bindings/document.lm2#L112924)
 
   Реализуйте function true() XPath boolean true()
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathTrueFunction`](../../docs/core_catalog/bindings/document.lm2#L112924):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathTrueFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathTrueFunction(input_ctxt input_nargs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2135,16 +2135,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2a0cdf6e15c96faf).
 
-- [`document\xpath\xmlXPathValuePop`](../../docs/core_catalog/bindings/document.lm2#L113633)
+- [`document\xpath\xmlXPathValuePop`](../../docs/core_catalog/bindings/document.lm2#L113637)
 
   Извлекает верхний object XPath из stack значений.
 
   **Результат:** object XPath только что удален
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathValuePop`](../../docs/core_catalog/bindings/document.lm2#L113637):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathValuePop(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathValuePop(input_ctxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2163,14 +2163,14 @@ XPath работает с boolean, числами, строками и набо�
 | `ctxt`, `doc` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `name`, `value`, `ns_uri`, `prefix`, `f`, `data`, `handler`, `error` | Имя с namespace для функции/переменной, её значение или обработчик. Prefix регистрирует namespace, options настраивает контекст, output/depth задают диагностический вывод. |
 
-- [`document\xpath\xmlXPathAddValues`](../../docs/core_catalog/bindings/document.lm2#L113643)
+- [`document\xpath\xmlXPathAddValues`](../../docs/core_catalog/bindings/document.lm2#L113647)
 
   Реализуйте операцию добавления к object XPath: числовые operator преобразуют свои операнды в числа, как если бы они вызывали function чисел.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathAddValues`](../../docs/core_catalog/bindings/document.lm2#L113647):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathAddValues(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathAddValues(input_ctxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2179,16 +2179,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ded10846348ea894).
 
-- [`document\xpath\xmlXPathCompareValues`](../../docs/core_catalog/bindings/document.lm2#L112937)
+- [`document\xpath\xmlXPathCompareValues`](../../docs/core_catalog/bindings/document.lm2#L112941)
 
   Реализуйте операцию сравнения для object XPath: `arg1` < `arg2` (1, 1, ... `arg1` <= `arg2` (1, 0, ... `arg1` > `arg2` (0, 1, ... `arg1` >= `arg2` (0, 0, ....
 
   **Результат:** 1, если сравнение прошло успешно, 0, если оно не удалось.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathCompareValues`](../../docs/core_catalog/bindings/document.lm2#L112941):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCompareValues(ctxt := input_ctxt; inf := input_inf; strict := input_strict)
+  document\xpath\libxml2\xmlXPathCompareValues(input_ctxt input_inf input_strict)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2197,16 +2197,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e887f11e6c38c685).
 
-- [`document\xpath\xmlXPathContextSetCache`](../../docs/core_catalog/bindings/document.lm2#L112646)
+- [`document\xpath\xmlXPathContextSetCache`](../../docs/core_catalog/bindings/document.lm2#L112650)
 
   Создает/освобождает cache object в context XPath. При активации object XPath (xmlXPathObject) будут кэшироваться внутри для повторного использования.
 
   **Результат:** 0, если настройка прошла успешно, и -1, если API или внутренние ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathContextSetCache`](../../docs/core_catalog/bindings/document.lm2#L112650):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathContextSetCache(ctxt := input_ctxt; active := input_active; value := input_value; options := input_options)
+  document\xpath\libxml2\xmlXPathContextSetCache(input_ctxt input_active input_value input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2215,14 +2215,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c73836ce5842dab2).
 
-- [`document\xpath\xmlXPathDebugDumpCompExpr`](../../docs/core_catalog/bindings/document.lm2#L112232)
+- [`document\xpath\xmlXPathDebugDumpCompExpr`](../../docs/core_catalog/bindings/document.lm2#L112236)
 
   Создает дамп дерева скомпилированного выражения XPath.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathDebugDumpCompExpr`](../../docs/core_catalog/bindings/document.lm2#L112236):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathDebugDumpCompExpr(output := input_output; comp := input_comp; depth := input_depth)
+  document\xpath\libxml2\xmlXPathDebugDumpCompExpr(input_output input_comp input_depth)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2231,16 +2231,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_62dd17ecd545ce16).
 
-- [`document\xpath\xmlXPathDifference`](../../docs/core_catalog/bindings/document.lm2#L113251)
+- [`document\xpath\xmlXPathDifference`](../../docs/core_catalog/bindings/document.lm2#L113255)
 
   Реализует function EXSLT - Устанавливает разницу(): набор узлов, набор:разница (набор узлов, набор узлов)
 
   **Результат:** Разность двух node sets либо nodes1, если nodes2 пуст.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathDifference`](../../docs/core_catalog/bindings/document.lm2#L113255):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathDifference(nodes1 := input_nodes1; nodes2 := input_nodes2)
+  document\xpath\libxml2\xmlXPathDifference(input_nodes1 input_nodes2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2249,16 +2249,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_550cbb81c199965c).
 
-- [`document\xpath\xmlXPathDistinct`](../../docs/core_catalog/bindings/document.lm2#L113231)
+- [`document\xpath\xmlXPathDistinct`](../../docs/core_catalog/bindings/document.lm2#L113235)
 
   Реализует function EXSLT - Sets Different(): набор узлов set:distinct (набор узлов) `nodes` сортируется по порядку документов, затем вызывается exslSetsDistinctSorted с отсортированным набором узлов.
 
   **Результат:** подмножество узлов, содержащихся в `nodes` или `nodes`, если оно пусто
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathDistinct`](../../docs/core_catalog/bindings/document.lm2#L113235):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathDistinct(nodes := input_nodes)
+  document\xpath\libxml2\xmlXPathDistinct(input_nodes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2267,16 +2267,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_26530c2bc76e724a).
 
-- [`document\xpath\xmlXPathDistinctSorted`](../../docs/core_catalog/bindings/document.lm2#L113238)
+- [`document\xpath\xmlXPathDistinctSorted`](../../docs/core_catalog/bindings/document.lm2#L113242)
 
   Реализует function EXSLT - Sets Different(): набор узлов set:distinct (набор узлов)
 
   **Результат:** подмножество узлов, содержащихся в `nodes` или `nodes`, если оно пусто
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathDistinctSorted`](../../docs/core_catalog/bindings/document.lm2#L113242):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathDistinctSorted(nodes := input_nodes)
+  document\xpath\libxml2\xmlXPathDistinctSorted(input_nodes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2285,30 +2285,30 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8192329edc072cfb).
 
-- [`document\xpath\xmlXPathDivValues`](../../docs/core_catalog/bindings/document.lm2#L113648)
+- [`document\xpath\xmlXPathDivValues`](../../docs/core_catalog/bindings/document.lm2#L113652)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathDivValues`](../../docs/core_catalog/bindings/document.lm2#L113652):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathDivValues(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathDivValues(input_ctxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [xpathInternals.h:535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xpathInternals.h#L535)
+  Источник: [xpathInternals.h:535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xpathInternals.h#L535) · [xpath.c:6054](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xpath.c#L6054)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_43583401e61216e3).
 
-- [`document\xpath\xmlXPathEqualValues`](../../docs/core_catalog/bindings/document.lm2#L113561)
+- [`document\xpath\xmlXPathEqualValues`](../../docs/core_catalog/bindings/document.lm2#L113565)
 
   Реализуйте операцию равенства для содержимого object XPath: `arg1` == `arg2`.
 
   **Результат:** 0 или 1 в зависимости от результатов теста.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathEqualValues`](../../docs/core_catalog/bindings/document.lm2#L113565):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathEqualValues(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathEqualValues(input_ctxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2317,14 +2317,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_de6fbfff926eb799).
 
-- [`document\xpath\xmlXPathErr`](../../docs/core_catalog/bindings/document.lm2#L112691)
+- [`document\xpath\xmlXPathErr`](../../docs/core_catalog/bindings/document.lm2#L112695)
 
   Обработка ошибки XPath
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathErr`](../../docs/core_catalog/bindings/document.lm2#L112695):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathErr(ctxt := input_ctxt; error := input_error)
+  document\xpath\libxml2\xmlXPathErr(input_ctxt input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2333,14 +2333,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_67d6d0623580e8e8).
 
-- [`document\xpath\xmlXPathFreeCompExpr`](../../docs/core_catalog/bindings/document.lm2#L113413)
+- [`document\xpath\xmlXPathFreeCompExpr`](../../docs/core_catalog/bindings/document.lm2#L113417)
 
   Освободите memory, выделенную `comp`.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathFreeCompExpr`](../../docs/core_catalog/bindings/document.lm2#L113417):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathFreeCompExpr(comp := input_comp)
+  document\xpath\libxml2\xmlXPathFreeCompExpr(input_comp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2349,14 +2349,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9ca042a9f564b60e).
 
-- [`document\xpath\xmlXPathFreeContext`](../../docs/core_catalog/bindings/document.lm2#L113423)
+- [`document\xpath\xmlXPathFreeContext`](../../docs/core_catalog/bindings/document.lm2#L113427)
 
   Освободите xmlXPathContext
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathFreeContext`](../../docs/core_catalog/bindings/document.lm2#L113427):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathFreeContext(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathFreeContext(input_ctxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2365,9 +2365,9 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d93add72941a46ab).
 
-- [`document\xpath\xmlXPathInit`](../../docs/core_catalog/bindings/document.lm2#L113106)
+- [`document\xpath\xmlXPathInit`](../../docs/core_catalog/bindings/document.lm2#L113110)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathInit`](../../docs/core_catalog/bindings/document.lm2#L113110):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathInit()
@@ -2379,16 +2379,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0e43873c1d780808).
 
-- [`document\xpath\xmlXPathIntersection`](../../docs/core_catalog/bindings/document.lm2#L113259)
+- [`document\xpath\xmlXPathIntersection`](../../docs/core_catalog/bindings/document.lm2#L113263)
 
   Реализует function EXSLT — Устанавливает пересечение(): набор узлов: набор узлов:пересечение (набор узлов, набор узлов)
 
   **Результат:** набор узлов, включающий узлы, которые входят в оба набора узлов, переданных в качестве argument
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathIntersection`](../../docs/core_catalog/bindings/document.lm2#L113263):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathIntersection(nodes1 := input_nodes1; nodes2 := input_nodes2)
+  document\xpath\libxml2\xmlXPathIntersection(input_nodes1 input_nodes2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2397,16 +2397,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e2fb9f199c992a2c).
 
-- [`document\xpath\xmlXPathIsInf`](../../docs/core_catalog/bindings/document.lm2#L112115)
+- [`document\xpath\xmlXPathIsInf`](../../docs/core_catalog/bindings/document.lm2#L112119)
 
   Проверяет, является ли double бесконечностью.
 
   **Результат:** 1, если значение +бесконечное, -1, если -бесконечное, 0 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathIsInf`](../../docs/core_catalog/bindings/document.lm2#L112119):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathIsInf(val := input_val)
+  document\xpath\libxml2\xmlXPathIsInf(input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2415,16 +2415,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_650358de62fd89d5).
 
-- [`document\xpath\xmlXPathIsNaN`](../../docs/core_catalog/bindings/document.lm2#L112122)
+- [`document\xpath\xmlXPathIsNaN`](../../docs/core_catalog/bindings/document.lm2#L112126)
 
   Проверяет, является ли double NaN.
 
   **Результат:** 1, если значение равно NaN, 0 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathIsNaN`](../../docs/core_catalog/bindings/document.lm2#L112126):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathIsNaN(val := input_val)
+  document\xpath\libxml2\xmlXPathIsNaN(input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2433,16 +2433,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1e13cd6aad20c374).
 
-- [`document\xpath\xmlXPathLeading`](../../docs/core_catalog/bindings/document.lm2#L113269)
+- [`document\xpath\xmlXPathLeading`](../../docs/core_catalog/bindings/document.lm2#L113273)
 
   Реализует function EXSLT - Sets Leading(): node-set set:leading (node-set, node-set) `nodes1` и `nodes2` сортируются по порядку документов, затем вызывается exslSetsLeadingSorted.
 
   **Результат:** узлы в `nodes1`, которые предшествуют первому узлу в `nodes2` в порядке документа, `nodes1`, если `nodes2` равен NULL, или пустой, или пустой набор узлов, если `nodes1` не содержит `nodes2`
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathLeading`](../../docs/core_catalog/bindings/document.lm2#L113273):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathLeading(nodes1 := input_nodes1; nodes2 := input_nodes2)
+  document\xpath\libxml2\xmlXPathLeading(input_nodes1 input_nodes2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2451,16 +2451,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_29a54e3673adfec0).
 
-- [`document\xpath\xmlXPathLeadingSorted`](../../docs/core_catalog/bindings/document.lm2#L113278)
+- [`document\xpath\xmlXPathLeadingSorted`](../../docs/core_catalog/bindings/document.lm2#L113282)
 
   Реализует function EXSLT - Sets Leading(): набор узлов set:leading (набор узлов, набор узлов)
 
   **Результат:** узлы в `nodes1`, которые предшествуют первому узлу в `nodes2` в порядке документа, `nodes1`, если `nodes2` равен NULL, или пустой, или пустой набор узлов, если `nodes1` не содержит `nodes2`
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathLeadingSorted`](../../docs/core_catalog/bindings/document.lm2#L113282):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathLeadingSorted(nodes1 := input_nodes1; nodes2 := input_nodes2)
+  document\xpath\libxml2\xmlXPathLeadingSorted(input_nodes1 input_nodes2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2469,14 +2469,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_815755c60c10519c).
 
-- [`document\xpath\xmlXPathModValues`](../../docs/core_catalog/bindings/document.lm2#L113661)
+- [`document\xpath\xmlXPathModValues`](../../docs/core_catalog/bindings/document.lm2#L113665)
 
   Реализуйте операцию модификации для object XPath: `arg1` / `arg2` Числовые operator преобразуют свои операнды в числа, как если бы они вызывали function номера.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathModValues`](../../docs/core_catalog/bindings/document.lm2#L113665):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathModValues(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathModValues(input_ctxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2485,14 +2485,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_68d8053e4fd5bed2).
 
-- [`document\xpath\xmlXPathMultValues`](../../docs/core_catalog/bindings/document.lm2#L113668)
+- [`document\xpath\xmlXPathMultValues`](../../docs/core_catalog/bindings/document.lm2#L113672)
 
   Реализуйте операцию умножения для object XPath: числовые operator преобразуют свои операнды в числа, как если бы они вызывали function числа.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathMultValues`](../../docs/core_catalog/bindings/document.lm2#L113672):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathMultValues(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathMultValues(input_ctxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2501,16 +2501,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6defbb6bce188531).
 
-- [`document\xpath\xmlXPathNotEqualValues`](../../docs/core_catalog/bindings/document.lm2#L113568)
+- [`document\xpath\xmlXPathNotEqualValues`](../../docs/core_catalog/bindings/document.lm2#L113572)
 
   Реализуйте операцию равенства для содержимого object XPath: `arg1` == `arg2`.
 
   **Результат:** 0 или 1 в зависимости от результатов теста.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathNotEqualValues`](../../docs/core_catalog/bindings/document.lm2#L113572):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNotEqualValues(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathNotEqualValues(input_ctxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2519,16 +2519,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8dc1073419b8f99c).
 
-- [`document\xpath\xmlXPathNsLookup`](../../docs/core_catalog/bindings/document.lm2#L112571)
+- [`document\xpath\xmlXPathNsLookup`](../../docs/core_catalog/bindings/document.lm2#L112575)
 
   Найдите в array объявлений namespace context заданное имя namespace, связанное с данным префиксом.
 
   **Результат:** значение или NULL, если не найдено
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathNsLookup`](../../docs/core_catalog/bindings/document.lm2#L112575):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNsLookup(ctxt := input_ctxt; prefix := input_prefix)
+  document\xpath\libxml2\xmlXPathNsLookup(input_ctxt input_prefix)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2537,16 +2537,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f102ce203be0b41a).
 
-- [`document\xpath\xmlXPathOrderDocElems`](../../docs/core_catalog/bindings/document.lm2#L113142)
+- [`document\xpath\xmlXPathOrderDocElems`](../../docs/core_catalog/bindings/document.lm2#L113146)
 
   function оценки.
 
   **Результат:** количество элементов, найденных в документе, или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathOrderDocElems`](../../docs/core_catalog/bindings/document.lm2#L113146):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathOrderDocElems(doc := input_doc)
+  document\xpath\libxml2\xmlXPathOrderDocElems(input_doc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2555,16 +2555,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_64a73dd20392b66f).
 
-- [`document\xpath\xmlXPathRegisterNs`](../../docs/core_catalog/bindings/document.lm2#L112462)
+- [`document\xpath\xmlXPathRegisterNs`](../../docs/core_catalog/bindings/document.lm2#L112466)
 
   Расширение context.
 
   **Результат:** 0 в случае успеха, -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathRegisterNs`](../../docs/core_catalog/bindings/document.lm2#L112466):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisterNs(ctxt := input_ctxt; prefix := input_prefix; ns_uri := input_ns_uri)
+  document\xpath\libxml2\xmlXPathRegisterNs(input_ctxt input_prefix input_ns_uri)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2573,16 +2573,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d7fc1fa7caf3eddc).
 
-- [`document\xpath\xmlXPathRegisterVariable`](../../docs/core_catalog/bindings/document.lm2#L112512)
+- [`document\xpath\xmlXPathRegisterVariable`](../../docs/core_catalog/bindings/document.lm2#L112516)
 
   Зарегистрируйте новое значение переменной. Если `value` равен NULL, регистрация переменной отменяется.
 
   **Результат:** 0 в случае успеха, -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathRegisterVariable`](../../docs/core_catalog/bindings/document.lm2#L112516):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisterVariable(ctxt := input_ctxt; name := input_name; value := input_value)
+  document\xpath\libxml2\xmlXPathRegisterVariable(input_ctxt input_name input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2591,14 +2591,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0e48b195741ab30d).
 
-- [`document\xpath\xmlXPathRegisterVariableLookup`](../../docs/core_catalog/bindings/document.lm2#L112627)
+- [`document\xpath\xmlXPathRegisterVariableLookup`](../../docs/core_catalog/bindings/document.lm2#L112631)
 
   Переадресация поиска переменных.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathRegisterVariableLookup`](../../docs/core_catalog/bindings/document.lm2#L112631):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisterVariableLookup(ctxt := input_ctxt; f := input_f; data := input_data)
+  document\xpath\libxml2\xmlXPathRegisterVariableLookup(input_ctxt input_f input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2607,16 +2607,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d209e18a4ff2d866).
 
-- [`document\xpath\xmlXPathRegisterVariableNS`](../../docs/core_catalog/bindings/document.lm2#L112496)
+- [`document\xpath\xmlXPathRegisterVariableNS`](../../docs/core_catalog/bindings/document.lm2#L112500)
 
   Зарегистрируйте новое значение переменной. Если `value` равен NULL, регистрация переменной отменяется.
 
   **Результат:** 0 в случае успеха, -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathRegisterVariableNS`](../../docs/core_catalog/bindings/document.lm2#L112500):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisterVariableNS(ctxt := input_ctxt; name := input_name; ns_uri := input_ns_uri; value := input_value)
+  document\xpath\libxml2\xmlXPathRegisterVariableNS(input_ctxt input_name input_ns_uri input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2625,14 +2625,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_efa0efbdce6428ac).
 
-- [`document\xpath\xmlXPathRegisteredNsCleanup`](../../docs/core_catalog/bindings/document.lm2#L113440)
+- [`document\xpath\xmlXPathRegisteredNsCleanup`](../../docs/core_catalog/bindings/document.lm2#L113444)
 
   Очистка данных context XPath, связанных с зарегистрированными переменными.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathRegisteredNsCleanup`](../../docs/core_catalog/bindings/document.lm2#L113444):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisteredNsCleanup(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathRegisteredNsCleanup(input_ctxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2641,14 +2641,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0ddd0d2ca819af21).
 
-- [`document\xpath\xmlXPathRegisteredVariablesCleanup`](../../docs/core_catalog/bindings/document.lm2#L113446)
+- [`document\xpath\xmlXPathRegisteredVariablesCleanup`](../../docs/core_catalog/bindings/document.lm2#L113450)
 
   Очистка данных context XPath, связанных с зарегистрированными переменными.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathRegisteredVariablesCleanup`](../../docs/core_catalog/bindings/document.lm2#L113450):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisteredVariablesCleanup(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathRegisteredVariablesCleanup(input_ctxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2657,14 +2657,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4d74acf28d9180dd).
 
-- [`document\xpath\xmlXPathSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L112599)
+- [`document\xpath\xmlXPathSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L112603)
 
   Зарегистрируйте callback, которая будет вызываться при ошибках и предупреждениях. Если обработчик — NULL, обработчик ошибок будет деактивирован.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L112603):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathSetErrorHandler(ctxt := input_ctxt; handler := input_handler; context := input_context)
+  document\xpath\libxml2\xmlXPathSetErrorHandler(input_ctxt input_handler input_context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2673,14 +2673,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_96c765bb57883456).
 
-- [`document\xpath\xmlXPathSubValues`](../../docs/core_catalog/bindings/document.lm2#L113681)
+- [`document\xpath\xmlXPathSubValues`](../../docs/core_catalog/bindings/document.lm2#L113685)
 
   Реализуйте операцию вычитания для object XPath: числовые operator преобразуют свои операнды в числа, как если бы они вызывали function чисел.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathSubValues`](../../docs/core_catalog/bindings/document.lm2#L113685):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathSubValues(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathSubValues(input_ctxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2689,16 +2689,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_838bd8628e29306d).
 
-- [`document\xpath\xmlXPathTrailing`](../../docs/core_catalog/bindings/document.lm2#L113288)
+- [`document\xpath\xmlXPathTrailing`](../../docs/core_catalog/bindings/document.lm2#L113292)
 
   Реализует function EXSLT - Sets Trailing(): node-set set:trailing (node-set, node-set) `nodes1` и `nodes2` сортируются по порядку документов, затем вызывается #xmlXPathTrailingSorted.
 
   **Результат:** узлы в `nodes1`, которые следуют за первым узлом в `nodes2` в порядке документа, `nodes1`, если `nodes2` равен NULL, или пустой, или пустой набор узлов, если `nodes1` не содержит `nodes2`
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathTrailing`](../../docs/core_catalog/bindings/document.lm2#L113292):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathTrailing(nodes1 := input_nodes1; nodes2 := input_nodes2)
+  document\xpath\libxml2\xmlXPathTrailing(input_nodes1 input_nodes2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2707,16 +2707,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6f8da4bbd83f6f52).
 
-- [`document\xpath\xmlXPathTrailingSorted`](../../docs/core_catalog/bindings/document.lm2#L113297)
+- [`document\xpath\xmlXPathTrailingSorted`](../../docs/core_catalog/bindings/document.lm2#L113301)
 
   Реализует function EXSLT - Sets Trailing(): набор узлов set:trailing (набор узлов, набор узлов)
 
   **Результат:** узлы в `nodes1`, которые следуют за первым узлом в `nodes2` в порядке документа, `nodes1`, если `nodes2` равен NULL, или пустой, или пустой набор узлов, если `nodes1` не содержит `nodes2`
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathTrailingSorted`](../../docs/core_catalog/bindings/document.lm2#L113301):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathTrailingSorted(nodes1 := input_nodes1; nodes2 := input_nodes2)
+  document\xpath\libxml2\xmlXPathTrailingSorted(input_nodes1 input_nodes2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2725,14 +2725,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_68884cd86137e08f).
 
-- [`document\xpath\xmlXPathValueFlipSign`](../../docs/core_catalog/bindings/document.lm2#L113688)
+- [`document\xpath\xmlXPathValueFlipSign`](../../docs/core_catalog/bindings/document.lm2#L113692)
 
   Реализуйте унарную операцию - для object XPath. Числовые operator преобразуют свои операнды в числа, как если бы они вызывали function числа.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathValueFlipSign`](../../docs/core_catalog/bindings/document.lm2#L113692):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathValueFlipSign(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathValueFlipSign(input_ctxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2741,16 +2741,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2f589ce2097a734f).
 
-- [`document\xpath\xmlXPathValuePush`](../../docs/core_catalog/bindings/document.lm2#L113097)
+- [`document\xpath\xmlXPathValuePush`](../../docs/core_catalog/bindings/document.lm2#L113101)
 
   Помещает новый object XPath поверх stack значений. Если значение равно NULL, в context анализатора записывается ошибка memory.
 
   **Результат:** количество элементов в stack значений или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathValuePush`](../../docs/core_catalog/bindings/document.lm2#L113101):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathValuePush(ctxt := input_ctxt; value := input_value)
+  document\xpath\libxml2\xmlXPathValuePush(input_ctxt input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2759,16 +2759,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0142487b05107d3c).
 
-- [`document\xpath\xmlXPathVariableLookup`](../../docs/core_catalog/bindings/document.lm2#L112557)
+- [`document\xpath\xmlXPathVariableLookup`](../../docs/core_catalog/bindings/document.lm2#L112561)
 
   Найдите в array переменных context заданное значение переменной.
 
   **Результат:** копия значения или NULL, если не найдено
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathVariableLookup`](../../docs/core_catalog/bindings/document.lm2#L112561):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathVariableLookup(ctxt := input_ctxt; name := input_name)
+  document\xpath\libxml2\xmlXPathVariableLookup(input_ctxt input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2777,16 +2777,16 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d861b445713c5c93).
 
-- [`document\xpath\xmlXPathVariableLookupNS`](../../docs/core_catalog/bindings/document.lm2#L112447)
+- [`document\xpath\xmlXPathVariableLookupNS`](../../docs/core_catalog/bindings/document.lm2#L112451)
 
   Найдите в array переменных context заданное значение переменной.
 
   **Результат:** копия значения или NULL, если не найдена
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPathVariableLookupNS`](../../docs/core_catalog/bindings/document.lm2#L112451):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathVariableLookupNS(ctxt := input_ctxt; name := input_name; ns_uri := input_ns_uri)
+  document\xpath\libxml2\xmlXPathVariableLookupNS(input_ctxt input_name input_ns_uri)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2795,14 +2795,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_001a0653d1d3ad11).
 
-- [`document\xpath\xmlXPatherror`](../../docs/core_catalog/bindings/document.lm2#L112679)
+- [`document\xpath\xmlXPatherror`](../../docs/core_catalog/bindings/document.lm2#L112683)
 
   Отчет об ошибках.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPatherror`](../../docs/core_catalog/bindings/document.lm2#L112683):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPatherror(ctxt := input_ctxt; file := input_file; line := input_line; no := input_no)
+  document\xpath\libxml2\xmlXPatherror(input_ctxt input_file input_line input_no)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

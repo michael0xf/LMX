@@ -4,14 +4,16 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_9b483bfca972ec7c"></a>
 ## `fast_obj_destroy`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mesh` | `fastObjMesh *` | Параметр исходного C-объявления. |
+| `mesh` | `@c.fastObjMesh` | — |
 
 ```c
 void fast_obj_destroy ( fastObjMesh * mesh )
@@ -19,10 +21,10 @@ void fast_obj_destroy ( fastObjMesh * mesh )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`fast_obj_destroy`](../image.lm2#L66012):**
 
 ```lm2
-image\scene\fast_obj\fast_obj_destroy(mesh := input_mesh)
+image\scene\fast_obj\fast_obj_destroy(input_mesh)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -37,9 +39,9 @@ image\scene\fast_obj\fast_obj_destroy(mesh := input_mesh)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `const char *` | Параметр исходного C-объявления. |
+| `path` | `c.lmx_documents_fast_obj_readonly_char_e97410b82a` | — |
 
 ```c
 fastObjMesh * fast_obj_read ( const char * path )
@@ -47,10 +49,10 @@ fastObjMesh * fast_obj_read ( const char * path )
 
 **Native result:** `fastObjMesh *`.
 
-**Форма вызова:**
+**Форма вызова [`fast_obj_read`](../image.lm2#L65989):**
 
 ```lm2
-image\scene\fast_obj\fast_obj_read(path := input_path)
+image\scene\fast_obj\fast_obj_read(input_path)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -65,11 +67,11 @@ image\scene\fast_obj\fast_obj_read(path := input_path)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `const char *` | Параметр исходного C-объявления. |
-| `callbacks` | `const fastObjCallbacks *` | Параметр исходного C-объявления. |
-| `user_data` | `void *` | Параметр исходного C-объявления. |
+| `path` | `c.lmx_documents_fast_obj_readonly_char_e97410b82a` | — |
+| `callbacks` | `c.lmx_documents_fast_obj_readonly_fastObjCallbacks_8af222888f` | — |
+| `user_data` | `@` | — |
 
 ```c
 fastObjMesh * fast_obj_read_with_callbacks ( const char * path , const fastObjCallbacks * callbacks , void * user_data )
@@ -77,10 +79,10 @@ fastObjMesh * fast_obj_read_with_callbacks ( const char * path , const fastObjCa
 
 **Native result:** `fastObjMesh *`.
 
-**Форма вызова:**
+**Форма вызова [`fast_obj_read_with_callbacks`](../image.lm2#L66003):**
 
 ```lm2
-image\scene\fast_obj\fast_obj_read_with_callbacks(path := input_path; callbacks := input_callbacks; user_data := input_user_data)
+image\scene\fast_obj\fast_obj_read_with_callbacks(input_path input_callbacks input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

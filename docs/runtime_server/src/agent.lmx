@@ -21,7 +21,7 @@ LmxServerAgentJob:
         if: job\stopped != 0
             return
         if: job\remaining <= 0
-            job\Stop\finish(kind := "budget"; payload := job\exchange)
+            job\Stop\finish(kind := "budget", payload := job\exchange)
             return
         job\remaining -= 1
         @LmxServerModelPort: provider job\model
@@ -48,10 +48,10 @@ LmxServerAgentJob:
         accept:
             @: job parent(node)
             if: job\stopped != 0
-                job\Events\emit(kind := "late-model-answer"; payload := answer)
+                job\Events\emit(kind := "late-model-answer", payload := answer)
                 return
             if: answer\complete != 1
-                job\Stop\finish(kind := "incomplete-model-answer"; payload := answer)
+                job\Stop\finish(kind := "incomplete-model-answer", payload := answer)
                 return
             job\activeModelAnswer := answer
             @LmxServerService: service job\service
@@ -78,49 +78,49 @@ LmxServerAgentJob:
         accept:
             @: job parent(node)
             if: job\stopped != 0
-                job\Events\emit(kind := "late-runtime-receipt"; payload := receipt)
+                job\Events\emit(kind := "late-runtime-receipt", payload := receipt)
                 return
             if: receipt\ok != 1
-                job\Stop\finish(kind := "runtime-outcome"; payload := receipt)
+                job\Stop\finish(kind := "runtime-outcome", payload := receipt)
                 return
-            if: satisfies(receipt\payload; LmxServerDecision) = 0
-                job\Stop\finish(kind := "invalid-decision"; payload := receipt)
+            if: satisfies(receipt\payload LmxServerDecision) = 0
+                job\Stop\finish(kind := "invalid-decision", payload := receipt)
                 return
             @LmxServerDecision: decision receipt\payload
             if: decision\finished = 1
-                job\Stop\finish(kind := "finished"; payload := receipt)
+                job\Stop\finish(kind := "finished", payload := receipt)
                 return
             if: decision\finished != 0
-                job\Stop\finish(kind := "invalid-decision"; payload := receipt)
+                job\Stop\finish(kind := "invalid-decision", payload := receipt)
                 return
-            job\exchange := LmxServerExchangeMake\make(kind := "observation"; payload := receipt; previous := job\exchange)
-            job\Events\emit(kind := "observation"; payload := receipt)
+            job\exchange := LmxServerExchangeMake\make(kind := "observation", payload := receipt, previous := job\exchange)
+            job\Events\emit(kind := "observation", payload := receipt)
             job\dispatch()
     ---
     ModelDelivery:
         undelivered:
             @: job parent(node)
-            job\Stop\finish(kind := "model-undelivered"; payload := job\exchange)
+            job\Stop\finish(kind := "model-undelivered", payload := job\exchange)
         unanswered:
             @: job parent(node)
-            job\Stop\finish(kind := "model-unanswered"; payload := job\exchange)
+            job\Stop\finish(kind := "model-unanswered", payload := job\exchange)
     ---
     CommandDelivery:
         undelivered:
             @: job parent(node)
-            job\Stop\finish(kind := "command-undelivered"; payload := job\activeModelAnswer)
+            job\Stop\finish(kind := "command-undelivered", payload := job\activeModelAnswer)
         unanswered:
             @: job parent(node)
-            job\Stop\finish(kind := "command-unanswered"; payload := job\activeModelAnswer)
+            job\Stop\finish(kind := "command-unanswered", payload := job\activeModelAnswer)
     ---
     PortFailure:
         @: cause
         model:
             @: job parent(node)
-            job\Stop\finish(kind := "model-failure"; payload := cause)
+            job\Stop\finish(kind := "model-failure", payload := cause)
         command:
             @: job parent(node)
-            job\Stop\finish(kind := "command-failure"; payload := cause)
+            job\Stop\finish(kind := "command-failure", payload := cause)
     ---
     Stop:
         []char: kind
@@ -128,18 +128,18 @@ LmxServerAgentJob:
         finish:
             @: job parent(node)
             if: job\stopped != 0
-                job\Events\emit(kind := "late-outcome"; payload := payload)
+                job\Events\emit(kind := "late-outcome", payload := payload)
                 return
             job\stopped := 1
-            job\Events\emit(kind := kind; payload := payload)
+            job\Events\emit(kind := kind, payload := payload)
     ---
     Events:
         []char: kind
         @: payload
         emit:
             @: job parent(node)
-            @: event (merge(@LmxServerEvent; ()))
-            sys\resize(event\kind; length(kind))
+            @: event (merge(@LmxServerEvent, ()))
+            sys\resize(event\kind, length(kind))
             event\kind := kind
             event\payload := payload
             job\lastEvent := event
@@ -159,7 +159,7 @@ LmxServerAgentJob:
         @: reason
         cancel:
             @: job parent(node)
-            job\Stop\finish(kind := "agent-stopped"; payload := reason)
+            job\Stop\finish(kind := "agent-stopped", payload := reason)
     ---
     Observation:
         return: @LmxServerEvent
@@ -179,14 +179,14 @@ LmxServerAgent:
     int: timeoutMs
     return: @LmxServerAgentJob
     ask:
-        @: job (merge(@LmxServerAgentJob; ()))
+        @: job (merge(@LmxServerAgentJob, ()))
         job\service := service
         job\model := model
         job\sink := sink
         job\remaining := roundLimit
         job\timeoutMs := timeoutMs
         @: emptyHistory ()
-        job\exchange := LmxServerExchangeMake\make(kind := "question"; payload := question; previous := emptyHistory)
-        job\Events\emit(kind := "started"; payload := job\exchange)
+        job\exchange := LmxServerExchangeMake\make(kind := "question", payload := question, previous := emptyHistory)
+        job\Events\emit(kind := "started", payload := job\exchange)
         job\dispatch()
         return: job

@@ -27,7 +27,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_getinfo_err_curl_certinfo`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_71867c21a4060fd2)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_easy_getinfo_err_curl_certinfo`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L384)
 
@@ -35,7 +35,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_getinfo_err_curl_off_t`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_46f10466f2814998)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_easy_getinfo_err_curl_off_t`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L389)
 
@@ -43,7 +43,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_getinfo_err_curl_slist`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_5bd8bd198bc578b7)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_easy_getinfo_err_curl_slist`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L379)
 
@@ -51,7 +51,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_getinfo_err_curl_socket`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_041bb469d3981de5)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_easy_getinfo_err_curl_socket`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L387)
 
@@ -59,7 +59,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_getinfo_err_curl_tlssessioninfo`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_1c543750085015d0)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_easy_getinfo_err_curl_tlssessioninfo`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L381)
 
@@ -67,7 +67,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_getinfo_err_double`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_24ad6ec9182dd704)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_easy_getinfo_err_double`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L377)
 
@@ -75,7 +75,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_getinfo_err_long`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_cf6f10ba3fefb776)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_easy_getinfo_err_long`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L375)
 
@@ -83,7 +83,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_getinfo_err_string`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_7b203014f78d8912)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_easy_getinfo_err_string`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L373)
 
@@ -97,7 +97,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_setopt_err_CURLSH`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_02e8c04c6270368e)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_easy_setopt_err_CURLSH`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:371](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L371)
 
@@ -105,7 +105,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_setopt_err_FILE`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_a73dcead24380559)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_easy_setopt_err_FILE`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L359)
 
@@ -113,7 +113,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_setopt_err_cb_data`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_39d6a2a49c67622e)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_easy_setopt_err_cb_data`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L327)
 
@@ -121,7 +121,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_setopt_err_chunk_bgn_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_2586e6260bf390c4)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_easy_setopt_err_chunk_bgn_cb`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L330)
 
@@ -129,7 +129,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_setopt_err_chunk_end_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_62f13ac2eff6708f)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_easy_setopt_err_chunk_end_cb`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L332)
 
@@ -137,7 +137,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_setopt_err_close_socket_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_e42afc6b152f409e)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_easy_setopt_err_close_socket_cb`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L334)
 
@@ -145,7 +145,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_setopt_err_conv_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_92b588d04ba30ab4)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_easy_setopt_err_conv_cb`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L323)
 
@@ -153,7 +153,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_setopt_err_curl`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_4abbf7a853f41760)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_easy_setopt_err_curl`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L357)
 
@@ -161,7 +161,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_setopt_err_curl_httpost`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_ad73eb4bd142e7b3)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_easy_setopt_err_curl_httpost`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L363)
 
@@ -169,7 +169,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_setopt_err_curl_mimepost`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_7c8e58db67765ab8)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_easy_setopt_err_curl_mimepost`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L366)
 
@@ -177,7 +177,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_setopt_err_curl_off_t`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_cb22c5eb1211a1a3)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_easy_setopt_err_curl_off_t`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L296)
 
@@ -185,7 +185,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_setopt_err_curl_slist`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_cd8c5be376c57fe5)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_easy_setopt_err_curl_slist`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L369)
 
@@ -193,7 +193,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_setopt_err_curlu`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_1faa1ea1b41eda07)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_easy_setopt_err_curlu`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L355)
 
@@ -201,7 +201,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_setopt_err_debug_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_dddcfdf81bdd6edd)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_easy_setopt_err_debug_cb`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L319)
 
@@ -209,7 +209,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_setopt_err_error_buffer`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_2c770dc064774799)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_easy_setopt_err_error_buffer`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L352)
 
@@ -217,7 +217,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_setopt_err_fnmatch_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_d1a8d3c433beab28)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_easy_setopt_err_fnmatch_cb`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L336)
 
@@ -225,7 +225,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_setopt_err_hstsread_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_e183e38a563c16a1)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_easy_setopt_err_hstsread_cb`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L338)
 
@@ -233,7 +233,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_setopt_err_hstswrite_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_42f6fb76f9a66ed1)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_easy_setopt_err_hstswrite_cb`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L340)
 
@@ -241,7 +241,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_setopt_err_interleave_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_b62388d25c4691ec)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_easy_setopt_err_interleave_cb`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L346)
 
@@ -249,7 +249,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_setopt_err_ioctl_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_eb3aaa15c7b77d2b)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_easy_setopt_err_ioctl_cb`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L308)
 
@@ -257,7 +257,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_setopt_err_long`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_4917216838ac4ff3)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_easy_setopt_err_long`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L294)
 
@@ -265,7 +265,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_setopt_err_opensocket_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_b9f3ab5aa48bb728)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_easy_setopt_err_opensocket_cb`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L312)
 
@@ -273,7 +273,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_setopt_err_postfields`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_df65aac35b6dd71d)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_easy_setopt_err_postfields`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L361)
 
@@ -281,7 +281,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_setopt_err_prereq_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_851ec29a8dbf6da2)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_easy_setopt_err_prereq_cb`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L348)
 
@@ -289,7 +289,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_setopt_err_progress_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_f8c099c40fe319ba)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_easy_setopt_err_progress_cb`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L315)
 
@@ -297,7 +297,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_setopt_err_read_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_a84a3d416eff9faa)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_easy_setopt_err_read_cb`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L306)
 
@@ -305,7 +305,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_setopt_err_resolver_start_callback`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_bb21757badaa54e4)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_easy_setopt_err_resolver_start_callback`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L303)
 
@@ -313,7 +313,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_setopt_err_seek_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_f66d72a3126c2e4c)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_easy_setopt_err_seek_cb`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L325)
 
@@ -321,7 +321,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_setopt_err_sockopt_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_fff172a9e68896d7)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_easy_setopt_err_sockopt_cb`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L310)
 
@@ -329,7 +329,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_setopt_err_ssh_hostkey_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_1655242d77493420)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_easy_setopt_err_ssh_hostkey_cb`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L344)
 
@@ -337,7 +337,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_setopt_err_ssh_key_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_cba389d5d1d9133d)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_easy_setopt_err_ssh_key_cb`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L342)
 
@@ -345,7 +345,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_setopt_err_ssl_ctx_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_20bddeea57719574)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_easy_setopt_err_ssl_ctx_cb`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L321)
 
@@ -353,7 +353,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_setopt_err_string`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_979a7bf098201461)
 
-  **Call form:** result: C type needs a resolved declaration
+  **Call form `Wcurl_easy_setopt_err_string`:** result: C type needs a resolved declaration
 
   Source: [typecheck-gcc.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L298)
 
@@ -361,7 +361,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_setopt_err_trailer_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_fc270ae18b6eaf82)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_easy_setopt_err_trailer_cb`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L350)
 
@@ -369,7 +369,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_setopt_err_write_callback`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_f3bffa7b9a42dd97)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_easy_setopt_err_write_callback`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L301)
 
@@ -377,7 +377,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_easy_setopt_err_xferinfo_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_7dc95a54224e822a)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_easy_setopt_err_xferinfo_cb`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L317)
 
@@ -385,7 +385,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_multi_setopt_err_cb_data`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_6d10a95f27f1aaf7)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_multi_setopt_err_cb_data`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L281)
 
@@ -393,7 +393,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_multi_setopt_err_charpp`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_64fb6b4273df88e3)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_multi_setopt_err_charpp`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L283)
 
@@ -401,7 +401,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_multi_setopt_err_curl_off_t`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_190857a67dbf4492)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_multi_setopt_err_curl_off_t`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L279)
 
@@ -409,7 +409,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_multi_setopt_err_long`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_0df37b342782d84a)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_multi_setopt_err_long`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L277)
 
@@ -417,7 +417,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_multi_setopt_err_notifycb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_ff9b392e35f0d885)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_multi_setopt_err_notifycb`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L287)
 
@@ -425,7 +425,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_multi_setopt_err_pushcb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_c0d61211967ca896)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_multi_setopt_err_pushcb`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L285)
 
@@ -433,7 +433,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_multi_setopt_err_socketcb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_ee648cfb5e74f23a)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_multi_setopt_err_socketcb`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L289)
 
@@ -441,7 +441,7 @@ These helper functions take no arguments. The libcurl header uses them to report
 
 - [`net\Wcurl_multi_setopt_err_timercb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_43d9c9c1dd3b5942)
 
-  **Call form:** result: unbalanced C declarator
+  **Call form `Wcurl_multi_setopt_err_timercb`:** result: unbalanced C declarator
 
   Source: [typecheck-gcc.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L291)
 
@@ -464,10 +464,10 @@ Supporting functions compare and convert textual values.
 
   **Result:** APR_SUCCESS for success or error code
 
-  **Call shape:**
+  **Call shape [`apr_uri_parse`](../../docs/core_catalog/bindings/net.lm2#L865):**
 
   ```lm2
-  net\apr_util\uri_parse(p := input_p; uri := input_uri; uptr := input_uptr)
+  net\apr_util\uri_parse(input_p input_uri input_uptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -482,10 +482,10 @@ Supporting functions compare and convert textual values.
 
   **Result:** APR_SUCCESS for success or error code
 
-  **Call shape:**
+  **Call shape [`apr_uri_parse_hostinfo`](../../docs/core_catalog/bindings/net.lm2#L849):**
 
   ```lm2
-  net\apr_util\uri_parse_hostinfo(p := input_p; hostinfo := input_hostinfo; uptr := input_uptr)
+  net\apr_util\uri_parse_hostinfo(input_p input_hostinfo input_uptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -500,10 +500,10 @@ Supporting functions compare and convert textual values.
 
   **Result:** The default port for this scheme
 
-  **Call shape:**
+  **Call shape [`apr_uri_port_of_scheme`](../../docs/core_catalog/bindings/net.lm2#L813):**
 
   ```lm2
-  net\apr_util\uri_port_of_scheme(scheme_str := input_scheme_str)
+  net\apr_util\uri_port_of_scheme(input_scheme_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -518,10 +518,10 @@ Supporting functions compare and convert textual values.
 
   **Result:** The uri as a string
 
-  **Call shape:**
+  **Call shape [`apr_uri_unparse`](../../docs/core_catalog/bindings/net.lm2#L833):**
 
   ```lm2
-  net\apr_util\uri_unparse(p := input_p; uptr := input_uptr; flags := input_flags)
+  net\apr_util\uri_unparse(input_p input_uptr input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -534,10 +534,10 @@ Supporting functions compare and convert textual values.
 
   NAME curl_getdate()
 
-  **Call shape:**
+  **Call shape [`curl_getdate`](../../docs/core_catalog/bindings/net.lm2#L1687):**
 
   ```lm2
-  net\curl\curl_getdate(p := input_p; unused := input_unused)
+  net\curl\curl_getdate(input_p input_unused)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -550,10 +550,10 @@ Supporting functions compare and convert textual values.
 
   NAME curl_getenv()
 
-  **Call shape:**
+  **Call shape [`curl_getenv`](../../docs/core_catalog/bindings/net.lm2#L1581):**
 
   ```lm2
-  net\curl\curl_getenv(variable := input_variable)
+  net\curl\curl_getenv(input_variable)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -564,7 +564,7 @@ Supporting functions compare and convert textual values.
 
 - [`net\curl_maprintf`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_c617cd188add3188)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `curl_maprintf`:** variadic arguments require a finite typed specialization
 
   Source: [mprintf.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L74)
 
@@ -572,7 +572,7 @@ Supporting functions compare and convert textual values.
 
 - [`net\curl_mfprintf`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_edabcf503cdc9b8e)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `curl_mfprintf`:** variadic arguments require a finite typed specialization
 
   Source: [mprintf.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L58)
 
@@ -580,7 +580,7 @@ Supporting functions compare and convert textual values.
 
 - [`net\curl_mprintf`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_861cfc914dec0395)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `curl_mprintf`:** variadic arguments require a finite typed specialization
 
   Source: [mprintf.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L56)
 
@@ -588,7 +588,7 @@ Supporting functions compare and convert textual values.
 
 - [`net\curl_msnprintf`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_6e51b34b7b5738b3)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `curl_msnprintf`:** variadic arguments require a finite typed specialization
 
   Source: [mprintf.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L62)
 
@@ -596,7 +596,7 @@ Supporting functions compare and convert textual values.
 
 - [`net\curl_msprintf`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_33c81082a283eab3)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `curl_msprintf`:** variadic arguments require a finite typed specialization
 
   Source: [mprintf.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L60)
 
@@ -604,10 +604,10 @@ Supporting functions compare and convert textual values.
 
 - [`net\curl_mvaprintf`](../../docs/core_catalog/bindings/net.lm2#L1710)
 
-  **Call shape:**
+  **Call shape [`curl_mvaprintf`](../../docs/core_catalog/bindings/net.lm2#L1710):**
 
   ```lm2
-  net\curl\curl_mvaprintf(format := input_format; args := input_args)
+  net\curl\curl_mvaprintf(input_format input_args)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -618,10 +618,10 @@ Supporting functions compare and convert textual values.
 
 - [`net\curl_mvfprintf`](../../docs/core_catalog/bindings/net.lm2#L2261)
 
-  **Call shape:**
+  **Call shape [`curl_mvfprintf`](../../docs/core_catalog/bindings/net.lm2#L2261):**
 
   ```lm2
-  net\curl\curl_mvfprintf(fd := input_fd; format := input_format; args := input_args)
+  net\curl\curl_mvfprintf(input_fd input_format input_args)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -632,10 +632,10 @@ Supporting functions compare and convert textual values.
 
 - [`net\curl_mvprintf`](../../docs/core_catalog/bindings/net.lm2#L1699)
 
-  **Call shape:**
+  **Call shape [`curl_mvprintf`](../../docs/core_catalog/bindings/net.lm2#L1699):**
 
   ```lm2
-  net\curl\curl_mvprintf(format := input_format; args := input_args)
+  net\curl\curl_mvprintf(input_format input_args)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -646,10 +646,10 @@ Supporting functions compare and convert textual values.
 
 - [`net\curl_mvsnprintf`](../../docs/core_catalog/bindings/net.lm2#L2411)
 
-  **Call shape:**
+  **Call shape [`curl_mvsnprintf`](../../docs/core_catalog/bindings/net.lm2#L2411):**
 
   ```lm2
-  net\curl\curl_mvsnprintf(buffer := input_buffer; maxlength := input_maxlength; format := input_format; args := input_args)
+  net\curl\curl_mvsnprintf(input_buffer input_maxlength input_format input_args)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -660,10 +660,10 @@ Supporting functions compare and convert textual values.
 
 - [`net\curl_mvsprintf`](../../docs/core_catalog/bindings/net.lm2#L2395)
 
-  **Call shape:**
+  **Call shape [`curl_mvsprintf`](../../docs/core_catalog/bindings/net.lm2#L2395):**
 
   ```lm2
-  net\curl\curl_mvsprintf(buffer := input_buffer; format := input_format; args := input_args)
+  net\curl\curl_mvsprintf(input_buffer input_format input_args)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -676,10 +676,10 @@ Supporting functions compare and convert textual values.
 
   curl_strequal() and curl_strnequal() are subject for removal in a future release
 
-  **Call shape:**
+  **Call shape [`curl_strequal`](../../docs/core_catalog/bindings/net.lm2#L1571):**
 
   ```lm2
-  net\curl\curl_strequal(s1 := input_s1; s2 := input_s2)
+  net\curl\curl_strequal(input_s1 input_s2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -692,10 +692,10 @@ Supporting functions compare and convert textual values.
 
   --- public function ---
 
-  **Call shape:**
+  **Call shape [`curl_strnequal`](../../docs/core_catalog/bindings/net.lm2#L1674):**
 
   ```lm2
-  net\curl\curl_strnequal(s1 := input_s1; s2 := input_s2; n := input_n)
+  net\curl\curl_strnequal(input_s1 input_s2 input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -706,10 +706,10 @@ Supporting functions compare and convert textual values.
 
 - [`net\fread`](../../docs/core_catalog/bindings/net.lm2#L1821)
 
-  **Call shape:**
+  **Call shape [`fread`](../../docs/core_catalog/bindings/net.lm2#L1821):**
 
   ```lm2
-  net\curl\fread(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  net\curl\fread(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -740,16 +740,24 @@ Supporting functions compare and convert textual values.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный SSH/SFTP-сервер, учётная запись и SSH-agent с поддерживаемым libssh2 ключом.
 
+  **Call shape [`fwrite`](../../docs/core_catalog/bindings/net.lm2#L1746):**
+
+  ```lm2
+  net\curl\fwrite(input_arg1 input_arg2 input_arg3 input_arg4)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [stdcheaders.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/stdcheaders.h#L30) · [sftpget.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/sftpget.c#L62)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_91398fd9669fc0ef).
 
 - [`net\strcasecmp`](../../docs/core_catalog/bindings/net.lm2#L1540)
 
-  **Call shape:**
+  **Call shape [`strcasecmp`](../../docs/core_catalog/bindings/net.lm2#L1540):**
 
   ```lm2
-  net\curl\strcasecmp(arg1 := input_arg1; arg2 := input_arg2)
+  net\curl\strcasecmp(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -760,10 +768,10 @@ Supporting functions compare and convert textual values.
 
 - [`net\strncasecmp`](../../docs/core_catalog/bindings/net.lm2#L1660)
 
-  **Call shape:**
+  **Call shape [`strncasecmp`](../../docs/core_catalog/bindings/net.lm2#L1660):**
 
   ```lm2
-  net\curl\strncasecmp(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  net\curl\strncasecmp(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -786,7 +794,7 @@ Examples:
         c.lmx_base_curl_readonly_char_2eaabb6ce7: s2
         return: int
         run:
-            return: net\curl_strequal(s1 := s1; s2 := s2)
+            return: net\curl_strequal(s1 s2)
 ```
 
 Native inputs of this example:
@@ -838,6 +846,14 @@ Create an easy object, set options, perform the transfer and query its result.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Свой HTTP endpoint для POST: postit.example.com в исходнике является заполнителем.
 
+  **Call shape [`curl_easy_cleanup`](../../docs/core_catalog/bindings/net.lm2#L2522):**
+
+  ```lm2
+  net\curl\curl_easy_cleanup(input_curl)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [easy.c:879](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L879) · [easy.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L44)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_225046a52fbf3ea1).
@@ -846,10 +862,10 @@ Create an easy object, set options, perform the transfer and query its result.
 
   NAME curl_easy_duphandle()
 
-  **Call shape:**
+  **Call shape [`curl_easy_duphandle`](../../docs/core_catalog/bindings/net.lm2#L2487):**
 
   ```lm2
-  net\curl\curl_easy_duphandle(curl := input_curl)
+  net\curl\curl_easy_duphandle(input_curl)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -862,7 +878,7 @@ Create an easy object, set options, perform the transfer and query its result.
 
   NAME curl_easy_getinfo()
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `curl_easy_getinfo`:** variadic arguments require a finite typed specialization
 
   **Upstream usage excerpt:**
 
@@ -912,16 +928,24 @@ Create an easy object, set options, perform the transfer and query its result.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Свой HTTP endpoint для POST: postit.example.com в исходнике является заполнителем.
 
+  **Call shape [`curl_easy_init`](../../docs/core_catalog/bindings/net.lm2#L2422):**
+
+  ```lm2
+  net\curl\curl_easy_init()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
   Source: [easy.c:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L364) · [easy.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L41)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_bb3a1e7def17c747).
 
 - [`net\curl_easy_option_by_id`](../../docs/core_catalog/bindings/net.lm2#L1505)
 
-  **Call shape:**
+  **Call shape [`curl_easy_option_by_id`](../../docs/core_catalog/bindings/net.lm2#L1505):**
 
   ```lm2
-  net\curl\curl_easy_option_by_id(id := input_id)
+  net\curl\curl_easy_option_by_id(input_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -932,10 +956,10 @@ Create an easy object, set options, perform the transfer and query its result.
 
 - [`net\curl_easy_option_by_name`](../../docs/core_catalog/bindings/net.lm2#L1559)
 
-  **Call shape:**
+  **Call shape [`curl_easy_option_by_name`](../../docs/core_catalog/bindings/net.lm2#L1559):**
 
   ```lm2
-  net\curl\curl_easy_option_by_name(name := input_name)
+  net\curl\curl_easy_option_by_name(input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -948,10 +972,10 @@ Create an easy object, set options, perform the transfer and query its result.
 
   Iterates over available options
 
-  **Call shape:**
+  **Call shape [`curl_easy_option_next`](../../docs/core_catalog/bindings/net.lm2#L1592):**
 
   ```lm2
-  net\curl\curl_easy_option_next(prev := input_prev)
+  net\curl\curl_easy_option_next(input_prev)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -964,10 +988,10 @@ Create an easy object, set options, perform the transfer and query its result.
 
   NAME curl_easy_pause()
 
-  **Call shape:**
+  **Call shape [`curl_easy_pause`](../../docs/core_catalog/bindings/net.lm2#L2164):**
 
   ```lm2
-  net\curl\curl_easy_pause(curl := input_curl; action := input_action)
+  net\curl\curl_easy_pause(input_curl input_action)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -980,10 +1004,10 @@ Create an easy object, set options, perform the transfer and query its result.
 
   NAME curl_easy_recv()
 
-  **Call shape:**
+  **Call shape [`curl_easy_recv`](../../docs/core_catalog/bindings/net.lm2#L2181):**
 
   ```lm2
-  net\curl\curl_easy_recv(curl := input_curl; buffer := input_buffer; buflen := input_buflen; n := input_n)
+  net\curl\curl_easy_recv(input_curl input_buffer input_buflen input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -996,10 +1020,10 @@ Create an easy object, set options, perform the transfer and query its result.
 
   NAME curl_easy_reset()
 
-  **Call shape:**
+  **Call shape [`curl_easy_reset`](../../docs/core_catalog/bindings/net.lm2#L2528):**
 
   ```lm2
-  net\curl\curl_easy_reset(curl := input_curl)
+  net\curl\curl_easy_reset(input_curl)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1012,10 +1036,10 @@ Create an easy object, set options, perform the transfer and query its result.
 
   NAME curl_easy_send()
 
-  **Call shape:**
+  **Call shape [`curl_easy_send`](../../docs/core_catalog/bindings/net.lm2#L2151):**
 
   ```lm2
-  net\curl\curl_easy_send(curl := input_curl; buffer := input_buffer; buflen := input_buflen; n := input_n)
+  net\curl\curl_easy_send(input_curl input_buffer input_buflen input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1026,7 +1050,7 @@ Create an easy object, set options, perform the transfer and query its result.
 
 - [`net\curl_easy_setopt`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_0aa67a0801ca23dc)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `curl_easy_setopt`:** variadic arguments require a finite typed specialization
 
   **Upstream usage excerpt:**
 
@@ -1056,10 +1080,10 @@ Create an easy object, set options, perform the transfer and query its result.
 
   NAME curl_easy_ssls_export()
 
-  **Call shape:**
+  **Call shape [`curl_easy_ssls_export`](../../docs/core_catalog/bindings/net.lm2#L2215):**
 
   ```lm2
-  net\curl\curl_easy_ssls_export(curl := input_curl; export_fn := input_export_fn; userptr := input_userptr)
+  net\curl\curl_easy_ssls_export(input_curl input_export_fn input_userptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1072,10 +1096,10 @@ Create an easy object, set options, perform the transfer and query its result.
 
   NAME curl_easy_ssls_import()
 
-  **Call shape:**
+  **Call shape [`curl_easy_ssls_import`](../../docs/core_catalog/bindings/net.lm2#L2060):**
 
   ```lm2
-  net\curl\curl_easy_ssls_import(curl := input_curl; session_key := input_session_key; shmac := input_shmac; shmac_len := input_shmac_len; sdata := input_sdata; sdata_len := input_sdata_len)
+  net\curl\curl_easy_ssls_import(input_curl input_session_key input_shmac input_shmac_len input_sdata input_sdata_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1108,6 +1132,14 @@ Create an easy object, set options, perform the transfer and query its result.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Свой HTTP endpoint для POST: postit.example.com в исходнике является заполнителем.
 
+  **Call shape [`curl_easy_strerror`](../../docs/core_catalog/bindings/net.lm2#L1495):**
+
+  ```lm2
+  net\curl\curl_easy_strerror(input_error)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [curl.h:3251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3251) · [curl.h:3260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3260)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_2f7fae68b63fb233).
@@ -1116,10 +1148,10 @@ Create an easy object, set options, perform the transfer and query its result.
 
   NAME curl_easy_upkeep()
 
-  **Call shape:**
+  **Call shape [`curl_easy_upkeep`](../../docs/core_catalog/bindings/net.lm2#L2503):**
 
   ```lm2
-  net\curl\curl_easy_upkeep(curl := input_curl)
+  net\curl\curl_easy_upkeep(input_curl)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1143,10 +1175,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   NAME curl_easy_escape()
 
-  **Call shape:**
+  **Call shape [`curl_easy_escape`](../../docs/core_catalog/bindings/net.lm2#L2075):**
 
   ```lm2
-  net\curl\curl_easy_escape(curl := input_curl; string := input_string; length := input_length)
+  net\curl\curl_easy_escape(input_curl input_string input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1179,6 +1211,14 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
 
+  **Call shape [`curl_easy_header`](../../docs/core_catalog/bindings/net.lm2#L2113):**
+
+  ```lm2
+  net\curl\curl_easy_header(input_curl input_name input_nameindex input_origin input_request input_hout)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [headers.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/headers.c#L55) · [header.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/header.h#L58)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_d0c2ec1b38c6544e).
@@ -1207,6 +1247,14 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
 
+  **Call shape [`curl_easy_nextheader`](../../docs/core_catalog/bindings/net.lm2#L2247):**
+
+  ```lm2
+  net\curl\curl_easy_nextheader(input_curl input_origin input_request input_prev)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [headers.c:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/headers.c#L217) · [header.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/header.h#L65)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_2a234657cd441322).
@@ -1215,10 +1263,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   NAME curl_easy_unescape()
 
-  **Call shape:**
+  **Call shape [`curl_easy_unescape`](../../docs/core_catalog/bindings/net.lm2#L2092):**
 
   ```lm2
-  net\curl\curl_easy_unescape(curl := input_curl; string := input_string; inlength := input_inlength; outlength := input_outlength)
+  net\curl\curl_easy_unescape(input_curl input_string input_inlength input_outlength)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1231,10 +1279,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   the previous version:
 
-  **Call shape:**
+  **Call shape [`curl_escape`](../../docs/core_catalog/bindings/net.lm2#L1723):**
 
   ```lm2
-  net\curl\curl_escape(string := input_string; length := input_length)
+  net\curl\curl_escape(input_string input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1247,10 +1295,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   push header access function. Only to be used from within the push callback
 
-  **Call shape:**
+  **Call shape [`curl_pushheader_byname`](../../docs/core_catalog/bindings/net.lm2#L1759):**
 
   ```lm2
-  net\curl\curl_pushheader_byname(h := input_h; name := input_name)
+  net\curl\curl_pushheader_byname(input_h input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1261,10 +1309,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
 - [`net\curl_pushheader_bynum`](../../docs/core_catalog/bindings/net.lm2#L1771)
 
-  **Call shape:**
+  **Call shape [`curl_pushheader_bynum`](../../docs/core_catalog/bindings/net.lm2#L1771):**
 
   ```lm2
-  net\curl\curl_pushheader_bynum(h := input_h; num := input_num)
+  net\curl\curl_pushheader_bynum(input_h input_num)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1297,6 +1345,14 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Локальный HTTP-сервер либо заменённый адрес localhost.
 
+  **Call shape [`curl_slist_append`](../../docs/core_catalog/bindings/net.lm2#L1784):**
+
+  ```lm2
+  net\curl\curl_slist_append(input_list input_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [slist.c:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/slist.c#L78) · [curl.h:2870](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2870)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_77ed6ee7f7815598).
@@ -1322,6 +1378,14 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Локальный HTTP-сервер либо заменённый адрес localhost.
 
+  **Call shape [`curl_slist_free_all`](../../docs/core_catalog/bindings/net.lm2#L1602):**
+
+  ```lm2
+  net\curl\curl_slist_free_all(input_list)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [slist.c:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/slist.c#L123) · [curl.h:2881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2881)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_92dbb5fb8e17cde2).
@@ -1330,10 +1394,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   the previous version
 
-  **Call shape:**
+  **Call shape [`curl_unescape`](../../docs/core_catalog/bindings/net.lm2#L1730):**
 
   ```lm2
-  net\curl\curl_unescape(string := input_string; length := input_length)
+  net\curl\curl_unescape(input_string input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1366,6 +1430,14 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
 
+  **Call shape [`curl_url`](../../docs/core_catalog/bindings/net.lm2#L2449):**
+
+  ```lm2
+  net\curl\curl_url()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
   Source: [urlapi.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L110) · [urlapi.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L114)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_c6d8a63c6aafabe5).
@@ -1391,6 +1463,14 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
 
+  **Call shape [`curl_url_cleanup`](../../docs/core_catalog/bindings/net.lm2#L2589):**
+
+  ```lm2
+  net\curl\curl_url_cleanup(input_u)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [urlapi.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L116) · [urlapi.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L121)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_4c6a748e9b425ef1).
@@ -1399,10 +1479,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   curl_url_dup() duplicates a CURLU handle and returns a new copy. The new handle must also be freed with curl_url_cleanup().
 
-  **Call shape:**
+  **Call shape [`curl_url_dup`](../../docs/core_catalog/bindings/net.lm2#L1528):**
 
   ```lm2
-  net\curl\curl_url_dup(in := input_in)
+  net\curl\curl_url_dup(input_in)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1415,10 +1495,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   curl_url_get() extracts a specific part of the URL from a CURLU handle. Returns error code. The returned pointer MUST be freed with curl_free() afterwards.
 
-  **Call shape:**
+  **Call shape [`curl_url_get`](../../docs/core_catalog/bindings/net.lm2#L1646):**
 
   ```lm2
-  net\curl\curl_url_get(u := input_u; what := input_what; part := input_part; flags := input_flags)
+  net\curl\curl_url_get(input_u input_what input_part input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1451,6 +1531,14 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
 
+  **Call shape [`curl_url_set`](../../docs/core_catalog/bindings/net.lm2#L2039):**
+
+  ```lm2
+  net\curl\curl_url_set(input_u input_what input_part input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [urlapi.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L137) · [urlapi.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L142)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_f5e5d0ca05df4fe6).
@@ -1479,6 +1567,14 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
 
+  **Call shape [`curl_url_strerror`](../../docs/core_catalog/bindings/net.lm2#L1484):**
+
+  ```lm2
+  net\curl\curl_url_strerror(input_error)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [urlapi.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L145) · [urlapi.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L150)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_f8fddac1b197a527).
@@ -1489,10 +1585,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   **Result:** non-zero on failure, zero on success.
 
-  **Call shape:**
+  **Call shape [`pbuf_add_header`](../../docs/core_catalog/bindings/net.lm2#L19096):**
 
   ```lm2
-  net\lwip\pbuf_add_header(p := input_p; header_size_increment := input_header_size_increment)
+  net\lwip\pbuf_add_header(input_p input_header_size_increment)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1505,10 +1601,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Same as `pbuf_add_header` but does not check if 'header_size > 0' is allowed. This is used internally only, to allow PBUF_REF for RX.
 
-  **Call shape:**
+  **Call shape [`pbuf_add_header_force`](../../docs/core_catalog/bindings/net.lm2#L19104):**
 
   ```lm2
-  net\lwip\pbuf_add_header_force(p := input_p; header_size_increment := input_header_size_increment)
+  net\lwip\pbuf_add_header_force(input_p input_header_size_increment)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1523,10 +1619,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   **Result:** the new head pbuf
 
-  **Call shape:**
+  **Call shape [`pbuf_free_header`](../../docs/core_catalog/bindings/net.lm2#L18874):**
 
   ```lm2
-  net\lwip\pbuf_free_header(q := input_q; size := input_size)
+  net\lwip\pbuf_free_header(input_q input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1541,10 +1637,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   **Result:** non-zero on failure, zero on success.
 
-  **Call shape:**
+  **Call shape [`pbuf_header`](../../docs/core_catalog/bindings/net.lm2#L18839):**
 
   ```lm2
-  net\lwip\pbuf_header(p := input_p; header_size := input_header_size)
+  net\lwip\pbuf_header(input_p input_header_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1557,10 +1653,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Same as pbuf_header but does not check if 'header_size > 0' is allowed. This is used internally only, to allow PBUF_REF for RX.
 
-  **Call shape:**
+  **Call shape [`pbuf_header_force`](../../docs/core_catalog/bindings/net.lm2#L18847):**
 
   ```lm2
-  net\lwip\pbuf_header_force(p := input_p; header_size := input_header_size)
+  net\lwip\pbuf_header_force(input_p input_header_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1575,10 +1671,10 @@ URL parsing and encoding are separate from constructing and reading request head
 
   **Result:** non-zero on failure, zero on success.
 
-  **Call shape:**
+  **Call shape [`pbuf_remove_header`](../../docs/core_catalog/bindings/net.lm2#L19118):**
 
   ```lm2
-  net\lwip\pbuf_remove_header(p := input_p; header_size := input_header_size)
+  net\lwip\pbuf_remove_header(input_p input_header_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1622,13 +1718,21 @@ Multipart parts specify data, field names and associated request-body headers.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Свой HTTP endpoint для POST: postit.example.com в исходнике является заполнителем.
 
+  **Call shape [`curl_easy_perform`](../../docs/core_catalog/bindings/net.lm2#L2497):**
+
+  ```lm2
+  net\curl\curl_easy_perform(input_curl)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [easy.c:845](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L845) · [easy.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L43)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_e6f36bbff10761af).
 
 - [`net\curl_formadd`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_d7429ac70a754f82)
 
-  **Call form:** variadic arguments require a finite typed specialization; the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Call form `curl_formadd`:** variadic arguments require a finite typed specialization; the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
   Source: [curl.h:2662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2662)
 
@@ -1638,7 +1742,7 @@ Multipart parts specify data, field names and associated request-body headers.
 
   curl_formfree() is an external function to free up a whole form post chain
 
-  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Call form `curl_formfree`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
   Source: [formdata.c:667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/formdata.c#L667) · [curl.h:2698](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2698)
 
@@ -1648,7 +1752,7 @@ Multipart parts specify data, field names and associated request-body headers.
 
   curl_formget() Serialize a curl_httppost struct. Returns 0 on success.
 
-  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Call form `curl_formget`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
   Source: [formdata.c:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/formdata.c#L626) · [curl.h:2688](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2688)
 
@@ -1658,10 +1762,10 @@ Multipart parts specify data, field names and associated request-body headers.
 
   NAME curl_mime_addpart()
 
-  **Call shape:**
+  **Call shape [`curl_mime_addpart`](../../docs/core_catalog/bindings/net.lm2#L2600):**
 
   ```lm2
-  net\curl\curl_mime_addpart(mime := input_mime)
+  net\curl\curl_mime_addpart(input_mime)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1674,10 +1778,10 @@ Multipart parts specify data, field names and associated request-body headers.
 
   NAME curl_mime_data()
 
-  **Call shape:**
+  **Call shape [`curl_mime_data`](../../docs/core_catalog/bindings/net.lm2#L2353):**
 
   ```lm2
-  net\curl\curl_mime_data(part := input_part; data := input_data; datasize := input_datasize)
+  net\curl\curl_mime_data(input_part input_data input_datasize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1690,10 +1794,10 @@ Multipart parts specify data, field names and associated request-body headers.
 
   NAME curl_mime_data_cb()
 
-  **Call shape:**
+  **Call shape [`curl_mime_data_cb`](../../docs/core_catalog/bindings/net.lm2#L2282):**
 
   ```lm2
-  net\curl\curl_mime_data_cb(part := input_part; datasize := input_datasize; readfunc := input_readfunc; seekfunc := input_seekfunc; freefunc := input_freefunc; arg := input_arg)
+  net\curl\curl_mime_data_cb(input_part input_datasize input_readfunc input_seekfunc input_freefunc input_arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1706,10 +1810,10 @@ Multipart parts specify data, field names and associated request-body headers.
 
   NAME curl_mime_encoder()
 
-  **Call shape:**
+  **Call shape [`curl_mime_encoder`](../../docs/core_catalog/bindings/net.lm2#L2295):**
 
   ```lm2
-  net\curl\curl_mime_encoder(part := input_part; encoding := input_encoding)
+  net\curl\curl_mime_encoder(input_part input_encoding)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1722,10 +1826,10 @@ Multipart parts specify data, field names and associated request-body headers.
 
   NAME curl_mime_filedata()
 
-  **Call shape:**
+  **Call shape [`curl_mime_filedata`](../../docs/core_catalog/bindings/net.lm2#L2307):**
 
   ```lm2
-  net\curl\curl_mime_filedata(part := input_part; filename := input_filename)
+  net\curl\curl_mime_filedata(input_part input_filename)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1738,10 +1842,10 @@ Multipart parts specify data, field names and associated request-body headers.
 
   NAME curl_mime_filename()
 
-  **Call shape:**
+  **Call shape [`curl_mime_filename`](../../docs/core_catalog/bindings/net.lm2#L2314):**
 
   ```lm2
-  net\curl\curl_mime_filename(part := input_part; filename := input_filename)
+  net\curl\curl_mime_filename(input_part input_filename)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1754,10 +1858,10 @@ Multipart parts specify data, field names and associated request-body headers.
 
   NAME curl_mime_free()
 
-  **Call shape:**
+  **Call shape [`curl_mime_free`](../../docs/core_catalog/bindings/net.lm2#L2609):**
 
   ```lm2
-  net\curl\curl_mime_free(mime := input_mime)
+  net\curl\curl_mime_free(input_mime)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1770,10 +1874,10 @@ Multipart parts specify data, field names and associated request-body headers.
 
   NAME curl_mime_headers()
 
-  **Call shape:**
+  **Call shape [`curl_mime_headers`](../../docs/core_catalog/bindings/net.lm2#L2368):**
 
   ```lm2
-  net\curl\curl_mime_headers(part := input_part; headers := input_headers; take_ownership := input_take_ownership)
+  net\curl\curl_mime_headers(input_part input_headers input_take_ownership)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1786,10 +1890,10 @@ Multipart parts specify data, field names and associated request-body headers.
 
   NAME curl_mime_init()
 
-  **Call shape:**
+  **Call shape [`curl_mime_init`](../../docs/core_catalog/bindings/net.lm2#L2538):**
 
   ```lm2
-  net\curl\curl_mime_init(easy := input_easy)
+  net\curl\curl_mime_init(input_easy)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1802,10 +1906,10 @@ Multipart parts specify data, field names and associated request-body headers.
 
   NAME curl_mime_name()
 
-  **Call shape:**
+  **Call shape [`curl_mime_name`](../../docs/core_catalog/bindings/net.lm2#L2338):**
 
   ```lm2
-  net\curl\curl_mime_name(part := input_part; name := input_name)
+  net\curl\curl_mime_name(input_part input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1818,10 +1922,10 @@ Multipart parts specify data, field names and associated request-body headers.
 
   NAME curl_mime_subparts()
 
-  **Call shape:**
+  **Call shape [`curl_mime_subparts`](../../docs/core_catalog/bindings/net.lm2#L2381):**
 
   ```lm2
-  net\curl\curl_mime_subparts(part := input_part; subparts := input_subparts)
+  net\curl\curl_mime_subparts(input_part input_subparts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1834,10 +1938,10 @@ Multipart parts specify data, field names and associated request-body headers.
 
   NAME curl_mime_type()
 
-  **Call shape:**
+  **Call shape [`curl_mime_type`](../../docs/core_catalog/bindings/net.lm2#L2326):**
 
   ```lm2
-  net\curl\curl_mime_type(part := input_part; mimetype := input_mimetype)
+  net\curl\curl_mime_type(input_part input_mimetype)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1856,10 +1960,10 @@ Completion operations close an exchange or release resources owned by an object.
 
   NAME curl_free()
 
-  **Call shape:**
+  **Call shape [`curl_free`](../../docs/core_catalog/bindings/net.lm2#L2476):**
 
   ```lm2
-  net\curl\curl_free(p := input_p)
+  net\curl\curl_free(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1897,6 +2001,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Свой HTTP endpoint для POST: postit.example.com в исходнике является заполнителем.
 
+  **Call shape [`curl_global_cleanup`](../../docs/core_catalog/bindings/net.lm2#L2466):**
+
+  ```lm2
+  net\curl\curl_global_cleanup()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
   Source: [easy.c:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L286) · [curl.h:2799](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2799)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_393d7668044fb391).
@@ -1925,6 +2037,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Свой HTTP endpoint для POST: postit.example.com в исходнике является заполнителем.
 
+  **Call shape [`curl_global_init`](../../docs/core_catalog/bindings/net.lm2#L1613):**
+
+  ```lm2
+  net\curl\curl_global_init(input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [easy.c:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L229) · [curl.h:2766](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2766)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_0f3b55fc07f96b64).
@@ -1933,10 +2053,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
   NAME curl_global_init_mem()
 
-  **Call shape:**
+  **Call shape [`curl_global_init_mem`](../../docs/core_catalog/bindings/net.lm2#L1805):**
 
   ```lm2
-  net\curl\curl_global_init_mem(flags := input_flags; m := input_m; f := input_f; r := input_r; s := input_s; c := input_c)
+  net\curl\curl_global_init_mem(input_flags input_m input_f input_r input_s input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1949,10 +2069,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
   curl_global_sslset() globally initializes the SSL backend to use.
 
-  **Call shape:**
+  **Call shape [`curl_global_sslset`](../../docs/core_catalog/bindings/net.lm2#L1628):**
 
   ```lm2
-  net\curl\curl_global_sslset(id := input_id; name := input_name; avail := input_avail)
+  net\curl\curl_global_sslset(input_id input_name input_avail)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1965,10 +2085,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
   NAME curl_global_trace()
 
-  **Call shape:**
+  **Call shape [`curl_global_trace`](../../docs/core_catalog/bindings/net.lm2#L1550):**
 
   ```lm2
-  net\curl\curl_global_trace(config := input_config)
+  net\curl\curl_global_trace(input_config)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1981,7 +2101,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   NAME curl_version()
 
-  **Call shape:**
+  **Call shape [`curl_version`](../../docs/core_catalog/bindings/net.lm2#L2458):**
 
   ```lm2
   net\curl\curl_version()
@@ -1997,10 +2117,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
   NAME curl_version_info()
 
-  **Call shape:**
+  **Call shape [`curl_version_info`](../../docs/core_catalog/bindings/net.lm2#L1516):**
 
   ```lm2
-  net\curl\curl_version_info(stamp := input_stamp)
+  net\curl\curl_version_info(input_stamp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2047,6 +2167,14 @@ Multi combines transfers and reports socket, timer and completion work.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
 
+  **Call shape [`curl_multi_add_handle`](../../docs/core_catalog/bindings/net.lm2#L1932):**
+
+  ```lm2
+  net\curl\curl_multi_add_handle(input_m input_curl)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [multi.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L128) · [multi.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L135)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_6221abd410beecac).
@@ -2057,10 +2185,10 @@ Multi combines transfers and reports socket, timer and completion work.
 
   **Result:** CURLM error code.
 
-  **Call shape:**
+  **Call shape [`curl_multi_assign`](../../docs/core_catalog/bindings/net.lm2#L1869):**
 
   ```lm2
-  net\curl\curl_multi_assign(m := input_m; sockfd := input_sockfd; sockp := input_sockp)
+  net\curl\curl_multi_assign(input_m input_sockfd input_sockp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2095,6 +2223,14 @@ Multi combines transfers and reports socket, timer and completion work.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
 
+  **Call shape [`curl_multi_cleanup`](../../docs/core_catalog/bindings/net.lm2#L2550):**
+
+  ```lm2
+  net\curl\curl_multi_cleanup(input_m)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [multi.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L219) · [multi.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L229)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_2b628589caaae459).
@@ -2105,10 +2241,10 @@ Multi combines transfers and reports socket, timer and completion work.
 
   **Result:** CURLMcode type, general multi error code.
 
-  **Call shape:**
+  **Call shape [`curl_multi_fdset`](../../docs/core_catalog/bindings/net.lm2#L1960):**
 
   ```lm2
-  net\curl\curl_multi_fdset(m := input_m; read_fd_set := input_read_fd_set; write_fd_set := input_write_fd_set; exc_fd_set := input_exc_fd_set; max_fd := input_max_fd)
+  net\curl\curl_multi_fdset(input_m input_read_fd_set input_write_fd_set input_exc_fd_set input_max_fd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2123,10 +2259,10 @@ Multi combines transfers and reports socket, timer and completion work.
 
   **Result:** NULL on failure, otherwise a CURL **array pointer
 
-  **Call shape:**
+  **Call shape [`curl_multi_get_handles`](../../docs/core_catalog/bindings/net.lm2#L2568):**
 
   ```lm2
-  net\curl\curl_multi_get_handles(m := input_m)
+  net\curl\curl_multi_get_handles(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2141,10 +2277,10 @@ Multi combines transfers and reports socket, timer and completion work.
 
   **Result:** CULRM_OK or error when value could not be obtained.
 
-  **Call shape:**
+  **Call shape [`curl_multi_get_offt`](../../docs/core_catalog/bindings/net.lm2#L1837):**
 
   ```lm2
-  net\curl\curl_multi_get_offt(m := input_m; info := input_info; pvalue := input_pvalue)
+  net\curl\curl_multi_get_offt(input_m input_info input_pvalue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2162,10 +2298,10 @@ Multi combines transfers and reports socket, timer and completion work.
   queue (after this read) in the integer the second argument points
   to.
 
-  **Call shape:**
+  **Call shape [`curl_multi_info_read`](../../docs/core_catalog/bindings/net.lm2#L1989):**
 
   ```lm2
-  net\curl\curl_multi_info_read(m := input_m; msgs_in_queue := input_msgs_in_queue)
+  net\curl\curl_multi_info_read(input_m input_msgs_in_queue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2200,16 +2336,24 @@ Multi combines transfers and reports socket, timer and completion work.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
 
+  **Call shape [`curl_multi_init`](../../docs/core_catalog/bindings/net.lm2#L2432):**
+
+  ```lm2
+  net\curl\curl_multi_init()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
   Source: [multi.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L119) · [multi.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L126)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_75f95689eb694736).
 
 - [`net\curl_multi_notify_disable`](../../docs/core_catalog/bindings/net.lm2#L2015)
 
-  **Call shape:**
+  **Call shape [`curl_multi_notify_disable`](../../docs/core_catalog/bindings/net.lm2#L2015):**
 
   ```lm2
-  net\curl\curl_multi_notify_disable(m := input_m; notification := input_notification)
+  net\curl\curl_multi_notify_disable(input_m input_notification)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2220,10 +2364,10 @@ Multi combines transfers and reports socket, timer and completion work.
 
 - [`net\curl_multi_notify_enable`](../../docs/core_catalog/bindings/net.lm2#L2021)
 
-  **Call shape:**
+  **Call shape [`curl_multi_notify_enable`](../../docs/core_catalog/bindings/net.lm2#L2021):**
 
   ```lm2
-  net\curl\curl_multi_notify_enable(m := input_m; notification := input_notification)
+  net\curl\curl_multi_notify_enable(input_m input_notification)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2261,6 +2405,14 @@ Multi combines transfers and reports socket, timer and completion work.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
 
+  **Call shape [`curl_multi_perform`](../../docs/core_catalog/bindings/net.lm2#L2003):**
+
+  ```lm2
+  net\curl\curl_multi_perform(input_m input_running_handles)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [multi.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L200) · [multi.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L216)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_eaefb387b512de84).
@@ -2290,6 +2442,14 @@ Multi combines transfers and reports socket, timer and completion work.
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
+
+  **Call shape [`curl_multi_poll`](../../docs/core_catalog/bindings/net.lm2#L1889):**
+
+  ```lm2
+  net\curl\curl_multi_poll(input_m input_extra_fds input_extra_nfds input_timeout_ms input_ret)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [multi.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L177) · [multi.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L185)
 
@@ -2321,6 +2481,14 @@ Multi combines transfers and reports socket, timer and completion work.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
 
+  **Call shape [`curl_multi_remove_handle`](../../docs/core_catalog/bindings/net.lm2#L1940):**
+
+  ```lm2
+  net\curl\curl_multi_remove_handle(input_m input_curl)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [multi.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L138) · [multi.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L145)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_834406933edd29b2).
@@ -2331,7 +2499,7 @@ Multi combines transfers and reports socket, timer and completion work.
 
   **Result:** CURLM error code.
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `curl_multi_setopt`:** variadic arguments require a finite typed specialization
 
   Source: [multi.h:431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L431) · [multi.h:438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L438)
 
@@ -2341,7 +2509,7 @@ Multi combines transfers and reports socket, timer and completion work.
 
   we define curl_multi_socket() in the public multi.h header
 
-  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Call form `curl_multi_socket`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
   Source: [multi.c:3461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/multi.c#L3461) · [multi.h:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L317)
 
@@ -2349,10 +2517,10 @@ Multi combines transfers and reports socket, timer and completion work.
 
 - [`net\curl_multi_socket_action`](../../docs/core_catalog/bindings/net.lm2#L1853)
 
-  **Call shape:**
+  **Call shape [`curl_multi_socket_action`](../../docs/core_catalog/bindings/net.lm2#L1853):**
 
   ```lm2
-  net\curl\curl_multi_socket_action(m := input_m; s := input_s; ev_bitmask := input_ev_bitmask; running_handles := input_running_handles)
+  net\curl\curl_multi_socket_action(input_m input_s input_ev_bitmask input_running_handles)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2363,7 +2531,7 @@ Multi combines transfers and reports socket, timer and completion work.
 
 - [`net\curl_multi_socket_all`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_2f751f4889c267db)
 
-  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Call form `curl_multi_socket_all`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
   Source: [multi.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L325)
 
@@ -2375,10 +2543,10 @@ Multi combines transfers and reports socket, timer and completion work.
 
   **Result:** A pointer to a null-terminated error message.
 
-  **Call shape:**
+  **Call shape [`curl_multi_strerror`](../../docs/core_catalog/bindings/net.lm2#L1461):**
 
   ```lm2
-  net\curl\curl_multi_strerror(error := input_error)
+  net\curl\curl_multi_strerror(input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2393,10 +2561,10 @@ Multi combines transfers and reports socket, timer and completion work.
 
   **Result:** CURLM error code.
 
-  **Call shape:**
+  **Call shape [`curl_multi_timeout`](../../docs/core_catalog/bindings/net.lm2#L1974):**
 
   ```lm2
-  net\curl\curl_multi_timeout(m := input_m; timeout_ms := input_timeout_ms)
+  net\curl\curl_multi_timeout(input_m input_timeout_ms)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2411,10 +2579,10 @@ Multi combines transfers and reports socket, timer and completion work.
 
   **Result:** CURLMcode type, general multi error code.
 
-  **Call shape:**
+  **Call shape [`curl_multi_wait`](../../docs/core_catalog/bindings/net.lm2#L1900):**
 
   ```lm2
-  net\curl\curl_multi_wait(m := input_m; extra_fds := input_extra_fds; extra_nfds := input_extra_nfds; timeout_ms := input_timeout_ms; ret := input_ret)
+  net\curl\curl_multi_wait(input_m input_extra_fds input_extra_nfds input_timeout_ms input_ret)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2429,10 +2597,10 @@ Multi combines transfers and reports socket, timer and completion work.
 
   **Result:** CURLMcode type, general multi error code.
 
-  **Call shape:**
+  **Call shape [`curl_multi_waitfds`](../../docs/core_catalog/bindings/net.lm2#L1918):**
 
   ```lm2
-  net\curl\curl_multi_waitfds(m := input_m; ufds := input_ufds; size := input_size; fd_count := input_fd_count)
+  net\curl\curl_multi_waitfds(input_m input_ufds input_size input_fd_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2447,10 +2615,10 @@ Multi combines transfers and reports socket, timer and completion work.
 
   **Result:** CURLMcode type, general multi error code.
 
-  **Call shape:**
+  **Call shape [`curl_multi_wakeup`](../../docs/core_catalog/bindings/net.lm2#L2557):**
 
   ```lm2
-  net\curl\curl_multi_wakeup(m := input_m)
+  net\curl\curl_multi_wakeup(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2467,10 +2635,10 @@ A share object shares selected data between transfers and specifies locking call
 
 - [`net\curl_share_cleanup`](../../docs/core_catalog/bindings/net.lm2#L2578)
 
-  **Call shape:**
+  **Call shape [`curl_share_cleanup`](../../docs/core_catalog/bindings/net.lm2#L2578):**
 
   ```lm2
-  net\curl\curl_share_cleanup(sh := input_sh)
+  net\curl\curl_share_cleanup(input_sh)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2481,7 +2649,7 @@ A share object shares selected data between transfers and specifies locking call
 
 - [`net\curl_share_init`](../../docs/core_catalog/bindings/net.lm2#L2440)
 
-  **Call shape:**
+  **Call shape [`curl_share_init`](../../docs/core_catalog/bindings/net.lm2#L2440):**
 
   ```lm2
   net\curl\curl_share_init()
@@ -2495,7 +2663,7 @@ A share object shares selected data between transfers and specifies locking call
 
 - [`net\curl_share_setopt`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_81698f100422a8a8)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `curl_share_setopt`:** variadic arguments require a finite typed specialization
 
   Source: [curl.h:3110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3110)
 
@@ -2505,10 +2673,10 @@ A share object shares selected data between transfers and specifies locking call
 
   NAME curl_share_strerror()
 
-  **Call shape:**
+  **Call shape [`curl_share_strerror`](../../docs/core_catalog/bindings/net.lm2#L1472):**
 
   ```lm2
-  net\curl\curl_share_strerror(error := input_error)
+  net\curl\curl_share_strerror(input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2530,10 +2698,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
   bits for the CURLOPT_WS_OPTIONS bitmask:
 
-  **Call shape:**
+  **Call shape [`curl_ws_meta`](../../docs/core_catalog/bindings/net.lm2#L2513):**
 
   ```lm2
-  net\curl\curl_ws_meta(curl := input_curl)
+  net\curl\curl_ws_meta(input_curl)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2546,10 +2714,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
   NAME curl_ws_recv()
 
-  **Call shape:**
+  **Call shape [`curl_ws_recv`](../../docs/core_catalog/bindings/net.lm2#L2200):**
 
   ```lm2
-  net\curl\curl_ws_recv(curl := input_curl; buffer := input_buffer; buflen := input_buflen; recv := input_recv; metap := input_metap)
+  net\curl\curl_ws_recv(input_curl input_buffer input_buflen input_recv input_metap)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2562,10 +2730,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
   NAME curl_ws_send()
 
-  **Call shape:**
+  **Call shape [`curl_ws_send`](../../docs/core_catalog/bindings/net.lm2#L2134):**
 
   ```lm2
-  net\curl\curl_ws_send(curl := input_curl; buffer_arg := input_buffer_arg; buflen := input_buflen; sent := input_sent; fragsize := input_fragsize; flags := input_flags)
+  net\curl\curl_ws_send(input_curl input_buffer_arg input_buflen input_sent input_fragsize input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2578,10 +2746,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
   NAME curl_ws_start_frame()
 
-  **Call shape:**
+  **Call shape [`curl_ws_start_frame`](../../docs/core_catalog/bindings/net.lm2#L2230):**
 
   ```lm2
-  net\curl\curl_ws_start_frame(curl := input_curl; flags := input_flags; frame_len := input_frame_len)
+  net\curl\curl_ws_start_frame(input_curl input_flags input_frame_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

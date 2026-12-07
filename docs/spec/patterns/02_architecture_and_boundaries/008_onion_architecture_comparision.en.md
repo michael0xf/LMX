@@ -34,7 +34,7 @@ Application:
         save(order := order)
         return: order\total()
     demo:
-        return: submit(@Order; @Repository\save)
+        return: submit(@Order, @Repository\save)
 ```
 
 Call Application\demo(). Order does not depend on Repository; save(order:@) retains the reference in the test adapter. November 23 simplification: The retained save callback receives the caller order by its declared same-name input.

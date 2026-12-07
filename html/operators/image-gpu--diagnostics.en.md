@@ -35,10 +35,10 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   Inserts an arbitrary string label into the command buffer callstream.
 
-  **Call shape:**
+  **Call shape [`SDL_InsertGPUDebugLabel`](../../docs/core_catalog/bindings/image.lm2#L41816):**
 
   ```lm2
-  image\gpu\sdl\InsertGPUDebugLabel(command_buffer := input_command_buffer; text := input_text)
+  image\gpu\sdl\InsertGPUDebugLabel(input_command_buffer input_text)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -51,10 +51,10 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   Ends the most-recently pushed debug group.
 
-  **Call shape:**
+  **Call shape [`SDL_PopGPUDebugGroup`](../../docs/core_catalog/bindings/image.lm2#L44544):**
 
   ```lm2
-  image\gpu\sdl\PopGPUDebugGroup(command_buffer := input_command_buffer)
+  image\gpu\sdl\PopGPUDebugGroup(input_command_buffer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -67,10 +67,10 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   Begins a debug group with an arbitrary name.
 
-  **Call shape:**
+  **Call shape [`SDL_PushGPUDebugGroup`](../../docs/core_catalog/bindings/image.lm2#L41805):**
 
   ```lm2
-  image\gpu\sdl\PushGPUDebugGroup(command_buffer := input_command_buffer; name := input_name)
+  image\gpu\sdl\PushGPUDebugGroup(input_command_buffer input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -81,10 +81,10 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
 - [`image\gpu\glAsyncMarkerSGIX`](../../docs/core_catalog/bindings/image.lm2#L6968)
 
-  **Call shape:**
+  **Call shape [`glAsyncMarkerSGIX`](../../docs/core_catalog/bindings/image.lm2#L6968):**
 
   ```lm2
-  image\gpu\sdl\glAsyncMarkerSGIX(marker := input_marker)
+  image\gpu\sdl\glAsyncMarkerSGIX(input_marker)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -95,10 +95,10 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
 - [`image\gpu\glDeleteAsyncMarkersSGIX`](../../docs/core_catalog/bindings/image.lm2#L36728)
 
-  **Call shape:**
+  **Call shape [`glDeleteAsyncMarkersSGIX`](../../docs/core_catalog/bindings/image.lm2#L36728):**
 
   ```lm2
-  image\gpu\sdl\glDeleteAsyncMarkersSGIX(marker := input_marker; range := input_range)
+  image\gpu\sdl\glDeleteAsyncMarkersSGIX(input_marker input_range)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -109,10 +109,10 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
 - [`image\gpu\glGenAsyncMarkersSGIX`](../../docs/core_catalog/bindings/image.lm2#L6245)
 
-  **Call shape:**
+  **Call shape [`glGenAsyncMarkersSGIX`](../../docs/core_catalog/bindings/image.lm2#L6245):**
 
   ```lm2
-  image\gpu\sdl\glGenAsyncMarkersSGIX(range := input_range)
+  image\gpu\sdl\glGenAsyncMarkersSGIX(input_range)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -123,10 +123,10 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
 - [`image\gpu\glGetObjectLabel`](../../docs/core_catalog/bindings/image.lm2#L21755)
 
-  **Call shape:**
+  **Call shape [`glGetObjectLabel`](../../docs/core_catalog/bindings/image.lm2#L21755):**
 
   ```lm2
-  image\gpu\sdl\glGetObjectLabel(identifier := input_identifier; name := input_name; bufSize := input_bufSize; length := input_length; label := input_label)
+  image\gpu\sdl\glGetObjectLabel(input_identifier input_name input_bufSize input_length input_label)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -137,10 +137,10 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
 - [`image\gpu\glGetObjectLabelEXT`](../../docs/core_catalog/bindings/image.lm2#L21772)
 
-  **Call shape:**
+  **Call shape [`glGetObjectLabelEXT`](../../docs/core_catalog/bindings/image.lm2#L21772):**
 
   ```lm2
-  image\gpu\sdl\glGetObjectLabelEXT(type := input_type; object := input_object; bufSize := input_bufSize; length := input_length; label := input_label)
+  image\gpu\sdl\glGetObjectLabelEXT(input_type input_object input_bufSize input_length input_label)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -151,10 +151,10 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
 - [`image\gpu\glGetObjectLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L21738)
 
-  **Call shape:**
+  **Call shape [`glGetObjectLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L21738):**
 
   ```lm2
-  image\gpu\sdl\glGetObjectLabelKHR(identifier := input_identifier; name := input_name; bufSize := input_bufSize; length := input_length; label := input_label)
+  image\gpu\sdl\glGetObjectLabelKHR(input_identifier input_name input_bufSize input_length input_label)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -165,10 +165,10 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
 - [`image\gpu\glGetObjectPtrLabel`](../../docs/core_catalog/bindings/image.lm2#L41546)
 
-  **Call shape:**
+  **Call shape [`glGetObjectPtrLabel`](../../docs/core_catalog/bindings/image.lm2#L41546):**
 
   ```lm2
-  image\gpu\sdl\glGetObjectPtrLabel(ptr := input_ptr; bufSize := input_bufSize; length := input_length; label := input_label)
+  image\gpu\sdl\glGetObjectPtrLabel(input_ptr input_bufSize input_length input_label)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -179,10 +179,10 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
 - [`image\gpu\glGetObjectPtrLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L41561)
 
-  **Call shape:**
+  **Call shape [`glGetObjectPtrLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L41561):**
 
   ```lm2
-  image\gpu\sdl\glGetObjectPtrLabelKHR(ptr := input_ptr; bufSize := input_bufSize; length := input_length; label := input_label)
+  image\gpu\sdl\glGetObjectPtrLabelKHR(input_ptr input_bufSize input_length input_label)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -193,10 +193,10 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
 - [`image\gpu\glInsertEventMarkerEXT`](../../docs/core_catalog/bindings/image.lm2#L26943)
 
-  **Call shape:**
+  **Call shape [`glInsertEventMarkerEXT`](../../docs/core_catalog/bindings/image.lm2#L26943):**
 
   ```lm2
-  image\gpu\sdl\glInsertEventMarkerEXT(length := input_length; marker := input_marker)
+  image\gpu\sdl\glInsertEventMarkerEXT(input_length input_marker)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -207,10 +207,10 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
 - [`image\gpu\glIsAsyncMarkerSGIX`](../../docs/core_catalog/bindings/image.lm2#L6959)
 
-  **Call shape:**
+  **Call shape [`glIsAsyncMarkerSGIX`](../../docs/core_catalog/bindings/image.lm2#L6959):**
 
   ```lm2
-  image\gpu\sdl\glIsAsyncMarkerSGIX(marker := input_marker)
+  image\gpu\sdl\glIsAsyncMarkerSGIX(input_marker)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -221,10 +221,10 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
 - [`image\gpu\glLabelObjectEXT`](../../docs/core_catalog/bindings/image.lm2#L21563)
 
-  **Call shape:**
+  **Call shape [`glLabelObjectEXT`](../../docs/core_catalog/bindings/image.lm2#L21563):**
 
   ```lm2
-  image\gpu\sdl\glLabelObjectEXT(type := input_type; object := input_object; length := input_length; label := input_label)
+  image\gpu\sdl\glLabelObjectEXT(input_type input_object input_length input_label)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -235,10 +235,10 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
 - [`image\gpu\glObjectLabel`](../../docs/core_catalog/bindings/image.lm2#L21503)
 
-  **Call shape:**
+  **Call shape [`glObjectLabel`](../../docs/core_catalog/bindings/image.lm2#L21503):**
 
   ```lm2
-  image\gpu\sdl\glObjectLabel(identifier := input_identifier; name := input_name; length := input_length; label := input_label)
+  image\gpu\sdl\glObjectLabel(input_identifier input_name input_length input_label)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -249,10 +249,10 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
 - [`image\gpu\glObjectLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L21518)
 
-  **Call shape:**
+  **Call shape [`glObjectLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L21518):**
 
   ```lm2
-  image\gpu\sdl\glObjectLabelKHR(identifier := input_identifier; name := input_name; length := input_length; label := input_label)
+  image\gpu\sdl\glObjectLabelKHR(input_identifier input_name input_length input_label)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -263,10 +263,10 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
 - [`image\gpu\glObjectPtrLabel`](../../docs/core_catalog/bindings/image.lm2#L41517)
 
-  **Call shape:**
+  **Call shape [`glObjectPtrLabel`](../../docs/core_catalog/bindings/image.lm2#L41517):**
 
   ```lm2
-  image\gpu\sdl\glObjectPtrLabel(ptr := input_ptr; length := input_length; label := input_label)
+  image\gpu\sdl\glObjectPtrLabel(input_ptr input_length input_label)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -277,10 +277,10 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
 - [`image\gpu\glObjectPtrLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L41530)
 
-  **Call shape:**
+  **Call shape [`glObjectPtrLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L41530):**
 
   ```lm2
-  image\gpu\sdl\glObjectPtrLabelKHR(ptr := input_ptr; length := input_length; label := input_label)
+  image\gpu\sdl\glObjectPtrLabelKHR(input_ptr input_length input_label)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -291,7 +291,7 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
 - [`image\gpu\glPopDebugGroup`](../../docs/core_catalog/bindings/image.lm2#L44258)
 
-  **Call shape:**
+  **Call shape [`glPopDebugGroup`](../../docs/core_catalog/bindings/image.lm2#L44258):**
 
   ```lm2
   image\gpu\sdl\glPopDebugGroup()
@@ -305,7 +305,7 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
 - [`image\gpu\glPopDebugGroupKHR`](../../docs/core_catalog/bindings/image.lm2#L44408)
 
-  **Call shape:**
+  **Call shape [`glPopDebugGroupKHR`](../../docs/core_catalog/bindings/image.lm2#L44408):**
 
   ```lm2
   image\gpu\sdl\glPopDebugGroupKHR()
@@ -319,7 +319,7 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
 - [`image\gpu\glPopGroupMarkerEXT`](../../docs/core_catalog/bindings/image.lm2#L44263)
 
-  **Call shape:**
+  **Call shape [`glPopGroupMarkerEXT`](../../docs/core_catalog/bindings/image.lm2#L44263):**
 
   ```lm2
   image\gpu\sdl\glPopGroupMarkerEXT()
@@ -333,38 +333,38 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
 - [`image\gpu\glPushDebugGroup`](../../docs/core_catalog/bindings/image.lm2#L21533)
 
-  **Call shape:**
+  **Call shape [`glPushDebugGroup`](../../docs/core_catalog/bindings/image.lm2#L21533):**
 
   ```lm2
-  image\gpu\sdl\glPushDebugGroup(source := input_source; id := input_id; length := input_length; message := input_message)
+  image\gpu\sdl\glPushDebugGroup(input_source input_id input_length input_message)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:2806](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2806)
+  Source: [SDL_opengl_glext.h:2806](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2806) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_456cb9e8bb862ee4).
 
 - [`image\gpu\glPushDebugGroupKHR`](../../docs/core_catalog/bindings/image.lm2#L21548)
 
-  **Call shape:**
+  **Call shape [`glPushDebugGroupKHR`](../../docs/core_catalog/bindings/image.lm2#L21548):**
 
   ```lm2
-  image\gpu\sdl\glPushDebugGroupKHR(source := input_source; id := input_id; length := input_length; message := input_message)
+  image\gpu\sdl\glPushDebugGroupKHR(input_source input_id input_length input_message)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengles2_gl2ext.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L128)
+  Source: [SDL_opengles2_gl2ext.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L128) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ea09c3ff0a5776d4).
 
 - [`image\gpu\glPushGroupMarkerEXT`](../../docs/core_catalog/bindings/image.lm2#L26949)
 
-  **Call shape:**
+  **Call shape [`glPushGroupMarkerEXT`](../../docs/core_catalog/bindings/image.lm2#L26949):**
 
   ```lm2
-  image\gpu\sdl\glPushGroupMarkerEXT(length := input_length; marker := input_marker)
+  image\gpu\sdl\glPushGroupMarkerEXT(input_length input_marker)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -375,10 +375,10 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
 - [`image\gpu\glStringMarkerGREMEDY`](../../docs/core_catalog/bindings/image.lm2#L27570)
 
-  **Call shape:**
+  **Call shape [`glStringMarkerGREMEDY`](../../docs/core_catalog/bindings/image.lm2#L27570):**
 
   ```lm2
-  image\gpu\sdl\glStringMarkerGREMEDY(len := input_len; string := input_string)
+  image\gpu\sdl\glStringMarkerGREMEDY(input_len input_string)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -389,7 +389,7 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
 - [`image\gpu\sg_pop_debug_group`](../../docs/core_catalog/bindings/image.lm2#L54613)
 
-  **Call shape:**
+  **Call shape [`sg_pop_debug_group`](../../docs/core_catalog/bindings/image.lm2#L54613):**
 
   ```lm2
   image\gpu\sokol\sg_pop_debug_group()
@@ -403,10 +403,10 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
 - [`image\gpu\sg_push_debug_group`](../../docs/core_catalog/bindings/image.lm2#L50796)
 
-  **Call shape:**
+  **Call shape [`sg_push_debug_group`](../../docs/core_catalog/bindings/image.lm2#L50796):**
 
   ```lm2
-  image\gpu\sokol\sg_push_debug_group(name := input_name)
+  image\gpu\sokol\sg_push_debug_group(input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -435,10 +435,10 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_RenderDebugText`](../../docs/core_catalog/bindings/image.lm2#L43043):**
 
   ```lm2
-  image\gpu\sdl\RenderDebugText(renderer := input_renderer; x := input_x; y := input_y; str := input_str)
+  image\gpu\sdl\RenderDebugText(input_renderer input_x input_y input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -454,7 +454,7 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `SDL_RenderDebugTextFormat`:** variadic arguments require a finite typed specialization
 
   Source: [SDL_render.h:2858](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2858) · [SDL_render.h:2884](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2884)
 
@@ -462,10 +462,10 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
 - [`image\gpu\glDebugMessageCallback`](../../docs/core_catalog/bindings/image.lm2#L11229)
 
-  **Call shape:**
+  **Call shape [`glDebugMessageCallback`](../../docs/core_catalog/bindings/image.lm2#L11229):**
 
   ```lm2
-  image\gpu\sdl\glDebugMessageCallback(callback := input_callback; userParam := input_userParam)
+  image\gpu\sdl\glDebugMessageCallback(input_callback input_userParam)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -476,10 +476,10 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
 - [`image\gpu\glDebugMessageCallbackAMD`](../../docs/core_catalog/bindings/image.lm2#L11193)
 
-  **Call shape:**
+  **Call shape [`glDebugMessageCallbackAMD`](../../docs/core_catalog/bindings/image.lm2#L11193):**
 
   ```lm2
-  image\gpu\sdl\glDebugMessageCallbackAMD(callback := input_callback; userParam := input_userParam)
+  image\gpu\sdl\glDebugMessageCallbackAMD(input_callback input_userParam)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -490,10 +490,10 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
 - [`image\gpu\glDebugMessageCallbackARB`](../../docs/core_catalog/bindings/image.lm2#L11205)
 
-  **Call shape:**
+  **Call shape [`glDebugMessageCallbackARB`](../../docs/core_catalog/bindings/image.lm2#L11205):**
 
   ```lm2
-  image\gpu\sdl\glDebugMessageCallbackARB(callback := input_callback; userParam := input_userParam)
+  image\gpu\sdl\glDebugMessageCallbackARB(input_callback input_userParam)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -504,10 +504,10 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
 - [`image\gpu\glDebugMessageCallbackKHR`](../../docs/core_catalog/bindings/image.lm2#L11217)
 
-  **Call shape:**
+  **Call shape [`glDebugMessageCallbackKHR`](../../docs/core_catalog/bindings/image.lm2#L11217):**
 
   ```lm2
-  image\gpu\sdl\glDebugMessageCallbackKHR(callback := input_callback; userParam := input_userParam)
+  image\gpu\sdl\glDebugMessageCallbackKHR(input_callback input_userParam)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -518,136 +518,136 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
 - [`image\gpu\glDebugMessageControl`](../../docs/core_catalog/bindings/image.lm2#L12177)
 
-  **Call shape:**
+  **Call shape [`glDebugMessageControl`](../../docs/core_catalog/bindings/image.lm2#L12177):**
 
   ```lm2
-  image\gpu\sdl\glDebugMessageControl(source := input_source; type := input_type; severity := input_severity; count := input_count; ids := input_ids; enabled := input_enabled)
+  image\gpu\sdl\glDebugMessageControl(input_source input_type input_severity input_count input_ids input_enabled)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:2802](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2802)
+  Source: [SDL_opengl_glext.h:2802](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2802) · [glDebugMessageControl.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDebugMessageControl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d13d382c10bca226).
 
 - [`image\gpu\glDebugMessageControlARB`](../../docs/core_catalog/bindings/image.lm2#L12187)
 
-  **Call shape:**
+  **Call shape [`glDebugMessageControlARB`](../../docs/core_catalog/bindings/image.lm2#L12187):**
 
   ```lm2
-  image\gpu\sdl\glDebugMessageControlARB(source := input_source; type := input_type; severity := input_severity; count := input_count; ids := input_ids; enabled := input_enabled)
+  image\gpu\sdl\glDebugMessageControlARB(input_source input_type input_severity input_count input_ids input_enabled)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:3368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3368)
+  Source: [SDL_opengl_glext.h:3368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3368) · [glDebugMessageControl.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDebugMessageControl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ecf61f198be926ee).
 
 - [`image\gpu\glDebugMessageControlKHR`](../../docs/core_catalog/bindings/image.lm2#L12158)
 
-  **Call shape:**
+  **Call shape [`glDebugMessageControlKHR`](../../docs/core_catalog/bindings/image.lm2#L12158):**
 
   ```lm2
-  image\gpu\sdl\glDebugMessageControlKHR(source := input_source; type := input_type; severity := input_severity; count := input_count; ids := input_ids; enabled := input_enabled)
+  image\gpu\sdl\glDebugMessageControlKHR(input_source input_type input_severity input_count input_ids input_enabled)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengles2_gl2ext.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L124)
+  Source: [SDL_opengles2_gl2ext.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L124) · [glDebugMessageControl.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDebugMessageControl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0b4cc2741c92c867).
 
 - [`image\gpu\glDebugMessageEnableAMD`](../../docs/core_catalog/bindings/image.lm2#L14319)
 
-  **Call shape:**
+  **Call shape [`glDebugMessageEnableAMD`](../../docs/core_catalog/bindings/image.lm2#L14319):**
 
   ```lm2
-  image\gpu\sdl\glDebugMessageEnableAMD(category := input_category; severity := input_severity; count := input_count; ids := input_ids; enabled := input_enabled)
+  image\gpu\sdl\glDebugMessageEnableAMD(input_category input_severity input_count input_ids input_enabled)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:5717](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5717)
+  Source: [SDL_opengl_glext.h:5717](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5717) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3f2491980211e5a7).
 
 - [`image\gpu\glDebugMessageInsert`](../../docs/core_catalog/bindings/image.lm2#L14528)
 
-  **Call shape:**
+  **Call shape [`glDebugMessageInsert`](../../docs/core_catalog/bindings/image.lm2#L14528):**
 
   ```lm2
-  image\gpu\sdl\glDebugMessageInsert(source := input_source; type := input_type; id := input_id; severity := input_severity; length := input_length; buf := input_buf)
+  image\gpu\sdl\glDebugMessageInsert(input_source input_type input_id input_severity input_length input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:2803](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2803)
+  Source: [SDL_opengl_glext.h:2803](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2803) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_37c4bacbc1125c1e).
 
 - [`image\gpu\glDebugMessageInsertAMD`](../../docs/core_catalog/bindings/image.lm2#L14815)
 
-  **Call shape:**
+  **Call shape [`glDebugMessageInsertAMD`](../../docs/core_catalog/bindings/image.lm2#L14815):**
 
   ```lm2
-  image\gpu\sdl\glDebugMessageInsertAMD(category := input_category; severity := input_severity; id := input_id; length := input_length; buf := input_buf)
+  image\gpu\sdl\glDebugMessageInsertAMD(input_category input_severity input_id input_length input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:5718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5718)
+  Source: [SDL_opengl_glext.h:5718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5718) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d5ce28063105d9e6).
 
 - [`image\gpu\glDebugMessageInsertARB`](../../docs/core_catalog/bindings/image.lm2#L14538)
 
-  **Call shape:**
+  **Call shape [`glDebugMessageInsertARB`](../../docs/core_catalog/bindings/image.lm2#L14538):**
 
   ```lm2
-  image\gpu\sdl\glDebugMessageInsertARB(source := input_source; type := input_type; id := input_id; severity := input_severity; length := input_length; buf := input_buf)
+  image\gpu\sdl\glDebugMessageInsertARB(input_source input_type input_id input_severity input_length input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:3369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3369)
+  Source: [SDL_opengl_glext.h:3369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3369) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5a74c07ece553b95).
 
 - [`image\gpu\glDebugMessageInsertKHR`](../../docs/core_catalog/bindings/image.lm2#L14557)
 
-  **Call shape:**
+  **Call shape [`glDebugMessageInsertKHR`](../../docs/core_catalog/bindings/image.lm2#L14557):**
 
   ```lm2
-  image\gpu\sdl\glDebugMessageInsertKHR(source := input_source; type := input_type; id := input_id; severity := input_severity; length := input_length; buf := input_buf)
+  image\gpu\sdl\glDebugMessageInsertKHR(input_source input_type input_id input_severity input_length input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengles2_gl2ext.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L125)
+  Source: [SDL_opengles2_gl2ext.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L125) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cb3de46ff5aab074).
 
 - [`image\gpu\glGetDebugMessageLog`](../../docs/core_catalog/bindings/image.lm2#L37810)
 
-  **Call shape:**
+  **Call shape [`glGetDebugMessageLog`](../../docs/core_catalog/bindings/image.lm2#L37810):**
 
   ```lm2
-  image\gpu\sdl\glGetDebugMessageLog(count := input_count; bufSize := input_bufSize; sources := input_sources; types := input_types; ids := input_ids; severities := input_severities; lengths := input_lengths; messageLog := input_messageLog)
+  image\gpu\sdl\glGetDebugMessageLog(input_count input_bufSize input_sources input_types input_ids input_severities input_lengths input_messageLog)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:2805](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2805)
+  Source: [SDL_opengl_glext.h:2805](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2805) · [glGetDebugMessageLog.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetDebugMessageLog.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_84a649ea6bd4eebf).
 
 - [`image\gpu\glGetDebugMessageLogAMD`](../../docs/core_catalog/bindings/image.lm2#L37867)
 
-  **Call shape:**
+  **Call shape [`glGetDebugMessageLogAMD`](../../docs/core_catalog/bindings/image.lm2#L37867):**
 
   ```lm2
-  image\gpu\sdl\glGetDebugMessageLogAMD(count := input_count; bufSize := input_bufSize; categories := input_categories; severities := input_severities; ids := input_ids; lengths := input_lengths; message := input_message)
+  image\gpu\sdl\glGetDebugMessageLogAMD(input_count input_bufSize input_categories input_severities input_ids input_lengths input_message)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -658,35 +658,35 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
 - [`image\gpu\glGetDebugMessageLogARB`](../../docs/core_catalog/bindings/image.lm2#L37822)
 
-  **Call shape:**
+  **Call shape [`glGetDebugMessageLogARB`](../../docs/core_catalog/bindings/image.lm2#L37822):**
 
   ```lm2
-  image\gpu\sdl\glGetDebugMessageLogARB(count := input_count; bufSize := input_bufSize; sources := input_sources; types := input_types; ids := input_ids; severities := input_severities; lengths := input_lengths; messageLog := input_messageLog)
+  image\gpu\sdl\glGetDebugMessageLogARB(input_count input_bufSize input_sources input_types input_ids input_severities input_lengths input_messageLog)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:3371](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3371)
+  Source: [SDL_opengl_glext.h:3371](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3371) · [glGetDebugMessageLog.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetDebugMessageLog.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8c1326e68d11e15a).
 
 - [`image\gpu\glGetDebugMessageLogKHR`](../../docs/core_catalog/bindings/image.lm2#L37845)
 
-  **Call shape:**
+  **Call shape [`glGetDebugMessageLogKHR`](../../docs/core_catalog/bindings/image.lm2#L37845):**
 
   ```lm2
-  image\gpu\sdl\glGetDebugMessageLogKHR(count := input_count; bufSize := input_bufSize; sources := input_sources; types := input_types; ids := input_ids; severities := input_severities; lengths := input_lengths; messageLog := input_messageLog)
+  image\gpu\sdl\glGetDebugMessageLogKHR(input_count input_bufSize input_sources input_types input_ids input_severities input_lengths input_messageLog)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengles2_gl2ext.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L127)
+  Source: [SDL_opengles2_gl2ext.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L127) · [glGetDebugMessageLog.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetDebugMessageLog.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e2144c92a8341c85).
 
 - [`image\gpu\glGetError`](../../docs/core_catalog/bindings/image.lm2#L44101)
 
-  **Call shape:**
+  **Call shape [`glGetError`](../../docs/core_catalog/bindings/image.lm2#L44101):**
 
   ```lm2
   image\gpu\sdl\glGetError()
@@ -700,10 +700,10 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
 - [`image\gpu\sgl_context_error`](../../docs/core_catalog/bindings/image.lm2#L52137)
 
-  **Call shape:**
+  **Call shape [`sgl_context_error`](../../docs/core_catalog/bindings/image.lm2#L52137):**
 
   ```lm2
-  image\gpu\sokol\sgl_context_error(ctx := input_ctx)
+  image\gpu\sokol\sgl_context_error(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -714,7 +714,7 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
 - [`image\gpu\sgl_error`](../../docs/core_catalog/bindings/image.lm2#L54368)
 
-  **Call shape:**
+  **Call shape [`sgl_error`](../../docs/core_catalog/bindings/image.lm2#L54368):**
 
   ```lm2
   image\gpu\sokol\sgl_error()
@@ -730,10 +730,10 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   Plug this function into the 'logger.func' struct item when initializing any of the sokol headers. For instance for sokol_audio.h it would look like this:
 
-  **Call shape:**
+  **Call shape [`slog_func`](../../docs/core_catalog/bindings/image.lm2#L52960):**
 
   ```lm2
-  image\gpu\sokol\slog_func(tag := input_tag; log_level := input_log_level; log_item := input_log_item; message := input_message; line_nr := input_line_nr; filename := input_filename; user_data := input_user_data)
+  image\gpu\sokol\slog_func(input_tag input_log_level input_log_item input_message input_line_nr input_filename input_user_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -759,10 +759,10 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   **Result:** the name of the GPU driver with the given **index**.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGPUDriver`](../../docs/core_catalog/bindings/image.lm2#L9324):**
 
   ```lm2
-  image\gpu\sdl\GetGPUDriver(index := input_index)
+  image\gpu\sdl\GetGPUDriver(input_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -777,7 +777,7 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   **Result:** the number of built in GPU drivers.
 
-  **Call shape:**
+  **Call shape [`SDL_GetNumGPUDrivers`](../../docs/core_catalog/bindings/image.lm2#L44423):**
 
   ```lm2
   image\gpu\sdl\GetNumGPUDrivers()
@@ -795,7 +795,7 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   **Result:** the number of built in render drivers.
 
-  **Call shape:**
+  **Call shape [`SDL_GetNumRenderDrivers`](../../docs/core_catalog/bindings/image.lm2#L44430):**
 
   ```lm2
   image\gpu\sdl\GetNumRenderDrivers()
@@ -814,10 +814,10 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
   **Result:** the name of the rendering driver at the requested index, or NULL
   if an invalid index was specified.
 
-  **Call shape:**
+  **Call shape [`SDL_GetRenderDriver`](../../docs/core_catalog/bindings/image.lm2#L9331):**
 
   ```lm2
-  image\gpu\sdl\GetRenderDriver(index := input_index)
+  image\gpu\sdl\GetRenderDriver(input_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -828,10 +828,10 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
 - [`image\gpu\glDisableDriverControlQCOM`](../../docs/core_catalog/bindings/image.lm2#L6568)
 
-  **Call shape:**
+  **Call shape [`glDisableDriverControlQCOM`](../../docs/core_catalog/bindings/image.lm2#L6568):**
 
   ```lm2
-  image\gpu\sdl\glDisableDriverControlQCOM(driverControl := input_driverControl)
+  image\gpu\sdl\glDisableDriverControlQCOM(input_driverControl)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -842,10 +842,10 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
 - [`image\gpu\glEnableDriverControlQCOM`](../../docs/core_catalog/bindings/image.lm2#L6573)
 
-  **Call shape:**
+  **Call shape [`glEnableDriverControlQCOM`](../../docs/core_catalog/bindings/image.lm2#L6573):**
 
   ```lm2
-  image\gpu\sdl\glEnableDriverControlQCOM(driverControl := input_driverControl)
+  image\gpu\sdl\glEnableDriverControlQCOM(input_driverControl)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -856,10 +856,10 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
 - [`image\gpu\glGetDriverControlStringQCOM`](../../docs/core_catalog/bindings/image.lm2#L37883)
 
-  **Call shape:**
+  **Call shape [`glGetDriverControlStringQCOM`](../../docs/core_catalog/bindings/image.lm2#L37883):**
 
   ```lm2
-  image\gpu\sdl\glGetDriverControlStringQCOM(driverControl := input_driverControl; bufSize := input_bufSize; length := input_length; driverControlString := input_driverControlString)
+  image\gpu\sdl\glGetDriverControlStringQCOM(input_driverControl input_bufSize input_length input_driverControlString)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -870,10 +870,10 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
 - [`image\gpu\glGetDriverControlsQCOM`](../../docs/core_catalog/bindings/image.lm2#L41626)
 
-  **Call shape:**
+  **Call shape [`glGetDriverControlsQCOM`](../../docs/core_catalog/bindings/image.lm2#L41626):**
 
   ```lm2
-  image\gpu\sdl\glGetDriverControlsQCOM(num := input_num; size := input_size; driverControls := input_driverControls)
+  image\gpu\sdl\glGetDriverControlsQCOM(input_num input_size input_driverControls)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -884,29 +884,29 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
 - [`image\gpu\glGetString`](../../docs/core_catalog/bindings/image.lm2#L3565)
 
-  **Call shape:**
+  **Call shape [`glGetString`](../../docs/core_catalog/bindings/image.lm2#L3565):**
 
   ```lm2
-  image\gpu\sdl\glGetString(name := input_name)
+  image\gpu\sdl\glGetString(input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl.h:870](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L870)
+  Source: [SDL_opengl.h:870](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L870) · [glGetString.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetString.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5005b01d03aca8f1).
 
 - [`image\gpu\glGetStringi`](../../docs/core_catalog/bindings/image.lm2#L20769)
 
-  **Call shape:**
+  **Call shape [`glGetStringi`](../../docs/core_catalog/bindings/image.lm2#L20769):**
 
   ```lm2
-  image\gpu\sdl\glGetStringi(name := input_name; index := input_index)
+  image\gpu\sdl\glGetStringi(input_name input_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:1559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1559)
+  Source: [SDL_opengl_glext.h:1559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1559) · [glGetString.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetString.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9fab46294236d331).
 
@@ -923,10 +923,10 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   Sets an arbitrary string constant to label a buffer.
 
-  **Call shape:**
+  **Call shape [`SDL_SetGPUBufferName`](../../docs/core_catalog/bindings/image.lm2#L42244):**
 
   ```lm2
-  image\gpu\sdl\SetGPUBufferName(device := input_device; buffer := input_buffer; text := input_text)
+  image\gpu\sdl\SetGPUBufferName(input_device input_buffer input_text)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -944,7 +944,7 @@ No arguments: sg_isvalid reports whether the current Sokol graphics subsystem is
 
 - [`image\gpu\sg_isvalid`](../../docs/core_catalog/bindings/image.lm2#L53967)
 
-  **Call shape:**
+  **Call shape [`sg_isvalid`](../../docs/core_catalog/bindings/image.lm2#L53967):**
 
   ```lm2
   image\gpu\sokol\sg_isvalid()

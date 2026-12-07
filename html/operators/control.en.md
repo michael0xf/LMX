@@ -26,10 +26,10 @@ A PID controller retains state between measurements. Set its gains, sample perio
 
 - [`control\PIDController_Init`](../../docs/core_catalog/bindings/control.lm2#L25)
 
-  **Call shape:**
+  **Call shape [`PIDController_Init`](../../docs/core_catalog/bindings/control.lm2#L25):**
 
   ```lm2
-  control\pid\PIDController_Init(pid := input_pid)
+  control\pid\PIDController_Init(input_pid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -40,10 +40,10 @@ A PID controller retains state between measurements. Set its gains, sample perio
 
 - [`control\PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L16)
 
-  **Call shape:**
+  **Call shape [`PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L16):**
 
   ```lm2
-  control\pid\PIDController_Update(pid := input_pid; setpoint := input_setpoint; measurement := input_measurement)
+  control\pid\PIDController_Update(input_pid input_setpoint input_measurement)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -67,7 +67,7 @@ Examples:
         float: measurement
         return: float
         run:
-            return: control\PIDController_Update(pid := pid; setpoint := setpoint; measurement := measurement)
+            return: control\PIDController_Update(pid setpoint measurement)
 ```
 
 Native inputs of this example:

@@ -36,7 +36,7 @@ count=0 обработан явно: values[-0:] означало бы весь 
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 404 | 677 | 25 |
+| LMX процедурный | 403 | 676 | 25 |
 | LMX функциональный | 202 | 300 | 11 |
 | Julia | <span style="color:#176233"><u>172</u></span> | 209 | 5 |
 
@@ -58,7 +58,7 @@ Example:
         int: n count
         if: n > length(values)
             n := length(values)
-        @: out FxSeqAllocate\make(info\arrayType; n)
+        @: out FxSeqAllocate\make(info\arrayType n)
         int: at length(values) - n
         int: step 1
         if: newestFirst
@@ -72,7 +72,7 @@ Example:
         return: out
 ```
 
-[Полный исходник](source/lmx/procedural/J26.lm3). 404 непробельных символов; 25 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/J26.lm3). 403 непробельных символов; 25 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 

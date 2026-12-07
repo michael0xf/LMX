@@ -169,18 +169,18 @@ FxAdapterExamples:
         FxAdapterJournal\actuals := 0
         # A01/A02: source default, explicit zero, independent later call.
         int: x 50
-        @: same FxPartial\partial(@FxAdapterOwnDefault\value; ())
+        @: same FxPartial\partial(@FxAdapterOwnDefault\value, ())
         sys\assert(FxAdapterOwnDefault\value() = 7)
         sys\assert(same() = 7)
         sys\assert(same(p0 := 0) = 0)
         sys\assert(same() = 7)
         # A05/A06/A07: no entry-wide initialization; no factory/signature effect.
-        @: unused FxPartial\partial(@FxAdapterUnused\skip; ())
+        @: unused FxPartial\partial(@FxAdapterUnused\skip, ())
         @: description RxSignature\signature(unused)
         sys\assert(FxAdapterJournal\defaults = 0)
         sys\assert(unused() = 9)
         sys\assert(FxAdapterJournal\defaults = 0)
-        @: demanded FxPartial\partial(@FxAdapterUnused\use; ())
+        @: demanded FxPartial\partial(@FxAdapterUnused\use, ())
         sys\assert(demanded() = 19)
         sys\assert(FxAdapterJournal\defaults = 1)
         sys\assert(demanded(p0 := 0) = 0)
@@ -188,15 +188,15 @@ FxAdapterExamples:
         sys\assert(demanded() = 19)
         sys\assert(FxAdapterJournal\defaults = 2)
         # A08: one adapter, two current caller contexts.
-        FxAdapterShared\operation := FxPartial\partial(@FxAdapterAutofill\value; ())
+        FxAdapterShared\operation := FxPartial\partial(@FxAdapterAutofill\value, ())
         sys\assert(FxAdapterCallerA\run() = 11)
         sys\assert(FxAdapterCallerB\run() = 22)
         # A09: an unmarked receiver keeps its own default; explicit supply remains valid.
-        @: lexicalInput FxPartial\partial(@FxAdapterLexical\value; ())
+        @: lexicalInput FxPartial\partial(@FxAdapterLexical\value, ())
         sys\assert(lexicalInput() = 7)
         sys\assert(lexicalInput(p0 := 0) = 0)
         # A11: dependent default reads captured source x, not caller x=50.
-        @: dependent FxPartial\partial(@FxAdapterDependent\value; (5))
+        @: dependent FxPartial\partial(@FxAdapterDependent\value, (5))
         sys\assert(dependent() = 6)
         sys\assert(dependent(p0 := 10) = 10)
         # A16: cache hit prepares written actual effects but not omitted default.
@@ -210,37 +210,37 @@ FxAdapterExamples:
         sys\assert(FxAdapterJournal\actuals = 1)
         sys\assert(FxAdapterJournal\defaults = 0)
         # A17: precondition reads first; untouched target default remains asleep.
-        @: guarded FxGuard\guard(@FxAdapterGuarded\value; @FxAdapterPrecondition\accepts)
+        @: guarded FxGuard\guard(@FxAdapterGuarded\value, @FxAdapterPrecondition\accepts)
         sys\assert(guarded() = 1)
         sys\assert(FxAdapterJournal\defaults = 0)
         # A18: passive enter/return events distinguish deferred second input.
-        @: traced FxTrace\trace(@FxAdapterGuarded\value; @FxAdapterPassiveSink\receive)
+        @: traced FxTrace\trace(@FxAdapterGuarded\value, @FxAdapterPassiveSink\receive)
         sys\assert(traced() = 1)
         sys\assert(FxAdapterJournal\events = 2)
         sys\assert(FxAdapterJournal\defaults = 0)
         # A19: absent actuals with different autofill values are different keys.
-        FxAdapterShared\operation := FxMemo\memo(@FxAdapterAutofill\value; @FxAdapterEqualKeys\same)
+        FxAdapterShared\operation := FxMemo\memo(@FxAdapterAutofill\value, @FxAdapterEqualKeys\same)
         before := FxAdapterJournal\bodies
         sys\assert(FxAdapterCallerA\run() = 11)
         sys\assert(FxAdapterCallerB\run() = 22)
         sys\assert(FxAdapterCallerA\run() = 11)
         sys\assert(FxAdapterJournal\bodies = before + 2)
         # B01/B02/B04/B09: real exact signature, two possible actual next stages.
-        @: flattened FxUncurry\uncurry(@FxAdapterExactChain\next; FxAdapterFlatSignature; ())
+        @: flattened FxUncurry\uncurry(@FxAdapterExactChain\next, FxAdapterFlatSignature, ())
         sys\assert(FxAdapterJournal\stages = 0)
-        sys\assert(flattened(0; "a") = 2.5)
+        sys\assert(flattened(0 "a") = 2.5)
         sys\assert(FxAdapterJournal\stages = 2)
-        sys\assert(flattened(1; "b") = 3.5)
+        sys\assert(flattened(1 "b") = 3.5)
         sys\assert(FxAdapterJournal\stages = 4)
         # Omitted positions stay omitted for each reached candidate.
         sys\assert(flattened() = 2.5)
         sys\assert(FxAdapterJournal\stages = 6)
         # B05 N=0, then B06 N=1 with a final callable that is not auto-called.
-        @: nullary FxUncurry\uncurry(@FxAdapterFinal\value; FxAdapterFinalSignature; ())
+        @: nullary FxUncurry\uncurry(@FxAdapterFinal\value, FxAdapterFinalSignature, ())
         sys\assert(FxAdapterJournal\terminal = 0)
         sys\assert(nullary() = 42)
         sys\assert(FxAdapterJournal\terminal = 1)
-        @: stopAtCallable FxUncurry\uncurry(@FxAdapterCallableResult\value; FxAdapterCallableFlat; ())
+        @: stopAtCallable FxUncurry\uncurry(@FxAdapterCallableResult\value, FxAdapterCallableFlat, ())
         @: finalValue stopAtCallable(0)
         sys\assert(FxAdapterJournal\terminal = 1)
         sys\assert(finalValue() = 42)

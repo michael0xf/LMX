@@ -10,4 +10,4 @@ Example:
     return: @
     run:
         throws: copy(@scanl\throws) copy(@record\throws) copy(@filter\throws)
-        return: filter(scanl(xs; (seed record); `+`); @Negative\accepts)
+        return: filter(scanl(xs, (seed record), `+`), @Negative\accepts)

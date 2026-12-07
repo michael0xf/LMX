@@ -41,10 +41,10 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   Parses the full WebP file given by 'data'. For single images the WebP file header alone or the file header and the chunk header may be absent. Returns a WebPDemuxer object on successful parse, NULL otherwise.
 
-  **Call shape:**
+  **Call shape [`WebPDemux`](../../docs/core_catalog/bindings/image.lm2#L61090):**
 
   ```lm2
-  image\libwebp\WebPDemux(data := input_data)
+  image\libwebp\WebPDemux(input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -57,10 +57,10 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   Frees memory associated with 'dmux'.
 
-  **Call shape:**
+  **Call shape [`WebPDemuxDelete`](../../docs/core_catalog/bindings/image.lm2#L63099):**
 
   ```lm2
-  image\libwebp\WebPDemuxDelete(dmux := input_dmux)
+  image\libwebp\WebPDemuxDelete(input_dmux)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -73,10 +73,10 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   Retrieves the 'chunk_number' instance of the chunk with id 'fourcc' from 'dmux'. 'fourcc' is a character array containing the fourcc of the chunk to return, e.g., "ICCP", "XMP ", "EXIF", etc. Setting 'chunk_number' equal to 0 will return the last chunk in a set. Returns true if the chunk is found, false otherwise. Image related chunk payloads are accessed through WebPDemuxGetFrame() and related functions. Call WebPDemuxReleaseChunkIterator() when use of the iterator is complete. NOTE: 'dmux' must persist for the lifetime of the iterator.
 
-  **Call shape:**
+  **Call shape [`WebPDemuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L61385):**
 
   ```lm2
-  image\libwebp\WebPDemuxGetChunk(dmux := input_dmux; fourcc := input_fourcc; chunk_number := input_chunk_number; iter := input_iter)
+  image\libwebp\WebPDemuxGetChunk(input_dmux input_fourcc input_chunk_number input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -89,10 +89,10 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   Retrieves frame 'frame_number' from 'dmux'. 'iter->fragment' points to the frame on return from this function. Setting 'frame_number' equal to 0 will return the last frame of the image. Returns false if 'dmux' is NULL or frame 'frame_number' is not present. Call WebPDemuxReleaseIterator() when use of the iterator is complete. NOTE: 'dmux' must persist for the lifetime of 'iter'.
 
-  **Call shape:**
+  **Call shape [`WebPDemuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L61403):**
 
   ```lm2
-  image\libwebp\WebPDemuxGetFrame(dmux := input_dmux; frame_number := input_frame_number; iter := input_iter)
+  image\libwebp\WebPDemuxGetFrame(input_dmux input_frame_number input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -105,10 +105,10 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   Get the 'feature' value from the 'dmux'. NOTE: values are only valid if WebPDemux() was used or WebPDemuxPartial() returned a state > WEBP_DEMUX_PARSING_HEADER. If 'feature' is WEBP_FF_FORMAT_FLAGS, the returned value is a bit-wise combination of WebPFeatureFlags values. If 'feature' is WEBP_FF_LOOP_COUNT, WEBP_FF_BACKGROUND_COLOR, the returned value is only meaningful if the bitstream is animated.
 
-  **Call shape:**
+  **Call shape [`WebPDemuxGetI`](../../docs/core_catalog/bindings/image.lm2#L61365):**
 
   ```lm2
-  image\libwebp\WebPDemuxGetI(dmux := input_dmux; feature := input_feature)
+  image\libwebp\WebPDemuxGetI(input_dmux input_feature)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -121,10 +121,10 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   Internal, version-checked, entry point
 
-  **Call shape:**
+  **Call shape [`WebPDemuxInternal`](../../docs/core_catalog/bindings/image.lm2#L61320):**
 
   ```lm2
-  image\libwebp\WebPDemuxInternal(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  image\libwebp\WebPDemuxInternal(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -137,10 +137,10 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   Sets 'iter->chunk' to point to the next ('iter->chunk_num' + 1) or previous ('iter->chunk_num' - 1) chunk. These functions do not loop. Returns true on success, false otherwise.
 
-  **Call shape:**
+  **Call shape [`WebPDemuxNextChunk`](../../docs/core_catalog/bindings/image.lm2#L62998):**
 
   ```lm2
-  image\libwebp\WebPDemuxNextChunk(iter := input_iter)
+  image\libwebp\WebPDemuxNextChunk(input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -153,10 +153,10 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   Sets 'iter->fragment' to point to the next ('iter->frame_num' + 1) or previous ('iter->frame_num' - 1) frame. These functions do not loop. Returns true on success, false otherwise.
 
-  **Call shape:**
+  **Call shape [`WebPDemuxNextFrame`](../../docs/core_catalog/bindings/image.lm2#L63122):**
 
   ```lm2
-  image\libwebp\WebPDemuxNextFrame(iter := input_iter)
+  image\libwebp\WebPDemuxNextFrame(input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -169,10 +169,10 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   Parses the possibly incomplete WebP file given by 'data'. If 'state' is non-NULL it will be set to indicate the status of the demuxer. Returns NULL in case of error or if there isn't enough data to start parsing; and a WebPDemuxer object on successful parse. Note that WebPDemuxer keeps internal pointers to 'data' memory segment. If this data is volatile, the demuxer object should be deleted (by calling WebPDemuxDelete()) and WebPDemuxPartial() called again on the new data. This is usually an inexpensive operation.
 
-  **Call shape:**
+  **Call shape [`WebPDemuxPartial`](../../docs/core_catalog/bindings/image.lm2#L61349):**
 
   ```lm2
-  image\libwebp\WebPDemuxPartial(data := input_data; state := input_state)
+  image\libwebp\WebPDemuxPartial(input_data input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -183,10 +183,10 @@ An animation combines frames, timing and rules for updating the composed image. 
 
 - [`image\WebPDemuxPrevChunk`](../../docs/core_catalog/bindings/image.lm2#L63003)
 
-  **Call shape:**
+  **Call shape [`WebPDemuxPrevChunk`](../../docs/core_catalog/bindings/image.lm2#L63003):**
 
   ```lm2
-  image\libwebp\WebPDemuxPrevChunk(iter := input_iter)
+  image\libwebp\WebPDemuxPrevChunk(input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -197,10 +197,10 @@ An animation combines frames, timing and rules for updating the composed image. 
 
 - [`image\WebPDemuxPrevFrame`](../../docs/core_catalog/bindings/image.lm2#L63127)
 
-  **Call shape:**
+  **Call shape [`WebPDemuxPrevFrame`](../../docs/core_catalog/bindings/image.lm2#L63127):**
 
   ```lm2
-  image\libwebp\WebPDemuxPrevFrame(iter := input_iter)
+  image\libwebp\WebPDemuxPrevFrame(input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -213,10 +213,10 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   Releases any memory associated with 'iter'. Must be called before destroying the associated WebPDemuxer with WebPDemuxDelete().
 
-  **Call shape:**
+  **Call shape [`WebPDemuxReleaseChunkIterator`](../../docs/core_catalog/bindings/image.lm2#L63013):**
 
   ```lm2
-  image\libwebp\WebPDemuxReleaseChunkIterator(iter := input_iter)
+  image\libwebp\WebPDemuxReleaseChunkIterator(input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -229,10 +229,10 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   Releases any memory associated with 'iter'. Must be called before any subsequent calls to WebPDemuxGetChunk() on the same iter. Also, must be called before destroying the associated WebPDemuxer with WebPDemuxDelete().
 
-  **Call shape:**
+  **Call shape [`WebPDemuxReleaseIterator`](../../docs/core_catalog/bindings/image.lm2#L63137):**
 
   ```lm2
-  image\libwebp\WebPDemuxReleaseIterator(iter := input_iter)
+  image\libwebp\WebPDemuxReleaseIterator(input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -245,7 +245,7 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`WebPGetDemuxVersion`](../../docs/core_catalog/bindings/image.lm2#L62895):**
 
   ```lm2
   image\libwebp\WebPGetDemuxVersion()
@@ -259,10 +259,10 @@ An animation combines frames, timing and rules for updating the composed image. 
 
 - [`image\gd_close_gif`](../../docs/core_catalog/bindings/image.lm2#L2257)
 
-  **Call shape:**
+  **Call shape [`gd_close_gif`](../../docs/core_catalog/bindings/image.lm2#L2257):**
 
   ```lm2
-  image\gifdec\gd_close_gif(gif := input_gif)
+  image\gifdec\gd_close_gif(input_gif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -275,10 +275,10 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   Return 1 if got a frame; 0 if got GIF trailer; -1 if error.
 
-  **Call shape:**
+  **Call shape [`gd_get_frame`](../../docs/core_catalog/bindings/image.lm2#L2249):**
 
   ```lm2
-  image\gifdec\gd_get_frame(gif := input_gif)
+  image\gifdec\gd_get_frame(input_gif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -289,10 +289,10 @@ An animation combines frames, timing and rules for updating the composed image. 
 
 - [`image\gd_is_bgcolor`](../../docs/core_catalog/bindings/image.lm2#L2227)
 
-  **Call shape:**
+  **Call shape [`gd_is_bgcolor`](../../docs/core_catalog/bindings/image.lm2#L2227):**
 
   ```lm2
-  image\gifdec\gd_is_bgcolor(gif := input_gif; color := input_color)
+  image\gifdec\gd_is_bgcolor(input_gif input_color)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -303,10 +303,10 @@ An animation combines frames, timing and rules for updating the composed image. 
 
 - [`image\gd_render_frame`](../../docs/core_catalog/bindings/image.lm2#L2238)
 
-  **Call shape:**
+  **Call shape [`gd_render_frame`](../../docs/core_catalog/bindings/image.lm2#L2238):**
 
   ```lm2
-  image\gifdec\gd_render_frame(gif := input_gif; buffer := input_buffer)
+  image\gifdec\gd_render_frame(input_gif input_buffer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -317,10 +317,10 @@ An animation combines frames, timing and rules for updating the composed image. 
 
 - [`image\gd_rewind`](../../docs/core_catalog/bindings/image.lm2#L2262)
 
-  **Call shape:**
+  **Call shape [`gd_rewind`](../../docs/core_catalog/bindings/image.lm2#L2262):**
 
   ```lm2
-  image\gifdec\gd_rewind(gif := input_gif)
+  image\gifdec\gd_rewind(input_gif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -335,10 +335,10 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   **Result:** NSGIF_OK on success, or appropriate error otherwise.
 
-  **Call shape:**
+  **Call shape [`nsgif_create`](../../docs/core_catalog/bindings/image.lm2#L60010):**
 
   ```lm2
-  image\libnsgif\nsgif_create(bitmap_vt := input_bitmap_vt; bitmap_fmt := input_bitmap_fmt; gif_out := input_gif_out)
+  image\libnsgif\nsgif_create(input_bitmap_vt input_bitmap_fmt input_gif_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -351,10 +351,10 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   Tell libnsgif that all the gif data has been provided.
 
-  **Call shape:**
+  **Call shape [`nsgif_data_complete`](../../docs/core_catalog/bindings/image.lm2#L60142):**
 
   ```lm2
-  image\libnsgif\nsgif_data_complete(gif := input_gif)
+  image\libnsgif\nsgif_data_complete(input_gif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -369,10 +369,10 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   **Result:** NSGIF_OK on success, or appropriate error otherwise.
 
-  **Call shape:**
+  **Call shape [`nsgif_data_scan`](../../docs/core_catalog/bindings/image.lm2#L60121):**
 
   ```lm2
-  image\libnsgif\nsgif_data_scan(gif := input_gif; size := input_size; data := input_data)
+  image\libnsgif\nsgif_data_scan(input_gif input_size input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -385,10 +385,10 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   Free a NSGIF object.
 
-  **Call shape:**
+  **Call shape [`nsgif_destroy`](../../docs/core_catalog/bindings/image.lm2#L60148):**
 
   ```lm2
-  image\libnsgif\nsgif_destroy(gif := input_gif)
+  image\libnsgif\nsgif_destroy(input_gif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -403,10 +403,10 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   **Result:** NSGIF_OK on success, or appropriate error otherwise.
 
-  **Call shape:**
+  **Call shape [`nsgif_frame_prepare`](../../docs/core_catalog/bindings/image.lm2#L60105):**
 
   ```lm2
-  image\libnsgif\nsgif_frame_prepare(gif := input_gif; area := input_area; delay_cs := input_delay_cs; frame_new := input_frame_new)
+  image\libnsgif\nsgif_frame_prepare(input_gif input_area input_delay_cs input_frame_new)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -421,10 +421,10 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   **Result:** The gif frame info, or NULL on error.
 
-  **Call shape:**
+  **Call shape [`nsgif_get_frame_info`](../../docs/core_catalog/bindings/image.lm2#L60056):**
 
   ```lm2
-  image\libnsgif\nsgif_get_frame_info(gif := input_gif; frame := input_frame)
+  image\libnsgif\nsgif_get_frame_info(input_gif input_frame)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -439,10 +439,10 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   **Result:** The gif info, or NULL on error.
 
-  **Call shape:**
+  **Call shape [`nsgif_get_info`](../../docs/core_catalog/bindings/image.lm2#L59982):**
 
   ```lm2
-  image\libnsgif\nsgif_get_info(gif := input_gif)
+  image\libnsgif\nsgif_get_info(input_gif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -455,10 +455,10 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   Get the global colour palette.
 
-  **Call shape:**
+  **Call shape [`nsgif_global_palette`](../../docs/core_catalog/bindings/image.lm2#L60024):**
 
   ```lm2
-  image\libnsgif\nsgif_global_palette(gif := input_gif; table := input_table; entries := input_entries)
+  image\libnsgif\nsgif_global_palette(input_gif input_table input_entries)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -473,10 +473,10 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   **Result:** true if a palette is returned, false otherwise.
 
-  **Call shape:**
+  **Call shape [`nsgif_local_palette`](../../docs/core_catalog/bindings/image.lm2#L60042):**
 
   ```lm2
-  image\libnsgif\nsgif_local_palette(gif := input_gif; frame := input_frame; table := input_table; entries := input_entries)
+  image\libnsgif\nsgif_local_palette(input_gif input_frame input_table input_entries)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -491,10 +491,10 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   **Result:** NSGIF_OK on success, or appropriate error otherwise.
 
-  **Call shape:**
+  **Call shape [`nsgif_reset`](../../docs/core_catalog/bindings/image.lm2#L60133):**
 
   ```lm2
-  image\libnsgif\nsgif_reset(gif := input_gif)
+  image\libnsgif\nsgif_reset(input_gif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -507,10 +507,10 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   Configure handling of small frame delays.
 
-  **Call shape:**
+  **Call shape [`nsgif_set_frame_delay_behaviour`](../../docs/core_catalog/bindings/image.lm2#L60070):**
 
   ```lm2
-  image\libnsgif\nsgif_set_frame_delay_behaviour(gif := input_gif; delay_min := input_delay_min; delay_default := input_delay_default)
+  image\libnsgif\nsgif_set_frame_delay_behaviour(input_gif input_delay_min input_delay_default)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -525,10 +525,10 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   **Result:** String representation of given disposal method.
 
-  **Call shape:**
+  **Call shape [`nsgif_str_disposal`](../../docs/core_catalog/bindings/image.lm2#L59970):**
 
   ```lm2
-  image\libnsgif\nsgif_str_disposal(disposal := input_disposal)
+  image\libnsgif\nsgif_str_disposal(input_disposal)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -543,10 +543,10 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   **Result:** String representation of given error code.
 
-  **Call shape:**
+  **Call shape [`nsgif_strerror`](../../docs/core_catalog/bindings/image.lm2#L59994):**
 
   ```lm2
-  image\libnsgif\nsgif_strerror(err := input_err)
+  image\libnsgif\nsgif_strerror(input_err)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -569,7 +569,7 @@ Examples:
         c.lmx_graphics_gifdec_uint8_t_3_e57197659a: color
         return: int
         run:
-            return: image\gd_is_bgcolor(gif := gif; color := color)
+            return: image\gd_is_bgcolor(gif color)
 ```
 
 Native inputs of this example:
@@ -605,7 +605,7 @@ Examples:
         @size_t: entries
         return: c.bool
         run:
-            return: image\nsgif_local_palette(gif := gif; frame := frame; table := table; entries := entries)
+            return: image\nsgif_local_palette(gif frame table entries)
 ```
 
 Native inputs of this example:
@@ -651,10 +651,10 @@ Test execution status: `NOT_RUN`.
 
   gif | the state (returned from jo_gif_start)
 
-  **Call shape:**
+  **Call shape [`jo_gif_end`](../../docs/core_catalog/bindings/image.lm2#L59812):**
 
   ```lm2
-  image\jo_gif\jo_gif_end(gif := input_gif)
+  image\jo_gif\jo_gif_end(input_gif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -667,10 +667,10 @@ Test execution status: `NOT_RUN`.
 
   gif | the state (returned from jo_gif_start) rgba | the pixels delayCsec | amount of time in between frames (in centiseconds) localPalette | true if you want a unique palette generated for this frame (does not effect future frames)
 
-  **Call shape:**
+  **Call shape [`jo_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L59802):**
 
   ```lm2
-  image\jo_gif\jo_gif_frame(gif := input_gif; rgba := input_rgba; delayCsec := input_delayCsec; localPalette := input_localPalette)
+  image\jo_gif\jo_gif_frame(input_gif input_rgba input_delayCsec input_localPalette)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -683,10 +683,10 @@ Test execution status: `NOT_RUN`.
 
   width/height | the same for every frame repeat | 0 = loop forever, 1 = loop once, etc... palSize | must be power of 2 - 1. so, 255 not 256.
 
-  **Call shape:**
+  **Call shape [`jo_gif_start`](../../docs/core_catalog/bindings/image.lm2#L59784):**
 
   ```lm2
-  image\jo_gif\jo_gif_start(filename := input_filename; width := input_width; height := input_height; repeat := input_repeat; palSize := input_palSize)
+  image\jo_gif\jo_gif_start(input_filename input_width input_height input_repeat input_palSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -699,10 +699,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** Non-zero on success, 0 on error.
 
-  **Call shape:**
+  **Call shape [`msf_gif_begin`](../../docs/core_catalog/bindings/image.lm2#L64647):**
 
   ```lm2
-  image\msf_gif\msf_gif_begin(handle := input_handle; width := input_width; height := input_height)
+  image\msf_gif\msf_gif_begin(input_handle input_width input_height)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -715,10 +715,10 @@ Test execution status: `NOT_RUN`.
 
   TO-FILE FUNCTIONS These functions are equivalent to the ones above, but they write results to a file incrementally, instead of building a buffer in memory. This can result in lower memory usage when saving large gifs, because memory usage is bounded by only the size of a single frame, and is not dependent on the number of frames. There is currently no reason to use these unless you are on a memory-constrained platform. If in doubt about which API to use, for now you should use the normal (non-file) functions above. The signature of MsfGifFileWriteFunc matches fwrite for convenience, so that you can use the C file API like so: FILE * fp = fopen("MyGif.gif", "wb"); msf_gif_begin_to_file(&handle, width, height, (MsfGifFileWriteFunc) fwrite, (void *) fp); msf_gif_frame_to_file(...) msf_gif_end_to_file(&handle); fclose(fp); If you use a custom file write function, you must take care to return the same values that fwrite() would return. Note that all three functions will potentially write to the file.
 
-  **Call shape:**
+  **Call shape [`msf_gif_begin_to_file`](../../docs/core_catalog/bindings/image.lm2#L64669):**
 
   ```lm2
-  image\msf_gif\msf_gif_begin_to_file(handle := input_handle; width := input_width; height := input_height; func := input_func; filePointer := input_filePointer)
+  image\msf_gif\msf_gif_begin_to_file(input_handle input_width input_height input_func input_filePointer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -732,10 +732,10 @@ Test execution status: `NOT_RUN`.
   **Result:** A block of memory containing the gif file data, or NULL on error.
   You are responsible for freeing this via `msf_gif_free()`.
 
-  **Call shape:**
+  **Call shape [`msf_gif_end`](../../docs/core_catalog/bindings/image.lm2#L64718):**
 
   ```lm2
-  image\msf_gif\msf_gif_end(handle := input_handle)
+  image\msf_gif\msf_gif_end(input_handle)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -746,10 +746,10 @@ Test execution status: `NOT_RUN`.
 
 - [`image\msf_gif_end_to_file`](../../docs/core_catalog/bindings/image.lm2#L64727)
 
-  **Call shape:**
+  **Call shape [`msf_gif_end_to_file`](../../docs/core_catalog/bindings/image.lm2#L64727):**
 
   ```lm2
-  image\msf_gif\msf_gif_end_to_file(handle := input_handle)
+  image\msf_gif\msf_gif_end_to_file(input_handle)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -762,10 +762,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** Non-zero on success, 0 on error.
 
-  **Call shape:**
+  **Call shape [`msf_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L64697):**
 
   ```lm2
-  image\msf_gif\msf_gif_frame(handle := input_handle; pixelData := input_pixelData; centiSecondsPerFrame := input_centiSecondsPerFrame; quality := input_quality; pitchInBytes := input_pitchInBytes)
+  image\msf_gif\msf_gif_frame(input_handle input_pixelData input_centiSecondsPerFrame input_quality input_pitchInBytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -776,10 +776,10 @@ Test execution status: `NOT_RUN`.
 
 - [`image\msf_gif_frame_to_file`](../../docs/core_catalog/bindings/image.lm2#L64706)
 
-  **Call shape:**
+  **Call shape [`msf_gif_frame_to_file`](../../docs/core_catalog/bindings/image.lm2#L64706):**
 
   ```lm2
-  image\msf_gif\msf_gif_frame_to_file(handle := input_handle; pixelData := input_pixelData; centiSecondsPerFrame := input_centiSecondsPerFrame; quality := input_quality; pitchInBytes := input_pitchInBytes)
+  image\msf_gif\msf_gif_frame_to_file(input_handle input_pixelData input_centiSecondsPerFrame input_quality input_pitchInBytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -790,10 +790,10 @@ Test execution status: `NOT_RUN`.
 
 - [`image\msf_gif_free`](../../docs/core_catalog/bindings/image.lm2#L64632)
 
-  **Call shape:**
+  **Call shape [`msf_gif_free`](../../docs/core_catalog/bindings/image.lm2#L64632):**
 
   ```lm2
-  image\msf_gif\msf_gif_free(result := input_result)
+  image\msf_gif\msf_gif_free(input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -819,7 +819,7 @@ Examples:
         int: palSize
         return: c.jo_gif_t
         run:
-            return: image\jo_gif_start(filename := filename; width := width; height := height; repeat := repeat; palSize := palSize)
+            return: image\jo_gif_start(filename width height repeat palSize)
 ```
 
 Native inputs of this example:
@@ -867,7 +867,7 @@ Examples:
         int: height
         return: int
         run:
-            return: image\msf_gif_begin(handle := handle; width := width; height := height)
+            return: image\msf_gif_begin(handle width height)
 ```
 
 Native inputs of this example:
@@ -930,6 +930,14 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN.
 
+  **Call shape [`WebPDataClear`](../../docs/core_catalog/bindings/image.lm2#L63036):**
+
+  ```lm2
+  image\libwebp\WebPDataClear(input_webp_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [mux_types.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux_types.h#L72) · [mux_types.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux_types.h#L74)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_33279b1754e93e04).
@@ -938,10 +946,10 @@ Test execution status: `NOT_RUN`.
 
   Allocates necessary storage for 'dst' and copies the contents of 'src'. Returns true on success.
 
-  **Call shape:**
+  **Call shape [`WebPDataCopy`](../../docs/core_catalog/bindings/image.lm2#L61333):**
 
   ```lm2
-  image\libwebp\WebPDataCopy(src := input_src; dst := input_dst)
+  image\libwebp\WebPDataCopy(input_src input_dst)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -973,6 +981,14 @@ Test execution status: `NOT_RUN`.
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN.
+
+  **Call shape [`WebPDataInit`](../../docs/core_catalog/bindings/image.lm2#L63042):**
+
+  ```lm2
+  image\libwebp\WebPDataInit(input_webp_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [mux_types.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux_types.h#L65) · [mux_types.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux_types.h#L66)
 
@@ -1016,6 +1032,14 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
+  **Call shape [`WebPGetMuxVersion`](../../docs/core_catalog/bindings/image.lm2#L62908):**
+
+  ```lm2
+  image\libwebp\WebPGetMuxVersion()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
   Source: [mux.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L98) · [mux.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L102)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_876e6ad063c417b6).
@@ -1049,6 +1073,14 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
+  **Call shape [`WebPMuxAssemble`](../../docs/core_catalog/bindings/image.lm2#L62618):**
+
+  ```lm2
+  image\libwebp\WebPMuxAssemble(input_mux input_assembled_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [mux.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L386) · [mux.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L401)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_92cd8b0256c94397).
@@ -1080,6 +1112,14 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
+  **Call shape [`WebPMuxCreate`](../../docs/core_catalog/bindings/image.lm2#L61287):**
+
+  ```lm2
+  image\libwebp\WebPMuxCreate(input_bitstream input_copy_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [mux.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L130) · [mux.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L140)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_4e495e7a65bdb14b).
@@ -1088,10 +1128,10 @@ Test execution status: `NOT_RUN`.
 
   ------------------------------------------------------------------------------ Create a mux object from WebP-RIFF data.
 
-  **Call shape:**
+  **Call shape [`WebPMuxCreateInternal`](../../docs/core_catalog/bindings/image.lm2#L61303):**
 
   ```lm2
-  image\libwebp\WebPMuxCreateInternal(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  image\libwebp\WebPMuxCreateInternal(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1123,6 +1163,14 @@ Test execution status: `NOT_RUN`.
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
+
+  **Call shape [`WebPMuxDelete`](../../docs/core_catalog/bindings/image.lm2#L63163):**
+
+  ```lm2
+  image\libwebp\WebPMuxDelete(input_mux)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [mux.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L118) · [mux.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L121)
 
@@ -1157,6 +1205,14 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
+  **Call shape [`WebPMuxDeleteChunk`](../../docs/core_catalog/bindings/image.lm2#L62548):**
+
+  ```lm2
+  image\libwebp\WebPMuxDeleteChunk(input_mux input_fourcc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [muxedit.c:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/mux/muxedit.c#L383) · [mux.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L188)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_7b617a39a3d0712a).
@@ -1170,10 +1226,10 @@ Test execution status: `NOT_RUN`.
   before deletion.
   WEBP_MUX_OK - on success.
 
-  **Call shape:**
+  **Call shape [`WebPMuxDeleteFrame`](../../docs/core_catalog/bindings/image.lm2#L62583):**
 
   ```lm2
-  image\libwebp\WebPMuxDeleteFrame(mux := input_mux; nth := input_nth)
+  image\libwebp\WebPMuxDeleteFrame(input_mux input_nth)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1210,6 +1266,14 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
+  **Call shape [`WebPMuxGetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L61577):**
+
+  ```lm2
+  image\libwebp\WebPMuxGetAnimationParams(input_mux input_params)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [mux.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L312) · [mux.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L320)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_0d295b5817b0c8a5).
@@ -1241,6 +1305,14 @@ Test execution status: `NOT_RUN`.
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
+
+  **Call shape [`WebPMuxGetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L61614):**
+
+  ```lm2
+  image\libwebp\WebPMuxGetCanvasSize(input_mux input_width input_height)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [mux.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L344) · [mux.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L356)
 
@@ -1275,6 +1347,14 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
+  **Call shape [`WebPMuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L61540):**
+
+  ```lm2
+  image\libwebp\WebPMuxGetChunk(input_mux input_fourcc input_chunk_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [mux.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L173) · [mux.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L185)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_52e3cd93051553c8).
@@ -1306,6 +1386,14 @@ Test execution status: `NOT_RUN`.
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
+
+  **Call shape [`WebPMuxGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L61595):**
+
+  ```lm2
+  image\libwebp\WebPMuxGetFeatures(input_mux input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [mux.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L359) · [mux.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L372)
 
@@ -1341,6 +1429,14 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
+  **Call shape [`WebPMuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L61561):**
+
+  ```lm2
+  image\libwebp\WebPMuxGetFrame(input_mux input_nth input_frame)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [mux.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L257) · [mux.h:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L272)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_546caf516e3a1cb7).
@@ -1372,6 +1468,14 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
+  **Call shape [`WebPMuxNew`](../../docs/core_catalog/bindings/image.lm2#L62873):**
+
+  ```lm2
+  image\libwebp\WebPMuxNew()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
   Source: [mux.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L110) · [mux.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L114)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_98e2050dd796478f).
@@ -1402,6 +1506,14 @@ Test execution status: `NOT_RUN`.
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
+
+  **Call shape [`WebPMuxNumChunks`](../../docs/core_catalog/bindings/image.lm2#L61520):**
+
+  ```lm2
+  image\libwebp\WebPMuxNumChunks(input_mux input_id input_num_elements)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [mux.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L375) · [mux.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L383)
 
@@ -1436,6 +1548,14 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
+  **Call shape [`WebPMuxPushFrame`](../../docs/core_catalog/bindings/image.lm2#L62531):**
+
+  ```lm2
+  image\libwebp\WebPMuxPushFrame(input_mux input_frame input_copy_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [mux.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L236) · [mux.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L254)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_b86c576fa2d14c62).
@@ -1468,6 +1588,14 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
+  **Call shape [`WebPMuxSetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L62511):**
+
+  ```lm2
+  image\libwebp\WebPMuxSetAnimationParams(input_mux input_params)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [mux.h:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L300) · [mux.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L309)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_e2f8107d9aa69ed5).
@@ -1480,10 +1608,10 @@ Test execution status: `NOT_RUN`.
   width or height are invalid or out of bounds
   WEBP_MUX_OK - on success.
 
-  **Call shape:**
+  **Call shape [`WebPMuxSetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L62600):**
 
   ```lm2
-  image\libwebp\WebPMuxSetCanvasSize(mux := input_mux; width := input_width; height := input_height)
+  image\libwebp\WebPMuxSetCanvasSize(input_mux input_width input_height)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1521,6 +1649,14 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
+  **Call shape [`WebPMuxSetChunk`](../../docs/core_catalog/bindings/image.lm2#L62567):**
+
+  ```lm2
+  image\libwebp\WebPMuxSetChunk(input_mux input_fourcc input_chunk_data input_copy_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [muxedit.c:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/mux/muxedit.c#L186) · [mux.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L145)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_55e09cd02e043d3a).
@@ -1553,16 +1689,24 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
+  **Call shape [`WebPMuxSetImage`](../../docs/core_catalog/bindings/image.lm2#L62495):**
+
+  ```lm2
+  image\libwebp\WebPMuxSetImage(input_mux input_bitstream input_copy_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [mux.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L219) · [mux.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L233)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_7d7fc335f32bad84).
 
 - [`image\WebPNewInternal`](../../docs/core_catalog/bindings/image.lm2#L61129)
 
-  **Call shape:**
+  **Call shape [`WebPNewInternal`](../../docs/core_catalog/bindings/image.lm2#L61129):**
 
   ```lm2
-  image\libwebp\WebPNewInternal(arg1 := input_arg1)
+  image\libwebp\WebPNewInternal(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1585,10 +1729,10 @@ Test execution status: `NOT_RUN`.
 
 - [`image\olivec_frame`](../../docs/core_catalog/bindings/image.lm2#L65185)
 
-  **Call shape:**
+  **Call shape [`olivec_frame`](../../docs/core_catalog/bindings/image.lm2#L65185):**
 
   ```lm2
-  image\olive\olivec_frame(oc := input_oc; x := input_x; y := input_y; w := input_w; h := input_h; thiccness := input_thiccness; color := input_color)
+  image\olive\olivec_frame(input_oc input_x input_y input_w input_h input_thiccness input_color)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

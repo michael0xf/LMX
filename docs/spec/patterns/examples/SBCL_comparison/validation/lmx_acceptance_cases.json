@@ -920,7 +920,7 @@
       ],
       "additional_cases": [
         {
-          "action": "partial(Addition\\add; (7))(3)",
+          "action": "partial(Addition\\add, (7))(3)",
           "expected": 10
         },
         {

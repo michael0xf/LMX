@@ -36,7 +36,7 @@ BlockingClientMessage:
         node\next += 1
         node\current := node\next
         node\active := 1
-        int: admitted native\submit(node\current; value; selfAddress)
+        int: admitted native\submit(node\current value selfAddress)
         if: admitted != 1
             node\active := 0
             events\rejected(3)
@@ -44,7 +44,7 @@ BlockingClientMessage:
         if: node\active = 0 || token != node\current
             return
         node\active := 0
-        events\finished(token; ok; value)
+        events\finished(token ok value)
         if: node\phase = 1
             finishClose()
     beginClose:
@@ -61,7 +61,7 @@ BlockingClientMessage:
         events\closed()
         lifecycle\requestOwnerClose()
     query:
-        events\status(node\phase; node\active)
+        events\status(node\phase node\active)
 ```
 
 Исполняемые экземпляры создаются штатным R0/Message host profile. Message не вводит deadlock; синхронного ожидания потока и LMX synchronized здесь нет. post сам связывает адресованный обмен и корреляцию. Поля token/epoch относятся к прикладному deadline или поколению ресурса, не реализуют второй scheduler. events — nonblocking owner-local observer для проверяемого trace; он не обращается синхронно к чужому Message. Физические timer/lifecycle/native adapters остаются REQUIRE_IMPLEMENTATION. LMX parser/type/runtime: NOT_RUN. native.submit(token,value,selfAddress):int — узкая L2/host граница: 1 означает admission, 0 отказ без запуска. Она копирует вход, удерживает ресурсы и немедленно возвращается; blocking I/O, C API locks и OS waits исполняются только вне Message owner в выбранном native executor/process. completed(token,ok,value) публикуется после возврата native call и освобождения его holds, не синхронным callback в submit. releaseIdle допустим лишь после последнего completion. c.* и физические synchronization primitives остаются L2. Успешная admission не является successful job result.
@@ -172,7 +172,7 @@ Go запускает ровно одну goroutine с действительн�
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 837 | 49 |
+| LMX | 832 | 49 |
 | Go | 1031 | 37 |
 | Erlang | 1109 | 33 |
 

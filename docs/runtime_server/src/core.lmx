@@ -24,12 +24,12 @@ LmxServerDispatch:
     execute:
         throws: copy(@LmxServerPortThrows)
         if: sourceKind = 0
-            @LmxServerStage: stage runtime\prepareText(source := \source; scope := scope)
-            return: LmxServerApply\apply(runtime := runtime; stage := stage)
+            @LmxServerStage: stage runtime\prepareText(source := \source, scope := scope)
+            return: LmxServerApply\apply(runtime := runtime, stage := stage)
         if: sourceKind = 1
-            @LmxServerStage: stage runtime\prepareGraph(graph := source; scope := scope)
-            return: LmxServerApply\apply(runtime := runtime; stage := stage)
-        @: diagnostic (merge(@LmxServerSourceDiagnostic; ()))
+            @LmxServerStage: stage runtime\prepareGraph(graph := source, scope := scope)
+            return: LmxServerApply\apply(runtime := runtime, stage := stage)
+        @: diagnostic (merge(@LmxServerSourceDiagnostic, ()))
         diagnostic\sourceKind := sourceKind
         diagnostic\source := source
         throw: LmxServerPortFailure(diagnostic)
@@ -49,16 +49,16 @@ LmxServerService:
     submitText:
         throws: copy(@LmxServerPortThrows)
         @LmxServerHandlerAPI: selected node\handler
-        return: selected(runtime := node\runtime; scope := node\scope; sourceKind := 0; source := source)
+        return: selected(runtime := node\runtime, scope := node\scope, sourceKind := 0, source := source)
     submitGraph:
         throws: copy(@LmxServerPortThrows)
         @LmxServerHandlerAPI: selected node\handler
-        return: selected(runtime := node\runtime; scope := node\scope; sourceKind := 1; source := graph)
+        return: selected(runtime := node\runtime, scope := node\scope, sourceKind := 1, source := graph)
     replaceHandler:
         throws: copy(@LmxServerPortThrows)
-        @LmxServerHandlerAPI: admitted node\runtime\admitHandler(candidate := replacement; scope := node\scope)
+        @LmxServerHandlerAPI: admitted node\runtime\admitHandler(candidate := replacement, scope := node\scope)
         node\handler := admitted
-        return: LmxServerReceiptMake\make(ok := 1; payload := node\handler)
+        return: LmxServerReceiptMake\make(ok := 1, payload := node\handler)
 
 LmxServerCreate:
     @LmxServerRuntimePort: runtime
@@ -66,10 +66,10 @@ LmxServerCreate:
     return: @LmxServerService
     create:
         throws: copy(@LmxServerPortThrows)
-        @: service (merge(@LmxServerService; ()))
+        @: service (merge(@LmxServerService, ()))
         service\runtime := runtime
         service\scope := scope
-        service\handler := runtime\admitHandler(candidate := @LmxServerDispatch\execute; scope := scope)
+        service\handler := runtime\admitHandler(candidate := @LmxServerDispatch\execute, scope := scope)
         return: service
 
 # Ordinary application facades from normative section 36.
@@ -84,7 +84,7 @@ LmxServerInspect:
     return: @LmxServerReceipt
     inspect:
         throws: copy(@runtime\inspect\throws)
-        return: runtime\inspect(scope := scope; target := target; projection := projection)
+        return: runtime\inspect(scope := scope, target := target, projection := projection)
 
 LmxServerInsert:
     @LmxServerRuntimePort: runtime
@@ -94,7 +94,7 @@ LmxServerInsert:
     return: @LmxServerReceipt
     insert:
         throws: copy(@runtime\insert\throws)
-        return: runtime\insert(scope := scope; target := target; source := source)
+        return: runtime\insert(scope := scope, target := target, source := source)
 
 LmxServerCopyTo:
     @LmxServerRuntimePort: runtime
@@ -104,7 +104,7 @@ LmxServerCopyTo:
     return: @LmxServerReceipt
     copyTo:
         throws: copy(@runtime\copyTo\throws)
-        return: runtime\copyTo(scope := scope; target := target; source := source)
+        return: runtime\copyTo(scope := scope, target := target, source := source)
 
 LmxServerStep:
     @LmxServerRuntimePort: runtime
@@ -114,4 +114,4 @@ LmxServerStep:
     return: @LmxServerReceipt
     step:
         throws: copy(@runtime\step\throws)
-        return: runtime\step(scope := scope; execution := execution; action := action)
+        return: runtime\step(scope := scope, execution := execution, action := action)

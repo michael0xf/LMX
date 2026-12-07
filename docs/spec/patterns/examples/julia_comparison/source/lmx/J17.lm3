@@ -5,8 +5,8 @@ Example:
     return: @
     run:
         throws: copy(@append\throws) copy(@splice\throws)
-        append(target; values)
+        append(target values)
         int: drop length(target) - capacity
         if: drop > 0
-            splice(target; 0; drop; ())
+            splice(target, 0, drop, ())
         return: target

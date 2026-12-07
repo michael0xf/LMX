@@ -33,7 +33,7 @@ tensor:
                 #   name (const char *)
                 # Usage and sources: help/tensors_mint.md#method-capi_8f68a748d7ba8213
                 mt_model_get_output:
-                    return: c.mt_model_get_output(model; name)
+                    return: c.mt_model_get_output(model name)
         ---
         mixed_ref_c_mt_model_c_lmx_tensors_mint_readonly_char_8a1b7be62e_ref_c_mt_tensor:
             model_name_t_to_void:
@@ -46,7 +46,7 @@ tensor:
                 #   t (mt_tensor *)
                 # Usage and sources: help/tensors_mint.md#method-capi_12add7468f0c2c38
                 mt_model_set_input:
-                    c.mt_model_set_input(model; name; t)
+                    c.mt_model_set_input(model name t)
         ---
         mixed_ref_c_mt_model_c_lmx_tensors_mint_void_int_layer_index_int_lay_1b264f2a2c88:
             model_callbak_data_to_void:
@@ -59,7 +59,7 @@ tensor:
                 #   data (void *)
                 # Usage and sources: help/tensors_mint.md#method-capi_40288704a13c54d4
                 mt_model_run:
-                    c.mt_model_run(model; callbak; data)
+                    c.mt_model_run(model callbak data)
         ---
         mixed_ref_c_mt_tensor_float:
             t_alpha_to_void:
@@ -76,7 +76,7 @@ tensor:
                 # Leaky relu
                 # Usage and sources: help/tensors_mint.md#method-capi_9c8d1033dfe4b583
                 mt_leaky_relu_inplace:
-                    c.mt_leaky_relu_inplace(t; alpha)
+                    c.mt_leaky_relu_inplace(t alpha)
         ---
         mixed_ref_c_mt_tensor_float_float_int:
             input_x_scale_y_scale_mode:
@@ -98,7 +98,7 @@ tensor:
                 # Upsample 4D tensor (NCHW, a batch of images). The scaling mode 0: nearest, 1: bilinear.
                 # Usage and sources: help/tensors_mint.md#method-capi_3836ad0fea24b776
                 mt_upsample:
-                    return: c.mt_upsample(input; x_scale; y_scale; mode)
+                    return: c.mt_upsample(input x_scale y_scale mode)
         ---
         mixed_ref_c_mt_tensor_int:
             input_axis:
@@ -116,7 +116,7 @@ tensor:
                 # softmax
                 # Usage and sources: help/tensors_mint.md#method-capi_629e7060c7e095e7
                 mt_softmax:
-                    return: c.mt_softmax(input; axis)
+                    return: c.mt_softmax(input axis)
             ---
             t_axis_to_void:
                 @c.mt_tensor: t
@@ -132,7 +132,7 @@ tensor:
                 # Unsqueeze at given axis
                 # Usage and sources: help/tensors_mint.md#method-capi_2c4717a9147186af
                 mt_tensor_unsqueeze_inplace:
-                    c.mt_tensor_unsqueeze_inplace(t; axis)
+                    c.mt_tensor_unsqueeze_inplace(t axis)
         ---
         mixed_ref_c_mt_tensor_int_c_mt_reduce_func_float_int:
             t_axis_reduce_op_init_val_keep_dims:
@@ -156,7 +156,7 @@ tensor:
                 # Generic reduce function
                 # Usage and sources: help/tensors_mint.md#method-capi_f06cb40a7ade7d6a
                 mt_reduce:
-                    return: c.mt_reduce(t; axis; reduce_op; init_val; keep_dims)
+                    return: c.mt_reduce(t axis reduce_op init_val keep_dims)
         ---
         mixed_ref_c_mt_tensor_int_float_float_float:
             t_size_alpha_beta_k:
@@ -180,7 +180,7 @@ tensor:
                 # Local response norm, as introduced in AlexNet paper
                 # Usage and sources: help/tensors_mint.md#method-capi_b29a051fc5257f8b
                 mt_local_response_norm:
-                    return: c.mt_local_response_norm(t; size; alpha; beta; k)
+                    return: c.mt_local_response_norm(t size alpha beta k)
         ---
         mixed_ref_c_mt_tensor_int_int:
             input_axis_keep_dims:
@@ -200,7 +200,7 @@ tensor:
                 # Find maximum values along dimensions
                 # Usage and sources: help/tensors_mint.md#method-capi_e14346718031e20b
                 mt_max:
-                    return: c.mt_max(input; axis; keep_dims)
+                    return: c.mt_max(input axis keep_dims)
                 # Arguments:
                 #   input (mt_tensor *)
                 #   axis (int)
@@ -213,7 +213,7 @@ tensor:
                 # Find mean values along dimensions
                 # Usage and sources: help/tensors_mint.md#method-capi_51a4568d2922a976
                 mt_mean:
-                    return: c.mt_mean(input; axis; keep_dims)
+                    return: c.mt_mean(input axis keep_dims)
                 # Arguments:
                 #   input (mt_tensor *)
                 #   axis (int)
@@ -226,7 +226,7 @@ tensor:
                 # Find minimum values along dimensions
                 # Usage and sources: help/tensors_mint.md#method-capi_955e8c53bd63686b
                 mt_min:
-                    return: c.mt_min(input; axis; keep_dims)
+                    return: c.mt_min(input axis keep_dims)
                 # Arguments:
                 #   input (mt_tensor *)
                 #   axis (int)
@@ -239,7 +239,7 @@ tensor:
                 # Find sum values along dimensions
                 # Usage and sources: help/tensors_mint.md#method-capi_abcf1e70168650a7
                 mt_sum:
-                    return: c.mt_sum(input; axis; keep_dims)
+                    return: c.mt_sum(input axis keep_dims)
             ---
             t_target_height_target_width:
                 @c.mt_tensor: t
@@ -258,7 +258,7 @@ tensor:
                 # Resize image to a certain target using bilinear interpolation
                 # Usage and sources: help/tensors_mint.md#method-capi_790bfbde82b171bc
                 mt_image_resize:
-                    return: c.mt_image_resize(t; target_height; target_width)
+                    return: c.mt_image_resize(t target_height target_width)
             ---
             x_out_h_out_w:
                 @c.mt_tensor: x
@@ -278,7 +278,7 @@ tensor:
                 # consistent size for the intermediate layer representation.
                 # Usage and sources: help/tensors_mint.md#method-capi_e7e7b4bb34eabf47
                 mt_adaptive_avg_pool_2d:
-                    return: c.mt_adaptive_avg_pool_2d(x; out_h; out_w)
+                    return: c.mt_adaptive_avg_pool_2d(x out_h out_w)
         ---
         mixed_ref_c_mt_tensor_int_int_ref_int:
             x_kernel_size_stride_pad:
@@ -300,7 +300,7 @@ tensor:
                 # Average pooling
                 # Usage and sources: help/tensors_mint.md#method-capi_8766bad795ecbff4
                 mt_avg_pool_2d:
-                    return: c.mt_avg_pool_2d(x; kernel_size; stride; pad)
+                    return: c.mt_avg_pool_2d(x kernel_size stride pad)
             ---
             x_kernel_size_stride_pads:
                 @c.mt_tensor: x
@@ -322,7 +322,7 @@ tensor:
                 # selecting the maximum value in each of the window.
                 # Usage and sources: help/tensors_mint.md#method-capi_d437989e58b19361
                 mt_maxpool_2d:
-                    return: c.mt_maxpool_2d(x; kernel_size; stride; pads)
+                    return: c.mt_maxpool_2d(x kernel_size stride pads)
         ---
         mixed_ref_c_mt_tensor_int_ref_int_int_ref_ref_c_mt_tensor:
             t_axis_splits_n_split_out_to_void:
@@ -345,7 +345,7 @@ tensor:
                 # Split tensor into `n_split` parts
                 # Usage and sources: help/tensors_mint.md#method-capi_33e9a4129d882ff6
                 mt_tensor_split:
-                    c.mt_tensor_split(t; axis; splits; n_split; out)
+                    c.mt_tensor_split(t axis splits n_split out)
         ---
         mixed_ref_c_mt_tensor_ref_c_mt_tensor_ref_c_mt_tensor_float:
             t_scale_b_epsilon:
@@ -367,7 +367,7 @@ tensor:
                 # Perform instance normalization
                 # Usage and sources: help/tensors_mint.md#method-capi_5ddf7975f330e3f5
                 mt_instance_normalize:
-                    return: c.mt_instance_normalize(t; scale; b; epsilon)
+                    return: c.mt_instance_normalize(t scale b epsilon)
         ---
         mixed_ref_c_mt_tensor_ref_c_mt_tensor_ref_c_mt_tensor_int_ref_int_ref_int_int:
             x_w_b_stride_pads_dilations_group:
@@ -395,7 +395,7 @@ tensor:
                 # Convolution 2d
                 # Usage and sources: help/tensors_mint.md#method-capi_6a205b43351af0cb
                 mt_convolve_2d:
-                    return: c.mt_convolve_2d(x; w; b; stride; pads; dilations; group)
+                    return: c.mt_convolve_2d(x w b stride pads dilations group)
         ---
         mixed_ref_c_mt_tensor_ref_float_ref_float:
             t_mu_std_to_void:
@@ -414,7 +414,7 @@ tensor:
                 # Standardize tensor RGB image. Both mu and std must have 3 elements.
                 # Usage and sources: help/tensors_mint.md#method-capi_1a1fc643fdb3f324
                 mt_image_standardize:
-                    c.mt_image_standardize(t; mu; std)
+                    c.mt_image_standardize(t mu std)
         ---
         mixed_ref_c_mt_tensor_ref_int:
             t_dims:
@@ -432,7 +432,7 @@ tensor:
                 # Main permute function that selects the appropriate implementation
                 # Usage and sources: help/tensors_mint.md#method-capi_eb0c11df479e7466
                 mt_tensor_permute_dims:
-                    return: c.mt_tensor_permute_dims(t; dims)
+                    return: c.mt_tensor_permute_dims(t dims)
         ---
         mixed_ref_c_mt_tensor_ref_int_c_mt_pad_mode:
             t_pads_mode:
@@ -452,7 +452,7 @@ tensor:
                 # This function pads a tensor with up to 4 dimensions.
                 # Usage and sources: help/tensors_mint.md#method-capi_545a72391594ef55
                 mt_tensor_pad:
-                    return: c.mt_tensor_pad(t; pads; mode)
+                    return: c.mt_tensor_pad(t pads mode)
         ---
         mixed_ref_c_mt_tensor_ref_int_int:
             t_new_shape_new_ndim_to_void:
@@ -471,7 +471,7 @@ tensor:
                 # Reshape tensor in-place. The old and new shape should be compatible.
                 # Usage and sources: help/tensors_mint.md#method-capi_73d23ad378630020
                 mt_tensor_reshape_inplace:
-                    c.mt_tensor_reshape_inplace(t; new_shape; new_ndim)
+                    c.mt_tensor_reshape_inplace(t new_shape new_ndim)
         ---
         mixed_ref_c_mt_tensor_ref_int_ref_int_ref_int_ref_int_int:
             t_starts_ends_axes_steps_num_axes:
@@ -497,7 +497,7 @@ tensor:
                 # Tensor slice
                 # Usage and sources: help/tensors_mint.md#method-capi_ad9ec8914531a3dc
                 mt_tensor_slice:
-                    return: c.mt_tensor_slice(t; starts; ends; axes; steps; num_axes)
+                    return: c.mt_tensor_slice(t starts ends axes steps num_axes)
         ---
         mixed_ref_int_int:
             shape_ndim_to_ref_c_mt_tensor:
@@ -515,7 +515,7 @@ tensor:
                 # Allocate tensor without value initialization
                 # Usage and sources: help/tensors_mint.md#method-capi_7b860fe894029519
                 mt_tensor_alloc:
-                    return: c.mt_tensor_alloc(shape; ndim)
+                    return: c.mt_tensor_alloc(shape ndim)
                 # Arguments:
                 #   shape (int *)
                 #   ndim (int)
@@ -527,7 +527,7 @@ tensor:
                 # Allocate tensor and fill the data with random values, ranging from 0 to 1
                 # Usage and sources: help/tensors_mint.md#method-capi_5b685e55776bfcfb
                 mt_tensor_alloc_random:
-                    return: c.mt_tensor_alloc_random(shape; ndim)
+                    return: c.mt_tensor_alloc_random(shape ndim)
         ---
         mixed_ref_int_int_float:
             shape_ndim_value_to_ref_c_mt_tensor:
@@ -547,7 +547,7 @@ tensor:
                 # Allocate tensor and fill the data with a consant value
                 # Usage and sources: help/tensors_mint.md#method-capi_3187fe68c01b575c
                 mt_tensor_alloc_fill:
-                    return: c.mt_tensor_alloc_fill(shape; ndim; value)
+                    return: c.mt_tensor_alloc_fill(shape ndim value)
         ---
         mixed_ref_int_int_ref_float:
             shape_ndim_values_to_ref_c_mt_tensor:
@@ -567,7 +567,7 @@ tensor:
                 # Allocate tensor and fill the data with a specified array of values
                 # Usage and sources: help/tensors_mint.md#method-capi_3f49313fce314214
                 mt_tensor_alloc_values:
-                    return: c.mt_tensor_alloc_values(shape; ndim; values)
+                    return: c.mt_tensor_alloc_values(shape ndim values)
         ---
         mixed_ref_ref_c_mt_tensor_int_int:
             inputs_num_inputs_axis_to_ref_c_mt_tensor:
@@ -587,7 +587,7 @@ tensor:
                 # Concatenate several tensors at a certain axis
                 # Usage and sources: help/tensors_mint.md#method-capi_cb788388ea32c9f6
                 mt_concat:
-                    return: c.mt_concat(inputs; num_inputs; axis)
+                    return: c.mt_concat(inputs num_inputs axis)
         ---
         ref_c_mt_layer:
             l_to_void:
@@ -638,7 +638,7 @@ tensor:
                 # Element-wise addition
                 # Usage and sources: help/tensors_mint.md#method-capi_fc09cdc183d52517
                 mt_add:
-                    return: c.mt_add(a; b)
+                    return: c.mt_add(a b)
                 # Arguments:
                 #   a (mt_tensor *)
                 #   b (mt_tensor *)
@@ -650,7 +650,7 @@ tensor:
                 # Element-wise division
                 # Usage and sources: help/tensors_mint.md#method-capi_68f8dd7124abbc89
                 mt_div:
-                    return: c.mt_div(a; b)
+                    return: c.mt_div(a b)
                 # Arguments:
                 #   a (mt_tensor *)
                 #   b (mt_tensor *)
@@ -662,7 +662,7 @@ tensor:
                 # Matrix multiplication. Both a and b must have 2 dimensions.
                 # Usage and sources: help/tensors_mint.md#method-capi_0a4443a4477ca02f
                 mt_matmul:
-                    return: c.mt_matmul(a; b)
+                    return: c.mt_matmul(a b)
                 # Arguments:
                 #   a (mt_tensor *)
                 #   b (mt_tensor *)
@@ -674,7 +674,7 @@ tensor:
                 # Element-wise multiplication
                 # Usage and sources: help/tensors_mint.md#method-capi_450a7a5d21c3a3c2
                 mt_mul:
-                    return: c.mt_mul(a; b)
+                    return: c.mt_mul(a b)
                 # Arguments:
                 #   a (mt_tensor *)
                 #   b (mt_tensor *)
@@ -686,7 +686,7 @@ tensor:
                 # Element-wise subtraction
                 # Usage and sources: help/tensors_mint.md#method-capi_1fa233b5800a3352
                 mt_sub:
-                    return: c.mt_sub(a; b)
+                    return: c.mt_sub(a b)
             ---
             t:
                 @c.mt_tensor: t
@@ -820,7 +820,7 @@ tensor:
                 # result's trailing dimension. The addition operation will broadcast b along matmul(x, w)'s first dimension.
                 # Usage and sources: help/tensors_mint.md#method-capi_f23a2c432d8b3834
                 mt_affine:
-                    return: c.mt_affine(x; w; b)
+                    return: c.mt_affine(x w b)
         ---
         ref_char:
             filename_to_ref_c_mt_tensor:
@@ -954,7 +954,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_0b91f3608b77d01b
                 gemm:
-                    c.gemm(a; b; c; m; n; k; ta; tb)
+                    c.gemm(a b c m n k ta tb)
         ---
         mixed_c_ut_shape_c_lmx_tensors_utensil_readonly_int_540743895f:
             s_idx_to_int:
@@ -970,7 +970,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_14388960473b2af6
                 ut_index:
-                    return: c.ut_index(s; idx)
+                    return: c.ut_index(s idx)
         ---
         mixed_int_c_lmx_tensors_utensil_readonly_int_540743895f:
             ndim_dim_to_c_ut_shape:
@@ -986,7 +986,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_dcdb4f3d7d3283e1
                 ut_shape_new:
-                    return: c.ut_shape_new(ndim; dim)
+                    return: c.ut_shape_new(ndim dim)
         ---
         mixed_int_c_lmx_tensors_utensil_readonly_int_540743895f_c_lmx_tensor_82b9e515b557:
             ndim_dim_data_dev_to_ref_c_ut_tensor:
@@ -1006,7 +1006,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_9c43ada477b4cb96
                 ut_from_data:
-                    return: c.ut_from_data(ndim; dim; data; dev)
+                    return: c.ut_from_data(ndim dim data dev)
         ---
         mixed_int_c_lmx_tensors_utensil_readonly_int_540743895f_c_ut_dev:
             ndim_dim_dev_to_ref_c_ut_tensor:
@@ -1024,7 +1024,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_59c8723362d40f5e
                 ut_alloc:
-                    return: c.ut_alloc(ndim; dim; dev)
+                    return: c.ut_alloc(ndim dim dev)
         ---
         mixed_int_c_ut_dev:
             c_dev_to_c_ut_batchnorm2d:
@@ -1040,7 +1040,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_9455cd4b18870b14
                 ut_batchnorm2d_alloc:
-                    return: c.ut_batchnorm2d_alloc(c; dev)
+                    return: c.ut_batchnorm2d_alloc(c dev)
             ---
             d_dev_to_c_ut_layernorm:
                 int: d
@@ -1055,7 +1055,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_8149f5151d020171
                 ut_layernorm_alloc:
-                    return: c.ut_layernorm_alloc(d; dev)
+                    return: c.ut_layernorm_alloc(d dev)
         ---
         mixed_int_int_c_bool_c_ut_dev:
             in_out_bias_dev_to_c_ut_linear:
@@ -1075,7 +1075,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_c3b73b76ae911add
                 ut_linear_alloc:
-                    return: c.ut_linear_alloc(in; out; bias; dev)
+                    return: c.ut_linear_alloc(in out bias dev)
         ---
         mixed_int_int_c_ut_dev:
             in_hidden_dev_to_c_ut_lstm:
@@ -1097,7 +1097,7 @@ tensor:
                 # gating nonlinearities and state update are a plain CPU...
                 # Usage and sources: help/tensors_utensil.md#method-capi_59216c3c357f44e1
                 ut_lstm_alloc:
-                    return: c.ut_lstm_alloc(in; hidden; dev)
+                    return: c.ut_lstm_alloc(in hidden dev)
         ---
         mixed_int_int_int_int_int_c_bool_c_ut_dev:
             c_kh_kw_stride_pad_bias_dev_to_c_ut_dwconv2d:
@@ -1123,7 +1123,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_118ec78122f0629f
                 ut_dwconv2d_alloc:
-                    return: c.ut_dwconv2d_alloc(c; kh; kw; stride; pad; bias; dev)
+                    return: c.ut_dwconv2d_alloc(c kh kw stride pad bias dev)
             ---
             in_c_out_c_kw_stride_pad_bias_dev_to_c_ut_conv1d:
                 int: in_c
@@ -1148,7 +1148,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_557e3be547b1ed3f
                 ut_conv1d_alloc:
-                    return: c.ut_conv1d_alloc(in_c; out_c; kw; stride; pad; bias; dev)
+                    return: c.ut_conv1d_alloc(in_c out_c kw stride pad bias dev)
         ---
         mixed_int_int_int_int_int_int_c_bool_c_ut_dev:
             in_c_out_c_kh_kw_stride_pad_bias_dev_to_c_ut_conv2d:
@@ -1176,7 +1176,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_fe64cd1b5f868859
                 ut_conv2d_alloc:
-                    return: c.ut_conv2d_alloc(in_c; out_c; kh; kw; stride; pad; bias; dev)
+                    return: c.ut_conv2d_alloc(in_c out_c kh kw stride pad bias dev)
         ---
         mixed_int_ref_int_float_float_c_ut_dev:
             ndim_dim_mean_stddev_dev_to_ref_c_ut_tensor:
@@ -1198,7 +1198,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_b6beaacb0d6c64bb
                 ut_randn:
-                    return: c.ut_randn(ndim; dim; mean; stddev; dev)
+                    return: c.ut_randn(ndim dim mean stddev dev)
         ---
         mixed_ref_c_ut_adam_float:
             o_clip_to_void:
@@ -1213,7 +1213,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_9e39a0f2c0dd62a4
                 ut_adam_step:
-                    c.ut_adam_step(o; clip)
+                    c.ut_adam_step(o clip)
         ---
         mixed_ref_c_ut_batchnorm2d_ref_c_ut_batchnorm2d_cache_ref_c_ut_tenso_b1805622a707:
             l_cache_grad_out_dW_db_to_ref_c_ut_tensor:
@@ -1235,7 +1235,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_95f7ded0bddf847a
                 ut_batchnorm2d_backward:
-                    return: c.ut_batchnorm2d_backward(l; cache; grad_out; dW; db)
+                    return: c.ut_batchnorm2d_backward(l cache grad_out dW db)
         ---
         mixed_ref_c_ut_batchnorm2d_ref_c_ut_tensor_c_bool_ref_c_ut_batchnorm2d_cache:
             l_x_training_cache_to_ref_c_ut_tensor:
@@ -1257,7 +1257,7 @@ tensor:
                 # (eval/inference), matching nn.BatchNorm2d.
                 # Usage and sources: help/tensors_utensil.md#method-capi_1b32303707fde3df
                 ut_batchnorm2d_forward:
-                    return: c.ut_batchnorm2d_forward(l; x; training; cache)
+                    return: c.ut_batchnorm2d_forward(l x training cache)
         ---
         mixed_ref_c_ut_conv1d_ref_c_ut_conv1d_cache_ref_c_ut_tensor_ref_c_ut_5eee6ab5859d:
             l_cache_grad_out_dW_db_to_ref_c_ut_tensor:
@@ -1279,7 +1279,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_8b44ac173c4d995f
                 ut_conv1d_backward:
-                    return: c.ut_conv1d_backward(l; cache; grad_out; dW; db)
+                    return: c.ut_conv1d_backward(l cache grad_out dW db)
         ---
         mixed_ref_c_ut_conv1d_ref_c_ut_tensor_ref_c_ut_conv1d_cache:
             l_x_cache_to_ref_c_ut_tensor:
@@ -1297,7 +1297,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_3eddd40cbd8da0e2
                 ut_conv1d_forward:
-                    return: c.ut_conv1d_forward(l; x; cache)
+                    return: c.ut_conv1d_forward(l x cache)
         ---
         mixed_ref_c_ut_conv2d_ref_c_ut_conv2d_cache_ref_c_ut_tensor_ref_c_ut_bcd7edf3dad9:
             l_cache_grad_out_dW_db_to_ref_c_ut_tensor:
@@ -1319,7 +1319,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_502e0fcc8455fd43
                 ut_conv2d_backward:
-                    return: c.ut_conv2d_backward(l; cache; grad_out; dW; db)
+                    return: c.ut_conv2d_backward(l cache grad_out dW db)
         ---
         mixed_ref_c_ut_conv2d_ref_c_ut_tensor_ref_c_ut_conv2d_cache:
             l_x_cache_to_ref_c_ut_tensor:
@@ -1337,7 +1337,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_b77568783e1ab562
                 ut_conv2d_forward:
-                    return: c.ut_conv2d_forward(l; x; cache)
+                    return: c.ut_conv2d_forward(l x cache)
         ---
         mixed_ref_c_ut_dwconv2d_ref_c_ut_dwconv2d_cache_ref_c_ut_tensor_ref_89e62986c932:
             l_cache_grad_out_dW_db_to_ref_c_ut_tensor:
@@ -1359,7 +1359,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_4d4dbabf530717a9
                 ut_dwconv2d_backward:
-                    return: c.ut_dwconv2d_backward(l; cache; grad_out; dW; db)
+                    return: c.ut_dwconv2d_backward(l cache grad_out dW db)
         ---
         mixed_ref_c_ut_dwconv2d_ref_c_ut_tensor_ref_c_ut_dwconv2d_cache:
             l_x_cache_to_ref_c_ut_tensor:
@@ -1379,7 +1379,7 @@ tensor:
                 # ut_conv2d for the pointwise half.
                 # Usage and sources: help/tensors_utensil.md#method-capi_fcf75e38df77fecc
                 ut_dwconv2d_forward:
-                    return: c.ut_dwconv2d_forward(l; x; cache)
+                    return: c.ut_dwconv2d_forward(l x cache)
         ---
         mixed_ref_c_ut_layernorm_ref_c_ut_layernorm_cache_ref_c_ut_tensor_re_3e31df34aedb:
             l_cache_grad_out_dW_db_to_ref_c_ut_tensor:
@@ -1401,7 +1401,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_2c490674af9c2e3a
                 ut_layernorm_backward:
-                    return: c.ut_layernorm_backward(l; cache; grad_out; dW; db)
+                    return: c.ut_layernorm_backward(l cache grad_out dW db)
         ---
         mixed_ref_c_ut_layernorm_ref_c_ut_tensor_ref_c_ut_layernorm_cache:
             l_x_cache_to_ref_c_ut_tensor:
@@ -1419,7 +1419,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_2fb3e217e8d528e9
                 ut_layernorm_forward:
-                    return: c.ut_layernorm_forward(l; x; cache)
+                    return: c.ut_layernorm_forward(l x cache)
         ---
         mixed_ref_c_ut_linear_ref_c_ut_tensor:
             lx_to_ref_c_ut_tensor:
@@ -1436,7 +1436,7 @@ tensor:
                 # out = x @ W + bias
                 # Usage and sources: help/tensors_utensil.md#method-capi_8f9847aea7bbb0c2
                 ut_linear_forward:
-                    return: c.ut_linear_forward(l; x)
+                    return: c.ut_linear_forward(l x)
         ---
         mixed_ref_c_ut_linear_ref_c_ut_tensor_ref_c_ut_tensor_ref_c_ut_tensor_ref_c_ut_tensor:
             l_x_grad_out_dW_db_to_ref_c_ut_tensor:
@@ -1458,7 +1458,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_6eb76c8d41b7d9f8
                 ut_linear_backward:
-                    return: c.ut_linear_backward(l; x; grad_out; dW; db)
+                    return: c.ut_linear_backward(l x grad_out dW db)
         ---
         mixed_ref_c_ut_lstm_ref_c_ut_lstm_cache_ref_c_ut_tensor_ref_c_ut_ten_f2d0e924133a:
             l_c_dh_dc_dW_ih_dW_hh_db_dx_dh_prev_dc_prev_to_void:
@@ -1491,7 +1491,7 @@ tensor:
                 # accumulators, like every other _backward in this file); writes fresh *dx/*dh_prev/*dc_prev.
                 # Usage and sources: help/tensors_utensil.md#method-capi_86807652916e09e0
                 ut_lstm_backward:
-                    c.ut_lstm_backward(l; c; dh; dc; dW_ih; dW_hh; db; dx; dh_prev; dc_prev)
+                    c.ut_lstm_backward(l c dh dc dW_ih dW_hh db dx dh_prev dc_prev)
         ---
         mixed_ref_c_ut_lstm_ref_c_ut_lstm_seq_cache_ref_c_ut_tensor_ref_c_ut_71fa367eaf50:
             l_cache_grad_h_seq_dW_ih_dW_hh_db_to_ref_c_ut_tensor:
@@ -1517,7 +1517,7 @@ tensor:
                 # to-one classifier that reads h_n). Accumulates into dW_ih/dW_hh/db; returns dx_seq [T,B,in].
                 # Usage and sources: help/tensors_utensil.md#method-capi_a6c1bf189d0b1acc
                 ut_lstm_backward_seq:
-                    return: c.ut_lstm_backward_seq(l; cache; grad_h_seq; dW_ih; dW_hh; db)
+                    return: c.ut_lstm_backward_seq(l cache grad_h_seq dW_ih dW_hh db)
         ---
         mixed_ref_c_ut_lstm_ref_c_ut_tensor_ref_c_ut_tensor_ref_c_ut_tensor_49b05a9a756d:
             l_x_seq_h0_c0_cache_h_n_c_n_to_ref_c_ut_tensor:
@@ -1546,7 +1546,7 @@ tensor:
                 # freshly owned tensors the caller must free).
                 # Usage and sources: help/tensors_utensil.md#method-capi_a4d096f293fd92fe
                 ut_lstm_forward_seq:
-                    return: c.ut_lstm_forward_seq(l; x_seq; h0; c0; cache; h_n; c_n)
+                    return: c.ut_lstm_forward_seq(l x_seq h0 c0 cache h_n c_n)
         ---
         mixed_ref_c_ut_lstm_ref_c_ut_tensor_ref_c_ut_tensor_ref_c_ut_tensor_b460ca58c7f0:
             l_x_h_prev_c_prev_c_out_cache_to_ref_c_ut_tensor:
@@ -1572,7 +1572,7 @@ tensor:
                 # on the next step).
                 # Usage and sources: help/tensors_utensil.md#method-capi_8122b140bc2822c5
                 ut_lstm_step:
-                    return: c.ut_lstm_step(l; x; h_prev; c_prev; c_out; cache)
+                    return: c.ut_lstm_step(l x h_prev c_prev c_out cache)
         ---
         mixed_ref_c_ut_maxpool2d_cache_ref_c_ut_tensor:
             cache_grad_out_to_ref_c_ut_tensor:
@@ -1588,7 +1588,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_ba29f2833046dda4
                 ut_maxpool2d_backward:
-                    return: c.ut_maxpool2d_backward(cache; grad_out)
+                    return: c.ut_maxpool2d_backward(cache grad_out)
         ---
         mixed_ref_c_ut_sgd_float:
             o_clip_to_void:
@@ -1603,7 +1603,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_c74cadd544333d6f
                 ut_sgd_step:
-                    c.ut_sgd_step(o; clip)
+                    c.ut_sgd_step(o clip)
         ---
         mixed_ref_c_ut_tensor_c_lmx_tensors_utensil_readonly_char_190e369cec_bdb1ee61cee2:
             a_kern_fn:
@@ -1621,7 +1621,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_2b46ff4a774d494d
                 ew_unary:
-                    return: c.ew_unary(a; kern; fn)
+                    return: c.ew_unary(a kern fn)
         ---
         mixed_ref_c_ut_tensor_c_lmx_tensors_utensil_readonly_int_540743895f_ref_c_ut_tensor:
             logits_labels_grad_in_to_float:
@@ -1639,7 +1639,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_856e80e7a2f7330e
                 ut_cross_entropy:
-                    return: c.ut_cross_entropy(logits; labels; grad_in)
+                    return: c.ut_cross_entropy(logits labels grad_in)
         ---
         mixed_ref_c_ut_tensor_c_ut_dev:
             t_dev_to_void:
@@ -1654,7 +1654,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_67a6f7bf3b9345ba
                 ut_to_device:
-                    c.ut_to_device(t; dev)
+                    c.ut_to_device(t dev)
         ---
         mixed_ref_c_ut_tensor_float:
             as:
@@ -1670,7 +1670,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_baa56d9d476e3853
                 ut_scale:
-                    return: c.ut_scale(a; s)
+                    return: c.ut_scale(a s)
         ---
         mixed_ref_c_ut_tensor_int:
             t_dim:
@@ -1686,7 +1686,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_6b31a9e74566d319
                 ut_softmax:
-                    return: c.ut_softmax(t; dim)
+                    return: c.ut_softmax(t dim)
         ---
         mixed_ref_c_ut_tensor_int_c_lmx_tensors_utensil_readonly_int_540743895f:
             t_ndim_dim:
@@ -1704,7 +1704,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_28e70ff3070ea79c
                 ut_view:
-                    return: c.ut_view(t; ndim; dim)
+                    return: c.ut_view(t ndim dim)
             ---
             t_ndim_dims_to_void:
                 @c.ut_tensor: t
@@ -1720,7 +1720,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_37b2071d37fb5f49
                 ut_reshape:
-                    c.ut_reshape(t; ndim; dims)
+                    c.ut_reshape(t ndim dims)
         ---
         mixed_ref_c_ut_tensor_int_int:
             grad_out_H_W:
@@ -1738,7 +1738,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_9c242de238dfd36b
                 ut_global_avgpool2d_backward:
-                    return: c.ut_global_avgpool2d_backward(grad_out; H; W)
+                    return: c.ut_global_avgpool2d_backward(grad_out H W)
             ---
             t_dim0_dim1:
                 @c.ut_tensor: t
@@ -1755,7 +1755,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_9f400dfdb6cb70cf
                 ut_transpose:
-                    return: c.ut_transpose(t; dim0; dim1)
+                    return: c.ut_transpose(t dim0 dim1)
         ---
         mixed_ref_c_ut_tensor_int_int_int_int:
             x_kh_kw_stride_pad:
@@ -1778,7 +1778,7 @@ tensor:
                 # (padding counts as zero, matching PyTorch's count_include_pad=True default)
                 # Usage and sources: help/tensors_utensil.md#method-capi_34f7cef6fb928adb
                 ut_avgpool2d:
-                    return: c.ut_avgpool2d(x; kh; kw; stride; pad)
+                    return: c.ut_avgpool2d(x kh kw stride pad)
                 # Arguments:
                 #   x (ut_tensor *)
                 #   kh (int)
@@ -1791,7 +1791,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_671ce4019116b561
                 ut_im2col:
-                    return: c.ut_im2col(x; kh; kw; stride; pad)
+                    return: c.ut_im2col(x kh kw stride pad)
         ---
         mixed_ref_c_ut_tensor_int_int_int_int_int_int_int_int:
             col_N_C_H_W_kh_kw_stride_pad:
@@ -1821,7 +1821,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_ee8ebacd9ad53d8f
                 ut_col2im:
-                    return: c.ut_col2im(col; N; C; H; W; kh; kw; stride; pad)
+                    return: c.ut_col2im(col N C H W kh kw stride pad)
             ---
             grad_out_N_C_H_W_kh_kw_stride_pad:
                 @c.ut_tensor: grad_out
@@ -1850,7 +1850,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_4da17210055bc61b
                 ut_avgpool2d_backward:
-                    return: c.ut_avgpool2d_backward(grad_out; N; C; H; W; kh; kw; stride; pad)
+                    return: c.ut_avgpool2d_backward(grad_out N C H W kh kw stride pad)
         ---
         mixed_ref_c_ut_tensor_int_int_int_int_ref_c_ut_maxpool2d_cache:
             x_kh_kw_stride_pad_cache:
@@ -1874,7 +1874,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_e8dccb2903cea976
                 ut_maxpool2d:
-                    return: c.ut_maxpool2d(x; kh; kw; stride; pad; cache)
+                    return: c.ut_maxpool2d(x kh kw stride pad cache)
         ---
         mixed_ref_c_ut_tensor_ref_c_ut_tensor_c_bool_c_bool:
             a_b_ta_tb:
@@ -1894,7 +1894,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_adbce6f8dc6ef61d
                 ut_matmul_t:
-                    return: c.ut_matmul_t(a; b; ta; tb)
+                    return: c.ut_matmul_t(a b ta tb)
         ---
         mixed_ref_c_ut_tensor_ref_c_ut_tensor_c_lmx_tensors_utensil_readonly_e34c1fcc794e:
             a_b_kern_fn:
@@ -1914,7 +1914,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_085c65e734954d94
                 ew_binary:
-                    return: c.ew_binary(a; b; kern; fn)
+                    return: c.ew_binary(a b kern fn)
         ---
         mixed_ref_float_c_lmx_tensors_utensil_readonly_float_156b9642c4_c_lm_ffd2c6979ff0:
             out_a_b_n_to_void:
@@ -1933,7 +1933,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_e871f22b6286960e
                 ew_add:
-                    c.ew_add(out; a; b; n)
+                    c.ew_add(out a b n)
                 # Arguments:
                 #   out (float *)
                 #   a (const float *)
@@ -1945,7 +1945,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_4fd522c4c1c363b1
                 ew_div:
-                    c.ew_div(out; a; b; n)
+                    c.ew_div(out a b n)
                 # Arguments:
                 #   out (float *)
                 #   a (const float *)
@@ -1957,7 +1957,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_02ce32afc8026286
                 ew_mul:
-                    c.ew_mul(out; a; b; n)
+                    c.ew_mul(out a b n)
                 # Arguments:
                 #   out (float *)
                 #   a (const float *)
@@ -1969,7 +1969,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_6f1f2850407cd481
                 ew_sub:
-                    c.ew_sub(out; a; b; n)
+                    c.ew_sub(out a b n)
         ---
         mixed_ref_float_c_lmx_tensors_utensil_readonly_float_156b9642c4_int:
             out_a_n_to_void:
@@ -1986,7 +1986,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_6dd67b0735212499
                 ew_exp:
-                    c.ew_exp(out; a; n)
+                    c.ew_exp(out a n)
                 # Arguments:
                 #   out (float *)
                 #   a (const float *)
@@ -1997,7 +1997,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_865df414a4cd29bf
                 ew_hardsigmoid:
-                    c.ew_hardsigmoid(out; a; n)
+                    c.ew_hardsigmoid(out a n)
                 # Arguments:
                 #   out (float *)
                 #   a (const float *)
@@ -2008,7 +2008,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_2d6ff3fb9a1a2678
                 ew_hardswish:
-                    c.ew_hardswish(out; a; n)
+                    c.ew_hardswish(out a n)
                 # Arguments:
                 #   out (float *)
                 #   a (const float *)
@@ -2019,7 +2019,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_267b0ee571ca14e8
                 ew_neg:
-                    c.ew_neg(out; a; n)
+                    c.ew_neg(out a n)
                 # Arguments:
                 #   out (float *)
                 #   a (const float *)
@@ -2030,7 +2030,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_cc68fae88512fecc
                 ew_relu:
-                    c.ew_relu(out; a; n)
+                    c.ew_relu(out a n)
                 # Arguments:
                 #   out (float *)
                 #   a (const float *)
@@ -2041,7 +2041,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_0ad7f5b083f9a609
                 ew_relu6:
-                    c.ew_relu6(out; a; n)
+                    c.ew_relu6(out a n)
                 # Arguments:
                 #   out (float *)
                 #   a (const float *)
@@ -2052,7 +2052,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_0c60b894c8c18922
                 ew_sigmoid:
-                    c.ew_sigmoid(out; a; n)
+                    c.ew_sigmoid(out a n)
                 # Arguments:
                 #   out (float *)
                 #   a (const float *)
@@ -2063,7 +2063,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_c105a1a0a4fdc4f8
                 ew_tanh:
-                    c.ew_tanh(out; a; n)
+                    c.ew_tanh(out a n)
         ---
         mixed_ref_ref_c_ut_tensor_int_float_float:
             params_n_lr_mom_to_c_ut_sgd:
@@ -2083,7 +2083,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_5512d57b6417827d
                 ut_sgd_alloc:
-                    return: c.ut_sgd_alloc(params; n; lr; mom)
+                    return: c.ut_sgd_alloc(params n lr mom)
         ---
         mixed_ref_ref_c_ut_tensor_int_float_float_float_float_float:
             params_n_lr_beta1_beta2_eps_wd_to_c_ut_adam:
@@ -2109,7 +2109,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_e73600adbdf136ec
                 ut_adam_alloc:
-                    return: c.ut_adam_alloc(params; n; lr; beta1; beta2; eps; wd)
+                    return: c.ut_adam_alloc(params n lr beta1 beta2 eps wd)
         ---
         none:
             empty_to_ref_:
@@ -2440,7 +2440,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_52be36968b5e4ae4
                 ut_add:
-                    return: c.ut_add(a; b)
+                    return: c.ut_add(a b)
                 # Arguments:
                 #   a (ut_tensor *)
                 #   b (ut_tensor *)
@@ -2450,7 +2450,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_45efe6caa18951e8
                 ut_div:
-                    return: c.ut_div(a; b)
+                    return: c.ut_div(a b)
                 # Arguments:
                 #   a (ut_tensor *)
                 #   b (ut_tensor *)
@@ -2460,7 +2460,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_e277d14a04d4b4e4
                 ut_matmul:
-                    return: c.ut_matmul(a; b)
+                    return: c.ut_matmul(a b)
                 # Arguments:
                 #   a (ut_tensor *)
                 #   b (ut_tensor *)
@@ -2470,7 +2470,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_c7ddaab11bb2a9e5
                 ut_mul:
-                    return: c.ut_mul(a; b)
+                    return: c.ut_mul(a b)
                 # Arguments:
                 #   a (ut_tensor *)
                 #   b (ut_tensor *)
@@ -2480,7 +2480,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_cc64f09763cab961
                 ut_sub:
-                    return: c.ut_sub(a; b)
+                    return: c.ut_sub(a b)
             ---
             grad_out_fwd_input:
                 @c.ut_tensor: grad_out
@@ -2495,7 +2495,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_7415e2194fd7b8de
                 ut_relu6_backward:
-                    return: c.ut_relu6_backward(grad_out; fwd_input)
+                    return: c.ut_relu6_backward(grad_out fwd_input)
                 # Arguments:
                 #   grad_out (ut_tensor *)
                 #   fwd_input (ut_tensor *)
@@ -2505,7 +2505,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_971eb252d9239dbf
                 ut_relu_backward:
-                    return: c.ut_relu_backward(grad_out; fwd_input)
+                    return: c.ut_relu_backward(grad_out fwd_input)
             ---
             pred_target_grad_in_to_float:
                 @c.ut_tensor: pred
@@ -2522,7 +2522,7 @@ tensor:
                 # compiled library.
                 # Usage and sources: help/tensors_utensil.md#method-capi_39f1c95ba963d9cb
                 ut_mse:
-                    return: c.ut_mse(pred; target; grad_in)
+                    return: c.ut_mse(pred target grad_in)
             ---
             t:
                 @c.ut_tensor: t

@@ -4,19 +4,21 @@ Pinned source version: `1.00 (upstream date 2014-26-1)`. License: LicenseRef-Pub
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_dd7db9a5c2d6654c"></a>
 ## `jo_read_mp1`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const void *` | Parameter of the source C declaration. |
-| `inputSize` | `int` | Parameter of the source C declaration. |
-| `output` | `short * *` | Parameter of the source C declaration. |
-| `outputSize` | `int *` | Parameter of the source C declaration. |
-| `hz` | `int *` | Parameter of the source C declaration. |
-| `channels` | `int *` | Parameter of the source C declaration. |
+| `input` | `c.lmx_media_jo_mp1_readonly_void_076ce333ff` | — |
+| `inputSize` | `int` | — |
+| `output` | `@@c.short` | — |
+| `outputSize` | `@int` | — |
+| `hz` | `@int` | — |
+| `channels` | `@int` | — |
 
 ```c
 extern bool jo_read_mp1 ( const void * input , int inputSize , short ** output , int * outputSize , int * hz , int * channels )
@@ -36,10 +38,10 @@ free(output);
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`jo_read_mp1`](../audio.lm2#L37144):**
 
 ```lm2
-audio\jo_mp1\jo_read_mp1(input := input_input; inputSize := input_inputSize; output := input_output; outputSize := input_outputSize; hz := input_hz; channels := input_channels)
+audio\jo_mp1\jo_read_mp1(input_input input_inputSize input_output input_outputSize input_hz input_channels)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

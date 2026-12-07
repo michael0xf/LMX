@@ -39,7 +39,7 @@ MatrixProduct:
     unsigned: columns
     return: int
     run:
-        return: audio\dsp\liquid_dsp\matrixf_mul(_x := x; _rx := rows; _cx := inner; _y := y; _ry := inner; _cy := columns; _z := z; _rz := rows; _cz := columns)
+        return: audio\dsp\liquid_dsp\matrixf_mul(_x := x, _rx := rows, _cx := inner, _y := y, _ry := inner, _cy := columns, _z := z, _rz := rows, _cz := columns)
 ```
 
 The template forwards pointers and dimensions directly into the adapter DATA and returns its native `int`; it does not allocate these buffers. Execution status: `NOT_RUN`.
@@ -112,10 +112,10 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   averages the color channels into one value
 
-  **Call shape:**
+  **Call shape [`glm_luminance`](../../docs/core_catalog/bindings/math.lm2#L13016):**
 
   ```lm2
-  math\linear\cglm\luminance(rgb := input_rgb)
+  math\linear\cglm\luminance(input_rgb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -128,10 +128,10 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   averages the color channels into one value
 
-  **Call shape:**
+  **Call shape [`glms_luminance`](../../docs/core_catalog/bindings/math.lm2#L13964):**
 
   ```lm2
-  math\linear\cglm\glms_luminance(rgb := input_rgb)
+  math\linear\cglm\glms_luminance(input_rgb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -154,10 +154,10 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   prints current SIMD path in general
 
-  **Call shape:**
+  **Call shape [`glm_arch_print`](../../docs/core_catalog/bindings/math.lm2#L9499):**
 
   ```lm2
-  math\linear\cglm\arch_print(ostream := input_ostream)
+  math\linear\cglm\arch_print(input_ostream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -170,10 +170,10 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   prints current SIMD path in general
 
-  **Call shape:**
+  **Call shape [`glm_arch_print_name`](../../docs/core_catalog/bindings/math.lm2#L9505):**
 
   ```lm2
-  math\linear\cglm\arch_print_name(ostream := input_ostream)
+  math\linear\cglm\arch_print_name(input_ostream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -186,10 +186,10 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   clamp a number between min and max
 
-  **Call shape:**
+  **Call shape [`glm_clamp`](../../docs/core_catalog/bindings/math.lm2#L16673):**
 
   ```lm2
-  math\linear\cglm\clamp(val := input_val; minVal := input_minVal; maxVal := input_maxVal)
+  math\linear\cglm\clamp(input_val input_minVal input_maxVal)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -202,10 +202,10 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   clamp a number to zero and one
 
-  **Call shape:**
+  **Call shape [`glm_clamp_zo`](../../docs/core_catalog/bindings/math.lm2#L16653):**
 
   ```lm2
-  math\linear\cglm\clamp_zo(val := input_val)
+  math\linear\cglm\clamp_zo(input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -218,10 +218,10 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   convert radians to degree
 
-  **Call shape:**
+  **Call shape [`glm_deg`](../../docs/core_catalog/bindings/math.lm2#L16224):**
 
   ```lm2
-  math\linear\cglm\deg(rad := input_rad)
+  math\linear\cglm\deg(input_rad)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -234,10 +234,10 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   check if two float equal with using EPSILON
 
-  **Call shape:**
+  **Call shape [`glm_eq`](../../docs/core_catalog/bindings/math.lm2#L15748):**
 
   ```lm2
-  math\linear\cglm\eq(a := input_a; b := input_b)
+  math\linear\cglm\eq(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -252,10 +252,10 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   **Result:** largest of the two values
 
-  **Call shape:**
+  **Call shape [`glm_imax`](../../docs/core_catalog/bindings/math.lm2#L16749):**
 
   ```lm2
-  math\linear\cglm\imax(a := input_a; b := input_b)
+  math\linear\cglm\imax(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -270,10 +270,10 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   **Result:** smallest of the two values
 
-  **Call shape:**
+  **Call shape [`glm_imin`](../../docs/core_catalog/bindings/math.lm2#L16757):**
 
   ```lm2
-  math\linear\cglm\imin(a := input_a; b := input_b)
+  math\linear\cglm\imin(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -286,10 +286,10 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   convert existing radians to degree. this will override radians value
 
-  **Call shape:**
+  **Call shape [`glm_make_deg`](../../docs/core_catalog/bindings/math.lm2#L27823):**
 
   ```lm2
-  math\linear\cglm\make_deg(rad := input_rad)
+  math\linear\cglm\make_deg(input_rad)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -302,10 +302,10 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   convert existing degree to radians. this will override degrees value
 
-  **Call shape:**
+  **Call shape [`glm_make_rad`](../../docs/core_catalog/bindings/math.lm2#L27814):**
 
   ```lm2
-  math\linear\cglm\make_rad(deg := input_deg)
+  math\linear\cglm\make_rad(input_deg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -318,10 +318,10 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   find maximum of given two values
 
-  **Call shape:**
+  **Call shape [`glm_max`](../../docs/core_catalog/bindings/math.lm2#L15729):**
 
   ```lm2
-  math\linear\cglm\max(a := input_a; b := input_b)
+  math\linear\cglm\max(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -334,10 +334,10 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   find minimum of given two values
 
-  **Call shape:**
+  **Call shape [`glm_min`](../../docs/core_catalog/bindings/math.lm2#L15736):**
 
   ```lm2
-  math\linear\cglm\min(a := input_a; b := input_b)
+  math\linear\cglm\min(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -350,10 +350,10 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   percentage of current value between start and end value
 
-  **Call shape:**
+  **Call shape [`glm_percent`](../../docs/core_catalog/bindings/math.lm2#L16011):**
 
   ```lm2
-  math\linear\cglm\percent(from := input_from; to := input_to; current := input_current)
+  math\linear\cglm\percent(input_from input_to input_current)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -366,10 +366,10 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   clamped percentage of current value between start and end value
 
-  **Call shape:**
+  **Call shape [`glm_percentc`](../../docs/core_catalog/bindings/math.lm2#L16019):**
 
   ```lm2
-  math\linear\cglm\percentc(from := input_from; to := input_to; current := input_current)
+  math\linear\cglm\percentc(input_from input_to input_current)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -382,10 +382,10 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   multiplies given parameter with itself = x * x or powf(x, 2)
 
-  **Call shape:**
+  **Call shape [`glm_pow2`](../../docs/core_catalog/bindings/math.lm2#L16720):**
 
   ```lm2
-  math\linear\cglm\pow2(x := input_x)
+  math\linear\cglm\pow2(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -398,10 +398,10 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   convert degree to radians
 
-  **Call shape:**
+  **Call shape [`glm_rad`](../../docs/core_catalog/bindings/math.lm2#L15913):**
 
   ```lm2
-  math\linear\cglm\rad(deg := input_deg)
+  math\linear\cglm\rad(input_deg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -414,10 +414,10 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   get sign of 32 bit integer as +1, -1, 0
 
-  **Call shape:**
+  **Call shape [`glm_sign`](../../docs/core_catalog/bindings/math.lm2#L16767):**
 
   ```lm2
-  math\linear\cglm\sign(val := input_val)
+  math\linear\cglm\sign(input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -430,10 +430,10 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   get sign of 32 bit float as +1, -1, 0
 
-  **Call shape:**
+  **Call shape [`glm_signf`](../../docs/core_catalog/bindings/math.lm2#L16659):**
 
   ```lm2
-  math\linear\cglm\signf(val := input_val)
+  math\linear\cglm\signf(input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -448,10 +448,10 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   **Result:** returns 0.0 if x < edge, else 1.0
 
-  **Call shape:**
+  **Call shape [`glm_step`](../../docs/core_catalog/bindings/math.lm2#L15940):**
 
   ```lm2
-  math\linear\cglm\step(edge := input_edge; x := input_x)
+  math\linear\cglm\step(input_edge input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -464,10 +464,10 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   swap two float values
 
-  **Call shape:**
+  **Call shape [`glm_swapf`](../../docs/core_catalog/bindings/math.lm2#L9517):**
 
   ```lm2
-  math\linear\cglm\swapf(a := input_a; b := input_b)
+  math\linear\cglm\swapf(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -480,10 +480,10 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   All print_*() functions have interface similar to fprintf().
 
-  **Call shape:**
+  **Call shape [`print_fix16_t`](../../docs/core_catalog/bindings/math.lm2#L31026):**
 
   ```lm2
-  math\linear\libfixmatrix\print_fix16_t(stream := input_stream; value := input_value; width := input_width; decimals := input_decimals)
+  math\linear\libfixmatrix\print_fix16_t(input_stream input_value input_width input_decimals)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -494,10 +494,10 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
 - [`math\linear\print_mf16`](../../docs/core_catalog/bindings/math.lm2#L31037)
 
-  **Call shape:**
+  **Call shape [`print_mf16`](../../docs/core_catalog/bindings/math.lm2#L31037):**
 
   ```lm2
-  math\linear\libfixmatrix\print_mf16(stream := input_stream; matrix := input_matrix)
+  math\linear\libfixmatrix\print_mf16(input_stream input_matrix)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -508,10 +508,10 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
 - [`math\linear\print_qf16`](../../docs/core_catalog/bindings/math.lm2#L31048)
 
-  **Call shape:**
+  **Call shape [`print_qf16`](../../docs/core_catalog/bindings/math.lm2#L31048):**
 
   ```lm2
-  math\linear\libfixmatrix\print_qf16(stream := input_stream; quat := input_quat)
+  math\linear\libfixmatrix\print_qf16(input_stream input_quat)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -522,10 +522,10 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
 - [`math\linear\print_v2d`](../../docs/core_catalog/bindings/math.lm2#L31059)
 
-  **Call shape:**
+  **Call shape [`print_v2d`](../../docs/core_catalog/bindings/math.lm2#L31059):**
 
   ```lm2
-  math\linear\libfixmatrix\print_v2d(stream := input_stream; vector := input_vector)
+  math\linear\libfixmatrix\print_v2d(input_stream input_vector)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -536,10 +536,10 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
 - [`math\linear\print_v3d`](../../docs/core_catalog/bindings/math.lm2#L31070)
 
-  **Call shape:**
+  **Call shape [`print_v3d`](../../docs/core_catalog/bindings/math.lm2#L31070):**
 
   ```lm2
-  math\linear\libfixmatrix\print_v3d(stream := input_stream; vector := input_vector)
+  math\linear\libfixmatrix\print_v3d(input_stream input_vector)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

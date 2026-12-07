@@ -47,7 +47,7 @@ C99Help_bundles_extra_cute_c2:
             c.c2Circle: B
             return: int
             run:
-                return: geo\collision\c2CircletoCircle(A := A; B := B)
+                return: geo\collision\c2CircletoCircle(A B)
     ---
     Tests:
         []char: file "bundles_extra_cute_c2.help.lm2"
@@ -63,7 +63,7 @@ C99Help_bundles_extra_cute_c2:
             check:
                 c.c2Circle: input00_00 A
                 c.c2Circle: input00_01 B
-                int: actual00 C99Help_bundles_extra_cute_c2\Examples\usage\run(A := input00_00; B := input00_01)
+                int: actual00 C99Help_bundles_extra_cute_c2\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (1)
                     return: 0
                 return: 1

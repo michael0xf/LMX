@@ -24,7 +24,7 @@ Checkout:
         repository\save(account := account)
     execute:
         throws: copy(@partial\throws)
-        db\atomic(body := partial(@body; (db; repository; accountId; amount)))
+        db\atomic(body := partial(@body, (db; repository; accountId; amount)))
 ```
 
 db.atomic, repository.load/save, and the domain operation account.debit are specified as ports. load provides a fresh copy; a failed request therefore does not corrupt the shared identity map. HTTP uses the existing profile and Message intake before the service. The formal parameter names of these ports are fixed in the example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), consume(payload: @), according to the corresponding listing. Explicit `@Struct` supplies the address of the structure or method; a named actual selects an existing DATA location and follows that location's consumption contract.

@@ -3,4 +3,4 @@ RxDerive:
     @: extension
     return: @
     derive:
-        return: (merge(base; extension))
+        return: (merge(base extension))

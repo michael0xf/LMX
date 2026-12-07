@@ -8,7 +8,7 @@ PythonWorkerHandler:
     return: @PythonReply
     receive:
         throws: copy(PythonBridgeThrows)
-        return: PythonExternalTurn\accept(context; session; state; request)
+        return: PythonExternalTurn\accept(context session state request)
 
 # Wire delivery ACK is not this completed reply. The native/transport provider
 # retains pending request state until this method completes or fails explicitly.

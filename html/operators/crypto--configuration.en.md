@@ -31,10 +31,10 @@ Completion operations close an exchange or release resources owned by an object.
 
   **Result:** Returns APR_ENOTIMPL if not supported.
 
-  **Call shape:**
+  **Call shape [`apr_crypto_cleanup`](../../docs/core_catalog/bindings/crypto.lm2#L350):**
 
   ```lm2
-  crypto\apr_util\crypto_cleanup(f := input_f)
+  crypto\apr_util\crypto_cleanup(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -49,10 +49,10 @@ Completion operations close an exchange or release resources owned by an object.
 
   **Result:** Returns APR_ENOTIMPL if not supported.
 
-  **Call shape:**
+  **Call shape [`apr_crypto_shutdown`](../../docs/core_catalog/bindings/crypto.lm2#L17):**
 
   ```lm2
-  crypto\apr_util\crypto_shutdown(driver := input_driver)
+  crypto\apr_util\crypto_shutdown(input_driver)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -78,10 +78,10 @@ The following methods operate on the selected family’s state and data.
 
   Zero out the buffer provided when the pool is cleaned up.
 
-  **Call shape:**
+  **Call shape [`apr_crypto_clear`](../../docs/core_catalog/bindings/crypto.lm2#L168):**
 
   ```lm2
-  crypto\apr_util\crypto_clear(pool := input_pool; buffer := input_buffer; size := input_size)
+  crypto\apr_util\crypto_clear(input_pool input_buffer input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -96,10 +96,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** APR_SUCCESS for success
 
-  **Call shape:**
+  **Call shape [`apr_crypto_error`](../../docs/core_catalog/bindings/crypto.lm2#L63):**
 
   ```lm2
-  crypto\apr_util\crypto_error(result := input_result; f := input_f)
+  crypto\apr_util\crypto_error(input_result input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -116,10 +116,10 @@ The following methods operate on the selected family’s state and data.
   engine specified does not exist. APR_EINITENGINE if the engine cannot be
   initialised.
 
-  **Call shape:**
+  **Call shape [`apr_crypto_make`](../../docs/core_catalog/bindings/crypto.lm2#L297):**
 
   ```lm2
-  crypto\apr_util\crypto_make(f := input_f; driver := input_driver; params := input_params; pool := input_pool)
+  crypto\apr_util\crypto_make(input_f input_driver input_params input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -132,10 +132,10 @@ The following methods operate on the selected family’s state and data.
 
   Combines a high-level and low-level error code together.
 
-  **Call shape:**
+  **Call shape [`mbedtls_error_add`](../../docs/core_catalog/bindings/crypto.lm2#L13829):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_error_add(high := input_high; low := input_low; file := input_file; line := input_line)
+  crypto\mbedtls\mbedtls_error_add(input_high input_low input_file input_line)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -151,10 +151,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** The string representation of the error code, or `NULL` if the error
   code is unknown.
 
-  **Call shape:**
+  **Call shape [`mbedtls_high_level_strerr`](../../docs/core_catalog/bindings/crypto.lm2#L10083):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_high_level_strerr(error_code := input_error_code)
+  crypto\mbedtls\mbedtls_high_level_strerr(input_error_code)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -170,10 +170,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** The string representation of the error code, or `NULL` if the error
   code is unknown.
 
-  **Call shape:**
+  **Call shape [`mbedtls_low_level_strerr`](../../docs/core_catalog/bindings/crypto.lm2#L10090):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_low_level_strerr(error_code := input_error_code)
+  crypto\mbedtls\mbedtls_low_level_strerr(input_error_code)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -188,7 +188,7 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** Monotonically-increasing current time in milliseconds.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ms_time`](../../docs/core_catalog/bindings/crypto.lm2#L20674):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ms_time()
@@ -207,10 +207,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** Pointer to an object of type struct tm on success, otherwise
   NULL
 
-  **Call shape:**
+  **Call shape [`mbedtls_platform_gmtime_r`](../../docs/core_catalog/bindings/crypto.lm2#L11503):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_gmtime_r(tt := input_tt; tm_buf := input_tm_buf)
+  crypto\mbedtls\mbedtls_platform_gmtime_r(input_tt input_tm_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -223,10 +223,10 @@ The following methods operate on the selected family’s state and data.
 
   Internal standard platform definitions
 
-  **Call shape:**
+  **Call shape [`mbedtls_platform_std_nv_seed_read`](../../docs/core_catalog/bindings/crypto.lm2#L12158):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_std_nv_seed_read(buf := input_buf; buf_len := input_buf_len)
+  crypto\mbedtls\mbedtls_platform_std_nv_seed_read(input_buf input_buf_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -237,10 +237,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`crypto\mbedtls_platform_std_nv_seed_write`](../../docs/core_catalog/bindings/crypto.lm2#L12164)
 
-  **Call shape:**
+  **Call shape [`mbedtls_platform_std_nv_seed_write`](../../docs/core_catalog/bindings/crypto.lm2#L12164):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_std_nv_seed_write(buf := input_buf; buf_len := input_buf_len)
+  crypto\mbedtls\mbedtls_platform_std_nv_seed_write(input_buf input_buf_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -253,10 +253,10 @@ The following methods operate on the selected family’s state and data.
 
   This function performs any platform teardown operations.
 
-  **Call shape:**
+  **Call shape [`mbedtls_platform_teardown`](../../docs/core_catalog/bindings/crypto.lm2#L21551):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_teardown(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_platform_teardown(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -269,7 +269,7 @@ The following methods operate on the selected family’s state and data.
 
   For Windows (inc. MSYS2), we provide our own fixed implementation
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `mbedtls_platform_win32_snprintf`:** variadic arguments require a finite typed specialization
 
   Source: [platform.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform.h#L233) · [platform.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform.h#L234)
 
@@ -279,10 +279,10 @@ The following methods operate on the selected family’s state and data.
 
   For Older Windows (inc. MSYS2), we provide our own fixed implementation
 
-  **Call shape:**
+  **Call shape [`mbedtls_platform_win32_vsnprintf`](../../docs/core_catalog/bindings/crypto.lm2#L20494):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_win32_vsnprintf(s := input_s; n := input_n; fmt := input_fmt; arg := input_arg)
+  crypto\mbedtls\mbedtls_platform_win32_vsnprintf(input_s input_n input_fmt input_arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -295,10 +295,10 @@ The following methods operate on the selected family’s state and data.
 
   Translate an Mbed TLS error code into a string representation. The result is truncated if necessary and always includes a terminating null byte.
 
-  **Call shape:**
+  **Call shape [`mbedtls_strerror`](../../docs/core_catalog/bindings/crypto.lm2#L13844):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_strerror(errnum := input_errnum; buffer := input_buffer; buflen := input_buflen)
+  crypto\mbedtls\mbedtls_strerror(input_errnum input_buffer input_buflen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -329,10 +329,10 @@ The following methods operate on the selected family’s state and data.
   #PSA_ERROR_STORAGE_FAILURE
   #PSA_ERROR_DATA_CORRUPT
 
-  **Call shape:**
+  **Call shape [`psa_register_se_driver`](../../docs/core_catalog/bindings/crypto.lm2#L13798):**
 
   ```lm2
-  crypto\mbedtls\psa_register_se_driver(location := input_location; methods := input_methods)
+  crypto\mbedtls\psa_register_se_driver(input_location input_methods)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -343,7 +343,7 @@ The following methods operate on the selected family’s state and data.
 
 - [`crypto\misuse`](../../docs/core_catalog/bindings/crypto.lm2#L7853)
 
-  **Call shape:**
+  **Call shape [`sodium_misuse`](../../docs/core_catalog/bindings/crypto.lm2#L7853):**
 
   ```lm2
   crypto\libsodium\misuse()
@@ -373,10 +373,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** The name of the driver.
 
-  **Call shape:**
+  **Call shape [`apr_crypto_driver_name`](../../docs/core_catalog/bindings/crypto.lm2#L28):**
 
   ```lm2
-  crypto\apr_util\crypto_driver_name(driver := input_driver)
+  crypto\apr_util\crypto_driver_name(input_driver)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -394,10 +394,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   APR_EDSOOPEN if DSO driver file can't be opened
   APR_ESYMNOTFOUND if the driver file doesn't contain a driver
 
-  **Call shape:**
+  **Call shape [`apr_crypto_get_driver`](../../docs/core_catalog/bindings/crypto.lm2#L49):**
 
   ```lm2
-  crypto\apr_util\crypto_get_driver(driver := input_driver; name := input_name; params := input_params; result := input_result; pool := input_pool)
+  crypto\apr_util\crypto_get_driver(input_driver input_name input_params input_result input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -415,10 +415,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   1 if only the intermediate delay is passed,
   2 if the final delay is passed.
 
-  **Call shape:**
+  **Call shape [`mbedtls_timing_get_delay`](../../docs/core_catalog/bindings/crypto.lm2#L20856):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_timing_get_delay(data := input_data)
+  crypto\mbedtls\mbedtls_timing_get_delay(input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -433,10 +433,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** Final timing delay in milliseconds.
 
-  **Call shape:**
+  **Call shape [`mbedtls_timing_get_final_delay`](../../docs/core_catalog/bindings/crypto.lm2#L9604):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_timing_get_final_delay(data := input_data)
+  crypto\mbedtls\mbedtls_timing_get_final_delay(input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -452,10 +452,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** Elapsed time since the previous reset in ms. When
   restarting, this is always 0.
 
-  **Call shape:**
+  **Call shape [`mbedtls_timing_get_timer`](../../docs/core_catalog/bindings/crypto.lm2#L12133):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_timing_get_timer(val := input_val; reset := input_reset)
+  crypto\mbedtls\mbedtls_timing_get_timer(input_val input_reset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -473,10 +473,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   -2 if support for feature checking as a whole was not
   compiled in.
 
-  **Call shape:**
+  **Call shape [`mbedtls_version_check_feature`](../../docs/core_catalog/bindings/crypto.lm2#L9096):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_version_check_feature(feature := input_feature)
+  crypto\mbedtls\mbedtls_version_check_feature(input_feature)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -500,6 +500,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Source-grounded example from the component help. Expected result: 50726656. Execution: NOT_RUN.
 
+  **Call shape [`mbedtls_version_get_number`](../../docs/core_catalog/bindings/crypto.lm2#L20809):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_version_get_number()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
   Source: [version.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/version.h#L26) · [version.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/version.h#L32)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b30b8cb798a1ae9c).
@@ -508,10 +516,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Get the version string ("x.y.z").
 
-  **Call shape:**
+  **Call shape [`mbedtls_version_get_string`](../../docs/core_catalog/bindings/crypto.lm2#L21885):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_version_get_string(string := input_string)
+  crypto\mbedtls\mbedtls_version_get_string(input_string)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -524,10 +532,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Get the full version string ("Mbed TLS x.y.z").
 
-  **Call shape:**
+  **Call shape [`mbedtls_version_get_string_full`](../../docs/core_catalog/bindings/crypto.lm2#L21892):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_version_get_string_full(string := input_string)
+  crypto\mbedtls\mbedtls_version_get_string_full(input_string)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -544,7 +552,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   executed by an interruptible function in a
   single call.
 
-  **Call shape:**
+  **Call shape [`psa_interruptible_get_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L20781):**
 
   ```lm2
   crypto\mbedtls\psa_interruptible_get_max_ops()
@@ -558,7 +566,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`crypto\runtime_has_armcrypto`](../../docs/core_catalog/bindings/crypto.lm2#L6002)
 
-  **Call shape:**
+  **Call shape [`sodium_runtime_has_armcrypto`](../../docs/core_catalog/bindings/crypto.lm2#L6002):**
 
   ```lm2
   crypto\libsodium\runtime_has_armcrypto()
@@ -572,7 +580,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`crypto\runtime_has_avx`](../../docs/core_catalog/bindings/crypto.lm2#L6007)
 
-  **Call shape:**
+  **Call shape [`sodium_runtime_has_avx`](../../docs/core_catalog/bindings/crypto.lm2#L6007):**
 
   ```lm2
   crypto\libsodium\runtime_has_avx()
@@ -586,7 +594,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`crypto\runtime_has_avx2`](../../docs/core_catalog/bindings/crypto.lm2#L6012)
 
-  **Call shape:**
+  **Call shape [`sodium_runtime_has_avx2`](../../docs/core_catalog/bindings/crypto.lm2#L6012):**
 
   ```lm2
   crypto\libsodium\runtime_has_avx2()
@@ -600,7 +608,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`crypto\runtime_has_avx512f`](../../docs/core_catalog/bindings/crypto.lm2#L6017)
 
-  **Call shape:**
+  **Call shape [`sodium_runtime_has_avx512f`](../../docs/core_catalog/bindings/crypto.lm2#L6017):**
 
   ```lm2
   crypto\libsodium\runtime_has_avx512f()
@@ -614,7 +622,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`crypto\runtime_has_neon`](../../docs/core_catalog/bindings/crypto.lm2#L6022)
 
-  **Call shape:**
+  **Call shape [`sodium_runtime_has_neon`](../../docs/core_catalog/bindings/crypto.lm2#L6022):**
 
   ```lm2
   crypto\libsodium\runtime_has_neon()
@@ -628,7 +636,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`crypto\runtime_has_pclmul`](../../docs/core_catalog/bindings/crypto.lm2#L6027)
 
-  **Call shape:**
+  **Call shape [`sodium_runtime_has_pclmul`](../../docs/core_catalog/bindings/crypto.lm2#L6027):**
 
   ```lm2
   crypto\libsodium\runtime_has_pclmul()
@@ -642,7 +650,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`crypto\runtime_has_rdrand`](../../docs/core_catalog/bindings/crypto.lm2#L6032)
 
-  **Call shape:**
+  **Call shape [`sodium_runtime_has_rdrand`](../../docs/core_catalog/bindings/crypto.lm2#L6032):**
 
   ```lm2
   crypto\libsodium\runtime_has_rdrand()
@@ -656,7 +664,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`crypto\runtime_has_sse2`](../../docs/core_catalog/bindings/crypto.lm2#L6037)
 
-  **Call shape:**
+  **Call shape [`sodium_runtime_has_sse2`](../../docs/core_catalog/bindings/crypto.lm2#L6037):**
 
   ```lm2
   crypto\libsodium\runtime_has_sse2()
@@ -670,7 +678,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`crypto\runtime_has_sse3`](../../docs/core_catalog/bindings/crypto.lm2#L6042)
 
-  **Call shape:**
+  **Call shape [`sodium_runtime_has_sse3`](../../docs/core_catalog/bindings/crypto.lm2#L6042):**
 
   ```lm2
   crypto\libsodium\runtime_has_sse3()
@@ -684,7 +692,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`crypto\runtime_has_sse41`](../../docs/core_catalog/bindings/crypto.lm2#L6047)
 
-  **Call shape:**
+  **Call shape [`sodium_runtime_has_sse41`](../../docs/core_catalog/bindings/crypto.lm2#L6047):**
 
   ```lm2
   crypto\libsodium\runtime_has_sse41()
@@ -698,7 +706,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`crypto\runtime_has_ssse3`](../../docs/core_catalog/bindings/crypto.lm2#L6052)
 
-  **Call shape:**
+  **Call shape [`sodium_runtime_has_ssse3`](../../docs/core_catalog/bindings/crypto.lm2#L6052):**
 
   ```lm2
   crypto\libsodium\runtime_has_ssse3()
@@ -747,10 +755,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **Result:** APR_NOTIMPL in case of no crypto support.
 
-  **Call shape:**
+  **Call shape [`apr_crypto_init`](../../docs/core_catalog/bindings/crypto.lm2#L362):**
 
   ```lm2
-  crypto\apr_util\crypto_init(pool := input_pool)
+  crypto\apr_util\crypto_init(input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -794,13 +802,21 @@ Creation and initialization prepare working state; reset returns it to the start
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`psa_crypto_init`](../../docs/core_catalog/bindings/crypto.lm2#L20760):**
+
+  ```lm2
+  crypto\mbedtls\psa_crypto_init()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
   Source: [crypto.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L78) · [crypto.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L106)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7fe679f8d7ddb9d9).
 
 - [`crypto\init`](../../docs/core_catalog/bindings/crypto.lm2#L6226)
 
-  **Call shape:**
+  **Call shape [`sodium_init`](../../docs/core_catalog/bindings/crypto.lm2#L6226):**
 
   ```lm2
   crypto\libsodium\init()
@@ -829,10 +845,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Set the threshold error level to handle globally all debug output. Debug messages that have a level over the threshold value are discarded. (Default value: 0 = No debug )
 
-  **Call shape:**
+  **Call shape [`mbedtls_debug_set_threshold`](../../docs/core_catalog/bindings/crypto.lm2#L10101):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_debug_set_threshold(threshold := input_threshold)
+  crypto\mbedtls\mbedtls_debug_set_threshold(input_threshold)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -847,10 +863,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** `0` on success.
 
-  **Call shape:**
+  **Call shape [`mbedtls_platform_set_exit`](../../docs/core_catalog/bindings/crypto.lm2#L9840):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_set_exit(exit_func := input_exit_func)
+  crypto\mbedtls\mbedtls_platform_set_exit(input_exit_func)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -865,10 +881,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** `0.`
 
-  **Call shape:**
+  **Call shape [`mbedtls_platform_set_fprintf`](../../docs/core_catalog/bindings/crypto.lm2#L9003):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_set_fprintf(fprintf_func := input_fprintf_func)
+  crypto\mbedtls\mbedtls_platform_set_fprintf(input_fprintf_func)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -883,10 +899,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** `0` on success.
 
-  **Call shape:**
+  **Call shape [`mbedtls_platform_set_nv_seed`](../../docs/core_catalog/bindings/crypto.lm2#L9058):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_set_nv_seed(nv_seed_read_func := input_nv_seed_read_func; nv_seed_write_func := input_nv_seed_write_func)
+  crypto\mbedtls\mbedtls_platform_set_nv_seed(input_nv_seed_read_func input_nv_seed_write_func)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -901,10 +917,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** `0` on success.
 
-  **Call shape:**
+  **Call shape [`mbedtls_platform_set_printf`](../../docs/core_catalog/bindings/crypto.lm2#L9042):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_set_printf(printf_func := input_printf_func)
+  crypto\mbedtls\mbedtls_platform_set_printf(input_printf_func)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -919,10 +935,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** `0`
 
-  **Call shape:**
+  **Call shape [`mbedtls_platform_set_setbuf`](../../docs/core_catalog/bindings/crypto.lm2#L9827):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_set_setbuf(setbuf_func := input_setbuf_func)
+  crypto\mbedtls\mbedtls_platform_set_setbuf(input_setbuf_func)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -937,10 +953,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** `0` on success.
 
-  **Call shape:**
+  **Call shape [`mbedtls_platform_set_snprintf`](../../docs/core_catalog/bindings/crypto.lm2#L9016):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_set_snprintf(snprintf_func := input_snprintf_func)
+  crypto\mbedtls\mbedtls_platform_set_snprintf(input_snprintf_func)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -955,10 +971,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** 0
 
-  **Call shape:**
+  **Call shape [`mbedtls_platform_set_time`](../../docs/core_catalog/bindings/crypto.lm2#L9070):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_set_time(time_func := input_time_func)
+  crypto\mbedtls\mbedtls_platform_set_time(input_time_func)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -973,10 +989,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** `0`
 
-  **Call shape:**
+  **Call shape [`mbedtls_platform_set_vsnprintf`](../../docs/core_catalog/bindings/crypto.lm2#L9029):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_set_vsnprintf(vsnprintf_func := input_vsnprintf_func)
+  crypto\mbedtls\mbedtls_platform_set_vsnprintf(input_vsnprintf_func)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -991,10 +1007,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** `0` on success.
 
-  **Call shape:**
+  **Call shape [`mbedtls_platform_setup`](../../docs/core_catalog/bindings/crypto.lm2#L21542):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_setup(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_platform_setup(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1007,10 +1023,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Set your alternate threading implementation function pointers and initialize global mutexes. If used, this function must be called once in the main thread before any other Mbed TLS function is called, and mbedtls_threading_free_alt() must be called once in the main thread after all other Mbed TLS functions.
 
-  **Call shape:**
+  **Call shape [`mbedtls_threading_set_alt`](../../docs/core_catalog/bindings/crypto.lm2#L12822):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_threading_set_alt(mutex_init := input_mutex_init; mutex_free := input_mutex_free; mutex_lock := input_mutex_lock; mutex_unlock := input_mutex_unlock)
+  crypto\mbedtls\mbedtls_threading_set_alt(input_mutex_init input_mutex_free input_mutex_lock input_mutex_unlock)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1023,10 +1039,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Set a pair of delays to watch (See `mbedtls_timing_get_delay`().)
 
-  **Call shape:**
+  **Call shape [`mbedtls_timing_set_delay`](../../docs/core_catalog/bindings/crypto.lm2#L13963):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_timing_set_delay(data := input_data; int_ms := input_int_ms; fin_ms := input_fin_ms)
+  crypto\mbedtls\mbedtls_timing_set_delay(input_data input_int_ms input_fin_ms)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1039,10 +1055,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Set the maximum number of ops allowed to be executed by an interruptible function in a single call.
 
-  **Call shape:**
+  **Call shape [`psa_interruptible_set_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L10071):**
 
   ```lm2
-  crypto\mbedtls\psa_interruptible_set_max_ops(max_ops := input_max_ops)
+  crypto\mbedtls\psa_interruptible_set_max_ops(input_max_ops)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1055,10 +1071,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   LCOV_EXCL_STOP
 
-  **Call shape:**
+  **Call shape [`sodium_set_misuse_handler`](../../docs/core_catalog/bindings/crypto.lm2#L2183):**
 
   ```lm2
-  crypto\libsodium\set_misuse_handler(handler := input_handler)
+  crypto\libsodium\set_misuse_handler(input_handler)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

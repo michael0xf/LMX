@@ -19,13 +19,13 @@ Work:
     int: id
     int: cents
     mark:
-        node\dirty\set(id; cents)
+        node\dirty\set(id cents)
     writeAll:
         @: rows node\dirty\entries()
         int: i 0
         while: i < length(rows)
             @: row rows[i]
-            node\db\upsert(row\id; row\cents)
+            node\db\upsert(row\id row\cents)
             i += 1
     ---
     flush:
@@ -92,7 +92,7 @@ Python uses dict, C# uses Dictionary, and LMX uses the supplied map. In all thre
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 226 | 18 |
+| LMX | 224 | 18 |
 | Python | 233 | 11 |
 | C# | 339 | 14 |
 

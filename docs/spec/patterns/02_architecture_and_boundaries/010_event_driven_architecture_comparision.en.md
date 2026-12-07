@@ -19,8 +19,8 @@ Publisher:
     @: sendEvent
     int: quantity
     publish:
-        sendEvent(destination := audit; quantity := quantity)
-        sendEvent(destination := stock; quantity := quantity)
+        sendEvent(destination := audit, quantity := quantity)
+        sendEvent(destination := stock, quantity := quantity)
 
 Consumer:
     int: total 0

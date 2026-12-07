@@ -48,7 +48,7 @@ C99Help_documents_yxml:
             c.lmx_documents_yxml_readonly_char_ab82662916: s
             return: size_t
             run:
-                return: document\markup\yxml_symlen(x := x; s := s)
+                return: document\markup\yxml_symlen(x s)
     ---
     Tests:
         []char: file "documents_yxml.help.lm2"
@@ -64,7 +64,7 @@ C99Help_documents_yxml:
             check:
                 @c.yxml_t: input00_00 x
                 c.lmx_documents_yxml_readonly_char_ab82662916: input00_01 s
-                size_t: actual00 C99Help_documents_yxml\Examples\usage\run(x := input00_00; s := input00_01)
+                size_t: actual00 C99Help_documents_yxml\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (4)
                     return: 0
                 return: 1

@@ -7,6 +7,6 @@ Caller:
     @: captures 0
     return: int
     run:
-        return: matches(utf8Text("ab"); then(patterns := ("a" "b")))
+        return: matches(utf8Text("ab"), then(patterns := ("a" "b")))
 
 Caller\run()

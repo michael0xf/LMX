@@ -43,8 +43,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 840 | 1379 | 41 |
-| LMX функциональный | <span style="color:#176233"><u>108</u></span> | 149 | 6 |
+| LMX процедурный | 835 | 1374 | 41 |
+| LMX функциональный | <span style="color:#176233"><u>107</u></span> | 148 | 6 |
 | Perl | 125 | 173 | 8 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -61,10 +61,10 @@ Example:
         int: kind []@
         int: uniform 1
         bigint: count 0
-        @: sizes FxSeqAllocate\make([]@; length(rows))
+        @: sizes FxSeqAllocate\make([]@, length(rows))
         int: i 0
         while: i < length(rows)
-            @: part FxSeqRead\read(rows; i)
+            @: part FxSeqRead\read(rows i)
             @: info FxSeqInfo\get(part)
             if: i = 0
                 kind := info\arrayType
@@ -76,26 +76,26 @@ Example:
             i += 1
         if: uniform = 0
             kind := []@
-        @: out FxSeqAllocate\make(kind; 0)
+        @: out FxSeqAllocate\make(kind 0)
         @: info FxSeqInfo\get(out)
         if: count > info\maxLength
             throw: SequenceSize()
         int: size count
-        sys\resize(out; size)
+        sys\resize(out size)
         int: at 0
         i := 0
         while: i < length(rows)
-            @: part FxSeqRead\read(rows; i)
+            @: part FxSeqRead\read(rows i)
             int: j 0
             while: j < length(part)
-                FxSeqStore\write(out; at; FxSeqRead\read(part; j))
+                FxSeqStore\write(out, at, FxSeqRead\read(part j))
                 at += 1
                 j += 1
             i += 1
         return: (out; sizes)
 ```
 
-[Полный исходник](source/lmx/procedural/P13.lm3). 840 непробельных символов; 41 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/P13.lm3). 835 непробельных символов; 41 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -105,10 +105,10 @@ Example:
     return: @
     run:
         throws: copy(@concat\throws) copy(@map\throws)
-        return: (concat(rows); map(rows; length))
+        return: (concat(rows); map(rows length))
 ```
 
-[Полный исходник](source/lmx/P13.lm3). 108 непробельных символов; 6 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/P13.lm3). 107 непробельных символов; 6 непустых строк. Все объявления и Throws включены.
 
 ## Perl
 

@@ -31,10 +31,10 @@ Frames enter a transmit queue or receive processing with an identifier and paylo
 
   True if successfully processed, false if any of the arguments are invalid. Other failures are reported via the counters. This function should not be invoked from the callbacks. Subscription callbacks may run synchronously before this function returns. The lifetime of can_data can end after this function returns. Dominant steady-state cost is log-time subscription/session lookup; RX memory is allocated only when new state is needed, and multi-frame payload ownership is transferred via origin.
 
-  **Call shape:**
+  **Call shape [`canard_ingest_frame`](../../docs/core_catalog/bindings/net.lm2#L1159):**
 
   ```lm2
-  net\can\libcanard\canard_ingest_frame(self := input_self; timestamp := input_timestamp; iface_index := input_iface_index; extended_can_id := input_extended_can_id; can_data := input_can_data)
+  net\can\libcanard\canard_ingest_frame(input_self input_timestamp input_iface_index input_extended_can_id input_can_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -54,10 +54,10 @@ A filter selects accepted identifiers; addressing associates frames with nodes a
 
   This can be invoked after initialization to manually assign the desired node-ID. This does not disable the occupancy/collision monitoring; the assigned ID will be changed if a collision is found. Started multi-frame TX continuations are canceled and filter reconfiguration is scheduled at next canard_poll(). Anonymous node-ID is not allowed. Zero is fine only if compatibility with legacy protocol is not needed. Returns false if any of the arguments are invalid.
 
-  **Call shape:**
+  **Call shape [`canard_set_node_id`](../../docs/core_catalog/bindings/net.lm2#L1294):**
 
   ```lm2
-  net\can\libcanard\canard_set_node_id(self := input_self; node_id := input_node_id)
+  net\can\libcanard\canard_set_node_id(input_self input_node_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -81,10 +81,10 @@ Completion operations close an exchange or release resources owned by an object.
 
   The application MUST destroy all subscriptions before invoking this (this is asserted). The application MUST also release all retained TX frame views before invoking this. The TX queue will be purged automatically if not empty.
 
-  **Call shape:**
+  **Call shape [`canard_destroy`](../../docs/core_catalog/bindings/net.lm2#L887):**
 
   ```lm2
-  net\can\libcanard\canard_destroy(self := input_self)
+  net\can\libcanard\canard_destroy(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -110,10 +110,10 @@ The following methods operate on the selected family’s state and data.
 
   Returns the installed subscription if found, otherwise NULL. Invalid kind values also return NULL. Complexity is log-time in the subscription set of the requested kind.
 
-  **Call shape:**
+  **Call shape [`canard_find_subscription`](../../docs/core_catalog/bindings/net.lm2#L1372):**
 
   ```lm2
-  net\can\libcanard\canard_find_subscription(self := input_self; kind := input_kind; port_id := input_port_id)
+  net\can\libcanard\canard_find_subscription(input_self input_kind input_port_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -126,10 +126,10 @@ The following methods operate on the selected family’s state and data.
 
   Returns a bitmap of interfaces that have pending transmissions. This is useful for IO multiplexing.
 
-  **Call shape:**
+  **Call shape [`canard_pending_ifaces`](../../docs/core_catalog/bindings/net.lm2#L920):**
 
   ```lm2
-  net\can\libcanard\canard_pending_ifaces(self := input_self)
+  net\can\libcanard\canard_pending_ifaces(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -142,10 +142,10 @@ The following methods operate on the selected family’s state and data.
 
   This must be invoked periodically to ensure liveliness. The function must be called asap once any of the interfaces for which there are pending outgoing transfers become writable, and not less frequently than once in a few milliseconds. The invocation rate defines the resolution of deadline handling. Work is proportional to expired/pending TX work; dirty RX filters may add subscription-dependent one-time cost. This is also where deferred hardware filter reconfiguration is attempted.
 
-  **Call shape:**
+  **Call shape [`canard_poll`](../../docs/core_catalog/bindings/net.lm2#L1307):**
 
   ```lm2
-  net\can\libcanard\canard_poll(self := input_self; tx_ready_iface_bitmap := input_tx_ready_iface_bitmap)
+  net\can\libcanard\canard_poll(input_self input_tx_ready_iface_bitmap)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -156,10 +156,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`net\can\canard_publish_13b`](../../docs/core_catalog/bindings/net.lm2#L1206)
 
-  **Call shape:**
+  **Call shape [`canard_publish_13b`](../../docs/core_catalog/bindings/net.lm2#L1206):**
 
   ```lm2
-  net\can\libcanard\canard_publish_13b(self := input_self; deadline := input_deadline; iface_bitmap := input_iface_bitmap; priority := input_priority; subject_id := input_subject_id; transfer_id := input_transfer_id; payload := input_payload; user_context := input_user_context)
+  net\can\libcanard\canard_publish_13b(input_self input_deadline input_iface_bitmap input_priority input_subject_id input_transfer_id input_payload input_user_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -172,10 +172,10 @@ The following methods operate on the selected family’s state and data.
 
   Enqueue a message transfer on the specified interfaces. Use CANARD_IFACE_BITMAP_ALL to send on all interfaces. The bitmap is ANDed with the node's available interfaces set at init; a transfer targeting no available interface is enqueued nowhere and false is returned. Message ordering observed on the bus is guaranteed per subject as long as the priority of later messages is not higher (numerically not lower) than that of earlier messages. The context is passed into the tx() vtable function.
 
-  **Call shape:**
+  **Call shape [`canard_publish_16b`](../../docs/core_catalog/bindings/net.lm2#L1222):**
 
   ```lm2
-  net\can\libcanard\canard_publish_16b(self := input_self; deadline := input_deadline; iface_bitmap := input_iface_bitmap; priority := input_priority; subject_id := input_subject_id; transfer_id := input_transfer_id; payload := input_payload; user_context := input_user_context)
+  net\can\libcanard\canard_publish_16b(input_self input_deadline input_iface_bitmap input_priority input_subject_id input_transfer_id input_payload input_user_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -188,10 +188,10 @@ The following methods operate on the selected family’s state and data.
 
   Release a TX frame retained earlier. self shall own the underlying tx_frame resource. This is not applicable to RX payload views.
 
-  **Call shape:**
+  **Call shape [`canard_refcount_dec`](../../docs/core_catalog/bindings/net.lm2#L1017):**
 
   ```lm2
-  net\can\libcanard\canard_refcount_dec(self := input_self; obj := input_obj)
+  net\can\libcanard\canard_refcount_dec(input_self input_obj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -204,10 +204,10 @@ The following methods operate on the selected family’s state and data.
 
   Retain a TX frame view obtained from tx() so it may outlive the callback and the TX queue entry. The retained view must be released before canard_destroy() is invoked on the owning instance. This is not applicable to RX payload views.
 
-  **Call shape:**
+  **Call shape [`canard_refcount_inc`](../../docs/core_catalog/bindings/net.lm2#L899):**
 
   ```lm2
-  net\can\libcanard\canard_refcount_inc(obj := input_obj)
+  net\can\libcanard\canard_refcount_inc(input_obj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -220,10 +220,10 @@ The following methods operate on the selected family’s state and data.
 
   Enqueue a service request on all ifaces; other semantics, failure modes, and memory model match canard_publish().
 
-  **Call shape:**
+  **Call shape [`canard_request`](../../docs/core_catalog/bindings/net.lm2#L1004):**
 
   ```lm2
-  net\can\libcanard\canard_request(self := input_self; deadline := input_deadline; priority := input_priority; service_id := input_service_id; server_node_id := input_server_node_id; transfer_id := input_transfer_id; payload := input_payload; user_context := input_user_context)
+  net\can\libcanard\canard_request(input_self input_deadline input_priority input_service_id input_server_node_id input_transfer_id input_payload input_user_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -236,10 +236,10 @@ The following methods operate on the selected family’s state and data.
 
   Enqueue a service response on all ifaces; other semantics, failure modes, and memory model match canard_publish().
 
-  **Call shape:**
+  **Call shape [`canard_respond`](../../docs/core_catalog/bindings/net.lm2#L979):**
 
   ```lm2
-  net\can\libcanard\canard_respond(self := input_self; deadline := input_deadline; priority := input_priority; service_id := input_service_id; client_node_id := input_client_node_id; transfer_id := input_transfer_id; payload := input_payload; user_context := input_user_context)
+  net\can\libcanard\canard_respond(input_self input_deadline input_priority input_service_id input_client_node_id input_transfer_id input_payload input_user_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -250,10 +250,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`net\can\canard_subscribe_13b`](../../docs/core_catalog/bindings/net.lm2#L1265)
 
-  **Call shape:**
+  **Call shape [`canard_subscribe_13b`](../../docs/core_catalog/bindings/net.lm2#L1265):**
 
   ```lm2
-  net\can\libcanard\canard_subscribe_13b(self := input_self; subscription := input_subscription; subject_id := input_subject_id; extent := input_extent; transfer_id_timeout := input_transfer_id_timeout; vtable := input_vtable)
+  net\can\libcanard\canard_subscribe_13b(input_self input_subscription input_subject_id input_extent input_transfer_id_timeout input_vtable)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -266,10 +266,10 @@ The following methods operate on the selected family’s state and data.
 
   Register a new subscription on a subject with 13-bit or 16-bit ID. There may be at most one subscription per subject-ID under each ID size; IDs of different sizes do not collide. The subscription instance must not be moved while in use.
 
-  **Call shape:**
+  **Call shape [`canard_subscribe_16b`](../../docs/core_catalog/bindings/net.lm2#L1278):**
 
   ```lm2
-  net\can\libcanard\canard_subscribe_16b(self := input_self; subscription := input_subscription; subject_id := input_subject_id; extent := input_extent; transfer_id_timeout := input_transfer_id_timeout; vtable := input_vtable)
+  net\can\libcanard\canard_subscribe_16b(input_self input_subscription input_subject_id input_extent input_transfer_id_timeout input_vtable)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -282,10 +282,10 @@ The following methods operate on the selected family’s state and data.
 
   Unicast transfers in Cyphal/CAN v1.1 are supposed to be modeled as requests to service-ID 511, with a 128-element array of transfer-ID counters, one per remote. Some large nonzero transfer-ID timeout is required to satisfy the deduplication requirement. This is outside of the scope of this library so it's not implemented here. There may be at most one request subscription per service-ID. Subscription updates are log-time; per-remote RX session state is allocated lazily on demand. Return semantics match canard_subscribe_16b().
 
-  **Call shape:**
+  **Call shape [`canard_subscribe_request`](../../docs/core_catalog/bindings/net.lm2#L1246):**
 
   ```lm2
-  net\can\libcanard\canard_subscribe_request(self := input_self; subscription := input_subscription; service_id := input_service_id; extent := input_extent; transfer_id_timeout := input_transfer_id_timeout; vtable := input_vtable)
+  net\can\libcanard\canard_subscribe_request(input_self input_subscription input_service_id input_extent input_transfer_id_timeout input_vtable)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -298,10 +298,10 @@ The following methods operate on the selected family’s state and data.
 
   There may be at most one response subscription per service-ID. Response transfers necessarily have a zero transfer-ID timeout: https://github.com/OpenCyphal/libcanard/issues/247. Subscription updates are log-time; per-remote RX session state is allocated lazily on demand. Return semantics match canard_subscribe_16b().
 
-  **Call shape:**
+  **Call shape [`canard_subscribe_response`](../../docs/core_catalog/bindings/net.lm2#L953):**
 
   ```lm2
-  net\can\libcanard\canard_subscribe_response(self := input_self; subscription := input_subscription; service_id := input_service_id; extent := input_extent; vtable := input_vtable)
+  net\can\libcanard\canard_subscribe_response(input_self input_subscription input_service_id input_extent input_vtable)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -314,10 +314,10 @@ The following methods operate on the selected family’s state and data.
 
   This can be used to undo all kinds of subscriptions, incl. v0. Complexity is log-time in the subscription set plus linear in the number of remote sessions owned by it.
 
-  **Call shape:**
+  **Call shape [`canard_unsubscribe`](../../docs/core_catalog/bindings/net.lm2#L1085):**
 
   ```lm2
-  net\can\libcanard\canard_unsubscribe(self := input_self; subscription := input_subscription)
+  net\can\libcanard\canard_unsubscribe(input_self input_subscription)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -330,10 +330,10 @@ The following methods operate on the selected family’s state and data.
 
   Computes the CRC-16/CCITT-FALSE checksum of the data type signature in the little-endian byte order. This value is then used to seed the transfer CRC for UAVCAN v0 and DroneCAN transfers.
 
-  **Call shape:**
+  **Call shape [`canard_v0_crc_seed_from_data_type_signature`](../../docs/core_catalog/bindings/net.lm2#L932):**
 
   ```lm2
-  net\can\libcanard\canard_v0_crc_seed_from_data_type_signature(data_type_signature := input_data_type_signature)
+  net\can\libcanard\canard_v0_crc_seed_from_data_type_signature(input_data_type_signature)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -346,10 +346,10 @@ The following methods operate on the selected family’s state and data.
 
   --------------------------------- UAVCAN v0 & DroneCAN legacy compatibility API ---------------------------------
 
-  **Call shape:**
+  **Call shape [`canard_v0_publish`](../../docs/core_catalog/bindings/net.lm2#L1137):**
 
   ```lm2
-  net\can\libcanard\canard_v0_publish(self := input_self; deadline := input_deadline; iface_bitmap := input_iface_bitmap; priority := input_priority; data_type_id := input_data_type_id; crc_seed := input_crc_seed; transfer_id := input_transfer_id; payload := input_payload; user_context := input_user_context)
+  net\can\libcanard\canard_v0_publish(input_self input_deadline input_iface_bitmap input_priority input_data_type_id input_crc_seed input_transfer_id input_payload input_user_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -362,10 +362,10 @@ The following methods operate on the selected family’s state and data.
 
   Enqueue a legacy v0 service request on all interfaces. A nonzero local node-ID and a nonzero destination node-ID are required; other TX semantics match canard_v0_publish().
 
-  **Call shape:**
+  **Call shape [`canard_v0_request`](../../docs/core_catalog/bindings/net.lm2#L1072):**
 
   ```lm2
-  net\can\libcanard\canard_v0_request(self := input_self; deadline := input_deadline; priority := input_priority; data_type_id := input_data_type_id; crc_seed := input_crc_seed; server_node_id := input_server_node_id; transfer_id := input_transfer_id; payload := input_payload; user_context := input_user_context)
+  net\can\libcanard\canard_v0_request(input_self input_deadline input_priority input_data_type_id input_crc_seed input_server_node_id input_transfer_id input_payload input_user_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -378,10 +378,10 @@ The following methods operate on the selected family’s state and data.
 
   Enqueue a legacy v0 service response on all interfaces. A nonzero local node-ID and a nonzero destination node-ID are required; other TX semantics match canard_v0_publish().
 
-  **Call shape:**
+  **Call shape [`canard_v0_respond`](../../docs/core_catalog/bindings/net.lm2#L1045):**
 
   ```lm2
-  net\can\libcanard\canard_v0_respond(self := input_self; deadline := input_deadline; priority := input_priority; data_type_id := input_data_type_id; crc_seed := input_crc_seed; client_node_id := input_client_node_id; transfer_id := input_transfer_id; payload := input_payload; user_context := input_user_context)
+  net\can\libcanard\canard_v0_respond(input_self input_deadline input_priority input_data_type_id input_crc_seed input_client_node_id input_transfer_id input_payload input_user_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -394,10 +394,10 @@ The following methods operate on the selected family’s state and data.
 
   Register a legacy v0 message subscription. Subscription updates are log-time; per-remote RX session state is allocated lazily on demand. Return semantics match canard_subscribe_16b(). Anonymous v0 messages carry only the 2 low data-type-ID bits, so only data_type_id in [0,3] can receive them.
 
-  **Call shape:**
+  **Call shape [`canard_v0_subscribe`](../../docs/core_catalog/bindings/net.lm2#L1332):**
 
   ```lm2
-  net\can\libcanard\canard_v0_subscribe(self := input_self; subscription := input_subscription; data_type_id := input_data_type_id; crc_seed := input_crc_seed; extent := input_extent; transfer_id_timeout := input_transfer_id_timeout; vtable := input_vtable)
+  net\can\libcanard\canard_v0_subscribe(input_self input_subscription input_data_type_id input_crc_seed input_extent input_transfer_id_timeout input_vtable)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -410,10 +410,10 @@ The following methods operate on the selected family’s state and data.
 
   Register a legacy v0 request subscription. Subscription updates are log-time; per-remote RX session state is allocated lazily on demand. Return semantics match canard_subscribe_16b().
 
-  **Call shape:**
+  **Call shape [`canard_v0_subscribe_request`](../../docs/core_catalog/bindings/net.lm2#L1356):**
 
   ```lm2
-  net\can\libcanard\canard_v0_subscribe_request(self := input_self; subscription := input_subscription; data_type_id := input_data_type_id; crc_seed := input_crc_seed; extent := input_extent; transfer_id_timeout := input_transfer_id_timeout; vtable := input_vtable)
+  net\can\libcanard\canard_v0_subscribe_request(input_self input_subscription input_data_type_id input_crc_seed input_extent input_transfer_id_timeout input_vtable)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -426,10 +426,10 @@ The following methods operate on the selected family’s state and data.
 
   Register a legacy v0 response subscription. Response transfers necessarily have a zero transfer-ID timeout. Subscription updates are log-time; per-remote RX session state is allocated lazily on demand. Return semantics match canard_subscribe_16b().
 
-  **Call shape:**
+  **Call shape [`canard_v0_subscribe_response`](../../docs/core_catalog/bindings/net.lm2#L1182):**
 
   ```lm2
-  net\can\libcanard\canard_v0_subscribe_response(self := input_self; subscription := input_subscription; data_type_id := input_data_type_id; crc_seed := input_crc_seed; extent := input_extent; vtable := input_vtable)
+  net\can\libcanard\canard_v0_subscribe_response(input_self input_subscription input_data_type_id input_crc_seed input_extent input_vtable)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -451,7 +451,7 @@ Examples:
         c.lmx_control_extra_libcanard_readonly_uint64_t_1e4a96f315: data_type_signature
         return: c.uint16_t
         run:
-            return: net\can\canard_v0_crc_seed_from_data_type_signature(data_type_signature := data_type_signature)
+            return: net\can\canard_v0_crc_seed_from_data_type_signature(data_type_signature)
 ```
 
 Native inputs of this example:
@@ -474,10 +474,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`net\can\canard_kind_version`](../../docs/core_catalog/bindings/net.lm2#L909)
 
-  **Call shape:**
+  **Call shape [`canard_kind_version`](../../docs/core_catalog/bindings/net.lm2#L909):**
 
   ```lm2
-  net\can\libcanard\canard_kind_version(kind := input_kind)
+  net\can\libcanard\canard_kind_version(input_kind)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -500,10 +500,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
   The TX queue is shared between all redundant interfaces with deduplication (each frame is enqueued only once). The capacity set here is therefore the total capacity across all interfaces.
 
-  **Call shape:**
+  **Call shape [`canard_new`](../../docs/core_catalog/bindings/net.lm2#L1109):**
 
   ```lm2
-  net\can\libcanard\canard_new(self := input_self; vtable := input_vtable; memory := input_memory; iface_bitmap := input_iface_bitmap; tx_queue_capacity := input_tx_queue_capacity; prng_seed := input_prng_seed; filter_count := input_filter_count)
+  net\can\libcanard\canard_new(input_self input_vtable input_memory input_iface_bitmap input_tx_queue_capacity input_prng_seed input_filter_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

@@ -148,7 +148,7 @@ TYPE remains unconsumed for the common parser. A missing closing bracket is a
 source error. This cursor-return contract, including full conditional slice
 bounds and context-sensitive `::`, is part of production acceptance.
 
-`term(context; outputIndex; reductionIndex)` obtains the next actual value. In a
+`term(context outputIndex reductionIndex)` obtains the next actual value. In a
 binary indexed plan it calls the selected kernel on mapped actuals; in a unary
 reduction it reads one reached input. This ordinary callback also supports a
 map-before-reduce plan without storing a temporary Array. No reduced axes means
@@ -201,7 +201,7 @@ A source-dependent saved view retains its source under the ordinary lifetime
 contract. Temporary fusion plans need not publish persistent view objects.
 Aliasing, overlapping windows and repeated addresses restrict writing.
 
-`allocate(context; layout)` uses the existing full-type constructor. It directly
+`allocate(context layout)` uses the existing full-type constructor. It directly
 constructs a valid shaped result with its complete canonical TypeRef. An empty
 invalid `[2][3]int` followed by resize, hidden retag or first-element type probe
 is not acceptable. A dense result shape is frame + resultCellShape. Structural
@@ -252,7 +252,7 @@ Source inventory and reference-plan checks here do not replace that acceptance.
 
 ## Shared integer matrix power
 
-`FxMatrixPower\power(context; matrix; exponent)` in
+`FxMatrixPower\power(context matrix exponent)` in
 [src/array_expression_ops.lmx](src/array_expression_ops.lmx) is the one binary
 power loop. The exponent is the admitted machine `int` of this entry; a larger
 integer requires a separately admitted exponent profile, never silent
@@ -305,7 +305,7 @@ PreparedMatrixPower:
     return: @
     run:
         throws: copy(@FxMatrixPower\power\throws)
-        return: FxMatrixPower\power(context; matrix; exponent)
+        return: FxMatrixPower\power(context matrix exponent)
 ```
 
 The body of the algorithm is stored only in the linked source. Canonical

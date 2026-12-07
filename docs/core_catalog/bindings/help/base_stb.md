@@ -4,18 +4,20 @@ Pinned source version: `snapshot 6b5799bae8a1`. License: MIT OR public-domain de
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_9ffe55bb7492a493"></a>
 ## `hexwave_change`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `hex` | `HexWave *` | Parameter of the source C declaration. |
-| `reflect` | `int` | Parameter of the source C declaration. |
-| `peak_time` | `float` | Parameter of the source C declaration. |
-| `half_height` | `float` | Parameter of the source C declaration. |
-| `zero_wait` | `float` | Parameter of the source C declaration. |
+| `hex` | `@c.HexWave` | — |
+| `reflect` | `int` | — |
+| `peak_time` | `float` | — |
+| `half_height` | `float` | — |
+| `zero_wait` | `float` | — |
 
 ```c
 STB_HEXWAVE_DEF void hexwave_change ( HexWave * hex , int reflect , float peak_time , float half_height , float zero_wait )
@@ -30,10 +32,10 @@ zero_wait is clamped to 0..1
 
 **Native result:** `STB_HEXWAVE_DEF void`.
 
-**Call shape:**
+**Call shape [`hexwave_change`](../image.lm2#L68980):**
 
 ```lm2
-image\stb\hexwave_change(hex := input_hex; reflect := input_reflect; peak_time := input_peak_time; half_height := input_half_height; zero_wait := input_zero_wait)
+image\stb\hexwave_change(input_hex input_reflect input_peak_time input_half_height input_zero_wait)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -46,13 +48,13 @@ Source: [stb_hexwave.h:242](https://github.com/nothings/stb/blob/6b5799bae8a1fe3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `hex` | `HexWave *` | Parameter of the source C declaration. |
-| `reflect` | `int` | Parameter of the source C declaration. |
-| `peak_time` | `float` | Parameter of the source C declaration. |
-| `half_height` | `float` | Parameter of the source C declaration. |
-| `zero_wait` | `float` | Parameter of the source C declaration. |
+| `hex` | `@c.HexWave` | — |
+| `reflect` | `int` | — |
+| `peak_time` | `float` | — |
+| `half_height` | `float` | — |
+| `zero_wait` | `float` | — |
 
 ```c
 STB_HEXWAVE_DEF void hexwave_create ( HexWave * hex , int reflect , float peak_time , float half_height , float zero_wait )
@@ -62,10 +64,10 @@ user_buffer: pass in same parameter as passed to hexwave_init
 
 **Native result:** `STB_HEXWAVE_DEF void`.
 
-**Call shape:**
+**Call shape [`hexwave_create`](../image.lm2#L68990):**
 
 ```lm2
-image\stb\hexwave_create(hex := input_hex; reflect := input_reflect; peak_time := input_peak_time; half_height := input_half_height; zero_wait := input_zero_wait)
+image\stb\hexwave_create(input_hex input_reflect input_peak_time input_half_height input_zero_wait)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -78,12 +80,12 @@ Source: [stb_hexwave.h:239](https://github.com/nothings/stb/blob/6b5799bae8a1fe3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `output` | `float *` | Parameter of the source C declaration. |
-| `num_samples` | `int` | Parameter of the source C declaration. |
-| `hex` | `HexWave *` | Parameter of the source C declaration. |
-| `freq` | `float` | Parameter of the source C declaration. |
+| `output` | `@float` | — |
+| `num_samples` | `int` | — |
+| `hex` | `@c.HexWave` | — |
+| `freq` | `float` | — |
 
 ```c
 STB_HEXWAVE_DEF void hexwave_generate_samples ( float * output , int num_samples , HexWave * hex , float freq )
@@ -93,10 +95,10 @@ see docs
 
 **Native result:** `STB_HEXWAVE_DEF void`.
 
-**Call shape:**
+**Call shape [`hexwave_generate_samples`](../image.lm2#L70191):**
 
 ```lm2
-image\stb\hexwave_generate_samples(output := input_output; num_samples := input_num_samples; hex := input_hex; freq := input_freq)
+image\stb\hexwave_generate_samples(input_output input_num_samples input_hex input_freq)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -109,11 +111,11 @@ Source: [stb_hexwave.h:250](https://github.com/nothings/stb/blob/6b5799bae8a1fe3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `width` | `int` | Parameter of the source C declaration. |
-| `oversample` | `int` | Parameter of the source C declaration. |
-| `user_buffer` | `float *` | Parameter of the source C declaration. |
+| `width` | `int` | — |
+| `oversample` | `int` | — |
+| `user_buffer` | `@float` | — |
 
 ```c
 STB_HEXWAVE_DEF void hexwave_init ( int width , int oversample , float * user_buffer )
@@ -123,10 +125,10 @@ buffer should be NULL or must be 4*(width*(oversample+1)*2 +
 
 **Native result:** `STB_HEXWAVE_DEF void`.
 
-**Call shape:**
+**Call shape [`hexwave_init`](../image.lm2#L68877):**
 
 ```lm2
-image\stb\hexwave_init(width := input_width; oversample := input_oversample; user_buffer := input_user_buffer)
+image\stb\hexwave_init(input_width input_oversample input_user_buffer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -139,9 +141,9 @@ Source: [stb_hexwave.h:556](https://github.com/nothings/stb/blob/6b5799bae8a1fe3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `user_buffer` | `float *` | optional, if provided the library will perform no allocations. |
+| `user_buffer` | `@float` | optional, if provided the library will perform no allocations. |
 
 ```c
 STB_HEXWAVE_DEF void hexwave_shutdown ( float * user_buffer )
@@ -153,10 +155,10 @@ width can be larger than 64 if you define STB_HEXWAVE_MAX_BLEP_LENGTH to a large
 
 **Native result:** `STB_HEXWAVE_DEF void`.
 
-**Call shape:**
+**Call shape [`hexwave_shutdown`](../image.lm2#L70471):**
 
 ```lm2
-image\stb\hexwave_shutdown(user_buffer := input_user_buffer)
+image\stb\hexwave_shutdown(input_user_buffer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -169,11 +171,11 @@ Source: [stb_hexwave.h:229](https://github.com/nothings/stb/blob/6b5799bae8a1fe3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lexer` | `const stb_lexer *` | Parameter of the source C declaration. |
-| `where` | `const char *` | Parameter of the source C declaration. |
-| `loc` | `stb_lex_location *` | Parameter of the source C declaration. |
+| `lexer` | `c.lmx_base_stb_readonly_stb_lexer_4f7f469d83` | — |
+| `where` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `loc` | `@c.stb_lex_location` | — |
 
 ```c
 extern void stb_c_lexer_get_location ( const stb_lexer * lexer , const char * where , stb_lex_location * loc )
@@ -183,10 +185,10 @@ this function returns non-zero if a token is parsed, or 0 if at EOF Output: - le
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stb_c_lexer_get_location`](../image.lm2#L68511):**
 
 ```lm2
-image\stb\stb_c_lexer_get_location(lexer := input_lexer; where := input_where; loc := input_loc)
+image\stb\stb_c_lexer_get_location(input_lexer input_where input_loc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -199,9 +201,9 @@ Source: [stb_c_lexer.h:164](https://github.com/nothings/stb/blob/6b5799bae8a1fe3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lexer` | `stb_lexer *` | Parameter of the source C declaration. |
+| `lexer` | `@c.stb_lexer` | — |
 
 ```c
 extern int stb_c_lexer_get_token ( stb_lexer * lexer )
@@ -216,10 +218,10 @@ library will just return parse errors.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stb_c_lexer_get_token`](../image.lm2#L70355):**
 
 ```lm2
-image\stb\stb_c_lexer_get_token(lexer := input_lexer)
+image\stb\stb_c_lexer_get_token(input_lexer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -232,13 +234,13 @@ Source: [stb_c_lexer.h:151](https://github.com/nothings/stb/blob/6b5799bae8a1fe3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lexer` | `stb_lexer *` | Parameter of the source C declaration. |
-| `input_stream` | `const char *` | Parameter of the source C declaration. |
-| `input_stream_end` | `const char *` | Parameter of the source C declaration. |
-| `string_store` | `char *` | Parameter of the source C declaration. |
-| `store_length` | `int` | Parameter of the source C declaration. |
+| `lexer` | `@c.stb_lexer` | — |
+| `input_stream` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `input_stream_end` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `string_store` | `@char` | — |
+| `store_length` | `int` | — |
 
 ```c
 extern void stb_c_lexer_init ( stb_lexer * lexer , const char * input_stream , const char * input_stream_end , char * string_store , int store_length )
@@ -248,10 +250,10 @@ API function
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stb_c_lexer_init`](../image.lm2#L69298):**
 
 ```lm2
-image\stb\stb_c_lexer_init(lexer := input_lexer; input_stream := input_input_stream; input_stream_end := input_input_stream_end; string_store := input_string_store; store_length := input_store_length)
+image\stb\stb_c_lexer_init(input_lexer input_input_stream input_input_stream_end input_string_store input_store_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -264,10 +266,10 @@ Source: [stb_c_lexer.h:297](https://github.com/nothings/stb/blob/6b5799bae8a1fe3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `unsigned char *` | Parameter of the source C declaration. |
-| `src_r_one_byte_per_pixel` | `const unsigned char *` | Parameter of the source C declaration. |
+| `dest` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `src_r_one_byte_per_pixel` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
 
 ```c
 STBDDEF void stb_compress_bc4_block ( unsigned char * dest , const unsigned char * src_r_one_byte_per_pixel )
@@ -275,10 +277,10 @@ STBDDEF void stb_compress_bc4_block ( unsigned char * dest , const unsigned char
 
 **Native result:** `STBDDEF void`.
 
-**Call shape:**
+**Call shape [`stb_compress_bc4_block`](../image.lm2#L68835):**
 
 ```lm2
-image\stb\stb_compress_bc4_block(dest := input_dest; src_r_one_byte_per_pixel := input_src_r_one_byte_per_pixel)
+image\stb\stb_compress_bc4_block(input_dest input_src_r_one_byte_per_pixel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -293,10 +295,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `unsigned char *` | Parameter of the source C declaration. |
-| `src_rg_two_byte_per_pixel` | `const unsigned char *` | Parameter of the source C declaration. |
+| `dest` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `src_rg_two_byte_per_pixel` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
 
 ```c
 STBDDEF void stb_compress_bc5_block ( unsigned char * dest , const unsigned char * src_rg_two_byte_per_pixel )
@@ -304,10 +306,10 @@ STBDDEF void stb_compress_bc5_block ( unsigned char * dest , const unsigned char
 
 **Native result:** `STBDDEF void`.
 
-**Call shape:**
+**Call shape [`stb_compress_bc5_block`](../image.lm2#L68846):**
 
 ```lm2
-image\stb\stb_compress_bc5_block(dest := input_dest; src_rg_two_byte_per_pixel := input_src_rg_two_byte_per_pixel)
+image\stb\stb_compress_bc5_block(input_dest input_src_rg_two_byte_per_pixel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -322,12 +324,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `unsigned char *` | Parameter of the source C declaration. |
-| `src_rgba_four_bytes_per_pixel` | `const unsigned char *` | Parameter of the source C declaration. |
-| `alpha` | `int` | Parameter of the source C declaration. |
-| `mode` | `int` | Parameter of the source C declaration. |
+| `dest` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `src_rgba_four_bytes_per_pixel` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `alpha` | `int` | — |
+| `mode` | `int` | — |
 
 ```c
 STBDDEF void stb_compress_dxt_block ( unsigned char * dest , const unsigned char * src_rgba_four_bytes_per_pixel , int alpha , int mode )
@@ -335,10 +337,10 @@ STBDDEF void stb_compress_dxt_block ( unsigned char * dest , const unsigned char
 
 **Native result:** `STBDDEF void`.
 
-**Call shape:**
+**Call shape [`stb_compress_dxt_block`](../image.lm2#L68862):**
 
 ```lm2
-image\stb\stb_compress_dxt_block(dest := input_dest; src_rgba_four_bytes_per_pixel := input_src_rgba_four_bytes_per_pixel; alpha := input_alpha; mode := input_mode)
+image\stb\stb_compress_dxt_block(input_dest input_src_rgba_four_bytes_per_pixel input_alpha input_mode)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -353,10 +355,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value_to_be_divided` | `int` | Parameter of the source C declaration. |
-| `value_to_divide_by` | `int` | Parameter of the source C declaration. |
+| `value_to_be_divided` | `int` | — |
+| `value_to_divide_by` | `int` | — |
 
 ```c
 extern int stb_div_eucl ( int value_to_be_divided , int value_to_divide_by )
@@ -364,10 +366,10 @@ extern int stb_div_eucl ( int value_to_be_divided , int value_to_divide_by )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stb_div_eucl`](../image.lm2#L68090):**
 
 ```lm2
-image\stb\stb_div_eucl(value_to_be_divided := input_value_to_be_divided; value_to_divide_by := input_value_to_divide_by)
+image\stb\stb_div_eucl(input_value_to_be_divided input_value_to_divide_by)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -382,10 +384,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value_to_be_divided` | `int` | Parameter of the source C declaration. |
-| `value_to_divide_by` | `int` | Parameter of the source C declaration. |
+| `value_to_be_divided` | `int` | — |
+| `value_to_divide_by` | `int` | — |
 
 ```c
 extern int stb_div_floor ( int value_to_be_divided , int value_to_divide_by )
@@ -393,10 +395,10 @@ extern int stb_div_floor ( int value_to_be_divided , int value_to_divide_by )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stb_div_floor`](../image.lm2#L68096):**
 
 ```lm2
-image\stb\stb_div_floor(value_to_be_divided := input_value_to_be_divided; value_to_divide_by := input_value_to_divide_by)
+image\stb\stb_div_floor(input_value_to_be_divided input_value_to_divide_by)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -411,10 +413,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value_to_be_divided` | `int` | Parameter of the source C declaration. |
-| `value_to_divide_by` | `int` | Parameter of the source C declaration. |
+| `value_to_be_divided` | `int` | — |
+| `value_to_divide_by` | `int` | — |
 
 ```c
 extern int stb_div_trunc ( int value_to_be_divided , int value_to_divide_by )
@@ -422,10 +424,10 @@ extern int stb_div_trunc ( int value_to_be_divided , int value_to_divide_by )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stb_div_trunc`](../image.lm2#L68102):**
 
 ```lm2
-image\stb\stb_div_trunc(value_to_be_divided := input_value_to_be_divided; value_to_divide_by := input_value_to_divide_by)
+image\stb\stb_div_trunc(input_value_to_be_divided input_value_to_divide_by)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -440,12 +442,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const char *` | Parameter of the source C declaration. |
-| `inject` | `const char *` | Parameter of the source C declaration. |
-| `path_to_includes` | `const char *` | Parameter of the source C declaration. |
-| `error` | `char [ 256 ]` | Parameter of the source C declaration. |
+| `filename` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `inject` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `path_to_includes` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `error` | `c.lmx_base_stb_char_256_067a9afa79` | — |
 
 ```c
 char * stb_include_file ( const char * filename , const char * inject , const char * path_to_includes , char error [ 256 ] )
@@ -455,10 +457,10 @@ Load the file 'filename' and do include-processing on the string therein. note t
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`stb_include_file`](../image.lm2#L68390):**
 
 ```lm2
-image\stb\stb_include_file(filename := input_filename; inject := input_inject; path_to_includes := input_path_to_includes; error := input_error)
+image\stb\stb_include_file(input_filename input_inject input_path_to_includes input_error)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -471,9 +473,9 @@ Source: [stb_include.h:76](https://github.com/nothings/stb/blob/6b5799bae8a1fe37
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `char *` | Parameter of the source C declaration. |
+| `p` | `@char` | — |
 
 ```c
 void stb_include_free ( char * p )
@@ -483,10 +485,10 @@ Free return values of stb_include_xxx
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stb_include_free`](../image.lm2#L70457):**
 
 ```lm2
-image\stb\stb_include_free(p := input_p)
+image\stb\stb_include_free(input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -499,13 +501,13 @@ Source: [stb_include.h:80](https://github.com/nothings/stb/blob/6b5799bae8a1fe37
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const char *` | Parameter of the source C declaration. |
-| `inject` | `const char *` | Parameter of the source C declaration. |
-| `path_to_includes` | `const char *` | Parameter of the source C declaration. |
-| `filename_for_line_directive` | `const char *` | Parameter of the source C declaration. |
-| `error` | `char [ 256 ]` | Parameter of the source C declaration. |
+| `str` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `inject` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `path_to_includes` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `filename_for_line_directive` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `error` | `c.lmx_base_stb_char_256_067a9afa79` | — |
 
 ```c
 char * stb_include_string ( const char * str , const char * inject , const char * path_to_includes , const char * filename_for_line_directive , char error [ 256 ] )
@@ -515,10 +517,10 @@ Do include-processing on the string 'str'. To free the return value, pass it to 
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`stb_include_string`](../image.lm2#L68372):**
 
 ```lm2
-image\stb\stb_include_string(str := input_str; inject := input_inject; path_to_includes := input_path_to_includes; filename_for_line_directive := input_filename_for_line_directive; error := input_error)
+image\stb\stb_include_string(input_str input_inject input_path_to_includes input_filename_for_line_directive input_error)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -531,14 +533,14 @@ Source: [stb_include.h:70](https://github.com/nothings/stb/blob/6b5799bae8a1fe37
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `strs` | `const char * *` | Parameter of the source C declaration. |
-| `count` | `int` | Parameter of the source C declaration. |
-| `inject` | `const char *` | Parameter of the source C declaration. |
-| `path_to_includes` | `const char *` | Parameter of the source C declaration. |
-| `filename_for_line_directive` | `const char *` | Parameter of the source C declaration. |
-| `error` | `char [ 256 ]` | Parameter of the source C declaration. |
+| `strs` | `c.lmx_base_stb_readonly_char_602e42481f` | — |
+| `count` | `int` | — |
+| `inject` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `path_to_includes` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `filename_for_line_directive` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `error` | `c.lmx_base_stb_char_256_067a9afa79` | — |
 
 ```c
 char * stb_include_strings ( const char * * strs , int count , const char * inject , const char * path_to_includes , const char * filename_for_line_directive , char error [ 256 ] )
@@ -548,10 +550,10 @@ Concatenate the strings 'strs' and do include-processing on the result. To free 
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`stb_include_strings`](../image.lm2#L68468):**
 
 ```lm2
-image\stb\stb_include_strings(strs := input_strs; count := input_count; inject := input_inject; path_to_includes := input_path_to_includes; filename_for_line_directive := input_filename_for_line_directive; error := input_error)
+image\stb\stb_include_strings(input_strs input_count input_inject input_path_to_includes input_filename_for_line_directive input_error)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -564,12 +566,12 @@ Source: [stb_include.h:73](https://github.com/nothings/stb/blob/6b5799bae8a1fe37
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `nelem` | `size_t` | Parameter of the source C declaration. |
-| `sz` | `size_t` | Parameter of the source C declaration. |
-| `file` | `const char *` | Parameter of the source C declaration. |
-| `line` | `int` | Parameter of the source C declaration. |
+| `nelem` | `size_t` | — |
+| `sz` | `size_t` | — |
+| `file` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `line` | `int` | — |
 
 ```c
 extern void * stb_leakcheck_calloc ( size_t nelem , size_t sz , const char * file , int line )
@@ -577,10 +579,10 @@ extern void * stb_leakcheck_calloc ( size_t nelem , size_t sz , const char * fil
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`stb_leakcheck_calloc`](../image.lm2#L70221):**
 
 ```lm2
-image\stb\stb_leakcheck_calloc(nelem := input_nelem; sz := input_sz; file := input_file; line := input_line)
+image\stb\stb_leakcheck_calloc(input_nelem input_sz input_file input_line)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -603,7 +605,7 @@ extern void stb_leakcheck_dumpmem ( void )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stb_leakcheck_dumpmem`](../image.lm2#L70275):**
 
 ```lm2
 image\stb\stb_leakcheck_dumpmem()
@@ -621,9 +623,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ptr` | `void *` | Parameter of the source C declaration. |
+| `ptr` | `@` | — |
 
 ```c
 extern void stb_leakcheck_free ( void * ptr )
@@ -631,10 +633,10 @@ extern void stb_leakcheck_free ( void * ptr )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stb_leakcheck_free`](../image.lm2#L70284):**
 
 ```lm2
-image\stb\stb_leakcheck_free(ptr := input_ptr)
+image\stb\stb_leakcheck_free(input_ptr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -649,11 +651,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sz` | `size_t` | Parameter of the source C declaration. |
-| `file` | `const char *` | Parameter of the source C declaration. |
-| `line` | `int` | Parameter of the source C declaration. |
+| `sz` | `size_t` | — |
+| `file` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `line` | `int` | — |
 
 ```c
 extern void * stb_leakcheck_malloc ( size_t sz , const char * file , int line )
@@ -661,10 +663,10 @@ extern void * stb_leakcheck_malloc ( size_t sz , const char * file , int line )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`stb_leakcheck_malloc`](../image.lm2#L70205):**
 
 ```lm2
-image\stb\stb_leakcheck_malloc(sz := input_sz; file := input_file; line := input_line)
+image\stb\stb_leakcheck_malloc(input_sz input_file input_line)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -679,12 +681,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ptr` | `void *` | Parameter of the source C declaration. |
-| `sz` | `size_t` | Parameter of the source C declaration. |
-| `file` | `const char *` | Parameter of the source C declaration. |
-| `line` | `int` | Parameter of the source C declaration. |
+| `ptr` | `@` | — |
+| `sz` | `size_t` | — |
+| `file` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `line` | `int` | — |
 
 ```c
 extern void * stb_leakcheck_realloc ( void * ptr , size_t sz , const char * file , int line )
@@ -692,10 +694,10 @@ extern void * stb_leakcheck_realloc ( void * ptr , size_t sz , const char * file
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`stb_leakcheck_realloc`](../image.lm2#L68893):**
 
 ```lm2
-image\stb\stb_leakcheck_realloc(ptr := input_ptr; sz := input_sz; file := input_file; line := input_line)
+image\stb\stb_leakcheck_realloc(input_ptr input_sz input_file input_line)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -710,10 +712,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value_to_be_divided` | `int` | Parameter of the source C declaration. |
-| `value_to_divide_by` | `int` | Parameter of the source C declaration. |
+| `value_to_be_divided` | `int` | — |
+| `value_to_divide_by` | `int` | — |
 
 ```c
 extern int stb_mod_eucl ( int value_to_be_divided , int value_to_divide_by )
@@ -721,10 +723,10 @@ extern int stb_mod_eucl ( int value_to_be_divided , int value_to_divide_by )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stb_mod_eucl`](../image.lm2#L68108):**
 
 ```lm2
-image\stb\stb_mod_eucl(value_to_be_divided := input_value_to_be_divided; value_to_divide_by := input_value_to_divide_by)
+image\stb\stb_mod_eucl(input_value_to_be_divided input_value_to_divide_by)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -739,10 +741,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value_to_be_divided` | `int` | Parameter of the source C declaration. |
-| `value_to_divide_by` | `int` | Parameter of the source C declaration. |
+| `value_to_be_divided` | `int` | — |
+| `value_to_divide_by` | `int` | — |
 
 ```c
 extern int stb_mod_floor ( int value_to_be_divided , int value_to_divide_by )
@@ -750,10 +752,10 @@ extern int stb_mod_floor ( int value_to_be_divided , int value_to_divide_by )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stb_mod_floor`](../image.lm2#L68114):**
 
 ```lm2
-image\stb\stb_mod_floor(value_to_be_divided := input_value_to_be_divided; value_to_divide_by := input_value_to_divide_by)
+image\stb\stb_mod_floor(input_value_to_be_divided input_value_to_divide_by)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -768,10 +770,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value_to_be_divided` | `int` | Parameter of the source C declaration. |
-| `value_to_divide_by` | `int` | Parameter of the source C declaration. |
+| `value_to_be_divided` | `int` | — |
+| `value_to_divide_by` | `int` | — |
 
 ```c
 extern int stb_mod_trunc ( int value_to_be_divided , int value_to_divide_by )
@@ -779,10 +781,10 @@ extern int stb_mod_trunc ( int value_to_be_divided , int value_to_divide_by )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stb_mod_trunc`](../image.lm2#L68120):**
 
 ```lm2
-image\stb\stb_mod_trunc(value_to_be_divided := input_value_to_be_divided; value_to_divide_by := input_value_to_divide_by)
+image\stb\stb_mod_trunc(input_value_to_be_divided input_value_to_divide_by)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -797,14 +799,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float` | Parameter of the source C declaration. |
-| `y` | `float` | Parameter of the source C declaration. |
-| `z` | `float` | Parameter of the source C declaration. |
-| `lacunarity` | `float` | Parameter of the source C declaration. |
-| `gain` | `float` | Parameter of the source C declaration. |
-| `octaves` | `int` | Parameter of the source C declaration. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `z` | `float` | — |
+| `lacunarity` | `float` | — |
+| `gain` | `float` | — |
+| `octaves` | `int` | — |
 
 ```c
 extern float stb_perlin_fbm_noise3 ( float x , float y , float z , float lacunarity , float gain , int octaves )
@@ -812,10 +814,10 @@ extern float stb_perlin_fbm_noise3 ( float x , float y , float z , float lacunar
 
 **Native result:** `float`.
 
-**Call shape:**
+**Call shape [`stb_perlin_fbm_noise3`](../math.lm2#L37286):**
 
 ```lm2
-math\stb\stb_perlin_fbm_noise3(x := input_x; y := input_y; z := input_z; lacunarity := input_lacunarity; gain := input_gain; octaves := input_octaves)
+math\stb\stb_perlin_fbm_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -830,14 +832,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float` | Parameter of the source C declaration. |
-| `y` | `float` | Parameter of the source C declaration. |
-| `z` | `float` | Parameter of the source C declaration. |
-| `x_wrap` | `int` | Parameter of the source C declaration. |
-| `y_wrap` | `int` | Parameter of the source C declaration. |
-| `z_wrap` | `int` | Parameter of the source C declaration. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `z` | `float` | — |
+| `x_wrap` | `int` | — |
+| `y_wrap` | `int` | — |
+| `z_wrap` | `int` | — |
 
 ```c
 extern float stb_perlin_noise3 ( float x , float y , float z , int x_wrap , int y_wrap , int z_wrap )
@@ -845,10 +847,10 @@ extern float stb_perlin_noise3 ( float x , float y , float z , int x_wrap , int 
 
 **Native result:** `float`.
 
-**Call shape:**
+**Call shape [`stb_perlin_noise3`](../math.lm2#L37316):**
 
 ```lm2
-math\stb\stb_perlin_noise3(x := input_x; y := input_y; z := input_z; x_wrap := input_x_wrap; y_wrap := input_y_wrap; z_wrap := input_z_wrap)
+math\stb\stb_perlin_noise3(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -863,18 +865,18 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float` | Parameter of the source C declaration. |
-| `y` | `float` | Parameter of the source C declaration. |
-| `z` | `float` | Parameter of the source C declaration. |
-| `x_wrap` | `int` | Parameter of the source C declaration. |
-| `y_wrap` | `int` | Parameter of the source C declaration. |
-| `z_wrap` | `int` | Parameter of the source C declaration. |
-| `seed` | `int` | Parameter of the source C declaration. |
-| `dx` | `float *` | Parameter of the source C declaration. |
-| `dy` | `float *` | Parameter of the source C declaration. |
-| `dz` | `float *` | Parameter of the source C declaration. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `z` | `float` | — |
+| `x_wrap` | `int` | — |
+| `y_wrap` | `int` | — |
+| `z_wrap` | `int` | — |
+| `seed` | `int` | — |
+| `dx` | `@float` | — |
+| `dy` | `@float` | — |
+| `dz` | `@float` | — |
 
 ```c
 extern float stb_perlin_noise3_derivatives ( float x , float y , float z , int x_wrap , int y_wrap , int z_wrap , int seed , float * dx , float * dy , float * dz )
@@ -882,10 +884,10 @@ extern float stb_perlin_noise3_derivatives ( float x , float y , float z , int x
 
 **Native result:** `float`.
 
-**Call shape:**
+**Call shape [`stb_perlin_noise3_derivatives`](../math.lm2#L37388):**
 
 ```lm2
-math\stb\stb_perlin_noise3_derivatives(x := input_x; y := input_y; z := input_z; x_wrap := input_x_wrap; y_wrap := input_y_wrap; z_wrap := input_z_wrap; seed := input_seed; dx := input_dx; dy := input_dy; dz := input_dz)
+math\stb\stb_perlin_noise3_derivatives(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed input_dx input_dy input_dz)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -900,15 +902,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float` | Parameter of the source C declaration. |
-| `y` | `float` | Parameter of the source C declaration. |
-| `z` | `float` | Parameter of the source C declaration. |
-| `x_wrap` | `int` | Parameter of the source C declaration. |
-| `y_wrap` | `int` | Parameter of the source C declaration. |
-| `z_wrap` | `int` | Parameter of the source C declaration. |
-| `seed` | `int` | Parameter of the source C declaration. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `z` | `float` | — |
+| `x_wrap` | `int` | — |
+| `y_wrap` | `int` | — |
+| `z_wrap` | `int` | — |
+| `seed` | `int` | — |
 
 ```c
 extern float stb_perlin_noise3_seed ( float x , float y , float z , int x_wrap , int y_wrap , int z_wrap , int seed )
@@ -916,10 +918,10 @@ extern float stb_perlin_noise3_seed ( float x , float y , float z , int x_wrap ,
 
 **Native result:** `float`.
 
-**Call shape:**
+**Call shape [`stb_perlin_noise3_seed`](../math.lm2#L37360):**
 
 ```lm2
-math\stb\stb_perlin_noise3_seed(x := input_x; y := input_y; z := input_z; x_wrap := input_x_wrap; y_wrap := input_y_wrap; z_wrap := input_z_wrap; seed := input_seed)
+math\stb\stb_perlin_noise3_seed(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -934,15 +936,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float` | Parameter of the source C declaration. |
-| `y` | `float` | Parameter of the source C declaration. |
-| `z` | `float` | Parameter of the source C declaration. |
-| `x_wrap` | `int` | Parameter of the source C declaration. |
-| `y_wrap` | `int` | Parameter of the source C declaration. |
-| `z_wrap` | `int` | Parameter of the source C declaration. |
-| `seed` | `unsigned char` | Parameter of the source C declaration. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `z` | `float` | — |
+| `x_wrap` | `int` | — |
+| `y_wrap` | `int` | — |
+| `z_wrap` | `int` | — |
+| `seed` | `c.lmx_base_stb_unsigned_char_60a4c884d4` | — |
 
 ```c
 extern float stb_perlin_noise3_wrap_nonpow2 ( float x , float y , float z , int x_wrap , int y_wrap , int z_wrap , unsigned char seed )
@@ -950,10 +952,10 @@ extern float stb_perlin_noise3_wrap_nonpow2 ( float x , float y , float z , int 
 
 **Native result:** `float`.
 
-**Call shape:**
+**Call shape [`stb_perlin_noise3_wrap_nonpow2`](../math.lm2#L37338):**
 
 ```lm2
-math\stb\stb_perlin_noise3_wrap_nonpow2(x := input_x; y := input_y; z := input_z; x_wrap := input_x_wrap; y_wrap := input_y_wrap; z_wrap := input_z_wrap; seed := input_seed)
+math\stb\stb_perlin_noise3_wrap_nonpow2(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -968,15 +970,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float` | Parameter of the source C declaration. |
-| `y` | `float` | Parameter of the source C declaration. |
-| `z` | `float` | Parameter of the source C declaration. |
-| `lacunarity` | `float` | Parameter of the source C declaration. |
-| `gain` | `float` | Parameter of the source C declaration. |
-| `offset` | `float` | Parameter of the source C declaration. |
-| `octaves` | `int` | Parameter of the source C declaration. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `z` | `float` | — |
+| `lacunarity` | `float` | — |
+| `gain` | `float` | — |
+| `offset` | `float` | — |
+| `octaves` | `int` | — |
 
 ```c
 extern float stb_perlin_ridge_noise3 ( float x , float y , float z , float lacunarity , float gain , float offset , int octaves )
@@ -984,10 +986,10 @@ extern float stb_perlin_ridge_noise3 ( float x , float y , float z , float lacun
 
 **Native result:** `float`.
 
-**Call shape:**
+**Call shape [`stb_perlin_ridge_noise3`](../math.lm2#L37266):**
 
 ```lm2
-math\stb\stb_perlin_ridge_noise3(x := input_x; y := input_y; z := input_z; lacunarity := input_lacunarity; gain := input_gain; offset := input_offset; octaves := input_octaves)
+math\stb\stb_perlin_ridge_noise3(input_x input_y input_z input_lacunarity input_gain input_offset input_octaves)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1002,14 +1004,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float` | Parameter of the source C declaration. |
-| `y` | `float` | Parameter of the source C declaration. |
-| `z` | `float` | Parameter of the source C declaration. |
-| `lacunarity` | `float` | Parameter of the source C declaration. |
-| `gain` | `float` | Parameter of the source C declaration. |
-| `octaves` | `int` | Parameter of the source C declaration. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `z` | `float` | — |
+| `lacunarity` | `float` | — |
+| `gain` | `float` | — |
+| `octaves` | `int` | — |
 
 ```c
 extern float stb_perlin_turbulence_noise3 ( float x , float y , float z , float lacunarity , float gain , int octaves )
@@ -1017,10 +1019,10 @@ extern float stb_perlin_turbulence_noise3 ( float x , float y , float z , float 
 
 **Native result:** `float`.
 
-**Call shape:**
+**Call shape [`stb_perlin_turbulence_noise3`](../math.lm2#L37296):**
 
 ```lm2
-math\stb\stb_perlin_turbulence_noise3(x := input_x; y := input_y; z := input_z; lacunarity := input_lacunarity; gain := input_gain; octaves := input_octaves)
+math\stb\stb_perlin_turbulence_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1035,11 +1037,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `g` | `stbcc_grid *` | Parameter of the source C declaration. |
-| `x` | `int` | Parameter of the source C declaration. |
-| `y` | `int` | Parameter of the source C declaration. |
+| `g` | `@c.stbcc_grid` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
 
 ```c
 extern unsigned int stbcc_get_unique_id ( stbcc_grid * g , int x , int y )
@@ -1049,10 +1051,10 @@ get a unique id for the connected component this is in; it's not necessarily sma
 
 **Native result:** `unsigned int`.
 
-**Call shape:**
+**Call shape [`stbcc_get_unique_id`](../image.lm2#L69344):**
 
 ```lm2
-image\stb\stbcc_get_unique_id(g := input_g; x := input_x; y := input_y)
+image\stb\stbcc_get_unique_id(input_g input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1079,7 +1081,7 @@ you allocate the grid data structure to this size (note that it will be very big
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`stbcc_grid_sizeof`](../image.lm2#L70268):**
 
 ```lm2
 image\stb\stbcc_grid_sizeof()
@@ -1095,12 +1097,12 @@ Source: [stb_connected_components.h:95](https://github.com/nothings/stb/blob/6b5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `g` | `stbcc_grid *` | Parameter of the source C declaration. |
-| `map` | `unsigned char *` | Parameter of the source C declaration. |
-| `w` | `int` | Parameter of the source C declaration. |
-| `h` | `int` | Parameter of the source C declaration. |
+| `g` | `@c.stbcc_grid` | — |
+| `map` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
 
 ```c
 extern void stbcc_init_grid ( stbcc_grid * g , unsigned char * map , int w , int h )
@@ -1110,10 +1112,10 @@ initialize the grid, value of map[] is 0 = traversable, non-0 is solid
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbcc_init_grid`](../image.lm2#L69314):**
 
 ```lm2
-image\stb\stbcc_init_grid(g := input_g; map := input_map; w := input_w; h := input_h)
+image\stb\stbcc_init_grid(input_g input_map input_w input_h)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1126,13 +1128,13 @@ Source: [stb_connected_components.h:103](https://github.com/nothings/stb/blob/6b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `g` | `stbcc_grid *` | Parameter of the source C declaration. |
-| `x1` | `int` | Parameter of the source C declaration. |
-| `y1` | `int` | Parameter of the source C declaration. |
-| `x2` | `int` | Parameter of the source C declaration. |
-| `y2` | `int` | Parameter of the source C declaration. |
+| `g` | `@c.stbcc_grid` | — |
+| `x1` | `int` | — |
+| `y1` | `int` | — |
+| `x2` | `int` | — |
+| `y2` | `int` | — |
 
 ```c
 extern int stbcc_query_grid_node_connection ( stbcc_grid * g , int x1 , int y1 , int x2 , int y2 )
@@ -1142,10 +1144,10 @@ query if two grid squares are reachable from each other
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbcc_query_grid_node_connection`](../image.lm2#L69379):**
 
 ```lm2
-image\stb\stbcc_query_grid_node_connection(g := input_g; x1 := input_x1; y1 := input_y1; x2 := input_x2; y2 := input_y2)
+image\stb\stbcc_query_grid_node_connection(input_g input_x1 input_y1 input_x2 input_y2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1158,11 +1160,11 @@ Source: [stb_connected_components.h:116](https://github.com/nothings/stb/blob/6b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `g` | `stbcc_grid *` | Parameter of the source C declaration. |
-| `x` | `int` | Parameter of the source C declaration. |
-| `y` | `int` | Parameter of the source C declaration. |
+| `g` | `@c.stbcc_grid` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
 
 ```c
 extern int stbcc_query_grid_open ( stbcc_grid * g , int x , int y )
@@ -1172,10 +1174,10 @@ query the grid data structure for whether a given square is open or not
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbcc_query_grid_open`](../image.lm2#L69329):**
 
 ```lm2
-image\stb\stbcc_query_grid_open(g := input_g; x := input_x; y := input_y)
+image\stb\stbcc_query_grid_open(input_g input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1188,9 +1190,9 @@ Source: [stb_connected_components.h:130](https://github.com/nothings/stb/blob/6b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `g` | `stbcc_grid *` | Parameter of the source C declaration. |
+| `g` | `@c.stbcc_grid` | — |
 
 ```c
 extern void stbcc_update_batch_begin ( stbcc_grid * g )
@@ -1205,10 +1207,10 @@ multiple updates more efficiently; cannot make queries inside batch
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbcc_update_batch_begin`](../image.lm2#L70365):**
 
 ```lm2
-image\stb\stbcc_update_batch_begin(g := input_g)
+image\stb\stbcc_update_batch_begin(input_g)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1221,9 +1223,9 @@ Source: [stb_connected_components.h:120](https://github.com/nothings/stb/blob/6b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `g` | `stbcc_grid *` | Parameter of the source C declaration. |
+| `g` | `@c.stbcc_grid` | — |
 
 ```c
 extern void stbcc_update_batch_end ( stbcc_grid * g )
@@ -1231,10 +1233,10 @@ extern void stbcc_update_batch_end ( stbcc_grid * g )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbcc_update_batch_end`](../image.lm2#L70370):**
 
 ```lm2
-image\stb\stbcc_update_batch_end(g := input_g)
+image\stb\stbcc_update_batch_end(input_g)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1249,12 +1251,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `g` | `stbcc_grid *` | Parameter of the source C declaration. |
-| `x` | `int` | Parameter of the source C declaration. |
-| `y` | `int` | Parameter of the source C declaration. |
-| `solid` | `int` | Parameter of the source C declaration. |
+| `g` | `@c.stbcc_grid` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `solid` | `int` | — |
 
 ```c
 extern void stbcc_update_grid ( stbcc_grid * g , int x , int y , int solid )
@@ -1269,10 +1271,10 @@ i can add a batch-update if it's needed
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbcc_update_grid`](../image.lm2#L69360):**
 
 ```lm2
-image\stb\stbcc_update_grid(g := input_g; x := input_x; y := input_y; solid := input_solid)
+image\stb\stbcc_update_grid(input_g input_x input_y input_solid)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1285,9 +1287,9 @@ Source: [stb_connected_components.h:107](https://github.com/nothings/stb/blob/6b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `void *` | Parameter of the source C declaration. |
+| `a` | `@` | — |
 
 ```c
 extern void stbds_arrfreef ( void * a )
@@ -1295,10 +1297,10 @@ extern void stbds_arrfreef ( void * a )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbds_arrfreef`](../seq.lm2#L4858):**
 
 ```lm2
-seq\stb\stbds_arrfreef(a := input_a)
+seq\stb\stbds_arrfreef(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1313,12 +1315,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `void *` | Parameter of the source C declaration. |
-| `elemsize` | `size_t` | Parameter of the source C declaration. |
-| `addlen` | `size_t` | Parameter of the source C declaration. |
-| `min_cap` | `size_t` | Parameter of the source C declaration. |
+| `a` | `@` | — |
+| `elemsize` | `size_t` | — |
+| `addlen` | `size_t` | — |
+| `min_cap` | `size_t` | — |
 
 ```c
 extern void * stbds_arrgrowf ( void * a , size_t elemsize , size_t addlen , size_t min_cap )
@@ -1331,10 +1333,10 @@ int num_prev;
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`stbds_arrgrowf`](../seq.lm2#L4804):**
 
 ```lm2
-seq\stb\stbds_arrgrowf(a := input_a; elemsize := input_elemsize; addlen := input_addlen; min_cap := input_min_cap)
+seq\stb\stbds_arrgrowf(input_a input_elemsize input_addlen input_min_cap)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1347,11 +1349,11 @@ Source: [stb_ds.h:812](https://github.com/nothings/stb/blob/6b5799bae8a1fe379269
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `void *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `seed` | `size_t` | Parameter of the source C declaration. |
+| `p` | `@` | — |
+| `len` | `size_t` | — |
+| `seed` | `size_t` | — |
 
 ```c
 extern size_t stbds_hash_bytes ( void * p , size_t len , size_t seed )
@@ -1361,10 +1363,10 @@ these are the hash functions used internally if you want to test them or use the
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`stbds_hash_bytes`](../seq.lm2#L4787):**
 
 ```lm2
-seq\stb\stbds_hash_bytes(p := input_p; len := input_len; seed := input_seed)
+seq\stb\stbds_hash_bytes(input_p input_len input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1377,10 +1379,10 @@ Source: [stb_ds.h:517](https://github.com/nothings/stb/blob/6b5799bae8a1fe379269
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `char *` | Parameter of the source C declaration. |
-| `seed` | `size_t` | Parameter of the source C declaration. |
+| `str` | `@char` | — |
+| `seed` | `size_t` | — |
 
 ```c
 extern size_t stbds_hash_string ( char * str , size_t seed )
@@ -1388,10 +1390,10 @@ extern size_t stbds_hash_string ( char * str , size_t seed )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`stbds_hash_string`](../seq.lm2#L4828):**
 
 ```lm2
-seq\stb\stbds_hash_string(str := input_str; seed := input_seed)
+seq\stb\stbds_hash_string(input_str input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1406,14 +1408,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `void *` | Parameter of the source C declaration. |
-| `elemsize` | `size_t` | Parameter of the source C declaration. |
-| `key` | `const void *` | Parameter of the source C declaration. |
-| `keysize` | `size_t` | Parameter of the source C declaration. |
-| `keyoffset` | `size_t` | Parameter of the source C declaration. |
-| `mode` | `int` | Parameter of the source C declaration. |
+| `a` | `@` | — |
+| `elemsize` | `size_t` | — |
+| `key` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `keysize` | `size_t` | — |
+| `keyoffset` | `size_t` | — |
+| `mode` | `int` | — |
 
 ```c
 extern void * stbds_hmdel_key ( void * a , size_t elemsize , const void * key , size_t keysize , size_t keyoffset , int mode )
@@ -1421,10 +1423,10 @@ extern void * stbds_hmdel_key ( void * a , size_t elemsize , const void * key , 
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`stbds_hmdel_key`](../seq.lm2#L4772):**
 
 ```lm2
-seq\stb\stbds_hmdel_key(a := input_a; elemsize := input_elemsize; key := input_key; keysize := input_keysize; keyoffset := input_keyoffset; mode := input_mode)
+seq\stb\stbds_hmdel_key(input_a input_elemsize input_key input_keysize input_keyoffset input_mode)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1439,10 +1441,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `void *` | Parameter of the source C declaration. |
-| `elemsize` | `size_t` | Parameter of the source C declaration. |
+| `p` | `@` | — |
+| `elemsize` | `size_t` | — |
 
 ```c
 extern void stbds_hmfree_func ( void * p , size_t elemsize )
@@ -1450,10 +1452,10 @@ extern void stbds_hmfree_func ( void * p , size_t elemsize )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbds_hmfree_func`](../seq.lm2#L4705):**
 
 ```lm2
-seq\stb\stbds_hmfree_func(p := input_p; elemsize := input_elemsize)
+seq\stb\stbds_hmfree_func(input_p input_elemsize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1468,13 +1470,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `void *` | Parameter of the source C declaration. |
-| `elemsize` | `size_t` | Parameter of the source C declaration. |
-| `key` | `const void *` | Parameter of the source C declaration. |
-| `keysize` | `size_t` | Parameter of the source C declaration. |
-| `mode` | `int` | Parameter of the source C declaration. |
+| `a` | `@` | — |
+| `elemsize` | `size_t` | — |
+| `key` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `keysize` | `size_t` | — |
+| `mode` | `int` | — |
 
 ```c
 extern void * stbds_hmget_key ( void * a , size_t elemsize , const void * key , size_t keysize , int mode )
@@ -1482,10 +1484,10 @@ extern void * stbds_hmget_key ( void * a , size_t elemsize , const void * key , 
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`stbds_hmget_key`](../seq.lm2#L4723):**
 
 ```lm2
-seq\stb\stbds_hmget_key(a := input_a; elemsize := input_elemsize; key := input_key; keysize := input_keysize; mode := input_mode)
+seq\stb\stbds_hmget_key(input_a input_elemsize input_key input_keysize input_mode)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1500,14 +1502,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `void *` | Parameter of the source C declaration. |
-| `elemsize` | `size_t` | Parameter of the source C declaration. |
-| `key` | `const void *` | Parameter of the source C declaration. |
-| `keysize` | `size_t` | Parameter of the source C declaration. |
-| `temp` | `ptrdiff_t *` | Parameter of the source C declaration. |
-| `mode` | `int` | Parameter of the source C declaration. |
+| `a` | `@` | — |
+| `elemsize` | `size_t` | — |
+| `key` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `keysize` | `size_t` | — |
+| `temp` | `@c.ptrdiff_t` | — |
+| `mode` | `int` | — |
 
 ```c
 extern void * stbds_hmget_key_ts ( void * a , size_t elemsize , const void * key , size_t keysize , ptrdiff_t * temp , int mode )
@@ -1515,10 +1517,10 @@ extern void * stbds_hmget_key_ts ( void * a , size_t elemsize , const void * key
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`stbds_hmget_key_ts`](../seq.lm2#L4752):**
 
 ```lm2
-seq\stb\stbds_hmget_key_ts(a := input_a; elemsize := input_elemsize; key := input_key; keysize := input_keysize; temp := input_temp; mode := input_mode)
+seq\stb\stbds_hmget_key_ts(input_a input_elemsize input_key input_keysize input_temp input_mode)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1533,10 +1535,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `void *` | Parameter of the source C declaration. |
-| `elemsize` | `size_t` | Parameter of the source C declaration. |
+| `a` | `@` | — |
+| `elemsize` | `size_t` | — |
 
 ```c
 extern void * stbds_hminit_impl ( void * a , size_t elemsize )
@@ -1544,10 +1546,10 @@ extern void * stbds_hminit_impl ( void * a , size_t elemsize )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`stbds_hminit_impl`](../seq.lm2#L4689):**
 
 ```lm2
-seq\stb\stbds_hminit_impl(a := input_a; elemsize := input_elemsize)
+seq\stb\stbds_hminit_impl(input_a input_elemsize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1562,10 +1564,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `void *` | Parameter of the source C declaration. |
-| `elemsize` | `size_t` | Parameter of the source C declaration. |
+| `a` | `@` | — |
+| `elemsize` | `size_t` | — |
 
 ```c
 extern void * stbds_hmput_default ( void * a , size_t elemsize )
@@ -1573,10 +1575,10 @@ extern void * stbds_hmput_default ( void * a , size_t elemsize )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`stbds_hmput_default`](../seq.lm2#L4695):**
 
 ```lm2
-seq\stb\stbds_hmput_default(a := input_a; elemsize := input_elemsize)
+seq\stb\stbds_hmput_default(input_a input_elemsize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1591,13 +1593,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `void *` | Parameter of the source C declaration. |
-| `elemsize` | `size_t` | Parameter of the source C declaration. |
-| `key` | `const void *` | Parameter of the source C declaration. |
-| `keysize` | `size_t` | Parameter of the source C declaration. |
-| `mode` | `int` | Parameter of the source C declaration. |
+| `a` | `@` | — |
+| `elemsize` | `size_t` | — |
+| `key` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `keysize` | `size_t` | — |
+| `mode` | `int` | — |
 
 ```c
 extern void * stbds_hmput_key ( void * a , size_t elemsize , const void * key , size_t keysize , int mode )
@@ -1605,10 +1607,10 @@ extern void * stbds_hmput_key ( void * a , size_t elemsize , const void * key , 
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`stbds_hmput_key`](../seq.lm2#L4732):**
 
 ```lm2
-seq\stb\stbds_hmput_key(a := input_a; elemsize := input_elemsize; key := input_key; keysize := input_keysize; mode := input_mode)
+seq\stb\stbds_hmput_key(input_a input_elemsize input_key input_keysize input_mode)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1623,9 +1625,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `seed` | `size_t` | Parameter of the source C declaration. |
+| `seed` | `size_t` | — |
 
 ```c
 extern void stbds_rand_seed ( size_t seed )
@@ -1635,10 +1637,10 @@ for security against attackers, seed the library with a random number, at least 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbds_rand_seed`](../seq.lm2#L4877):**
 
 ```lm2
-seq\stb\stbds_rand_seed(seed := input_seed)
+seq\stb\stbds_rand_seed(input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1651,10 +1653,10 @@ Source: [stb_ds.h:514](https://github.com/nothings/stb/blob/6b5799bae8a1fe379269
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `elemsize` | `size_t` | Parameter of the source C declaration. |
-| `mode` | `int` | Parameter of the source C declaration. |
+| `elemsize` | `size_t` | — |
+| `mode` | `int` | — |
 
 ```c
 extern void * stbds_shmode_func ( size_t elemsize , int mode )
@@ -1662,10 +1664,10 @@ extern void * stbds_shmode_func ( size_t elemsize , int mode )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`stbds_shmode_func`](../seq.lm2#L4840):**
 
 ```lm2
-seq\stb\stbds_shmode_func(elemsize := input_elemsize; mode := input_mode)
+seq\stb\stbds_shmode_func(input_elemsize input_mode)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1680,10 +1682,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `stbds_string_arena *` | Parameter of the source C declaration. |
-| `str` | `char *` | Parameter of the source C declaration. |
+| `a` | `@c.stbds_string_arena` | — |
+| `str` | `@char` | — |
 
 ```c
 extern char * stbds_stralloc ( stbds_string_arena * a , char * str )
@@ -1691,10 +1693,10 @@ extern char * stbds_stralloc ( stbds_string_arena * a , char * str )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`stbds_stralloc`](../seq.lm2#L4816):**
 
 ```lm2
-seq\stb\stbds_stralloc(a := input_a; str := input_str)
+seq\stb\stbds_stralloc(input_a input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1709,9 +1711,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `stbds_string_arena *` | Parameter of the source C declaration. |
+| `a` | `@c.stbds_string_arena` | — |
 
 ```c
 extern void stbds_strreset ( stbds_string_arena * a )
@@ -1719,10 +1721,10 @@ extern void stbds_strreset ( stbds_string_arena * a )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbds_strreset`](../seq.lm2#L4867):**
 
 ```lm2
-seq\stb\stbds_strreset(a := input_a)
+seq\stb\stbds_strreset(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1747,7 +1749,7 @@ have to #define STBDS_UNIT_TESTS to call this
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbds_unit_tests`](../seq.lm2#L4849):**
 
 ```lm2
 seq\stb\stbds_unit_tests()
@@ -1763,13 +1765,13 @@ Source: [stb_ds.h:526](https://github.com/nothings/stb/blob/6b5799bae8a1fe379269
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ts` | `stbhw_tileset *` | Parameter of the source C declaration. |
-| `pixels` | `unsigned char *` | Parameter of the source C declaration. |
-| `stride_in_bytes` | `int` | Parameter of the source C declaration. |
-| `w` | `int` | Parameter of the source C declaration. |
-| `h` | `int` | Parameter of the source C declaration. |
+| `ts` | `@c.stbhw_tileset` | — |
+| `pixels` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `stride_in_bytes` | `int` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
 
 ```c
 STBHW_EXTERN int stbhw_build_tileset_from_image ( stbhw_tileset * ts , unsigned char * pixels , int stride_in_bytes , int w , int h )
@@ -1779,10 +1781,10 @@ build a tileset from an image that conforms to a template created by this librar
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbhw_build_tileset_from_image`](../image.lm2#L69433):**
 
 ```lm2
-image\stb\stbhw_build_tileset_from_image(ts := input_ts; pixels := input_pixels; stride_in_bytes := input_stride_in_bytes; w := input_w; h := input_h)
+image\stb\stbhw_build_tileset_from_image(input_ts input_pixels input_stride_in_bytes input_w input_h)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1795,9 +1797,9 @@ Source: [stb_herringbone_wang_tile.h:179](https://github.com/nothings/stb/blob/6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ts` | `stbhw_tileset *` | Parameter of the source C declaration. |
+| `ts` | `@c.stbhw_tileset` | — |
 
 ```c
 STBHW_EXTERN void stbhw_free_tileset ( stbhw_tileset * ts )
@@ -1807,10 +1809,10 @@ free a tileset built by stbhw_build_tileset_from_image
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbhw_free_tileset`](../image.lm2#L70380):**
 
 ```lm2
-image\stb\stbhw_free_tileset(ts := input_ts)
+image\stb\stbhw_free_tileset(input_ts)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1823,14 +1825,14 @@ Source: [stb_herringbone_wang_tile.h:186](https://github.com/nothings/stb/blob/6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ts` | `stbhw_tileset *` | Parameter of the source C declaration. |
-| `weighting` | `int * *` | Parameter of the source C declaration. |
-| `pixels` | `unsigned char *` | Parameter of the source C declaration. |
-| `stride_in_bytes` | `int` | Parameter of the source C declaration. |
-| `w` | `int` | Parameter of the source C declaration. |
-| `h` | `int` | Parameter of the source C declaration. |
+| `ts` | `@c.stbhw_tileset` | — |
+| `weighting` | `@@int` | — |
+| `pixels` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `stride_in_bytes` | `int` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
 
 ```c
 STBHW_EXTERN int stbhw_generate_image ( stbhw_tileset * ts , int * * weighting , unsigned char * pixels , int stride_in_bytes , int w , int h )
@@ -1840,10 +1842,10 @@ generate a map that is w * h pixels (3-bytes each) returns non-zero on success, 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbhw_generate_image`](../image.lm2#L69456):**
 
 ```lm2
-image\stb\stbhw_generate_image(ts := input_ts; weighting := input_weighting; pixels := input_pixels; stride_in_bytes := input_stride_in_bytes; w := input_w; h := input_h)
+image\stb\stbhw_generate_image(input_ts input_weighting input_pixels input_stride_in_bytes input_w input_h)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1866,7 +1868,7 @@ returns description of last error produced by any function (not thread-safe)
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`stbhw_get_last_error`](../image.lm2#L70254):**
 
 ```lm2
 image\stb\stbhw_get_last_error()
@@ -1882,11 +1884,11 @@ Source: [stb_herringbone_wang_tile.h:176](https://github.com/nothings/stb/blob/6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `stbhw_config *` | Parameter of the source C declaration. |
-| `w` | `int *` | Parameter of the source C declaration. |
-| `h` | `int *` | Parameter of the source C declaration. |
+| `c` | `@c.stbhw_config` | — |
+| `w` | `@int` | — |
+| `h` | `@int` | — |
 
 ```c
 STBHW_EXTERN void stbhw_get_template_size ( stbhw_config * c , int * w , int * h )
@@ -1896,10 +1898,10 @@ computes the size needed for the template image
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbhw_get_template_size`](../image.lm2#L69412):**
 
 ```lm2
-image\stb\stbhw_get_template_size(c := input_c; w := input_w; h := input_h)
+image\stb\stbhw_get_template_size(input_c input_w input_h)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1912,13 +1914,13 @@ Source: [stb_herringbone_wang_tile.h:247](https://github.com/nothings/stb/blob/6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `stbhw_config *` | Parameter of the source C declaration. |
-| `data` | `unsigned char *` | Parameter of the source C declaration. |
-| `w` | `int` | Parameter of the source C declaration. |
-| `h` | `int` | Parameter of the source C declaration. |
-| `stride_in_bytes` | `int` | Parameter of the source C declaration. |
+| `c` | `@c.stbhw_config` | — |
+| `data` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
+| `stride_in_bytes` | `int` | — |
 
 ```c
 STBHW_EXTERN int stbhw_make_template ( stbhw_config * c , unsigned char * data , int w , int h , int stride_in_bytes )
@@ -1928,10 +1930,10 @@ generates a template image, assuming data is 3*w*h bytes long, RGB format
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbhw_make_template`](../image.lm2#L69398):**
 
 ```lm2
-image\stb\stbhw_make_template(c := input_c; data := input_data; w := input_w; h := input_h; stride_in_bytes := input_stride_in_bytes)
+image\stb\stbhw_make_template(input_c input_data input_w input_h input_stride_in_bytes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1944,9 +1946,9 @@ Source: [stb_herringbone_wang_tile.h:250](https://github.com/nothings/stb/blob/6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `flag_true_if_should_convert` | `int` | Parameter of the source C declaration. |
+| `flag_true_if_should_convert` | `int` | — |
 
 ```c
 STBIDEF void stbi_convert_iphone_png_to_rgb ( int flag_true_if_should_convert )
@@ -1956,10 +1958,10 @@ indicate whether we should process iphone images back to canonical format, or ju
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbi_convert_iphone_png_to_rgb`](../image.lm2#L67994):**
 
 ```lm2
-image\stb\stbi_convert_iphone_png_to_rgb(flag_true_if_should_convert := input_flag_true_if_should_convert)
+image\stb\stbi_convert_iphone_png_to_rgb(input_flag_true_if_should_convert)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1972,9 +1974,9 @@ Source: [stb_image.h:577](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `flag_true_if_should_convert` | `int` | Parameter of the source C declaration. |
+| `flag_true_if_should_convert` | `int` | — |
 
 ```c
 STBIDEF void stbi_convert_iphone_png_to_rgb_thread ( int flag_true_if_should_convert )
@@ -1982,10 +1984,10 @@ STBIDEF void stbi_convert_iphone_png_to_rgb_thread ( int flag_true_if_should_con
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbi_convert_iphone_png_to_rgb_thread`](../image.lm2#L67999):**
 
 ```lm2
-image\stb\stbi_convert_iphone_png_to_rgb_thread(flag_true_if_should_convert := input_flag_true_if_should_convert)
+image\stb\stbi_convert_iphone_png_to_rgb_thread(input_flag_true_if_should_convert)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2000,11 +2002,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `char *` | Parameter of the source C declaration. |
-| `bufferlen` | `size_t` | Parameter of the source C declaration. |
-| `input` | `const wchar_t *` | Parameter of the source C declaration. |
+| `buffer` | `@char` | — |
+| `bufferlen` | `size_t` | — |
+| `input` | `c.lmx_base_stb_readonly_wchar_t_fa1c515c6b` | — |
 
 ```c
 STBIDEF int stbi_convert_wchar_to_utf8 ( char * buffer , size_t bufferlen , const wchar_t * input )
@@ -2012,10 +2014,10 @@ STBIDEF int stbi_convert_wchar_to_utf8 ( char * buffer , size_t bufferlen , cons
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbi_convert_wchar_to_utf8`](../image.lm2#L70167):**
 
 ```lm2
-image\stb\stbi_convert_wchar_to_utf8(buffer := input_buffer; bufferlen := input_bufferlen; input := input_input)
+image\stb\stbi_convert_wchar_to_utf8(input_buffer input_bufferlen input_input)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2038,7 +2040,7 @@ STBIDEF const char * stbi_failure_reason ( void )
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`stbi_failure_reason`](../image.lm2#L70259):**
 
 ```lm2
 image\stb\stbi_failure_reason()
@@ -2056,9 +2058,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `flip_boolean` | `int` | Parameter of the source C declaration. |
+| `flip_boolean` | `int` | — |
 
 ```c
 STBIWDEF void stbi_flip_vertically_on_write ( int flip_boolean )
@@ -2066,10 +2068,10 @@ STBIWDEF void stbi_flip_vertically_on_write ( int flip_boolean )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbi_flip_vertically_on_write`](../image.lm2#L68039):**
 
 ```lm2
-image\stb\stbi_flip_vertically_on_write(flip_boolean := input_flip_boolean)
+image\stb\stbi_flip_vertically_on_write(input_flip_boolean)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2084,9 +2086,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `gamma` | `float` | Parameter of the source C declaration. |
+| `gamma` | `float` | — |
 
 ```c
 STBIDEF void stbi_hdr_to_ldr_gamma ( float gamma )
@@ -2094,10 +2096,10 @@ STBIDEF void stbi_hdr_to_ldr_gamma ( float gamma )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbi_hdr_to_ldr_gamma`](../image.lm2#L67966):**
 
 ```lm2
-image\stb\stbi_hdr_to_ldr_gamma(gamma := input_gamma)
+image\stb\stbi_hdr_to_ldr_gamma(input_gamma)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2112,9 +2114,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `scale` | `float` | Parameter of the source C declaration. |
+| `scale` | `float` | — |
 
 ```c
 STBIDEF void stbi_hdr_to_ldr_scale ( float scale )
@@ -2122,10 +2124,10 @@ STBIDEF void stbi_hdr_to_ldr_scale ( float scale )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbi_hdr_to_ldr_scale`](../image.lm2#L67979):**
 
 ```lm2
-image\stb\stbi_hdr_to_ldr_scale(scale := input_scale)
+image\stb\stbi_hdr_to_ldr_scale(input_scale)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2140,9 +2142,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `retval_from_stbi_load` | `void *` | Parameter of the source C declaration. |
+| `retval_from_stbi_load` | `@` | — |
 
 ```c
 STBIDEF void stbi_image_free ( void * retval_from_stbi_load )
@@ -2152,10 +2154,10 @@ free the loaded image -- this is just free()
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbi_image_free`](../image.lm2#L70293):**
 
 ```lm2
-image\stb\stbi_image_free(retval_from_stbi_load := input_retval_from_stbi_load)
+image\stb\stbi_image_free(input_retval_from_stbi_load)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2168,12 +2170,12 @@ Source: [stb_image.h:532](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `char const *` | Parameter of the source C declaration. |
-| `x` | `int *` | Parameter of the source C declaration. |
-| `y` | `int *` | Parameter of the source C declaration. |
-| `comp` | `int *` | Parameter of the source C declaration. |
+| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `x` | `@int` | — |
+| `y` | `@int` | — |
+| `comp` | `@int` | — |
 
 ```c
 STBIDEF int stbi_info ( char const * filename , int * x , int * y , int * comp )
@@ -2181,10 +2183,10 @@ STBIDEF int stbi_info ( char const * filename , int * x , int * y , int * comp )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbi_info`](../image.lm2#L68301):**
 
 ```lm2
-image\stb\stbi_info(filename := input_filename; x := input_x; y := input_y; comp := input_comp)
+image\stb\stbi_info(input_filename input_x input_y input_comp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2199,9 +2201,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `char const *` | Parameter of the source C declaration. |
+| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
 
 ```c
 STBIDEF stbi_info_res stbi_info2 ( char const * filename )
@@ -2209,10 +2211,10 @@ STBIDEF stbi_info_res stbi_info2 ( char const * filename )
 
 **Native result:** `stbi_info_res`.
 
-**Call shape:**
+**Call shape [`stbi_info2`](../image.lm2#L67943):**
 
 ```lm2
-image\stb\stbi_info2(filename := input_filename)
+image\stb\stbi_info2(input_filename)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2227,10 +2229,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `clbk` | `stbi_io_callbacks const *` | Parameter of the source C declaration. |
-| `user` | `void *` | Parameter of the source C declaration. |
+| `clbk` | `c.lmx_base_stb_stbi_io_callbacks_const_983cb25737` | — |
+| `user` | `@` | — |
 
 ```c
 STBIDEF stbi_info_res stbi_info2_from_callbacks ( stbi_io_callbacks const * clbk , void * user )
@@ -2238,10 +2240,10 @@ STBIDEF stbi_info_res stbi_info2_from_callbacks ( stbi_io_callbacks const * clbk
 
 **Native result:** `stbi_info_res`.
 
-**Call shape:**
+**Call shape [`stbi_info2_from_callbacks`](../image.lm2#L68596):**
 
 ```lm2
-image\stb\stbi_info2_from_callbacks(clbk := input_clbk; user := input_user)
+image\stb\stbi_info2_from_callbacks(input_clbk input_user)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2256,9 +2258,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `FILE *` | Parameter of the source C declaration. |
+| `f` | `@c.FILE` | — |
 
 ```c
 STBIDEF stbi_info_res stbi_info2_from_file ( FILE * f )
@@ -2266,10 +2268,10 @@ STBIDEF stbi_info_res stbi_info2_from_file ( FILE * f )
 
 **Native result:** `stbi_info_res`.
 
-**Call shape:**
+**Call shape [`stbi_info2_from_file`](../image.lm2#L70303):**
 
 ```lm2
-image\stb\stbi_info2_from_file(f := input_f)
+image\stb\stbi_info2_from_file(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2284,10 +2286,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `stbi_uc const *` | Parameter of the source C declaration. |
-| `len` | `int` | Parameter of the source C declaration. |
+| `buffer` | `c.lmx_base_stb_stbi_uc_const_58730e24d1` | — |
+| `len` | `int` | — |
 
 ```c
 STBIDEF stbi_info_res stbi_info2_from_memory ( stbi_uc const * buffer , int len )
@@ -2295,10 +2297,10 @@ STBIDEF stbi_info_res stbi_info2_from_memory ( stbi_uc const * buffer , int len 
 
 **Native result:** `stbi_info_res`.
 
-**Call shape:**
+**Call shape [`stbi_info2_from_memory`](../image.lm2#L68701):**
 
 ```lm2
-image\stb\stbi_info2_from_memory(buffer := input_buffer; len := input_len)
+image\stb\stbi_info2_from_memory(input_buffer input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2313,13 +2315,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `clbk` | `stbi_io_callbacks const *` | Parameter of the source C declaration. |
-| `user` | `void *` | Parameter of the source C declaration. |
-| `x` | `int *` | Parameter of the source C declaration. |
-| `y` | `int *` | Parameter of the source C declaration. |
-| `comp` | `int *` | Parameter of the source C declaration. |
+| `clbk` | `c.lmx_base_stb_stbi_io_callbacks_const_983cb25737` | — |
+| `user` | `@` | — |
+| `x` | `@int` | — |
+| `y` | `@int` | — |
+| `comp` | `@int` | — |
 
 ```c
 STBIDEF int stbi_info_from_callbacks ( stbi_io_callbacks const * clbk , void * user , int * x , int * y , int * comp )
@@ -2327,10 +2329,10 @@ STBIDEF int stbi_info_from_callbacks ( stbi_io_callbacks const * clbk , void * u
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbi_info_from_callbacks`](../image.lm2#L68631):**
 
 ```lm2
-image\stb\stbi_info_from_callbacks(clbk := input_clbk; user := input_user; x := input_x; y := input_y; comp := input_comp)
+image\stb\stbi_info_from_callbacks(input_clbk input_user input_x input_y input_comp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2345,12 +2347,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `FILE *` | Parameter of the source C declaration. |
-| `x` | `int *` | Parameter of the source C declaration. |
-| `y` | `int *` | Parameter of the source C declaration. |
-| `comp` | `int *` | Parameter of the source C declaration. |
+| `f` | `@c.FILE` | — |
+| `x` | `@int` | — |
+| `y` | `@int` | — |
+| `comp` | `@int` | — |
 
 ```c
 STBIDEF int stbi_info_from_file ( FILE * f , int * x , int * y , int * comp )
@@ -2358,10 +2360,10 @@ STBIDEF int stbi_info_from_file ( FILE * f , int * x , int * y , int * comp )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbi_info_from_file`](../image.lm2#L68909):**
 
 ```lm2
-image\stb\stbi_info_from_file(f := input_f; x := input_x; y := input_y; comp := input_comp)
+image\stb\stbi_info_from_file(input_f input_x input_y input_comp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2376,13 +2378,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `stbi_uc const *` | Parameter of the source C declaration. |
-| `len` | `int` | Parameter of the source C declaration. |
-| `x` | `int *` | Parameter of the source C declaration. |
-| `y` | `int *` | Parameter of the source C declaration. |
-| `comp` | `int *` | Parameter of the source C declaration. |
+| `buffer` | `c.lmx_base_stb_stbi_uc_const_58730e24d1` | — |
+| `len` | `int` | — |
+| `x` | `@int` | — |
+| `y` | `@int` | — |
+| `comp` | `@int` | — |
 
 ```c
 STBIDEF int stbi_info_from_memory ( stbi_uc const * buffer , int len , int * x , int * y , int * comp )
@@ -2392,10 +2394,10 @@ get image dimensions & components without fully decoding (old api)
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbi_info_from_memory`](../image.lm2#L68737):**
 
 ```lm2
-image\stb\stbi_info_from_memory(buffer := input_buffer; len := input_len; x := input_x; y := input_y; comp := input_comp)
+image\stb\stbi_info_from_memory(input_buffer input_len input_x input_y input_comp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2408,9 +2410,9 @@ Source: [stb_image.h:557](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `char const *` | Parameter of the source C declaration. |
+| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
 
 ```c
 STBIDEF int stbi_is_16_bit ( char const * filename )
@@ -2418,10 +2420,10 @@ STBIDEF int stbi_is_16_bit ( char const * filename )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbi_is_16_bit`](../image.lm2#L67952):**
 
 ```lm2
-image\stb\stbi_is_16_bit(filename := input_filename)
+image\stb\stbi_is_16_bit(input_filename)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2436,10 +2438,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `clbk` | `stbi_io_callbacks const *` | Parameter of the source C declaration. |
-| `user` | `void *` | Parameter of the source C declaration. |
+| `clbk` | `c.lmx_base_stb_stbi_io_callbacks_const_983cb25737` | — |
+| `user` | `@` | — |
 
 ```c
 STBIDEF int stbi_is_16_bit_from_callbacks ( stbi_io_callbacks const * clbk , void * user )
@@ -2447,10 +2449,10 @@ STBIDEF int stbi_is_16_bit_from_callbacks ( stbi_io_callbacks const * clbk , voi
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbi_is_16_bit_from_callbacks`](../image.lm2#L68607):**
 
 ```lm2
-image\stb\stbi_is_16_bit_from_callbacks(clbk := input_clbk; user := input_user)
+image\stb\stbi_is_16_bit_from_callbacks(input_clbk input_user)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2465,9 +2467,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `FILE *` | Parameter of the source C declaration. |
+| `f` | `@c.FILE` | — |
 
 ```c
 STBIDEF int stbi_is_16_bit_from_file ( FILE * f )
@@ -2475,10 +2477,10 @@ STBIDEF int stbi_is_16_bit_from_file ( FILE * f )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbi_is_16_bit_from_file`](../image.lm2#L70312):**
 
 ```lm2
-image\stb\stbi_is_16_bit_from_file(f := input_f)
+image\stb\stbi_is_16_bit_from_file(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2493,10 +2495,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `stbi_uc const *` | Parameter of the source C declaration. |
-| `len` | `int` | Parameter of the source C declaration. |
+| `buffer` | `c.lmx_base_stb_stbi_uc_const_58730e24d1` | — |
+| `len` | `int` | — |
 
 ```c
 STBIDEF int stbi_is_16_bit_from_memory ( stbi_uc const * buffer , int len )
@@ -2504,10 +2506,10 @@ STBIDEF int stbi_is_16_bit_from_memory ( stbi_uc const * buffer , int len )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbi_is_16_bit_from_memory`](../image.lm2#L68712):**
 
 ```lm2
-image\stb\stbi_is_16_bit_from_memory(buffer := input_buffer; len := input_len)
+image\stb\stbi_is_16_bit_from_memory(input_buffer input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2522,9 +2524,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `char const *` | Parameter of the source C declaration. |
+| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
 
 ```c
 STBIDEF int stbi_is_hdr ( char const * filename )
@@ -2532,10 +2534,10 @@ STBIDEF int stbi_is_hdr ( char const * filename )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbi_is_hdr`](../image.lm2#L67957):**
 
 ```lm2
-image\stb\stbi_is_hdr(filename := input_filename)
+image\stb\stbi_is_hdr(input_filename)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2550,10 +2552,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `clbk` | `stbi_io_callbacks const *` | Parameter of the source C declaration. |
-| `user` | `void *` | Parameter of the source C declaration. |
+| `clbk` | `c.lmx_base_stb_stbi_io_callbacks_const_983cb25737` | — |
+| `user` | `@` | — |
 
 ```c
 STBIDEF int stbi_is_hdr_from_callbacks ( stbi_io_callbacks const * clbk , void * user )
@@ -2561,10 +2563,10 @@ STBIDEF int stbi_is_hdr_from_callbacks ( stbi_io_callbacks const * clbk , void *
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbi_is_hdr_from_callbacks`](../image.lm2#L68613):**
 
 ```lm2
-image\stb\stbi_is_hdr_from_callbacks(clbk := input_clbk; user := input_user)
+image\stb\stbi_is_hdr_from_callbacks(input_clbk input_user)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2579,9 +2581,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `FILE *` | Parameter of the source C declaration. |
+| `f` | `@c.FILE` | — |
 
 ```c
 STBIDEF int stbi_is_hdr_from_file ( FILE * f )
@@ -2589,10 +2591,10 @@ STBIDEF int stbi_is_hdr_from_file ( FILE * f )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbi_is_hdr_from_file`](../image.lm2#L70317):**
 
 ```lm2
-image\stb\stbi_is_hdr_from_file(f := input_f)
+image\stb\stbi_is_hdr_from_file(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2607,10 +2609,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `stbi_uc const *` | Parameter of the source C declaration. |
-| `len` | `int` | Parameter of the source C declaration. |
+| `buffer` | `c.lmx_base_stb_stbi_uc_const_58730e24d1` | — |
+| `len` | `int` | — |
 
 ```c
 STBIDEF int stbi_is_hdr_from_memory ( stbi_uc const * buffer , int len )
@@ -2618,10 +2620,10 @@ STBIDEF int stbi_is_hdr_from_memory ( stbi_uc const * buffer , int len )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbi_is_hdr_from_memory`](../image.lm2#L68718):**
 
 ```lm2
-image\stb\stbi_is_hdr_from_memory(buffer := input_buffer; len := input_len)
+image\stb\stbi_is_hdr_from_memory(input_buffer input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2636,9 +2638,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `gamma` | `float` | Parameter of the source C declaration. |
+| `gamma` | `float` | — |
 
 ```c
 STBIDEF void stbi_ldr_to_hdr_gamma ( float gamma )
@@ -2646,10 +2648,10 @@ STBIDEF void stbi_ldr_to_hdr_gamma ( float gamma )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbi_ldr_to_hdr_gamma`](../image.lm2#L67971):**
 
 ```lm2
-image\stb\stbi_ldr_to_hdr_gamma(gamma := input_gamma)
+image\stb\stbi_ldr_to_hdr_gamma(input_gamma)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2664,9 +2666,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `scale` | `float` | Parameter of the source C declaration. |
+| `scale` | `float` | — |
 
 ```c
 STBIDEF void stbi_ldr_to_hdr_scale ( float scale )
@@ -2674,10 +2676,10 @@ STBIDEF void stbi_ldr_to_hdr_scale ( float scale )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbi_ldr_to_hdr_scale`](../image.lm2#L67984):**
 
 ```lm2
-image\stb\stbi_ldr_to_hdr_scale(scale := input_scale)
+image\stb\stbi_ldr_to_hdr_scale(input_scale)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2692,13 +2694,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `char const *` | Parameter of the source C declaration. |
-| `x` | `int *` | Parameter of the source C declaration. |
-| `y` | `int *` | Parameter of the source C declaration. |
-| `channels_in_file` | `int *` | Parameter of the source C declaration. |
-| `desired_channels` | `int` | Parameter of the source C declaration. |
+| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `x` | `@int` | — |
+| `y` | `@int` | — |
+| `channels_in_file` | `@int` | — |
+| `desired_channels` | `int` | — |
 
 ```c
 STBIDEF stbi_uc * stbi_load ( char const * filename , int * x , int * y , int * channels_in_file , int desired_channels )
@@ -2706,10 +2708,10 @@ STBIDEF stbi_uc * stbi_load ( char const * filename , int * x , int * y , int * 
 
 **Native result:** `stbi_uc *`.
 
-**Call shape:**
+**Call shape [`stbi_load`](../image.lm2#L68319):**
 
 ```lm2
-image\stb\stbi_load(filename := input_filename; x := input_x; y := input_y; channels_in_file := input_channels_in_file; desired_channels := input_desired_channels)
+image\stb\stbi_load(input_filename input_x input_y input_channels_in_file input_desired_channels)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2724,13 +2726,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `char const *` | Parameter of the source C declaration. |
-| `x` | `int *` | Parameter of the source C declaration. |
-| `y` | `int *` | Parameter of the source C declaration. |
-| `channels_in_file` | `int *` | Parameter of the source C declaration. |
-| `desired_channels` | `int` | Parameter of the source C declaration. |
+| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `x` | `@int` | — |
+| `y` | `@int` | — |
+| `channels_in_file` | `@int` | — |
+| `desired_channels` | `int` | — |
 
 ```c
 STBIDEF stbi_us * stbi_load_16 ( char const * filename , int * x , int * y , int * channels_in_file , int desired_channels )
@@ -2738,10 +2740,10 @@ STBIDEF stbi_us * stbi_load_16 ( char const * filename , int * x , int * y , int
 
 **Native result:** `stbi_us *`.
 
-**Call shape:**
+**Call shape [`stbi_load_16`](../image.lm2#L68336):**
 
 ```lm2
-image\stb\stbi_load_16(filename := input_filename; x := input_x; y := input_y; channels_in_file := input_channels_in_file; desired_channels := input_desired_channels)
+image\stb\stbi_load_16(input_filename input_x input_y input_channels_in_file input_desired_channels)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2756,14 +2758,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `clbk` | `stbi_io_callbacks const *` | Parameter of the source C declaration. |
-| `user` | `void *` | Parameter of the source C declaration. |
-| `x` | `int *` | Parameter of the source C declaration. |
-| `y` | `int *` | Parameter of the source C declaration. |
-| `channels_in_file` | `int *` | Parameter of the source C declaration. |
-| `desired_channels` | `int` | Parameter of the source C declaration. |
+| `clbk` | `c.lmx_base_stb_stbi_io_callbacks_const_983cb25737` | — |
+| `user` | `@` | — |
+| `x` | `@int` | — |
+| `y` | `@int` | — |
+| `channels_in_file` | `@int` | — |
+| `desired_channels` | `int` | — |
 
 ```c
 STBIDEF stbi_us * stbi_load_16_from_callbacks ( stbi_io_callbacks const * clbk , void * user , int * x , int * y , int * channels_in_file , int desired_channels )
@@ -2771,10 +2773,10 @@ STBIDEF stbi_us * stbi_load_16_from_callbacks ( stbi_io_callbacks const * clbk ,
 
 **Native result:** `stbi_us *`.
 
-**Call shape:**
+**Call shape [`stbi_load_16_from_callbacks`](../image.lm2#L68670):**
 
 ```lm2
-image\stb\stbi_load_16_from_callbacks(clbk := input_clbk; user := input_user; x := input_x; y := input_y; channels_in_file := input_channels_in_file; desired_channels := input_desired_channels)
+image\stb\stbi_load_16_from_callbacks(input_clbk input_user input_x input_y input_channels_in_file input_desired_channels)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2789,14 +2791,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `stbi_uc const *` | Parameter of the source C declaration. |
-| `len` | `int` | Parameter of the source C declaration. |
-| `x` | `int *` | Parameter of the source C declaration. |
-| `y` | `int *` | Parameter of the source C declaration. |
-| `channels_in_file` | `int *` | Parameter of the source C declaration. |
-| `desired_channels` | `int` | Parameter of the source C declaration. |
+| `buffer` | `c.lmx_base_stb_stbi_uc_const_58730e24d1` | — |
+| `len` | `int` | — |
+| `x` | `@int` | — |
+| `y` | `@int` | — |
+| `channels_in_file` | `@int` | — |
+| `desired_channels` | `int` | — |
 
 ```c
 STBIDEF stbi_us * stbi_load_16_from_memory ( stbi_uc const * buffer , int len , int * x , int * y , int * channels_in_file , int desired_channels )
@@ -2808,10 +2810,10 @@ STBIDEF stbi_us * stbi_load_16_from_memory ( stbi_uc const * buffer , int len , 
 
 **Native result:** `stbi_us *`.
 
-**Call shape:**
+**Call shape [`stbi_load_16_from_memory`](../image.lm2#L68778):**
 
 ```lm2
-image\stb\stbi_load_16_from_memory(buffer := input_buffer; len := input_len; x := input_x; y := input_y; channels_in_file := input_channels_in_file; desired_channels := input_desired_channels)
+image\stb\stbi_load_16_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2824,14 +2826,14 @@ Source: [stb_image.h:482](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `clbk` | `stbi_io_callbacks const *` | Parameter of the source C declaration. |
-| `user` | `void *` | Parameter of the source C declaration. |
-| `x` | `int *` | Parameter of the source C declaration. |
-| `y` | `int *` | Parameter of the source C declaration. |
-| `channels_in_file` | `int *` | Parameter of the source C declaration. |
-| `desired_channels` | `int` | Parameter of the source C declaration. |
+| `clbk` | `c.lmx_base_stb_stbi_io_callbacks_const_983cb25737` | — |
+| `user` | `@` | — |
+| `x` | `@int` | — |
+| `y` | `@int` | — |
+| `channels_in_file` | `@int` | — |
+| `desired_channels` | `int` | — |
 
 ```c
 STBIDEF stbi_uc * stbi_load_from_callbacks ( stbi_io_callbacks const * clbk , void * user , int * x , int * y , int * channels_in_file , int desired_channels )
@@ -2839,10 +2841,10 @@ STBIDEF stbi_uc * stbi_load_from_callbacks ( stbi_io_callbacks const * clbk , vo
 
 **Native result:** `stbi_uc *`.
 
-**Call shape:**
+**Call shape [`stbi_load_from_callbacks`](../image.lm2#L68651):**
 
 ```lm2
-image\stb\stbi_load_from_callbacks(clbk := input_clbk; user := input_user; x := input_x; y := input_y; channels_in_file := input_channels_in_file; desired_channels := input_desired_channels)
+image\stb\stbi_load_from_callbacks(input_clbk input_user input_x input_y input_channels_in_file input_desired_channels)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2857,13 +2859,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `FILE *` | Parameter of the source C declaration. |
-| `x` | `int *` | Parameter of the source C declaration. |
-| `y` | `int *` | Parameter of the source C declaration. |
-| `channels_in_file` | `int *` | Parameter of the source C declaration. |
-| `desired_channels` | `int` | Parameter of the source C declaration. |
+| `f` | `@c.FILE` | — |
+| `x` | `@int` | — |
+| `y` | `@int` | — |
+| `channels_in_file` | `@int` | — |
+| `desired_channels` | `int` | — |
 
 ```c
 STBIDEF stbi_uc * stbi_load_from_file ( FILE * f , int * x , int * y , int * channels_in_file , int desired_channels )
@@ -2871,10 +2873,10 @@ STBIDEF stbi_uc * stbi_load_from_file ( FILE * f , int * x , int * y , int * cha
 
 **Native result:** `stbi_uc *`.
 
-**Call shape:**
+**Call shape [`stbi_load_from_file`](../image.lm2#L68927):**
 
 ```lm2
-image\stb\stbi_load_from_file(f := input_f; x := input_x; y := input_y; channels_in_file := input_channels_in_file; desired_channels := input_desired_channels)
+image\stb\stbi_load_from_file(input_f input_x input_y input_channels_in_file input_desired_channels)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2889,13 +2891,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `FILE *` | Parameter of the source C declaration. |
-| `x` | `int *` | Parameter of the source C declaration. |
-| `y` | `int *` | Parameter of the source C declaration. |
-| `channels_in_file` | `int *` | Parameter of the source C declaration. |
-| `desired_channels` | `int` | Parameter of the source C declaration. |
+| `f` | `@c.FILE` | — |
+| `x` | `@int` | — |
+| `y` | `@int` | — |
+| `channels_in_file` | `@int` | — |
+| `desired_channels` | `int` | — |
 
 ```c
 STBIDEF stbi_us * stbi_load_from_file_16 ( FILE * f , int * x , int * y , int * channels_in_file , int desired_channels )
@@ -2903,10 +2905,10 @@ STBIDEF stbi_us * stbi_load_from_file_16 ( FILE * f , int * x , int * y , int * 
 
 **Native result:** `stbi_us *`.
 
-**Call shape:**
+**Call shape [`stbi_load_from_file_16`](../image.lm2#L68944):**
 
 ```lm2
-image\stb\stbi_load_from_file_16(f := input_f; x := input_x; y := input_y; channels_in_file := input_channels_in_file; desired_channels := input_desired_channels)
+image\stb\stbi_load_from_file_16(input_f input_x input_y input_channels_in_file input_desired_channels)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2921,14 +2923,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `stbi_uc const *` | Parameter of the source C declaration. |
-| `len` | `int` | Parameter of the source C declaration. |
-| `x` | `int *` | Parameter of the source C declaration. |
-| `y` | `int *` | Parameter of the source C declaration. |
-| `channels_in_file` | `int *` | Parameter of the source C declaration. |
-| `desired_channels` | `int` | Parameter of the source C declaration. |
+| `buffer` | `c.lmx_base_stb_stbi_uc_const_58730e24d1` | — |
+| `len` | `int` | — |
+| `x` | `@int` | — |
+| `y` | `@int` | — |
+| `channels_in_file` | `@int` | — |
+| `desired_channels` | `int` | — |
 
 ```c
 STBIDEF stbi_uc * stbi_load_from_memory ( stbi_uc const * buffer , int len , int * x , int * y , int * channels_in_file , int desired_channels )
@@ -2940,10 +2942,10 @@ STBIDEF stbi_uc * stbi_load_from_memory ( stbi_uc const * buffer , int len , int
 
 **Native result:** `stbi_uc *`.
 
-**Call shape:**
+**Call shape [`stbi_load_from_memory`](../image.lm2#L68758):**
 
 ```lm2
-image\stb\stbi_load_from_memory(buffer := input_buffer; len := input_len; x := input_x; y := input_y; channels_in_file := input_channels_in_file; desired_channels := input_desired_channels)
+image\stb\stbi_load_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2956,16 +2958,16 @@ Source: [stb_image.h:460](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `stbi_uc const *` | Parameter of the source C declaration. |
-| `len` | `int` | Parameter of the source C declaration. |
-| `delays` | `int * *` | Parameter of the source C declaration. |
-| `x` | `int *` | Parameter of the source C declaration. |
-| `y` | `int *` | Parameter of the source C declaration. |
-| `z` | `int *` | Parameter of the source C declaration. |
-| `comp` | `int *` | Parameter of the source C declaration. |
-| `req_comp` | `int` | Parameter of the source C declaration. |
+| `buffer` | `c.lmx_base_stb_stbi_uc_const_58730e24d1` | — |
+| `len` | `int` | — |
+| `delays` | `@@int` | — |
+| `x` | `@int` | — |
+| `y` | `@int` | — |
+| `z` | `@int` | — |
+| `comp` | `@int` | — |
+| `req_comp` | `int` | — |
 
 ```c
 STBIDEF stbi_uc * stbi_load_gif_from_memory ( stbi_uc const * buffer , int len , int * * delays , int * x , int * y , int * z , int * comp , int req_comp )
@@ -2975,10 +2977,10 @@ for stbi_load_from_file, file pointer is left pointing immediately after image
 
 **Native result:** `stbi_uc *`.
 
-**Call shape:**
+**Call shape [`stbi_load_gif_from_memory`](../image.lm2#L68823):**
 
 ```lm2
-image\stb\stbi_load_gif_from_memory(buffer := input_buffer; len := input_len; delays := input_delays; x := input_x; y := input_y; z := input_z; comp := input_comp; req_comp := input_req_comp)
+image\stb\stbi_load_gif_from_memory(input_buffer input_len input_delays input_x input_y input_z input_comp input_req_comp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2991,13 +2993,13 @@ Source: [stb_image.h:471](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `char const *` | Parameter of the source C declaration. |
-| `x` | `int *` | Parameter of the source C declaration. |
-| `y` | `int *` | Parameter of the source C declaration. |
-| `channels_in_file` | `int *` | Parameter of the source C declaration. |
-| `desired_channels` | `int` | Parameter of the source C declaration. |
+| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `x` | `@int` | — |
+| `y` | `@int` | — |
+| `channels_in_file` | `@int` | — |
+| `desired_channels` | `int` | — |
 
 ```c
 STBIDEF float * stbi_loadf ( char const * filename , int * x , int * y , int * channels_in_file , int desired_channels )
@@ -3005,10 +3007,10 @@ STBIDEF float * stbi_loadf ( char const * filename , int * x , int * y , int * c
 
 **Native result:** `float *`.
 
-**Call shape:**
+**Call shape [`stbi_loadf`](../image.lm2#L68353):**
 
 ```lm2
-image\stb\stbi_loadf(filename := input_filename; x := input_x; y := input_y; channels_in_file := input_channels_in_file; desired_channels := input_desired_channels)
+image\stb\stbi_loadf(input_filename input_x input_y input_channels_in_file input_desired_channels)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3023,14 +3025,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `clbk` | `stbi_io_callbacks const *` | Parameter of the source C declaration. |
-| `user` | `void *` | Parameter of the source C declaration. |
-| `x` | `int *` | Parameter of the source C declaration. |
-| `y` | `int *` | Parameter of the source C declaration. |
-| `channels_in_file` | `int *` | Parameter of the source C declaration. |
-| `desired_channels` | `int` | Parameter of the source C declaration. |
+| `clbk` | `c.lmx_base_stb_stbi_io_callbacks_const_983cb25737` | — |
+| `user` | `@` | — |
+| `x` | `@int` | — |
+| `y` | `@int` | — |
+| `channels_in_file` | `@int` | — |
+| `desired_channels` | `int` | — |
 
 ```c
 STBIDEF float * stbi_loadf_from_callbacks ( stbi_io_callbacks const * clbk , void * user , int * x , int * y , int * channels_in_file , int desired_channels )
@@ -3038,10 +3040,10 @@ STBIDEF float * stbi_loadf_from_callbacks ( stbi_io_callbacks const * clbk , voi
 
 **Native result:** `float *`.
 
-**Call shape:**
+**Call shape [`stbi_loadf_from_callbacks`](../image.lm2#L68689):**
 
 ```lm2
-image\stb\stbi_loadf_from_callbacks(clbk := input_clbk; user := input_user; x := input_x; y := input_y; channels_in_file := input_channels_in_file; desired_channels := input_desired_channels)
+image\stb\stbi_loadf_from_callbacks(input_clbk input_user input_x input_y input_channels_in_file input_desired_channels)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3056,13 +3058,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `FILE *` | Parameter of the source C declaration. |
-| `x` | `int *` | Parameter of the source C declaration. |
-| `y` | `int *` | Parameter of the source C declaration. |
-| `channels_in_file` | `int *` | Parameter of the source C declaration. |
-| `desired_channels` | `int` | Parameter of the source C declaration. |
+| `f` | `@c.FILE` | — |
+| `x` | `@int` | — |
+| `y` | `@int` | — |
+| `channels_in_file` | `@int` | — |
+| `desired_channels` | `int` | — |
 
 ```c
 STBIDEF float * stbi_loadf_from_file ( FILE * f , int * x , int * y , int * channels_in_file , int desired_channels )
@@ -3070,10 +3072,10 @@ STBIDEF float * stbi_loadf_from_file ( FILE * f , int * x , int * y , int * chan
 
 **Native result:** `float *`.
 
-**Call shape:**
+**Call shape [`stbi_loadf_from_file`](../image.lm2#L68961):**
 
 ```lm2
-image\stb\stbi_loadf_from_file(f := input_f; x := input_x; y := input_y; channels_in_file := input_channels_in_file; desired_channels := input_desired_channels)
+image\stb\stbi_loadf_from_file(input_f input_x input_y input_channels_in_file input_desired_channels)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3088,14 +3090,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `stbi_uc const *` | Parameter of the source C declaration. |
-| `len` | `int` | Parameter of the source C declaration. |
-| `x` | `int *` | Parameter of the source C declaration. |
-| `y` | `int *` | Parameter of the source C declaration. |
-| `channels_in_file` | `int *` | Parameter of the source C declaration. |
-| `desired_channels` | `int` | Parameter of the source C declaration. |
+| `buffer` | `c.lmx_base_stb_stbi_uc_const_58730e24d1` | — |
+| `len` | `int` | — |
+| `x` | `@int` | — |
+| `y` | `@int` | — |
+| `channels_in_file` | `@int` | — |
+| `desired_channels` | `int` | — |
 
 ```c
 STBIDEF float * stbi_loadf_from_memory ( stbi_uc const * buffer , int len , int * x , int * y , int * channels_in_file , int desired_channels )
@@ -3107,10 +3109,10 @@ float-per-channel interface
 
 **Native result:** `float *`.
 
-**Call shape:**
+**Call shape [`stbi_loadf_from_memory`](../image.lm2#L68798):**
 
 ```lm2
-image\stb\stbi_loadf_from_memory(buffer := input_buffer; len := input_len; x := input_x; y := input_y; channels_in_file := input_channels_in_file; desired_channels := input_desired_channels)
+image\stb\stbi_loadf_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3123,9 +3125,9 @@ Source: [stb_image.h:495](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `flag_true_if_should_flip` | `int` | Parameter of the source C declaration. |
+| `flag_true_if_should_flip` | `int` | — |
 
 ```c
 STBIDEF void stbi_set_flip_vertically_on_load ( int flag_true_if_should_flip )
@@ -3135,10 +3137,10 @@ flip the image vertically, so the first pixel in the output array is the bottom 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbi_set_flip_vertically_on_load`](../image.lm2#L68008):**
 
 ```lm2
-image\stb\stbi_set_flip_vertically_on_load(flag_true_if_should_flip := input_flag_true_if_should_flip)
+image\stb\stbi_set_flip_vertically_on_load(input_flag_true_if_should_flip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3151,9 +3153,9 @@ Source: [stb_image.h:581](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `flag_true_if_should_flip` | `int` | Parameter of the source C declaration. |
+| `flag_true_if_should_flip` | `int` | — |
 
 ```c
 STBIDEF void stbi_set_flip_vertically_on_load_thread ( int flag_true_if_should_flip )
@@ -3161,10 +3163,10 @@ STBIDEF void stbi_set_flip_vertically_on_load_thread ( int flag_true_if_should_f
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbi_set_flip_vertically_on_load_thread`](../image.lm2#L68013):**
 
 ```lm2
-image\stb\stbi_set_flip_vertically_on_load_thread(flag_true_if_should_flip := input_flag_true_if_should_flip)
+image\stb\stbi_set_flip_vertically_on_load_thread(input_flag_true_if_should_flip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3179,9 +3181,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `flag_true_if_should_unpremultiply` | `int` | Parameter of the source C declaration. |
+| `flag_true_if_should_unpremultiply` | `int` | — |
 
 ```c
 STBIDEF void stbi_set_unpremultiply_on_load ( int flag_true_if_should_unpremultiply )
@@ -3191,10 +3193,10 @@ for image formats that explicitly notate that they have premultiplied alpha, we 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbi_set_unpremultiply_on_load`](../image.lm2#L68023):**
 
 ```lm2
-image\stb\stbi_set_unpremultiply_on_load(flag_true_if_should_unpremultiply := input_flag_true_if_should_unpremultiply)
+image\stb\stbi_set_unpremultiply_on_load(input_flag_true_if_should_unpremultiply)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3207,9 +3209,9 @@ Source: [stb_image.h:572](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `flag_true_if_should_unpremultiply` | `int` | Parameter of the source C declaration. |
+| `flag_true_if_should_unpremultiply` | `int` | — |
 
 ```c
 STBIDEF void stbi_set_unpremultiply_on_load_thread ( int flag_true_if_should_unpremultiply )
@@ -3219,10 +3221,10 @@ as above, but only applies to images loaded on the thread that calls the functio
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbi_set_unpremultiply_on_load_thread`](../image.lm2#L68031):**
 
 ```lm2
-image\stb\stbi_set_unpremultiply_on_load_thread(flag_true_if_should_unpremultiply := input_flag_true_if_should_unpremultiply)
+image\stb\stbi_set_unpremultiply_on_load_thread(input_flag_true_if_should_unpremultiply)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3235,13 +3237,13 @@ Source: [stb_image.h:584](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `char const *` | Parameter of the source C declaration. |
-| `w` | `int` | Parameter of the source C declaration. |
-| `h` | `int` | Parameter of the source C declaration. |
-| `comp` | `int` | Parameter of the source C declaration. |
-| `data` | `const void *` | Parameter of the source C declaration. |
+| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
+| `comp` | `int` | — |
+| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
 
 ```c
 STBIWDEF int stbi_write_bmp ( char const * filename , int w , int h , int comp , const void * data )
@@ -3249,10 +3251,10 @@ STBIWDEF int stbi_write_bmp ( char const * filename , int w , int h , int comp ,
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbi_write_bmp`](../image.lm2#L68176):**
 
 ```lm2
-image\stb\stbi_write_bmp(filename := input_filename; w := input_w; h := input_h; comp := input_comp; data := input_data)
+image\stb\stbi_write_bmp(input_filename input_w input_h input_comp input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3267,14 +3269,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `char const *` | Parameter of the source C declaration. |
-| `w` | `int` | Parameter of the source C declaration. |
-| `h` | `int` | Parameter of the source C declaration. |
-| `comp` | `int` | Parameter of the source C declaration. |
-| `data` | `const void *` | Parameter of the source C declaration. |
-| `stride_in_bytes` | `ptrdiff_t` | Parameter of the source C declaration. |
+| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
+| `comp` | `int` | — |
+| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `stride_in_bytes` | `c.ptrdiff_t` | — |
 
 ```c
 STBIWDEF int stbi_write_bmp_strided ( char const * filename , int w , int h , int comp , const void * data , ptrdiff_t stride_in_bytes )
@@ -3282,10 +3284,10 @@ STBIWDEF int stbi_write_bmp_strided ( char const * filename , int w , int h , in
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbi_write_bmp_strided`](../image.lm2#L68223):**
 
 ```lm2
-image\stb\stbi_write_bmp_strided(filename := input_filename; w := input_w; h := input_h; comp := input_comp; data := input_data; stride_in_bytes := input_stride_in_bytes)
+image\stb\stbi_write_bmp_strided(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3300,15 +3302,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `stbi_write_func *` | Parameter of the source C declaration. |
-| `context` | `void *` | Parameter of the source C declaration. |
-| `w` | `int` | Parameter of the source C declaration. |
-| `h` | `int` | Parameter of the source C declaration. |
-| `comp` | `int` | Parameter of the source C declaration. |
-| `data` | `const void *` | Parameter of the source C declaration. |
-| `stride_in_bytes` | `ptrdiff_t` | Parameter of the source C declaration. |
+| `func` | `@c.stbi_write_func` | — |
+| `context` | `@` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
+| `comp` | `int` | — |
+| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `stride_in_bytes` | `c.ptrdiff_t` | — |
 
 ```c
 STBIWDEF int stbi_write_bmp_strided_to_func ( stbi_write_func * func , void * context , int w , int h , int comp , const void * data , ptrdiff_t stride_in_bytes )
@@ -3316,10 +3318,10 @@ STBIWDEF int stbi_write_bmp_strided_to_func ( stbi_write_func * func , void * co
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbi_write_bmp_strided_to_func`](../image.lm2#L69502):**
 
 ```lm2
-image\stb\stbi_write_bmp_strided_to_func(func := input_func; context := input_context; w := input_w; h := input_h; comp := input_comp; data := input_data; stride_in_bytes := input_stride_in_bytes)
+image\stb\stbi_write_bmp_strided_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3334,14 +3336,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `stbi_write_func *` | Parameter of the source C declaration. |
-| `context` | `void *` | Parameter of the source C declaration. |
-| `w` | `int` | Parameter of the source C declaration. |
-| `h` | `int` | Parameter of the source C declaration. |
-| `comp` | `int` | Parameter of the source C declaration. |
-| `data` | `const void *` | Parameter of the source C declaration. |
+| `func` | `@c.stbi_write_func` | — |
+| `context` | `@` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
+| `comp` | `int` | — |
+| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
 
 ```c
 STBIWDEF int stbi_write_bmp_to_func ( stbi_write_func * func , void * context , int w , int h , int comp , const void * data )
@@ -3349,10 +3351,10 @@ STBIWDEF int stbi_write_bmp_to_func ( stbi_write_func * func , void * context , 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbi_write_bmp_to_func`](../image.lm2#L69586):**
 
 ```lm2
-image\stb\stbi_write_bmp_to_func(func := input_func; context := input_context; w := input_w; h := input_h; comp := input_comp; data := input_data)
+image\stb\stbi_write_bmp_to_func(input_func input_context input_w input_h input_comp input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3367,13 +3369,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `char const *` | Parameter of the source C declaration. |
-| `w` | `int` | Parameter of the source C declaration. |
-| `h` | `int` | Parameter of the source C declaration. |
-| `comp` | `int` | Parameter of the source C declaration. |
-| `data` | `const float *` | Parameter of the source C declaration. |
+| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
+| `comp` | `int` | — |
+| `data` | `c.lmx_base_stb_readonly_float_d5cd6b2aae` | — |
 
 ```c
 STBIWDEF int stbi_write_hdr ( char const * filename , int w , int h , int comp , const float * data )
@@ -3381,10 +3383,10 @@ STBIWDEF int stbi_write_hdr ( char const * filename , int w , int h , int comp ,
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbi_write_hdr`](../image.lm2#L68203):**
 
 ```lm2
-image\stb\stbi_write_hdr(filename := input_filename; w := input_w; h := input_h; comp := input_comp; data := input_data)
+image\stb\stbi_write_hdr(input_filename input_w input_h input_comp input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3399,14 +3401,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `char const *` | Parameter of the source C declaration. |
-| `w` | `int` | Parameter of the source C declaration. |
-| `h` | `int` | Parameter of the source C declaration. |
-| `comp` | `int` | Parameter of the source C declaration. |
-| `data` | `const float *` | Parameter of the source C declaration. |
-| `stride_in_bytes` | `ptrdiff_t` | Parameter of the source C declaration. |
+| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
+| `comp` | `int` | — |
+| `data` | `c.lmx_base_stb_readonly_float_d5cd6b2aae` | — |
+| `stride_in_bytes` | `c.ptrdiff_t` | — |
 
 ```c
 STBIWDEF int stbi_write_hdr_strided ( char const * filename , int w , int h , int comp , const float * data , ptrdiff_t stride_in_bytes )
@@ -3414,10 +3416,10 @@ STBIWDEF int stbi_write_hdr_strided ( char const * filename , int w , int h , in
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbi_write_hdr_strided`](../image.lm2#L68263):**
 
 ```lm2
-image\stb\stbi_write_hdr_strided(filename := input_filename; w := input_w; h := input_h; comp := input_comp; data := input_data; stride_in_bytes := input_stride_in_bytes)
+image\stb\stbi_write_hdr_strided(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3432,15 +3434,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `stbi_write_func *` | Parameter of the source C declaration. |
-| `context` | `void *` | Parameter of the source C declaration. |
-| `w` | `int` | Parameter of the source C declaration. |
-| `h` | `int` | Parameter of the source C declaration. |
-| `comp` | `int` | Parameter of the source C declaration. |
-| `data` | `const float *` | Parameter of the source C declaration. |
-| `stride_in_bytes` | `ptrdiff_t` | Parameter of the source C declaration. |
+| `func` | `@c.stbi_write_func` | — |
+| `context` | `@` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
+| `comp` | `int` | — |
+| `data` | `c.lmx_base_stb_readonly_float_d5cd6b2aae` | — |
+| `stride_in_bytes` | `c.ptrdiff_t` | — |
 
 ```c
 STBIWDEF int stbi_write_hdr_strided_to_func ( stbi_write_func * func , void * context , int w , int h , int comp , const float * data , ptrdiff_t stride_in_bytes )
@@ -3448,10 +3450,10 @@ STBIWDEF int stbi_write_hdr_strided_to_func ( stbi_write_func * func , void * co
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbi_write_hdr_strided_to_func`](../image.lm2#L69546):**
 
 ```lm2
-image\stb\stbi_write_hdr_strided_to_func(func := input_func; context := input_context; w := input_w; h := input_h; comp := input_comp; data := input_data; stride_in_bytes := input_stride_in_bytes)
+image\stb\stbi_write_hdr_strided_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3466,14 +3468,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `stbi_write_func *` | Parameter of the source C declaration. |
-| `context` | `void *` | Parameter of the source C declaration. |
-| `w` | `int` | Parameter of the source C declaration. |
-| `h` | `int` | Parameter of the source C declaration. |
-| `comp` | `int` | Parameter of the source C declaration. |
-| `data` | `const float *` | Parameter of the source C declaration. |
+| `func` | `@c.stbi_write_func` | — |
+| `context` | `@` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
+| `comp` | `int` | — |
+| `data` | `c.lmx_base_stb_readonly_float_d5cd6b2aae` | — |
 
 ```c
 STBIWDEF int stbi_write_hdr_to_func ( stbi_write_func * func , void * context , int w , int h , int comp , const float * data )
@@ -3481,10 +3483,10 @@ STBIWDEF int stbi_write_hdr_to_func ( stbi_write_func * func , void * context , 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbi_write_hdr_to_func`](../image.lm2#L69566):**
 
 ```lm2
-image\stb\stbi_write_hdr_to_func(func := input_func; context := input_context; w := input_w; h := input_h; comp := input_comp; data := input_data)
+image\stb\stbi_write_hdr_to_func(input_func input_context input_w input_h input_comp input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3499,14 +3501,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `char const *` | Parameter of the source C declaration. |
-| `x` | `int` | Parameter of the source C declaration. |
-| `y` | `int` | Parameter of the source C declaration. |
-| `comp` | `int` | Parameter of the source C declaration. |
-| `data` | `const void *` | Parameter of the source C declaration. |
-| `quality` | `int` | Parameter of the source C declaration. |
+| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `comp` | `int` | — |
+| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `quality` | `int` | — |
 
 ```c
 STBIWDEF int stbi_write_jpg ( char const * filename , int x , int y , int comp , const void * data , int quality )
@@ -3514,10 +3516,10 @@ STBIWDEF int stbi_write_jpg ( char const * filename , int x , int y , int comp ,
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbi_write_jpg`](../image.lm2#L68158):**
 
 ```lm2
-image\stb\stbi_write_jpg(filename := input_filename; x := input_x; y := input_y; comp := input_comp; data := input_data; quality := input_quality)
+image\stb\stbi_write_jpg(input_filename input_x input_y input_comp input_data input_quality)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3532,15 +3534,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `char const *` | Parameter of the source C declaration. |
-| `x` | `int` | Parameter of the source C declaration. |
-| `y` | `int` | Parameter of the source C declaration. |
-| `comp` | `int` | Parameter of the source C declaration. |
-| `data` | `const void *` | Parameter of the source C declaration. |
-| `stride_in_bytes` | `ptrdiff_t` | Parameter of the source C declaration. |
-| `quality` | `int` | Parameter of the source C declaration. |
+| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `comp` | `int` | — |
+| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `stride_in_bytes` | `c.ptrdiff_t` | — |
+| `quality` | `int` | — |
 
 ```c
 STBIWDEF int stbi_write_jpg_strided ( char const * filename , int x , int y , int comp , const void * data , ptrdiff_t stride_in_bytes , int quality )
@@ -3548,10 +3550,10 @@ STBIWDEF int stbi_write_jpg_strided ( char const * filename , int x , int y , in
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbi_write_jpg_strided`](../image.lm2#L68285):**
 
 ```lm2
-image\stb\stbi_write_jpg_strided(filename := input_filename; x := input_x; y := input_y; comp := input_comp; data := input_data; stride_in_bytes := input_stride_in_bytes; quality := input_quality)
+image\stb\stbi_write_jpg_strided(input_filename input_x input_y input_comp input_data input_stride_in_bytes input_quality)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3566,16 +3568,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `stbi_write_func *` | Parameter of the source C declaration. |
-| `context` | `void *` | Parameter of the source C declaration. |
-| `x` | `int` | Parameter of the source C declaration. |
-| `y` | `int` | Parameter of the source C declaration. |
-| `comp` | `int` | Parameter of the source C declaration. |
-| `data` | `const void *` | Parameter of the source C declaration. |
-| `stride_in_bytes` | `ptrdiff_t` | Parameter of the source C declaration. |
-| `quality` | `int` | Parameter of the source C declaration. |
+| `func` | `@c.stbi_write_func` | — |
+| `context` | `@` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `comp` | `int` | — |
+| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `stride_in_bytes` | `c.ptrdiff_t` | — |
+| `quality` | `int` | — |
 
 ```c
 STBIWDEF int stbi_write_jpg_strided_to_func ( stbi_write_func * func , void * context , int x , int y , int comp , const void * data , ptrdiff_t stride_in_bytes , int quality )
@@ -3583,10 +3585,10 @@ STBIWDEF int stbi_write_jpg_strided_to_func ( stbi_write_func * func , void * co
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbi_write_jpg_strided_to_func`](../image.lm2#L69480):**
 
 ```lm2
-image\stb\stbi_write_jpg_strided_to_func(func := input_func; context := input_context; x := input_x; y := input_y; comp := input_comp; data := input_data; stride_in_bytes := input_stride_in_bytes; quality := input_quality)
+image\stb\stbi_write_jpg_strided_to_func(input_func input_context input_x input_y input_comp input_data input_stride_in_bytes input_quality)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3601,15 +3603,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `stbi_write_func *` | Parameter of the source C declaration. |
-| `context` | `void *` | Parameter of the source C declaration. |
-| `x` | `int` | Parameter of the source C declaration. |
-| `y` | `int` | Parameter of the source C declaration. |
-| `comp` | `int` | Parameter of the source C declaration. |
-| `data` | `const void *` | Parameter of the source C declaration. |
-| `quality` | `int` | Parameter of the source C declaration. |
+| `func` | `@c.stbi_write_func` | — |
+| `context` | `@` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `comp` | `int` | — |
+| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `quality` | `int` | — |
 
 ```c
 STBIWDEF int stbi_write_jpg_to_func ( stbi_write_func * func , void * context , int x , int y , int comp , const void * data , int quality )
@@ -3617,10 +3619,10 @@ STBIWDEF int stbi_write_jpg_to_func ( stbi_write_func * func , void * context , 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbi_write_jpg_to_func`](../image.lm2#L69618):**
 
 ```lm2
-image\stb\stbi_write_jpg_to_func(func := input_func; context := input_context; x := input_x; y := input_y; comp := input_comp; data := input_data; quality := input_quality)
+image\stb\stbi_write_jpg_to_func(input_func input_context input_x input_y input_comp input_data input_quality)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3635,14 +3637,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `char const *` | Parameter of the source C declaration. |
-| `w` | `int` | Parameter of the source C declaration. |
-| `h` | `int` | Parameter of the source C declaration. |
-| `comp` | `int` | Parameter of the source C declaration. |
-| `data` | `const void *` | Parameter of the source C declaration. |
-| `stride_in_bytes` | `ptrdiff_t` | Parameter of the source C declaration. |
+| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
+| `comp` | `int` | — |
+| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `stride_in_bytes` | `c.ptrdiff_t` | — |
 
 ```c
 STBIWDEF int stbi_write_png ( char const * filename , int w , int h , int comp , const void * data , ptrdiff_t stride_in_bytes )
@@ -3650,10 +3652,10 @@ STBIWDEF int stbi_write_png ( char const * filename , int w , int h , int comp ,
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbi_write_png`](../image.lm2#L68233):**
 
 ```lm2
-image\stb\stbi_write_png(filename := input_filename; w := input_w; h := input_h; comp := input_comp; data := input_data; stride_in_bytes := input_stride_in_bytes)
+image\stb\stbi_write_png(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3668,15 +3670,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `stbi_write_func *` | Parameter of the source C declaration. |
-| `context` | `void *` | Parameter of the source C declaration. |
-| `w` | `int` | Parameter of the source C declaration. |
-| `h` | `int` | Parameter of the source C declaration. |
-| `comp` | `int` | Parameter of the source C declaration. |
-| `data` | `const void *` | Parameter of the source C declaration. |
-| `stride_in_bytes` | `ptrdiff_t` | Parameter of the source C declaration. |
+| `func` | `@c.stbi_write_func` | — |
+| `context` | `@` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
+| `comp` | `int` | — |
+| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `stride_in_bytes` | `c.ptrdiff_t` | — |
 
 ```c
 STBIWDEF int stbi_write_png_to_func ( stbi_write_func * func , void * context , int w , int h , int comp , const void * data , ptrdiff_t stride_in_bytes )
@@ -3684,10 +3686,10 @@ STBIWDEF int stbi_write_png_to_func ( stbi_write_func * func , void * context , 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbi_write_png_to_func`](../image.lm2#L69513):**
 
 ```lm2
-image\stb\stbi_write_png_to_func(func := input_func; context := input_context; w := input_w; h := input_h; comp := input_comp; data := input_data; stride_in_bytes := input_stride_in_bytes)
+image\stb\stbi_write_png_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3702,13 +3704,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `char const *` | Parameter of the source C declaration. |
-| `w` | `int` | Parameter of the source C declaration. |
-| `h` | `int` | Parameter of the source C declaration. |
-| `comp` | `int` | Parameter of the source C declaration. |
-| `data` | `const void *` | Parameter of the source C declaration. |
+| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
+| `comp` | `int` | — |
+| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
 
 ```c
 STBIWDEF int stbi_write_tga ( char const * filename , int w , int h , int comp , const void * data )
@@ -3716,10 +3718,10 @@ STBIWDEF int stbi_write_tga ( char const * filename , int w , int h , int comp ,
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbi_write_tga`](../image.lm2#L68185):**
 
 ```lm2
-image\stb\stbi_write_tga(filename := input_filename; w := input_w; h := input_h; comp := input_comp; data := input_data)
+image\stb\stbi_write_tga(input_filename input_w input_h input_comp input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3734,14 +3736,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `char const *` | Parameter of the source C declaration. |
-| `w` | `int` | Parameter of the source C declaration. |
-| `h` | `int` | Parameter of the source C declaration. |
-| `comp` | `int` | Parameter of the source C declaration. |
-| `data` | `const void *` | Parameter of the source C declaration. |
-| `stride_in_bytes` | `ptrdiff_t` | Parameter of the source C declaration. |
+| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
+| `comp` | `int` | — |
+| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `stride_in_bytes` | `c.ptrdiff_t` | — |
 
 ```c
 STBIWDEF int stbi_write_tga_strided ( char const * filename , int w , int h , int comp , const void * data , ptrdiff_t stride_in_bytes )
@@ -3749,10 +3751,10 @@ STBIWDEF int stbi_write_tga_strided ( char const * filename , int w , int h , in
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbi_write_tga_strided`](../image.lm2#L68243):**
 
 ```lm2
-image\stb\stbi_write_tga_strided(filename := input_filename; w := input_w; h := input_h; comp := input_comp; data := input_data; stride_in_bytes := input_stride_in_bytes)
+image\stb\stbi_write_tga_strided(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3767,15 +3769,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `stbi_write_func *` | Parameter of the source C declaration. |
-| `context` | `void *` | Parameter of the source C declaration. |
-| `w` | `int` | Parameter of the source C declaration. |
-| `h` | `int` | Parameter of the source C declaration. |
-| `comp` | `int` | Parameter of the source C declaration. |
-| `data` | `const void *` | Parameter of the source C declaration. |
-| `stride_in_bytes` | `ptrdiff_t` | Parameter of the source C declaration. |
+| `func` | `@c.stbi_write_func` | — |
+| `context` | `@` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
+| `comp` | `int` | — |
+| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `stride_in_bytes` | `c.ptrdiff_t` | — |
 
 ```c
 STBIWDEF int stbi_write_tga_strided_to_func ( stbi_write_func * func , void * context , int w , int h , int comp , const void * data , ptrdiff_t stride_in_bytes )
@@ -3783,10 +3785,10 @@ STBIWDEF int stbi_write_tga_strided_to_func ( stbi_write_func * func , void * co
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbi_write_tga_strided_to_func`](../image.lm2#L69524):**
 
 ```lm2
-image\stb\stbi_write_tga_strided_to_func(func := input_func; context := input_context; w := input_w; h := input_h; comp := input_comp; data := input_data; stride_in_bytes := input_stride_in_bytes)
+image\stb\stbi_write_tga_strided_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3801,14 +3803,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `stbi_write_func *` | Parameter of the source C declaration. |
-| `context` | `void *` | Parameter of the source C declaration. |
-| `w` | `int` | Parameter of the source C declaration. |
-| `h` | `int` | Parameter of the source C declaration. |
-| `comp` | `int` | Parameter of the source C declaration. |
-| `data` | `const void *` | Parameter of the source C declaration. |
+| `func` | `@c.stbi_write_func` | — |
+| `context` | `@` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
+| `comp` | `int` | — |
+| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
 
 ```c
 STBIWDEF int stbi_write_tga_to_func ( stbi_write_func * func , void * context , int w , int h , int comp , const void * data )
@@ -3816,10 +3818,10 @@ STBIWDEF int stbi_write_tga_to_func ( stbi_write_func * func , void * context , 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbi_write_tga_to_func`](../image.lm2#L69596):**
 
 ```lm2
-image\stb\stbi_write_tga_to_func(func := input_func; context := input_context; w := input_w; h := input_h; comp := input_comp; data := input_data)
+image\stb\stbi_write_tga_to_func(input_func input_context input_w input_h input_comp input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3834,12 +3836,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obuffer` | `char *` | Parameter of the source C declaration. |
-| `olen` | `int` | Parameter of the source C declaration. |
-| `ibuffer` | `const char *` | Parameter of the source C declaration. |
-| `ilen` | `int` | Parameter of the source C declaration. |
+| `obuffer` | `@char` | — |
+| `olen` | `int` | — |
+| `ibuffer` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `ilen` | `int` | — |
 
 ```c
 STBIDEF int stbi_zlib_decode_buffer ( char * obuffer , int olen , const char * ibuffer , int ilen )
@@ -3847,10 +3849,10 @@ STBIDEF int stbi_zlib_decode_buffer ( char * obuffer , int olen , const char * i
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbi_zlib_decode_buffer`](../image.lm2#L70145):**
 
 ```lm2
-image\stb\stbi_zlib_decode_buffer(obuffer := input_obuffer; olen := input_olen; ibuffer := input_ibuffer; ilen := input_ilen)
+image\stb\stbi_zlib_decode_buffer(input_obuffer input_olen input_ibuffer input_ilen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3865,11 +3867,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `const char *` | Parameter of the source C declaration. |
-| `len` | `int` | Parameter of the source C declaration. |
-| `outlen` | `int *` | Parameter of the source C declaration. |
+| `buffer` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `len` | `int` | — |
+| `outlen` | `@int` | — |
 
 ```c
 STBIDEF char * stbi_zlib_decode_malloc ( const char * buffer , int len , int * outlen )
@@ -3877,10 +3879,10 @@ STBIDEF char * stbi_zlib_decode_malloc ( const char * buffer , int len , int * o
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`stbi_zlib_decode_malloc`](../image.lm2#L68439):**
 
 ```lm2
-image\stb\stbi_zlib_decode_malloc(buffer := input_buffer; len := input_len; outlen := input_outlen)
+image\stb\stbi_zlib_decode_malloc(input_buffer input_len input_outlen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3895,12 +3897,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `const char *` | Parameter of the source C declaration. |
-| `len` | `int` | Parameter of the source C declaration. |
-| `initial_size` | `int` | Parameter of the source C declaration. |
-| `outlen` | `int *` | Parameter of the source C declaration. |
+| `buffer` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `len` | `int` | — |
+| `initial_size` | `int` | — |
+| `outlen` | `@int` | — |
 
 ```c
 STBIDEF char * stbi_zlib_decode_malloc_guesssize ( const char * buffer , int len , int initial_size , int * outlen )
@@ -3910,10 +3912,10 @@ ZLIB client - used by PNG, available for other purposes
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`stbi_zlib_decode_malloc_guesssize`](../image.lm2#L68407):**
 
 ```lm2
-image\stb\stbi_zlib_decode_malloc_guesssize(buffer := input_buffer; len := input_len; initial_size := input_initial_size; outlen := input_outlen)
+image\stb\stbi_zlib_decode_malloc_guesssize(input_buffer input_len input_initial_size input_outlen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3926,13 +3928,13 @@ Source: [stb_image.h:591](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `const char *` | Parameter of the source C declaration. |
-| `len` | `int` | Parameter of the source C declaration. |
-| `initial_size` | `int` | Parameter of the source C declaration. |
-| `outlen` | `int *` | Parameter of the source C declaration. |
-| `parse_header` | `int` | Parameter of the source C declaration. |
+| `buffer` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `len` | `int` | — |
+| `initial_size` | `int` | — |
+| `outlen` | `@int` | — |
+| `parse_header` | `int` | — |
 
 ```c
 STBIDEF char * stbi_zlib_decode_malloc_guesssize_headerflag ( const char * buffer , int len , int initial_size , int * outlen , int parse_header )
@@ -3940,10 +3942,10 @@ STBIDEF char * stbi_zlib_decode_malloc_guesssize_headerflag ( const char * buffe
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`stbi_zlib_decode_malloc_guesssize_headerflag`](../image.lm2#L68425):**
 
 ```lm2
-image\stb\stbi_zlib_decode_malloc_guesssize_headerflag(buffer := input_buffer; len := input_len; initial_size := input_initial_size; outlen := input_outlen; parse_header := input_parse_header)
+image\stb\stbi_zlib_decode_malloc_guesssize_headerflag(input_buffer input_len input_initial_size input_outlen input_parse_header)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3958,12 +3960,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obuffer` | `char *` | Parameter of the source C declaration. |
-| `olen` | `int` | Parameter of the source C declaration. |
-| `ibuffer` | `const char *` | Parameter of the source C declaration. |
-| `ilen` | `int` | Parameter of the source C declaration. |
+| `obuffer` | `@char` | — |
+| `olen` | `int` | — |
+| `ibuffer` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `ilen` | `int` | — |
 
 ```c
 STBIDEF int stbi_zlib_decode_noheader_buffer ( char * obuffer , int olen , const char * ibuffer , int ilen )
@@ -3971,10 +3973,10 @@ STBIDEF int stbi_zlib_decode_noheader_buffer ( char * obuffer , int olen , const
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbi_zlib_decode_noheader_buffer`](../image.lm2#L70153):**
 
 ```lm2
-image\stb\stbi_zlib_decode_noheader_buffer(obuffer := input_obuffer; olen := input_olen; ibuffer := input_ibuffer; ilen := input_ilen)
+image\stb\stbi_zlib_decode_noheader_buffer(input_obuffer input_olen input_ibuffer input_ilen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3989,11 +3991,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `const char *` | Parameter of the source C declaration. |
-| `len` | `int` | Parameter of the source C declaration. |
-| `outlen` | `int *` | Parameter of the source C declaration. |
+| `buffer` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `len` | `int` | — |
+| `outlen` | `@int` | — |
 
 ```c
 STBIDEF char * stbi_zlib_decode_noheader_malloc ( const char * buffer , int len , int * outlen )
@@ -4001,10 +4003,10 @@ STBIDEF char * stbi_zlib_decode_noheader_malloc ( const char * buffer , int len 
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`stbi_zlib_decode_noheader_malloc`](../image.lm2#L68446):**
 
 ```lm2
-image\stb\stbi_zlib_decode_noheader_malloc(buffer := input_buffer; len := input_len; outlen := input_outlen)
+image\stb\stbi_zlib_decode_noheader_malloc(input_buffer input_len input_outlen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4019,9 +4021,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `STBIR_RESIZE *` | Parameter of the source C declaration. |
+| `resize` | `@c.STBIR_RESIZE` | — |
 
 ```c
 STBIRDEF int stbir_build_samplers ( STBIR_RESIZE * resize )
@@ -4040,10 +4042,10 @@ This builds the samplers and does one allocation
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbir_build_samplers`](../image.lm2#L70328):**
 
 ```lm2
-image\stb\stbir_build_samplers(resize := input_resize)
+image\stb\stbir_build_samplers(input_resize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4056,10 +4058,10 @@ Source: [stb_image_resize2.h:746](https://github.com/nothings/stb/blob/6b5799bae
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `STBIR_RESIZE *` | Parameter of the source C declaration. |
-| `try_splits` | `int` | Parameter of the source C declaration. |
+| `resize` | `@c.STBIR_RESIZE` | — |
+| `try_splits` | `int` | — |
 
 ```c
 STBIRDEF int stbir_build_samplers_with_splits ( STBIR_RESIZE * resize , int try_splits )
@@ -4075,10 +4077,10 @@ the build's estimate says more threads wouldn't help.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbir_build_samplers_with_splits`](../image.lm2#L69171):**
 
 ```lm2
-image\stb\stbir_build_samplers_with_splits(resize := input_resize; try_splits := input_try_splits)
+image\stb\stbir_build_samplers_with_splits(input_resize input_try_splits)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4091,9 +4093,9 @@ Source: [stb_image_resize2.h:768](https://github.com/nothings/stb/blob/6b5799bae
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `STBIR_RESIZE *` | Parameter of the source C declaration. |
+| `resize` | `@c.STBIR_RESIZE` | — |
 
 ```c
 STBIRDEF void stbir_free_samplers ( STBIR_RESIZE * resize )
@@ -4103,10 +4105,10 @@ You MUST call this, if you call stbir_build_samplers or stbir_build_samplers_wit
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbir_free_samplers`](../image.lm2#L70342):**
 
 ```lm2
-image\stb\stbir_free_samplers(resize := input_resize)
+image\stb\stbir_free_samplers(input_resize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4119,20 +4121,20 @@ Source: [stb_image_resize2.h:759](https://github.com/nothings/stb/blob/6b5799bae
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input_pixels` | `const void *` | Parameter of the source C declaration. |
-| `input_w` | `int` | Parameter of the source C declaration. |
-| `input_h` | `int` | Parameter of the source C declaration. |
-| `input_stride_in_bytes` | `stbir_int64` | Parameter of the source C declaration. |
-| `output_pixels` | `void *` | Parameter of the source C declaration. |
-| `output_w` | `int` | Parameter of the source C declaration. |
-| `output_h` | `int` | Parameter of the source C declaration. |
-| `output_stride_in_bytes` | `stbir_int64` | Parameter of the source C declaration. |
-| `pixel_layout` | `stbir_pixel_layout` | Parameter of the source C declaration. |
-| `data_type` | `stbir_datatype` | Parameter of the source C declaration. |
-| `edge` | `stbir_edge` | Parameter of the source C declaration. |
-| `filter` | `stbir_filter` | Parameter of the source C declaration. |
+| `input_pixels` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `input_w` | `int` | — |
+| `input_h` | `int` | — |
+| `input_stride_in_bytes` | `c.stbir_int64` | — |
+| `output_pixels` | `@` | — |
+| `output_w` | `int` | — |
+| `output_h` | `int` | — |
+| `output_stride_in_bytes` | `c.stbir_int64` | — |
+| `pixel_layout` | `c.stbir_pixel_layout` | — |
+| `data_type` | `c.stbir_datatype` | — |
+| `edge` | `c.stbir_edge` | — |
+| `filter` | `c.stbir_filter` | — |
 
 ```c
 STBIRDEF void * stbir_resize ( const void * input_pixels , int input_w , int input_h , stbir_int64 input_stride_in_bytes , void * output_pixels , int output_w , int output_h , stbir_int64 output_stride_in_bytes , stbir_pixel_layout pixel_layout , stbir_datatype data_type , stbir_edge edge , stbir_filter filter )
@@ -4142,10 +4144,10 @@ medium api
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`stbir_resize`](../image.lm2#L68584):**
 
 ```lm2
-image\stb\stbir_resize(input_pixels := input_input_pixels; input_w := input_input_w; input_h := input_input_h; input_stride_in_bytes := input_input_stride_in_bytes; output_pixels := input_output_pixels; output_w := input_output_w; output_h := input_output_h; output_stride_in_bytes := input_output_stride_in_bytes; pixel_layout := input_pixel_layout; data_type := input_data_type; edge := input_edge; filter := input_filter)
+image\stb\stbir_resize(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_layout input_data_type input_edge input_filter)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4158,10 +4160,10 @@ Source: [stb_image_resize2.h:601](https://github.com/nothings/stb/blob/6b5799bae
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out_info` | `STBIR_PROFILE_INFO *` | Parameter of the source C declaration. |
-| `resize` | `STBIR_RESIZE const *` | Parameter of the source C declaration. |
+| `out_info` | `@c.STBIR_PROFILE_INFO` | — |
+| `resize` | `c.lmx_base_stb_STBIR_RESIZE_const_28df96d213` | — |
 
 ```c
 STBIRDEF void stbir_resize_build_profile_info ( STBIR_PROFILE_INFO * out_info , STBIR_RESIZE const * resize )
@@ -4171,10 +4173,10 @@ use after calling stbir_resize_extended (or stbir_build_samplers or stbir_build_
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbir_resize_build_profile_info`](../image.lm2#L69002):**
 
 ```lm2
-image\stb\stbir_resize_build_profile_info(out_info := input_out_info; resize := input_resize)
+image\stb\stbir_resize_build_profile_info(input_out_info input_resize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4187,9 +4189,9 @@ Source: [stb_image_resize2.h:875](https://github.com/nothings/stb/blob/6b5799bae
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `STBIR_RESIZE *` | Parameter of the source C declaration. |
+| `resize` | `@c.STBIR_RESIZE` | — |
 
 ```c
 STBIRDEF int stbir_resize_extended ( STBIR_RESIZE * resize )
@@ -4197,10 +4199,10 @@ STBIRDEF int stbir_resize_extended ( STBIR_RESIZE * resize )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbir_resize_extended`](../image.lm2#L70333):**
 
 ```lm2
-image\stb\stbir_resize_extended(resize := input_resize)
+image\stb\stbir_resize_extended(input_resize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4215,10 +4217,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out_info` | `STBIR_PROFILE_INFO *` | Parameter of the source C declaration. |
-| `resize` | `STBIR_RESIZE const *` | Parameter of the source C declaration. |
+| `out_info` | `@c.STBIR_PROFILE_INFO` | — |
+| `resize` | `c.lmx_base_stb_STBIR_RESIZE_const_28df96d213` | — |
 
 ```c
 STBIRDEF void stbir_resize_extended_profile_info ( STBIR_PROFILE_INFO * out_info , STBIR_RESIZE const * resize )
@@ -4228,10 +4230,10 @@ use after calling stbir_resize_extended
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbir_resize_extended_profile_info`](../image.lm2#L69009):**
 
 ```lm2
-image\stb\stbir_resize_extended_profile_info(out_info := input_out_info; resize := input_resize)
+image\stb\stbir_resize_extended_profile_info(input_out_info input_resize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4244,11 +4246,11 @@ Source: [stb_image_resize2.h:878](https://github.com/nothings/stb/blob/6b5799bae
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `STBIR_RESIZE *` | Parameter of the source C declaration. |
-| `split_start` | `int` | Parameter of the source C declaration. |
-| `split_count` | `int` | Parameter of the source C declaration. |
+| `resize` | `@c.STBIR_RESIZE` | — |
+| `split_start` | `int` | — |
+| `split_count` | `int` | — |
 
 ```c
 STBIRDEF int stbir_resize_extended_split ( STBIR_RESIZE * resize , int split_start , int split_count )
@@ -4266,10 +4268,10 @@ split_count each time to turn in into a 4 thread resize. (This is unusual).
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbir_resize_extended_split`](../image.lm2#L69187):**
 
 ```lm2
-image\stb\stbir_resize_extended_split(resize := input_resize; split_start := input_split_start; split_count := input_split_count)
+image\stb\stbir_resize_extended_split(input_resize input_split_start input_split_count)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4282,17 +4284,17 @@ Source: [stb_image_resize2.h:783](https://github.com/nothings/stb/blob/6b5799bae
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input_pixels` | `const float *` | Parameter of the source C declaration. |
-| `input_w` | `int` | Parameter of the source C declaration. |
-| `input_h` | `int` | Parameter of the source C declaration. |
-| `input_stride_in_bytes` | `stbir_int64` | Parameter of the source C declaration. |
-| `output_pixels` | `float *` | Parameter of the source C declaration. |
-| `output_w` | `int` | Parameter of the source C declaration. |
-| `output_h` | `int` | Parameter of the source C declaration. |
-| `output_stride_in_bytes` | `stbir_int64` | Parameter of the source C declaration. |
-| `pixel_type` | `stbir_pixel_layout` | Parameter of the source C declaration. |
+| `input_pixels` | `c.lmx_base_stb_readonly_float_d5cd6b2aae` | — |
+| `input_w` | `int` | — |
+| `input_h` | `int` | — |
+| `input_stride_in_bytes` | `c.stbir_int64` | — |
+| `output_pixels` | `@float` | — |
+| `output_w` | `int` | — |
+| `output_h` | `int` | — |
+| `output_stride_in_bytes` | `c.stbir_int64` | — |
+| `pixel_type` | `c.stbir_pixel_layout` | — |
 
 ```c
 STBIRDEF float * stbir_resize_float_linear ( const float * input_pixels , int input_w , int input_h , stbir_int64 input_stride_in_bytes , float * output_pixels , int output_w , int output_h , stbir_int64 output_stride_in_bytes , stbir_pixel_layout pixel_type )
@@ -4300,10 +4302,10 @@ STBIRDEF float * stbir_resize_float_linear ( const float * input_pixels , int in
 
 **Native result:** `float *`.
 
-**Call shape:**
+**Call shape [`stbir_resize_float_linear`](../image.lm2#L68494):**
 
 ```lm2
-image\stb\stbir_resize_float_linear(input_pixels := input_input_pixels; input_w := input_input_w; input_h := input_input_h; input_stride_in_bytes := input_input_stride_in_bytes; output_pixels := input_output_pixels; output_w := input_output_w; output_h := input_output_h; output_stride_in_bytes := input_output_stride_in_bytes; pixel_type := input_pixel_type)
+image\stb\stbir_resize_float_linear(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4318,19 +4320,19 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `STBIR_RESIZE *` | Parameter of the source C declaration. |
-| `input_pixels` | `const void *` | Parameter of the source C declaration. |
-| `input_w` | `int` | Parameter of the source C declaration. |
-| `input_h` | `int` | Parameter of the source C declaration. |
-| `input_stride_in_bytes` | `stbir_int64` | Parameter of the source C declaration. |
-| `output_pixels` | `void *` | Parameter of the source C declaration. |
-| `output_w` | `int` | Parameter of the source C declaration. |
-| `output_h` | `int` | Parameter of the source C declaration. |
-| `output_stride_in_bytes` | `stbir_int64` | Parameter of the source C declaration. |
-| `pixel_layout` | `stbir_pixel_layout` | Parameter of the source C declaration. |
-| `data_type` | `stbir_datatype` | Parameter of the source C declaration. |
+| `resize` | `@c.STBIR_RESIZE` | — |
+| `input_pixels` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `input_w` | `int` | — |
+| `input_h` | `int` | — |
+| `input_stride_in_bytes` | `c.stbir_int64` | stride can be zero |
+| `output_pixels` | `@` | — |
+| `output_w` | `int` | — |
+| `output_h` | `int` | — |
+| `output_stride_in_bytes` | `c.stbir_int64` | stride can be zero |
+| `pixel_layout` | `c.stbir_pixel_layout` | — |
+| `data_type` | `c.stbir_datatype` | — |
 
 ```c
 STBIRDEF void stbir_resize_init ( STBIR_RESIZE * resize , const void * input_pixels , int input_w , int input_h , stbir_int64 input_stride_in_bytes , void * output_pixels , int output_w , int output_h , stbir_int64 output_stride_in_bytes , stbir_pixel_layout pixel_layout , stbir_datatype data_type )
@@ -4342,15 +4344,15 @@ First off, you must ALWAYS call stbir_resize_init on your resize structure befor
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbir_resize_init`](../image.lm2#L69072):**
 
 ```lm2
-image\stb\stbir_resize_init(resize := input_resize; input_pixels := input_input_pixels; input_w := input_input_w; input_h := input_input_h; input_stride_in_bytes := input_input_stride_in_bytes; output_pixels := input_output_pixels; output_w := input_output_w; output_h := input_output_h; output_stride_in_bytes := input_output_stride_in_bytes; pixel_layout := input_pixel_layout; data_type := input_data_type)
+image\stb\stbir_resize_init(input_resize input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_layout input_data_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [stb_image_resize2.h:684](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L684) · [stb_image_resize2.h:688](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L688)
+Source: [stb_image_resize2.h:684](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L684) · [stb_image_resize2.h:688](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L688) · [stb_image_resize2.h:689](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_resize2.h#L689) · [stb_image_resize2.h:690](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_resize2.h#L690)
 
 
 <a id="method-capi_8fb79974020cb91d"></a>
@@ -4358,12 +4360,12 @@ Source: [stb_image_resize2.h:684](https://github.com/nothings/stb/blob/6b5799bae
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out_info` | `STBIR_PROFILE_INFO *` | Parameter of the source C declaration. |
-| `resize` | `STBIR_RESIZE const *` | Parameter of the source C declaration. |
-| `split_start` | `int` | Parameter of the source C declaration. |
-| `split_num` | `int` | Parameter of the source C declaration. |
+| `out_info` | `@c.STBIR_PROFILE_INFO` | — |
+| `resize` | `c.lmx_base_stb_STBIR_RESIZE_const_28df96d213` | — |
+| `split_start` | `int` | — |
+| `split_num` | `int` | — |
 
 ```c
 STBIRDEF void stbir_resize_split_profile_info ( STBIR_PROFILE_INFO * out_info , STBIR_RESIZE const * resize , int split_start , int split_num )
@@ -4373,10 +4375,10 @@ use after calling stbir_resize_extended_split
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbir_resize_split_profile_info`](../image.lm2#L69025):**
 
 ```lm2
-image\stb\stbir_resize_split_profile_info(out_info := input_out_info; resize := input_resize; split_start := input_split_start; split_num := input_split_num)
+image\stb\stbir_resize_split_profile_info(input_out_info input_resize input_split_start input_split_num)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4389,17 +4391,17 @@ Source: [stb_image_resize2.h:881](https://github.com/nothings/stb/blob/6b5799bae
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input_pixels` | `const unsigned char *` | Parameter of the source C declaration. |
-| `input_w` | `int` | Parameter of the source C declaration. |
-| `input_h` | `int` | Parameter of the source C declaration. |
-| `input_stride_in_bytes` | `stbir_int64` | Parameter of the source C declaration. |
-| `output_pixels` | `unsigned char *` | Parameter of the source C declaration. |
-| `output_w` | `int` | Parameter of the source C declaration. |
-| `output_h` | `int` | Parameter of the source C declaration. |
-| `output_stride_in_bytes` | `stbir_int64` | Parameter of the source C declaration. |
-| `pixel_type` | `stbir_pixel_layout` | Parameter of the source C declaration. |
+| `input_pixels` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `input_w` | `int` | — |
+| `input_h` | `int` | — |
+| `input_stride_in_bytes` | `c.stbir_int64` | — |
+| `output_pixels` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `output_w` | `int` | — |
+| `output_h` | `int` | — |
+| `output_stride_in_bytes` | `c.stbir_int64` | — |
+| `pixel_type` | `c.stbir_pixel_layout` | — |
 
 ```c
 STBIRDEF unsigned char * stbir_resize_uint8_linear ( const unsigned char * input_pixels , int input_w , int input_h , stbir_int64 input_stride_in_bytes , unsigned char * output_pixels , int output_w , int output_h , stbir_int64 output_stride_in_bytes , stbir_pixel_layout pixel_type )
@@ -4407,10 +4409,10 @@ STBIRDEF unsigned char * stbir_resize_uint8_linear ( const unsigned char * input
 
 **Native result:** `unsigned char *`.
 
-**Call shape:**
+**Call shape [`stbir_resize_uint8_linear`](../image.lm2#L68537):**
 
 ```lm2
-image\stb\stbir_resize_uint8_linear(input_pixels := input_input_pixels; input_w := input_input_w; input_h := input_input_h; input_stride_in_bytes := input_input_stride_in_bytes; output_pixels := input_output_pixels; output_w := input_output_w; output_h := input_output_h; output_stride_in_bytes := input_output_stride_in_bytes; pixel_type := input_pixel_type)
+image\stb\stbir_resize_uint8_linear(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4425,17 +4427,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input_pixels` | `const unsigned char *` | Parameter of the source C declaration. |
-| `input_w` | `int` | Parameter of the source C declaration. |
-| `input_h` | `int` | Parameter of the source C declaration. |
-| `input_stride_in_bytes` | `stbir_int64` | Parameter of the source C declaration. |
-| `output_pixels` | `unsigned char *` | Parameter of the source C declaration. |
-| `output_w` | `int` | Parameter of the source C declaration. |
-| `output_h` | `int` | Parameter of the source C declaration. |
-| `output_stride_in_bytes` | `stbir_int64` | Parameter of the source C declaration. |
-| `pixel_type` | `stbir_pixel_layout` | Parameter of the source C declaration. |
+| `input_pixels` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `input_w` | `int` | — |
+| `input_h` | `int` | — |
+| `input_stride_in_bytes` | `c.stbir_int64` | — |
+| `output_pixels` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `output_w` | `int` | — |
+| `output_h` | `int` | — |
+| `output_stride_in_bytes` | `c.stbir_int64` | — |
+| `pixel_type` | `c.stbir_pixel_layout` | — |
 
 ```c
 STBIRDEF unsigned char * stbir_resize_uint8_srgb ( const unsigned char * input_pixels , int input_w , int input_h , stbir_int64 input_stride_in_bytes , unsigned char * output_pixels , int output_w , int output_h , stbir_int64 output_stride_in_bytes , stbir_pixel_layout pixel_type )
@@ -4448,10 +4450,10 @@ If output_pixels is NULL (0), then we will allocate the buffer and return it to 
 
 **Native result:** `unsigned char *`.
 
-**Call shape:**
+**Call shape [`stbir_resize_uint8_srgb`](../image.lm2#L68551):**
 
 ```lm2
-image\stb\stbir_resize_uint8_srgb(input_pixels := input_input_pixels; input_w := input_input_w; input_h := input_input_h; input_stride_in_bytes := input_input_stride_in_bytes; output_pixels := input_output_pixels; output_w := input_output_w; output_h := input_output_h; output_stride_in_bytes := input_output_stride_in_bytes; pixel_type := input_pixel_type)
+image\stb\stbir_resize_uint8_srgb(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4464,13 +4466,13 @@ Source: [stb_image_resize2.h:535](https://github.com/nothings/stb/blob/6b5799bae
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `STBIR_RESIZE *` | Parameter of the source C declaration. |
-| `input_pixels` | `const void *` | Parameter of the source C declaration. |
-| `input_stride_in_bytes` | `stbir_int64` | Parameter of the source C declaration. |
-| `output_pixels` | `void *` | Parameter of the source C declaration. |
-| `output_stride_in_bytes` | `stbir_int64` | Parameter of the source C declaration. |
+| `resize` | `@c.STBIR_RESIZE` | — |
+| `input_pixels` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `input_stride_in_bytes` | `c.stbir_int64` | — |
+| `output_pixels` | `@` | — |
+| `output_stride_in_bytes` | `c.stbir_int64` | — |
 
 ```c
 STBIRDEF void stbir_set_buffer_ptrs ( STBIR_RESIZE * resize , const void * input_pixels , stbir_int64 input_stride_in_bytes , void * output_pixels , stbir_int64 output_stride_in_bytes )
@@ -4478,10 +4480,10 @@ STBIRDEF void stbir_set_buffer_ptrs ( STBIR_RESIZE * resize , const void * input
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbir_set_buffer_ptrs`](../image.lm2#L69042):**
 
 ```lm2
-image\stb\stbir_set_buffer_ptrs(resize := input_resize; input_pixels := input_input_pixels; input_stride_in_bytes := input_input_stride_in_bytes; output_pixels := input_output_pixels; output_stride_in_bytes := input_output_stride_in_bytes)
+image\stb\stbir_set_buffer_ptrs(input_resize input_input_pixels input_input_stride_in_bytes input_output_pixels input_output_stride_in_bytes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4496,11 +4498,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `STBIR_RESIZE *` | Parameter of the source C declaration. |
-| `input_type` | `stbir_datatype` | Parameter of the source C declaration. |
-| `output_type` | `stbir_datatype` | Parameter of the source C declaration. |
+| `resize` | `@c.STBIR_RESIZE` | — |
+| `input_type` | `c.stbir_datatype` | — |
+| `output_type` | `c.stbir_datatype` | — |
 
 ```c
 STBIRDEF void stbir_set_datatypes ( STBIR_RESIZE * resize , stbir_datatype input_type , stbir_datatype output_type )
@@ -4508,10 +4510,10 @@ STBIRDEF void stbir_set_datatypes ( STBIR_RESIZE * resize , stbir_datatype input
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbir_set_datatypes`](../image.lm2#L69085):**
 
 ```lm2
-image\stb\stbir_set_datatypes(resize := input_resize; input_type := input_input_type; output_type := input_output_type)
+image\stb\stbir_set_datatypes(input_resize input_input_type input_output_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4526,11 +4528,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `STBIR_RESIZE *` | Parameter of the source C declaration. |
-| `horizontal_edge` | `stbir_edge` | Parameter of the source C declaration. |
-| `vertical_edge` | `stbir_edge` | Parameter of the source C declaration. |
+| `resize` | `@c.STBIR_RESIZE` | — |
+| `horizontal_edge` | `c.stbir_edge` | — |
+| `vertical_edge` | `c.stbir_edge` | — |
 
 ```c
 STBIRDEF int stbir_set_edgemodes ( STBIR_RESIZE * resize , stbir_edge horizontal_edge , stbir_edge vertical_edge )
@@ -4538,10 +4540,10 @@ STBIRDEF int stbir_set_edgemodes ( STBIR_RESIZE * resize , stbir_edge horizontal
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbir_set_edgemodes`](../image.lm2#L69099):**
 
 ```lm2
-image\stb\stbir_set_edgemodes(resize := input_resize; horizontal_edge := input_horizontal_edge; vertical_edge := input_vertical_edge)
+image\stb\stbir_set_edgemodes(input_resize input_horizontal_edge input_vertical_edge)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4556,13 +4558,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `STBIR_RESIZE *` | Parameter of the source C declaration. |
-| `horizontal_filter` | `stbir__kernel_callback *` | Parameter of the source C declaration. |
-| `horizontal_support` | `stbir__support_callback *` | Parameter of the source C declaration. |
-| `vertical_filter` | `stbir__kernel_callback *` | Parameter of the source C declaration. |
-| `vertical_support` | `stbir__support_callback *` | Parameter of the source C declaration. |
+| `resize` | `@c.STBIR_RESIZE` | — |
+| `horizontal_filter` | `@c.stbir__kernel_callback` | — |
+| `horizontal_support` | `@c.stbir__support_callback` | — |
+| `vertical_filter` | `@c.stbir__kernel_callback` | — |
+| `vertical_support` | `@c.stbir__support_callback` | — |
 
 ```c
 STBIRDEF int stbir_set_filter_callbacks ( STBIR_RESIZE * resize , stbir__kernel_callback * horizontal_filter , stbir__support_callback * horizontal_support , stbir__kernel_callback * vertical_filter , stbir__support_callback * vertical_support )
@@ -4572,10 +4574,10 @@ Old version of the filter callbacks (for backwards compatibility) - please use s
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbir_set_filter_callbacks`](../image.lm2#L69267):**
 
 ```lm2
-image\stb\stbir_set_filter_callbacks(resize := input_resize; horizontal_filter := input_horizontal_filter; horizontal_support := input_horizontal_support; vertical_filter := input_vertical_filter; vertical_support := input_vertical_support)
+image\stb\stbir_set_filter_callbacks(input_resize input_horizontal_filter input_horizontal_support input_vertical_filter input_vertical_support)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4588,15 +4590,15 @@ Source: [stb_image_resize2.h:734](https://github.com/nothings/stb/blob/6b5799bae
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `STBIR_RESIZE *` | Parameter of the source C declaration. |
-| `horizontal_filter` | `stbir__kernel_callback_new *` | Parameter of the source C declaration. |
-| `horizontal_support` | `stbir__support_callback_new *` | Parameter of the source C declaration. |
-| `horizontal_radius` | `stbir__radius_callback_new *` | Parameter of the source C declaration. |
-| `vertical_filter` | `stbir__kernel_callback_new *` | Parameter of the source C declaration. |
-| `vertical_support` | `stbir__support_callback_new *` | Parameter of the source C declaration. |
-| `vertical_radius` | `stbir__radius_callback_new *` | Parameter of the source C declaration. |
+| `resize` | `@c.STBIR_RESIZE` | — |
+| `horizontal_filter` | `@c.stbir__kernel_callback_new` | — |
+| `horizontal_support` | `@c.stbir__support_callback_new` | — |
+| `horizontal_radius` | `@c.stbir__radius_callback_new` | — |
+| `vertical_filter` | `@c.stbir__kernel_callback_new` | — |
+| `vertical_support` | `@c.stbir__support_callback_new` | — |
+| `vertical_radius` | `@c.stbir__radius_callback_new` | — |
 
 ```c
 STBIRDEF int stbir_set_filter_callbacks_new ( STBIR_RESIZE * resize , stbir__kernel_callback_new * horizontal_filter , stbir__support_callback_new * horizontal_support , stbir__radius_callback_new * horizontal_radius , stbir__kernel_callback_new * vertical_filter , stbir__support_callback_new * vertical_support , stbir__radius_callback_new * vertical_radius )
@@ -4604,10 +4606,10 @@ STBIRDEF int stbir_set_filter_callbacks_new ( STBIR_RESIZE * resize , stbir__ker
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbir_set_filter_callbacks_new`](../image.lm2#L69247):**
 
 ```lm2
-image\stb\stbir_set_filter_callbacks_new(resize := input_resize; horizontal_filter := input_horizontal_filter; horizontal_support := input_horizontal_support; horizontal_radius := input_horizontal_radius; vertical_filter := input_vertical_filter; vertical_support := input_vertical_support; vertical_radius := input_vertical_radius)
+image\stb\stbir_set_filter_callbacks_new(input_resize input_horizontal_filter input_horizontal_support input_horizontal_radius input_vertical_filter input_vertical_support input_vertical_radius)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4622,11 +4624,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `STBIR_RESIZE *` | Parameter of the source C declaration. |
-| `horizontal_filter` | `stbir_filter` | Parameter of the source C declaration. |
-| `vertical_filter` | `stbir_filter` | Parameter of the source C declaration. |
+| `resize` | `@c.STBIR_RESIZE` | — |
+| `horizontal_filter` | `c.stbir_filter` | — |
+| `vertical_filter` | `c.stbir_filter` | — |
 
 ```c
 STBIRDEF int stbir_set_filters ( STBIR_RESIZE * resize , stbir_filter horizontal_filter , stbir_filter vertical_filter )
@@ -4634,10 +4636,10 @@ STBIRDEF int stbir_set_filters ( STBIR_RESIZE * resize , stbir_filter horizontal
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbir_set_filters`](../image.lm2#L69113):**
 
 ```lm2
-image\stb\stbir_set_filters(resize := input_resize; horizontal_filter := input_horizontal_filter; vertical_filter := input_vertical_filter)
+image\stb\stbir_set_filters(input_resize input_horizontal_filter input_vertical_filter)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4652,13 +4654,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `STBIR_RESIZE *` | Parameter of the source C declaration. |
-| `s0` | `stbir_real` | Parameter of the source C declaration. |
-| `t0` | `stbir_real` | Parameter of the source C declaration. |
-| `s1` | `stbir_real` | Parameter of the source C declaration. |
-| `t1` | `stbir_real` | Parameter of the source C declaration. |
+| `resize` | `@c.STBIR_RESIZE` | — |
+| `s0` | `c.stbir_real` | — |
+| `t0` | `c.stbir_real` | — |
+| `s1` | `c.stbir_real` | — |
+| `t1` | `c.stbir_real` | — |
 
 ```c
 STBIRDEF int stbir_set_input_subrect ( STBIR_RESIZE * resize , stbir_real s0 , stbir_real t0 , stbir_real s1 , stbir_real t1 )
@@ -4666,10 +4668,10 @@ STBIRDEF int stbir_set_input_subrect ( STBIR_RESIZE * resize , stbir_real s0 , s
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbir_set_input_subrect`](../image.lm2#L69145):**
 
 ```lm2
-image\stb\stbir_set_input_subrect(resize := input_resize; s0 := input_s0; t0 := input_t0; s1 := input_s1; t1 := input_t1)
+image\stb\stbir_set_input_subrect(input_resize input_s0 input_t0 input_s1 input_t1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4684,10 +4686,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `STBIR_RESIZE *` | Parameter of the source C declaration. |
-| `non_pma_alpha_speed_over_quality` | `int` | Parameter of the source C declaration. |
+| `resize` | `@c.STBIR_RESIZE` | — |
+| `non_pma_alpha_speed_over_quality` | `int` | — |
 
 ```c
 STBIRDEF int stbir_set_non_pm_alpha_speed_over_quality ( STBIR_RESIZE * resize , int non_pma_alpha_speed_over_quality )
@@ -4695,10 +4697,10 @@ STBIRDEF int stbir_set_non_pm_alpha_speed_over_quality ( STBIR_RESIZE * resize ,
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbir_set_non_pm_alpha_speed_over_quality`](../image.lm2#L69157):**
 
 ```lm2
-image\stb\stbir_set_non_pm_alpha_speed_over_quality(resize := input_resize; non_pma_alpha_speed_over_quality := input_non_pma_alpha_speed_over_quality)
+image\stb\stbir_set_non_pm_alpha_speed_over_quality(input_resize input_non_pma_alpha_speed_over_quality)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4713,13 +4715,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `STBIR_RESIZE *` | Parameter of the source C declaration. |
-| `subx` | `int` | Parameter of the source C declaration. |
-| `suby` | `int` | Parameter of the source C declaration. |
-| `subw` | `int` | Parameter of the source C declaration. |
-| `subh` | `int` | Parameter of the source C declaration. |
+| `resize` | `@c.STBIR_RESIZE` | — |
+| `subx` | `int` | — |
+| `suby` | `int` | — |
+| `subw` | `int` | — |
+| `subh` | `int` | — |
 
 ```c
 STBIRDEF int stbir_set_output_pixel_subrect ( STBIR_RESIZE * resize , int subx , int suby , int subw , int subh )
@@ -4727,10 +4729,10 @@ STBIRDEF int stbir_set_output_pixel_subrect ( STBIR_RESIZE * resize , int subx ,
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbir_set_output_pixel_subrect`](../image.lm2#L69205):**
 
 ```lm2
-image\stb\stbir_set_output_pixel_subrect(resize := input_resize; subx := input_subx; suby := input_suby; subw := input_subw; subh := input_subh)
+image\stb\stbir_set_output_pixel_subrect(input_resize input_subx input_suby input_subw input_subh)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4745,11 +4747,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `STBIR_RESIZE *` | Parameter of the source C declaration. |
-| `input_cb` | `stbir_input_callback *` | Parameter of the source C declaration. |
-| `output_cb` | `stbir_output_callback *` | Parameter of the source C declaration. |
+| `resize` | `@c.STBIR_RESIZE` | — |
+| `input_cb` | `@c.stbir_input_callback` | — |
+| `output_cb` | `@c.stbir_output_callback` | — |
 
 ```c
 STBIRDEF void stbir_set_pixel_callbacks ( STBIR_RESIZE * resize , stbir_input_callback * input_cb , stbir_output_callback * output_cb )
@@ -4757,10 +4759,10 @@ STBIRDEF void stbir_set_pixel_callbacks ( STBIR_RESIZE * resize , stbir_input_ca
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbir_set_pixel_callbacks`](../image.lm2#L69280):**
 
 ```lm2
-image\stb\stbir_set_pixel_callbacks(resize := input_resize; input_cb := input_input_cb; output_cb := input_output_cb)
+image\stb\stbir_set_pixel_callbacks(input_resize input_input_cb input_output_cb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4775,11 +4777,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `STBIR_RESIZE *` | Parameter of the source C declaration. |
-| `input_pixel_layout` | `stbir_pixel_layout` | Parameter of the source C declaration. |
-| `output_pixel_layout` | `stbir_pixel_layout` | Parameter of the source C declaration. |
+| `resize` | `@c.STBIR_RESIZE` | — |
+| `input_pixel_layout` | `c.stbir_pixel_layout` | — |
+| `output_pixel_layout` | `c.stbir_pixel_layout` | — |
 
 ```c
 STBIRDEF int stbir_set_pixel_layouts ( STBIR_RESIZE * resize , stbir_pixel_layout input_pixel_layout , stbir_pixel_layout output_pixel_layout )
@@ -4787,10 +4789,10 @@ STBIRDEF int stbir_set_pixel_layouts ( STBIR_RESIZE * resize , stbir_pixel_layou
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbir_set_pixel_layouts`](../image.lm2#L69127):**
 
 ```lm2
-image\stb\stbir_set_pixel_layouts(resize := input_resize; input_pixel_layout := input_input_pixel_layout; output_pixel_layout := input_output_pixel_layout)
+image\stb\stbir_set_pixel_layouts(input_resize input_input_pixel_layout input_output_pixel_layout)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4805,13 +4807,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `STBIR_RESIZE *` | Parameter of the source C declaration. |
-| `subx` | `int` | Parameter of the source C declaration. |
-| `suby` | `int` | Parameter of the source C declaration. |
-| `subw` | `int` | Parameter of the source C declaration. |
-| `subh` | `int` | Parameter of the source C declaration. |
+| `resize` | `@c.STBIR_RESIZE` | — |
+| `subx` | `int` | — |
+| `suby` | `int` | — |
+| `subw` | `int` | — |
+| `subh` | `int` | — |
 
 ```c
 STBIRDEF int stbir_set_pixel_subrect ( STBIR_RESIZE * resize , int subx , int suby , int subw , int subh )
@@ -4819,10 +4821,10 @@ STBIRDEF int stbir_set_pixel_subrect ( STBIR_RESIZE * resize , int subx , int su
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbir_set_pixel_subrect`](../image.lm2#L69214):**
 
 ```lm2
-image\stb\stbir_set_pixel_subrect(resize := input_resize; subx := input_subx; suby := input_suby; subw := input_subw; subh := input_subh)
+image\stb\stbir_set_pixel_subrect(input_resize input_subx input_suby input_subw input_subh)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4837,10 +4839,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `STBIR_RESIZE *` | Parameter of the source C declaration. |
-| `user_data` | `void *` | Parameter of the source C declaration. |
+| `resize` | `@c.STBIR_RESIZE` | — |
+| `user_data` | `@` | — |
 
 ```c
 STBIRDEF void stbir_set_user_data ( STBIR_RESIZE * resize , void * user_data )
@@ -4848,10 +4850,10 @@ STBIRDEF void stbir_set_user_data ( STBIR_RESIZE * resize , void * user_data )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbir_set_user_data`](../image.lm2#L69225):**
 
 ```lm2
-image\stb\stbir_set_user_data(resize := input_resize; user_data := input_user_data)
+image\stb\stbir_set_user_data(input_resize input_user_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4866,11 +4868,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `char *` | Parameter of the source C declaration. |
-| `bufferlen` | `size_t` | Parameter of the source C declaration. |
-| `input` | `const wchar_t *` | Parameter of the source C declaration. |
+| `buffer` | `@char` | — |
+| `bufferlen` | `size_t` | — |
+| `input` | `c.lmx_base_stb_readonly_wchar_t_fa1c515c6b` | — |
 
 ```c
 STBIWDEF int stbiw_convert_wchar_to_utf8 ( char * buffer , size_t bufferlen , const wchar_t * input )
@@ -4878,10 +4880,10 @@ STBIWDEF int stbiw_convert_wchar_to_utf8 ( char * buffer , size_t bufferlen , co
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbiw_convert_wchar_to_utf8`](../image.lm2#L70174):**
 
 ```lm2
-image\stb\stbiw_convert_wchar_to_utf8(buffer := input_buffer; bufferlen := input_bufferlen; input := input_input)
+image\stb\stbiw_convert_wchar_to_utf8(input_buffer input_bufferlen input_input)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4896,13 +4898,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `stbrp_context *` | Parameter of the source C declaration. |
-| `width` | `int` | Parameter of the source C declaration. |
-| `height` | `int` | Parameter of the source C declaration. |
-| `nodes` | `stbrp_node *` | Parameter of the source C declaration. |
-| `num_nodes` | `int` | Parameter of the source C declaration. |
+| `context` | `@c.stbrp_context` | — |
+| `width` | `int` | — |
+| `height` | `int` | — |
+| `nodes` | `@c.stbrp_node` | — |
+| `num_nodes` | `int` | — |
 
 ```c
 STBRP_DEF void stbrp_init_target ( stbrp_context * context , int width , int height , stbrp_node * nodes , int num_nodes )
@@ -4910,10 +4912,10 @@ STBRP_DEF void stbrp_init_target ( stbrp_context * context , int width , int hei
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbrp_init_target`](../image.lm2#L69660):**
 
 ```lm2
-image\stb\stbrp_init_target(context := input_context; width := input_width; height := input_height; nodes := input_nodes; num_nodes := input_num_nodes)
+image\stb\stbrp_init_target(input_context input_width input_height input_nodes input_num_nodes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4928,11 +4930,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `stbrp_context *` | Parameter of the source C declaration. |
-| `rects` | `stbrp_rect *` | Parameter of the source C declaration. |
-| `num_rects` | `int` | Parameter of the source C declaration. |
+| `context` | `@c.stbrp_context` | — |
+| `rects` | `@c.stbrp_rect` | — |
+| `num_rects` | `int` | — |
 
 ```c
 STBRP_DEF int stbrp_pack_rects ( stbrp_context * context , stbrp_rect * rects , int num_rects )
@@ -4942,10 +4944,10 @@ Mostly for internal use, but this is the maximum supported coordinate value.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbrp_pack_rects`](../image.lm2#L69675):**
 
 ```lm2
-image\stb\stbrp_pack_rects(context := input_context; rects := input_rects; num_rects := input_num_rects)
+image\stb\stbrp_pack_rects(input_context input_rects input_num_rects)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4958,10 +4960,10 @@ Source: [stb_rect_pack.h:89](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `stbrp_context *` | Parameter of the source C declaration. |
-| `allow_out_of_mem` | `int` | Parameter of the source C declaration. |
+| `context` | `@c.stbrp_context` | — |
+| `allow_out_of_mem` | `int` | — |
 
 ```c
 STBRP_DEF void stbrp_setup_allow_out_of_mem ( stbrp_context * context , int allow_out_of_mem )
@@ -4987,10 +4989,10 @@ may run out of temporary storage and be unable to pack some rectangles.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbrp_setup_allow_out_of_mem`](../image.lm2#L69631):**
 
 ```lm2
-image\stb\stbrp_setup_allow_out_of_mem(context := input_context; allow_out_of_mem := input_allow_out_of_mem)
+image\stb\stbrp_setup_allow_out_of_mem(input_context input_allow_out_of_mem)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5003,10 +5005,10 @@ Source: [stb_rect_pack.h:132](https://github.com/nothings/stb/blob/6b5799bae8a1f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `stbrp_context *` | Parameter of the source C declaration. |
-| `heuristic` | `int` | Parameter of the source C declaration. |
+| `context` | `@c.stbrp_context` | — |
+| `heuristic` | `int` | — |
 
 ```c
 STBRP_DEF void stbrp_setup_heuristic ( stbrp_context * context , int heuristic )
@@ -5016,10 +5018,10 @@ Optionally call this function after init but before doing any packing to change 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbrp_setup_heuristic`](../image.lm2#L69643):**
 
 ```lm2
-image\stb\stbrp_setup_heuristic(context := input_context; heuristic := input_heuristic)
+image\stb\stbrp_setup_heuristic(input_context input_heuristic)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5032,10 +5034,10 @@ Source: [stb_rect_pack.h:153](https://github.com/nothings/stb/blob/6b5799bae8a1f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `comma` | `char` | Parameter of the source C declaration. |
-| `period` | `char` | Parameter of the source C declaration. |
+| `comma` | `char` | — |
+| `period` | `char` | — |
 
 ```c
 extern void stbsp_set_separators ( char comma , char period )
@@ -5043,10 +5045,10 @@ extern void stbsp_set_separators ( char comma , char period )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbsp_set_separators`](../text.lm2#L8245):**
 
 ```lm2
-text\stb\stbsp_set_separators(comma := input_comma; period := input_period)
+text\stb\stbsp_set_separators(input_comma input_period)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5061,14 +5063,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `char *` | Parameter of the source C declaration. |
-| `count` | `int` | Parameter of the source C declaration. |
-| `fmt` | `char const *` | Parameter of the source C declaration. |
-| `varargs` | `...` | Parameter of the source C declaration. |
+| `buf` | `@char` | — |
+| `count` | `int` | — |
+| `fmt` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `varargs` | `[]lmx` | — |
 
-Additional arguments are variadic; a concrete native specialization is required.
+The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
 ```c
 extern int stbsp_snprintf ( char * buf , int count , char const * fmt , ... ) __attribute__ ( ( format ( printf , 3 , 4 ) ) )
@@ -5076,7 +5078,7 @@ extern int stbsp_snprintf ( char * buf , int count , char const * fmt , ... ) __
 
 **Native result:** `int`.
 
-**Call form:** variadic arguments require a finite typed specialization
+**Call form `stbsp_snprintf`:** variadic arguments require a finite typed specialization
 
 Source: [stb_sprintf.h:211](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_sprintf.h#L211)
 
@@ -5088,13 +5090,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `char *` | Parameter of the source C declaration. |
-| `fmt` | `char const *` | Parameter of the source C declaration. |
-| `varargs` | `...` | Parameter of the source C declaration. |
+| `buf` | `@char` | — |
+| `fmt` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `varargs` | `[]lmx` | — |
 
-Additional arguments are variadic; a concrete native specialization is required.
+The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
 ```c
 extern int stbsp_sprintf ( char * buf , char const * fmt , ... ) __attribute__ ( ( format ( printf , 2 , 3 ) ) )
@@ -5102,7 +5104,7 @@ extern int stbsp_sprintf ( char * buf , char const * fmt , ... ) __attribute__ (
 
 **Native result:** `int`.
 
-**Call form:** variadic arguments require a finite typed specialization
+**Call form `stbsp_sprintf`:** variadic arguments require a finite typed specialization
 
 Source: [stb_sprintf.h:210](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_sprintf.h#L210)
 
@@ -5114,12 +5116,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `char *` | Parameter of the source C declaration. |
-| `count` | `int` | Parameter of the source C declaration. |
-| `fmt` | `char const *` | Parameter of the source C declaration. |
-| `va` | `va_list` | Parameter of the source C declaration. |
+| `buf` | `@char` | — |
+| `count` | `int` | — |
+| `fmt` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `va` | `c.va_list` | — |
 
 ```c
 extern int stbsp_vsnprintf ( char * buf , int count , char const * fmt , va_list va )
@@ -5127,10 +5129,10 @@ extern int stbsp_vsnprintf ( char * buf , int count , char const * fmt , va_list
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbsp_vsnprintf`](../text.lm2#L8293):**
 
 ```lm2
-text\stb\stbsp_vsnprintf(buf := input_buf; count := input_count; fmt := input_fmt; va := input_va)
+text\stb\stbsp_vsnprintf(input_buf input_count input_fmt input_va)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5145,11 +5147,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `char *` | Parameter of the source C declaration. |
-| `fmt` | `char const *` | Parameter of the source C declaration. |
-| `va` | `va_list` | Parameter of the source C declaration. |
+| `buf` | `@char` | — |
+| `fmt` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `va` | `c.va_list` | — |
 
 ```c
 extern int stbsp_vsprintf ( char * buf , char const * fmt , va_list va )
@@ -5157,10 +5159,10 @@ extern int stbsp_vsprintf ( char * buf , char const * fmt , va_list va )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbsp_vsprintf`](../text.lm2#L8277):**
 
 ```lm2
-text\stb\stbsp_vsprintf(buf := input_buf; fmt := input_fmt; va := input_va)
+text\stb\stbsp_vsprintf(input_buf input_fmt input_va)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5175,13 +5177,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `callback` | `STBSP_SPRINTFCB *` | Parameter of the source C declaration. |
-| `user` | `void *` | Parameter of the source C declaration. |
-| `buf` | `char *` | Parameter of the source C declaration. |
-| `fmt` | `char const *` | Parameter of the source C declaration. |
-| `va` | `va_list` | Parameter of the source C declaration. |
+| `callback` | `@c.STBSP_SPRINTFCB` | — |
+| `user` | `@` | — |
+| `buf` | `@char` | — |
+| `fmt` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `va` | `c.va_list` | — |
 
 ```c
 extern int stbsp_vsprintfcb ( STBSP_SPRINTFCB * callback , void * user , char * buf , char const * fmt , va_list va )
@@ -5189,10 +5191,10 @@ extern int stbsp_vsprintfcb ( STBSP_SPRINTFCB * callback , void * user , char * 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbsp_vsprintfcb`](../text.lm2#L8263):**
 
 ```lm2
-text\stb\stbsp_vsprintfcb(callback := input_callback; user := input_user; buf := input_buf; fmt := input_fmt; va := input_va)
+text\stb\stbsp_vsprintfcb(input_callback input_user input_buf input_fmt input_va)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5207,10 +5209,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `stbte_tilemap *` | Parameter of the source C declaration. |
-| `act` | `enum stbte_action` | Parameter of the source C declaration. |
+| `tm` | `@c.stbte_tilemap` | — |
+| `act` | `c.lmx_base_stb_enum_stbte_action_dc1e748446` | — |
 
 ```c
 extern void stbte_action ( stbte_tilemap * tm , enum stbte_action act )
@@ -5218,10 +5220,10 @@ extern void stbte_action ( stbte_tilemap * tm , enum stbte_action act )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbte_action`](../image.lm2#L69686):**
 
 ```lm2
-image\stb\stbte_action(tm := input_tm; act := input_act)
+image\stb\stbte_action(input_tm input_act)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5236,9 +5238,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `stbte_tilemap *` | Parameter of the source C declaration. |
+| `tm` | `@c.stbte_tilemap` | — |
 
 ```c
 extern void stbte_clear_map ( stbte_tilemap * tm )
@@ -5248,10 +5250,10 @@ set the dimensions of the level, overrides previous stbte_create_map() values or
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbte_clear_map`](../image.lm2#L70390):**
 
 ```lm2
-image\stb\stbte_clear_map(tm := input_tm)
+image\stb\stbte_clear_map(input_tm)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5264,14 +5266,14 @@ Source: [stb_tilemap_editor.h:467](https://github.com/nothings/stb/blob/6b5799ba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `map_x` | `int` | Parameter of the source C declaration. |
-| `map_y` | `int` | Parameter of the source C declaration. |
-| `map_layers` | `int` | Parameter of the source C declaration. |
-| `spacing_x` | `int` | Parameter of the source C declaration. |
-| `spacing_y` | `int` | Parameter of the source C declaration. |
-| `max_tiles` | `int` | Parameter of the source C declaration. |
+| `map_x` | `int` | — |
+| `map_y` | `int` | — |
+| `map_layers` | `int` | — |
+| `spacing_x` | `int` | — |
+| `spacing_y` | `int` | — |
+| `max_tiles` | `int` | — |
 
 ```c
 extern stbte_tilemap * stbte_create_map ( int map_x , int map_y , int map_layers , int spacing_x , int spacing_y , int max_tiles )
@@ -5283,10 +5285,10 @@ creation
 
 **Native result:** `stbte_tilemap *`.
 
-**Call shape:**
+**Call shape [`stbte_create_map`](../image.lm2#L68070):**
 
 ```lm2
-image\stb\stbte_create_map(map_x := input_map_x; map_y := input_map_y; map_layers := input_map_layers; spacing_x := input_spacing_x; spacing_y := input_spacing_y; max_tiles := input_max_tiles)
+image\stb\stbte_create_map(input_map_x input_map_y input_map_layers input_spacing_x input_spacing_y input_max_tiles)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5299,12 +5301,12 @@ Source: [stb_tilemap_editor.h:362](https://github.com/nothings/stb/blob/6b5799ba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `stbte_tilemap *` | Parameter of the source C declaration. |
-| `id` | `unsigned short` | Parameter of the source C declaration. |
-| `layermask` | `unsigned int` | Parameter of the source C declaration. |
-| `category` | `const char *` | Parameter of the source C declaration. |
+| `tm` | `@c.stbte_tilemap` | — |
+| `id` | `c.lmx_base_stb_unsigned_short_a87f2775c6` | — |
+| `layermask` | `unsigned` | — |
+| `category` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
 
 ```c
 extern void stbte_define_tile ( stbte_tilemap * tm , unsigned short id , unsigned int layermask , const char * category )
@@ -5316,10 +5318,10 @@ If insufficient memory, returns NULL
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbte_define_tile`](../image.lm2#L69725):**
 
 ```lm2
-image\stb\stbte_define_tile(tm := input_tm; id := input_id; layermask := input_layermask; category := input_category)
+image\stb\stbte_define_tile(input_tm input_id input_layermask input_category)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5332,9 +5334,9 @@ Source: [stb_tilemap_editor.h:368](https://github.com/nothings/stb/blob/6b5799ba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `stbte_tilemap *` | Parameter of the source C declaration. |
+| `tm` | `@c.stbte_tilemap` | — |
 
 ```c
 extern void stbte_draw ( stbte_tilemap * tm )
@@ -5348,10 +5350,10 @@ every frame
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbte_draw`](../image.lm2#L70396):**
 
 ```lm2
-image\stb\stbte_draw(tm := input_tm)
+image\stb\stbte_draw(input_tm)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5364,11 +5366,11 @@ Source: [stb_tilemap_editor.h:388](https://github.com/nothings/stb/blob/6b5799ba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `stbte_tilemap *` | Parameter of the source C declaration. |
-| `max_x` | `int *` | Parameter of the source C declaration. |
-| `max_y` | `int *` | Parameter of the source C declaration. |
+| `tm` | `@c.stbte_tilemap` | — |
+| `max_x` | `@int` | — |
+| `max_y` | `@int` | — |
 
 ```c
 extern void stbte_get_dimensions ( stbte_tilemap * tm , int * max_x , int * max_y )
@@ -5385,10 +5387,10 @@ first! You may also want to autosave to a temp file periodically, etc etc.)
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbte_get_dimensions`](../image.lm2#L69965):**
 
 ```lm2
-image\stb\stbte_get_dimensions(tm := input_tm; max_x := input_max_x; max_y := input_max_y)
+image\stb\stbte_get_dimensions(input_tm input_max_x input_max_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5401,13 +5403,13 @@ Source: [stb_tilemap_editor.h:440](https://github.com/nothings/stb/blob/6b5799ba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `stbte_tilemap *` | Parameter of the source C declaration. |
-| `x` | `int` | Parameter of the source C declaration. |
-| `y` | `int` | Parameter of the source C declaration. |
-| `destx` | `int *` | Parameter of the source C declaration. |
-| `desty` | `int *` | Parameter of the source C declaration. |
+| `tm` | `@c.stbte_tilemap` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `destx` | `@int` | — |
+| `desty` | `@int` | — |
 
 ```c
 extern void stbte_get_link ( stbte_tilemap * tm , int x , int y , int * destx , int * desty )
@@ -5417,10 +5419,10 @@ get the property array associated with the tile at x,y. this is an array of floa
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbte_get_link`](../image.lm2#L69951):**
 
 ```lm2
-image\stb\stbte_get_link(tm := input_tm; x := input_x; y := input_y; destx := input_destx; desty := input_desty)
+image\stb\stbte_get_link(input_tm input_x input_y input_destx input_desty)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5433,11 +5435,11 @@ Source: [stb_tilemap_editor.h:459](https://github.com/nothings/stb/blob/6b5799ba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `stbte_tilemap *` | Parameter of the source C declaration. |
-| `x` | `int` | Parameter of the source C declaration. |
-| `y` | `int` | Parameter of the source C declaration. |
+| `tm` | `@c.stbte_tilemap` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
 
 ```c
 extern float * stbte_get_properties ( stbte_tilemap * tm , int x , int y )
@@ -5447,10 +5449,10 @@ returns an array of shorts that is 'map_layers' in length. each short is either 
 
 **Native result:** `float *`.
 
-**Call shape:**
+**Call shape [`stbte_get_properties`](../image.lm2#L69807):**
 
 ```lm2
-image\stb\stbte_get_properties(tm := input_tm; x := input_x; y := input_y)
+image\stb\stbte_get_properties(input_tm input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5463,11 +5465,11 @@ Source: [stb_tilemap_editor.h:455](https://github.com/nothings/stb/blob/6b5799ba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `stbte_tilemap *` | Parameter of the source C declaration. |
-| `x` | `int` | Parameter of the source C declaration. |
-| `y` | `int` | Parameter of the source C declaration. |
+| `tm` | `@c.stbte_tilemap` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
 
 ```c
 extern short * stbte_get_tile ( stbte_tilemap * tm , int x , int y )
@@ -5477,10 +5479,10 @@ get the dimensions of the level, since the user can change them
 
 **Native result:** `short *`.
 
-**Call shape:**
+**Call shape [`stbte_get_tile`](../image.lm2#L69792):**
 
 ```lm2
-image\stb\stbte_get_tile(tm := input_tm; x := input_x; y := input_y)
+image\stb\stbte_get_tile(input_tm input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5493,15 +5495,15 @@ Source: [stb_tilemap_editor.h:452](https://github.com/nothings/stb/blob/6b5799ba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `stbte_tilemap *` | Parameter of the source C declaration. |
-| `x` | `int` | Parameter of the source C declaration. |
-| `y` | `int` | Parameter of the source C declaration. |
-| `right` | `int` | Parameter of the source C declaration. |
-| `down` | `int` | Parameter of the source C declaration. |
-| `shifted` | `int` | Parameter of the source C declaration. |
-| `scrollkey` | `int` | Parameter of the source C declaration. |
+| `tm` | `@c.stbte_tilemap` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `right` | `int` | — |
+| `down` | `int` | — |
+| `shifted` | `int` | — |
+| `scrollkey` | `int` | — |
 
 ```c
 extern void stbte_mouse_button ( stbte_tilemap * tm , int x , int y , int right , int down , int shifted , int scrollkey )
@@ -5509,10 +5511,10 @@ extern void stbte_mouse_button ( stbte_tilemap * tm , int x , int y , int right 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbte_mouse_button`](../image.lm2#L69932):**
 
 ```lm2
-image\stb\stbte_mouse_button(tm := input_tm; x := input_x; y := input_y; right := input_right; down := input_down; shifted := input_shifted; scrollkey := input_scrollkey)
+image\stb\stbte_mouse_button(input_tm input_x input_y input_right input_down input_shifted input_scrollkey)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5527,13 +5529,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `stbte_tilemap *` | Parameter of the source C declaration. |
-| `x` | `int` | Parameter of the source C declaration. |
-| `y` | `int` | Parameter of the source C declaration. |
-| `shifted` | `int` | Parameter of the source C declaration. |
-| `scrollkey` | `int` | Parameter of the source C declaration. |
+| `tm` | `@c.stbte_tilemap` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `shifted` | `int` | — |
+| `scrollkey` | `int` | — |
 
 ```c
 extern void stbte_mouse_move ( stbte_tilemap * tm , int x , int y , int shifted , int scrollkey )
@@ -5543,10 +5545,10 @@ otherwise, hook these up explicitly:
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbte_mouse_move`](../image.lm2#L69911):**
 
 ```lm2
-image\stb\stbte_mouse_move(tm := input_tm; x := input_x; y := input_y; shifted := input_shifted; scrollkey := input_scrollkey)
+image\stb\stbte_mouse_move(input_tm input_x input_y input_shifted input_scrollkey)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5559,14 +5561,14 @@ Source: [stb_tilemap_editor.h:409](https://github.com/nothings/stb/blob/6b5799ba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `stbte_tilemap *` | Parameter of the source C declaration. |
-| `sdl_event` | `const void *` | Parameter of the source C declaration. |
-| `xscale` | `float` | Parameter of the source C declaration. |
-| `yscale` | `float` | Parameter of the source C declaration. |
-| `xoffset` | `int` | Parameter of the source C declaration. |
-| `yoffset` | `int` | Parameter of the source C declaration. |
+| `tm` | `@c.stbte_tilemap` | — |
+| `sdl_event` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `xscale` | `float` | — |
+| `yscale` | `float` | — |
+| `xoffset` | `int` | — |
+| `yoffset` | `int` | — |
 
 ```c
 extern void stbte_mouse_sdl ( stbte_tilemap * tm , const void * sdl_event , float xscale , float yscale , int xoffset , int yoffset )
@@ -5581,10 +5583,10 @@ the transformation lets you scale from SDL mouse coords to stb_tilemap_editor co
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbte_mouse_sdl`](../image.lm2#L69706):**
 
 ```lm2
-image\stb\stbte_mouse_sdl(tm := input_tm; sdl_event := input_sdl_event; xscale := input_xscale; yscale := input_yscale; xoffset := input_xoffset; yoffset := input_yoffset)
+image\stb\stbte_mouse_sdl(input_tm input_sdl_event input_xscale input_yscale input_xoffset input_yoffset)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5597,12 +5599,12 @@ Source: [stb_tilemap_editor.h:400](https://github.com/nothings/stb/blob/6b5799ba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `stbte_tilemap *` | Parameter of the source C declaration. |
-| `x` | `int` | Parameter of the source C declaration. |
-| `y` | `int` | Parameter of the source C declaration. |
-| `vscroll` | `int` | Parameter of the source C declaration. |
+| `tm` | `@c.stbte_tilemap` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `vscroll` | `int` | — |
 
 ```c
 extern void stbte_mouse_wheel ( stbte_tilemap * tm , int x , int y , int vscroll )
@@ -5610,10 +5612,10 @@ extern void stbte_mouse_wheel ( stbte_tilemap * tm , int x , int y , int vscroll
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbte_mouse_wheel`](../image.lm2#L69822):**
 
 ```lm2
-image\stb\stbte_mouse_wheel(tm := input_tm; x := input_x; y := input_y; vscroll := input_vscroll)
+image\stb\stbte_mouse_wheel(input_tm input_x input_y input_vscroll)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5628,10 +5630,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `stbte_tilemap *` | Parameter of the source C declaration. |
-| `id` | `short` | Parameter of the source C declaration. |
+| `tm` | `@c.stbte_tilemap` | — |
+| `id` | `c.short` | — |
 
 ```c
 extern void stbte_set_background_tile ( stbte_tilemap * tm , short id )
@@ -5645,10 +5647,10 @@ optional
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbte_set_background_tile`](../image.lm2#L69737):**
 
 ```lm2
-image\stb\stbte_set_background_tile(tm := input_tm; id := input_id)
+image\stb\stbte_set_background_tile(input_tm input_id)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5661,11 +5663,11 @@ Source: [stb_tilemap_editor.h:481](https://github.com/nothings/stb/blob/6b5799ba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `stbte_tilemap *` | Parameter of the source C declaration. |
-| `max_x` | `int` | Parameter of the source C declaration. |
-| `max_y` | `int` | Parameter of the source C declaration. |
+| `tm` | `@c.stbte_tilemap` | — |
+| `max_x` | `int` | — |
+| `max_y` | `int` | — |
 
 ```c
 extern void stbte_set_dimensions ( stbte_tilemap * tm , int max_x , int max_y )
@@ -5675,10 +5677,10 @@ returns an array of map_layers shorts. each short is either one of the tile_id v
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbte_set_dimensions`](../image.lm2#L69778):**
 
 ```lm2
-image\stb\stbte_set_dimensions(tm := input_tm; max_x := input_max_x; max_y := input_max_y)
+image\stb\stbte_set_dimensions(input_tm input_max_x input_max_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5691,12 +5693,12 @@ Source: [stb_tilemap_editor.h:1200](https://github.com/nothings/stb/blob/6b5799b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x0` | `int` | Parameter of the source C declaration. |
-| `y0` | `int` | Parameter of the source C declaration. |
-| `x1` | `int` | Parameter of the source C declaration. |
-| `y1` | `int` | Parameter of the source C declaration. |
+| `x0` | `int` | — |
+| `y0` | `int` | — |
+| `x1` | `int` | — |
+| `y1` | `int` | — |
 
 ```c
 extern void stbte_set_display ( int x0 , int y0 , int x1 , int y1 )
@@ -5706,10 +5708,10 @@ call this repeatedly for each tile to install the tile definitions into the edit
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbte_set_display`](../image.lm2#L68138):**
 
 ```lm2
-image\stb\stbte_set_display(x0 := input_x0; y0 := input_y0; x1 := input_x1; y1 := input_y1)
+image\stb\stbte_set_display(input_x0 input_y0 input_x1 input_y1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5722,11 +5724,11 @@ Source: [stb_tilemap_editor.h:379](https://github.com/nothings/stb/blob/6b5799ba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `stbte_tilemap *` | Parameter of the source C declaration. |
-| `layer` | `int` | Parameter of the source C declaration. |
-| `layername` | `const char *` | Parameter of the source C declaration. |
+| `tm` | `@c.stbte_tilemap` | — |
+| `layer` | `int` | — |
+| `layername` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
 
 ```c
 extern void stbte_set_layername ( stbte_tilemap * tm , int layer , const char * layername )
@@ -5736,10 +5738,10 @@ call this to set the spacing of map tiles and the spacing of palette tiles. if y
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbte_set_layername`](../image.lm2#L69763):**
 
 ```lm2
-image\stb\stbte_set_layername(tm := input_tm; layer := input_layer; layername := input_layername)
+image\stb\stbte_set_layername(input_tm input_layer input_layername)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5752,13 +5754,13 @@ Source: [stb_tilemap_editor.h:498](https://github.com/nothings/stb/blob/6b5799ba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `stbte_tilemap *` | Parameter of the source C declaration. |
-| `x` | `int` | Parameter of the source C declaration. |
-| `y` | `int` | Parameter of the source C declaration. |
-| `destx` | `int` | Parameter of the source C declaration. |
-| `desty` | `int` | Parameter of the source C declaration. |
+| `tm` | `@c.stbte_tilemap` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `destx` | `int` | — |
+| `desty` | `int` | — |
 
 ```c
 extern void stbte_set_link ( stbte_tilemap * tm , int x , int y , int destx , int desty )
@@ -5768,10 +5770,10 @@ set the value of the n'th slot of the tile at x,y
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbte_set_link`](../image.lm2#L69894):**
 
 ```lm2
-image\stb\stbte_set_link(tm := input_tm; x := input_x; y := input_y; destx := input_destx; desty := input_desty)
+image\stb\stbte_set_link(input_tm input_x input_y input_destx input_desty)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5784,13 +5786,13 @@ Source: [stb_tilemap_editor.h:478](https://github.com/nothings/stb/blob/6b5799ba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `stbte_tilemap *` | Parameter of the source C declaration. |
-| `x` | `int` | Parameter of the source C declaration. |
-| `y` | `int` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
-| `val` | `float` | Parameter of the source C declaration. |
+| `tm` | `@c.stbte_tilemap` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `n` | `int` | — |
+| `val` | `float` | — |
 
 ```c
 extern void stbte_set_property ( stbte_tilemap * tm , int x , int y , int n , float val )
@@ -5800,10 +5802,10 @@ tile is your tile_id from define_tile, or STBTE_EMPTY
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbte_set_property`](../image.lm2#L69859):**
 
 ```lm2
-image\stb\stbte_set_property(tm := input_tm; x := input_x; y := input_y; n := input_n; val := input_val)
+image\stb\stbte_set_property(input_tm input_x input_y input_n input_val)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5816,10 +5818,10 @@ Source: [stb_tilemap_editor.h:475](https://github.com/nothings/stb/blob/6b5799ba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `left` | `int` | Parameter of the source C declaration. |
-| `right` | `int` | Parameter of the source C declaration. |
+| `left` | `int` | — |
+| `right` | `int` | — |
 
 ```c
 extern void stbte_set_sidewidths ( int left , int right )
@@ -5829,10 +5831,10 @@ selects the tile to fill the bottom layer with and used to clear bottom tiles to
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbte_set_sidewidths`](../image.lm2#L68050):**
 
 ```lm2
-image\stb\stbte_set_sidewidths(left := input_left; right := input_right)
+image\stb\stbte_set_sidewidths(input_left input_right)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5845,13 +5847,13 @@ Source: [stb_tilemap_editor.h:490](https://github.com/nothings/stb/blob/6b5799ba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `stbte_tilemap *` | Parameter of the source C declaration. |
-| `spacing_x` | `int` | Parameter of the source C declaration. |
-| `spacing_y` | `int` | Parameter of the source C declaration. |
-| `palette_spacing_x` | `int` | Parameter of the source C declaration. |
-| `palette_spacing_y` | `int` | Parameter of the source C declaration. |
+| `tm` | `@c.stbte_tilemap` | — |
+| `spacing_x` | `int` | — |
+| `spacing_y` | `int` | — |
+| `palette_spacing_x` | `int` | — |
+| `palette_spacing_y` | `int` | — |
 
 ```c
 extern void stbte_set_spacing ( stbte_tilemap * tm , int spacing_x , int spacing_y , int palette_spacing_x , int palette_spacing_y )
@@ -5861,10 +5863,10 @@ call this once to set the left & right side widths. don't call it again since th
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbte_set_spacing`](../image.lm2#L69877):**
 
 ```lm2
-image\stb\stbte_set_spacing(tm := input_tm; spacing_x := input_spacing_x; spacing_y := input_spacing_y; palette_spacing_x := input_palette_spacing_x; palette_spacing_y := input_palette_spacing_y)
+image\stb\stbte_set_spacing(input_tm input_spacing_x input_spacing_y input_palette_spacing_x input_palette_spacing_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5877,13 +5879,13 @@ Source: [stb_tilemap_editor.h:494](https://github.com/nothings/stb/blob/6b5799ba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `stbte_tilemap *` | Parameter of the source C declaration. |
-| `x` | `int` | Parameter of the source C declaration. |
-| `y` | `int` | Parameter of the source C declaration. |
-| `layer` | `int` | Parameter of the source C declaration. |
-| `tile` | `signed short` | Parameter of the source C declaration. |
+| `tm` | `@c.stbte_tilemap` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `layer` | `int` | — |
+| `tile` | `c.lmx_base_stb_signed_short_1caa53896c` | — |
 
 ```c
 extern void stbte_set_tile ( stbte_tilemap * tm , int x , int y , int layer , signed short tile )
@@ -5893,10 +5895,10 @@ clears the map, including the region outside the defined region, so if the user 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbte_set_tile`](../image.lm2#L69841):**
 
 ```lm2
-image\stb\stbte_set_tile(tm := input_tm; x := input_x; y := input_y; layer := input_layer; tile := input_tile)
+image\stb\stbte_set_tile(input_tm input_x input_y input_layer input_tile)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5909,10 +5911,10 @@ Source: [stb_tilemap_editor.h:471](https://github.com/nothings/stb/blob/6b5799ba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `stbte_tilemap *` | Parameter of the source C declaration. |
-| `time_in_seconds_since_last_frame` | `float` | Parameter of the source C declaration. |
+| `tm` | `@c.stbte_tilemap` | — |
+| `time_in_seconds_since_last_frame` | `float` | — |
 
 ```c
 extern void stbte_tick ( stbte_tilemap * tm , float time_in_seconds_since_last_frame )
@@ -5920,10 +5922,10 @@ extern void stbte_tick ( stbte_tilemap * tm , float time_in_seconds_since_last_f
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbte_tick`](../image.lm2#L69748):**
 
 ```lm2
-image\stb\stbte_tick(tm := input_tm; time_in_seconds_since_last_frame := input_time_in_seconds_since_last_frame)
+image\stb\stbte_tick(input_tm input_time_in_seconds_since_last_frame)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5938,17 +5940,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const unsigned char *` | Parameter of the source C declaration. |
-| `offset` | `int` | Parameter of the source C declaration. |
-| `pixel_height` | `float` | Parameter of the source C declaration. |
-| `pixels` | `unsigned char *` | Parameter of the source C declaration. |
-| `pw` | `int` | Parameter of the source C declaration. |
-| `ph` | `int` | Parameter of the source C declaration. |
-| `first_char` | `int` | Parameter of the source C declaration. |
-| `num_chars` | `int` | Parameter of the source C declaration. |
-| `chardata` | `stbtt_bakedchar *` | Parameter of the source C declaration. |
+| `data` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `offset` | `int` | font location (use offset=0 for plain .ttf) |
+| `pixel_height` | `float` | height of font in pixels |
+| `pixels` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `pw` | `int` | — |
+| `ph` | `int` | bitmap to be filled in |
+| `first_char` | `int` | — |
+| `num_chars` | `int` | characters to bake |
+| `chardata` | `@c.stbtt_bakedchar` | — |
 
 ```c
 STBTT_DEF int stbtt_BakeFontBitmap ( const unsigned char * data , int offset , float pixel_height , unsigned char * pixels , int pw , int ph , int first_char , int num_chars , stbtt_bakedchar * chardata )
@@ -5956,17 +5958,15 @@ STBTT_DEF int stbtt_BakeFontBitmap ( const unsigned char * data , int offset , f
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbtt_BakeFontBitmap`](../text.lm2#L2536):**
 
 ```lm2
-text\font\stb\stbtt_BakeFontBitmap(data := input_data; offset := input_offset; pixel_height := input_pixel_height; pixels := input_pixels; pw := input_pw; ph := input_ph; first_char := input_first_char; num_chars := input_num_chars; chardata := input_chardata)
+text\font\stb\stbtt_BakeFontBitmap(input_data input_offset input_pixel_height input_pixels input_pw input_ph input_first_char input_num_chars input_chardata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [stb_truetype.h:537](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L537)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [stb_truetype.h:537](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L537) · [stb_truetype.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L540) · [stb_truetype.h:537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L537) · [stb_truetype.h:539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L539) · [stb_truetype.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L538)
 
 
 <a id="method-capi_ba1ec8be22fdecc7"></a>
@@ -5974,12 +5974,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s1` | `const char *` | Parameter of the source C declaration. |
-| `len1` | `int` | Parameter of the source C declaration. |
-| `s2` | `const char *` | Parameter of the source C declaration. |
-| `len2` | `int` | Parameter of the source C declaration. |
+| `s1` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `len1` | `int` | — |
+| `s2` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `len2` | `int` | — |
 
 ```c
 STBTT_DEF int stbtt_CompareUTF8toUTF16_bigendian ( const char * s1 , int len1 , const char * s2 , int len2 )
@@ -5987,10 +5987,10 @@ STBTT_DEF int stbtt_CompareUTF8toUTF16_bigendian ( const char * s1 , int len1 , 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbtt_CompareUTF8toUTF16_bigendian`](../text.lm2#L1600):**
 
 ```lm2
-text\font\stb\stbtt_CompareUTF8toUTF16_bigendian(s1 := input_s1; len1 := input_len1; s2 := input_s2; len2 := input_len2)
+text\font\stb\stbtt_CompareUTF8toUTF16_bigendian(input_s1 input_len1 input_s2 input_len2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6005,10 +6005,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `unicode_codepoint` | `int` | Parameter of the source C declaration. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `unicode_codepoint` | `int` | — |
 
 ```c
 STBTT_DEF int stbtt_FindGlyphIndex ( const stbtt_fontinfo * info , int unicode_codepoint )
@@ -6022,10 +6022,10 @@ CHARACTER TO GLYPH-INDEX CONVERSION
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbtt_FindGlyphIndex`](../text.lm2#L2030):**
 
 ```lm2
-text\font\stb\stbtt_FindGlyphIndex(info := input_info; unicode_codepoint := input_unicode_codepoint)
+text\font\stb\stbtt_FindGlyphIndex(input_info input_unicode_codepoint)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6038,11 +6038,11 @@ Source: [stb_truetype.h:738](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fontdata` | `const unsigned char *` | Parameter of the source C declaration. |
-| `name` | `const char *` | Parameter of the source C declaration. |
-| `flags` | `int` | Parameter of the source C declaration. |
+| `fontdata` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `name` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `flags` | `int` | — |
 
 ```c
 STBTT_DEF int stbtt_FindMatchingFont ( const unsigned char * fontdata , const char * name , int flags )
@@ -6105,10 +6105,10 @@ You have to have called stbtt_InitFont() first.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbtt_FindMatchingFont`](../text.lm2#L2494):**
 
 ```lm2
-text\font\stb\stbtt_FindMatchingFont(fontdata := input_fontdata; name := input_name; flags := input_flags)
+text\font\stb\stbtt_FindMatchingFont(input_fontdata input_name input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6121,10 +6121,10 @@ Source: [stb_truetype.h:967](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `gl` | `int` | Parameter of the source C declaration. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `gl` | `int` | — |
 
 ```c
 STBTT_DEF unsigned char * stbtt_FindSVGDoc ( const stbtt_fontinfo * info , int gl )
@@ -6134,10 +6134,10 @@ frees the data allocated above
 
 **Native result:** `unsigned char *`.
 
-**Call shape:**
+**Call shape [`stbtt_FindSVGDoc`](../text.lm2#L2004):**
 
 ```lm2
-text\font\stb\stbtt_FindSVGDoc(info := input_info; gl := input_gl)
+text\font\stb\stbtt_FindSVGDoc(input_info input_gl)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6150,10 +6150,10 @@ Source: [stb_truetype.h:875](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `bitmap` | `unsigned char *` | Parameter of the source C declaration. |
-| `userdata` | `void *` | Parameter of the source C declaration. |
+| `bitmap` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `userdata` | `@` | — |
 
 ```c
 STBTT_DEF void stbtt_FreeBitmap ( unsigned char * bitmap , void * userdata )
@@ -6167,10 +6167,10 @@ BITMAP RENDERING
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbtt_FreeBitmap`](../text.lm2#L2567):**
 
 ```lm2
-text\font\stb\stbtt_FreeBitmap(bitmap := input_bitmap; userdata := input_userdata)
+text\font\stb\stbtt_FreeBitmap(input_bitmap input_userdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6183,10 +6183,10 @@ Source: [stb_truetype.h:880](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `bitmap` | `unsigned char *` | Parameter of the source C declaration. |
-| `userdata` | `void *` | Parameter of the source C declaration. |
+| `bitmap` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `userdata` | `@` | — |
 
 ```c
 STBTT_DEF void stbtt_FreeSDF ( unsigned char * bitmap , void * userdata )
@@ -6194,10 +6194,10 @@ STBTT_DEF void stbtt_FreeSDF ( unsigned char * bitmap , void * userdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbtt_FreeSDF`](../text.lm2#L2573):**
 
 ```lm2
-text\font\stb\stbtt_FreeSDF(bitmap := input_bitmap; userdata := input_userdata)
+text\font\stb\stbtt_FreeSDF(input_bitmap input_userdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6212,10 +6212,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `vertices` | `stbtt_vertex *` | Parameter of the source C declaration. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `vertices` | `@c.stbtt_vertex` | — |
 
 ```c
 STBTT_DEF void stbtt_FreeShape ( const stbtt_fontinfo * info , stbtt_vertex * vertices )
@@ -6232,10 +6232,10 @@ its x,y, using cx,cy as the bezier control point.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbtt_FreeShape`](../text.lm2#L2328):**
 
 ```lm2
-text\font\stb\stbtt_FreeShape(info := input_info; vertices := input_vertices)
+text\font\stb\stbtt_FreeShape(input_info input_vertices)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6248,16 +6248,16 @@ Source: [stb_truetype.h:864](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `chardata` | `const stbtt_bakedchar *` | Parameter of the source C declaration. |
-| `pw` | `int` | Parameter of the source C declaration. |
-| `ph` | `int` | Parameter of the source C declaration. |
-| `char_index` | `int` | Parameter of the source C declaration. |
-| `xpos` | `float *` | Parameter of the source C declaration. |
-| `ypos` | `float *` | Parameter of the source C declaration. |
-| `q` | `stbtt_aligned_quad *` | Parameter of the source C declaration. |
-| `opengl_fillrule` | `int` | Parameter of the source C declaration. |
+| `chardata` | `c.lmx_base_stb_readonly_stbtt_bakedchar_a3b0f78236` | — |
+| `pw` | `int` | — |
+| `ph` | `int` | same data as above |
+| `char_index` | `int` | character to display |
+| `xpos` | `@float` | — |
+| `ypos` | `@float` | pointers to current position in screen pixel space |
+| `q` | `@c.stbtt_aligned_quad` | output: quad to draw |
+| `opengl_fillrule` | `int` | — |
 
 ```c
 STBTT_DEF void stbtt_GetBakedQuad ( const stbtt_bakedchar * chardata , int pw , int ph , int char_index , float * xpos , float * ypos , stbtt_aligned_quad * q , int opengl_fillrule )
@@ -6265,17 +6265,15 @@ STBTT_DEF void stbtt_GetBakedQuad ( const stbtt_bakedchar * chardata , int pw , 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbtt_GetBakedQuad`](../text.lm2#L1623):**
 
 ```lm2
-text\font\stb\stbtt_GetBakedQuad(chardata := input_chardata; pw := input_pw; ph := input_ph; char_index := input_char_index; xpos := input_xpos; ypos := input_ypos; q := input_q; opengl_fillrule := input_opengl_fillrule)
+text\font\stb\stbtt_GetBakedQuad(input_chardata input_pw input_ph input_char_index input_xpos input_ypos input_q input_opengl_fillrule)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [stb_truetype.h:553](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L553)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [stb_truetype.h:553](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L553) · [stb_truetype.h:554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L554) · [stb_truetype.h:553](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L553) · [stb_truetype.h:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L556) · [stb_truetype.h:555](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L555)
 
 
 <a id="method-capi_b2fcb8f5df8f3f61"></a>
@@ -6283,16 +6281,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `scale_x` | `float` | Parameter of the source C declaration. |
-| `scale_y` | `float` | Parameter of the source C declaration. |
-| `codepoint` | `int` | Parameter of the source C declaration. |
-| `width` | `int *` | Parameter of the source C declaration. |
-| `height` | `int *` | Parameter of the source C declaration. |
-| `xoff` | `int *` | Parameter of the source C declaration. |
-| `yoff` | `int *` | Parameter of the source C declaration. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `scale_x` | `float` | — |
+| `scale_y` | `float` | — |
+| `codepoint` | `int` | — |
+| `width` | `@int` | — |
+| `height` | `@int` | — |
+| `xoff` | `@int` | — |
+| `yoff` | `@int` | — |
 
 ```c
 STBTT_DEF unsigned char * stbtt_GetCodepointBitmap ( const stbtt_fontinfo * info , float scale_x , float scale_y , int codepoint , int * width , int * height , int * xoff , int * yoff )
@@ -6302,10 +6300,10 @@ frees the bitmap allocated below
 
 **Native result:** `unsigned char *`.
 
-**Call shape:**
+**Call shape [`stbtt_GetCodepointBitmap`](../text.lm2#L1911):**
 
 ```lm2
-text\font\stb\stbtt_GetCodepointBitmap(info := input_info; scale_x := input_scale_x; scale_y := input_scale_y; codepoint := input_codepoint; width := input_width; height := input_height; xoff := input_xoff; yoff := input_yoff)
+text\font\stb\stbtt_GetCodepointBitmap(input_info input_scale_x input_scale_y input_codepoint input_width input_height input_xoff input_yoff)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6318,16 +6316,16 @@ Source: [stb_truetype.h:889](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `codepoint` | `int` | Parameter of the source C declaration. |
-| `scale_x` | `float` | Parameter of the source C declaration. |
-| `scale_y` | `float` | Parameter of the source C declaration. |
-| `ix0` | `int *` | Parameter of the source C declaration. |
-| `iy0` | `int *` | Parameter of the source C declaration. |
-| `ix1` | `int *` | Parameter of the source C declaration. |
-| `iy1` | `int *` | Parameter of the source C declaration. |
+| `font` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `codepoint` | `int` | — |
+| `scale_x` | `float` | — |
+| `scale_y` | `float` | — |
+| `ix0` | `@int` | — |
+| `iy0` | `@int` | — |
+| `ix1` | `@int` | — |
+| `iy1` | `@int` | — |
 
 ```c
 STBTT_DEF void stbtt_GetCodepointBitmapBox ( const stbtt_fontinfo * font , int codepoint , float scale_x , float scale_y , int * ix0 , int * iy0 , int * ix1 , int * iy1 )
@@ -6337,10 +6335,10 @@ same as stbtt_MakeCodepointBitmapSubpixel, but prefiltering is performed (see st
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbtt_GetCodepointBitmapBox`](../text.lm2#L2081):**
 
 ```lm2
-text\font\stb\stbtt_GetCodepointBitmapBox(font := input_font; codepoint := input_codepoint; scale_x := input_scale_x; scale_y := input_scale_y; ix0 := input_ix0; iy0 := input_iy0; ix1 := input_ix1; iy1 := input_iy1)
+text\font\stb\stbtt_GetCodepointBitmapBox(input_font input_codepoint input_scale_x input_scale_y input_ix0 input_iy0 input_ix1 input_iy1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6353,18 +6351,18 @@ Source: [stb_truetype.h:915](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `codepoint` | `int` | Parameter of the source C declaration. |
-| `scale_x` | `float` | Parameter of the source C declaration. |
-| `scale_y` | `float` | Parameter of the source C declaration. |
-| `shift_x` | `float` | Parameter of the source C declaration. |
-| `shift_y` | `float` | Parameter of the source C declaration. |
-| `ix0` | `int *` | Parameter of the source C declaration. |
-| `iy0` | `int *` | Parameter of the source C declaration. |
-| `ix1` | `int *` | Parameter of the source C declaration. |
-| `iy1` | `int *` | Parameter of the source C declaration. |
+| `font` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `codepoint` | `int` | — |
+| `scale_x` | `float` | — |
+| `scale_y` | `float` | — |
+| `shift_x` | `float` | — |
+| `shift_y` | `float` | — |
+| `ix0` | `@int` | — |
+| `iy0` | `@int` | — |
+| `ix1` | `@int` | — |
+| `iy1` | `@int` | — |
 
 ```c
 STBTT_DEF void stbtt_GetCodepointBitmapBoxSubpixel ( const stbtt_fontinfo * font , int codepoint , float scale_x , float scale_y , float shift_x , float shift_y , int * ix0 , int * iy0 , int * ix1 , int * iy1 )
@@ -6374,10 +6372,10 @@ get the bbox of the bitmap centered around the glyph origin; so the bitmap width
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbtt_GetCodepointBitmapBoxSubpixel`](../text.lm2#L2133):**
 
 ```lm2
-text\font\stb\stbtt_GetCodepointBitmapBoxSubpixel(font := input_font; codepoint := input_codepoint; scale_x := input_scale_x; scale_y := input_scale_y; shift_x := input_shift_x; shift_y := input_shift_y; ix0 := input_ix0; iy0 := input_iy0; ix1 := input_ix1; iy1 := input_iy1)
+text\font\stb\stbtt_GetCodepointBitmapBoxSubpixel(input_font input_codepoint input_scale_x input_scale_y input_shift_x input_shift_y input_ix0 input_iy0 input_ix1 input_iy1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6390,18 +6388,18 @@ Source: [stb_truetype.h:919](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `scale_x` | `float` | Parameter of the source C declaration. |
-| `scale_y` | `float` | Parameter of the source C declaration. |
-| `shift_x` | `float` | Parameter of the source C declaration. |
-| `shift_y` | `float` | Parameter of the source C declaration. |
-| `codepoint` | `int` | Parameter of the source C declaration. |
-| `width` | `int *` | Parameter of the source C declaration. |
-| `height` | `int *` | Parameter of the source C declaration. |
-| `xoff` | `int *` | Parameter of the source C declaration. |
-| `yoff` | `int *` | Parameter of the source C declaration. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `scale_x` | `float` | — |
+| `scale_y` | `float` | — |
+| `shift_x` | `float` | — |
+| `shift_y` | `float` | — |
+| `codepoint` | `int` | — |
+| `width` | `@int` | — |
+| `height` | `@int` | — |
+| `xoff` | `@int` | — |
+| `yoff` | `@int` | — |
 
 ```c
 STBTT_DEF unsigned char * stbtt_GetCodepointBitmapSubpixel ( const stbtt_fontinfo * info , float scale_x , float scale_y , float shift_x , float shift_y , int codepoint , int * width , int * height , int * xoff , int * yoff )
@@ -6413,10 +6411,10 @@ xoff/yoff are the offset it pixel space from the glyph origin to the top-left of
 
 **Native result:** `unsigned char *`.
 
-**Call shape:**
+**Call shape [`stbtt_GetCodepointBitmapSubpixel`](../text.lm2#L1859):**
 
 ```lm2
-text\font\stb\stbtt_GetCodepointBitmapSubpixel(info := input_info; scale_x := input_scale_x; scale_y := input_scale_y; shift_x := input_shift_x; shift_y := input_shift_y; codepoint := input_codepoint; width := input_width; height := input_height; xoff := input_xoff; yoff := input_yoff)
+text\font\stb\stbtt_GetCodepointBitmapSubpixel(input_info input_scale_x input_scale_y input_shift_x input_shift_y input_codepoint input_width input_height input_xoff input_yoff)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6429,14 +6427,14 @@ Source: [stb_truetype.h:892](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `codepoint` | `int` | Parameter of the source C declaration. |
-| `x0` | `int *` | Parameter of the source C declaration. |
-| `y0` | `int *` | Parameter of the source C declaration. |
-| `x1` | `int *` | Parameter of the source C declaration. |
-| `y1` | `int *` | Parameter of the source C declaration. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `codepoint` | `int` | — |
+| `x0` | `@int` | — |
+| `y0` | `@int` | — |
+| `x1` | `@int` | — |
+| `y1` | `@int` | — |
 
 ```c
 STBTT_DEF int stbtt_GetCodepointBox ( const stbtt_fontinfo * info , int codepoint , int * x0 , int * y0 , int * x1 , int * y1 )
@@ -6446,10 +6444,10 @@ an additional amount to add to the 'advance' value between ch1 and ch2
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbtt_GetCodepointBox`](../text.lm2#L2210):**
 
 ```lm2
-text\font\stb\stbtt_GetCodepointBox(info := input_info; codepoint := input_codepoint; x0 := input_x0; y0 := input_y0; x1 := input_x1; y1 := input_y1)
+text\font\stb\stbtt_GetCodepointBox(input_info input_codepoint input_x0 input_y0 input_x1 input_y1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6462,12 +6460,12 @@ Source: [stb_truetype.h:810](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `codepoint` | `int` | Parameter of the source C declaration. |
-| `advanceWidth` | `int *` | Parameter of the source C declaration. |
-| `leftSideBearing` | `int *` | Parameter of the source C declaration. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `codepoint` | `int` | — |
+| `advanceWidth` | `@int` | — |
+| `leftSideBearing` | `@int` | — |
 
 ```c
 STBTT_DEF void stbtt_GetCodepointHMetrics ( const stbtt_fontinfo * info , int codepoint , int * advanceWidth , int * leftSideBearing )
@@ -6479,10 +6477,10 @@ Returns 1 on success (table present), 0 on failure.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbtt_GetCodepointHMetrics`](../text.lm2#L2245):**
 
 ```lm2
-text\font\stb\stbtt_GetCodepointHMetrics(info := input_info; codepoint := input_codepoint; advanceWidth := input_advanceWidth; leftSideBearing := input_leftSideBearing)
+text\font\stb\stbtt_GetCodepointHMetrics(input_info input_codepoint input_advanceWidth input_leftSideBearing)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6495,11 +6493,11 @@ Source: [stb_truetype.h:800](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `ch1` | `int` | Parameter of the source C declaration. |
-| `ch2` | `int` | Parameter of the source C declaration. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `ch1` | `int` | — |
+| `ch2` | `int` | — |
 
 ```c
 STBTT_DEF int stbtt_GetCodepointKernAdvance ( const stbtt_fontinfo * info , int ch1 , int ch2 )
@@ -6509,10 +6507,10 @@ leftSideBearing is the offset from the current horizontal position to the left e
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbtt_GetCodepointKernAdvance`](../text.lm2#L2176):**
 
 ```lm2
-text\font\stb\stbtt_GetCodepointKernAdvance(info := input_info; ch1 := input_ch1; ch2 := input_ch2)
+text\font\stb\stbtt_GetCodepointKernAdvance(input_info input_ch1 input_ch2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6525,18 +6523,18 @@ Source: [stb_truetype.h:805](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `scale` | `float` | Parameter of the source C declaration. |
-| `codepoint` | `int` | Parameter of the source C declaration. |
-| `padding` | `int` | Parameter of the source C declaration. |
-| `onedge_value` | `unsigned char` | Parameter of the source C declaration. |
-| `pixel_dist_scale` | `float` | Parameter of the source C declaration. |
-| `width` | `int *` | Parameter of the source C declaration. |
-| `height` | `int *` | Parameter of the source C declaration. |
-| `xoff` | `int *` | Parameter of the source C declaration. |
-| `yoff` | `int *` | Parameter of the source C declaration. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `scale` | `float` | — |
+| `codepoint` | `int` | — |
+| `padding` | `int` | — |
+| `onedge_value` | `c.lmx_base_stb_unsigned_char_60a4c884d4` | — |
+| `pixel_dist_scale` | `float` | — |
+| `width` | `@int` | — |
+| `height` | `@int` | — |
+| `xoff` | `@int` | — |
+| `yoff` | `@int` | — |
 
 ```c
 STBTT_DEF unsigned char * stbtt_GetCodepointSDF ( const stbtt_fontinfo * info , float scale , int codepoint , int padding , unsigned char onedge_value , float pixel_dist_scale , int * width , int * height , int * xoff , int * yoff )
@@ -6544,10 +6542,10 @@ STBTT_DEF unsigned char * stbtt_GetCodepointSDF ( const stbtt_fontinfo * info , 
 
 **Native result:** `unsigned char *`.
 
-**Call shape:**
+**Call shape [`stbtt_GetCodepointSDF`](../text.lm2#L1963):**
 
 ```lm2
-text\font\stb\stbtt_GetCodepointSDF(info := input_info; scale := input_scale; codepoint := input_codepoint; padding := input_padding; onedge_value := input_onedge_value; pixel_dist_scale := input_pixel_dist_scale; width := input_width; height := input_height; xoff := input_xoff; yoff := input_yoff)
+text\font\stb\stbtt_GetCodepointSDF(input_info input_scale input_codepoint input_padding input_onedge_value input_pixel_dist_scale input_width input_height input_xoff input_yoff)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6562,11 +6560,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `unicode_codepoint` | `int` | Parameter of the source C declaration. |
-| `svg` | `const char * *` | Parameter of the source C declaration. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `unicode_codepoint` | `int` | — |
+| `svg` | `c.lmx_base_stb_readonly_char_602e42481f` | — |
 
 ```c
 STBTT_DEF int stbtt_GetCodepointSVG ( const stbtt_fontinfo * info , int unicode_codepoint , const char * * svg )
@@ -6574,10 +6572,10 @@ STBTT_DEF int stbtt_GetCodepointSVG ( const stbtt_fontinfo * info , int unicode_
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbtt_GetCodepointSVG`](../text.lm2#L2057):**
 
 ```lm2
-text\font\stb\stbtt_GetCodepointSVG(info := input_info; unicode_codepoint := input_unicode_codepoint; svg := input_svg)
+text\font\stb\stbtt_GetCodepointSVG(input_info input_unicode_codepoint input_svg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6592,11 +6590,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `unicode_codepoint` | `int` | Parameter of the source C declaration. |
-| `vertices` | `stbtt_vertex * *` | Parameter of the source C declaration. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `unicode_codepoint` | `int` | — |
+| `vertices` | `@@c.stbtt_vertex` | — |
 
 ```c
 STBTT_DEF int stbtt_GetCodepointShape ( const stbtt_fontinfo * info , int unicode_codepoint , stbtt_vertex * * vertices )
@@ -6606,10 +6604,10 @@ returns non-zero if nothing is drawn for this glyph
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbtt_GetCodepointShape`](../text.lm2#L2302):**
 
 ```lm2
-text\font\stb\stbtt_GetCodepointShape(info := input_info; unicode_codepoint := input_unicode_codepoint; vertices := input_vertices)
+text\font\stb\stbtt_GetCodepointShape(input_info input_unicode_codepoint input_vertices)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6622,13 +6620,13 @@ Source: [stb_truetype.h:860](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `x0` | `int *` | Parameter of the source C declaration. |
-| `y0` | `int *` | Parameter of the source C declaration. |
-| `x1` | `int *` | Parameter of the source C declaration. |
-| `y1` | `int *` | Parameter of the source C declaration. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `x0` | `@int` | — |
+| `y0` | `@int` | — |
+| `x1` | `@int` | — |
+| `y1` | `@int` | — |
 
 ```c
 STBTT_DEF void stbtt_GetFontBoundingBox ( const stbtt_fontinfo * info , int * x0 , int * y0 , int * x1 , int * y1 )
@@ -6640,10 +6638,10 @@ Returns 1 on success (table present), 0 on failure.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbtt_GetFontBoundingBox`](../text.lm2#L2450):**
 
 ```lm2
-text\font\stb\stbtt_GetFontBoundingBox(info := input_info; x0 := input_x0; y0 := input_y0; x1 := input_x1; y1 := input_y1)
+text\font\stb\stbtt_GetFontBoundingBox(input_info input_x0 input_y0 input_x1 input_y1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6656,12 +6654,12 @@ Source: [stb_truetype.h:791](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `vertTypoAscender` | `int *` | Parameter of the source C declaration. |
-| `vertTypoDescender` | `int *` | Parameter of the source C declaration. |
-| `vertTypoLineGap` | `int *` | Parameter of the source C declaration. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `vertTypoAscender` | `@int` | — |
+| `vertTypoDescender` | `@int` | — |
+| `vertTypoLineGap` | `@int` | — |
 
 ```c
 STBTT_DEF void stbtt_GetFontHMetrics ( const stbtt_fontinfo * info , int * vertTypoAscender , int * vertTypoDescender , int * vertTypoLineGap )
@@ -6671,10 +6669,10 @@ ascent is the coordinate above the baseline the font extends; descent is the coo
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbtt_GetFontHMetrics`](../text.lm2#L2431):**
 
 ```lm2
-text\font\stb\stbtt_GetFontHMetrics(info := input_info; vertTypoAscender := input_vertTypoAscender; vertTypoDescender := input_vertTypoDescender; vertTypoLineGap := input_vertTypoLineGap)
+text\font\stb\stbtt_GetFontHMetrics(input_info input_vertTypoAscender input_vertTypoDescender input_vertTypoLineGap)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6687,11 +6685,11 @@ Source: [stb_truetype.h:780](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `output_buffer` | `char *` | Parameter of the source C declaration. |
-| `output_buffer_len` | `size_t` | Parameter of the source C declaration. |
+| `font` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `output_buffer` | `@char` | — |
+| `output_buffer_len` | `size_t` | — |
 
 ```c
 STBTT_DEF int stbtt_GetFontNameDefault ( const stbtt_fontinfo * font , char * output_buffer , size_t output_buffer_len )
@@ -6705,10 +6703,10 @@ http://www.microsoft.com/typography/otspec/name.htm
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbtt_GetFontNameDefault`](../text.lm2#L2344):**
 
 ```lm2
-text\font\stb\stbtt_GetFontNameDefault(font := input_font; output_buffer := input_output_buffer; output_buffer_len := input_output_buffer_len)
+text\font\stb\stbtt_GetFontNameDefault(input_font input_output_buffer input_output_buffer_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6721,14 +6719,14 @@ Source: [stb_truetype.h:1054](https://github.com/nothings/stb/blob/6b5799bae8a1f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `length` | `int *` | Parameter of the source C declaration. |
-| `platformID` | `int` | Parameter of the source C declaration. |
-| `encodingID` | `int` | Parameter of the source C declaration. |
-| `languageID` | `int` | Parameter of the source C declaration. |
-| `nameID` | `int` | Parameter of the source C declaration. |
+| `font` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `length` | `@int` | — |
+| `platformID` | `int` | — |
+| `encodingID` | `int` | — |
+| `languageID` | `int` | — |
+| `nameID` | `int` | — |
 
 ```c
 STBTT_DEF const char * stbtt_GetFontNameString ( const stbtt_fontinfo * font , int * length , int platformID , int encodingID , int languageID , int nameID )
@@ -6738,10 +6736,10 @@ returns 1/0 whether the first string interpreted as utf8 is identical to the sec
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`stbtt_GetFontNameString`](../text.lm2#L2366):**
 
 ```lm2
-text\font\stb\stbtt_GetFontNameString(font := input_font; length := input_length; platformID := input_platformID; encodingID := input_encodingID; languageID := input_languageID; nameID := input_nameID)
+text\font\stb\stbtt_GetFontNameString(input_font input_length input_platformID input_encodingID input_languageID input_nameID)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6754,10 +6752,10 @@ Source: [stb_truetype.h:1050](https://github.com/nothings/stb/blob/6b5799bae8a1f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const unsigned char *` | Parameter of the source C declaration. |
-| `index` | `int` | Parameter of the source C declaration. |
+| `data` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `index` | `int` | — |
 
 ```c
 STBTT_DEF int stbtt_GetFontOffsetForIndex ( const unsigned char * data , int index )
@@ -6767,10 +6765,10 @@ This function will determine the number of fonts in a font file. TrueType collec
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbtt_GetFontOffsetForIndex`](../text.lm2#L2510):**
 
 ```lm2
-text\font\stb\stbtt_GetFontOffsetForIndex(data := input_data; index := input_index)
+text\font\stb\stbtt_GetFontOffsetForIndex(input_data input_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6783,11 +6781,11 @@ Source: [stb_truetype.h:702](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `position` | `int *` | Parameter of the source C declaration. |
-| `thickness` | `int *` | Parameter of the source C declaration. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `position` | `@int` | — |
+| `thickness` | `@int` | — |
 
 ```c
 STBTT_DEF int stbtt_GetFontUnderlineMetrics ( const stbtt_fontinfo * info , int * position , int * thickness )
@@ -6797,10 +6795,10 @@ the bounding box around all possible characters
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbtt_GetFontUnderlineMetrics`](../text.lm2#L2381):**
 
 ```lm2
-text\font\stb\stbtt_GetFontUnderlineMetrics(info := input_info; position := input_position; thickness := input_thickness)
+text\font\stb\stbtt_GetFontUnderlineMetrics(input_info input_position input_thickness)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6813,12 +6811,12 @@ Source: [stb_truetype.h:797](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `ascent` | `int *` | Parameter of the source C declaration. |
-| `descent` | `int *` | Parameter of the source C declaration. |
-| `lineGap` | `int *` | Parameter of the source C declaration. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `ascent` | `@int` | — |
+| `descent` | `@int` | — |
+| `lineGap` | `@int` | — |
 
 ```c
 STBTT_DEF void stbtt_GetFontVMetrics ( const stbtt_fontinfo * info , int * ascent , int * descent , int * lineGap )
@@ -6828,10 +6826,10 @@ computes a scale factor to produce a font whose EM size is mapped to 'pixels' ta
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbtt_GetFontVMetrics`](../text.lm2#L2398):**
 
 ```lm2
-text\font\stb\stbtt_GetFontVMetrics(info := input_info; ascent := input_ascent; descent := input_descent; lineGap := input_lineGap)
+text\font\stb\stbtt_GetFontVMetrics(input_info input_ascent input_descent input_lineGap)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6844,12 +6842,12 @@ Source: [stb_truetype.h:775](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `typoAscent` | `int *` | Parameter of the source C declaration. |
-| `typoDescent` | `int *` | Parameter of the source C declaration. |
-| `typoLineGap` | `int *` | Parameter of the source C declaration. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `typoAscent` | `@int` | — |
+| `typoDescent` | `@int` | — |
+| `typoLineGap` | `@int` | — |
 
 ```c
 STBTT_DEF int stbtt_GetFontVMetricsOS2 ( const stbtt_fontinfo * info , int * typoAscent , int * typoDescent , int * typoLineGap )
@@ -6857,10 +6855,10 @@ STBTT_DEF int stbtt_GetFontVMetricsOS2 ( const stbtt_fontinfo * info , int * typ
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbtt_GetFontVMetricsOS2`](../text.lm2#L2413):**
 
 ```lm2
-text\font\stb\stbtt_GetFontVMetricsOS2(info := input_info; typoAscent := input_typoAscent; typoDescent := input_typoDescent; typoLineGap := input_typoLineGap)
+text\font\stb\stbtt_GetFontVMetricsOS2(input_info input_typoAscent input_typoDescent input_typoLineGap)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6875,16 +6873,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `scale_x` | `float` | Parameter of the source C declaration. |
-| `scale_y` | `float` | Parameter of the source C declaration. |
-| `glyph` | `int` | Parameter of the source C declaration. |
-| `width` | `int *` | Parameter of the source C declaration. |
-| `height` | `int *` | Parameter of the source C declaration. |
-| `xoff` | `int *` | Parameter of the source C declaration. |
-| `yoff` | `int *` | Parameter of the source C declaration. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `scale_x` | `float` | — |
+| `scale_y` | `float` | — |
+| `glyph` | `int` | — |
+| `width` | `@int` | — |
+| `height` | `@int` | — |
+| `xoff` | `@int` | — |
+| `yoff` | `@int` | — |
 
 ```c
 STBTT_DEF unsigned char * stbtt_GetGlyphBitmap ( const stbtt_fontinfo * info , float scale_x , float scale_y , int glyph , int * width , int * height , int * xoff , int * yoff )
@@ -6897,10 +6895,10 @@ on glyph indices instead of Unicode codepoints (for efficiency)
 
 **Native result:** `unsigned char *`.
 
-**Call shape:**
+**Call shape [`stbtt_GetGlyphBitmap`](../text.lm2#L1935):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphBitmap(info := input_info; scale_x := input_scale_x; scale_y := input_scale_y; glyph := input_glyph; width := input_width; height := input_height; xoff := input_xoff; yoff := input_yoff)
+text\font\stb\stbtt_GetGlyphBitmap(input_info input_scale_x input_scale_y input_glyph input_width input_height input_xoff input_yoff)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6913,16 +6911,16 @@ Source: [stb_truetype.h:926](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `glyph` | `int` | Parameter of the source C declaration. |
-| `scale_x` | `float` | Parameter of the source C declaration. |
-| `scale_y` | `float` | Parameter of the source C declaration. |
-| `ix0` | `int *` | Parameter of the source C declaration. |
-| `iy0` | `int *` | Parameter of the source C declaration. |
-| `ix1` | `int *` | Parameter of the source C declaration. |
-| `iy1` | `int *` | Parameter of the source C declaration. |
+| `font` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `glyph` | `int` | — |
+| `scale_x` | `float` | — |
+| `scale_y` | `float` | — |
+| `ix0` | `@int` | — |
+| `iy0` | `@int` | — |
+| `ix1` | `@int` | — |
+| `iy1` | `@int` | — |
 
 ```c
 STBTT_DEF void stbtt_GetGlyphBitmapBox ( const stbtt_fontinfo * font , int glyph , float scale_x , float scale_y , int * ix0 , int * iy0 , int * ix1 , int * iy1 )
@@ -6930,10 +6928,10 @@ STBTT_DEF void stbtt_GetGlyphBitmapBox ( const stbtt_fontinfo * font , int glyph
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbtt_GetGlyphBitmapBox`](../text.lm2#L2103):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphBitmapBox(font := input_font; glyph := input_glyph; scale_x := input_scale_x; scale_y := input_scale_y; ix0 := input_ix0; iy0 := input_iy0; ix1 := input_ix1; iy1 := input_iy1)
+text\font\stb\stbtt_GetGlyphBitmapBox(input_font input_glyph input_scale_x input_scale_y input_ix0 input_iy0 input_ix1 input_iy1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6948,18 +6946,18 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `glyph` | `int` | Parameter of the source C declaration. |
-| `scale_x` | `float` | Parameter of the source C declaration. |
-| `scale_y` | `float` | Parameter of the source C declaration. |
-| `shift_x` | `float` | Parameter of the source C declaration. |
-| `shift_y` | `float` | Parameter of the source C declaration. |
-| `ix0` | `int *` | Parameter of the source C declaration. |
-| `iy0` | `int *` | Parameter of the source C declaration. |
-| `ix1` | `int *` | Parameter of the source C declaration. |
-| `iy1` | `int *` | Parameter of the source C declaration. |
+| `font` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `glyph` | `int` | — |
+| `scale_x` | `float` | — |
+| `scale_y` | `float` | — |
+| `shift_x` | `float` | — |
+| `shift_y` | `float` | — |
+| `ix0` | `@int` | — |
+| `iy0` | `@int` | — |
+| `ix1` | `@int` | — |
+| `iy1` | `@int` | — |
 
 ```c
 STBTT_DEF void stbtt_GetGlyphBitmapBoxSubpixel ( const stbtt_fontinfo * font , int glyph , float scale_x , float scale_y , float shift_x , float shift_y , int * ix0 , int * iy0 , int * ix1 , int * iy1 )
@@ -6967,10 +6965,10 @@ STBTT_DEF void stbtt_GetGlyphBitmapBoxSubpixel ( const stbtt_fontinfo * font , i
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbtt_GetGlyphBitmapBoxSubpixel`](../text.lm2#L2159):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphBitmapBoxSubpixel(font := input_font; glyph := input_glyph; scale_x := input_scale_x; scale_y := input_scale_y; shift_x := input_shift_x; shift_y := input_shift_y; ix0 := input_ix0; iy0 := input_iy0; ix1 := input_ix1; iy1 := input_iy1)
+text\font\stb\stbtt_GetGlyphBitmapBoxSubpixel(input_font input_glyph input_scale_x input_scale_y input_shift_x input_shift_y input_ix0 input_iy0 input_ix1 input_iy1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6985,18 +6983,18 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `scale_x` | `float` | Parameter of the source C declaration. |
-| `scale_y` | `float` | Parameter of the source C declaration. |
-| `shift_x` | `float` | Parameter of the source C declaration. |
-| `shift_y` | `float` | Parameter of the source C declaration. |
-| `glyph` | `int` | Parameter of the source C declaration. |
-| `width` | `int *` | Parameter of the source C declaration. |
-| `height` | `int *` | Parameter of the source C declaration. |
-| `xoff` | `int *` | Parameter of the source C declaration. |
-| `yoff` | `int *` | Parameter of the source C declaration. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `scale_x` | `float` | — |
+| `scale_y` | `float` | — |
+| `shift_x` | `float` | — |
+| `shift_y` | `float` | — |
+| `glyph` | `int` | — |
+| `width` | `@int` | — |
+| `height` | `@int` | — |
+| `xoff` | `@int` | — |
+| `yoff` | `@int` | — |
 
 ```c
 STBTT_DEF unsigned char * stbtt_GetGlyphBitmapSubpixel ( const stbtt_fontinfo * info , float scale_x , float scale_y , float shift_x , float shift_y , int glyph , int * width , int * height , int * xoff , int * yoff )
@@ -7004,10 +7002,10 @@ STBTT_DEF unsigned char * stbtt_GetGlyphBitmapSubpixel ( const stbtt_fontinfo * 
 
 **Native result:** `unsigned char *`.
 
-**Call shape:**
+**Call shape [`stbtt_GetGlyphBitmapSubpixel`](../text.lm2#L1886):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphBitmapSubpixel(info := input_info; scale_x := input_scale_x; scale_y := input_scale_y; shift_x := input_shift_x; shift_y := input_shift_y; glyph := input_glyph; width := input_width; height := input_height; xoff := input_xoff; yoff := input_yoff)
+text\font\stb\stbtt_GetGlyphBitmapSubpixel(input_info input_scale_x input_scale_y input_shift_x input_shift_y input_glyph input_width input_height input_xoff input_yoff)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7022,14 +7020,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `glyph_index` | `int` | Parameter of the source C declaration. |
-| `x0` | `int *` | Parameter of the source C declaration. |
-| `y0` | `int *` | Parameter of the source C declaration. |
-| `x1` | `int *` | Parameter of the source C declaration. |
-| `y1` | `int *` | Parameter of the source C declaration. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `glyph_index` | `int` | — |
+| `x0` | `@int` | — |
+| `y0` | `@int` | — |
+| `x1` | `@int` | — |
+| `y1` | `@int` | — |
 
 ```c
 STBTT_DEF int stbtt_GetGlyphBox ( const stbtt_fontinfo * info , int glyph_index , int * x0 , int * y0 , int * x1 , int * y1 )
@@ -7037,10 +7035,10 @@ STBTT_DEF int stbtt_GetGlyphBox ( const stbtt_fontinfo * info , int glyph_index 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbtt_GetGlyphBox`](../text.lm2#L2229):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphBox(info := input_info; glyph_index := input_glyph_index; x0 := input_x0; y0 := input_y0; x1 := input_x1; y1 := input_y1)
+text\font\stb\stbtt_GetGlyphBox(input_info input_glyph_index input_x0 input_y0 input_x1 input_y1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7055,12 +7053,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `glyph_index` | `int` | Parameter of the source C declaration. |
-| `advanceWidth` | `int *` | Parameter of the source C declaration. |
-| `leftSideBearing` | `int *` | Parameter of the source C declaration. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `glyph_index` | `int` | — |
+| `advanceWidth` | `@int` | — |
+| `leftSideBearing` | `@int` | — |
 
 ```c
 STBTT_DEF void stbtt_GetGlyphHMetrics ( const stbtt_fontinfo * info , int glyph_index , int * advanceWidth , int * leftSideBearing )
@@ -7070,10 +7068,10 @@ Gets the bounding box of the visible part of the glyph, in unscaled coordinates
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbtt_GetGlyphHMetrics`](../text.lm2#L2274):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphHMetrics(info := input_info; glyph_index := input_glyph_index; advanceWidth := input_advanceWidth; leftSideBearing := input_leftSideBearing)
+text\font\stb\stbtt_GetGlyphHMetrics(input_info input_glyph_index input_advanceWidth input_leftSideBearing)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7086,11 +7084,11 @@ Source: [stb_truetype.h:813](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `glyph1` | `int` | Parameter of the source C declaration. |
-| `glyph2` | `int` | Parameter of the source C declaration. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `glyph1` | `int` | — |
+| `glyph2` | `int` | — |
 
 ```c
 STBTT_DEF int stbtt_GetGlyphKernAdvance ( const stbtt_fontinfo * info , int glyph1 , int glyph2 )
@@ -7098,10 +7096,10 @@ STBTT_DEF int stbtt_GetGlyphKernAdvance ( const stbtt_fontinfo * info , int glyp
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbtt_GetGlyphKernAdvance`](../text.lm2#L2189):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphKernAdvance(info := input_info; glyph1 := input_glyph1; glyph2 := input_glyph2)
+text\font\stb\stbtt_GetGlyphKernAdvance(input_info input_glyph1 input_glyph2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7116,18 +7114,18 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `scale` | `float` | Parameter of the source C declaration. |
-| `glyph` | `int` | Parameter of the source C declaration. |
-| `padding` | `int` | Parameter of the source C declaration. |
-| `onedge_value` | `unsigned char` | Parameter of the source C declaration. |
-| `pixel_dist_scale` | `float` | Parameter of the source C declaration. |
-| `width` | `int *` | Parameter of the source C declaration. |
-| `height` | `int *` | Parameter of the source C declaration. |
-| `xoff` | `int *` | Parameter of the source C declaration. |
-| `yoff` | `int *` | Parameter of the source C declaration. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `scale` | `float` | — |
+| `glyph` | `int` | — |
+| `padding` | `int` | — |
+| `onedge_value` | `c.lmx_base_stb_unsigned_char_60a4c884d4` | — |
+| `pixel_dist_scale` | `float` | — |
+| `width` | `@int` | — |
+| `height` | `@int` | — |
+| `xoff` | `@int` | — |
+| `yoff` | `@int` | — |
 
 ```c
 STBTT_DEF unsigned char * stbtt_GetGlyphSDF ( const stbtt_fontinfo * info , float scale , int glyph , int padding , unsigned char onedge_value , float pixel_dist_scale , int * width , int * height , int * xoff , int * yoff )
@@ -7137,10 +7135,10 @@ frees the SDF bitmap allocated below
 
 **Native result:** `unsigned char *`.
 
-**Call shape:**
+**Call shape [`stbtt_GetGlyphSDF`](../text.lm2#L1991):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphSDF(info := input_info; scale := input_scale; glyph := input_glyph; padding := input_padding; onedge_value := input_onedge_value; pixel_dist_scale := input_pixel_dist_scale; width := input_width; height := input_height; xoff := input_xoff; yoff := input_yoff)
+text\font\stb\stbtt_GetGlyphSDF(input_info input_scale input_glyph input_padding input_onedge_value input_pixel_dist_scale input_width input_height input_xoff input_yoff)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7153,11 +7151,11 @@ Source: [stb_truetype.h:963](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `gl` | `int` | Parameter of the source C declaration. |
-| `svg` | `const char * *` | Parameter of the source C declaration. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `gl` | `int` | — |
+| `svg` | `c.lmx_base_stb_readonly_char_602e42481f` | — |
 
 ```c
 STBTT_DEF int stbtt_GetGlyphSVG ( const stbtt_fontinfo * info , int gl , const char * * svg )
@@ -7165,10 +7163,10 @@ STBTT_DEF int stbtt_GetGlyphSVG ( const stbtt_fontinfo * info , int gl , const c
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbtt_GetGlyphSVG`](../text.lm2#L2044):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphSVG(info := input_info; gl := input_gl; svg := input_svg)
+text\font\stb\stbtt_GetGlyphSVG(input_info input_gl input_svg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7183,11 +7181,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `glyph_index` | `int` | Parameter of the source C declaration. |
-| `vertices` | `stbtt_vertex * *` | Parameter of the source C declaration. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `glyph_index` | `int` | — |
+| `vertices` | `@@c.stbtt_vertex` | — |
 
 ```c
 STBTT_DEF int stbtt_GetGlyphShape ( const stbtt_fontinfo * info , int glyph_index , stbtt_vertex * * vertices )
@@ -7195,10 +7193,10 @@ STBTT_DEF int stbtt_GetGlyphShape ( const stbtt_fontinfo * info , int glyph_inde
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbtt_GetGlyphShape`](../text.lm2#L2288):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphShape(info := input_info; glyph_index := input_glyph_index; vertices := input_vertices)
+text\font\stb\stbtt_GetGlyphShape(input_info input_glyph_index input_vertices)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7213,12 +7211,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `glyph_index` | `int` | Parameter of the source C declaration. |
-| `advanceHeight` | `int *` | Parameter of the source C declaration. |
-| `topSideBearing` | `int *` | Parameter of the source C declaration. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `glyph_index` | `int` | — |
+| `advanceHeight` | `@int` | — |
+| `topSideBearing` | `@int` | — |
 
 ```c
 STBTT_DEF void stbtt_GetGlyphVMetrics ( const stbtt_fontinfo * info , int glyph_index , int * advanceHeight , int * topSideBearing )
@@ -7226,10 +7224,10 @@ STBTT_DEF void stbtt_GetGlyphVMetrics ( const stbtt_fontinfo * info , int glyph_
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbtt_GetGlyphVMetrics`](../text.lm2#L2259):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphVMetrics(info := input_info; glyph_index := input_glyph_index; advanceHeight := input_advanceHeight; topSideBearing := input_topSideBearing)
+text\font\stb\stbtt_GetGlyphVMetrics(input_info input_glyph_index input_advanceHeight input_topSideBearing)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7244,11 +7242,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `table` | `stbtt_kerningentry *` | Parameter of the source C declaration. |
-| `table_length` | `int` | Parameter of the source C declaration. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `table` | `@c.stbtt_kerningentry` | — |
+| `table_length` | `int` | — |
 
 ```c
 STBTT_DEF int stbtt_GetKerningTable ( const stbtt_fontinfo * info , stbtt_kerningentry * table , int table_length )
@@ -7256,10 +7254,10 @@ STBTT_DEF int stbtt_GetKerningTable ( const stbtt_fontinfo * info , stbtt_kernin
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbtt_GetKerningTable`](../text.lm2#L2316):**
 
 ```lm2
-text\font\stb\stbtt_GetKerningTable(info := input_info; table := input_table; table_length := input_table_length)
+text\font\stb\stbtt_GetKerningTable(input_info input_table input_table_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7274,9 +7272,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
 
 ```c
 STBTT_DEF int stbtt_GetKerningTableLength ( const stbtt_fontinfo * info )
@@ -7284,10 +7282,10 @@ STBTT_DEF int stbtt_GetKerningTableLength ( const stbtt_fontinfo * info )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbtt_GetKerningTableLength`](../text.lm2#L1573):**
 
 ```lm2
-text\font\stb\stbtt_GetKerningTableLength(info := input_info)
+text\font\stb\stbtt_GetKerningTableLength(input_info)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7302,9 +7300,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const unsigned char *` | Parameter of the source C declaration. |
+| `data` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
 
 ```c
 STBTT_DEF int stbtt_GetNumberOfFonts ( const unsigned char * data )
@@ -7316,10 +7314,10 @@ FONT LOADING
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbtt_GetNumberOfFonts`](../text.lm2#L1584):**
 
 ```lm2
-text\font\stb\stbtt_GetNumberOfFonts(data := input_data)
+text\font\stb\stbtt_GetNumberOfFonts(input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7332,16 +7330,16 @@ Source: [stb_truetype.h:695](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `chardata` | `const stbtt_packedchar *` | Parameter of the source C declaration. |
-| `pw` | `int` | Parameter of the source C declaration. |
-| `ph` | `int` | Parameter of the source C declaration. |
-| `char_index` | `int` | Parameter of the source C declaration. |
-| `xpos` | `float *` | Parameter of the source C declaration. |
-| `ypos` | `float *` | Parameter of the source C declaration. |
-| `q` | `stbtt_aligned_quad *` | Parameter of the source C declaration. |
-| `align_to_integer` | `int` | Parameter of the source C declaration. |
+| `chardata` | `c.lmx_base_stb_readonly_stbtt_packedchar_f885680d42` | — |
+| `pw` | `int` | — |
+| `ph` | `int` | same data as above |
+| `char_index` | `int` | character to display |
+| `xpos` | `@float` | — |
+| `ypos` | `@float` | pointers to current position in screen pixel space |
+| `q` | `@c.stbtt_aligned_quad` | output: quad to draw |
+| `align_to_integer` | `int` | — |
 
 ```c
 STBTT_DEF void stbtt_GetPackedQuad ( const stbtt_packedchar * chardata , int pw , int ph , int char_index , float * xpos , float * ypos , stbtt_aligned_quad * q , int align_to_integer )
@@ -7351,15 +7349,15 @@ If skip != 0, this tells stb_truetype to skip any codepoints for which there is 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbtt_GetPackedQuad`](../text.lm2#L2476):**
 
 ```lm2
-text\font\stb\stbtt_GetPackedQuad(chardata := input_chardata; pw := input_pw; ph := input_ph; char_index := input_char_index; xpos := input_xpos; ypos := input_ypos; q := input_q; align_to_integer := input_align_to_integer)
+text\font\stb\stbtt_GetPackedQuad(input_chardata input_pw input_ph input_char_index input_xpos input_ypos input_q input_align_to_integer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [stb_truetype.h:656](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L656) · [stb_truetype.h:661](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L661)
+Source: [stb_truetype.h:656](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L656) · [stb_truetype.h:661](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L661) · [stb_truetype.h:662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L662) · [stb_truetype.h:661](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L661) · [stb_truetype.h:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L664) · [stb_truetype.h:663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L663)
 
 
 <a id="method-capi_e8233bff2977512d"></a>
@@ -7367,14 +7365,14 @@ Source: [stb_truetype.h:656](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fontdata` | `const unsigned char *` | Parameter of the source C declaration. |
-| `index` | `int` | Parameter of the source C declaration. |
-| `size` | `float` | Parameter of the source C declaration. |
-| `ascent` | `float *` | Parameter of the source C declaration. |
-| `descent` | `float *` | Parameter of the source C declaration. |
-| `lineGap` | `float *` | Parameter of the source C declaration. |
+| `fontdata` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `index` | `int` | — |
+| `size` | `float` | — |
+| `ascent` | `@float` | — |
+| `descent` | `@float` | — |
+| `lineGap` | `@float` | — |
 
 ```c
 STBTT_DEF void stbtt_GetScaledFontVMetrics ( const unsigned char * fontdata , int index , float size , float * ascent , float * descent , float * lineGap )
@@ -7382,10 +7380,10 @@ STBTT_DEF void stbtt_GetScaledFontVMetrics ( const unsigned char * fontdata , in
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbtt_GetScaledFontVMetrics`](../text.lm2#L2555):**
 
 ```lm2
-text\font\stb\stbtt_GetScaledFontVMetrics(fontdata := input_fontdata; index := input_index; size := input_size; ascent := input_ascent; descent := input_descent; lineGap := input_lineGap)
+text\font\stb\stbtt_GetScaledFontVMetrics(input_fontdata input_index input_size input_ascent input_descent input_lineGap)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7400,11 +7398,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `data` | `const unsigned char *` | Parameter of the source C declaration. |
-| `offset` | `int` | Parameter of the source C declaration. |
+| `info` | `@c.stbtt_fontinfo` | — |
+| `data` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `offset` | `int` | — |
 
 ```c
 STBTT_DEF int stbtt_InitFont ( stbtt_fontinfo * info , const unsigned char * data , int offset )
@@ -7412,10 +7410,10 @@ STBTT_DEF int stbtt_InitFont ( stbtt_fontinfo * info , const unsigned char * dat
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbtt_InitFont`](../text.lm2#L2619):**
 
 ```lm2
-text\font\stb\stbtt_InitFont(info := input_info; data := input_data; offset := input_offset)
+text\font\stb\stbtt_InitFont(input_info input_data input_offset)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7430,10 +7428,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `glyph_index` | `int` | Parameter of the source C declaration. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `glyph_index` | `int` | — |
 
 ```c
 STBTT_DEF int stbtt_IsGlyphEmpty ( const stbtt_fontinfo * info , int glyph_index )
@@ -7441,10 +7439,10 @@ STBTT_DEF int stbtt_IsGlyphEmpty ( const stbtt_fontinfo * info , int glyph_index
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbtt_IsGlyphEmpty`](../text.lm2#L2015):**
 
 ```lm2
-text\font\stb\stbtt_IsGlyphEmpty(info := input_info; glyph_index := input_glyph_index)
+text\font\stb\stbtt_IsGlyphEmpty(input_info input_glyph_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7459,16 +7457,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `output` | `unsigned char *` | Parameter of the source C declaration. |
-| `out_w` | `int` | Parameter of the source C declaration. |
-| `out_h` | `int` | Parameter of the source C declaration. |
-| `out_stride` | `int` | Parameter of the source C declaration. |
-| `scale_x` | `float` | Parameter of the source C declaration. |
-| `scale_y` | `float` | Parameter of the source C declaration. |
-| `codepoint` | `int` | Parameter of the source C declaration. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `output` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `out_w` | `int` | — |
+| `out_h` | `int` | — |
+| `out_stride` | `int` | — |
+| `scale_x` | `float` | — |
+| `scale_y` | `float` | — |
+| `codepoint` | `int` | — |
 
 ```c
 STBTT_DEF void stbtt_MakeCodepointBitmap ( const stbtt_fontinfo * info , unsigned char * output , int out_w , int out_h , int out_stride , float scale_x , float scale_y , int codepoint )
@@ -7478,10 +7476,10 @@ the same as stbtt_GetCodepointBitmap, but you can specify a subpixel shift for t
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbtt_MakeCodepointBitmap`](../text.lm2#L1703):**
 
 ```lm2
-text\font\stb\stbtt_MakeCodepointBitmap(info := input_info; output := input_output; out_w := input_out_w; out_h := input_out_h; out_stride := input_out_stride; scale_x := input_scale_x; scale_y := input_scale_y; codepoint := input_codepoint)
+text\font\stb\stbtt_MakeCodepointBitmap(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_codepoint)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7494,18 +7492,18 @@ Source: [stb_truetype.h:901](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `output` | `unsigned char *` | Parameter of the source C declaration. |
-| `out_w` | `int` | Parameter of the source C declaration. |
-| `out_h` | `int` | Parameter of the source C declaration. |
-| `out_stride` | `int` | Parameter of the source C declaration. |
-| `scale_x` | `float` | Parameter of the source C declaration. |
-| `scale_y` | `float` | Parameter of the source C declaration. |
-| `shift_x` | `float` | Parameter of the source C declaration. |
-| `shift_y` | `float` | Parameter of the source C declaration. |
-| `codepoint` | `int` | Parameter of the source C declaration. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `output` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `out_w` | `int` | — |
+| `out_h` | `int` | — |
+| `out_stride` | `int` | — |
+| `scale_x` | `float` | — |
+| `scale_y` | `float` | — |
+| `shift_x` | `float` | — |
+| `shift_y` | `float` | — |
+| `codepoint` | `int` | — |
 
 ```c
 STBTT_DEF void stbtt_MakeCodepointBitmapSubpixel ( const stbtt_fontinfo * info , unsigned char * output , int out_w , int out_h , int out_stride , float scale_x , float scale_y , float shift_x , float shift_y , int codepoint )
@@ -7515,10 +7513,10 @@ the same as stbtt_GetCodepointBitmap, but you pass in storage for the bitmap in 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbtt_MakeCodepointBitmapSubpixel`](../text.lm2#L1653):**
 
 ```lm2
-text\font\stb\stbtt_MakeCodepointBitmapSubpixel(info := input_info; output := input_output; out_w := input_out_w; out_h := input_out_h; out_stride := input_out_stride; scale_x := input_scale_x; scale_y := input_scale_y; shift_x := input_shift_x; shift_y := input_shift_y; codepoint := input_codepoint)
+text\font\stb\stbtt_MakeCodepointBitmapSubpixel(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_shift_x input_shift_y input_codepoint)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7531,22 +7529,22 @@ Source: [stb_truetype.h:905](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `output` | `unsigned char *` | Parameter of the source C declaration. |
-| `out_w` | `int` | Parameter of the source C declaration. |
-| `out_h` | `int` | Parameter of the source C declaration. |
-| `out_stride` | `int` | Parameter of the source C declaration. |
-| `scale_x` | `float` | Parameter of the source C declaration. |
-| `scale_y` | `float` | Parameter of the source C declaration. |
-| `shift_x` | `float` | Parameter of the source C declaration. |
-| `shift_y` | `float` | Parameter of the source C declaration. |
-| `oversample_x` | `int` | Parameter of the source C declaration. |
-| `oversample_y` | `int` | Parameter of the source C declaration. |
-| `sub_x` | `float *` | Parameter of the source C declaration. |
-| `sub_y` | `float *` | Parameter of the source C declaration. |
-| `codepoint` | `int` | Parameter of the source C declaration. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `output` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `out_w` | `int` | — |
+| `out_h` | `int` | — |
+| `out_stride` | `int` | — |
+| `scale_x` | `float` | — |
+| `scale_y` | `float` | — |
+| `shift_x` | `float` | — |
+| `shift_y` | `float` | — |
+| `oversample_x` | `int` | — |
+| `oversample_y` | `int` | — |
+| `sub_x` | `@float` | — |
+| `sub_y` | `@float` | — |
+| `codepoint` | `int` | — |
 
 ```c
 STBTT_DEF void stbtt_MakeCodepointBitmapSubpixelPrefilter ( const stbtt_fontinfo * info , unsigned char * output , int out_w , int out_h , int out_stride , float scale_x , float scale_y , float shift_x , float shift_y , int oversample_x , int oversample_y , float * sub_x , float * sub_y , int codepoint )
@@ -7556,10 +7554,10 @@ same as stbtt_MakeCodepointBitmap, but you can specify a subpixel shift for the 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbtt_MakeCodepointBitmapSubpixelPrefilter`](../text.lm2#L1795):**
 
 ```lm2
-text\font\stb\stbtt_MakeCodepointBitmapSubpixelPrefilter(info := input_info; output := input_output; out_w := input_out_w; out_h := input_out_h; out_stride := input_out_stride; scale_x := input_scale_x; scale_y := input_scale_y; shift_x := input_shift_x; shift_y := input_shift_y; oversample_x := input_oversample_x; oversample_y := input_oversample_y; sub_x := input_sub_x; sub_y := input_sub_y; codepoint := input_codepoint)
+text\font\stb\stbtt_MakeCodepointBitmapSubpixelPrefilter(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_shift_x input_shift_y input_oversample_x input_oversample_y input_sub_x input_sub_y input_codepoint)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7572,16 +7570,16 @@ Source: [stb_truetype.h:911](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `output` | `unsigned char *` | Parameter of the source C declaration. |
-| `out_w` | `int` | Parameter of the source C declaration. |
-| `out_h` | `int` | Parameter of the source C declaration. |
-| `out_stride` | `int` | Parameter of the source C declaration. |
-| `scale_x` | `float` | Parameter of the source C declaration. |
-| `scale_y` | `float` | Parameter of the source C declaration. |
-| `glyph` | `int` | Parameter of the source C declaration. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `output` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `out_w` | `int` | — |
+| `out_h` | `int` | — |
+| `out_stride` | `int` | — |
+| `scale_x` | `float` | — |
+| `scale_y` | `float` | — |
+| `glyph` | `int` | — |
 
 ```c
 STBTT_DEF void stbtt_MakeGlyphBitmap ( const stbtt_fontinfo * info , unsigned char * output , int out_w , int out_h , int out_stride , float scale_x , float scale_y , int glyph )
@@ -7589,10 +7587,10 @@ STBTT_DEF void stbtt_MakeGlyphBitmap ( const stbtt_fontinfo * info , unsigned ch
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbtt_MakeGlyphBitmap`](../text.lm2#L1725):**
 
 ```lm2
-text\font\stb\stbtt_MakeGlyphBitmap(info := input_info; output := input_output; out_w := input_out_w; out_h := input_out_h; out_stride := input_out_stride; scale_x := input_scale_x; scale_y := input_scale_y; glyph := input_glyph)
+text\font\stb\stbtt_MakeGlyphBitmap(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_glyph)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7607,18 +7605,18 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `output` | `unsigned char *` | Parameter of the source C declaration. |
-| `out_w` | `int` | Parameter of the source C declaration. |
-| `out_h` | `int` | Parameter of the source C declaration. |
-| `out_stride` | `int` | Parameter of the source C declaration. |
-| `scale_x` | `float` | Parameter of the source C declaration. |
-| `scale_y` | `float` | Parameter of the source C declaration. |
-| `shift_x` | `float` | Parameter of the source C declaration. |
-| `shift_y` | `float` | Parameter of the source C declaration. |
-| `glyph` | `int` | Parameter of the source C declaration. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `output` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `out_w` | `int` | — |
+| `out_h` | `int` | — |
+| `out_stride` | `int` | — |
+| `scale_x` | `float` | — |
+| `scale_y` | `float` | — |
+| `shift_x` | `float` | — |
+| `shift_y` | `float` | — |
+| `glyph` | `int` | — |
 
 ```c
 STBTT_DEF void stbtt_MakeGlyphBitmapSubpixel ( const stbtt_fontinfo * info , unsigned char * output , int out_w , int out_h , int out_stride , float scale_x , float scale_y , float shift_x , float shift_y , int glyph )
@@ -7626,10 +7624,10 @@ STBTT_DEF void stbtt_MakeGlyphBitmapSubpixel ( const stbtt_fontinfo * info , uns
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbtt_MakeGlyphBitmapSubpixel`](../text.lm2#L1679):**
 
 ```lm2
-text\font\stb\stbtt_MakeGlyphBitmapSubpixel(info := input_info; output := input_output; out_w := input_out_w; out_h := input_out_h; out_stride := input_out_stride; scale_x := input_scale_x; scale_y := input_scale_y; shift_x := input_shift_x; shift_y := input_shift_y; glyph := input_glyph)
+text\font\stb\stbtt_MakeGlyphBitmapSubpixel(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_shift_x input_shift_y input_glyph)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7644,22 +7642,22 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `output` | `unsigned char *` | Parameter of the source C declaration. |
-| `out_w` | `int` | Parameter of the source C declaration. |
-| `out_h` | `int` | Parameter of the source C declaration. |
-| `out_stride` | `int` | Parameter of the source C declaration. |
-| `scale_x` | `float` | Parameter of the source C declaration. |
-| `scale_y` | `float` | Parameter of the source C declaration. |
-| `shift_x` | `float` | Parameter of the source C declaration. |
-| `shift_y` | `float` | Parameter of the source C declaration. |
-| `oversample_x` | `int` | Parameter of the source C declaration. |
-| `oversample_y` | `int` | Parameter of the source C declaration. |
-| `sub_x` | `float *` | Parameter of the source C declaration. |
-| `sub_y` | `float *` | Parameter of the source C declaration. |
-| `glyph` | `int` | Parameter of the source C declaration. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `output` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `out_w` | `int` | — |
+| `out_h` | `int` | — |
+| `out_stride` | `int` | — |
+| `scale_x` | `float` | — |
+| `scale_y` | `float` | — |
+| `shift_x` | `float` | — |
+| `shift_y` | `float` | — |
+| `oversample_x` | `int` | — |
+| `oversample_y` | `int` | — |
+| `sub_x` | `@float` | — |
+| `sub_y` | `@float` | — |
+| `glyph` | `int` | — |
 
 ```c
 STBTT_DEF void stbtt_MakeGlyphBitmapSubpixelPrefilter ( const stbtt_fontinfo * info , unsigned char * output , int out_w , int out_h , int out_stride , float scale_x , float scale_y , float shift_x , float shift_y , int oversample_x , int oversample_y , float * sub_x , float * sub_y , int glyph )
@@ -7667,10 +7665,10 @@ STBTT_DEF void stbtt_MakeGlyphBitmapSubpixelPrefilter ( const stbtt_fontinfo * i
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbtt_MakeGlyphBitmapSubpixelPrefilter`](../text.lm2#L1760):**
 
 ```lm2
-text\font\stb\stbtt_MakeGlyphBitmapSubpixelPrefilter(info := input_info; output := input_output; out_w := input_out_w; out_h := input_out_h; out_stride := input_out_stride; scale_x := input_scale_x; scale_y := input_scale_y; shift_x := input_shift_x; shift_y := input_shift_y; oversample_x := input_oversample_x; oversample_y := input_oversample_y; sub_x := input_sub_x; sub_y := input_sub_y; glyph := input_glyph)
+text\font\stb\stbtt_MakeGlyphBitmapSubpixelPrefilter(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_shift_x input_shift_y input_oversample_x input_oversample_y input_sub_x input_sub_y input_glyph)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7685,15 +7683,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `spc` | `stbtt_pack_context *` | Parameter of the source C declaration. |
-| `pixels` | `unsigned char *` | Parameter of the source C declaration. |
-| `width` | `int` | Parameter of the source C declaration. |
-| `height` | `int` | Parameter of the source C declaration. |
-| `stride_in_bytes` | `int` | Parameter of the source C declaration. |
-| `padding` | `int` | Parameter of the source C declaration. |
-| `alloc_context` | `void *` | Parameter of the source C declaration. |
+| `spc` | `@c.stbtt_pack_context` | — |
+| `pixels` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `width` | `int` | — |
+| `height` | `int` | — |
+| `stride_in_bytes` | `int` | — |
+| `padding` | `int` | — |
+| `alloc_context` | `@` | — |
 
 ```c
 STBTT_DEF int stbtt_PackBegin ( stbtt_pack_context * spc , unsigned char * pixels , int width , int height , int stride_in_bytes , int padding , void * alloc_context )
@@ -7701,10 +7699,10 @@ STBTT_DEF int stbtt_PackBegin ( stbtt_pack_context * spc , unsigned char * pixel
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbtt_PackBegin`](../text.lm2#L2709):**
 
 ```lm2
-text\font\stb\stbtt_PackBegin(spc := input_spc; pixels := input_pixels; width := input_width; height := input_height; stride_in_bytes := input_stride_in_bytes; padding := input_padding; alloc_context := input_alloc_context)
+text\font\stb\stbtt_PackBegin(input_spc input_pixels input_width input_height input_stride_in_bytes input_padding input_alloc_context)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7719,9 +7717,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `spc` | `stbtt_pack_context *` | Parameter of the source C declaration. |
+| `spc` | `@c.stbtt_pack_context` | — |
 
 ```c
 STBTT_DEF void stbtt_PackEnd ( stbtt_pack_context * spc )
@@ -7733,10 +7731,10 @@ Returns 0 on failure, 1 on success.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbtt_PackEnd`](../text.lm2#L2764):**
 
 ```lm2
-text\font\stb\stbtt_PackEnd(spc := input_spc)
+text\font\stb\stbtt_PackEnd(input_spc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7749,15 +7747,15 @@ Source: [stb_truetype.h:593](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `spc` | `stbtt_pack_context *` | Parameter of the source C declaration. |
-| `fontdata` | `const unsigned char *` | Parameter of the source C declaration. |
-| `font_index` | `int` | Parameter of the source C declaration. |
-| `font_size` | `float` | Parameter of the source C declaration. |
-| `first_unicode_char_in_range` | `int` | Parameter of the source C declaration. |
-| `num_chars_in_range` | `int` | Parameter of the source C declaration. |
-| `chardata_for_range` | `stbtt_packedchar *` | Parameter of the source C declaration. |
+| `spc` | `@c.stbtt_pack_context` | — |
+| `fontdata` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `font_index` | `int` | — |
+| `font_size` | `float` | — |
+| `first_unicode_char_in_range` | `int` | — |
+| `num_chars_in_range` | `int` | — |
+| `chardata_for_range` | `@c.stbtt_packedchar` | — |
 
 ```c
 STBTT_DEF int stbtt_PackFontRange ( stbtt_pack_context * spc , const unsigned char * fontdata , int font_index , float font_size , int first_unicode_char_in_range , int num_chars_in_range , stbtt_packedchar * chardata_for_range )
@@ -7767,10 +7765,10 @@ Cleans up the packing context and frees all memory.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbtt_PackFontRange`](../text.lm2#L2687):**
 
 ```lm2
-text\font\stb\stbtt_PackFontRange(spc := input_spc; fontdata := input_fontdata; font_index := input_font_index; font_size := input_font_size; first_unicode_char_in_range := input_first_unicode_char_in_range; num_chars_in_range := input_num_chars_in_range; chardata_for_range := input_chardata_for_range)
+text\font\stb\stbtt_PackFontRange(input_spc input_fontdata input_font_index input_font_size input_first_unicode_char_in_range input_num_chars_in_range input_chardata_for_range)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7783,13 +7781,13 @@ Source: [stb_truetype.h:604](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `spc` | `stbtt_pack_context *` | Parameter of the source C declaration. |
-| `fontdata` | `const unsigned char *` | Parameter of the source C declaration. |
-| `font_index` | `int` | Parameter of the source C declaration. |
-| `ranges` | `stbtt_pack_range *` | Parameter of the source C declaration. |
-| `num_ranges` | `int` | Parameter of the source C declaration. |
+| `spc` | `@c.stbtt_pack_context` | — |
+| `fontdata` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `font_index` | `int` | — |
+| `ranges` | `@c.stbtt_pack_range` | — |
+| `num_ranges` | `int` | — |
 
 ```c
 STBTT_DEF int stbtt_PackFontRanges ( stbtt_pack_context * spc , const unsigned char * fontdata , int font_index , stbtt_pack_range * ranges , int num_ranges )
@@ -7797,10 +7795,10 @@ STBTT_DEF int stbtt_PackFontRanges ( stbtt_pack_context * spc , const unsigned c
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbtt_PackFontRanges`](../text.lm2#L2664):**
 
 ```lm2
-text\font\stb\stbtt_PackFontRanges(spc := input_spc; fontdata := input_fontdata; font_index := input_font_index; ranges := input_ranges; num_ranges := input_num_ranges)
+text\font\stb\stbtt_PackFontRanges(input_spc input_fontdata input_font_index input_ranges input_num_ranges)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7815,13 +7813,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `spc` | `stbtt_pack_context *` | Parameter of the source C declaration. |
-| `info` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `ranges` | `stbtt_pack_range *` | Parameter of the source C declaration. |
-| `num_ranges` | `int` | Parameter of the source C declaration. |
-| `rects` | `stbrp_rect *` | Parameter of the source C declaration. |
+| `spc` | `@c.stbtt_pack_context` | — |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `ranges` | `@c.stbtt_pack_range` | — |
+| `num_ranges` | `int` | — |
+| `rects` | `@c.stbrp_rect` | — |
 
 ```c
 STBTT_DEF int stbtt_PackFontRangesGatherRects ( stbtt_pack_context * spc , const stbtt_fontinfo * info , stbtt_pack_range * ranges , int num_ranges , stbrp_rect * rects )
@@ -7829,10 +7827,10 @@ STBTT_DEF int stbtt_PackFontRangesGatherRects ( stbtt_pack_context * spc , const
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbtt_PackFontRangesGatherRects`](../text.lm2#L2637):**
 
 ```lm2
-text\font\stb\stbtt_PackFontRangesGatherRects(spc := input_spc; info := input_info; ranges := input_ranges; num_ranges := input_num_ranges; rects := input_rects)
+text\font\stb\stbtt_PackFontRangesGatherRects(input_spc input_info input_ranges input_num_ranges input_rects)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7847,11 +7845,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `spc` | `stbtt_pack_context *` | Parameter of the source C declaration. |
-| `rects` | `stbrp_rect *` | Parameter of the source C declaration. |
-| `num_rects` | `int` | Parameter of the source C declaration. |
+| `spc` | `@c.stbtt_pack_context` | — |
+| `rects` | `@c.stbrp_rect` | — |
+| `num_rects` | `int` | — |
 
 ```c
 STBTT_DEF void stbtt_PackFontRangesPackRects ( stbtt_pack_context * spc , stbrp_rect * rects , int num_rects )
@@ -7859,10 +7857,10 @@ STBTT_DEF void stbtt_PackFontRangesPackRects ( stbtt_pack_context * spc , stbrp_
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbtt_PackFontRangesPackRects`](../text.lm2#L2735):**
 
 ```lm2
-text\font\stb\stbtt_PackFontRangesPackRects(spc := input_spc; rects := input_rects; num_rects := input_num_rects)
+text\font\stb\stbtt_PackFontRangesPackRects(input_spc input_rects input_num_rects)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7877,13 +7875,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `spc` | `stbtt_pack_context *` | Parameter of the source C declaration. |
-| `info` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `ranges` | `stbtt_pack_range *` | Parameter of the source C declaration. |
-| `num_ranges` | `int` | Parameter of the source C declaration. |
-| `rects` | `stbrp_rect *` | Parameter of the source C declaration. |
+| `spc` | `@c.stbtt_pack_context` | — |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `ranges` | `@c.stbtt_pack_range` | — |
+| `num_ranges` | `int` | — |
+| `rects` | `@c.stbrp_rect` | — |
 
 ```c
 STBTT_DEF int stbtt_PackFontRangesRenderIntoRects ( stbtt_pack_context * spc , const stbtt_fontinfo * info , stbtt_pack_range * ranges , int num_ranges , stbrp_rect * rects )
@@ -7891,10 +7889,10 @@ STBTT_DEF int stbtt_PackFontRangesRenderIntoRects ( stbtt_pack_context * spc , c
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`stbtt_PackFontRangesRenderIntoRects`](../text.lm2#L2646):**
 
 ```lm2
-text\font\stb\stbtt_PackFontRangesRenderIntoRects(spc := input_spc; info := input_info; ranges := input_ranges; num_ranges := input_num_ranges; rects := input_rects)
+text\font\stb\stbtt_PackFontRangesRenderIntoRects(input_spc input_info input_ranges input_num_ranges input_rects)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7909,11 +7907,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `spc` | `stbtt_pack_context *` | Parameter of the source C declaration. |
-| `h_oversample` | `unsigned int` | Parameter of the source C declaration. |
-| `v_oversample` | `unsigned int` | Parameter of the source C declaration. |
+| `spc` | `@c.stbtt_pack_context` | — |
+| `h_oversample` | `unsigned` | — |
+| `v_oversample` | `unsigned` | — |
 
 ```c
 STBTT_DEF void stbtt_PackSetOversampling ( stbtt_pack_context * spc , unsigned int h_oversample , unsigned int v_oversample )
@@ -7923,10 +7921,10 @@ Creates character bitmaps from multiple ranges of characters stored in ranges. T
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbtt_PackSetOversampling`](../text.lm2#L2751):**
 
 ```lm2
-text\font\stb\stbtt_PackSetOversampling(spc := input_spc; h_oversample := input_h_oversample; v_oversample := input_v_oversample)
+text\font\stb\stbtt_PackSetOversampling(input_spc input_h_oversample input_v_oversample)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7939,10 +7937,10 @@ Source: [stb_truetype.h:634](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `spc` | `stbtt_pack_context *` | Parameter of the source C declaration. |
-| `skip` | `int` | Parameter of the source C declaration. |
+| `spc` | `@c.stbtt_pack_context` | — |
+| `skip` | `int` | — |
 
 ```c
 STBTT_DEF void stbtt_PackSetSkipMissingCodepoints ( stbtt_pack_context * spc , int skip )
@@ -7964,10 +7962,10 @@ call to PackFontRangesGatherRects.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbtt_PackSetSkipMissingCodepoints`](../text.lm2#L2722):**
 
 ```lm2
-text\font\stb\stbtt_PackSetSkipMissingCodepoints(spc := input_spc; skip := input_skip)
+text\font\stb\stbtt_PackSetSkipMissingCodepoints(input_spc input_skip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7980,20 +7978,20 @@ Source: [stb_truetype.h:640](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `stbtt__bitmap *` | Parameter of the source C declaration. |
-| `flatness_in_pixels` | `float` | Parameter of the source C declaration. |
-| `vertices` | `stbtt_vertex *` | Parameter of the source C declaration. |
-| `num_verts` | `int` | Parameter of the source C declaration. |
-| `scale_x` | `float` | Parameter of the source C declaration. |
-| `scale_y` | `float` | Parameter of the source C declaration. |
-| `shift_x` | `float` | Parameter of the source C declaration. |
-| `shift_y` | `float` | Parameter of the source C declaration. |
-| `x_off` | `int` | Parameter of the source C declaration. |
-| `y_off` | `int` | Parameter of the source C declaration. |
-| `invert` | `int` | Parameter of the source C declaration. |
-| `userdata` | `void *` | Parameter of the source C declaration. |
+| `result` | `@c.stbtt__bitmap` | 1-channel bitmap to draw into |
+| `flatness_in_pixels` | `float` | allowable error of curve in pixels |
+| `vertices` | `@c.stbtt_vertex` | array of vertices defining shape |
+| `num_verts` | `int` | number of vertices in above array |
+| `scale_x` | `float` | — |
+| `scale_y` | `float` | scale applied to input vertices |
+| `shift_x` | `float` | — |
+| `shift_y` | `float` | translation applied to input vertices |
+| `x_off` | `int` | — |
+| `y_off` | `int` | another translation applied to input |
+| `invert` | `int` | if non-zero, vertically flip shape |
+| `userdata` | `@` | — |
 
 ```c
 STBTT_DEF void stbtt_Rasterize ( stbtt__bitmap * result , float flatness_in_pixels , stbtt_vertex * vertices , int num_verts , float scale_x , float scale_y , float shift_x , float shift_y , int x_off , int y_off , int invert , void * userdata )
@@ -8003,15 +8001,15 @@ rasterize a shape with quadratic beziers into a bitmap
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stbtt_Rasterize`](../text.lm2#L2605):**
 
 ```lm2
-text\font\stb\stbtt_Rasterize(result := input_result; flatness_in_pixels := input_flatness_in_pixels; vertices := input_vertices; num_verts := input_num_verts; scale_x := input_scale_x; scale_y := input_scale_y; shift_x := input_shift_x; shift_y := input_shift_y; x_off := input_x_off; y_off := input_y_off; invert := input_invert; userdata := input_userdata)
+text\font\stb\stbtt_Rasterize(input_result input_flatness_in_pixels input_vertices input_num_verts input_scale_x input_scale_y input_shift_x input_shift_y input_x_off input_y_off input_invert input_userdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [stb_truetype.h:947](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L947) · [stb_truetype.h:948](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L948)
+Source: [stb_truetype.h:947](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L947) · [stb_truetype.h:948](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L948) · [stb_truetype.h:949](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L949) · [stb_truetype.h:955](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L955) · [stb_truetype.h:951](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L951) · [stb_truetype.h:948](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L948) · [stb_truetype.h:952](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L952) · [stb_truetype.h:953](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L953) · [stb_truetype.h:950](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L950) · [stb_truetype.h:954](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L954)
 
 
 <a id="method-capi_24bd89dac92d4325"></a>
@@ -8019,10 +8017,10 @@ Source: [stb_truetype.h:947](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `pixels` | `float` | Parameter of the source C declaration. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `pixels` | `float` | — |
 
 ```c
 STBTT_DEF float stbtt_ScaleForMappingEmToPixels ( const stbtt_fontinfo * info , float pixels )
@@ -8032,10 +8030,10 @@ computes a scale factor to produce a font whose width is 'pixels' wide. Width is
 
 **Native result:** `float`.
 
-**Call shape:**
+**Call shape [`stbtt_ScaleForMappingEmToPixels`](../text.lm2#L1809):**
 
 ```lm2
-text\font\stb\stbtt_ScaleForMappingEmToPixels(info := input_info; pixels := input_pixels)
+text\font\stb\stbtt_ScaleForMappingEmToPixels(input_info input_pixels)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8048,10 +8046,10 @@ Source: [stb_truetype.h:771](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `pixels` | `float` | Parameter of the source C declaration. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `pixels` | `float` | — |
 
 ```c
 STBTT_DEF float stbtt_ScaleForPixelHeight ( const stbtt_fontinfo * info , float pixels )
@@ -8065,10 +8063,10 @@ CHARACTER PROPERTIES
 
 **Native result:** `float`.
 
-**Call shape:**
+**Call shape [`stbtt_ScaleForPixelHeight`](../text.lm2#L1818):**
 
 ```lm2
-text\font\stb\stbtt_ScaleForPixelHeight(info := input_info; pixels := input_pixels)
+text\font\stb\stbtt_ScaleForPixelHeight(input_info input_pixels)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8081,10 +8079,10 @@ Source: [stb_truetype.h:750](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Parameter of the source C declaration. |
-| `pixels` | `float` | Parameter of the source C declaration. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `pixels` | `float` | — |
 
 ```c
 STBTT_DEF float stbtt_ScaleForPixelWidth ( const stbtt_fontinfo * info , float pixels )
@@ -8094,10 +8092,10 @@ computes a scale factor to produce a font whose "height" is 'pixels' tall. Heigh
 
 **Native result:** `float`.
 
-**Call shape:**
+**Call shape [`stbtt_ScaleForPixelWidth`](../text.lm2#L1828):**
 
 ```lm2
-text\font\stb\stbtt_ScaleForPixelWidth(info := input_info; pixels := input_pixels)
+text\font\stb\stbtt_ScaleForPixelWidth(input_info input_pixels)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8110,10 +8108,10 @@ Source: [stb_truetype.h:763](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `stbvox_mesh_maker *` | Parameter of the source C declaration. |
-| `bounds` | `float [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
+| `mm` | `@c.stbvox_mesh_maker` | — |
+| `bounds` | `c.lmx_base_stb_float_2_3_d8b52270d5` | — |
 
 ```c
 STBVXDEC void stbvox_get_bounds ( stbvox_mesh_maker * mm , float bounds [ 2 ] [ 3 ] )
@@ -8123,10 +8121,10 @@ Sets the global coordinates for this chunk, such that (0,0,0) relative coordinat
 
 **Native result:** `STBVXDEC void`.
 
-**Call shape:**
+**Call shape [`stbvox_get_bounds`](../image.lm2#L69979):**
 
 ```lm2
-image\stb\stbvox_get_bounds(mm := input_mm; bounds := input_bounds)
+image\stb\stbvox_get_bounds(input_mm input_bounds)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8139,9 +8137,9 @@ Source: [stb_voxel_render.h:481](https://github.com/nothings/stb/blob/6b5799bae8
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `stbvox_mesh_maker *` | Parameter of the source C declaration. |
+| `mm` | `@c.stbvox_mesh_maker` | — |
 
 ```c
 STBVXDEC int stbvox_get_buffer_count ( stbvox_mesh_maker * mm )
@@ -8170,10 +8168,10 @@ that will be accessed through the sampler identified by STBVOX_UNIFORM_face_data
 
 **Native result:** `STBVXDEC int`.
 
-**Call shape:**
+**Call shape [`stbvox_get_buffer_count`](../image.lm2#L70409):**
 
 ```lm2
-image\stb\stbvox_get_buffer_count(mm := input_mm)
+image\stb\stbvox_get_buffer_count(input_mm)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8186,10 +8184,10 @@ Source: [stb_voxel_render.h:364](https://github.com/nothings/stb/blob/6b5799bae8
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `stbvox_mesh_maker *` | Parameter of the source C declaration. |
-| `slot` | `int` | Parameter of the source C declaration. |
+| `mm` | `@c.stbvox_mesh_maker` | — |
+| `slot` | `int` | — |
 
 ```c
 STBVXDEC int stbvox_get_buffer_size_per_quad ( stbvox_mesh_maker * mm , int slot )
@@ -8199,10 +8197,10 @@ Returns the number of buffers needed per mesh as described above.
 
 **Native result:** `STBVXDEC int`.
 
-**Call shape:**
+**Call shape [`stbvox_get_buffer_size_per_quad`](../image.lm2#L70037):**
 
 ```lm2
-image\stb\stbvox_get_buffer_size_per_quad(mm := input_mm; slot := input_slot)
+image\stb\stbvox_get_buffer_size_per_quad(input_mm input_slot)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8225,7 +8223,7 @@ Returns the (currently GLSL-only) vertex shader.
 
 **Native result:** `STBVXDEC char *`.
 
-**Call shape:**
+**Call shape [`stbvox_get_fragment_shader`](../image.lm2#L70231):**
 
 ```lm2
 image\stb\stbvox_get_fragment_shader()
@@ -8251,7 +8249,7 @@ Returns the (currently GLSL-only) fragment shader. You can override the lighting
 
 **Native result:** `STBVXDEC char *`.
 
-**Call shape:**
+**Call shape [`stbvox_get_fragment_shader_alpha_only`](../image.lm2#L70238):**
 
 ```lm2
 image\stb\stbvox_get_fragment_shader_alpha_only()
@@ -8267,9 +8265,9 @@ Source: [stb_voxel_render.h:520](https://github.com/nothings/stb/blob/6b5799bae8
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `stbvox_mesh_maker *` | Parameter of the source C declaration. |
+| `mm` | `@c.stbvox_mesh_maker` | — |
 
 ```c
 STBVXDEC stbvox_input_description * stbvox_get_input_description ( stbvox_mesh_maker * mm )
@@ -8279,10 +8277,10 @@ Selects which mesh the mesher will output to (see previous function) if the inpu
 
 **Native result:** `STBVXDEC stbvox_input_description *`.
 
-**Call shape:**
+**Call shape [`stbvox_get_input_description`](../image.lm2#L70428):**
 
 ```lm2
-image\stb\stbvox_get_input_description(mm := input_mm)
+image\stb\stbvox_get_input_description(input_mm)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8295,10 +8293,10 @@ Source: [stb_voxel_render.h:398](https://github.com/nothings/stb/blob/6b5799bae8
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `stbvox_mesh_maker *` | Parameter of the source C declaration. |
-| `mesh` | `int` | Parameter of the source C declaration. |
+| `mm` | `@c.stbvox_mesh_maker` | — |
+| `mesh` | `int` | — |
 
 ```c
 STBVXDEC int stbvox_get_quad_count ( stbvox_mesh_maker * mm , int mesh )
@@ -8317,10 +8315,10 @@ consider the following functions:
 
 **Native result:** `STBVXDEC int`.
 
-**Call shape:**
+**Call shape [`stbvox_get_quad_count`](../image.lm2#L70011):**
 
 ```lm2
-image\stb\stbvox_get_quad_count(mm := input_mm; mesh := input_mesh)
+image\stb\stbvox_get_quad_count(input_mm input_mesh)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8333,10 +8331,10 @@ Source: [stb_voxel_render.h:447](https://github.com/nothings/stb/blob/6b5799bae8
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `stbvox_mesh_maker *` | Parameter of the source C declaration. |
-| `transform` | `float [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `mm` | `@c.stbvox_mesh_maker` | — |
+| `transform` | `c.lmx_base_stb_float_3_3_ea399588b6` | — |
 
 ```c
 STBVXDEC void stbvox_get_transform ( stbvox_mesh_maker * mm , float transform [ 3 ] [ 3 ] )
@@ -8346,10 +8344,10 @@ Returns the bounds for the mesh in global coordinates. Use this for e.g. frustum
 
 **Native result:** `STBVXDEC void`.
 
-**Call shape:**
+**Call shape [`stbvox_get_transform`](../image.lm2#L69995):**
 
 ```lm2
-image\stb\stbvox_get_transform(mm := input_mm; transform := input_transform)
+image\stb\stbvox_get_transform(input_mm input_transform)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8362,10 +8360,10 @@ Source: [stb_voxel_render.h:485](https://github.com/nothings/stb/blob/6b5799bae8
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `stbvox_uniform_info *` | Parameter of the source C declaration. |
-| `uniform` | `int` | Parameter of the source C declaration. |
+| `info` | `@c.stbvox_uniform_info` | — |
+| `uniform` | `int` | — |
 
 ```c
 STBVXDEC int stbvox_get_uniform_info ( stbvox_uniform_info * info , int uniform )
@@ -8373,10 +8371,10 @@ STBVXDEC int stbvox_get_uniform_info ( stbvox_uniform_info * info , int uniform 
 
 **Native result:** `STBVXDEC int`.
 
-**Call shape:**
+**Call shape [`stbvox_get_uniform_info`](../image.lm2#L70129):**
 
 ```lm2
-image\stb\stbvox_get_uniform_info(info := input_info; uniform := input_uniform)
+image\stb\stbvox_get_uniform_info(input_info input_uniform)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8405,7 +8403,7 @@ RENDERING
 
 **Native result:** `STBVXDEC char *`.
 
-**Call shape:**
+**Call shape [`stbvox_get_vertex_shader`](../image.lm2#L70245):**
 
 ```lm2
 image\stb\stbvox_get_vertex_shader()
@@ -8421,9 +8419,9 @@ Source: [stb_voxel_render.h:506](https://github.com/nothings/stb/blob/6b5799bae8
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `stbvox_mesh_maker *` | Parameter of the source C declaration. |
+| `mm` | `@c.stbvox_mesh_maker` | — |
 
 ```c
 STBVXDEC void stbvox_init_mesh_maker ( stbvox_mesh_maker * mm )
@@ -8540,10 +8538,10 @@ Input to the meshing step is documented further down
 
 **Native result:** `STBVXDEC void`.
 
-**Call shape:**
+**Call shape [`stbvox_init_mesh_maker`](../image.lm2#L70438):**
 
 ```lm2
-image\stb\stbvox_init_mesh_maker(mm := input_mm)
+image\stb\stbvox_init_mesh_maker(input_mm)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8556,9 +8554,9 @@ Source: [stb_voxel_render.h:247](https://github.com/nothings/stb/blob/6b5799bae8
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `stbvox_mesh_maker *` | Parameter of the source C declaration. |
+| `mm` | `@c.stbvox_mesh_maker` | — |
 
 ```c
 STBVXDEC int stbvox_make_mesh ( stbvox_mesh_maker * mm )
@@ -8593,10 +8591,10 @@ chunk for the entire height, which limits the height to 255 blocks
 
 **Native result:** `STBVXDEC int`.
 
-**Call shape:**
+**Call shape [`stbvox_make_mesh`](../image.lm2#L70417):**
 
 ```lm2
-image\stb\stbvox_make_mesh(mm := input_mm)
+image\stb\stbvox_make_mesh(input_mm)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8609,9 +8607,9 @@ Source: [stb_voxel_render.h:416](https://github.com/nothings/stb/blob/6b5799bae8
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `stbvox_mesh_maker *` | Parameter of the source C declaration. |
+| `mm` | `@c.stbvox_mesh_maker` | — |
 
 ```c
 STBVXDEC void stbvox_reset_buffers ( stbvox_mesh_maker * mm )
@@ -8621,10 +8619,10 @@ Returns the 'transform' data for the shader uniforms. It is your job to set this
 
 **Native result:** `STBVXDEC void`.
 
-**Call shape:**
+**Call shape [`stbvox_reset_buffers`](../image.lm2#L70447):**
 
 ```lm2
-image\stb\stbvox_reset_buffers(mm := input_mm)
+image\stb\stbvox_reset_buffers(input_mm)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8637,13 +8635,13 @@ Source: [stb_voxel_render.h:493](https://github.com/nothings/stb/blob/6b5799bae8
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `stbvox_mesh_maker *` | Parameter of the source C declaration. |
-| `mesh` | `int` | Parameter of the source C declaration. |
-| `slot` | `int` | Parameter of the source C declaration. |
-| `buffer` | `void *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
+| `mm` | `@c.stbvox_mesh_maker` | — |
+| `mesh` | `int` | — |
+| `slot` | `int` | — |
+| `buffer` | `@` | — |
+| `len` | `size_t` | — |
 
 ```c
 STBVXDEC void stbvox_set_buffer ( stbvox_mesh_maker * mm , int mesh , int slot , void * buffer , size_t len )
@@ -8653,10 +8651,10 @@ Call this function to initialize a mesh-maker context structure used to build me
 
 **Native result:** `STBVXDEC void`.
 
-**Call shape:**
+**Call shape [`stbvox_set_buffer`](../image.lm2#L70117):**
 
 ```lm2
-image\stb\stbvox_set_buffer(mm := input_mm; mesh := input_mesh; slot := input_slot; buffer := input_buffer; len := input_len)
+image\stb\stbvox_set_buffer(input_mm input_mesh input_slot input_buffer input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8669,10 +8667,10 @@ Source: [stb_voxel_render.h:359](https://github.com/nothings/stb/blob/6b5799bae8
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `stbvox_mesh_maker *` | Parameter of the source C declaration. |
-| `mesh` | `int` | Parameter of the source C declaration. |
+| `mm` | `@c.stbvox_mesh_maker` | — |
+| `mesh` | `int` | — |
 
 ```c
 STBVXDEC void stbvox_set_default_mesh ( stbvox_mesh_maker * mm , int mesh )
@@ -8682,10 +8680,10 @@ Returns how much of a given buffer will get used per quad. This allows you to ch
 
 **Native result:** `STBVXDEC void`.
 
-**Call shape:**
+**Call shape [`stbvox_set_default_mesh`](../image.lm2#L70025):**
 
 ```lm2
-image\stb\stbvox_set_default_mesh(mm := input_mm; mesh := input_mesh)
+image\stb\stbvox_set_default_mesh(input_mm input_mesh)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8698,15 +8696,15 @@ Source: [stb_voxel_render.h:392](https://github.com/nothings/stb/blob/6b5799bae8
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `stbvox_mesh_maker *` | Parameter of the source C declaration. |
-| `x0` | `int` | Parameter of the source C declaration. |
-| `y0` | `int` | Parameter of the source C declaration. |
-| `z0` | `int` | Parameter of the source C declaration. |
-| `x1` | `int` | Parameter of the source C declaration. |
-| `y1` | `int` | Parameter of the source C declaration. |
-| `z1` | `int` | Parameter of the source C declaration. |
+| `mm` | `@c.stbvox_mesh_maker` | — |
+| `x0` | `int` | — |
+| `y0` | `int` | — |
+| `z0` | `int` | — |
+| `x1` | `int` | — |
+| `y1` | `int` | — |
+| `z1` | `int` | — |
 
 ```c
 STBVXDEC void stbvox_set_input_range ( stbvox_mesh_maker * mm , int x0 , int y0 , int z0 , int x1 , int y1 , int z1 )
@@ -8716,10 +8714,10 @@ This sets the stride between successive elements of the 3D arrays in the stbvox_
 
 **Native result:** `STBVXDEC void`.
 
-**Call shape:**
+**Call shape [`stbvox_set_input_range`](../image.lm2#L70097):**
 
 ```lm2
-image\stb\stbvox_set_input_range(mm := input_mm; x0 := input_x0; y0 := input_y0; z0 := input_z0; x1 := input_x1; y1 := input_y1; z1 := input_z1)
+image\stb\stbvox_set_input_range(input_mm input_x0 input_y0 input_z0 input_x1 input_y1 input_z1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8732,11 +8730,11 @@ Source: [stb_voxel_render.h:411](https://github.com/nothings/stb/blob/6b5799bae8
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `stbvox_mesh_maker *` | Parameter of the source C declaration. |
-| `x_stride_in_elements` | `int` | Parameter of the source C declaration. |
-| `y_stride_in_elements` | `int` | Parameter of the source C declaration. |
+| `mm` | `@c.stbvox_mesh_maker` | — |
+| `x_stride_in_elements` | `int` | — |
+| `y_stride_in_elements` | `int` | — |
 
 ```c
 STBVXDEC void stbvox_set_input_stride ( stbvox_mesh_maker * mm , int x_stride_in_elements , int y_stride_in_elements )
@@ -8748,10 +8746,10 @@ See further documentation at the description of stbvox_input_description below.
 
 **Native result:** `STBVXDEC void`.
 
-**Call shape:**
+**Call shape [`stbvox_set_input_stride`](../image.lm2#L70054):**
 
 ```lm2
-image\stb\stbvox_set_input_stride(mm := input_mm; x_stride_in_elements := input_x_stride_in_elements; y_stride_in_elements := input_y_stride_in_elements)
+image\stb\stbvox_set_input_stride(input_mm input_x_stride_in_elements input_y_stride_in_elements)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8764,12 +8762,12 @@ Source: [stb_voxel_render.h:403](https://github.com/nothings/stb/blob/6b5799bae8
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `stbvox_mesh_maker *` | Parameter of the source C declaration. |
-| `x` | `int` | Parameter of the source C declaration. |
-| `y` | `int` | Parameter of the source C declaration. |
-| `z` | `int` | Parameter of the source C declaration. |
+| `mm` | `@c.stbvox_mesh_maker` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `z` | `int` | — |
 
 ```c
 STBVXDEC void stbvox_set_mesh_coordinates ( stbvox_mesh_maker * mm , int x , int y , int z )
@@ -8789,10 +8787,10 @@ per quad, more than the 20 bytes for the vertex/face mesh data.)
 
 **Native result:** `STBVXDEC void`.
 
-**Call shape:**
+**Call shape [`stbvox_set_mesh_coordinates`](../image.lm2#L70073):**
 
 ```lm2
-image\stb\stbvox_set_mesh_coordinates(mm := input_mm; x := input_x; y := input_y; z := input_z)
+image\stb\stbvox_set_mesh_coordinates(input_mm input_x input_y input_z)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8805,9 +8803,9 @@ Source: [stb_voxel_render.h:465](https://github.com/nothings/stb/blob/6b5799bae8
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
+| `n` | `int` | — |
 
 ```c
 char * strkey ( int n )
@@ -8815,10 +8813,10 @@ char * strkey ( int n )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`strkey`](../image.lm2#L68079):**
 
 ```lm2
-image\stb\strkey(n := input_n)
+image\stb\strkey(input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

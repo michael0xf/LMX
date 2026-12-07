@@ -4,15 +4,17 @@ Pinned source version: `pinned snapshot 2026-02-09 (upstream CMake version 2.0)`
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_11025e2f6345f24a"></a>
 ## `d2exp`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `double` | Parameter of the source C declaration. |
-| `precision` | `uint32_t` | Parameter of the source C declaration. |
+| `d` | `double` | — |
+| `precision` | `c.uint32_t` | — |
 
 ```c
 char * d2exp ( double d , uint32_t precision )
@@ -20,10 +22,10 @@ char * d2exp ( double d , uint32_t precision )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`d2exp`](../text.lm2#L7065):**
 
 ```lm2
-text\ryu\d2exp(d := input_d; precision := input_precision)
+text\ryu\d2exp(input_d input_precision)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -38,11 +40,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `double` | Parameter of the source C declaration. |
-| `precision` | `uint32_t` | Parameter of the source C declaration. |
-| `result` | `char *` | Parameter of the source C declaration. |
+| `d` | `double` | — |
+| `precision` | `c.uint32_t` | — |
+| `result` | `@char` | — |
 
 ```c
 void d2exp_buffered ( double d , uint32_t precision , char * result )
@@ -50,10 +52,10 @@ void d2exp_buffered ( double d , uint32_t precision , char * result )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`d2exp_buffered`](../text.lm2#L7104):**
 
 ```lm2
-text\ryu\d2exp_buffered(d := input_d; precision := input_precision; result := input_result)
+text\ryu\d2exp_buffered(input_d input_precision input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -68,11 +70,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `double` | Parameter of the source C declaration. |
-| `precision` | `uint32_t` | Parameter of the source C declaration. |
-| `result` | `char *` | Parameter of the source C declaration. |
+| `d` | `double` | — |
+| `precision` | `c.uint32_t` | — |
+| `result` | `@char` | — |
 
 ```c
 int d2exp_buffered_n ( double d , uint32_t precision , char * result )
@@ -80,10 +82,10 @@ int d2exp_buffered_n ( double d , uint32_t precision , char * result )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`d2exp_buffered_n`](../text.lm2#L7085):**
 
 ```lm2
-text\ryu\d2exp_buffered_n(d := input_d; precision := input_precision; result := input_result)
+text\ryu\d2exp_buffered_n(input_d input_precision input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -98,10 +100,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `double` | Parameter of the source C declaration. |
-| `precision` | `uint32_t` | Parameter of the source C declaration. |
+| `d` | `double` | — |
+| `precision` | `c.uint32_t` | — |
 
 ```c
 char * d2fixed ( double d , uint32_t precision )
@@ -109,10 +111,10 @@ char * d2fixed ( double d , uint32_t precision )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`d2fixed`](../text.lm2#L7071):**
 
 ```lm2
-text\ryu\d2fixed(d := input_d; precision := input_precision)
+text\ryu\d2fixed(input_d input_precision)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -127,11 +129,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `double` | Parameter of the source C declaration. |
-| `precision` | `uint32_t` | Parameter of the source C declaration. |
-| `result` | `char *` | Parameter of the source C declaration. |
+| `d` | `double` | — |
+| `precision` | `c.uint32_t` | — |
+| `result` | `@char` | — |
 
 ```c
 void d2fixed_buffered ( double d , uint32_t precision , char * result )
@@ -139,10 +141,10 @@ void d2fixed_buffered ( double d , uint32_t precision , char * result )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`d2fixed_buffered`](../text.lm2#L7111):**
 
 ```lm2
-text\ryu\d2fixed_buffered(d := input_d; precision := input_precision; result := input_result)
+text\ryu\d2fixed_buffered(input_d input_precision input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -157,11 +159,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `double` | Parameter of the source C declaration. |
-| `precision` | `uint32_t` | Parameter of the source C declaration. |
-| `result` | `char *` | Parameter of the source C declaration. |
+| `d` | `double` | — |
+| `precision` | `c.uint32_t` | — |
+| `result` | `@char` | — |
 
 ```c
 int d2fixed_buffered_n ( double d , uint32_t precision , char * result )
@@ -169,10 +171,10 @@ int d2fixed_buffered_n ( double d , uint32_t precision , char * result )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`d2fixed_buffered_n`](../text.lm2#L7092):**
 
 ```lm2
-text\ryu\d2fixed_buffered_n(d := input_d; precision := input_precision; result := input_result)
+text\ryu\d2fixed_buffered_n(input_d input_precision input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -187,9 +189,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `double` | Parameter of the source C declaration. |
+| `f` | `double` | — |
 
 ```c
 char * d2s ( double f )
@@ -197,10 +199,10 @@ char * d2s ( double f )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`d2s`](../text.lm2#L7043):**
 
 ```lm2
-text\ryu\d2s(f := input_f)
+text\ryu\d2s(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -215,10 +217,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `double` | Parameter of the source C declaration. |
-| `result` | `char *` | Parameter of the source C declaration. |
+| `f` | `double` | — |
+| `result` | `@char` | — |
 
 ```c
 void d2s_buffered ( double f , char * result )
@@ -226,10 +228,10 @@ void d2s_buffered ( double f , char * result )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`d2s_buffered`](../text.lm2#L7133):**
 
 ```lm2
-text\ryu\d2s_buffered(f := input_f; result := input_result)
+text\ryu\d2s_buffered(input_f input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -244,10 +246,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `double` | Parameter of the source C declaration. |
-| `result` | `char *` | Parameter of the source C declaration. |
+| `f` | `double` | — |
+| `result` | `@char` | — |
 
 ```c
 int d2s_buffered_n ( double f , char * result )
@@ -255,10 +257,10 @@ int d2s_buffered_n ( double f , char * result )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`d2s_buffered_n`](../text.lm2#L7123):**
 
 ```lm2
-text\ryu\d2s_buffered_n(f := input_f; result := input_result)
+text\ryu\d2s_buffered_n(input_f input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -273,9 +275,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `float` | Parameter of the source C declaration. |
+| `f` | `float` | — |
 
 ```c
 char * f2s ( float f )
@@ -283,10 +285,10 @@ char * f2s ( float f )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`f2s`](../text.lm2#L7053):**
 
 ```lm2
-text\ryu\f2s(f := input_f)
+text\ryu\f2s(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -301,10 +303,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `float` | Parameter of the source C declaration. |
-| `result` | `char *` | Parameter of the source C declaration. |
+| `f` | `float` | — |
+| `result` | `@char` | — |
 
 ```c
 void f2s_buffered ( float f , char * result )
@@ -312,10 +314,10 @@ void f2s_buffered ( float f , char * result )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`f2s_buffered`](../text.lm2#L7155):**
 
 ```lm2
-text\ryu\f2s_buffered(f := input_f; result := input_result)
+text\ryu\f2s_buffered(input_f input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -330,10 +332,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `float` | Parameter of the source C declaration. |
-| `result` | `char *` | Parameter of the source C declaration. |
+| `f` | `float` | — |
+| `result` | `@char` | — |
 
 ```c
 int f2s_buffered_n ( float f , char * result )
@@ -341,10 +343,10 @@ int f2s_buffered_n ( float f , char * result )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`f2s_buffered_n`](../text.lm2#L7145):**
 
 ```lm2
-text\ryu\f2s_buffered_n(f := input_f; result := input_result)
+text\ryu\f2s_buffered_n(input_f input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

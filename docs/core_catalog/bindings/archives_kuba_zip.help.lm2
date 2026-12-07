@@ -44,7 +44,7 @@ C99Help_archives_kuba_zip:
             c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338: zip
             return: c.lmx_archives_kuba_zip_unsigned_long_long_defbd7650f
             run:
-                return: archive\zip_entry_size(zip := zip)
+                return: archive\zip_entry_size(zip)
     ---
     Tests:
         []char: file "archives_kuba_zip.help.lm2"
@@ -58,7 +58,7 @@ C99Help_archives_kuba_zip:
             return: int
             check:
                 c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338: input00_00 zip
-                c.lmx_archives_kuba_zip_unsigned_long_long_defbd7650f: actual00 C99Help_archives_kuba_zip\Examples\usage\run(zip := input00_00)
+                c.lmx_archives_kuba_zip_unsigned_long_long_defbd7650f: actual00 C99Help_archives_kuba_zip\Examples\usage\run(input00_00)
                 if: actual00 != (3)
                     return: 0
                 return: 1

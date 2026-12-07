@@ -37,10 +37,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
 - [`net\acd_netif_ip_addr_changed`](../../docs/core_catalog/bindings/net.lm2#L17694)
 
-  **Call shape:**
+  **Call shape [`acd_netif_ip_addr_changed`](../../docs/core_catalog/bindings/net.lm2#L17694):**
 
   ```lm2
-  net\lwip\acd_netif_ip_addr_changed(netif := input_netif; old_addr := input_old_addr; new_addr := input_new_addr)
+  net\lwip\acd_netif_ip_addr_changed(input_netif input_old_addr input_new_addr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -53,10 +53,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   Build an ip-subnet representation from an IP address and optional netmask or number-of-bits.
 
-  **Call shape:**
+  **Call shape [`apr_ipsubnet_create`](../../docs/core_catalog/bindings/net.lm2#L557):**
 
   ```lm2
-  net\apr\ipsubnet_create(ipsub := input_ipsub; ipstr := input_ipstr; mask_or_numbits := input_mask_or_numbits; p := input_p)
+  net\apr\ipsubnet_create(input_ipsub input_ipstr input_mask_or_numbits input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -71,10 +71,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   **Result:** non-zero if the socket address is within the subnet, 0 otherwise
 
-  **Call shape:**
+  **Call shape [`apr_ipsubnet_test`](../../docs/core_catalog/bindings/net.lm2#L76):**
 
   ```lm2
-  net\apr\ipsubnet_test(ipsub := input_ipsub; sa := input_sa)
+  net\apr\ipsubnet_test(input_ipsub input_sa)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -87,10 +87,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   Parse hostname/IP address with scope id and port.
 
-  **Call shape:**
+  **Call shape [`apr_parse_addr_port`](../../docs/core_catalog/bindings/net.lm2#L701):**
 
   ```lm2
-  net\apr\parse_addr_port(addr := input_addr; scope_id := input_scope_id; port := input_port; str := input_str; p := input_p)
+  net\apr\parse_addr_port(input_addr input_scope_id input_port input_str input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -103,10 +103,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   See if the IP addresses in two APR socket addresses are equivalent. Appropriate logic is present for comparing IPv4-mapped IPv6 addresses with IPv4 addresses.
 
-  **Call shape:**
+  **Call shape [`apr_sockaddr_equal`](../../docs/core_catalog/bindings/net.lm2#L31):**
 
   ```lm2
-  net\apr\sockaddr_equal(addr1 := input_addr1; addr2 := input_addr2)
+  net\apr\sockaddr_equal(input_addr1 input_addr2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -119,10 +119,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   Copy apr_sockaddr_t src to dst on pool p.
 
-  **Call shape:**
+  **Call shape [`apr_sockaddr_info_copy`](../../docs/core_catalog/bindings/net.lm2#L588):**
 
   ```lm2
-  net\apr\sockaddr_info_copy(dst := input_dst; src := input_src; p := input_p)
+  net\apr\sockaddr_info_copy(input_dst input_src input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -135,10 +135,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   Create apr_sockaddr_t from hostname, address family, and port.
 
-  **Call shape:**
+  **Call shape [`apr_sockaddr_info_get`](../../docs/core_catalog/bindings/net.lm2#L614):**
 
   ```lm2
-  net\apr\sockaddr_info_get(sa := input_sa; hostname := input_hostname; family := input_family; port := input_port; flags := input_flags; p := input_p)
+  net\apr\sockaddr_info_get(input_sa input_hostname input_family input_port input_flags input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -151,10 +151,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   Return the IP address (in numeric address string format) in an APR socket address. APR will allocate storage for the IP address string from the pool of the apr_sockaddr_t.
 
-  **Call shape:**
+  **Call shape [`apr_sockaddr_ip_get`](../../docs/core_catalog/bindings/net.lm2#L663):**
 
   ```lm2
-  net\apr\sockaddr_ip_get(addr := input_addr; sockaddr := input_sockaddr)
+  net\apr\sockaddr_ip_get(input_addr input_sockaddr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -167,10 +167,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   Write the IP address (in numeric address string format) of the APR socket address `sockaddr` into the buffer `buf` (of size `buflen`).
 
-  **Call shape:**
+  **Call shape [`apr_sockaddr_ip_getbuf`](../../docs/core_catalog/bindings/net.lm2#L509):**
 
   ```lm2
-  net\apr\sockaddr_ip_getbuf(buf := input_buf; buflen := input_buflen; sockaddr := input_sockaddr)
+  net\apr\sockaddr_ip_getbuf(input_buf input_buflen input_sockaddr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -183,10 +183,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   See if the IP address in an APR socket address refers to the wildcard address for the protocol family (e.g., INADDR_ANY for IPv4).
 
-  **Call shape:**
+  **Call shape [`apr_sockaddr_is_wildcard`](../../docs/core_catalog/bindings/net.lm2#L42):**
 
   ```lm2
-  net\apr\sockaddr_is_wildcard(addr := input_addr)
+  net\apr\sockaddr_is_wildcard(input_addr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -202,10 +202,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   **Result:** Returns APR_EBADIP for non-IPv6 socket or socket without any zone id
   set, or other error if the interface could not be mapped to a name.
 
-  **Call shape:**
+  **Call shape [`apr_sockaddr_zone_get`](../../docs/core_catalog/bindings/net.lm2#L62):**
 
   ```lm2
-  net\apr\sockaddr_zone_get(sa := input_sa; name := input_name; id := input_id; p := input_p)
+  net\apr\sockaddr_zone_get(input_sa input_name input_id input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -221,10 +221,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   **Result:** Returns APR_EBADIP for non-IPv6 socket or an IPv6 address
   which isn't link-local.
 
-  **Call shape:**
+  **Call shape [`apr_sockaddr_zone_set`](../../docs/core_catalog/bindings/net.lm2#L90):**
 
   ```lm2
-  net\apr\sockaddr_zone_set(sa := input_sa; zone_id := input_zone_id)
+  net\apr\sockaddr_zone_set(input_sa input_zone_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -237,10 +237,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   Return an address associated with a socket; either the address to which the socket is bound locally or the address of the peer to which the socket is connected.
 
-  **Call shape:**
+  **Call shape [`apr_socket_addr_get`](../../docs/core_catalog/bindings/net.lm2#L573):**
 
   ```lm2
-  net\apr\socket_addr_get(sa := input_sa; which := input_which; sock := input_sock)
+  net\apr\socket_addr_get(input_sa input_which input_sock)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -256,10 +256,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   **Result:** 1 if AutoIP supplied netif->ip_addr (state BOUND),
   0 otherwise
 
-  **Call shape:**
+  **Call shape [`autoip_supplied_address`](../../docs/core_catalog/bindings/net.lm2#L15789):**
 
   ```lm2
-  net\lwip\autoip_supplied_address(netif := input_netif)
+  net\lwip\autoip_supplied_address(input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -270,10 +270,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
 - [`net\cn_endpoint_equals`](../../docs/core_catalog/bindings/net.lm2#L2804)
 
-  **Call shape:**
+  **Call shape [`cn_endpoint_equals`](../../docs/core_catalog/bindings/net.lm2#L2804):**
 
   ```lm2
-  net\cute_net\cn_endpoint_equals(a := input_a; b := input_b)
+  net\cute_net\cn_endpoint_equals(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -284,10 +284,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
 - [`net\cn_endpoint_init`](../../docs/core_catalog/bindings/net.lm2#L3037)
 
-  **Call shape:**
+  **Call shape [`cn_endpoint_init`](../../docs/core_catalog/bindings/net.lm2#L3037):**
 
   ```lm2
-  net\cute_net\cn_endpoint_init(endpoint := input_endpoint; address_and_port_string := input_address_and_port_string)
+  net\cute_net\cn_endpoint_init(input_endpoint input_address_and_port_string)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -298,10 +298,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
 - [`net\cn_endpoint_to_string`](../../docs/core_catalog/bindings/net.lm2#L2857)
 
-  **Call shape:**
+  **Call shape [`cn_endpoint_to_string`](../../docs/core_catalog/bindings/net.lm2#L2857):**
 
   ```lm2
-  net\cute_net\cn_endpoint_to_string(endpoint := input_endpoint; buffer := input_buffer; buffer_size := input_buffer_size)
+  net\cute_net\cn_endpoint_to_string(input_endpoint input_buffer input_buffer_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -317,10 +317,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   **Result:** 1 if DHCP supplied netif->ip_addr (states BOUND or RENEWING),
   0 otherwise
 
-  **Call shape:**
+  **Call shape [`dhcp_supplied_address`](../../docs/core_catalog/bindings/net.lm2#L15505):**
 
   ```lm2
-  net\lwip\dhcp_supplied_address(netif := input_netif)
+  net\lwip\dhcp_supplied_address(input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -333,10 +333,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   **Result:** a err_t return code.
 
-  **Call shape:**
+  **Call shape [`dns_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L16620):**
 
   ```lm2
-  net\lwip\dns_gethostbyname(hostname := input_hostname; addr := input_addr; found := input_found; callback_arg := input_callback_arg)
+  net\lwip\dns_gethostbyname(input_hostname input_addr input_found input_callback_arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -347,10 +347,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
 - [`net\dns_gethostbyname_addrtype`](../../docs/core_catalog/bindings/net.lm2#L16642)
 
-  **Call shape:**
+  **Call shape [`dns_gethostbyname_addrtype`](../../docs/core_catalog/bindings/net.lm2#L16642):**
 
   ```lm2
-  net\lwip\dns_gethostbyname_addrtype(hostname := input_hostname; addr := input_addr; found := input_found; callback_arg := input_callback_arg; dns_addrtype := input_dns_addrtype)
+  net\lwip\dns_gethostbyname_addrtype(input_hostname input_addr input_found input_callback_arg input_dns_addrtype)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -363,7 +363,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   Initialize the resolver: set up the UDP pcb and configure the default server (if DNS_SERVER_ADDRESS is set).
 
-  **Call shape:**
+  **Call shape [`dns_init`](../../docs/core_catalog/bindings/net.lm2#L20745):**
 
   ```lm2
   net\lwip\dns_init()
@@ -379,10 +379,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   **Result:** ERR_OK if succeeded or ERR_MEM on memory error
 
-  **Call shape:**
+  **Call shape [`dns_local_addhost`](../../docs/core_catalog/bindings/net.lm2#L16540):**
 
   ```lm2
-  net\lwip\dns_local_addhost(hostname := input_hostname; addr := input_addr)
+  net\lwip\dns_local_addhost(input_hostname input_addr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -395,10 +395,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   **Result:** the number of entries in the local host-list
 
-  **Call shape:**
+  **Call shape [`dns_local_iterate`](../../docs/core_catalog/bindings/net.lm2#L16440):**
 
   ```lm2
-  net\lwip\dns_local_iterate(iterator_fn := input_iterator_fn; iterator_arg := input_iterator_arg)
+  net\lwip\dns_local_iterate(input_iterator_fn input_iterator_arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -411,10 +411,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   **Result:** ERR_OK if found, ERR_ARG if not found
 
-  **Call shape:**
+  **Call shape [`dns_local_lookup`](../../docs/core_catalog/bindings/net.lm2#L16683):**
 
   ```lm2
-  net\lwip\dns_local_lookup(hostname := input_hostname; addr := input_addr; dns_addrtype := input_dns_addrtype)
+  net\lwip\dns_local_lookup(input_hostname input_addr input_dns_addrtype)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -427,10 +427,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   **Result:** the number of removed entries
 
-  **Call shape:**
+  **Call shape [`dns_local_removehost`](../../docs/core_catalog/bindings/net.lm2#L16552):**
 
   ```lm2
-  net\lwip\dns_local_removehost(hostname := input_hostname; addr := input_addr)
+  net\lwip\dns_local_removehost(input_hostname input_addr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -441,10 +441,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
 - [`net\dns_setserver`](../../docs/core_catalog/bindings/net.lm2#L20007)
 
-  **Call shape:**
+  **Call shape [`dns_setserver`](../../docs/core_catalog/bindings/net.lm2#L20007):**
 
   ```lm2
-  net\lwip\dns_setserver(numdns := input_numdns; dnsserver := input_dnsserver)
+  net\lwip\dns_setserver(input_numdns input_dnsserver)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -457,7 +457,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   The DNS resolver client timer - handle retries and timeouts and should be called every DNS_TMR_INTERVAL milliseconds (every second by default).
 
-  **Call shape:**
+  **Call shape [`dns_tmr`](../../docs/core_catalog/bindings/net.lm2#L20752):**
 
   ```lm2
   net\lwip\dns_tmr()
@@ -491,6 +491,14 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Свободный TCP-порт 8000; запросы к /, /date, /count или /ip.
 
+  **Call shape [`dyad_getAddress`](../../docs/core_catalog/bindings/net.lm2#L6346):**
+
+  ```lm2
+  net\dyad\dyad_getAddress(input_stream)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dyad.h:96](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L96) · [httpserv.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/dyad/example/httpserv.c#L17)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_9017edee0747072a).
@@ -503,10 +511,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   0 on success
   < 0 on failure
 
-  **Call shape:**
+  **Call shape [`enet_address_get_host`](../../docs/core_catalog/bindings/net.lm2#L6695):**
 
   ```lm2
-  net\enet\enet_address_get_host(address := input_address; hostName := input_hostName; nameLength := input_nameLength)
+  net\enet\enet_address_get_host(input_address input_hostName input_nameLength)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -523,10 +531,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   0 on success
   < 0 on failure
 
-  **Call shape:**
+  **Call shape [`enet_address_get_host_ip`](../../docs/core_catalog/bindings/net.lm2#L6704):**
 
   ```lm2
-  net\enet\enet_address_get_host_ip(address := input_address; hostName := input_hostName; nameLength := input_nameLength)
+  net\enet\enet_address_get_host_ip(input_address input_hostName input_nameLength)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -543,10 +551,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   < 0 on failure
   the address of the given hostName in address on success
 
-  **Call shape:**
+  **Call shape [`enet_address_set_host`](../../docs/core_catalog/bindings/net.lm2#L6810):**
 
   ```lm2
-  net\enet\enet_address_set_host(address := input_address; hostName := input_hostName)
+  net\enet\enet_address_set_host(input_address input_hostName)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -563,10 +571,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   < 0 on failure
   the address of the given hostName in address on success
 
-  **Call shape:**
+  **Call shape [`enet_address_set_host_ip`](../../docs/core_catalog/bindings/net.lm2#L6819):**
 
   ```lm2
-  net\enet\enet_address_set_host_ip(address := input_address; hostName := input_hostName)
+  net\enet\enet_address_set_host_ip(input_address input_hostName)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -577,10 +585,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
 - [`net\enet_socket_get_address`](../../docs/core_catalog/bindings/net.lm2#L6616)
 
-  **Call shape:**
+  **Call shape [`enet_socket_get_address`](../../docs/core_catalog/bindings/net.lm2#L6616):**
 
   ```lm2
-  net\enet\enet_socket_get_address(arg1 := input_arg1; arg2 := input_arg2)
+  net\enet\enet_socket_get_address(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -595,10 +603,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   **Result:** table index if found, -1 otherwise
 
-  **Call shape:**
+  **Call shape [`etharp_find_addr`](../../docs/core_catalog/bindings/net.lm2#L18078):**
 
   ```lm2
-  net\lwip\etharp_find_addr(netif := input_netif; ipaddr := input_ipaddr; eth_ret := input_eth_ret; ip_ret := input_ip_ret)
+  net\lwip\etharp_find_addr(input_netif input_ipaddr input_eth_ret input_ip_ret)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -611,10 +619,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   Send an icmpv6 'time exceeded' packet, with explicit source and destination addresses.
 
-  **Call shape:**
+  **Call shape [`icmp6_time_exceeded_with_addrs`](../../docs/core_catalog/bindings/net.lm2#L18636):**
 
   ```lm2
-  net\lwip\icmp6_time_exceeded_with_addrs(p := input_p; c := input_c; src_addr := input_src_addr; dest_addr := input_dest_addr)
+  net\lwip\icmp6_time_exceeded_with_addrs(input_p input_c input_src_addr input_dest_addr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -629,10 +637,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   **Result:** checksum (as u16_t) to be saved directly in the protocol header
 
-  **Call shape:**
+  **Call shape [`inet_chksum`](../../docs/core_catalog/bindings/net.lm2#L17027):**
 
   ```lm2
-  net\lwip\inet_chksum(dataptr := input_dataptr; len := input_len)
+  net\lwip\inet_chksum(input_dataptr input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -647,10 +655,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   **Result:** checksum (as u16_t) to be saved directly in the protocol header
 
-  **Call shape:**
+  **Call shape [`inet_chksum_pbuf`](../../docs/core_catalog/bindings/net.lm2#L16010):**
 
   ```lm2
-  net\lwip\inet_chksum_pbuf(p := input_p)
+  net\lwip\inet_chksum_pbuf(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -665,10 +673,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   **Result:** checksum (as u16_t) to be saved directly in the protocol header
 
-  **Call shape:**
+  **Call shape [`inet_chksum_pseudo`](../../docs/core_catalog/bindings/net.lm2#L19018):**
 
   ```lm2
-  net\lwip\inet_chksum_pseudo(p := input_p; proto := input_proto; proto_len := input_proto_len; src := input_src; dest := input_dest)
+  net\lwip\inet_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -683,10 +691,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   **Result:** checksum (as u16_t) to be saved directly in the protocol header
 
-  **Call shape:**
+  **Call shape [`inet_chksum_pseudo_partial`](../../docs/core_catalog/bindings/net.lm2#L19063):**
 
   ```lm2
-  net\lwip\inet_chksum_pseudo_partial(p := input_p; proto := input_proto; proto_len := input_proto_len; chksum_len := input_chksum_len; src := input_src; dest := input_dest)
+  net\lwip\inet_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -701,10 +709,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   **Result:** checksum (as u16_t) to be saved directly in the protocol header
 
-  **Call shape:**
+  **Call shape [`ip_chksum_pseudo`](../../docs/core_catalog/bindings/net.lm2#L18977):**
 
   ```lm2
-  net\lwip\ip_chksum_pseudo(p := input_p; proto := input_proto; proto_len := input_proto_len; src := input_src; dest := input_dest)
+  net\lwip\ip_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -719,10 +727,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   **Result:** checksum (as u16_t) to be saved directly in the protocol header
 
-  **Call shape:**
+  **Call shape [`ip_chksum_pseudo_partial`](../../docs/core_catalog/bindings/net.lm2#L18957):**
 
   ```lm2
-  net\lwip\ip_chksum_pseudo_partial(p := input_p; proto := input_proto; proto_len := input_proto_len; chksum_len := input_chksum_len; src := input_src; dest := input_dest)
+  net\lwip\ip_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -737,10 +745,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   **Result:** ip address in network order
 
-  **Call shape:**
+  **Call shape [`ipaddr_addr`](../../docs/core_catalog/bindings/net.lm2#L15280):**
 
   ```lm2
-  net\lwip\ipaddr_addr(cp := input_cp)
+  net\lwip\ipaddr_addr(input_cp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -753,10 +761,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   **Result:** 1 on success, 0 on error
 
-  **Call shape:**
+  **Call shape [`ipaddr_aton`](../../docs/core_catalog/bindings/net.lm2#L16655):**
 
   ```lm2
-  net\lwip\ipaddr_aton(cp := input_cp; addr := input_addr)
+  net\lwip\ipaddr_aton(input_cp input_addr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -770,10 +778,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   **Result:** pointer to a global static (!) buffer that holds the ASCII
   representation of addr
 
-  **Call shape:**
+  **Call shape [`ipaddr_ntoa`](../../docs/core_catalog/bindings/net.lm2#L15482):**
 
   ```lm2
-  net\lwip\ipaddr_ntoa(addr := input_addr)
+  net\lwip\ipaddr_ntoa(input_addr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -787,10 +795,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   **Result:** either pointer to buf which now holds the ASCII
   representation of addr or NULL if buf was too small
 
-  **Call shape:**
+  **Call shape [`ipaddr_ntoa_r`](../../docs/core_catalog/bindings/net.lm2#L16810):**
 
   ```lm2
-  net\lwip\ipaddr_ntoa_r(addr := input_addr; buf := input_buf; buflen := input_buflen)
+  net\lwip\ipaddr_ntoa_r(input_addr input_buf input_buflen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -803,10 +811,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   Safe but slow: first call MEMCPY, then call LWIP_CHKSUM. For architectures with big caches, data might still be in cache when generating the checksum after copying.
 
-  **Call shape:**
+  **Call shape [`lwip_chksum_copy`](../../docs/core_catalog/bindings/net.lm2#L20377):**
 
   ```lm2
-  net\lwip\lwip_chksum_copy(dst := input_dst; src := input_src; len := input_len)
+  net\lwip\lwip_chksum_copy(input_dst input_src input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -817,10 +825,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
 - [`net\lwip_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L15298)
 
-  **Call shape:**
+  **Call shape [`lwip_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L15298):**
 
   ```lm2
-  net\lwip\lwip_gethostbyname(name := input_name)
+  net\lwip\lwip_gethostbyname(input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -831,10 +839,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
 - [`net\lwip_gethostbyname_r`](../../docs/core_catalog/bindings/net.lm2#L16527)
 
-  **Call shape:**
+  **Call shape [`lwip_gethostbyname_r`](../../docs/core_catalog/bindings/net.lm2#L16527):**
 
   ```lm2
-  net\lwip\lwip_gethostbyname_r(name := input_name; ret := input_ret; buf := input_buf; buflen := input_buflen; result := input_result; h_errnop := input_h_errnop)
+  net\lwip\lwip_gethostbyname_r(input_name input_ret input_buf input_buflen input_result input_h_errnop)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -845,10 +853,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
 - [`net\lwip_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L20145)
 
-  **Call shape:**
+  **Call shape [`lwip_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L20145):**
 
   ```lm2
-  net\lwip\lwip_inet_ntop(af := input_af; src := input_src; dst := input_dst; size := input_size)
+  net\lwip\lwip_inet_ntop(input_af input_src input_dst input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -859,10 +867,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
 - [`net\lwip_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L20073)
 
-  **Call shape:**
+  **Call shape [`lwip_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L20073):**
 
   ```lm2
-  net\lwip\lwip_inet_pton(af := input_af; src := input_src; dst := input_dst)
+  net\lwip\lwip_inet_pton(input_af input_src input_dst)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -878,10 +886,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   **Result:** - ERR_OK on success, ERR_RTE if no route was found for the packet,
   or ERR_MEM if low memory conditions prohibit sending the packet at all.
 
-  **Call shape:**
+  **Call shape [`nd6_get_next_hop_addr_or_queue`](../../docs/core_catalog/bindings/net.lm2#L17917):**
 
   ```lm2
-  net\lwip\nd6_get_next_hop_addr_or_queue(netif := input_netif; q := input_q; ip6addr := input_ip6addr; hwaddrp := input_hwaddrp)
+  net\lwip\nd6_get_next_hop_addr_or_queue(input_netif input_q input_ip6addr input_hwaddrp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -894,10 +902,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   Get the type of a netconn (as enum netconn_type).
 
-  **Call shape:**
+  **Call shape [`netconn_getaddr`](../../docs/core_catalog/bindings/net.lm2#L17609):**
 
   ```lm2
-  net\lwip\netconn_getaddr(conn := input_conn; addr := input_addr; port := input_port; local := input_local)
+  net\lwip\netconn_getaddr(input_conn input_addr input_port input_local)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -908,10 +916,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
 - [`net\netconn_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L16666)
 
-  **Call shape:**
+  **Call shape [`netconn_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L16666):**
 
   ```lm2
-  net\lwip\netconn_gethostbyname(name := input_name; addr := input_addr)
+  net\lwip\netconn_gethostbyname(input_name input_addr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -922,10 +930,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
 - [`net\netconn_gethostbyname_addrtype`](../../docs/core_catalog/bindings/net.lm2#L16696)
 
-  **Call shape:**
+  **Call shape [`netconn_gethostbyname_addrtype`](../../docs/core_catalog/bindings/net.lm2#L16696):**
 
   ```lm2
-  net\lwip\netconn_gethostbyname_addrtype(name := input_name; addr := input_addr; dns_addrtype := input_dns_addrtype)
+  net\lwip\netconn_gethostbyname_addrtype(input_name input_addr input_dns_addrtype)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -936,10 +944,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
 - [`net\netif_add_noaddr`](../../docs/core_catalog/bindings/net.lm2#L18240)
 
-  **Call shape:**
+  **Call shape [`netif_add_noaddr`](../../docs/core_catalog/bindings/net.lm2#L18240):**
 
   ```lm2
-  net\lwip\netif_add_noaddr(netif := input_netif; state := input_state; init := input_init; input := input_input)
+  net\lwip\netif_add_noaddr(input_netif input_state input_init input_input)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -950,10 +958,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
 - [`net\netif_set_addr`](../../docs/core_catalog/bindings/net.lm2#L17788)
 
-  **Call shape:**
+  **Call shape [`netif_set_addr`](../../docs/core_catalog/bindings/net.lm2#L17788):**
 
   ```lm2
-  net\lwip\netif_set_addr(netif := input_netif; ipaddr := input_ipaddr; netmask := input_netmask; gw := input_gw)
+  net\lwip\netif_set_addr(input_netif input_ipaddr input_netmask input_gw)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -964,10 +972,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
 - [`net\netif_set_ipaddr`](../../docs/core_catalog/bindings/net.lm2#L18014)
 
-  **Call shape:**
+  **Call shape [`netif_set_ipaddr`](../../docs/core_catalog/bindings/net.lm2#L18014):**
 
   ```lm2
-  net\lwip\netif_set_ipaddr(netif := input_netif; ipaddr := input_ipaddr)
+  net\lwip\netif_set_ipaddr(input_netif input_ipaddr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -978,10 +986,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
 - [`net\netifapi_netif_set_addr`](../../docs/core_catalog/bindings/net.lm2#L17774)
 
-  **Call shape:**
+  **Call shape [`netifapi_netif_set_addr`](../../docs/core_catalog/bindings/net.lm2#L17774):**
 
   ```lm2
-  net\lwip\netifapi_netif_set_addr(netif := input_netif; ipaddr := input_ipaddr; netmask := input_netmask; gw := input_gw)
+  net\lwip\netifapi_netif_set_addr(input_netif input_ipaddr input_netmask input_gw)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -994,10 +1002,10 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   This function is called from netif.c when address is changed
 
-  **Call shape:**
+  **Call shape [`udp_netif_ip_addr_changed`](../../docs/core_catalog/bindings/net.lm2#L15493):**
 
   ```lm2
-  net\lwip\udp_netif_ip_addr_changed(old_addr := input_old_addr; new_addr := input_new_addr)
+  net\lwip\udp_netif_ip_addr_changed(input_old_addr input_new_addr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1020,7 +1028,7 @@ Examples:
         c.cn_endpoint_t: b
         return: int
         run:
-            return: net\cn_endpoint_equals(a := a; b := b)
+            return: net\cn_endpoint_equals(a b)
 ```
 
 Native inputs of this example:
@@ -1049,10 +1057,10 @@ Host and service names are mapped to network addresses and ports.
 
 - [`net\altcp_get_tcp_addrinfo`](../../docs/core_catalog/bindings/net.lm2#L17258)
 
-  **Call shape:**
+  **Call shape [`altcp_get_tcp_addrinfo`](../../docs/core_catalog/bindings/net.lm2#L17258):**
 
   ```lm2
-  net\lwip\altcp_get_tcp_addrinfo(conn := input_conn; local := input_local; addr := input_addr; port := input_port)
+  net\lwip\altcp_get_tcp_addrinfo(input_conn input_local input_addr input_port)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1065,10 +1073,10 @@ Host and service names are mapped to network addresses and ports.
 
   Get name of the current machine If the buffer was not large enough, an error will be returned.
 
-  **Call shape:**
+  **Call shape [`apr_gethostname`](../../docs/core_catalog/bindings/net.lm2#L525):**
 
   ```lm2
-  net\apr\gethostname(buf := input_buf; len := input_len; cont := input_cont)
+  net\apr\gethostname(input_buf input_len input_cont)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1081,10 +1089,10 @@ Host and service names are mapped to network addresses and ports.
 
   Look up the host name from an apr_sockaddr_t. Results can vary significantly between platforms when processing wildcard socket addresses.
 
-  **Call shape:**
+  **Call shape [`apr_getnameinfo`](../../docs/core_catalog/bindings/net.lm2#L679):**
 
   ```lm2
-  net\apr\getnameinfo(hostname := input_hostname; sa := input_sa; flags := input_flags)
+  net\apr\getnameinfo(input_hostname input_sa input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1097,10 +1105,10 @@ Host and service names are mapped to network addresses and ports.
 
   Given an apr_sockaddr_t and a service name, set the port for the service
 
-  **Call shape:**
+  **Call shape [`apr_getservbyname`](../../docs/core_catalog/bindings/net.lm2#L102):**
 
   ```lm2
-  net\apr\getservbyname(sockaddr := input_sockaddr; servname := input_servname)
+  net\apr\getservbyname(input_sockaddr input_servname)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1114,10 +1122,10 @@ Host and service names are mapped to network addresses and ports.
   **Result:** IP address of the indexed DNS server or "ip_addr_any" if the DNS
   server has not been configured.
 
-  **Call shape:**
+  **Call shape [`dns_getserver`](../../docs/core_catalog/bindings/net.lm2#L16325):**
 
   ```lm2
-  net\lwip\dns_getserver(numdns := input_numdns)
+  net\lwip\dns_getserver(input_numdns)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1128,10 +1136,10 @@ Host and service names are mapped to network addresses and ports.
 
 - [`net\lwip_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L15536)
 
-  **Call shape:**
+  **Call shape [`lwip_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L15536):**
 
   ```lm2
-  net\lwip\lwip_freeaddrinfo(ai := input_ai)
+  net\lwip\lwip_freeaddrinfo(input_ai)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1142,10 +1150,10 @@ Host and service names are mapped to network addresses and ports.
 
 - [`net\lwip_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L16470)
 
-  **Call shape:**
+  **Call shape [`lwip_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L16470):**
 
   ```lm2
-  net\lwip\lwip_getaddrinfo(nodename := input_nodename; servname := input_servname; hints := input_hints; res := input_res)
+  net\lwip\lwip_getaddrinfo(input_nodename input_servname input_hints input_res)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1156,10 +1164,10 @@ Host and service names are mapped to network addresses and ports.
 
 - [`net\tcp_tcp_get_tcp_addrinfo`](../../docs/core_catalog/bindings/net.lm2#L19495)
 
-  **Call shape:**
+  **Call shape [`tcp_tcp_get_tcp_addrinfo`](../../docs/core_catalog/bindings/net.lm2#L19495):**
 
   ```lm2
-  net\lwip\tcp_tcp_get_tcp_addrinfo(pcb := input_pcb; local := input_local; addr := input_addr; port := input_port)
+  net\lwip\tcp_tcp_get_tcp_addrinfo(input_pcb input_local input_addr input_port)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1184,10 +1192,10 @@ This family handles numeric IPv4 addresses, their text form and subnet masks.
 
   **Result:** returns non-zero if the address is a broadcast address
 
-  **Call shape:**
+  **Call shape [`ip4_addr_isbroadcast_u32`](../../docs/core_catalog/bindings/net.lm2#L19930):**
 
   ```lm2
-  net\lwip\ip4_addr_isbroadcast_u32(addr := input_addr; netif := input_netif)
+  net\lwip\ip4_addr_isbroadcast_u32(input_addr input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1202,10 +1210,10 @@ This family handles numeric IPv4 addresses, their text form and subnet masks.
 
   **Result:** 1 if the netmask is valid, 0 if it is not
 
-  **Call shape:**
+  **Call shape [`ip4_addr_netmask_valid`](../../docs/core_catalog/bindings/net.lm2#L16265):**
 
   ```lm2
-  net\lwip\ip4_addr_netmask_valid(netmask := input_netmask)
+  net\lwip\ip4_addr_netmask_valid(input_netmask)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1220,10 +1228,10 @@ This family handles numeric IPv4 addresses, their text form and subnet masks.
 
   **Result:** 1 if cp could be converted to addr, 0 on failure
 
-  **Call shape:**
+  **Call shape [`ip4addr_aton`](../../docs/core_catalog/bindings/net.lm2#L16586):**
 
   ```lm2
-  net\lwip\ip4addr_aton(cp := input_cp; addr := input_addr)
+  net\lwip\ip4addr_aton(input_cp input_addr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1239,10 +1247,10 @@ This family handles numeric IPv4 addresses, their text form and subnet masks.
   **Result:** pointer to a global static (!) buffer that holds the ASCII
   representation of addr
 
-  **Call shape:**
+  **Call shape [`ip4addr_ntoa`](../../docs/core_catalog/bindings/net.lm2#L15343):**
 
   ```lm2
-  net\lwip\ip4addr_ntoa(addr := input_addr)
+  net\lwip\ip4addr_ntoa(input_addr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1258,10 +1266,10 @@ This family handles numeric IPv4 addresses, their text form and subnet masks.
   **Result:** either pointer to buf which now holds the ASCII
   representation of addr or NULL if buf was too small
 
-  **Call shape:**
+  **Call shape [`ip4addr_ntoa_r`](../../docs/core_catalog/bindings/net.lm2#L16765):**
 
   ```lm2
-  net\lwip\ip4addr_ntoa_r(addr := input_addr; buf := input_buf; buflen := input_buflen)
+  net\lwip\ip4addr_ntoa_r(input_addr input_buf input_buflen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1283,7 +1291,7 @@ Examples:
         c.u32_t: netmask
         return: c.u8_t
         run:
-            return: net\ip4_addr_netmask_valid(netmask := netmask)
+            return: net\ip4_addr_netmask_valid(netmask)
 ```
 
 Native inputs of this example:
@@ -1315,10 +1323,10 @@ This family handles IPv6 addresses, their text form and interface state.
 
   **Result:** checksum (as u16_t) to be saved directly in the protocol header
 
-  **Call shape:**
+  **Call shape [`ip6_chksum_pseudo`](../../docs/core_catalog/bindings/net.lm2#L18998):**
 
   ```lm2
-  net\lwip\ip6_chksum_pseudo(p := input_p; proto := input_proto; proto_len := input_proto_len; src := input_src; dest := input_dest)
+  net\lwip\ip6_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1333,10 +1341,10 @@ This family handles IPv6 addresses, their text form and interface state.
 
   **Result:** checksum (as u16_t) to be saved directly in the protocol header
 
-  **Call shape:**
+  **Call shape [`ip6_chksum_pseudo_partial`](../../docs/core_catalog/bindings/net.lm2#L19041):**
 
   ```lm2
-  net\lwip\ip6_chksum_pseudo_partial(p := input_p; proto := input_proto; proto_len := input_proto_len; chksum_len := input_chksum_len; src := input_src; dest := input_dest)
+  net\lwip\ip6_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1350,10 +1358,10 @@ This family handles IPv6 addresses, their text form and interface state.
   **Result:** the most suitable source address to use, or NULL if no suitable
   source address is found
 
-  **Call shape:**
+  **Call shape [`ip6_select_source_address`](../../docs/core_catalog/bindings/net.lm2#L17814):**
 
   ```lm2
-  net\lwip\ip6_select_source_address(netif := input_netif; dest := input_dest)
+  net\lwip\ip6_select_source_address(input_netif input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1368,10 +1376,10 @@ This family handles IPv6 addresses, their text form and interface state.
 
   **Result:** 1 if cp could be converted to addr, 0 on failure
 
-  **Call shape:**
+  **Call shape [`ip6addr_aton`](../../docs/core_catalog/bindings/net.lm2#L16601):**
 
   ```lm2
-  net\lwip\ip6addr_aton(cp := input_cp; addr := input_addr)
+  net\lwip\ip6addr_aton(input_cp input_addr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1387,10 +1395,10 @@ This family handles IPv6 addresses, their text form and interface state.
   **Result:** pointer to a global static (!) buffer that holds the ASCII
   representation of addr
 
-  **Call shape:**
+  **Call shape [`ip6addr_ntoa`](../../docs/core_catalog/bindings/net.lm2#L15411):**
 
   ```lm2
-  net\lwip\ip6addr_ntoa(addr := input_addr)
+  net\lwip\ip6addr_ntoa(input_addr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1406,10 +1414,10 @@ This family handles IPv6 addresses, their text form and interface state.
   **Result:** either pointer to buf which now holds the ASCII
   representation of addr or NULL if buf was too small
 
-  **Call shape:**
+  **Call shape [`ip6addr_ntoa_r`](../../docs/core_catalog/bindings/net.lm2#L16795):**
 
   ```lm2
-  net\lwip\ip6addr_ntoa_r(addr := input_addr; buf := input_buf; buflen := input_buflen)
+  net\lwip\ip6addr_ntoa_r(input_addr input_buf input_buflen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1420,10 +1428,10 @@ This family handles IPv6 addresses, their text form and interface state.
 
 - [`net\netif_add_ip6_address`](../../docs/core_catalog/bindings/net.lm2#L17872)
 
-  **Call shape:**
+  **Call shape [`netif_add_ip6_address`](../../docs/core_catalog/bindings/net.lm2#L17872):**
 
   ```lm2
-  net\lwip\netif_add_ip6_address(netif := input_netif; ip6addr := input_ip6addr; chosen_idx := input_chosen_idx)
+  net\lwip\netif_add_ip6_address(input_netif input_ip6addr input_chosen_idx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1434,10 +1442,10 @@ This family handles IPv6 addresses, their text form and interface state.
 
 - [`net\netif_create_ip6_linklocal_address`](../../docs/core_catalog/bindings/net.lm2#L18210)
 
-  **Call shape:**
+  **Call shape [`netif_create_ip6_linklocal_address`](../../docs/core_catalog/bindings/net.lm2#L18210):**
 
   ```lm2
-  net\lwip\netif_create_ip6_linklocal_address(netif := input_netif; from_mac_48bit := input_from_mac_48bit)
+  net\lwip\netif_create_ip6_linklocal_address(input_netif input_from_mac_48bit)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1453,10 +1461,10 @@ This family handles IPv6 addresses, their text form and interface state.
   **Result:** >= 0: address found, this is its index
   -1: address not found on this netif
 
-  **Call shape:**
+  **Call shape [`netif_get_ip6_addr_match`](../../docs/core_catalog/bindings/net.lm2#L17847):**
 
   ```lm2
-  net\lwip\netif_get_ip6_addr_match(netif := input_netif; ip6addr := input_ip6addr)
+  net\lwip\netif_get_ip6_addr_match(input_netif input_ip6addr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1467,10 +1475,10 @@ This family handles IPv6 addresses, their text form and interface state.
 
 - [`net\netif_ip6_addr_set`](../../docs/core_catalog/bindings/net.lm2#L18151)
 
-  **Call shape:**
+  **Call shape [`netif_ip6_addr_set`](../../docs/core_catalog/bindings/net.lm2#L18151):**
 
   ```lm2
-  net\lwip\netif_ip6_addr_set(netif := input_netif; addr_idx := input_addr_idx; addr6 := input_addr6)
+  net\lwip\netif_ip6_addr_set(input_netif input_addr_idx input_addr6)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1483,10 +1491,10 @@ This family handles IPv6 addresses, their text form and interface state.
 
   Change an IPv6 address of a network interface (internal version taking 4 * u32_t)
 
-  **Call shape:**
+  **Call shape [`netif_ip6_addr_set_parts`](../../docs/core_catalog/bindings/net.lm2#L18171):**
 
   ```lm2
-  net\lwip\netif_ip6_addr_set_parts(netif := input_netif; addr_idx := input_addr_idx; i0 := input_i0; i1 := input_i1; i2 := input_i2; i3 := input_i3)
+  net\lwip\netif_ip6_addr_set_parts(input_netif input_addr_idx input_i0 input_i1 input_i2 input_i3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1497,10 +1505,10 @@ This family handles IPv6 addresses, their text form and interface state.
 
 - [`net\netif_ip6_addr_set_state`](../../docs/core_catalog/bindings/net.lm2#L18198)
 
-  **Call shape:**
+  **Call shape [`netif_ip6_addr_set_state`](../../docs/core_catalog/bindings/net.lm2#L18198):**
 
   ```lm2
-  net\lwip\netif_ip6_addr_set_state(netif := input_netif; addr_idx := input_addr_idx; state := input_state)
+  net\lwip\netif_ip6_addr_set_state(input_netif input_addr_idx input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

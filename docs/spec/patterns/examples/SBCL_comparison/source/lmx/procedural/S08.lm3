@@ -6,8 +6,8 @@ Example:
         throws: copy(@sys\resize\throws)
         []int: seen []
         []int: pending []
-        sys\resize(seen; length(items))
-        sys\resize(pending; length(items))
+        sys\resize(seen, length(items))
+        sys\resize(pending, length(items))
         int: distinct 0
         int: used 0
         int: i 0
@@ -27,5 +27,5 @@ Example:
                     used += 1
                 ---
             i += 1
-        sys\resize(pending; used)
+        sys\resize(pending used)
         return: (pending; length(items) - distinct; distinct - used)

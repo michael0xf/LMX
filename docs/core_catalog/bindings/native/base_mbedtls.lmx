@@ -403,25 +403,29 @@ C99Native_base_mbedtls:
         lmx_base_mbedtls_void_void_int_readonly_char_int_readonly_char_cda8c76c2a:
             []char: source "void ( * ) ( void * , int , const char * , int , const char * )"
             []char: role "parameter"
+        lmx_base_mbedtls_unsigned_readonly_char_32_a9d92676e9:
+            []char: source "unsigned const char ( * ) [ 32 ]"
+            []char: role "result"
     Entries:
-        capi_ef39bebe2f5835a0:
-            []char: symbol "char"
+        capi_217fa96c0d098830:
+            []char: symbol "mbedtls_ssl_session_get_id"
             []char: header "mbedtls/ssl.h"
             []char: signature "static inline unsigned const char ( * mbedtls_ssl_session_get_id ( const mbedtls_ssl_session * session ) ) [ 32 ]"
             []char: source "third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h"
             []char: availability "declared_source_profile_not_link_checked"
             []char: status "SOURCE_REQUIREMENTS"
             []char: resolution "retained_declaration"
-            []char: return_source "unsigned const"
+            []char: return_source "unsigned const char ( * ) [ 32 ]"
             size_t: line 2797
             Aliases:
-                []char: item0 "lmx_base_mbedtls_unsigned_const_2f8995742b"
+                []char: item0 "lmx_base_mbedtls_readonly_mbedtls_ssl_session_65faf067ae"
+                []char: item1 "lmx_base_mbedtls_unsigned_readonly_char_32_a9d92676e9"
             Conditions:
                 []char: item0 "ifndef MBEDTLS_SSL_H"
             Targets:
                 []char: item0 "LMX::mbedtls"
             Requirements:
-                []char: item0 "argument session: parenthesized declarator has no target"
+                []char: item0 "source types are resolved; a native adapter body and its admission have not been generated for this retained contract"
         capi_8ac0e16b86dc86be:
             []char: symbol "mbedtls_aes_cmac_prf_128"
             []char: header "mbedtls/cmac.h"

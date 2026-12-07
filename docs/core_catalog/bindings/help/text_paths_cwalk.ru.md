@@ -4,16 +4,18 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_69c121dbf7dbe341"></a>
 ## `cwk_path_change_basename`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `const char *` | Исходный путь, который будет использоваться для измененного пути. |
-| `new_basename` | `const char *` | Новое базовое имя, которое заменит старое. |
-| `buffer` | `char *` | buffer, в который будет записан измененный путь. |
+| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Исходный путь, который будет использоваться для измененного пути. |
+| `new_basename` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Новое базовое имя, которое заменит старое. |
+| `buffer` | `@char` | buffer, в который будет записан измененный путь. |
 | `buffer_size` | `size_t` | Размер buffer результатов, в который записывается измененный путь. |
 
 ```c
@@ -26,10 +28,10 @@ CWK_PUBLIC size_t cwk_path_change_basename ( const char * path , const char * ne
 
 **Результат:** Возвращает размер, который имел бы полный новый путь, если бы он не был усечен.
 
-**Форма вызова:**
+**Форма вызова [`cwk_path_change_basename`](../os.lm2#L4989):**
 
 ```lm2
-os\path\cwalk\cwk_path_change_basename(path := input_path; new_basename := input_new_basename; buffer := input_buffer; buffer_size := input_buffer_size)
+os\path\cwalk\cwk_path_change_basename(input_path input_new_basename input_buffer input_buffer_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -42,11 +44,11 @@ os\path\cwalk\cwk_path_change_basename(path := input_path; new_basename := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `const char *` | Путь, который будет использоваться для внесения изменений. |
-| `new_extension` | `const char *` | Расширение, которое будет помещено в новый путь. |
-| `buffer` | `char *` | output buffer, в который будет записан результат. |
+| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Путь, который будет использоваться для внесения изменений. |
+| `new_extension` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Расширение, которое будет помещено в новый путь. |
+| `buffer` | `@char` | output buffer, в который будет записан результат. |
 | `buffer_size` | `size_t` | Размер output buffer, в который будет записан результат. |
 
 ```c
@@ -59,10 +61,10 @@ CWK_PUBLIC size_t cwk_path_change_extension ( const char * path , const char * n
 
 **Результат:** Возвращает общий размер вывода, если бы он не был усечен.
 
-**Форма вызова:**
+**Форма вызова [`cwk_path_change_extension`](../os.lm2#L5006):**
 
 ```lm2
-os\path\cwalk\cwk_path_change_extension(path := input_path; new_extension := input_new_extension; buffer := input_buffer; buffer_size := input_buffer_size)
+os\path\cwalk\cwk_path_change_extension(input_path input_new_extension input_buffer input_buffer_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -75,11 +77,11 @@ os\path\cwalk\cwk_path_change_extension(path := input_path; new_extension := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `const char *` | Исходный путь, который получит новый корень. |
-| `new_root` | `const char *` | Новый корень, который будет помещен в путь. |
-| `buffer` | `char *` | output buffer, в который записывается результат. |
+| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Исходный путь, который получит новый корень. |
+| `new_root` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Новый корень, который будет помещен в путь. |
+| `buffer` | `@char` | output buffer, в который записывается результат. |
 | `buffer_size` | `size_t` | Размер output buffer, в который записывается результат. |
 
 ```c
@@ -93,10 +95,10 @@ CWK_PUBLIC size_t cwk_path_change_root ( const char * path , const char * new_ro
 
 **Результат:** Возвращает общее количество символов нового пути.
 
-**Форма вызова:**
+**Форма вызова [`cwk_path_change_root`](../os.lm2#L5023):**
 
 ```lm2
-os\path\cwalk\cwk_path_change_root(path := input_path; new_root := input_new_root; buffer := input_buffer; buffer_size := input_buffer_size)
+os\path\cwalk\cwk_path_change_root(input_path input_new_root input_buffer input_buffer_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -109,11 +111,11 @@ os\path\cwalk\cwk_path_change_root(path := input_path; new_root := input_new_roo
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `segment` | `struct cwk_segment *` | Сегмент, который будет модификатором. |
-| `value` | `const char *` | Новое содержание сегмента. |
-| `buffer` | `char *` | buffer, в который будет записан измененный путь. |
+| `segment` | `c.lmx_text_paths_cwalk_struct_cwk_segment_f2be711500` | Сегмент, который будет модификатором. |
+| `value` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Новое содержание сегмента. |
+| `buffer` | `@char` | buffer, в который будет записан измененный путь. |
 | `buffer_size` | `size_t` | Размер output buffer. |
 
 ```c
@@ -126,10 +128,10 @@ CWK_PUBLIC size_t cwk_path_change_segment ( struct cwk_segment * segment , const
 
 **Результат:** Возвращает общий размер, который был бы записан, если бы выходные данные не были усечены.
 
-**Форма вызова:**
+**Форма вызова [`cwk_path_change_segment`](../os.lm2#L5143):**
 
 ```lm2
-os\path\cwalk\cwk_path_change_segment(segment := input_segment; value := input_value; buffer := input_buffer; buffer_size := input_buffer_size)
+os\path\cwalk\cwk_path_change_segment(input_segment input_value input_buffer input_buffer_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -142,11 +144,11 @@ os\path\cwalk\cwk_path_change_segment(segment := input_segment; value := input_v
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `const char *` | Абсолютный базовый путь, к которому будет применен относительный путь. |
-| `path` | `const char *` | Относительный путь, который будет применен к базовому пути. |
-| `buffer` | `char *` | buffer, в который будет записан результат. |
+| `base` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Абсолютный базовый путь, к которому будет применен относительный путь. |
+| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Относительный путь, который будет применен к базовому пути. |
+| `buffer` | `@char` | buffer, в который будет записан результат. |
 | `buffer_size` | `size_t` | Размер buffer результатов. |
 
 ```c
@@ -159,10 +161,10 @@ CWK_PUBLIC size_t cwk_path_get_absolute ( const char * base , const char * path 
 
 **Результат:** Возвращает общее количество символов нового абсолютного пути.
 
-**Форма вызова:**
+**Форма вызова [`cwk_path_get_absolute`](../os.lm2#L4955):**
 
 ```lm2
-os\path\cwalk\cwk_path_get_absolute(base := input_base; path := input_path; buffer := input_buffer; buffer_size := input_buffer_size)
+os\path\cwalk\cwk_path_get_absolute(input_base input_path input_buffer input_buffer_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -175,11 +177,11 @@ os\path\cwalk\cwk_path_get_absolute(base := input_base; path := input_path; buff
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `const char *` | Путь, который будет проверен. |
-| `basename` | `const char * *` | Вывод pointer базового имени. |
-| `length` | `size_t *` | Вывод длины базового имени. Это значение может быть нулевым, если оно не требуется. |
+| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Путь, который будет проверен. |
+| `basename` | `c.lmx_text_paths_cwalk_readonly_char_a1e5e4b02c` | Вывод pointer базового имени. |
+| `length` | `@size_t` | Вывод длины базового имени. Это значение может быть нулевым, если оно не требуется. |
 
 ```c
 CWK_PUBLIC void cwk_path_get_basename ( const char * path , const char * * basename , size_t * length )
@@ -191,10 +193,10 @@ CWK_PUBLIC void cwk_path_get_basename ( const char * path , const char * * basen
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cwk_path_get_basename`](../os.lm2#L5059):**
 
 ```lm2
-os\path\cwalk\cwk_path_get_basename(path := input_path; basename := input_basename; length := input_length)
+os\path\cwalk\cwk_path_get_basename(input_path input_basename input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -207,10 +209,10 @@ os\path\cwalk\cwk_path_get_basename(path := input_path; basename := input_basena
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `const char *` | Путь, который будет проверен. |
-| `length` | `size_t *` | Длина имени каталога. |
+| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Путь, который будет проверен. |
+| `length` | `@size_t` | Длина имени каталога. |
 
 ```c
 CWK_PUBLIC void cwk_path_get_dirname ( const char * path , size_t * length )
@@ -222,10 +224,10 @@ CWK_PUBLIC void cwk_path_get_dirname ( const char * path , size_t * length )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cwk_path_get_dirname`](../os.lm2#L5102):**
 
 ```lm2
-os\path\cwalk\cwk_path_get_dirname(path := input_path; length := input_length)
+os\path\cwalk\cwk_path_get_dirname(input_path input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -238,11 +240,11 @@ os\path\cwalk\cwk_path_get_dirname(path := input_path; length := input_length)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `const char *` | Путь, который будет проверен. |
-| `extension` | `const char * *` | Вывод pointer расширения. |
-| `length` | `size_t *` | Вывод длины расширения. |
+| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Путь, который будет проверен. |
+| `extension` | `c.lmx_text_paths_cwalk_readonly_char_a1e5e4b02c` | Вывод pointer расширения. |
+| `length` | `@size_t` | Вывод длины расширения. |
 
 ```c
 CWK_PUBLIC bool cwk_path_get_extension ( const char * path , const char * * extension , size_t * length )
@@ -254,10 +256,10 @@ CWK_PUBLIC bool cwk_path_get_extension ( const char * path , const char * * exte
 
 **Результат:** Возвращает true, если расширение найдено, или false в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`cwk_path_get_extension`](../os.lm2#L5074):**
 
 ```lm2
-os\path\cwalk\cwk_path_get_extension(path := input_path; extension := input_extension; length := input_length)
+os\path\cwalk\cwk_path_get_extension(input_path input_extension input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -270,10 +272,10 @@ os\path\cwalk\cwk_path_get_extension(path := input_path; extension := input_exte
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `const char *` | Путь, который будет проверен. |
-| `segment` | `struct cwk_segment *` | Сегмент, который будет извлечен. |
+| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Путь, который будет проверен. |
+| `segment` | `c.lmx_text_paths_cwalk_struct_cwk_segment_f2be711500` | Сегмент, который будет извлечен. |
 
 ```c
 CWK_PUBLIC bool cwk_path_get_first_segment ( const char * path , struct cwk_segment * segment )
@@ -285,10 +287,10 @@ CWK_PUBLIC bool cwk_path_get_first_segment ( const char * path , struct cwk_segm
 
 **Результат:** Возвращает true, если сегмент есть, или false, если его нет.
 
-**Форма вызова:**
+**Форма вызова [`cwk_path_get_first_segment`](../os.lm2#L5037):**
 
 ```lm2
-os\path\cwalk\cwk_path_get_first_segment(path := input_path; segment := input_segment)
+os\path\cwalk\cwk_path_get_first_segment(input_path input_segment)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -301,10 +303,10 @@ os\path\cwalk\cwk_path_get_first_segment(path := input_path; segment := input_se
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path_base` | `const char *` | Базовый путь, который будет сравниваться с другим путем. |
-| `path_other` | `const char *` | Другой путь, который будет сравниваться с базовым путем. |
+| `path_base` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Базовый путь, который будет сравниваться с другим путем. |
+| `path_other` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Другой путь, который будет сравниваться с базовым путем. |
 
 ```c
 CWK_PUBLIC size_t cwk_path_get_intersection ( const char * path_base , const char * path_other )
@@ -316,10 +318,10 @@ CWK_PUBLIC size_t cwk_path_get_intersection ( const char * path_base , const cha
 
 **Результат:** Возвращает количество символов, которые являются общими в базовом пути.
 
-**Форма вызова:**
+**Форма вызова [`cwk_path_get_intersection`](../os.lm2#L4842):**
 
 ```lm2
-os\path\cwalk\cwk_path_get_intersection(path_base := input_path_base; path_other := input_path_other)
+os\path\cwalk\cwk_path_get_intersection(input_path_base input_path_other)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -332,10 +334,10 @@ os\path\cwalk\cwk_path_get_intersection(path_base := input_path_base; path_other
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `const char *` | Путь, который будет проверен. |
-| `segment` | `struct cwk_segment *` | Сегмент, который будет извлечен. |
+| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Путь, который будет проверен. |
+| `segment` | `c.lmx_text_paths_cwalk_struct_cwk_segment_f2be711500` | Сегмент, который будет извлечен. |
 
 ```c
 CWK_PUBLIC bool cwk_path_get_last_segment ( const char * path , struct cwk_segment * segment )
@@ -347,10 +349,10 @@ CWK_PUBLIC bool cwk_path_get_last_segment ( const char * path , struct cwk_segme
 
 **Результат:** Возвращает true, если сегмент есть, или false, если его нет.
 
-**Форма вызова:**
+**Форма вызова [`cwk_path_get_last_segment`](../os.lm2#L5045):**
 
 ```lm2
-os\path\cwalk\cwk_path_get_last_segment(path := input_path; segment := input_segment)
+os\path\cwalk\cwk_path_get_last_segment(input_path input_segment)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -363,9 +365,9 @@ os\path\cwalk\cwk_path_get_last_segment(path := input_path; segment := input_seg
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `segment` | `struct cwk_segment *` | Текущий сегмент, который будет переведен на следующий. |
+| `segment` | `c.lmx_text_paths_cwalk_struct_cwk_segment_f2be711500` | Текущий сегмент, который будет переведен на следующий. |
 
 ```c
 CWK_PUBLIC bool cwk_path_get_next_segment ( struct cwk_segment * segment )
@@ -377,10 +379,10 @@ CWK_PUBLIC bool cwk_path_get_next_segment ( struct cwk_segment * segment )
 
 **Результат:** Возвращает true, если был найден другой сегмент, или false в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`cwk_path_get_next_segment`](../os.lm2#L4913):**
 
 ```lm2
-os\path\cwalk\cwk_path_get_next_segment(segment := input_segment)
+os\path\cwalk\cwk_path_get_next_segment(input_segment)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -393,9 +395,9 @@ os\path\cwalk\cwk_path_get_next_segment(segment := input_segment)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `segment` | `struct cwk_segment *` | Текущий сегмент, который будет перенесен на предыдущий. |
+| `segment` | `c.lmx_text_paths_cwalk_struct_cwk_segment_f2be711500` | Текущий сегмент, который будет перенесен на предыдущий. |
 
 ```c
 CWK_PUBLIC bool cwk_path_get_previous_segment ( struct cwk_segment * segment )
@@ -407,10 +409,10 @@ CWK_PUBLIC bool cwk_path_get_previous_segment ( struct cwk_segment * segment )
 
 **Результат:** Возвращает true, если перед этим сегментом есть сегмент, или false в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`cwk_path_get_previous_segment`](../os.lm2#L4920):**
 
 ```lm2
-os\path\cwalk\cwk_path_get_previous_segment(segment := input_segment)
+os\path\cwalk\cwk_path_get_previous_segment(input_segment)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -423,11 +425,11 @@ os\path\cwalk\cwk_path_get_previous_segment(segment := input_segment)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base_directory` | `const char *` | Базовый путь, с которого начнется относительный путь. |
-| `path` | `const char *` | Целевой путь, на который будет указывать относительный путь. |
-| `buffer` | `char *` | buffer, в который будет записан результат. |
+| `base_directory` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Базовый путь, с которого начнется относительный путь. |
+| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Целевой путь, на который будет указывать относительный путь. |
+| `buffer` | `@char` | buffer, в который будет записан результат. |
 | `buffer_size` | `size_t` | Размер buffer результатов. |
 
 ```c
@@ -440,10 +442,10 @@ CWK_PUBLIC size_t cwk_path_get_relative ( const char * base_directory , const ch
 
 **Результат:** Возвращает общее количество символов полного пути.
 
-**Форма вызова:**
+**Форма вызова [`cwk_path_get_relative`](../os.lm2#L4938):**
 
 ```lm2
-os\path\cwalk\cwk_path_get_relative(base_directory := input_base_directory; path := input_path; buffer := input_buffer; buffer_size := input_buffer_size)
+os\path\cwalk\cwk_path_get_relative(input_base_directory input_path input_buffer input_buffer_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -456,10 +458,10 @@ os\path\cwalk\cwk_path_get_relative(base_directory := input_base_directory; path
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `const char *` | Путь, который будет проверен. |
-| `length` | `size_t *` | Вывод длины корня. |
+| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Путь, который будет проверен. |
+| `length` | `@size_t` | Вывод длины корня. |
 
 ```c
 CWK_PUBLIC void cwk_path_get_root ( const char * path , size_t * length )
@@ -471,10 +473,10 @@ CWK_PUBLIC void cwk_path_get_root ( const char * path , size_t * length )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cwk_path_get_root`](../os.lm2#L5109):**
 
 ```lm2
-os\path\cwalk\cwk_path_get_root(path := input_path; length := input_length)
+os\path\cwalk\cwk_path_get_root(input_path input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -487,9 +489,9 @@ os\path\cwalk\cwk_path_get_root(path := input_path; length := input_length)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `segment` | `const struct cwk_segment *` | Сегмент, который будет проверен. |
+| `segment` | `c.lmx_text_paths_cwalk_readonly_struct_cwk_segment_6250865533` | Сегмент, который будет проверен. |
 
 ```c
 CWK_PUBLIC enum cwk_segment_type cwk_path_get_segment_type ( const struct cwk_segment * segment )
@@ -501,10 +503,10 @@ CWK_PUBLIC enum cwk_segment_type cwk_path_get_segment_type ( const struct cwk_se
 
 **Результат:** Возвращает type сегмента.
 
-**Форма вызова:**
+**Форма вызова [`cwk_path_get_segment_type`](../os.lm2#L4901):**
 
 ```lm2
-os\path\cwalk\cwk_path_get_segment_type(segment := input_segment)
+os\path\cwalk\cwk_path_get_segment_type(input_segment)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -529,7 +531,7 @@ CWK_PUBLIC enum cwk_path_style cwk_path_get_style ( void )
 
 **Результат:** Возвращает текущую конфигурацию стиля пути.
 
-**Форма вызова:**
+**Форма вызова [`cwk_path_get_style`](../os.lm2#L5154):**
 
 ```lm2
 os\path\cwalk\cwk_path_get_style()
@@ -545,9 +547,9 @@ os\path\cwalk\cwk_path_get_style()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `const char *` | Путь, который будет проверен. |
+| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Путь, который будет проверен. |
 
 ```c
 CWK_PUBLIC enum cwk_path_style cwk_path_guess_style ( const char * path )
@@ -559,10 +561,10 @@ CWK_PUBLIC enum cwk_path_style cwk_path_guess_style ( const char * path )
 
 **Результат:** Возвращает стиль, который, скорее всего, используется для пути.
 
-**Форма вызова:**
+**Форма вызова [`cwk_path_guess_style`](../os.lm2#L4878):**
 
 ```lm2
-os\path\cwalk\cwk_path_guess_style(path := input_path)
+os\path\cwalk\cwk_path_guess_style(input_path)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -575,9 +577,9 @@ os\path\cwalk\cwk_path_guess_style(path := input_path)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `const char *` | Путь, который будет проверен. |
+| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Путь, который будет проверен. |
 
 ```c
 CWK_PUBLIC bool cwk_path_has_extension ( const char * path )
@@ -590,10 +592,10 @@ CWK_PUBLIC bool cwk_path_has_extension ( const char * path )
 
 **Результат:** Возвращает true, если путь имеет расширение, или false в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`cwk_path_has_extension`](../os.lm2#L4853):**
 
 ```lm2
-os\path\cwalk\cwk_path_has_extension(path := input_path)
+os\path\cwalk\cwk_path_has_extension(input_path)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -606,9 +608,9 @@ os\path\cwalk\cwk_path_has_extension(path := input_path)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `const char *` | Путь, который будет проверяться. |
+| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Путь, который будет проверяться. |
 
 ```c
 CWK_PUBLIC bool cwk_path_is_absolute ( const char * path )
@@ -620,10 +622,10 @@ CWK_PUBLIC bool cwk_path_is_absolute ( const char * path )
 
 **Результат:** Возвращает true, если путь абсолютный, или false в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`cwk_path_is_absolute`](../os.lm2#L4860):**
 
 ```lm2
-os\path\cwalk\cwk_path_is_absolute(path := input_path)
+os\path\cwalk\cwk_path_is_absolute(input_path)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -636,9 +638,9 @@ os\path\cwalk\cwk_path_is_absolute(path := input_path)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `const char *` | Путь, который будет проверяться. |
+| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Путь, который будет проверяться. |
 
 ```c
 CWK_PUBLIC bool cwk_path_is_relative ( const char * path )
@@ -650,10 +652,10 @@ CWK_PUBLIC bool cwk_path_is_relative ( const char * path )
 
 **Результат:** Возвращает true, если путь относительный, или false в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`cwk_path_is_relative`](../os.lm2#L4867):**
 
 ```lm2
-os\path\cwalk\cwk_path_is_relative(path := input_path)
+os\path\cwalk\cwk_path_is_relative(input_path)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -666,9 +668,9 @@ os\path\cwalk\cwk_path_is_relative(path := input_path)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const char *` | Параметр исходного C-объявления. |
+| `str` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | — |
 
 ```c
 CWK_PUBLIC bool cwk_path_is_separator ( const char * str )
@@ -680,10 +682,10 @@ CWK_PUBLIC bool cwk_path_is_separator ( const char * str )
 
 **Результат:** Возвращает true, если это разделитель, или false в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`cwk_path_is_separator`](../os.lm2#L4889):**
 
 ```lm2
-os\path\cwalk\cwk_path_is_separator(str := input_str)
+os\path\cwalk\cwk_path_is_separator(input_str)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -696,11 +698,11 @@ os\path\cwalk\cwk_path_is_separator(str := input_str)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path_a` | `const char *` | Первый путь, который приходит первым. |
-| `path_b` | `const char *` | Второй путь, следующий за первым. |
-| `buffer` | `char *` | buffer, в который будет записан результат. |
+| `path_a` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Первый путь, который приходит первым. |
+| `path_b` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Второй путь, следующий за первым. |
+| `buffer` | `@char` | buffer, в который будет записан результат. |
 | `buffer_size` | `size_t` | Размер buffer результатов. |
 
 ```c
@@ -713,10 +715,10 @@ CWK_PUBLIC size_t cwk_path_join ( const char * path_a , const char * path_b , ch
 
 **Результат:** Возвращает общее количество символов полного объединенного пути.
 
-**Форма вызова:**
+**Форма вызова [`cwk_path_join`](../os.lm2#L4972):**
 
 ```lm2
-os\path\cwalk\cwk_path_join(path_a := input_path_a; path_b := input_path_b; buffer := input_buffer; buffer_size := input_buffer_size)
+os\path\cwalk\cwk_path_join(input_path_a input_path_b input_buffer input_buffer_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -729,10 +731,10 @@ os\path\cwalk\cwk_path_join(path_a := input_path_a; path_b := input_path_b; buff
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `paths` | `const char * *` | array путей, которые будут соединены. |
-| `buffer` | `char *` | buffer, в который будет записан результат. |
+| `paths` | `c.lmx_text_paths_cwalk_readonly_char_a1e5e4b02c` | array путей, которые будут соединены. |
+| `buffer` | `@char` | buffer, в который будет записан результат. |
 | `buffer_size` | `size_t` | Размер buffer результатов. |
 
 ```c
@@ -745,10 +747,10 @@ CWK_PUBLIC size_t cwk_path_join_multiple ( const char * * paths , char * buffer 
 
 **Результат:** Возвращает общее количество символов полного объединенного пути.
 
-**Форма вызова:**
+**Форма вызова [`cwk_path_join_multiple`](../os.lm2#L5125):**
 
 ```lm2
-os\path\cwalk\cwk_path_join_multiple(paths := input_paths; buffer := input_buffer; buffer_size := input_buffer_size)
+os\path\cwalk\cwk_path_join_multiple(input_paths input_buffer input_buffer_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -761,10 +763,10 @@ os\path\cwalk\cwk_path_join_multiple(paths := input_paths; buffer := input_buffe
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `const char *` | Путь, который будет нормализован. |
-| `buffer` | `char *` | buffer, в который записывается новый путь. |
+| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Путь, который будет нормализован. |
+| `buffer` | `@char` | buffer, в который записывается новый путь. |
 | `buffer_size` | `size_t` | Размер buffer. |
 
 ```c
@@ -783,10 +785,10 @@ CWK_PUBLIC size_t cwk_path_normalize ( const char * path , char * buffer , size_
 
 **Результат:** Размер полного нормализованного пути, если он не был усечен.
 
-**Форма вызова:**
+**Форма вызова [`cwk_path_normalize`](../os.lm2#L5090):**
 
 ```lm2
-os\path\cwalk\cwk_path_normalize(path := input_path; buffer := input_buffer; buffer_size := input_buffer_size)
+os\path\cwalk\cwk_path_normalize(input_path input_buffer input_buffer_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -799,9 +801,9 @@ os\path\cwalk\cwk_path_normalize(path := input_path; buffer := input_buffer; buf
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `enum cwk_path_style` | Стиль, который будет использоваться в дальнейшем. |
+| `style` | `c.lmx_text_paths_cwalk_enum_cwk_path_style_6efb9a015f` | Стиль, который будет использоваться в дальнейшем. |
 
 ```c
 CWK_PUBLIC void cwk_path_set_style ( enum cwk_path_style style )
@@ -816,10 +818,10 @@ CWK_STYLE_UNIX: используйте косую черту в качестве
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cwk_path_set_style`](../os.lm2#L4828):**
 
 ```lm2
-os\path\cwalk\cwk_path_set_style(style := input_style)
+os\path\cwalk\cwk_path_set_style(input_style)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

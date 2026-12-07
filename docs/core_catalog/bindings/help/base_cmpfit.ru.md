@@ -4,21 +4,23 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_093ab4309a828439"></a>
 ## `mpfit`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `funct` | `mp_func` | Параметр исходного C-объявления. |
-| `m` | `int` | Параметр исходного C-объявления. |
-| `npar` | `int` | Параметр исходного C-объявления. |
-| `xall` | `double *` | Параметр исходного C-объявления. |
-| `pars` | `mp_par *` | Параметр исходного C-объявления. |
-| `config` | `mp_config *` | Параметр исходного C-объявления. |
-| `private_data` | `void *` | Параметр исходного C-объявления. |
-| `result` | `mp_result *` | Параметр исходного C-объявления. |
+| `funct` | `c.mp_func` | — |
+| `m` | `int` | — |
+| `npar` | `int` | — |
+| `xall` | `@double` | — |
+| `pars` | `@c.mp_par` | — |
+| `config` | `@c.mp_config` | — |
+| `private_data` | `@` | — |
+| `result` | `@c.mp_result` | — |
 
 ```c
 extern int mpfit ( mp_func funct , int m , int npar , double * xall , mp_par * pars , mp_config * config , void * private_data , mp_result * result )
@@ -139,10 +141,10 @@ wa4 — рабочий array длиной m.
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mpfit`](../math.lm2#L2672):**
 
 ```lm2
-math\fit\cmpfit\mpfit(funct := input_funct; m := input_m; npar := input_npar; xall := input_xall; pars := input_pars; config := input_config; private_data := input_private_data; result := input_result)
+math\fit\cmpfit\mpfit(input_funct input_m input_npar input_xall input_pars input_config input_private_data input_result)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

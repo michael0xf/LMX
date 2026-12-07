@@ -45,7 +45,7 @@ C99Help_platform_extra_apr_util:
             int: len
             return: int
             run:
-                return: document\binary\base64_encode_len(len := len)
+                return: document\binary\base64_encode_len(len)
     ---
     Tests:
         []char: file "platform_extra_apr_util.help.lm2"
@@ -59,7 +59,7 @@ C99Help_platform_extra_apr_util:
             return: int
             check:
                 int: input00_00 len
-                int: actual00 C99Help_platform_extra_apr_util\Examples\usage\run(len := input00_00)
+                int: actual00 C99Help_platform_extra_apr_util\Examples\usage\run(input00_00)
                 if: actual00 != (5)
                     return: 0
                 return: 1

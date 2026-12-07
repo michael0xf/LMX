@@ -1,0 +1,16 @@
+Numbers:
+    int: a
+    int: b
+    int: c
+    int: d
+    int: e
+    return: int
+    add:
+        return: a + b + c + d + e
+
+Example:
+    return: int
+    run:
+        throws: copy(@FxThrows\selection)
+        @: myOp asOperand(@Numbers\add, sys\priority("+"))
+        return: 1 myOp (2 3 4 5)

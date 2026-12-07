@@ -39,7 +39,7 @@
 
 - [`video\h264bsdAlloc`](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_5951aef988d939ad)
 
-  **Форма вызова:** Объявление f() в C99 не задаёт требования к argument
+  **Форма вызова `h264bsdAlloc`:** Объявление f() в C99 не задаёт требования к argument
 
   Источник: [h264bsd_decoder.h:88](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L88)
 
@@ -53,10 +53,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdAllocateDpbImage`](../../docs/core_catalog/bindings/video.lm2#L1596):**
 
   ```lm2
-  video\h264bsd\h264bsdAllocateDpbImage(dpb := input_dpb)
+  video\h264bsd\h264bsdAllocateDpbImage(input_dpb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -73,10 +73,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdCheckFrameNum`](../../docs/core_catalog/bindings/video.lm2#L867):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckFrameNum(pStrmData := input_pStrmData; maxFrameNum := input_maxFrameNum; frameNum := input_frameNum)
+  video\h264bsd\h264bsdCheckFrameNum(input_pStrmData input_maxFrameNum input_frameNum)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -93,10 +93,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdCheckGapsInFrameNum`](../../docs/core_catalog/bindings/video.lm2#L200):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckGapsInFrameNum(dpb := input_dpb; frameNum := input_frameNum; isRefPic := input_isRefPic; gapsAllowed := input_gapsAllowed)
+  video\h264bsd\h264bsdCheckGapsInFrameNum(input_dpb input_frameNum input_isRefPic input_gapsAllowed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -113,10 +113,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdCheckValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1659):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckValidParamSets(pStorage := input_pStorage)
+  video\h264bsd\h264bsdCheckValidParamSets(input_pStorage)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -133,10 +133,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdConvertToBGRA`](../../docs/core_catalog/bindings/video.lm2#L145):**
 
   ```lm2
-  video\h264bsd\h264bsdConvertToBGRA(width := input_width; height := input_height; data := input_data; pOutput := input_pOutput)
+  video\h264bsd\h264bsdConvertToBGRA(input_width input_height input_data input_pOutput)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -153,10 +153,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdConvertToRGBA`](../../docs/core_catalog/bindings/video.lm2#L155):**
 
   ```lm2
-  video\h264bsd\h264bsdConvertToRGBA(width := input_width; height := input_height; data := input_data; pOutput := input_pOutput)
+  video\h264bsd\h264bsdConvertToRGBA(input_width input_height input_data input_pOutput)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -173,10 +173,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdConvertToYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L165):**
 
   ```lm2
-  video\h264bsd\h264bsdConvertToYCbCrA(width := input_width; height := input_height; data := input_data; pOutput := input_pOutput)
+  video\h264bsd\h264bsdConvertToYCbCrA(input_width input_height input_data input_pOutput)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -193,10 +193,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdCroppingParams`](../../docs/core_catalog/bindings/video.lm2#L784):**
 
   ```lm2
-  video\h264bsd\h264bsdCroppingParams(pStorage := input_pStorage; croppingFlag := input_croppingFlag; left := input_left; width := input_width; top := input_top; height := input_height)
+  video\h264bsd\h264bsdCroppingParams(input_pStorage input_croppingFlag input_left input_width input_top input_height)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -213,10 +213,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdDecode`](../../docs/core_catalog/bindings/video.lm2#L807):**
 
   ```lm2
-  video\h264bsd\h264bsdDecode(pStorage := input_pStorage; byteStrm := input_byteStrm; len := input_len; picId := input_picId; readBytes := input_readBytes)
+  video\h264bsd\h264bsdDecode(input_pStorage input_byteStrm input_len input_picId input_readBytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -233,10 +233,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdDecodeExpGolombMapped`](../../docs/core_catalog/bindings/video.lm2#L1186):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeExpGolombMapped(pStrmData := input_pStrmData; value := input_value; isIntra := input_isIntra)
+  video\h264bsd\h264bsdDecodeExpGolombMapped(input_pStrmData input_value input_isIntra)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -253,10 +253,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdDecodeExpGolombSigned`](../../docs/core_catalog/bindings/video.lm2#L882):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeExpGolombSigned(pStrmData := input_pStrmData; value := input_value)
+  video\h264bsd\h264bsdDecodeExpGolombSigned(input_pStrmData input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -273,10 +273,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdDecodeExpGolombTruncated`](../../docs/core_catalog/bindings/video.lm2#L1170):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeExpGolombTruncated(pStrmData := input_pStrmData; value := input_value; greaterThanOne := input_greaterThanOne)
+  video\h264bsd\h264bsdDecodeExpGolombTruncated(input_pStrmData input_value input_greaterThanOne)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -293,10 +293,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdDecodeExpGolombUnsigned`](../../docs/core_catalog/bindings/video.lm2#L1153):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeExpGolombUnsigned(pStrmData := input_pStrmData; value := input_value)
+  video\h264bsd\h264bsdDecodeExpGolombUnsigned(input_pStrmData input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -313,10 +313,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdDecodeMacroblock`](../../docs/core_catalog/bindings/video.lm2#L505):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeMacroblock(pMb := input_pMb; pMbLayer := input_pMbLayer; currImage := input_currImage; dpb := input_dpb; qpY := input_qpY; mbNum := input_mbNum; constrainedIntraPredFlag := input_constrainedIntraPredFlag; data := input_data)
+  video\h264bsd\h264bsdDecodeMacroblock(input_pMb input_pMbLayer input_currImage input_dpb input_qpY input_mbNum input_constrainedIntraPredFlag input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -333,10 +333,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdDecodeMacroblockLayer`](../../docs/core_catalog/bindings/video.lm2#L923):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeMacroblockLayer(pStrmData := input_pStrmData; pMbLayer := input_pMbLayer; pMb := input_pMb; sliceType := input_sliceType; numRefIdxActive := input_numRefIdxActive)
+  video\h264bsd\h264bsdDecodeMacroblockLayer(input_pStrmData input_pMbLayer input_pMb input_sliceType input_numRefIdxActive)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -353,10 +353,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdDecodeNalUnit`](../../docs/core_catalog/bindings/video.lm2#L938):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeNalUnit(pStrmData := input_pStrmData; pNalUnit := input_pNalUnit)
+  video\h264bsd\h264bsdDecodeNalUnit(input_pStrmData input_pNalUnit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -373,10 +373,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdDecodePicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L588):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodePicOrderCnt(poc := input_poc; sps := input_sps; sliceHeader := input_sliceHeader; pNalUnit := input_pNalUnit)
+  video\h264bsd\h264bsdDecodePicOrderCnt(input_poc input_sps input_sliceHeader input_pNalUnit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -393,10 +393,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdDecodePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L972):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodePicParamSet(pStrmData := input_pStrmData; pPicParamSet := input_pPicParamSet)
+  video\h264bsd\h264bsdDecodePicParamSet(input_pStrmData input_pPicParamSet)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -414,10 +414,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdDecodeResidualBlockCavlc`](../../docs/core_catalog/bindings/video.lm2#L902):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeResidualBlockCavlc(pStrmData := input_pStrmData; coeffLevel := input_coeffLevel; nc := input_nc; maxNumCoeff := input_maxNumCoeff)
+  video\h264bsd\h264bsdDecodeResidualBlockCavlc(input_pStrmData input_coeffLevel input_nc input_maxNumCoeff)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -430,10 +430,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdDecodeSeiMessage`](../../docs/core_catalog/bindings/video.lm2#L1084):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeSeiMessage(pStrmData := input_pStrmData; pSeqParamSet := input_pSeqParamSet; pSeiMessage := input_pSeiMessage; numSliceGroups := input_numSliceGroups)
+  video\h264bsd\h264bsdDecodeSeiMessage(input_pStrmData input_pSeqParamSet input_pSeiMessage input_numSliceGroups)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -450,10 +450,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdDecodeSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L987):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeSeqParamSet(pStrmData := input_pStrmData; pSeqParamSet := input_pSeqParamSet)
+  video\h264bsd\h264bsdDecodeSeqParamSet(input_pStrmData input_pSeqParamSet)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -470,10 +470,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdDecodeSliceData`](../../docs/core_catalog/bindings/video.lm2#L1124):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeSliceData(pStrmData := input_pStrmData; pStorage := input_pStorage; currImage := input_currImage; pSliceHeader := input_pSliceHeader)
+  video\h264bsd\h264bsdDecodeSliceData(input_pStrmData input_pStorage input_currImage input_pSliceHeader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -490,10 +490,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdDecodeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L1256):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeSliceGroupMap(map := input_map; pps := input_pps; sliceGroupChangeCycle := input_sliceGroupChangeCycle; picWidth := input_picWidth; picHeight := input_picHeight)
+  video\h264bsd\h264bsdDecodeSliceGroupMap(input_map input_pps input_sliceGroupChangeCycle input_picWidth input_picHeight)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -510,10 +510,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdDecodeSliceHeader`](../../docs/core_catalog/bindings/video.lm2#L1105):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeSliceHeader(pStrmData := input_pStrmData; pSliceHeader := input_pSliceHeader; pSeqParamSet := input_pSeqParamSet; pPicParamSet := input_pPicParamSet; pNalUnit := input_pNalUnit)
+  video\h264bsd\h264bsdDecodeSliceHeader(input_pStrmData input_pSliceHeader input_pSeqParamSet input_pPicParamSet input_pNalUnit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -530,10 +530,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdDecodeVuiParameters`](../../docs/core_catalog/bindings/video.lm2#L1201):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeVuiParameters(pStrmData := input_pStrmData; pVuiParameters := input_pVuiParameters)
+  video\h264bsd\h264bsdDecodeVuiParameters(input_pStrmData input_pVuiParameters)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -550,10 +550,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdDpbOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L1584):**
 
   ```lm2
-  video\h264bsd\h264bsdDpbOutputPicture(dpb := input_dpb)
+  video\h264bsd\h264bsdDpbOutputPicture(input_dpb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -564,10 +564,10 @@
 
 - [`video\h264bsdFilterPicture`](../../docs/core_catalog/bindings/video.lm2#L361)
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdFilterPicture`](../../docs/core_catalog/bindings/video.lm2#L361):**
 
   ```lm2
-  video\h264bsd\h264bsdFilterPicture(image := input_image; mb := input_mb)
+  video\h264bsd\h264bsdFilterPicture(input_image input_mb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -580,10 +580,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdFlushBuffer`](../../docs/core_catalog/bindings/video.lm2#L1726):**
 
   ```lm2
-  video\h264bsd\h264bsdFlushBuffer(pStorage := input_pStorage)
+  video\h264bsd\h264bsdFlushBuffer(input_pStorage)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -600,10 +600,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdFree`](../../docs/core_catalog/bindings/video.lm2#L1733):**
 
   ```lm2
-  video\h264bsd\h264bsdFree(pStorage := input_pStorage)
+  video\h264bsd\h264bsdFree(input_pStorage)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -620,10 +620,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdInit`](../../docs/core_catalog/bindings/video.lm2#L614):**
 
   ```lm2
-  video\h264bsd\h264bsdInit(pStorage := input_pStorage; noOutputReordering := input_noOutputReordering)
+  video\h264bsd\h264bsdInit(input_pStorage input_noOutputReordering)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -640,10 +640,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdIsEndOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1667):**
 
   ```lm2
-  video\h264bsd\h264bsdIsEndOfPicture(pStorage := input_pStorage)
+  video\h264bsd\h264bsdIsEndOfPicture(input_pStorage)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -660,10 +660,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdIsStartOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1675):**
 
   ```lm2
-  video\h264bsd\h264bsdIsStartOfPicture(pStorage := input_pStorage)
+  video\h264bsd\h264bsdIsStartOfPicture(input_pStorage)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -676,10 +676,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdMatrixCoefficients`](../../docs/core_catalog/bindings/video.lm2#L1681):**
 
   ```lm2
-  video\h264bsd\h264bsdMatrixCoefficients(pStorage := input_pStorage)
+  video\h264bsd\h264bsdMatrixCoefficients(input_pStorage)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -696,10 +696,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdNextOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L763):**
 
   ```lm2
-  video\h264bsd\h264bsdNextOutputPicture(pStorage := input_pStorage; picId := input_picId; isIdrPic := input_isIdrPic; numErrMbs := input_numErrMbs)
+  video\h264bsd\h264bsdNextOutputPicture(input_pStorage input_picId input_isIdrPic input_numErrMbs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -716,10 +716,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdNextOutputPictureBGRA`](../../docs/core_catalog/bindings/video.lm2#L723):**
 
   ```lm2
-  video\h264bsd\h264bsdNextOutputPictureBGRA(pStorage := input_pStorage; picId := input_picId; isIdrPic := input_isIdrPic; numErrMbs := input_numErrMbs)
+  video\h264bsd\h264bsdNextOutputPictureBGRA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -736,10 +736,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdNextOutputPictureRGBA`](../../docs/core_catalog/bindings/video.lm2#L734):**
 
   ```lm2
-  video\h264bsd\h264bsdNextOutputPictureRGBA(pStorage := input_pStorage; picId := input_picId; isIdrPic := input_isIdrPic; numErrMbs := input_numErrMbs)
+  video\h264bsd\h264bsdNextOutputPictureRGBA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -756,10 +756,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdNextOutputPictureYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L745):**
 
   ```lm2
-  video\h264bsd\h264bsdNextOutputPictureYCbCrA(pStorage := input_pStorage; picId := input_picId; isIdrPic := input_isIdrPic; numErrMbs := input_numErrMbs)
+  video\h264bsd\h264bsdNextOutputPictureYCbCrA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -776,10 +776,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdPicHeight`](../../docs/core_catalog/bindings/video.lm2#L1689):**
 
   ```lm2
-  video\h264bsd\h264bsdPicHeight(pStorage := input_pStorage)
+  video\h264bsd\h264bsdPicHeight(input_pStorage)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -796,10 +796,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdPicWidth`](../../docs/core_catalog/bindings/video.lm2#L1697):**
 
   ```lm2
-  video\h264bsd\h264bsdPicWidth(pStorage := input_pStorage)
+  video\h264bsd\h264bsdPicWidth(input_pStorage)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -812,10 +812,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdProfile`](../../docs/core_catalog/bindings/video.lm2#L1703):**
 
   ```lm2
-  video\h264bsd\h264bsdProfile(pStorage := input_pStorage)
+  video\h264bsd\h264bsdProfile(input_pStorage)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -828,10 +828,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdSampleAspectRatio`](../../docs/core_catalog/bindings/video.lm2#L704):**
 
   ```lm2
-  video\h264bsd\h264bsdSampleAspectRatio(pStorage := input_pStorage; sarWidth := input_sarWidth; sarHeight := input_sarHeight)
+  video\h264bsd\h264bsdSampleAspectRatio(input_pStorage input_sarWidth input_sarHeight)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -847,10 +847,10 @@
   **Результат:** нет
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdSetCurrImageMbPointers`](../../docs/core_catalog/bindings/video.lm2#L333):**
 
   ```lm2
-  video\h264bsd\h264bsdSetCurrImageMbPointers(image := input_image; mbNum := input_mbNum)
+  video\h264bsd\h264bsdSetCurrImageMbPointers(input_image input_mbNum)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -867,10 +867,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdShutdown`](../../docs/core_catalog/bindings/video.lm2#L1754):**
 
   ```lm2
-  video\h264bsd\h264bsdShutdown(pStorage := input_pStorage)
+  video\h264bsd\h264bsdShutdown(input_pStorage)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -888,10 +888,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdVideoRange`](../../docs/core_catalog/bindings/video.lm2#L1717):**
 
   ```lm2
-  video\h264bsd\h264bsdVideoRange(pStorage := input_pStorage)
+  video\h264bsd\h264bsdVideoRange(input_pStorage)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -908,10 +908,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdWriteMacroblock`](../../docs/core_catalog/bindings/video.lm2#L374):**
 
   ```lm2
-  video\h264bsd\h264bsdWriteMacroblock(image := input_image; data := input_data)
+  video\h264bsd\h264bsdWriteMacroblock(input_image input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -928,10 +928,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdWriteOutputBlocks`](../../docs/core_catalog/bindings/video.lm2#L350):**
 
   ```lm2
-  video\h264bsd\h264bsdWriteOutputBlocks(image := input_image; mbNum := input_mbNum; data := input_data; residual := input_residual)
+  video\h264bsd\h264bsdWriteOutputBlocks(input_image input_mbNum input_data input_residual)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -947,10 +947,10 @@
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова:**
+  **Форма вызова [`nestegg_offset_seek`](../../docs/core_catalog/bindings/video.lm2#L2160):**
 
   ```lm2
-  video\nestegg\nestegg_offset_seek(context := input_context; offset := input_offset)
+  video\nestegg\nestegg_offset_seek(input_context input_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -968,10 +968,10 @@
   #NESTEGG_PACKET_HAS_KEYFRAME_UNKNOWN Неизвестное содержимое ключевого кадра packet.
   Ошибка -1.
 
-  **Форма вызова:**
+  **Форма вызова [`nestegg_packet_has_keyframe`](../../docs/core_catalog/bindings/video.lm2#L2651):**
 
   ```lm2
-  video\nestegg\nestegg_packet_has_keyframe(packet := input_packet)
+  video\nestegg\nestegg_packet_has_keyframe(input_packet)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -987,10 +987,10 @@
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова:**
+  **Форма вызова [`nestegg_read_total_frames_count`](../../docs/core_catalog/bindings/video.lm2#L2357):**
 
   ```lm2
-  video\nestegg\nestegg_read_total_frames_count(context := input_context; frames_out := input_frames_out)
+  video\nestegg\nestegg_read_total_frames_count(input_context input_frames_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1006,10 +1006,10 @@
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова:**
+  **Форма вызова [`nestegg_track_seek`](../../docs/core_catalog/bindings/video.lm2#L2495):**
 
   ```lm2
-  video\nestegg\nestegg_track_seek(context := input_context; track := input_track; tstamp := input_tstamp)
+  video\nestegg\nestegg_track_seek(input_context input_track input_tstamp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1022,10 +1022,10 @@
 
   Декодируйте и верните один "frame" аудио и увеличьте внутреннее время на (PLM_AUDIO_SAMPLES_PER_FRAME/частота выборки) секунд. Возвращенный samples_t действителен до следующего вызова plm_audio_decode() или до уничтожения аудиодекодера.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_audio_decode`](../../docs/core_catalog/bindings/video.lm2#L3243):**
 
   ```lm2
-  video\pl_mpeg\plm_audio_decode(self := input_self)
+  video\pl_mpeg\plm_audio_decode(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1038,10 +1038,10 @@
 
   Переведите внутренний таймер на несколько секунд и декодируйте видео/аудио до этого времени. Это вызовет video_decode_callback и audio_decode_callback любое количество раз. Пропуск frame не реализован, т.е. будет декодировано все до текущего момента.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_decode`](../../docs/core_catalog/bindings/video.lm2#L3056):**
 
   ```lm2
-  video\pl_mpeg\plm_decode(self := input_self; seconds := input_seconds)
+  video\pl_mpeg\plm_decode(input_self input_seconds)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1054,10 +1054,10 @@
 
   Декодируйте и возвращайте один аудиокадр. Возвращает NULL, если ни один frame не может быть декодирован (либо из-за того, что источник закончился, либо из-за повреждения данных). Если вы хотите декодировать только аудио, вам следует отключить видео с помощью plm_set_video_enabled(). Возвращенный plm_samples_t действителен до следующего вызова plm_decode_audio() или до вызова plm_destroy().
 
-  **Форма вызова:**
+  **Форма вызова [`plm_decode_audio`](../../docs/core_catalog/bindings/video.lm2#L3493):**
 
   ```lm2
-  video\pl_mpeg\plm_decode_audio(self := input_self)
+  video\pl_mpeg\plm_decode_audio(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1070,10 +1070,10 @@
 
   Декодируйте и возвращайте один видеокадр. Возвращает NULL, если ни один frame не может быть декодирован (либо из-за того, что источник закончился, либо из-за повреждения данных). Если вы хотите декодировать только видео, вам следует отключить звук с помощью plm_set_audio_enabled(). Возвращенный plm_frame_t действителен до следующего вызова plm_decode_video() или до вызова plm_destroy().
 
-  **Форма вызова:**
+  **Форма вызова [`plm_decode_video`](../../docs/core_catalog/bindings/video.lm2#L3481):**
 
   ```lm2
-  video\pl_mpeg\plm_decode_video(self := input_self)
+  video\pl_mpeg\plm_decode_video(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1086,10 +1086,10 @@
 
   Декодируйте и верните следующий packet. Возвращенный packet_t действителен до следующего вызова plm_demux_decode() или до уничтожения демультиплексора.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_demux_decode`](../../docs/core_catalog/bindings/video.lm2#L3353):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_decode(self := input_self)
+  video\pl_mpeg\plm_demux_decode(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1102,10 +1102,10 @@
 
   Найдите packet указанного type с номером PTS незадолго до указанного времени. Если force_intra — это TRUE, будут учитываться только packet, содержащие внутренний frame — это имеет смысл только в том случае, если type PLM_DEMUX_PACKET_VIDEO_1. Обратите внимание, что указанное время считается основанным на 0, независимо от первого PTS в источнике данных.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_demux_seek`](../../docs/core_catalog/bindings/video.lm2#L2915):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_seek(self := input_self; time := input_time; type := input_type; force_intra := input_force_intra)
+  video\pl_mpeg\plm_demux_seek(input_self input_time input_type input_force_intra)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1116,10 +1116,10 @@
 
 - [`video\plm_frame_to_abgr`](../../docs/core_catalog/bindings/video.lm2#L2963)
 
-  **Форма вызова:**
+  **Форма вызова [`plm_frame_to_abgr`](../../docs/core_catalog/bindings/video.lm2#L2963):**
 
   ```lm2
-  video\pl_mpeg\plm_frame_to_abgr(frame := input_frame; dest := input_dest; stride := input_stride)
+  video\pl_mpeg\plm_frame_to_abgr(input_frame input_dest input_stride)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1130,10 +1130,10 @@
 
 - [`video\plm_frame_to_argb`](../../docs/core_catalog/bindings/video.lm2#L2970)
 
-  **Форма вызова:**
+  **Форма вызова [`plm_frame_to_argb`](../../docs/core_catalog/bindings/video.lm2#L2970):**
 
   ```lm2
-  video\pl_mpeg\plm_frame_to_argb(frame := input_frame; dest := input_dest; stride := input_stride)
+  video\pl_mpeg\plm_frame_to_argb(input_frame input_dest input_stride)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1144,10 +1144,10 @@
 
 - [`video\plm_frame_to_bgr`](../../docs/core_catalog/bindings/video.lm2#L2977)
 
-  **Форма вызова:**
+  **Форма вызова [`plm_frame_to_bgr`](../../docs/core_catalog/bindings/video.lm2#L2977):**
 
   ```lm2
-  video\pl_mpeg\plm_frame_to_bgr(frame := input_frame; dest := input_dest; stride := input_stride)
+  video\pl_mpeg\plm_frame_to_bgr(input_frame input_dest input_stride)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1158,10 +1158,10 @@
 
 - [`video\plm_frame_to_bgra`](../../docs/core_catalog/bindings/video.lm2#L2984)
 
-  **Форма вызова:**
+  **Форма вызова [`plm_frame_to_bgra`](../../docs/core_catalog/bindings/video.lm2#L2984):**
 
   ```lm2
-  video\pl_mpeg\plm_frame_to_bgra(frame := input_frame; dest := input_dest; stride := input_stride)
+  video\pl_mpeg\plm_frame_to_bgra(input_frame input_dest input_stride)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1174,10 +1174,10 @@
 
   Преобразуйте данные YCrCb frame в чередующиеся данные RGB. stride определяет ширину buffer назначения в byte. Т.е. количество byte от одной строки к другой. stride должен быть не менее (frame->width * bytes_per_pixel). buffer, на который указывает *dest, должен иметь размер не менее (stride * frame->высота). Обратите внимание, что альфа-компонент buffer назначения всегда остается нетронутым.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_frame_to_rgb`](../../docs/core_catalog/bindings/video.lm2#L2995):**
 
   ```lm2
-  video\pl_mpeg\plm_frame_to_rgb(frame := input_frame; dest := input_dest; stride := input_stride)
+  video\pl_mpeg\plm_frame_to_rgb(input_frame input_dest input_stride)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1188,10 +1188,10 @@
 
 - [`video\plm_frame_to_rgba`](../../docs/core_catalog/bindings/video.lm2#L3002)
 
-  **Форма вызова:**
+  **Форма вызова [`plm_frame_to_rgba`](../../docs/core_catalog/bindings/video.lm2#L3002):**
 
   ```lm2
-  video\pl_mpeg\plm_frame_to_rgba(frame := input_frame; dest := input_dest; stride := input_stride)
+  video\pl_mpeg\plm_frame_to_rgba(input_frame input_dest input_stride)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1204,10 +1204,10 @@
 
   Получите частоту frame видеопотока в frame в секунду.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L3393):**
 
   ```lm2
-  video\pl_mpeg\plm_get_framerate(self := input_self)
+  video\pl_mpeg\plm_get_framerate(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1220,10 +1220,10 @@
 
   Ищите указанное время, зажатое между 0 -- длительность. Это можно использовать только тогда, когда базовый plm_buffer доступен для поиска, то есть для файлов, фиксированных buffer memory или buffer _for_appending. Если seek_exact равен TRUE, будет выполнен поиск точного времени, в противном случае будет выполнен поиск последнего внутреннего frame непосредственно перед желаемым временем. Точный поиск может быть медленным, поскольку все frame до искомого должны быть декодированы поверх предыдущего внутреннего frame. Если поиск увенчается успехом, эта function вызовет video_decode_callback ровно один раз с целевым frame. Если звук включен, он также будет вызывать audio_decode_callback любое количество раз, пока audio_lead_time не будет удовлетворен. Возвращает TRUE, если поиск удался, или FALSE, если frame не найден.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_seek`](../../docs/core_catalog/bindings/video.lm2#L3074):**
 
   ```lm2
-  video\pl_mpeg\plm_seek(self := input_self; time := input_time; seek_exact := input_seek_exact)
+  video\pl_mpeg\plm_seek(input_self input_time input_seek_exact)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1236,10 +1236,10 @@
 
   Аналогично plm_seek(), но не вызывает video_decode_callback, audio_decode_callback  и не предпринимает никаких попыток синхронизации звука. Возвращает найденный frame или NULL, если frame не найден.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_seek_frame`](../../docs/core_catalog/bindings/video.lm2#L3089):**
 
   ```lm2
-  video\pl_mpeg\plm_seek_frame(self := input_self; time := input_time; seek_exact := input_seek_exact)
+  video\pl_mpeg\plm_seek_frame(input_self input_time input_seek_exact)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1252,10 +1252,10 @@
 
   Установите callback для декодированных аудиосэмплов, используемых с plm_decode(). Если callback не установлен, аудиоданные будут игнорироваться и не декодироваться. parameter *user будет передан в ваш callback.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_set_audio_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3017):**
 
   ```lm2
-  video\pl_mpeg\plm_set_audio_decode_callback(self := input_self; fp := input_fp; user := input_user)
+  video\pl_mpeg\plm_set_audio_decode_callback(input_self input_fp input_user)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1268,10 +1268,10 @@
 
   Установите callback для декодированных видеокадров, используемых с помощью plm_decode(). Если callback не установлен, видеоданные будут игнорироваться и не декодироваться. parameter *user будет передан в ваш callback.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_set_video_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3032):**
 
   ```lm2
-  video\pl_mpeg\plm_set_video_decode_callback(self := input_self; fp := input_fp; user := input_user)
+  video\pl_mpeg\plm_set_video_decode_callback(input_self input_fp input_user)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1284,10 +1284,10 @@
 
   Декодируйте и верните один frame видео и увеличьте внутреннее время на 1/частоту frame в секундах. Возвращенный frame_t действителен до следующего вызова plm_video_decode() или до уничтожения видеодекодера.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_video_decode`](../../docs/core_catalog/bindings/video.lm2#L3568):**
 
   ```lm2
-  video\pl_mpeg\plm_video_decode(self := input_self)
+  video\pl_mpeg\plm_video_decode(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1300,10 +1300,10 @@
 
   Получите частоту frame в frame в секунду.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_video_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L3519):**
 
   ```lm2
-  video\pl_mpeg\plm_video_get_framerate(self := input_self)
+  video\pl_mpeg\plm_video_get_framerate(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1330,10 +1330,10 @@
   **Результат:** -ноль в случае успеха
   -error code (H264E_STATUS_*), в случае неудачи
 
-  **Форма вызова:**
+  **Форма вызова [`H264E_encode`](../../docs/core_catalog/bindings/video.lm2#L2100):**
 
   ```lm2
-  video\minih264\H264E_encode(enc := input_enc; scratch := input_scratch; run_param := input_run_param; frame := input_frame; coded_data := input_coded_data; sizeof_coded_data := input_sizeof_coded_data)
+  video\minih264\H264E_encode(input_enc input_scratch input_run_param input_frame input_coded_data input_sizeof_coded_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1362,10 +1362,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdExtractNalUnit`](../../docs/core_catalog/bindings/video.lm2#L1275):**
 
   ```lm2
-  video\h264bsd\h264bsdExtractNalUnit(pByteStream := input_pByteStream; len := input_len; pStrmData := input_pStrmData; readBytes := input_readBytes)
+  video\h264bsd\h264bsdExtractNalUnit(input_pByteStream input_len input_pStrmData input_readBytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1382,10 +1382,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdFlushBits`](../../docs/core_catalog/bindings/video.lm2#L822):**
 
   ```lm2
-  video\h264bsd\h264bsdFlushBits(pStrmData := input_pStrmData; numBits := input_numBits)
+  video\h264bsd\h264bsdFlushBits(input_pStrmData input_numBits)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1402,10 +1402,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdGetBits`](../../docs/core_catalog/bindings/video.lm2#L831):**
 
   ```lm2
-  video\h264bsd\h264bsdGetBits(pStrmData := input_pStrmData; numBits := input_numBits)
+  video\h264bsd\h264bsdGetBits(input_pStrmData input_numBits)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1422,10 +1422,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdIsByteAligned`](../../docs/core_catalog/bindings/video.lm2#L1767):**
 
   ```lm2
-  video\h264bsd\h264bsdIsByteAligned(arg1 := input_arg1)
+  video\h264bsd\h264bsdIsByteAligned(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1438,10 +1438,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdPredictSamples`](../../docs/core_catalog/bindings/video.lm2#L1301):**
 
   ```lm2
-  video\h264bsd\h264bsdPredictSamples(data := input_data; mv := input_mv; refPic := input_refPic; xA := input_xA; yA := input_yA; partX := input_partX; partY := input_partY; partWidth := input_partWidth; partHeight := input_partHeight)
+  video\h264bsd\h264bsdPredictSamples(input_data input_mv input_refPic input_xA input_yA input_partX input_partY input_partWidth input_partHeight)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1458,10 +1458,10 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdShowBits32`](../../docs/core_catalog/bindings/video.lm2#L1778):**
 
   ```lm2
-  video\h264bsd\h264bsdShowBits32(pStrmData := input_pStrmData)
+  video\h264bsd\h264bsdShowBits32(input_pStrmData)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1474,10 +1474,10 @@
 
   Чтобы получить для этого файл заголовка, либо вырежьте и вставьте заголовок, либо создайте jo_mpeg.h, #define JO_MPEG_HEADER_FILE_ONLY, а затем включите в него jo_mpeg.c.
 
-  **Форма вызова:**
+  **Форма вызова [`jo_write_mpeg`](../../docs/core_catalog/bindings/video.lm2#L2026):**
 
   ```lm2
-  video\jo_mpeg\jo_write_mpeg(fp := input_fp; rgbx := input_rgbx; width := input_width; height := input_height; fps := input_fps)
+  video\jo_mpeg\jo_write_mpeg(input_fp input_rgbx input_width input_height input_fps)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1490,10 +1490,10 @@
 
   Уничтожьте nestegg_packet и освободите связанную memory.
 
-  **Форма вызова:**
+  **Форма вызова [`nestegg_free_packet`](../../docs/core_catalog/bindings/video.lm2#L2660):**
 
   ```lm2
-  video\nestegg\nestegg_free_packet(packet := input_packet)
+  video\nestegg\nestegg_free_packet(input_packet)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1509,10 +1509,10 @@
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова:**
+  **Форма вызова [`nestegg_packet_additional_data`](../../docs/core_catalog/bindings/video.lm2#L2311):**
 
   ```lm2
-  video\nestegg\nestegg_packet_additional_data(packet := input_packet; id := input_id; data := input_data; length := input_length)
+  video\nestegg\nestegg_packet_additional_data(input_packet input_id input_data input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1528,10 +1528,10 @@
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова:**
+  **Форма вызова [`nestegg_packet_count`](../../docs/core_catalog/bindings/video.lm2#L2208):**
 
   ```lm2
-  video\nestegg\nestegg_packet_count(packet := input_packet; count := input_count)
+  video\nestegg\nestegg_packet_count(input_packet input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1547,10 +1547,10 @@
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова:**
+  **Форма вызова [`nestegg_packet_data`](../../docs/core_catalog/bindings/video.lm2#L2329):**
 
   ```lm2
-  video\nestegg\nestegg_packet_data(packet := input_packet; item := input_item; data := input_data; length := input_length)
+  video\nestegg\nestegg_packet_data(input_packet input_item input_data input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1566,10 +1566,10 @@
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова:**
+  **Форма вызова [`nestegg_packet_discard_padding`](../../docs/core_catalog/bindings/video.lm2#L2235):**
 
   ```lm2
-  video\nestegg\nestegg_packet_discard_padding(packet := input_packet; discard_padding := input_discard_padding)
+  video\nestegg\nestegg_packet_discard_padding(input_packet input_discard_padding)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1585,10 +1585,10 @@
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова:**
+  **Форма вызова [`nestegg_packet_duration`](../../docs/core_catalog/bindings/video.lm2#L2277):**
 
   ```lm2
-  video\nestegg\nestegg_packet_duration(packet := input_packet; duration := input_duration)
+  video\nestegg\nestegg_packet_duration(input_packet input_duration)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1607,10 +1607,10 @@
   #NESTEGG_PACKET_HAS_SIGNAL_BYTE_PARTITIONED Набор разбитых bit, информация о шифровании и разделении считывается из packet.
   Ошибка -1.
 
-  **Форма вызова:**
+  **Форма вызова [`nestegg_packet_encryption`](../../docs/core_catalog/bindings/video.lm2#L2643):**
 
   ```lm2
-  video\nestegg\nestegg_packet_encryption(packet := input_packet)
+  video\nestegg\nestegg_packet_encryption(input_packet)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1626,10 +1626,10 @@
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова:**
+  **Форма вызова [`nestegg_packet_end_offset`](../../docs/core_catalog/bindings/video.lm2#L2250):**
 
   ```lm2
-  video\nestegg\nestegg_packet_end_offset(packet := input_packet; end_offset := input_end_offset)
+  video\nestegg\nestegg_packet_end_offset(input_packet input_end_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1645,10 +1645,10 @@
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова:**
+  **Форма вызова [`nestegg_packet_iv`](../../docs/core_catalog/bindings/video.lm2#L2194):**
 
   ```lm2
-  video\nestegg\nestegg_packet_iv(packet := input_packet; iv := input_iv; length := input_length)
+  video\nestegg\nestegg_packet_iv(input_packet input_iv input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1664,10 +1664,10 @@
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова:**
+  **Форма вызова [`nestegg_packet_offsets`](../../docs/core_catalog/bindings/video.lm2#L2177):**
 
   ```lm2
-  video\nestegg\nestegg_packet_offsets(packet := input_packet; partition_offsets := input_partition_offsets; num_offsets := input_num_offsets)
+  video\nestegg\nestegg_packet_offsets(input_packet input_partition_offsets input_num_offsets)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1683,10 +1683,10 @@
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова:**
+  **Форма вызова [`nestegg_packet_reference_block`](../../docs/core_catalog/bindings/video.lm2#L2263):**
 
   ```lm2
-  video\nestegg\nestegg_packet_reference_block(packet := input_packet; reference_block := input_reference_block)
+  video\nestegg\nestegg_packet_reference_block(input_packet input_reference_block)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1702,10 +1702,10 @@
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова:**
+  **Форма вызова [`nestegg_packet_track`](../../docs/core_catalog/bindings/video.lm2#L2221):**
 
   ```lm2
-  video\nestegg\nestegg_packet_track(packet := input_packet; track := input_track)
+  video\nestegg\nestegg_packet_track(input_packet input_track)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1721,10 +1721,10 @@
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова:**
+  **Форма вызова [`nestegg_packet_tstamp`](../../docs/core_catalog/bindings/video.lm2#L2290):**
 
   ```lm2
-  video\nestegg\nestegg_packet_tstamp(packet := input_packet; tstamp := input_tstamp)
+  video\nestegg\nestegg_packet_tstamp(input_packet input_tstamp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1740,10 +1740,10 @@
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова:**
+  **Форма вызова [`nestegg_read_last_packet`](../../docs/core_catalog/bindings/video.lm2#L2560):**
 
   ```lm2
-  video\nestegg\nestegg_read_last_packet(context := input_context; track := input_track; packet := input_packet)
+  video\nestegg\nestegg_read_last_packet(input_context input_track input_packet)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1760,10 +1760,10 @@
   0 Конец stream.
   Ошибка -1.
 
-  **Форма вызова:**
+  **Форма вызова [`nestegg_read_packet`](../../docs/core_catalog/bindings/video.lm2#L2386):**
 
   ```lm2
-  video\nestegg\nestegg_read_packet(context := input_context; packet := input_packet)
+  video\nestegg\nestegg_read_packet(input_context input_packet)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1779,10 +1779,10 @@
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова:**
+  **Форма вызова [`nestegg_track_audio_params`](../../docs/core_catalog/bindings/video.lm2#L2511):**
 
   ```lm2
-  video\nestegg\nestegg_track_audio_params(context := input_context; track := input_track; params := input_params)
+  video\nestegg\nestegg_track_audio_params(input_context input_track input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1798,10 +1798,10 @@
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова:**
+  **Форма вызова [`nestegg_track_codec_data`](../../docs/core_catalog/bindings/video.lm2#L2580):**
 
   ```lm2
-  video\nestegg\nestegg_track_codec_data(context := input_context; track := input_track; item := input_item; data := input_data; length := input_length)
+  video\nestegg\nestegg_track_codec_data(input_context input_track input_item input_data input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1817,10 +1817,10 @@
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова:**
+  **Форма вызова [`nestegg_track_codec_data_count`](../../docs/core_catalog/bindings/video.lm2#L2478):**
 
   ```lm2
-  video\nestegg\nestegg_track_codec_data_count(context := input_context; track := input_track; count := input_count)
+  video\nestegg\nestegg_track_codec_data_count(input_context input_track input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1841,10 +1841,10 @@
   #NESTEGG_CODEC_UNKNOWN Кодек дорожки неизвестен.
   Ошибка -1.
 
-  **Форма вызова:**
+  **Форма вызова [`nestegg_track_codec_id`](../../docs/core_catalog/bindings/video.lm2#L2402):**
 
   ```lm2
-  video\nestegg\nestegg_track_codec_id(context := input_context; track := input_track)
+  video\nestegg\nestegg_track_codec_id(input_context input_track)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1860,10 +1860,10 @@
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова:**
+  **Форма вызова [`nestegg_track_content_enc_key_id`](../../docs/core_catalog/bindings/video.lm2#L2461):**
 
   ```lm2
-  video\nestegg\nestegg_track_content_enc_key_id(context := input_context; track := input_track; content_enc_key_id := input_content_enc_key_id; content_enc_key_id_length := input_content_enc_key_id_length)
+  video\nestegg\nestegg_track_content_enc_key_id(input_context input_track input_content_enc_key_id input_content_enc_key_id_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1879,10 +1879,10 @@
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова:**
+  **Форма вызова [`nestegg_track_count`](../../docs/core_catalog/bindings/video.lm2#L2145):**
 
   ```lm2
-  video\nestegg\nestegg_track_count(context := input_context; tracks := input_tracks)
+  video\nestegg\nestegg_track_count(input_context input_tracks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1898,10 +1898,10 @@
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова:**
+  **Форма вызова [`nestegg_track_default_duration`](../../docs/core_catalog/bindings/video.lm2#L2544):**
 
   ```lm2
-  video\nestegg\nestegg_track_default_duration(context := input_context; track := input_track; duration := input_duration)
+  video\nestegg\nestegg_track_default_duration(input_context input_track input_duration)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1918,10 +1918,10 @@
   #NESTEGG_ENCODING_ENCRYPTION Трек зашифрован и сжат.
   Ошибка -1.
 
-  **Форма вызова:**
+  **Форма вызова [`nestegg_track_encoding`](../../docs/core_catalog/bindings/video.lm2#L2411):**
 
   ```lm2
-  video\nestegg\nestegg_track_encoding(context := input_context; track := input_track)
+  video\nestegg\nestegg_track_encoding(input_context input_track)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1939,10 +1939,10 @@
   #NESTEGG_TRACK_UNKNOWN type трека неизвестен.
   Ошибка -1.
 
-  **Форма вызова:**
+  **Форма вызова [`nestegg_track_type`](../../docs/core_catalog/bindings/video.lm2#L2420):**
 
   ```lm2
-  video\nestegg\nestegg_track_type(context := input_context; track := input_track)
+  video\nestegg\nestegg_track_type(input_context input_track)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1958,10 +1958,10 @@
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова:**
+  **Форма вызова [`nestegg_track_video_params`](../../docs/core_catalog/bindings/video.lm2#L2527):**
 
   ```lm2
-  video\nestegg\nestegg_track_video_params(context := input_context; track := input_track; params := input_params)
+  video\nestegg\nestegg_track_video_params(input_context input_track input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1974,10 +1974,10 @@
 
   ---------------------------------------------------------------------------- plm_audio public API Декодирование MPEG-1 Audio Layer II ("mp2") данных в необработанные образцы
 
-  **Форма вызова:**
+  **Форма вызова [`plm_audio_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L2839):**
 
   ```lm2
-  video\pl_mpeg\plm_audio_create_with_buffer(buffer := input_buffer; destroy_when_done := input_destroy_when_done)
+  video\pl_mpeg\plm_audio_create_with_buffer(input_buffer input_destroy_when_done)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1990,10 +1990,10 @@
 
   Уничтожьте аудиодекодер и освободите все данные.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_audio_destroy`](../../docs/core_catalog/bindings/video.lm2#L3252):**
 
   ```lm2
-  video\pl_mpeg\plm_audio_destroy(self := input_self)
+  video\pl_mpeg\plm_audio_destroy(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2006,10 +2006,10 @@
 
   Получите частоту дискретизации в выборках в секунду.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_audio_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3219):**
 
   ```lm2
-  video\pl_mpeg\plm_audio_get_samplerate(self := input_self)
+  video\pl_mpeg\plm_audio_get_samplerate(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2022,10 +2022,10 @@
 
   Получите текущее внутреннее время в секундах.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_audio_get_time`](../../docs/core_catalog/bindings/video.lm2#L3209):**
 
   ```lm2
-  video\pl_mpeg\plm_audio_get_time(self := input_self)
+  video\pl_mpeg\plm_audio_get_time(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2038,10 +2038,10 @@
 
   Узнайте, закончился ли файл. Это будет очищено при перемотке назад.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_audio_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3225):**
 
   ```lm2
-  video\pl_mpeg\plm_audio_has_ended(self := input_self)
+  video\pl_mpeg\plm_audio_has_ended(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2054,10 +2054,10 @@
 
   Узнайте, был ли найден заголовок frame, и мы сможем точно сообщить о частоте дискретизации.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_audio_has_header`](../../docs/core_catalog/bindings/video.lm2#L3231):**
 
   ```lm2
-  video\pl_mpeg\plm_audio_has_header(self := input_self)
+  video\pl_mpeg\plm_audio_has_header(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2070,10 +2070,10 @@
 
   Перемотка внутреннего buffer. См. plm_buffer_rewind().
 
-  **Форма вызова:**
+  **Форма вызова [`plm_audio_rewind`](../../docs/core_catalog/bindings/video.lm2#L3258):**
 
   ```lm2
-  video\pl_mpeg\plm_audio_rewind(self := input_self)
+  video\pl_mpeg\plm_audio_rewind(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2086,10 +2086,10 @@
 
   Установите текущее внутреннее время в секундах. Это полезно только в том случае, если вы манипулируете базовым видеобуфером и хотите установить правильные timestamp.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_audio_set_time`](../../docs/core_catalog/bindings/video.lm2#L2811):**
 
   ```lm2
-  video\pl_mpeg\plm_audio_set_time(self := input_self; time := input_time)
+  video\pl_mpeg\plm_audio_set_time(input_self input_time)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2102,10 +2102,10 @@
 
   Создайте пустой buffer с начальной емкостью. buffer будет расти по мере необходимости. Декодированные данные *не* будут отброшены. Это можно использовать при загрузке файла по сети без необходимости регулирования загрузки. Это также позволяет осуществлять поиск по уже загруженным данным.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_buffer_create_for_appending`](../../docs/core_catalog/bindings/video.lm2#L3607):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_create_for_appending(initial_capacity := input_initial_capacity)
+  video\pl_mpeg\plm_buffer_create_for_appending(input_initial_capacity)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2116,10 +2116,10 @@
 
 - [`video\plm_buffer_create_with_callbacks`](../../docs/core_catalog/bindings/video.lm2#L2771)
 
-  **Форма вызова:**
+  **Форма вызова [`plm_buffer_create_with_callbacks`](../../docs/core_catalog/bindings/video.lm2#L2771):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_create_with_callbacks(load_callback := input_load_callback; seek_callback := input_seek_callback; tell_callback := input_tell_callback; length := input_length; user := input_user)
+  video\pl_mpeg\plm_buffer_create_with_callbacks(input_load_callback input_seek_callback input_tell_callback input_length input_user)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2132,10 +2132,10 @@
 
   Создайте пустой buffer с начальной емкостью. buffer будет расти по мере необходимости. Данные, которые уже были прочитаны, будут удалены.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_buffer_create_with_capacity`](../../docs/core_catalog/bindings/video.lm2#L3595):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_create_with_capacity(capacity := input_capacity)
+  video\pl_mpeg\plm_buffer_create_with_capacity(input_capacity)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2148,10 +2148,10 @@
 
   Создайте instance buffer с file handle. Передайте TRUE в close_when_done, чтобы позволить plmpeg вызывать fclose() для handle при вызове plm_destroy().
 
-  **Форма вызова:**
+  **Форма вызова [`plm_buffer_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L2785):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_create_with_file(fh := input_fh; close_when_done := input_close_when_done)
+  video\pl_mpeg\plm_buffer_create_with_file(input_fh input_close_when_done)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2164,10 +2164,10 @@
 
   Создайте instance buffer с именем файла. Возвращает NULL, если файл не удалось открыть.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_buffer_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L2743):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_create_with_filename(filename := input_filename)
+  video\pl_mpeg\plm_buffer_create_with_filename(input_filename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2180,10 +2180,10 @@
 
   Создайте instance buffer с pointer на memory в качестве источника. Предполагается, что весь файл находится в memory. byte не копируются. Передайте 1 в free_when_done, чтобы позволить plmpeg вызывать free() по pointer при вызове plm_destroy().
 
-  **Форма вызова:**
+  **Форма вызова [`plm_buffer_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3185):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_create_with_memory(bytes := input_bytes; length := input_length; free_when_done := input_free_when_done)
+  video\pl_mpeg\plm_buffer_create_with_memory(input_bytes input_length input_free_when_done)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2196,10 +2196,10 @@
 
   Уничтожить instance buffer и освободить все данные
 
-  **Форма вызова:**
+  **Форма вызова [`plm_buffer_destroy`](../../docs/core_catalog/bindings/video.lm2#L3295):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_destroy(self := input_self)
+  video\pl_mpeg\plm_buffer_destroy(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2212,10 +2212,10 @@
 
   Получите количество оставшихся (пока непрочитанных) byte в buffer. Это может быть полезно для ограничения записи.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_buffer_get_remaining`](../../docs/core_catalog/bindings/video.lm2#L3279):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_get_remaining(self := input_self)
+  video\pl_mpeg\plm_buffer_get_remaining(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2228,10 +2228,10 @@
 
   Получите общий размер. Для файлов возвращается размер файла. Для всех остальных type он возвращает количество byte, находящихся в данный момент в buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_buffer_get_size`](../../docs/core_catalog/bindings/video.lm2#L3286):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_get_size(self := input_self)
+  video\pl_mpeg\plm_buffer_get_size(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2244,10 +2244,10 @@
 
   Узнайте, находится ли позиция чтения buffer в конце и больше не ожидается данных.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_buffer_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3269):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_has_ended(self := input_self)
+  video\pl_mpeg\plm_buffer_has_ended(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2260,10 +2260,10 @@
 
   Перемотка buffer обратно в начало. При загрузке из file handle также осуществляется переход к началу файла.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_buffer_rewind`](../../docs/core_catalog/bindings/video.lm2#L3302):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_rewind(self := input_self)
+  video\pl_mpeg\plm_buffer_rewind(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2276,10 +2276,10 @@
 
   Установите callback, который вызывается всякий раз, когда buffer требуется больше данных.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_buffer_set_load_callback`](../../docs/core_catalog/bindings/video.lm2#L2825):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_set_load_callback(self := input_self; fp := input_fp; user := input_user)
+  video\pl_mpeg\plm_buffer_set_load_callback(input_self input_fp input_user)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2292,10 +2292,10 @@
 
   Отметьте текущую длину в byte как конец этого buffer и сообщите, что в него больше не будет записываться данных. Эту function следует вызывать сразу после последнего plm_buffer_write(). Для buffer _with_capacity это очищается с помощью plm_buffer_rewind().
 
-  **Форма вызова:**
+  **Форма вызова [`plm_buffer_signal_end`](../../docs/core_catalog/bindings/video.lm2#L3310):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_signal_end(self := input_self)
+  video\pl_mpeg\plm_buffer_signal_end(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2308,10 +2308,10 @@
 
   Скопируйте данные в buffer. Если записываемые данные превышают доступное пространство, buffer будет realloc() с большей емкостью. Возвращает количество записанных byte. Длина всегда будет такой же, как переданная, за исключением случаев, когда был создан buffer _with_memory(), для которого _write() запрещен.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_buffer_write`](../../docs/core_catalog/bindings/video.lm2#L2895):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_write(self := input_self; bytes := input_bytes; length := input_length)
+  video\pl_mpeg\plm_buffer_write(input_self input_bytes input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2324,10 +2324,10 @@
 
   Создайте instance plmpeg с plm_buffer в качестве источника. Передайте TRUE в destroy_when_done, чтобы позволить plmpeg вызывать plm_buffer_destroy() в buffer при вызове plm_destroy().
 
-  **Форма вызова:**
+  **Форма вызова [`plm_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L2865):**
 
   ```lm2
-  video\pl_mpeg\plm_create_with_buffer(buffer := input_buffer; destroy_when_done := input_destroy_when_done)
+  video\pl_mpeg\plm_create_with_buffer(input_buffer input_destroy_when_done)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2340,10 +2340,10 @@
 
   Создайте instance plmpeg с file handle. Передайте TRUE в close_when_done, чтобы позволить plmpeg вызывать fclose() для handle при вызове plm_destroy().
 
-  **Форма вызова:**
+  **Форма вызова [`plm_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L2798):**
 
   ```lm2
-  video\pl_mpeg\plm_create_with_file(fh := input_fh; close_when_done := input_close_when_done)
+  video\pl_mpeg\plm_create_with_file(input_fh input_close_when_done)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2356,10 +2356,10 @@
 
   Создайте instance plmpeg с именем файла. Возвращает NULL, если файл не удалось открыть.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L2753):**
 
   ```lm2
-  video\pl_mpeg\plm_create_with_filename(filename := input_filename)
+  video\pl_mpeg\plm_create_with_filename(input_filename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2370,10 +2370,10 @@
 
 - [`video\plm_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3198)
 
-  **Форма вызова:**
+  **Форма вызова [`plm_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3198):**
 
   ```lm2
-  video\pl_mpeg\plm_create_with_memory(bytes := input_bytes; length := input_length; free_when_done := input_free_when_done)
+  video\pl_mpeg\plm_create_with_memory(input_bytes input_length input_free_when_done)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2386,10 +2386,10 @@
 
   Создайте демультиплексор с plm_buffer в качестве источника. При этом также будет предпринята попытка прочитать заголовки пакета и системы из buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_demux_create`](../../docs/core_catalog/bindings/video.lm2#L2852):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_create(buffer := input_buffer; destroy_when_done := input_destroy_when_done)
+  video\pl_mpeg\plm_demux_create(input_buffer input_destroy_when_done)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2402,10 +2402,10 @@
 
   Уничтожьте демультиплексор и освободите все данные.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_demux_destroy`](../../docs/core_catalog/bindings/video.lm2#L3362):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_destroy(self := input_self)
+  video\pl_mpeg\plm_demux_destroy(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2418,10 +2418,10 @@
 
   Получите продолжительность для указанного type packet, то есть интервал между первым PTS и последним PTS в источнике данных. Это имеет смысл только в том случае, если базовым источником данных является файл или фиксированная memory.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_demux_get_duration`](../../docs/core_catalog/bindings/video.lm2#L2929):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_get_duration(self := input_self; type := input_type)
+  video\pl_mpeg\plm_demux_get_duration(input_self input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2434,10 +2434,10 @@
 
   Возвращает количество audio stream, найденных в системном заголовке. Будет предпринята попытка прочитать системный заголовок, если он еще не присутствует.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_demux_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3322):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_get_num_audio_streams(self := input_self)
+  video\pl_mpeg\plm_demux_get_num_audio_streams(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2450,10 +2450,10 @@
 
   Возвращает количество видеопотоков, найденных в системном заголовке. Будет предпринята попытка прочитать системный заголовок, если он еще не присутствует.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_demux_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3329):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_get_num_video_streams(self := input_self)
+  video\pl_mpeg\plm_demux_get_num_video_streams(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2466,10 +2466,10 @@
 
   Получите PTS первого packet этого type. Возвращает PLM_PACKET_INVALID_TS, если packet этого type не найден.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_demux_get_start_time`](../../docs/core_catalog/bindings/video.lm2#L2937):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_get_start_time(self := input_self; type := input_type)
+  video\pl_mpeg\plm_demux_get_start_time(input_self input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2482,10 +2482,10 @@
 
   Узнайте, закончился ли файл. Это будет очищено при поиске или перемотке назад.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_demux_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3335):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_has_ended(self := input_self)
+  video\pl_mpeg\plm_demux_has_ended(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2498,10 +2498,10 @@
 
   Возвращает TRUE/FALSE , были ли найдены заголовки пакета и системы. Будет предпринята попытка прочитать заголовки, если их еще нет.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_demux_has_headers`](../../docs/core_catalog/bindings/video.lm2#L3342):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_has_headers(self := input_self)
+  video\pl_mpeg\plm_demux_has_headers(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2514,10 +2514,10 @@
 
   Проверьте файл на предмет фактического количества видео/audio stream. Подробности смотрите в plm_probe().
 
-  **Форма вызова:**
+  **Форма вызова [`plm_demux_probe`](../../docs/core_catalog/bindings/video.lm2#L2950):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_probe(self := input_self; probesize := input_probesize)
+  video\pl_mpeg\plm_demux_probe(input_self input_probesize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2530,10 +2530,10 @@
 
   Перемотка внутреннего buffer. См. plm_buffer_rewind().
 
-  **Форма вызова:**
+  **Форма вызова [`plm_demux_rewind`](../../docs/core_catalog/bindings/video.lm2#L3368):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_rewind(self := input_self)
+  video\pl_mpeg\plm_demux_rewind(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2546,10 +2546,10 @@
 
   Уничтожьте instance plmpeg и освободите все данные.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_destroy`](../../docs/core_catalog/bindings/video.lm2#L3502):**
 
   ```lm2
-  video\pl_mpeg\plm_destroy(self := input_self)
+  video\pl_mpeg\plm_destroy(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2562,10 +2562,10 @@
 
   Получите или установите, включено ли декодирование звука. По умолчанию TRUE.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_get_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3414):**
 
   ```lm2
-  video\pl_mpeg\plm_get_audio_enabled(self := input_self)
+  video\pl_mpeg\plm_get_audio_enabled(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2578,10 +2578,10 @@
 
   Получите или установите время ожидания звука в секундах — время, в течение которого аудиосэмплы декодируются раньше (или позже) времени декодирования видео. Обычно это значение должно быть установлено на продолжительность buffer аудио API, который вы используете для вывода. Например. для SDL2: (SDL_AudioSpec. семплы/частота сэмплирования)
 
-  **Форма вызова:**
+  **Форма вызова [`plm_get_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3381):**
 
   ```lm2
-  video\pl_mpeg\plm_get_audio_lead_time(self := input_self)
+  video\pl_mpeg\plm_get_audio_lead_time(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2594,10 +2594,10 @@
 
   Получите продолжительность видео основного источника в секундах.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_get_duration`](../../docs/core_catalog/bindings/video.lm2#L3387):**
 
   ```lm2
-  video\pl_mpeg\plm_get_duration(self := input_self)
+  video\pl_mpeg\plm_get_duration(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2608,10 +2608,10 @@
 
 - [`video\plm_get_height`](../../docs/core_catalog/bindings/video.lm2#L3419)
 
-  **Форма вызова:**
+  **Форма вызова [`plm_get_height`](../../docs/core_catalog/bindings/video.lm2#L3419):**
 
   ```lm2
-  video\pl_mpeg\plm_get_height(self := input_self)
+  video\pl_mpeg\plm_get_height(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2624,10 +2624,10 @@
 
   Получить или установить цикл. По умолчанию FALSE.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_get_loop`](../../docs/core_catalog/bindings/video.lm2#L3425):**
 
   ```lm2
-  video\pl_mpeg\plm_get_loop(self := input_self)
+  video\pl_mpeg\plm_get_loop(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2640,10 +2640,10 @@
 
   Получите количество audio stream (0--4)  указано в шапке системы.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3431):**
 
   ```lm2
-  video\pl_mpeg\plm_get_num_audio_streams(self := input_self)
+  video\pl_mpeg\plm_get_num_audio_streams(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2656,10 +2656,10 @@
 
   Получите количество видеопотоков (0--1)  указано в шапке системы.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3437):**
 
   ```lm2
-  video\pl_mpeg\plm_get_num_video_streams(self := input_self)
+  video\pl_mpeg\plm_get_num_video_streams(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2670,10 +2670,10 @@
 
 - [`video\plm_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L3398)
 
-  **Форма вызова:**
+  **Форма вызова [`plm_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L3398):**
 
   ```lm2
-  video\pl_mpeg\plm_get_pixel_aspect_ratio(self := input_self)
+  video\pl_mpeg\plm_get_pixel_aspect_ratio(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2686,10 +2686,10 @@
 
   Получите частоту дискретизации audio stream в сэмплах в секунду.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3443):**
 
   ```lm2
-  video\pl_mpeg\plm_get_samplerate(self := input_self)
+  video\pl_mpeg\plm_get_samplerate(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2702,10 +2702,10 @@
 
   Получите текущее внутреннее время в секундах.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_get_time`](../../docs/core_catalog/bindings/video.lm2#L3404):**
 
   ```lm2
-  video\pl_mpeg\plm_get_time(self := input_self)
+  video\pl_mpeg\plm_get_time(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2718,10 +2718,10 @@
 
   Получите или установите, включено ли декодирование видео. По умолчанию TRUE.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_get_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3449):**
 
   ```lm2
-  video\pl_mpeg\plm_get_video_enabled(self := input_self)
+  video\pl_mpeg\plm_get_video_enabled(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2734,10 +2734,10 @@
 
   Получите ширину/высоту отображения видеопотока.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_get_width`](../../docs/core_catalog/bindings/video.lm2#L3455):**
 
   ```lm2
-  video\pl_mpeg\plm_get_width(self := input_self)
+  video\pl_mpeg\plm_get_width(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2750,10 +2750,10 @@
 
   Узнайте, закончился ли файл. Если цикл включен, он всегда будет возвращать FALSE.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3461):**
 
   ```lm2
-  video\pl_mpeg\plm_has_ended(self := input_self)
+  video\pl_mpeg\plm_has_ended(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2766,10 +2766,10 @@
 
   Узнайте, есть ли у нас заголовки для всех доступных stream, и мы можем сообщить количество видео/audio stream, размеры видео, частоту кадров и частоту дискретизации звука. Это возвращает FALSE, если файл не является файлом MPEG-PS  или — если файл не используется в качестве источника — когда доступно недостаточно данных.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_has_headers`](../../docs/core_catalog/bindings/video.lm2#L3469):**
 
   ```lm2
-  video\pl_mpeg\plm_has_headers(self := input_self)
+  video\pl_mpeg\plm_has_headers(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2782,10 +2782,10 @@
 
   Проверьте данные MPEG-PS , чтобы найти фактическое количество видео- и audio stream в buffer. Для некоторых файлов (например, VideoCD) это может быть более точным, чем просто чтение количества stream из заголовков. Это следует использовать только тогда, когда базовый plm_buffer доступен для поиска, то есть для файлов, фиксированных buffer memory или buffer _for_appending. При использовании с buffer динамической memory декодирование размера зонда будет пропущено! Необходимый размер зонда зависит от файлов, которые вы собираетесь читать. Обычно нескольких сотен KB должно быть достаточно, чтобы найти все stream. После этого используйте plm_get_num_{audio|video}_streams(), чтобы получить количество stream в файле. Возвращает TRUE, если в пределах размера зонда обнаружены какие-либо stream.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_probe`](../../docs/core_catalog/bindings/video.lm2#L3143):**
 
   ```lm2
-  video\pl_mpeg\plm_probe(self := input_self; probesize := input_probesize)
+  video\pl_mpeg\plm_probe(input_self input_probesize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2798,10 +2798,10 @@
 
   Перемотать все buffer обратно в начало.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_rewind`](../../docs/core_catalog/bindings/video.lm2#L3508):**
 
   ```lm2
-  video\pl_mpeg\plm_rewind(self := input_self)
+  video\pl_mpeg\plm_rewind(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2812,10 +2812,10 @@
 
 - [`video\plm_set_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3100)
 
-  **Форма вызова:**
+  **Форма вызова [`plm_set_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3100):**
 
   ```lm2
-  video\pl_mpeg\plm_set_audio_enabled(self := input_self; enabled := input_enabled)
+  video\pl_mpeg\plm_set_audio_enabled(input_self input_enabled)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2826,10 +2826,10 @@
 
 - [`video\plm_set_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3043)
 
-  **Форма вызова:**
+  **Форма вызова [`plm_set_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3043):**
 
   ```lm2
-  video\pl_mpeg\plm_set_audio_lead_time(self := input_self; lead_time := input_lead_time)
+  video\pl_mpeg\plm_set_audio_lead_time(input_self input_lead_time)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2842,10 +2842,10 @@
 
   Установите желаемый audio stream (0--3). Default 0.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_set_audio_stream`](../../docs/core_catalog/bindings/video.lm2#L3127):**
 
   ```lm2
-  video\pl_mpeg\plm_set_audio_stream(self := input_self; stream_index := input_stream_index)
+  video\pl_mpeg\plm_set_audio_stream(input_self input_stream_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2856,10 +2856,10 @@
 
 - [`video\plm_set_loop`](../../docs/core_catalog/bindings/video.lm2#L3116)
 
-  **Форма вызова:**
+  **Форма вызова [`plm_set_loop`](../../docs/core_catalog/bindings/video.lm2#L3116):**
 
   ```lm2
-  video\pl_mpeg\plm_set_loop(self := input_self; loop := input_loop)
+  video\pl_mpeg\plm_set_loop(input_self input_loop)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2870,10 +2870,10 @@
 
 - [`video\plm_set_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3106)
 
-  **Форма вызова:**
+  **Форма вызова [`plm_set_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3106):**
 
   ```lm2
-  video\pl_mpeg\plm_set_video_enabled(self := input_self; enabled := input_enabled)
+  video\pl_mpeg\plm_set_video_enabled(input_self input_enabled)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2886,10 +2886,10 @@
 
   ---------------------------------------------------------------------------- plm_video public API Декодирование видеоданных MPEG1 ("mpeg1") в необработанные frame YCrCb
 
-  **Форма вызова:**
+  **Форма вызова [`plm_video_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L2878):**
 
   ```lm2
-  video\pl_mpeg\plm_video_create_with_buffer(buffer := input_buffer; destroy_when_done := input_destroy_when_done)
+  video\pl_mpeg\plm_video_create_with_buffer(input_buffer input_destroy_when_done)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2902,10 +2902,10 @@
 
   Уничтожьте видеодекодер и освободите все данные.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_video_destroy`](../../docs/core_catalog/bindings/video.lm2#L3577):**
 
   ```lm2
-  video\pl_mpeg\plm_video_destroy(self := input_self)
+  video\pl_mpeg\plm_video_destroy(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2916,10 +2916,10 @@
 
 - [`video\plm_video_get_height`](../../docs/core_catalog/bindings/video.lm2#L3539)
 
-  **Форма вызова:**
+  **Форма вызова [`plm_video_get_height`](../../docs/core_catalog/bindings/video.lm2#L3539):**
 
   ```lm2
-  video\pl_mpeg\plm_video_get_height(self := input_self)
+  video\pl_mpeg\plm_video_get_height(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2930,10 +2930,10 @@
 
 - [`video\plm_video_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L3524)
 
-  **Форма вызова:**
+  **Форма вызова [`plm_video_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L3524):**
 
   ```lm2
-  video\pl_mpeg\plm_video_get_pixel_aspect_ratio(self := input_self)
+  video\pl_mpeg\plm_video_get_pixel_aspect_ratio(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2946,10 +2946,10 @@
 
   Получите текущее внутреннее время в секундах.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_video_get_time`](../../docs/core_catalog/bindings/video.lm2#L3530):**
 
   ```lm2
-  video\pl_mpeg\plm_video_get_time(self := input_self)
+  video\pl_mpeg\plm_video_get_time(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2962,10 +2962,10 @@
 
   Получите ширину/высоту дисплея.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_video_get_width`](../../docs/core_catalog/bindings/video.lm2#L3545):**
 
   ```lm2
-  video\pl_mpeg\plm_video_get_width(self := input_self)
+  video\pl_mpeg\plm_video_get_width(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2978,10 +2978,10 @@
 
   Узнайте, закончился ли файл. Это будет очищено при перемотке назад.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_video_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3551):**
 
   ```lm2
-  video\pl_mpeg\plm_video_has_ended(self := input_self)
+  video\pl_mpeg\plm_video_has_ended(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2994,10 +2994,10 @@
 
   Узнайте, был ли найден заголовок последовательности, и мы сможем точно сообщить о размерах и частоте кадров.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_video_has_header`](../../docs/core_catalog/bindings/video.lm2#L3557):**
 
   ```lm2
-  video\pl_mpeg\plm_video_has_header(self := input_self)
+  video\pl_mpeg\plm_video_has_header(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3010,10 +3010,10 @@
 
   Перемотка внутреннего buffer. См. plm_buffer_rewind().
 
-  **Форма вызова:**
+  **Форма вызова [`plm_video_rewind`](../../docs/core_catalog/bindings/video.lm2#L3583):**
 
   ```lm2
-  video\pl_mpeg\plm_video_rewind(self := input_self)
+  video\pl_mpeg\plm_video_rewind(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3026,10 +3026,10 @@
 
   Установите режим "no delay". Если этот параметр включен, декодер предполагает, что видео *не* содержит B-frame. Это полезно для уменьшения задержки при потоковой передаче. По умолчанию — FALSE.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_video_set_no_delay`](../../docs/core_catalog/bindings/video.lm2#L3169):**
 
   ```lm2
-  video\pl_mpeg\plm_video_set_no_delay(self := input_self; no_delay := input_no_delay)
+  video\pl_mpeg\plm_video_set_no_delay(input_self input_no_delay)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3042,10 +3042,10 @@
 
   Установите текущее внутреннее время в секундах. Это полезно только в том случае, если вы манипулируете базовым видеобуфером и хотите установить правильные timestamp.
 
-  **Форма вызова:**
+  **Форма вызова [`plm_video_set_time`](../../docs/core_catalog/bindings/video.lm2#L3156):**
 
   ```lm2
-  video\pl_mpeg\plm_video_set_time(self := input_self; time := input_time)
+  video\pl_mpeg\plm_video_set_time(input_self input_time)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3070,7 +3070,7 @@ Examples:
         int: height
         int: fps
         run:
-            video\jo_write_mpeg(fp := fp; rgbx := rgbx; width := width; height := height; fps := fps)
+            video\jo_write_mpeg(fp rgbx width height fps)
 ```
 
 Нативные входы этого примера:
@@ -3115,7 +3115,7 @@ Examples:
         @c.plm_buffer_t: self
         return: size_t
         run:
-            return: video\plm_buffer_get_remaining(self := self)
+            return: video\plm_buffer_get_remaining(self)
 ```
 
 Нативные входы этого примера:
@@ -3148,10 +3148,10 @@ Examples:
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова:**
+  **Форма вызова [`nestegg_read_reset`](../../docs/core_catalog/bindings/video.lm2#L2618):**
 
   ```lm2
-  video\nestegg\nestegg_read_reset(context := input_context)
+  video\nestegg\nestegg_read_reset(input_context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3181,10 +3181,10 @@ Examples:
   **Результат:** -ноль в случае успеха
   -error code (H264E_STATUS_*), в случае неудачи
 
-  **Форма вызова:**
+  **Форма вызова [`H264E_init`](../../docs/core_catalog/bindings/video.lm2#L2062):**
 
   ```lm2
-  video\minih264\H264E_init(enc := input_enc; param := input_param)
+  video\minih264\H264E_init(input_enc input_param)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3197,10 +3197,10 @@ Examples:
 
   Это function "hack" для установки внутреннего состояния управления скоростью. Обратите внимание, что кодер позволяет приложению полностью игнорировать управление скоростью, поэтому эту function следует использовать только ленивым программистам, которые просто хотят изменить размер VBV, не реализуя пользовательское управление скоростью.
 
-  **Форма вызова:**
+  **Форма вызова [`H264E_set_vbv_state`](../../docs/core_catalog/bindings/video.lm2#L2078):**
 
   ```lm2
-  video\minih264\H264E_set_vbv_state(enc := input_enc; vbv_size_bytes := input_vbv_size_bytes; vbv_fullness_bytes := input_vbv_fullness_bytes)
+  video\minih264\H264E_set_vbv_state(input_enc input_vbv_size_bytes input_vbv_fullness_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3230,10 +3230,10 @@ Examples:
   error = H264E_init(enc, param);
   }
 
-  **Форма вызова:**
+  **Форма вызова [`H264E_sizeof`](../../docs/core_catalog/bindings/video.lm2#L2048):**
 
   ```lm2
-  video\minih264\H264E_sizeof(param := input_param; sizeof_persist := input_sizeof_persist; sizeof_scratch := input_sizeof_scratch)
+  video\minih264\H264E_sizeof(input_param input_sizeof_persist input_sizeof_scratch)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3244,10 +3244,10 @@ Examples:
 
 - [`video\abs`](../../docs/core_catalog/bindings/video.lm2#L16)
 
-  **Форма вызова:**
+  **Форма вызова [`abs`](../../docs/core_catalog/bindings/video.lm2#L16):**
 
   ```lm2
-  video\h264bsd\abs(a := input_a)
+  video\h264bsd\abs(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3258,10 +3258,10 @@ Examples:
 
 - [`video\clip`](../../docs/core_catalog/bindings/video.lm2#L29)
 
-  **Форма вызова:**
+  **Форма вызова [`clip`](../../docs/core_catalog/bindings/video.lm2#L29):**
 
   ```lm2
-  video\h264bsd\clip(x := input_x; y := input_y; z := input_z)
+  video\h264bsd\clip(input_x input_y input_z)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3278,10 +3278,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdActivateParamSets`](../../docs/core_catalog/bindings/video.lm2#L644):**
 
   ```lm2
-  video\h264bsd\h264bsdActivateParamSets(pStorage := input_pStorage; ppsId := input_ppsId; isIdr := input_isIdr)
+  video\h264bsd\h264bsdActivateParamSets(input_pStorage input_ppsId input_isIdr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3298,10 +3298,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdCheckAccessUnitBoundary`](../../docs/core_catalog/bindings/video.lm2#L957):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckAccessUnitBoundary(strm := input_strm; nuNext := input_nuNext; storage := input_storage; accessUnitBoundaryFlag := input_accessUnitBoundaryFlag)
+  video\h264bsd\h264bsdCheckAccessUnitBoundary(input_strm input_nuNext input_storage input_accessUnitBoundaryFlag)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3318,10 +3318,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdCheckDeltaPicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L1008):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckDeltaPicOrderCnt(pStrmData := input_pStrmData; pSeqParamSet := input_pSeqParamSet; nalUnitType := input_nalUnitType; picOrderPresentFlag := input_picOrderPresentFlag; deltaPicOrderCnt := input_deltaPicOrderCnt)
+  video\h264bsd\h264bsdCheckDeltaPicOrderCnt(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderPresentFlag input_deltaPicOrderCnt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3338,10 +3338,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdCheckDeltaPicOrderCntBottom`](../../docs/core_catalog/bindings/video.lm2#L1027):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckDeltaPicOrderCntBottom(pStrmData := input_pStrmData; pSeqParamSet := input_pSeqParamSet; nalUnitType := input_nalUnitType; deltaPicOrderCntBottom := input_deltaPicOrderCntBottom)
+  video\h264bsd\h264bsdCheckDeltaPicOrderCntBottom(input_pStrmData input_pSeqParamSet input_nalUnitType input_deltaPicOrderCntBottom)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3358,10 +3358,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdCheckIdrPicId`](../../docs/core_catalog/bindings/video.lm2#L850):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckIdrPicId(pStrmData := input_pStrmData; maxFrameNum := input_maxFrameNum; nalUnitType := input_nalUnitType; idrPicId := input_idrPicId)
+  video\h264bsd\h264bsdCheckIdrPicId(input_pStrmData input_maxFrameNum input_nalUnitType input_idrPicId)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3378,10 +3378,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdCheckPicOrderCntLsb`](../../docs/core_catalog/bindings/video.lm2#L1046):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckPicOrderCntLsb(pStrmData := input_pStrmData; pSeqParamSet := input_pSeqParamSet; nalUnitType := input_nalUnitType; picOrderCntLsb := input_picOrderCntLsb)
+  video\h264bsd\h264bsdCheckPicOrderCntLsb(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderCntLsb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3398,10 +3398,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdCheckPpsId`](../../docs/core_catalog/bindings/video.lm2#L1139):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckPpsId(pStrmData := input_pStrmData; ppsId := input_ppsId)
+  video\h264bsd\h264bsdCheckPpsId(input_pStrmData input_ppsId)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3414,10 +3414,10 @@ Examples:
 
   lint -e715 отключить информацию о lint nalUnitType не упоминается
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdCheckPriorPicsFlag`](../../docs/core_catalog/bindings/video.lm2#L1220):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckPriorPicsFlag(noOutputOfPriorPicsFlag := input_noOutputOfPriorPicsFlag; pStrmData := input_pStrmData; pSeqParamSet := input_pSeqParamSet; pPicParamSet := input_pPicParamSet; nalUnitType := input_nalUnitType)
+  video\h264bsd\h264bsdCheckPriorPicsFlag(input_noOutputOfPriorPicsFlag input_pStrmData input_pSeqParamSet input_pPicParamSet input_nalUnitType)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3434,10 +3434,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdCheckRedundantPicCnt`](../../docs/core_catalog/bindings/video.lm2#L1067):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckRedundantPicCnt(pStrmData := input_pStrmData; pSeqParamSet := input_pSeqParamSet; pPicParamSet := input_pPicParamSet; nalUnitType := input_nalUnitType; redundantPicCnt := input_redundantPicCnt)
+  video\h264bsd\h264bsdCheckRedundantPicCnt(input_pStrmData input_pSeqParamSet input_pPicParamSet input_nalUnitType input_redundantPicCnt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3448,10 +3448,10 @@ Examples:
 
 - [`video\h264bsdClearMbLayer`](../../docs/core_catalog/bindings/video.lm2#L402)
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdClearMbLayer`](../../docs/core_catalog/bindings/video.lm2#L402):**
 
   ```lm2
-  video\h264bsd\h264bsdClearMbLayer(pMbLayer := input_pMbLayer; size := input_size)
+  video\h264bsd\h264bsdClearMbLayer(input_pMbLayer input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3464,10 +3464,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdCompareSeqParamSets`](../../docs/core_catalog/bindings/video.lm2#L1646):**
 
   ```lm2
-  video\h264bsd\h264bsdCompareSeqParamSets(pSps1 := input_pSps1; pSps2 := input_pSps2)
+  video\h264bsd\h264bsdCompareSeqParamSets(input_pSps1 input_pSps2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3484,10 +3484,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdComputeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L626):**
 
   ```lm2
-  video\h264bsd\h264bsdComputeSliceGroupMap(pStorage := input_pStorage; sliceGroupChangeCycle := input_sliceGroupChangeCycle)
+  video\h264bsd\h264bsdComputeSliceGroupMap(input_pStorage input_sliceGroupChangeCycle)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3504,10 +3504,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdConceal`](../../docs/core_catalog/bindings/video.lm2#L660):**
 
   ```lm2
-  video\h264bsd\h264bsdConceal(pStorage := input_pStorage; currImage := input_currImage; sliceType := input_sliceType)
+  video\h264bsd\h264bsdConceal(input_pStorage input_currImage input_sliceType)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3524,10 +3524,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdCountLeadingZeros`](../../docs/core_catalog/bindings/video.lm2#L128):**
 
   ```lm2
-  video\h264bsd\h264bsdCountLeadingZeros(value := input_value; length := input_length)
+  video\h264bsd\h264bsdCountLeadingZeros(input_value input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3540,10 +3540,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdFillBlock`](../../docs/core_catalog/bindings/video.lm2#L1445):**
 
   ```lm2
-  video\h264bsd\h264bsdFillBlock(ref := input_ref; fill := input_fill; x0 := input_x0; y0 := input_y0; width := input_width; height := input_height; blockWidth := input_blockWidth; blockHeight := input_blockHeight; fillScanLength := input_fillScanLength)
+  video\h264bsd\h264bsdFillBlock(input_ref input_fill input_x0 input_y0 input_width input_height input_blockWidth input_blockHeight input_fillScanLength)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3556,10 +3556,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdFillRow7`](../../docs/core_catalog/bindings/video.lm2#L1319):**
 
   ```lm2
-  video\h264bsd\h264bsdFillRow7(ref := input_ref; fill := input_fill; left := input_left; center := input_center; right := input_right)
+  video\h264bsd\h264bsdFillRow7(input_ref input_fill input_left input_center input_right)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3572,10 +3572,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdFlushDpb`](../../docs/core_catalog/bindings/video.lm2#L1605):**
 
   ```lm2
-  video\h264bsd\h264bsdFlushDpb(dpb := input_dpb)
+  video\h264bsd\h264bsdFlushDpb(input_dpb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3588,10 +3588,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdFreeDpb`](../../docs/core_catalog/bindings/video.lm2#L1611):**
 
   ```lm2
-  video\h264bsd\h264bsdFreeDpb(dpb := input_dpb)
+  video\h264bsd\h264bsdFreeDpb(input_dpb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3608,10 +3608,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdGetNeighbourMb`](../../docs/core_catalog/bindings/video.lm2#L417):**
 
   ```lm2
-  video\h264bsd\h264bsdGetNeighbourMb(pMb := input_pMb; neighbour := input_neighbour)
+  video\h264bsd\h264bsdGetNeighbourMb(input_pMb input_neighbour)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3624,10 +3624,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdGetNeighbourPels`](../../docs/core_catalog/bindings/video.lm2#L390):**
 
   ```lm2
-  video\h264bsd\h264bsdGetNeighbourPels(image := input_image; above := input_above; left := input_left; mbNum := input_mbNum)
+  video\h264bsd\h264bsdGetNeighbourPels(input_image input_above input_left input_mbNum)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3644,10 +3644,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdGetRefPicData`](../../docs/core_catalog/bindings/video.lm2#L180):**
 
   ```lm2
-  video\h264bsd\h264bsdGetRefPicData(dpb := input_dpb; index := input_index)
+  video\h264bsd\h264bsdGetRefPicData(input_dpb input_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3664,10 +3664,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdInitDpb`](../../docs/core_catalog/bindings/video.lm2#L223):**
 
   ```lm2
-  video\h264bsd\h264bsdInitDpb(dpb := input_dpb; picSizeInMbs := input_picSizeInMbs; dpbSize := input_dpbSize; numRefFrames := input_numRefFrames; maxFrameNum := input_maxFrameNum; noReordering := input_noReordering)
+  video\h264bsd\h264bsdInitDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3684,10 +3684,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdInitMbNeighbours`](../../docs/core_catalog/bindings/video.lm2#L432):**
 
   ```lm2
-  video\h264bsd\h264bsdInitMbNeighbours(pMbStorage := input_pMbStorage; picWidth := input_picWidth; picSizeInMbs := input_picSizeInMbs)
+  video\h264bsd\h264bsdInitMbNeighbours(input_pMbStorage input_picWidth input_picSizeInMbs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3704,10 +3704,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdInitRefPicList`](../../docs/core_catalog/bindings/video.lm2#L1618):**
 
   ```lm2
-  video\h264bsd\h264bsdInitRefPicList(dpb := input_dpb)
+  video\h264bsd\h264bsdInitRefPicList(input_dpb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3724,10 +3724,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdInitStorage`](../../docs/core_catalog/bindings/video.lm2#L1740):**
 
   ```lm2
-  video\h264bsd\h264bsdInitStorage(pStorage := input_pStorage)
+  video\h264bsd\h264bsdInitStorage(input_pStorage)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3744,10 +3744,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdInterPrediction`](../../docs/core_catalog/bindings/video.lm2#L455):**
 
   ```lm2
-  video\h264bsd\h264bsdInterPrediction(pMb := input_pMb; pMbLayer := input_pMbLayer; dpb := input_dpb; mbNum := input_mbNum; image := input_image; data := input_data)
+  video\h264bsd\h264bsdInterPrediction(input_pMb input_pMbLayer input_dpb input_mbNum input_image input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3760,10 +3760,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdInterpolateChromaHor`](../../docs/core_catalog/bindings/video.lm2#L1395):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateChromaHor(pRef := input_pRef; predPartChroma := input_predPartChroma; x0 := input_x0; y0 := input_y0; width := input_width; height := input_height; xFrac := input_xFrac; chromaPartWidth := input_chromaPartWidth; chromaPartHeight := input_chromaPartHeight)
+  video\h264bsd\h264bsdInterpolateChromaHor(input_pRef input_predPartChroma input_x0 input_y0 input_width input_height input_xFrac input_chromaPartWidth input_chromaPartHeight)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3776,10 +3776,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdInterpolateChromaHorVer`](../../docs/core_catalog/bindings/video.lm2#L1571):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateChromaHorVer(ref := input_ref; predPartChroma := input_predPartChroma; x0 := input_x0; y0 := input_y0; width := input_width; height := input_height; xFrac := input_xFrac; yFrac := input_yFrac; chromaPartWidth := input_chromaPartWidth; chromaPartHeight := input_chromaPartHeight)
+  video\h264bsd\h264bsdInterpolateChromaHorVer(input_ref input_predPartChroma input_x0 input_y0 input_width input_height input_xFrac input_yFrac input_chromaPartWidth input_chromaPartHeight)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3792,10 +3792,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdInterpolateChromaVer`](../../docs/core_catalog/bindings/video.lm2#L1420):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateChromaVer(pRef := input_pRef; predPartChroma := input_predPartChroma; x0 := input_x0; y0 := input_y0; width := input_width; height := input_height; yFrac := input_yFrac; chromaPartWidth := input_chromaPartWidth; chromaPartHeight := input_chromaPartHeight)
+  video\h264bsd\h264bsdInterpolateChromaVer(input_pRef input_predPartChroma input_x0 input_y0 input_width input_height input_yFrac input_chromaPartWidth input_chromaPartHeight)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3808,10 +3808,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdInterpolateHorHalf`](../../docs/core_catalog/bindings/video.lm2#L1343):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateHorHalf(ref := input_ref; mb := input_mb; x0 := input_x0; y0 := input_y0; width := input_width; height := input_height; partWidth := input_partWidth; partHeight := input_partHeight)
+  video\h264bsd\h264bsdInterpolateHorHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3822,10 +3822,10 @@ Examples:
 
 - [`video\h264bsdInterpolateHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1469)
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdInterpolateHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1469):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateHorQuarter(ref := input_ref; mb := input_mb; x0 := input_x0; y0 := input_y0; width := input_width; height := input_height; partWidth := input_partWidth; partHeight := input_partHeight; horOffset := input_horOffset)
+  video\h264bsd\h264bsdInterpolateHorQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horOffset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3836,10 +3836,10 @@ Examples:
 
 - [`video\h264bsdInterpolateHorVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1506)
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdInterpolateHorVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1506):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateHorVerQuarter(ref := input_ref; mb := input_mb; x0 := input_x0; y0 := input_y0; width := input_width; height := input_height; partWidth := input_partWidth; partHeight := input_partHeight; horVerOffset := input_horVerOffset)
+  video\h264bsd\h264bsdInterpolateHorVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horVerOffset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3852,10 +3852,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdInterpolateMidHalf`](../../docs/core_catalog/bindings/video.lm2#L1356):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateMidHalf(ref := input_ref; mb := input_mb; x0 := input_x0; y0 := input_y0; width := input_width; height := input_height; partWidth := input_partWidth; partHeight := input_partHeight)
+  video\h264bsd\h264bsdInterpolateMidHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3866,10 +3866,10 @@ Examples:
 
 - [`video\h264bsdInterpolateMidHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1482)
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdInterpolateMidHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1482):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateMidHorQuarter(ref := input_ref; mb := input_mb; x0 := input_x0; y0 := input_y0; width := input_width; height := input_height; partWidth := input_partWidth; partHeight := input_partHeight; horOffset := input_horOffset)
+  video\h264bsd\h264bsdInterpolateMidHorQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horOffset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3880,10 +3880,10 @@ Examples:
 
 - [`video\h264bsdInterpolateMidVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1530)
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdInterpolateMidVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1530):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateMidVerQuarter(ref := input_ref; mb := input_mb; x0 := input_x0; y0 := input_y0; width := input_width; height := input_height; partWidth := input_partWidth; partHeight := input_partHeight; verOffset := input_verOffset)
+  video\h264bsd\h264bsdInterpolateMidVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_verOffset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3896,10 +3896,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdInterpolateVerHalf`](../../docs/core_catalog/bindings/video.lm2#L1369):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateVerHalf(ref := input_ref; mb := input_mb; x0 := input_x0; y0 := input_y0; width := input_width; height := input_height; partWidth := input_partWidth; partHeight := input_partHeight)
+  video\h264bsd\h264bsdInterpolateVerHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3910,10 +3910,10 @@ Examples:
 
 - [`video\h264bsdInterpolateVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1543)
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdInterpolateVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1543):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateVerQuarter(ref := input_ref; mb := input_mb; x0 := input_x0; y0 := input_y0; width := input_width; height := input_height; partWidth := input_partWidth; partHeight := input_partHeight; verOffset := input_verOffset)
+  video\h264bsd\h264bsdInterpolateVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_verOffset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3926,10 +3926,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdIntra16x16Prediction`](../../docs/core_catalog/bindings/video.lm2#L549):**
 
   ```lm2
-  video\h264bsd\h264bsdIntra16x16Prediction(pMb := input_pMb; data := input_data; residual := input_residual; above := input_above; left := input_left; constrainedIntraPred := input_constrainedIntraPred)
+  video\h264bsd\h264bsdIntra16x16Prediction(input_pMb input_data input_residual input_above input_left input_constrainedIntraPred)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3942,10 +3942,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdIntra4x4Prediction`](../../docs/core_catalog/bindings/video.lm2#L570):**
 
   ```lm2
-  video\h264bsd\h264bsdIntra4x4Prediction(pMb := input_pMb; data := input_data; mbLayer := input_mbLayer; above := input_above; left := input_left; constrainedIntraPred := input_constrainedIntraPred)
+  video\h264bsd\h264bsdIntra4x4Prediction(input_pMb input_data input_mbLayer input_above input_left input_constrainedIntraPred)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3958,10 +3958,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdIntraChromaPrediction`](../../docs/core_catalog/bindings/video.lm2#L528):**
 
   ```lm2
-  video\h264bsd\h264bsdIntraChromaPrediction(pMb := input_pMb; data := input_data; residual := input_residual; above := input_above; left := input_left; predMode := input_predMode; constrainedIntraPred := input_constrainedIntraPred)
+  video\h264bsd\h264bsdIntraChromaPrediction(input_pMb input_data input_residual input_above input_left input_predMode input_constrainedIntraPred)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3978,10 +3978,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdIntraPrediction`](../../docs/core_catalog/bindings/video.lm2#L478):**
 
   ```lm2
-  video\h264bsd\h264bsdIntraPrediction(pMb := input_pMb; mbLayer := input_mbLayer; image := input_image; mbNum := input_mbNum; constrainedIntraPred := input_constrainedIntraPred; data := input_data)
+  video\h264bsd\h264bsdIntraPrediction(input_pMb input_mbLayer input_image input_mbNum input_constrainedIntraPred input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3998,10 +3998,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdIsNeighbourAvailable`](../../docs/core_catalog/bindings/video.lm2#L1633):**
 
   ```lm2
-  video\h264bsd\h264bsdIsNeighbourAvailable(pMb := input_pMb; pNeighbour := input_pNeighbour)
+  video\h264bsd\h264bsdIsNeighbourAvailable(input_pMb input_pNeighbour)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4018,10 +4018,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdMarkDecRefPic`](../../docs/core_catalog/bindings/video.lm2#L261):**
 
   ```lm2
-  video\h264bsd\h264bsdMarkDecRefPic(dpb := input_dpb; mark := input_mark; image := input_image; frameNum := input_frameNum; picOrderCnt := input_picOrderCnt; isIdr := input_isIdr; picId := input_picId; numErrMbs := input_numErrMbs)
+  video\h264bsd\h264bsdMarkDecRefPic(input_dpb input_mark input_image input_frameNum input_picOrderCnt input_isIdr input_picId input_numErrMbs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4038,10 +4038,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdMarkSliceCorrupted`](../../docs/core_catalog/bindings/video.lm2#L601):**
 
   ```lm2
-  video\h264bsd\h264bsdMarkSliceCorrupted(pStorage := input_pStorage; firstMbInSlice := input_firstMbInSlice)
+  video\h264bsd\h264bsdMarkSliceCorrupted(input_pStorage input_firstMbInSlice)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4054,10 +4054,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdMbPartPredMode`](../../docs/core_catalog/bindings/video.lm2#L40):**
 
   ```lm2
-  video\h264bsd\h264bsdMbPartPredMode(mbType := input_mbType)
+  video\h264bsd\h264bsdMbPartPredMode(input_mbType)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4074,10 +4074,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdMoreRbspData`](../../docs/core_catalog/bindings/video.lm2#L1790):**
 
   ```lm2
-  video\h264bsd\h264bsdMoreRbspData(strmData := input_strmData)
+  video\h264bsd\h264bsdMoreRbspData(input_strmData)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4094,10 +4094,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdNeighbour4x4BlockA`](../../docs/core_catalog/bindings/video.lm2#L90):**
 
   ```lm2
-  video\h264bsd\h264bsdNeighbour4x4BlockA(blockIndex := input_blockIndex)
+  video\h264bsd\h264bsdNeighbour4x4BlockA(input_blockIndex)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4114,10 +4114,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdNeighbour4x4BlockB`](../../docs/core_catalog/bindings/video.lm2#L98):**
 
   ```lm2
-  video\h264bsd\h264bsdNeighbour4x4BlockB(blockIndex := input_blockIndex)
+  video\h264bsd\h264bsdNeighbour4x4BlockB(input_blockIndex)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4134,10 +4134,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdNeighbour4x4BlockC`](../../docs/core_catalog/bindings/video.lm2#L106):**
 
   ```lm2
-  video\h264bsd\h264bsdNeighbour4x4BlockC(blockIndex := input_blockIndex)
+  video\h264bsd\h264bsdNeighbour4x4BlockC(input_blockIndex)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4154,10 +4154,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdNeighbour4x4BlockD`](../../docs/core_catalog/bindings/video.lm2#L114):**
 
   ```lm2
-  video\h264bsd\h264bsdNeighbour4x4BlockD(blockIndex := input_blockIndex)
+  video\h264bsd\h264bsdNeighbour4x4BlockD(input_blockIndex)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4174,10 +4174,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdNextMbAddress`](../../docs/core_catalog/bindings/video.lm2#L1237):**
 
   ```lm2
-  video\h264bsd\h264bsdNextMbAddress(pSliceGroupMap := input_pSliceGroupMap; picSizeInMbs := input_picSizeInMbs; currMbAddr := input_currMbAddr)
+  video\h264bsd\h264bsdNextMbAddress(input_pSliceGroupMap input_picSizeInMbs input_currMbAddr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4190,10 +4190,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdNumMbPart`](../../docs/core_catalog/bindings/video.lm2#L50):**
 
   ```lm2
-  video\h264bsd\h264bsdNumMbPart(mbType := input_mbType)
+  video\h264bsd\h264bsdNumMbPart(input_mbType)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4206,10 +4206,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdNumSubMbPart`](../../docs/core_catalog/bindings/video.lm2#L77):**
 
   ```lm2
-  video\h264bsd\h264bsdNumSubMbPart(subMbType := input_subMbType)
+  video\h264bsd\h264bsdNumSubMbPart(input_subMbType)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4222,10 +4222,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdPredModeIntra16x16`](../../docs/core_catalog/bindings/video.lm2#L56):**
 
   ```lm2
-  video\h264bsd\h264bsdPredModeIntra16x16(mbType := input_mbType)
+  video\h264bsd\h264bsdPredModeIntra16x16(input_mbType)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4242,10 +4242,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdProcessBlock`](../../docs/core_catalog/bindings/video.lm2#L320):**
 
   ```lm2
-  video\h264bsd\h264bsdProcessBlock(data := input_data; qp := input_qp; skip := input_skip; coeffMap := input_coeffMap)
+  video\h264bsd\h264bsdProcessBlock(input_data input_qp input_skip input_coeffMap)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4262,10 +4262,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdProcessChromaDc`](../../docs/core_catalog/bindings/video.lm2#L293):**
 
   ```lm2
-  video\h264bsd\h264bsdProcessChromaDc(data := input_data; qp := input_qp)
+  video\h264bsd\h264bsdProcessChromaDc(input_data input_qp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4282,10 +4282,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdProcessLumaDc`](../../docs/core_catalog/bindings/video.lm2#L301):**
 
   ```lm2
-  video\h264bsd\h264bsdProcessLumaDc(data := input_data; qp := input_qp)
+  video\h264bsd\h264bsdProcessLumaDc(input_data input_qp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4302,10 +4302,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdRbspTrailingBits`](../../docs/core_catalog/bindings/video.lm2#L1798):**
 
   ```lm2
-  video\h264bsd\h264bsdRbspTrailingBits(strmData := input_strmData)
+  video\h264bsd\h264bsdRbspTrailingBits(input_strmData)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4322,10 +4322,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdReorderRefPicList`](../../docs/core_catalog/bindings/video.lm2#L280):**
 
   ```lm2
-  video\h264bsd\h264bsdReorderRefPicList(dpb := input_dpb; order := input_order; currFrameNum := input_currFrameNum; numRefIdxActive := input_numRefIdxActive)
+  video\h264bsd\h264bsdReorderRefPicList(input_dpb input_order input_currFrameNum input_numRefIdxActive)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4338,10 +4338,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdResetDpb`](../../docs/core_catalog/bindings/video.lm2#L234):**
 
   ```lm2
-  video\h264bsd\h264bsdResetDpb(dpb := input_dpb; picSizeInMbs := input_picSizeInMbs; dpbSize := input_dpbSize; numRefFrames := input_numRefFrames; maxFrameNum := input_maxFrameNum; noReordering := input_noReordering)
+  video\h264bsd\h264bsdResetDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4358,10 +4358,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdResetStorage`](../../docs/core_catalog/bindings/video.lm2#L1747):**
 
   ```lm2
-  video\h264bsd\h264bsdResetStorage(pStorage := input_pStorage)
+  video\h264bsd\h264bsdResetStorage(input_pStorage)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4378,10 +4378,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdStorePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L675):**
 
   ```lm2
-  video\h264bsd\h264bsdStorePicParamSet(pStorage := input_pStorage; pPicParamSet := input_pPicParamSet)
+  video\h264bsd\h264bsdStorePicParamSet(input_pStorage input_pPicParamSet)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4398,10 +4398,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdStoreSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L690):**
 
   ```lm2
-  video\h264bsd\h264bsdStoreSeqParamSet(pStorage := input_pStorage; pSeqParamSet := input_pSeqParamSet)
+  video\h264bsd\h264bsdStoreSeqParamSet(input_pStorage input_pSeqParamSet)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4414,10 +4414,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdSubMbPartMode`](../../docs/core_catalog/bindings/video.lm2#L67):**
 
   ```lm2
-  video\h264bsd\h264bsdSubMbPartMode(subMbType := input_subMbType)
+  video\h264bsd\h264bsdSubMbPartMode(input_subMbType)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4430,10 +4430,10 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`h264bsdValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1709):**
 
   ```lm2
-  video\h264bsd\h264bsdValidParamSets(pStorage := input_pStorage)
+  video\h264bsd\h264bsdValidParamSets(input_pStorage)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4446,10 +4446,10 @@ Examples:
 
   Уничтожьте context гнезда и освободите связанную memory.
 
-  **Форма вызова:**
+  **Форма вызова [`nestegg_destroy`](../../docs/core_catalog/bindings/video.lm2#L2627):**
 
   ```lm2
-  video\nestegg\nestegg_destroy(context := input_context)
+  video\nestegg\nestegg_destroy(input_context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4465,10 +4465,10 @@ Examples:
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова:**
+  **Форма вызова [`nestegg_duration`](../../docs/core_catalog/bindings/video.lm2#L2343):**
 
   ```lm2
-  video\nestegg\nestegg_duration(context := input_context; duration := input_duration)
+  video\nestegg\nestegg_duration(input_context input_duration)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4484,10 +4484,10 @@ Examples:
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова:**
+  **Форма вызова [`nestegg_get_cue_point`](../../docs/core_catalog/bindings/video.lm2#L2442):**
 
   ```lm2
-  video\nestegg\nestegg_get_cue_point(context := input_context; cluster_num := input_cluster_num; max_offset := input_max_offset; start_pos := input_start_pos; end_pos := input_end_pos; tstamp := input_tstamp)
+  video\nestegg\nestegg_get_cue_point(input_context input_cluster_num input_max_offset input_start_pos input_end_pos input_tstamp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4503,10 +4503,10 @@ Examples:
   **Результат:** 0 В СМИ нет никаких намеков.
   1 В СМИ есть подсказки.
 
-  **Форма вызова:**
+  **Форма вызова [`nestegg_has_cues`](../../docs/core_catalog/bindings/video.lm2#L2611):**
 
   ```lm2
-  video\nestegg\nestegg_has_cues(context := input_context)
+  video\nestegg\nestegg_has_cues(input_context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4522,10 +4522,10 @@ Examples:
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова:**
+  **Форма вызова [`nestegg_init`](../../docs/core_catalog/bindings/video.lm2#L2599):**
 
   ```lm2
-  video\nestegg\nestegg_init(context := input_context; io := input_io; callback := input_callback; max_offset := input_max_offset)
+  video\nestegg\nestegg_init(input_context input_io input_callback input_max_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4541,10 +4541,10 @@ Examples:
   **Результат:** 0 Этот файл не является файлом MKV.
   1 Файл имеет формат Mkv Mkv.
 
-  **Форма вызова:**
+  **Форма вызова [`nestegg_sniff_mkv`](../../docs/core_catalog/bindings/video.lm2#L2123):**
 
   ```lm2
-  video\nestegg\nestegg_sniff_mkv(buffer := input_buffer; length := input_length)
+  video\nestegg\nestegg_sniff_mkv(input_buffer input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4560,10 +4560,10 @@ Examples:
   **Результат:** 0 Этот файл не является файлом WebM.
   1 Это файл WebM.
 
-  **Форма вызова:**
+  **Форма вызова [`nestegg_sniff_webm`](../../docs/core_catalog/bindings/video.lm2#L2131):**
 
   ```lm2
-  video\nestegg\nestegg_sniff_webm(buffer := input_buffer; length := input_length)
+  video\nestegg\nestegg_sniff_webm(input_buffer input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4579,10 +4579,10 @@ Examples:
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова:**
+  **Форма вызова [`nestegg_tstamp_scale`](../../docs/core_catalog/bindings/video.lm2#L2370):**
 
   ```lm2
-  video\nestegg\nestegg_tstamp_scale(context := input_context; scale := input_scale)
+  video\nestegg\nestegg_tstamp_scale(input_context input_scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4606,7 +4606,7 @@ Examples:
         @int: sizeof_scratch
         return: int
         run:
-            return: video\H264E_sizeof(param := param; sizeof_persist := sizeof_persist; sizeof_scratch := sizeof_scratch)
+            return: video\H264E_sizeof(param sizeof_persist sizeof_scratch)
 ```
 
 Нативные входы этого примера:
@@ -4644,7 +4644,7 @@ Examples:
         c.u32: length
         return: c.u32
         run:
-            return: video\h264bsdCountLeadingZeros(value := value; length := length)
+            return: video\h264bsdCountLeadingZeros(value length)
 ```
 
 Нативные входы этого примера:
@@ -4678,7 +4678,7 @@ Examples:
         size_t: length
         return: int
         run:
-            return: video\nestegg_sniff_webm(buffer := buffer; length := length)
+            return: video\nestegg_sniff_webm(buffer length)
 ```
 
 Нативные входы этого примера:

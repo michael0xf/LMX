@@ -38,10 +38,10 @@
 
   **Результат:** новый frame видео об успехе, NULL, если он в данный момент недоступен.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_AcquireCameraFrame`](../../docs/core_catalog/bindings/image.lm2#L1430):**
 
   ```lm2
-  image\capture\sdl\AcquireCameraFrame(camera := input_camera; timestampNS := input_timestampNS)
+  image\capture\sdl\AcquireCameraFrame(input_camera input_timestampNS)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -54,10 +54,10 @@
 
   Выпустите frame видео, полученного с камеры.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_ReleaseCameraFrame`](../../docs/core_catalog/bindings/image.lm2#L1416):**
 
   ```lm2
-  image\capture\sdl\ReleaseCameraFrame(camera := input_camera; frame := input_frame)
+  image\capture\sdl\ReleaseCameraFrame(input_camera input_frame)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -84,10 +84,10 @@
 
   Используйте эту function, чтобы выключить обработку камеры и закрыть устройство камеры.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_CloseCamera`](../../docs/core_catalog/bindings/image.lm2#L1496):**
 
   ```lm2
-  image\capture\sdl\CloseCamera(camera := input_camera)
+  image\capture\sdl\CloseCamera(input_camera)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -102,10 +102,10 @@
 
   **Результат:** имя драйвера камеры по запрошенному index или NULL, если указан неверный index.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetCameraDriver`](../../docs/core_catalog/bindings/image.lm2#L1361):**
 
   ```lm2
-  image\capture\sdl\GetCameraDriver(index := input_index)
+  image\capture\sdl\GetCameraDriver(input_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -120,10 +120,10 @@
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetCameraFormat`](../../docs/core_catalog/bindings/image.lm2#L1404):**
 
   ```lm2
-  image\capture\sdl\GetCameraFormat(camera := input_camera; spec := input_spec)
+  image\capture\sdl\GetCameraFormat(input_camera input_spec)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -138,10 +138,10 @@
 
   **Результат:** instance ID указанной камеры в случае успеха или 0 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetCameraID`](../../docs/core_catalog/bindings/image.lm2#L1464):**
 
   ```lm2
-  image\capture\sdl\GetCameraID(camera := input_camera)
+  image\capture\sdl\GetCameraID(input_camera)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -156,10 +156,10 @@
 
   **Результат:** удобочитаемое имя устройства или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetCameraName`](../../docs/core_catalog/bindings/image.lm2#L1349):**
 
   ```lm2
-  image\capture\sdl\GetCameraName(instance_id := input_instance_id)
+  image\capture\sdl\GetCameraName(input_instance_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -174,10 +174,10 @@
 
   **Результат:** значение SDL_CameraPermissionState, указывающее, предоставлен ли доступ, или `SDL_CAMERA_PERMISSION_STATE_PENDING`, если решение еще не принято.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetCameraPermissionState`](../../docs/core_catalog/bindings/image.lm2#L1476):**
 
   ```lm2
-  image\capture\sdl\GetCameraPermissionState(camera := input_camera)
+  image\capture\sdl\GetCameraPermissionState(input_camera)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -192,10 +192,10 @@
 
   **Результат:** положение камеры на аппаратном обеспечении системы.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetCameraPosition`](../../docs/core_catalog/bindings/image.lm2#L1338):**
 
   ```lm2
-  image\capture\sdl\GetCameraPosition(instance_id := input_instance_id)
+  image\capture\sdl\GetCameraPosition(input_instance_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -210,10 +210,10 @@
 
   **Результат:** допустимое свойство ID в случае успеха или 0 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetCameraProperties`](../../docs/core_catalog/bindings/image.lm2#L1487):**
 
   ```lm2
-  image\capture\sdl\GetCameraProperties(camera := input_camera)
+  image\capture\sdl\GetCameraProperties(input_camera)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -228,10 +228,10 @@
 
   **Результат:** завершающийся array pointer NULL на SDL_CameraSpec или NULL в случае сбоя; вызовите SDL_GetError() для получения дополнительной информации. Это единственное выделение, которое следует освободить с помощью SDL_free(), когда оно больше не нужно.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetCameraSupportedFormats`](../../docs/core_catalog/bindings/image.lm2#L1390):**
 
   ```lm2
-  image\capture\sdl\GetCameraSupportedFormats(instance_id := input_instance_id; count := input_count)
+  image\capture\sdl\GetCameraSupportedFormats(input_instance_id input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -246,10 +246,10 @@
 
   **Результат:** Array ID camera instance, завершающийся 0, либо NULL при ошибке; для подробностей вызовите SDL_GetError(). Когда array больше не нужен, освободите его с помощью SDL_free().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetCameras`](../../docs/core_catalog/bindings/image.lm2#L1509):**
 
   ```lm2
-  image\capture\sdl\GetCameras(count := input_count)
+  image\capture\sdl\GetCameras(input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -264,7 +264,7 @@
 
   **Результат:** имя текущего драйвера камеры или NULL, если драйвер не был инициализирован.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetCurrentCameraDriver`](../../docs/core_catalog/bindings/image.lm2#L1441):**
 
   ```lm2
   image\capture\sdl\GetCurrentCameraDriver()
@@ -282,7 +282,7 @@
 
   **Результат:** количество встроенных драйверов камеры.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetNumCameraDrivers`](../../docs/core_catalog/bindings/image.lm2#L1451):**
 
   ```lm2
   image\capture\sdl\GetNumCameraDrivers()
@@ -300,10 +300,10 @@
 
   **Результат:** object SDL_Camera или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_OpenCamera`](../../docs/core_catalog/bindings/image.lm2#L1375):**
 
   ```lm2
-  image\capture\sdl\OpenCamera(instance_id := input_instance_id; spec := input_spec)
+  image\capture\sdl\OpenCamera(input_instance_id input_spec)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

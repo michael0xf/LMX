@@ -32,10 +32,10 @@
 
 - [`archive\AlignOffsetAlloc_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5373)
 
-  **Форма вызова:**
+  **Форма вызова [`AlignOffsetAlloc_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5373):**
 
   ```lm2
-  archive\lzma_sdk\AlignOffsetAlloc_CreateVTable(p := input_p)
+  archive\lzma_sdk\AlignOffsetAlloc_CreateVTable(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -46,10 +46,10 @@
 
 - [`archive\AutoResetEvent_Create`](../../docs/core_catalog/bindings/archive.lm2#L4015)
 
-  **Форма вызова:**
+  **Форма вызова [`AutoResetEvent_Create`](../../docs/core_catalog/bindings/archive.lm2#L4015):**
 
   ```lm2
-  archive\lzma_sdk\AutoResetEvent_Create(p := input_p; signaled := input_signaled)
+  archive\lzma_sdk\AutoResetEvent_Create(input_p input_signaled)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -60,10 +60,10 @@
 
 - [`archive\AutoResetEvent_CreateNotSignaled`](../../docs/core_catalog/bindings/archive.lm2#L5383)
 
-  **Форма вызова:**
+  **Форма вызова [`AutoResetEvent_CreateNotSignaled`](../../docs/core_catalog/bindings/archive.lm2#L5383):**
 
   ```lm2
-  archive\lzma_sdk\AutoResetEvent_CreateNotSignaled(p := input_p)
+  archive\lzma_sdk\AutoResetEvent_CreateNotSignaled(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -74,10 +74,10 @@
 
 - [`archive\AutoResetEvent_OptCreate_And_Reset`](../../docs/core_catalog/bindings/archive.lm2#L5388)
 
-  **Форма вызова:**
+  **Форма вызова [`AutoResetEvent_OptCreate_And_Reset`](../../docs/core_catalog/bindings/archive.lm2#L5388):**
 
   ```lm2
-  archive\lzma_sdk\AutoResetEvent_OptCreate_And_Reset(p := input_p)
+  archive\lzma_sdk\AutoResetEvent_OptCreate_And_Reset(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -88,10 +88,10 @@
 
 - [`archive\BigAlloc`](../../docs/core_catalog/bindings/archive.lm2#L6052)
 
-  **Форма вызова:**
+  **Форма вызова [`BigAlloc`](../../docs/core_catalog/bindings/archive.lm2#L6052):**
 
   ```lm2
-  archive\lzma_sdk\BigAlloc(size := input_size)
+  archive\lzma_sdk\BigAlloc(input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -102,10 +102,10 @@
 
 - [`archive\BigFree`](../../docs/core_catalog/bindings/archive.lm2#L5329)
 
-  **Форма вызова:**
+  **Форма вызова [`BigFree`](../../docs/core_catalog/bindings/archive.lm2#L5329):**
 
   ```lm2
-  archive\lzma_sdk\BigFree(address := input_address)
+  archive\lzma_sdk\BigFree(input_address)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -118,7 +118,7 @@
 
   -****************************** function потоковой передачи ******************************
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4_createStream`](../../docs/core_catalog/bindings/archive.lm2#L2363):**
 
   ```lm2
   archive\lz4\createStream()
@@ -134,7 +134,7 @@
 
   Эти function создают и освобождают memory для состояния потоковой передачи LZ4 HC . Вновь созданные состояния автоматически инициализируются. Одно и то же состояние можно использовать несколько раз подряд, начиная с LZ4_resetStreamHC_fast() для запуска нового stream блоков.
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4_createStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2354):**
 
   ```lm2
   archive\lz4\createStreamHC()
@@ -148,10 +148,10 @@
 
 - [`archive\freeStream`](../../docs/core_catalog/bindings/archive.lm2#L2485)
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4_freeStream`](../../docs/core_catalog/bindings/archive.lm2#L2485):**
 
   ```lm2
-  archive\lz4\freeStream(streamPtr := input_streamPtr)
+  archive\lz4\freeStream(input_streamPtr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -162,10 +162,10 @@
 
 - [`archive\freeStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2475)
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4_freeStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2475):**
 
   ```lm2
-  archive\lz4\freeStreamHC(streamHCPtr := input_streamHCPtr)
+  archive\lz4\freeStreamHC(input_streamHCPtr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -176,10 +176,10 @@
 
 - [`archive\ManualResetEvent_Create`](../../docs/core_catalog/bindings/archive.lm2#L4284)
 
-  **Форма вызова:**
+  **Форма вызова [`ManualResetEvent_Create`](../../docs/core_catalog/bindings/archive.lm2#L4284):**
 
   ```lm2
-  archive\lzma_sdk\ManualResetEvent_Create(p := input_p; signaled := input_signaled)
+  archive\lzma_sdk\ManualResetEvent_Create(input_p input_signaled)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -190,10 +190,10 @@
 
 - [`archive\ManualResetEvent_CreateNotSignaled`](../../docs/core_catalog/bindings/archive.lm2#L5597)
 
-  **Форма вызова:**
+  **Форма вызова [`ManualResetEvent_CreateNotSignaled`](../../docs/core_catalog/bindings/archive.lm2#L5597):**
 
   ```lm2
-  archive\lzma_sdk\ManualResetEvent_CreateNotSignaled(p := input_p)
+  archive\lzma_sdk\ManualResetEvent_CreateNotSignaled(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -204,10 +204,10 @@
 
 - [`archive\MatchFinderMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L4315)
 
-  **Форма вызова:**
+  **Форма вызова [`MatchFinderMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L4315):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinderMt_Create(p := input_p; historySize := input_historySize; keepAddBufferBefore := input_keepAddBufferBefore; matchMaxLen := input_matchMaxLen; keepAddBufferAfter := input_keepAddBufferAfter; alloc := input_alloc)
+  archive\lzma_sdk\MatchFinderMt_Create(input_p input_historySize input_keepAddBufferBefore input_matchMaxLen input_keepAddBufferAfter input_alloc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -218,10 +218,10 @@
 
 - [`archive\MatchFinderMt_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L4326)
 
-  **Форма вызова:**
+  **Форма вызова [`MatchFinderMt_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L4326):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinderMt_CreateVTable(p := input_p; vTable := input_vTable)
+  archive\lzma_sdk\MatchFinderMt_CreateVTable(input_p input_vTable)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -232,10 +232,10 @@
 
 - [`archive\MatchFinder_Create`](../../docs/core_catalog/bindings/archive.lm2#L4374)
 
-  **Форма вызова:**
+  **Форма вызова [`MatchFinder_Create`](../../docs/core_catalog/bindings/archive.lm2#L4374):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_Create(p := input_p; historySize := input_historySize; keepAddBufferBefore := input_keepAddBufferBefore; matchMaxLen := input_matchMaxLen; keepAddBufferAfter := input_keepAddBufferAfter; alloc := input_alloc)
+  archive\lzma_sdk\MatchFinder_Create(input_p input_historySize input_keepAddBufferBefore input_matchMaxLen input_keepAddBufferAfter input_alloc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -246,10 +246,10 @@
 
 - [`archive\MatchFinder_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L4385)
 
-  **Форма вызова:**
+  **Форма вызова [`MatchFinder_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L4385):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_CreateVTable(p := input_p; vTable := input_vTable)
+  archive\lzma_sdk\MatchFinder_CreateVTable(input_p input_vTable)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -260,10 +260,10 @@
 
 - [`archive\MatchFinder_Free`](../../docs/core_catalog/bindings/archive.lm2#L4337)
 
-  **Форма вызова:**
+  **Форма вызова [`MatchFinder_Free`](../../docs/core_catalog/bindings/archive.lm2#L4337):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_Free(p := input_p; alloc := input_alloc)
+  archive\lzma_sdk\MatchFinder_Free(input_p input_alloc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -274,10 +274,10 @@
 
 - [`archive\MidAlloc`](../../docs/core_catalog/bindings/archive.lm2#L6057)
 
-  **Форма вызова:**
+  **Форма вызова [`MidAlloc`](../../docs/core_catalog/bindings/archive.lm2#L6057):**
 
   ```lm2
-  archive\lzma_sdk\MidAlloc(size := input_size)
+  archive\lzma_sdk\MidAlloc(input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -288,10 +288,10 @@
 
 - [`archive\MidFree`](../../docs/core_catalog/bindings/archive.lm2#L5334)
 
-  **Форма вызова:**
+  **Форма вызова [`MidFree`](../../docs/core_catalog/bindings/archive.lm2#L5334):**
 
   ```lm2
-  archive\lzma_sdk\MidFree(address := input_address)
+  archive\lzma_sdk\MidFree(input_address)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -302,10 +302,10 @@
 
 - [`archive\MtProgressThunk_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5767)
 
-  **Форма вызова:**
+  **Форма вызова [`MtProgressThunk_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5767):**
 
   ```lm2
-  archive\lzma_sdk\MtProgressThunk_CreateVTable(p := input_p)
+  archive\lzma_sdk\MtProgressThunk_CreateVTable(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -318,10 +318,10 @@
 
   разрешено, так как free(NULL) MyAlloc(0) : возвращает NULL : но malloc(0) разрешено возвращать NULL или non_NULL MyRealloc(NULL, 0) : returns NULL : но realloc(NULL, 0) может возвращать NULL или non_NULL. MyRealloc() аналогичен realloc() в следующих случаях: MyRealloc(non_NULL, 0) :  возвращает NULL и всегда вызывает MyFree(ptr) MyRealloc(NULL, non_ZERO) :  возвращает NULL, если выделение не удалось. MyRealloc(non_NULL, non_ZERO) :  возвращает NULL, если не удалось перераспределение.
 
-  **Форма вызова:**
+  **Форма вызова [`MyAlloc`](../../docs/core_catalog/bindings/archive.lm2#L6043):**
 
   ```lm2
-  archive\lzma_sdk\MyAlloc(size := input_size)
+  archive\lzma_sdk\MyAlloc(input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -332,10 +332,10 @@
 
 - [`archive\MyFree`](../../docs/core_catalog/bindings/archive.lm2#L5339)
 
-  **Форма вызова:**
+  **Форма вызова [`MyFree`](../../docs/core_catalog/bindings/archive.lm2#L5339):**
 
   ```lm2
-  archive\lzma_sdk\MyFree(address := input_address)
+  archive\lzma_sdk\MyFree(input_address)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -346,10 +346,10 @@
 
 - [`archive\MyRealloc`](../../docs/core_catalog/bindings/archive.lm2#L3708)
 
-  **Форма вызова:**
+  **Форма вызова [`MyRealloc`](../../docs/core_catalog/bindings/archive.lm2#L3708):**
 
   ```lm2
-  archive\lzma_sdk\MyRealloc(address := input_address; size := input_size)
+  archive\lzma_sdk\MyRealloc(input_address input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -360,10 +360,10 @@
 
 - [`archive\Ppmd7_Alloc`](../../docs/core_catalog/bindings/archive.lm2#L4476)
 
-  **Форма вызова:**
+  **Форма вызова [`Ppmd7_Alloc`](../../docs/core_catalog/bindings/archive.lm2#L4476):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7_Alloc(p := input_p; size := input_size; alloc := input_alloc)
+  archive\lzma_sdk\Ppmd7_Alloc(input_p input_size input_alloc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -374,10 +374,10 @@
 
 - [`archive\Ppmd7_Free`](../../docs/core_catalog/bindings/archive.lm2#L4462)
 
-  **Форма вызова:**
+  **Форма вызова [`Ppmd7_Free`](../../docs/core_catalog/bindings/archive.lm2#L4462):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7_Free(p := input_p; alloc := input_alloc)
+  archive\lzma_sdk\Ppmd7_Free(input_p input_alloc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -388,10 +388,10 @@
 
 - [`archive\Semaphore_Create`](../../docs/core_catalog/bindings/archive.lm2#L4541)
 
-  **Форма вызова:**
+  **Форма вызова [`Semaphore_Create`](../../docs/core_catalog/bindings/archive.lm2#L4541):**
 
   ```lm2
-  archive\lzma_sdk\Semaphore_Create(p := input_p; initCount := input_initCount; maxCount := input_maxCount)
+  archive\lzma_sdk\Semaphore_Create(input_p input_initCount input_maxCount)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -402,10 +402,10 @@
 
 - [`archive\Semaphore_OptCreateInit`](../../docs/core_catalog/bindings/archive.lm2#L4548)
 
-  **Форма вызова:**
+  **Форма вызова [`Semaphore_OptCreateInit`](../../docs/core_catalog/bindings/archive.lm2#L4548):**
 
   ```lm2
-  archive\lzma_sdk\Semaphore_OptCreateInit(p := input_p; initCount := input_initCount; maxCount := input_maxCount)
+  archive\lzma_sdk\Semaphore_OptCreateInit(input_p input_initCount input_maxCount)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -416,10 +416,10 @@
 
 - [`archive\Thread_Create`](../../docs/core_catalog/bindings/archive.lm2#L4747)
 
-  **Форма вызова:**
+  **Форма вызова [`Thread_Create`](../../docs/core_catalog/bindings/archive.lm2#L4747):**
 
   ```lm2
-  archive\lzma_sdk\Thread_Create(p := input_p; func := input_func; param := input_param)
+  archive\lzma_sdk\Thread_Create(input_p input_func input_param)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -430,10 +430,10 @@
 
 - [`archive\Thread_Create_With_Affinity`](../../docs/core_catalog/bindings/archive.lm2#L4763)
 
-  **Форма вызова:**
+  **Форма вызова [`Thread_Create_With_Affinity`](../../docs/core_catalog/bindings/archive.lm2#L4763):**
 
   ```lm2
-  archive\lzma_sdk\Thread_Create_With_Affinity(p := input_p; func := input_func; param := input_param; affinity := input_affinity)
+  archive\lzma_sdk\Thread_Create_With_Affinity(input_p input_func input_param input_affinity)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -444,10 +444,10 @@
 
 - [`archive\Thread_Create_With_CpuSet`](../../docs/core_catalog/bindings/archive.lm2#L4779)
 
-  **Форма вызова:**
+  **Форма вызова [`Thread_Create_With_CpuSet`](../../docs/core_catalog/bindings/archive.lm2#L4779):**
 
   ```lm2
-  archive\lzma_sdk\Thread_Create_With_CpuSet(p := input_p; func := input_func; param := input_param; cpuSet := input_cpuSet)
+  archive\lzma_sdk\Thread_Create_With_CpuSet(input_p input_func input_param input_cpuSet)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -458,10 +458,10 @@
 
 - [`archive\Thread_Create_With_Group`](../../docs/core_catalog/bindings/archive.lm2#L4797)
 
-  **Форма вызова:**
+  **Форма вызова [`Thread_Create_With_Group`](../../docs/core_catalog/bindings/archive.lm2#L4797):**
 
   ```lm2
-  archive\lzma_sdk\Thread_Create_With_Group(p := input_p; func := input_func; param := input_param; group := input_group; affinityMask := input_affinityMask)
+  archive\lzma_sdk\Thread_Create_With_Group(input_p input_func input_param input_group input_affinityMask)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -472,10 +472,10 @@
 
 - [`archive\Xz_Free`](../../docs/core_catalog/bindings/archive.lm2#L4896)
 
-  **Форма вызова:**
+  **Форма вызова [`Xz_Free`](../../docs/core_catalog/bindings/archive.lm2#L4896):**
 
   ```lm2
-  archive\lzma_sdk\Xz_Free(p := input_p; alloc := input_alloc)
+  archive\lzma_sdk\Xz_Free(input_p input_alloc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -486,10 +486,10 @@
 
 - [`archive\Xzs_Free`](../../docs/core_catalog/bindings/archive.lm2#L5009)
 
-  **Форма вызова:**
+  **Форма вызова [`Xzs_Free`](../../docs/core_catalog/bindings/archive.lm2#L5009):**
 
   ```lm2
-  archive\lzma_sdk\Xzs_Free(p := input_p; alloc := input_alloc)
+  archive\lzma_sdk\Xzs_Free(input_p input_alloc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -520,16 +520,24 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
+  **Форма вызова [`ZSTD_createCCtx`](../../docs/core_catalog/bindings/archive.lm2#L13277):**
+
+  ```lm2
+  archive\zstd\createCCtx()
+  ```
+
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
+
   Источник: [zstd.h:303](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L303) · [dictionary_compression.c:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/zstd/examples/dictionary_compression.c#L53)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_48a996bd5f8619db).
 
 - [`archive\createCCtx_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11339)
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_createCCtx_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11339):**
 
   ```lm2
-  archive\zstd\createCCtx_advanced(customMem := input_customMem)
+  archive\zstd\createCCtx_advanced(input_customMem)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -540,7 +548,7 @@
 
 - [`archive\createCStream`](../../docs/core_catalog/bindings/archive.lm2#L13297)
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_createCStream`](../../docs/core_catalog/bindings/archive.lm2#L13297):**
 
   ```lm2
   archive\zstd\createCStream()
@@ -554,10 +562,10 @@
 
 - [`archive\createCStream_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11348)
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_createCStream_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11348):**
 
   ```lm2
-  archive\zstd\createCStream_advanced(customMem := input_customMem)
+  archive\zstd\createCStream_advanced(input_customMem)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -588,16 +596,24 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
+  **Форма вызова [`ZSTD_createDCtx`](../../docs/core_catalog/bindings/archive.lm2#L13305):**
+
+  ```lm2
+  archive\zstd\createDCtx()
+  ```
+
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
+
   Источник: [zstd.h:326](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L326) · [dictionary_decompression.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/zstd/examples/dictionary_decompression.c#L62)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_9717a8c1ea09e8b2).
 
 - [`archive\createDCtx_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11357)
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_createDCtx_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11357):**
 
   ```lm2
-  archive\zstd\createDCtx_advanced(customMem := input_customMem)
+  archive\zstd\createDCtx_advanced(input_customMem)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -608,7 +624,7 @@
 
 - [`archive\createDStream`](../../docs/core_catalog/bindings/archive.lm2#L13313)
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_createDStream`](../../docs/core_catalog/bindings/archive.lm2#L13313):**
 
   ```lm2
   archive\zstd\createDStream()
@@ -622,10 +638,10 @@
 
 - [`archive\createDStream_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11366)
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_createDStream_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11366):**
 
   ```lm2
-  archive\zstd\createDStream_advanced(customMem := input_customMem)
+  archive\zstd\createDStream_advanced(input_customMem)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -636,10 +652,10 @@
 
 - [`archive\createThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L13539)
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_createThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L13539):**
 
   ```lm2
-  archive\zstd\createThreadPool(numThreads := input_numThreads)
+  archive\zstd\createThreadPool(input_numThreads)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -672,6 +688,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
+  **Форма вызова [`ZSTD_freeCCtx`](../../docs/core_catalog/bindings/archive.lm2#L13369):**
+
+  ```lm2
+  archive\zstd\freeCCtx(input_cctx)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [zstd.h:304](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L304) · [zstd.h:304](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L304)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_e3f5c3c6e141fcc6).
@@ -680,10 +704,10 @@
 
   принять pointer NULL
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_freeCStream`](../../docs/core_catalog/bindings/archive.lm2#L13419):**
 
   ```lm2
-  archive\zstd\freeCStream(zcs := input_zcs)
+  archive\zstd\freeCStream(input_zcs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -716,6 +740,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
+  **Форма вызова [`ZSTD_freeDCtx`](../../docs/core_catalog/bindings/archive.lm2#L13448):**
+
+  ```lm2
+  archive\zstd\freeDCtx(input_dctx)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [zstd.h:327](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L327) · [zstd.h:327](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L327)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_9519bc16376e96aa).
@@ -724,10 +756,10 @@
 
   принять pointer NULL
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_freeDStream`](../../docs/core_catalog/bindings/archive.lm2#L13475):**
 
   ```lm2
-  archive\zstd\freeDStream(zds := input_zds)
+  archive\zstd\freeDStream(input_zds)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -740,10 +772,10 @@
 
   принять pointer NULL
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_freeThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L13492):**
 
   ```lm2
-  archive\zstd\freeThreadPool(pool := input_pool)
+  archive\zstd\freeThreadPool(input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -754,10 +786,10 @@
 
 - [`archive\miniz_def_alloc_func`](../../docs/core_catalog/bindings/archive.lm2#L7426)
 
-  **Форма вызова:**
+  **Форма вызова [`miniz_def_alloc_func`](../../docs/core_catalog/bindings/archive.lm2#L7426):**
 
   ```lm2
-  archive\miniz\miniz_def_alloc_func(opaque := input_opaque; items := input_items; size := input_size)
+  archive\miniz\miniz_def_alloc_func(input_opaque input_items input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -768,10 +800,10 @@
 
 - [`archive\miniz_def_free_func`](../../docs/core_catalog/bindings/archive.lm2#L8370)
 
-  **Форма вызова:**
+  **Форма вызова [`miniz_def_free_func`](../../docs/core_catalog/bindings/archive.lm2#L8370):**
 
   ```lm2
-  archive\miniz\miniz_def_free_func(opaque := input_opaque; address := input_address)
+  archive\miniz\miniz_def_free_func(input_opaque input_address)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -782,10 +814,10 @@
 
 - [`archive\miniz_def_realloc_func`](../../docs/core_catalog/bindings/archive.lm2#L7383)
 
-  **Форма вызова:**
+  **Форма вызова [`miniz_def_realloc_func`](../../docs/core_catalog/bindings/archive.lm2#L7383):**
 
   ```lm2
-  archive\miniz\miniz_def_realloc_func(opaque := input_opaque; address := input_address; items := input_items; size := input_size)
+  archive\miniz\miniz_def_realloc_func(input_opaque input_address input_items input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -798,10 +830,10 @@
 
   mz_free() внутренне использует макрос MZ_FREE() (который по умолчанию вызывает free(), если вы не изменили макрос MZ_MALLOC) для освобождения блока, выделенного из heap.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_free`](../../docs/core_catalog/bindings/archive.lm2#L8380):**
 
   ```lm2
-  archive\miniz\mz_free(p := input_p)
+  archive\miniz\mz_free(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -812,10 +844,10 @@
 
 - [`archive\z7_AlignedAlloc`](../../docs/core_catalog/bindings/archive.lm2#L6062)
 
-  **Форма вызова:**
+  **Форма вызова [`z7_AlignedAlloc`](../../docs/core_catalog/bindings/archive.lm2#L6062):**
 
   ```lm2
-  archive\lzma_sdk\z7_AlignedAlloc(size := input_size)
+  archive\lzma_sdk\z7_AlignedAlloc(input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -826,10 +858,10 @@
 
 - [`archive\z7_AlignedFree`](../../docs/core_catalog/bindings/archive.lm2#L5353)
 
-  **Форма вызова:**
+  **Форма вызова [`z7_AlignedFree`](../../docs/core_catalog/bindings/archive.lm2#L5353):**
 
   ```lm2
-  archive\lzma_sdk\z7_AlignedFree(p := input_p)
+  archive\lzma_sdk\z7_AlignedFree(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -847,10 +879,10 @@
 
 - [`archive\CriticalSection_Delete`](../../docs/core_catalog/bindings/archive.lm2#L5445)
 
-  **Форма вызова:**
+  **Форма вызова [`CriticalSection_Delete`](../../docs/core_catalog/bindings/archive.lm2#L5445):**
 
   ```lm2
-  archive\lzma_sdk\CriticalSection_Delete(cs := input_cs)
+  archive\lzma_sdk\CriticalSection_Delete(input_cs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -861,10 +893,10 @@
 
 - [`archive\CriticalSection_Enter`](../../docs/core_catalog/bindings/archive.lm2#L5450)
 
-  **Форма вызова:**
+  **Форма вызова [`CriticalSection_Enter`](../../docs/core_catalog/bindings/archive.lm2#L5450):**
 
   ```lm2
-  archive\lzma_sdk\CriticalSection_Enter(cs := input_cs)
+  archive\lzma_sdk\CriticalSection_Enter(input_cs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -875,10 +907,10 @@
 
 - [`archive\CriticalSection_Init`](../../docs/core_catalog/bindings/archive.lm2#L5464)
 
-  **Форма вызова:**
+  **Форма вызова [`CriticalSection_Init`](../../docs/core_catalog/bindings/archive.lm2#L5464):**
 
   ```lm2
-  archive\lzma_sdk\CriticalSection_Init(p := input_p)
+  archive\lzma_sdk\CriticalSection_Init(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -889,10 +921,10 @@
 
 - [`archive\CriticalSection_Leave`](../../docs/core_catalog/bindings/archive.lm2#L5455)
 
-  **Форма вызова:**
+  **Форма вызова [`CriticalSection_Leave`](../../docs/core_catalog/bindings/archive.lm2#L5455):**
 
   ```lm2
-  archive\lzma_sdk\CriticalSection_Leave(cs := input_cs)
+  archive\lzma_sdk\CriticalSection_Leave(input_cs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -903,10 +935,10 @@
 
 - [`archive\Event_Close`](../../docs/core_catalog/bindings/archive.lm2#L5489)
 
-  **Форма вызова:**
+  **Форма вызова [`Event_Close`](../../docs/core_catalog/bindings/archive.lm2#L5489):**
 
   ```lm2
-  archive\lzma_sdk\Event_Close(p := input_p)
+  archive\lzma_sdk\Event_Close(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -917,10 +949,10 @@
 
 - [`archive\Event_Reset`](../../docs/core_catalog/bindings/archive.lm2#L5494)
 
-  **Форма вызова:**
+  **Форма вызова [`Event_Reset`](../../docs/core_catalog/bindings/archive.lm2#L5494):**
 
   ```lm2
-  archive\lzma_sdk\Event_Reset(p := input_p)
+  archive\lzma_sdk\Event_Reset(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -931,10 +963,10 @@
 
 - [`archive\Event_Set`](../../docs/core_catalog/bindings/archive.lm2#L5499)
 
-  **Форма вызова:**
+  **Форма вызова [`Event_Set`](../../docs/core_catalog/bindings/archive.lm2#L5499):**
 
   ```lm2
-  archive\lzma_sdk\Event_Set(p := input_p)
+  archive\lzma_sdk\Event_Set(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -945,10 +977,10 @@
 
 - [`archive\Event_Wait`](../../docs/core_catalog/bindings/archive.lm2#L5504)
 
-  **Форма вызова:**
+  **Форма вызова [`Event_Wait`](../../docs/core_catalog/bindings/archive.lm2#L5504):**
 
   ```lm2
-  archive\lzma_sdk\Event_Wait(p := input_p)
+  archive\lzma_sdk\Event_Wait(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -959,10 +991,10 @@
 
 - [`archive\Handle_WaitObject`](../../docs/core_catalog/bindings/archive.lm2#L2821)
 
-  **Форма вызова:**
+  **Форма вызова [`Handle_WaitObject`](../../docs/core_catalog/bindings/archive.lm2#L2821):**
 
   ```lm2
-  archive\lzma_sdk\Handle_WaitObject(h := input_h)
+  archive\lzma_sdk\Handle_WaitObject(input_h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -973,10 +1005,10 @@
 
 - [`archive\InterlockedDecrement`](../../docs/core_catalog/bindings/archive.lm2#L2899)
 
-  **Форма вызова:**
+  **Форма вызова [`InterlockedDecrement`](../../docs/core_catalog/bindings/archive.lm2#L2899):**
 
   ```lm2
-  archive\lzma_sdk\InterlockedDecrement(addend := input_addend)
+  archive\lzma_sdk\InterlockedDecrement(input_addend)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -987,10 +1019,10 @@
 
 - [`archive\InterlockedIncrement`](../../docs/core_catalog/bindings/archive.lm2#L2904)
 
-  **Форма вызова:**
+  **Форма вызова [`InterlockedIncrement`](../../docs/core_catalog/bindings/archive.lm2#L2904):**
 
   ```lm2
-  archive\lzma_sdk\InterlockedIncrement(addend := input_addend)
+  archive\lzma_sdk\InterlockedIncrement(input_addend)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1001,10 +1033,10 @@
 
 - [`archive\MtCoder_Code`](../../docs/core_catalog/bindings/archive.lm2#L5678)
 
-  **Форма вызова:**
+  **Форма вызова [`MtCoder_Code`](../../docs/core_catalog/bindings/archive.lm2#L5678):**
 
   ```lm2
-  archive\lzma_sdk\MtCoder_Code(p := input_p)
+  archive\lzma_sdk\MtCoder_Code(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1015,10 +1047,10 @@
 
 - [`archive\MtCoder_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5686)
 
-  **Форма вызова:**
+  **Форма вызова [`MtCoder_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5686):**
 
   ```lm2
-  archive\lzma_sdk\MtCoder_Construct(p := input_p)
+  archive\lzma_sdk\MtCoder_Construct(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1029,10 +1061,10 @@
 
 - [`archive\MtCoder_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L5691)
 
-  **Форма вызова:**
+  **Форма вызова [`MtCoder_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L5691):**
 
   ```lm2
-  archive\lzma_sdk\MtCoder_Destruct(p := input_p)
+  archive\lzma_sdk\MtCoder_Destruct(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1043,10 +1075,10 @@
 
 - [`archive\MtProgress_GetError`](../../docs/core_catalog/bindings/archive.lm2#L5753)
 
-  **Форма вызова:**
+  **Форма вызова [`MtProgress_GetError`](../../docs/core_catalog/bindings/archive.lm2#L5753):**
 
   ```lm2
-  archive\lzma_sdk\MtProgress_GetError(p := input_p)
+  archive\lzma_sdk\MtProgress_GetError(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1057,10 +1089,10 @@
 
 - [`archive\MtProgress_Init`](../../docs/core_catalog/bindings/archive.lm2#L4426)
 
-  **Форма вызова:**
+  **Форма вызова [`MtProgress_Init`](../../docs/core_catalog/bindings/archive.lm2#L4426):**
 
   ```lm2
-  archive\lzma_sdk\MtProgress_Init(p := input_p; progress := input_progress)
+  archive\lzma_sdk\MtProgress_Init(input_p input_progress)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1071,10 +1103,10 @@
 
 - [`archive\MtProgress_ProgressAdd`](../../docs/core_catalog/bindings/archive.lm2#L4451)
 
-  **Форма вызова:**
+  **Форма вызова [`MtProgress_ProgressAdd`](../../docs/core_catalog/bindings/archive.lm2#L4451):**
 
   ```lm2
-  archive\lzma_sdk\MtProgress_ProgressAdd(p := input_p; inSize := input_inSize; outSize := input_outSize)
+  archive\lzma_sdk\MtProgress_ProgressAdd(input_p input_inSize input_outSize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1085,10 +1117,10 @@
 
 - [`archive\MtProgress_Progress_ST`](../../docs/core_catalog/bindings/archive.lm2#L5758)
 
-  **Форма вызова:**
+  **Форма вызова [`MtProgress_Progress_ST`](../../docs/core_catalog/bindings/archive.lm2#L5758):**
 
   ```lm2
-  archive\lzma_sdk\MtProgress_Progress_ST(p := input_p)
+  archive\lzma_sdk\MtProgress_Progress_ST(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1099,10 +1131,10 @@
 
 - [`archive\MtProgress_SetError`](../../docs/core_catalog/bindings/archive.lm2#L4437)
 
-  **Форма вызова:**
+  **Форма вызова [`MtProgress_SetError`](../../docs/core_catalog/bindings/archive.lm2#L4437):**
 
   ```lm2
-  archive\lzma_sdk\MtProgress_SetError(p := input_p; res := input_res)
+  archive\lzma_sdk\MtProgress_SetError(input_p input_res)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1113,10 +1145,10 @@
 
 - [`archive\Semaphore_Close`](../../docs/core_catalog/bindings/archive.lm2#L5863)
 
-  **Форма вызова:**
+  **Форма вызова [`Semaphore_Close`](../../docs/core_catalog/bindings/archive.lm2#L5863):**
 
   ```lm2
-  archive\lzma_sdk\Semaphore_Close(p := input_p)
+  archive\lzma_sdk\Semaphore_Close(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1127,10 +1159,10 @@
 
 - [`archive\Semaphore_Release1`](../../docs/core_catalog/bindings/archive.lm2#L5868)
 
-  **Форма вызова:**
+  **Форма вызова [`Semaphore_Release1`](../../docs/core_catalog/bindings/archive.lm2#L5868):**
 
   ```lm2
-  archive\lzma_sdk\Semaphore_Release1(p := input_p)
+  archive\lzma_sdk\Semaphore_Release1(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1141,10 +1173,10 @@
 
 - [`archive\Semaphore_ReleaseN`](../../docs/core_catalog/bindings/archive.lm2#L4527)
 
-  **Форма вызова:**
+  **Форма вызова [`Semaphore_ReleaseN`](../../docs/core_catalog/bindings/archive.lm2#L4527):**
 
   ```lm2
-  archive\lzma_sdk\Semaphore_ReleaseN(p := input_p; num := input_num)
+  archive\lzma_sdk\Semaphore_ReleaseN(input_p input_num)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1155,10 +1187,10 @@
 
 - [`archive\Semaphore_Wait`](../../docs/core_catalog/bindings/archive.lm2#L5873)
 
-  **Форма вызова:**
+  **Форма вызова [`Semaphore_Wait`](../../docs/core_catalog/bindings/archive.lm2#L5873):**
 
   ```lm2
-  archive\lzma_sdk\Semaphore_Wait(p := input_p)
+  archive\lzma_sdk\Semaphore_Wait(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1169,10 +1201,10 @@
 
 - [`archive\ThreadNextGroup_GetNext`](../../docs/core_catalog/bindings/archive.lm2#L5943)
 
-  **Форма вызова:**
+  **Форма вызова [`ThreadNextGroup_GetNext`](../../docs/core_catalog/bindings/archive.lm2#L5943):**
 
   ```lm2
-  archive\lzma_sdk\ThreadNextGroup_GetNext(p := input_p)
+  archive\lzma_sdk\ThreadNextGroup_GetNext(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1183,10 +1215,10 @@
 
 - [`archive\ThreadNextGroup_Init`](../../docs/core_catalog/bindings/archive.lm2#L4733)
 
-  **Форма вызова:**
+  **Форма вызова [`ThreadNextGroup_Init`](../../docs/core_catalog/bindings/archive.lm2#L4733):**
 
   ```lm2
-  archive\lzma_sdk\ThreadNextGroup_Init(p := input_p; numGroups := input_numGroups; startGroup := input_startGroup)
+  archive\lzma_sdk\ThreadNextGroup_Init(input_p input_numGroups input_startGroup)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1197,10 +1229,10 @@
 
 - [`archive\Thread_Close`](../../docs/core_catalog/bindings/archive.lm2#L5928)
 
-  **Форма вызова:**
+  **Форма вызова [`Thread_Close`](../../docs/core_catalog/bindings/archive.lm2#L5928):**
 
   ```lm2
-  archive\lzma_sdk\Thread_Close(p := input_p)
+  archive\lzma_sdk\Thread_Close(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1211,10 +1243,10 @@
 
 - [`archive\Thread_Wait_Close`](../../docs/core_catalog/bindings/archive.lm2#L5933)
 
-  **Форма вызова:**
+  **Форма вызова [`Thread_Wait_Close`](../../docs/core_catalog/bindings/archive.lm2#L5933):**
 
   ```lm2
-  archive\lzma_sdk\Thread_Wait_Close(p := input_p)
+  archive\lzma_sdk\Thread_Wait_Close(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1225,10 +1257,10 @@
 
 - [`archive\CCtx_refThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L12762)
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_CCtx_refThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L12762):**
 
   ```lm2
-  archive\zstd\CCtx_refThreadPool(cctx := input_cctx; pool := input_pool)
+  archive\zstd\CCtx_refThreadPool(input_cctx input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1246,7 +1278,7 @@
 
 - [`archive\CPU_IsSupported_AES`](../../docs/core_catalog/bindings/archive.lm2#L5166)
 
-  **Форма вызова:**
+  **Форма вызова [`CPU_IsSupported_AES`](../../docs/core_catalog/bindings/archive.lm2#L5166):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_AES()
@@ -1262,7 +1294,7 @@
 
   #define MY_PF_SSSE3_INSTRUCTIONS_AVAILABLE 36 #define MY_PF_SSE4_1_INSTRUCTIONS_AVAILABLE 37 #define MY_PF_SSE4_2_INSTRUCTIONS_AVAILABLE 38 #define MY_PF_AVX_INSTRUCTIONS_AVAILABLE 39 #define MY_PF_AVX2_INSTRUCTIONS_AVAILABLE 40 #define MY_PF_AVX512F_INSTRUCTIONS_AVAILABLE 41
 
-  **Форма вызова:**
+  **Форма вызова [`CPU_IsSupported_AVX`](../../docs/core_catalog/bindings/archive.lm2#L5174):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_AVX()
@@ -1276,7 +1308,7 @@
 
 - [`archive\CPU_IsSupported_AVX2`](../../docs/core_catalog/bindings/archive.lm2#L5179)
 
-  **Форма вызова:**
+  **Форма вызова [`CPU_IsSupported_AVX2`](../../docs/core_catalog/bindings/archive.lm2#L5179):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_AVX2()
@@ -1290,7 +1322,7 @@
 
 - [`archive\CPU_IsSupported_AVX512F_AVX512VL`](../../docs/core_catalog/bindings/archive.lm2#L5184)
 
-  **Форма вызова:**
+  **Форма вызова [`CPU_IsSupported_AVX512F_AVX512VL`](../../docs/core_catalog/bindings/archive.lm2#L5184):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_AVX512F_AVX512VL()
@@ -1304,7 +1336,7 @@
 
 - [`archive\CPU_IsSupported_CMOV`](../../docs/core_catalog/bindings/archive.lm2#L5189)
 
-  **Форма вызова:**
+  **Форма вызова [`CPU_IsSupported_CMOV`](../../docs/core_catalog/bindings/archive.lm2#L5189):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_CMOV()
@@ -1318,7 +1350,7 @@
 
 - [`archive\CPU_IsSupported_CRYPTO`](../../docs/core_catalog/bindings/archive.lm2#L5199)
 
-  **Форма вызова:**
+  **Форма вызова [`CPU_IsSupported_CRYPTO`](../../docs/core_catalog/bindings/archive.lm2#L5199):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_CRYPTO()
@@ -1332,7 +1364,7 @@
 
 - [`archive\CPU_IsSupported_NEON`](../../docs/core_catalog/bindings/archive.lm2#L5204)
 
-  **Форма вызова:**
+  **Форма вызова [`CPU_IsSupported_NEON`](../../docs/core_catalog/bindings/archive.lm2#L5204):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_NEON()
@@ -1346,7 +1378,7 @@
 
 - [`archive\CPU_IsSupported_PageGB`](../../docs/core_catalog/bindings/archive.lm2#L5209)
 
-  **Форма вызова:**
+  **Форма вызова [`CPU_IsSupported_PageGB`](../../docs/core_catalog/bindings/archive.lm2#L5209):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_PageGB()
@@ -1360,7 +1392,7 @@
 
 - [`archive\CPU_IsSupported_SSE`](../../docs/core_catalog/bindings/archive.lm2#L5235)
 
-  **Форма вызова:**
+  **Форма вызова [`CPU_IsSupported_SSE`](../../docs/core_catalog/bindings/archive.lm2#L5235):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_SSE()
@@ -1374,7 +1406,7 @@
 
 - [`archive\CPU_IsSupported_SSE2`](../../docs/core_catalog/bindings/archive.lm2#L5240)
 
-  **Форма вызова:**
+  **Форма вызова [`CPU_IsSupported_SSE2`](../../docs/core_catalog/bindings/archive.lm2#L5240):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_SSE2()
@@ -1388,7 +1420,7 @@
 
 - [`archive\CPU_IsSupported_SSE41`](../../docs/core_catalog/bindings/archive.lm2#L5245)
 
-  **Форма вызова:**
+  **Форма вызова [`CPU_IsSupported_SSE41`](../../docs/core_catalog/bindings/archive.lm2#L5245):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_SSE41()
@@ -1402,7 +1434,7 @@
 
 - [`archive\CPU_IsSupported_SSSE3`](../../docs/core_catalog/bindings/archive.lm2#L5250)
 
-  **Форма вызова:**
+  **Форма вызова [`CPU_IsSupported_SSSE3`](../../docs/core_catalog/bindings/archive.lm2#L5250):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_SSSE3()
@@ -1416,7 +1448,7 @@
 
 - [`archive\CPU_IsSupported_VAES_AVX2`](../../docs/core_catalog/bindings/archive.lm2#L5255)
 
-  **Форма вызова:**
+  **Форма вызова [`CPU_IsSupported_VAES_AVX2`](../../docs/core_catalog/bindings/archive.lm2#L5255):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_VAES_AVX2()
@@ -1430,10 +1462,10 @@
 
 - [`archive\z7_BranchConvSt_X86_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3829)
 
-  **Форма вызова:**
+  **Форма вызова [`z7_BranchConvSt_X86_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3829):**
 
   ```lm2
-  archive\lzma_sdk\z7_BranchConvSt_X86_Dec(data := input_data; size := input_size; pc := input_pc; state := input_state)
+  archive\lzma_sdk\z7_BranchConvSt_X86_Dec(input_data input_size input_pc input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1444,10 +1476,10 @@
 
 - [`archive\z7_BranchConv_ARM64_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3722)
 
-  **Форма вызова:**
+  **Форма вызова [`z7_BranchConv_ARM64_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3722):**
 
   ```lm2
-  archive\lzma_sdk\z7_BranchConv_ARM64_Dec(data := input_data; size := input_size; pc := input_pc)
+  archive\lzma_sdk\z7_BranchConv_ARM64_Dec(input_data input_size input_pc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1458,10 +1490,10 @@
 
 - [`archive\z7_BranchConv_ARMT_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3736)
 
-  **Форма вызова:**
+  **Форма вызова [`z7_BranchConv_ARMT_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3736):**
 
   ```lm2
-  archive\lzma_sdk\z7_BranchConv_ARMT_Dec(data := input_data; size := input_size; pc := input_pc)
+  archive\lzma_sdk\z7_BranchConv_ARMT_Dec(input_data input_size input_pc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1472,10 +1504,10 @@
 
 - [`archive\z7_BranchConv_ARM_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3750)
 
-  **Форма вызова:**
+  **Форма вызова [`z7_BranchConv_ARM_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3750):**
 
   ```lm2
-  archive\lzma_sdk\z7_BranchConv_ARM_Dec(data := input_data; size := input_size; pc := input_pc)
+  archive\lzma_sdk\z7_BranchConv_ARM_Dec(input_data input_size input_pc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1486,10 +1518,10 @@
 
 - [`archive\z7_BranchConv_IA64_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3764)
 
-  **Форма вызова:**
+  **Форма вызова [`z7_BranchConv_IA64_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3764):**
 
   ```lm2
-  archive\lzma_sdk\z7_BranchConv_IA64_Dec(data := input_data; size := input_size; pc := input_pc)
+  archive\lzma_sdk\z7_BranchConv_IA64_Dec(input_data input_size input_pc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1500,10 +1532,10 @@
 
 - [`archive\z7_BranchConv_PPC_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3778)
 
-  **Форма вызова:**
+  **Форма вызова [`z7_BranchConv_PPC_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3778):**
 
   ```lm2
-  archive\lzma_sdk\z7_BranchConv_PPC_Dec(data := input_data; size := input_size; pc := input_pc)
+  archive\lzma_sdk\z7_BranchConv_PPC_Dec(input_data input_size input_pc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1514,10 +1546,10 @@
 
 - [`archive\z7_BranchConv_RISCV_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3792)
 
-  **Форма вызова:**
+  **Форма вызова [`z7_BranchConv_RISCV_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3792):**
 
   ```lm2
-  archive\lzma_sdk\z7_BranchConv_RISCV_Dec(data := input_data; size := input_size; pc := input_pc)
+  archive\lzma_sdk\z7_BranchConv_RISCV_Dec(input_data input_size input_pc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1528,10 +1560,10 @@
 
 - [`archive\z7_BranchConv_SPARC_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3806)
 
-  **Форма вызова:**
+  **Форма вызова [`z7_BranchConv_SPARC_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3806):**
 
   ```lm2
-  archive\lzma_sdk\z7_BranchConv_SPARC_Dec(data := input_data; size := input_size; pc := input_pc)
+  archive\lzma_sdk\z7_BranchConv_SPARC_Dec(input_data input_size input_pc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1542,10 +1574,10 @@
 
 - [`archive\z7_LargePage_Set`](../../docs/core_catalog/bindings/archive.lm2#L3457)
 
-  **Форма вызова:**
+  **Форма вызова [`z7_LargePage_Set`](../../docs/core_catalog/bindings/archive.lm2#L3457):**
 
   ```lm2
-  archive\lzma_sdk\z7_LargePage_Set(flags := input_flags; pageSize := input_pageSize; threshold := input_threshold)
+  archive\lzma_sdk\z7_LargePage_Set(input_flags input_pageSize input_threshold)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1558,10 +1590,10 @@
 
   SwapBytes.h — фильтр преобразования байтового обмена 2023-04-02 : Игорь Павлов: Public Domain
 
-  **Форма вызова:**
+  **Форма вызова [`z7_SwapBytes2`](../../docs/core_catalog/bindings/archive.lm2#L5038):**
 
   ```lm2
-  archive\lzma_sdk\z7_SwapBytes2(data := input_data; numItems := input_numItems)
+  archive\lzma_sdk\z7_SwapBytes2(input_data input_numItems)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1572,10 +1604,10 @@
 
 - [`archive\z7_SwapBytes4`](../../docs/core_catalog/bindings/archive.lm2#L5145)
 
-  **Форма вызова:**
+  **Форма вызова [`z7_SwapBytes4`](../../docs/core_catalog/bindings/archive.lm2#L5145):**
 
   ```lm2
-  archive\lzma_sdk\z7_SwapBytes4(data := input_data; numItems := input_numItems)
+  archive\lzma_sdk\z7_SwapBytes4(input_data input_numItems)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1586,7 +1618,7 @@
 
 - [`archive\z7_SwapBytesPrepare`](../../docs/core_catalog/bindings/archive.lm2#L5320)
 
-  **Форма вызова:**
+  **Форма вызова [`z7_SwapBytesPrepare`](../../docs/core_catalog/bindings/archive.lm2#L5320):**
 
   ```lm2
   archive\lzma_sdk\z7_SwapBytesPrepare()
@@ -1602,10 +1634,10 @@
 
   MY_HWCAP_CHECK_FUNC (SHA3)
 
-  **Форма вызова:**
+  **Форма вызова [`z7_sysctlbyname_Get`](../../docs/core_catalog/bindings/archive.lm2#L3610):**
 
   ```lm2
-  archive\lzma_sdk\z7_sysctlbyname_Get(name := input_name; buf := input_buf; bufSize := input_bufSize)
+  archive\lzma_sdk\z7_sysctlbyname_Get(input_name input_buf input_bufSize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1616,10 +1648,10 @@
 
 - [`archive\z7_sysctlbyname_Get_UInt32`](../../docs/core_catalog/bindings/archive.lm2#L3622)
 
-  **Форма вызова:**
+  **Форма вызова [`z7_sysctlbyname_Get_UInt32`](../../docs/core_catalog/bindings/archive.lm2#L3622):**
 
   ```lm2
-  archive\lzma_sdk\z7_sysctlbyname_Get_UInt32(name := input_name; val := input_val)
+  archive\lzma_sdk\z7_sysctlbyname_Get_UInt32(input_name input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1630,10 +1662,10 @@
 
 - [`archive\z7_x86_cpuid`](../../docs/core_catalog/bindings/archive.lm2#L3484)
 
-  **Форма вызова:**
+  **Форма вызова [`z7_x86_cpuid`](../../docs/core_catalog/bindings/archive.lm2#L3484):**
 
   ```lm2
-  archive\lzma_sdk\z7_x86_cpuid(a := input_a; function := input_function)
+  archive\lzma_sdk\z7_x86_cpuid(input_a input_function)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1644,7 +1676,7 @@
 
 - [`archive\z7_x86_cpuid_GetMaxFunc`](../../docs/core_catalog/bindings/archive.lm2#L5287)
 
-  **Форма вызова:**
+  **Форма вызова [`z7_x86_cpuid_GetMaxFunc`](../../docs/core_catalog/bindings/archive.lm2#L5287):**
 
   ```lm2
   archive\lzma_sdk\z7_x86_cpuid_GetMaxFunc()
@@ -1667,10 +1699,10 @@
 
   ivAes - 16-байтовый pointer на iv+keyMode+roundKeys последовательность: UInt32[AES_NUM_IVMRK_WORDS]
 
-  **Форма вызова:**
+  **Форма вызова [`AesCbc_Init`](../../docs/core_catalog/bindings/archive.lm2#L5050):**
 
   ```lm2
-  archive\lzma_sdk\AesCbc_Init(ivAes := input_ivAes; iv := input_iv)
+  archive\lzma_sdk\AesCbc_Init(input_ivAes input_iv)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1681,10 +1713,10 @@
 
 - [`archive\AesCtr_Code`](../../docs/core_catalog/bindings/archive.lm2#L5120)
 
-  **Форма вызова:**
+  **Форма вызова [`AesCtr_Code`](../../docs/core_catalog/bindings/archive.lm2#L5120):**
 
   ```lm2
-  archive\lzma_sdk\AesCtr_Code(ivAes := input_ivAes; data := input_data; numBlocks := input_numBlocks)
+  archive\lzma_sdk\AesCtr_Code(input_ivAes input_data input_numBlocks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1695,10 +1727,10 @@
 
 - [`archive\AesCtr_Code_HW`](../../docs/core_catalog/bindings/archive.lm2#L5127)
 
-  **Форма вызова:**
+  **Форма вызова [`AesCtr_Code_HW`](../../docs/core_catalog/bindings/archive.lm2#L5127):**
 
   ```lm2
-  archive\lzma_sdk\AesCtr_Code_HW(ivAes := input_ivAes; data := input_data; numBlocks := input_numBlocks)
+  archive\lzma_sdk\AesCtr_Code_HW(input_ivAes input_data input_numBlocks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1709,10 +1741,10 @@
 
 - [`archive\AesCtr_Code_HW_256`](../../docs/core_catalog/bindings/archive.lm2#L5134)
 
-  **Форма вызова:**
+  **Форма вызова [`AesCtr_Code_HW_256`](../../docs/core_catalog/bindings/archive.lm2#L5134):**
 
   ```lm2
-  archive\lzma_sdk\AesCtr_Code_HW_256(ivAes := input_ivAes; data := input_data; numBlocks := input_numBlocks)
+  archive\lzma_sdk\AesCtr_Code_HW_256(input_ivAes input_data input_numBlocks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1725,7 +1757,7 @@
 
   Вызовите AesGenTables один раз перед другими function AES.
 
-  **Форма вызова:**
+  **Форма вызова [`AesGenTables`](../../docs/core_catalog/bindings/archive.lm2#L5264):**
 
   ```lm2
   archive\lzma_sdk\AesGenTables()
@@ -1739,10 +1771,10 @@
 
 - [`archive\Aes_SetKey_Dec`](../../docs/core_catalog/bindings/archive.lm2#L5064)
 
-  **Форма вызова:**
+  **Форма вызова [`Aes_SetKey_Dec`](../../docs/core_catalog/bindings/archive.lm2#L5064):**
 
   ```lm2
-  archive\lzma_sdk\Aes_SetKey_Dec(aes := input_aes; key := input_key; keySize := input_keySize)
+  archive\lzma_sdk\Aes_SetKey_Dec(input_aes input_key input_keySize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1763,7 +1795,7 @@
 
   То же, что и LZ4_compress_fast(), использует для своего состояния внешне выделенное пространство memory. Используйте LZ4_sizeofState(), чтобы узнать, сколько memory необходимо выделить, и выделяйте ее на границах 8-byte (обычно используя `malloc()`). Затем предоставьте этот buffer как `void* state` для function сжатия.
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4_sizeofState`](../../docs/core_catalog/bindings/archive.lm2#L2320):**
 
   ```lm2
   archive\lz4\sizeofState()
@@ -1779,7 +1811,7 @@
 
   То же, что и LZ4_compress_HC(), но использование выделенного извне сегмента memory для `state`. `state` size обеспечивается LZ4_sizeofStateHC(). Сегмент memory должен быть выровнен по границам byte 8 (что обычный malloc() должен делать правильно).
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4_sizeofStateHC`](../../docs/core_catalog/bindings/archive.lm2#L2328):**
 
   ```lm2
   archive\lz4\sizeofStateHC()
@@ -1795,7 +1827,7 @@
 
   < номер версии библиотеки; полезно проверить версию dll; требуется версия 1.3.0+
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4_versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L2334):**
 
   ```lm2
   archive\lz4\versionNumber()
@@ -1811,7 +1843,7 @@
 
   < string версии библиотеки; полезно проверить версию dll; требуется версия 1.7.5+
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4_versionString`](../../docs/core_catalog/bindings/archive.lm2#L2303):**
 
   ```lm2
   archive\lz4\versionString()
@@ -1825,10 +1857,10 @@
 
 - [`archive\XzFlags_GetCheckSize`](../../docs/core_catalog/bindings/archive.lm2#L2811)
 
-  **Форма вызова:**
+  **Форма вызова [`XzFlags_GetCheckSize`](../../docs/core_catalog/bindings/archive.lm2#L2811):**
 
   ```lm2
-  archive\lzma_sdk\XzFlags_GetCheckSize(f := input_f)
+  archive\lzma_sdk\XzFlags_GetCheckSize(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1850,10 +1882,10 @@
   Примечание 3: всякий раз, когда все входные данные предоставляются и используются в одном раунде, например, с помощью ZSTD_compress2() или немедленного вызова ZSTD_compressStream2(,,,ZSTD_e_end),
   , вместо этого это значение автоматически переопределяется srcSize.
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_CCtx_setPledgedSrcSize`](../../docs/core_catalog/bindings/archive.lm2#L12469):**
 
   ```lm2
-  archive\zstd\CCtx_setPledgedSrcSize(cctx := input_cctx; pledgedSrcSize := input_pledgedSrcSize)
+  archive\zstd\CCtx_setPledgedSrcSize(input_cctx input_pledgedSrcSize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1886,6 +1918,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
+  **Форма вызова [`ZSTD_CStreamInSize`](../../docs/core_catalog/bindings/archive.lm2#L13325):**
+
+  ```lm2
+  archive\zstd\CStreamInSize()
+  ```
+
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
+
   Источник: [zstd.h:859](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L859) · [zstd.h:872](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L872)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_4ae0e367a636eb2e).
@@ -1913,6 +1953,14 @@
   ```
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
+
+  **Форма вызова [`ZSTD_CStreamOutSize`](../../docs/core_catalog/bindings/archive.lm2#L13331):**
+
+  ```lm2
+  archive\zstd\CStreamOutSize()
+  ```
+
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [zstd.h:873](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L873) · [zstd.h:873](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L873)
 
@@ -1942,6 +1990,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
+  **Форма вызова [`ZSTD_DStreamInSize`](../../docs/core_catalog/bindings/archive.lm2#L13337):**
+
+  ```lm2
+  archive\zstd\DStreamInSize()
+  ```
+
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
+
   Источник: [zstd.h:983](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L983) · [zstd.h:983](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L983)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_4d8d9157edf28331).
@@ -1970,6 +2026,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
+  **Форма вызова [`ZSTD_DStreamOutSize`](../../docs/core_catalog/bindings/archive.lm2#L13344):**
+
+  ```lm2
+  archive\zstd\DStreamOutSize()
+  ```
+
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
+
   Источник: [zstd.h:984](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L984) · [zstd.h:984](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L984)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_c144a9956e42118b).
@@ -1978,10 +2042,10 @@
 
   ZSTD_estimate*() : эти function позволяют оценить использование memory будущим {D,C}Ctx до его создания. Это полезно в сочетании с ZSTD_initStatic(), что позволяет использовать статический buffer для состояния ZSTD_CCtx*.
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_estimateCCtxSize`](../../docs/core_catalog/bindings/archive.lm2#L11519):**
 
   ```lm2
-  archive\zstd\estimateCCtxSize(maxCompressionLevel := input_maxCompressionLevel)
+  archive\zstd\estimateCCtxSize(input_maxCompressionLevel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1994,10 +2058,10 @@
 
   ZSTD_estimateCStreamSize() предоставит достаточно большой бюджет memory для потокового сжатия с использованием любого уровня сжатия вплоть до указанного максимального. Он также будет считать размер src произвольным "large", что является наихудшим сценарием. Если известно, что srcSize всегда мал, ZSTD_estimateCStreamSize_usingCParams() может обеспечить более точную оценку. ZSTD_estimateCStreamSize_usingCParams() можно использовать в тандеме с ZSTD_getCParams() для создания cParams из compressionLevel. ZSTD_estimateCStreamSize_usingCCtxParams()  можно использовать в тандеме с ZSTD_CCtxParams_setParameter(). Поддерживается только однопоточное сжатие. Эта function вернет error code, если ZSTD_c_nbWorkers >= 1. Примечание. Оценка размера CStream верна только для однопоточного сжатия. ZSTD_estimateCStreamSize_usingCCtxParams() вернет error code, если ZSTD_c_nbWorkers >= 1. Примечание. function 2 : ZSTD_estimateCStreamSize*  в настоящее время несовместимы с производителем последовательностей на уровне блоков API. Оценки размера предполагают, что внешний производитель последовательности не зарегистрирован.
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_estimateCStreamSize`](../../docs/core_catalog/bindings/archive.lm2#L11528):**
 
   ```lm2
-  archive\zstd\estimateCStreamSize(maxCompressionLevel := input_maxCompressionLevel)
+  archive\zstd\estimateCStreamSize(input_maxCompressionLevel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2008,7 +2072,7 @@
 
 - [`archive\estimateDCtxSize`](../../docs/core_catalog/bindings/archive.lm2#L13349)
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_estimateDCtxSize`](../../docs/core_catalog/bindings/archive.lm2#L13349):**
 
   ```lm2
   archive\zstd\estimateDCtxSize()
@@ -2022,10 +2086,10 @@
 
 - [`archive\estimateDStreamSize`](../../docs/core_catalog/bindings/archive.lm2#L13530)
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_estimateDStreamSize`](../../docs/core_catalog/bindings/archive.lm2#L13530):**
 
   ```lm2
-  archive\zstd\estimateDStreamSize(maxWindowSize := input_maxWindowSize)
+  archive\zstd\estimateDStreamSize(input_maxWindowSize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2038,10 +2102,10 @@
 
   преобразовать результат в error code, который можно сравнить со списком перечисления ошибок
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_getErrorCode`](../../docs/core_catalog/bindings/archive.lm2#L13521):**
 
   ```lm2
-  archive\zstd\getErrorCode(functionResult := input_functionResult)
+  archive\zstd\getErrorCode(input_functionResult)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2054,10 +2118,10 @@
 
   < предоставляет читаемую string из результата function
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L13549):**
 
   ```lm2
-  archive\zstd\getErrorName(result := input_result)
+  archive\zstd\getErrorName(input_result)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2070,10 +2134,10 @@
 
   < То же, что ZSTD_getErrorName, но с использованием argument перечисления `ZSTD_ErrorCode`.
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_getErrorString`](../../docs/core_catalog/bindings/archive.lm2#L11289):**
 
   ```lm2
-  archive\zstd\getErrorString(code := input_code)
+  archive\zstd\getErrorString(input_code)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2084,7 +2148,7 @@
 
 - [`archive\initCStream_srcSize`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_e78c155bac5860e5)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+  **Форма вызова `ZSTD_initCStream_srcSize`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [zstd.h:2714](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2714)
 
@@ -2116,6 +2180,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
+  **Форма вызова [`ZSTD_isError`](../../docs/core_catalog/bindings/archive.lm2#L13560):**
+
+  ```lm2
+  archive\zstd\isError(input_result)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [zstd.h:276](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L276) · [zstd.h:281](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L281)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_9dd75f33780541a0).
@@ -2124,10 +2196,10 @@
 
   ZSTD_sizeof_*() : требуется версия 1.4.0+. Эти function определяют использование memory _current_ для выбранного object. Обратите внимание, что использование объектной memory может меняться (увеличиваться или уменьшаться) с течением времени.
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_sizeof_CCtx`](../../docs/core_catalog/bindings/archive.lm2#L11404):**
 
   ```lm2
-  archive\zstd\sizeof_CCtx(cctx := input_cctx)
+  archive\zstd\sizeof_CCtx(input_cctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2138,10 +2210,10 @@
 
 - [`archive\sizeof_CStream`](../../docs/core_catalog/bindings/archive.lm2#L11451)
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_sizeof_CStream`](../../docs/core_catalog/bindings/archive.lm2#L11451):**
 
   ```lm2
-  archive\zstd\sizeof_CStream(zcs := input_zcs)
+  archive\zstd\sizeof_CStream(input_zcs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2152,10 +2224,10 @@
 
 - [`archive\sizeof_DCtx`](../../docs/core_catalog/bindings/archive.lm2#L11461)
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_sizeof_DCtx`](../../docs/core_catalog/bindings/archive.lm2#L11461):**
 
   ```lm2
-  archive\zstd\sizeof_DCtx(dctx := input_dctx)
+  archive\zstd\sizeof_DCtx(input_dctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2166,10 +2238,10 @@
 
 - [`archive\sizeof_DStream`](../../docs/core_catalog/bindings/archive.lm2#L11493)
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_sizeof_DStream`](../../docs/core_catalog/bindings/archive.lm2#L11493):**
 
   ```lm2
-  archive\zstd\sizeof_DStream(zds := input_zds)
+  archive\zstd\sizeof_DStream(input_zds)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2190,6 +2262,14 @@
 
   Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 10600. Пример не запускался (NOT_RUN).
 
+  **Форма вызова [`ZSTD_versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L13358):**
+
+  ```lm2
+  archive\zstd\versionNumber()
+  ```
+
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
+
   Источник: [zstd.h:117](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L117) · [zstd.h:119](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L119)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_4ff949c990ba23b6).
@@ -2198,7 +2278,7 @@
 
   Вернуть версию библиотеки времени выполнения, например "1.4.5". Требуется версия 1.3.0+.
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_versionString`](../../docs/core_catalog/bindings/archive.lm2#L13239):**
 
   ```lm2
   archive\zstd\versionString()
@@ -2212,10 +2292,10 @@
 
 - [`archive\zError`](../../docs/core_catalog/bindings/archive.lm2#L6872)
 
-  **Форма вызова:**
+  **Форма вызова [`zError`](../../docs/core_catalog/bindings/archive.lm2#L6872):**
 
   ```lm2
-  archive\miniz\zError(err := input_err)
+  archive\miniz\zError(input_err)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2228,10 +2308,10 @@
 
   Возвращает строковое описание указанного error code или NULL, если error code недействителен.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_error`](../../docs/core_catalog/bindings/archive.lm2#L6867):**
 
   ```lm2
-  archive\miniz\mz_error(err := input_err)
+  archive\miniz\mz_error(input_err)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2244,7 +2324,7 @@
 
   Возвращает string версии miniz.c.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_version`](../../docs/core_catalog/bindings/archive.lm2#L8341):**
 
   ```lm2
   archive\miniz\mz_version()
@@ -2260,7 +2340,7 @@
 
   основные function
 
-  **Форма вызова:**
+  **Форма вызова [`zlibVersion`](../../docs/core_catalog/bindings/archive.lm2#L11096):**
 
   ```lm2
   archive\zlib\zlibVersion()
@@ -2276,10 +2356,10 @@
 
   недокументированные function (не являются частью zlib API)
 
-  **Форма вызова:**
+  **Форма вызова [`zError`](../../docs/core_catalog/bindings/archive.lm2#L10192):**
 
   ```lm2
-  archive\zlib\zError(arg1 := input_arg1)
+  archive\zlib\zError(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2326,10 +2406,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
   Delta.h — Дельта-конвертер 2023-03-03 : Игорь Павлов: Общественное достояние
 
-  **Форма вызова:**
+  **Форма вызова [`Delta_Init`](../../docs/core_catalog/bindings/archive.lm2#L5364):**
 
   ```lm2
-  archive\lzma_sdk\Delta_Init(state := input_state)
+  archive\lzma_sdk\Delta_Init(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2340,10 +2420,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
 - [`archive\GetMatchesSpec1`](../../docs/core_catalog/bindings/archive.lm2#L3417)
 
-  **Форма вызова:**
+  **Форма вызова [`GetMatchesSpec1`](../../docs/core_catalog/bindings/archive.lm2#L3417):**
 
   ```lm2
-  archive\lzma_sdk\GetMatchesSpec1(lenLimit := input_lenLimit; curMatch := input_curMatch; pos := input_pos; buffer := input_buffer; son := input_son; _cyclicBufferPos := input__cyclicBufferPos; _cyclicBufferSize := input__cyclicBufferSize; _cutValue := input__cutValue; distances := input_distances; maxLen := input_maxLen)
+  archive\lzma_sdk\GetMatchesSpec1(input_lenLimit input_curMatch input_pos input_buffer input_son input__cyclicBufferPos input__cyclicBufferSize input__cutValue input_distances input_maxLen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2356,10 +2436,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
   #pragma message(" ==== _GNU_SOURCE set") нам нужен _GNU_SOURCE для cpu_set_t, если мы компилируем для MUSL
 
-  **Форма вызова:**
+  **Форма вызова [`HandlePtr_Close`](../../docs/core_catalog/bindings/archive.lm2#L6029):**
 
   ```lm2
-  archive\lzma_sdk\HandlePtr_Close(h := input_h)
+  archive\lzma_sdk\HandlePtr_Close(input_h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2372,10 +2452,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
   Sort.h — function сортировки: Игорь Павлов: Public Domain
 
-  **Форма вызова:**
+  **Форма вызова [`HeapSort`](../../docs/core_catalog/bindings/archive.lm2#L5157):**
 
   ```lm2
-  archive\lzma_sdk\HeapSort(p := input_p; size := input_size)
+  archive\lzma_sdk\HeapSort(input_p input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2388,10 +2468,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
   v1.9.0+ structure LZ4_stream_t должна быть инициализирована хотя бы один раз. Это делается автоматически при вызове LZ4_createStream(), но не тогда, когда structure просто объявлена в stack (например).
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4_initStream`](../../docs/core_catalog/bindings/archive.lm2#L1421):**
 
   ```lm2
-  archive\lz4\initStream(stateBuffer := input_stateBuffer; size := input_size)
+  archive\lz4\initStream(input_stateBuffer input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2404,10 +2484,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
   v1.9.0+ Требуется перед первым использованием статически выделенного LZ4_streamHC_t. До версии 1.9.0: вместо этого используйте LZ4_resetStreamHC().
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4_initStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L1408):**
 
   ```lm2
-  archive\lz4\initStreamHC(buffer := input_buffer; size := input_size)
+  archive\lz4\initStreamHC(input_buffer input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2420,7 +2500,7 @@ C99Help_archives_zstd\Examples\usage\run()
 
   устаревший (v1.11.0) LZ4_resetStream(s) заменяется на LZ4_initStream(s, sizeof(*s)) : поведение такое же, @s может содержать мусор. Чтобы запустить новый stream в уже инициализированном состоянии, LZ4_resetStream_fast(s) работает быстрее.
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+  **Форма вызова `LZ4_resetStream`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [lz4.c:1692](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.c#L1692) · [lz4.h:859](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L859)
 
@@ -2430,7 +2510,7 @@ C99Help_archives_zstd\Examples\usage\run()
 
   устаревший (v1.11.0) LZ4_resetStreamHC(s, уровень) заменяется на: LZ4_initStreamHC(s, sizeof(*s)); LZ4_resetStreamHC_fast(s, уровень); То же поведение: @s может содержать мусор и инициализируется как состояние sizeof(LZ4_streamHC_t) byte. Чтобы запустить новый stream в уже инициализированном состоянии, можно использовать только LZ4_resetStreamHC_fast(s, level).
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+  **Форма вызова `LZ4_resetStreamHC`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [lz4hc.c:1697](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.c#L1697) · [lz4hc.h:297](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L297)
 
@@ -2440,10 +2520,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
   Эти function сжимают данные последовательными блоками любого размера, используя предыдущие блоки в качестве словаря, чтобы улучшить степень сжатия. Одним из ключевых предположений является то, что предыдущие блоки (вплоть до 64 KB) ) остаются доступными для чтения при сжатии следующих блоков. Существует исключение для ring buffer, которые могут быть меньше, чем 64 KB. . Сценарий ring buffer автоматически обнаруживается и обрабатывается в LZ4_compress_HC_continue().
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4_resetStreamHC_fast`](../../docs/core_catalog/bindings/archive.lm2#L1925):**
 
   ```lm2
-  archive\lz4\resetStreamHC_fast(streamHCPtr := input_streamHCPtr; compressionLevel := input_compressionLevel)
+  archive\lz4\resetStreamHC_fast(input_streamHCPtr input_compressionLevel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2456,10 +2536,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
   v1.9.0+ Используйте это, чтобы подготовить LZ4_stream_t для новой цепочки зависимых блоков (например, LZ4_compress_fast_continue()).
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4_resetStream_fast`](../../docs/core_catalog/bindings/archive.lm2#L2495):**
 
   ```lm2
-  archive\lz4\resetStream_fast(streamPtr := input_streamPtr)
+  archive\lz4\resetStream_fast(input_streamPtr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2470,7 +2550,7 @@ C99Help_archives_zstd\Examples\usage\run()
 
 - [`archive\LoadSecurityDlls`](../../docs/core_catalog/bindings/archive.lm2#L5303)
 
-  **Форма вызова:**
+  **Форма вызова [`LoadSecurityDlls`](../../docs/core_catalog/bindings/archive.lm2#L5303):**
 
   ```lm2
   archive\lzma_sdk\LoadSecurityDlls()
@@ -2484,7 +2564,7 @@ C99Help_archives_zstd\Examples\usage\run()
 
 - [`archive\LzFindPrepare`](../../docs/core_catalog/bindings/archive.lm2#L5308)
 
-  **Форма вызова:**
+  **Форма вызова [`LzFindPrepare`](../../docs/core_catalog/bindings/archive.lm2#L5308):**
 
   ```lm2
   archive\lzma_sdk\LzFindPrepare()
@@ -2500,10 +2580,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
   только для части горы
 
-  **Форма вызова:**
+  **Форма вызова [`MatchFinderMt_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5663):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinderMt_Construct(p := input_p)
+  archive\lzma_sdk\MatchFinderMt_Construct(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2514,10 +2594,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
 - [`archive\MatchFinderMt_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L4295)
 
-  **Форма вызова:**
+  **Форма вызова [`MatchFinderMt_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L4295):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinderMt_Destruct(p := input_p; alloc := input_alloc)
+  archive\lzma_sdk\MatchFinderMt_Destruct(input_p input_alloc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2530,10 +2610,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
   вызовите MatchFinderMt_InitMt() перед IMatchFinder::Init()
 
-  **Форма вызова:**
+  **Форма вызова [`MatchFinderMt_InitMt`](../../docs/core_catalog/bindings/archive.lm2#L5654):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinderMt_InitMt(p := input_p)
+  archive\lzma_sdk\MatchFinderMt_InitMt(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2544,10 +2624,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
 - [`archive\MatchFinderMt_ReleaseStream`](../../docs/core_catalog/bindings/archive.lm2#L5668)
 
-  **Форма вызова:**
+  **Форма вызова [`MatchFinderMt_ReleaseStream`](../../docs/core_catalog/bindings/archive.lm2#L5668):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinderMt_ReleaseStream(p := input_p)
+  archive\lzma_sdk\MatchFinderMt_ReleaseStream(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2558,10 +2638,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
 - [`archive\MatchFinder_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5617)
 
-  **Форма вызова:**
+  **Форма вызова [`MatchFinder_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5617):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_Construct(p := input_p)
+  archive\lzma_sdk\MatchFinder_Construct(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2574,10 +2654,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
   void MatchFinder_Init(CMatchFinder *p);
 
-  **Форма вызова:**
+  **Форма вызова [`MatchFinder_Init`](../../docs/core_catalog/bindings/archive.lm2#L5348):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_Init(p := input_p)
+  archive\lzma_sdk\MatchFinder_Init(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2588,10 +2668,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
 - [`archive\MatchFinder_Init_4`](../../docs/core_catalog/bindings/archive.lm2#L5622)
 
-  **Форма вызова:**
+  **Форма вызова [`MatchFinder_Init_4`](../../docs/core_catalog/bindings/archive.lm2#L5622):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_Init_4(p := input_p)
+  archive\lzma_sdk\MatchFinder_Init_4(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2604,10 +2684,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
   #define Inline_MatchFinder_IsFinishedOK(p) \ ((p)->streamEndWasReached \ && (p)->streamPos == (p)->pos \ && (!(p)->directInput || (p)->directInputRem == 0))
 
-  **Форма вызова:**
+  **Форма вызова [`MatchFinder_NeedMove`](../../docs/core_catalog/bindings/archive.lm2#L5609):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_NeedMove(p := input_p)
+  archive\lzma_sdk\MatchFinder_NeedMove(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2618,10 +2698,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
 - [`archive\MatchFinder_Normalize3`](../../docs/core_catalog/bindings/archive.lm2#L3444)
 
-  **Форма вызова:**
+  **Форма вызова [`MatchFinder_Normalize3`](../../docs/core_catalog/bindings/archive.lm2#L3444):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_Normalize3(subValue := input_subValue; items := input_items; numItems := input_numItems)
+  archive\lzma_sdk\MatchFinder_Normalize3(input_subValue input_items input_numItems)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2632,10 +2712,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
 - [`archive\MatchFinder_ReadIfRequired`](../../docs/core_catalog/bindings/archive.lm2#L5643)
 
-  **Форма вызова:**
+  **Форма вызова [`MatchFinder_ReadIfRequired`](../../docs/core_catalog/bindings/archive.lm2#L5643):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_ReadIfRequired(p := input_p)
+  archive\lzma_sdk\MatchFinder_ReadIfRequired(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2648,7 +2728,7 @@ C99Help_archives_zstd\Examples\usage\run()
 
   DllSecur.h -- DLL загрузка для безопасности 2023-03-03 : Игорь Павлов : Public Domain
 
-  **Форма вызова:**
+  **Форма вызова [`My_SetDefaultDllDirectories`](../../docs/core_catalog/bindings/archive.lm2#L5270):**
 
   ```lm2
   archive\lzma_sdk\My_SetDefaultDllDirectories()
@@ -2662,10 +2742,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
 - [`archive\Ppmd7_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5791)
 
-  **Форма вызова:**
+  **Форма вызова [`Ppmd7_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5791):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7_Construct(p := input_p)
+  archive\lzma_sdk\Ppmd7_Construct(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2676,10 +2756,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
 - [`archive\Ppmd7_Init`](../../docs/core_catalog/bindings/archive.lm2#L4501)
 
-  **Форма вызова:**
+  **Форма вызова [`Ppmd7_Init`](../../docs/core_catalog/bindings/archive.lm2#L4501):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7_Init(p := input_p; maxOrder := input_maxOrder)
+  archive\lzma_sdk\Ppmd7_Init(input_p input_maxOrder)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2690,10 +2770,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
 - [`archive\Ppmd7_MakeEscFreq`](../../docs/core_catalog/bindings/archive.lm2#L4515)
 
-  **Форма вызова:**
+  **Форма вызова [`Ppmd7_MakeEscFreq`](../../docs/core_catalog/bindings/archive.lm2#L4515):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7_MakeEscFreq(p := input_p; numMasked := input_numMasked; scale := input_scale)
+  archive\lzma_sdk\Ppmd7_MakeEscFreq(input_p input_numMasked input_scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2704,10 +2784,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
 - [`archive\Ppmd7_Update1`](../../docs/core_catalog/bindings/archive.lm2#L5796)
 
-  **Форма вызова:**
+  **Форма вызова [`Ppmd7_Update1`](../../docs/core_catalog/bindings/archive.lm2#L5796):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7_Update1(p := input_p)
+  archive\lzma_sdk\Ppmd7_Update1(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2718,10 +2798,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
 - [`archive\Ppmd7_Update1_0`](../../docs/core_catalog/bindings/archive.lm2#L5801)
 
-  **Форма вызова:**
+  **Форма вызова [`Ppmd7_Update1_0`](../../docs/core_catalog/bindings/archive.lm2#L5801):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7_Update1_0(p := input_p)
+  archive\lzma_sdk\Ppmd7_Update1_0(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2734,10 +2814,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
   void Ppmd7_UpdateBin(CPpmd7 *p) { unsigned freq = p->FoundState->Freq; p->FoundState->Freq = (Byte)(freq + (freq < 128)); p->PrevSuccess = 1; p->RunLength++; Ppmd7_NextContext(p); }
 
-  **Форма вызова:**
+  **Форма вызова [`Ppmd7_Update2`](../../docs/core_catalog/bindings/archive.lm2#L5808):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7_Update2(p := input_p)
+  archive\lzma_sdk\Ppmd7_Update2(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2748,10 +2828,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
 - [`archive\XzCheck_Final`](../../docs/core_catalog/bindings/archive.lm2#L4850)
 
-  **Форма вызова:**
+  **Форма вызова [`XzCheck_Final`](../../docs/core_catalog/bindings/archive.lm2#L4850):**
 
   ```lm2
-  archive\lzma_sdk\XzCheck_Final(p := input_p; digest := input_digest)
+  archive\lzma_sdk\XzCheck_Final(input_p input_digest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2762,10 +2842,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
 - [`archive\XzCheck_Init`](../../docs/core_catalog/bindings/archive.lm2#L4861)
 
-  **Форма вызова:**
+  **Форма вызова [`XzCheck_Init`](../../docs/core_catalog/bindings/archive.lm2#L4861):**
 
   ```lm2
-  archive\lzma_sdk\XzCheck_Init(p := input_p; mode := input_mode)
+  archive\lzma_sdk\XzCheck_Init(input_p input_mode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2776,10 +2856,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
 - [`archive\XzCheck_Update`](../../docs/core_catalog/bindings/archive.lm2#L4838)
 
-  **Форма вызова:**
+  **Форма вызова [`XzCheck_Update`](../../docs/core_catalog/bindings/archive.lm2#L4838):**
 
   ```lm2
-  archive\lzma_sdk\XzCheck_Update(p := input_p; data := input_data; size := input_size)
+  archive\lzma_sdk\XzCheck_Update(input_p input_data input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2790,10 +2870,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
 - [`archive\XzStatInfo_Clear`](../../docs/core_catalog/bindings/archive.lm2#L5979)
 
-  **Форма вызова:**
+  **Форма вызова [`XzStatInfo_Clear`](../../docs/core_catalog/bindings/archive.lm2#L5979):**
 
   ```lm2
-  archive\lzma_sdk\XzStatInfo_Clear(p := input_p)
+  archive\lzma_sdk\XzStatInfo_Clear(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2804,10 +2884,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
 - [`archive\Xz_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5988)
 
-  **Форма вызова:**
+  **Форма вызова [`Xz_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5988):**
 
   ```lm2
-  archive\lzma_sdk\Xz_Construct(p := input_p)
+  archive\lzma_sdk\Xz_Construct(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2818,10 +2898,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
 - [`archive\Xz_ParseHeader`](../../docs/core_catalog/bindings/archive.lm2#L4885)
 
-  **Форма вызова:**
+  **Форма вызова [`Xz_ParseHeader`](../../docs/core_catalog/bindings/archive.lm2#L4885):**
 
   ```lm2
-  archive\lzma_sdk\Xz_ParseHeader(p := input_p; buf := input_buf)
+  archive\lzma_sdk\Xz_ParseHeader(input_p input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2832,10 +2912,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
 - [`archive\Xz_ReadHeader`](../../docs/core_catalog/bindings/archive.lm2#L4873)
 
-  **Форма вызова:**
+  **Форма вызова [`Xz_ReadHeader`](../../docs/core_catalog/bindings/archive.lm2#L4873):**
 
   ```lm2
-  archive\lzma_sdk\Xz_ReadHeader(p := input_p; inStream := input_inStream)
+  archive\lzma_sdk\Xz_ReadHeader(input_p input_inStream)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2848,10 +2928,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
   Xz.h - Интерфейс Xz Игорь Павлов : Общественное достояние
 
-  **Форма вызова:**
+  **Форма вызова [`Xz_ReadVarInt`](../../docs/core_catalog/bindings/archive.lm2#L3515):**
 
   ```lm2
-  archive\lzma_sdk\Xz_ReadVarInt(p := input_p; maxSize := input_maxSize; value := input_value)
+  archive\lzma_sdk\Xz_ReadVarInt(input_p input_maxSize input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2862,10 +2942,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
 - [`archive\Xz_StateCoder_Bc_SetFromMethod_Func`](../../docs/core_catalog/bindings/archive.lm2#L5025)
 
-  **Форма вызова:**
+  **Форма вызова [`Xz_StateCoder_Bc_SetFromMethod_Func`](../../docs/core_catalog/bindings/archive.lm2#L5025):**
 
   ```lm2
-  archive\lzma_sdk\Xz_StateCoder_Bc_SetFromMethod_Func(p := input_p; id := input_id; func := input_func; alloc := input_alloc)
+  archive\lzma_sdk\Xz_StateCoder_Bc_SetFromMethod_Func(input_p input_id input_func input_alloc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2876,10 +2956,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
 - [`archive\Xz_WriteVarInt`](../../docs/core_catalog/bindings/archive.lm2#L3849)
 
-  **Форма вызова:**
+  **Форма вызова [`Xz_WriteVarInt`](../../docs/core_catalog/bindings/archive.lm2#L3849):**
 
   ```lm2
-  archive\lzma_sdk\Xz_WriteVarInt(buf := input_buf; v := input_v)
+  archive\lzma_sdk\Xz_WriteVarInt(input_buf input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2890,10 +2970,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
 - [`archive\Xzs_Construct`](../../docs/core_catalog/bindings/archive.lm2#L6018)
 
-  **Форма вызова:**
+  **Форма вызова [`Xzs_Construct`](../../docs/core_catalog/bindings/archive.lm2#L6018):**
 
   ```lm2
-  archive\lzma_sdk\Xzs_Construct(p := input_p)
+  archive\lzma_sdk\Xzs_Construct(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2906,10 +2986,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
   Xzs_ReadBackward() необходимо вызывать для пустого object CXzs. Xzs_ReadBackward() может возвращать непустой object с (p->num != 0) даже в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`Xzs_ReadBackward`](../../docs/core_catalog/bindings/archive.lm2#L4998):**
 
   ```lm2
-  archive\lzma_sdk\Xzs_ReadBackward(p := input_p; inStream := input_inStream; startOffset := input_startOffset; progress := input_progress; alloc := input_alloc)
+  archive\lzma_sdk\Xzs_ReadBackward(input_p input_inStream input_startOffset input_progress input_alloc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2922,10 +3002,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
   Существуют 2 различные вещи, которые можно сбросить независимо или совместно: - Сеанс: прекратит сжатие текущего frame и подготовит CCtx к запуску нового. Полезно после ошибки или для прерывания текущего сжатия. Любые внутренние данные, которые еще не очищены, удаляются. С nbWorkers >= 1, it ожидает завершения уже начатых заданий. parameter сжатия и словарь остаются неизменными. Они будут использоваться для сжатия следующего frame. Сброс сеанса никогда не дает сбоя. - parameter: изменяет все parameter обратно на "default". При этом также удаляются любые ссылки на любой словарь или внешний производитель последовательностей. parameter можно изменять только между сеансами 2 (т. е. в настоящее время сжатие не происходит), в противном случае сброс не удастся, и function вернет значение ошибки (которое можно проверить с помощью ZSTD_isError()) - Оба: аналогично сбросу сеанса с последующим сбросом parameter.
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_CCtx_reset`](../../docs/core_catalog/bindings/archive.lm2#L12253):**
 
   ```lm2
-  archive\zstd\CCtx_reset(cctx := input_cctx; reset := input_reset)
+  archive\zstd\CCtx_reset(input_cctx input_reset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2940,10 +3020,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
   **Результат:** : 0 или error code, который можно проверить с помощью ZSTD_isError().
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_DCtx_reset`](../../docs/core_catalog/bindings/archive.lm2#L12829):**
 
   ```lm2
-  archive\zstd\DCtx_reset(dctx := input_dctx; reset := input_reset)
+  archive\zstd\DCtx_reset(input_dctx input_reset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2956,7 +3036,7 @@ C99Help_archives_zstd\Examples\usage\run()
 
   < уровень сжатия по умолчанию, указанный ZSTD_CLEVEL_DEFAULT, требует v1.5.0+
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_defaultCLevel`](../../docs/core_catalog/bindings/archive.lm2#L13248):**
 
   ```lm2
   archive\zstd\defaultCLevel()
@@ -2972,10 +3052,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
   Эквивалент ZSTD_compressStream2(zcs, выход, &emptyInput, ZSTD_e_end).
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_endStream`](../../docs/core_catalog/bindings/archive.lm2#L12788):**
 
   ```lm2
-  archive\zstd\endStream(zcs := input_zcs; output := input_output)
+  archive\zstd\endStream(input_zcs input_output)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2988,10 +3068,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
   Эквивалент ZSTD_compressStream2(zcs, выход, &emptyInput, ZSTD_e_flush).
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_flushStream`](../../docs/core_catalog/bindings/archive.lm2#L12795):**
 
   ```lm2
-  archive\zstd\flushStream(zcs := input_zcs; output := input_output)
+  archive\zstd\flushStream(input_zcs input_output)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3004,10 +3084,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
   Эквивалентно:
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_initCStream`](../../docs/core_catalog/bindings/archive.lm2#L12775):**
 
   ```lm2
-  archive\zstd\initCStream(zcs := input_zcs; compressionLevel := input_compressionLevel)
+  archive\zstd\initCStream(input_zcs input_compressionLevel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3018,7 +3098,7 @@ C99Help_archives_zstd\Examples\usage\run()
 
 - [`archive\initCStream_advanced`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_36ff9e540b219002)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+  **Форма вызова `ZSTD_initCStream_advanced`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [zstd.h:2750](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2750)
 
@@ -3028,10 +3108,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
   Инициализируйте/сбросьте состояние DStream для новой операции распаковки. Вызов перед новой операцией декомпрессии с использованием того же DStream.
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_initDStream`](../../docs/core_catalog/bindings/archive.lm2#L13482):**
 
   ```lm2
-  archive\zstd\initDStream(zds := input_zds)
+  archive\zstd\initDStream(input_zds)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3056,10 +3136,10 @@ C99Help_archives_zstd\Examples\usage\run()
   Ограничение 2: статический cctx в настоящее время несовместим с многопоточностью.
   Ограничение 3: статический dctx несовместим с устаревшей поддержкой.
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_initStaticCCtx`](../../docs/core_catalog/bindings/archive.lm2#L11910):**
 
   ```lm2
-  archive\zstd\initStaticCCtx(workspace := input_workspace; workspaceSize := input_workspaceSize)
+  archive\zstd\initStaticCCtx(input_workspace input_workspaceSize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3072,10 +3152,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
   < то же, что ZSTD_initStaticCCtx()
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_initStaticCStream`](../../docs/core_catalog/bindings/archive.lm2#L11922):**
 
   ```lm2
-  archive\zstd\initStaticCStream(workspace := input_workspace; workspaceSize := input_workspaceSize)
+  archive\zstd\initStaticCStream(input_workspace input_workspaceSize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3086,10 +3166,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
 - [`archive\initStaticDCtx`](../../docs/core_catalog/bindings/archive.lm2#L11933)
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_initStaticDCtx`](../../docs/core_catalog/bindings/archive.lm2#L11933):**
 
   ```lm2
-  archive\zstd\initStaticDCtx(workspace := input_workspace; workspaceSize := input_workspaceSize)
+  archive\zstd\initStaticDCtx(input_workspace input_workspaceSize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3102,10 +3182,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
   < то же, что ZSTD_initStaticDCtx()
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_initStaticDStream`](../../docs/core_catalog/bindings/archive.lm2#L11945):**
 
   ```lm2
-  archive\zstd\initStaticDStream(workspace := input_workspace; workspaceSize := input_workspaceSize)
+  archive\zstd\initStaticDStream(input_workspace input_workspaceSize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3118,7 +3198,7 @@ C99Help_archives_zstd\Examples\usage\run()
 
   Возвращает 1, если библиотека собрана с использованием стандартных flag компиляции и участвует в гарантиях детерминизма с другими сборками той же версии. Если эта function возвращает 0, это означает, что библиотека была скомпилирована с нестандартными flag компиляции, которые изменяют выходные данные компрессора. В основном это используется для набора тестов детерминизма Zstd, который запускается только тогда, когда эта function возвращает 1.
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_isDeterministicBuild`](../../docs/core_catalog/bindings/archive.lm2#L13257):**
 
   ```lm2
   archive\zstd\isDeterministicBuild()
@@ -3134,7 +3214,7 @@ C99Help_archives_zstd\Examples\usage\run()
 
   < максимально доступный уровень сжатия
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_maxCLevel`](../../docs/core_catalog/bindings/archive.lm2#L13263):**
 
   ```lm2
   archive\zstd\maxCLevel()
@@ -3150,7 +3230,7 @@ C99Help_archives_zstd\Examples\usage\run()
 
   < минимально допустимый уровень отрицательного сжатия, требуется v1.4.0+
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_minCLevel`](../../docs/core_catalog/bindings/archive.lm2#L13269):**
 
   ```lm2
   archive\zstd\minCLevel()
@@ -3164,10 +3244,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
 - [`archive\nextInputType`](../../docs/core_catalog/bindings/archive.lm2#L13429)
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_nextInputType`](../../docs/core_catalog/bindings/archive.lm2#L13429):**
 
   ```lm2
-  archive\zstd\nextInputType(dctx := input_dctx)
+  archive\zstd\nextInputType(input_dctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3178,7 +3258,7 @@ C99Help_archives_zstd\Examples\usage\run()
 
 - [`archive\resetCStream`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_29cc3122c194a213)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+  **Форма вызова `ZSTD_resetCStream`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [zstd.h:2806](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2806)
 
@@ -3186,7 +3266,7 @@ C99Help_archives_zstd\Examples\usage\run()
 
 - [`archive\resetDStream`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_8a854b1a8d75c682)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+  **Форма вызова `ZSTD_resetDStream`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [zstd.h:2874](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2874)
 
@@ -3200,10 +3280,10 @@ C99Help_archives_zstd\Examples\usage\run()
   если @return == 0, это означает либо:
   + нет активного задания (можно проверить с помощью ZSTD_frameProgression()), или + самое старое задание все еще активно сжимает данные, но все, что оно создало, также было сброшено, поэтому скорость очистки ограничена скоростью производства самого старого задания, независимо от скорости параллельных (и более новых) заданий.
 
-  **Форма вызова:**
+  **Форма вызова [`ZSTD_toFlushNow`](../../docs/core_catalog/bindings/archive.lm2#L13380):**
 
   ```lm2
-  archive\zstd\toFlushNow(cctx := input_cctx)
+  archive\zstd\toFlushNow(input_cctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3216,10 +3296,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
   #define ZSEEK64(filefunc,filestream,pos,mode) ((*((filefunc).zseek64_file)) ((filefunc).opaque,filestream,pos,mode))
 
-  **Форма вызова:**
+  **Форма вызова [`call_zopen64`](../../docs/core_catalog/bindings/archive.lm2#L9078):**
 
   ```lm2
-  archive\minizip\call_zopen64(pfilefunc := input_pfilefunc; filename := input_filename; mode := input_mode)
+  archive\minizip\call_zopen64(input_pfilefunc input_filename input_mode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3230,10 +3310,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
 - [`archive\call_zseek64`](../../docs/core_catalog/bindings/archive.lm2#L9062)
 
-  **Форма вызова:**
+  **Форма вызова [`call_zseek64`](../../docs/core_catalog/bindings/archive.lm2#L9062):**
 
   ```lm2
-  archive\minizip\call_zseek64(pfilefunc := input_pfilefunc; filestream := input_filestream; offset := input_offset; origin := input_origin)
+  archive\minizip\call_zseek64(input_pfilefunc input_filestream input_offset input_origin)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3244,10 +3324,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
 - [`archive\call_ztell64`](../../docs/core_catalog/bindings/archive.lm2#L9090)
 
-  **Форма вызова:**
+  **Форма вызова [`call_ztell64`](../../docs/core_catalog/bindings/archive.lm2#L9090):**
 
   ```lm2
-  archive\minizip\call_ztell64(pfilefunc := input_pfilefunc; filestream := input_filestream)
+  archive\minizip\call_ztell64(input_pfilefunc input_filestream)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3260,10 +3340,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
   Свяжите gzFile с file descriptor fd. file descriptor получаются из таких вызовов, как open, dup, creat, pipe или fileno (если файл ранее был открыт с помощью fopen). parameter режима такой же, как в gzopen. 'e' в режиме установит flag fd для закрытия файла при вызове execve(). 'N' в режиме установит flag неблокировки fd.
 
-  **Форма вызова:**
+  **Форма вызова [`gzbuffer`](../../docs/core_catalog/bindings/archive.lm2#L10383):**
 
   ```lm2
-  archive\zlib\gzbuffer(file := input_file; size := input_size)
+  archive\zlib\gzbuffer(input_file input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3276,10 +3356,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
   Возвращайте true (1), если индикатор конца файла был установлен во время чтения, и false (0) в противном случае. Обратите внимание, что индикатор конца файла устанавливается только в том случае, если чтение пыталось пройти за конец ввода, но не удалось. Следовательно, как и feof(), gzeof() может возвращать false, даже если больше нет данных для чтения, в случае, если последний запрос на чтение был для точного количества byte, оставшихся во входном файле. Это произойдет, если размер входного файла точно кратен размеру buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`gzdirect`](../../docs/core_catalog/bindings/archive.lm2#L9943):**
 
   ```lm2
-  archive\zlib\gzdirect(file := input_file)
+  archive\zlib\gzdirect(input_file)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3292,10 +3372,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
   ZEXTERN gzFile ZEXPORT gzopen(const char *path, const char *mode);
 
-  **Форма вызова:**
+  **Форма вызова [`gzdopen`](../../docs/core_catalog/bindings/archive.lm2#L10950):**
 
   ```lm2
-  archive\zlib\gzdopen(fd := input_fd; mode := input_mode)
+  archive\zlib\gzdopen(input_fd input_mode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3308,10 +3388,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
   Чтение и распаковка до len несжатых byte из файла в buf. Если входной файл не в format gzip, gzread копирует заданное количество byte в buffer непосредственно из файла.
 
-  **Форма вызова:**
+  **Форма вызова [`gzfread`](../../docs/core_catalog/bindings/archive.lm2#L10520):**
 
   ```lm2
-  archive\zlib\gzfread(buf := input_buf; size := input_size; nitems := input_nitems; file := input_file)
+  archive\zlib\gzfread(input_buf input_size input_nitems input_file)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3324,10 +3404,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
   Сжать и записать несжатые byte len в buf в файл. gzwrite возвращает количество записанных несжатых byte или 0 в случае ошибки или если len равен 0. Если место назначения записи неблокирующее, то gzwrite() может вернуть количество записанных byte, отличное от 0 и меньшее len.
 
-  **Форма вызова:**
+  **Форма вызова [`gzfwrite`](../../docs/core_catalog/bindings/archive.lm2#L10539):**
 
   ```lm2
-  archive\zlib\gzfwrite(buf := input_buf; size := input_size; nitems := input_nitems; file := input_file)
+  archive\zlib\gzfwrite(input_buf input_size input_nitems input_file)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3340,10 +3420,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
   Сжать и записать в файл заданную string s с null terminator, исключая null terminator.
 
-  **Форма вызова:**
+  **Форма вызова [`gzgets`](../../docs/core_catalog/bindings/archive.lm2#L10351):**
 
   ```lm2
-  archive\zlib\gzgets(file := input_file; buf := input_buf; len := input_len)
+  archive\zlib\gzgets(input_file input_buf input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3356,10 +3436,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
   -- см. zlib.h --
 
-  **Форма вызова:**
+  **Форма вызова [`gzoffset`](../../docs/core_catalog/bindings/archive.lm2#L9903):**
 
   ```lm2
-  archive\zlib\gzoffset(arg1 := input_arg1)
+  archive\zlib\gzoffset(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3372,10 +3452,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
   -- см. zlib.h --
 
-  **Форма вызова:**
+  **Форма вызова [`gzoffset64`](../../docs/core_catalog/bindings/archive.lm2#L9887):**
 
   ```lm2
-  archive\zlib\gzoffset64(arg1 := input_arg1)
+  archive\zlib\gzoffset64(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3388,10 +3468,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
   ZEXTERN z_off_t ZEXPORT gzseek (файл gzFile, offset z_off_t, откуда int);
 
-  **Форма вызова:**
+  **Форма вызова [`gzrewind`](../../docs/core_catalog/bindings/archive.lm2#L9968):**
 
   ```lm2
-  archive\zlib\gzrewind(file := input_file)
+  archive\zlib\gzrewind(input_file)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3404,10 +3484,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
   Прочитайте и распакуйте один byte из файла. gzgetc возвращает этот byte или -1 в случае конца файла или ошибки. Если какие-то данные были прочитаны до ошибки, то эти данные возвращаются до тех пор, пока не будут исчерпаны, после чего следующий вызов вернет -1, чтобы сигнализировать об ошибке.
 
-  **Форма вызова:**
+  **Форма вызова [`gzungetc`](../../docs/core_catalog/bindings/archive.lm2#L10937):**
 
   ```lm2
-  archive\zlib\gzungetc(c := input_c; file := input_file)
+  archive\zlib\gzungetc(input_c input_file)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3420,10 +3500,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
   -- см. zlib.h --
 
-  **Форма вызова:**
+  **Форма вызова [`gzvprintf`](../../docs/core_catalog/bindings/archive.lm2#L10223):**
 
   ```lm2
-  archive\zlib\gzvprintf(file := input_file; format := input_format; va := input_va)
+  archive\zlib\gzvprintf(input_file input_format input_va)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3436,7 +3516,7 @@ C99Help_archives_zstd\Examples\usage\run()
 
   Вся memory, выделенная inflateBackInit(), освобождается.
 
-  **Форма вызова:**
+  **Форма вызова [`zlibCompileFlags`](../../docs/core_catalog/bindings/archive.lm2#L11115):**
 
   ```lm2
   archive\zlib\zlibCompileFlags()
@@ -3450,10 +3530,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
 - [`archive\MatchFinder_Init_HighHash`](../../docs/core_catalog/bindings/archive.lm2#L5627)
 
-  **Форма вызова:**
+  **Форма вызова [`MatchFinder_Init_HighHash`](../../docs/core_catalog/bindings/archive.lm2#L5627):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_Init_HighHash(p := input_p)
+  archive\lzma_sdk\MatchFinder_Init_HighHash(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3464,10 +3544,10 @@ C99Help_archives_zstd\Examples\usage\run()
 
 - [`archive\MatchFinder_Init_LowHash`](../../docs/core_catalog/bindings/archive.lm2#L5632)
 
-  **Форма вызова:**
+  **Форма вызова [`MatchFinder_Init_LowHash`](../../docs/core_catalog/bindings/archive.lm2#L5632):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_Init_LowHash(p := input_p)
+  archive\lzma_sdk\MatchFinder_Init_LowHash(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

@@ -4,4 +4,4 @@
 []int: second [4 8]
 @: pattern literal("a")
 pattern |= literal("b")
-(1 | 4; first | second; matches(utf8Text("b"); pattern))
+(1 | 4; first | second; matches(utf8Text("b"), pattern))

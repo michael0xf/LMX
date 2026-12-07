@@ -34,10 +34,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`agc_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L3844):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\agc_crcf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -50,7 +50,7 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Create automatic gain control object.
 
-  **Call shape:**
+  **Call shape [`agc_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L29489):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_crcf_create()
@@ -66,10 +66,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Destroy object, freeing all internally-allocated memory.
 
-  **Call shape:**
+  **Call shape [`agc_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L3895):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\agc_crcf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -82,10 +82,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Execute automatic gain control on an single input sample
 
-  **Call shape:**
+  **Call shape [`agc_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12016):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\agc_crcf_execute(input__q input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -98,10 +98,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Execute automatic gain control on block of samples pointed to by _x and store the result in the array of the same length _y.
 
-  **Call shape:**
+  **Call shape [`agc_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L12125):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\agc_crcf_execute_block(input__q input__x input__n input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -114,10 +114,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Get the agc object's loop filter bandwidth.
 
-  **Call shape:**
+  **Call shape [`agc_crcf_get_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L3854):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_get_bandwidth(_q := input__q)
+  audio\dsp\liquid_dsp\agc_crcf_get_bandwidth(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -130,10 +130,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Get the gain value currently being applied to the input signal (linear).
 
-  **Call shape:**
+  **Call shape [`agc_crcf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L3860):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_get_gain(_q := input__q)
+  audio\dsp\liquid_dsp\agc_crcf_get_gain(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -146,10 +146,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Get the agc object's estimated received signal strength indication (RSSI) on the input signal. This is similar to getting the signal level (above), but returns the result in dB rather than on a linear scale.
 
-  **Call shape:**
+  **Call shape [`agc_crcf_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L3867):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_get_rssi(_q := input__q)
+  audio\dsp\liquid_dsp\agc_crcf_get_rssi(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -162,10 +162,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Get the output scaling applied to each sample (linear).
 
-  **Call shape:**
+  **Call shape [`agc_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L3873):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_get_scale(_q := input__q)
+  audio\dsp\liquid_dsp\agc_crcf_get_scale(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -178,10 +178,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Get the input signal's estimated energy level, relative to unity. The result is a linear value.
 
-  **Call shape:**
+  **Call shape [`agc_crcf_get_signal_level`](../../docs/core_catalog/bindings/audio.lm2#L3879):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_get_signal_level(_q := input__q)
+  audio\dsp\liquid_dsp\agc_crcf_get_signal_level(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -194,10 +194,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Estimate signal level and initialize internal gain on an input array.
 
-  **Call shape:**
+  **Call shape [`agc_crcf_init`](../../docs/core_catalog/bindings/audio.lm2#L12107):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_init(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\agc_crcf_init(input__q input__x input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -210,10 +210,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Get lock state of agc object
 
-  **Call shape:**
+  **Call shape [`agc_crcf_is_locked`](../../docs/core_catalog/bindings/audio.lm2#L3901):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_is_locked(_q := input__q)
+  audio\dsp\liquid_dsp\agc_crcf_is_locked(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -226,10 +226,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Lock agc object. When locked, the agc object still makes an estimate of the signal level, but the gain setting is fixed and does not change. This is useful for providing coarse input signal level correction and quickly detecting a packet burst but not distorting signals with amplitude variation due to modulation.
 
-  **Call shape:**
+  **Call shape [`agc_crcf_lock`](../../docs/core_catalog/bindings/audio.lm2#L3909):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_lock(_q := input__q)
+  audio\dsp\liquid_dsp\agc_crcf_lock(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -242,10 +242,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Print object properties to stdout, including received signal strength indication (RSSI), loop bandwidth, lock status, and squelch status.
 
-  **Call shape:**
+  **Call shape [`agc_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L3916):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\agc_crcf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -258,10 +258,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Reset internal state of agc object, including gain estimate, input signal level estimate, lock status, and squelch mode If the squelch mode is disabled, it stays disabled, but all enabled modes (e.g. LIQUID_AGC_SQUELCH_TIMEOUT) resets to just LIQUID_AGC_SQUELCH_ENABLED.
 
-  **Call shape:**
+  **Call shape [`agc_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L3924):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\agc_crcf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -274,10 +274,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Set loop filter bandwidth: attack/release time.
 
-  **Call shape:**
+  **Call shape [`agc_crcf_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L12029):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_set_bandwidth(_q := input__q; _bt := input__bt)
+  audio\dsp\liquid_dsp\agc_crcf_set_bandwidth(input__q input__bt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -290,10 +290,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Set the agc object's internal gain by specifying an explicit linear value.
 
-  **Call shape:**
+  **Call shape [`agc_crcf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L12041):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_set_gain(_q := input__q; _gain := input__gain)
+  audio\dsp\liquid_dsp\agc_crcf_set_gain(input__q input__gain)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -306,10 +306,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Set the agc object's estimated received signal strength indication (RSSI) on the input signal by specifying an explicit value in dB.
 
-  **Call shape:**
+  **Call shape [`agc_crcf_set_rssi`](../../docs/core_catalog/bindings/audio.lm2#L12054):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_set_rssi(_q := input__q; _rssi := input__rssi)
+  audio\dsp\liquid_dsp\agc_crcf_set_rssi(input__q input__rssi)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -322,10 +322,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Set the agc object's output scaling (linear). Note that this does affect the response of the AGC. _gain : gain to apply to input signal, _gain > 0
 
-  **Call shape:**
+  **Call shape [`agc_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12067):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\agc_crcf_set_scale(input__q input__scale)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -338,10 +338,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Set the agc object's estimate of the input signal by specifying an explicit linear value. This is useful for initializing the agc object with a preliminary estimate of the signal level to help gain convergence.
 
-  **Call shape:**
+  **Call shape [`agc_crcf_set_signal_level`](../../docs/core_catalog/bindings/audio.lm2#L12092):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_set_signal_level(_q := input__q; _x2 := input__x2)
+  audio\dsp\liquid_dsp\agc_crcf_set_signal_level(input__q input__x2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -354,10 +354,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Disable squelch mode.
 
-  **Call shape:**
+  **Call shape [`agc_crcf_squelch_disable`](../../docs/core_catalog/bindings/audio.lm2#L3930):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_squelch_disable(_q := input__q)
+  audio\dsp\liquid_dsp\agc_crcf_squelch_disable(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -370,10 +370,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Enable squelch mode.
 
-  **Call shape:**
+  **Call shape [`agc_crcf_squelch_enable`](../../docs/core_catalog/bindings/audio.lm2#L3936):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_squelch_enable(_q := input__q)
+  audio\dsp\liquid_dsp\agc_crcf_squelch_enable(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -386,10 +386,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Get squelch status (e.g. LIQUID_AGC_SQUELCH_TIMEOUT)
 
-  **Call shape:**
+  **Call shape [`agc_crcf_squelch_get_status`](../../docs/core_catalog/bindings/audio.lm2#L3942):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_squelch_get_status(_q := input__q)
+  audio\dsp\liquid_dsp\agc_crcf_squelch_get_status(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -402,10 +402,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Get squelch threshold (value in dB)
 
-  **Call shape:**
+  **Call shape [`agc_crcf_squelch_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L3885):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_squelch_get_threshold(_q := input__q)
+  audio\dsp\liquid_dsp\agc_crcf_squelch_get_threshold(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -418,10 +418,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Get squelch timeout (number of samples)
 
-  **Call shape:**
+  **Call shape [`agc_crcf_squelch_get_timeout`](../../docs/core_catalog/bindings/audio.lm2#L3964):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_squelch_get_timeout(_q := input__q)
+  audio\dsp\liquid_dsp\agc_crcf_squelch_get_timeout(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -434,10 +434,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Return flag indicating if squelch is enabled or not.
 
-  **Call shape:**
+  **Call shape [`agc_crcf_squelch_is_enabled`](../../docs/core_catalog/bindings/audio.lm2#L3948):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_squelch_is_enabled(_q := input__q)
+  audio\dsp\liquid_dsp\agc_crcf_squelch_is_enabled(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -450,10 +450,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Set threshold for enabling/disabling squelch.
 
-  **Call shape:**
+  **Call shape [`agc_crcf_squelch_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L12079):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_squelch_set_threshold(_q := input__q; _thresh := input__thresh)
+  audio\dsp\liquid_dsp\agc_crcf_squelch_set_threshold(input__q input__thresh)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -466,10 +466,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Set timeout before enabling squelch.
 
-  **Call shape:**
+  **Call shape [`agc_crcf_squelch_set_timeout`](../../docs/core_catalog/bindings/audio.lm2#L12138):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_squelch_set_timeout(_q := input__q; _timeout := input__timeout)
+  audio\dsp\liquid_dsp\agc_crcf_squelch_set_timeout(input__q input__timeout)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -482,10 +482,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Unlock agc object, and allow amplitude correction to resume.
 
-  **Call shape:**
+  **Call shape [`agc_crcf_unlock`](../../docs/core_catalog/bindings/audio.lm2#L3954):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_unlock(_q := input__q)
+  audio\dsp\liquid_dsp\agc_crcf_unlock(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -498,10 +498,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`agc_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L3975):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\agc_rrrf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -514,7 +514,7 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Create automatic gain control object.
 
-  **Call shape:**
+  **Call shape [`agc_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L29498):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_rrrf_create()
@@ -530,10 +530,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Destroy object, freeing all internally-allocated memory.
 
-  **Call shape:**
+  **Call shape [`agc_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4026):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\agc_rrrf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -546,10 +546,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Execute automatic gain control on an single input sample
 
-  **Call shape:**
+  **Call shape [`agc_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12229):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\agc_rrrf_execute(input__q input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -562,10 +562,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Execute automatic gain control on block of samples pointed to by _x and store the result in the array of the same length _y.
 
-  **Call shape:**
+  **Call shape [`agc_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L12262):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\agc_rrrf_execute_block(input__q input__x input__n input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -578,10 +578,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Get the agc object's loop filter bandwidth.
 
-  **Call shape:**
+  **Call shape [`agc_rrrf_get_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L3985):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_get_bandwidth(_q := input__q)
+  audio\dsp\liquid_dsp\agc_rrrf_get_bandwidth(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -594,10 +594,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Get the gain value currently being applied to the input signal (linear).
 
-  **Call shape:**
+  **Call shape [`agc_rrrf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L3991):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_get_gain(_q := input__q)
+  audio\dsp\liquid_dsp\agc_rrrf_get_gain(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -610,10 +610,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Get the agc object's estimated received signal strength indication (RSSI) on the input signal. This is similar to getting the signal level (above), but returns the result in dB rather than on a linear scale.
 
-  **Call shape:**
+  **Call shape [`agc_rrrf_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L3998):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_get_rssi(_q := input__q)
+  audio\dsp\liquid_dsp\agc_rrrf_get_rssi(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -626,10 +626,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Get the output scaling applied to each sample (linear).
 
-  **Call shape:**
+  **Call shape [`agc_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L4004):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_get_scale(_q := input__q)
+  audio\dsp\liquid_dsp\agc_rrrf_get_scale(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -642,10 +642,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Get the input signal's estimated energy level, relative to unity. The result is a linear value.
 
-  **Call shape:**
+  **Call shape [`agc_rrrf_get_signal_level`](../../docs/core_catalog/bindings/audio.lm2#L4010):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_get_signal_level(_q := input__q)
+  audio\dsp\liquid_dsp\agc_rrrf_get_signal_level(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -658,10 +658,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Estimate signal level and initialize internal gain on an input array.
 
-  **Call shape:**
+  **Call shape [`agc_rrrf_init`](../../docs/core_catalog/bindings/audio.lm2#L12244):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_init(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\agc_rrrf_init(input__q input__x input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -674,10 +674,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Get lock state of agc object
 
-  **Call shape:**
+  **Call shape [`agc_rrrf_is_locked`](../../docs/core_catalog/bindings/audio.lm2#L4032):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_is_locked(_q := input__q)
+  audio\dsp\liquid_dsp\agc_rrrf_is_locked(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -690,10 +690,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Lock agc object. When locked, the agc object still makes an estimate of the signal level, but the gain setting is fixed and does not change. This is useful for providing coarse input signal level correction and quickly detecting a packet burst but not distorting signals with amplitude variation due to modulation.
 
-  **Call shape:**
+  **Call shape [`agc_rrrf_lock`](../../docs/core_catalog/bindings/audio.lm2#L4040):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_lock(_q := input__q)
+  audio\dsp\liquid_dsp\agc_rrrf_lock(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -706,10 +706,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Print object properties to stdout, including received signal strength indication (RSSI), loop bandwidth, lock status, and squelch status.
 
-  **Call shape:**
+  **Call shape [`agc_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L4047):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_print(_q := input__q)
+  audio\dsp\liquid_dsp\agc_rrrf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -722,10 +722,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Reset internal state of agc object, including gain estimate, input signal level estimate, lock status, and squelch mode If the squelch mode is disabled, it stays disabled, but all enabled modes (e.g. LIQUID_AGC_SQUELCH_TIMEOUT) resets to just LIQUID_AGC_SQUELCH_ENABLED.
 
-  **Call shape:**
+  **Call shape [`agc_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L4055):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\agc_rrrf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -738,10 +738,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Set loop filter bandwidth: attack/release time.
 
-  **Call shape:**
+  **Call shape [`agc_rrrf_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L12151):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_set_bandwidth(_q := input__q; _bt := input__bt)
+  audio\dsp\liquid_dsp\agc_rrrf_set_bandwidth(input__q input__bt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -754,10 +754,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Set the agc object's internal gain by specifying an explicit linear value.
 
-  **Call shape:**
+  **Call shape [`agc_rrrf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L12163):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_set_gain(_q := input__q; _gain := input__gain)
+  audio\dsp\liquid_dsp\agc_rrrf_set_gain(input__q input__gain)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -770,10 +770,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Set the agc object's estimated received signal strength indication (RSSI) on the input signal by specifying an explicit value in dB.
 
-  **Call shape:**
+  **Call shape [`agc_rrrf_set_rssi`](../../docs/core_catalog/bindings/audio.lm2#L12176):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_set_rssi(_q := input__q; _rssi := input__rssi)
+  audio\dsp\liquid_dsp\agc_rrrf_set_rssi(input__q input__rssi)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -786,10 +786,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Set the agc object's output scaling (linear). Note that this does affect the response of the AGC. _gain : gain to apply to input signal, _gain > 0
 
-  **Call shape:**
+  **Call shape [`agc_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12189):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\agc_rrrf_set_scale(input__q input__scale)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -802,10 +802,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Set the agc object's estimate of the input signal by specifying an explicit linear value. This is useful for initializing the agc object with a preliminary estimate of the signal level to help gain convergence.
 
-  **Call shape:**
+  **Call shape [`agc_rrrf_set_signal_level`](../../docs/core_catalog/bindings/audio.lm2#L12214):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_set_signal_level(_q := input__q; _x2 := input__x2)
+  audio\dsp\liquid_dsp\agc_rrrf_set_signal_level(input__q input__x2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -818,10 +818,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Disable squelch mode.
 
-  **Call shape:**
+  **Call shape [`agc_rrrf_squelch_disable`](../../docs/core_catalog/bindings/audio.lm2#L4061):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_squelch_disable(_q := input__q)
+  audio\dsp\liquid_dsp\agc_rrrf_squelch_disable(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -834,10 +834,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Enable squelch mode.
 
-  **Call shape:**
+  **Call shape [`agc_rrrf_squelch_enable`](../../docs/core_catalog/bindings/audio.lm2#L4067):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_squelch_enable(_q := input__q)
+  audio\dsp\liquid_dsp\agc_rrrf_squelch_enable(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -850,10 +850,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Get squelch status (e.g. LIQUID_AGC_SQUELCH_TIMEOUT)
 
-  **Call shape:**
+  **Call shape [`agc_rrrf_squelch_get_status`](../../docs/core_catalog/bindings/audio.lm2#L4073):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_squelch_get_status(_q := input__q)
+  audio\dsp\liquid_dsp\agc_rrrf_squelch_get_status(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -866,10 +866,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Get squelch threshold (value in dB)
 
-  **Call shape:**
+  **Call shape [`agc_rrrf_squelch_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L4016):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_squelch_get_threshold(_q := input__q)
+  audio\dsp\liquid_dsp\agc_rrrf_squelch_get_threshold(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -882,10 +882,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Get squelch timeout (number of samples)
 
-  **Call shape:**
+  **Call shape [`agc_rrrf_squelch_get_timeout`](../../docs/core_catalog/bindings/audio.lm2#L4095):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_squelch_get_timeout(_q := input__q)
+  audio\dsp\liquid_dsp\agc_rrrf_squelch_get_timeout(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -898,10 +898,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Return flag indicating if squelch is enabled or not.
 
-  **Call shape:**
+  **Call shape [`agc_rrrf_squelch_is_enabled`](../../docs/core_catalog/bindings/audio.lm2#L4079):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_squelch_is_enabled(_q := input__q)
+  audio\dsp\liquid_dsp\agc_rrrf_squelch_is_enabled(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -914,10 +914,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Set threshold for enabling/disabling squelch.
 
-  **Call shape:**
+  **Call shape [`agc_rrrf_squelch_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L12201):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_squelch_set_threshold(_q := input__q; _thresh := input__thresh)
+  audio\dsp\liquid_dsp\agc_rrrf_squelch_set_threshold(input__q input__thresh)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -930,10 +930,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Set timeout before enabling squelch.
 
-  **Call shape:**
+  **Call shape [`agc_rrrf_squelch_set_timeout`](../../docs/core_catalog/bindings/audio.lm2#L12275):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_squelch_set_timeout(_q := input__q; _timeout := input__timeout)
+  audio\dsp\liquid_dsp\agc_rrrf_squelch_set_timeout(input__q input__timeout)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -946,10 +946,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Unlock agc object, and allow amplitude correction to resume.
 
-  **Call shape:**
+  **Call shape [`agc_rrrf_unlock`](../../docs/core_catalog/bindings/audio.lm2#L4085):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_unlock(_q := input__q)
+  audio\dsp\liquid_dsp\agc_rrrf_unlock(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -968,10 +968,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
 - [`audio\dsp\compress_cf_mulaw`](../../docs/core_catalog/bindings/audio.lm2#L17983)
 
-  **Call shape:**
+  **Call shape [`compress_cf_mulaw`](../../docs/core_catalog/bindings/audio.lm2#L17983):**
 
   ```lm2
-  audio\dsp\liquid_dsp\compress_cf_mulaw(_x := input__x; _mu := input__mu; _y := input__y)
+  audio\dsp\liquid_dsp\compress_cf_mulaw(input__x input__mu input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -984,10 +984,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   MODULE : quantization
 
-  **Call shape:**
+  **Call shape [`compress_mulaw`](../../docs/core_catalog/bindings/audio.lm2#L11917):**
 
   ```lm2
-  audio\dsp\liquid_dsp\compress_mulaw(_x := input__x; _mu := input__mu)
+  audio\dsp\liquid_dsp\compress_mulaw(input__x input__mu)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -998,10 +998,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
 - [`audio\dsp\expand_cf_mulaw`](../../docs/core_catalog/bindings/audio.lm2#L17996)
 
-  **Call shape:**
+  **Call shape [`expand_cf_mulaw`](../../docs/core_catalog/bindings/audio.lm2#L17996):**
 
   ```lm2
-  audio\dsp\liquid_dsp\expand_cf_mulaw(_y := input__y; _mu := input__mu; _x := input__x)
+  audio\dsp\liquid_dsp\expand_cf_mulaw(input__y input__mu input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1012,10 +1012,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
 - [`audio\dsp\expand_mulaw`](../../docs/core_catalog/bindings/audio.lm2#L11923)
 
-  **Call shape:**
+  **Call shape [`expand_mulaw`](../../docs/core_catalog/bindings/audio.lm2#L11923):**
 
   ```lm2
-  audio\dsp\liquid_dsp\expand_mulaw(_x := input__x; _mu := input__mu)
+  audio\dsp\liquid_dsp\expand_mulaw(input__x input__mu)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1037,10 +1037,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Perform binomial expansion on the polynomial \( P_n(x) = (1+x)^n \) as \( P_n(x) = p[0] + p[1]x + p[2]x^2 + ... + p[n]x^n \) NOTE: _p has order n (coefficients has length n+1)
 
-  **Call shape:**
+  **Call shape [`poly_expandbinomial`](../../docs/core_catalog/bindings/audio.lm2#L28267):**
 
   ```lm2
-  audio\dsp\liquid_dsp\poly_expandbinomial(_n := input__n; _p := input__p)
+  audio\dsp\liquid_dsp\poly_expandbinomial(input__n input__p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1053,10 +1053,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Perform positive/negative binomial expansion on the polynomial \( P_n(x) = (1+x)^m (1-x)^k \) as \( P_n(x) = p[0] + p[1]x + p[2]x^2 + ... + p[n]x^n \) NOTE: _p has order n=m+k (array is length n+1)
 
-  **Call shape:**
+  **Call shape [`poly_expandbinomial_pm`](../../docs/core_catalog/bindings/audio.lm2#L29132):**
 
   ```lm2
-  audio\dsp\liquid_dsp\poly_expandbinomial_pm(_m := input__m; _k := input__k; _p := input__p)
+  audio\dsp\liquid_dsp\poly_expandbinomial_pm(input__m input__k input__p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1069,10 +1069,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Perform root expansion on the polynomial \( P_n(x) = (x-r[0]) (x-r[1]) ... (x-r[n-1]) \) as \( P_n(x) = p[0] + p[1]x + ... + p[n]x^n \) where \( r[0],r[1],...,r[n-1]\) are the roots of \( P_n(x) \). NOTE: _p has order _n (array is length _n+1)
 
-  **Call shape:**
+  **Call shape [`poly_expandroots`](../../docs/core_catalog/bindings/audio.lm2#L25599):**
 
   ```lm2
-  audio\dsp\liquid_dsp\poly_expandroots(_r := input__r; _n := input__n; _p := input__p)
+  audio\dsp\liquid_dsp\poly_expandroots(input__r input__n input__p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1085,10 +1085,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Perform root expansion on the polynomial \( P_n(x) = (xb[0]-a[0]) (xb[1]-a[1])...(xb[n-1]-a[n-1]) \) as \( P_n(x) = p[0] + p[1]x + ... + p[n]x^n \) NOTE: _p has order _n (array is length _n+1)
 
-  **Call shape:**
+  **Call shape [`poly_expandroots2`](../../docs/core_catalog/bindings/audio.lm2#L25489):**
 
   ```lm2
-  audio\dsp\liquid_dsp\poly_expandroots2(_a := input__a; _b := input__b; _n := input__n; _p := input__p)
+  audio\dsp\liquid_dsp\poly_expandroots2(input__a input__b input__n input__p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1101,10 +1101,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Perform binomial expansion on the polynomial \( P_n(x) = (1+x)^n \) as \( P_n(x) = p[0] + p[1]x + p[2]x^2 + ... + p[n]x^n \) NOTE: _p has order n (coefficients has length n+1)
 
-  **Call shape:**
+  **Call shape [`polyc_expandbinomial`](../../docs/core_catalog/bindings/audio.lm2#L28053):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyc_expandbinomial(_n := input__n; _p := input__p)
+  audio\dsp\liquid_dsp\polyc_expandbinomial(input__n input__p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1117,10 +1117,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Perform positive/negative binomial expansion on the polynomial \( P_n(x) = (1+x)^m (1-x)^k \) as \( P_n(x) = p[0] + p[1]x + p[2]x^2 + ... + p[n]x^n \) NOTE: _p has order n=m+k (array is length n+1)
 
-  **Call shape:**
+  **Call shape [`polyc_expandbinomial_pm`](../../docs/core_catalog/bindings/audio.lm2#L29100):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyc_expandbinomial_pm(_m := input__m; _k := input__k; _p := input__p)
+  audio\dsp\liquid_dsp\polyc_expandbinomial_pm(input__m input__k input__p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1133,10 +1133,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Perform root expansion on the polynomial \( P_n(x) = (x-r[0]) (x-r[1]) ... (x-r[n-1]) \) as \( P_n(x) = p[0] + p[1]x + ... + p[n]x^n \) where \( r[0],r[1],...,r[n-1]\) are the roots of \( P_n(x) \). NOTE: _p has order _n (array is length _n+1)
 
-  **Call shape:**
+  **Call shape [`polyc_expandroots`](../../docs/core_catalog/bindings/audio.lm2#L23913):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyc_expandroots(_r := input__r; _n := input__n; _p := input__p)
+  audio\dsp\liquid_dsp\polyc_expandroots(input__r input__n input__p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1149,10 +1149,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Perform root expansion on the polynomial \( P_n(x) = (xb[0]-a[0]) (xb[1]-a[1])...(xb[n-1]-a[n-1]) \) as \( P_n(x) = p[0] + p[1]x + ... + p[n]x^n \) NOTE: _p has order _n (array is length _n+1)
 
-  **Call shape:**
+  **Call shape [`polyc_expandroots2`](../../docs/core_catalog/bindings/audio.lm2#L23737):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyc_expandroots2(_a := input__a; _b := input__b; _n := input__n; _p := input__p)
+  audio\dsp\liquid_dsp\polyc_expandroots2(input__a input__b input__n input__p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1165,10 +1165,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Perform binomial expansion on the polynomial \( P_n(x) = (1+x)^n \) as \( P_n(x) = p[0] + p[1]x + p[2]x^2 + ... + p[n]x^n \) NOTE: _p has order n (coefficients has length n+1)
 
-  **Call shape:**
+  **Call shape [`polycf_expandbinomial`](../../docs/core_catalog/bindings/audio.lm2#L28067):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polycf_expandbinomial(_n := input__n; _p := input__p)
+  audio\dsp\liquid_dsp\polycf_expandbinomial(input__n input__p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1181,10 +1181,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Perform positive/negative binomial expansion on the polynomial \( P_n(x) = (1+x)^m (1-x)^k \) as \( P_n(x) = p[0] + p[1]x + p[2]x^2 + ... + p[n]x^n \) NOTE: _p has order n=m+k (array is length n+1)
 
-  **Call shape:**
+  **Call shape [`polycf_expandbinomial_pm`](../../docs/core_catalog/bindings/audio.lm2#L29116):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polycf_expandbinomial_pm(_m := input__m; _k := input__k; _p := input__p)
+  audio\dsp\liquid_dsp\polycf_expandbinomial_pm(input__m input__k input__p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1197,10 +1197,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Perform root expansion on the polynomial \( P_n(x) = (x-r[0]) (x-r[1]) ... (x-r[n-1]) \) as \( P_n(x) = p[0] + p[1]x + ... + p[n]x^n \) where \( r[0],r[1],...,r[n-1]\) are the roots of \( P_n(x) \). NOTE: _p has order _n (array is length _n+1)
 
-  **Call shape:**
+  **Call shape [`polycf_expandroots`](../../docs/core_catalog/bindings/audio.lm2#L24867):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polycf_expandroots(_r := input__r; _n := input__n; _p := input__p)
+  audio\dsp\liquid_dsp\polycf_expandroots(input__r input__n input__p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1213,10 +1213,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Perform root expansion on the polynomial \( P_n(x) = (xb[0]-a[0]) (xb[1]-a[1])...(xb[n-1]-a[n-1]) \) as \( P_n(x) = p[0] + p[1]x + ... + p[n]x^n \) NOTE: _p has order _n (array is length _n+1)
 
-  **Call shape:**
+  **Call shape [`polycf_expandroots2`](../../docs/core_catalog/bindings/audio.lm2#L24427):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polycf_expandroots2(_a := input__a; _b := input__b; _n := input__n; _p := input__p)
+  audio\dsp\liquid_dsp\polycf_expandroots2(input__a input__b input__n input__p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1229,10 +1229,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Perform binomial expansion on the polynomial \( P_n(x) = (1+x)^n \) as \( P_n(x) = p[0] + p[1]x + p[2]x^2 + ... + p[n]x^n \) NOTE: _p has order n (coefficients has length n+1)
 
-  **Call shape:**
+  **Call shape [`polyf_expandbinomial`](../../docs/core_catalog/bindings/audio.lm2#L28281):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyf_expandbinomial(_n := input__n; _p := input__p)
+  audio\dsp\liquid_dsp\polyf_expandbinomial(input__n input__p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1245,10 +1245,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Perform positive/negative binomial expansion on the polynomial \( P_n(x) = (1+x)^m (1-x)^k \) as \( P_n(x) = p[0] + p[1]x + p[2]x^2 + ... + p[n]x^n \) NOTE: _p has order n=m+k (array is length n+1)
 
-  **Call shape:**
+  **Call shape [`polyf_expandbinomial_pm`](../../docs/core_catalog/bindings/audio.lm2#L29148):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyf_expandbinomial_pm(_m := input__m; _k := input__k; _p := input__p)
+  audio\dsp\liquid_dsp\polyf_expandbinomial_pm(input__m input__k input__p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1261,10 +1261,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Perform root expansion on the polynomial \( P_n(x) = (x-r[0]) (x-r[1]) ... (x-r[n-1]) \) as \( P_n(x) = p[0] + p[1]x + ... + p[n]x^n \) where \( r[0],r[1],...,r[n-1]\) are the roots of \( P_n(x) \). NOTE: _p has order _n (array is length _n+1)
 
-  **Call shape:**
+  **Call shape [`polyf_expandroots`](../../docs/core_catalog/bindings/audio.lm2#L26574):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyf_expandroots(_r := input__r; _n := input__n; _p := input__p)
+  audio\dsp\liquid_dsp\polyf_expandroots(input__r input__n input__p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1277,10 +1277,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Perform root expansion on the polynomial \( P_n(x) = (xb[0]-a[0]) (xb[1]-a[1])...(xb[n-1]-a[n-1]) \) as \( P_n(x) = p[0] + p[1]x + ... + p[n]x^n \) NOTE: _p has order _n (array is length _n+1)
 
-  **Call shape:**
+  **Call shape [`polyf_expandroots2`](../../docs/core_catalog/bindings/audio.lm2#L26181):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyf_expandroots2(_a := input__a; _b := input__b; _n := input__n; _p := input__p)
+  audio\dsp\liquid_dsp\polyf_expandroots2(input__a input__b input__n input__p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1298,10 +1298,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Print sparse matrix in expanded form to stdout
 
-  **Call shape:**
+  **Call shape [`smatrixb_print_expanded`](../../docs/core_catalog/bindings/audio.lm2#L10168):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_print_expanded(_q := input__q)
+  audio\dsp\liquid_dsp\smatrixb_print_expanded(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1314,10 +1314,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Print sparse matrix in expanded form to stdout
 
-  **Call shape:**
+  **Call shape [`smatrixf_print_expanded`](../../docs/core_catalog/bindings/audio.lm2#L10224):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_print_expanded(_q := input__q)
+  audio\dsp\liquid_dsp\smatrixf_print_expanded(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1330,10 +1330,10 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   Print sparse matrix in expanded form to stdout
 
-  **Call shape:**
+  **Call shape [`smatrixi_print_expanded`](../../docs/core_catalog/bindings/audio.lm2#L10280):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_print_expanded(_q := input__q)
+  audio\dsp\liquid_dsp\smatrixi_print_expanded(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

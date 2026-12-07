@@ -36,10 +36,10 @@ The encoder adds check bits or bytes to input data. Obtain the output size befor
 
   correct_convolutional_encode uses the given conv instance to encode a block of data and write it to encoded. The length of encoded must be long enough to hold the resulting encoded length, which can be calculated by calling correct_convolutional_encode_len. However, this length should first be converted to bytes, as that function returns the length in bits.
 
-  **Call shape:**
+  **Call shape [`correct_convolutional_encode`](../../docs/core_catalog/bindings/code.lm2#L244):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_encode(conv := input_conv; msg := input_msg; msg_len := input_msg_len; encoded := input_encoded)
+  code\channel\libcorrect\correct_convolutional_encode(input_conv input_msg input_msg_len input_encoded)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -52,10 +52,10 @@ The encoder adds check bits or bytes to input data. Obtain the output size befor
 
   correct_convolutional_encode_len returns the number of *bits* in a msg_len of given size, in *bytes*. In order to convert this returned length to bytes, save the result of the length modulo 8. If it's nonzero, then the length in bytes is length/8 + 1. If it is zero, then the length is just length/8.
 
-  **Call shape:**
+  **Call shape [`correct_convolutional_encode_len`](../../docs/core_catalog/bindings/code.lm2#L278):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_encode_len(conv := input_conv; msg_len := input_msg_len)
+  code\channel\libcorrect\correct_convolutional_encode_len(input_conv input_msg_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -66,10 +66,10 @@ The encoder adds check bits or bytes to input data. Obtain the output size befor
 
 - [`code\channel\correct_convolutional_sse_encode`](../../docs/core_catalog/bindings/code.lm2#L325)
 
-  **Call shape:**
+  **Call shape [`correct_convolutional_sse_encode`](../../docs/core_catalog/bindings/code.lm2#L325):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_sse_encode(conv := input_conv; msg := input_msg; msg_len := input_msg_len; encoded := input_encoded)
+  code\channel\libcorrect\correct_convolutional_sse_encode(input_conv input_msg input_msg_len input_encoded)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -80,10 +80,10 @@ The encoder adds check bits or bytes to input data. Obtain the output size befor
 
 - [`code\channel\correct_convolutional_sse_encode_len`](../../docs/core_catalog/bindings/code.lm2#L337)
 
-  **Call shape:**
+  **Call shape [`correct_convolutional_sse_encode_len`](../../docs/core_catalog/bindings/code.lm2#L337):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_sse_encode_len(conv := input_conv; msg_len := input_msg_len)
+  code\channel\libcorrect\correct_convolutional_sse_encode_len(input_conv input_msg_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -96,10 +96,10 @@ The encoder adds check bits or bytes to input data. Obtain the output size befor
 
   correct_reed_solomon_encode uses the rs instance to encode parity information onto a block of data. msg_length should be no more than the payload size for one block e.g. no more than 223 for a (255, 223) code. Shorter blocks will be encoded with virtual padding where the padding is not emitted.
 
-  **Call shape:**
+  **Call shape [`correct_reed_solomon_encode`](../../docs/core_catalog/bindings/code.lm2#L373):**
 
   ```lm2
-  code\channel\libcorrect\correct_reed_solomon_encode(rs := input_rs; msg := input_msg; msg_length := input_msg_length; encoded := input_encoded)
+  code\channel\libcorrect\correct_reed_solomon_encode(input_rs input_msg input_msg_length input_encoded)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -110,10 +110,10 @@ The encoder adds check bits or bytes to input data. Obtain the output size befor
 
 - [`code\channel\encode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L86)
 
-  **Call shape:**
+  **Call shape [`encode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L86):**
 
   ```lm2
-  code\channel\libcorrect\encode_rs_char(rs := input_rs; msg := input_msg; parity := input_parity)
+  code\channel\libcorrect\encode_rs_char(input_rs input_msg input_parity)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -134,6 +134,14 @@ The encoder adds check bits or bytes to input data. Obtain the output size befor
 
   Source-grounded example from the component help. Expected result: 1. Execution: NOT_RUN.
 
+  **Call shape [`parity`](../../docs/core_catalog/bindings/code.lm2#L503):**
+
+  ```lm2
+  code\channel\libcorrect\parity(input_x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [fec_shim.h:64](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L64) · [fec_shim.h:65](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L65)
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_3a3fdd65c233230c).
@@ -149,7 +157,7 @@ Examples:
         unsigned: x 7
         return: int
         run:
-            return: code\channel\parity(x := x)
+            return: code\channel\parity(x)
 ```
 
 With these initialized values, the call in CODE is:
@@ -168,8 +176,8 @@ The source checks cover these cases:
 
 | Arguments | Result |
 | --- | --- |
-| `x := 7` | `1` |
-| `x := 3` | `0` |
+| `7` | `1` |
+| `3` | `0` |
 
 <a id="purpose-decoding"></a>
 ## Decoding and error correction
@@ -189,10 +197,10 @@ In the soft variant, encoded contains estimates from 0 to 255: 0 represents bit 
 
   correct_convolutional_decode uses the given conv instance to decode a block encoded by correct_convolutional_encode. This call can cope with some bits being corrupted. This function cannot detect if there are too many bits corrupted, however, and will still write a message even if it is not recovered correctly. It is up to the user to perform checksums or CRC in order to guarantee that the decoded message is intact.
 
-  **Call shape:**
+  **Call shape [`correct_convolutional_decode`](../../docs/core_catalog/bindings/code.lm2#L226):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_decode(conv := input_conv; encoded := input_encoded; num_encoded_bits := input_num_encoded_bits; msg := input_msg)
+  code\channel\libcorrect\correct_convolutional_decode(input_conv input_encoded input_num_encoded_bits input_msg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -205,10 +213,10 @@ In the soft variant, encoded contains estimates from 0 to 255: 0 represents bit 
 
   correct_convolutional_decode_soft uses the given conv instance to decode a block encoded by correct_convolutional_encode and then modulated/demodulated to 8-bit symbols. This function expects that 1 is mapped to 255 and 0 to 0. An erased symbol should be set to 128. The decoded message may contain errors.
 
-  **Call shape:**
+  **Call shape [`correct_convolutional_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L263):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_decode_soft(conv := input_conv; encoded := input_encoded; num_encoded_bits := input_num_encoded_bits; msg := input_msg)
+  code\channel\libcorrect\correct_convolutional_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -219,10 +227,10 @@ In the soft variant, encoded contains estimates from 0 to 255: 0 represents bit 
 
 - [`code\channel\correct_convolutional_sse_decode`](../../docs/core_catalog/bindings/code.lm2#L310)
 
-  **Call shape:**
+  **Call shape [`correct_convolutional_sse_decode`](../../docs/core_catalog/bindings/code.lm2#L310):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_sse_decode(conv := input_conv; encoded := input_encoded; num_encoded_bits := input_num_encoded_bits; msg := input_msg)
+  code\channel\libcorrect\correct_convolutional_sse_decode(input_conv input_encoded input_num_encoded_bits input_msg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -233,10 +241,10 @@ In the soft variant, encoded contains estimates from 0 to 255: 0 represents bit 
 
 - [`code\channel\correct_convolutional_sse_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L294)
 
-  **Call shape:**
+  **Call shape [`correct_convolutional_sse_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L294):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_sse_decode_soft(conv := input_conv; encoded := input_encoded; num_encoded_bits := input_num_encoded_bits; msg := input_msg)
+  code\channel\libcorrect\correct_convolutional_sse_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -249,10 +257,10 @@ In the soft variant, encoded contains estimates from 0 to 255: 0 represents bit 
 
   correct_reed_solomon_decode uses the rs instance to decode a payload from a block containing payload and parity bytes. This function can recover in spite of some bytes being corrupted.
 
-  **Call shape:**
+  **Call shape [`correct_reed_solomon_decode`](../../docs/core_catalog/bindings/code.lm2#L355):**
 
   ```lm2
-  code\channel\libcorrect\correct_reed_solomon_decode(rs := input_rs; encoded := input_encoded; encoded_length := input_encoded_length; msg := input_msg)
+  code\channel\libcorrect\correct_reed_solomon_decode(input_rs input_encoded input_encoded_length input_msg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -265,10 +273,10 @@ In the soft variant, encoded contains estimates from 0 to 255: 0 represents bit 
 
   correct_reed_solomon_decode_with_erasures uses the rs instance to decode a payload from a block containing payload and parity bytes. Additionally, the user can provide the indices of bytes which have been suspected to be corrupted. This erasure information is typically provided by a demodulating or receiving device. This function can recover with some additional errors on top of the erasures.
 
-  **Call shape:**
+  **Call shape [`correct_reed_solomon_decode_with_erasures`](../../docs/core_catalog/bindings/code.lm2#L397):**
 
   ```lm2
-  code\channel\libcorrect\correct_reed_solomon_decode_with_erasures(rs := input_rs; encoded := input_encoded; encoded_length := input_encoded_length; erasure_locations := input_erasure_locations; erasure_length := input_erasure_length; msg := input_msg)
+  code\channel\libcorrect\correct_reed_solomon_decode_with_erasures(input_rs input_encoded input_encoded_length input_erasure_locations input_erasure_length input_msg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -279,10 +287,10 @@ In the soft variant, encoded contains estimates from 0 to 255: 0 represents bit 
 
 - [`code\channel\decode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L136)
 
-  **Call shape:**
+  **Call shape [`decode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L136):**
 
   ```lm2
-  code\channel\libcorrect\decode_rs_char(rs := input_rs; block := input_block; erasure_locations := input_erasure_locations; num_erasures := input_num_erasures)
+  code\channel\libcorrect\decode_rs_char(input_rs input_block input_erasure_locations input_num_erasures)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -309,10 +317,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`code\channel\chainback_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L152)
 
-  **Call shape:**
+  **Call shape [`chainback_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L152):**
 
   ```lm2
-  code\channel\libcorrect\chainback_viterbi27(vit := input_vit; decoded := input_decoded; n_decoded_bits := input_n_decoded_bits; _mystery := input__mystery)
+  code\channel\libcorrect\chainback_viterbi27(input_vit input_decoded input_n_decoded_bits input__mystery)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -323,10 +331,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`code\channel\chainback_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L160)
 
-  **Call shape:**
+  **Call shape [`chainback_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L160):**
 
   ```lm2
-  code\channel\libcorrect\chainback_viterbi29(vit := input_vit; decoded := input_decoded; n_decoded_bits := input_n_decoded_bits; _mystery := input__mystery)
+  code\channel\libcorrect\chainback_viterbi29(input_vit input_decoded input_n_decoded_bits input__mystery)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -337,10 +345,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`code\channel\chainback_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L168)
 
-  **Call shape:**
+  **Call shape [`chainback_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L168):**
 
   ```lm2
-  code\channel\libcorrect\chainback_viterbi39(vit := input_vit; decoded := input_decoded; n_decoded_bits := input_n_decoded_bits; _mystery := input__mystery)
+  code\channel\libcorrect\chainback_viterbi39(input_vit input_decoded input_n_decoded_bits input__mystery)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -351,10 +359,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`code\channel\chainback_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L176)
 
-  **Call shape:**
+  **Call shape [`chainback_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L176):**
 
   ```lm2
-  code\channel\libcorrect\chainback_viterbi615(vit := input_vit; decoded := input_decoded; n_decoded_bits := input_n_decoded_bits; _mystery := input__mystery)
+  code\channel\libcorrect\chainback_viterbi615(input_vit input_decoded input_n_decoded_bits input__mystery)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -365,10 +373,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`code\channel\delete_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L446)
 
-  **Call shape:**
+  **Call shape [`delete_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L446):**
 
   ```lm2
-  code\channel\libcorrect\delete_viterbi27(vit := input_vit)
+  code\channel\libcorrect\delete_viterbi27(input_vit)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -379,10 +387,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`code\channel\delete_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L451)
 
-  **Call shape:**
+  **Call shape [`delete_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L451):**
 
   ```lm2
-  code\channel\libcorrect\delete_viterbi29(vit := input_vit)
+  code\channel\libcorrect\delete_viterbi29(input_vit)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -393,10 +401,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`code\channel\delete_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L456)
 
-  **Call shape:**
+  **Call shape [`delete_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L456):**
 
   ```lm2
-  code\channel\libcorrect\delete_viterbi39(vit := input_vit)
+  code\channel\libcorrect\delete_viterbi39(input_vit)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -407,10 +415,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`code\channel\delete_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L461)
 
-  **Call shape:**
+  **Call shape [`delete_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L461):**
 
   ```lm2
-  code\channel\libcorrect\delete_viterbi615(vit := input_vit)
+  code\channel\libcorrect\delete_viterbi615(input_vit)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -421,10 +429,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`code\channel\update_viterbi27_blk`](../../docs/core_catalog/bindings/code.lm2#L100)
 
-  **Call shape:**
+  **Call shape [`update_viterbi27_blk`](../../docs/core_catalog/bindings/code.lm2#L100):**
 
   ```lm2
-  code\channel\libcorrect\update_viterbi27_blk(vit := input_vit; encoded_soft := input_encoded_soft; n_encoded_groups := input_n_encoded_groups)
+  code\channel\libcorrect\update_viterbi27_blk(input_vit input_encoded_soft input_n_encoded_groups)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -435,10 +443,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`code\channel\update_viterbi29_blk`](../../docs/core_catalog/bindings/code.lm2#L107)
 
-  **Call shape:**
+  **Call shape [`update_viterbi29_blk`](../../docs/core_catalog/bindings/code.lm2#L107):**
 
   ```lm2
-  code\channel\libcorrect\update_viterbi29_blk(vit := input_vit; encoded_soft := input_encoded_soft; n_encoded_groups := input_n_encoded_groups)
+  code\channel\libcorrect\update_viterbi29_blk(input_vit input_encoded_soft input_n_encoded_groups)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -449,10 +457,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`code\channel\update_viterbi39_blk`](../../docs/core_catalog/bindings/code.lm2#L114)
 
-  **Call shape:**
+  **Call shape [`update_viterbi39_blk`](../../docs/core_catalog/bindings/code.lm2#L114):**
 
   ```lm2
-  code\channel\libcorrect\update_viterbi39_blk(vit := input_vit; encoded_soft := input_encoded_soft; n_encoded_groups := input_n_encoded_groups)
+  code\channel\libcorrect\update_viterbi39_blk(input_vit input_encoded_soft input_n_encoded_groups)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -463,10 +471,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`code\channel\update_viterbi615_blk`](../../docs/core_catalog/bindings/code.lm2#L121)
 
-  **Call shape:**
+  **Call shape [`update_viterbi615_blk`](../../docs/core_catalog/bindings/code.lm2#L121):**
 
   ```lm2
-  code\channel\libcorrect\update_viterbi615_blk(vit := input_vit; encoded_soft := input_encoded_soft; n_encoded_groups := input_n_encoded_groups)
+  code\channel\libcorrect\update_viterbi615_blk(input_vit input_encoded_soft input_n_encoded_groups)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -490,10 +498,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
   Convolutional Methods
 
-  **Call shape:**
+  **Call shape [`create_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L16):**
 
   ```lm2
-  code\channel\libcorrect\create_viterbi27(num_decoded_bits := input_num_decoded_bits)
+  code\channel\libcorrect\create_viterbi27(input_num_decoded_bits)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -506,10 +514,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
   Rate 1/2, k = 9
 
-  **Call shape:**
+  **Call shape [`create_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L22):**
 
   ```lm2
-  code\channel\libcorrect\create_viterbi29(num_decoded_bits := input_num_decoded_bits)
+  code\channel\libcorrect\create_viterbi29(input_num_decoded_bits)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -522,10 +530,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
   Rate 1/3, k = 9
 
-  **Call shape:**
+  **Call shape [`create_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L28):**
 
   ```lm2
-  code\channel\libcorrect\create_viterbi39(num_decoded_bits := input_num_decoded_bits)
+  code\channel\libcorrect\create_viterbi39(input_num_decoded_bits)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -538,10 +546,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
   Rate 1/6, k = 15
 
-  **Call shape:**
+  **Call shape [`create_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L34):**
 
   ```lm2
-  code\channel\libcorrect\create_viterbi615(num_decoded_bits := input_num_decoded_bits)
+  code\channel\libcorrect\create_viterbi615(input_num_decoded_bits)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -554,10 +562,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
   Reed-Solomon
 
-  **Call shape:**
+  **Call shape [`init_rs_char`](../../docs/core_catalog/bindings/code.lm2#L73):**
 
   ```lm2
-  code\channel\libcorrect\init_rs_char(symbol_size := input_symbol_size; primitive_polynomial := input_primitive_polynomial; first_consecutive_root := input_first_consecutive_root; root_gap := input_root_gap; number_roots := input_number_roots; pad := input_pad)
+  code\channel\libcorrect\init_rs_char(input_symbol_size input_primitive_polynomial input_first_consecutive_root input_root_gap input_number_roots input_pad)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -568,10 +576,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
 - [`code\channel\init_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L188)
 
-  **Call shape:**
+  **Call shape [`init_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L188):**
 
   ```lm2
-  code\channel\libcorrect\init_viterbi27(vit := input_vit; _mystery := input__mystery)
+  code\channel\libcorrect\init_viterbi27(input_vit input__mystery)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -582,10 +590,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
 - [`code\channel\init_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L194)
 
-  **Call shape:**
+  **Call shape [`init_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L194):**
 
   ```lm2
-  code\channel\libcorrect\init_viterbi29(vit := input_vit; _mystery := input__mystery)
+  code\channel\libcorrect\init_viterbi29(input_vit input__mystery)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -596,10 +604,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
 - [`code\channel\init_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L200)
 
-  **Call shape:**
+  **Call shape [`init_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L200):**
 
   ```lm2
-  code\channel\libcorrect\init_viterbi39(vit := input_vit; _mystery := input__mystery)
+  code\channel\libcorrect\init_viterbi39(input_vit input__mystery)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -610,10 +618,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
 - [`code\channel\init_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L206)
 
-  **Call shape:**
+  **Call shape [`init_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L206):**
 
   ```lm2
-  code\channel\libcorrect\init_viterbi615(vit := input_vit; _mystery := input__mystery)
+  code\channel\libcorrect\init_viterbi615(input_vit input__mystery)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -626,10 +634,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
   correct_convolutional_create allocates and initializes an encoder/decoder for a convolutional code with the given parameters. This function expects that poly will contain inv_rate elements. E.g., to create a conv. code instance with rate 1/2, order 7 and polynomials 0161, 0127, call correct_convolutional_create(2, 7, []correct_convolutional_polynomial_t{0161, 0127});
 
-  **Call shape:**
+  **Call shape [`correct_convolutional_create`](../../docs/core_catalog/bindings/code.lm2#L414):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_create(inv_rate := input_inv_rate; order := input_order; poly := input_poly)
+  code\channel\libcorrect\correct_convolutional_create(input_inv_rate input_order input_poly)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -642,10 +650,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
   SSE versions of libcorrect's convolutional encoder/decoder. These instances should not be used with the non-sse functions, and non-sse instances should not be used with the sse functions.
 
-  **Call shape:**
+  **Call shape [`correct_convolutional_sse_create`](../../docs/core_catalog/bindings/code.lm2#L429):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_sse_create(rate := input_rate; order := input_order; poly := input_poly)
+  code\channel\libcorrect\correct_convolutional_sse_create(input_rate input_order input_poly)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -658,10 +666,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
   correct_reed_solomon_create allocates and initializes an encoder/decoder for a given reed solomon error correction code. The block size must be 255 bytes with 8-bit symbols.
 
-  **Call shape:**
+  **Call shape [`correct_reed_solomon_create`](../../docs/core_catalog/bindings/code.lm2#L52):**
 
   ```lm2
-  code\channel\libcorrect\correct_reed_solomon_create(primitive_polynomial := input_primitive_polynomial; first_consecutive_root := input_first_consecutive_root; generator_root_gap := input_generator_root_gap; num_roots := input_num_roots)
+  code\channel\libcorrect\correct_reed_solomon_create(input_primitive_polynomial input_first_consecutive_root input_generator_root_gap input_num_roots)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -678,10 +686,10 @@ Completion operations close an exchange or release resources owned by an object.
 
 - [`code\channel\free_rs_char`](../../docs/core_catalog/bindings/code.lm2#L438)
 
-  **Call shape:**
+  **Call shape [`free_rs_char`](../../docs/core_catalog/bindings/code.lm2#L438):**
 
   ```lm2
-  code\channel\libcorrect\free_rs_char(rs := input_rs)
+  code\channel\libcorrect\free_rs_char(input_rs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -694,10 +702,10 @@ Completion operations close an exchange or release resources owned by an object.
 
   correct_convolutional_destroy releases all resources associated with conv. This pointer should not be used for further calls after calling destroy.
 
-  **Call shape:**
+  **Call shape [`correct_convolutional_destroy`](../../docs/core_catalog/bindings/code.lm2#L472):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_destroy(conv := input_conv)
+  code\channel\libcorrect\correct_convolutional_destroy(input_conv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -708,10 +716,10 @@ Completion operations close an exchange or release resources owned by an object.
 
 - [`code\channel\correct_convolutional_sse_destroy`](../../docs/core_catalog/bindings/code.lm2#L481)
 
-  **Call shape:**
+  **Call shape [`correct_convolutional_sse_destroy`](../../docs/core_catalog/bindings/code.lm2#L481):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_sse_destroy(conv := input_conv)
+  code\channel\libcorrect\correct_convolutional_sse_destroy(input_conv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -724,10 +732,10 @@ Completion operations close an exchange or release resources owned by an object.
 
   correct_reed_solomon_destroy releases the resources associated with rs. This pointer should not be used for any functions after this call.
 
-  **Call shape:**
+  **Call shape [`correct_reed_solomon_destroy`](../../docs/core_catalog/bindings/code.lm2#L492):**
 
   ```lm2
-  code\channel\libcorrect\correct_reed_solomon_destroy(rs := input_rs)
+  code\channel\libcorrect\correct_reed_solomon_destroy(input_rs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

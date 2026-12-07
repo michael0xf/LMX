@@ -10,7 +10,7 @@ CatalogueAdapterDemo:
     save:
         throws: copy(@SqlCatalogThrows)
         @SqlCatalogSqlPort: sql SqlCatalogNativeBind\bind(lower := lower)
-        return: SqlCatalogCapture\capture(facts := facts; sql := sql; scope := scope; graph := graph; file := "lmx-adapters.sqlite"; table := "adapters"; snapshot := "adapters-2026-11-29"; maximumFacts := 2000000; maximumGraphBytes := 268435456)
+        return: SqlCatalogCapture\capture(facts := facts, sql := sql, scope := scope, graph := graph, file := "lmx-adapters.sqlite", table := "adapters", snapshot := "adapters-2026-11-29", maximumFacts := 2000000, maximumGraphBytes := 268435456)
 
 # Ordinary provided text is parsed once by sys\fromLmx and is not executed.
 CatalogueTextDemo:
@@ -19,4 +19,4 @@ CatalogueTextDemo:
     return: @SqlCatalogReceipt
     save:
         throws: copy(@SqlCatalogThrows)
-        return: SqlCatalogFromText\capture(facts := facts; sql := sql; source := "Example: int: value 7"; file := "lmx-example.sqlite"; table := "example"; snapshot := "example-1"; maximumFacts := 1000; maximumGraphBytes := 65536)
+        return: SqlCatalogFromText\capture(facts := facts, sql := sql, source := "Example: int: value 7", file := "lmx-example.sqlite", table := "example", snapshot := "example-1", maximumFacts := 1000, maximumGraphBytes := 65536)

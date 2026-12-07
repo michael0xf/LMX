@@ -4,15 +4,17 @@ Pinned source version: `1.1.1`. License: Zlib.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_44616543c9845426"></a>
 ## `genann_act_linear`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `const genann *` | Parameter of the source C declaration. |
-| `a` | `double` | Parameter of the source C declaration. |
+| `ann` | `c.lmx_genann_genann_readonly_genann_5be5289624` | — |
+| `a` | `double` | — |
 
 ```c
 double genann_act_linear ( const genann * ann , double a )
@@ -20,10 +22,10 @@ double genann_act_linear ( const genann * ann , double a )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`genann_act_linear`](../ml.lm2#L305):**
 
 ```lm2
-ml\genann\genann_act_linear(ann := input_ann; a := input_a)
+ml\genann\genann_act_linear(input_ann input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -38,10 +40,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `const genann *` | Parameter of the source C declaration. |
-| `a` | `double` | Parameter of the source C declaration. |
+| `ann` | `c.lmx_genann_genann_readonly_genann_5be5289624` | — |
+| `a` | `double` | — |
 
 ```c
 double genann_act_relu ( const genann * ann , double a )
@@ -49,10 +51,10 @@ double genann_act_relu ( const genann * ann , double a )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`genann_act_relu`](../ml.lm2#L311):**
 
 ```lm2
-ml\genann\genann_act_relu(ann := input_ann; a := input_a)
+ml\genann\genann_act_relu(input_ann input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -67,10 +69,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `const genann *` | Parameter of the source C declaration. |
-| `a` | `double` | Parameter of the source C declaration. |
+| `ann` | `c.lmx_genann_genann_readonly_genann_5be5289624` | — |
+| `a` | `double` | — |
 
 ```c
 double genann_act_sigmoid ( const genann * ann , double a )
@@ -78,10 +80,10 @@ double genann_act_sigmoid ( const genann * ann , double a )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`genann_act_sigmoid`](../ml.lm2#L317):**
 
 ```lm2
-ml\genann\genann_act_sigmoid(ann := input_ann; a := input_a)
+ml\genann\genann_act_sigmoid(input_ann input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -96,10 +98,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `const genann *` | Parameter of the source C declaration. |
-| `a` | `double` | Parameter of the source C declaration. |
+| `ann` | `c.lmx_genann_genann_readonly_genann_5be5289624` | — |
+| `a` | `double` | — |
 
 ```c
 double genann_act_sigmoid_cached ( const genann * ann , double a )
@@ -107,10 +109,10 @@ double genann_act_sigmoid_cached ( const genann * ann , double a )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`genann_act_sigmoid_cached`](../ml.lm2#L323):**
 
 ```lm2
-ml\genann\genann_act_sigmoid_cached(ann := input_ann; a := input_a)
+ml\genann\genann_act_sigmoid_cached(input_ann input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -125,10 +127,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `const genann *` | Parameter of the source C declaration. |
-| `a` | `double` | Parameter of the source C declaration. |
+| `ann` | `c.lmx_genann_genann_readonly_genann_5be5289624` | — |
+| `a` | `double` | — |
 
 ```c
 double genann_act_tanh ( const genann * ann , double a )
@@ -136,10 +138,10 @@ double genann_act_tanh ( const genann * ann , double a )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`genann_act_tanh`](../ml.lm2#L329):**
 
 ```lm2
-ml\genann\genann_act_tanh(ann := input_ann; a := input_a)
+ml\genann\genann_act_tanh(input_ann input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -154,10 +156,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `const genann *` | Parameter of the source C declaration. |
-| `a` | `double` | Parameter of the source C declaration. |
+| `ann` | `c.lmx_genann_genann_readonly_genann_5be5289624` | — |
+| `a` | `double` | — |
 
 ```c
 double genann_act_threshold ( const genann * ann , double a )
@@ -165,10 +167,10 @@ double genann_act_threshold ( const genann * ann , double a )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`genann_act_threshold`](../ml.lm2#L335):**
 
 ```lm2
-ml\genann\genann_act_threshold(ann := input_ann; a := input_a)
+ml\genann\genann_act_threshold(input_ann input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -183,9 +185,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `genann const *` | Parameter of the source C declaration. |
+| `ann` | `c.lmx_genann_genann_genann_const_bf7652e51e` | — |
 
 ```c
 genann * genann_copy ( genann const * ann )
@@ -195,10 +197,10 @@ Returns a new copy of ann.
 
 **Native result:** `genann *`.
 
-**Call shape:**
+**Call shape [`genann_copy`](../ml.lm2#L226):**
 
 ```lm2
-ml\genann\genann_copy(ann := input_ann)
+ml\genann\genann_copy(input_ann)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -211,9 +213,9 @@ Source: [genann.h:82](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `genann *` | Parameter of the source C declaration. |
+| `ann` | `@c.genann` | — |
 
 ```c
 void genann_free ( genann * ann )
@@ -223,10 +225,10 @@ Frees the memory used by an ann.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`genann_free`](../ml.lm2#L356):**
 
 ```lm2
-ml\genann\genann_free(ann := input_ann)
+ml\genann\genann_free(input_ann)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -239,12 +241,12 @@ Source: [genann.h:85](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `inputs` | `int` | Parameter of the source C declaration. |
-| `hidden_layers` | `int` | Parameter of the source C declaration. |
-| `hidden` | `int` | Parameter of the source C declaration. |
-| `outputs` | `int` | Parameter of the source C declaration. |
+| `inputs` | `int` | — |
+| `hidden_layers` | `int` | — |
+| `hidden` | `int` | — |
+| `outputs` | `int` | — |
 
 ```c
 genann * genann_init ( int inputs , int hidden_layers , int hidden , int outputs )
@@ -254,10 +256,10 @@ Creates and returns a new ann.
 
 **Native result:** `genann *`.
 
-**Call shape:**
+**Call shape [`genann_init`](../ml.lm2#L252):**
 
 ```lm2
-ml\genann\genann_init(inputs := input_inputs; hidden_layers := input_hidden_layers; hidden := input_hidden; outputs := input_outputs)
+ml\genann\genann_init(input_inputs input_hidden_layers input_hidden input_outputs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -270,9 +272,9 @@ Source: [genann.h:73](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `const genann *` | Parameter of the source C declaration. |
+| `ann` | `c.lmx_genann_genann_readonly_genann_5be5289624` | — |
 
 ```c
 void genann_init_sigmoid_lookup ( const genann * ann )
@@ -280,10 +282,10 @@ void genann_init_sigmoid_lookup ( const genann * ann )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`genann_init_sigmoid_lookup`](../ml.lm2#L235):**
 
 ```lm2
-ml\genann\genann_init_sigmoid_lookup(ann := input_ann)
+ml\genann\genann_init_sigmoid_lookup(input_ann)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -298,9 +300,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `genann *` | Parameter of the source C declaration. |
+| `ann` | `@c.genann` | — |
 
 ```c
 void genann_randomize ( genann * ann )
@@ -310,10 +312,10 @@ Sets weights randomly. Called by init.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`genann_randomize`](../ml.lm2#L362):**
 
 ```lm2
-ml\genann\genann_randomize(ann := input_ann)
+ml\genann\genann_randomize(input_ann)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -326,9 +328,9 @@ Source: [genann.h:79](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `FILE *` | Parameter of the source C declaration. |
+| `in` | `@c.FILE` | — |
 
 ```c
 genann * genann_read ( FILE * in )
@@ -338,10 +340,10 @@ Creates ANN from file saved with genann_write.
 
 **Native result:** `genann *`.
 
-**Call shape:**
+**Call shape [`genann_read`](../ml.lm2#L346):**
 
 ```lm2
-ml\genann\genann_read(in := input_in)
+ml\genann\genann_read(input_in)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -354,10 +356,10 @@ Source: [genann.h:76](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `genann const *` | Parameter of the source C declaration. |
-| `inputs` | `double const *` | Parameter of the source C declaration. |
+| `ann` | `c.lmx_genann_genann_genann_const_bf7652e51e` | — |
+| `inputs` | `c.lmx_genann_genann_double_const_59f2c3b79a` | — |
 
 ```c
 double const * genann_run ( genann const * ann , double const * inputs )
@@ -367,10 +369,10 @@ Runs the feedforward algorithm to calculate the ann's output.
 
 **Native result:** `double const *`.
 
-**Call shape:**
+**Call shape [`genann_run`](../ml.lm2#L265):**
 
 ```lm2
-ml\genann\genann_run(ann := input_ann; inputs := input_inputs)
+ml\genann\genann_run(input_ann input_inputs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -383,12 +385,12 @@ Source: [genann.h:88](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `genann const *` | Parameter of the source C declaration. |
-| `inputs` | `double const *` | Parameter of the source C declaration. |
-| `desired_outputs` | `double const *` | Parameter of the source C declaration. |
-| `learning_rate` | `double` | Parameter of the source C declaration. |
+| `ann` | `c.lmx_genann_genann_genann_const_bf7652e51e` | — |
+| `inputs` | `c.lmx_genann_genann_double_const_59f2c3b79a` | — |
+| `desired_outputs` | `c.lmx_genann_genann_double_const_59f2c3b79a` | — |
+| `learning_rate` | `double` | — |
 
 ```c
 void genann_train ( genann const * ann , double const * inputs , double const * desired_outputs , double learning_rate )
@@ -398,10 +400,10 @@ Does a single backprop update.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`genann_train`](../ml.lm2#L281):**
 
 ```lm2
-ml\genann\genann_train(ann := input_ann; inputs := input_inputs; desired_outputs := input_desired_outputs; learning_rate := input_learning_rate)
+ml\genann\genann_train(input_ann input_inputs input_desired_outputs input_learning_rate)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -414,10 +416,10 @@ Source: [genann.h:91](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `genann const *` | Parameter of the source C declaration. |
-| `out` | `FILE *` | Parameter of the source C declaration. |
+| `ann` | `c.lmx_genann_genann_genann_const_bf7652e51e` | — |
+| `out` | `@c.FILE` | — |
 
 ```c
 void genann_write ( genann const * ann , FILE * out )
@@ -427,10 +429,10 @@ Saves the ann.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`genann_write`](../ml.lm2#L293):**
 
 ```lm2
-ml\genann\genann_write(ann := input_ann; out := input_out)
+ml\genann\genann_write(input_ann input_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

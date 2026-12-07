@@ -50,7 +50,7 @@ C99Help_text_hash_extra_isocline:
             c.long: len
             return: c.bool
             run:
-                return: ui\terminal\ic_char_is_digit(s := s; len := len)
+                return: ui\terminal\ic_char_is_digit(s len)
     ---
     Tests:
         []char: file "text_hash_extra_isocline.help.lm2"
@@ -66,7 +66,7 @@ C99Help_text_hash_extra_isocline:
             check:
                 c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32: input00_00 s
                 c.long: input00_01 len
-                c.bool: actual00 C99Help_text_hash_extra_isocline\Examples\usage\run(s := input00_00; len := input00_01)
+                c.bool: actual00 C99Help_text_hash_extra_isocline\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (1)
                     return: 0
                 return: 1

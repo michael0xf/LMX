@@ -34,9 +34,9 @@ UseCase:
     @: output
     return: int
     execute:
-        return: output(decision := Policy\eligible(income; expense))
+        return: output(decision := Policy\eligible(income expense))
     demo:
-        return: execute(100; 60; @Presenter\render)
+        return: execute(100, 60, @Presenter\render)
 ```
 
 Call UseCase\demo(). output(decision:int)→int is the external presentation port; the business rule does not read the HTTP profile or GUI. November 23 simplification: income/expense use ordinary autofill; the predicate still sees both actual values.
@@ -93,7 +93,7 @@ Positional arguments can be written as named arguments, and a Boolean return can
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 301 | 22 |
+| LMX | 300 | 22 |
 | Java | 341 | 9 |
 | Go | 268 | 7 |
 

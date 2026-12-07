@@ -58,7 +58,7 @@ Example:
                 changed += 1
                 j := 0
                 while: j < length(replacement)
-                    FxSeqPush\append(out; (replacement[j] record))
+                    FxSeqPush\append(out, (replacement[j] record))
                     j += 1
                 if: length(needle) != 0
                     i += length(needle)
@@ -66,7 +66,7 @@ Example:
             ---
             if: i = length(text)
                 return: (out; changed)
-            FxSeqPush\append(out; (text[i] record))
+            FxSeqPush\append(out, (text[i] record))
             i += 1
 ```
 
@@ -95,9 +95,9 @@ Example:
     run:
         throws: copy(@byteText\throws) copy(@replace\throws) copy(@partial\throws)
         @: state ([]char: replacement ""; int: changed 0)
-        sys\resize(state\replacement; length(replacement))
+        sys\resize(state\replacement, length(replacement))
         state\replacement := replacement
-        []char: out replace(byteText(text); needle; partial(@CountedReplacement\make; (state)))
+        []char: out replace(byteText(text), needle, partial(@CountedReplacement\make, (state)))
         return: (out; state\changed)
 ```
 

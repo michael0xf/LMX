@@ -35,10 +35,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_accept_socket`](../../docs/core_catalog/bindings/net.lm2#L12060):**
 
   ```lm2
-  net\event\libevent\evhttp_accept_socket(http := input_http; fd := input_fd)
+  net\event\libevent\evhttp_accept_socket(input_http input_fd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -53,10 +53,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   **Результат:** handle socket в случае успеха, NULL в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_accept_socket_with_handle`](../../docs/core_catalog/bindings/net.lm2#L12047):**
 
   ```lm2
-  net\event\libevent\evhttp_accept_socket_with_handle(http := input_http; fd := input_fd)
+  net\event\libevent\evhttp_accept_socket_with_handle(input_http input_fd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -69,10 +69,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Добавьте псевдоним сервера к object http. object http может быть виртуальным хостом или основным сервером.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_add_server_alias`](../../docs/core_catalog/bindings/net.lm2#L12173):**
 
   ```lm2
-  net\event\libevent\evhttp_add_server_alias(http := input_http; alias := input_alias)
+  net\event\libevent\evhttp_add_server_alias(input_http input_alias)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -87,10 +87,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_add_virtual_host`](../../docs/core_catalog/bindings/net.lm2#L12101):**
 
   ```lm2
-  net\event\libevent\evhttp_add_virtual_host(http := input_http; pattern := input_pattern; vhost := input_vhost)
+  net\event\libevent\evhttp_add_virtual_host(input_http input_pattern input_vhost)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -103,10 +103,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Самый низкоуровневый method evhttp_bind/accept: принимает evconnlistener и возвращает evhttp_bound_socket. Слушатель будет освобожден, когда будет освобожден связанный socket.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_bind_listener`](../../docs/core_catalog/bindings/net.lm2#L12129):**
 
   ```lm2
-  net\event\libevent\evhttp_bind_listener(http := input_http; listener := input_listener)
+  net\event\libevent\evhttp_bind_listener(input_http input_listener)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -121,10 +121,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_bind_socket`](../../docs/core_catalog/bindings/net.lm2#L12238):**
 
   ```lm2
-  net\event\libevent\evhttp_bind_socket(http := input_http; address := input_address; port := input_port)
+  net\event\libevent\evhttp_bind_socket(input_http input_address input_port)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -139,10 +139,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   **Результат:** handle socket в случае успеха, NULL в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_bind_socket_with_handle`](../../docs/core_catalog/bindings/net.lm2#L12223):**
 
   ```lm2
-  net\event\libevent\evhttp_bind_socket_with_handle(http := input_http; address := input_address; port := input_port)
+  net\event\libevent\evhttp_bind_socket_with_handle(input_http input_address input_port)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -157,10 +157,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   **Результат:** file descriptor, используемый привязанным socket
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_bound_socket_get_fd`](../../docs/core_catalog/bindings/net.lm2#L8945):**
 
   ```lm2
-  net\event\libevent\evhttp_bound_socket_get_fd(bound_socket := input_bound_socket)
+  net\event\libevent\evhttp_bound_socket_get_fd(input_bound_socket)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -173,10 +173,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Верните прослушиватель, используемый для реализации связанного socket.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_bound_socket_get_listener`](../../docs/core_catalog/bindings/net.lm2#L8955):**
 
   ```lm2
-  net\event\libevent\evhttp_bound_socket_get_listener(bound := input_bound)
+  net\event\libevent\evhttp_bound_socket_get_listener(input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -189,10 +189,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Заставляет сервер HTTP перестать принимать соединения на указанном socket.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_del_accept_socket`](../../docs/core_catalog/bindings/net.lm2#L12072):**
 
   ```lm2
-  net\event\libevent\evhttp_del_accept_socket(http := input_http; bound_socket := input_bound_socket)
+  net\event\libevent\evhttp_del_accept_socket(input_http input_bound_socket)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -205,10 +205,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Удаляет callback для указанного URI.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_del_cb`](../../docs/core_catalog/bindings/net.lm2#L12161):**
 
   ```lm2
-  net\event\libevent\evhttp_del_cb(arg1 := input_arg1; arg2 := input_arg2)
+  net\event\libevent\evhttp_del_cb(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -221,10 +221,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Применяет function, указанную в первом argument, ко всем evhttp_bound_sockets, связанным с "http". Пользователь не должен пытаться освободить или удалить какие-либо соединения, socket или прослушиватели в callback "function".
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_foreach_bound_socket`](../../docs/core_catalog/bindings/net.lm2#L12278):**
 
   ```lm2
-  net\event\libevent\evhttp_foreach_bound_socket(http := input_http; function := input_function; argument := input_argument)
+  net\event\libevent\evhttp_foreach_bound_socket(input_http input_function input_argument)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -237,10 +237,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Освободите ранее созданный сервер HTTP.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_free`](../../docs/core_catalog/bindings/net.lm2#L8909):**
 
   ```lm2
-  net\event\libevent\evhttp_free(http := input_http)
+  net\event\libevent\evhttp_free(input_http)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -255,10 +255,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   **Результат:** pointer на вновь инициализированную structure сервера evhttp или NULL в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_new`](../../docs/core_catalog/bindings/net.lm2#L8841):**
 
   ```lm2
-  net\event\libevent\evhttp_new(base := input_base)
+  net\event\libevent\evhttp_new(input_base)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -273,10 +273,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_parse_query`](../../docs/core_catalog/bindings/net.lm2#L9416):**
 
   ```lm2
-  net\event\libevent\evhttp_parse_query(uri := input_uri; headers := input_headers)
+  net\event\libevent\evhttp_parse_query(input_uri input_headers)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -291,10 +291,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_parse_query_str`](../../docs/core_catalog/bindings/net.lm2#L9424):**
 
   ```lm2
-  net\event\libevent\evhttp_parse_query_str(uri := input_uri; headers := input_headers)
+  net\event\libevent\evhttp_parse_query_str(input_uri input_headers)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -307,10 +307,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Удалите псевдоним сервера из object http.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_remove_server_alias`](../../docs/core_catalog/bindings/net.lm2#L12180):**
 
   ```lm2
-  net\event\libevent\evhttp_remove_server_alias(http := input_http; alias := input_alias)
+  net\event\libevent\evhttp_remove_server_alias(input_http input_alias)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -325,10 +325,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_remove_virtual_host`](../../docs/core_catalog/bindings/net.lm2#L8922):**
 
   ```lm2
-  net\event\libevent\evhttp_remove_virtual_host(http := input_http; vhost := input_vhost)
+  net\event\libevent\evhttp_remove_virtual_host(input_http input_vhost)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -341,10 +341,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Отправьте клиенту сообщение об ошибке HTML.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_send_error`](../../docs/core_catalog/bindings/net.lm2#L12478):**
 
   ```lm2
-  net\event\libevent\evhttp_send_error(req := input_req; error := input_error; reason := input_reason)
+  net\event\libevent\evhttp_send_error(input_req input_error input_reason)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -357,10 +357,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Отправьте клиенту ответ HTML.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_send_reply`](../../docs/core_catalog/bindings/net.lm2#L12537):**
 
   ```lm2
-  net\event\libevent\evhttp_send_reply(req := input_req; code := input_code; reason := input_reason; databuf := input_databuf)
+  net\event\libevent\evhttp_send_reply(input_req input_code input_reason input_databuf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -373,10 +373,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Отправьте еще один фрагмент данных как часть текущего фрагментированного ответа.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_send_reply_chunk`](../../docs/core_catalog/bindings/net.lm2#L12549):**
 
   ```lm2
-  net\event\libevent\evhttp_send_reply_chunk(req := input_req; databuf := input_databuf)
+  net\event\libevent\evhttp_send_reply_chunk(input_req input_databuf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -389,10 +389,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Отправьте еще один фрагмент данных как часть текущего фрагментированного ответа.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_send_reply_chunk_with_cb`](../../docs/core_catalog/bindings/net.lm2#L12506):**
 
   ```lm2
-  net\event\libevent\evhttp_send_reply_chunk_with_cb(arg1 := input_arg1; arg2 := input_arg2; cb := input_cb; arg := input_arg)
+  net\event\libevent\evhttp_send_reply_chunk_with_cb(input_arg1 input_arg2 input_cb input_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -405,10 +405,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Завершите фрагментированный ответ, освободив запрос при необходимости.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_send_reply_end`](../../docs/core_catalog/bindings/net.lm2#L9105):**
 
   ```lm2
-  net\event\libevent\evhttp_send_reply_end(req := input_req)
+  net\event\libevent\evhttp_send_reply_end(input_req)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -421,10 +421,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Инициировать ответ с использованием фрагментов Transfer-Encoding.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_send_reply_start`](../../docs/core_catalog/bindings/net.lm2#L12464):**
 
   ```lm2
-  net\event\libevent\evhttp_send_reply_start(req := input_req; code := input_code; reason := input_reason)
+  net\event\libevent\evhttp_send_reply_start(input_req input_code input_reason)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -437,10 +437,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Устанавливает, какие method HTTP поддерживаются в запросах, принимаемых этим сервером и передаваемых в callback пользователя.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_set_allowed_methods`](../../docs/core_catalog/bindings/net.lm2#L12033):**
 
   ```lm2
-  net\event\libevent\evhttp_set_allowed_methods(http := input_http; methods := input_methods)
+  net\event\libevent\evhttp_set_allowed_methods(input_http input_methods)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -453,10 +453,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Установите callback, используемый для создания новых событий буфера для подключений к данному object evhttp.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_set_bevcb`](../../docs/core_catalog/bindings/net.lm2#L12207):**
 
   ```lm2
-  net\event\libevent\evhttp_set_bevcb(http := input_http; cb := input_cb; arg := input_arg)
+  net\event\libevent\evhttp_set_bevcb(input_http input_cb input_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -471,10 +471,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   **Результат:** 0 в случае успеха, -1, если callback уже существовал, -2 в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_set_cb`](../../docs/core_catalog/bindings/net.lm2#L12148):**
 
   ```lm2
-  net\event\libevent\evhttp_set_cb(http := input_http; path := input_path; cb := input_cb; cb_arg := input_cb_arg)
+  net\event\libevent\evhttp_set_cb(input_http input_path input_cb input_cb_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -487,10 +487,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Установите значение, которое будет использоваться для заголовка Content-Type, если он не указан. Если string type контента — NULL, заголовок Content-Type не будет добавлен автоматически.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_set_default_content_type`](../../docs/core_catalog/bindings/net.lm2#L12192):**
 
   ```lm2
-  net\event\libevent\evhttp_set_default_content_type(http := input_http; content_type := input_content_type)
+  net\event\libevent\evhttp_set_default_content_type(input_http input_content_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -505,10 +505,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   **Результат:** 0 в случае успеха, в противном случае не ноль (например, если flag не поддерживается).
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_set_flags`](../../docs/core_catalog/bindings/net.lm2#L12252):**
 
   ```lm2
-  net\event\libevent\evhttp_set_flags(http := input_http; flags := input_flags)
+  net\event\libevent\evhttp_set_flags(input_http input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -521,10 +521,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Установите callback для всех запросов, которые не перехватываются конкретными callback.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_set_gencb`](../../docs/core_catalog/bindings/net.lm2#L12115):**
 
   ```lm2
-  net\event\libevent\evhttp_set_gencb(http := input_http; cb := input_cb; arg := input_arg)
+  net\event\libevent\evhttp_set_gencb(input_http input_cb input_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -537,10 +537,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Документ XXX.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_set_max_body_size`](../../docs/core_catalog/bindings/net.lm2#L12010):**
 
   ```lm2
-  net\event\libevent\evhttp_set_max_body_size(http := input_http; max_body_size := input_max_body_size)
+  net\event\libevent\evhttp_set_max_body_size(input_http input_max_body_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -553,10 +553,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Установите timeout для запроса HTTP.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L12263):**
 
   ```lm2
-  net\event\libevent\evhttp_set_timeout(http := input_http; timeout_in_secs := input_timeout_in_secs)
+  net\event\libevent\evhttp_set_timeout(input_http input_timeout_in_secs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -569,10 +569,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Установите timeout для запроса HTTP.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_set_timeout_tv`](../../docs/core_catalog/bindings/net.lm2#L12084):**
 
   ```lm2
-  net\event\libevent\evhttp_set_timeout_tv(http := input_http; tv := input_tv)
+  net\event\libevent\evhttp_set_timeout_tv(input_http input_tv)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -587,10 +587,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   **Результат:** pointer на вновь инициализированную structure сервера evhttp или NULL в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_start`](../../docs/core_catalog/bindings/net.lm2#L9402):**
 
   ```lm2
-  net\event\libevent\evhttp_start(address := input_address; port := input_port)
+  net\event\libevent\evhttp_start(input_address input_port)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -615,10 +615,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   **Результат:** 0 в случае успеха, -1 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_add_header`](../../docs/core_catalog/bindings/net.lm2#L12727):**
 
   ```lm2
-  net\event\libevent\evhttp_add_header(headers := input_headers; key := input_key; value := input_value)
+  net\event\libevent\evhttp_add_header(input_headers input_key input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -631,10 +631,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Удаляет все заголовки из списка заголовков.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_clear_headers`](../../docs/core_catalog/bindings/net.lm2#L9125):**
 
   ```lm2
-  net\event\libevent\evhttp_clear_headers(headers := input_headers)
+  net\event\libevent\evhttp_clear_headers(input_headers)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -645,10 +645,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
 - [`net\event\evhttp_connection_set_max_headers_size`](../../docs/core_catalog/bindings/net.lm2#L12299)
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_connection_set_max_headers_size`](../../docs/core_catalog/bindings/net.lm2#L12299):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_max_headers_size(evcon := input_evcon; new_max_headers_size := input_new_max_headers_size)
+  net\event\libevent\evhttp_connection_set_max_headers_size(input_evcon input_new_max_headers_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -663,10 +663,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   **Результат:** вновь выделенный незакодированный URI или NULL в случае сбоя
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_decode_uri`](../../docs/core_catalog/bindings/net.lm2#L7960):**
 
   ```lm2
-  net\event\libevent\evhttp_decode_uri(uri := input_uri)
+  net\event\libevent\evhttp_decode_uri(input_uri)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -681,10 +681,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   **Результат:** вновь выделенная string в кодировке URI или NULL в случае сбоя
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_encode_uri`](../../docs/core_catalog/bindings/net.lm2#L7947):**
 
   ```lm2
-  net\event\libevent\evhttp_encode_uri(str := input_str)
+  net\event\libevent\evhttp_encode_uri(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -699,10 +699,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   **Результат:** pointer на значение заголовка или NULL, если заголовок не найден.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_find_header`](../../docs/core_catalog/bindings/net.lm2#L9630):**
 
   ```lm2
-  net\event\libevent\evhttp_find_header(headers := input_headers; key := input_key)
+  net\event\libevent\evhttp_find_header(input_headers input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -717,10 +717,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   **Результат:** экранированная string HTML или NULL в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_htmlescape`](../../docs/core_catalog/bindings/net.lm2#L7900):**
 
   ```lm2
-  net\event\libevent\evhttp_htmlescape(html := input_html)
+  net\event\libevent\evhttp_htmlescape(input_html)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -735,10 +735,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   **Результат:** 0, если заголовок был удален, -1 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_remove_header`](../../docs/core_catalog/bindings/net.lm2#L12711):**
 
   ```lm2
-  net\event\libevent\evhttp_remove_header(headers := input_headers; key := input_key)
+  net\event\libevent\evhttp_remove_header(input_headers input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -751,10 +751,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Возвращает запрос URI (проанализированный)
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_request_get_evhttp_uri`](../../docs/core_catalog/bindings/net.lm2#L8149):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_evhttp_uri(req := input_req)
+  net\event\libevent\evhttp_request_get_evhttp_uri(input_req)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -767,10 +767,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Возвращает входные заголовки
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_request_get_input_headers`](../../docs/core_catalog/bindings/net.lm2#L9062):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_input_headers(req := input_req)
+  net\event\libevent\evhttp_request_get_input_headers(input_req)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -783,10 +783,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Возвращает выходные заголовки
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_request_get_output_headers`](../../docs/core_catalog/bindings/net.lm2#L9068):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_output_headers(req := input_req)
+  net\event\libevent\evhttp_request_get_output_headers(input_req)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -799,10 +799,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Возвращает запрос URI.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_request_get_uri`](../../docs/core_catalog/bindings/net.lm2#L8139):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_uri(req := input_req)
+  net\event\libevent\evhttp_request_get_uri(input_req)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -815,10 +815,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Зарегистрируйте callback для дополнительного анализа заголовков запросов.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_request_set_header_cb`](../../docs/core_catalog/bindings/net.lm2#L12576):**
 
   ```lm2
-  net\event\libevent\evhttp_request_set_header_cb(arg1 := input_arg1; cb := input_cb)
+  net\event\libevent\evhttp_request_set_header_cb(input_arg1 input_cb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -831,10 +831,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Документ XXX.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_set_max_headers_size`](../../docs/core_catalog/bindings/net.lm2#L12021):**
 
   ```lm2
-  net\event\libevent\evhttp_set_max_headers_size(http := input_http; max_headers_size := input_max_headers_size)
+  net\event\libevent\evhttp_set_max_headers_size(input_http input_max_headers_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -847,10 +847,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Освободить всю memory, выделенную для анализируемого URI. Используйте это только для URI, сгенерированных evhttp_uri_parse.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_uri_free`](../../docs/core_catalog/bindings/net.lm2#L9115):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_free(uri := input_uri)
+  net\event\libevent\evhttp_uri_free(input_uri)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -863,10 +863,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Возвращает часть фрагмента evhttp_uri (исключая начальный "#") или NULL, если для него не установлен фрагмент.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_uri_get_fragment`](../../docs/core_catalog/bindings/net.lm2#L8169):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_get_fragment(uri := input_uri)
+  net\event\libevent\evhttp_uri_get_fragment(input_uri)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -879,10 +879,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Верните часть хоста evhttp_uri или NULL, если для него не установлен хост. Хост может быть либо обычным именем хоста (в соответствии с производством RFC 3986 "regname" ), либо адресом IPv4, либо пустой string, либо адресом IPv6 в квадратных скобках, либо адресом 'IP-Future' в квадратных скобках.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_uri_get_host`](../../docs/core_catalog/bindings/net.lm2#L8177):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_get_host(uri := input_uri)
+  net\event\libevent\evhttp_uri_get_host(input_uri)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -895,10 +895,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Возвращает часть пути evhttp_uri или NULL, если для него не установлен путь.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_uri_get_path`](../../docs/core_catalog/bindings/net.lm2#L8183):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_get_path(uri := input_uri)
+  net\event\libevent\evhttp_uri_get_path(input_uri)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -911,10 +911,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Верните часть порта evhttp_uri или -1, если порт не установлен.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_uri_get_port`](../../docs/core_catalog/bindings/net.lm2#L8212):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_get_port(uri := input_uri)
+  net\event\libevent\evhttp_uri_get_port(input_uri)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -927,10 +927,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Вернуть часть запроса evhttp_uri (исключая ведущий "?") или NULL, если у него нет набора запросов.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_uri_get_query`](../../docs/core_catalog/bindings/net.lm2#L8189):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_get_query(uri := input_uri)
+  net\event\libevent\evhttp_uri_get_query(input_uri)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -943,10 +943,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Верните схему evhttp_uri или NULL, если схема не установлена и evhttp_uri содержит Relative-Ref.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_uri_get_scheme`](../../docs/core_catalog/bindings/net.lm2#L8196):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_get_scheme(uri := input_uri)
+  net\event\libevent\evhttp_uri_get_scheme(input_uri)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -959,10 +959,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Верните часть информации о пользователе из evhttp_uri или NULL, если для него не установлена информация о пользователе.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_uri_get_userinfo`](../../docs/core_catalog/bindings/net.lm2#L8202):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_get_userinfo(uri := input_uri)
+  net\event\libevent\evhttp_uri_get_userinfo(input_uri)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -977,10 +977,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   **Результат:** объединенный uri в виде string или NULL в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_uri_join`](../../docs/core_catalog/bindings/net.lm2#L12685):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_join(uri := input_uri; buf := input_buf; limit := input_limit)
+  net\event\libevent\evhttp_uri_join(input_uri input_buf input_limit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -993,7 +993,7 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Верните новый пустой evhttp_uri без заданных field.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_uri_new`](../../docs/core_catalog/bindings/net.lm2#L13337):**
 
   ```lm2
   net\event\libevent\evhttp_uri_new()
@@ -1009,10 +1009,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Псевдоним для evhttp_uri_parse_with_flags(source_uri, 0)
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_uri_parse`](../../docs/core_catalog/bindings/net.lm2#L7921):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_parse(source_uri := input_source_uri)
+  net\event\libevent\evhttp_uri_parse(input_source_uri)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1027,10 +1027,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   **Результат:** контейнер uri для хранения проанализированных данных или NULL, если есть ошибка
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_uri_parse_with_flags`](../../docs/core_catalog/bindings/net.lm2#L9577):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_parse_with_flags(source_uri := input_source_uri; flags := input_flags)
+  net\event\libevent\evhttp_uri_parse_with_flags(input_source_uri input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1043,10 +1043,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Изменяет flag, установленные для данного URI. Список flag см. в EVHTTP_URI_*.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_uri_set_flags`](../../docs/core_catalog/bindings/net.lm2#L12697):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_set_flags(uri := input_uri; flags := input_flags)
+  net\event\libevent\evhttp_uri_set_flags(input_uri input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1059,10 +1059,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Установите фрагмент evhttp_uri или очистите фрагмент, если фрагмент == NULL. Фрагмент не должен содержать начальный "#". Возвращает 0 в случае успеха, -1, если фрагмент имеет неправильный формат.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_uri_set_fragment`](../../docs/core_catalog/bindings/net.lm2#L12590):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_set_fragment(uri := input_uri; fragment := input_fragment)
+  net\event\libevent\evhttp_uri_set_fragment(input_uri input_fragment)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1075,10 +1075,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Установите хост evhttp_uri или очистите хост, если хост == NULL. Возвращает 0 в случае успеха, -1, если хост сформирован неправильно.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_uri_set_host`](../../docs/core_catalog/bindings/net.lm2#L12603):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_set_host(uri := input_uri; host := input_host)
+  net\event\libevent\evhttp_uri_set_host(input_uri input_host)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1091,10 +1091,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Задайте путь к evhttp_uri или очистите путь, если путь == NULL. Возвращает 0 в случае успеха, -1, если путь сформирован неправильно.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_uri_set_path`](../../docs/core_catalog/bindings/net.lm2#L12616):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_set_path(uri := input_uri; path := input_path)
+  net\event\libevent\evhttp_uri_set_path(input_uri input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1107,10 +1107,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Установите порт evhttp_uri или очистите порт, если порт == -1. Возвращает 0 в случае успеха, -1, если порт сформирован неправильно.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_uri_set_port`](../../docs/core_catalog/bindings/net.lm2#L12669):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_set_port(uri := input_uri; port := input_port)
+  net\event\libevent\evhttp_uri_set_port(input_uri input_port)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1123,10 +1123,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Установите запрос evhttp_uri или очистите запрос, если query== NULL. Запрос не должен включать начальный "?". Возвращает 0 в случае успеха и -1, если запрос сформирован неправильно.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_uri_set_query`](../../docs/core_catalog/bindings/net.lm2#L12629):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_set_query(uri := input_uri; query := input_query)
+  net\event\libevent\evhttp_uri_set_query(input_uri input_query)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1139,10 +1139,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Установите схему evhttp_uri или очистите схему, если схема == NULL. Возвращает 0 в случае успеха, -1, если схема сформирована неправильно.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_uri_set_scheme`](../../docs/core_catalog/bindings/net.lm2#L12642):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_set_scheme(uri := input_uri; scheme := input_scheme)
+  net\event\libevent\evhttp_uri_set_scheme(input_uri input_scheme)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1155,10 +1155,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Установите информацию о пользователе evhttp_uri или очистите информацию о пользователе, если userinfo == NULL. Возвращает 0 в случае успеха, -1, если информация о пользователе имеет неправильный формат.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_uri_set_userinfo`](../../docs/core_catalog/bindings/net.lm2#L12655):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_set_userinfo(uri := input_uri; userinfo := input_userinfo)
+  net\event\libevent\evhttp_uri_set_userinfo(input_uri input_userinfo)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1173,10 +1173,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   **Результат:** вновь выделенный незакодированный URI или NULL в случае сбоя
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_uridecode`](../../docs/core_catalog/bindings/net.lm2#L9536):**
 
   ```lm2
-  net\event\libevent\evhttp_uridecode(uri := input_uri; decode_plus := input_decode_plus; size_out := input_size_out)
+  net\event\libevent\evhttp_uridecode(input_uri input_decode_plus input_size_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1191,10 +1191,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   **Результат:** вновь выделяемая string в кодировке URI или NULL в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_uriencode`](../../docs/core_catalog/bindings/net.lm2#L9375):**
 
   ```lm2
-  net\event\libevent\evhttp_uriencode(str := input_str; size := input_size; space_to_plus := input_space_to_plus)
+  net\event\libevent\evhttp_uriencode(input_str input_size input_space_to_plus)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1217,10 +1217,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Отменяет ожидающий запрос HTTP.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_cancel_request`](../../docs/core_catalog/bindings/net.lm2#L9087):**
 
   ```lm2
-  net\event\libevent\evhttp_cancel_request(req := input_req)
+  net\event\libevent\evhttp_cancel_request(input_req)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1235,10 +1235,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   **Результат:** object evhttp_connection, который можно использовать для выполнения запросов, или NULL в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_connection_base_bufferevent_new`](../../docs/core_catalog/bindings/net.lm2#L11720):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_base_bufferevent_new(base := input_base; dnsbase := input_dnsbase; bev := input_bev; address := input_address; port := input_port)
+  net\event\libevent\evhttp_connection_base_bufferevent_new(input_base input_dnsbase input_bev input_address input_port)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1253,10 +1253,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   **Результат:** object evhttp_connection, который можно использовать для выполнения запросов, или NULL в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_connection_base_new`](../../docs/core_catalog/bindings/net.lm2#L11740):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_base_new(base := input_base; dnsbase := input_dnsbase; address := input_address; port := input_port)
+  net\event\libevent\evhttp_connection_base_new(input_base input_dnsbase input_address input_port)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1269,10 +1269,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Освобождает http-соединение
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_connection_free`](../../docs/core_catalog/bindings/net.lm2#L8997):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_free(evcon := input_evcon)
+  net\event\libevent\evhttp_connection_free(input_evcon)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1285,10 +1285,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Отключает данный object соединения
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_connection_free_on_completion`](../../docs/core_catalog/bindings/net.lm2#L9003):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_free_on_completion(evcon := input_evcon)
+  net\event\libevent\evhttp_connection_free_on_completion(input_evcon)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1303,10 +1303,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   **Результат:** NULL, если getpeername() возвращает неудачный результат или соединение не установлено, в противном случае возвращается pointer на структуру sockaddr_storage.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_connection_get_addr`](../../docs/core_catalog/bindings/net.lm2#L8968):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_get_addr(evcon := input_evcon)
+  net\event\libevent\evhttp_connection_get_addr(input_evcon)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1319,10 +1319,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Возвращает базовый event_base для этого соединения.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_connection_get_base`](../../docs/core_catalog/bindings/net.lm2#L9013):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_get_base(req := input_req)
+  net\event\libevent\evhttp_connection_get_base(input_req)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1335,10 +1335,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Верните событие буфера, которое использует evhttp_connection.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_connection_get_bufferevent`](../../docs/core_catalog/bindings/net.lm2#L8978):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_get_bufferevent(evcon := input_evcon)
+  net\event\libevent\evhttp_connection_get_bufferevent(input_evcon)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1351,10 +1351,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Получите удаленный адрес и порт, связанные с этим соединением.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_connection_get_peer`](../../docs/core_catalog/bindings/net.lm2#L12384):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_get_peer(evcon := input_evcon; address := input_address; port := input_port)
+  net\event\libevent\evhttp_connection_get_peer(input_evcon input_address input_port)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1367,10 +1367,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Верните сервер HTTP, связанный с этим подключением, или NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_connection_get_server`](../../docs/core_catalog/bindings/net.lm2#L8988):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_get_server(evcon := input_evcon)
+  net\event\libevent\evhttp_connection_get_server(input_evcon)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1383,10 +1383,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   object соединения, который можно использовать для выполнения запросов HTTP. object соединения пытается установить соединение, когда ему предоставляется object HTTP-запроса.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_connection_new`](../../docs/core_catalog/bindings/net.lm2#L9389):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_new(address := input_address; port := input_port)
+  net\event\libevent\evhttp_connection_new(input_address input_port)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1399,10 +1399,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Связывает базу событий с соединением — может вызываться только для только что созданного object соединения, который еще не использовался.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_connection_set_base`](../../docs/core_catalog/bindings/net.lm2#L12415):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_base(evcon := input_evcon; base := input_base)
+  net\event\libevent\evhttp_connection_set_base(input_evcon input_base)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1415,10 +1415,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Установите callback для закрытия соединения.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_connection_set_closecb`](../../docs/core_catalog/bindings/net.lm2#L12450):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_closecb(evcon := input_evcon; arg2 := input_arg2; arg3 := input_arg3)
+  net\event\libevent\evhttp_connection_set_closecb(input_evcon input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1431,10 +1431,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Установите подсказку семейства для запросов DNS.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_connection_set_family`](../../docs/core_catalog/bindings/net.lm2#L12323):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_family(evcon := input_evcon; family := input_family)
+  net\event\libevent\evhttp_connection_set_family(input_evcon input_family)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1449,10 +1449,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   **Результат:** 0 в случае успеха, в противном случае не ноль (например, если flag не поддерживается).
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_connection_set_flags`](../../docs/core_catalog/bindings/net.lm2#L12336):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_flags(evcon := input_evcon; flags := input_flags)
+  net\event\libevent\evhttp_connection_set_flags(input_evcon input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1465,10 +1465,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Устанавливает задержку перед повторной попыткой запросов по этому соединению. Это используется только в том случае, если evhttp_connection_set_retries используется для того, чтобы количество повторов было не меньше одной. Каждая повторная попытка после первой длится в два раза дольше, чем предыдущая.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_connection_set_initial_retry_tv`](../../docs/core_catalog/bindings/net.lm2#L12429):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_initial_retry_tv(evcon := input_evcon; tv := input_tv)
+  net\event\libevent\evhttp_connection_set_initial_retry_tv(input_evcon input_tv)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1481,10 +1481,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   устанавливает IP-адрес, с которого осуществляются http-соединения
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_connection_set_local_address`](../../docs/core_catalog/bindings/net.lm2#L12370):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_local_address(evcon := input_evcon; address := input_address)
+  net\event\libevent\evhttp_connection_set_local_address(input_evcon input_address)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1497,10 +1497,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   устанавливает локальный порт, с которого выполняются http-соединения
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_connection_set_local_port`](../../docs/core_catalog/bindings/net.lm2#L12311):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_local_port(evcon := input_evcon; port := input_port)
+  net\event\libevent\evhttp_connection_set_local_port(input_evcon input_port)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1511,10 +1511,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
 - [`net\event\evhttp_connection_set_max_body_size`](../../docs/core_catalog/bindings/net.lm2#L12289)
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_connection_set_max_body_size`](../../docs/core_catalog/bindings/net.lm2#L12289):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_max_body_size(evcon := input_evcon; new_max_body_size := input_new_max_body_size)
+  net\event\libevent\evhttp_connection_set_max_body_size(input_evcon input_new_max_body_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1527,10 +1527,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Устанавливает лимит повторов для этого соединения — -1 повторяется бесконечно.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_connection_set_retries`](../../docs/core_catalog/bindings/net.lm2#L12347):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_retries(evcon := input_evcon; retry_max := input_retry_max)
+  net\event\libevent\evhttp_connection_set_retries(input_evcon input_retry_max)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1543,10 +1543,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Устанавливает timeout в секундах для событий, связанных с этим соединением
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_connection_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L12358):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_timeout(evcon := input_evcon; timeout_in_secs := input_timeout_in_secs)
+  net\event\libevent\evhttp_connection_set_timeout(input_evcon input_timeout_in_secs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1559,10 +1559,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Устанавливает timeout для событий, связанных с этим соединением. Принимает структуру timeval.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_connection_set_timeout_tv`](../../docs/core_catalog/bindings/net.lm2#L12436):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_timeout_tv(evcon := input_evcon; tv := input_tv)
+  net\event\libevent\evhttp_connection_set_timeout_tv(input_evcon input_tv)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1577,10 +1577,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_make_request`](../../docs/core_catalog/bindings/net.lm2#L12402):**
 
   ```lm2
-  net\event\libevent\evhttp_make_request(evcon := input_evcon; req := input_req; type := input_type; uri := input_uri)
+  net\event\libevent\evhttp_make_request(input_evcon input_req input_type input_uri)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1593,10 +1593,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Освобождает object запроса и удаляет связанные события.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_request_free`](../../docs/core_catalog/bindings/net.lm2#L9093):**
 
   ```lm2
-  net\event\libevent\evhttp_request_free(req := input_req)
+  net\event\libevent\evhttp_request_free(input_req)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1609,10 +1609,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Возвращает команду запроса
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_request_get_command`](../../docs/core_catalog/bindings/net.lm2#L8124):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_command(req := input_req)
+  net\event\libevent\evhttp_request_get_command(input_req)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1625,10 +1625,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Возвращает object соединения, связанный с запросом, или NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_request_get_connection`](../../docs/core_catalog/bindings/net.lm2#L9052):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_connection(req := input_req)
+  net\event\libevent\evhttp_request_get_connection(input_req)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1641,10 +1641,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Возвращает хост, связанный с запросом. Если клиент отправляет абсолютный URI, предпочтительна часть хоста. В противном случае во входных заголовках выполняется поиск заголовка Host:. NULL возвращается, если не указан абсолютный заголовок URI или Host:.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_request_get_host`](../../docs/core_catalog/bindings/net.lm2#L9026):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_host(req := input_req)
+  net\event\libevent\evhttp_request_get_host(input_req)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1657,10 +1657,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Возвращает input buffer
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_request_get_input_buffer`](../../docs/core_catalog/bindings/net.lm2#L9036):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_input_buffer(req := input_req)
+  net\event\libevent\evhttp_request_get_input_buffer(input_req)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1673,10 +1673,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Возвращает output buffer
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_request_get_output_buffer`](../../docs/core_catalog/bindings/net.lm2#L9042):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_output_buffer(req := input_req)
+  net\event\libevent\evhttp_request_get_output_buffer(input_req)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1687,10 +1687,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
 - [`net\event\evhttp_request_get_response_code`](../../docs/core_catalog/bindings/net.lm2#L8158)
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_request_get_response_code`](../../docs/core_catalog/bindings/net.lm2#L8158):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_response_code(req := input_req)
+  net\event\libevent\evhttp_request_get_response_code(input_req)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1701,10 +1701,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
 - [`net\event\evhttp_request_get_response_code_line`](../../docs/core_catalog/bindings/net.lm2#L8133)
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_request_get_response_code_line`](../../docs/core_catalog/bindings/net.lm2#L8133):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_response_code_line(req := input_req)
+  net\event\libevent\evhttp_request_get_response_code_line(input_req)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1717,10 +1717,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Возвращает 1, если запрос принадлежит пользователю.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_request_is_owned`](../../docs/core_catalog/bindings/net.lm2#L9078):**
 
   ```lm2
-  net\event\libevent\evhttp_request_is_owned(req := input_req)
+  net\event\libevent\evhttp_request_is_owned(input_req)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1733,10 +1733,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Создает новый object запроса, который необходимо заполнить parameter запроса. callback выполняется, когда запрос завершен или произошла ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_request_new`](../../docs/core_catalog/bindings/net.lm2#L12974):**
 
   ```lm2
-  net\event\libevent\evhttp_request_new(cb := input_cb; arg := input_arg)
+  net\event\libevent\evhttp_request_new(input_cb input_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1749,10 +1749,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Становится владельцем object запроса
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_request_own`](../../docs/core_catalog/bindings/net.lm2#L9099):**
 
   ```lm2
-  net\event\libevent\evhttp_request_own(req := input_req)
+  net\event\libevent\evhttp_request_own(input_req)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1765,10 +1765,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Включить доставку фрагментов запрашивающей стороне.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_request_set_chunked_cb`](../../docs/core_catalog/bindings/net.lm2#L12563):**
 
   ```lm2
-  net\event\libevent\evhttp_request_set_chunked_cb(arg1 := input_arg1; cb := input_cb)
+  net\event\libevent\evhttp_request_set_chunked_cb(input_arg1 input_cb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1781,10 +1781,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Установите callback для ошибок
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_request_set_error_cb`](../../docs/core_catalog/bindings/net.lm2#L12490):**
 
   ```lm2
-  net\event\libevent\evhttp_request_set_error_cb(arg1 := input_arg1; arg2 := input_arg2)
+  net\event\libevent\evhttp_request_set_error_cb(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1797,10 +1797,10 @@ HTTP-сервер связывает адрес прослушивания с о
 
   Установите callback, который будет вызываться по завершении запроса function evhttp_send_*.
 
-  **Форма вызова:**
+  **Форма вызова [`evhttp_request_set_on_complete_cb`](../../docs/core_catalog/bindings/net.lm2#L12521):**
 
   ```lm2
-  net\event\libevent\evhttp_request_set_on_complete_cb(req := input_req; cb := input_cb; cb_arg := input_cb_arg)
+  net\event\libevent\evhttp_request_set_on_complete_cb(input_req input_cb input_cb_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

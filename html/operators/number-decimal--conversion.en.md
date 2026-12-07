@@ -29,52 +29,52 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\decContextGetRounding`](../../docs/core_catalog/bindings/number.lm2#L5909)
 
-  **Call shape:**
+  **Call shape [`decContextGetRounding`](../../docs/core_catalog/bindings/number.lm2#L5909):**
 
   ```lm2
-  number\decimal\decnumber\decContextGetRounding(arg1 := input_arg1)
+  number\decimal\decnumber\decContextGetRounding(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decContext.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L239)
+  Source: [decContext.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L239) · [decContext.c:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L132)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_d5e2cb9251bf7022).
 
 - [`number\decimal\decContextGetStatus`](../../docs/core_catalog/bindings/number.lm2#L5918)
 
-  **Call shape:**
+  **Call shape [`decContextGetStatus`](../../docs/core_catalog/bindings/number.lm2#L5918):**
 
   ```lm2
-  number\decimal\decnumber\decContextGetStatus(arg1 := input_arg1)
+  number\decimal\decnumber\decContextGetStatus(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decContext.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L240)
+  Source: [decContext.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L240) · [decContext.c:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L144)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_674e4e21cf941e37).
 
 - [`number\decimal\decContextSetRounding`](../../docs/core_catalog/bindings/number.lm2#L4212)
 
-  **Call shape:**
+  **Call shape [`decContextSetRounding`](../../docs/core_catalog/bindings/number.lm2#L4212):**
 
   ```lm2
-  number\decimal\decnumber\decContextSetRounding(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decContextSetRounding(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decContext.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L243)
+  Source: [decContext.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L243) · [decContext.c:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L189)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_6fe45db96b355dd1).
 
 - [`number\decimal\decContextSetStatus`](../../docs/core_catalog/bindings/number.lm2#L4249)
 
-  **Call shape:**
+  **Call shape [`decContextSetStatus`](../../docs/core_catalog/bindings/number.lm2#L4249):**
 
   ```lm2
-  number\decimal\decnumber\decContextSetStatus(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decContextSetStatus(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -85,38 +85,38 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\decContextSetStatusFromString`](../../docs/core_catalog/bindings/number.lm2#L4224)
 
-  **Call shape:**
+  **Call shape [`decContextSetStatusFromString`](../../docs/core_catalog/bindings/number.lm2#L4224):**
 
   ```lm2
-  number\decimal\decnumber\decContextSetStatusFromString(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decContextSetStatusFromString(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decContext.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L245)
+  Source: [decContext.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L245) · [decContext.c:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L219)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_a5387950c4e0e44a).
 
 - [`number\decimal\decContextSetStatusFromStringQuiet`](../../docs/core_catalog/bindings/number.lm2#L4230)
 
-  **Call shape:**
+  **Call shape [`decContextSetStatusFromStringQuiet`](../../docs/core_catalog/bindings/number.lm2#L4230):**
 
   ```lm2
-  number\decimal\decnumber\decContextSetStatusFromStringQuiet(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decContextSetStatusFromStringQuiet(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decContext.h:246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L246)
+  Source: [decContext.h:246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L246) · [decContext.c:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L270)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_d2bb62770d6c37c6).
 
 - [`number\decimal\decContextSetStatusQuiet`](../../docs/core_catalog/bindings/number.lm2#L4255)
 
-  **Call shape:**
+  **Call shape [`decContextSetStatusQuiet`](../../docs/core_catalog/bindings/number.lm2#L4255):**
 
   ```lm2
-  number\decimal\decnumber\decContextSetStatusQuiet(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decContextSetStatusQuiet(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -127,24 +127,24 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\decContextStatusToString`](../../docs/core_catalog/bindings/number.lm2#L3377)
 
-  **Call shape:**
+  **Call shape [`decContextStatusToString`](../../docs/core_catalog/bindings/number.lm2#L3377):**
 
   ```lm2
-  number\decimal\decnumber\decContextStatusToString(arg1 := input_arg1)
+  number\decimal\decnumber\decContextStatusToString(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decContext.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L248)
+  Source: [decContext.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L248) · [decContext.c:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L334)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_c71bc50fc8d7dca2).
 
 - [`number\decimal\decContextTestEndian`](../../docs/core_catalog/bindings/number.lm2#L3700)
 
-  **Call shape:**
+  **Call shape [`decContextTestEndian`](../../docs/core_catalog/bindings/number.lm2#L3700):**
 
   ```lm2
-  number\decimal\decnumber\decContextTestEndian(arg1 := input_arg1)
+  number\decimal\decnumber\decContextTestEndian(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -163,15 +163,15 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\decDoubleClassString`](../../docs/core_catalog/bindings/number.lm2#L3417)
 
-  **Call shape:**
+  **Call shape [`decDoubleClassString`](../../docs/core_catalog/bindings/number.lm2#L3417):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleClassString(arg1 := input_arg1)
+  number\decimal\decnumber\decDoubleClassString(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decDouble.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L129)
+  Source: [decDouble.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L129) · [decBasic.c:1650](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1650)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_58a8fdece990688d).
 
@@ -179,10 +179,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   Utilities and conversions, extractors, etc.)
 
-  **Call shape:**
+  **Call shape [`decDoubleFromBCD`](../../docs/core_catalog/bindings/number.lm2#L4315):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleFromBCD(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decDoubleFromBCD(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -193,10 +193,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\decDoubleFromInt32`](../../docs/core_catalog/bindings/number.lm2#L4298)
 
-  **Call shape:**
+  **Call shape [`decDoubleFromInt32`](../../docs/core_catalog/bindings/number.lm2#L4298):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleFromInt32(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decDoubleFromInt32(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -207,52 +207,52 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\decDoubleFromPacked`](../../docs/core_catalog/bindings/number.lm2#L4329)
 
-  **Call shape:**
+  **Call shape [`decDoubleFromPacked`](../../docs/core_catalog/bindings/number.lm2#L4329):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleFromPacked(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decDoubleFromPacked(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decDouble.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L61)
+  Source: [decDouble.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L61) · [decCommon.c:651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L651)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_af51c4a249ca3684).
 
 - [`number\decimal\decDoubleFromPackedChecked`](../../docs/core_catalog/bindings/number.lm2#L4336)
 
-  **Call shape:**
+  **Call shape [`decDoubleFromPackedChecked`](../../docs/core_catalog/bindings/number.lm2#L4336):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleFromPackedChecked(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decDoubleFromPackedChecked(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decDouble.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L62)
+  Source: [decDouble.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L62) · [decCommon.c:693](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L693)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_26f5079771c4c267).
 
 - [`number\decimal\decDoubleFromString`](../../docs/core_catalog/bindings/number.lm2#L4350)
 
-  **Call shape:**
+  **Call shape [`decDoubleFromString`](../../docs/core_catalog/bindings/number.lm2#L4350):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleFromString(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decDoubleFromString(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decDouble.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L63)
+  Source: [decDouble.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L63) · [decCommon.c:757](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L757)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_d435912bf867284d).
 
 - [`number\decimal\decDoubleFromUInt32`](../../docs/core_catalog/bindings/number.lm2#L4731)
 
-  **Call shape:**
+  **Call shape [`decDoubleFromUInt32`](../../docs/core_catalog/bindings/number.lm2#L4731):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleFromUInt32(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decDoubleFromUInt32(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -263,122 +263,122 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\decDoubleFromWider`](../../docs/core_catalog/bindings/number.lm2#L4705)
 
-  **Call shape:**
+  **Call shape [`decDoubleFromWider`](../../docs/core_catalog/bindings/number.lm2#L4705):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleFromWider(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decDoubleFromWider(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decDouble.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L65)
+  Source: [decDouble.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L65) · [decCommon.c:1007](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1007)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_3616e30f80687432).
 
 - [`number\decimal\decDoubleGetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L3809)
 
-  **Call shape:**
+  **Call shape [`decDoubleGetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L3809):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleGetCoefficient(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decDoubleGetCoefficient(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decDouble.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L66)
+  Source: [decDouble.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L66) · [decCommon.c:1047](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1047)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_8cc4a09f027a89d9).
 
 - [`number\decimal\decDoubleGetExponent`](../../docs/core_catalog/bindings/number.lm2#L3398)
 
-  **Call shape:**
+  **Call shape [`decDoubleGetExponent`](../../docs/core_catalog/bindings/number.lm2#L3398):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleGetExponent(arg1 := input_arg1)
+  number\decimal\decnumber\decDoubleGetExponent(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decDouble.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L67)
+  Source: [decDouble.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L67) · [decCommon.c:1070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1070)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_4e3e66e0357ed90f).
 
 - [`number\decimal\decDoubleSetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L4719)
 
-  **Call shape:**
+  **Call shape [`decDoubleSetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L4719):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleSetCoefficient(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decDoubleSetCoefficient(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decDouble.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L68)
+  Source: [decDouble.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L68) · [decCommon.c:1086](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1086)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_021b94c1761dfde4).
 
 - [`number\decimal\decDoubleSetExponent`](../../docs/core_catalog/bindings/number.lm2#L4745)
 
-  **Call shape:**
+  **Call shape [`decDoubleSetExponent`](../../docs/core_catalog/bindings/number.lm2#L4745):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleSetExponent(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decDoubleSetExponent(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decDouble.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L69)
+  Source: [decDouble.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L69) · [decCommon.c:1115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1115)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_e40b02f1737c3cf6).
 
 - [`number\decimal\decDoubleShow`](../../docs/core_catalog/bindings/number.lm2#L3723)
 
-  **Call shape:**
+  **Call shape [`decDoubleShow`](../../docs/core_catalog/bindings/number.lm2#L3723):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleShow(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decDoubleShow(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decDouble.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L70)
+  Source: [decDouble.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L70) · [decCommon.c:1151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1151)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_109c66eb999af4c4).
 
 - [`number\decimal\decDoubleToBCD`](../../docs/core_catalog/bindings/number.lm2#L3790)
 
-  **Call shape:**
+  **Call shape [`decDoubleToBCD`](../../docs/core_catalog/bindings/number.lm2#L3790):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleToBCD(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decDoubleToBCD(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decDouble.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L71)
+  Source: [decDouble.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L71) · [decCommon.c:1180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1180)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_290e0a6c1e585755).
 
 - [`number\decimal\decDoubleToEngString`](../../docs/core_catalog/bindings/number.lm2#L3821)
 
-  **Call shape:**
+  **Call shape [`decDoubleToEngString`](../../docs/core_catalog/bindings/number.lm2#L3821):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleToEngString(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decDoubleToEngString(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decDouble.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L72)
+  Source: [decDouble.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L72) · [decCommon.c:1212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1212)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_6a82adc9ec62aa01).
 
 - [`number\decimal\decDoubleToInt32`](../../docs/core_catalog/bindings/number.lm2#L3737)
 
-  **Call shape:**
+  **Call shape [`decDoubleToInt32`](../../docs/core_catalog/bindings/number.lm2#L3737):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleToInt32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decDoubleToInt32(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -389,10 +389,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\decDoubleToInt32Exact`](../../docs/core_catalog/bindings/number.lm2#L3744)
 
-  **Call shape:**
+  **Call shape [`decDoubleToInt32Exact`](../../docs/core_catalog/bindings/number.lm2#L3744):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleToInt32Exact(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decDoubleToInt32Exact(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -403,10 +403,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\decDoubleToIntegralExact`](../../docs/core_catalog/bindings/number.lm2#L4660)
 
-  **Call shape:**
+  **Call shape [`decDoubleToIntegralExact`](../../docs/core_catalog/bindings/number.lm2#L4660):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleToIntegralExact(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decDoubleToIntegralExact(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -417,10 +417,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\decDoubleToIntegralValue`](../../docs/core_catalog/bindings/number.lm2#L4589)
 
-  **Call shape:**
+  **Call shape [`decDoubleToIntegralValue`](../../docs/core_catalog/bindings/number.lm2#L4589):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleToIntegralValue(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decDoubleToIntegralValue(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -431,38 +431,38 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\decDoubleToPacked`](../../docs/core_catalog/bindings/number.lm2#L3797)
 
-  **Call shape:**
+  **Call shape [`decDoubleToPacked`](../../docs/core_catalog/bindings/number.lm2#L3797):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleToPacked(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decDoubleToPacked(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decDouble.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L75)
+  Source: [decDouble.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L75) · [decCommon.c:1443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1443)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_61af29be22baee9a).
 
 - [`number\decimal\decDoubleToString`](../../docs/core_catalog/bindings/number.lm2#L3827)
 
-  **Call shape:**
+  **Call shape [`decDoubleToString`](../../docs/core_catalog/bindings/number.lm2#L3827):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleToString(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decDoubleToString(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decDouble.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L76)
+  Source: [decDouble.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L76) · [decCommon.c:1491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1491)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_4e935c1108fb259f).
 
 - [`number\decimal\decDoubleToUInt32`](../../docs/core_catalog/bindings/number.lm2#L3757)
 
-  **Call shape:**
+  **Call shape [`decDoubleToUInt32`](../../docs/core_catalog/bindings/number.lm2#L3757):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleToUInt32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decDoubleToUInt32(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -473,10 +473,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\decDoubleToUInt32Exact`](../../docs/core_catalog/bindings/number.lm2#L3764)
 
-  **Call shape:**
+  **Call shape [`decDoubleToUInt32Exact`](../../docs/core_catalog/bindings/number.lm2#L3764):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleToUInt32Exact(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decDoubleToUInt32Exact(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -487,15 +487,15 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\decDoubleToWider`](../../docs/core_catalog/bindings/number.lm2#L3776)
 
-  **Call shape:**
+  **Call shape [`decDoubleToWider`](../../docs/core_catalog/bindings/number.lm2#L3776):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleToWider(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decDoubleToWider(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decDouble.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L79)
+  Source: [decDouble.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L79) · [decCommon.c:1703](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1703)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_91b2d0614845c9f9).
 
@@ -503,10 +503,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   decNumber conversions
 
-  **Call shape:**
+  **Call shape [`decimal64FromNumber`](../../docs/core_catalog/bindings/number.lm2#L5837):**
 
   ```lm2
-  number\decimal\decnumber\decimal64FromNumber(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decimal64FromNumber(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -519,10 +519,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   String conversions
 
-  **Call shape:**
+  **Call shape [`decimal64FromString`](../../docs/core_catalog/bindings/number.lm2#L5822):**
 
   ```lm2
-  number\decimal\decnumber\decimal64FromString(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decimal64FromString(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -533,10 +533,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\decimal64ToEngString`](../../docs/core_catalog/bindings/number.lm2#L4166)
 
-  **Call shape:**
+  **Call shape [`decimal64ToEngString`](../../docs/core_catalog/bindings/number.lm2#L4166):**
 
   ```lm2
-  number\decimal\decnumber\decimal64ToEngString(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decimal64ToEngString(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -547,24 +547,24 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\decimal64ToNumber`](../../docs/core_catalog/bindings/number.lm2#L4154)
 
-  **Call shape:**
+  **Call shape [`decimal64ToNumber`](../../docs/core_catalog/bindings/number.lm2#L4154):**
 
   ```lm2
-  number\decimal\decnumber\decimal64ToNumber(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decimal64ToNumber(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decimal64.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.h#L77)
+  Source: [decimal64.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.h#L77) · [decimal64.c:202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.c#L202)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_2a15a16da9f5038a).
 
 - [`number\decimal\decimal64ToString`](../../docs/core_catalog/bindings/number.lm2#L4172)
 
-  **Call shape:**
+  **Call shape [`decimal64ToString`](../../docs/core_catalog/bindings/number.lm2#L4172):**
 
   ```lm2
-  number\decimal\decnumber\decimal64ToString(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decimal64ToString(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -587,15 +587,15 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\decNumberClassToString`](../../docs/core_catalog/bindings/number.lm2#L3367)
 
-  **Call shape:**
+  **Call shape [`decNumberClassToString`](../../docs/core_catalog/bindings/number.lm2#L3367):**
 
   ```lm2
-  number\decimal\decnumber\decNumberClassToString(arg1 := input_arg1)
+  number\decimal\decnumber\decNumberClassToString(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decNumber.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L152)
+  Source: [decNumber.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L152) · [decNumber.c:3322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3322)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_2bd038f274daf88e).
 
@@ -603,10 +603,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   Conversions
 
-  **Call shape:**
+  **Call shape [`decNumberFromInt32`](../../docs/core_catalog/bindings/number.lm2#L4758):**
 
   ```lm2
-  number\decimal\decnumber\decNumberFromInt32(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decNumberFromInt32(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -617,24 +617,24 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\decNumberFromString`](../../docs/core_catalog/bindings/number.lm2#L4772)
 
-  **Call shape:**
+  **Call shape [`decNumberFromString`](../../docs/core_catalog/bindings/number.lm2#L4772):**
 
   ```lm2
-  number\decimal\decnumber\decNumberFromString(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decNumberFromString(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decNumber.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L101)
+  Source: [decNumber.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L101) · [decNumber.c:462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L462)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_cd925b4b9fb536c1).
 
 - [`number\decimal\decNumberFromUInt32`](../../docs/core_catalog/bindings/number.lm2#L5184)
 
-  **Call shape:**
+  **Call shape [`decNumberFromUInt32`](../../docs/core_catalog/bindings/number.lm2#L5184):**
 
   ```lm2
-  number\decimal\decnumber\decNumberFromUInt32(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decNumberFromUInt32(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -645,10 +645,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\decNumberGetBCD`](../../docs/core_catalog/bindings/number.lm2#L3887)
 
-  **Call shape:**
+  **Call shape [`decNumberGetBCD`](../../docs/core_catalog/bindings/number.lm2#L3887):**
 
   ```lm2
-  number\decimal\decnumber\decNumberGetBCD(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decNumberGetBCD(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -659,10 +659,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\decNumberSetBCD`](../../docs/core_catalog/bindings/number.lm2#L5172)
 
-  **Call shape:**
+  **Call shape [`decNumberSetBCD`](../../docs/core_catalog/bindings/number.lm2#L5172):**
 
   ```lm2
-  number\decimal\decnumber\decNumberSetBCD(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decNumberSetBCD(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -673,10 +673,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\decNumberToEngString`](../../docs/core_catalog/bindings/number.lm2#L3899)
 
-  **Call shape:**
+  **Call shape [`decNumberToEngString`](../../docs/core_catalog/bindings/number.lm2#L3899):**
 
   ```lm2
-  number\decimal\decnumber\decNumberToEngString(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decNumberToEngString(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -687,10 +687,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\decNumberToInt32`](../../docs/core_catalog/bindings/number.lm2#L3852)
 
-  **Call shape:**
+  **Call shape [`decNumberToInt32`](../../docs/core_catalog/bindings/number.lm2#L3852):**
 
   ```lm2
-  number\decimal\decnumber\decNumberToInt32(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decNumberToInt32(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -701,24 +701,24 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\decNumberToIntegralExact`](../../docs/core_catalog/bindings/number.lm2#L4921)
 
-  **Call shape:**
+  **Call shape [`decNumberToIntegralExact`](../../docs/core_catalog/bindings/number.lm2#L4921):**
 
   ```lm2
-  number\decimal\decnumber\decNumberToIntegralExact(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decNumberToIntegralExact(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decNumber.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L146)
+  Source: [decNumber.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L146) · [decNumber.c:3159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3159)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_7b2f0ce86c8ecfa2).
 
 - [`number\decimal\decNumberToIntegralValue`](../../docs/core_catalog/bindings/number.lm2#L4928)
 
-  **Call shape:**
+  **Call shape [`decNumberToIntegralValue`](../../docs/core_catalog/bindings/number.lm2#L4928):**
 
   ```lm2
-  number\decimal\decnumber\decNumberToIntegralValue(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decNumberToIntegralValue(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -729,10 +729,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\decNumberToString`](../../docs/core_catalog/bindings/number.lm2#L3905)
 
-  **Call shape:**
+  **Call shape [`decNumberToString`](../../docs/core_catalog/bindings/number.lm2#L3905):**
 
   ```lm2
-  number\decimal\decnumber\decNumberToString(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decNumberToString(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -743,10 +743,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\decNumberToUInt32`](../../docs/core_catalog/bindings/number.lm2#L3875)
 
-  **Call shape:**
+  **Call shape [`decNumberToUInt32`](../../docs/core_catalog/bindings/number.lm2#L3875):**
 
   ```lm2
-  number\decimal\decnumber\decNumberToUInt32(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decNumberToUInt32(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -759,10 +759,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   Conversions
 
-  **Call shape:**
+  **Call shape [`decPackedFromNumber`](../../docs/core_catalog/bindings/number.lm2#L5866):**
 
   ```lm2
-  number\decimal\decnumber\decPackedFromNumber(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decPackedFromNumber(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -773,10 +773,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\decPackedToNumber`](../../docs/core_catalog/bindings/number.lm2#L4188)
 
-  **Call shape:**
+  **Call shape [`decPackedToNumber`](../../docs/core_catalog/bindings/number.lm2#L4188):**
 
   ```lm2
-  number\decimal\decnumber\decPackedToNumber(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decPackedToNumber(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -789,10 +789,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   Private generic (utility) routine
 
-  **Call shape:**
+  **Call shape [`decShowNum`](../../docs/core_catalog/bindings/number.lm2#L3712):**
 
   ```lm2
-  number\decimal\decnumber\decShowNum(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decShowNum(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -803,10 +803,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\as_uint128_triple`](../../docs/core_catalog/bindings/number.lm2#L6436)
 
-  **Call shape:**
+  **Call shape [`mpd_as_uint128_triple`](../../docs/core_catalog/bindings/number.lm2#L6436):**
 
   ```lm2
-  number\decimal\mpdecimal\as_uint128_triple(a := input_a)
+  number\decimal\mpdecimal\as_uint128_triple(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -819,10 +819,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   coefficient size needed to store 'digits'
 
-  **Call shape:**
+  **Call shape [`mpd_digits_to_size`](../../docs/core_catalog/bindings/number.lm2#L6703):**
 
   ```lm2
-  number\decimal\mpdecimal\digits_to_size(digits := input_digits)
+  number\decimal\mpdecimal\digits_to_size(input_digits)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -833,10 +833,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\export_u16`](../../docs/core_catalog/bindings/number.lm2#L9620)
 
-  **Call shape:**
+  **Call shape [`mpd_export_u16`](../../docs/core_catalog/bindings/number.lm2#L9620):**
 
   ```lm2
-  number\decimal\mpdecimal\export_u16(rdata := input_rdata; rlen := input_rlen; base := input_base; src := input_src; ctx := input_ctx)
+  number\decimal\mpdecimal\export_u16(input_rdata input_rlen input_base input_src input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -847,10 +847,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\export_u32`](../../docs/core_catalog/bindings/number.lm2#L9659)
 
-  **Call shape:**
+  **Call shape [`mpd_export_u32`](../../docs/core_catalog/bindings/number.lm2#L9659):**
 
   ```lm2
-  number\decimal\mpdecimal\export_u32(rdata := input_rdata; rlen := input_rlen; base := input_base; src := input_src; ctx := input_ctx)
+  number\decimal\mpdecimal\export_u32(input_rdata input_rlen input_base input_src input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -863,10 +863,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   Signaling wrappers for the quiet functions in mpdecimal.c.
 
-  **Call shape:**
+  **Call shape [`mpd_format`](../../docs/core_catalog/bindings/number.lm2#L6814):**
 
   ```lm2
-  number\decimal\mpdecimal\format(dec := input_dec; fmt := input_fmt; ctx := input_ctx)
+  number\decimal\mpdecimal\format(input_dec input_fmt input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -879,10 +879,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   output to a file
 
-  **Call shape:**
+  **Call shape [`mpd_fprint`](../../docs/core_catalog/bindings/number.lm2#L7092):**
 
   ```lm2
-  number\decimal\mpdecimal\fprint(file := input_file; dec := input_dec)
+  number\decimal\mpdecimal\fprint(input_file input_dec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -893,10 +893,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\from_uint128_triple`](../../docs/core_catalog/bindings/number.lm2#L9084)
 
-  **Call shape:**
+  **Call shape [`mpd_from_uint128_triple`](../../docs/core_catalog/bindings/number.lm2#L9084):**
 
   ```lm2
-  number\decimal\mpdecimal\from_uint128_triple(result := input_result; triple := input_triple; status := input_status)
+  number\decimal\mpdecimal\from_uint128_triple(input_result input_triple input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -907,10 +907,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\get_i32`](../../docs/core_catalog/bindings/number.lm2#L6921)
 
-  **Call shape:**
+  **Call shape [`mpd_get_i32`](../../docs/core_catalog/bindings/number.lm2#L6921):**
 
   ```lm2
-  number\decimal\mpdecimal\get_i32(a := input_a; ctx := input_ctx)
+  number\decimal\mpdecimal\get_i32(input_a input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -921,10 +921,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\get_i64`](../../docs/core_catalog/bindings/number.lm2#L6932)
 
-  **Call shape:**
+  **Call shape [`mpd_get_i64`](../../docs/core_catalog/bindings/number.lm2#L6932):**
 
   ```lm2
-  number\decimal\mpdecimal\get_i64(a := input_a; ctx := input_ctx)
+  number\decimal\mpdecimal\get_i64(input_a input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -937,10 +937,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   convert mpd to signed integer
 
-  **Call shape:**
+  **Call shape [`mpd_get_ssize`](../../docs/core_catalog/bindings/number.lm2#L6944):**
 
   ```lm2
-  number\decimal\mpdecimal\get_ssize(a := input_a; ctx := input_ctx)
+  number\decimal\mpdecimal\get_ssize(input_a input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -951,10 +951,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\get_u32`](../../docs/core_catalog/bindings/number.lm2#L6972)
 
-  **Call shape:**
+  **Call shape [`mpd_get_u32`](../../docs/core_catalog/bindings/number.lm2#L6972):**
 
   ```lm2
-  number\decimal\mpdecimal\get_u32(a := input_a; ctx := input_ctx)
+  number\decimal\mpdecimal\get_u32(input_a input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -965,10 +965,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\get_u64`](../../docs/core_catalog/bindings/number.lm2#L6983)
 
-  **Call shape:**
+  **Call shape [`mpd_get_u64`](../../docs/core_catalog/bindings/number.lm2#L6983):**
 
   ```lm2
-  number\decimal\mpdecimal\get_u64(a := input_a; ctx := input_ctx)
+  number\decimal\mpdecimal\get_u64(input_a input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -979,10 +979,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\get_uint`](../../docs/core_catalog/bindings/number.lm2#L6961)
 
-  **Call shape:**
+  **Call shape [`mpd_get_uint`](../../docs/core_catalog/bindings/number.lm2#L6961):**
 
   ```lm2
-  number\decimal\mpdecimal\get_uint(a := input_a; ctx := input_ctx)
+  number\decimal\mpdecimal\get_uint(input_a input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -993,10 +993,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\getclamp`](../../docs/core_catalog/bindings/number.lm2#L6416)
 
-  **Call shape:**
+  **Call shape [`mpd_getclamp`](../../docs/core_catalog/bindings/number.lm2#L6416):**
 
   ```lm2
-  number\decimal\mpdecimal\getclamp(ctx := input_ctx)
+  number\decimal\mpdecimal\getclamp(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1007,10 +1007,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\getcr`](../../docs/core_catalog/bindings/number.lm2#L6421)
 
-  **Call shape:**
+  **Call shape [`mpd_getcr`](../../docs/core_catalog/bindings/number.lm2#L6421):**
 
   ```lm2
-  number\decimal\mpdecimal\getcr(ctx := input_ctx)
+  number\decimal\mpdecimal\getcr(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1021,10 +1021,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\getemax`](../../docs/core_catalog/bindings/number.lm2#L6383)
 
-  **Call shape:**
+  **Call shape [`mpd_getemax`](../../docs/core_catalog/bindings/number.lm2#L6383):**
 
   ```lm2
-  number\decimal\mpdecimal\getemax(ctx := input_ctx)
+  number\decimal\mpdecimal\getemax(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1035,10 +1035,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\getemin`](../../docs/core_catalog/bindings/number.lm2#L6388)
 
-  **Call shape:**
+  **Call shape [`mpd_getemin`](../../docs/core_catalog/bindings/number.lm2#L6388):**
 
   ```lm2
-  number\decimal\mpdecimal\getemin(ctx := input_ctx)
+  number\decimal\mpdecimal\getemin(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1049,10 +1049,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\getprec`](../../docs/core_catalog/bindings/number.lm2#L6393)
 
-  **Call shape:**
+  **Call shape [`mpd_getprec`](../../docs/core_catalog/bindings/number.lm2#L6393):**
 
   ```lm2
-  number\decimal\mpdecimal\getprec(ctx := input_ctx)
+  number\decimal\mpdecimal\getprec(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1063,10 +1063,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\getround`](../../docs/core_catalog/bindings/number.lm2#L6426)
 
-  **Call shape:**
+  **Call shape [`mpd_getround`](../../docs/core_catalog/bindings/number.lm2#L6426):**
 
   ```lm2
-  number\decimal\mpdecimal\getround(ctx := input_ctx)
+  number\decimal\mpdecimal\getround(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1077,10 +1077,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\getstatus`](../../docs/core_catalog/bindings/number.lm2#L6402)
 
-  **Call shape:**
+  **Call shape [`mpd_getstatus`](../../docs/core_catalog/bindings/number.lm2#L6402):**
 
   ```lm2
-  number\decimal\mpdecimal\getstatus(ctx := input_ctx)
+  number\decimal\mpdecimal\getstatus(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1091,10 +1091,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\gettraps`](../../docs/core_catalog/bindings/number.lm2#L6407)
 
-  **Call shape:**
+  **Call shape [`mpd_gettraps`](../../docs/core_catalog/bindings/number.lm2#L6407):**
 
   ```lm2
-  number\decimal\mpdecimal\gettraps(ctx := input_ctx)
+  number\decimal\mpdecimal\gettraps(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1105,10 +1105,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\import_u16`](../../docs/core_catalog/bindings/number.lm2#L9126)
 
-  **Call shape:**
+  **Call shape [`mpd_import_u16`](../../docs/core_catalog/bindings/number.lm2#L9126):**
 
   ```lm2
-  number\decimal\mpdecimal\import_u16(result := input_result; srcdata := input_srcdata; srclen := input_srclen; srcsign := input_srcsign; base := input_base; ctx := input_ctx)
+  number\decimal\mpdecimal\import_u16(input_result input_srcdata input_srclen input_srcsign input_base input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1119,10 +1119,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\import_u32`](../../docs/core_catalog/bindings/number.lm2#L9145)
 
-  **Call shape:**
+  **Call shape [`mpd_import_u32`](../../docs/core_catalog/bindings/number.lm2#L9145):**
 
   ```lm2
-  number\decimal\mpdecimal\import_u32(result := input_result; srcdata := input_srcdata; srclen := input_srclen; srcsign := input_srcsign; base := input_base; ctx := input_ctx)
+  number\decimal\mpdecimal\import_u32(input_result input_srcdata input_srclen input_srcsign input_base input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1135,10 +1135,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   print conditions to buffer, in list form
 
-  **Call shape:**
+  **Call shape [`mpd_lsnprint_flags`](../../docs/core_catalog/bindings/number.lm2#L9586):**
 
   ```lm2
-  number\decimal\mpdecimal\lsnprint_flags(dest := input_dest; nmemb := input_nmemb; flags := input_flags; flag_string := input_flag_string)
+  number\decimal\mpdecimal\lsnprint_flags(input_dest input_nmemb input_flags input_flag_string)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1151,10 +1151,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   print signals to buffer, in list form
 
-  **Call shape:**
+  **Call shape [`mpd_lsnprint_signals`](../../docs/core_catalog/bindings/number.lm2#L9602):**
 
   ```lm2
-  number\decimal\mpdecimal\lsnprint_signals(dest := input_dest; nmemb := input_nmemb; flags := input_flags; signal_string := input_signal_string)
+  number\decimal\mpdecimal\lsnprint_signals(input_dest input_nmemb input_flags input_signal_string)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1165,10 +1165,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\parse_fmt_str`](../../docs/core_catalog/bindings/number.lm2#L7218)
 
-  **Call shape:**
+  **Call shape [`mpd_parse_fmt_str`](../../docs/core_catalog/bindings/number.lm2#L7218):**
 
   ```lm2
-  number\decimal\mpdecimal\parse_fmt_str(spec := input_spec; fmt := input_fmt; caps := input_caps)
+  number\decimal\mpdecimal\parse_fmt_str(input_spec input_fmt input_caps)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1179,10 +1179,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\print`](../../docs/core_catalog/bindings/number.lm2#L6658)
 
-  **Call shape:**
+  **Call shape [`mpd_print`](../../docs/core_catalog/bindings/number.lm2#L6658):**
 
   ```lm2
-  number\decimal\mpdecimal\print(dec := input_dec)
+  number\decimal\mpdecimal\print(input_dec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1198,10 +1198,10 @@ Choose source and destination representations: text, an integer, an encoded deci
   **Result:** In case of success, the exact length of rdata, SIZE_MAX
   otherwise.
 
-  **Call shape:**
+  **Call shape [`mpd_qexport_u16`](../../docs/core_catalog/bindings/number.lm2#L9641):**
 
   ```lm2
-  number\decimal\mpdecimal\qexport_u16(rdata := input_rdata; rlen := input_rlen; base := input_base; src := input_src; status := input_status)
+  number\decimal\mpdecimal\qexport_u16(input_rdata input_rlen input_base input_src input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1217,10 +1217,10 @@ Choose source and destination representations: text, an integer, an encoded deci
   **Result:** In case of success, the exact length of rdata, SIZE_MAX
   otherwise.
 
-  **Call shape:**
+  **Call shape [`mpd_qexport_u32`](../../docs/core_catalog/bindings/number.lm2#L9680):**
 
   ```lm2
-  number\decimal\mpdecimal\qexport_u32(rdata := input_rdata; rlen := input_rlen; base := input_base; src := input_src; status := input_status)
+  number\decimal\mpdecimal\qexport_u32(input_rdata input_rlen input_base input_src input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1231,10 +1231,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\qformat`](../../docs/core_catalog/bindings/number.lm2#L6845)
 
-  **Call shape:**
+  **Call shape [`mpd_qformat`](../../docs/core_catalog/bindings/number.lm2#L6845):**
 
   ```lm2
-  number\decimal\mpdecimal\qformat(dec := input_dec; fmt := input_fmt; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qformat(input_dec input_fmt input_ctx input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1247,10 +1247,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   Return the string representation of an mpd_t, formatted according to 'spec'. The format specification is assumed to be valid. Memory errors are indicated as usual. This function is quiet.
 
-  **Call shape:**
+  **Call shape [`mpd_qformat_spec`](../../docs/core_catalog/bindings/number.lm2#L6785):**
 
   ```lm2
-  number\decimal\mpdecimal\qformat_spec(dec := input_dec; spec := input_spec; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qformat_spec(input_dec input_spec input_ctx input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1263,10 +1263,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   quietly get an int32_t from a decimal
 
-  **Call shape:**
+  **Call shape [`mpd_qget_i32`](../../docs/core_catalog/bindings/number.lm2#L6996):**
 
   ```lm2
-  number\decimal\mpdecimal\qget_i32(dec := input_dec; status := input_status)
+  number\decimal\mpdecimal\qget_i32(input_dec input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1279,10 +1279,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   quietly get an int64_t from a decimal
 
-  **Call shape:**
+  **Call shape [`mpd_qget_i64`](../../docs/core_catalog/bindings/number.lm2#L7008):**
 
   ```lm2
-  number\decimal\mpdecimal\qget_i64(dec := input_dec; status := input_status)
+  number\decimal\mpdecimal\qget_i64(input_dec input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1295,10 +1295,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   quietly get a C integer type from an mpd_t
 
-  **Call shape:**
+  **Call shape [`mpd_qget_ssize`](../../docs/core_catalog/bindings/number.lm2#L7020):**
 
   ```lm2
-  number\decimal\mpdecimal\qget_ssize(dec := input_dec; status := input_status)
+  number\decimal\mpdecimal\qget_ssize(input_dec input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1311,10 +1311,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   quietly get a uint32_t from a decimal
 
-  **Call shape:**
+  **Call shape [`mpd_qget_u32`](../../docs/core_catalog/bindings/number.lm2#L7051):**
 
   ```lm2
-  number\decimal\mpdecimal\qget_u32(dec := input_dec; status := input_status)
+  number\decimal\mpdecimal\qget_u32(input_dec input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1327,10 +1327,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   quietly get a uint64_t from a decimal
 
-  **Call shape:**
+  **Call shape [`mpd_qget_u64`](../../docs/core_catalog/bindings/number.lm2#L7063):**
 
   ```lm2
-  number\decimal\mpdecimal\qget_u64(dec := input_dec; status := input_status)
+  number\decimal\mpdecimal\qget_u64(input_dec input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1343,10 +1343,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   Sets Invalid_operation for: - specials - negative numbers (except negative zero) - non-integers - overflow
 
-  **Call shape:**
+  **Call shape [`mpd_qget_uint`](../../docs/core_catalog/bindings/number.lm2#L7039):**
 
   ```lm2
-  number\decimal\mpdecimal\qget_uint(dec := input_dec; status := input_status)
+  number\decimal\mpdecimal\qget_uint(input_dec input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1359,10 +1359,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   Converts a multiprecision integer with base <= UINT16_MAX+1 to an mpd_t. The least significant word of the source is srcdata[0].
 
-  **Call shape:**
+  **Call shape [`mpd_qimport_u16`](../../docs/core_catalog/bindings/number.lm2#L9107):**
 
   ```lm2
-  number\decimal\mpdecimal\qimport_u16(result := input_result; srcdata := input_srcdata; srclen := input_srclen; srcsign := input_srcsign; srcbase := input_srcbase; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qimport_u16(input_result input_srcdata input_srclen input_srcsign input_srcbase input_ctx input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1375,10 +1375,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   Converts a multiprecision integer with base <= UINT32_MAX to an mpd_t. The least significant word of the source is srcdata[0].
 
-  **Call shape:**
+  **Call shape [`mpd_qimport_u32`](../../docs/core_catalog/bindings/number.lm2#L9168):**
 
   ```lm2
-  number\decimal\mpdecimal\qimport_u32(result := input_result; srcdata := input_srcdata; srclen := input_srclen; srcsign := input_srcsign; srcbase := input_srcbase; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qimport_u32(input_result input_srcdata input_srclen input_srcsign input_srcbase input_ctx input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1389,10 +1389,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\qround_to_int`](../../docs/core_catalog/bindings/number.lm2#L8361)
 
-  **Call shape:**
+  **Call shape [`mpd_qround_to_int`](../../docs/core_catalog/bindings/number.lm2#L8361):**
 
   ```lm2
-  number\decimal\mpdecimal\qround_to_int(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qround_to_int(input_result input_a input_ctx input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1403,10 +1403,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\qround_to_intx`](../../docs/core_catalog/bindings/number.lm2#L8369)
 
-  **Call shape:**
+  **Call shape [`mpd_qround_to_intx`](../../docs/core_catalog/bindings/number.lm2#L8369):**
 
   ```lm2
-  number\decimal\mpdecimal\qround_to_intx(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qround_to_intx(input_result input_a input_ctx input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1419,10 +1419,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   quietly set a decimal from an int32_t
 
-  **Call shape:**
+  **Call shape [`mpd_qset_i32`](../../docs/core_catalog/bindings/number.lm2#L7234):**
 
   ```lm2
-  number\decimal\mpdecimal\qset_i32(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qset_i32(input_result input_a input_ctx input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1435,10 +1435,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   quietly set a decimal from an int64_t
 
-  **Call shape:**
+  **Call shape [`mpd_qset_i64`](../../docs/core_catalog/bindings/number.lm2#L7279):**
 
   ```lm2
-  number\decimal\mpdecimal\qset_i64(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qset_i64(input_result input_a input_ctx input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1451,10 +1451,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   quietly set a decimal from an int64_t, use a maxcontext for conversion
 
-  **Call shape:**
+  **Call shape [`mpd_qset_i64_exact`](../../docs/core_catalog/bindings/number.lm2#L7322):**
 
   ```lm2
-  number\decimal\mpdecimal\qset_i64_exact(result := input_result; a := input_a; status := input_status)
+  number\decimal\mpdecimal\qset_i64_exact(input_result input_a input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1467,10 +1467,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   quietly assign a C integer type to an mpd_t
 
-  **Call shape:**
+  **Call shape [`mpd_qset_ssize`](../../docs/core_catalog/bindings/number.lm2#L9198):**
 
   ```lm2
-  number\decimal\mpdecimal\qset_ssize(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qset_ssize(input_result input_a input_ctx input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1483,10 +1483,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   assignment from a string
 
-  **Call shape:**
+  **Call shape [`mpd_qset_string`](../../docs/core_catalog/bindings/number.lm2#L7338):**
 
   ```lm2
-  number\decimal\mpdecimal\qset_string(dec := input_dec; s := input_s; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qset_string(input_dec input_s input_ctx input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1499,10 +1499,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   convert a character string to a decimal, use a maxcontext for conversion
 
-  **Call shape:**
+  **Call shape [`mpd_qset_string_exact`](../../docs/core_catalog/bindings/number.lm2#L7365):**
 
   ```lm2
-  number\decimal\mpdecimal\qset_string_exact(dec := input_dec; s := input_s; status := input_status)
+  number\decimal\mpdecimal\qset_string_exact(input_dec input_s input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1515,10 +1515,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   quietly set a decimal from a uint32_t
 
-  **Call shape:**
+  **Call shape [`mpd_qset_u32`](../../docs/core_catalog/bindings/number.lm2#L9349):**
 
   ```lm2
-  number\decimal\mpdecimal\qset_u32(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qset_u32(input_result input_a input_ctx input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1531,10 +1531,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   quietly set a decimal from a uint64_t
 
-  **Call shape:**
+  **Call shape [`mpd_qset_u64`](../../docs/core_catalog/bindings/number.lm2#L9408):**
 
   ```lm2
-  number\decimal\mpdecimal\qset_u64(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qset_u64(input_result input_a input_ctx input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1547,10 +1547,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   quietly set a decimal from a uint64_t, use a maxcontext for conversion
 
-  **Call shape:**
+  **Call shape [`mpd_qset_u64_exact`](../../docs/core_catalog/bindings/number.lm2#L9451):**
 
   ```lm2
-  number\decimal\mpdecimal\qset_u64_exact(result := input_result; a := input_a; status := input_status)
+  number\decimal\mpdecimal\qset_u64_exact(input_result input_a input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1563,10 +1563,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   quietly set a decimal from an mpd_uint_t
 
-  **Call shape:**
+  **Call shape [`mpd_qset_uint`](../../docs/core_catalog/bindings/number.lm2#L9302):**
 
   ```lm2
-  number\decimal\mpdecimal\qset_uint(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qset_uint(input_result input_a input_ctx input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1577,10 +1577,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\qsetclamp`](../../docs/core_catalog/bindings/number.lm2#L7187)
 
-  **Call shape:**
+  **Call shape [`mpd_qsetclamp`](../../docs/core_catalog/bindings/number.lm2#L7187):**
 
   ```lm2
-  number\decimal\mpdecimal\qsetclamp(ctx := input_ctx; c := input_c)
+  number\decimal\mpdecimal\qsetclamp(input_ctx input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1591,10 +1591,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\qsetcr`](../../docs/core_catalog/bindings/number.lm2#L7193)
 
-  **Call shape:**
+  **Call shape [`mpd_qsetcr`](../../docs/core_catalog/bindings/number.lm2#L7193):**
 
   ```lm2
-  number\decimal\mpdecimal\qsetcr(ctx := input_ctx; c := input_c)
+  number\decimal\mpdecimal\qsetcr(input_ctx input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1605,10 +1605,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\qsetemax`](../../docs/core_catalog/bindings/number.lm2#L7104)
 
-  **Call shape:**
+  **Call shape [`mpd_qsetemax`](../../docs/core_catalog/bindings/number.lm2#L7104):**
 
   ```lm2
-  number\decimal\mpdecimal\qsetemax(ctx := input_ctx; emax := input_emax)
+  number\decimal\mpdecimal\qsetemax(input_ctx input_emax)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1619,10 +1619,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\qsetemin`](../../docs/core_catalog/bindings/number.lm2#L7115)
 
-  **Call shape:**
+  **Call shape [`mpd_qsetemin`](../../docs/core_catalog/bindings/number.lm2#L7115):**
 
   ```lm2
-  number\decimal\mpdecimal\qsetemin(ctx := input_ctx; emin := input_emin)
+  number\decimal\mpdecimal\qsetemin(input_ctx input_emin)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1633,10 +1633,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\qsetprec`](../../docs/core_catalog/bindings/number.lm2#L7126)
 
-  **Call shape:**
+  **Call shape [`mpd_qsetprec`](../../docs/core_catalog/bindings/number.lm2#L7126):**
 
   ```lm2
-  number\decimal\mpdecimal\qsetprec(ctx := input_ctx; prec := input_prec)
+  number\decimal\mpdecimal\qsetprec(input_ctx input_prec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1647,10 +1647,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\qsetround`](../../docs/core_catalog/bindings/number.lm2#L7204)
 
-  **Call shape:**
+  **Call shape [`mpd_qsetround`](../../docs/core_catalog/bindings/number.lm2#L7204):**
 
   ```lm2
-  number\decimal\mpdecimal\qsetround(ctx := input_ctx; newround := input_newround)
+  number\decimal\mpdecimal\qsetround(input_ctx input_newround)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1661,10 +1661,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\qsetstatus`](../../docs/core_catalog/bindings/number.lm2#L7148)
 
-  **Call shape:**
+  **Call shape [`mpd_qsetstatus`](../../docs/core_catalog/bindings/number.lm2#L7148):**
 
   ```lm2
-  number\decimal\mpdecimal\qsetstatus(ctx := input_ctx; flags := input_flags)
+  number\decimal\mpdecimal\qsetstatus(input_ctx input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1675,10 +1675,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\qsettraps`](../../docs/core_catalog/bindings/number.lm2#L7154)
 
-  **Call shape:**
+  **Call shape [`mpd_qsettraps`](../../docs/core_catalog/bindings/number.lm2#L7154):**
 
   ```lm2
-  number\decimal\mpdecimal\qsettraps(ctx := input_ctx; flags := input_flags)
+  number\decimal\mpdecimal\qsettraps(input_ctx input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1691,10 +1691,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   quietly set a static decimal from an int32_t
 
-  **Call shape:**
+  **Call shape [`mpd_qsset_i32`](../../docs/core_catalog/bindings/number.lm2#L7243):**
 
   ```lm2
-  number\decimal\mpdecimal\qsset_i32(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qsset_i32(input_result input_a input_ctx input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1707,10 +1707,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   quietly set a static decimal from an int64_t
 
-  **Call shape:**
+  **Call shape [`mpd_qsset_i64`](../../docs/core_catalog/bindings/number.lm2#L7288):**
 
   ```lm2
-  number\decimal\mpdecimal\qsset_i64(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qsset_i64(input_result input_a input_ctx input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1723,10 +1723,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   quietly assign a C integer type to an mpd_t with a static coefficient
 
-  **Call shape:**
+  **Call shape [`mpd_qsset_ssize`](../../docs/core_catalog/bindings/number.lm2#L9207):**
 
   ```lm2
-  number\decimal\mpdecimal\qsset_ssize(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qsset_ssize(input_result input_a input_ctx input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1739,10 +1739,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   quietly set a static decimal from a uint32_t
 
-  **Call shape:**
+  **Call shape [`mpd_qsset_u32`](../../docs/core_catalog/bindings/number.lm2#L9358):**
 
   ```lm2
-  number\decimal\mpdecimal\qsset_u32(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qsset_u32(input_result input_a input_ctx input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1755,10 +1755,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   quietly set a static decimal from a uint64_t
 
-  **Call shape:**
+  **Call shape [`mpd_qsset_u64`](../../docs/core_catalog/bindings/number.lm2#L9417):**
 
   ```lm2
-  number\decimal\mpdecimal\qsset_u64(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qsset_u64(input_result input_a input_ctx input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1771,10 +1771,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   quietly set a static decimal from an mpd_uint_t
 
-  **Call shape:**
+  **Call shape [`mpd_qsset_uint`](../../docs/core_catalog/bindings/number.lm2#L9311):**
 
   ```lm2
-  number\decimal\mpdecimal\qsset_uint(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qsset_uint(input_result input_a input_ctx input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1785,10 +1785,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\round_to_int`](../../docs/core_catalog/bindings/number.lm2#L9018)
 
-  **Call shape:**
+  **Call shape [`mpd_round_to_int`](../../docs/core_catalog/bindings/number.lm2#L9018):**
 
   ```lm2
-  number\decimal\mpdecimal\round_to_int(result := input_result; a := input_a; ctx := input_ctx)
+  number\decimal\mpdecimal\round_to_int(input_result input_a input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1799,10 +1799,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\round_to_intx`](../../docs/core_catalog/bindings/number.lm2#L9025)
 
-  **Call shape:**
+  **Call shape [`mpd_round_to_intx`](../../docs/core_catalog/bindings/number.lm2#L9025):**
 
   ```lm2
-  number\decimal\mpdecimal\round_to_intx(result := input_result; a := input_a; ctx := input_ctx)
+  number\decimal\mpdecimal\round_to_intx(input_result input_a input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1815,10 +1815,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   Set data to const
 
-  **Call shape:**
+  **Call shape [`mpd_set_const_data`](../../docs/core_catalog/bindings/number.lm2#L9808):**
 
   ```lm2
-  number\decimal\mpdecimal\set_const_data(result := input_result)
+  number\decimal\mpdecimal\set_const_data(input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1831,10 +1831,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   Set to dynamic
 
-  **Call shape:**
+  **Call shape [`mpd_set_dynamic`](../../docs/core_catalog/bindings/number.lm2#L9814):**
 
   ```lm2
-  number\decimal\mpdecimal\set_dynamic(result := input_result)
+  number\decimal\mpdecimal\set_dynamic(input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1847,10 +1847,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   Set data to dynamic
 
-  **Call shape:**
+  **Call shape [`mpd_set_dynamic_data`](../../docs/core_catalog/bindings/number.lm2#L9820):**
 
   ```lm2
-  number\decimal\mpdecimal\set_dynamic_data(result := input_result)
+  number\decimal\mpdecimal\set_dynamic_data(input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1863,10 +1863,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   Set flags, preserving memory attributes.
 
-  **Call shape:**
+  **Call shape [`mpd_set_flags`](../../docs/core_catalog/bindings/number.lm2#L9463):**
 
   ```lm2
-  number\decimal\mpdecimal\set_flags(result := input_result; flags := input_flags)
+  number\decimal\mpdecimal\set_flags(input_result input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1877,10 +1877,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\set_i32`](../../docs/core_catalog/bindings/number.lm2#L7256)
 
-  **Call shape:**
+  **Call shape [`mpd_set_i32`](../../docs/core_catalog/bindings/number.lm2#L7256):**
 
   ```lm2
-  number\decimal\mpdecimal\set_i32(result := input_result; a := input_a; ctx := input_ctx)
+  number\decimal\mpdecimal\set_i32(input_result input_a input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1891,10 +1891,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\set_i64`](../../docs/core_catalog/bindings/number.lm2#L7301)
 
-  **Call shape:**
+  **Call shape [`mpd_set_i64`](../../docs/core_catalog/bindings/number.lm2#L7301):**
 
   ```lm2
-  number\decimal\mpdecimal\set_i64(result := input_result; a := input_a; ctx := input_ctx)
+  number\decimal\mpdecimal\set_i64(input_result input_a input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1907,10 +1907,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   Set infinity
 
-  **Call shape:**
+  **Call shape [`mpd_set_infinity`](../../docs/core_catalog/bindings/number.lm2#L9826):**
 
   ```lm2
-  number\decimal\mpdecimal\set_infinity(result := input_result)
+  number\decimal\mpdecimal\set_infinity(input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1923,10 +1923,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   Set to negative
 
-  **Call shape:**
+  **Call shape [`mpd_set_negative`](../../docs/core_catalog/bindings/number.lm2#L9832):**
 
   ```lm2
-  number\decimal\mpdecimal\set_negative(result := input_result)
+  number\decimal\mpdecimal\set_negative(input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1939,10 +1939,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   Set to positive
 
-  **Call shape:**
+  **Call shape [`mpd_set_positive`](../../docs/core_catalog/bindings/number.lm2#L9838):**
 
   ```lm2
-  number\decimal\mpdecimal\set_positive(result := input_result)
+  number\decimal\mpdecimal\set_positive(input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1955,10 +1955,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   Set qNaN
 
-  **Call shape:**
+  **Call shape [`mpd_set_qnan`](../../docs/core_catalog/bindings/number.lm2#L9844):**
 
   ```lm2
-  number\decimal\mpdecimal\set_qnan(result := input_result)
+  number\decimal\mpdecimal\set_qnan(input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1971,10 +1971,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   Set data to shared
 
-  **Call shape:**
+  **Call shape [`mpd_set_shared_data`](../../docs/core_catalog/bindings/number.lm2#L9850):**
 
   ```lm2
-  number\decimal\mpdecimal\set_shared_data(result := input_result)
+  number\decimal\mpdecimal\set_shared_data(input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1987,10 +1987,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   Set sign
 
-  **Call shape:**
+  **Call shape [`mpd_set_sign`](../../docs/core_catalog/bindings/number.lm2#L9474):**
 
   ```lm2
-  number\decimal\mpdecimal\set_sign(result := input_result; sign := input_sign)
+  number\decimal\mpdecimal\set_sign(input_result input_sign)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2003,10 +2003,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   Set sNaN
 
-  **Call shape:**
+  **Call shape [`mpd_set_snan`](../../docs/core_catalog/bindings/number.lm2#L9856):**
 
   ```lm2
-  number\decimal\mpdecimal\set_snan(result := input_result)
+  number\decimal\mpdecimal\set_snan(input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2019,10 +2019,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   set mpd from signed integer
 
-  **Call shape:**
+  **Call shape [`mpd_set_ssize`](../../docs/core_catalog/bindings/number.lm2#L9221):**
 
   ```lm2
-  number\decimal\mpdecimal\set_ssize(result := input_result; a := input_a; ctx := input_ctx)
+  number\decimal\mpdecimal\set_ssize(input_result input_a input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2035,10 +2035,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   Set to static
 
-  **Call shape:**
+  **Call shape [`mpd_set_static`](../../docs/core_catalog/bindings/number.lm2#L9862):**
 
   ```lm2
-  number\decimal\mpdecimal\set_static(result := input_result)
+  number\decimal\mpdecimal\set_static(input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2051,10 +2051,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   Set data to static
 
-  **Call shape:**
+  **Call shape [`mpd_set_static_data`](../../docs/core_catalog/bindings/number.lm2#L9868):**
 
   ```lm2
-  number\decimal\mpdecimal\set_static_data(result := input_result)
+  number\decimal\mpdecimal\set_static_data(input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2065,10 +2065,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\set_string`](../../docs/core_catalog/bindings/number.lm2#L7351)
 
-  **Call shape:**
+  **Call shape [`mpd_set_string`](../../docs/core_catalog/bindings/number.lm2#L7351):**
 
   ```lm2
-  number\decimal\mpdecimal\set_string(result := input_result; s := input_s; ctx := input_ctx)
+  number\decimal\mpdecimal\set_string(input_result input_s input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2079,10 +2079,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\set_u32`](../../docs/core_catalog/bindings/number.lm2#L9371)
 
-  **Call shape:**
+  **Call shape [`mpd_set_u32`](../../docs/core_catalog/bindings/number.lm2#L9371):**
 
   ```lm2
-  number\decimal\mpdecimal\set_u32(result := input_result; a := input_a; ctx := input_ctx)
+  number\decimal\mpdecimal\set_u32(input_result input_a input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2093,10 +2093,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\set_u64`](../../docs/core_catalog/bindings/number.lm2#L9430)
 
-  **Call shape:**
+  **Call shape [`mpd_set_u64`](../../docs/core_catalog/bindings/number.lm2#L9430):**
 
   ```lm2
-  number\decimal\mpdecimal\set_u64(result := input_result; a := input_a; ctx := input_ctx)
+  number\decimal\mpdecimal\set_u64(input_result input_a input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2109,10 +2109,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   set mpd from unsigned integer
 
-  **Call shape:**
+  **Call shape [`mpd_set_uint`](../../docs/core_catalog/bindings/number.lm2#L9325):**
 
   ```lm2
-  number\decimal\mpdecimal\set_uint(result := input_result; a := input_a; ctx := input_ctx)
+  number\decimal\mpdecimal\set_uint(input_result input_a input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2125,10 +2125,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   set number of decimal digits in the coefficient
 
-  **Call shape:**
+  **Call shape [`mpd_setdigits`](../../docs/core_catalog/bindings/number.lm2#L9874):**
 
   ```lm2
-  number\decimal\mpdecimal\setdigits(result := input_result)
+  number\decimal\mpdecimal\setdigits(input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2141,10 +2141,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   set to NaN with error flags
 
-  **Call shape:**
+  **Call shape [`mpd_seterror`](../../docs/core_catalog/bindings/number.lm2#L9392):**
 
   ```lm2
-  number\decimal\mpdecimal\seterror(result := input_result; flags := input_flags; status := input_status)
+  number\decimal\mpdecimal\seterror(input_result input_flags input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2157,10 +2157,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   Set guaranteed minimum number of coefficient words. The function may be used once at program start. Setting MPD_MINALLOC to out-of-bounds values is a catastrophic error, so in that case the function exits rather than relying on the user to check a return value.
 
-  **Call shape:**
+  **Call shape [`mpd_setminalloc`](../../docs/core_catalog/bindings/number.lm2#L6724):**
 
   ```lm2
-  number\decimal\mpdecimal\setminalloc(n := input_n)
+  number\decimal\mpdecimal\setminalloc(input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2173,10 +2173,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   set a special with sign and type
 
-  **Call shape:**
+  **Call shape [`mpd_setspecial`](../../docs/core_catalog/bindings/number.lm2#L9488):**
 
   ```lm2
-  number\decimal\mpdecimal\setspecial(result := input_result; sign := input_sign; type := input_type)
+  number\decimal\mpdecimal\setspecial(input_result input_sign input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2189,10 +2189,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   print conditions to buffer, separated by spaces
 
-  **Call shape:**
+  **Call shape [`mpd_snprint_flags`](../../docs/core_catalog/bindings/number.lm2#L9569):**
 
   ```lm2
-  number\decimal\mpdecimal\snprint_flags(dest := input_dest; nmemb := input_nmemb; flags := input_flags)
+  number\decimal\mpdecimal\snprint_flags(input_dest input_nmemb input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2203,10 +2203,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\sset_i32`](../../docs/core_catalog/bindings/number.lm2#L7263)
 
-  **Call shape:**
+  **Call shape [`mpd_sset_i32`](../../docs/core_catalog/bindings/number.lm2#L7263):**
 
   ```lm2
-  number\decimal\mpdecimal\sset_i32(result := input_result; a := input_a; ctx := input_ctx)
+  number\decimal\mpdecimal\sset_i32(input_result input_a input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2217,10 +2217,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\sset_i64`](../../docs/core_catalog/bindings/number.lm2#L7308)
 
-  **Call shape:**
+  **Call shape [`mpd_sset_i64`](../../docs/core_catalog/bindings/number.lm2#L7308):**
 
   ```lm2
-  number\decimal\mpdecimal\sset_i64(result := input_result; a := input_a; ctx := input_ctx)
+  number\decimal\mpdecimal\sset_i64(input_result input_a input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2233,10 +2233,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   set static mpd from signed integer
 
-  **Call shape:**
+  **Call shape [`mpd_sset_ssize`](../../docs/core_catalog/bindings/number.lm2#L9229):**
 
   ```lm2
-  number\decimal\mpdecimal\sset_ssize(result := input_result; a := input_a; ctx := input_ctx)
+  number\decimal\mpdecimal\sset_ssize(input_result input_a input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2247,10 +2247,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\sset_u32`](../../docs/core_catalog/bindings/number.lm2#L9378)
 
-  **Call shape:**
+  **Call shape [`mpd_sset_u32`](../../docs/core_catalog/bindings/number.lm2#L9378):**
 
   ```lm2
-  number\decimal\mpdecimal\sset_u32(result := input_result; a := input_a; ctx := input_ctx)
+  number\decimal\mpdecimal\sset_u32(input_result input_a input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2261,10 +2261,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\sset_u64`](../../docs/core_catalog/bindings/number.lm2#L9437)
 
-  **Call shape:**
+  **Call shape [`mpd_sset_u64`](../../docs/core_catalog/bindings/number.lm2#L9437):**
 
   ```lm2
-  number\decimal\mpdecimal\sset_u64(result := input_result; a := input_a; ctx := input_ctx)
+  number\decimal\mpdecimal\sset_u64(input_result input_a input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2277,10 +2277,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   set static mpd from unsigned integer
 
-  **Call shape:**
+  **Call shape [`mpd_sset_uint`](../../docs/core_catalog/bindings/number.lm2#L9333):**
 
   ```lm2
-  number\decimal\mpdecimal\sset_uint(result := input_result; a := input_a; ctx := input_ctx)
+  number\decimal\mpdecimal\sset_uint(input_result input_a input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2291,10 +2291,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\to_eng`](../../docs/core_catalog/bindings/number.lm2#L6902)
 
-  **Call shape:**
+  **Call shape [`mpd_to_eng`](../../docs/core_catalog/bindings/number.lm2#L6902):**
 
   ```lm2
-  number\decimal\mpdecimal\to_eng(dec := input_dec; fmt := input_fmt)
+  number\decimal\mpdecimal\to_eng(input_dec input_fmt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2305,10 +2305,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\to_eng_size`](../../docs/core_catalog/bindings/number.lm2#L9694)
 
-  **Call shape:**
+  **Call shape [`mpd_to_eng_size`](../../docs/core_catalog/bindings/number.lm2#L9694):**
 
   ```lm2
-  number\decimal\mpdecimal\to_eng_size(res := input_res; dec := input_dec; fmt := input_fmt)
+  number\decimal\mpdecimal\to_eng_size(input_res input_dec input_fmt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2321,10 +2321,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   output to a string
 
-  **Call shape:**
+  **Call shape [`mpd_to_sci`](../../docs/core_catalog/bindings/number.lm2#L6909):**
 
   ```lm2
-  number\decimal\mpdecimal\to_sci(dec := input_dec; fmt := input_fmt)
+  number\decimal\mpdecimal\to_sci(input_dec input_fmt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2335,10 +2335,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\to_sci_size`](../../docs/core_catalog/bindings/number.lm2#L9701)
 
-  **Call shape:**
+  **Call shape [`mpd_to_sci_size`](../../docs/core_catalog/bindings/number.lm2#L9701):**
 
   ```lm2
-  number\decimal\mpdecimal\to_sci_size(res := input_res; dec := input_dec; fmt := input_fmt)
+  number\decimal\mpdecimal\to_sci_size(input_res input_dec input_fmt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2357,15 +2357,15 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\decQuadClassString`](../../docs/core_catalog/bindings/number.lm2#L3541)
 
-  **Call shape:**
+  **Call shape [`decQuadClassString`](../../docs/core_catalog/bindings/number.lm2#L3541):**
 
   ```lm2
-  number\decimal\decnumber\decQuadClassString(arg1 := input_arg1)
+  number\decimal\decnumber\decQuadClassString(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decQuad.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L151)
+  Source: [decQuad.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L151) · [decBasic.c:1650](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1650)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_922396eebd770d02).
 
@@ -2373,10 +2373,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   Utilities and conversions, extractors, etc.)
 
-  **Call shape:**
+  **Call shape [`decQuadFromBCD`](../../docs/core_catalog/bindings/number.lm2#L5234):**
 
   ```lm2
-  number\decimal\decnumber\decQuadFromBCD(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decQuadFromBCD(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2387,10 +2387,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\decQuadFromInt32`](../../docs/core_catalog/bindings/number.lm2#L5196)
 
-  **Call shape:**
+  **Call shape [`decQuadFromInt32`](../../docs/core_catalog/bindings/number.lm2#L5196):**
 
   ```lm2
-  number\decimal\decnumber\decQuadFromInt32(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decQuadFromInt32(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2401,52 +2401,52 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\decQuadFromPacked`](../../docs/core_catalog/bindings/number.lm2#L5210)
 
-  **Call shape:**
+  **Call shape [`decQuadFromPacked`](../../docs/core_catalog/bindings/number.lm2#L5210):**
 
   ```lm2
-  number\decimal\decnumber\decQuadFromPacked(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decQuadFromPacked(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decQuad.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L85)
+  Source: [decQuad.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L85) · [decCommon.c:651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L651)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_dc732c1322a4da4c).
 
 - [`number\decimal\decQuadFromPackedChecked`](../../docs/core_catalog/bindings/number.lm2#L5217)
 
-  **Call shape:**
+  **Call shape [`decQuadFromPackedChecked`](../../docs/core_catalog/bindings/number.lm2#L5217):**
 
   ```lm2
-  number\decimal\decnumber\decQuadFromPackedChecked(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decQuadFromPackedChecked(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decQuad.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L86)
+  Source: [decQuad.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L86) · [decCommon.c:693](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L693)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_49daef7eacc123c6).
 
 - [`number\decimal\decQuadFromString`](../../docs/core_catalog/bindings/number.lm2#L5248)
 
-  **Call shape:**
+  **Call shape [`decQuadFromString`](../../docs/core_catalog/bindings/number.lm2#L5248):**
 
   ```lm2
-  number\decimal\decnumber\decQuadFromString(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decQuadFromString(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decQuad.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L87)
+  Source: [decQuad.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L87) · [decCommon.c:757](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L757)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_05207857cfaa479e).
 
 - [`number\decimal\decQuadFromUInt32`](../../docs/core_catalog/bindings/number.lm2#L5615)
 
-  **Call shape:**
+  **Call shape [`decQuadFromUInt32`](../../docs/core_catalog/bindings/number.lm2#L5615):**
 
   ```lm2
-  number\decimal\decnumber\decQuadFromUInt32(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decQuadFromUInt32(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2457,108 +2457,108 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\decQuadGetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L3990)
 
-  **Call shape:**
+  **Call shape [`decQuadGetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L3990):**
 
   ```lm2
-  number\decimal\decnumber\decQuadGetCoefficient(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decQuadGetCoefficient(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decQuad.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L89)
+  Source: [decQuad.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L89) · [decCommon.c:1047](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1047)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_6832a3cedc6ae7c0).
 
 - [`number\decimal\decQuadGetExponent`](../../docs/core_catalog/bindings/number.lm2#L3522)
 
-  **Call shape:**
+  **Call shape [`decQuadGetExponent`](../../docs/core_catalog/bindings/number.lm2#L3522):**
 
   ```lm2
-  number\decimal\decnumber\decQuadGetExponent(arg1 := input_arg1)
+  number\decimal\decnumber\decQuadGetExponent(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decQuad.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L90)
+  Source: [decQuad.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L90) · [decCommon.c:1070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1070)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_3d485108e85aacfe).
 
 - [`number\decimal\decQuadSetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L5603)
 
-  **Call shape:**
+  **Call shape [`decQuadSetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L5603):**
 
   ```lm2
-  number\decimal\decnumber\decQuadSetCoefficient(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decQuadSetCoefficient(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decQuad.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L91)
+  Source: [decQuad.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L91) · [decCommon.c:1086](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1086)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_e873aac6e620efdd).
 
 - [`number\decimal\decQuadSetExponent`](../../docs/core_catalog/bindings/number.lm2#L5629)
 
-  **Call shape:**
+  **Call shape [`decQuadSetExponent`](../../docs/core_catalog/bindings/number.lm2#L5629):**
 
   ```lm2
-  number\decimal\decnumber\decQuadSetExponent(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decQuadSetExponent(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decQuad.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L92)
+  Source: [decQuad.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L92) · [decCommon.c:1115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1115)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_4d4ee9961f2b3304).
 
 - [`number\decimal\decQuadShow`](../../docs/core_catalog/bindings/number.lm2#L3916)
 
-  **Call shape:**
+  **Call shape [`decQuadShow`](../../docs/core_catalog/bindings/number.lm2#L3916):**
 
   ```lm2
-  number\decimal\decnumber\decQuadShow(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decQuadShow(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decQuad.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L93)
+  Source: [decQuad.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L93) · [decCommon.c:1151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1151)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_33473a4a5ecaf158).
 
 - [`number\decimal\decQuadToBCD`](../../docs/core_catalog/bindings/number.lm2#L3971)
 
-  **Call shape:**
+  **Call shape [`decQuadToBCD`](../../docs/core_catalog/bindings/number.lm2#L3971):**
 
   ```lm2
-  number\decimal\decnumber\decQuadToBCD(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decQuadToBCD(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decQuad.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L94)
+  Source: [decQuad.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L94) · [decCommon.c:1180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1180)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_d4aabec026564d22).
 
 - [`number\decimal\decQuadToEngString`](../../docs/core_catalog/bindings/number.lm2#L4002)
 
-  **Call shape:**
+  **Call shape [`decQuadToEngString`](../../docs/core_catalog/bindings/number.lm2#L4002):**
 
   ```lm2
-  number\decimal\decnumber\decQuadToEngString(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decQuadToEngString(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decQuad.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L95)
+  Source: [decQuad.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L95) · [decCommon.c:1212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1212)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_37dde2db560afc79).
 
 - [`number\decimal\decQuadToInt32`](../../docs/core_catalog/bindings/number.lm2#L3930)
 
-  **Call shape:**
+  **Call shape [`decQuadToInt32`](../../docs/core_catalog/bindings/number.lm2#L3930):**
 
   ```lm2
-  number\decimal\decnumber\decQuadToInt32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decQuadToInt32(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2569,10 +2569,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\decQuadToInt32Exact`](../../docs/core_catalog/bindings/number.lm2#L3937)
 
-  **Call shape:**
+  **Call shape [`decQuadToInt32Exact`](../../docs/core_catalog/bindings/number.lm2#L3937):**
 
   ```lm2
-  number\decimal\decnumber\decQuadToInt32Exact(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decQuadToInt32Exact(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2583,10 +2583,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\decQuadToIntegralExact`](../../docs/core_catalog/bindings/number.lm2#L5589)
 
-  **Call shape:**
+  **Call shape [`decQuadToIntegralExact`](../../docs/core_catalog/bindings/number.lm2#L5589):**
 
   ```lm2
-  number\decimal\decnumber\decQuadToIntegralExact(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decQuadToIntegralExact(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2597,10 +2597,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\decQuadToIntegralValue`](../../docs/core_catalog/bindings/number.lm2#L5472)
 
-  **Call shape:**
+  **Call shape [`decQuadToIntegralValue`](../../docs/core_catalog/bindings/number.lm2#L5472):**
 
   ```lm2
-  number\decimal\decnumber\decQuadToIntegralValue(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decQuadToIntegralValue(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2611,38 +2611,38 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\decQuadToPacked`](../../docs/core_catalog/bindings/number.lm2#L3978)
 
-  **Call shape:**
+  **Call shape [`decQuadToPacked`](../../docs/core_catalog/bindings/number.lm2#L3978):**
 
   ```lm2
-  number\decimal\decnumber\decQuadToPacked(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decQuadToPacked(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decQuad.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L98)
+  Source: [decQuad.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L98) · [decCommon.c:1443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1443)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_575d78feb4daf59f).
 
 - [`number\decimal\decQuadToString`](../../docs/core_catalog/bindings/number.lm2#L4008)
 
-  **Call shape:**
+  **Call shape [`decQuadToString`](../../docs/core_catalog/bindings/number.lm2#L4008):**
 
   ```lm2
-  number\decimal\decnumber\decQuadToString(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decQuadToString(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decQuad.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L99)
+  Source: [decQuad.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L99) · [decCommon.c:1491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1491)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_418ecba25574ac32).
 
 - [`number\decimal\decQuadToUInt32`](../../docs/core_catalog/bindings/number.lm2#L3950)
 
-  **Call shape:**
+  **Call shape [`decQuadToUInt32`](../../docs/core_catalog/bindings/number.lm2#L3950):**
 
   ```lm2
-  number\decimal\decnumber\decQuadToUInt32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decQuadToUInt32(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2653,10 +2653,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\decQuadToUInt32Exact`](../../docs/core_catalog/bindings/number.lm2#L3957)
 
-  **Call shape:**
+  **Call shape [`decQuadToUInt32Exact`](../../docs/core_catalog/bindings/number.lm2#L3957):**
 
   ```lm2
-  number\decimal\decnumber\decQuadToUInt32Exact(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decQuadToUInt32Exact(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2669,10 +2669,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   decNumber conversions
 
-  **Call shape:**
+  **Call shape [`decimal128FromNumber`](../../docs/core_catalog/bindings/number.lm2#L5753):**
 
   ```lm2
-  number\decimal\decnumber\decimal128FromNumber(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decimal128FromNumber(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2685,10 +2685,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   String conversions
 
-  **Call shape:**
+  **Call shape [`decimal128FromString`](../../docs/core_catalog/bindings/number.lm2#L5738):**
 
   ```lm2
-  number\decimal\decnumber\decimal128FromString(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decimal128FromString(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2699,10 +2699,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\decimal128ToEngString`](../../docs/core_catalog/bindings/number.lm2#L4106)
 
-  **Call shape:**
+  **Call shape [`decimal128ToEngString`](../../docs/core_catalog/bindings/number.lm2#L4106):**
 
   ```lm2
-  number\decimal\decnumber\decimal128ToEngString(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decimal128ToEngString(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2713,24 +2713,24 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\decimal128ToNumber`](../../docs/core_catalog/bindings/number.lm2#L4094)
 
-  **Call shape:**
+  **Call shape [`decimal128ToNumber`](../../docs/core_catalog/bindings/number.lm2#L4094):**
 
   ```lm2
-  number\decimal\decnumber\decimal128ToNumber(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decimal128ToNumber(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decimal128.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.h#L75)
+  Source: [decimal128.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.h#L75) · [decimal128.c:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.c#L185)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_91a0d1217b142049).
 
 - [`number\decimal\decimal128ToString`](../../docs/core_catalog/bindings/number.lm2#L4112)
 
-  **Call shape:**
+  **Call shape [`decimal128ToString`](../../docs/core_catalog/bindings/number.lm2#L4112):**
 
   ```lm2
-  number\decimal\decnumber\decimal128ToString(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decimal128ToString(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2751,10 +2751,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   Utilities (binary argument(s) or result, extractors, etc.)
 
-  **Call shape:**
+  **Call shape [`decSingleFromBCD`](../../docs/core_catalog/bindings/number.lm2#L5646):**
 
   ```lm2
-  number\decimal\decnumber\decSingleFromBCD(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decSingleFromBCD(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2765,197 +2765,197 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\decSingleFromPacked`](../../docs/core_catalog/bindings/number.lm2#L5660)
 
-  **Call shape:**
+  **Call shape [`decSingleFromPacked`](../../docs/core_catalog/bindings/number.lm2#L5660):**
 
   ```lm2
-  number\decimal\decnumber\decSingleFromPacked(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decSingleFromPacked(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decSingle.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L58)
+  Source: [decSingle.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L58) · [decCommon.c:651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L651)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_2bcdf1cfccd7c656).
 
 - [`number\decimal\decSingleFromPackedChecked`](../../docs/core_catalog/bindings/number.lm2#L5667)
 
-  **Call shape:**
+  **Call shape [`decSingleFromPackedChecked`](../../docs/core_catalog/bindings/number.lm2#L5667):**
 
   ```lm2
-  number\decimal\decnumber\decSingleFromPackedChecked(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decSingleFromPackedChecked(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decSingle.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L59)
+  Source: [decSingle.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L59) · [decCommon.c:693](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L693)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_602b65b8b50cf3a9).
 
 - [`number\decimal\decSingleFromString`](../../docs/core_catalog/bindings/number.lm2#L5681)
 
-  **Call shape:**
+  **Call shape [`decSingleFromString`](../../docs/core_catalog/bindings/number.lm2#L5681):**
 
   ```lm2
-  number\decimal\decnumber\decSingleFromString(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decSingleFromString(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decSingle.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L60)
+  Source: [decSingle.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L60) · [decCommon.c:757](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L757)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_ad0fd95341f5dd91).
 
 - [`number\decimal\decSingleFromWider`](../../docs/core_catalog/bindings/number.lm2#L5695)
 
-  **Call shape:**
+  **Call shape [`decSingleFromWider`](../../docs/core_catalog/bindings/number.lm2#L5695):**
 
   ```lm2
-  number\decimal\decnumber\decSingleFromWider(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decSingleFromWider(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decSingle.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L61)
+  Source: [decSingle.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L61) · [decCommon.c:1007](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1007)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_03a60060eb3b26b2).
 
 - [`number\decimal\decSingleGetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L4064)
 
-  **Call shape:**
+  **Call shape [`decSingleGetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L4064):**
 
   ```lm2
-  number\decimal\decnumber\decSingleGetCoefficient(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decSingleGetCoefficient(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decSingle.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L62)
+  Source: [decSingle.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L62) · [decCommon.c:1047](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1047)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_f93ff981eb41c900).
 
 - [`number\decimal\decSingleGetExponent`](../../docs/core_catalog/bindings/number.lm2#L3635)
 
-  **Call shape:**
+  **Call shape [`decSingleGetExponent`](../../docs/core_catalog/bindings/number.lm2#L3635):**
 
   ```lm2
-  number\decimal\decnumber\decSingleGetExponent(arg1 := input_arg1)
+  number\decimal\decnumber\decSingleGetExponent(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decSingle.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L63)
+  Source: [decSingle.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L63) · [decCommon.c:1070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1070)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_8520f675cf5f8b55).
 
 - [`number\decimal\decSingleSetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L5709)
 
-  **Call shape:**
+  **Call shape [`decSingleSetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L5709):**
 
   ```lm2
-  number\decimal\decnumber\decSingleSetCoefficient(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decSingleSetCoefficient(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decSingle.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L64)
+  Source: [decSingle.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L64) · [decCommon.c:1086](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1086)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_bc20bf1a11dcc32e).
 
 - [`number\decimal\decSingleSetExponent`](../../docs/core_catalog/bindings/number.lm2#L5723)
 
-  **Call shape:**
+  **Call shape [`decSingleSetExponent`](../../docs/core_catalog/bindings/number.lm2#L5723):**
 
   ```lm2
-  number\decimal\decnumber\decSingleSetExponent(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decSingleSetExponent(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decSingle.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L65)
+  Source: [decSingle.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L65) · [decCommon.c:1115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1115)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_19b6ab2c1f7a875d).
 
 - [`number\decimal\decSingleShow`](../../docs/core_catalog/bindings/number.lm2#L4019)
 
-  **Call shape:**
+  **Call shape [`decSingleShow`](../../docs/core_catalog/bindings/number.lm2#L4019):**
 
   ```lm2
-  number\decimal\decnumber\decSingleShow(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decSingleShow(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decSingle.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L66)
+  Source: [decSingle.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L66) · [decCommon.c:1151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1151)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_0eb08595f8565dbe).
 
 - [`number\decimal\decSingleToBCD`](../../docs/core_catalog/bindings/number.lm2#L4045)
 
-  **Call shape:**
+  **Call shape [`decSingleToBCD`](../../docs/core_catalog/bindings/number.lm2#L4045):**
 
   ```lm2
-  number\decimal\decnumber\decSingleToBCD(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decSingleToBCD(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decSingle.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L67)
+  Source: [decSingle.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L67) · [decCommon.c:1180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1180)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_0113dadab6370ce3).
 
 - [`number\decimal\decSingleToEngString`](../../docs/core_catalog/bindings/number.lm2#L4076)
 
-  **Call shape:**
+  **Call shape [`decSingleToEngString`](../../docs/core_catalog/bindings/number.lm2#L4076):**
 
   ```lm2
-  number\decimal\decnumber\decSingleToEngString(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decSingleToEngString(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decSingle.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L68)
+  Source: [decSingle.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L68) · [decCommon.c:1212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1212)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_9559c02dfa211e84).
 
 - [`number\decimal\decSingleToPacked`](../../docs/core_catalog/bindings/number.lm2#L4052)
 
-  **Call shape:**
+  **Call shape [`decSingleToPacked`](../../docs/core_catalog/bindings/number.lm2#L4052):**
 
   ```lm2
-  number\decimal\decnumber\decSingleToPacked(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decSingleToPacked(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decSingle.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L69)
+  Source: [decSingle.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L69) · [decCommon.c:1443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1443)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_079be26c5df97cb1).
 
 - [`number\decimal\decSingleToString`](../../docs/core_catalog/bindings/number.lm2#L4082)
 
-  **Call shape:**
+  **Call shape [`decSingleToString`](../../docs/core_catalog/bindings/number.lm2#L4082):**
 
   ```lm2
-  number\decimal\decnumber\decSingleToString(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decSingleToString(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decSingle.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L70)
+  Source: [decSingle.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L70) · [decCommon.c:1491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1491)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_2263f3ddd7255a59).
 
 - [`number\decimal\decSingleToWider`](../../docs/core_catalog/bindings/number.lm2#L4031)
 
-  **Call shape:**
+  **Call shape [`decSingleToWider`](../../docs/core_catalog/bindings/number.lm2#L4031):**
 
   ```lm2
-  number\decimal\decnumber\decSingleToWider(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decSingleToWider(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decSingle.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L71)
+  Source: [decSingle.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L71) · [decCommon.c:1703](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1703)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_a112334e94791ebc).
 
@@ -2963,10 +2963,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   decNumber conversions
 
-  **Call shape:**
+  **Call shape [`decimal32FromNumber`](../../docs/core_catalog/bindings/number.lm2#L5795):**
 
   ```lm2
-  number\decimal\decnumber\decimal32FromNumber(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decimal32FromNumber(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2979,10 +2979,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   String conversions
 
-  **Call shape:**
+  **Call shape [`decimal32FromString`](../../docs/core_catalog/bindings/number.lm2#L5780):**
 
   ```lm2
-  number\decimal\decnumber\decimal32FromString(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decimal32FromString(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2993,10 +2993,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\decimal32ToEngString`](../../docs/core_catalog/bindings/number.lm2#L4136)
 
-  **Call shape:**
+  **Call shape [`decimal32ToEngString`](../../docs/core_catalog/bindings/number.lm2#L4136):**
 
   ```lm2
-  number\decimal\decnumber\decimal32ToEngString(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decimal32ToEngString(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3007,24 +3007,24 @@ Choose source and destination representations: text, an integer, an encoded deci
 
 - [`number\decimal\decimal32ToNumber`](../../docs/core_catalog/bindings/number.lm2#L4124)
 
-  **Call shape:**
+  **Call shape [`decimal32ToNumber`](../../docs/core_catalog/bindings/number.lm2#L4124):**
 
   ```lm2
-  number\decimal\decnumber\decimal32ToNumber(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decimal32ToNumber(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decimal32.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.h#L75)
+  Source: [decimal32.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.h#L75) · [decimal32.c:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.c#L175)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_8efa091a8ee2e453).
 
 - [`number\decimal\decimal32ToString`](../../docs/core_catalog/bindings/number.lm2#L4142)
 
-  **Call shape:**
+  **Call shape [`decimal32ToString`](../../docs/core_catalog/bindings/number.lm2#L4142):**
 
   ```lm2
-  number\decimal\decnumber\decimal32ToString(arg1 := input_arg1; arg2 := input_arg2)
+  number\decimal\decnumber\decimal32ToString(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

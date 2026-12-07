@@ -1,0 +1,52 @@
+DijkstraState:
+    @: graph 0
+    int: n 0
+    @: distance 0
+    @: settled 0
+    int: best -1
+
+Dijkstra:
+    @: graph
+    int: start
+    @: traverse
+    return: @
+    run:
+        throws: copy(@AlgorithmArray\make\throws) copy(@FxApply\apply\throws) ReceiverIndex
+        @: state (@: graph 0; int: n 0; @: distance 0; @: settled 0; int: best -1)
+        state\graph := graph
+        state\n := length(graph)
+        state\distance := AlgorithmArray\make([]bigint, state\n, (-1 record))
+        state\settled := AlgorithmArray\make([]int, state\n, (0 record))
+        if: state\n = 0
+            return: state\distance
+        state\distance[start] := 0
+        FxApply\apply(traverse, FxOne\make(state))
+        return: state\distance
+
+DijkstraPick:
+    @: state
+    int: chosen
+    int: vertex
+    return: int
+    run:
+        throws: ReceiverIndex
+        if: state\settled[vertex] = 0 && state\distance[vertex] >= 0
+            if: chosen = -1
+                return: vertex
+            if: state\distance[vertex] < state\distance[chosen]
+                return: vertex
+        ---
+        return: chosen
+
+DijkstraRelax:
+    @: state
+    int: ignored
+    @: edge
+    return: int
+    run:
+        throws: ReceiverIndex
+        int: vertex edge[0]
+        bigint: candidate state\distance[state\best] + edge[1]
+        if: state\distance[vertex] = -1 || candidate < state\distance[vertex]
+            state\distance[vertex] := candidate
+        return: 0

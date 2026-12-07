@@ -30,10 +30,10 @@ These operations perform group arithmetic and validate element representations.
 
 - [`crypto\crypto_core_ed25519_add`](../../docs/core_catalog/bindings/crypto.lm2#L3261)
 
-  **Call shape:**
+  **Call shape [`crypto_core_ed25519_add`](../../docs/core_catalog/bindings/crypto.lm2#L3261):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_add(r := input_r; p := input_p; q := input_q)
+  crypto\libsodium\crypto_core_ed25519_add(input_r input_p input_q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -44,7 +44,7 @@ These operations perform group arithmetic and validate element representations.
 
 - [`crypto\crypto_core_ed25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6585)
 
-  **Call shape:**
+  **Call shape [`crypto_core_ed25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6585):**
 
   ```lm2
   crypto\libsodium\crypto_core_ed25519_bytes()
@@ -60,10 +60,10 @@ These operations perform group arithmetic and validate element representations.
 
   LCOV_EXCL_START
 
-  **Call shape:**
+  **Call shape [`crypto_core_ed25519_from_hash`](../../docs/core_catalog/bindings/crypto.lm2#L3516):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_from_hash(p := input_p; h := input_h)
+  crypto\libsodium\crypto_core_ed25519_from_hash(input_p input_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -76,10 +76,10 @@ These operations perform group arithmetic and validate element representations.
 
   Removal notice: this function is undocumented and has been marked as deprecated since 2019. It will be removed. Bindings should not refer to it.
 
-  **Call shape:**
+  **Call shape [`crypto_core_ed25519_from_uniform`](../../docs/core_catalog/bindings/crypto.lm2#L3540):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_from_uniform(p := input_p; r := input_r)
+  crypto\libsodium\crypto_core_ed25519_from_uniform(input_p input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -90,7 +90,7 @@ These operations perform group arithmetic and validate element representations.
 
 - [`crypto\crypto_core_ed25519_hashbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6590)
 
-  **Call shape:**
+  **Call shape [`crypto_core_ed25519_hashbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6590):**
 
   ```lm2
   crypto\libsodium\crypto_core_ed25519_hashbytes()
@@ -104,10 +104,10 @@ These operations perform group arithmetic and validate element representations.
 
 - [`crypto\crypto_core_ed25519_is_valid_point`](../../docs/core_catalog/bindings/crypto.lm2#L1771)
 
-  **Call shape:**
+  **Call shape [`crypto_core_ed25519_is_valid_point`](../../docs/core_catalog/bindings/crypto.lm2#L1771):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_is_valid_point(p := input_p)
+  crypto\libsodium\crypto_core_ed25519_is_valid_point(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -118,7 +118,7 @@ These operations perform group arithmetic and validate element representations.
 
 - [`crypto\crypto_core_ed25519_nonreducedscalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6595)
 
-  **Call shape:**
+  **Call shape [`crypto_core_ed25519_nonreducedscalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6595):**
 
   ```lm2
   crypto\libsodium\crypto_core_ed25519_nonreducedscalarbytes()
@@ -134,10 +134,10 @@ These operations perform group arithmetic and validate element representations.
 
   LCOV_EXCL_STOP
 
-  **Call shape:**
+  **Call shape [`crypto_core_ed25519_random`](../../docs/core_catalog/bindings/crypto.lm2#L1809):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_random(p := input_p)
+  crypto\libsodium\crypto_core_ed25519_random(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -148,10 +148,10 @@ These operations perform group arithmetic and validate element representations.
 
 - [`crypto\crypto_core_ed25519_scalar_add`](../../docs/core_catalog/bindings/crypto.lm2#L3307)
 
-  **Call shape:**
+  **Call shape [`crypto_core_ed25519_scalar_add`](../../docs/core_catalog/bindings/crypto.lm2#L3307):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_scalar_add(z := input_z; x := input_x; y := input_y)
+  crypto\libsodium\crypto_core_ed25519_scalar_add(input_z input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -162,10 +162,10 @@ These operations perform group arithmetic and validate element representations.
 
 - [`crypto\crypto_core_ed25519_scalar_complement`](../../docs/core_catalog/bindings/crypto.lm2#L3460)
 
-  **Call shape:**
+  **Call shape [`crypto_core_ed25519_scalar_complement`](../../docs/core_catalog/bindings/crypto.lm2#L3460):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_scalar_complement(comp := input_comp; s := input_s)
+  crypto\libsodium\crypto_core_ed25519_scalar_complement(input_comp input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -176,10 +176,10 @@ These operations perform group arithmetic and validate element representations.
 
 - [`crypto\crypto_core_ed25519_scalar_invert`](../../docs/core_catalog/bindings/crypto.lm2#L3592)
 
-  **Call shape:**
+  **Call shape [`crypto_core_ed25519_scalar_invert`](../../docs/core_catalog/bindings/crypto.lm2#L3592):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_scalar_invert(recip := input_recip; s := input_s)
+  crypto\libsodium\crypto_core_ed25519_scalar_invert(input_recip input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -190,10 +190,10 @@ These operations perform group arithmetic and validate element representations.
 
 - [`crypto\crypto_core_ed25519_scalar_mul`](../../docs/core_catalog/bindings/crypto.lm2#L3314)
 
-  **Call shape:**
+  **Call shape [`crypto_core_ed25519_scalar_mul`](../../docs/core_catalog/bindings/crypto.lm2#L3314):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_scalar_mul(z := input_z; x := input_x; y := input_y)
+  crypto\libsodium\crypto_core_ed25519_scalar_mul(input_z input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -204,10 +204,10 @@ These operations perform group arithmetic and validate element representations.
 
 - [`crypto\crypto_core_ed25519_scalar_negate`](../../docs/core_catalog/bindings/crypto.lm2#L3498)
 
-  **Call shape:**
+  **Call shape [`crypto_core_ed25519_scalar_negate`](../../docs/core_catalog/bindings/crypto.lm2#L3498):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_scalar_negate(neg := input_neg; s := input_s)
+  crypto\libsodium\crypto_core_ed25519_scalar_negate(input_neg input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -218,10 +218,10 @@ These operations perform group arithmetic and validate element representations.
 
 - [`crypto\crypto_core_ed25519_scalar_random`](../../docs/core_catalog/bindings/crypto.lm2#L1870)
 
-  **Call shape:**
+  **Call shape [`crypto_core_ed25519_scalar_random`](../../docs/core_catalog/bindings/crypto.lm2#L1870):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_scalar_random(r := input_r)
+  crypto\libsodium\crypto_core_ed25519_scalar_random(input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -234,10 +234,10 @@ These operations perform group arithmetic and validate element representations.
 
   The interval `s` is sampled from should be at least 317 bits to ensure almost uniformity of `r` over `L`.
 
-  **Call shape:**
+  **Call shape [`crypto_core_ed25519_scalar_reduce`](../../docs/core_catalog/bindings/crypto.lm2#L3609):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_scalar_reduce(r := input_r; s := input_s)
+  crypto\libsodium\crypto_core_ed25519_scalar_reduce(input_r input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -248,10 +248,10 @@ These operations perform group arithmetic and validate element representations.
 
 - [`crypto\crypto_core_ed25519_scalar_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3321)
 
-  **Call shape:**
+  **Call shape [`crypto_core_ed25519_scalar_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3321):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_scalar_sub(z := input_z; x := input_x; y := input_y)
+  crypto\libsodium\crypto_core_ed25519_scalar_sub(input_z input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -262,7 +262,7 @@ These operations perform group arithmetic and validate element representations.
 
 - [`crypto\crypto_core_ed25519_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6600)
 
-  **Call shape:**
+  **Call shape [`crypto_core_ed25519_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6600):**
 
   ```lm2
   crypto\libsodium\crypto_core_ed25519_scalarbytes()
@@ -276,10 +276,10 @@ These operations perform group arithmetic and validate element representations.
 
 - [`crypto\crypto_core_ed25519_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3268)
 
-  **Call shape:**
+  **Call shape [`crypto_core_ed25519_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3268):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_sub(r := input_r; p := input_p; q := input_q)
+  crypto\libsodium\crypto_core_ed25519_sub(input_r input_p input_q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -290,7 +290,7 @@ These operations perform group arithmetic and validate element representations.
 
 - [`crypto\crypto_core_ed25519_uniformbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6605)
 
-  **Call shape:**
+  **Call shape [`crypto_core_ed25519_uniformbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6605):**
 
   ```lm2
   crypto\libsodium\crypto_core_ed25519_uniformbytes()
@@ -316,10 +316,10 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_ed25519_check`](../../docs/core_catalog/bindings/crypto.lm2#L23457)
 
-  **Call shape:**
+  **Call shape [`crypto_ed25519_check`](../../docs/core_catalog/bindings/crypto.lm2#L23457):**
 
   ```lm2
-  crypto\monocypher\crypto_ed25519_check(signature := input_signature; public_key := input_public_key; message := input_message; message_size := input_message_size)
+  crypto\monocypher\crypto_ed25519_check(input_signature input_public_key input_message input_message_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -330,10 +330,10 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_ed25519_key_pair`](../../docs/core_catalog/bindings/crypto.lm2#L23737)
 
-  **Call shape:**
+  **Call shape [`crypto_ed25519_key_pair`](../../docs/core_catalog/bindings/crypto.lm2#L23737):**
 
   ```lm2
-  crypto\monocypher\crypto_ed25519_key_pair(secret_key := input_secret_key; public_key := input_public_key; seed := input_seed)
+  crypto\monocypher\crypto_ed25519_key_pair(input_secret_key input_public_key input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -344,10 +344,10 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_ed25519_ph_check`](../../docs/core_catalog/bindings/crypto.lm2#L23479)
 
-  **Call shape:**
+  **Call shape [`crypto_ed25519_ph_check`](../../docs/core_catalog/bindings/crypto.lm2#L23479):**
 
   ```lm2
-  crypto\monocypher\crypto_ed25519_ph_check(signature := input_signature; public_key := input_public_key; message_hash := input_message_hash)
+  crypto\monocypher\crypto_ed25519_ph_check(input_signature input_public_key input_message_hash)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -360,10 +360,10 @@ Key preparation, signing and verification use a matching variant and message for
 
   Pre-hash variants
 
-  **Call shape:**
+  **Call shape [`crypto_ed25519_ph_sign`](../../docs/core_catalog/bindings/crypto.lm2#L23701):**
 
   ```lm2
-  crypto\monocypher\crypto_ed25519_ph_sign(signature := input_signature; secret_key := input_secret_key; message_hash := input_message_hash)
+  crypto\monocypher\crypto_ed25519_ph_sign(input_signature input_secret_key input_message_hash)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -374,10 +374,10 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_ed25519_sign`](../../docs/core_catalog/bindings/crypto.lm2#L23716)
 
-  **Call shape:**
+  **Call shape [`crypto_ed25519_sign`](../../docs/core_catalog/bindings/crypto.lm2#L23716):**
 
   ```lm2
-  crypto\monocypher\crypto_ed25519_sign(signature := input_signature; secret_key := input_secret_key; message := input_message; message_size := input_message_size)
+  crypto\monocypher\crypto_ed25519_sign(input_signature input_secret_key input_message input_message_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -388,10 +388,10 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_eddsa_check`](../../docs/core_catalog/bindings/crypto.lm2#L23465)
 
-  **Call shape:**
+  **Call shape [`crypto_eddsa_check`](../../docs/core_catalog/bindings/crypto.lm2#L23465):**
 
   ```lm2
-  crypto\monocypher\crypto_eddsa_check(signature := input_signature; public_key := input_public_key; message := input_message; message_size := input_message_size)
+  crypto\monocypher\crypto_eddsa_check(input_signature input_public_key input_message input_message_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -402,10 +402,10 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_eddsa_check_equation`](../../docs/core_catalog/bindings/crypto.lm2#L23493)
 
-  **Call shape:**
+  **Call shape [`crypto_eddsa_check_equation`](../../docs/core_catalog/bindings/crypto.lm2#L23493):**
 
   ```lm2
-  crypto\monocypher\crypto_eddsa_check_equation(signature := input_signature; public_key := input_public_key; h_ram := input_h_ram)
+  crypto\monocypher\crypto_eddsa_check_equation(input_signature input_public_key input_h_ram)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -416,10 +416,10 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_eddsa_key_pair`](../../docs/core_catalog/bindings/crypto.lm2#L23744)
 
-  **Call shape:**
+  **Call shape [`crypto_eddsa_key_pair`](../../docs/core_catalog/bindings/crypto.lm2#L23744):**
 
   ```lm2
-  crypto\monocypher\crypto_eddsa_key_pair(secret_key := input_secret_key; public_key := input_public_key; seed := input_seed)
+  crypto\monocypher\crypto_eddsa_key_pair(input_secret_key input_public_key input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -430,10 +430,10 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_eddsa_mul_add`](../../docs/core_catalog/bindings/crypto.lm2#L23658)
 
-  **Call shape:**
+  **Call shape [`crypto_eddsa_mul_add`](../../docs/core_catalog/bindings/crypto.lm2#L23658):**
 
   ```lm2
-  crypto\monocypher\crypto_eddsa_mul_add(r := input_r; a := input_a; b := input_b; c := input_c)
+  crypto\monocypher\crypto_eddsa_mul_add(input_r input_a input_b input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -444,10 +444,10 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_eddsa_reduce`](../../docs/core_catalog/bindings/crypto.lm2#L23616)
 
-  **Call shape:**
+  **Call shape [`crypto_eddsa_reduce`](../../docs/core_catalog/bindings/crypto.lm2#L23616):**
 
   ```lm2
-  crypto\monocypher\crypto_eddsa_reduce(reduced := input_reduced; expanded := input_expanded)
+  crypto\monocypher\crypto_eddsa_reduce(input_reduced input_expanded)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -458,10 +458,10 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_eddsa_scalarbase`](../../docs/core_catalog/bindings/crypto.lm2#L23583)
 
-  **Call shape:**
+  **Call shape [`crypto_eddsa_scalarbase`](../../docs/core_catalog/bindings/crypto.lm2#L23583):**
 
   ```lm2
-  crypto\monocypher\crypto_eddsa_scalarbase(point := input_point; scalar := input_scalar)
+  crypto\monocypher\crypto_eddsa_scalarbase(input_point input_scalar)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -472,10 +472,10 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_eddsa_sign`](../../docs/core_catalog/bindings/crypto.lm2#L23724)
 
-  **Call shape:**
+  **Call shape [`crypto_eddsa_sign`](../../docs/core_catalog/bindings/crypto.lm2#L23724):**
 
   ```lm2
-  crypto\monocypher\crypto_eddsa_sign(signature := input_signature; secret_key := input_secret_key; message := input_message; message_size := input_message_size)
+  crypto\monocypher\crypto_eddsa_sign(input_signature input_secret_key input_message input_message_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -488,10 +488,10 @@ Key preparation, signing and verification use a matching variant and message for
 
   Conversion to X25519
 
-  **Call shape:**
+  **Call shape [`crypto_eddsa_to_x25519`](../../docs/core_catalog/bindings/crypto.lm2#L23605):**
 
   ```lm2
-  crypto\monocypher\crypto_eddsa_to_x25519(x25519 := input_x25519; eddsa := input_eddsa)
+  crypto\monocypher\crypto_eddsa_to_x25519(input_x25519 input_eddsa)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -504,10 +504,10 @@ Key preparation, signing and verification use a matching variant and message for
 
   EdDSA building blocks
 
-  **Call shape:**
+  **Call shape [`crypto_eddsa_trim_scalar`](../../docs/core_catalog/bindings/crypto.lm2#L23556):**
 
   ```lm2
-  crypto\monocypher\crypto_eddsa_trim_scalar(out := input_out; in := input_in)
+  crypto\monocypher\crypto_eddsa_trim_scalar(input_out input_in)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -518,10 +518,10 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_sign`](../../docs/core_catalog/bindings/crypto.lm2#L3970)
 
-  **Call shape:**
+  **Call shape [`crypto_sign`](../../docs/core_catalog/bindings/crypto.lm2#L3970):**
 
   ```lm2
-  crypto\libsodium\crypto_sign(sm := input_sm; smlen_p := input_smlen_p; m := input_m; mlen := input_mlen; sk := input_sk)
+  crypto\libsodium\crypto_sign(input_sm input_smlen_p input_m input_mlen input_sk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -532,7 +532,7 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_sign_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7614)
 
-  **Call shape:**
+  **Call shape [`crypto_sign_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7614):**
 
   ```lm2
   crypto\libsodium\crypto_sign_bytes()
@@ -546,10 +546,10 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_sign_detached`](../../docs/core_catalog/bindings/crypto.lm2#L3944)
 
-  **Call shape:**
+  **Call shape [`crypto_sign_detached`](../../docs/core_catalog/bindings/crypto.lm2#L3944):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_detached(sig := input_sig; siglen_p := input_siglen_p; m := input_m; mlen := input_mlen; sk := input_sk)
+  crypto\libsodium\crypto_sign_detached(input_sig input_siglen_p input_m input_mlen input_sk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -560,10 +560,10 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_sign_ed25519`](../../docs/core_catalog/bindings/crypto.lm2#L3979)
 
-  **Call shape:**
+  **Call shape [`crypto_sign_ed25519`](../../docs/core_catalog/bindings/crypto.lm2#L3979):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519(sm := input_sm; smlen_p := input_smlen_p; m := input_m; mlen := input_mlen; sk := input_sk)
+  crypto\libsodium\crypto_sign_ed25519(input_sm input_smlen_p input_m input_mlen input_sk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -574,7 +574,7 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_sign_ed25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7619)
 
-  **Call shape:**
+  **Call shape [`crypto_sign_ed25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7619):**
 
   ```lm2
   crypto\libsodium\crypto_sign_ed25519_bytes()
@@ -588,10 +588,10 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_sign_ed25519_detached`](../../docs/core_catalog/bindings/crypto.lm2#L3953)
 
-  **Call shape:**
+  **Call shape [`crypto_sign_ed25519_detached`](../../docs/core_catalog/bindings/crypto.lm2#L3953):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519_detached(sig := input_sig; siglen_p := input_siglen_p; m := input_m; mlen := input_mlen; sk := input_sk)
+  crypto\libsodium\crypto_sign_ed25519_detached(input_sig input_siglen_p input_m input_mlen input_sk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -602,10 +602,10 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_sign_ed25519_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L1849)
 
-  **Call shape:**
+  **Call shape [`crypto_sign_ed25519_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L1849):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519_keypair(pk := input_pk; sk := input_sk)
+  crypto\libsodium\crypto_sign_ed25519_keypair(input_pk input_sk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -616,7 +616,7 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_sign_ed25519_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7624)
 
-  **Call shape:**
+  **Call shape [`crypto_sign_ed25519_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7624):**
 
   ```lm2
   crypto\libsodium\crypto_sign_ed25519_messagebytes_max()
@@ -630,10 +630,10 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_sign_ed25519_open`](../../docs/core_catalog/bindings/crypto.lm2#L3909)
 
-  **Call shape:**
+  **Call shape [`crypto_sign_ed25519_open`](../../docs/core_catalog/bindings/crypto.lm2#L3909):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519_open(m := input_m; mlen_p := input_mlen_p; sm := input_sm; smlen := input_smlen; pk := input_pk)
+  crypto\libsodium\crypto_sign_ed25519_open(input_m input_mlen_p input_sm input_smlen input_pk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -644,10 +644,10 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_sign_ed25519_pk_to_curve25519`](../../docs/core_catalog/bindings/crypto.lm2#L3477)
 
-  **Call shape:**
+  **Call shape [`crypto_sign_ed25519_pk_to_curve25519`](../../docs/core_catalog/bindings/crypto.lm2#L3477):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519_pk_to_curve25519(curve25519_pk := input_curve25519_pk; ed25519_pk := input_ed25519_pk)
+  crypto\libsodium\crypto_sign_ed25519_pk_to_curve25519(input_curve25519_pk input_ed25519_pk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -658,7 +658,7 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_sign_ed25519_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7629)
 
-  **Call shape:**
+  **Call shape [`crypto_sign_ed25519_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7629):**
 
   ```lm2
   crypto\libsodium\crypto_sign_ed25519_publickeybytes()
@@ -672,7 +672,7 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_sign_ed25519_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7634)
 
-  **Call shape:**
+  **Call shape [`crypto_sign_ed25519_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7634):**
 
   ```lm2
   crypto\libsodium\crypto_sign_ed25519_secretkeybytes()
@@ -686,10 +686,10 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_sign_ed25519_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4443)
 
-  **Call shape:**
+  **Call shape [`crypto_sign_ed25519_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4443):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519_seed_keypair(pk := input_pk; sk := input_sk; seed := input_seed)
+  crypto\libsodium\crypto_sign_ed25519_seed_keypair(input_pk input_sk input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -700,7 +700,7 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_sign_ed25519_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7639)
 
-  **Call shape:**
+  **Call shape [`crypto_sign_ed25519_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7639):**
 
   ```lm2
   crypto\libsodium\crypto_sign_ed25519_seedbytes()
@@ -714,10 +714,10 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_sign_ed25519_sk_to_curve25519`](../../docs/core_catalog/bindings/crypto.lm2#L3488)
 
-  **Call shape:**
+  **Call shape [`crypto_sign_ed25519_sk_to_curve25519`](../../docs/core_catalog/bindings/crypto.lm2#L3488):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519_sk_to_curve25519(curve25519_sk := input_curve25519_sk; ed25519_sk := input_ed25519_sk)
+  crypto\libsodium\crypto_sign_ed25519_sk_to_curve25519(input_curve25519_sk input_ed25519_sk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -728,10 +728,10 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_sign_ed25519_sk_to_pk`](../../docs/core_catalog/bindings/crypto.lm2#L3527)
 
-  **Call shape:**
+  **Call shape [`crypto_sign_ed25519_sk_to_pk`](../../docs/core_catalog/bindings/crypto.lm2#L3527):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519_sk_to_pk(pk := input_pk; sk := input_sk)
+  crypto\libsodium\crypto_sign_ed25519_sk_to_pk(input_pk input_sk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -742,10 +742,10 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_sign_ed25519_sk_to_seed`](../../docs/core_catalog/bindings/crypto.lm2#L3627)
 
-  **Call shape:**
+  **Call shape [`crypto_sign_ed25519_sk_to_seed`](../../docs/core_catalog/bindings/crypto.lm2#L3627):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519_sk_to_seed(seed := input_seed; sk := input_sk)
+  crypto\libsodium\crypto_sign_ed25519_sk_to_seed(input_seed input_sk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -756,10 +756,10 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_sign_ed25519_verify_detached`](../../docs/core_catalog/bindings/crypto.lm2#L2506)
 
-  **Call shape:**
+  **Call shape [`crypto_sign_ed25519_verify_detached`](../../docs/core_catalog/bindings/crypto.lm2#L2506):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519_verify_detached(sig := input_sig; m := input_m; mlen := input_mlen; pk := input_pk)
+  crypto\libsodium\crypto_sign_ed25519_verify_detached(input_sig input_m input_mlen input_pk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -770,10 +770,10 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_sign_ed25519ph_final_create`](../../docs/core_catalog/bindings/crypto.lm2#L5733)
 
-  **Call shape:**
+  **Call shape [`crypto_sign_ed25519ph_final_create`](../../docs/core_catalog/bindings/crypto.lm2#L5733):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519ph_final_create(state := input_state; sig := input_sig; siglen_p := input_siglen_p; sk := input_sk)
+  crypto\libsodium\crypto_sign_ed25519ph_final_create(input_state input_sig input_siglen_p input_sk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -784,10 +784,10 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_sign_ed25519ph_final_verify`](../../docs/core_catalog/bindings/crypto.lm2#L5717)
 
-  **Call shape:**
+  **Call shape [`crypto_sign_ed25519ph_final_verify`](../../docs/core_catalog/bindings/crypto.lm2#L5717):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519ph_final_verify(state := input_state; sig := input_sig; pk := input_pk)
+  crypto\libsodium\crypto_sign_ed25519ph_final_verify(input_state input_sig input_pk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -798,10 +798,10 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_sign_ed25519ph_init`](../../docs/core_catalog/bindings/crypto.lm2#L7959)
 
-  **Call shape:**
+  **Call shape [`crypto_sign_ed25519ph_init`](../../docs/core_catalog/bindings/crypto.lm2#L7959):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519ph_init(state := input_state)
+  crypto\libsodium\crypto_sign_ed25519ph_init(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -812,7 +812,7 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_sign_ed25519ph_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7644)
 
-  **Call shape:**
+  **Call shape [`crypto_sign_ed25519ph_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7644):**
 
   ```lm2
   crypto\libsodium\crypto_sign_ed25519ph_statebytes()
@@ -826,10 +826,10 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_sign_ed25519ph_update`](../../docs/core_catalog/bindings/crypto.lm2#L5703)
 
-  **Call shape:**
+  **Call shape [`crypto_sign_ed25519ph_update`](../../docs/core_catalog/bindings/crypto.lm2#L5703):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519ph_update(state := input_state; m := input_m; mlen := input_mlen)
+  crypto\libsodium\crypto_sign_ed25519ph_update(input_state input_m input_mlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -840,10 +840,10 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_sign_edwards25519sha512batch`](../../docs/core_catalog/bindings/crypto.lm2#L3988)
 
-  **Call shape:**
+  **Call shape [`crypto_sign_edwards25519sha512batch`](../../docs/core_catalog/bindings/crypto.lm2#L3988):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_edwards25519sha512batch(sm := input_sm; smlen_p := input_smlen_p; m := input_m; mlen := input_mlen; sk := input_sk)
+  crypto\libsodium\crypto_sign_edwards25519sha512batch(input_sm input_smlen_p input_m input_mlen input_sk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -856,10 +856,10 @@ Key preparation, signing and verification use a matching variant and message for
 
   LCOV_EXCL_START
 
-  **Call shape:**
+  **Call shape [`crypto_sign_edwards25519sha512batch_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L1856):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_edwards25519sha512batch_keypair(pk := input_pk; sk := input_sk)
+  crypto\libsodium\crypto_sign_edwards25519sha512batch_keypair(input_pk input_sk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -870,10 +870,10 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_sign_edwards25519sha512batch_open`](../../docs/core_catalog/bindings/crypto.lm2#L3918)
 
-  **Call shape:**
+  **Call shape [`crypto_sign_edwards25519sha512batch_open`](../../docs/core_catalog/bindings/crypto.lm2#L3918):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_edwards25519sha512batch_open(m := input_m; mlen_p := input_mlen_p; sm := input_sm; smlen := input_smlen; pk := input_pk)
+  crypto\libsodium\crypto_sign_edwards25519sha512batch_open(input_m input_mlen_p input_sm input_smlen input_pk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -884,10 +884,10 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_sign_final_create`](../../docs/core_catalog/bindings/crypto.lm2#L5777)
 
-  **Call shape:**
+  **Call shape [`crypto_sign_final_create`](../../docs/core_catalog/bindings/crypto.lm2#L5777):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_final_create(state := input_state; sig := input_sig; siglen_p := input_siglen_p; sk := input_sk)
+  crypto\libsodium\crypto_sign_final_create(input_state input_sig input_siglen_p input_sk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -898,10 +898,10 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_sign_final_verify`](../../docs/core_catalog/bindings/crypto.lm2#L5761)
 
-  **Call shape:**
+  **Call shape [`crypto_sign_final_verify`](../../docs/core_catalog/bindings/crypto.lm2#L5761):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_final_verify(state := input_state; sig := input_sig; pk := input_pk)
+  crypto\libsodium\crypto_sign_final_verify(input_state input_sig input_pk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -912,10 +912,10 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_sign_init`](../../docs/core_catalog/bindings/crypto.lm2#L7969)
 
-  **Call shape:**
+  **Call shape [`crypto_sign_init`](../../docs/core_catalog/bindings/crypto.lm2#L7969):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_init(state := input_state)
+  crypto\libsodium\crypto_sign_init(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -926,10 +926,10 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_sign_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L1862)
 
-  **Call shape:**
+  **Call shape [`crypto_sign_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L1862):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_keypair(pk := input_pk; sk := input_sk)
+  crypto\libsodium\crypto_sign_keypair(input_pk input_sk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -940,7 +940,7 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_sign_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7649)
 
-  **Call shape:**
+  **Call shape [`crypto_sign_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7649):**
 
   ```lm2
   crypto\libsodium\crypto_sign_messagebytes_max()
@@ -954,10 +954,10 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_sign_open`](../../docs/core_catalog/bindings/crypto.lm2#L3927)
 
-  **Call shape:**
+  **Call shape [`crypto_sign_open`](../../docs/core_catalog/bindings/crypto.lm2#L3927):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_open(m := input_m; mlen_p := input_mlen_p; sm := input_sm; smlen := input_smlen; pk := input_pk)
+  crypto\libsodium\crypto_sign_open(input_m input_mlen_p input_sm input_smlen input_pk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -968,7 +968,7 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_sign_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6140)
 
-  **Call shape:**
+  **Call shape [`crypto_sign_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6140):**
 
   ```lm2
   crypto\libsodium\crypto_sign_primitive()
@@ -982,7 +982,7 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_sign_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7654)
 
-  **Call shape:**
+  **Call shape [`crypto_sign_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7654):**
 
   ```lm2
   crypto\libsodium\crypto_sign_publickeybytes()
@@ -996,7 +996,7 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_sign_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7659)
 
-  **Call shape:**
+  **Call shape [`crypto_sign_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7659):**
 
   ```lm2
   crypto\libsodium\crypto_sign_secretkeybytes()
@@ -1010,10 +1010,10 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_sign_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4450)
 
-  **Call shape:**
+  **Call shape [`crypto_sign_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4450):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_seed_keypair(pk := input_pk; sk := input_sk; seed := input_seed)
+  crypto\libsodium\crypto_sign_seed_keypair(input_pk input_sk input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1024,7 +1024,7 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_sign_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7664)
 
-  **Call shape:**
+  **Call shape [`crypto_sign_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7664):**
 
   ```lm2
   crypto\libsodium\crypto_sign_seedbytes()
@@ -1038,7 +1038,7 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_sign_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7669)
 
-  **Call shape:**
+  **Call shape [`crypto_sign_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7669):**
 
   ```lm2
   crypto\libsodium\crypto_sign_statebytes()
@@ -1052,10 +1052,10 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_sign_update`](../../docs/core_catalog/bindings/crypto.lm2#L5747)
 
-  **Call shape:**
+  **Call shape [`crypto_sign_update`](../../docs/core_catalog/bindings/crypto.lm2#L5747):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_update(state := input_state; m := input_m; mlen := input_mlen)
+  crypto\libsodium\crypto_sign_update(input_state input_m input_mlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1066,10 +1066,10 @@ Key preparation, signing and verification use a matching variant and message for
 
 - [`crypto\crypto_sign_verify_detached`](../../docs/core_catalog/bindings/crypto.lm2#L2514)
 
-  **Call shape:**
+  **Call shape [`crypto_sign_verify_detached`](../../docs/core_catalog/bindings/crypto.lm2#L2514):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_verify_detached(sig := input_sig; m := input_m; mlen := input_mlen; pk := input_pk)
+  crypto\libsodium\crypto_sign_verify_detached(input_sig input_m input_mlen input_pk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1096,10 +1096,10 @@ Select a key and message or hash format; verification reports whether the signat
 
   NOTE: Do not use the result of this function directly for key exchange.
 
-  **Call shape:**
+  **Call shape [`crypto_scalarmult_ed25519`](../../docs/core_catalog/bindings/crypto.lm2#L3233):**
 
   ```lm2
-  crypto\libsodium\crypto_scalarmult_ed25519(q := input_q; n := input_n; p := input_p)
+  crypto\libsodium\crypto_scalarmult_ed25519(input_q input_n input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1110,10 +1110,10 @@ Select a key and message or hash format; verification reports whether the signat
 
 - [`crypto\crypto_scalarmult_ed25519_base`](../../docs/core_catalog/bindings/crypto.lm2#L3569)
 
-  **Call shape:**
+  **Call shape [`crypto_scalarmult_ed25519_base`](../../docs/core_catalog/bindings/crypto.lm2#L3569):**
 
   ```lm2
-  crypto\libsodium\crypto_scalarmult_ed25519_base(q := input_q; n := input_n)
+  crypto\libsodium\crypto_scalarmult_ed25519_base(input_q input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1124,10 +1124,10 @@ Select a key and message or hash format; verification reports whether the signat
 
 - [`crypto\crypto_scalarmult_ed25519_base_noclamp`](../../docs/core_catalog/bindings/crypto.lm2#L3575)
 
-  **Call shape:**
+  **Call shape [`crypto_scalarmult_ed25519_base_noclamp`](../../docs/core_catalog/bindings/crypto.lm2#L3575):**
 
   ```lm2
-  crypto\libsodium\crypto_scalarmult_ed25519_base_noclamp(q := input_q; n := input_n)
+  crypto\libsodium\crypto_scalarmult_ed25519_base_noclamp(input_q input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1138,7 +1138,7 @@ Select a key and message or hash format; verification reports whether the signat
 
 - [`crypto\crypto_scalarmult_ed25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7450)
 
-  **Call shape:**
+  **Call shape [`crypto_scalarmult_ed25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7450):**
 
   ```lm2
   crypto\libsodium\crypto_scalarmult_ed25519_bytes()
@@ -1152,10 +1152,10 @@ Select a key and message or hash format; verification reports whether the signat
 
 - [`crypto\crypto_scalarmult_ed25519_noclamp`](../../docs/core_catalog/bindings/crypto.lm2#L3240)
 
-  **Call shape:**
+  **Call shape [`crypto_scalarmult_ed25519_noclamp`](../../docs/core_catalog/bindings/crypto.lm2#L3240):**
 
   ```lm2
-  crypto\libsodium\crypto_scalarmult_ed25519_noclamp(q := input_q; n := input_n; p := input_p)
+  crypto\libsodium\crypto_scalarmult_ed25519_noclamp(input_q input_n input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1166,7 +1166,7 @@ Select a key and message or hash format; verification reports whether the signat
 
 - [`crypto\crypto_scalarmult_ed25519_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7455)
 
-  **Call shape:**
+  **Call shape [`crypto_scalarmult_ed25519_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7455):**
 
   ```lm2
   crypto\libsodium\crypto_scalarmult_ed25519_scalarbytes()
@@ -1180,10 +1180,10 @@ Select a key and message or hash format; verification reports whether the signat
 
 - [`crypto\crypto_sha512`](../../docs/core_catalog/bindings/crypto.lm2#L23687)
 
-  **Call shape:**
+  **Call shape [`crypto_sha512`](../../docs/core_catalog/bindings/crypto.lm2#L23687):**
 
   ```lm2
-  crypto\monocypher\crypto_sha512(hash := input_hash; message := input_message; message_size := input_message_size)
+  crypto\monocypher\crypto_sha512(input_hash input_message input_message_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1194,10 +1194,10 @@ Select a key and message or hash format; verification reports whether the signat
 
 - [`crypto\crypto_sha512_final`](../../docs/core_catalog/bindings/crypto.lm2#L23963)
 
-  **Call shape:**
+  **Call shape [`crypto_sha512_final`](../../docs/core_catalog/bindings/crypto.lm2#L23963):**
 
   ```lm2
-  crypto\monocypher\crypto_sha512_final(ctx := input_ctx; hash := input_hash)
+  crypto\monocypher\crypto_sha512_final(input_ctx input_hash)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1208,10 +1208,10 @@ Select a key and message or hash format; verification reports whether the signat
 
 - [`crypto\crypto_sha512_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L23761)
 
-  **Call shape:**
+  **Call shape [`crypto_sha512_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L23761):**
 
   ```lm2
-  crypto\monocypher\crypto_sha512_hmac(hmac := input_hmac; key := input_key; key_size := input_key_size; message := input_message; message_size := input_message_size)
+  crypto\monocypher\crypto_sha512_hmac(input_hmac input_key input_key_size input_message input_message_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1222,10 +1222,10 @@ Select a key and message or hash format; verification reports whether the signat
 
 - [`crypto\crypto_sha512_hmac_final`](../../docs/core_catalog/bindings/crypto.lm2#L23999)
 
-  **Call shape:**
+  **Call shape [`crypto_sha512_hmac_final`](../../docs/core_catalog/bindings/crypto.lm2#L23999):**
 
   ```lm2
-  crypto\monocypher\crypto_sha512_hmac_final(ctx := input_ctx; hmac := input_hmac)
+  crypto\monocypher\crypto_sha512_hmac_final(input_ctx input_hmac)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1236,10 +1236,10 @@ Select a key and message or hash format; verification reports whether the signat
 
 - [`crypto\crypto_sha512_hmac_init`](../../docs/core_catalog/bindings/crypto.lm2#L23976)
 
-  **Call shape:**
+  **Call shape [`crypto_sha512_hmac_init`](../../docs/core_catalog/bindings/crypto.lm2#L23976):**
 
   ```lm2
-  crypto\monocypher\crypto_sha512_hmac_init(ctx := input_ctx; key := input_key; key_size := input_key_size)
+  crypto\monocypher\crypto_sha512_hmac_init(input_ctx input_key input_key_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1250,10 +1250,10 @@ Select a key and message or hash format; verification reports whether the signat
 
 - [`crypto\crypto_sha512_hmac_update`](../../docs/core_catalog/bindings/crypto.lm2#L23988)
 
-  **Call shape:**
+  **Call shape [`crypto_sha512_hmac_update`](../../docs/core_catalog/bindings/crypto.lm2#L23988):**
 
   ```lm2
-  crypto\monocypher\crypto_sha512_hmac_update(ctx := input_ctx; message := input_message; message_size := input_message_size)
+  crypto\monocypher\crypto_sha512_hmac_update(input_ctx input_message input_message_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1266,10 +1266,10 @@ Select a key and message or hash format; verification reports whether the signat
 
   SHA 512 -------
 
-  **Call shape:**
+  **Call shape [`crypto_sha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L24231):**
 
   ```lm2
-  crypto\monocypher\crypto_sha512_init(ctx := input_ctx)
+  crypto\monocypher\crypto_sha512_init(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1280,10 +1280,10 @@ Select a key and message or hash format; verification reports whether the signat
 
 - [`crypto\crypto_sha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L23952)
 
-  **Call shape:**
+  **Call shape [`crypto_sha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L23952):**
 
   ```lm2
-  crypto\monocypher\crypto_sha512_update(ctx := input_ctx; message := input_message; message_size := input_message_size)
+  crypto\monocypher\crypto_sha512_update(input_ctx input_message input_message_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1296,10 +1296,10 @@ Select a key and message or hash format; verification reports whether the signat
 
   Conversion to EdDSA
 
-  **Call shape:**
+  **Call shape [`crypto_x25519_to_eddsa`](../../docs/core_catalog/bindings/crypto.lm2#L23545):**
 
   ```lm2
-  crypto\monocypher\crypto_x25519_to_eddsa(eddsa := input_eddsa; x25519 := input_x25519)
+  crypto\monocypher\crypto_x25519_to_eddsa(input_eddsa input_x25519)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1315,10 +1315,10 @@ Select a key and message or hash format; verification reports whether the signat
   **Result:** `0` on success.
   A non-zero error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_lms_calculate_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L17178):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_lms_calculate_public_key(ctx := input_ctx; priv_ctx := input_priv_ctx)
+  crypto\mbedtls\mbedtls_lms_calculate_public_key(input_ctx input_priv_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1334,10 +1334,10 @@ Select a key and message or hash format; verification reports whether the signat
   **Result:** `0` on success.
   A non-zero error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_lms_export_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L10955):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_lms_export_public_key(ctx := input_ctx; key := input_key; key_size := input_key_size; key_len := input_key_len)
+  crypto\mbedtls\mbedtls_lms_export_public_key(input_ctx input_key input_key_size input_key_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1353,10 +1353,10 @@ Select a key and message or hash format; verification reports whether the signat
   **Result:** `0` on success.
   A non-zero error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_lms_generate_private_key`](../../docs/core_catalog/bindings/crypto.lm2#L17136):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_lms_generate_private_key(ctx := input_ctx; type := input_type; otstype := input_otstype; f_rng := input_f_rng; p_rng := input_p_rng; seed := input_seed; seed_size := input_seed_size)
+  crypto\mbedtls\mbedtls_lms_generate_private_key(input_ctx input_type input_otstype input_f_rng input_p_rng input_seed input_seed_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1372,10 +1372,10 @@ Select a key and message or hash format; verification reports whether the signat
   **Result:** `0` on success.
   A non-zero error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_lms_import_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L17195):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_lms_import_public_key(ctx := input_ctx; key := input_key; key_size := input_key_size)
+  crypto\mbedtls\mbedtls_lms_import_public_key(input_ctx input_key input_key_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1388,10 +1388,10 @@ Select a key and message or hash format; verification reports whether the signat
 
   This function uninitializes an LMS private context
 
-  **Call shape:**
+  **Call shape [`mbedtls_lms_private_free`](../../docs/core_catalog/bindings/crypto.lm2#L21334):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_lms_private_free(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_lms_private_free(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1404,10 +1404,10 @@ Select a key and message or hash format; verification reports whether the signat
 
   This function initializes an LMS private context
 
-  **Call shape:**
+  **Call shape [`mbedtls_lms_private_init`](../../docs/core_catalog/bindings/crypto.lm2#L21340):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_lms_private_init(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_lms_private_init(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1420,10 +1420,10 @@ Select a key and message or hash format; verification reports whether the signat
 
   This function uninitializes an LMS public context
 
-  **Call shape:**
+  **Call shape [`mbedtls_lms_public_free`](../../docs/core_catalog/bindings/crypto.lm2#L21350):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_lms_public_free(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_lms_public_free(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1436,10 +1436,10 @@ Select a key and message or hash format; verification reports whether the signat
 
   This function initializes an LMS public context
 
-  **Call shape:**
+  **Call shape [`mbedtls_lms_public_init`](../../docs/core_catalog/bindings/crypto.lm2#L21356):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_lms_public_init(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_lms_public_init(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1455,10 +1455,10 @@ Select a key and message or hash format; verification reports whether the signat
   **Result:** `0` on success.
   A non-zero error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_lms_sign`](../../docs/core_catalog/bindings/crypto.lm2#L17163):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_lms_sign(ctx := input_ctx; f_rng := input_f_rng; p_rng := input_p_rng; msg := input_msg; msg_size := input_msg_size; sig := input_sig; sig_size := input_sig_size; sig_len := input_sig_len)
+  crypto\mbedtls\mbedtls_lms_sign(input_ctx input_f_rng input_p_rng input_msg input_msg_size input_sig input_sig_size input_sig_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1474,10 +1474,10 @@ Select a key and message or hash format; verification reports whether the signat
   **Result:** `0` on successful verification.
   A non-zero error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_lms_verify`](../../docs/core_catalog/bindings/crypto.lm2#L10976):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_lms_verify(ctx := input_ctx; msg := input_msg; msg_size := input_msg_size; sig := input_sig; sig_size := input_sig_size)
+  crypto\mbedtls\mbedtls_lms_verify(input_ctx input_msg input_msg_size input_sig input_sig_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1494,10 +1494,10 @@ Select a key and message or hash format; verification reports whether the signat
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if memory allocation failed.
   Another negative error code on other kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_safe_cond_assign`](../../docs/core_catalog/bindings/crypto.lm2#L17477):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_safe_cond_assign(X := input_X; Y := input_Y; assign := input_assign)
+  crypto\mbedtls\mbedtls_mpi_safe_cond_assign(input_X input_Y input_assign)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1512,10 +1512,10 @@ Select a key and message or hash format; verification reports whether the signat
 
   **Result:** 0 on success, or a specific error code.
 
-  **Call shape:**
+  **Call shape [`mbedtls_pk_sign`](../../docs/core_catalog/bindings/crypto.lm2#L18250):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_sign(ctx := input_ctx; md_alg := input_md_alg; hash := input_hash; hash_len := input_hash_len; sig := input_sig; sig_size := input_sig_size; sig_len := input_sig_len; f_rng := input_f_rng; p_rng := input_p_rng)
+  crypto\mbedtls\mbedtls_pk_sign(input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_size input_sig_len input_f_rng input_p_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1530,10 +1530,10 @@ Select a key and message or hash format; verification reports whether the signat
 
   **Result:** 0 on success, or a specific error code.
 
-  **Call shape:**
+  **Call shape [`mbedtls_pk_sign_ext`](../../docs/core_catalog/bindings/crypto.lm2#L13075):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_sign_ext(pk_type := input_pk_type; ctx := input_ctx; md_alg := input_md_alg; hash := input_hash; hash_len := input_hash_len; sig := input_sig; sig_size := input_sig_size; sig_len := input_sig_len; f_rng := input_f_rng; p_rng := input_p_rng)
+  crypto\mbedtls\mbedtls_pk_sign_ext(input_pk_type input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_size input_sig_len input_f_rng input_p_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1550,10 +1550,10 @@ Select a key and message or hash format; verification reports whether the signat
   #MBEDTLS_ERR_ECP_IN_PROGRESS if maximum number of
   operations was reached: see `mbedtls_ecp_set_max_ops`().
 
-  **Call shape:**
+  **Call shape [`mbedtls_pk_sign_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L18170):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_sign_restartable(ctx := input_ctx; md_alg := input_md_alg; hash := input_hash; hash_len := input_hash_len; sig := input_sig; sig_size := input_sig_size; sig_len := input_sig_len; f_rng := input_f_rng; p_rng := input_p_rng; rs_ctx := input_rs_ctx)
+  crypto\mbedtls\mbedtls_pk_sign_restartable(input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_size input_sig_len input_f_rng input_p_rng input_rs_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1568,10 +1568,10 @@ Select a key and message or hash format; verification reports whether the signat
 
   **Result:** 0 if the signature verifies, or a negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_pkcs7_signed_data_verify`](../../docs/core_catalog/bindings/crypto.lm2#L18288):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pkcs7_signed_data_verify(pkcs7 := input_pkcs7; cert := input_cert; data := input_data; datalen := input_datalen)
+  crypto\mbedtls\mbedtls_pkcs7_signed_data_verify(input_pkcs7 input_cert input_data input_datalen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1586,10 +1586,10 @@ Select a key and message or hash format; verification reports whether the signat
 
   **Result:** 0 if the signature verifies, or a negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_pkcs7_signed_hash_verify`](../../docs/core_catalog/bindings/crypto.lm2#L18305):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pkcs7_signed_hash_verify(pkcs7 := input_pkcs7; cert := input_cert; hash := input_hash; hashlen := input_hashlen)
+  crypto\mbedtls\mbedtls_pkcs7_signed_hash_verify(input_pkcs7 input_cert input_hash input_hashlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1605,10 +1605,10 @@ Select a key and message or hash format; verification reports whether the signat
   **Result:** `0` if the signing operation was successful.
   An `MBEDTLS_ERR_RSA_XXX` error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_rsa_pkcs1_sign`](../../docs/core_catalog/bindings/crypto.lm2#L18788):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_rsa_pkcs1_sign(ctx := input_ctx; f_rng := input_f_rng; p_rng := input_p_rng; md_alg := input_md_alg; hashlen := input_hashlen; hash := input_hash; sig := input_sig)
+  crypto\mbedtls\mbedtls_rsa_pkcs1_sign(input_ctx input_f_rng input_p_rng input_md_alg input_hashlen input_hash input_sig)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1624,10 +1624,10 @@ Select a key and message or hash format; verification reports whether the signat
   **Result:** `0` if the signing operation was successful.
   An `MBEDTLS_ERR_RSA_XXX` error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_rsa_rsassa_pkcs1_v15_sign`](../../docs/core_catalog/bindings/crypto.lm2#L18808):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_rsa_rsassa_pkcs1_v15_sign(ctx := input_ctx; f_rng := input_f_rng; p_rng := input_p_rng; md_alg := input_md_alg; hashlen := input_hashlen; hash := input_hash; sig := input_sig)
+  crypto\mbedtls\mbedtls_rsa_rsassa_pkcs1_v15_sign(input_ctx input_f_rng input_p_rng input_md_alg input_hashlen input_hash input_sig)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1643,10 +1643,10 @@ Select a key and message or hash format; verification reports whether the signat
   **Result:** `0` if the signing operation was successful.
   An `MBEDTLS_ERR_RSA_XXX` error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_rsa_rsassa_pss_sign`](../../docs/core_catalog/bindings/crypto.lm2#L18827):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_rsa_rsassa_pss_sign(ctx := input_ctx; f_rng := input_f_rng; p_rng := input_p_rng; md_alg := input_md_alg; hashlen := input_hashlen; hash := input_hash; sig := input_sig)
+  crypto\mbedtls\mbedtls_rsa_rsassa_pss_sign(input_ctx input_f_rng input_p_rng input_md_alg input_hashlen input_hash input_sig)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1662,10 +1662,10 @@ Select a key and message or hash format; verification reports whether the signat
   **Result:** `0` if the signing operation was successful.
   An `MBEDTLS_ERR_RSA_XXX` error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_rsa_rsassa_pss_sign_ext`](../../docs/core_catalog/bindings/crypto.lm2#L18758):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_rsa_rsassa_pss_sign_ext(ctx := input_ctx; f_rng := input_f_rng; p_rng := input_p_rng; md_alg := input_md_alg; hashlen := input_hashlen; hash := input_hash; saltlen := input_saltlen; sig := input_sig)
+  crypto\mbedtls\mbedtls_rsa_rsassa_pss_sign_ext(input_ctx input_f_rng input_p_rng input_md_alg input_hashlen input_hash input_saltlen input_sig)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1691,10 +1691,10 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   **Result:** `1` if the group can be used, `0` otherwise
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecdsa_can_do`](../../docs/core_catalog/bindings/crypto.lm2#L9859):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_can_do(gid := input_gid)
+  crypto\mbedtls\mbedtls_ecdsa_can_do(input_gid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1714,10 +1714,10 @@ An ECDSA context connects curve parameters, a key and the message hash.
   #MBEDTLS_ERR_ASN1_INVALID_DATA if the data in
   An `MBEDTLS_ERR_ASN1_xxx` error code if
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecdsa_der_to_raw`](../../docs/core_catalog/bindings/crypto.lm2#L20560):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_der_to_raw(bits := input_bits; der := input_der; der_len := input_der_len; raw := input_raw; raw_size := input_raw_size; raw_len := input_raw_len)
+  crypto\mbedtls\mbedtls_ecdsa_der_to_raw(input_bits input_der input_der_len input_raw input_raw_size input_raw_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1750,6 +1750,14 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`mbedtls_ecdsa_free`](../../docs/core_catalog/bindings/crypto.lm2#L21164):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_ecdsa_free(input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [ecdsa.c:804](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecdsa.c#L804) · [ecdsa.h:642](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L642)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8f853deb2e8076cf).
@@ -1761,10 +1769,10 @@ An ECDSA context connects curve parameters, a key and the message hash.
   **Result:** `0` on success.
   An `MBEDTLS_ERR_ECP_XXX` code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecdsa_from_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L15968):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_from_keypair(ctx := input_ctx; key := input_key)
+  crypto\mbedtls\mbedtls_ecdsa_from_keypair(input_ctx input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1800,6 +1808,14 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`mbedtls_ecdsa_genkey`](../../docs/core_catalog/bindings/crypto.lm2#L16040):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_ecdsa_genkey(input_ctx input_gid input_f_rng input_p_rng)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [ecdsa.h:597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L597) · [ecdsa.h:613](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L613)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_141e1902bb439490).
@@ -1828,6 +1844,14 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`mbedtls_ecdsa_init`](../../docs/core_catalog/bindings/crypto.lm2#L21170):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_ecdsa_init(input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [ecdsa.c:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecdsa.c#L796) · [ecdsa.h:634](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L634)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0959a065d2bc5b94).
@@ -1843,10 +1867,10 @@ An ECDSA context connects curve parameters, a key and the message hash.
   #MBEDTLS_ERR_ASN1_INVALID_DATA if one of the
   numbers in the signature is 0.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecdsa_raw_to_der`](../../docs/core_catalog/bindings/crypto.lm2#L20587):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_raw_to_der(bits := input_bits; raw := input_raw; raw_len := input_raw_len; der := input_der; der_size := input_der_size; der_len := input_der_len)
+  crypto\mbedtls\mbedtls_ecdsa_raw_to_der(input_bits input_raw input_raw_len input_der input_der_size input_der_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1886,6 +1910,14 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`mbedtls_ecdsa_read_signature`](../../docs/core_catalog/bindings/crypto.lm2#L15993):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_ecdsa_read_signature(input_ctx input_hash input_hlen input_sig input_slen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [ecdsa.c:691](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecdsa.c#L691) · [ecdsa.h:530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L530)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9c3c5b0aadc4e2ca).
@@ -1903,10 +1935,10 @@ An ECDSA context connects curve parameters, a key and the message hash.
   Another `MBEDTLS_ERR_ECP_XXX` or `MBEDTLS_ERR_MPI_XXX`
   error code on failure for any other reason.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecdsa_read_signature_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16022):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_read_signature_restartable(ctx := input_ctx; hash := input_hash; hlen := input_hlen; sig := input_sig; slen := input_slen; rs_ctx := input_rs_ctx)
+  crypto\mbedtls\mbedtls_ecdsa_read_signature_restartable(input_ctx input_hash input_hlen input_sig input_slen input_rs_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1919,10 +1951,10 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   Free the components of a restart context.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecdsa_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L21181):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_restart_free(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_ecdsa_restart_free(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1935,10 +1967,10 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   Initialize a restart context.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecdsa_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L21187):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_restart_init(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_ecdsa_restart_init(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1955,10 +1987,10 @@ An ECDSA context connects curve parameters, a key and the message hash.
   An `MBEDTLS_ERR_ECP_XXX`
   or `MBEDTLS_MPI_XXX` error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecdsa_sign`](../../docs/core_catalog/bindings/crypto.lm2#L16595):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_sign(grp := input_grp; r := input_r; s := input_s; d := input_d; buf := input_buf; blen := input_blen; f_rng := input_f_rng; p_rng := input_p_rng)
+  crypto\mbedtls\mbedtls_ecdsa_sign(input_grp input_r input_s input_d input_buf input_blen input_f_rng input_p_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1975,10 +2007,10 @@ An ECDSA context connects curve parameters, a key and the message hash.
   An `MBEDTLS_ERR_ECP_XXX` or `MBEDTLS_MPI_XXX`
   error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecdsa_sign_det_ext`](../../docs/core_catalog/bindings/crypto.lm2#L16663):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_sign_det_ext(grp := input_grp; r := input_r; s := input_s; d := input_d; buf := input_buf; blen := input_blen; md_alg := input_md_alg; f_rng_blind := input_f_rng_blind; p_rng_blind := input_p_rng_blind)
+  crypto\mbedtls\mbedtls_ecdsa_sign_det_ext(input_grp input_r input_s input_d input_buf input_blen input_md_alg input_f_rng_blind input_p_rng_blind)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1999,10 +2031,10 @@ An ECDSA context connects curve parameters, a key and the message hash.
   MBEDTLS_ERR_MPI_XXX or `MBEDTLS_ERR_ASN1_XXX`
   error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecdsa_sign_det_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16631):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_sign_det_restartable(grp := input_grp; r := input_r; s := input_s; d := input_d; buf := input_buf; blen := input_blen; md_alg := input_md_alg; f_rng_blind := input_f_rng_blind; p_rng_blind := input_p_rng_blind; rs_ctx := input_rs_ctx)
+  crypto\mbedtls\mbedtls_ecdsa_sign_det_restartable(input_grp input_r input_s input_d input_buf input_blen input_md_alg input_f_rng_blind input_p_rng_blind input_rs_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2023,10 +2055,10 @@ An ECDSA context connects curve parameters, a key and the message hash.
   MBEDTLS_ERR_MPI_XXX or `MBEDTLS_ERR_ASN1_XXX`
   error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecdsa_sign_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16701):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_sign_restartable(grp := input_grp; r := input_r; s := input_s; d := input_d; buf := input_buf; blen := input_blen; f_rng := input_f_rng; p_rng := input_p_rng; f_rng_blind := input_f_rng_blind; p_rng_blind := input_p_rng_blind; rs_ctx := input_rs_ctx)
+  crypto\mbedtls\mbedtls_ecdsa_sign_restartable(input_grp input_r input_s input_d input_buf input_blen input_f_rng input_p_rng input_f_rng_blind input_p_rng_blind input_rs_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2043,10 +2075,10 @@ An ECDSA context connects curve parameters, a key and the message hash.
   An `MBEDTLS_ERR_ECP_XXX` or `MBEDTLS_MPI_XXX`
   error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecdsa_verify`](../../docs/core_catalog/bindings/crypto.lm2#L16318):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_verify(grp := input_grp; buf := input_buf; blen := input_blen; Q := input_Q; r := input_r; s := input_s)
+  crypto\mbedtls\mbedtls_ecdsa_verify(input_grp input_buf input_blen input_Q input_r input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2065,10 +2097,10 @@ An ECDSA context connects curve parameters, a key and the message hash.
   An `MBEDTLS_ERR_ECP_XXX` or `MBEDTLS_MPI_XXX`
   error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecdsa_verify_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16346):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_verify_restartable(grp := input_grp; buf := input_buf; blen := input_blen; Q := input_Q; r := input_r; s := input_s; rs_ctx := input_rs_ctx)
+  crypto\mbedtls\mbedtls_ecdsa_verify_restartable(input_grp input_buf input_blen input_Q input_r input_s input_rs_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2104,6 +2136,14 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`mbedtls_ecdsa_write_signature`](../../docs/core_catalog/bindings/crypto.lm2#L16074):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_ecdsa_write_signature(input_ctx input_md_alg input_hash input_hlen input_sig input_sig_size input_slen input_f_rng input_p_rng)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [ecdsa.h:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L425) · [ecdsa.h:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L474)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_fb7b3ec2a8d82e19).
@@ -2117,10 +2157,10 @@ An ECDSA context connects curve parameters, a key and the message hash.
   operations was reached: see `mbedtls_ecp_set_max_ops`().
   Another `MBEDTLS_ERR_ECP_XXX`, `MBEDTLS_ERR_MPI_XXX` or
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecdsa_write_signature_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16111):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_write_signature_restartable(ctx := input_ctx; md_alg := input_md_alg; hash := input_hash; hlen := input_hlen; sig := input_sig; sig_size := input_sig_size; slen := input_slen; f_rng := input_f_rng; p_rng := input_p_rng; rs_ctx := input_rs_ctx)
+  crypto\mbedtls\mbedtls_ecdsa_write_signature_restartable(input_ctx input_md_alg input_hash input_hlen input_sig input_sig_size input_slen input_f_rng input_p_rng input_rs_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2180,6 +2220,14 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`psa_mac_sign_finish`](../../docs/core_catalog/bindings/crypto.lm2#L20119):**
+
+  ```lm2
+  crypto\mbedtls\psa_mac_sign_finish(input_operation input_mac input_mac_size input_mac_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [crypto.h:1469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1469) · [crypto.h:1514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1514)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_302d9355181427fb).
@@ -2226,6 +2274,14 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`psa_mac_sign_setup`](../../docs/core_catalog/bindings/crypto.lm2#L20075):**
+
+  ```lm2
+  crypto\mbedtls\psa_mac_sign_setup(input_operation input_key input_alg)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [crypto.h:1315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1315) · [crypto.h:1373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1373)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6ae960f8bc813cac).
@@ -2256,10 +2312,10 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_sign_hash`](../../docs/core_catalog/bindings/crypto.lm2#L13250):**
 
   ```lm2
-  crypto\mbedtls\psa_sign_hash(key := input_key; alg := input_alg; hash := input_hash; hash_length := input_hash_length; signature := input_signature; signature_size := input_signature_size; signature_length := input_signature_length)
+  crypto\mbedtls\psa_sign_hash(input_key input_alg input_hash input_hash_length input_signature input_signature_size input_signature_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2281,10 +2337,10 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_sign_hash_abort`](../../docs/core_catalog/bindings/crypto.lm2#L21840):**
 
   ```lm2
-  crypto\mbedtls\psa_sign_hash_abort(operation := input_operation)
+  crypto\mbedtls\psa_sign_hash_abort(input_operation)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2331,10 +2387,10 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   implementation-dependent whether a failure to initialize results in
   this error code.
 
-  **Call shape:**
+  **Call shape [`psa_sign_hash_complete`](../../docs/core_catalog/bindings/crypto.lm2#L20422):**
 
   ```lm2
-  crypto\mbedtls\psa_sign_hash_complete(operation := input_operation; signature := input_signature; signature_size := input_signature_size; signature_length := input_signature_length)
+  crypto\mbedtls\psa_sign_hash_complete(input_operation input_signature input_signature_size input_signature_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2350,10 +2406,10 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   **Result:** Number of ops that the operation has taken so
   far.
 
-  **Call shape:**
+  **Call shape [`psa_sign_hash_get_num_ops`](../../docs/core_catalog/bindings/crypto.lm2#L9771):**
 
   ```lm2
-  crypto\mbedtls\psa_sign_hash_get_num_ops(operation := input_operation)
+  crypto\mbedtls\psa_sign_hash_get_num_ops(input_operation)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2364,7 +2420,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
 
 - [`crypto\psa_sign_hash_interruptible_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20656)
 
-  **Call shape:**
+  **Call shape [`psa_sign_hash_interruptible_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20656):**
 
   ```lm2
   crypto\mbedtls\psa_sign_hash_interruptible_operation_init()
@@ -2406,10 +2462,10 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_sign_hash_start`](../../docs/core_catalog/bindings/crypto.lm2#L20387):**
 
   ```lm2
-  crypto\mbedtls\psa_sign_hash_start(operation := input_operation; key := input_key; alg := input_alg; hash := input_hash; hash_length := input_hash_length)
+  crypto\mbedtls\psa_sign_hash_start(input_operation input_key input_alg input_hash input_hash_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2448,10 +2504,10 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_sign_message`](../../docs/core_catalog/bindings/crypto.lm2#L13374):**
 
   ```lm2
-  crypto\mbedtls\psa_sign_message(key := input_key; alg := input_alg; input := input_input; input_length := input_input_length; signature := input_signature; signature_size := input_signature_size; signature_length := input_signature_length)
+  crypto\mbedtls\psa_sign_message(input_key input_alg input_input input_input_length input_signature input_signature_size input_signature_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2486,10 +2542,10 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_verify_message`](../../docs/core_catalog/bindings/crypto.lm2#L13466):**
 
   ```lm2
-  crypto\mbedtls\psa_verify_message(key := input_key; alg := input_alg; input := input_input; input_length := input_input_length; signature := input_signature; signature_length := input_signature_length)
+  crypto\mbedtls\psa_verify_message(input_key input_alg input_input input_input_length input_signature input_signature_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2521,10 +2577,10 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_verify_hash`](../../docs/core_catalog/bindings/crypto.lm2#L13405):**
 
   ```lm2
-  crypto\mbedtls\psa_verify_hash(key := input_key; alg := input_alg; hash := input_hash; hash_length := input_hash_length; signature := input_signature; signature_length := input_signature_length)
+  crypto\mbedtls\psa_verify_hash(input_key input_alg input_hash input_hash_length input_signature input_signature_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2546,10 +2602,10 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_verify_hash_abort`](../../docs/core_catalog/bindings/crypto.lm2#L21854):**
 
   ```lm2
-  crypto\mbedtls\psa_verify_hash_abort(operation := input_operation)
+  crypto\mbedtls\psa_verify_hash_abort(input_operation)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2593,10 +2649,10 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   implementation-dependent whether a failure to initialize results in
   this error code.
 
-  **Call shape:**
+  **Call shape [`psa_verify_hash_complete`](../../docs/core_catalog/bindings/crypto.lm2#L21875):**
 
   ```lm2
-  crypto\mbedtls\psa_verify_hash_complete(operation := input_operation)
+  crypto\mbedtls\psa_verify_hash_complete(input_operation)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2612,10 +2668,10 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   **Result:** Number of ops that the operation has taken so
   far.
 
-  **Call shape:**
+  **Call shape [`psa_verify_hash_get_num_ops`](../../docs/core_catalog/bindings/crypto.lm2#L9786):**
 
   ```lm2
-  crypto\mbedtls\psa_verify_hash_get_num_ops(operation := input_operation)
+  crypto\mbedtls\psa_verify_hash_get_num_ops(input_operation)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2626,7 +2682,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
 
 - [`crypto\psa_verify_hash_interruptible_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20664)
 
-  **Call shape:**
+  **Call shape [`psa_verify_hash_interruptible_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20664):**
 
   ```lm2
   crypto\mbedtls\psa_verify_hash_interruptible_operation_init()
@@ -2669,10 +2725,10 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_verify_hash_start`](../../docs/core_catalog/bindings/crypto.lm2#L20458):**
 
   ```lm2
-  crypto\mbedtls\psa_verify_hash_start(operation := input_operation; key := input_key; alg := input_alg; hash := input_hash; hash_length := input_hash_length; signature := input_signature; signature_length := input_signature_length)
+  crypto\mbedtls\psa_verify_hash_start(input_operation input_key input_alg input_hash input_hash_length input_signature input_signature_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

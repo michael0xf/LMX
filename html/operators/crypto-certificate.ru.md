@@ -45,10 +45,10 @@
 
   **Результат:** 0 в случае успеха или конкретный error code X509 или PEM.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_crl_parse`](../../docs/core_catalog/bindings/crypto.lm2#L592):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crl_parse(chain := input_chain; buf := input_buf; buflen := input_buflen)
+  crypto\certificate\mbedtls\mbedtls_x509_crl_parse(input_chain input_buf input_buflen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -63,10 +63,10 @@
 
   **Результат:** 0 в случае успеха или конкретный error code X509 или PEM.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_crl_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L601):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crl_parse_der(chain := input_chain; buf := input_buf; buflen := input_buflen)
+  crypto\certificate\mbedtls\mbedtls_x509_crl_parse_der(input_chain input_buf input_buflen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -81,10 +81,10 @@
 
   **Результат:** 0 в случае успеха или конкретный error code X509 или PEM.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_crl_parse_file`](../../docs/core_catalog/bindings/crypto.lm2#L576):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crl_parse_file(chain := input_chain; path := input_path)
+  crypto\certificate\mbedtls\mbedtls_x509_crl_parse_file(input_chain input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -101,10 +101,10 @@
   (Положительное) количество сертификатов, которые не удалось проанализировать, если анализ был частично успешным (см. выше).
   В противном случае отрицательный error code X509 или PEM.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_crt_parse`](../../docs/core_catalog/bindings/crypto.lm2#L675):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_parse(chain := input_chain; buf := input_buf; buflen := input_buflen)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_parse(input_chain input_buf input_buflen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -120,10 +120,10 @@
   **Результат:** Длина двоичного адреса IP; количество byte, записанных в цель.
   `0` при невозможности проанализировать string CN как адрес IP.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_crt_parse_cn_inet_pton`](../../docs/core_catalog/bindings/crypto.lm2#L469):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_parse_cn_inet_pton(cn := input_cn; dst := input_dst)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_parse_cn_inet_pton(input_cn input_dst)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -139,10 +139,10 @@
   **Результат:** `0` в случае успеха.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_crt_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L686):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_parse_der(chain := input_chain; buf := input_buf; buflen := input_buflen)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_parse_der(input_chain input_buf input_buflen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -158,10 +158,10 @@
   **Результат:** `0` в случае успеха.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_crt_parse_der_nocopy`](../../docs/core_catalog/bindings/crypto.lm2#L700):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_parse_der_nocopy(chain := input_chain; buf := input_buf; buflen := input_buflen)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_parse_der_nocopy(input_chain input_buf input_buflen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -177,10 +177,10 @@
   **Результат:** `0` в случае успеха.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_crt_parse_der_with_ext_cb`](../../docs/core_catalog/bindings/crypto.lm2#L656):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_parse_der_with_ext_cb(chain := input_chain; buf := input_buf; buflen := input_buflen; make_copy := input_make_copy; cb := input_cb; p_ctx := input_p_ctx)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_parse_der_with_ext_cb(input_chain input_buf input_buflen input_make_copy input_cb input_p_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -195,10 +195,10 @@
 
   **Результат:** 0, если все сертификаты проанализированы успешно, положительное число, если частично успешно, или конкретный error code X509 или PEM.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_crt_parse_file`](../../docs/core_catalog/bindings/crypto.lm2#L618):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_parse_file(chain := input_chain; path := input_path)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_parse_file(input_chain input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -213,10 +213,10 @@
 
   **Результат:** 0, если все сертификаты проанализированы успешно, положительное число, если частично успешно, или конкретный error code X509 или PEM.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_crt_parse_path`](../../docs/core_catalog/bindings/crypto.lm2#L629):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_parse_path(chain := input_chain; path := input_path)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_parse_path(input_chain input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -231,10 +231,10 @@
 
   **Результат:** 0 в случае успеха или конкретный error code X509 или PEM.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_csr_parse`](../../docs/core_catalog/bindings/crypto.lm2#L874):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_csr_parse(csr := input_csr; buf := input_buf; buflen := input_buflen)
+  crypto\certificate\mbedtls\mbedtls_x509_csr_parse(input_csr input_buf input_buflen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -249,10 +249,10 @@
 
   **Результат:** 0 в случае успеха или конкретный error code X509.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_csr_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L883):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_csr_parse_der(csr := input_csr; buf := input_buf; buflen := input_buflen)
+  crypto\certificate\mbedtls\mbedtls_x509_csr_parse_der(input_csr input_buf input_buflen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -267,10 +267,10 @@
 
   **Результат:** 0 в случае успеха или конкретный error code X509.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_csr_parse_der_with_ext_cb`](../../docs/core_catalog/bindings/crypto.lm2#L858):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_csr_parse_der_with_ext_cb(csr := input_csr; buf := input_buf; buflen := input_buflen; cb := input_cb; p_ctx := input_p_ctx)
+  crypto\certificate\mbedtls\mbedtls_x509_csr_parse_der_with_ext_cb(input_csr input_buf input_buflen input_cb input_p_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -285,10 +285,10 @@
 
   **Результат:** 0 в случае успеха или конкретный error code X509 или PEM.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_csr_parse_file`](../../docs/core_catalog/bindings/crypto.lm2#L838):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_csr_parse_file(csr := input_csr; path := input_path)
+  crypto\certificate\mbedtls\mbedtls_x509_csr_parse_file(input_csr input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -303,10 +303,10 @@
 
   **Результат:** длина записываемых данных в случае успеха или конкретный error code
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509write_crt_der`](../../docs/core_catalog/bindings/crypto.lm2#L1032):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_der(ctx := input_ctx; buf := input_buf; size := input_size; f_rng := input_f_rng; p_rng := input_p_rng)
+  crypto\certificate\mbedtls\mbedtls_x509write_crt_der(input_ctx input_buf input_size input_f_rng input_p_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -321,10 +321,10 @@
 
   **Результат:** 0 в случае успеха или конкретный error code.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509write_crt_pem`](../../docs/core_catalog/bindings/crypto.lm2#L1043):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_pem(ctx := input_ctx; buf := input_buf; size := input_size; f_rng := input_f_rng; p_rng := input_p_rng)
+  crypto\certificate\mbedtls\mbedtls_x509write_crt_pem(input_ctx input_buf input_size input_f_rng input_p_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -339,10 +339,10 @@
 
   **Результат:** длина записываемых данных в случае успеха или конкретный error code
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509write_csr_der`](../../docs/core_catalog/bindings/crypto.lm2#L1204):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_der(ctx := input_ctx; buf := input_buf; size := input_size; f_rng := input_f_rng; p_rng := input_p_rng)
+  crypto\certificate\mbedtls\mbedtls_x509write_csr_der(input_ctx input_buf input_size input_f_rng input_p_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -357,10 +357,10 @@
 
   **Результат:** 0 в случае успеха или конкретный error code.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509write_csr_pem`](../../docs/core_catalog/bindings/crypto.lm2#L1215):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_pem(ctx := input_ctx; buf := input_buf; size := input_size; f_rng := input_f_rng; p_rng := input_p_rng)
+  crypto\certificate\mbedtls\mbedtls_x509write_csr_pem(input_ctx input_buf input_size input_f_rng input_p_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -383,10 +383,10 @@
   #MBEDTLS_ERR_X509_FEATURE_UNAVAILABLE для неподдерживаемого type SAN.
   Еще одно отрицательное значение для любого другого сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_parse_subject_alt_name`](../../docs/core_catalog/bindings/crypto.lm2#L487):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_parse_subject_alt_name(san_buf := input_san_buf; san := input_san)
+  crypto\certificate\mbedtls\mbedtls_x509_parse_subject_alt_name(input_san_buf input_san)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -412,10 +412,10 @@
 
   Отменить распределение всех данных CRL
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_crl_free`](../../docs/core_catalog/bindings/crypto.lm2#L1396):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crl_free(crl := input_crl)
+  crypto\certificate\mbedtls\mbedtls_x509_crl_free(input_crl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -430,10 +430,10 @@
 
   **Результат:** Длина записанной string (не включая завершаемый нулевой byte) или отрицательный error code.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_crl_info`](../../docs/core_catalog/bindings/crypto.lm2#L1320):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crl_info(buf := input_buf; size := input_size; prefix := input_prefix; crl := input_crl)
+  crypto\certificate\mbedtls\mbedtls_x509_crl_info(input_buf input_size input_prefix input_crl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -446,10 +446,10 @@
 
   Инициализируйте CRL (цепочку)
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_crl_init`](../../docs/core_catalog/bindings/crypto.lm2#L1402):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crl_init(crl := input_crl)
+  crypto\certificate\mbedtls\mbedtls_x509_crl_init(input_crl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -464,10 +464,10 @@
 
   **Результат:** 0, если такое использование сертификата разрешено, MBEDTLS_ERR_X509_BAD_INPUT_DATA, если нет.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_crt_check_extended_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L517):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_check_extended_key_usage(crt := input_crt; usage_oid := input_usage_oid; usage_len := input_usage_len)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_check_extended_key_usage(input_crt input_usage_oid input_usage_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -482,10 +482,10 @@
 
   **Результат:** 0 — это использование сертификата разрешено, MBEDTLS_ERR_X509_BAD_INPUT_DATA — если расширение keyUsage присутствует, но не соответствует argument использования.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_crt_check_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L548):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_check_key_usage(crt := input_crt; usage := input_usage)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_check_key_usage(input_crt input_usage)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -500,10 +500,10 @@
 
   **Результат:** 1, если сертификат отозван, 0 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_crt_is_revoked`](../../docs/core_catalog/bindings/crypto.lm2#L501):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_is_revoked(crt := input_crt; crl := input_crl)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_is_revoked(input_crt input_crl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -519,10 +519,10 @@
   **Результат:** `0`, если цепочка действительна в отношении переданного CN, центров сертификации, списков отзыва сертификатов и профиля безопасности.
   #MBEDTLS_ERR_X509_CERT_VERIFY_FAILED в случае сбоя проверки цепочки сертификатов. В этом случае еще один отрицательный error code в случае фатальной ошибки, обнаруженной в процессе проверки.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_crt_verify`](../../docs/core_catalog/bindings/crypto.lm2#L794):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_verify(crt := input_crt; trust_ca := input_trust_ca; ca_crl := input_ca_crl; cn := input_cn; flags := input_flags; f_vrfy := input_f_vrfy; p_vrfy := input_p_vrfy)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_verify(input_crt input_trust_ca input_ca_crl input_cn input_flags input_f_vrfy input_p_vrfy)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -537,10 +537,10 @@
 
   **Результат:** Длина записанной string (не включая завершаемый нулевой byte) или отрицательный error code.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_crt_verify_info`](../../docs/core_catalog/bindings/crypto.lm2#L1338):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_verify_info(buf := input_buf; size := input_size; prefix := input_prefix; flags := input_flags)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_verify_info(input_buf input_size input_prefix input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -556,10 +556,10 @@
   **Результат:** См. `mbedtls_crt_verify_with_profile`() или
   #MBEDTLS_ERR_ECP_IN_PROGRESS, если достигнуто максимальное количество операций: см. `mbedtls_ecp_set_max_ops`().
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_crt_verify_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L762):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_verify_restartable(crt := input_crt; trust_ca := input_trust_ca; ca_crl := input_ca_crl; profile := input_profile; cn := input_cn; flags := input_flags; f_vrfy := input_f_vrfy; p_vrfy := input_p_vrfy; rs_ctx := input_rs_ctx)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_verify_restartable(input_crt input_trust_ca input_ca_crl input_profile input_cn input_flags input_f_vrfy input_p_vrfy input_rs_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -574,10 +574,10 @@
 
   **Результат:** См. `mbedtls_crt_verify_with_profile`().
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_crt_verify_with_ca_cb`](../../docs/core_catalog/bindings/crypto.lm2#L730):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_verify_with_ca_cb(crt := input_crt; f_ca_cb := input_f_ca_cb; p_ca_cb := input_p_ca_cb; profile := input_profile; cn := input_cn; flags := input_flags; f_vrfy := input_f_vrfy; p_vrfy := input_p_vrfy)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_verify_with_ca_cb(input_crt input_f_ca_cb input_p_ca_cb input_profile input_cn input_flags input_f_vrfy input_p_vrfy)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -593,10 +593,10 @@
   **Результат:** `0`, если цепочка действительна в отношении переданного CN, центров сертификации, списков отзыва сертификатов и профиля безопасности.
   #MBEDTLS_ERR_X509_CERT_VERIFY_FAILED в случае сбоя проверки цепочки сертификатов. В этом случае еще один отрицательный error code в случае фатальной ошибки, обнаруженной в процессе проверки.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_crt_verify_with_profile`](../../docs/core_catalog/bindings/crypto.lm2#L824):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_verify_with_profile(crt := input_crt; trust_ca := input_trust_ca; ca_crl := input_ca_crl; profile := input_profile; cn := input_cn; flags := input_flags; f_vrfy := input_f_vrfy; p_vrfy := input_p_vrfy)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_verify_with_profile(input_crt input_trust_ca input_ca_crl input_profile input_cn input_flags input_f_vrfy input_p_vrfy)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -620,10 +620,10 @@
 
   Отменить распределение всех данных CSR
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_csr_free`](../../docs/core_catalog/bindings/crypto.lm2#L1444):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_csr_free(csr := input_csr)
+  crypto\certificate\mbedtls\mbedtls_x509_csr_free(input_csr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -636,10 +636,10 @@
 
   Освободите содержимое context записи CRT.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509write_crt_free`](../../docs/core_catalog/bindings/crypto.lm2#L1503):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_free(ctx := input_ctx)
+  crypto\certificate\mbedtls\mbedtls_x509write_crt_free(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -652,10 +652,10 @@
 
   Освободите содержимое context CSR.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509write_csr_free`](../../docs/core_catalog/bindings/crypto.lm2#L1519):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_free(ctx := input_ctx)
+  crypto\certificate\mbedtls\mbedtls_x509write_csr_free(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -679,10 +679,10 @@
 
   **Результат:** Длина записанной string (не включая завершаемый нулевой byte) или отрицательный error code.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_csr_info`](../../docs/core_catalog/bindings/crypto.lm2#L1284):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_csr_info(buf := input_buf; size := input_size; prefix := input_prefix; csr := input_csr)
+  crypto\certificate\mbedtls\mbedtls_x509_csr_info(input_buf input_size input_prefix input_csr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -701,10 +701,10 @@
 
   Инициализируйте CSR.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_csr_init`](../../docs/core_catalog/bindings/crypto.lm2#L1450):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_csr_init(csr := input_csr)
+  crypto\certificate\mbedtls\mbedtls_x509_csr_init(input_csr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -717,10 +717,10 @@
 
   Инициализируйте context записи CRT.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509write_crt_init`](../../docs/core_catalog/bindings/crypto.lm2#L1509):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_init(ctx := input_ctx)
+  crypto\certificate\mbedtls\mbedtls_x509write_crt_init(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -733,10 +733,10 @@
 
   Инициализируйте context CSR.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509write_csr_init`](../../docs/core_catalog/bindings/crypto.lm2#L1525):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_init(ctx := input_ctx)
+  crypto\certificate\mbedtls\mbedtls_x509write_csr_init(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -764,10 +764,10 @@
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_X509_ALLOC_FAILED.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509write_crt_set_authority_key_identifier`](../../docs/core_catalog/bindings/crypto.lm2#L1486):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_authority_key_identifier(ctx := input_ctx)
+  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_authority_key_identifier(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -782,10 +782,10 @@
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_X509_ALLOC_FAILED.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509write_crt_set_basic_constraints`](../../docs/core_catalog/bindings/crypto.lm2#L1099):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_basic_constraints(ctx := input_ctx; is_ca := input_is_ca; max_pathlen := input_max_pathlen)
+  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_basic_constraints(input_ctx input_is_ca input_max_pathlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -800,10 +800,10 @@
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_X509_ALLOC_FAILED.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509write_crt_set_ext_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L966):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_ext_key_usage(ctx := input_ctx; exts := input_exts)
+  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_ext_key_usage(input_ctx input_exts)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -818,10 +818,10 @@
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_X509_ALLOC_FAILED.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509write_crt_set_extension`](../../docs/core_catalog/bindings/crypto.lm2#L951):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_extension(ctx := input_ctx; oid := input_oid; oid_len := input_oid_len; critical := input_critical; val := input_val; val_len := input_val_len)
+  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_extension(input_ctx input_oid input_oid_len input_critical input_val input_val_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -834,10 +834,10 @@
 
   Установите ключ эмитента, используемый для подписи сертификата.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509write_crt_set_issuer_key`](../../docs/core_catalog/bindings/crypto.lm2#L1111):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_issuer_key(ctx := input_ctx; key := input_key)
+  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_issuer_key(input_ctx input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -852,10 +852,10 @@
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_X509_ALLOC_FAILED.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509write_crt_set_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L1132):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_key_usage(ctx := input_ctx; key_usage := input_key_usage)
+  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_key_usage(input_ctx input_key_usage)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -868,10 +868,10 @@
 
   Установите алгоритм MD, который будет использоваться для подписи (например, MBEDTLS_MD_SHA1).
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509write_crt_set_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L1069):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_md_alg(ctx := input_ctx; md_alg := input_md_alg)
+  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_md_alg(input_ctx input_md_alg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -886,10 +886,10 @@
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_X509_ALLOC_FAILED.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509write_crt_set_ns_cert_type`](../../docs/core_catalog/bindings/crypto.lm2#L1057):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_ns_cert_type(ctx := input_ctx; ns_cert_type := input_ns_cert_type)
+  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_ns_cert_type(input_ctx input_ns_cert_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -904,10 +904,10 @@
 
   **Результат:** 0 в случае успеха
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509write_crt_set_serial`](../../docs/core_catalog/bindings/crypto.lm2#L994):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_serial(ctx := input_ctx; serial := input_serial)
+  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_serial(input_ctx input_serial)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -922,10 +922,10 @@
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_X509_BAD_INPUT_DATA, если предоставленный input buffer слишком велик (длиннее, чем MBEDTLS_X509_RFC5280_MAX_SERIAL_LEN).
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509write_crt_set_serial_raw`](../../docs/core_catalog/bindings/crypto.lm2#L1011):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_serial_raw(ctx := input_ctx; serial := input_serial; serial_len := input_serial_len)
+  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_serial_raw(input_ctx input_serial input_serial_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -938,10 +938,10 @@
 
   Установите public key субъекта для сертификата
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509write_crt_set_subject_key`](../../docs/core_catalog/bindings/crypto.lm2#L1118):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_key(ctx := input_ctx; key := input_key)
+  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_key(input_ctx input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -956,10 +956,10 @@
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_X509_ALLOC_FAILED.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509write_crt_set_subject_key_identifier`](../../docs/core_catalog/bindings/crypto.lm2#L1494):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_key_identifier(ctx := input_ctx)
+  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_key_identifier(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -974,10 +974,10 @@
 
   **Результат:** 0, если timestamp была проанализирована успешно, или конкретный error code.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509write_crt_set_validity`](../../docs/core_catalog/bindings/crypto.lm2#L929):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_validity(ctx := input_ctx; not_before := input_not_before; not_after := input_not_after)
+  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_validity(input_ctx input_not_before input_not_after)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -992,10 +992,10 @@
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_X509_ALLOC_FAILED.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509write_csr_set_extension`](../../docs/core_catalog/bindings/crypto.lm2#L1169):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_set_extension(ctx := input_ctx; oid := input_oid; oid_len := input_oid_len; critical := input_critical; val := input_val; val_len := input_val_len)
+  crypto\certificate\mbedtls\mbedtls_x509write_csr_set_extension(input_ctx input_oid input_oid_len input_critical input_val input_val_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1008,10 +1008,10 @@
 
   Установите ключ для CSR (public key будет включен, private key используется для подписи CSR при его записи)
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509write_csr_set_key`](../../docs/core_catalog/bindings/crypto.lm2#L1266):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_set_key(ctx := input_ctx; key := input_key)
+  crypto\certificate\mbedtls\mbedtls_x509write_csr_set_key(input_ctx input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1026,10 +1026,10 @@
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_X509_ALLOC_FAILED.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509write_csr_set_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L1229):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_set_key_usage(ctx := input_ctx; key_usage := input_key_usage)
+  crypto\certificate\mbedtls\mbedtls_x509write_csr_set_key_usage(input_ctx input_key_usage)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1042,10 +1042,10 @@
 
   Установите алгоритм MD, который будет использоваться для подписи (например, MBEDTLS_MD_SHA1).
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509write_csr_set_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L1254):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_set_md_alg(ctx := input_ctx; md_alg := input_md_alg)
+  crypto\certificate\mbedtls\mbedtls_x509write_csr_set_md_alg(input_ctx input_md_alg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1060,10 +1060,10 @@
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_X509_ALLOC_FAILED.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509write_csr_set_ns_cert_type`](../../docs/core_catalog/bindings/crypto.lm2#L1242):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_set_ns_cert_type(ctx := input_ctx; ns_cert_type := input_ns_cert_type)
+  crypto\certificate\mbedtls\mbedtls_x509write_csr_set_ns_cert_type(input_ctx input_ns_cert_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1089,10 +1089,10 @@
 
   **Результат:** 0, если имя издателя было проанализировано успешно, или конкретный error code.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509write_crt_set_issuer_name`](../../docs/core_catalog/bindings/crypto.lm2#L898):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_issuer_name(ctx := input_ctx; issuer_name := input_issuer_name)
+  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_issuer_name(input_ctx input_issuer_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1107,10 +1107,10 @@
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_X509_ALLOC_FAILED.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509write_crt_set_subject_alternative_name`](../../docs/core_catalog/bindings/crypto.lm2#L980):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_alternative_name(ctx := input_ctx; san_list := input_san_list)
+  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_alternative_name(input_ctx input_san_list)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1125,10 +1125,10 @@
 
   **Результат:** 0, если имя субъекта было проанализировано успешно, или конкретный error code.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509write_crt_set_subject_name`](../../docs/core_catalog/bindings/crypto.lm2#L912):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_name(ctx := input_ctx; subject_name := input_subject_name)
+  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_name(input_ctx input_subject_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1141,10 +1141,10 @@
 
   Установите версию сертификата по умолчанию: MBEDTLS_X509_CRT_VERSION_3.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509write_crt_set_version`](../../docs/core_catalog/bindings/crypto.lm2#L1082):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_version(ctx := input_ctx; version := input_version)
+  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_version(input_ctx input_version)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1159,10 +1159,10 @@
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_X509_ALLOC_FAILED.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509write_csr_set_subject_alternative_name`](../../docs/core_catalog/bindings/crypto.lm2#L1183):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_set_subject_alternative_name(ctx := input_ctx; san_list := input_san_list)
+  crypto\certificate\mbedtls\mbedtls_x509write_csr_set_subject_alternative_name(input_ctx input_san_list)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1177,10 +1177,10 @@
 
   **Результат:** 0, если имя субъекта было проанализировано успешно, или конкретный error code.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509write_csr_set_subject_name`](../../docs/core_catalog/bindings/crypto.lm2#L1147):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_set_subject_name(ctx := input_ctx; subject_name := input_subject_name)
+  crypto\certificate\mbedtls\mbedtls_x509write_csr_set_subject_name(input_ctx input_subject_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1207,10 +1207,10 @@
 
   Отменить распределение всех данных сертификата
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_crt_free`](../../docs/core_catalog/bindings/crypto.lm2#L1412):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_free(crt := input_crt)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_free(input_crt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1226,10 +1226,10 @@
   **Результат:** `1`, если это сертификат CA, `0` в противном случае.
   MBEDTLS_ERR_X509_INVALID_EXTENSIONS, если сертификат не содержит расширения необязательного базового ограничения.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_crt_get_ca_istrue`](../../docs/core_catalog/bindings/crypto.lm2#L417):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_get_ca_istrue(crt := input_crt)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_get_ca_istrue(input_crt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1244,10 +1244,10 @@
 
   **Результат:** 0, если данный type расширения отсутствует, в противном случае ненулевое значение.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_crt_has_ext_type`](../../docs/core_catalog/bindings/crypto.lm2#L532):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_has_ext_type(ctx := input_ctx; ext_type := input_ext_type)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_has_ext_type(input_ctx input_ext_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1262,10 +1262,10 @@
 
   **Результат:** Длина записанной string (не включая завершаемый нулевой byte) или отрицательный error code.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_crt_info`](../../docs/core_catalog/bindings/crypto.lm2#L1302):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_info(buf := input_buf; size := input_size; prefix := input_prefix; crt := input_crt)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_info(input_buf input_size input_prefix input_crt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1278,10 +1278,10 @@
 
   Инициализировать сертификат (цепочку)
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_crt_init`](../../docs/core_catalog/bindings/crypto.lm2#L1418):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_init(crt := input_crt)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_init(input_crt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1294,10 +1294,10 @@
 
   Освободите компоненты context перезапуска.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_crt_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L1428):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_restart_free(ctx := input_ctx)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_restart_free(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1310,10 +1310,10 @@
 
   Инициализировать context перезапуска
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_crt_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L1434):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_restart_init(ctx := input_ctx)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_restart_init(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1328,10 +1328,10 @@
 
   **Результат:** pointer на первую пару атрибут-значение следующего RDN в последовательности или NULL, если достигнут конец.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_dn_get_next`](../../docs/core_catalog/bindings/crypto.lm2#L1462):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_dn_get_next(dn := input_dn)
+  crypto\certificate\mbedtls\mbedtls_x509_dn_get_next(input_dn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1346,10 +1346,10 @@
 
   **Результат:** Длина записанной string (не включая завершаемый нулевой byte) или отрицательный error code.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_dn_gets`](../../docs/core_catalog/bindings/crypto.lm2#L1370):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_dn_gets(buf := input_buf; size := input_size; dn := input_dn)
+  crypto\certificate\mbedtls\mbedtls_x509_dn_gets(input_buf input_size input_dn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1362,10 +1362,10 @@
 
   Отменить распределение всех данных, связанных с альтернативным именем субъекта.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_free_subject_alt_name`](../../docs/core_catalog/bindings/crypto.lm2#L1473):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_free_subject_alt_name(san := input_san)
+  crypto\certificate\mbedtls\mbedtls_x509_free_subject_alt_name(input_san)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1380,10 +1380,10 @@
 
   **Результат:** Длина записанной string (не включая завершаемый нулевой byte) или отрицательный error code.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_serial_gets`](../../docs/core_catalog/bindings/crypto.lm2#L1354):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_serial_gets(buf := input_buf; size := input_size; serial := input_serial)
+  crypto\certificate\mbedtls\mbedtls_x509_serial_gets(input_buf input_size input_serial)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1398,10 +1398,10 @@
 
   **Результат:** 0 в случае успеха или отрицательный error code.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_string_to_names`](../../docs/core_catalog/bindings/crypto.lm2#L1386):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_string_to_names(head := input_head; name := input_name)
+  crypto\certificate\mbedtls\mbedtls_x509_string_to_names(input_head input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1417,10 +1417,10 @@
   **Результат:** < 0, если t1 предшествует t2, 0, если t1 равно t2
   > 0, если t1 после t2
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_time_cmp`](../../docs/core_catalog/bindings/crypto.lm2#L442):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_time_cmp(t1 := input_t1; t2 := input_t2)
+  crypto\certificate\mbedtls\mbedtls_x509_time_cmp(input_t1 input_t2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1435,10 +1435,10 @@
 
   **Результат:** `0` в случае успеха Ненулевое return value в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_time_gmtime`](../../docs/core_catalog/bindings/crypto.lm2#L562):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_time_gmtime(tt := input_tt; now := input_now)
+  crypto\certificate\mbedtls\mbedtls_x509_time_gmtime(input_tt input_now)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1453,10 +1453,10 @@
 
   **Результат:** 1, если указанное время находится в будущем или произошла ошибка, 0 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_time_is_future`](../../docs/core_catalog/bindings/crypto.lm2#L429):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_time_is_future(from := input_from)
+  crypto\certificate\mbedtls\mbedtls_x509_time_is_future(input_from)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1471,10 +1471,10 @@
 
   **Результат:** 1, если заданное время прошло или произошла ошибка, 0 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_x509_time_is_past`](../../docs/core_catalog/bindings/crypto.lm2#L453):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_time_is_past(to := input_to)
+  crypto\certificate\mbedtls\mbedtls_x509_time_is_past(input_to)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

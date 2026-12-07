@@ -45,7 +45,7 @@ C99Help_numeric_extra_libfixmath:
             c.fix16_t: a
             return: float
             run:
-                return: number\fixed\fix16_to_float(a := a)
+                return: number\fixed\fix16_to_float(a)
     ---
     Tests:
         []char: file "numeric_extra_libfixmath.help.lm2"
@@ -59,7 +59,7 @@ C99Help_numeric_extra_libfixmath:
             return: int
             check:
                 c.fix16_t: input00_00 a
-                float: actual00 C99Help_numeric_extra_libfixmath\Examples\usage\run(a := input00_00)
+                float: actual00 C99Help_numeric_extra_libfixmath\Examples\usage\run(input00_00)
                 if: actual00 != (1.5)
                     return: 0
                 return: 1

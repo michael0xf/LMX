@@ -10,7 +10,7 @@ Group: `document\xml`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L96313) | XML parsing, creation and editing, XPath queries and document validation. |
+| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L96317) | XML parsing, creation and editing, XPath queries and document validation. |
 
 <a id="purpose-read"></a>
 ## Streaming input
@@ -25,14 +25,14 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 | `encoding`, `options`, `URL`, `URI`, `filename`, `fd`, `buffer`, `size` | A file/URI, descriptor or source-byte chunk with its length. Encoding sets the encoding, options the parse mode, and terminate completes a push stream. |
 | `ioread`, `ioclose`, `ioctx` | SAX and I/O callbacks with user state. Err/warn/serror receives diagnostics; ioread/ioclose services the opened source. |
 
-- [`document\xml\xmlFreeTextReader`](../../docs/core_catalog/bindings/document.lm2#L108911)
+- [`document\xml\xmlFreeTextReader`](../../docs/core_catalog/bindings/document.lm2#L108915)
 
   Deallocate all the resources associated to the reader
 
-  **Call shape:**
+  **Call shape [`xmlFreeTextReader`](../../docs/core_catalog/bindings/document.lm2#L108915):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeTextReader(reader := input_reader)
+  document\xml\libxml2\xmlFreeTextReader(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -41,16 +41,16 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3e7410fff910c914).
 
-- [`document\xml\xmlNewTextReader`](../../docs/core_catalog/bindings/document.lm2#L104006)
+- [`document\xml\xmlNewTextReader`](../../docs/core_catalog/bindings/document.lm2#L104010)
 
   Constructors & Destructor
 
   **Result:** the new xmlTextReader or NULL in case of error
 
-  **Call shape:**
+  **Call shape [`xmlNewTextReader`](../../docs/core_catalog/bindings/document.lm2#L104010):**
 
   ```lm2
-  document\xml\libxml2\xmlNewTextReader(input := input_input; URI := input_URI)
+  document\xml\libxml2\xmlNewTextReader(input_input input_URI)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -59,16 +59,16 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_88a339aa081b6267).
 
-- [`document\xml\xmlNewTextReaderFilename`](../../docs/core_catalog/bindings/document.lm2#L96323)
+- [`document\xml\xmlNewTextReaderFilename`](../../docs/core_catalog/bindings/document.lm2#L96327)
 
   Create an xmlTextReader structure fed with the resource at `URI`
 
   **Result:** the new xmlTextReader or NULL in case of error
 
-  **Call shape:**
+  **Call shape [`xmlNewTextReaderFilename`](../../docs/core_catalog/bindings/document.lm2#L96327):**
 
   ```lm2
-  document\xml\libxml2\xmlNewTextReaderFilename(URI := input_URI)
+  document\xml\libxml2\xmlNewTextReaderFilename(input_URI)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -77,16 +77,16 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d6b3f3e2af6285fa).
 
-- [`document\xml\xmlReaderForDoc`](../../docs/core_catalog/bindings/document.lm2#L98436)
+- [`document\xml\xmlReaderForDoc`](../../docs/core_catalog/bindings/document.lm2#L98440)
 
   Create an xmltextReader for an XML in-memory document. The parsing flags `options` are a combination of xmlParserOption.
 
   **Result:** the new reader or NULL in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlReaderForDoc`](../../docs/core_catalog/bindings/document.lm2#L98440):**
 
   ```lm2
-  document\xml\libxml2\xmlReaderForDoc(cur := input_cur; URL := input_URL; encoding := input_encoding; options := input_options)
+  document\xml\libxml2\xmlReaderForDoc(input_cur input_URL input_encoding input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -95,16 +95,16 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e1edad4c3f53f728).
 
-- [`document\xml\xmlReaderForFd`](../../docs/core_catalog/bindings/document.lm2#L99250)
+- [`document\xml\xmlReaderForFd`](../../docs/core_catalog/bindings/document.lm2#L99254)
 
   Create an xmltextReader for an XML from a file descriptor. The parsing flags `options` are a combination of xmlParserOption. NOTE that the file descriptor will not be closed when the reader is closed or reset.
 
   **Result:** the new reader or NULL in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlReaderForFd`](../../docs/core_catalog/bindings/document.lm2#L99254):**
 
   ```lm2
-  document\xml\libxml2\xmlReaderForFd(fd := input_fd; URL := input_URL; encoding := input_encoding; options := input_options)
+  document\xml\libxml2\xmlReaderForFd(input_fd input_URL input_encoding input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -113,16 +113,16 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ef941b6db6acb054).
 
-- [`document\xml\xmlReaderForFile`](../../docs/core_catalog/bindings/document.lm2#L97809)
+- [`document\xml\xmlReaderForFile`](../../docs/core_catalog/bindings/document.lm2#L97813)
 
   parse an XML file from the filesystem or the network. The parsing flags `options` are a combination of xmlParserOption.
 
   **Result:** the new reader or NULL in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlReaderForFile`](../../docs/core_catalog/bindings/document.lm2#L97813):**
 
   ```lm2
-  document\xml\libxml2\xmlReaderForFile(filename := input_filename; encoding := input_encoding; options := input_options)
+  document\xml\libxml2\xmlReaderForFile(input_filename input_encoding input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -131,16 +131,16 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1ed63a5227a508fd).
 
-- [`document\xml\xmlReaderForIO`](../../docs/core_catalog/bindings/document.lm2#L99126)
+- [`document\xml\xmlReaderForIO`](../../docs/core_catalog/bindings/document.lm2#L99130)
 
   Create an xmltextReader for an XML document from I/O functions and source. The parsing flags `options` are a combination of xmlParserOption.
 
   **Result:** the new reader or NULL in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlReaderForIO`](../../docs/core_catalog/bindings/document.lm2#L99130):**
 
   ```lm2
-  document\xml\libxml2\xmlReaderForIO(ioread := input_ioread; ioclose := input_ioclose; ioctx := input_ioctx; URL := input_URL; encoding := input_encoding; options := input_options)
+  document\xml\libxml2\xmlReaderForIO(input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -149,16 +149,16 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1eba95c338a30ff7).
 
-- [`document\xml\xmlReaderForMemory`](../../docs/core_catalog/bindings/document.lm2#L98121)
+- [`document\xml\xmlReaderForMemory`](../../docs/core_catalog/bindings/document.lm2#L98125)
 
   Create an xmltextReader for an XML in-memory document. The parsing flags `options` are a combination of xmlParserOption.
 
   **Result:** the new reader or NULL in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlReaderForMemory`](../../docs/core_catalog/bindings/document.lm2#L98125):**
 
   ```lm2
-  document\xml\libxml2\xmlReaderForMemory(buffer := input_buffer; size := input_size; URL := input_URL; encoding := input_encoding; options := input_options)
+  document\xml\libxml2\xmlReaderForMemory(input_buffer input_size input_URL input_encoding input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -167,16 +167,16 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f54055b488bfc773).
 
-- [`document\xml\xmlReaderNewDoc`](../../docs/core_catalog/bindings/document.lm2#L104632)
+- [`document\xml\xmlReaderNewDoc`](../../docs/core_catalog/bindings/document.lm2#L104636)
 
   Setup an xmltextReader to parse an XML in-memory document. The parsing flags `options` are a combination of xmlParserOption. This reuses the existing `reader` xmlTextReader.
 
   **Result:** 0 in case of success and -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlReaderNewDoc`](../../docs/core_catalog/bindings/document.lm2#L104636):**
 
   ```lm2
-  document\xml\libxml2\xmlReaderNewDoc(reader := input_reader; cur := input_cur; URL := input_URL; encoding := input_encoding; options := input_options)
+  document\xml\libxml2\xmlReaderNewDoc(input_reader input_cur input_URL input_encoding input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -185,16 +185,16 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_91b908f5d7c1c85b).
 
-- [`document\xml\xmlReaderNewFd`](../../docs/core_catalog/bindings/document.lm2#L104939)
+- [`document\xml\xmlReaderNewFd`](../../docs/core_catalog/bindings/document.lm2#L104943)
 
   Setup an xmltextReader to parse an XML from a file descriptor. NOTE that the file descriptor will not be closed when the reader is closed or reset. The parsing flags `options` are a combination of xmlParserOption. This reuses the existing `reader` xmlTextReader.
 
   **Result:** 0 in case of success and -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlReaderNewFd`](../../docs/core_catalog/bindings/document.lm2#L104943):**
 
   ```lm2
-  document\xml\libxml2\xmlReaderNewFd(reader := input_reader; fd := input_fd; URL := input_URL; encoding := input_encoding; options := input_options)
+  document\xml\libxml2\xmlReaderNewFd(input_reader input_fd input_URL input_encoding input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -203,16 +203,16 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d0201093a53c5f44).
 
-- [`document\xml\xmlReaderNewFile`](../../docs/core_catalog/bindings/document.lm2#L104752)
+- [`document\xml\xmlReaderNewFile`](../../docs/core_catalog/bindings/document.lm2#L104756)
 
   parse an XML file from the filesystem or the network. The parsing flags `options` are a combination of xmlParserOption. This reuses the existing `reader` xmlTextReader.
 
   **Result:** 0 in case of success and -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlReaderNewFile`](../../docs/core_catalog/bindings/document.lm2#L104756):**
 
   ```lm2
-  document\xml\libxml2\xmlReaderNewFile(reader := input_reader; filename := input_filename; encoding := input_encoding; options := input_options)
+  document\xml\libxml2\xmlReaderNewFile(input_reader input_filename input_encoding input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -221,16 +221,16 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_49410affdd6818b8).
 
-- [`document\xml\xmlReaderNewIO`](../../docs/core_catalog/bindings/document.lm2#L104833)
+- [`document\xml\xmlReaderNewIO`](../../docs/core_catalog/bindings/document.lm2#L104837)
 
   Setup an xmltextReader to parse an XML document from I/O functions and source. The parsing flags `options` are a combination of xmlParserOption. This reuses the existing `reader` xmlTextReader.
 
   **Result:** 0 in case of success and -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlReaderNewIO`](../../docs/core_catalog/bindings/document.lm2#L104837):**
 
   ```lm2
-  document\xml\libxml2\xmlReaderNewIO(reader := input_reader; ioread := input_ioread; ioclose := input_ioclose; ioctx := input_ioctx; URL := input_URL; encoding := input_encoding; options := input_options)
+  document\xml\libxml2\xmlReaderNewIO(input_reader input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -239,16 +239,16 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3fe82867db76ea13).
 
-- [`document\xml\xmlReaderNewMemory`](../../docs/core_catalog/bindings/document.lm2#L104687)
+- [`document\xml\xmlReaderNewMemory`](../../docs/core_catalog/bindings/document.lm2#L104691)
 
   Setup an xmltextReader to parse an XML in-memory document. The parsing flags `options` are a combination of xmlParserOption. This reuses the existing `reader` xmlTextReader.
 
   **Result:** 0 in case of success and -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlReaderNewMemory`](../../docs/core_catalog/bindings/document.lm2#L104691):**
 
   ```lm2
-  document\xml\libxml2\xmlReaderNewMemory(reader := input_reader; buffer := input_buffer; size := input_size; URL := input_URL; encoding := input_encoding; options := input_options)
+  document\xml\libxml2\xmlReaderNewMemory(input_reader input_buffer input_size input_URL input_encoding input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -257,16 +257,16 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d846a84176ef24a7).
 
-- [`document\xml\xmlReaderNewWalker`](../../docs/core_catalog/bindings/document.lm2#L104969)
+- [`document\xml\xmlReaderNewWalker`](../../docs/core_catalog/bindings/document.lm2#L104973)
 
   Setup an xmltextReader to parse a preparsed XML document. This reuses the existing `reader` xmlTextReader.
 
   **Result:** 0 in case of success and -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlReaderNewWalker`](../../docs/core_catalog/bindings/document.lm2#L104973):**
 
   ```lm2
-  document\xml\libxml2\xmlReaderNewWalker(reader := input_reader; doc := input_doc)
+  document\xml\libxml2\xmlReaderNewWalker(input_reader input_doc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -275,16 +275,16 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_323eac7b082151e2).
 
-- [`document\xml\xmlReaderWalker`](../../docs/core_catalog/bindings/document.lm2#L107164)
+- [`document\xml\xmlReaderWalker`](../../docs/core_catalog/bindings/document.lm2#L107168)
 
   New more complete APIs for simpler creation and reuse of readers
 
   **Result:** the new reader or NULL in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlReaderWalker`](../../docs/core_catalog/bindings/document.lm2#L107168):**
 
   ```lm2
-  document\xml\libxml2\xmlReaderWalker(doc := input_doc)
+  document\xml\libxml2\xmlReaderWalker(input_doc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -293,16 +293,16 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3e38bf0039b1bebb).
 
-- [`document\xml\xmlTextReaderClose`](../../docs/core_catalog/bindings/document.lm2#L108618)
+- [`document\xml\xmlTextReaderClose`](../../docs/core_catalog/bindings/document.lm2#L108622)
 
   Methods of the XmlTextReader
 
   **Result:** 0 or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderClose`](../../docs/core_catalog/bindings/document.lm2#L108622):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderClose(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderClose(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -311,16 +311,16 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5b4c7399e71b84c8).
 
-- [`document\xml\xmlTextReaderSetup`](../../docs/core_catalog/bindings/document.lm2#L104989)
+- [`document\xml\xmlTextReaderSetup`](../../docs/core_catalog/bindings/document.lm2#L104993)
 
   Setup an XML reader with new options
 
   **Result:** 0 in case of success and -1 in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderSetup`](../../docs/core_catalog/bindings/document.lm2#L104993):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderSetup(reader := input_reader; input := input_input; URL := input_URL; encoding := input_encoding; options := input_options)
+  document\xml\libxml2\xmlTextReaderSetup(input_reader input_input input_URL input_encoding input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -336,17 +336,17 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 | `reader` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `name`, `no`, `localName`, `namespaceURI`, `prefix` | An attribute name/number to which the reader moves. LocalName with namespaceURI selects a namespace-qualified name. |
 
-- [`document\xml\xmlTextReaderExpand`](../../docs/core_catalog/bindings/document.lm2#L108882)
+- [`document\xml\xmlTextReaderExpand`](../../docs/core_catalog/bindings/document.lm2#L108886)
 
   Reads the contents of the current node and the full subtree. It then makes the subtree available until the next #xmlTextReaderRead call
 
   **Result:** a node pointer valid until the next #xmlTextReaderRead call
   or NULL in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderExpand`](../../docs/core_catalog/bindings/document.lm2#L108886):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderExpand(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderExpand(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -355,17 +355,17 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8d5098df835f79bc).
 
-- [`document\xml\xmlTextReaderGetAttribute`](../../docs/core_catalog/bindings/document.lm2#L104780)
+- [`document\xml\xmlTextReaderGetAttribute`](../../docs/core_catalog/bindings/document.lm2#L104784)
 
   Provides the value of the attribute with the specified qualified name.
 
   **Result:** a string containing the value of the specified attribute, or NULL
   in case of error. The string must be deallocated by the caller.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderGetAttribute`](../../docs/core_catalog/bindings/document.lm2#L104784):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderGetAttribute(reader := input_reader; name := input_name)
+  document\xml\libxml2\xmlTextReaderGetAttribute(input_reader input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -374,17 +374,17 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f806453596c53e4d).
 
-- [`document\xml\xmlTextReaderGetAttributeNo`](../../docs/core_catalog/bindings/document.lm2#L104904)
+- [`document\xml\xmlTextReaderGetAttributeNo`](../../docs/core_catalog/bindings/document.lm2#L104908)
 
   Provides the value of the attribute with the specified index relative to the containing element.
 
   **Result:** a string containing the value of the specified attribute, or NULL
   in case of error. The string must be deallocated by the caller.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderGetAttributeNo`](../../docs/core_catalog/bindings/document.lm2#L104908):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderGetAttributeNo(reader := input_reader; no := input_no)
+  document\xml\libxml2\xmlTextReaderGetAttributeNo(input_reader input_no)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -393,17 +393,17 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a7e85d34830d023b).
 
-- [`document\xml\xmlTextReaderGetAttributeNs`](../../docs/core_catalog/bindings/document.lm2#L104664)
+- [`document\xml\xmlTextReaderGetAttributeNs`](../../docs/core_catalog/bindings/document.lm2#L104668)
 
   Provides the value of the specified attribute
 
   **Result:** a string containing the value of the specified attribute, or NULL
   in case of error. The string must be deallocated by the caller.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderGetAttributeNs`](../../docs/core_catalog/bindings/document.lm2#L104668):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderGetAttributeNs(reader := input_reader; localName := input_localName; namespaceURI := input_namespaceURI)
+  document\xml\libxml2\xmlTextReaderGetAttributeNs(input_reader input_localName input_namespaceURI)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -412,17 +412,17 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c59bf944216391a7).
 
-- [`document\xml\xmlTextReaderLookupNamespace`](../../docs/core_catalog/bindings/document.lm2#L104795)
+- [`document\xml\xmlTextReaderLookupNamespace`](../../docs/core_catalog/bindings/document.lm2#L104799)
 
   Resolves a namespace prefix in the scope of the current element.
 
   **Result:** a string containing the namespace URI to which the prefix maps
   or NULL in case of error. The string must be deallocated by the caller.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderLookupNamespace`](../../docs/core_catalog/bindings/document.lm2#L104799):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderLookupNamespace(reader := input_reader; prefix := input_prefix)
+  document\xml\libxml2\xmlTextReaderLookupNamespace(input_reader input_prefix)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -431,16 +431,16 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_78075006ac214076).
 
-- [`document\xml\xmlTextReaderMoveToAttribute`](../../docs/core_catalog/bindings/document.lm2#L104766)
+- [`document\xml\xmlTextReaderMoveToAttribute`](../../docs/core_catalog/bindings/document.lm2#L104770)
 
   Moves the position of the current instance to the attribute with the specified qualified name.
 
   **Result:** 1 in case of success, -1 in case of error, 0 if not found
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderMoveToAttribute`](../../docs/core_catalog/bindings/document.lm2#L104770):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderMoveToAttribute(reader := input_reader; name := input_name)
+  document\xml\libxml2\xmlTextReaderMoveToAttribute(input_reader input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -449,16 +449,16 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c3dee406c753d98b).
 
-- [`document\xml\xmlTextReaderMoveToAttributeNo`](../../docs/core_catalog/bindings/document.lm2#L104890)
+- [`document\xml\xmlTextReaderMoveToAttributeNo`](../../docs/core_catalog/bindings/document.lm2#L104894)
 
   Moves the position of the current instance to the attribute with the specified index relative to the containing element.
 
   **Result:** 1 in case of success, -1 in case of error, 0 if not found
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderMoveToAttributeNo`](../../docs/core_catalog/bindings/document.lm2#L104894):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderMoveToAttributeNo(reader := input_reader; no := input_no)
+  document\xml\libxml2\xmlTextReaderMoveToAttributeNo(input_reader input_no)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -467,16 +467,16 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a5b7cc2eac63e33d).
 
-- [`document\xml\xmlTextReaderMoveToAttributeNs`](../../docs/core_catalog/bindings/document.lm2#L104648)
+- [`document\xml\xmlTextReaderMoveToAttributeNs`](../../docs/core_catalog/bindings/document.lm2#L104652)
 
   Moves the position of the current instance to the attribute with the specified local name and namespace URI.
 
   **Result:** 1 in case of success, -1 in case of error, 0 if not found
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderMoveToAttributeNs`](../../docs/core_catalog/bindings/document.lm2#L104652):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderMoveToAttributeNs(reader := input_reader; localName := input_localName; namespaceURI := input_namespaceURI)
+  document\xml\libxml2\xmlTextReaderMoveToAttributeNs(input_reader input_localName input_namespaceURI)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -485,16 +485,16 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f8ea340ea34b580e).
 
-- [`document\xml\xmlTextReaderMoveToElement`](../../docs/core_catalog/bindings/document.lm2#L108689)
+- [`document\xml\xmlTextReaderMoveToElement`](../../docs/core_catalog/bindings/document.lm2#L108693)
 
   Moves the position of the current instance to the node that contains the current Attribute node.
 
   **Result:** 1 in case of success, -1 in case of error, 0 if not moved
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderMoveToElement`](../../docs/core_catalog/bindings/document.lm2#L108693):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderMoveToElement(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderMoveToElement(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -503,16 +503,16 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d17550dd130dbc28).
 
-- [`document\xml\xmlTextReaderMoveToFirstAttribute`](../../docs/core_catalog/bindings/document.lm2#L108696)
+- [`document\xml\xmlTextReaderMoveToFirstAttribute`](../../docs/core_catalog/bindings/document.lm2#L108700)
 
   Moves the position of the current instance to the first attribute associated with the current node.
 
   **Result:** 1 in case of success, -1 in case of error, 0 if not found
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderMoveToFirstAttribute`](../../docs/core_catalog/bindings/document.lm2#L108700):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderMoveToFirstAttribute(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderMoveToFirstAttribute(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -521,16 +521,16 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_fedd7d595765c89a).
 
-- [`document\xml\xmlTextReaderMoveToNextAttribute`](../../docs/core_catalog/bindings/document.lm2#L108703)
+- [`document\xml\xmlTextReaderMoveToNextAttribute`](../../docs/core_catalog/bindings/document.lm2#L108707)
 
   Moves the position of the current instance to the next attribute associated with the current node.
 
   **Result:** 1 in case of success, -1 in case of error, 0 if not found
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderMoveToNextAttribute`](../../docs/core_catalog/bindings/document.lm2#L108707):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderMoveToNextAttribute(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderMoveToNextAttribute(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -539,17 +539,17 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8a35d874e6197ce9).
 
-- [`document\xml\xmlTextReaderNext`](../../docs/core_catalog/bindings/document.lm2#L108710)
+- [`document\xml\xmlTextReaderNext`](../../docs/core_catalog/bindings/document.lm2#L108714)
 
   Skip to the node following the current one in document order while avoiding the subtree if any.
 
   **Result:** 1 if the node was read successfully, 0 if there is no more
   nodes to read, or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderNext`](../../docs/core_catalog/bindings/document.lm2#L108714):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderNext(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderNext(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -558,17 +558,17 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a57d091e77fc9b74).
 
-- [`document\xml\xmlTextReaderNextSibling`](../../docs/core_catalog/bindings/document.lm2#L108718)
+- [`document\xml\xmlTextReaderNextSibling`](../../docs/core_catalog/bindings/document.lm2#L108722)
 
   Skip to the node following the current one in document order while avoiding the subtree if any. Currently implemented only for Readers built on a document
 
   **Result:** 1 if the node was read successfully, 0 if there is no more
   nodes to read, or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderNextSibling`](../../docs/core_catalog/bindings/document.lm2#L108722):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderNextSibling(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderNextSibling(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -577,16 +577,16 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_09fc17550b104249).
 
-- [`document\xml\xmlTextReaderPreserve`](../../docs/core_catalog/bindings/document.lm2#L108890)
+- [`document\xml\xmlTextReaderPreserve`](../../docs/core_catalog/bindings/document.lm2#L108894)
 
   This tells the XML Reader to preserve the current node. The caller must also use #xmlTextReaderCurrentDoc to keep an handle on the resulting document once parsing has finished
 
   **Result:** the xmlNode or NULL in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderPreserve`](../../docs/core_catalog/bindings/document.lm2#L108894):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderPreserve(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderPreserve(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -595,17 +595,17 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_956c28d9fc1e1f6b).
 
-- [`document\xml\xmlTextReaderRead`](../../docs/core_catalog/bindings/document.lm2#L108749)
+- [`document\xml\xmlTextReaderRead`](../../docs/core_catalog/bindings/document.lm2#L108753)
 
   Iterators
 
   **Result:** 1 if the node was read successfully, 0 if there is no more
   nodes to read, or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderRead`](../../docs/core_catalog/bindings/document.lm2#L108753):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderRead(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderRead(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -621,16 +621,16 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 | `reader`, `schema` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `f`, `arg`, `prop`, `locator`, `schema`, `value`, `loader`, `data` | Reader property/value, validation schema or error/loading callback with state. Locator describes the current message’s location. |
 
-- [`document\xml\xmlTextReaderAttributeCount`](../../docs/core_catalog/bindings/document.lm2#L108611)
+- [`document\xml\xmlTextReaderAttributeCount`](../../docs/core_catalog/bindings/document.lm2#L108615)
 
   Attributes of the node
 
   **Result:** 0 i no attributes, -1 in case of error or the attribute count
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderAttributeCount`](../../docs/core_catalog/bindings/document.lm2#L108615):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderAttributeCount(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderAttributeCount(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -639,17 +639,17 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_82baaa171b91d3cb).
 
-- [`document\xml\xmlTextReaderBaseUri`](../../docs/core_catalog/bindings/document.lm2#L108783)
+- [`document\xml\xmlTextReaderBaseUri`](../../docs/core_catalog/bindings/document.lm2#L108787)
 
   use the Const version of the routine for better performance and simpler code
 
   **Result:** the base URI or NULL if not available,
   if non NULL it need to be freed by the caller.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderBaseUri`](../../docs/core_catalog/bindings/document.lm2#L108787):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderBaseUri(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderBaseUri(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -658,17 +658,17 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_837f6c2b80dcbe10).
 
-- [`document\xml\xmlTextReaderByteConsumed`](../../docs/core_catalog/bindings/document.lm2#L108600)
+- [`document\xml\xmlTextReaderByteConsumed`](../../docs/core_catalog/bindings/document.lm2#L108604)
 
   Index lookup
 
   **Result:** the index in bytes from the beginning of the entity or -1
   in case the index could not be computed.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderByteConsumed`](../../docs/core_catalog/bindings/document.lm2#L108604):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderByteConsumed(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderByteConsumed(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -677,17 +677,17 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3ffd9df273cde2d5).
 
-- [`document\xml\xmlTextReaderConstBaseUri`](../../docs/core_catalog/bindings/document.lm2#L108521)
+- [`document\xml\xmlTextReaderConstBaseUri`](../../docs/core_catalog/bindings/document.lm2#L108525)
 
   The base URI of the node.
 
   **Result:** the base URI or NULL if not available, the string
   will be deallocated with the reader
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderConstBaseUri`](../../docs/core_catalog/bindings/document.lm2#L108525):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderConstBaseUri(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderConstBaseUri(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -696,17 +696,17 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4db3d1452160de76).
 
-- [`document\xml\xmlTextReaderConstEncoding`](../../docs/core_catalog/bindings/document.lm2#L108529)
+- [`document\xml\xmlTextReaderConstEncoding`](../../docs/core_catalog/bindings/document.lm2#L108533)
 
   Determine the encoding of the document being read.
 
   **Result:** a string containing the encoding of the document or NULL in
   case of error.  The string is deallocated with the reader.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderConstEncoding`](../../docs/core_catalog/bindings/document.lm2#L108533):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderConstEncoding(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderConstEncoding(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -715,17 +715,17 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f59c547045ff0ba7).
 
-- [`document\xml\xmlTextReaderConstLocalName`](../../docs/core_catalog/bindings/document.lm2#L108536)
+- [`document\xml\xmlTextReaderConstLocalName`](../../docs/core_catalog/bindings/document.lm2#L108540)
 
   The local name of the node.
 
   **Result:** the local name or NULL if not available, the
   string will be deallocated with the reader.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderConstLocalName`](../../docs/core_catalog/bindings/document.lm2#L108540):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderConstLocalName(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderConstLocalName(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -734,17 +734,17 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_994cd36cb74a47bb).
 
-- [`document\xml\xmlTextReaderConstName`](../../docs/core_catalog/bindings/document.lm2#L108543)
+- [`document\xml\xmlTextReaderConstName`](../../docs/core_catalog/bindings/document.lm2#L108547)
 
   The qualified name of the node, equal to Prefix :LocalName.
 
   **Result:** the local name or NULL if not available, the string is
   deallocated with the reader.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderConstName`](../../docs/core_catalog/bindings/document.lm2#L108547):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderConstName(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderConstName(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -753,17 +753,17 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_45adf1f1e737b460).
 
-- [`document\xml\xmlTextReaderConstNamespaceUri`](../../docs/core_catalog/bindings/document.lm2#L108550)
+- [`document\xml\xmlTextReaderConstNamespaceUri`](../../docs/core_catalog/bindings/document.lm2#L108554)
 
   The URI defining the namespace associated with the node.
 
   **Result:** the namespace URI or NULL if not available, the string
   will be deallocated with the reader
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderConstNamespaceUri`](../../docs/core_catalog/bindings/document.lm2#L108554):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderConstNamespaceUri(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderConstNamespaceUri(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -772,17 +772,17 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8c42bb590d20cfa9).
 
-- [`document\xml\xmlTextReaderConstPrefix`](../../docs/core_catalog/bindings/document.lm2#L108557)
+- [`document\xml\xmlTextReaderConstPrefix`](../../docs/core_catalog/bindings/document.lm2#L108561)
 
   A shorthand reference to the namespace associated with the node.
 
   **Result:** the prefix or NULL if not available, the string is deallocated
   with the reader.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderConstPrefix`](../../docs/core_catalog/bindings/document.lm2#L108561):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderConstPrefix(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderConstPrefix(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -791,17 +791,17 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2e019f36413dc046).
 
-- [`document\xml\xmlTextReaderConstString`](../../docs/core_catalog/bindings/document.lm2#L104808)
+- [`document\xml\xmlTextReaderConstString`](../../docs/core_catalog/bindings/document.lm2#L104812)
 
   Get an interned string from the reader, allows for example to speedup string name comparisons
 
   **Result:** an interned copy of the string or NULL in case of error. The
   string will be deallocated with the reader.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderConstString`](../../docs/core_catalog/bindings/document.lm2#L104812):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderConstString(reader := input_reader; str := input_str)
+  document\xml\libxml2\xmlTextReaderConstString(input_reader input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -810,17 +810,17 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5a1b72a1edb8ee1d).
 
-- [`document\xml\xmlTextReaderConstValue`](../../docs/core_catalog/bindings/document.lm2#L108564)
+- [`document\xml\xmlTextReaderConstValue`](../../docs/core_catalog/bindings/document.lm2#L108568)
 
   Provides the text value of the node if present
 
   **Result:** the string or NULL if not available. The result will be
   deallocated on the next Read() operation.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderConstValue`](../../docs/core_catalog/bindings/document.lm2#L108568):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderConstValue(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderConstValue(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -829,16 +829,16 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_082d391cad7c52a8).
 
-- [`document\xml\xmlTextReaderConstXmlLang`](../../docs/core_catalog/bindings/document.lm2#L108571)
+- [`document\xml\xmlTextReaderConstXmlLang`](../../docs/core_catalog/bindings/document.lm2#L108575)
 
   The xml:lang scope within which the node resides.
 
   **Result:** the xml:lang value or NULL if none exists.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderConstXmlLang`](../../docs/core_catalog/bindings/document.lm2#L108575):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderConstXmlLang(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderConstXmlLang(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -847,17 +847,17 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e72b8bbfa85e69c8).
 
-- [`document\xml\xmlTextReaderConstXmlVersion`](../../docs/core_catalog/bindings/document.lm2#L108579)
+- [`document\xml\xmlTextReaderConstXmlVersion`](../../docs/core_catalog/bindings/document.lm2#L108583)
 
   Determine the XML version of the document being read.
 
   **Result:** a string containing the XML version of the document or NULL
   in case of error.  The string is deallocated with the reader.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderConstXmlVersion`](../../docs/core_catalog/bindings/document.lm2#L108583):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderConstXmlVersion(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderConstXmlVersion(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -866,16 +866,16 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b17ff4cc93ae8d7e).
 
-- [`document\xml\xmlTextReaderCurrentDoc`](../../docs/core_catalog/bindings/document.lm2#L108862)
+- [`document\xml\xmlTextReaderCurrentDoc`](../../docs/core_catalog/bindings/document.lm2#L108866)
 
   Hacking interface allowing to get the xmlDoc corresponding to the current document being accessed by the xmlTextReader. NOTE: as a result of this call, the reader will not destroy the associated XML document and calling #xmlFreeDoc on the result is needed once the reader parsing has finished.
 
   **Result:** the xmlDoc or NULL in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderCurrentDoc`](../../docs/core_catalog/bindings/document.lm2#L108866):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderCurrentDoc(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderCurrentDoc(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -884,16 +884,16 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_821bbd98714ba217).
 
-- [`document\xml\xmlTextReaderCurrentNode`](../../docs/core_catalog/bindings/document.lm2#L108874)
+- [`document\xml\xmlTextReaderCurrentNode`](../../docs/core_catalog/bindings/document.lm2#L108878)
 
   Hacking interface allowing to get the xmlNode corresponding to the current node being accessed by the xmlTextReader. This is dangerous because the underlying node may be destroyed on the next Reads.
 
   **Result:** the xmlNode or NULL in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderCurrentNode`](../../docs/core_catalog/bindings/document.lm2#L108878):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderCurrentNode(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderCurrentNode(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -902,16 +902,16 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_65dab8a5b2b43da6).
 
-- [`document\xml\xmlTextReaderDepth`](../../docs/core_catalog/bindings/document.lm2#L108625)
+- [`document\xml\xmlTextReaderDepth`](../../docs/core_catalog/bindings/document.lm2#L108629)
 
   The depth of the node in the tree.
 
   **Result:** the depth or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderDepth`](../../docs/core_catalog/bindings/document.lm2#L108629):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderDepth(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderDepth(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -920,14 +920,14 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e302e81f89f6002b).
 
-- [`document\xml\xmlTextReaderGetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L105069)
+- [`document\xml\xmlTextReaderGetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L105073)
 
   Retrieve the error callback function and user argument.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderGetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L105073):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderGetErrorHandler(reader := input_reader; f := input_f; arg := input_arg)
+  document\xml\libxml2\xmlTextReaderGetErrorHandler(input_reader input_f input_arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -936,14 +936,14 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c0644a8d8e81f2ab).
 
-- [`document\xml\xmlTextReaderGetLastError`](../../docs/core_catalog/bindings/document.lm2#L108589)
+- [`document\xml\xmlTextReaderGetLastError`](../../docs/core_catalog/bindings/document.lm2#L108593)
 
   **Result:** the last error.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderGetLastError`](../../docs/core_catalog/bindings/document.lm2#L108593):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderGetLastError(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderGetLastError(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -952,16 +952,16 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_48fbfb3da009c150).
 
-- [`document\xml\xmlTextReaderGetParserColumnNumber`](../../docs/core_catalog/bindings/document.lm2#L108632)
+- [`document\xml\xmlTextReaderGetParserColumnNumber`](../../docs/core_catalog/bindings/document.lm2#L108636)
 
   Provide the column number of the current parsing point.
 
   **Result:** an int or 0 if not available
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderGetParserColumnNumber`](../../docs/core_catalog/bindings/document.lm2#L108636):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderGetParserColumnNumber(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderGetParserColumnNumber(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -970,16 +970,16 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3ff9cf5db2a82465).
 
-- [`document\xml\xmlTextReaderGetParserLineNumber`](../../docs/core_catalog/bindings/document.lm2#L108639)
+- [`document\xml\xmlTextReaderGetParserLineNumber`](../../docs/core_catalog/bindings/document.lm2#L108643)
 
   Provide the line number of the current parsing point.
 
   **Result:** an int or 0 if not available
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderGetParserLineNumber`](../../docs/core_catalog/bindings/document.lm2#L108643):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderGetParserLineNumber(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderGetParserLineNumber(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -988,16 +988,16 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_794e953ea96b69f6).
 
-- [`document\xml\xmlTextReaderGetParserProp`](../../docs/core_catalog/bindings/document.lm2#L104917)
+- [`document\xml\xmlTextReaderGetParserProp`](../../docs/core_catalog/bindings/document.lm2#L104921)
 
   Read the parser internal property.
 
   **Result:** the value, usually 0 or 1, or -1 in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderGetParserProp`](../../docs/core_catalog/bindings/document.lm2#L104921):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderGetParserProp(reader := input_reader; prop := input_prop)
+  document\xml\libxml2\xmlTextReaderGetParserProp(input_reader input_prop)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1006,17 +1006,17 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b5543c380826aa8f).
 
-- [`document\xml\xmlTextReaderGetRemainder`](../../docs/core_catalog/bindings/document.lm2#L108902)
+- [`document\xml\xmlTextReaderGetRemainder`](../../docs/core_catalog/bindings/document.lm2#L108906)
 
   Method to get the remainder of the buffered XML. this method stops the parser, set its state to End Of File and return the input stream with what is left that the parser did not use.
 
   **Result:** the xmlParserInputBuffer attached to the XML or NULL
   in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderGetRemainder`](../../docs/core_catalog/bindings/document.lm2#L108906):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderGetRemainder(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderGetRemainder(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1025,16 +1025,16 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5fc02e5a5525c223).
 
-- [`document\xml\xmlTextReaderHasAttributes`](../../docs/core_catalog/bindings/document.lm2#L108646)
+- [`document\xml\xmlTextReaderHasAttributes`](../../docs/core_catalog/bindings/document.lm2#L108650)
 
   Whether the node has attributes.
 
   **Result:** 1 if true, 0 if false, and -1 in case or error
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderHasAttributes`](../../docs/core_catalog/bindings/document.lm2#L108650):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderHasAttributes(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderHasAttributes(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1043,16 +1043,16 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8b5dcb7ddcf25e4e).
 
-- [`document\xml\xmlTextReaderHasValue`](../../docs/core_catalog/bindings/document.lm2#L108653)
+- [`document\xml\xmlTextReaderHasValue`](../../docs/core_catalog/bindings/document.lm2#L108657)
 
   Whether the node can have a text value.
 
   **Result:** 1 if true, 0 if false, and -1 in case or error
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderHasValue`](../../docs/core_catalog/bindings/document.lm2#L108657):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderHasValue(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderHasValue(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1061,16 +1061,16 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_572ba5c51965c5b1).
 
-- [`document\xml\xmlTextReaderIsDefault`](../../docs/core_catalog/bindings/document.lm2#L108660)
+- [`document\xml\xmlTextReaderIsDefault`](../../docs/core_catalog/bindings/document.lm2#L108664)
 
   Whether an Attribute node was generated from the default value defined in the DTD or schema.
 
   **Result:** 0 if not defaulted, 1 if defaulted, and -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderIsDefault`](../../docs/core_catalog/bindings/document.lm2#L108664):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderIsDefault(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderIsDefault(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1079,16 +1079,16 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1965fbfe2a70fe7a).
 
-- [`document\xml\xmlTextReaderIsEmptyElement`](../../docs/core_catalog/bindings/document.lm2#L108667)
+- [`document\xml\xmlTextReaderIsEmptyElement`](../../docs/core_catalog/bindings/document.lm2#L108671)
 
   Check if the current node is empty
 
   **Result:** 1 if empty, 0 if not and -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderIsEmptyElement`](../../docs/core_catalog/bindings/document.lm2#L108671):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderIsEmptyElement(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderIsEmptyElement(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1097,7 +1097,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b6de7d4d9ccede08).
 
-- [`document\xml\xmlTextReaderIsNamespaceDecl`](../../docs/core_catalog/bindings/document.lm2#L108675)
+- [`document\xml\xmlTextReaderIsNamespaceDecl`](../../docs/core_catalog/bindings/document.lm2#L108679)
 
   Determine whether the current node is a namespace declaration rather than a regular attribute.
 
@@ -1105,10 +1105,10 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
   is a regular attribute or other type of node, or -1 in case of
   error.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderIsNamespaceDecl`](../../docs/core_catalog/bindings/document.lm2#L108679):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderIsNamespaceDecl(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderIsNamespaceDecl(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1117,17 +1117,17 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_188048b0ab2ac138).
 
-- [`document\xml\xmlTextReaderLocalName`](../../docs/core_catalog/bindings/document.lm2#L108790)
+- [`document\xml\xmlTextReaderLocalName`](../../docs/core_catalog/bindings/document.lm2#L108794)
 
   The local name of the node.
 
   **Result:** the local name or NULL if not available,
   if non NULL it need to be freed by the caller.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderLocalName`](../../docs/core_catalog/bindings/document.lm2#L108794):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderLocalName(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderLocalName(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1136,17 +1136,17 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_37d3c9043bfd6690).
 
-- [`document\xml\xmlTextReaderLocatorBaseURI`](../../docs/core_catalog/bindings/document.lm2#L97465)
+- [`document\xml\xmlTextReaderLocatorBaseURI`](../../docs/core_catalog/bindings/document.lm2#L97469)
 
   Obtain the base URI for the given locator.
 
   **Result:** the base URI or NULL in case of error,
   if non NULL it need to be freed by the caller.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderLocatorBaseURI`](../../docs/core_catalog/bindings/document.lm2#L97469):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderLocatorBaseURI(locator := input_locator)
+  document\xml\libxml2\xmlTextReaderLocatorBaseURI(input_locator)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1155,16 +1155,16 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e4ac6bd162875751).
 
-- [`document\xml\xmlTextReaderLocatorLineNumber`](../../docs/core_catalog/bindings/document.lm2#L97454)
+- [`document\xml\xmlTextReaderLocatorLineNumber`](../../docs/core_catalog/bindings/document.lm2#L97458)
 
   Obtain the line number for the given locator.
 
   **Result:** the line number or -1 in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderLocatorLineNumber`](../../docs/core_catalog/bindings/document.lm2#L97458):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderLocatorLineNumber(locator := input_locator)
+  document\xml\libxml2\xmlTextReaderLocatorLineNumber(input_locator)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1173,17 +1173,17 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c94ac256363115f9).
 
-- [`document\xml\xmlTextReaderName`](../../docs/core_catalog/bindings/document.lm2#L108797)
+- [`document\xml\xmlTextReaderName`](../../docs/core_catalog/bindings/document.lm2#L108801)
 
   The qualified name of the node, equal to Prefix :LocalName.
 
   **Result:** the local name or NULL if not available,
   if non NULL it need to be freed by the caller.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderName`](../../docs/core_catalog/bindings/document.lm2#L108801):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderName(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderName(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1192,17 +1192,17 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_71e15eb09d5d0c29).
 
-- [`document\xml\xmlTextReaderNamespaceUri`](../../docs/core_catalog/bindings/document.lm2#L108804)
+- [`document\xml\xmlTextReaderNamespaceUri`](../../docs/core_catalog/bindings/document.lm2#L108808)
 
   The URI defining the namespace associated with the node.
 
   **Result:** the namespace URI or NULL if not available,
   if non NULL it need to be freed by the caller.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderNamespaceUri`](../../docs/core_catalog/bindings/document.lm2#L108808):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderNamespaceUri(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderNamespaceUri(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1211,16 +1211,16 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f0b199f66e47e221).
 
-- [`document\xml\xmlTextReaderNodeType`](../../docs/core_catalog/bindings/document.lm2#L108726)
+- [`document\xml\xmlTextReaderNodeType`](../../docs/core_catalog/bindings/document.lm2#L108730)
 
   Get the node type of the current node Reference: http://www.gnu.org/software/dotgnu/pnetlib-doc/System/Xml/XmlNodeType.html
 
   **Result:** the xmlReaderTypes of the current node or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderNodeType`](../../docs/core_catalog/bindings/document.lm2#L108730):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderNodeType(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderNodeType(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1229,16 +1229,16 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_cc9dbacb0efd79aa).
 
-- [`document\xml\xmlTextReaderNormalization`](../../docs/core_catalog/bindings/document.lm2#L108735)
+- [`document\xml\xmlTextReaderNormalization`](../../docs/core_catalog/bindings/document.lm2#L108739)
 
   The value indicating whether to normalize white space and attribute values. Since attribute value and end of line normalizations are a MUST in the XML specification only the value true is accepted. The broken behaviour of accepting out of range character entities like &\#0; is of course not supported either.
 
   **Result:** 1 or -1 in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderNormalization`](../../docs/core_catalog/bindings/document.lm2#L108739):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderNormalization(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderNormalization(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1247,17 +1247,17 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d4c9bffb62e94c23).
 
-- [`document\xml\xmlTextReaderPrefix`](../../docs/core_catalog/bindings/document.lm2#L108811)
+- [`document\xml\xmlTextReaderPrefix`](../../docs/core_catalog/bindings/document.lm2#L108815)
 
   A shorthand reference to the namespace associated with the node.
 
   **Result:** the prefix or NULL if not available,
   if non NULL it need to be freed by the caller.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderPrefix`](../../docs/core_catalog/bindings/document.lm2#L108815):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderPrefix(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderPrefix(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1266,16 +1266,16 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e785c28f5a1a4a7e).
 
-- [`document\xml\xmlTextReaderQuoteChar`](../../docs/core_catalog/bindings/document.lm2#L108742)
+- [`document\xml\xmlTextReaderQuoteChar`](../../docs/core_catalog/bindings/document.lm2#L108746)
 
   The quotation mark character used to enclose the value of an attribute.
 
   **Result:** " or ' and -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderQuoteChar`](../../docs/core_catalog/bindings/document.lm2#L108746):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderQuoteChar(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderQuoteChar(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1284,7 +1284,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_36dbeadc5fde4f1b).
 
-- [`document\xml\xmlTextReaderReadAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L108757)
+- [`document\xml\xmlTextReaderReadAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L108761)
 
   Parses an attribute value into one or more Text and EntityReference nodes.
 
@@ -1292,10 +1292,10 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
   attribute node or all the attribute values have been read, or -1
   in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderReadAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L108761):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderReadAttributeValue(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderReadAttributeValue(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1304,7 +1304,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d888c7f193acd9ed).
 
-- [`document\xml\xmlTextReaderReadInnerXml`](../../docs/core_catalog/bindings/document.lm2#L108819)
+- [`document\xml\xmlTextReaderReadInnerXml`](../../docs/core_catalog/bindings/document.lm2#L108823)
 
   Reads the contents of the current node, including child nodes and markup.
 
@@ -1312,10 +1312,10 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
   is neither an element nor attribute, or has no child nodes. The
   string must be deallocated by the caller.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderReadInnerXml`](../../docs/core_catalog/bindings/document.lm2#L108823):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderReadInnerXml(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderReadInnerXml(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1324,7 +1324,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d81186ad51696860).
 
-- [`document\xml\xmlTextReaderReadOuterXml`](../../docs/core_catalog/bindings/document.lm2#L108827)
+- [`document\xml\xmlTextReaderReadOuterXml`](../../docs/core_catalog/bindings/document.lm2#L108831)
 
   Reads the contents of the current node, including child nodes and markup.
 
@@ -1332,10 +1332,10 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
   current node cannot be serialized. The string must be deallocated
   by the caller.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderReadOuterXml`](../../docs/core_catalog/bindings/document.lm2#L108831):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderReadOuterXml(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderReadOuterXml(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1344,16 +1344,16 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ea802f0ff28c124a).
 
-- [`document\xml\xmlTextReaderReadState`](../../docs/core_catalog/bindings/document.lm2#L108764)
+- [`document\xml\xmlTextReaderReadState`](../../docs/core_catalog/bindings/document.lm2#L108768)
 
   Gets the read state of the reader.
 
   **Result:** the state value, or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderReadState`](../../docs/core_catalog/bindings/document.lm2#L108768):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderReadState(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderReadState(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1362,7 +1362,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4ff90bad5fc2b34c).
 
-- [`document\xml\xmlTextReaderReadString`](../../docs/core_catalog/bindings/document.lm2#L108835)
+- [`document\xml\xmlTextReaderReadString`](../../docs/core_catalog/bindings/document.lm2#L108839)
 
   Reads the contents of an element or a text node as a string.
 
@@ -1371,10 +1371,10 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
   is positioned on any other type of node.
   The string must be deallocated by the caller.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderReadString`](../../docs/core_catalog/bindings/document.lm2#L108839):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderReadString(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderReadString(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1383,17 +1383,17 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_29660bdde63088d2).
 
-- [`document\xml\xmlTextReaderRelaxNGSetSchema`](../../docs/core_catalog/bindings/document.lm2#L105005)
+- [`document\xml\xmlTextReaderRelaxNGSetSchema`](../../docs/core_catalog/bindings/document.lm2#L105009)
 
   Use RelaxNG to validate the document as it is processed. Activation is only possible before the first Read(). if `schema` is NULL, then RelaxNG validation is deactivated. The `schema` should not be freed until the reader is deallocated or its use has been deactivated.
 
   **Result:** 0 in case the RelaxNG validation could be (de)activated and
   -1 in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderRelaxNGSetSchema`](../../docs/core_catalog/bindings/document.lm2#L105009):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderRelaxNGSetSchema(reader := input_reader; schema := input_schema)
+  document\xml\libxml2\xmlTextReaderRelaxNGSetSchema(input_reader input_schema)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1402,14 +1402,14 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bff3d6b4f7118ab4).
 
-- [`document\xml\xmlTextReaderSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L104875)
+- [`document\xml\xmlTextReaderSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L104879)
 
   Register a callback function that will be called on error and warnings.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L104879):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderSetErrorHandler(reader := input_reader; f := input_f; arg := input_arg)
+  document\xml\libxml2\xmlTextReaderSetErrorHandler(input_reader input_f input_arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1418,14 +1418,14 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2dc5796d4ff40c7f).
 
-- [`document\xml\xmlTextReaderSetMaxAmplification`](../../docs/core_catalog/bindings/document.lm2#L105081)
+- [`document\xml\xmlTextReaderSetMaxAmplification`](../../docs/core_catalog/bindings/document.lm2#L105085)
 
   Set the maximum amplification factor. See #xmlCtxtSetMaxAmplification.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderSetMaxAmplification`](../../docs/core_catalog/bindings/document.lm2#L105085):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderSetMaxAmplification(reader := input_reader; maxAmpl := input_maxAmpl)
+  document\xml\libxml2\xmlTextReaderSetMaxAmplification(input_reader input_maxAmpl)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1434,16 +1434,16 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4c8caf40f02c4320).
 
-- [`document\xml\xmlTextReaderSetParserProp`](../../docs/core_catalog/bindings/document.lm2#L104955)
+- [`document\xml\xmlTextReaderSetParserProp`](../../docs/core_catalog/bindings/document.lm2#L104959)
 
   Extensions
 
   **Result:** 0 if the call was successful, or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderSetParserProp`](../../docs/core_catalog/bindings/document.lm2#L104959):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderSetParserProp(reader := input_reader; prop := input_prop; value := input_value)
+  document\xml\libxml2\xmlTextReaderSetParserProp(input_reader input_prop input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1452,14 +1452,14 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c638187005cafcf2).
 
-- [`document\xml\xmlTextReaderSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L104847)
+- [`document\xml\xmlTextReaderSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L104851)
 
   Register a callback function that will be called to load external resources like entities.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L104851):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderSetResourceLoader(reader := input_reader; loader := input_loader; data := input_data)
+  document\xml\libxml2\xmlTextReaderSetResourceLoader(input_reader input_loader input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1468,17 +1468,17 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f7043ddb08c55413).
 
-- [`document\xml\xmlTextReaderSetSchema`](../../docs/core_catalog/bindings/document.lm2#L105038)
+- [`document\xml\xmlTextReaderSetSchema`](../../docs/core_catalog/bindings/document.lm2#L105042)
 
   Use XSD Schema to validate the document as it is processed. Activation is only possible before the first Read(). if `schema` is NULL, then Schema validation is deactivated. The `schema` should not be freed until the reader is deallocated or its use has been deactivated.
 
   **Result:** 0 in case the Schema validation could be (de)activated and
   -1 in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderSetSchema`](../../docs/core_catalog/bindings/document.lm2#L105042):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderSetSchema(reader := input_reader; schema := input_schema)
+  document\xml\libxml2\xmlTextReaderSetSchema(input_reader input_schema)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1487,14 +1487,14 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8dde85702bae6b2a).
 
-- [`document\xml\xmlTextReaderSetStructuredErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L104861)
+- [`document\xml\xmlTextReaderSetStructuredErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L104865)
 
   xmlTextReaderSetStructuredErrorHandler:
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderSetStructuredErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L104865):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderSetStructuredErrorHandler(reader := input_reader; f := input_f; arg := input_arg)
+  document\xml\libxml2\xmlTextReaderSetStructuredErrorHandler(input_reader input_f input_arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1503,7 +1503,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7d6bddeb4191631c).
 
-- [`document\xml\xmlTextReaderStandalone`](../../docs/core_catalog/bindings/document.lm2#L108772)
+- [`document\xml\xmlTextReaderStandalone`](../../docs/core_catalog/bindings/document.lm2#L108776)
 
   Determine the standalone status of the document being read.
 
@@ -1511,10 +1511,10 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
   was declared to be not standalone, or -1 if the document did not
   specify its standalone status or in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderStandalone`](../../docs/core_catalog/bindings/document.lm2#L108776):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderStandalone(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderStandalone(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1523,17 +1523,17 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_60159fb48fbc0958).
 
-- [`document\xml\xmlTextReaderValue`](../../docs/core_catalog/bindings/document.lm2#L108842)
+- [`document\xml\xmlTextReaderValue`](../../docs/core_catalog/bindings/document.lm2#L108846)
 
   Provides the text value of the node if present
 
   **Result:** the string or NULL if not available. The result must be deallocated
   with #xmlFree
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderValue`](../../docs/core_catalog/bindings/document.lm2#L108846):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderValue(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderValue(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1542,17 +1542,17 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_86c412253caaab7b).
 
-- [`document\xml\xmlTextReaderXmlLang`](../../docs/core_catalog/bindings/document.lm2#L108849)
+- [`document\xml\xmlTextReaderXmlLang`](../../docs/core_catalog/bindings/document.lm2#L108853)
 
   The xml:lang scope within which the node resides.
 
   **Result:** the xml:lang value or NULL if none exists.,
   if non NULL it need to be freed by the caller.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderXmlLang`](../../docs/core_catalog/bindings/document.lm2#L108853):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderXmlLang(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderXmlLang(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

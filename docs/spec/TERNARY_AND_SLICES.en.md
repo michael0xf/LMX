@@ -7,7 +7,7 @@ Revision 27 November 2026. This is the current conditional/slice contract of the
 <a id="conditional"></a>
 ## 1. Conditional expression `condition ? yes : no`
 
-`?:` is the canonical name of one conditional operation. Its expression spelling is `condition ? yes : no`; its receiver spelling is `` `?:`(condition; yes; no) ``. Both use one selection body and the existing transport of RAW occurrences with their live source context. The receiver is not an eager function call with three already computed arguments.
+`?:` is the canonical name of one conditional operation. Its expression spelling is `condition ? yes : no`; its receiver spelling is `` `?:`(condition yes no) ``. Both use one selection body and the existing transport of RAW occurrences with their live source context. The receiver is not an eager function call with three already computed arguments.
 
 Obtain the condition exactly once under the same int truth contract as `if`: zero is false and nonzero is true. Obtain only the selected arm, exactly once. The other arm performs no calls, assignments or dynamic exits. Structural checks and available static contract checks on both arms do not execute them. The method's declared `throws` accounts for possible exits from the condition and either arm; lazy execution does not erase the static exit contract.
 
@@ -19,7 +19,7 @@ Precedence is below `||` and above `:=`, `.:` and `::`, with right association. 
 return: count > 0 ? total / count : 0
 return: flag ? first : second ? other : fallback
 return: flag ? (x := first) : (x := second)
-return: `?:`(flag; first; second)
+return: `?:`(flag first second)
 ```
 
 The second example is `flag ? first : (second ? other : fallback)`. The third executes one selected assignment. The infix operand has one left condition occurrence and **one right argument: a group containing the two RAW arms**. Its template declares left, depth, right and constant PRIORITY; PASS_ARGS_AS_IS is removed. Grouping does not evaluate either arm. The method obtains the condition and only the selected arm. Explicit depth is obtained only when demanded, and absence is not globally replaced by zero. A receiver adapter supplies the same roles to the shared body. [Depth](OPERATOR_DEPTH.en.md).
@@ -124,13 +124,13 @@ a separate receiving contract and does not replace that scalar policy.
 <a id="slice-receiver"></a>
 ## 5. One `slice` name, explicit profiles
 
-The suffix uses `slice(source; spec)`, where spec is an ordinary Structure with independently present start/stop/step. An explicitly supplied description is not completed from similarly named caller variables. Presence is the ordinary presence of the explicitly supplied field; a missing field has no payload to read. No new mandatory presence flags or dynamic fallback are introduced. This is an operation argument description, not a second program graph.
+The suffix uses `slice(source spec)`, where spec is an ordinary Structure with independently present start/stop/step. An explicitly supplied description is not completed from similarly named caller variables. Presence is the ordinary presence of the explicitly supplied field; a missing field has no payload to read. No new mandatory presence flags or dynamic fallback are introduced. This is an operation argument description, not a second program graph.
 
-Both roles of `slice(source; spec)` are **VALUE/VALUE**: spec is a ready
+Both roles of `slice(source spec)` are **VALUE/VALUE**: spec is a ready
 Structure value, not a DATA declaration. The suffix retains RAW source/bound
 occurrences only until ordinary argument obtaining supplies their values.
 
-Existing `slice(source; begin; end)` retains its strict profile: `0 <= begin <= end <= length`, no clipping and no from-end negative bounds; invalid input fails with `ReceiverIndex`. Both profiles share the same selected-index traversal and result construction. Only their explicit plan-validation policy differs. These are overloads of one canonical name, not aliases or duplicated selection algorithms.
+Existing `slice(source begin end)` retains its strict profile: `0 <= begin <= end <= length`, no clipping and no from-end negative bounds; invalid input fails with `ReceiverIndex`. Both profiles share the same selected-index traversal and result construction. Only their explicit plan-validation policy differs. These are overloads of one canonical name, not aliases or duplicated selection algorithms.
 
 Normalization produces start, stop, step and count. A nonempty positive-step count is `1 + (stop - start - 1) div step`; the negative-step equivalent is `1 + (start - stop - 1) div (-step)`. Check the empty case first. Traverse exactly count indexes and do not compute a next index after the final selected element.
 
@@ -188,7 +188,7 @@ host test is not evidence that these receiver contracts run in production LMX.
 
 ```lmx
 condition ? yes : no
-`?:`(condition; yes; no)
+`?:`(condition yes no)
 ```
 
 The method receives RAW occurrences: one condition through `left` and two
@@ -204,7 +204,7 @@ adaptation nor static contract checking executes an unused arm.
 | --- | --- |
 | Slice suffix | Obtain the source once. Visit present `start`, `stop`, then `step` expressions, obtaining and immediately admitting each integer before visiting the next. Preserve absence without reading payload. Only after all bound effects, obtain the actual source shape and normalize the selected axis. |
 | Call with an explicit slice descriptor | Ordinary argument handling obtains the source and present descriptor fields; then obtain the actual shape and use the same normalization and VALUE selection. |
-| Strict `slice(source; begin; end)` | Admit integer bounds and `0 <= begin <= end <= N`; use start `begin`, stop `end`, step `1`, count `end - begin`, then the same VALUE selection. This profile does not clip bounds. |
+| Strict `slice(source begin end)` | Admit integer bounds and `0 <= begin <= end <= N`; use start `begin`, stop `end`, step `1`, count `end - begin`, then the same VALUE selection. This profile does not clip bounds. |
 
 Presence belongs to the explicit descriptor; another dynamic scope cannot
 supply an omitted field. A bad early bound stops later bound effects. Backing
@@ -270,7 +270,7 @@ executes nor expands a returned value. Common prepared assignment uses the
 existing LMX body [FxArrayAssignPrepared](patterns/LMX_Fn_Receivers/src/array_expression_ops.lmx):
 
 ```lmx
-FxArrayAssignPrepared\assign(context; source)
+FxArrayAssignPrepared\assign(context source)
 ```
 
 This body snapshots the source, admits every mapped RHS value, then writes

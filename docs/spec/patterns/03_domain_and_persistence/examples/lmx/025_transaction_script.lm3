@@ -9,8 +9,8 @@ Transfer:
         int: b db\readLocked(toId)
         if: amount < 0 || fromId = toId || a < amount
             throw: Funds()
-        db\write(fromId; a - amount)
-        db\write(toId; b + amount)
+        db\write(fromId, a - amount)
+        db\write(toId, b + amount)
     execute:
         throws: copy(@partial\throws)
-        db\atomic(body := partial(@body; (db; fromId; toId; amount)))
+        db\atomic(body := partial(@body, (db; fromId; toId; amount)))

@@ -4,6 +4,8 @@ Pinned source version: `8.0`. License: Zlib AND Unicode-3.0.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_b48deb2d01ed6ab5"></a>
 ## `init_graphemebreak`
 
@@ -19,7 +21,7 @@ Initializes the wordbreak internals. It currently does nothing, but it may in th
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`init_graphemebreak`](../text.lm2#L9714):**
 
 ```lm2
 text\unicode\libunibreak\init_graphemebreak()
@@ -45,7 +47,7 @@ Does nothing. This is kept for binary compatibility.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`init_linebreak`](../text.lm2#L9720):**
 
 ```lm2
 text\unicode\libunibreak\init_linebreak()
@@ -71,7 +73,7 @@ Initializes the wordbreak internals. It currently does nothing, but it may in th
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`init_wordbreak`](../text.lm2#L9726):**
 
 ```lm2
 text\unicode\libunibreak\init_wordbreak()
@@ -87,11 +89,11 @@ Source: [wordbreak.c:59](https://github.com/adah1972/libunibreak/blob/28a2756b86
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `char1` | `utf32_t` | the first Unicode character |
-| `char2` | `utf32_t` | the second Unicode character |
-| `lang` | `const char *` | language of the input |
+| `char1` | `c.utf32_t` | the first Unicode character |
+| `char2` | `c.utf32_t` | the second Unicode character |
+| `lang` | `c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b` | language of the input |
 
 ```c
 int is_line_breakable ( utf32_t char1 , utf32_t char2 , const char * lang )
@@ -102,10 +104,10 @@ Tells whether a line break can occur between two Unicode characters. This is a w
 **Result:** one of #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK,
 #LINEBREAK_NOBREAK, or #LINEBREAK_INSIDEACHAR
 
-**Call shape:**
+**Call shape [`is_line_breakable`](../text.lm2#L9705):**
 
 ```lm2
-text\unicode\libunibreak\is_line_breakable(char1 := input_char1; char2 := input_char2; lang := input_lang)
+text\unicode\libunibreak\is_line_breakable(input_char1 input_char2 input_lang)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -118,12 +120,12 @@ Source: [linebreak.c:1643](https://github.com/adah1972/libunibreak/blob/28a2756b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const utf16_t *` | [in] input UTF-16 string |
+| `s` | `c.lmx_text_hash_extra_libunibreak_readonly_utf16_t_142895fc22` | [in] input UTF-16 string |
 | `len` | `size_t` | [in] length of the input |
-| `lang` | `const char *` | [in] language of the input (reserved for future use) |
-| `brks` | `char *` | [out] pointer to the output breaking data, containing #GRAPHEMEBREAK_BREAK or #GRAPHEMEBREAK_NOBREAK. First element in output array is for the break behind the first character the pointer must point to an array with at least as many elements as there are characters in the string |
+| `lang` | `c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b` | [in] language of the input (reserved for future use) |
+| `brks` | `@char` | [out] pointer to the output breaking data, containing #GRAPHEMEBREAK_BREAK or #GRAPHEMEBREAK_NOBREAK. First element in output array is for the break behind the first character the pointer must point to an array with at least as many elements as there are characters in the string |
 
 ```c
 void set_graphemebreaks_utf16 ( const utf16_t * s , size_t len , const char * lang , char * brks )
@@ -133,10 +135,10 @@ Sets the grapheme breaking information for a UTF-16 input string.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`set_graphemebreaks_utf16`](../text.lm2#L9522):**
 
 ```lm2
-text\unicode\libunibreak\set_graphemebreaks_utf16(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+text\unicode\libunibreak\set_graphemebreaks_utf16(input_s input_len input_lang input_brks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -149,12 +151,12 @@ Source: [graphemebreak.c:335](https://github.com/adah1972/libunibreak/blob/28a27
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const utf32_t *` | [in] input UTF-32 string |
+| `s` | `c.lmx_text_hash_extra_libunibreak_readonly_utf32_t_f68aa491e1` | [in] input UTF-32 string |
 | `len` | `size_t` | [in] length of the input |
-| `lang` | `const char *` | [in] language of the input (reserved for future use) |
-| `brks` | `char *` | [out] pointer to the output breaking data, containing #GRAPHEMEBREAK_BREAK or #GRAPHEMEBREAK_NOBREAK. First element in output array is for the break behind the first character the pointer must point to an array with at least as many elements as there are characters in the string |
+| `lang` | `c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b` | [in] language of the input (reserved for future use) |
+| `brks` | `@char` | [out] pointer to the output breaking data, containing #GRAPHEMEBREAK_BREAK or #GRAPHEMEBREAK_NOBREAK. First element in output array is for the break behind the first character the pointer must point to an array with at least as many elements as there are characters in the string |
 
 ```c
 void set_graphemebreaks_utf32 ( const utf32_t * s , size_t len , const char * lang , char * brks )
@@ -164,10 +166,10 @@ Sets the grapheme breaking information for a UTF-32 input string.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`set_graphemebreaks_utf32`](../text.lm2#L9560):**
 
 ```lm2
-text\unicode\libunibreak\set_graphemebreaks_utf32(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+text\unicode\libunibreak\set_graphemebreaks_utf32(input_s input_len input_lang input_brks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -180,12 +182,12 @@ Source: [graphemebreak.c:356](https://github.com/adah1972/libunibreak/blob/28a27
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const utf8_t *` | [in] input UTF-8 string |
+| `s` | `c.lmx_text_hash_extra_libunibreak_readonly_utf8_t_9cc67e91be` | [in] input UTF-8 string |
 | `len` | `size_t` | [in] length of the input |
-| `lang` | `const char *` | [in] language of the input (reserved for future use) |
-| `brks` | `char *` | [out] pointer to the output breaking data, containing #GRAPHEMEBREAK_BREAK or #GRAPHEMEBREAK_NOBREAK. First element in output array is for the break behind the first character the pointer must point to an array with at least as many elements as there are characters in the string |
+| `lang` | `c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b` | [in] language of the input (reserved for future use) |
+| `brks` | `@char` | [out] pointer to the output breaking data, containing #GRAPHEMEBREAK_BREAK or #GRAPHEMEBREAK_NOBREAK. First element in output array is for the break behind the first character the pointer must point to an array with at least as many elements as there are characters in the string |
 
 ```c
 void set_graphemebreaks_utf8 ( const utf8_t * s , size_t len , const char * lang , char * brks )
@@ -195,10 +197,10 @@ Sets the grapheme breaking information for a UTF-8 input string.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`set_graphemebreaks_utf8`](../text.lm2#L9616):**
 
 ```lm2
-text\unicode\libunibreak\set_graphemebreaks_utf8(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+text\unicode\libunibreak\set_graphemebreaks_utf8(input_s input_len input_lang input_brks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -211,12 +213,12 @@ Source: [graphemebreak.c:314](https://github.com/adah1972/libunibreak/blob/28a27
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const utf16_t *` | [in] input UTF-16 string |
+| `s` | `c.lmx_text_hash_extra_libunibreak_readonly_utf16_t_142895fc22` | [in] input UTF-16 string |
 | `len` | `size_t` | [in] length of the input |
-| `lang` | `const char *` | [in] language of the input |
-| `brks` | `char *` | [out] pointer to the output breaking data, containing #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK, #LINEBREAK_NOBREAK, or #LINEBREAK_INSIDEACHAR |
+| `lang` | `c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b` | [in] language of the input |
+| `brks` | `@char` | [out] pointer to the output breaking data, containing #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK, #LINEBREAK_NOBREAK, or #LINEBREAK_INSIDEACHAR |
 
 ```c
 void set_linebreaks_utf16 ( const utf16_t * s , size_t len , const char * lang , char * brks )
@@ -228,10 +230,10 @@ Sets the line breaking information for a UTF-16 input string.
 
 see: #set_linebreaks for a note about `lang.`
 
-**Call shape:**
+**Call shape [`set_linebreaks_utf16`](../text.lm2#L9532):**
 
 ```lm2
-text\unicode\libunibreak\set_linebreaks_utf16(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+text\unicode\libunibreak\set_linebreaks_utf16(input_s input_len input_lang input_brks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -244,12 +246,12 @@ Source: [linebreak.c:1578](https://github.com/adah1972/libunibreak/blob/28a2756b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const utf16_t *` | [in] input UTF-16 string |
+| `s` | `c.lmx_text_hash_extra_libunibreak_readonly_utf16_t_142895fc22` | [in] input UTF-16 string |
 | `len` | `size_t` | [in] length of the input |
-| `lang` | `const char *` | [in] language of the input |
-| `brks` | `char *` | [out] pointer to the output breaking data, containing #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK, #LINEBREAK_NOBREAK |
+| `lang` | `c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b` | [in] language of the input |
+| `brks` | `@char` | [out] pointer to the output breaking data, containing #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK, #LINEBREAK_NOBREAK |
 
 ```c
 size_t set_linebreaks_utf16_per_code_point ( const utf16_t * s , size_t len , const char * lang , char * brks )
@@ -262,10 +264,10 @@ the number of code-points in the source string.
 
 see: #set_linebreaks for a note about `lang.`
 
-**Call shape:**
+**Call shape [`set_linebreaks_utf16_per_code_point`](../text.lm2#L9505):**
 
 ```lm2
-text\unicode\libunibreak\set_linebreaks_utf16_per_code_point(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+text\unicode\libunibreak\set_linebreaks_utf16_per_code_point(input_s input_len input_lang input_brks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -278,12 +280,12 @@ Source: [linebreak.c:1599](https://github.com/adah1972/libunibreak/blob/28a2756b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const utf32_t *` | [in] input UTF-32 string |
+| `s` | `c.lmx_text_hash_extra_libunibreak_readonly_utf32_t_f68aa491e1` | [in] input UTF-32 string |
 | `len` | `size_t` | [in] length of the input |
-| `lang` | `const char *` | [in] language of the input |
-| `brks` | `char *` | [out] pointer to the output breaking data, containing #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK, #LINEBREAK_NOBREAK, or #LINEBREAK_INSIDEACHAR |
+| `lang` | `c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b` | [in] language of the input |
+| `brks` | `@char` | [out] pointer to the output breaking data, containing #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK, #LINEBREAK_NOBREAK, or #LINEBREAK_INSIDEACHAR |
 
 ```c
 void set_linebreaks_utf32 ( const utf32_t * s , size_t len , const char * lang , char * brks )
@@ -295,10 +297,10 @@ Sets the line breaking information for a UTF-32 input string.
 
 see: #set_linebreaks for a note about `lang.`
 
-**Call shape:**
+**Call shape [`set_linebreaks_utf32`](../text.lm2#L9570):**
 
 ```lm2
-text\unicode\libunibreak\set_linebreaks_utf32(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+text\unicode\libunibreak\set_linebreaks_utf32(input_s input_len input_lang input_brks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -311,12 +313,12 @@ Source: [linebreak.c:1622](https://github.com/adah1972/libunibreak/blob/28a2756b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const utf8_t *` | [in] input UTF-8 string |
+| `s` | `c.lmx_text_hash_extra_libunibreak_readonly_utf8_t_9cc67e91be` | [in] input UTF-8 string |
 | `len` | `size_t` | [in] length of the input |
-| `lang` | `const char *` | [in] language of the input |
-| `brks` | `char *` | [out] pointer to the output breaking data, containing #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK, #LINEBREAK_NOBREAK, or #LINEBREAK_INSIDEACHAR |
+| `lang` | `c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b` | [in] language of the input |
+| `brks` | `@char` | [out] pointer to the output breaking data, containing #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK, #LINEBREAK_NOBREAK, or #LINEBREAK_INSIDEACHAR |
 
 ```c
 void set_linebreaks_utf8 ( const utf8_t * s , size_t len , const char * lang , char * brks )
@@ -328,10 +330,10 @@ Sets the line breaking information for a UTF-8 input string.
 
 see: #set_linebreaks for a note about `lang.`
 
-**Call shape:**
+**Call shape [`set_linebreaks_utf8`](../text.lm2#L9626):**
 
 ```lm2
-text\unicode\libunibreak\set_linebreaks_utf8(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+text\unicode\libunibreak\set_linebreaks_utf8(input_s input_len input_lang input_brks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -344,12 +346,12 @@ Source: [linebreak.c:1534](https://github.com/adah1972/libunibreak/blob/28a2756b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const utf8_t *` | [in] input UTF-8 string |
+| `s` | `c.lmx_text_hash_extra_libunibreak_readonly_utf8_t_9cc67e91be` | [in] input UTF-8 string |
 | `len` | `size_t` | [in] length of the input |
-| `lang` | `const char *` | [in] language of the input |
-| `brks` | `char *` | [out] pointer to the output breaking data, containing #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK, #LINEBREAK_NOBREAK |
+| `lang` | `c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b` | [in] language of the input |
+| `brks` | `@char` | [out] pointer to the output breaking data, containing #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK, #LINEBREAK_NOBREAK |
 
 ```c
 size_t set_linebreaks_utf8_per_code_point ( const utf8_t * s , size_t len , const char * lang , char * brks )
@@ -362,10 +364,10 @@ the number of code-points in the source string.
 
 see: #set_linebreaks for a note about `lang.`
 
-**Call shape:**
+**Call shape [`set_linebreaks_utf8_per_code_point`](../text.lm2#L9599):**
 
 ```lm2
-text\unicode\libunibreak\set_linebreaks_utf8_per_code_point(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+text\unicode\libunibreak\set_linebreaks_utf8_per_code_point(input_s input_len input_lang input_brks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -378,12 +380,12 @@ Source: [linebreak.c:1555](https://github.com/adah1972/libunibreak/blob/28a2756b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const utf16_t *` | [in] input UTF-16 string |
+| `s` | `c.lmx_text_hash_extra_libunibreak_readonly_utf16_t_142895fc22` | [in] input UTF-16 string |
 | `len` | `size_t` | [in] length of the input |
-| `lang` | `const char *` | [in] language of the input (reserved for future use) |
-| `brks` | `char *` | [out] pointer to the output breaking data, containing #WORDBREAK_BREAK, #WORDBREAK_NOBREAK, or #WORDBREAK_INSIDEACHAR |
+| `lang` | `c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b` | [in] language of the input (reserved for future use) |
+| `brks` | `@char` | [out] pointer to the output breaking data, containing #WORDBREAK_BREAK, #WORDBREAK_NOBREAK, or #WORDBREAK_INSIDEACHAR |
 
 ```c
 void set_wordbreaks_utf16 ( const utf16_t * s , size_t len , const char * lang , char * brks )
@@ -393,10 +395,10 @@ Sets the word breaking information for a UTF-16 input string.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`set_wordbreaks_utf16`](../text.lm2#L9542):**
 
 ```lm2
-text\unicode\libunibreak\set_wordbreaks_utf16(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+text\unicode\libunibreak\set_wordbreaks_utf16(input_s input_len input_lang input_brks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -409,12 +411,12 @@ Source: [wordbreak.c:487](https://github.com/adah1972/libunibreak/blob/28a2756b8
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const utf32_t *` | [in] input UTF-32 string |
+| `s` | `c.lmx_text_hash_extra_libunibreak_readonly_utf32_t_f68aa491e1` | [in] input UTF-32 string |
 | `len` | `size_t` | [in] length of the input |
-| `lang` | `const char *` | [in] language of the input (reserved for future use) |
-| `brks` | `char *` | [out] pointer to the output breaking data, containing #WORDBREAK_BREAK, #WORDBREAK_NOBREAK, or #WORDBREAK_INSIDEACHAR |
+| `lang` | `c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b` | [in] language of the input (reserved for future use) |
+| `brks` | `@char` | [out] pointer to the output breaking data, containing #WORDBREAK_BREAK, #WORDBREAK_NOBREAK, or #WORDBREAK_INSIDEACHAR |
 
 ```c
 void set_wordbreaks_utf32 ( const utf32_t * s , size_t len , const char * lang , char * brks )
@@ -424,10 +426,10 @@ Sets the word breaking information for a UTF-32 input string.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`set_wordbreaks_utf32`](../text.lm2#L9580):**
 
 ```lm2
-text\unicode\libunibreak\set_wordbreaks_utf32(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+text\unicode\libunibreak\set_wordbreaks_utf32(input_s input_len input_lang input_brks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -440,12 +442,12 @@ Source: [wordbreak.c:507](https://github.com/adah1972/libunibreak/blob/28a2756b8
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const utf8_t *` | [in] input UTF-8 string |
+| `s` | `c.lmx_text_hash_extra_libunibreak_readonly_utf8_t_9cc67e91be` | [in] input UTF-8 string |
 | `len` | `size_t` | [in] length of the input |
-| `lang` | `const char *` | [in] language of the input (reserved for future use) |
-| `brks` | `char *` | [out] pointer to the output breaking data, containing #WORDBREAK_BREAK, #WORDBREAK_NOBREAK, or #WORDBREAK_INSIDEACHAR |
+| `lang` | `c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b` | [in] language of the input (reserved for future use) |
+| `brks` | `@char` | [out] pointer to the output breaking data, containing #WORDBREAK_BREAK, #WORDBREAK_NOBREAK, or #WORDBREAK_INSIDEACHAR |
 
 ```c
 void set_wordbreaks_utf8 ( const utf8_t * s , size_t len , const char * lang , char * brks )
@@ -455,10 +457,10 @@ Sets the word breaking information for a UTF-8 input string.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`set_wordbreaks_utf8`](../text.lm2#L9636):**
 
 ```lm2
-text\unicode\libunibreak\set_wordbreaks_utf8(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+text\unicode\libunibreak\set_wordbreaks_utf8(input_s input_len input_lang input_brks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -471,12 +473,12 @@ Source: [wordbreak.c:467](https://github.com/adah1972/libunibreak/blob/28a2756b8
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ch` | `utf32_t` | Parameter of the source C declaration. |
-| `ptr` | `const void *` | Parameter of the source C declaration. |
-| `count` | `size_t` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
+| `ch` | `c.utf32_t` | — |
+| `ptr` | `c.lmx_text_hash_extra_libunibreak_readonly_void_006131a662` | — |
+| `count` | `size_t` | — |
+| `size` | `size_t` | — |
 
 ```c
 inline const void * ub_bsearch ( utf32_t ch , const void * ptr , size_t count , size_t size )
@@ -484,10 +486,10 @@ inline const void * ub_bsearch ( utf32_t ch , const void * ptr , size_t count , 
 
 **Native result:** `const void *`.
 
-**Call shape:**
+**Call shape [`ub_bsearch`](../text.lm2#L9687):**
 
 ```lm2
-text\unicode\libunibreak\ub_bsearch(ch := input_ch; ptr := input_ptr; count := input_count; size := input_size)
+text\unicode\libunibreak\ub_bsearch(input_ch input_ptr input_count input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -502,11 +504,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `const void *` | [in] input UTF-16 string |
+| `sv` | `c.lmx_text_hash_extra_libunibreak_readonly_void_006131a662` | [in] input UTF-16 string |
 | `len` | `size_t` | [in] length of the string in words |
-| `ip` | `size_t *` | [in,out] pointer to the index |
+| `ip` | `@size_t` | [in,out] pointer to the index |
 
 ```c
 utf32_t ub_get_next_char_utf16 ( const void * sv , size_t len , size_t * ip )
@@ -517,10 +519,10 @@ Gets the next Unicode character in a UTF-16 sequence. The index will be advanced
 **Result:** the Unicode character beginning at the index; or
 #EOS if end of input is encountered
 
-**Call shape:**
+**Call shape [`ub_get_next_char_utf16`](../text.lm2#L9653):**
 
 ```lm2
-text\unicode\libunibreak\ub_get_next_char_utf16(sv := input_sv; len := input_len; ip := input_ip)
+text\unicode\libunibreak\ub_get_next_char_utf16(input_sv input_len input_ip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -533,11 +535,11 @@ Source: [unibreakdef.c:108](https://github.com/adah1972/libunibreak/blob/28a2756
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `const void *` | [in] input UTF-32 string |
+| `sv` | `c.lmx_text_hash_extra_libunibreak_readonly_void_006131a662` | [in] input UTF-32 string |
 | `len` | `size_t` | [in] length of the string in dwords |
-| `ip` | `size_t *` | [in,out] pointer to the index |
+| `ip` | `@size_t` | [in,out] pointer to the index |
 
 ```c
 utf32_t ub_get_next_char_utf32 ( const void * sv , size_t len , size_t * ip )
@@ -548,10 +550,10 @@ Gets the next Unicode character in a UTF-32 sequence. The index will be advanced
 **Result:** the Unicode character beginning at the index; or
 #EOS if end of input is encountered
 
-**Call shape:**
+**Call shape [`ub_get_next_char_utf32`](../text.lm2#L9662):**
 
 ```lm2
-text\unicode\libunibreak\ub_get_next_char_utf32(sv := input_sv; len := input_len; ip := input_ip)
+text\unicode\libunibreak\ub_get_next_char_utf32(input_sv input_len input_ip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -564,11 +566,11 @@ Source: [unibreakdef.c:151](https://github.com/adah1972/libunibreak/blob/28a2756
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `const void *` | [in] input UTF-8 string |
+| `sv` | `c.lmx_text_hash_extra_libunibreak_readonly_void_006131a662` | [in] input UTF-8 string |
 | `len` | `size_t` | [in] length of the string in bytes |
-| `ip` | `size_t *` | [in,out] pointer to the index |
+| `ip` | `@size_t` | [in,out] pointer to the index |
 
 ```c
 utf32_t ub_get_next_char_utf8 ( const void * sv , size_t len , size_t * ip )
@@ -583,10 +585,10 @@ is reached in the middle of a UTF-8 sequence.
 **Result:** the Unicode character beginning at the index; or
 #EOS if end of input is encountered
 
-**Call shape:**
+**Call shape [`ub_get_next_char_utf8`](../text.lm2#L9671):**
 
 ```lm2
-text\unicode\libunibreak\ub_get_next_char_utf8(sv := input_sv; len := input_len; ip := input_ip)
+text\unicode\libunibreak\ub_get_next_char_utf8(input_sv input_len input_ip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

@@ -918,7 +918,7 @@ of the third:
   omitted formal by its default). The fields of the value are its named
   cells: the native layout of a declared Structure keeps a step cell
   beside each place (`Args: int: c 4; int: a 6` has four cells, `c` and
-  `a` at 0 and 2). `pack: merge(mytest\args; (a: int: 5)); mytest(pack)`
+  `a` at 0 and 2). `pack: merge(mytest\args, (a: int: 5)); mytest(pack)`
   is 35, as `mytest(a := 5)` is; the declared `Args (c 4, a 6)` at
   `mytest` is 46 and `Args` is not written; `Only (a 9)` is 39; a
   Structure field at a Structure formal, a char field at an int formal
@@ -927,7 +927,7 @@ of the third:
   `call`); the ordinary reading at `take(Point)`, `take(p := Point)` and
   a Structure with extra fields (the fixture `whole_arguments`). The
   second pass of 307 (after Codex's review; the same record): the `merge`
-  written in the call itself -- `mytest(merge(mytest\args; (a: int: 5)))`
+  written in the call itself -- `mytest(merge(mytest\args, (a: int: 5)))`
   -- is lifted by the translation into a hidden declaration
   `l2_lift_<method>_<offset>: merge(...)` before the statement
   (`lm_compiler_merge_lift_walk`, before the owns are collected and the
@@ -1427,8 +1427,8 @@ result, shared targets and cycles stay shared, the copies' name rows keep the ca
 changed. A head naming a function is called once and no model field intercepts the call: `f(3)` and `f: 3` are one
 graph, and an int result is no Structure — an admission refusal (4). A Frame whose head is no function describes a
 structure; its copy carries written names, and copying their lexical chain is open (5), as is copying callables, so the
-result has no lexical parent. `mytest(merge(mytest\args; (a: int: 5)))` = 35 in all three modes, the native code runs
-`merge` at execution time. `merge(f1; f2)` of two functions (the builder does not build a descriptor without a body), a
+result has no lexical parent. `mytest(merge(mytest\args, (a: int: 5)))` = 35 in all three modes, the native code runs
+`merge` at execution time. `merge(f1 f2)` of two functions (the builder does not build a descriptor without a body), a
 held place `pack: merge(...)` and replacing a Structure slot remain open. 53 graph-check runs × interp/native/forced
 passed.
 The next graph45/tool26/rt35 (original reference: `../steps/witnesses/merge-places-20261109/notes.md`), after Codex's review: a field of a
@@ -1437,14 +1437,14 @@ cell behind `uninit:int` included); the correspondences are set before reference
 reaches the result's place in any field order (`R\a := 9` → `\R\p` = 9, sources intact; a mutant without this step gives
 5). A field `name: @x` of an anonymous Structure is a new reference place. A root statement `name: value` with an
 unknown name defines the place by its value (`lmx_graph_define`, both consumers):
-`pack: merge(mytest\args; (a: int: 5)); mytest(pack)` = 35. The interface descriptor `f2 :: (int: b 7) int` is built
+`pack: merge(mytest\args, (a: int: 5)); mytest(pack)` = 35. The interface descriptor `f2 :: (int: b 7) int` is built
 with its `args` and `return` parts and an addressable empty `var`, without a body; it is no callable. Copying written
-names and callables (with their lexical ancestors) and matching the `fn`/`return` parts in `merge(f1; f2)` (a question
+names and callables (with their lexical ancestors) and matching the `fn`/`return` parts in `merge(f1 f2)` (a question
 to the author) remain open. 58 graph-check runs × interp/native/forced passed.
 The next graph46/tool26/rt36 (original reference: `../steps/witnesses/merge-repeat-20261109/notes.md`), after Codex's review: a later supply
 of a field is told from the first fill of its slot by its position (operand, field) — local data of the merge
 traversal — not by its address, so the same source given again is written again in operand order:
-`merge(M; N; M)\a` = 1, `merge(N; M; N)\a` = 5, sources intact. 59 graph-check runs × interp/native/forced passed.
+`merge(M N M)\a` = 1, `merge(N M N)\a` = 5, sources intact. 59 graph-check runs × interp/native/forced passed.
 The next graph48/tool27/rt37 (original reference: `../steps/witnesses/merge-callable-20261109/notes.md`), after Codex's review of 327:
 `merge(f1)` copies a callable — its parts as ordinary Lmx, a written word as a new WORD cell holding the same canonical
 address (`lmx_graph_word_of`) — and, when the copy holds written names or callables, takes their needed lexical
@@ -1475,9 +1475,9 @@ The next graph50/tool28/rt38 (original reference: `../steps/witnesses/runtime-st
 behind the call reading of a statement on a place defined at run time, the write reading takes only one value field
 without a named actual (`lm_graph_emit_write_form`); another form — several actuals, named ones, none — is no write and
 refuses when a place that is no callable is chosen, then (as the interpreter: answer 2 or 5), instead of stopping the
-translation of a correct call. Reproduced on graph49 (`graph: emit answered 2`) and fixed: `f(a; b)` with
-`calls`/`last`, `g: merge(f)`, `g(1; 2)` in the root, `g(3; 4)` in a native method body and `g(b := 7; a := 6)` give
-the copy `calls` = 3, `last` = 67 and `f` 0 and 0; `x: 4`, `x(1; 2)` give answer 2; in native/forced R0 stops
+translation of a correct call. Reproduced on graph49 (`graph: emit answered 2`) and fixed: `f(a b)` with
+`calls`/`last`, `g: merge(f)`, `g(1 2)` in the root, `g(3 4)` in a native method body and `g(b := 7, a := 6)` give
+the copy `calls` = 3, `last` = 67 and `f` 0 and 0; `x: 4`, `x(1 2)` give answer 2; in native/forced R0 stops
 (success 0) and `y` is not computed. 65 graph-check runs × interp/native/forced passed.
 The next graph52/tool29/rt40 (original reference: `../steps/witnesses/clean-production-20261109/notes.md`), after Codex's review of 330 — the
 first production input of the clean path, the machine module `src/l2src/lmx_schedule.lm2` (whose L1 F now writes in
@@ -2005,7 +2005,7 @@ and data describes inputs. The short S(D) form has only its data argument; expli
 named `data` -- by the same name by which executed code names the data of its launch
 (the special name `data` (original reference: `LMX_semantics.en.md#ordinary-var`)); it is supplied by position or by name, `S(D)` and
 `S(data := D)` are one form, just as with the receivers, whose arguments are named and are supplied by position or by
-name (`call(data := D; code := C)`); another name of the argument and two or more positional arguments are an error; the
+name (`call(data := D, code := C)`); another name of the argument and two or more positional arguments are an error; the
 argument `data` must give a Structure (a name, a path, a reference place, an unnamed Structure written in parentheses),
 anything else is an error. The head is a place with a reference: what the reference points at is called -- a callable or
 a Structure; a number place, an empty reference and an unknown name are an error. In data nothing changes: `S()` still

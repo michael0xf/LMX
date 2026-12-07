@@ -4,16 +4,18 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_7da40c924800d3bd"></a>
 ## `XXH128`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `XXH_NOESCAPE const void *` | Блок данных, подлежащий хешированию, размером не менее `len` byte. |
+| `data` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Блок данных, подлежащий хешированию, размером не менее `len` byte. |
 | `len` | `size_t` | Длина `data` в byte. |
-| `seed` | `XXH64_hash_t` | Битовое начальное значение 64 для предсказуемого изменения вывода хеша. |
+| `seed` | `c.XXH64_hash_t` | Битовое начальное значение 64 для предсказуемого изменения вывода хеша. |
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH128 ( XXH_NOESCAPE const void * data , size_t len , XXH64_hash_t seed )
@@ -28,10 +30,10 @@ memory между `data` и `data` + `len`  должна быть допусти
 
 см. пример: `single_shot_example` "Single Shot Example" .
 
-**Форма вызова:**
+**Форма вызова [`XXH128`](../hash.lm2#L1186):**
 
 ```lm2
-hash\xxhash_modern\XXH128(data := input_data; len := input_len; seed := input_seed)
+hash\xxhash_modern\XXH128(input_data input_len input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -44,10 +46,10 @@ hash\xxhash_modern\XXH128(data := input_data; len := input_len; seed := input_se
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst` | `XXH_NOESCAPE XXH128_canonical_t *` | pointer `XXH128_canonical_t`, который необходимо сохранить. |
-| `hash` | `XXH128_hash_t` | `XXH128_hash_t`, который необходимо преобразовать. |
+| `dst` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH128_canonical_t_1b52ffc280` | pointer `XXH128_canonical_t`, который необходимо сохранить. |
+| `hash` | `c.XXH128_hash_t` | `XXH128_hash_t`, который необходимо преобразовать. |
 
 ```c
 XXH_PUBLIC_API void XXH128_canonicalFromHash ( XXH_NOESCAPE XXH128_canonical_t * dst , XXH128_hash_t hash )
@@ -62,10 +64,10 @@ dst не должен быть `NULL`.
 предварительно:
 см.: `canonical_representation_example` "Canonical Representation Example"
 
-**Форма вызова:**
+**Форма вызова [`XXH128_canonicalFromHash`](../hash.lm2#L892):**
 
 ```lm2
-hash\xxhash_modern\XXH128_canonicalFromHash(dst := input_dst; hash := input_hash)
+hash\xxhash_modern\XXH128_canonicalFromHash(input_dst input_hash)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -78,10 +80,10 @@ hash\xxhash_modern\XXH128_canonicalFromHash(dst := input_dst; hash := input_hash
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h128_1` | `XXH_NOESCAPE const void *` | Левое значение |
-| `h128_2` | `XXH_NOESCAPE const void *` | Значение правой стороны |
+| `h128_1` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Левое значение |
+| `h128_2` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Значение правой стороны |
 
 ```c
 XXH_PUBLIC_API XXH_PUREF int XXH128_cmp ( XXH_NOESCAPE const void * h128_1 , XXH_NOESCAPE const void * h128_2 )
@@ -95,10 +97,10 @@ XXH_PUBLIC_API XXH_PUREF int XXH128_cmp ( XXH_NOESCAPE const void * h128_1 , XXH
 =0 if `h128_1` == `h128_2`
 <0 if `h128_1`  < `h128_2`
 
-**Форма вызова:**
+**Форма вызова [`XXH128_cmp`](../hash.lm2#L683):**
 
 ```lm2
-hash\xxhash_modern\XXH128_cmp(h128_1 := input_h128_1; h128_2 := input_h128_2)
+hash\xxhash_modern\XXH128_cmp(input_h128_1 input_h128_2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -111,9 +113,9 @@ hash\xxhash_modern\XXH128_cmp(h128_1 := input_h128_1; h128_2 := input_h128_2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `XXH_NOESCAPE const XXH128_canonical_t *` | `XXH128_canonical_t` для конвертации. |
+| `src` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_XXH128_canonical_t_e5ecab91e8` | `XXH128_canonical_t` для конвертации. |
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH128_hashFromCanonical ( XXH_NOESCAPE const XXH128_canonical_t * src )
@@ -128,10 +130,10 @@ src не должен быть `NULL`.
 предварительно:
 см.: `canonical_representation_example` "Canonical Representation Example"
 
-**Форма вызова:**
+**Форма вызова [`XXH128_hashFromCanonical`](../hash.lm2#L622):**
 
 ```lm2
-hash\xxhash_modern\XXH128_hashFromCanonical(src := input_src)
+hash\xxhash_modern\XXH128_hashFromCanonical(input_src)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -144,10 +146,10 @@ hash\xxhash_modern\XXH128_hashFromCanonical(src := input_src)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h1` | `XXH128_hash_t` | Битовое хеш-значение 128. |
-| `h2` | `XXH128_hash_t` | Еще одно битовое хеш-значение 128. |
+| `h1` | `c.XXH128_hash_t` | Битовое хеш-значение 128. |
+| `h2` | `c.XXH128_hash_t` | Еще одно битовое хеш-значение 128. |
 
 ```c
 XXH_PUBLIC_API XXH_PUREF int XXH128_isEqual ( XXH128_hash_t h1 , XXH128_hash_t h2 )
@@ -158,10 +160,10 @@ XXH_PUBLIC_API XXH_PUREF int XXH128_isEqual ( XXH128_hash_t h1 , XXH128_hash_t h
 **Результат:** `1`, если `h1` и `h2` равны.
 `0`, если это не так.
 
-**Форма вызова:**
+**Форма вызова [`XXH128_isEqual`](../hash.lm2#L591):**
 
 ```lm2
-hash\xxhash_modern\XXH128_isEqual(h1 := input_h1; h2 := input_h2)
+hash\xxhash_modern\XXH128_isEqual(input_h1 input_h2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -174,13 +176,13 @@ hash\xxhash_modern\XXH128_isEqual(h1 := input_h1; h2 := input_h2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `XXH128_hash_t` | Параметр исходного C-объявления. |
-| `input_1` | `const xxh_u8 *` | Параметр исходного C-объявления. |
-| `input_2` | `const xxh_u8 *` | Параметр исходного C-объявления. |
-| `secret` | `const xxh_u8 *` | Параметр исходного C-объявления. |
-| `seed` | `XXH64_hash_t` | Параметр исходного C-объявления. |
+| `acc` | `c.XXH128_hash_t` | — |
+| `input_1` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `input_2` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `seed` | `c.XXH64_hash_t` | — |
 
 ```c
 XXH_FORCE_INLINE XXH128_hash_t XXH128_mix32B ( XXH128_hash_t acc , const xxh_u8 * input_1 , const xxh_u8 * input_2 , const xxh_u8 * secret , XXH64_hash_t seed )
@@ -190,10 +192,10 @@ XXH_FORCE_INLINE XXH128_hash_t XXH128_mix32B ( XXH128_hash_t acc , const xxh_u8 
 
 **Native result:** `XXH_FORCE_INLINE XXH128_hash_t`.
 
-**Форма вызова:**
+**Форма вызова [`XXH128_mix32B`](../hash.lm2#L859):**
 
 ```lm2
-hash\xxhash_modern\XXH128_mix32B(acc := input_acc; input_1 := input_input_1; input_2 := input_input_2; secret := input_secret; seed := input_seed)
+hash\xxhash_modern\XXH128_mix32B(input_acc input_input_1 input_input_2 input_secret input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -206,11 +208,11 @@ hash\xxhash_modern\XXH128_mix32B(acc := input_acc; input_1 := input_input_1; inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `const void *` | Блок данных, подлежащий хешированию, размером не менее `length` byte. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | Блок данных, подлежащий хешированию, размером не менее `length` byte. |
 | `length` | `size_t` | Длина `input` в byte. |
-| `seed` | `XXH32_hash_t` | Битовое начальное значение 32 для предсказуемого изменения вывода хеша. |
+| `seed` | `c.XXH32_hash_t` | Битовое начальное значение 32 для предсказуемого изменения вывода хеша. |
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH32_hash_t XXH32 ( const void * input , size_t length , XXH32_hash_t seed )
@@ -225,10 +227,10 @@ memory между `input` и `input` + `length`  должна быть допу�
 
 см. пример: `single_shot_example` "Single Shot Example" .
 
-**Форма вызова:**
+**Форма вызова [`XXH32`](../hash.lm2#L1563):**
 
 ```lm2
-hash\xxhash_modern\XXH32(input := input_input; length := input_length; seed := input_seed)
+hash\xxhash_modern\XXH32(input_input input_length input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -241,10 +243,10 @@ hash\xxhash_modern\XXH32(input := input_input; length := input_length; seed := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst` | `XXH32_canonical_t *` | pointer `XXH32_canonical_t`, который необходимо сохранить. |
-| `hash` | `XXH32_hash_t` | `XXH32_hash_t`, который необходимо преобразовать. |
+| `dst` | `@c.XXH32_canonical_t` | pointer `XXH32_canonical_t`, который необходимо сохранить. |
+| `hash` | `c.XXH32_hash_t` | `XXH32_hash_t`, который необходимо преобразовать. |
 
 ```c
 XXH_PUBLIC_API void XXH32_canonicalFromHash ( XXH32_canonical_t * dst , XXH32_hash_t hash )
@@ -259,10 +261,10 @@ dst не должен быть `NULL`.
 предварительно:
 см.: `canonical_representation_example` "Canonical Representation Example"
 
-**Форма вызова:**
+**Форма вызова [`XXH32_canonicalFromHash`](../hash.lm2#L2140):**
 
 ```lm2
-hash\xxhash_modern\XXH32_canonicalFromHash(dst := input_dst; hash := input_hash)
+hash\xxhash_modern\XXH32_canonicalFromHash(input_dst input_hash)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -275,12 +277,12 @@ hash\xxhash_modern\XXH32_canonicalFromHash(dst := input_dst; hash := input_hash)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `xxh_u32 * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `input` | `xxh_u8 const * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `align` | `XXH_alignment` | Параметр исходного C-объявления. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_xxh_u32_XXH_RESTRICT_7bbe9339e4` | — |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_xxh_u8_readonly_XXH_RESTRICT_525552151e` | — |
+| `len` | `size_t` | — |
+| `align` | `c.XXH_alignment` | — |
 
 ```c
 XXH_FORCE_INLINE const xxh_u8 * XXH32_consumeLong ( xxh_u32 * XXH_RESTRICT acc , xxh_u8 const * XXH_RESTRICT input , size_t len , XXH_alignment align )
@@ -290,10 +292,10 @@ XXH_FORCE_INLINE const xxh_u8 * XXH32_consumeLong ( xxh_u32 * XXH_RESTRICT acc ,
 
 **Результат:** конечный pointer ввода.
 
-**Форма вызова:**
+**Форма вызова [`XXH32_consumeLong`](../hash.lm2#L1970):**
 
 ```lm2
-hash\xxhash_modern\XXH32_consumeLong(acc := input_acc; input := input_input; len := input_len; align := input_align)
+hash\xxhash_modern\XXH32_consumeLong(input_acc input_input input_len input_align)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -306,10 +308,10 @@ hash\xxhash_modern\XXH32_consumeLong(acc := input_acc; input := input_input; len
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst_state` | `XXH32_state_t *` | Состояние, в которое необходимо скопировать. |
-| `src_state` | `const XXH32_state_t *` | Штат, из которого осуществляется копирование. |
+| `dst_state` | `@c.XXH32_state_t` | Состояние, в которое необходимо скопировать. |
+| `src_state` | `c.lmx_text_hash_extra_xxhash_modern_readonly_XXH32_state_t_6c4eefc4cf` | Штат, из которого осуществляется копирование. |
 
 ```c
 XXH_PUBLIC_API void XXH32_copyState ( XXH32_state_t * dst_state , const XXH32_state_t * src_state )
@@ -323,10 +325,10 @@ dst_state и `src_state` не должны быть `NULL` и не должны 
 
 предварительно:
 
-**Форма вызова:**
+**Форма вызова [`XXH32_copyState`](../hash.lm2#L2182):**
 
 ```lm2
-hash\xxhash_modern\XXH32_copyState(dst_state := input_dst_state; src_state := input_src_state)
+hash\xxhash_modern\XXH32_copyState(input_dst_state input_src_state)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -354,7 +356,7 @@ XXH_PUBLIC_API XXH_MALLOCF XXH32_state_t * XXH32_createState ( void )
 
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова:**
+**Форма вызова [`XXH32_createState`](../hash.lm2#L2240):**
 
 ```lm2
 hash\xxhash_modern\XXH32_createState()
@@ -370,9 +372,9 @@ hash\xxhash_modern\XXH32_createState()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `const XXH32_state_t *` | Структура состояния, на основе которой вычисляется хэш. |
+| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_readonly_XXH32_state_t_6c4eefc4cf` | Структура состояния, на основе которой вычисляется хэш. |
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH32_hash_t XXH32_digest ( const XXH32_state_t * statePtr )
@@ -390,10 +392,10 @@ statePtr не должен быть `NULL`.
 
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова:**
+**Форма вызова [`XXH32_digest`](../hash.lm2#L707):**
 
 ```lm2
-hash\xxhash_modern\XXH32_digest(statePtr := input_statePtr)
+hash\xxhash_modern\XXH32_digest(input_statePtr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -406,12 +408,12 @@ hash\xxhash_modern\XXH32_digest(statePtr := input_statePtr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `const xxh_u8 *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `seed` | `xxh_u32` | Параметр исходного C-объявления. |
-| `align` | `XXH_alignment` | Параметр исходного C-объявления. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `len` | `size_t` | — |
+| `seed` | `c.xxh_u32` | — |
+| `align` | `c.XXH_alignment` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF xxh_u32 XXH32_endian_align ( const xxh_u8 * input , size_t len , xxh_u32 seed , XXH_alignment align )
@@ -419,10 +421,10 @@ XXH_FORCE_INLINE XXH_PUREF xxh_u32 XXH32_endian_align ( const xxh_u8 * input , s
 
 **Native result:** `XXH_FORCE_INLINE XXH_PUREF xxh_u32`.
 
-**Форма вызова:**
+**Форма вызова [`XXH32_endian_align`](../hash.lm2#L1681):**
 
 ```lm2
-hash\xxhash_modern\XXH32_endian_align(input := input_input; len := input_len; seed := input_seed; align := input_align)
+hash\xxhash_modern\XXH32_endian_align(input_input input_len input_seed input_align)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -437,9 +439,9 @@ hash\xxhash_modern\XXH32_endian_align(input := input_input; len := input_len; se
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `XXH32_state_t *` | pointer на `XXH32_state_t`, выделенный с помощью `XXH32_createState`(). |
+| `statePtr` | `@c.XXH32_state_t` | pointer на `XXH32_state_t`, выделенный с помощью `XXH32_createState`(). |
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH32_freeState ( XXH32_state_t * statePtr )
@@ -453,10 +455,10 @@ XXH_PUBLIC_API XXH_errorcode XXH32_freeState ( XXH32_state_t * statePtr )
 
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова:**
+**Форма вызова [`XXH32_freeState`](../hash.lm2#L2270):**
 
 ```lm2
-hash\xxhash_modern\XXH32_freeState(statePtr := input_statePtr)
+hash\xxhash_modern\XXH32_freeState(input_statePtr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -469,9 +471,9 @@ hash\xxhash_modern\XXH32_freeState(statePtr := input_statePtr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const XXH32_canonical_t *` | `XXH32_canonical_t` для конвертации. |
+| `src` | `c.lmx_text_hash_extra_xxhash_modern_readonly_XXH32_canonical_t_eb204a1660` | `XXH32_canonical_t` для конвертации. |
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH32_hash_t XXH32_hashFromCanonical ( const XXH32_canonical_t * src )
@@ -486,10 +488,10 @@ src не должен быть `NULL`.
 предварительно:
 см.: `canonical_representation_example` "Canonical Representation Example"
 
-**Форма вызова:**
+**Форма вызова [`XXH32_hashFromCanonical`](../hash.lm2#L695):**
 
 ```lm2
-hash\xxhash_modern\XXH32_hashFromCanonical(src := input_src)
+hash\xxhash_modern\XXH32_hashFromCanonical(input_src)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -502,10 +504,10 @@ hash\xxhash_modern\XXH32_hashFromCanonical(src := input_src)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `xxh_u32 *` | Параметр исходного C-объявления. |
-| `seed` | `xxh_u32` | Параметр исходного C-объявления. |
+| `acc` | `@c.xxh_u32` | — |
+| `seed` | `c.xxh_u32` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH32_initAccs ( xxh_u32 * acc , xxh_u32 seed )
@@ -515,10 +517,10 @@ XXH_FORCE_INLINE void XXH32_initAccs ( xxh_u32 * acc , xxh_u32 seed )
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Форма вызова:**
+**Форма вызова [`XXH32_initAccs`](../hash.lm2#L2207):**
 
 ```lm2
-hash\xxhash_modern\XXH32_initAccs(acc := input_acc; seed := input_seed)
+hash\xxhash_modern\XXH32_initAccs(input_acc input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -531,9 +533,9 @@ hash\xxhash_modern\XXH32_initAccs(acc := input_acc; seed := input_seed)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `const xxh_u32 *` | Параметр исходного C-объявления. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u32_a178787333` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF xxh_u32 XXH32_mergeAccs ( const xxh_u32 * acc )
@@ -543,10 +545,10 @@ XXH_FORCE_INLINE XXH_PUREF xxh_u32 XXH32_mergeAccs ( const xxh_u32 * acc )
 
 **Native result:** `XXH_FORCE_INLINE XXH_PUREF xxh_u32`.
 
-**Форма вызова:**
+**Форма вызова [`XXH32_mergeAccs`](../hash.lm2#L759):**
 
 ```lm2
-hash\xxhash_modern\XXH32_mergeAccs(acc := input_acc)
+hash\xxhash_modern\XXH32_mergeAccs(input_acc)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -559,10 +561,10 @@ hash\xxhash_modern\XXH32_mergeAccs(acc := input_acc)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `XXH32_state_t *` | Структура состояния для сброса. |
-| `seed` | `XXH32_hash_t` | Начальное значение 32 для предсказуемого изменения результата хеширования. |
+| `statePtr` | `@c.XXH32_state_t` | Структура состояния для сброса. |
+| `seed` | `c.XXH32_hash_t` | Начальное значение 32 для предсказуемого изменения результата хеширования. |
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH32_reset ( XXH32_state_t * statePtr , XXH32_hash_t seed )
@@ -580,10 +582,10 @@ statePtr не должен быть `NULL`.
 
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова:**
+**Форма вызова [`XXH32_reset`](../hash.lm2#L2154):**
 
 ```lm2
-hash\xxhash_modern\XXH32_reset(statePtr := input_statePtr; seed := input_seed)
+hash\xxhash_modern\XXH32_reset(input_statePtr input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -596,10 +598,10 @@ hash\xxhash_modern\XXH32_reset(statePtr := input_statePtr; seed := input_seed)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `XXH32_state_t *` | Структура состояния, которую необходимо обновить. |
-| `input` | `const void *` | Блок данных, подлежащий хешированию, размером не менее `length` byte. |
+| `statePtr` | `@c.XXH32_state_t` | Структура состояния, которую необходимо обновить. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | Блок данных, подлежащий хешированию, размером не менее `length` byte. |
 | `length` | `size_t` | Длина `input` в byte. |
 
 ```c
@@ -621,10 +623,10 @@ memory между `input` и `input` + `length`  должна быть допу�
 
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова:**
+**Форма вызова [`XXH32_update`](../hash.lm2#L2170):**
 
 ```lm2
-hash\xxhash_modern\XXH32_update(statePtr := input_statePtr; input := input_input; length := input_length)
+hash\xxhash_modern\XXH32_update(input_statePtr input_input input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -637,9 +639,9 @@ hash\xxhash_modern\XXH32_update(statePtr := input_statePtr; input := input_input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `XXH_NOESCAPE const void *` | Блок данных, подлежащий хешированию, размером не менее `length` byte. |
+| `data` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Блок данных, подлежащий хешированию, размером не менее `length` byte. |
 | `len` | `size_t` | Длина `data` в byte. |
 
 ```c
@@ -657,10 +659,10 @@ XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH3_128bits ( XXH_NOESCAPE const void * 
 см.: XXH3_128bits_withSeed(), XXH3_128bits_withSecret(): Другие варианты посева
 см. пример: `single_shot_example` "Single Shot Example" .
 
-**Форма вызова:**
+**Форма вызова [`XXH3_128bits`](../hash.lm2#L1235):**
 
 ```lm2
-hash\xxhash_modern\XXH3_128bits(data := input_data; len := input_len)
+hash\xxhash_modern\XXH3_128bits(input_data input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -673,9 +675,9 @@ hash\xxhash_modern\XXH3_128bits(data := input_data; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `XXH_NOESCAPE const XXH3_state_t *` | Структура состояния, на основе которой вычисляется хэш. |
+| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_XXH3_state_t_e8b68b75df` | Структура состояния, на основе которой вычисляется хэш. |
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH3_128bits_digest ( XXH_NOESCAPE const XXH3_state_t * statePtr )
@@ -691,10 +693,10 @@ statePtr не должен быть `NULL`.
 примечание:
 Вызов XXH3_128bits_digest() не повлияет на `statePtr`, поэтому вы можете обновить, переварить и обновить снова.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_128bits_digest`](../hash.lm2#L634):**
 
 ```lm2
-hash\xxhash_modern\XXH3_128bits_digest(statePtr := input_statePtr)
+hash\xxhash_modern\XXH3_128bits_digest(input_statePtr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -707,14 +709,14 @@ hash\xxhash_modern\XXH3_128bits_digest(statePtr := input_statePtr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `const void *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `seed64` | `XXH64_hash_t` | Параметр исходного C-объявления. |
-| `secret` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `secretLen` | `size_t` | Параметр исходного C-объявления. |
-| `f_hl128` | `XXH3_hashLong128_f` | Параметр исходного C-объявления. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | — |
+| `len` | `size_t` | — |
+| `seed64` | `c.XXH64_hash_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `secretLen` | `size_t` | — |
+| `f_hl128` | `c.XXH3_hashLong128_f` | — |
 
 ```c
 XXH_FORCE_INLINE XXH128_hash_t XXH3_128bits_internal ( const void * input , size_t len , XXH64_hash_t seed64 , const void * XXH_RESTRICT secret , size_t secretLen , XXH3_hashLong128_f f_hl128 )
@@ -722,10 +724,10 @@ XXH_FORCE_INLINE XXH128_hash_t XXH3_128bits_internal ( const void * input , size
 
 **Native result:** `XXH_FORCE_INLINE XXH128_hash_t`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_128bits_internal`](../hash.lm2#L1547):**
 
 ```lm2
-hash\xxhash_modern\XXH3_128bits_internal(input := input_input; len := input_len; seed64 := input_seed64; secret := input_secret; secretLen := input_secretLen; f_hl128 := input_f_hl128)
+hash\xxhash_modern\XXH3_128bits_internal(input_input input_len input_seed64 input_secret input_secretLen input_f_hl128)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -740,9 +742,9 @@ hash\xxhash_modern\XXH3_128bits_internal(input := input_input; len := input_len;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `XXH_NOESCAPE XXH3_state_t *` | Структура состояния для сброса. |
+| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | Структура состояния для сброса. |
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH3_128bits_reset ( XXH_NOESCAPE XXH3_state_t * statePtr )
@@ -763,10 +765,10 @@ statePtr не должен быть `NULL`.
 
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова:**
+**Форма вызова [`XXH3_128bits_reset`](../hash.lm2#L603):**
 
 ```lm2
-hash\xxhash_modern\XXH3_128bits_reset(statePtr := input_statePtr)
+hash\xxhash_modern\XXH3_128bits_reset(input_statePtr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -779,10 +781,10 @@ hash\xxhash_modern\XXH3_128bits_reset(statePtr := input_statePtr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `XXH_NOESCAPE XXH3_state_t *` | Структура состояния для сброса. |
-| `secret` | `XXH_NOESCAPE const void *` | Секретные данные. |
+| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | Структура состояния для сброса. |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Секретные данные. |
 | `secretSize` | `size_t` | Длина `secret` в byte. |
 
 ```c
@@ -803,10 +805,10 @@ statePtr не должен быть `NULL`.
 предварительно:
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова:**
+**Форма вызова [`XXH3_128bits_reset_withSecret`](../hash.lm2#L998):**
 
 ```lm2
-hash\xxhash_modern\XXH3_128bits_reset_withSecret(statePtr := input_statePtr; secret := input_secret; secretSize := input_secretSize)
+hash\xxhash_modern\XXH3_128bits_reset_withSecret(input_statePtr input_secret input_secretSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -819,12 +821,12 @@ hash\xxhash_modern\XXH3_128bits_reset_withSecret(statePtr := input_statePtr; sec
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `XXH_NOESCAPE XXH3_state_t *` | pointer на `XXH3_state_t`, выделенный с помощью `XXH3_createState`(). |
-| `secret` | `XXH_NOESCAPE const void *` | Секретные данные. |
+| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | pointer на `XXH3_state_t`, выделенный с помощью `XXH3_createState`(). |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Секретные данные. |
 | `secretSize` | `size_t` | Длина `secret` в byte. |
-| `seed64` | `XXH64_hash_t` | Начальное значение 64 для предсказуемого изменения результата хеширования. |
+| `seed64` | `c.XXH64_hash_t` | Начальное значение 64 для предсказуемого изменения результата хеширования. |
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH3_128bits_reset_withSecretandSeed ( XXH_NOESCAPE XXH3_state_t * statePtr , XXH_NOESCAPE const void * secret , size_t secretSize , XXH64_hash_t seed64 )
@@ -842,10 +844,10 @@ XXH_PUBLIC_API XXH_errorcode XXH3_128bits_reset_withSecretandSeed ( XXH_NOESCAPE
 Как указано в контракте, правильный результат хэширования должен быть таким же, как у XXH3_128bits_withSeed(), если результаты `length` <= XXH3_MIDSIZE_MAX.
 , сгенерированные этой старой версией, неверны и, следовательно, несопоставимы.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_128bits_reset_withSecretandSeed`](../hash.lm2#L922):**
 
 ```lm2
-hash\xxhash_modern\XXH3_128bits_reset_withSecretandSeed(statePtr := input_statePtr; secret := input_secret; secretSize := input_secretSize; seed64 := input_seed64)
+hash\xxhash_modern\XXH3_128bits_reset_withSecretandSeed(input_statePtr input_secret input_secretSize input_seed64)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -858,10 +860,10 @@ hash\xxhash_modern\XXH3_128bits_reset_withSecretandSeed(statePtr := input_stateP
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `XXH_NOESCAPE XXH3_state_t *` | Структура состояния для сброса. |
-| `seed` | `XXH64_hash_t` | Начальное значение 64 для предсказуемого изменения результата хеширования. |
+| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | Структура состояния для сброса. |
+| `seed` | `c.XXH64_hash_t` | Начальное значение 64 для предсказуемого изменения результата хеширования. |
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH3_128bits_reset_withSeed ( XXH_NOESCAPE XXH3_state_t * statePtr , XXH64_hash_t seed )
@@ -882,10 +884,10 @@ statePtr не должен быть `NULL`.
 
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова:**
+**Форма вызова [`XXH3_128bits_reset_withSeed`](../hash.lm2#L946):**
 
 ```lm2
-hash\xxhash_modern\XXH3_128bits_reset_withSeed(statePtr := input_statePtr; seed := input_seed)
+hash\xxhash_modern\XXH3_128bits_reset_withSeed(input_statePtr input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -898,10 +900,10 @@ hash\xxhash_modern\XXH3_128bits_reset_withSeed(statePtr := input_statePtr; seed 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `XXH_NOESCAPE XXH3_state_t *` | Структура состояния, которую необходимо обновить. |
-| `input` | `XXH_NOESCAPE const void *` | Блок данных, подлежащий хешированию, размером не менее `length` byte. |
+| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | Структура состояния, которую необходимо обновить. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Блок данных, подлежащий хешированию, размером не менее `length` byte. |
 | `length` | `size_t` | Длина `input` в byte. |
 
 ```c
@@ -921,10 +923,10 @@ statePtr не должен быть `NULL`.
 примечание:
 memory между `input` и `input` + `length`  должна быть допустимой, читаемой и непрерывной. Однако если `length` — это `0`, `input` , может быть `NULL`. В C++ это также должно быть *TriviallyCopyable*.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_128bits_update`](../hash.lm2#L970):**
 
 ```lm2
-hash\xxhash_modern\XXH3_128bits_update(statePtr := input_statePtr; input := input_input; length := input_length)
+hash\xxhash_modern\XXH3_128bits_update(input_statePtr input_input input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -937,11 +939,11 @@ hash\xxhash_modern\XXH3_128bits_update(statePtr := input_statePtr; input := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `XXH_NOESCAPE const void *` | Блок данных, подлежащий хешированию, размером не менее `len` byte. |
+| `data` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Блок данных, подлежащий хешированию, размером не менее `len` byte. |
 | `len` | `size_t` | Длина `data` в byte. |
-| `secret` | `XXH_NOESCAPE const void *` | Секретные данные. |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Секретные данные. |
 | `secretSize` | `size_t` | Длина `secret` в byte. |
 
 ```c
@@ -965,10 +967,10 @@ XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH3_128bits_withSecret ( XXH_NOESCAPE co
 
 см. пример: `single_shot_example` "Single Shot Example" .
 
-**Форма вызова:**
+**Форма вызова [`XXH3_128bits_withSecret`](../hash.lm2#L1170):**
 
 ```lm2
-hash\xxhash_modern\XXH3_128bits_withSecret(data := input_data; len := input_len; secret := input_secret; secretSize := input_secretSize)
+hash\xxhash_modern\XXH3_128bits_withSecret(input_data input_len input_secret input_secretSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -981,13 +983,13 @@ hash\xxhash_modern\XXH3_128bits_withSecret(data := input_data; len := input_len;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `XXH_NOESCAPE const void *` | Сегмент memory, подлежащий хешированию, размером не менее `len` byte. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Сегмент memory, подлежащий хешированию, размером не менее `len` byte. |
 | `length` | `size_t` | Длина `data` в byte. |
-| `secret` | `XXH_NOESCAPE const void *` | Секрет, используемый для предсказуемого изменения результата хеширования. |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Секрет, используемый для предсказуемого изменения результата хеширования. |
 | `secretSize` | `size_t` | Длина `secret` в byte (должна быть >= XXH3_SECRET_SIZE_MIN) |
-| `seed64` | `XXH64_hash_t` | Начальное значение 64 для предсказуемого изменения результата хеширования. |
+| `seed64` | `c.XXH64_hash_t` | Начальное значение 64 для предсказуемого изменения результата хеширования. |
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH3_128bits_withSecretandSeed ( XXH_NOESCAPE const void * input , size_t length , XXH_NOESCAPE const void * secret , size_t secretSize , XXH64_hash_t seed64 )
@@ -1000,10 +1002,10 @@ XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH3_128bits_withSecretandSeed ( XXH_NOES
 
 см.: XXH3_64bits_withSecretandSeed(): контракт тот же.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_128bits_withSecretandSeed`](../hash.lm2#L1126):**
 
 ```lm2
-hash\xxhash_modern\XXH3_128bits_withSecretandSeed(input := input_input; length := input_length; secret := input_secret; secretSize := input_secretSize; seed64 := input_seed64)
+hash\xxhash_modern\XXH3_128bits_withSecretandSeed(input_input input_length input_secret input_secretSize input_seed64)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1016,11 +1018,11 @@ hash\xxhash_modern\XXH3_128bits_withSecretandSeed(input := input_input; length :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `XXH_NOESCAPE const void *` | Блок данных, подлежащий хешированию, размером не менее `length` byte. |
+| `data` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Блок данных, подлежащий хешированию, размером не менее `length` byte. |
 | `len` | `size_t` | Длина `data` в byte. |
-| `seed` | `XXH64_hash_t` | Начальное значение 64 для предсказуемого изменения результата хеширования. |
+| `seed` | `c.XXH64_hash_t` | Начальное значение 64 для предсказуемого изменения результата хеширования. |
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH3_128bits_withSeed ( XXH_NOESCAPE const void * data , size_t len , XXH64_hash_t seed )
@@ -1040,10 +1042,10 @@ XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH3_128bits_withSeed ( XXH_NOESCAPE cons
 см.: XXH3_128bits(), XXH3_128bits_withSecret(): Другие варианты посева
 см. пример: `single_shot_example` "Single Shot Example" .
 
-**Форма вызова:**
+**Форма вызова [`XXH3_128bits_withSeed`](../hash.lm2#L1195):**
 
 ```lm2
-hash\xxhash_modern\XXH3_128bits_withSeed(data := input_data; len := input_len; seed := input_seed)
+hash\xxhash_modern\XXH3_128bits_withSeed(input_data input_len input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1056,9 +1058,9 @@ hash\xxhash_modern\XXH3_128bits_withSeed(data := input_data; len := input_len; s
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `XXH_NOESCAPE const void *` | Блок данных, подлежащий хешированию, размером не менее `length` byte. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Блок данных, подлежащий хешированию, размером не менее `length` byte. |
 | `length` | `size_t` | Длина `input` в byte. |
 
 ```c
@@ -1079,10 +1081,10 @@ memory между `input` и `input` + `length`  должна быть допу�
 XXH3_64bits_withSeed(), XXH3_64bits_withSecret(): Другие варианты посева
 см. пример: `single_shot_example` "Single Shot Example" .
 
-**Форма вызова:**
+**Форма вызова [`XXH3_64bits`](../hash.lm2#L1248):**
 
 ```lm2
-hash\xxhash_modern\XXH3_64bits(input := input_input; length := input_length)
+hash\xxhash_modern\XXH3_64bits(input_input input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1095,9 +1097,9 @@ hash\xxhash_modern\XXH3_64bits(input := input_input; length := input_length)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `XXH_NOESCAPE const XXH3_state_t *` | Структура состояния, на основе которой вычисляется хэш. |
+| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_XXH3_state_t_e8b68b75df` | Структура состояния, на основе которой вычисляется хэш. |
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH3_64bits_digest ( XXH_NOESCAPE const XXH3_state_t * statePtr )
@@ -1115,10 +1117,10 @@ statePtr не должен быть `NULL`.
 
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова:**
+**Форма вызова [`XXH3_64bits_digest`](../hash.lm2#L645):**
 
 ```lm2
-hash\xxhash_modern\XXH3_64bits_digest(statePtr := input_statePtr)
+hash\xxhash_modern\XXH3_64bits_digest(input_statePtr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1131,14 +1133,14 @@ hash\xxhash_modern\XXH3_64bits_digest(statePtr := input_statePtr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `seed64` | `XXH64_hash_t` | Параметр исходного C-объявления. |
-| `secret` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `secretLen` | `size_t` | Параметр исходного C-объявления. |
-| `f_hashLong` | `XXH3_hashLong64_f` | Параметр исходного C-объявления. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `len` | `size_t` | — |
+| `seed64` | `c.XXH64_hash_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `secretLen` | `size_t` | — |
+| `f_hashLong` | `c.XXH3_hashLong64_f` | — |
 
 ```c
 XXH_FORCE_INLINE XXH64_hash_t XXH3_64bits_internal ( const void * XXH_RESTRICT input , size_t len , XXH64_hash_t seed64 , const void * XXH_RESTRICT secret , size_t secretLen , XXH3_hashLong64_f f_hashLong )
@@ -1146,10 +1148,10 @@ XXH_FORCE_INLINE XXH64_hash_t XXH3_64bits_internal ( const void * XXH_RESTRICT i
 
 **Native result:** `XXH_FORCE_INLINE XXH64_hash_t`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_64bits_internal`](../hash.lm2#L1305):**
 
 ```lm2
-hash\xxhash_modern\XXH3_64bits_internal(input := input_input; len := input_len; seed64 := input_seed64; secret := input_secret; secretLen := input_secretLen; f_hashLong := input_f_hashLong)
+hash\xxhash_modern\XXH3_64bits_internal(input_input input_len input_seed64 input_secret input_secretLen input_f_hashLong)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1164,9 +1166,9 @@ hash\xxhash_modern\XXH3_64bits_internal(input := input_input; len := input_len; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `XXH_NOESCAPE XXH3_state_t *` | Структура состояния для сброса. |
+| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | Структура состояния для сброса. |
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH3_64bits_reset ( XXH_NOESCAPE XXH3_state_t * statePtr )
@@ -1187,10 +1189,10 @@ statePtr не должен быть `NULL`.
 
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова:**
+**Форма вызова [`XXH3_64bits_reset`](../hash.lm2#L610):**
 
 ```lm2
-hash\xxhash_modern\XXH3_64bits_reset(statePtr := input_statePtr)
+hash\xxhash_modern\XXH3_64bits_reset(input_statePtr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1203,10 +1205,10 @@ hash\xxhash_modern\XXH3_64bits_reset(statePtr := input_statePtr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `XXH_NOESCAPE XXH3_state_t *` | Структура состояния для сброса. |
-| `secret` | `XXH_NOESCAPE const void *` | Секретные данные. |
+| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | Структура состояния для сброса. |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Секретные данные. |
 | `secretSize` | `size_t` | Длина `secret` в byte. |
 
 ```c
@@ -1229,10 +1231,10 @@ statePtr не должен быть `NULL`.
 
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова:**
+**Форма вызова [`XXH3_64bits_reset_withSecret`](../hash.lm2#L1007):**
 
 ```lm2
-hash\xxhash_modern\XXH3_64bits_reset_withSecret(statePtr := input_statePtr; secret := input_secret; secretSize := input_secretSize)
+hash\xxhash_modern\XXH3_64bits_reset_withSecret(input_statePtr input_secret input_secretSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1245,12 +1247,12 @@ hash\xxhash_modern\XXH3_64bits_reset_withSecret(statePtr := input_statePtr; secr
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `XXH_NOESCAPE XXH3_state_t *` | pointer на `XXH3_state_t`, выделенный с помощью `XXH3_createState`(). |
-| `secret` | `XXH_NOESCAPE const void *` | Секретные данные. |
+| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | pointer на `XXH3_state_t`, выделенный с помощью `XXH3_createState`(). |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Секретные данные. |
 | `secretSize` | `size_t` | Длина `secret` в byte. |
-| `seed64` | `XXH64_hash_t` | Начальное значение 64 для предсказуемого изменения результата хеширования. |
+| `seed64` | `c.XXH64_hash_t` | Начальное значение 64 для предсказуемого изменения результата хеширования. |
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH3_64bits_reset_withSecretandSeed ( XXH_NOESCAPE XXH3_state_t * statePtr , XXH_NOESCAPE const void * secret , size_t secretSize , XXH64_hash_t seed64 )
@@ -1263,10 +1265,10 @@ XXH_PUBLIC_API XXH_errorcode XXH3_64bits_reset_withSecretandSeed ( XXH_NOESCAPE 
 
 см.: XXH3_64bits_withSecretandSeed(). Контракт идентичен.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_64bits_reset_withSecretandSeed`](../hash.lm2#L932):**
 
 ```lm2
-hash\xxhash_modern\XXH3_64bits_reset_withSecretandSeed(statePtr := input_statePtr; secret := input_secret; secretSize := input_secretSize; seed64 := input_seed64)
+hash\xxhash_modern\XXH3_64bits_reset_withSecretandSeed(input_statePtr input_secret input_secretSize input_seed64)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1279,10 +1281,10 @@ hash\xxhash_modern\XXH3_64bits_reset_withSecretandSeed(statePtr := input_statePt
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `XXH_NOESCAPE XXH3_state_t *` | Структура состояния для сброса. |
-| `seed` | `XXH64_hash_t` | Начальное значение 64 для предсказуемого изменения результата хеширования. |
+| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | Структура состояния для сброса. |
+| `seed` | `c.XXH64_hash_t` | Начальное значение 64 для предсказуемого изменения результата хеширования. |
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH3_64bits_reset_withSeed ( XXH_NOESCAPE XXH3_state_t * statePtr , XXH64_hash_t seed )
@@ -1303,10 +1305,10 @@ statePtr не должен быть `NULL`.
 
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова:**
+**Форма вызова [`XXH3_64bits_reset_withSeed`](../hash.lm2#L954):**
 
 ```lm2
-hash\xxhash_modern\XXH3_64bits_reset_withSeed(statePtr := input_statePtr; seed := input_seed)
+hash\xxhash_modern\XXH3_64bits_reset_withSeed(input_statePtr input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1319,10 +1321,10 @@ hash\xxhash_modern\XXH3_64bits_reset_withSeed(statePtr := input_statePtr; seed :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `XXH_NOESCAPE XXH3_state_t *` | Структура состояния, которую необходимо обновить. |
-| `input` | `XXH_NOESCAPE const void *` | Блок данных, подлежащий хешированию, размером не менее `length` byte. |
+| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | Структура состояния, которую необходимо обновить. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Блок данных, подлежащий хешированию, размером не менее `length` byte. |
 | `length` | `size_t` | Длина `input` в byte. |
 
 ```c
@@ -1344,10 +1346,10 @@ memory между `input` и `input` + `length`  должна быть допу�
 
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова:**
+**Форма вызова [`XXH3_64bits_update`](../hash.lm2#L979):**
 
 ```lm2
-hash\xxhash_modern\XXH3_64bits_update(statePtr := input_statePtr; input := input_input; length := input_length)
+hash\xxhash_modern\XXH3_64bits_update(input_statePtr input_input input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1360,11 +1362,11 @@ hash\xxhash_modern\XXH3_64bits_update(statePtr := input_statePtr; input := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `XXH_NOESCAPE const void *` | Блок данных, подлежащий хешированию, размером не менее `len` byte. |
+| `data` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Блок данных, подлежащий хешированию, размером не менее `len` byte. |
 | `len` | `size_t` | Длина `data` в byte. |
-| `secret` | `XXH_NOESCAPE const void *` | Секретные данные. |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Секретные данные. |
 | `secretSize` | `size_t` | Длина `secret` в byte. |
 
 ```c
@@ -1391,10 +1393,10 @@ memory между `data` и `data` + `len`  должна быть допусти
 
 см. пример: `single_shot_example` "Single Shot Example" .
 
-**Форма вызова:**
+**Форма вызова [`XXH3_64bits_withSecret`](../hash.lm2#L1144):**
 
 ```lm2
-hash\xxhash_modern\XXH3_64bits_withSecret(data := input_data; len := input_len; secret := input_secret; secretSize := input_secretSize)
+hash\xxhash_modern\XXH3_64bits_withSecret(input_data input_len input_secret input_secretSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1407,13 +1409,13 @@ hash\xxhash_modern\XXH3_64bits_withSecret(data := input_data; len := input_len; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `XXH_NOESCAPE const void *` | Блок данных, подлежащий хешированию, размером не менее `len` byte. |
+| `data` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Блок данных, подлежащий хешированию, размером не менее `len` byte. |
 | `len` | `size_t` | Длина `data` в byte. |
-| `secret` | `XXH_NOESCAPE const void *` | Секретные данные. |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Секретные данные. |
 | `secretSize` | `size_t` | Длина `secret` в byte. |
-| `seed` | `XXH64_hash_t` | Начальное значение 64 для предсказуемого изменения результата хеширования.  Эти варианты генерируют хеш-значения, используя: - `seed` для ключей "short" (< `XXH3_MIDSIZE_MAX` = 240 bytes) - `secret` для ключей "large" (>= `XXH3_MIDSIZE_MAX`).  Как правило, это повышает скорость по сравнению с `_withSeed()` или `_withSecret()`. `_withSeed()` , которые генерируют секрет на лету для ключей "large". Это быстро, но может быть заметно для ключей "not so large" (< 1 KB). `_withSecret()`  должен генерировать mask на лету для ключей "small", что требует больше инструкций, чем варианты _withSeed(). Таким образом, вариант _withSecretandSeed сочетает в себе лучшее из обоих миров.  Когда `secret` был сгенерирован с помощью XXH3_generateSecret_fromSeed(), этот вариант дает *точно* те же результаты, что и вариант `_withSeed()`, следовательно, предлагая только чистое преимущество в скорости на входе "large", пропуская необходимость заново генерировать секрет для каждого большого ввода.  Другой сценарий использования — хэшировать секрет с битовым хэш-значением 64, например, с помощью XXH3_64bits(), который затем становится начальным значением, а затем использовать как начальное значение, так и секрет в _withSecretandSeed(). Помимо скорости, дополнительным преимуществом является то, что каждый bit в секрете имеет вероятность 50% поменять местами каждый bit в выходных данных за счет его воздействия на начальное число.  Это не гарантируется при использовании секрета непосредственно в сценариях "small data", поскольку для небольших данных используются только части секрета. |
+| `seed` | `c.XXH64_hash_t` | Начальное значение 64 для предсказуемого изменения результата хеширования.  Эти варианты генерируют хеш-значения, используя: - `seed` для ключей "short" (< `XXH3_MIDSIZE_MAX` = 240 bytes) - `secret` для ключей "large" (>= `XXH3_MIDSIZE_MAX`).  Как правило, это повышает скорость по сравнению с `_withSeed()` или `_withSecret()`. `_withSeed()` , которые генерируют секрет на лету для ключей "large". Это быстро, но может быть заметно для ключей "not so large" (< 1 KB). `_withSecret()`  должен генерировать mask на лету для ключей "small", что требует больше инструкций, чем варианты _withSeed(). Таким образом, вариант _withSecretandSeed сочетает в себе лучшее из обоих миров.  Когда `secret` был сгенерирован с помощью XXH3_generateSecret_fromSeed(), этот вариант дает *точно* те же результаты, что и вариант `_withSeed()`, следовательно, предлагая только чистое преимущество в скорости на входе "large", пропуская необходимость заново генерировать секрет для каждого большого ввода.  Другой сценарий использования — хэшировать секрет с битовым хэш-значением 64, например, с помощью XXH3_64bits(), который затем становится начальным значением, а затем использовать как начальное значение, так и секрет в _withSecretandSeed(). Помимо скорости, дополнительным преимуществом является то, что каждый bit в секрете имеет вероятность 50% поменять местами каждый bit в выходных данных за счет его воздействия на начальное число.  Это не гарантируется при использовании секрета непосредственно в сценариях "small data", поскольку для небольших данных используются только части секрета. |
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH3_64bits_withSecretandSeed ( XXH_NOESCAPE const void * data , size_t len , XXH_NOESCAPE const void * secret , size_t secretSize , XXH64_hash_t seed )
@@ -1423,10 +1425,10 @@ XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH3_64bits_withSecretandSeed ( XXH_NOESCA
 
 **Native result:** `XXH_PUREF XXH64_hash_t`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_64bits_withSecretandSeed`](../hash.lm2#L1107):**
 
 ```lm2
-hash\xxhash_modern\XXH3_64bits_withSecretandSeed(data := input_data; len := input_len; secret := input_secret; secretSize := input_secretSize; seed := input_seed)
+hash\xxhash_modern\XXH3_64bits_withSecretandSeed(input_data input_len input_secret input_secretSize input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1439,11 +1441,11 @@ hash\xxhash_modern\XXH3_64bits_withSecretandSeed(data := input_data; len := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `XXH_NOESCAPE const void *` | Блок данных, подлежащий хешированию, размером не менее `length` byte. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Блок данных, подлежащий хешированию, размером не менее `length` byte. |
 | `length` | `size_t` | Длина `input` в byte. |
-| `seed` | `XXH64_hash_t` | Начальное значение 64 для предсказуемого изменения результата хеширования. |
+| `seed` | `c.XXH64_hash_t` | Начальное значение 64 для предсказуемого изменения результата хеширования. |
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH3_64bits_withSeed ( XXH_NOESCAPE const void * input , size_t length , XXH64_hash_t seed )
@@ -1465,10 +1467,10 @@ memory между `input` и `input` + `length`  должна быть допу�
 
 см. пример: `single_shot_example` "Single Shot Example" .
 
-**Форма вызова:**
+**Форма вызова [`XXH3_64bits_withSeed`](../hash.lm2#L1210):**
 
 ```lm2
-hash\xxhash_modern\XXH3_64bits_withSeed(input := input_input; length := input_length; seed := input_seed)
+hash\xxhash_modern\XXH3_64bits_withSeed(input_input input_length input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1481,11 +1483,11 @@ hash\xxhash_modern\XXH3_64bits_withSeed(input := input_input; length := input_le
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `input` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `secret` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_TARGET_AVX2 void XXH3_accumulate_512_avx2 ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1493,10 +1495,10 @@ XXH_FORCE_INLINE XXH_TARGET_AVX2 void XXH3_accumulate_512_avx2 ( void * XXH_REST
 
 **Native result:** `XXH_FORCE_INLINE XXH_TARGET_AVX2 void`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_accumulate_512_avx2`](../hash.lm2#L1858):**
 
 ```lm2
-hash\xxhash_modern\XXH3_accumulate_512_avx2(acc := input_acc; input := input_input; secret := input_secret)
+hash\xxhash_modern\XXH3_accumulate_512_avx2(input_acc input_input input_secret)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1511,11 +1513,11 @@ hash\xxhash_modern\XXH3_accumulate_512_avx2(acc := input_acc; input := input_inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `input` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `secret` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_TARGET_AVX512 void XXH3_accumulate_512_avx512 ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1523,10 +1525,10 @@ XXH_FORCE_INLINE XXH_TARGET_AVX512 void XXH3_accumulate_512_avx512 ( void * XXH_
 
 **Native result:** `XXH_FORCE_INLINE XXH_TARGET_AVX512 void`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_accumulate_512_avx512`](../hash.lm2#L1871):**
 
 ```lm2
-hash\xxhash_modern\XXH3_accumulate_512_avx512(acc := input_acc; input := input_input; secret := input_secret)
+hash\xxhash_modern\XXH3_accumulate_512_avx512(input_acc input_input input_secret)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1541,11 +1543,11 @@ hash\xxhash_modern\XXH3_accumulate_512_avx512(acc := input_acc; input := input_i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `input` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `secret` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_512_lasx ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1553,10 +1555,10 @@ XXH_FORCE_INLINE void XXH3_accumulate_512_lasx ( void * XXH_RESTRICT acc , const
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_accumulate_512_lasx`](../hash.lm2#L1896):**
 
 ```lm2
-hash\xxhash_modern\XXH3_accumulate_512_lasx(acc := input_acc; input := input_input; secret := input_secret)
+hash\xxhash_modern\XXH3_accumulate_512_lasx(input_acc input_input input_secret)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1571,11 +1573,11 @@ hash\xxhash_modern\XXH3_accumulate_512_lasx(acc := input_acc; input := input_inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `input` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `secret` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_512_lsx ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1583,10 +1585,10 @@ XXH_FORCE_INLINE void XXH3_accumulate_512_lsx ( void * XXH_RESTRICT acc , const 
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_accumulate_512_lsx`](../hash.lm2#L1903):**
 
 ```lm2
-hash\xxhash_modern\XXH3_accumulate_512_lsx(acc := input_acc; input := input_input; secret := input_secret)
+hash\xxhash_modern\XXH3_accumulate_512_lsx(input_acc input_input input_secret)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1601,11 +1603,11 @@ hash\xxhash_modern\XXH3_accumulate_512_lsx(acc := input_acc; input := input_inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `input` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `secret` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_512_neon ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1627,10 +1629,10 @@ XXH_FORCE_INLINE void XXH3_accumulate_512_neon ( void * XXH_RESTRICT acc , const
 
 SIMD128 из WASM использует полифил arm_neon.h от SIMDe, поскольку внутренние функции почти идеально перекрываются.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_accumulate_512_neon`](../hash.lm2#L1911):**
 
 ```lm2
-hash\xxhash_modern\XXH3_accumulate_512_neon(acc := input_acc; input := input_input; secret := input_secret)
+hash\xxhash_modern\XXH3_accumulate_512_neon(input_acc input_input input_secret)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1643,11 +1645,11 @@ hash\xxhash_modern\XXH3_accumulate_512_neon(acc := input_acc; input := input_inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `input` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `secret` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_512_rvv ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1655,10 +1657,10 @@ XXH_FORCE_INLINE void XXH3_accumulate_512_rvv ( void * XXH_RESTRICT acc , const 
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_accumulate_512_rvv`](../hash.lm2#L1918):**
 
 ```lm2
-hash\xxhash_modern\XXH3_accumulate_512_rvv(acc := input_acc; input := input_input; secret := input_secret)
+hash\xxhash_modern\XXH3_accumulate_512_rvv(input_acc input_input input_secret)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1673,11 +1675,11 @@ hash\xxhash_modern\XXH3_accumulate_512_rvv(acc := input_acc; input := input_inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `input` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `secret` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_512_scalar ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1687,10 +1689,10 @@ XXH_FORCE_INLINE void XXH3_accumulate_512_scalar ( void * XXH_RESTRICT acc , con
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_accumulate_512_scalar`](../hash.lm2#L1926):**
 
 ```lm2
-hash\xxhash_modern\XXH3_accumulate_512_scalar(acc := input_acc; input := input_input; secret := input_secret)
+hash\xxhash_modern\XXH3_accumulate_512_scalar(input_acc input_input input_secret)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1703,11 +1705,11 @@ hash\xxhash_modern\XXH3_accumulate_512_scalar(acc := input_acc; input := input_i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `input` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `secret` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_TARGET_SSE2 void XXH3_accumulate_512_sse2 ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1715,10 +1717,10 @@ XXH_FORCE_INLINE XXH_TARGET_SSE2 void XXH3_accumulate_512_sse2 ( void * XXH_REST
 
 **Native result:** `XXH_FORCE_INLINE XXH_TARGET_SSE2 void`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_accumulate_512_sse2`](../hash.lm2#L1884):**
 
 ```lm2
-hash\xxhash_modern\XXH3_accumulate_512_sse2(acc := input_acc; input := input_input; secret := input_secret)
+hash\xxhash_modern\XXH3_accumulate_512_sse2(input_acc input_input input_secret)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1733,11 +1735,11 @@ hash\xxhash_modern\XXH3_accumulate_512_sse2(acc := input_acc; input := input_inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `input` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `secret` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_512_sve ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1745,10 +1747,10 @@ XXH_FORCE_INLINE void XXH3_accumulate_512_sve ( void * XXH_RESTRICT acc , const 
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_accumulate_512_sve`](../hash.lm2#L1933):**
 
 ```lm2
-hash\xxhash_modern\XXH3_accumulate_512_sve(acc := input_acc; input := input_input; secret := input_secret)
+hash\xxhash_modern\XXH3_accumulate_512_sve(input_acc input_input input_secret)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1763,11 +1765,11 @@ hash\xxhash_modern\XXH3_accumulate_512_sve(acc := input_acc; input := input_inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `input` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `secret` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_512_vsx ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1775,10 +1777,10 @@ XXH_FORCE_INLINE void XXH3_accumulate_512_vsx ( void * XXH_RESTRICT acc , const 
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_accumulate_512_vsx`](../hash.lm2#L1940):**
 
 ```lm2
-hash\xxhash_modern\XXH3_accumulate_512_vsx(acc := input_acc; input := input_input; secret := input_secret)
+hash\xxhash_modern\XXH3_accumulate_512_vsx(input_acc input_input input_secret)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1793,12 +1795,12 @@ hash\xxhash_modern\XXH3_accumulate_512_vsx(acc := input_acc; input := input_inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `xxh_u64 * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `input` | `const xxh_u8 * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `secret` | `const xxh_u8 * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `nbStripes` | `size_t` | Параметр исходного C-объявления. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_xxh_u64_XXH_RESTRICT_83034c43be` | — |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `nbStripes` | `size_t` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_sve ( xxh_u64 * XXH_RESTRICT acc , const xxh_u8 * XXH_RESTRICT input , const xxh_u8 * XXH_RESTRICT secret , size_t nbStripes )
@@ -1806,10 +1808,10 @@ XXH_FORCE_INLINE void XXH3_accumulate_sve ( xxh_u64 * XXH_RESTRICT acc , const x
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_accumulate_sve`](../hash.lm2#L2031):**
 
 ```lm2
-hash\xxhash_modern\XXH3_accumulate_sve(acc := input_acc; input := input_input; secret := input_secret; nbStripes := input_nbStripes)
+hash\xxhash_modern\XXH3_accumulate_sve(input_acc input_input input_secret input_nbStripes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1824,10 +1826,10 @@ hash\xxhash_modern\XXH3_accumulate_sve(acc := input_acc; input := input_input; s
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst` | `void *` | Параметр исходного C-объявления. |
-| `h128` | `XXH128_hash_t` | Параметр исходного C-объявления. |
+| `dst` | `@` | — |
+| `h128` | `c.XXH128_hash_t` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_combine16 ( void * dst , XXH128_hash_t h128 )
@@ -1835,10 +1837,10 @@ XXH_FORCE_INLINE void XXH3_combine16 ( void * dst , XXH128_hash_t h128 )
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_combine16`](../hash.lm2#L2117):**
 
 ```lm2
-hash\xxhash_modern\XXH3_combine16(dst := input_dst; h128 := input_h128)
+hash\xxhash_modern\XXH3_combine16(input_dst input_h128)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1853,17 +1855,17 @@ hash\xxhash_modern\XXH3_combine16(dst := input_dst; h128 := input_h128)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `xxh_u64 * XXH_RESTRICT` | pointer на дорожки аккумулятора 8 |
-| `nbStripesSoFarPtr` | `size_t * XXH_RESTRICT` | pointer входа/выхода на количество оставшихся полос в блоке* |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_xxh_u64_XXH_RESTRICT_83034c43be` | pointer на дорожки аккумулятора 8 |
+| `nbStripesSoFarPtr` | `c.lmx_text_hash_extra_xxhash_modern_size_t_XXH_RESTRICT_863a72fae1` | pointer входа/выхода на количество оставшихся полос в блоке* |
 | `nbStripesPerBlock` | `size_t` | Количество полос в блоке |
-| `input` | `const xxh_u8 * XXH_RESTRICT` | pointer ввода |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | pointer ввода |
 | `nbStripes` | `size_t` | Количество полос для обработки |
-| `secret` | `const xxh_u8 * XXH_RESTRICT` | Секретный pointer |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | Секретный pointer |
 | `secretLimit` | `size_t` | offset последнего блока в `secret` |
-| `f_acc` | `XXH3_f_accumulate` | pointer на реализацию XXH3_accumulate |
-| `f_scramble` | `XXH3_f_scrambleAcc` | pointer на реализацию XXH3_scrambleAcc |
+| `f_acc` | `c.XXH3_f_accumulate` | pointer на реализацию XXH3_accumulate |
+| `f_scramble` | `c.XXH3_f_scrambleAcc` | pointer на реализацию XXH3_scrambleAcc |
 
 ```c
 XXH_FORCE_INLINE const xxh_u8 * XXH3_consumeStripes ( xxh_u64 * XXH_RESTRICT acc , size_t * XXH_RESTRICT nbStripesSoFarPtr , size_t nbStripesPerBlock , const xxh_u8 * XXH_RESTRICT input , size_t nbStripes , const xxh_u8 * XXH_RESTRICT secret , size_t secretLimit , XXH3_f_accumulate f_acc , XXH3_f_scrambleAcc f_scramble )
@@ -1875,10 +1877,10 @@ XXH_FORCE_INLINE const xxh_u8 * XXH3_consumeStripes ( xxh_u64 * XXH_RESTRICT acc
 
 **Результат:** pointer за концом `input` после обработки
 
-**Форма вызова:**
+**Форма вызова [`XXH3_consumeStripes`](../hash.lm2#L2016):**
 
 ```lm2
-hash\xxhash_modern\XXH3_consumeStripes(acc := input_acc; nbStripesSoFarPtr := input_nbStripesSoFarPtr; nbStripesPerBlock := input_nbStripesPerBlock; input := input_input; nbStripes := input_nbStripes; secret := input_secret; secretLimit := input_secretLimit; f_acc := input_f_acc; f_scramble := input_f_scramble)
+hash\xxhash_modern\XXH3_consumeStripes(input_acc input_nbStripesSoFarPtr input_nbStripesPerBlock input_input input_nbStripes input_secret input_secretLimit input_f_acc input_f_scramble)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1891,10 +1893,10 @@ hash\xxhash_modern\XXH3_consumeStripes(acc := input_acc; nbStripesSoFarPtr := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst_state` | `XXH_NOESCAPE XXH3_state_t *` | Состояние, в которое необходимо скопировать. |
-| `src_state` | `XXH_NOESCAPE const XXH3_state_t *` | Штат, из которого осуществляется копирование. |
+| `dst_state` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | Состояние, в которое необходимо скопировать. |
+| `src_state` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_XXH3_state_t_e8b68b75df` | Штат, из которого осуществляется копирование. |
 
 ```c
 XXH_PUBLIC_API void XXH3_copyState ( XXH_NOESCAPE XXH3_state_t * dst_state , XXH_NOESCAPE const XXH3_state_t * src_state )
@@ -1908,10 +1910,10 @@ dst_state и `src_state` не должны быть `NULL` и не должны 
 
 предварительно:
 
-**Форма вызова:**
+**Форма вызова [`XXH3_copyState`](../hash.lm2#L904):**
 
 ```lm2
-hash\xxhash_modern\XXH3_copyState(dst_state := input_dst_state; src_state := input_src_state)
+hash\xxhash_modern\XXH3_copyState(input_dst_state input_src_state)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1932,7 +1934,7 @@ XXH_PUBLIC_API XXH_MALLOCF XXH3_state_t * XXH3_createState ( void )
 
 **Native result:** `XXH_MALLOCF XXH3_state_t *`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_createState`](../hash.lm2#L2248):**
 
 ```lm2
 hash\xxhash_modern\XXH3_createState()
@@ -1950,11 +1952,11 @@ hash\xxhash_modern\XXH3_createState()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `XXH64_hash_t *` | Параметр исходного C-объявления. |
-| `state` | `const XXH3_state_t *` | Параметр исходного C-объявления. |
-| `secret` | `const unsigned char *` | Параметр исходного C-объявления. |
+| `acc` | `@c.XXH64_hash_t` | — |
+| `state` | `c.lmx_text_hash_extra_xxhash_modern_readonly_XXH3_state_t_198776a194` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_unsigned_char_96da4e3411` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_digest_long ( XXH64_hash_t * acc , const XXH3_state_t * state , const unsigned char * secret )
@@ -1962,10 +1964,10 @@ XXH_FORCE_INLINE void XXH3_digest_long ( XXH64_hash_t * acc , const XXH3_state_t
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_digest_long`](../hash.lm2#L2195):**
 
 ```lm2
-hash\xxhash_modern\XXH3_digest_long(acc := input_acc; state := input_state; secret := input_secret)
+hash\xxhash_modern\XXH3_digest_long(input_acc input_state input_secret)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1980,9 +1982,9 @@ hash\xxhash_modern\XXH3_digest_long(acc := input_acc; state := input_state; secr
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `XXH3_state_t *` | Параметр исходного C-объявления. |
+| `statePtr` | `@c.XXH3_state_t` | pointer на `XXH3_state_t`, выделенный с помощью `XXH3_createState`(). |
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH3_freeState ( XXH3_state_t * statePtr )
@@ -1990,17 +1992,15 @@ XXH_PUBLIC_API XXH_errorcode XXH3_freeState ( XXH3_state_t * statePtr )
 
 **Native result:** `XXH_errorcode`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_freeState`](../hash.lm2#L2280):**
 
 ```lm2
-hash\xxhash_modern\XXH3_freeState(statePtr := input_statePtr)
+hash\xxhash_modern\XXH3_freeState(input_statePtr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [xxhash.h:1238](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1238)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [xxhash.h:1238](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1238) · [xxhash.h:6587](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xxhash/xxhash.h#L6587)
 
 
 <a id="method-capi_8cc758caf46133f6"></a>
@@ -2008,11 +2008,11 @@ hash\xxhash_modern\XXH3_freeState(statePtr := input_statePtr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `secretBuffer` | `XXH_NOESCAPE void *` | Записываемый buffer для производных секретных данных с высокой энтропией. |
+| `secretBuffer` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_void_1dd09539a9` | Записываемый buffer для производных секретных данных с высокой энтропией. |
 | `secretSize` | `size_t` | Размер secretBuffer в byte.  Должно быть >= XXH3_SECRET_SIZE_MIN. |
-| `customSeed` | `XXH_NOESCAPE const void *` | Пользовательский контент. |
+| `customSeed` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Пользовательский контент. |
 | `customSeedSize` | `size_t` | Размер customSeed в byte. |
 
 ```c
@@ -2068,10 +2068,10 @@ function `XXH3_128bits_withSecret`(), `XXH3_64bits_withSecret`(),
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_generateSecret`](../hash.lm2#L1272):**
 
 ```lm2
-hash\xxhash_modern\XXH3_generateSecret(secretBuffer := input_secretBuffer; secretSize := input_secretSize; customSeed := input_customSeed; customSeedSize := input_customSeedSize)
+hash\xxhash_modern\XXH3_generateSecret(input_secretBuffer input_secretSize input_customSeed input_customSeedSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2084,10 +2084,10 @@ hash\xxhash_modern\XXH3_generateSecret(secretBuffer := input_secretBuffer; secre
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `secretBuffer` | `XXH_NOESCAPE void *` | Записываемый buffer размером `XXH3_SECRET_DEFAULT_SIZE` byte. |
-| `seed` | `XXH64_hash_t` | Начальное значение 64 для предсказуемого изменения результата хеширования.  Сгенерированный секрет можно использовать в сочетании с вариантами `*_withSecret()` и `_withSecretandSeed()`.  Пример хэш-class C++ `std::string`: |
+| `secretBuffer` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_void_1dd09539a9` | Записываемый buffer размером `XXH3_SECRET_DEFAULT_SIZE` byte. |
+| `seed` | `c.XXH64_hash_t` | Начальное значение 64 для предсказуемого изменения результата хеширования.  Сгенерированный секрет можно использовать в сочетании с вариантами `*_withSecret()` и `_withSecretandSeed()`.  Пример хэш-class C++ `std::string`: |
 
 ```c
 XXH_PUBLIC_API void XXH3_generateSecret_fromSeed ( XXH_NOESCAPE void * secretBuffer , XXH64_hash_t seed )
@@ -2129,10 +2129,10 @@ XXH_PUBLIC_API void XXH3_generateSecret_fromSeed ( XXH_NOESCAPE void * secretBuf
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_generateSecret_fromSeed`](../hash.lm2#L1285):**
 
 ```lm2
-hash\xxhash_modern\XXH3_generateSecret_fromSeed(secretBuffer := input_secretBuffer; seed := input_seed)
+hash\xxhash_modern\XXH3_generateSecret_fromSeed(input_secretBuffer input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2145,13 +2145,13 @@ hash\xxhash_modern\XXH3_generateSecret_fromSeed(secretBuffer := input_secretBuff
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `seed64` | `XXH64_hash_t` | Параметр исходного C-объявления. |
-| `secret` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `secretLen` | `size_t` | Параметр исходного C-объявления. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `len` | `size_t` | — |
+| `seed64` | `c.XXH64_hash_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `secretLen` | `size_t` | — |
 
 ```c
 XXH_NO_INLINE XXH_PUREF XXH128_hash_t XXH3_hashLong_128b_default ( const void * XXH_RESTRICT input , size_t len , XXH64_hash_t seed64 , const void * XXH_RESTRICT secret , size_t secretLen )
@@ -2161,10 +2161,10 @@ XXH_NO_INLINE XXH_PUREF XXH128_hash_t XXH3_hashLong_128b_default ( const void * 
 
 **Native result:** `XXH_NO_INLINE XXH_PUREF XXH128_hash_t`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_hashLong_128b_default`](../hash.lm2#L1343):**
 
 ```lm2
-hash\xxhash_modern\XXH3_hashLong_128b_default(input := input_input; len := input_len; seed64 := input_seed64; secret := input_secret; secretLen := input_secretLen)
+hash\xxhash_modern\XXH3_hashLong_128b_default(input_input input_len input_seed64 input_secret input_secretLen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2177,14 +2177,14 @@ hash\xxhash_modern\XXH3_hashLong_128b_default(input := input_input; len := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `secret` | `const xxh_u8 * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `secretSize` | `size_t` | Параметр исходного C-объявления. |
-| `f_acc` | `XXH3_f_accumulate` | Параметр исходного C-объявления. |
-| `f_scramble` | `XXH3_f_scrambleAcc` | Параметр исходного C-объявления. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `len` | `size_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `secretSize` | `size_t` | — |
+| `f_acc` | `c.XXH3_f_accumulate` | — |
+| `f_scramble` | `c.XXH3_f_scrambleAcc` | — |
 
 ```c
 XXH_FORCE_INLINE XXH128_hash_t XXH3_hashLong_128b_internal ( const void * XXH_RESTRICT input , size_t len , const xxh_u8 * XXH_RESTRICT secret , size_t secretSize , XXH3_f_accumulate f_acc , XXH3_f_scrambleAcc f_scramble )
@@ -2192,10 +2192,10 @@ XXH_FORCE_INLINE XXH128_hash_t XXH3_hashLong_128b_internal ( const void * XXH_RE
 
 **Native result:** `XXH_FORCE_INLINE XXH128_hash_t`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_hashLong_128b_internal`](../hash.lm2#L1443):**
 
 ```lm2
-hash\xxhash_modern\XXH3_hashLong_128b_internal(input := input_input; len := input_len; secret := input_secret; secretSize := input_secretSize; f_acc := input_f_acc; f_scramble := input_f_scramble)
+hash\xxhash_modern\XXH3_hashLong_128b_internal(input_input input_len input_secret input_secretSize input_f_acc input_f_scramble)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2210,13 +2210,13 @@ hash\xxhash_modern\XXH3_hashLong_128b_internal(input := input_input; len := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `seed64` | `XXH64_hash_t` | Параметр исходного C-объявления. |
-| `secret` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `secretLen` | `size_t` | Параметр исходного C-объявления. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `len` | `size_t` | — |
+| `seed64` | `c.XXH64_hash_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `secretLen` | `size_t` | — |
 
 ```c
 XXH3_WITH_SECRET_INLINE XXH128_hash_t XXH3_hashLong_128b_withSecret ( const void * XXH_RESTRICT input , size_t len , XXH64_hash_t seed64 , const void * XXH_RESTRICT secret , size_t secretLen )
@@ -2228,10 +2228,10 @@ XXH3_WITH_SECRET_INLINE XXH128_hash_t XXH3_hashLong_128b_withSecret ( const void
 
 **Native result:** `XXH3_WITH_SECRET_INLINE XXH128_hash_t`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_hashLong_128b_withSecret`](../hash.lm2#L1325):**
 
 ```lm2
-hash\xxhash_modern\XXH3_hashLong_128b_withSecret(input := input_input; len := input_len; seed64 := input_seed64; secret := input_secret; secretLen := input_secretLen)
+hash\xxhash_modern\XXH3_hashLong_128b_withSecret(input_input input_len input_seed64 input_secret input_secretLen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2244,13 +2244,13 @@ hash\xxhash_modern\XXH3_hashLong_128b_withSecret(input := input_input; len := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `const void *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `seed64` | `XXH64_hash_t` | Параметр исходного C-объявления. |
-| `secret` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `secretLen` | `size_t` | Параметр исходного C-объявления. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | — |
+| `len` | `size_t` | — |
+| `seed64` | `c.XXH64_hash_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `secretLen` | `size_t` | — |
 
 ```c
 XXH_NO_INLINE XXH128_hash_t XXH3_hashLong_128b_withSeed ( const void * input , size_t len , XXH64_hash_t seed64 , const void * XXH_RESTRICT secret , size_t secretLen )
@@ -2260,10 +2260,10 @@ XXH_NO_INLINE XXH128_hash_t XXH3_hashLong_128b_withSeed ( const void * input , s
 
 **Native result:** `XXH_NO_INLINE XXH128_hash_t`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_hashLong_128b_withSeed`](../hash.lm2#L1505):**
 
 ```lm2
-hash\xxhash_modern\XXH3_hashLong_128b_withSeed(input := input_input; len := input_len; seed64 := input_seed64; secret := input_secret; secretLen := input_secretLen)
+hash\xxhash_modern\XXH3_hashLong_128b_withSeed(input_input input_len input_seed64 input_secret input_secretLen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2276,14 +2276,14 @@ hash\xxhash_modern\XXH3_hashLong_128b_withSeed(input := input_input; len := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `seed64` | `XXH64_hash_t` | Параметр исходного C-объявления. |
-| `f_acc` | `XXH3_f_accumulate` | Параметр исходного C-объявления. |
-| `f_scramble` | `XXH3_f_scrambleAcc` | Параметр исходного C-объявления. |
-| `f_initSec` | `XXH3_f_initCustomSecret` | Параметр исходного C-объявления. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `len` | `size_t` | — |
+| `seed64` | `c.XXH64_hash_t` | — |
+| `f_acc` | `c.XXH3_f_accumulate` | — |
+| `f_scramble` | `c.XXH3_f_scrambleAcc` | — |
+| `f_initSec` | `c.XXH3_f_initCustomSecret` | — |
 
 ```c
 XXH_FORCE_INLINE XXH128_hash_t XXH3_hashLong_128b_withSeed_internal ( const void * XXH_RESTRICT input , size_t len , XXH64_hash_t seed64 , XXH3_f_accumulate f_acc , XXH3_f_scrambleAcc f_scramble , XXH3_f_initCustomSecret f_initSec )
@@ -2291,10 +2291,10 @@ XXH_FORCE_INLINE XXH128_hash_t XXH3_hashLong_128b_withSeed_internal ( const void
 
 **Native result:** `XXH_FORCE_INLINE XXH128_hash_t`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_hashLong_128b_withSeed_internal`](../hash.lm2#L1463):**
 
 ```lm2
-hash\xxhash_modern\XXH3_hashLong_128b_withSeed_internal(input := input_input; len := input_len; seed64 := input_seed64; f_acc := input_f_acc; f_scramble := input_f_scramble; f_initSec := input_f_initSec)
+hash\xxhash_modern\XXH3_hashLong_128b_withSeed_internal(input_input input_len input_seed64 input_f_acc input_f_scramble input_f_initSec)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2309,13 +2309,13 @@ hash\xxhash_modern\XXH3_hashLong_128b_withSeed_internal(input := input_input; le
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `seed64` | `XXH64_hash_t` | Параметр исходного C-объявления. |
-| `secret` | `const xxh_u8 * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `secretLen` | `size_t` | Параметр исходного C-объявления. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `len` | `size_t` | — |
+| `seed64` | `c.XXH64_hash_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `secretLen` | `size_t` | — |
 
 ```c
 XXH_NO_INLINE XXH_PUREF XXH64_hash_t XXH3_hashLong_64b_default ( const void * XXH_RESTRICT input , size_t len , XXH64_hash_t seed64 , const xxh_u8 * XXH_RESTRICT secret , size_t secretLen )
@@ -2325,10 +2325,10 @@ XXH_NO_INLINE XXH_PUREF XXH64_hash_t XXH3_hashLong_64b_default ( const void * XX
 
 **Native result:** `XXH_NO_INLINE XXH_PUREF XXH64_hash_t`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_hashLong_64b_default`](../hash.lm2#L1385):**
 
 ```lm2
-hash\xxhash_modern\XXH3_hashLong_64b_default(input := input_input; len := input_len; seed64 := input_seed64; secret := input_secret; secretLen := input_secretLen)
+hash\xxhash_modern\XXH3_hashLong_64b_default(input_input input_len input_seed64 input_secret input_secretLen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2341,14 +2341,14 @@ hash\xxhash_modern\XXH3_hashLong_64b_default(input := input_input; len := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `secret` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `secretSize` | `size_t` | Параметр исходного C-объявления. |
-| `f_acc` | `XXH3_f_accumulate` | Параметр исходного C-объявления. |
-| `f_scramble` | `XXH3_f_scrambleAcc` | Параметр исходного C-объявления. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `len` | `size_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `secretSize` | `size_t` | — |
+| `f_acc` | `c.XXH3_f_accumulate` | — |
+| `f_scramble` | `c.XXH3_f_scrambleAcc` | — |
 
 ```c
 XXH_FORCE_INLINE XXH64_hash_t XXH3_hashLong_64b_internal ( const void * XXH_RESTRICT input , size_t len , const void * XXH_RESTRICT secret , size_t secretSize , XXH3_f_accumulate f_acc , XXH3_f_scrambleAcc f_scramble )
@@ -2356,10 +2356,10 @@ XXH_FORCE_INLINE XXH64_hash_t XXH3_hashLong_64b_internal ( const void * XXH_REST
 
 **Native result:** `XXH_FORCE_INLINE XXH64_hash_t`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_hashLong_64b_internal`](../hash.lm2#L1423):**
 
 ```lm2
-hash\xxhash_modern\XXH3_hashLong_64b_internal(input := input_input; len := input_len; secret := input_secret; secretSize := input_secretSize; f_acc := input_f_acc; f_scramble := input_f_scramble)
+hash\xxhash_modern\XXH3_hashLong_64b_internal(input_input input_len input_secret input_secretSize input_f_acc input_f_scramble)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2374,13 +2374,13 @@ hash\xxhash_modern\XXH3_hashLong_64b_internal(input := input_input; len := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `seed64` | `XXH64_hash_t` | Параметр исходного C-объявления. |
-| `secret` | `const xxh_u8 * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `secretLen` | `size_t` | Параметр исходного C-объявления. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `len` | `size_t` | — |
+| `seed64` | `c.XXH64_hash_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `secretLen` | `size_t` | — |
 
 ```c
 XXH3_WITH_SECRET_INLINE XXH64_hash_t XXH3_hashLong_64b_withSecret ( const void * XXH_RESTRICT input , size_t len , XXH64_hash_t seed64 , const xxh_u8 * XXH_RESTRICT secret , size_t secretLen )
@@ -2390,10 +2390,10 @@ XXH3_WITH_SECRET_INLINE XXH64_hash_t XXH3_hashLong_64b_withSecret ( const void *
 
 **Native result:** `XXH3_WITH_SECRET_INLINE XXH64_hash_t`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_hashLong_64b_withSecret`](../hash.lm2#L1365):**
 
 ```lm2
-hash\xxhash_modern\XXH3_hashLong_64b_withSecret(input := input_input; len := input_len; seed64 := input_seed64; secret := input_secret; secretLen := input_secretLen)
+hash\xxhash_modern\XXH3_hashLong_64b_withSecret(input_input input_len input_seed64 input_secret input_secretLen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2406,13 +2406,13 @@ hash\xxhash_modern\XXH3_hashLong_64b_withSecret(input := input_input; len := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `seed` | `XXH64_hash_t` | Параметр исходного C-объявления. |
-| `secret` | `const xxh_u8 * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `secretLen` | `size_t` | Параметр исходного C-объявления. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `len` | `size_t` | — |
+| `seed` | `c.XXH64_hash_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `secretLen` | `size_t` | — |
 
 ```c
 XXH_NO_INLINE XXH64_hash_t XXH3_hashLong_64b_withSeed ( const void * XXH_RESTRICT input , size_t len , XXH64_hash_t seed , const xxh_u8 * XXH_RESTRICT secret , size_t secretLen )
@@ -2422,10 +2422,10 @@ XXH_NO_INLINE XXH64_hash_t XXH3_hashLong_64b_withSeed ( const void * XXH_RESTRIC
 
 **Native result:** `XXH_NO_INLINE XXH64_hash_t`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_hashLong_64b_withSeed`](../hash.lm2#L1403):**
 
 ```lm2
-hash\xxhash_modern\XXH3_hashLong_64b_withSeed(input := input_input; len := input_len; seed := input_seed; secret := input_secret; secretLen := input_secretLen)
+hash\xxhash_modern\XXH3_hashLong_64b_withSeed(input_input input_len input_seed input_secret input_secretLen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2438,14 +2438,14 @@ hash\xxhash_modern\XXH3_hashLong_64b_withSeed(input := input_input; len := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `const void *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `seed` | `XXH64_hash_t` | Параметр исходного C-объявления. |
-| `f_acc` | `XXH3_f_accumulate` | Параметр исходного C-объявления. |
-| `f_scramble` | `XXH3_f_scrambleAcc` | Параметр исходного C-объявления. |
-| `f_initSec` | `XXH3_f_initCustomSecret` | Параметр исходного C-объявления. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | — |
+| `len` | `size_t` | — |
+| `seed` | `c.XXH64_hash_t` | — |
+| `f_acc` | `c.XXH3_f_accumulate` | — |
+| `f_scramble` | `c.XXH3_f_scrambleAcc` | — |
+| `f_initSec` | `c.XXH3_f_initCustomSecret` | — |
 
 ```c
 XXH_FORCE_INLINE XXH64_hash_t XXH3_hashLong_64b_withSeed_internal ( const void * input , size_t len , XXH64_hash_t seed , XXH3_f_accumulate f_acc , XXH3_f_scrambleAcc f_scramble , XXH3_f_initCustomSecret f_initSec )
@@ -2460,10 +2460,10 @@ XXH_FORCE_INLINE XXH64_hash_t XXH3_hashLong_64b_withSeed_internal ( const void *
 
 **Native result:** `XXH_FORCE_INLINE XXH64_hash_t`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_hashLong_64b_withSeed_internal`](../hash.lm2#L1527):**
 
 ```lm2
-hash\xxhash_modern\XXH3_hashLong_64b_withSeed_internal(input := input_input; len := input_len; seed := input_seed; f_acc := input_f_acc; f_scramble := input_f_scramble; f_initSec := input_f_initSec)
+hash\xxhash_modern\XXH3_hashLong_64b_withSeed_internal(input_input input_len input_seed input_f_acc input_f_scramble input_f_initSec)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2476,15 +2476,15 @@ hash\xxhash_modern\XXH3_hashLong_64b_withSeed_internal(input := input_input; len
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `xxh_u64 * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `input` | `const xxh_u8 * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `secret` | `const xxh_u8 * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `secretSize` | `size_t` | Параметр исходного C-объявления. |
-| `f_acc` | `XXH3_f_accumulate` | Параметр исходного C-объявления. |
-| `f_scramble` | `XXH3_f_scrambleAcc` | Параметр исходного C-объявления. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_xxh_u64_XXH_RESTRICT_83034c43be` | — |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `len` | `size_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `secretSize` | `size_t` | — |
+| `f_acc` | `c.XXH3_f_accumulate` | — |
+| `f_scramble` | `c.XXH3_f_scrambleAcc` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_hashLong_internal_loop ( xxh_u64 * XXH_RESTRICT acc , const xxh_u8 * XXH_RESTRICT input , size_t len , const xxh_u8 * XXH_RESTRICT secret , size_t secretSize , XXH3_f_accumulate f_acc , XXH3_f_scrambleAcc f_scramble )
@@ -2492,10 +2492,10 @@ XXH_FORCE_INLINE void XXH3_hashLong_internal_loop ( xxh_u64 * XXH_RESTRICT acc ,
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_hashLong_internal_loop`](../hash.lm2#L2052):**
 
 ```lm2
-hash\xxhash_modern\XXH3_hashLong_internal_loop(acc := input_acc; input := input_input; len := input_len; secret := input_secret; secretSize := input_secretSize; f_acc := input_f_acc; f_scramble := input_f_scramble)
+hash\xxhash_modern\XXH3_hashLong_internal_loop(input_acc input_input input_len input_secret input_secretSize input_f_acc input_f_scramble)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2510,10 +2510,10 @@ hash\xxhash_modern\XXH3_hashLong_internal_loop(acc := input_acc; input := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `customSecret` | `void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `seed64` | `xxh_u64` | Параметр исходного C-объявления. |
+| `customSecret` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `seed64` | `c.xxh_u64` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_TARGET_AVX2 void XXH3_initCustomSecret_avx2 ( void * XXH_RESTRICT customSecret , xxh_u64 seed64 )
@@ -2521,10 +2521,10 @@ XXH_FORCE_INLINE XXH_TARGET_AVX2 void XXH3_initCustomSecret_avx2 ( void * XXH_RE
 
 **Native result:** `XXH_FORCE_INLINE XXH_TARGET_AVX2 void`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_initCustomSecret_avx2`](../hash.lm2#L1788):**
 
 ```lm2
-hash\xxhash_modern\XXH3_initCustomSecret_avx2(customSecret := input_customSecret; seed64 := input_seed64)
+hash\xxhash_modern\XXH3_initCustomSecret_avx2(input_customSecret input_seed64)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2539,10 +2539,10 @@ hash\xxhash_modern\XXH3_initCustomSecret_avx2(customSecret := input_customSecret
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `customSecret` | `void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `seed64` | `xxh_u64` | Параметр исходного C-объявления. |
+| `customSecret` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `seed64` | `c.xxh_u64` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_TARGET_AVX512 void XXH3_initCustomSecret_avx512 ( void * XXH_RESTRICT customSecret , xxh_u64 seed64 )
@@ -2550,10 +2550,10 @@ XXH_FORCE_INLINE XXH_TARGET_AVX512 void XXH3_initCustomSecret_avx512 ( void * XX
 
 **Native result:** `XXH_FORCE_INLINE XXH_TARGET_AVX512 void`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_initCustomSecret_avx512`](../hash.lm2#L1799):**
 
 ```lm2
-hash\xxhash_modern\XXH3_initCustomSecret_avx512(customSecret := input_customSecret; seed64 := input_seed64)
+hash\xxhash_modern\XXH3_initCustomSecret_avx512(input_customSecret input_seed64)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2568,10 +2568,10 @@ hash\xxhash_modern\XXH3_initCustomSecret_avx512(customSecret := input_customSecr
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `customSecret` | `void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `seed64` | `xxh_u64` | Параметр исходного C-объявления. |
+| `customSecret` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `seed64` | `c.xxh_u64` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_initCustomSecret_rvv ( void * XXH_RESTRICT customSecret , xxh_u64 seed64 )
@@ -2579,10 +2579,10 @@ XXH_FORCE_INLINE void XXH3_initCustomSecret_rvv ( void * XXH_RESTRICT customSecr
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_initCustomSecret_rvv`](../hash.lm2#L1809):**
 
 ```lm2
-hash\xxhash_modern\XXH3_initCustomSecret_rvv(customSecret := input_customSecret; seed64 := input_seed64)
+hash\xxhash_modern\XXH3_initCustomSecret_rvv(input_customSecret input_seed64)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2597,10 +2597,10 @@ hash\xxhash_modern\XXH3_initCustomSecret_rvv(customSecret := input_customSecret;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `customSecret` | `void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `seed64` | `xxh_u64` | Параметр исходного C-объявления. |
+| `customSecret` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `seed64` | `c.xxh_u64` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_initCustomSecret_scalar ( void * XXH_RESTRICT customSecret , xxh_u64 seed64 )
@@ -2608,10 +2608,10 @@ XXH_FORCE_INLINE void XXH3_initCustomSecret_scalar ( void * XXH_RESTRICT customS
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_initCustomSecret_scalar`](../hash.lm2#L1815):**
 
 ```lm2
-hash\xxhash_modern\XXH3_initCustomSecret_scalar(customSecret := input_customSecret; seed64 := input_seed64)
+hash\xxhash_modern\XXH3_initCustomSecret_scalar(input_customSecret input_seed64)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2626,10 +2626,10 @@ hash\xxhash_modern\XXH3_initCustomSecret_scalar(customSecret := input_customSecr
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `customSecret` | `void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `seed64` | `xxh_u64` | Параметр исходного C-объявления. |
+| `customSecret` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `seed64` | `c.xxh_u64` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_TARGET_SSE2 void XXH3_initCustomSecret_sse2 ( void * XXH_RESTRICT customSecret , xxh_u64 seed64 )
@@ -2637,10 +2637,10 @@ XXH_FORCE_INLINE XXH_TARGET_SSE2 void XXH3_initCustomSecret_sse2 ( void * XXH_RE
 
 **Native result:** `XXH_FORCE_INLINE XXH_TARGET_SSE2 void`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_initCustomSecret_sse2`](../hash.lm2#L1777):**
 
 ```lm2
-hash\xxhash_modern\XXH3_initCustomSecret_sse2(customSecret := input_customSecret; seed64 := input_seed64)
+hash\xxhash_modern\XXH3_initCustomSecret_sse2(input_customSecret input_seed64)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2655,12 +2655,12 @@ hash\xxhash_modern\XXH3_initCustomSecret_sse2(customSecret := input_customSecret
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `const xxh_u8 *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `secret` | `const xxh_u8 *` | Параметр исходного C-объявления. |
-| `seed` | `XXH64_hash_t` | Параметр исходного C-объявления. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `len` | `size_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `seed` | `c.XXH64_hash_t` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t XXH3_len_0to16_128b ( const xxh_u8 * input , size_t len , const xxh_u8 * secret , XXH64_hash_t seed )
@@ -2670,10 +2670,10 @@ XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t XXH3_len_0to16_128b ( const xxh_u8 * in
 
 **Native result:** `XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_len_0to16_128b`](../hash.lm2#L1698):**
 
 ```lm2
-hash\xxhash_modern\XXH3_len_0to16_128b(input := input_input; len := input_len; secret := input_secret; seed := input_seed)
+hash\xxhash_modern\XXH3_len_0to16_128b(input_input input_len input_secret input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2686,12 +2686,12 @@ hash\xxhash_modern\XXH3_len_0to16_128b(input := input_input; len := input_len; s
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `const xxh_u8 *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `secret` | `const xxh_u8 *` | Параметр исходного C-объявления. |
-| `seed` | `XXH64_hash_t` | Параметр исходного C-объявления. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `len` | `size_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `seed` | `c.XXH64_hash_t` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t XXH3_len_0to16_64b ( const xxh_u8 * input , size_t len , const xxh_u8 * secret , XXH64_hash_t seed )
@@ -2699,10 +2699,10 @@ XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t XXH3_len_0to16_64b ( const xxh_u8 * inpu
 
 **Native result:** `XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_len_0to16_64b`](../hash.lm2#L1740):**
 
 ```lm2
-hash\xxhash_modern\XXH3_len_0to16_64b(input := input_input; len := input_len; secret := input_secret; seed := input_seed)
+hash\xxhash_modern\XXH3_len_0to16_64b(input_input input_len input_secret input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2717,13 +2717,13 @@ hash\xxhash_modern\XXH3_len_0to16_64b(input := input_input; len := input_len; se
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `const xxh_u8 * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `secret` | `const xxh_u8 * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `secretSize` | `size_t` | Параметр исходного C-объявления. |
-| `seed` | `XXH64_hash_t` | Параметр исходного C-объявления. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `len` | `size_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `secretSize` | `size_t` | — |
+| `seed` | `c.XXH64_hash_t` | — |
 
 ```c
 XXH_NO_INLINE XXH_PUREF XXH128_hash_t XXH3_len_129to240_128b ( const xxh_u8 * XXH_RESTRICT input , size_t len , const xxh_u8 * XXH_RESTRICT secret , size_t secretSize , XXH64_hash_t seed )
@@ -2731,10 +2731,10 @@ XXH_NO_INLINE XXH_PUREF XXH128_hash_t XXH3_len_129to240_128b ( const xxh_u8 * XX
 
 **Native result:** `XXH_NO_INLINE XXH_PUREF XXH128_hash_t`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_len_129to240_128b`](../hash.lm2#L1638):**
 
 ```lm2
-hash\xxhash_modern\XXH3_len_129to240_128b(input := input_input; len := input_len; secret := input_secret; secretSize := input_secretSize; seed := input_seed)
+hash\xxhash_modern\XXH3_len_129to240_128b(input_input input_len input_secret input_secretSize input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2749,13 +2749,13 @@ hash\xxhash_modern\XXH3_len_129to240_128b(input := input_input; len := input_len
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `const xxh_u8 * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `secret` | `const xxh_u8 * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `secretSize` | `size_t` | Параметр исходного C-объявления. |
-| `seed` | `XXH64_hash_t` | Параметр исходного C-объявления. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `len` | `size_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `secretSize` | `size_t` | — |
+| `seed` | `c.XXH64_hash_t` | — |
 
 ```c
 XXH_NO_INLINE XXH_PUREF XXH64_hash_t XXH3_len_129to240_64b ( const xxh_u8 * XXH_RESTRICT input , size_t len , const xxh_u8 * XXH_RESTRICT secret , size_t secretSize , XXH64_hash_t seed )
@@ -2763,10 +2763,10 @@ XXH_NO_INLINE XXH_PUREF XXH64_hash_t XXH3_len_129to240_64b ( const xxh_u8 * XXH_
 
 **Native result:** `XXH_NO_INLINE XXH_PUREF XXH64_hash_t`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_len_129to240_64b`](../hash.lm2#L1611):**
 
 ```lm2
-hash\xxhash_modern\XXH3_len_129to240_64b(input := input_input; len := input_len; secret := input_secret; secretSize := input_secretSize; seed := input_seed)
+hash\xxhash_modern\XXH3_len_129to240_64b(input_input input_len input_secret input_secretSize input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2781,13 +2781,13 @@ hash\xxhash_modern\XXH3_len_129to240_64b(input := input_input; len := input_len;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `const xxh_u8 * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `secret` | `const xxh_u8 * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `secretSize` | `size_t` | Параметр исходного C-объявления. |
-| `seed` | `XXH64_hash_t` | Параметр исходного C-объявления. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `len` | `size_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `secretSize` | `size_t` | — |
+| `seed` | `c.XXH64_hash_t` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t XXH3_len_17to128_128b ( const xxh_u8 * XXH_RESTRICT input , size_t len , const xxh_u8 * XXH_RESTRICT secret , size_t secretSize , XXH64_hash_t seed )
@@ -2795,10 +2795,10 @@ XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t XXH3_len_17to128_128b ( const xxh_u8 * 
 
 **Native result:** `XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_len_17to128_128b`](../hash.lm2#L1647):**
 
 ```lm2
-hash\xxhash_modern\XXH3_len_17to128_128b(input := input_input; len := input_len; secret := input_secret; secretSize := input_secretSize; seed := input_seed)
+hash\xxhash_modern\XXH3_len_17to128_128b(input_input input_len input_secret input_secretSize input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2813,13 +2813,13 @@ hash\xxhash_modern\XXH3_len_17to128_128b(input := input_input; len := input_len;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `const xxh_u8 * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `secret` | `const xxh_u8 * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `secretSize` | `size_t` | Параметр исходного C-объявления. |
-| `seed` | `XXH64_hash_t` | Параметр исходного C-объявления. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `len` | `size_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `secretSize` | `size_t` | — |
+| `seed` | `c.XXH64_hash_t` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t XXH3_len_17to128_64b ( const xxh_u8 * XXH_RESTRICT input , size_t len , const xxh_u8 * XXH_RESTRICT secret , size_t secretSize , XXH64_hash_t seed )
@@ -2829,10 +2829,10 @@ XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t XXH3_len_17to128_64b ( const xxh_u8 * XX
 
 **Native result:** `XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_len_17to128_64b`](../hash.lm2#L1621):**
 
 ```lm2
-hash\xxhash_modern\XXH3_len_17to128_64b(input := input_input; len := input_len; secret := input_secret; secretSize := input_secretSize; seed := input_seed)
+hash\xxhash_modern\XXH3_len_17to128_64b(input_input input_len input_secret input_secretSize input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2845,12 +2845,12 @@ hash\xxhash_modern\XXH3_len_17to128_64b(input := input_input; len := input_len; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `const xxh_u8 *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `secret` | `const xxh_u8 *` | Параметр исходного C-объявления. |
-| `seed` | `XXH64_hash_t` | Параметр исходного C-объявления. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `len` | `size_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `seed` | `c.XXH64_hash_t` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t XXH3_len_1to3_128b ( const xxh_u8 * input , size_t len , const xxh_u8 * secret , XXH64_hash_t seed )
@@ -2866,10 +2866,10 @@ XXH128 также больше ориентирован на битовые ма
 
 **Native result:** `XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_len_1to3_128b`](../hash.lm2#L1709):**
 
 ```lm2
-hash\xxhash_modern\XXH3_len_1to3_128b(input := input_input; len := input_len; secret := input_secret; seed := input_seed)
+hash\xxhash_modern\XXH3_len_1to3_128b(input_input input_len input_secret input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2882,12 +2882,12 @@ hash\xxhash_modern\XXH3_len_1to3_128b(input := input_input; len := input_len; se
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `const xxh_u8 *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `secret` | `const xxh_u8 *` | Параметр исходного C-объявления. |
-| `seed` | `XXH64_hash_t` | Параметр исходного C-объявления. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `len` | `size_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `seed` | `c.XXH64_hash_t` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t XXH3_len_1to3_64b ( const xxh_u8 * input , size_t len , const xxh_u8 * secret , XXH64_hash_t seed )
@@ -2905,10 +2905,10 @@ XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t XXH3_len_1to3_64b ( const xxh_u8 * input
 
 **Native result:** `XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_len_1to3_64b`](../hash.lm2#L1749):**
 
 ```lm2
-hash\xxhash_modern\XXH3_len_1to3_64b(input := input_input; len := input_len; secret := input_secret; seed := input_seed)
+hash\xxhash_modern\XXH3_len_1to3_64b(input_input input_len input_secret input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2921,12 +2921,12 @@ hash\xxhash_modern\XXH3_len_1to3_64b(input := input_input; len := input_len; sec
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `const xxh_u8 *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `secret` | `const xxh_u8 *` | Параметр исходного C-объявления. |
-| `seed` | `XXH64_hash_t` | Параметр исходного C-объявления. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `len` | `size_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `seed` | `c.XXH64_hash_t` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t XXH3_len_4to8_128b ( const xxh_u8 * input , size_t len , const xxh_u8 * secret , XXH64_hash_t seed )
@@ -2934,10 +2934,10 @@ XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t XXH3_len_4to8_128b ( const xxh_u8 * inp
 
 **Native result:** `XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_len_4to8_128b`](../hash.lm2#L1717):**
 
 ```lm2
-hash\xxhash_modern\XXH3_len_4to8_128b(input := input_input; len := input_len; secret := input_secret; seed := input_seed)
+hash\xxhash_modern\XXH3_len_4to8_128b(input_input input_len input_secret input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2952,12 +2952,12 @@ hash\xxhash_modern\XXH3_len_4to8_128b(input := input_input; len := input_len; se
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `const xxh_u8 *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `secret` | `const xxh_u8 *` | Параметр исходного C-объявления. |
-| `seed` | `XXH64_hash_t` | Параметр исходного C-объявления. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `len` | `size_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `seed` | `c.XXH64_hash_t` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t XXH3_len_4to8_64b ( const xxh_u8 * input , size_t len , const xxh_u8 * secret , XXH64_hash_t seed )
@@ -2965,10 +2965,10 @@ XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t XXH3_len_4to8_64b ( const xxh_u8 * input
 
 **Native result:** `XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_len_4to8_64b`](../hash.lm2#L1757):**
 
 ```lm2
-hash\xxhash_modern\XXH3_len_4to8_64b(input := input_input; len := input_len; secret := input_secret; seed := input_seed)
+hash\xxhash_modern\XXH3_len_4to8_64b(input_input input_len input_secret input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2983,12 +2983,12 @@ hash\xxhash_modern\XXH3_len_4to8_64b(input := input_input; len := input_len; sec
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `const xxh_u8 *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `secret` | `const xxh_u8 *` | Параметр исходного C-объявления. |
-| `seed` | `XXH64_hash_t` | Параметр исходного C-объявления. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `len` | `size_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `seed` | `c.XXH64_hash_t` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t XXH3_len_9to16_128b ( const xxh_u8 * input , size_t len , const xxh_u8 * secret , XXH64_hash_t seed )
@@ -2996,10 +2996,10 @@ XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t XXH3_len_9to16_128b ( const xxh_u8 * in
 
 **Native result:** `XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_len_9to16_128b`](../hash.lm2#L1725):**
 
 ```lm2
-hash\xxhash_modern\XXH3_len_9to16_128b(input := input_input; len := input_len; secret := input_secret; seed := input_seed)
+hash\xxhash_modern\XXH3_len_9to16_128b(input_input input_len input_secret input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3014,12 +3014,12 @@ hash\xxhash_modern\XXH3_len_9to16_128b(input := input_input; len := input_len; s
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `const xxh_u8 *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `secret` | `const xxh_u8 *` | Параметр исходного C-объявления. |
-| `seed` | `XXH64_hash_t` | Параметр исходного C-объявления. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `len` | `size_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `seed` | `c.XXH64_hash_t` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t XXH3_len_9to16_64b ( const xxh_u8 * input , size_t len , const xxh_u8 * secret , XXH64_hash_t seed )
@@ -3027,10 +3027,10 @@ XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t XXH3_len_9to16_64b ( const xxh_u8 * inpu
 
 **Native result:** `XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_len_9to16_64b`](../hash.lm2#L1765):**
 
 ```lm2
-hash\xxhash_modern\XXH3_len_9to16_64b(input := input_input; len := input_len; secret := input_secret; seed := input_seed)
+hash\xxhash_modern\XXH3_len_9to16_64b(input_input input_len input_secret input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3045,11 +3045,11 @@ hash\xxhash_modern\XXH3_len_9to16_64b(input := input_input; len := input_len; se
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `const xxh_u8 * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `secret` | `const xxh_u8 * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `seed64` | `xxh_u64` | Параметр исходного C-объявления. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `seed64` | `c.xxh_u64` | — |
 
 ```c
 XXH_FORCE_INLINE xxh_u64 XXH3_mix16B ( const xxh_u8 * XXH_RESTRICT input , const xxh_u8 * XXH_RESTRICT secret , xxh_u64 seed64 )
@@ -3079,10 +3079,10 @@ DISCLAIMER: путь кода среднего размера, построен�
 
 **Native result:** `XXH_FORCE_INLINE xxh_u64`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_mix16B`](../hash.lm2#L1593):**
 
 ```lm2
-hash\xxhash_modern\XXH3_mix16B(input := input_input; secret := input_secret; seed64 := input_seed64)
+hash\xxhash_modern\XXH3_mix16B(input_input input_secret input_seed64)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3095,10 +3095,10 @@ hash\xxhash_modern\XXH3_mix16B(input := input_input; secret := input_secret; see
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `const xxh_u64 * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `secret` | `const xxh_u8 * XXH_RESTRICT` | Параметр исходного C-объявления. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u64_XXH_RESTRICT_53363e2673` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
 
 ```c
 XXH_FORCE_INLINE xxh_u64 XXH3_mix2Accs ( const xxh_u64 * XXH_RESTRICT acc , const xxh_u8 * XXH_RESTRICT secret )
@@ -3106,10 +3106,10 @@ XXH_FORCE_INLINE xxh_u64 XXH3_mix2Accs ( const xxh_u64 * XXH_RESTRICT acc , cons
 
 **Native result:** `XXH_FORCE_INLINE xxh_u64`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_mix2Accs`](../hash.lm2#L1575):**
 
 ```lm2
-hash\xxhash_modern\XXH3_mix2Accs(acc := input_acc; secret := input_secret)
+hash\xxhash_modern\XXH3_mix2Accs(input_acc input_secret)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3124,12 +3124,12 @@ hash\xxhash_modern\XXH3_mix2Accs(acc := input_acc; secret := input_secret)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `input` | `void const * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `secret` | `void const * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `lane` | `size_t` | Параметр исходного C-объявления. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_void_readonly_XXH_RESTRICT_0bae068627` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_void_readonly_XXH_RESTRICT_0bae068627` | — |
+| `lane` | `size_t` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_scalarRound ( void * XXH_RESTRICT acc , void const * XXH_RESTRICT input , void const * XXH_RESTRICT secret , size_t lane )
@@ -3141,10 +3141,10 @@ XXH_FORCE_INLINE void XXH3_scalarRound ( void * XXH_RESTRICT acc , void const * 
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_scalarRound`](../hash.lm2#L1844):**
 
 ```lm2
-hash\xxhash_modern\XXH3_scalarRound(acc := input_acc; input := input_input; secret := input_secret; lane := input_lane)
+hash\xxhash_modern\XXH3_scalarRound(input_acc input_input input_secret input_lane)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3157,11 +3157,11 @@ hash\xxhash_modern\XXH3_scalarRound(acc := input_acc; input := input_input; secr
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `secret` | `void const * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `lane` | `size_t` | Параметр исходного C-объявления. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_void_readonly_XXH_RESTRICT_0bae068627` | — |
+| `lane` | `size_t` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_scalarScrambleRound ( void * XXH_RESTRICT acc , void const * XXH_RESTRICT secret , size_t lane )
@@ -3169,10 +3169,10 @@ XXH_FORCE_INLINE void XXH3_scalarScrambleRound ( void * XXH_RESTRICT acc , void 
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_scalarScrambleRound`](../hash.lm2#L1828):**
 
 ```lm2
-hash\xxhash_modern\XXH3_scalarScrambleRound(acc := input_acc; secret := input_secret; lane := input_lane)
+hash\xxhash_modern\XXH3_scalarScrambleRound(input_acc input_secret input_lane)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3187,10 +3187,10 @@ hash\xxhash_modern\XXH3_scalarScrambleRound(acc := input_acc; secret := input_se
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `secret` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_TARGET_AVX2 XXH3_ACCUMULATE_TEMPLATE ( avx2 ) XXH_FORCE_INLINE XXH_TARGET_AVX2 void XXH3_scrambleAcc_avx2 ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3198,7 +3198,7 @@ XXH_FORCE_INLINE XXH_TARGET_AVX2 XXH3_ACCUMULATE_TEMPLATE ( avx2 ) XXH_FORCE_INL
 
 **Native result:** `XXH_FORCE_INLINE XXH_TARGET_AVX2 XXH3_ACCUMULATE_TEMPLATE ( avx2 ) XXH_FORCE_INLINE XXH_TARGET_AVX2 void`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `XXH3_scrambleAcc_avx2`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [xxhash.h:5177](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5177)
 
@@ -3210,10 +3210,10 @@ XXH_FORCE_INLINE XXH_TARGET_AVX2 XXH3_ACCUMULATE_TEMPLATE ( avx2 ) XXH_FORCE_INL
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `secret` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_TARGET_AVX512 XXH3_ACCUMULATE_TEMPLATE ( avx512 ) XXH_FORCE_INLINE XXH_TARGET_AVX512 void XXH3_scrambleAcc_avx512 ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3236,7 +3236,7 @@ XXH3_scrambleAcc: шифрует аккумуляторы для улучшен�
 
 **Native result:** `XXH_FORCE_INLINE XXH_TARGET_AVX512 XXH3_ACCUMULATE_TEMPLATE ( avx512 ) XXH_FORCE_INLINE XXH_TARGET_AVX512 void`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `XXH3_scrambleAcc_avx512`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [xxhash.h:5067](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5067) · [xxhash.h:5089](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5089)
 
@@ -3246,10 +3246,10 @@ XXH3_scrambleAcc: шифрует аккумуляторы для улучшен�
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `secret` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
 
 ```c
 XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( lasx ) XXH_FORCE_INLINE void XXH3_scrambleAcc_lasx ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3257,7 +3257,7 @@ XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( lasx ) XXH_FORCE_INLINE void XXH3_sc
 
 **Native result:** `XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( lasx ) XXH_FORCE_INLINE void`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `XXH3_scrambleAcc_lasx`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [xxhash.h:5856](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5856)
 
@@ -3269,10 +3269,10 @@ XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( lasx ) XXH_FORCE_INLINE void XXH3_sc
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `secret` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
 
 ```c
 XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( lsx ) XXH_FORCE_INLINE void XXH3_scrambleAcc_lsx ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3280,7 +3280,7 @@ XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( lsx ) XXH_FORCE_INLINE void XXH3_scr
 
 **Native result:** `XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( lsx ) XXH_FORCE_INLINE void`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `XXH3_scrambleAcc_lsx`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [xxhash.h:5792](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5792)
 
@@ -3292,10 +3292,10 @@ XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( lsx ) XXH_FORCE_INLINE void XXH3_scr
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `secret` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
 
 ```c
 XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( neon ) XXH_FORCE_INLINE void XXH3_scrambleAcc_neon ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3303,7 +3303,7 @@ XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( neon ) XXH_FORCE_INLINE void XXH3_sc
 
 **Native result:** `XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( neon ) XXH_FORCE_INLINE void`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `XXH3_scrambleAcc_neon`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [xxhash.h:5519](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5519)
 
@@ -3315,10 +3315,10 @@ XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( neon ) XXH_FORCE_INLINE void XXH3_sc
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `secret` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
 
 ```c
 XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( rvv ) XXH_FORCE_INLINE void XXH3_scrambleAcc_rvv ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3326,7 +3326,7 @@ XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( rvv ) XXH_FORCE_INLINE void XXH3_scr
 
 **Native result:** `XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( rvv ) XXH_FORCE_INLINE void`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `XXH3_scrambleAcc_rvv`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [xxhash.h:5939](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5939)
 
@@ -3338,10 +3338,10 @@ XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( rvv ) XXH_FORCE_INLINE void XXH3_scr
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `secret` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_scrambleAcc_scalar ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3351,10 +3351,10 @@ XXH_FORCE_INLINE void XXH3_scrambleAcc_scalar ( void * XXH_RESTRICT acc , const 
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_scrambleAcc_scalar`](../hash.lm2#L1952):**
 
 ```lm2
-hash\xxhash_modern\XXH3_scrambleAcc_scalar(acc := input_acc; secret := input_secret)
+hash\xxhash_modern\XXH3_scrambleAcc_scalar(input_acc input_secret)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3367,10 +3367,10 @@ hash\xxhash_modern\XXH3_scrambleAcc_scalar(acc := input_acc; secret := input_sec
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `secret` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_TARGET_SSE2 XXH3_ACCUMULATE_TEMPLATE ( sse2 ) XXH_FORCE_INLINE XXH_TARGET_SSE2 void XXH3_scrambleAcc_sse2 ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3378,7 +3378,7 @@ XXH_FORCE_INLINE XXH_TARGET_SSE2 XXH3_ACCUMULATE_TEMPLATE ( sse2 ) XXH_FORCE_INL
 
 **Native result:** `XXH_FORCE_INLINE XXH_TARGET_SSE2 XXH3_ACCUMULATE_TEMPLATE ( sse2 ) XXH_FORCE_INLINE XXH_TARGET_SSE2 void`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `XXH3_scrambleAcc_sse2`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [xxhash.h:5284](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5284)
 
@@ -3390,10 +3390,10 @@ XXH_FORCE_INLINE XXH_TARGET_SSE2 XXH3_ACCUMULATE_TEMPLATE ( sse2 ) XXH_FORCE_INL
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `void * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `secret` | `const void * XXH_RESTRICT` | Параметр исходного C-объявления. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
 
 ```c
 XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( vsx ) XXH_FORCE_INLINE void XXH3_scrambleAcc_vsx ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3401,7 +3401,7 @@ XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( vsx ) XXH_FORCE_INLINE void XXH3_scr
 
 **Native result:** `XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( vsx ) XXH_FORCE_INLINE void`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `XXH3_scrambleAcc_vsx`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [xxhash.h:5614](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5614)
 
@@ -3413,13 +3413,13 @@ XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( vsx ) XXH_FORCE_INLINE void XXH3_scr
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `XXH3_state_t * XXH_RESTRICT const` | Параметр исходного C-объявления. |
-| `input` | `const xxh_u8 * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `f_acc` | `XXH3_f_accumulate` | Параметр исходного C-объявления. |
-| `f_scramble` | `XXH3_f_scrambleAcc` | Параметр исходного C-объявления. |
+| `state` | `c.lmx_text_hash_extra_xxhash_modern_XXH3_state_t_XXH_RESTRICT_const_73b90bd9f1` | — |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `len` | `size_t` | — |
+| `f_acc` | `c.XXH3_f_accumulate` | — |
+| `f_scramble` | `c.XXH3_f_scrambleAcc` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_errorcode XXH3_update ( XXH3_state_t * XXH_RESTRICT const state , const xxh_u8 * XXH_RESTRICT input , size_t len , XXH3_f_accumulate f_acc , XXH3_f_scrambleAcc f_scramble )
@@ -3429,10 +3429,10 @@ XXH_FORCE_INLINE XXH_errorcode XXH3_update ( XXH3_state_t * XXH_RESTRICT const s
 
 **Native result:** `XXH_FORCE_INLINE XXH_errorcode`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_update`](../hash.lm2#L880):**
 
 ```lm2
-hash\xxhash_modern\XXH3_update(state := input_state; input := input_input; len := input_len; f_acc := input_f_acc; f_scramble := input_f_scramble)
+hash\xxhash_modern\XXH3_update(input_state input_input input_len input_f_acc input_f_scramble)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3445,11 +3445,11 @@ hash\xxhash_modern\XXH3_update(state := input_state; input := input_input; len :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `XXH_NOESCAPE XXH3_state_t *` | Параметр исходного C-объявления. |
-| `input` | `XXH_NOESCAPE const void *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
+| `state` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | — |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | — |
+| `len` | `size_t` | — |
 
 ```c
 XXH_NO_INLINE XXH_errorcode XXH3_update_regular ( XXH_NOESCAPE XXH3_state_t * state , XXH_NOESCAPE const void * input , size_t len )
@@ -3459,10 +3459,10 @@ XXH_NO_INLINE XXH_errorcode XXH3_update_regular ( XXH_NOESCAPE XXH3_state_t * st
 
 **Native result:** `XXH_NO_INLINE XXH_errorcode`.
 
-**Форма вызова:**
+**Форма вызова [`XXH3_update_regular`](../hash.lm2#L1021):**
 
 ```lm2
-hash\xxhash_modern\XXH3_update_regular(state := input_state; input := input_input; len := input_len)
+hash\xxhash_modern\XXH3_update_regular(input_state input_input input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3475,11 +3475,11 @@ hash\xxhash_modern\XXH3_update_regular(state := input_state; input := input_inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `XXH_NOESCAPE const void *` | Блок данных, подлежащий хешированию, размером не менее `length` byte. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Блок данных, подлежащий хешированию, размером не менее `length` byte. |
 | `length` | `size_t` | Длина `input` в byte. |
-| `seed` | `XXH64_hash_t` | Битовое начальное значение 64 для предсказуемого изменения вывода хеша. |
+| `seed` | `c.XXH64_hash_t` | Битовое начальное значение 64 для предсказуемого изменения вывода хеша. |
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH64 ( XXH_NOESCAPE const void * input , size_t length , XXH64_hash_t seed )
@@ -3494,10 +3494,10 @@ memory между `input` и `input` + `length`  должна быть допу�
 
 см. пример: `single_shot_example` "Single Shot Example" .
 
-**Форма вызова:**
+**Форма вызова [`XXH64`](../hash.lm2#L1219):**
 
 ```lm2
-hash\xxhash_modern\XXH64(input := input_input; length := input_length; seed := input_seed)
+hash\xxhash_modern\XXH64(input_input input_length input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3510,10 +3510,10 @@ hash\xxhash_modern\XXH64(input := input_input; length := input_length; seed := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst` | `XXH_NOESCAPE XXH64_canonical_t *` | pointer `XXH64_canonical_t`, который необходимо сохранить. |
-| `hash` | `XXH64_hash_t` | `XXH64_hash_t`, который необходимо преобразовать. |
+| `dst` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH64_canonical_t_1127ca4a77` | pointer `XXH64_canonical_t`, который необходимо сохранить. |
+| `hash` | `c.XXH64_hash_t` | `XXH64_hash_t`, который необходимо преобразовать. |
 
 ```c
 XXH_PUBLIC_API void XXH64_canonicalFromHash ( XXH_NOESCAPE XXH64_canonical_t * dst , XXH64_hash_t hash )
@@ -3528,10 +3528,10 @@ dst не должен быть `NULL`.
 предварительно:
 см.: `canonical_representation_example` "Canonical Representation Example"
 
-**Форма вызова:**
+**Форма вызова [`XXH64_canonicalFromHash`](../hash.lm2#L1033):**
 
 ```lm2
-hash\xxhash_modern\XXH64_canonicalFromHash(dst := input_dst; hash := input_hash)
+hash\xxhash_modern\XXH64_canonicalFromHash(input_dst input_hash)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3544,12 +3544,12 @@ hash\xxhash_modern\XXH64_canonicalFromHash(dst := input_dst; hash := input_hash)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `xxh_u64 * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `input` | `xxh_u8 const * XXH_RESTRICT` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `align` | `XXH_alignment` | Параметр исходного C-объявления. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_xxh_u64_XXH_RESTRICT_83034c43be` | — |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_xxh_u8_readonly_XXH_RESTRICT_525552151e` | — |
+| `len` | `size_t` | — |
+| `align` | `c.XXH_alignment` | — |
 
 ```c
 XXH_FORCE_INLINE const xxh_u8 * XXH64_consumeLong ( xxh_u64 * XXH_RESTRICT acc , xxh_u8 const * XXH_RESTRICT input , size_t len , XXH_alignment align )
@@ -3559,10 +3559,10 @@ XXH_FORCE_INLINE const xxh_u8 * XXH64_consumeLong ( xxh_u64 * XXH_RESTRICT acc ,
 
 **Результат:** конечный pointer ввода.
 
-**Форма вызова:**
+**Форма вызова [`XXH64_consumeLong`](../hash.lm2#L1988):**
 
 ```lm2
-hash\xxhash_modern\XXH64_consumeLong(acc := input_acc; input := input_input; len := input_len; align := input_align)
+hash\xxhash_modern\XXH64_consumeLong(input_acc input_input input_len input_align)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3575,10 +3575,10 @@ hash\xxhash_modern\XXH64_consumeLong(acc := input_acc; input := input_input; len
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst_state` | `XXH_NOESCAPE XXH64_state_t *` | Состояние, в которое необходимо скопировать. |
-| `src_state` | `const XXH64_state_t *` | Штат, из которого осуществляется копирование. |
+| `dst_state` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH64_state_t_eadc7d48f4` | Состояние, в которое необходимо скопировать. |
+| `src_state` | `c.lmx_text_hash_extra_xxhash_modern_readonly_XXH64_state_t_0a8cf01f33` | Штат, из которого осуществляется копирование. |
 
 ```c
 XXH_PUBLIC_API void XXH64_copyState ( XXH_NOESCAPE XXH64_state_t * dst_state , const XXH64_state_t * src_state )
@@ -3592,10 +3592,10 @@ dst_state и `src_state` не должны быть `NULL` и не должны 
 
 предварительно:
 
-**Форма вызова:**
+**Форма вызова [`XXH64_copyState`](../hash.lm2#L1075):**
 
 ```lm2
-hash\xxhash_modern\XXH64_copyState(dst_state := input_dst_state; src_state := input_src_state)
+hash\xxhash_modern\XXH64_copyState(input_dst_state input_src_state)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3623,7 +3623,7 @@ XXH_PUBLIC_API XXH_MALLOCF XXH64_state_t * XXH64_createState ( void )
 
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова:**
+**Форма вызова [`XXH64_createState`](../hash.lm2#L2258):**
 
 ```lm2
 hash\xxhash_modern\XXH64_createState()
@@ -3639,9 +3639,9 @@ hash\xxhash_modern\XXH64_createState()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `XXH_NOESCAPE const XXH64_state_t *` | Структура состояния, на основе которой вычисляется хэш. |
+| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_XXH64_state_t_eebc905978` | Структура состояния, на основе которой вычисляется хэш. |
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH64_digest ( XXH_NOESCAPE const XXH64_state_t * statePtr )
@@ -3659,10 +3659,10 @@ statePtr не должен быть `NULL`.
 
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова:**
+**Форма вызова [`XXH64_digest`](../hash.lm2#L669):**
 
 ```lm2
-hash\xxhash_modern\XXH64_digest(statePtr := input_statePtr)
+hash\xxhash_modern\XXH64_digest(input_statePtr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3675,12 +3675,12 @@ hash\xxhash_modern\XXH64_digest(statePtr := input_statePtr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `const xxh_u8 *` | , len ,seed Передается непосредственно из `XXH64`(). |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `seed` | `xxh_u64` | Параметр исходного C-объявления. |
-| `align` | `XXH_alignment` | Выровнен ли `input`. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | , len ,seed Передается непосредственно из `XXH64`(). |
+| `len` | `size_t` | Передаётся напрямую из `XXH64`(): argument 2 исходной группы `input, len, seed`. |
+| `seed` | `c.xxh_u64` | Передаётся напрямую из `XXH64`(): argument 3 исходной группы `input, len, seed`. |
+| `align` | `c.XXH_alignment` | Выровнен ли `input`. |
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF xxh_u64 XXH64_endian_align ( const xxh_u8 * input , size_t len , xxh_u64 seed , XXH_alignment align )
@@ -3690,15 +3690,15 @@ XXH_FORCE_INLINE XXH_PUREF xxh_u64 XXH64_endian_align ( const xxh_u8 * input , s
 
 **Результат:** Рассчитанный хэш.
 
-**Форма вызова:**
+**Форма вызова [`XXH64_endian_align`](../hash.lm2#L1665):**
 
 ```lm2
-hash\xxhash_modern\XXH64_endian_align(input := input_input; len := input_len; seed := input_seed; align := input_align)
+hash\xxhash_modern\XXH64_endian_align(input_input input_len input_seed input_align)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [xxhash.h:3673](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3673) · [xxhash.h:3682](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3682)
+Источник: [xxhash.h:3673](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3673) · [xxhash.h:3682](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3682) · [xxhash.h:3677](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xxhash/xxhash.h#L3677)
 
 
 <a id="method-capi_6466829dba2afc95"></a>
@@ -3706,12 +3706,12 @@ hash\xxhash_modern\XXH64_endian_align(input := input_input; len := input_len; se
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hash` | `xxh_u64` | Хэш для завершения. |
-| `ptr` | `const xxh_u8 *` | pointer на оставшийся ввод. |
+| `hash` | `c.xxh_u64` | Хэш для завершения. |
+| `ptr` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | pointer на оставшийся ввод. |
 | `len` | `size_t` | Оставшаяся длина по модулю 32. |
-| `align` | `XXH_alignment` | Выровнен ли `ptr`. |
+| `align` | `c.XXH_alignment` | Выровнен ли `ptr`. |
 
 ```c
 XXH_STATIC XXH_PUREF xxh_u64 XXH64_finalize ( xxh_u64 hash , const xxh_u8 * ptr , size_t len , XXH_alignment align )
@@ -3726,10 +3726,10 @@ XXH_STATIC XXH_PUREF xxh_u64 XXH64_finalize ( xxh_u64 hash , const xxh_u8 * ptr 
 
 см.: XXH32_finalize().
 
-**Форма вызова:**
+**Форма вызова [`XXH64_finalize`](../hash.lm2#L2093):**
 
 ```lm2
-hash\xxhash_modern\XXH64_finalize(hash := input_hash; ptr := input_ptr; len := input_len; align := input_align)
+hash\xxhash_modern\XXH64_finalize(input_hash input_ptr input_len input_align)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3742,9 +3742,9 @@ hash\xxhash_modern\XXH64_finalize(hash := input_hash; ptr := input_ptr; len := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `XXH64_state_t *` | pointer на `XXH64_state_t`, выделенный с помощью `XXH64_createState`(). |
+| `statePtr` | `@c.XXH64_state_t` | pointer на `XXH64_state_t`, выделенный с помощью `XXH64_createState`(). |
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH64_freeState ( XXH64_state_t * statePtr )
@@ -3758,10 +3758,10 @@ XXH_PUBLIC_API XXH_errorcode XXH64_freeState ( XXH64_state_t * statePtr )
 
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова:**
+**Форма вызова [`XXH64_freeState`](../hash.lm2#L2292):**
 
 ```lm2
-hash\xxhash_modern\XXH64_freeState(statePtr := input_statePtr)
+hash\xxhash_modern\XXH64_freeState(input_statePtr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3774,9 +3774,9 @@ hash\xxhash_modern\XXH64_freeState(statePtr := input_statePtr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `XXH_NOESCAPE const XXH64_canonical_t *` | `XXH64_canonical_t` для конвертации. |
+| `src` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_XXH64_canonical_t_7293e8857c` | `XXH64_canonical_t` для конвертации. |
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH64_hashFromCanonical ( XXH_NOESCAPE const XXH64_canonical_t * src )
@@ -3791,10 +3791,10 @@ src не должен быть `NULL`.
 предварительно:
 см.: `canonical_representation_example` "Canonical Representation Example"
 
-**Форма вызова:**
+**Форма вызова [`XXH64_hashFromCanonical`](../hash.lm2#L657):**
 
 ```lm2
-hash\xxhash_modern\XXH64_hashFromCanonical(src := input_src)
+hash\xxhash_modern\XXH64_hashFromCanonical(input_src)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3807,10 +3807,10 @@ hash\xxhash_modern\XXH64_hashFromCanonical(src := input_src)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `xxh_u64 *` | Параметр исходного C-объявления. |
-| `seed` | `xxh_u64` | Параметр исходного C-объявления. |
+| `acc` | `@c.xxh_u64` | — |
+| `seed` | `c.xxh_u64` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH64_initAccs ( xxh_u64 * acc , xxh_u64 seed )
@@ -3820,10 +3820,10 @@ XXH_FORCE_INLINE void XXH64_initAccs ( xxh_u64 * acc , xxh_u64 seed )
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Форма вызова:**
+**Форма вызова [`XXH64_initAccs`](../hash.lm2#L2219):**
 
 ```lm2
-hash\xxhash_modern\XXH64_initAccs(acc := input_acc; seed := input_seed)
+hash\xxhash_modern\XXH64_initAccs(input_acc input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3836,9 +3836,9 @@ hash\xxhash_modern\XXH64_initAccs(acc := input_acc; seed := input_seed)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `const xxh_u64 *` | Параметр исходного C-объявления. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u64_40217537e2` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF xxh_u64 XXH64_mergeAccs ( const xxh_u64 * acc )
@@ -3848,10 +3848,10 @@ XXH_FORCE_INLINE XXH_PUREF xxh_u64 XXH64_mergeAccs ( const xxh_u64 * acc )
 
 **Native result:** `XXH_FORCE_INLINE XXH_PUREF xxh_u64`.
 
-**Форма вызова:**
+**Форма вызова [`XXH64_mergeAccs`](../hash.lm2#L770):**
 
 ```lm2
-hash\xxhash_modern\XXH64_mergeAccs(acc := input_acc)
+hash\xxhash_modern\XXH64_mergeAccs(input_acc)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3864,10 +3864,10 @@ hash\xxhash_modern\XXH64_mergeAccs(acc := input_acc)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `XXH_NOESCAPE XXH64_state_t *` | Структура состояния для сброса. |
-| `seed` | `XXH64_hash_t` | Начальное значение 64 для предсказуемого изменения результата хеширования. |
+| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH64_state_t_eadc7d48f4` | Структура состояния для сброса. |
+| `seed` | `c.XXH64_hash_t` | Начальное значение 64 для предсказуемого изменения результата хеширования. |
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH64_reset ( XXH_NOESCAPE XXH64_state_t * statePtr , XXH64_hash_t seed )
@@ -3885,10 +3885,10 @@ statePtr не должен быть `NULL`.
 
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова:**
+**Форма вызова [`XXH64_reset`](../hash.lm2#L1047):**
 
 ```lm2
-hash\xxhash_modern\XXH64_reset(statePtr := input_statePtr; seed := input_seed)
+hash\xxhash_modern\XXH64_reset(input_statePtr input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3901,10 +3901,10 @@ hash\xxhash_modern\XXH64_reset(statePtr := input_statePtr; seed := input_seed)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `XXH_NOESCAPE XXH64_state_t *` | Структура состояния, которую необходимо обновить. |
-| `input` | `XXH_NOESCAPE const void *` | Блок данных, подлежащий хешированию, размером не менее `length` byte. |
+| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH64_state_t_eadc7d48f4` | Структура состояния, которую необходимо обновить. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Блок данных, подлежащий хешированию, размером не менее `length` byte. |
 | `length` | `size_t` | Длина `input` в byte. |
 
 ```c
@@ -3926,10 +3926,10 @@ memory между `input` и `input` + `length`  должна быть допу�
 
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова:**
+**Форма вызова [`XXH64_update`](../hash.lm2#L1063):**
 
 ```lm2
-hash\xxhash_modern\XXH64_update(statePtr := input_statePtr; input := input_input; length := input_length)
+hash\xxhash_modern\XXH64_update(input_statePtr input_input input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3942,10 +3942,10 @@ hash\xxhash_modern\XXH64_update(statePtr := input_statePtr; input := input_input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `xxh_u64` | , y Числа, которые нужно умножить |
-| `y` | `xxh_u64` | Параметр исходного C-объявления. |
+| `x` | `c.xxh_u64` | , y Числа, которые нужно умножить |
+| `y` | `c.xxh_u64` | Перемножаемые числа: argument 2 исходной группы `x, y`. |
 
 ```c
 XXH_FORCE_INLINE xxh_u64 XXH_mult32to64 ( xxh_u64 x , xxh_u64 y )
@@ -3961,15 +3961,15 @@ XXH_FORCE_INLINE xxh_u64 XXH_mult32to64 ( xxh_u64 x , xxh_u64 y )
 
 **Результат:** 64-битовое произведение младших bit 32 `x` и `y.`
 
-**Форма вызова:**
+**Форма вызова [`XXH_mult32to64`](../hash.lm2#L829):**
 
 ```lm2
-hash\xxhash_modern\XXH_mult32to64(x := input_x; y := input_y)
+hash\xxhash_modern\XXH_mult32to64(input_x input_y)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [xxhash.h:4433](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4433) · [xxhash.h:4450](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4450)
+Источник: [xxhash.h:4433](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4433) · [xxhash.h:4450](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4450) · [xxhash.h:4446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xxhash/xxhash.h#L4446)
 
 
 <a id="method-capi_afa73e02fa14ab14"></a>
@@ -3977,11 +3977,11 @@ hash\xxhash_modern\XXH_mult32to64(x := input_x; y := input_y)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lhs` | `xxh_u64` | Параметр исходного C-объявления. |
-| `rhs` | `xxh_u64` | Параметр исходного C-объявления. |
-| `acc` | `xxh_u64` | Параметр исходного C-объявления. |
+| `lhs` | `c.xxh_u64` | — |
+| `rhs` | `c.xxh_u64` | — |
+| `acc` | `c.xxh_u64` | — |
 
 ```c
 XXH_FORCE_INLINE xxh_u64 XXH_mult32to64_add64 ( xxh_u64 lhs , xxh_u64 rhs , xxh_u64 acc )
@@ -3997,10 +3997,10 @@ XXH_FORCE_INLINE xxh_u64 XXH_mult32to64_add64 ( xxh_u64 lhs , xxh_u64 rhs , xxh_
 
 **Native result:** `XXH_FORCE_INLINE xxh_u64`.
 
-**Форма вызова:**
+**Форма вызова [`XXH_mult32to64_add64`](../hash.lm2#L816):**
 
 ```lm2
-hash\xxhash_modern\XXH_mult32to64_add64(lhs := input_lhs; rhs := input_rhs; acc := input_acc)
+hash\xxhash_modern\XXH_mult32to64_add64(input_lhs input_rhs input_acc)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4013,9 +4013,9 @@ hash\xxhash_modern\XXH_mult32to64_add64(lhs := input_lhs; rhs := input_rhs; acc 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `memPtr` | `const void *` | Параметр исходного C-объявления. |
+| `memPtr` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | — |
 
 ```c
 XXH_FORCE_INLINE xxh_u32 XXH_readBE32 ( const void * memPtr )
@@ -4023,10 +4023,10 @@ XXH_FORCE_INLINE xxh_u32 XXH_readBE32 ( const void * memPtr )
 
 **Native result:** `XXH_FORCE_INLINE xxh_u32`.
 
-**Форма вызова:**
+**Форма вызова [`XXH_readBE32`](../hash.lm2#L717):**
 
 ```lm2
-hash\xxhash_modern\XXH_readBE32(memPtr := input_memPtr)
+hash\xxhash_modern\XXH_readBE32(input_memPtr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4041,9 +4041,9 @@ hash\xxhash_modern\XXH_readBE32(memPtr := input_memPtr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `memPtr` | `const void *` | Параметр исходного C-объявления. |
+| `memPtr` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | — |
 
 ```c
 XXH_FORCE_INLINE xxh_u64 XXH_readBE64 ( const void * memPtr )
@@ -4051,10 +4051,10 @@ XXH_FORCE_INLINE xxh_u64 XXH_readBE64 ( const void * memPtr )
 
 **Native result:** `XXH_FORCE_INLINE xxh_u64`.
 
-**Форма вызова:**
+**Форма вызова [`XXH_readBE64`](../hash.lm2#L732):**
 
 ```lm2
-hash\xxhash_modern\XXH_readBE64(memPtr := input_memPtr)
+hash\xxhash_modern\XXH_readBE64(input_memPtr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4069,9 +4069,9 @@ hash\xxhash_modern\XXH_readBE64(memPtr := input_memPtr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `memPtr` | `const void *` | Параметр исходного C-объявления. |
+| `memPtr` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | — |
 
 ```c
 XXH_FORCE_INLINE xxh_u32 XXH_readLE32 ( const void * memPtr )
@@ -4083,10 +4083,10 @@ XXH_FORCE_MEMORY_ACCESS==3  — это загрузка со сдвигом ба
 
 **Native result:** `XXH_FORCE_INLINE xxh_u32`.
 
-**Форма вызова:**
+**Форма вызова [`XXH_readLE32`](../hash.lm2#L723):**
 
 ```lm2
-hash\xxhash_modern\XXH_readLE32(memPtr := input_memPtr)
+hash\xxhash_modern\XXH_readLE32(input_memPtr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4099,10 +4099,10 @@ hash\xxhash_modern\XXH_readLE32(memPtr := input_memPtr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ptr` | `const void *` | Параметр исходного C-объявления. |
-| `align` | `XXH_alignment` | Параметр исходного C-объявления. |
+| `ptr` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | — |
+| `align` | `c.XXH_alignment` | — |
 
 ```c
 XXH_FORCE_INLINE xxh_u32 XXH_readLE32_align ( const void * ptr , XXH_alignment align )
@@ -4110,10 +4110,10 @@ XXH_FORCE_INLINE xxh_u32 XXH_readLE32_align ( const void * ptr , XXH_alignment a
 
 **Native result:** `XXH_FORCE_INLINE xxh_u32`.
 
-**Форма вызова:**
+**Форма вызова [`XXH_readLE32_align`](../hash.lm2#L1475):**
 
 ```lm2
-hash\xxhash_modern\XXH_readLE32_align(ptr := input_ptr; align := input_align)
+hash\xxhash_modern\XXH_readLE32_align(input_ptr input_align)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4128,9 +4128,9 @@ hash\xxhash_modern\XXH_readLE32_align(ptr := input_ptr; align := input_align)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `memPtr` | `const void *` | Параметр исходного C-объявления. |
+| `memPtr` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | — |
 
 ```c
 XXH_FORCE_INLINE xxh_u64 XXH_readLE64 ( const void * memPtr )
@@ -4140,10 +4140,10 @@ XXH_FORCE_MEMORY_ACCESS==3  — это загрузка со сдвигом ба
 
 **Native result:** `XXH_FORCE_INLINE xxh_u64`.
 
-**Форма вызова:**
+**Форма вызова [`XXH_readLE64`](../hash.lm2#L738):**
 
 ```lm2
-hash\xxhash_modern\XXH_readLE64(memPtr := input_memPtr)
+hash\xxhash_modern\XXH_readLE64(input_memPtr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4156,10 +4156,10 @@ hash\xxhash_modern\XXH_readLE64(memPtr := input_memPtr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ptr` | `const void *` | Параметр исходного C-объявления. |
-| `align` | `XXH_alignment` | Параметр исходного C-объявления. |
+| `ptr` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | — |
+| `align` | `c.XXH_alignment` | — |
 
 ```c
 XXH_FORCE_INLINE xxh_u64 XXH_readLE64_align ( const void * ptr , XXH_alignment align )
@@ -4167,10 +4167,10 @@ XXH_FORCE_INLINE xxh_u64 XXH_readLE64_align ( const void * ptr , XXH_alignment a
 
 **Native result:** `XXH_FORCE_INLINE xxh_u64`.
 
-**Форма вызова:**
+**Форма вызова [`XXH_readLE64_align`](../hash.lm2#L1486):**
 
 ```lm2
-hash\xxhash_modern\XXH_readLE64_align(ptr := input_ptr; align := input_align)
+hash\xxhash_modern\XXH_readLE64_align(input_ptr input_align)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4185,9 +4185,9 @@ hash\xxhash_modern\XXH_readLE64_align(ptr := input_ptr; align := input_align)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ptr` | `const void *` | Параметр исходного C-объявления. |
+| `ptr` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | — |
 
 ```c
 XXH_FORCE_INLINE xxh_u64x2 XXH_vec_loadu ( const void * ptr )
@@ -4197,10 +4197,10 @@ XXH_FORCE_INLINE xxh_u64x2 XXH_vec_loadu ( const void * ptr )
 
 **Native result:** `XXH_FORCE_INLINE xxh_u64x2`.
 
-**Форма вызова:**
+**Форма вызова [`XXH_vec_loadu`](../hash.lm2#L748):**
 
 ```lm2
-hash\xxhash_modern\XXH_vec_loadu(ptr := input_ptr)
+hash\xxhash_modern\XXH_vec_loadu(input_ptr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4213,10 +4213,10 @@ hash\xxhash_modern\XXH_vec_loadu(ptr := input_ptr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `xxh_u32x4` | Параметр исходного C-объявления. |
-| `b` | `xxh_u32x4` | Параметр исходного C-объявления. |
+| `a` | `c.xxh_u32x4` | — |
+| `b` | `c.xxh_u32x4` | — |
 
 ```c
 XXH_FORCE_INLINE xxh_u64x2 XXH_vec_mule ( xxh_u32x4 a , xxh_u32x4 b )
@@ -4224,10 +4224,10 @@ XXH_FORCE_INLINE xxh_u64x2 XXH_vec_mule ( xxh_u32x4 a , xxh_u32x4 b )
 
 **Native result:** `XXH_FORCE_INLINE xxh_u64x2`.
 
-**Форма вызова:**
+**Форма вызова [`XXH_vec_mule`](../hash.lm2#L793):**
 
 ```lm2
-hash\xxhash_modern\XXH_vec_mule(a := input_a; b := input_b)
+hash\xxhash_modern\XXH_vec_mule(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4242,10 +4242,10 @@ hash\xxhash_modern\XXH_vec_mule(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `xxh_u32x4` | Параметр исходного C-объявления. |
-| `b` | `xxh_u32x4` | Параметр исходного C-объявления. |
+| `a` | `c.xxh_u32x4` | — |
+| `b` | `c.xxh_u32x4` | — |
 
 ```c
 XXH_FORCE_INLINE xxh_u64x2 XXH_vec_mulo ( xxh_u32x4 a , xxh_u32x4 b )
@@ -4255,10 +4255,10 @@ XXH_FORCE_INLINE xxh_u64x2 XXH_vec_mulo ( xxh_u32x4 a , xxh_u32x4 b )
 
 **Native result:** `XXH_FORCE_INLINE xxh_u64x2`.
 
-**Форма вызова:**
+**Форма вызова [`XXH_vec_mulo`](../hash.lm2#L800):**
 
 ```lm2
-hash\xxhash_modern\XXH_vec_mulo(a := input_a; b := input_b)
+hash\xxhash_modern\XXH_vec_mulo(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4271,9 +4271,9 @@ hash\xxhash_modern\XXH_vec_mulo(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `val` | `xxh_u64x2` | Параметр исходного C-объявления. |
+| `val` | `c.xxh_u64x2` | — |
 
 ```c
 XXH_FORCE_INLINE xxh_u64x2 XXH_vec_revb ( xxh_u64x2 val )
@@ -4283,10 +4283,10 @@ XXH_FORCE_INLINE xxh_u64x2 XXH_vec_revb ( xxh_u64x2 val )
 
 **Native result:** `XXH_FORCE_INLINE xxh_u64x2`.
 
-**Форма вызова:**
+**Форма вызова [`XXH_vec_revb`](../hash.lm2#L840):**
 
 ```lm2
-hash\xxhash_modern\XXH_vec_revb(val := input_val)
+hash\xxhash_modern\XXH_vec_revb(input_val)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4311,7 +4311,7 @@ XXH_PUBLIC_API XXH_CONSTF unsigned XXH_versionNumber ( void )
 
 **Результат:** `XXH_VERSION_NUMBER` вызываемой библиотеки.
 
-**Форма вызова:**
+**Форма вызова [`XXH_versionNumber`](../hash.lm2#L2230):**
 
 ```lm2
 hash\xxhash_modern\XXH_versionNumber()
@@ -4327,9 +4327,9 @@ hash\xxhash_modern\XXH_versionNumber()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ptr` | `void const *` | Параметр исходного C-объявления. |
+| `ptr` | `c.lmx_text_hash_extra_xxhash_modern_void_const_e6a0983c88` | — |
 
 ```c
 XXH_FORCE_INLINE uint64x2_t XXH_vld1q_u64 ( void const * ptr )
@@ -4346,10 +4346,10 @@ GCC для AArch64 рассматривает `vld1q_u8` как встроенн
 
 **Native result:** `XXH_FORCE_INLINE uint64x2_t`.
 
-**Форма вызова:**
+**Форма вызова [`XXH_vld1q_u64`](../hash.lm2#L781):**
 
 ```lm2
-hash\xxhash_modern\XXH_vld1q_u64(ptr := input_ptr)
+hash\xxhash_modern\XXH_vld1q_u64(input_ptr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4362,11 +4362,11 @@ hash\xxhash_modern\XXH_vld1q_u64(ptr := input_ptr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `uint64x2_t` | Параметр исходного C-объявления. |
-| `lhs` | `uint32x4_t` | Параметр исходного C-объявления. |
-| `rhs` | `uint32x4_t` | Параметр исходного C-объявления. |
+| `acc` | `c.uint64x2_t` | — |
+| `lhs` | `c.uint32x4_t` | — |
+| `rhs` | `c.uint32x4_t` | — |
 
 ```c
 XXH_FORCE_INLINE uint64x2_t XXH_vmlal_high_u32 ( uint64x2_t acc , uint32x4_t lhs , uint32x4_t rhs )
@@ -4376,10 +4376,10 @@ XXH_vmlal_low_u32 Предположим, что compiler преобразует
 
 **Native result:** `XXH_FORCE_INLINE uint64x2_t`.
 
-**Форма вызова:**
+**Форма вызова [`XXH_vmlal_high_u32`](../hash.lm2#L2067):**
 
 ```lm2
-hash\xxhash_modern\XXH_vmlal_high_u32(acc := input_acc; lhs := input_lhs; rhs := input_rhs)
+hash\xxhash_modern\XXH_vmlal_high_u32(input_acc input_lhs input_rhs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4392,11 +4392,11 @@ hash\xxhash_modern\XXH_vmlal_high_u32(acc := input_acc; lhs := input_lhs; rhs :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `uint64x2_t` | Параметр исходного C-объявления. |
-| `lhs` | `uint32x4_t` | Параметр исходного C-объявления. |
-| `rhs` | `uint32x4_t` | Параметр исходного C-объявления. |
+| `acc` | `c.uint64x2_t` | — |
+| `lhs` | `c.uint32x4_t` | — |
+| `rhs` | `c.uint32x4_t` | — |
 
 ```c
 XXH_FORCE_INLINE uint64x2_t XXH_vmlal_low_u32 ( uint64x2_t acc , uint32x4_t lhs , uint32x4_t rhs )
@@ -4408,10 +4408,10 @@ XXH_FORCE_INLINE uint64x2_t XXH_vmlal_low_u32 ( uint64x2_t acc , uint32x4_t lhs 
 
 **Native result:** `XXH_FORCE_INLINE uint64x2_t`.
 
-**Форма вызова:**
+**Форма вызова [`XXH_vmlal_low_u32`](../hash.lm2#L2075):**
 
 ```lm2
-hash\xxhash_modern\XXH_vmlal_low_u32(acc := input_acc; lhs := input_lhs; rhs := input_rhs)
+hash\xxhash_modern\XXH_vmlal_low_u32(input_acc input_lhs input_rhs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4424,10 +4424,10 @@ hash\xxhash_modern\XXH_vmlal_low_u32(acc := input_acc; lhs := input_lhs; rhs := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst` | `void *` | Параметр исходного C-объявления. |
-| `v64` | `xxh_u64` | Параметр исходного C-объявления. |
+| `dst` | `@` | — |
+| `v64` | `c.xxh_u64` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH_writeLE64 ( void * dst , xxh_u64 v64 )
@@ -4435,10 +4435,10 @@ XXH_FORCE_INLINE void XXH_writeLE64 ( void * dst , xxh_u64 v64 )
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Форма вызова:**
+**Форма вызова [`XXH_writeLE64`](../hash.lm2#L2128):**
 
 ```lm2
-hash\xxhash_modern\XXH_writeLE64(dst := input_dst; v64 := input_v64)
+hash\xxhash_modern\XXH_writeLE64(input_dst input_v64)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4453,10 +4453,10 @@ hash\xxhash_modern\XXH_writeLE64(dst := input_dst; v64 := input_v64)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v64` | `xxh_u64` | Параметр исходного C-объявления. |
-| `shift` | `int` | Параметр исходного C-объявления. |
+| `v64` | `c.xxh_u64` | — |
+| `shift` | `int` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_CONSTF xxh_u64 XXH_xorshift64 ( xxh_u64 v64 , int shift )
@@ -4466,10 +4466,10 @@ XXH_FORCE_INLINE XXH_CONSTF xxh_u64 XXH_xorshift64 ( xxh_u64 v64 , int shift )
 
 **Native result:** `XXH_FORCE_INLINE XXH_CONSTF xxh_u64`.
 
-**Форма вызова:**
+**Форма вызова [`XXH_xorshift64`](../hash.lm2#L2106):**
 
 ```lm2
-hash\xxhash_modern\XXH_xorshift64(v64 := input_v64; shift := input_shift)
+hash\xxhash_modern\XXH_xorshift64(input_v64 input_shift)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

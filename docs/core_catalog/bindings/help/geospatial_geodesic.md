@@ -4,21 +4,23 @@ Pinned source version: `2.2`. License: MIT.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_0c21c2a7b33f129b"></a>
 ## `geod_direct`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `g` | `const struct geod_geodesic *` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
+| `g` | `c.lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda22a75` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
 | `lat1` | `double` | [in] latitude of point 1 (degrees). |
 | `lon1` | `double` | [in] longitude of point 1 (degrees). |
 | `azi1` | `double` | [in] azimuth at point 1 (degrees). |
 | `s12` | `double` | [in] distance from point 1 to point 2 (meters); it can be negative. |
-| `plat2` | `double *` | [out] pointer to the latitude of point 2 (degrees). |
-| `plon2` | `double *` | [out] pointer to the longitude of point 2 (degrees). |
-| `pazi2` | `double *` | [out] pointer to the (forward) azimuth at point 2 (degrees). |
+| `plat2` | `@double` | [out] pointer to the latitude of point 2 (degrees). |
+| `plon2` | `@double` | [out] pointer to the longitude of point 2 (degrees). |
+| `pazi2` | `@double` | [out] pointer to the (forward) azimuth at point 2 (degrees). |
 
 ```c
 void GEOD_DLL geod_direct ( const struct geod_geodesic * g , double lat1 , double lon1 , double azi1 , double s12 , double * plat2 , double * plon2 , double * pazi2 )
@@ -73,10 +75,10 @@ Example included in the pinned source documentation; not executed here.
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Числовые строки stdin; форматы аргументов описаны в комментарии исходника.
 
-**Call shape:**
+**Call shape [`geod_direct`](../geo.lm2#L1831):**
 
 ```lm2
-geo\geodesic\geod_direct(g := input_g; lat1 := input_lat1; lon1 := input_lon1; azi1 := input_azi1; s12 := input_s12; plat2 := input_plat2; plon2 := input_plon2; pazi2 := input_pazi2)
+geo\geodesic\geod_direct(input_g input_lat1 input_lon1 input_azi1 input_s12 input_plat2 input_plon2 input_pazi2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -89,10 +91,10 @@ Source: [geodesic.h:147](https://github.com/geographiclib/geographiclib-c/blob/3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `struct geod_geodesicline *` | [out] a pointer to the object to be initialized. |
-| `g` | `const struct geod_geodesic *` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
+| `l` | `c.lmx_geospatial_geodesic_struct_geod_geodesicline_aa4750bdb0` | [out] a pointer to the object to be initialized. |
+| `g` | `c.lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda22a75` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
 | `lat1` | `double` | [in] latitude of point 1 (degrees). |
 | `lon1` | `double` | [in] longitude of point 1 (degrees). |
 | `azi1` | `double` | [in] azimuth at point 1 (degrees). |
@@ -107,10 +109,10 @@ Initialize a geod_geodesicline object in terms of the direct geodesic problem.
 
 **Native result:** `void GEOD_DLL`.
 
-**Call shape:**
+**Call shape [`geod_directline`](../geo.lm2#L2117):**
 
 ```lm2
-geo\geodesic\geod_directline(l := input_l; g := input_g; lat1 := input_lat1; lon1 := input_lon1; azi1 := input_azi1; s12 := input_s12; caps := input_caps)
+geo\geodesic\geod_directline(input_l input_g input_lat1 input_lon1 input_azi1 input_s12 input_caps)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -123,22 +125,22 @@ Source: [geodesic.h:354](https://github.com/geographiclib/geographiclib-c/blob/3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `g` | `const struct geod_geodesic *` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
+| `g` | `c.lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda22a75` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
 | `lat1` | `double` | [in] latitude of point 1 (degrees). |
 | `lon1` | `double` | [in] longitude of point 1 (degrees). |
 | `azi1` | `double` | [in] azimuth at point 1 (degrees). |
 | `flags` | `unsigned` | [in] bitor'ed combination of ::geod_flags; `flags` & ::GEOD_ARCMODE determines the meaning of `s12_a12` and `flags` & ::GEOD_LONG_UNROLL "unrolls" `lon2.` |
 | `s12_a12` | `double` | [in] if `flags` & ::GEOD_ARCMODE is 0, this is the distance from point 1 to point 2 (meters); otherwise it is the arc length from point 1 to point 2 (degrees); it can be negative. |
-| `plat2` | `double *` | [out] pointer to the latitude of point 2 (degrees). |
-| `plon2` | `double *` | [out] pointer to the longitude of point 2 (degrees). |
-| `pazi2` | `double *` | [out] pointer to the (forward) azimuth at point 2 (degrees). |
-| `ps12` | `double *` | [out] pointer to the distance from point 1 to point 2 (meters). |
-| `pm12` | `double *` | [out] pointer to the reduced length of geodesic (meters). |
-| `pM12` | `double *` | [out] pointer to the geodesic scale of point 2 relative to point 1 (dimensionless). |
-| `pM21` | `double *` | [out] pointer to the geodesic scale of point 1 relative to point 2 (dimensionless). |
-| `pS12` | `double *` | [out] pointer to the area under the geodesic (meters<sup>2</sup>). |
+| `plat2` | `@double` | [out] pointer to the latitude of point 2 (degrees). |
+| `plon2` | `@double` | [out] pointer to the longitude of point 2 (degrees). |
+| `pazi2` | `@double` | [out] pointer to the (forward) azimuth at point 2 (degrees). |
+| `ps12` | `@double` | [out] pointer to the distance from point 1 to point 2 (meters). |
+| `pm12` | `@double` | [out] pointer to the reduced length of geodesic (meters). |
+| `pM12` | `@double` | [out] pointer to the geodesic scale of point 2 relative to point 1 (dimensionless). |
+| `pM21` | `@double` | [out] pointer to the geodesic scale of point 1 relative to point 2 (dimensionless). |
+| `pS12` | `@double` | [out] pointer to the area under the geodesic (meters<sup>2</sup>). |
 
 ```c
 double GEOD_DLL geod_gendirect ( const struct geod_geodesic * g , double lat1 , double lon1 , double azi1 , unsigned flags , double s12_a12 , double * plat2 , double * plon2 , double * pazi2 , double * ps12 , double * pm12 , double * pM12 , double * pM21 , double * pS12 )
@@ -159,10 +161,10 @@ what sense the geodesic encircles the ellipsoid.
 
 **Result:** `a12` arc length from point 1 to point 2 (degrees).
 
-**Call shape:**
+**Call shape [`geod_gendirect`](../geo.lm2#L1991):**
 
 ```lm2
-geo\geodesic\geod_gendirect(g := input_g; lat1 := input_lat1; lon1 := input_lon1; azi1 := input_azi1; flags := input_flags; s12_a12 := input_s12_a12; plat2 := input_plat2; plon2 := input_plon2; pazi2 := input_pazi2; ps12 := input_ps12; pm12 := input_pm12; pM12 := input_pM12; pM21 := input_pM21; pS12 := input_pS12)
+geo\geodesic\geod_gendirect(input_g input_lat1 input_lon1 input_azi1 input_flags input_s12_a12 input_plat2 input_plon2 input_pazi2 input_ps12 input_pm12 input_pM12 input_pM21 input_pS12)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -175,10 +177,10 @@ Source: [geodesic.h:187](https://github.com/geographiclib/geographiclib-c/blob/3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `struct geod_geodesicline *` | [out] a pointer to the object to be initialized. |
-| `g` | `const struct geod_geodesic *` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
+| `l` | `c.lmx_geospatial_geodesic_struct_geod_geodesicline_aa4750bdb0` | [out] a pointer to the object to be initialized. |
+| `g` | `c.lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda22a75` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
 | `lat1` | `double` | [in] latitude of point 1 (degrees). |
 | `lon1` | `double` | [in] longitude of point 1 (degrees). |
 | `azi1` | `double` | [in] azimuth at point 1 (degrees). |
@@ -194,10 +196,10 @@ Initialize a geod_geodesicline object in terms of the direct geodesic problem sp
 
 **Native result:** `void GEOD_DLL`.
 
-**Call shape:**
+**Call shape [`geod_gendirectline`](../geo.lm2#L2197):**
 
 ```lm2
-geo\geodesic\geod_gendirectline(l := input_l; g := input_g; lat1 := input_lat1; lon1 := input_lon1; azi1 := input_azi1; flags := input_flags; s12_a12 := input_s12_a12; caps := input_caps)
+geo\geodesic\geod_gendirectline(input_l input_g input_lat1 input_lon1 input_azi1 input_flags input_s12_a12 input_caps)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -210,20 +212,20 @@ Source: [geodesic.h:381](https://github.com/geographiclib/geographiclib-c/blob/3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `g` | `const struct geod_geodesic *` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
+| `g` | `c.lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda22a75` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
 | `lat1` | `double` | [in] latitude of point 1 (degrees). |
 | `lon1` | `double` | [in] longitude of point 1 (degrees). |
 | `lat2` | `double` | [in] latitude of point 2 (degrees). |
 | `lon2` | `double` | [in] longitude of point 2 (degrees). |
-| `ps12` | `double *` | [out] pointer to the distance from point 1 to point 2 (meters). |
-| `pazi1` | `double *` | [out] pointer to the azimuth at point 1 (degrees). |
-| `pazi2` | `double *` | [out] pointer to the (forward) azimuth at point 2 (degrees). |
-| `pm12` | `double *` | [out] pointer to the reduced length of geodesic (meters). |
-| `pM12` | `double *` | [out] pointer to the geodesic scale of point 2 relative to point 1 (dimensionless). |
-| `pM21` | `double *` | [out] pointer to the geodesic scale of point 1 relative to point 2 (dimensionless). |
-| `pS12` | `double *` | [out] pointer to the area under the geodesic (meters<sup>2</sup>). |
+| `ps12` | `@double` | [out] pointer to the distance from point 1 to point 2 (meters). |
+| `pazi1` | `@double` | [out] pointer to the azimuth at point 1 (degrees). |
+| `pazi2` | `@double` | [out] pointer to the (forward) azimuth at point 2 (degrees). |
+| `pm12` | `@double` | [out] pointer to the reduced length of geodesic (meters). |
+| `pM12` | `@double` | [out] pointer to the geodesic scale of point 2 relative to point 1 (dimensionless). |
+| `pM21` | `@double` | [out] pointer to the geodesic scale of point 1 relative to point 2 (dimensionless). |
+| `pS12` | `@double` | [out] pointer to the area under the geodesic (meters<sup>2</sup>). |
 
 ```c
 double GEOD_DLL geod_geninverse ( const struct geod_geodesic * g , double lat1 , double lon1 , double lat2 , double lon2 , double * ps12 , double * pazi1 , double * pazi2 , double * pm12 , double * pM12 , double * pM21 , double * pS12 )
@@ -239,10 +241,10 @@ some quantities computed.
 
 **Result:** `a12` arc length from point 1 to point 2 (degrees).
 
-**Call shape:**
+**Call shape [`geod_geninverse`](../geo.lm2#L1951):**
 
 ```lm2
-geo\geodesic\geod_geninverse(g := input_g; lat1 := input_lat1; lon1 := input_lon1; lat2 := input_lat2; lon2 := input_lon2; ps12 := input_ps12; pazi1 := input_pazi1; pazi2 := input_pazi2; pm12 := input_pm12; pM12 := input_pM12; pM21 := input_pM21; pS12 := input_pS12)
+geo\geodesic\geod_geninverse(input_g input_lat1 input_lon1 input_lat2 input_lon2 input_ps12 input_pazi1 input_pazi2 input_pm12 input_pM12 input_pM21 input_pS12)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -255,19 +257,19 @@ Source: [geodesic.h:276](https://github.com/geographiclib/geographiclib-c/blob/3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `const struct geod_geodesicline *` | [in] a pointer to the geod_geodesicline object specifying the geodesic line. |
+| `l` | `c.lmx_geospatial_geodesic_readonly_struct_geod_geodesicline_1d84efc477` | [in] a pointer to the geod_geodesicline object specifying the geodesic line. |
 | `flags` | `unsigned` | [in] bitor'ed combination of ::geod_flags; `flags` & ::GEOD_ARCMODE determines the meaning of `s12_a12` and `flags` & ::GEOD_LONG_UNROLL "unrolls" `lon2`; if `flags` & ::GEOD_ARCMODE is 0, then `l` must have been initialized with `caps` \|= ::GEOD_DISTANCE_IN. |
 | `s12_a12` | `double` | [in] if `flags` & ::GEOD_ARCMODE is 0, this is the distance from point 1 to point 2 (meters); otherwise it is the arc length from point 1 to point 2 (degrees); it can be negative. |
-| `plat2` | `double *` | [out] pointer to the latitude of point 2 (degrees). |
-| `plon2` | `double *` | [out] pointer to the longitude of point 2 (degrees); requires that `l` was initialized with `caps` \|= ::GEOD_LONGITUDE. |
-| `pazi2` | `double *` | [out] pointer to the (forward) azimuth at point 2 (degrees). |
-| `ps12` | `double *` | [out] pointer to the distance from point 1 to point 2 (meters); requires that `l` was initialized with `caps` \|= ::GEOD_DISTANCE. |
-| `pm12` | `double *` | [out] pointer to the reduced length of geodesic (meters); requires that `l` was initialized with `caps` \|= ::GEOD_REDUCEDLENGTH. |
-| `pM12` | `double *` | [out] pointer to the geodesic scale of point 2 relative to point 1 (dimensionless); requires that `l` was initialized with `caps` \|= ::GEOD_GEODESICSCALE. |
-| `pM21` | `double *` | [out] pointer to the geodesic scale of point 1 relative to point 2 (dimensionless); requires that `l` was initialized with `caps` \|= ::GEOD_GEODESICSCALE. |
-| `pS12` | `double *` | [out] pointer to the area under the geodesic (meters<sup>2</sup>); requires that `l` was initialized with `caps` \|= ::GEOD_AREA. |
+| `plat2` | `@double` | [out] pointer to the latitude of point 2 (degrees). |
+| `plon2` | `@double` | [out] pointer to the longitude of point 2 (degrees); requires that `l` was initialized with `caps` \|= ::GEOD_LONGITUDE. |
+| `pazi2` | `@double` | [out] pointer to the (forward) azimuth at point 2 (degrees). |
+| `ps12` | `@double` | [out] pointer to the distance from point 1 to point 2 (meters); requires that `l` was initialized with `caps` \|= ::GEOD_DISTANCE. |
+| `pm12` | `@double` | [out] pointer to the reduced length of geodesic (meters); requires that `l` was initialized with `caps` \|= ::GEOD_REDUCEDLENGTH. |
+| `pM12` | `@double` | [out] pointer to the geodesic scale of point 2 relative to point 1 (dimensionless); requires that `l` was initialized with `caps` \|= ::GEOD_GEODESICSCALE. |
+| `pM21` | `@double` | [out] pointer to the geodesic scale of point 1 relative to point 2 (dimensionless); requires that `l` was initialized with `caps` \|= ::GEOD_GEODESICSCALE. |
+| `pS12` | `@double` | [out] pointer to the area under the geodesic (meters<sup>2</sup>); requires that `l` was initialized with `caps` \|= ::GEOD_AREA. |
 
 ```c
 double GEOD_DLL geod_genposition ( const struct geod_geodesicline * l , unsigned flags , double s12_a12 , double * plat2 , double * plon2 , double * pazi2 , double * ps12 , double * pm12 , double * pM12 , double * pM21 , double * pS12 )
@@ -314,10 +316,10 @@ path on a map.
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape:**
+**Call shape [`geod_genposition`](../geo.lm2#L2054):**
 
 ```lm2
-geo\geodesic\geod_genposition(l := input_l; flags := input_flags; s12_a12 := input_s12_a12; plat2 := input_plat2; plon2 := input_plon2; pazi2 := input_pazi2; ps12 := input_ps12; pm12 := input_pm12; pM12 := input_pM12; pM21 := input_pM21; pS12 := input_pS12)
+geo\geodesic\geod_genposition(input_l input_flags input_s12_a12 input_plat2 input_plon2 input_pazi2 input_ps12 input_pm12 input_pM12 input_pM21 input_pS12)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -330,9 +332,9 @@ Source: [geodesic.h:486](https://github.com/geographiclib/geographiclib-c/blob/3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `struct geod_geodesicline *` | [in,out] a pointer to the geod_geodesicline object. |
+| `l` | `c.lmx_geospatial_geodesic_struct_geod_geodesicline_aa4750bdb0` | [in,out] a pointer to the geod_geodesicline object. |
 | `flags` | `unsigned` | [in] either ::GEOD_NOFLAGS or ::GEOD_ARCMODE to determining the meaning of the `s13_a13.` |
 | `s13_a13` | `double` | [in] if `flags` = ::GEOD_NOFLAGS, this is the distance from point 1 to point 3 (meters); if `flags` = ::GEOD_ARCMODE, it is the arc length from point 1 to point 3 (degrees); it can be negative.  If flags = ::GEOD_NOFLAGS, this calls geod_setdistance().  If flags = ::GEOD_ARCMODE, the `s13` is only set if the geod_geodesicline object has been constructed with `caps` \|= ::GEOD_DISTANCE. ******************************************************************** |
 
@@ -344,10 +346,10 @@ Specify position of point 3 in terms of either distance or arc length.
 
 **Native result:** `void GEOD_DLL`.
 
-**Call shape:**
+**Call shape [`geod_gensetdistance`](../geo.lm2#L2231):**
 
 ```lm2
-geo\geodesic\geod_gensetdistance(l := input_l; flags := input_flags; s13_a13 := input_s13_a13)
+geo\geodesic\geod_gensetdistance(input_l input_flags input_s13_a13)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -360,9 +362,9 @@ Source: [geodesic.h:569](https://github.com/geographiclib/geographiclib-c/blob/3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `g` | `struct geod_geodesic *` | [out] a pointer to the object to be initialized. |
+| `g` | `c.lmx_geospatial_geodesic_struct_geod_geodesic_cfaaff7933` | [out] a pointer to the object to be initialized. |
 | `a` | `double` | [in] the equatorial radius (meters). |
 | `f` | `double` | [in] the flattening. ******************************************************************** |
 
@@ -393,10 +395,10 @@ int main(void) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Числовые строки stdin; форматы аргументов описаны в комментарии исходника.
 
-**Call shape:**
+**Call shape [`geod_init`](../geo.lm2#L2090):**
 
 ```lm2
-geo\geodesic\geod_init(g := input_g; a := input_a; f := input_f)
+geo\geodesic\geod_init(input_g input_a input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -409,16 +411,16 @@ Source: [geodesic.h:138](https://github.com/geographiclib/geographiclib-c/blob/3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `g` | `const struct geod_geodesic *` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
+| `g` | `c.lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda22a75` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
 | `lat1` | `double` | [in] latitude of point 1 (degrees). |
 | `lon1` | `double` | [in] longitude of point 1 (degrees). |
 | `lat2` | `double` | [in] latitude of point 2 (degrees). |
 | `lon2` | `double` | [in] longitude of point 2 (degrees). |
-| `ps12` | `double *` | [out] pointer to the distance from point 1 to point 2 (meters). |
-| `pazi1` | `double *` | [out] pointer to the azimuth at point 1 (degrees). |
-| `pazi2` | `double *` | [out] pointer to the (forward) azimuth at point 2 (degrees). |
+| `ps12` | `@double` | [out] pointer to the distance from point 1 to point 2 (meters). |
+| `pazi1` | `@double` | [out] pointer to the azimuth at point 1 (degrees). |
+| `pazi2` | `@double` | [out] pointer to the (forward) azimuth at point 2 (degrees). |
 
 ```c
 void GEOD_DLL geod_inverse ( const struct geod_geodesic * g , double lat1 , double lon1 , double lat2 , double lon2 , double * ps12 , double * pazi1 , double * pazi2 )
@@ -475,10 +477,10 @@ Example included in the pinned source documentation; not executed here.
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Числовые строки stdin; форматы аргументов описаны в комментарии исходника.
 
-**Call shape:**
+**Call shape [`geod_inverse`](../geo.lm2#L1855):**
 
 ```lm2
-geo\geodesic\geod_inverse(g := input_g; lat1 := input_lat1; lon1 := input_lon1; lat2 := input_lat2; lon2 := input_lon2; ps12 := input_ps12; pazi1 := input_pazi1; pazi2 := input_pazi2)
+geo\geodesic\geod_inverse(input_g input_lat1 input_lon1 input_lat2 input_lon2 input_ps12 input_pazi1 input_pazi2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -491,10 +493,10 @@ Source: [geodesic.h:233](https://github.com/geographiclib/geographiclib-c/blob/3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `struct geod_geodesicline *` | [out] a pointer to the object to be initialized. |
-| `g` | `const struct geod_geodesic *` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
+| `l` | `c.lmx_geospatial_geodesic_struct_geod_geodesicline_aa4750bdb0` | [out] a pointer to the object to be initialized. |
+| `g` | `c.lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda22a75` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
 | `lat1` | `double` | [in] latitude of point 1 (degrees). |
 | `lon1` | `double` | [in] longitude of point 1 (degrees). |
 | `lat2` | `double` | [in] latitude of point 2 (degrees). |
@@ -509,10 +511,10 @@ Initialize a geod_geodesicline object in terms of the inverse geodesic problem.
 
 **Native result:** `void GEOD_DLL`.
 
-**Call shape:**
+**Call shape [`geod_inverseline`](../geo.lm2#L2143):**
 
 ```lm2
-geo\geodesic\geod_inverseline(l := input_l; g := input_g; lat1 := input_lat1; lon1 := input_lon1; lat2 := input_lat2; lon2 := input_lon2; caps := input_caps)
+geo\geodesic\geod_inverseline(input_l input_g input_lat1 input_lon1 input_lat2 input_lon2 input_caps)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -525,10 +527,10 @@ Source: [geodesic.h:412](https://github.com/geographiclib/geographiclib-c/blob/3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `struct geod_geodesicline *` | [out] a pointer to the object to be initialized. |
-| `g` | `const struct geod_geodesic *` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
+| `l` | `c.lmx_geospatial_geodesic_struct_geod_geodesicline_aa4750bdb0` | [out] a pointer to the object to be initialized. |
+| `g` | `c.lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda22a75` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
 | `lat1` | `double` | [in] latitude of point 1 (degrees). |
 | `lon1` | `double` | [in] longitude of point 1 (degrees). |
 | `azi1` | `double` | [in] azimuth at point 1 (degrees). |
@@ -568,10 +570,10 @@ NaN).
 
 **Native result:** `void GEOD_DLL`.
 
-**Call shape:**
+**Call shape [`geod_lineinit`](../geo.lm2#L2166):**
 
 ```lm2
-geo\geodesic\geod_lineinit(l := input_l; g := input_g; lat1 := input_lat1; lon1 := input_lon1; azi1 := input_azi1; caps := input_caps)
+geo\geodesic\geod_lineinit(input_l input_g input_lat1 input_lon1 input_azi1 input_caps)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -584,10 +586,10 @@ Source: [geodesic.h:310](https://github.com/geographiclib/geographiclib-c/blob/3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `g` | `const struct geod_geodesic *` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
-| `p` | `struct geod_polygon *` | [in,out] a pointer to the geod_polygon object specifying the polygon. |
+| `g` | `c.lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda22a75` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
+| `p` | `c.lmx_geospatial_geodesic_struct_geod_polygon_9286c6343b` | [in,out] a pointer to the geod_polygon object specifying the polygon. |
 | `azi` | `double` | [in] azimuth at current point (degrees). |
 | `s` | `double` | [in] distance from current point to next point (meters). |
 
@@ -606,10 +608,10 @@ new vertex.
 
 **Native result:** `void GEOD_DLL`.
 
-**Call shape:**
+**Call shape [`geod_polygon_addedge`](../geo.lm2#L1872):**
 
 ```lm2
-geo\geodesic\geod_polygon_addedge(g := input_g; p := input_p; azi := input_azi; s := input_s)
+geo\geodesic\geod_polygon_addedge(input_g input_p input_azi input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -622,10 +624,10 @@ Source: [geodesic.h:637](https://github.com/geographiclib/geographiclib-c/blob/3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `g` | `const struct geod_geodesic *` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
-| `p` | `struct geod_polygon *` | [in,out] a pointer to the geod_polygon object specifying the polygon. |
+| `g` | `c.lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda22a75` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
+| `p` | `c.lmx_geospatial_geodesic_struct_geod_polygon_9286c6343b` | [in,out] a pointer to the geod_polygon object specifying the polygon. |
 | `lat` | `double` | [in] the latitude of the point (degrees). |
 | `lon` | `double` | [in] the longitude of the point (degrees). |
 
@@ -663,10 +665,10 @@ geod_polygon_compute().
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Числовые строки stdin; форматы аргументов описаны в комментарии исходника.
 
-**Call shape:**
+**Call shape [`geod_polygon_addpoint`](../geo.lm2#L1888):**
 
 ```lm2
-geo\geodesic\geod_polygon_addpoint(g := input_g; p := input_p; lat := input_lat; lon := input_lon)
+geo\geodesic\geod_polygon_addpoint(input_g input_p input_lat input_lon)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -679,9 +681,9 @@ Source: [geodesic.h:615](https://github.com/geographiclib/geographiclib-c/blob/3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct geod_polygon *` | [in,out] a pointer to the object to be cleared. ******************************************************************** |
+| `p` | `c.lmx_geospatial_geodesic_struct_geod_polygon_9286c6343b` | [in,out] a pointer to the object to be cleared. ******************************************************************** |
 
 ```c
 void GEOD_DLL geod_polygon_clear ( struct geod_polygon * p )
@@ -691,10 +693,10 @@ Clear the polygon, allowing a new polygon to be started.
 
 **Native result:** `void GEOD_DLL`.
 
-**Call shape:**
+**Call shape [`geod_polygon_clear`](../geo.lm2#L1744):**
 
 ```lm2
-geo\geodesic\geod_polygon_clear(p := input_p)
+geo\geodesic\geod_polygon_clear(input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -707,14 +709,14 @@ Source: [geodesic.h:608](https://github.com/geographiclib/geographiclib-c/blob/3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `g` | `const struct geod_geodesic *` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
-| `p` | `const struct geod_polygon *` | [in] a pointer to the geod_polygon object specifying the polygon. |
+| `g` | `c.lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda22a75` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
+| `p` | `c.lmx_geospatial_geodesic_readonly_struct_geod_polygon_b96af0da73` | [in] a pointer to the geod_polygon object specifying the polygon. |
 | `reverse` | `int` | [in] if non-zero then clockwise (instead of counter-clockwise) traversal counts as a positive area. |
 | `sign` | `int` | [in] if non-zero then return a signed result for the area if the polygon is traversed in the "wrong" direction instead of returning the area for the rest of the earth. |
-| `pA` | `double *` | [out] pointer to the area of the polygon (meters<sup>2</sup>); only set if `polyline` is non-zero in the call to geod_polygon_init(). |
-| `pP` | `double *` | [out] pointer to the perimeter of the polygon or length of the polyline (meters). |
+| `pA` | `@double` | [out] pointer to the area of the polygon (meters<sup>2</sup>); only set if `polyline` is non-zero in the call to geod_polygon_init(). |
+| `pP` | `@double` | [out] pointer to the perimeter of the polygon or length of the polyline (meters). |
 
 ```c
 unsigned GEOD_DLL geod_polygon_compute ( const struct geod_geodesic * g , const struct geod_polygon * p , int reverse , int sign , double * pA , double * pP )
@@ -775,10 +777,10 @@ Example included in the pinned source documentation; not executed here.
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Числовые строки stdin; форматы аргументов описаны в комментарии исходника.
 
-**Call shape:**
+**Call shape [`geod_polygon_compute`](../geo.lm2#L1917):**
 
 ```lm2
-geo\geodesic\geod_polygon_compute(g := input_g; p := input_p; reverse := input_reverse; sign := input_sign; pA := input_pA; pP := input_pP)
+geo\geodesic\geod_polygon_compute(input_g input_p input_reverse input_sign input_pA input_pP)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -791,9 +793,9 @@ Source: [geodesic.h:657](https://github.com/geographiclib/geographiclib-c/blob/3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct geod_polygon *` | [out] a pointer to the object to be initialized. |
+| `p` | `c.lmx_geospatial_geodesic_struct_geod_polygon_9286c6343b` | [out] a pointer to the object to be initialized. |
 | `polylinep` | `int` | [in] non-zero if a polyline instead of a polygon.  If `polylinep` is zero, then the sequence of vertices and edges added by geod_polygon_addpoint() and geod_polygon_addedge() define a polygon and the perimeter and area are returned by geod_polygon_compute().  If \e polylinep is non-zero, then the vertices and edges define a polyline and only the perimeter is returned by geod_polygon_compute().  The area and perimeter are accumulated at two times the standard floating point precision to guard against the loss of accuracy with many-sided polygons.  At any point you can ask for the perimeter and area so far.  An example of the use of this function is given in the documentation for geod_polygon_compute(). ******************************************************************** |
 
 ```c
@@ -824,10 +826,10 @@ Initialize a geod_polygon object.
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Числовые строки stdin; форматы аргументов описаны в комментарии исходника.
 
-**Call shape:**
+**Call shape [`geod_polygon_init`](../geo.lm2#L2251):**
 
 ```lm2
-geo\geodesic\geod_polygon_init(p := input_p; polylinep := input_polylinep)
+geo\geodesic\geod_polygon_init(input_p input_polylinep)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -840,16 +842,16 @@ Source: [geodesic.h:587](https://github.com/geographiclib/geographiclib-c/blob/3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `g` | `const struct geod_geodesic *` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
-| `p` | `const struct geod_polygon *` | [in] a pointer to the geod_polygon object specifying the polygon. |
+| `g` | `c.lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda22a75` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
+| `p` | `c.lmx_geospatial_geodesic_readonly_struct_geod_polygon_b96af0da73` | [in] a pointer to the geod_polygon object specifying the polygon. |
 | `azi` | `double` | [in] azimuth at current point (degrees). |
 | `s` | `double` | [in] distance from current point to final test point (meters). |
 | `reverse` | `int` | [in] if non-zero then clockwise (instead of counter-clockwise) traversal counts as a positive area. |
 | `sign` | `int` | [in] if non-zero then return a signed result for the area if the polygon is traversed in the "wrong" direction instead of returning the area for the rest of the earth. |
-| `pA` | `double *` | [out] pointer to the area of the polygon (meters<sup>2</sup>); only set if `polyline` is non-zero in the call to geod_polygon_init(). |
-| `pP` | `double *` | [out] pointer to the perimeter of the polygon or length of the polyline (meters). |
+| `pA` | `@double` | [out] pointer to the area of the polygon (meters<sup>2</sup>); only set if `polyline` is non-zero in the call to geod_polygon_init(). |
+| `pP` | `@double` | [out] pointer to the perimeter of the polygon or length of the polyline (meters). |
 
 ```c
 unsigned GEOD_DLL geod_polygon_testedge ( const struct geod_geodesic * g , const struct geod_polygon * p , double azi , double s , int reverse , int sign , double * pA , double * pP )
@@ -860,10 +862,10 @@ Return the results assuming a tentative final test point is added via an azimuth
 **Result:** the number of points.
 ********************************************************************
 
-**Call shape:**
+**Call shape [`geod_polygon_testedge`](../geo.lm2#L1775):**
 
 ```lm2
-geo\geodesic\geod_polygon_testedge(g := input_g; p := input_p; azi := input_azi; s := input_s; reverse := input_reverse; sign := input_sign; pA := input_pA; pP := input_pP)
+geo\geodesic\geod_polygon_testedge(input_g input_p input_azi input_s input_reverse input_sign input_pA input_pP)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -876,16 +878,16 @@ Source: [geodesic.h:739](https://github.com/geographiclib/geographiclib-c/blob/3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `g` | `const struct geod_geodesic *` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
-| `p` | `const struct geod_polygon *` | [in] a pointer to the geod_polygon object specifying the polygon. |
+| `g` | `c.lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda22a75` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
+| `p` | `c.lmx_geospatial_geodesic_readonly_struct_geod_polygon_b96af0da73` | [in] a pointer to the geod_polygon object specifying the polygon. |
 | `lat` | `double` | [in] the latitude of the test point (degrees). |
 | `lon` | `double` | [in] the longitude of the test point (degrees). |
 | `reverse` | `int` | [in] if non-zero then clockwise (instead of counter-clockwise) traversal counts as a positive area. |
 | `sign` | `int` | [in] if non-zero then return a signed result for the area if the polygon is traversed in the "wrong" direction instead of returning the area for the rest of the earth. |
-| `pA` | `double *` | [out] pointer to the area of the polygon (meters<sup>2</sup>); only set if `polyline` is non-zero in the call to geod_polygon_init(). |
-| `pP` | `double *` | [out] pointer to the perimeter of the polygon or length of the polyline (meters). |
+| `pA` | `@double` | [out] pointer to the area of the polygon (meters<sup>2</sup>); only set if `polyline` is non-zero in the call to geod_polygon_init(). |
+| `pP` | `@double` | [out] pointer to the perimeter of the polygon or length of the polyline (meters). |
 
 ```c
 unsigned GEOD_DLL geod_polygon_testpoint ( const struct geod_geodesic * g , const struct geod_polygon * p , double lat , double lon , int reverse , int sign , double * pA , double * pP )
@@ -898,10 +900,10 @@ lat should be in the range [−90°, 90°].
 
 **Result:** the number of points.
 
-**Call shape:**
+**Call shape [`geod_polygon_testpoint`](../geo.lm2#L1806):**
 
 ```lm2
-geo\geodesic\geod_polygon_testpoint(g := input_g; p := input_p; lat := input_lat; lon := input_lon; reverse := input_reverse; sign := input_sign; pA := input_pA; pP := input_pP)
+geo\geodesic\geod_polygon_testpoint(input_g input_p input_lat input_lon input_reverse input_sign input_pA input_pP)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -914,14 +916,14 @@ Source: [geodesic.h:707](https://github.com/geographiclib/geographiclib-c/blob/3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `g` | `const struct geod_geodesic *` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
-| `lats` | `double [ ]` | [in] an array of latitudes of the polygon vertices (degrees). |
-| `lons` | `double [ ]` | [in] an array of longitudes of the polygon vertices (degrees). |
+| `g` | `c.lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda22a75` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
+| `lats` | `c.lmx_geospatial_geodesic_double_0aed141824` | [in] an array of latitudes of the polygon vertices (degrees). |
+| `lons` | `c.lmx_geospatial_geodesic_double_0aed141824` | [in] an array of longitudes of the polygon vertices (degrees). |
 | `n` | `int` | [in] the number of vertices. |
-| `pA` | `double *` | [out] pointer to the area of the polygon (meters<sup>2</sup>). |
-| `pP` | `double *` | [out] pointer to the perimeter of the polygon (meters). |
+| `pA` | `@double` | [out] pointer to the area of the polygon (meters<sup>2</sup>). |
+| `pP` | `@double` | [out] pointer to the perimeter of the polygon (meters). |
 
 ```c
 void GEOD_DLL geod_polygonarea ( const struct geod_geodesic * g , double lats [ ] , double lons [ ] , int n , double * pA , double * pP )
@@ -959,10 +961,10 @@ Example, compute the area of Antarctica:
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape:**
+**Call shape [`geod_polygonarea`](../geo.lm2#L2012):**
 
 ```lm2
-geo\geodesic\geod_polygonarea(g := input_g; lats := input_lats; lons := input_lons; n := input_n; pA := input_pA; pP := input_pP)
+geo\geodesic\geod_polygonarea(input_g input_lats input_lons input_n input_pA input_pP)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -975,13 +977,13 @@ Source: [geodesic.h:770](https://github.com/geographiclib/geographiclib-c/blob/3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `const struct geod_geodesicline *` | [in] a pointer to the geod_geodesicline object specifying the geodesic line. |
+| `l` | `c.lmx_geospatial_geodesic_readonly_struct_geod_geodesicline_1d84efc477` | [in] a pointer to the geod_geodesicline object specifying the geodesic line. |
 | `s12` | `double` | [in] distance from point 1 to point 2 (meters); it can be negative. |
-| `plat2` | `double *` | [out] pointer to the latitude of point 2 (degrees). |
-| `plon2` | `double *` | [out] pointer to the longitude of point 2 (degrees); requires that `l` was initialized with `caps` \|= ::GEOD_LONGITUDE. |
-| `pazi2` | `double *` | [out] pointer to the (forward) azimuth at point 2 (degrees). |
+| `plat2` | `@double` | [out] pointer to the latitude of point 2 (degrees). |
+| `plon2` | `@double` | [out] pointer to the longitude of point 2 (degrees); requires that `l` was initialized with `caps` \|= ::GEOD_LONGITUDE. |
+| `pazi2` | `@double` | [out] pointer to the (forward) azimuth at point 2 (degrees). |
 
 ```c
 void GEOD_DLL geod_position ( const struct geod_geodesicline * l , double s12 , double * plat2 , double * plon2 , double * pazi2 )
@@ -1035,10 +1037,10 @@ Example included in the pinned source documentation; not executed here.
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape:**
+**Call shape [`geod_position`](../geo.lm2#L2075):**
 
 ```lm2
-geo\geodesic\geod_position(l := input_l; s12 := input_s12; plat2 := input_plat2; plon2 := input_plon2; pazi2 := input_pazi2)
+geo\geodesic\geod_position(input_l input_s12 input_plat2 input_plon2 input_pazi2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1051,9 +1053,9 @@ Source: [geodesic.h:438](https://github.com/geographiclib/geographiclib-c/blob/3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `struct geod_geodesicline *` | [in,out] a pointer to the geod_geodesicline object. |
+| `l` | `c.lmx_geospatial_geodesic_struct_geod_geodesicline_aa4750bdb0` | [in,out] a pointer to the geod_geodesicline object. |
 | `s13` | `double` | [in] the distance from point 1 to point 3 (meters); it can be negative.  This is only useful if the geod_geodesicline object has been constructed with `caps` \|= ::GEOD_DISTANCE_IN. ******************************************************************** |
 
 ```c
@@ -1064,10 +1066,10 @@ Specify position of point 3 in terms of distance.
 
 **Native result:** `void GEOD_DLL`.
 
-**Call shape:**
+**Call shape [`geod_setdistance`](../geo.lm2#L2212):**
 
 ```lm2
-geo\geodesic\geod_setdistance(l := input_l; s13 := input_s13)
+geo\geodesic\geod_setdistance(input_l input_s13)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

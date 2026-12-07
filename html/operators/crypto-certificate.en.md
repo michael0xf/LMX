@@ -45,10 +45,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** 0 if successful, or a specific X509 or PEM error code
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_crl_parse`](../../docs/core_catalog/bindings/crypto.lm2#L592):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crl_parse(chain := input_chain; buf := input_buf; buflen := input_buflen)
+  crypto\certificate\mbedtls\mbedtls_x509_crl_parse(input_chain input_buf input_buflen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -63,10 +63,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** 0 if successful, or a specific X509 or PEM error code
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_crl_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L601):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crl_parse_der(chain := input_chain; buf := input_buf; buflen := input_buflen)
+  crypto\certificate\mbedtls\mbedtls_x509_crl_parse_der(input_chain input_buf input_buflen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -81,10 +81,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** 0 if successful, or a specific X509 or PEM error code
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_crl_parse_file`](../../docs/core_catalog/bindings/crypto.lm2#L576):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crl_parse_file(chain := input_chain; path := input_path)
+  crypto\certificate\mbedtls\mbedtls_x509_crl_parse_file(input_chain input_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -102,10 +102,10 @@ The following methods operate on the selected family’s state and data.
   be parsed if parsing was partly successful (see above).
   A negative X509 or PEM error code otherwise.
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_crt_parse`](../../docs/core_catalog/bindings/crypto.lm2#L675):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_parse(chain := input_chain; buf := input_buf; buflen := input_buflen)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_parse(input_chain input_buf input_buflen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -121,10 +121,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** Length of binary IP address; num bytes written to target.
   `0` on failure to parse CN string as an IP address.
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_crt_parse_cn_inet_pton`](../../docs/core_catalog/bindings/crypto.lm2#L469):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_parse_cn_inet_pton(cn := input_cn; dst := input_dst)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_parse_cn_inet_pton(input_cn input_dst)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -140,10 +140,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** `0` if successful.
   A negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_crt_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L686):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_parse_der(chain := input_chain; buf := input_buf; buflen := input_buflen)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_parse_der(input_chain input_buf input_buflen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -159,10 +159,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** `0` if successful.
   A negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_crt_parse_der_nocopy`](../../docs/core_catalog/bindings/crypto.lm2#L700):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_parse_der_nocopy(chain := input_chain; buf := input_buf; buflen := input_buflen)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_parse_der_nocopy(input_chain input_buf input_buflen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -178,10 +178,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** `0` if successful.
   A negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_crt_parse_der_with_ext_cb`](../../docs/core_catalog/bindings/crypto.lm2#L656):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_parse_der_with_ext_cb(chain := input_chain; buf := input_buf; buflen := input_buflen; make_copy := input_make_copy; cb := input_cb; p_ctx := input_p_ctx)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_parse_der_with_ext_cb(input_chain input_buf input_buflen input_make_copy input_cb input_p_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -197,10 +197,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** 0 if all certificates parsed successfully, a positive number
   if partly successful or a specific X509 or PEM error code
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_crt_parse_file`](../../docs/core_catalog/bindings/crypto.lm2#L618):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_parse_file(chain := input_chain; path := input_path)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_parse_file(input_chain input_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -216,10 +216,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** 0 if all certificates parsed successfully, a positive number
   if partly successful or a specific X509 or PEM error code
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_crt_parse_path`](../../docs/core_catalog/bindings/crypto.lm2#L629):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_parse_path(chain := input_chain; path := input_path)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_parse_path(input_chain input_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -234,10 +234,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** 0 if successful, or a specific X509 or PEM error code
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_csr_parse`](../../docs/core_catalog/bindings/crypto.lm2#L874):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_csr_parse(csr := input_csr; buf := input_buf; buflen := input_buflen)
+  crypto\certificate\mbedtls\mbedtls_x509_csr_parse(input_csr input_buf input_buflen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -252,10 +252,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** 0 if successful, or a specific X509 error code
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_csr_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L883):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_csr_parse_der(csr := input_csr; buf := input_buf; buflen := input_buflen)
+  crypto\certificate\mbedtls\mbedtls_x509_csr_parse_der(input_csr input_buf input_buflen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -270,10 +270,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** 0 if successful, or a specific X509 error code
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_csr_parse_der_with_ext_cb`](../../docs/core_catalog/bindings/crypto.lm2#L858):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_csr_parse_der_with_ext_cb(csr := input_csr; buf := input_buf; buflen := input_buflen; cb := input_cb; p_ctx := input_p_ctx)
+  crypto\certificate\mbedtls\mbedtls_x509_csr_parse_der_with_ext_cb(input_csr input_buf input_buflen input_cb input_p_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -288,10 +288,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** 0 if successful, or a specific X509 or PEM error code
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_csr_parse_file`](../../docs/core_catalog/bindings/crypto.lm2#L838):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_csr_parse_file(csr := input_csr; path := input_path)
+  crypto\certificate\mbedtls\mbedtls_x509_csr_parse_file(input_csr input_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -307,10 +307,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** length of data written if successful, or a specific
   error code
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509write_crt_der`](../../docs/core_catalog/bindings/crypto.lm2#L1032):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_der(ctx := input_ctx; buf := input_buf; size := input_size; f_rng := input_f_rng; p_rng := input_p_rng)
+  crypto\certificate\mbedtls\mbedtls_x509write_crt_der(input_ctx input_buf input_size input_f_rng input_p_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -325,10 +325,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** 0 if successful, or a specific error code
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509write_crt_pem`](../../docs/core_catalog/bindings/crypto.lm2#L1043):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_pem(ctx := input_ctx; buf := input_buf; size := input_size; f_rng := input_f_rng; p_rng := input_p_rng)
+  crypto\certificate\mbedtls\mbedtls_x509write_crt_pem(input_ctx input_buf input_size input_f_rng input_p_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -344,10 +344,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** length of data written if successful, or a specific
   error code
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509write_csr_der`](../../docs/core_catalog/bindings/crypto.lm2#L1204):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_der(ctx := input_ctx; buf := input_buf; size := input_size; f_rng := input_f_rng; p_rng := input_p_rng)
+  crypto\certificate\mbedtls\mbedtls_x509write_csr_der(input_ctx input_buf input_size input_f_rng input_p_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -362,10 +362,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** 0 if successful, or a specific error code
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509write_csr_pem`](../../docs/core_catalog/bindings/crypto.lm2#L1215):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_pem(ctx := input_ctx; buf := input_buf; size := input_size; f_rng := input_f_rng; p_rng := input_p_rng)
+  crypto\certificate\mbedtls\mbedtls_x509write_csr_pem(input_ctx input_buf input_size input_f_rng input_p_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -389,10 +389,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   SAN type.
   Another negative value for any other failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_parse_subject_alt_name`](../../docs/core_catalog/bindings/crypto.lm2#L487):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_parse_subject_alt_name(san_buf := input_san_buf; san := input_san)
+  crypto\certificate\mbedtls\mbedtls_x509_parse_subject_alt_name(input_san_buf input_san)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -418,10 +418,10 @@ Verification checks signatures, certificate constraints and selected trust ancho
 
   Unallocate all CRL data
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_crl_free`](../../docs/core_catalog/bindings/crypto.lm2#L1396):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crl_free(crl := input_crl)
+  crypto\certificate\mbedtls\mbedtls_x509_crl_free(input_crl)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -437,10 +437,10 @@ Verification checks signatures, certificate constraints and selected trust ancho
   **Result:** The length of the string written (not including the
   terminated nul byte), or a negative error code.
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_crl_info`](../../docs/core_catalog/bindings/crypto.lm2#L1320):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crl_info(buf := input_buf; size := input_size; prefix := input_prefix; crl := input_crl)
+  crypto\certificate\mbedtls\mbedtls_x509_crl_info(input_buf input_size input_prefix input_crl)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -453,10 +453,10 @@ Verification checks signatures, certificate constraints and selected trust ancho
 
   Initialize a CRL (chain)
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_crl_init`](../../docs/core_catalog/bindings/crypto.lm2#L1402):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crl_init(crl := input_crl)
+  crypto\certificate\mbedtls\mbedtls_x509_crl_init(input_crl)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -472,10 +472,10 @@ Verification checks signatures, certificate constraints and selected trust ancho
   **Result:** 0 if this use of the certificate is allowed,
   MBEDTLS_ERR_X509_BAD_INPUT_DATA if not.
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_crt_check_extended_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L517):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_check_extended_key_usage(crt := input_crt; usage_oid := input_usage_oid; usage_len := input_usage_len)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_check_extended_key_usage(input_crt input_usage_oid input_usage_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -492,10 +492,10 @@ Verification checks signatures, certificate constraints and selected trust ancho
   MBEDTLS_ERR_X509_BAD_INPUT_DATA if the keyUsage extension
   is present but does not match the usage argument.
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_crt_check_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L548):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_check_key_usage(crt := input_crt; usage := input_usage)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_check_key_usage(input_crt input_usage)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -510,10 +510,10 @@ Verification checks signatures, certificate constraints and selected trust ancho
 
   **Result:** 1 if the certificate is revoked, 0 otherwise
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_crt_is_revoked`](../../docs/core_catalog/bindings/crypto.lm2#L501):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_is_revoked(crt := input_crt; crl := input_crl)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_is_revoked(input_crt input_crl)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -533,10 +533,10 @@ Verification checks signatures, certificate constraints and selected trust ancho
   Another negative error code in case of a fatal error
   encountered during the verification process.
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_crt_verify`](../../docs/core_catalog/bindings/crypto.lm2#L794):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_verify(crt := input_crt; trust_ca := input_trust_ca; ca_crl := input_ca_crl; cn := input_cn; flags := input_flags; f_vrfy := input_f_vrfy; p_vrfy := input_p_vrfy)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_verify(input_crt input_trust_ca input_ca_crl input_cn input_flags input_f_vrfy input_p_vrfy)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -552,10 +552,10 @@ Verification checks signatures, certificate constraints and selected trust ancho
   **Result:** The length of the string written (not including the
   terminated nul byte), or a negative error code.
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_crt_verify_info`](../../docs/core_catalog/bindings/crypto.lm2#L1338):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_verify_info(buf := input_buf; size := input_size; prefix := input_prefix; flags := input_flags)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_verify_info(input_buf input_size input_prefix input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -572,10 +572,10 @@ Verification checks signatures, certificate constraints and selected trust ancho
   #MBEDTLS_ERR_ECP_IN_PROGRESS if maximum number of
   operations was reached: see `mbedtls_ecp_set_max_ops`().
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_crt_verify_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L762):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_verify_restartable(crt := input_crt; trust_ca := input_trust_ca; ca_crl := input_ca_crl; profile := input_profile; cn := input_cn; flags := input_flags; f_vrfy := input_f_vrfy; p_vrfy := input_p_vrfy; rs_ctx := input_rs_ctx)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_verify_restartable(input_crt input_trust_ca input_ca_crl input_profile input_cn input_flags input_f_vrfy input_p_vrfy input_rs_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -590,10 +590,10 @@ Verification checks signatures, certificate constraints and selected trust ancho
 
   **Result:** See `mbedtls_crt_verify_with_profile`().
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_crt_verify_with_ca_cb`](../../docs/core_catalog/bindings/crypto.lm2#L730):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_verify_with_ca_cb(crt := input_crt; f_ca_cb := input_f_ca_cb; p_ca_cb := input_p_ca_cb; profile := input_profile; cn := input_cn; flags := input_flags; f_vrfy := input_f_vrfy; p_vrfy := input_p_vrfy)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_verify_with_ca_cb(input_crt input_f_ca_cb input_p_ca_cb input_profile input_cn input_flags input_f_vrfy input_p_vrfy)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -613,10 +613,10 @@ Verification checks signatures, certificate constraints and selected trust ancho
   Another negative error code in case of a fatal error
   encountered during the verification process.
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_crt_verify_with_profile`](../../docs/core_catalog/bindings/crypto.lm2#L824):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_verify_with_profile(crt := input_crt; trust_ca := input_trust_ca; ca_crl := input_ca_crl; profile := input_profile; cn := input_cn; flags := input_flags; f_vrfy := input_f_vrfy; p_vrfy := input_p_vrfy)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_verify_with_profile(input_crt input_trust_ca input_ca_crl input_profile input_cn input_flags input_f_vrfy input_p_vrfy)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -640,10 +640,10 @@ Completion operations close an exchange or release resources owned by an object.
 
   Unallocate all CSR data
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_csr_free`](../../docs/core_catalog/bindings/crypto.lm2#L1444):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_csr_free(csr := input_csr)
+  crypto\certificate\mbedtls\mbedtls_x509_csr_free(input_csr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -656,10 +656,10 @@ Completion operations close an exchange or release resources owned by an object.
 
   Free the contents of a CRT write context
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509write_crt_free`](../../docs/core_catalog/bindings/crypto.lm2#L1503):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_free(ctx := input_ctx)
+  crypto\certificate\mbedtls\mbedtls_x509write_crt_free(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -672,10 +672,10 @@ Completion operations close an exchange or release resources owned by an object.
 
   Free the contents of a CSR context
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509write_csr_free`](../../docs/core_catalog/bindings/crypto.lm2#L1519):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_free(ctx := input_ctx)
+  crypto\certificate\mbedtls\mbedtls_x509write_csr_free(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -700,10 +700,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** The length of the string written (not including the
   terminated nul byte), or a negative error code.
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_csr_info`](../../docs/core_catalog/bindings/crypto.lm2#L1284):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_csr_info(buf := input_buf; size := input_size; prefix := input_prefix; csr := input_csr)
+  crypto\certificate\mbedtls\mbedtls_x509_csr_info(input_buf input_size input_prefix input_csr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -722,10 +722,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
   Initialize a CSR
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_csr_init`](../../docs/core_catalog/bindings/crypto.lm2#L1450):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_csr_init(csr := input_csr)
+  crypto\certificate\mbedtls\mbedtls_x509_csr_init(input_csr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -738,10 +738,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
   Initialize a CRT writing context
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509write_crt_init`](../../docs/core_catalog/bindings/crypto.lm2#L1509):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_init(ctx := input_ctx)
+  crypto\certificate\mbedtls\mbedtls_x509write_crt_init(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -754,10 +754,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
   Initialize a CSR context
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509write_csr_init`](../../docs/core_catalog/bindings/crypto.lm2#L1525):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_init(ctx := input_ctx)
+  crypto\certificate\mbedtls\mbedtls_x509write_csr_init(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -785,10 +785,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** 0 if successful, or a MBEDTLS_ERR_X509_ALLOC_FAILED
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509write_crt_set_authority_key_identifier`](../../docs/core_catalog/bindings/crypto.lm2#L1486):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_authority_key_identifier(ctx := input_ctx)
+  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_authority_key_identifier(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -803,10 +803,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** 0 if successful, or a MBEDTLS_ERR_X509_ALLOC_FAILED
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509write_crt_set_basic_constraints`](../../docs/core_catalog/bindings/crypto.lm2#L1099):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_basic_constraints(ctx := input_ctx; is_ca := input_is_ca; max_pathlen := input_max_pathlen)
+  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_basic_constraints(input_ctx input_is_ca input_max_pathlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -821,10 +821,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** 0 if successful, or MBEDTLS_ERR_X509_ALLOC_FAILED
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509write_crt_set_ext_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L966):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_ext_key_usage(ctx := input_ctx; exts := input_exts)
+  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_ext_key_usage(input_ctx input_exts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -839,10 +839,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** 0 if successful, or a MBEDTLS_ERR_X509_ALLOC_FAILED
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509write_crt_set_extension`](../../docs/core_catalog/bindings/crypto.lm2#L951):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_extension(ctx := input_ctx; oid := input_oid; oid_len := input_oid_len; critical := input_critical; val := input_val; val_len := input_val_len)
+  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_extension(input_ctx input_oid input_oid_len input_critical input_val input_val_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -855,10 +855,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Set the issuer key used for signing the certificate
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509write_crt_set_issuer_key`](../../docs/core_catalog/bindings/crypto.lm2#L1111):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_issuer_key(ctx := input_ctx; key := input_key)
+  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_issuer_key(input_ctx input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -873,10 +873,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** 0 if successful, or MBEDTLS_ERR_X509_ALLOC_FAILED
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509write_crt_set_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L1132):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_key_usage(ctx := input_ctx; key_usage := input_key_usage)
+  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_key_usage(input_ctx input_key_usage)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -889,10 +889,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Set the MD algorithm to use for the signature (e.g. MBEDTLS_MD_SHA1)
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509write_crt_set_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L1069):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_md_alg(ctx := input_ctx; md_alg := input_md_alg)
+  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_md_alg(input_ctx input_md_alg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -907,10 +907,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** 0 if successful, or MBEDTLS_ERR_X509_ALLOC_FAILED
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509write_crt_set_ns_cert_type`](../../docs/core_catalog/bindings/crypto.lm2#L1057):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_ns_cert_type(ctx := input_ctx; ns_cert_type := input_ns_cert_type)
+  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_ns_cert_type(input_ctx input_ns_cert_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -925,10 +925,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** 0 if successful
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509write_crt_set_serial`](../../docs/core_catalog/bindings/crypto.lm2#L994):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_serial(ctx := input_ctx; serial := input_serial)
+  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_serial(input_ctx input_serial)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -945,10 +945,10 @@ Settings control subsequent work; a callback connects an event to an application
   MBEDTLS_ERR_X509_BAD_INPUT_DATA if the provided input buffer
   is too big (longer than MBEDTLS_X509_RFC5280_MAX_SERIAL_LEN)
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509write_crt_set_serial_raw`](../../docs/core_catalog/bindings/crypto.lm2#L1011):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_serial_raw(ctx := input_ctx; serial := input_serial; serial_len := input_serial_len)
+  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_serial_raw(input_ctx input_serial input_serial_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -961,10 +961,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Set the subject public key for the certificate
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509write_crt_set_subject_key`](../../docs/core_catalog/bindings/crypto.lm2#L1118):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_key(ctx := input_ctx; key := input_key)
+  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_key(input_ctx input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -979,10 +979,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** 0 if successful, or a MBEDTLS_ERR_X509_ALLOC_FAILED
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509write_crt_set_subject_key_identifier`](../../docs/core_catalog/bindings/crypto.lm2#L1494):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_key_identifier(ctx := input_ctx)
+  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_key_identifier(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -998,10 +998,10 @@ Settings control subsequent work; a callback connects an event to an application
   **Result:** 0 if timestamp was parsed successfully, or
   a specific error code
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509write_crt_set_validity`](../../docs/core_catalog/bindings/crypto.lm2#L929):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_validity(ctx := input_ctx; not_before := input_not_before; not_after := input_not_after)
+  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_validity(input_ctx input_not_before input_not_after)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1016,10 +1016,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** 0 if successful, or a MBEDTLS_ERR_X509_ALLOC_FAILED
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509write_csr_set_extension`](../../docs/core_catalog/bindings/crypto.lm2#L1169):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_set_extension(ctx := input_ctx; oid := input_oid; oid_len := input_oid_len; critical := input_critical; val := input_val; val_len := input_val_len)
+  crypto\certificate\mbedtls\mbedtls_x509write_csr_set_extension(input_ctx input_oid input_oid_len input_critical input_val input_val_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1032,10 +1032,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Set the key for a CSR (public key will be included, private key used to sign the CSR when writing it)
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509write_csr_set_key`](../../docs/core_catalog/bindings/crypto.lm2#L1266):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_set_key(ctx := input_ctx; key := input_key)
+  crypto\certificate\mbedtls\mbedtls_x509write_csr_set_key(input_ctx input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1050,10 +1050,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** 0 if successful, or MBEDTLS_ERR_X509_ALLOC_FAILED
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509write_csr_set_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L1229):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_set_key_usage(ctx := input_ctx; key_usage := input_key_usage)
+  crypto\certificate\mbedtls\mbedtls_x509write_csr_set_key_usage(input_ctx input_key_usage)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1066,10 +1066,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Set the MD algorithm to use for the signature (e.g. MBEDTLS_MD_SHA1)
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509write_csr_set_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L1254):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_set_md_alg(ctx := input_ctx; md_alg := input_md_alg)
+  crypto\certificate\mbedtls\mbedtls_x509write_csr_set_md_alg(input_ctx input_md_alg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1084,10 +1084,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** 0 if successful, or MBEDTLS_ERR_X509_ALLOC_FAILED
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509write_csr_set_ns_cert_type`](../../docs/core_catalog/bindings/crypto.lm2#L1242):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_set_ns_cert_type(ctx := input_ctx; ns_cert_type := input_ns_cert_type)
+  crypto\certificate\mbedtls\mbedtls_x509write_csr_set_ns_cert_type(input_ctx input_ns_cert_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1114,10 +1114,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** 0 if issuer name was parsed successfully, or
   a specific error code
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509write_crt_set_issuer_name`](../../docs/core_catalog/bindings/crypto.lm2#L898):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_issuer_name(ctx := input_ctx; issuer_name := input_issuer_name)
+  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_issuer_name(input_ctx input_issuer_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1132,10 +1132,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** 0 if successful, or MBEDTLS_ERR_X509_ALLOC_FAILED
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509write_crt_set_subject_alternative_name`](../../docs/core_catalog/bindings/crypto.lm2#L980):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_alternative_name(ctx := input_ctx; san_list := input_san_list)
+  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_alternative_name(input_ctx input_san_list)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1151,10 +1151,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** 0 if subject name was parsed successfully, or
   a specific error code
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509write_crt_set_subject_name`](../../docs/core_catalog/bindings/crypto.lm2#L912):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_name(ctx := input_ctx; subject_name := input_subject_name)
+  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_name(input_ctx input_subject_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1167,10 +1167,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Set the version for a Certificate Default: MBEDTLS_X509_CRT_VERSION_3
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509write_crt_set_version`](../../docs/core_catalog/bindings/crypto.lm2#L1082):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_version(ctx := input_ctx; version := input_version)
+  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_version(input_ctx input_version)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1185,10 +1185,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** 0 if successful, or MBEDTLS_ERR_X509_ALLOC_FAILED
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509write_csr_set_subject_alternative_name`](../../docs/core_catalog/bindings/crypto.lm2#L1183):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_set_subject_alternative_name(ctx := input_ctx; san_list := input_san_list)
+  crypto\certificate\mbedtls\mbedtls_x509write_csr_set_subject_alternative_name(input_ctx input_san_list)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1204,10 +1204,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** 0 if subject name was parsed successfully, or
   a specific error code
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509write_csr_set_subject_name`](../../docs/core_catalog/bindings/crypto.lm2#L1147):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_set_subject_name(ctx := input_ctx; subject_name := input_subject_name)
+  crypto\certificate\mbedtls\mbedtls_x509write_csr_set_subject_name(input_ctx input_subject_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1234,10 +1234,10 @@ Queries read certificate fields; initialization and release manage the context l
 
   Unallocate all certificate data
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_crt_free`](../../docs/core_catalog/bindings/crypto.lm2#L1412):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_free(crt := input_crt)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_free(input_crt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1254,10 +1254,10 @@ Queries read certificate fields; initialization and release manage the context l
   MBEDTLS_ERR_X509_INVALID_EXTENSIONS if the certificate does not contain
   the Optional Basic Constraint extension.
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_crt_get_ca_istrue`](../../docs/core_catalog/bindings/crypto.lm2#L417):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_get_ca_istrue(crt := input_crt)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_get_ca_istrue(input_crt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1273,10 +1273,10 @@ Queries read certificate fields; initialization and release manage the context l
   **Result:** 0 if the given extension type is not present,
   non-zero otherwise
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_crt_has_ext_type`](../../docs/core_catalog/bindings/crypto.lm2#L532):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_has_ext_type(ctx := input_ctx; ext_type := input_ext_type)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_has_ext_type(input_ctx input_ext_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1292,10 +1292,10 @@ Queries read certificate fields; initialization and release manage the context l
   **Result:** The length of the string written (not including the
   terminated nul byte), or a negative error code.
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_crt_info`](../../docs/core_catalog/bindings/crypto.lm2#L1302):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_info(buf := input_buf; size := input_size; prefix := input_prefix; crt := input_crt)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_info(input_buf input_size input_prefix input_crt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1308,10 +1308,10 @@ Queries read certificate fields; initialization and release manage the context l
 
   Initialize a certificate (chain)
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_crt_init`](../../docs/core_catalog/bindings/crypto.lm2#L1418):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_init(crt := input_crt)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_init(input_crt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1324,10 +1324,10 @@ Queries read certificate fields; initialization and release manage the context l
 
   Free the components of a restart context
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_crt_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L1428):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_restart_free(ctx := input_ctx)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_restart_free(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1340,10 +1340,10 @@ Queries read certificate fields; initialization and release manage the context l
 
   Initialize a restart context
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_crt_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L1434):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_restart_init(ctx := input_ctx)
+  crypto\certificate\mbedtls\mbedtls_x509_crt_restart_init(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1359,10 +1359,10 @@ Queries read certificate fields; initialization and release manage the context l
   **Result:** Pointer to the first attribute-value pair of the
   next RDN in sequence, or NULL if end is reached.
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_dn_get_next`](../../docs/core_catalog/bindings/crypto.lm2#L1462):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_dn_get_next(dn := input_dn)
+  crypto\certificate\mbedtls\mbedtls_x509_dn_get_next(input_dn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1378,10 +1378,10 @@ Queries read certificate fields; initialization and release manage the context l
   **Result:** The length of the string written (not including the
   terminated nul byte), or a negative error code.
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_dn_gets`](../../docs/core_catalog/bindings/crypto.lm2#L1370):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_dn_gets(buf := input_buf; size := input_size; dn := input_dn)
+  crypto\certificate\mbedtls\mbedtls_x509_dn_gets(input_buf input_size input_dn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1394,10 +1394,10 @@ Queries read certificate fields; initialization and release manage the context l
 
   Unallocate all data related to subject alternative name
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_free_subject_alt_name`](../../docs/core_catalog/bindings/crypto.lm2#L1473):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_free_subject_alt_name(san := input_san)
+  crypto\certificate\mbedtls\mbedtls_x509_free_subject_alt_name(input_san)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1413,10 +1413,10 @@ Queries read certificate fields; initialization and release manage the context l
   **Result:** The length of the string written (not including the
   terminated nul byte), or a negative error code.
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_serial_gets`](../../docs/core_catalog/bindings/crypto.lm2#L1354):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_serial_gets(buf := input_buf; size := input_size; serial := input_serial)
+  crypto\certificate\mbedtls\mbedtls_x509_serial_gets(input_buf input_size input_serial)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1431,10 +1431,10 @@ Queries read certificate fields; initialization and release manage the context l
 
   **Result:** 0 on success, or a negative error code.
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_string_to_names`](../../docs/core_catalog/bindings/crypto.lm2#L1386):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_string_to_names(head := input_head; name := input_name)
+  crypto\certificate\mbedtls\mbedtls_x509_string_to_names(input_head input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1451,10 +1451,10 @@ Queries read certificate fields; initialization and release manage the context l
   0 if t1 equals t2
   > 0 if t1 is after t2
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_time_cmp`](../../docs/core_catalog/bindings/crypto.lm2#L442):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_time_cmp(t1 := input_t1; t2 := input_t2)
+  crypto\certificate\mbedtls\mbedtls_x509_time_cmp(input_t1 input_t2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1470,10 +1470,10 @@ Queries read certificate fields; initialization and release manage the context l
   **Result:** `0` on success
   A non-zero return value on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_time_gmtime`](../../docs/core_catalog/bindings/crypto.lm2#L562):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_time_gmtime(tt := input_tt; now := input_now)
+  crypto\certificate\mbedtls\mbedtls_x509_time_gmtime(input_tt input_now)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1489,10 +1489,10 @@ Queries read certificate fields; initialization and release manage the context l
   **Result:** 1 if the given time is in the future or an error occurred,
   0 otherwise.
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_time_is_future`](../../docs/core_catalog/bindings/crypto.lm2#L429):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_time_is_future(from := input_from)
+  crypto\certificate\mbedtls\mbedtls_x509_time_is_future(input_from)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1508,10 +1508,10 @@ Queries read certificate fields; initialization and release manage the context l
   **Result:** 1 if the given time is in the past or an error occurred,
   0 otherwise.
 
-  **Call shape:**
+  **Call shape [`mbedtls_x509_time_is_past`](../../docs/core_catalog/bindings/crypto.lm2#L453):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_time_is_past(to := input_to)
+  crypto\certificate\mbedtls\mbedtls_x509_time_is_past(input_to)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

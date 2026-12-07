@@ -20,7 +20,7 @@ RecordPatch:
 MergeProbe:
     return: int
     run:
-        @: result (merge(@RecordModel; @RecordPatch))
+        @: result (merge(@RecordModel, @RecordPatch))
         return: result\width * 100 + result\height * 10 + result\depth
 ```
 
@@ -40,7 +40,7 @@ RecordPatch:
 MergeProbe:
     return: int
     run:
-        @: result derive(@RecordModel; @RecordPatch)
+        @: result derive(@RecordModel, @RecordPatch)
         return: result\width * 100 + result\height * 10 + result\depth
 ```
 

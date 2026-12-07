@@ -10,4 +10,4 @@ RetryMessage:
     ---
     run:
         throws: copy(@FxThrows\call) copy(@partial\throws) FxArity FxPredicate FxRecordArity ReceiverIndex
-        return: retry(request; @Http503\retryOn; 3; delay := partial(@Wait\pause; (delay)))
+        return: retry(request, @Http503\retryOn, 3, delay := partial(@Wait\pause, (delay)))

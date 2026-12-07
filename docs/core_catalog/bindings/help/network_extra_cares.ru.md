@@ -4,14 +4,16 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_83856ee6421bfdc5"></a>
 ## `ares_cancel`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Параметр исходного C-объявления. |
+| `channel` | `@c.ares_channel_t` | — |
 
 ```c
 CARES_EXTERN void ares_cancel ( ares_channel_t * channel )
@@ -21,10 +23,10 @@ ares_cancel() отменяет все текущие запросы/решени
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ares_cancel`](../net.lm2#L5771):**
 
 ```lm2
-net\dns\cares\ares_cancel(channel := input_channel)
+net\dns\cares\ares_cancel(input_channel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -37,16 +39,16 @@ net\dns\cares\ares_cancel(channel := input_channel)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `const char *` | Параметр исходного C-объявления. |
-| `dnsclass` | `int` | Параметр исходного C-объявления. |
-| `type` | `int` | Параметр исходного C-объявления. |
-| `id` | `unsigned short` | Параметр исходного C-объявления. |
-| `rd` | `int` | Параметр исходного C-объявления. |
-| `buf` | `unsigned char * *` | Параметр исходного C-объявления. |
-| `buflen` | `int *` | Параметр исходного C-объявления. |
-| `max_udp_size` | `int` | Параметр исходного C-объявления. |
+| `name` | `c.lmx_network_extra_cares_readonly_char_0fe7ee42a3` | — |
+| `dnsclass` | `int` | — |
+| `type` | `int` | — |
+| `id` | `c.lmx_network_extra_cares_unsigned_short_e93dc31bc6` | — |
+| `rd` | `int` | — |
+| `buf` | `c.lmx_network_extra_cares_unsigned_char_bb33d2b1df` | — |
+| `buflen` | `@int` | — |
+| `max_udp_size` | `int` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_record_create ) int ares_create_query ( const char * name , int dnsclass , int type , unsigned short id , int rd , unsigned char * * buf , int * buflen , int max_udp_size )
@@ -54,7 +56,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_record_create ) int ares_create_que
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_dns_record_create ) int`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `ares_create_query`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [ares.h:965](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L965)
 
@@ -66,9 +68,9 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_record_create ) int ares_create_que
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Параметр исходного C-объявления. |
+| `channel` | `@c.ares_channel_t` | — |
 
 ```c
 CARES_EXTERN void ares_destroy ( ares_channel_t * channel )
@@ -76,10 +78,10 @@ CARES_EXTERN void ares_destroy ( ares_channel_t * channel )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ares_destroy`](../net.lm2#L5776):**
 
 ```lm2
-net\dns\cares\ares_destroy(channel := input_channel)
+net\dns\cares\ares_destroy(input_channel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -94,9 +96,9 @@ net\dns\cares\ares_destroy(channel := input_channel)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `options` | `struct ares_options *` | Параметр исходного C-объявления. |
+| `options` | `c.lmx_network_extra_cares_struct_ares_options_fcf31e049a` | — |
 
 ```c
 CARES_EXTERN void ares_destroy_options ( struct ares_options * options )
@@ -104,10 +106,10 @@ CARES_EXTERN void ares_destroy_options ( struct ares_options * options )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ares_destroy_options`](../net.lm2#L4507):**
 
 ```lm2
-net\dns\cares\ares_destroy_options(options := input_options)
+net\dns\cares\ares_destroy_options(input_options)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -122,9 +124,9 @@ net\dns\cares\ares_destroy_options(options := input_options)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `addr` | `const struct ares_addr *` | [in] правильно заполненная structure адреса |
+| `addr` | `c.lmx_network_extra_cares_readonly_struct_ares_addr_82e754e7f0` | [in] правильно заполненная structure адреса |
 
 ```c
 CARES_EXTERN char * ares_dns_addr_to_ptr ( const struct ares_addr * addr )
@@ -134,10 +136,10 @@ CARES_EXTERN char * ares_dns_addr_to_ptr ( const struct ares_addr * addr )
 
 **Результат:** string, представляющая PTR, используйте ares_free_string(), чтобы освободить
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_addr_to_ptr`](../net.lm2#L4489):**
 
 ```lm2
-net\dns\cares\ares_dns_addr_to_ptr(addr := input_addr)
+net\dns\cares\ares_dns_addr_to_ptr(input_addr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -150,10 +152,10 @@ net\dns\cares\ares_dns_addr_to_ptr(addr := input_addr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `qclass` | `ares_dns_class_t *` | [out] pointer, передаваемый по ссылке на class записи |
-| `str` | `const char *` | [in] string для преобразования |
+| `qclass` | `@c.ares_dns_class_t` | [out] pointer, передаваемый по ссылке на class записи |
+| `str` | `c.lmx_network_extra_cares_readonly_char_0fe7ee42a3` | [in] string для преобразования |
 
 ```c
 CARES_EXTERN ares_bool_t ares_dns_class_fromstr ( ares_dns_class_t * qclass , const char * str )
@@ -163,10 +165,10 @@ CARES_EXTERN ares_bool_t ares_dns_class_fromstr ( ares_dns_class_t * qclass , co
 
 **Результат:** ARES_TRUE об успехе
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_class_fromstr`](../net.lm2#L5321):**
 
 ```lm2
-net\dns\cares\ares_dns_class_fromstr(qclass := input_qclass; str := input_str)
+net\dns\cares\ares_dns_class_fromstr(input_qclass input_str)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -179,9 +181,9 @@ net\dns\cares\ares_dns_class_fromstr(qclass := input_qclass; str := input_str)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `qclass` | `ares_dns_class_t` | [in] DNS class |
+| `qclass` | `c.ares_dns_class_t` | [in] DNS class |
 
 ```c
 CARES_EXTERN const char * ares_dns_class_tostr ( ares_dns_class_t qclass )
@@ -191,10 +193,10 @@ CARES_EXTERN const char * ares_dns_class_tostr ( ares_dns_class_t qclass )
 
 **Результат:** string
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_class_tostr`](../net.lm2#L4255):**
 
 ```lm2
-net\dns\cares\ares_dns_class_tostr(qclass := input_qclass)
+net\dns\cares\ares_dns_class_tostr(input_qclass)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -207,9 +209,9 @@ net\dns\cares\ares_dns_class_tostr(qclass := input_qclass)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opcode` | `ares_dns_opcode_t` | [in] DNS OpCode |
+| `opcode` | `c.ares_dns_opcode_t` | [in] DNS OpCode |
 
 ```c
 CARES_EXTERN const char * ares_dns_opcode_tostr ( ares_dns_opcode_t opcode )
@@ -219,10 +221,10 @@ CARES_EXTERN const char * ares_dns_opcode_tostr ( ares_dns_opcode_t opcode )
 
 **Результат:** string
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_opcode_tostr`](../net.lm2#L4267):**
 
 ```lm2
-net\dns\cares\ares_dns_opcode_tostr(opcode := input_opcode)
+net\dns\cares\ares_dns_opcode_tostr(input_opcode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -235,10 +237,10 @@ net\dns\cares\ares_dns_opcode_tostr(opcode := input_opcode)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `key` | `ares_dns_rr_key_t` | [in] Ключ, связанный с опциями/parameter |
-| `opt` | `unsigned short` | [in] Опция Ключ/parameter |
+| `key` | `c.ares_dns_rr_key_t` | [in] Ключ, связанный с опциями/parameter |
+| `opt` | `c.lmx_network_extra_cares_unsigned_short_e93dc31bc6` | [in] Опция Ключ/parameter |
 
 ```c
 CARES_EXTERN ares_dns_opt_datatype_t ares_dns_opt_get_datatype ( ares_dns_rr_key_t key , unsigned short opt )
@@ -248,10 +250,10 @@ CARES_EXTERN ares_dns_opt_datatype_t ares_dns_opt_get_datatype ( ares_dns_rr_key
 
 **Результат:** datatype
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_opt_get_datatype`](../net.lm2#L4564):**
 
 ```lm2
-net\dns\cares\ares_dns_opt_get_datatype(key := input_key; opt := input_opt)
+net\dns\cares\ares_dns_opt_get_datatype(input_key input_opt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -264,10 +266,10 @@ net\dns\cares\ares_dns_opt_get_datatype(key := input_key; opt := input_opt)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `key` | `ares_dns_rr_key_t` | [in] Ключ, связанный с опциями/parameter |
-| `opt` | `unsigned short` | [in] Опция Ключ/parameter |
+| `key` | `c.ares_dns_rr_key_t` | [in] Ключ, связанный с опциями/parameter |
+| `opt` | `c.lmx_network_extra_cares_unsigned_short_e93dc31bc6` | [in] Опция Ключ/parameter |
 
 ```c
 CARES_EXTERN const char * ares_dns_opt_get_name ( ares_dns_rr_key_t key , unsigned short opt )
@@ -277,10 +279,10 @@ CARES_EXTERN const char * ares_dns_opt_get_name ( ares_dns_rr_key_t key , unsign
 
 **Результат:** имя или NULL, если неизвестно.
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_opt_get_name`](../net.lm2#L4578):**
 
 ```lm2
-net\dns\cares\ares_dns_opt_get_name(key := input_key; opt := input_opt)
+net\dns\cares\ares_dns_opt_get_name(input_key input_opt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -293,12 +295,12 @@ net\dns\cares\ares_dns_opt_get_name(key := input_key; opt := input_opt)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `const unsigned char *` | [in] pointer на byte, подлежащие анализу |
+| `buf` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | [in] pointer на byte, подлежащие анализу |
 | `buf_len` | `size_t` | [in] Длина предоставленного буфера |
-| `flags` | `unsigned int` | [in] flag, определяющие способ анализа сообщения. |
-| `dnsrec` | `ares_dns_record_t * *` | [out] pointer, передаваемый по ссылке для нового object record DNS, который должен быть вызван вызывающим object с помощью ares_dns_record_destroy(). |
+| `flags` | `unsigned` | [in] flag, определяющие способ анализа сообщения. |
+| `dnsrec` | `@@c.ares_dns_record_t` | [out] pointer, передаваемый по ссылке для нового object record DNS, который должен быть вызван вызывающим object с помощью ares_dns_record_destroy(). |
 
 ```c
 CARES_EXTERN ares_status_t ares_dns_parse ( const unsigned char * buf , size_t buf_len , unsigned int flags , ares_dns_record_t * * dnsrec )
@@ -308,10 +310,10 @@ CARES_EXTERN ares_status_t ares_dns_parse ( const unsigned char * buf , size_t b
 
 **Результат:** ARES_SUCCESS об успехе
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_parse`](../net.lm2#L4928):**
 
 ```lm2
-net\dns\cares\ares_dns_parse(buf := input_buf; buf_len := input_buf_len; flags := input_flags; dnsrec := input_dnsrec)
+net\dns\cares\ares_dns_parse(input_buf input_buf_len input_flags input_dnsrec)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -324,11 +326,11 @@ net\dns\cares\ares_dns_parse(buf := input_buf; buf_len := input_buf_len; flags :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ipaddr` | `const char *` | [in] ASCII строковая форма IP-адреса |
-| `addr` | `struct ares_addr *` | [in,out] Необходимо установить member "family" на один из входов AF_UNSPEC, AF_INET, AF_INET6 on. |
-| `out_len` | `size_t *` | [out] Длина адреса в двоичной форме |
+| `ipaddr` | `c.lmx_network_extra_cares_readonly_char_0fe7ee42a3` | [in] ASCII строковая форма IP-адреса |
+| `addr` | `c.lmx_network_extra_cares_struct_ares_addr_b0434f025b` | [in,out] Необходимо установить member "family" на один из входов AF_UNSPEC, AF_INET, AF_INET6 on. |
+| `out_len` | `@size_t` | [out] Длина адреса в двоичной форме |
 
 ```c
 CARES_EXTERN const void * ares_dns_pton ( const char * ipaddr , struct ares_addr * addr , size_t * out_len )
@@ -338,10 +340,10 @@ CARES_EXTERN const void * ares_dns_pton ( const char * ipaddr , struct ares_addr
 
 **Результат:** pointer на начало двоичного адреса или NULL в случае ошибки.
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_pton`](../net.lm2#L4873):**
 
 ```lm2
-net\dns\cares\ares_dns_pton(ipaddr := input_ipaddr; addr := input_addr; out_len := input_out_len)
+net\dns\cares\ares_dns_pton(input_ipaddr input_addr input_out_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -354,9 +356,9 @@ net\dns\cares\ares_dns_pton(ipaddr := input_ipaddr; addr := input_addr; out_len 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rcode` | `ares_dns_rcode_t` | [in] Код ответа для конвертации |
+| `rcode` | `c.ares_dns_rcode_t` | [in] Код ответа для конвертации |
 
 ```c
 CARES_EXTERN const char * ares_dns_rcode_tostr ( ares_dns_rcode_t rcode )
@@ -366,10 +368,10 @@ CARES_EXTERN const char * ares_dns_rcode_tostr ( ares_dns_rcode_t rcode )
 
 **Результат:** ARES_TRUE об успехе
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_rcode_tostr`](../net.lm2#L4279):**
 
 ```lm2
-net\dns\cares\ares_dns_rcode_tostr(rcode := input_rcode)
+net\dns\cares\ares_dns_rcode_tostr(input_rcode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -382,10 +384,10 @@ net\dns\cares\ares_dns_rcode_tostr(rcode := input_rcode)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `qtype` | `ares_dns_rec_type_t *` | [out] pointer, передаваемый по ссылке на type записи записи |
-| `str` | `const char *` | [in] string для преобразования |
+| `qtype` | `@c.ares_dns_rec_type_t` | [out] pointer, передаваемый по ссылке на type записи записи |
+| `str` | `c.lmx_network_extra_cares_readonly_char_0fe7ee42a3` | [in] string для преобразования |
 
 ```c
 CARES_EXTERN ares_bool_t ares_dns_rec_type_fromstr ( ares_dns_rec_type_t * qtype , const char * str )
@@ -395,10 +397,10 @@ CARES_EXTERN ares_bool_t ares_dns_rec_type_fromstr ( ares_dns_rec_type_t * qtype
 
 **Результат:** ARES_TRUE об успехе
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_rec_type_fromstr`](../net.lm2#L5335):**
 
 ```lm2
-net\dns\cares\ares_dns_rec_type_fromstr(qtype := input_qtype; str := input_str)
+net\dns\cares\ares_dns_rec_type_fromstr(input_qtype input_str)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -411,9 +413,9 @@ net\dns\cares\ares_dns_rec_type_fromstr(qtype := input_qtype; str := input_str)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `ares_dns_rec_type_t` | [in] DNS type record |
+| `type` | `c.ares_dns_rec_type_t` | [in] DNS type record |
 
 ```c
 CARES_EXTERN const char * ares_dns_rec_type_tostr ( ares_dns_rec_type_t type )
@@ -423,10 +425,10 @@ CARES_EXTERN const char * ares_dns_rec_type_tostr ( ares_dns_rec_type_t type )
 
 **Результат:** string
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_rec_type_tostr`](../net.lm2#L4291):**
 
 ```lm2
-net\dns\cares\ares_dns_rec_type_tostr(type := input_type)
+net\dns\cares\ares_dns_rec_type_tostr(input_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -439,13 +441,13 @@ net\dns\cares\ares_dns_rec_type_tostr(type := input_type)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dnsrec` | `ares_dns_record_t * *` | [out] pointer, передаваемый по ссылке для вновь выделенного object record.  Вызывающий object должен вызвать ares_dns_record_destroy(). |
-| `id` | `unsigned short` | [in] DNS Запрос ID.  При структурировании нового запроса для отправки с помощью ares_send() это значение должно быть равно нулю. |
-| `flags` | `unsigned short` | [in] DNS flag из \ares_dns_flags_t |
-| `opcode` | `ares_dns_opcode_t` | [in] DNS OpCode (обычно ARES_OPCODE_QUERY) |
-| `rcode` | `ares_dns_rcode_t` | [in] DNS RCode |
+| `dnsrec` | `@@c.ares_dns_record_t` | [out] pointer, передаваемый по ссылке для вновь выделенного object record.  Вызывающий object должен вызвать ares_dns_record_destroy(). |
+| `id` | `c.lmx_network_extra_cares_unsigned_short_e93dc31bc6` | [in] DNS Запрос ID.  При структурировании нового запроса для отправки с помощью ares_send() это значение должно быть равно нулю. |
+| `flags` | `c.lmx_network_extra_cares_unsigned_short_e93dc31bc6` | [in] DNS flag из \ares_dns_flags_t |
+| `opcode` | `c.ares_dns_opcode_t` | [in] DNS OpCode (обычно ARES_OPCODE_QUERY) |
+| `rcode` | `c.ares_dns_rcode_t` | [in] DNS RCode |
 
 ```c
 CARES_EXTERN ares_status_t ares_dns_record_create ( ares_dns_record_t * * dnsrec , unsigned short id , unsigned short flags , ares_dns_opcode_t opcode , ares_dns_rcode_t rcode )
@@ -455,10 +457,10 @@ CARES_EXTERN ares_status_t ares_dns_record_create ( ares_dns_record_t * * dnsrec
 
 **Результат:** ARES_SUCCESS об успехе
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_record_create`](../net.lm2#L5665):**
 
 ```lm2
-net\dns\cares\ares_dns_record_create(dnsrec := input_dnsrec; id := input_id; flags := input_flags; opcode := input_opcode; rcode := input_rcode)
+net\dns\cares\ares_dns_record_create(input_dnsrec input_id input_flags input_opcode input_rcode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -471,9 +473,9 @@ net\dns\cares\ares_dns_record_create(dnsrec := input_dnsrec; id := input_id; fla
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dnsrec` | `ares_dns_record_t *` | [in] Инициализированный object record |
+| `dnsrec` | `@c.ares_dns_record_t` | [in] Инициализированный object record |
 
 ```c
 CARES_EXTERN void ares_dns_record_destroy ( ares_dns_record_t * dnsrec )
@@ -483,10 +485,10 @@ CARES_EXTERN void ares_dns_record_destroy ( ares_dns_record_t * dnsrec )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_record_destroy`](../net.lm2#L5791):**
 
 ```lm2
-net\dns\cares\ares_dns_record_destroy(dnsrec := input_dnsrec)
+net\dns\cares\ares_dns_record_destroy(input_dnsrec)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -499,9 +501,9 @@ net\dns\cares\ares_dns_record_destroy(dnsrec := input_dnsrec)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dnsrec` | `const ares_dns_record_t *` | [in] pointer на инициализированный и заполненный object record DNS. |
+| `dnsrec` | `c.lmx_network_extra_cares_readonly_ares_dns_record_t_b7e90a761c` | [in] pointer на инициализированный и заполненный object record DNS. |
 
 ```c
 CARES_EXTERN ares_dns_record_t * ares_dns_record_duplicate ( const ares_dns_record_t * dnsrec )
@@ -511,10 +513,10 @@ CARES_EXTERN ares_dns_record_t * ares_dns_record_duplicate ( const ares_dns_reco
 
 **Результат:** дублированный object record DNS или NULL из-за нехватки memory.
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_record_duplicate`](../net.lm2#L4421):**
 
 ```lm2
-net\dns\cares\ares_dns_record_duplicate(dnsrec := input_dnsrec)
+net\dns\cares\ares_dns_record_duplicate(input_dnsrec)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -527,9 +529,9 @@ net\dns\cares\ares_dns_record_duplicate(dnsrec := input_dnsrec)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dnsrec` | `const ares_dns_record_t *` | [in] Инициализированный object record |
+| `dnsrec` | `c.lmx_network_extra_cares_readonly_ares_dns_record_t_b7e90a761c` | [in] Инициализированный object record |
 
 ```c
 CARES_EXTERN unsigned short ares_dns_record_get_flags ( const ares_dns_record_t * dnsrec )
@@ -539,10 +541,10 @@ CARES_EXTERN unsigned short ares_dns_record_get_flags ( const ares_dns_record_t 
 
 **Результат:** Один или несколько \ares_dns_flags_t
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_record_get_flags`](../net.lm2#L4403):**
 
 ```lm2
-net\dns\cares\ares_dns_record_get_flags(dnsrec := input_dnsrec)
+net\dns\cares\ares_dns_record_get_flags(input_dnsrec)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -555,9 +557,9 @@ net\dns\cares\ares_dns_record_get_flags(dnsrec := input_dnsrec)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dnsrec` | `const ares_dns_record_t *` | [in] Инициализированный object record |
+| `dnsrec` | `c.lmx_network_extra_cares_readonly_ares_dns_record_t_b7e90a761c` | [in] Инициализированный object record |
 
 ```c
 CARES_EXTERN unsigned short ares_dns_record_get_id ( const ares_dns_record_t * dnsrec )
@@ -567,10 +569,10 @@ CARES_EXTERN unsigned short ares_dns_record_get_id ( const ares_dns_record_t * d
 
 **Результат:** DNS идентификатор запроса
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_record_get_id`](../net.lm2#L4410):**
 
 ```lm2
-net\dns\cares\ares_dns_record_get_id(dnsrec := input_dnsrec)
+net\dns\cares\ares_dns_record_get_id(input_dnsrec)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -583,9 +585,9 @@ net\dns\cares\ares_dns_record_get_id(dnsrec := input_dnsrec)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dnsrec` | `const ares_dns_record_t *` | [in] Инициализированный object record |
+| `dnsrec` | `c.lmx_network_extra_cares_readonly_ares_dns_record_t_b7e90a761c` | [in] Инициализированный object record |
 
 ```c
 CARES_EXTERN ares_dns_opcode_t ares_dns_record_get_opcode ( const ares_dns_record_t * dnsrec )
@@ -595,10 +597,10 @@ CARES_EXTERN ares_dns_opcode_t ares_dns_record_get_opcode ( const ares_dns_recor
 
 **Результат:** код операции
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_record_get_opcode`](../net.lm2#L4381):**
 
 ```lm2
-net\dns\cares\ares_dns_record_get_opcode(dnsrec := input_dnsrec)
+net\dns\cares\ares_dns_record_get_opcode(input_dnsrec)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -611,9 +613,9 @@ net\dns\cares\ares_dns_record_get_opcode(dnsrec := input_dnsrec)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dnsrec` | `const ares_dns_record_t *` | [in] Инициализированный object record |
+| `dnsrec` | `c.lmx_network_extra_cares_readonly_ares_dns_record_t_b7e90a761c` | [in] Инициализированный object record |
 
 ```c
 CARES_EXTERN ares_dns_rcode_t ares_dns_record_get_rcode ( const ares_dns_record_t * dnsrec )
@@ -623,10 +625,10 @@ CARES_EXTERN ares_dns_rcode_t ares_dns_record_get_rcode ( const ares_dns_record_
 
 **Результат:** rcode
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_record_get_rcode`](../net.lm2#L4392):**
 
 ```lm2
-net\dns\cares\ares_dns_record_get_rcode(dnsrec := input_dnsrec)
+net\dns\cares\ares_dns_record_get_rcode(input_dnsrec)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -639,12 +641,12 @@ net\dns\cares\ares_dns_record_get_rcode(dnsrec := input_dnsrec)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dnsrec` | `ares_dns_record_t *` | [in] Инициализированный object record |
-| `name` | `const char *` | [in] Имя/имя хоста запроса |
-| `qtype` | `ares_dns_rec_type_t` | [in] type запроса |
-| `qclass` | `ares_dns_class_t` | [in] class запроса (обычно ARES_CLASS_IN) |
+| `dnsrec` | `@c.ares_dns_record_t` | [in] Инициализированный object record |
+| `name` | `c.lmx_network_extra_cares_readonly_char_0fe7ee42a3` | [in] Имя/имя хоста запроса |
+| `qtype` | `c.ares_dns_rec_type_t` | [in] type запроса |
+| `qclass` | `c.ares_dns_class_t` | [in] class запроса (обычно ARES_CLASS_IN) |
 
 ```c
 CARES_EXTERN ares_status_t ares_dns_record_query_add ( ares_dns_record_t * dnsrec , const char * name , ares_dns_rec_type_t qtype , ares_dns_class_t qclass )
@@ -654,10 +656,10 @@ CARES_EXTERN ares_status_t ares_dns_record_query_add ( ares_dns_record_t * dnsre
 
 **Результат:** ARES_SUCCESS об успехе
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_record_query_add`](../net.lm2#L5385):**
 
 ```lm2
-net\dns\cares\ares_dns_record_query_add(dnsrec := input_dnsrec; name := input_name; qtype := input_qtype; qclass := input_qclass)
+net\dns\cares\ares_dns_record_query_add(input_dnsrec input_name input_qtype input_qclass)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -670,9 +672,9 @@ net\dns\cares\ares_dns_record_query_add(dnsrec := input_dnsrec; name := input_na
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dnsrec` | `const ares_dns_record_t *` | [in] Инициализированный object record |
+| `dnsrec` | `c.lmx_network_extra_cares_readonly_ares_dns_record_t_b7e90a761c` | [in] Инициализированный object record |
 
 ```c
 CARES_EXTERN size_t ares_dns_record_query_cnt ( const ares_dns_record_t * dnsrec )
@@ -682,10 +684,10 @@ CARES_EXTERN size_t ares_dns_record_query_cnt ( const ares_dns_record_t * dnsrec
 
 **Результат:** количество запросов
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_record_query_cnt`](../net.lm2#L4432):**
 
 ```lm2
-net\dns\cares\ares_dns_record_query_cnt(dnsrec := input_dnsrec)
+net\dns\cares\ares_dns_record_query_cnt(input_dnsrec)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -698,13 +700,13 @@ net\dns\cares\ares_dns_record_query_cnt(dnsrec := input_dnsrec)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dnsrec` | `const ares_dns_record_t *` | [in] Инициализированный object record |
+| `dnsrec` | `c.lmx_network_extra_cares_readonly_ares_dns_record_t_b7e90a761c` | [in] Инициализированный object record |
 | `idx` | `size_t` | [in] index запроса |
-| `name` | `const char * *` | [out] Опционально.  Возвращает имя, при необходимости может передаваться NULL. Этот pointer станет недействительным при любом вызове ares_dns_record_query_set_name(). |
-| `qtype` | `ares_dns_rec_type_t *` | [out] Опционально.  Возвращает type record, может передаваться NULL. |
-| `qclass` | `ares_dns_class_t *` | [out] Опционально.  Возвращает class, может передавать NULL. |
+| `name` | `c.lmx_network_extra_cares_readonly_char_f1b58f7c06` | [out] Опционально.  Возвращает имя, при необходимости может передаваться NULL. Этот pointer станет недействительным при любом вызове ares_dns_record_query_set_name(). |
+| `qtype` | `@c.ares_dns_rec_type_t` | [out] Опционально.  Возвращает type record, может передаваться NULL. |
+| `qclass` | `@c.ares_dns_class_t` | [out] Опционально.  Возвращает class, может передавать NULL. |
 
 ```c
 CARES_EXTERN ares_status_t ares_dns_record_query_get ( const ares_dns_record_t * dnsrec , size_t idx , const char * * name , ares_dns_rec_type_t * qtype , ares_dns_class_t * qclass )
@@ -714,10 +716,10 @@ CARES_EXTERN ares_status_t ares_dns_record_query_get ( const ares_dns_record_t *
 
 **Результат:** ARES_SUCCESS об успехе
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_record_query_get`](../net.lm2#L4644):**
 
 ```lm2
-net\dns\cares\ares_dns_record_query_get(dnsrec := input_dnsrec; idx := input_idx; name := input_name; qtype := input_qtype; qclass := input_qclass)
+net\dns\cares\ares_dns_record_query_get(input_dnsrec input_idx input_name input_qtype input_qclass)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -730,11 +732,11 @@ net\dns\cares\ares_dns_record_query_get(dnsrec := input_dnsrec; idx := input_idx
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dnsrec` | `ares_dns_record_t *` | [in] Инициализированный object record |
+| `dnsrec` | `@c.ares_dns_record_t` | [in] Инициализированный object record |
 | `idx` | `size_t` | [in] index вопроса (обычно 0) |
-| `name` | `const char *` | [in] Имя для замены. |
+| `name` | `c.lmx_network_extra_cares_readonly_char_0fe7ee42a3` | [in] Имя для замены. |
 
 ```c
 CARES_EXTERN ares_status_t ares_dns_record_query_set_name ( ares_dns_record_t * dnsrec , size_t idx , const char * name )
@@ -746,10 +748,10 @@ CARES_EXTERN ares_status_t ares_dns_record_query_set_name ( ares_dns_record_t * 
 
 **Результат:** ARES_SUCCESS об успехе
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_record_query_set_name`](../net.lm2#L5432):**
 
 ```lm2
-net\dns\cares\ares_dns_record_query_set_name(dnsrec := input_dnsrec; idx := input_idx; name := input_name)
+net\dns\cares\ares_dns_record_query_set_name(input_dnsrec input_idx input_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -762,11 +764,11 @@ net\dns\cares\ares_dns_record_query_set_name(dnsrec := input_dnsrec; idx := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dnsrec` | `ares_dns_record_t *` | [in] Инициализированный object record |
+| `dnsrec` | `@c.ares_dns_record_t` | [in] Инициализированный object record |
 | `idx` | `size_t` | [in] index вопроса (обычно 0) |
-| `qtype` | `ares_dns_rec_type_t` | [in] type record для использования в качестве замены. |
+| `qtype` | `c.ares_dns_rec_type_t` | [in] type record для использования в качестве замены. |
 
 ```c
 CARES_EXTERN ares_status_t ares_dns_record_query_set_type ( ares_dns_record_t * dnsrec , size_t idx , ares_dns_rec_type_t qtype )
@@ -776,10 +778,10 @@ CARES_EXTERN ares_status_t ares_dns_record_query_set_type ( ares_dns_record_t * 
 
 **Результат:** ARES_SUCCESS об успехе
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_record_query_set_type`](../net.lm2#L5416):**
 
 ```lm2
-net\dns\cares\ares_dns_record_query_set_type(dnsrec := input_dnsrec; idx := input_idx; qtype := input_qtype)
+net\dns\cares\ares_dns_record_query_set_type(input_dnsrec input_idx input_qtype)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -792,15 +794,15 @@ net\dns\cares\ares_dns_record_query_set_type(dnsrec := input_dnsrec; idx := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rr_out` | `ares_dns_rr_t * *` | [out] pointer на созданную record ресурса.  Этот pointer принадлежит самой record DNS, он доступен только для облегчения добавления field, специфичных для RR. |
-| `dnsrec` | `ares_dns_record_t *` | [in] Инициализированный object record |
-| `sect` | `ares_dns_section_t` | [in] Раздел для добавления record ресурса. |
-| `name` | `const char *` | [in] Имя record ресурса/имя хоста |
-| `type` | `ares_dns_rec_type_t` | [in] type record |
-| `rclass` | `ares_dns_class_t` | [in] class |
-| `ttl` | `unsigned int` | [in] TTL |
+| `rr_out` | `@@c.ares_dns_rr_t` | [out] pointer на созданную record ресурса.  Этот pointer принадлежит самой record DNS, он доступен только для облегчения добавления field, специфичных для RR. |
+| `dnsrec` | `@c.ares_dns_record_t` | [in] Инициализированный object record |
+| `sect` | `c.ares_dns_section_t` | [in] Раздел для добавления record ресурса. |
+| `name` | `c.lmx_network_extra_cares_readonly_char_0fe7ee42a3` | [in] Имя record ресурса/имя хоста |
+| `type` | `c.ares_dns_rec_type_t` | [in] type record |
+| `rclass` | `c.ares_dns_class_t` | [in] class |
+| `ttl` | `unsigned` | [in] TTL |
 
 ```c
 CARES_EXTERN ares_status_t ares_dns_record_rr_add ( ares_dns_rr_t * * rr_out , ares_dns_record_t * dnsrec , ares_dns_section_t sect , const char * name , ares_dns_rec_type_t type , ares_dns_class_t rclass , unsigned int ttl )
@@ -810,10 +812,10 @@ CARES_EXTERN ares_status_t ares_dns_record_rr_add ( ares_dns_rr_t * * rr_out , a
 
 **Результат:** ARES_SUCCESS об успехе
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_record_rr_add`](../net.lm2#L5690):**
 
 ```lm2
-net\dns\cares\ares_dns_record_rr_add(rr_out := input_rr_out; dnsrec := input_dnsrec; sect := input_sect; name := input_name; type := input_type; rclass := input_rclass; ttl := input_ttl)
+net\dns\cares\ares_dns_record_rr_add(input_rr_out input_dnsrec input_sect input_name input_type input_rclass input_ttl)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -826,10 +828,10 @@ net\dns\cares\ares_dns_record_rr_add(rr_out := input_rr_out; dnsrec := input_dns
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dnsrec` | `const ares_dns_record_t *` | [in] Инициализированный object record |
-| `sect` | `ares_dns_section_t` | [in] Раздел.  ARES_SECTION_ANSWER используется чаще всего. |
+| `dnsrec` | `c.lmx_network_extra_cares_readonly_ares_dns_record_t_b7e90a761c` | [in] Инициализированный object record |
+| `sect` | `c.ares_dns_section_t` | [in] Раздел.  ARES_SECTION_ANSWER используется чаще всего. |
 
 ```c
 CARES_EXTERN size_t ares_dns_record_rr_cnt ( const ares_dns_record_t * dnsrec , ares_dns_section_t sect )
@@ -839,10 +841,10 @@ CARES_EXTERN size_t ares_dns_record_rr_cnt ( const ares_dns_record_t * dnsrec , 
 
 **Результат:** количество record ресурсов.
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_record_rr_cnt`](../net.lm2#L4658):**
 
 ```lm2
-net\dns\cares\ares_dns_record_rr_cnt(dnsrec := input_dnsrec; sect := input_sect)
+net\dns\cares\ares_dns_record_rr_cnt(input_dnsrec input_sect)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -855,10 +857,10 @@ net\dns\cares\ares_dns_record_rr_cnt(dnsrec := input_dnsrec; sect := input_sect)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dnsrec` | `ares_dns_record_t *` | [in] Инициализированный object record |
-| `sect` | `ares_dns_section_t` | [in] Раздел для record ресурса |
+| `dnsrec` | `@c.ares_dns_record_t` | [in] Инициализированный object record |
+| `sect` | `c.ares_dns_section_t` | [in] Раздел для record ресурса |
 | `idx` | `size_t` | [in] index record ресурса в разделе |
 
 ```c
@@ -869,10 +871,10 @@ CARES_EXTERN ares_status_t ares_dns_record_rr_del ( ares_dns_record_t * dnsrec ,
 
 **Результат:** ARES_SUCCESS в случае успеха, в противном случае — error code.
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_record_rr_del`](../net.lm2#L5351):**
 
 ```lm2
-net\dns\cares\ares_dns_record_rr_del(dnsrec := input_dnsrec; sect := input_sect; idx := input_idx)
+net\dns\cares\ares_dns_record_rr_del(input_dnsrec input_sect input_idx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -885,10 +887,10 @@ net\dns\cares\ares_dns_record_rr_del(dnsrec := input_dnsrec; sect := input_sect;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dnsrec` | `ares_dns_record_t *` | [in] Инициализированный object record |
-| `sect` | `ares_dns_section_t` | [in] Раздел для record ресурса |
+| `dnsrec` | `@c.ares_dns_record_t` | [in] Инициализированный object record |
+| `sect` | `c.ares_dns_section_t` | [in] Раздел для record ресурса |
 | `idx` | `size_t` | [in] index record ресурса в разделе |
 
 ```c
@@ -899,10 +901,10 @@ CARES_EXTERN ares_dns_rr_t * ares_dns_record_rr_get ( ares_dns_record_t * dnsrec
 
 **Результат:** NULL при неправильном использовании, в противном случае — записываемый pointer на record ресурса.
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_record_rr_get`](../net.lm2#L5366):**
 
 ```lm2
-net\dns\cares\ares_dns_record_rr_get(dnsrec := input_dnsrec; sect := input_sect; idx := input_idx)
+net\dns\cares\ares_dns_record_rr_get(input_dnsrec input_sect input_idx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -915,10 +917,10 @@ net\dns\cares\ares_dns_record_rr_get(dnsrec := input_dnsrec; sect := input_sect;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dnsrec` | `const ares_dns_record_t *` | [in] Инициализированный object record |
-| `sect` | `ares_dns_section_t` | [in] Раздел для record ресурса |
+| `dnsrec` | `c.lmx_network_extra_cares_readonly_ares_dns_record_t_b7e90a761c` | [in] Инициализированный object record |
+| `sect` | `c.ares_dns_section_t` | [in] Раздел для record ресурса |
 | `idx` | `size_t` | [in] index record ресурса в разделе |
 
 ```c
@@ -929,10 +931,10 @@ CARES_EXTERN const ares_dns_rr_t * ares_dns_record_rr_get_const ( const ares_dns
 
 **Результат:** NULL при неправильном использовании, в противном случае константный pointer на record ресурса.
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_record_rr_get_const`](../net.lm2#L4674):**
 
 ```lm2
-net\dns\cares\ares_dns_record_rr_get_const(dnsrec := input_dnsrec; sect := input_sect; idx := input_idx)
+net\dns\cares\ares_dns_record_rr_get_const(input_dnsrec input_sect input_idx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -945,10 +947,10 @@ net\dns\cares\ares_dns_record_rr_get_const(dnsrec := input_dnsrec; sect := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dnsrec` | `ares_dns_record_t *` | [in] Инициализированный object record |
-| `id` | `unsigned short` | [in] DNS Идентификатор запроса |
+| `dnsrec` | `@c.ares_dns_record_t` | [in] Инициализированный object record |
+| `id` | `c.lmx_network_extra_cares_unsigned_short_e93dc31bc6` | [in] DNS Идентификатор запроса |
 
 ```c
 CARES_EXTERN ares_bool_t ares_dns_record_set_id ( ares_dns_record_t * dnsrec , unsigned short id )
@@ -958,10 +960,10 @@ CARES_EXTERN ares_bool_t ares_dns_record_set_id ( ares_dns_record_t * dnsrec , u
 
 **Результат:** ARES_TRUE в случае успеха, ARES_FALSE в случае ошибки использования.
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_record_set_id`](../net.lm2#L5399):**
 
 ```lm2
-net\dns\cares\ares_dns_record_set_id(dnsrec := input_dnsrec; id := input_id)
+net\dns\cares\ares_dns_record_set_id(input_dnsrec input_id)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -974,11 +976,11 @@ net\dns\cares\ares_dns_record_set_id(dnsrec := input_dnsrec; id := input_id)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dns_rr` | `ares_dns_rr_t *` | [in] pointer на record ресурса |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
-| `val` | `const unsigned char *` | [in] pointer на двоичные данные. |
+| `dns_rr` | `@c.ares_dns_rr_t` | [in] pointer на record ресурса |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
+| `val` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | [in] pointer на двоичные данные. |
 | `len` | `size_t` | [in] Длина двоичных данных |
 
 ```c
@@ -989,10 +991,10 @@ CARES_EXTERN ares_status_t ares_dns_rr_add_abin ( ares_dns_rr_t * dns_rr , ares_
 
 **Результат:** ARES_SUCCESS об успехе
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_rr_add_abin`](../net.lm2#L5517):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_add_abin(dns_rr := input_dns_rr; key := input_key; val := input_val; len := input_len)
+net\dns\cares\ares_dns_rr_add_abin(input_dns_rr input_key input_val input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1005,10 +1007,10 @@ net\dns\cares\ares_dns_rr_add_abin(dns_rr := input_dns_rr; key := input_key; val
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dns_rr` | `ares_dns_rr_t *` | [in] pointer на record ресурса |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
+| `dns_rr` | `@c.ares_dns_rr_t` | [in] pointer на record ресурса |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
 | `idx` | `size_t` | [in] index для удаления |
 
 ```c
@@ -1019,10 +1021,10 @@ CARES_EXTERN ares_status_t ares_dns_rr_del_abin ( ares_dns_rr_t * dns_rr , ares_
 
 **Результат:** ARES_SUCCESS об успехе
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_rr_del_abin`](../net.lm2#L5599):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_del_abin(dns_rr := input_dns_rr; key := input_key; idx := input_idx)
+net\dns\cares\ares_dns_rr_del_abin(input_dns_rr input_key input_idx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1035,11 +1037,11 @@ net\dns\cares\ares_dns_rr_del_abin(dns_rr := input_dns_rr; key := input_key; idx
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dns_rr` | `ares_dns_rr_t *` | [in] pointer на record ресурса |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
-| `opt` | `unsigned short` | [in] Идентификатор ключа record опции. |
+| `dns_rr` | `@c.ares_dns_rr_t` | [in] pointer на record ресурса |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
+| `opt` | `c.lmx_network_extra_cares_unsigned_short_e93dc31bc6` | [in] Идентификатор ключа record опции. |
 
 ```c
 CARES_EXTERN ares_status_t ares_dns_rr_del_opt_byid ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , unsigned short opt )
@@ -1049,10 +1051,10 @@ CARES_EXTERN ares_status_t ares_dns_rr_del_opt_byid ( ares_dns_rr_t * dns_rr , a
 
 **Результат:** ARES_SUCCESS, если удален, ARES_ENOTFOUND, если не найден.
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_rr_del_opt_byid`](../net.lm2#L5482):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_del_opt_byid(dns_rr := input_dns_rr; key := input_key; opt := input_opt)
+net\dns\cares\ares_dns_rr_del_opt_byid(input_dns_rr input_key input_opt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1065,12 +1067,12 @@ net\dns\cares\ares_dns_rr_del_opt_byid(dns_rr := input_dns_rr; key := input_key;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dns_rr` | `const ares_dns_rr_t *` | [in] pointer на record ресурса |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
+| `dns_rr` | `c.lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f` | [in] pointer на record ресурса |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
 | `idx` | `size_t` | [in] index значения для получения |
-| `len` | `size_t *` | [out] Длина возвращаемых двоичных данных |
+| `len` | `@size_t` | [out] Длина возвращаемых двоичных данных |
 
 ```c
 CARES_EXTERN const unsigned char * ares_dns_rr_get_abin ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , size_t idx , size_t * len )
@@ -1080,10 +1082,10 @@ CARES_EXTERN const unsigned char * ares_dns_rr_get_abin ( const ares_dns_rr_t * 
 
 **Результат:** двоичные данные pointer или NULL в случае ошибки
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_rr_get_abin`](../net.lm2#L4856):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_abin(dns_rr := input_dns_rr; key := input_key; idx := input_idx; len := input_len)
+net\dns\cares\ares_dns_rr_get_abin(input_dns_rr input_key input_idx input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1096,10 +1098,10 @@ net\dns\cares\ares_dns_rr_get_abin(dns_rr := input_dns_rr; key := input_key; idx
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dns_rr` | `const ares_dns_rr_t *` | [in] pointer на record ресурса |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
+| `dns_rr` | `c.lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f` | [in] pointer на record ресурса |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
 
 ```c
 CARES_EXTERN size_t ares_dns_rr_get_abin_cnt ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key )
@@ -1109,10 +1111,10 @@ CARES_EXTERN size_t ares_dns_rr_get_abin_cnt ( const ares_dns_rr_t * dns_rr , ar
 
 **Результат:** количество значений
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_rr_get_abin_cnt`](../net.lm2#L4794):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_abin_cnt(dns_rr := input_dns_rr; key := input_key)
+net\dns\cares\ares_dns_rr_get_abin_cnt(input_dns_rr input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1125,10 +1127,10 @@ net\dns\cares\ares_dns_rr_get_abin_cnt(dns_rr := input_dns_rr; key := input_key)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dns_rr` | `const ares_dns_rr_t *` | [in] pointer на record ресурса |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
+| `dns_rr` | `c.lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f` | [in] pointer на record ресурса |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
 
 ```c
 CARES_EXTERN const struct in_addr * ares_dns_rr_get_addr ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key )
@@ -1138,10 +1140,10 @@ CARES_EXTERN const struct in_addr * ares_dns_rr_get_addr ( const ares_dns_rr_t *
 
 **Результат:** pointer на адрес ipv4 или NULL в случае ошибки
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_rr_get_addr`](../net.lm2#L4754):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_addr(dns_rr := input_dns_rr; key := input_key)
+net\dns\cares\ares_dns_rr_get_addr(input_dns_rr input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1154,10 +1156,10 @@ net\dns\cares\ares_dns_rr_get_addr(dns_rr := input_dns_rr; key := input_key)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dns_rr` | `const ares_dns_rr_t *` | [in] pointer на record ресурса |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
+| `dns_rr` | `c.lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f` | [in] pointer на record ресурса |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
 
 ```c
 CARES_EXTERN const struct ares_in6_addr * ares_dns_rr_get_addr6 ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key )
@@ -1167,10 +1169,10 @@ CARES_EXTERN const struct ares_in6_addr * ares_dns_rr_get_addr6 ( const ares_dns
 
 **Результат:** pointer на адрес ipv6 или NULL в случае ошибки
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_rr_get_addr6`](../net.lm2#L4741):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_addr6(dns_rr := input_dns_rr; key := input_key)
+net\dns\cares\ares_dns_rr_get_addr6(input_dns_rr input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1183,11 +1185,11 @@ net\dns\cares\ares_dns_rr_get_addr6(dns_rr := input_dns_rr; key := input_key)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dns_rr` | `const ares_dns_rr_t *` | [in] pointer на record ресурса |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
-| `len` | `size_t *` | [out] Длина возвращаемых двоичных данных |
+| `dns_rr` | `c.lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f` | [in] pointer на record ресурса |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
+| `len` | `@size_t` | [out] Длина возвращаемых двоичных данных |
 
 ```c
 CARES_EXTERN const unsigned char * ares_dns_rr_get_bin ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , size_t * len )
@@ -1197,10 +1199,10 @@ CARES_EXTERN const unsigned char * ares_dns_rr_get_bin ( const ares_dns_rr_t * d
 
 **Результат:** двоичные данные pointer или NULL в случае ошибки
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_rr_get_bin`](../net.lm2#L4713):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_bin(dns_rr := input_dns_rr; key := input_key; len := input_len)
+net\dns\cares\ares_dns_rr_get_bin(input_dns_rr input_key input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1213,9 +1215,9 @@ net\dns\cares\ares_dns_rr_get_bin(dns_rr := input_dns_rr; key := input_key; len 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rr` | `const ares_dns_rr_t *` | [in] pointer на record ресурса |
+| `rr` | `c.lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f` | [in] pointer на record ресурса |
 
 ```c
 CARES_EXTERN ares_dns_class_t ares_dns_rr_get_class ( const ares_dns_rr_t * rr )
@@ -1225,10 +1227,10 @@ CARES_EXTERN ares_dns_class_t ares_dns_rr_get_class ( const ares_dns_rr_t * rr )
 
 **Результат:** class
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_rr_get_class`](../net.lm2#L4444):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_class(rr := input_rr)
+net\dns\cares\ares_dns_rr_get_class(input_rr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1241,10 +1243,10 @@ net\dns\cares\ares_dns_rr_get_class(rr := input_rr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `ares_dns_rec_type_t` | [in] type record |
-| `cnt` | `size_t *` | [out] Количество возвращенных ключей |
+| `type` | `c.ares_dns_rec_type_t` | [in] type record |
+| `cnt` | `@size_t` | [out] Количество возвращенных ключей |
 
 ```c
 CARES_EXTERN const ares_dns_rr_key_t * ares_dns_rr_get_keys ( ares_dns_rec_type_t type , size_t * cnt )
@@ -1254,10 +1256,10 @@ CARES_EXTERN const ares_dns_rr_key_t * ares_dns_rr_get_keys ( ares_dns_rec_type_
 
 **Результат:** array ключей, связанных с record ресурса
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_rr_get_keys`](../net.lm2#L4549):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_keys(type := input_type; cnt := input_cnt)
+net\dns\cares\ares_dns_rr_get_keys(input_type input_cnt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1270,9 +1272,9 @@ net\dns\cares\ares_dns_rr_get_keys(type := input_type; cnt := input_cnt)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rr` | `const ares_dns_rr_t *` | [in] pointer на record ресурса |
+| `rr` | `c.lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f` | [in] pointer на record ресурса |
 
 ```c
 CARES_EXTERN const char * ares_dns_rr_get_name ( const ares_dns_rr_t * rr )
@@ -1282,10 +1284,10 @@ CARES_EXTERN const char * ares_dns_rr_get_name ( const ares_dns_rr_t * rr )
 
 **Результат:** Имя
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_rr_get_name`](../net.lm2#L4466):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_name(rr := input_rr)
+net\dns\cares\ares_dns_rr_get_name(input_rr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1298,13 +1300,13 @@ net\dns\cares\ares_dns_rr_get_name(rr := input_rr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dns_rr` | `const ares_dns_rr_t *` | [in] pointer на record ресурса |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
+| `dns_rr` | `c.lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f` | [in] pointer на record ресурса |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
 | `idx` | `size_t` | [in] index record опциона |
-| `val` | `const unsigned char * *` | [out] Опционально. pointer, передаваемый по ссылке для хранения значения. Опции могут не иметь значений.  Возвращаемое значение гарантированно будет завершено NULL, однако в большинстве случаев его невозможно распечатать. |
-| `val_len` | `size_t *` | [out] Опционально. pointer, передаваемый по ссылке, для хранения длины значения. |
+| `val` | `c.lmx_network_extra_cares_readonly_unsigned_char_713db2b324` | [out] Опционально. pointer, передаваемый по ссылке для хранения значения. Опции могут не иметь значений.  Возвращаемое значение гарантированно будет завершено NULL, однако в большинстве случаев его невозможно распечатать. |
+| `val_len` | `@size_t` | [out] Опционально. pointer, передаваемый по ссылке, для хранения длины значения. |
 
 ```c
 CARES_EXTERN unsigned short ares_dns_rr_get_opt ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , size_t idx , const unsigned char * * val , size_t * val_len )
@@ -1314,10 +1316,10 @@ CARES_EXTERN unsigned short ares_dns_rr_get_opt ( const ares_dns_rr_t * dns_rr ,
 
 **Результат:** Ключ/идентификатор опции в случае успеха, 65535 в случае неправильного использования.
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_rr_get_opt`](../net.lm2#L4836):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_opt(dns_rr := input_dns_rr; key := input_key; idx := input_idx; val := input_val; val_len := input_val_len)
+net\dns\cares\ares_dns_rr_get_opt(input_dns_rr input_key input_idx input_val input_val_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1330,13 +1332,13 @@ net\dns\cares\ares_dns_rr_get_opt(dns_rr := input_dns_rr; key := input_key; idx 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dns_rr` | `const ares_dns_rr_t *` | [in] pointer на record ресурса |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
-| `opt` | `unsigned short` | [in] Идентификатор ключа record опции (это не index). |
-| `val` | `const unsigned char * *` | [out] Опционально. pointer, передаваемый по ссылке для хранения значения. Опции могут не иметь значений. Возвращаемое значение гарантированно будет завершено NULL, однако в большинстве случаев его невозможно распечатать. |
-| `val_len` | `size_t *` | [out] Опционально. pointer, передаваемый по ссылке, для хранения длины значения. |
+| `dns_rr` | `c.lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f` | [in] pointer на record ресурса |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
+| `opt` | `c.lmx_network_extra_cares_unsigned_short_e93dc31bc6` | [in] Идентификатор ключа record опции (это не index). |
+| `val` | `c.lmx_network_extra_cares_readonly_unsigned_char_713db2b324` | [out] Опционально. pointer, передаваемый по ссылке для хранения значения. Опции могут не иметь значений. Возвращаемое значение гарантированно будет завершено NULL, однако в большинстве случаев его невозможно распечатать. |
+| `val_len` | `@size_t` | [out] Опционально. pointer, передаваемый по ссылке, для хранения длины значения. |
 
 ```c
 CARES_EXTERN ares_bool_t ares_dns_rr_get_opt_byid ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , unsigned short opt , const unsigned char * * val , size_t * val_len )
@@ -1346,10 +1348,10 @@ CARES_EXTERN ares_bool_t ares_dns_rr_get_opt_byid ( const ares_dns_rr_t * dns_rr
 
 **Результат:** ARES_TRUE при успехе, ARES_FALSE при неправильном использовании.
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_rr_get_opt_byid`](../net.lm2#L4695):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_opt_byid(dns_rr := input_dns_rr; key := input_key; opt := input_opt; val := input_val; val_len := input_val_len)
+net\dns\cares\ares_dns_rr_get_opt_byid(input_dns_rr input_key input_opt input_val input_val_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1362,10 +1364,10 @@ net\dns\cares\ares_dns_rr_get_opt_byid(dns_rr := input_dns_rr; key := input_key;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dns_rr` | `const ares_dns_rr_t *` | [in] pointer на record ресурса |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
+| `dns_rr` | `c.lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f` | [in] pointer на record ресурса |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
 
 ```c
 CARES_EXTERN size_t ares_dns_rr_get_opt_cnt ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key )
@@ -1375,10 +1377,10 @@ CARES_EXTERN size_t ares_dns_rr_get_opt_cnt ( const ares_dns_rr_t * dns_rr , are
 
 **Результат:** count или 0, если нет.
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_rr_get_opt_cnt`](../net.lm2#L4802):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_opt_cnt(dns_rr := input_dns_rr; key := input_key)
+net\dns\cares\ares_dns_rr_get_opt_cnt(input_dns_rr input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1391,10 +1393,10 @@ net\dns\cares\ares_dns_rr_get_opt_cnt(dns_rr := input_dns_rr; key := input_key)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dns_rr` | `const ares_dns_rr_t *` | [in] pointer на record ресурса |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
+| `dns_rr` | `c.lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f` | [in] pointer на record ресурса |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
 
 ```c
 CARES_EXTERN const char * ares_dns_rr_get_str ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key )
@@ -1404,10 +1406,10 @@ CARES_EXTERN const char * ares_dns_rr_get_str ( const ares_dns_rr_t * dns_rr , a
 
 **Результат:** string pointer или NULL в случае ошибки
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_rr_get_str`](../net.lm2#L4728):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_str(dns_rr := input_dns_rr; key := input_key)
+net\dns\cares\ares_dns_rr_get_str(input_dns_rr input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1420,9 +1422,9 @@ net\dns\cares\ares_dns_rr_get_str(dns_rr := input_dns_rr; key := input_key)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rr` | `const ares_dns_rr_t *` | [in] pointer на record ресурса |
+| `rr` | `c.lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f` | [in] pointer на record ресурса |
 
 ```c
 CARES_EXTERN unsigned int ares_dns_rr_get_ttl ( const ares_dns_rr_t * rr )
@@ -1432,10 +1434,10 @@ CARES_EXTERN unsigned int ares_dns_rr_get_ttl ( const ares_dns_rr_t * rr )
 
 **Результат:** TTL
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_rr_get_ttl`](../net.lm2#L4477):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_ttl(rr := input_rr)
+net\dns\cares\ares_dns_rr_get_ttl(input_rr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1448,9 +1450,9 @@ net\dns\cares\ares_dns_rr_get_ttl(rr := input_rr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rr` | `const ares_dns_rr_t *` | [in] pointer на record ресурса |
+| `rr` | `c.lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f` | [in] pointer на record ресурса |
 
 ```c
 CARES_EXTERN ares_dns_rec_type_t ares_dns_rr_get_type ( const ares_dns_rr_t * rr )
@@ -1460,10 +1462,10 @@ CARES_EXTERN ares_dns_rec_type_t ares_dns_rr_get_type ( const ares_dns_rr_t * rr
 
 **Результат:** type
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_rr_get_type`](../net.lm2#L4455):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_type(rr := input_rr)
+net\dns\cares\ares_dns_rr_get_type(input_rr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1476,10 +1478,10 @@ net\dns\cares\ares_dns_rr_get_type(rr := input_rr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dns_rr` | `const ares_dns_rr_t *` | [in] pointer на record ресурса |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
+| `dns_rr` | `c.lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f` | [in] pointer на record ресурса |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
 
 ```c
 CARES_EXTERN unsigned short ares_dns_rr_get_u16 ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key )
@@ -1489,10 +1491,10 @@ CARES_EXTERN unsigned short ares_dns_rr_get_u16 ( const ares_dns_rr_t * dns_rr ,
 
 **Результат:** 16-битное integer без знака
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_rr_get_u16`](../net.lm2#L4780):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_u16(dns_rr := input_dns_rr; key := input_key)
+net\dns\cares\ares_dns_rr_get_u16(input_dns_rr input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1505,10 +1507,10 @@ net\dns\cares\ares_dns_rr_get_u16(dns_rr := input_dns_rr; key := input_key)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dns_rr` | `const ares_dns_rr_t *` | [in] pointer на record ресурса |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
+| `dns_rr` | `c.lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f` | [in] pointer на record ресурса |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
 
 ```c
 CARES_EXTERN unsigned int ares_dns_rr_get_u32 ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key )
@@ -1518,10 +1520,10 @@ CARES_EXTERN unsigned int ares_dns_rr_get_u32 ( const ares_dns_rr_t * dns_rr , a
 
 **Результат:** 32-битное integer без знака
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_rr_get_u32`](../net.lm2#L4815):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_u32(dns_rr := input_dns_rr; key := input_key)
+net\dns\cares\ares_dns_rr_get_u32(input_dns_rr input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1534,10 +1536,10 @@ net\dns\cares\ares_dns_rr_get_u32(dns_rr := input_dns_rr; key := input_key)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dns_rr` | `const ares_dns_rr_t *` | [in] pointer на record ресурса |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
+| `dns_rr` | `c.lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f` | [in] pointer на record ресурса |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
 
 ```c
 CARES_EXTERN unsigned char ares_dns_rr_get_u8 ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key )
@@ -1547,10 +1549,10 @@ CARES_EXTERN unsigned char ares_dns_rr_get_u8 ( const ares_dns_rr_t * dns_rr , a
 
 **Результат:** 8-битное integer без знака
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_rr_get_u8`](../net.lm2#L4767):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_u8(dns_rr := input_dns_rr; key := input_key)
+net\dns\cares\ares_dns_rr_get_u8(input_dns_rr input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1563,9 +1565,9 @@ net\dns\cares\ares_dns_rr_get_u8(dns_rr := input_dns_rr; key := input_key)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `key` | `ares_dns_rr_key_t` | [in] Ключ record ресурса |
+| `key` | `c.ares_dns_rr_key_t` | [in] Ключ record ресурса |
 
 ```c
 CARES_EXTERN ares_dns_datatype_t ares_dns_rr_key_datatype ( ares_dns_rr_key_t key )
@@ -1575,10 +1577,10 @@ CARES_EXTERN ares_dns_datatype_t ares_dns_rr_key_datatype ( ares_dns_rr_key_t ke
 
 **Результат:** datatype
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_rr_key_datatype`](../net.lm2#L4303):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_key_datatype(key := input_key)
+net\dns\cares\ares_dns_rr_key_datatype(input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1591,9 +1593,9 @@ net\dns\cares\ares_dns_rr_key_datatype(key := input_key)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `key` | `ares_dns_rr_key_t` | [in] Ключ record ресурса |
+| `key` | `c.ares_dns_rr_key_t` | [in] Ключ record ресурса |
 
 ```c
 CARES_EXTERN ares_dns_rec_type_t ares_dns_rr_key_to_rec_type ( ares_dns_rr_key_t key )
@@ -1603,10 +1605,10 @@ CARES_EXTERN ares_dns_rec_type_t ares_dns_rr_key_to_rec_type ( ares_dns_rr_key_t
 
 **Результат:** DNS type record ресурса
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_rr_key_to_rec_type`](../net.lm2#L4314):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_key_to_rec_type(key := input_key)
+net\dns\cares\ares_dns_rr_key_to_rec_type(input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1619,9 +1621,9 @@ net\dns\cares\ares_dns_rr_key_to_rec_type(key := input_key)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `key` | `ares_dns_rr_key_t` | [in] DNS Ресурсный parameter record |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Ресурсный parameter record |
 
 ```c
 CARES_EXTERN const char * ares_dns_rr_key_tostr ( ares_dns_rr_key_t key )
@@ -1631,10 +1633,10 @@ CARES_EXTERN const char * ares_dns_rr_key_tostr ( ares_dns_rr_key_t key )
 
 **Результат:** string
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_rr_key_tostr`](../net.lm2#L4325):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_key_tostr(key := input_key)
+net\dns\cares\ares_dns_rr_key_tostr(input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1647,11 +1649,11 @@ net\dns\cares\ares_dns_rr_key_tostr(key := input_key)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dns_rr` | `ares_dns_rr_t *` | [in] pointer на record ресурса |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
-| `addr` | `const struct in_addr *` | [in] pointer на адрес ipv4, который нужно использовать. |
+| `dns_rr` | `@c.ares_dns_rr_t` | [in] pointer на record ресурса |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
+| `addr` | `c.lmx_network_extra_cares_readonly_struct_in_addr_8fe8aed042` | [in] pointer на адрес ipv4, который нужно использовать. |
 
 ```c
 CARES_EXTERN ares_status_t ares_dns_rr_set_addr ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , const struct in_addr * addr )
@@ -1661,10 +1663,10 @@ CARES_EXTERN ares_status_t ares_dns_rr_set_addr ( ares_dns_rr_t * dns_rr , ares_
 
 **Результат:** ARES_SUCCESS об успехе
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_rr_set_addr`](../net.lm2#L5466):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_set_addr(dns_rr := input_dns_rr; key := input_key; addr := input_addr)
+net\dns\cares\ares_dns_rr_set_addr(input_dns_rr input_key input_addr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1677,11 +1679,11 @@ net\dns\cares\ares_dns_rr_set_addr(dns_rr := input_dns_rr; key := input_key; add
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dns_rr` | `ares_dns_rr_t *` | [in] pointer на record ресурса |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
-| `addr` | `const struct ares_in6_addr *` | [in] pointer на IPv6-адрес, который нужно использовать. |
+| `dns_rr` | `@c.ares_dns_rr_t` | [in] pointer на record ресурса |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
+| `addr` | `c.lmx_network_extra_cares_readonly_struct_ares_in6_addr_daf675fa51` | [in] pointer на IPv6-адрес, который нужно использовать. |
 
 ```c
 CARES_EXTERN ares_status_t ares_dns_rr_set_addr6 ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , const struct ares_in6_addr * addr )
@@ -1691,10 +1693,10 @@ CARES_EXTERN ares_status_t ares_dns_rr_set_addr6 ( ares_dns_rr_t * dns_rr , ares
 
 **Результат:** ARES_SUCCESS об успехе
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_rr_set_addr6`](../net.lm2#L5565):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_set_addr6(dns_rr := input_dns_rr; key := input_key; addr := input_addr)
+net\dns\cares\ares_dns_rr_set_addr6(input_dns_rr input_key input_addr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1707,11 +1709,11 @@ net\dns\cares\ares_dns_rr_set_addr6(dns_rr := input_dns_rr; key := input_key; ad
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dns_rr` | `ares_dns_rr_t *` | [in] pointer на record ресурса |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
-| `val` | `const unsigned char *` | [in] pointer на двоичные данные. |
+| `dns_rr` | `@c.ares_dns_rr_t` | [in] pointer на record ресурса |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
+| `val` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | [in] pointer на двоичные данные. |
 | `len` | `size_t` | [in] Длина двоичных данных |
 
 ```c
@@ -1722,10 +1724,10 @@ CARES_EXTERN ares_status_t ares_dns_rr_set_bin ( ares_dns_rr_t * dns_rr , ares_d
 
 **Результат:** ARES_SUCCESS об успехе
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_rr_set_bin`](../net.lm2#L5528):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_set_bin(dns_rr := input_dns_rr; key := input_key; val := input_val; len := input_len)
+net\dns\cares\ares_dns_rr_set_bin(input_dns_rr input_key input_val input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1738,12 +1740,12 @@ net\dns\cares\ares_dns_rr_set_bin(dns_rr := input_dns_rr; key := input_key; val 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dns_rr` | `ares_dns_rr_t *` | [in] pointer на record ресурса |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
-| `opt` | `unsigned short` | [in] Идентификатор ключа record опции. |
-| `val` | `const unsigned char *` | [out] Опционально. Значение, которое можно связать с опцией. |
+| `dns_rr` | `@c.ares_dns_rr_t` | [in] pointer на record ресурса |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
+| `opt` | `c.lmx_network_extra_cares_unsigned_short_e93dc31bc6` | [in] Идентификатор ключа record опции. |
+| `val` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | [out] Опционально. Значение, которое можно связать с опцией. |
 | `val_len` | `size_t` | [out] Длина переданного значения. |
 
 ```c
@@ -1754,10 +1756,10 @@ CARES_EXTERN ares_status_t ares_dns_rr_set_opt ( ares_dns_rr_t * dns_rr , ares_d
 
 **Результат:** ARES_SUCCESS об успехе
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_rr_set_opt`](../net.lm2#L5548):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_set_opt(dns_rr := input_dns_rr; key := input_key; opt := input_opt; val := input_val; val_len := input_val_len)
+net\dns\cares\ares_dns_rr_set_opt(input_dns_rr input_key input_opt input_val input_val_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1770,11 +1772,11 @@ net\dns\cares\ares_dns_rr_set_opt(dns_rr := input_dns_rr; key := input_key; opt 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dns_rr` | `ares_dns_rr_t *` | [in] pointer на record ресурса |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
-| `val` | `const char *` | [in] pointer на string, которую необходимо установить. |
+| `dns_rr` | `@c.ares_dns_rr_t` | [in] pointer на record ресурса |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
+| `val` | `c.lmx_network_extra_cares_readonly_char_0fe7ee42a3` | [in] pointer на string, которую необходимо установить. |
 
 ```c
 CARES_EXTERN ares_status_t ares_dns_rr_set_str ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , const char * val )
@@ -1784,10 +1786,10 @@ CARES_EXTERN ares_status_t ares_dns_rr_set_str ( ares_dns_rr_t * dns_rr , ares_d
 
 **Результат:** ARES_SUCCESS об успехе
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_rr_set_str`](../net.lm2#L5582):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_set_str(dns_rr := input_dns_rr; key := input_key; val := input_val)
+net\dns\cares\ares_dns_rr_set_str(input_dns_rr input_key input_val)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1800,11 +1802,11 @@ net\dns\cares\ares_dns_rr_set_str(dns_rr := input_dns_rr; key := input_key; val 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dns_rr` | `ares_dns_rr_t *` | [in] pointer на record ресурса |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
-| `val` | `unsigned short` | [in] 16-битное integer без знака |
+| `dns_rr` | `@c.ares_dns_rr_t` | [in] pointer на record ресурса |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
+| `val` | `c.lmx_network_extra_cares_unsigned_short_e93dc31bc6` | [in] 16-битное integer без знака |
 
 ```c
 CARES_EXTERN ares_status_t ares_dns_rr_set_u16 ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , unsigned short val )
@@ -1814,10 +1816,10 @@ CARES_EXTERN ares_status_t ares_dns_rr_set_u16 ( ares_dns_rr_t * dns_rr , ares_d
 
 **Результат:** ARES_SUCCESS об успехе
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_rr_set_u16`](../net.lm2#L5498):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_set_u16(dns_rr := input_dns_rr; key := input_key; val := input_val)
+net\dns\cares\ares_dns_rr_set_u16(input_dns_rr input_key input_val)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1830,11 +1832,11 @@ net\dns\cares\ares_dns_rr_set_u16(dns_rr := input_dns_rr; key := input_key; val 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dns_rr` | `ares_dns_rr_t *` | [in] pointer на record ресурса |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
-| `val` | `unsigned int` | [in] 32-битное integer без знака |
+| `dns_rr` | `@c.ares_dns_rr_t` | [in] pointer на record ресурса |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
+| `val` | `unsigned` | [in] 32-битное integer без знака |
 
 ```c
 CARES_EXTERN ares_status_t ares_dns_rr_set_u32 ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , unsigned int val )
@@ -1844,10 +1846,10 @@ CARES_EXTERN ares_status_t ares_dns_rr_set_u32 ( ares_dns_rr_t * dns_rr , ares_d
 
 **Результат:** ARES_SUCCESS об успехе
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_rr_set_u32`](../net.lm2#L5616):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_set_u32(dns_rr := input_dns_rr; key := input_key; val := input_val)
+net\dns\cares\ares_dns_rr_set_u32(input_dns_rr input_key input_val)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1860,11 +1862,11 @@ net\dns\cares\ares_dns_rr_set_u32(dns_rr := input_dns_rr; key := input_key; val 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dns_rr` | `ares_dns_rr_t *` | [in] pointer на record ресурса |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
-| `val` | `unsigned char` | [in] 8-битное integer без знака |
+| `dns_rr` | `@c.ares_dns_rr_t` | [in] pointer на record ресурса |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Ключ record ресурса |
+| `val` | `c.lmx_network_extra_cares_unsigned_char_5b6777e0c4` | [in] 8-битное integer без знака |
 
 ```c
 CARES_EXTERN ares_status_t ares_dns_rr_set_u8 ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , unsigned char val )
@@ -1874,10 +1876,10 @@ CARES_EXTERN ares_status_t ares_dns_rr_set_u8 ( ares_dns_rr_t * dns_rr , ares_dn
 
 **Результат:** ARES_SUCCESS об успехе
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_rr_set_u8`](../net.lm2#L5449):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_set_u8(dns_rr := input_dns_rr; key := input_key; val := input_val)
+net\dns\cares\ares_dns_rr_set_u8(input_dns_rr input_key input_val)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1890,9 +1892,9 @@ net\dns\cares\ares_dns_rr_set_u8(dns_rr := input_dns_rr; key := input_key; val :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `section` | `ares_dns_section_t` | Раздел [in] |
+| `section` | `c.ares_dns_section_t` | Раздел [in] |
 
 ```c
 CARES_EXTERN const char * ares_dns_section_tostr ( ares_dns_section_t section )
@@ -1902,10 +1904,10 @@ CARES_EXTERN const char * ares_dns_section_tostr ( ares_dns_section_t section )
 
 **Результат:** string
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_section_tostr`](../net.lm2#L4337):**
 
 ```lm2
-net\dns\cares\ares_dns_section_tostr(section := input_section)
+net\dns\cares\ares_dns_section_tostr(input_section)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1918,11 +1920,11 @@ net\dns\cares\ares_dns_section_tostr(section := input_section)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dnsrec` | `const ares_dns_record_t *` | [in] pointer на инициализированный и заполненный object record DNS. |
-| `buf` | `unsigned char * *` | [out] pointer, передаваемый по ссылке, который необходимо заполнить сообщением DNS.  Вызывающий объект должен вызвать ares_free_string(). |
-| `buf_len` | `size_t *` | [out] Длина возвращенного buffer, содержащего сообщение DNS. |
+| `dnsrec` | `c.lmx_network_extra_cares_readonly_ares_dns_record_t_b7e90a761c` | [in] pointer на инициализированный и заполненный object record DNS. |
+| `buf` | `c.lmx_network_extra_cares_unsigned_char_bb33d2b1df` | [out] pointer, передаваемый по ссылке, который необходимо заполнить сообщением DNS.  Вызывающий объект должен вызвать ares_free_string(). |
+| `buf_len` | `@size_t` | [out] Длина возвращенного buffer, содержащего сообщение DNS. |
 
 ```c
 CARES_EXTERN ares_status_t ares_dns_write ( const ares_dns_record_t * dnsrec , unsigned char * * buf , size_t * buf_len )
@@ -1932,10 +1934,10 @@ CARES_EXTERN ares_status_t ares_dns_write ( const ares_dns_record_t * dnsrec , u
 
 **Результат:** ARES_SUCCESS об успехе
 
-**Форма вызова:**
+**Форма вызова [`ares_dns_write`](../net.lm2#L4623):**
 
 ```lm2
-net\dns\cares\ares_dns_write(dnsrec := input_dnsrec; buf := input_buf; buf_len := input_buf_len)
+net\dns\cares\ares_dns_write(input_dnsrec input_buf input_buf_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1948,10 +1950,10 @@ net\dns\cares\ares_dns_write(dnsrec := input_dnsrec; buf := input_buf; buf_len :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `ares_channel_t * *` | Параметр исходного C-объявления. |
-| `src` | `const ares_channel_t *` | Параметр исходного C-объявления. |
+| `dest` | `@@c.ares_channel_t` | — |
+| `src` | `c.lmx_network_extra_cares_readonly_ares_channel_t_f8a8932e90` | — |
 
 ```c
 CARES_EXTERN int ares_dup ( ares_channel_t * * dest , const ares_channel_t * src )
@@ -1961,10 +1963,10 @@ ares_dup() дублирует handle канала со всеми его пар�
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ares_dup`](../net.lm2#L5629):**
 
 ```lm2
-net\dns\cares\ares_dup(dest := input_dest; src := input_src)
+net\dns\cares\ares_dup(input_dest input_src)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1977,13 +1979,13 @@ net\dns\cares\ares_dup(dest := input_dest; src := input_src)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoded` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `abuf` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `alen` | `int` | Параметр исходного C-объявления. |
-| `s` | `char * *` | Параметр исходного C-объявления. |
-| `enclen` | `long *` | Параметр исходного C-объявления. |
+| `encoded` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | — |
+| `abuf` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | — |
+| `alen` | `int` | — |
+| `s` | `@@char` | — |
+| `enclen` | `@c.long` | — |
 
 ```c
 CARES_EXTERN int ares_expand_name ( const unsigned char * encoded , const unsigned char * abuf , int alen , char * * s , long * enclen )
@@ -1991,10 +1993,10 @@ CARES_EXTERN int ares_expand_name ( const unsigned char * encoded , const unsign
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ares_expand_name`](../net.lm2#L4909):**
 
 ```lm2
-net\dns\cares\ares_expand_name(encoded := input_encoded; abuf := input_abuf; alen := input_alen; s := input_s; enclen := input_enclen)
+net\dns\cares\ares_expand_name(input_encoded input_abuf input_alen input_s input_enclen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2009,13 +2011,13 @@ net\dns\cares\ares_expand_name(encoded := input_encoded; abuf := input_abuf; ale
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoded` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `abuf` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `alen` | `int` | Параметр исходного C-объявления. |
-| `s` | `unsigned char * *` | Параметр исходного C-объявления. |
-| `enclen` | `long *` | Параметр исходного C-объявления. |
+| `encoded` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | — |
+| `abuf` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | — |
+| `alen` | `int` | — |
+| `s` | `c.lmx_network_extra_cares_unsigned_char_bb33d2b1df` | — |
+| `enclen` | `@c.long` | — |
 
 ```c
 CARES_EXTERN int ares_expand_string ( const unsigned char * encoded , const unsigned char * abuf , int alen , unsigned char * * s , long * enclen )
@@ -2023,10 +2025,10 @@ CARES_EXTERN int ares_expand_string ( const unsigned char * encoded , const unsi
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ares_expand_string`](../net.lm2#L4891):**
 
 ```lm2
-net\dns\cares\ares_expand_string(encoded := input_encoded; abuf := input_abuf; alen := input_alen; s := input_s; enclen := input_enclen)
+net\dns\cares\ares_expand_string(input_encoded input_abuf input_alen input_s input_enclen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2041,11 +2043,11 @@ net\dns\cares\ares_expand_string(encoded := input_encoded; abuf := input_abuf; a
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `const ares_channel_t *` | Параметр исходного C-объявления. |
-| `read_fds` | `fd_set *` | Параметр исходного C-объявления. |
-| `write_fds` | `fd_set *` | Параметр исходного C-объявления. |
+| `channel` | `c.lmx_network_extra_cares_readonly_ares_channel_t_f8a8932e90` | — |
+| `read_fds` | `@c.fd_set` | — |
+| `write_fds` | `@c.fd_set` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ARES_OPT_EVENT_THREAD or ARES_OPT_SOCK_STATE_CB ) int ares_fds ( const ares_channel_t * channel , fd_set * read_fds , fd_set * write_fds )
@@ -2053,7 +2055,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ARES_OPT_EVENT_THREAD or ARES_OPT_SOCK_STATE
 
 **Native result:** `CARES_DEPRECATED_FOR ( ARES_OPT_EVENT_THREAD or ARES_OPT_SOCK_STATE_CB ) int`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `ares_fds`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [ares.h:906](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L906)
 
@@ -2065,9 +2067,9 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ARES_OPT_EVENT_THREAD or ARES_OPT_SOCK_STATE
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dataptr` | `void *` | Параметр исходного C-объявления. |
+| `dataptr` | `@` | — |
 
 ```c
 CARES_EXTERN void ares_free_data ( void * dataptr )
@@ -2077,10 +2079,10 @@ CARES_EXTERN void ares_free_data ( void * dataptr )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ares_free_data`](../net.lm2#L5734):**
 
 ```lm2
-net\dns\cares\ares_free_data(dataptr := input_dataptr)
+net\dns\cares\ares_free_data(input_dataptr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2093,9 +2095,9 @@ net\dns\cares\ares_free_data(dataptr := input_dataptr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `host` | `struct hostent *` | Параметр исходного C-объявления. |
+| `host` | `c.lmx_network_extra_cares_struct_hostent_e2738080c6` | — |
 
 ```c
 CARES_EXTERN void ares_free_hostent ( struct hostent * host )
@@ -2103,10 +2105,10 @@ CARES_EXTERN void ares_free_hostent ( struct hostent * host )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ares_free_hostent`](../net.lm2#L4516):**
 
 ```lm2
-net\dns\cares\ares_free_hostent(host := input_host)
+net\dns\cares\ares_free_hostent(input_host)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2121,9 +2123,9 @@ net\dns\cares\ares_free_hostent(host := input_host)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `void *` | Параметр исходного C-объявления. |
+| `str` | `@` | — |
 
 ```c
 CARES_EXTERN void ares_free_string ( void * str )
@@ -2131,10 +2133,10 @@ CARES_EXTERN void ares_free_string ( void * str )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ares_free_string`](../net.lm2#L5742):**
 
 ```lm2
-net\dns\cares\ares_free_string(str := input_str)
+net\dns\cares\ares_free_string(input_str)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2149,9 +2151,9 @@ net\dns\cares\ares_free_string(str := input_str)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ai` | `struct ares_addrinfo *` | Параметр исходного C-объявления. |
+| `ai` | `c.lmx_network_extra_cares_struct_ares_addrinfo_e9d0f588d7` | — |
 
 ```c
 CARES_EXTERN void ares_freeaddrinfo ( struct ares_addrinfo * ai )
@@ -2159,10 +2161,10 @@ CARES_EXTERN void ares_freeaddrinfo ( struct ares_addrinfo * ai )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ares_freeaddrinfo`](../net.lm2#L4498):**
 
 ```lm2
-net\dns\cares\ares_freeaddrinfo(ai := input_ai)
+net\dns\cares\ares_freeaddrinfo(input_ai)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2177,10 +2179,10 @@ net\dns\cares\ares_freeaddrinfo(ai := input_ai)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `const ares_channel_t *` | Параметр исходного C-объявления. |
-| `servers` | `struct ares_addr_node * *` | Параметр исходного C-объявления. |
+| `channel` | `c.lmx_network_extra_cares_readonly_ares_channel_t_f8a8932e90` | — |
+| `servers` | `c.lmx_network_extra_cares_struct_ares_addr_node_179658917b` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_get_servers_csv ) int ares_get_servers ( const ares_channel_t * channel , struct ares_addr_node * * servers )
@@ -2188,7 +2190,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_get_servers_csv ) int ares_get_servers 
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_get_servers_csv ) int`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `ares_get_servers`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [ares.h:1191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1191)
 
@@ -2200,9 +2202,9 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_get_servers_csv ) int ares_get_servers 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `const ares_channel_t *` | Параметр исходного C-объявления. |
+| `channel` | `c.lmx_network_extra_cares_readonly_ares_channel_t_f8a8932e90` | — |
 
 ```c
 CARES_EXTERN char * ares_get_servers_csv ( const ares_channel_t * channel )
@@ -2210,10 +2212,10 @@ CARES_EXTERN char * ares_get_servers_csv ( const ares_channel_t * channel )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`ares_get_servers_csv`](../net.lm2#L4357):**
 
 ```lm2
-net\dns\cares\ares_get_servers_csv(channel := input_channel)
+net\dns\cares\ares_get_servers_csv(input_channel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2228,10 +2230,10 @@ net\dns\cares\ares_get_servers_csv(channel := input_channel)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `const ares_channel_t *` | Параметр исходного C-объявления. |
-| `servers` | `struct ares_addr_port_node * *` | Параметр исходного C-объявления. |
+| `channel` | `c.lmx_network_extra_cares_readonly_ares_channel_t_f8a8932e90` | — |
+| `servers` | `c.lmx_network_extra_cares_struct_ares_addr_port_node_0b45f2752b` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_get_servers_csv ) int ares_get_servers_ports ( const ares_channel_t * channel , struct ares_addr_port_node * * servers )
@@ -2239,7 +2241,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_get_servers_csv ) int ares_get_servers_
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_get_servers_csv ) int`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `ares_get_servers_ports`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [ares.h:1196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1196)
 
@@ -2251,14 +2253,14 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_get_servers_csv ) int ares_get_servers_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Параметр исходного C-объявления. |
-| `node` | `const char *` | Параметр исходного C-объявления. |
-| `service` | `const char *` | Параметр исходного C-объявления. |
-| `hints` | `const struct ares_addrinfo_hints *` | Параметр исходного C-объявления. |
-| `callback` | `ares_addrinfo_callback` | Параметр исходного C-объявления. |
-| `arg` | `void *` | Параметр исходного C-объявления. |
+| `channel` | `@c.ares_channel_t` | — |
+| `node` | `c.lmx_network_extra_cares_readonly_char_0fe7ee42a3` | — |
+| `service` | `c.lmx_network_extra_cares_readonly_char_0fe7ee42a3` | — |
+| `hints` | `c.lmx_network_extra_cares_readonly_struct_ares_addrinfo_hints_6f65a56872` | — |
+| `callback` | `c.ares_addrinfo_callback` | — |
+| `arg` | `@` | — |
 
 ```c
 CARES_EXTERN void ares_getaddrinfo ( ares_channel_t * channel , const char * node , const char * service , const struct ares_addrinfo_hints * hints , ares_addrinfo_callback callback , void * arg )
@@ -2266,10 +2268,10 @@ CARES_EXTERN void ares_getaddrinfo ( ares_channel_t * channel , const char * nod
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ares_getaddrinfo`](../net.lm2#L5169):**
 
 ```lm2
-net\dns\cares\ares_getaddrinfo(channel := input_channel; node := input_node; service := input_service; hints := input_hints; callback := input_callback; arg := input_arg)
+net\dns\cares\ares_getaddrinfo(input_channel input_node input_service input_hints input_callback input_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2284,14 +2286,14 @@ net\dns\cares\ares_getaddrinfo(channel := input_channel; node := input_node; ser
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Параметр исходного C-объявления. |
-| `addr` | `const void *` | Параметр исходного C-объявления. |
-| `addrlen` | `int` | Параметр исходного C-объявления. |
-| `family` | `int` | Параметр исходного C-объявления. |
-| `callback` | `ares_host_callback` | Параметр исходного C-объявления. |
-| `arg` | `void *` | Параметр исходного C-объявления. |
+| `channel` | `@c.ares_channel_t` | — |
+| `addr` | `c.lmx_network_extra_cares_readonly_void_28c9004bd2` | — |
+| `addrlen` | `int` | — |
+| `family` | `int` | — |
+| `callback` | `c.ares_host_callback` | — |
+| `arg` | `@` | — |
 
 ```c
 CARES_EXTERN void ares_gethostbyaddr ( ares_channel_t * channel , const void * addr , int addrlen , int family , ares_host_callback callback , void * arg )
@@ -2299,10 +2301,10 @@ CARES_EXTERN void ares_gethostbyaddr ( ares_channel_t * channel , const void * a
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ares_gethostbyaddr`](../net.lm2#L5279):**
 
 ```lm2
-net\dns\cares\ares_gethostbyaddr(channel := input_channel; addr := input_addr; addrlen := input_addrlen; family := input_family; callback := input_callback; arg := input_arg)
+net\dns\cares\ares_gethostbyaddr(input_channel input_addr input_addrlen input_family input_callback input_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2317,13 +2319,13 @@ net\dns\cares\ares_gethostbyaddr(channel := input_channel; addr := input_addr; a
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Параметр исходного C-объявления. |
-| `name` | `const char *` | Параметр исходного C-объявления. |
-| `family` | `int` | Параметр исходного C-объявления. |
-| `callback` | `ares_host_callback` | Параметр исходного C-объявления. |
-| `arg` | `void *` | Параметр исходного C-объявления. |
+| `channel` | `@c.ares_channel_t` | — |
+| `name` | `c.lmx_network_extra_cares_readonly_char_0fe7ee42a3` | — |
+| `family` | `int` | — |
+| `callback` | `c.ares_host_callback` | — |
+| `arg` | `@` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_getaddrinfo ) void ares_gethostbyname ( ares_channel_t * channel , const char * name , int family , ares_host_callback callback , void * arg )
@@ -2331,7 +2333,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_getaddrinfo ) void ares_gethostbyname (
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_getaddrinfo ) void`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `ares_gethostbyname`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [ares.h:887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L887)
 
@@ -2343,12 +2345,12 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_getaddrinfo ) void ares_gethostbyname (
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Параметр исходного C-объявления. |
-| `name` | `const char *` | Параметр исходного C-объявления. |
-| `family` | `int` | Параметр исходного C-объявления. |
-| `host` | `struct hostent * *` | Параметр исходного C-объявления. |
+| `channel` | `@c.ares_channel_t` | — |
+| `name` | `c.lmx_network_extra_cares_readonly_char_0fe7ee42a3` | — |
+| `family` | `int` | — |
+| `host` | `c.lmx_network_extra_cares_struct_hostent_3866dc66e1` | — |
 
 ```c
 CARES_EXTERN int ares_gethostbyname_file ( ares_channel_t * channel , const char * name , int family , struct hostent * * host )
@@ -2356,10 +2358,10 @@ CARES_EXTERN int ares_gethostbyname_file ( ares_channel_t * channel , const char
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ares_gethostbyname_file`](../net.lm2#L5125):**
 
 ```lm2
-net\dns\cares\ares_gethostbyname_file(channel := input_channel; name := input_name; family := input_family; host := input_host)
+net\dns\cares\ares_gethostbyname_file(input_channel input_name input_family input_host)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2374,14 +2376,14 @@ net\dns\cares\ares_gethostbyname_file(channel := input_channel; name := input_na
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Параметр исходного C-объявления. |
-| `sa` | `const struct sockaddr *` | Параметр исходного C-объявления. |
-| `salen` | `ares_socklen_t` | Параметр исходного C-объявления. |
-| `flags` | `int` | Параметр исходного C-объявления. |
-| `callback` | `ares_nameinfo_callback` | Параметр исходного C-объявления. |
-| `arg` | `void *` | Параметр исходного C-объявления. |
+| `channel` | `@c.ares_channel_t` | — |
+| `sa` | `c.lmx_network_extra_cares_readonly_struct_sockaddr_147d10d84f` | — |
+| `salen` | `c.ares_socklen_t` | — |
+| `flags` | `int` | — |
+| `callback` | `c.ares_nameinfo_callback` | — |
+| `arg` | `@` | — |
 
 ```c
 CARES_EXTERN void ares_getnameinfo ( ares_channel_t * channel , const struct sockaddr * sa , ares_socklen_t salen , int flags , ares_nameinfo_callback callback , void * arg )
@@ -2389,10 +2391,10 @@ CARES_EXTERN void ares_getnameinfo ( ares_channel_t * channel , const struct soc
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ares_getnameinfo`](../net.lm2#L5248):**
 
 ```lm2
-net\dns\cares\ares_getnameinfo(channel := input_channel; sa := input_sa; salen := input_salen; flags := input_flags; callback := input_callback; arg := input_arg)
+net\dns\cares\ares_getnameinfo(input_channel input_sa input_salen input_flags input_callback input_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2407,11 +2409,11 @@ net\dns\cares\ares_getnameinfo(channel := input_channel; sa := input_sa; salen :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `const ares_channel_t *` | Параметр исходного C-объявления. |
-| `socks` | `ares_socket_t *` | Параметр исходного C-объявления. |
-| `numsocks` | `int` | Параметр исходного C-объявления. |
+| `channel` | `c.lmx_network_extra_cares_readonly_ares_channel_t_f8a8932e90` | — |
+| `socks` | `@c.ares_socket_t` | — |
+| `numsocks` | `int` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ARES_OPT_EVENT_THREAD or ARES_OPT_SOCK_STATE_CB ) int ares_getsock ( const ares_channel_t * channel , ares_socket_t * socks , int numsocks )
@@ -2419,7 +2421,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ARES_OPT_EVENT_THREAD or ARES_OPT_SOCK_STATE
 
 **Native result:** `CARES_DEPRECATED_FOR ( ARES_OPT_EVENT_THREAD or ARES_OPT_SOCK_STATE_CB ) int`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `ares_getsock`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [ares.h:911](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L911)
 
@@ -2431,12 +2433,12 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ARES_OPT_EVENT_THREAD or ARES_OPT_SOCK_STATE
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `af` | `int` | Параметр исходного C-объявления. |
-| `src` | `const void *` | Параметр исходного C-объявления. |
-| `dst` | `char *` | Параметр исходного C-объявления. |
-| `size` | `ares_socklen_t` | Параметр исходного C-объявления. |
+| `af` | `int` | — |
+| `src` | `c.lmx_network_extra_cares_readonly_void_28c9004bd2` | — |
+| `dst` | `@char` | — |
+| `size` | `c.ares_socklen_t` | — |
 
 ```c
 CARES_EXTERN const char * ares_inet_ntop ( int af , const void * src , char * dst , ares_socklen_t size )
@@ -2448,10 +2450,10 @@ char * inet_ntop(af, src, dst, size) преобразует адрес сете�
 автор:
 Пол Викси, 1996.
 
-**Форма вызова:**
+**Форма вызова [`ares_inet_ntop`](../net.lm2#L4965):**
 
 ```lm2
-net\dns\cares\ares_inet_ntop(af := input_af; src := input_src; dst := input_dst; size := input_size)
+net\dns\cares\ares_inet_ntop(input_af input_src input_dst input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2464,11 +2466,11 @@ net\dns\cares\ares_inet_ntop(af := input_af; src := input_src; dst := input_dst;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `af` | `int` | Параметр исходного C-объявления. |
-| `src` | `const char *` | Параметр исходного C-объявления. |
-| `dst` | `void *` | Параметр исходного C-объявления. |
+| `af` | `int` | — |
+| `src` | `c.lmx_network_extra_cares_readonly_char_0fe7ee42a3` | — |
+| `dst` | `@` | — |
 
 ```c
 CARES_EXTERN int ares_inet_pton ( int af , const char * src , void * dst )
@@ -2479,10 +2481,10 @@ int inet_pton(af, src, dst) преобразует адрес (не сеть) и
 **Результат:** 1 в случае успеха, 0, если src не является допустимым адресом для af (как это делает POSIX
 inet_pton()  для любого неразбираемого ввода), или -1 с errno, установленным в EAFNOSUPPORT, если af не поддерживается.
 
-**Форма вызова:**
+**Форма вызова [`ares_inet_pton`](../net.lm2#L4947):**
 
 ```lm2
-net\dns\cares\ares_inet_pton(af := input_af; src := input_src; dst := input_dst)
+net\dns\cares\ares_inet_pton(input_af input_src input_dst)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2495,9 +2497,9 @@ net\dns\cares\ares_inet_pton(af := input_af; src := input_src; dst := input_dst)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channelptr` | `ares_channel_t * *` | Параметр исходного C-объявления. |
+| `channelptr` | `@@c.ares_channel_t` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_init_options ) int ares_init ( ares_channel_t * * channelptr )
@@ -2507,7 +2509,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_init_options ) int ares_init ( ares_cha
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_init_options ) int`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `ares_init`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [ares_init.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/src/lib/ares_init.c#L51) · [ares.h:495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L495)
 
@@ -2517,11 +2519,11 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_init_options ) int ares_init ( ares_cha
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channelptr` | `ares_channel_t * *` | Параметр исходного C-объявления. |
-| `options` | `const struct ares_options *` | Параметр исходного C-объявления. |
-| `optmask` | `int` | Параметр исходного C-объявления. |
+| `channelptr` | `@@c.ares_channel_t` | — |
+| `options` | `c.lmx_network_extra_cares_readonly_struct_ares_options_c3490ee41c` | — |
+| `optmask` | `int` | — |
 
 ```c
 CARES_EXTERN int ares_init_options ( ares_channel_t * * channelptr , const struct ares_options * options , int optmask )
@@ -2529,10 +2531,10 @@ CARES_EXTERN int ares_init_options ( ares_channel_t * * channelptr , const struc
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ares_init_options`](../net.lm2#L5643):**
 
 ```lm2
-net\dns\cares\ares_init_options(channelptr := input_channelptr; options := input_options; optmask := input_optmask)
+net\dns\cares\ares_init_options(input_channelptr input_options input_optmask)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2555,7 +2557,7 @@ CARES_EXTERN int ares_library_android_initialized ( void )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ares_library_android_initialized`](../net.lm2#L5709):**
 
 ```lm2
 net\dns\cares\ares_library_android_initialized()
@@ -2581,7 +2583,7 @@ CARES_EXTERN void ares_library_cleanup ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ares_library_cleanup`](../net.lm2#L5721):**
 
 ```lm2
 net\dns\cares\ares_library_cleanup()
@@ -2599,9 +2601,9 @@ net\dns\cares\ares_library_cleanup()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `flags` | `int` | Параметр исходного C-объявления. |
+| `flags` | `int` | — |
 
 ```c
 CARES_EXTERN int ares_library_init ( int flags )
@@ -2609,10 +2611,10 @@ CARES_EXTERN int ares_library_init ( int flags )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ares_library_init`](../net.lm2#L4535):**
 
 ```lm2
-net\dns\cares\ares_library_init(flags := input_flags)
+net\dns\cares\ares_library_init(input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2627,9 +2629,9 @@ net\dns\cares\ares_library_init(flags := input_flags)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `connectivity_manager` | `jobject` | Параметр исходного C-объявления. |
+| `connectivity_manager` | `c.jobject` | — |
 
 ```c
 CARES_EXTERN int ares_library_init_android ( jobject connectivity_manager )
@@ -2637,10 +2639,10 @@ CARES_EXTERN int ares_library_init_android ( jobject connectivity_manager )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ares_library_init_android`](../net.lm2#L4347):**
 
 ```lm2
-net\dns\cares\ares_library_init_android(connectivity_manager := input_connectivity_manager)
+net\dns\cares\ares_library_init_android(input_connectivity_manager)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2655,9 +2657,9 @@ net\dns\cares\ares_library_init_android(connectivity_manager := input_connectivi
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `jvm` | `JavaVM *` | Параметр исходного C-объявления. |
+| `jvm` | `@c.JavaVM` | — |
 
 ```c
 CARES_EXTERN void ares_library_init_jvm ( JavaVM * jvm )
@@ -2665,10 +2667,10 @@ CARES_EXTERN void ares_library_init_jvm ( JavaVM * jvm )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ares_library_init_jvm`](../net.lm2#L5751):**
 
 ```lm2
-net\dns\cares\ares_library_init_jvm(jvm := input_jvm)
+net\dns\cares\ares_library_init_jvm(input_jvm)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2683,12 +2685,12 @@ net\dns\cares\ares_library_init_jvm(jvm := input_jvm)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `flags` | `int` | Параметр исходного C-объявления. |
-| `amalloc` | `void * ( * ) ( size_t size )` | Параметр исходного C-объявления. |
-| `afree` | `void ( * ) ( void * ptr )` | Параметр исходного C-объявления. |
-| `arealloc` | `void * ( * ) ( void * ptr , size_t size )` | Параметр исходного C-объявления. |
+| `flags` | `int` | — |
+| `amalloc` | `c.lmx_network_extra_cares_void_size_t_size_b9b8e22604` | — |
+| `afree` | `c.lmx_network_extra_cares_void_void_ptr_b417d82a98` | — |
+| `arealloc` | `c.lmx_network_extra_cares_void_void_ptr_size_t_size_d3d666ed29` | — |
 
 ```c
 CARES_EXTERN int ares_library_init_mem ( int flags , void * ( * amalloc ) ( size_t size ) , void ( * afree ) ( void * ptr ) , void * ( * arealloc ) ( void * ptr , size_t size ) )
@@ -2696,10 +2698,10 @@ CARES_EXTERN int ares_library_init_mem ( int flags , void * ( * amalloc ) ( size
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ares_library_init_mem`](../net.lm2#L4981):**
 
 ```lm2
-net\dns\cares\ares_library_init_mem(flags := input_flags; amalloc := input_amalloc; afree := input_afree; arealloc := input_arealloc)
+net\dns\cares\ares_library_init_mem(input_flags input_amalloc input_afree input_arealloc)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2722,7 +2724,7 @@ CARES_EXTERN int ares_library_initialized ( void )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ares_library_initialized`](../net.lm2#L5714):**
 
 ```lm2
 net\dns\cares\ares_library_initialized()
@@ -2740,15 +2742,15 @@ net\dns\cares\ares_library_initialized()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `const char *` | Параметр исходного C-объявления. |
-| `dnsclass` | `int` | Параметр исходного C-объявления. |
-| `type` | `int` | Параметр исходного C-объявления. |
-| `id` | `unsigned short` | Параметр исходного C-объявления. |
-| `rd` | `int` | Параметр исходного C-объявления. |
-| `buf` | `unsigned char * *` | Параметр исходного C-объявления. |
-| `buflen` | `int *` | Параметр исходного C-объявления. |
+| `name` | `c.lmx_network_extra_cares_readonly_char_0fe7ee42a3` | — |
+| `dnsclass` | `int` | — |
+| `type` | `int` | — |
+| `id` | `c.lmx_network_extra_cares_unsigned_short_e93dc31bc6` | — |
+| `rd` | `int` | — |
+| `buf` | `c.lmx_network_extra_cares_unsigned_char_bb33d2b1df` | — |
+| `buflen` | `@int` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_record_create ) int ares_mkquery ( const char * name , int dnsclass , int type , unsigned short id , int rd , unsigned char * * buf , int * buflen )
@@ -2756,7 +2758,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_record_create ) int ares_mkquery ( 
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_dns_record_create ) int`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `ares_mkquery`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [ares.h:969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L969)
 
@@ -2768,13 +2770,13 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_record_create ) int ares_mkquery ( 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `abuf` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `alen` | `int` | Параметр исходного C-объявления. |
-| `host` | `struct hostent * *` | Параметр исходного C-объявления. |
-| `addrttls` | `struct ares_addrttl *` | Параметр исходного C-объявления. |
-| `naddrttls` | `int *` | Параметр исходного C-объявления. |
+| `abuf` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | — |
+| `alen` | `int` | — |
+| `host` | `c.lmx_network_extra_cares_struct_hostent_3866dc66e1` | — |
+| `addrttls` | `c.lmx_network_extra_cares_struct_ares_addrttl_6774534a4f` | — |
+| `naddrttls` | `@int` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_a_reply ( const unsigned char * abuf , int alen , struct hostent * * host , struct ares_addrttl * addrttls , int * naddrttls )
@@ -2784,7 +2786,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_a_reply ( co
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_dns_parse ) int`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `ares_parse_a_reply`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [ares.h:1098](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1098) · [ares.h:1106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1106)
 
@@ -2794,13 +2796,13 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_a_reply ( co
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `abuf` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `alen` | `int` | Параметр исходного C-объявления. |
-| `host` | `struct hostent * *` | Параметр исходного C-объявления. |
-| `addrttls` | `struct ares_addr6ttl *` | Параметр исходного C-объявления. |
-| `naddrttls` | `int *` | Параметр исходного C-объявления. |
+| `abuf` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | — |
+| `alen` | `int` | — |
+| `host` | `c.lmx_network_extra_cares_struct_hostent_3866dc66e1` | — |
+| `addrttls` | `c.lmx_network_extra_cares_struct_ares_addr6ttl_817827b6d4` | — |
+| `naddrttls` | `@int` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_aaaa_reply ( const unsigned char * abuf , int alen , struct hostent * * host , struct ares_addr6ttl * addrttls , int * naddrttls )
@@ -2808,7 +2810,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_aaaa_reply (
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_dns_parse ) int`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `ares_parse_aaaa_reply`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [ares.h:1110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1110)
 
@@ -2820,11 +2822,11 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_aaaa_reply (
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `abuf` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `alen` | `int` | Параметр исходного C-объявления. |
-| `caa_out` | `struct ares_caa_reply * *` | Параметр исходного C-объявления. |
+| `abuf` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | — |
+| `alen` | `int` | — |
+| `caa_out` | `c.lmx_network_extra_cares_struct_ares_caa_reply_a116d03c82` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_caa_reply ( const unsigned char * abuf , int alen , struct ares_caa_reply * * caa_out )
@@ -2832,7 +2834,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_caa_reply ( 
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_dns_parse ) int`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `ares_parse_caa_reply`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [ares.h:1114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1114)
 
@@ -2844,11 +2846,11 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_caa_reply ( 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `abuf` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `alen` | `int` | Параметр исходного C-объявления. |
-| `mx_out` | `struct ares_mx_reply * *` | Параметр исходного C-объявления. |
+| `abuf` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | — |
+| `alen` | `int` | — |
+| `mx_out` | `c.lmx_network_extra_cares_struct_ares_mx_reply_f321356f68` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_mx_reply ( const unsigned char * abuf , int alen , struct ares_mx_reply * * mx_out )
@@ -2856,7 +2858,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_mx_reply ( c
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_dns_parse ) int`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `ares_parse_mx_reply`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [ares.h:1127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1127)
 
@@ -2868,11 +2870,11 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_mx_reply ( c
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `abuf` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `alen` | `int` | Параметр исходного C-объявления. |
-| `naptr_out` | `struct ares_naptr_reply * *` | Параметр исходного C-объявления. |
+| `abuf` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | — |
+| `alen` | `int` | — |
+| `naptr_out` | `c.lmx_network_extra_cares_struct_ares_naptr_reply_d93b3332fc` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_naptr_reply ( const unsigned char * abuf , int alen , struct ares_naptr_reply * * naptr_out )
@@ -2880,7 +2882,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_naptr_reply 
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_dns_parse ) int`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `ares_parse_naptr_reply`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [ares.h:1136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1136)
 
@@ -2892,11 +2894,11 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_naptr_reply 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `abuf` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `alen` | `int` | Параметр исходного C-объявления. |
-| `host` | `struct hostent * *` | Параметр исходного C-объявления. |
+| `abuf` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | — |
+| `alen` | `int` | — |
+| `host` | `c.lmx_network_extra_cares_struct_hostent_3866dc66e1` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_ns_reply ( const unsigned char * abuf , int alen , struct hostent * * host )
@@ -2904,7 +2906,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_ns_reply ( c
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_dns_parse ) int`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `ares_parse_ns_reply`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [ares.h:1121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1121)
 
@@ -2916,14 +2918,14 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_ns_reply ( c
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `abuf` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `alen` | `int` | Параметр исходного C-объявления. |
-| `addr` | `const void *` | Параметр исходного C-объявления. |
-| `addrlen` | `int` | Параметр исходного C-объявления. |
-| `family` | `int` | Параметр исходного C-объявления. |
-| `host` | `struct hostent * *` | Параметр исходного C-объявления. |
+| `abuf` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | — |
+| `alen` | `int` | — |
+| `addr` | `c.lmx_network_extra_cares_readonly_void_28c9004bd2` | — |
+| `addrlen` | `int` | — |
+| `family` | `int` | — |
+| `host` | `c.lmx_network_extra_cares_struct_hostent_3866dc66e1` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_ptr_reply ( const unsigned char * abuf , int alen , const void * addr , int addrlen , int family , struct hostent * * host )
@@ -2931,7 +2933,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_ptr_reply ( 
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_dns_parse ) int`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `ares_parse_ptr_reply`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [ares.h:1117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1117)
 
@@ -2943,11 +2945,11 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_ptr_reply ( 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `abuf` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `alen` | `int` | Параметр исходного C-объявления. |
-| `soa_out` | `struct ares_soa_reply * *` | Параметр исходного C-объявления. |
+| `abuf` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | — |
+| `alen` | `int` | — |
+| `soa_out` | `c.lmx_network_extra_cares_struct_ares_soa_reply_0184a09d45` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_soa_reply ( const unsigned char * abuf , int alen , struct ares_soa_reply * * soa_out )
@@ -2955,7 +2957,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_soa_reply ( 
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_dns_parse ) int`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `ares_parse_soa_reply`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [ares.h:1139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1139)
 
@@ -2967,11 +2969,11 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_soa_reply ( 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `abuf` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `alen` | `int` | Параметр исходного C-объявления. |
-| `srv_out` | `struct ares_srv_reply * *` | Параметр исходного C-объявления. |
+| `abuf` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | — |
+| `alen` | `int` | — |
+| `srv_out` | `c.lmx_network_extra_cares_struct_ares_srv_reply_b84645e418` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_srv_reply ( const unsigned char * abuf , int alen , struct ares_srv_reply * * srv_out )
@@ -2979,7 +2981,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_srv_reply ( 
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_dns_parse ) int`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `ares_parse_srv_reply`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [ares.h:1124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1124)
 
@@ -2991,11 +2993,11 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_srv_reply ( 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `abuf` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `alen` | `int` | Параметр исходного C-объявления. |
-| `txt_out` | `struct ares_txt_reply * *` | Параметр исходного C-объявления. |
+| `abuf` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | — |
+| `alen` | `int` | — |
+| `txt_out` | `c.lmx_network_extra_cares_struct_ares_txt_reply_61982af07f` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_txt_reply ( const unsigned char * abuf , int alen , struct ares_txt_reply * * txt_out )
@@ -3003,7 +3005,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_txt_reply ( 
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_dns_parse ) int`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `ares_parse_txt_reply`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [ares.h:1130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1130)
 
@@ -3015,11 +3017,11 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_txt_reply ( 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `abuf` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `alen` | `int` | Параметр исходного C-объявления. |
-| `txt_out` | `struct ares_txt_ext * *` | Параметр исходного C-объявления. |
+| `abuf` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | — |
+| `alen` | `int` | — |
+| `txt_out` | `c.lmx_network_extra_cares_struct_ares_txt_ext_d9cbff769b` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_txt_reply_ext ( const unsigned char * abuf , int alen , struct ares_txt_ext * * txt_out )
@@ -3027,7 +3029,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_txt_reply_ex
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_dns_parse ) int`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `ares_parse_txt_reply_ext`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [ares.h:1133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1133)
 
@@ -3039,11 +3041,11 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_txt_reply_ex
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `abuf` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `alen` | `int` | Параметр исходного C-объявления. |
-| `uri_out` | `struct ares_uri_reply * *` | Параметр исходного C-объявления. |
+| `abuf` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | — |
+| `alen` | `int` | — |
+| `uri_out` | `c.lmx_network_extra_cares_struct_ares_uri_reply_a433f1ad81` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_uri_reply ( const unsigned char * abuf , int alen , struct ares_uri_reply * * uri_out )
@@ -3051,7 +3053,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_uri_reply ( 
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_dns_parse ) int`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `ares_parse_uri_reply`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [ares.h:1142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1142)
 
@@ -3063,11 +3065,11 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_uri_reply ( 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Параметр исходного C-объявления. |
-| `read_fds` | `fd_set *` | Параметр исходного C-объявления. |
-| `write_fds` | `fd_set *` | Параметр исходного C-объявления. |
+| `channel` | `@c.ares_channel_t` | — |
+| `read_fds` | `@c.fd_set` | — |
+| `write_fds` | `@c.fd_set` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_process_fds ) void ares_process ( ares_channel_t * channel , fd_set * read_fds , fd_set * write_fds )
@@ -3077,7 +3079,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_process_fds ) void ares_process ( ares_
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_process_fds ) void`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `ares_process`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [ares_process.c:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/src/lib/ares_process.c#L406) · [ares.h:918](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L918)
 
@@ -3087,11 +3089,11 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_process_fds ) void ares_process ( ares_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Параметр исходного C-объявления. |
-| `read_fd` | `ares_socket_t` | Параметр исходного C-объявления. |
-| `write_fd` | `ares_socket_t` | Параметр исходного C-объявления. |
+| `channel` | `@c.ares_channel_t` | — |
+| `read_fd` | `c.ares_socket_t` | — |
+| `write_fd` | `c.ares_socket_t` | — |
 
 ```c
 CARES_EXTERN void ares_process_fd ( ares_channel_t * channel , ares_socket_t read_fd , ares_socket_t write_fd )
@@ -3099,10 +3101,10 @@ CARES_EXTERN void ares_process_fd ( ares_channel_t * channel , ares_socket_t rea
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ares_process_fd`](../net.lm2#L5046):**
 
 ```lm2
-net\dns\cares\ares_process_fd(channel := input_channel; read_fd := input_read_fd; write_fd := input_write_fd)
+net\dns\cares\ares_process_fd(input_channel input_read_fd input_write_fd)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3117,12 +3119,12 @@ net\dns\cares\ares_process_fd(channel := input_channel; read_fd := input_read_fd
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `ares_channel_t *` | [in] Инициализированный канал Ares |
-| `events` | `const ares_fd_events_t *` | [in] array file descriptor с событиями.  Может быть NULL, если нет событий, но может быть timeout для обработки. |
+| `channel` | `@c.ares_channel_t` | [in] Инициализированный канал Ares |
+| `events` | `c.lmx_network_extra_cares_readonly_ares_fd_events_t_b0ad1c39fe` | [in] array file descriptor с событиями.  Может быть NULL, если нет событий, но может быть timeout для обработки. |
 | `nevents` | `size_t` | [in] Количество элементов в array событий.  Может быть 0, если нет событий, но может быть timeout для обработки. |
-| `flags` | `unsigned int` | [in] flag для изменения поведения команды процесса. |
+| `flags` | `unsigned` | [in] flag для изменения поведения команды процесса. |
 
 ```c
 CARES_EXTERN ares_status_t ares_process_fds ( ares_channel_t * channel , const ares_fd_events_t * events , size_t nevents , unsigned int flags )
@@ -3132,10 +3134,10 @@ CARES_EXTERN ares_status_t ares_process_fds ( ares_channel_t * channel , const a
 
 **Результат:** ARES_ENOMEM при нехватке memory, ARES_EFORMERR при неправильном использовании, в противном случае ARES_SUCCESS
 
-**Форма вызова:**
+**Форма вызова [`ares_process_fds`](../net.lm2#L5109):**
 
 ```lm2
-net\dns\cares\ares_process_fds(channel := input_channel; events := input_events; nevents := input_nevents; flags := input_flags)
+net\dns\cares\ares_process_fds(input_channel input_events input_nevents input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3148,9 +3150,9 @@ net\dns\cares\ares_process_fds(channel := input_channel; events := input_events;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Параметр исходного C-объявления. |
+| `channel` | `@c.ares_channel_t` | — |
 
 ```c
 CARES_EXTERN void ares_process_pending_write ( ares_channel_t * channel )
@@ -3158,10 +3160,10 @@ CARES_EXTERN void ares_process_pending_write ( ares_channel_t * channel )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ares_process_pending_write`](../net.lm2#L5781):**
 
 ```lm2
-net\dns\cares\ares_process_pending_write(channel := input_channel)
+net\dns\cares\ares_process_pending_write(input_channel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3176,14 +3178,14 @@ net\dns\cares\ares_process_pending_write(channel := input_channel)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Параметр исходного C-объявления. |
-| `name` | `const char *` | Параметр исходного C-объявления. |
-| `dnsclass` | `int` | Параметр исходного C-объявления. |
-| `type` | `int` | Параметр исходного C-объявления. |
-| `callback` | `ares_callback` | Параметр исходного C-объявления. |
-| `arg` | `void *` | Параметр исходного C-объявления. |
+| `channel` | `@c.ares_channel_t` | — |
+| `name` | `c.lmx_network_extra_cares_readonly_char_0fe7ee42a3` | — |
+| `dnsclass` | `int` | — |
+| `type` | `int` | — |
+| `callback` | `c.ares_callback` | — |
+| `arg` | `@` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_query_dnsrec ) void ares_query ( ares_channel_t * channel , const char * name , int dnsclass , int type , ares_callback callback , void * arg )
@@ -3191,7 +3193,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_query_dnsrec ) void ares_query ( ares_c
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_query_dnsrec ) void`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `ares_query`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [ares.h:844](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L844)
 
@@ -3203,15 +3205,15 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_query_dnsrec ) void ares_query ( ares_c
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `ares_channel_t *` | [in] pointer на канал, по которому будут отправляться запросы. |
-| `name` | `const char *` | [in] Имя запроса |
-| `dnsclass` | `ares_dns_class_t` | [in] DNS class |
-| `type` | `ares_dns_rec_type_t` | [in] DNS type record |
-| `callback` | `ares_callback_dnsrec` | [in] callback, вызываемая при завершении или сбое последовательности запроса. |
-| `arg` | `void *` | [in] Дополнительный argument, передаваемый в callback. |
-| `qid` | `unsigned short *` | [out] Запрос ID |
+| `channel` | `@c.ares_channel_t` | [in] pointer на канал, по которому будут отправляться запросы. |
+| `name` | `c.lmx_network_extra_cares_readonly_char_0fe7ee42a3` | [in] Имя запроса |
+| `dnsclass` | `c.ares_dns_class_t` | [in] DNS class |
+| `type` | `c.ares_dns_rec_type_t` | [in] DNS type record |
+| `callback` | `c.ares_callback_dnsrec` | [in] callback, вызываемая при завершении или сбое последовательности запроса. |
+| `arg` | `@` | [in] Дополнительный argument, передаваемый в callback. |
+| `qid` | `c.lmx_network_extra_cares_unsigned_short_72bb1968b1` | [out] Запрос ID |
 
 ```c
 CARES_EXTERN ares_status_t ares_query_dnsrec ( ares_channel_t * channel , const char * name , ares_dns_class_t dnsclass , ares_dns_rec_type_t type , ares_callback_dnsrec callback , void * arg , unsigned short * qid )
@@ -3221,10 +3223,10 @@ CARES_EXTERN ares_status_t ares_query_dnsrec ( ares_channel_t * channel , const 
 
 **Результат:** Один из status code c-ares.
 
-**Форма вызова:**
+**Форма вызова [`ares_query_dnsrec`](../net.lm2#L5150):**
 
 ```lm2
-net\dns\cares\ares_query_dnsrec(channel := input_channel; name := input_name; dnsclass := input_dnsclass; type := input_type; callback := input_callback; arg := input_arg; qid := input_qid)
+net\dns\cares\ares_query_dnsrec(input_channel input_name input_dnsclass input_type input_callback input_arg input_qid)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3237,9 +3239,9 @@ net\dns\cares\ares_query_dnsrec(channel := input_channel; name := input_name; dn
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `const ares_channel_t *` | [in] Инициализированный канал Ares |
+| `channel` | `c.lmx_network_extra_cares_readonly_ares_channel_t_f8a8932e90` | [in] Инициализированный канал Ares |
 
 ```c
 CARES_EXTERN size_t ares_queue_active_queries ( const ares_channel_t * channel )
@@ -3249,10 +3251,10 @@ CARES_EXTERN size_t ares_queue_active_queries ( const ares_channel_t * channel )
 
 **Результат:** Количество активных запросов к серверам
 
-**Форма вызова:**
+**Форма вызова [`ares_queue_active_queries`](../net.lm2#L4369):**
 
 ```lm2
-net\dns\cares\ares_queue_active_queries(channel := input_channel)
+net\dns\cares\ares_queue_active_queries(input_channel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3265,9 +3267,9 @@ net\dns\cares\ares_queue_active_queries(channel := input_channel)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `ares_channel_t *` | [in] Инициализированный канал Ares |
+| `channel` | `@c.ares_channel_t` | [in] Инициализированный канал Ares |
 | `timeout_ms` | `int` | [in] Количество миллисекунд ожидания опустошения queue. -1 для бесконечности. |
 
 ```c
@@ -3280,10 +3282,10 @@ CARES_EXTERN ares_status_t ares_queue_wait_empty ( ares_channel_t * channel , in
 
 **Результат:** ARES_ENOTIMP, если не реализована поддержка потоков, ARES_ETIMEOUT, если истекает запрошенный timeout, ARES_SUCCESS, когда queue пуста.
 
-**Форма вызова:**
+**Форма вызова [`ares_queue_wait_empty`](../net.lm2#L5294):**
 
 ```lm2
-net\dns\cares\ares_queue_wait_empty(channel := input_channel; timeout_ms := input_timeout_ms)
+net\dns\cares\ares_queue_wait_empty(input_channel input_timeout_ms)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3296,9 +3298,9 @@ net\dns\cares\ares_queue_wait_empty(channel := input_channel; timeout_ms := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Параметр исходного C-объявления. |
+| `channel` | `@c.ares_channel_t` | — |
 
 ```c
 CARES_EXTERN ares_status_t ares_reinit ( ares_channel_t * channel )
@@ -3306,10 +3308,10 @@ CARES_EXTERN ares_status_t ares_reinit ( ares_channel_t * channel )
 
 **Native result:** `ares_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`ares_reinit`](../net.lm2#L5761):**
 
 ```lm2
-net\dns\cares\ares_reinit(channel := input_channel)
+net\dns\cares\ares_reinit(input_channel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3324,11 +3326,11 @@ net\dns\cares\ares_reinit(channel := input_channel)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `const ares_channel_t *` | Параметр исходного C-объявления. |
-| `options` | `struct ares_options *` | Параметр исходного C-объявления. |
-| `optmask` | `int *` | Параметр исходного C-объявления. |
+| `channel` | `c.lmx_network_extra_cares_readonly_ares_channel_t_f8a8932e90` | — |
+| `options` | `c.lmx_network_extra_cares_struct_ares_options_fcf31e049a` | — |
+| `optmask` | `@int` | — |
 
 ```c
 CARES_EXTERN int ares_save_options ( const ares_channel_t * channel , struct ares_options * options , int * optmask )
@@ -3336,10 +3338,10 @@ CARES_EXTERN int ares_save_options ( const ares_channel_t * channel , struct are
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ares_save_options`](../net.lm2#L4592):**
 
 ```lm2
-net\dns\cares\ares_save_options(channel := input_channel; options := input_options; optmask := input_optmask)
+net\dns\cares\ares_save_options(input_channel input_options input_optmask)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3354,14 +3356,14 @@ net\dns\cares\ares_save_options(channel := input_channel; options := input_optio
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Параметр исходного C-объявления. |
-| `name` | `const char *` | Параметр исходного C-объявления. |
-| `dnsclass` | `int` | Параметр исходного C-объявления. |
-| `type` | `int` | Параметр исходного C-объявления. |
-| `callback` | `ares_callback` | Параметр исходного C-объявления. |
-| `arg` | `void *` | Параметр исходного C-объявления. |
+| `channel` | `@c.ares_channel_t` | — |
+| `name` | `c.lmx_network_extra_cares_readonly_char_0fe7ee42a3` | — |
+| `dnsclass` | `int` | — |
+| `type` | `int` | — |
+| `callback` | `c.ares_callback` | — |
+| `arg` | `@` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_search_dnsrec ) void ares_search ( ares_channel_t * channel , const char * name , int dnsclass , int type , ares_callback callback , void * arg )
@@ -3371,7 +3373,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_search_dnsrec ) void ares_search ( ares
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_search_dnsrec ) void`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `ares_search`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [ares_search.c:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/src/lib/ares_search.c#L428) · [ares.h:867](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L867)
 
@@ -3381,12 +3383,12 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_search_dnsrec ) void ares_search ( ares
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `ares_channel_t *` | [in] pointer на канал, по которому будут отправляться запросы. |
-| `dnsrec` | `const ares_dns_record_t *` | [in] pointer на инициализированный и заполненный object record DNS. |
-| `callback` | `ares_callback_dnsrec` | [in] callback, вызываемая при завершении или сбое последовательности запроса. |
-| `arg` | `void *` | [in] Дополнительный argument, передаваемый в callback. |
+| `channel` | `@c.ares_channel_t` | [in] pointer на канал, по которому будут отправляться запросы. |
+| `dnsrec` | `c.lmx_network_extra_cares_readonly_ares_dns_record_t_b7e90a761c` | [in] pointer на инициализированный и заполненный object record DNS. |
+| `callback` | `c.ares_callback_dnsrec` | [in] callback, вызываемая при завершении или сбое последовательности запроса. |
+| `arg` | `@` | [in] Дополнительный argument, передаваемый в callback. |
 
 ```c
 CARES_EXTERN ares_status_t ares_search_dnsrec ( ares_channel_t * channel , const ares_dns_record_t * dnsrec , ares_callback_dnsrec callback , void * arg )
@@ -3398,10 +3400,10 @@ CARES_EXTERN ares_status_t ares_search_dnsrec ( ares_channel_t * channel , const
 
 **Результат:** Один из status code c-ares.  Во всех случаях, за исключением ARES_EFORMERR из-за неправильного использования, этот error code также будет отправлен в предоставленный callback.
 
-**Форма вызова:**
+**Форма вызова [`ares_search_dnsrec`](../net.lm2#L5087):**
 
 ```lm2
-net\dns\cares\ares_search_dnsrec(channel := input_channel; dnsrec := input_dnsrec; callback := input_callback; arg := input_arg)
+net\dns\cares\ares_search_dnsrec(input_channel input_dnsrec input_callback input_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3414,13 +3416,13 @@ net\dns\cares\ares_search_dnsrec(channel := input_channel; dnsrec := input_dnsre
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Параметр исходного C-объявления. |
-| `qbuf` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `qlen` | `int` | Параметр исходного C-объявления. |
-| `callback` | `ares_callback` | Параметр исходного C-объявления. |
-| `arg` | `void *` | Параметр исходного C-объявления. |
+| `channel` | `@c.ares_channel_t` | — |
+| `qbuf` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | — |
+| `qlen` | `int` | — |
+| `callback` | `c.ares_callback` | — |
+| `arg` | `@` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_send_dnsrec ) void ares_send ( ares_channel_t * channel , const unsigned char * qbuf , int qlen , ares_callback callback , void * arg )
@@ -3428,7 +3430,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_send_dnsrec ) void ares_send ( ares_cha
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_send_dnsrec ) void`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `ares_send`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [ares.h:824](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L824)
 
@@ -3440,13 +3442,13 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_send_dnsrec ) void ares_send ( ares_cha
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `ares_channel_t *` | [in] pointer на канал, по которому будут отправляться запросы. |
-| `dnsrec` | `const ares_dns_record_t *` | [in] DNS record для отправки |
-| `callback` | `ares_callback_dnsrec` | [in] callback, вызываемая при завершении или сбое последовательности запроса. |
-| `arg` | `void *` | [in] Дополнительный argument, передаваемый в callback. |
-| `qid` | `unsigned short *` | [out] Запрос ID |
+| `channel` | `@c.ares_channel_t` | [in] pointer на канал, по которому будут отправляться запросы. |
+| `dnsrec` | `c.lmx_network_extra_cares_readonly_ares_dns_record_t_b7e90a761c` | [in] DNS record для отправки |
+| `callback` | `c.ares_callback_dnsrec` | [in] callback, вызываемая при завершении или сбое последовательности запроса. |
+| `arg` | `@` | [in] Дополнительный argument, передаваемый в callback. |
+| `qid` | `c.lmx_network_extra_cares_unsigned_short_72bb1968b1` | [out] Запрос ID |
 
 ```c
 CARES_EXTERN ares_status_t ares_send_dnsrec ( ares_channel_t * channel , const ares_dns_record_t * dnsrec , ares_callback_dnsrec callback , void * arg , unsigned short * qid )
@@ -3456,10 +3458,10 @@ CARES_EXTERN ares_status_t ares_send_dnsrec ( ares_channel_t * channel , const a
 
 **Результат:** Один из status code c-ares.
 
-**Форма вызова:**
+**Форма вызова [`ares_send_dnsrec`](../net.lm2#L5067):**
 
 ```lm2
-net\dns\cares\ares_send_dnsrec(channel := input_channel; dnsrec := input_dnsrec; callback := input_callback; arg := input_arg; qid := input_qid)
+net\dns\cares\ares_send_dnsrec(input_channel input_dnsrec input_callback input_arg input_qid)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3472,10 +3474,10 @@ net\dns\cares\ares_send_dnsrec(channel := input_channel; dnsrec := input_dnsrec;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Параметр исходного C-объявления. |
-| `local_dev_name` | `const char *` | Параметр исходного C-объявления. |
+| `channel` | `@c.ares_channel_t` | — |
+| `local_dev_name` | `c.lmx_network_extra_cares_readonly_char_0fe7ee42a3` | — |
 
 ```c
 CARES_EXTERN void ares_set_local_dev ( ares_channel_t * channel , const char * local_dev_name )
@@ -3485,10 +3487,10 @@ local_dev_name должен заканчиваться нулем.
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ares_set_local_dev`](../net.lm2#L5181):**
 
 ```lm2
-net\dns\cares\ares_set_local_dev(channel := input_channel; local_dev_name := input_local_dev_name)
+net\dns\cares\ares_set_local_dev(input_channel input_local_dev_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3501,10 +3503,10 @@ net\dns\cares\ares_set_local_dev(channel := input_channel; local_dev_name := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Параметр исходного C-объявления. |
-| `local_ip` | `unsigned int` | Параметр исходного C-объявления. |
+| `channel` | `@c.ares_channel_t` | — |
+| `local_ip` | `unsigned` | — |
 
 ```c
 CARES_EXTERN void ares_set_local_ip4 ( ares_channel_t * channel , unsigned int local_ip )
@@ -3514,10 +3516,10 @@ CARES_EXTERN void ares_set_local_ip4 ( ares_channel_t * channel , unsigned int l
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ares_set_local_ip4`](../net.lm2#L5307):**
 
 ```lm2
-net\dns\cares\ares_set_local_ip4(channel := input_channel; local_ip := input_local_ip)
+net\dns\cares\ares_set_local_ip4(input_channel input_local_ip)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3530,10 +3532,10 @@ net\dns\cares\ares_set_local_ip4(channel := input_channel; local_ip := input_loc
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Параметр исходного C-объявления. |
-| `local_ip6` | `const unsigned char *` | Параметр исходного C-объявления. |
+| `channel` | `@c.ares_channel_t` | — |
+| `local_ip6` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | — |
 
 ```c
 CARES_EXTERN void ares_set_local_ip6 ( ares_channel_t * channel , const unsigned char * local_ip6 )
@@ -3543,10 +3545,10 @@ local_ip6 должен иметь длину 16 byte.
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ares_set_local_ip6`](../net.lm2#L5260):**
 
 ```lm2
-net\dns\cares\ares_set_local_ip6(channel := input_channel; local_ip6 := input_local_ip6)
+net\dns\cares\ares_set_local_ip6(input_channel input_local_ip6)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3559,11 +3561,11 @@ net\dns\cares\ares_set_local_ip6(channel := input_channel; local_ip6 := input_lo
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Параметр исходного C-объявления. |
-| `callback` | `ares_pending_write_cb` | Параметр исходного C-объявления. |
-| `user_data` | `void *` | Параметр исходного C-объявления. |
+| `channel` | `@c.ares_channel_t` | — |
+| `callback` | `c.ares_pending_write_cb` | — |
+| `user_data` | `@` | — |
 
 ```c
 CARES_EXTERN void ares_set_pending_write_cb ( ares_channel_t * channel , ares_pending_write_cb callback , void * user_data )
@@ -3571,10 +3573,10 @@ CARES_EXTERN void ares_set_pending_write_cb ( ares_channel_t * channel , ares_pe
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ares_set_pending_write_cb`](../net.lm2#L4994):**
 
 ```lm2
-net\dns\cares\ares_set_pending_write_cb(channel := input_channel; callback := input_callback; user_data := input_user_data)
+net\dns\cares\ares_set_pending_write_cb(input_channel input_callback input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3589,11 +3591,11 @@ net\dns\cares\ares_set_pending_write_cb(channel := input_channel; callback := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Параметр исходного C-объявления. |
-| `callback` | `ares_server_state_callback` | Параметр исходного C-объявления. |
-| `user_data` | `void *` | Параметр исходного C-объявления. |
+| `channel` | `@c.ares_channel_t` | — |
+| `callback` | `c.ares_server_state_callback` | — |
+| `user_data` | `@` | — |
 
 ```c
 CARES_EXTERN void ares_set_server_state_callback ( ares_channel_t * channel , ares_server_state_callback callback , void * user_data )
@@ -3601,10 +3603,10 @@ CARES_EXTERN void ares_set_server_state_callback ( ares_channel_t * channel , ar
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ares_set_server_state_callback`](../net.lm2#L5007):**
 
 ```lm2
-net\dns\cares\ares_set_server_state_callback(channel := input_channel; callback := input_callback; user_data := input_user_data)
+net\dns\cares\ares_set_server_state_callback(input_channel input_callback input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3619,10 +3621,10 @@ net\dns\cares\ares_set_server_state_callback(channel := input_channel; callback 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Параметр исходного C-объявления. |
-| `servers` | `const struct ares_addr_node *` | Параметр исходного C-объявления. |
+| `channel` | `@c.ares_channel_t` | — |
+| `servers` | `c.lmx_network_extra_cares_readonly_struct_ares_addr_node_583a79608b` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_set_servers_csv ) int ares_set_servers ( ares_channel_t * channel , const struct ares_addr_node * servers )
@@ -3630,7 +3632,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_set_servers_csv ) int ares_set_servers 
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_set_servers_csv ) int`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `ares_set_servers`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [ares.h:1176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1176)
 
@@ -3642,10 +3644,10 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_set_servers_csv ) int ares_set_servers 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Параметр исходного C-объявления. |
-| `servers` | `const char *` | Параметр исходного C-объявления. |
+| `channel` | `@c.ares_channel_t` | — |
+| `servers` | `c.lmx_network_extra_cares_readonly_char_0fe7ee42a3` | — |
 
 ```c
 CARES_EXTERN int ares_set_servers_csv ( ares_channel_t * channel , const char * servers )
@@ -3657,10 +3659,10 @@ format входящей string: хост[:порт][,хост[:порт]]...
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ares_set_servers_csv`](../net.lm2#L5193):**
 
 ```lm2
-net\dns\cares\ares_set_servers_csv(channel := input_channel; servers := input_servers)
+net\dns\cares\ares_set_servers_csv(input_channel input_servers)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3673,10 +3675,10 @@ net\dns\cares\ares_set_servers_csv(channel := input_channel; servers := input_se
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Параметр исходного C-объявления. |
-| `servers` | `const struct ares_addr_port_node *` | Параметр исходного C-объявления. |
+| `channel` | `@c.ares_channel_t` | — |
+| `servers` | `c.lmx_network_extra_cares_readonly_struct_ares_addr_port_node_8f0e779ea3` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_set_servers_ports_csv ) int ares_set_servers_ports ( ares_channel_t * channel , const struct ares_addr_port_node * servers )
@@ -3684,7 +3686,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_set_servers_ports_csv ) int ares_set_se
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_set_servers_ports_csv ) int`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `ares_set_servers_ports`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [ares.h:1181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1181)
 
@@ -3696,10 +3698,10 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_set_servers_ports_csv ) int ares_set_se
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Параметр исходного C-объявления. |
-| `servers` | `const char *` | Параметр исходного C-объявления. |
+| `channel` | `@c.ares_channel_t` | — |
+| `servers` | `c.lmx_network_extra_cares_readonly_char_0fe7ee42a3` | — |
 
 ```c
 CARES_EXTERN int ares_set_servers_ports_csv ( ares_channel_t * channel , const char * servers )
@@ -3707,10 +3709,10 @@ CARES_EXTERN int ares_set_servers_ports_csv ( ares_channel_t * channel , const c
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ares_set_servers_ports_csv`](../net.lm2#L5199):**
 
 ```lm2
-net\dns\cares\ares_set_servers_ports_csv(channel := input_channel; servers := input_servers)
+net\dns\cares\ares_set_servers_ports_csv(input_channel input_servers)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3725,11 +3727,11 @@ net\dns\cares\ares_set_servers_ports_csv(channel := input_channel; servers := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Параметр исходного C-объявления. |
-| `callback` | `ares_sock_create_callback` | Параметр исходного C-объявления. |
-| `user_data` | `void *` | Параметр исходного C-объявления. |
+| `channel` | `@c.ares_channel_t` | — |
+| `callback` | `c.ares_sock_create_callback` | — |
+| `user_data` | `@` | — |
 
 ```c
 CARES_EXTERN void ares_set_socket_callback ( ares_channel_t * channel , ares_sock_create_callback callback , void * user_data )
@@ -3737,10 +3739,10 @@ CARES_EXTERN void ares_set_socket_callback ( ares_channel_t * channel , ares_soc
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ares_set_socket_callback`](../net.lm2#L5033):**
 
 ```lm2
-net\dns\cares\ares_set_socket_callback(channel := input_channel; callback := input_callback; user_data := input_user_data)
+net\dns\cares\ares_set_socket_callback(input_channel input_callback input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3755,11 +3757,11 @@ net\dns\cares\ares_set_socket_callback(channel := input_channel; callback := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Параметр исходного C-объявления. |
-| `callback` | `ares_sock_config_callback` | Параметр исходного C-объявления. |
-| `user_data` | `void *` | Параметр исходного C-объявления. |
+| `channel` | `@c.ares_channel_t` | — |
+| `callback` | `c.ares_sock_config_callback` | — |
+| `user_data` | `@` | — |
 
 ```c
 CARES_EXTERN void ares_set_socket_configure_callback ( ares_channel_t * channel , ares_sock_config_callback callback , void * user_data )
@@ -3767,10 +3769,10 @@ CARES_EXTERN void ares_set_socket_configure_callback ( ares_channel_t * channel 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ares_set_socket_configure_callback`](../net.lm2#L5020):**
 
 ```lm2
-net\dns\cares\ares_set_socket_configure_callback(channel := input_channel; callback := input_callback; user_data := input_user_data)
+net\dns\cares\ares_set_socket_configure_callback(input_channel input_callback input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3785,11 +3787,11 @@ net\dns\cares\ares_set_socket_configure_callback(channel := input_channel; callb
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Параметр исходного C-объявления. |
-| `funcs` | `const struct ares_socket_functions *` | Параметр исходного C-объявления. |
-| `user_data` | `void *` | Параметр исходного C-объявления. |
+| `channel` | `@c.ares_channel_t` | — |
+| `funcs` | `c.lmx_network_extra_cares_readonly_struct_ares_socket_functions_995bb39aa2` | — |
+| `user_data` | `@` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_set_socket_functions_ex ) void ares_set_socket_functions ( ares_channel_t * channel , const struct ares_socket_functions * funcs , void * user_data )
@@ -3797,7 +3799,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_set_socket_functions_ex ) void ares_set
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_set_socket_functions_ex ) void`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `ares_set_socket_functions`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [ares.h:579](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L579)
 
@@ -3809,11 +3811,11 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_set_socket_functions_ex ) void ares_set
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `ares_channel_t *` | [in] Инициализированный канал c-ares. |
-| `funcs` | `const struct ares_socket_functions_ex *` | [in] structure, регистрирующая реализации различных function.  См. определение structure. Это будет продублировано и не обязательно должно существовать после жизни этого вызова. |
-| `user_data` | `void *` | [in] Пользовательские данные, которые будут передаваться при каждом вызове зарегистрированных callback. |
+| `channel` | `@c.ares_channel_t` | [in] Инициализированный канал c-ares. |
+| `funcs` | `c.lmx_network_extra_cares_readonly_struct_ares_socket_functions_ex_6172c24334` | [in] structure, регистрирующая реализации различных function.  См. определение structure. Это будет продублировано и не обязательно должно существовать после жизни этого вызова. |
+| `user_data` | `@` | [in] Пользовательские данные, которые будут передаваться при каждом вызове зарегистрированных callback. |
 
 ```c
 CARES_EXTERN ares_status_t ares_set_socket_functions_ex ( ares_channel_t * channel , const struct ares_socket_functions_ex * funcs , void * user_data )
@@ -3823,10 +3825,10 @@ CARES_EXTERN ares_status_t ares_set_socket_functions_ex ( ares_channel_t * chann
 
 **Результат:** ARES_SUCCESS в случае успеха или другой error code, например ARES_EFORMERR, в случае неправильного использования.
 
-**Форма вызова:**
+**Форма вызова [`ares_set_socket_functions_ex`](../net.lm2#L5229):**
 
 ```lm2
-net\dns\cares\ares_set_socket_functions_ex(channel := input_channel; funcs := input_funcs; user_data := input_user_data)
+net\dns\cares\ares_set_socket_functions_ex(input_channel input_funcs input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3839,10 +3841,10 @@ net\dns\cares\ares_set_socket_functions_ex(channel := input_channel; funcs := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Параметр исходного C-объявления. |
-| `sortstr` | `const char *` | Параметр исходного C-объявления. |
+| `channel` | `@c.ares_channel_t` | — |
+| `sortstr` | `c.lmx_network_extra_cares_readonly_char_0fe7ee42a3` | — |
 
 ```c
 CARES_EXTERN int ares_set_sortlist ( ares_channel_t * channel , const char * sortstr )
@@ -3850,10 +3852,10 @@ CARES_EXTERN int ares_set_sortlist ( ares_channel_t * channel , const char * sor
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ares_set_sortlist`](../net.lm2#L5210):**
 
 ```lm2
-net\dns\cares\ares_set_sortlist(channel := input_channel; sortstr := input_sortstr)
+net\dns\cares\ares_set_sortlist(input_channel input_sortstr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3868,9 +3870,9 @@ net\dns\cares\ares_set_sortlist(channel := input_channel; sortstr := input_sorts
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `code` | `int` | Параметр исходного C-объявления. |
+| `code` | `int` | — |
 
 ```c
 CARES_EXTERN const char * ares_strerror ( int code )
@@ -3878,10 +3880,10 @@ CARES_EXTERN const char * ares_strerror ( int code )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`ares_strerror`](../net.lm2#L4526):**
 
 ```lm2
-net\dns\cares\ares_strerror(code := input_code)
+net\dns\cares\ares_strerror(input_code)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3906,7 +3908,7 @@ CARES_EXTERN ares_bool_t ares_threadsafety ( void )
 
 **Результат:** ARES_TRUE, если он создан с потокобезопасностью, ARES_FALSE, если нет.
 
-**Форма вызова:**
+**Форма вызова [`ares_threadsafety`](../net.lm2#L5701):**
 
 ```lm2
 net\dns\cares\ares_threadsafety()
@@ -3922,11 +3924,11 @@ net\dns\cares\ares_threadsafety()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `const ares_channel_t *` | Параметр исходного C-объявления. |
-| `maxtv` | `struct timeval *` | Параметр исходного C-объявления. |
-| `tv` | `struct timeval *` | Параметр исходного C-объявления. |
+| `channel` | `c.lmx_network_extra_cares_readonly_ares_channel_t_f8a8932e90` | — |
+| `maxtv` | `c.lmx_network_extra_cares_struct_timeval_500b8cbee9` | — |
+| `tv` | `c.lmx_network_extra_cares_struct_timeval_500b8cbee9` | — |
 
 ```c
 CARES_EXTERN struct timeval * ares_timeout ( const ares_channel_t * channel , struct timeval * maxtv , struct timeval * tv )
@@ -3934,10 +3936,10 @@ CARES_EXTERN struct timeval * ares_timeout ( const ares_channel_t * channel , st
 
 **Native result:** `struct timeval *`.
 
-**Форма вызова:**
+**Форма вызова [`ares_timeout`](../net.lm2#L4606):**
 
 ```lm2
-net\dns\cares\ares_timeout(channel := input_channel; maxtv := input_maxtv; tv := input_tv)
+net\dns\cares\ares_timeout(input_channel input_maxtv input_tv)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3952,9 +3954,9 @@ net\dns\cares\ares_timeout(channel := input_channel; maxtv := input_maxtv; tv :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `version` | `int *` | Параметр исходного C-объявления. |
+| `version` | `@int` | — |
 
 ```c
 CARES_EXTERN const char * ares_version ( int * version )
@@ -3962,10 +3964,10 @@ CARES_EXTERN const char * ares_version ( int * version )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`ares_version`](../net.lm2#L5801):**
 
 ```lm2
-net\dns\cares\ares_version(version := input_version)
+net\dns\cares\ares_version(input_version)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

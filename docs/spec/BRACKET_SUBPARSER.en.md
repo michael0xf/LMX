@@ -175,12 +175,12 @@ The explicit call uses the exact key `60 5B 5D 60` (`` `[]` ``). With equivalent
 
 | Source | Target explicit call |
 | --- | --- |
-| `a[i()]` | `` `[]`(source := a; index := i()) `` |
-| `struct\[myIndex()]field` | `` `[]`(source := struct; occurrence := myIndex(); name := field) `` |
-| `v[lo():hi():step()]` | `` `[]`(source := v; slice := (start: lo(); stop: hi(); step: step())) `` |
+| `a[i()]` | `` `[]`(source := a, index := i()) `` |
+| `struct\[myIndex()]field` | `` `[]`(source := struct, occurrence := myIndex(), name := field) `` |
+| `v[lo():hi():step()]` | `` `[]`(source := v, slice := (start: lo(); stop: hi(); step: step())) `` |
 | `[]` | `` `[]`(items := ()) `` |
-| `[extent()]int` | `` `[]`(base := int; extent := extent()) `` |
-| `A [*1:0] B` | `` `[]`(op := "*"; left := A; right := B; axisRules := (contract: 1 0)) `` |
+| `[extent()]int` | `` `[]`(base := int, extent := extent()) `` |
+| `A [*1:0] B` | `` `[]`(op := "*", left := A, right := B, axisRules := (contract: 1 0)) `` |
 
 The graph preserves internal argument order, absence separately from present emptiness, external operands, depth, TYPE, NAME and the receiving role. `name := field` supplies the written key even if a variable shares the name. Occurrences are counted from zero among the owner's same-named fields. Physical slot access `S[i]` and dense Array coordinates have their own contracts. Reads, writes and address-taking use the selected place.
 

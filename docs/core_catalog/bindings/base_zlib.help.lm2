@@ -48,7 +48,7 @@ C99Help_base_zlib:
             c.uLong: sourceLen
             return: c.uLong
             run:
-                return: archive\zlib\compressBound(sourceLen := sourceLen)
+                return: archive\zlib\compressBound(sourceLen)
     ---
     Tests:
         []char: file "base_zlib.help.lm2"
@@ -62,7 +62,7 @@ C99Help_base_zlib:
             return: int
             check:
                 c.uLong: input00_00 sourceLen
-                c.uLong: actual00 C99Help_base_zlib\Examples\usage\run(sourceLen := input00_00)
+                c.uLong: actual00 C99Help_base_zlib\Examples\usage\run(input00_00)
                 if: actual00 != (113)
                     return: 0
                 return: 1

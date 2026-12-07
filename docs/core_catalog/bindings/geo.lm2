@@ -20,7 +20,7 @@ geo:
                     #   B (c2AABB)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_1f7619bffab42ace
                     c2AABBtoAABB:
-                        return: c.c2AABBtoAABB(A; B)
+                        return: c.c2AABBtoAABB(A B)
             ---
             c_c2Capsule:
                 AB_to_int:
@@ -32,7 +32,7 @@ geo:
                     #   B (c2Capsule)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_52b77997513b0e97
                     c2CapsuletoCapsule:
-                        return: c.c2CapsuletoCapsule(A; B)
+                        return: c.c2CapsuletoCapsule(A B)
             ---
             c_c2Circle:
                 AB_to_int:
@@ -45,7 +45,7 @@ geo:
                     # boolean collision detection these versions are faster than the manifold versions, but only give a YES/NO result
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_c7c06695b6a0cf60
                     c2CircletoCircle:
-                        return: c.c2CircletoCircle(A; B)
+                        return: c.c2CircletoCircle(A B)
             ---
             c_c2h:
                 h_to_c_c2v:
@@ -68,13 +68,13 @@ geo:
                     #   b (c2m)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_b0e6e39224bd9ad0
                     c2Mulmm:
-                        return: c.c2Mulmm(a; b)
+                        return: c.c2Mulmm(a b)
                     # Arguments:
                     #   a (c2m)
                     #   b (c2m)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_17a42b77ed2e75aa
                     c2MulmmT:
-                        return: c.c2MulmmT(a; b)
+                        return: c.c2MulmmT(a b)
             ---
             c_c2r:
                 ab:
@@ -86,13 +86,13 @@ geo:
                     #   b (c2r)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_3bea752901c588eb
                     c2Mulrr:
-                        return: c.c2Mulrr(a; b)
+                        return: c.c2Mulrr(a b)
                     # Arguments:
                     #   a (c2r)
                     #   b (c2r)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_641d7d6099c28a85
                     c2MulrrT:
-                        return: c.c2MulrrT(a; b)
+                        return: c.c2MulrrT(a b)
                 ---
                 r_to_c_c2v:
                     c.c2r: r
@@ -154,7 +154,7 @@ geo:
                     #   hi (c2v)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_bbeb0aef16e7b22b
                     c2Clampv:
-                        return: c.c2Clampv(a; lo; hi)
+                        return: c.c2Clampv(a lo hi)
                 ---
                 a_to_float:
                     c.c2v: a
@@ -184,31 +184,31 @@ geo:
                     #   b (c2v)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_ca799efe0a30c69f
                     c2Add:
-                        return: c.c2Add(a; b)
+                        return: c.c2Add(a b)
                     # Arguments:
                     #   a (c2v)
                     #   b (c2v)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_870fb96f32e3cd08
                     c2Maxv:
-                        return: c.c2Maxv(a; b)
+                        return: c.c2Maxv(a b)
                     # Arguments:
                     #   a (c2v)
                     #   b (c2v)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_cdc81af6b117d57a
                     c2Minv:
-                        return: c.c2Minv(a; b)
+                        return: c.c2Minv(a b)
                     # Arguments:
                     #   a (c2v)
                     #   b (c2v)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_0ea98f9859ae4f14
                     c2Mulvv:
-                        return: c.c2Mulvv(a; b)
+                        return: c.c2Mulvv(a b)
                     # Arguments:
                     #   a (c2v)
                     #   b (c2v)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_2b4562bc06015fea
                     c2Sub:
-                        return: c.c2Sub(a; b)
+                        return: c.c2Sub(a b)
                 ---
                 ab_to_float:
                     c.c2v: a
@@ -219,13 +219,13 @@ geo:
                     #   b (c2v)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_7ac7997858a16472
                     c2Det2:
-                        return: c.c2Det2(a; b)
+                        return: c.c2Det2(a b)
                     # Arguments:
                     #   a (c2v)
                     #   b (c2v)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_88ea02d6ebf2df28
                     c2Dot:
-                        return: c.c2Dot(a; b)
+                        return: c.c2Dot(a b)
             ---
             c_c2x:
                 ab:
@@ -237,13 +237,13 @@ geo:
                     #   b (c2x)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_f3fdfcd919f841f5
                     c2Mulxx:
-                        return: c.c2Mulxx(a; b)
+                        return: c.c2Mulxx(a b)
                     # Arguments:
                     #   a (c2x)
                     #   b (c2x)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_5b04858576c94dd6
                     c2MulxxT:
-                        return: c.c2MulxxT(a; b)
+                        return: c.c2MulxxT(a b)
             ---
             float:
                 radians_to_c_c2r:
@@ -268,7 +268,7 @@ geo:
                     # but for those curious or interested in trying it out here's the details:
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_c53f564f8928f7a7
                     c2V:
-                        return: c.c2V(x; y)
+                        return: c.c2V(x y)
             ---
             mixed_c_c2AABB_c_c2AABB_ref_c_c2Manifold:
                 ABm_to_void:
@@ -281,7 +281,7 @@ geo:
                     #   m (c2Manifold *)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_f7c8f917aa244f58
                     c2AABBtoAABBManifold:
-                        c.c2AABBtoAABBManifold(A; B; m)
+                        c.c2AABBtoAABBManifold(A B m)
             ---
             mixed_c_c2AABB_c_c2Capsule:
                 AB_to_int:
@@ -293,7 +293,7 @@ geo:
                     #   B (c2Capsule)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_caac0f126563c0df
                     c2AABBtoCapsule:
-                        return: c.c2AABBtoCapsule(A; B)
+                        return: c.c2AABBtoCapsule(A B)
             ---
             mixed_c_c2AABB_c_c2Capsule_ref_c_c2Manifold:
                 ABm_to_void:
@@ -306,7 +306,7 @@ geo:
                     #   m (c2Manifold *)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_2164ef3867deaa90
                     c2AABBtoCapsuleManifold:
-                        c.c2AABBtoCapsuleManifold(A; B; m)
+                        c.c2AABBtoCapsuleManifold(A B m)
             ---
             mixed_c_c2AABB_c_lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e_e52fa9bac44b:
                 A_B_bx_to_int:
@@ -320,7 +320,7 @@ geo:
                     #   bx (const c2x *)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_e19f2804269d45a0
                     c2AABBtoPoly:
-                        return: c.c2AABBtoPoly(A; B; bx)
+                        return: c.c2AABBtoPoly(A B bx)
             ---
             mixed_c_c2AABB_c_lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e_f2435f19c130:
                 A_B_bx_m_to_void:
@@ -336,7 +336,7 @@ geo:
                     # Forms a c2Poly and uses c2PolytoPolyManifold
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_05fcbf54452de098
                     c2AABBtoPolyManifold:
-                        c.c2AABBtoPolyManifold(A; B; bx; m)
+                        c.c2AABBtoPolyManifold(A B bx m)
             ---
             mixed_c_c2Capsule_c_c2Capsule_ref_c_c2Manifold:
                 ABm_to_void:
@@ -349,7 +349,7 @@ geo:
                     #   m (c2Manifold *)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_576e713c2fcbef54
                     c2CapsuletoCapsuleManifold:
-                        c.c2CapsuletoCapsuleManifold(A; B; m)
+                        c.c2CapsuletoCapsuleManifold(A B m)
             ---
             mixed_c_c2Capsule_c_lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba_ab783e181168:
                 A_B_bx_to_int:
@@ -363,7 +363,7 @@ geo:
                     #   bx (const c2x *)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_1b96a912e50f5a2c
                     c2CapsuletoPoly:
-                        return: c.c2CapsuletoPoly(A; B; bx)
+                        return: c.c2CapsuletoPoly(A B bx)
             ---
             mixed_c_c2Capsule_c_lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba_bbbf25228a14:
                 A_B_bx_m_to_void:
@@ -378,7 +378,7 @@ geo:
                     #   m (c2Manifold *)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_e243a2dbb850e17d
                     c2CapsuletoPolyManifold:
-                        c.c2CapsuletoPolyManifold(A; B; bx; m)
+                        c.c2CapsuletoPolyManifold(A B bx m)
             ---
             mixed_c_c2Circle_c_c2AABB:
                 AB_to_int:
@@ -390,7 +390,7 @@ geo:
                     #   B (c2AABB)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_1894ad112fcaaf21
                     c2CircletoAABB:
-                        return: c.c2CircletoAABB(A; B)
+                        return: c.c2CircletoAABB(A B)
             ---
             mixed_c_c2Circle_c_c2AABB_ref_c_c2Manifold:
                 ABm_to_void:
@@ -403,7 +403,7 @@ geo:
                     #   m (c2Manifold *)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_be428887cfa981cd
                     c2CircletoAABBManifold:
-                        c.c2CircletoAABBManifold(A; B; m)
+                        c.c2CircletoAABBManifold(A B m)
             ---
             mixed_c_c2Circle_c_c2Capsule:
                 AB_to_int:
@@ -416,7 +416,7 @@ geo:
                     # See: https://randygaul.github.io/math/collision-detection/2014/07/01/Distance-Point-to-Line-Segment.html
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_c819d89ca70b8a41
                     c2CircletoCapsule:
-                        return: c.c2CircletoCapsule(A; B)
+                        return: c.c2CircletoCapsule(A B)
             ---
             mixed_c_c2Circle_c_c2Capsule_ref_c_c2Manifold:
                 ABm_to_void:
@@ -429,7 +429,7 @@ geo:
                     #   m (c2Manifold *)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_9906dc148100cb9c
                     c2CircletoCapsuleManifold:
-                        c.c2CircletoCapsuleManifold(A; B; m)
+                        c.c2CircletoCapsuleManifold(A B m)
             ---
             mixed_c_c2Circle_c_c2Circle_ref_c_c2Manifold:
                 ABm_to_void:
@@ -445,7 +445,7 @@ geo:
                     # from colliding. If no collision occured the count member of the manifold struct is set to 0.
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_61ba49f01970b4b9
                     c2CircletoCircleManifold:
-                        c.c2CircletoCircleManifold(A; B; m)
+                        c.c2CircletoCircleManifold(A B m)
             ---
             mixed_c_c2Circle_c_lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba2_51dd8ab01b45:
                 A_B_bx_m_to_void:
@@ -460,7 +460,7 @@ geo:
                     #   m (c2Manifold *)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_4448a7849196aca6
                     c2CircletoPolyManifold:
-                        c.c2CircletoPolyManifold(A; B; bx; m)
+                        c.c2CircletoPolyManifold(A B bx m)
             ---
             mixed_c_c2Circle_c_lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba2_c03bc8bec1f6:
                 A_B_bx_to_int:
@@ -474,7 +474,7 @@ geo:
                     #   bx (const c2x *)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_7919335e68a0564b
                     c2CircletoPoly:
-                        return: c.c2CircletoPoly(A; B; bx)
+                        return: c.c2CircletoPoly(A B bx)
             ---
             mixed_c_c2Ray_c_c2AABB_ref_c_c2Raycast:
                 A_B_out_to_int:
@@ -488,7 +488,7 @@ geo:
                     #   out (c2Raycast *)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_47d8caef8e09a0e3
                     c2RaytoAABB:
-                        return: c.c2RaytoAABB(A; B; out)
+                        return: c.c2RaytoAABB(A B out)
             ---
             mixed_c_c2Ray_c_c2Capsule_ref_c_c2Raycast:
                 A_B_out_to_int:
@@ -502,7 +502,7 @@ geo:
                     #   out (c2Raycast *)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_22e87aaee1258a76
                     c2RaytoCapsule:
-                        return: c.c2RaytoCapsule(A; B; out)
+                        return: c.c2RaytoCapsule(A B out)
             ---
             mixed_c_c2Ray_c_c2Circle_ref_c_c2Raycast:
                 A_B_out_to_int:
@@ -518,7 +518,7 @@ geo:
                     # param contains no meaningful information if these funcs return 0
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_6e06e5206151a291
                     c2RaytoCircle:
-                        return: c.c2RaytoCircle(A; B; out)
+                        return: c.c2RaytoCircle(A B out)
             ---
             mixed_c_c2Ray_c_lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3_6232126fd0e0:
                 A_B_bx_ptr_out_to_int:
@@ -534,7 +534,7 @@ geo:
                     #   out (c2Raycast *)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_734348796b887bfd
                     c2RaytoPoly:
-                        return: c.c2RaytoPoly(A; B; bx_ptr; out)
+                        return: c.c2RaytoPoly(A B bx_ptr out)
             ---
             mixed_c_c2Ray_c_lmx_bundles_extra_cute_c2_readonly_void_cd3214058c_c_84bddb2f918e:
                 A_B_bx_typeB_out_to_int:
@@ -552,7 +552,7 @@ geo:
                     #   out (c2Raycast *)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_055bc5d59d206cf4
                     c2CastRay:
-                        return: c.c2CastRay(A; B; bx; typeB; out)
+                        return: c.c2CastRay(A B bx typeB out)
             ---
             mixed_c_c2h_c_c2v:
                 hp_to_c_c2v:
@@ -564,7 +564,7 @@ geo:
                     #   p (c2v)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_6ae29fa33ad71b6d
                     c2Project:
-                        return: c.c2Project(h; p)
+                        return: c.c2Project(h p)
                 ---
                 hp_to_float:
                     c.c2h: h
@@ -575,7 +575,7 @@ geo:
                     #   p (c2v)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_12ddcb4e56d43fc9
                     c2Dist:
-                        return: c.c2Dist(h; p)
+                        return: c.c2Dist(h p)
             ---
             mixed_c_c2m_c_c2v:
                 ab_to_c_c2v:
@@ -587,13 +587,13 @@ geo:
                     #   b (c2v)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_306c0ae98c8c896a
                     c2Mulmv:
-                        return: c.c2Mulmv(a; b)
+                        return: c.c2Mulmv(a b)
                     # Arguments:
                     #   a (c2m)
                     #   b (c2v)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_cc3917f65799ab84
                     c2MulmvT:
-                        return: c.c2MulmvT(a; b)
+                        return: c.c2MulmvT(a b)
             ---
             mixed_c_c2r_c_c2v:
                 ab_to_c_c2v:
@@ -605,13 +605,13 @@ geo:
                     #   b (c2v)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_316a29dcf84e3ee7
                     c2Mulrv:
-                        return: c.c2Mulrv(a; b)
+                        return: c.c2Mulrv(a b)
                     # Arguments:
                     #   a (c2r)
                     #   b (c2v)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_3eaeb4232e4f10c3
                     c2MulrvT:
-                        return: c.c2MulrvT(a; b)
+                        return: c.c2MulrvT(a b)
             ---
             mixed_c_c2v_c_c2v_float:
                 a_b_kTol_to_int:
@@ -625,7 +625,7 @@ geo:
                     #   kTol (float)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_a050842712e1f701
                     c2Parallel:
-                        return: c.c2Parallel(a; b; kTol)
+                        return: c.c2Parallel(a b kTol)
                 ---
                 abt:
                     c.c2v: a
@@ -638,7 +638,7 @@ geo:
                     #   t (float)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_49359d19b3e9c8d1
                     c2Lerp:
-                        return: c.c2Lerp(a; b; t)
+                        return: c.c2Lerp(a b t)
             ---
             mixed_c_c2v_c_c2v_float_float:
                 a_b_da_db:
@@ -654,7 +654,7 @@ geo:
                     #   db (float)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_b021649bf645ab0c
                     c2Intersect:
-                        return: c.c2Intersect(a; b; da; db)
+                        return: c.c2Intersect(a b da db)
             ---
             mixed_c_c2v_float:
                 ab:
@@ -666,13 +666,13 @@ geo:
                     #   b (float)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_c81faf46273d02a5
                     c2Div:
-                        return: c.c2Div(a; b)
+                        return: c.c2Div(a b)
                     # Arguments:
                     #   a (c2v)
                     #   b (float)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_131a5aea0bf81ac8
                     c2Mulvs:
-                        return: c.c2Mulvs(a; b)
+                        return: c.c2Mulvs(a b)
                 ---
                 p_radians_to_c_c2x:
                     c.c2v: p
@@ -683,7 +683,7 @@ geo:
                     #   radians (float)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_a57e3a1f847aca53
                     c2Transform:
-                        return: c.c2Transform(p; radians)
+                        return: c.c2Transform(p radians)
             ---
             mixed_c_c2x_c_c2h:
                 ab_to_c_c2h:
@@ -695,13 +695,13 @@ geo:
                     #   b (c2h)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_f865084132de49d5
                     c2Mulxh:
-                        return: c.c2Mulxh(a; b)
+                        return: c.c2Mulxh(a b)
                     # Arguments:
                     #   a (c2x)
                     #   b (c2h)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_26270bc9116224df
                     c2MulxhT:
-                        return: c.c2MulxhT(a; b)
+                        return: c.c2MulxhT(a b)
             ---
             mixed_c_c2x_c_c2v:
                 ab_to_c_c2v:
@@ -713,13 +713,13 @@ geo:
                     #   b (c2v)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_be6ea5534d175035
                     c2Mulxv:
-                        return: c.c2Mulxv(a; b)
+                        return: c.c2Mulxv(a b)
                     # Arguments:
                     #   a (c2x)
                     #   b (c2v)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_cd7217af35070468
                     c2MulxvT:
-                        return: c.c2MulxvT(a; b)
+                        return: c.c2MulxvT(a b)
             ---
             mixed_c_lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3_c_lmx_b_943d1c444866:
                 A_ax_B_bx_m_to_void:
@@ -740,7 +740,7 @@ geo:
                     # the...
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_a31968e15b3df06d
                     c2PolytoPolyManifold:
-                        c.c2PolytoPolyManifold(A; ax; B; bx; m)
+                        c.c2PolytoPolyManifold(A ax B bx m)
             ---
             mixed_c_lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3_c_lmx_b_b82b7408ba53:
                 A_ax_B_bx_to_int:
@@ -756,7 +756,7 @@ geo:
                     #   bx (const c2x *)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_a3a0c33938ca43e7
                     c2PolytoPoly:
-                        return: c.c2PolytoPoly(A; ax; B; bx)
+                        return: c.c2PolytoPoly(A ax B bx)
             ---
             mixed_c_lmx_bundles_extra_cute_c2_readonly_void_cd3214058c_c_C2_TYPE_0faafcccf5df:
                 A_typeA_ax_ptr_B_typeB_bx_ptr_outA_outB_use_radius_iterations_cache_to_float:
@@ -787,7 +787,7 @@ geo:
                     # This is an advanced function, intended to be used by people who know what they're doing.
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_7ceb1872dc84d7b0
                     c2GJK:
-                        return: c.c2GJK(A; typeA; ax_ptr; B; typeB; bx_ptr; outA; outB; use_radius; iterations; cache)
+                        return: c.c2GJK(A typeA ax_ptr B typeB bx_ptr outA outB use_radius iterations cache)
             ---
             mixed_c_lmx_bundles_extra_cute_c2_readonly_void_cd3214058c_c_C2_TYPE_df45a693d876:
                 A_typeA_ax_ptr_vA_B_typeB_bx_ptr_vB_use_radius_to_c_c2TOIResult:
@@ -814,7 +814,7 @@ geo:
                     # This is an advanced function, intended to be used by people who know what they're doing.
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_4702357cd5335eb2
                     c2TOI:
-                        return: c.c2TOI(A; typeA; ax_ptr; vA; B; typeB; bx_ptr; vB; use_radius)
+                        return: c.c2TOI(A typeA ax_ptr vA B typeB bx_ptr vB use_radius)
             ---
             mixed_c_lmx_bundles_extra_cute_c2_readonly_void_cd3214058c_c_lmx_bun_7cb84f078a8f:
                 A_ax_typeA_B_bx_typeB_m_to_void:
@@ -835,7 +835,7 @@ geo:
                     #   m (c2Manifold *)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_4d9fc477aaf8834d
                     c2Collide:
-                        c.c2Collide(A; ax; typeA; B; bx; typeB; m)
+                        c.c2Collide(A ax typeA B bx typeB m)
             ---
             mixed_c_lmx_bundles_extra_cute_c2_readonly_void_cd3214058c_c_lmx_bun_e9c6c1186ed4:
                 A_ax_typeA_B_bx_typeB_to_int:
@@ -859,7 +859,7 @@ geo:
                     # transforms.
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_2a2e753ef9aa55f9
                     c2Collided:
-                        return: c.c2Collided(A; ax; typeA; B; bx; typeB)
+                        return: c.c2Collided(A ax typeA B bx typeB)
             ---
             mixed_float_ref_float_ref_float:
                 radians_s_c_to_void:
@@ -872,7 +872,7 @@ geo:
                     #   c (float *)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_208a01a5937e2dae
                     c2SinCos:
-                        c.c2SinCos(radians; s; c)
+                        c.c2SinCos(radians s c)
             ---
             mixed_ref__c_C2_TYPE_float:
                 shape_type_skin_factor_to_void:
@@ -886,7 +886,7 @@ geo:
                     # Inflating a shape.
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_eadfeede3e68a243
                     c2Inflate:
-                        c.c2Inflate(shape; type; skin_factor)
+                        c.c2Inflate(shape type skin_factor)
             ---
             mixed_ref_c_c2v_int:
                 verts_count_to_int:
@@ -900,7 +900,7 @@ geo:
                     # are supplied extras are ignored.
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_3e522ed6e3d77237
                     c2Hull:
-                        return: c.c2Hull(verts; count)
+                        return: c.c2Hull(verts count)
             ---
             mixed_ref_c_c2v_ref_c_c2AABB:
                 out_bb_to_void:
@@ -911,7 +911,7 @@ geo:
                     #   bb (c2AABB *)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_1b7869f7eba89ded
                     c2BBVerts:
-                        c.c2BBVerts(out; bb)
+                        c.c2BBVerts(out bb)
             ---
             mixed_ref_c_c2v_ref_c_c2v_int:
                 verts_norms_count_to_void:
@@ -924,7 +924,7 @@ geo:
                     #   count (int)
                     # Usage and sources: help/bundles_extra_cute_c2.md#method-capi_3cca7066ae2f56b0
                     c2Norms:
-                        c.c2Norms(verts; norms; count)
+                        c.c2Norms(verts norms count)
             ---
             none:
                 empty_to_c_c2r:
@@ -1107,7 +1107,7 @@ geo:
                     # Returns true if a and b equal. *
                     # Usage and sources: help/text_hash_extra_libccd.md#method-capi_18caf5ebfbf9e9b5
                     ccdEq:
-                        return: c.ccdEq(a; b)
+                        return: c.ccdEq(a b)
                 ---
                 val_to_c_lmx_text_hash_extra_libccd_ccd_inline_int_28b1c392e3:
                     c.ccd_real_t: val
@@ -1152,14 +1152,14 @@ geo:
                     # Returns distance between a and b.
                     # Usage and sources: help/text_hash_extra_libccd.md#method-capi_327f50326bad13d0
                     ccdVec3Dist2:
-                        return: c.ccdVec3Dist2(a; b)
+                        return: c.ccdVec3Dist2(a b)
                     # Arguments:
                     #   a (const ccd_vec3_t *)
                     #   b (const ccd_vec3_t *)
                     # Dot product of two vectors.
                     # Usage and sources: help/text_hash_extra_libccd.md#method-capi_9ba547e077fffd17
                     ccdVec3Dot:
-                        return: c.ccdVec3Dot(a; b)
+                        return: c.ccdVec3Dot(a b)
                 ---
                 ab_to_c_lmx_text_hash_extra_libccd_ccd_inline_int_28b1c392e3:
                     c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba: a
@@ -1171,7 +1171,7 @@ geo:
                     # Returns true if a and b equal.
                     # Usage and sources: help/text_hash_extra_libccd.md#method-capi_9fc95c637d97b8f2
                     ccdVec3Eq:
-                        return: c.ccdVec3Eq(a; b)
+                        return: c.ccdVec3Eq(a b)
                 ---
                 v_to_c_lmx_text_hash_extra_libccd_ccd_inline_ccd_real_t_4f97b862c3:
                     c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba: v
@@ -1214,7 +1214,7 @@ geo:
                     # which was computed distance to point P.
                     # Usage and sources: help/text_hash_extra_libccd.md#method-capi_3a8687f038a297c4
                     ccdVec3PointSegmentDist2:
-                        return: c.ccdVec3PointSegmentDist2(P; a; b; witness)
+                        return: c.ccdVec3PointSegmentDist2(P a b witness)
             ---
             mixed_c_lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba_c_5839761768b4:
                 P_a_b_c_witness_to_c_ccd_real_t:
@@ -1234,7 +1234,7 @@ geo:
                     # filled with coordinates of point from which was computed distance to point P.
                     # Usage and sources: help/text_hash_extra_libccd.md#method-capi_ebb5b32ca7e38679
                     ccdVec3PointTriDist2:
-                        return: c.ccdVec3PointTriDist2(P; a; b; c; witness)
+                        return: c.ccdVec3PointTriDist2(P a b c witness)
             ---
             mixed_c_lmx_text_hash_extra_libccd_readonly_void_42ce094fb7_c_lmx_te_38bd9186c112:
                 o1_o2_dir_to_void:
@@ -1248,7 +1248,7 @@ geo:
                     # Default first direction.
                     # Usage and sources: help/text_hash_extra_libccd.md#method-capi_918d28002d0c9ea3
                     ccdFirstDirDefault:
-                        c.ccdFirstDirDefault(o1; o2; dir)
+                        c.ccdFirstDirDefault(o1 o2 dir)
             ---
             mixed_c_lmx_text_hash_extra_libccd_readonly_void_42ce094fb7_c_lmx_te_a63f2b43efc4:
                 obj1_obj2_ccd_to_int:
@@ -1263,7 +1263,7 @@ geo:
                     # Returns true if two given objects interest.
                     # Usage and sources: help/text_hash_extra_libccd.md#method-capi_6bc0a889cada71cd
                     ccdGJKIntersect:
-                        return: c.ccdGJKIntersect(obj1; obj2; ccd)
+                        return: c.ccdGJKIntersect(obj1 obj2 ccd)
                     # Arguments:
                     #   obj1 (const void *)
                     #   obj2 (const void *)
@@ -1271,7 +1271,7 @@ geo:
                     # Returns true if two given objects intersect - MPR algorithm is used.
                     # Usage and sources: help/text_hash_extra_libccd.md#method-capi_ebb31df8d0febb52
                     ccdMPRIntersect:
-                        return: c.ccdMPRIntersect(obj1; obj2; ccd)
+                        return: c.ccdMPRIntersect(obj1 obj2 ccd)
             ---
             mixed_c_lmx_text_hash_extra_libccd_readonly_void_42ce094fb7_c_lmx_te_d6534a467d74:
                 obj1_obj2_ccd_sep_to_int:
@@ -1290,7 +1290,7 @@ geo:
                     # translation vector. If obj1 and obj2 don't intersect -1 is returned. If memory allocation fails -2 is returned.
                     # Usage and sources: help/text_hash_extra_libccd.md#method-capi_0eed090aaae55860
                     ccdGJKSeparate:
-                        return: c.ccdGJKSeparate(obj1; obj2; ccd; sep)
+                        return: c.ccdGJKSeparate(obj1 obj2 ccd sep)
             ---
             mixed_c_lmx_text_hash_extra_libccd_readonly_void_42ce094fb7_c_lmx_te_e809d45aab1f:
                 obj1_obj2_ccd_depth_dir_pos_to_int:
@@ -1313,7 +1313,7 @@ geo:
                     # position in global coordinates where force should take a place.
                     # Usage and sources: help/text_hash_extra_libccd.md#method-capi_644b2984617de276
                     ccdGJKPenetration:
-                        return: c.ccdGJKPenetration(obj1; obj2; ccd; depth; dir; pos)
+                        return: c.ccdGJKPenetration(obj1 obj2 ccd depth dir pos)
                     # Arguments:
                     #   obj1 (const void *)
                     #   obj2 (const void *)
@@ -1326,7 +1326,7 @@ geo:
                     # point in global coordinates where force should take a place.
                     # Usage and sources: help/text_hash_extra_libccd.md#method-capi_4c3090e68d08eb34
                     ccdMPRPenetration:
-                        return: c.ccdMPRPenetration(obj1; obj2; ccd; depth; dir; pos)
+                        return: c.ccdMPRPenetration(obj1 obj2 ccd depth dir pos)
             ---
             mixed_ref_c_ccd_quat_t_c_ccd_real_t:
                 qk_to_c_lmx_text_hash_extra_libccd_ccd_inline_void_03a9b5d63b:
@@ -1338,7 +1338,7 @@ geo:
                     #   k (ccd_real_t)
                     # Usage and sources: help/text_hash_extra_libccd.md#method-capi_ff68009124284565
                     ccdQuatScale:
-                        return: c.ccdQuatScale(q; k)
+                        return: c.ccdQuatScale(q k)
             ---
             mixed_ref_c_ccd_quat_t_c_ccd_real_t_c_ccd_real_t_c_ccd_real_t_c_ccd_real_t:
                 qxyzw_to_c_lmx_text_hash_extra_libccd_ccd_inline_void_03a9b5d63b:
@@ -1356,7 +1356,7 @@ geo:
                     #   w (ccd_real_t)
                     # Usage and sources: help/text_hash_extra_libccd.md#method-capi_41007660bc3a0e29
                     ccdQuatSet:
-                        return: c.ccdQuatSet(q; x; y; z; w)
+                        return: c.ccdQuatSet(q x y z w)
             ---
             mixed_ref_c_ccd_quat_t_c_ccd_real_t_c_lmx_text_hash_extra_libccd_rea_a352f40fd9d8:
                 q_angle_axis_to_c_lmx_text_hash_extra_libccd_ccd_inline_void_03a9b5d63b:
@@ -1370,7 +1370,7 @@ geo:
                     #   axis (const ccd_vec3_t *)
                     # Usage and sources: help/text_hash_extra_libccd.md#method-capi_93240ac296a61c3b
                     ccdQuatSetAngleAxis:
-                        return: c.ccdQuatSetAngleAxis(q; angle; axis)
+                        return: c.ccdQuatSetAngleAxis(q angle axis)
             ---
             mixed_ref_c_ccd_quat_t_c_lmx_text_hash_extra_libccd_readonly_ccd_qua_3cf152d9a374:
                 qab_to_c_lmx_text_hash_extra_libccd_ccd_inline_void_03a9b5d63b:
@@ -1385,7 +1385,7 @@ geo:
                     # q = a * b
                     # Usage and sources: help/text_hash_extra_libccd.md#method-capi_42616380d128f77b
                     ccdQuatMul2:
-                        return: c.ccdQuatMul2(q; a; b)
+                        return: c.ccdQuatMul2(q a b)
             ---
             mixed_ref_c_ccd_quat_t_c_lmx_text_hash_extra_libccd_readonly_ccd_quat_t_ed83a085f0:
                 dest_src_to_c_lmx_text_hash_extra_libccd_ccd_inline_int_28b1c392e3:
@@ -1397,7 +1397,7 @@ geo:
                     #   src (const ccd_quat_t *)
                     # Usage and sources: help/text_hash_extra_libccd.md#method-capi_054c48d1ee8a64c6
                     ccdQuatInvert2:
-                        return: c.ccdQuatInvert2(dest; src)
+                        return: c.ccdQuatInvert2(dest src)
                 ---
                 dest_src_to_c_lmx_text_hash_extra_libccd_ccd_inline_void_03a9b5d63b:
                     @c.ccd_quat_t: dest
@@ -1408,7 +1408,7 @@ geo:
                     #   src (const ccd_quat_t *)
                     # Usage and sources: help/text_hash_extra_libccd.md#method-capi_2c9f763769c345de
                     ccdQuatCopy:
-                        return: c.ccdQuatCopy(dest; src)
+                        return: c.ccdQuatCopy(dest src)
                 ---
                 q_q2_to_c_lmx_text_hash_extra_libccd_ccd_inline_void_03a9b5d63b:
                     @c.ccd_quat_t: q
@@ -1420,7 +1420,7 @@ geo:
                     # q = q * q2
                     # Usage and sources: help/text_hash_extra_libccd.md#method-capi_f253d37051c5c50e
                     ccdQuatMul:
-                        return: c.ccdQuatMul(q; q2)
+                        return: c.ccdQuatMul(q q2)
             ---
             mixed_ref_c_ccd_vec3_t_c_ccd_real_t:
                 dk_to_c_lmx_text_hash_extra_libccd_ccd_inline_void_03a9b5d63b:
@@ -1433,7 +1433,7 @@ geo:
                     # d = d * k;
                     # Usage and sources: help/text_hash_extra_libccd.md#method-capi_01c6a315019a2b31
                     ccdVec3Scale:
-                        return: c.ccdVec3Scale(d; k)
+                        return: c.ccdVec3Scale(d k)
             ---
             mixed_ref_c_ccd_vec3_t_c_ccd_real_t_c_ccd_real_t_c_ccd_real_t:
                 vxyz_to_c_lmx_text_hash_extra_libccd_ccd_inline_void_03a9b5d63b:
@@ -1449,7 +1449,7 @@ geo:
                     #   z (ccd_real_t)
                     # Usage and sources: help/text_hash_extra_libccd.md#method-capi_114136701cd97310
                     ccdVec3Set:
-                        return: c.ccdVec3Set(v; x; y; z)
+                        return: c.ccdVec3Set(v x y z)
             ---
             mixed_ref_c_ccd_vec3_t_c_lmx_text_hash_extra_libccd_readonly_ccd_quat_t_ed83a085f0:
                 vq_to_c_lmx_text_hash_extra_libccd_ccd_inline_void_03a9b5d63b:
@@ -1462,7 +1462,7 @@ geo:
                     # Rotate vector v by quaternion q.
                     # Usage and sources: help/text_hash_extra_libccd.md#method-capi_8bc38776e0e76ce2
                     ccdQuatRotVec:
-                        return: c.ccdQuatRotVec(v; q)
+                        return: c.ccdQuatRotVec(v q)
             ---
             mixed_ref_c_ccd_vec3_t_c_lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba:
                 vw_to_c_lmx_text_hash_extra_libccd_ccd_inline_void_03a9b5d63b:
@@ -1475,21 +1475,21 @@ geo:
                     # Adds coordinates of vector w to vector v. v = v + w
                     # Usage and sources: help/text_hash_extra_libccd.md#method-capi_65a3968744a01d79
                     ccdVec3Add:
-                        return: c.ccdVec3Add(v; w)
+                        return: c.ccdVec3Add(v w)
                     # Arguments:
                     #   v (ccd_vec3_t *)
                     #   w (const ccd_vec3_t *)
                     # v = w
                     # Usage and sources: help/text_hash_extra_libccd.md#method-capi_61e04c44a0b49cee
                     ccdVec3Copy:
-                        return: c.ccdVec3Copy(v; w)
+                        return: c.ccdVec3Copy(v w)
                     # Arguments:
                     #   v (ccd_vec3_t *)
                     #   w (const ccd_vec3_t *)
                     # Substracts coordinates of vector w from vector v. v = v - w
                     # Usage and sources: help/text_hash_extra_libccd.md#method-capi_4bbf79f8cdcee0c5
                     ccdVec3Sub:
-                        return: c.ccdVec3Sub(v; w)
+                        return: c.ccdVec3Sub(v w)
             ---
             mixed_ref_c_ccd_vec3_t_c_lmx_text_hash_extra_libccd_readonly_ccd_vec_7f9cf4b11c7e:
                 dab_to_c_lmx_text_hash_extra_libccd_ccd_inline_void_03a9b5d63b:
@@ -1504,7 +1504,7 @@ geo:
                     # Cross product: d = a x b.
                     # Usage and sources: help/text_hash_extra_libccd.md#method-capi_c4ca968e6236c1df
                     ccdVec3Cross:
-                        return: c.ccdVec3Cross(d; a; b)
+                        return: c.ccdVec3Cross(d a b)
                 ---
                 dvw_to_c_lmx_text_hash_extra_libccd_ccd_inline_void_03a9b5d63b:
                     @c.ccd_vec3_t: d
@@ -1518,7 +1518,7 @@ geo:
                     # d = v - w
                     # Usage and sources: help/text_hash_extra_libccd.md#method-capi_f885b45c72994398
                     ccdVec3Sub2:
-                        return: c.ccdVec3Sub2(d; v; w)
+                        return: c.ccdVec3Sub2(d v w)
             ---
             ref_c_ccd_quat_t:
                 q_to_c_lmx_text_hash_extra_libccd_ccd_inline_int_28b1c392e3:
@@ -1773,7 +1773,7 @@ geo:
                 # Result: the number of points. ********************************************************************
                 # Usage and sources: help/geospatial_geodesic.md#method-capi_9f42006a5ac78ac8
                 geod_polygon_testedge:
-                    return: c.geod_polygon_testedge(g; p; azi; s; reverse; sign; pA; pP)
+                    return: c.geod_polygon_testedge(g p azi s reverse sign pA pP)
             ---
             g_p_lat_lon_reverse_sign_pA_pP_to_c_lmx_geospatial_geodesic_unsigned_GEOD_DLL_4337058c36:
                 c.lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda22a75: g
@@ -1804,7 +1804,7 @@ geo:
                 # Result: the number of points.
                 # Usage and sources: help/geospatial_geodesic.md#method-capi_b1ad9400e99ac427
                 geod_polygon_testpoint:
-                    return: c.geod_polygon_testpoint(g; p; lat; lon; reverse; sign; pA; pP)
+                    return: c.geod_polygon_testpoint(g p lat lon reverse sign pA pP)
         ---
         mixed_c_lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda2_3fa8d084eb0b:
             g_lat1_lon1_azi1_s12_plat2_plon2_pazi2_to_c_lmx_geospatial_geodesic_246294629e26:
@@ -1829,7 +1829,7 @@ geo:
                 # Solve the direct geodesic problem.
                 # Usage and sources: help/geospatial_geodesic.md#method-capi_0c21c2a7b33f129b
                 geod_direct:
-                    return: c.geod_direct(g; lat1; lon1; azi1; s12; plat2; plon2; pazi2)
+                    return: c.geod_direct(g lat1 lon1 azi1 s12 plat2 plon2 pazi2)
             ---
             g_lat1_lon1_lat2_lon2_ps12_pazi1_pazi2_to_c_lmx_geospatial_geodesic_0c1bf68b80b7:
                 c.lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda22a75: g
@@ -1853,7 +1853,7 @@ geo:
                 # Solve the inverse geodesic problem.
                 # Usage and sources: help/geospatial_geodesic.md#method-capi_1ddf2392ac9cac68
                 geod_inverse:
-                    return: c.geod_inverse(g; lat1; lon1; lat2; lon2; ps12; pazi1; pazi2)
+                    return: c.geod_inverse(g lat1 lon1 lat2 lon2 ps12 pazi1 pazi2)
         ---
         mixed_c_lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda2_672250d902c4:
             g_p_azi_s_to_c_lmx_geospatial_geodesic_void_GEOD_DLL_4c158d259f:
@@ -1870,7 +1870,7 @@ geo:
                 # Add an edge to the polygon or polyline.
                 # Usage and sources: help/geospatial_geodesic.md#method-capi_27244952222eeab7
                 geod_polygon_addedge:
-                    return: c.geod_polygon_addedge(g; p; azi; s)
+                    return: c.geod_polygon_addedge(g p azi s)
             ---
             g_p_lat_lon_to_c_lmx_geospatial_geodesic_void_GEOD_DLL_4c158d259f:
                 c.lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda22a75: g
@@ -1886,7 +1886,7 @@ geo:
                 # Add a point to the polygon or polyline.
                 # Usage and sources: help/geospatial_geodesic.md#method-capi_80429e3911b491b0
                 geod_polygon_addpoint:
-                    return: c.geod_polygon_addpoint(g; p; lat; lon)
+                    return: c.geod_polygon_addpoint(g p lat lon)
         ---
         mixed_c_lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda2_a66dceaa5356:
             g_p_reverse_sign_pA_pP_to_c_lmx_geospatial_geodesic_unsigned_GEOD_DLL_4337058c36:
@@ -1915,7 +1915,7 @@ geo:
                 # first vertex. Set
                 # Usage and sources: help/geospatial_geodesic.md#method-capi_3b3aaeb3065dffda
                 geod_polygon_compute:
-                    return: c.geod_polygon_compute(g; p; reverse; sign; pA; pP)
+                    return: c.geod_polygon_compute(g p reverse sign pA pP)
         ---
         mixed_c_lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda2_ad501cbd9928:
             g_lat1_lon1_lat2_lon2_ps12_pazi1_pazi2_pm12_pM12_pM21_pS12_to_c_lmx_69d1234dca84:
@@ -1949,7 +1949,7 @@ geo:
                 # Result: `a12` arc length from point 1 to point 2 (degrees).
                 # Usage and sources: help/geospatial_geodesic.md#method-capi_526003efb9fc7595
                 geod_geninverse:
-                    return: c.geod_geninverse(g; lat1; lon1; lat2; lon2; ps12; pazi1; pazi2; pm12; pM12; pM21; pS12)
+                    return: c.geod_geninverse(g lat1 lon1 lat2 lon2 ps12 pazi1 pazi2 pm12 pM12 pM21 pS12)
         ---
         mixed_c_lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda2_c2eacceff03d:
             g_lat1_lon1_azi1_flags_s12_a12_plat2_plon2_pazi2_ps12_pm12_pM12_pM21_45e559a56183:
@@ -1989,7 +1989,7 @@ geo:
                 # Result: `a12` arc length from point 1 to point 2 (degrees).
                 # Usage and sources: help/geospatial_geodesic.md#method-capi_ff5d23aa23cd4fa2
                 geod_gendirect:
-                    return: c.geod_gendirect(g; lat1; lon1; azi1; flags; s12_a12; plat2; plon2; pazi2; ps12; pm12; pM12; pM21; pS12)
+                    return: c.geod_gendirect(g lat1 lon1 azi1 flags s12_a12 plat2 plon2 pazi2 ps12 pm12 pM12 pM21 pS12)
         ---
         mixed_c_lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda2_e80d0aa666d5:
             g_lats_lons_n_pA_pP_to_c_lmx_geospatial_geodesic_void_GEOD_DLL_4c158d259f:
@@ -2010,7 +2010,7 @@ geo:
                 # A simple interface for computing the area of a geodesic polygon.
                 # Usage and sources: help/geospatial_geodesic.md#method-capi_5d48fa951877e053
                 geod_polygonarea:
-                    return: c.geod_polygonarea(g; lats; lons; n; pA; pP)
+                    return: c.geod_polygonarea(g lats lons n pA pP)
         ---
         mixed_c_lmx_geospatial_geodesic_readonly_struct_geod_geodesicline_1d_c09b492a68b0:
             l_flags_s12_a12_plat2_plon2_pazi2_ps12_pm12_pM12_pM21_pS12_to_c_lmx_7e16cfe3229a:
@@ -2052,7 +2052,7 @@ geo:
                 # Result: `a12` arc length from point 1 to point 2 (degrees).
                 # Usage and sources: help/geospatial_geodesic.md#method-capi_d523970b980f6516
                 geod_genposition:
-                    return: c.geod_genposition(l; flags; s12_a12; plat2; plon2; pazi2; ps12; pm12; pM12; pM21; pS12)
+                    return: c.geod_genposition(l flags s12_a12 plat2 plon2 pazi2 ps12 pm12 pM12 pM21 pS12)
         ---
         mixed_c_lmx_geospatial_geodesic_readonly_struct_geod_geodesicline_1d_f47058a17795:
             l_s12_plat2_plon2_pazi2_to_c_lmx_geospatial_geodesic_void_GEOD_DLL_4c158d259f:
@@ -2073,7 +2073,7 @@ geo:
                 # Compute the position along a geod_geodesicline.
                 # Usage and sources: help/geospatial_geodesic.md#method-capi_d166686d72f355ea
                 geod_position:
-                    return: c.geod_position(l; s12; plat2; plon2; pazi2)
+                    return: c.geod_position(l s12 plat2 plon2 pazi2)
         ---
         mixed_c_lmx_geospatial_geodesic_struct_geod_geodesic_cfaaff7933_double_double:
             gaf_to_c_lmx_geospatial_geodesic_void_GEOD_DLL_4c158d259f:
@@ -2088,7 +2088,7 @@ geo:
                 # Initialize a geod_geodesic object.
                 # Usage and sources: help/geospatial_geodesic.md#method-capi_aa25a8704ef3bb24
                 geod_init:
-                    return: c.geod_init(g; a; f)
+                    return: c.geod_init(g a f)
         ---
         mixed_c_lmx_geospatial_geodesic_struct_geod_geodesicline_aa4750bdb0_4f3242ef144a:
             l_g_lat1_lon1_azi1_s12_caps_to_c_lmx_geospatial_geodesic_void_GEOD_DLL_4c158d259f:
@@ -2115,7 +2115,7 @@ geo:
                 # Initialize a geod_geodesicline object in terms of the direct geodesic problem.
                 # Usage and sources: help/geospatial_geodesic.md#method-capi_56093e955659ac4e
                 geod_directline:
-                    return: c.geod_directline(l; g; lat1; lon1; azi1; s12; caps)
+                    return: c.geod_directline(l g lat1 lon1 azi1 s12 caps)
             ---
             l_g_lat1_lon1_lat2_lon2_caps_to_c_lmx_geospatial_geodesic_void_GEOD_DLL_4c158d259f:
                 c.lmx_geospatial_geodesic_struct_geod_geodesicline_aa4750bdb0: l
@@ -2141,7 +2141,7 @@ geo:
                 # Initialize a geod_geodesicline object in terms of the inverse geodesic problem.
                 # Usage and sources: help/geospatial_geodesic.md#method-capi_ca37107106eb5591
                 geod_inverseline:
-                    return: c.geod_inverseline(l; g; lat1; lon1; lat2; lon2; caps)
+                    return: c.geod_inverseline(l g lat1 lon1 lat2 lon2 caps)
         ---
         mixed_c_lmx_geospatial_geodesic_struct_geod_geodesicline_aa4750bdb0_6b9a721c3fb5:
             l_g_lat1_lon1_azi1_caps_to_c_lmx_geospatial_geodesic_void_GEOD_DLL_4c158d259f:
@@ -2164,7 +2164,7 @@ geo:
                 # Initialize a geod_geodesicline object.
                 # Usage and sources: help/geospatial_geodesic.md#method-capi_7596259e58406e18
                 geod_lineinit:
-                    return: c.geod_lineinit(l; g; lat1; lon1; azi1; caps)
+                    return: c.geod_lineinit(l g lat1 lon1 azi1 caps)
         ---
         mixed_c_lmx_geospatial_geodesic_struct_geod_geodesicline_aa4750bdb0_d18e7cff7711:
             l_g_lat1_lon1_azi1_flags_s12_a12_caps_to_c_lmx_geospatial_geodesic_v_d6cf868ffcce:
@@ -2195,7 +2195,7 @@ geo:
                 # distance or arc length.
                 # Usage and sources: help/geospatial_geodesic.md#method-capi_a095513452939bb2
                 geod_gendirectline:
-                    return: c.geod_gendirectline(l; g; lat1; lon1; azi1; flags; s12_a12; caps)
+                    return: c.geod_gendirectline(l g lat1 lon1 azi1 flags s12_a12 caps)
         ---
         mixed_c_lmx_geospatial_geodesic_struct_geod_geodesicline_aa4750bdb0_double:
             l_s13_to_c_lmx_geospatial_geodesic_void_GEOD_DLL_4c158d259f:
@@ -2210,7 +2210,7 @@ geo:
                 # Specify position of point 3 in terms of distance.
                 # Usage and sources: help/geospatial_geodesic.md#method-capi_9ede2e257a1b2a28
                 geod_setdistance:
-                    return: c.geod_setdistance(l; s13)
+                    return: c.geod_setdistance(l s13)
         ---
         mixed_c_lmx_geospatial_geodesic_struct_geod_geodesicline_aa4750bdb0_unsigned_double:
             l_flags_s13_a13_to_c_lmx_geospatial_geodesic_void_GEOD_DLL_4c158d259f:
@@ -2229,7 +2229,7 @@ geo:
                 # Specify position of point 3 in terms of either distance or arc length.
                 # Usage and sources: help/geospatial_geodesic.md#method-capi_6d51b443b7581cfe
                 geod_gensetdistance:
-                    return: c.geod_gensetdistance(l; flags; s13_a13)
+                    return: c.geod_gensetdistance(l flags s13_a13)
         ---
         mixed_c_lmx_geospatial_geodesic_struct_geod_polygon_9286c6343b_int:
             p_polylinep_to_c_lmx_geospatial_geodesic_void_GEOD_DLL_4c158d259f:
@@ -2249,7 +2249,7 @@ geo:
                 # Initialize a geod_polygon object.
                 # Usage and sources: help/geospatial_geodesic.md#method-capi_8080e962e56ab2a9
                 geod_polygon_init:
-                    return: c.geod_polygon_init(p; polylinep)
+                    return: c.geod_polygon_init(p polylinep)
         ---
         geodesic_c_lmx_geospatial_geodesic_struct_geod_polygon_9286c6343b_p_bd4d44da6f83 :: geo\geodesic\c_lmx_geospatial_geodesic_struct_geod_polygon_9286c6343b\p_to_c_lmx_geospatial_geodesic_void_GEOD_DLL_4c158d259f
         geodesic_mixed_c_lmx_geospatial_geodesic_readonly_struct_geod_geodes_243de8544bde :: geo\geodesic\mixed_c_lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda2_672250d902c4\g_p_lat_lon_to_c_lmx_geospatial_geodesic_void_GEOD_DLL_4c158d259f
@@ -2367,19 +2367,19 @@ geo:
                 #   b (const LatLng *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_76877a60f679d8ff
                 greatCircleDistanceKm:
-                    return: c.greatCircleDistanceKm(a; b)
+                    return: c.greatCircleDistanceKm(a b)
                 # Arguments:
                 #   a (const LatLng *)
                 #   b (const LatLng *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_23d24954330c976f
                 greatCircleDistanceM:
-                    return: c.greatCircleDistanceM(a; b)
+                    return: c.greatCircleDistanceM(a b)
                 # Arguments:
                 #   a (const LatLng *)
                 #   b (const LatLng *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_bee0d31ea285f2ba
                 greatCircleDistanceRads:
-                    return: c.greatCircleDistanceRads(a; b)
+                    return: c.greatCircleDistanceRads(a b)
         ---
         double:
             degrees:
@@ -2414,7 +2414,7 @@ geo:
                 #   out (CoordIJ *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_44dcf5cef7bc75fa
                 cellToLocalIj:
-                    return: c.cellToLocalIj(origin; h3; mode; out)
+                    return: c.cellToLocalIj(origin h3 mode out)
         ---
         mixed_c_H3Index_c_H3Index_ref_c_H3Index:
             origin_destination_out_to_c_H3Error:
@@ -2428,7 +2428,7 @@ geo:
                 #   out (H3Index *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_bba38623cb312db4
                 cellsToDirectedEdge:
-                    return: c.cellsToDirectedEdge(origin; destination; out)
+                    return: c.cellsToDirectedEdge(origin destination out)
             ---
             start_end_out_to_c_H3Error:
                 c.H3Index: start
@@ -2441,7 +2441,7 @@ geo:
                 #   out (H3Index *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_dd0aafced9f18e7d
                 gridPathCells:
-                    return: c.gridPathCells(start; end; out)
+                    return: c.gridPathCells(start end out)
         ---
         mixed_c_H3Index_c_H3Index_ref_c_int64_t:
             origin_h3_distance_to_c_H3Error:
@@ -2455,7 +2455,7 @@ geo:
                 #   distance (int64_t *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_5baf05c450c4bb59
                 gridDistance:
-                    return: c.gridDistance(origin; h3; distance)
+                    return: c.gridDistance(origin h3 distance)
             ---
             start_end_size_to_c_H3Error:
                 c.H3Index: start
@@ -2468,7 +2468,7 @@ geo:
                 #   size (int64_t *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_2c4d276507f722f1
                 gridPathCellsSize:
-                    return: c.gridPathCellsSize(start; end; size)
+                    return: c.gridPathCellsSize(start end size)
         ---
         mixed_c_H3Index_c_H3Index_ref_int:
             origin_destination_out_to_c_H3Error:
@@ -2482,7 +2482,7 @@ geo:
                 #   out (int *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_f066040a58337ee6
                 areNeighborCells:
-                    return: c.areNeighborCells(origin; destination; out)
+                    return: c.areNeighborCells(origin destination out)
         ---
         mixed_c_H3Index_c_lmx_geospatial_h3_readonly_CoordIJ_0ce685c46e_c_uint32_t_ref_c_H3Index:
             origin_ij_mode_out_to_c_H3Error:
@@ -2498,7 +2498,7 @@ geo:
                 #   out (H3Index *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_cf491c4731dbb942
                 localIjToCell:
-                    return: c.localIjToCell(origin; ij; mode; out)
+                    return: c.localIjToCell(origin ij mode out)
         ---
         mixed_c_H3Index_int_ref_c_H3Index:
             h_childRes_child_to_c_H3Error:
@@ -2512,7 +2512,7 @@ geo:
                 #   child (H3Index *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_24d3ff62be974c3b
                 cellToCenterChild:
-                    return: c.cellToCenterChild(h; childRes; child)
+                    return: c.cellToCenterChild(h childRes child)
             ---
             h_childRes_children_to_c_H3Error:
                 c.H3Index: h
@@ -2525,7 +2525,7 @@ geo:
                 #   children (H3Index *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_ce305b84260d8c92
                 cellToChildren:
-                    return: c.cellToChildren(h; childRes; children)
+                    return: c.cellToChildren(h childRes children)
             ---
             h_parentRes_parent_to_c_H3Error:
                 c.H3Index: h
@@ -2538,7 +2538,7 @@ geo:
                 #   parent (H3Index *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_bd4a8e78ad46336b
                 cellToParent:
-                    return: c.cellToParent(h; parentRes; parent)
+                    return: c.cellToParent(h parentRes parent)
             ---
             origin_k_out_to_c_H3Error:
                 c.H3Index: origin
@@ -2551,28 +2551,28 @@ geo:
                 #   out (H3Index *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_fc3c954075692378
                 gridDisk:
-                    return: c.gridDisk(origin; k; out)
+                    return: c.gridDisk(origin k out)
                 # Arguments:
                 #   origin (H3Index)
                 #   k (int)
                 #   out (H3Index *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_f739fc4c8ebe7ee0
                 gridDiskUnsafe:
-                    return: c.gridDiskUnsafe(origin; k; out)
+                    return: c.gridDiskUnsafe(origin k out)
                 # Arguments:
                 #   origin (H3Index)
                 #   k (int)
                 #   out (H3Index *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_432ac1b89b76b0b2
                 gridRing:
-                    return: c.gridRing(origin; k; out)
+                    return: c.gridRing(origin k out)
                 # Arguments:
                 #   origin (H3Index)
                 #   k (int)
                 #   out (H3Index *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_68e10bdd4d951359
                 gridRingUnsafe:
-                    return: c.gridRingUnsafe(origin; k; out)
+                    return: c.gridRingUnsafe(origin k out)
             ---
             origin_vertexNum_out_to_c_H3Error:
                 c.H3Index: origin
@@ -2585,7 +2585,7 @@ geo:
                 #   out (H3Index *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_3afc2e979db3e655
                 cellToVertex:
-                    return: c.cellToVertex(origin; vertexNum; out)
+                    return: c.cellToVertex(origin vertexNum out)
         ---
         mixed_c_H3Index_int_ref_c_H3Index_ref_int:
             origin_k_out_distances_to_c_H3Error:
@@ -2601,7 +2601,7 @@ geo:
                 #   distances (int *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_df231f6cd707e666
                 gridDiskDistances:
-                    return: c.gridDiskDistances(origin; k; out; distances)
+                    return: c.gridDiskDistances(origin k out distances)
                 # Arguments:
                 #   origin (H3Index)
                 #   k (int)
@@ -2609,7 +2609,7 @@ geo:
                 #   distances (int *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_b1ac80c3058d483a
                 gridDiskDistancesSafe:
-                    return: c.gridDiskDistancesSafe(origin; k; out; distances)
+                    return: c.gridDiskDistancesSafe(origin k out distances)
                 # Arguments:
                 #   origin (H3Index)
                 #   k (int)
@@ -2617,7 +2617,7 @@ geo:
                 #   distances (int *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_2f19d7530c33aa03
                 gridDiskDistancesUnsafe:
-                    return: c.gridDiskDistancesUnsafe(origin; k; out; distances)
+                    return: c.gridDiskDistancesUnsafe(origin k out distances)
         ---
         mixed_c_H3Index_int_ref_c_int64_t:
             child_parentRes_out_to_c_H3Error:
@@ -2631,7 +2631,7 @@ geo:
                 #   out (int64_t *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_af917a3d95a1071f
                 cellToChildPos:
-                    return: c.cellToChildPos(child; parentRes; out)
+                    return: c.cellToChildPos(child parentRes out)
             ---
             h_childRes_out_to_c_H3Error:
                 c.H3Index: h
@@ -2644,7 +2644,7 @@ geo:
                 #   out (int64_t *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_35d29cbc456ab3eb
                 cellToChildrenSize:
-                    return: c.cellToChildrenSize(h; childRes; out)
+                    return: c.cellToChildrenSize(h childRes out)
         ---
         mixed_c_H3Index_int_ref_int:
             h_res_out_to_c_H3Error:
@@ -2658,7 +2658,7 @@ geo:
                 #   out (int *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_51284a83e2fcf941
                 getIndexDigit:
-                    return: c.getIndexDigit(h; res; out)
+                    return: c.getIndexDigit(h res out)
         ---
         mixed_c_H3Index_ref_c_CellBoundary:
             edge_gb_to_c_H3Error:
@@ -2670,7 +2670,7 @@ geo:
                 #   gb (CellBoundary *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_39b7c8592f8646ad
                 directedEdgeToBoundary:
-                    return: c.directedEdgeToBoundary(edge; gb)
+                    return: c.directedEdgeToBoundary(edge gb)
             ---
             h3_gp_to_c_H3Error:
                 c.H3Index: h3
@@ -2681,7 +2681,7 @@ geo:
                 #   gp (CellBoundary *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_8a2a8688257b6f2e
                 cellToBoundary:
-                    return: c.cellToBoundary(h3; gp)
+                    return: c.cellToBoundary(h3 gp)
         ---
         mixed_c_H3Index_ref_c_H3Index:
             edge_originDestination_to_c_H3Error:
@@ -2693,7 +2693,7 @@ geo:
                 #   originDestination (H3Index *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_221d20f1c61f282c
                 directedEdgeToCells:
-                    return: c.directedEdgeToCells(edge; originDestination)
+                    return: c.directedEdgeToCells(edge originDestination)
             ---
             edge_out_to_c_H3Error:
                 c.H3Index: edge
@@ -2704,19 +2704,19 @@ geo:
                 #   out (H3Index *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_50729cf5a7c770b4
                 getDirectedEdgeDestination:
-                    return: c.getDirectedEdgeDestination(edge; out)
+                    return: c.getDirectedEdgeDestination(edge out)
                 # Arguments:
                 #   edge (H3Index)
                 #   out (H3Index *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_b0cec00ece02e716
                 getDirectedEdgeOrigin:
-                    return: c.getDirectedEdgeOrigin(edge; out)
+                    return: c.getDirectedEdgeOrigin(edge out)
                 # Arguments:
                 #   edge (H3Index)
                 #   out (H3Index *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_fc3faceedced63bf
                 reverseDirectedEdge:
-                    return: c.reverseDirectedEdge(edge; out)
+                    return: c.reverseDirectedEdge(edge out)
             ---
             origin_edges_to_c_H3Error:
                 c.H3Index: origin
@@ -2727,7 +2727,7 @@ geo:
                 #   edges (H3Index *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_e0a76693bbd8bf53
                 originToDirectedEdges:
-                    return: c.originToDirectedEdges(origin; edges)
+                    return: c.originToDirectedEdges(origin edges)
             ---
             origin_vertexes_to_c_H3Error:
                 c.H3Index: origin
@@ -2738,7 +2738,7 @@ geo:
                 #   vertexes (H3Index *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_64e6a615579121e0
                 cellToVertexes:
-                    return: c.cellToVertexes(origin; vertexes)
+                    return: c.cellToVertexes(origin vertexes)
         ---
         mixed_c_H3Index_ref_c_H3Index_ref_c_H3Index:
             edge_v1_v2_to_c_H3Error:
@@ -2752,7 +2752,7 @@ geo:
                 #   v2 (H3Index *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_72b0185b62bb82c8
                 edgeToVertexes:
-                    return: c.edgeToVertexes(edge; v1; v2)
+                    return: c.edgeToVertexes(edge v1 v2)
         ---
         mixed_c_H3Index_ref_c_LatLng:
             h3_g_to_c_H3Error:
@@ -2764,7 +2764,7 @@ geo:
                 #   g (LatLng *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_a55975fb79c71cfe
                 cellToLatLng:
-                    return: c.cellToLatLng(h3; g)
+                    return: c.cellToLatLng(h3 g)
             ---
             vertex_point_to_c_H3Error:
                 c.H3Index: vertex
@@ -2775,7 +2775,7 @@ geo:
                 #   point (LatLng *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_5f918e1cda055832
                 vertexToLatLng:
-                    return: c.vertexToLatLng(vertex; point)
+                    return: c.vertexToLatLng(vertex point)
         ---
         mixed_c_H3Index_ref_char_size_t:
             h_str_sz_to_c_H3Error:
@@ -2789,7 +2789,7 @@ geo:
                 #   sz (size_t)
                 # Usage and sources: help/geospatial_h3.md#method-capi_40e67fe347553716
                 h3ToString:
-                    return: c.h3ToString(h; str; sz)
+                    return: c.h3ToString(h str sz)
         ---
         mixed_c_H3Index_ref_double:
             edge_length_to_c_H3Error:
@@ -2801,19 +2801,19 @@ geo:
                 #   length (double *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_125de1f9af5be43f
                 edgeLengthKm:
-                    return: c.edgeLengthKm(edge; length)
+                    return: c.edgeLengthKm(edge length)
                 # Arguments:
                 #   edge (H3Index)
                 #   length (double *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_54ac056232976556
                 edgeLengthM:
-                    return: c.edgeLengthM(edge; length)
+                    return: c.edgeLengthM(edge length)
                 # Arguments:
                 #   edge (H3Index)
                 #   length (double *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_7a345aaa22f0f387
                 edgeLengthRads:
-                    return: c.edgeLengthRads(edge; length)
+                    return: c.edgeLengthRads(edge length)
             ---
             h_out_to_c_H3Error:
                 c.H3Index: h
@@ -2824,19 +2824,19 @@ geo:
                 #   out (double *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_3e51d32ced145ca7
                 cellAreaKm2:
-                    return: c.cellAreaKm2(h; out)
+                    return: c.cellAreaKm2(h out)
                 # Arguments:
                 #   h (H3Index)
                 #   out (double *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_333076c0a581afb8
                 cellAreaM2:
-                    return: c.cellAreaM2(h; out)
+                    return: c.cellAreaM2(h out)
                 # Arguments:
                 #   h (H3Index)
                 #   out (double *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_2103ceac69c8bbee
                 cellAreaRads2:
-                    return: c.cellAreaRads2(h; out)
+                    return: c.cellAreaRads2(h out)
         ---
         mixed_c_H3Index_ref_int:
             h3_out_to_c_H3Error:
@@ -2848,13 +2848,13 @@ geo:
                 #   out (int *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_60cd446ca5aea357
                 getIcosahedronFaces:
-                    return: c.getIcosahedronFaces(h3; out)
+                    return: c.getIcosahedronFaces(h3 out)
                 # Arguments:
                 #   h3 (H3Index)
                 #   out (int *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_7856ce16ab390a59
                 maxFaceCount:
-                    return: c.maxFaceCount(h3; out)
+                    return: c.maxFaceCount(h3 out)
         ---
         mixed_c_int64_t_c_H3Index_int_ref_c_H3Index:
             childPos_parent_childRes_child_to_c_H3Error:
@@ -2870,7 +2870,7 @@ geo:
                 #   child (H3Index *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_dfe68878f3b85f2b
                 childPosToCell:
-                    return: c.childPosToCell(childPos; parent; childRes; child)
+                    return: c.childPosToCell(childPos parent childRes child)
         ---
         mixed_c_lmx_geospatial_h3_readonly_GeoPolygon_e481b104a6_int_c_uint32_t_ref_c_H3Index:
             geoPolygon_res_flags_out_to_c_H3Error:
@@ -2886,7 +2886,7 @@ geo:
                 #   out (H3Index *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_e050cc2764f77753
                 polygonToCells:
-                    return: c.polygonToCells(geoPolygon; res; flags; out)
+                    return: c.polygonToCells(geoPolygon res flags out)
         ---
         mixed_c_lmx_geospatial_h3_readonly_GeoPolygon_e481b104a6_int_c_uint32_t_ref_c_int64_t:
             geoPolygon_res_flags_out_to_c_H3Error:
@@ -2902,7 +2902,7 @@ geo:
                 #   out (int64_t *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_184917989a2e6a8e
                 maxPolygonToCellsSize:
-                    return: c.maxPolygonToCellsSize(geoPolygon; res; flags; out)
+                    return: c.maxPolygonToCellsSize(geoPolygon res flags out)
             ---
             polygon_res_flags_out_to_c_H3Error:
                 c.lmx_geospatial_h3_readonly_GeoPolygon_e481b104a6: polygon
@@ -2917,7 +2917,7 @@ geo:
                 #   out (int64_t *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_c219833ef68684a4
                 maxPolygonToCellsSizeExperimental:
-                    return: c.maxPolygonToCellsSizeExperimental(polygon; res; flags; out)
+                    return: c.maxPolygonToCellsSizeExperimental(polygon res flags out)
         ---
         mixed_c_lmx_geospatial_h3_readonly_GeoPolygon_e481b104a6_int_c_uint3_cb8c29718eb6:
             polygon_res_flags_size_out_to_c_H3Error:
@@ -2935,7 +2935,7 @@ geo:
                 #   out (H3Index *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_1db77bd830cba99e
                 polygonToCellsExperimental:
-                    return: c.polygonToCellsExperimental(polygon; res; flags; size; out)
+                    return: c.polygonToCellsExperimental(polygon res flags size out)
         ---
         mixed_c_lmx_geospatial_h3_readonly_H3Index_5966ee3502_c_lmx_geospati_58848bb01a9a:
             compactedSet_numCompacted_res_out_to_c_H3Error:
@@ -2951,7 +2951,7 @@ geo:
                 #   out (int64_t *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_24aa6b1d4314f7e9
                 uncompactCellsSize:
-                    return: c.uncompactCellsSize(compactedSet; numCompacted; res; out)
+                    return: c.uncompactCellsSize(compactedSet numCompacted res out)
         ---
         mixed_c_lmx_geospatial_h3_readonly_H3Index_5966ee3502_c_lmx_geospati_c561b1c6ecb1:
             h3Set_numHexes_out_to_c_H3Error:
@@ -2965,7 +2965,7 @@ geo:
                 #   out (LinkedGeoPolygon *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_753a9c285912854e
                 cellsToLinkedMultiPolygon:
-                    return: c.cellsToLinkedMultiPolygon(h3Set; numHexes; out)
+                    return: c.cellsToLinkedMultiPolygon(h3Set numHexes out)
         ---
         mixed_c_lmx_geospatial_h3_readonly_H3Index_5966ee3502_c_lmx_geospati_cf60d10be156:
             compactedSet_numCompacted_outSet_numOut_res_to_c_H3Error:
@@ -2983,7 +2983,7 @@ geo:
                 #   res (const int)
                 # Usage and sources: help/geospatial_h3.md#method-capi_2dc53834cea3e3c3
                 uncompactCells:
-                    return: c.uncompactCells(compactedSet; numCompacted; outSet; numOut; res)
+                    return: c.uncompactCells(compactedSet numCompacted outSet numOut res)
         ---
         mixed_c_lmx_geospatial_h3_readonly_H3Index_5966ee3502_ref_c_H3Index_49bec0c94015:
             h3Set_compactedSet_numHexes_to_c_H3Error:
@@ -2997,7 +2997,7 @@ geo:
                 #   numHexes (const int64_t)
                 # Usage and sources: help/geospatial_h3.md#method-capi_f6eeb618b6eec915
                 compactCells:
-                    return: c.compactCells(h3Set; compactedSet; numHexes)
+                    return: c.compactCells(h3Set compactedSet numHexes)
         ---
         mixed_c_lmx_geospatial_h3_readonly_LatLng_c4703fb709_int_ref_c_H3Index:
             g_res_out_to_c_H3Error:
@@ -3011,7 +3011,7 @@ geo:
                 #   out (H3Index *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_d81ed50642d3e02d
                 latLngToCell:
-                    return: c.latLngToCell(g; res; out)
+                    return: c.latLngToCell(g res out)
         ---
         mixed_c_lmx_geospatial_h3_readonly_char_0d079e5d7c_ref_c_H3Index:
             str_out_to_c_H3Error:
@@ -3023,7 +3023,7 @@ geo:
                 #   out (H3Index *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_1e0c6888c45e6c9a
                 stringToH3:
-                    return: c.stringToH3(str; out)
+                    return: c.stringToH3(str out)
         ---
         mixed_int_int_c_lmx_geospatial_h3_readonly_int_097c4df644_ref_c_H3Index:
             res_baseCellNumber_digits_out_to_c_H3Error:
@@ -3039,7 +3039,7 @@ geo:
                 #   out (H3Index *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_266e7c3c6efa36af
                 constructCell:
-                    return: c.constructCell(res; baseCellNumber; digits; out)
+                    return: c.constructCell(res baseCellNumber digits out)
         ---
         mixed_int_ref_c_H3Index:
             res_out_to_c_H3Error:
@@ -3051,7 +3051,7 @@ geo:
                 #   out (H3Index *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_4c8b23956a5abace
                 getPentagons:
-                    return: c.getPentagons(res; out)
+                    return: c.getPentagons(res out)
         ---
         mixed_int_ref_c_int64_t:
             k_out_to_c_H3Error:
@@ -3063,13 +3063,13 @@ geo:
                 #   out (int64_t *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_cd976581dc68084a
                 maxGridDiskSize:
-                    return: c.maxGridDiskSize(k; out)
+                    return: c.maxGridDiskSize(k out)
                 # Arguments:
                 #   k (int)
                 #   out (int64_t *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_2e3d0bbfc419643b
                 maxGridRingSize:
-                    return: c.maxGridRingSize(k; out)
+                    return: c.maxGridRingSize(k out)
             ---
             res_out_to_c_H3Error:
                 int: res
@@ -3080,7 +3080,7 @@ geo:
                 #   out (int64_t *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_956c9057ed34f8f3
                 getNumCells:
-                    return: c.getNumCells(res; out)
+                    return: c.getNumCells(res out)
         ---
         mixed_int_ref_double:
             res_out_to_c_H3Error:
@@ -3092,25 +3092,25 @@ geo:
                 #   out (double *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_8ab747714572200e
                 getHexagonAreaAvgKm2:
-                    return: c.getHexagonAreaAvgKm2(res; out)
+                    return: c.getHexagonAreaAvgKm2(res out)
                 # Arguments:
                 #   res (int)
                 #   out (double *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_89ee8c7c1488fff2
                 getHexagonAreaAvgM2:
-                    return: c.getHexagonAreaAvgM2(res; out)
+                    return: c.getHexagonAreaAvgM2(res out)
                 # Arguments:
                 #   res (int)
                 #   out (double *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_0ef3b135ec9247be
                 getHexagonEdgeLengthAvgKm:
-                    return: c.getHexagonEdgeLengthAvgKm(res; out)
+                    return: c.getHexagonEdgeLengthAvgKm(res out)
                 # Arguments:
                 #   res (int)
                 #   out (double *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_aea13d36c02cf902
                 getHexagonEdgeLengthAvgM:
-                    return: c.getHexagonEdgeLengthAvgM(res; out)
+                    return: c.getHexagonEdgeLengthAvgM(res out)
         ---
         mixed_ref_c_H3Index_int_int_ref_c_H3Index:
             h3Set_length_k_out_to_c_H3Error:
@@ -3126,7 +3126,7 @@ geo:
                 #   out (H3Index *)
                 # Usage and sources: help/geospatial_h3.md#method-capi_575e3033f7fd3a21
                 gridDisksUnsafe:
-                    return: c.gridDisksUnsafe(h3Set; length; k; out)
+                    return: c.gridDisksUnsafe(h3Set length k out)
         ---
         none:
             empty_to_int:
@@ -3359,7 +3359,7 @@ geo:
                 # Determine talker identifier.
                 # Usage and sources: help/geospatial_minmea.md#method-capi_567659d9bef60a12
                 minmea_talker_id:
-                    return: c.minmea_talker_id(talker; sentence)
+                    return: c.minmea_talker_id(talker sentence)
         ---
         mixed_c_lmx_geospatial_minmea_readonly_char_4d90600eba_c_bool:
             sentence_strict_to_c_bool:
@@ -3372,7 +3372,7 @@ geo:
                 # Check sentence validity and checksum. Returns true for valid sentences.
                 # Usage and sources: help/geospatial_minmea.md#method-capi_ffe28c23608dfadc
                 minmea_check:
-                    return: c.minmea_check(sentence; strict)
+                    return: c.minmea_check(sentence strict)
             ---
             sentence_strict_to_c_lmx_geospatial_minmea_enum_minmea_sentence_id_f2e95bd00f:
                 c.lmx_geospatial_minmea_readonly_char_4d90600eba: sentence
@@ -3384,7 +3384,7 @@ geo:
                 # Determine sentence identifier.
                 # Usage and sources: help/geospatial_minmea.md#method-capi_a933f08abb88d77f
                 minmea_sentence_id:
-                    return: c.minmea_sentence_id(sentence; strict)
+                    return: c.minmea_sentence_id(sentence strict)
         ---
         mixed_c_lmx_geospatial_minmea_readonly_struct_minmea_float_c55a78bc0a_c_int_least32_t:
             f_new_scale_to_c_int_least32_t:
@@ -3397,7 +3397,7 @@ geo:
                 # Rescale a fixed-point value to a different scale. Rounds towards zero.
                 # Usage and sources: help/geospatial_minmea.md#method-capi_2c74ad8341cd0418
                 minmea_rescale:
-                    return: c.minmea_rescale(f; new_scale)
+                    return: c.minmea_rescale(f new_scale)
         ---
         mixed_c_lmx_geospatial_minmea_struct_minmea_sentence_gbs_99b7fbffa3_a7d94d52e6ac:
             frame_sentence_to_c_bool:
@@ -3410,7 +3410,7 @@ geo:
                 # Parse a specific type of sentence. Return true on success.
                 # Usage and sources: help/geospatial_minmea.md#method-capi_b16e16f90adabc8f
                 minmea_parse_gbs:
-                    return: c.minmea_parse_gbs(frame; sentence)
+                    return: c.minmea_parse_gbs(frame sentence)
         ---
         mixed_c_lmx_geospatial_minmea_struct_minmea_sentence_gga_8ac59b2cc2_3191e9a953ac:
             frame_sentence_to_c_bool:
@@ -3422,7 +3422,7 @@ geo:
                 #   sentence (const char *)
                 # Usage and sources: help/geospatial_minmea.md#method-capi_c3d5f3b2f957ecaa
                 minmea_parse_gga:
-                    return: c.minmea_parse_gga(frame; sentence)
+                    return: c.minmea_parse_gga(frame sentence)
         ---
         mixed_c_lmx_geospatial_minmea_struct_minmea_sentence_gll_a860835fe9_b4954df39445:
             frame_sentence_to_c_bool:
@@ -3434,7 +3434,7 @@ geo:
                 #   sentence (const char *)
                 # Usage and sources: help/geospatial_minmea.md#method-capi_c0a964df13f1aeac
                 minmea_parse_gll:
-                    return: c.minmea_parse_gll(frame; sentence)
+                    return: c.minmea_parse_gll(frame sentence)
         ---
         mixed_c_lmx_geospatial_minmea_struct_minmea_sentence_gsa_759649d0e5_82318300b982:
             frame_sentence_to_c_bool:
@@ -3446,7 +3446,7 @@ geo:
                 #   sentence (const char *)
                 # Usage and sources: help/geospatial_minmea.md#method-capi_7bfd3430e1f19f99
                 minmea_parse_gsa:
-                    return: c.minmea_parse_gsa(frame; sentence)
+                    return: c.minmea_parse_gsa(frame sentence)
         ---
         mixed_c_lmx_geospatial_minmea_struct_minmea_sentence_gst_ddd5a3d9cb_e32c6b581667:
             frame_sentence_to_c_bool:
@@ -3458,7 +3458,7 @@ geo:
                 #   sentence (const char *)
                 # Usage and sources: help/geospatial_minmea.md#method-capi_7adef0d696e6d37a
                 minmea_parse_gst:
-                    return: c.minmea_parse_gst(frame; sentence)
+                    return: c.minmea_parse_gst(frame sentence)
         ---
         mixed_c_lmx_geospatial_minmea_struct_minmea_sentence_gsv_8af88500c1_a8e423e7fa64:
             frame_sentence_to_c_bool:
@@ -3470,7 +3470,7 @@ geo:
                 #   sentence (const char *)
                 # Usage and sources: help/geospatial_minmea.md#method-capi_57b96ee0349422e6
                 minmea_parse_gsv:
-                    return: c.minmea_parse_gsv(frame; sentence)
+                    return: c.minmea_parse_gsv(frame sentence)
         ---
         mixed_c_lmx_geospatial_minmea_struct_minmea_sentence_rmc_eed9b0332d_34071e5b5846:
             frame_sentence_to_c_bool:
@@ -3482,7 +3482,7 @@ geo:
                 #   sentence (const char *)
                 # Usage and sources: help/geospatial_minmea.md#method-capi_22ea8328bbc6c294
                 minmea_parse_rmc:
-                    return: c.minmea_parse_rmc(frame; sentence)
+                    return: c.minmea_parse_rmc(frame sentence)
         ---
         mixed_c_lmx_geospatial_minmea_struct_minmea_sentence_vtg_d4442b4112_044f684d30ba:
             frame_sentence_to_c_bool:
@@ -3494,7 +3494,7 @@ geo:
                 #   sentence (const char *)
                 # Usage and sources: help/geospatial_minmea.md#method-capi_802f6638a71ed755
                 minmea_parse_vtg:
-                    return: c.minmea_parse_vtg(frame; sentence)
+                    return: c.minmea_parse_vtg(frame sentence)
         ---
         mixed_c_lmx_geospatial_minmea_struct_minmea_sentence_zda_63b8adac35_01e59da3c111:
             frame_sentence_to_c_bool:
@@ -3506,7 +3506,7 @@ geo:
                 #   sentence (const char *)
                 # Usage and sources: help/geospatial_minmea.md#method-capi_18931d033ad88495
                 minmea_parse_zda:
-                    return: c.minmea_parse_zda(frame; sentence)
+                    return: c.minmea_parse_zda(frame sentence)
         ---
         mixed_c_lmx_geospatial_minmea_struct_timespec_6a8023a82f_c_lmx_geosp_9db96b7922ac:
             ts_date_time__to_int:
@@ -3521,7 +3521,7 @@ geo:
                 # Convert GPS UTC date/time representation to a UNIX timestamp.
                 # Usage and sources: help/geospatial_minmea.md#method-capi_d2bd8ac8ffe0feae
                 minmea_gettime:
-                    return: c.minmea_gettime(ts; date; time_)
+                    return: c.minmea_gettime(ts date time_)
         ---
         mixed_c_lmx_geospatial_minmea_struct_tm_06b916d467_c_lmx_geospatial_8776af779905:
             tm_date_time__to_int:
@@ -3536,7 +3536,7 @@ geo:
                 # Convert GPS UTC date/time representation to a UNIX calendar time.
                 # Usage and sources: help/geospatial_minmea.md#method-capi_c1d1e5a55f0feeb5
                 minmea_getdatetime:
-                    return: c.minmea_getdatetime(tm; date; time_)
+                    return: c.minmea_getdatetime(tm date time_)
         ---
         minmea_c_lmx_geospatial_minmea_enum_minmea_sentence_id_99b2c29ee9_id_f1edc4dcce06 :: geo\minmea\c_lmx_geospatial_minmea_enum_minmea_sentence_id_99b2c29ee9\id_to_c_lmx_geospatial_minmea_readonly_char_5b0d373faf
         minmea_c_lmx_geospatial_minmea_readonly_char_4d90600eba_sentence_to_c_uint8_t :: geo\minmea\c_lmx_geospatial_minmea_readonly_char_4d90600eba\sentence_to_c_uint8_t
@@ -3631,7 +3631,7 @@ geo:
                 # rtree_search searches the rtree and iterates over each item that intersect the provided rectangle.
                 # Usage and sources: help/geospatial_rtree.md#method-capi_56aedb6d5e9b2e25
                 rtree_search:
-                    c.rtree_search(tr; min; max; iter; udata)
+                    c.rtree_search(tr min max iter udata)
         ---
         mixed_c_lmx_geospatial_rtree_readonly_struct_rtree_c69fbb9ff6_c_lmx_715a96d3cb2c:
             tr_iter_udata_to_void:
@@ -3645,7 +3645,7 @@ geo:
                 # rtree_scan iterates over every item in the rtree.
                 # Usage and sources: help/geospatial_rtree.md#method-capi_06279c98eef81c4c
                 rtree_scan:
-                    c.rtree_scan(tr; iter; udata)
+                    c.rtree_scan(tr iter udata)
         ---
         mixed_c_lmx_geospatial_rtree_struct_rtree_db2b581403_c_lmx_geospatia_599877301383:
             tr_clone_free_to_void:
@@ -3660,7 +3660,7 @@ geo:
                 # items are inserted and removed.
                 # Usage and sources: help/geospatial_rtree.md#method-capi_28d05c0f42570c11
                 rtree_set_item_callbacks:
-                    c.rtree_set_item_callbacks(tr; clone; free)
+                    c.rtree_set_item_callbacks(tr clone free)
         ---
         mixed_c_lmx_geospatial_rtree_struct_rtree_db2b581403_c_lmx_geospatia_6b7c28276b1c:
             tr_min_max_data_to_c_bool:
@@ -3677,7 +3677,7 @@ geo:
                 # rtree_delete deletes an item from the rtree.
                 # Usage and sources: help/geospatial_rtree.md#method-capi_7a3095ca44af00de
                 rtree_delete:
-                    return: c.rtree_delete(tr; min; max; data)
+                    return: c.rtree_delete(tr min max data)
                 # Arguments:
                 #   tr (struct rtree *)
                 #   min (const double *)
@@ -3686,7 +3686,7 @@ geo:
                 # rtree_insert inserts an item into the rtree.
                 # Usage and sources: help/geospatial_rtree.md#method-capi_4d096ee227d83779
                 rtree_insert:
-                    return: c.rtree_insert(tr; min; max; data)
+                    return: c.rtree_insert(tr min max data)
         ---
         mixed_c_lmx_geospatial_rtree_struct_rtree_db2b581403_c_lmx_geospatia_87bc55a153c2:
             tr_min_max_data_compare_udata_to_c_bool:
@@ -3709,7 +3709,7 @@ geo:
                 # compare function. The first item that is found is deleted.
                 # Usage and sources: help/geospatial_rtree.md#method-capi_884a07bfa7f092bb
                 rtree_delete_with_comparator:
-                    return: c.rtree_delete_with_comparator(tr; min; max; data; compare; udata)
+                    return: c.rtree_delete_with_comparator(tr min max data compare udata)
         ---
         mixed_c_lmx_geospatial_rtree_struct_rtree_db2b581403_ref_:
             tr_udata_to_void:
@@ -3721,7 +3721,7 @@ geo:
                 # rtree_set_udata sets the user-defined data.
                 # Usage and sources: help/geospatial_rtree.md#method-capi_12f5649112263d49
                 rtree_set_udata:
-                    c.rtree_set_udata(tr; udata)
+                    c.rtree_set_udata(tr udata)
         ---
         mixed_c_lmx_geospatial_rtree_struct_rtree_db2b581403_ref_double_ref_double:
             tr_min_max_to_void:
@@ -3735,7 +3735,7 @@ geo:
                 # rtree_rect returns the MBR.
                 # Usage and sources: help/geospatial_rtree.md#method-capi_2c0a805aa5987e82
                 rtree_rect:
-                    c.rtree_rect(tr; min; max)
+                    c.rtree_rect(tr min max)
         ---
         mixed_c_lmx_geospatial_rtree_void_size_t_13154702a6_c_lmx_geospatial_57f3aa1e8bc9:
             malloc_free_to_c_lmx_geospatial_rtree_struct_rtree_8cbfc3b18b:
@@ -3748,7 +3748,7 @@ geo:
                 # rtree_new returns a new rtree using a custom allocator
                 # Usage and sources: help/geospatial_rtree.md#method-capi_5fe0027fb179e342
                 rtree_new_with_allocator:
-                    return: c.rtree_new_with_allocator(malloc; free)
+                    return: c.rtree_new_with_allocator(malloc free)
         ---
         none:
             empty_to_c_lmx_geospatial_rtree_struct_rtree_8cbfc3b18b:
@@ -3859,7 +3859,7 @@ geo:
                 # Normally only 254 characters should be used. We tolerate 255 historically
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_5bac70c4629dca64
                 DBFOpen:
-                    return: c.DBFOpen(pszDBFFile; pszAccess)
+                    return: c.DBFOpen(pszDBFFile pszAccess)
             ---
             pszDBFFile_pszCodePage_to_c_DBFHandle:
                 c.lmx_geospatial_shapelib_readonly_char_8c27bd3066: pszDBFFile
@@ -3870,7 +3870,7 @@ geo:
                 #   pszCodePage (const char *)
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_1f800c34a0e6a274
                 DBFCreateEx:
-                    return: c.DBFCreateEx(pszDBFFile; pszCodePage)
+                    return: c.DBFCreateEx(pszDBFFile pszCodePage)
             ---
             pszDBFFile_to_c_DBFHandle:
                 c.lmx_geospatial_shapelib_readonly_char_8c27bd3066: pszDBFFile
@@ -3891,7 +3891,7 @@ geo:
                 # will be NULL as it is not necessary to keep the SHX file open
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_b18d30bf83dba872
                 SHPOpen:
-                    return: c.SHPOpen(pszShapeFile; pszAccess)
+                    return: c.SHPOpen(pszShapeFile pszAccess)
         ---
         mixed_c_DBFHandle_c_lmx_geospatial_shapelib_readonly_char_8c27bd3066_15e9f4e4efa8:
             hDBF_pszFieldName_eType_nWidth_nDecimals_to_int:
@@ -3909,7 +3909,7 @@ geo:
                 #   nDecimals (int)
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_e62ed04d199d72a8
                 DBFAddField:
-                    return: c.DBFAddField(hDBF; pszFieldName; eType; nWidth; nDecimals)
+                    return: c.DBFAddField(hDBF pszFieldName eType nWidth nDecimals)
         ---
         mixed_c_DBFHandle_c_lmx_geospatial_shapelib_readonly_char_8c27bd3066_char_int_int:
             hDBF_pszFieldName_chType_nWidth_nDecimals_to_int:
@@ -3927,7 +3927,7 @@ geo:
                 #   nDecimals (int)
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_6311a53e49a54560
                 DBFAddNativeFieldType:
-                    return: c.DBFAddNativeFieldType(hDBF; pszFieldName; chType; nWidth; nDecimals)
+                    return: c.DBFAddNativeFieldType(hDBF pszFieldName chType nWidth nDecimals)
         ---
         mixed_c_DBFHandle_c_lmx_geospatial_shapelib_readonly_int_bbae6aa69e:
             psDBF_panMap_to_int:
@@ -3939,7 +3939,7 @@ geo:
                 #   panMap (const int *)
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_0abc0284029bac60
                 DBFReorderFields:
-                    return: c.DBFReorderFields(psDBF; panMap)
+                    return: c.DBFReorderFields(psDBF panMap)
         ---
         mixed_c_DBFHandle_int:
             hDBF_iField_to_int:
@@ -3951,7 +3951,7 @@ geo:
                 #   iField (int)
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_e112e7e5653669c7
                 DBFDeleteField:
-                    return: c.DBFDeleteField(hDBF; iField)
+                    return: c.DBFDeleteField(hDBF iField)
             ---
             psDBF_bWriteFlag_to_void:
                 c.DBFHandle: psDBF
@@ -3961,7 +3961,7 @@ geo:
                 #   bWriteFlag (int)
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_623f678b414e0653
                 DBFSetWriteEndOfFileChar:
-                    c.DBFSetWriteEndOfFileChar(psDBF; bWriteFlag)
+                    c.DBFSetWriteEndOfFileChar(psDBF bWriteFlag)
         ---
         mixed_c_DBFHandle_int_c_lmx_geospatial_shapelib_readonly_char_8c27bd3066_char_int_int:
             psDBF_iField_pszFieldName_chType_nWidth_nDecimals_to_int:
@@ -3981,7 +3981,7 @@ geo:
                 #   nDecimals (int)
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_f2143ce33fd2ba06
                 DBFAlterFieldDefn:
-                    return: c.DBFAlterFieldDefn(psDBF; iField; pszFieldName; chType; nWidth; nDecimals)
+                    return: c.DBFAlterFieldDefn(psDBF iField pszFieldName chType nWidth nDecimals)
         ---
         mixed_c_DBFHandle_int_c_lmx_geospatial_shapelib_readonly_void_19b16d13fa:
             psDBF_hEntity_pRawTuple_to_int:
@@ -3995,7 +3995,7 @@ geo:
                 #   pRawTuple (const void *)
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_5b96a251d6b58187
                 DBFWriteTuple:
-                    return: c.DBFWriteTuple(psDBF; hEntity; pRawTuple)
+                    return: c.DBFWriteTuple(psDBF hEntity pRawTuple)
         ---
         mixed_c_DBFHandle_int_int:
             hDBF_iShape_iField_to_c_SHPDate:
@@ -4009,7 +4009,7 @@ geo:
                 #   iField (int)
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_bfa5338d8e437c00
                 DBFReadDateAttribute:
-                    return: c.DBFReadDateAttribute(hDBF; iShape; iField)
+                    return: c.DBFReadDateAttribute(hDBF iShape iField)
             ---
             hDBF_iShape_iField_to_double:
                 c.DBFHandle: hDBF
@@ -4022,7 +4022,7 @@ geo:
                 #   iField (int)
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_3510e59544563123
                 DBFReadDoubleAttribute:
-                    return: c.DBFReadDoubleAttribute(hDBF; iShape; iField)
+                    return: c.DBFReadDoubleAttribute(hDBF iShape iField)
             ---
             hDBF_iShape_iField_to_int:
                 c.DBFHandle: hDBF
@@ -4035,14 +4035,14 @@ geo:
                 #   iField (int)
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_716cc2a20e8c852a
                 DBFReadIntegerAttribute:
-                    return: c.DBFReadIntegerAttribute(hDBF; iShape; iField)
+                    return: c.DBFReadIntegerAttribute(hDBF iShape iField)
                 # Arguments:
                 #   hDBF (DBFHandle)
                 #   iShape (int)
                 #   iField (int)
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_e04316de78b858f3
                 DBFWriteNULLAttribute:
-                    return: c.DBFWriteNULLAttribute(hDBF; iShape; iField)
+                    return: c.DBFWriteNULLAttribute(hDBF iShape iField)
             ---
             psDBF_iShape_bIsDeleted_to_int:
                 c.DBFHandle: psDBF
@@ -4055,7 +4055,7 @@ geo:
                 #   bIsDeleted (int)
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_2ed6d5cb1774045e
                 DBFMarkRecordDeleted:
-                    return: c.DBFMarkRecordDeleted(psDBF; iShape; bIsDeleted)
+                    return: c.DBFMarkRecordDeleted(psDBF iShape bIsDeleted)
         ---
         mixed_c_DBFHandle_int_int_c_lmx_geospatial_shapelib_readonly_SHPDate_a5755aae2d:
             hDBF_iShape_iField_dateFieldValue_to_int:
@@ -4071,7 +4071,7 @@ geo:
                 #   dateFieldValue (const SHPDate *)
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_b580c8c6eb4a9194
                 DBFWriteDateAttribute:
-                    return: c.DBFWriteDateAttribute(hDBF; iShape; iField; dateFieldValue)
+                    return: c.DBFWriteDateAttribute(hDBF iShape iField dateFieldValue)
         ---
         mixed_c_DBFHandle_int_int_c_lmx_geospatial_shapelib_readonly_char_10779af63e:
             hDBF_iShape_iField_lFieldValue_to_int:
@@ -4087,7 +4087,7 @@ geo:
                 #   lFieldValue (const char)
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_a1fb3a21a8baaaf0
                 DBFWriteLogicalAttribute:
-                    return: c.DBFWriteLogicalAttribute(hDBF; iShape; iField; lFieldValue)
+                    return: c.DBFWriteLogicalAttribute(hDBF iShape iField lFieldValue)
         ---
         mixed_c_DBFHandle_int_int_c_lmx_geospatial_shapelib_readonly_char_8c27bd3066:
             hDBF_iShape_iField_pszFieldValue_to_int:
@@ -4103,7 +4103,7 @@ geo:
                 #   pszFieldValue (const char *)
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_3a6e4069fc0c46fe
                 DBFWriteStringAttribute:
-                    return: c.DBFWriteStringAttribute(hDBF; iShape; iField; pszFieldValue)
+                    return: c.DBFWriteStringAttribute(hDBF iShape iField pszFieldValue)
         ---
         mixed_c_DBFHandle_int_int_c_lmx_geospatial_shapelib_readonly_void_19b16d13fa:
             psDBF_hEntity_iField_pValue_to_int:
@@ -4119,7 +4119,7 @@ geo:
                 #   pValue (const void *)
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_5972e37d939055b3
                 DBFWriteAttributeDirectly:
-                    return: c.DBFWriteAttributeDirectly(psDBF; hEntity; iField; pValue)
+                    return: c.DBFWriteAttributeDirectly(psDBF hEntity iField pValue)
         ---
         mixed_c_DBFHandle_int_int_double:
             hDBF_iShape_iField_dFieldValue_to_int:
@@ -4135,7 +4135,7 @@ geo:
                 #   dFieldValue (double)
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_e5c0acacfee7701e
                 DBFWriteDoubleAttribute:
-                    return: c.DBFWriteDoubleAttribute(hDBF; iShape; iField; dFieldValue)
+                    return: c.DBFWriteDoubleAttribute(hDBF iShape iField dFieldValue)
         ---
         mixed_c_DBFHandle_int_int_int:
             hDBF_iShape_iField_nFieldValue_to_int:
@@ -4151,7 +4151,7 @@ geo:
                 #   nFieldValue (int)
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_9293fdbbd018212a
                 DBFWriteIntegerAttribute:
-                    return: c.DBFWriteIntegerAttribute(hDBF; iShape; iField; nFieldValue)
+                    return: c.DBFWriteIntegerAttribute(hDBF iShape iField nFieldValue)
             ---
             psDBF_nYYSince1900_nMM_nDD_to_void:
                 c.DBFHandle: psDBF
@@ -4165,7 +4165,7 @@ geo:
                 #   nDD (int)
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_1f93d707183c4eb5
                 DBFSetLastModifiedDate:
-                    c.DBFSetLastModifiedDate(psDBF; nYYSince1900; nMM; nDD)
+                    c.DBFSetLastModifiedDate(psDBF nYYSince1900 nMM nDD)
         ---
         mixed_c_SHPHandle_int:
             hSHP_bFastMode_to_void:
@@ -4177,7 +4177,7 @@ geo:
                 # type. It is illegal to free at hand any of the pointer members of the SHPObject structure
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_a0282fee59cb9890
                 SHPSetFastModeReadObject:
-                    c.SHPSetFastModeReadObject(hSHP; bFastMode)
+                    c.SHPSetFastModeReadObject(hSHP bFastMode)
         ---
         mixed_c_SHPHandle_int_c_lmx_geospatial_shapelib_readonly_SHPObject_fed7a7eaff:
             hSHP_iShape_psObject_to_int:
@@ -4191,7 +4191,7 @@ geo:
                 #   psObject (const SHPObject *)
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_230f57fb958e9660
                 SHPWriteObject:
-                    return: c.SHPWriteObject(hSHP; iShape; psObject)
+                    return: c.SHPWriteObject(hSHP iShape psObject)
         ---
         mixed_c_lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026_c_lmx_93aa09f35d9e:
             psDBF_pszFieldName_to_int:
@@ -4203,7 +4203,7 @@ geo:
                 #   pszFieldName (const char *)
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_d524bfcb5be7ea8c
                 DBFGetFieldIndex:
-                    return: c.DBFGetFieldIndex(psDBF; pszFieldName)
+                    return: c.DBFGetFieldIndex(psDBF pszFieldName)
             ---
             psDBF_pszFilename_to_c_DBFHandle:
                 c.lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026: psDBF
@@ -4214,7 +4214,7 @@ geo:
                 #   pszFilename (const char *)
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_118b2ecd01496d0c
                 DBFCloneEmpty:
-                    return: c.DBFCloneEmpty(psDBF; pszFilename)
+                    return: c.DBFCloneEmpty(psDBF pszFilename)
         ---
         mixed_c_lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026_int:
             hDBF_iField_to_char:
@@ -4226,7 +4226,7 @@ geo:
                 #   iField (int)
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_7dd94e292b6d6e8d
                 DBFGetNativeFieldType:
-                    return: c.DBFGetNativeFieldType(hDBF; iField)
+                    return: c.DBFGetNativeFieldType(hDBF iField)
             ---
             psDBF_iShape_to_int:
                 c.lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026: psDBF
@@ -4237,7 +4237,7 @@ geo:
                 #   iShape (int)
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_19f0b0ac9cd76dc8
                 DBFIsRecordDeleted:
-                    return: c.DBFIsRecordDeleted(psDBF; iShape)
+                    return: c.DBFIsRecordDeleted(psDBF iShape)
         ---
         mixed_c_lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026_int_int:
             hDBF_iShape_iField_to_int:
@@ -4251,7 +4251,7 @@ geo:
                 #   iField (int)
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_1cd9ebcaca83029b
                 DBFIsAttributeNULL:
-                    return: c.DBFIsAttributeNULL(hDBF; iShape; iField)
+                    return: c.DBFIsAttributeNULL(hDBF iShape iField)
         ---
         mixed_c_lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026_int_re_fe221d06db97:
             psDBF_iField_pszFieldName_pnWidth_pnDecimals_to_c_DBFFieldType:
@@ -4269,7 +4269,7 @@ geo:
                 #   pnDecimals (int *)
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_dd4e9e59dd08320b
                 DBFGetFieldInfo:
-                    return: c.DBFGetFieldInfo(psDBF; iField; pszFieldName; pnWidth; pnDecimals)
+                    return: c.DBFGetFieldInfo(psDBF iField pszFieldName pnWidth pnDecimals)
         ---
         mixed_c_lmx_geospatial_shapelib_readonly_SHPHandle_506253a62a_ref_c_SHPObject:
             hSHP_psObject_to_int:
@@ -4281,7 +4281,7 @@ geo:
                 #   psObject (SHPObject *)
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_25914c3275f012fe
                 SHPRewindObject:
-                    return: c.SHPRewindObject(hSHP; psObject)
+                    return: c.SHPRewindObject(hSHP psObject)
         ---
         mixed_c_lmx_geospatial_shapelib_readonly_SHPHandle_506253a62a_ref_in_3feb8fdc5e3e:
             hSHP_pnEntities_pnShapeType_padfMinBound_padfMaxBound_to_void:
@@ -4298,7 +4298,7 @@ geo:
                 #   padfMaxBound (double *)
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_9b7c26a8f172ed1b
                 SHPGetInfo:
-                    c.SHPGetInfo(hSHP; pnEntities; pnShapeType; padfMinBound; padfMaxBound)
+                    c.SHPGetInfo(hSHP pnEntities pnShapeType padfMinBound padfMaxBound)
         ---
         mixed_c_lmx_geospatial_shapelib_readonly_char_8c27bd3066_c_lmx_geosp_1920cac15cf2:
             pszShapeFile_pszAccess_psHooks_bRestoreSHX_to_c_SHPHandle:
@@ -4314,7 +4314,7 @@ geo:
                 #   bRestoreSHX (int)
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_8c58646909f7a763
                 SHPOpenLLEx:
-                    return: c.SHPOpenLLEx(pszShapeFile; pszAccess; psHooks; bRestoreSHX)
+                    return: c.SHPOpenLLEx(pszShapeFile pszAccess psHooks bRestoreSHX)
         ---
         mixed_c_lmx_geospatial_shapelib_readonly_char_8c27bd3066_c_lmx_geosp_5cbb7bbb1f8b:
             pszQIXFilename_psHooks_to_c_SHPTreeDiskHandle:
@@ -4326,7 +4326,7 @@ geo:
                 #   psHooks (const SAHooks *)
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_8a06921562df298b
                 SHPOpenDiskTree:
-                    return: c.SHPOpenDiskTree(pszQIXFilename; psHooks)
+                    return: c.SHPOpenDiskTree(pszQIXFilename psHooks)
             ---
             pszSBNFilename_psHooks_to_c_SBNSearchHandle:
                 c.lmx_geospatial_shapelib_readonly_char_8c27bd3066: pszSBNFilename
@@ -4337,7 +4337,7 @@ geo:
                 #   psHooks (const SAHooks *)
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_04ea363aa761df7f
                 SBNOpenDiskTree:
-                    return: c.SBNOpenDiskTree(pszSBNFilename; psHooks)
+                    return: c.SBNOpenDiskTree(pszSBNFilename psHooks)
         ---
         mixed_c_lmx_geospatial_shapelib_readonly_char_8c27bd3066_c_lmx_geosp_8ebc1383e2a3:
             pszDBFFile_pszAccess_psHooks_to_c_DBFHandle:
@@ -4351,7 +4351,7 @@ geo:
                 #   psHooks (const SAHooks *)
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_ed7a8a5e03b1f371
                 DBFOpenLL:
-                    return: c.DBFOpenLL(pszDBFFile; pszAccess; psHooks)
+                    return: c.DBFOpenLL(pszDBFFile pszAccess psHooks)
             ---
             pszDBFFile_pszCodePage_psHooks_to_c_DBFHandle:
                 c.lmx_geospatial_shapelib_readonly_char_8c27bd3066: pszDBFFile
@@ -4364,7 +4364,7 @@ geo:
                 #   psHooks (const SAHooks *)
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_bbbc9d39eeb277e8
                 DBFCreateLL:
-                    return: c.DBFCreateLL(pszDBFFile; pszCodePage; psHooks)
+                    return: c.DBFCreateLL(pszDBFFile pszCodePage psHooks)
             ---
             pszShapeFile_pszAccess_psHooks_to_c_SHPHandle:
                 c.lmx_geospatial_shapelib_readonly_char_8c27bd3066: pszShapeFile
@@ -4377,7 +4377,7 @@ geo:
                 #   psHooks (const SAHooks *)
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_8937de5c81c6209b
                 SHPOpenLL:
-                    return: c.SHPOpenLL(pszShapeFile; pszAccess; psHooks)
+                    return: c.SHPOpenLL(pszShapeFile pszAccess psHooks)
             ---
             pszShapeFile_pszAccess_psHooks_to_int:
                 c.lmx_geospatial_shapelib_readonly_char_8c27bd3066: pszShapeFile
@@ -4390,7 +4390,7 @@ geo:
                 #   psHooks (const SAHooks *)
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_55725f896c611139
                 SHPRestoreSHX:
-                    return: c.SHPRestoreSHX(pszShapeFile; pszAccess; psHooks)
+                    return: c.SHPRestoreSHX(pszShapeFile pszAccess psHooks)
         ---
         mixed_c_lmx_geospatial_shapelib_readonly_char_8c27bd3066_int:
             pszShapeFile_nShapeType_to_c_SHPHandle:
@@ -4402,7 +4402,7 @@ geo:
                 #   nShapeType (int)
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_11a4e0339e3e6710
                 SHPCreate:
-                    return: c.SHPCreate(pszShapeFile; nShapeType)
+                    return: c.SHPCreate(pszShapeFile nShapeType)
         ---
         mixed_c_lmx_geospatial_shapelib_readonly_char_8c27bd3066_int_c_lmx_g_a91ca609beb2:
             pszShapeFile_nShapeType_psHooks_to_c_SHPHandle:
@@ -4416,7 +4416,7 @@ geo:
                 #   psHooks (const SAHooks *)
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_7eeca180b22e557a
                 SHPCreateLL:
-                    return: c.SHPCreateLL(pszShapeFile; nShapeType; psHooks)
+                    return: c.SHPCreateLL(pszShapeFile nShapeType psHooks)
         ---
         mixed_c_lmx_geospatial_shapelib_readonly_double_5c5bc07d2c_c_lmx_geo_340eae91ab21:
             arg1_arg2_arg3_arg4_arg5_to_int:
@@ -4434,7 +4434,7 @@ geo:
                 #   arg5 (int)
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_37a064636768b6f6
                 SHPCheckBoundsOverlap:
-                    return: c.SHPCheckBoundsOverlap(arg1; arg2; arg3; arg4; arg5)
+                    return: c.SHPCheckBoundsOverlap(arg1 arg2 arg3 arg4 arg5)
         ---
         mixed_ref_c_SHPTree_c_lmx_geospatial_shapelib_readonly_char_8c27bd3066:
             hTree_pszFilename_to_int:
@@ -4446,7 +4446,7 @@ geo:
                 #   pszFilename (const char *)
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_4f9b22497cf685ed
                 SHPWriteTree:
-                    return: c.SHPWriteTree(hTree; pszFilename)
+                    return: c.SHPWriteTree(hTree pszFilename)
         ---
         mixed_ref_c_SHPTree_c_lmx_geospatial_shapelib_readonly_char_8c27bd30_6349173ff9b5:
             hTree_pszFilename_psHooks_to_int:
@@ -4460,7 +4460,7 @@ geo:
                 #   psHooks (const SAHooks *)
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_82676b43bf6f6f65
                 SHPWriteTreeLL:
-                    return: c.SHPWriteTreeLL(hTree; pszFilename; psHooks)
+                    return: c.SHPWriteTreeLL(hTree pszFilename psHooks)
         ---
         mixed_ref_c_SHPTree_ref_c_SHPObject:
             hTree_psObject_to_int:
@@ -4472,7 +4472,7 @@ geo:
                 #   psObject (SHPObject *)
                 # Usage and sources: help/geospatial_shapelib.md#method-capi_5f7510919ab37825
                 SHPTreeAddShapeId:
-                    return: c.SHPTreeAddShapeId(hTree; psObject)
+                    return: c.SHPTreeAddShapeId(hTree psObject)
         ---
         ref_c_SAHooks:
             psHooks_to_void:
@@ -4661,7 +4661,7 @@ geo:
                     # between...
                     # Usage and sources: help/text_hash_extra_libtess2.md#method-capi_978eb2430789b8f5
                     tessAddContour:
-                        c.tessAddContour(tess; size; pointer; stride; count)
+                        c.tessAddContour(tess size pointer stride count)
             ---
             mixed_ref_c_TESStesselator_int_int:
                 tess_option_value_to_void:
@@ -4676,7 +4676,7 @@ geo:
                     # enabled, 0 if disabled.
                     # Usage and sources: help/text_hash_extra_libtess2.md#method-capi_62ed488404da0ee2
                     tessSetOption:
-                        c.tessSetOption(tess; option; value)
+                        c.tessSetOption(tess option value)
             ---
             mixed_ref_c_TESStesselator_int_int_int_int_c_lmx_text_hash_extra_lib_6bf8c647cc10:
                 tess_windingRule_elementType_polySize_vertexSize_normal_to_int:
@@ -4700,7 +4700,7 @@ geo:
                     # Result: 1 if succeed, 0 if failed (tessGetStatus can be used after to get a more specific failure status)
                     # Usage and sources: help/text_hash_extra_libtess2.md#method-capi_c8e1f5868b0f5b0f
                     tessTesselate:
-                        return: c.tessTesselate(tess; windingRule; elementType; polySize; vertexSize; normal)
+                        return: c.tessTesselate(tess windingRule elementType polySize vertexSize normal)
             ---
             ref_c_TESSalloc:
                 alloc_to_ref_c_TESStesselator:

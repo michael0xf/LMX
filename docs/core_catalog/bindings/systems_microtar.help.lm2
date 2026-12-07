@@ -49,7 +49,7 @@ C99Help_systems_microtar:
             @c.mtar_header_t: h
             return: int
             run:
-                return: archive\mtar_read_header(tar := tar; h := h)
+                return: archive\mtar_read_header(tar h)
     ---
     Tests:
         []char: file "systems_microtar.help.lm2"
@@ -65,7 +65,7 @@ C99Help_systems_microtar:
             check:
                 @c.mtar_t: input00_00 tar
                 @c.mtar_header_t: input00_01 h
-                int: actual00 C99Help_systems_microtar\Examples\usage\run(tar := input00_00; h := input00_01)
+                int: actual00 C99Help_systems_microtar\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (-7)
                     return: 0
                 return: 1

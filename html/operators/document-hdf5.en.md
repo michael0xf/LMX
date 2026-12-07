@@ -10,7 +10,7 @@ Group: `document\hdf5`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| HDF5 | [Help](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L36111) | Reading and writing hierarchical datasets, multidimensional arrays and metadata. |
+| HDF5 | [Help](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L36115) | Reading and writing hierarchical datasets, multidimensional arrays and metadata. |
 
 ## Operations by purpose
 
@@ -43,7 +43,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 | `start`, `op`, `stride`, `count`, `block` | Start, stride, count and block give per-axis origin, spacing, block count and block size. Op selects replacement, union or intersection with the existing selection. |
 | `spaceid`, `buf`, `space1_id`, `space2_id`, `src_id`, `dst_id`, `nalloc`, `offset` | A dataspace or two spaces to compare/copy. Buf/nalloc is used to serialize the description; elmt_size specifies iterator element size in bytes. |
 
-- [`document\hdf5\H5Sclose`](../../docs/core_catalog/bindings/document.lm2#L37487)
+- [`document\hdf5\H5Sclose`](../../docs/core_catalog/bindings/document.lm2#L37491)
 
   1.4.0 Fortran subroutine introduced in this release.
 
@@ -51,10 +51,10 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Sclose`](../../docs/core_catalog/bindings/document.lm2#L37491):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sclose(space_id := input_space_id)
+  document\hdf5\hdf5\H5Sclose(input_space_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -63,16 +63,16 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_78d990f6eeb33c54).
 
-- [`document\hdf5\H5Scombine_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L39294)
+- [`document\hdf5\H5Scombine_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L39298)
 
   H5Scombine_hyperslab() combines a hyperslab selection specified by `start`, `stride`, `count` and `block` with the current selection for the dataspace `space_id`, creating a new dataspace to return the generated selection. If the current selection is not a hyperslab, it is freed and the hyperslab parameters passed in are combined with the #H5S_SEL_ALL hyperslab (ie. a selection composing the entire current extent). If either `stride` or block is NULL, then it will be set to `1.`
 
   **Result:** \hid_t{dataspace}
 
-  **Call shape:**
+  **Call shape [`H5Scombine_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L39298):**
 
   ```lm2
-  document\hdf5\hdf5\H5Scombine_hyperslab(space_id := input_space_id; op := input_op; start := input_start; stride := input_stride; count := input_count; block := input_block)
+  document\hdf5\hdf5\H5Scombine_hyperslab(input_space_id input_op input_start input_stride input_count input_block)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -81,16 +81,16 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f7b275027135e0a8).
 
-- [`document\hdf5\H5Scombine_select`](../../docs/core_catalog/bindings/document.lm2#L39252)
+- [`document\hdf5\H5Scombine_select`](../../docs/core_catalog/bindings/document.lm2#L39256)
 
   H5Scombine_select() combines two hyperslab selections space1_id and `space2_id` with an operation, returning a new dataspace with the resulting selection. The dataspace extent from `space1_id` is copied for the dataspace extent of the newly created dataspace.
 
   **Result:** \hid_t{dataspace}
 
-  **Call shape:**
+  **Call shape [`H5Scombine_select`](../../docs/core_catalog/bindings/document.lm2#L39256):**
 
   ```lm2
-  document\hdf5\hdf5\H5Scombine_select(space1_id := input_space1_id; op := input_op; space2_id := input_space2_id)
+  document\hdf5\hdf5\H5Scombine_select(input_space1_id input_op input_space2_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -99,7 +99,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1d21b348928b9e05).
 
-- [`document\hdf5\H5Scopy`](../../docs/core_catalog/bindings/document.lm2#L37463)
+- [`document\hdf5\H5Scopy`](../../docs/core_catalog/bindings/document.lm2#L37467)
 
   1.4.0 Fortran subroutine introduced.
 
@@ -109,10 +109,10 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Scopy`](../../docs/core_catalog/bindings/document.lm2#L37467):**
 
   ```lm2
-  document\hdf5\hdf5\H5Scopy(space_id := input_space_id)
+  document\hdf5\hdf5\H5Scopy(input_space_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -121,16 +121,16 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_80fd6c12dfd19803).
 
-- [`document\hdf5\H5Screate`](../../docs/core_catalog/bindings/document.lm2#L36247)
+- [`document\hdf5\H5Screate`](../../docs/core_catalog/bindings/document.lm2#L36251)
 
   H5Screate() creates a new dataspace of a particular type. Currently supported types are #H5S_SCALAR, #H5S_SIMPLE, and #H5S_NULL.
 
   **Result:** \hid_t{dataspace}
 
-  **Call shape:**
+  **Call shape [`H5Screate`](../../docs/core_catalog/bindings/document.lm2#L36251):**
 
   ```lm2
-  document\hdf5\hdf5\H5Screate(type := input_type)
+  document\hdf5\hdf5\H5Screate(input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -139,16 +139,16 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9472f5262db4092c).
 
-- [`document\hdf5\H5Screate_simple`](../../docs/core_catalog/bindings/document.lm2#L51481)
+- [`document\hdf5\H5Screate_simple`](../../docs/core_catalog/bindings/document.lm2#L51485)
 
   H5Screate_simple() creates a new simple dataspace and opens it for access, returning a dataspace identifier.
 
   **Result:** \hid_t{dataspace}
 
-  **Call shape:**
+  **Call shape [`H5Screate_simple`](../../docs/core_catalog/bindings/document.lm2#L51485):**
 
   ```lm2
-  document\hdf5\hdf5\H5Screate_simple(rank := input_rank; dims := input_dims; maxdims := input_maxdims)
+  document\hdf5\hdf5\H5Screate_simple(input_rank input_dims input_maxdims)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -157,7 +157,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c2d5abe6aea0eeb0).
 
-- [`document\hdf5\H5Sdecode`](../../docs/core_catalog/bindings/document.lm2#L38188)
+- [`document\hdf5\H5Sdecode`](../../docs/core_catalog/bindings/document.lm2#L38192)
 
   Given an object description of a dataspace in binary in a buffer, H5Sdecode() reconstructs the HDF5 data type object and returns a new object handle for it. The binary description of the object is encoded by H5Sencode(). The user is responsible for passing in the right buffer. The types of dataspace addressed in this function are null, scalar, and simple space. For a simple dataspace, the selection information (for example, hyperslab selection) is also encoded and decoded. A complex dataspace has not been implemented in the library.
 
@@ -169,10 +169,10 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Sdecode`](../../docs/core_catalog/bindings/document.lm2#L38192):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sdecode(buf := input_buf)
+  document\hdf5\hdf5\H5Sdecode(input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -181,7 +181,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a855b06ceb90d6bf).
 
-- [`document\hdf5\H5Sencode1`](../../docs/core_catalog/bindings/document.lm2#L45419)
+- [`document\hdf5\H5Sencode1`](../../docs/core_catalog/bindings/document.lm2#L45423)
 
   Given the data space identifier `obj_id`, H5Sencode1() converts a data space description into binary form in a buffer. Using this binary form in the buffer, a data space object can be reconstructed using H5Sdecode() to return a new object handle (`hid_t`) for this data space.
 
@@ -192,10 +192,10 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Sencode1`](../../docs/core_catalog/bindings/document.lm2#L45423):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sencode1(obj_id := input_obj_id; buf := input_buf; nalloc := input_nalloc)
+  document\hdf5\hdf5\H5Sencode1(input_obj_id input_buf input_nalloc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -204,7 +204,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_03ed1e4ceab4a1f7).
 
-- [`document\hdf5\H5Sencode2`](../../docs/core_catalog/bindings/document.lm2#L45469)
+- [`document\hdf5\H5Sencode2`](../../docs/core_catalog/bindings/document.lm2#L45473)
 
   Given the data space identifier `obj_id`, H5Sencode2() converts a data space description into binary form in a buffer. Using this binary form in the buffer, a data space object can be reconstructed with H5Sdecode() to return a new object handle (#hid_t) for this data space.
 
@@ -215,10 +215,10 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Sencode2`](../../docs/core_catalog/bindings/document.lm2#L45473):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sencode2(obj_id := input_obj_id; buf := input_buf; nalloc := input_nalloc; fapl := input_fapl)
+  document\hdf5\hdf5\H5Sencode2(input_obj_id input_buf input_nalloc input_fapl)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -227,7 +227,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d559aba8e881d2ae).
 
-- [`document\hdf5\H5Sextent_copy`](../../docs/core_catalog/bindings/document.lm2#L36599)
+- [`document\hdf5\H5Sextent_copy`](../../docs/core_catalog/bindings/document.lm2#L36603)
 
   1.4.0 Fortran subroutine was introduced.
 
@@ -235,10 +235,10 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Sextent_copy`](../../docs/core_catalog/bindings/document.lm2#L36603):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sextent_copy(dst_id := input_dst_id; src_id := input_src_id)
+  document\hdf5\hdf5\H5Sextent_copy(input_dst_id input_src_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -247,7 +247,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c4b2f5a0fc0e9ce9).
 
-- [`document\hdf5\H5Sextent_equal`](../../docs/core_catalog/bindings/document.lm2#L37441)
+- [`document\hdf5\H5Sextent_equal`](../../docs/core_catalog/bindings/document.lm2#L37445)
 
   ------------------------------------------------------------------------- Function: H5Sextent_equal
 
@@ -257,10 +257,10 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Sextent_equal`](../../docs/core_catalog/bindings/document.lm2#L37445):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sextent_equal(space1_id := input_space1_id; space2_id := input_space2_id)
+  document\hdf5\hdf5\H5Sextent_equal(input_space1_id input_space2_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -269,16 +269,16 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_23ebf0dee9cd3045).
 
-- [`document\hdf5\H5Sget_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L41272)
+- [`document\hdf5\H5Sget_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L41276)
 
   H5Sget_regular_hyperslab() takes the dataspace identifier, spaceid, and retrieves the values of `start`, `stride`, count, and `block` for the regular hyperslab selection.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Sget_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L41276):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sget_regular_hyperslab(spaceid := input_spaceid; start := input_start; stride := input_stride; count := input_count; block := input_block)
+  document\hdf5\hdf5\H5Sget_regular_hyperslab(input_spaceid input_start input_stride input_count input_block)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -287,16 +287,16 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a4639dfa3bf2c104).
 
-- [`document\hdf5\H5Sget_select_bounds`](../../docs/core_catalog/bindings/document.lm2#L41324)
+- [`document\hdf5\H5Sget_select_bounds`](../../docs/core_catalog/bindings/document.lm2#L41328)
 
   H5Sget_select_bounds() retrieves the coordinates of the bounding box containing the current selection and places them into user-supplied buffers.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Sget_select_bounds`](../../docs/core_catalog/bindings/document.lm2#L41328):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sget_select_bounds(spaceid := input_spaceid; start := input_start; end := input_end)
+  document\hdf5\hdf5\H5Sget_select_bounds(input_spaceid input_start input_end)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -305,14 +305,14 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8b682029da92001f).
 
-- [`document\hdf5\H5Sget_select_elem_npoints`](../../docs/core_catalog/bindings/document.lm2#L37570)
+- [`document\hdf5\H5Sget_select_elem_npoints`](../../docs/core_catalog/bindings/document.lm2#L37574)
 
   -------------------------------------------------------------------------- NAME H5Sget_select_elem_npoints PURPOSE Get the number of points in current element selection USAGE hssize_t H5Sget_select_elem_npoints(dsid) hid_t dsid; IN: Dataspace ID of selection to query RETURNS The number of element points in selection on success, negative on failure DESCRIPTION Returns the number of element points in current selection for dataspace. GLOBAL VARIABLES COMMENTS, BUGS, ASSUMPTIONS EXAMPLES REVISION LOG --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Sget_select_elem_npoints`](../../docs/core_catalog/bindings/document.lm2#L37574):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sget_select_elem_npoints(spaceid := input_spaceid)
+  document\hdf5\hdf5\H5Sget_select_elem_npoints(input_spaceid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -321,16 +321,16 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_dfe8711702771f3c).
 
-- [`document\hdf5\H5Sget_select_elem_pointlist`](../../docs/core_catalog/bindings/document.lm2#L41194)
+- [`document\hdf5\H5Sget_select_elem_pointlist`](../../docs/core_catalog/bindings/document.lm2#L41198)
 
   H5Sget_select_elem_pointlist() returns the list of element points in the current dataspace selection `space_id.` Starting with the `startpoint` in the list of points, `numpoints` points are put into the user's buffer. If the user's buffer fills up before `numpoints` points are inserted, the buffer will contain only as many points as fit.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Sget_select_elem_pointlist`](../../docs/core_catalog/bindings/document.lm2#L41198):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sget_select_elem_pointlist(spaceid := input_spaceid; startpoint := input_startpoint; numpoints := input_numpoints; buf := input_buf)
+  document\hdf5\hdf5\H5Sget_select_elem_pointlist(input_spaceid input_startpoint input_numpoints input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -339,16 +339,16 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_99f039b108968290).
 
-- [`document\hdf5\H5Sget_select_hyper_blocklist`](../../docs/core_catalog/bindings/document.lm2#L41174)
+- [`document\hdf5\H5Sget_select_hyper_blocklist`](../../docs/core_catalog/bindings/document.lm2#L41178)
 
   H5Sget_select_hyper_blocklist() returns a list of the hyperslab blocks currently selected. Starting with the `startblock`-th block in the list of blocks, `numblocks` blocks are put into the user's buffer. If the user's buffer fills up before `numblocks` blocks are inserted, the buffer will contain only as many blocks as fit.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Sget_select_hyper_blocklist`](../../docs/core_catalog/bindings/document.lm2#L41178):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sget_select_hyper_blocklist(spaceid := input_spaceid; startblock := input_startblock; numblocks := input_numblocks; buf := input_buf)
+  document\hdf5\hdf5\H5Sget_select_hyper_blocklist(input_spaceid input_startblock input_numblocks input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -357,14 +357,14 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1b8a0befd3b4b76d).
 
-- [`document\hdf5\H5Sget_select_hyper_nblocks`](../../docs/core_catalog/bindings/document.lm2#L37579)
+- [`document\hdf5\H5Sget_select_hyper_nblocks`](../../docs/core_catalog/bindings/document.lm2#L37583)
 
   -------------------------------------------------------------------------- NAME H5Sget_select_hyper_nblocks PURPOSE Get the number of hyperslab blocks in current hyperslab selection USAGE hssize_t H5Sget_select_hyper_nblocks(dsid) hid_t dsid; IN: Dataspace ID of selection to query RETURNS The number of hyperslab blocks in selection on success, negative on failure DESCRIPTION Returns the number of hyperslab blocks in current selection for dataspace. GLOBAL VARIABLES COMMENTS, BUGS, ASSUMPTIONS EXAMPLES REVISION LOG --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Sget_select_hyper_nblocks`](../../docs/core_catalog/bindings/document.lm2#L37583):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sget_select_hyper_nblocks(spaceid := input_spaceid)
+  document\hdf5\hdf5\H5Sget_select_hyper_nblocks(input_spaceid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -373,14 +373,14 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_81516fe56d2ba413).
 
-- [`document\hdf5\H5Sget_select_npoints`](../../docs/core_catalog/bindings/document.lm2#L37585)
+- [`document\hdf5\H5Sget_select_npoints`](../../docs/core_catalog/bindings/document.lm2#L37589)
 
   1.4.0 Fortran subroutine introduced in this release.
 
-  **Call shape:**
+  **Call shape [`H5Sget_select_npoints`](../../docs/core_catalog/bindings/document.lm2#L37589):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sget_select_npoints(spaceid := input_spaceid)
+  document\hdf5\hdf5\H5Sget_select_npoints(input_spaceid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -389,14 +389,14 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a2c02a068cda5ba1).
 
-- [`document\hdf5\H5Sget_select_type`](../../docs/core_catalog/bindings/document.lm2#L37541)
+- [`document\hdf5\H5Sget_select_type`](../../docs/core_catalog/bindings/document.lm2#L37545)
 
   -------------------------------------------------------------------------- NAME H5Sget_select_type PURPOSE Retrieve the type of selection in a dataspace USAGE H5S_sel_type H5Sget_select_type(space_id) hid_t space_id; IN: Dataspace object to query RETURNS Non-negative on success/Negative on failure. Return value is from the set of values in the H5S_sel_type enumerated type. DESCRIPTION This function retrieves the type of selection currently defined for a dataspace. --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Sget_select_type`](../../docs/core_catalog/bindings/document.lm2#L37545):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sget_select_type(spaceid := input_spaceid)
+  document\hdf5\hdf5\H5Sget_select_type(input_spaceid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -405,17 +405,17 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6a673b778525bc06).
 
-- [`document\hdf5\H5Sget_simple_extent_dims`](../../docs/core_catalog/bindings/document.lm2#L41307)
+- [`document\hdf5\H5Sget_simple_extent_dims`](../../docs/core_catalog/bindings/document.lm2#L41311)
 
   H5Sget_simple_extent_dims() returns the size and maximum sizes of each dimension of a dataspace `space_id` through the `dims` and `maxdims` parameters.
 
   **Result:** Returns the number of dimensions in the dataspace if successful;
   otherwise returns a negative value.
 
-  **Call shape:**
+  **Call shape [`H5Sget_simple_extent_dims`](../../docs/core_catalog/bindings/document.lm2#L41311):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sget_simple_extent_dims(space_id := input_space_id; dims := input_dims; maxdims := input_maxdims)
+  document\hdf5\hdf5\H5Sget_simple_extent_dims(input_space_id input_dims input_maxdims)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -424,7 +424,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_64382d68f400784b).
 
-- [`document\hdf5\H5Sget_simple_extent_ndims`](../../docs/core_catalog/bindings/document.lm2#L37528)
+- [`document\hdf5\H5Sget_simple_extent_ndims`](../../docs/core_catalog/bindings/document.lm2#L37532)
 
   1.4.0 Fortran subroutine introduced.
 
@@ -433,10 +433,10 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Sget_simple_extent_ndims`](../../docs/core_catalog/bindings/document.lm2#L37532):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sget_simple_extent_ndims(space_id := input_space_id)
+  document\hdf5\hdf5\H5Sget_simple_extent_ndims(input_space_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -445,7 +445,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a56b9a8f246aec52).
 
-- [`document\hdf5\H5Sget_simple_extent_npoints`](../../docs/core_catalog/bindings/document.lm2#L37506)
+- [`document\hdf5\H5Sget_simple_extent_npoints`](../../docs/core_catalog/bindings/document.lm2#L37510)
 
   1.4.0 Fortran subroutine introduced.
 
@@ -454,10 +454,10 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Sget_simple_extent_npoints`](../../docs/core_catalog/bindings/document.lm2#L37510):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sget_simple_extent_npoints(space_id := input_space_id)
+  document\hdf5\hdf5\H5Sget_simple_extent_npoints(input_space_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -466,7 +466,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ca1d117fae20616d).
 
-- [`document\hdf5\H5Sget_simple_extent_type`](../../docs/core_catalog/bindings/document.lm2#L37475)
+- [`document\hdf5\H5Sget_simple_extent_type`](../../docs/core_catalog/bindings/document.lm2#L37479)
 
   1.4.0 Fortran subroutine was introduced.
 
@@ -476,10 +476,10 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Sget_simple_extent_type`](../../docs/core_catalog/bindings/document.lm2#L37479):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sget_simple_extent_type(space_id := input_space_id)
+  document\hdf5\hdf5\H5Sget_simple_extent_type(input_space_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -488,14 +488,14 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_27e0aa890a1b54c7).
 
-- [`document\hdf5\H5Sis_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L37595)
+- [`document\hdf5\H5Sis_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L37599)
 
   spaceid, and queries the type of the hyperslab selection.
 
-  **Call shape:**
+  **Call shape [`H5Sis_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L37599):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sis_regular_hyperslab(spaceid := input_spaceid)
+  document\hdf5\hdf5\H5Sis_regular_hyperslab(input_spaceid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -504,14 +504,14 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b39c64de88cc0829).
 
-- [`document\hdf5\H5Sis_simple`](../../docs/core_catalog/bindings/document.lm2#L37516)
+- [`document\hdf5\H5Sis_simple`](../../docs/core_catalog/bindings/document.lm2#L37520)
 
   1.4.0 Fortran subroutine was introduced.
 
-  **Call shape:**
+  **Call shape [`H5Sis_simple`](../../docs/core_catalog/bindings/document.lm2#L37520):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sis_simple(space_id := input_space_id)
+  document\hdf5\hdf5\H5Sis_simple(input_space_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -520,16 +520,16 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_383814e7929d7e5c).
 
-- [`document\hdf5\H5Smodify_select`](../../docs/core_catalog/bindings/document.lm2#L39269)
+- [`document\hdf5\H5Smodify_select`](../../docs/core_catalog/bindings/document.lm2#L39273)
 
   H5Smodify_select() refines an existing hyperslab selection space1_id with an operation `op`, using a second hyperslab space2_id. The first selection is modified to contain the result of `space1_id` operated on by `space2_id.`
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Smodify_select`](../../docs/core_catalog/bindings/document.lm2#L39273):**
 
   ```lm2
-  document\hdf5\hdf5\H5Smodify_select(space1_id := input_space1_id; op := input_op; space2_id := input_space2_id)
+  document\hdf5\hdf5\H5Smodify_select(input_space1_id input_op input_space2_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -538,16 +538,16 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9331efddb8c28abc).
 
-- [`document\hdf5\H5Soffset_simple`](../../docs/core_catalog/bindings/document.lm2#L45108)
+- [`document\hdf5\H5Soffset_simple`](../../docs/core_catalog/bindings/document.lm2#L45112)
 
   H5Soffset_simple() sets the offset of a simple dataspace space_id. The offset array must be the same number of elements as the number of dimensions for the dataspace. If the offset array is set to NULL, the offset for the dataspace is reset to 0 in all dimensions.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Soffset_simple`](../../docs/core_catalog/bindings/document.lm2#L45112):**
 
   ```lm2
-  document\hdf5\hdf5\H5Soffset_simple(space_id := input_space_id; offset := input_offset)
+  document\hdf5\hdf5\H5Soffset_simple(input_space_id input_offset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -556,16 +556,16 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5726f29806f151c7).
 
-- [`document\hdf5\H5Ssel_iter_close`](../../docs/core_catalog/bindings/document.lm2#L37427)
+- [`document\hdf5\H5Ssel_iter_close`](../../docs/core_catalog/bindings/document.lm2#L37431)
 
   H5Ssel_iter_close() closes a dataspace selection iterator specified by `sel_iter_id`, releasing its state.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Ssel_iter_close`](../../docs/core_catalog/bindings/document.lm2#L37431):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ssel_iter_close(sel_iter_id := input_sel_iter_id)
+  document\hdf5\hdf5\H5Ssel_iter_close(input_sel_iter_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -574,16 +574,16 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a3cc6e824f4c48df).
 
-- [`document\hdf5\H5Ssel_iter_create`](../../docs/core_catalog/bindings/document.lm2#L48625)
+- [`document\hdf5\H5Ssel_iter_create`](../../docs/core_catalog/bindings/document.lm2#L48629)
 
   `H5S_SEL_ITER_GET_SEQ_LIST_SORTED` `H5S_SEL_ITER_SHARE_WITH_DATASPACE` H5Ssel_iter_create() creates a selection iterator and initializes it to start at the first element selected in the dataspace.
 
   **Result:** \hid_t{valid dataspace selection iterator}
 
-  **Call shape:**
+  **Call shape [`H5Ssel_iter_create`](../../docs/core_catalog/bindings/document.lm2#L48629):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ssel_iter_create(spaceid := input_spaceid; elmt_size := input_elmt_size; flags := input_flags)
+  document\hdf5\hdf5\H5Ssel_iter_create(input_spaceid input_elmt_size input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -592,16 +592,16 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_7a701e47c73a9d0c).
 
-- [`document\hdf5\H5Ssel_iter_get_seq_list`](../../docs/core_catalog/bindings/document.lm2#L48563)
+- [`document\hdf5\H5Ssel_iter_get_seq_list`](../../docs/core_catalog/bindings/document.lm2#L48567)
 
   H5Ssel_iter_get_seq_list() retrieves a list of offset / length pairs (a list of "sequences") matching the selected elements for an iterator `sel_iter_id`, according to the iteration order for the iterator. The lengths returned are in bytes, not elements.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Ssel_iter_get_seq_list`](../../docs/core_catalog/bindings/document.lm2#L48567):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ssel_iter_get_seq_list(sel_iter_id := input_sel_iter_id; maxseq := input_maxseq; maxelmts := input_maxelmts; nseq := input_nseq; nelmts := input_nelmts; off := input_off; len := input_len)
+  document\hdf5\hdf5\H5Ssel_iter_get_seq_list(input_sel_iter_id input_maxseq input_maxelmts input_nseq input_nelmts input_off input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -610,16 +610,16 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f185b22ff9e9a082).
 
-- [`document\hdf5\H5Ssel_iter_reset`](../../docs/core_catalog/bindings/document.lm2#L37416)
+- [`document\hdf5\H5Ssel_iter_reset`](../../docs/core_catalog/bindings/document.lm2#L37420)
 
   H5Ssel_iter_reset() resets a dataspace selection iterator back to an initial state so that the iterator may be used for iteration once again.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Ssel_iter_reset`](../../docs/core_catalog/bindings/document.lm2#L37420):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ssel_iter_reset(sel_iter_id := input_sel_iter_id; space_id := input_space_id)
+  document\hdf5\hdf5\H5Ssel_iter_reset(input_sel_iter_id input_space_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -628,16 +628,16 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_89753ec61e4e2262).
 
-- [`document\hdf5\H5Sselect_adjust`](../../docs/core_catalog/bindings/document.lm2#L45121)
+- [`document\hdf5\H5Sselect_adjust`](../../docs/core_catalog/bindings/document.lm2#L45125)
 
   H5Sselect_adjust() shifts a dataspace selection by a specified logical offset within the dataspace extent.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Sselect_adjust`](../../docs/core_catalog/bindings/document.lm2#L45125):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sselect_adjust(spaceid := input_spaceid; offset := input_offset)
+  document\hdf5\hdf5\H5Sselect_adjust(input_spaceid input_offset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -646,14 +646,14 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8a6ed12b759487fc).
 
-- [`document\hdf5\H5Sselect_all`](../../docs/core_catalog/bindings/document.lm2#L37551)
+- [`document\hdf5\H5Sselect_all`](../../docs/core_catalog/bindings/document.lm2#L37555)
 
   dspace_id.
 
-  **Call shape:**
+  **Call shape [`H5Sselect_all`](../../docs/core_catalog/bindings/document.lm2#L37555):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sselect_all(spaceid := input_spaceid)
+  document\hdf5\hdf5\H5Sselect_all(input_spaceid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -662,14 +662,14 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_470224b972a5ca75).
 
-- [`document\hdf5\H5Sselect_copy`](../../docs/core_catalog/bindings/document.lm2#L36608)
+- [`document\hdf5\H5Sselect_copy`](../../docs/core_catalog/bindings/document.lm2#L36612)
 
   -------------------------------------------------------------------------- NAME H5Sselect_copy PURPOSE Copy a selection from one dataspace to another USAGE herr_t H5Sselect_copy(dst, src) hid_t dst; OUT: ID of the destination dataspace hid_t src; IN: ID of the source dataspace
 
-  **Call shape:**
+  **Call shape [`H5Sselect_copy`](../../docs/core_catalog/bindings/document.lm2#L36612):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sselect_copy(dst_id := input_dst_id; src_id := input_src_id)
+  document\hdf5\hdf5\H5Sselect_copy(input_dst_id input_src_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -678,16 +678,16 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_cae7f2761d4761a9).
 
-- [`document\hdf5\H5Sselect_elements`](../../docs/core_catalog/bindings/document.lm2#L39337)
+- [`document\hdf5\H5Sselect_elements`](../../docs/core_catalog/bindings/document.lm2#L39341)
 
   H5Sselect_elements() selects array elements to be included in the selection for the `space_id` dataspace. This is referred to as a point selection.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Sselect_elements`](../../docs/core_catalog/bindings/document.lm2#L39341):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sselect_elements(space_id := input_space_id; op := input_op; num_elem := input_num_elem; coord := input_coord)
+  document\hdf5\hdf5\H5Sselect_elements(input_space_id input_op input_num_elem input_coord)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -696,16 +696,16 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_fe7457cb56a543ce).
 
-- [`document\hdf5\H5Sselect_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L39316)
+- [`document\hdf5\H5Sselect_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L39320)
 
   H5Sselect_hyperslab() selects a hyperslab region to add to the current selected region for the dataspace specified by space_id.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Sselect_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L39320):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sselect_hyperslab(space_id := input_space_id; op := input_op; start := input_start; stride := input_stride; count := input_count; block := input_block)
+  document\hdf5\hdf5\H5Sselect_hyperslab(input_space_id input_op input_start input_stride input_count input_block)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -714,16 +714,16 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_35fdb579fa434aac).
 
-- [`document\hdf5\H5Sselect_intersect_block`](../../docs/core_catalog/bindings/document.lm2#L45002)
+- [`document\hdf5\H5Sselect_intersect_block`](../../docs/core_catalog/bindings/document.lm2#L45006)
 
   H5Sselect_intersect_block() checks to see if the current selection `space_id` in the dataspace intersects with the block specified by `start` and `end.`
 
   **Result:** \htri_t
 
-  **Call shape:**
+  **Call shape [`H5Sselect_intersect_block`](../../docs/core_catalog/bindings/document.lm2#L45006):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sselect_intersect_block(space_id := input_space_id; start := input_start; end := input_end)
+  document\hdf5\hdf5\H5Sselect_intersect_block(input_space_id input_start input_end)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -732,14 +732,14 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4c2d7946fb4256db).
 
-- [`document\hdf5\H5Sselect_none`](../../docs/core_catalog/bindings/document.lm2#L37557)
+- [`document\hdf5\H5Sselect_none`](../../docs/core_catalog/bindings/document.lm2#L37561)
 
   space_id to include no elements.
 
-  **Call shape:**
+  **Call shape [`H5Sselect_none`](../../docs/core_catalog/bindings/document.lm2#L37561):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sselect_none(spaceid := input_spaceid)
+  document\hdf5\hdf5\H5Sselect_none(input_spaceid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -748,14 +748,14 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4b996cfc3a7b767f).
 
-- [`document\hdf5\H5Sselect_project_intersection`](../../docs/core_catalog/bindings/document.lm2#L37630)
+- [`document\hdf5\H5Sselect_project_intersection`](../../docs/core_catalog/bindings/document.lm2#L37634)
 
   src_intersect_space_id and `src_space_id` projected from src_space to `dst_space` on success, negative on failure.
 
-  **Call shape:**
+  **Call shape [`H5Sselect_project_intersection`](../../docs/core_catalog/bindings/document.lm2#L37634):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sselect_project_intersection(src_space_id := input_src_space_id; dst_space_id := input_dst_space_id; src_intersect_space_id := input_src_intersect_space_id)
+  document\hdf5\hdf5\H5Sselect_project_intersection(input_src_space_id input_dst_space_id input_src_intersect_space_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -764,14 +764,14 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_80450fca1855570c).
 
-- [`document\hdf5\H5Sselect_shape_same`](../../docs/core_catalog/bindings/document.lm2#L37451)
+- [`document\hdf5\H5Sselect_shape_same`](../../docs/core_catalog/bindings/document.lm2#L37455)
 
   -------------------------------------------------------------------------- NAME H5Sselect_shape_same PURPOSE Check if two selections are the same shape USAGE htri_t H5Sselect_shape_same(space1_id, space2_id) hid_t space1_id; IN: ID of 1st Dataspace pointer to compare hid_t space2_id; IN: ID of 2nd Dataspace pointer to compare RETURNS true/false/FAIL DESCRIPTION Checks to see if the current selection in the dataspaces are the same dimensionality and shape. This is primarily used for reading the entire selection in one swoop. GLOBAL VARIABLES COMMENTS, BUGS, ASSUMPTIONS EXAMPLES REVISION LOG --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Sselect_shape_same`](../../docs/core_catalog/bindings/document.lm2#L37455):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sselect_shape_same(space1_id := input_space1_id; space2_id := input_space2_id)
+  document\hdf5\hdf5\H5Sselect_shape_same(input_space1_id input_space2_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -780,14 +780,14 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_0ea4eb14e5a5063f).
 
-- [`document\hdf5\H5Sselect_valid`](../../docs/core_catalog/bindings/document.lm2#L37601)
+- [`document\hdf5\H5Sselect_valid`](../../docs/core_catalog/bindings/document.lm2#L37605)
 
   space_id is within the extent of the dataspace if the current offset for the dataspace is used.
 
-  **Call shape:**
+  **Call shape [`H5Sselect_valid`](../../docs/core_catalog/bindings/document.lm2#L37605):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sselect_valid(spaceid := input_spaceid)
+  document\hdf5\hdf5\H5Sselect_valid(input_spaceid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -796,14 +796,14 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_30314a405f30a16a).
 
-- [`document\hdf5\H5Sset_extent_none`](../../docs/core_catalog/bindings/document.lm2#L37494)
+- [`document\hdf5\H5Sset_extent_none`](../../docs/core_catalog/bindings/document.lm2#L37498)
 
   1.10.7, 1.12.1 The function behavior changed. The previous behavior was to set the class to #H5S_NO_CLASS. 1.4.0 Fortran subroutine was introduced.
 
-  **Call shape:**
+  **Call shape [`H5Sset_extent_none`](../../docs/core_catalog/bindings/document.lm2#L37498):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sset_extent_none(space_id := input_space_id)
+  document\hdf5\hdf5\H5Sset_extent_none(input_space_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -812,16 +812,16 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_432941369edf0c84).
 
-- [`document\hdf5\H5Sset_extent_simple`](../../docs/core_catalog/bindings/document.lm2#L45331)
+- [`document\hdf5\H5Sset_extent_simple`](../../docs/core_catalog/bindings/document.lm2#L45335)
 
   H5Sset_extent_simple() sets or resets the size of an existing dataspace.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Sset_extent_simple`](../../docs/core_catalog/bindings/document.lm2#L45335):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sset_extent_simple(space_id := input_space_id; rank := input_rank; dims := input_dims; max := input_max)
+  document\hdf5\hdf5\H5Sset_extent_simple(input_space_id input_rank input_dims input_max)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -830,7 +830,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ec6983e79dbfb335).
 
-- [`document\hdf5\H5set_free_list_limits`](../../docs/core_catalog/bindings/document.lm2#L38280)
+- [`document\hdf5\H5set_free_list_limits`](../../docs/core_catalog/bindings/document.lm2#L38284)
 
   H5set_free_list_limits() sets size limits on all types of free lists. The HDF5 library uses free lists internally to manage memory. The types of free lists used are as follows: Regular free lists manage memory for single internal data structures. Array free lists manage memory for arrays of internal data structures. Block free lists manage memory for arbitrarily-sized blocks of bytes. Factory free lists manage memory for fixed-size blocks of bytes.
 
@@ -842,10 +842,10 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5set_free_list_limits`](../../docs/core_catalog/bindings/document.lm2#L38284):**
 
   ```lm2
-  document\hdf5\hdf5\H5set_free_list_limits(reg_global_lim := input_reg_global_lim; reg_list_lim := input_reg_list_lim; arr_global_lim := input_arr_global_lim; arr_list_lim := input_arr_list_lim; blk_global_lim := input_blk_global_lim; blk_list_lim := input_blk_list_lim)
+  document\hdf5\hdf5\H5set_free_list_limits(input_reg_global_lim input_reg_list_lim input_arr_global_lim input_arr_list_lim input_blk_global_lim input_blk_list_lim)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -867,7 +867,7 @@ Examples:
         c.hid_t: space_id
         return: c.hssize_t
         run:
-            return: document\hdf5\H5Sget_simple_extent_npoints(space_id := space_id)
+            return: document\hdf5\H5Sget_simple_extent_npoints(space_id)
 ```
 
 Native inputs of this example:
@@ -901,7 +901,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 | `op_data`, `func`, `ctx` | An iteration/conversion callback and its user state. The callback receives current-object information according to its contract. |
 | `idx_type`, `order`, `n`, `buf`, `idx`, `ainfo`, `size` | Index kind, iteration order and position n select an object. An info structure or capacity-bounded buffer receives metadata/name; fields selects requested information. |
 
-- [`document\hdf5\H5Aclose`](../../docs/core_catalog/bindings/document.lm2#L36340)
+- [`document\hdf5\H5Aclose`](../../docs/core_catalog/bindings/document.lm2#L36344)
 
   attr_id and releases the identifier.
 
@@ -909,10 +909,10 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Aclose`](../../docs/core_catalog/bindings/document.lm2#L36344):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aclose(attr_id := input_attr_id)
+  document\hdf5\hdf5\H5Aclose(input_attr_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -921,7 +921,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a0fd26888871d49e).
 
-- [`document\hdf5\H5Aclose_async`](../../docs/core_catalog/bindings/document.lm2#L50931)
+- [`document\hdf5\H5Aclose_async`](../../docs/core_catalog/bindings/document.lm2#L50935)
 
   ------------------------------------------------------------------------- Function: H5Aclose_async
 
@@ -929,10 +929,10 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Aclose_async`](../../docs/core_catalog/bindings/document.lm2#L50935):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aclose_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; attr_id := input_attr_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5Aclose_async(input_app_file input_app_func input_app_line input_attr_id input_es_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -941,7 +941,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_71a0162bffe3ebb8).
 
-- [`document\hdf5\H5Acreate1`](../../docs/core_catalog/bindings/document.lm2#L42356)
+- [`document\hdf5\H5Acreate1`](../../docs/core_catalog/bindings/document.lm2#L42360)
 
   H5Acreate1() creates an attribute, `name`, which is attached to the object specified by the identifier `loc_id.`
 
@@ -951,10 +951,10 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   \plist_unused{acpl}
 
-  **Call shape:**
+  **Call shape [`H5Acreate1`](../../docs/core_catalog/bindings/document.lm2#L42360):**
 
   ```lm2
-  document\hdf5\hdf5\H5Acreate1(loc_id := input_loc_id; name := input_name; type_id := input_type_id; space_id := input_space_id; acpl_id := input_acpl_id)
+  document\hdf5\hdf5\H5Acreate1(input_loc_id input_name input_type_id input_space_id input_acpl_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -963,7 +963,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_fe298019fa21641b).
 
-- [`document\hdf5\H5Acreate2`](../../docs/core_catalog/bindings/document.lm2#L42546)
+- [`document\hdf5\H5Acreate2`](../../docs/core_catalog/bindings/document.lm2#L42550)
 
   H5Acreate2() creates an attribute, `attr_name`, which is attached to the object specified by the identifier `loc_id.`
 
@@ -975,10 +975,10 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Acreate2`](../../docs/core_catalog/bindings/document.lm2#L42550):**
 
   ```lm2
-  document\hdf5\hdf5\H5Acreate2(loc_id := input_loc_id; attr_name := input_attr_name; type_id := input_type_id; space_id := input_space_id; acpl_id := input_acpl_id; aapl_id := input_aapl_id)
+  document\hdf5\hdf5\H5Acreate2(input_loc_id input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -987,7 +987,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5f674b5a598ecd95).
 
-- [`document\hdf5\H5Acreate_async`](../../docs/core_catalog/bindings/document.lm2#L50693)
+- [`document\hdf5\H5Acreate_async`](../../docs/core_catalog/bindings/document.lm2#L50697)
 
   -------------------------------------------------------------------------- Function: H5Acreate_sync
 
@@ -996,10 +996,10 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Acreate_async`](../../docs/core_catalog/bindings/document.lm2#L50697):**
 
   ```lm2
-  document\hdf5\hdf5\H5Acreate_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; loc_id := input_loc_id; attr_name := input_attr_name; type_id := input_type_id; space_id := input_space_id; acpl_id := input_acpl_id; aapl_id := input_aapl_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5Acreate_async(input_app_file input_app_func input_app_line input_loc_id input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_es_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1008,16 +1008,16 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_02345c5862070583).
 
-- [`document\hdf5\H5Acreate_by_name`](../../docs/core_catalog/bindings/document.lm2#L44279)
+- [`document\hdf5\H5Acreate_by_name`](../../docs/core_catalog/bindings/document.lm2#L44283)
 
   H5Acreate_by_name() creates an attribute, `attr_name`, which is attached to the object specified by `loc_id` and `obj_name.`
 
   **Result:** \hid_ti{attribute}
 
-  **Call shape:**
+  **Call shape [`H5Acreate_by_name`](../../docs/core_catalog/bindings/document.lm2#L44283):**
 
   ```lm2
-  document\hdf5\hdf5\H5Acreate_by_name(loc_id := input_loc_id; obj_name := input_obj_name; attr_name := input_attr_name; type_id := input_type_id; space_id := input_space_id; acpl_id := input_acpl_id; aapl_id := input_aapl_id; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Acreate_by_name(input_loc_id input_obj_name input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_lapl_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1026,7 +1026,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_0514ae6409386204).
 
-- [`document\hdf5\H5Acreate_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L49649)
+- [`document\hdf5\H5Acreate_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L49653)
 
   -------------------------------------------------------------------------- Function: H5Acreate_by_name_async
 
@@ -1035,10 +1035,10 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Acreate_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L49653):**
 
   ```lm2
-  document\hdf5\hdf5\H5Acreate_by_name_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; loc_id := input_loc_id; obj_name := input_obj_name; attr_name := input_attr_name; type_id := input_type_id; space_id := input_space_id; acpl_id := input_acpl_id; aapl_id := input_aapl_id; lapl_id := input_lapl_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5Acreate_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_lapl_id input_es_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1047,16 +1047,16 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_efc2a4fcaf713b69).
 
-- [`document\hdf5\H5Adelete`](../../docs/core_catalog/bindings/document.lm2#L41558)
+- [`document\hdf5\H5Adelete`](../../docs/core_catalog/bindings/document.lm2#L41562)
 
   H5Adelete() removes the attribute specified by its name, attr_name, from a file, dataset, group, or named datatype.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Adelete`](../../docs/core_catalog/bindings/document.lm2#L41562):**
 
   ```lm2
-  document\hdf5\hdf5\H5Adelete(loc_id := input_loc_id; attr_name := input_attr_name)
+  document\hdf5\hdf5\H5Adelete(input_loc_id input_attr_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1065,16 +1065,16 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b4f05fd1e24a02c6).
 
-- [`document\hdf5\H5Adelete_by_idx`](../../docs/core_catalog/bindings/document.lm2#L44230)
+- [`document\hdf5\H5Adelete_by_idx`](../../docs/core_catalog/bindings/document.lm2#L44234)
 
   H5Adelete_by_idx() removes an attribute specified by its location in an index, from an object.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Adelete_by_idx`](../../docs/core_catalog/bindings/document.lm2#L44234):**
 
   ```lm2
-  document\hdf5\hdf5\H5Adelete_by_idx(loc_id := input_loc_id; obj_name := input_obj_name; idx_type := input_idx_type; order := input_order; n := input_n; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Adelete_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_lapl_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1083,16 +1083,16 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_84035a3dda762a92).
 
-- [`document\hdf5\H5Adelete_by_name`](../../docs/core_catalog/bindings/document.lm2#L43383)
+- [`document\hdf5\H5Adelete_by_name`](../../docs/core_catalog/bindings/document.lm2#L43387)
 
   H5Adelete_by_name() removes the attribute `attr_name` from an object specified by location and name, `loc_id` and obj_name, respectively.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Adelete_by_name`](../../docs/core_catalog/bindings/document.lm2#L43387):**
 
   ```lm2
-  document\hdf5\hdf5\H5Adelete_by_name(loc_id := input_loc_id; obj_name := input_obj_name; attr_name := input_attr_name; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Adelete_by_name(input_loc_id input_obj_name input_attr_name input_lapl_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1101,7 +1101,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1646fdc13000b899).
 
-- [`document\hdf5\H5Aexists`](../../docs/core_catalog/bindings/document.lm2#L41686)
+- [`document\hdf5\H5Aexists`](../../docs/core_catalog/bindings/document.lm2#L41690)
 
   H5Aexists() determines whether the attribute `attr_name` exists on the object specified by `obj_id.`
 
@@ -1112,10 +1112,10 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Aexists`](../../docs/core_catalog/bindings/document.lm2#L41690):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aexists(obj_id := input_obj_id; attr_name := input_attr_name)
+  document\hdf5\hdf5\H5Aexists(input_obj_id input_attr_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1124,14 +1124,14 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_0e84712e82e06700).
 
-- [`document\hdf5\H5Aexists_async`](../../docs/core_catalog/bindings/document.lm2#L50177)
+- [`document\hdf5\H5Aexists_async`](../../docs/core_catalog/bindings/document.lm2#L50181)
 
   -------------------------------------------------------------------------- NAME H5Aexists_async PURPOSE Asynchronous version of H5Aexists RETURNS Non-negative on success/Negative on failure --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Aexists_async`](../../docs/core_catalog/bindings/document.lm2#L50181):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aexists_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; obj_id := input_obj_id; attr_name := input_attr_name; exists := input_exists; es_id := input_es_id)
+  document\hdf5\hdf5\H5Aexists_async(input_app_file input_app_func input_app_line input_obj_id input_attr_name input_exists input_es_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1140,7 +1140,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_fcf0d63c7ff3dd8d).
 
-- [`document\hdf5\H5Aexists_by_name`](../../docs/core_catalog/bindings/document.lm2#L43402)
+- [`document\hdf5\H5Aexists_by_name`](../../docs/core_catalog/bindings/document.lm2#L43406)
 
   H5Aexists_by_name() determines whether the attribute attr_name exists on an object. That object is specified by its location and name, `loc_id` and `obj_name`, respectively.
 
@@ -1151,10 +1151,10 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Aexists_by_name`](../../docs/core_catalog/bindings/document.lm2#L43406):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aexists_by_name(obj_id := input_obj_id; obj_name := input_obj_name; attr_name := input_attr_name; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Aexists_by_name(input_obj_id input_obj_name input_attr_name input_lapl_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1163,14 +1163,14 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4c7f9d006f5c4bdc).
 
-- [`document\hdf5\H5Aexists_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L50632)
+- [`document\hdf5\H5Aexists_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L50636)
 
   -------------------------------------------------------------------------- NAME H5Aexists_by_name_async PURPOSE Asynchronous version of H5Aexists_by_name RETURNS Non-negative on success/Negative on failure --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Aexists_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L50636):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aexists_by_name_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; loc_id := input_loc_id; obj_name := input_obj_name; attr_name := input_attr_name; exists := input_exists; lapl_id := input_lapl_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5Aexists_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_attr_name input_exists input_lapl_id input_es_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1179,14 +1179,14 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a758938329d7163b).
 
-- [`document\hdf5\H5Aget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L36313)
+- [`document\hdf5\H5Aget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L36317)
 
   -------------------------------------------------------------------------- NAME H5Aget_create_plist PURPOSE Gets a copy of the creation property list for an attribute USAGE hssize_t H5Aget_create_plist (attr_id, buf_size, buf) hid_t attr_id; IN: Attribute to get the name of RETURNS This function returns the ID of a copy of the attribute's creation property list, or H5I_INVALID_HID on failure.
 
-  **Call shape:**
+  **Call shape [`H5Aget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L36317):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aget_create_plist(attr_id := input_attr_id)
+  document\hdf5\hdf5\H5Aget_create_plist(input_attr_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1195,16 +1195,16 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6bad3d29eebdb24e).
 
-- [`document\hdf5\H5Aget_info`](../../docs/core_catalog/bindings/document.lm2#L45624)
+- [`document\hdf5\H5Aget_info`](../../docs/core_catalog/bindings/document.lm2#L45628)
 
   H5Aget_info() retrieves attribute information, locating the attribute with an attribute identifier, `attr_id.` The attribute information is returned in the `ainfo` struct.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Aget_info`](../../docs/core_catalog/bindings/document.lm2#L45628):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aget_info(attr_id := input_attr_id; ainfo := input_ainfo)
+  document\hdf5\hdf5\H5Aget_info(input_attr_id input_ainfo)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1213,16 +1213,16 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_fe0997a5589d0065).
 
-- [`document\hdf5\H5Aget_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L42855)
+- [`document\hdf5\H5Aget_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L42859)
 
   H5Aget_info_by_idx() retrieves information for an attribute that is attached to an object, which is specified by its location and name, `loc_id` and `obj_name`, respectively. The attribute is located by its index position, and the attribute information is returned in the `ainfo` struct.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Aget_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L42859):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aget_info_by_idx(loc_id := input_loc_id; obj_name := input_obj_name; idx_type := input_idx_type; order := input_order; n := input_n; ainfo := input_ainfo; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Aget_info_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_ainfo input_lapl_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1231,16 +1231,16 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4d4120c7e31283ee).
 
-- [`document\hdf5\H5Aget_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L44573)
+- [`document\hdf5\H5Aget_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L44577)
 
   H5Aget_info_by_name() retrieves information for an attribute, attr_name, that is attached to an object specified by its location and name, `loc_id` and `obj_name`, respectively. The attribute information is returned in the `ainfo` struct.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Aget_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L44577):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aget_info_by_name(loc_id := input_loc_id; obj_name := input_obj_name; attr_name := input_attr_name; ainfo := input_ainfo; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Aget_info_by_name(input_loc_id input_obj_name input_attr_name input_ainfo input_lapl_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1249,7 +1249,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6dac06d814b2b705).
 
-- [`document\hdf5\H5Aget_name`](../../docs/core_catalog/bindings/document.lm2#L48373)
+- [`document\hdf5\H5Aget_name`](../../docs/core_catalog/bindings/document.lm2#L48377)
 
   H5Aget_name() retrieves the name of an attribute specified by the identifier, `attr_id.`
 
@@ -1257,10 +1257,10 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   than `buf_size`, if successful. Otherwise, returns a negative
   value.
 
-  **Call shape:**
+  **Call shape [`H5Aget_name`](../../docs/core_catalog/bindings/document.lm2#L48377):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aget_name(attr_id := input_attr_id; buf_size := input_buf_size; buf := input_buf)
+  document\hdf5\hdf5\H5Aget_name(input_attr_id input_buf_size input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1269,17 +1269,17 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_20576538e4077374).
 
-- [`document\hdf5\H5Aget_name_by_idx`](../../docs/core_catalog/bindings/document.lm2#L43123)
+- [`document\hdf5\H5Aget_name_by_idx`](../../docs/core_catalog/bindings/document.lm2#L43127)
 
   H5Aget_name_by_idx() retrieves the name of an attribute that is attached to an object, which is specified by its location and name, `loc_id` and `obj_name`, respectively. The attribute is located by its index position, the size of the name is specified in `size`, and the attribute name is returned in `name.`
 
   **Result:** Returns attribute name size, in bytes, if successful;
   otherwise, returns a negative value.
 
-  **Call shape:**
+  **Call shape [`H5Aget_name_by_idx`](../../docs/core_catalog/bindings/document.lm2#L43127):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aget_name_by_idx(loc_id := input_loc_id; obj_name := input_obj_name; idx_type := input_idx_type; order := input_order; n := input_n; name := input_name; size := input_size; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Aget_name_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_name input_size input_lapl_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1288,14 +1288,14 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_2d6885fa998466fa).
 
-- [`document\hdf5\H5Aget_num_attrs`](../../docs/core_catalog/bindings/document.lm2#L37010)
+- [`document\hdf5\H5Aget_num_attrs`](../../docs/core_catalog/bindings/document.lm2#L37014)
 
   -------------------------------------------------------------------------- NAME H5Aget_num_attrs PURPOSE Determines the number of attributes attached to an object NOTE Deprecated in favor of H5Oget_info[_by_idx] USAGE int H5Aget_num_attrs (loc_id) hid_t loc_id; IN: Object (dataset or group) to be queried RETURNS Number of attributes on success, negative on failure DESCRIPTION This function returns the number of attributes attached to a dataset or group, 'location_id'. NOTE Deprecated in favor of H5Oget_info --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Aget_num_attrs`](../../docs/core_catalog/bindings/document.lm2#L37014):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aget_num_attrs(loc_id := input_loc_id)
+  document\hdf5\hdf5\H5Aget_num_attrs(input_loc_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1304,14 +1304,14 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_975f49262a29152c).
 
-- [`document\hdf5\H5Aget_space`](../../docs/core_catalog/bindings/document.lm2#L36321)
+- [`document\hdf5\H5Aget_space`](../../docs/core_catalog/bindings/document.lm2#L36325)
 
   -------------------------------------------------------------------------- NAME H5Aget_space PURPOSE Gets a copy of the dataspace for an attribute USAGE hid_t H5Aget_space (attr_id) hid_t attr_id; IN: Attribute to get dataspace of RETURNS A dataspace ID on success, H5I_INVALID_HID on failure
 
-  **Call shape:**
+  **Call shape [`H5Aget_space`](../../docs/core_catalog/bindings/document.lm2#L36325):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aget_space(attr_id := input_attr_id)
+  document\hdf5\hdf5\H5Aget_space(input_attr_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1320,7 +1320,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8bbcf81a661432e0).
 
-- [`document\hdf5\H5Aget_storage_size`](../../docs/core_catalog/bindings/document.lm2#L36352)
+- [`document\hdf5\H5Aget_storage_size`](../../docs/core_catalog/bindings/document.lm2#L36356)
 
   ------------------------------------------------------------------------- Function: H5Aget_storage_size
 
@@ -1332,10 +1332,10 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Aget_storage_size`](../../docs/core_catalog/bindings/document.lm2#L36356):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aget_storage_size(attr_id := input_attr_id)
+  document\hdf5\hdf5\H5Aget_storage_size(input_attr_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1344,14 +1344,14 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5356d9e14626f9b1).
 
-- [`document\hdf5\H5Aget_type`](../../docs/core_catalog/bindings/document.lm2#L36329)
+- [`document\hdf5\H5Aget_type`](../../docs/core_catalog/bindings/document.lm2#L36333)
 
   -------------------------------------------------------------------------- NAME H5Aget_type PURPOSE Gets a copy of the datatype for an attribute USAGE hid_t H5Aget_type (attr_id) hid_t attr_id; IN: Attribute to get datatype of RETURNS A datatype ID on success, H5I_INVALID_HID on failure
 
-  **Call shape:**
+  **Call shape [`H5Aget_type`](../../docs/core_catalog/bindings/document.lm2#L36333):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aget_type(attr_id := input_attr_id)
+  document\hdf5\hdf5\H5Aget_type(input_attr_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1360,7 +1360,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b7cbf7e27b1750ae).
 
-- [`document\hdf5\H5Aiterate1`](../../docs/core_catalog/bindings/document.lm2#L47967)
+- [`document\hdf5\H5Aiterate1`](../../docs/core_catalog/bindings/document.lm2#L47971)
 
   H5Aiterate1() iterates over the attributes of the object specified by its identifier, `loc_id.` The object can be a group, dataset, or named datatype. For each attribute of the object, the `op_data` and some additional information specified below are passed to the operator function `op.` The iteration begins with the attribute specified by its index, `idx`; the index for the next attribute to be processed by the operator, op, is returned in `idx.` If `idx` is the null pointer, then all attributes are processed.
 
@@ -1368,10 +1368,10 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   \deprecation_note{H5Aiterate2()}
 
-  **Call shape:**
+  **Call shape [`H5Aiterate1`](../../docs/core_catalog/bindings/document.lm2#L47971):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aiterate1(loc_id := input_loc_id; idx := input_idx; op := input_op; op_data := input_op_data)
+  document\hdf5\hdf5\H5Aiterate1(input_loc_id input_idx input_op input_op_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1380,7 +1380,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9d0781221bf87a8a).
 
-- [`document\hdf5\H5Aiterate2`](../../docs/core_catalog/bindings/document.lm2#L39840)
+- [`document\hdf5\H5Aiterate2`](../../docs/core_catalog/bindings/document.lm2#L39844)
 
   H5Aiterate2() iterates over the attributes attached to a dataset, named datatype, or group, as specified by `loc_id.` For each attribute, user-provided data, `op_data`, with additional information, as defined below, is passed to a user-defined function, `op`, which operates on that attribute.
 
@@ -1390,10 +1390,10 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   zero if all attributes were processed, or a positive value
   indicating short-circuit success.
 
-  **Call shape:**
+  **Call shape [`H5Aiterate2`](../../docs/core_catalog/bindings/document.lm2#L39844):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aiterate2(loc_id := input_loc_id; idx_type := input_idx_type; order := input_order; idx := input_idx; op := input_op; op_data := input_op_data)
+  document\hdf5\hdf5\H5Aiterate2(input_loc_id input_idx_type input_order input_idx input_op input_op_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1402,7 +1402,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1ac777da486ea72a).
 
-- [`document\hdf5\H5Aiterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L42994)
+- [`document\hdf5\H5Aiterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L42998)
 
   H5Aiterate_by_name() iterates over the attributes attached to the dataset or group specified with `loc_id` and `obj_name.` For each attribute, user-provided data, `op_data`, with additional information, as defined below, is passed to a user-defined function, `op`, which operates on that attribute.
 
@@ -1412,10 +1412,10 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   value, zero if all attributes were processed, or a positive value
   indicating short-circuit success.
 
-  **Call shape:**
+  **Call shape [`H5Aiterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L42998):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aiterate_by_name(loc_id := input_loc_id; obj_name := input_obj_name; idx_type := input_idx_type; order := input_order; idx := input_idx; op := input_op; op_data := input_op_data; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Aiterate_by_name(input_loc_id input_obj_name input_idx_type input_order input_idx input_op input_op_data input_lapl_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1424,16 +1424,16 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6d524909ba995f2a).
 
-- [`document\hdf5\H5Aopen`](../../docs/core_catalog/bindings/document.lm2#L44039)
+- [`document\hdf5\H5Aopen`](../../docs/core_catalog/bindings/document.lm2#L44043)
 
   H5Aopen() opens an existing attribute, `attr_name`, that is attached to the object specified by an object identifier, `obj_id.`
 
   **Result:** \hid_ti{attribute}
 
-  **Call shape:**
+  **Call shape [`H5Aopen`](../../docs/core_catalog/bindings/document.lm2#L44043):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aopen(obj_id := input_obj_id; attr_name := input_attr_name; aapl_id := input_aapl_id)
+  document\hdf5\hdf5\H5Aopen(input_obj_id input_attr_name input_aapl_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1442,14 +1442,14 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f1808fe2c82132a8).
 
-- [`document\hdf5\H5Aopen_async`](../../docs/core_catalog/bindings/document.lm2#L49935)
+- [`document\hdf5\H5Aopen_async`](../../docs/core_catalog/bindings/document.lm2#L49939)
 
   -------------------------------------------------------------------------- NAME H5Aopen_async PURPOSE Asynchronous version of H5Aopen
 
-  **Call shape:**
+  **Call shape [`H5Aopen_async`](../../docs/core_catalog/bindings/document.lm2#L49939):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aopen_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; obj_id := input_obj_id; attr_name := input_attr_name; aapl_id := input_aapl_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5Aopen_async(input_app_file input_app_func input_app_line input_obj_id input_attr_name input_aapl_id input_es_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1458,16 +1458,16 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_caecdb2af59f269f).
 
-- [`document\hdf5\H5Aopen_by_idx`](../../docs/core_catalog/bindings/document.lm2#L43019)
+- [`document\hdf5\H5Aopen_by_idx`](../../docs/core_catalog/bindings/document.lm2#L43023)
 
   H5Aopen_by_idx() opens an existing attribute that is attached to an object specified by location and name, `loc_id` and obj_name, respectively.
 
   **Result:** \hid_ti{attribute}
 
-  **Call shape:**
+  **Call shape [`H5Aopen_by_idx`](../../docs/core_catalog/bindings/document.lm2#L43023):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aopen_by_idx(loc_id := input_loc_id; obj_name := input_obj_name; idx_type := input_idx_type; order := input_order; n := input_n; aapl_id := input_aapl_id; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Aopen_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_aapl_id input_lapl_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1476,14 +1476,14 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_42e6dc3d3606a4c5).
 
-- [`document\hdf5\H5Aopen_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L50152)
+- [`document\hdf5\H5Aopen_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L50156)
 
   -------------------------------------------------------------------------- NAME H5Aopen_by_idx_async PURPOSE Asynchronous version of H5Aopen_by_idx
 
-  **Call shape:**
+  **Call shape [`H5Aopen_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L50156):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aopen_by_idx_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; loc_id := input_loc_id; obj_name := input_obj_name; idx_type := input_idx_type; order := input_order; n := input_n; aapl_id := input_aapl_id; lapl_id := input_lapl_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5Aopen_by_idx_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_idx_type input_order input_n input_aapl_id input_lapl_id input_es_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1492,16 +1492,16 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_59bbf1539650f46c).
 
-- [`document\hdf5\H5Aopen_by_name`](../../docs/core_catalog/bindings/document.lm2#L42483)
+- [`document\hdf5\H5Aopen_by_name`](../../docs/core_catalog/bindings/document.lm2#L42487)
 
   H5Aopen_by_name() opens an existing attribute, `attr_name`, that is attached to an object specified by location and name, loc_id and `obj_name`, respectively.
 
   **Result:** \hid_ti{attribute}
 
-  **Call shape:**
+  **Call shape [`H5Aopen_by_name`](../../docs/core_catalog/bindings/document.lm2#L42487):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aopen_by_name(loc_id := input_loc_id; obj_name := input_obj_name; attr_name := input_attr_name; aapl_id := input_aapl_id; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Aopen_by_name(input_loc_id input_obj_name input_attr_name input_aapl_id input_lapl_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1510,14 +1510,14 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c8ba96003418b7bd).
 
-- [`document\hdf5\H5Aopen_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L49767)
+- [`document\hdf5\H5Aopen_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L49771)
 
   -------------------------------------------------------------------------- NAME H5Aopen_by_name_async PURPOSE Asynchronous version of H5Aopen_by_name
 
-  **Call shape:**
+  **Call shape [`H5Aopen_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L49771):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aopen_by_name_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; loc_id := input_loc_id; obj_name := input_obj_name; attr_name := input_attr_name; aapl_id := input_aapl_id; lapl_id := input_lapl_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5Aopen_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_attr_name input_aapl_id input_lapl_id input_es_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1526,7 +1526,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d4f5e924bb13d793).
 
-- [`document\hdf5\H5Aopen_idx`](../../docs/core_catalog/bindings/document.lm2#L48757)
+- [`document\hdf5\H5Aopen_idx`](../../docs/core_catalog/bindings/document.lm2#L48761)
 
   H5Aopen_idx() opens an attribute that is attached to the object specified with `loc_id.` The location object may be either a group, dataset, or named datatype, all of which may have any sort of attribute. The attribute specified by the index, idx, indicates the attribute to access. The value of `idx` is a 0-based, non-negative integer. The attribute identifier returned from this function must be released with H5Aclose() or resource leaks will develop.
 
@@ -1534,10 +1534,10 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   \deprecation_note{H5Aopen_by_idx()}
 
-  **Call shape:**
+  **Call shape [`H5Aopen_idx`](../../docs/core_catalog/bindings/document.lm2#L48761):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aopen_idx(loc_id := input_loc_id; idx := input_idx)
+  document\hdf5\hdf5\H5Aopen_idx(input_loc_id input_idx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1546,7 +1546,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c31f27082c7852cb).
 
-- [`document\hdf5\H5Aopen_name`](../../docs/core_catalog/bindings/document.lm2#L41591)
+- [`document\hdf5\H5Aopen_name`](../../docs/core_catalog/bindings/document.lm2#L41595)
 
   H5Aopen_name() opens an attribute specified by its name, name, which is attached to the object specified with loc_id. The location object may be either a group, dataset, or named datatype, which may have any sort of attribute. The attribute identifier returned from this function must be released with H5Aclose() or resource leaks will develop.
 
@@ -1554,10 +1554,10 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   \deprecation_note{H5Aopen_by_name()}
 
-  **Call shape:**
+  **Call shape [`H5Aopen_name`](../../docs/core_catalog/bindings/document.lm2#L41595):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aopen_name(loc_id := input_loc_id; name := input_name)
+  document\hdf5\hdf5\H5Aopen_name(input_loc_id input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1566,16 +1566,16 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9624f2cc0d69aab3).
 
-- [`document\hdf5\H5Aread`](../../docs/core_catalog/bindings/document.lm2#L40790)
+- [`document\hdf5\H5Aread`](../../docs/core_catalog/bindings/document.lm2#L40794)
 
   H5Aread() reads an attribute, specified with `attr_id.` The attribute's in-memory datatype is specified with `type_id.` The entire attribute is read into `buf` from the file.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Aread`](../../docs/core_catalog/bindings/document.lm2#L40794):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aread(attr_id := input_attr_id; type_id := input_type_id; buf := input_buf)
+  document\hdf5\hdf5\H5Aread(input_attr_id input_type_id input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1584,12 +1584,12 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8ea3087ced3ad214).
 
-- [`document\hdf5\H5Aread_async`](../../docs/core_catalog/bindings/document.lm2#L50250)
+- [`document\hdf5\H5Aread_async`](../../docs/core_catalog/bindings/document.lm2#L50254)
 
-  **Call shape:**
+  **Call shape [`H5Aread_async`](../../docs/core_catalog/bindings/document.lm2#L50254):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aread_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; attr_id := input_attr_id; dtype_id := input_dtype_id; buf := input_buf; es_id := input_es_id)
+  document\hdf5\hdf5\H5Aread_async(input_app_file input_app_func input_app_line input_attr_id input_dtype_id input_buf input_es_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1598,7 +1598,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4e36be3bb84e7785).
 
-- [`document\hdf5\H5Arename`](../../docs/core_catalog/bindings/document.lm2#L42278)
+- [`document\hdf5\H5Arename`](../../docs/core_catalog/bindings/document.lm2#L42282)
 
   H5Arename() changes the name of the attribute located at loc_id.
 
@@ -1609,10 +1609,10 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Arename`](../../docs/core_catalog/bindings/document.lm2#L42282):**
 
   ```lm2
-  document\hdf5\hdf5\H5Arename(loc_id := input_loc_id; old_name := input_old_name; new_name := input_new_name)
+  document\hdf5\hdf5\H5Arename(input_loc_id input_old_name input_new_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1621,14 +1621,14 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3ae5b9ebcd438a09).
 
-- [`document\hdf5\H5Arename_async`](../../docs/core_catalog/bindings/document.lm2#L50202)
+- [`document\hdf5\H5Arename_async`](../../docs/core_catalog/bindings/document.lm2#L50206)
 
   -------------------------------------------------------------------------- NAME H5Arename_async PURPOSE Asynchronous version of H5Arename RETURNS Non-negative on success/Negative on failure --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Arename_async`](../../docs/core_catalog/bindings/document.lm2#L50206):**
 
   ```lm2
-  document\hdf5\hdf5\H5Arename_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; loc_id := input_loc_id; old_name := input_old_name; new_name := input_new_name; es_id := input_es_id)
+  document\hdf5\hdf5\H5Arename_async(input_app_file input_app_func input_app_line input_loc_id input_old_name input_new_name input_es_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1637,7 +1637,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a3429b86eabf419f).
 
-- [`document\hdf5\H5Arename_by_name`](../../docs/core_catalog/bindings/document.lm2#L42403)
+- [`document\hdf5\H5Arename_by_name`](../../docs/core_catalog/bindings/document.lm2#L42407)
 
   H5Arename_by_name() changes the name of attribute that is attached to the object specified by `loc_id` and `obj_name.` The attribute named `old_attr_name` is renamed new_attr_name.
 
@@ -1646,10 +1646,10 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Arename_by_name`](../../docs/core_catalog/bindings/document.lm2#L42407):**
 
   ```lm2
-  document\hdf5\hdf5\H5Arename_by_name(loc_id := input_loc_id; obj_name := input_obj_name; old_attr_name := input_old_attr_name; new_attr_name := input_new_attr_name; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Arename_by_name(input_loc_id input_obj_name input_old_attr_name input_new_attr_name input_lapl_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1658,14 +1658,14 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ef1841a7c6db475d).
 
-- [`document\hdf5\H5Arename_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L49678)
+- [`document\hdf5\H5Arename_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L49682)
 
   -------------------------------------------------------------------------- NAME H5Arename_by_name_async PURPOSE Asynchronous version of H5Arename_by_name RETURNS Non-negative on success/Negative on failure --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Arename_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L49682):**
 
   ```lm2
-  document\hdf5\hdf5\H5Arename_by_name_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; loc_id := input_loc_id; obj_name := input_obj_name; old_attr_name := input_old_attr_name; new_attr_name := input_new_attr_name; lapl_id := input_lapl_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5Arename_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_old_attr_name input_new_attr_name input_lapl_id input_es_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1674,16 +1674,16 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_03ce5f72ffe869e3).
 
-- [`document\hdf5\H5Awrite`](../../docs/core_catalog/bindings/document.lm2#L40583)
+- [`document\hdf5\H5Awrite`](../../docs/core_catalog/bindings/document.lm2#L40587)
 
   H5Awrite() writes an attribute, specified with `attr_id.` The attribute's in-memory datatype is specified with `type_id.` The entire attribute is written from `buf` to the file.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Awrite`](../../docs/core_catalog/bindings/document.lm2#L40587):**
 
   ```lm2
-  document\hdf5\hdf5\H5Awrite(attr_id := input_attr_id; type_id := input_type_id; buf := input_buf)
+  document\hdf5\hdf5\H5Awrite(input_attr_id input_type_id input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1692,14 +1692,14 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_003f811fdec38509).
 
-- [`document\hdf5\H5Awrite_async`](../../docs/core_catalog/bindings/document.lm2#L51179)
+- [`document\hdf5\H5Awrite_async`](../../docs/core_catalog/bindings/document.lm2#L51183)
 
   -------------------------------------------------------------------------- NAME H5Awrite_async PURPOSE Asynchronous version of H5Awrite RETURNS Non-negative on success/Negative on failure --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Awrite_async`](../../docs/core_catalog/bindings/document.lm2#L51183):**
 
   ```lm2
-  document\hdf5\hdf5\H5Awrite_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; attr_id := input_attr_id; type_id := input_type_id; buf := input_buf; es_id := input_es_id)
+  document\hdf5\hdf5\H5Awrite_async(input_app_file input_app_func input_app_line input_attr_id input_type_id input_buf input_es_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1708,7 +1708,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e3cbc6ba4bcaba1c).
 
-- [`document\hdf5\H5allocate_memory`](../../docs/core_catalog/bindings/document.lm2#L53288)
+- [`document\hdf5\H5allocate_memory`](../../docs/core_catalog/bindings/document.lm2#L53292)
 
   H5allocate_memory() allocates a memory buffer of size bytes that will later be freed internally by the HDF5 library.
 
@@ -1723,10 +1723,10 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5allocate_memory`](../../docs/core_catalog/bindings/document.lm2#L53292):**
 
   ```lm2
-  document\hdf5\hdf5\H5allocate_memory(size := input_size; clear := input_clear)
+  document\hdf5\hdf5\H5allocate_memory(input_size input_clear)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1735,7 +1735,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b0eeab347dac9d5e).
 
-- [`document\hdf5\H5atclose`](../../docs/core_catalog/bindings/document.lm2#L38588)
+- [`document\hdf5\H5atclose`](../../docs/core_catalog/bindings/document.lm2#L38592)
 
   H5atclose() registers a callback that the HDF5 library will invoke when closing. The full capabilities of the HDF5 library are available to callbacks invoked through this mechanism, and library shutdown will only begin in earnest when all callbacks have been invoked and have returned.
 
@@ -1745,10 +1745,10 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5atclose`](../../docs/core_catalog/bindings/document.lm2#L38592):**
 
   ```lm2
-  document\hdf5\hdf5\H5atclose(func := input_func; ctx := input_ctx)
+  document\hdf5\hdf5\H5atclose(input_func input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1766,7 +1766,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 | --- | --- |
 | `search_path`, `index`, `plugin_control_mask`, `path_buf`, `buf_size`, `num_paths`, `filter`, `filter_config_flags` | A plugin search path and list position; the mask enables loading categories. Filter/cls supplies a filter or its description, and config_flags reports capabilities. |
 
-- [`document\hdf5\H5PLappend`](../../docs/core_catalog/bindings/document.lm2#L38155)
+- [`document\hdf5\H5PLappend`](../../docs/core_catalog/bindings/document.lm2#L38159)
 
   H5PLappend() inserts a plugin path at the end of the plugin search path list.
 
@@ -1777,10 +1777,10 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5PLappend`](../../docs/core_catalog/bindings/document.lm2#L38159):**
 
   ```lm2
-  document\hdf5\hdf5\H5PLappend(search_path := input_search_path)
+  document\hdf5\hdf5\H5PLappend(input_search_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1789,7 +1789,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3fe54b2014835ec7).
 
-- [`document\hdf5\H5PLget`](../../docs/core_catalog/bindings/document.lm2#L53475)
+- [`document\hdf5\H5PLget`](../../docs/core_catalog/bindings/document.lm2#L53479)
 
   H5PLget() queries the plugin path at a specified index. If `path_buf` is non-NULL then it writes up to `buf_size` bytes into that buffer and always returns the length of the path name.
 
@@ -1801,10 +1801,10 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5PLget`](../../docs/core_catalog/bindings/document.lm2#L53479):**
 
   ```lm2
-  document\hdf5\hdf5\H5PLget(index := input_index; path_buf := input_path_buf; buf_size := input_buf_size)
+  document\hdf5\hdf5\H5PLget(input_index input_path_buf input_buf_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1813,16 +1813,16 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1a2170cfb21850b8).
 
-- [`document\hdf5\H5PLget_loading_state`](../../docs/core_catalog/bindings/document.lm2#L38250)
+- [`document\hdf5\H5PLget_loading_state`](../../docs/core_catalog/bindings/document.lm2#L38254)
 
   H5PLget_loading_state() retrieves the bitmask that controls whether a certain type of plugin (e.g.: filters, VOL drivers) will be loaded by the HDF5 library.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5PLget_loading_state`](../../docs/core_catalog/bindings/document.lm2#L38254):**
 
   ```lm2
-  document\hdf5\hdf5\H5PLget_loading_state(plugin_control_mask := input_plugin_control_mask)
+  document\hdf5\hdf5\H5PLget_loading_state(input_plugin_control_mask)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1831,9 +1831,9 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3fa30a79612661ad).
 
-- [`document\hdf5\H5PLget_plugin_info`](../../docs/core_catalog/bindings/document.lm2#L53563)
+- [`document\hdf5\H5PLget_plugin_info`](../../docs/core_catalog/bindings/document.lm2#L53567)
 
-  **Call shape:**
+  **Call shape [`H5PLget_plugin_info`](../../docs/core_catalog/bindings/document.lm2#L53567):**
 
   ```lm2
   document\hdf5\hdf5\H5PLget_plugin_info()
@@ -1845,11 +1845,11 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_2d32dcc3059748a5).
 
-- [`document\hdf5\H5PLget_plugin_type`](../../docs/core_catalog/bindings/document.lm2#L53555)
+- [`document\hdf5\H5PLget_plugin_type`](../../docs/core_catalog/bindings/document.lm2#L53559)
 
   These two functions are necessary to load this plugin using the HDF5 library.
 
-  **Call shape:**
+  **Call shape [`H5PLget_plugin_type`](../../docs/core_catalog/bindings/document.lm2#L53559):**
 
   ```lm2
   document\hdf5\hdf5\H5PLget_plugin_type()
@@ -1861,7 +1861,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f501a0af726d2b60).
 
-- [`document\hdf5\H5PLinsert`](../../docs/core_catalog/bindings/document.lm2#L51297)
+- [`document\hdf5\H5PLinsert`](../../docs/core_catalog/bindings/document.lm2#L51301)
 
   H5PLinsert() inserts a plugin path at the specified index in the plugin search path list, moving other paths after `index.`
 
@@ -1872,10 +1872,10 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5PLinsert`](../../docs/core_catalog/bindings/document.lm2#L51301):**
 
   ```lm2
-  document\hdf5\hdf5\H5PLinsert(search_path := input_search_path; index := input_index)
+  document\hdf5\hdf5\H5PLinsert(input_search_path input_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1884,7 +1884,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_992188dfe7e11c17).
 
-- [`document\hdf5\H5PLprepend`](../../docs/core_catalog/bindings/document.lm2#L38163)
+- [`document\hdf5\H5PLprepend`](../../docs/core_catalog/bindings/document.lm2#L38167)
 
   H5PLprepend() inserts a plugin path at the end of the plugin search path list.
 
@@ -1895,10 +1895,10 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5PLprepend`](../../docs/core_catalog/bindings/document.lm2#L38167):**
 
   ```lm2
-  document\hdf5\hdf5\H5PLprepend(search_path := input_search_path)
+  document\hdf5\hdf5\H5PLprepend(input_search_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1907,7 +1907,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_63d6188d8137e927).
 
-- [`document\hdf5\H5PLremove`](../../docs/core_catalog/bindings/document.lm2#L53779)
+- [`document\hdf5\H5PLremove`](../../docs/core_catalog/bindings/document.lm2#L53783)
 
   H5PLremove() removes a plugin path at the specified `index` and compacts the plugin search path list.
 
@@ -1920,10 +1920,10 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5PLremove`](../../docs/core_catalog/bindings/document.lm2#L53783):**
 
   ```lm2
-  document\hdf5\hdf5\H5PLremove(index := input_index)
+  document\hdf5\hdf5\H5PLremove(input_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1932,7 +1932,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4821f61c02714a99).
 
-- [`document\hdf5\H5PLreplace`](../../docs/core_catalog/bindings/document.lm2#L51306)
+- [`document\hdf5\H5PLreplace`](../../docs/core_catalog/bindings/document.lm2#L51310)
 
   H5PLreplace() replaces a plugin path at the specified index in the plugin search path list.
 
@@ -1942,10 +1942,10 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5PLreplace`](../../docs/core_catalog/bindings/document.lm2#L51310):**
 
   ```lm2
-  document\hdf5\hdf5\H5PLreplace(search_path := input_search_path; index := input_index)
+  document\hdf5\hdf5\H5PLreplace(input_search_path input_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1954,7 +1954,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_0960f0a27f255079).
 
-- [`document\hdf5\H5PLset_loading_state`](../../docs/core_catalog/bindings/document.lm2#L53824)
+- [`document\hdf5\H5PLset_loading_state`](../../docs/core_catalog/bindings/document.lm2#L53828)
 
   H5PLset_loading_state() uses one argument to enable or disable individual plugin types.
 
@@ -1965,10 +1965,10 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5PLset_loading_state`](../../docs/core_catalog/bindings/document.lm2#L53828):**
 
   ```lm2
-  document\hdf5\hdf5\H5PLset_loading_state(plugin_control_mask := input_plugin_control_mask)
+  document\hdf5\hdf5\H5PLset_loading_state(input_plugin_control_mask)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1977,7 +1977,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4f1525747c5eea0f).
 
-- [`document\hdf5\H5PLsize`](../../docs/core_catalog/bindings/document.lm2#L38234)
+- [`document\hdf5\H5PLsize`](../../docs/core_catalog/bindings/document.lm2#L38238)
 
   H5PLsize() retrieves the number of paths stored in the plugin search path list.
 
@@ -1987,10 +1987,10 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5PLsize`](../../docs/core_catalog/bindings/document.lm2#L38238):**
 
   ```lm2
-  document\hdf5\hdf5\H5PLsize(num_paths := input_num_paths)
+  document\hdf5\hdf5\H5PLsize(input_num_paths)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1999,7 +1999,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8fefa2e716363228).
 
-- [`document\hdf5\H5Zfilter_avail`](../../docs/core_catalog/bindings/document.lm2#L36300)
+- [`document\hdf5\H5Zfilter_avail`](../../docs/core_catalog/bindings/document.lm2#L36304)
 
   H5Zfilter_avail() determines whether the filter specified in `id` is available to the application.
 
@@ -2008,10 +2008,10 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   Non-negative (true/false) on success/Negative on failure
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Zfilter_avail`](../../docs/core_catalog/bindings/document.lm2#L36304):**
 
   ```lm2
-  document\hdf5\hdf5\H5Zfilter_avail(id := input_id)
+  document\hdf5\hdf5\H5Zfilter_avail(input_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2020,7 +2020,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_bea9600f83f85990).
 
-- [`document\hdf5\H5Zget_filter_info`](../../docs/core_catalog/bindings/document.lm2#L38571)
+- [`document\hdf5\H5Zget_filter_info`](../../docs/core_catalog/bindings/document.lm2#L38575)
 
   H5Zget_filter_info() retrieves information about a filter. At present, this means that the function retrieves a filter's configuration flags, indicating whether the filter is configured to decode data, encode data, neither, or both.
 
@@ -2034,11 +2034,19 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`H5Zget_filter_info`](../../docs/core_catalog/bindings/document.lm2#L38575):**
+
+  ```lm2
+  document\hdf5\hdf5\H5Zget_filter_info(input_filter input_filter_config_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [H5Zpublic.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Zpublic.h#L310) · [H5Zpublic.h:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Zpublic.h#L366)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_37f515222b4bfaa8).
 
-- [`document\hdf5\H5Zregister`](../../docs/core_catalog/bindings/document.lm2#L38210)
+- [`document\hdf5\H5Zregister`](../../docs/core_catalog/bindings/document.lm2#L38214)
 
   H5Zregister() registers a new filter with the HDF5 library.
 
@@ -2047,10 +2055,10 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   Non-negative on success/Negative on failure
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Zregister`](../../docs/core_catalog/bindings/document.lm2#L38214):**
 
   ```lm2
-  document\hdf5\hdf5\H5Zregister(cls := input_cls)
+  document\hdf5\hdf5\H5Zregister(input_cls)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2059,7 +2067,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_975690f96cb873e6).
 
-- [`document\hdf5\H5Zunregister`](../../docs/core_catalog/bindings/document.lm2#L36288)
+- [`document\hdf5\H5Zunregister`](../../docs/core_catalog/bindings/document.lm2#L36292)
 
   H5Zunregister() unregisters the filter specified in `id.`
 
@@ -2069,10 +2077,10 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   Negative on failure
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Zunregister`](../../docs/core_catalog/bindings/document.lm2#L36292):**
 
   ```lm2
-  document\hdf5\hdf5\H5Zunregister(id := input_id)
+  document\hdf5\hdf5\H5Zunregister(input_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2095,7 +2103,7 @@ An identifier denotes an open object and its category. Reference counts control 
 | `op_data`, `func` | An iteration/conversion callback and its user state. The callback receives current-object information according to its contract. |
 | `type`, `id`, `key`, `value`, `key_type_id`, `val_type_id`, `object`, `free_func` | An ID and its class, or a key/value in an HDF5 map. Registration associates object with a class and free_func; force controls forced identifier-group cleanup. |
 
-- [`document\hdf5\H5Iclear_type`](../../docs/core_catalog/bindings/document.lm2#L38392)
+- [`document\hdf5\H5Iclear_type`](../../docs/core_catalog/bindings/document.lm2#L38396)
 
   H5Iclear_type() deletes all identifiers of the type identified by the argument `type.`
 
@@ -2105,10 +2113,10 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Iclear_type`](../../docs/core_catalog/bindings/document.lm2#L38396):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iclear_type(type := input_type; force := input_force)
+  document\hdf5\hdf5\H5Iclear_type(input_type input_force)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2117,7 +2125,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b24377d77669068f).
 
-- [`document\hdf5\H5Idec_ref`](../../docs/core_catalog/bindings/document.lm2#L36915)
+- [`document\hdf5\H5Idec_ref`](../../docs/core_catalog/bindings/document.lm2#L36919)
 
   ------------------------------------------------------------------------- Function: H5Idec_ref
 
@@ -2126,10 +2134,10 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Idec_ref`](../../docs/core_catalog/bindings/document.lm2#L36919):**
 
   ```lm2
-  document\hdf5\hdf5\H5Idec_ref(id := input_id)
+  document\hdf5\hdf5\H5Idec_ref(input_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2138,7 +2146,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_2dce7fb1d8caeb6e).
 
-- [`document\hdf5\H5Idec_type_ref`](../../docs/core_catalog/bindings/document.lm2#L36189)
+- [`document\hdf5\H5Idec_type_ref`](../../docs/core_catalog/bindings/document.lm2#L36193)
 
   H5Idec_type_ref() decrements the reference count on an identifier type. The reference count is used by the library to indicate when an identifier type can be destroyed. If the reference count reaches zero, this function will destroy it.
 
@@ -2149,10 +2157,10 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Idec_type_ref`](../../docs/core_catalog/bindings/document.lm2#L36193):**
 
   ```lm2
-  document\hdf5\hdf5\H5Idec_type_ref(type := input_type)
+  document\hdf5\hdf5\H5Idec_type_ref(input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2161,7 +2169,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_93eb5df9700009a9).
 
-- [`document\hdf5\H5Idestroy_type`](../../docs/core_catalog/bindings/document.lm2#L36164)
+- [`document\hdf5\H5Idestroy_type`](../../docs/core_catalog/bindings/document.lm2#L36168)
 
   H5Idestroy_type deletes an entire identifier type `type.` All identifiers of this type are destroyed and no new identifiers of this type can be registered.
 
@@ -2171,10 +2179,10 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Idestroy_type`](../../docs/core_catalog/bindings/document.lm2#L36168):**
 
   ```lm2
-  document\hdf5\hdf5\H5Idestroy_type(type := input_type)
+  document\hdf5\hdf5\H5Idestroy_type(input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2183,7 +2191,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1277b10b52ecd099).
 
-- [`document\hdf5\H5Iget_file_id`](../../docs/core_catalog/bindings/document.lm2#L36866)
+- [`document\hdf5\H5Iget_file_id`](../../docs/core_catalog/bindings/document.lm2#L36870)
 
   ------------------------------------------------------------------------- Function: H5Iget_file_id
 
@@ -2193,10 +2201,10 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Iget_file_id`](../../docs/core_catalog/bindings/document.lm2#L36870):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iget_file_id(id := input_id)
+  document\hdf5\hdf5\H5Iget_file_id(input_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2205,16 +2213,16 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a2f5057392f5ac69).
 
-- [`document\hdf5\H5Iget_name`](../../docs/core_catalog/bindings/document.lm2#L47206)
+- [`document\hdf5\H5Iget_name`](../../docs/core_catalog/bindings/document.lm2#L47210)
 
   H5Iget_name() retrieves a name for the object identified by `id.`
 
   **Result:** ssize_t
 
-  **Call shape:**
+  **Call shape [`H5Iget_name`](../../docs/core_catalog/bindings/document.lm2#L47210):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iget_name(id := input_id; name := input_name; size := input_size)
+  document\hdf5\hdf5\H5Iget_name(input_id input_name input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2223,7 +2231,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ea79d9946398cad8).
 
-- [`document\hdf5\H5Iget_ref`](../../docs/core_catalog/bindings/document.lm2#L36923)
+- [`document\hdf5\H5Iget_ref`](../../docs/core_catalog/bindings/document.lm2#L36927)
 
   ------------------------------------------------------------------------- Function: H5Iget_ref
 
@@ -2232,10 +2240,10 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Iget_ref`](../../docs/core_catalog/bindings/document.lm2#L36927):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iget_ref(id := input_id)
+  document\hdf5\hdf5\H5Iget_ref(input_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2244,7 +2252,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ead5133a5dec9ca6).
 
-- [`document\hdf5\H5Iget_type`](../../docs/core_catalog/bindings/document.lm2#L36891)
+- [`document\hdf5\H5Iget_type`](../../docs/core_catalog/bindings/document.lm2#L36895)
 
   id. If no valid type can be determined or the identifier submitted is invalid, the function returns #H5I_BADID.
 
@@ -2255,10 +2263,10 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Iget_type`](../../docs/core_catalog/bindings/document.lm2#L36895):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iget_type(id := input_id)
+  document\hdf5\hdf5\H5Iget_type(input_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2267,7 +2275,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_91f7b31b574d40b1).
 
-- [`document\hdf5\H5Iget_type_ref`](../../docs/core_catalog/bindings/document.lm2#L36198)
+- [`document\hdf5\H5Iget_type_ref`](../../docs/core_catalog/bindings/document.lm2#L36202)
 
   H5Iget_type_ref() retrieves the reference count on an ID type. The reference count is used by the library to indicate when an ID type can be destroyed.
 
@@ -2278,10 +2286,10 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Iget_type_ref`](../../docs/core_catalog/bindings/document.lm2#L36202):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iget_type_ref(type := input_type)
+  document\hdf5\hdf5\H5Iget_type_ref(input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2290,7 +2298,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ff6c5df7fc5a9fa4).
 
-- [`document\hdf5\H5Iinc_ref`](../../docs/core_catalog/bindings/document.lm2#L36931)
+- [`document\hdf5\H5Iinc_ref`](../../docs/core_catalog/bindings/document.lm2#L36935)
 
   ------------------------------------------------------------------------- Function: H5Iinc_ref
 
@@ -2299,10 +2307,10 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Iinc_ref`](../../docs/core_catalog/bindings/document.lm2#L36935):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iinc_ref(id := input_id)
+  document\hdf5\hdf5\H5Iinc_ref(input_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2311,7 +2319,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8122ef68ff2dce32).
 
-- [`document\hdf5\H5Iinc_type_ref`](../../docs/core_catalog/bindings/document.lm2#L36207)
+- [`document\hdf5\H5Iinc_type_ref`](../../docs/core_catalog/bindings/document.lm2#L36211)
 
   H5Iinc_type_ref() increments the reference count on an ID type. The reference count is used by the library to indicate when an ID type can be destroyed.
 
@@ -2322,10 +2330,10 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Iinc_type_ref`](../../docs/core_catalog/bindings/document.lm2#L36211):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iinc_type_ref(type := input_type)
+  document\hdf5\hdf5\H5Iinc_type_ref(input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2334,7 +2342,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_be6b686ed230a93e).
 
-- [`document\hdf5\H5Iis_valid`](../../docs/core_catalog/bindings/document.lm2#L36903)
+- [`document\hdf5\H5Iis_valid`](../../docs/core_catalog/bindings/document.lm2#L36907)
 
   Out-of-range values: negative, for example Previously-valid identifiers that have been released: for example, a dataset identifier for which the dataset has been closed
 
@@ -2342,10 +2350,10 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Iis_valid`](../../docs/core_catalog/bindings/document.lm2#L36907):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iis_valid(id := input_id)
+  document\hdf5\hdf5\H5Iis_valid(input_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2354,7 +2362,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4a886d02a6721315).
 
-- [`document\hdf5\H5Iiterate`](../../docs/core_catalog/bindings/document.lm2#L38357)
+- [`document\hdf5\H5Iiterate`](../../docs/core_catalog/bindings/document.lm2#L38361)
 
   H5Iiterate() calls the callback function `op` for each member of the identifier type `type.` The callback function type for `op`, H5I_iterate_func_t, is defined in H5Ipublic.h as: this H5I_iterate_func_t_snip op takes as parameters the identifier and a pass through of op_data, and returns an herr_t.
 
@@ -2364,10 +2372,10 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Iiterate`](../../docs/core_catalog/bindings/document.lm2#L38361):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iiterate(type := input_type; op := input_op; op_data := input_op_data)
+  document\hdf5\hdf5\H5Iiterate(input_type input_op input_op_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2376,7 +2384,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d835e3025ea3ce09).
 
-- [`document\hdf5\H5Inmembers`](../../docs/core_catalog/bindings/document.lm2#L38443)
+- [`document\hdf5\H5Inmembers`](../../docs/core_catalog/bindings/document.lm2#L38447)
 
   H5Inmembers() returns the number of identifiers of the identifier type specified in `type.`
 
@@ -2386,10 +2394,10 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Inmembers`](../../docs/core_catalog/bindings/document.lm2#L38447):**
 
   ```lm2
-  document\hdf5\hdf5\H5Inmembers(type := input_type; num_members := input_num_members)
+  document\hdf5\hdf5\H5Inmembers(input_type input_num_members)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2398,7 +2406,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_63ba381b0f479ae0).
 
-- [`document\hdf5\H5Iobject_verify`](../../docs/core_catalog/bindings/document.lm2#L39030)
+- [`document\hdf5\H5Iobject_verify`](../../docs/core_catalog/bindings/document.lm2#L39034)
 
   H5Iobject_verify() returns a pointer to the memory referenced by id after verifying that `id` is of type `type.` This function is analogous to dereferencing a pointer in C with type checking.
 
@@ -2410,10 +2418,10 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Iobject_verify`](../../docs/core_catalog/bindings/document.lm2#L39034):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iobject_verify(id := input_id; type := input_type)
+  document\hdf5\hdf5\H5Iobject_verify(input_id input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2422,7 +2430,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_63182b54477d7125).
 
-- [`document\hdf5\H5Iregister`](../../docs/core_catalog/bindings/document.lm2#L38407)
+- [`document\hdf5\H5Iregister`](../../docs/core_catalog/bindings/document.lm2#L38411)
 
   H5Iregister() creates and returns a new ID for an object.
 
@@ -2433,10 +2441,10 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Iregister`](../../docs/core_catalog/bindings/document.lm2#L38411):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iregister(type := input_type; object := input_object)
+  document\hdf5\hdf5\H5Iregister(input_type input_object)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2445,7 +2453,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9456557d4f526d76).
 
-- [`document\hdf5\H5Iregister_future`](../../docs/core_catalog/bindings/document.lm2#L38429)
+- [`document\hdf5\H5Iregister_future`](../../docs/core_catalog/bindings/document.lm2#L38433)
 
   H5Iregister_future() creates and returns a new ID for a "future" object. Future objects are a special kind of object and represent a placeholder for an object that has not yet been created or opened. The `realize_cb` will be invoked by the HDF5 library to 'realize' the future object as an actual object. A call to H5Iobject_verify() will invoke the `realize_cb` callback and if it successfully returns, will return the actual object, not the future object.
 
@@ -2456,10 +2464,10 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Iregister_future`](../../docs/core_catalog/bindings/document.lm2#L38433):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iregister_future(type := input_type; object := input_object; realize_cb := input_realize_cb; discard_cb := input_discard_cb)
+  document\hdf5\hdf5\H5Iregister_future(input_type input_object input_realize_cb input_discard_cb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2468,16 +2476,16 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_083cf3e83a0d9e09).
 
-- [`document\hdf5\H5Iregister_type1`](../../docs/core_catalog/bindings/document.lm2#L53426)
+- [`document\hdf5\H5Iregister_type1`](../../docs/core_catalog/bindings/document.lm2#L53430)
 
   H5Iregister_type1() allocates space for a new ID type and returns an identifier for it.
 
   **Result:** Returns the type identifier on success, negative on failure.
 
-  **Call shape:**
+  **Call shape [`H5Iregister_type1`](../../docs/core_catalog/bindings/document.lm2#L53430):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iregister_type1(hash_size := input_hash_size; reserved := input_reserved; free_func := input_free_func)
+  document\hdf5\hdf5\H5Iregister_type1(input_hash_size input_reserved input_free_func)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2486,7 +2494,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6b0394fd4bbfe67c).
 
-- [`document\hdf5\H5Iregister_type2`](../../docs/core_catalog/bindings/document.lm2#L53441)
+- [`document\hdf5\H5Iregister_type2`](../../docs/core_catalog/bindings/document.lm2#L53445)
 
   H5Iregister_type2() allocates space for a new ID type and returns an identifier for it.
 
@@ -2497,10 +2505,10 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Iregister_type2`](../../docs/core_catalog/bindings/document.lm2#L53445):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iregister_type2(reserved := input_reserved; free_func := input_free_func)
+  document\hdf5\hdf5\H5Iregister_type2(input_reserved input_free_func)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2509,7 +2517,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3ec462f95d846561).
 
-- [`document\hdf5\H5Iremove_verify`](../../docs/core_catalog/bindings/document.lm2#L39042)
+- [`document\hdf5\H5Iremove_verify`](../../docs/core_catalog/bindings/document.lm2#L39046)
 
   H5Iremove_verify() first ensures that `id` belongs to `type.` If so, it removes `id` from its type and returns the pointer to the memory it referred to. This pointer is the same pointer that was placed in storage by H5Iregister(). If id does not belong to type, then NULL is returned.
 
@@ -2523,10 +2531,10 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Iremove_verify`](../../docs/core_catalog/bindings/document.lm2#L39046):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iremove_verify(id := input_id; type := input_type)
+  document\hdf5\hdf5\H5Iremove_verify(input_id input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2535,7 +2543,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ca7ab8b66dafe12c).
 
-- [`document\hdf5\H5Isearch`](../../docs/core_catalog/bindings/document.lm2#L38378)
+- [`document\hdf5\H5Isearch`](../../docs/core_catalog/bindings/document.lm2#L38382)
 
   H5Isearch() searches through a given ID type to find an object that satisfies the criteria defined by `func.` If such an object is found, the pointer to the memory containing this object is returned. Otherwise, NULL is returned. To do this, `func` is called on every member of type `type.` The first member to satisfy func is returned.
 
@@ -2550,10 +2558,10 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Isearch`](../../docs/core_catalog/bindings/document.lm2#L38382):**
 
   ```lm2
-  document\hdf5\hdf5\H5Isearch(type := input_type; func := input_func; key := input_key)
+  document\hdf5\hdf5\H5Isearch(input_type input_func input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2562,7 +2570,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8fb0d860a29b4870).
 
-- [`document\hdf5\H5Itype_exists`](../../docs/core_catalog/bindings/document.lm2#L36175)
+- [`document\hdf5\H5Itype_exists`](../../docs/core_catalog/bindings/document.lm2#L36179)
 
   H5Itype_exists() determines whether the given identifier type, type, is registered with the library.
 
@@ -2572,10 +2580,10 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Itype_exists`](../../docs/core_catalog/bindings/document.lm2#L36179):**
 
   ```lm2
-  document\hdf5\hdf5\H5Itype_exists(type := input_type)
+  document\hdf5\hdf5\H5Itype_exists(input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2584,7 +2592,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1dde3716b7c51fa0).
 
-- [`document\hdf5\H5Mclose`](../../docs/core_catalog/bindings/document.lm2#L37103)
+- [`document\hdf5\H5Mclose`](../../docs/core_catalog/bindings/document.lm2#L37107)
 
   ------------------------------------------------------------------------- Function: H5Mclose
 
@@ -2592,10 +2600,10 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Mclose`](../../docs/core_catalog/bindings/document.lm2#L37107):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mclose(map_id := input_map_id)
+  document\hdf5\hdf5\H5Mclose(input_map_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2604,7 +2612,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_855d548ac0f15e7f).
 
-- [`document\hdf5\H5Mclose_async`](../../docs/core_catalog/bindings/document.lm2#L51048)
+- [`document\hdf5\H5Mclose_async`](../../docs/core_catalog/bindings/document.lm2#L51052)
 
   ------------------------------------------------------------------------- Function: H5Mclose_async
 
@@ -2612,10 +2620,10 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Mclose_async`](../../docs/core_catalog/bindings/document.lm2#L51052):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mclose_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; map_id := input_map_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5Mclose_async(input_app_file input_app_func input_app_line input_map_id input_es_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2624,7 +2632,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_fbcaf8205cfc8ce1).
 
-- [`document\hdf5\H5Mcreate`](../../docs/core_catalog/bindings/document.lm2#L42645)
+- [`document\hdf5\H5Mcreate`](../../docs/core_catalog/bindings/document.lm2#L42649)
 
   H5Mcreate() creates a new map object for storing key-value pairs. The in-file datatype for keys is defined by `key_type_id` and the in-file datatype for values is defined by `val_type_id.` \p loc_id specifies the location to create the map object and \p name specifies the name of the link to the map object relative to loc_id.
 
@@ -2636,10 +2644,10 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Mcreate`](../../docs/core_catalog/bindings/document.lm2#L42649):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mcreate(loc_id := input_loc_id; name := input_name; key_type_id := input_key_type_id; val_type_id := input_val_type_id; lcpl_id := input_lcpl_id; mcpl_id := input_mcpl_id; mapl_id := input_mapl_id)
+  document\hdf5\hdf5\H5Mcreate(input_loc_id input_name input_key_type_id input_val_type_id input_lcpl_id input_mcpl_id input_mapl_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2648,7 +2656,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e85e8a13080b96c7).
 
-- [`document\hdf5\H5Mcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L36997)
+- [`document\hdf5\H5Mcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L37001)
 
   ------------------------------------------------------------------------- Function: H5Mcreate_anon
 
@@ -2662,10 +2670,10 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Mcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L37001):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mcreate_anon(loc_id := input_loc_id; key_type_id := input_key_type_id; val_type_id := input_val_type_id; mcpl_id := input_mcpl_id; mapl_id := input_mapl_id)
+  document\hdf5\hdf5\H5Mcreate_anon(input_loc_id input_key_type_id input_val_type_id input_mcpl_id input_mapl_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2674,7 +2682,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_cae17ff9b5b7b2cf).
 
-- [`document\hdf5\H5Mcreate_async`](../../docs/core_catalog/bindings/document.lm2#L50283)
+- [`document\hdf5\H5Mcreate_async`](../../docs/core_catalog/bindings/document.lm2#L50287)
 
   ------------------------------------------------------------------------- Function: H5Mcreate_async
 
@@ -2684,10 +2692,10 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Mcreate_async`](../../docs/core_catalog/bindings/document.lm2#L50287):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mcreate_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; loc_id := input_loc_id; name := input_name; key_type_id := input_key_type_id; val_type_id := input_val_type_id; lcpl_id := input_lcpl_id; mcpl_id := input_mcpl_id; mapl_id := input_mapl_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5Mcreate_async(input_app_file input_app_func input_app_line input_loc_id input_name input_key_type_id input_val_type_id input_lcpl_id input_mcpl_id input_mapl_id input_es_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2696,7 +2704,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f47253dbcf873d06).
 
-- [`document\hdf5\H5Mdelete`](../../docs/core_catalog/bindings/document.lm2#L40655)
+- [`document\hdf5\H5Mdelete`](../../docs/core_catalog/bindings/document.lm2#L40659)
 
   H5Mdelete() deletes a key-value pair from the map object specified by `map_id.` `key_mem_type_id` specifies the datatype for the provided key buffer key, and if different from that used to create the map object, the key will be internally converted to the datatype for the map object.
 
@@ -2706,10 +2714,10 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Mdelete`](../../docs/core_catalog/bindings/document.lm2#L40659):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mdelete(map_id := input_map_id; key_mem_type_id := input_key_mem_type_id; key := input_key; dxpl_id := input_dxpl_id)
+  document\hdf5\hdf5\H5Mdelete(input_map_id input_key_mem_type_id input_key input_dxpl_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2718,7 +2726,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_34a5f6a08806834f).
 
-- [`document\hdf5\H5Mexists`](../../docs/core_catalog/bindings/document.lm2#L40677)
+- [`document\hdf5\H5Mexists`](../../docs/core_catalog/bindings/document.lm2#L40681)
 
   H5Mexists() checks if the provided key is stored in the map object specified by `map_id.` If `key_mem_type_id` is different from that used to create the map object the key will be internally converted to the datatype for the map object for the query.
 
@@ -2728,10 +2736,10 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Mexists`](../../docs/core_catalog/bindings/document.lm2#L40681):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mexists(map_id := input_map_id; key_mem_type_id := input_key_mem_type_id; key := input_key; exists := input_exists; dxpl_id := input_dxpl_id)
+  document\hdf5\hdf5\H5Mexists(input_map_id input_key_mem_type_id input_key input_exists input_dxpl_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2740,7 +2748,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_0cad4ab4d91134f8).
 
-- [`document\hdf5\H5Mget`](../../docs/core_catalog/bindings/document.lm2#L40724)
+- [`document\hdf5\H5Mget`](../../docs/core_catalog/bindings/document.lm2#L40728)
 
   H5Mget() retrieves from a map object specified by `map_id`, the value associated with the provided key `key.` `key_mem_type_id` and `val_mem_type_id` specify the datatypes for the provided key and value buffers. If if the datatype specified by \p key_mem_type_id is different from that used to create the map object the key will be internally converted to the datatype for the map object for the query, and if the datatype specified by \p val_mem_type_id is different from that used to create the map object the returned value will be converted to have a datatype as specified by `val_mem_type_id` before the function returns.
 
@@ -2750,10 +2758,10 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Mget`](../../docs/core_catalog/bindings/document.lm2#L40728):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mget(map_id := input_map_id; key_mem_type_id := input_key_mem_type_id; key := input_key; val_mem_type_id := input_val_mem_type_id; value := input_value; dxpl_id := input_dxpl_id)
+  document\hdf5\hdf5\H5Mget(input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2762,7 +2770,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a0a80e63b26075ca).
 
-- [`document\hdf5\H5Mget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L37068)
+- [`document\hdf5\H5Mget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L37072)
 
   ------------------------------------------------------------------------- Function: H5Mget_access_plist
 
@@ -2774,10 +2782,10 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Mget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L37072):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mget_access_plist(map_id := input_map_id)
+  document\hdf5\hdf5\H5Mget_access_plist(input_map_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2786,7 +2794,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c41499fa764b41b0).
 
-- [`document\hdf5\H5Mget_async`](../../docs/core_catalog/bindings/document.lm2#L50662)
+- [`document\hdf5\H5Mget_async`](../../docs/core_catalog/bindings/document.lm2#L50666)
 
   ------------------------------------------------------------------------- Function: H5Mget_async
 
@@ -2794,10 +2802,10 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Mget_async`](../../docs/core_catalog/bindings/document.lm2#L50666):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mget_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; map_id := input_map_id; key_mem_type_id := input_key_mem_type_id; key := input_key; val_mem_type_id := input_val_mem_type_id; value := input_value; dxpl_id := input_dxpl_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5Mget_async(input_app_file input_app_func input_app_line input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id input_es_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2806,16 +2814,16 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_7a86bb8675709502).
 
-- [`document\hdf5\H5Mget_count`](../../docs/core_catalog/bindings/document.lm2#L46912)
+- [`document\hdf5\H5Mget_count`](../../docs/core_catalog/bindings/document.lm2#L46916)
 
   H5Mget_count() retrieves the number of key-value pairs stored in a map specified by map_id.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Mget_count`](../../docs/core_catalog/bindings/document.lm2#L46916):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mget_count(map_id := input_map_id; count := input_count; dxpl_id := input_dxpl_id)
+  document\hdf5\hdf5\H5Mget_count(input_map_id input_count input_dxpl_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2824,7 +2832,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_53553a851c4a1597).
 
-- [`document\hdf5\H5Mget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L37076)
+- [`document\hdf5\H5Mget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L37080)
 
   ------------------------------------------------------------------------- Function: H5Mget_create_plist
 
@@ -2836,10 +2844,10 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Mget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L37080):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mget_create_plist(map_id := input_map_id)
+  document\hdf5\hdf5\H5Mget_create_plist(input_map_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2848,7 +2856,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c4b7f684259ca313).
 
-- [`document\hdf5\H5Mget_key_type`](../../docs/core_catalog/bindings/document.lm2#L37084)
+- [`document\hdf5\H5Mget_key_type`](../../docs/core_catalog/bindings/document.lm2#L37088)
 
   ------------------------------------------------------------------------- Function: H5Mget_key_type
 
@@ -2860,10 +2868,10 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Mget_key_type`](../../docs/core_catalog/bindings/document.lm2#L37088):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mget_key_type(map_id := input_map_id)
+  document\hdf5\hdf5\H5Mget_key_type(input_map_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2872,7 +2880,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b8ad36a230cabf7e).
 
-- [`document\hdf5\H5Mget_val_type`](../../docs/core_catalog/bindings/document.lm2#L37092)
+- [`document\hdf5\H5Mget_val_type`](../../docs/core_catalog/bindings/document.lm2#L37096)
 
   ------------------------------------------------------------------------- Function: H5Mget_val_type
 
@@ -2884,10 +2892,10 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Mget_val_type`](../../docs/core_catalog/bindings/document.lm2#L37096):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mget_val_type(map_id := input_map_id)
+  document\hdf5\hdf5\H5Mget_val_type(input_map_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2896,7 +2904,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6c3733dc90c1fb4e).
 
-- [`document\hdf5\H5Miterate`](../../docs/core_catalog/bindings/document.lm2#L46938)
+- [`document\hdf5\H5Miterate`](../../docs/core_catalog/bindings/document.lm2#L46942)
 
   H5Miterate() iterates over all key-value pairs stored in the map object specified by `map_id`, making the callback specified by \p op for each. The `idx` parameter is an in/out parameter that may be used to restart a previously interrupted iteration. At the start of iteration `idx` should be set to 0, and to restart iteration at the same location on a subsequent call to H5Miterate(), `idx` should be the same value as returned by the previous call. Iterate callback is defined as: this H5M_iterate_t_snip The `key` parameter is the buffer for the key for this iteration, converted to the datatype specified by `key_mem_type_id.` The \p op_data parameter is a simple pass through of the value passed to H5Miterate(), which can be used to store application-defined data for iteration. A negative return value from this function will cause H5Miterate() to issue an error, while a positive return value will cause H5Miterate() to stop iterating and return this value without issuing an error. A return value of zero allows iteration to continue.
 
@@ -2906,10 +2914,10 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Miterate`](../../docs/core_catalog/bindings/document.lm2#L46942):**
 
   ```lm2
-  document\hdf5\hdf5\H5Miterate(map_id := input_map_id; idx := input_idx; key_mem_type_id := input_key_mem_type_id; op := input_op; op_data := input_op_data; dxpl_id := input_dxpl_id)
+  document\hdf5\hdf5\H5Miterate(input_map_id input_idx input_key_mem_type_id input_op input_op_data input_dxpl_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2918,7 +2926,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_19e0caa2fdd17d7a).
 
-- [`document\hdf5\H5Miterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L42963)
+- [`document\hdf5\H5Miterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L42967)
 
   H5Miterate_by_name() iterates over all key-value pairs stored in the map object specified by `map_id`, making the callback specified by op for each. The `idx` parameter is an in/out parameter that may be used to restart a previously interrupted iteration. At the start of iteration `idx` should be set to 0, and to restart iteration at the same location on a subsequent call to H5Miterate(), `idx` should be the same value as returned by the previous call. Iterate callback is defined as: this H5M_iterate_t_snip The`key` parameter is the buffer for the key for this iteration, converted to the datatype specified by `key_mem_type_id.` The \p op_data parameter is a simple pass through of the value passed to H5Miterate(), which can be used to store application-defined data for iteration. A negative return value from this function will cause H5Miterate() to issue an error, while a positive return value will cause H5Miterate() to stop iterating and return this value without issuing an error. A return value of zero allows iteration to continue.
 
@@ -2928,10 +2936,10 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Miterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L42967):**
 
   ```lm2
-  document\hdf5\hdf5\H5Miterate_by_name(loc_id := input_loc_id; map_name := input_map_name; idx := input_idx; key_mem_type_id := input_key_mem_type_id; op := input_op; op_data := input_op_data; dxpl_id := input_dxpl_id; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Miterate_by_name(input_loc_id input_map_name input_idx input_key_mem_type_id input_op input_op_data input_dxpl_id input_lapl_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2940,7 +2948,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8e6fbb7576d85d28).
 
-- [`document\hdf5\H5Mopen`](../../docs/core_catalog/bindings/document.lm2#L43989)
+- [`document\hdf5\H5Mopen`](../../docs/core_catalog/bindings/document.lm2#L43993)
 
   H5Mopen() finds a map object specified by `name` under the location specified by `loc_id.` The map object should be close with H5Mclose() when the application is not longer interested in accessing it.
 
@@ -2952,10 +2960,10 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Mopen`](../../docs/core_catalog/bindings/document.lm2#L43993):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mopen(loc_id := input_loc_id; name := input_name; mapl_id := input_mapl_id)
+  document\hdf5\hdf5\H5Mopen(input_loc_id input_name input_mapl_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2964,7 +2972,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_44cf859111e0dadb).
 
-- [`document\hdf5\H5Mopen_async`](../../docs/core_catalog/bindings/document.lm2#L49888)
+- [`document\hdf5\H5Mopen_async`](../../docs/core_catalog/bindings/document.lm2#L49892)
 
   ------------------------------------------------------------------------ Function: H5Mopen_async
 
@@ -2974,10 +2982,10 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Mopen_async`](../../docs/core_catalog/bindings/document.lm2#L49892):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mopen_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; loc_id := input_loc_id; name := input_name; mapl_id := input_mapl_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5Mopen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_mapl_id input_es_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2986,7 +2994,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1d94b7d0994b8f85).
 
-- [`document\hdf5\H5Mput`](../../docs/core_catalog/bindings/document.lm2#L40700)
+- [`document\hdf5\H5Mput`](../../docs/core_catalog/bindings/document.lm2#L40704)
 
   H5Mput() adds a key-value pair to a map object specified by \p map_id, or updates the value for the specified key if one was set previously.
 
@@ -2996,10 +3004,10 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Mput`](../../docs/core_catalog/bindings/document.lm2#L40704):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mput(map_id := input_map_id; key_mem_type_id := input_key_mem_type_id; key := input_key; val_mem_type_id := input_val_mem_type_id; value := input_value; dxpl_id := input_dxpl_id)
+  document\hdf5\hdf5\H5Mput(input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3008,7 +3016,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_fec1989f7fababb0).
 
-- [`document\hdf5\H5Mput_async`](../../docs/core_catalog/bindings/document.lm2#L50024)
+- [`document\hdf5\H5Mput_async`](../../docs/core_catalog/bindings/document.lm2#L50028)
 
   ------------------------------------------------------------------------- Function: H5Mput_async
 
@@ -3016,10 +3024,10 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Mput_async`](../../docs/core_catalog/bindings/document.lm2#L50028):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mput_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; map_id := input_map_id; key_mem_type_id := input_key_mem_type_id; key := input_key; val_mem_type_id := input_val_mem_type_id; value := input_value; dxpl_id := input_dxpl_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5Mput_async(input_app_file input_app_func input_app_line input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id input_es_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3028,16 +3036,16 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ced5f8e9346d6f36).
 
-- [`document\hdf5\H5check_version`](../../docs/core_catalog/bindings/document.lm2#L53796)
+- [`document\hdf5\H5check_version`](../../docs/core_catalog/bindings/document.lm2#L53800)
 
   H5check_version() verifies that the version of the HDF5 library with which an application was compiled, as indicated by the passed parameters, matches the version of the HDF5 library against which the application is currently linked.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5check_version`](../../docs/core_catalog/bindings/document.lm2#L53800):**
 
   ```lm2
-  document\hdf5\hdf5\H5check_version(majnum := input_majnum; minnum := input_minnum; relnum := input_relnum)
+  document\hdf5\hdf5\H5check_version(input_majnum input_minnum input_relnum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3046,7 +3054,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ba203ec55e9a0205).
 
-- [`document\hdf5\H5close`](../../docs/core_catalog/bindings/document.lm2#L53495)
+- [`document\hdf5\H5close`](../../docs/core_catalog/bindings/document.lm2#L53499)
 
   ------------------------------------------------------------------------- Function: H5close
 
@@ -3054,7 +3062,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5close`](../../docs/core_catalog/bindings/document.lm2#L53499):**
 
   ```lm2
   document\hdf5\hdf5\H5close()
@@ -3066,16 +3074,16 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1a0efdbe661f255a).
 
-- [`document\hdf5\H5is_library_terminating`](../../docs/core_catalog/bindings/document.lm2#L53668)
+- [`document\hdf5\H5is_library_terminating`](../../docs/core_catalog/bindings/document.lm2#L53672)
 
   H5is_library_terminating() queries whether the HDF5 library is in the process of shutting down. The `is_terminating` flag will only be set to true after shutdown starts, it will be false before the library has been initialized, while the library is initialized, and after it has been closed. The value of `is_terminating` is undefined if this routine fails.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5is_library_terminating`](../../docs/core_catalog/bindings/document.lm2#L53672):**
 
   ```lm2
-  document\hdf5\hdf5\H5is_library_terminating(is_terminating := input_is_terminating)
+  document\hdf5\hdf5\H5is_library_terminating(input_is_terminating)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3084,16 +3092,16 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ef104d1a9c9e53c9).
 
-- [`document\hdf5\H5is_library_threadsafe`](../../docs/core_catalog/bindings/document.lm2#L53681)
+- [`document\hdf5\H5is_library_threadsafe`](../../docs/core_catalog/bindings/document.lm2#L53685)
 
   The HDF5 library, although not internally multi-threaded, can be built with a thread-safety feature enabled that protects internal data structures with a mutex. In certain circumstances, it may be useful to determine, at run-time, whether the linked HDF5 library was built with the thread-safety feature enabled.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5is_library_threadsafe`](../../docs/core_catalog/bindings/document.lm2#L53685):**
 
   ```lm2
-  document\hdf5\hdf5\H5is_library_threadsafe(is_ts := input_is_ts)
+  document\hdf5\hdf5\H5is_library_threadsafe(input_is_ts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3114,16 +3122,16 @@ An error stack retains details of failed operations. An event set collects async
 | `err_stack`, `stack_id`, `msg`, `estack_id`, `direction`, `size`, `maj`, `min` | An error stack, traversal direction and message with major/minor codes. Stream is the diagnostic output, and file/line identifies its origin. |
 | `es_id`, `err_occurred`, `request`, `requests`, `timeout`, `num_in_progress`, `num_not_canceled` | An event set or asynchronous request; wait/cancel reports state and counts of pending/not-cancelled operations. Timeout bounds the wait as specified by HDF5. |
 
-- [`document\hdf5\H5EScancel`](../../docs/core_catalog/bindings/document.lm2#L47574)
+- [`document\hdf5\H5EScancel`](../../docs/core_catalog/bindings/document.lm2#L47578)
 
   H5EScancel() attempts to cancel operations in an event set specified by `es_id.` H5ES_NONE is a valid value for `es_id`, but functions as a no-op.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5EScancel`](../../docs/core_catalog/bindings/document.lm2#L47578):**
 
   ```lm2
-  document\hdf5\hdf5\H5EScancel(es_id := input_es_id; num_not_canceled := input_num_not_canceled; err_occurred := input_err_occurred)
+  document\hdf5\hdf5\H5EScancel(input_es_id input_num_not_canceled input_err_occurred)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3132,7 +3140,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a3032c8bb3383add).
 
-- [`document\hdf5\H5ESclose`](../../docs/core_catalog/bindings/document.lm2#L36668)
+- [`document\hdf5\H5ESclose`](../../docs/core_catalog/bindings/document.lm2#L36672)
 
   ------------------------------------------------------------------------- Function: H5ESclose
 
@@ -3140,10 +3148,10 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5ESclose`](../../docs/core_catalog/bindings/document.lm2#L36672):**
 
   ```lm2
-  document\hdf5\hdf5\H5ESclose(es_id := input_es_id)
+  document\hdf5\hdf5\H5ESclose(input_es_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3152,7 +3160,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9d6e92d439a6495b).
 
-- [`document\hdf5\H5EScreate`](../../docs/core_catalog/bindings/document.lm2#L53530)
+- [`document\hdf5\H5EScreate`](../../docs/core_catalog/bindings/document.lm2#L53534)
 
   ------------------------------------------------------------------------- Function: H5EScreate
 
@@ -3161,7 +3169,7 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5EScreate`](../../docs/core_catalog/bindings/document.lm2#L53534):**
 
   ```lm2
   document\hdf5\hdf5\H5EScreate()
@@ -3173,7 +3181,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1e7658a2dadf8254).
 
-- [`document\hdf5\H5ESfree_err_info`](../../docs/core_catalog/bindings/document.lm2#L53302)
+- [`document\hdf5\H5ESfree_err_info`](../../docs/core_catalog/bindings/document.lm2#L53306)
 
   ------------------------------------------------------------------------- Function: H5ESfree_err_info
 
@@ -3183,10 +3191,10 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5ESfree_err_info`](../../docs/core_catalog/bindings/document.lm2#L53306):**
 
   ```lm2
-  document\hdf5\hdf5\H5ESfree_err_info(num_err_info := input_num_err_info; err_info := input_err_info)
+  document\hdf5\hdf5\H5ESfree_err_info(input_num_err_info input_err_info)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3195,16 +3203,16 @@ An error stack retains details of failed operations. An event set collects async
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ff1e6d93ff6246ca).
 
-- [`document\hdf5\H5ESget_count`](../../docs/core_catalog/bindings/document.lm2#L47479)
+- [`document\hdf5\H5ESget_count`](../../docs/core_catalog/bindings/document.lm2#L47483)
 
   H5ESget_count() retrieves number of events in an event set specified by `es_id.`
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5ESget_count`](../../docs/core_catalog/bindings/document.lm2#L47483):**
 
   ```lm2
-  document\hdf5\hdf5\H5ESget_count(es_id := input_es_id; count := input_count)
+  document\hdf5\hdf5\H5ESget_count(input_es_id input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3213,16 +3221,16 @@ An error stack retains details of failed operations. An event set collects async
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5b4596ea4272cecb).
 
-- [`document\hdf5\H5ESget_err_count`](../../docs/core_catalog/bindings/document.lm2#L47492)
+- [`document\hdf5\H5ESget_err_count`](../../docs/core_catalog/bindings/document.lm2#L47496)
 
   H5ESget_err_count() retrieves the number of failed operations in an event set specified by `es_id.`
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5ESget_err_count`](../../docs/core_catalog/bindings/document.lm2#L47496):**
 
   ```lm2
-  document\hdf5\hdf5\H5ESget_err_count(es_id := input_es_id; num_errs := input_num_errs)
+  document\hdf5\hdf5\H5ESget_err_count(input_es_id input_num_errs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3231,16 +3239,16 @@ An error stack retains details of failed operations. An event set collects async
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e51a68d38c2d3cc1).
 
-- [`document\hdf5\H5ESget_err_info`](../../docs/core_catalog/bindings/document.lm2#L48276)
+- [`document\hdf5\H5ESget_err_info`](../../docs/core_catalog/bindings/document.lm2#L48280)
 
   H5ESget_err_info() retrieves information about failed operations in an event set specified by `es_id.` The strings retrieved for each error info must be released by calling H5free_memory().
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5ESget_err_info`](../../docs/core_catalog/bindings/document.lm2#L48280):**
 
   ```lm2
-  document\hdf5\hdf5\H5ESget_err_info(es_id := input_es_id; num_err_info := input_num_err_info; err_info := input_err_info; err_cleared := input_err_cleared)
+  document\hdf5\hdf5\H5ESget_err_info(input_es_id input_num_err_info input_err_info input_err_cleared)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3249,16 +3257,16 @@ An error stack retains details of failed operations. An event set collects async
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1fb746707012d8a4).
 
-- [`document\hdf5\H5ESget_err_status`](../../docs/core_catalog/bindings/document.lm2#L46444)
+- [`document\hdf5\H5ESget_err_status`](../../docs/core_catalog/bindings/document.lm2#L46448)
 
   H5ESget_err_status() checks if event set specified by es_id has failed operations.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5ESget_err_status`](../../docs/core_catalog/bindings/document.lm2#L46448):**
 
   ```lm2
-  document\hdf5\hdf5\H5ESget_err_status(es_id := input_es_id; err_occurred := input_err_occurred)
+  document\hdf5\hdf5\H5ESget_err_status(input_es_id input_err_occurred)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3267,16 +3275,16 @@ An error stack retains details of failed operations. An event set collects async
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_875fbddd740ad7aa).
 
-- [`document\hdf5\H5ESget_op_counter`](../../docs/core_catalog/bindings/document.lm2#L47053)
+- [`document\hdf5\H5ESget_op_counter`](../../docs/core_catalog/bindings/document.lm2#L47057)
 
   H5ESget_op_counter() retrieves the current accumulative count of event set operations since the event set creation of `es_id.`
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5ESget_op_counter`](../../docs/core_catalog/bindings/document.lm2#L47057):**
 
   ```lm2
-  document\hdf5\hdf5\H5ESget_op_counter(es_id := input_es_id; counter := input_counter)
+  document\hdf5\hdf5\H5ESget_op_counter(input_es_id input_counter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3285,12 +3293,12 @@ An error stack retains details of failed operations. An event set collects async
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a99c63ee7780723d).
 
-- [`document\hdf5\H5ESget_requests`](../../docs/core_catalog/bindings/document.lm2#L39918)
+- [`document\hdf5\H5ESget_requests`](../../docs/core_catalog/bindings/document.lm2#L39922)
 
-  **Call shape:**
+  **Call shape [`H5ESget_requests`](../../docs/core_catalog/bindings/document.lm2#L39922):**
 
   ```lm2
-  document\hdf5\hdf5\H5ESget_requests(es_id := input_es_id; order := input_order; connector_ids := input_connector_ids; requests := input_requests; array_len := input_array_len; count := input_count)
+  document\hdf5\hdf5\H5ESget_requests(input_es_id input_order input_connector_ids input_requests input_array_len input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3299,7 +3307,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f8d6135dab601960).
 
-- [`document\hdf5\H5ESinsert_request`](../../docs/core_catalog/bindings/document.lm2#L40805)
+- [`document\hdf5\H5ESinsert_request`](../../docs/core_catalog/bindings/document.lm2#L40809)
 
   ------------------------------------------------------------------------- Function: H5ESinsert_request
 
@@ -3307,10 +3315,10 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5ESinsert_request`](../../docs/core_catalog/bindings/document.lm2#L40809):**
 
   ```lm2
-  document\hdf5\hdf5\H5ESinsert_request(es_id := input_es_id; connector_id := input_connector_id; request := input_request)
+  document\hdf5\hdf5\H5ESinsert_request(input_es_id input_connector_id input_request)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3319,7 +3327,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8cc2793685d387c8).
 
-- [`document\hdf5\H5ESregister_complete_func`](../../docs/core_catalog/bindings/document.lm2#L38686)
+- [`document\hdf5\H5ESregister_complete_func`](../../docs/core_catalog/bindings/document.lm2#L38690)
 
   Only one complete callback can be registered for each event set. Registering a new callback will replace the existing one. H5ES_NONE is a valid value for 'es_id', but functions as a no-op
 
@@ -3329,10 +3337,10 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5ESregister_complete_func`](../../docs/core_catalog/bindings/document.lm2#L38690):**
 
   ```lm2
-  document\hdf5\hdf5\H5ESregister_complete_func(es_id := input_es_id; func := input_func; ctx := input_ctx)
+  document\hdf5\hdf5\H5ESregister_complete_func(input_es_id input_func input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3341,7 +3349,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_09b5a8363d28c129).
 
-- [`document\hdf5\H5ESregister_insert_func`](../../docs/core_catalog/bindings/document.lm2#L38703)
+- [`document\hdf5\H5ESregister_insert_func`](../../docs/core_catalog/bindings/document.lm2#L38707)
 
   Only one insert callback can be registered for each event set. Registering a new callback will replace the existing one. H5ES_NONE is a valid value for 'es_id', but functions as a no-op
 
@@ -3351,10 +3359,10 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5ESregister_insert_func`](../../docs/core_catalog/bindings/document.lm2#L38707):**
 
   ```lm2
-  document\hdf5\hdf5\H5ESregister_insert_func(es_id := input_es_id; func := input_func; ctx := input_ctx)
+  document\hdf5\hdf5\H5ESregister_insert_func(input_es_id input_func input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3363,16 +3371,16 @@ An error stack retains details of failed operations. An event set collects async
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6e2fbe47efb49f4f).
 
-- [`document\hdf5\H5ESwait`](../../docs/core_catalog/bindings/document.lm2#L45259)
+- [`document\hdf5\H5ESwait`](../../docs/core_catalog/bindings/document.lm2#L45263)
 
   H5ESwait() waits for operations in an event set `es_id` to wait with `timeout.`
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5ESwait`](../../docs/core_catalog/bindings/document.lm2#L45263):**
 
   ```lm2
-  document\hdf5\hdf5\H5ESwait(es_id := input_es_id; timeout := input_timeout; num_in_progress := input_num_in_progress; err_occurred := input_err_occurred)
+  document\hdf5\hdf5\H5ESwait(input_es_id input_timeout input_num_in_progress input_err_occurred)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3381,7 +3389,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_96c7133f8f137bfc).
 
-- [`document\hdf5\H5Eappend_stack`](../../docs/core_catalog/bindings/document.lm2#L40289)
+- [`document\hdf5\H5Eappend_stack`](../../docs/core_catalog/bindings/document.lm2#L40293)
 
   -------------------------------------------------------------------------- H5Eappend_stack() appends the messages from error stack src_stack_id to the error stack `dst_stack_id.` If `close_source_stack` is `true`, the source error stack will be closed.
 
@@ -3391,10 +3399,10 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Eappend_stack`](../../docs/core_catalog/bindings/document.lm2#L40293):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eappend_stack(dst_stack_id := input_dst_stack_id; src_stack_id := input_src_stack_id; close_source_stack := input_close_source_stack)
+  document\hdf5\hdf5\H5Eappend_stack(input_dst_stack_id input_src_stack_id input_close_source_stack)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3403,7 +3411,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_dc4ae73947c38550).
 
-- [`document\hdf5\H5Eauto_is_v2`](../../docs/core_catalog/bindings/document.lm2#L47777)
+- [`document\hdf5\H5Eauto_is_v2`](../../docs/core_catalog/bindings/document.lm2#L47781)
 
   -------------------------------------------------------------------------- H5Eauto_is_v2() determines whether the error auto reporting function for an error stack conforms to the #H5E_auto2_t `typedef` or the #H5E_auto1_t `typedef.`
 
@@ -3413,10 +3421,10 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Eauto_is_v2`](../../docs/core_catalog/bindings/document.lm2#L47781):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eauto_is_v2(err_stack := input_err_stack; is_stack := input_is_stack)
+  document\hdf5\hdf5\H5Eauto_is_v2(input_err_stack input_is_stack)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3425,7 +3433,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_2d2e1f370f0af7f5).
 
-- [`document\hdf5\H5Eclear1`](../../docs/core_catalog/bindings/document.lm2#L53487)
+- [`document\hdf5\H5Eclear1`](../../docs/core_catalog/bindings/document.lm2#L53491)
 
   ------------------------------------------------------------------------- Function: H5Eclear1
 
@@ -3433,7 +3441,7 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Eclear1`](../../docs/core_catalog/bindings/document.lm2#L53491):**
 
   ```lm2
   document\hdf5\hdf5\H5Eclear1()
@@ -3445,7 +3453,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c618efaa642ded3d).
 
-- [`document\hdf5\H5Eclear2`](../../docs/core_catalog/bindings/document.lm2#L36645)
+- [`document\hdf5\H5Eclear2`](../../docs/core_catalog/bindings/document.lm2#L36649)
 
   -------------------------------------------------------------------------- err_stack is set to #H5E_DEFAULT, the error stack for the current thread.
 
@@ -3453,10 +3461,10 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Eclear2`](../../docs/core_catalog/bindings/document.lm2#L36649):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eclear2(err_stack := input_err_stack)
+  document\hdf5\hdf5\H5Eclear2(input_err_stack)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3465,7 +3473,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9244d063926f5c72).
 
-- [`document\hdf5\H5Eclose_msg`](../../docs/core_catalog/bindings/document.lm2#L36620)
+- [`document\hdf5\H5Eclose_msg`](../../docs/core_catalog/bindings/document.lm2#L36624)
 
   -------------------------------------------------------------------------- H5Eclose_msg() closes an error message identifier, which can be either a major or minor message.
 
@@ -3475,10 +3483,10 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Eclose_msg`](../../docs/core_catalog/bindings/document.lm2#L36624):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eclose_msg(err_id := input_err_id)
+  document\hdf5\hdf5\H5Eclose_msg(input_err_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3487,7 +3495,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ac3260f9a4058eb7).
 
-- [`document\hdf5\H5Eclose_stack`](../../docs/core_catalog/bindings/document.lm2#L37642)
+- [`document\hdf5\H5Eclose_stack`](../../docs/core_catalog/bindings/document.lm2#L37646)
 
   ------------------------------------------------------------------------- Function: H5Eclose_stack
 
@@ -3495,10 +3503,10 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Eclose_stack`](../../docs/core_catalog/bindings/document.lm2#L37646):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eclose_stack(stack_id := input_stack_id)
+  document\hdf5\hdf5\H5Eclose_stack(input_stack_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3507,7 +3515,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_27bc49926deab216).
 
-- [`document\hdf5\H5Ecreate_msg`](../../docs/core_catalog/bindings/document.lm2#L38762)
+- [`document\hdf5\H5Ecreate_msg`](../../docs/core_catalog/bindings/document.lm2#L38766)
 
   -------------------------------------------------------------------------- H5Ecreate_msg() adds an error message to an error class defined by client library or application program. The error message can be either major or minor as indicated by the parameter `msg_type.`
 
@@ -3518,10 +3526,10 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Ecreate_msg`](../../docs/core_catalog/bindings/document.lm2#L38766):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ecreate_msg(cls := input_cls; msg_type := input_msg_type; msg := input_msg)
+  document\hdf5\hdf5\H5Ecreate_msg(input_cls input_msg_type input_msg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3530,7 +3538,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_edb7a5d3b687e64f).
 
-- [`document\hdf5\H5Ecreate_stack`](../../docs/core_catalog/bindings/document.lm2#L53538)
+- [`document\hdf5\H5Ecreate_stack`](../../docs/core_catalog/bindings/document.lm2#L53542)
 
   ------------------------------------------------------------------------- Function: H5Ecreate_stack
 
@@ -3539,7 +3547,7 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Ecreate_stack`](../../docs/core_catalog/bindings/document.lm2#L53542):**
 
   ```lm2
   document\hdf5\hdf5\H5Ecreate_stack()
@@ -3551,16 +3559,16 @@ An error stack retains details of failed operations. An event set collects async
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1908d68f9f877362).
 
-- [`document\hdf5\H5Eget_auto1`](../../docs/core_catalog/bindings/document.lm2#L52733)
+- [`document\hdf5\H5Eget_auto1`](../../docs/core_catalog/bindings/document.lm2#L52737)
 
   -------------------------------------------------------------------------- H5Eget_auto1() returns the current settings for the automatic error stack traversal function, `func`, and its data, client_data. Either or both arguments may be `NULL`, in which case the value is not returned.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Eget_auto1`](../../docs/core_catalog/bindings/document.lm2#L52737):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eget_auto1(func := input_func; client_data := input_client_data)
+  document\hdf5\hdf5\H5Eget_auto1(input_func input_client_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3569,16 +3577,16 @@ An error stack retains details of failed operations. An event set collects async
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_bd68fd34e273e400).
 
-- [`document\hdf5\H5Eget_auto2`](../../docs/core_catalog/bindings/document.lm2#L45779)
+- [`document\hdf5\H5Eget_auto2`](../../docs/core_catalog/bindings/document.lm2#L45783)
 
   -------------------------------------------------------------------------- H5Eget_auto2() returns the settings for the automatic error stack traversal function, `func`, and its data, `client_data`, that are associated with the error stack specified by `estack_id.`
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Eget_auto2`](../../docs/core_catalog/bindings/document.lm2#L45783):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eget_auto2(estack_id := input_estack_id; func := input_func; client_data := input_client_data)
+  document\hdf5\hdf5\H5Eget_auto2(input_estack_id input_func input_client_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3587,16 +3595,16 @@ An error stack retains details of failed operations. An event set collects async
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_2f76230a9ef96c97).
 
-- [`document\hdf5\H5Eget_class_name`](../../docs/core_catalog/bindings/document.lm2#L47125)
+- [`document\hdf5\H5Eget_class_name`](../../docs/core_catalog/bindings/document.lm2#L47129)
 
   -------------------------------------------------------------------------- H5Eget_class_name() retrieves the name of the error class specified by the class identifier. If a non-NULL pointer is passed in for \p name and `size` is greater than zero, the class name of `size` long is returned. The length of the error class name is also returned.
 
   **Result:** Returns non-negative value as on success; otherwise returns negative value.
 
-  **Call shape:**
+  **Call shape [`H5Eget_class_name`](../../docs/core_catalog/bindings/document.lm2#L47129):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eget_class_name(class_id := input_class_id; name := input_name; size := input_size)
+  document\hdf5\hdf5\H5Eget_class_name(input_class_id input_name input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3605,7 +3613,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_0f44f9a314fd5975).
 
-- [`document\hdf5\H5Eget_current_stack`](../../docs/core_catalog/bindings/document.lm2#L53546)
+- [`document\hdf5\H5Eget_current_stack`](../../docs/core_catalog/bindings/document.lm2#L53550)
 
   ------------------------------------------------------------------------- Function: H5Eget_current_stack
 
@@ -3614,7 +3622,7 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Eget_current_stack`](../../docs/core_catalog/bindings/document.lm2#L53550):**
 
   ```lm2
   document\hdf5\hdf5\H5Eget_current_stack()
@@ -3626,7 +3634,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6716eecc04e1b88c).
 
-- [`document\hdf5\H5Eget_major`](../../docs/core_catalog/bindings/document.lm2#L36123)
+- [`document\hdf5\H5Eget_major`](../../docs/core_catalog/bindings/document.lm2#L36127)
 
   -------------------------------------------------------------------------- H5Eget_major() returns a constant character string that describes the error, given a major error number.
 
@@ -3637,10 +3645,10 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Eget_major`](../../docs/core_catalog/bindings/document.lm2#L36127):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eget_major(maj := input_maj)
+  document\hdf5\hdf5\H5Eget_major(input_maj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3649,7 +3657,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e5e11135b937aeff).
 
-- [`document\hdf5\H5Eget_minor`](../../docs/core_catalog/bindings/document.lm2#L36137)
+- [`document\hdf5\H5Eget_minor`](../../docs/core_catalog/bindings/document.lm2#L36141)
 
   -------------------------------------------------------------------------- H5Eget_minor() returns a constant character string that describes the error, given a minor error number.
 
@@ -3660,10 +3668,10 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Eget_minor`](../../docs/core_catalog/bindings/document.lm2#L36141):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eget_minor(min := input_min)
+  document\hdf5\hdf5\H5Eget_minor(input_min)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3672,17 +3680,17 @@ An error stack retains details of failed operations. An event set collects async
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9a01afafcca0d95c).
 
-- [`document\hdf5\H5Eget_msg`](../../docs/core_catalog/bindings/document.lm2#L45800)
+- [`document\hdf5\H5Eget_msg`](../../docs/core_catalog/bindings/document.lm2#L45804)
 
   -------------------------------------------------------------------------- H5Eget_msg() retrieves the error message including its length and type. The error message is specified by `msg_id.` The user is responsible for passing in sufficient buffer space for the message. If `msg` is not NULL and `size` is greater than zero, the error message of `size` long is returned. The length of the message is also returned. If NULL is passed in as `msg`, only the length and type of the message is returned. If the return value is zero, it means there is no message.
 
   **Result:** Returns the size of the error message in bytes on success; otherwise
   returns a negative value.
 
-  **Call shape:**
+  **Call shape [`H5Eget_msg`](../../docs/core_catalog/bindings/document.lm2#L45804):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eget_msg(msg_id := input_msg_id; type := input_type; msg := input_msg; size := input_size)
+  document\hdf5\hdf5\H5Eget_msg(input_msg_id input_type input_msg input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3691,7 +3699,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a6f38fa86ab5bb80).
 
-- [`document\hdf5\H5Eget_num`](../../docs/core_catalog/bindings/document.lm2#L36657)
+- [`document\hdf5\H5Eget_num`](../../docs/core_catalog/bindings/document.lm2#L36661)
 
   ------------------------------------------------------------------------- Function: H5Eget_num
 
@@ -3700,10 +3708,10 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Eget_num`](../../docs/core_catalog/bindings/document.lm2#L36661):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eget_num(error_stack_id := input_error_stack_id)
+  document\hdf5\hdf5\H5Eget_num(input_error_stack_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3712,7 +3720,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_0c78f8eda4e94572).
 
-- [`document\hdf5\H5Eis_paused`](../../docs/core_catalog/bindings/document.lm2#L46623)
+- [`document\hdf5\H5Eis_paused`](../../docs/core_catalog/bindings/document.lm2#L46627)
 
   -------------------------------------------------------------------------- H5Eis_paused() can be used within HDF5 VOL connectors and other dynamically loaded components to check if the HDF5 library, or other component has paused pushing error on the default error stack or an application stack.
 
@@ -3722,10 +3730,10 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Eis_paused`](../../docs/core_catalog/bindings/document.lm2#L46627):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eis_paused(stack_id := input_stack_id; is_paused := input_is_paused)
+  document\hdf5\hdf5\H5Eis_paused(input_stack_id input_is_paused)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3734,7 +3742,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_57092c7540f55d44).
 
-- [`document\hdf5\H5Epause_stack`](../../docs/core_catalog/bindings/document.lm2#L37650)
+- [`document\hdf5\H5Epause_stack`](../../docs/core_catalog/bindings/document.lm2#L37654)
 
   ------------------------------------------------------------------------- Function: H5Epause_stack
 
@@ -3742,10 +3750,10 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Epause_stack`](../../docs/core_catalog/bindings/document.lm2#L37654):**
 
   ```lm2
-  document\hdf5\hdf5\H5Epause_stack(stack_id := input_stack_id)
+  document\hdf5\hdf5\H5Epause_stack(input_stack_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3754,7 +3762,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_dede052fca256741).
 
-- [`document\hdf5\H5Epop`](../../docs/core_catalog/bindings/document.lm2#L48116)
+- [`document\hdf5\H5Epop`](../../docs/core_catalog/bindings/document.lm2#L48120)
 
   -------------------------------------------------------------------------- H5Epop() deletes the number of error records specified in `count` from the top of the error stack specified by `err_stack` (including major, minor messages and description). The number of error messages to be deleted is specified by `count.`
 
@@ -3764,10 +3772,10 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Epop`](../../docs/core_catalog/bindings/document.lm2#L48120):**
 
   ```lm2
-  document\hdf5\hdf5\H5Epop(err_stack := input_err_stack; count := input_count)
+  document\hdf5\hdf5\H5Epop(input_err_stack input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3776,7 +3784,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5ace43a7cd5f79a3).
 
-- [`document\hdf5\H5Eprint1`](../../docs/core_catalog/bindings/document.lm2#L53617)
+- [`document\hdf5\H5Eprint1`](../../docs/core_catalog/bindings/document.lm2#L53621)
 
   -------------------------------------------------------------------------- H5Eprint1() prints the error stack for the current thread on the specified stream, `stream.` Even if the error stack is empty, a one-line message of the following form will be printed: H5Eprint1() is a convenience function for H5Ewalk1() with a function that prints error messages. Users are encouraged to write their own more specific error handlers.
 
@@ -3794,11 +3802,19 @@ An error stack retains details of failed operations. An event set collects async
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`H5Eprint1`](../../docs/core_catalog/bindings/document.lm2#L53621):**
+
+  ```lm2
+  document\hdf5\hdf5\H5Eprint1(input_stream)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [H5Edeprec.c:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Edeprec.c#L267) · [H5Epublic.h:884](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L884)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_85542c68bf735099).
 
-- [`document\hdf5\H5Eprint2`](../../docs/core_catalog/bindings/document.lm2#L45541)
+- [`document\hdf5\H5Eprint2`](../../docs/core_catalog/bindings/document.lm2#L45545)
 
   -------------------------------------------------------------------------- H5Eprint2() prints the error stack specified by `err_stack` on the specified stream, `stream.` Even if the error stack is empty, a one-line message of the following form will be printed:
 
@@ -3816,11 +3832,19 @@ An error stack retains details of failed operations. An event set collects async
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`H5Eprint2`](../../docs/core_catalog/bindings/document.lm2#L45545):**
+
+  ```lm2
+  document\hdf5\hdf5\H5Eprint2(input_err_stack input_stream)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [H5E.c:652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5E.c#L652) · [H5Epublic.h:496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L496)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_991c456400fb431b).
 
-- [`document\hdf5\H5Epush1`](../../docs/core_catalog/bindings/document.lm2#L50228)
+- [`document\hdf5\H5Epush1`](../../docs/core_catalog/bindings/document.lm2#L50232)
 
   -------------------------------------------------------------------------- H5Epush1() pushes a new error record onto the error stack for the current thread.\n The error has major and minor numbers `maj_num` and `min_num`, the function `func` where the error was detected, the name of the file `file` where the error was detected, the line `line` within that file, and an error description string `str.`\n The function name, filename, and error description strings must be statically allocated.
 
@@ -3830,10 +3854,10 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Epush1`](../../docs/core_catalog/bindings/document.lm2#L50232):**
 
   ```lm2
-  document\hdf5\hdf5\H5Epush1(file := input_file; func := input_func; line := input_line; maj := input_maj; min := input_min; str := input_str)
+  document\hdf5\hdf5\H5Epush1(input_file input_func input_line input_maj input_min input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3848,13 +3872,13 @@ An error stack retains details of failed operations. An event set collects async
 
   **Result:** \herr_t
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `H5Epush2`:** variadic arguments require a finite typed specialization
 
   Source: [H5Epublic.h:442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L442) · [H5Epublic.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L475)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3b513c4d16c9b10b).
 
-- [`document\hdf5\H5Eregister_class`](../../docs/core_catalog/bindings/document.lm2#L38092)
+- [`document\hdf5\H5Eregister_class`](../../docs/core_catalog/bindings/document.lm2#L38096)
 
   -------------------------------------------------------------------------- H5Eregister_class() registers a client library or application program to the HDF5 error API so that the client library or application program can report errors together with the HDF5 library. It receives an identifier for this error class for further error operations. The library name and version number will be printed out in the error message as a preamble.
 
@@ -3865,10 +3889,10 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Eregister_class`](../../docs/core_catalog/bindings/document.lm2#L38096):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eregister_class(cls_name := input_cls_name; lib_name := input_lib_name; version := input_version)
+  document\hdf5\hdf5\H5Eregister_class(input_cls_name input_lib_name input_version)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3877,7 +3901,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_2d892d0f2800e2a4).
 
-- [`document\hdf5\H5Eresume_stack`](../../docs/core_catalog/bindings/document.lm2#L37658)
+- [`document\hdf5\H5Eresume_stack`](../../docs/core_catalog/bindings/document.lm2#L37662)
 
   ------------------------------------------------------------------------- Function: H5Eresume_stack
 
@@ -3885,10 +3909,10 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Eresume_stack`](../../docs/core_catalog/bindings/document.lm2#L37662):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eresume_stack(stack_id := input_stack_id)
+  document\hdf5\hdf5\H5Eresume_stack(input_stack_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3897,7 +3921,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3718dc40a2b422e5).
 
-- [`document\hdf5\H5Eset_auto1`](../../docs/core_catalog/bindings/document.lm2#L38320)
+- [`document\hdf5\H5Eset_auto1`](../../docs/core_catalog/bindings/document.lm2#L38324)
 
   -------------------------------------------------------------------------- H5Eset_auto1() turns on or off automatic printing of errors. When turned on (non-null `func` pointer), any API function which returns an error indication will first call `func`, passing it \p client_data as an argument.
 
@@ -3907,10 +3931,10 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Eset_auto1`](../../docs/core_catalog/bindings/document.lm2#L38324):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eset_auto1(func := input_func; client_data := input_client_data)
+  document\hdf5\hdf5\H5Eset_auto1(input_func input_client_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3919,7 +3943,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9c59fd5e807ff63b).
 
-- [`document\hdf5\H5Eset_auto2`](../../docs/core_catalog/bindings/document.lm2#L38722)
+- [`document\hdf5\H5Eset_auto2`](../../docs/core_catalog/bindings/document.lm2#L38726)
 
   -------------------------------------------------------------------------- H5Eset_auto2() turns on or off automatic printing of errors for the error stack specified with `estack_id.` An `estack_id` value of #H5E_DEFAULT indicates the current stack.
 
@@ -3929,10 +3953,10 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Eset_auto2`](../../docs/core_catalog/bindings/document.lm2#L38726):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eset_auto2(estack_id := input_estack_id; func := input_func; client_data := input_client_data)
+  document\hdf5\hdf5\H5Eset_auto2(input_estack_id input_func input_client_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3941,7 +3965,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_7b2c31d298062100).
 
-- [`document\hdf5\H5Eset_current_stack`](../../docs/core_catalog/bindings/document.lm2#L36632)
+- [`document\hdf5\H5Eset_current_stack`](../../docs/core_catalog/bindings/document.lm2#L36636)
 
   ------------------------------------------------------------------------- Function: H5Eset_current_stack
 
@@ -3949,10 +3973,10 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Eset_current_stack`](../../docs/core_catalog/bindings/document.lm2#L36636):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eset_current_stack(err_stack_id := input_err_stack_id)
+  document\hdf5\hdf5\H5Eset_current_stack(input_err_stack_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3961,7 +3985,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_bc9dfb6ff6024d5d).
 
-- [`document\hdf5\H5Eunregister_class`](../../docs/core_catalog/bindings/document.lm2#L36398)
+- [`document\hdf5\H5Eunregister_class`](../../docs/core_catalog/bindings/document.lm2#L36402)
 
   -------------------------------------------------------------------------- H5Eunregister_class() removes the error class specified by \p class_id. All the major and minor errors in this class will also be closed.
 
@@ -3971,10 +3995,10 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Eunregister_class`](../../docs/core_catalog/bindings/document.lm2#L36402):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eunregister_class(class_id := input_class_id)
+  document\hdf5\hdf5\H5Eunregister_class(input_class_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3983,7 +4007,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_105033282fde96ed).
 
-- [`document\hdf5\H5Ewalk1`](../../docs/core_catalog/bindings/document.lm2#L38338)
+- [`document\hdf5\H5Ewalk1`](../../docs/core_catalog/bindings/document.lm2#L38342)
 
   -------------------------------------------------------------------------- H5Ewalk1() walks the error stack for the current thread and calls the function specified in `func` for each error along the way.
 
@@ -3993,10 +4017,10 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Ewalk1`](../../docs/core_catalog/bindings/document.lm2#L38342):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ewalk1(direction := input_direction; func := input_func; client_data := input_client_data)
+  document\hdf5\hdf5\H5Ewalk1(input_direction input_func input_client_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4005,7 +4029,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_667e1287bccab41c).
 
-- [`document\hdf5\H5Ewalk2`](../../docs/core_catalog/bindings/document.lm2#L38743)
+- [`document\hdf5\H5Ewalk2`](../../docs/core_catalog/bindings/document.lm2#L38747)
 
   -------------------------------------------------------------------------- H5Ewalk2() walks the error stack specified by err_stack for the current thread and calls the function specified in `func` for each error along the way.
 
@@ -4015,10 +4039,10 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Ewalk2`](../../docs/core_catalog/bindings/document.lm2#L38747):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ewalk2(err_stack := input_err_stack; direction := input_direction; func := input_func; client_data := input_client_data)
+  document\hdf5\hdf5\H5Ewalk2(input_err_stack input_direction input_func input_client_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

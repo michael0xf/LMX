@@ -15,9 +15,9 @@ Scalar functions take numbers; sequence operations combine several values into a
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
 | Cephes | [Help](../../docs/core_catalog/bindings/base_cephes.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L22) | Elementary and special mathematical functions, including probability distributions. |
-| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L37200) | Image loading and processing, fonts, geometry and utility containers. |
+| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L37246) | Image loading and processing, fonts, geometry and utility containers. |
 | Embedded Artistry libc | [Help](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L1268) | Strings, memory and portable standard-library operations. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L35011) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L35057) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 <a id="adapter-examples"></a>
 ## Adapter examples in LMX
@@ -109,10 +109,10 @@ SqrtExampleClient:
 
 - [`math\struve`](../../docs/core_catalog/bindings/math.lm2#L233)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_struve`](../../docs/core_catalog/bindings/math.lm2#L233):**
 
   ```lm2
-  math\cephes\struve(v := input_v; x := input_x)
+  math\cephes\struve(input_v input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -131,17 +131,17 @@ Comparison establishes the order of values; classification checks properties suc
 | `x` | Number tested for finiteness, NaN or sign. In `copysign`, `x` supplies the magnitude. |
 | `y` | In `copysign`, `y` supplies the result sign. |
 
-- [`math\copysign`](../../docs/core_catalog/bindings/math.lm2#L35184)
+- [`math\copysign`](../../docs/core_catalog/bindings/math.lm2#L35230)
 
   Copy the sign of one floating-point value to another.
 
   **Result:** the floating point value with the sign of y and the magnitude of
   x.
 
-  **Call shape:**
+  **Call shape [`SDL_copysign`](../../docs/core_catalog/bindings/math.lm2#L35230):**
 
   ```lm2
-  math\sdl\copysign(x := input_x; y := input_y)
+  math\sdl\copysign(input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -150,17 +150,17 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ed9461aaa7f3b238).
 
-- [`math\copysignf`](../../docs/core_catalog/bindings/math.lm2#L35366)
+- [`math\copysignf`](../../docs/core_catalog/bindings/math.lm2#L35412)
 
   Copy the sign of one floating-point value to another.
 
   **Result:** the floating point value with the sign of y and the magnitude of
   x.
 
-  **Call shape:**
+  **Call shape [`SDL_copysignf`](../../docs/core_catalog/bindings/math.lm2#L35412):**
 
   ```lm2
-  math\sdl\copysignf(x := input_x; y := input_y)
+  math\sdl\copysignf(input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -169,16 +169,16 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1034248652ff335d).
 
-- [`math\isinf`](../../docs/core_catalog/bindings/math.lm2#L35164)
+- [`math\isinf`](../../docs/core_catalog/bindings/math.lm2#L35210)
 
   Return whether the value is infinity.
 
   **Result:** non-zero if the value is infinity, 0 otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_isinf`](../../docs/core_catalog/bindings/math.lm2#L35210):**
 
   ```lm2
-  math\sdl\isinf(x := input_x)
+  math\sdl\isinf(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -187,16 +187,16 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_afb5d42bf1013bce).
 
-- [`math\isinff`](../../docs/core_catalog/bindings/math.lm2#L35346)
+- [`math\isinff`](../../docs/core_catalog/bindings/math.lm2#L35392)
 
   Return whether the value is infinity.
 
   **Result:** non-zero if the value is infinity, 0 otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_isinff`](../../docs/core_catalog/bindings/math.lm2#L35392):**
 
   ```lm2
-  math\sdl\isinff(x := input_x)
+  math\sdl\isinff(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -205,16 +205,16 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ac31f8a0580bfdb9).
 
-- [`math\isnan`](../../docs/core_catalog/bindings/math.lm2#L35171)
+- [`math\isnan`](../../docs/core_catalog/bindings/math.lm2#L35217)
 
   Return whether the value is NaN.
 
   **Result:** non-zero if the value is NaN, 0 otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_isnan`](../../docs/core_catalog/bindings/math.lm2#L35217):**
 
   ```lm2
-  math\sdl\isnan(x := input_x)
+  math\sdl\isnan(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -223,16 +223,16 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_44585ec9065a82ba).
 
-- [`math\isnanf`](../../docs/core_catalog/bindings/math.lm2#L35353)
+- [`math\isnanf`](../../docs/core_catalog/bindings/math.lm2#L35399)
 
   Return whether the value is NaN.
 
   **Result:** non-zero if the value is NaN, 0 otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_isnanf`](../../docs/core_catalog/bindings/math.lm2#L35399):**
 
   ```lm2
-  math\sdl\isnanf(x := input_x)
+  math\sdl\isnanf(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -243,10 +243,10 @@ Comparison establishes the order of values; classification checks properties suc
 
 - [`math\isfinite`](../../docs/core_catalog/bindings/math.lm2#L487)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_isfinite`](../../docs/core_catalog/bindings/math.lm2#L487):**
 
   ```lm2
-  math\cephes\isfinite(x := input_x)
+  math\cephes\isfinite(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -257,10 +257,10 @@ Comparison establishes the order of values; classification checks properties suc
 
 - [`math\cephes\isnan`](../../docs/core_catalog/bindings/math.lm2#L492)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_isnan`](../../docs/core_catalog/bindings/math.lm2#L492):**
 
   ```lm2
-  math\cephes\isnan(x := input_x)
+  math\cephes\isnan(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -271,10 +271,10 @@ Comparison establishes the order of values; classification checks properties suc
 
 - [`math\signbit`](../../docs/core_catalog/bindings/math.lm2#L497)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_signbit`](../../docs/core_catalog/bindings/math.lm2#L497):**
 
   ```lm2
-  math\cephes\signbit(x := input_x)
+  math\cephes\signbit(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -293,16 +293,16 @@ Comparison establishes the order of values; classification checks properties suc
 | `a`, `b` | Integer dividend `a` and divisor `b`; `div` forms return quotient and remainder. |
 | `aa`, `bb`, `xx`, `yy0` | `aa` and `bb` are positive beta-distribution parameters; `xx` is the [0, 1] evaluation point for `incbet`, and `yy0` the [0, 1] probability for inverse `incbi`. |
 
-- [`math\abs`](../../docs/core_catalog/bindings/math.lm2#L35408)
+- [`math\abs`](../../docs/core_catalog/bindings/math.lm2#L35454)
 
   Compute the absolute value of `x`.
 
   **Result:** the absolute value of x.
 
-  **Call shape:**
+  **Call shape [`SDL_abs`](../../docs/core_catalog/bindings/math.lm2#L35454):**
 
   ```lm2
-  math\sdl\abs(x := input_x)
+  math\sdl\abs(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -311,16 +311,16 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5fb4d4a0b7cbe300).
 
-- [`math\fabs`](../../docs/core_catalog/bindings/math.lm2#L35086)
+- [`math\fabs`](../../docs/core_catalog/bindings/math.lm2#L35132)
 
   Compute the absolute value of `x`
 
   **Result:** the absolute value of `x`.
 
-  **Call shape:**
+  **Call shape [`SDL_fabs`](../../docs/core_catalog/bindings/math.lm2#L35132):**
 
   ```lm2
-  math\sdl\fabs(x := input_x)
+  math\sdl\fabs(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -329,16 +329,16 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e6199f465e4bc162).
 
-- [`math\fabsf`](../../docs/core_catalog/bindings/math.lm2#L35268)
+- [`math\fabsf`](../../docs/core_catalog/bindings/math.lm2#L35314)
 
   Compute the absolute value of `x`
 
   **Result:** the absolute value of `x`.
 
-  **Call shape:**
+  **Call shape [`SDL_fabsf`](../../docs/core_catalog/bindings/math.lm2#L35314):**
 
   ```lm2
-  math\sdl\fabsf(x := input_x)
+  math\sdl\fabsf(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -347,16 +347,16 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_db8f72160ab1d118).
 
-- [`math\fmod`](../../docs/core_catalog/bindings/math.lm2#L35192)
+- [`math\fmod`](../../docs/core_catalog/bindings/math.lm2#L35238)
 
   Return the floating-point remainder of `x / y`
 
   **Result:** the remainder of `x / y`.
 
-  **Call shape:**
+  **Call shape [`SDL_fmod`](../../docs/core_catalog/bindings/math.lm2#L35238):**
 
   ```lm2
-  math\sdl\fmod(x := input_x; y := input_y)
+  math\sdl\fmod(input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -365,16 +365,16 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_611bc1b2246ea11b).
 
-- [`math\fmodf`](../../docs/core_catalog/bindings/math.lm2#L35374)
+- [`math\fmodf`](../../docs/core_catalog/bindings/math.lm2#L35420)
 
   Return the floating-point remainder of `x / y`
 
   **Result:** the remainder of `x / y`.
 
-  **Call shape:**
+  **Call shape [`SDL_fmodf`](../../docs/core_catalog/bindings/math.lm2#L35420):**
 
   ```lm2
-  math\sdl\fmodf(x := input_x; y := input_y)
+  math\sdl\fmodf(input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -383,16 +383,16 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_967f83e3c689939f).
 
-- [`math\modf`](../../docs/core_catalog/bindings/math.lm2#L35436)
+- [`math\modf`](../../docs/core_catalog/bindings/math.lm2#L35482)
 
   Split `x` into integer and fractional parts
 
   **Result:** the fractional part of `x`.
 
-  **Call shape:**
+  **Call shape [`SDL_modf`](../../docs/core_catalog/bindings/math.lm2#L35482):**
 
   ```lm2
-  math\sdl\modf(x := input_x; y := input_y)
+  math\sdl\modf(input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -401,16 +401,16 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8e8bcaf8eb46d4bb).
 
-- [`math\modff`](../../docs/core_catalog/bindings/math.lm2#L35464)
+- [`math\modff`](../../docs/core_catalog/bindings/math.lm2#L35510)
 
   Split `x` into integer and fractional parts
 
   **Result:** the fractional part of `x`.
 
-  **Call shape:**
+  **Call shape [`SDL_modff`](../../docs/core_catalog/bindings/math.lm2#L35510):**
 
   ```lm2
-  math\sdl\modff(x := input_x; y := input_y)
+  math\sdl\modff(input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -421,10 +421,10 @@ Comparison establishes the order of values; classification checks properties suc
 
 - [`math\cephes\fabs`](../../docs/core_catalog/bindings/math.lm2#L338)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_fabs`](../../docs/core_catalog/bindings/math.lm2#L338):**
 
   ```lm2
-  math\cephes\fabs(x := input_x)
+  math\cephes\fabs(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -435,10 +435,10 @@ Comparison establishes the order of values; classification checks properties suc
 
 - [`math\incbet`](../../docs/core_catalog/bindings/math.lm2#L59)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_incbet`](../../docs/core_catalog/bindings/math.lm2#L59):**
 
   ```lm2
-  math\cephes\incbet(aa := input_aa; bb := input_bb; xx := input_xx)
+  math\cephes\incbet(input_aa input_bb input_xx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -449,10 +449,10 @@ Comparison establishes the order of values; classification checks properties suc
 
 - [`math\incbi`](../../docs/core_catalog/bindings/math.lm2#L72)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_incbi`](../../docs/core_catalog/bindings/math.lm2#L72):**
 
   ```lm2
-  math\cephes\incbi(aa := input_aa; bb := input_bb; yy0 := input_yy0)
+  math\cephes\incbi(input_aa input_bb input_yy0)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -471,16 +471,24 @@ Comparison establishes the order of values; classification checks properties suc
 
   Source-grounded example from the component help. Expected result: 17. Execution: NOT_RUN.
 
+  **Call shape [`lmx_ea_abs`](../../docs/core_catalog/bindings/math.lm2#L1388):**
+
+  ```lm2
+  math\ea_libc\lmx_ea_abs(input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [lmx_ea_libc.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L64)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_611d815c6d5a9e84).
 
 - [`math\lmx_ea_div`](../../docs/core_catalog/bindings/math.lm2#L1379)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_div`](../../docs/core_catalog/bindings/math.lm2#L1379):**
 
   ```lm2
-  math\ea_libc\lmx_ea_div(a := input_a; b := input_b)
+  math\ea_libc\lmx_ea_div(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -491,10 +499,10 @@ Comparison establishes the order of values; classification checks properties suc
 
 - [`math\lmx_ea_fabs`](../../docs/core_catalog/bindings/math.lm2#L1357)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_fabs`](../../docs/core_catalog/bindings/math.lm2#L1357):**
 
   ```lm2
-  math\ea_libc\lmx_ea_fabs(value := input_value)
+  math\ea_libc\lmx_ea_fabs(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -505,10 +513,10 @@ Comparison establishes the order of values; classification checks properties suc
 
 - [`math\lmx_ea_fabsf`](../../docs/core_catalog/bindings/math.lm2#L1367)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_fabsf`](../../docs/core_catalog/bindings/math.lm2#L1367):**
 
   ```lm2
-  math\ea_libc\lmx_ea_fabsf(value := input_value)
+  math\ea_libc\lmx_ea_fabsf(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -519,10 +527,10 @@ Comparison establishes the order of values; classification checks properties suc
 
 - [`math\lmx_ea_imaxabs`](../../docs/core_catalog/bindings/math.lm2#L1287)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_imaxabs`](../../docs/core_catalog/bindings/math.lm2#L1287):**
 
   ```lm2
-  math\ea_libc\lmx_ea_imaxabs(value := input_value)
+  math\ea_libc\lmx_ea_imaxabs(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -533,10 +541,10 @@ Comparison establishes the order of values; classification checks properties suc
 
 - [`math\lmx_ea_imaxdiv`](../../docs/core_catalog/bindings/math.lm2#L1278)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_imaxdiv`](../../docs/core_catalog/bindings/math.lm2#L1278):**
 
   ```lm2
-  math\ea_libc\lmx_ea_imaxdiv(a := input_a; b := input_b)
+  math\ea_libc\lmx_ea_imaxdiv(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -547,10 +555,10 @@ Comparison establishes the order of values; classification checks properties suc
 
 - [`math\lmx_ea_labs`](../../docs/core_catalog/bindings/math.lm2#L1338)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_labs`](../../docs/core_catalog/bindings/math.lm2#L1338):**
 
   ```lm2
-  math\ea_libc\lmx_ea_labs(value := input_value)
+  math\ea_libc\lmx_ea_labs(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -561,10 +569,10 @@ Comparison establishes the order of values; classification checks properties suc
 
 - [`math\lmx_ea_ldiv`](../../docs/core_catalog/bindings/math.lm2#L1329)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_ldiv`](../../docs/core_catalog/bindings/math.lm2#L1329):**
 
   ```lm2
-  math\ea_libc\lmx_ea_ldiv(a := input_a; b := input_b)
+  math\ea_libc\lmx_ea_ldiv(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -575,10 +583,10 @@ Comparison establishes the order of values; classification checks properties suc
 
 - [`math\lmx_ea_llabs`](../../docs/core_catalog/bindings/math.lm2#L1308)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_llabs`](../../docs/core_catalog/bindings/math.lm2#L1308):**
 
   ```lm2
-  math\ea_libc\lmx_ea_llabs(value := input_value)
+  math\ea_libc\lmx_ea_llabs(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -589,10 +597,10 @@ Comparison establishes the order of values; classification checks properties suc
 
 - [`math\lmx_ea_lldiv`](../../docs/core_catalog/bindings/math.lm2#L1299)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_lldiv`](../../docs/core_catalog/bindings/math.lm2#L1299):**
 
   ```lm2
-  math\ea_libc\lmx_ea_lldiv(a := input_a; b := input_b)
+  math\ea_libc\lmx_ea_lldiv(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -612,7 +620,7 @@ Examples:
         int: value -17
         return: int
         run:
-            return: math\lmx_ea_abs(value := value)
+            return: math\lmx_ea_abs(value)
 ```
 
 With these initialized values, the call in CODE is:
@@ -632,16 +640,16 @@ Test execution status: `NOT_RUN`.
 
 **Arguments:** `value`, `x` — Integer word whose bits are counted or whose neighboring power of two is found.
 
-- [`math\HasExactlyOneBitSet32`](../../docs/core_catalog/bindings/math.lm2#L35021)
+- [`math\HasExactlyOneBitSet32`](../../docs/core_catalog/bindings/math.lm2#L35067)
 
   Determine if a unsigned 32-bit value has exactly one bit set.
 
   **Result:** true if exactly one bit is set in `x`, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_HasExactlyOneBitSet32`](../../docs/core_catalog/bindings/math.lm2#L35067):**
 
   ```lm2
-  math\sdl\HasExactlyOneBitSet32(x := input_x)
+  math\sdl\HasExactlyOneBitSet32(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -650,16 +658,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_26e10e247ede6e87).
 
-- [`math\MostSignificantBitIndex32`](../../docs/core_catalog/bindings/math.lm2#L35032)
+- [`math\MostSignificantBitIndex32`](../../docs/core_catalog/bindings/math.lm2#L35078)
 
   Get the index of the most significant (set) bit in a 32-bit number.
 
   **Result:** the index of the most significant bit, or -1 if the value is 0.
 
-  **Call shape:**
+  **Call shape [`SDL_MostSignificantBitIndex32`](../../docs/core_catalog/bindings/math.lm2#L35078):**
 
   ```lm2
-  math\sdl\MostSignificantBitIndex32(x := input_x)
+  math\sdl\MostSignificantBitIndex32(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -670,10 +678,10 @@ Test execution status: `NOT_RUN`.
 
 - [`math\lmx_ea_fls`](../../docs/core_catalog/bindings/math.lm2#L1393)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_fls`](../../docs/core_catalog/bindings/math.lm2#L1393):**
 
   ```lm2
-  math\ea_libc\lmx_ea_fls(value := input_value)
+  math\ea_libc\lmx_ea_fls(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -684,10 +692,10 @@ Test execution status: `NOT_RUN`.
 
 - [`math\lmx_ea_flsl`](../../docs/core_catalog/bindings/math.lm2#L1347)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_flsl`](../../docs/core_catalog/bindings/math.lm2#L1347):**
 
   ```lm2
-  math\ea_libc\lmx_ea_flsl(value := input_value)
+  math\ea_libc\lmx_ea_flsl(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -698,10 +706,10 @@ Test execution status: `NOT_RUN`.
 
 - [`math\lmx_ea_flsll`](../../docs/core_catalog/bindings/math.lm2#L1317)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_flsll`](../../docs/core_catalog/bindings/math.lm2#L1317):**
 
   ```lm2
-  math\ea_libc\lmx_ea_flsll(value := input_value)
+  math\ea_libc\lmx_ea_flsll(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -720,16 +728,16 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 | `x` | Number to round. |
 | `n`, `pw2` | Integer power-of-two exponent in `ldexp`: result is `x × 2^n`. |
 
-- [`math\ceil`](../../docs/core_catalog/bindings/math.lm2#L35065)
+- [`math\ceil`](../../docs/core_catalog/bindings/math.lm2#L35111)
 
   Compute the ceiling of `x`.
 
   **Result:** the ceiling of `x`.
 
-  **Call shape:**
+  **Call shape [`SDL_ceil`](../../docs/core_catalog/bindings/math.lm2#L35111):**
 
   ```lm2
-  math\sdl\ceil(x := input_x)
+  math\sdl\ceil(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -738,16 +746,16 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_917272fa6c63ad0c).
 
-- [`math\ceilf`](../../docs/core_catalog/bindings/math.lm2#L35247)
+- [`math\ceilf`](../../docs/core_catalog/bindings/math.lm2#L35293)
 
   Compute the ceiling of `x`.
 
   **Result:** the ceiling of `x`.
 
-  **Call shape:**
+  **Call shape [`SDL_ceilf`](../../docs/core_catalog/bindings/math.lm2#L35293):**
 
   ```lm2
-  math\sdl\ceilf(x := input_x)
+  math\sdl\ceilf(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -756,16 +764,16 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_faf8650655693c2e).
 
-- [`math\floor`](../../docs/core_catalog/bindings/math.lm2#L35093)
+- [`math\floor`](../../docs/core_catalog/bindings/math.lm2#L35139)
 
   Compute the floor of `x`.
 
   **Result:** the floor of `x`.
 
-  **Call shape:**
+  **Call shape [`SDL_floor`](../../docs/core_catalog/bindings/math.lm2#L35139):**
 
   ```lm2
-  math\sdl\floor(x := input_x)
+  math\sdl\floor(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -774,16 +782,16 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b9f89a07fda81d6d).
 
-- [`math\floorf`](../../docs/core_catalog/bindings/math.lm2#L35275)
+- [`math\floorf`](../../docs/core_catalog/bindings/math.lm2#L35321)
 
   Compute the floor of `x`.
 
   **Result:** the floor of `x`.
 
-  **Call shape:**
+  **Call shape [`SDL_floorf`](../../docs/core_catalog/bindings/math.lm2#L35321):**
 
   ```lm2
-  math\sdl\floorf(x := input_x)
+  math\sdl\floorf(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -792,16 +800,16 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5b112b4894c72a85).
 
-- [`math\lround`](../../docs/core_catalog/bindings/math.lm2#L35153)
+- [`math\lround`](../../docs/core_catalog/bindings/math.lm2#L35199)
 
   Round `x` to the nearest integer representable as a long
 
   **Result:** the nearest integer to `x`.
 
-  **Call shape:**
+  **Call shape [`SDL_lround`](../../docs/core_catalog/bindings/math.lm2#L35199):**
 
   ```lm2
-  math\sdl\lround(x := input_x)
+  math\sdl\lround(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -810,16 +818,16 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_29c63771af579090).
 
-- [`math\lroundf`](../../docs/core_catalog/bindings/math.lm2#L35335)
+- [`math\lroundf`](../../docs/core_catalog/bindings/math.lm2#L35381)
 
   Round `x` to the nearest integer representable as a long
 
   **Result:** the nearest integer to `x`.
 
-  **Call shape:**
+  **Call shape [`SDL_lroundf`](../../docs/core_catalog/bindings/math.lm2#L35381):**
 
   ```lm2
-  math\sdl\lroundf(x := input_x)
+  math\sdl\lroundf(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -828,16 +836,16 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6dbbb5349e84ecf1).
 
-- [`math\round`](../../docs/core_catalog/bindings/math.lm2#L35114)
+- [`math\round`](../../docs/core_catalog/bindings/math.lm2#L35160)
 
   Round `x` to the nearest integer.
 
   **Result:** the nearest integer to `x`.
 
-  **Call shape:**
+  **Call shape [`SDL_round`](../../docs/core_catalog/bindings/math.lm2#L35160):**
 
   ```lm2
-  math\sdl\round(x := input_x)
+  math\sdl\round(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -846,16 +854,16 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b0647afa0df71da8).
 
-- [`math\roundf`](../../docs/core_catalog/bindings/math.lm2#L35296)
+- [`math\roundf`](../../docs/core_catalog/bindings/math.lm2#L35342)
 
   Round `x` to the nearest integer.
 
   **Result:** the nearest integer to `x`.
 
-  **Call shape:**
+  **Call shape [`SDL_roundf`](../../docs/core_catalog/bindings/math.lm2#L35342):**
 
   ```lm2
-  math\sdl\roundf(x := input_x)
+  math\sdl\roundf(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -864,16 +872,16 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d8fcd70bc14a5757).
 
-- [`math\scalbn`](../../docs/core_catalog/bindings/math.lm2#L35422)
+- [`math\scalbn`](../../docs/core_catalog/bindings/math.lm2#L35468)
 
   Scale `x` by an integer power of two.
 
   **Result:** `x * 2^n`.
 
-  **Call shape:**
+  **Call shape [`SDL_scalbn`](../../docs/core_catalog/bindings/math.lm2#L35468):**
 
   ```lm2
-  math\sdl\scalbn(x := input_x; n := input_n)
+  math\sdl\scalbn(input_x input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -882,16 +890,16 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_93f288959ec9b25e).
 
-- [`math\scalbnf`](../../docs/core_catalog/bindings/math.lm2#L35450)
+- [`math\scalbnf`](../../docs/core_catalog/bindings/math.lm2#L35496)
 
   Scale `x` by an integer power of two.
 
   **Result:** `x * 2^n`.
 
-  **Call shape:**
+  **Call shape [`SDL_scalbnf`](../../docs/core_catalog/bindings/math.lm2#L35496):**
 
   ```lm2
-  math\sdl\scalbnf(x := input_x; n := input_n)
+  math\sdl\scalbnf(input_x input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -900,16 +908,16 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2d49cf4bb74b9998).
 
-- [`math\trunc`](../../docs/core_catalog/bindings/math.lm2#L35142)
+- [`math\trunc`](../../docs/core_catalog/bindings/math.lm2#L35188)
 
   Truncate `x` to an integer.
 
   **Result:** `x` truncated to an integer.
 
-  **Call shape:**
+  **Call shape [`SDL_trunc`](../../docs/core_catalog/bindings/math.lm2#L35188):**
 
   ```lm2
-  math\sdl\trunc(x := input_x)
+  math\sdl\trunc(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -918,16 +926,16 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_eddaa15f2df2010e).
 
-- [`math\truncf`](../../docs/core_catalog/bindings/math.lm2#L35324)
+- [`math\truncf`](../../docs/core_catalog/bindings/math.lm2#L35370)
 
   Truncate `x` to an integer.
 
   **Result:** `x` truncated to an integer.
 
-  **Call shape:**
+  **Call shape [`SDL_truncf`](../../docs/core_catalog/bindings/math.lm2#L35370):**
 
   ```lm2
-  math\sdl\truncf(x := input_x)
+  math\sdl\truncf(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -938,10 +946,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\cephes\ceil`](../../docs/core_catalog/bindings/math.lm2#L278)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_ceil`](../../docs/core_catalog/bindings/math.lm2#L278):**
 
   ```lm2
-  math\cephes\ceil(x := input_x)
+  math\cephes\ceil(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -952,10 +960,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\cephes\floor`](../../docs/core_catalog/bindings/math.lm2#L343)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_floor`](../../docs/core_catalog/bindings/math.lm2#L343):**
 
   ```lm2
-  math\cephes\floor(x := input_x)
+  math\cephes\floor(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -966,10 +974,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\frexp`](../../docs/core_catalog/bindings/math.lm2#L695)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_frexp`](../../docs/core_catalog/bindings/math.lm2#L695):**
 
   ```lm2
-  math\cephes\frexp(x := input_x; pw2 := input_pw2)
+  math\cephes\frexp(input_x input_pw2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -980,10 +988,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\ldexp`](../../docs/core_catalog/bindings/math.lm2#L620)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_ldexp`](../../docs/core_catalog/bindings/math.lm2#L620):**
 
   ```lm2
-  math\cephes\ldexp(x := input_x; pw2 := input_pw2)
+  math\cephes\ldexp(input_x input_pw2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -994,10 +1002,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\cephes\round`](../../docs/core_catalog/bindings/math.lm2#L433)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_round`](../../docs/core_catalog/bindings/math.lm2#L433):**
 
   ```lm2
-  math\cephes\round(x := input_x)
+  math\cephes\round(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1015,16 +1023,16 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 | `y` | The y coordinate in `atan2(y, x)`, or the second leg length in `hypot(x, y)`. |
 | `d`, `m`, `s` | Degrees, arcminutes and arcseconds converted to radians by `radian`. |
 
-- [`math\acos`](../../docs/core_catalog/bindings/math.lm2#L35044)
+- [`math\acos`](../../docs/core_catalog/bindings/math.lm2#L35090)
 
   Compute the arc cosine of `x`.
 
   **Result:** arc cosine of `x`, in radians.
 
-  **Call shape:**
+  **Call shape [`SDL_acos`](../../docs/core_catalog/bindings/math.lm2#L35090):**
 
   ```lm2
-  math\sdl\acos(x := input_x)
+  math\sdl\acos(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1033,16 +1041,16 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ee6b6391b1d342b7).
 
-- [`math\acosf`](../../docs/core_catalog/bindings/math.lm2#L35226)
+- [`math\acosf`](../../docs/core_catalog/bindings/math.lm2#L35272)
 
   Compute the arc cosine of `x`.
 
   **Result:** arc cosine of `x`, in radians.
 
-  **Call shape:**
+  **Call shape [`SDL_acosf`](../../docs/core_catalog/bindings/math.lm2#L35272):**
 
   ```lm2
-  math\sdl\acosf(x := input_x)
+  math\sdl\acosf(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1051,16 +1059,16 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_17363e900b48ad1f).
 
-- [`math\asin`](../../docs/core_catalog/bindings/math.lm2#L35051)
+- [`math\asin`](../../docs/core_catalog/bindings/math.lm2#L35097)
 
   Compute the arc sine of `x`.
 
   **Result:** arc sine of `x`, in radians.
 
-  **Call shape:**
+  **Call shape [`SDL_asin`](../../docs/core_catalog/bindings/math.lm2#L35097):**
 
   ```lm2
-  math\sdl\asin(x := input_x)
+  math\sdl\asin(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1069,16 +1077,16 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ff02207003697789).
 
-- [`math\asinf`](../../docs/core_catalog/bindings/math.lm2#L35233)
+- [`math\asinf`](../../docs/core_catalog/bindings/math.lm2#L35279)
 
   Compute the arc sine of `x`.
 
   **Result:** arc sine of `x`, in radians.
 
-  **Call shape:**
+  **Call shape [`SDL_asinf`](../../docs/core_catalog/bindings/math.lm2#L35279):**
 
   ```lm2
-  math\sdl\asinf(x := input_x)
+  math\sdl\asinf(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1087,16 +1095,16 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e628fb9435d7ed95).
 
-- [`math\atan`](../../docs/core_catalog/bindings/math.lm2#L35058)
+- [`math\atan`](../../docs/core_catalog/bindings/math.lm2#L35104)
 
   Compute the arc tangent of `x`.
 
   **Result:** arc tangent of of `x` in radians, or 0 if `x = 0`.
 
-  **Call shape:**
+  **Call shape [`SDL_atan`](../../docs/core_catalog/bindings/math.lm2#L35104):**
 
   ```lm2
-  math\sdl\atan(x := input_x)
+  math\sdl\atan(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1105,17 +1113,17 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8373998da5266bba).
 
-- [`math\atan2`](../../docs/core_catalog/bindings/math.lm2#L35214)
+- [`math\atan2`](../../docs/core_catalog/bindings/math.lm2#L35260)
 
   Compute the arc tangent of `y / x`, using the signs of x and y to adjust the result's quadrant.
 
   **Result:** arc tangent of of `y / x` in radians, or, if `x = 0`, either
   `-Pi/2`, `0`, or `Pi/2`, depending on the value of `y`.
 
-  **Call shape:**
+  **Call shape [`SDL_atan2`](../../docs/core_catalog/bindings/math.lm2#L35260):**
 
   ```lm2
-  math\sdl\atan2(y := input_y; x := input_x)
+  math\sdl\atan2(input_y input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1124,17 +1132,17 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7c1b6e066586510d).
 
-- [`math\atan2f`](../../docs/core_catalog/bindings/math.lm2#L35396)
+- [`math\atan2f`](../../docs/core_catalog/bindings/math.lm2#L35442)
 
   Compute the arc tangent of `y / x`, using the signs of x and y to adjust the result's quadrant.
 
   **Result:** arc tangent of of `y / x` in radians, or, if `x = 0`, either
   `-Pi/2`, `0`, or `Pi/2`, depending on the value of `y`.
 
-  **Call shape:**
+  **Call shape [`SDL_atan2f`](../../docs/core_catalog/bindings/math.lm2#L35442):**
 
   ```lm2
-  math\sdl\atan2f(y := input_y; x := input_x)
+  math\sdl\atan2f(input_y input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1143,16 +1151,16 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9df00d4294977000).
 
-- [`math\atanf`](../../docs/core_catalog/bindings/math.lm2#L35240)
+- [`math\atanf`](../../docs/core_catalog/bindings/math.lm2#L35286)
 
   Compute the arc tangent of `x`.
 
   **Result:** arc tangent of of `x` in radians, or 0 if `x = 0`.
 
-  **Call shape:**
+  **Call shape [`SDL_atanf`](../../docs/core_catalog/bindings/math.lm2#L35286):**
 
   ```lm2
-  math\sdl\atanf(x := input_x)
+  math\sdl\atanf(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1161,16 +1169,16 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0d7cca72ee289d82).
 
-- [`math\cos`](../../docs/core_catalog/bindings/math.lm2#L35072)
+- [`math\cos`](../../docs/core_catalog/bindings/math.lm2#L35118)
 
   Compute the cosine of `x`.
 
   **Result:** cosine of `x`.
 
-  **Call shape:**
+  **Call shape [`SDL_cos`](../../docs/core_catalog/bindings/math.lm2#L35118):**
 
   ```lm2
-  math\sdl\cos(x := input_x)
+  math\sdl\cos(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1179,16 +1187,16 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_05ceb9666eb3abe4).
 
-- [`math\cosf`](../../docs/core_catalog/bindings/math.lm2#L35254)
+- [`math\cosf`](../../docs/core_catalog/bindings/math.lm2#L35300)
 
   Compute the cosine of `x`.
 
   **Result:** cosine of `x`.
 
-  **Call shape:**
+  **Call shape [`SDL_cosf`](../../docs/core_catalog/bindings/math.lm2#L35300):**
 
   ```lm2
-  math\sdl\cosf(x := input_x)
+  math\sdl\cosf(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1197,16 +1205,16 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8fe87ea73a1263b8).
 
-- [`math\sin`](../../docs/core_catalog/bindings/math.lm2#L35121)
+- [`math\sin`](../../docs/core_catalog/bindings/math.lm2#L35167)
 
   Compute the sine of `x`.
 
   **Result:** sine of `x`.
 
-  **Call shape:**
+  **Call shape [`SDL_sin`](../../docs/core_catalog/bindings/math.lm2#L35167):**
 
   ```lm2
-  math\sdl\sin(x := input_x)
+  math\sdl\sin(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1215,16 +1223,16 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b173df46fb211d1f).
 
-- [`math\sinf`](../../docs/core_catalog/bindings/math.lm2#L35303)
+- [`math\sinf`](../../docs/core_catalog/bindings/math.lm2#L35349)
 
   Compute the sine of `x`.
 
   **Result:** sine of `x`.
 
-  **Call shape:**
+  **Call shape [`SDL_sinf`](../../docs/core_catalog/bindings/math.lm2#L35349):**
 
   ```lm2
-  math\sdl\sinf(x := input_x)
+  math\sdl\sinf(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1233,16 +1241,16 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d7b4214873e771f1).
 
-- [`math\tan`](../../docs/core_catalog/bindings/math.lm2#L35135)
+- [`math\tan`](../../docs/core_catalog/bindings/math.lm2#L35181)
 
   Compute the tangent of `x`.
 
   **Result:** tangent of `x`.
 
-  **Call shape:**
+  **Call shape [`SDL_tan`](../../docs/core_catalog/bindings/math.lm2#L35181):**
 
   ```lm2
-  math\sdl\tan(x := input_x)
+  math\sdl\tan(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1251,16 +1259,16 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_256735740e1c4b47).
 
-- [`math\tanf`](../../docs/core_catalog/bindings/math.lm2#L35317)
+- [`math\tanf`](../../docs/core_catalog/bindings/math.lm2#L35363)
 
   Compute the tangent of `x`.
 
   **Result:** tangent of `x`.
 
-  **Call shape:**
+  **Call shape [`SDL_tanf`](../../docs/core_catalog/bindings/math.lm2#L35363):**
 
   ```lm2
-  math\sdl\tanf(x := input_x)
+  math\sdl\tanf(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1271,10 +1279,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\cephes\acos`](../../docs/core_catalog/bindings/math.lm2#L248)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_acos`](../../docs/core_catalog/bindings/math.lm2#L248):**
 
   ```lm2
-  math\cephes\acos(x := input_x)
+  math\cephes\acos(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1285,10 +1293,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\acosh`](../../docs/core_catalog/bindings/math.lm2#L253)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_acosh`](../../docs/core_catalog/bindings/math.lm2#L253):**
 
   ```lm2
-  math\cephes\acosh(x := input_x)
+  math\cephes\acosh(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1299,10 +1307,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\cephes\asin`](../../docs/core_catalog/bindings/math.lm2#L258)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_asin`](../../docs/core_catalog/bindings/math.lm2#L258):**
 
   ```lm2
-  math\cephes\asin(x := input_x)
+  math\cephes\asin(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1313,10 +1321,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\asinh`](../../docs/core_catalog/bindings/math.lm2#L506)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_asinh`](../../docs/core_catalog/bindings/math.lm2#L506):**
 
   ```lm2
-  math\cephes\asinh(xx := input_xx)
+  math\cephes\asinh(input_xx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1327,10 +1335,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\cephes\atan`](../../docs/core_catalog/bindings/math.lm2#L263)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_atan`](../../docs/core_catalog/bindings/math.lm2#L263):**
 
   ```lm2
-  math\cephes\atan(x := input_x)
+  math\cephes\atan(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1341,10 +1349,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\cephes\atan2`](../../docs/core_catalog/bindings/math.lm2#L552)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_atan2`](../../docs/core_catalog/bindings/math.lm2#L552):**
 
   ```lm2
-  math\cephes\atan2(y := input_y; x := input_x)
+  math\cephes\atan2(input_y input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1355,10 +1363,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\atanh`](../../docs/core_catalog/bindings/math.lm2#L268)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_atanh`](../../docs/core_catalog/bindings/math.lm2#L268):**
 
   ```lm2
-  math\cephes\atanh(x := input_x)
+  math\cephes\atanh(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1369,10 +1377,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\cephes\cos`](../../docs/core_catalog/bindings/math.lm2#L283)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_cos`](../../docs/core_catalog/bindings/math.lm2#L283):**
 
   ```lm2
-  math\cephes\cos(x := input_x)
+  math\cephes\cos(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1383,10 +1391,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\cosdg`](../../docs/core_catalog/bindings/math.lm2#L288)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_cosdg`](../../docs/core_catalog/bindings/math.lm2#L288):**
 
   ```lm2
-  math\cephes\cosdg(x := input_x)
+  math\cephes\cosdg(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1397,10 +1405,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\cosh`](../../docs/core_catalog/bindings/math.lm2#L293)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_cosh`](../../docs/core_catalog/bindings/math.lm2#L293):**
 
   ```lm2
-  math\cephes\cosh(x := input_x)
+  math\cephes\cosh(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1411,10 +1419,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\cosm1`](../../docs/core_catalog/bindings/math.lm2#L298)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_cosm1`](../../docs/core_catalog/bindings/math.lm2#L298):**
 
   ```lm2
-  math\cephes\cosm1(x := input_x)
+  math\cephes\cosm1(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1425,10 +1433,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\cot`](../../docs/core_catalog/bindings/math.lm2#L303)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_cot`](../../docs/core_catalog/bindings/math.lm2#L303):**
 
   ```lm2
-  math\cephes\cot(x := input_x)
+  math\cephes\cot(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1439,10 +1447,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\cotdg`](../../docs/core_catalog/bindings/math.lm2#L308)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_cotdg`](../../docs/core_catalog/bindings/math.lm2#L308):**
 
   ```lm2
-  math\cephes\cotdg(x := input_x)
+  math\cephes\cotdg(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1453,10 +1461,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\hypot`](../../docs/core_catalog/bindings/math.lm2#L517)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_hypot`](../../docs/core_catalog/bindings/math.lm2#L517):**
 
   ```lm2
-  math\cephes\hypot(x := input_x; y := input_y)
+  math\cephes\hypot(input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1467,10 +1475,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\radian`](../../docs/core_catalog/bindings/math.lm2#L196)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_radian`](../../docs/core_catalog/bindings/math.lm2#L196):**
 
   ```lm2
-  math\cephes\radian(d := input_d; m := input_m; s := input_s)
+  math\cephes\radian(input_d input_m input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1481,10 +1489,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\cephes\sin`](../../docs/core_catalog/bindings/math.lm2#L438)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_sin`](../../docs/core_catalog/bindings/math.lm2#L438):**
 
   ```lm2
-  math\cephes\sin(x := input_x)
+  math\cephes\sin(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1495,10 +1503,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\sindg`](../../docs/core_catalog/bindings/math.lm2#L443)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_sindg`](../../docs/core_catalog/bindings/math.lm2#L443):**
 
   ```lm2
-  math\cephes\sindg(x := input_x)
+  math\cephes\sindg(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1509,10 +1517,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\sinh`](../../docs/core_catalog/bindings/math.lm2#L448)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_sinh`](../../docs/core_catalog/bindings/math.lm2#L448):**
 
   ```lm2
-  math\cephes\sinh(x := input_x)
+  math\cephes\sinh(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1523,10 +1531,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\cephes\tan`](../../docs/core_catalog/bindings/math.lm2#L458)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_tan`](../../docs/core_catalog/bindings/math.lm2#L458):**
 
   ```lm2
-  math\cephes\tan(x := input_x)
+  math\cephes\tan(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1537,10 +1545,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\tandg`](../../docs/core_catalog/bindings/math.lm2#L463)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_tandg`](../../docs/core_catalog/bindings/math.lm2#L463):**
 
   ```lm2
-  math\cephes\tandg(x := input_x)
+  math\cephes\tandg(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1551,10 +1559,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\tanh`](../../docs/core_catalog/bindings/math.lm2#L468)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_tanh`](../../docs/core_catalog/bindings/math.lm2#L468):**
 
   ```lm2
-  math\cephes\tanh(x := input_x)
+  math\cephes\tanh(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1574,16 +1582,16 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 | `ret`, `err` | `ret` receives overflow-checked addition/multiplication; `err` receives a hypergeometric-function error estimate. |
 | `sign`, `type` | In `expx2`, negative `sign` selects `exp(−x²)`; otherwise the result is `exp(x²)`. `type` selects the convergence adjustment in `hyp2f0`. |
 
-- [`math\exp`](../../docs/core_catalog/bindings/math.lm2#L35079)
+- [`math\exp`](../../docs/core_catalog/bindings/math.lm2#L35125)
 
   Compute the exponential of `x`.
 
   **Result:** value of `e^x`.
 
-  **Call shape:**
+  **Call shape [`SDL_exp`](../../docs/core_catalog/bindings/math.lm2#L35125):**
 
   ```lm2
-  math\sdl\exp(x := input_x)
+  math\sdl\exp(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1592,16 +1600,16 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1a35528d0998d0fe).
 
-- [`math\expf`](../../docs/core_catalog/bindings/math.lm2#L35261)
+- [`math\expf`](../../docs/core_catalog/bindings/math.lm2#L35307)
 
   Compute the exponential of `x`.
 
   **Result:** value of `e^x`.
 
-  **Call shape:**
+  **Call shape [`SDL_expf`](../../docs/core_catalog/bindings/math.lm2#L35307):**
 
   ```lm2
-  math\sdl\expf(x := input_x)
+  math\sdl\expf(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1610,16 +1618,16 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_662b52111ee7bb69).
 
-- [`math\log`](../../docs/core_catalog/bindings/math.lm2#L35100)
+- [`math\log`](../../docs/core_catalog/bindings/math.lm2#L35146)
 
   Compute the natural logarithm of `x`.
 
   **Result:** the natural logarithm of `x`.
 
-  **Call shape:**
+  **Call shape [`SDL_log`](../../docs/core_catalog/bindings/math.lm2#L35146):**
 
   ```lm2
-  math\sdl\log(x := input_x)
+  math\sdl\log(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1628,16 +1636,16 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_825ccdf3542c4810).
 
-- [`math\log10`](../../docs/core_catalog/bindings/math.lm2#L35107)
+- [`math\log10`](../../docs/core_catalog/bindings/math.lm2#L35153)
 
   Compute the base-10 logarithm of `x`.
 
   **Result:** the logarithm of `x`.
 
-  **Call shape:**
+  **Call shape [`SDL_log10`](../../docs/core_catalog/bindings/math.lm2#L35153):**
 
   ```lm2
-  math\sdl\log10(x := input_x)
+  math\sdl\log10(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1646,16 +1654,16 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_eb6c2e16ee969c36).
 
-- [`math\log10f`](../../docs/core_catalog/bindings/math.lm2#L35282)
+- [`math\log10f`](../../docs/core_catalog/bindings/math.lm2#L35328)
 
   Compute the base-10 logarithm of `x`.
 
   **Result:** the logarithm of `x`.
 
-  **Call shape:**
+  **Call shape [`SDL_log10f`](../../docs/core_catalog/bindings/math.lm2#L35328):**
 
   ```lm2
-  math\sdl\log10f(x := input_x)
+  math\sdl\log10f(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1664,16 +1672,16 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_517d3d24100297d0).
 
-- [`math\logf`](../../docs/core_catalog/bindings/math.lm2#L35289)
+- [`math\logf`](../../docs/core_catalog/bindings/math.lm2#L35335)
 
   Compute the natural logarithm of `x`.
 
   **Result:** the natural logarithm of `x`.
 
-  **Call shape:**
+  **Call shape [`SDL_logf`](../../docs/core_catalog/bindings/math.lm2#L35335):**
 
   ```lm2
-  math\sdl\logf(x := input_x)
+  math\sdl\logf(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1682,16 +1690,16 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_80a7b2204e2fa6c8).
 
-- [`math\pow`](../../docs/core_catalog/bindings/math.lm2#L35200)
+- [`math\pow`](../../docs/core_catalog/bindings/math.lm2#L35246)
 
   Raise `x` to the power `y`
 
   **Result:** `x` raised to the power `y`.
 
-  **Call shape:**
+  **Call shape [`SDL_pow`](../../docs/core_catalog/bindings/math.lm2#L35246):**
 
   ```lm2
-  math\sdl\pow(x := input_x; y := input_y)
+  math\sdl\pow(input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1700,16 +1708,16 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5c9cb8ccd0e102ae).
 
-- [`math\powf`](../../docs/core_catalog/bindings/math.lm2#L35382)
+- [`math\powf`](../../docs/core_catalog/bindings/math.lm2#L35428)
 
   Raise `x` to the power `y`
 
   **Result:** `x` raised to the power `y`.
 
-  **Call shape:**
+  **Call shape [`SDL_powf`](../../docs/core_catalog/bindings/math.lm2#L35428):**
 
   ```lm2
-  math\sdl\powf(x := input_x; y := input_y)
+  math\sdl\powf(input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1718,16 +1726,16 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cb339d9740740de7).
 
-- [`math\size_add_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L35480)
+- [`math\size_add_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L35526)
 
   Add two integers, checking for overflow.
 
   **Result:** false on overflow, true if result is added without overflow.
 
-  **Call shape:**
+  **Call shape [`SDL_size_add_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L35526):**
 
   ```lm2
-  math\sdl\size_add_check_overflow(a := input_a; b := input_b; ret := input_ret)
+  math\sdl\size_add_check_overflow(input_a input_b input_ret)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1736,14 +1744,14 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8e49291e35864a44).
 
-- [`math\size_add_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L35489)
+- [`math\size_add_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L35535)
 
   This needs to be wrapped in an inline rather than being a direct #define, the same as the call to __builtin_mul_overflow() above.
 
-  **Call shape:**
+  **Call shape [`SDL_size_add_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L35535):**
 
   ```lm2
-  math\sdl\size_add_check_overflow_builtin(a := input_a; b := input_b; ret := input_ret)
+  math\sdl\size_add_check_overflow_builtin(input_a input_b input_ret)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1752,16 +1760,16 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dcd709730f631ad8).
 
-- [`math\size_mul_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L35498)
+- [`math\size_mul_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L35544)
 
   Multiply two integers, checking for overflow.
 
   **Result:** false on overflow, true if result is multiplied without overflow.
 
-  **Call shape:**
+  **Call shape [`SDL_size_mul_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L35544):**
 
   ```lm2
-  math\sdl\size_mul_check_overflow(a := input_a; b := input_b; ret := input_ret)
+  math\sdl\size_mul_check_overflow(input_a input_b input_ret)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1770,14 +1778,14 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9b3c71e9704cbe86).
 
-- [`math\size_mul_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L35507)
+- [`math\size_mul_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L35553)
 
   This needs to be wrapped in an inline rather than being a direct #define, because __builtin_mul_overflow() is type-generic, but we want to be consistent about interpreting a and b as size_t.
 
-  **Call shape:**
+  **Call shape [`SDL_size_mul_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L35553):**
 
   ```lm2
-  math\sdl\size_mul_check_overflow_builtin(a := input_a; b := input_b; ret := input_ret)
+  math\sdl\size_mul_check_overflow_builtin(input_a input_b input_ret)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1786,7 +1794,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0cdbe3944ea49f52).
 
-- [`math\sqrt`](../../docs/core_catalog/bindings/math.lm2#L35128)
+- [`math\sqrt`](../../docs/core_catalog/bindings/math.lm2#L35174)
 
   Compute the square root of `x`.
 
@@ -1800,20 +1808,28 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   Source-grounded example from the component help. Expected result: 9.0. Execution: NOT_RUN.
 
+  **Call shape [`SDL_sqrt`](../../docs/core_catalog/bindings/math.lm2#L35174):**
+
+  ```lm2
+  math\sdl\sqrt(input_x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [SDL_stdinc.h:5696](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5696) · [SDL_stdinc.h:5720](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5720)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7cd9ed001749fd0e).
 
-- [`math\sqrtf`](../../docs/core_catalog/bindings/math.lm2#L35310)
+- [`math\sqrtf`](../../docs/core_catalog/bindings/math.lm2#L35356)
 
   Compute the square root of `x`.
 
   **Result:** square root of `x`.
 
-  **Call shape:**
+  **Call shape [`SDL_sqrtf`](../../docs/core_catalog/bindings/math.lm2#L35356):**
 
   ```lm2
-  math\sdl\sqrtf(x := input_x)
+  math\sdl\sqrtf(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1824,10 +1840,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\airy`](../../docs/core_catalog/bindings/math.lm2#L683)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_airy`](../../docs/core_catalog/bindings/math.lm2#L683):**
 
   ```lm2
-  math\cephes\airy(x := input_x; ai := input_ai; aip := input_aip; bi := input_bi; bip := input_bip)
+  math\cephes\airy(input_x input_ai input_aip input_bi input_bip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1838,10 +1854,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\beta`](../../docs/core_catalog/bindings/math.lm2#L83)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_beta`](../../docs/core_catalog/bindings/math.lm2#L83):**
 
   ```lm2
-  math\cephes\beta(a := input_a; b := input_b)
+  math\cephes\beta(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1852,10 +1868,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\cbrt`](../../docs/core_catalog/bindings/math.lm2#L273)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_cbrt`](../../docs/core_catalog/bindings/math.lm2#L273):**
 
   ```lm2
-  math\cephes\cbrt(x := input_x)
+  math\cephes\cbrt(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1874,16 +1890,24 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   Source-grounded example from the component help. Expected result: 0.0. Execution: NOT_RUN.
 
+  **Call shape [`lmx_cephes_erf`](../../docs/core_catalog/bindings/math.lm2#L313):**
+
+  ```lm2
+  math\cephes\erf(input_x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [lmx_cephes.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L62)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_24f08cafb8396540).
 
 - [`math\erfc`](../../docs/core_catalog/bindings/math.lm2#L30)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_erfc`](../../docs/core_catalog/bindings/math.lm2#L30):**
 
   ```lm2
-  math\cephes\erfc(a := input_a)
+  math\cephes\erfc(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1894,10 +1918,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\cephes\exp`](../../docs/core_catalog/bindings/math.lm2#L318)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_exp`](../../docs/core_catalog/bindings/math.lm2#L318):**
 
   ```lm2
-  math\cephes\exp(x := input_x)
+  math\cephes\exp(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1908,10 +1932,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\exp10`](../../docs/core_catalog/bindings/math.lm2#L323)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_exp10`](../../docs/core_catalog/bindings/math.lm2#L323):**
 
   ```lm2
-  math\cephes\exp10(x := input_x)
+  math\cephes\exp10(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1922,10 +1946,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\exp2`](../../docs/core_catalog/bindings/math.lm2#L328)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_exp2`](../../docs/core_catalog/bindings/math.lm2#L328):**
 
   ```lm2
-  math\cephes\exp2(x := input_x)
+  math\cephes\exp2(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1936,10 +1960,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\expm1`](../../docs/core_catalog/bindings/math.lm2#L333)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_expm1`](../../docs/core_catalog/bindings/math.lm2#L333):**
 
   ```lm2
-  math\cephes\expm1(x := input_x)
+  math\cephes\expm1(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1950,10 +1974,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\expx2`](../../docs/core_catalog/bindings/math.lm2#L631)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_expx2`](../../docs/core_catalog/bindings/math.lm2#L631):**
 
   ```lm2
-  math\cephes\expx2(x := input_x; sign := input_sign)
+  math\cephes\expx2(input_x input_sign)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1964,10 +1988,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\gamma`](../../docs/core_catalog/bindings/math.lm2#L348)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_gamma`](../../docs/core_catalog/bindings/math.lm2#L348):**
 
   ```lm2
-  math\cephes\gamma(x := input_x)
+  math\cephes\gamma(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1978,10 +2002,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\hyp2f0`](../../docs/core_catalog/bindings/math.lm2#L597)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_hyp2f0`](../../docs/core_catalog/bindings/math.lm2#L597):**
 
   ```lm2
-  math\cephes\hyp2f0(a := input_a; b := input_b; x := input_x; type := input_type; err := input_err)
+  math\cephes\hyp2f0(input_a input_b input_x input_type input_err)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1992,10 +2016,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\hyp2f1`](../../docs/core_catalog/bindings/math.lm2#L104)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_hyp2f1`](../../docs/core_catalog/bindings/math.lm2#L104):**
 
   ```lm2
-  math\cephes\hyp2f1(a := input_a; b := input_b; c := input_c; x := input_x)
+  math\cephes\hyp2f1(input_a input_b input_c input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2006,10 +2030,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\hyperg`](../../docs/core_catalog/bindings/math.lm2#L138)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_hyperg`](../../docs/core_catalog/bindings/math.lm2#L138):**
 
   ```lm2
-  math\cephes\hyperg(a := input_a; b := input_b; x := input_x)
+  math\cephes\hyperg(input_a input_b input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2020,10 +2044,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\i0`](../../docs/core_catalog/bindings/math.lm2#L353)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_i0`](../../docs/core_catalog/bindings/math.lm2#L353):**
 
   ```lm2
-  math\cephes\i0(x := input_x)
+  math\cephes\i0(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2034,10 +2058,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\i0e`](../../docs/core_catalog/bindings/math.lm2#L358)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_i0e`](../../docs/core_catalog/bindings/math.lm2#L358):**
 
   ```lm2
-  math\cephes\i0e(x := input_x)
+  math\cephes\i0e(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2048,10 +2072,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\i1`](../../docs/core_catalog/bindings/math.lm2#L363)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_i1`](../../docs/core_catalog/bindings/math.lm2#L363):**
 
   ```lm2
-  math\cephes\i1(x := input_x)
+  math\cephes\i1(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2062,10 +2086,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\i1e`](../../docs/core_catalog/bindings/math.lm2#L368)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_i1e`](../../docs/core_catalog/bindings/math.lm2#L368):**
 
   ```lm2
-  math\cephes\i1e(x := input_x)
+  math\cephes\i1e(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2076,10 +2100,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\igam`](../../docs/core_catalog/bindings/math.lm2#L149)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_igam`](../../docs/core_catalog/bindings/math.lm2#L149):**
 
   ```lm2
-  math\cephes\igam(a := input_a; x := input_x)
+  math\cephes\igam(input_a input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2090,10 +2114,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\igamc`](../../docs/core_catalog/bindings/math.lm2#L155)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_igamc`](../../docs/core_catalog/bindings/math.lm2#L155):**
 
   ```lm2
-  math\cephes\igamc(a := input_a; x := input_x)
+  math\cephes\igamc(input_a input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2104,10 +2128,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\igami`](../../docs/core_catalog/bindings/math.lm2#L46)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_igami`](../../docs/core_catalog/bindings/math.lm2#L46):**
 
   ```lm2
-  math\cephes\igami(a := input_a; y0 := input_y0)
+  math\cephes\igami(input_a input_y0)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2118,10 +2142,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\iv`](../../docs/core_catalog/bindings/math.lm2#L227)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_iv`](../../docs/core_catalog/bindings/math.lm2#L227):**
 
   ```lm2
-  math\cephes\iv(v := input_v; x := input_x)
+  math\cephes\iv(input_v input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2132,10 +2156,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\j0`](../../docs/core_catalog/bindings/math.lm2#L373)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_j0`](../../docs/core_catalog/bindings/math.lm2#L373):**
 
   ```lm2
-  math\cephes\j0(x := input_x)
+  math\cephes\j0(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2146,10 +2170,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\j1`](../../docs/core_catalog/bindings/math.lm2#L378)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_j1`](../../docs/core_catalog/bindings/math.lm2#L378):**
 
   ```lm2
-  math\cephes\j1(x := input_x)
+  math\cephes\j1(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2160,10 +2184,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\jn`](../../docs/core_catalog/bindings/math.lm2#L790)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_jn`](../../docs/core_catalog/bindings/math.lm2#L790):**
 
   ```lm2
-  math\cephes\jn(n := input_n; x := input_x)
+  math\cephes\jn(input_n input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2174,10 +2198,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\jv`](../../docs/core_catalog/bindings/math.lm2#L207)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_jv`](../../docs/core_catalog/bindings/math.lm2#L207):**
 
   ```lm2
-  math\cephes\jv(n := input_n; x := input_x)
+  math\cephes\jv(input_n input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2188,10 +2212,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\k0`](../../docs/core_catalog/bindings/math.lm2#L383)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_k0`](../../docs/core_catalog/bindings/math.lm2#L383):**
 
   ```lm2
-  math\cephes\k0(x := input_x)
+  math\cephes\k0(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2202,10 +2226,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\k0e`](../../docs/core_catalog/bindings/math.lm2#L388)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_k0e`](../../docs/core_catalog/bindings/math.lm2#L388):**
 
   ```lm2
-  math\cephes\k0e(x := input_x)
+  math\cephes\k0e(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2216,10 +2240,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\k1`](../../docs/core_catalog/bindings/math.lm2#L393)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_k1`](../../docs/core_catalog/bindings/math.lm2#L393):**
 
   ```lm2
-  math\cephes\k1(x := input_x)
+  math\cephes\k1(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2230,10 +2254,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\k1e`](../../docs/core_catalog/bindings/math.lm2#L398)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_k1e`](../../docs/core_catalog/bindings/math.lm2#L398):**
 
   ```lm2
-  math\cephes\k1e(x := input_x)
+  math\cephes\k1e(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2244,10 +2268,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\kn`](../../docs/core_catalog/bindings/math.lm2#L768)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_kn`](../../docs/core_catalog/bindings/math.lm2#L768):**
 
   ```lm2
-  math\cephes\kn(nn := input_nn; x := input_x)
+  math\cephes\kn(input_nn input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2258,10 +2282,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\lbeta`](../../docs/core_catalog/bindings/math.lm2#L89)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_lbeta`](../../docs/core_catalog/bindings/math.lm2#L89):**
 
   ```lm2
-  math\cephes\lbeta(a := input_a; b := input_b)
+  math\cephes\lbeta(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2272,10 +2296,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\lgam`](../../docs/core_catalog/bindings/math.lm2#L403)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_lgam`](../../docs/core_catalog/bindings/math.lm2#L403):**
 
   ```lm2
-  math\cephes\lgam(x := input_x)
+  math\cephes\lgam(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2286,10 +2310,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\cephes\log`](../../docs/core_catalog/bindings/math.lm2#L408)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_log`](../../docs/core_catalog/bindings/math.lm2#L408):**
 
   ```lm2
-  math\cephes\log(x := input_x)
+  math\cephes\log(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2300,10 +2324,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\cephes\log10`](../../docs/core_catalog/bindings/math.lm2#L413)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_log10`](../../docs/core_catalog/bindings/math.lm2#L413):**
 
   ```lm2
-  math\cephes\log10(x := input_x)
+  math\cephes\log10(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2314,10 +2338,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\log1p`](../../docs/core_catalog/bindings/math.lm2#L418)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_log1p`](../../docs/core_catalog/bindings/math.lm2#L418):**
 
   ```lm2
-  math\cephes\log1p(x := input_x)
+  math\cephes\log1p(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2328,10 +2352,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\log2`](../../docs/core_catalog/bindings/math.lm2#L423)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_log2`](../../docs/core_catalog/bindings/math.lm2#L423):**
 
   ```lm2
-  math\cephes\log2(x := input_x)
+  math\cephes\log2(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2342,10 +2366,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\onef2`](../../docs/core_catalog/bindings/math.lm2#L570)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_onef2`](../../docs/core_catalog/bindings/math.lm2#L570):**
 
   ```lm2
-  math\cephes\onef2(a := input_a; b := input_b; c := input_c; x := input_x; err := input_err)
+  math\cephes\onef2(input_a input_b input_c input_x input_err)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2356,10 +2380,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\cephes\pow`](../../docs/core_catalog/bindings/math.lm2#L523)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_pow`](../../docs/core_catalog/bindings/math.lm2#L523):**
 
   ```lm2
-  math\cephes\pow(x := input_x; y := input_y)
+  math\cephes\pow(input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2370,10 +2394,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\powi`](../../docs/core_catalog/bindings/math.lm2#L609)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_powi`](../../docs/core_catalog/bindings/math.lm2#L609):**
 
   ```lm2
-  math\cephes\powi(x := input_x; nn := input_nn)
+  math\cephes\powi(input_x input_nn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2384,10 +2408,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\psi`](../../docs/core_catalog/bindings/math.lm2#L428)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_psi`](../../docs/core_catalog/bindings/math.lm2#L428):**
 
   ```lm2
-  math\cephes\psi(x := input_x)
+  math\cephes\psi(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2398,10 +2422,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\cephes\sqrt`](../../docs/core_catalog/bindings/math.lm2#L453)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_sqrt`](../../docs/core_catalog/bindings/math.lm2#L453):**
 
   ```lm2
-  math\cephes\sqrt(x := input_x)
+  math\cephes\sqrt(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2412,10 +2436,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\threef0`](../../docs/core_catalog/bindings/math.lm2#L579)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_threef0`](../../docs/core_catalog/bindings/math.lm2#L579):**
 
   ```lm2
-  math\cephes\threef0(a := input_a; b := input_b; c := input_c; x := input_x; err := input_err)
+  math\cephes\threef0(input_a input_b input_c input_x input_err)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2426,10 +2450,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\y0`](../../docs/core_catalog/bindings/math.lm2#L473)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_y0`](../../docs/core_catalog/bindings/math.lm2#L473):**
 
   ```lm2
-  math\cephes\y0(x := input_x)
+  math\cephes\y0(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2440,10 +2464,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\y1`](../../docs/core_catalog/bindings/math.lm2#L478)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_y1`](../../docs/core_catalog/bindings/math.lm2#L478):**
 
   ```lm2
-  math\cephes\y1(x := input_x)
+  math\cephes\y1(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2454,10 +2478,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\yn`](../../docs/core_catalog/bindings/math.lm2#L796)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_yn`](../../docs/core_catalog/bindings/math.lm2#L796):**
 
   ```lm2
-  math\cephes\yn(n := input_n; x := input_x)
+  math\cephes\yn(input_n input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2468,10 +2492,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
 - [`math\yv`](../../docs/core_catalog/bindings/math.lm2#L239)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_yv`](../../docs/core_catalog/bindings/math.lm2#L239):**
 
   ```lm2
-  math\cephes\yv(v := input_v; x := input_x)
+  math\cephes\yv(input_v input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2491,7 +2515,7 @@ Examples:
         double: x 81.0
         return: double
         run:
-            return: math\sqrt(x := x)
+            return: math\sqrt(x)
 ```
 
 With these initialized values, the call in CODE is:
@@ -2521,7 +2545,7 @@ Examples:
         double: x 0.0
         return: double
         run:
-            return: math\erf(x := x)
+            return: math\erf(x)
 ```
 
 With these initialized values, the call in CODE is:
@@ -2548,10 +2572,10 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
 - [`math\cabs`](../../docs/core_catalog/bindings/math.lm2#L970)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_cabs`](../../docs/core_catalog/bindings/math.lm2#L970):**
 
   ```lm2
-  math\cephes\cabs(z := input_z)
+  math\cephes\cabs(input_z)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2562,10 +2586,10 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
 - [`math\cacos`](../../docs/core_catalog/bindings/math.lm2#L980)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_cacos`](../../docs/core_catalog/bindings/math.lm2#L980):**
 
   ```lm2
-  math\cephes\cacos(z := input_z; w := input_w)
+  math\cephes\cacos(input_z input_w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2576,10 +2600,10 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
 - [`math\cacosh`](../../docs/core_catalog/bindings/math.lm2#L986)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_cacosh`](../../docs/core_catalog/bindings/math.lm2#L986):**
 
   ```lm2
-  math\cephes\cacosh(z := input_z; w := input_w)
+  math\cephes\cacosh(input_z input_w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2590,10 +2614,10 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
 - [`math\cadd`](../../docs/core_catalog/bindings/math.lm2#L928)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_cadd`](../../docs/core_catalog/bindings/math.lm2#L928):**
 
   ```lm2
-  math\cephes\cadd(a := input_a; b := input_b; c := input_c)
+  math\cephes\cadd(input_a input_b input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2604,10 +2628,10 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
 - [`math\casin`](../../docs/core_catalog/bindings/math.lm2#L992)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_casin`](../../docs/core_catalog/bindings/math.lm2#L992):**
 
   ```lm2
-  math\cephes\casin(z := input_z; w := input_w)
+  math\cephes\casin(input_z input_w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2618,10 +2642,10 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
 - [`math\casinh`](../../docs/core_catalog/bindings/math.lm2#L998)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_casinh`](../../docs/core_catalog/bindings/math.lm2#L998):**
 
   ```lm2
-  math\cephes\casinh(z := input_z; w := input_w)
+  math\cephes\casinh(input_z input_w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2632,10 +2656,10 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
 - [`math\catan`](../../docs/core_catalog/bindings/math.lm2#L1004)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_catan`](../../docs/core_catalog/bindings/math.lm2#L1004):**
 
   ```lm2
-  math\cephes\catan(z := input_z; w := input_w)
+  math\cephes\catan(input_z input_w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2646,10 +2670,10 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
 - [`math\catanh`](../../docs/core_catalog/bindings/math.lm2#L1010)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_catanh`](../../docs/core_catalog/bindings/math.lm2#L1010):**
 
   ```lm2
-  math\cephes\catanh(z := input_z; w := input_w)
+  math\cephes\catanh(input_z input_w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2660,10 +2684,10 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
 - [`math\ccos`](../../docs/core_catalog/bindings/math.lm2#L1016)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_ccos`](../../docs/core_catalog/bindings/math.lm2#L1016):**
 
   ```lm2
-  math\cephes\ccos(z := input_z; w := input_w)
+  math\cephes\ccos(input_z input_w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2674,10 +2698,10 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
 - [`math\ccosh`](../../docs/core_catalog/bindings/math.lm2#L1022)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_ccosh`](../../docs/core_catalog/bindings/math.lm2#L1022):**
 
   ```lm2
-  math\cephes\ccosh(z := input_z; w := input_w)
+  math\cephes\ccosh(input_z input_w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2688,10 +2712,10 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
 - [`math\ccot`](../../docs/core_catalog/bindings/math.lm2#L1028)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_ccot`](../../docs/core_catalog/bindings/math.lm2#L1028):**
 
   ```lm2
-  math\cephes\ccot(z := input_z; w := input_w)
+  math\cephes\ccot(input_z input_w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2702,10 +2726,10 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
 - [`math\cdiv`](../../docs/core_catalog/bindings/math.lm2#L935)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_cdiv`](../../docs/core_catalog/bindings/math.lm2#L935):**
 
   ```lm2
-  math\cephes\cdiv(a := input_a; b := input_b; c := input_c)
+  math\cephes\cdiv(input_a input_b input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2716,10 +2740,10 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
 - [`math\cexp`](../../docs/core_catalog/bindings/math.lm2#L1034)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_cexp`](../../docs/core_catalog/bindings/math.lm2#L1034):**
 
   ```lm2
-  math\cephes\cexp(z := input_z; w := input_w)
+  math\cephes\cexp(input_z input_w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2730,10 +2754,10 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
 - [`math\clog`](../../docs/core_catalog/bindings/math.lm2#L1040)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_clog`](../../docs/core_catalog/bindings/math.lm2#L1040):**
 
   ```lm2
-  math\cephes\clog(z := input_z; w := input_w)
+  math\cephes\clog(input_z input_w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2744,10 +2768,10 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
 - [`math\cmov`](../../docs/core_catalog/bindings/math.lm2#L907)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_cmov`](../../docs/core_catalog/bindings/math.lm2#L907):**
 
   ```lm2
-  math\cephes\cmov(a := input_a; b := input_b)
+  math\cephes\cmov(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2758,10 +2782,10 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
 - [`math\cmul`](../../docs/core_catalog/bindings/math.lm2#L942)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_cmul`](../../docs/core_catalog/bindings/math.lm2#L942):**
 
   ```lm2
-  math\cephes\cmul(a := input_a; b := input_b; c := input_c)
+  math\cephes\cmul(input_a input_b input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2772,10 +2796,10 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
 - [`math\cneg`](../../docs/core_catalog/bindings/math.lm2#L916)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_cneg`](../../docs/core_catalog/bindings/math.lm2#L916):**
 
   ```lm2
-  math\cephes\cneg(a := input_a)
+  math\cephes\cneg(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2786,10 +2810,10 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
 - [`math\cpow`](../../docs/core_catalog/bindings/math.lm2#L961)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_cpow`](../../docs/core_catalog/bindings/math.lm2#L961):**
 
   ```lm2
-  math\cephes\cpow(a := input_a; z := input_z; w := input_w)
+  math\cephes\cpow(input_a input_z input_w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2800,10 +2824,10 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
 - [`math\csin`](../../docs/core_catalog/bindings/math.lm2#L1046)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_csin`](../../docs/core_catalog/bindings/math.lm2#L1046):**
 
   ```lm2
-  math\cephes\csin(z := input_z; w := input_w)
+  math\cephes\csin(input_z input_w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2814,10 +2838,10 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
 - [`math\csinh`](../../docs/core_catalog/bindings/math.lm2#L1052)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_csinh`](../../docs/core_catalog/bindings/math.lm2#L1052):**
 
   ```lm2
-  math\cephes\csinh(z := input_z; w := input_w)
+  math\cephes\csinh(input_z input_w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2828,10 +2852,10 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
 - [`math\csqrt`](../../docs/core_catalog/bindings/math.lm2#L1058)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_csqrt`](../../docs/core_catalog/bindings/math.lm2#L1058):**
 
   ```lm2
-  math\cephes\csqrt(z := input_z; w := input_w)
+  math\cephes\csqrt(input_z input_w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2842,10 +2866,10 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
 - [`math\csub`](../../docs/core_catalog/bindings/math.lm2#L949)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_csub`](../../docs/core_catalog/bindings/math.lm2#L949):**
 
   ```lm2
-  math\cephes\csub(a := input_a; b := input_b; c := input_c)
+  math\cephes\csub(input_a input_b input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2856,10 +2880,10 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
 - [`math\ctan`](../../docs/core_catalog/bindings/math.lm2#L1064)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_ctan`](../../docs/core_catalog/bindings/math.lm2#L1064):**
 
   ```lm2
-  math\cephes\ctan(z := input_z; w := input_w)
+  math\cephes\ctan(input_z input_w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2870,10 +2894,10 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
 - [`math\ctanh`](../../docs/core_catalog/bindings/math.lm2#L1070)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_ctanh`](../../docs/core_catalog/bindings/math.lm2#L1070):**
 
   ```lm2
-  math\cephes\ctanh(z := input_z; w := input_w)
+  math\cephes\ctanh(input_z input_w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2895,10 +2919,10 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
 - [`math\chbevl`](../../docs/core_catalog/bindings/math.lm2#L645)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_chbevl`](../../docs/core_catalog/bindings/math.lm2#L645):**
 
   ```lm2
-  math\cephes\chbevl(x := input_x; array := input_array; n := input_n)
+  math\cephes\chbevl(input_x input_array input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2909,10 +2933,10 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
 - [`math\p1evl`](../../docs/core_catalog/bindings/math.lm2#L658)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_p1evl`](../../docs/core_catalog/bindings/math.lm2#L658):**
 
   ```lm2
-  math\cephes\p1evl(x := input_x; coef := input_coef; N := input_N)
+  math\cephes\p1evl(input_x input_coef input_N)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2923,10 +2947,10 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
 - [`math\polevl`](../../docs/core_catalog/bindings/math.lm2#L665)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_polevl`](../../docs/core_catalog/bindings/math.lm2#L665):**
 
   ```lm2
-  math\cephes\polevl(x := input_x; coef := input_coef; N := input_N)
+  math\cephes\polevl(input_x input_coef input_N)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2946,10 +2970,10 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
 - [`math\bdtr`](../../docs/core_catalog/bindings/math.lm2#L843)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_bdtr`](../../docs/core_catalog/bindings/math.lm2#L843):**
 
   ```lm2
-  math\cephes\bdtr(k := input_k; n := input_n; p := input_p)
+  math\cephes\bdtr(input_k input_n input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2960,10 +2984,10 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
 - [`math\bdtrc`](../../docs/core_catalog/bindings/math.lm2#L850)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_bdtrc`](../../docs/core_catalog/bindings/math.lm2#L850):**
 
   ```lm2
-  math\cephes\bdtrc(k := input_k; n := input_n; p := input_p)
+  math\cephes\bdtrc(input_k input_n input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2974,10 +2998,10 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
 - [`math\bdtri`](../../docs/core_catalog/bindings/math.lm2#L884)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_bdtri`](../../docs/core_catalog/bindings/math.lm2#L884):**
 
   ```lm2
-  math\cephes\bdtri(k := input_k; n := input_n; y := input_y)
+  math\cephes\bdtri(input_k input_n input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2988,10 +3012,10 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
 - [`math\btdtr`](../../docs/core_catalog/bindings/math.lm2#L117)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_btdtr`](../../docs/core_catalog/bindings/math.lm2#L117):**
 
   ```lm2
-  math\cephes\btdtr(a := input_a; b := input_b; x := input_x)
+  math\cephes\btdtr(input_a input_b input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3002,10 +3026,10 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
 - [`math\chdtr`](../../docs/core_catalog/bindings/math.lm2#L166)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_chdtr`](../../docs/core_catalog/bindings/math.lm2#L166):**
 
   ```lm2
-  math\cephes\chdtr(df := input_df; x := input_x)
+  math\cephes\chdtr(input_df input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3016,10 +3040,10 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
 - [`math\chdtrc`](../../docs/core_catalog/bindings/math.lm2#L172)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_chdtrc`](../../docs/core_catalog/bindings/math.lm2#L172):**
 
   ```lm2
-  math\cephes\chdtrc(df := input_df; x := input_x)
+  math\cephes\chdtrc(input_df input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3030,10 +3054,10 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
 - [`math\chdtri`](../../docs/core_catalog/bindings/math.lm2#L183)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_chdtri`](../../docs/core_catalog/bindings/math.lm2#L183):**
 
   ```lm2
-  math\cephes\chdtri(df := input_df; y := input_y)
+  math\cephes\chdtri(input_df input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3044,10 +3068,10 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
 - [`math\drand`](../../docs/core_catalog/bindings/math.lm2#L1080)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_drand`](../../docs/core_catalog/bindings/math.lm2#L1080):**
 
   ```lm2
-  math\cephes\drand(a := input_a)
+  math\cephes\drand(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3058,10 +3082,10 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
 - [`math\fdtr`](../../docs/core_catalog/bindings/math.lm2#L810)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_fdtr`](../../docs/core_catalog/bindings/math.lm2#L810):**
 
   ```lm2
-  math\cephes\fdtr(ia := input_ia; ib := input_ib; x := input_x)
+  math\cephes\fdtr(input_ia input_ib input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3072,10 +3096,10 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
 - [`math\fdtrc`](../../docs/core_catalog/bindings/math.lm2#L817)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_fdtrc`](../../docs/core_catalog/bindings/math.lm2#L817):**
 
   ```lm2
-  math\cephes\fdtrc(ia := input_ia; ib := input_ib; x := input_x)
+  math\cephes\fdtrc(input_ia input_ib input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3086,10 +3110,10 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
 - [`math\fdtri`](../../docs/core_catalog/bindings/math.lm2#L830)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_fdtri`](../../docs/core_catalog/bindings/math.lm2#L830):**
 
   ```lm2
-  math\cephes\fdtri(ia := input_ia; ib := input_ib; y := input_y)
+  math\cephes\fdtri(input_ia input_ib input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3100,10 +3124,10 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
 - [`math\gdtr`](../../docs/core_catalog/bindings/math.lm2#L124)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_gdtr`](../../docs/core_catalog/bindings/math.lm2#L124):**
 
   ```lm2
-  math\cephes\gdtr(a := input_a; b := input_b; x := input_x)
+  math\cephes\gdtr(input_a input_b input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3114,10 +3138,10 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
 - [`math\gdtrc`](../../docs/core_catalog/bindings/math.lm2#L131)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_gdtrc`](../../docs/core_catalog/bindings/math.lm2#L131):**
 
   ```lm2
-  math\cephes\gdtrc(a := input_a; b := input_b; x := input_x)
+  math\cephes\gdtrc(input_a input_b input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3128,10 +3152,10 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
 - [`math\kolmogi`](../../docs/core_catalog/bindings/math.lm2#L216)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_kolmogi`](../../docs/core_catalog/bindings/math.lm2#L216):**
 
   ```lm2
-  math\cephes\kolmogi(p := input_p)
+  math\cephes\kolmogi(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3142,10 +3166,10 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
 - [`math\kolmogorov`](../../docs/core_catalog/bindings/math.lm2#L532)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_kolmogorov`](../../docs/core_catalog/bindings/math.lm2#L532):**
 
   ```lm2
-  math\cephes\kolmogorov(y := input_y)
+  math\cephes\kolmogorov(input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3156,10 +3180,10 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
 - [`math\nbdtr`](../../docs/core_catalog/bindings/math.lm2#L857)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_nbdtr`](../../docs/core_catalog/bindings/math.lm2#L857):**
 
   ```lm2
-  math\cephes\nbdtr(k := input_k; n := input_n; p := input_p)
+  math\cephes\nbdtr(input_k input_n input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3170,10 +3194,10 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
 - [`math\nbdtrc`](../../docs/core_catalog/bindings/math.lm2#L864)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_nbdtrc`](../../docs/core_catalog/bindings/math.lm2#L864):**
 
   ```lm2
-  math\cephes\nbdtrc(k := input_k; n := input_n; p := input_p)
+  math\cephes\nbdtrc(input_k input_n input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3184,10 +3208,10 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
 - [`math\nbdtri`](../../docs/core_catalog/bindings/math.lm2#L871)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_nbdtri`](../../docs/core_catalog/bindings/math.lm2#L871):**
 
   ```lm2
-  math\cephes\nbdtri(k := input_k; n := input_n; p := input_p)
+  math\cephes\nbdtri(input_k input_n input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3198,10 +3222,10 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
 - [`math\ndtr`](../../docs/core_catalog/bindings/math.lm2#L35)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_ndtr`](../../docs/core_catalog/bindings/math.lm2#L35):**
 
   ```lm2
-  math\cephes\ndtr(a := input_a)
+  math\cephes\ndtr(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3212,10 +3236,10 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
 - [`math\ndtri`](../../docs/core_catalog/bindings/math.lm2#L541)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_ndtri`](../../docs/core_catalog/bindings/math.lm2#L541):**
 
   ```lm2
-  math\cephes\ndtri(y0 := input_y0)
+  math\cephes\ndtri(input_y0)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3226,10 +3250,10 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
 - [`math\pdtr`](../../docs/core_catalog/bindings/math.lm2#L707)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_pdtr`](../../docs/core_catalog/bindings/math.lm2#L707):**
 
   ```lm2
-  math\cephes\pdtr(k := input_k; m := input_m)
+  math\cephes\pdtr(input_k input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3240,10 +3264,10 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
 - [`math\pdtrc`](../../docs/core_catalog/bindings/math.lm2#L713)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_pdtrc`](../../docs/core_catalog/bindings/math.lm2#L713):**
 
   ```lm2
-  math\cephes\pdtrc(k := input_k; m := input_m)
+  math\cephes\pdtrc(input_k input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3254,10 +3278,10 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
 - [`math\pdtri`](../../docs/core_catalog/bindings/math.lm2#L746)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_pdtri`](../../docs/core_catalog/bindings/math.lm2#L746):**
 
   ```lm2
-  math\cephes\pdtri(k := input_k; y := input_y)
+  math\cephes\pdtri(input_k input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3268,10 +3292,10 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
 - [`math\smirnov`](../../docs/core_catalog/bindings/math.lm2#L757)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_smirnov`](../../docs/core_catalog/bindings/math.lm2#L757):**
 
   ```lm2
-  math\cephes\smirnov(n := input_n; e := input_e)
+  math\cephes\smirnov(input_n input_e)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3282,10 +3306,10 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
 - [`math\smirnovi`](../../docs/core_catalog/bindings/math.lm2#L779)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_smirnovi`](../../docs/core_catalog/bindings/math.lm2#L779):**
 
   ```lm2
-  math\cephes\smirnovi(n := input_n; p := input_p)
+  math\cephes\smirnovi(input_n input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3296,10 +3320,10 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
 - [`math\stdtr`](../../docs/core_catalog/bindings/math.lm2#L735)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_stdtr`](../../docs/core_catalog/bindings/math.lm2#L735):**
 
   ```lm2
-  math\cephes\stdtr(k := input_k; t := input_t)
+  math\cephes\stdtr(input_k input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3310,10 +3334,10 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
 - [`math\stdtri`](../../docs/core_catalog/bindings/math.lm2#L724)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_stdtri`](../../docs/core_catalog/bindings/math.lm2#L724):**
 
   ```lm2
-  math\cephes\stdtri(k := input_k; p := input_p)
+  math\cephes\stdtri(input_k input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3332,12 +3356,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 | `lacunarity`, `gain`, `octaves`, `offset`, `seed` | Frequency/amplitude changes between octaves, octave count, ridge offset and seed. |
 | `dx`, `dy`, `dz` | Destinations for coordinate derivatives of the noise. |
 
-- [`math\stb_perlin_fbm_noise3`](../../docs/core_catalog/bindings/math.lm2#L37240)
+- [`math\stb_perlin_fbm_noise3`](../../docs/core_catalog/bindings/math.lm2#L37286)
 
-  **Call shape:**
+  **Call shape [`stb_perlin_fbm_noise3`](../../docs/core_catalog/bindings/math.lm2#L37286):**
 
   ```lm2
-  math\stb\stb_perlin_fbm_noise3(x := input_x; y := input_y; z := input_z; lacunarity := input_lacunarity; gain := input_gain; octaves := input_octaves)
+  math\stb\stb_perlin_fbm_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3346,12 +3370,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_f1c35c9c4e3f33b4).
 
-- [`math\stb_perlin_noise3`](../../docs/core_catalog/bindings/math.lm2#L37270)
+- [`math\stb_perlin_noise3`](../../docs/core_catalog/bindings/math.lm2#L37316)
 
-  **Call shape:**
+  **Call shape [`stb_perlin_noise3`](../../docs/core_catalog/bindings/math.lm2#L37316):**
 
   ```lm2
-  math\stb\stb_perlin_noise3(x := input_x; y := input_y; z := input_z; x_wrap := input_x_wrap; y_wrap := input_y_wrap; z_wrap := input_z_wrap)
+  math\stb\stb_perlin_noise3(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3360,12 +3384,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_43db81fc6c524cbf).
 
-- [`math\stb_perlin_noise3_derivatives`](../../docs/core_catalog/bindings/math.lm2#L37342)
+- [`math\stb_perlin_noise3_derivatives`](../../docs/core_catalog/bindings/math.lm2#L37388)
 
-  **Call shape:**
+  **Call shape [`stb_perlin_noise3_derivatives`](../../docs/core_catalog/bindings/math.lm2#L37388):**
 
   ```lm2
-  math\stb\stb_perlin_noise3_derivatives(x := input_x; y := input_y; z := input_z; x_wrap := input_x_wrap; y_wrap := input_y_wrap; z_wrap := input_z_wrap; seed := input_seed; dx := input_dx; dy := input_dy; dz := input_dz)
+  math\stb\stb_perlin_noise3_derivatives(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed input_dx input_dy input_dz)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3374,12 +3398,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_31e77bc04acc5963).
 
-- [`math\stb_perlin_noise3_seed`](../../docs/core_catalog/bindings/math.lm2#L37314)
+- [`math\stb_perlin_noise3_seed`](../../docs/core_catalog/bindings/math.lm2#L37360)
 
-  **Call shape:**
+  **Call shape [`stb_perlin_noise3_seed`](../../docs/core_catalog/bindings/math.lm2#L37360):**
 
   ```lm2
-  math\stb\stb_perlin_noise3_seed(x := input_x; y := input_y; z := input_z; x_wrap := input_x_wrap; y_wrap := input_y_wrap; z_wrap := input_z_wrap; seed := input_seed)
+  math\stb\stb_perlin_noise3_seed(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3388,12 +3412,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_1ce1760ce1111811).
 
-- [`math\stb_perlin_noise3_wrap_nonpow2`](../../docs/core_catalog/bindings/math.lm2#L37292)
+- [`math\stb_perlin_noise3_wrap_nonpow2`](../../docs/core_catalog/bindings/math.lm2#L37338)
 
-  **Call shape:**
+  **Call shape [`stb_perlin_noise3_wrap_nonpow2`](../../docs/core_catalog/bindings/math.lm2#L37338):**
 
   ```lm2
-  math\stb\stb_perlin_noise3_wrap_nonpow2(x := input_x; y := input_y; z := input_z; x_wrap := input_x_wrap; y_wrap := input_y_wrap; z_wrap := input_z_wrap; seed := input_seed)
+  math\stb\stb_perlin_noise3_wrap_nonpow2(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3402,12 +3426,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_83d6ee6775c718ed).
 
-- [`math\stb_perlin_ridge_noise3`](../../docs/core_catalog/bindings/math.lm2#L37220)
+- [`math\stb_perlin_ridge_noise3`](../../docs/core_catalog/bindings/math.lm2#L37266)
 
-  **Call shape:**
+  **Call shape [`stb_perlin_ridge_noise3`](../../docs/core_catalog/bindings/math.lm2#L37266):**
 
   ```lm2
-  math\stb\stb_perlin_ridge_noise3(x := input_x; y := input_y; z := input_z; lacunarity := input_lacunarity; gain := input_gain; offset := input_offset; octaves := input_octaves)
+  math\stb\stb_perlin_ridge_noise3(input_x input_y input_z input_lacunarity input_gain input_offset input_octaves)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3416,12 +3440,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_6193233e15f55521).
 
-- [`math\stb_perlin_turbulence_noise3`](../../docs/core_catalog/bindings/math.lm2#L37250)
+- [`math\stb_perlin_turbulence_noise3`](../../docs/core_catalog/bindings/math.lm2#L37296)
 
-  **Call shape:**
+  **Call shape [`stb_perlin_turbulence_noise3`](../../docs/core_catalog/bindings/math.lm2#L37296):**
 
   ```lm2
-  math\stb\stb_perlin_turbulence_noise3(x := input_x; y := input_y; z := input_z; lacunarity := input_lacunarity; gain := input_gain; octaves := input_octaves)
+  math\stb\stb_perlin_turbulence_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3437,10 +3461,10 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
 - [`math\mtherr`](../../docs/core_catalog/bindings/math.lm2#L896)
 
-  **Call shape:**
+  **Call shape [`lmx_cephes_mtherr`](../../docs/core_catalog/bindings/math.lm2#L896):**
 
   ```lm2
-  math\cephes\mtherr(name := input_name; code := input_code)
+  math\cephes\mtherr(input_name input_code)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

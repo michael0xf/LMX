@@ -4,15 +4,17 @@ Pinned source version: `gb.h 0.33 + gb_ini.h 0.93`. License: Public domain.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_dc9af2074fe5918f"></a>
 ## `gb_adler32`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `void const *` | Parameter of the source C declaration. |
-| `len` | `isize` | Parameter of the source C declaration. |
+| `data` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
+| `len` | `c.isize` | — |
 
 ```c
 GB_EXTERN u32 gb_adler32 ( void const * data , isize len )
@@ -24,10 +26,10 @@ Hashing and Checksum Functions
 
 **Native result:** `u32`.
 
-**Call shape:**
+**Call shape [`gb_adler32`](../hash.lm2#L424):**
 
 ```lm2
-hash\gb\adler32(data := input_data; len := input_len)
+hash\gb\adler32(input_data input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -40,9 +42,9 @@ Source: [gb.h:1750](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAffinity *` | Parameter of the source C declaration. |
+| `a` | `@c.gbAffinity` | — |
 
 ```c
 GB_DEF void gb_affinity_destroy ( gbAffinity * a )
@@ -50,10 +52,10 @@ GB_DEF void gb_affinity_destroy ( gbAffinity * a )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_affinity_destroy`](../os.lm2#L2288):**
 
 ```lm2
-os\gb\affinity_destroy(a := input_a)
+os\gb\affinity_destroy(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -68,9 +70,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAffinity *` | Parameter of the source C declaration. |
+| `a` | `@c.gbAffinity` | — |
 
 ```c
 GB_DEF void gb_affinity_init ( gbAffinity * a )
@@ -80,10 +82,10 @@ IMPORTANT TODO(bill): This gbAffinity stuff for linux needs be improved a lot! N
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_affinity_init`](../os.lm2#L2295):**
 
 ```lm2
-os\gb\affinity_init(a := input_a)
+os\gb\affinity_init(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -96,11 +98,11 @@ Source: [gb.h:5081](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAffinity *` | Parameter of the source C declaration. |
-| `core` | `isize` | Parameter of the source C declaration. |
-| `thread` | `isize` | Parameter of the source C declaration. |
+| `a` | `@c.gbAffinity` | — |
+| `core` | `c.isize` | — |
+| `thread` | `c.isize` | — |
 
 ```c
 GB_DEF b32 gb_affinity_set ( gbAffinity * a , isize core , isize thread )
@@ -108,10 +110,10 @@ GB_DEF b32 gb_affinity_set ( gbAffinity * a , isize core , isize thread )
 
 **Native result:** `b32`.
 
-**Call shape:**
+**Call shape [`gb_affinity_set`](../os.lm2#L2039):**
 
 ```lm2
-os\gb\affinity_set(a := input_a; core := input_core; thread := input_thread)
+os\gb\affinity_set(input_a input_core input_thread)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -126,10 +128,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAffinity *` | Parameter of the source C declaration. |
-| `core` | `isize` | Parameter of the source C declaration. |
+| `a` | `@c.gbAffinity` | — |
+| `core` | `c.isize` | — |
 
 ```c
 GB_DEF isize gb_affinity_thread_count_for_core ( gbAffinity * a , isize core )
@@ -137,10 +139,10 @@ GB_DEF isize gb_affinity_thread_count_for_core ( gbAffinity * a , isize core )
 
 **Native result:** `isize`.
 
-**Call shape:**
+**Call shape [`gb_affinity_thread_count_for_core`](../os.lm2#L2025):**
 
 ```lm2
-os\gb\affinity_thread_count_for_core(a := input_a; core := input_core)
+os\gb\affinity_thread_count_for_core(input_a input_core)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -155,10 +157,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ptr` | `void *` | Parameter of the source C declaration. |
-| `alignment` | `isize` | Parameter of the source C declaration. |
+| `ptr` | `@` | — |
+| `alignment` | `c.isize` | — |
 
 ```c
 GB_DEF void * gb_align_forward ( void * ptr , isize alignment )
@@ -166,10 +168,10 @@ GB_DEF void * gb_align_forward ( void * ptr , isize alignment )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`gb_align_forward`](../os.lm2#L1966):**
 
 ```lm2
-os\gb\align_forward(ptr := input_ptr; alignment := input_alignment)
+os\gb\align_forward(input_ptr input_alignment)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -184,10 +186,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAllocator` | Parameter of the source C declaration. |
-| `size` | `isize` | Parameter of the source C declaration. |
+| `a` | `c.gbAllocator` | — |
+| `size` | `c.isize` | — |
 
 ```c
 GB_DEF void * gb_alloc ( gbAllocator a , isize size )
@@ -195,10 +197,10 @@ GB_DEF void * gb_alloc ( gbAllocator a , isize size )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`gb_alloc`](../os.lm2#L3721):**
 
 ```lm2
-os\memory\gb\alloc(a := input_a; size := input_size)
+os\memory\gb\alloc(input_a input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -213,11 +215,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAllocator` | Parameter of the source C declaration. |
-| `size` | `isize` | Parameter of the source C declaration. |
-| `alignment` | `isize` | Parameter of the source C declaration. |
+| `a` | `c.gbAllocator` | — |
+| `size` | `c.isize` | — |
+| `alignment` | `c.isize` | — |
 
 ```c
 GB_DEF void * gb_alloc_align ( gbAllocator a , isize size , isize alignment )
@@ -227,10 +229,10 @@ Is this a decent default alignment?
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`gb_alloc_align`](../os.lm2#L3736):**
 
 ```lm2
-os\memory\gb\alloc_align(a := input_a; size := input_size; alignment := input_alignment)
+os\memory\gb\alloc_align(input_a input_size input_alignment)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -243,11 +245,11 @@ Source: [gb.h:1108](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAllocator` | Parameter of the source C declaration. |
-| `src` | `void const *` | Parameter of the source C declaration. |
-| `size` | `isize` | Parameter of the source C declaration. |
+| `a` | `c.gbAllocator` | — |
+| `src` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
+| `size` | `c.isize` | — |
 
 ```c
 GB_DEF void * gb_alloc_copy ( gbAllocator a , void const * src , isize size )
@@ -257,10 +259,10 @@ For gb_resize, should the use need to pass the old_size or only the new_size?
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`gb_alloc_copy`](../os.lm2#L3777):**
 
 ```lm2
-os\memory\gb\alloc_copy(a := input_a; src := input_src; size := input_size)
+os\memory\gb\alloc_copy(input_a input_src input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -273,12 +275,12 @@ Source: [gb.h:1123](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAllocator` | Parameter of the source C declaration. |
-| `src` | `void const *` | Parameter of the source C declaration. |
-| `size` | `isize` | Parameter of the source C declaration. |
-| `alignment` | `isize` | Parameter of the source C declaration. |
+| `a` | `c.gbAllocator` | — |
+| `src` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
+| `size` | `c.isize` | — |
+| `alignment` | `c.isize` | — |
 
 ```c
 GB_DEF void * gb_alloc_copy_align ( gbAllocator a , void const * src , isize size , isize alignment )
@@ -286,10 +288,10 @@ GB_DEF void * gb_alloc_copy_align ( gbAllocator a , void const * src , isize siz
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`gb_alloc_copy_align`](../os.lm2#L3793):**
 
 ```lm2
-os\memory\gb\alloc_copy_align(a := input_a; src := input_src; size := input_size; alignment := input_alignment)
+os\memory\gb\alloc_copy_align(input_a input_src input_size input_alignment)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -304,10 +306,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAllocator` | Parameter of the source C declaration. |
-| `str` | `char const *` | Parameter of the source C declaration. |
+| `a` | `c.gbAllocator` | — |
+| `str` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
 
 ```c
 GB_DEF char * gb_alloc_str ( gbAllocator a , char const * str )
@@ -315,10 +317,10 @@ GB_DEF char * gb_alloc_str ( gbAllocator a , char const * str )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`gb_alloc_str`](../os.lm2#L3748):**
 
 ```lm2
-os\memory\gb\alloc_str(a := input_a; str := input_str)
+os\memory\gb\alloc_str(input_a input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -333,11 +335,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAllocator` | Parameter of the source C declaration. |
-| `str` | `char const *` | Parameter of the source C declaration. |
-| `len` | `isize` | Parameter of the source C declaration. |
+| `a` | `c.gbAllocator` | — |
+| `str` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `len` | `c.isize` | — |
 
 ```c
 GB_DEF char * gb_alloc_str_len ( gbAllocator a , char const * str , isize len )
@@ -345,10 +347,10 @@ GB_DEF char * gb_alloc_str_len ( gbAllocator a , char const * str , isize len )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`gb_alloc_str_len`](../os.lm2#L3762):**
 
 ```lm2
-os\memory\gb\alloc_str_len(a := input_a; str := input_str; len := input_len)
+os\memory\gb\alloc_str_len(input_a input_str input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -363,9 +365,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `void *` | Parameter of the source C declaration. |
+| `data` | `@` | — |
 
 ```c
 GB_DEF gbAllocationHeader * gb_allocation_header ( void * data )
@@ -373,10 +375,10 @@ GB_DEF gbAllocationHeader * gb_allocation_header ( void * data )
 
 **Native result:** `gbAllocationHeader *`.
 
-**Call shape:**
+**Call shape [`gb_allocation_header`](../os.lm2#L4138):**
 
 ```lm2
-os\memory\gb\allocation_header(data := input_data)
+os\memory\gb\allocation_header(input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -391,11 +393,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `header` | `gbAllocationHeader *` | Parameter of the source C declaration. |
-| `data` | `void *` | Parameter of the source C declaration. |
-| `size` | `isize` | Parameter of the source C declaration. |
+| `header` | `@c.gbAllocationHeader` | — |
+| `data` | `@` | — |
+| `size` | `c.isize` | — |
 
 ```c
 GB_DEF void gb_allocation_header_fill ( gbAllocationHeader * header , void * data , isize size )
@@ -403,10 +405,10 @@ GB_DEF void gb_allocation_header_fill ( gbAllocationHeader * header , void * dat
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_allocation_header_fill`](../os.lm2#L4002):**
 
 ```lm2
-os\memory\gb\allocation_header_fill(header := input_header; data := input_data; size := input_size)
+os\memory\gb\allocation_header_fill(input_header input_data input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -421,10 +423,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arena` | `gbArena *` | Parameter of the source C declaration. |
-| `alignment` | `isize` | Parameter of the source C declaration. |
+| `arena` | `@c.gbArena` | — |
+| `alignment` | `c.isize` | — |
 
 ```c
 GB_DEF isize gb_arena_alignment_of ( gbArena * arena , isize alignment )
@@ -432,10 +434,10 @@ GB_DEF isize gb_arena_alignment_of ( gbArena * arena , isize alignment )
 
 **Native result:** `isize`.
 
-**Call shape:**
+**Call shape [`gb_arena_alignment_of`](../os.lm2#L4027):**
 
 ```lm2
-os\memory\gb\arena_alignment_of(arena := input_arena; alignment := input_alignment)
+os\memory\gb\arena_alignment_of(input_arena input_alignment)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -450,9 +452,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arena` | `gbArena *` | Parameter of the source C declaration. |
+| `arena` | `@c.gbArena` | — |
 
 ```c
 GB_DEF gbAllocator gb_arena_allocator ( gbArena * arena )
@@ -462,10 +464,10 @@ Allocation Types: alloc, free_all, resize
 
 **Native result:** `gbAllocator`.
 
-**Call shape:**
+**Call shape [`gb_arena_allocator`](../os.lm2#L4149):**
 
 ```lm2
-os\memory\gb\arena_allocator(arena := input_arena)
+os\memory\gb\arena_allocator(input_arena)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -478,15 +480,15 @@ Source: [gb.h:1176](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `allocator_data` | `void *` | Parameter of the source C declaration. |
-| `type` | `gbAllocationType` | Parameter of the source C declaration. |
-| `size` | `isize` | Parameter of the source C declaration. |
-| `alignment` | `isize` | Parameter of the source C declaration. |
-| `old_memory` | `void *` | Parameter of the source C declaration. |
-| `old_size` | `isize` | Parameter of the source C declaration. |
-| `flags` | `u64` | Parameter of the source C declaration. |
+| `allocator_data` | `@` | — |
+| `type` | `c.gbAllocationType` | — |
+| `size` | `c.isize` | — |
+| `alignment` | `c.isize` | — |
+| `old_memory` | `@` | — |
+| `old_size` | `c.isize` | — |
+| `flags` | `c.u64` | — |
 
 ```c
 extern void * gb_arena_allocator_proc ( void * allocator_data , gbAllocationType type , isize size , isize alignment , void * old_memory , isize old_size , u64 flags )
@@ -494,10 +496,10 @@ extern void * gb_arena_allocator_proc ( void * allocator_data , gbAllocationType
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`gb_arena_allocator_proc`](../os.lm2#L3895):**
 
 ```lm2
-os\memory\gb\arena_allocator_proc(allocator_data := input_allocator_data; type := input_type; size := input_size; alignment := input_alignment; old_memory := input_old_memory; old_size := input_old_size; flags := input_flags)
+os\memory\gb\arena_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -512,9 +514,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arena` | `gbArena *` | Parameter of the source C declaration. |
+| `arena` | `@c.gbArena` | — |
 
 ```c
 GB_DEF void gb_arena_check ( gbArena * arena )
@@ -522,10 +524,10 @@ GB_DEF void gb_arena_check ( gbArena * arena )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_arena_check`](../os.lm2#L4157):**
 
 ```lm2
-os\memory\gb\arena_check(arena := input_arena)
+os\memory\gb\arena_check(input_arena)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -540,9 +542,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arena` | `gbArena *` | Parameter of the source C declaration. |
+| `arena` | `@c.gbArena` | — |
 
 ```c
 GB_DEF void gb_arena_free ( gbArena * arena )
@@ -550,10 +552,10 @@ GB_DEF void gb_arena_free ( gbArena * arena )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_arena_free`](../os.lm2#L4162):**
 
 ```lm2
-os\memory\gb\arena_free(arena := input_arena)
+os\memory\gb\arena_free(input_arena)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -568,11 +570,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arena` | `gbArena *` | Parameter of the source C declaration. |
-| `backing` | `gbAllocator` | Parameter of the source C declaration. |
-| `size` | `isize` | Parameter of the source C declaration. |
+| `arena` | `@c.gbArena` | — |
+| `backing` | `c.gbAllocator` | — |
+| `size` | `c.isize` | — |
 
 ```c
 GB_DEF void gb_arena_init_from_allocator ( gbArena * arena , gbAllocator backing , isize size )
@@ -580,10 +582,10 @@ GB_DEF void gb_arena_init_from_allocator ( gbArena * arena , gbAllocator backing
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_arena_init_from_allocator`](../os.lm2#L4015):**
 
 ```lm2
-os\memory\gb\arena_init_from_allocator(arena := input_arena; backing := input_backing; size := input_size)
+os\memory\gb\arena_init_from_allocator(input_arena input_backing input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -598,11 +600,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arena` | `gbArena *` | Parameter of the source C declaration. |
-| `start` | `void *` | Parameter of the source C declaration. |
-| `size` | `isize` | Parameter of the source C declaration. |
+| `arena` | `@c.gbArena` | — |
+| `start` | `@` | — |
+| `size` | `c.isize` | — |
 
 ```c
 GB_DEF void gb_arena_init_from_memory ( gbArena * arena , void * start , isize size )
@@ -610,10 +612,10 @@ GB_DEF void gb_arena_init_from_memory ( gbArena * arena , void * start , isize s
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_arena_init_from_memory`](../os.lm2#L4046):**
 
 ```lm2
-os\memory\gb\arena_init_from_memory(arena := input_arena; start := input_start; size := input_size)
+os\memory\gb\arena_init_from_memory(input_arena input_start input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -628,11 +630,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arena` | `gbArena *` | Parameter of the source C declaration. |
-| `parent_arena` | `gbArena *` | Parameter of the source C declaration. |
-| `size` | `isize` | Parameter of the source C declaration. |
+| `arena` | `@c.gbArena` | — |
+| `parent_arena` | `@c.gbArena` | — |
+| `size` | `c.isize` | — |
 
 ```c
 GB_DEF void gb_arena_init_sub ( gbArena * arena , gbArena * parent_arena , isize size )
@@ -640,10 +642,10 @@ GB_DEF void gb_arena_init_sub ( gbArena * arena , gbArena * parent_arena , isize
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_arena_init_sub`](../os.lm2#L4059):**
 
 ```lm2
-os\memory\gb\arena_init_sub(arena := input_arena; parent_arena := input_parent_arena; size := input_size)
+os\memory\gb\arena_init_sub(input_arena input_parent_arena input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -658,10 +660,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arena` | `gbArena *` | Parameter of the source C declaration. |
-| `alignment` | `isize` | Parameter of the source C declaration. |
+| `arena` | `@c.gbArena` | — |
+| `alignment` | `c.isize` | — |
 
 ```c
 GB_DEF isize gb_arena_size_remaining ( gbArena * arena , isize alignment )
@@ -669,10 +671,10 @@ GB_DEF isize gb_arena_size_remaining ( gbArena * arena , isize alignment )
 
 **Native result:** `isize`.
 
-**Call shape:**
+**Call shape [`gb_arena_size_remaining`](../os.lm2#L4033):**
 
 ```lm2
-os\memory\gb\arena_size_remaining(arena := input_arena; alignment := input_alignment)
+os\memory\gb\arena_size_remaining(input_arena input_alignment)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -687,16 +689,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `prefix` | `char const *` | Parameter of the source C declaration. |
-| `condition` | `char const *` | Parameter of the source C declaration. |
-| `file` | `char const *` | Parameter of the source C declaration. |
-| `line` | `i32` | Parameter of the source C declaration. |
-| `msg` | `char const *` | Parameter of the source C declaration. |
-| `varargs` | `...` | Parameter of the source C declaration. |
+| `prefix` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `condition` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `file` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `line` | `c.i32` | — |
+| `msg` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `varargs` | `[]lmx` | — |
 
-Additional arguments are variadic; a concrete native specialization is required.
+The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
 ```c
 GB_DEF void gb_assert_handler ( char const * prefix , char const * condition , char const * file , i32 line , char const * msg , ... )
@@ -704,7 +706,7 @@ GB_DEF void gb_assert_handler ( char const * prefix , char const * condition , c
 
 **Native result:** `void`.
 
-**Call form:** variadic arguments require a finite typed specialization
+**Call form `gb_assert_handler`:** variadic arguments require a finite typed specialization
 
 Source: [gb.h:788](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L788)
 
@@ -716,11 +718,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAtomic32 volatile *` | Parameter of the source C declaration. |
-| `expected` | `i32` | Parameter of the source C declaration. |
-| `desired` | `i32` | Parameter of the source C declaration. |
+| `a` | `c.lmx_bundles_extra_gb_gbAtomic32_volatile_e036788ace` | — |
+| `expected` | `c.i32` | — |
+| `desired` | `c.i32` | — |
 
 ```c
 GB_DEF i32 gb_atomic32_compare_exchange ( gbAtomic32 volatile * a , i32 expected , i32 desired )
@@ -728,10 +730,10 @@ GB_DEF i32 gb_atomic32_compare_exchange ( gbAtomic32 volatile * a , i32 expected
 
 **Native result:** `i32`.
 
-**Call shape:**
+**Call shape [`gb_atomic32_compare_exchange`](../os.lm2#L9175):**
 
 ```lm2
-os\thread\gb\atomic32_compare_exchange(a := input_a; expected := input_expected; desired := input_desired)
+os\thread\gb\atomic32_compare_exchange(input_a input_expected input_desired)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -746,10 +748,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAtomic32 volatile *` | Parameter of the source C declaration. |
-| `desired` | `i32` | Parameter of the source C declaration. |
+| `a` | `c.lmx_bundles_extra_gb_gbAtomic32_volatile_e036788ace` | — |
+| `desired` | `c.i32` | — |
 
 ```c
 GB_DEF i32 gb_atomic32_exchanged ( gbAtomic32 volatile * a , i32 desired )
@@ -757,10 +759,10 @@ GB_DEF i32 gb_atomic32_exchanged ( gbAtomic32 volatile * a , i32 desired )
 
 **Native result:** `i32`.
 
-**Call shape:**
+**Call shape [`gb_atomic32_exchanged`](../os.lm2#L9128):**
 
 ```lm2
-os\thread\gb\atomic32_exchanged(a := input_a; desired := input_desired)
+os\thread\gb\atomic32_exchanged(input_a input_desired)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -775,10 +777,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAtomic32 volatile *` | Parameter of the source C declaration. |
-| `operand` | `i32` | Parameter of the source C declaration. |
+| `a` | `c.lmx_bundles_extra_gb_gbAtomic32_volatile_e036788ace` | — |
+| `operand` | `c.i32` | — |
 
 ```c
 GB_DEF i32 gb_atomic32_fetch_add ( gbAtomic32 volatile * a , i32 operand )
@@ -786,10 +788,10 @@ GB_DEF i32 gb_atomic32_fetch_add ( gbAtomic32 volatile * a , i32 operand )
 
 **Native result:** `i32`.
 
-**Call shape:**
+**Call shape [`gb_atomic32_fetch_add`](../os.lm2#L9139):**
 
 ```lm2
-os\thread\gb\atomic32_fetch_add(a := input_a; operand := input_operand)
+os\thread\gb\atomic32_fetch_add(input_a input_operand)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -804,10 +806,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAtomic32 volatile *` | Parameter of the source C declaration. |
-| `operand` | `i32` | Parameter of the source C declaration. |
+| `a` | `c.lmx_bundles_extra_gb_gbAtomic32_volatile_e036788ace` | — |
+| `operand` | `c.i32` | — |
 
 ```c
 GB_DEF i32 gb_atomic32_fetch_and ( gbAtomic32 volatile * a , i32 operand )
@@ -815,10 +817,10 @@ GB_DEF i32 gb_atomic32_fetch_and ( gbAtomic32 volatile * a , i32 operand )
 
 **Native result:** `i32`.
 
-**Call shape:**
+**Call shape [`gb_atomic32_fetch_and`](../os.lm2#L9145):**
 
 ```lm2
-os\thread\gb\atomic32_fetch_and(a := input_a; operand := input_operand)
+os\thread\gb\atomic32_fetch_and(input_a input_operand)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -833,10 +835,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAtomic32 volatile *` | Parameter of the source C declaration. |
-| `operand` | `i32` | Parameter of the source C declaration. |
+| `a` | `c.lmx_bundles_extra_gb_gbAtomic32_volatile_e036788ace` | — |
+| `operand` | `c.i32` | — |
 
 ```c
 GB_DEF i32 gb_atomic32_fetch_or ( gbAtomic32 volatile * a , i32 operand )
@@ -844,10 +846,10 @@ GB_DEF i32 gb_atomic32_fetch_or ( gbAtomic32 volatile * a , i32 operand )
 
 **Native result:** `i32`.
 
-**Call shape:**
+**Call shape [`gb_atomic32_fetch_or`](../os.lm2#L9151):**
 
 ```lm2
-os\thread\gb\atomic32_fetch_or(a := input_a; operand := input_operand)
+os\thread\gb\atomic32_fetch_or(input_a input_operand)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -862,9 +864,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAtomic32 const volatile *` | Parameter of the source C declaration. |
+| `a` | `c.lmx_bundles_extra_gb_gbAtomic32_readonly_volatile_56e72c6aa7` | — |
 
 ```c
 GB_DEF i32 gb_atomic32_load ( gbAtomic32 const volatile * a )
@@ -872,10 +874,10 @@ GB_DEF i32 gb_atomic32_load ( gbAtomic32 const volatile * a )
 
 **Native result:** `i32`.
 
-**Call shape:**
+**Call shape [`gb_atomic32_load`](../os.lm2#L9032):**
 
 ```lm2
-os\thread\gb\atomic32_load(a := input_a)
+os\thread\gb\atomic32_load(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -890,10 +892,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAtomic32 volatile *` | Parameter of the source C declaration. |
-| `time_out` | `isize` | Parameter of the source C declaration. |
+| `a` | `c.lmx_bundles_extra_gb_gbAtomic32_volatile_e036788ace` | — |
+| `time_out` | `c.isize` | — |
 
 ```c
 GB_DEF b32 gb_atomic32_spin_lock ( gbAtomic32 volatile * a , isize time_out )
@@ -901,10 +903,10 @@ GB_DEF b32 gb_atomic32_spin_lock ( gbAtomic32 volatile * a , isize time_out )
 
 **Native result:** `b32`.
 
-**Call shape:**
+**Call shape [`gb_atomic32_spin_lock`](../os.lm2#L9187):**
 
 ```lm2
-os\thread\gb\atomic32_spin_lock(a := input_a; time_out := input_time_out)
+os\thread\gb\atomic32_spin_lock(input_a input_time_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -919,9 +921,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAtomic32 volatile *` | Parameter of the source C declaration. |
+| `a` | `c.lmx_bundles_extra_gb_gbAtomic32_volatile_e036788ace` | — |
 
 ```c
 GB_DEF void gb_atomic32_spin_unlock ( gbAtomic32 volatile * a )
@@ -929,10 +931,10 @@ GB_DEF void gb_atomic32_spin_unlock ( gbAtomic32 volatile * a )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_atomic32_spin_unlock`](../os.lm2#L9050):**
 
 ```lm2
-os\thread\gb\atomic32_spin_unlock(a := input_a)
+os\thread\gb\atomic32_spin_unlock(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -947,10 +949,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAtomic32 volatile *` | Parameter of the source C declaration. |
-| `value` | `i32` | Parameter of the source C declaration. |
+| `a` | `c.lmx_bundles_extra_gb_gbAtomic32_volatile_e036788ace` | — |
+| `value` | `c.i32` | — |
 
 ```c
 GB_DEF void gb_atomic32_store ( gbAtomic32 volatile * a , i32 value )
@@ -958,10 +960,10 @@ GB_DEF void gb_atomic32_store ( gbAtomic32 volatile * a , i32 value )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_atomic32_store`](../os.lm2#L9161):**
 
 ```lm2
-os\thread\gb\atomic32_store(a := input_a; value := input_value)
+os\thread\gb\atomic32_store(input_a input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -976,9 +978,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAtomic32 volatile *` | Parameter of the source C declaration. |
+| `a` | `c.lmx_bundles_extra_gb_gbAtomic32_volatile_e036788ace` | — |
 
 ```c
 GB_DEF b32 gb_atomic32_try_acquire_lock ( gbAtomic32 volatile * a )
@@ -986,10 +988,10 @@ GB_DEF b32 gb_atomic32_try_acquire_lock ( gbAtomic32 volatile * a )
 
 **Native result:** `b32`.
 
-**Call shape:**
+**Call shape [`gb_atomic32_try_acquire_lock`](../os.lm2#L9042):**
 
 ```lm2
-os\thread\gb\atomic32_try_acquire_lock(a := input_a)
+os\thread\gb\atomic32_try_acquire_lock(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1004,11 +1006,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAtomic64 volatile *` | Parameter of the source C declaration. |
-| `expected` | `i64` | Parameter of the source C declaration. |
-| `desired` | `i64` | Parameter of the source C declaration. |
+| `a` | `c.lmx_bundles_extra_gb_gbAtomic64_volatile_70846599aa` | — |
+| `expected` | `c.i64` | — |
+| `desired` | `c.i64` | — |
 
 ```c
 GB_DEF i64 gb_atomic64_compare_exchange ( gbAtomic64 volatile * a , i64 expected , i64 desired )
@@ -1016,10 +1018,10 @@ GB_DEF i64 gb_atomic64_compare_exchange ( gbAtomic64 volatile * a , i64 expected
 
 **Native result:** `i64`.
 
-**Call shape:**
+**Call shape [`gb_atomic64_compare_exchange`](../os.lm2#L9246):**
 
 ```lm2
-os\thread\gb\atomic64_compare_exchange(a := input_a; expected := input_expected; desired := input_desired)
+os\thread\gb\atomic64_compare_exchange(input_a input_expected input_desired)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1034,10 +1036,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAtomic64 volatile *` | Parameter of the source C declaration. |
-| `desired` | `i64` | Parameter of the source C declaration. |
+| `a` | `c.lmx_bundles_extra_gb_gbAtomic64_volatile_70846599aa` | — |
+| `desired` | `c.i64` | — |
 
 ```c
 GB_DEF i64 gb_atomic64_exchanged ( gbAtomic64 volatile * a , i64 desired )
@@ -1045,10 +1047,10 @@ GB_DEF i64 gb_atomic64_exchanged ( gbAtomic64 volatile * a , i64 desired )
 
 **Native result:** `i64`.
 
-**Call shape:**
+**Call shape [`gb_atomic64_exchanged`](../os.lm2#L9199):**
 
 ```lm2
-os\thread\gb\atomic64_exchanged(a := input_a; desired := input_desired)
+os\thread\gb\atomic64_exchanged(input_a input_desired)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1063,10 +1065,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAtomic64 volatile *` | Parameter of the source C declaration. |
-| `operand` | `i64` | Parameter of the source C declaration. |
+| `a` | `c.lmx_bundles_extra_gb_gbAtomic64_volatile_70846599aa` | — |
+| `operand` | `c.i64` | — |
 
 ```c
 GB_DEF i64 gb_atomic64_fetch_add ( gbAtomic64 volatile * a , i64 operand )
@@ -1074,10 +1076,10 @@ GB_DEF i64 gb_atomic64_fetch_add ( gbAtomic64 volatile * a , i64 operand )
 
 **Native result:** `i64`.
 
-**Call shape:**
+**Call shape [`gb_atomic64_fetch_add`](../os.lm2#L9210):**
 
 ```lm2
-os\thread\gb\atomic64_fetch_add(a := input_a; operand := input_operand)
+os\thread\gb\atomic64_fetch_add(input_a input_operand)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1092,10 +1094,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAtomic64 volatile *` | Parameter of the source C declaration. |
-| `operand` | `i64` | Parameter of the source C declaration. |
+| `a` | `c.lmx_bundles_extra_gb_gbAtomic64_volatile_70846599aa` | — |
+| `operand` | `c.i64` | — |
 
 ```c
 GB_DEF i64 gb_atomic64_fetch_and ( gbAtomic64 volatile * a , i64 operand )
@@ -1103,10 +1105,10 @@ GB_DEF i64 gb_atomic64_fetch_and ( gbAtomic64 volatile * a , i64 operand )
 
 **Native result:** `i64`.
 
-**Call shape:**
+**Call shape [`gb_atomic64_fetch_and`](../os.lm2#L9216):**
 
 ```lm2
-os\thread\gb\atomic64_fetch_and(a := input_a; operand := input_operand)
+os\thread\gb\atomic64_fetch_and(input_a input_operand)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1121,10 +1123,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAtomic64 volatile *` | Parameter of the source C declaration. |
-| `operand` | `i64` | Parameter of the source C declaration. |
+| `a` | `c.lmx_bundles_extra_gb_gbAtomic64_volatile_70846599aa` | — |
+| `operand` | `c.i64` | — |
 
 ```c
 GB_DEF i64 gb_atomic64_fetch_or ( gbAtomic64 volatile * a , i64 operand )
@@ -1132,10 +1134,10 @@ GB_DEF i64 gb_atomic64_fetch_or ( gbAtomic64 volatile * a , i64 operand )
 
 **Native result:** `i64`.
 
-**Call shape:**
+**Call shape [`gb_atomic64_fetch_or`](../os.lm2#L9222):**
 
 ```lm2
-os\thread\gb\atomic64_fetch_or(a := input_a; operand := input_operand)
+os\thread\gb\atomic64_fetch_or(input_a input_operand)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1150,9 +1152,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAtomic64 const volatile *` | Parameter of the source C declaration. |
+| `a` | `c.lmx_bundles_extra_gb_gbAtomic64_readonly_volatile_9fb1c4ffee` | — |
 
 ```c
 GB_DEF i64 gb_atomic64_load ( gbAtomic64 const volatile * a )
@@ -1160,10 +1162,10 @@ GB_DEF i64 gb_atomic64_load ( gbAtomic64 const volatile * a )
 
 **Native result:** `i64`.
 
-**Call shape:**
+**Call shape [`gb_atomic64_load`](../os.lm2#L9060):**
 
 ```lm2
-os\thread\gb\atomic64_load(a := input_a)
+os\thread\gb\atomic64_load(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1178,10 +1180,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAtomic64 volatile *` | Parameter of the source C declaration. |
-| `time_out` | `isize` | Parameter of the source C declaration. |
+| `a` | `c.lmx_bundles_extra_gb_gbAtomic64_volatile_70846599aa` | — |
+| `time_out` | `c.isize` | — |
 
 ```c
 GB_DEF b32 gb_atomic64_spin_lock ( gbAtomic64 volatile * a , isize time_out )
@@ -1189,10 +1191,10 @@ GB_DEF b32 gb_atomic64_spin_lock ( gbAtomic64 volatile * a , isize time_out )
 
 **Native result:** `b32`.
 
-**Call shape:**
+**Call shape [`gb_atomic64_spin_lock`](../os.lm2#L9258):**
 
 ```lm2
-os\thread\gb\atomic64_spin_lock(a := input_a; time_out := input_time_out)
+os\thread\gb\atomic64_spin_lock(input_a input_time_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1207,9 +1209,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAtomic64 volatile *` | Parameter of the source C declaration. |
+| `a` | `c.lmx_bundles_extra_gb_gbAtomic64_volatile_70846599aa` | — |
 
 ```c
 GB_DEF void gb_atomic64_spin_unlock ( gbAtomic64 volatile * a )
@@ -1217,10 +1219,10 @@ GB_DEF void gb_atomic64_spin_unlock ( gbAtomic64 volatile * a )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_atomic64_spin_unlock`](../os.lm2#L9078):**
 
 ```lm2
-os\thread\gb\atomic64_spin_unlock(a := input_a)
+os\thread\gb\atomic64_spin_unlock(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1235,10 +1237,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAtomic64 volatile *` | Parameter of the source C declaration. |
-| `value` | `i64` | Parameter of the source C declaration. |
+| `a` | `c.lmx_bundles_extra_gb_gbAtomic64_volatile_70846599aa` | — |
+| `value` | `c.i64` | — |
 
 ```c
 GB_DEF void gb_atomic64_store ( gbAtomic64 volatile * a , i64 value )
@@ -1246,10 +1248,10 @@ GB_DEF void gb_atomic64_store ( gbAtomic64 volatile * a , i64 value )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_atomic64_store`](../os.lm2#L9232):**
 
 ```lm2
-os\thread\gb\atomic64_store(a := input_a; value := input_value)
+os\thread\gb\atomic64_store(input_a input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1264,9 +1266,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAtomic64 volatile *` | Parameter of the source C declaration. |
+| `a` | `c.lmx_bundles_extra_gb_gbAtomic64_volatile_70846599aa` | — |
 
 ```c
 GB_DEF b32 gb_atomic64_try_acquire_lock ( gbAtomic64 volatile * a )
@@ -1274,10 +1276,10 @@ GB_DEF b32 gb_atomic64_try_acquire_lock ( gbAtomic64 volatile * a )
 
 **Native result:** `b32`.
 
-**Call shape:**
+**Call shape [`gb_atomic64_try_acquire_lock`](../os.lm2#L9070):**
 
 ```lm2
-os\thread\gb\atomic64_try_acquire_lock(a := input_a)
+os\thread\gb\atomic64_try_acquire_lock(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1292,11 +1294,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAtomicPtr volatile *` | Parameter of the source C declaration. |
-| `expected` | `void *` | Parameter of the source C declaration. |
-| `desired` | `void *` | Parameter of the source C declaration. |
+| `a` | `c.lmx_bundles_extra_gb_gbAtomicPtr_volatile_ec15bb3f7a` | — |
+| `expected` | `@` | — |
+| `desired` | `@` | — |
 
 ```c
 GB_DEF void * gb_atomic_ptr_compare_exchange ( gbAtomicPtr volatile * a , void * expected , void * desired )
@@ -1304,10 +1306,10 @@ GB_DEF void * gb_atomic_ptr_compare_exchange ( gbAtomicPtr volatile * a , void *
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`gb_atomic_ptr_compare_exchange`](../os.lm2#L9329):**
 
 ```lm2
-os\thread\gb\atomic_ptr_compare_exchange(a := input_a; expected := input_expected; desired := input_desired)
+os\thread\gb\atomic_ptr_compare_exchange(input_a input_expected input_desired)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1322,10 +1324,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAtomicPtr volatile *` | Parameter of the source C declaration. |
-| `desired` | `void *` | Parameter of the source C declaration. |
+| `a` | `c.lmx_bundles_extra_gb_gbAtomicPtr_volatile_ec15bb3f7a` | — |
+| `desired` | `@` | — |
 
 ```c
 GB_DEF void * gb_atomic_ptr_exchanged ( gbAtomicPtr volatile * a , void * desired )
@@ -1333,10 +1335,10 @@ GB_DEF void * gb_atomic_ptr_exchanged ( gbAtomicPtr volatile * a , void * desire
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`gb_atomic_ptr_exchanged`](../os.lm2#L9282):**
 
 ```lm2
-os\thread\gb\atomic_ptr_exchanged(a := input_a; desired := input_desired)
+os\thread\gb\atomic_ptr_exchanged(input_a input_desired)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1351,10 +1353,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAtomicPtr volatile *` | Parameter of the source C declaration. |
-| `operand` | `void *` | Parameter of the source C declaration. |
+| `a` | `c.lmx_bundles_extra_gb_gbAtomicPtr_volatile_ec15bb3f7a` | — |
+| `operand` | `@` | — |
 
 ```c
 GB_DEF void * gb_atomic_ptr_fetch_add ( gbAtomicPtr volatile * a , void * operand )
@@ -1362,10 +1364,10 @@ GB_DEF void * gb_atomic_ptr_fetch_add ( gbAtomicPtr volatile * a , void * operan
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`gb_atomic_ptr_fetch_add`](../os.lm2#L9293):**
 
 ```lm2
-os\thread\gb\atomic_ptr_fetch_add(a := input_a; operand := input_operand)
+os\thread\gb\atomic_ptr_fetch_add(input_a input_operand)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1380,10 +1382,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAtomicPtr volatile *` | Parameter of the source C declaration. |
-| `operand` | `void *` | Parameter of the source C declaration. |
+| `a` | `c.lmx_bundles_extra_gb_gbAtomicPtr_volatile_ec15bb3f7a` | — |
+| `operand` | `@` | — |
 
 ```c
 GB_DEF void * gb_atomic_ptr_fetch_and ( gbAtomicPtr volatile * a , void * operand )
@@ -1391,10 +1393,10 @@ GB_DEF void * gb_atomic_ptr_fetch_and ( gbAtomicPtr volatile * a , void * operan
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`gb_atomic_ptr_fetch_and`](../os.lm2#L9299):**
 
 ```lm2
-os\thread\gb\atomic_ptr_fetch_and(a := input_a; operand := input_operand)
+os\thread\gb\atomic_ptr_fetch_and(input_a input_operand)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1409,10 +1411,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAtomicPtr volatile *` | Parameter of the source C declaration. |
-| `operand` | `void *` | Parameter of the source C declaration. |
+| `a` | `c.lmx_bundles_extra_gb_gbAtomicPtr_volatile_ec15bb3f7a` | — |
+| `operand` | `@` | — |
 
 ```c
 GB_DEF void * gb_atomic_ptr_fetch_or ( gbAtomicPtr volatile * a , void * operand )
@@ -1420,10 +1422,10 @@ GB_DEF void * gb_atomic_ptr_fetch_or ( gbAtomicPtr volatile * a , void * operand
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`gb_atomic_ptr_fetch_or`](../os.lm2#L9305):**
 
 ```lm2
-os\thread\gb\atomic_ptr_fetch_or(a := input_a; operand := input_operand)
+os\thread\gb\atomic_ptr_fetch_or(input_a input_operand)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1438,9 +1440,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAtomicPtr const volatile *` | Parameter of the source C declaration. |
+| `a` | `c.lmx_bundles_extra_gb_gbAtomicPtr_readonly_volatile_81f1ba1df5` | — |
 
 ```c
 GB_DEF void * gb_atomic_ptr_load ( gbAtomicPtr const volatile * a )
@@ -1448,10 +1450,10 @@ GB_DEF void * gb_atomic_ptr_load ( gbAtomicPtr const volatile * a )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`gb_atomic_ptr_load`](../os.lm2#L9088):**
 
 ```lm2
-os\thread\gb\atomic_ptr_load(a := input_a)
+os\thread\gb\atomic_ptr_load(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1466,10 +1468,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAtomicPtr volatile *` | Parameter of the source C declaration. |
-| `time_out` | `isize` | Parameter of the source C declaration. |
+| `a` | `c.lmx_bundles_extra_gb_gbAtomicPtr_volatile_ec15bb3f7a` | — |
+| `time_out` | `c.isize` | — |
 
 ```c
 GB_DEF b32 gb_atomic_ptr_spin_lock ( gbAtomicPtr volatile * a , isize time_out )
@@ -1477,10 +1479,10 @@ GB_DEF b32 gb_atomic_ptr_spin_lock ( gbAtomicPtr volatile * a , isize time_out )
 
 **Native result:** `b32`.
 
-**Call shape:**
+**Call shape [`gb_atomic_ptr_spin_lock`](../os.lm2#L9270):**
 
 ```lm2
-os\thread\gb\atomic_ptr_spin_lock(a := input_a; time_out := input_time_out)
+os\thread\gb\atomic_ptr_spin_lock(input_a input_time_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1495,9 +1497,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAtomicPtr volatile *` | Parameter of the source C declaration. |
+| `a` | `c.lmx_bundles_extra_gb_gbAtomicPtr_volatile_ec15bb3f7a` | — |
 
 ```c
 GB_DEF void gb_atomic_ptr_spin_unlock ( gbAtomicPtr volatile * a )
@@ -1505,10 +1507,10 @@ GB_DEF void gb_atomic_ptr_spin_unlock ( gbAtomicPtr volatile * a )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_atomic_ptr_spin_unlock`](../os.lm2#L9106):**
 
 ```lm2
-os\thread\gb\atomic_ptr_spin_unlock(a := input_a)
+os\thread\gb\atomic_ptr_spin_unlock(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1523,10 +1525,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAtomicPtr volatile *` | Parameter of the source C declaration. |
-| `value` | `void *` | Parameter of the source C declaration. |
+| `a` | `c.lmx_bundles_extra_gb_gbAtomicPtr_volatile_ec15bb3f7a` | — |
+| `value` | `@` | — |
 
 ```c
 GB_DEF void gb_atomic_ptr_store ( gbAtomicPtr volatile * a , void * value )
@@ -1534,10 +1536,10 @@ GB_DEF void gb_atomic_ptr_store ( gbAtomicPtr volatile * a , void * value )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_atomic_ptr_store`](../os.lm2#L9315):**
 
 ```lm2
-os\thread\gb\atomic_ptr_store(a := input_a; value := input_value)
+os\thread\gb\atomic_ptr_store(input_a input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1552,9 +1554,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAtomicPtr volatile *` | Parameter of the source C declaration. |
+| `a` | `c.lmx_bundles_extra_gb_gbAtomicPtr_volatile_ec15bb3f7a` | — |
 
 ```c
 GB_DEF b32 gb_atomic_ptr_try_acquire_lock ( gbAtomicPtr volatile * a )
@@ -1562,10 +1564,10 @@ GB_DEF b32 gb_atomic_ptr_try_acquire_lock ( gbAtomicPtr volatile * a )
 
 **Native result:** `b32`.
 
-**Call shape:**
+**Call shape [`gb_atomic_ptr_try_acquire_lock`](../os.lm2#L9098):**
 
 ```lm2
-os\thread\gb\atomic_ptr_try_acquire_lock(a := input_a)
+os\thread\gb\atomic_ptr_try_acquire_lock(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1580,13 +1582,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `base` | `void const *` | Parameter of the source C declaration. |
-| `count` | `isize` | Parameter of the source C declaration. |
-| `size` | `isize` | Parameter of the source C declaration. |
-| `key` | `void const *` | Parameter of the source C declaration. |
-| `compare_proc` | `gbCompareProc` | Parameter of the source C declaration. |
+| `base` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
+| `count` | `c.isize` | — |
+| `size` | `c.isize` | — |
+| `key` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
+| `compare_proc` | `c.gbCompareProc` | — |
 
 ```c
 GB_DEF isize gb_binary_search ( void const * base , isize count , isize size , void const * key , gbCompareProc compare_proc )
@@ -1596,10 +1598,10 @@ Returns index or -1 if not found
 
 **Native result:** `isize`.
 
-**Call shape:**
+**Call shape [`gb_binary_search`](../os.lm2#L1908):**
 
 ```lm2
-os\gb\binary_search(base := input_base; count := input_count; size := input_size; key := input_key; compare_proc := input_compare_proc)
+os\gb\binary_search(input_base input_count input_size input_key input_compare_proc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1612,12 +1614,12 @@ Source: [gb.h:1336](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fmt` | `char const *` | Parameter of the source C declaration. |
-| `varargs` | `...` | Parameter of the source C declaration. |
+| `fmt` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `varargs` | `[]lmx` | — |
 
-Additional arguments are variadic; a concrete native specialization is required.
+The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
 ```c
 GB_DEF char * gb_bprintf ( char const * fmt , ... ) GB_PRINTF_ARGS ( 1 )
@@ -1625,7 +1627,7 @@ GB_DEF char * gb_bprintf ( char const * fmt , ... ) GB_PRINTF_ARGS ( 1 )
 
 **Native result:** `char *`.
 
-**Call form:** variadic arguments require a finite typed specialization
+**Call form `gb_bprintf`:** variadic arguments require a finite typed specialization
 
 Source: [gb.h:2093](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2093)
 
@@ -1637,10 +1639,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fmt` | `char const *` | Parameter of the source C declaration. |
-| `va` | `va_list` | Parameter of the source C declaration. |
+| `fmt` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `va` | `c.va_list` | — |
 
 ```c
 GB_DEF char * gb_bprintf_va ( char const * fmt , va_list va )
@@ -1648,10 +1650,10 @@ GB_DEF char * gb_bprintf_va ( char const * fmt , va_list va )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`gb_bprintf_va`](../text.lm2#L3244):**
 
 ```lm2
-text\gb\bprintf_va(fmt := input_fmt; va := input_va)
+text\gb\bprintf_va(input_fmt input_va)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1666,10 +1668,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `char const *` | Parameter of the source C declaration. |
-| `c` | `char` | Parameter of the source C declaration. |
+| `str` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `c` | `char` | — |
 
 ```c
 GB_DEF char const * gb_char_first_occurence ( char const * str , char c )
@@ -1677,10 +1679,10 @@ GB_DEF char const * gb_char_first_occurence ( char const * str , char c )
 
 **Native result:** `char const *`.
 
-**Call shape:**
+**Call shape [`gb_char_first_occurence`](../os.lm2#L1865):**
 
 ```lm2
-os\gb\char_first_occurence(str := input_str; c := input_c)
+os\gb\char_first_occurence(input_str input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1695,9 +1697,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `char` | Parameter of the source C declaration. |
+| `c` | `char` | — |
 
 ```c
 GB_DEF b32 gb_char_is_alpha ( char c )
@@ -1705,10 +1707,10 @@ GB_DEF b32 gb_char_is_alpha ( char c )
 
 **Native result:** `b32`.
 
-**Call shape:**
+**Call shape [`gb_char_is_alpha`](../os.lm2#L1761):**
 
 ```lm2
-os\gb\char_is_alpha(c := input_c)
+os\gb\char_is_alpha(input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1723,9 +1725,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `char` | Parameter of the source C declaration. |
+| `c` | `char` | — |
 
 ```c
 GB_DEF b32 gb_char_is_alphanumeric ( char c )
@@ -1733,10 +1735,10 @@ GB_DEF b32 gb_char_is_alphanumeric ( char c )
 
 **Native result:** `b32`.
 
-**Call shape:**
+**Call shape [`gb_char_is_alphanumeric`](../os.lm2#L1766):**
 
 ```lm2
-os\gb\char_is_alphanumeric(c := input_c)
+os\gb\char_is_alphanumeric(input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1751,9 +1753,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `char` | Parameter of the source C declaration. |
+| `c` | `char` | — |
 
 ```c
 GB_DEF b32 gb_char_is_digit ( char c )
@@ -1761,10 +1763,10 @@ GB_DEF b32 gb_char_is_digit ( char c )
 
 **Native result:** `b32`.
 
-**Call shape:**
+**Call shape [`gb_char_is_digit`](../os.lm2#L1771):**
 
 ```lm2
-os\gb\char_is_digit(c := input_c)
+os\gb\char_is_digit(input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1779,9 +1781,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `char` | Parameter of the source C declaration. |
+| `c` | `char` | — |
 
 ```c
 GB_DEF b32 gb_char_is_hex_digit ( char c )
@@ -1789,10 +1791,10 @@ GB_DEF b32 gb_char_is_hex_digit ( char c )
 
 **Native result:** `b32`.
 
-**Call shape:**
+**Call shape [`gb_char_is_hex_digit`](../os.lm2#L1776):**
 
 ```lm2
-os\gb\char_is_hex_digit(c := input_c)
+os\gb\char_is_hex_digit(input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1807,9 +1809,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `char` | Parameter of the source C declaration. |
+| `c` | `char` | — |
 
 ```c
 GB_DEF b32 gb_char_is_space ( char c )
@@ -1817,10 +1819,10 @@ GB_DEF b32 gb_char_is_space ( char c )
 
 **Native result:** `b32`.
 
-**Call shape:**
+**Call shape [`gb_char_is_space`](../os.lm2#L1781):**
 
 ```lm2
-os\gb\char_is_space(c := input_c)
+os\gb\char_is_space(input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1835,10 +1837,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `char const *` | Parameter of the source C declaration. |
-| `c` | `char` | Parameter of the source C declaration. |
+| `str` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `c` | `char` | — |
 
 ```c
 GB_DEF char const * gb_char_last_occurence ( char const * str , char c )
@@ -1846,10 +1848,10 @@ GB_DEF char const * gb_char_last_occurence ( char const * str , char c )
 
 **Native result:** `char const *`.
 
-**Call shape:**
+**Call shape [`gb_char_last_occurence`](../os.lm2#L1871):**
 
 ```lm2
-os\gb\char_last_occurence(str := input_str; c := input_c)
+os\gb\char_last_occurence(input_str input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1864,9 +1866,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `char` | Parameter of the source C declaration. |
+| `c` | `char` | — |
 
 ```c
 GB_DEF char gb_char_to_lower ( char c )
@@ -1878,10 +1880,10 @@ Char Functions
 
 **Native result:** `char`.
 
-**Call shape:**
+**Call shape [`gb_char_to_lower`](../os.lm2#L1747):**
 
 ```lm2
-os\gb\char_to_lower(c := input_c)
+os\gb\char_to_lower(input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1894,9 +1896,9 @@ Source: [gb.h:1346](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `char` | Parameter of the source C declaration. |
+| `c` | `char` | — |
 
 ```c
 GB_DEF char gb_char_to_upper ( char c )
@@ -1904,10 +1906,10 @@ GB_DEF char gb_char_to_upper ( char c )
 
 **Native result:** `char`.
 
-**Call shape:**
+**Call shape [`gb_char_to_upper`](../os.lm2#L1752):**
 
 ```lm2
-os\gb\char_to_upper(c := input_c)
+os\gb\char_to_upper(input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1922,9 +1924,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mask` | `u64` | Parameter of the source C declaration. |
+| `mask` | `c.u64` | — |
 
 ```c
 GB_DEF isize gb_count_set_bits ( u64 mask )
@@ -1932,10 +1934,10 @@ GB_DEF isize gb_count_set_bits ( u64 mask )
 
 **Native result:** `isize`.
 
-**Call shape:**
+**Call shape [`gb_count_set_bits`](../os.lm2#L1736):**
 
 ```lm2
-os\gb\count_set_bits(mask := input_mask)
+os\gb\count_set_bits(input_mask)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1950,10 +1952,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `void const *` | Parameter of the source C declaration. |
-| `len` | `isize` | Parameter of the source C declaration. |
+| `data` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
+| `len` | `c.isize` | — |
 
 ```c
 GB_EXTERN u32 gb_crc32 ( void const * data , isize len )
@@ -1961,10 +1963,10 @@ GB_EXTERN u32 gb_crc32 ( void const * data , isize len )
 
 **Native result:** `u32`.
 
-**Call shape:**
+**Call shape [`gb_crc32`](../hash.lm2#L430):**
 
 ```lm2
-hash\gb\crc32(data := input_data; len := input_len)
+hash\gb\crc32(input_data input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1979,10 +1981,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `void const *` | Parameter of the source C declaration. |
-| `len` | `isize` | Parameter of the source C declaration. |
+| `data` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
+| `len` | `c.isize` | — |
 
 ```c
 GB_EXTERN u64 gb_crc64 ( void const * data , isize len )
@@ -1990,10 +1992,10 @@ GB_EXTERN u64 gb_crc64 ( void const * data , isize len )
 
 **Native result:** `u64`.
 
-**Call shape:**
+**Call shape [`gb_crc64`](../hash.lm2#L460):**
 
 ```lm2
-hash\gb\crc64(data := input_data; len := input_len)
+hash\gb\crc64(input_data input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2008,13 +2010,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAllocator` | Parameter of the source C declaration. |
-| `ptr` | `void *` | Parameter of the source C declaration. |
-| `old_size` | `isize` | Parameter of the source C declaration. |
-| `new_size` | `isize` | Parameter of the source C declaration. |
-| `alignment` | `isize` | Parameter of the source C declaration. |
+| `a` | `c.gbAllocator` | — |
+| `ptr` | `@` | — |
+| `old_size` | `c.isize` | — |
+| `new_size` | `c.isize` | — |
+| `alignment` | `c.isize` | — |
 
 ```c
 GB_DEF void * gb_default_resize_align ( gbAllocator a , void * ptr , isize old_size , isize new_size , isize alignment )
@@ -2024,10 +2026,10 @@ Use this if you don't need a "fancy" resize allocation
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`gb_default_resize_align`](../os.lm2#L1814):**
 
 ```lm2
-os\gb\default_resize_align(a := input_a; ptr := input_ptr; old_size := input_old_size; new_size := input_new_size; alignment := input_alignment)
+os\gb\default_resize_align(input_a input_ptr input_old_size input_new_size input_alignment)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2040,9 +2042,9 @@ Source: [gb.h:1137](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `char` | Parameter of the source C declaration. |
+| `c` | `char` | — |
 
 ```c
 GB_DEF i32 gb_digit_to_int ( char c )
@@ -2050,10 +2052,10 @@ GB_DEF i32 gb_digit_to_int ( char c )
 
 **Native result:** `i32`.
 
-**Call shape:**
+**Call shape [`gb_digit_to_int`](../os.lm2#L1790):**
 
 ```lm2
-os\gb\digit_to_int(c := input_c)
+os\gb\digit_to_int(input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2068,9 +2070,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filepath` | `char const *` | Parameter of the source C declaration. |
+| `filepath` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
 
 ```c
 GB_DEF gbDllHandle gb_dll_load ( char const * filepath )
@@ -2082,10 +2084,10 @@ DLL Handling
 
 **Native result:** `gbDllHandle`.
 
-**Call shape:**
+**Call shape [`gb_dll_load`](../os.lm2#L1641):**
 
 ```lm2
-os\gb\dll_load(filepath := input_filepath)
+os\gb\dll_load(input_filepath)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2098,10 +2100,10 @@ Source: [gb.h:8649](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dll` | `gbDllHandle` | Parameter of the source C declaration. |
-| `proc_name` | `char const *` | Parameter of the source C declaration. |
+| `dll` | `c.gbDllHandle` | — |
+| `proc_name` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
 
 ```c
 GB_DEF gbDllProc gb_dll_proc_address ( gbDllHandle dll , char const * proc_name )
@@ -2109,10 +2111,10 @@ GB_DEF gbDllProc gb_dll_proc_address ( gbDllHandle dll , char const * proc_name 
 
 **Native result:** `gbDllProc`.
 
-**Call shape:**
+**Call shape [`gb_dll_proc_address`](../os.lm2#L1826):**
 
 ```lm2
-os\gb\dll_proc_address(dll := input_dll; proc_name := input_proc_name)
+os\gb\dll_proc_address(input_dll input_proc_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2127,9 +2129,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dll` | `gbDllHandle` | Parameter of the source C declaration. |
+| `dll` | `c.gbDllHandle` | — |
 
 ```c
 GB_DEF void gb_dll_unload ( gbDllHandle dll )
@@ -2137,10 +2139,10 @@ GB_DEF void gb_dll_unload ( gbDllHandle dll )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_dll_unload`](../os.lm2#L1571):**
 
 ```lm2
-os\gb\dll_unload(dll := input_dll)
+os\gb\dll_unload(input_dll)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2155,9 +2157,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `i` | `u16` | Parameter of the source C declaration. |
+| `i` | `c.u16` | — |
 
 ```c
 GB_DEF u16 gb_endian_swap16 ( u16 i )
@@ -2165,10 +2167,10 @@ GB_DEF u16 gb_endian_swap16 ( u16 i )
 
 **Native result:** `u16`.
 
-**Call shape:**
+**Call shape [`gb_endian_swap16`](../os.lm2#L1691):**
 
 ```lm2
-os\gb\endian_swap16(i := input_i)
+os\gb\endian_swap16(input_i)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2183,9 +2185,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `i` | `u32` | Parameter of the source C declaration. |
+| `i` | `c.u32` | — |
 
 ```c
 GB_DEF u32 gb_endian_swap32 ( u32 i )
@@ -2193,10 +2195,10 @@ GB_DEF u32 gb_endian_swap32 ( u32 i )
 
 **Native result:** `u32`.
 
-**Call shape:**
+**Call shape [`gb_endian_swap32`](../os.lm2#L1709):**
 
 ```lm2
-os\gb\endian_swap32(i := input_i)
+os\gb\endian_swap32(input_i)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2211,9 +2213,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `i` | `u64` | Parameter of the source C declaration. |
+| `i` | `c.u64` | — |
 
 ```c
 GB_DEF u64 gb_endian_swap64 ( u64 i )
@@ -2221,10 +2223,10 @@ GB_DEF u64 gb_endian_swap64 ( u64 i )
 
 **Native result:** `u64`.
 
-**Call shape:**
+**Call shape [`gb_endian_swap64`](../os.lm2#L1727):**
 
 ```lm2
-os\gb\endian_swap64(i := input_i)
+os\gb\endian_swap64(input_i)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2239,9 +2241,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `code` | `u32` | Parameter of the source C declaration. |
+| `code` | `c.u32` | — |
 
 ```c
 GB_DEF void gb_exit ( u32 code )
@@ -2249,10 +2251,10 @@ GB_DEF void gb_exit ( u32 code )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_exit`](../os.lm2#L1700):**
 
 ```lm2
-os\gb\exit(code := input_code)
+os\gb\exit(input_code)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2267,9 +2269,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `gbFile *` | Parameter of the source C declaration. |
+| `file` | `@c.gbFile` | — |
 
 ```c
 GB_DEF gbFileError gb_file_close ( gbFile * file )
@@ -2277,10 +2279,10 @@ GB_DEF gbFileError gb_file_close ( gbFile * file )
 
 **Native result:** `gbFileError`.
 
-**Call shape:**
+**Call shape [`gb_file_close`](../fs.lm2#L1947):**
 
 ```lm2
-fs\gb\file_close(file := input_file)
+fs\gb\file_close(input_file)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2295,11 +2297,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `existing_filename` | `char const *` | Parameter of the source C declaration. |
-| `new_filename` | `char const *` | Parameter of the source C declaration. |
-| `fail_if_exists` | `b32` | Parameter of the source C declaration. |
+| `existing_filename` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `new_filename` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `fail_if_exists` | `c.b32` | — |
 
 ```c
 GB_DEF b32 gb_file_copy ( char const * existing_filename , char const * new_filename , b32 fail_if_exists )
@@ -2307,10 +2309,10 @@ GB_DEF b32 gb_file_copy ( char const * existing_filename , char const * new_file
 
 **Native result:** `b32`.
 
-**Call shape:**
+**Call shape [`gb_file_copy`](../fs.lm2#L1750):**
 
 ```lm2
-fs\gb\file_copy(existing_filename := input_existing_filename; new_filename := input_new_filename; fail_if_exists := input_fail_if_exists)
+fs\gb\file_copy(input_existing_filename input_new_filename input_fail_if_exists)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2325,10 +2327,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `gbFile *` | Parameter of the source C declaration. |
-| `filename` | `char const *` | Parameter of the source C declaration. |
+| `file` | `@c.gbFile` | — |
+| `filename` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
 
 ```c
 GB_DEF gbFileError gb_file_create ( gbFile * file , char const * filename )
@@ -2336,10 +2338,10 @@ GB_DEF gbFileError gb_file_create ( gbFile * file , char const * filename )
 
 **Native result:** `gbFileError`.
 
-**Call shape:**
+**Call shape [`gb_file_create`](../fs.lm2#L1826):**
 
 ```lm2
-fs\gb\file_create(file := input_file; filename := input_filename)
+fs\gb\file_create(input_file input_filename)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2354,9 +2356,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filepath` | `char const *` | Parameter of the source C declaration. |
+| `filepath` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
 
 ```c
 GB_DEF b32 gb_file_exists ( char const * filepath )
@@ -2366,10 +2368,10 @@ Should these have different na,es as they do not take in a gbFile * ???
 
 **Native result:** `b32`.
 
-**Call shape:**
+**Call shape [`gb_file_exists`](../fs.lm2#L1713):**
 
 ```lm2
-fs\gb\file_exists(filepath := input_filepath)
+fs\gb\file_exists(input_filepath)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2382,9 +2384,9 @@ Source: [gb.h:2056](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fc` | `gbFileContents *` | Parameter of the source C declaration. |
+| `fc` | `@c.gbFileContents` | — |
 
 ```c
 GB_DEF void gb_file_free_contents ( gbFileContents * fc )
@@ -2392,10 +2394,10 @@ GB_DEF void gb_file_free_contents ( gbFileContents * fc )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_file_free_contents`](../fs.lm2#L1984):**
 
 ```lm2
-fs\gb\file_free_contents(fc := input_fc)
+fs\gb\file_free_contents(input_fc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2410,9 +2412,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `std` | `gbFileStandardType` | Parameter of the source C declaration. |
+| `std` | `c.gbFileStandardType` | — |
 
 ```c
 GB_DEF gbFile * const gb_file_get_standard ( gbFileStandardType std )
@@ -2420,10 +2422,10 @@ GB_DEF gbFile * const gb_file_get_standard ( gbFileStandardType std )
 
 **Native result:** `gbFile * const`.
 
-**Call shape:**
+**Call shape [`gb_file_get_standard`](../fs.lm2#L1682):**
 
 ```lm2
-fs\gb\file_get_standard(std := input_std)
+fs\gb\file_get_standard(input_std)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2438,9 +2440,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `gbFile *` | Parameter of the source C declaration. |
+| `file` | `@c.gbFile` | — |
 
 ```c
 GB_DEF b32 gb_file_has_changed ( gbFile * file )
@@ -2448,10 +2450,10 @@ GB_DEF b32 gb_file_has_changed ( gbFile * file )
 
 **Native result:** `b32`.
 
-**Call shape:**
+**Call shape [`gb_file_has_changed`](../fs.lm2#L1938):**
 
 ```lm2
-fs\gb\file_has_changed(file := input_file)
+fs\gb\file_has_changed(input_file)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2466,9 +2468,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filepath` | `char const *` | Parameter of the source C declaration. |
+| `filepath` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
 
 ```c
 GB_DEF gbFileTime gb_file_last_write_time ( char const * filepath )
@@ -2476,10 +2478,10 @@ GB_DEF gbFileTime gb_file_last_write_time ( char const * filepath )
 
 **Native result:** `gbFileTime`.
 
-**Call shape:**
+**Call shape [`gb_file_last_write_time`](../fs.lm2#L1722):**
 
 ```lm2
-fs\gb\file_last_write_time(filepath := input_filepath)
+fs\gb\file_last_write_time(input_filepath)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2494,10 +2496,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `existing_filename` | `char const *` | Parameter of the source C declaration. |
-| `new_filename` | `char const *` | Parameter of the source C declaration. |
+| `existing_filename` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `new_filename` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
 
 ```c
 GB_DEF b32 gb_file_move ( char const * existing_filename , char const * new_filename )
@@ -2505,10 +2507,10 @@ GB_DEF b32 gb_file_move ( char const * existing_filename , char const * new_file
 
 **Native result:** `b32`.
 
-**Call shape:**
+**Call shape [`gb_file_move`](../fs.lm2#L1694):**
 
 ```lm2
-fs\gb\file_move(existing_filename := input_existing_filename; new_filename := input_new_filename)
+fs\gb\file_move(input_existing_filename input_new_filename)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2523,9 +2525,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `gbFile *` | Parameter of the source C declaration. |
+| `file` | `@c.gbFile` | — |
 
 ```c
 GB_DEF char const * gb_file_name ( gbFile * file )
@@ -2533,10 +2535,10 @@ GB_DEF char const * gb_file_name ( gbFile * file )
 
 **Native result:** `char const *`.
 
-**Call shape:**
+**Call shape [`gb_file_name`](../fs.lm2#L1975):**
 
 ```lm2
-fs\gb\file_name(file := input_file)
+fs\gb\file_name(input_file)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2551,12 +2553,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `gbFile *` | Parameter of the source C declaration. |
-| `fd` | `gbFileDescriptor` | Parameter of the source C declaration. |
-| `ops` | `gbFileOperations` | Parameter of the source C declaration. |
-| `filename` | `char const *` | Parameter of the source C declaration. |
+| `file` | `@c.gbFile` | — |
+| `fd` | `c.gbFileDescriptor` | — |
+| `ops` | `c.gbFileOperations` | — |
+| `filename` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
 
 ```c
 GB_DEF gbFileError gb_file_new ( gbFile * file , gbFileDescriptor fd , gbFileOperations ops , char const * filename )
@@ -2564,10 +2566,10 @@ GB_DEF gbFileError gb_file_new ( gbFile * file , gbFileDescriptor fd , gbFileOpe
 
 **Native result:** `gbFileError`.
 
-**Call shape:**
+**Call shape [`gb_file_new`](../fs.lm2#L1766):**
 
 ```lm2
-fs\gb\file_new(file := input_file; fd := input_fd; ops := input_ops; filename := input_filename)
+fs\gb\file_new(input_file input_fd input_ops input_filename)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2582,10 +2584,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `gbFile *` | Parameter of the source C declaration. |
-| `filename` | `char const *` | Parameter of the source C declaration. |
+| `file` | `@c.gbFile` | — |
+| `filename` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
 
 ```c
 GB_DEF gbFileError gb_file_open ( gbFile * file , char const * filename )
@@ -2593,10 +2595,10 @@ GB_DEF gbFileError gb_file_open ( gbFile * file , char const * filename )
 
 **Native result:** `gbFileError`.
 
-**Call shape:**
+**Call shape [`gb_file_open`](../fs.lm2#L1832):**
 
 ```lm2
-fs\gb\file_open(file := input_file; filename := input_filename)
+fs\gb\file_open(input_file input_filename)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2611,11 +2613,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `gbFile *` | Parameter of the source C declaration. |
-| `mode` | `gbFileMode` | Parameter of the source C declaration. |
-| `filename` | `char const *` | Parameter of the source C declaration. |
+| `file` | `@c.gbFile` | — |
+| `mode` | `c.gbFileMode` | — |
+| `filename` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
 
 ```c
 GB_DEF gbFileError gb_file_open_mode ( gbFile * file , gbFileMode mode , char const * filename )
@@ -2623,10 +2625,10 @@ GB_DEF gbFileError gb_file_open_mode ( gbFile * file , gbFileMode mode , char co
 
 **Native result:** `gbFileError`.
 
-**Call shape:**
+**Call shape [`gb_file_open_mode`](../fs.lm2#L1780):**
 
 ```lm2
-fs\gb\file_open_mode(file := input_file; mode := input_mode; filename := input_filename)
+fs\gb\file_open_mode(input_file input_mode input_filename)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2641,11 +2643,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `gbFile *` | Parameter of the source C declaration. |
-| `buffer` | `void *` | Parameter of the source C declaration. |
-| `size` | `isize` | Parameter of the source C declaration. |
+| `file` | `@c.gbFile` | — |
+| `buffer` | `@` | — |
+| `size` | `c.isize` | — |
 
 ```c
 GB_DEF b32 gb_file_read ( gbFile * file , void * buffer , isize size )
@@ -2653,10 +2655,10 @@ GB_DEF b32 gb_file_read ( gbFile * file , void * buffer , isize size )
 
 **Native result:** `b32`.
 
-**Call shape:**
+**Call shape [`gb_file_read`](../fs.lm2#L1894):**
 
 ```lm2
-fs\gb\file_read(file := input_file; buffer := input_buffer; size := input_size)
+fs\gb\file_read(input_file input_buffer input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2671,12 +2673,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `gbFile *` | Parameter of the source C declaration. |
-| `buffer` | `void *` | Parameter of the source C declaration. |
-| `size` | `isize` | Parameter of the source C declaration. |
-| `offset` | `i64` | Parameter of the source C declaration. |
+| `file` | `@c.gbFile` | — |
+| `buffer` | `@` | — |
+| `size` | `c.isize` | — |
+| `offset` | `c.i64` | — |
 
 ```c
 GB_DEF b32 gb_file_read_at ( gbFile * file , void * buffer , isize size , i64 offset )
@@ -2684,10 +2686,10 @@ GB_DEF b32 gb_file_read_at ( gbFile * file , void * buffer , isize size , i64 of
 
 **Native result:** `b32`.
 
-**Call shape:**
+**Call shape [`gb_file_read_at`](../fs.lm2#L1910):**
 
 ```lm2
-fs\gb\file_read_at(file := input_file; buffer := input_buffer; size := input_size; offset := input_offset)
+fs\gb\file_read_at(input_file input_buffer input_size input_offset)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2702,13 +2704,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `gbFile *` | Parameter of the source C declaration. |
-| `buffer` | `void *` | Parameter of the source C declaration. |
-| `size` | `isize` | Parameter of the source C declaration. |
-| `offset` | `i64` | Parameter of the source C declaration. |
-| `bytes_read` | `isize *` | Parameter of the source C declaration. |
+| `file` | `@c.gbFile` | — |
+| `buffer` | `@` | — |
+| `size` | `c.isize` | — |
+| `offset` | `c.i64` | — |
+| `bytes_read` | `@c.isize` | — |
 
 ```c
 GB_DEF b32 gb_file_read_at_check ( gbFile * file , void * buffer , isize size , i64 offset , isize * bytes_read )
@@ -2716,10 +2718,10 @@ GB_DEF b32 gb_file_read_at_check ( gbFile * file , void * buffer , isize size , 
 
 **Native result:** `b32`.
 
-**Call shape:**
+**Call shape [`gb_file_read_at_check`](../fs.lm2#L1928):**
 
 ```lm2
-fs\gb\file_read_at_check(file := input_file; buffer := input_buffer; size := input_size; offset := input_offset; bytes_read := input_bytes_read)
+fs\gb\file_read_at_check(input_file input_buffer input_size input_offset input_bytes_read)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2734,11 +2736,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAllocator` | Parameter of the source C declaration. |
-| `zero_terminate` | `b32` | Parameter of the source C declaration. |
-| `filepath` | `char const *` | Parameter of the source C declaration. |
+| `a` | `c.gbAllocator` | — |
+| `zero_terminate` | `c.b32` | — |
+| `filepath` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
 
 ```c
 GB_DEF gbFileContents gb_file_read_contents ( gbAllocator a , b32 zero_terminate , char const * filepath )
@@ -2746,10 +2748,10 @@ GB_DEF gbFileContents gb_file_read_contents ( gbAllocator a , b32 zero_terminate
 
 **Native result:** `gbFileContents`.
 
-**Call shape:**
+**Call shape [`gb_file_read_contents`](../fs.lm2#L1736):**
 
 ```lm2
-fs\gb\file_read_contents(a := input_a; zero_terminate := input_zero_terminate; filepath := input_filepath)
+fs\gb\file_read_contents(input_a input_zero_terminate input_filepath)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2764,9 +2766,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `char const *` | Parameter of the source C declaration. |
+| `filename` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
 
 ```c
 GB_DEF b32 gb_file_remove ( char const * filename )
@@ -2774,10 +2776,10 @@ GB_DEF b32 gb_file_remove ( char const * filename )
 
 **Native result:** `b32`.
 
-**Call shape:**
+**Call shape [`gb_file_remove`](../fs.lm2#L1703):**
 
 ```lm2
-fs\gb\file_remove(filename := input_filename)
+fs\gb\file_remove(input_filename)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2792,10 +2794,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `gbFile *` | Parameter of the source C declaration. |
-| `offset` | `i64` | Parameter of the source C declaration. |
+| `file` | `@c.gbFile` | — |
+| `offset` | `c.i64` | — |
 
 ```c
 GB_DEF i64 gb_file_seek ( gbFile * file , i64 offset )
@@ -2803,10 +2805,10 @@ GB_DEF i64 gb_file_seek ( gbFile * file , i64 offset )
 
 **Native result:** `i64`.
 
-**Call shape:**
+**Call shape [`gb_file_seek`](../fs.lm2#L1803):**
 
 ```lm2
-fs\gb\file_seek(file := input_file; offset := input_offset)
+fs\gb\file_seek(input_file input_offset)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2821,9 +2823,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `gbFile *` | Parameter of the source C declaration. |
+| `file` | `@c.gbFile` | — |
 
 ```c
 GB_DEF i64 gb_file_seek_to_end ( gbFile * file )
@@ -2831,10 +2833,10 @@ GB_DEF i64 gb_file_seek_to_end ( gbFile * file )
 
 **Native result:** `i64`.
 
-**Call shape:**
+**Call shape [`gb_file_seek_to_end`](../fs.lm2#L1956):**
 
 ```lm2
-fs\gb\file_seek_to_end(file := input_file)
+fs\gb\file_seek_to_end(input_file)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2849,9 +2851,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `gbFile *` | Parameter of the source C declaration. |
+| `file` | `@c.gbFile` | — |
 
 ```c
 GB_DEF i64 gb_file_size ( gbFile * file )
@@ -2859,10 +2861,10 @@ GB_DEF i64 gb_file_size ( gbFile * file )
 
 **Native result:** `i64`.
 
-**Call shape:**
+**Call shape [`gb_file_size`](../fs.lm2#L1961):**
 
 ```lm2
-fs\gb\file_size(file := input_file)
+fs\gb\file_size(input_file)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2877,10 +2879,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `gbFile *` | Parameter of the source C declaration. |
-| `bytes` | `i64` | Parameter of the source C declaration. |
+| `file` | `@c.gbFile` | — |
+| `bytes` | `c.i64` | — |
 
 ```c
 GB_DEF i64 gb_file_skip ( gbFile * file , i64 bytes )
@@ -2888,10 +2890,10 @@ GB_DEF i64 gb_file_skip ( gbFile * file , i64 bytes )
 
 **Native result:** `i64`.
 
-**Call shape:**
+**Call shape [`gb_file_skip`](../fs.lm2#L1792):**
 
 ```lm2
-fs\gb\file_skip(file := input_file; bytes := input_bytes)
+fs\gb\file_skip(input_file input_bytes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2906,9 +2908,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `gbFile *` | Parameter of the source C declaration. |
+| `file` | `@c.gbFile` | — |
 
 ```c
 GB_DEF i64 gb_file_tell ( gbFile * file )
@@ -2916,10 +2918,10 @@ GB_DEF i64 gb_file_tell ( gbFile * file )
 
 **Native result:** `i64`.
 
-**Call shape:**
+**Call shape [`gb_file_tell`](../fs.lm2#L1966):**
 
 ```lm2
-fs\gb\file_tell(file := input_file)
+fs\gb\file_tell(input_file)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2934,10 +2936,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `gbFile *` | Parameter of the source C declaration. |
-| `size` | `i64` | Parameter of the source C declaration. |
+| `file` | `@c.gbFile` | — |
+| `size` | `c.i64` | — |
 
 ```c
 GB_DEF gbFileError gb_file_truncate ( gbFile * file , i64 size )
@@ -2945,10 +2947,10 @@ GB_DEF gbFileError gb_file_truncate ( gbFile * file , i64 size )
 
 **Native result:** `gbFileError`.
 
-**Call shape:**
+**Call shape [`gb_file_truncate`](../fs.lm2#L1814):**
 
 ```lm2
-fs\gb\file_truncate(file := input_file; size := input_size)
+fs\gb\file_truncate(input_file input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2963,11 +2965,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `gbFile *` | Parameter of the source C declaration. |
-| `buffer` | `void const *` | Parameter of the source C declaration. |
-| `size` | `isize` | Parameter of the source C declaration. |
+| `file` | `@c.gbFile` | — |
+| `buffer` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
+| `size` | `c.isize` | — |
 
 ```c
 GB_DEF b32 gb_file_write ( gbFile * file , void const * buffer , isize size )
@@ -2975,10 +2977,10 @@ GB_DEF b32 gb_file_write ( gbFile * file , void const * buffer , isize size )
 
 **Native result:** `b32`.
 
-**Call shape:**
+**Call shape [`gb_file_write`](../fs.lm2#L1864):**
 
 ```lm2
-fs\gb\file_write(file := input_file; buffer := input_buffer; size := input_size)
+fs\gb\file_write(input_file input_buffer input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2993,12 +2995,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `gbFile *` | Parameter of the source C declaration. |
-| `buffer` | `void const *` | Parameter of the source C declaration. |
-| `size` | `isize` | Parameter of the source C declaration. |
-| `offset` | `i64` | Parameter of the source C declaration. |
+| `file` | `@c.gbFile` | — |
+| `buffer` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
+| `size` | `c.isize` | — |
+| `offset` | `c.i64` | — |
 
 ```c
 GB_DEF b32 gb_file_write_at ( gbFile * file , void const * buffer , isize size , i64 offset )
@@ -3006,10 +3008,10 @@ GB_DEF b32 gb_file_write_at ( gbFile * file , void const * buffer , isize size ,
 
 **Native result:** `b32`.
 
-**Call shape:**
+**Call shape [`gb_file_write_at`](../fs.lm2#L1880):**
 
 ```lm2
-fs\gb\file_write_at(file := input_file; buffer := input_buffer; size := input_size; offset := input_offset)
+fs\gb\file_write_at(input_file input_buffer input_size input_offset)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3024,13 +3026,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `gbFile *` | Parameter of the source C declaration. |
-| `buffer` | `void const *` | Parameter of the source C declaration. |
-| `size` | `isize` | Parameter of the source C declaration. |
-| `offset` | `i64` | Parameter of the source C declaration. |
-| `bytes_written` | `isize *` | Parameter of the source C declaration. |
+| `file` | `@c.gbFile` | — |
+| `buffer` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
+| `size` | `c.isize` | — |
+| `offset` | `c.i64` | — |
+| `bytes_written` | `@c.isize` | — |
 
 ```c
 GB_DEF b32 gb_file_write_at_check ( gbFile * file , void const * buffer , isize size , i64 offset , isize * bytes_written )
@@ -3038,10 +3040,10 @@ GB_DEF b32 gb_file_write_at_check ( gbFile * file , void const * buffer , isize 
 
 **Native result:** `b32`.
 
-**Call shape:**
+**Call shape [`gb_file_write_at_check`](../fs.lm2#L1850):**
 
 ```lm2
-fs\gb\file_write_at_check(file := input_file; buffer := input_buffer; size := input_size; offset := input_offset; bytes_written := input_bytes_written)
+fs\gb\file_write_at_check(input_file input_buffer input_size input_offset input_bytes_written)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3056,10 +3058,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `void const *` | Parameter of the source C declaration. |
-| `len` | `isize` | Parameter of the source C declaration. |
+| `data` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
+| `len` | `c.isize` | — |
 
 ```c
 GB_EXTERN u32 gb_fnv32 ( void const * data , isize len )
@@ -3067,10 +3069,10 @@ GB_EXTERN u32 gb_fnv32 ( void const * data , isize len )
 
 **Native result:** `u32`.
 
-**Call shape:**
+**Call shape [`gb_fnv32`](../hash.lm2#L436):**
 
 ```lm2
-hash\gb\fnv32(data := input_data; len := input_len)
+hash\gb\fnv32(input_data input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3085,10 +3087,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `void const *` | Parameter of the source C declaration. |
-| `len` | `isize` | Parameter of the source C declaration. |
+| `data` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
+| `len` | `c.isize` | — |
 
 ```c
 GB_EXTERN u32 gb_fnv32a ( void const * data , isize len )
@@ -3096,10 +3098,10 @@ GB_EXTERN u32 gb_fnv32a ( void const * data , isize len )
 
 **Native result:** `u32`.
 
-**Call shape:**
+**Call shape [`gb_fnv32a`](../hash.lm2#L442):**
 
 ```lm2
-hash\gb\fnv32a(data := input_data; len := input_len)
+hash\gb\fnv32a(input_data input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3114,10 +3116,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `void const *` | Parameter of the source C declaration. |
-| `len` | `isize` | Parameter of the source C declaration. |
+| `data` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
+| `len` | `c.isize` | — |
 
 ```c
 GB_EXTERN u64 gb_fnv64 ( void const * data , isize len )
@@ -3125,10 +3127,10 @@ GB_EXTERN u64 gb_fnv64 ( void const * data , isize len )
 
 **Native result:** `u64`.
 
-**Call shape:**
+**Call shape [`gb_fnv64`](../hash.lm2#L466):**
 
 ```lm2
-hash\gb\fnv64(data := input_data; len := input_len)
+hash\gb\fnv64(input_data input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3143,10 +3145,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `void const *` | Parameter of the source C declaration. |
-| `len` | `isize` | Parameter of the source C declaration. |
+| `data` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
+| `len` | `c.isize` | — |
 
 ```c
 GB_EXTERN u64 gb_fnv64a ( void const * data , isize len )
@@ -3154,10 +3156,10 @@ GB_EXTERN u64 gb_fnv64a ( void const * data , isize len )
 
 **Native result:** `u64`.
 
-**Call shape:**
+**Call shape [`gb_fnv64a`](../hash.lm2#L472):**
 
 ```lm2
-hash\gb\fnv64a(data := input_data; len := input_len)
+hash\gb\fnv64a(input_data input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3172,13 +3174,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `gbFile *` | Parameter of the source C declaration. |
-| `fmt` | `char const *` | Parameter of the source C declaration. |
-| `varargs` | `...` | Parameter of the source C declaration. |
+| `f` | `@c.gbFile` | — |
+| `fmt` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `varargs` | `[]lmx` | — |
 
-Additional arguments are variadic; a concrete native specialization is required.
+The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
 ```c
 GB_DEF isize gb_fprintf ( gbFile * f , char const * fmt , ... ) GB_PRINTF_ARGS ( 2 )
@@ -3186,7 +3188,7 @@ GB_DEF isize gb_fprintf ( gbFile * f , char const * fmt , ... ) GB_PRINTF_ARGS (
 
 **Native result:** `isize`.
 
-**Call form:** variadic arguments require a finite typed specialization
+**Call form `gb_fprintf`:** variadic arguments require a finite typed specialization
 
 Source: [gb.h:2090](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2090)
 
@@ -3198,11 +3200,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `gbFile *` | Parameter of the source C declaration. |
-| `fmt` | `char const *` | Parameter of the source C declaration. |
-| `va` | `va_list` | Parameter of the source C declaration. |
+| `f` | `@c.gbFile` | — |
+| `fmt` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `va` | `c.va_list` | — |
 
 ```c
 GB_DEF isize gb_fprintf_va ( gbFile * f , char const * fmt , va_list va )
@@ -3210,10 +3212,10 @@ GB_DEF isize gb_fprintf_va ( gbFile * f , char const * fmt , va_list va )
 
 **Native result:** `isize`.
 
-**Call shape:**
+**Call shape [`gb_fprintf_va`](../text.lm2#L3309):**
 
 ```lm2
-text\gb\fprintf_va(f := input_f; fmt := input_fmt; va := input_va)
+text\gb\fprintf_va(input_f input_fmt input_va)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3228,10 +3230,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAllocator` | Parameter of the source C declaration. |
-| `ptr` | `void *` | Parameter of the source C declaration. |
+| `a` | `c.gbAllocator` | — |
+| `ptr` | `@` | — |
 
 ```c
 GB_DEF void gb_free ( gbAllocator a , void * ptr )
@@ -3239,10 +3241,10 @@ GB_DEF void gb_free ( gbAllocator a , void * ptr )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_free`](../os.lm2#L3804):**
 
 ```lm2
-os\memory\gb\free(a := input_a; ptr := input_ptr)
+os\memory\gb\free(input_a input_ptr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3257,9 +3259,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAllocator` | Parameter of the source C declaration. |
+| `a` | `c.gbAllocator` | — |
 
 ```c
 GB_DEF void gb_free_all ( gbAllocator a )
@@ -3267,10 +3269,10 @@ GB_DEF void gb_free_all ( gbAllocator a )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_free_all`](../os.lm2#L3709):**
 
 ```lm2
-os\memory\gb\free_all(a := input_a)
+os\memory\gb\free_all(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3285,9 +3287,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fl` | `gbFreeList *` | Parameter of the source C declaration. |
+| `fl` | `@c.gbFreeList` | — |
 
 ```c
 GB_DEF gbAllocator gb_free_list_allocator ( gbFreeList * fl )
@@ -3297,10 +3299,10 @@ Allocation Types: alloc, free, free_all, resize
 
 **Native result:** `gbAllocator`.
 
-**Call shape:**
+**Call shape [`gb_free_list_allocator`](../os.lm2#L4173):**
 
 ```lm2
-os\memory\gb\free_list_allocator(fl := input_fl)
+os\memory\gb\free_list_allocator(input_fl)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3313,15 +3315,15 @@ Source: [gb.h:1266](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `allocator_data` | `void *` | Parameter of the source C declaration. |
-| `type` | `gbAllocationType` | Parameter of the source C declaration. |
-| `size` | `isize` | Parameter of the source C declaration. |
-| `alignment` | `isize` | Parameter of the source C declaration. |
-| `old_memory` | `void *` | Parameter of the source C declaration. |
-| `old_size` | `isize` | Parameter of the source C declaration. |
-| `flags` | `u64` | Parameter of the source C declaration. |
+| `allocator_data` | `@` | — |
+| `type` | `c.gbAllocationType` | — |
+| `size` | `c.isize` | — |
+| `alignment` | `c.isize` | — |
+| `old_memory` | `@` | — |
+| `old_size` | `c.isize` | — |
+| `flags` | `c.u64` | — |
 
 ```c
 extern void * gb_free_list_allocator_proc ( void * allocator_data , gbAllocationType type , isize size , isize alignment , void * old_memory , isize old_size , u64 flags )
@@ -3329,10 +3331,10 @@ extern void * gb_free_list_allocator_proc ( void * allocator_data , gbAllocation
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`gb_free_list_allocator_proc`](../os.lm2#L3906):**
 
 ```lm2
-os\memory\gb\free_list_allocator_proc(allocator_data := input_allocator_data; type := input_type; size := input_size; alignment := input_alignment; old_memory := input_old_memory; old_size := input_old_size; flags := input_flags)
+os\memory\gb\free_list_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3347,11 +3349,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fl` | `gbFreeList *` | Parameter of the source C declaration. |
-| `start` | `void *` | Parameter of the source C declaration. |
-| `size` | `isize` | Parameter of the source C declaration. |
+| `fl` | `@c.gbFreeList` | — |
+| `start` | `@` | — |
+| `size` | `c.isize` | — |
 
 ```c
 GB_DEF void gb_free_list_init ( gbFreeList * fl , void * start , isize size )
@@ -3359,10 +3361,10 @@ GB_DEF void gb_free_list_init ( gbFreeList * fl , void * start , isize size )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_free_list_init`](../os.lm2#L4085):**
 
 ```lm2
-os\memory\gb\free_list_init(fl := input_fl; start := input_start; size := input_size)
+os\memory\gb\free_list_init(input_fl input_start input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3377,11 +3379,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fl` | `gbFreeList *` | Parameter of the source C declaration. |
-| `backing` | `gbAllocator` | Parameter of the source C declaration. |
-| `size` | `isize` | Parameter of the source C declaration. |
+| `fl` | `@c.gbFreeList` | — |
+| `backing` | `c.gbAllocator` | — |
+| `size` | `c.isize` | — |
 
 ```c
 GB_DEF void gb_free_list_init_from_allocator ( gbFreeList * fl , gbAllocator backing , isize size )
@@ -3389,10 +3391,10 @@ GB_DEF void gb_free_list_init_from_allocator ( gbFreeList * fl , gbAllocator bac
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_free_list_init_from_allocator`](../os.lm2#L4072):**
 
 ```lm2
-os\memory\gb\free_list_init_from_allocator(fl := input_fl; backing := input_backing; size := input_size)
+os\memory\gb\free_list_init_from_allocator(input_fl input_backing input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3417,7 +3419,7 @@ Probably use a custom heap allocator system that doesn't depend on malloc/free B
 
 **Native result:** `gbAllocator`.
 
-**Call shape:**
+**Call shape [`gb_heap_allocator`](../os.lm2#L4128):**
 
 ```lm2
 os\memory\gb\heap_allocator()
@@ -3433,15 +3435,15 @@ Source: [gb.h:1142](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `allocator_data` | `void *` | Parameter of the source C declaration. |
-| `type` | `gbAllocationType` | Parameter of the source C declaration. |
-| `size` | `isize` | Parameter of the source C declaration. |
-| `alignment` | `isize` | Parameter of the source C declaration. |
-| `old_memory` | `void *` | Parameter of the source C declaration. |
-| `old_size` | `isize` | Parameter of the source C declaration. |
-| `flags` | `u64` | Parameter of the source C declaration. |
+| `allocator_data` | `@` | — |
+| `type` | `c.gbAllocationType` | — |
+| `size` | `c.isize` | — |
+| `alignment` | `c.isize` | — |
+| `old_memory` | `@` | — |
+| `old_size` | `c.isize` | — |
+| `flags` | `c.u64` | — |
 
 ```c
 extern void * gb_heap_allocator_proc ( void * allocator_data , gbAllocationType type , isize size , isize alignment , void * old_memory , isize old_size , u64 flags )
@@ -3449,10 +3451,10 @@ extern void * gb_heap_allocator_proc ( void * allocator_data , gbAllocationType 
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`gb_heap_allocator_proc`](../os.lm2#L3917):**
 
 ```lm2
-os\memory\gb\heap_allocator_proc(allocator_data := input_allocator_data; type := input_type; size := input_size; alignment := input_alignment; old_memory := input_old_memory; old_size := input_old_size; flags := input_flags)
+os\memory\gb\heap_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3467,9 +3469,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `char` | Parameter of the source C declaration. |
+| `c` | `char` | — |
 
 ```c
 GB_DEF i32 gb_hex_digit_to_int ( char c )
@@ -3477,10 +3479,10 @@ GB_DEF i32 gb_hex_digit_to_int ( char c )
 
 **Native result:** `i32`.
 
-**Call shape:**
+**Call shape [`gb_hex_digit_to_int`](../os.lm2#L1795):**
 
 ```lm2
-os\gb\hex_digit_to_int(c := input_c)
+os\gb\hex_digit_to_int(input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3495,11 +3497,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `i64` | Parameter of the source C declaration. |
-| `string` | `char *` | Parameter of the source C declaration. |
-| `base` | `i32` | Parameter of the source C declaration. |
+| `value` | `c.i64` | — |
+| `string` | `@char` | — |
+| `base` | `c.i32` | — |
 
 ```c
 GB_DEF void gb_i64_to_str ( i64 value , char * string , i32 base )
@@ -3507,10 +3509,10 @@ GB_DEF void gb_i64_to_str ( i64 value , char * string , i32 base )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_i64_to_str`](../os.lm2#L1853):**
 
 ```lm2
-os\gb\i64_to_str(value := input_value; string := input_string; base := input_base)
+os\gb\i64_to_str(input_value input_string input_base)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3525,9 +3527,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `err` | `gbIniError const` | Parameter of the source C declaration. |
+| `err` | `c.lmx_bundles_extra_gb_gbIniError_const_cbb4eabc9d` | — |
 
 ```c
 char const * gb_ini_error_string ( gbIniError const err )
@@ -3535,10 +3537,10 @@ char const * gb_ini_error_string ( gbIniError const err )
 
 **Native result:** `char const *`.
 
-**Call shape:**
+**Call shape [`gb_ini_error_string`](../document.lm2#L21195):**
 
 ```lm2
-document\config\gb\ini_error_string(err := input_err)
+document\config\gb\ini_error_string(input_err)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3553,11 +3555,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `char const *` | Parameter of the source C declaration. |
-| `handler_func` | `gbIniHandler *` | Parameter of the source C declaration. |
-| `data` | `void *` | Parameter of the source C declaration. |
+| `filename` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `handler_func` | `@c.gbIniHandler` | — |
+| `data` | `@` | — |
 
 ```c
 gbIniError gb_ini_parse ( char const * filename , gbIniHandler * handler_func , void * data )
@@ -3565,10 +3567,10 @@ gbIniError gb_ini_parse ( char const * filename , gbIniHandler * handler_func , 
 
 **Native result:** `gbIniError`.
 
-**Call shape:**
+**Call shape [`gb_ini_parse`](../document.lm2#L21209):**
 
 ```lm2
-document\config\gb\ini_parse(filename := input_filename; handler_func := input_handler_func; data := input_data)
+document\config\gb\ini_parse(input_filename input_handler_func input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3583,11 +3585,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `FILE *` | Parameter of the source C declaration. |
-| `handler_func` | `gbIniHandler *` | Parameter of the source C declaration. |
-| `data` | `void *` | Parameter of the source C declaration. |
+| `file` | `@c.FILE` | — |
+| `handler_func` | `@c.gbIniHandler` | — |
+| `data` | `@` | — |
 
 ```c
 gbIniError gb_ini_parse_file ( FILE * file , gbIniHandler * handler_func , void * data )
@@ -3595,10 +3597,10 @@ gbIniError gb_ini_parse_file ( FILE * file , gbIniHandler * handler_func , void 
 
 **Native result:** `gbIniError`.
 
-**Call shape:**
+**Call shape [`gb_ini_parse_file`](../document.lm2#L21223):**
 
 ```lm2
-document\config\gb\ini_parse_file(file := input_file; handler_func := input_handler_func; data := input_data)
+document\config\gb\ini_parse_file(input_file input_handler_func input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3613,9 +3615,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `isize` | Parameter of the source C declaration. |
+| `x` | `c.isize` | — |
 
 ```c
 GB_DEF b32 gb_is_power_of_two ( isize x )
@@ -3627,10 +3629,10 @@ Memory
 
 **Native result:** `b32`.
 
-**Call shape:**
+**Call shape [`gb_is_power_of_two`](../os.lm2#L1630):**
 
 ```lm2
-os\gb\is_power_of_two(x := input_x)
+os\gb\is_power_of_two(input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3643,10 +3645,10 @@ Source: [gb.h:792](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d508
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `gbKeyState *` | Parameter of the source C declaration. |
-| `is_down` | `b32` | Parameter of the source C declaration. |
+| `s` | `@c.gbKeyState` | — |
+| `is_down` | `c.b32` | — |
 
 ```c
 GB_DEF void gb_key_state_update ( gbKeyState * s , b32 is_down )
@@ -3654,10 +3656,10 @@ GB_DEF void gb_key_state_update ( gbKeyState * s , b32 is_down )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_key_state_update`](../os.lm2#L2050):**
 
 ```lm2
-os\gb\key_state_update(s := input_s; is_down := input_is_down)
+os\gb\key_state_update(input_s input_is_down)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3680,7 +3682,7 @@ GB_DEF void gb_lfence ( void )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_lfence`](../os.lm2#L2258):**
 
 ```lm2
 os\gb\lfence()
@@ -3698,11 +3700,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `void const *` | Parameter of the source C declaration. |
-| `byte_value` | `u8` | Parameter of the source C declaration. |
-| `size` | `isize` | Parameter of the source C declaration. |
+| `data` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
+| `byte_value` | `c.u8` | — |
+| `size` | `c.isize` | — |
 
 ```c
 GB_DEF void const * gb_memchr ( void const * data , u8 byte_value , isize size )
@@ -3710,10 +3712,10 @@ GB_DEF void const * gb_memchr ( void const * data , u8 byte_value , isize size )
 
 **Native result:** `void const *`.
 
-**Call shape:**
+**Call shape [`gb_memchr`](../os.lm2#L3866):**
 
 ```lm2
-os\memory\gb\memchr(data := input_data; byte_value := input_byte_value; size := input_size)
+os\memory\gb\memchr(input_data input_byte_value input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3728,11 +3730,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s1` | `void const *` | Parameter of the source C declaration. |
-| `s2` | `void const *` | Parameter of the source C declaration. |
-| `size` | `isize` | Parameter of the source C declaration. |
+| `s1` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
+| `s2` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
+| `size` | `c.isize` | — |
 
 ```c
 GB_DEF i32 gb_memcompare ( void const * s1 , void const * s2 , isize size )
@@ -3740,10 +3742,10 @@ GB_DEF i32 gb_memcompare ( void const * s1 , void const * s2 , isize size )
 
 **Native result:** `i32`.
 
-**Call shape:**
+**Call shape [`gb_memcompare`](../os.lm2#L3852):**
 
 ```lm2
-os\memory\gb\memcompare(s1 := input_s1; s2 := input_s2; size := input_size)
+os\memory\gb\memcompare(input_s1 input_s2 input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3758,11 +3760,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `void *` | Parameter of the source C declaration. |
-| `source` | `void const *` | Parameter of the source C declaration. |
-| `size` | `isize` | Parameter of the source C declaration. |
+| `dest` | `@` | — |
+| `source` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
+| `size` | `c.isize` | — |
 
 ```c
 GB_DEF void * gb_memcopy ( void * dest , void const * source , isize size )
@@ -3770,10 +3772,10 @@ GB_DEF void * gb_memcopy ( void * dest , void const * source , isize size )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`gb_memcopy`](../os.lm2#L3955):**
 
 ```lm2
-os\memory\gb\memcopy(dest := input_dest; source := input_source; size := input_size)
+os\memory\gb\memcopy(input_dest input_source input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3788,11 +3790,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `void *` | Parameter of the source C declaration. |
-| `source` | `void const *` | Parameter of the source C declaration. |
-| `size` | `isize` | Parameter of the source C declaration. |
+| `dest` | `@` | — |
+| `source` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
+| `size` | `c.isize` | — |
 
 ```c
 GB_DEF void * gb_memmove ( void * dest , void const * source , isize size )
@@ -3800,10 +3802,10 @@ GB_DEF void * gb_memmove ( void * dest , void const * source , isize size )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`gb_memmove`](../os.lm2#L3962):**
 
 ```lm2
-os\memory\gb\memmove(dest := input_dest; source := input_source; size := input_size)
+os\memory\gb\memmove(input_dest input_source input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3818,11 +3820,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `void const *` | Parameter of the source C declaration. |
-| `byte_value` | `u8` | Parameter of the source C declaration. |
-| `size` | `isize` | Parameter of the source C declaration. |
+| `data` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
+| `byte_value` | `c.u8` | — |
+| `size` | `c.isize` | — |
 
 ```c
 GB_DEF void const * gb_memrchr ( void const * data , u8 byte_value , isize size )
@@ -3830,10 +3832,10 @@ GB_DEF void const * gb_memrchr ( void const * data , u8 byte_value , isize size 
 
 **Native result:** `void const *`.
 
-**Call shape:**
+**Call shape [`gb_memrchr`](../os.lm2#L3873):**
 
 ```lm2
-os\memory\gb\memrchr(data := input_data; byte_value := input_byte_value; size := input_size)
+os\memory\gb\memrchr(input_data input_byte_value input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3848,11 +3850,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `void *` | Parameter of the source C declaration. |
-| `byte_value` | `u8` | Parameter of the source C declaration. |
-| `size` | `isize` | Parameter of the source C declaration. |
+| `data` | `@` | — |
+| `byte_value` | `c.u8` | — |
+| `size` | `c.isize` | — |
 
 ```c
 GB_DEF void * gb_memset ( void * data , u8 byte_value , isize size )
@@ -3860,10 +3862,10 @@ GB_DEF void * gb_memset ( void * data , u8 byte_value , isize size )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`gb_memset`](../os.lm2#L3976):**
 
 ```lm2
-os\memory\gb\memset(data := input_data; byte_value := input_byte_value; size := input_size)
+os\memory\gb\memset(input_data input_byte_value input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3878,11 +3880,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `i` | `void *` | Parameter of the source C declaration. |
-| `j` | `void *` | Parameter of the source C declaration. |
-| `size` | `isize` | Parameter of the source C declaration. |
+| `i` | `@` | — |
+| `j` | `@` | — |
+| `size` | `c.isize` | — |
 
 ```c
 GB_DEF void gb_memswap ( void * i , void * j , isize size )
@@ -3890,10 +3892,10 @@ GB_DEF void gb_memswap ( void * i , void * j , isize size )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_memswap`](../os.lm2#L3989):**
 
 ```lm2
-os\memory\gb\memswap(i := input_i; j := input_j; size := input_size)
+os\memory\gb\memswap(input_i input_j input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3916,7 +3918,7 @@ GB_DEF void gb_mfence ( void )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_mfence`](../os.lm2#L2263):**
 
 ```lm2
 os\gb\mfence()
@@ -3934,10 +3936,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `void const *` | Parameter of the source C declaration. |
-| `len` | `isize` | Parameter of the source C declaration. |
+| `data` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
+| `len` | `c.isize` | — |
 
 ```c
 GB_EXTERN u32 gb_murmur32 ( void const * data , isize len )
@@ -3947,10 +3949,10 @@ Default seed of 0x9747b28c NOTE(bill): I prefer using murmur64 for most hashes
 
 **Native result:** `u32`.
 
-**Call shape:**
+**Call shape [`gb_murmur32`](../hash.lm2#L449):**
 
 ```lm2
-hash\gb\murmur32(data := input_data; len := input_len)
+hash\gb\murmur32(input_data input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3963,11 +3965,11 @@ Source: [gb.h:1766](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `void const *` | Parameter of the source C declaration. |
-| `len` | `isize` | Parameter of the source C declaration. |
-| `seed` | `u32` | Parameter of the source C declaration. |
+| `data` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
+| `len` | `c.isize` | — |
+| `seed` | `c.u32` | — |
 
 ```c
 GB_EXTERN u32 gb_murmur32_seed ( void const * data , isize len , u32 seed )
@@ -3975,10 +3977,10 @@ GB_EXTERN u32 gb_murmur32_seed ( void const * data , isize len , u32 seed )
 
 **Native result:** `u32`.
 
-**Call shape:**
+**Call shape [`gb_murmur32_seed`](../hash.lm2#L492):**
 
 ```lm2
-hash\gb\murmur32_seed(data := input_data; len := input_len; seed := input_seed)
+hash\gb\murmur32_seed(input_data input_len input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3993,10 +3995,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `void const *` | Parameter of the source C declaration. |
-| `len` | `isize` | Parameter of the source C declaration. |
+| `data` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
+| `len` | `c.isize` | — |
 
 ```c
 GB_EXTERN u64 gb_murmur64 ( void const * data , isize len )
@@ -4004,10 +4006,10 @@ GB_EXTERN u64 gb_murmur64 ( void const * data , isize len )
 
 **Native result:** `u64`.
 
-**Call shape:**
+**Call shape [`gb_murmur64`](../hash.lm2#L478):**
 
 ```lm2
-hash\gb\murmur64(data := input_data; len := input_len)
+hash\gb\murmur64(input_data input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4022,11 +4024,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `void const *` | Parameter of the source C declaration. |
-| `len` | `isize` | Parameter of the source C declaration. |
-| `seed` | `u64` | Parameter of the source C declaration. |
+| `data` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
+| `len` | `c.isize` | — |
+| `seed` | `c.u64` | — |
 
 ```c
 GB_EXTERN u64 gb_murmur64_seed ( void const * data , isize len , u64 seed )
@@ -4034,10 +4036,10 @@ GB_EXTERN u64 gb_murmur64_seed ( void const * data , isize len , u64 seed )
 
 **Native result:** `u64`.
 
-**Call shape:**
+**Call shape [`gb_murmur64_seed`](../hash.lm2#L506):**
 
 ```lm2
-hash\gb\murmur64_seed(data := input_data; len := input_len; seed := input_seed)
+hash\gb\murmur64_seed(input_data input_len input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4052,9 +4054,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `gbMutex *` | Parameter of the source C declaration. |
+| `m` | `@c.gbMutex` | — |
 
 ```c
 GB_DEF void gb_mutex_destroy ( gbMutex * m )
@@ -4062,10 +4064,10 @@ GB_DEF void gb_mutex_destroy ( gbMutex * m )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_mutex_destroy`](../os.lm2#L9417):**
 
 ```lm2
-os\thread\gb\mutex_destroy(m := input_m)
+os\thread\gb\mutex_destroy(input_m)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4080,9 +4082,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `gbMutex *` | Parameter of the source C declaration. |
+| `m` | `@c.gbMutex` | — |
 
 ```c
 GB_DEF void gb_mutex_init ( gbMutex * m )
@@ -4090,10 +4092,10 @@ GB_DEF void gb_mutex_init ( gbMutex * m )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_mutex_init`](../os.lm2#L9422):**
 
 ```lm2
-os\thread\gb\mutex_init(m := input_m)
+os\thread\gb\mutex_init(input_m)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4108,9 +4110,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `gbMutex *` | Parameter of the source C declaration. |
+| `m` | `@c.gbMutex` | — |
 
 ```c
 GB_DEF void gb_mutex_lock ( gbMutex * m )
@@ -4118,10 +4120,10 @@ GB_DEF void gb_mutex_lock ( gbMutex * m )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_mutex_lock`](../os.lm2#L9427):**
 
 ```lm2
-os\thread\gb\mutex_lock(m := input_m)
+os\thread\gb\mutex_lock(input_m)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4136,9 +4138,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `gbMutex *` | Parameter of the source C declaration. |
+| `m` | `@c.gbMutex` | — |
 
 ```c
 GB_DEF b32 gb_mutex_try_lock ( gbMutex * m )
@@ -4146,10 +4148,10 @@ GB_DEF b32 gb_mutex_try_lock ( gbMutex * m )
 
 **Native result:** `b32`.
 
-**Call shape:**
+**Call shape [`gb_mutex_try_lock`](../os.lm2#L9409):**
 
 ```lm2
-os\thread\gb\mutex_try_lock(m := input_m)
+os\thread\gb\mutex_try_lock(input_m)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4164,9 +4166,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `gbMutex *` | Parameter of the source C declaration. |
+| `m` | `@c.gbMutex` | — |
 
 ```c
 GB_DEF void gb_mutex_unlock ( gbMutex * m )
@@ -4174,10 +4176,10 @@ GB_DEF void gb_mutex_unlock ( gbMutex * m )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_mutex_unlock`](../os.lm2#L9432):**
 
 ```lm2
-os\thread\gb\mutex_unlock(m := input_m)
+os\thread\gb\mutex_unlock(input_m)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4192,9 +4194,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `char const *` | Parameter of the source C declaration. |
+| `path` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
 
 ```c
 GB_DEF char const * gb_path_base_name ( char const * path )
@@ -4202,10 +4204,10 @@ GB_DEF char const * gb_path_base_name ( char const * path )
 
 **Native result:** `char const *`.
 
-**Call shape:**
+**Call shape [`gb_path_base_name`](../os.lm2#L5231):**
 
 ```lm2
-os\path\gb\path_base_name(path := input_path)
+os\path\gb\path_base_name(input_path)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4220,9 +4222,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `char const *` | Parameter of the source C declaration. |
+| `path` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
 
 ```c
 GB_DEF char const * gb_path_extension ( char const * path )
@@ -4230,10 +4232,10 @@ GB_DEF char const * gb_path_extension ( char const * path )
 
 **Native result:** `char const *`.
 
-**Call shape:**
+**Call shape [`gb_path_extension`](../os.lm2#L5236):**
 
 ```lm2
-os\path\gb\path_extension(path := input_path)
+os\path\gb\path_extension(input_path)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4248,10 +4250,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAllocator` | Parameter of the source C declaration. |
-| `path` | `char const *` | Parameter of the source C declaration. |
+| `a` | `c.gbAllocator` | — |
+| `path` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
 
 ```c
 GB_DEF char * gb_path_get_full_name ( gbAllocator a , char const * path )
@@ -4259,10 +4261,10 @@ GB_DEF char * gb_path_get_full_name ( gbAllocator a , char const * path )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`gb_path_get_full_name`](../os.lm2#L5248):**
 
 ```lm2
-os\path\gb\path_get_full_name(a := input_a; path := input_path)
+os\path\gb\path_get_full_name(input_a input_path)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4277,9 +4279,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `char const *` | Parameter of the source C declaration. |
+| `path` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
 
 ```c
 GB_DEF b32 gb_path_is_absolute ( char const * path )
@@ -4287,10 +4289,10 @@ GB_DEF b32 gb_path_is_absolute ( char const * path )
 
 **Native result:** `b32`.
 
-**Call shape:**
+**Call shape [`gb_path_is_absolute`](../os.lm2#L5212):**
 
 ```lm2
-os\path\gb\path_is_absolute(path := input_path)
+os\path\gb\path_is_absolute(input_path)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4305,9 +4307,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `char const *` | Parameter of the source C declaration. |
+| `path` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
 
 ```c
 GB_DEF b32 gb_path_is_relative ( char const * path )
@@ -4315,10 +4317,10 @@ GB_DEF b32 gb_path_is_relative ( char const * path )
 
 **Native result:** `b32`.
 
-**Call shape:**
+**Call shape [`gb_path_is_relative`](../os.lm2#L5217):**
 
 ```lm2
-os\path\gb\path_is_relative(path := input_path)
+os\path\gb\path_is_relative(input_path)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4333,9 +4335,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `char const *` | Parameter of the source C declaration. |
+| `path` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
 
 ```c
 GB_DEF b32 gb_path_is_root ( char const * path )
@@ -4343,10 +4345,10 @@ GB_DEF b32 gb_path_is_root ( char const * path )
 
 **Native result:** `b32`.
 
-**Call shape:**
+**Call shape [`gb_path_is_root`](../os.lm2#L5222):**
 
 ```lm2
-os\path\gb\path_is_root(path := input_path)
+os\path\gb\path_is_root(input_path)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4361,9 +4363,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `gbPlatform *` | Parameter of the source C declaration. |
+| `p` | `@c.gbPlatform` | — |
 
 ```c
 GB_DEF void gb_platform_destroy ( gbPlatform * p )
@@ -4371,10 +4373,10 @@ GB_DEF void gb_platform_destroy ( gbPlatform * p )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_platform_destroy`](../os.lm2#L2323):**
 
 ```lm2
-os\gb\platform_destroy(p := input_p)
+os\gb\platform_destroy(input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4389,9 +4391,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `gbPlatform *` | Parameter of the source C declaration. |
+| `p` | `@c.gbPlatform` | — |
 
 ```c
 GB_DEF void gb_platform_display ( gbPlatform * p )
@@ -4399,10 +4401,10 @@ GB_DEF void gb_platform_display ( gbPlatform * p )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_platform_display`](../os.lm2#L2328):**
 
 ```lm2
-os\gb\platform_display(p := input_p)
+os\gb\platform_display(input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4417,10 +4419,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `gbPlatform *` | Parameter of the source C declaration. |
-| `a` | `gbAllocator` | Parameter of the source C declaration. |
+| `p` | `@c.gbPlatform` | — |
+| `a` | `c.gbAllocator` | — |
 
 ```c
 GB_DEF char * gb_platform_get_clipboard_text ( gbPlatform * p , gbAllocator a )
@@ -4430,10 +4432,10 @@ Handle UTF-8
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`gb_platform_get_clipboard_text`](../os.lm2#L2084):**
 
 ```lm2
-os\gb\platform_get_clipboard_text(p := input_p; a := input_a)
+os\gb\platform_get_clipboard_text(input_p input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4446,9 +4448,9 @@ Source: [gb.h:10014](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `gbPlatform *` | Parameter of the source C declaration. |
+| `p` | `@c.gbPlatform` | — |
 
 ```c
 GB_DEF b32 gb_platform_has_clipboard_text ( gbPlatform * p )
@@ -4456,10 +4458,10 @@ GB_DEF b32 gb_platform_has_clipboard_text ( gbPlatform * p )
 
 **Native result:** `b32`.
 
-**Call shape:**
+**Call shape [`gb_platform_has_clipboard_text`](../os.lm2#L2315):**
 
 ```lm2
-os\gb\platform_has_clipboard_text(p := input_p)
+os\gb\platform_has_clipboard_text(input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4474,9 +4476,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `gbPlatform *` | Parameter of the source C declaration. |
+| `p` | `@c.gbPlatform` | — |
 
 ```c
 GB_DEF void gb_platform_hide_window ( gbPlatform * p )
@@ -4484,10 +4486,10 @@ GB_DEF void gb_platform_hide_window ( gbPlatform * p )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_platform_hide_window`](../os.lm2#L2333):**
 
 ```lm2
-os\gb\platform_hide_window(p := input_p)
+os\gb\platform_hide_window(input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4502,17 +4504,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `gbPlatform *` | Parameter of the source C declaration. |
-| `window_title` | `char const *` | Parameter of the source C declaration. |
-| `width` | `i32` | Parameter of the source C declaration. |
-| `height` | `i32` | Parameter of the source C declaration. |
-| `window_flags` | `u32` | Parameter of the source C declaration. |
-| `major` | `i32` | Parameter of the source C declaration. |
-| `minor` | `i32` | Parameter of the source C declaration. |
-| `core` | `b32` | Parameter of the source C declaration. |
-| `compatible` | `b32` | Parameter of the source C declaration. |
+| `p` | `@c.gbPlatform` | — |
+| `window_title` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `width` | `c.i32` | — |
+| `height` | `c.i32` | — |
+| `window_flags` | `c.u32` | — |
+| `major` | `c.i32` | — |
+| `minor` | `c.i32` | — |
+| `core` | `c.b32` | — |
+| `compatible` | `c.b32` | — |
 
 ```c
 GB_DEF b32 gb_platform_init_with_opengl ( gbPlatform * p , char const * window_title , i32 width , i32 height , u32 window_flags , i32 major , i32 minor , b32 core , b32 compatible )
@@ -4522,10 +4524,10 @@ OpenGL Rendering
 
 **Native result:** `b32`.
 
-**Call shape:**
+**Call shape [`gb_platform_init_with_opengl`](../os.lm2#L2158):**
 
 ```lm2
-os\gb\platform_init_with_opengl(p := input_p; window_title := input_window_title; width := input_width; height := input_height; window_flags := input_window_flags; major := input_major; minor := input_minor; core := input_core; compatible := input_compatible)
+os\gb\platform_init_with_opengl(input_p input_window_title input_width input_height input_window_flags input_major input_minor input_core input_compatible)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4538,13 +4540,13 @@ Source: [gb.h:2505](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `gbPlatform *` | Parameter of the source C declaration. |
-| `window_title` | `char const *` | Parameter of the source C declaration. |
-| `width` | `i32` | Parameter of the source C declaration. |
-| `height` | `i32` | Parameter of the source C declaration. |
-| `window_flags` | `u32` | Parameter of the source C declaration. |
+| `p` | `@c.gbPlatform` | — |
+| `window_title` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `width` | `c.i32` | — |
+| `height` | `c.i32` | — |
+| `window_flags` | `c.u32` | — |
 
 ```c
 GB_DEF b32 gb_platform_init_with_software ( gbPlatform * p , char const * window_title , i32 width , i32 height , u32 window_flags )
@@ -4554,10 +4556,10 @@ Software rendering
 
 **Native result:** `b32`.
 
-**Call shape:**
+**Call shape [`gb_platform_init_with_software`](../os.lm2#L2177):**
 
 ```lm2
-os\gb\platform_init_with_software(p := input_p; window_title := input_window_title; width := input_width; height := input_height; window_flags := input_window_flags)
+os\gb\platform_init_with_software(input_p input_window_title input_width input_height input_window_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4570,9 +4572,9 @@ Source: [gb.h:10277](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `gbPlatform *` | Parameter of the source C declaration. |
+| `p` | `@c.gbPlatform` | — |
 
 ```c
 GB_DEF void gb_platform_make_opengl_context_current ( gbPlatform * p )
@@ -4580,10 +4582,10 @@ GB_DEF void gb_platform_make_opengl_context_current ( gbPlatform * p )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_platform_make_opengl_context_current`](../os.lm2#L2338):**
 
 ```lm2
-os\gb\platform_make_opengl_context_current(p := input_p)
+os\gb\platform_make_opengl_context_current(input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4598,10 +4600,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `gbPlatform *` | Parameter of the source C declaration. |
-| `str` | `char const *` | Parameter of the source C declaration. |
+| `p` | `@c.gbPlatform` | — |
+| `str` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
 
 ```c
 GB_DEF void gb_platform_set_clipboard_text ( gbPlatform * p , char const * str )
@@ -4611,10 +4613,10 @@ Handle UTF-8
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_platform_set_clipboard_text`](../os.lm2#L2131):**
 
 ```lm2
-os\gb\platform_set_clipboard_text(p := input_p; str := input_str)
+os\gb\platform_set_clipboard_text(input_p input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4627,12 +4629,12 @@ Source: [gb.h:9984](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `gbPlatform *` | Parameter of the source C declaration. |
-| `index` | `isize` | Parameter of the source C declaration. |
-| `left_motor` | `f32` | Parameter of the source C declaration. |
-| `right_motor` | `f32` | Parameter of the source C declaration. |
+| `p` | `@c.gbPlatform` | — |
+| `index` | `c.isize` | — |
+| `left_motor` | `c.f32` | — |
+| `right_motor` | `c.f32` | — |
 
 ```c
 GB_DEF void gb_platform_set_controller_vibration ( gbPlatform * p , isize index , f32 left_motor , f32 right_motor )
@@ -4640,10 +4642,10 @@ GB_DEF void gb_platform_set_controller_vibration ( gbPlatform * p , isize index 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_platform_set_controller_vibration`](../os.lm2#L2119):**
 
 ```lm2
-os\gb\platform_set_controller_vibration(p := input_p; index := input_index; left_motor := input_left_motor; right_motor := input_right_motor)
+os\gb\platform_set_controller_vibration(input_p input_index input_left_motor input_right_motor)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4658,11 +4660,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `gbPlatform *` | Parameter of the source C declaration. |
-| `x` | `i32` | Parameter of the source C declaration. |
-| `y` | `i32` | Parameter of the source C declaration. |
+| `p` | `@c.gbPlatform` | — |
+| `x` | `c.i32` | — |
+| `y` | `c.i32` | — |
 
 ```c
 GB_DEF void gb_platform_set_mouse_position ( gbPlatform * p , i32 x , i32 y )
@@ -4670,10 +4672,10 @@ GB_DEF void gb_platform_set_mouse_position ( gbPlatform * p , i32 x , i32 y )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_platform_set_mouse_position`](../os.lm2#L2097):**
 
 ```lm2
-os\gb\platform_set_mouse_position(p := input_p; x := input_x; y := input_y)
+os\gb\platform_set_mouse_position(input_p input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4688,11 +4690,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `gbPlatform *` | Parameter of the source C declaration. |
-| `x` | `i32` | Parameter of the source C declaration. |
-| `y` | `i32` | Parameter of the source C declaration. |
+| `p` | `@c.gbPlatform` | — |
+| `x` | `c.i32` | — |
+| `y` | `c.i32` | — |
 
 ```c
 GB_DEF void gb_platform_set_window_position ( gbPlatform * p , i32 x , i32 y )
@@ -4700,10 +4702,10 @@ GB_DEF void gb_platform_set_window_position ( gbPlatform * p , i32 x , i32 y )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_platform_set_window_position`](../os.lm2#L2104):**
 
 ```lm2
-os\gb\platform_set_window_position(p := input_p; x := input_x; y := input_y)
+os\gb\platform_set_window_position(input_p input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4718,13 +4720,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `gbPlatform *` | Parameter of the source C declaration. |
-| `title` | `char const *` | Parameter of the source C declaration. |
-| `varargs` | `...` | Parameter of the source C declaration. |
+| `p` | `@c.gbPlatform` | — |
+| `title` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `varargs` | `[]lmx` | — |
 
-Additional arguments are variadic; a concrete native specialization is required.
+The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
 ```c
 GB_DEF void gb_platform_set_window_title ( gbPlatform * p , char const * title , ... ) GB_PRINTF_ARGS ( 2 )
@@ -4732,7 +4734,7 @@ GB_DEF void gb_platform_set_window_title ( gbPlatform * p , char const * title ,
 
 **Native result:** `void`.
 
-**Call form:** variadic arguments require a finite typed specialization
+**Call form `gb_platform_set_window_title`:** variadic arguments require a finite typed specialization
 
 Source: [gb.h:2517](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2517)
 
@@ -4744,10 +4746,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `gbPlatform *` | Parameter of the source C declaration. |
-| `show` | `b32` | Parameter of the source C declaration. |
+| `p` | `@c.gbPlatform` | — |
+| `show` | `c.b32` | — |
 
 ```c
 GB_DEF void gb_platform_show_cursor ( gbPlatform * p , b32 show )
@@ -4755,10 +4757,10 @@ GB_DEF void gb_platform_show_cursor ( gbPlatform * p , b32 show )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_platform_show_cursor`](../os.lm2#L2071):**
 
 ```lm2
-os\gb\platform_show_cursor(p := input_p; show := input_show)
+os\gb\platform_show_cursor(input_p input_show)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4773,9 +4775,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `gbPlatform *` | Parameter of the source C declaration. |
+| `p` | `@c.gbPlatform` | — |
 
 ```c
 GB_DEF void gb_platform_show_window ( gbPlatform * p )
@@ -4783,10 +4785,10 @@ GB_DEF void gb_platform_show_window ( gbPlatform * p )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_platform_show_window`](../os.lm2#L2343):**
 
 ```lm2
-os\gb\platform_show_window(p := input_p)
+os\gb\platform_show_window(input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4801,9 +4803,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `gbPlatform *` | Parameter of the source C declaration. |
+| `p` | `@c.gbPlatform` | — |
 
 ```c
 GB_DEF void gb_platform_toggle_borderless ( gbPlatform * p )
@@ -4811,10 +4813,10 @@ GB_DEF void gb_platform_toggle_borderless ( gbPlatform * p )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_platform_toggle_borderless`](../os.lm2#L2348):**
 
 ```lm2
-os\gb\platform_toggle_borderless(p := input_p)
+os\gb\platform_toggle_borderless(input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4829,10 +4831,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `gbPlatform *` | Parameter of the source C declaration. |
-| `fullscreen_desktop` | `b32` | Parameter of the source C declaration. |
+| `p` | `@c.gbPlatform` | — |
+| `fullscreen_desktop` | `c.b32` | — |
 
 ```c
 GB_DEF void gb_platform_toggle_fullscreen ( gbPlatform * p , b32 fullscreen_desktop )
@@ -4840,10 +4842,10 @@ GB_DEF void gb_platform_toggle_fullscreen ( gbPlatform * p , b32 fullscreen_desk
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_platform_toggle_fullscreen`](../os.lm2#L2061):**
 
 ```lm2
-os\gb\platform_toggle_fullscreen(p := input_p; fullscreen_desktop := input_fullscreen_desktop)
+os\gb\platform_toggle_fullscreen(input_p input_fullscreen_desktop)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4858,9 +4860,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `gbPlatform *` | Parameter of the source C declaration. |
+| `p` | `@c.gbPlatform` | — |
 
 ```c
 GB_DEF void gb_platform_update ( gbPlatform * p )
@@ -4868,10 +4870,10 @@ GB_DEF void gb_platform_update ( gbPlatform * p )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_platform_update`](../os.lm2#L2353):**
 
 ```lm2
-os\gb\platform_update(p := input_p)
+os\gb\platform_update(input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4886,10 +4888,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ptr` | `void *` | Parameter of the source C declaration. |
-| `bytes` | `isize` | Parameter of the source C declaration. |
+| `ptr` | `@` | — |
+| `bytes` | `c.isize` | — |
 
 ```c
 GB_DEF void * gb_pointer_add ( void * ptr , isize bytes )
@@ -4897,10 +4899,10 @@ GB_DEF void * gb_pointer_add ( void * ptr , isize bytes )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`gb_pointer_add`](../os.lm2#L1977):**
 
 ```lm2
-os\gb\pointer_add(ptr := input_ptr; bytes := input_bytes)
+os\gb\pointer_add(input_ptr input_bytes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4915,10 +4917,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ptr` | `void const *` | Parameter of the source C declaration. |
-| `bytes` | `isize` | Parameter of the source C declaration. |
+| `ptr` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
+| `bytes` | `c.isize` | — |
 
 ```c
 GB_DEF void const * gb_pointer_add_const ( void const * ptr , isize bytes )
@@ -4926,10 +4928,10 @@ GB_DEF void const * gb_pointer_add_const ( void const * ptr , isize bytes )
 
 **Native result:** `void const *`.
 
-**Call shape:**
+**Call shape [`gb_pointer_add_const`](../os.lm2#L1883):**
 
 ```lm2
-os\gb\pointer_add_const(ptr := input_ptr; bytes := input_bytes)
+os\gb\pointer_add_const(input_ptr input_bytes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4944,10 +4946,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `begin` | `void const *` | Parameter of the source C declaration. |
-| `end` | `void const *` | Parameter of the source C declaration. |
+| `begin` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
+| `end` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
 
 ```c
 GB_DEF isize gb_pointer_diff ( void const * begin , void const * end )
@@ -4955,10 +4957,10 @@ GB_DEF isize gb_pointer_diff ( void const * begin , void const * end )
 
 **Native result:** `isize`.
 
-**Call shape:**
+**Call shape [`gb_pointer_diff`](../os.lm2#L1681):**
 
 ```lm2
-os\gb\pointer_diff(begin := input_begin; end := input_end)
+os\gb\pointer_diff(input_begin input_end)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4973,10 +4975,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ptr` | `void *` | Parameter of the source C declaration. |
-| `bytes` | `isize` | Parameter of the source C declaration. |
+| `ptr` | `@` | — |
+| `bytes` | `c.isize` | — |
 
 ```c
 GB_DEF void * gb_pointer_sub ( void * ptr , isize bytes )
@@ -4984,10 +4986,10 @@ GB_DEF void * gb_pointer_sub ( void * ptr , isize bytes )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`gb_pointer_sub`](../os.lm2#L1983):**
 
 ```lm2
-os\gb\pointer_sub(ptr := input_ptr; bytes := input_bytes)
+os\gb\pointer_sub(input_ptr input_bytes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5002,10 +5004,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ptr` | `void const *` | Parameter of the source C declaration. |
-| `bytes` | `isize` | Parameter of the source C declaration. |
+| `ptr` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
+| `bytes` | `c.isize` | — |
 
 ```c
 GB_DEF void const * gb_pointer_sub_const ( void const * ptr , isize bytes )
@@ -5013,10 +5015,10 @@ GB_DEF void const * gb_pointer_sub_const ( void const * ptr , isize bytes )
 
 **Native result:** `void const *`.
 
-**Call shape:**
+**Call shape [`gb_pointer_sub_const`](../os.lm2#L1889):**
 
 ```lm2
-os\gb\pointer_sub_const(ptr := input_ptr; bytes := input_bytes)
+os\gb\pointer_sub_const(input_ptr input_bytes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5031,9 +5033,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `gbPool *` | Parameter of the source C declaration. |
+| `pool` | `@c.gbPool` | — |
 
 ```c
 GB_DEF gbAllocator gb_pool_allocator ( gbPool * pool )
@@ -5043,10 +5045,10 @@ Allocation Types: alloc, free
 
 **Native result:** `gbAllocator`.
 
-**Call shape:**
+**Call shape [`gb_pool_allocator`](../os.lm2#L4184):**
 
 ```lm2
-os\memory\gb\pool_allocator(pool := input_pool)
+os\memory\gb\pool_allocator(input_pool)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5059,15 +5061,15 @@ Source: [gb.h:1214](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `allocator_data` | `void *` | Parameter of the source C declaration. |
-| `type` | `gbAllocationType` | Parameter of the source C declaration. |
-| `size` | `isize` | Parameter of the source C declaration. |
-| `alignment` | `isize` | Parameter of the source C declaration. |
-| `old_memory` | `void *` | Parameter of the source C declaration. |
-| `old_size` | `isize` | Parameter of the source C declaration. |
-| `flags` | `u64` | Parameter of the source C declaration. |
+| `allocator_data` | `@` | — |
+| `type` | `c.gbAllocationType` | — |
+| `size` | `c.isize` | — |
+| `alignment` | `c.isize` | — |
+| `old_memory` | `@` | — |
+| `old_size` | `c.isize` | — |
+| `flags` | `c.u64` | — |
 
 ```c
 extern void * gb_pool_allocator_proc ( void * allocator_data , gbAllocationType type , isize size , isize alignment , void * old_memory , isize old_size , u64 flags )
@@ -5075,10 +5077,10 @@ extern void * gb_pool_allocator_proc ( void * allocator_data , gbAllocationType 
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`gb_pool_allocator_proc`](../os.lm2#L3928):**
 
 ```lm2
-os\memory\gb\pool_allocator_proc(allocator_data := input_allocator_data; type := input_type; size := input_size; alignment := input_alignment; old_memory := input_old_memory; old_size := input_old_size; flags := input_flags)
+os\memory\gb\pool_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5093,9 +5095,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `gbPool *` | Parameter of the source C declaration. |
+| `pool` | `@c.gbPool` | — |
 
 ```c
 GB_DEF void gb_pool_free ( gbPool * pool )
@@ -5103,10 +5105,10 @@ GB_DEF void gb_pool_free ( gbPool * pool )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_pool_free`](../os.lm2#L4192):**
 
 ```lm2
-os\memory\gb\pool_free(pool := input_pool)
+os\memory\gb\pool_free(input_pool)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5121,12 +5123,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `gbPool *` | Parameter of the source C declaration. |
-| `backing` | `gbAllocator` | Parameter of the source C declaration. |
-| `num_blocks` | `isize` | Parameter of the source C declaration. |
-| `block_size` | `isize` | Parameter of the source C declaration. |
+| `pool` | `@c.gbPool` | — |
+| `backing` | `c.gbAllocator` | — |
+| `num_blocks` | `c.isize` | — |
+| `block_size` | `c.isize` | — |
 
 ```c
 GB_DEF void gb_pool_init ( gbPool * pool , gbAllocator backing , isize num_blocks , isize block_size )
@@ -5134,10 +5136,10 @@ GB_DEF void gb_pool_init ( gbPool * pool , gbAllocator backing , isize num_block
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_pool_init`](../os.lm2#L4100):**
 
 ```lm2
-os\memory\gb\pool_init(pool := input_pool; backing := input_backing; num_blocks := input_num_blocks; block_size := input_block_size)
+os\memory\gb\pool_init(input_pool input_backing input_num_blocks input_block_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5152,13 +5154,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `gbPool *` | Parameter of the source C declaration. |
-| `backing` | `gbAllocator` | Parameter of the source C declaration. |
-| `num_blocks` | `isize` | Parameter of the source C declaration. |
-| `block_size` | `isize` | Parameter of the source C declaration. |
-| `block_align` | `isize` | Parameter of the source C declaration. |
+| `pool` | `@c.gbPool` | — |
+| `backing` | `c.gbAllocator` | — |
+| `num_blocks` | `c.isize` | — |
+| `block_size` | `c.isize` | — |
+| `block_align` | `c.isize` | — |
 
 ```c
 GB_DEF void gb_pool_init_align ( gbPool * pool , gbAllocator backing , isize num_blocks , isize block_size , isize block_align )
@@ -5166,10 +5168,10 @@ GB_DEF void gb_pool_init_align ( gbPool * pool , gbAllocator backing , isize num
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_pool_init_align`](../os.lm2#L4117):**
 
 ```lm2
-os\memory\gb\pool_init_align(pool := input_pool; backing := input_backing; num_blocks := input_num_blocks; block_size := input_block_size; block_align := input_block_align)
+os\memory\gb\pool_init_align(input_pool input_backing input_num_blocks input_block_size input_block_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5184,12 +5186,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fmt` | `char const *` | Parameter of the source C declaration. |
-| `varargs` | `...` | Parameter of the source C declaration. |
+| `fmt` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `varargs` | `[]lmx` | — |
 
-Additional arguments are variadic; a concrete native specialization is required.
+The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
 ```c
 GB_DEF isize gb_printf ( char const * fmt , ... ) GB_PRINTF_ARGS ( 1 )
@@ -5201,7 +5203,7 @@ Printing
 
 **Native result:** `isize`.
 
-**Call form:** variadic arguments require a finite typed specialization
+**Call form `gb_printf`:** variadic arguments require a finite typed specialization
 
 Source: [gb.h:2080](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2080) · [gb.h:2086](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2086)
 
@@ -5211,12 +5213,12 @@ Source: [gb.h:2080](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fmt` | `char const *` | Parameter of the source C declaration. |
-| `varargs` | `...` | Parameter of the source C declaration. |
+| `fmt` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `varargs` | `[]lmx` | — |
 
-Additional arguments are variadic; a concrete native specialization is required.
+The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
 ```c
 GB_DEF isize gb_printf_err ( char const * fmt , ... ) GB_PRINTF_ARGS ( 1 )
@@ -5224,7 +5226,7 @@ GB_DEF isize gb_printf_err ( char const * fmt , ... ) GB_PRINTF_ARGS ( 1 )
 
 **Native result:** `isize`.
 
-**Call form:** variadic arguments require a finite typed specialization
+**Call form `gb_printf_err`:** variadic arguments require a finite typed specialization
 
 Source: [gb.h:2088](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2088)
 
@@ -5236,10 +5238,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fmt` | `char const *` | Parameter of the source C declaration. |
-| `va` | `va_list` | Parameter of the source C declaration. |
+| `fmt` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `va` | `c.va_list` | — |
 
 ```c
 GB_DEF isize gb_printf_err_va ( char const * fmt , va_list va )
@@ -5247,10 +5249,10 @@ GB_DEF isize gb_printf_err_va ( char const * fmt , va_list va )
 
 **Native result:** `isize`.
 
-**Call shape:**
+**Call shape [`gb_printf_err_va`](../text.lm2#L3227):**
 
 ```lm2
-text\gb\printf_err_va(fmt := input_fmt; va := input_va)
+text\gb\printf_err_va(input_fmt input_va)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5265,10 +5267,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fmt` | `char const *` | Parameter of the source C declaration. |
-| `va` | `va_list` | Parameter of the source C declaration. |
+| `fmt` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `va` | `c.va_list` | — |
 
 ```c
 GB_DEF isize gb_printf_va ( char const * fmt , va_list va )
@@ -5276,10 +5278,10 @@ GB_DEF isize gb_printf_va ( char const * fmt , va_list va )
 
 **Native result:** `isize`.
 
-**Call shape:**
+**Call shape [`gb_printf_va`](../text.lm2#L3233):**
 
 ```lm2
-text\gb\printf_va(fmt := input_fmt; va := input_va)
+text\gb\printf_va(input_fmt input_va)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5294,11 +5296,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `items` | `u16 *` | Parameter of the source C declaration. |
-| `temp` | `u16 *` | Parameter of the source C declaration. |
-| `count` | `isize` | Parameter of the source C declaration. |
+| `items` | `@c.u16` | — |
+| `temp` | `@c.u16` | — |
+| `count` | `c.isize` | — |
 
 ```c
 extern void gb_radix_sort_u16 ( u16 * items , u16 * temp , isize count )
@@ -5306,10 +5308,10 @@ extern void gb_radix_sort_u16 ( u16 * items , u16 * temp , isize count )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_radix_sort_u16`](../seq.lm2#L2049):**
 
 ```lm2
-seq\gb\radix_sort_u16(items := input_items; temp := input_temp; count := input_count)
+seq\gb\radix_sort_u16(input_items input_temp input_count)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5324,11 +5326,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `items` | `u32 *` | Parameter of the source C declaration. |
-| `temp` | `u32 *` | Parameter of the source C declaration. |
-| `count` | `isize` | Parameter of the source C declaration. |
+| `items` | `@c.u32` | — |
+| `temp` | `@c.u32` | — |
+| `count` | `c.isize` | — |
 
 ```c
 extern void gb_radix_sort_u32 ( u32 * items , u32 * temp , isize count )
@@ -5336,10 +5338,10 @@ extern void gb_radix_sort_u32 ( u32 * items , u32 * temp , isize count )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_radix_sort_u32`](../seq.lm2#L2062):**
 
 ```lm2
-seq\gb\radix_sort_u32(items := input_items; temp := input_temp; count := input_count)
+seq\gb\radix_sort_u32(input_items input_temp input_count)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5354,11 +5356,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `items` | `u64 *` | Parameter of the source C declaration. |
-| `temp` | `u64 *` | Parameter of the source C declaration. |
-| `count` | `isize` | Parameter of the source C declaration. |
+| `items` | `@c.u64` | — |
+| `temp` | `@c.u64` | — |
+| `count` | `c.isize` | — |
 
 ```c
 extern void gb_radix_sort_u64 ( u64 * items , u64 * temp , isize count )
@@ -5366,10 +5368,10 @@ extern void gb_radix_sort_u64 ( u64 * items , u64 * temp , isize count )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_radix_sort_u64`](../seq.lm2#L2075):**
 
 ```lm2
-seq\gb\radix_sort_u64(items := input_items; temp := input_temp; count := input_count)
+seq\gb\radix_sort_u64(input_items input_temp input_count)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5384,11 +5386,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `items` | `u8 *` | Parameter of the source C declaration. |
-| `temp` | `u8 *` | Parameter of the source C declaration. |
-| `count` | `isize` | Parameter of the source C declaration. |
+| `items` | `@c.u8` | — |
+| `temp` | `@c.u8` | — |
+| `count` | `c.isize` | — |
 
 ```c
 extern void gb_radix_sort_u8 ( u8 * items , u8 * temp , isize count )
@@ -5396,10 +5398,10 @@ extern void gb_radix_sort_u8 ( u8 * items , u8 * temp , isize count )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_radix_sort_u8`](../seq.lm2#L2088):**
 
 ```lm2
-seq\gb\radix_sort_u8(items := input_items; temp := input_temp; count := input_count)
+seq\gb\radix_sort_u8(input_items input_temp input_count)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5414,9 +5416,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `gbRandom *` | Parameter of the source C declaration. |
+| `r` | `@c.gbRandom` | — |
 
 ```c
 GB_DEF isize gb_random_gen_isize ( gbRandom * r )
@@ -5424,10 +5426,10 @@ GB_DEF isize gb_random_gen_isize ( gbRandom * r )
 
 **Native result:** `isize`.
 
-**Call shape:**
+**Call shape [`gb_random_gen_isize`](../random.lm2#L275):**
 
 ```lm2
-random\gb\random_gen_isize(r := input_r)
+random\gb\random_gen_isize(input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5442,9 +5444,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `gbRandom *` | Parameter of the source C declaration. |
+| `r` | `@c.gbRandom` | — |
 
 ```c
 GB_DEF u32 gb_random_gen_u32 ( gbRandom * r )
@@ -5452,10 +5454,10 @@ GB_DEF u32 gb_random_gen_u32 ( gbRandom * r )
 
 **Native result:** `u32`.
 
-**Call shape:**
+**Call shape [`gb_random_gen_u32`](../random.lm2#L284):**
 
 ```lm2
-random\gb\random_gen_u32(r := input_r)
+random\gb\random_gen_u32(input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5470,9 +5472,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `gbRandom *` | Parameter of the source C declaration. |
+| `r` | `@c.gbRandom` | — |
 
 ```c
 GB_DEF u32 gb_random_gen_u32_unique ( gbRandom * r )
@@ -5480,10 +5482,10 @@ GB_DEF u32 gb_random_gen_u32_unique ( gbRandom * r )
 
 **Native result:** `u32`.
 
-**Call shape:**
+**Call shape [`gb_random_gen_u32_unique`](../random.lm2#L289):**
 
 ```lm2
-random\gb\random_gen_u32_unique(r := input_r)
+random\gb\random_gen_u32_unique(input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5498,9 +5500,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `gbRandom *` | Parameter of the source C declaration. |
+| `r` | `@c.gbRandom` | — |
 
 ```c
 GB_DEF u64 gb_random_gen_u64 ( gbRandom * r )
@@ -5508,10 +5510,10 @@ GB_DEF u64 gb_random_gen_u64 ( gbRandom * r )
 
 **Native result:** `u64`.
 
-**Call shape:**
+**Call shape [`gb_random_gen_u64`](../random.lm2#L298):**
 
 ```lm2
-random\gb\random_gen_u64(r := input_r)
+random\gb\random_gen_u64(input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5526,9 +5528,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `gbRandom *` | Parameter of the source C declaration. |
+| `r` | `@c.gbRandom` | — |
 
 ```c
 GB_DEF void gb_random_init ( gbRandom * r )
@@ -5538,10 +5540,10 @@ Generates from numerous sources to produce a decent pseudo-random seed
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_random_init`](../random.lm2#L307):**
 
 ```lm2
-random\gb\random_init(r := input_r)
+random\gb\random_init(input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5554,11 +5556,11 @@ Source: [gb.h:2135](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `gbRandom *` | Parameter of the source C declaration. |
-| `lower_inc` | `f64` | Parameter of the source C declaration. |
-| `higher_inc` | `f64` | Parameter of the source C declaration. |
+| `r` | `@c.gbRandom` | — |
+| `lower_inc` | `c.f64` | — |
+| `higher_inc` | `c.f64` | — |
 
 ```c
 GB_DEF f64 gb_random_range_f64 ( gbRandom * r , f64 lower_inc , f64 higher_inc )
@@ -5566,10 +5568,10 @@ GB_DEF f64 gb_random_range_f64 ( gbRandom * r , f64 lower_inc , f64 higher_inc )
 
 **Native result:** `f64`.
 
-**Call shape:**
+**Call shape [`gb_random_range_f64`](../random.lm2#L237):**
 
 ```lm2
-random\gb\random_range_f64(r := input_r; lower_inc := input_lower_inc; higher_inc := input_higher_inc)
+random\gb\random_range_f64(input_r input_lower_inc input_higher_inc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5584,11 +5586,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `gbRandom *` | Parameter of the source C declaration. |
-| `lower_inc` | `i64` | Parameter of the source C declaration. |
-| `higher_inc` | `i64` | Parameter of the source C declaration. |
+| `r` | `@c.gbRandom` | — |
+| `lower_inc` | `c.i64` | — |
+| `higher_inc` | `c.i64` | — |
 
 ```c
 GB_DEF i64 gb_random_range_i64 ( gbRandom * r , i64 lower_inc , i64 higher_inc )
@@ -5596,10 +5598,10 @@ GB_DEF i64 gb_random_range_i64 ( gbRandom * r , i64 lower_inc , i64 higher_inc )
 
 **Native result:** `i64`.
 
-**Call shape:**
+**Call shape [`gb_random_range_i64`](../random.lm2#L251):**
 
 ```lm2
-random\gb\random_range_i64(r := input_r; lower_inc := input_lower_inc; higher_inc := input_higher_inc)
+random\gb\random_range_i64(input_r input_lower_inc input_higher_inc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5614,11 +5616,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `gbRandom *` | Parameter of the source C declaration. |
-| `lower_inc` | `isize` | Parameter of the source C declaration. |
-| `higher_inc` | `isize` | Parameter of the source C declaration. |
+| `r` | `@c.gbRandom` | — |
+| `lower_inc` | `c.isize` | — |
+| `higher_inc` | `c.isize` | — |
 
 ```c
 GB_DEF isize gb_random_range_isize ( gbRandom * r , isize lower_inc , isize higher_inc )
@@ -5626,10 +5628,10 @@ GB_DEF isize gb_random_range_isize ( gbRandom * r , isize lower_inc , isize high
 
 **Native result:** `isize`.
 
-**Call shape:**
+**Call shape [`gb_random_range_isize`](../random.lm2#L265):**
 
 ```lm2
-random\gb\random_range_isize(r := input_r; lower_inc := input_lower_inc; higher_inc := input_higher_inc)
+random\gb\random_range_isize(input_r input_lower_inc input_higher_inc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5656,7 +5658,7 @@ Time
 
 **Native result:** `u64`.
 
-**Call shape:**
+**Call shape [`gb_rdtsc`](../os.lm2#L2246):**
 
 ```lm2
 os\gb\rdtsc()
@@ -5672,12 +5674,12 @@ Source: [gb.h:2112](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAllocator` | Parameter of the source C declaration. |
-| `ptr` | `void *` | Parameter of the source C declaration. |
-| `old_size` | `isize` | Parameter of the source C declaration. |
-| `new_size` | `isize` | Parameter of the source C declaration. |
+| `a` | `c.gbAllocator` | — |
+| `ptr` | `@` | — |
+| `old_size` | `c.isize` | — |
+| `new_size` | `c.isize` | — |
 
 ```c
 GB_DEF void * gb_resize ( gbAllocator a , void * ptr , isize old_size , isize new_size )
@@ -5685,10 +5687,10 @@ GB_DEF void * gb_resize ( gbAllocator a , void * ptr , isize old_size , isize ne
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`gb_resize`](../os.lm2#L3820):**
 
 ```lm2
-os\memory\gb\resize(a := input_a; ptr := input_ptr; old_size := input_old_size; new_size := input_new_size)
+os\memory\gb\resize(input_a input_ptr input_old_size input_new_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5703,13 +5705,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAllocator` | Parameter of the source C declaration. |
-| `ptr` | `void *` | Parameter of the source C declaration. |
-| `old_size` | `isize` | Parameter of the source C declaration. |
-| `new_size` | `isize` | Parameter of the source C declaration. |
-| `alignment` | `isize` | Parameter of the source C declaration. |
+| `a` | `c.gbAllocator` | — |
+| `ptr` | `@` | — |
+| `old_size` | `c.isize` | — |
+| `new_size` | `c.isize` | — |
+| `alignment` | `c.isize` | — |
 
 ```c
 GB_DEF void * gb_resize_align ( gbAllocator a , void * ptr , isize old_size , isize new_size , isize alignment )
@@ -5717,10 +5719,10 @@ GB_DEF void * gb_resize_align ( gbAllocator a , void * ptr , isize old_size , is
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`gb_resize_align`](../os.lm2#L3838):**
 
 ```lm2
-os\memory\gb\resize_align(a := input_a; ptr := input_ptr; old_size := input_old_size; new_size := input_new_size; alignment := input_alignment)
+os\memory\gb\resize_align(input_a input_ptr input_old_size input_new_size input_alignment)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5735,11 +5737,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `base` | `void *` | Parameter of the source C declaration. |
-| `count` | `isize` | Parameter of the source C declaration. |
-| `size` | `isize` | Parameter of the source C declaration. |
+| `base` | `@` | — |
+| `count` | `c.isize` | — |
+| `size` | `c.isize` | — |
 
 ```c
 GB_DEF void gb_reverse ( void * base , isize count , isize size )
@@ -5747,10 +5749,10 @@ GB_DEF void gb_reverse ( void * base , isize count , isize size )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_reverse`](../os.lm2#L2006):**
 
 ```lm2
-os\gb\reverse(base := input_base; count := input_count; size := input_size)
+os\gb\reverse(input_base input_count input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5765,9 +5767,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `gbScratchMemory *` | Parameter of the source C declaration. |
+| `s` | `@c.gbScratchMemory` | — |
 
 ```c
 GB_DEF gbAllocator gb_scratch_allocator ( gbScratchMemory * s )
@@ -5777,10 +5779,10 @@ Allocation Types: alloc, free, free_all, resize
 
 **Native result:** `gbAllocator`.
 
-**Call shape:**
+**Call shape [`gb_scratch_allocator`](../os.lm2#L2364):**
 
 ```lm2
-os\gb\scratch_allocator(s := input_s)
+os\gb\scratch_allocator(input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5793,15 +5795,15 @@ Source: [gb.h:1287](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `allocator_data` | `void *` | Parameter of the source C declaration. |
-| `type` | `gbAllocationType` | Parameter of the source C declaration. |
-| `size` | `isize` | Parameter of the source C declaration. |
-| `alignment` | `isize` | Parameter of the source C declaration. |
-| `old_memory` | `void *` | Parameter of the source C declaration. |
-| `old_size` | `isize` | Parameter of the source C declaration. |
-| `flags` | `u64` | Parameter of the source C declaration. |
+| `allocator_data` | `@` | — |
+| `type` | `c.gbAllocationType` | — |
+| `size` | `c.isize` | — |
+| `alignment` | `c.isize` | — |
+| `old_memory` | `@` | — |
+| `old_size` | `c.isize` | — |
+| `flags` | `c.u64` | — |
 
 ```c
 extern void * gb_scratch_allocator_proc ( void * allocator_data , gbAllocationType type , isize size , isize alignment , void * old_memory , isize old_size , u64 flags )
@@ -5809,10 +5811,10 @@ extern void * gb_scratch_allocator_proc ( void * allocator_data , gbAllocationTy
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`gb_scratch_allocator_proc`](../os.lm2#L1943):**
 
 ```lm2
-os\gb\scratch_allocator_proc(allocator_data := input_allocator_data; type := input_type; size := input_size; alignment := input_alignment; old_memory := input_old_memory; old_size := input_old_size; flags := input_flags)
+os\gb\scratch_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5827,11 +5829,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `gbScratchMemory *` | Parameter of the source C declaration. |
-| `start` | `void *` | Parameter of the source C declaration. |
-| `size` | `isize` | Parameter of the source C declaration. |
+| `s` | `@c.gbScratchMemory` | — |
+| `start` | `@` | — |
+| `size` | `c.isize` | — |
 
 ```c
 GB_DEF void gb_scratch_memory_init ( gbScratchMemory * s , void * start , isize size )
@@ -5839,10 +5841,10 @@ GB_DEF void gb_scratch_memory_init ( gbScratchMemory * s , void * start , isize 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_scratch_memory_init`](../os.lm2#L2202):**
 
 ```lm2
-os\gb\scratch_memory_init(s := input_s; start := input_start; size := input_size)
+os\gb\scratch_memory_init(input_s input_start input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5857,10 +5859,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `gbScratchMemory *` | Parameter of the source C declaration. |
-| `ptr` | `void *` | Parameter of the source C declaration. |
+| `s` | `@c.gbScratchMemory` | — |
+| `ptr` | `@` | — |
 
 ```c
 GB_DEF b32 gb_scratch_memory_is_in_use ( gbScratchMemory * s , void * ptr )
@@ -5868,10 +5870,10 @@ GB_DEF b32 gb_scratch_memory_is_in_use ( gbScratchMemory * s , void * ptr )
 
 **Native result:** `b32`.
 
-**Call shape:**
+**Call shape [`gb_scratch_memory_is_in_use`](../os.lm2#L2189):**
 
 ```lm2
-os\gb\scratch_memory_is_in_use(s := input_s; ptr := input_ptr)
+os\gb\scratch_memory_is_in_use(input_s input_ptr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5886,9 +5888,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `gbSemaphore *` | Parameter of the source C declaration. |
+| `s` | `@c.gbSemaphore` | — |
 
 ```c
 GB_DEF void gb_semaphore_destroy ( gbSemaphore * s )
@@ -5896,10 +5898,10 @@ GB_DEF void gb_semaphore_destroy ( gbSemaphore * s )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_semaphore_destroy`](../os.lm2#L9441):**
 
 ```lm2
-os\thread\gb\semaphore_destroy(s := input_s)
+os\thread\gb\semaphore_destroy(input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5914,9 +5916,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `gbSemaphore *` | Parameter of the source C declaration. |
+| `s` | `@c.gbSemaphore` | — |
 
 ```c
 GB_DEF void gb_semaphore_init ( gbSemaphore * s )
@@ -5924,10 +5926,10 @@ GB_DEF void gb_semaphore_init ( gbSemaphore * s )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_semaphore_init`](../os.lm2#L9446):**
 
 ```lm2
-os\thread\gb\semaphore_init(s := input_s)
+os\thread\gb\semaphore_init(input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5942,10 +5944,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `gbSemaphore *` | Parameter of the source C declaration. |
-| `count` | `i32` | Parameter of the source C declaration. |
+| `s` | `@c.gbSemaphore` | — |
+| `count` | `c.i32` | — |
 
 ```c
 GB_DEF void gb_semaphore_post ( gbSemaphore * s , i32 count )
@@ -5953,10 +5955,10 @@ GB_DEF void gb_semaphore_post ( gbSemaphore * s , i32 count )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_semaphore_post`](../os.lm2#L9340):**
 
 ```lm2
-os\thread\gb\semaphore_post(s := input_s; count := input_count)
+os\thread\gb\semaphore_post(input_s input_count)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5971,9 +5973,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `gbSemaphore *` | Parameter of the source C declaration. |
+| `s` | `@c.gbSemaphore` | — |
 
 ```c
 GB_DEF void gb_semaphore_release ( gbSemaphore * s )
@@ -5981,10 +5983,10 @@ GB_DEF void gb_semaphore_release ( gbSemaphore * s )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_semaphore_release`](../os.lm2#L9451):**
 
 ```lm2
-os\thread\gb\semaphore_release(s := input_s)
+os\thread\gb\semaphore_release(input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5999,9 +6001,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `gbSemaphore *` | Parameter of the source C declaration. |
+| `s` | `@c.gbSemaphore` | — |
 
 ```c
 GB_DEF void gb_semaphore_wait ( gbSemaphore * s )
@@ -6009,10 +6011,10 @@ GB_DEF void gb_semaphore_wait ( gbSemaphore * s )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_semaphore_wait`](../os.lm2#L9456):**
 
 ```lm2
-os\thread\gb\semaphore_wait(s := input_s)
+os\thread\gb\semaphore_wait(input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6027,10 +6029,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `char const *` | Parameter of the source C declaration. |
-| `value` | `char const *` | Parameter of the source C declaration. |
+| `name` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `value` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
 
 ```c
 GB_DEF void gb_set_env ( char const * name , char const * value )
@@ -6038,10 +6040,10 @@ GB_DEF void gb_set_env ( char const * name , char const * value )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_set_env`](../os.lm2#L1659):**
 
 ```lm2
-os\gb\set_env(name := input_name; value := input_value)
+os\gb\set_env(input_name input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6064,7 +6066,7 @@ GB_DEF void gb_sfence ( void )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_sfence`](../os.lm2#L2268):**
 
 ```lm2
 os\gb\sfence()
@@ -6082,11 +6084,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `base` | `void *` | Parameter of the source C declaration. |
-| `count` | `isize` | Parameter of the source C declaration. |
-| `size` | `isize` | Parameter of the source C declaration. |
+| `base` | `@` | — |
+| `count` | `c.isize` | — |
+| `size` | `c.isize` | — |
 
 ```c
 GB_DEF void gb_shuffle ( void * base , isize count , isize size )
@@ -6094,10 +6096,10 @@ GB_DEF void gb_shuffle ( void * base , isize count , isize size )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_shuffle`](../os.lm2#L2013):**
 
 ```lm2
-os\gb\shuffle(base := input_base; count := input_count; size := input_size)
+os\gb\shuffle(input_base input_count input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6112,9 +6114,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ms` | `u32` | Parameter of the source C declaration. |
+| `ms` | `c.u32` | — |
 
 ```c
 GB_DEF void gb_sleep_ms ( u32 ms )
@@ -6122,10 +6124,10 @@ GB_DEF void gb_sleep_ms ( u32 ms )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_sleep_ms`](../os.lm2#L1717):**
 
 ```lm2
-os\gb\sleep_ms(ms := input_ms)
+os\gb\sleep_ms(input_ms)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6140,14 +6142,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `char *` | Parameter of the source C declaration. |
-| `n` | `isize` | Parameter of the source C declaration. |
-| `fmt` | `char const *` | Parameter of the source C declaration. |
-| `varargs` | `...` | Parameter of the source C declaration. |
+| `str` | `@char` | — |
+| `n` | `c.isize` | — |
+| `fmt` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `varargs` | `[]lmx` | — |
 
-Additional arguments are variadic; a concrete native specialization is required.
+The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
 ```c
 GB_DEF isize gb_snprintf ( char * str , isize n , char const * fmt , ... ) GB_PRINTF_ARGS ( 3 )
@@ -6155,7 +6157,7 @@ GB_DEF isize gb_snprintf ( char * str , isize n , char const * fmt , ... ) GB_PR
 
 **Native result:** `isize`.
 
-**Call form:** variadic arguments require a finite typed specialization
+**Call form `gb_snprintf`:** variadic arguments require a finite typed specialization
 
 Source: [gb.h:2095](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2095)
 
@@ -6167,12 +6169,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `char *` | Parameter of the source C declaration. |
-| `n` | `isize` | Parameter of the source C declaration. |
-| `fmt` | `char const *` | Parameter of the source C declaration. |
-| `va` | `va_list` | Parameter of the source C declaration. |
+| `str` | `@char` | — |
+| `n` | `c.isize` | — |
+| `fmt` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `va` | `c.va_list` | — |
 
 ```c
 GB_DEF isize gb_snprintf_va ( char * str , isize n , char const * fmt , va_list va )
@@ -6180,10 +6182,10 @@ GB_DEF isize gb_snprintf_va ( char * str , isize n , char const * fmt , va_list 
 
 **Native result:** `isize`.
 
-**Call shape:**
+**Call shape [`gb_snprintf_va`](../text.lm2#L3344):**
 
 ```lm2
-text\gb\snprintf_va(str := input_str; n := input_n; fmt := input_fmt; va := input_va)
+text\gb\snprintf_va(input_str input_n input_fmt input_va)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6198,12 +6200,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `base` | `void *` | Parameter of the source C declaration. |
-| `count` | `isize` | Parameter of the source C declaration. |
-| `size` | `isize` | Parameter of the source C declaration. |
-| `compare_proc` | `gbCompareProc` | Parameter of the source C declaration. |
+| `base` | `@` | — |
+| `count` | `c.isize` | — |
+| `size` | `c.isize` | — |
+| `compare_proc` | `c.gbCompareProc` | — |
 
 ```c
 GB_DEF void gb_sort ( void * base , isize count , isize size , gbCompareProc compare_proc )
@@ -6213,10 +6215,10 @@ Better sorting algorithms NOTE(bill): Uses quick sort for large arrays but inser
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_sort`](../seq.lm2#L2036):**
 
 ```lm2
-seq\gb\sort(base := input_base; count := input_count; size := input_size; compare_proc := input_compare_proc)
+seq\gb\sort(input_base input_count input_size input_compare_proc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6229,14 +6231,14 @@ Source: [gb.h:1321](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `char *` | Parameter of the source C declaration. |
-| `dest_len` | `isize` | Parameter of the source C declaration. |
-| `src_a` | `char const *` | Parameter of the source C declaration. |
-| `src_a_len` | `isize` | Parameter of the source C declaration. |
-| `src_b` | `char const *` | Parameter of the source C declaration. |
-| `src_b_len` | `isize` | Parameter of the source C declaration. |
+| `dest` | `@char` | — |
+| `dest_len` | `c.isize` | — |
+| `src_a` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `src_a_len` | `c.isize` | — |
+| `src_b` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `src_b_len` | `c.isize` | — |
 
 ```c
 GB_DEF void gb_str_concat ( char * dest , isize dest_len , char const * src_a , isize src_a_len , char const * src_b , isize src_b_len )
@@ -6244,10 +6246,10 @@ GB_DEF void gb_str_concat ( char * dest , isize dest_len , char const * src_a , 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_str_concat`](../text.lm2#L3328):**
 
 ```lm2
-text\gb\str_concat(dest := input_dest; dest_len := input_dest_len; src_a := input_src_a; src_a_len := input_src_a_len; src_b := input_src_b; src_b_len := input_src_b_len)
+text\gb\str_concat(input_dest input_dest_len input_src_a input_src_a_len input_src_b input_src_b_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6262,10 +6264,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `char const *` | Parameter of the source C declaration. |
-| `prefix` | `char const *` | Parameter of the source C declaration. |
+| `str` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `prefix` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
 
 ```c
 GB_DEF b32 gb_str_has_prefix ( char const * str , char const * prefix )
@@ -6273,10 +6275,10 @@ GB_DEF b32 gb_str_has_prefix ( char const * str , char const * prefix )
 
 **Native result:** `b32`.
 
-**Call shape:**
+**Call shape [`gb_str_has_prefix`](../text.lm2#L2999):**
 
 ```lm2
-text\gb\str_has_prefix(str := input_str; prefix := input_prefix)
+text\gb\str_has_prefix(input_str input_prefix)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6291,10 +6293,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `char const *` | Parameter of the source C declaration. |
-| `suffix` | `char const *` | Parameter of the source C declaration. |
+| `str` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `suffix` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
 
 ```c
 GB_DEF b32 gb_str_has_suffix ( char const * str , char const * suffix )
@@ -6302,10 +6304,10 @@ GB_DEF b32 gb_str_has_suffix ( char const * str , char const * suffix )
 
 **Native result:** `b32`.
 
-**Call shape:**
+**Call shape [`gb_str_has_suffix`](../text.lm2#L3010):**
 
 ```lm2
-text\gb\str_has_suffix(str := input_str; suffix := input_suffix)
+text\gb\str_has_suffix(input_str input_suffix)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6320,10 +6322,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `char const *` | Parameter of the source C declaration. |
-| `end_ptr` | `char * *` | Parameter of the source C declaration. |
+| `str` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `end_ptr` | `@@char` | — |
 
 ```c
 GB_DEF f32 gb_str_to_f32 ( char const * str , char * * end_ptr )
@@ -6331,10 +6333,10 @@ GB_DEF f32 gb_str_to_f32 ( char const * str , char * * end_ptr )
 
 **Native result:** `f32`.
 
-**Call shape:**
+**Call shape [`gb_str_to_f32`](../text.lm2#L3256):**
 
 ```lm2
-text\gb\str_to_f32(str := input_str; end_ptr := input_end_ptr)
+text\gb\str_to_f32(input_str input_end_ptr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6349,10 +6351,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `char const *` | Parameter of the source C declaration. |
-| `end_ptr` | `char * *` | Parameter of the source C declaration. |
+| `str` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `end_ptr` | `@@char` | — |
 
 ```c
 GB_DEF f64 gb_str_to_f64 ( char const * str , char * * end_ptr )
@@ -6360,10 +6362,10 @@ GB_DEF f64 gb_str_to_f64 ( char const * str , char * * end_ptr )
 
 **Native result:** `f64`.
 
-**Call shape:**
+**Call shape [`gb_str_to_f64`](../text.lm2#L3267):**
 
 ```lm2
-text\gb\str_to_f64(str := input_str; end_ptr := input_end_ptr)
+text\gb\str_to_f64(input_str input_end_ptr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6378,11 +6380,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `char const *` | Parameter of the source C declaration. |
-| `end_ptr` | `char * *` | Parameter of the source C declaration. |
-| `base` | `i32` | Parameter of the source C declaration. |
+| `str` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `end_ptr` | `@@char` | — |
+| `base` | `c.i32` | — |
 
 ```c
 GB_DEF i64 gb_str_to_i64 ( char const * str , char * * end_ptr , i32 base )
@@ -6390,10 +6392,10 @@ GB_DEF i64 gb_str_to_i64 ( char const * str , char * * end_ptr , i32 base )
 
 **Native result:** `i64`.
 
-**Call shape:**
+**Call shape [`gb_str_to_i64`](../text.lm2#L3281):**
 
 ```lm2
-text\gb\str_to_i64(str := input_str; end_ptr := input_end_ptr; base := input_base)
+text\gb\str_to_i64(input_str input_end_ptr input_base)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6408,9 +6410,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `char *` | Parameter of the source C declaration. |
+| `str` | `@char` | — |
 
 ```c
 GB_DEF void gb_str_to_lower ( char * str )
@@ -6420,10 +6422,10 @@ ASCII only
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_str_to_lower`](../text.lm2#L3416):**
 
 ```lm2
-text\gb\str_to_lower(str := input_str)
+text\gb\str_to_lower(input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6436,11 +6438,11 @@ Source: [gb.h:1362](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `char const *` | Parameter of the source C declaration. |
-| `end_ptr` | `char * *` | Parameter of the source C declaration. |
-| `base` | `i32` | Parameter of the source C declaration. |
+| `str` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `end_ptr` | `@@char` | — |
+| `base` | `c.i32` | — |
 
 ```c
 GB_DEF u64 gb_str_to_u64 ( char const * str , char * * end_ptr , i32 base )
@@ -6450,10 +6452,10 @@ Make better
 
 **Native result:** `u64`.
 
-**Call shape:**
+**Call shape [`gb_str_to_u64`](../text.lm2#L3295):**
 
 ```lm2
-text\gb\str_to_u64(str := input_str; end_ptr := input_end_ptr; base := input_base)
+text\gb\str_to_u64(input_str input_end_ptr input_base)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6466,9 +6468,9 @@ Source: [gb.h:6361](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `char *` | Parameter of the source C declaration. |
+| `str` | `@char` | — |
 
 ```c
 GB_DEF void gb_str_to_upper ( char * str )
@@ -6476,10 +6478,10 @@ GB_DEF void gb_str_to_upper ( char * str )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_str_to_upper`](../text.lm2#L3421):**
 
 ```lm2
-text\gb\str_to_upper(str := input_str)
+text\gb\str_to_upper(input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6494,10 +6496,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s1` | `char const *` | Parameter of the source C declaration. |
-| `s2` | `char const *` | Parameter of the source C declaration. |
+| `s1` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `s2` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
 
 ```c
 GB_DEF i32 gb_strcmp ( char const * s1 , char const * s2 )
@@ -6505,10 +6507,10 @@ GB_DEF i32 gb_strcmp ( char const * s1 , char const * s2 )
 
 **Native result:** `i32`.
 
-**Call shape:**
+**Call shape [`gb_strcmp`](../text.lm2#L2988):**
 
 ```lm2
-text\gb\strcmp(s1 := input_s1; s2 := input_s2)
+text\gb\strcmp(input_s1 input_s2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6523,10 +6525,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `char *` | Parameter of the source C declaration. |
-| `source` | `char const *` | Parameter of the source C declaration. |
+| `dest` | `@char` | — |
+| `source` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
 
 ```c
 GB_DEF char * gb_strcpy ( char * dest , char const * source )
@@ -6534,10 +6536,10 @@ GB_DEF char * gb_strcpy ( char * dest , char const * source )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`gb_strcpy`](../text.lm2#L3356):**
 
 ```lm2
-text\gb\strcpy(dest := input_dest; source := input_source)
+text\gb\strcpy(input_dest input_source)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6552,9 +6554,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `gbString const` | Parameter of the source C declaration. |
+| `str` | `c.lmx_bundles_extra_gb_gbString_const_869312c623` | — |
 
 ```c
 GB_DEF isize gb_string_allocation_size ( gbString const str )
@@ -6562,10 +6564,10 @@ GB_DEF isize gb_string_allocation_size ( gbString const str )
 
 **Native result:** `isize`.
 
-**Call shape:**
+**Call shape [`gb_string_allocation_size`](../text.lm2#L3040):**
 
 ```lm2
-text\gb\string_allocation_size(str := input_str)
+text\gb\string_allocation_size(input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6580,10 +6582,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `gbString` | Parameter of the source C declaration. |
-| `other` | `gbString const` | Parameter of the source C declaration. |
+| `str` | `c.gbString` | — |
+| `other` | `c.lmx_bundles_extra_gb_gbString_const_869312c623` | — |
 
 ```c
 GB_DEF gbString gb_string_append ( gbString str , gbString const other )
@@ -6591,10 +6593,10 @@ GB_DEF gbString gb_string_append ( gbString str , gbString const other )
 
 **Native result:** `gbString`.
 
-**Call shape:**
+**Call shape [`gb_string_append`](../text.lm2#L3175):**
 
 ```lm2
-text\gb\string_append(str := input_str; other := input_other)
+text\gb\string_append(input_str input_other)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6609,13 +6611,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `gbString` | Parameter of the source C declaration. |
-| `fmt` | `char const *` | Parameter of the source C declaration. |
-| `varargs` | `...` | Parameter of the source C declaration. |
+| `str` | `c.gbString` | — |
+| `fmt` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `varargs` | `[]lmx` | — |
 
-Additional arguments are variadic; a concrete native specialization is required.
+The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
 ```c
 GB_DEF gbString gb_string_append_fmt ( gbString str , char const * fmt , ... )
@@ -6623,7 +6625,7 @@ GB_DEF gbString gb_string_append_fmt ( gbString str , char const * fmt , ... )
 
 **Native result:** `gbString`.
 
-**Call form:** variadic arguments require a finite typed specialization
+**Call form `gb_string_append_fmt`:** variadic arguments require a finite typed specialization
 
 Source: [gb.h:1537](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1537)
 
@@ -6635,11 +6637,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `gbString` | Parameter of the source C declaration. |
-| `other` | `void const *` | Parameter of the source C declaration. |
-| `num_bytes` | `isize` | Parameter of the source C declaration. |
+| `str` | `c.gbString` | — |
+| `other` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
+| `num_bytes` | `c.isize` | — |
 
 ```c
 GB_DEF gbString gb_string_append_length ( gbString str , void const * other , isize num_bytes )
@@ -6647,10 +6649,10 @@ GB_DEF gbString gb_string_append_length ( gbString str , void const * other , is
 
 **Native result:** `gbString`.
 
-**Call shape:**
+**Call shape [`gb_string_append_length`](../text.lm2#L3189):**
 
 ```lm2
-text\gb\string_append_length(str := input_str; other := input_other; num_bytes := input_num_bytes)
+text\gb\string_append_length(input_str input_other input_num_bytes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6665,10 +6667,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `gbString` | Parameter of the source C declaration. |
-| `r` | `Rune` | Parameter of the source C declaration. |
+| `str` | `c.gbString` | — |
+| `r` | `c.Rune` | — |
 
 ```c
 GB_DEF gbString gb_string_append_rune ( gbString str , Rune r )
@@ -6676,10 +6678,10 @@ GB_DEF gbString gb_string_append_rune ( gbString str , Rune r )
 
 **Native result:** `gbString`.
 
-**Call shape:**
+**Call shape [`gb_string_append_rune`](../text.lm2#L3117):**
 
 ```lm2
-text\gb\string_append_rune(str := input_str; r := input_r)
+text\gb\string_append_rune(input_str input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6694,10 +6696,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `gbString` | Parameter of the source C declaration. |
-| `other` | `char const *` | Parameter of the source C declaration. |
+| `str` | `c.gbString` | — |
+| `other` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
 
 ```c
 GB_DEF gbString gb_string_appendc ( gbString str , char const * other )
@@ -6705,10 +6707,10 @@ GB_DEF gbString gb_string_appendc ( gbString str , char const * other )
 
 **Native result:** `gbString`.
 
-**Call shape:**
+**Call shape [`gb_string_appendc`](../text.lm2#L3163):**
 
 ```lm2
-text\gb\string_appendc(str := input_str; other := input_other)
+text\gb\string_appendc(input_str input_other)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6723,10 +6725,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lhs` | `gbString const` | Parameter of the source C declaration. |
-| `rhs` | `gbString const` | Parameter of the source C declaration. |
+| `lhs` | `c.lmx_bundles_extra_gb_gbString_const_869312c623` | — |
+| `rhs` | `c.lmx_bundles_extra_gb_gbString_const_869312c623` | — |
 
 ```c
 GB_DEF b32 gb_string_are_equal ( gbString const lhs , gbString const rhs )
@@ -6734,10 +6736,10 @@ GB_DEF b32 gb_string_are_equal ( gbString const lhs , gbString const rhs )
 
 **Native result:** `b32`.
 
-**Call shape:**
+**Call shape [`gb_string_are_equal`](../text.lm2#L3031):**
 
 ```lm2
-text\gb\string_are_equal(lhs := input_lhs; rhs := input_rhs)
+text\gb\string_are_equal(input_lhs input_rhs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6752,9 +6754,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `gbString const` | Parameter of the source C declaration. |
+| `str` | `c.lmx_bundles_extra_gb_gbString_const_869312c623` | — |
 
 ```c
 GB_DEF isize gb_string_available_space ( gbString const str )
@@ -6762,10 +6764,10 @@ GB_DEF isize gb_string_available_space ( gbString const str )
 
 **Native result:** `isize`.
 
-**Call shape:**
+**Call shape [`gb_string_available_space`](../text.lm2#L3045):**
 
 ```lm2
-text\gb\string_available_space(str := input_str)
+text\gb\string_available_space(input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6780,9 +6782,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `gbString const` | Parameter of the source C declaration. |
+| `str` | `c.lmx_bundles_extra_gb_gbString_const_869312c623` | — |
 
 ```c
 GB_DEF isize gb_string_capacity ( gbString const str )
@@ -6790,10 +6792,10 @@ GB_DEF isize gb_string_capacity ( gbString const str )
 
 **Native result:** `isize`.
 
-**Call shape:**
+**Call shape [`gb_string_capacity`](../text.lm2#L3050):**
 
 ```lm2
-text\gb\string_capacity(str := input_str)
+text\gb\string_capacity(input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6808,9 +6810,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `gbString` | Parameter of the source C declaration. |
+| `str` | `c.gbString` | — |
 
 ```c
 GB_DEF void gb_string_clear ( gbString str )
@@ -6818,10 +6820,10 @@ GB_DEF void gb_string_clear ( gbString str )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_string_clear`](../text.lm2#L2971):**
 
 ```lm2
-text\gb\string_clear(str := input_str)
+text\gb\string_clear(input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6836,10 +6838,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAllocator` | Parameter of the source C declaration. |
-| `str` | `gbString const` | Parameter of the source C declaration. |
+| `a` | `c.gbAllocator` | — |
+| `str` | `c.lmx_bundles_extra_gb_gbString_const_869312c623` | — |
 
 ```c
 GB_DEF gbString gb_string_duplicate ( gbAllocator a , gbString const str )
@@ -6847,10 +6849,10 @@ GB_DEF gbString gb_string_duplicate ( gbAllocator a , gbString const str )
 
 **Native result:** `gbString`.
 
-**Call shape:**
+**Call shape [`gb_string_duplicate`](../text.lm2#L3091):**
 
 ```lm2
-text\gb\string_duplicate(a := input_a; str := input_str)
+text\gb\string_duplicate(input_a input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6865,9 +6867,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `gbString` | Parameter of the source C declaration. |
+| `str` | `c.gbString` | — |
 
 ```c
 GB_DEF void gb_string_free ( gbString str )
@@ -6875,10 +6877,10 @@ GB_DEF void gb_string_free ( gbString str )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_string_free`](../text.lm2#L2976):**
 
 ```lm2
-text\gb\string_free(str := input_str)
+text\gb\string_free(input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6893,9 +6895,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `gbString const` | Parameter of the source C declaration. |
+| `str` | `c.lmx_bundles_extra_gb_gbString_const_869312c623` | — |
 
 ```c
 GB_DEF isize gb_string_length ( gbString const str )
@@ -6903,10 +6905,10 @@ GB_DEF isize gb_string_length ( gbString const str )
 
 **Native result:** `isize`.
 
-**Call shape:**
+**Call shape [`gb_string_length`](../text.lm2#L3055):**
 
 ```lm2
-text\gb\string_length(str := input_str)
+text\gb\string_length(input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6921,10 +6923,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAllocator` | Parameter of the source C declaration. |
-| `str` | `char const *` | Parameter of the source C declaration. |
+| `a` | `c.gbAllocator` | — |
+| `str` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
 
 ```c
 GB_DEF gbString gb_string_make ( gbAllocator a , char const * str )
@@ -6932,10 +6934,10 @@ GB_DEF gbString gb_string_make ( gbAllocator a , char const * str )
 
 **Native result:** `gbString`.
 
-**Call shape:**
+**Call shape [`gb_string_make`](../text.lm2#L3079):**
 
 ```lm2
-text\gb\string_make(a := input_a; str := input_str)
+text\gb\string_make(input_a input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6950,11 +6952,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAllocator` | Parameter of the source C declaration. |
-| `str` | `void const *` | Parameter of the source C declaration. |
-| `num_bytes` | `isize` | Parameter of the source C declaration. |
+| `a` | `c.gbAllocator` | — |
+| `str` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
+| `num_bytes` | `c.isize` | — |
 
 ```c
 GB_DEF gbString gb_string_make_length ( gbAllocator a , void const * str , isize num_bytes )
@@ -6962,10 +6964,10 @@ GB_DEF gbString gb_string_make_length ( gbAllocator a , void const * str , isize
 
 **Native result:** `gbString`.
 
-**Call shape:**
+**Call shape [`gb_string_make_length`](../text.lm2#L3105):**
 
 ```lm2
-text\gb\string_make_length(a := input_a; str := input_str; num_bytes := input_num_bytes)
+text\gb\string_make_length(input_a input_str input_num_bytes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6980,10 +6982,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAllocator` | Parameter of the source C declaration. |
-| `capacity` | `isize` | Parameter of the source C declaration. |
+| `a` | `c.gbAllocator` | — |
+| `capacity` | `c.isize` | — |
 
 ```c
 GB_DEF gbString gb_string_make_reserve ( gbAllocator a , isize capacity )
@@ -6991,10 +6993,10 @@ GB_DEF gbString gb_string_make_reserve ( gbAllocator a , isize capacity )
 
 **Native result:** `gbString`.
 
-**Call shape:**
+**Call shape [`gb_string_make_reserve`](../text.lm2#L3067):**
 
 ```lm2
-text\gb\string_make_reserve(a := input_a; capacity := input_capacity)
+text\gb\string_make_reserve(input_a input_capacity)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7009,10 +7011,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `gbString` | Parameter of the source C declaration. |
-| `add_len` | `isize` | Parameter of the source C declaration. |
+| `str` | `c.gbString` | — |
+| `add_len` | `c.isize` | — |
 
 ```c
 GB_DEF gbString gb_string_make_space_for ( gbString str , isize add_len )
@@ -7020,10 +7022,10 @@ GB_DEF gbString gb_string_make_space_for ( gbString str , isize add_len )
 
 **Native result:** `gbString`.
 
-**Call shape:**
+**Call shape [`gb_string_make_space_for`](../text.lm2#L3129):**
 
 ```lm2
-text\gb\string_make_space_for(str := input_str; add_len := input_add_len)
+text\gb\string_make_space_for(input_str input_add_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7038,10 +7040,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `gbString` | Parameter of the source C declaration. |
-| `cstr` | `char const *` | Parameter of the source C declaration. |
+| `str` | `c.gbString` | — |
+| `cstr` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
 
 ```c
 GB_DEF gbString gb_string_set ( gbString str , char const * cstr )
@@ -7049,10 +7051,10 @@ GB_DEF gbString gb_string_set ( gbString str , char const * cstr )
 
 **Native result:** `gbString`.
 
-**Call shape:**
+**Call shape [`gb_string_set`](../text.lm2#L3141):**
 
 ```lm2
-text\gb\string_set(str := input_str; cstr := input_cstr)
+text\gb\string_set(input_str input_cstr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7067,10 +7069,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `gbString` | Parameter of the source C declaration. |
-| `cut_set` | `char const *` | Parameter of the source C declaration. |
+| `str` | `c.gbString` | — |
+| `cut_set` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
 
 ```c
 GB_DEF gbString gb_string_trim ( gbString str , char const * cut_set )
@@ -7078,10 +7080,10 @@ GB_DEF gbString gb_string_trim ( gbString str , char const * cut_set )
 
 **Native result:** `gbString`.
 
-**Call shape:**
+**Call shape [`gb_string_trim`](../text.lm2#L3152):**
 
 ```lm2
-text\gb\string_trim(str := input_str; cut_set := input_cut_set)
+text\gb\string_trim(input_str input_cut_set)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7096,9 +7098,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `gbString` | Parameter of the source C declaration. |
+| `str` | `c.gbString` | — |
 
 ```c
 GB_DEF gbString gb_string_trim_space ( gbString str )
@@ -7106,10 +7108,10 @@ GB_DEF gbString gb_string_trim_space ( gbString str )
 
 **Native result:** `gbString`.
 
-**Call shape:**
+**Call shape [`gb_string_trim_space`](../text.lm2#L2963):**
 
 ```lm2
-text\gb\string_trim_space(str := input_str)
+text\gb\string_trim_space(input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7124,11 +7126,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `char *` | Parameter of the source C declaration. |
-| `source` | `char const *` | Parameter of the source C declaration. |
-| `len` | `isize` | Parameter of the source C declaration. |
+| `dest` | `@char` | — |
+| `source` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `len` | `c.isize` | — |
 
 ```c
 GB_DEF isize gb_strlcpy ( char * dest , char const * source , isize len )
@@ -7136,10 +7138,10 @@ GB_DEF isize gb_strlcpy ( char * dest , char const * source , isize len )
 
 **Native result:** `isize`.
 
-**Call shape:**
+**Call shape [`gb_strlcpy`](../text.lm2#L3383):**
 
 ```lm2
-text\gb\strlcpy(dest := input_dest; source := input_source; len := input_len)
+text\gb\strlcpy(input_dest input_source input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7154,9 +7156,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `char const *` | Parameter of the source C declaration. |
+| `str` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
 
 ```c
 GB_DEF isize gb_strlen ( char const * str )
@@ -7164,10 +7166,10 @@ GB_DEF isize gb_strlen ( char const * str )
 
 **Native result:** `isize`.
 
-**Call shape:**
+**Call shape [`gb_strlen`](../text.lm2#L3019):**
 
 ```lm2
-text\gb\strlen(str := input_str)
+text\gb\strlen(input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7182,11 +7184,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s1` | `char const *` | Parameter of the source C declaration. |
-| `s2` | `char const *` | Parameter of the source C declaration. |
-| `len` | `isize` | Parameter of the source C declaration. |
+| `s1` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `s2` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `len` | `c.isize` | — |
 
 ```c
 GB_DEF i32 gb_strncmp ( char const * s1 , char const * s2 , isize len )
@@ -7194,10 +7196,10 @@ GB_DEF i32 gb_strncmp ( char const * s1 , char const * s2 , isize len )
 
 **Native result:** `i32`.
 
-**Call shape:**
+**Call shape [`gb_strncmp`](../text.lm2#L3215):**
 
 ```lm2
-text\gb\strncmp(s1 := input_s1; s2 := input_s2; len := input_len)
+text\gb\strncmp(input_s1 input_s2 input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7212,11 +7214,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `char *` | Parameter of the source C declaration. |
-| `source` | `char const *` | Parameter of the source C declaration. |
-| `len` | `isize` | Parameter of the source C declaration. |
+| `dest` | `@char` | — |
+| `source` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `len` | `c.isize` | — |
 
 ```c
 GB_DEF char * gb_strncpy ( char * dest , char const * source , isize len )
@@ -7224,10 +7226,10 @@ GB_DEF char * gb_strncpy ( char * dest , char const * source , isize len )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`gb_strncpy`](../text.lm2#L3370):**
 
 ```lm2
-text\gb\strncpy(dest := input_dest; source := input_source; len := input_len)
+text\gb\strncpy(input_dest input_source input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7242,10 +7244,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `char const *` | Parameter of the source C declaration. |
-| `max_len` | `isize` | Parameter of the source C declaration. |
+| `str` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `max_len` | `c.isize` | — |
 
 ```c
 GB_DEF isize gb_strnlen ( char const * str , isize max_len )
@@ -7253,10 +7255,10 @@ GB_DEF isize gb_strnlen ( char const * str , isize max_len )
 
 **Native result:** `isize`.
 
-**Call shape:**
+**Call shape [`gb_strnlen`](../text.lm2#L3201):**
 
 ```lm2
-text\gb\strnlen(str := input_str; max_len := input_max_len)
+text\gb\strnlen(input_str input_max_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7271,9 +7273,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `char *` | Parameter of the source C declaration. |
+| `str` | `@char` | — |
 
 ```c
 GB_DEF char * gb_strrev ( char * str )
@@ -7281,10 +7283,10 @@ GB_DEF char * gb_strrev ( char * str )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`gb_strrev`](../text.lm2#L3407):**
 
 ```lm2
-text\gb\strrev(str := input_str)
+text\gb\strrev(input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7299,11 +7301,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `output` | `char *` | Parameter of the source C declaration. |
-| `src` | `char const *` | Parameter of the source C declaration. |
-| `delimit` | `char const *` | Parameter of the source C declaration. |
+| `output` | `@char` | — |
+| `src` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `delimit` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
 
 ```c
 GB_DEF char const * gb_strtok ( char * output , char const * src , char const * delimit )
@@ -7311,10 +7313,10 @@ GB_DEF char const * gb_strtok ( char * output , char const * src , char const * 
 
 **Native result:** `char const *`.
 
-**Call shape:**
+**Call shape [`gb_strtok`](../text.lm2#L3397):**
 
 ```lm2
-text\gb\strtok(output := input_output; src := input_src; delimit := input_delimit)
+text\gb\strtok(input_output input_src input_delimit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7329,9 +7331,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `gbSync *` | Parameter of the source C declaration. |
+| `s` | `@c.gbSync` | — |
 
 ```c
 GB_DEF void gb_sync_destroy ( gbSync * s )
@@ -7339,10 +7341,10 @@ GB_DEF void gb_sync_destroy ( gbSync * s )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_sync_destroy`](../os.lm2#L9474):**
 
 ```lm2
-os\thread\gb\sync_destroy(s := input_s)
+os\thread\gb\sync_destroy(input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7357,9 +7359,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `gbSync *` | Parameter of the source C declaration. |
+| `s` | `@c.gbSync` | — |
 
 ```c
 GB_DEF void gb_sync_init ( gbSync * s )
@@ -7367,10 +7369,10 @@ GB_DEF void gb_sync_init ( gbSync * s )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_sync_init`](../os.lm2#L9479):**
 
 ```lm2
-os\thread\gb\sync_init(s := input_s)
+os\thread\gb\sync_init(input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7385,9 +7387,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `gbSync *` | Parameter of the source C declaration. |
+| `s` | `@c.gbSync` | — |
 
 ```c
 GB_DEF i32 gb_sync_reach ( gbSync * s )
@@ -7395,10 +7397,10 @@ GB_DEF i32 gb_sync_reach ( gbSync * s )
 
 **Native result:** `i32`.
 
-**Call shape:**
+**Call shape [`gb_sync_reach`](../os.lm2#L9466):**
 
 ```lm2
-os\thread\gb\sync_reach(s := input_s)
+os\thread\gb\sync_reach(input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7413,9 +7415,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `gbSync *` | Parameter of the source C declaration. |
+| `s` | `@c.gbSync` | — |
 
 ```c
 GB_DEF void gb_sync_reach_and_wait ( gbSync * s )
@@ -7423,10 +7425,10 @@ GB_DEF void gb_sync_reach_and_wait ( gbSync * s )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_sync_reach_and_wait`](../os.lm2#L9484):**
 
 ```lm2
-os\thread\gb\sync_reach_and_wait(s := input_s)
+os\thread\gb\sync_reach_and_wait(input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7441,9 +7443,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `gbSync *` | Parameter of the source C declaration. |
+| `s` | `@c.gbSync` | — |
 
 ```c
 GB_DEF void gb_sync_release ( gbSync * s )
@@ -7451,10 +7453,10 @@ GB_DEF void gb_sync_release ( gbSync * s )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_sync_release`](../os.lm2#L9489):**
 
 ```lm2
-os\thread\gb\sync_release(s := input_s)
+os\thread\gb\sync_release(input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7469,10 +7471,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `gbSync *` | Parameter of the source C declaration. |
-| `count` | `i32` | Parameter of the source C declaration. |
+| `s` | `@c.gbSync` | — |
+| `count` | `c.i32` | — |
 
 ```c
 GB_DEF void gb_sync_set_target ( gbSync * s , i32 count )
@@ -7480,10 +7482,10 @@ GB_DEF void gb_sync_set_target ( gbSync * s , i32 count )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_sync_set_target`](../os.lm2#L9351):**
 
 ```lm2
-os\thread\gb\sync_set_target(s := input_s; count := input_count)
+os\thread\gb\sync_set_target(input_s input_count)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7498,9 +7500,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arena` | `gbArena *` | Parameter of the source C declaration. |
+| `arena` | `@c.gbArena` | — |
 
 ```c
 GB_DEF gbTempArenaMemory gb_temp_arena_memory_begin ( gbArena * arena )
@@ -7508,10 +7510,10 @@ GB_DEF gbTempArenaMemory gb_temp_arena_memory_begin ( gbArena * arena )
 
 **Native result:** `gbTempArenaMemory`.
 
-**Call shape:**
+**Call shape [`gb_temp_arena_memory_begin`](../os.lm2#L2305):**
 
 ```lm2
-os\gb\temp_arena_memory_begin(arena := input_arena)
+os\gb\temp_arena_memory_begin(input_arena)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7526,9 +7528,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tmp_mem` | `gbTempArenaMemory` | Parameter of the source C declaration. |
+| `tmp_mem` | `c.gbTempArenaMemory` | — |
 
 ```c
 GB_DEF void gb_temp_arena_memory_end ( gbTempArenaMemory tmp_mem )
@@ -7536,10 +7538,10 @@ GB_DEF void gb_temp_arena_memory_end ( gbTempArenaMemory tmp_mem )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_temp_arena_memory_end`](../os.lm2#L1580):**
 
 ```lm2
-os\gb\temp_arena_memory_end(tmp_mem := input_tmp_mem)
+os\gb\temp_arena_memory_end(input_tmp_mem)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7562,7 +7564,7 @@ GB_DEF u32 gb_thread_current_id ( void )
 
 **Native result:** `u32`.
 
-**Call shape:**
+**Call shape [`gb_thread_current_id`](../os.lm2#L9399):**
 
 ```lm2
 os\thread\gb\thread_current_id()
@@ -7580,9 +7582,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `gbThread *` | Parameter of the source C declaration. |
+| `t` | `@c.gbThread` | — |
 
 ```c
 GB_DEF void gb_thread_destroy ( gbThread * t )
@@ -7590,10 +7592,10 @@ GB_DEF void gb_thread_destroy ( gbThread * t )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_thread_destroy`](../os.lm2#L9498):**
 
 ```lm2
-os\thread\gb\thread_destroy(t := input_t)
+os\thread\gb\thread_destroy(input_t)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7608,9 +7610,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `gbThread *` | Parameter of the source C declaration. |
+| `t` | `@c.gbThread` | — |
 
 ```c
 GB_DEF void gb_thread_init ( gbThread * t )
@@ -7618,10 +7620,10 @@ GB_DEF void gb_thread_init ( gbThread * t )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_thread_init`](../os.lm2#L9503):**
 
 ```lm2
-os\thread\gb\thread_init(t := input_t)
+os\thread\gb\thread_init(input_t)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7636,9 +7638,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `gbThread const *` | Parameter of the source C declaration. |
+| `t` | `c.lmx_bundles_extra_gb_gbThread_const_1a7d21e488` | — |
 
 ```c
 GB_DEF b32 gb_thread_is_running ( gbThread const * t )
@@ -7646,10 +7648,10 @@ GB_DEF b32 gb_thread_is_running ( gbThread const * t )
 
 **Native result:** `b32`.
 
-**Call shape:**
+**Call shape [`gb_thread_is_running`](../os.lm2#L9116):**
 
 ```lm2
-os\thread\gb\thread_is_running(t := input_t)
+os\thread\gb\thread_is_running(input_t)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7664,9 +7666,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `gbThread *` | Parameter of the source C declaration. |
+| `t` | `@c.gbThread` | — |
 
 ```c
 GB_DEF void gb_thread_join ( gbThread * t )
@@ -7674,10 +7676,10 @@ GB_DEF void gb_thread_join ( gbThread * t )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_thread_join`](../os.lm2#L9508):**
 
 ```lm2
-os\thread\gb\thread_join(t := input_t)
+os\thread\gb\thread_join(input_t)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7692,10 +7694,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `gbThread *` | Parameter of the source C declaration. |
-| `name` | `char const *` | Parameter of the source C declaration. |
+| `t` | `@c.gbThread` | — |
+| `name` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
 
 ```c
 GB_DEF void gb_thread_set_name ( gbThread * t , char const * name )
@@ -7703,10 +7705,10 @@ GB_DEF void gb_thread_set_name ( gbThread * t , char const * name )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_thread_set_name`](../os.lm2#L9362):**
 
 ```lm2
-os\thread\gb\thread_set_name(t := input_t; name := input_name)
+os\thread\gb\thread_set_name(input_t input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7721,11 +7723,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `gbThread *` | Parameter of the source C declaration. |
-| `proc` | `gbThreadProc *` | Parameter of the source C declaration. |
-| `data` | `void *` | Parameter of the source C declaration. |
+| `t` | `@c.gbThread` | — |
+| `proc` | `@c.gbThreadProc` | — |
+| `data` | `@` | — |
 
 ```c
 GB_DEF void gb_thread_start ( gbThread * t , gbThreadProc * proc , void * data )
@@ -7733,10 +7735,10 @@ GB_DEF void gb_thread_start ( gbThread * t , gbThreadProc * proc , void * data )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_thread_start`](../os.lm2#L9375):**
 
 ```lm2
-os\thread\gb\thread_start(t := input_t; proc := input_proc; data := input_data)
+os\thread\gb\thread_start(input_t input_proc input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7751,12 +7753,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `gbThread *` | Parameter of the source C declaration. |
-| `proc` | `gbThreadProc *` | Parameter of the source C declaration. |
-| `data` | `void *` | Parameter of the source C declaration. |
-| `stack_size` | `isize` | Parameter of the source C declaration. |
+| `t` | `@c.gbThread` | — |
+| `proc` | `@c.gbThreadProc` | — |
+| `data` | `@` | — |
+| `stack_size` | `c.isize` | — |
 
 ```c
 GB_DEF void gb_thread_start_with_stack ( gbThread * t , gbThreadProc * proc , void * data , isize stack_size )
@@ -7764,10 +7766,10 @@ GB_DEF void gb_thread_start_with_stack ( gbThread * t , gbThreadProc * proc , vo
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_thread_start_with_stack`](../os.lm2#L9390):**
 
 ```lm2
-os\thread\gb\thread_start_with_stack(t := input_t; proc := input_proc; data := input_data; stack_size := input_stack_size)
+os\thread\gb\thread_start_with_stack(input_t input_proc input_data input_stack_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7790,7 +7792,7 @@ GB_DEF f64 gb_time_now ( void )
 
 **Native result:** `f64`.
 
-**Call shape:**
+**Call shape [`gb_time_now`](../os.lm2#L11354):**
 
 ```lm2
 os\time\gb\time_now()
@@ -7808,11 +7810,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `u64` | Parameter of the source C declaration. |
-| `string` | `char *` | Parameter of the source C declaration. |
-| `base` | `i32` | Parameter of the source C declaration. |
+| `value` | `c.u64` | — |
+| `string` | `@char` | — |
+| `base` | `c.i32` | — |
 
 ```c
 GB_DEF void gb_u64_to_str ( u64 value , char * string , i32 base )
@@ -7820,10 +7822,10 @@ GB_DEF void gb_u64_to_str ( u64 value , char * string , i32 base )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_u64_to_str`](../os.lm2#L1921):**
 
 ```lm2
-os\gb\u64_to_str(value := input_value; string := input_string; base := input_base)
+os\gb\u64_to_str(input_value input_string input_base)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7838,11 +7840,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `u8 *` | Parameter of the source C declaration. |
-| `len` | `isize` | Parameter of the source C declaration. |
-| `str` | `u16 const *` | Parameter of the source C declaration. |
+| `buffer` | `@c.u8` | — |
+| `len` | `c.isize` | — |
+| `str` | `c.lmx_bundles_extra_gb_u16_const_804184d101` | — |
 
 ```c
 GB_DEF u8 * gb_ucs2_to_utf8 ( u8 * buffer , isize len , u16 const * str )
@@ -7850,10 +7852,10 @@ GB_DEF u8 * gb_ucs2_to_utf8 ( u8 * buffer , isize len , u16 const * str )
 
 **Native result:** `u8 *`.
 
-**Call shape:**
+**Call shape [`gb_ucs2_to_utf8`](../os.lm2#L2228):**
 
 ```lm2
-os\gb\ucs2_to_utf8(buffer := input_buffer; len := input_len; str := input_str)
+os\gb\ucs2_to_utf8(input_buffer input_len input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7868,9 +7870,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `u16 const *` | Parameter of the source C declaration. |
+| `str` | `c.lmx_bundles_extra_gb_u16_const_804184d101` | — |
 
 ```c
 GB_DEF u8 * gb_ucs2_to_utf8_buf ( u16 const * str )
@@ -7878,10 +7880,10 @@ GB_DEF u8 * gb_ucs2_to_utf8_buf ( u16 const * str )
 
 **Native result:** `u8 *`.
 
-**Call shape:**
+**Call shape [`gb_ucs2_to_utf8_buf`](../os.lm2#L1669):**
 
 ```lm2
-os\gb\ucs2_to_utf8_buf(str := input_str)
+os\gb\ucs2_to_utf8_buf(input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7896,9 +7898,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `char const *` | Parameter of the source C declaration. |
+| `name` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
 
 ```c
 GB_DEF void gb_unset_env ( char const * name )
@@ -7906,10 +7908,10 @@ GB_DEF void gb_unset_env ( char const * name )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_unset_env`](../os.lm2#L1649):**
 
 ```lm2
-os\gb\unset_env(name := input_name)
+os\gb\unset_env(input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7932,7 +7934,7 @@ GB_DEF u64 gb_utc_time_now ( void )
 
 **Native result:** `u64`.
 
-**Call shape:**
+**Call shape [`gb_utc_time_now`](../os.lm2#L2251):**
 
 ```lm2
 os\gb\utc_time_now()
@@ -7950,10 +7952,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `u8 const *` | Parameter of the source C declaration. |
-| `str_len` | `isize` | Parameter of the source C declaration. |
+| `str` | `c.lmx_bundles_extra_gb_u8_const_dbb9e83d05` | — |
+| `str_len` | `c.isize` | — |
 
 ```c
 GB_DEF isize gb_utf8_codepoint_size ( u8 const * str , isize str_len )
@@ -7961,10 +7963,10 @@ GB_DEF isize gb_utf8_codepoint_size ( u8 const * str , isize str_len )
 
 **Native result:** `isize`.
 
-**Call shape:**
+**Call shape [`gb_utf8_codepoint_size`](../text.lm2#L8632):**
 
 ```lm2
-text\unicode\gb\utf8_codepoint_size(str := input_str; str_len := input_str_len)
+text\unicode\gb\utf8_codepoint_size(input_str input_str_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7979,11 +7981,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `u8 const *` | Parameter of the source C declaration. |
-| `str_len` | `isize` | Parameter of the source C declaration. |
-| `codepoint` | `Rune *` | Parameter of the source C declaration. |
+| `str` | `c.lmx_bundles_extra_gb_u8_const_dbb9e83d05` | — |
+| `str_len` | `c.isize` | — |
+| `codepoint` | `@c.Rune` | — |
 
 ```c
 GB_DEF isize gb_utf8_decode ( u8 const * str , isize str_len , Rune * codepoint )
@@ -7991,10 +7993,10 @@ GB_DEF isize gb_utf8_decode ( u8 const * str , isize str_len , Rune * codepoint 
 
 **Native result:** `isize`.
 
-**Call shape:**
+**Call shape [`gb_utf8_decode`](../text.lm2#L8646):**
 
 ```lm2
-text\unicode\gb\utf8_decode(str := input_str; str_len := input_str_len; codepoint := input_codepoint)
+text\unicode\gb\utf8_decode(input_str input_str_len input_codepoint)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8009,10 +8011,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `u8 [ 4 ]` | Parameter of the source C declaration. |
-| `r` | `Rune` | Parameter of the source C declaration. |
+| `buf` | `c.lmx_bundles_extra_gb_u8_4_b3ba019c4e` | — |
+| `r` | `c.Rune` | — |
 
 ```c
 GB_DEF isize gb_utf8_encode_rune ( u8 buf [ 4 ] , Rune r )
@@ -8020,10 +8022,10 @@ GB_DEF isize gb_utf8_encode_rune ( u8 buf [ 4 ] , Rune r )
 
 **Native result:** `isize`.
 
-**Call shape:**
+**Call shape [`gb_utf8_encode_rune`](../text.lm2#L8609):**
 
 ```lm2
-text\unicode\gb\utf8_encode_rune(buf := input_buf; r := input_r)
+text\unicode\gb\utf8_encode_rune(input_buf input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8038,9 +8040,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `u8 const *` | Parameter of the source C declaration. |
+| `str` | `c.lmx_bundles_extra_gb_u8_const_dbb9e83d05` | — |
 
 ```c
 GB_DEF isize gb_utf8_strlen ( u8 const * str )
@@ -8054,10 +8056,10 @@ NOTE(bill): Does not check if utf-8 string is valid
 
 **Native result:** `isize`.
 
-**Call shape:**
+**Call shape [`gb_utf8_strlen`](../text.lm2#L8588):**
 
 ```lm2
-text\unicode\gb\utf8_strlen(str := input_str)
+text\unicode\gb\utf8_strlen(input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8070,10 +8072,10 @@ Source: [gb.h:1396](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `u8 const *` | Parameter of the source C declaration. |
-| `max_len` | `isize` | Parameter of the source C declaration. |
+| `str` | `c.lmx_bundles_extra_gb_u8_const_dbb9e83d05` | — |
+| `max_len` | `c.isize` | — |
 
 ```c
 GB_DEF isize gb_utf8_strnlen ( u8 const * str , isize max_len )
@@ -8081,10 +8083,10 @@ GB_DEF isize gb_utf8_strnlen ( u8 const * str , isize max_len )
 
 **Native result:** `isize`.
 
-**Call shape:**
+**Call shape [`gb_utf8_strnlen`](../text.lm2#L8621):**
 
 ```lm2
-text\unicode\gb\utf8_strnlen(str := input_str; max_len := input_max_len)
+text\unicode\gb\utf8_strnlen(input_str input_max_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8099,11 +8101,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `u16 *` | Parameter of the source C declaration. |
-| `len` | `isize` | Parameter of the source C declaration. |
-| `str` | `u8 const *` | Parameter of the source C declaration. |
+| `buffer` | `@c.u16` | — |
+| `len` | `c.isize` | — |
+| `str` | `c.lmx_bundles_extra_gb_u8_const_dbb9e83d05` | — |
 
 ```c
 GB_DEF u16 * gb_utf8_to_ucs2 ( u16 * buffer , isize len , u8 const * str )
@@ -8115,10 +8117,10 @@ Windows UTF-8 Handling
 
 **Native result:** `u16 *`.
 
-**Call shape:**
+**Call shape [`gb_utf8_to_ucs2`](../text.lm2#L8661):**
 
 ```lm2
-text\unicode\gb\utf8_to_ucs2(buffer := input_buffer; len := input_len; str := input_str)
+text\unicode\gb\utf8_to_ucs2(input_buffer input_len input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8131,9 +8133,9 @@ Source: [gb.h:6739](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `u8 const *` | Parameter of the source C declaration. |
+| `str` | `c.lmx_bundles_extra_gb_u8_const_dbb9e83d05` | — |
 
 ```c
 GB_DEF u16 * gb_utf8_to_ucs2_buf ( u8 const * str )
@@ -8141,10 +8143,10 @@ GB_DEF u16 * gb_utf8_to_ucs2_buf ( u8 const * str )
 
 **Native result:** `u16 *`.
 
-**Call shape:**
+**Call shape [`gb_utf8_to_ucs2_buf`](../text.lm2#L8597):**
 
 ```lm2
-text\unicode\gb\utf8_to_ucs2_buf(str := input_str)
+text\unicode\gb\utf8_to_ucs2_buf(input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8159,11 +8161,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `width` | `i32` | Parameter of the source C declaration. |
-| `height` | `i32` | Parameter of the source C declaration. |
-| `bits_per_pixel` | `i32` | Parameter of the source C declaration. |
+| `width` | `c.i32` | — |
+| `height` | `c.i32` | — |
+| `bits_per_pixel` | `c.i32` | — |
 
 ```c
 GB_DEF gbVideoMode gb_video_mode ( i32 width , i32 height , i32 bits_per_pixel )
@@ -8171,10 +8173,10 @@ GB_DEF gbVideoMode gb_video_mode ( i32 width , i32 height , i32 bits_per_pixel )
 
 **Native result:** `gbVideoMode`.
 
-**Call shape:**
+**Call shape [`gb_video_mode`](../os.lm2#L1619):**
 
 ```lm2
-os\gb\video_mode(width := input_width; height := input_height; bits_per_pixel := input_bits_per_pixel)
+os\gb\video_mode(input_width input_height input_bits_per_pixel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8197,7 +8199,7 @@ GB_DEF gbVideoMode gb_video_mode_get_desktop ( void )
 
 **Native result:** `gbVideoMode`.
 
-**Call shape:**
+**Call shape [`gb_video_mode_get_desktop`](../os.lm2#L2237):**
 
 ```lm2
 os\gb\video_mode_get_desktop()
@@ -8215,10 +8217,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `modes` | `gbVideoMode *` | Parameter of the source C declaration. |
-| `max_mode_count` | `isize` | Parameter of the source C declaration. |
+| `modes` | `@c.gbVideoMode` | — |
+| `max_mode_count` | `c.isize` | — |
 
 ```c
 GB_DEF isize gb_video_mode_get_fullscreen_modes ( gbVideoMode * modes , isize max_mode_count )
@@ -8226,10 +8228,10 @@ GB_DEF isize gb_video_mode_get_fullscreen_modes ( gbVideoMode * modes , isize ma
 
 **Native result:** `isize`.
 
-**Call shape:**
+**Call shape [`gb_video_mode_get_fullscreen_modes`](../os.lm2#L2214):**
 
 ```lm2
-os\gb\video_mode_get_fullscreen_modes(modes := input_modes; max_mode_count := input_max_mode_count)
+os\gb\video_mode_get_fullscreen_modes(input_modes input_max_mode_count)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8244,9 +8246,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mode` | `gbVideoMode` | Parameter of the source C declaration. |
+| `mode` | `c.gbVideoMode` | — |
 
 ```c
 GB_DEF b32 gb_video_mode_is_valid ( gbVideoMode mode )
@@ -8254,10 +8256,10 @@ GB_DEF b32 gb_video_mode_is_valid ( gbVideoMode mode )
 
 **Native result:** `b32`.
 
-**Call shape:**
+**Call shape [`gb_video_mode_is_valid`](../os.lm2#L1590):**
 
 ```lm2
-os\gb\video_mode_is_valid(mode := input_mode)
+os\gb\video_mode_is_valid(input_mode)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8272,10 +8274,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `void *` | Parameter of the source C declaration. |
-| `size` | `isize` | Parameter of the source C declaration. |
+| `data` | `@` | — |
+| `size` | `c.isize` | — |
 
 ```c
 GB_DEF gbVirtualMemory gb_virtual_memory ( void * data , isize size )
@@ -8287,10 +8289,10 @@ Virtual Memory
 
 **Native result:** `gbVirtualMemory`.
 
-**Call shape:**
+**Call shape [`gb_virtual_memory`](../os.lm2#L3941):**
 
 ```lm2
-os\memory\gb\virtual_memory(data := input_data; size := input_size)
+os\memory\gb\virtual_memory(input_data input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8303,9 +8305,9 @@ Source: [gb.h:5175](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `alignment_out` | `isize *` | Parameter of the source C declaration. |
+| `alignment_out` | `@c.isize` | — |
 
 ```c
 GB_DEF isize gb_virtual_memory_page_size ( isize * alignment_out )
@@ -8313,10 +8315,10 @@ GB_DEF isize gb_virtual_memory_page_size ( isize * alignment_out )
 
 **Native result:** `isize`.
 
-**Call shape:**
+**Call shape [`gb_virtual_memory_page_size`](../os.lm2#L4202):**
 
 ```lm2
-os\memory\gb\virtual_memory_page_size(alignment_out := input_alignment_out)
+os\memory\gb\virtual_memory_page_size(input_alignment_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8331,10 +8333,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `addr` | `void *` | Parameter of the source C declaration. |
-| `size` | `isize` | Parameter of the source C declaration. |
+| `addr` | `@` | — |
+| `size` | `c.isize` | — |
 
 ```c
 GB_DEF gbVirtualMemory gb_vm_alloc ( void * addr , isize size )
@@ -8342,10 +8344,10 @@ GB_DEF gbVirtualMemory gb_vm_alloc ( void * addr , isize size )
 
 **Native result:** `gbVirtualMemory`.
 
-**Call shape:**
+**Call shape [`gb_vm_alloc`](../os.lm2#L1955):**
 
 ```lm2
-os\gb\vm_alloc(addr := input_addr; size := input_size)
+os\gb\vm_alloc(input_addr input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8360,9 +8362,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vm` | `gbVirtualMemory` | Parameter of the source C declaration. |
+| `vm` | `c.gbVirtualMemory` | — |
 
 ```c
 GB_DEF b32 gb_vm_free ( gbVirtualMemory vm )
@@ -8370,10 +8372,10 @@ GB_DEF b32 gb_vm_free ( gbVirtualMemory vm )
 
 **Native result:** `b32`.
 
-**Call shape:**
+**Call shape [`gb_vm_free`](../os.lm2#L1600):**
 
 ```lm2
-os\gb\vm_free(vm := input_vm)
+os\gb\vm_free(input_vm)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8388,9 +8390,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vm` | `gbVirtualMemory` | Parameter of the source C declaration. |
+| `vm` | `c.gbVirtualMemory` | — |
 
 ```c
 GB_DEF b32 gb_vm_purge ( gbVirtualMemory vm )
@@ -8398,10 +8400,10 @@ GB_DEF b32 gb_vm_purge ( gbVirtualMemory vm )
 
 **Native result:** `b32`.
 
-**Call shape:**
+**Call shape [`gb_vm_purge`](../os.lm2#L1605):**
 
 ```lm2
-os\gb\vm_purge(vm := input_vm)
+os\gb\vm_purge(input_vm)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8416,11 +8418,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vm` | `gbVirtualMemory` | Parameter of the source C declaration. |
-| `lead_size` | `isize` | Parameter of the source C declaration. |
-| `size` | `isize` | Parameter of the source C declaration. |
+| `vm` | `c.gbVirtualMemory` | — |
+| `lead_size` | `c.isize` | — |
+| `size` | `c.isize` | — |
 
 ```c
 GB_DEF gbVirtualMemory gb_vm_trim ( gbVirtualMemory vm , isize lead_size , isize size )
@@ -8428,10 +8430,10 @@ GB_DEF gbVirtualMemory gb_vm_trim ( gbVirtualMemory vm , isize lead_size , isize
 
 **Native result:** `gbVirtualMemory`.
 
-**Call shape:**
+**Call shape [`gb_vm_trim`](../os.lm2#L1840):**
 
 ```lm2
-os\gb\vm_trim(vm := input_vm; lead_size := input_lead_size; size := input_size)
+os\gb\vm_trim(input_vm input_lead_size input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8454,7 +8456,7 @@ GB_DEF void gb_yield ( void )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_yield`](../os.lm2#L2273):**
 
 ```lm2
 os\gb\yield()
@@ -8482,7 +8484,7 @@ Fences
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_yield_thread`](../os.lm2#L2279):**
 
 ```lm2
 os\gb\yield_thread()
@@ -8498,10 +8500,10 @@ Source: [gb.h:913](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d508
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ptr` | `void *` | Parameter of the source C declaration. |
-| `size` | `isize` | Parameter of the source C declaration. |
+| `ptr` | `@` | — |
+| `size` | `c.isize` | — |
 
 ```c
 GB_DEF void gb_zero_size ( void * ptr , isize size )
@@ -8509,10 +8511,10 @@ GB_DEF void gb_zero_size ( void * ptr , isize size )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gb_zero_size`](../os.lm2#L1993):**
 
 ```lm2
-os\gb\zero_size(ptr := input_ptr; size := input_size)
+os\gb\zero_size(input_ptr input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

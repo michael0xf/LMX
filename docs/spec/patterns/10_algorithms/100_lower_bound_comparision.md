@@ -30,8 +30,8 @@ C++ представляет generic algorithms и явный comparator; Python
 
 | Стиль | Обычный вызов после запуска |
 | --- | --- |
-| Процедурный | `FxLowerBound\lowerBound(items; needleRecord; less)` |
-| Функциональный | `LowerBound\run(items; needleRecord; less)` |
+| Процедурный | `FxLowerBound\lowerBound(items needleRecord less)` |
+| Функциональный | `LowerBound\run(items needleRecord less)` |
 
 ## LMX — процедурный
 
@@ -55,8 +55,8 @@ FxLowerBound:
         @: compare less
         while: low < high
             int: middle low + (high - low) / 2
-            @: item FxSeqRead\read(sourceItems; middle)
-            @: flag FxApply\apply(compare; FxTwo\make(item; sought))
+            @: item FxSeqRead\read(sourceItems middle)
+            @: flag FxApply\apply(compare, FxTwo\make(item sought))
             if: FxSeqPredicate\truth(flag) != 0
                 low := middle + 1
             else:
@@ -87,11 +87,11 @@ LowerBoundStep:
         @: searchKey needle
         @: comparator less
         int: middle begin + (finish - begin) / 2
-        @: item FxSeqRead\read(sourceItems; middle)
-        @: flag FxApply\apply(comparator; FxTwo\make(item; searchKey))
+        @: item FxSeqRead\read(sourceItems middle)
+        @: flag FxApply\apply(comparator, FxTwo\make(item searchKey))
         if: FxSeqPredicate\truth(flag) != 0
-            return: search(sourceItems; searchKey; comparator; middle + 1; finish)
-        return: search(sourceItems; searchKey; comparator; begin; middle)
+            return: search(sourceItems, searchKey, comparator, middle + 1, finish)
+        return: search(sourceItems searchKey comparator begin middle)
 
 LowerBound:
     @: items
@@ -105,7 +105,7 @@ LowerBound:
         int: count length(sourceItems)
         if: count = 0
             return: 0
-        return: LowerBoundStep\search(sourceItems; needle; less; 0; count)
+        return: LowerBoundStep\search(sourceItems needle less 0 count)
 ```
 
 ## Python
@@ -170,8 +170,8 @@ std::size_t lowerBound(const std::vector<T>& items, const U& needle, Less less =
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 508 | 25 |
-| LMX — функциональный | 820 | 35 |
+| LMX — процедурный | 506 | 25 |
+| LMX — функциональный | 810 | 35 |
 | Python | <span style="color:#176233"><u>182</u></span> | 10 |
 | C++ | 328 | 13 |
 

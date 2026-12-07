@@ -4,15 +4,17 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_a9549b41b334e9a4"></a>
 ## `apr_base64_decode`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `plain_dst` | `char *` | string назначения для обычного текста |
-| `coded_src` | `const char *` | Закодированная string |
+| `plain_dst` | `@char` | string назначения для обычного текста |
+| `coded_src` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Закодированная string |
 
 ```c
 APU_DECLARE ( int ) apr_base64_decode ( char * plain_dst , const char * coded_src )
@@ -22,10 +24,10 @@ APU_DECLARE ( int ) apr_base64_decode ( char * plain_dst , const char * coded_sr
 
 **Результат:** длина простой текстовой string
 
-**Форма вызова:**
+**Форма вызова [`apr_base64_decode`](../document.lm2#L557):**
 
 ```lm2
-document\binary\apr_util\base64_decode(plain_dst := input_plain_dst; coded_src := input_coded_src)
+document\binary\apr_util\base64_decode(input_plain_dst input_coded_src)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -38,10 +40,10 @@ document\binary\apr_util\base64_decode(plain_dst := input_plain_dst; coded_src :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `plain_dst` | `unsigned char *` | string назначения для обычного текста |
-| `coded_src` | `const char *` | Закодированная string |
+| `plain_dst` | `c.lmx_platform_extra_apr_util_unsigned_char_f8da26b9d4` | string назначения для обычного текста |
+| `coded_src` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Закодированная string |
 
 ```c
 APU_DECLARE ( int ) apr_base64_decode_binary ( unsigned char * plain_dst , const char * coded_src )
@@ -51,10 +53,10 @@ APU_DECLARE ( int ) apr_base64_decode_binary ( unsigned char * plain_dst , const
 
 **Результат:** длина простой текстовой string
 
-**Форма вызова:**
+**Форма вызова [`apr_base64_decode_binary`](../document.lm2#L543):**
 
 ```lm2
-document\binary\apr_util\base64_decode_binary(plain_dst := input_plain_dst; coded_src := input_coded_src)
+document\binary\apr_util\base64_decode_binary(input_plain_dst input_coded_src)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -67,9 +69,9 @@ document\binary\apr_util\base64_decode_binary(plain_dst := input_plain_dst; code
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `coded_src` | `const char *` | Закодированная string |
+| `coded_src` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Закодированная string |
 
 ```c
 APU_DECLARE ( int ) apr_base64_decode_len ( const char * coded_src )
@@ -79,10 +81,10 @@ APU_DECLARE ( int ) apr_base64_decode_len ( const char * coded_src )
 
 **Результат:** максимальная требуемая длина buffer для простой текстовой string
 
-**Форма вызова:**
+**Форма вызова [`apr_base64_decode_len`](../document.lm2#L517):**
 
 ```lm2
-document\binary\apr_util\base64_decode_len(coded_src := input_coded_src)
+document\binary\apr_util\base64_decode_len(input_coded_src)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -95,10 +97,10 @@ document\binary\apr_util\base64_decode_len(coded_src := input_coded_src)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `coded_dst` | `char *` | string назначения для закодированной string. |
-| `plain_src` | `const char *` | Исходная string в виде обычного текста |
+| `coded_dst` | `@char` | string назначения для закодированной string. |
+| `plain_src` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Исходная string в виде обычного текста |
 | `len_plain_src` | `int` | Длина простой текстовой string |
 
 ```c
@@ -109,10 +111,10 @@ APU_DECLARE ( int ) apr_base64_encode ( char * coded_dst , const char * plain_sr
 
 **Результат:** длина закодированной string
 
-**Форма вызова:**
+**Форма вызова [`apr_base64_encode`](../document.lm2#L573):**
 
 ```lm2
-document\binary\apr_util\base64_encode(coded_dst := input_coded_dst; plain_src := input_plain_src; len_plain_src := input_len_plain_src)
+document\binary\apr_util\base64_encode(input_coded_dst input_plain_src input_len_plain_src)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -125,10 +127,10 @@ document\binary\apr_util\base64_encode(coded_dst := input_coded_dst; plain_src :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `coded_dst` | `char *` | string назначения для закодированной string. |
-| `plain_src` | `const unsigned char *` | Исходная string в виде обычного текста |
+| `coded_dst` | `@char` | string назначения для закодированной string. |
+| `plain_src` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_d7acc55f42` | Исходная string в виде обычного текста |
 | `len_plain_src` | `int` | Длина простой текстовой string |
 
 ```c
@@ -139,10 +141,10 @@ APU_DECLARE ( int ) apr_base64_encode_binary ( char * coded_dst , const unsigned
 
 **Результат:** длина закодированной string
 
-**Форма вызова:**
+**Форма вызова [`apr_base64_encode_binary`](../document.lm2#L589):**
 
 ```lm2
-document\binary\apr_util\base64_encode_binary(coded_dst := input_coded_dst; plain_src := input_plain_src; len_plain_src := input_len_plain_src)
+document\binary\apr_util\base64_encode_binary(input_coded_dst input_plain_src input_len_plain_src)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -155,7 +157,7 @@ document\binary\apr_util\base64_encode_binary(coded_dst := input_coded_dst; plai
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
 | `len` | `int` | длина незакодированной string. |
 
@@ -167,10 +169,10 @@ APU_DECLARE ( int ) apr_base64_encode_len ( int len )
 
 **Результат:** длина string после ее кодирования, включая завершающий \0
 
-**Форма вызова:**
+**Форма вызова [`apr_base64_encode_len`](../document.lm2#L529):**
 
 ```lm2
-document\binary\apr_util\base64_encode_len(len := input_len)
+document\binary\apr_util\base64_encode_len(input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -183,14 +185,14 @@ document\binary\apr_util\base64_encode_len(len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pw` | `const char *` | Параметр исходного C-объявления. |
-| `count` | `unsigned int` | Стоимость кодирования, возможные значения от 4 до 31. |
-| `salt` | `const unsigned char *` | pointer на двоичные данные, которые будут использоваться в качестве соли для кодирования. |
-| `salt_len` | `apr_size_t` | Размер данных соли (должен быть >= 16) |
-| `out` | `char *` | string для хранения закодированного пароля. |
-| `out_len` | `apr_size_t` | Размер buffer результатов (должен быть >= 61) |
+| `pw` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | — |
+| `count` | `unsigned` | Стоимость кодирования, возможные значения от 4 до 31. |
+| `salt` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_d7acc55f42` | pointer на двоичные данные, которые будут использоваться в качестве соли для кодирования. |
+| `salt_len` | `c.apr_size_t` | Размер данных соли (должен быть >= 16) |
+| `out` | `@char` | string для хранения закодированного пароля. |
+| `out_len` | `c.apr_size_t` | Размер buffer результатов (должен быть >= 61) |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_bcrypt_encode ( const char * pw , unsigned int count , const unsigned char * salt , apr_size_t salt_len , char * out , apr_size_t out_len )
@@ -200,10 +202,10 @@ APU_DECLARE ( apr_status_t ) apr_bcrypt_encode ( const char * pw , unsigned int 
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_bcrypt_encode`](../hash.lm2#L74):**
 
 ```lm2
-hash\apr_util\bcrypt_encode(pw := input_pw; count := input_count; salt := input_salt; salt_len := input_salt_len; out := input_out; out_len := input_out_len)
+hash\apr_util\bcrypt_encode(input_pw input_count input_salt input_salt_len input_out input_out_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -216,9 +218,9 @@ hash\apr_util\bcrypt_encode(pw := input_pw; count := input_count; salt := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `void *` | Бригада ведер для уборки |
+| `data` | `@` | Бригада ведер для уборки |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_cleanup ( void * data )
@@ -228,10 +230,10 @@ APU_DECLARE ( apr_status_t ) apr_brigade_cleanup ( void * data )
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_brigade_cleanup`](../seq.lm2#L1615):**
 
 ```lm2
-seq\apr_util\brigade_cleanup(data := input_data)
+seq\apr_util\brigade_cleanup(input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -244,10 +246,10 @@ seq\apr_util\brigade_cleanup(data := input_data)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `apr_pool_t *` | Бассейн для связи с бригадой.  Данные не выделяются из пула, но регистрируется очистка. |
-| `list` | `apr_bucket_alloc_t *` | allocator сегментов, который нужно использовать |
+| `p` | `@c.apr_pool_t` | Бассейн для связи с бригадой.  Данные не выделяются из пула, но регистрируется очистка. |
+| `list` | `@c.apr_bucket_alloc_t` | allocator сегментов, который нужно использовать |
 
 ```c
 APU_DECLARE ( apr_bucket_brigade * ) apr_brigade_create ( apr_pool_t * p , apr_bucket_alloc_t * list )
@@ -257,10 +259,10 @@ APU_DECLARE ( apr_bucket_brigade * ) apr_brigade_create ( apr_pool_t * p , apr_b
 
 **Результат:** Бригада пустых ведер
 
-**Форма вызова:**
+**Форма вызова [`apr_brigade_create`](../seq.lm2#L1421):**
 
 ```lm2
-seq\apr_util\brigade_create(p := input_p; list := input_list)
+seq\apr_util\brigade_create(input_p input_list)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -273,9 +275,9 @@ seq\apr_util\brigade_create(p := input_p; list := input_list)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `apr_bucket_brigade *` | Бригада ведер для уничтожения |
+| `b` | `@c.apr_bucket_brigade` | Бригада ведер для уничтожения |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_destroy ( apr_bucket_brigade * b )
@@ -285,10 +287,10 @@ APU_DECLARE ( apr_status_t ) apr_brigade_destroy ( apr_bucket_brigade * b )
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_brigade_destroy`](../seq.lm2#L1716):**
 
 ```lm2
-seq\apr_util\brigade_destroy(b := input_b)
+seq\apr_util\brigade_destroy(input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -301,11 +303,11 @@ seq\apr_util\brigade_destroy(b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bb` | `apr_bucket_brigade *` | Бригада ведер для создания char* из |
-| `c` | `char *` | char* для записи. |
-| `len` | `apr_size_t *` | Максимальная длина array char. В ответ это фактическая длина array char. |
+| `bb` | `@c.apr_bucket_brigade` | Бригада ведер для создания char* из |
+| `c` | `@char` | char* для записи. |
+| `len` | `@c.apr_size_t` | Максимальная длина array char. В ответ это фактическая длина array char. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_flatten ( apr_bucket_brigade * bb , char * c , apr_size_t * len )
@@ -315,10 +317,10 @@ APU_DECLARE ( apr_status_t ) apr_brigade_flatten ( apr_bucket_brigade * bb , cha
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_brigade_flatten`](../seq.lm2#L1055):**
 
 ```lm2
-seq\apr_util\brigade_flatten(bb := input_bb; c := input_c; len := input_len)
+seq\apr_util\brigade_flatten(input_bb input_c input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -331,13 +333,13 @@ seq\apr_util\brigade_flatten(bb := input_bb; c := input_c; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bb` | `apr_bucket_brigade *` | бригада для включения в |
-| `f` | `apr_file_t *` | файл для вставки |
-| `start` | `apr_off_t` | offset начала сегмента |
-| `len` | `apr_off_t` | длина сегмента файла для вставки |
-| `p` | `apr_pool_t *` | пул, из которого выделяются файловые сегменты |
+| `bb` | `@c.apr_bucket_brigade` | бригада для включения в |
+| `f` | `@c.apr_file_t` | файл для вставки |
+| `start` | `c.apr_off_t` | offset начала сегмента |
+| `len` | `c.apr_off_t` | длина сегмента файла для вставки |
+| `p` | `@c.apr_pool_t` | пул, из которого выделяются файловые сегменты |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_brigade_insert_file ( apr_bucket_brigade * bb , apr_file_t * f , apr_off_t start , apr_off_t len , apr_pool_t * p )
@@ -347,10 +349,10 @@ APU_DECLARE ( apr_bucket * ) apr_brigade_insert_file ( apr_bucket_brigade * bb ,
 
 **Результат:** последнее ведро вставлено
 
-**Форма вызова:**
+**Форма вызова [`apr_brigade_insert_file`](../seq.lm2#L1039):**
 
 ```lm2
-seq\apr_util\brigade_insert_file(bb := input_bb; f := input_f; start := input_start; len := input_len; p := input_p)
+seq\apr_util\brigade_insert_file(input_bb input_f input_start input_len input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -363,11 +365,11 @@ seq\apr_util\brigade_insert_file(bb := input_bb; f := input_f; start := input_st
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bb` | `apr_bucket_brigade *` | Бригада для расчета длины |
+| `bb` | `@c.apr_bucket_brigade` | Бригада для расчета длины |
 | `read_all` | `int` | Чтение сегментов неизвестной длины для принудительного определения размера |
-| `length` | `apr_off_t *` | Возвращает длину бригады (до конца или до ошибки чтения сегмента) или -1, если в бригаде есть сегменты неопределенной длины, а read_all — 0. |
+| `length` | `@c.apr_off_t` | Возвращает длину бригады (до конца или до ошибки чтения сегмента) или -1, если в бригаде есть сегменты неопределенной длины, а read_all — 0. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_length ( apr_bucket_brigade * bb , int read_all , apr_off_t * length )
@@ -377,10 +379,10 @@ APU_DECLARE ( apr_status_t ) apr_brigade_length ( apr_bucket_brigade * bb , int 
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_brigade_length`](../seq.lm2#L966):**
 
 ```lm2
-seq\apr_util\brigade_length(bb := input_bb; read_all := input_read_all; length := input_length)
+seq\apr_util\brigade_length(input_bb input_read_all input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -393,11 +395,11 @@ seq\apr_util\brigade_length(bb := input_bb; read_all := input_read_all; length :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `apr_bucket_brigade *` | Бригада по разделу |
-| `point` | `apr_off_t` | offset, по которому можно разделить бригаду |
-| `after_point` | `apr_bucket * *` | Возвращает pointer на первый сегмент после раздела |
+| `b` | `@c.apr_bucket_brigade` | Бригада по разделу |
+| `point` | `c.apr_off_t` | offset, по которому можно разделить бригаду |
+| `after_point` | `@@c.apr_bucket` | Возвращает pointer на первый сегмент после раздела |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_partition ( apr_bucket_brigade * b , apr_off_t point , apr_bucket * * after_point )
@@ -407,10 +409,10 @@ APU_DECLARE ( apr_status_t ) apr_brigade_partition ( apr_bucket_brigade * b , ap
 
 **Результат:** APR_SUCCESS при успехе, APR_INCOMPLETE, если содержимое бригады было короче `point`, или error code.
 
-**Форма вызова:**
+**Форма вызова [`apr_brigade_partition`](../seq.lm2#L933):**
 
 ```lm2
-seq\apr_util\brigade_partition(b := input_b; point := input_point; after_point := input_after_point)
+seq\apr_util\brigade_partition(input_b input_point input_after_point)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -423,12 +425,12 @@ seq\apr_util\brigade_partition(b := input_b; point := input_point; after_point :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bb` | `apr_bucket_brigade *` | Бригада ведер для создания array char из |
-| `c` | `char * *` | По возвращении выделенный array char |
-| `len` | `apr_size_t *` | Возвращается длина array char. |
-| `pool` | `apr_pool_t *` | Пул, из которого будет выделена string. |
+| `bb` | `@c.apr_bucket_brigade` | Бригада ведер для создания array char из |
+| `c` | `@@char` | По возвращении выделенный array char |
+| `len` | `@c.apr_size_t` | Возвращается длина array char. |
+| `pool` | `@c.apr_pool_t` | Пул, из которого будет выделена string. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_pflatten ( apr_bucket_brigade * bb , char * * c , apr_size_t * len , apr_pool_t * pool )
@@ -438,10 +440,10 @@ APU_DECLARE ( apr_status_t ) apr_brigade_pflatten ( apr_bucket_brigade * bb , ch
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_brigade_pflatten`](../seq.lm2#L1072):**
 
 ```lm2
-seq\apr_util\brigade_pflatten(bb := input_bb; c := input_c; len := input_len; pool := input_pool)
+seq\apr_util\brigade_pflatten(input_bb input_c input_len input_pool)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -454,15 +456,15 @@ seq\apr_util\brigade_pflatten(bb := input_bb; c := input_c; len := input_len; po
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `apr_bucket_brigade *` | Бригада, куда написать |
-| `flush` | `apr_brigade_flush` | function сброса, которую следует использовать, если бригада заполнена. |
-| `ctx` | `void *` | structure для передачи в function сброса |
-| `fmt` | `const char *` | format string для записи |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `b` | `@c.apr_bucket_brigade` | Бригада, куда написать |
+| `flush` | `c.apr_brigade_flush` | function сброса, которую следует использовать, если бригада заполнена. |
+| `ctx` | `@` | structure для передачи в function сброса |
+| `fmt` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | format string для записи |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 APU_DECLARE_NONSTD ( apr_status_t ) apr_brigade_printf ( apr_bucket_brigade * b , apr_brigade_flush flush , void * ctx , const char * fmt , ... ) __attribute__ ( ( format ( printf , 4 , 5 ) ) )
@@ -472,7 +474,7 @@ APU_DECLARE_NONSTD ( apr_status_t ) apr_brigade_printf ( apr_bucket_brigade * b 
 
 **Результат:** APR_SUCCESS или error code
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `apr_brigade_printf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [apr_buckets.h:883](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h#L883) · [apr_buckets.h:893](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h#L893)
 
@@ -482,12 +484,12 @@ APU_DECLARE_NONSTD ( apr_status_t ) apr_brigade_printf ( apr_bucket_brigade * b 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `apr_bucket_brigade *` | Бригада ведер, которую нужно добавить |
-| `flush` | `apr_brigade_flush` | function сброса, которую следует использовать, если бригада заполнена. |
-| `ctx` | `void *` | structure для передачи в function сброса |
-| `c` | `const char` | Персонаж, которого нужно добавить |
+| `b` | `@c.apr_bucket_brigade` | Бригада ведер, которую нужно добавить |
+| `flush` | `c.apr_brigade_flush` | function сброса, которую следует использовать, если бригада заполнена. |
+| `ctx` | `@` | structure для передачи в function сброса |
+| `c` | `c.lmx_platform_extra_apr_util_readonly_char_59037ec0e1` | Персонаж, которого нужно добавить |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_putc ( apr_bucket_brigade * b , apr_brigade_flush flush , void * ctx , const char c )
@@ -497,10 +499,10 @@ APU_DECLARE ( apr_status_t ) apr_brigade_putc ( apr_bucket_brigade * b , apr_bri
 
 **Результат:** APR_SUCCESS или error code
 
-**Форма вызова:**
+**Форма вызова [`apr_brigade_putc`](../seq.lm2#L896):**
 
 ```lm2
-seq\apr_util\brigade_putc(b := input_b; flush := input_flush; ctx := input_ctx; c := input_c)
+seq\apr_util\brigade_putc(input_b input_flush input_ctx input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -513,12 +515,12 @@ seq\apr_util\brigade_putc(b := input_b; flush := input_flush; ctx := input_ctx; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bb` | `apr_bucket_brigade *` | Бригада ведер, которую нужно добавить |
-| `flush` | `apr_brigade_flush` | function сброса, которую следует использовать, если бригада заполнена. |
-| `ctx` | `void *` | structure для передачи в function сброса |
-| `str` | `const char *` | string, которую нужно добавить |
+| `bb` | `@c.apr_bucket_brigade` | Бригада ведер, которую нужно добавить |
+| `flush` | `c.apr_brigade_flush` | function сброса, которую следует использовать, если бригада заполнена. |
+| `ctx` | `@` | structure для передачи в function сброса |
+| `str` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string, которую нужно добавить |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_puts ( apr_bucket_brigade * bb , apr_brigade_flush flush , void * ctx , const char * str )
@@ -528,10 +530,10 @@ APU_DECLARE ( apr_status_t ) apr_brigade_puts ( apr_bucket_brigade * bb , apr_br
 
 **Результат:** APR_SUCCESS или error code
 
-**Форма вызова:**
+**Форма вызова [`apr_brigade_puts`](../seq.lm2#L818):**
 
 ```lm2
-seq\apr_util\brigade_puts(bb := input_bb; flush := input_flush; ctx := input_ctx; str := input_str)
+seq\apr_util\brigade_puts(input_bb input_flush input_ctx input_str)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -544,14 +546,14 @@ seq\apr_util\brigade_puts(bb := input_bb; flush := input_flush; ctx := input_ctx
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `apr_bucket_brigade *` | Бригада ведер, которую нужно добавить |
-| `flush` | `apr_brigade_flush` | function сброса, которую следует использовать, если бригада заполнена. |
-| `ctx` | `void *` | structure для передачи в function сброса |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `b` | `@c.apr_bucket_brigade` | Бригада ведер, которую нужно добавить |
+| `flush` | `c.apr_brigade_flush` | function сброса, которую следует использовать, если бригада заполнена. |
+| `ctx` | `@` | structure для передачи в function сброса |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 APU_DECLARE_NONSTD ( apr_status_t ) apr_brigade_putstrs ( apr_bucket_brigade * b , apr_brigade_flush flush , void * ctx , ... )
@@ -561,7 +563,7 @@ APU_DECLARE_NONSTD ( apr_status_t ) apr_brigade_putstrs ( apr_bucket_brigade * b
 
 **Результат:** APR_SUCCESS или error code
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `apr_brigade_putstrs`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [apr_buckets.h:871](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h#L871) · [apr_buckets.h:879](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h#L879)
 
@@ -571,10 +573,10 @@ APU_DECLARE_NONSTD ( apr_status_t ) apr_brigade_putstrs ( apr_bucket_brigade * b
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `apr_bucket_brigade *` | Бригада раскололась |
-| `e` | `apr_bucket *` | Первое ведро, которое нужно переместить |
+| `b` | `@c.apr_bucket_brigade` | Бригада раскололась |
+| `e` | `@c.apr_bucket` | Первое ведро, которое нужно переместить |
 
 ```c
 APU_DECLARE ( apr_bucket_brigade * ) apr_brigade_split ( apr_bucket_brigade * b , apr_bucket * e )
@@ -586,10 +588,10 @@ APU_DECLARE ( apr_bucket_brigade * ) apr_brigade_split ( apr_bucket_brigade * b 
 
 предупреждение: обратите внимание, что эта function всегда выделяет новую бригаду, поэтому следует тщательно учитывать потребление memory.
 
-**Форма вызова:**
+**Форма вызова [`apr_brigade_split`](../seq.lm2#L981):**
 
 ```lm2
-seq\apr_util\brigade_split(b := input_b; e := input_e)
+seq\apr_util\brigade_split(input_b input_e)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -602,11 +604,11 @@ seq\apr_util\brigade_split(b := input_b; e := input_e)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `apr_bucket_brigade *` | Бригада раскололась |
-| `e` | `apr_bucket *` | Первое ведро, которое нужно переместить |
-| `a` | `apr_bucket_brigade *` | Бригада, которую следует использовать для получения результата, или NULL, если должна быть создана новая бригада. Бригада `a` будет очищена, если она не пуста. |
+| `b` | `@c.apr_bucket_brigade` | Бригада раскололась |
+| `e` | `@c.apr_bucket` | Первое ведро, которое нужно переместить |
+| `a` | `@c.apr_bucket_brigade` | Бригада, которую следует использовать для получения результата, или NULL, если должна быть создана новая бригада. Бригада `a` будет очищена, если она не пуста. |
 
 ```c
 APU_DECLARE ( apr_bucket_brigade * ) apr_brigade_split_ex ( apr_bucket_brigade * b , apr_bucket * e , apr_bucket_brigade * a )
@@ -618,10 +620,10 @@ APU_DECLARE ( apr_bucket_brigade * ) apr_brigade_split_ex ( apr_bucket_brigade *
 
 предупреждение: обратите внимание, что эта function выделяет новую бригаду, если `a` равен NULL, поэтому следует тщательно учитывать потребление memory.
 
-**Форма вызова:**
+**Форма вызова [`apr_brigade_split_ex`](../seq.lm2#L1018):**
 
 ```lm2
-seq\apr_util\brigade_split_ex(b := input_b; e := input_e; a := input_a)
+seq\apr_util\brigade_split_ex(input_b input_e input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -634,12 +636,12 @@ seq\apr_util\brigade_split_ex(b := input_b; e := input_e; a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bbOut` | `apr_bucket_brigade *` | Бригада ведер, к которой будет добавлена строка LF. |
-| `bbIn` | `apr_bucket_brigade *` | Входная бригада для поиска LF-линии. |
-| `block` | `apr_read_type_e` | Режим блокировки, который будет использоваться для разделения линии. |
-| `maxbytes` | `apr_off_t` | Максимальное количество byte для чтения.  Если такое количество byte отображается без LF, бригада будет содержать неполную строку. |
+| `bbOut` | `@c.apr_bucket_brigade` | Бригада ведер, к которой будет добавлена строка LF. |
+| `bbIn` | `@c.apr_bucket_brigade` | Входная бригада для поиска LF-линии. |
+| `block` | `c.apr_read_type_e` | Режим блокировки, который будет использоваться для разделения линии. |
+| `maxbytes` | `c.apr_off_t` | Максимальное количество byte для чтения.  Если такое количество byte отображается без LF, бригада будет содержать неполную строку. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_split_line ( apr_bucket_brigade * bbOut , apr_bucket_brigade * bbIn , apr_read_type_e block , apr_off_t maxbytes )
@@ -649,10 +651,10 @@ APU_DECLARE ( apr_status_t ) apr_brigade_split_line ( apr_bucket_brigade * bbOut
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_brigade_split_line`](../seq.lm2#L999):**
 
 ```lm2
-seq\apr_util\brigade_split_line(bbOut := input_bbOut; bbIn := input_bbIn; block := input_block; maxbytes := input_maxbytes)
+seq\apr_util\brigade_split_line(input_bbOut input_bbIn input_block input_maxbytes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -665,11 +667,11 @@ seq\apr_util\brigade_split_line(bbOut := input_bbOut; bbIn := input_bbIn; block 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `apr_bucket_brigade *` | Бригада ведер для создания iovec из |
-| `vec` | `struct iovec *` | Iovec для создания |
-| `nvec` | `int *` | Количество элементов в файле iovec. В ответ это количество фактически заполненных элементов iovec. |
+| `b` | `@c.apr_bucket_brigade` | Бригада ведер для создания iovec из |
+| `vec` | `c.lmx_platform_extra_apr_util_struct_iovec_f677f14512` | Iovec для создания |
+| `nvec` | `@int` | Количество элементов в файле iovec. В ответ это количество фактически заполненных элементов iovec. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_to_iovec ( apr_bucket_brigade * b , struct iovec * vec , int * nvec )
@@ -679,10 +681,10 @@ APU_DECLARE ( apr_status_t ) apr_brigade_to_iovec ( apr_bucket_brigade * b , str
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_brigade_to_iovec`](../seq.lm2#L950):**
 
 ```lm2
-seq\apr_util\brigade_to_iovec(b := input_b; vec := input_vec; nvec := input_nvec)
+seq\apr_util\brigade_to_iovec(input_b input_vec input_nvec)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -695,13 +697,13 @@ seq\apr_util\brigade_to_iovec(b := input_b; vec := input_vec; nvec := input_nvec
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `apr_bucket_brigade *` | Бригада, куда написать |
-| `flush` | `apr_brigade_flush` | function сброса, которую следует использовать, если бригада заполнена. |
-| `ctx` | `void *` | structure для передачи в function сброса |
-| `fmt` | `const char *` | format string для записи |
-| `va` | `va_list` | argument для заполнения format |
+| `b` | `@c.apr_bucket_brigade` | Бригада, куда написать |
+| `flush` | `c.apr_brigade_flush` | function сброса, которую следует использовать, если бригада заполнена. |
+| `ctx` | `@` | structure для передачи в function сброса |
+| `fmt` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | format string для записи |
+| `va` | `c.va_list` | argument для заполнения format |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_vprintf ( apr_bucket_brigade * b , apr_brigade_flush flush , void * ctx , const char * fmt , va_list va )
@@ -711,10 +713,10 @@ APU_DECLARE ( apr_status_t ) apr_brigade_vprintf ( apr_bucket_brigade * b , apr_
 
 **Результат:** APR_SUCCESS или error code
 
-**Форма вызова:**
+**Форма вызова [`apr_brigade_vprintf`](../seq.lm2#L838):**
 
 ```lm2
-seq\apr_util\brigade_vprintf(b := input_b; flush := input_flush; ctx := input_ctx; fmt := input_fmt; va := input_va)
+seq\apr_util\brigade_vprintf(input_b input_flush input_ctx input_fmt input_va)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -727,12 +729,12 @@ seq\apr_util\brigade_vprintf(b := input_b; flush := input_flush; ctx := input_ct
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `apr_bucket_brigade *` | Бригада ведер, которую нужно добавить |
-| `flush` | `apr_brigade_flush` | function сброса, которую следует использовать, если бригада заполнена. |
-| `ctx` | `void *` | structure для передачи в function сброса |
-| `va` | `va_list` | Список string для добавления |
+| `b` | `@c.apr_bucket_brigade` | Бригада ведер, которую нужно добавить |
+| `flush` | `c.apr_brigade_flush` | function сброса, которую следует использовать, если бригада заполнена. |
+| `ctx` | `@` | structure для передачи в function сброса |
+| `va` | `c.va_list` | Список string для добавления |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_vputstrs ( apr_bucket_brigade * b , apr_brigade_flush flush , void * ctx , va_list va )
@@ -742,10 +744,10 @@ APU_DECLARE ( apr_status_t ) apr_brigade_vputstrs ( apr_bucket_brigade * b , apr
 
 **Результат:** APR_SUCCESS или error code.
 
-**Форма вызова:**
+**Форма вызова [`apr_brigade_vputstrs`](../seq.lm2#L914):**
 
 ```lm2
-seq\apr_util\brigade_vputstrs(b := input_b; flush := input_flush; ctx := input_ctx; va := input_va)
+seq\apr_util\brigade_vputstrs(input_b input_flush input_ctx input_va)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -758,13 +760,13 @@ seq\apr_util\brigade_vputstrs(b := input_b; flush := input_flush; ctx := input_c
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `apr_bucket_brigade *` | Бригада ведер, которую нужно добавить |
-| `flush` | `apr_brigade_flush` | function сброса, которую следует использовать, если бригада заполнена. |
-| `ctx` | `void *` | structure для передачи в function сброса |
-| `str` | `const char *` | string, которую нужно добавить |
-| `nbyte` | `apr_size_t` | Количество byte для записи |
+| `b` | `@c.apr_bucket_brigade` | Бригада ведер, которую нужно добавить |
+| `flush` | `c.apr_brigade_flush` | function сброса, которую следует использовать, если бригада заполнена. |
+| `ctx` | `@` | structure для передачи в function сброса |
+| `str` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string, которую нужно добавить |
+| `nbyte` | `c.apr_size_t` | Количество byte для записи |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_write ( apr_bucket_brigade * b , apr_brigade_flush flush , void * ctx , const char * str , apr_size_t nbyte )
@@ -780,10 +782,10 @@ function apr_brigade_write пытается эффективно обрабат�
 
 **Результат:** APR_SUCCESS или error code
 
-**Форма вызова:**
+**Форма вызова [`apr_brigade_write`](../seq.lm2#L878):**
 
 ```lm2
-seq\apr_util\brigade_write(b := input_b; flush := input_flush; ctx := input_ctx; str := input_str; nbyte := input_nbyte)
+seq\apr_util\brigade_write(input_b input_flush input_ctx input_str input_nbyte)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -796,13 +798,13 @@ seq\apr_util\brigade_write(b := input_b; flush := input_flush; ctx := input_ctx;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `apr_bucket_brigade *` | Бригада ведер, которую нужно добавить |
-| `flush` | `apr_brigade_flush` | function сброса, которую следует использовать, если бригада заполнена. |
-| `ctx` | `void *` | structure для передачи в function сброса |
-| `vec` | `const struct iovec *` | Добавляемые string (адрес плюс длина для каждой) |
-| `nvec` | `apr_size_t` | Количество записей в iovec |
+| `b` | `@c.apr_bucket_brigade` | Бригада ведер, которую нужно добавить |
+| `flush` | `c.apr_brigade_flush` | function сброса, которую следует использовать, если бригада заполнена. |
+| `ctx` | `@` | structure для передачи в function сброса |
+| `vec` | `c.lmx_platform_extra_apr_util_readonly_struct_iovec_d6b4752ae8` | Добавляемые string (адрес плюс длина для каждой) |
+| `nvec` | `c.apr_size_t` | Количество записей в iovec |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_writev ( apr_bucket_brigade * b , apr_brigade_flush flush , void * ctx , const struct iovec * vec , apr_size_t nvec )
@@ -812,10 +814,10 @@ APU_DECLARE ( apr_status_t ) apr_brigade_writev ( apr_bucket_brigade * b , apr_b
 
 **Результат:** APR_SUCCESS или error code
 
-**Форма вызова:**
+**Форма вызова [`apr_brigade_writev`](../seq.lm2#L858):**
 
 ```lm2
-seq\apr_util\brigade_writev(b := input_b; flush := input_flush; ctx := input_ctx; vec := input_vec; nvec := input_nvec)
+seq\apr_util\brigade_writev(input_b input_flush input_ctx input_vec input_nvec)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -828,10 +830,10 @@ seq\apr_util\brigade_writev(b := input_b; flush := input_flush; ctx := input_ctx
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `size` | `apr_size_t` | Сумма для выделения. |
-| `list` | `apr_bucket_alloc_t *` | allocator, из которого выделяется memory. |
+| `size` | `c.apr_size_t` | Сумма для выделения. |
+| `list` | `@c.apr_bucket_alloc_t` | allocator, из которого выделяется memory. |
 
 ```c
 APU_DECLARE_NONSTD ( void * ) apr_bucket_alloc ( apr_size_t size , apr_bucket_alloc_t * list )
@@ -841,10 +843,10 @@ APU_DECLARE_NONSTD ( void * ) apr_bucket_alloc ( apr_size_t size , apr_bucket_al
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`apr_bucket_alloc`](../seq.lm2#L721):**
 
 ```lm2
-seq\apr_util\bucket_alloc(size := input_size; list := input_list)
+seq\apr_util\bucket_alloc(input_size input_list)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -857,10 +859,10 @@ seq\apr_util\bucket_alloc(size := input_size; list := input_list)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `list` | `apr_bucket_alloc_t *` | allocator, из которого будет выделена memory. |
-| `size` | `apr_size_t` | Запрошенный размер. |
+| `list` | `@c.apr_bucket_alloc_t` | allocator, из которого будет выделена memory. |
+| `size` | `c.apr_size_t` | Запрошенный размер. |
 
 ```c
 APU_DECLARE_NONSTD ( apr_size_t ) apr_bucket_alloc_aligned_floor ( apr_bucket_alloc_t * list , apr_size_t size ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -870,10 +872,10 @@ APU_DECLARE_NONSTD ( apr_size_t ) apr_bucket_alloc_aligned_floor ( apr_bucket_al
 
 **Результат:** Соответствующий размер с выравниванием/настилом.
 
-**Форма вызова:**
+**Форма вызова [`apr_bucket_alloc_aligned_floor`](../seq.lm2#L800):**
 
 ```lm2
-seq\apr_util\bucket_alloc_aligned_floor(list := input_list; size := input_size)
+seq\apr_util\bucket_alloc_aligned_floor(input_list input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -886,9 +888,9 @@ seq\apr_util\bucket_alloc_aligned_floor(list := input_list; size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `apr_pool_t *` | Базовый apr_allocator_t этого пула используется для выделения memory для allocator сегментов.  Когда пул уничтожается, процедура очистки allocator сегментов освобождает всю выделенную из него memory. |
+| `p` | `@c.apr_pool_t` | Базовый apr_allocator_t этого пула используется для выделения memory для allocator сегментов.  Когда пул уничтожается, процедура очистки allocator сегментов освобождает всю выделенную из него memory. |
 
 ```c
 APU_DECLARE_NONSTD ( apr_bucket_alloc_t * ) apr_bucket_alloc_create ( apr_pool_t * p )
@@ -900,10 +902,10 @@ APU_DECLARE_NONSTD ( apr_bucket_alloc_t * ) apr_bucket_alloc_create ( apr_pool_t
 
 предупреждение: allocator никогда не должен использоваться более чем одним thread одновременно.
 
-**Форма вызова:**
+**Форма вызова [`apr_bucket_alloc_create`](../seq.lm2#L1731):**
 
 ```lm2
-seq\apr_util\bucket_alloc_create(p := input_p)
+seq\apr_util\bucket_alloc_create(input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -916,9 +918,9 @@ seq\apr_util\bucket_alloc_create(p := input_p)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `allocator` | `apr_allocator_t *` | Этот apr_allocator_t используется для выделения как allocator сегментов, так и всей memory, выделяемой allocator сегментов.  Вызывающая сторона несет ответственность за уничтожение allocator сегментов и apr_allocator_t — никаких автоматических очисток не произойдет. |
+| `allocator` | `@c.apr_allocator_t` | Этот apr_allocator_t используется для выделения как allocator сегментов, так и всей memory, выделяемой allocator сегментов.  Вызывающая сторона несет ответственность за уничтожение allocator сегментов и apr_allocator_t — никаких автоматических очисток не произойдет. |
 
 ```c
 APU_DECLARE_NONSTD ( apr_bucket_alloc_t * ) apr_bucket_alloc_create_ex ( apr_allocator_t * allocator )
@@ -930,10 +932,10 @@ APU_DECLARE_NONSTD ( apr_bucket_alloc_t * ) apr_bucket_alloc_create_ex ( apr_all
 
 предупреждение: allocator никогда не должен использоваться более чем одним thread одновременно.
 
-**Форма вызова:**
+**Форма вызова [`apr_bucket_alloc_create_ex`](../seq.lm2#L1653):**
 
 ```lm2
-seq\apr_util\bucket_alloc_create_ex(allocator := input_allocator)
+seq\apr_util\bucket_alloc_create_ex(input_allocator)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -946,9 +948,9 @@ seq\apr_util\bucket_alloc_create_ex(allocator := input_allocator)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `list` | `apr_bucket_alloc_t *` | allocator, который будет уничтожен |
+| `list` | `@c.apr_bucket_alloc_t` | allocator, который будет уничтожен |
 
 ```c
 APU_DECLARE_NONSTD ( void ) apr_bucket_alloc_destroy ( apr_bucket_alloc_t * list )
@@ -958,10 +960,10 @@ APU_DECLARE_NONSTD ( void ) apr_bucket_alloc_destroy ( apr_bucket_alloc_t * list
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`apr_bucket_alloc_destroy`](../seq.lm2#L1704):**
 
 ```lm2
-seq\apr_util\bucket_alloc_destroy(list := input_list)
+seq\apr_util\bucket_alloc_destroy(input_list)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -974,10 +976,10 @@ seq\apr_util\bucket_alloc_destroy(list := input_list)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `e` | `apr_bucket *` | Ведро для копирования |
-| `c` | `apr_bucket * *` | Возвращает pointer на новый сегмент |
+| `e` | `@c.apr_bucket` | Ведро для копирования |
+| `c` | `@@c.apr_bucket` | Возвращает pointer на новый сегмент |
 
 ```c
 APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_copy_notimpl ( apr_bucket * e , apr_bucket * * c )
@@ -987,10 +989,10 @@ function-заполнитель, которая означает, что functio
 
 **Результат:** APR_ENOTIMPL
 
-**Форма вызова:**
+**Форма вызова [`apr_bucket_copy_notimpl`](../seq.lm2#L1350):**
 
 ```lm2
-seq\apr_util\bucket_copy_notimpl(e := input_e; c := input_c)
+seq\apr_util\bucket_copy_notimpl(input_e input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1003,9 +1005,9 @@ seq\apr_util\bucket_copy_notimpl(e := input_e; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `void *` | Данные ведра для уничтожения |
+| `data` | `@` | Данные ведра для уничтожения |
 
 ```c
 APU_DECLARE_NONSTD ( void ) apr_bucket_destroy_noop ( void * data )
@@ -1015,10 +1017,10 @@ function-заполнитель, которая означает, что для 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`apr_bucket_destroy_noop`](../seq.lm2#L1640):**
 
 ```lm2
-seq\apr_util\bucket_destroy_noop(data := input_data)
+seq\apr_util\bucket_destroy_noop(input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1031,9 +1033,9 @@ seq\apr_util\bucket_destroy_noop(data := input_data)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `list` | `apr_bucket_alloc_t *` | Список свободных мест, из которого следует выделить этот сегмент |
+| `list` | `@c.apr_bucket_alloc_t` | Список свободных мест, из которого следует выделить этот сегмент |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_eos_create ( apr_bucket_alloc_t * list )
@@ -1043,10 +1045,10 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_eos_create ( apr_bucket_alloc_t * list )
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова:**
+**Форма вызова [`apr_bucket_eos_create`](../seq.lm2#L1687):**
 
 ```lm2
-seq\apr_util\bucket_eos_create(list := input_list)
+seq\apr_util\bucket_eos_create(input_list)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1059,9 +1061,9 @@ seq\apr_util\bucket_eos_create(list := input_list)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `apr_bucket *` | Из ковша сделать ведро EOS. |
+| `b` | `@c.apr_bucket` | Из ковша сделать ведро EOS. |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_eos_make ( apr_bucket * b )
@@ -1071,10 +1073,10 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_eos_make ( apr_bucket * b )
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова:**
+**Форма вызова [`apr_bucket_eos_make`](../seq.lm2#L1666):**
 
 ```lm2
-seq\apr_util\bucket_eos_make(b := input_b)
+seq\apr_util\bucket_eos_make(input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1087,13 +1089,13 @@ seq\apr_util\bucket_eos_make(b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fd` | `apr_file_t *` | Файл, который нужно поместить в корзину |
-| `offset` | `apr_off_t` | offset, с которого начинаются интересующие данные в файле. |
-| `len` | `apr_size_t` | Объем данных в интересующем нас файле |
-| `p` | `apr_pool_t *` | Пул, в котором должны создаваться любые необходимые structure при чтении из этой файловой корзины. |
-| `list` | `apr_bucket_alloc_t *` | Список свободных мест, из которого следует выделить этот сегмент |
+| `fd` | `@c.apr_file_t` | Файл, который нужно поместить в корзину |
+| `offset` | `c.apr_off_t` | offset, с которого начинаются интересующие данные в файле. |
+| `len` | `c.apr_size_t` | Объем данных в интересующем нас файле |
+| `p` | `@c.apr_pool_t` | Пул, в котором должны создаваться любые необходимые structure при чтении из этой файловой корзины. |
+| `list` | `@c.apr_bucket_alloc_t` | Список свободных мест, из которого следует выделить этот сегмент |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_file_create ( apr_file_t * fd , apr_off_t offset , apr_size_t len , apr_pool_t * p , apr_bucket_alloc_t * list )
@@ -1103,10 +1105,10 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_file_create ( apr_file_t * fd , apr_off_
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова:**
+**Форма вызова [`apr_bucket_file_create`](../seq.lm2#L1374):**
 
 ```lm2
-seq\apr_util\bucket_file_create(fd := input_fd; offset := input_offset; len := input_len; p := input_p; list := input_list)
+seq\apr_util\bucket_file_create(input_fd input_offset input_len input_p input_list)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1119,9 +1121,9 @@ seq\apr_util\bucket_file_create(fd := input_fd; offset := input_offset; len := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `apr_bucket *` | Ведро |
+| `b` | `@c.apr_bucket` | Ведро |
 | `enabled` | `int` | Следует ли включать отображение memory |
 
 ```c
@@ -1132,10 +1134,10 @@ APU_DECLARE ( apr_status_t ) apr_bucket_file_enable_mmap ( apr_bucket * b , int 
 
 **Результат:** APR_SUCCESS в обычном режиме или error code, если операция не удалась.
 
-**Форма вызова:**
+**Форма вызова [`apr_bucket_file_enable_mmap`](../seq.lm2#L1201):**
 
 ```lm2
-seq\apr_util\bucket_file_enable_mmap(b := input_b; enabled := input_enabled)
+seq\apr_util\bucket_file_enable_mmap(input_b input_enabled)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1148,13 +1150,13 @@ seq\apr_util\bucket_file_enable_mmap(b := input_b; enabled := input_enabled)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `apr_bucket *` | Из ковша сделать ведро FILE. |
-| `fd` | `apr_file_t *` | Файл, который нужно поместить в корзину |
-| `offset` | `apr_off_t` | offset, с которого начинаются интересующие данные в файле. |
-| `len` | `apr_size_t` | Объем данных в интересующем нас файле |
-| `p` | `apr_pool_t *` | Пул, в котором должны создаваться любые необходимые structure при чтении из этой файловой корзины. |
+| `b` | `@c.apr_bucket` | Из ковша сделать ведро FILE. |
+| `fd` | `@c.apr_file_t` | Файл, который нужно поместить в корзину |
+| `offset` | `c.apr_off_t` | offset, с которого начинаются интересующие данные в файле. |
+| `len` | `c.apr_size_t` | Объем данных в интересующем нас файле |
+| `p` | `@c.apr_pool_t` | Пул, в котором должны создаваться любые необходимые structure при чтении из этой файловой корзины. |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_file_make ( apr_bucket * b , apr_file_t * fd , apr_off_t offset , apr_size_t len , apr_pool_t * p )
@@ -1164,10 +1166,10 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_file_make ( apr_bucket * b , apr_file_t 
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова:**
+**Форма вызова [`apr_bucket_file_make`](../seq.lm2#L1256):**
 
 ```lm2
-seq\apr_util\bucket_file_make(b := input_b; fd := input_fd; offset := input_offset; len := input_len; p := input_p)
+seq\apr_util\bucket_file_make(input_b input_fd input_offset input_len input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1180,10 +1182,10 @@ seq\apr_util\bucket_file_make(b := input_b; fd := input_fd; offset := input_offs
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `apr_bucket *` | Ведро |
-| `size` | `apr_size_t` | Размер выделенных buffer |
+| `b` | `@c.apr_bucket` | Ведро |
+| `size` | `c.apr_size_t` | Размер выделенных buffer |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_bucket_file_set_buf_size ( apr_bucket * b , apr_size_t size )
@@ -1193,10 +1195,10 @@ APU_DECLARE ( apr_status_t ) apr_bucket_file_set_buf_size ( apr_bucket * b , apr
 
 **Результат:** APR_SUCCESS в обычном режиме или error code, если операция не удалась.
 
-**Форма вызова:**
+**Форма вызова [`apr_bucket_file_set_buf_size`](../seq.lm2#L1112):**
 
 ```lm2
-seq\apr_util\bucket_file_set_buf_size(b := input_b; size := input_size)
+seq\apr_util\bucket_file_set_buf_size(input_b input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1209,9 +1211,9 @@ seq\apr_util\bucket_file_set_buf_size(b := input_b; size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `list` | `apr_bucket_alloc_t *` | Список свободных мест, из которого следует выделить этот сегмент |
+| `list` | `@c.apr_bucket_alloc_t` | Список свободных мест, из которого следует выделить этот сегмент |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_flush_create ( apr_bucket_alloc_t * list )
@@ -1221,10 +1223,10 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_flush_create ( apr_bucket_alloc_t * list
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова:**
+**Форма вызова [`apr_bucket_flush_create`](../seq.lm2#L1695):**
 
 ```lm2
-seq\apr_util\bucket_flush_create(list := input_list)
+seq\apr_util\bucket_flush_create(input_list)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1237,9 +1239,9 @@ seq\apr_util\bucket_flush_create(list := input_list)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `apr_bucket *` | Из ковша сделать ведро FLUSH. |
+| `b` | `@c.apr_bucket` | Из ковша сделать ведро FLUSH. |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_flush_make ( apr_bucket * b )
@@ -1249,10 +1251,10 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_flush_make ( apr_bucket * b )
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова:**
+**Форма вызова [`apr_bucket_flush_make`](../seq.lm2#L1674):**
 
 ```lm2
-seq\apr_util\bucket_flush_make(b := input_b)
+seq\apr_util\bucket_flush_make(input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1265,9 +1267,9 @@ seq\apr_util\bucket_flush_make(b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `block` | `void *` | Блок memory, который необходимо освободить. |
+| `block` | `@` | Блок memory, который необходимо освободить. |
 
 ```c
 APU_DECLARE_NONSTD ( void ) apr_bucket_free ( void * block )
@@ -1277,10 +1279,10 @@ APU_DECLARE_NONSTD ( void ) apr_bucket_free ( void * block )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`apr_bucket_free`](../seq.lm2#L1602):**
 
 ```lm2
-seq\apr_util\bucket_free(block := input_block)
+seq\apr_util\bucket_free(input_block)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1293,12 +1295,12 @@ seq\apr_util\bucket_free(block := input_block)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `const char *` | buffer для вставки в корзину |
-| `nbyte` | `apr_size_t` | Размер buffer для вставки. |
-| `free_func` | `void ( * ) ( void * data )` | function, используемая для освобождения данных; NULL указывает, что сегмент должен сделать копию данных. |
-| `list` | `apr_bucket_alloc_t *` | Список свободных мест, из которого следует выделить этот сегмент |
+| `buf` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | buffer для вставки в корзину |
+| `nbyte` | `c.apr_size_t` | Размер buffer для вставки. |
+| `free_func` | `c.lmx_platform_extra_apr_util_void_void_data_ccdceb29b8` | function, используемая для освобождения данных; NULL указывает, что сегмент должен сделать копию данных. |
+| `list` | `@c.apr_bucket_alloc_t` | Список свободных мест, из которого следует выделить этот сегмент |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_heap_create ( const char * buf , apr_size_t nbyte , void ( * free_func ) ( void * data ) , apr_bucket_alloc_t * list )
@@ -1308,10 +1310,10 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_heap_create ( const char * buf , apr_siz
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова:**
+**Форма вызова [`apr_bucket_heap_create`](../seq.lm2#L742):**
 
 ```lm2
-seq\apr_util\bucket_heap_create(buf := input_buf; nbyte := input_nbyte; free_func := input_free_func; list := input_list)
+seq\apr_util\bucket_heap_create(input_buf input_nbyte input_free_func input_list)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1324,12 +1326,12 @@ seq\apr_util\bucket_heap_create(buf := input_buf; nbyte := input_nbyte; free_fun
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `apr_bucket *` | Из ковша сделать ведро HEAP. |
-| `buf` | `const char *` | buffer для вставки в корзину |
-| `nbyte` | `apr_size_t` | Размер buffer для вставки. |
-| `free_func` | `void ( * ) ( void * data )` | function, используемая для освобождения данных; NULL указывает, что сегмент должен сделать копию данных. |
+| `b` | `@c.apr_bucket` | Из ковша сделать ведро HEAP. |
+| `buf` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | buffer для вставки в корзину |
+| `nbyte` | `c.apr_size_t` | Размер buffer для вставки. |
+| `free_func` | `c.lmx_platform_extra_apr_util_void_void_data_ccdceb29b8` | function, используемая для освобождения данных; NULL указывает, что сегмент должен сделать копию данных. |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_heap_make ( apr_bucket * b , const char * buf , apr_size_t nbyte , void ( * free_func ) ( void * data ) )
@@ -1339,10 +1341,10 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_heap_make ( apr_bucket * b , const char 
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова:**
+**Форма вызова [`apr_bucket_heap_make`](../seq.lm2#L1144):**
 
 ```lm2
-seq\apr_util\bucket_heap_make(b := input_b; buf := input_buf; nbyte := input_nbyte; free_func := input_free_func)
+seq\apr_util\bucket_heap_make(input_b input_buf input_nbyte input_free_func)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1355,11 +1357,11 @@ seq\apr_util\bucket_heap_make(b := input_b; buf := input_buf; nbyte := input_nby
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `const char *` | Данные для вставки в корзину |
-| `nbyte` | `apr_size_t` | Размер данных для вставки. |
-| `list` | `apr_bucket_alloc_t *` | Список свободных мест, из которого следует выделить этот сегмент |
+| `buf` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Данные для вставки в корзину |
+| `nbyte` | `c.apr_size_t` | Размер данных для вставки. |
+| `list` | `@c.apr_bucket_alloc_t` | Список свободных мест, из которого следует выделить этот сегмент |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_immortal_create ( const char * buf , apr_size_t nbyte , apr_bucket_alloc_t * list )
@@ -1369,10 +1371,10 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_immortal_create ( const char * buf , apr
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова:**
+**Форма вызова [`apr_bucket_immortal_create`](../seq.lm2#L776):**
 
 ```lm2
-seq\apr_util\bucket_immortal_create(buf := input_buf; nbyte := input_nbyte; list := input_list)
+seq\apr_util\bucket_immortal_create(input_buf input_nbyte input_list)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1385,11 +1387,11 @@ seq\apr_util\bucket_immortal_create(buf := input_buf; nbyte := input_nbyte; list
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `apr_bucket *` | Из ковша сделать ведро IMMORTAL. |
-| `buf` | `const char *` | Данные для вставки в корзину |
-| `nbyte` | `apr_size_t` | Размер данных для вставки. |
+| `b` | `@c.apr_bucket` | Из ковша сделать ведро IMMORTAL. |
+| `buf` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Данные для вставки в корзину |
+| `nbyte` | `c.apr_size_t` | Размер данных для вставки. |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_immortal_make ( apr_bucket * b , const char * buf , apr_size_t nbyte )
@@ -1399,10 +1401,10 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_immortal_make ( apr_bucket * b , const c
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова:**
+**Форма вызова [`apr_bucket_immortal_make`](../seq.lm2#L1178):**
 
 ```lm2
-seq\apr_util\bucket_immortal_make(b := input_b; buf := input_buf; nbyte := input_nbyte)
+seq\apr_util\bucket_immortal_make(input_b input_buf input_nbyte)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1415,12 +1417,12 @@ seq\apr_util\bucket_immortal_make(b := input_b; buf := input_buf; nbyte := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mm` | `apr_mmap_t *` | mmap для вставки в корзину |
-| `start` | `apr_off_t` | offset первого byte в mmap, к которому относится этот сегмент. |
-| `length` | `apr_size_t` | Количество byte, на которые ссылается этот сегмент. |
-| `list` | `apr_bucket_alloc_t *` | Список свободных мест, из которого следует выделить этот сегмент |
+| `mm` | `@c.apr_mmap_t` | mmap для вставки в корзину |
+| `start` | `c.apr_off_t` | offset первого byte в mmap, к которому относится этот сегмент. |
+| `length` | `c.apr_size_t` | Количество byte, на которые ссылается этот сегмент. |
+| `list` | `@c.apr_bucket_alloc_t` | Список свободных мест, из которого следует выделить этот сегмент |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_mmap_create ( apr_mmap_t * mm , apr_off_t start , apr_size_t length , apr_bucket_alloc_t * list )
@@ -1430,10 +1432,10 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_mmap_create ( apr_mmap_t * mm , apr_off_
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова:**
+**Форма вызова [`apr_bucket_mmap_create`](../seq.lm2#L1406):**
 
 ```lm2
-seq\apr_util\bucket_mmap_create(mm := input_mm; start := input_start; length := input_length; list := input_list)
+seq\apr_util\bucket_mmap_create(input_mm input_start input_length input_list)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1446,12 +1448,12 @@ seq\apr_util\bucket_mmap_create(mm := input_mm; start := input_start; length := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `apr_bucket *` | Из ковша сделать ведро MMAP. |
-| `mm` | `apr_mmap_t *` | mmap для вставки в корзину |
-| `start` | `apr_off_t` | offset первого byte в mmap, к которому относится этот сегмент. |
-| `length` | `apr_size_t` | Количество byte, на которые ссылается этот сегмент. |
+| `b` | `@c.apr_bucket` | Из ковша сделать ведро MMAP. |
+| `mm` | `@c.apr_mmap_t` | mmap для вставки в корзину |
+| `start` | `c.apr_off_t` | offset первого byte в mmap, к которому относится этот сегмент. |
+| `length` | `c.apr_size_t` | Количество byte, на которые ссылается этот сегмент. |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_mmap_make ( apr_bucket * b , apr_mmap_t * mm , apr_off_t start , apr_size_t length )
@@ -1461,10 +1463,10 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_mmap_make ( apr_bucket * b , apr_mmap_t 
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова:**
+**Форма вызова [`apr_bucket_mmap_make`](../seq.lm2#L1274):**
 
 ```lm2
-seq\apr_util\bucket_mmap_make(b := input_b; mm := input_mm; start := input_start; length := input_length)
+seq\apr_util\bucket_mmap_make(input_b input_mm input_start input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1477,10 +1479,10 @@ seq\apr_util\bucket_mmap_make(b := input_b; mm := input_mm; start := input_start
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `thispipe` | `apr_file_t *` | Труба, которую нужно положить в ведро |
-| `list` | `apr_bucket_alloc_t *` | Список свободных мест, из которого следует выделить этот сегмент |
+| `thispipe` | `@c.apr_file_t` | Труба, которую нужно положить в ведро |
+| `list` | `@c.apr_bucket_alloc_t` | Список свободных мест, из которого следует выделить этот сегмент |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_pipe_create ( apr_file_t * thispipe , apr_bucket_alloc_t * list )
@@ -1490,10 +1492,10 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_pipe_create ( apr_file_t * thispipe , ap
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова:**
+**Форма вызова [`apr_bucket_pipe_create`](../seq.lm2#L1388):**
 
 ```lm2
-seq\apr_util\bucket_pipe_create(thispipe := input_thispipe; list := input_list)
+seq\apr_util\bucket_pipe_create(input_thispipe input_list)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1506,10 +1508,10 @@ seq\apr_util\bucket_pipe_create(thispipe := input_thispipe; list := input_list)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `apr_bucket *` | Из ковша сделать ведро PIPE. |
-| `thispipe` | `apr_file_t *` | Труба, которую нужно положить в ведро |
+| `b` | `@c.apr_bucket` | Из ковша сделать ведро PIPE. |
+| `thispipe` | `@c.apr_file_t` | Труба, которую нужно положить в ведро |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_pipe_make ( apr_bucket * b , apr_file_t * thispipe )
@@ -1519,10 +1521,10 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_pipe_make ( apr_bucket * b , apr_file_t 
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова:**
+**Форма вызова [`apr_bucket_pipe_make`](../seq.lm2#L1235):**
 
 ```lm2
-seq\apr_util\bucket_pipe_make(b := input_b; thispipe := input_thispipe)
+seq\apr_util\bucket_pipe_make(input_b input_thispipe)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1535,12 +1537,12 @@ seq\apr_util\bucket_pipe_make(b := input_b; thispipe := input_thispipe)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `const char *` | buffer для вставки в корзину |
-| `length` | `apr_size_t` | Количество byte, на которые ссылается этот сегмент. |
-| `pool` | `apr_pool_t *` | Пул, из которого была выделена memory |
-| `list` | `apr_bucket_alloc_t *` | Список свободных мест, из которого следует выделить этот сегмент |
+| `buf` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | buffer для вставки в корзину |
+| `length` | `c.apr_size_t` | Количество byte, на которые ссылается этот сегмент. |
+| `pool` | `@c.apr_pool_t` | Пул, из которого была выделена memory |
+| `list` | `@c.apr_bucket_alloc_t` | Список свободных мест, из которого следует выделить этот сегмент |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_pool_create ( const char * buf , apr_size_t length , apr_pool_t * pool , apr_bucket_alloc_t * list )
@@ -1550,10 +1552,10 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_pool_create ( const char * buf , apr_siz
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова:**
+**Форма вызова [`apr_bucket_pool_create`](../seq.lm2#L760):**
 
 ```lm2
-seq\apr_util\bucket_pool_create(buf := input_buf; length := input_length; pool := input_pool; list := input_list)
+seq\apr_util\bucket_pool_create(input_buf input_length input_pool input_list)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1566,12 +1568,12 @@ seq\apr_util\bucket_pool_create(buf := input_buf; length := input_length; pool :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `apr_bucket *` | Ведро, которое можно превратить в ведро для бассейна |
-| `buf` | `const char *` | buffer для вставки в корзину |
-| `length` | `apr_size_t` | Количество byte, на которые ссылается этот сегмент. |
-| `pool` | `apr_pool_t *` | Пул, из которого была выделена memory |
+| `b` | `@c.apr_bucket` | Ведро, которое можно превратить в ведро для бассейна |
+| `buf` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | buffer для вставки в корзину |
+| `length` | `c.apr_size_t` | Количество byte, на которые ссылается этот сегмент. |
+| `pool` | `@c.apr_pool_t` | Пул, из которого была выделена memory |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_pool_make ( apr_bucket * b , const char * buf , apr_size_t length , apr_pool_t * pool )
@@ -1581,10 +1583,10 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_pool_make ( apr_bucket * b , const char 
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова:**
+**Форма вызова [`apr_bucket_pool_make`](../seq.lm2#L1162):**
 
 ```lm2
-seq\apr_util\bucket_pool_make(b := input_b; buf := input_buf; length := input_length; pool := input_pool)
+seq\apr_util\bucket_pool_make(input_b input_buf input_length input_pool)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1597,10 +1599,10 @@ seq\apr_util\bucket_pool_make(b := input_b; buf := input_buf; length := input_le
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `apr_bucket *` | Ведро, которое нужно отложить |
-| `pool` | `apr_pool_t *` | Пул, определяющий желаемое lifetime данных сегмента. |
+| `data` | `@c.apr_bucket` | Ведро, которое нужно отложить |
+| `pool` | `@c.apr_pool_t` | Пул, определяющий желаемое lifetime данных сегмента. |
 
 ```c
 APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_setaside_noop ( apr_bucket * data , apr_pool_t * pool )
@@ -1610,10 +1612,10 @@ APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_setaside_noop ( apr_bucket * data
 
 **Результат:** APR_SUCCESS
 
-**Форма вызова:**
+**Форма вызова [`apr_bucket_setaside_noop`](../seq.lm2#L1290):**
 
 ```lm2
-seq\apr_util\bucket_setaside_noop(data := input_data; pool := input_pool)
+seq\apr_util\bucket_setaside_noop(input_data input_pool)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1626,10 +1628,10 @@ seq\apr_util\bucket_setaside_noop(data := input_data; pool := input_pool)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `apr_bucket *` | Ведро, которое нужно отложить |
-| `pool` | `apr_pool_t *` | Пул, определяющий желаемое lifetime данных сегмента. |
+| `data` | `@c.apr_bucket` | Ведро, которое нужно отложить |
+| `pool` | `@c.apr_pool_t` | Пул, определяющий желаемое lifetime данных сегмента. |
 
 ```c
 APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_setaside_notimpl ( apr_bucket * data , apr_pool_t * pool )
@@ -1639,10 +1641,10 @@ function-заполнитель, которая означает, что functio
 
 **Результат:** APR_ENOTIMPL
 
-**Форма вызова:**
+**Форма вызова [`apr_bucket_setaside_notimpl`](../seq.lm2#L1298):**
 
 ```lm2
-seq\apr_util\bucket_setaside_notimpl(data := input_data; pool := input_pool)
+seq\apr_util\bucket_setaside_notimpl(input_data input_pool)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1655,10 +1657,10 @@ seq\apr_util\bucket_setaside_notimpl(data := input_data; pool := input_pool)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `apr_bucket *` | Ведро для копирования |
-| `b` | `apr_bucket * *` | Возвращает pointer на новый сегмент |
+| `a` | `@c.apr_bucket` | Ведро для копирования |
+| `b` | `@@c.apr_bucket` | Возвращает pointer на новый сегмент |
 
 ```c
 APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_shared_copy ( apr_bucket * a , apr_bucket * * b )
@@ -1668,10 +1670,10 @@ APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_shared_copy ( apr_bucket * a , ap
 
 **Результат:** APR_ENOMEM, если выделение не удалось; или APR_SUCCESS
 
-**Форма вызова:**
+**Форма вызова [`apr_bucket_shared_copy`](../seq.lm2#L1327):**
 
 ```lm2
-seq\apr_util\bucket_shared_copy(a := input_a; b := input_b)
+seq\apr_util\bucket_shared_copy(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1684,9 +1686,9 @@ seq\apr_util\bucket_shared_copy(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `void *` | pointer личных данных из корзины, которую нужно уничтожить. |
+| `data` | `@` | pointer личных данных из корзины, которую нужно уничтожить. |
 
 ```c
 APU_DECLARE ( int ) apr_bucket_shared_destroy ( void * data )
@@ -1696,10 +1698,10 @@ APU_DECLARE ( int ) apr_bucket_shared_destroy ( void * data )
 
 **Результат:** TRUE или FALSE; TRUE , если reference count теперь равен нулю, что указывает на то, что сам общий ресурс может быть уничтожен вызывающим объектом.
 
-**Форма вызова:**
+**Форма вызова [`apr_bucket_shared_destroy`](../seq.lm2#L1628):**
 
 ```lm2
-seq\apr_util\bucket_shared_destroy(data := input_data)
+seq\apr_util\bucket_shared_destroy(input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1712,12 +1714,12 @@ seq\apr_util\bucket_shared_destroy(data := input_data)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `apr_bucket *` | Бакет для инициализации |
-| `data` | `void *` | pointer на частную structure данных со reference count в начале. |
-| `start` | `apr_off_t` | Начало данных в сегменте относительно pointer частной базы. |
-| `length` | `apr_size_t` | Длина данных в сегменте |
+| `b` | `@c.apr_bucket` | Бакет для инициализации |
+| `data` | `@` | pointer на частную structure данных со reference count в начале. |
+| `start` | `c.apr_off_t` | Начало данных в сегменте относительно pointer частной базы. |
+| `length` | `c.apr_size_t` | Длина данных в сегменте |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_shared_make ( apr_bucket * b , void * data , apr_off_t start , apr_size_t length )
@@ -1727,10 +1729,10 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_shared_make ( apr_bucket * b , void * da
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова:**
+**Форма вызова [`apr_bucket_shared_make`](../seq.lm2#L1221):**
 
 ```lm2
-seq\apr_util\bucket_shared_make(b := input_b; data := input_data; start := input_start; length := input_length)
+seq\apr_util\bucket_shared_make(input_b input_data input_start input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1743,10 +1745,10 @@ seq\apr_util\bucket_shared_make(b := input_b; data := input_data; start := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `apr_bucket *` | Ведро, которое нужно разделить |
-| `point` | `apr_size_t` | offset первого byte в новом сегменте |
+| `b` | `@c.apr_bucket` | Ведро, которое нужно разделить |
+| `point` | `c.apr_size_t` | offset первого byte в новом сегменте |
 
 ```c
 APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_shared_split ( apr_bucket * b , apr_size_t point )
@@ -1756,10 +1758,10 @@ APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_shared_split ( apr_bucket * b , a
 
 **Результат:** APR_EINVAL, если точка не находится внутри сегмента; APR_ENOMEM, если выделение не удалось; или APR_SUCCESS
 
-**Форма вызова:**
+**Форма вызова [`apr_bucket_shared_split`](../seq.lm2#L1088):**
 
 ```lm2
-seq\apr_util\bucket_shared_split(b := input_b; point := input_point)
+seq\apr_util\bucket_shared_split(input_b input_point)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1772,10 +1774,10 @@ seq\apr_util\bucket_shared_split(b := input_b; point := input_point)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `apr_bucket *` | Ведро для копирования |
-| `b` | `apr_bucket * *` | Возвращает pointer на новый сегмент |
+| `a` | `@c.apr_bucket` | Ведро для копирования |
+| `b` | `@@c.apr_bucket` | Возвращает pointer на новый сегмент |
 
 ```c
 APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_simple_copy ( apr_bucket * a , apr_bucket * * b )
@@ -1785,10 +1787,10 @@ APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_simple_copy ( apr_bucket * a , ap
 
 **Результат:** APR_ENOMEM, если выделение не удалось; или APR_SUCCESS
 
-**Форма вызова:**
+**Форма вызова [`apr_bucket_simple_copy`](../seq.lm2#L1337):**
 
 ```lm2
-seq\apr_util\bucket_simple_copy(a := input_a; b := input_b)
+seq\apr_util\bucket_simple_copy(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1801,10 +1803,10 @@ seq\apr_util\bucket_simple_copy(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `apr_bucket *` | Ведро, которое нужно разделить |
-| `point` | `apr_size_t` | offset первого byte в новом сегменте |
+| `b` | `@c.apr_bucket` | Ведро, которое нужно разделить |
+| `point` | `c.apr_size_t` | offset первого byte в новом сегменте |
 
 ```c
 APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_simple_split ( apr_bucket * b , apr_size_t point )
@@ -1814,10 +1816,10 @@ APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_simple_split ( apr_bucket * b , a
 
 **Результат:** APR_EINVAL, если точка не находится внутри сегмента; APR_ENOMEM, если выделение не удалось; или APR_SUCCESS
 
-**Форма вызова:**
+**Форма вызова [`apr_bucket_simple_split`](../seq.lm2#L1098):**
 
 ```lm2
-seq\apr_util\bucket_simple_split(b := input_b; point := input_point)
+seq\apr_util\bucket_simple_split(input_b input_point)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1830,10 +1832,10 @@ seq\apr_util\bucket_simple_split(b := input_b; point := input_point)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `thissock` | `apr_socket_t *` | Розетка для установки в ведро |
-| `list` | `apr_bucket_alloc_t *` | Список свободных мест, из которого следует выделить этот сегмент |
+| `thissock` | `@c.apr_socket_t` | Розетка для установки в ведро |
+| `list` | `@c.apr_bucket_alloc_t` | Список свободных мест, из которого следует выделить этот сегмент |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_socket_create ( apr_socket_t * thissock , apr_bucket_alloc_t * list )
@@ -1843,10 +1845,10 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_socket_create ( apr_socket_t * thissock 
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова:**
+**Форма вызова [`apr_bucket_socket_create`](../seq.lm2#L1545):**
 
 ```lm2
-seq\apr_util\bucket_socket_create(thissock := input_thissock; list := input_list)
+seq\apr_util\bucket_socket_create(input_thissock input_list)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1859,10 +1861,10 @@ seq\apr_util\bucket_socket_create(thissock := input_thissock; list := input_list
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `apr_bucket *` | Из ковша сделать ведро SOCKET. |
-| `thissock` | `apr_socket_t *` | Розетка для установки в ведро |
+| `b` | `@c.apr_bucket` | Из ковша сделать ведро SOCKET. |
+| `thissock` | `@c.apr_socket_t` | Розетка для установки в ведро |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_socket_make ( apr_bucket * b , apr_socket_t * thissock )
@@ -1872,10 +1874,10 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_socket_make ( apr_bucket * b , apr_socke
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова:**
+**Форма вызова [`apr_bucket_socket_make`](../seq.lm2#L1312):**
 
 ```lm2
-seq\apr_util\bucket_socket_make(b := input_b; thissock := input_thissock)
+seq\apr_util\bucket_socket_make(input_b input_thissock)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1888,10 +1890,10 @@ seq\apr_util\bucket_socket_make(b := input_b; thissock := input_thissock)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `apr_bucket *` | Ведро, которое нужно разделить |
-| `point` | `apr_size_t` | Место для разделения ведра |
+| `data` | `@c.apr_bucket` | Ведро, которое нужно разделить |
+| `point` | `c.apr_size_t` | Место для разделения ведра |
 
 ```c
 APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_split_notimpl ( apr_bucket * data , apr_size_t point )
@@ -1901,10 +1903,10 @@ function-заполнитель, которая означает, что functio
 
 **Результат:** APR_ENOTIMPL
 
-**Форма вызова:**
+**Форма вызова [`apr_bucket_split_notimpl`](../seq.lm2#L1125):**
 
 ```lm2
-seq\apr_util\bucket_split_notimpl(data := input_data; point := input_point)
+seq\apr_util\bucket_split_notimpl(input_data input_point)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1917,11 +1919,11 @@ seq\apr_util\bucket_split_notimpl(data := input_data; point := input_point)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `const char *` | Данные для вставки в корзину |
-| `nbyte` | `apr_size_t` | Размер данных для вставки. |
-| `list` | `apr_bucket_alloc_t *` | Список свободных мест, из которого следует выделить этот сегмент |
+| `buf` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Данные для вставки в корзину |
+| `nbyte` | `c.apr_size_t` | Размер данных для вставки. |
+| `list` | `@c.apr_bucket_alloc_t` | Список свободных мест, из которого следует выделить этот сегмент |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_transient_create ( const char * buf , apr_size_t nbyte , apr_bucket_alloc_t * list )
@@ -1931,10 +1933,10 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_transient_create ( const char * buf , ap
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова:**
+**Форма вызова [`apr_bucket_transient_create`](../seq.lm2#L785):**
 
 ```lm2
-seq\apr_util\bucket_transient_create(buf := input_buf; nbyte := input_nbyte; list := input_list)
+seq\apr_util\bucket_transient_create(input_buf input_nbyte input_list)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1947,11 +1949,11 @@ seq\apr_util\bucket_transient_create(buf := input_buf; nbyte := input_nbyte; lis
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `apr_bucket *` | Из ковша сделать ведро TRANSIENT. |
-| `buf` | `const char *` | Данные для вставки в корзину |
-| `nbyte` | `apr_size_t` | Размер данных для вставки. |
+| `b` | `@c.apr_bucket` | Из ковша сделать ведро TRANSIENT. |
+| `buf` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Данные для вставки в корзину |
+| `nbyte` | `c.apr_size_t` | Размер данных для вставки. |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_transient_make ( apr_bucket * b , const char * buf , apr_size_t nbyte )
@@ -1961,10 +1963,10 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_transient_make ( apr_bucket * b , const 
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова:**
+**Форма вызова [`apr_bucket_transient_make`](../seq.lm2#L1187):**
 
 ```lm2
-seq\apr_util\bucket_transient_make(b := input_b; buf := input_buf; nbyte := input_nbyte)
+seq\apr_util\bucket_transient_make(input_b input_buf input_nbyte)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1977,9 +1979,9 @@ seq\apr_util\bucket_transient_make(b := input_b; buf := input_buf; nbyte := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `apr_crypto_block_t *` | Используемый context блока. |
+| `ctx` | `@c.apr_crypto_block_t` | Используемый context блока. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_block_cleanup ( apr_crypto_block_t * ctx )
@@ -1991,10 +1993,10 @@ APU_DECLARE ( apr_status_t ) apr_crypto_block_cleanup ( apr_crypto_block_t * ctx
 
 Примечание. После очистки context можно использовать повторно, если это необходимо.
 
-**Форма вызова:**
+**Форма вызова [`apr_crypto_block_cleanup`](../crypto.lm2#L338):**
 
 ```lm2
-crypto\apr_util\crypto_block_cleanup(ctx := input_ctx)
+crypto\apr_util\crypto_block_cleanup(input_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2007,13 +2009,13 @@ crypto\apr_util\crypto_block_cleanup(ctx := input_ctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `unsigned char * *` | Адрес buffer, в который будут записываться данные, см. примечание. |
-| `outlen` | `apr_size_t *` | Здесь будет записана длина вывода. |
-| `in` | `const unsigned char *` | Адрес buffer для чтения. |
-| `inlen` | `apr_size_t` | Длина buffer для чтения. |
-| `ctx` | `apr_crypto_block_t *` | Используемый context блока. |
+| `out` | `c.lmx_platform_extra_apr_util_unsigned_char_6c7ff6e4bd` | Адрес buffer, в который будут записываться данные, см. примечание. |
+| `outlen` | `@c.apr_size_t` | Здесь будет записана длина вывода. |
+| `in` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_d7acc55f42` | Адрес buffer для чтения. |
+| `inlen` | `c.apr_size_t` | Длина buffer для чтения. |
+| `ctx` | `@c.apr_crypto_block_t` | Используемый context блока. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_block_decrypt ( unsigned char * * out , apr_size_t * outlen , const unsigned char * in , apr_size_t inlen , apr_crypto_block_t * ctx )
@@ -2025,10 +2027,10 @@ APU_DECLARE ( apr_status_t ) apr_crypto_block_decrypt ( unsigned char * * out , 
 
 примечание: количество записанных byte будет записано в outlen. Если out равен NULL, outlen будет содержать максимальный размер buffer, необходимый для хранения данных, включая любые данные, сгенерированные apr_crypto_block_decrypt_finish ниже. Если *out указывает на NULL, из предоставленного пула будет создан buffer достаточно большого размера. Если *out указывает на значение, отличное от NULL, вместо этого это значение будет использоваться в качестве buffer.
 
-**Форма вызова:**
+**Форма вызова [`apr_crypto_block_decrypt`](../crypto.lm2#L100):**
 
 ```lm2
-crypto\apr_util\crypto_block_decrypt(out := input_out; outlen := input_outlen; in := input_in; inlen := input_inlen; ctx := input_ctx)
+crypto\apr_util\crypto_block_decrypt(input_out input_outlen input_in input_inlen input_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2041,11 +2043,11 @@ crypto\apr_util\crypto_block_decrypt(out := input_out; outlen := input_outlen; i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `unsigned char *` | Адрес buffer, в который будут записываться данные. Этот buffer должен уже существовать, и обычно это тот же buffer, который используется apr_evp_crypt(). См. примечание. |
-| `outlen` | `apr_size_t *` | Здесь будет записана длина вывода. |
-| `ctx` | `apr_crypto_block_t *` | Используемый context блока. |
+| `out` | `c.lmx_platform_extra_apr_util_unsigned_char_f8da26b9d4` | Адрес buffer, в который будут записываться данные. Этот buffer должен уже существовать, и обычно это тот же buffer, который используется apr_evp_crypt(). См. примечание. |
+| `outlen` | `@c.apr_size_t` | Здесь будет записана длина вывода. |
+| `ctx` | `@c.apr_crypto_block_t` | Используемый context блока. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_block_decrypt_finish ( unsigned char * out , apr_size_t * outlen , apr_crypto_block_t * ctx )
@@ -2059,10 +2061,10 @@ APR_ENOTIMPL, если не реализовано.
 
 Примечание. При необходимости последний блок будет записан после заполнения. Обычно последний блок записывается в тот же buffer, который используется apr_crypto_block_decrypt, со offset на количество byte, возвращенных в том виде, в каком они были фактически записаны вызовом apr_crypto_block_decrypt(). После этого вызова context очищается и может быть повторно использован apr_crypto_block_decrypt_init().
 
-**Форма вызова:**
+**Форма вызова [`apr_crypto_block_decrypt_finish`](../crypto.lm2#L129):**
 
 ```lm2
-crypto\apr_util\crypto_block_decrypt_finish(out := input_out; outlen := input_outlen; ctx := input_ctx)
+crypto\apr_util\crypto_block_decrypt_finish(input_out input_outlen input_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2075,13 +2077,13 @@ crypto\apr_util\crypto_block_decrypt_finish(out := input_out; outlen := input_ou
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `apr_crypto_block_t * *` | Возвращен context блока, см. примечание. |
-| `blockSize` | `apr_size_t *` | Размер блока шифра. |
-| `iv` | `const unsigned char *` | Необязательный вектор инициализации. |
-| `key` | `const apr_crypto_key_t *` | Ключевая structure для использования. |
-| `p` | `apr_pool_t *` | Бассейн для использования. |
+| `ctx` | `@@c.apr_crypto_block_t` | Возвращен context блока, см. примечание. |
+| `blockSize` | `@c.apr_size_t` | Размер блока шифра. |
+| `iv` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_d7acc55f42` | Необязательный вектор инициализации. |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_apr_crypto_key_t_f9b050c548` | Ключевая structure для использования. |
+| `p` | `@c.apr_pool_t` | Бассейн для использования. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_block_decrypt_init ( apr_crypto_block_t * * ctx , apr_size_t * blockSize , const unsigned char * iv , const apr_crypto_key_t * key , apr_pool_t * p )
@@ -2095,10 +2097,10 @@ APU_DECLARE ( apr_status_t ) apr_crypto_block_decrypt_init ( apr_crypto_block_t 
 Примечание. Если *ctx — NULL, из пула будет создан apr_crypto_block_t. Если
 *ctx — это не NULL, *ctx должен указывать на ранее созданную structure.
 
-**Форма вызова:**
+**Форма вызова [`apr_crypto_block_decrypt_init`](../crypto.lm2#L212):**
 
 ```lm2
-crypto\apr_util\crypto_block_decrypt_init(ctx := input_ctx; blockSize := input_blockSize; iv := input_iv; key := input_key; p := input_p)
+crypto\apr_util\crypto_block_decrypt_init(input_ctx input_blockSize input_iv input_key input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2111,13 +2113,13 @@ crypto\apr_util\crypto_block_decrypt_init(ctx := input_ctx; blockSize := input_b
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `unsigned char * *` | Адрес buffer, в который будут записываться данные, см. примечание. |
-| `outlen` | `apr_size_t *` | Здесь будет записана длина вывода. |
-| `in` | `const unsigned char *` | Адрес buffer для чтения. |
-| `inlen` | `apr_size_t` | Длина buffer для чтения. |
-| `ctx` | `apr_crypto_block_t *` | Используемый context блока. |
+| `out` | `c.lmx_platform_extra_apr_util_unsigned_char_6c7ff6e4bd` | Адрес buffer, в который будут записываться данные, см. примечание. |
+| `outlen` | `@c.apr_size_t` | Здесь будет записана длина вывода. |
+| `in` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_d7acc55f42` | Адрес buffer для чтения. |
+| `inlen` | `c.apr_size_t` | Длина buffer для чтения. |
+| `ctx` | `@c.apr_crypto_block_t` | Используемый context блока. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_block_encrypt ( unsigned char * * out , apr_size_t * outlen , const unsigned char * in , apr_size_t inlen , apr_crypto_block_t * ctx )
@@ -2129,10 +2131,10 @@ APU_DECLARE ( apr_status_t ) apr_crypto_block_encrypt ( unsigned char * * out , 
 
 примечание: количество записанных byte будет записано в outlen. Если out равен NULL, outlen будет содержать максимальный размер buffer, необходимый для хранения данных, включая любые данные, сгенерированные apr_crypto_block_encrypt_finish ниже. Если *out указывает на NULL, из предоставленного пула будет создан buffer достаточно большого размера. Если *out указывает на значение, отличное от NULL, вместо этого это значение будет использоваться в качестве buffer.
 
-**Форма вызова:**
+**Форма вызова [`apr_crypto_block_encrypt`](../crypto.lm2#L111):**
 
 ```lm2
-crypto\apr_util\crypto_block_encrypt(out := input_out; outlen := input_outlen; in := input_in; inlen := input_inlen; ctx := input_ctx)
+crypto\apr_util\crypto_block_encrypt(input_out input_outlen input_in input_inlen input_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2145,11 +2147,11 @@ crypto\apr_util\crypto_block_encrypt(out := input_out; outlen := input_outlen; i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `unsigned char *` | Адрес buffer, в который будут записываться данные. Этот buffer должен уже существовать, и обычно это тот же buffer, который используется apr_evp_crypt(). См. примечание. |
-| `outlen` | `apr_size_t *` | Здесь будет записана длина вывода. |
-| `ctx` | `apr_crypto_block_t *` | Используемый context блока. |
+| `out` | `c.lmx_platform_extra_apr_util_unsigned_char_f8da26b9d4` | Адрес buffer, в который будут записываться данные. Этот buffer должен уже существовать, и обычно это тот же buffer, который используется apr_evp_crypt(). См. примечание. |
+| `outlen` | `@c.apr_size_t` | Здесь будет записана длина вывода. |
+| `ctx` | `@c.apr_crypto_block_t` | Используемый context блока. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_block_encrypt_finish ( unsigned char * out , apr_size_t * outlen , apr_crypto_block_t * ctx )
@@ -2163,10 +2165,10 @@ APR_ENOTIMPL, если не реализовано.
 
 Примечание. При необходимости последний блок будет записан после заполнения. Обычно последний блок записывается в тот же buffer, который используется apr_crypto_block_encrypt, со offset на количество byte, возвращенных в том виде, в каком они были фактически записаны вызовом apr_crypto_block_encrypt(). После этого вызова context очищается и может быть повторно использован apr_crypto_block_encrypt_init().
 
-**Форма вызова:**
+**Форма вызова [`apr_crypto_block_encrypt_finish`](../crypto.lm2#L140):**
 
 ```lm2
-crypto\apr_util\crypto_block_encrypt_finish(out := input_out; outlen := input_outlen; ctx := input_ctx)
+crypto\apr_util\crypto_block_encrypt_finish(input_out input_outlen input_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2179,13 +2181,13 @@ crypto\apr_util\crypto_block_encrypt_finish(out := input_out; outlen := input_ou
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `apr_crypto_block_t * *` | Возвращен context блока, см. примечание. |
-| `iv` | `const unsigned char * *` | Необязательный вектор инициализации. Если указан buffer NULL, IV будет создан случайным образом в пространстве, выделенном из пула. Если указанный buffer не NULL, будет использоваться IV в buffer. |
-| `key` | `const apr_crypto_key_t *` | Ключевая structure для использования. |
-| `blockSize` | `apr_size_t *` | Размер блока шифра. |
-| `p` | `apr_pool_t *` | Бассейн для использования. |
+| `ctx` | `@@c.apr_crypto_block_t` | Возвращен context блока, см. примечание. |
+| `iv` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_80f568dca7` | Необязательный вектор инициализации. Если указан buffer NULL, IV будет создан случайным образом в пространстве, выделенном из пула. Если указанный buffer не NULL, будет использоваться IV в buffer. |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_apr_crypto_key_t_f9b050c548` | Ключевая structure для использования. |
+| `blockSize` | `@c.apr_size_t` | Размер блока шифра. |
+| `p` | `@c.apr_pool_t` | Бассейн для использования. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_block_encrypt_init ( apr_crypto_block_t * * ctx , const unsigned char * * iv , const apr_crypto_key_t * key , apr_size_t * blockSize , apr_pool_t * p )
@@ -2199,10 +2201,10 @@ APU_DECLARE ( apr_status_t ) apr_crypto_block_encrypt_init ( apr_crypto_block_t 
 Примечание. Если *ctx — NULL, из пула будет создан apr_crypto_block_t. Если
 *ctx — это не NULL, *ctx должен указывать на ранее созданную structure.
 
-**Форма вызова:**
+**Форма вызова [`apr_crypto_block_encrypt_init`](../crypto.lm2#L191):**
 
 ```lm2
-crypto\apr_util\crypto_block_encrypt_init(ctx := input_ctx; iv := input_iv; key := input_key; blockSize := input_blockSize; p := input_p)
+crypto\apr_util\crypto_block_encrypt_init(input_ctx input_iv input_key input_blockSize input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2215,9 +2217,9 @@ crypto\apr_util\crypto_block_encrypt_init(ctx := input_ctx; iv := input_iv; key 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `apr_crypto_t *` | context, который нужно использовать. |
+| `f` | `@c.apr_crypto_t` | context, который нужно использовать. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_cleanup ( apr_crypto_t * f )
@@ -2229,10 +2231,10 @@ APU_DECLARE ( apr_status_t ) apr_crypto_cleanup ( apr_crypto_t * f )
 
 Примечание. После очистки context можно использовать повторно, если это необходимо.
 
-**Форма вызова:**
+**Форма вызова [`apr_crypto_cleanup`](../crypto.lm2#L350):**
 
 ```lm2
-crypto\apr_util\crypto_cleanup(f := input_f)
+crypto\apr_util\crypto_cleanup(input_f)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2245,11 +2247,11 @@ crypto\apr_util\crypto_cleanup(f := input_f)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `apr_pool_t *` | - пул для регистрации очистки |
-| `buffer` | `void *` | - buffer для обнуления |
-| `size` | `apr_size_t` | - размер buffer для обнуления |
+| `pool` | `@c.apr_pool_t` | - пул для регистрации очистки |
+| `buffer` | `@` | - buffer для обнуления |
+| `size` | `c.apr_size_t` | - размер buffer для обнуления |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_clear ( apr_pool_t * pool , void * buffer , apr_size_t size )
@@ -2259,10 +2261,10 @@ APU_DECLARE ( apr_status_t ) apr_crypto_clear ( apr_pool_t * pool , void * buffe
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_crypto_clear`](../crypto.lm2#L168):**
 
 ```lm2
-crypto\apr_util\crypto_clear(pool := input_pool; buffer := input_buffer; size := input_size)
+crypto\apr_util\crypto_clear(input_pool input_buffer input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2275,9 +2277,9 @@ crypto\apr_util\crypto_clear(pool := input_pool; buffer := input_buffer; size :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `const apr_crypto_driver_t *` | - Используемый драйвер. |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_crypto_driver_t_57fd431fdd` | - Используемый драйвер. |
 
 ```c
 APU_DECLARE ( const char * ) apr_crypto_driver_name ( const apr_crypto_driver_t * driver )
@@ -2287,10 +2289,10 @@ APU_DECLARE ( const char * ) apr_crypto_driver_name ( const apr_crypto_driver_t 
 
 **Результат:** Имя водителя.
 
-**Форма вызова:**
+**Форма вызова [`apr_crypto_driver_name`](../crypto.lm2#L28):**
 
 ```lm2
-crypto\apr_util\crypto_driver_name(driver := input_driver)
+crypto\apr_util\crypto_driver_name(input_driver)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2303,11 +2305,11 @@ crypto\apr_util\crypto_driver_name(driver := input_driver)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf1` | `const void *` | - первый buffer для сравнения |
-| `buf2` | `const void *` | - второй buffer для сравнения |
-| `size` | `apr_size_t` | - размер buffer для сравнения |
+| `buf1` | `c.lmx_platform_extra_apr_util_readonly_void_ea86e81ccc` | - первый buffer для сравнения |
+| `buf2` | `c.lmx_platform_extra_apr_util_readonly_void_ea86e81ccc` | - второй buffer для сравнения |
+| `size` | `c.apr_size_t` | - размер buffer для сравнения |
 
 ```c
 APU_DECLARE ( int ) apr_crypto_equals ( const void * buf1 , const void * buf2 , apr_size_t size )
@@ -2317,10 +2319,10 @@ APU_DECLARE ( int ) apr_crypto_equals ( const void * buf1 , const void * buf2 , 
 
 **Результат:** 1, если buffer равны, 0 в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`apr_crypto_equals`](../crypto.lm2#L80):**
 
 ```lm2
-crypto\apr_util\crypto_equals(buf1 := input_buf1; buf2 := input_buf2; size := input_size)
+crypto\apr_util\crypto_equals(input_buf1 input_buf2 input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2333,10 +2335,10 @@ crypto\apr_util\crypto_equals(buf1 := input_buf1; buf2 := input_buf2; size := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `result` | `const apu_err_t * *` | - structure результата |
-| `f` | `const apr_crypto_t *` | - pointer context |
+| `result` | `c.lmx_platform_extra_apr_util_readonly_apu_err_t_576cf8ed8f` | - structure результата |
+| `f` | `c.lmx_platform_extra_apr_util_readonly_apr_crypto_t_a4fbf87984` | - pointer context |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_error ( const apu_err_t * * result , const apr_crypto_t * f )
@@ -2346,10 +2348,10 @@ APU_DECLARE ( apr_status_t ) apr_crypto_error ( const apu_err_t * * result , con
 
 **Результат:** APR_SUCCESS для успеха
 
-**Форма вызова:**
+**Форма вызова [`apr_crypto_error`](../crypto.lm2#L63):**
 
 ```lm2
-crypto\apr_util\crypto_error(result := input_result; f := input_f)
+crypto\apr_util\crypto_error(input_result input_f)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2362,10 +2364,10 @@ crypto\apr_util\crypto_error(result := input_result; f := input_f)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `modes` | `apr_hash_t * *` | - хеш-таблица ключевых режимов, привязанных к константам. |
-| `f` | `const apr_crypto_t *` | - context шифрования |
+| `modes` | `@@c.apr_hash_t` | - хеш-таблица ключевых режимов, привязанных к константам. |
+| `f` | `c.lmx_platform_extra_apr_util_readonly_apr_crypto_t_a4fbf87984` | - context шифрования |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_get_block_key_modes ( apr_hash_t * * modes , const apr_crypto_t * f )
@@ -2375,10 +2377,10 @@ APU_DECLARE ( apr_status_t ) apr_crypto_get_block_key_modes ( apr_hash_t * * mod
 
 **Результат:** APR_SUCCESS для успеха
 
-**Форма вызова:**
+**Форма вызова [`apr_crypto_get_block_key_modes`](../crypto.lm2#L312):**
 
 ```lm2
-crypto\apr_util\crypto_get_block_key_modes(modes := input_modes; f := input_f)
+crypto\apr_util\crypto_get_block_key_modes(input_modes input_f)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2391,10 +2393,10 @@ crypto\apr_util\crypto_get_block_key_modes(modes := input_modes; f := input_f)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `types` | `apr_hash_t * *` | - хэш-таблица type ключей, привязанных к константам. |
-| `f` | `const apr_crypto_t *` | - context шифрования |
+| `types` | `@@c.apr_hash_t` | - хэш-таблица type ключей, привязанных к константам. |
+| `f` | `c.lmx_platform_extra_apr_util_readonly_apr_crypto_t_a4fbf87984` | - context шифрования |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_get_block_key_types ( apr_hash_t * * types , const apr_crypto_t * f )
@@ -2404,10 +2406,10 @@ APU_DECLARE ( apr_status_t ) apr_crypto_get_block_key_types ( apr_hash_t * * typ
 
 **Результат:** APR_SUCCESS для успеха
 
-**Форма вызова:**
+**Форма вызова [`apr_crypto_get_block_key_types`](../crypto.lm2#L326):**
 
 ```lm2
-crypto\apr_util\crypto_get_block_key_types(types := input_types; f := input_f)
+crypto\apr_util\crypto_get_block_key_types(input_types input_f)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2420,13 +2422,13 @@ crypto\apr_util\crypto_get_block_key_types(types := input_types; f := input_f)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `const apr_crypto_driver_t * *` | - pointer на структуру драйвера. |
-| `name` | `const char *` | - имя водителя |
-| `params` | `const char *` | - array parameter инициализации |
-| `result` | `const apu_err_t * *` | - результат и сообщение об ошибке при сбое |
-| `pool` | `apr_pool_t *` | - (процессный) пул для регистрации очистки |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_crypto_driver_t_56b7960931` | - pointer на структуру драйвера. |
+| `name` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | - имя водителя |
+| `params` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | - array parameter инициализации |
+| `result` | `c.lmx_platform_extra_apr_util_readonly_apu_err_t_576cf8ed8f` | - результат и сообщение об ошибке при сбое |
+| `pool` | `@c.apr_pool_t` | - (процессный) пул для регистрации очистки |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_get_driver ( const apr_crypto_driver_t * * driver , const char * name , const char * params , const apu_err_t * * result , apr_pool_t * pool )
@@ -2439,10 +2441,10 @@ OpenSSL: в настоящее время параметры не поддерж
 
 **Результат:** APR_SUCCESS для успеха APR_ENOTIMPL для отсутствия драйвера (когда DSO не включен) APR_EDSOOPEN, если файл драйвера DSO не открывается APR_ESYMNOTFOUND, если файл драйвера не содержит драйвера
 
-**Форма вызова:**
+**Форма вызова [`apr_crypto_get_driver`](../crypto.lm2#L49):**
 
 ```lm2
-crypto\apr_util\crypto_get_driver(driver := input_driver; name := input_name; params := input_params; result := input_result; pool := input_pool)
+crypto\apr_util\crypto_get_driver(input_driver input_name input_params input_result input_pool)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2455,9 +2457,9 @@ crypto\apr_util\crypto_get_driver(driver := input_driver; name := input_name; pa
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `apr_pool_t *` | - пул для регистрации любых очисток при завершении работы и т. д. |
+| `pool` | `@c.apr_pool_t` | - пул для регистрации любых очисток при завершении работы и т. д. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_init ( apr_pool_t * pool )
@@ -2467,10 +2469,10 @@ APU_DECLARE ( apr_status_t ) apr_crypto_init ( apr_pool_t * pool )
 
 **Результат:** APR_NOTIMPL в случае отсутствия поддержки шифрования.
 
-**Форма вызова:**
+**Форма вызова [`apr_crypto_init`](../crypto.lm2#L362):**
 
 ```lm2
-crypto\apr_util\crypto_init(pool := input_pool)
+crypto\apr_util\crypto_init(input_pool)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2483,12 +2485,12 @@ crypto\apr_util\crypto_init(pool := input_pool)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `key` | `apr_crypto_key_t * *` | Ключ вернулся, см. примечание. |
-| `rec` | `const apr_crypto_key_rec_t *` | Ключевая record, из которой будет получен ключ. |
-| `f` | `const apr_crypto_t *` | context, который нужно использовать. |
-| `p` | `apr_pool_t *` | Бассейн для использования. |
+| `key` | `@@c.apr_crypto_key_t` | Ключ вернулся, см. примечание. |
+| `rec` | `c.lmx_platform_extra_apr_util_readonly_apr_crypto_key_rec_t_363c858ed8` | Ключевая record, из которой будет получен ключ. |
+| `f` | `c.lmx_platform_extra_apr_util_readonly_apr_crypto_t_a4fbf87984` | context, который нужно использовать. |
+| `p` | `@c.apr_pool_t` | Бассейн для использования. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_key ( apr_crypto_key_t * * key , const apr_crypto_key_rec_t * rec , const apr_crypto_t * f , apr_pool_t * p )
@@ -2502,10 +2504,10 @@ APR_ENOTIMPL, если не реализовано.
 Примечание. Если *key — NULL, из пула будет создан apr_crypto_key_t. Если
 *ключ не NULL, *ключ должен указывать на ранее созданную structure.
 
-**Форма вызова:**
+**Форма вызова [`apr_crypto_key`](../crypto.lm2#L234):**
 
 ```lm2
-crypto\apr_util\crypto_key(key := input_key; rec := input_rec; f := input_f; p := input_p)
+crypto\apr_util\crypto_key(input_key input_rec input_f input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2518,12 +2520,12 @@ crypto\apr_util\crypto_key(key := input_key; rec := input_rec; f := input_f; p :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `apr_crypto_t * *` | - здесь будет записан pointer context |
-| `driver` | `const apr_crypto_driver_t *` | - драйвер для использования |
-| `params` | `const char *` | - array ключевых parameter |
-| `pool` | `apr_pool_t *` | - пул процессов |
+| `f` | `@@c.apr_crypto_t` | - здесь будет записан pointer context |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_crypto_driver_t_57fd431fdd` | - драйвер для использования |
+| `params` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | - array ключевых parameter |
+| `pool` | `@c.apr_pool_t` | - пул процессов |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_make ( apr_crypto_t * * f , const apr_crypto_driver_t * driver , const char * params , apr_pool_t * pool )
@@ -2533,10 +2535,10 @@ APU_DECLARE ( apr_status_t ) apr_crypto_make ( apr_crypto_t * * f , const apr_cr
 
 **Результат:** APR_EINVAL, если f, driver или pool равен NULL. APR_ENOENGINE, если указанный криптографический механизм не существует. APR_EINITENGINE, если этот механизм невозможно инициализировать.
 
-**Форма вызова:**
+**Форма вызова [`apr_crypto_make`](../crypto.lm2#L297):**
 
 ```lm2
-crypto\apr_util\crypto_make(f := input_f; driver := input_driver; params := input_params; pool := input_pool)
+crypto\apr_util\crypto_make(input_f input_driver input_params input_pool)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2549,10 +2551,10 @@ crypto\apr_util\crypto_make(f := input_f; driver := input_driver; params := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `void *` | - buffer для обнуления |
-| `size` | `apr_size_t` | - размер buffer для обнуления |
+| `buffer` | `@` | - buffer для обнуления |
+| `size` | `c.apr_size_t` | - размер buffer для обнуления |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_memzero ( void * buffer , apr_size_t size )
@@ -2562,10 +2564,10 @@ APU_DECLARE ( apr_status_t ) apr_crypto_memzero ( void * buffer , apr_size_t siz
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_crypto_memzero`](../crypto.lm2#L153):**
 
 ```lm2
-crypto\apr_util\crypto_memzero(buffer := input_buffer; size := input_size)
+crypto\apr_util\crypto_memzero(input_buffer input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2578,20 +2580,20 @@ crypto\apr_util\crypto_memzero(buffer := input_buffer; size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `key` | `apr_crypto_key_t * *` | Ключ вернулся, см. примечание. |
-| `ivSize` | `apr_size_t *` | Размер вектора инициализации будет возвращен в зависимости от того, подходит ли IV для этого type шифрования. |
-| `pass` | `const char *` | Используемая парольная фраза. |
-| `passLen` | `apr_size_t` | Длина парольной фразы в byte |
-| `salt` | `const unsigned char *` | Соль, которую можно использовать. |
-| `saltLen` | `apr_size_t` | Длина соли в byte |
-| `type` | `const apr_crypto_block_key_type_e` | 3DES_192, AES_128, AES_192, AES_256. |
-| `mode` | `const apr_crypto_block_key_mode_e` | Электронная кодовая книга/цепочка блоков шифров. |
-| `doPad` | `const int` | Подложите при необходимости. |
-| `iterations` | `const int` | Количество итераций для использования в алгоритме |
-| `f` | `const apr_crypto_t *` | context, который нужно использовать. |
-| `p` | `apr_pool_t *` | Бассейн для использования. |
+| `key` | `@@c.apr_crypto_key_t` | Ключ вернулся, см. примечание. |
+| `ivSize` | `@c.apr_size_t` | Размер вектора инициализации будет возвращен в зависимости от того, подходит ли IV для этого type шифрования. |
+| `pass` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Используемая парольная фраза. |
+| `passLen` | `c.apr_size_t` | Длина парольной фразы в byte |
+| `salt` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_d7acc55f42` | Соль, которую можно использовать. |
+| `saltLen` | `c.apr_size_t` | Длина соли в byte |
+| `type` | `c.lmx_platform_extra_apr_util_readonly_apr_crypto_block_key_type_e_5754522455` | 3DES_192, AES_128, AES_192, AES_256. |
+| `mode` | `c.lmx_platform_extra_apr_util_readonly_apr_crypto_block_key_mode_e_cb073f716e` | Электронная кодовая книга/цепочка блоков шифров. |
+| `doPad` | `c.lmx_platform_extra_apr_util_readonly_int_74f5de256b` | Подложите при необходимости. |
+| `iterations` | `c.lmx_platform_extra_apr_util_readonly_int_74f5de256b` | Количество итераций для использования в алгоритме |
+| `f` | `c.lmx_platform_extra_apr_util_readonly_apr_crypto_t_a4fbf87984` | context, который нужно использовать. |
+| `p` | `@c.apr_pool_t` | Бассейн для использования. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_passphrase ( apr_crypto_key_t * * key , apr_size_t * ivSize , const char * pass , apr_size_t passLen , const unsigned char * salt , apr_size_t saltLen , const apr_crypto_block_key_type_e type , const apr_crypto_block_key_mode_e mode , const int doPad , const int iterations , const apr_crypto_t * f , apr_pool_t * p )
@@ -2606,10 +2608,10 @@ APR_ENOTIMPL, если не реализовано.
 *ключ не NULL, *ключ должен указывать на ранее созданную structure.
 устарел: заменен на apr_crypto_key().
 
-**Форма вызова:**
+**Форма вызова [`apr_crypto_passphrase`](../crypto.lm2#L275):**
 
 ```lm2
-crypto\apr_util\crypto_passphrase(key := input_key; ivSize := input_ivSize; pass := input_pass; passLen := input_passLen; salt := input_salt; saltLen := input_saltLen; type := input_type; mode := input_mode; doPad := input_doPad; iterations := input_iterations; f := input_f; p := input_p)
+crypto\apr_util\crypto_passphrase(input_key input_ivSize input_pass input_passLen input_salt input_saltLen input_type input_mode input_doPad input_iterations input_f input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2622,9 +2624,9 @@ crypto\apr_util\crypto_passphrase(key := input_key; ivSize := input_ivSize; pass
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `const apr_crypto_driver_t *` | - драйвер для использования |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_crypto_driver_t_57fd431fdd` | - драйвер для использования |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_shutdown ( const apr_crypto_driver_t * driver )
@@ -2636,10 +2638,10 @@ APU_DECLARE ( apr_status_t ) apr_crypto_shutdown ( const apr_crypto_driver_t * d
 
 Примечание. Ожидается, что после завершения работы function инициализации можно будет вызвать снова.
 
-**Форма вызова:**
+**Форма вызова [`apr_crypto_shutdown`](../crypto.lm2#L17):**
 
 ```lm2
-crypto\apr_util\crypto_shutdown(driver := input_driver)
+crypto\apr_util\crypto_shutdown(input_driver)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2652,10 +2654,10 @@ crypto\apr_util\crypto_shutdown(driver := input_driver)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const char *` | string для сравнения |
-| `mask` | `const char *` | Символы mask (произвольный максимум — символы 256):  '\@' – заглавная буква '\$' – строчная буква '\&' – шестнадцатеричная цифра '#' – цифра '~' – цифра или пробел '*' – проглотить оставшиеся символы |
+| `data` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string для сравнения |
+| `mask` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Символы mask (произвольный максимум — символы 256):  '\@' – заглавная буква '\$' – строчная буква '\&' – шестнадцатеричная цифра '#' – цифра '~' – цифра или пробел '*' – проглотить оставшиеся символы |
 
 ```c
 APU_DECLARE ( int ) apr_date_checkmask ( const char * data , const char * mask )
@@ -2665,10 +2667,10 @@ APU_DECLARE ( int ) apr_date_checkmask ( const char * data , const char * mask )
 
 **Результат:** 1, если string совпадает, 0 в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`apr_date_checkmask`](../os.lm2#L11318):**
 
 ```lm2
-os\time\apr_util\date_checkmask(data := input_data; mask := input_mask)
+os\time\apr_util\date_checkmask(input_data input_mask)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2681,9 +2683,9 @@ os\time\apr_util\date_checkmask(data := input_data; mask := input_mask)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `date` | `const char *` | Дата в одном из трех format, указанных выше. |
+| `date` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Дата в одном из трех format, указанных выше. |
 
 ```c
 APU_DECLARE ( apr_time_t ) apr_date_parse_http ( const char * date )
@@ -2697,10 +2699,10 @@ Sun ноя 6 08:49:37 1994       ; ANSI C's asctime() format
 
 **Результат:** количество микросекунд apr_time_t с момента 1 января 1970 GMT,  или 0, если оно выходит за пределы диапазона или если дата недействительна.
 
-**Форма вызова:**
+**Форма вызова [`apr_date_parse_http`](../os.lm2#L11330):**
 
 ```lm2
-os\time\apr_util\date_parse_http(date := input_date)
+os\time\apr_util\date_parse_http(input_date)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2713,9 +2715,9 @@ os\time\apr_util\date_parse_http(date := input_date)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `date` | `const char *` | Дата в одном из format выше |
+| `date` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Дата в одном из format выше |
 
 ```c
 APU_DECLARE ( apr_time_t ) apr_date_parse_rfc ( const char * date )
@@ -2734,10 +2736,10 @@ Sun Nov 6 08:49:37 1994       ; ANSI C format asctime() Sun, 6 ноя 1994 08:49
 
 **Результат:** количество микросекунд apr_time_t с момента 1 января 1970 GMT,  или 0, если оно выходит за пределы диапазона или если дата недействительна.
 
-**Форма вызова:**
+**Форма вызова [`apr_date_parse_rfc`](../os.lm2#L11339):**
 
 ```lm2
-os\time\apr_util\date_parse_rfc(date := input_date)
+os\time\apr_util\date_parse_rfc(input_date)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2750,11 +2752,11 @@ os\time\apr_util\date_parse_rfc(date := input_date)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - водитель |
-| `pool` | `apr_pool_t *` | - рабочий бассейн |
-| `handle` | `apr_dbd_t *` | - соединение для проверки |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
+| `pool` | `@c.apr_pool_t` | - рабочий бассейн |
+| `handle` | `@c.apr_dbd_t` | - соединение для проверки |
 
 ```c
 APU_DECLARE ( int ) apr_dbd_check_conn ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle )
@@ -2764,10 +2766,10 @@ check_conn: проверить состояние подключения к ба
 
 **Результат:** APR_SUCCESS или ошибка
 
-**Форма вызова:**
+**Форма вызова [`apr_dbd_check_conn`](../db.lm2#L17799):**
 
 ```lm2
-db\sql\apr_util\dbd_check_conn(driver := input_driver; pool := input_pool; handle := input_handle)
+db\sql\apr_util\dbd_check_conn(input_driver input_pool input_handle)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2780,10 +2782,10 @@ db\sql\apr_util\dbd_check_conn(driver := input_driver; pool := input_pool; handl
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - структура драйвера. |
-| `handle` | `apr_dbd_t *` | - ручка для закрытия |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - структура драйвера. |
+| `handle` | `@c.apr_dbd_t` | - ручка для закрытия |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbd_close ( const apr_dbd_driver_t * driver , apr_dbd_t * handle )
@@ -2793,10 +2795,10 @@ apr_dbd_close: закрыть соединение с серверной час�
 
 **Результат:** APR_SUCCESS для статуса успеха или ошибки.
 
-**Форма вызова:**
+**Форма вызова [`apr_dbd_close`](../db.lm2#L17593):**
 
 ```lm2
-db\sql\apr_util\dbd_close(driver := input_driver; handle := input_handle)
+db\sql\apr_util\dbd_close(input_driver input_handle)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2809,13 +2811,13 @@ db\sql\apr_util\dbd_close(driver := input_driver; handle := input_handle)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - водитель |
-| `row` | `apr_dbd_row_t *` | - pointer строки |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
+| `row` | `@c.apr_dbd_row_t` | - pointer строки |
 | `col` | `int` | - номер записи |
-| `type` | `apr_dbd_type_e` | - type данных, которые нужно получить |
-| `data` | `void *` | - pointer на данные, выделенные вызывающим объектом |
+| `type` | `c.apr_dbd_type_e` | - type данных, которые нужно получить |
+| `data` | `@` | - pointer на данные, выделенные вызывающим объектом |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbd_datum_get ( const apr_dbd_driver_t * driver , apr_dbd_row_t * row , int col , apr_dbd_type_e type , void * data )
@@ -2825,10 +2827,10 @@ apr_dbd_datum_get: получить двоичную запись из стро�
 
 **Результат:** APR_SUCCESS в случае успеха, APR_ENOENT, если данные NULL или APR_EGENERAL.
 
-**Форма вызова:**
+**Форма вызова [`apr_dbd_datum_get`](../db.lm2#L17899):**
 
 ```lm2
-db\sql\apr_util\dbd_datum_get(driver := input_driver; row := input_row; col := input_col; type := input_type; data := input_data)
+db\sql\apr_util\dbd_datum_get(input_driver input_row input_col input_type input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2841,10 +2843,10 @@ db\sql\apr_util\dbd_datum_get(driver := input_driver; row := input_row; col := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - водитель |
-| `handle` | `apr_dbd_t *` | - связь |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
+| `handle` | `@c.apr_dbd_t` | - связь |
 | `errnum` | `int` | - error code из операции, которая вернула ошибку |
 
 ```c
@@ -2855,10 +2857,10 @@ apr_dbd_error: получить текущее сообщение об ошиб�
 
 **Результат:** текущее сообщение об ошибке базы данных или сообщение об errnum (зависит от реализации, игнорируется ли errnum)
 
-**Форма вызова:**
+**Форма вызова [`apr_dbd_error`](../db.lm2#L17916):**
 
 ```lm2
-db\sql\apr_util\dbd_error(driver := input_driver; handle := input_handle; errnum := input_errnum)
+db\sql\apr_util\dbd_error(input_driver input_handle input_errnum)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2871,12 +2873,12 @@ db\sql\apr_util\dbd_error(driver := input_driver; handle := input_handle; errnum
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - водитель |
-| `pool` | `apr_pool_t *` | - пул для распределения результата |
-| `string` | `const char *` | - string для выхода |
-| `handle` | `apr_dbd_t *` | - связь |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
+| `pool` | `@c.apr_pool_t` | - пул для распределения результата |
+| `string` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | - string для выхода |
+| `handle` | `@c.apr_dbd_t` | - связь |
 
 ```c
 APU_DECLARE ( const char * ) apr_dbd_escape ( const apr_dbd_driver_t * driver , apr_pool_t * pool , const char * string , apr_dbd_t * handle )
@@ -2886,10 +2888,10 @@ apr_dbd_escape: экранируйте string, чтобы ее можно был
 
 **Результат:** сбежавшая, безопасная string
 
-**Форма вызова:**
+**Форма вызова [`apr_dbd_escape`](../db.lm2#L17624):**
 
 ```lm2
-db\sql\apr_util\dbd_escape(driver := input_driver; pool := input_pool; string := input_string; handle := input_handle)
+db\sql\apr_util\dbd_escape(input_driver input_pool input_string input_handle)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2902,11 +2904,11 @@ db\sql\apr_util\dbd_escape(driver := input_driver; pool := input_pool; string :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `apr_pool_t *` | - (процессный) пул для регистрации очистки |
-| `name` | `const char *` | - имя водителя |
-| `driver` | `const apr_dbd_driver_t * *` | - pointer на структуру драйвера. |
+| `pool` | `@c.apr_pool_t` | - (процессный) пул для регистрации очистки |
+| `name` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | - имя водителя |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_e4fdbdde14` | - pointer на структуру драйвера. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbd_get_driver ( apr_pool_t * pool , const char * name , const apr_dbd_driver_t * * driver )
@@ -2916,10 +2918,10 @@ apr_dbd_get_driver: получить структуру драйвера для 
 
 **Результат:** APR_SUCCESS для успеха APR_ENOTIMPL для отсутствия драйвера (когда DSO не включен) APR_EDSOOPEN, если файл драйвера DSO не открывается APR_ESYMNOTFOUND, если файл драйвера не содержит драйвера
 
-**Форма вызова:**
+**Форма вызова [`apr_dbd_get_driver`](../db.lm2#L18048):**
 
 ```lm2
-db\sql\apr_util\dbd_get_driver(pool := input_pool; name := input_name; driver := input_driver)
+db\sql\apr_util\dbd_get_driver(input_pool input_name input_driver)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2932,10 +2934,10 @@ db\sql\apr_util\dbd_get_driver(pool := input_pool; name := input_name; driver :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - водитель |
-| `row` | `apr_dbd_row_t *` | - pointer строки |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
+| `row` | `@c.apr_dbd_row_t` | - pointer строки |
 | `col` | `int` | - номер записи |
 
 ```c
@@ -2946,10 +2948,10 @@ apr_dbd_get_entry: получить запись из строки
 
 **Результат:** значение из строки или NULL, если столбец выходит за пределы.
 
-**Форма вызова:**
+**Форма вызова [`apr_dbd_get_entry`](../db.lm2#L17997):**
 
 ```lm2
-db\sql\apr_util\dbd_get_entry(driver := input_driver; row := input_row; col := input_col)
+db\sql\apr_util\dbd_get_entry(input_driver input_row input_col)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2962,10 +2964,10 @@ db\sql\apr_util\dbd_get_entry(driver := input_driver; row := input_row; col := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - водитель |
-| `res` | `apr_dbd_results_t *` | - pointer набора результатов |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
+| `res` | `@c.apr_dbd_results_t` | - pointer набора результатов |
 | `col` | `int` | - номер записи |
 
 ```c
@@ -2976,10 +2978,10 @@ apr_dbd_get_name: получить имя записи из набора рез�
 
 **Результат:** имя записи или NULL, если столбец выходит за пределы.
 
-**Форма вызова:**
+**Форма вызова [`apr_dbd_get_name`](../db.lm2#L18013):**
 
 ```lm2
-db\sql\apr_util\dbd_get_name(driver := input_driver; res := input_res; col := input_col)
+db\sql\apr_util\dbd_get_name(input_driver input_res input_col)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2992,12 +2994,12 @@ db\sql\apr_util\dbd_get_name(driver := input_driver; res := input_res; col := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - водитель |
-| `pool` | `apr_pool_t *` | - пул для выделения строки |
-| `res` | `apr_dbd_results_t *` | - pointer набора результатов |
-| `row` | `apr_dbd_row_t * *` | - pointer на pointer строки.  При входе может указывать на NULL. |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
+| `pool` | `@c.apr_pool_t` | - пул для выделения строки |
+| `res` | `@c.apr_dbd_results_t` | - pointer набора результатов |
+| `row` | `@@c.apr_dbd_row_t` | - pointer на pointer строки.  При входе может указывать на NULL. |
 | `rownum` | `int` | - номер строки (считая от 1), либо -1 для "next row". Игнорируется, если произвольный доступ не поддерживается. |
 
 ```c
@@ -3008,10 +3010,10 @@ apr_dbd_get_row: получить строку из набора результ�
 
 **Результат:** 0 — успех, -1 — число строк выходит за пределы допустимого диапазона или данные завершены.
 
-**Форма вызова:**
+**Форма вызова [`apr_dbd_get_row`](../db.lm2#L17839):**
 
 ```lm2
-db\sql\apr_util\dbd_get_row(driver := input_driver; pool := input_pool; res := input_res; row := input_row; rownum := input_rownum)
+db\sql\apr_util\dbd_get_row(input_driver input_pool input_res input_row input_rownum)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3024,9 +3026,9 @@ db\sql\apr_util\dbd_get_row(driver := input_driver; pool := input_pool; res := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `apr_pool_t *` | - пул для регистрации любых очисток при завершении работы и т. д. |
+| `pool` | `@c.apr_pool_t` | - пул для регистрации любых очисток при завершении работы и т. д. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbd_init ( apr_pool_t * pool )
@@ -3036,10 +3038,10 @@ apr_dbd_init: выполнить однократную инициализаци
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_dbd_init`](../db.lm2#L18059):**
 
 ```lm2
-db\sql\apr_util\dbd_init(pool := input_pool)
+db\sql\apr_util\dbd_init(input_pool)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3052,9 +3054,9 @@ db\sql\apr_util\dbd_init(pool := input_pool)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - водитель |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
 
 ```c
 APU_DECLARE ( const char * ) apr_dbd_name ( const apr_dbd_driver_t * driver )
@@ -3064,10 +3066,10 @@ apr_dbd_name: узнать имя драйвера
 
 **Результат:** - имя
 
-**Форма вызова:**
+**Форма вызова [`apr_dbd_name`](../db.lm2#L17579):**
 
 ```lm2
-db\sql\apr_util\dbd_name(driver := input_driver)
+db\sql\apr_util\dbd_name(input_driver)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3080,10 +3082,10 @@ db\sql\apr_util\dbd_name(driver := input_driver)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - водитель |
-| `handle` | `apr_dbd_t *` | - Ручка apr_dbd |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
+| `handle` | `@c.apr_dbd_t` | - Ручка apr_dbd |
 
 ```c
 APU_DECLARE ( void * ) apr_dbd_native_handle ( const apr_dbd_driver_t * driver , apr_dbd_t * handle )
@@ -3093,10 +3095,10 @@ apr_dbd_native_handle: получить собственный handle базов
 
 **Результат:** - родная ручка
 
-**Форма вызова:**
+**Форма вызова [`apr_dbd_native_handle`](../db.lm2#L17606):**
 
 ```lm2
-db\sql\apr_util\dbd_native_handle(driver := input_driver; handle := input_handle)
+db\sql\apr_util\dbd_native_handle(input_driver input_handle)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3109,10 +3111,10 @@ db\sql\apr_util\dbd_native_handle(driver := input_driver; handle := input_handle
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - водитель |
-| `res` | `apr_dbd_results_t *` | - набор результатов. |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
+| `res` | `@c.apr_dbd_results_t` | - набор результатов. |
 
 ```c
 APU_DECLARE ( int ) apr_dbd_num_cols ( const apr_dbd_driver_t * driver , apr_dbd_results_t * res )
@@ -3122,10 +3124,10 @@ apr_dbd_num_cols: получить количество столбцов в на
 
 **Результат:** количество столбцов
 
-**Форма вызова:**
+**Форма вызова [`apr_dbd_num_cols`](../db.lm2#L17775):**
 
 ```lm2
-db\sql\apr_util\dbd_num_cols(driver := input_driver; res := input_res)
+db\sql\apr_util\dbd_num_cols(input_driver input_res)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3138,10 +3140,10 @@ db\sql\apr_util\dbd_num_cols(driver := input_driver; res := input_res)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - водитель |
-| `res` | `apr_dbd_results_t *` | - набор результатов. |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
+| `res` | `@c.apr_dbd_results_t` | - набор результатов. |
 
 ```c
 APU_DECLARE ( int ) apr_dbd_num_tuples ( const apr_dbd_driver_t * driver , apr_dbd_results_t * res )
@@ -3151,10 +3153,10 @@ apr_dbd_num_tuples: получить количество строк в набо
 
 **Результат:** количество строк или -1, если результаты асинхронные
 
-**Форма вызова:**
+**Форма вызова [`apr_dbd_num_tuples`](../db.lm2#L17783):**
 
 ```lm2
-db\sql\apr_util\dbd_num_tuples(driver := input_driver; res := input_res)
+db\sql\apr_util\dbd_num_tuples(input_driver input_res)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3167,12 +3169,12 @@ db\sql\apr_util\dbd_num_tuples(driver := input_driver; res := input_res)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - структура драйвера. |
-| `pool` | `apr_pool_t *` | - рабочий бассейн |
-| `params` | `const char *` | - argument драйвера (зависят от реализации) |
-| `handle` | `apr_dbd_t * *` | - pointer на handle возврата |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - структура драйвера. |
+| `pool` | `@c.apr_pool_t` | - рабочий бассейн |
+| `params` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | - argument драйвера (зависят от реализации) |
+| `handle` | `@@c.apr_dbd_t` | - pointer на handle возврата |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbd_open ( const apr_dbd_driver_t * driver , apr_pool_t * pool , const char * params , apr_dbd_t * * handle )
@@ -3184,10 +3186,10 @@ apr_dbd_open: открыть соединение с серверной част
 
 см.: apr_dbd_open_ex
 
-**Форма вызова:**
+**Форма вызова [`apr_dbd_open`](../db.lm2#L18031):**
 
 ```lm2
-db\sql\apr_util\dbd_open(driver := input_driver; pool := input_pool; params := input_params; handle := input_handle)
+db\sql\apr_util\dbd_open(input_driver input_pool input_params input_handle)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3200,13 +3202,13 @@ db\sql\apr_util\dbd_open(driver := input_driver; pool := input_pool; params := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - структура драйвера. |
-| `pool` | `apr_pool_t *` | - рабочий бассейн |
-| `params` | `const char *` | - argument драйвера (зависят от реализации) |
-| `handle` | `apr_dbd_t * *` | - pointer на handle возврата |
-| `error` | `const char * *` | - описательная ошибка. |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - структура драйвера. |
+| `pool` | `@c.apr_pool_t` | - рабочий бассейн |
+| `params` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | - argument драйвера (зависят от реализации) |
+| `handle` | `@@c.apr_dbd_t` | - pointer на handle возврата |
+| `error` | `c.lmx_platform_extra_apr_util_readonly_char_5e6d4aaadd` | - описательная ошибка. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbd_open_ex ( const apr_dbd_driver_t * driver , apr_pool_t * pool , const char * params , apr_dbd_t * * handle , const char * * error )
@@ -3224,10 +3226,10 @@ MySQL: параметры могут иметь ключи "host", "port", "user
 
 **Результат:** APR_SUCCESS для успеха APR_EGENERAL, если драйвер существует, но соединение не удалось
 
-**Форма вызова:**
+**Форма вызова [`apr_dbd_open_ex`](../db.lm2#L17819):**
 
 ```lm2
-db\sql\apr_util\dbd_open_ex(driver := input_driver; pool := input_pool; params := input_params; handle := input_handle; error := input_error)
+db\sql\apr_util\dbd_open_ex(input_driver input_pool input_params input_handle input_error)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3240,14 +3242,14 @@ db\sql\apr_util\dbd_open_ex(driver := input_driver; pool := input_pool; params :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - водитель |
-| `pool` | `apr_pool_t *` | - рабочий бассейн |
-| `handle` | `apr_dbd_t *` | - связь |
-| `nrows` | `int *` | - количество затронутых строк. |
-| `statement` | `apr_dbd_prepared_t *` | - подготовленный оператор для выполнения |
-| `args` | `const void * *` | - двоичные аргументы для подготовленного оператора |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
+| `pool` | `@c.apr_pool_t` | - рабочий бассейн |
+| `handle` | `@c.apr_dbd_t` | - связь |
+| `nrows` | `@int` | - количество затронутых строк. |
+| `statement` | `@c.apr_dbd_prepared_t` | - подготовленный оператор для выполнения |
+| `args` | `c.lmx_platform_extra_apr_util_readonly_void_6a5772359d` | - двоичные аргументы для подготовленного оператора |
 
 ```c
 APU_DECLARE ( int ) apr_dbd_pbquery ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , int * nrows , apr_dbd_prepared_t * statement , const void * * args )
@@ -3257,10 +3259,10 @@ apr_dbd_pbquery: запрос с использованием подготовл
 
 **Результат:** 0 для кода успеха или ошибки.
 
-**Форма вызова:**
+**Форма вызова [`apr_dbd_pbquery`](../db.lm2#L17761):**
 
 ```lm2
-db\sql\apr_util\dbd_pbquery(driver := input_driver; pool := input_pool; handle := input_handle; nrows := input_nrows; statement := input_statement; args := input_args)
+db\sql\apr_util\dbd_pbquery(input_driver input_pool input_handle input_nrows input_statement input_args)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3273,15 +3275,15 @@ db\sql\apr_util\dbd_pbquery(driver := input_driver; pool := input_pool; handle :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - водитель |
-| `pool` | `apr_pool_t *` | - рабочий бассейн |
-| `handle` | `apr_dbd_t *` | - связь |
-| `res` | `apr_dbd_results_t * *` | - pointer на результаты запроса.  При входе может указывать на NULL. |
-| `statement` | `apr_dbd_prepared_t *` | - подготовленный оператор для выполнения |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
+| `pool` | `@c.apr_pool_t` | - рабочий бассейн |
+| `handle` | `@c.apr_dbd_t` | - связь |
+| `res` | `@@c.apr_dbd_results_t` | - pointer на результаты запроса.  При входе может указывать на NULL. |
+| `statement` | `@c.apr_dbd_prepared_t` | - подготовленный оператор для выполнения |
 | `random` | `int` | - Поддерживать ли произвольный доступ к результатам |
-| `args` | `const void * *` | - двоичные аргументы для подготовленного оператора |
+| `args` | `c.lmx_platform_extra_apr_util_readonly_void_6a5772359d` | - двоичные аргументы для подготовленного оператора |
 
 ```c
 APU_DECLARE ( int ) apr_dbd_pbselect ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , apr_dbd_results_t * * res , apr_dbd_prepared_t * statement , int random , const void * * args )
@@ -3291,10 +3293,10 @@ apr_dbd_pbselect: выберите, используя подготовленн�
 
 **Результат:** 0 для кода успеха или ошибки.
 
-**Форма вызова:**
+**Форма вызова [`apr_dbd_pbselect`](../db.lm2#L17981):**
 
 ```lm2
-db\sql\apr_util\dbd_pbselect(driver := input_driver; pool := input_pool; handle := input_handle; res := input_res; statement := input_statement; random := input_random; args := input_args)
+db\sql\apr_util\dbd_pbselect(input_driver input_pool input_handle input_res input_statement input_random input_args)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3307,15 +3309,15 @@ db\sql\apr_util\dbd_pbselect(driver := input_driver; pool := input_pool; handle 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - водитель |
-| `pool` | `apr_pool_t *` | - рабочий бассейн |
-| `handle` | `apr_dbd_t *` | - связь |
-| `nrows` | `int *` | - количество затронутых строк. |
-| `statement` | `apr_dbd_prepared_t *` | - подготовленный оператор для выполнения |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
+| `pool` | `@c.apr_pool_t` | - рабочий бассейн |
+| `handle` | `@c.apr_dbd_t` | - связь |
+| `nrows` | `@int` | - количество затронутых строк. |
+| `statement` | `@c.apr_dbd_prepared_t` | - подготовленный оператор для выполнения |
 | `nargs` | `int` | - игнорируется (только для обратной совместимости) |
-| `args` | `const char * *` | - аргументы подготовленного оператора |
+| `args` | `c.lmx_platform_extra_apr_util_readonly_char_5e6d4aaadd` | - аргументы подготовленного оператора |
 
 ```c
 APU_DECLARE ( int ) apr_dbd_pquery ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , int * nrows , apr_dbd_prepared_t * statement , int nargs , const char * * args )
@@ -3325,10 +3327,10 @@ apr_dbd_pquery: запрос с использованием подготовл�
 
 **Результат:** 0 для кода успеха или ошибки.
 
-**Форма вызова:**
+**Форма вызова [`apr_dbd_pquery`](../db.lm2#L17863):**
 
 ```lm2
-db\sql\apr_util\dbd_pquery(driver := input_driver; pool := input_pool; handle := input_handle; nrows := input_nrows; statement := input_statement; nargs := input_nargs; args := input_args)
+db\sql\apr_util\dbd_pquery(input_driver input_pool input_handle input_nrows input_statement input_nargs input_args)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3341,14 +3343,14 @@ db\sql\apr_util\dbd_pquery(driver := input_driver; pool := input_pool; handle :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - водитель |
-| `pool` | `apr_pool_t *` | - пул для распределения результата |
-| `handle` | `apr_dbd_t *` | - связь |
-| `query` | `const char *` | - запрос SQL |
-| `label` | `const char *` | - Ярлык для подготовленного заявления. используйте NULL для временных подготовленных операторов (например, в запросе в httpd) |
-| `statement` | `apr_dbd_prepared_t * *` | - заявление подготовить.  Может указывать на ноль при входе. |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
+| `pool` | `@c.apr_pool_t` | - пул для распределения результата |
+| `handle` | `@c.apr_dbd_t` | - связь |
+| `query` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | - запрос SQL |
+| `label` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | - Ярлык для подготовленного заявления. используйте NULL для временных подготовленных операторов (например, в запросе в httpd) |
+| `statement` | `@@c.apr_dbd_prepared_t` | - заявление подготовить.  Может указывать на ноль при входе. |
 
 ```c
 APU_DECLARE ( int ) apr_dbd_prepare ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , const char * query , const char * label , apr_dbd_prepared_t * * statement )
@@ -3367,10 +3369,10 @@ INT), \%ld (LONG), \%lu (UNSIGNED LONG), \%lld (LONG LONG), \%llu (UNSIGNED LONG
 
 **Результат:** 0 для кода успеха или ошибки.
 
-**Форма вызова:**
+**Форма вызова [`apr_dbd_prepare`](../db.lm2#L17663):**
 
 ```lm2
-db\sql\apr_util\dbd_prepare(driver := input_driver; pool := input_pool; handle := input_handle; query := input_query; label := input_label; statement := input_statement)
+db\sql\apr_util\dbd_prepare(input_driver input_pool input_handle input_query input_label input_statement)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3383,16 +3385,16 @@ db\sql\apr_util\dbd_prepare(driver := input_driver; pool := input_pool; handle :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - водитель |
-| `pool` | `apr_pool_t *` | - рабочий бассейн |
-| `handle` | `apr_dbd_t *` | - связь |
-| `res` | `apr_dbd_results_t * *` | - pointer на результаты запроса.  При входе может указывать на NULL. |
-| `statement` | `apr_dbd_prepared_t *` | - подготовленный оператор для выполнения |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
+| `pool` | `@c.apr_pool_t` | - рабочий бассейн |
+| `handle` | `@c.apr_dbd_t` | - связь |
+| `res` | `@@c.apr_dbd_results_t` | - pointer на результаты запроса.  При входе может указывать на NULL. |
+| `statement` | `@c.apr_dbd_prepared_t` | - подготовленный оператор для выполнения |
 | `random` | `int` | - Поддерживать ли произвольный доступ к результатам |
 | `nargs` | `int` | - игнорируется (только для обратной совместимости) |
-| `args` | `const char * *` | - аргументы подготовленного оператора |
+| `args` | `c.lmx_platform_extra_apr_util_readonly_char_5e6d4aaadd` | - аргументы подготовленного оператора |
 
 ```c
 APU_DECLARE ( int ) apr_dbd_pselect ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , apr_dbd_results_t * * res , apr_dbd_prepared_t * statement , int random , int nargs , const char * * args )
@@ -3402,10 +3404,10 @@ apr_dbd_pselect: выберите с помощью подготовленног
 
 **Результат:** 0 для кода успеха или ошибки.
 
-**Форма вызова:**
+**Форма вызова [`apr_dbd_pselect`](../db.lm2#L17689):**
 
 ```lm2
-db\sql\apr_util\dbd_pselect(driver := input_driver; pool := input_pool; handle := input_handle; res := input_res; statement := input_statement; random := input_random; nargs := input_nargs; args := input_args)
+db\sql\apr_util\dbd_pselect(input_driver input_pool input_handle input_res input_statement input_random input_nargs input_args)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3418,16 +3420,16 @@ db\sql\apr_util\dbd_pselect(driver := input_driver; pool := input_pool; handle :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - водитель |
-| `pool` | `apr_pool_t *` | - рабочий бассейн |
-| `handle` | `apr_dbd_t *` | - связь |
-| `nrows` | `int *` | - количество затронутых строк. |
-| `statement` | `apr_dbd_prepared_t *` | - подготовленный оператор для выполнения |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
+| `pool` | `@c.apr_pool_t` | - рабочий бассейн |
+| `handle` | `@c.apr_dbd_t` | - связь |
+| `nrows` | `@int` | - количество затронутых строк. |
+| `statement` | `@c.apr_dbd_prepared_t` | - подготовленный оператор для выполнения |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 APU_DECLARE_NONSTD ( int ) apr_dbd_pvbquery ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , int * nrows , apr_dbd_prepared_t * statement , ... )
@@ -3439,7 +3441,7 @@ apr_dbd_pvbquery: запрос с использованием подготов�
 
 **Результат:** 0 для кода успеха или ошибки.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `apr_dbd_pvbquery`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [apr_dbd.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L498) · [apr_dbd.h:508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L508)
 
@@ -3449,17 +3451,17 @@ apr_dbd_pvbquery: запрос с использованием подготов�
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - водитель |
-| `pool` | `apr_pool_t *` | - рабочий бассейн |
-| `handle` | `apr_dbd_t *` | - связь |
-| `res` | `apr_dbd_results_t * *` | - pointer на результаты запроса.  При входе может указывать на NULL. |
-| `statement` | `apr_dbd_prepared_t *` | - подготовленный оператор для выполнения |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
+| `pool` | `@c.apr_pool_t` | - рабочий бассейн |
+| `handle` | `@c.apr_dbd_t` | - связь |
+| `res` | `@@c.apr_dbd_results_t` | - pointer на результаты запроса.  При входе может указывать на NULL. |
+| `statement` | `@c.apr_dbd_prepared_t` | - подготовленный оператор для выполнения |
 | `random` | `int` | - Поддерживать ли произвольный доступ к результатам |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 APU_DECLARE_NONSTD ( int ) apr_dbd_pvbselect ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , apr_dbd_results_t * * res , apr_dbd_prepared_t * statement , int random , ... )
@@ -3471,7 +3473,7 @@ apr_dbd_pvbselect: выберите, используя подготовленн
 
 **Результат:** 0 для кода успеха или ошибки.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `apr_dbd_pvbselect`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [apr_dbd.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L513) · [apr_dbd.h:524](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L524)
 
@@ -3481,16 +3483,16 @@ apr_dbd_pvbselect: выберите, используя подготовленн
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - водитель |
-| `pool` | `apr_pool_t *` | - рабочий бассейн |
-| `handle` | `apr_dbd_t *` | - связь |
-| `nrows` | `int *` | - количество затронутых строк. |
-| `statement` | `apr_dbd_prepared_t *` | - подготовленный оператор для выполнения |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
+| `pool` | `@c.apr_pool_t` | - рабочий бассейн |
+| `handle` | `@c.apr_dbd_t` | - связь |
+| `nrows` | `@int` | - количество затронутых строк. |
+| `statement` | `@c.apr_dbd_prepared_t` | - подготовленный оператор для выполнения |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 APU_DECLARE_NONSTD ( int ) apr_dbd_pvquery ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , int * nrows , apr_dbd_prepared_t * statement , ... )
@@ -3502,7 +3504,7 @@ apr_dbd_pvquery: запрос с использованием подготовл
 
 **Результат:** 0 для кода успеха или ошибки.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `apr_dbd_pvquery`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [apr_dbd.h:434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L434) · [apr_dbd.h:444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L444)
 
@@ -3512,17 +3514,17 @@ apr_dbd_pvquery: запрос с использованием подготовл
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - водитель |
-| `pool` | `apr_pool_t *` | - рабочий бассейн |
-| `handle` | `apr_dbd_t *` | - связь |
-| `res` | `apr_dbd_results_t * *` | - pointer на результаты запроса.  При входе может указывать на NULL. |
-| `statement` | `apr_dbd_prepared_t *` | - подготовленный оператор для выполнения |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
+| `pool` | `@c.apr_pool_t` | - рабочий бассейн |
+| `handle` | `@c.apr_dbd_t` | - связь |
+| `res` | `@@c.apr_dbd_results_t` | - pointer на результаты запроса.  При входе может указывать на NULL. |
+| `statement` | `@c.apr_dbd_prepared_t` | - подготовленный оператор для выполнения |
 | `random` | `int` | - Поддерживать ли произвольный доступ к результатам |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 APU_DECLARE_NONSTD ( int ) apr_dbd_pvselect ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , apr_dbd_results_t * * res , apr_dbd_prepared_t * statement , int random , ... )
@@ -3534,7 +3536,7 @@ apr_dbd_pvselect: выберите с помощью подготовленно�
 
 **Результат:** 0 для кода успеха или ошибки.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `apr_dbd_pvselect`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [apr_dbd.h:449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L449) · [apr_dbd.h:460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L460)
 
@@ -3544,12 +3546,12 @@ apr_dbd_pvselect: выберите с помощью подготовленно�
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - водитель |
-| `handle` | `apr_dbd_t *` | - связь |
-| `nrows` | `int *` | - количество затронутых строк. |
-| `statement` | `const char *` | - оператор SQL для выполнения |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
+| `handle` | `@c.apr_dbd_t` | - связь |
+| `nrows` | `@int` | - количество затронутых строк. |
+| `statement` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | - оператор SQL для выполнения |
 
 ```c
 APU_DECLARE ( int ) apr_dbd_query ( const apr_dbd_driver_t * driver , apr_dbd_t * handle , int * nrows , const char * statement )
@@ -3559,10 +3561,10 @@ apr_dbd_query: выполнить запрос SQL, который не возв
 
 **Результат:** 0 для кода успеха или ошибки.
 
-**Форма вызова:**
+**Форма вызова [`apr_dbd_query`](../db.lm2#L17739):**
 
 ```lm2
-db\sql\apr_util\dbd_query(driver := input_driver; handle := input_handle; nrows := input_nrows; statement := input_statement)
+db\sql\apr_util\dbd_query(input_driver input_handle input_nrows input_statement)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3575,13 +3577,13 @@ db\sql\apr_util\dbd_query(driver := input_driver; handle := input_handle; nrows 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - водитель |
-| `pool` | `apr_pool_t *` | - пул для распределения набора результатов |
-| `handle` | `apr_dbd_t *` | - связь |
-| `res` | `apr_dbd_results_t * *` | - pointer на pointer набора результатов.  При входе может указывать на NULL. |
-| `statement` | `const char *` | - оператор SQL для выполнения |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
+| `pool` | `@c.apr_pool_t` | - пул для распределения набора результатов |
+| `handle` | `@c.apr_dbd_t` | - связь |
+| `res` | `@@c.apr_dbd_results_t` | - pointer на pointer набора результатов.  При входе может указывать на NULL. |
+| `statement` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | - оператор SQL для выполнения |
 | `random` | `int` | - 1 для поддержки произвольного доступа к результатам (поиск любой строки); 0 для поддержки только циклического перебора результатов по порядку (асинхронный доступ — быстрее) |
 
 ```c
@@ -3592,10 +3594,10 @@ apr_dbd_select: выполнить запрос SQL, который возвра
 
 **Результат:** 0 для кода успеха или ошибки.
 
-**Форма вызова:**
+**Форма вызова [`apr_dbd_select`](../db.lm2#L17957):**
 
 ```lm2
-db\sql\apr_util\dbd_select(driver := input_driver; pool := input_pool; handle := input_handle; res := input_res; statement := input_statement; random := input_random)
+db\sql\apr_util\dbd_select(input_driver input_pool input_handle input_res input_statement input_random)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3608,12 +3610,12 @@ db\sql\apr_util\dbd_select(driver := input_driver; pool := input_pool; handle :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - водитель |
-| `pool` | `apr_pool_t *` | - рабочий бассейн |
-| `handle` | `apr_dbd_t *` | - связь |
-| `name` | `const char *` | - база данных для выбора |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
+| `pool` | `@c.apr_pool_t` | - рабочий бассейн |
+| `handle` | `@c.apr_dbd_t` | - связь |
+| `name` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | - база данных для выбора |
 
 ```c
 APU_DECLARE ( int ) apr_dbd_set_dbname ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , const char * name )
@@ -3623,10 +3625,10 @@ apr_dbd_set_dbname: выберите имя базы данных. Может б
 
 **Результат:** 0 для кода успеха или ошибки.
 
-**Форма вызова:**
+**Форма вызова [`apr_dbd_set_dbname`](../db.lm2#L17721):**
 
 ```lm2
-db\sql\apr_util\dbd_set_dbname(driver := input_driver; pool := input_pool; handle := input_handle; name := input_name)
+db\sql\apr_util\dbd_set_dbname(input_driver input_pool input_handle input_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3639,11 +3641,11 @@ db\sql\apr_util\dbd_set_dbname(driver := input_driver; pool := input_pool; handl
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - водитель |
-| `pool` | `apr_pool_t *` | Параметр исходного C-объявления. |
-| `trans` | `apr_dbd_transaction_t *` | - сделка. |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
+| `pool` | `@c.apr_pool_t` | — |
+| `trans` | `@c.apr_dbd_transaction_t` | - сделка. |
 
 ```c
 APU_DECLARE ( int ) apr_dbd_transaction_end ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_transaction_t * trans )
@@ -3653,10 +3655,10 @@ apr_dbd_transaction_end: завершить транзакцию (фиксаци
 
 **Результат:** 0 для кода успеха или ошибки.
 
-**Форма вызова:**
+**Форма вызова [`apr_dbd_transaction_end`](../db.lm2#L17879):**
 
 ```lm2
-db\sql\apr_util\dbd_transaction_end(driver := input_driver; pool := input_pool; trans := input_trans)
+db\sql\apr_util\dbd_transaction_end(input_driver input_pool input_trans)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3669,10 +3671,10 @@ db\sql\apr_util\dbd_transaction_end(driver := input_driver; pool := input_pool; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - водитель |
-| `trans` | `apr_dbd_transaction_t *` | - сделка |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
+| `trans` | `@c.apr_dbd_transaction_t` | - сделка |
 
 ```c
 APU_DECLARE ( int ) apr_dbd_transaction_mode_get ( const apr_dbd_driver_t * driver , apr_dbd_transaction_t * trans )
@@ -3682,10 +3684,10 @@ apr_dbd_transaction_mode_get: получить режим транзакции
 
 **Результат:** способ транзакции
 
-**Форма вызова:**
+**Форма вызова [`apr_dbd_transaction_mode_get`](../db.lm2#L17703):**
 
 ```lm2
-db\sql\apr_util\dbd_transaction_mode_get(driver := input_driver; trans := input_trans)
+db\sql\apr_util\dbd_transaction_mode_get(input_driver input_trans)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3698,10 +3700,10 @@ db\sql\apr_util\dbd_transaction_mode_get(driver := input_driver; trans := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - водитель |
-| `trans` | `apr_dbd_transaction_t *` | - сделка |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
+| `trans` | `@c.apr_dbd_transaction_t` | - сделка |
 | `mode` | `int` | - новый режим транзакции |
 
 ```c
@@ -3712,10 +3714,10 @@ apr_dbd_transaction_mode_set: установить режим транзакци
 
 **Результат:** режим транзакции, действующий после звонка
 
-**Форма вызова:**
+**Форма вызова [`apr_dbd_transaction_mode_set`](../db.lm2#L17640):**
 
 ```lm2
-db\sql\apr_util\dbd_transaction_mode_set(driver := input_driver; trans := input_trans; mode := input_mode)
+db\sql\apr_util\dbd_transaction_mode_set(input_driver input_trans input_mode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3728,12 +3730,12 @@ db\sql\apr_util\dbd_transaction_mode_set(driver := input_driver; trans := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - водитель |
-| `pool` | `apr_pool_t *` | - пул для использования сообщений об ошибках (если таковые имеются). |
-| `handle` | `apr_dbd_t *` | - соединение с БД |
-| `trans` | `apr_dbd_transaction_t * *` | - ptr к транзакции.  Может быть нулевым при входе |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
+| `pool` | `@c.apr_pool_t` | - пул для использования сообщений об ошибках (если таковые имеются). |
+| `handle` | `@c.apr_dbd_t` | - соединение с БД |
+| `trans` | `@@c.apr_dbd_transaction_t` | - ptr к транзакции.  Может быть нулевым при входе |
 
 ```c
 APU_DECLARE ( int ) apr_dbd_transaction_start ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , apr_dbd_transaction_t * * trans )
@@ -3745,10 +3747,10 @@ apr_dbd_transaction_start: начать транзакцию. Может быт�
 
 **Результат:** 0 для кода успеха или ошибки.
 
-**Форма вызова:**
+**Форма вызова [`apr_dbd_transaction_start`](../db.lm2#L17934):**
 
 ```lm2
-db\sql\apr_util\dbd_transaction_start(driver := input_driver; pool := input_pool; handle := input_handle; trans := input_trans)
+db\sql\apr_util\dbd_transaction_start(input_driver input_pool input_handle input_trans)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3761,9 +3763,9 @@ db\sql\apr_util\dbd_transaction_start(driver := input_driver; pool := input_pool
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dbm` | `apr_dbm_t *` | База данных, которую нужно закрыть |
+| `dbm` | `@c.apr_dbm_t` | База данных, которую нужно закрыть |
 
 ```c
 APU_DECLARE ( void ) apr_dbm_close ( apr_dbm_t * dbm )
@@ -3773,10 +3775,10 @@ APU_DECLARE ( void ) apr_dbm_close ( apr_dbm_t * dbm )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`apr_dbm_close`](../db.lm2#L655):**
 
 ```lm2
-db\apr_util\dbm_close(dbm := input_dbm)
+db\apr_util\dbm_close(input_dbm)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3789,10 +3791,10 @@ db\apr_util\dbm_close(dbm := input_dbm)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dbm` | `apr_dbm_t *` | База данных |
-| `key` | `apr_datum_t` | Ключевые данные record, которую нужно удалить |
+| `dbm` | `@c.apr_dbm_t` | База данных |
+| `key` | `c.apr_datum_t` | Ключевые данные record, которую нужно удалить |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbm_delete ( apr_dbm_t * dbm , apr_datum_t key )
@@ -3802,10 +3804,10 @@ APU_DECLARE ( apr_status_t ) apr_dbm_delete ( apr_dbm_t * dbm , apr_datum_t key 
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_dbm_delete`](../db.lm2#L70):**
 
 ```lm2
-db\apr_util\dbm_delete(dbm := input_dbm; key := input_key)
+db\apr_util\dbm_delete(input_dbm input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3818,10 +3820,10 @@ db\apr_util\dbm_delete(dbm := input_dbm; key := input_key)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dbm` | `apr_dbm_t *` | База данных |
-| `key` | `apr_datum_t` | Данные, описывающие ключ к тестированию |
+| `dbm` | `@c.apr_dbm_t` | База данных |
+| `key` | `c.apr_datum_t` | Данные, описывающие ключ к тестированию |
 
 ```c
 APU_DECLARE ( int ) apr_dbm_exists ( apr_dbm_t * dbm , apr_datum_t key )
@@ -3831,10 +3833,10 @@ APU_DECLARE ( int ) apr_dbm_exists ( apr_dbm_t * dbm , apr_datum_t key )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`apr_dbm_exists`](../db.lm2#L82):**
 
 ```lm2
-db\apr_util\dbm_exists(dbm := input_dbm; key := input_key)
+db\apr_util\dbm_exists(input_dbm input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3847,11 +3849,11 @@ db\apr_util\dbm_exists(dbm := input_dbm; key := input_key)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dbm` | `apr_dbm_t *` | База данных |
-| `key` | `apr_datum_t` | Ключевые данные для поиска этой record |
-| `pvalue` | `apr_datum_t *` | Данные значения, полученные для этой record |
+| `dbm` | `@c.apr_dbm_t` | База данных |
+| `key` | `c.apr_datum_t` | Ключевые данные для поиска этой record |
+| `pvalue` | `@c.apr_datum_t` | Данные значения, полученные для этой record |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbm_fetch ( apr_dbm_t * dbm , apr_datum_t key , apr_datum_t * pvalue )
@@ -3861,10 +3863,10 @@ APU_DECLARE ( apr_status_t ) apr_dbm_fetch ( apr_dbm_t * dbm , apr_datum_t key ,
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_dbm_fetch`](../db.lm2#L112):**
 
 ```lm2
-db\apr_util\dbm_fetch(dbm := input_dbm; key := input_key; pvalue := input_pvalue)
+db\apr_util\dbm_fetch(input_dbm input_key input_pvalue)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3877,10 +3879,10 @@ db\apr_util\dbm_fetch(dbm := input_dbm; key := input_key; pvalue := input_pvalue
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dbm` | `apr_dbm_t *` | База данных |
-| `pkey` | `apr_datum_t *` | Ключевые данные первой record |
+| `dbm` | `@c.apr_dbm_t` | База данных |
+| `pkey` | `@c.apr_datum_t` | Ключевые данные первой record |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbm_firstkey ( apr_dbm_t * dbm , apr_datum_t * pkey )
@@ -3890,10 +3892,10 @@ APU_DECLARE ( apr_status_t ) apr_dbm_firstkey ( apr_dbm_t * dbm , apr_datum_t * 
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_dbm_firstkey`](../db.lm2#L125):**
 
 ```lm2
-db\apr_util\dbm_firstkey(dbm := input_dbm; pkey := input_pkey)
+db\apr_util\dbm_firstkey(input_dbm input_pkey)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3906,10 +3908,10 @@ db\apr_util\dbm_firstkey(dbm := input_dbm; pkey := input_pkey)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dbm` | `apr_dbm_t *` | База данных |
-| `data` | `apr_datum_t` | Данные для освобождения. |
+| `dbm` | `@c.apr_dbm_t` | База данных |
+| `data` | `c.apr_datum_t` | Данные для освобождения. |
 
 ```c
 APU_DECLARE ( void ) apr_dbm_freedatum ( apr_dbm_t * dbm , apr_datum_t data )
@@ -3919,10 +3921,10 @@ APU_DECLARE ( void ) apr_dbm_freedatum ( apr_dbm_t * dbm , apr_datum_t data )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`apr_dbm_freedatum`](../db.lm2#L58):**
 
 ```lm2
-db\apr_util\dbm_freedatum(dbm := input_dbm; data := input_data)
+db\apr_util\dbm_freedatum(input_dbm input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3935,12 +3937,12 @@ db\apr_util\dbm_freedatum(dbm := input_dbm; data := input_data)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `apr_pool_t *` | Пул для распределения used1 и used2. |
-| `pathname` | `const char *` | Путь, на основе которого создаются используемые имена. |
-| `used1` | `const char * *` | Первое имя пути, используемое реализацией apr_dbm. |
-| `used2` | `const char * *` | Второе имя пути, используемое apr_dbm. Если в конкретной реализации используется только один файл, ему будет присвоено значение NULL. |
+| `pool` | `@c.apr_pool_t` | Пул для распределения used1 и used2. |
+| `pathname` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Путь, на основе которого создаются используемые имена. |
+| `used1` | `c.lmx_platform_extra_apr_util_readonly_char_5e6d4aaadd` | Первое имя пути, используемое реализацией apr_dbm. |
+| `used2` | `c.lmx_platform_extra_apr_util_readonly_char_5e6d4aaadd` | Второе имя пути, используемое apr_dbm. Если в конкретной реализации используется только один файл, ему будет присвоено значение NULL. |
 
 ```c
 APU_DECLARE ( void ) apr_dbm_get_usednames ( apr_pool_t * pool , const char * pathname , const char * * used1 , const char * * used2 )
@@ -3950,10 +3952,10 @@ APU_DECLARE ( void ) apr_dbm_get_usednames ( apr_pool_t * pool , const char * pa
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`apr_dbm_get_usednames`](../db.lm2#L489):**
 
 ```lm2
-db\apr_util\dbm_get_usednames(pool := input_pool; pathname := input_pathname; used1 := input_used1; used2 := input_used2)
+db\apr_util\dbm_get_usednames(input_pool input_pathname input_used1 input_used2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3966,13 +3968,13 @@ db\apr_util\dbm_get_usednames(pool := input_pool; pathname := input_pathname; us
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `apr_pool_t *` | Пул для распределения used1 и used2. |
-| `type` | `const char *` | type DBM, о котором вам нужна информация @see apr_dbm_open_ex. |
-| `pathname` | `const char *` | Путь, на основе которого создаются используемые имена. |
-| `used1` | `const char * *` | Первое имя пути, используемое реализацией apr_dbm. |
-| `used2` | `const char * *` | Второе имя пути, используемое apr_dbm. Если в конкретной реализации используется только один файл, ему будет присвоено значение NULL. |
+| `pool` | `@c.apr_pool_t` | Пул для распределения used1 и used2. |
+| `type` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | type DBM, о котором вам нужна информация @see apr_dbm_open_ex. |
+| `pathname` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Путь, на основе которого создаются используемые имена. |
+| `used1` | `c.lmx_platform_extra_apr_util_readonly_char_5e6d4aaadd` | Первое имя пути, используемое реализацией apr_dbm. |
+| `used2` | `c.lmx_platform_extra_apr_util_readonly_char_5e6d4aaadd` | Второе имя пути, используемое apr_dbm. Если в конкретной реализации используется только один файл, ему будет присвоено значение NULL. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbm_get_usednames_ex ( apr_pool_t * pool , const char * type , const char * pathname , const char * * used1 , const char * * used2 )
@@ -3982,10 +3984,10 @@ APU_DECLARE ( apr_status_t ) apr_dbm_get_usednames_ex ( apr_pool_t * pool , cons
 
 **Результат:** Ошибка, если указанный type недействителен.
 
-**Форма вызова:**
+**Форма вызова [`apr_dbm_get_usednames_ex`](../db.lm2#L445):**
 
 ```lm2
-db\apr_util\dbm_get_usednames_ex(pool := input_pool; type := input_type; pathname := input_pathname; used1 := input_used1; used2 := input_used2)
+db\apr_util\dbm_get_usednames_ex(input_pool input_type input_pathname input_used1 input_used2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3998,12 +4000,12 @@ db\apr_util\dbm_get_usednames_ex(pool := input_pool; type := input_type; pathnam
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dbm` | `apr_dbm_t *` | База данных |
-| `errcode` | `int *` | Значение ошибки, специфичное для DBM (для ведения журнала). Если это не требуется, это может быть NULL. |
-| `errbuf` | `char *` | Место для хранения текста ошибки |
-| `errbufsize` | `apr_size_t` | Размер предоставленного buffer |
+| `dbm` | `@c.apr_dbm_t` | База данных |
+| `errcode` | `@int` | Значение ошибки, специфичное для DBM (для ведения журнала). Если это не требуется, это может быть NULL. |
+| `errbuf` | `@char` | Место для хранения текста ошибки |
+| `errbufsize` | `c.apr_size_t` | Размер предоставленного buffer |
 
 ```c
 APU_DECLARE ( char * ) apr_dbm_geterror ( apr_dbm_t * dbm , int * errcode , char * errbuf , apr_size_t errbufsize )
@@ -4013,10 +4015,10 @@ APU_DECLARE ( char * ) apr_dbm_geterror ( apr_dbm_t * dbm , int * errcode , char
 
 **Результат:** parameter errbuf для удобства.
 
-**Форма вызова:**
+**Форма вызова [`apr_dbm_geterror`](../db.lm2#L150):**
 
 ```lm2
-db\apr_util\dbm_geterror(dbm := input_dbm; errcode := input_errcode; errbuf := input_errbuf; errbufsize := input_errbufsize)
+db\apr_util\dbm_geterror(input_dbm input_errcode input_errbuf input_errbufsize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4029,10 +4031,10 @@ db\apr_util\dbm_geterror(dbm := input_dbm; errcode := input_errcode; errbuf := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dbm` | `apr_dbm_t *` | База данных |
-| `pkey` | `apr_datum_t *` | Ключевые данные следующей record |
+| `dbm` | `@c.apr_dbm_t` | База данных |
+| `pkey` | `@c.apr_datum_t` | Ключевые данные следующей record |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbm_nextkey ( apr_dbm_t * dbm , apr_datum_t * pkey )
@@ -4042,10 +4044,10 @@ APU_DECLARE ( apr_status_t ) apr_dbm_nextkey ( apr_dbm_t * dbm , apr_datum_t * p
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_dbm_nextkey`](../db.lm2#L132):**
 
 ```lm2
-db\apr_util\dbm_nextkey(dbm := input_dbm; pkey := input_pkey)
+db\apr_util\dbm_nextkey(input_dbm input_pkey)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4058,13 +4060,13 @@ db\apr_util\dbm_nextkey(dbm := input_dbm; pkey := input_pkey)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dbm` | `apr_dbm_t * *` | Недавно открытая база данных |
-| `name` | `const char *` | Имя файла dbm, который нужно открыть. |
-| `mode` | `apr_int32_t` | Значение flag  APR_DBM_READONLY открыт для доступа read-only APR_DBM_READWRITE открыт для доступа read-write APR_DBM_RWCREATE открыт для чтения/записи, при необходимости создайте APR_DBM_RWTRUNC открыт для чтения/записи, обрежьте, если он уже существует |
-| `perm` | `apr_fileperms_t` | Разрешения, к которым можно применить, если они созданы |
-| `cntxt` | `apr_pool_t *` | Пул, который будет использоваться при создании базы данных |
+| `dbm` | `@@c.apr_dbm_t` | Недавно открытая база данных |
+| `name` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Имя файла dbm, который нужно открыть. |
+| `mode` | `c.apr_int32_t` | Значение flag  APR_DBM_READONLY открыт для доступа read-only APR_DBM_READWRITE открыт для доступа read-write APR_DBM_RWCREATE открыт для чтения/записи, при необходимости создайте APR_DBM_RWTRUNC открыт для чтения/записи, обрежьте, если он уже существует |
+| `perm` | `c.apr_fileperms_t` | Разрешения, к которым можно применить, если они созданы |
+| `cntxt` | `@c.apr_pool_t` | Пул, который будет использоваться при создании базы данных |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbm_open ( apr_dbm_t * * dbm , const char * name , apr_int32_t mode , apr_fileperms_t perm , apr_pool_t * cntxt )
@@ -4074,10 +4076,10 @@ APU_DECLARE ( apr_status_t ) apr_dbm_open ( apr_dbm_t * * dbm , const char * nam
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_dbm_open`](../db.lm2#L622):**
 
 ```lm2
-db\apr_util\dbm_open(dbm := input_dbm; name := input_name; mode := input_mode; perm := input_perm; cntxt := input_cntxt)
+db\apr_util\dbm_open(input_dbm input_name input_mode input_perm input_cntxt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4090,14 +4092,14 @@ db\apr_util\dbm_open(dbm := input_dbm; name := input_name; mode := input_mode; p
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dbm` | `apr_dbm_t * *` | Недавно открытая база данных |
-| `type` | `const char *` | type DBM (не все могут быть доступны во время выполнения)  db для файлов Berkeley DB gdbm для файлов GDBM ndbm для файлов NDBM sdbm для файлов SDBM (всегда доступен) default для type DBM по умолчанию |
-| `name` | `const char *` | Имя файла dbm, который нужно открыть. |
-| `mode` | `apr_int32_t` | Значение flag  APR_DBM_READONLY открыт для доступа read-only APR_DBM_READWRITE открыт для доступа read-write APR_DBM_RWCREATE открыт для чтения/записи, при необходимости создайте APR_DBM_RWTRUNC открыт для чтения/записи, обрежьте, если он уже существует |
-| `perm` | `apr_fileperms_t` | Разрешения, к которым можно применить, если они созданы |
-| `cntxt` | `apr_pool_t *` | Пул, который будет использоваться при создании базы данных |
+| `dbm` | `@@c.apr_dbm_t` | Недавно открытая база данных |
+| `type` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | type DBM (не все могут быть доступны во время выполнения)  db для файлов Berkeley DB gdbm для файлов GDBM ndbm для файлов NDBM sdbm для файлов SDBM (всегда доступен) default для type DBM по умолчанию |
+| `name` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Имя файла dbm, который нужно открыть. |
+| `mode` | `c.apr_int32_t` | Значение flag  APR_DBM_READONLY открыт для доступа read-only APR_DBM_READWRITE открыт для доступа read-write APR_DBM_RWCREATE открыт для чтения/записи, при необходимости создайте APR_DBM_RWTRUNC открыт для чтения/записи, обрежьте, если он уже существует |
+| `perm` | `c.apr_fileperms_t` | Разрешения, к которым можно применить, если они созданы |
+| `cntxt` | `@c.apr_pool_t` | Пул, который будет использоваться при создании базы данных |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbm_open_ex ( apr_dbm_t * * dbm , const char * type , const char * name , apr_int32_t mode , apr_fileperms_t perm , apr_pool_t * cntxt )
@@ -4107,10 +4109,10 @@ APU_DECLARE ( apr_status_t ) apr_dbm_open_ex ( apr_dbm_t * * dbm , const char * 
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_dbm_open_ex`](../db.lm2#L600):**
 
 ```lm2
-db\apr_util\dbm_open_ex(dbm := input_dbm; type := input_type; name := input_name; mode := input_mode; perm := input_perm; cntxt := input_cntxt)
+db\apr_util\dbm_open_ex(input_dbm input_type input_name input_mode input_perm input_cntxt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4123,11 +4125,11 @@ db\apr_util\dbm_open_ex(dbm := input_dbm; type := input_type; name := input_name
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dbm` | `apr_dbm_t *` | База данных |
-| `key` | `apr_datum_t` | Ключевые данные для хранения этой record |
-| `value` | `apr_datum_t` | Значение, которое нужно сохранить в этой record. |
+| `dbm` | `@c.apr_dbm_t` | База данных |
+| `key` | `c.apr_datum_t` | Ключевые данные для хранения этой record |
+| `value` | `c.apr_datum_t` | Значение, которое нужно сохранить в этой record. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbm_store ( apr_dbm_t * dbm , apr_datum_t key , apr_datum_t value )
@@ -4137,10 +4139,10 @@ APU_DECLARE ( apr_status_t ) apr_dbm_store ( apr_dbm_t * dbm , apr_datum_t key ,
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_dbm_store`](../db.lm2#L97):**
 
 ```lm2
-db\apr_util\dbm_store(dbm := input_dbm; key := input_key; value := input_value)
+db\apr_util\dbm_store(input_dbm input_key input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4153,10 +4155,10 @@ db\apr_util\dbm_store(dbm := input_dbm; key := input_key; value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `szName` | `const char *` | Параметр исходного C-объявления. |
-| `pfn` | `apr_opt_fn_t *` | Параметр исходного C-объявления. |
+| `szName` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | — |
+| `pfn` | `@c.apr_opt_fn_t` | — |
 
 ```c
 APU_DECLARE_NONSTD ( void ) apr_dynamic_fn_register ( const char * szName , apr_opt_fn_t * pfn )
@@ -4164,10 +4166,10 @@ APU_DECLARE_NONSTD ( void ) apr_dynamic_fn_register ( const char * szName , apr_
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`apr_dynamic_fn_register`](../os.lm2#L1463):**
 
 ```lm2
-os\apr_util\dynamic_fn_register(szName := input_szName; pfn := input_pfn)
+os\apr_util\dynamic_fn_register(input_szName input_pfn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4182,9 +4184,9 @@ os\apr_util\dynamic_fn_register(szName := input_szName; pfn := input_pfn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `szName` | `const char *` | Параметр исходного C-объявления. |
+| `szName` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | — |
 
 ```c
 APU_DECLARE ( apr_opt_fn_t * ) apr_dynamic_fn_retrieve ( const char * szName )
@@ -4194,10 +4196,10 @@ APU_DECLARE ( apr_opt_fn_t * ) apr_dynamic_fn_retrieve ( const char * szName )
 
 **Native result:** `apr_opt_fn_t *`.
 
-**Форма вызова:**
+**Форма вызова [`apr_dynamic_fn_retrieve`](../os.lm2#L1396):**
 
 ```lm2
-os\apr_util\dynamic_fn_retrieve(szName := input_szName)
+os\apr_util\dynamic_fn_retrieve(input_szName)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4210,11 +4212,11 @@ os\apr_util\dynamic_fn_retrieve(szName := input_szName)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `szName` | `const char *` | Название крючка |
-| `aszPre` | `const char * const *` | Все function в array-предшественнике |
-| `aszSucc` | `const char * const *` | Все function в array-преемнике |
+| `szName` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Название крючка |
+| `aszPre` | `c.lmx_platform_extra_apr_util_readonly_char_const_4304094de2` | Все function в array-предшественнике |
+| `aszSucc` | `c.lmx_platform_extra_apr_util_readonly_char_const_4304094de2` | Все function в array-преемнике |
 
 ```c
 APU_DECLARE ( void ) apr_hook_debug_show ( const char * szName , const char * const * aszPre , const char * const * aszSucc )
@@ -4224,10 +4226,10 @@ APU_DECLARE ( void ) apr_hook_debug_show ( const char * szName , const char * co
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`apr_hook_debug_show`](../os.lm2#L1452):**
 
 ```lm2
-os\apr_util\hook_debug_show(szName := input_szName; aszPre := input_aszPre; aszSucc := input_aszSucc)
+os\apr_util\hook_debug_show(input_szName input_aszPre input_aszSucc)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4250,7 +4252,7 @@ APU_DECLARE ( void ) apr_hook_deregister_all ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`apr_hook_deregister_all`](../os.lm2#L1519):**
 
 ```lm2
 os\apr_util\hook_deregister_all()
@@ -4276,7 +4278,7 @@ APU_DECLARE ( void ) apr_hook_sort_all ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`apr_hook_sort_all`](../os.lm2#L1525):**
 
 ```lm2
 os\apr_util\hook_sort_all()
@@ -4292,10 +4294,10 @@ os\apr_util\hook_sort_all()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `szHookName` | `const char *` | Имя хука, для которого зарегистрирована function. |
-| `aHooks` | `apr_array_header_t * *` | array, в котором хранятся все function для этого хука. |
+| `szHookName` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Имя хука, для которого зарегистрирована function. |
+| `aHooks` | `@@c.apr_array_header_t` | array, в котором хранятся все function для этого хука. |
 
 ```c
 APU_DECLARE ( void ) apr_hook_sort_register ( const char * szHookName , apr_array_header_t * * aHooks )
@@ -4305,10 +4307,10 @@ APU_DECLARE ( void ) apr_hook_sort_register ( const char * szHookName , apr_arra
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`apr_hook_sort_register`](../os.lm2#L1475):**
 
 ```lm2
-os\apr_util\hook_sort_register(szHookName := input_szHookName; aHooks := input_aHooks)
+os\apr_util\hook_sort_register(input_szHookName input_aHooks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4321,13 +4323,13 @@ os\apr_util\hook_sort_register(szHookName := input_szHookName; aHooks := input_a
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `apr_pool_t *` | Бассейн для использования |
-| `ldap` | `LDAP *` | Ручка LDAP |
+| `pool` | `@c.apr_pool_t` | Бассейн для использования |
+| `ldap` | `@c.LDAP` | Ручка LDAP |
 | `option` | `int` | Опция LDAP_OPT_* для возврата |
-| `outvalue` | `void *` | Возвращаемое значение (если есть) |
-| `result_err` | `apr_ldap_err_t * *` | structure apr_ldap_err_t содержала подробные результаты операции. |
+| `outvalue` | `@` | Возвращаемое значение (если есть) |
+| `result_err` | `@@c.apr_ldap_err_t` | structure apr_ldap_err_t содержала подробные результаты операции. |
 
 ```c
 APU_DECLARE_LDAP ( int ) apr_ldap_get_option ( apr_pool_t * pool , LDAP * ldap , int option , void * outvalue , apr_ldap_err_t * * result_err )
@@ -4339,7 +4341,7 @@ APR LDAP получить function опции
 
 **Native result:** `APU_DECLARE_LDAP ( int )`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `apr_ldap_get_option`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [apr_ldap_option.h:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_option.h#L205) · [apr_ldap_option.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_option.h#L217)
 
@@ -4349,10 +4351,10 @@ APR LDAP получить function опции
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `apr_pool_t *` | Бассейн для использования |
-| `result_err` | `apr_ldap_err_t * *` | Возвращенный результат |
+| `pool` | `@c.apr_pool_t` | Бассейн для использования |
+| `result_err` | `@@c.apr_ldap_err_t` | Возвращенный результат |
 
 ```c
 APU_DECLARE_LDAP ( int ) apr_ldap_info ( apr_pool_t * pool , apr_ldap_err_t * * result_err )
@@ -4364,7 +4366,7 @@ APR LDAP информационная function
 
 **Native result:** `APU_DECLARE_LDAP ( int )`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `apr_ldap_info`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [apr_ldap_init.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h#L146) · [apr_ldap_init.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h#L154)
 
@@ -4374,14 +4376,14 @@ APR LDAP информационная function
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `apr_pool_t *` | Бассейн для использования |
-| `ldap` | `LDAP * *` | Ручка LDAP |
-| `hostname` | `const char *` | Имя хоста, к которому необходимо подключиться. Это может быть либо имя DNS, либо адрес IP. |
+| `pool` | `@c.apr_pool_t` | Бассейн для использования |
+| `ldap` | `@@c.LDAP` | Ручка LDAP |
+| `hostname` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Имя хоста, к которому необходимо подключиться. Это может быть либо имя DNS, либо адрес IP. |
 | `portno` | `int` | Порт для подключения |
 | `secure` | `int` | Режим безопасности, который нужно установить |
-| `result_err` | `apr_ldap_err_t * *` | Возвращенный результат |
+| `result_err` | `@@c.apr_ldap_err_t` | Возвращенный результат |
 
 ```c
 APU_DECLARE_LDAP ( int ) apr_ldap_init ( apr_pool_t * pool , LDAP * * ldap , const char * hostname , int portno , int secure , apr_ldap_err_t * * result_err )
@@ -4400,7 +4402,7 @@ APR_LDAP_NONE: Без шифрования. APR_LDAP_SSL: SSL encryption (ldaps:
 
 **Native result:** `APU_DECLARE_LDAP ( int )`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `apr_ldap_init`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [apr_ldap_init.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h#L105) · [apr_ldap_init.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h#L139)
 
@@ -4410,9 +4412,9 @@ APR_LDAP_NONE: Без шифрования. APR_LDAP_SSL: SSL encryption (ldaps:
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `url` | `const char *` | URL-адрес для проверки |
+| `url` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | URL-адрес для проверки |
 
 ```c
 APU_DECLARE ( int ) apr_ldap_is_ldap_url ( const char * url )
@@ -4422,10 +4424,10 @@ APU_DECLARE ( int ) apr_ldap_is_ldap_url ( const char * url )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`apr_ldap_is_ldap_url`](../os.lm2#L1406):**
 
 ```lm2
-os\apr_util\ldap_is_ldap_url(url := input_url)
+os\apr_util\ldap_is_ldap_url(input_url)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4438,9 +4440,9 @@ os\apr_util\ldap_is_ldap_url(url := input_url)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `url` | `const char *` | URL-адрес для проверки |
+| `url` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | URL-адрес для проверки |
 
 ```c
 APU_DECLARE ( int ) apr_ldap_is_ldapi_url ( const char * url )
@@ -4450,10 +4452,10 @@ APU_DECLARE ( int ) apr_ldap_is_ldapi_url ( const char * url )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`apr_ldap_is_ldapi_url`](../os.lm2#L1412):**
 
 ```lm2
-os\apr_util\ldap_is_ldapi_url(url := input_url)
+os\apr_util\ldap_is_ldapi_url(input_url)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4466,9 +4468,9 @@ os\apr_util\ldap_is_ldapi_url(url := input_url)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `url` | `const char *` | URL-адрес для проверки |
+| `url` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | URL-адрес для проверки |
 
 ```c
 APU_DECLARE ( int ) apr_ldap_is_ldaps_url ( const char * url )
@@ -4478,10 +4480,10 @@ APU_DECLARE ( int ) apr_ldap_is_ldaps_url ( const char * url )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`apr_ldap_is_ldaps_url`](../os.lm2#L1418):**
 
 ```lm2
-os\apr_util\ldap_is_ldaps_url(url := input_url)
+os\apr_util\ldap_is_ldaps_url(input_url)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4494,12 +4496,12 @@ os\apr_util\ldap_is_ldaps_url(url := input_url)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `apr_pool_t *` | Бассейн для использования |
-| `ld` | `LDAP *` | Соединительная ручка LDAP |
-| `bindDN` | `const char *` | Привязка DN будет использоваться для любых привязок при поиске рефералов по этому соединению ldap. |
-| `bindPW` | `const char *` | Пароль привязки, который будет использоваться для любых привязок при поиске рефералов по этому соединению ldap. |
+| `pool` | `@c.apr_pool_t` | Бассейн для использования |
+| `ld` | `@c.LDAP` | Соединительная ручка LDAP |
+| `bindDN` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Привязка DN будет использоваться для любых привязок при поиске рефералов по этому соединению ldap. |
+| `bindPW` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Пароль привязки, который будет использоваться для любых привязок при поиске рефералов по этому соединению ldap. |
 
 ```c
 APU_DECLARE_LDAP ( apr_status_t ) apr_ldap_rebind_add ( apr_pool_t * pool , LDAP * ld , const char * bindDN , const char * bindPW )
@@ -4515,7 +4517,7 @@ APR LDAP rebind_add function
 
 **Native result:** `APU_DECLARE_LDAP ( apr_status_t )`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `apr_ldap_rebind_add`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [apr_ldap_rebind.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_rebind.h#L54) · [apr_ldap_rebind.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_rebind.h#L75)
 
@@ -4525,9 +4527,9 @@ APR LDAP rebind_add function
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `apr_pool_t *` | Пул для использования при создании xref_lock. |
+| `pool` | `@c.apr_pool_t` | Пул для использования при создании xref_lock. |
 
 ```c
 APU_DECLARE_LDAP ( apr_status_t ) apr_ldap_rebind_init ( apr_pool_t * pool )
@@ -4539,7 +4541,7 @@ APR LDAP Инициализировать повторную lock
 
 **Native result:** `APU_DECLARE_LDAP ( apr_status_t )`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `apr_ldap_rebind_init`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [apr_ldap_rebind.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_rebind.h#L45) · [apr_ldap_rebind.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_rebind.h#L51)
 
@@ -4549,9 +4551,9 @@ APR LDAP Инициализировать повторную lock
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ld` | `LDAP *` | Соединительная ручка LDAP |
+| `ld` | `@c.LDAP` | Соединительная ручка LDAP |
 
 ```c
 APU_DECLARE_LDAP ( apr_status_t ) apr_ldap_rebind_remove ( LDAP * ld )
@@ -4565,7 +4567,7 @@ APR LDAP rebind_remove function
 
 **Native result:** `APU_DECLARE_LDAP ( apr_status_t )`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `apr_ldap_rebind_remove`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [apr_ldap_rebind.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_rebind.h#L80) · [apr_ldap_rebind.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_rebind.h#L91)
 
@@ -4575,13 +4577,13 @@ APR LDAP rebind_remove function
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `apr_pool_t *` | Бассейн для использования |
-| `ldap` | `LDAP *` | Ручка LDAP |
+| `pool` | `@c.apr_pool_t` | Бассейн для использования |
+| `ldap` | `@c.LDAP` | Ручка LDAP |
 | `option` | `int` | Опция LDAP_OPT_* для установки |
-| `invalue` | `const void *` | Значение для установки |
-| `result_err` | `apr_ldap_err_t * *` | structure apr_ldap_err_t содержала подробные результаты операции. |
+| `invalue` | `c.lmx_platform_extra_apr_util_readonly_void_ea86e81ccc` | Значение для установки |
+| `result_err` | `@@c.apr_ldap_err_t` | structure apr_ldap_err_t содержала подробные результаты операции. |
 
 ```c
 APU_DECLARE_LDAP ( int ) apr_ldap_set_option ( apr_pool_t * pool , LDAP * ldap , int option , const void * invalue , apr_ldap_err_t * * result_err )
@@ -4595,7 +4597,7 @@ APR LDAP установить function опции
 
 **Native result:** `APU_DECLARE_LDAP ( int )`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `apr_ldap_set_option`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [apr_ldap_option.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_option.h#L223) · [apr_ldap_option.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_option.h#L239)
 
@@ -4618,7 +4620,7 @@ APR LDAP SSL function деинициализации
 
 **Native result:** `APU_DECLARE_LDAP ( int )`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `apr_ldap_ssl_deinit`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [apr_ldap_init.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h#L94) · [apr_ldap_init.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h#L103)
 
@@ -4628,12 +4630,12 @@ APR LDAP SSL function деинициализации
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `apr_pool_t *` | Бассейн для использования |
-| `cert_auth_file` | `const char *` | Имя используемого сертификата может быть NULL. |
+| `pool` | `@c.apr_pool_t` | Бассейн для использования |
+| `cert_auth_file` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Имя используемого сертификата может быть NULL. |
 | `cert_file_type` | `int` | Указан type сертификата. Подробности см. в опции apr_ldap_set_option() APR_LDAP_OPT_TLS_CERT . |
-| `result_err` | `apr_ldap_err_t * *` | Возвращенный результат |
+| `result_err` | `@@c.apr_ldap_err_t` | Возвращенный результат |
 
 ```c
 APU_DECLARE_LDAP ( int ) apr_ldap_ssl_init ( apr_pool_t * pool , const char * cert_auth_file , int cert_file_type , apr_ldap_err_t * * result_err )
@@ -4651,7 +4653,7 @@ APR LDAP SSL Инициализация function
 
 **Native result:** `APU_DECLARE_LDAP ( int )`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `apr_ldap_ssl_init`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [apr_ldap_init.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h#L66) · [apr_ldap_init.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h#L89)
 
@@ -4661,12 +4663,12 @@ APR LDAP SSL Инициализация function
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `apr_pool_t *` | Бассейн для использования |
-| `url_in` | `const char *` | URL для анализа. |
-| `ludpp` | `apr_ldap_url_desc_t * *` | structure для возврата взорванного URL |
-| `result_err` | `apr_ldap_err_t * *` | structure результата операции |
+| `pool` | `@c.apr_pool_t` | Бассейн для использования |
+| `url_in` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | URL для анализа. |
+| `ludpp` | `@@c.apr_ldap_url_desc_t` | structure для возврата взорванного URL |
+| `result_err` | `@@c.apr_ldap_err_t` | structure результата операции |
 
 ```c
 APU_DECLARE ( int ) apr_ldap_url_parse ( apr_pool_t * pool , const char * url_in , apr_ldap_url_desc_t * * ludpp , apr_ldap_err_t * * result_err )
@@ -4676,10 +4678,10 @@ APU_DECLARE ( int ) apr_ldap_url_parse ( apr_pool_t * pool , const char * url_in
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`apr_ldap_url_parse`](../os.lm2#L1492):**
 
 ```lm2
-os\apr_util\ldap_url_parse(pool := input_pool; url_in := input_url_in; ludpp := input_ludpp; result_err := input_result_err)
+os\apr_util\ldap_url_parse(input_pool input_url_in input_ludpp input_result_err)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4692,12 +4694,12 @@ os\apr_util\ldap_url_parse(pool := input_pool; url_in := input_url_in; ludpp := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `apr_pool_t *` | Бассейн для использования |
-| `url_in` | `const char *` | URL для анализа. |
-| `ludpp` | `apr_ldap_url_desc_t * *` | structure для возврата взорванного URL |
-| `result_err` | `apr_ldap_err_t * *` | structure результата операции |
+| `pool` | `@c.apr_pool_t` | Бассейн для использования |
+| `url_in` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | URL для анализа. |
+| `ludpp` | `@@c.apr_ldap_url_desc_t` | structure для возврата взорванного URL |
+| `result_err` | `@@c.apr_ldap_err_t` | structure результата операции |
 
 ```c
 APU_DECLARE ( int ) apr_ldap_url_parse_ext ( apr_pool_t * pool , const char * url_in , apr_ldap_url_desc_t * * ludpp , apr_ldap_err_t * * result_err )
@@ -4707,10 +4709,10 @@ APU_DECLARE ( int ) apr_ldap_url_parse_ext ( apr_pool_t * pool , const char * ur
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`apr_ldap_url_parse_ext`](../os.lm2#L1501):**
 
 ```lm2
-os\apr_util\ldap_url_parse_ext(pool := input_pool; url_in := input_url_in; ludpp := input_ludpp; result_err := input_result_err)
+os\apr_util\ldap_url_parse_ext(input_pool input_url_in input_ludpp input_result_err)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4723,11 +4725,11 @@ os\apr_util\ldap_url_parse_ext(pool := input_pool; url_in := input_url_in; ludpp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `digest` | `unsigned char [ APR_MD4_DIGESTSIZE ]` | Дайджест MD4 |
-| `input` | `const unsigned char *` | блок сообщений для использования |
-| `inputLen` | `apr_size_t` | Длина блока сообщения |
+| `digest` | `c.lmx_platform_extra_apr_util_unsigned_char_APR_MD4_DIGESTSIZE_dfc78d81db` | Дайджест MD4 |
+| `input` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_d7acc55f42` | блок сообщений для использования |
+| `inputLen` | `c.apr_size_t` | Длина блока сообщения |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_md4 ( unsigned char digest [ APR_MD4_DIGESTSIZE ] , const unsigned char * input , apr_size_t inputLen )
@@ -4737,10 +4739,10 @@ APU_DECLARE ( apr_status_t ) apr_md4 ( unsigned char digest [ APR_MD4_DIGESTSIZE
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_md4`](../hash.lm2#L150):**
 
 ```lm2
-hash\apr_util\md4(digest := input_digest; input := input_input; inputLen := input_inputLen)
+hash\apr_util\md4(input_digest input_input input_inputLen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4753,10 +4755,10 @@ hash\apr_util\md4(digest := input_digest; input := input_input; inputLen := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `digest` | `unsigned char [ APR_MD4_DIGESTSIZE ]` | Финальный дайджест MD4 |
-| `context` | `apr_md4_ctx_t *` | Контент MD4 мы дорабатываем. |
+| `digest` | `c.lmx_platform_extra_apr_util_unsigned_char_APR_MD4_DIGESTSIZE_dfc78d81db` | Финальный дайджест MD4 |
+| `context` | `@c.apr_md4_ctx_t` | Контент MD4 мы дорабатываем. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_md4_final ( unsigned char digest [ APR_MD4_DIGESTSIZE ] , apr_md4_ctx_t * context )
@@ -4766,10 +4768,10 @@ APU_DECLARE ( apr_status_t ) apr_md4_final ( unsigned char digest [ APR_MD4_DIGE
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_md4_final`](../hash.lm2#L135):**
 
 ```lm2
-hash\apr_util\md4_final(digest := input_digest; context := input_context)
+hash\apr_util\md4_final(input_digest input_context)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4782,9 +4784,9 @@ hash\apr_util\md4_final(digest := input_digest; context := input_context)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `apr_md4_ctx_t *` | context MD4 для инициализации. |
+| `context` | `@c.apr_md4_ctx_t` | context MD4 для инициализации. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_md4_init ( apr_md4_ctx_t * context )
@@ -4794,10 +4796,10 @@ MD4 Инициализируйте. Начинает операцию MD4, за�
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_md4_init`](../hash.lm2#L343):**
 
 ```lm2
-hash\apr_util\md4_init(context := input_context)
+hash\apr_util\md4_init(input_context)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4810,10 +4812,10 @@ hash\apr_util\md4_init(context := input_context)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `apr_md4_ctx_t *` | Содержимое MD4, для которого необходимо настроить перевод. |
-| `xlate` | `apr_xlate_t *` | handle перевода, используемый для этого context MD4. |
+| `context` | `@c.apr_md4_ctx_t` | Содержимое MD4, для которого необходимо настроить перевод. |
+| `xlate` | `@c.apr_xlate_t` | handle перевода, используемый для этого context MD4. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_md4_set_xlate ( apr_md4_ctx_t * context , apr_xlate_t * xlate )
@@ -4823,10 +4825,10 @@ APU_DECLARE ( apr_status_t ) apr_md4_set_xlate ( apr_md4_ctx_t * context , apr_x
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_md4_set_xlate`](../hash.lm2#L274):**
 
 ```lm2
-hash\apr_util\md4_set_xlate(context := input_context; xlate := input_xlate)
+hash\apr_util\md4_set_xlate(input_context input_xlate)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4839,11 +4841,11 @@ hash\apr_util\md4_set_xlate(context := input_context; xlate := input_xlate)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `apr_md4_ctx_t *` | Содержимое MD4 для обновления. |
-| `input` | `const unsigned char *` | следующий блок сообщений для обновления |
-| `inputLen` | `apr_size_t` | Длина следующего блока сообщения |
+| `context` | `@c.apr_md4_ctx_t` | Содержимое MD4 для обновления. |
+| `input` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_d7acc55f42` | следующий блок сообщений для обновления |
+| `inputLen` | `c.apr_size_t` | Длина следующего блока сообщения |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_md4_update ( apr_md4_ctx_t * context , const unsigned char * input , apr_size_t inputLen )
@@ -4853,10 +4855,10 @@ MD4 блокирует операцию обновления. Продолжит
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_md4_update`](../hash.lm2#L260):**
 
 ```lm2
-hash\apr_util\md4_update(context := input_context; input := input_input; inputLen := input_inputLen)
+hash\apr_util\md4_update(input_context input_input input_inputLen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4869,11 +4871,11 @@ hash\apr_util\md4_update(context := input_context; input := input_input; inputLe
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `digest` | `unsigned char [ APR_MD5_DIGESTSIZE ]` | Финальный дайджест MD5 |
-| `input` | `const void *` | Блок сообщений, который нужно использовать |
-| `inputLen` | `apr_size_t` | Длина блока сообщения |
+| `digest` | `c.lmx_platform_extra_apr_util_unsigned_char_APR_MD5_DIGESTSIZE_c4be168666` | Финальный дайджест MD5 |
+| `input` | `c.lmx_platform_extra_apr_util_readonly_void_ea86e81ccc` | Блок сообщений, который нужно использовать |
+| `inputLen` | `c.apr_size_t` | Длина блока сообщения |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_md5 ( unsigned char digest [ APR_MD5_DIGESTSIZE ] , const void * input , apr_size_t inputLen )
@@ -4883,10 +4885,10 @@ MD5 за один шаг
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_md5`](../hash.lm2#L178):**
 
 ```lm2
-hash\apr_util\md5(digest := input_digest; input := input_input; inputLen := input_inputLen)
+hash\apr_util\md5(input_digest input_input input_inputLen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4899,12 +4901,12 @@ hash\apr_util\md5(digest := input_digest; input := input_input; inputLen := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `password` | `const char *` | Пароль для кодирования |
-| `salt` | `const char *` | Соляная string, используемая для кодирования. |
-| `result` | `char *` | string для хранения закодированного пароля. |
-| `nbytes` | `apr_size_t` | Размер buffer результатов |
+| `password` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Пароль для кодирования |
+| `salt` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Соляная string, используемая для кодирования. |
+| `result` | `@char` | string для хранения закодированного пароля. |
+| `nbytes` | `c.apr_size_t` | Размер buffer результатов |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_md5_encode ( const char * password , const char * salt , char * result , apr_size_t nbytes )
@@ -4914,10 +4916,10 @@ APU_DECLARE ( apr_status_t ) apr_md5_encode ( const char * password , const char
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_md5_encode`](../hash.lm2#L38):**
 
 ```lm2
-hash\apr_util\md5_encode(password := input_password; salt := input_salt; result := input_result; nbytes := input_nbytes)
+hash\apr_util\md5_encode(input_password input_salt input_result input_nbytes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4930,10 +4932,10 @@ hash\apr_util\md5_encode(password := input_password; salt := input_salt; result 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `digest` | `unsigned char [ APR_MD5_DIGESTSIZE ]` | Финальный дайджест MD5 |
-| `context` | `apr_md5_ctx_t *` | Контент MD5 мы дорабатываем. |
+| `digest` | `c.lmx_platform_extra_apr_util_unsigned_char_APR_MD5_DIGESTSIZE_c4be168666` | Финальный дайджест MD5 |
+| `context` | `@c.apr_md5_ctx_t` | Контент MD5 мы дорабатываем. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_md5_final ( unsigned char digest [ APR_MD5_DIGESTSIZE ] , apr_md5_ctx_t * context )
@@ -4943,10 +4945,10 @@ APU_DECLARE ( apr_status_t ) apr_md5_final ( unsigned char digest [ APR_MD5_DIGE
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_md5_final`](../hash.lm2#L163):**
 
 ```lm2
-hash\apr_util\md5_final(digest := input_digest; context := input_context)
+hash\apr_util\md5_final(input_digest input_context)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4959,9 +4961,9 @@ hash\apr_util\md5_final(digest := input_digest; context := input_context)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `apr_md5_ctx_t *` | context MD5 для инициализации. |
+| `context` | `@c.apr_md5_ctx_t` | context MD5 для инициализации. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_md5_init ( apr_md5_ctx_t * context )
@@ -4971,10 +4973,10 @@ MD5 Инициализируйте. Начинает операцию MD5, за�
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_md5_init`](../hash.lm2#L354):**
 
 ```lm2
-hash\apr_util\md5_init(context := input_context)
+hash\apr_util\md5_init(input_context)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4987,10 +4989,10 @@ hash\apr_util\md5_init(context := input_context)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `apr_md5_ctx_t *` | Содержимое MD5, для которого необходимо настроить перевод. |
-| `xlate` | `apr_xlate_t *` | handle перевода, используемый для этого context MD5. |
+| `context` | `@c.apr_md5_ctx_t` | Содержимое MD5, для которого необходимо настроить перевод. |
+| `xlate` | `@c.apr_xlate_t` | handle перевода, используемый для этого context MD5. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_md5_set_xlate ( apr_md5_ctx_t * context , apr_xlate_t * xlate )
@@ -5000,10 +5002,10 @@ APU_DECLARE ( apr_status_t ) apr_md5_set_xlate ( apr_md5_ctx_t * context , apr_x
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_md5_set_xlate`](../hash.lm2#L304):**
 
 ```lm2
-hash\apr_util\md5_set_xlate(context := input_context; xlate := input_xlate)
+hash\apr_util\md5_set_xlate(input_context input_xlate)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5016,11 +5018,11 @@ hash\apr_util\md5_set_xlate(context := input_context; xlate := input_xlate)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `apr_md5_ctx_t *` | Содержимое MD5 для обновления. |
-| `input` | `const void *` | следующий блок сообщений для обновления |
-| `inputLen` | `apr_size_t` | Длина следующего блока сообщения |
+| `context` | `@c.apr_md5_ctx_t` | Содержимое MD5 для обновления. |
+| `input` | `c.lmx_platform_extra_apr_util_readonly_void_ea86e81ccc` | следующий блок сообщений для обновления |
+| `inputLen` | `c.apr_size_t` | Длина следующего блока сообщения |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_md5_update ( apr_md5_ctx_t * context , const void * input , apr_size_t inputLen )
@@ -5030,10 +5032,10 @@ MD5 блокирует операцию обновления. Продолжит
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_md5_update`](../hash.lm2#L290):**
 
 ```lm2
-hash\apr_util\md5_update(context := input_context; input := input_input; inputLen := input_inputLen)
+hash\apr_util\md5_update(input_context input_input input_inputLen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5046,14 +5048,14 @@ hash\apr_util\md5_update(context := input_context; input := input_input; inputLe
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mc` | `apr_memcache_t *` | клиент для использования |
-| `key` | `const char *` | string с нулевым завершением, содержащая ключ |
-| `baton` | `char *` | данные для хранения на сервере |
-| `data_size` | `const apr_size_t` | длина данных на эстафете |
-| `timeout` | `apr_uint32_t` | время, когда данные будут жить на сервере |
-| `flags` | `apr_uint16_t` | любые flag, установленные клиентом для этого ключа |
+| `mc` | `@c.apr_memcache_t` | клиент для использования |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string с нулевым завершением, содержащая ключ |
+| `baton` | `@char` | данные для хранения на сервере |
+| `data_size` | `c.lmx_platform_extra_apr_util_readonly_apr_size_t_9a1a14849c` | длина данных на эстафете |
+| `timeout` | `c.apr_uint32_t` | время, когда данные будут жить на сервере |
+| `flags` | `c.apr_uint16_t` | любые flag, установленные клиентом для этого ключа |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_add ( apr_memcache_t * mc , const char * key , char * baton , const apr_size_t data_size , apr_uint32_t timeout , apr_uint16_t flags )
@@ -5063,10 +5065,10 @@ APU_DECLARE ( apr_status_t ) apr_memcache_add ( apr_memcache_t * mc , const char
 
 **Результат:** APR_SUCCESS, если ключ был добавлен, APR_EEXIST, если ключ уже существует на сервере.
 
-**Форма вызова:**
+**Форма вызова [`apr_memcache_add`](../db.lm2#L266):**
 
 ```lm2
-db\apr_util\memcache_add(mc := input_mc; key := input_key; baton := input_baton; data_size := input_data_size; timeout := input_timeout; flags := input_flags)
+db\apr_util\memcache_add(input_mc input_key input_baton input_data_size input_timeout input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5079,11 +5081,11 @@ db\apr_util\memcache_add(mc := input_mc; key := input_key; baton := input_baton;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data_pool` | `apr_pool_t *` | пул, из которого создаются хэши и их элементы |
-| `key` | `const char *` | string с нулевым завершением, содержащая ключ |
-| `values` | `apr_hash_t * *` | хеш ключей и значений, к которым будет добавлен этот ключ |
+| `data_pool` | `@c.apr_pool_t` | пул, из которого создаются хэши и их элементы |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string с нулевым завершением, содержащая ключ |
+| `values` | `@@c.apr_hash_t` | хеш ключей и значений, к которым будет добавлен этот ключ |
 
 ```c
 APU_DECLARE ( void ) apr_memcache_add_multget_key ( apr_pool_t * data_pool , const char * key , apr_hash_t * * values )
@@ -5093,10 +5095,10 @@ APU_DECLARE ( void ) apr_memcache_add_multget_key ( apr_pool_t * data_pool , con
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`apr_memcache_add_multget_key`](../db.lm2#L422):**
 
 ```lm2
-db\apr_util\memcache_add_multget_key(data_pool := input_data_pool; key := input_key; values := input_values)
+db\apr_util\memcache_add_multget_key(input_data_pool input_key input_values)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5109,10 +5111,10 @@ db\apr_util\memcache_add_multget_key(data_pool := input_data_pool; key := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mc` | `apr_memcache_t *` | Используемый клиентский object memcache |
-| `server` | `apr_memcache_server_t *` | Сервер для добавления |
+| `mc` | `@c.apr_memcache_t` | Используемый клиентский object memcache |
+| `server` | `@c.apr_memcache_server_t` | Сервер для добавления |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_add_server ( apr_memcache_t * mc , apr_memcache_server_t * server )
@@ -5124,10 +5126,10 @@ APU_DECLARE ( apr_status_t ) apr_memcache_add_server ( apr_memcache_t * mc , apr
 
 предупреждение: изменение серверов после запуска может привести к тому, что ключи перейдут на другие серверы.
 
-**Форма вызова:**
+**Форма вызова [`apr_memcache_add_server`](../db.lm2#L352):**
 
 ```lm2
-db\apr_util\memcache_add_server(mc := input_mc; server := input_server)
+db\apr_util\memcache_add_server(input_mc input_server)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5140,12 +5142,12 @@ db\apr_util\memcache_add_server(mc := input_mc; server := input_server)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `apr_pool_t *` | Бассейн для использования |
-| `max_servers` | `apr_uint16_t` | максимальное количество серверов |
-| `flags` | `apr_uint32_t` | В настоящее время не используется |
-| `mc` | `apr_memcache_t * *` | расположение нового клиентского object Memcache |
+| `p` | `@c.apr_pool_t` | Бассейн для использования |
+| `max_servers` | `c.apr_uint16_t` | максимальное количество серверов |
+| `flags` | `c.apr_uint32_t` | В настоящее время не используется |
+| `mc` | `@@c.apr_memcache_t` | расположение нового клиентского object Memcache |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_create ( apr_pool_t * p , apr_uint16_t max_servers , apr_uint32_t flags , apr_memcache_t * * mc )
@@ -5155,10 +5157,10 @@ APU_DECLARE ( apr_status_t ) apr_memcache_create ( apr_pool_t * p , apr_uint16_t
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_memcache_create`](../db.lm2#L408):**
 
 ```lm2
-db\apr_util\memcache_create(p := input_p; max_servers := input_max_servers; flags := input_flags; mc := input_mc)
+db\apr_util\memcache_create(input_p input_max_servers input_flags input_mc)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5171,12 +5173,12 @@ db\apr_util\memcache_create(p := input_p; max_servers := input_max_servers; flag
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mc` | `apr_memcache_t *` | клиент для использования |
-| `key` | `const char *` | string с нулевым завершением, содержащая ключ |
-| `n` | `apr_int32_t` | число, которое нужно уменьшить на |
-| `new_value` | `apr_uint32_t *` | новое значение после уменьшения |
+| `mc` | `@c.apr_memcache_t` | клиент для использования |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string с нулевым завершением, содержащая ключ |
+| `n` | `c.apr_int32_t` | число, которое нужно уменьшить на |
+| `new_value` | `@c.apr_uint32_t` | новое значение после уменьшения |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_decr ( apr_memcache_t * mc , const char * key , apr_int32_t n , apr_uint32_t * new_value )
@@ -5186,10 +5188,10 @@ APU_DECLARE ( apr_status_t ) apr_memcache_decr ( apr_memcache_t * mc , const cha
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_memcache_decr`](../db.lm2#L228):**
 
 ```lm2
-db\apr_util\memcache_decr(mc := input_mc; key := input_key; n := input_n; new_value := input_new_value)
+db\apr_util\memcache_decr(input_mc input_key input_n input_new_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5202,11 +5204,11 @@ db\apr_util\memcache_decr(mc := input_mc; key := input_key; n := input_n; new_va
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mc` | `apr_memcache_t *` | клиент для использования |
-| `key` | `const char *` | string с нулевым завершением, содержащая ключ |
-| `timeout` | `apr_uint32_t` | время для удаления, чтобы другие клиенты не могли добавить |
+| `mc` | `@c.apr_memcache_t` | клиент для использования |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string с нулевым завершением, содержащая ключ |
+| `timeout` | `c.apr_uint32_t` | время для удаления, чтобы другие клиенты не могли добавить |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_delete ( apr_memcache_t * mc , const char * key , apr_uint32_t timeout )
@@ -5216,10 +5218,10 @@ APU_DECLARE ( apr_status_t ) apr_memcache_delete ( apr_memcache_t * mc , const c
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_memcache_delete`](../db.lm2#L320):**
 
 ```lm2
-db\apr_util\memcache_delete(mc := input_mc; key := input_key; timeout := input_timeout)
+db\apr_util\memcache_delete(input_mc input_key input_timeout)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5232,10 +5234,10 @@ db\apr_util\memcache_delete(mc := input_mc; key := input_key; timeout := input_t
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mc` | `apr_memcache_t *` | Используемый клиентский object memcache |
-| `ms` | `apr_memcache_server_t *` | Сервер для отключения |
+| `mc` | `@c.apr_memcache_t` | Используемый клиентский object memcache |
+| `ms` | `@c.apr_memcache_server_t` | Сервер для отключения |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_disable_server ( apr_memcache_t * mc , apr_memcache_server_t * ms )
@@ -5245,10 +5247,10 @@ APU_DECLARE ( apr_status_t ) apr_memcache_disable_server ( apr_memcache_t * mc ,
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_memcache_disable_server`](../db.lm2#L333):**
 
 ```lm2
-db\apr_util\memcache_disable_server(mc := input_mc; ms := input_ms)
+db\apr_util\memcache_disable_server(input_mc input_ms)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5261,10 +5263,10 @@ db\apr_util\memcache_disable_server(mc := input_mc; ms := input_ms)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mc` | `apr_memcache_t *` | Используемый клиентский object memcache |
-| `ms` | `apr_memcache_server_t *` | Сервер для активации |
+| `mc` | `@c.apr_memcache_t` | Используемый клиентский object memcache |
+| `ms` | `@c.apr_memcache_server_t` | Сервер для активации |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_enable_server ( apr_memcache_t * mc , apr_memcache_server_t * ms )
@@ -5274,10 +5276,10 @@ APU_DECLARE ( apr_status_t ) apr_memcache_enable_server ( apr_memcache_t * mc , 
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_memcache_enable_server`](../db.lm2#L340):**
 
 ```lm2
-db\apr_util\memcache_enable_server(mc := input_mc; ms := input_ms)
+db\apr_util\memcache_enable_server(input_mc input_ms)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5290,11 +5292,11 @@ db\apr_util\memcache_enable_server(mc := input_mc; ms := input_ms)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mc` | `apr_memcache_t *` | Используемый клиентский object memcache |
-| `host` | `const char *` | Имя хоста сервера |
-| `port` | `apr_port_t` | Порт сервера |
+| `mc` | `@c.apr_memcache_t` | Используемый клиентский object memcache |
+| `host` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Имя хоста сервера |
+| `port` | `c.apr_port_t` | Порт сервера |
 
 ```c
 APU_DECLARE ( apr_memcache_server_t * ) apr_memcache_find_server ( apr_memcache_t * mc , const char * host , apr_port_t port )
@@ -5304,10 +5306,10 @@ APU_DECLARE ( apr_memcache_server_t * ) apr_memcache_find_server ( apr_memcache_
 
 **Результат:** Сервер с совпадающим именем хоста и портом или NULL, если ничего не найдено.
 
-**Форма вызова:**
+**Форма вызова [`apr_memcache_find_server`](../db.lm2#L305):**
 
 ```lm2
-db\apr_util\memcache_find_server(mc := input_mc; host := input_host; port := input_port)
+db\apr_util\memcache_find_server(input_mc input_host input_port)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5320,10 +5322,10 @@ db\apr_util\memcache_find_server(mc := input_mc; host := input_host; port := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mc` | `apr_memcache_t *` | Используемый клиентский object memcache |
-| `hash` | `const apr_uint32_t` | Хешированное значение ключа |
+| `mc` | `@c.apr_memcache_t` | Используемый клиентский object memcache |
+| `hash` | `c.lmx_platform_extra_apr_util_readonly_apr_uint32_t_c6a7dbd178` | Хешированное значение ключа |
 
 ```c
 APU_DECLARE ( apr_memcache_server_t * ) apr_memcache_find_server_hash ( apr_memcache_t * mc , const apr_uint32_t hash )
@@ -5335,10 +5337,10 @@ APU_DECLARE ( apr_memcache_server_t * ) apr_memcache_find_server_hash ( apr_memc
 
 см.: apr_memcache_hash
 
-**Форма вызова:**
+**Форма вызова [`apr_memcache_find_server_hash`](../db.lm2#L194):**
 
 ```lm2
-db\apr_util\memcache_find_server_hash(mc := input_mc; hash := input_hash)
+db\apr_util\memcache_find_server_hash(input_mc input_hash)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5351,11 +5353,11 @@ db\apr_util\memcache_find_server_hash(mc := input_mc; hash := input_hash)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `baton` | `void *` | Параметр исходного C-объявления. |
-| `mc` | `apr_memcache_t *` | Параметр исходного C-объявления. |
-| `hash` | `const apr_uint32_t` | Параметр исходного C-объявления. |
+| `baton` | `@` | — |
+| `mc` | `@c.apr_memcache_t` | — |
+| `hash` | `c.lmx_platform_extra_apr_util_readonly_apr_uint32_t_c6a7dbd178` | — |
 
 ```c
 APU_DECLARE ( apr_memcache_server_t * ) apr_memcache_find_server_hash_default ( void * baton , apr_memcache_t * mc , const apr_uint32_t hash )
@@ -5365,10 +5367,10 @@ APU_DECLARE ( apr_memcache_server_t * ) apr_memcache_find_server_hash_default ( 
 
 **Native result:** `apr_memcache_server_t *`.
 
-**Форма вызова:**
+**Форма вызова [`apr_memcache_find_server_hash_default`](../db.lm2#L46):**
 
 ```lm2
-db\apr_util\memcache_find_server_hash_default(baton := input_baton; mc := input_mc; hash := input_hash)
+db\apr_util\memcache_find_server_hash_default(input_baton input_mc input_hash)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5381,14 +5383,14 @@ db\apr_util\memcache_find_server_hash_default(baton := input_baton; mc := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mc` | `apr_memcache_t *` | клиент для использования |
-| `p` | `apr_pool_t *` | Бассейн для использования |
-| `key` | `const char *` | string с нулевым завершением, содержащая ключ |
-| `baton` | `char * *` | местоположение выделенного значения |
-| `len` | `apr_size_t *` | длина данных на эстафете |
-| `flags` | `apr_uint16_t *` | любые flag, установленные клиентом для этого ключа |
+| `mc` | `@c.apr_memcache_t` | клиент для использования |
+| `p` | `@c.apr_pool_t` | Бассейн для использования |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string с нулевым завершением, содержащая ключ |
+| `baton` | `@@char` | местоположение выделенного значения |
+| `len` | `@c.apr_size_t` | длина данных на эстафете |
+| `flags` | `@c.apr_uint16_t` | любые flag, установленные клиентом для этого ключа |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_getp ( apr_memcache_t * mc , apr_pool_t * p , const char * key , char * * baton , apr_size_t * len , apr_uint16_t * flags )
@@ -5398,10 +5400,10 @@ APU_DECLARE ( apr_status_t ) apr_memcache_getp ( apr_memcache_t * mc , apr_pool_
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_memcache_getp`](../db.lm2#L373):**
 
 ```lm2
-db\apr_util\memcache_getp(mc := input_mc; p := input_p; key := input_key; baton := input_baton; len := input_len; flags := input_flags)
+db\apr_util\memcache_getp(input_mc input_p input_key input_baton input_len input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5414,11 +5416,11 @@ db\apr_util\memcache_getp(mc := input_mc; p := input_p; key := input_key; baton 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mc` | `apr_memcache_t *` | Используемый клиентский object memcache |
-| `data` | `const char *` | Данные, подлежащие хешированию |
-| `data_len` | `const apr_size_t` | Длина данных для использования |
+| `mc` | `@c.apr_memcache_t` | Используемый клиентский object memcache |
+| `data` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Данные, подлежащие хешированию |
+| `data_len` | `c.lmx_platform_extra_apr_util_readonly_apr_size_t_9a1a14849c` | Длина данных для использования |
 
 ```c
 APU_DECLARE ( apr_uint32_t ) apr_memcache_hash ( apr_memcache_t * mc , const char * data , const apr_size_t data_len )
@@ -5428,10 +5430,10 @@ APU_DECLARE ( apr_uint32_t ) apr_memcache_hash ( apr_memcache_t * mc , const cha
 
 **Результат:** crc32 хеш данных
 
-**Форма вызова:**
+**Форма вызова [`apr_memcache_hash`](../db.lm2#L211):**
 
 ```lm2
-db\apr_util\memcache_hash(mc := input_mc; data := input_data; data_len := input_data_len)
+db\apr_util\memcache_hash(input_mc input_data input_data_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5444,11 +5446,11 @@ db\apr_util\memcache_hash(mc := input_mc; data := input_data; data_len := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `baton` | `void *` | Параметр исходного C-объявления. |
-| `data` | `const char *` | Параметр исходного C-объявления. |
-| `data_len` | `const apr_size_t` | Параметр исходного C-объявления. |
+| `baton` | `@` | — |
+| `data` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | — |
+| `data_len` | `c.lmx_platform_extra_apr_util_readonly_apr_size_t_9a1a14849c` | — |
 
 ```c
 APU_DECLARE ( apr_uint32_t ) apr_memcache_hash_crc32 ( void * baton , const char * data , const apr_size_t data_len )
@@ -5458,10 +5460,10 @@ APU_DECLARE ( apr_uint32_t ) apr_memcache_hash_crc32 ( void * baton , const char
 
 **Native result:** `apr_uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_memcache_hash_crc32`](../db.lm2#L23):**
 
 ```lm2
-db\apr_util\memcache_hash_crc32(baton := input_baton; data := input_data; data_len := input_data_len)
+db\apr_util\memcache_hash_crc32(input_baton input_data input_data_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5474,11 +5476,11 @@ db\apr_util\memcache_hash_crc32(baton := input_baton; data := input_data; data_l
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `baton` | `void *` | Параметр исходного C-объявления. |
-| `data` | `const char *` | Параметр исходного C-объявления. |
-| `data_len` | `const apr_size_t` | Параметр исходного C-объявления. |
+| `baton` | `@` | — |
+| `data` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | — |
+| `data_len` | `c.lmx_platform_extra_apr_util_readonly_apr_size_t_9a1a14849c` | — |
 
 ```c
 APU_DECLARE ( apr_uint32_t ) apr_memcache_hash_default ( void * baton , const char * data , const apr_size_t data_len )
@@ -5488,10 +5490,10 @@ APU_DECLARE ( apr_uint32_t ) apr_memcache_hash_default ( void * baton , const ch
 
 **Native result:** `apr_uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_memcache_hash_default`](../db.lm2#L31):**
 
 ```lm2
-db\apr_util\memcache_hash_default(baton := input_baton; data := input_data; data_len := input_data_len)
+db\apr_util\memcache_hash_default(input_baton input_data input_data_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5504,12 +5506,12 @@ db\apr_util\memcache_hash_default(baton := input_baton; data := input_data; data
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mc` | `apr_memcache_t *` | клиент для использования |
-| `key` | `const char *` | string с нулевым завершением, содержащая ключ |
-| `n` | `apr_int32_t` | число, на которое нужно увеличить |
-| `nv` | `apr_uint32_t *` | новое значение после увеличения |
+| `mc` | `@c.apr_memcache_t` | клиент для использования |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string с нулевым завершением, содержащая ключ |
+| `n` | `c.apr_int32_t` | число, на которое нужно увеличить |
+| `nv` | `@c.apr_uint32_t` | новое значение после увеличения |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_incr ( apr_memcache_t * mc , const char * key , apr_int32_t n , apr_uint32_t * nv )
@@ -5519,10 +5521,10 @@ APU_DECLARE ( apr_status_t ) apr_memcache_incr ( apr_memcache_t * mc , const cha
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_memcache_incr`](../db.lm2#L244):**
 
 ```lm2
-db\apr_util\memcache_incr(mc := input_mc; key := input_key; n := input_n; nv := input_nv)
+db\apr_util\memcache_incr(input_mc input_key input_n input_nv)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5535,12 +5537,12 @@ db\apr_util\memcache_incr(mc := input_mc; key := input_key; n := input_n; nv := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mc` | `apr_memcache_t *` | клиент для использования |
-| `temp_pool` | `apr_pool_t *` | Пул, используемый для временных выделений. Может быть очищен внутри этого вызова. |
-| `data_pool` | `apr_pool_t *` | Пул, используемый для распределения данных для возвращаемых значений. |
-| `values` | `apr_hash_t *` | хэш apr_memcache_value_t, ключевой string, содержит результат вызова multiget. |
+| `mc` | `@c.apr_memcache_t` | клиент для использования |
+| `temp_pool` | `@c.apr_pool_t` | Пул, используемый для временных выделений. Может быть очищен внутри этого вызова. |
+| `data_pool` | `@c.apr_pool_t` | Пул, используемый для распределения данных для возвращаемых значений. |
+| `values` | `@c.apr_hash_t` | хэш apr_memcache_value_t, ключевой string, содержит результат вызова multiget. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_multgetp ( apr_memcache_t * mc , apr_pool_t * temp_pool , apr_pool_t * data_pool , apr_hash_t * values )
@@ -5550,10 +5552,10 @@ APU_DECLARE ( apr_status_t ) apr_memcache_multgetp ( apr_memcache_t * mc , apr_p
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_memcache_multgetp`](../db.lm2#L391):**
 
 ```lm2
-db\apr_util\memcache_multgetp(mc := input_mc; temp_pool := input_temp_pool; data_pool := input_data_pool; values := input_values)
+db\apr_util\memcache_multgetp(input_mc input_temp_pool input_data_pool input_values)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5566,14 +5568,14 @@ db\apr_util\memcache_multgetp(mc := input_mc; temp_pool := input_temp_pool; data
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mc` | `apr_memcache_t *` | клиент для использования |
-| `key` | `const char *` | string с нулевым завершением, содержащая ключ |
-| `baton` | `char *` | данные для хранения на сервере |
-| `data_size` | `const apr_size_t` | длина данных на эстафете |
-| `timeout` | `apr_uint32_t` | время, когда данные будут жить на сервере |
-| `flags` | `apr_uint16_t` | любые flag, установленные клиентом для этого ключа |
+| `mc` | `@c.apr_memcache_t` | клиент для использования |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string с нулевым завершением, содержащая ключ |
+| `baton` | `@char` | данные для хранения на сервере |
+| `data_size` | `c.lmx_platform_extra_apr_util_readonly_apr_size_t_9a1a14849c` | длина данных на эстафете |
+| `timeout` | `c.apr_uint32_t` | время, когда данные будут жить на сервере |
+| `flags` | `c.apr_uint16_t` | любые flag, установленные клиентом для этого ключа |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_replace ( apr_memcache_t * mc , const char * key , char * baton , const apr_size_t data_size , apr_uint32_t timeout , apr_uint16_t flags )
@@ -5583,10 +5585,10 @@ APU_DECLARE ( apr_status_t ) apr_memcache_replace ( apr_memcache_t * mc , const 
 
 **Результат:** APR_SUCCESS, если ключ был добавлен, APR_EEXIST, если ключ не существовал на сервере.
 
-**Форма вызова:**
+**Форма вызова [`apr_memcache_replace`](../db.lm2#L278):**
 
 ```lm2
-db\apr_util\memcache_replace(mc := input_mc; key := input_key; baton := input_baton; data_size := input_data_size; timeout := input_timeout; flags := input_flags)
+db\apr_util\memcache_replace(input_mc input_key input_baton input_data_size input_timeout input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5599,16 +5601,16 @@ db\apr_util\memcache_replace(mc := input_mc; key := input_key; baton := input_ba
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `apr_pool_t *` | Бассейн для использования |
-| `host` | `const char *` | имя хоста сервера |
-| `port` | `apr_port_t` | порт сервера |
-| `min` | `apr_uint32_t` | минимальное количество клиентских socket для открытия |
-| `smax` | `apr_uint32_t` | мягкое максимальное количество клиентских подключений для открытия |
-| `max` | `apr_uint32_t` | жесткое максимальное количество клиентских подключений |
-| `ttl` | `apr_uint32_t` | время жизни в микросекундах клиентского соединения |
-| `ns` | `apr_memcache_server_t * *` | расположение нового object сервера |
+| `p` | `@c.apr_pool_t` | Бассейн для использования |
+| `host` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | имя хоста сервера |
+| `port` | `c.apr_port_t` | порт сервера |
+| `min` | `c.apr_uint32_t` | минимальное количество клиентских socket для открытия |
+| `smax` | `c.apr_uint32_t` | мягкое максимальное количество клиентских подключений для открытия |
+| `max` | `c.apr_uint32_t` | жесткое максимальное количество клиентских подключений |
+| `ttl` | `c.apr_uint32_t` | время жизни в микросекундах клиентского соединения |
+| `ns` | `@@c.apr_memcache_server_t` | расположение нового object сервера |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_server_create ( apr_pool_t * p , const char * host , apr_port_t port , apr_uint32_t min , apr_uint32_t smax , apr_uint32_t max , apr_uint32_t ttl , apr_memcache_server_t * * ns )
@@ -5620,10 +5622,10 @@ APU_DECLARE ( apr_status_t ) apr_memcache_server_create ( apr_pool_t * p , const
 
 см.: apr_reslist_create
 
-**Форма вызова:**
+**Форма вызова [`apr_memcache_server_create`](../db.lm2#L470):**
 
 ```lm2
-db\apr_util\memcache_server_create(p := input_p; host := input_host; port := input_port; min := input_min; smax := input_smax; max := input_max; ttl := input_ttl; ns := input_ns)
+db\apr_util\memcache_server_create(input_p input_host input_port input_min input_smax input_max input_ttl input_ns)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5636,14 +5638,14 @@ db\apr_util\memcache_server_create(p := input_p; host := input_host; port := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mc` | `apr_memcache_t *` | клиент для использования |
-| `key` | `const char *` | string с нулевым завершением, содержащая ключ |
-| `baton` | `char *` | данные для хранения на сервере |
-| `data_size` | `const apr_size_t` | длина данных на эстафете |
-| `timeout` | `apr_uint32_t` | время в секундах, в течение которого данные будут жить на сервере |
-| `flags` | `apr_uint16_t` | любые flag, установленные клиентом для этого ключа |
+| `mc` | `@c.apr_memcache_t` | клиент для использования |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string с нулевым завершением, содержащая ключ |
+| `baton` | `@char` | данные для хранения на сервере |
+| `data_size` | `c.lmx_platform_extra_apr_util_readonly_apr_size_t_9a1a14849c` | длина данных на эстафете |
+| `timeout` | `c.apr_uint32_t` | время в секундах, в течение которого данные будут жить на сервере |
+| `flags` | `c.apr_uint16_t` | любые flag, установленные клиентом для этого ключа |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_set ( apr_memcache_t * mc , const char * key , char * baton , const apr_size_t data_size , apr_uint32_t timeout , apr_uint16_t flags )
@@ -5653,10 +5655,10 @@ APU_DECLARE ( apr_status_t ) apr_memcache_set ( apr_memcache_t * mc , const char
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_memcache_set`](../db.lm2#L289):**
 
 ```lm2
-db\apr_util\memcache_set(mc := input_mc; key := input_key; baton := input_baton; data_size := input_data_size; timeout := input_timeout; flags := input_flags)
+db\apr_util\memcache_set(input_mc input_key input_baton input_data_size input_timeout input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5669,11 +5671,11 @@ db\apr_util\memcache_set(mc := input_mc; key := input_key; baton := input_baton;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ms` | `apr_memcache_server_t *` | сервер для запроса |
-| `p` | `apr_pool_t *` | Пул для выделения ответа из |
-| `stats` | `apr_memcache_stats_t * *` | расположение новой structure статистики |
+| `ms` | `@c.apr_memcache_server_t` | сервер для запроса |
+| `p` | `@c.apr_pool_t` | Пул для выделения ответа из |
+| `stats` | `@@c.apr_memcache_stats_t` | расположение новой structure статистики |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_stats ( apr_memcache_server_t * ms , apr_pool_t * p , apr_memcache_stats_t * * stats )
@@ -5683,10 +5685,10 @@ APU_DECLARE ( apr_status_t ) apr_memcache_stats ( apr_memcache_server_t * ms , a
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_memcache_stats`](../db.lm2#L165):**
 
 ```lm2
-db\apr_util\memcache_stats(ms := input_ms; p := input_p; stats := input_stats)
+db\apr_util\memcache_stats(input_ms input_p input_stats)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5699,11 +5701,11 @@ db\apr_util\memcache_stats(ms := input_ms; p := input_p; stats := input_stats)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ms` | `apr_memcache_server_t *` | сервер для запроса |
-| `p` | `apr_pool_t *` | Пул для выделения ответа из |
-| `baton` | `char * *` | место для хранения string версии сервера |
+| `ms` | `@c.apr_memcache_server_t` | сервер для запроса |
+| `p` | `@c.apr_pool_t` | Пул для выделения ответа из |
+| `baton` | `@@char` | место для хранения string версии сервера |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_version ( apr_memcache_server_t * ms , apr_pool_t * p , char * * baton )
@@ -5713,10 +5715,10 @@ APU_DECLARE ( apr_status_t ) apr_memcache_version ( apr_memcache_server_t * ms ,
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_memcache_version`](../db.lm2#L180):**
 
 ```lm2
-db\apr_util\memcache_version(ms := input_ms; p := input_p; baton := input_baton)
+db\apr_util\memcache_version(input_ms input_p input_baton)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5729,12 +5731,12 @@ db\apr_util\memcache_version(ms := input_ms; p := input_p; baton := input_baton)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `szName` | `const char *` | Название крючка |
-| `pfn` | `void ( * ) ( void )` | pointer на function, которая будет вызвана |
-| `aszPre` | `const char * const *` | array string, заканчивающийся NULL, который называет модули, чьи перехватчики должны предшествовать этому |
-| `aszSucc` | `const char * const *` | array string, заканчивающийся NULL, который называет модули, чьи перехватчики должны следовать за этим |
+| `szName` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Название крючка |
+| `pfn` | `c.lmx_platform_extra_apr_util_void_void_ffa07319f7` | pointer на function, которая будет вызвана |
+| `aszPre` | `c.lmx_platform_extra_apr_util_readonly_char_const_4304094de2` | array string, заканчивающийся NULL, который называет модули, чьи перехватчики должны предшествовать этому |
+| `aszSucc` | `c.lmx_platform_extra_apr_util_readonly_char_const_4304094de2` | array string, заканчивающийся NULL, который называет модули, чьи перехватчики должны следовать за этим |
 | `nOrder` | `int` | integer, определяющее порядок перед соблюдением aszPre и aszSucc (например, HOOK_MIDDLE) |
 
 ```c
@@ -5747,10 +5749,10 @@ function для реализации макроса APR_OPTIONAL_HOOK
 
 см.: APR_OPTIONAL_HOOK
 
-**Форма вызова:**
+**Форма вызова [`apr_optional_hook_add`](../os.lm2#L1438):**
 
 ```lm2
-os\apr_util\optional_hook_add(szName := input_szName; pfn := input_pfn; aszPre := input_aszPre; aszSucc := input_aszSucc; nOrder := input_nOrder)
+os\apr_util\optional_hook_add(input_szName input_pfn input_aszPre input_aszSucc input_nOrder)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5763,9 +5765,9 @@ os\apr_util\optional_hook_add(szName := input_szName; pfn := input_pfn; aszPre :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `szName` | `const char *` | - имя function |
+| `szName` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | - имя function |
 
 ```c
 APU_DECLARE ( apr_array_header_t * ) apr_optional_hook_get ( const char * szName )
@@ -5773,10 +5775,10 @@ APU_DECLARE ( apr_array_header_t * ) apr_optional_hook_get ( const char * szName
 
 **Результат:** structure хука для данного хука
 
-**Форма вызова:**
+**Форма вызова [`apr_optional_hook_get`](../os.lm2#L1386):**
 
 ```lm2
-os\apr_util\optional_hook_get(szName := input_szName)
+os\apr_util\optional_hook_get(input_szName)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5789,10 +5791,10 @@ os\apr_util\optional_hook_get(szName := input_szName)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `passwd` | `const char *` | Пароль для подтверждения |
-| `hash` | `const char *` | Пароль для проверки |
+| `passwd` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Пароль для подтверждения |
+| `hash` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Пароль для проверки |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_password_validate ( const char * passwd , const char * hash )
@@ -5802,10 +5804,10 @@ APU_DECLARE ( apr_status_t ) apr_password_validate ( const char * passwd , const
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_password_validate`](../hash.lm2#L21):**
 
 ```lm2
-hash\apr_util\password_validate(passwd := input_passwd; hash := input_hash)
+hash\apr_util\password_validate(input_passwd input_hash)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5818,11 +5820,11 @@ hash\apr_util\password_validate(passwd := input_passwd; hash := input_hash)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `queue` | `apr_queue_t * *` | Новая queue |
-| `queue_capacity` | `unsigned int` | максимальный размер queue |
-| `a` | `apr_pool_t *` | пул для выделения queue из |
+| `queue` | `@@c.apr_queue_t` | Новая queue |
+| `queue_capacity` | `unsigned` | максимальный размер queue |
+| `a` | `@c.apr_pool_t` | пул для выделения queue из |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_queue_create ( apr_queue_t * * queue , unsigned int queue_capacity , apr_pool_t * a )
@@ -5832,10 +5834,10 @@ APU_DECLARE ( apr_status_t ) apr_queue_create ( apr_queue_t * * queue , unsigned
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_queue_create`](../seq.lm2#L1560):**
 
 ```lm2
-seq\apr_util\queue_create(queue := input_queue; queue_capacity := input_queue_capacity; a := input_a)
+seq\apr_util\queue_create(input_queue input_queue_capacity input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5848,9 +5850,9 @@ seq\apr_util\queue_create(queue := input_queue; queue_capacity := input_queue_ca
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `queue` | `apr_queue_t *` | queue |
+| `queue` | `@c.apr_queue_t` | queue |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_queue_interrupt_all ( apr_queue_t * queue )
@@ -5860,10 +5862,10 @@ APU_DECLARE ( apr_status_t ) apr_queue_interrupt_all ( apr_queue_t * queue )
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_queue_interrupt_all`](../seq.lm2#L1742):**
 
 ```lm2
-seq\apr_util\queue_interrupt_all(queue := input_queue)
+seq\apr_util\queue_interrupt_all(input_queue)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5876,10 +5878,10 @@ seq\apr_util\queue_interrupt_all(queue := input_queue)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `queue` | `apr_queue_t *` | queue |
-| `data` | `void * *` | данные |
+| `queue` | `@c.apr_queue_t` | queue |
+| `data` | `@@` | данные |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_queue_pop ( apr_queue_t * queue , void * * data )
@@ -5889,10 +5891,10 @@ APU_DECLARE ( apr_status_t ) apr_queue_pop ( apr_queue_t * queue , void * * data
 
 **Результат:** APR_EINTR блокировка была прервана (повторите попытку) APR_EOF, если queue была завершена APR_SUCCESS при успешном извлечении
 
-**Форма вызова:**
+**Форма вызова [`apr_queue_pop`](../seq.lm2#L1460):**
 
 ```lm2
-seq\apr_util\queue_pop(queue := input_queue; data := input_data)
+seq\apr_util\queue_pop(input_queue input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5905,10 +5907,10 @@ seq\apr_util\queue_pop(queue := input_queue; data := input_data)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `queue` | `apr_queue_t *` | queue |
-| `data` | `void *` | данные |
+| `queue` | `@c.apr_queue_t` | queue |
+| `data` | `@` | данные |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_queue_push ( apr_queue_t * queue , void * data )
@@ -5918,10 +5920,10 @@ APU_DECLARE ( apr_status_t ) apr_queue_push ( apr_queue_t * queue , void * data 
 
 **Результат:** APR_EINTR блокировка прервана (попробуйте еще раз) APR_EOF queue прекращена APR_SUCCESS при успешной отправке
 
-**Форма вызова:**
+**Форма вызова [`apr_queue_push`](../seq.lm2#L1436):**
 
 ```lm2
-seq\apr_util\queue_push(queue := input_queue; data := input_data)
+seq\apr_util\queue_push(input_queue input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5934,9 +5936,9 @@ seq\apr_util\queue_push(queue := input_queue; data := input_data)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `queue` | `apr_queue_t *` | queue |
+| `queue` | `@c.apr_queue_t` | queue |
 
 ```c
 APU_DECLARE ( unsigned int ) apr_queue_size ( apr_queue_t * queue )
@@ -5948,10 +5950,10 @@ APU_DECLARE ( unsigned int ) apr_queue_size ( apr_queue_t * queue )
 
 предупреждение: это не потокобезопасно и предназначено для отчетности/мониторинга queue.
 
-**Форма вызова:**
+**Форма вызова [`apr_queue_size`](../seq.lm2#L1759):**
 
 ```lm2
-seq\apr_util\queue_size(queue := input_queue)
+seq\apr_util\queue_size(input_queue)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5964,9 +5966,9 @@ seq\apr_util\queue_size(queue := input_queue)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `queue` | `apr_queue_t *` | queue |
+| `queue` | `@c.apr_queue_t` | queue |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_queue_term ( apr_queue_t * queue )
@@ -5976,10 +5978,10 @@ APU_DECLARE ( apr_status_t ) apr_queue_term ( apr_queue_t * queue )
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_queue_term`](../seq.lm2#L1748):**
 
 ```lm2
-seq\apr_util\queue_term(queue := input_queue)
+seq\apr_util\queue_term(input_queue)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5992,10 +5994,10 @@ seq\apr_util\queue_term(queue := input_queue)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `queue` | `apr_queue_t *` | queue |
-| `data` | `void * *` | данные |
+| `queue` | `@c.apr_queue_t` | queue |
+| `data` | `@@` | данные |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_queue_trypop ( apr_queue_t * queue , void * * data )
@@ -6005,10 +6007,10 @@ APU_DECLARE ( apr_status_t ) apr_queue_trypop ( apr_queue_t * queue , void * * d
 
 **Результат:** APR_EINTR операция блокировки была прервана (попробуйте еще раз) APR_EAGAIN queue пуста APR_EOF queue завершена APR_SUCCESS при успешном извлечении
 
-**Форма вызова:**
+**Форма вызова [`apr_queue_trypop`](../seq.lm2#L1469):**
 
 ```lm2
-seq\apr_util\queue_trypop(queue := input_queue; data := input_data)
+seq\apr_util\queue_trypop(input_queue input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6021,10 +6023,10 @@ seq\apr_util\queue_trypop(queue := input_queue; data := input_data)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `queue` | `apr_queue_t *` | queue |
-| `data` | `void *` | данные |
+| `queue` | `@c.apr_queue_t` | queue |
+| `data` | `@` | данные |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_queue_trypush ( apr_queue_t * queue , void * data )
@@ -6034,10 +6036,10 @@ APU_DECLARE ( apr_status_t ) apr_queue_trypush ( apr_queue_t * queue , void * da
 
 **Результат:** APR_EINTR операция блокировки была прервана (попробуйте еще раз) APR_EAGAIN queue заполнена APR_EOF queue завершена APR_SUCCESS при успешном нажатии
 
-**Форма вызова:**
+**Форма вызова [`apr_queue_trypush`](../seq.lm2#L1445):**
 
 ```lm2
-seq\apr_util\queue_trypush(queue := input_queue; data := input_data)
+seq\apr_util\queue_trypush(input_queue input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6050,10 +6052,10 @@ seq\apr_util\queue_trypush(queue := input_queue; data := input_data)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rc` | `apr_redis_t *` | Используемый клиентский object Redis |
-| `server` | `apr_redis_server_t *` | Сервер для добавления |
+| `rc` | `@c.apr_redis_t` | Используемый клиентский object Redis |
+| `server` | `@c.apr_redis_server_t` | Сервер для добавления |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_add_server ( apr_redis_t * rc , apr_redis_server_t * server )
@@ -6065,10 +6067,10 @@ APU_DECLARE ( apr_status_t ) apr_redis_add_server ( apr_redis_t * rc , apr_redis
 
 предупреждение: изменение серверов после запуска может привести к тому, что ключи перейдут на другие серверы.
 
-**Форма вызова:**
+**Форма вызова [`apr_redis_add_server`](../db.lm2#L13951):**
 
 ```lm2
-db\redis\apr_util\redis_add_server(rc := input_rc; server := input_server)
+db\redis\apr_util\redis_add_server(input_rc input_server)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6081,12 +6083,12 @@ db\redis\apr_util\redis_add_server(rc := input_rc; server := input_server)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `apr_pool_t *` | Бассейн для использования |
-| `max_servers` | `apr_uint16_t` | максимальное количество серверов |
-| `flags` | `apr_uint32_t` | В настоящее время не используется |
-| `rc` | `apr_redis_t * *` | расположение нового клиентского object Redis |
+| `p` | `@c.apr_pool_t` | Бассейн для использования |
+| `max_servers` | `c.apr_uint16_t` | максимальное количество серверов |
+| `flags` | `c.apr_uint32_t` | В настоящее время не используется |
+| `rc` | `@@c.apr_redis_t` | расположение нового клиентского object Redis |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_create ( apr_pool_t * p , apr_uint16_t max_servers , apr_uint32_t flags , apr_redis_t * * rc )
@@ -6096,10 +6098,10 @@ APU_DECLARE ( apr_status_t ) apr_redis_create ( apr_pool_t * p , apr_uint16_t ma
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_redis_create`](../db.lm2#L13688):**
 
 ```lm2
-db\redis\apr_util\redis_create(p := input_p; max_servers := input_max_servers; flags := input_flags; rc := input_rc)
+db\redis\apr_util\redis_create(input_p input_max_servers input_flags input_rc)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6112,12 +6114,12 @@ db\redis\apr_util\redis_create(p := input_p; max_servers := input_max_servers; f
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rc` | `apr_redis_t *` | клиент для использования |
-| `key` | `const char *` | string с нулевым завершением, содержащая ключ |
-| `inc` | `apr_int32_t` | число, которое нужно уменьшить на |
-| `new_value` | `apr_uint32_t *` | новое значение после уменьшения |
+| `rc` | `@c.apr_redis_t` | клиент для использования |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string с нулевым завершением, содержащая ключ |
+| `inc` | `c.apr_int32_t` | число, которое нужно уменьшить на |
+| `new_value` | `@c.apr_uint32_t` | новое значение после уменьшения |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_decr ( apr_redis_t * rc , const char * key , apr_int32_t inc , apr_uint32_t * new_value )
@@ -6127,10 +6129,10 @@ APU_DECLARE ( apr_status_t ) apr_redis_decr ( apr_redis_t * rc , const char * ke
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_redis_decr`](../db.lm2#L13819):**
 
 ```lm2
-db\redis\apr_util\redis_decr(rc := input_rc; key := input_key; inc := input_inc; new_value := input_new_value)
+db\redis\apr_util\redis_decr(input_rc input_key input_inc input_new_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6143,11 +6145,11 @@ db\redis\apr_util\redis_decr(rc := input_rc; key := input_key; inc := input_inc;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rc` | `apr_redis_t *` | клиент для использования |
-| `key` | `const char *` | string с нулевым завершением, содержащая ключ |
-| `timeout` | `apr_uint32_t` | время для удаления, чтобы другие клиенты не могли добавить |
+| `rc` | `@c.apr_redis_t` | клиент для использования |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string с нулевым завершением, содержащая ключ |
+| `timeout` | `c.apr_uint32_t` | время для удаления, чтобы другие клиенты не могли добавить |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_delete ( apr_redis_t * rc , const char * key , apr_uint32_t timeout )
@@ -6157,10 +6159,10 @@ APU_DECLARE ( apr_status_t ) apr_redis_delete ( apr_redis_t * rc , const char * 
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_redis_delete`](../db.lm2#L13860):**
 
 ```lm2
-db\redis\apr_util\redis_delete(rc := input_rc; key := input_key; timeout := input_timeout)
+db\redis\apr_util\redis_delete(input_rc input_key input_timeout)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6173,10 +6175,10 @@ db\redis\apr_util\redis_delete(rc := input_rc; key := input_key; timeout := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rc` | `apr_redis_t *` | Используемый клиентский object Redis |
-| `rs` | `apr_redis_server_t *` | Сервер для отключения |
+| `rc` | `@c.apr_redis_t` | Используемый клиентский object Redis |
+| `rs` | `@c.apr_redis_server_t` | Сервер для отключения |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_disable_server ( apr_redis_t * rc , apr_redis_server_t * rs )
@@ -6186,10 +6188,10 @@ APU_DECLARE ( apr_status_t ) apr_redis_disable_server ( apr_redis_t * rc , apr_r
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_redis_disable_server`](../db.lm2#L13932):**
 
 ```lm2
-db\redis\apr_util\redis_disable_server(rc := input_rc; rs := input_rs)
+db\redis\apr_util\redis_disable_server(input_rc input_rs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6202,10 +6204,10 @@ db\redis\apr_util\redis_disable_server(rc := input_rc; rs := input_rs)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rc` | `apr_redis_t *` | Используемый клиентский object Redis |
-| `rs` | `apr_redis_server_t *` | Сервер для активации |
+| `rc` | `@c.apr_redis_t` | Используемый клиентский object Redis |
+| `rs` | `@c.apr_redis_server_t` | Сервер для активации |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_enable_server ( apr_redis_t * rc , apr_redis_server_t * rs )
@@ -6215,10 +6217,10 @@ APU_DECLARE ( apr_status_t ) apr_redis_enable_server ( apr_redis_t * rc , apr_re
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_redis_enable_server`](../db.lm2#L13939):**
 
 ```lm2
-db\redis\apr_util\redis_enable_server(rc := input_rc; rs := input_rs)
+db\redis\apr_util\redis_enable_server(input_rc input_rs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6231,11 +6233,11 @@ db\redis\apr_util\redis_enable_server(rc := input_rc; rs := input_rs)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rc` | `apr_redis_t *` | Используемый клиентский object Redis |
-| `host` | `const char *` | Имя хоста сервера |
-| `port` | `apr_port_t` | Порт сервера |
+| `rc` | `@c.apr_redis_t` | Используемый клиентский object Redis |
+| `host` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Имя хоста сервера |
+| `port` | `c.apr_port_t` | Порт сервера |
 
 ```c
 APU_DECLARE ( apr_redis_server_t * ) apr_redis_find_server ( apr_redis_t * rc , const char * host , apr_port_t port )
@@ -6245,10 +6247,10 @@ APU_DECLARE ( apr_redis_server_t * ) apr_redis_find_server ( apr_redis_t * rc , 
 
 **Результат:** Сервер с совпадающим именем хоста и портом или NULL, если ничего не найдено.
 
-**Форма вызова:**
+**Форма вызова [`apr_redis_find_server`](../db.lm2#L13783):**
 
 ```lm2
-db\redis\apr_util\redis_find_server(rc := input_rc; host := input_host; port := input_port)
+db\redis\apr_util\redis_find_server(input_rc input_host input_port)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6261,10 +6263,10 @@ db\redis\apr_util\redis_find_server(rc := input_rc; host := input_host; port := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rc` | `apr_redis_t *` | Используемый клиентский object Redis |
-| `hash` | `const apr_uint32_t` | Хешированное значение ключа |
+| `rc` | `@c.apr_redis_t` | Используемый клиентский object Redis |
+| `hash` | `c.lmx_platform_extra_apr_util_readonly_apr_uint32_t_c6a7dbd178` | Хешированное значение ключа |
 
 ```c
 APU_DECLARE ( apr_redis_server_t * ) apr_redis_find_server_hash ( apr_redis_t * rc , const apr_uint32_t hash )
@@ -6276,10 +6278,10 @@ APU_DECLARE ( apr_redis_server_t * ) apr_redis_find_server_hash ( apr_redis_t * 
 
 см.: apr_redis_hash
 
-**Форма вызова:**
+**Форма вызова [`apr_redis_find_server_hash`](../db.lm2#L13767):**
 
 ```lm2
-db\redis\apr_util\redis_find_server_hash(rc := input_rc; hash := input_hash)
+db\redis\apr_util\redis_find_server_hash(input_rc input_hash)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6292,11 +6294,11 @@ db\redis\apr_util\redis_find_server_hash(rc := input_rc; hash := input_hash)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `baton` | `void *` | Параметр исходного C-объявления. |
-| `rc` | `apr_redis_t *` | Параметр исходного C-объявления. |
-| `hash` | `const apr_uint32_t` | Параметр исходного C-объявления. |
+| `baton` | `@` | — |
+| `rc` | `@c.apr_redis_t` | — |
+| `hash` | `c.lmx_platform_extra_apr_util_readonly_apr_uint32_t_c6a7dbd178` | — |
 
 ```c
 APU_DECLARE ( apr_redis_server_t * ) apr_redis_find_server_hash_default ( void * baton , apr_redis_t * rc , const apr_uint32_t hash )
@@ -6306,10 +6308,10 @@ APU_DECLARE ( apr_redis_server_t * ) apr_redis_find_server_hash_default ( void *
 
 **Native result:** `apr_redis_server_t *`.
 
-**Форма вызова:**
+**Форма вызова [`apr_redis_find_server_hash_default`](../db.lm2#L13671):**
 
 ```lm2
-db\redis\apr_util\redis_find_server_hash_default(baton := input_baton; rc := input_rc; hash := input_hash)
+db\redis\apr_util\redis_find_server_hash_default(input_baton input_rc input_hash)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6322,14 +6324,14 @@ db\redis\apr_util\redis_find_server_hash_default(baton := input_baton; rc := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rc` | `apr_redis_t *` | клиент для использования |
-| `p` | `apr_pool_t *` | Бассейн для использования |
-| `key` | `const char *` | string с нулевым завершением, содержащая ключ |
-| `baton` | `char * *` | местоположение выделенного значения |
-| `len` | `apr_size_t *` | длина данных на эстафете |
-| `flags` | `apr_uint16_t *` | любые flag, установленные клиентом для этого ключа |
+| `rc` | `@c.apr_redis_t` | клиент для использования |
+| `p` | `@c.apr_pool_t` | Бассейн для использования |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string с нулевым завершением, содержащая ключ |
+| `baton` | `@@char` | местоположение выделенного значения |
+| `len` | `@c.apr_size_t` | длина данных на эстафете |
+| `flags` | `@c.apr_uint16_t` | любые flag, установленные клиентом для этого ключа |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_getp ( apr_redis_t * rc , apr_pool_t * p , const char * key , char * * baton , apr_size_t * len , apr_uint16_t * flags )
@@ -6339,10 +6341,10 @@ APU_DECLARE ( apr_status_t ) apr_redis_getp ( apr_redis_t * rc , apr_pool_t * p 
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_redis_getp`](../db.lm2#L13902):**
 
 ```lm2
-db\redis\apr_util\redis_getp(rc := input_rc; p := input_p; key := input_key; baton := input_baton; len := input_len; flags := input_flags)
+db\redis\apr_util\redis_getp(input_rc input_p input_key input_baton input_len input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6355,11 +6357,11 @@ db\redis\apr_util\redis_getp(rc := input_rc; p := input_p; key := input_key; bat
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rc` | `apr_redis_t *` | Используемый клиентский object Redis |
-| `data` | `const char *` | Данные, подлежащие хешированию |
-| `data_len` | `const apr_size_t` | Длина данных для использования |
+| `rc` | `@c.apr_redis_t` | Используемый клиентский object Redis |
+| `data` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Данные, подлежащие хешированию |
+| `data_len` | `c.lmx_platform_extra_apr_util_readonly_apr_size_t_9a1a14849c` | Длина данных для использования |
 
 ```c
 APU_DECLARE ( apr_uint32_t ) apr_redis_hash ( apr_redis_t * rc , const char * data , const apr_size_t data_len )
@@ -6369,10 +6371,10 @@ APU_DECLARE ( apr_uint32_t ) apr_redis_hash ( apr_redis_t * rc , const char * da
 
 **Результат:** crc32 хеш данных
 
-**Форма вызова:**
+**Форма вызова [`apr_redis_hash`](../db.lm2#L13845):**
 
 ```lm2
-db\redis\apr_util\redis_hash(rc := input_rc; data := input_data; data_len := input_data_len)
+db\redis\apr_util\redis_hash(input_rc input_data input_data_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6385,11 +6387,11 @@ db\redis\apr_util\redis_hash(rc := input_rc; data := input_data; data_len := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `baton` | `void *` | Параметр исходного C-объявления. |
-| `data` | `const char *` | Параметр исходного C-объявления. |
-| `data_len` | `const apr_size_t` | Параметр исходного C-объявления. |
+| `baton` | `@` | — |
+| `data` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | — |
+| `data_len` | `c.lmx_platform_extra_apr_util_readonly_apr_size_t_9a1a14849c` | — |
 
 ```c
 APU_DECLARE ( apr_uint32_t ) apr_redis_hash_crc32 ( void * baton , const char * data , const apr_size_t data_len )
@@ -6399,10 +6401,10 @@ APU_DECLARE ( apr_uint32_t ) apr_redis_hash_crc32 ( void * baton , const char * 
 
 **Native result:** `apr_uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_redis_hash_crc32`](../db.lm2#L13648):**
 
 ```lm2
-db\redis\apr_util\redis_hash_crc32(baton := input_baton; data := input_data; data_len := input_data_len)
+db\redis\apr_util\redis_hash_crc32(input_baton input_data input_data_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6415,11 +6417,11 @@ db\redis\apr_util\redis_hash_crc32(baton := input_baton; data := input_data; dat
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `baton` | `void *` | Параметр исходного C-объявления. |
-| `data` | `const char *` | Параметр исходного C-объявления. |
-| `data_len` | `const apr_size_t` | Параметр исходного C-объявления. |
+| `baton` | `@` | — |
+| `data` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | — |
+| `data_len` | `c.lmx_platform_extra_apr_util_readonly_apr_size_t_9a1a14849c` | — |
 
 ```c
 APU_DECLARE ( apr_uint32_t ) apr_redis_hash_default ( void * baton , const char * data , const apr_size_t data_len )
@@ -6429,10 +6431,10 @@ APU_DECLARE ( apr_uint32_t ) apr_redis_hash_default ( void * baton , const char 
 
 **Native result:** `apr_uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_redis_hash_default`](../db.lm2#L13656):**
 
 ```lm2
-db\redis\apr_util\redis_hash_default(baton := input_baton; data := input_data; data_len := input_data_len)
+db\redis\apr_util\redis_hash_default(input_baton input_data input_data_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6445,12 +6447,12 @@ db\redis\apr_util\redis_hash_default(baton := input_baton; data := input_data; d
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rc` | `apr_redis_t *` | клиент для использования |
-| `key` | `const char *` | string с нулевым завершением, содержащая ключ |
-| `inc` | `apr_int32_t` | число, на которое нужно увеличить |
-| `new_value` | `apr_uint32_t *` | новое значение после увеличения |
+| `rc` | `@c.apr_redis_t` | клиент для использования |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string с нулевым завершением, содержащая ключ |
+| `inc` | `c.apr_int32_t` | число, на которое нужно увеличить |
+| `new_value` | `@c.apr_uint32_t` | новое значение после увеличения |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_incr ( apr_redis_t * rc , const char * key , apr_int32_t inc , apr_uint32_t * new_value )
@@ -6460,10 +6462,10 @@ APU_DECLARE ( apr_status_t ) apr_redis_incr ( apr_redis_t * rc , const char * ke
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_redis_incr`](../db.lm2#L13828):**
 
 ```lm2
-db\redis\apr_util\redis_incr(rc := input_rc; key := input_key; inc := input_inc; new_value := input_new_value)
+db\redis\apr_util\redis_incr(input_rc input_key input_inc input_new_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6476,11 +6478,11 @@ db\redis\apr_util\redis_incr(rc := input_rc; key := input_key; inc := input_inc;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rs` | `apr_redis_server_t *` | сервер для запроса |
-| `p` | `apr_pool_t *` | Пул для выделения ответа из |
-| `baton` | `char * *` | место для хранения string ответа сервера INFO |
+| `rs` | `@c.apr_redis_server_t` | сервер для запроса |
+| `p` | `@c.apr_pool_t` | Пул для выделения ответа из |
+| `baton` | `@@char` | место для хранения string ответа сервера INFO |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_info ( apr_redis_server_t * rs , apr_pool_t * p , char * * baton )
@@ -6490,10 +6492,10 @@ APU_DECLARE ( apr_status_t ) apr_redis_info ( apr_redis_server_t * rs , apr_pool
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_redis_info`](../db.lm2#L13745):**
 
 ```lm2
-db\redis\apr_util\redis_info(rs := input_rs; p := input_p; baton := input_baton)
+db\redis\apr_util\redis_info(input_rs input_p input_baton)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6506,12 +6508,12 @@ db\redis\apr_util\redis_info(rs := input_rs; p := input_p; baton := input_baton)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rc` | `apr_redis_t *` | клиент для использования |
-| `temp_pool` | `apr_pool_t *` | Пул, используемый для временных выделений. Может быть очищен внутри этого вызова. |
-| `data_pool` | `apr_pool_t *` | Пул, используемый для распределения данных для возвращаемых значений. |
-| `values` | `apr_hash_t *` | хэш apr_redis_value_t, ключевой string, содержит результат вызова multiget. |
+| `rc` | `@c.apr_redis_t` | клиент для использования |
+| `temp_pool` | `@c.apr_pool_t` | Пул, используемый для временных выделений. Может быть очищен внутри этого вызова. |
+| `data_pool` | `@c.apr_pool_t` | Пул, используемый для распределения данных для возвращаемых значений. |
+| `values` | `@c.apr_hash_t` | хэш apr_redis_value_t, ключевой string, содержит результат вызова multiget. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_multgetp ( apr_redis_t * rc , apr_pool_t * temp_pool , apr_pool_t * data_pool , apr_hash_t * values )
@@ -6521,10 +6523,10 @@ APU_DECLARE ( apr_status_t ) apr_redis_multgetp ( apr_redis_t * rc , apr_pool_t 
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_redis_multgetp`](../db.lm2#L13919):**
 
 ```lm2
-db\redis\apr_util\redis_multgetp(rc := input_rc; temp_pool := input_temp_pool; data_pool := input_data_pool; values := input_values)
+db\redis\apr_util\redis_multgetp(input_rc input_temp_pool input_data_pool input_values)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6537,9 +6539,9 @@ db\redis\apr_util\redis_multgetp(rc := input_rc; temp_pool := input_temp_pool; d
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rs` | `apr_redis_server_t *` | Сервер для проверки связи |
+| `rs` | `@c.apr_redis_server_t` | Сервер для проверки связи |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_ping ( apr_redis_server_t * rs )
@@ -6549,10 +6551,10 @@ APU_DECLARE ( apr_status_t ) apr_redis_ping ( apr_redis_server_t * rs )
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_redis_ping`](../db.lm2#L13962):**
 
 ```lm2
-db\redis\apr_util\redis_ping(rs := input_rs)
+db\redis\apr_util\redis_ping(input_rs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6565,17 +6567,17 @@ db\redis\apr_util\redis_ping(rs := input_rs)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `apr_pool_t *` | Бассейн для использования |
-| `host` | `const char *` | имя хоста сервера |
-| `port` | `apr_port_t` | порт сервера |
-| `min` | `apr_uint32_t` | минимальное количество клиентских socket для открытия |
-| `smax` | `apr_uint32_t` | мягкое максимальное количество клиентских подключений для открытия |
-| `max` | `apr_uint32_t` | жесткое максимальное количество клиентских подключений |
-| `ttl` | `apr_uint32_t` | время жизни в микросекундах клиентского соединения |
-| `rwto` | `apr_uint32_t` | значение timeout чтения/записи в секундах клиентского соединения |
-| `ns` | `apr_redis_server_t * *` | расположение нового object сервера |
+| `p` | `@c.apr_pool_t` | Бассейн для использования |
+| `host` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | имя хоста сервера |
+| `port` | `c.apr_port_t` | порт сервера |
+| `min` | `c.apr_uint32_t` | минимальное количество клиентских socket для открытия |
+| `smax` | `c.apr_uint32_t` | мягкое максимальное количество клиентских подключений для открытия |
+| `max` | `c.apr_uint32_t` | жесткое максимальное количество клиентских подключений |
+| `ttl` | `c.apr_uint32_t` | время жизни в микросекундах клиентского соединения |
+| `rwto` | `c.apr_uint32_t` | значение timeout чтения/записи в секундах клиентского соединения |
+| `ns` | `@@c.apr_redis_server_t` | расположение нового object сервера |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_server_create ( apr_pool_t * p , const char * host , apr_port_t port , apr_uint32_t min , apr_uint32_t smax , apr_uint32_t max , apr_uint32_t ttl , apr_uint32_t rwto , apr_redis_server_t * * ns )
@@ -6587,10 +6589,10 @@ APU_DECLARE ( apr_status_t ) apr_redis_server_create ( apr_pool_t * p , const ch
 
 см.: apr_reslist_create
 
-**Форма вызова:**
+**Форма вызова [`apr_redis_server_create`](../db.lm2#L13715):**
 
 ```lm2
-db\redis\apr_util\redis_server_create(p := input_p; host := input_host; port := input_port; min := input_min; smax := input_smax; max := input_max; ttl := input_ttl; rwto := input_rwto; ns := input_ns)
+db\redis\apr_util\redis_server_create(input_p input_host input_port input_min input_smax input_max input_ttl input_rwto input_ns)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6603,13 +6605,13 @@ db\redis\apr_util\redis_server_create(p := input_p; host := input_host; port := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rc` | `apr_redis_t *` | клиент для использования |
-| `key` | `const char *` | string с нулевым завершением, содержащая ключ |
-| `baton` | `char *` | данные для хранения на сервере |
-| `data_size` | `const apr_size_t` | длина данных на эстафете |
-| `flags` | `apr_uint16_t` | любые flag, установленные клиентом для этого ключа |
+| `rc` | `@c.apr_redis_t` | клиент для использования |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string с нулевым завершением, содержащая ключ |
+| `baton` | `@char` | данные для хранения на сервере |
+| `data_size` | `c.lmx_platform_extra_apr_util_readonly_apr_size_t_9a1a14849c` | длина данных на эстафете |
+| `flags` | `c.apr_uint16_t` | любые flag, установленные клиентом для этого ключа |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_set ( apr_redis_t * rc , const char * key , char * baton , const apr_size_t data_size , apr_uint16_t flags )
@@ -6619,10 +6621,10 @@ APU_DECLARE ( apr_status_t ) apr_redis_set ( apr_redis_t * rc , const char * key
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_redis_set`](../db.lm2#L13802):**
 
 ```lm2
-db\redis\apr_util\redis_set(rc := input_rc; key := input_key; baton := input_baton; data_size := input_data_size; flags := input_flags)
+db\redis\apr_util\redis_set(input_rc input_key input_baton input_data_size input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6635,14 +6637,14 @@ db\redis\apr_util\redis_set(rc := input_rc; key := input_key; baton := input_bat
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rc` | `apr_redis_t *` | клиент для использования |
-| `key` | `const char *` | string с нулевым завершением, содержащая ключ |
-| `baton` | `char *` | данные для хранения на сервере |
-| `data_size` | `const apr_size_t` | длина данных на эстафете |
-| `timeout` | `apr_uint32_t` | время в секундах, в течение которого данные будут жить на сервере |
-| `flags` | `apr_uint16_t` | любые flag, установленные клиентом для этого ключа |
+| `rc` | `@c.apr_redis_t` | клиент для использования |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string с нулевым завершением, содержащая ключ |
+| `baton` | `@char` | данные для хранения на сервере |
+| `data_size` | `c.lmx_platform_extra_apr_util_readonly_apr_size_t_9a1a14849c` | длина данных на эстафете |
+| `timeout` | `c.apr_uint32_t` | время в секундах, в течение которого данные будут жить на сервере |
+| `flags` | `c.apr_uint16_t` | любые flag, установленные клиентом для этого ключа |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_setex ( apr_redis_t * rc , const char * key , char * baton , const apr_size_t data_size , apr_uint32_t timeout , apr_uint16_t flags )
@@ -6652,10 +6654,10 @@ APU_DECLARE ( apr_status_t ) apr_redis_setex ( apr_redis_t * rc , const char * k
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_redis_setex`](../db.lm2#L13881):**
 
 ```lm2
-db\redis\apr_util\redis_setex(rc := input_rc; key := input_key; baton := input_baton; data_size := input_data_size; timeout := input_timeout; flags := input_flags)
+db\redis\apr_util\redis_setex(input_rc input_key input_baton input_data_size input_timeout input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6668,11 +6670,11 @@ db\redis\apr_util\redis_setex(rc := input_rc; key := input_key; baton := input_b
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rs` | `apr_redis_server_t *` | сервер для запроса |
-| `p` | `apr_pool_t *` | Пул для выделения ответа из |
-| `stats` | `apr_redis_stats_t * *` | расположение новой structure статистики |
+| `rs` | `@c.apr_redis_server_t` | сервер для запроса |
+| `p` | `@c.apr_pool_t` | Пул для выделения ответа из |
+| `stats` | `@@c.apr_redis_stats_t` | расположение новой structure статистики |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_stats ( apr_redis_server_t * rs , apr_pool_t * p , apr_redis_stats_t * * stats )
@@ -6682,10 +6684,10 @@ APU_DECLARE ( apr_status_t ) apr_redis_stats ( apr_redis_server_t * rs , apr_poo
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_redis_stats`](../db.lm2#L13730):**
 
 ```lm2
-db\redis\apr_util\redis_stats(rs := input_rs; p := input_p; stats := input_stats)
+db\redis\apr_util\redis_stats(input_rs input_p input_stats)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6698,11 +6700,11 @@ db\redis\apr_util\redis_stats(rs := input_rs; p := input_p; stats := input_stats
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rs` | `apr_redis_server_t *` | сервер для запроса |
-| `p` | `apr_pool_t *` | Пул для выделения ответа из |
-| `baton` | `char * *` | место для хранения string версии сервера |
+| `rs` | `@c.apr_redis_server_t` | сервер для запроса |
+| `p` | `@c.apr_pool_t` | Пул для выделения ответа из |
+| `baton` | `@@char` | место для хранения string версии сервера |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_version ( apr_redis_server_t * rs , apr_pool_t * p , char * * baton )
@@ -6712,10 +6714,10 @@ APU_DECLARE ( apr_status_t ) apr_redis_version ( apr_redis_server_t * rs , apr_p
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_redis_version`](../db.lm2#L13753):**
 
 ```lm2
-db\redis\apr_util\redis_version(rs := input_rs; p := input_p; baton := input_baton)
+db\redis\apr_util\redis_version(input_rs input_p input_baton)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6728,10 +6730,10 @@ db\redis\apr_util\redis_version(rs := input_rs; p := input_p; baton := input_bat
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reslist` | `apr_reslist_t *` | Список ресурсов. |
-| `resource` | `void * *` | Адрес, по которому будет храниться pointer на ресурс. |
+| `reslist` | `@c.apr_reslist_t` | Список ресурсов. |
+| `resource` | `@@` | Адрес, по которому будет храниться pointer на ресурс. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_reslist_acquire ( apr_reslist_t * reslist , void * * resource )
@@ -6741,10 +6743,10 @@ APU_DECLARE ( apr_status_t ) apr_reslist_acquire ( apr_reslist_t * reslist , voi
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_reslist_acquire`](../seq.lm2#L1531):**
 
 ```lm2
-seq\apr_util\reslist_acquire(reslist := input_reslist; resource := input_resource)
+seq\apr_util\reslist_acquire(input_reslist input_resource)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6757,9 +6759,9 @@ seq\apr_util\reslist_acquire(reslist := input_reslist; resource := input_resourc
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reslist` | `apr_reslist_t *` | Список ресурсов. |
+| `reslist` | `@c.apr_reslist_t` | Список ресурсов. |
 
 ```c
 APU_DECLARE ( apr_uint32_t ) apr_reslist_acquired_count ( apr_reslist_t * reslist )
@@ -6769,10 +6771,10 @@ APU_DECLARE ( apr_uint32_t ) apr_reslist_acquired_count ( apr_reslist_t * reslis
 
 **Native result:** `apr_uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_reslist_acquired_count`](../seq.lm2#L1790):**
 
 ```lm2
-seq\apr_util\reslist_acquired_count(reslist := input_reslist)
+seq\apr_util\reslist_acquired_count(input_reslist)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6785,10 +6787,10 @@ seq\apr_util\reslist_acquired_count(reslist := input_reslist)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reslist` | `apr_reslist_t *` | Список ресурсов. |
-| `mode` | `apr_uint32_t` | Режим порядка очистки  APR_RESLIST_CLEANUP_DEFAULT порядок очистки пула по умолчанию APR_RESLIST_CLEANUP_FIRST использовать предварительную очистку пула |
+| `reslist` | `@c.apr_reslist_t` | Список ресурсов. |
+| `mode` | `c.apr_uint32_t` | Режим порядка очистки  APR_RESLIST_CLEANUP_DEFAULT порядок очистки пула по умолчанию APR_RESLIST_CLEANUP_FIRST использовать предварительную очистку пула |
 
 ```c
 APU_DECLARE ( void ) apr_reslist_cleanup_order_set ( apr_reslist_t * reslist , apr_uint32_t mode )
@@ -6798,10 +6800,10 @@ APU_DECLARE ( void ) apr_reslist_cleanup_order_set ( apr_reslist_t * reslist , a
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`apr_reslist_cleanup_order_set`](../seq.lm2#L1496):**
 
 ```lm2
-seq\apr_util\reslist_cleanup_order_set(reslist := input_reslist; mode := input_mode)
+seq\apr_util\reslist_cleanup_order_set(input_reslist input_mode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6814,17 +6816,17 @@ seq\apr_util\reslist_cleanup_order_set(reslist := input_reslist; mode := input_m
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reslist` | `apr_reslist_t * *` | Адрес, по которому будет храниться pointer на новый список ресурсов. |
+| `reslist` | `@@c.apr_reslist_t` | Адрес, по которому будет храниться pointer на новый список ресурсов. |
 | `min` | `int` | Допускается минимальное количество доступных ресурсов. Zero создает новые ресурсы только тогда, когда это необходимо. |
 | `smax` | `int` | Ресурсы будут уничтожены во время обслуживания списка ресурсов, чтобы соответствовать этому максимальному ограничению, по мере истечения срока их действия (достижения срока жизни). |
 | `hmax` | `int` | Абсолютный максимальный предел общего количества ресурсов. |
-| `ttl` | `apr_interval_time_t` | Если ненулевое значение, задает максимальное время в микросекундах, в течение которого неиспользуемый ресурс действителен.  Любой ресурс, превысивший это время, будет уничтожен либо при обнаружении apr_reslist_acquire(), либо во время обслуживания пересписка. |
-| `con` | `apr_reslist_constructor` | Подпрограмма-конструктор, вызываемая для создания нового ресурса. |
-| `de` | `apr_reslist_destructor` | Процедура деструктора, вызываемая для уничтожения ресурса с истекшим сроком действия. |
-| `params` | `void *` | Передано конструктору и деконструктору |
-| `pool` | `apr_pool_t *` | Пул, из которого будет создан этот список ресурсов. Также тот же пул, который передается в процедуры конструктора и деструктора. |
+| `ttl` | `c.apr_interval_time_t` | Если ненулевое значение, задает максимальное время в микросекундах, в течение которого неиспользуемый ресурс действителен.  Любой ресурс, превысивший это время, будет уничтожен либо при обнаружении apr_reslist_acquire(), либо во время обслуживания пересписка. |
+| `con` | `c.apr_reslist_constructor` | Подпрограмма-конструктор, вызываемая для создания нового ресурса. |
+| `de` | `c.apr_reslist_destructor` | Процедура деструктора, вызываемая для уничтожения ресурса с истекшим сроком действия. |
+| `params` | `@` | Передано конструктору и деконструктору |
+| `pool` | `@c.apr_pool_t` | Пул, из которого будет создан этот список ресурсов. Также тот же пул, который передается в процедуры конструктора и деструктора. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_reslist_create ( apr_reslist_t * * reslist , int min , int smax , int hmax , apr_interval_time_t ttl , apr_reslist_constructor con , apr_reslist_destructor de , void * params , apr_pool_t * pool )
@@ -6834,10 +6836,10 @@ APU_DECLARE ( apr_status_t ) apr_reslist_create ( apr_reslist_t * * reslist , in
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_reslist_create`](../seq.lm2#L1592):**
 
 ```lm2
-seq\apr_util\reslist_create(reslist := input_reslist; min := input_min; smax := input_smax; hmax := input_hmax; ttl := input_ttl; con := input_con; de := input_de; params := input_params; pool := input_pool)
+seq\apr_util\reslist_create(input_reslist input_min input_smax input_hmax input_ttl input_con input_de input_params input_pool)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6850,9 +6852,9 @@ seq\apr_util\reslist_create(reslist := input_reslist; min := input_min; smax := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reslist` | `apr_reslist_t *` | Сопротивление, которое нужно уничтожить |
+| `reslist` | `@c.apr_reslist_t` | Сопротивление, которое нужно уничтожить |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_reslist_destroy ( apr_reslist_t * reslist )
@@ -6862,10 +6864,10 @@ APU_DECLARE ( apr_status_t ) apr_reslist_destroy ( apr_reslist_t * reslist )
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_reslist_destroy`](../seq.lm2#L1773):**
 
 ```lm2
-seq\apr_util\reslist_destroy(reslist := input_reslist)
+seq\apr_util\reslist_destroy(input_reslist)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6878,10 +6880,10 @@ seq\apr_util\reslist_destroy(reslist := input_reslist)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reslist` | `apr_reslist_t *` | Список ресурсов. |
-| `resource` | `void *` | Ресурс, который следует признать недействительным. |
+| `reslist` | `@c.apr_reslist_t` | Список ресурсов. |
+| `resource` | `@` | Ресурс, который следует признать недействительным. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_reslist_invalidate ( apr_reslist_t * reslist , void * resource )
@@ -6891,10 +6893,10 @@ APU_DECLARE ( apr_status_t ) apr_reslist_invalidate ( apr_reslist_t * reslist , 
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_reslist_invalidate`](../seq.lm2#L1510):**
 
 ```lm2
-seq\apr_util\reslist_invalidate(reslist := input_reslist; resource := input_resource)
+seq\apr_util\reslist_invalidate(input_reslist input_resource)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6907,9 +6909,9 @@ seq\apr_util\reslist_invalidate(reslist := input_reslist; resource := input_reso
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reslist` | `apr_reslist_t *` | Список ресурсов. |
+| `reslist` | `@c.apr_reslist_t` | Список ресурсов. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_reslist_maintain ( apr_reslist_t * reslist )
@@ -6919,10 +6921,10 @@ APU_DECLARE ( apr_status_t ) apr_reslist_maintain ( apr_reslist_t * reslist )
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_reslist_maintain`](../seq.lm2#L1780):**
 
 ```lm2
-seq\apr_util\reslist_maintain(reslist := input_reslist)
+seq\apr_util\reslist_maintain(input_reslist)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6935,10 +6937,10 @@ seq\apr_util\reslist_maintain(reslist := input_reslist)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reslist` | `apr_reslist_t *` | Список ресурсов. |
-| `resource` | `void *` | Ресурс для возврата в список. |
+| `reslist` | `@c.apr_reslist_t` | Список ресурсов. |
+| `resource` | `@` | Ресурс для возврата в список. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_reslist_release ( apr_reslist_t * reslist , void * resource )
@@ -6948,10 +6950,10 @@ APU_DECLARE ( apr_status_t ) apr_reslist_release ( apr_reslist_t * reslist , voi
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_reslist_release`](../seq.lm2#L1517):**
 
 ```lm2
-seq\apr_util\reslist_release(reslist := input_reslist; resource := input_resource)
+seq\apr_util\reslist_release(input_reslist input_resource)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6964,10 +6966,10 @@ seq\apr_util\reslist_release(reslist := input_reslist; resource := input_resourc
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reslist` | `apr_reslist_t *` | Список ресурсов. |
-| `timeout` | `apr_interval_time_t` | timeout ожидания. Ноль ждет вечно. |
+| `reslist` | `@c.apr_reslist_t` | Список ресурсов. |
+| `timeout` | `c.apr_interval_time_t` | timeout ожидания. Ноль ждет вечно. |
 
 ```c
 APU_DECLARE ( void ) apr_reslist_timeout_set ( apr_reslist_t * reslist , apr_interval_time_t timeout )
@@ -6977,10 +6979,10 @@ APU_DECLARE ( void ) apr_reslist_timeout_set ( apr_reslist_t * reslist , apr_int
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`apr_reslist_timeout_set`](../seq.lm2#L1481):**
 
 ```lm2
-seq\apr_util\reslist_timeout_set(reslist := input_reslist; timeout := input_timeout)
+seq\apr_util\reslist_timeout_set(input_reslist input_timeout)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6993,10 +6995,10 @@ seq\apr_util\reslist_timeout_set(reslist := input_reslist; timeout := input_time
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rmm` | `apr_rmm_t *` | Перемещаемый блок memory |
-| `entity` | `apr_rmm_off_t` | memory allocation для освобождения |
+| `rmm` | `@c.apr_rmm_t` | Перемещаемый блок memory |
+| `entity` | `c.apr_rmm_off_t` | memory allocation для освобождения |
 
 ```c
 APU_DECLARE ( void * ) apr_rmm_addr_get ( apr_rmm_t * rmm , apr_rmm_off_t entity )
@@ -7006,10 +7008,10 @@ APU_DECLARE ( void * ) apr_rmm_addr_get ( apr_rmm_t * rmm , apr_rmm_off_t entity
 
 **Результат:** адрес Адрес, выровненный по APR_ALIGN_DEFAULT.
 
-**Форма вызова:**
+**Форма вызова [`apr_rmm_addr_get`](../os.lm2#L3464):**
 
 ```lm2
-os\memory\apr_util\rmm_addr_get(rmm := input_rmm; entity := input_entity)
+os\memory\apr_util\rmm_addr_get(input_rmm input_entity)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7022,12 +7024,12 @@ os\memory\apr_util\rmm_addr_get(rmm := input_rmm; entity := input_entity)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rmm` | `apr_rmm_t * *` | Перемещаемый блок memory |
-| `lock` | `apr_anylock_t *` | apr_anylock_t соответствующего type замка. |
-| `membuf` | `void *` | Блок перемещаемой memory уже под управлением |
-| `cont` | `apr_pool_t *` | Пул для локального хранения и управления. |
+| `rmm` | `@@c.apr_rmm_t` | Перемещаемый блок memory |
+| `lock` | `@c.apr_anylock_t` | apr_anylock_t соответствующего type замка. |
+| `membuf` | `@` | Блок перемещаемой memory уже под управлением |
+| `cont` | `@c.apr_pool_t` | Пул для локального хранения и управления. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_rmm_attach ( apr_rmm_t * * rmm , apr_anylock_t * lock , void * membuf , apr_pool_t * cont )
@@ -7037,10 +7039,10 @@ APU_DECLARE ( apr_status_t ) apr_rmm_attach ( apr_rmm_t * * rmm , apr_anylock_t 
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_rmm_attach`](../os.lm2#L3549):**
 
 ```lm2
-os\memory\apr_util\rmm_attach(rmm := input_rmm; lock := input_lock; membuf := input_membuf; cont := input_cont)
+os\memory\apr_util\rmm_attach(input_rmm input_lock input_membuf input_cont)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7053,10 +7055,10 @@ os\memory\apr_util\rmm_attach(rmm := input_rmm; lock := input_lock; membuf := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rmm` | `apr_rmm_t *` | Перемещаемый блок memory |
-| `reqsize` | `apr_size_t` | Сколько memory выделить |
+| `rmm` | `@c.apr_rmm_t` | Перемещаемый блок memory |
+| `reqsize` | `c.apr_size_t` | Сколько memory выделить |
 
 ```c
 APU_DECLARE ( apr_rmm_off_t ) apr_rmm_calloc ( apr_rmm_t * rmm , apr_size_t reqsize )
@@ -7066,10 +7068,10 @@ APU_DECLARE ( apr_rmm_off_t ) apr_rmm_calloc ( apr_rmm_t * rmm , apr_size_t reqs
 
 **Native result:** `apr_rmm_off_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_rmm_calloc`](../os.lm2#L3477):**
 
 ```lm2
-os\memory\apr_util\rmm_calloc(rmm := input_rmm; reqsize := input_reqsize)
+os\memory\apr_util\rmm_calloc(input_rmm input_reqsize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7082,9 +7084,9 @@ os\memory\apr_util\rmm_calloc(rmm := input_rmm; reqsize := input_reqsize)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rmm` | `apr_rmm_t *` | Перемещаемый блок memory для уничтожения |
+| `rmm` | `@c.apr_rmm_t` | Перемещаемый блок memory для уничтожения |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_rmm_destroy ( apr_rmm_t * rmm )
@@ -7094,10 +7096,10 @@ APU_DECLARE ( apr_status_t ) apr_rmm_destroy ( apr_rmm_t * rmm )
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_rmm_destroy`](../os.lm2#L3560):**
 
 ```lm2
-os\memory\apr_util\rmm_destroy(rmm := input_rmm)
+os\memory\apr_util\rmm_destroy(input_rmm)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7110,9 +7112,9 @@ os\memory\apr_util\rmm_destroy(rmm := input_rmm)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rmm` | `apr_rmm_t *` | Перемещаемый блок memory, от которого можно отсоединиться. |
+| `rmm` | `@c.apr_rmm_t` | Перемещаемый блок memory, от которого можно отсоединиться. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_rmm_detach ( apr_rmm_t * rmm )
@@ -7122,10 +7124,10 @@ APU_DECLARE ( apr_status_t ) apr_rmm_detach ( apr_rmm_t * rmm )
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_rmm_detach`](../os.lm2#L3566):**
 
 ```lm2
-os\memory\apr_util\rmm_detach(rmm := input_rmm)
+os\memory\apr_util\rmm_detach(input_rmm)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7138,10 +7140,10 @@ os\memory\apr_util\rmm_detach(rmm := input_rmm)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rmm` | `apr_rmm_t *` | Перемещаемый блок memory |
-| `entity` | `apr_rmm_off_t` | memory allocation для освобождения |
+| `rmm` | `@c.apr_rmm_t` | Перемещаемый блок memory |
+| `entity` | `c.apr_rmm_off_t` | memory allocation для освобождения |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_rmm_free ( apr_rmm_t * rmm , apr_rmm_off_t entity )
@@ -7151,10 +7153,10 @@ APU_DECLARE ( apr_status_t ) apr_rmm_free ( apr_rmm_t * rmm , apr_rmm_off_t enti
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_rmm_free`](../os.lm2#L3451):**
 
 ```lm2
-os\memory\apr_util\rmm_free(rmm := input_rmm; entity := input_entity)
+os\memory\apr_util\rmm_free(input_rmm input_entity)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7167,13 +7169,13 @@ os\memory\apr_util\rmm_free(rmm := input_rmm; entity := input_entity)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rmm` | `apr_rmm_t * *` | Перемещаемый блок memory |
-| `lock` | `apr_anylock_t *` | apr_anylock_t соответствующего type замка или NULL, если lock не требуется. |
-| `membuf` | `void *` | Блок перемещаемой memory, которым нужно управлять. |
-| `memsize` | `apr_size_t` | Размер перемещаемого блока memory, которым нужно управлять. |
-| `cont` | `apr_pool_t *` | Пул для локального хранения и управления. |
+| `rmm` | `@@c.apr_rmm_t` | Перемещаемый блок memory |
+| `lock` | `@c.apr_anylock_t` | apr_anylock_t соответствующего type замка или NULL, если lock не требуется. |
+| `membuf` | `@` | Блок перемещаемой memory, которым нужно управлять. |
+| `memsize` | `c.apr_size_t` | Размер перемещаемого блока memory, которым нужно управлять. |
+| `cont` | `@c.apr_pool_t` | Пул для локального хранения и управления. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_rmm_init ( apr_rmm_t * * rmm , apr_anylock_t * lock , void * membuf , apr_size_t memsize , apr_pool_t * cont )
@@ -7183,10 +7185,10 @@ APU_DECLARE ( apr_status_t ) apr_rmm_init ( apr_rmm_t * * rmm , apr_anylock_t * 
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_rmm_init`](../os.lm2#L3532):**
 
 ```lm2
-os\memory\apr_util\rmm_init(rmm := input_rmm; lock := input_lock; membuf := input_membuf; memsize := input_memsize; cont := input_cont)
+os\memory\apr_util\rmm_init(input_rmm input_lock input_membuf input_memsize input_cont)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7199,10 +7201,10 @@ os\memory\apr_util\rmm_init(rmm := input_rmm; lock := input_lock; membuf := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rmm` | `apr_rmm_t *` | Перемещаемый блок memory |
-| `reqsize` | `apr_size_t` | Сколько memory выделить |
+| `rmm` | `@c.apr_rmm_t` | Перемещаемый блок memory |
+| `reqsize` | `c.apr_size_t` | Сколько memory выделить |
 
 ```c
 APU_DECLARE ( apr_rmm_off_t ) apr_rmm_malloc ( apr_rmm_t * rmm , apr_size_t reqsize )
@@ -7212,10 +7214,10 @@ APU_DECLARE ( apr_rmm_off_t ) apr_rmm_malloc ( apr_rmm_t * rmm , apr_size_t reqs
 
 **Native result:** `apr_rmm_off_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_rmm_malloc`](../os.lm2#L3484):**
 
 ```lm2
-os\memory\apr_util\rmm_malloc(rmm := input_rmm; reqsize := input_reqsize)
+os\memory\apr_util\rmm_malloc(input_rmm input_reqsize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7228,10 +7230,10 @@ os\memory\apr_util\rmm_malloc(rmm := input_rmm; reqsize := input_reqsize)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rmm` | `apr_rmm_t *` | Перемещаемый блок memory |
-| `entity` | `void *` | Физический адрес для преобразования в offset |
+| `rmm` | `@c.apr_rmm_t` | Перемещаемый блок memory |
+| `entity` | `@` | Физический адрес для преобразования в offset |
 
 ```c
 APU_DECLARE ( apr_rmm_off_t ) apr_rmm_offset_get ( apr_rmm_t * rmm , void * entity )
@@ -7241,10 +7243,10 @@ APU_DECLARE ( apr_rmm_off_t ) apr_rmm_offset_get ( apr_rmm_t * rmm , void * enti
 
 **Native result:** `apr_rmm_off_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_rmm_offset_get`](../os.lm2#L3497):**
 
 ```lm2
-os\memory\apr_util\rmm_offset_get(rmm := input_rmm; entity := input_entity)
+os\memory\apr_util\rmm_offset_get(input_rmm input_entity)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7257,7 +7259,7 @@ os\memory\apr_util\rmm_offset_get(rmm := input_rmm; entity := input_entity)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | Желаемое количество регионов alloc/calloc |
 
@@ -7269,10 +7271,10 @@ APU_DECLARE ( apr_size_t ) apr_rmm_overhead_get ( int n )
 
 **Native result:** `apr_size_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_rmm_overhead_get`](../os.lm2#L3438):**
 
 ```lm2
-os\memory\apr_util\rmm_overhead_get(n := input_n)
+os\memory\apr_util\rmm_overhead_get(input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7285,11 +7287,11 @@ os\memory\apr_util\rmm_overhead_get(n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rmm` | `apr_rmm_t *` | Перемещаемый блок memory |
-| `entity` | `void *` | memory allocation для перераспределения |
-| `reqsize` | `apr_size_t` | Новый размер |
+| `rmm` | `@c.apr_rmm_t` | Перемещаемый блок memory |
+| `entity` | `@` | memory allocation для перераспределения |
+| `reqsize` | `c.apr_size_t` | Новый размер |
 
 ```c
 APU_DECLARE ( apr_rmm_off_t ) apr_rmm_realloc ( apr_rmm_t * rmm , void * entity , apr_size_t reqsize )
@@ -7299,10 +7301,10 @@ APU_DECLARE ( apr_rmm_off_t ) apr_rmm_realloc ( apr_rmm_t * rmm , void * entity 
 
 **Native result:** `apr_rmm_off_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_rmm_realloc`](../os.lm2#L3512):**
 
 ```lm2
-os\memory\apr_util\rmm_realloc(rmm := input_rmm; entity := input_entity; reqsize := input_reqsize)
+os\memory\apr_util\rmm_realloc(input_rmm input_entity input_reqsize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7315,9 +7317,9 @@ os\memory\apr_util\rmm_realloc(rmm := input_rmm; entity := input_entity; reqsize
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `apr_sdbm_t *` | База данных, которую нужно закрыть |
+| `db` | `@c.apr_sdbm_t` | База данных, которую нужно закрыть |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_sdbm_close ( apr_sdbm_t * db )
@@ -7327,10 +7329,10 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_close ( apr_sdbm_t * db )
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_sdbm_close`](../db.lm2#L666):**
 
 ```lm2
-db\apr_util\sdbm_close(db := input_db)
+db\apr_util\sdbm_close(input_db)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7343,10 +7345,10 @@ db\apr_util\sdbm_close(db := input_db)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `apr_sdbm_t *` | База данных |
-| `key` | `const apr_sdbm_datum_t` | Ключевые данные record, которую нужно удалить |
+| `db` | `@c.apr_sdbm_t` | База данных |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_apr_sdbm_datum_t_9ac77b08d4` | Ключевые данные record, которую нужно удалить |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_sdbm_delete ( apr_sdbm_t * db , const apr_sdbm_datum_t key )
@@ -7356,10 +7358,10 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_delete ( apr_sdbm_t * db , const apr_sdbm_
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_sdbm_delete`](../db.lm2#L520):**
 
 ```lm2
-db\apr_util\sdbm_delete(db := input_db; key := input_key)
+db\apr_util\sdbm_delete(input_db input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7372,11 +7374,11 @@ db\apr_util\sdbm_delete(db := input_db; key := input_key)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `apr_sdbm_t *` | База данных |
-| `value` | `apr_sdbm_datum_t *` | Данные значения, полученные для этой record |
-| `key` | `apr_sdbm_datum_t` | Ключевые данные для поиска этой record |
+| `db` | `@c.apr_sdbm_t` | База данных |
+| `value` | `@c.apr_sdbm_datum_t` | Данные значения, полученные для этой record |
+| `key` | `c.apr_sdbm_datum_t` | Ключевые данные для поиска этой record |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_sdbm_fetch ( apr_sdbm_t * db , apr_sdbm_datum_t * value , apr_sdbm_datum_t key )
@@ -7386,10 +7388,10 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_fetch ( apr_sdbm_t * db , apr_sdbm_datum_t
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_sdbm_fetch`](../db.lm2#L573):**
 
 ```lm2
-db\apr_util\sdbm_fetch(db := input_db; value := input_value; key := input_key)
+db\apr_util\sdbm_fetch(input_db input_value input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7402,10 +7404,10 @@ db\apr_util\sdbm_fetch(db := input_db; value := input_value; key := input_key)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `apr_sdbm_t *` | База данных |
-| `key` | `apr_sdbm_datum_t *` | Ключевые данные первой record |
+| `db` | `@c.apr_sdbm_t` | База данных |
+| `key` | `@c.apr_sdbm_datum_t` | Ключевые данные первой record |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_sdbm_firstkey ( apr_sdbm_t * db , apr_sdbm_datum_t * key )
@@ -7415,10 +7417,10 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_firstkey ( apr_sdbm_t * db , apr_sdbm_datu
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_sdbm_firstkey`](../db.lm2#L551):**
 
 ```lm2
-db\apr_util\sdbm_firstkey(db := input_db; key := input_key)
+db\apr_util\sdbm_firstkey(input_db input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7431,9 +7433,9 @@ db\apr_util\sdbm_firstkey(db := input_db; key := input_key)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `apr_sdbm_t *` | База данных для lock |
+| `db` | `@c.apr_sdbm_t` | База данных для lock |
 | `type` | `int` | type замка  APR_FLOCK_SHARED APR_FLOCK_EXCLUSIVE |
 
 ```c
@@ -7444,10 +7446,10 @@ lock базы данных sdbm для одновременного выполн
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_sdbm_lock`](../db.lm2#L536):**
 
 ```lm2
-db\apr_util\sdbm_lock(db := input_db; type := input_type)
+db\apr_util\sdbm_lock(input_db input_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7460,10 +7462,10 @@ db\apr_util\sdbm_lock(db := input_db; type := input_type)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `apr_sdbm_t *` | База данных |
-| `key` | `apr_sdbm_datum_t *` | Ключевые данные следующей record |
+| `db` | `@c.apr_sdbm_t` | База данных |
+| `key` | `@c.apr_sdbm_datum_t` | Ключевые данные следующей record |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_sdbm_nextkey ( apr_sdbm_t * db , apr_sdbm_datum_t * key )
@@ -7473,10 +7475,10 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_nextkey ( apr_sdbm_t * db , apr_sdbm_datum
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_sdbm_nextkey`](../db.lm2#L558):**
 
 ```lm2
-db\apr_util\sdbm_nextkey(db := input_db; key := input_key)
+db\apr_util\sdbm_nextkey(input_db input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7489,13 +7491,13 @@ db\apr_util\sdbm_nextkey(db := input_db; key := input_key)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `apr_sdbm_t * *` | Недавно открытая база данных |
-| `name` | `const char *` | Файл sdbm, который нужно открыть |
-| `mode` | `apr_int32_t` | Значения flag (flag APR_READ и APR_BINARY являются неявными)  APR_WRITE открыть для доступа read-write APR_CREATE создать sdbm, если он не существует APR_TRUNCATE очистить содержимое sdbm APR_EXCL не удалось для APR_CREATE, если файл существует APR_DELONCLOSE удалить sdbm при закрытии APR_SHARELOCK поддерживает блокировку процесса/машины |
-| `perms` | `apr_fileperms_t` | Разрешения, к которым можно применить, если они созданы |
-| `p` | `apr_pool_t *` | Пул, который будет использоваться при создании sdbm |
+| `db` | `@@c.apr_sdbm_t` | Недавно открытая база данных |
+| `name` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Файл sdbm, который нужно открыть |
+| `mode` | `c.apr_int32_t` | Значения flag (flag APR_READ и APR_BINARY являются неявными)  APR_WRITE открыть для доступа read-write APR_CREATE создать sdbm, если он не существует APR_TRUNCATE очистить содержимое sdbm APR_EXCL не удалось для APR_CREATE, если файл существует APR_DELONCLOSE удалить sdbm при закрытии APR_SHARELOCK поддерживает блокировку процесса/машины |
+| `perms` | `c.apr_fileperms_t` | Разрешения, к которым можно применить, если они созданы |
+| `p` | `@c.apr_pool_t` | Пул, который будет использоваться при создании sdbm |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_sdbm_open ( apr_sdbm_t * * db , const char * name , apr_int32_t mode , apr_fileperms_t perms , apr_pool_t * p )
@@ -7505,10 +7507,10 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_open ( apr_sdbm_t * * db , const char * na
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_sdbm_open`](../db.lm2#L645):**
 
 ```lm2
-db\apr_util\sdbm_open(db := input_db; name := input_name; mode := input_mode; perms := input_perms; p := input_p)
+db\apr_util\sdbm_open(input_db input_name input_mode input_perms input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7521,9 +7523,9 @@ db\apr_util\sdbm_open(db := input_db; name := input_name; mode := input_mode; pe
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `apr_sdbm_t *` | База данных для тестирования |
+| `db` | `@c.apr_sdbm_t` | База данных для тестирования |
 
 ```c
 APU_DECLARE ( int ) apr_sdbm_rdonly ( apr_sdbm_t * db )
@@ -7533,10 +7535,10 @@ APU_DECLARE ( int ) apr_sdbm_rdonly ( apr_sdbm_t * db )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`apr_sdbm_rdonly`](../db.lm2#L682):**
 
 ```lm2
-db\apr_util\sdbm_rdonly(db := input_db)
+db\apr_util\sdbm_rdonly(input_db)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7549,11 +7551,11 @@ db\apr_util\sdbm_rdonly(db := input_db)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `apr_sdbm_t *` | База данных |
-| `key` | `apr_sdbm_datum_t` | Ключевые данные для хранения этой record |
-| `value` | `apr_sdbm_datum_t` | Значение, которое нужно сохранить в этой record. |
+| `db` | `@c.apr_sdbm_t` | База данных |
+| `key` | `c.apr_sdbm_datum_t` | Ключевые данные для хранения этой record |
+| `value` | `c.apr_sdbm_datum_t` | Значение, которое нужно сохранить в этой record. |
 | `opt` | `int` | method, используемый для хранения record  APR_SDBM_INSERT возвращает ошибку, если record существует. APR_SDBM_REPLACE перезаписывает любую существующую record для ключа. |
 
 ```c
@@ -7564,10 +7566,10 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_store ( apr_sdbm_t * db , apr_sdbm_datum_t
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_sdbm_store`](../db.lm2#L507):**
 
 ```lm2
-db\apr_util\sdbm_store(db := input_db; key := input_key; value := input_value; opt := input_opt)
+db\apr_util\sdbm_store(input_db input_key input_value input_opt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7580,9 +7582,9 @@ db\apr_util\sdbm_store(db := input_db; key := input_key; value := input_value; o
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `apr_sdbm_t *` | База данных для разблокировки |
+| `db` | `@c.apr_sdbm_t` | База данных для разблокировки |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_sdbm_unlock ( apr_sdbm_t * db )
@@ -7592,10 +7594,10 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_unlock ( apr_sdbm_t * db )
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_sdbm_unlock`](../db.lm2#L672):**
 
 ```lm2
-db\apr_util\sdbm_unlock(db := input_db)
+db\apr_util\sdbm_unlock(input_db)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7608,11 +7610,11 @@ db\apr_util\sdbm_unlock(db := input_db)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `clear` | `const char *` | Открытый пароль |
+| `clear` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Открытый пароль |
 | `len` | `int` | Длина открытого текста пароля |
-| `out` | `char *` | Зашифрованный/закодированный пароль |
+| `out` | `@char` | Зашифрованный/закодированный пароль |
 
 ```c
 APU_DECLARE ( void ) apr_sha1_base64 ( const char * clear , int len , char * out )
@@ -7624,10 +7626,10 @@ APU_DECLARE ( void ) apr_sha1_base64 ( const char * clear , int len , char * out
 
 Примечание. Поддержка SHA1 полезна для целей миграции, но она менее безопасна, чем format пароля Apache, поскольку format пароля Apache (MD5) использует случайную соль из восьми символов для генерации одного из многих возможных хэшей для одного и того же пароля.  Netscape использует простой SHA1 без соли, поэтому один и тот же пароль всегда будет генерировать один и тот же хэш, что упрощает взлом, поскольку пространство поиска меньше.
 
-**Форма вызова:**
+**Форма вызова [`apr_sha1_base64`](../hash.lm2#L53):**
 
 ```lm2
-hash\apr_util\sha1_base64(clear := input_clear; len := input_len; out := input_out)
+hash\apr_util\sha1_base64(input_clear input_len input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7640,10 +7642,10 @@ hash\apr_util\sha1_base64(clear := input_clear; len := input_len; out := input_o
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `digest` | `unsigned char [ APR_SHA1_DIGESTSIZE ]` | output buffer, в котором будет храниться дайджест |
-| `context` | `apr_sha1_ctx_t *` | context для завершения |
+| `digest` | `c.lmx_platform_extra_apr_util_unsigned_char_APR_SHA1_DIGESTSIZE_c1656bda7a` | output buffer, в котором будет храниться дайджест |
+| `context` | `@c.apr_sha1_ctx_t` | context для завершения |
 
 ```c
 APU_DECLARE ( void ) apr_sha1_final ( unsigned char digest [ APR_SHA1_DIGESTSIZE ] , apr_sha1_ctx_t * context )
@@ -7653,10 +7655,10 @@ APU_DECLARE ( void ) apr_sha1_final ( unsigned char digest [ APR_SHA1_DIGESTSIZE
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`apr_sha1_final`](../hash.lm2#L190):**
 
 ```lm2
-hash\apr_util\sha1_final(digest := input_digest; context := input_context)
+hash\apr_util\sha1_final(input_digest input_context)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7669,9 +7671,9 @@ hash\apr_util\sha1_final(digest := input_digest; context := input_context)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `apr_sha1_ctx_t *` | context SHA для инициализации. |
+| `context` | `@c.apr_sha1_ctx_t` | context SHA для инициализации. |
 
 ```c
 APU_DECLARE ( void ) apr_sha1_init ( apr_sha1_ctx_t * context )
@@ -7681,10 +7683,10 @@ APU_DECLARE ( void ) apr_sha1_init ( apr_sha1_ctx_t * context )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`apr_sha1_init`](../hash.lm2#L364):**
 
 ```lm2
-hash\apr_util\sha1_init(context := input_context)
+hash\apr_util\sha1_init(input_context)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7697,11 +7699,11 @@ hash\apr_util\sha1_init(context := input_context)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `apr_sha1_ctx_t *` | context SHA1 для обновления. |
-| `input` | `const char *` | buffer, добавляемый в дайджест SHA. |
-| `inputLen` | `unsigned int` | Длина input buffer |
+| `context` | `@c.apr_sha1_ctx_t` | context SHA1 для обновления. |
+| `input` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | buffer, добавляемый в дайджест SHA. |
+| `inputLen` | `unsigned` | Длина input buffer |
 
 ```c
 APU_DECLARE ( void ) apr_sha1_update ( apr_sha1_ctx_t * context , const char * input , unsigned int inputLen )
@@ -7711,10 +7713,10 @@ APU_DECLARE ( void ) apr_sha1_update ( apr_sha1_ctx_t * context , const char * i
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`apr_sha1_update`](../hash.lm2#L318):**
 
 ```lm2
-hash\apr_util\sha1_update(context := input_context; input := input_input; inputLen := input_inputLen)
+hash\apr_util\sha1_update(input_context input_input input_inputLen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7727,11 +7729,11 @@ hash\apr_util\sha1_update(context := input_context; input := input_input; inputL
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `apr_sha1_ctx_t *` | context SHA1 для обновления. |
-| `input` | `const unsigned char *` | buffer, добавляемый в дайджест SHA. |
-| `inputLen` | `unsigned int` | Длина input buffer |
+| `context` | `@c.apr_sha1_ctx_t` | context SHA1 для обновления. |
+| `input` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_d7acc55f42` | buffer, добавляемый в дайджест SHA. |
+| `inputLen` | `unsigned` | Длина input buffer |
 
 ```c
 APU_DECLARE ( void ) apr_sha1_update_binary ( apr_sha1_ctx_t * context , const unsigned char * input , unsigned int inputLen )
@@ -7741,10 +7743,10 @@ APU_DECLARE ( void ) apr_sha1_update_binary ( apr_sha1_ctx_t * context , const u
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`apr_sha1_update_binary`](../hash.lm2#L332):**
 
 ```lm2
-hash\apr_util\sha1_update_binary(context := input_context; input := input_input; inputLen := input_inputLen)
+hash\apr_util\sha1_update_binary(input_context input_input input_inputLen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7757,13 +7759,13 @@ hash\apr_util\sha1_update_binary(context := input_context; input := input_input;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const void *` | Сообщение |
-| `len` | `apr_size_t` | Длина сообщения |
-| `key` | `const unsigned char [ APR_SIPHASH_KSIZE ]` | secret key |
-| `c` | `unsigned int` | Количество раундов сжатия |
-| `d` | `unsigned int` | Количество раундов финализации |
+| `src` | `c.lmx_platform_extra_apr_util_readonly_void_ea86e81ccc` | Сообщение |
+| `len` | `c.apr_size_t` | Длина сообщения |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_APR_SIPHASH_KSIZE_9527ebd656` | secret key |
+| `c` | `unsigned` | Количество раундов сжатия |
+| `d` | `unsigned` | Количество раундов финализации |
 
 ```c
 APU_DECLARE ( apr_uint64_t ) apr_siphash ( const void * src , apr_size_t len , const unsigned char key [ APR_SIPHASH_KSIZE ] , unsigned int c , unsigned int d )
@@ -7773,10 +7775,10 @@ APU_DECLARE ( apr_uint64_t ) apr_siphash ( const void * src , apr_size_t len , c
 
 **Результат:** Хэш-значение в виде 64-битного integer без знака.
 
-**Форма вызова:**
+**Форма вызова [`apr_siphash`](../hash.lm2#L122):**
 
 ```lm2
-hash\apr_util\siphash(src := input_src; len := input_len; key := input_key; c := input_c; d := input_d)
+hash\apr_util\siphash(input_src input_len input_key input_c input_d)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7789,11 +7791,11 @@ hash\apr_util\siphash(src := input_src; len := input_len; key := input_key; c :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const void *` | Сообщение для хеширования |
-| `len` | `apr_size_t` | Длина сообщения |
-| `key` | `const unsigned char [ APR_SIPHASH_KSIZE ]` | secret key |
+| `src` | `c.lmx_platform_extra_apr_util_readonly_void_ea86e81ccc` | Сообщение для хеширования |
+| `len` | `c.apr_size_t` | Длина сообщения |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_APR_SIPHASH_KSIZE_9527ebd656` | secret key |
 
 ```c
 APU_DECLARE ( apr_uint64_t ) apr_siphash24 ( const void * src , apr_size_t len , const unsigned char key [ APR_SIPHASH_KSIZE ] )
@@ -7803,10 +7805,10 @@ APU_DECLARE ( apr_uint64_t ) apr_siphash24 ( const void * src , apr_size_t len ,
 
 **Результат:** Хэш-значение в виде 64-битного integer без знака.
 
-**Форма вызова:**
+**Форма вызова [`apr_siphash24`](../hash.lm2#L91):**
 
 ```lm2
-hash\apr_util\siphash24(src := input_src; len := input_len; key := input_key)
+hash\apr_util\siphash24(input_src input_len input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7819,12 +7821,12 @@ hash\apr_util\siphash24(src := input_src; len := input_len; key := input_key)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `unsigned char [ APR_SIPHASH_DSIZE ]` | output buffer (или MAC) |
-| `src` | `const void *` | Сообщение |
-| `len` | `apr_size_t` | Длина сообщения |
-| `key` | `const unsigned char [ APR_SIPHASH_KSIZE ]` | secret key |
+| `out` | `c.lmx_platform_extra_apr_util_unsigned_char_APR_SIPHASH_DSIZE_a2a3e50cc2` | output buffer (или MAC) |
+| `src` | `c.lmx_platform_extra_apr_util_readonly_void_ea86e81ccc` | Сообщение |
+| `len` | `c.apr_size_t` | Длина сообщения |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_APR_SIPHASH_KSIZE_9527ebd656` | secret key |
 
 ```c
 APU_DECLARE ( void ) apr_siphash24_auth ( unsigned char out [ APR_SIPHASH_DSIZE ] , const void * src , apr_size_t len , const unsigned char key [ APR_SIPHASH_KSIZE ] )
@@ -7834,10 +7836,10 @@ APU_DECLARE ( void ) apr_siphash24_auth ( unsigned char out [ APR_SIPHASH_DSIZE 
 
 **Результат:** Хэш-значение в виде 64-битного integer без знака.
 
-**Форма вызова:**
+**Форма вызова [`apr_siphash24_auth`](../hash.lm2#L232):**
 
 ```lm2
-hash\apr_util\siphash24_auth(out := input_out; src := input_src; len := input_len; key := input_key)
+hash\apr_util\siphash24_auth(input_out input_src input_len input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7850,11 +7852,11 @@ hash\apr_util\siphash24_auth(out := input_out; src := input_src; len := input_le
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const void *` | Сообщение |
-| `len` | `apr_size_t` | Длина сообщения |
-| `key` | `const unsigned char [ APR_SIPHASH_KSIZE ]` | secret key |
+| `src` | `c.lmx_platform_extra_apr_util_readonly_void_ea86e81ccc` | Сообщение |
+| `len` | `c.apr_size_t` | Длина сообщения |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_APR_SIPHASH_KSIZE_9527ebd656` | secret key |
 
 ```c
 APU_DECLARE ( apr_uint64_t ) apr_siphash48 ( const void * src , apr_size_t len , const unsigned char key [ APR_SIPHASH_KSIZE ] )
@@ -7864,10 +7866,10 @@ APU_DECLARE ( apr_uint64_t ) apr_siphash48 ( const void * src , apr_size_t len ,
 
 **Результат:** Хэш-значение в виде 64-битного integer без знака.
 
-**Форма вызова:**
+**Форма вызова [`apr_siphash48`](../hash.lm2#L101):**
 
 ```lm2
-hash\apr_util\siphash48(src := input_src; len := input_len; key := input_key)
+hash\apr_util\siphash48(input_src input_len input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7880,12 +7882,12 @@ hash\apr_util\siphash48(src := input_src; len := input_len; key := input_key)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `unsigned char [ APR_SIPHASH_DSIZE ]` | output buffer (или MAC) |
-| `src` | `const void *` | Сообщение |
-| `len` | `apr_size_t` | Длина сообщения |
-| `key` | `const unsigned char [ APR_SIPHASH_KSIZE ]` | secret key |
+| `out` | `c.lmx_platform_extra_apr_util_unsigned_char_APR_SIPHASH_DSIZE_a2a3e50cc2` | output buffer (или MAC) |
+| `src` | `c.lmx_platform_extra_apr_util_readonly_void_ea86e81ccc` | Сообщение |
+| `len` | `c.apr_size_t` | Длина сообщения |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_APR_SIPHASH_KSIZE_9527ebd656` | secret key |
 
 ```c
 APU_DECLARE ( void ) apr_siphash48_auth ( unsigned char out [ APR_SIPHASH_DSIZE ] , const void * src , apr_size_t len , const unsigned char key [ APR_SIPHASH_KSIZE ] )
@@ -7895,10 +7897,10 @@ APU_DECLARE ( void ) apr_siphash48_auth ( unsigned char out [ APR_SIPHASH_DSIZE 
 
 **Результат:** Хэш-значение в виде 64-битного integer без знака.
 
-**Форма вызова:**
+**Форма вызова [`apr_siphash48_auth`](../hash.lm2#L244):**
 
 ```lm2
-hash\apr_util\siphash48_auth(out := input_out; src := input_src; len := input_len; key := input_key)
+hash\apr_util\siphash48_auth(input_out input_src input_len input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7911,14 +7913,14 @@ hash\apr_util\siphash48_auth(out := input_out; src := input_src; len := input_le
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `unsigned char [ APR_SIPHASH_DSIZE ]` | output buffer (или MAC) |
-| `src` | `const void *` | Сообщение |
-| `len` | `apr_size_t` | Длина сообщения |
-| `key` | `const unsigned char [ APR_SIPHASH_KSIZE ]` | secret key |
-| `c` | `unsigned int` | Количество раундов сжатия |
-| `d` | `unsigned int` | Количество раундов финализации |
+| `out` | `c.lmx_platform_extra_apr_util_unsigned_char_APR_SIPHASH_DSIZE_a2a3e50cc2` | output buffer (или MAC) |
+| `src` | `c.lmx_platform_extra_apr_util_readonly_void_ea86e81ccc` | Сообщение |
+| `len` | `c.apr_size_t` | Длина сообщения |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_APR_SIPHASH_KSIZE_9527ebd656` | secret key |
+| `c` | `unsigned` | Количество раундов сжатия |
+| `d` | `unsigned` | Количество раундов финализации |
 
 ```c
 APU_DECLARE ( void ) apr_siphash_auth ( unsigned char out [ APR_SIPHASH_DSIZE ] , const void * src , apr_size_t len , const unsigned char key [ APR_SIPHASH_KSIZE ] , unsigned int c , unsigned int d )
@@ -7928,10 +7930,10 @@ APU_DECLARE ( void ) apr_siphash_auth ( unsigned char out [ APR_SIPHASH_DSIZE ] 
 
 **Результат:** Хэш-значение в виде 64-битного integer без знака.
 
-**Форма вызова:**
+**Форма вызова [`apr_siphash_auth`](../hash.lm2#L213):**
 
 ```lm2
-hash\apr_util\siphash_auth(out := input_out; src := input_src; len := input_len; key := input_key; c := input_c; d := input_d)
+hash\apr_util\siphash_auth(input_out input_src input_len input_key input_c input_d)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7944,11 +7946,11 @@ hash\apr_util\siphash_auth(out := input_out; src := input_src; len := input_len;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pattern` | `const apr_strmatch_pattern *` | Узор |
-| `s` | `const char *` | string, в которой нужно искать шаблон |
-| `slen` | `apr_size_t` | Длина s (исключая нулевой терминатор) |
+| `pattern` | `c.lmx_platform_extra_apr_util_readonly_apr_strmatch_pattern_d4c6ed6562` | Узор |
+| `s` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string, в которой нужно искать шаблон |
+| `slen` | `c.apr_size_t` | Длина s (исключая нулевой терминатор) |
 
 ```c
 APU_DECLARE ( const char * ) apr_strmatch ( const apr_strmatch_pattern * pattern , const char * s , apr_size_t slen )
@@ -7958,10 +7960,10 @@ APU_DECLARE ( const char * ) apr_strmatch ( const apr_strmatch_pattern * pattern
 
 **Результат:** pointer на первый instance шаблона в s или NULL, если не найден.
 
-**Форма вызова:**
+**Форма вызова [`apr_strmatch`](../text.lm2#L7869):**
 
 ```lm2
-text\search\apr_util\strmatch(pattern := input_pattern; s := input_s; slen := input_slen)
+text\search\apr_util\strmatch(input_pattern input_s input_slen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7974,10 +7976,10 @@ text\search\apr_util\strmatch(pattern := input_pattern; s := input_s; slen := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `apr_pool_t *` | Пул, из которого можно выделить шаблон |
-| `s` | `const char *` | string шаблона |
+| `p` | `@c.apr_pool_t` | Пул, из которого можно выделить шаблон |
+| `s` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string шаблона |
 | `case_sensitive` | `int` | Должно ли сопоставление быть чувствительным к регистру |
 
 ```c
@@ -7988,10 +7990,10 @@ APU_DECLARE ( const apr_strmatch_pattern * ) apr_strmatch_precompile ( apr_pool_
 
 **Результат:** pointer на скомпилированный шаблон или NULL, если компиляция не удалась.
 
-**Форма вызова:**
+**Форма вызова [`apr_strmatch_precompile`](../text.lm2#L7885):**
 
 ```lm2
-text\search\apr_util\strmatch_precompile(p := input_p; s := input_s; case_sensitive := input_case_sensitive)
+text\search\apr_util\strmatch_precompile(input_p input_s input_case_sensitive)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8004,11 +8006,11 @@ text\search\apr_util\strmatch_precompile(p := input_p; s := input_s; case_sensit
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `apr_pool_t *` | Пул для выделения |
-| `hdr` | `apr_text_header *` | Текстовый заголовок, к которому нужно добавить |
-| `text` | `const char *` | Новый текст для добавления |
+| `p` | `@c.apr_pool_t` | Пул для выделения |
+| `hdr` | `@c.apr_text_header` | Текстовый заголовок, к которому нужно добавить |
+| `text` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Новый текст для добавления |
 
 ```c
 APU_DECLARE ( void ) apr_text_append ( apr_pool_t * p , apr_text_header * hdr , const char * text )
@@ -8018,10 +8020,10 @@ APU_DECLARE ( void ) apr_text_append ( apr_pool_t * p , apr_text_header * hdr , 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`apr_text_append`](../document.lm2#L96182):**
 
 ```lm2
-document\xml\apr_util\text_append(p := input_p; hdr := input_hdr; text := input_text)
+document\xml\apr_util\text_append(input_p input_hdr input_text)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8034,9 +8036,9 @@ document\xml\apr_util\text_append(p := input_p; hdr := input_hdr; text := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | thread pool |
+| `me` | `@c.apr_thread_pool_t` | thread pool |
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_busy_count ( apr_thread_pool_t * me )
@@ -8046,10 +8048,10 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_busy_count ( apr_thread_pool_t * me )
 
 **Результат:** Количество занятых thread
 
-**Форма вызова:**
+**Форма вызова [`apr_thread_pool_busy_count`](../os.lm2#L8503):**
 
 ```lm2
-os\thread\apr_util\thread_pool_busy_count(me := input_me)
+os\thread\apr_util\thread_pool_busy_count(input_me)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8062,12 +8064,12 @@ os\thread\apr_util\thread_pool_busy_count(me := input_me)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `apr_thread_pool_t * *` | pointer, в котором возвращается вновь созданный object apr_thread_pool или NULL, если создание thread pool завершается неудачей. |
-| `init_threads` | `apr_size_t` | Количество thread, которые будут созданы изначально. Это число также будет использоваться в качестве начального значения максимального количества простаивающих thread. |
-| `max_threads` | `apr_size_t` | Максимальное количество thread, которые можно создать |
-| `pool` | `apr_pool_t *` | Бассейн для использования |
+| `me` | `@@c.apr_thread_pool_t` | pointer, в котором возвращается вновь созданный object apr_thread_pool или NULL, если создание thread pool завершается неудачей. |
+| `init_threads` | `c.apr_size_t` | Количество thread, которые будут созданы изначально. Это число также будет использоваться в качестве начального значения максимального количества простаивающих thread. |
+| `max_threads` | `c.apr_size_t` | Максимальное количество thread, которые можно создать |
+| `pool` | `@c.apr_pool_t` | Бассейн для использования |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_thread_pool_create ( apr_thread_pool_t * * me , apr_size_t init_threads , apr_size_t max_threads , apr_pool_t * pool )
@@ -8077,10 +8079,10 @@ APU_DECLARE ( apr_status_t ) apr_thread_pool_create ( apr_thread_pool_t * * me ,
 
 **Результат:** APR_SUCCESS, если thread pool был создан успешно. В противном случае error code.
 
-**Форма вызова:**
+**Форма вызова [`apr_thread_pool_create`](../os.lm2#L8482):**
 
 ```lm2
-os\thread\apr_util\thread_pool_create(me := input_me; init_threads := input_init_threads; max_threads := input_max_threads; pool := input_pool)
+os\thread\apr_util\thread_pool_create(input_me input_init_threads input_max_threads input_pool)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8093,9 +8095,9 @@ os\thread\apr_util\thread_pool_create(me := input_me; init_threads := input_init
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | Параметр исходного C-объявления. |
+| `me` | `@c.apr_thread_pool_t` | — |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_thread_pool_destroy ( apr_thread_pool_t * me )
@@ -8105,10 +8107,10 @@ APU_DECLARE ( apr_status_t ) apr_thread_pool_destroy ( apr_thread_pool_t * me )
 
 **Результат:** APR_SUCCESS, если все thread остановлены.
 
-**Форма вызова:**
+**Форма вызова [`apr_thread_pool_destroy`](../os.lm2#L8583):**
 
 ```lm2
-os\thread\apr_util\thread_pool_destroy(me := input_me)
+os\thread\apr_util\thread_pool_destroy(input_me)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8121,9 +8123,9 @@ os\thread\apr_util\thread_pool_destroy(me := input_me)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | thread pool |
+| `me` | `@c.apr_thread_pool_t` | thread pool |
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_idle_count ( apr_thread_pool_t * me )
@@ -8133,10 +8135,10 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_idle_count ( apr_thread_pool_t * me )
 
 **Результат:** Количество простаивающих thread
 
-**Форма вызова:**
+**Форма вызова [`apr_thread_pool_idle_count`](../os.lm2#L8510):**
 
 ```lm2
-os\thread\apr_util\thread_pool_idle_count(me := input_me)
+os\thread\apr_util\thread_pool_idle_count(input_me)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8149,9 +8151,9 @@ os\thread\apr_util\thread_pool_idle_count(me := input_me)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | thread pool |
+| `me` | `@c.apr_thread_pool_t` | thread pool |
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_idle_max_get ( apr_thread_pool_t * me )
@@ -8161,10 +8163,10 @@ function доступа для максимального количества �
 
 **Результат:** Текущее максимальное количество
 
-**Форма вызова:**
+**Форма вызова [`apr_thread_pool_idle_max_get`](../os.lm2#L8517):**
 
 ```lm2
-os\thread\apr_util\thread_pool_idle_max_get(me := input_me)
+os\thread\apr_util\thread_pool_idle_max_get(input_me)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8177,10 +8179,10 @@ os\thread\apr_util\thread_pool_idle_max_get(me := input_me)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | thread pool |
-| `cnt` | `apr_size_t` | Число |
+| `me` | `@c.apr_thread_pool_t` | thread pool |
+| `cnt` | `c.apr_size_t` | Число |
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_idle_max_set ( apr_thread_pool_t * me , apr_size_t cnt )
@@ -8190,10 +8192,10 @@ function доступа для максимального количества �
 
 **Результат:** Количество остановленных thread.
 
-**Форма вызова:**
+**Форма вызова [`apr_thread_pool_idle_max_set`](../os.lm2#L8361):**
 
 ```lm2
-os\thread\apr_util\thread_pool_idle_max_set(me := input_me; cnt := input_cnt)
+os\thread\apr_util\thread_pool_idle_max_set(input_me input_cnt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8206,9 +8208,9 @@ os\thread\apr_util\thread_pool_idle_max_set(me := input_me; cnt := input_cnt)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | Параметр исходного C-объявления. |
+| `me` | `@c.apr_thread_pool_t` | thread pool |
 
 ```c
 APU_DECLARE ( apr_interval_time_t ) apr_thread_pool_idle_wait_get ( apr_thread_pool_t * me )
@@ -8216,17 +8218,15 @@ APU_DECLARE ( apr_interval_time_t ) apr_thread_pool_idle_wait_get ( apr_thread_p
 
 **Native result:** `apr_interval_time_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_thread_pool_idle_wait_get`](../os.lm2#L8492):**
 
 ```lm2
-os\thread\apr_util\thread_pool_idle_wait_get(me := input_me)
+os\thread\apr_util\thread_pool_idle_wait_get(input_me)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [apr_thread_pool.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L258)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [apr_thread_pool.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L258) · [apr_thread_pool.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L254)
 
 
 <a id="method-capi_63de5dbbfd2ba162"></a>
@@ -8234,10 +8234,10 @@ os\thread\apr_util\thread_pool_idle_wait_get(me := input_me)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | Параметр исходного C-объявления. |
-| `timeout` | `apr_interval_time_t` | Параметр исходного C-объявления. |
+| `me` | `@c.apr_thread_pool_t` | thread pool |
+| `timeout` | `c.apr_interval_time_t` | Число microseconds, которое idle thread ждёт перед самоудалением. |
 
 ```c
 APU_DECLARE ( apr_interval_time_t ) apr_thread_pool_idle_wait_set ( apr_thread_pool_t * me , apr_interval_time_t timeout )
@@ -8245,17 +8245,15 @@ APU_DECLARE ( apr_interval_time_t ) apr_thread_pool_idle_wait_set ( apr_thread_p
 
 **Native result:** `apr_interval_time_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_thread_pool_idle_wait_set`](../os.lm2#L8346):**
 
 ```lm2
-os\thread\apr_util\thread_pool_idle_wait_set(me := input_me; timeout := input_timeout)
+os\thread\apr_util\thread_pool_idle_wait_set(input_me input_timeout)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [apr_thread_pool.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L248)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [apr_thread_pool.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L248) · [apr_thread_pool.h:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L242) · [apr_thread_pool.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L243)
 
 
 <a id="method-capi_d53e43e5987cda07"></a>
@@ -8263,13 +8261,13 @@ os\thread\apr_util\thread_pool_idle_wait_set(me := input_me; timeout := input_ti
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | thread pool |
-| `func` | `apr_thread_start_t` | function задачи |
-| `param` | `void *` | parameter для function задачи |
-| `priority` | `apr_byte_t` | Приоритет задачи. |
-| `owner` | `void *` | Владелец этой задачи. |
+| `me` | `@c.apr_thread_pool_t` | thread pool |
+| `func` | `c.apr_thread_start_t` | function задачи |
+| `param` | `@` | parameter для function задачи |
+| `priority` | `c.apr_byte_t` | Приоритет задачи. |
+| `owner` | `@` | Владелец этой задачи. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_thread_pool_push ( apr_thread_pool_t * me , apr_thread_start_t func , void * param , apr_byte_t priority , void * owner )
@@ -8279,10 +8277,10 @@ APU_DECLARE ( apr_status_t ) apr_thread_pool_push ( apr_thread_pool_t * me , apr
 
 **Результат:** APR_SUCCESS, если задача была запланирована успешно
 
-**Форма вызова:**
+**Форма вызова [`apr_thread_pool_push`](../os.lm2#L8402):**
 
 ```lm2
-os\thread\apr_util\thread_pool_push(me := input_me; func := input_func; param := input_param; priority := input_priority; owner := input_owner)
+os\thread\apr_util\thread_pool_push(input_me input_func input_param input_priority input_owner)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8295,13 +8293,13 @@ os\thread\apr_util\thread_pool_push(me := input_me; func := input_func; param :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | thread pool |
-| `func` | `apr_thread_start_t` | function задачи |
-| `param` | `void *` | parameter для function задачи |
-| `time` | `apr_interval_time_t` | Время в микросекундах |
-| `owner` | `void *` | Владелец этой задачи. |
+| `me` | `@c.apr_thread_pool_t` | thread pool |
+| `func` | `c.apr_thread_start_t` | function задачи |
+| `param` | `@` | parameter для function задачи |
+| `time` | `c.apr_interval_time_t` | Время в микросекундах |
+| `owner` | `@` | Владелец этой задачи. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_thread_pool_schedule ( apr_thread_pool_t * me , apr_thread_start_t func , void * param , apr_interval_time_t time , void * owner )
@@ -8311,10 +8309,10 @@ APU_DECLARE ( apr_status_t ) apr_thread_pool_schedule ( apr_thread_pool_t * me ,
 
 **Результат:** APR_SUCCESS, если задача была запланирована успешно
 
-**Форма вызова:**
+**Форма вызова [`apr_thread_pool_schedule`](../os.lm2#L8433):**
 
 ```lm2
-os\thread\apr_util\thread_pool_schedule(me := input_me; func := input_func; param := input_param; time := input_time; owner := input_owner)
+os\thread\apr_util\thread_pool_schedule(input_me input_func input_param input_time input_owner)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8327,9 +8325,9 @@ os\thread\apr_util\thread_pool_schedule(me := input_me; func := input_func; para
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | thread pool |
+| `me` | `@c.apr_thread_pool_t` | thread pool |
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_scheduled_tasks_count ( apr_thread_pool_t * me )
@@ -8339,10 +8337,10 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_scheduled_tasks_count ( apr_thread_po
 
 **Результат:** Количество запланированных задач в queue
 
-**Форма вызова:**
+**Форма вызова [`apr_thread_pool_scheduled_tasks_count`](../os.lm2#L8524):**
 
 ```lm2
-os\thread\apr_util\thread_pool_scheduled_tasks_count(me := input_me)
+os\thread\apr_util\thread_pool_scheduled_tasks_count(input_me)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8355,10 +8353,10 @@ os\thread\apr_util\thread_pool_scheduled_tasks_count(me := input_me)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `thd` | `apr_thread_t *` | thread выполняет задачу |
-| `owner` | `void * *` | pointer на получение владельца задачи. |
+| `thd` | `@c.apr_thread_t` | thread выполняет задачу |
+| `owner` | `@@` | pointer на получение владельца задачи. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_thread_pool_task_owner_get ( apr_thread_t * thd , void * * owner )
@@ -8368,10 +8366,10 @@ APU_DECLARE ( apr_status_t ) apr_thread_pool_task_owner_get ( apr_thread_t * thd
 
 **Результат:** APR_SUCCESS, если владелец найден успешно
 
-**Форма вызова:**
+**Форма вызова [`apr_thread_pool_task_owner_get`](../os.lm2#L8462):**
 
 ```lm2
-os\thread\apr_util\thread_pool_task_owner_get(thd := input_thd; owner := input_owner)
+os\thread\apr_util\thread_pool_task_owner_get(input_thd input_owner)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8384,10 +8382,10 @@ os\thread\apr_util\thread_pool_task_owner_get(thd := input_thd; owner := input_o
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | thread pool |
-| `owner` | `void *` | Владелец задачи |
+| `me` | `@c.apr_thread_pool_t` | thread pool |
+| `owner` | `@` | Владелец задачи |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_thread_pool_tasks_cancel ( apr_thread_pool_t * me , void * owner )
@@ -8399,10 +8397,10 @@ APU_DECLARE ( apr_status_t ) apr_thread_pool_tasks_cancel ( apr_thread_pool_t * 
 
 Примечание. function задачи не должна вызывать отмену, иначе function может зависнуть навсегда. function утверждает, если обнаруживает такой случай.
 
-**Форма вызова:**
+**Форма вызова [`apr_thread_pool_tasks_cancel`](../os.lm2#L8448):**
 
 ```lm2
-os\thread\apr_util\thread_pool_tasks_cancel(me := input_me; owner := input_owner)
+os\thread\apr_util\thread_pool_tasks_cancel(input_me input_owner)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8415,9 +8413,9 @@ os\thread\apr_util\thread_pool_tasks_cancel(me := input_me; owner := input_owner
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | thread pool |
+| `me` | `@c.apr_thread_pool_t` | thread pool |
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_tasks_count ( apr_thread_pool_t * me )
@@ -8427,10 +8425,10 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_tasks_count ( apr_thread_pool_t * me 
 
 **Результат:** Количество задач в queue
 
-**Форма вызова:**
+**Форма вызова [`apr_thread_pool_tasks_count`](../os.lm2#L8531):**
 
 ```lm2
-os\thread\apr_util\thread_pool_tasks_count(me := input_me)
+os\thread\apr_util\thread_pool_tasks_count(input_me)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8443,9 +8441,9 @@ os\thread\apr_util\thread_pool_tasks_count(me := input_me)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | Параметр исходного C-объявления. |
+| `me` | `@c.apr_thread_pool_t` | thread pool |
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_tasks_high_count ( apr_thread_pool_t * me )
@@ -8453,17 +8451,15 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_tasks_high_count ( apr_thread_pool_t 
 
 **Native result:** `apr_size_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_thread_pool_tasks_high_count`](../os.lm2#L8536):**
 
 ```lm2
-os\thread\apr_util\thread_pool_tasks_high_count(me := input_me)
+os\thread\apr_util\thread_pool_tasks_high_count(input_me)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [apr_thread_pool.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L203)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [apr_thread_pool.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L203) · [apr_thread_pool.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L199)
 
 
 <a id="method-capi_3c84192d1f572ae8"></a>
@@ -8471,9 +8467,9 @@ os\thread\apr_util\thread_pool_tasks_high_count(me := input_me)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | Параметр исходного C-объявления. |
+| `me` | `@c.apr_thread_pool_t` | thread pool |
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_tasks_run_count ( apr_thread_pool_t * me )
@@ -8481,17 +8477,15 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_tasks_run_count ( apr_thread_pool_t *
 
 **Native result:** `apr_size_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_thread_pool_tasks_run_count`](../os.lm2#L8541):**
 
 ```lm2
-os\thread\apr_util\thread_pool_tasks_run_count(me := input_me)
+os\thread\apr_util\thread_pool_tasks_run_count(input_me)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [apr_thread_pool.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L195)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [apr_thread_pool.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L195) · [apr_thread_pool.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L191)
 
 
 <a id="method-capi_e23172f7a633e45b"></a>
@@ -8499,9 +8493,9 @@ os\thread\apr_util\thread_pool_tasks_run_count(me := input_me)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | thread pool |
+| `me` | `@c.apr_thread_pool_t` | thread pool |
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_thread_max_get ( apr_thread_pool_t * me )
@@ -8511,10 +8505,10 @@ function доступа для максимального количества t
 
 **Результат:** Текущее максимальное количество
 
-**Форма вызова:**
+**Форма вызова [`apr_thread_pool_thread_max_get`](../os.lm2#L8548):**
 
 ```lm2
-os\thread\apr_util\thread_pool_thread_max_get(me := input_me)
+os\thread\apr_util\thread_pool_thread_max_get(input_me)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8527,10 +8521,10 @@ os\thread\apr_util\thread_pool_thread_max_get(me := input_me)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | thread pool |
-| `cnt` | `apr_size_t` | Количество thread |
+| `me` | `@c.apr_thread_pool_t` | thread pool |
+| `cnt` | `c.apr_size_t` | Количество thread |
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_thread_max_set ( apr_thread_pool_t * me , apr_size_t cnt )
@@ -8540,10 +8534,10 @@ function доступа для максимального количества t
 
 **Результат:** Исходное максимальное количество thread
 
-**Форма вызова:**
+**Форма вызова [`apr_thread_pool_thread_max_set`](../os.lm2#L8369):**
 
 ```lm2
-os\thread\apr_util\thread_pool_thread_max_set(me := input_me; cnt := input_cnt)
+os\thread\apr_util\thread_pool_thread_max_set(input_me input_cnt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8556,9 +8550,9 @@ os\thread\apr_util\thread_pool_thread_max_set(me := input_me; cnt := input_cnt)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | thread pool |
+| `me` | `@c.apr_thread_pool_t` | thread pool |
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_threads_count ( apr_thread_pool_t * me )
@@ -8568,10 +8562,10 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_threads_count ( apr_thread_pool_t * m
 
 **Результат:** Общее количество thread
 
-**Форма вызова:**
+**Форма вызова [`apr_thread_pool_threads_count`](../os.lm2#L8555):**
 
 ```lm2
-os\thread\apr_util\thread_pool_threads_count(me := input_me)
+os\thread\apr_util\thread_pool_threads_count(input_me)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8584,9 +8578,9 @@ os\thread\apr_util\thread_pool_threads_count(me := input_me)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | Параметр исходного C-объявления. |
+| `me` | `@c.apr_thread_pool_t` | thread pool |
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_threads_high_count ( apr_thread_pool_t * me )
@@ -8594,17 +8588,15 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_threads_high_count ( apr_thread_pool_
 
 **Native result:** `apr_size_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_thread_pool_threads_high_count`](../os.lm2#L8560):**
 
 ```lm2
-os\thread\apr_util\thread_pool_threads_high_count(me := input_me)
+os\thread\apr_util\thread_pool_threads_high_count(input_me)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [apr_thread_pool.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L211)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [apr_thread_pool.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L211) · [apr_thread_pool.h:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L207)
 
 
 <a id="method-capi_5265a2d5e74dc28a"></a>
@@ -8612,9 +8604,9 @@ os\thread\apr_util\thread_pool_threads_high_count(me := input_me)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | Параметр исходного C-объявления. |
+| `me` | `@c.apr_thread_pool_t` | thread pool |
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_threads_idle_timeout_count ( apr_thread_pool_t * me )
@@ -8622,17 +8614,15 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_threads_idle_timeout_count ( apr_thre
 
 **Native result:** `apr_size_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_thread_pool_threads_idle_timeout_count`](../os.lm2#L8565):**
 
 ```lm2
-os\thread\apr_util\thread_pool_threads_idle_timeout_count(me := input_me)
+os\thread\apr_util\thread_pool_threads_idle_timeout_count(input_me)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [apr_thread_pool.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L219)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [apr_thread_pool.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L219) · [apr_thread_pool.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L215)
 
 
 <a id="method-capi_63c46f447c13c4e3"></a>
@@ -8640,9 +8630,9 @@ os\thread\apr_util\thread_pool_threads_idle_timeout_count(me := input_me)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | thread pool |
+| `me` | `@c.apr_thread_pool_t` | thread pool |
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_threshold_get ( apr_thread_pool_t * me )
@@ -8652,10 +8642,10 @@ function доступа к порогу задач в queue для запуск�
 
 **Результат:** Текущий порог
 
-**Форма вызова:**
+**Форма вызова [`apr_thread_pool_threshold_get`](../os.lm2#L8572):**
 
 ```lm2
-os\thread\apr_util\thread_pool_threshold_get(me := input_me)
+os\thread\apr_util\thread_pool_threshold_get(input_me)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8668,10 +8658,10 @@ os\thread\apr_util\thread_pool_threshold_get(me := input_me)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | thread pool |
-| `val` | `apr_size_t` | Параметр исходного C-объявления. |
+| `me` | `@c.apr_thread_pool_t` | thread pool |
+| `val` | `c.apr_size_t` | — |
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_threshold_set ( apr_thread_pool_t * me , apr_size_t val )
@@ -8681,10 +8671,10 @@ function доступа к порогу задач в queue для запуск�
 
 **Результат:** Исходный порог
 
-**Форма вызова:**
+**Форма вызова [`apr_thread_pool_threshold_set`](../os.lm2#L8382):**
 
 ```lm2
-os\thread\apr_util\thread_pool_threshold_set(me := input_me; val := input_val)
+os\thread\apr_util\thread_pool_threshold_set(input_me input_val)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8697,13 +8687,13 @@ os\thread\apr_util\thread_pool_threshold_set(me := input_me; val := input_val)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | thread pool |
-| `func` | `apr_thread_start_t` | function задачи |
-| `param` | `void *` | parameter для function задачи |
-| `priority` | `apr_byte_t` | Приоритет задачи. |
-| `owner` | `void *` | Владелец этой задачи. |
+| `me` | `@c.apr_thread_pool_t` | thread pool |
+| `func` | `c.apr_thread_start_t` | function задачи |
+| `param` | `@` | parameter для function задачи |
+| `priority` | `c.apr_byte_t` | Приоритет задачи. |
+| `owner` | `@` | Владелец этой задачи. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_thread_pool_top ( apr_thread_pool_t * me , apr_thread_start_t func , void * param , apr_byte_t priority , void * owner )
@@ -8713,10 +8703,10 @@ APU_DECLARE ( apr_status_t ) apr_thread_pool_top ( apr_thread_pool_t * me , apr_
 
 **Результат:** APR_SUCCESS, если задача была запланирована успешно
 
-**Форма вызова:**
+**Форма вызова [`apr_thread_pool_top`](../os.lm2#L8413):**
 
 ```lm2
-os\thread\apr_util\thread_pool_top(me := input_me; func := input_func; param := input_param; priority := input_priority; owner := input_owner)
+os\thread\apr_util\thread_pool_top(input_me input_func input_param input_priority input_owner)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8729,11 +8719,11 @@ os\thread\apr_util\thread_pool_top(me := input_me; func := input_func; param := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `apr_pool_t *` | Пул для выделения |
-| `uri` | `const char *` | URI для анализа |
-| `uptr` | `apr_uri_t *` | apr_uri_t для заполнения. |
+| `p` | `@c.apr_pool_t` | Пул для выделения |
+| `uri` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | URI для анализа |
+| `uptr` | `@c.apr_uri_t` | apr_uri_t для заполнения. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_uri_parse ( apr_pool_t * p , const char * uri , apr_uri_t * uptr )
@@ -8743,10 +8733,10 @@ APU_DECLARE ( apr_status_t ) apr_uri_parse ( apr_pool_t * p , const char * uri ,
 
 **Результат:** APR_SUCCESS для кода успеха или ошибки.
 
-**Форма вызова:**
+**Форма вызова [`apr_uri_parse`](../net.lm2#L865):**
 
 ```lm2
-net\apr_util\uri_parse(p := input_p; uri := input_uri; uptr := input_uptr)
+net\apr_util\uri_parse(input_p input_uri input_uptr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8759,11 +8749,11 @@ net\apr_util\uri_parse(p := input_p; uri := input_uri; uptr := input_uptr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `apr_pool_t *` | Пул для выделения |
-| `hostinfo` | `const char *` | string Hostinfo для анализа |
-| `uptr` | `apr_uri_t *` | apr_uri_t для заполнения. |
+| `p` | `@c.apr_pool_t` | Пул для выделения |
+| `hostinfo` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string Hostinfo для анализа |
+| `uptr` | `@c.apr_uri_t` | apr_uri_t для заполнения. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_uri_parse_hostinfo ( apr_pool_t * p , const char * hostinfo , apr_uri_t * uptr )
@@ -8773,10 +8763,10 @@ APU_DECLARE ( apr_status_t ) apr_uri_parse_hostinfo ( apr_pool_t * p , const cha
 
 **Результат:** APR_SUCCESS для кода успеха или ошибки.
 
-**Форма вызова:**
+**Форма вызова [`apr_uri_parse_hostinfo`](../net.lm2#L849):**
 
 ```lm2
-net\apr_util\uri_parse_hostinfo(p := input_p; hostinfo := input_hostinfo; uptr := input_uptr)
+net\apr_util\uri_parse_hostinfo(input_p input_hostinfo input_uptr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8789,9 +8779,9 @@ net\apr_util\uri_parse_hostinfo(p := input_p; hostinfo := input_hostinfo; uptr :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `scheme_str` | `const char *` | string, содержащая текущую схему |
+| `scheme_str` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string, содержащая текущую схему |
 
 ```c
 APU_DECLARE ( apr_port_t ) apr_uri_port_of_scheme ( const char * scheme_str )
@@ -8801,10 +8791,10 @@ APU_DECLARE ( apr_port_t ) apr_uri_port_of_scheme ( const char * scheme_str )
 
 **Результат:** Порт по умолчанию для этой схемы
 
-**Форма вызова:**
+**Форма вызова [`apr_uri_port_of_scheme`](../net.lm2#L813):**
 
 ```lm2
-net\apr_util\uri_port_of_scheme(scheme_str := input_scheme_str)
+net\apr_util\uri_port_of_scheme(input_scheme_str)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8817,10 +8807,10 @@ net\apr_util\uri_port_of_scheme(scheme_str := input_scheme_str)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `apr_pool_t *` | Пул для выделения |
-| `uptr` | `const apr_uri_t *` | Все части uri |
+| `p` | `@c.apr_pool_t` | Пул для выделения |
+| `uptr` | `c.lmx_platform_extra_apr_util_readonly_apr_uri_t_b0a10b6757` | Все части uri |
 | `flags` | `unsigned` | Как разобрать uri.  Один из:  APR_URI_UNP_OMITSITEPART Подавить "scheme://user\@site:port" APR_URI_UNP_OMITUSER            Просто пропустить пользователя APR_URI_UNP_OMITPASSWORD Просто пропустить пароль APR_URI_UNP_OMITUSERINFO Пропустить часть "user:password\@" APR_URI_UNP_REVEALPASSWORD Показать простой текстовый пароль (по умолчанию: показать XXXXXXXX) APR_URI_UNP_OMITPATHINFO        Показать только "scheme://user\@site:port" APR_URI_UNP_OMITQUERY Опустить "?queryarg" или "#fragment". |
 
 ```c
@@ -8831,10 +8821,10 @@ APU_DECLARE ( char * ) apr_uri_unparse ( apr_pool_t * p , const apr_uri_t * uptr
 
 **Результат:** URI как string
 
-**Форма вызова:**
+**Форма вызова [`apr_uri_unparse`](../net.lm2#L833):**
 
 ```lm2
-net\apr_util\uri_unparse(p := input_p; uptr := input_uptr; flags := input_flags)
+net\apr_util\uri_unparse(input_p input_uptr input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8847,10 +8837,10 @@ net\apr_util\uri_unparse(p := input_p; uptr := input_uptr; flags := input_flags)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `char *` | buffer, в который помещается отформатированная string UUID. Его длина должна быть не менее APR_UUID_FORMATTED_LENGTH + 1 bytes, чтобы содержать отформатированный UUID и нулевой терминатор. |
-| `uuid` | `const apr_uuid_t *` | UUID для форматирования. |
+| `buffer` | `@char` | buffer, в который помещается отформатированная string UUID. Его длина должна быть не менее APR_UUID_FORMATTED_LENGTH + 1 bytes, чтобы содержать отформатированный UUID и нулевой терминатор. |
+| `uuid` | `c.lmx_platform_extra_apr_util_readonly_apr_uuid_t_5f2d5ba7d1` | UUID для форматирования. |
 
 ```c
 APU_DECLARE ( void ) apr_uuid_format ( char * buffer , const apr_uuid_t * uuid )
@@ -8860,10 +8850,10 @@ APU_DECLARE ( void ) apr_uuid_format ( char * buffer , const apr_uuid_t * uuid )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`apr_uuid_format`](../random.lm2#L171):**
 
 ```lm2
-random\apr_util\uuid_format(buffer := input_buffer; uuid := input_uuid)
+random\apr_util\uuid_format(input_buffer input_uuid)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8876,9 +8866,9 @@ random\apr_util\uuid_format(buffer := input_buffer; uuid := input_uuid)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uuid` | `apr_uuid_t *` | Полученный UUID |
+| `uuid` | `@c.apr_uuid_t` | Полученный UUID |
 
 ```c
 APU_DECLARE ( void ) apr_uuid_get ( apr_uuid_t * uuid )
@@ -8888,10 +8878,10 @@ APU_DECLARE ( void ) apr_uuid_get ( apr_uuid_t * uuid )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`apr_uuid_get`](../random.lm2#L181):**
 
 ```lm2
-random\apr_util\uuid_get(uuid := input_uuid)
+random\apr_util\uuid_get(input_uuid)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8904,10 +8894,10 @@ random\apr_util\uuid_get(uuid := input_uuid)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uuid` | `apr_uuid_t *` | Полученный UUID |
-| `uuid_str` | `const char *` | Отформатированный UUID |
+| `uuid` | `@c.apr_uuid_t` | Полученный UUID |
+| `uuid_str` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Отформатированный UUID |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_uuid_parse ( apr_uuid_t * uuid , const char * uuid_str )
@@ -8917,10 +8907,10 @@ APU_DECLARE ( apr_status_t ) apr_uuid_parse ( apr_uuid_t * uuid , const char * u
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_uuid_parse`](../random.lm2#L158):**
 
 ```lm2
-random\apr_util\uuid_parse(uuid := input_uuid; uuid_str := input_uuid_str)
+random\apr_util\uuid_parse(input_uuid input_uuid_str)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8933,9 +8923,9 @@ random\apr_util\uuid_parse(uuid := input_uuid; uuid_str := input_uuid_str)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `convset` | `apr_xlate_t *` | handle перевода кодовой страницы, который нужно закрыть |
+| `convset` | `@c.apr_xlate_t` | handle перевода кодовой страницы, который нужно закрыть |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_xlate_close ( apr_xlate_t * convset )
@@ -8947,10 +8937,10 @@ APU_DECLARE ( apr_status_t ) apr_xlate_close ( apr_xlate_t * convset )
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_xlate_close`](../text.lm2#L8442):**
 
 ```lm2
-text\unicode\apr_util\xlate_close(convset := input_convset)
+text\unicode\apr_util\xlate_close(input_convset)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8963,13 +8953,13 @@ text\unicode\apr_util\xlate_close(convset := input_convset)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `convset` | `apr_xlate_t *` | handle, выделенный apr_xlate_open, определяющий parameter преобразования. |
-| `inbuf` | `const char *` | Адрес исходного buffer |
-| `inbytes_left` | `apr_size_t *` | Ввод: количество входных данных для перевода. Выход: количество входных данных, которые еще не переведены. |
-| `outbuf` | `char *` | Адрес buffer назначения |
-| `outbytes_left` | `apr_size_t *` | Входные данные: размер output buffer. Вывод: объем output buffer, который еще не использован. |
+| `convset` | `@c.apr_xlate_t` | handle, выделенный apr_xlate_open, определяющий parameter преобразования. |
+| `inbuf` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Адрес исходного buffer |
+| `inbytes_left` | `@c.apr_size_t` | Ввод: количество входных данных для перевода. Выход: количество входных данных, которые еще не переведены. |
+| `outbuf` | `@char` | Адрес buffer назначения |
+| `outbytes_left` | `@c.apr_size_t` | Входные данные: размер output buffer. Вывод: объем output buffer, который еще не использован. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_xlate_conv_buffer ( apr_xlate_t * convset , const char * inbuf , apr_size_t * inbytes_left , char * outbuf , apr_size_t * outbytes_left )
@@ -8984,10 +8974,10 @@ APU_DECLARE ( apr_status_t ) apr_xlate_conv_buffer ( apr_xlate_t * convset , con
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_xlate_conv_buffer`](../text.lm2#L8372):**
 
 ```lm2
-text\unicode\apr_util\xlate_conv_buffer(convset := input_convset; inbuf := input_inbuf; inbytes_left := input_inbytes_left; outbuf := input_outbuf; outbytes_left := input_outbytes_left)
+text\unicode\apr_util\xlate_conv_buffer(input_convset input_inbuf input_inbytes_left input_outbuf input_outbytes_left)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9000,10 +8990,10 @@ text\unicode\apr_util\xlate_conv_buffer(convset := input_convset; inbuf := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `convset` | `apr_xlate_t *` | handle, выделенный apr_xlate_open, определяющий parameter преобразования. |
-| `inchar` | `unsigned char` | Однобайтовый символ для преобразования. |
+| `convset` | `@c.apr_xlate_t` | handle, выделенный apr_xlate_open, определяющий parameter преобразования. |
+| `inchar` | `c.lmx_platform_extra_apr_util_unsigned_char_5d37433788` | Однобайтовый символ для преобразования. |
 
 ```c
 APU_DECLARE ( apr_int32_t ) apr_xlate_conv_byte ( apr_xlate_t * convset , unsigned char inchar )
@@ -9016,10 +9006,10 @@ APU_DECLARE ( apr_int32_t ) apr_xlate_conv_byte ( apr_xlate_t * convset , unsign
 предупреждение: это работает только при преобразовании однобайтовых наборов символов.
 -1 будет возвращен, если преобразование невозможно выполнить.
 
-**Форма вызова:**
+**Форма вызова [`apr_xlate_conv_byte`](../text.lm2#L8385):**
 
 ```lm2
-text\unicode\apr_util\xlate_conv_byte(convset := input_convset; inchar := input_inchar)
+text\unicode\apr_util\xlate_conv_byte(input_convset input_inchar)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9032,9 +9022,9 @@ text\unicode\apr_util\xlate_conv_byte(convset := input_convset; inchar := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `convset` | `apr_xlate_t *` | handle, выделенный apr_xlate_open, определяющий parameter преобразования. |
+| `convset` | `@c.apr_xlate_t` | handle, выделенный apr_xlate_open, определяющий parameter преобразования. |
 | `inchar` | `char` | Персонаж для конвертации |
 | `outchar` | `char` | Преобразованный персонаж |
 
@@ -9046,10 +9036,10 @@ APU_DECLARE ( apr_status_t ) apr_xlate_conv_char ( apr_xlate_t * convset , char 
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_xlate_conv_char`](../text.lm2#L8401):**
 
 ```lm2
-text\unicode\apr_util\xlate_conv_char(convset := input_convset; inchar := input_inchar; outchar := input_outchar)
+text\unicode\apr_util\xlate_conv_char(input_convset input_inchar input_outchar)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9062,12 +9052,12 @@ text\unicode\apr_util\xlate_conv_char(convset := input_convset; inchar := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `convset` | `apr_xlate_t * *` | handle, который будет заполнен этой function |
-| `topage` | `const char *` | Имя целевой кодировки |
-| `frompage` | `const char *` | Имя исходной кодировки |
-| `pool` | `apr_pool_t *` | Бассейн для использования |
+| `convset` | `@@c.apr_xlate_t` | handle, который будет заполнен этой function |
+| `topage` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Имя целевой кодировки |
+| `frompage` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Имя исходной кодировки |
+| `pool` | `@c.apr_pool_t` | Бассейн для использования |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_xlate_open ( apr_xlate_t * * convset , const char * topage , const char * frompage , apr_pool_t * pool )
@@ -9084,10 +9074,10 @@ APR_DEFAULT_CHARSET бесполезен, если исходный код вы�
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_xlate_open`](../text.lm2#L8431):**
 
 ```lm2
-text\unicode\apr_util\xlate_open(convset := input_convset; topage := input_topage; frompage := input_frompage; pool := input_pool)
+text\unicode\apr_util\xlate_open(input_convset input_topage input_frompage input_pool)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9100,10 +9090,10 @@ text\unicode\apr_util\xlate_open(convset := input_convset; topage := input_topag
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `convset` | `apr_xlate_t *` | handle, выделенный apr_xlate_open, определяющий parameter преобразования. |
-| `onoff` | `int *` | Вывод: является ли преобразование однобайтовым или нет. |
+| `convset` | `@c.apr_xlate_t` | handle, выделенный apr_xlate_open, определяющий parameter преобразования. |
+| `onoff` | `@int` | Вывод: является ли преобразование однобайтовым или нет. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_xlate_sb_get ( apr_xlate_t * convset , int * onoff )
@@ -9115,10 +9105,10 @@ APU_DECLARE ( apr_status_t ) apr_xlate_sb_get ( apr_xlate_t * convset , int * on
 
 **Native result:** `apr_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`apr_xlate_sb_get`](../text.lm2#L8414):**
 
 ```lm2
-text\unicode\apr_util\xlate_sb_get(convset := input_convset; onoff := input_onoff)
+text\unicode\apr_util\xlate_sb_get(input_convset input_onoff)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9131,10 +9121,10 @@ text\unicode\apr_util\xlate_sb_get(convset := input_convset; onoff := input_onof
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `apr_pool_t *` | Пул для выделения |
-| `elem` | `const apr_xml_elem *` | Элемент XML необходимо очистить. |
+| `p` | `@c.apr_pool_t` | Пул для выделения |
+| `elem` | `c.lmx_platform_extra_apr_util_readonly_apr_xml_elem_1d4682f8ce` | Элемент XML необходимо очистить. |
 
 ```c
 APU_DECLARE ( const char * ) apr_xml_empty_elem ( apr_pool_t * p , const apr_xml_elem * elem )
@@ -9144,10 +9134,10 @@ APU_DECLARE ( const char * ) apr_xml_empty_elem ( apr_pool_t * p , const apr_xml
 
 **Результат:** string, которая хранилась в элементе XML
 
-**Форма вызова:**
+**Форма вызова [`apr_xml_empty_elem`](../document.lm2#L96152):**
 
 ```lm2
-document\xml\apr_util\xml_empty_elem(p := input_p; elem := input_elem)
+document\xml\apr_util\xml_empty_elem(input_p input_elem)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9160,10 +9150,10 @@ document\xml\apr_util\xml_empty_elem(p := input_p; elem := input_elem)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri_array` | `apr_array_header_t *` | array для вставки |
-| `uri` | `const char *` | URI для вставки |
+| `uri_array` | `@c.apr_array_header_t` | array для вставки |
+| `uri` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | URI для вставки |
 
 ```c
 APU_DECLARE ( int ) apr_xml_insert_uri ( apr_array_header_t * uri_array , const char * uri )
@@ -9173,10 +9163,10 @@ APU_DECLARE ( int ) apr_xml_insert_uri ( apr_array_header_t * uri_array , const 
 
 **Результат:** int index uri
 
-**Форма вызова:**
+**Форма вызова [`apr_xml_insert_uri`](../document.lm2#L96114):**
 
 ```lm2
-document\xml\apr_util\xml_insert_uri(uri_array := input_uri_array; uri := input_uri)
+document\xml\apr_util\xml_insert_uri(input_uri_array input_uri)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9189,13 +9179,13 @@ document\xml\apr_util\xml_insert_uri(uri_array := input_uri_array; uri := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `apr_pool_t *` | Пул для распределения результатов анализа. |
-| `parser` | `apr_xml_parser * *` | pointer на *parser (необходим для того, чтобы вызывающая function могла получить ошибки) при успешном завершении будет установлен в NULL. |
-| `ppdoc` | `apr_xml_doc * *` | pointer на *apr_xml_doc (в котором содержатся результаты анализа) |
-| `xmlfd` | `apr_file_t *` | Файл для чтения. |
-| `buffer_length` | `apr_size_t` | Длина buffer, которая подойдет |
+| `p` | `@c.apr_pool_t` | Пул для распределения результатов анализа. |
+| `parser` | `@@c.apr_xml_parser` | pointer на *parser (необходим для того, чтобы вызывающая function могла получить ошибки) при успешном завершении будет установлен в NULL. |
+| `ppdoc` | `@@c.apr_xml_doc` | pointer на *apr_xml_doc (в котором содержатся результаты анализа) |
+| `xmlfd` | `@c.apr_file_t` | Файл для чтения. |
+| `buffer_length` | `c.apr_size_t` | Длина buffer, которая подойдет |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_xml_parse_file ( apr_pool_t * p , apr_xml_parser * * parser , apr_xml_doc * * ppdoc , apr_file_t * xmlfd , apr_size_t buffer_length )
@@ -9205,10 +9195,10 @@ APU_DECLARE ( apr_status_t ) apr_xml_parse_file ( apr_pool_t * p , apr_xml_parse
 
 **Результат:** Любые ошибки, обнаруженные при разборе.
 
-**Форма вызова:**
+**Форма вызова [`apr_xml_parse_file`](../document.lm2#L96231):**
 
 ```lm2
-document\xml\apr_util\xml_parse_file(p := input_p; parser := input_parser; ppdoc := input_ppdoc; xmlfd := input_xmlfd; buffer_length := input_buffer_length)
+document\xml\apr_util\xml_parse_file(input_p input_parser input_ppdoc input_xmlfd input_buffer_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9221,11 +9211,11 @@ document\xml\apr_util\xml_parse_file(p := input_p; parser := input_parser; ppdoc
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `apr_pool_t *` | Пул для выделения |
-| `pdoc` | `apr_xml_doc *` | apr_xml_doc для конвертации. |
-| `convset` | `apr_xlate_t *` | Параметр исходного C-объявления. |
+| `p` | `@c.apr_pool_t` | Пул для выделения |
+| `pdoc` | `@c.apr_xml_doc` | apr_xml_doc для конвертации. |
+| `convset` | `@c.apr_xlate_t` | — |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_xml_parser_convert_doc ( apr_pool_t * p , apr_xml_doc * pdoc , apr_xlate_t * convset )
@@ -9235,10 +9225,10 @@ APU_DECLARE ( apr_status_t ) apr_xml_parser_convert_doc ( apr_pool_t * p , apr_x
 
 **Результат:** Любые ошибки, обнаруженные при конвертации.
 
-**Форма вызова:**
+**Форма вызова [`apr_xml_parser_convert_doc`](../document.lm2#L96198):**
 
 ```lm2
-document\xml\apr_util\xml_parser_convert_doc(p := input_p; pdoc := input_pdoc; convset := input_convset)
+document\xml\apr_util\xml_parser_convert_doc(input_p input_pdoc input_convset)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9251,9 +9241,9 @@ document\xml\apr_util\xml_parser_convert_doc(p := input_p; pdoc := input_pdoc; c
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `apr_pool_t *` | Пул для размещения parser и результатов синтаксического анализа. |
+| `pool` | `@c.apr_pool_t` | Пул для размещения parser и результатов синтаксического анализа. |
 
 ```c
 APU_DECLARE ( apr_xml_parser * ) apr_xml_parser_create ( apr_pool_t * pool )
@@ -9263,10 +9253,10 @@ APU_DECLARE ( apr_xml_parser * ) apr_xml_parser_create ( apr_pool_t * pool )
 
 **Результат:** Новый parser.
 
-**Форма вызова:**
+**Форма вызова [`apr_xml_parser_create`](../document.lm2#L96290):**
 
 ```lm2
-document\xml\apr_util\xml_parser_create(pool := input_pool)
+document\xml\apr_util\xml_parser_create(input_pool)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9279,10 +9269,10 @@ document\xml\apr_util\xml_parser_create(pool := input_pool)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `apr_xml_parser *` | parser XML для анализа этих данных. |
-| `pdoc` | `apr_xml_doc * *` | Полученная информация анализа. Может быть NULL, чтобы просто прекратить анализ без получения информации. |
+| `parser` | `@c.apr_xml_parser` | parser XML для анализа этих данных. |
+| `pdoc` | `@@c.apr_xml_doc` | Полученная информация анализа. Может быть NULL, чтобы просто прекратить анализ без получения информации. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_xml_parser_done ( apr_xml_parser * parser , apr_xml_doc * * pdoc )
@@ -9292,10 +9282,10 @@ APU_DECLARE ( apr_status_t ) apr_xml_parser_done ( apr_xml_parser * parser , apr
 
 **Результат:** Любые ошибки, обнаруженные на заключительном этапе синтаксического анализа.
 
-**Форма вызова:**
+**Форма вызова [`apr_xml_parser_done`](../document.lm2#L96278):**
 
 ```lm2
-document\xml\apr_util\xml_parser_done(parser := input_parser; pdoc := input_pdoc)
+document\xml\apr_util\xml_parser_done(input_parser input_pdoc)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9308,11 +9298,11 @@ document\xml\apr_util\xml_parser_done(parser := input_parser; pdoc := input_pdoc
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `apr_xml_parser *` | parser XML для анализа этих данных. |
-| `data` | `const char *` | Данные для анализа. |
-| `len` | `apr_size_t` | Длина данных. |
+| `parser` | `@c.apr_xml_parser` | parser XML для анализа этих данных. |
+| `data` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Данные для анализа. |
+| `len` | `c.apr_size_t` | Длина данных. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_xml_parser_feed ( apr_xml_parser * parser , const char * data , apr_size_t len )
@@ -9322,10 +9312,10 @@ APU_DECLARE ( apr_status_t ) apr_xml_parser_feed ( apr_xml_parser * parser , con
 
 **Результат:** Любые ошибки, обнаруженные при разборе.
 
-**Форма вызова:**
+**Форма вызова [`apr_xml_parser_feed`](../document.lm2#L96247):**
 
 ```lm2
-document\xml\apr_util\xml_parser_feed(parser := input_parser; data := input_data; len := input_len)
+document\xml\apr_util\xml_parser_feed(input_parser input_data input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9338,11 +9328,11 @@ document\xml\apr_util\xml_parser_feed(parser := input_parser; data := input_data
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `apr_xml_parser *` | Анализатор XML для запроса ошибок. |
-| `errbuf` | `char *` | buffer для хранения текста ошибки. |
-| `errbufsize` | `apr_size_t` | Длина текстового buffer ошибок. |
+| `parser` | `@c.apr_xml_parser` | Анализатор XML для запроса ошибок. |
+| `errbuf` | `@char` | buffer для хранения текста ошибки. |
+| `errbufsize` | `c.apr_size_t` | Длина текстового buffer ошибок. |
 
 ```c
 APU_DECLARE ( char * ) apr_xml_parser_geterror ( apr_xml_parser * parser , char * errbuf , apr_size_t errbufsize )
@@ -9352,10 +9342,10 @@ APU_DECLARE ( char * ) apr_xml_parser_geterror ( apr_xml_parser * parser , char 
 
 **Результат:** buffer ошибок
 
-**Форма вызова:**
+**Форма вызова [`apr_xml_parser_geterror`](../document.lm2#L96263):**
 
 ```lm2
-document\xml\apr_util\xml_parser_geterror(parser := input_parser; errbuf := input_errbuf; errbufsize := input_errbufsize)
+document\xml\apr_util\xml_parser_geterror(input_parser input_errbuf input_errbufsize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9368,10 +9358,10 @@ document\xml\apr_util\xml_parser_geterror(parser := input_parser; errbuf := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `apr_pool_t *` | Пул для выделения |
-| `elem` | `apr_xml_elem *` | Элемент для цитирования |
+| `p` | `@c.apr_pool_t` | Пул для выделения |
+| `elem` | `@c.apr_xml_elem` | Элемент для цитирования |
 
 ```c
 APU_DECLARE ( void ) apr_xml_quote_elem ( apr_pool_t * p , apr_xml_elem * elem )
@@ -9381,10 +9371,10 @@ APU_DECLARE ( void ) apr_xml_quote_elem ( apr_pool_t * p , apr_xml_elem * elem )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`apr_xml_quote_elem`](../document.lm2#L96210):**
 
 ```lm2
-document\xml\apr_util\xml_quote_elem(p := input_p; elem := input_elem)
+document\xml\apr_util\xml_quote_elem(input_p input_elem)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9397,10 +9387,10 @@ document\xml\apr_util\xml_quote_elem(p := input_p; elem := input_elem)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `apr_pool_t *` | Пул для выделения |
-| `s` | `const char *` | string для цитирования |
+| `p` | `@c.apr_pool_t` | Пул для выделения |
+| `s` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string для цитирования |
 | `quotes` | `int` | Если кавычки верны, замените '"' на '\"'. |
 
 ```c
@@ -9413,10 +9403,10 @@ APU_DECLARE ( const char * ) apr_xml_quote_string ( apr_pool_t * p , const char 
 
 Примечание. Если string не содержит специальных символов, она не дублируется в пул и возвращается исходная string.
 
-**Форма вызова:**
+**Форма вызова [`apr_xml_quote_string`](../document.lm2#L96168):**
 
 ```lm2
-document\xml\apr_util\xml_quote_string(p := input_p; s := input_s; quotes := input_quotes)
+document\xml\apr_util\xml_quote_string(input_p input_s input_quotes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9429,15 +9419,15 @@ document\xml\apr_util\xml_quote_string(p := input_p; s := input_s; quotes := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `apr_pool_t *` | Пул для выделения |
-| `elem` | `const apr_xml_elem *` | Элемент XML для преобразования |
+| `p` | `@c.apr_pool_t` | Пул для выделения |
+| `elem` | `c.lmx_platform_extra_apr_util_readonly_apr_xml_elem_1d4682f8ce` | Элемент XML для преобразования |
 | `style` | `int` | Как замаскировать XML.  Один из:  APR_XML_X2T_FULL начальный тег, содержимое, конечный тег APR_XML_X2T_INNER только содержимое APR_XML_X2T_LANG_INNER xml:lang + внутреннее содержимое APR_XML_X2T_FULL_NS_LANG        FULL + ns defns + xml:lang APR_XML_X2T_PARSED исходные префиксы |
-| `namespaces` | `apr_array_header_t *` | namespace текущего элемента XML. |
-| `ns_map` | `int *` | Сопоставление namespace |
-| `pbuf` | `const char * *` | buffer для помещения преобразованного текста в |
-| `psize` | `apr_size_t *` | Размер преобразованного текста |
+| `namespaces` | `@c.apr_array_header_t` | namespace текущего элемента XML. |
+| `ns_map` | `@int` | Сопоставление namespace |
+| `pbuf` | `c.lmx_platform_extra_apr_util_readonly_char_5e6d4aaadd` | buffer для помещения преобразованного текста в |
+| `psize` | `@c.apr_size_t` | Размер преобразованного текста |
 
 ```c
 APU_DECLARE ( void ) apr_xml_to_text ( apr_pool_t * p , const apr_xml_elem * elem , int style , apr_array_header_t * namespaces , int * ns_map , const char * * pbuf , apr_size_t * psize )
@@ -9447,10 +9437,10 @@ APU_DECLARE ( void ) apr_xml_to_text ( apr_pool_t * p , const apr_xml_elem * ele
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`apr_xml_to_text`](../document.lm2#L96138):**
 
 ```lm2
-document\xml\apr_util\xml_to_text(p := input_p; elem := input_elem; style := input_style; namespaces := input_namespaces; ns_map := input_ns_map; pbuf := input_pbuf; psize := input_psize)
+document\xml\apr_util\xml_to_text(input_p input_elem input_style input_namespaces input_ns_map input_pbuf input_psize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9463,9 +9453,9 @@ document\xml\apr_util\xml_to_text(p := input_p; elem := input_elem; style := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pvsn` | `apr_version_t *` | pointer на structure версии для возврата информации о версии. |
+| `pvsn` | `@c.apr_version_t` | pointer на structure версии для возврата информации о версии. |
 
 ```c
 APU_DECLARE ( void ) apu_version ( apr_version_t * pvsn )
@@ -9475,10 +9465,10 @@ APU_DECLARE ( void ) apu_version ( apr_version_t * pvsn )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`apu_version`](../os.lm2#L1535):**
 
 ```lm2
-os\apr_util\apu_version(pvsn := input_pvsn)
+os\apr_util\apu_version(input_pvsn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9501,7 +9491,7 @@ APU_DECLARE ( const char * ) apu_version_string ( void )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`apu_version_string`](../os.lm2#L1511):**
 
 ```lm2
 os\apr_util\apu_version_string()

@@ -4,16 +4,18 @@ Pinned source version: `0.8.6`. License: MIT.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_5e5993d402406093"></a>
 ## `ezxml_add_child`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `xml` | `ezxml_t` | Parameter of the source C declaration. |
-| `name` | `const char *` | Parameter of the source C declaration. |
-| `off` | `size_t` | Parameter of the source C declaration. |
+| `xml` | `c.ezxml_t` | — |
+| `name` | `c.lmx_documents_ezxml_readonly_char_5a2ccfaee5` | — |
+| `off` | `size_t` | — |
 
 ```c
 ezxml_t ezxml_add_child ( ezxml_t xml , const char * name , size_t off )
@@ -23,10 +25,10 @@ Adds a child tag. off is the offset of the child tag relative to the start of th
 
 **Native result:** `ezxml_t`.
 
-**Call shape:**
+**Call shape [`ezxml_add_child`](../document.lm2#L62034):**
 
 ```lm2
-document\markup\ezxml\ezxml_add_child(xml := input_xml; name := input_name; off := input_off)
+document\markup\ezxml\ezxml_add_child(input_xml input_name input_off)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -39,10 +41,10 @@ Source: [ezxml.c:890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `xml` | `ezxml_t` | Parameter of the source C declaration. |
-| `attr` | `const char *` | Parameter of the source C declaration. |
+| `xml` | `c.ezxml_t` | — |
+| `attr` | `c.lmx_documents_ezxml_readonly_char_5a2ccfaee5` | — |
 
 ```c
 const char * ezxml_attr ( ezxml_t xml , const char * attr )
@@ -54,10 +56,10 @@ returns the value of the requested tag attribute or NULL if not found
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`ezxml_attr`](../document.lm2#L61966):**
 
 ```lm2
-document\markup\ezxml\ezxml_attr(xml := input_xml; attr := input_attr)
+document\markup\ezxml\ezxml_attr(input_xml input_attr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -70,10 +72,10 @@ Source: [ezxml.c:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `xml` | `ezxml_t` | Parameter of the source C declaration. |
-| `name` | `const char *` | Parameter of the source C declaration. |
+| `xml` | `c.ezxml_t` | — |
+| `name` | `c.lmx_documents_ezxml_readonly_char_5a2ccfaee5` | — |
 
 ```c
 ezxml_t ezxml_child ( ezxml_t xml , const char * name )
@@ -83,10 +85,10 @@ returns the first child tag (one level deeper) with the given name or NULL if no
 
 **Native result:** `ezxml_t`.
 
-**Call shape:**
+**Call shape [`ezxml_child`](../document.lm2#L61978):**
 
 ```lm2
-document\markup\ezxml\ezxml_child(xml := input_xml; name := input_name)
+document\markup\ezxml\ezxml_child(input_xml input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -99,9 +101,9 @@ Source: [ezxml.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `xml` | `ezxml_t` | Parameter of the source C declaration. |
+| `xml` | `c.ezxml_t` | — |
 
 ```c
 ezxml_t ezxml_cut ( ezxml_t xml )
@@ -111,10 +113,10 @@ removes a tag along with its subtags without freeing its memory
 
 **Native result:** `ezxml_t`.
 
-**Call shape:**
+**Call shape [`ezxml_cut`](../document.lm2#L61876):**
 
 ```lm2
-document\markup\ezxml\ezxml_cut(xml := input_xml)
+document\markup\ezxml\ezxml_cut(input_xml)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -127,9 +129,9 @@ Source: [ezxml.c:965](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `xml` | `ezxml_t` | Parameter of the source C declaration. |
+| `xml` | `c.ezxml_t` | — |
 
 ```c
 const char * ezxml_error ( ezxml_t xml )
@@ -141,10 +143,10 @@ return parser error message or empty string if none
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`ezxml_error`](../document.lm2#L61886):**
 
 ```lm2
-document\markup\ezxml\ezxml_error(xml := input_xml)
+document\markup\ezxml\ezxml_error(input_xml)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -157,9 +159,9 @@ Source: [ezxml.c:826](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `xml` | `ezxml_t` | Parameter of the source C declaration. |
+| `xml` | `c.ezxml_t` | — |
 
 ```c
 void ezxml_free ( ezxml_t xml )
@@ -171,10 +173,10 @@ free the memory allocated for the ezxml structure
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ezxml_free`](../document.lm2#L61905):**
 
 ```lm2
-document\markup\ezxml\ezxml_free(xml := input_xml)
+document\markup\ezxml\ezxml_free(input_xml)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -187,12 +189,12 @@ Source: [ezxml.c:783](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `xml` | `ezxml_t` | Parameter of the source C declaration. |
-| `varargs` | `...` | Parameter of the source C declaration. |
+| `xml` | `c.ezxml_t` | — |
+| `varargs` | `[]lmx` | — |
 
-Additional arguments are variadic; a concrete native specialization is required.
+The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
 ```c
 ezxml_t ezxml_get ( ezxml_t xml , ... )
@@ -202,7 +204,7 @@ Traverses the ezxml sturcture to retrieve a specific subtag. Takes a variable le
 
 **Native result:** `ezxml_t`.
 
-**Call form:** variadic arguments require a finite typed specialization
+**Call form `ezxml_get`:** variadic arguments require a finite typed specialization
 
 Source: [ezxml.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L96) · [ezxml.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L102)
 
@@ -212,10 +214,10 @@ Source: [ezxml.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `xml` | `ezxml_t` | Parameter of the source C declaration. |
-| `idx` | `int` | Parameter of the source C declaration. |
+| `xml` | `c.ezxml_t` | — |
+| `idx` | `int` | — |
 
 ```c
 ezxml_t ezxml_idx ( ezxml_t xml , int idx )
@@ -228,10 +230,10 @@ found
 
 **Native result:** `ezxml_t`.
 
-**Call shape:**
+**Call shape [`ezxml_idx`](../document.lm2#L62061):**
 
 ```lm2
-document\markup\ezxml\ezxml_idx(xml := input_xml; idx := input_idx)
+document\markup\ezxml\ezxml_idx(input_xml input_idx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -244,11 +246,11 @@ Source: [ezxml.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `xml` | `ezxml_t` | Parameter of the source C declaration. |
-| `dest` | `ezxml_t` | Parameter of the source C declaration. |
-| `off` | `size_t` | Parameter of the source C declaration. |
+| `xml` | `c.ezxml_t` | — |
+| `dest` | `c.ezxml_t` | — |
+| `off` | `size_t` | — |
 
 ```c
 ezxml_t ezxml_insert ( ezxml_t xml , ezxml_t dest , size_t off )
@@ -258,10 +260,10 @@ inserts an existing tag into an ezxml structure
 
 **Native result:** `ezxml_t`.
 
-**Call shape:**
+**Call shape [`ezxml_insert`](../document.lm2#L61953):**
 
 ```lm2
-document\markup\ezxml\ezxml_insert(xml := input_xml; dest := input_dest; off := input_off)
+document\markup\ezxml\ezxml_insert(input_xml input_dest input_off)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -274,9 +276,9 @@ Source: [ezxml.c:848](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `const char *` | Parameter of the source C declaration. |
+| `name` | `c.lmx_documents_ezxml_readonly_char_5a2ccfaee5` | — |
 
 ```c
 ezxml_t ezxml_new ( const char * name )
@@ -286,10 +288,10 @@ returns a new empty ezxml structure with the given root tag name
 
 **Native result:** `ezxml_t`.
 
-**Call shape:**
+**Call shape [`ezxml_new`](../document.lm2#L61926):**
 
 ```lm2
-document\markup\ezxml\ezxml_new(name := input_name)
+document\markup\ezxml\ezxml_new(input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -302,9 +304,9 @@ Source: [ezxml.c:833](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fd` | `int` | Parameter of the source C declaration. |
+| `fd` | `int` | — |
 
 ```c
 ezxml_t ezxml_parse_fd ( int fd )
@@ -314,10 +316,10 @@ A wrapper for ezxml_parse_str() that accepts a file descriptor. First attempts t
 
 **Native result:** `ezxml_t`.
 
-**Call shape:**
+**Call shape [`ezxml_parse_fd`](../document.lm2#L61938):**
 
 ```lm2
-document\markup\ezxml\ezxml_parse_fd(fd := input_fd)
+document\markup\ezxml\ezxml_parse_fd(input_fd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -330,9 +332,9 @@ Source: [ezxml.c:623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `const char *` | Parameter of the source C declaration. |
+| `file` | `c.lmx_documents_ezxml_readonly_char_5a2ccfaee5` | — |
 
 ```c
 ezxml_t ezxml_parse_file ( const char * file )
@@ -344,10 +346,10 @@ a wrapper for ezxml_parse_fd that accepts a file name
 
 **Native result:** `ezxml_t`.
 
-**Call shape:**
+**Call shape [`ezxml_parse_file`](../document.lm2#L61916):**
 
 ```lm2
-document\markup\ezxml\ezxml_parse_file(file := input_file)
+document\markup\ezxml\ezxml_parse_file(input_file)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -360,9 +362,9 @@ Source: [ezxml.c:655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fp` | `FILE *` | Parameter of the source C declaration. |
+| `fp` | `@c.FILE` | — |
 
 ```c
 ezxml_t ezxml_parse_fp ( FILE * fp )
@@ -372,10 +374,10 @@ Wrapper for ezxml_parse_str() that accepts a file stream. Reads the entire strea
 
 **Native result:** `ezxml_t`.
 
-**Call shape:**
+**Call shape [`ezxml_parse_fp`](../document.lm2#L62088):**
 
 ```lm2
-document\markup\ezxml\ezxml_parse_fp(fp := input_fp)
+document\markup\ezxml\ezxml_parse_fp(input_fp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -388,10 +390,10 @@ Source: [ezxml.c:602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `char *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
+| `s` | `@char` | — |
+| `len` | `size_t` | — |
 
 ```c
 ezxml_t ezxml_parse_str ( char * s , size_t len )
@@ -403,10 +405,10 @@ parse the given xml string and return an ezxml structure
 
 **Native result:** `ezxml_t`.
 
-**Call shape:**
+**Call shape [`ezxml_parse_str`](../document.lm2#L62076):**
 
 ```lm2
-document\markup\ezxml\ezxml_parse_str(s := input_s; len := input_len)
+document\markup\ezxml\ezxml_parse_str(input_s input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -419,10 +421,10 @@ Source: [ezxml.c:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `xml` | `ezxml_t` | Parameter of the source C declaration. |
-| `target` | `const char *` | Parameter of the source C declaration. |
+| `xml` | `c.ezxml_t` | — |
+| `target` | `c.lmx_documents_ezxml_readonly_char_5a2ccfaee5` | — |
 
 ```c
 const char * * ezxml_pi ( ezxml_t xml , const char * target )
@@ -435,10 +437,10 @@ target
 
 **Native result:** `const char * *`.
 
-**Call shape:**
+**Call shape [`ezxml_pi`](../document.lm2#L61990):**
 
 ```lm2
-document\markup\ezxml\ezxml_pi(xml := input_xml; target := input_target)
+document\markup\ezxml\ezxml_pi(input_xml input_target)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -451,11 +453,11 @@ Source: [ezxml.c:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `xml` | `ezxml_t` | Parameter of the source C declaration. |
-| `name` | `const char *` | Parameter of the source C declaration. |
-| `value` | `const char *` | Parameter of the source C declaration. |
+| `xml` | `c.ezxml_t` | — |
+| `name` | `c.lmx_documents_ezxml_readonly_char_5a2ccfaee5` | — |
+| `value` | `c.lmx_documents_ezxml_readonly_char_5a2ccfaee5` | — |
 
 ```c
 ezxml_t ezxml_set_attr ( ezxml_t xml , const char * name , const char * value )
@@ -465,10 +467,10 @@ Sets the given tag attribute or adds a new attribute if not found. A value of NU
 
 **Native result:** `ezxml_t`.
 
-**Call shape:**
+**Call shape [`ezxml_set_attr`](../document.lm2#L62018):**
 
 ```lm2
-document\markup\ezxml\ezxml_set_attr(xml := input_xml; name := input_name; value := input_value)
+document\markup\ezxml\ezxml_set_attr(input_xml input_name input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -481,10 +483,10 @@ Source: [ezxml.c:916](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `xml` | `ezxml_t` | Parameter of the source C declaration. |
-| `flag` | `short` | Parameter of the source C declaration. |
+| `xml` | `c.ezxml_t` | — |
+| `flag` | `c.short` | — |
 
 ```c
 ezxml_t ezxml_set_flag ( ezxml_t xml , short flag )
@@ -494,10 +496,10 @@ sets a flag for the given tag and returns the tag
 
 **Native result:** `ezxml_t`.
 
-**Call shape:**
+**Call shape [`ezxml_set_flag`](../document.lm2#L62047):**
 
 ```lm2
-document\markup\ezxml\ezxml_set_flag(xml := input_xml; flag := input_flag)
+document\markup\ezxml\ezxml_set_flag(input_xml input_flag)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -510,10 +512,10 @@ Source: [ezxml.c:958](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `xml` | `ezxml_t` | Parameter of the source C declaration. |
-| `txt` | `const char *` | Parameter of the source C declaration. |
+| `xml` | `c.ezxml_t` | — |
+| `txt` | `c.lmx_documents_ezxml_readonly_char_5a2ccfaee5` | — |
 
 ```c
 ezxml_t ezxml_set_txt ( ezxml_t xml , const char * txt )
@@ -523,10 +525,10 @@ sets the character content for the given tag and returns the tag
 
 **Native result:** `ezxml_t`.
 
-**Call shape:**
+**Call shape [`ezxml_set_txt`](../document.lm2#L62002):**
 
 ```lm2
-document\markup\ezxml\ezxml_set_txt(xml := input_xml; txt := input_txt)
+document\markup\ezxml\ezxml_set_txt(input_xml input_txt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -539,9 +541,9 @@ Source: [ezxml.c:906](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `xml` | `ezxml_t` | Parameter of the source C declaration. |
+| `xml` | `c.ezxml_t` | — |
 
 ```c
 char * ezxml_toxml ( ezxml_t xml )
@@ -551,10 +553,10 @@ Converts an ezxml structure back to xml. Returns a string of xml data that must 
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`ezxml_toxml`](../document.lm2#L61896):**
 
 ```lm2
-document\markup\ezxml\ezxml_toxml(xml := input_xml)
+document\markup\ezxml\ezxml_toxml(input_xml)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

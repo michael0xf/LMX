@@ -4,17 +4,19 @@ Pinned source version: `pinned snapshot 2026-02-04; upstream has no release/tag`
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_9c69bf27d8d6e854"></a>
 ## `chainback_viterbi27`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vit` | `void *` | Parameter of the source C declaration. |
-| `decoded` | `unsigned char *` | Parameter of the source C declaration. |
-| `n_decoded_bits` | `unsigned int` | Parameter of the source C declaration. |
-| `_mystery` | `unsigned int` | Parameter of the source C declaration. |
+| `vit` | `@` | — |
+| `decoded` | `c.lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5` | — |
+| `n_decoded_bits` | `unsigned` | — |
+| `_mystery` | `unsigned` | — |
 
 ```c
 int chainback_viterbi27 ( void * vit , unsigned char * decoded , unsigned int n_decoded_bits , unsigned int _mystery )
@@ -22,10 +24,10 @@ int chainback_viterbi27 ( void * vit , unsigned char * decoded , unsigned int n_
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`chainback_viterbi27`](../code.lm2#L152):**
 
 ```lm2
-code\channel\libcorrect\chainback_viterbi27(vit := input_vit; decoded := input_decoded; n_decoded_bits := input_n_decoded_bits; _mystery := input__mystery)
+code\channel\libcorrect\chainback_viterbi27(input_vit input_decoded input_n_decoded_bits input__mystery)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -40,12 +42,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vit` | `void *` | Parameter of the source C declaration. |
-| `decoded` | `unsigned char *` | Parameter of the source C declaration. |
-| `n_decoded_bits` | `unsigned int` | Parameter of the source C declaration. |
-| `_mystery` | `unsigned int` | Parameter of the source C declaration. |
+| `vit` | `@` | — |
+| `decoded` | `c.lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5` | — |
+| `n_decoded_bits` | `unsigned` | — |
+| `_mystery` | `unsigned` | — |
 
 ```c
 int chainback_viterbi29 ( void * vit , unsigned char * decoded , unsigned int n_decoded_bits , unsigned int _mystery )
@@ -53,10 +55,10 @@ int chainback_viterbi29 ( void * vit , unsigned char * decoded , unsigned int n_
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`chainback_viterbi29`](../code.lm2#L160):**
 
 ```lm2
-code\channel\libcorrect\chainback_viterbi29(vit := input_vit; decoded := input_decoded; n_decoded_bits := input_n_decoded_bits; _mystery := input__mystery)
+code\channel\libcorrect\chainback_viterbi29(input_vit input_decoded input_n_decoded_bits input__mystery)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -71,12 +73,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vit` | `void *` | Parameter of the source C declaration. |
-| `decoded` | `unsigned char *` | Parameter of the source C declaration. |
-| `n_decoded_bits` | `unsigned int` | Parameter of the source C declaration. |
-| `_mystery` | `unsigned int` | Parameter of the source C declaration. |
+| `vit` | `@` | — |
+| `decoded` | `c.lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5` | — |
+| `n_decoded_bits` | `unsigned` | — |
+| `_mystery` | `unsigned` | — |
 
 ```c
 int chainback_viterbi39 ( void * vit , unsigned char * decoded , unsigned int n_decoded_bits , unsigned int _mystery )
@@ -84,10 +86,10 @@ int chainback_viterbi39 ( void * vit , unsigned char * decoded , unsigned int n_
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`chainback_viterbi39`](../code.lm2#L168):**
 
 ```lm2
-code\channel\libcorrect\chainback_viterbi39(vit := input_vit; decoded := input_decoded; n_decoded_bits := input_n_decoded_bits; _mystery := input__mystery)
+code\channel\libcorrect\chainback_viterbi39(input_vit input_decoded input_n_decoded_bits input__mystery)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -102,12 +104,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vit` | `void *` | Parameter of the source C declaration. |
-| `decoded` | `unsigned char *` | Parameter of the source C declaration. |
-| `n_decoded_bits` | `unsigned int` | Parameter of the source C declaration. |
-| `_mystery` | `unsigned int` | Parameter of the source C declaration. |
+| `vit` | `@` | — |
+| `decoded` | `c.lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5` | — |
+| `n_decoded_bits` | `unsigned` | — |
+| `_mystery` | `unsigned` | — |
 
 ```c
 int chainback_viterbi615 ( void * vit , unsigned char * decoded , unsigned int n_decoded_bits , unsigned int _mystery )
@@ -115,10 +117,10 @@ int chainback_viterbi615 ( void * vit , unsigned char * decoded , unsigned int n
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`chainback_viterbi615`](../code.lm2#L176):**
 
 ```lm2
-code\channel\libcorrect\chainback_viterbi615(vit := input_vit; decoded := input_decoded; n_decoded_bits := input_n_decoded_bits; _mystery := input__mystery)
+code\channel\libcorrect\chainback_viterbi615(input_vit input_decoded input_n_decoded_bits input__mystery)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -133,11 +135,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `inv_rate` | `size_t` | Parameter of the source C declaration. |
-| `order` | `size_t` | Parameter of the source C declaration. |
-| `poly` | `const correct_convolutional_polynomial_t *` | Parameter of the source C declaration. |
+| `inv_rate` | `size_t` | — |
+| `order` | `size_t` | — |
+| `poly` | `c.lmx_channel_codes_libcorrect_readonly_correct_convolutional_polynomial_t_abd0186d0f` | — |
 
 ```c
 correct_convolutional * correct_convolutional_create ( size_t inv_rate , size_t order , const correct_convolutional_polynomial_t * poly )
@@ -149,10 +151,10 @@ If this call is successful, it returns a non-NULL pointer.
 
 **Native result:** `correct_convolutional *`.
 
-**Call shape:**
+**Call shape [`correct_convolutional_create`](../code.lm2#L414):**
 
 ```lm2
-code\channel\libcorrect\correct_convolutional_create(inv_rate := input_inv_rate; order := input_order; poly := input_poly)
+code\channel\libcorrect\correct_convolutional_create(input_inv_rate input_order input_poly)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -165,12 +167,12 @@ Source: [correct.h:36](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfd
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conv` | `correct_convolutional *` | Parameter of the source C declaration. |
-| `encoded` | `const uint8_t *` | Parameter of the source C declaration. |
-| `num_encoded_bits` | `size_t` | Parameter of the source C declaration. |
-| `msg` | `uint8_t *` | Parameter of the source C declaration. |
+| `conv` | `@c.correct_convolutional` | — |
+| `encoded` | `c.lmx_channel_codes_libcorrect_readonly_uint8_t_33acbbccd7` | — |
+| `num_encoded_bits` | `size_t` | — |
+| `msg` | `@c.uint8_t` | — |
 
 ```c
 ssize_t correct_convolutional_decode ( correct_convolutional * conv , const uint8_t * encoded , size_t num_encoded_bits , uint8_t * msg )
@@ -198,10 +200,10 @@ hard decoder
 
 **Native result:** `ssize_t`.
 
-**Call shape:**
+**Call shape [`correct_convolutional_decode`](../code.lm2#L226):**
 
 ```lm2
-code\channel\libcorrect\correct_convolutional_decode(conv := input_conv; encoded := input_encoded; num_encoded_bits := input_num_encoded_bits; msg := input_msg)
+code\channel\libcorrect\correct_convolutional_decode(input_conv input_encoded input_num_encoded_bits input_msg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -214,12 +216,12 @@ Source: [decode.c:292](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfd
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conv` | `correct_convolutional *` | Parameter of the source C declaration. |
-| `encoded` | `const correct_convolutional_soft_t *` | Parameter of the source C declaration. |
-| `num_encoded_bits` | `size_t` | Parameter of the source C declaration. |
-| `msg` | `uint8_t *` | Parameter of the source C declaration. |
+| `conv` | `@c.correct_convolutional` | — |
+| `encoded` | `c.lmx_channel_codes_libcorrect_readonly_correct_convolutional_soft_t_d05e451b20` | — |
+| `num_encoded_bits` | `size_t` | — |
+| `msg` | `@c.uint8_t` | — |
 
 ```c
 ssize_t correct_convolutional_decode_soft ( correct_convolutional * conv , const correct_convolutional_soft_t * encoded , size_t num_encoded_bits , uint8_t * msg )
@@ -244,10 +246,10 @@ it fails, it returns -1.
 
 **Native result:** `ssize_t`.
 
-**Call shape:**
+**Call shape [`correct_convolutional_decode_soft`](../code.lm2#L263):**
 
 ```lm2
-code\channel\libcorrect\correct_convolutional_decode_soft(conv := input_conv; encoded := input_encoded; num_encoded_bits := input_num_encoded_bits; msg := input_msg)
+code\channel\libcorrect\correct_convolutional_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -260,9 +262,9 @@ Source: [correct.h:102](https://github.com/quiet/libcorrect/blob/ee82e6673a806df
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conv` | `correct_convolutional *` | Parameter of the source C declaration. |
+| `conv` | `@c.correct_convolutional` | — |
 
 ```c
 void correct_convolutional_destroy ( correct_convolutional * conv )
@@ -272,10 +274,10 @@ correct_convolutional_destroy releases all resources associated with conv. This 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`correct_convolutional_destroy`](../code.lm2#L472):**
 
 ```lm2
-code\channel\libcorrect\correct_convolutional_destroy(conv := input_conv)
+code\channel\libcorrect\correct_convolutional_destroy(input_conv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -288,12 +290,12 @@ Source: [correct.h:47](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfd
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conv` | `correct_convolutional *` | Parameter of the source C declaration. |
-| `msg` | `const uint8_t *` | Parameter of the source C declaration. |
-| `msg_len` | `size_t` | Parameter of the source C declaration. |
-| `encoded` | `uint8_t *` | Parameter of the source C declaration. |
+| `conv` | `@c.correct_convolutional` | — |
+| `msg` | `c.lmx_channel_codes_libcorrect_readonly_uint8_t_33acbbccd7` | — |
+| `msg_len` | `size_t` | — |
+| `encoded` | `@c.uint8_t` | — |
 
 ```c
 size_t correct_convolutional_encode ( correct_convolutional * conv , const uint8_t * msg , size_t msg_len , uint8_t * encoded )
@@ -313,10 +315,10 @@ assume that encoded length is long enough?
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`correct_convolutional_encode`](../code.lm2#L244):**
 
 ```lm2
-code\channel\libcorrect\correct_convolutional_encode(conv := input_conv; msg := input_msg; msg_len := input_msg_len; encoded := input_encoded)
+code\channel\libcorrect\correct_convolutional_encode(input_conv input_msg input_msg_len input_encoded)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -329,10 +331,10 @@ Source: [encode.c:9](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conv` | `correct_convolutional *` | Parameter of the source C declaration. |
-| `msg_len` | `size_t` | Parameter of the source C declaration. |
+| `conv` | `@c.correct_convolutional` | — |
+| `msg_len` | `size_t` | — |
 
 ```c
 size_t correct_convolutional_encode_len ( correct_convolutional * conv , size_t msg_len )
@@ -342,10 +344,10 @@ correct_convolutional_encode_len returns the number of *bits* in a msg_len of gi
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`correct_convolutional_encode_len`](../code.lm2#L278):**
 
 ```lm2
-code\channel\libcorrect\correct_convolutional_encode_len(conv := input_conv; msg_len := input_msg_len)
+code\channel\libcorrect\correct_convolutional_encode_len(input_conv input_msg_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -358,11 +360,11 @@ Source: [correct.h:53](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfd
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rate` | `size_t` | Parameter of the source C declaration. |
-| `order` | `size_t` | Parameter of the source C declaration. |
-| `poly` | `const correct_convolutional_polynomial_t *` | Parameter of the source C declaration. |
+| `rate` | `size_t` | — |
+| `order` | `size_t` | — |
+| `poly` | `c.lmx_channel_codes_libcorrect_readonly_correct_convolutional_polynomial_t_abd0186d0f` | — |
 
 ```c
 correct_convolutional_sse * correct_convolutional_sse_create ( size_t rate , size_t order , const correct_convolutional_polynomial_t * poly )
@@ -372,10 +374,10 @@ SSE versions of libcorrect's convolutional encoder/decoder. These instances shou
 
 **Native result:** `correct_convolutional_sse *`.
 
-**Call shape:**
+**Call shape [`correct_convolutional_sse_create`](../code.lm2#L429):**
 
 ```lm2
-code\channel\libcorrect\correct_convolutional_sse_create(rate := input_rate; order := input_order; poly := input_poly)
+code\channel\libcorrect\correct_convolutional_sse_create(input_rate input_order input_poly)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -388,12 +390,12 @@ Source: [correct-sse.h:8](https://github.com/quiet/libcorrect/blob/ee82e6673a806
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conv` | `correct_convolutional_sse *` | Parameter of the source C declaration. |
-| `encoded` | `const uint8_t *` | Parameter of the source C declaration. |
-| `num_encoded_bits` | `size_t` | Parameter of the source C declaration. |
-| `msg` | `uint8_t *` | Parameter of the source C declaration. |
+| `conv` | `@c.correct_convolutional_sse` | — |
+| `encoded` | `c.lmx_channel_codes_libcorrect_readonly_uint8_t_33acbbccd7` | — |
+| `num_encoded_bits` | `size_t` | — |
+| `msg` | `@c.uint8_t` | — |
 
 ```c
 ssize_t correct_convolutional_sse_decode ( correct_convolutional_sse * conv , const uint8_t * encoded , size_t num_encoded_bits , uint8_t * msg )
@@ -401,10 +403,10 @@ ssize_t correct_convolutional_sse_decode ( correct_convolutional_sse * conv , co
 
 **Native result:** `ssize_t`.
 
-**Call shape:**
+**Call shape [`correct_convolutional_sse_decode`](../code.lm2#L310):**
 
 ```lm2
-code\channel\libcorrect\correct_convolutional_sse_decode(conv := input_conv; encoded := input_encoded; num_encoded_bits := input_num_encoded_bits; msg := input_msg)
+code\channel\libcorrect\correct_convolutional_sse_decode(input_conv input_encoded input_num_encoded_bits input_msg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -419,12 +421,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conv` | `correct_convolutional_sse *` | Parameter of the source C declaration. |
-| `encoded` | `const correct_convolutional_soft_t *` | Parameter of the source C declaration. |
-| `num_encoded_bits` | `size_t` | Parameter of the source C declaration. |
-| `msg` | `uint8_t *` | Parameter of the source C declaration. |
+| `conv` | `@c.correct_convolutional_sse` | — |
+| `encoded` | `c.lmx_channel_codes_libcorrect_readonly_correct_convolutional_soft_t_d05e451b20` | — |
+| `num_encoded_bits` | `size_t` | — |
+| `msg` | `@c.uint8_t` | — |
 
 ```c
 ssize_t correct_convolutional_sse_decode_soft ( correct_convolutional_sse * conv , const correct_convolutional_soft_t * encoded , size_t num_encoded_bits , uint8_t * msg )
@@ -432,10 +434,10 @@ ssize_t correct_convolutional_sse_decode_soft ( correct_convolutional_sse * conv
 
 **Native result:** `ssize_t`.
 
-**Call shape:**
+**Call shape [`correct_convolutional_sse_decode_soft`](../code.lm2#L294):**
 
 ```lm2
-code\channel\libcorrect\correct_convolutional_sse_decode_soft(conv := input_conv; encoded := input_encoded; num_encoded_bits := input_num_encoded_bits; msg := input_msg)
+code\channel\libcorrect\correct_convolutional_sse_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -450,9 +452,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conv` | `correct_convolutional_sse *` | Parameter of the source C declaration. |
+| `conv` | `@c.correct_convolutional_sse` | — |
 
 ```c
 void correct_convolutional_sse_destroy ( correct_convolutional_sse * conv )
@@ -460,10 +462,10 @@ void correct_convolutional_sse_destroy ( correct_convolutional_sse * conv )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`correct_convolutional_sse_destroy`](../code.lm2#L481):**
 
 ```lm2
-code\channel\libcorrect\correct_convolutional_sse_destroy(conv := input_conv)
+code\channel\libcorrect\correct_convolutional_sse_destroy(input_conv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -478,12 +480,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conv` | `correct_convolutional_sse *` | Parameter of the source C declaration. |
-| `msg` | `const uint8_t *` | Parameter of the source C declaration. |
-| `msg_len` | `size_t` | Parameter of the source C declaration. |
-| `encoded` | `uint8_t *` | Parameter of the source C declaration. |
+| `conv` | `@c.correct_convolutional_sse` | — |
+| `msg` | `c.lmx_channel_codes_libcorrect_readonly_uint8_t_33acbbccd7` | — |
+| `msg_len` | `size_t` | — |
+| `encoded` | `@c.uint8_t` | — |
 
 ```c
 size_t correct_convolutional_sse_encode ( correct_convolutional_sse * conv , const uint8_t * msg , size_t msg_len , uint8_t * encoded )
@@ -491,10 +493,10 @@ size_t correct_convolutional_sse_encode ( correct_convolutional_sse * conv , con
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`correct_convolutional_sse_encode`](../code.lm2#L325):**
 
 ```lm2
-code\channel\libcorrect\correct_convolutional_sse_encode(conv := input_conv; msg := input_msg; msg_len := input_msg_len; encoded := input_encoded)
+code\channel\libcorrect\correct_convolutional_sse_encode(input_conv input_msg input_msg_len input_encoded)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -509,10 +511,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conv` | `correct_convolutional_sse *` | Parameter of the source C declaration. |
-| `msg_len` | `size_t` | Parameter of the source C declaration. |
+| `conv` | `@c.correct_convolutional_sse` | — |
+| `msg_len` | `size_t` | — |
 
 ```c
 size_t correct_convolutional_sse_encode_len ( correct_convolutional_sse * conv , size_t msg_len )
@@ -520,10 +522,10 @@ size_t correct_convolutional_sse_encode_len ( correct_convolutional_sse * conv ,
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`correct_convolutional_sse_encode_len`](../code.lm2#L337):**
 
 ```lm2
-code\channel\libcorrect\correct_convolutional_sse_encode_len(conv := input_conv; msg_len := input_msg_len)
+code\channel\libcorrect\correct_convolutional_sse_encode_len(input_conv input_msg_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -538,12 +540,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `primitive_polynomial` | `uint16_t` | Parameter of the source C declaration. |
-| `first_consecutive_root` | `uint8_t` | Parameter of the source C declaration. |
-| `generator_root_gap` | `uint8_t` | Parameter of the source C declaration. |
-| `num_roots` | `size_t` | Parameter of the source C declaration. |
+| `primitive_polynomial` | `c.uint16_t` | — |
+| `first_consecutive_root` | `c.uint8_t` | — |
+| `generator_root_gap` | `c.uint8_t` | — |
+| `num_roots` | `size_t` | — |
 
 ```c
 correct_reed_solomon * correct_reed_solomon_create ( uint16_t primitive_polynomial , uint8_t first_consecutive_root , uint8_t generator_root_gap , size_t num_roots )
@@ -564,10 +566,10 @@ values produce valid codes.
 
 **Native result:** `correct_reed_solomon *`.
 
-**Call shape:**
+**Call shape [`correct_reed_solomon_create`](../code.lm2#L52):**
 
 ```lm2
-code\channel\libcorrect\correct_reed_solomon_create(primitive_polynomial := input_primitive_polynomial; first_consecutive_root := input_first_consecutive_root; generator_root_gap := input_generator_root_gap; num_roots := input_num_roots)
+code\channel\libcorrect\correct_reed_solomon_create(input_primitive_polynomial input_first_consecutive_root input_generator_root_gap input_num_roots)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -580,12 +582,12 @@ Source: [correct.h:183](https://github.com/quiet/libcorrect/blob/ee82e6673a806df
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rs` | `correct_reed_solomon *` | Parameter of the source C declaration. |
-| `encoded` | `const uint8_t *` | Parameter of the source C declaration. |
-| `encoded_length` | `size_t` | Parameter of the source C declaration. |
-| `msg` | `uint8_t *` | Parameter of the source C declaration. |
+| `rs` | `@c.correct_reed_solomon` | — |
+| `encoded` | `c.lmx_channel_codes_libcorrect_readonly_uint8_t_33acbbccd7` | — |
+| `encoded_length` | `size_t` | — |
+| `msg` | `@c.uint8_t` | — |
 
 ```c
 ssize_t correct_reed_solomon_decode ( correct_reed_solomon * rs , const uint8_t * encoded , size_t encoded_length , uint8_t * msg )
@@ -606,10 +608,10 @@ if it has decoded or -1 if it has encountered an error.
 
 **Native result:** `ssize_t`.
 
-**Call shape:**
+**Call shape [`correct_reed_solomon_decode`](../code.lm2#L355):**
 
 ```lm2
-code\channel\libcorrect\correct_reed_solomon_decode(rs := input_rs; encoded := input_encoded; encoded_length := input_encoded_length; msg := input_msg)
+code\channel\libcorrect\correct_reed_solomon_decode(input_rs input_encoded input_encoded_length input_msg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -622,14 +624,14 @@ Source: [correct.h:220](https://github.com/quiet/libcorrect/blob/ee82e6673a806df
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rs` | `correct_reed_solomon *` | Parameter of the source C declaration. |
-| `encoded` | `const uint8_t *` | Parameter of the source C declaration. |
-| `encoded_length` | `size_t` | Parameter of the source C declaration. |
-| `erasure_locations` | `const uint8_t *` | Parameter of the source C declaration. |
-| `erasure_length` | `size_t` | Parameter of the source C declaration. |
-| `msg` | `uint8_t *` | Parameter of the source C declaration. |
+| `rs` | `@c.correct_reed_solomon` | — |
+| `encoded` | `c.lmx_channel_codes_libcorrect_readonly_uint8_t_33acbbccd7` | — |
+| `encoded_length` | `size_t` | — |
+| `erasure_locations` | `c.lmx_channel_codes_libcorrect_readonly_uint8_t_33acbbccd7` | — |
+| `erasure_length` | `size_t` | — |
+| `msg` | `@c.uint8_t` | — |
 
 ```c
 ssize_t correct_reed_solomon_decode_with_erasures ( correct_reed_solomon * rs , const uint8_t * encoded , size_t encoded_length , const uint8_t * erasure_locations , size_t erasure_length , uint8_t * msg )
@@ -658,10 +660,10 @@ if it has decoded or -1 if it has encountered an error.
 
 **Native result:** `ssize_t`.
 
-**Call shape:**
+**Call shape [`correct_reed_solomon_decode_with_erasures`](../code.lm2#L397):**
 
 ```lm2
-code\channel\libcorrect\correct_reed_solomon_decode_with_erasures(rs := input_rs; encoded := input_encoded; encoded_length := input_encoded_length; erasure_locations := input_erasure_locations; erasure_length := input_erasure_length; msg := input_msg)
+code\channel\libcorrect\correct_reed_solomon_decode_with_erasures(input_rs input_encoded input_encoded_length input_erasure_locations input_erasure_length input_msg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -674,9 +676,9 @@ Source: [correct.h:238](https://github.com/quiet/libcorrect/blob/ee82e6673a806df
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rs` | `correct_reed_solomon *` | Parameter of the source C declaration. |
+| `rs` | `@c.correct_reed_solomon` | — |
 
 ```c
 void correct_reed_solomon_destroy ( correct_reed_solomon * rs )
@@ -686,10 +688,10 @@ correct_reed_solomon_destroy releases the resources associated with rs. This poi
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`correct_reed_solomon_destroy`](../code.lm2#L492):**
 
 ```lm2
-code\channel\libcorrect\correct_reed_solomon_destroy(rs := input_rs)
+code\channel\libcorrect\correct_reed_solomon_destroy(input_rs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -702,12 +704,12 @@ Source: [correct.h:270](https://github.com/quiet/libcorrect/blob/ee82e6673a806df
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rs` | `correct_reed_solomon *` | Parameter of the source C declaration. |
-| `msg` | `const uint8_t *` | Parameter of the source C declaration. |
-| `msg_length` | `size_t` | Parameter of the source C declaration. |
-| `encoded` | `uint8_t *` | Parameter of the source C declaration. |
+| `rs` | `@c.correct_reed_solomon` | — |
+| `msg` | `c.lmx_channel_codes_libcorrect_readonly_uint8_t_33acbbccd7` | — |
+| `msg_length` | `size_t` | — |
+| `encoded` | `@c.uint8_t` | — |
 
 ```c
 ssize_t correct_reed_solomon_encode ( correct_reed_solomon * rs , const uint8_t * msg , size_t msg_length , uint8_t * encoded )
@@ -725,10 +727,10 @@ This function returns the number of bytes written to encoded.
 
 **Native result:** `ssize_t`.
 
-**Call shape:**
+**Call shape [`correct_reed_solomon_encode`](../code.lm2#L373):**
 
 ```lm2
-code\channel\libcorrect\correct_reed_solomon_encode(rs := input_rs; msg := input_msg; msg_length := input_msg_length; encoded := input_encoded)
+code\channel\libcorrect\correct_reed_solomon_encode(input_rs input_msg input_msg_length input_encoded)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -741,9 +743,9 @@ Source: [correct.h:203](https://github.com/quiet/libcorrect/blob/ee82e6673a806df
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `num_decoded_bits` | `int` | Parameter of the source C declaration. |
+| `num_decoded_bits` | `int` | — |
 
 ```c
 void * create_viterbi27 ( int num_decoded_bits )
@@ -755,10 +757,10 @@ Rate 1/2, k = 7
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`create_viterbi27`](../code.lm2#L16):**
 
 ```lm2
-code\channel\libcorrect\create_viterbi27(num_decoded_bits := input_num_decoded_bits)
+code\channel\libcorrect\create_viterbi27(input_num_decoded_bits)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -771,9 +773,9 @@ Source: [fec_shim.c:161](https://github.com/quiet/libcorrect/blob/ee82e6673a806d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `num_decoded_bits` | `int` | Parameter of the source C declaration. |
+| `num_decoded_bits` | `int` | — |
 
 ```c
 void * create_viterbi29 ( int num_decoded_bits )
@@ -783,10 +785,10 @@ Rate 1/2, k = 9
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`create_viterbi29`](../code.lm2#L22):**
 
 ```lm2
-code\channel\libcorrect\create_viterbi29(num_decoded_bits := input_num_decoded_bits)
+code\channel\libcorrect\create_viterbi29(input_num_decoded_bits)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -799,9 +801,9 @@ Source: [fec_shim.c:185](https://github.com/quiet/libcorrect/blob/ee82e6673a806d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `num_decoded_bits` | `int` | Parameter of the source C declaration. |
+| `num_decoded_bits` | `int` | — |
 
 ```c
 void * create_viterbi39 ( int num_decoded_bits )
@@ -811,10 +813,10 @@ Rate 1/3, k = 9
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`create_viterbi39`](../code.lm2#L28):**
 
 ```lm2
-code\channel\libcorrect\create_viterbi39(num_decoded_bits := input_num_decoded_bits)
+code\channel\libcorrect\create_viterbi39(input_num_decoded_bits)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -827,9 +829,9 @@ Source: [fec_shim.c:209](https://github.com/quiet/libcorrect/blob/ee82e6673a806d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `num_decoded_bits` | `int` | Parameter of the source C declaration. |
+| `num_decoded_bits` | `int` | — |
 
 ```c
 void * create_viterbi615 ( int num_decoded_bits )
@@ -839,10 +841,10 @@ Rate 1/6, k = 15
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`create_viterbi615`](../code.lm2#L34):**
 
 ```lm2
-code\channel\libcorrect\create_viterbi615(num_decoded_bits := input_num_decoded_bits)
+code\channel\libcorrect\create_viterbi615(input_num_decoded_bits)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -855,12 +857,12 @@ Source: [fec_shim.c:233](https://github.com/quiet/libcorrect/blob/ee82e6673a806d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rs` | `void *` | Parameter of the source C declaration. |
-| `block` | `unsigned char *` | Parameter of the source C declaration. |
-| `erasure_locations` | `int *` | Parameter of the source C declaration. |
-| `num_erasures` | `int` | Parameter of the source C declaration. |
+| `rs` | `@` | — |
+| `block` | `c.lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5` | — |
+| `erasure_locations` | `@int` | — |
+| `num_erasures` | `int` | — |
 
 ```c
 void decode_rs_char ( void * rs , unsigned char * block , int * erasure_locations , int num_erasures )
@@ -868,10 +870,10 @@ void decode_rs_char ( void * rs , unsigned char * block , int * erasure_location
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`decode_rs_char`](../code.lm2#L136):**
 
 ```lm2
-code\channel\libcorrect\decode_rs_char(rs := input_rs; block := input_block; erasure_locations := input_erasure_locations; num_erasures := input_num_erasures)
+code\channel\libcorrect\decode_rs_char(input_rs input_block input_erasure_locations input_num_erasures)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -886,9 +888,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vit` | `void *` | Parameter of the source C declaration. |
+| `vit` | `@` | — |
 
 ```c
 void delete_viterbi27 ( void * vit )
@@ -896,10 +898,10 @@ void delete_viterbi27 ( void * vit )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`delete_viterbi27`](../code.lm2#L446):**
 
 ```lm2
-code\channel\libcorrect\delete_viterbi27(vit := input_vit)
+code\channel\libcorrect\delete_viterbi27(input_vit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -914,9 +916,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vit` | `void *` | Parameter of the source C declaration. |
+| `vit` | `@` | — |
 
 ```c
 void delete_viterbi29 ( void * vit )
@@ -924,10 +926,10 @@ void delete_viterbi29 ( void * vit )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`delete_viterbi29`](../code.lm2#L451):**
 
 ```lm2
-code\channel\libcorrect\delete_viterbi29(vit := input_vit)
+code\channel\libcorrect\delete_viterbi29(input_vit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -942,9 +944,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vit` | `void *` | Parameter of the source C declaration. |
+| `vit` | `@` | — |
 
 ```c
 void delete_viterbi39 ( void * vit )
@@ -952,10 +954,10 @@ void delete_viterbi39 ( void * vit )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`delete_viterbi39`](../code.lm2#L456):**
 
 ```lm2
-code\channel\libcorrect\delete_viterbi39(vit := input_vit)
+code\channel\libcorrect\delete_viterbi39(input_vit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -970,9 +972,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vit` | `void *` | Parameter of the source C declaration. |
+| `vit` | `@` | — |
 
 ```c
 void delete_viterbi615 ( void * vit )
@@ -980,10 +982,10 @@ void delete_viterbi615 ( void * vit )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`delete_viterbi615`](../code.lm2#L461):**
 
 ```lm2
-code\channel\libcorrect\delete_viterbi615(vit := input_vit)
+code\channel\libcorrect\delete_viterbi615(input_vit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -998,11 +1000,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rs` | `void *` | Parameter of the source C declaration. |
-| `msg` | `const unsigned char *` | Parameter of the source C declaration. |
-| `parity` | `unsigned char *` | Parameter of the source C declaration. |
+| `rs` | `@` | — |
+| `msg` | `c.lmx_channel_codes_libcorrect_readonly_unsigned_char_d07518cf1a` | — |
+| `parity` | `c.lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5` | — |
 
 ```c
 void encode_rs_char ( void * rs , const unsigned char * msg , unsigned char * parity )
@@ -1010,10 +1012,10 @@ void encode_rs_char ( void * rs , const unsigned char * msg , unsigned char * pa
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`encode_rs_char`](../code.lm2#L86):**
 
 ```lm2
-code\channel\libcorrect\encode_rs_char(rs := input_rs; msg := input_msg; parity := input_parity)
+code\channel\libcorrect\encode_rs_char(input_rs input_msg input_parity)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1028,9 +1030,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rs` | `void *` | Parameter of the source C declaration. |
+| `rs` | `@` | — |
 
 ```c
 void free_rs_char ( void * rs )
@@ -1038,10 +1040,10 @@ void free_rs_char ( void * rs )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`free_rs_char`](../code.lm2#L438):**
 
 ```lm2
-code\channel\libcorrect\free_rs_char(rs := input_rs)
+code\channel\libcorrect\free_rs_char(input_rs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1056,14 +1058,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `symbol_size` | `int` | Parameter of the source C declaration. |
-| `primitive_polynomial` | `int` | Parameter of the source C declaration. |
-| `first_consecutive_root` | `int` | Parameter of the source C declaration. |
-| `root_gap` | `int` | Parameter of the source C declaration. |
-| `number_roots` | `int` | Parameter of the source C declaration. |
-| `pad` | `unsigned int` | Parameter of the source C declaration. |
+| `symbol_size` | `int` | — |
+| `primitive_polynomial` | `int` | — |
+| `first_consecutive_root` | `int` | — |
+| `root_gap` | `int` | — |
+| `number_roots` | `int` | — |
+| `pad` | `unsigned` | — |
 
 ```c
 void * init_rs_char ( int symbol_size , int primitive_polynomial , int first_consecutive_root , int root_gap , int number_roots , unsigned int pad )
@@ -1073,10 +1075,10 @@ Reed-Solomon
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`init_rs_char`](../code.lm2#L73):**
 
 ```lm2
-code\channel\libcorrect\init_rs_char(symbol_size := input_symbol_size; primitive_polynomial := input_primitive_polynomial; first_consecutive_root := input_first_consecutive_root; root_gap := input_root_gap; number_roots := input_number_roots; pad := input_pad)
+code\channel\libcorrect\init_rs_char(input_symbol_size input_primitive_polynomial input_first_consecutive_root input_root_gap input_number_roots input_pad)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1089,10 +1091,10 @@ Source: [fec_shim.h:8](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfd
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vit` | `void *` | Parameter of the source C declaration. |
-| `_mystery` | `int` | Parameter of the source C declaration. |
+| `vit` | `@` | — |
+| `_mystery` | `int` | — |
 
 ```c
 int init_viterbi27 ( void * vit , int _mystery )
@@ -1100,10 +1102,10 @@ int init_viterbi27 ( void * vit , int _mystery )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`init_viterbi27`](../code.lm2#L188):**
 
 ```lm2
-code\channel\libcorrect\init_viterbi27(vit := input_vit; _mystery := input__mystery)
+code\channel\libcorrect\init_viterbi27(input_vit input__mystery)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1118,10 +1120,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vit` | `void *` | Parameter of the source C declaration. |
-| `_mystery` | `int` | Parameter of the source C declaration. |
+| `vit` | `@` | — |
+| `_mystery` | `int` | — |
 
 ```c
 int init_viterbi29 ( void * vit , int _mystery )
@@ -1129,10 +1131,10 @@ int init_viterbi29 ( void * vit , int _mystery )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`init_viterbi29`](../code.lm2#L194):**
 
 ```lm2
-code\channel\libcorrect\init_viterbi29(vit := input_vit; _mystery := input__mystery)
+code\channel\libcorrect\init_viterbi29(input_vit input__mystery)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1147,10 +1149,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vit` | `void *` | Parameter of the source C declaration. |
-| `_mystery` | `int` | Parameter of the source C declaration. |
+| `vit` | `@` | — |
+| `_mystery` | `int` | — |
 
 ```c
 int init_viterbi39 ( void * vit , int _mystery )
@@ -1158,10 +1160,10 @@ int init_viterbi39 ( void * vit , int _mystery )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`init_viterbi39`](../code.lm2#L200):**
 
 ```lm2
-code\channel\libcorrect\init_viterbi39(vit := input_vit; _mystery := input__mystery)
+code\channel\libcorrect\init_viterbi39(input_vit input__mystery)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1176,10 +1178,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vit` | `void *` | Parameter of the source C declaration. |
-| `_mystery` | `int` | Parameter of the source C declaration. |
+| `vit` | `@` | — |
+| `_mystery` | `int` | — |
 
 ```c
 int init_viterbi615 ( void * vit , int _mystery )
@@ -1187,10 +1189,10 @@ int init_viterbi615 ( void * vit , int _mystery )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`init_viterbi615`](../code.lm2#L206):**
 
 ```lm2
-code\channel\libcorrect\init_viterbi615(vit := input_vit; _mystery := input__mystery)
+code\channel\libcorrect\init_viterbi615(input_vit input__mystery)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1205,9 +1207,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `unsigned int` | Parameter of the source C declaration. |
+| `x` | `unsigned` | — |
 
 ```c
 static inline int parity ( unsigned int x )
@@ -1225,10 +1227,10 @@ code\channel\libcorrect\parity(7)
 
 Source-grounded example from the component help. Expected result: 1. Execution: NOT_RUN.
 
-**Call shape:**
+**Call shape [`parity`](../code.lm2#L503):**
 
 ```lm2
-code\channel\libcorrect\parity(x := input_x)
+code\channel\libcorrect\parity(input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1241,11 +1243,11 @@ Source: [fec_shim.h:64](https://github.com/quiet/libcorrect/blob/ee82e6673a806df
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vit` | `void *` | Parameter of the source C declaration. |
-| `encoded_soft` | `unsigned char *` | Parameter of the source C declaration. |
-| `n_encoded_groups` | `int` | Parameter of the source C declaration. |
+| `vit` | `@` | — |
+| `encoded_soft` | `c.lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5` | — |
+| `n_encoded_groups` | `int` | — |
 
 ```c
 int update_viterbi27_blk ( void * vit , unsigned char * encoded_soft , int n_encoded_groups )
@@ -1253,10 +1255,10 @@ int update_viterbi27_blk ( void * vit , unsigned char * encoded_soft , int n_enc
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`update_viterbi27_blk`](../code.lm2#L100):**
 
 ```lm2
-code\channel\libcorrect\update_viterbi27_blk(vit := input_vit; encoded_soft := input_encoded_soft; n_encoded_groups := input_n_encoded_groups)
+code\channel\libcorrect\update_viterbi27_blk(input_vit input_encoded_soft input_n_encoded_groups)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1271,11 +1273,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vit` | `void *` | Parameter of the source C declaration. |
-| `encoded_soft` | `unsigned char *` | Parameter of the source C declaration. |
-| `n_encoded_groups` | `int` | Parameter of the source C declaration. |
+| `vit` | `@` | — |
+| `encoded_soft` | `c.lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5` | — |
+| `n_encoded_groups` | `int` | — |
 
 ```c
 int update_viterbi29_blk ( void * vit , unsigned char * encoded_soft , int n_encoded_groups )
@@ -1283,10 +1285,10 @@ int update_viterbi29_blk ( void * vit , unsigned char * encoded_soft , int n_enc
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`update_viterbi29_blk`](../code.lm2#L107):**
 
 ```lm2
-code\channel\libcorrect\update_viterbi29_blk(vit := input_vit; encoded_soft := input_encoded_soft; n_encoded_groups := input_n_encoded_groups)
+code\channel\libcorrect\update_viterbi29_blk(input_vit input_encoded_soft input_n_encoded_groups)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1301,11 +1303,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vit` | `void *` | Parameter of the source C declaration. |
-| `encoded_soft` | `unsigned char *` | Parameter of the source C declaration. |
-| `n_encoded_groups` | `int` | Parameter of the source C declaration. |
+| `vit` | `@` | — |
+| `encoded_soft` | `c.lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5` | — |
+| `n_encoded_groups` | `int` | — |
 
 ```c
 int update_viterbi39_blk ( void * vit , unsigned char * encoded_soft , int n_encoded_groups )
@@ -1313,10 +1315,10 @@ int update_viterbi39_blk ( void * vit , unsigned char * encoded_soft , int n_enc
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`update_viterbi39_blk`](../code.lm2#L114):**
 
 ```lm2
-code\channel\libcorrect\update_viterbi39_blk(vit := input_vit; encoded_soft := input_encoded_soft; n_encoded_groups := input_n_encoded_groups)
+code\channel\libcorrect\update_viterbi39_blk(input_vit input_encoded_soft input_n_encoded_groups)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1331,11 +1333,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vit` | `void *` | Parameter of the source C declaration. |
-| `encoded_soft` | `unsigned char *` | Parameter of the source C declaration. |
-| `n_encoded_groups` | `int` | Parameter of the source C declaration. |
+| `vit` | `@` | — |
+| `encoded_soft` | `c.lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5` | — |
+| `n_encoded_groups` | `int` | — |
 
 ```c
 int update_viterbi615_blk ( void * vit , unsigned char * encoded_soft , int n_encoded_groups )
@@ -1343,10 +1345,10 @@ int update_viterbi615_blk ( void * vit , unsigned char * encoded_soft , int n_en
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`update_viterbi615_blk`](../code.lm2#L121):**
 
 ```lm2
-code\channel\libcorrect\update_viterbi615_blk(vit := input_vit; encoded_soft := input_encoded_soft; n_encoded_groups := input_n_encoded_groups)
+code\channel\libcorrect\update_viterbi615_blk(input_vit input_encoded_soft input_n_encoded_groups)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

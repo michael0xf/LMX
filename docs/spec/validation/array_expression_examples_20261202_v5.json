@@ -17,7 +17,7 @@
       "note": "MatrixExpression получает a shape(2,3)=[1,2,3,4,5,6], b shape(3,2)=[7,8,9,10,11,12], e shape(2,2)=[1,2,3,4]. ElementwiseExpression, напротив, получает три согласованных матрицы ранга 2; SameCoordinates в приведённом ожидании — два вектора. Все аргументы имеют свои полные реальные описания.",
       "entries": [
         {
-          "call": "MatrixExpression\\run(a; b; e)",
+          "call": "MatrixExpression\\run(a b e)",
           "expected": {
             "shape": [
               2,
@@ -32,11 +32,11 @@
           }
         },
         {
-          "call": "ElementwiseExpression\\run(a; b; e)",
+          "call": "ElementwiseExpression\\run(a b e)",
           "expected": "при shape(2,2), a=[1,2,3,4], b=[5,6,7,8], e=[1,1,1,1]: flat [6,13,22,33], один проход"
         },
         {
-          "call": "SameCoordinates\\run([1 2 3]; [1 8 3])",
+          "call": "SameCoordinates\\run([1 2 3], [1 8 3])",
           "expected": [
             1,
             0,
@@ -61,7 +61,7 @@
       "note": "Во всех трёх вызовах scale=2 и bias=1 передаются явными аргументами. fuse создаёт свежий результат без промежуточных Arrays внутри Scalar/Map плана; затем обычный := проверяет весь RHS до записи. При отказе построения результата назначение не меняется. ConditionalFusion получает только выбранную ветвь. scale/bias — полноценные dynamic-формалы с вычисляемым из admitted actual типом; все значения передаются явно, поиск одноимённых caller-полей здесь не используется. Это не универсальные ссылки @ и не отдельная не-dynamic форма вычисляемого типа.",
       "entries": [
         {
-          "call": "FusedUpdate\\run([1 2 3]; 2; 1)",
+          "call": "FusedUpdate\\run([1 2 3], 2, 1)",
           "expected": [
             3,
             5,
@@ -69,7 +69,7 @@
           ]
         },
         {
-          "call": "ConditionalFusion\\run([1 2 3]; 1; 2; 1)",
+          "call": "ConditionalFusion\\run([1 2 3], 1, 2, 1)",
           "expected": [
             2,
             4,
@@ -77,7 +77,7 @@
           ]
         },
         {
-          "call": "ConditionalFusion\\run([1 2 3]; 0; 2; 1)",
+          "call": "ConditionalFusion\\run([1 2 3], 0, 2, 1)",
           "expected": [
             2,
             3,
@@ -419,7 +419,7 @@
       "source": "spec/examples/array_expressions/matrix_bridge_models.lm3",
       "title": "Общие bridge-модели: reverse view, complex и sparse",
       "negative": false,
-      "note": "Независимые mutable fields создаются глубоким merge(@Model;()), а copy разделял бы цели полей. Tensor.array получает @values; объявленные shape/axes берутся из shared TYPE, Tensor.access=0 использует исходное размещение. Для ReverseMatrixView harness предоставляет настоящий admitted MatrixReverseAxisAccessAPI provider, удерживающий исходный Array и отражающий ось 1; это required dependency, не скрытый sys export. SparseMatrix.shape описывает собственную логическую CSR-геометрию, которую нельзя вывести из nnz. Resize применяется только к динамическим Array до отдельного storage-copy assignment; uninit:Array отсутствует. Native/LMX execution NOT_RUN.",
+      "note": "Независимые mutable fields создаются глубоким merge(@Model, ()), а copy разделял бы цели полей. Tensor.array получает @values; объявленные shape/axes берутся из shared TYPE, Tensor.access=0 использует исходное размещение. Для ReverseMatrixView harness предоставляет настоящий admitted MatrixReverseAxisAccessAPI provider, удерживающий исходный Array и отражающий ось 1; это required dependency, не скрытый sys export. SparseMatrix.shape описывает собственную логическую CSR-геометрию, которую нельзя вывести из nnz. Resize применяется только к динамическим Array до отдельного storage-copy assignment; uninit:Array отсутствует. Native/LMX execution NOT_RUN.",
       "entries": [
         {
           "call": "ReverseMatrixView\\make(reverseAxisAccess := @ProvidedReverseAxis)",
@@ -520,7 +520,7 @@
           }
         }
       ],
-      "sha256": "8da52458fbd09eba474ca6efdfa8f79e2573f09626d1977c216de16d970ec619",
+      "sha256": "00f8131f9c7afc282adb504bcb61a56b791c399f00a95bb8d8fc2d4c33a1695a",
       "markdown": "spec/examples/array_expressions/README.md",
       "block": 8,
       "line": 257,

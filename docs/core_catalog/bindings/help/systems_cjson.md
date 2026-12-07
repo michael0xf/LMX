@@ -4,17 +4,19 @@ Pinned source version: `v1.7.19`. License: MIT.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_a07c7d30624aa936"></a>
 ## `cJSONUtils_AddPatchToArray`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `array` | `cJSON * const` | Parameter of the source C declaration. |
-| `operation` | `const char * const` | Parameter of the source C declaration. |
-| `path` | `const char * const` | Parameter of the source C declaration. |
-| `value` | `const cJSON * const` | Parameter of the source C declaration. |
+| `array` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `operation` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
+| `path` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
+| `value` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
 
 ```c
 CJSON_PUBLIC ( void ) cJSONUtils_AddPatchToArray ( cJSON * const array , const char * const operation , const char * const path , const cJSON * const value )
@@ -24,10 +26,10 @@ Utility for generating patch array entries.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cJSONUtils_AddPatchToArray`](../document.lm2#L58245):**
 
 ```lm2
-document\json\cjson\cJSONUtils_AddPatchToArray(array := input_array; operation := input_operation; path := input_path; value := input_value)
+document\json\cjson\cJSONUtils_AddPatchToArray(input_array input_operation input_path input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -40,10 +42,10 @@ Source: [cJSON_Utils.h:41](https://github.com/DaveGamble/cJSON/blob/c859b25da029
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `cJSON * const` | Parameter of the source C declaration. |
-| `patches` | `const cJSON * const` | Parameter of the source C declaration. |
+| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `patches` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
 
 ```c
 CJSON_PUBLIC ( int ) cJSONUtils_ApplyPatches ( cJSON * const object , const cJSON * const patches )
@@ -53,10 +55,10 @@ Returns 0 for success.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`cJSONUtils_ApplyPatches`](../document.lm2#L58310):**
 
 ```lm2
-document\json\cjson\cJSONUtils_ApplyPatches(object := input_object; patches := input_patches)
+document\json\cjson\cJSONUtils_ApplyPatches(input_object input_patches)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -69,10 +71,10 @@ Source: [cJSON_Utils.h:43](https://github.com/DaveGamble/cJSON/blob/c859b25da029
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `cJSON * const` | Parameter of the source C declaration. |
-| `patches` | `const cJSON * const` | Parameter of the source C declaration. |
+| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `patches` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
 
 ```c
 CJSON_PUBLIC ( int ) cJSONUtils_ApplyPatchesCaseSensitive ( cJSON * const object , const cJSON * const patches )
@@ -80,10 +82,10 @@ CJSON_PUBLIC ( int ) cJSONUtils_ApplyPatchesCaseSensitive ( cJSON * const object
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`cJSONUtils_ApplyPatchesCaseSensitive`](../document.lm2#L58316):**
 
 ```lm2
-document\json\cjson\cJSONUtils_ApplyPatchesCaseSensitive(object := input_object; patches := input_patches)
+document\json\cjson\cJSONUtils_ApplyPatchesCaseSensitive(input_object input_patches)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -98,10 +100,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `const cJSON * const` | Parameter of the source C declaration. |
-| `target` | `const cJSON * const` | Parameter of the source C declaration. |
+| `object` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `target` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
 
 ```c
 CJSON_PUBLIC ( char * ) cJSONUtils_FindPointerFromObjectTo ( const cJSON * const object , const cJSON * const target )
@@ -111,10 +113,10 @@ Given a root object and a target object, construct a pointer from one to the oth
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`cJSONUtils_FindPointerFromObjectTo`](../document.lm2#L58150):**
 
 ```lm2
-document\json\cjson\cJSONUtils_FindPointerFromObjectTo(object := input_object; target := input_target)
+document\json\cjson\cJSONUtils_FindPointerFromObjectTo(input_object input_target)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -127,10 +129,10 @@ Source: [cJSON_Utils.h:77](https://github.com/DaveGamble/cJSON/blob/c859b25da029
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `from` | `cJSON * const` | Parameter of the source C declaration. |
-| `to` | `cJSON * const` | Parameter of the source C declaration. |
+| `from` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `to` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSONUtils_GenerateMergePatch ( cJSON * const from , cJSON * const to )
@@ -140,10 +142,10 @@ NOTE: This modifies objects in 'from' and 'to' by sorting the elements by their 
 
 **Native result:** `cJSON *`.
 
-**Call shape:**
+**Call shape [`cJSONUtils_GenerateMergePatch`](../document.lm2#L57988):**
 
 ```lm2
-document\json\cjson\cJSONUtils_GenerateMergePatch(from := input_from; to := input_to)
+document\json\cjson\cJSONUtils_GenerateMergePatch(input_from input_to)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -156,10 +158,10 @@ Source: [cJSON_Utils.h:73](https://github.com/DaveGamble/cJSON/blob/c859b25da029
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `from` | `cJSON * const` | Parameter of the source C declaration. |
-| `to` | `cJSON * const` | Parameter of the source C declaration. |
+| `from` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `to` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSONUtils_GenerateMergePatchCaseSensitive ( cJSON * const from , cJSON * const to )
@@ -167,10 +169,10 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_GenerateMergePatchCaseSensitive ( cJSON * co
 
 **Native result:** `cJSON *`.
 
-**Call shape:**
+**Call shape [`cJSONUtils_GenerateMergePatchCaseSensitive`](../document.lm2#L57994):**
 
 ```lm2
-document\json\cjson\cJSONUtils_GenerateMergePatchCaseSensitive(from := input_from; to := input_to)
+document\json\cjson\cJSONUtils_GenerateMergePatchCaseSensitive(input_from input_to)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -185,10 +187,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `from` | `cJSON * const` | Parameter of the source C declaration. |
-| `to` | `cJSON * const` | Parameter of the source C declaration. |
+| `from` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `to` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSONUtils_GeneratePatches ( cJSON * const from , cJSON * const to )
@@ -198,10 +200,10 @@ NOTE: This modifies objects in 'from' and 'to' by sorting the elements by their 
 
 **Native result:** `cJSON *`.
 
-**Call shape:**
+**Call shape [`cJSONUtils_GeneratePatches`](../document.lm2#L58001):**
 
 ```lm2
-document\json\cjson\cJSONUtils_GeneratePatches(from := input_from; to := input_to)
+document\json\cjson\cJSONUtils_GeneratePatches(input_from input_to)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -214,10 +216,10 @@ Source: [cJSON_Utils.h:38](https://github.com/DaveGamble/cJSON/blob/c859b25da029
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `from` | `cJSON * const` | Parameter of the source C declaration. |
-| `to` | `cJSON * const` | Parameter of the source C declaration. |
+| `from` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `to` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSONUtils_GeneratePatchesCaseSensitive ( cJSON * const from , cJSON * const to )
@@ -225,10 +227,10 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_GeneratePatchesCaseSensitive ( cJSON * const
 
 **Native result:** `cJSON *`.
 
-**Call shape:**
+**Call shape [`cJSONUtils_GeneratePatchesCaseSensitive`](../document.lm2#L58007):**
 
 ```lm2
-document\json\cjson\cJSONUtils_GeneratePatchesCaseSensitive(from := input_from; to := input_to)
+document\json\cjson\cJSONUtils_GeneratePatchesCaseSensitive(input_from input_to)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -243,10 +245,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `cJSON * const` | Parameter of the source C declaration. |
-| `pointer` | `const char *` | Parameter of the source C declaration. |
+| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `pointer` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSONUtils_GetPointer ( cJSON * const object , const char * pointer )
@@ -256,10 +258,10 @@ Implement RFC6901 (https://tools.ietf.org/html/rfc6901) JSON Pointer spec.
 
 **Native result:** `cJSON *`.
 
-**Call shape:**
+**Call shape [`cJSONUtils_GetPointer`](../document.lm2#L58209):**
 
 ```lm2
-document\json\cjson\cJSONUtils_GetPointer(object := input_object; pointer := input_pointer)
+document\json\cjson\cJSONUtils_GetPointer(input_object input_pointer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -272,10 +274,10 @@ Source: [cJSON_Utils.h:33](https://github.com/DaveGamble/cJSON/blob/c859b25da029
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `cJSON * const` | Parameter of the source C declaration. |
-| `pointer` | `const char *` | Parameter of the source C declaration. |
+| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `pointer` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSONUtils_GetPointerCaseSensitive ( cJSON * const object , const char * pointer )
@@ -283,10 +285,10 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_GetPointerCaseSensitive ( cJSON * const obje
 
 **Native result:** `cJSON *`.
 
-**Call shape:**
+**Call shape [`cJSONUtils_GetPointerCaseSensitive`](../document.lm2#L58215):**
 
 ```lm2
-document\json\cjson\cJSONUtils_GetPointerCaseSensitive(object := input_object; pointer := input_pointer)
+document\json\cjson\cJSONUtils_GetPointerCaseSensitive(input_object input_pointer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -301,10 +303,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `target` | `cJSON *` | Parameter of the source C declaration. |
-| `patch` | `const cJSON * const` | Parameter of the source C declaration. |
+| `target` | `@c.cJSON` | — |
+| `patch` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSONUtils_MergePatch ( cJSON * target , const cJSON * const patch )
@@ -314,10 +316,10 @@ target will be modified by patch. return value is new ptr for target.
 
 **Native result:** `cJSON *`.
 
-**Call shape:**
+**Call shape [`cJSONUtils_MergePatch`](../document.lm2#L58566):**
 
 ```lm2
-document\json\cjson\cJSONUtils_MergePatch(target := input_target; patch := input_patch)
+document\json\cjson\cJSONUtils_MergePatch(input_target input_patch)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -330,10 +332,10 @@ Source: [cJSON_Utils.h:69](https://github.com/DaveGamble/cJSON/blob/c859b25da029
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `target` | `cJSON *` | Parameter of the source C declaration. |
-| `patch` | `const cJSON * const` | Parameter of the source C declaration. |
+| `target` | `@c.cJSON` | — |
+| `patch` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSONUtils_MergePatchCaseSensitive ( cJSON * target , const cJSON * const patch )
@@ -341,10 +343,10 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_MergePatchCaseSensitive ( cJSON * target , c
 
 **Native result:** `cJSON *`.
 
-**Call shape:**
+**Call shape [`cJSONUtils_MergePatchCaseSensitive`](../document.lm2#L58572):**
 
 ```lm2
-document\json\cjson\cJSONUtils_MergePatchCaseSensitive(target := input_target; patch := input_patch)
+document\json\cjson\cJSONUtils_MergePatchCaseSensitive(input_target input_patch)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -359,9 +361,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `cJSON * const` | Parameter of the source C declaration. |
+| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
 
 ```c
 CJSON_PUBLIC ( void ) cJSONUtils_SortObject ( cJSON * const object )
@@ -371,10 +373,10 @@ Sorts the members of the object into alphabetical order.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cJSONUtils_SortObject`](../document.lm2#L58016):**
 
 ```lm2
-document\json\cjson\cJSONUtils_SortObject(object := input_object)
+document\json\cjson\cJSONUtils_SortObject(input_object)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -387,9 +389,9 @@ Source: [cJSON_Utils.h:80](https://github.com/DaveGamble/cJSON/blob/c859b25da029
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `cJSON * const` | Parameter of the source C declaration. |
+| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
 
 ```c
 CJSON_PUBLIC ( void ) cJSONUtils_SortObjectCaseSensitive ( cJSON * const object )
@@ -397,10 +399,10 @@ CJSON_PUBLIC ( void ) cJSONUtils_SortObjectCaseSensitive ( cJSON * const object 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cJSONUtils_SortObjectCaseSensitive`](../document.lm2#L58021):**
 
 ```lm2
-document\json\cjson\cJSONUtils_SortObjectCaseSensitive(object := input_object)
+document\json\cjson\cJSONUtils_SortObjectCaseSensitive(input_object)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -415,10 +417,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `cJSON * const` | Parameter of the source C declaration. |
-| `name` | `const char * const` | Parameter of the source C declaration. |
+| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `name` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_AddArrayToObject ( cJSON * const object , const char * const name )
@@ -426,10 +428,10 @@ CJSON_PUBLIC ( cJSON * ) cJSON_AddArrayToObject ( cJSON * const object , const c
 
 **Native result:** `cJSON *`.
 
-**Call shape:**
+**Call shape [`cJSON_AddArrayToObject`](../document.lm2#L58257):**
 
 ```lm2
-document\json\cjson\AddArrayToObject(object := input_object; name := input_name)
+document\json\cjson\AddArrayToObject(input_object input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -444,11 +446,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `cJSON * const` | Parameter of the source C declaration. |
-| `name` | `const char * const` | Parameter of the source C declaration. |
-| `boolean` | `const cJSON_bool` | Parameter of the source C declaration. |
+| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `name` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
+| `boolean` | `c.lmx_systems_cjson_readonly_cJSON_bool_65627fd002` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_AddBoolToObject ( cJSON * const object , const char * const name , const cJSON_bool boolean )
@@ -456,10 +458,10 @@ CJSON_PUBLIC ( cJSON * ) cJSON_AddBoolToObject ( cJSON * const object , const ch
 
 **Native result:** `cJSON *`.
 
-**Call shape:**
+**Call shape [`cJSON_AddBoolToObject`](../document.lm2#L58229):**
 
 ```lm2
-document\json\cjson\AddBoolToObject(object := input_object; name := input_name; boolean := input_boolean)
+document\json\cjson\AddBoolToObject(input_object input_name input_boolean)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -474,10 +476,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `cJSON * const` | Parameter of the source C declaration. |
-| `name` | `const char * const` | Parameter of the source C declaration. |
+| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `name` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_AddFalseToObject ( cJSON * const object , const char * const name )
@@ -505,10 +507,10 @@ if (print_preallocated(root) != 0) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-**Call shape:**
+**Call shape [`cJSON_AddFalseToObject`](../document.lm2#L58263):**
 
 ```lm2
-document\json\cjson\AddFalseToObject(object := input_object; name := input_name)
+document\json\cjson\AddFalseToObject(input_object input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -523,10 +525,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `array` | `cJSON *` | Parameter of the source C declaration. |
-| `item` | `cJSON *` | Parameter of the source C declaration. |
+| `array` | `@c.cJSON` | — |
+| `item` | `@c.cJSON` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemReferenceToArray ( cJSON * array , cJSON * item )
@@ -536,10 +538,10 @@ Append reference to item to the specified array/object. Use this when you want t
 
 **Native result:** `cJSON_bool`.
 
-**Call shape:**
+**Call shape [`cJSON_AddItemReferenceToArray`](../document.lm2#L58813):**
 
 ```lm2
-document\json\cjson\AddItemReferenceToArray(array := input_array; item := input_item)
+document\json\cjson\AddItemReferenceToArray(input_array input_item)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -552,11 +554,11 @@ Source: [cJSON.h:234](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `cJSON *` | Parameter of the source C declaration. |
-| `string` | `const char *` | Parameter of the source C declaration. |
-| `item` | `cJSON *` | Parameter of the source C declaration. |
+| `object` | `@c.cJSON` | — |
+| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `item` | `@c.cJSON` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemReferenceToObject ( cJSON * object , const char * string , cJSON * item )
@@ -564,10 +566,10 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemReferenceToObject ( cJSON * object , co
 
 **Native result:** `cJSON_bool`.
 
-**Call shape:**
+**Call shape [`cJSON_AddItemReferenceToObject`](../document.lm2#L58632):**
 
 ```lm2
-document\json\cjson\AddItemReferenceToObject(object := input_object; string := input_string; item := input_item)
+document\json\cjson\AddItemReferenceToObject(input_object input_string input_item)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -582,10 +584,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `array` | `cJSON *` | Parameter of the source C declaration. |
-| `item` | `cJSON *` | Parameter of the source C declaration. |
+| `array` | `@c.cJSON` | — |
+| `item` | `@c.cJSON` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemToArray ( cJSON * array , cJSON * item )
@@ -615,10 +617,10 @@ if (print_preallocated(root) != 0) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-**Call shape:**
+**Call shape [`cJSON_AddItemToArray`](../document.lm2#L58820):**
 
 ```lm2
-document\json\cjson\AddItemToArray(array := input_array; item := input_item)
+document\json\cjson\AddItemToArray(input_array input_item)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -631,11 +633,11 @@ Source: [cJSON.h:227](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `cJSON *` | Parameter of the source C declaration. |
-| `string` | `const char *` | Parameter of the source C declaration. |
-| `item` | `cJSON *` | Parameter of the source C declaration. |
+| `object` | `@c.cJSON` | — |
+| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `item` | `@c.cJSON` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemToObject ( cJSON * object , const char * string , cJSON * item )
@@ -663,10 +665,10 @@ cJSON_AddNumberToObject(fmt, "frame rate", 24);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-**Call shape:**
+**Call shape [`cJSON_AddItemToObject`](../document.lm2#L58639):**
 
 ```lm2
-document\json\cjson\AddItemToObject(object := input_object; string := input_string; item := input_item)
+document\json\cjson\AddItemToObject(input_object input_string input_item)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -681,11 +683,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `cJSON *` | Parameter of the source C declaration. |
-| `string` | `const char *` | Parameter of the source C declaration. |
-| `item` | `cJSON *` | Parameter of the source C declaration. |
+| `object` | `@c.cJSON` | — |
+| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `item` | `@c.cJSON` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemToObjectCS ( cJSON * object , const char * string , cJSON * item )
@@ -695,10 +697,10 @@ Use this when string is definitely const (i.e. a literal, or as good as), and wi
 
 **Native result:** `cJSON_bool`.
 
-**Call shape:**
+**Call shape [`cJSON_AddItemToObjectCS`](../document.lm2#L58649):**
 
 ```lm2
-document\json\cjson\AddItemToObjectCS(object := input_object; string := input_string; item := input_item)
+document\json\cjson\AddItemToObjectCS(input_object input_string input_item)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -711,10 +713,10 @@ Source: [cJSON.h:230](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `cJSON * const` | Parameter of the source C declaration. |
-| `name` | `const char * const` | Parameter of the source C declaration. |
+| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `name` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_AddNullToObject ( cJSON * const object , const char * const name )
@@ -724,10 +726,10 @@ Helper functions for creating and adding items to an object at the same time. Th
 
 **Native result:** `cJSON *`.
 
-**Call shape:**
+**Call shape [`cJSON_AddNullToObject`](../document.lm2#L58271):**
 
 ```lm2
-document\json\cjson\AddNullToObject(object := input_object; name := input_name)
+document\json\cjson\AddNullToObject(input_object input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -740,11 +742,11 @@ Source: [cJSON.h:268](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `cJSON * const` | Parameter of the source C declaration. |
-| `name` | `const char * const` | Parameter of the source C declaration. |
-| `number` | `const double` | Parameter of the source C declaration. |
+| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `name` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
+| `number` | `c.lmx_systems_cjson_readonly_double_7d5280293d` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_AddNumberToObject ( cJSON * const object , const char * const name , const double number )
@@ -772,10 +774,10 @@ if (print_preallocated(root) != 0) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-**Call shape:**
+**Call shape [`cJSON_AddNumberToObject`](../document.lm2#L58297):**
 
 ```lm2
-document\json\cjson\AddNumberToObject(object := input_object; name := input_name; number := input_number)
+document\json\cjson\AddNumberToObject(input_object input_name input_number)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -790,10 +792,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `cJSON * const` | Parameter of the source C declaration. |
-| `name` | `const char * const` | Parameter of the source C declaration. |
+| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `name` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_AddObjectToObject ( cJSON * const object , const char * const name )
@@ -801,10 +803,10 @@ CJSON_PUBLIC ( cJSON * ) cJSON_AddObjectToObject ( cJSON * const object , const 
 
 **Native result:** `cJSON *`.
 
-**Call shape:**
+**Call shape [`cJSON_AddObjectToObject`](../document.lm2#L58277):**
 
 ```lm2
-document\json\cjson\AddObjectToObject(object := input_object; name := input_name)
+document\json\cjson\AddObjectToObject(input_object input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -819,11 +821,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `cJSON * const` | Parameter of the source C declaration. |
-| `name` | `const char * const` | Parameter of the source C declaration. |
-| `raw` | `const char * const` | Parameter of the source C declaration. |
+| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `name` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
+| `raw` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_AddRawToObject ( cJSON * const object , const char * const name , const char * const raw )
@@ -831,10 +833,10 @@ CJSON_PUBLIC ( cJSON * ) cJSON_AddRawToObject ( cJSON * const object , const cha
 
 **Native result:** `cJSON *`.
 
-**Call shape:**
+**Call shape [`cJSON_AddRawToObject`](../document.lm2#L58344):**
 
 ```lm2
-document\json\cjson\AddRawToObject(object := input_object; name := input_name; raw := input_raw)
+document\json\cjson\AddRawToObject(input_object input_name input_raw)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -849,11 +851,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `cJSON * const` | Parameter of the source C declaration. |
-| `name` | `const char * const` | Parameter of the source C declaration. |
-| `string` | `const char * const` | Parameter of the source C declaration. |
+| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `name` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
+| `string` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_AddStringToObject ( cJSON * const object , const char * const name , const char * const string )
@@ -881,10 +883,10 @@ if (print_preallocated(root) != 0) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-**Call shape:**
+**Call shape [`cJSON_AddStringToObject`](../document.lm2#L58357):**
 
 ```lm2
-document\json\cjson\AddStringToObject(object := input_object; name := input_name; string := input_string)
+document\json\cjson\AddStringToObject(input_object input_name input_string)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -899,10 +901,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `cJSON * const` | Parameter of the source C declaration. |
-| `name` | `const char * const` | Parameter of the source C declaration. |
+| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `name` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_AddTrueToObject ( cJSON * const object , const char * const name )
@@ -910,10 +912,10 @@ CJSON_PUBLIC ( cJSON * ) cJSON_AddTrueToObject ( cJSON * const object , const ch
 
 **Native result:** `cJSON *`.
 
-**Call shape:**
+**Call shape [`cJSON_AddTrueToObject`](../document.lm2#L58283):**
 
 ```lm2
-document\json\cjson\AddTrueToObject(object := input_object; name := input_name)
+document\json\cjson\AddTrueToObject(input_object input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -928,11 +930,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const cJSON * const` | Parameter of the source C declaration. |
-| `b` | `const cJSON * const` | Parameter of the source C declaration. |
-| `case_sensitive` | `const cJSON_bool` | Parameter of the source C declaration. |
+| `a` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `b` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `case_sensitive` | `c.lmx_systems_cjson_readonly_cJSON_bool_65627fd002` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_Compare ( const cJSON * const a , const cJSON * const b , const cJSON_bool case_sensitive )
@@ -942,10 +944,10 @@ Recursively compare two cJSON items for equality. If either a or b is NULL or in
 
 **Native result:** `cJSON_bool`.
 
-**Call shape:**
+**Call shape [`cJSON_Compare`](../document.lm2#L58427):**
 
 ```lm2
-document\json\cjson\Compare(a := input_a; b := input_b; case_sensitive := input_case_sensitive)
+document\json\cjson\Compare(input_a input_b input_case_sensitive)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -986,7 +988,7 @@ for (i = 0; i < 3; i++)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-**Call shape:**
+**Call shape [`cJSON_CreateArray`](../document.lm2#L58769):**
 
 ```lm2
 document\json\cjson\CreateArray()
@@ -1004,9 +1006,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `child` | `const cJSON *` | Parameter of the source C declaration. |
+| `child` | `c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateArrayReference ( const cJSON * child )
@@ -1014,10 +1016,10 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateArrayReference ( const cJSON * child )
 
 **Native result:** `cJSON *`.
 
-**Call shape:**
+**Call shape [`cJSON_CreateArrayReference`](../document.lm2#L58041):**
 
 ```lm2
-document\json\cjson\CreateArrayReference(child := input_child)
+document\json\cjson\CreateArrayReference(input_child)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1032,9 +1034,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `boolean` | `cJSON_bool` | Parameter of the source C declaration. |
+| `boolean` | `c.cJSON_bool` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateBool ( cJSON_bool boolean )
@@ -1042,10 +1044,10 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateBool ( cJSON_bool boolean )
 
 **Native result:** `cJSON *`.
 
-**Call shape:**
+**Call shape [`cJSON_CreateBool`](../document.lm2#L57975):**
 
 ```lm2
-document\json\cjson\CreateBool(boolean := input_boolean)
+document\json\cjson\CreateBool(input_boolean)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1060,10 +1062,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `numbers` | `const double *` | Parameter of the source C declaration. |
-| `count` | `int` | Parameter of the source C declaration. |
+| `numbers` | `c.lmx_systems_cjson_readonly_double_a0eee36a03` | — |
+| `count` | `int` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateDoubleArray ( const double * numbers , int count )
@@ -1071,10 +1073,10 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateDoubleArray ( const double * numbers , int 
 
 **Native result:** `cJSON *`.
 
-**Call shape:**
+**Call shape [`cJSON_CreateDoubleArray`](../document.lm2#L58514):**
 
 ```lm2
-document\json\cjson\CreateDoubleArray(numbers := input_numbers; count := input_count)
+document\json\cjson\CreateDoubleArray(input_numbers input_count)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1097,7 +1099,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateFalse ( void )
 
 **Native result:** `cJSON *`.
 
-**Call shape:**
+**Call shape [`cJSON_CreateFalse`](../document.lm2#L58774):**
 
 ```lm2
 document\json\cjson\CreateFalse()
@@ -1115,10 +1117,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `numbers` | `const float *` | Parameter of the source C declaration. |
-| `count` | `int` | Parameter of the source C declaration. |
+| `numbers` | `c.lmx_systems_cjson_readonly_float_427b5c73c8` | — |
+| `count` | `int` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateFloatArray ( const float * numbers , int count )
@@ -1126,10 +1128,10 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateFloatArray ( const float * numbers , int co
 
 **Native result:** `cJSON *`.
 
-**Call shape:**
+**Call shape [`cJSON_CreateFloatArray`](../document.lm2#L58526):**
 
 ```lm2
-document\json\cjson\CreateFloatArray(numbers := input_numbers; count := input_count)
+document\json\cjson\CreateFloatArray(input_numbers input_count)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1144,10 +1146,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `numbers` | `const int *` | Parameter of the source C declaration. |
-| `count` | `int` | Parameter of the source C declaration. |
+| `numbers` | `c.lmx_systems_cjson_readonly_int_81d686fd1e` | — |
+| `count` | `int` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateIntArray ( const int * numbers , int count )
@@ -1177,10 +1179,10 @@ if (print_preallocated(root) != 0) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-**Call shape:**
+**Call shape [`cJSON_CreateIntArray`](../document.lm2#L58540):**
 
 ```lm2
-document\json\cjson\CreateIntArray(numbers := input_numbers; count := input_count)
+document\json\cjson\CreateIntArray(input_numbers input_count)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1203,7 +1205,7 @@ These calls create a cJSON item of the appropriate type.
 
 **Native result:** `cJSON *`.
 
-**Call shape:**
+**Call shape [`cJSON_CreateNull`](../document.lm2#L58780):**
 
 ```lm2
 document\json\cjson\CreateNull()
@@ -1219,9 +1221,9 @@ Source: [cJSON.h:200](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `num` | `double` | Parameter of the source C declaration. |
+| `num` | `double` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateNumber ( double num )
@@ -1229,10 +1231,10 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateNumber ( double num )
 
 **Native result:** `cJSON *`.
 
-**Call shape:**
+**Call shape [`cJSON_CreateNumber`](../document.lm2#L58196):**
 
 ```lm2
-document\json\cjson\CreateNumber(num := input_num)
+document\json\cjson\CreateNumber(input_num)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1275,7 +1277,7 @@ cJSON_AddNumberToObject(fmt, "frame rate", 24);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-**Call shape:**
+**Call shape [`cJSON_CreateObject`](../document.lm2#L58785):**
 
 ```lm2
 document\json\cjson\CreateObject()
@@ -1293,9 +1295,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `child` | `const cJSON *` | Parameter of the source C declaration. |
+| `child` | `c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateObjectReference ( const cJSON * child )
@@ -1305,10 +1307,10 @@ Create an object/array that only references it's elements so they will not be fr
 
 **Native result:** `cJSON *`.
 
-**Call shape:**
+**Call shape [`cJSON_CreateObjectReference`](../document.lm2#L58047):**
 
 ```lm2
-document\json\cjson\CreateObjectReference(child := input_child)
+document\json\cjson\CreateObjectReference(input_child)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1321,9 +1323,9 @@ Source: [cJSON.h:215](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `raw` | `const char *` | Parameter of the source C declaration. |
+| `raw` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateRaw ( const char * raw )
@@ -1333,10 +1335,10 @@ raw json
 
 **Native result:** `cJSON *`.
 
-**Call shape:**
+**Call shape [`cJSON_CreateRaw`](../document.lm2#L58161):**
 
 ```lm2
-document\json\cjson\CreateRaw(raw := input_raw)
+document\json\cjson\CreateRaw(input_raw)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1349,9 +1351,9 @@ Source: [cJSON.h:207](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `string` | `const char *` | Parameter of the source C declaration. |
+| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateString ( const char * string )
@@ -1379,10 +1381,10 @@ cJSON_AddNumberToObject(fmt, "frame rate", 24);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-**Call shape:**
+**Call shape [`cJSON_CreateString`](../document.lm2#L58170):**
 
 ```lm2
-document\json\cjson\CreateString(string := input_string)
+document\json\cjson\CreateString(input_string)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1397,10 +1399,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `strings` | `const char * const *` | Parameter of the source C declaration. |
-| `count` | `int` | Parameter of the source C declaration. |
+| `strings` | `c.lmx_systems_cjson_readonly_char_const_3ca6505563` | — |
+| `count` | `int` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateStringArray ( const char * const * strings , int count )
@@ -1428,10 +1430,10 @@ cJSON_Delete(root);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-**Call shape:**
+**Call shape [`cJSON_CreateStringArray`](../document.lm2#L58502):**
 
 ```lm2
-document\json\cjson\CreateStringArray(strings := input_strings; count := input_count)
+document\json\cjson\CreateStringArray(input_strings input_count)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1446,9 +1448,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `string` | `const char *` | Parameter of the source C declaration. |
+| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateStringReference ( const char * string )
@@ -1458,10 +1460,10 @@ Create a string where valuestring references a string so it will not be freed by
 
 **Native result:** `cJSON *`.
 
-**Call shape:**
+**Call shape [`cJSON_CreateStringReference`](../document.lm2#L58176):**
 
 ```lm2
-document\json\cjson\CreateStringReference(string := input_string)
+document\json\cjson\CreateStringReference(input_string)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1482,7 +1484,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateTrue ( void )
 
 **Native result:** `cJSON *`.
 
-**Call shape:**
+**Call shape [`cJSON_CreateTrue`](../document.lm2#L58790):**
 
 ```lm2
 document\json\cjson\CreateTrue()
@@ -1500,9 +1502,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `cJSON *` | Parameter of the source C declaration. |
+| `item` | `@c.cJSON` | — |
 
 ```c
 CJSON_PUBLIC ( void ) cJSON_Delete ( cJSON * item )
@@ -1532,10 +1534,10 @@ root = cJSON_CreateStringArray(strings, 7);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-**Call shape:**
+**Call shape [`cJSON_Delete`](../document.lm2#L58829):**
 
 ```lm2
-document\json\cjson\Delete(item := input_item)
+document\json\cjson\Delete(input_item)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1548,10 +1550,10 @@ Source: [cJSON.h:170](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `array` | `cJSON *` | Parameter of the source C declaration. |
-| `which` | `int` | Parameter of the source C declaration. |
+| `array` | `@c.cJSON` | — |
+| `which` | `int` | — |
 
 ```c
 CJSON_PUBLIC ( void ) cJSON_DeleteItemFromArray ( cJSON * array , int which )
@@ -1559,10 +1561,10 @@ CJSON_PUBLIC ( void ) cJSON_DeleteItemFromArray ( cJSON * array , int which )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cJSON_DeleteItemFromArray`](../document.lm2#L58704):**
 
 ```lm2
-document\json\cjson\DeleteItemFromArray(array := input_array; which := input_which)
+document\json\cjson\DeleteItemFromArray(input_array input_which)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1577,10 +1579,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `cJSON *` | Parameter of the source C declaration. |
-| `string` | `const char *` | Parameter of the source C declaration. |
+| `object` | `@c.cJSON` | — |
+| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
 
 ```c
 CJSON_PUBLIC ( void ) cJSON_DeleteItemFromObject ( cJSON * object , const char * string )
@@ -1588,10 +1590,10 @@ CJSON_PUBLIC ( void ) cJSON_DeleteItemFromObject ( cJSON * object , const char *
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cJSON_DeleteItemFromObject`](../document.lm2#L58600):**
 
 ```lm2
-document\json\cjson\DeleteItemFromObject(object := input_object; string := input_string)
+document\json\cjson\DeleteItemFromObject(input_object input_string)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1606,10 +1608,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `cJSON *` | Parameter of the source C declaration. |
-| `string` | `const char *` | Parameter of the source C declaration. |
+| `object` | `@c.cJSON` | — |
+| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
 
 ```c
 CJSON_PUBLIC ( void ) cJSON_DeleteItemFromObjectCaseSensitive ( cJSON * object , const char * string )
@@ -1617,10 +1619,10 @@ CJSON_PUBLIC ( void ) cJSON_DeleteItemFromObjectCaseSensitive ( cJSON * object ,
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cJSON_DeleteItemFromObjectCaseSensitive`](../document.lm2#L58606):**
 
 ```lm2
-document\json\cjson\DeleteItemFromObjectCaseSensitive(object := input_object; string := input_string)
+document\json\cjson\DeleteItemFromObjectCaseSensitive(input_object input_string)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1635,10 +1637,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `array` | `cJSON *` | Parameter of the source C declaration. |
-| `which` | `int` | Parameter of the source C declaration. |
+| `array` | `@c.cJSON` | — |
+| `which` | `int` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemFromArray ( cJSON * array , int which )
@@ -1646,10 +1648,10 @@ CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemFromArray ( cJSON * array , int which )
 
 **Native result:** `cJSON *`.
 
-**Call shape:**
+**Call shape [`cJSON_DetachItemFromArray`](../document.lm2#L58694):**
 
 ```lm2
-document\json\cjson\DetachItemFromArray(array := input_array; which := input_which)
+document\json\cjson\DetachItemFromArray(input_array input_which)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1664,10 +1666,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `cJSON *` | Parameter of the source C declaration. |
-| `string` | `const char *` | Parameter of the source C declaration. |
+| `object` | `@c.cJSON` | — |
+| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemFromObject ( cJSON * object , const char * string )
@@ -1675,10 +1677,10 @@ CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemFromObject ( cJSON * object , const cha
 
 **Native result:** `cJSON *`.
 
-**Call shape:**
+**Call shape [`cJSON_DetachItemFromObject`](../document.lm2#L58584):**
 
 ```lm2
-document\json\cjson\DetachItemFromObject(object := input_object; string := input_string)
+document\json\cjson\DetachItemFromObject(input_object input_string)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1693,10 +1695,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `cJSON *` | Parameter of the source C declaration. |
-| `string` | `const char *` | Parameter of the source C declaration. |
+| `object` | `@c.cJSON` | — |
+| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemFromObjectCaseSensitive ( cJSON * object , const char * string )
@@ -1704,10 +1706,10 @@ CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemFromObjectCaseSensitive ( cJSON * objec
 
 **Native result:** `cJSON *`.
 
-**Call shape:**
+**Call shape [`cJSON_DetachItemFromObjectCaseSensitive`](../document.lm2#L58590):**
 
 ```lm2
-document\json\cjson\DetachItemFromObjectCaseSensitive(object := input_object; string := input_string)
+document\json\cjson\DetachItemFromObjectCaseSensitive(input_object input_string)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1722,10 +1724,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parent` | `cJSON *` | Parameter of the source C declaration. |
-| `item` | `cJSON * const` | Parameter of the source C declaration. |
+| `parent` | `@c.cJSON` | — |
+| `item` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemViaPointer ( cJSON * parent , cJSON * const item )
@@ -1735,10 +1737,10 @@ Remove/Detach items from Arrays/Objects.
 
 **Native result:** `cJSON *`.
 
-**Call shape:**
+**Call shape [`cJSON_DetachItemViaPointer`](../document.lm2#L58553):**
 
 ```lm2
-document\json\cjson\DetachItemViaPointer(parent := input_parent; item := input_item)
+document\json\cjson\DetachItemViaPointer(input_parent input_item)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1751,10 +1753,10 @@ Source: [cJSON.h:238](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `const cJSON *` | Parameter of the source C declaration. |
-| `recurse` | `cJSON_bool` | Parameter of the source C declaration. |
+| `item` | `c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d` | — |
+| `recurse` | `c.cJSON_bool` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_Duplicate ( const cJSON * item , cJSON_bool recurse )
@@ -1764,10 +1766,10 @@ Duplicate a cJSON item
 
 **Native result:** `cJSON *`.
 
-**Call shape:**
+**Call shape [`cJSON_Duplicate`](../document.lm2#L58370):**
 
 ```lm2
-document\json\cjson\Duplicate(item := input_item; recurse := input_recurse)
+document\json\cjson\Duplicate(input_item input_recurse)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1780,10 +1782,10 @@ Source: [cJSON.h:254](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `array` | `const cJSON *` | Parameter of the source C declaration. |
-| `index` | `int` | Parameter of the source C declaration. |
+| `array` | `c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d` | — |
+| `index` | `int` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_GetArrayItem ( const cJSON * array , int index )
@@ -1793,10 +1795,10 @@ Retrieve item number "index" from array "array". Returns NULL if unsuccessful.
 
 **Native result:** `cJSON *`.
 
-**Call shape:**
+**Call shape [`cJSON_GetArrayItem`](../document.lm2#L58395):**
 
 ```lm2
-document\json\cjson\GetArrayItem(array := input_array; index := input_index)
+document\json\cjson\GetArrayItem(input_array input_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1809,9 +1811,9 @@ Source: [cJSON.h:175](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `array` | `const cJSON *` | Parameter of the source C declaration. |
+| `array` | `c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d` | — |
 
 ```c
 CJSON_PUBLIC ( int ) cJSON_GetArraySize ( const cJSON * array )
@@ -1821,10 +1823,10 @@ Returns the number of items in an array (or object).
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`cJSON_GetArraySize`](../document.lm2#L58032):**
 
 ```lm2
-document\json\cjson\GetArraySize(array := input_array)
+document\json\cjson\GetArraySize(input_array)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1847,7 +1849,7 @@ For analysing failed parses. This returns a pointer to the parse error. You'll p
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`cJSON_GetErrorPtr`](../document.lm2#L58755):**
 
 ```lm2
 document\json\cjson\GetErrorPtr()
@@ -1863,9 +1865,9 @@ Source: [cJSON.h:181](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `const cJSON * const` | Parameter of the source C declaration. |
+| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
 
 ```c
 CJSON_PUBLIC ( double ) cJSON_GetNumberValue ( const cJSON * const item )
@@ -1873,10 +1875,10 @@ CJSON_PUBLIC ( double ) cJSON_GetNumberValue ( const cJSON * const item )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`cJSON_GetNumberValue`](../document.lm2#L58128):**
 
 ```lm2
-document\json\cjson\GetNumberValue(item := input_item)
+document\json\cjson\GetNumberValue(input_item)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1891,10 +1893,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `const cJSON * const` | Parameter of the source C declaration. |
-| `string` | `const char * const` | Parameter of the source C declaration. |
+| `object` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `string` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_GetObjectItem ( const cJSON * const object , const char * const string )
@@ -1904,10 +1906,10 @@ Get item "string" from object. Case insensitive.
 
 **Native result:** `cJSON *`.
 
-**Call shape:**
+**Call shape [`cJSON_GetObjectItem`](../document.lm2#L58440):**
 
 ```lm2
-document\json\cjson\GetObjectItem(object := input_object; string := input_string)
+document\json\cjson\GetObjectItem(input_object input_string)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1920,10 +1922,10 @@ Source: [cJSON.h:177](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `const cJSON * const` | Parameter of the source C declaration. |
-| `string` | `const char * const` | Parameter of the source C declaration. |
+| `object` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `string` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_GetObjectItemCaseSensitive ( const cJSON * const object , const char * const string )
@@ -1931,10 +1933,10 @@ CJSON_PUBLIC ( cJSON * ) cJSON_GetObjectItemCaseSensitive ( const cJSON * const 
 
 **Native result:** `cJSON *`.
 
-**Call shape:**
+**Call shape [`cJSON_GetObjectItemCaseSensitive`](../document.lm2#L58446):**
 
 ```lm2
-document\json\cjson\GetObjectItemCaseSensitive(object := input_object; string := input_string)
+document\json\cjson\GetObjectItemCaseSensitive(input_object input_string)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1949,9 +1951,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `const cJSON * const` | Parameter of the source C declaration. |
+| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
 
 ```c
 CJSON_PUBLIC ( char * ) cJSON_GetStringValue ( const cJSON * const item )
@@ -1961,10 +1963,10 @@ Check item type and return its value
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`cJSON_GetStringValue`](../document.lm2#L58138):**
 
 ```lm2
-document\json\cjson\GetStringValue(item := input_item)
+document\json\cjson\GetStringValue(input_item)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1977,10 +1979,10 @@ Source: [cJSON.h:184](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `const cJSON *` | Parameter of the source C declaration. |
-| `string` | `const char *` | Parameter of the source C declaration. |
+| `object` | `c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d` | — |
+| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_HasObjectItem ( const cJSON * object , const char * string )
@@ -1988,10 +1990,10 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_HasObjectItem ( const cJSON * object , const c
 
 **Native result:** `cJSON_bool`.
 
-**Call shape:**
+**Call shape [`cJSON_HasObjectItem`](../document.lm2#L58382):**
 
 ```lm2
-document\json\cjson\HasObjectItem(object := input_object; string := input_string)
+document\json\cjson\HasObjectItem(input_object input_string)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2006,9 +2008,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `hooks` | `cJSON_Hooks *` | Parameter of the source C declaration. |
+| `hooks` | `@c.cJSON_Hooks` | — |
 
 ```c
 CJSON_PUBLIC ( void ) cJSON_InitHooks ( cJSON_Hooks * hooks )
@@ -2018,10 +2020,10 @@ Supply malloc, realloc and free functions to cJSON
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cJSON_InitHooks`](../document.lm2#L58839):**
 
 ```lm2
-document\json\cjson\InitHooks(hooks := input_hooks)
+document\json\cjson\InitHooks(input_hooks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2034,11 +2036,11 @@ Source: [cJSON.h:149](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `array` | `cJSON *` | Parameter of the source C declaration. |
-| `which` | `int` | Parameter of the source C declaration. |
-| `newitem` | `cJSON *` | Parameter of the source C declaration. |
+| `array` | `@c.cJSON` | — |
+| `which` | `int` | — |
+| `newitem` | `@c.cJSON` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_InsertItemInArray ( cJSON * array , int which , cJSON * newitem )
@@ -2048,10 +2050,10 @@ Update array items.
 
 **Native result:** `cJSON_bool`.
 
-**Call shape:**
+**Call shape [`cJSON_InsertItemInArray`](../document.lm2#L58719):**
 
 ```lm2
-document\json\cjson\InsertItemInArray(array := input_array; which := input_which; newitem := input_newitem)
+document\json\cjson\InsertItemInArray(input_array input_which input_newitem)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2064,9 +2066,9 @@ Source: [cJSON.h:247](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `const cJSON * const` | Parameter of the source C declaration. |
+| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_IsArray ( const cJSON * const item )
@@ -2074,10 +2076,10 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsArray ( const cJSON * const item )
 
 **Native result:** `cJSON_bool`.
 
-**Call shape:**
+**Call shape [`cJSON_IsArray`](../document.lm2#L58073):**
 
 ```lm2
-document\json\cjson\IsArray(item := input_item)
+document\json\cjson\IsArray(input_item)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2092,9 +2094,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `const cJSON * const` | Parameter of the source C declaration. |
+| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_IsBool ( const cJSON * const item )
@@ -2102,10 +2104,10 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsBool ( const cJSON * const item )
 
 **Native result:** `cJSON_bool`.
 
-**Call shape:**
+**Call shape [`cJSON_IsBool`](../document.lm2#L58078):**
 
 ```lm2
-document\json\cjson\IsBool(item := input_item)
+document\json\cjson\IsBool(input_item)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2120,9 +2122,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `const cJSON * const` | Parameter of the source C declaration. |
+| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_IsFalse ( const cJSON * const item )
@@ -2130,10 +2132,10 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsFalse ( const cJSON * const item )
 
 **Native result:** `cJSON_bool`.
 
-**Call shape:**
+**Call shape [`cJSON_IsFalse`](../document.lm2#L58083):**
 
 ```lm2
-document\json\cjson\IsFalse(item := input_item)
+document\json\cjson\IsFalse(input_item)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2148,9 +2150,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `const cJSON * const` | Parameter of the source C declaration. |
+| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_IsInvalid ( const cJSON * const item )
@@ -2160,10 +2162,10 @@ These functions check the type of an item
 
 **Native result:** `cJSON_bool`.
 
-**Call shape:**
+**Call shape [`cJSON_IsInvalid`](../document.lm2#L58089):**
 
 ```lm2
-document\json\cjson\IsInvalid(item := input_item)
+document\json\cjson\IsInvalid(input_item)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2176,9 +2178,9 @@ Source: [cJSON.h:188](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `const cJSON * const` | Parameter of the source C declaration. |
+| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_IsNull ( const cJSON * const item )
@@ -2186,10 +2188,10 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsNull ( const cJSON * const item )
 
 **Native result:** `cJSON_bool`.
 
-**Call shape:**
+**Call shape [`cJSON_IsNull`](../document.lm2#L58094):**
 
 ```lm2
-document\json\cjson\IsNull(item := input_item)
+document\json\cjson\IsNull(input_item)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2204,9 +2206,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `const cJSON * const` | Parameter of the source C declaration. |
+| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_IsNumber ( const cJSON * const item )
@@ -2214,10 +2216,10 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsNumber ( const cJSON * const item )
 
 **Native result:** `cJSON_bool`.
 
-**Call shape:**
+**Call shape [`cJSON_IsNumber`](../document.lm2#L58099):**
 
 ```lm2
-document\json\cjson\IsNumber(item := input_item)
+document\json\cjson\IsNumber(input_item)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2232,9 +2234,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `const cJSON * const` | Parameter of the source C declaration. |
+| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_IsObject ( const cJSON * const item )
@@ -2242,10 +2244,10 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsObject ( const cJSON * const item )
 
 **Native result:** `cJSON_bool`.
 
-**Call shape:**
+**Call shape [`cJSON_IsObject`](../document.lm2#L58104):**
 
 ```lm2
-document\json\cjson\IsObject(item := input_item)
+document\json\cjson\IsObject(input_item)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2260,9 +2262,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `const cJSON * const` | Parameter of the source C declaration. |
+| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_IsRaw ( const cJSON * const item )
@@ -2270,10 +2272,10 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsRaw ( const cJSON * const item )
 
 **Native result:** `cJSON_bool`.
 
-**Call shape:**
+**Call shape [`cJSON_IsRaw`](../document.lm2#L58109):**
 
 ```lm2
-document\json\cjson\IsRaw(item := input_item)
+document\json\cjson\IsRaw(input_item)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2288,9 +2290,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `const cJSON * const` | Parameter of the source C declaration. |
+| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_IsString ( const cJSON * const item )
@@ -2298,10 +2300,10 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsString ( const cJSON * const item )
 
 **Native result:** `cJSON_bool`.
 
-**Call shape:**
+**Call shape [`cJSON_IsString`](../document.lm2#L58114):**
 
 ```lm2
-document\json\cjson\IsString(item := input_item)
+document\json\cjson\IsString(input_item)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2316,9 +2318,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `const cJSON * const` | Parameter of the source C declaration. |
+| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_IsTrue ( const cJSON * const item )
@@ -2326,10 +2328,10 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsTrue ( const cJSON * const item )
 
 **Native result:** `cJSON_bool`.
 
-**Call shape:**
+**Call shape [`cJSON_IsTrue`](../document.lm2#L58119):**
 
 ```lm2
-document\json\cjson\IsTrue(item := input_item)
+document\json\cjson\IsTrue(input_item)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2344,9 +2346,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `json` | `char *` | Parameter of the source C declaration. |
+| `json` | `@char` | — |
 
 ```c
 CJSON_PUBLIC ( void ) cJSON_Minify ( char * json )
@@ -2356,10 +2358,10 @@ Minify a strings, remove blank characters(such as ' ', '\t', '\r', '\n') from st
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cJSON_Minify`](../document.lm2#L58851):**
 
 ```lm2
-document\json\cjson\Minify(json := input_json)
+document\json\cjson\Minify(input_json)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2372,9 +2374,9 @@ Source: [cJSON.h:263](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const char *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_Parse ( const char * value )
@@ -2384,10 +2386,10 @@ Supply a block of JSON, and this returns a cJSON object you can interrogate.
 
 **Native result:** `cJSON *`.
 
-**Call shape:**
+**Call shape [`cJSON_Parse`](../document.lm2#L58186):**
 
 ```lm2
-document\json\cjson\Parse(value := input_value)
+document\json\cjson\Parse(input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2400,10 +2402,10 @@ Source: [cJSON.h:153](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const char *` | Parameter of the source C declaration. |
-| `buffer_length` | `size_t` | Parameter of the source C declaration. |
+| `value` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `buffer_length` | `size_t` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_ParseWithLength ( const char * value , size_t buffer_length )
@@ -2411,10 +2413,10 @@ CJSON_PUBLIC ( cJSON * ) cJSON_ParseWithLength ( const char * value , size_t buf
 
 **Native result:** `cJSON *`.
 
-**Call shape:**
+**Call shape [`cJSON_ParseWithLength`](../document.lm2#L58474):**
 
 ```lm2
-document\json\cjson\ParseWithLength(value := input_value; buffer_length := input_buffer_length)
+document\json\cjson\ParseWithLength(input_value input_buffer_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2429,12 +2431,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const char *` | Parameter of the source C declaration. |
-| `buffer_length` | `size_t` | Parameter of the source C declaration. |
-| `return_parse_end` | `const char * *` | Parameter of the source C declaration. |
-| `require_null_terminated` | `cJSON_bool` | Parameter of the source C declaration. |
+| `value` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `buffer_length` | `size_t` | — |
+| `return_parse_end` | `c.lmx_systems_cjson_readonly_char_e9f0fed220` | — |
+| `require_null_terminated` | `c.cJSON_bool` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_ParseWithLengthOpts ( const char * value , size_t buffer_length , const char * * return_parse_end , cJSON_bool require_null_terminated )
@@ -2442,10 +2444,10 @@ CJSON_PUBLIC ( cJSON * ) cJSON_ParseWithLengthOpts ( const char * value , size_t
 
 **Native result:** `cJSON *`.
 
-**Call shape:**
+**Call shape [`cJSON_ParseWithLengthOpts`](../document.lm2#L58490):**
 
 ```lm2
-document\json\cjson\ParseWithLengthOpts(value := input_value; buffer_length := input_buffer_length; return_parse_end := input_return_parse_end; require_null_terminated := input_require_null_terminated)
+document\json\cjson\ParseWithLengthOpts(input_value input_buffer_length input_return_parse_end input_require_null_terminated)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2460,11 +2462,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const char *` | Parameter of the source C declaration. |
-| `return_parse_end` | `const char * *` | Parameter of the source C declaration. |
-| `require_null_terminated` | `cJSON_bool` | Parameter of the source C declaration. |
+| `value` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `return_parse_end` | `c.lmx_systems_cjson_readonly_char_e9f0fed220` | — |
+| `require_null_terminated` | `c.cJSON_bool` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_ParseWithOpts ( const char * value , const char * * return_parse_end , cJSON_bool require_null_terminated )
@@ -2474,10 +2476,10 @@ If you supply a ptr in return_parse_end and parsing fails, then return_parse_end
 
 **Native result:** `cJSON *`.
 
-**Call shape:**
+**Call shape [`cJSON_ParseWithOpts`](../document.lm2#L58462):**
 
 ```lm2
-document\json\cjson\ParseWithOpts(value := input_value; return_parse_end := input_return_parse_end; require_null_terminated := input_require_null_terminated)
+document\json\cjson\ParseWithOpts(input_value input_return_parse_end input_require_null_terminated)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2490,9 +2492,9 @@ Source: [cJSON.h:157](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `const cJSON *` | Parameter of the source C declaration. |
+| `item` | `c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d` | — |
 
 ```c
 CJSON_PUBLIC ( char * ) cJSON_Print ( const cJSON * item )
@@ -2522,10 +2524,10 @@ if (buf == NULL)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-**Call shape:**
+**Call shape [`cJSON_Print`](../document.lm2#L58057):**
 
 ```lm2
-document\json\cjson\Print(item := input_item)
+document\json\cjson\Print(input_item)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2538,11 +2540,11 @@ Source: [cJSON.h:161](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `const cJSON *` | Parameter of the source C declaration. |
-| `prebuffer` | `int` | Parameter of the source C declaration. |
-| `fmt` | `cJSON_bool` | Parameter of the source C declaration. |
+| `item` | `c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d` | — |
+| `prebuffer` | `int` | — |
+| `fmt` | `c.cJSON_bool` | — |
 
 ```c
 CJSON_PUBLIC ( char * ) cJSON_PrintBuffered ( const cJSON * item , int prebuffer , cJSON_bool fmt )
@@ -2552,10 +2554,10 @@ Render a cJSON entity to text using a buffered strategy. prebuffer is a guess at
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`cJSON_PrintBuffered`](../document.lm2#L58411):**
 
 ```lm2
-document\json\cjson\PrintBuffered(item := input_item; prebuffer := input_prebuffer; fmt := input_fmt)
+document\json\cjson\PrintBuffered(input_item input_prebuffer input_fmt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2568,12 +2570,12 @@ Source: [cJSON.h:165](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `cJSON *` | Parameter of the source C declaration. |
-| `buffer` | `char *` | Parameter of the source C declaration. |
-| `length` | `const int` | Parameter of the source C declaration. |
-| `format` | `const cJSON_bool` | Parameter of the source C declaration. |
+| `item` | `@c.cJSON` | — |
+| `buffer` | `@char` | — |
+| `length` | `c.lmx_systems_cjson_readonly_int_90e8d7dc8c` | — |
+| `format` | `c.lmx_systems_cjson_readonly_cJSON_bool_65627fd002` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_PrintPreallocated ( cJSON * item , char * buffer , const int length , const cJSON_bool format )
@@ -2603,10 +2605,10 @@ if (!cJSON_PrintPreallocated(root, buf, (int)len, 1)) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-**Call shape:**
+**Call shape [`cJSON_PrintPreallocated`](../document.lm2#L58744):**
 
 ```lm2
-document\json\cjson\PrintPreallocated(item := input_item; buffer := input_buffer; length := input_length; format := input_format)
+document\json\cjson\PrintPreallocated(input_item input_buffer input_length input_format)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2619,9 +2621,9 @@ Source: [cJSON.h:168](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `const cJSON *` | Parameter of the source C declaration. |
+| `item` | `c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d` | — |
 
 ```c
 CJSON_PUBLIC ( char * ) cJSON_PrintUnformatted ( const cJSON * item )
@@ -2631,10 +2633,10 @@ Render a cJSON entity to text for transfer/storage without any formatting.
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`cJSON_PrintUnformatted`](../document.lm2#L58063):**
 
 ```lm2
-document\json\cjson\PrintUnformatted(item := input_item)
+document\json\cjson\PrintUnformatted(input_item)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2647,11 +2649,11 @@ Source: [cJSON.h:163](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `array` | `cJSON *` | Parameter of the source C declaration. |
-| `which` | `int` | Parameter of the source C declaration. |
-| `newitem` | `cJSON *` | Parameter of the source C declaration. |
+| `array` | `@c.cJSON` | — |
+| `which` | `int` | — |
+| `newitem` | `@c.cJSON` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemInArray ( cJSON * array , int which , cJSON * newitem )
@@ -2659,10 +2661,10 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemInArray ( cJSON * array , int which
 
 **Native result:** `cJSON_bool`.
 
-**Call shape:**
+**Call shape [`cJSON_ReplaceItemInArray`](../document.lm2#L58726):**
 
 ```lm2
-document\json\cjson\ReplaceItemInArray(array := input_array; which := input_which; newitem := input_newitem)
+document\json\cjson\ReplaceItemInArray(input_array input_which input_newitem)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2677,11 +2679,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `cJSON *` | Parameter of the source C declaration. |
-| `string` | `const char *` | Parameter of the source C declaration. |
-| `newitem` | `cJSON *` | Parameter of the source C declaration. |
+| `object` | `@c.cJSON` | — |
+| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `newitem` | `@c.cJSON` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemInObject ( cJSON * object , const char * string , cJSON * newitem )
@@ -2689,10 +2691,10 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemInObject ( cJSON * object , const c
 
 **Native result:** `cJSON_bool`.
 
-**Call shape:**
+**Call shape [`cJSON_ReplaceItemInObject`](../document.lm2#L58662):**
 
 ```lm2
-document\json\cjson\ReplaceItemInObject(object := input_object; string := input_string; newitem := input_newitem)
+document\json\cjson\ReplaceItemInObject(input_object input_string input_newitem)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2707,11 +2709,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `cJSON *` | Parameter of the source C declaration. |
-| `string` | `const char *` | Parameter of the source C declaration. |
-| `newitem` | `cJSON *` | Parameter of the source C declaration. |
+| `object` | `@c.cJSON` | — |
+| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `newitem` | `@c.cJSON` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemInObjectCaseSensitive ( cJSON * object , const char * string , cJSON * newitem )
@@ -2719,10 +2721,10 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemInObjectCaseSensitive ( cJSON * obj
 
 **Native result:** `cJSON_bool`.
 
-**Call shape:**
+**Call shape [`cJSON_ReplaceItemInObjectCaseSensitive`](../document.lm2#L58669):**
 
 ```lm2
-document\json\cjson\ReplaceItemInObjectCaseSensitive(object := input_object; string := input_string; newitem := input_newitem)
+document\json\cjson\ReplaceItemInObjectCaseSensitive(input_object input_string input_newitem)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2737,11 +2739,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parent` | `cJSON * const` | Parameter of the source C declaration. |
-| `item` | `cJSON * const` | Parameter of the source C declaration. |
-| `replacement` | `cJSON *` | Parameter of the source C declaration. |
+| `parent` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `item` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `replacement` | `@c.cJSON` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemViaPointer ( cJSON * const parent , cJSON * const item , cJSON * replacement )
@@ -2749,10 +2751,10 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemViaPointer ( cJSON * const parent ,
 
 **Native result:** `cJSON_bool`.
 
-**Call shape:**
+**Call shape [`cJSON_ReplaceItemViaPointer`](../document.lm2#L58330):**
 
 ```lm2
-document\json\cjson\ReplaceItemViaPointer(parent := input_parent; item := input_item; replacement := input_replacement)
+document\json\cjson\ReplaceItemViaPointer(input_parent input_item input_replacement)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2767,10 +2769,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `cJSON *` | Parameter of the source C declaration. |
-| `number` | `double` | Parameter of the source C declaration. |
+| `object` | `@c.cJSON` | — |
+| `number` | `double` | — |
 
 ```c
 CJSON_PUBLIC ( double ) cJSON_SetNumberHelper ( cJSON * object , double number )
@@ -2780,10 +2782,10 @@ helper for the cJSON_SetNumberValue macro
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`cJSON_SetNumberHelper`](../document.lm2#L58682):**
 
 ```lm2
-document\json\cjson\SetNumberHelper(object := input_object; number := input_number)
+document\json\cjson\SetNumberHelper(input_object input_number)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2796,10 +2798,10 @@ Source: [cJSON.h:282](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `cJSON *` | Parameter of the source C declaration. |
-| `valuestring` | `const char *` | Parameter of the source C declaration. |
+| `object` | `@c.cJSON` | — |
+| `valuestring` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
 
 ```c
 CJSON_PUBLIC ( char * ) cJSON_SetValuestring ( cJSON * object , const char * valuestring )
@@ -2809,10 +2811,10 @@ Change the valuestring of a cJSON_String object, only takes effect when type of 
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`cJSON_SetValuestring`](../document.lm2#L58618):**
 
 ```lm2
-document\json\cjson\SetValuestring(object := input_object; valuestring := input_valuestring)
+document\json\cjson\SetValuestring(input_object input_valuestring)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2854,7 +2856,7 @@ int CJSON_CDECL main(void)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-**Call shape:**
+**Call shape [`cJSON_Version`](../document.lm2#L58761):**
 
 ```lm2
 document\json\cjson\Version()
@@ -2870,9 +2872,9 @@ Source: [cJSON.h:146](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `void *` | Parameter of the source C declaration. |
+| `object` | `@` | — |
 
 ```c
 CJSON_PUBLIC ( void ) cJSON_free ( void * object )
@@ -2880,10 +2882,10 @@ CJSON_PUBLIC ( void ) cJSON_free ( void * object )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cJSON_free`](../document.lm2#L58799):**
 
 ```lm2
-document\json\cjson\free(object := input_object)
+document\json\cjson\free(input_object)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2898,9 +2900,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `size` | `size_t` | Parameter of the source C declaration. |
+| `size` | `size_t` | — |
 
 ```c
 CJSON_PUBLIC ( void * ) cJSON_malloc ( size_t size )
@@ -2910,10 +2912,10 @@ malloc/free objects using the malloc/free functions that have been set with cJSO
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`cJSON_malloc`](../document.lm2#L58862):**
 
 ```lm2
-document\json\cjson\malloc(size := input_size)
+document\json\cjson\malloc(input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

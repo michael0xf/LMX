@@ -4,14 +4,16 @@ Pinned source version: `0.4.3 API, pinned post-release snapshot 2024-04-08`. Lic
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_57e713cb0d2363b0"></a>
 ## `Activation`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `act` | `nnom_activation_t *` | Parameter of the source C declaration. |
+| `act` | `@c.nnom_activation_t` | — |
 
 ```c
 nnom_layer_t * Activation ( nnom_activation_t * act )
@@ -21,10 +23,10 @@ Activation
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`Activation`](../ml.lm2#L6024):**
 
 ```lm2
-ml\nnom\Activation(act := input_act)
+ml\nnom\Activation(input_act)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -37,9 +39,9 @@ Source: [nnom_layers.h:90](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `oshift` | `int16_t` | Parameter of the source C declaration. |
+| `oshift` | `c.int16_t` | — |
 
 ```c
 nnom_layer_t * Add ( int16_t oshift )
@@ -47,10 +49,10 @@ nnom_layer_t * Add ( int16_t oshift )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`Add`](../ml.lm2#L3713):**
 
 ```lm2
-ml\nnom\Add(oshift := input_oshift)
+ml\nnom\Add(input_oshift)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -65,11 +67,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `alpha` | `float` | Parameter of the source C declaration. |
-| `max` | `float` | Parameter of the source C declaration. |
-| `threshold` | `float` | Parameter of the source C declaration. |
+| `alpha` | `float` | — |
+| `max` | `float` | — |
+| `threshold` | `float` | — |
 
 ```c
 nnom_layer_t * AdvReLU ( float alpha , float max , float threshold )
@@ -77,10 +79,10 @@ nnom_layer_t * AdvReLU ( float alpha , float max , float threshold )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`AdvReLU`](../ml.lm2#L4063):**
 
 ```lm2
-ml\nnom\AdvReLU(alpha := input_alpha; max := input_max; threshold := input_threshold)
+ml\nnom\AdvReLU(input_alpha input_max input_threshold)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -95,11 +97,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `nnom_3d_shape_t` | Parameter of the source C declaration. |
-| `s` | `nnom_3d_shape_t` | Parameter of the source C declaration. |
-| `pad_type` | `nnom_padding_t` | Parameter of the source C declaration. |
+| `k` | `c.nnom_3d_shape_t` | — |
+| `s` | `c.nnom_3d_shape_t` | — |
+| `pad_type` | `c.nnom_padding_t` | — |
 
 ```c
 nnom_layer_t * AvgPool ( nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_padding_t pad_type )
@@ -107,10 +109,10 @@ nnom_layer_t * AvgPool ( nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_padding_t 
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`AvgPool`](../ml.lm2#L5223):**
 
 ```lm2
-ml\nnom\AvgPool(k := input_k; s := input_s; pad_type := input_pad_type)
+ml\nnom\AvgPool(input_k input_s input_pad_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -133,7 +135,7 @@ nnom_layer_t * BaseLayer ( void )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`BaseLayer`](../ml.lm2#L5954):**
 
 ```lm2
 ml\nnom\BaseLayer()
@@ -151,9 +153,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `axis` | `int8_t` | Parameter of the source C declaration. |
+| `axis` | `c.int8_t` | — |
 
 ```c
 nnom_layer_t * Concat ( int8_t axis )
@@ -163,10 +165,10 @@ concate method concate requires more than one input module. aux input will be al
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`Concat`](../ml.lm2#L3773):**
 
 ```lm2
-ml\nnom\Concat(axis := input_axis)
+ml\nnom\Concat(input_axis)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -179,15 +181,15 @@ Source: [nnom_concat.c:30](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filters` | `uint32_t` | Parameter of the source C declaration. |
-| `k` | `nnom_3d_shape_t` | Parameter of the source C declaration. |
-| `s` | `nnom_3d_shape_t` | Parameter of the source C declaration. |
-| `d` | `nnom_3d_shape_t` | Parameter of the source C declaration. |
-| `pad_type` | `nnom_padding_t` | Parameter of the source C declaration. |
-| `w` | `const nnom_weight_t *` | Parameter of the source C declaration. |
-| `b` | `const nnom_bias_t *` | Parameter of the source C declaration. |
+| `filters` | `c.uint32_t` | — |
+| `k` | `c.nnom_3d_shape_t` | — |
+| `s` | `c.nnom_3d_shape_t` | — |
+| `d` | `c.nnom_3d_shape_t` | — |
+| `pad_type` | `c.nnom_padding_t` | — |
+| `w` | `c.lmx_nnom_nnom_readonly_nnom_weight_t_c29481ae8f` | — |
+| `b` | `c.lmx_nnom_nnom_readonly_nnom_bias_t_6a42626e22` | — |
 
 ```c
 nnom_layer_t * Conv2D ( uint32_t filters , nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_3d_shape_t d , nnom_padding_t pad_type , const nnom_weight_t * w , const nnom_bias_t * b )
@@ -201,10 +203,10 @@ shape of kernal, shape of strides, weight struct, bias struct
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`Conv2D`](../ml.lm2#L5335):**
 
 ```lm2
-ml\nnom\Conv2D(filters := input_filters; k := input_k; s := input_s; d := input_d; pad_type := input_pad_type; w := input_w; b := input_b)
+ml\nnom\Conv2D(input_filters input_k input_s input_d input_pad_type input_w input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -217,15 +219,15 @@ Source: [nnom_conv2d.c:105](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filters` | `uint32_t` | Parameter of the source C declaration. |
-| `k` | `nnom_3d_shape_t` | Parameter of the source C declaration. |
-| `s` | `nnom_3d_shape_t` | Parameter of the source C declaration. |
-| `d` | `nnom_3d_shape_t` | Parameter of the source C declaration. |
-| `pad_type` | `nnom_padding_t` | Parameter of the source C declaration. |
-| `w` | `const nnom_weight_t *` | Parameter of the source C declaration. |
-| `b` | `const nnom_bias_t *` | Parameter of the source C declaration. |
+| `filters` | `c.uint32_t` | — |
+| `k` | `c.nnom_3d_shape_t` | — |
+| `s` | `c.nnom_3d_shape_t` | — |
+| `d` | `c.nnom_3d_shape_t` | — |
+| `pad_type` | `c.nnom_padding_t` | — |
+| `w` | `c.lmx_nnom_nnom_readonly_nnom_weight_t_c29481ae8f` | — |
+| `b` | `c.lmx_nnom_nnom_readonly_nnom_bias_t_6a42626e22` | — |
 
 ```c
 nnom_layer_t * Conv2DTrans ( uint32_t filters , nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_3d_shape_t d , nnom_padding_t pad_type , const nnom_weight_t * w , const nnom_bias_t * b )
@@ -235,10 +237,10 @@ deconv2d
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`Conv2DTrans`](../ml.lm2#L5347):**
 
 ```lm2
-ml\nnom\Conv2DTrans(filters := input_filters; k := input_k; s := input_s; d := input_d; pad_type := input_pad_type; w := input_w; b := input_b)
+ml\nnom\Conv2DTrans(input_filters input_k input_s input_d input_pad_type input_w input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -251,9 +253,9 @@ Source: [nnom_layers.h:110](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pad` | `nnom_border_t` | Parameter of the source C declaration. |
+| `pad` | `c.nnom_border_t` | — |
 
 ```c
 nnom_layer_t * Cropping ( nnom_border_t pad )
@@ -263,10 +265,10 @@ Cropping layer
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`Cropping`](../ml.lm2#L4043):**
 
 ```lm2
-ml\nnom\Cropping(pad := input_pad)
+ml\nnom\Cropping(input_pad)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -279,15 +281,15 @@ Source: [nnom_cropping.c:30](https://github.com/majianjia/nnom/blob/4d1d8fc05999
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `multiplier` | `uint32_t` | Parameter of the source C declaration. |
-| `k` | `nnom_3d_shape_t` | Parameter of the source C declaration. |
-| `s` | `nnom_3d_shape_t` | Parameter of the source C declaration. |
-| `d` | `nnom_3d_shape_t` | Parameter of the source C declaration. |
-| `pad_type` | `nnom_padding_t` | Parameter of the source C declaration. |
-| `w` | `const nnom_weight_t *` | Parameter of the source C declaration. |
-| `b` | `const nnom_bias_t *` | Parameter of the source C declaration. |
+| `multiplier` | `c.uint32_t` | — |
+| `k` | `c.nnom_3d_shape_t` | — |
+| `s` | `c.nnom_3d_shape_t` | — |
+| `d` | `c.nnom_3d_shape_t` | — |
+| `pad_type` | `c.nnom_padding_t` | — |
+| `w` | `c.lmx_nnom_nnom_readonly_nnom_weight_t_c29481ae8f` | — |
+| `b` | `c.lmx_nnom_nnom_readonly_nnom_bias_t_6a42626e22` | — |
 
 ```c
 nnom_layer_t * DW_Conv2D ( uint32_t multiplier , nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_3d_shape_t d , nnom_padding_t pad_type , const nnom_weight_t * w , const nnom_bias_t * b )
@@ -297,10 +299,10 @@ depthwise_convolution
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`DW_Conv2D`](../ml.lm2#L5369):**
 
 ```lm2
-ml\nnom\DW_Conv2D(multiplier := input_multiplier; k := input_k; s := input_s; d := input_d; pad_type := input_pad_type; w := input_w; b := input_b)
+ml\nnom\DW_Conv2D(input_multiplier input_k input_s input_d input_pad_type input_w input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -313,11 +315,11 @@ Source: [nnom_layers.h:114](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `output_unit` | `size_t` | Parameter of the source C declaration. |
-| `w` | `const nnom_weight_t *` | Parameter of the source C declaration. |
-| `b` | `const nnom_bias_t *` | Parameter of the source C declaration. |
+| `output_unit` | `size_t` | — |
+| `w` | `c.lmx_nnom_nnom_readonly_nnom_weight_t_c29481ae8f` | — |
+| `b` | `c.lmx_nnom_nnom_readonly_nnom_bias_t_6a42626e22` | — |
 
 ```c
 nnom_layer_t * Dense ( size_t output_unit , const nnom_weight_t * w , const nnom_bias_t * b )
@@ -327,10 +329,10 @@ fully connected, dense
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`Dense`](../ml.lm2#L5923):**
 
 ```lm2
-ml\nnom\Dense(output_unit := input_output_unit; w := input_w; b := input_b)
+ml\nnom\Dense(input_output_unit input_w input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -351,7 +353,7 @@ nnom_layer_t * Flatten ( void )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`Flatten`](../ml.lm2#L5959):**
 
 ```lm2
 ml\nnom\Flatten()
@@ -377,7 +379,7 @@ nnom_layer_t * GlobalAvgPool ( void )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`GlobalAvgPool`](../ml.lm2#L5964):**
 
 ```lm2
 ml\nnom\GlobalAvgPool()
@@ -403,7 +405,7 @@ nnom_layer_t * GlobalMaxPool ( void )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`GlobalMaxPool`](../ml.lm2#L5969):**
 
 ```lm2
 ml\nnom\GlobalMaxPool()
@@ -429,7 +431,7 @@ nnom_layer_t * GlobalSumPool ( void )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`GlobalSumPool`](../ml.lm2#L5974):**
 
 ```lm2
 ml\nnom\GlobalSumPool()
@@ -447,10 +449,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input_shape` | `nnom_3d_shape_t` | Parameter of the source C declaration. |
-| `p_buf` | `void *` | Parameter of the source C declaration. |
+| `input_shape` | `c.nnom_3d_shape_t` | — |
+| `p_buf` | `@` | — |
 
 ```c
 nnom_layer_t * Input ( nnom_3d_shape_t input_shape , void * p_buf )
@@ -462,10 +464,10 @@ input/output
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`Input`](../ml.lm2#L5251):**
 
 ```lm2
-ml\nnom\Input(input_shape := input_input_shape; p_buf := input_p_buf)
+ml\nnom\Input(input_input_shape input_p_buf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -478,12 +480,12 @@ Source: [nnom_layers.h:70](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `run` | `nnom_status_t ( * ) ( nnom_layer_t * )` | Parameter of the source C declaration. |
-| `build` | `nnom_status_t ( * ) ( nnom_layer_t * )` | Parameter of the source C declaration. |
-| `free` | `nnom_status_t ( * ) ( nnom_layer_t * )` | Parameter of the source C declaration. |
-| `parameters` | `void *` | Parameter of the source C declaration. |
+| `run` | `c.lmx_nnom_nnom_nnom_status_t_nnom_layer_t_09f0d2e397` | run method, required |
+| `build` | `c.lmx_nnom_nnom_nnom_status_t_nnom_layer_t_09f0d2e397` | optional, call default_build() if left null |
+| `free` | `c.lmx_nnom_nnom_nnom_status_t_nnom_layer_t_09f0d2e397` | not required if no resources needs to be deleted, can be left null. |
+| `parameters` | `@` | — |
 
 ```c
 nnom_layer_t * Lambda ( nnom_status_t ( * run ) ( nnom_layer_t * ) , nnom_status_t ( * build ) ( nnom_layer_t * ) , nnom_status_t ( * free ) ( nnom_layer_t * ) , void * parameters )
@@ -495,15 +497,15 @@ TODO: extended to multiple IO layer
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`Lambda`](../ml.lm2#L4111):**
 
 ```lm2
-ml\nnom\Lambda(run := input_run; build := input_build; free := input_free; parameters := input_parameters)
+ml\nnom\Lambda(input_run input_build input_free input_parameters)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_lambda.c:34](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_lambda.c#L34) · [nnom_layers.h:122](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L122) · [nnom_layers.h:123](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L123)
+Source: [nnom_lambda.c:34](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_lambda.c#L34) · [nnom_layers.h:122](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L122) · [nnom_layers.h:123](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L123) · [nnom_layers.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_layers.h#L124) · [nnom_layers.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_layers.h#L125) · [nnom_layers.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_layers.h#L123)
 
 
 <a id="method-capi_f0c6fb462b668c3f"></a>
@@ -511,9 +513,9 @@ Source: [nnom_lambda.c:34](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `alpha` | `float` | Parameter of the source C declaration. |
+| `alpha` | `float` | — |
 
 ```c
 nnom_layer_t * LeakyReLU ( float alpha )
@@ -521,10 +523,10 @@ nnom_layer_t * LeakyReLU ( float alpha )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`LeakyReLU`](../ml.lm2#L4081):**
 
 ```lm2
-ml\nnom\LeakyReLU(alpha := input_alpha)
+ml\nnom\LeakyReLU(input_alpha)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -539,11 +541,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `nnom_3d_shape_t` | Parameter of the source C declaration. |
-| `s` | `nnom_3d_shape_t` | Parameter of the source C declaration. |
-| `pad_type` | `nnom_padding_t` | Parameter of the source C declaration. |
+| `k` | `c.nnom_3d_shape_t` | — |
+| `s` | `c.nnom_3d_shape_t` | — |
+| `pad_type` | `c.nnom_padding_t` | — |
 
 ```c
 nnom_layer_t * MaxPool ( nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_padding_t pad_type )
@@ -553,10 +555,10 @@ Pooling
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`MaxPool`](../ml.lm2#L5231):**
 
 ```lm2
-ml\nnom\MaxPool(k := input_k; s := input_s; pad_type := input_pad_type)
+ml\nnom\MaxPool(input_k input_s input_pad_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -569,9 +571,9 @@ Source: [nnom_layers.h:77](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `oshift` | `int16_t` | Parameter of the source C declaration. |
+| `oshift` | `c.int16_t` | — |
 
 ```c
 nnom_layer_t * Mult ( int16_t oshift )
@@ -579,10 +581,10 @@ nnom_layer_t * Mult ( int16_t oshift )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`Mult`](../ml.lm2#L3718):**
 
 ```lm2
-ml\nnom\Mult(oshift := input_oshift)
+ml\nnom\Mult(input_oshift)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -597,10 +599,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `output_shape` | `nnom_3d_shape_t` | Parameter of the source C declaration. |
-| `p_buf` | `void *` | Parameter of the source C declaration. |
+| `output_shape` | `c.nnom_3d_shape_t` | — |
+| `p_buf` | `@` | — |
 
 ```c
 nnom_layer_t * Output ( nnom_3d_shape_t output_shape , void * p_buf )
@@ -608,10 +610,10 @@ nnom_layer_t * Output ( nnom_3d_shape_t output_shape , void * p_buf )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`Output`](../ml.lm2#L5262):**
 
 ```lm2
-ml\nnom\Output(output_shape := input_output_shape; p_buf := input_p_buf)
+ml\nnom\Output(input_output_shape input_p_buf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -634,7 +636,7 @@ nnom_layer_t * ReLU ( void )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`ReLU`](../ml.lm2#L5979):**
 
 ```lm2
 ml\nnom\ReLU()
@@ -652,9 +654,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec_bit` | `int32_t` | Parameter of the source C declaration. |
+| `dec_bit` | `c.int32_t` | — |
 
 ```c
 nnom_layer_t * Sigmoid ( int32_t dec_bit )
@@ -662,10 +664,10 @@ nnom_layer_t * Sigmoid ( int32_t dec_bit )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`Sigmoid`](../ml.lm2#L3757):**
 
 ```lm2
-ml\nnom\Sigmoid(dec_bit := input_dec_bit)
+ml\nnom\Sigmoid(input_dec_bit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -688,7 +690,7 @@ nnom_layer_t * Softmax ( void )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`Softmax`](../ml.lm2#L5984):**
 
 ```lm2
 ml\nnom\Softmax()
@@ -706,9 +708,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `oshift` | `int16_t` | Parameter of the source C declaration. |
+| `oshift` | `c.int16_t` | — |
 
 ```c
 nnom_layer_t * Sub ( int16_t oshift )
@@ -716,10 +718,10 @@ nnom_layer_t * Sub ( int16_t oshift )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`Sub`](../ml.lm2#L3723):**
 
 ```lm2
-ml\nnom\Sub(oshift := input_oshift)
+ml\nnom\Sub(input_oshift)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -734,11 +736,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `nnom_3d_shape_t` | Parameter of the source C declaration. |
-| `s` | `nnom_3d_shape_t` | Parameter of the source C declaration. |
-| `pad_type` | `nnom_padding_t` | Parameter of the source C declaration. |
+| `k` | `c.nnom_3d_shape_t` | — |
+| `s` | `c.nnom_3d_shape_t` | — |
+| `pad_type` | `c.nnom_padding_t` | — |
 
 ```c
 nnom_layer_t * SumPool ( nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_padding_t pad_type )
@@ -746,10 +748,10 @@ nnom_layer_t * SumPool ( nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_padding_t 
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`SumPool`](../ml.lm2#L5238):**
 
 ```lm2
-ml\nnom\SumPool(k := input_k; s := input_s; pad_type := input_pad_type)
+ml\nnom\SumPool(input_k input_s input_pad_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -764,9 +766,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec_bit` | `int32_t` | Parameter of the source C declaration. |
+| `dec_bit` | `c.int32_t` | — |
 
 ```c
 nnom_layer_t * TanH ( int32_t dec_bit )
@@ -774,10 +776,10 @@ nnom_layer_t * TanH ( int32_t dec_bit )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`TanH`](../ml.lm2#L3762):**
 
 ```lm2
-ml\nnom\TanH(dec_bit := input_dec_bit)
+ml\nnom\TanH(input_dec_bit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -792,9 +794,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `kernel` | `nnom_3d_shape_t` | Parameter of the source C declaration. |
+| `kernel` | `c.nnom_3d_shape_t` | — |
 
 ```c
 nnom_layer_t * UpSample ( nnom_3d_shape_t kernel )
@@ -806,10 +808,10 @@ up sampling layer
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`UpSample`](../ml.lm2#L4032):**
 
 ```lm2
-ml\nnom\UpSample(kernel := input_kernel)
+ml\nnom\UpSample(input_kernel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -822,9 +824,9 @@ Source: [nnom_upsample.c:30](https://github.com/majianjia/nnom/blob/4d1d8fc05999
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pad` | `nnom_border_t` | Parameter of the source C declaration. |
+| `pad` | `c.nnom_border_t` | — |
 
 ```c
 nnom_layer_t * ZeroPadding ( nnom_border_t pad )
@@ -834,10 +836,10 @@ Zero padding layer
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`ZeroPadding`](../ml.lm2#L4049):**
 
 ```lm2
-ml\nnom\ZeroPadding(pad := input_pad)
+ml\nnom\ZeroPadding(input_pad)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -850,11 +852,11 @@ Source: [nnom_zero_padding.c:30](https://github.com/majianjia/nnom/blob/4d1d8fc0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `negative_slope` | `float` | Parameter of the source C declaration. |
-| `max` | `float` | Parameter of the source C declaration. |
-| `threshold` | `float` | Parameter of the source C declaration. |
+| `negative_slope` | `float` | — |
+| `max` | `float` | — |
+| `threshold` | `float` | — |
 
 ```c
 nnom_activation_t * act_adv_relu ( float negative_slope , float max , float threshold )
@@ -862,10 +864,10 @@ nnom_activation_t * act_adv_relu ( float negative_slope , float max , float thre
 
 **Native result:** `nnom_activation_t *`.
 
-**Call shape:**
+**Call shape [`act_adv_relu`](../ml.lm2#L4094):**
 
 ```lm2
-ml\nnom\act_adv_relu(negative_slope := input_negative_slope; max := input_max; threshold := input_threshold)
+ml\nnom\act_adv_relu(input_negative_slope input_max input_threshold)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -880,9 +882,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `act` | `nnom_activation_t *` | Parameter of the source C declaration. |
+| `act` | `@c.nnom_activation_t` | — |
 
 ```c
 void act_delete ( nnom_activation_t * act )
@@ -892,10 +894,10 @@ activation delete
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`act_delete`](../ml.lm2#L6033):**
 
 ```lm2
-ml\nnom\act_delete(act := input_act)
+ml\nnom\act_delete(input_act)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -908,10 +910,10 @@ Source: [nnom_activation.h:65](https://github.com/majianjia/nnom/blob/4d1d8fc059
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `type` | `nnom_activation_type_t` | Parameter of the source C declaration. |
-| `dec_bit` | `int32_t` | Parameter of the source C declaration. |
+| `type` | `c.nnom_activation_type_t` | — |
+| `dec_bit` | `c.int32_t` | — |
 
 ```c
 int32_t act_get_dec_bit ( nnom_activation_type_t type , int32_t dec_bit )
@@ -923,10 +925,10 @@ return the decimal bit if the activation will change the q format of the layer.
 
 **Native result:** `int32_t`.
 
-**Call shape:**
+**Call shape [`act_get_dec_bit`](../ml.lm2#L5297):**
 
 ```lm2
-ml\nnom\act_get_dec_bit(type := input_type; dec_bit := input_dec_bit)
+ml\nnom\act_get_dec_bit(input_type input_dec_bit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -939,9 +941,9 @@ Source: [nnom_activation.c:363](https://github.com/majianjia/nnom/blob/4d1d8fc05
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec_bit` | `int32_t` | Parameter of the source C declaration. |
+| `dec_bit` | `c.int32_t` | — |
 
 ```c
 nnom_activation_t * act_hard_sigmoid ( int32_t dec_bit )
@@ -949,10 +951,10 @@ nnom_activation_t * act_hard_sigmoid ( int32_t dec_bit )
 
 **Native result:** `nnom_activation_t *`.
 
-**Call shape:**
+**Call shape [`act_hard_sigmoid`](../ml.lm2#L3733):**
 
 ```lm2
-ml\nnom\act_hard_sigmoid(dec_bit := input_dec_bit)
+ml\nnom\act_hard_sigmoid(input_dec_bit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -967,9 +969,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec_bit` | `int32_t` | Parameter of the source C declaration. |
+| `dec_bit` | `c.int32_t` | — |
 
 ```c
 nnom_activation_t * act_hard_tanh ( int32_t dec_bit )
@@ -977,10 +979,10 @@ nnom_activation_t * act_hard_tanh ( int32_t dec_bit )
 
 **Native result:** `nnom_activation_t *`.
 
-**Call shape:**
+**Call shape [`act_hard_tanh`](../ml.lm2#L3738):**
 
 ```lm2
-ml\nnom\act_hard_tanh(dec_bit := input_dec_bit)
+ml\nnom\act_hard_tanh(input_dec_bit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -995,9 +997,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `alpha` | `float` | Parameter of the source C declaration. |
+| `alpha` | `float` | — |
 
 ```c
 nnom_activation_t * act_leaky_relu ( float alpha )
@@ -1005,10 +1007,10 @@ nnom_activation_t * act_leaky_relu ( float alpha )
 
 **Native result:** `nnom_activation_t *`.
 
-**Call shape:**
+**Call shape [`act_leaky_relu`](../ml.lm2#L4072):**
 
 ```lm2
-ml\nnom\act_leaky_relu(alpha := input_alpha)
+ml\nnom\act_leaky_relu(input_alpha)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1033,7 +1035,7 @@ Activation APIs Softmax is not considered as activation in NNoM, Softmax is in l
 
 **Native result:** `nnom_activation_t *`.
 
-**Call shape:**
+**Call shape [`act_relu`](../ml.lm2#L5946):**
 
 ```lm2
 ml\nnom\act_relu()
@@ -1049,9 +1051,9 @@ Source: [nnom_layers.h:180](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec_bit` | `int32_t` | Parameter of the source C declaration. |
+| `dec_bit` | `c.int32_t` | — |
 
 ```c
 nnom_activation_t * act_sigmoid ( int32_t dec_bit )
@@ -1059,10 +1061,10 @@ nnom_activation_t * act_sigmoid ( int32_t dec_bit )
 
 **Native result:** `nnom_activation_t *`.
 
-**Call shape:**
+**Call shape [`act_sigmoid`](../ml.lm2#L3743):**
 
 ```lm2
-ml\nnom\act_sigmoid(dec_bit := input_dec_bit)
+ml\nnom\act_sigmoid(input_dec_bit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1077,9 +1079,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec_bit` | `int32_t` | Parameter of the source C declaration. |
+| `dec_bit` | `c.int32_t` | — |
 
 ```c
 nnom_activation_t * act_tanh ( int32_t dec_bit )
@@ -1087,10 +1089,10 @@ nnom_activation_t * act_tanh ( int32_t dec_bit )
 
 **Native result:** `nnom_activation_t *`.
 
-**Call shape:**
+**Call shape [`act_tanh`](../ml.lm2#L3748):**
 
 ```lm2
-ml\nnom\act_tanh(dec_bit := input_dec_bit)
+ml\nnom\act_tanh(input_dec_bit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1105,10 +1107,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `act` | `nnom_activation_t *` | Parameter of the source C declaration. |
-| `tensor` | `nnom_tensor_t *` | Parameter of the source C declaration. |
+| `act` | `@c.nnom_activation_t` | — |
+| `tensor` | `@c.nnom_tensor_t` | — |
 
 ```c
 nnom_status_t act_tensor_run ( nnom_activation_t * act , nnom_tensor_t * tensor )
@@ -1120,10 +1122,10 @@ a direct api to run activate a tensor
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`act_tensor_run`](../ml.lm2#L5436):**
 
 ```lm2
-ml\nnom\act_tensor_run(act := input_act; tensor := input_tensor)
+ml\nnom\act_tensor_run(input_act input_tensor)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1136,9 +1138,9 @@ Source: [nnom_activation.c:382](https://github.com/majianjia/nnom/blob/4d1d8fc05
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t activation_free ( nnom_layer_t * layer )
@@ -1148,10 +1150,10 @@ activation takes act instance which is created. therefore, it must be free when 
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`activation_free`](../ml.lm2#L6078):**
 
 ```lm2
-ml\nnom\activation_free(layer := input_layer)
+ml\nnom\activation_free(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1164,9 +1166,9 @@ Source: [nnom_activation.c:123](https://github.com/majianjia/nnom/blob/4d1d8fc05
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t activation_run ( nnom_layer_t * layer )
@@ -1176,10 +1178,10 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`activation_run`](../ml.lm2#L6084):**
 
 ```lm2
-ml\nnom\activation_run(layer := input_layer)
+ml\nnom\activation_run(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1192,9 +1194,9 @@ Source: [nnom_activation.h:61](https://github.com/majianjia/nnom/blob/4d1d8fc059
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t add_run ( nnom_layer_t * layer )
@@ -1202,10 +1204,10 @@ nnom_status_t add_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`add_run`](../ml.lm2#L6089):**
 
 ```lm2
-ml\nnom\add_run(layer := input_layer)
+ml\nnom\add_run(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1220,9 +1222,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `const nnom_matrix_config_t *` | Parameter of the source C declaration. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_matrix_config_t_1390dc8cd5` | — |
 
 ```c
 nnom_layer_t * add_s ( const nnom_matrix_config_t * config )
@@ -1232,10 +1234,10 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`add_s`](../ml.lm2#L3922):**
 
 ```lm2
-ml\nnom\add_s(config := input_config)
+ml\nnom\add_s(input_config)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1248,9 +1250,9 @@ Source: [nnom_matrix.h:51](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t avgpool_build ( nnom_layer_t * layer )
@@ -1258,10 +1260,10 @@ nnom_status_t avgpool_build ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`avgpool_build`](../ml.lm2#L6094):**
 
 ```lm2
-ml\nnom\avgpool_build(layer := input_layer)
+ml\nnom\avgpool_build(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1276,9 +1278,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t avgpool_run ( nnom_layer_t * layer )
@@ -1286,10 +1288,10 @@ nnom_status_t avgpool_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`avgpool_run`](../ml.lm2#L6099):**
 
 ```lm2
-ml\nnom\avgpool_run(layer := input_layer)
+ml\nnom\avgpool_run(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1304,9 +1306,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `const nnom_pool_config_t *` | Parameter of the source C declaration. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_pool_config_t_ba3ecbc48d` | — |
 
 ```c
 nnom_layer_t * avgpool_s ( const nnom_pool_config_t * config )
@@ -1316,10 +1318,10 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`avgpool_s`](../ml.lm2#L3943):**
 
 ```lm2
-ml\nnom\avgpool_s(config := input_config)
+ml\nnom\avgpool_s(input_config)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1332,9 +1334,9 @@ Source: [nnom_avgpool.h:38](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t avgpooling_build ( nnom_layer_t * layer )
@@ -1344,7 +1346,7 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+**Call form `avgpooling_build`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
 Source: [nnom_avgpool.h:34](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_avgpool.h#L34) · [nnom_avgpool.h:35](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_avgpool.h#L35)
 
@@ -1354,9 +1356,9 @@ Source: [nnom_avgpool.h:34](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `const nnom_layer_config_t *` | Parameter of the source C declaration. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_layer_config_t_7c2ae97891` | — |
 
 ```c
 nnom_layer_t * baselayer_s ( const nnom_layer_config_t * config )
@@ -1368,10 +1370,10 @@ this layer copys the input to the output
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`baselayer_s`](../ml.lm2#L3900):**
 
 ```lm2
-ml\nnom\baselayer_s(config := input_config)
+ml\nnom\baselayer_s(input_config)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1384,12 +1386,12 @@ Source: [nnom_baselayer.c:22](https://github.com/majianjia/nnom/blob/4d1d8fc0599
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `top` | `size_t` | Parameter of the source C declaration. |
-| `bottom` | `size_t` | Parameter of the source C declaration. |
-| `left` | `size_t` | Parameter of the source C declaration. |
-| `right` | `size_t` | Parameter of the source C declaration. |
+| `top` | `size_t` | — |
+| `bottom` | `size_t` | — |
+| `left` | `size_t` | — |
+| `right` | `size_t` | — |
 
 ```c
 nnom_border_t border ( size_t top , size_t bottom , size_t left , size_t right )
@@ -1397,10 +1399,10 @@ nnom_border_t border ( size_t top , size_t bottom , size_t left , size_t right )
 
 **Native result:** `nnom_border_t`.
 
-**Call shape:**
+**Call shape [`border`](../ml.lm2#L6584):**
 
 ```lm2
-ml\nnom\border(top := input_top; bottom := input_bottom; left := input_left; right := input_right)
+ml\nnom\border(input_top input_bottom input_left input_right)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1415,9 +1417,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `model_version` | `unsigned long` | Parameter of the source C declaration. |
+| `model_version` | `c.lmx_nnom_nnom_unsigned_long_14d102dc66` | — |
 
 ```c
 nnom_status_t check_model_version ( unsigned long model_version )
@@ -1427,10 +1429,10 @@ check version
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`check_model_version`](../ml.lm2#L4021):**
 
 ```lm2
-ml\nnom\check_model_version(model_version := input_model_version)
+ml\nnom\check_model_version(input_model_version)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1443,11 +1445,11 @@ Source: [nnom.h:401](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `shape` | `nnom_3d_shape_t` | Parameter of the source C declaration. |
-| `p_in` | `q7_t *` | Parameter of the source C declaration. |
-| `p_out` | `q7_t *` | Parameter of the source C declaration. |
+| `shape` | `c.nnom_3d_shape_t` | — |
+| `p_in` | `@c.q7_t` | — |
+| `p_out` | `@c.q7_t` | — |
 
 ```c
 void chw2hwc_q7 ( nnom_3d_shape_t shape , q7_t * p_in , q7_t * p_out )
@@ -1457,10 +1459,10 @@ void chw2hwc_q7 ( nnom_3d_shape_t shape , q7_t * p_in , q7_t * p_out )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`chw2hwc_q7`](../ml.lm2#L5276):**
 
 ```lm2
-ml\nnom\chw2hwc_q7(shape := input_shape; p_in := input_p_in; p_out := input_p_out)
+ml\nnom\chw2hwc_q7(input_shape input_p_in input_p_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1473,9 +1475,9 @@ Source: [nnom_tensor.c:225](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t concat_build ( nnom_layer_t * layer )
@@ -1485,10 +1487,10 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`concat_build`](../ml.lm2#L6105):**
 
 ```lm2
-ml\nnom\concat_build(layer := input_layer)
+ml\nnom\concat_build(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1501,9 +1503,9 @@ Source: [nnom_concat.h:42](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t concat_run ( nnom_layer_t * layer )
@@ -1511,10 +1513,10 @@ nnom_status_t concat_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`concat_run`](../ml.lm2#L6110):**
 
 ```lm2
-ml\nnom\concat_run(layer := input_layer)
+ml\nnom\concat_run(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1529,9 +1531,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `const nnom_concat_config_t *` | Parameter of the source C declaration. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_concat_config_t_e21e768539` | — |
 
 ```c
 nnom_layer_t * concat_s ( const nnom_concat_config_t * config )
@@ -1541,10 +1543,10 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`concat_s`](../ml.lm2#L3784):**
 
 ```lm2
-ml\nnom\concat_s(config := input_config)
+ml\nnom\concat_s(input_config)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1557,9 +1559,9 @@ Source: [nnom_concat.h:46](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t conv2d_build ( nnom_layer_t * layer )
@@ -1567,10 +1569,10 @@ nnom_status_t conv2d_build ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`conv2d_build`](../ml.lm2#L6115):**
 
 ```lm2
-ml\nnom\conv2d_build(layer := input_layer)
+ml\nnom\conv2d_build(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1585,9 +1587,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t conv2d_free ( nnom_layer_t * layer )
@@ -1595,10 +1597,10 @@ nnom_status_t conv2d_free ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`conv2d_free`](../ml.lm2#L6120):**
 
 ```lm2
-ml\nnom\conv2d_free(layer := input_layer)
+ml\nnom\conv2d_free(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1613,9 +1615,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t conv2d_run ( nnom_layer_t * layer )
@@ -1625,10 +1627,10 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`conv2d_run`](../ml.lm2#L6126):**
 
 ```lm2
-ml\nnom\conv2d_run(layer := input_layer)
+ml\nnom\conv2d_run(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1641,9 +1643,9 @@ Source: [nnom_conv2d.h:66](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `const nnom_conv2d_config_t *` | Parameter of the source C declaration. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_conv2d_config_t_95e223d8ea` | — |
 
 ```c
 nnom_layer_t * conv2d_s ( const nnom_conv2d_config_t * config )
@@ -1655,10 +1657,10 @@ a machine friendly api, with suffix _s for structured configuration.
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`conv2d_s`](../ml.lm2#L3795):**
 
 ```lm2
-ml\nnom\conv2d_s(config := input_config)
+ml\nnom\conv2d_s(input_config)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1671,9 +1673,9 @@ Source: [nnom_conv2d.c:28](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t conv2d_trans_build ( nnom_layer_t * layer )
@@ -1681,10 +1683,10 @@ nnom_status_t conv2d_trans_build ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`conv2d_trans_build`](../ml.lm2#L6131):**
 
 ```lm2
-ml\nnom\conv2d_trans_build(layer := input_layer)
+ml\nnom\conv2d_trans_build(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1699,9 +1701,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t conv2d_trans_run ( nnom_layer_t * layer )
@@ -1711,10 +1713,10 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`conv2d_trans_run`](../ml.lm2#L6137):**
 
 ```lm2
-ml\nnom\conv2d_trans_run(layer := input_layer)
+ml\nnom\conv2d_trans_run(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1727,9 +1729,9 @@ Source: [nnom_conv2d_trans.h:36](https://github.com/majianjia/nnom/blob/4d1d8fc0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `const nnom_conv2d_config_t *` | Parameter of the source C declaration. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_conv2d_config_t_95e223d8ea` | — |
 
 ```c
 nnom_layer_t * conv2d_trans_s ( const nnom_conv2d_config_t * config )
@@ -1739,10 +1741,10 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`conv2d_trans_s`](../ml.lm2#L3801):**
 
 ```lm2
-ml\nnom\conv2d_trans_s(config := input_config)
+ml\nnom\conv2d_trans_s(input_config)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1755,13 +1757,13 @@ Source: [nnom_conv2d_trans.h:43](https://github.com/majianjia/nnom/blob/4d1d8fc0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input_length` | `uint32_t` | Parameter of the source C declaration. |
-| `filter_size` | `uint32_t` | Parameter of the source C declaration. |
-| `padding` | `nnom_padding_t` | Parameter of the source C declaration. |
-| `stride` | `uint32_t` | Parameter of the source C declaration. |
-| `dilation` | `uint32_t` | Parameter of the source C declaration. |
+| `input_length` | `c.uint32_t` | — |
+| `filter_size` | `c.uint32_t` | — |
+| `padding` | `c.nnom_padding_t` | — |
+| `stride` | `c.uint32_t` | — |
+| `dilation` | `c.uint32_t` | — |
 
 ```c
 uint32_t conv_output_length ( uint32_t input_length , uint32_t filter_size , nnom_padding_t padding , uint32_t stride , uint32_t dilation )
@@ -1774,10 +1776,10 @@ source: https://github.com/keras-team/keras/blob/7a39b6c62d43c25472b2c2476bd2a89
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`conv_output_length`](../ml.lm2#L5388):**
 
 ```lm2
-ml\nnom\conv_output_length(input_length := input_input_length; filter_size := input_filter_size; padding := input_padding; stride := input_stride; dilation := input_dilation)
+ml\nnom\conv_output_length(input_input_length input_filter_size input_padding input_stride input_dilation)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1790,13 +1792,13 @@ Source: [nnom_conv2d.c:181](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input_length` | `uint32_t` | Parameter of the source C declaration. |
-| `filter_size` | `uint32_t` | Parameter of the source C declaration. |
-| `padding` | `nnom_padding_t` | Parameter of the source C declaration. |
-| `stride` | `uint32_t` | Parameter of the source C declaration. |
-| `dilation` | `uint32_t` | Parameter of the source C declaration. |
+| `input_length` | `c.uint32_t` | — |
+| `filter_size` | `c.uint32_t` | — |
+| `padding` | `c.nnom_padding_t` | — |
+| `stride` | `c.uint32_t` | — |
+| `dilation` | `c.uint32_t` | — |
 
 ```c
 uint32_t conv_trans_output_length ( uint32_t input_length , uint32_t filter_size , nnom_padding_t padding , uint32_t stride , uint32_t dilation )
@@ -1810,10 +1812,10 @@ https://github.com/tensorflow/tensorflow/blob/2b96f3662bd776e277f86997659e61046b
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`conv_trans_output_length`](../ml.lm2#L5398):**
 
 ```lm2
-ml\nnom\conv_trans_output_length(input_length := input_input_length; filter_size := input_filter_size; padding := input_padding; stride := input_stride; dilation := input_dilation)
+ml\nnom\conv_trans_output_length(input_input_length input_filter_size input_padding input_stride input_dilation)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1826,9 +1828,9 @@ Source: [nnom_conv2d_trans.c:49](https://github.com/majianjia/nnom/blob/4d1d8fc0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t cropping_build ( nnom_layer_t * layer )
@@ -1838,10 +1840,10 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`cropping_build`](../ml.lm2#L6143):**
 
 ```lm2
-ml\nnom\cropping_build(layer := input_layer)
+ml\nnom\cropping_build(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1854,9 +1856,9 @@ Source: [nnom_cropping.h:36](https://github.com/majianjia/nnom/blob/4d1d8fc05999
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t cropping_run ( nnom_layer_t * layer )
@@ -1864,10 +1866,10 @@ nnom_status_t cropping_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`cropping_run`](../ml.lm2#L6148):**
 
 ```lm2
-ml\nnom\cropping_run(layer := input_layer)
+ml\nnom\cropping_run(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1882,9 +1884,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `const nnom_cropping_config_t *` | Parameter of the source C declaration. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_cropping_config_t_b3ca0b6d56` | — |
 
 ```c
 nnom_layer_t * cropping_s ( const nnom_cropping_config_t * config )
@@ -1894,10 +1896,10 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`cropping_s`](../ml.lm2#L3818):**
 
 ```lm2
-ml\nnom\cropping_s(config := input_config)
+ml\nnom\cropping_s(input_config)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1910,9 +1912,9 @@ Source: [nnom_cropping.h:40](https://github.com/majianjia/nnom/blob/4d1d8fc05999
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t default_build ( nnom_layer_t * layer )
@@ -1926,10 +1928,10 @@ this cannot be used as first layer, of course...
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`default_build`](../ml.lm2#L6154):**
 
 ```lm2
-ml\nnom\default_build(layer := input_layer)
+ml\nnom\default_build(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1942,9 +1944,9 @@ Source: [nnom_baselayer.c:61](https://github.com/majianjia/nnom/blob/4d1d8fc0599
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t default_run ( nnom_layer_t * layer )
@@ -1954,10 +1956,10 @@ simply copy input to output
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`default_run`](../ml.lm2#L6160):**
 
 ```lm2
-ml\nnom\default_run(layer := input_layer)
+ml\nnom\default_run(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1970,9 +1972,9 @@ Source: [nnom_baselayer.c:82](https://github.com/majianjia/nnom/blob/4d1d8fc0599
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `nnom_tensor_t *` | Parameter of the source C declaration. |
+| `t` | `@c.nnom_tensor_t` | — |
 
 ```c
 void delete_tensor ( nnom_tensor_t * t )
@@ -1980,10 +1982,10 @@ void delete_tensor ( nnom_tensor_t * t )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`delete_tensor`](../ml.lm2#L6516):**
 
 ```lm2
-ml\nnom\delete_tensor(t := input_t)
+ml\nnom\delete_tensor(input_t)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1998,9 +2000,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t dense_build ( nnom_layer_t * layer )
@@ -2008,10 +2010,10 @@ nnom_status_t dense_build ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`dense_build`](../ml.lm2#L6165):**
 
 ```lm2
-ml\nnom\dense_build(layer := input_layer)
+ml\nnom\dense_build(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2026,9 +2028,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t dense_free ( nnom_layer_t * layer )
@@ -2038,10 +2040,10 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`dense_free`](../ml.lm2#L6171):**
 
 ```lm2
-ml\nnom\dense_free(layer := input_layer)
+ml\nnom\dense_free(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2054,9 +2056,9 @@ Source: [nnom_dense.h:50](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t dense_run ( nnom_layer_t * layer )
@@ -2064,10 +2066,10 @@ nnom_status_t dense_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`dense_run`](../ml.lm2#L6176):**
 
 ```lm2
-ml\nnom\dense_run(layer := input_layer)
+ml\nnom\dense_run(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2082,9 +2084,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `const nnom_dense_config_t *` | Parameter of the source C declaration. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_dense_config_t_6db2aae871` | — |
 
 ```c
 nnom_layer_t * dense_s ( const nnom_dense_config_t * config )
@@ -2094,10 +2096,10 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`dense_s`](../ml.lm2#L3829):**
 
 ```lm2
-ml\nnom\dense_s(config := input_config)
+ml\nnom\dense_s(input_config)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2110,10 +2112,10 @@ Source: [nnom_dense.h:55](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `size_t` | Parameter of the source C declaration. |
-| `w` | `size_t` | Parameter of the source C declaration. |
+| `h` | `size_t` | — |
+| `w` | `size_t` | — |
 
 ```c
 nnom_3d_shape_t dilation ( size_t h , size_t w )
@@ -2121,10 +2123,10 @@ nnom_3d_shape_t dilation ( size_t h , size_t w )
 
 **Native result:** `nnom_3d_shape_t`.
 
-**Call shape:**
+**Call shape [`dilation`](../ml.lm2#L6528):**
 
 ```lm2
-ml\nnom\dilation(h := input_h; w := input_w)
+ml\nnom\dilation(input_h input_w)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2139,9 +2141,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t dw_conv2d_build ( nnom_layer_t * layer )
@@ -2151,10 +2153,10 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`dw_conv2d_build`](../ml.lm2#L6182):**
 
 ```lm2
-ml\nnom\dw_conv2d_build(layer := input_layer)
+ml\nnom\dw_conv2d_build(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2167,9 +2169,9 @@ Source: [nnom_dw_conv2d.h:31](https://github.com/majianjia/nnom/blob/4d1d8fc0599
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t dw_conv2d_run ( nnom_layer_t * layer )
@@ -2177,10 +2179,10 @@ nnom_status_t dw_conv2d_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`dw_conv2d_run`](../ml.lm2#L6187):**
 
 ```lm2
-ml\nnom\dw_conv2d_run(layer := input_layer)
+ml\nnom\dw_conv2d_run(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2195,9 +2197,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `const nnom_conv2d_config_t *` | Parameter of the source C declaration. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_conv2d_config_t_95e223d8ea` | — |
 
 ```c
 nnom_layer_t * dw_conv2d_s ( const nnom_conv2d_config_t * config )
@@ -2207,10 +2209,10 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`dw_conv2d_s`](../ml.lm2#L3807):**
 
 ```lm2
-ml\nnom\dw_conv2d_s(config := input_config)
+ml\nnom\dw_conv2d_s(input_config)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2223,9 +2225,9 @@ Source: [nnom_dw_conv2d.h:35](https://github.com/majianjia/nnom/blob/4d1d8fc0599
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t flatten_build ( nnom_layer_t * layer )
@@ -2235,10 +2237,10 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`flatten_build`](../ml.lm2#L6193):**
 
 ```lm2
-ml\nnom\flatten_build(layer := input_layer)
+ml\nnom\flatten_build(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2251,9 +2253,9 @@ Source: [nnom_flatten.h:34](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t flatten_run ( nnom_layer_t * layer )
@@ -2261,10 +2263,10 @@ nnom_status_t flatten_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`flatten_run`](../ml.lm2#L6198):**
 
 ```lm2
-ml\nnom\flatten_run(layer := input_layer)
+ml\nnom\flatten_run(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2279,9 +2281,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `const nnom_flatten_config_t *` | Parameter of the source C declaration. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_flatten_config_t_e6a1daaae8` | — |
 
 ```c
 nnom_layer_t * flatten_s ( const nnom_flatten_config_t * config )
@@ -2291,10 +2293,10 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`flatten_s`](../ml.lm2#L3840):**
 
 ```lm2
-ml\nnom\flatten_s(config := input_config)
+ml\nnom\flatten_s(input_config)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2307,9 +2309,9 @@ Source: [nnom_flatten.h:38](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `const nnom_global_pool_config_t *` | Parameter of the source C declaration. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_global_pool_config_t_9ef918a1eb` | — |
 
 ```c
 nnom_layer_t * global_avgpool_s ( const nnom_global_pool_config_t * config )
@@ -2317,10 +2319,10 @@ nnom_layer_t * global_avgpool_s ( const nnom_global_pool_config_t * config )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`global_avgpool_s`](../ml.lm2#L3850):**
 
 ```lm2
-ml\nnom\global_avgpool_s(config := input_config)
+ml\nnom\global_avgpool_s(input_config)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2335,9 +2337,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `const nnom_global_pool_config_t *` | Parameter of the source C declaration. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_global_pool_config_t_9ef918a1eb` | — |
 
 ```c
 nnom_layer_t * global_maxpool_s ( const nnom_global_pool_config_t * config )
@@ -2347,10 +2349,10 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`global_maxpool_s`](../ml.lm2#L3856):**
 
 ```lm2
-ml\nnom\global_maxpool_s(config := input_config)
+ml\nnom\global_maxpool_s(input_config)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2363,9 +2365,9 @@ Source: [nnom_global_pool.h:40](https://github.com/majianjia/nnom/blob/4d1d8fc05
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t global_pool_build ( nnom_layer_t * layer )
@@ -2375,10 +2377,10 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`global_pool_build`](../ml.lm2#L6204):**
 
 ```lm2
-ml\nnom\global_pool_build(layer := input_layer)
+ml\nnom\global_pool_build(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2391,9 +2393,9 @@ Source: [nnom_global_pool.h:37](https://github.com/majianjia/nnom/blob/4d1d8fc05
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `const nnom_global_pool_config_t *` | Parameter of the source C declaration. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_global_pool_config_t_9ef918a1eb` | — |
 
 ```c
 nnom_layer_t * global_sumpool_s ( const nnom_global_pool_config_t * config )
@@ -2401,10 +2403,10 @@ nnom_layer_t * global_sumpool_s ( const nnom_global_pool_config_t * config )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`global_sumpool_s`](../ml.lm2#L3861):**
 
 ```lm2
-ml\nnom\global_sumpool_s(config := input_config)
+ml\nnom\global_sumpool_s(input_config)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2419,9 +2421,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cell` | `nnom_rnn_cell_t *` | Parameter of the source C declaration. |
+| `cell` | `@c.nnom_rnn_cell_t` | — |
 
 ```c
 nnom_status_t gru_cell_build ( nnom_rnn_cell_t * cell )
@@ -2431,10 +2433,10 @@ the state buffer and computational buffer shape of the cell
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`gru_cell_build`](../ml.lm2#L6411):**
 
 ```lm2
-ml\nnom\gru_cell_build(cell := input_cell)
+ml\nnom\gru_cell_build(input_cell)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2447,9 +2449,9 @@ Source: [nnom_gru_cell.c:58](https://github.com/majianjia/nnom/blob/4d1d8fc05999
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cell` | `nnom_rnn_cell_t *` | Parameter of the source C declaration. |
+| `cell` | `@c.nnom_rnn_cell_t` | — |
 
 ```c
 nnom_status_t gru_cell_free ( nnom_rnn_cell_t * cell )
@@ -2457,10 +2459,10 @@ nnom_status_t gru_cell_free ( nnom_rnn_cell_t * cell )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`gru_cell_free`](../ml.lm2#L6416):**
 
 ```lm2
-ml\nnom\gru_cell_free(cell := input_cell)
+ml\nnom\gru_cell_free(input_cell)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2475,9 +2477,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cell` | `nnom_rnn_cell_t *` | Parameter of the source C declaration. |
+| `cell` | `@c.nnom_rnn_cell_t` | — |
 
 ```c
 nnom_status_t gru_cell_run ( nnom_rnn_cell_t * cell )
@@ -2485,10 +2487,10 @@ nnom_status_t gru_cell_run ( nnom_rnn_cell_t * cell )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`gru_cell_run`](../ml.lm2#L6421):**
 
 ```lm2
-ml\nnom\gru_cell_run(cell := input_cell)
+ml\nnom\gru_cell_run(input_cell)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2503,9 +2505,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `const nnom_gru_cell_config_t *` | Parameter of the source C declaration. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_gru_cell_config_t_aa5c823a76` | — |
 
 ```c
 nnom_rnn_cell_t * gru_cell_s ( const nnom_gru_cell_config_t * config )
@@ -2515,10 +2517,10 @@ gru
 
 **Native result:** `nnom_rnn_cell_t *`.
 
-**Call shape:**
+**Call shape [`gru_cell_s`](../ml.lm2#L3872):**
 
 ```lm2
-ml\nnom\gru_cell_s(config := input_config)
+ml\nnom\gru_cell_s(input_config)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2531,11 +2533,11 @@ Source: [nnom_gru_cell.h:49](https://github.com/majianjia/nnom/blob/4d1d8fc05999
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `shape` | `nnom_3d_shape_t` | Parameter of the source C declaration. |
-| `p_in` | `q7_t *` | Parameter of the source C declaration. |
-| `p_out` | `q7_t *` | Parameter of the source C declaration. |
+| `shape` | `c.nnom_3d_shape_t` | — |
+| `p_in` | `@c.q7_t` | — |
+| `p_out` | `@c.q7_t` | — |
 
 ```c
 void hwc2chw_q7 ( nnom_3d_shape_t shape , q7_t * p_in , q7_t * p_out )
@@ -2549,10 +2551,10 @@ the shape of the data, input data, output data
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`hwc2chw_q7`](../ml.lm2#L5284):**
 
 ```lm2
-ml\nnom\hwc2chw_q7(shape := input_shape; p_in := input_p_in; p_out := input_p_out)
+ml\nnom\hwc2chw_q7(input_shape input_p_in input_p_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2565,9 +2567,9 @@ Source: [nnom_tensor.c:207](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t input_build ( nnom_layer_t * layer )
@@ -2577,10 +2579,10 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`input_build`](../ml.lm2#L6210):**
 
 ```lm2
-ml\nnom\input_build(layer := input_layer)
+ml\nnom\input_build(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2593,9 +2595,9 @@ Source: [nnom_input.h:44](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t input_run ( nnom_layer_t * layer )
@@ -2605,10 +2607,10 @@ run
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`input_run`](../ml.lm2#L6216):**
 
 ```lm2
-ml\nnom\input_run(layer := input_layer)
+ml\nnom\input_run(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2621,9 +2623,9 @@ Source: [nnom_layers.h:151](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `const nnom_io_config_t *` | Parameter of the source C declaration. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_io_config_t_5ed8f4d331` | — |
 
 ```c
 nnom_layer_t * input_s ( const nnom_io_config_t * config )
@@ -2633,10 +2635,10 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`input_s`](../ml.lm2#L3883):**
 
 ```lm2
-ml\nnom\input_s(config := input_config)
+ml\nnom\input_s(input_config)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2649,9 +2651,9 @@ Source: [nnom_input.h:48](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `targeted_io` | `nnom_layer_io_t *` | Parameter of the source C declaration. |
+| `targeted_io` | `@c.nnom_layer_io_t` | — |
 
 ```c
 nnom_layer_io_t * io_add_aux ( nnom_layer_io_t * targeted_io )
@@ -2661,10 +2663,10 @@ this function is to add a new IO to current inited IO input, the targeted IO tha
 
 **Native result:** `nnom_layer_io_t *`.
 
-**Call shape:**
+**Call shape [`io_add_aux`](../ml.lm2#L6066):**
 
 ```lm2
-ml\nnom\io_add_aux(targeted_io := input_targeted_io)
+ml\nnom\io_add_aux(input_targeted_io)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2677,10 +2679,10 @@ Source: [nnom_layers.c:67](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `owner_layer` | `void *` | Parameter of the source C declaration. |
-| `io` | `nnom_layer_io_t *` | Parameter of the source C declaration. |
+| `owner_layer` | `@` | — |
+| `io` | `@c.nnom_layer_io_t` | — |
 
 ```c
 nnom_layer_io_t * io_init ( void * owner_layer , nnom_layer_io_t * io )
@@ -2690,10 +2692,10 @@ this function has to be used while assign a io for a layer. because the io needs
 
 **Native result:** `nnom_layer_io_t *`.
 
-**Call shape:**
+**Call shape [`io_init`](../ml.lm2#L5411):**
 
 ```lm2
-ml\nnom\io_init(owner_layer := input_owner_layer; io := input_io)
+ml\nnom\io_init(input_owner_layer input_io)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2706,10 +2708,10 @@ Source: [nnom_layers.c:59](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `size_t` | Parameter of the source C declaration. |
-| `w` | `size_t` | Parameter of the source C declaration. |
+| `h` | `size_t` | — |
+| `w` | `size_t` | — |
 
 ```c
 nnom_3d_shape_t kernel ( size_t h , size_t w )
@@ -2717,10 +2719,10 @@ nnom_3d_shape_t kernel ( size_t h , size_t w )
 
 **Native result:** `nnom_3d_shape_t`.
 
-**Call shape:**
+**Call shape [`kernel`](../ml.lm2#L6534):**
 
 ```lm2
-ml\nnom\kernel(h := input_h; w := input_w)
+ml\nnom\kernel(input_h input_w)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2735,12 +2737,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `q15_t *` | Parameter of the source C declaration. |
-| `des` | `q15_t *` | Parameter of the source C declaration. |
-| `dec_bit` | `uint16_t` | Parameter of the source C declaration. |
-| `size` | `uint32_t` | Parameter of the source C declaration. |
+| `src` | `@c.q15_t` | — |
+| `des` | `@c.q15_t` | — |
+| `dec_bit` | `c.uint16_t` | — |
+| `size` | `c.uint32_t` | — |
 
 ```c
 void local_1_minor_z_q15 ( q15_t * src , q15_t * des , uint16_t dec_bit , uint32_t size )
@@ -2750,10 +2752,10 @@ y = 1 - x
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_1_minor_z_q15`](../ml.lm2#L5709):**
 
 ```lm2
-ml\nnom\local_1_minor_z_q15(src := input_src; des := input_des; dec_bit := input_dec_bit; size := input_size)
+ml\nnom\local_1_minor_z_q15(input_src input_des input_dec_bit input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2766,13 +2768,13 @@ Source: [nnom_local_q15.c:1581](https://github.com/majianjia/nnom/blob/4d1d8fc05
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pSrcA` | `q15_t *` | Parameter of the source C declaration. |
-| `pSrcB` | `q15_t *` | Parameter of the source C declaration. |
-| `pDst` | `q15_t *` | Parameter of the source C declaration. |
-| `out_shift` | `const uint16_t` | Parameter of the source C declaration. |
-| `blockSize` | `uint32_t` | Parameter of the source C declaration. |
+| `pSrcA` | `@c.q15_t` | — |
+| `pSrcB` | `@c.q15_t` | — |
+| `pDst` | `@c.q15_t` | — |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `blockSize` | `c.uint32_t` | — |
 
 ```c
 void local_add_q15 ( q15_t * pSrcA , q15_t * pSrcB , q15_t * pDst , const uint16_t out_shift , uint32_t blockSize )
@@ -2782,10 +2784,10 @@ add
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_add_q15`](../ml.lm2#L5727):**
 
 ```lm2
-ml\nnom\local_add_q15(pSrcA := input_pSrcA; pSrcB := input_pSrcB; pDst := input_pDst; out_shift := input_out_shift; blockSize := input_blockSize)
+ml\nnom\local_add_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2798,13 +2800,13 @@ Source: [nnom_local.h:873](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pSrcA` | `q7_t *` | Parameter of the source C declaration. |
-| `pSrcB` | `q7_t *` | Parameter of the source C declaration. |
-| `pDst` | `q7_t *` | Parameter of the source C declaration. |
-| `out_shift` | `const uint16_t` | Parameter of the source C declaration. |
-| `blockSize` | `uint32_t` | Parameter of the source C declaration. |
+| `pSrcA` | `@c.q7_t` | — |
+| `pSrcB` | `@c.q7_t` | — |
+| `pDst` | `@c.q7_t` | — |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `blockSize` | `c.uint32_t` | — |
 
 ```c
 void local_add_q7 ( q7_t * pSrcA , q7_t * pSrcB , q7_t * pDst , const uint16_t out_shift , uint32_t blockSize )
@@ -2814,10 +2816,10 @@ add
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_add_q7`](../ml.lm2#L5888):**
 
 ```lm2
-ml\nnom\local_add_q7(pSrcA := input_pSrcA; pSrcB := input_pSrcB; pDst := input_pDst; out_shift := input_out_shift; blockSize := input_blockSize)
+ml\nnom\local_add_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2830,13 +2832,13 @@ Source: [nnom_local.h:424](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `q15_t *` | Parameter of the source C declaration. |
-| `negative_slope` | `q7_t` | Parameter of the source C declaration. |
-| `max` | `q15_t` | Parameter of the source C declaration. |
-| `threshold` | `q15_t` | Parameter of the source C declaration. |
-| `size` | `uint32_t` | Parameter of the source C declaration. |
+| `data` | `@c.q15_t` | — |
+| `negative_slope` | `c.q7_t` | — |
+| `max` | `c.q15_t` | — |
+| `threshold` | `c.q15_t` | — |
+| `size` | `c.uint32_t` | — |
 
 ```c
 void local_adv_relu_q15 ( q15_t * data , q7_t negative_slope , q15_t max , q15_t threshold , uint32_t size )
@@ -2846,10 +2848,10 @@ alpha in q7 format with dec_bit=7 max and threshold has the same Q format with t
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_adv_relu_q15`](../ml.lm2#L5626):**
 
 ```lm2
-ml\nnom\local_adv_relu_q15(data := input_data; negative_slope := input_negative_slope; max := input_max; threshold := input_threshold; size := input_size)
+ml\nnom\local_adv_relu_q15(input_data input_negative_slope input_max input_threshold input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2862,13 +2864,13 @@ Source: [nnom_local_q15.c:1422](https://github.com/majianjia/nnom/blob/4d1d8fc05
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `q7_t *` | Parameter of the source C declaration. |
-| `alpha` | `q7_t` | Parameter of the source C declaration. |
-| `max` | `q7_t` | Parameter of the source C declaration. |
-| `threshold` | `q7_t` | Parameter of the source C declaration. |
-| `size` | `uint32_t` | Parameter of the source C declaration. |
+| `data` | `@c.q7_t` | — |
+| `alpha` | `c.q7_t` | — |
+| `max` | `c.q7_t` | — |
+| `threshold` | `c.q7_t` | — |
+| `size` | `c.uint32_t` | — |
 
 ```c
 void local_adv_relu_q7 ( q7_t * data , q7_t alpha , q7_t max , q7_t threshold , uint32_t size )
@@ -2878,10 +2880,10 @@ alpha in q7 format with dec_bit=7 max and threshold has the same Q format with t
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_adv_relu_q7`](../ml.lm2#L5801):**
 
 ```lm2
-ml\nnom\local_adv_relu_q7(data := input_data; alpha := input_alpha; max := input_max; threshold := input_threshold; size := input_size)
+ml\nnom\local_adv_relu_q7(input_data input_alpha input_max input_threshold input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2894,23 +2896,23 @@ Source: [nnom_local.c:1518](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `const q15_t *` | Parameter of the source C declaration. |
-| `dim_im_in_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_in_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `ch_im_in` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `output_shift` | `const uint16_t` | Parameter of the source C declaration. |
-| `bufferA` | `q7_t *` | Parameter of the source C declaration. |
-| `Im_out` | `q15_t *` | Parameter of the source C declaration. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | input image |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension x or W |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension y or H |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x or W |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y or H |
+| `output_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output right shift |
+| `bufferA` | `@c.q7_t` | a buffer for local storage, NULL by now |
+| `Im_out` | `@c.q15_t` | — |
 
 ```c
 void local_avepool_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q15_t * Im_out )
@@ -2918,17 +2920,15 @@ void local_avepool_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_x , 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_avepool_q15_CHW`](../ml.lm2#L4568):**
 
 ```lm2
-ml\nnom\local_avepool_q15_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; output_shift := input_output_shift; bufferA := input_bufferA; Im_out := input_Im_out)
+ml\nnom\local_avepool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:543](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L543)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nnom_local.h:543](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L543) · [nnom_local.h:543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L543) · [nnom_local.h:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L556) · [nnom_local.h:546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L546) · [nnom_local.h:544](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L544) · [nnom_local.h:545](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L545) · [nnom_local.h:553](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L553) · [nnom_local.h:554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L554) · [nnom_local.h:547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L547) · [nnom_local.h:548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L548) · [nnom_local.h:555](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L555) · [nnom_local.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L549) · [nnom_local.h:550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L550) · [nnom_local.h:551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L551) · [nnom_local.h:552](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L552)
 
 
 <a id="method-capi_5752fc759755568a"></a>
@@ -2936,23 +2936,23 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `const q15_t *` | Parameter of the source C declaration. |
-| `dim_im_in_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_in_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `ch_im_in` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `output_shift` | `const uint16_t` | Parameter of the source C declaration. |
-| `bufferA` | `q7_t *` | Parameter of the source C declaration. |
-| `Im_out` | `q15_t *` | Parameter of the source C declaration. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | input image |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension x or W |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension y or H |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x or W |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y or H |
+| `output_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output right shift |
+| `bufferA` | `@c.q7_t` | a buffer for local storage, NULL by now |
+| `Im_out` | `@c.q15_t` | — |
 
 ```c
 void local_avepool_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q15_t * Im_out )
@@ -2960,17 +2960,15 @@ void local_avepool_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_x , 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_avepool_q15_HWC`](../ml.lm2#L4587):**
 
 ```lm2
-ml\nnom\local_avepool_q15_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; output_shift := input_output_shift; bufferA := input_bufferA; Im_out := input_Im_out)
+ml\nnom\local_avepool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:527](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L527)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nnom_local.h:527](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L527) · [nnom_local.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L527) · [nnom_local.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L540) · [nnom_local.h:530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L530) · [nnom_local.h:528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L528) · [nnom_local.h:529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L529) · [nnom_local.h:537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L537) · [nnom_local.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L538) · [nnom_local.h:531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L531) · [nnom_local.h:532](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L532) · [nnom_local.h:539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L539) · [nnom_local.h:533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L533) · [nnom_local.h:534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L534) · [nnom_local.h:535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L535) · [nnom_local.h:536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L536)
 
 
 <a id="method-capi_f1fee081f3f8de6d"></a>
@@ -2978,23 +2976,23 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `const q7_t *` | Parameter of the source C declaration. |
-| `dim_im_in_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_in_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `ch_im_in` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `output_shift` | `const uint16_t` | Parameter of the source C declaration. |
-| `bufferA` | `q7_t *` | Parameter of the source C declaration. |
-| `Im_out` | `q7_t *` | Parameter of the source C declaration. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | input image |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension x or W |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension y or H |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x or W |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y or H |
+| `output_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output right shift |
+| `bufferA` | `@c.q7_t` | a buffer for local storage, NULL by now |
+| `Im_out` | `@c.q7_t` | — |
 
 ```c
 void local_avepool_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q7_t * Im_out )
@@ -3002,17 +3000,15 @@ void local_avepool_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x , co
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_avepool_q7_CHW`](../ml.lm2#L5001):**
 
 ```lm2
-ml\nnom\local_avepool_q7_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; output_shift := input_output_shift; bufferA := input_bufferA; Im_out := input_Im_out)
+ml\nnom\local_avepool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:83](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L83)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nnom_local.h:83](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L83) · [nnom_local.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L83) · [nnom_local.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L96) · [nnom_local.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L86) · [nnom_local.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L84) · [nnom_local.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L85) · [nnom_local.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L93) · [nnom_local.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L94) · [nnom_local.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L87) · [nnom_local.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L88) · [nnom_local.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L95) · [nnom_local.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L89) · [nnom_local.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L90) · [nnom_local.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L91) · [nnom_local.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L92)
 
 
 <a id="method-capi_fa7b98d5cce8863b"></a>
@@ -3020,23 +3016,23 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `const q7_t *` | Parameter of the source C declaration. |
-| `dim_im_in_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_in_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `ch_im_in` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `output_shift` | `const uint16_t` | Parameter of the source C declaration. |
-| `bufferA` | `q7_t *` | Parameter of the source C declaration. |
-| `Im_out` | `q7_t *` | Parameter of the source C declaration. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | input image |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension x or W |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension y or H |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x or W |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y or H |
+| `output_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output right shift |
+| `bufferA` | `@c.q7_t` | a buffer for local storage, NULL by now |
+| `Im_out` | `@c.q7_t` | — |
 
 ```c
 void local_avepool_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q7_t * Im_out )
@@ -3046,15 +3042,15 @@ Those functions/tables below are partially modifed from CMSIS-NN lib https://git
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_avepool_q7_HWC`](../ml.lm2#L5021):**
 
 ```lm2
-ml\nnom\local_avepool_q7_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; output_shift := input_output_shift; bufferA := input_bufferA; Im_out := input_Im_out)
+ml\nnom\local_avepool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:64](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L64) · [nnom_local.h:67](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L67)
+Source: [nnom_local.h:64](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L64) · [nnom_local.h:67](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L67) · [nnom_local.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L67) · [nnom_local.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L80) · [nnom_local.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L70) · [nnom_local.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L68) · [nnom_local.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L69) · [nnom_local.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L77) · [nnom_local.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L78) · [nnom_local.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L71) · [nnom_local.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L72) · [nnom_local.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L79) · [nnom_local.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L73) · [nnom_local.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L74) · [nnom_local.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L75) · [nnom_local.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L76)
 
 
 <a id="method-capi_d856c336749a3fe6"></a>
@@ -3062,30 +3058,30 @@ Source: [nnom_local.h:64](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `const int8_t *` | Parameter of the source C declaration. |
-| `dim_im_in_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_in_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `ch_im_in` | `const uint16_t` | Parameter of the source C declaration. |
-| `wt` | `const q7_t *` | Parameter of the source C declaration. |
-| `ch_im_out` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `dilation_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dilation_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `bias` | `const q7_t *` | Parameter of the source C declaration. |
-| `bias_shift` | `const uint16_t` | Parameter of the source C declaration. |
-| `out_shift` | `const uint16_t` | Parameter of the source C declaration. |
-| `Im_out` | `q15_t *` | Parameter of the source C declaration. |
-| `dim_im_out_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `bufferA` | `q15_t *` | Parameter of the source C declaration. |
-| `bufferB` | `q7_t *` | Parameter of the source C declaration. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_int8_t_210c0a5bf7` | — |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention x |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention y |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
+| `wt` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | kernel weights |
+| `ch_im_out` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of filters, i.e., output image channels |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | filter kernel size x |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | filter kernel size y |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride x |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride y |
+| `dilation_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | dilation x |
+| `dilation_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | dilation y |
+| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
+| `bias_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `Im_out` | `@c.q15_t` | output image |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y |
+| `bufferA` | `@c.q15_t` | buffer space for input |
+| `bufferB` | `@c.q7_t` | buffer space for output |
 
 ```c
 void local_conv_trans_HWC_q15_nonsquare ( const int8_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const uint16_t bias_shift , const uint16_t out_shift , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )
@@ -3093,17 +3089,15 @@ void local_conv_trans_HWC_q15_nonsquare ( const int8_t * Im_in , const uint16_t 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_conv_trans_HWC_q15_nonsquare`](../ml.lm2#L4213):**
 
 ```lm2
-ml\nnom\local_conv_trans_HWC_q15_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
+ml\nnom\local_conv_trans_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:692](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L692)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nnom_local.h:692](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L692) · [nnom_local.h:707](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L707) · [nnom_local.h:710](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L710) · [nnom_local.h:711](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L711) · [nnom_local.h:695](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L695) · [nnom_local.h:697](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L697) · [nnom_local.h:704](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L704) · [nnom_local.h:705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L705) · [nnom_local.h:693](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L693) · [nnom_local.h:694](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L694) · [nnom_local.h:708](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L708) · [nnom_local.h:709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L709) · [nnom_local.h:698](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L698) · [nnom_local.h:699](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L699) · [nnom_local.h:700](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L700) · [nnom_local.h:701](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L701) · [nnom_local.h:702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L702) · [nnom_local.h:703](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L703) · [nnom_local.h:696](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L696)
 
 
 <a id="method-capi_a270b6ea6a5b79aa"></a>
@@ -3111,30 +3105,30 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `const int8_t *` | Parameter of the source C declaration. |
-| `dim_im_in_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_in_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `ch_im_in` | `const uint16_t` | Parameter of the source C declaration. |
-| `wt` | `const q7_t *` | Parameter of the source C declaration. |
-| `ch_im_out` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `dilation_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dilation_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `bias` | `const q7_t *` | Parameter of the source C declaration. |
-| `bias_shift` | `const uint16_t` | Parameter of the source C declaration. |
-| `out_shift` | `const uint16_t` | Parameter of the source C declaration. |
-| `Im_out` | `q7_t *` | Parameter of the source C declaration. |
-| `dim_im_out_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `bufferA` | `q15_t *` | Parameter of the source C declaration. |
-| `bufferB` | `q7_t *` | Parameter of the source C declaration. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_int8_t_210c0a5bf7` | — |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention x |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention y |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
+| `wt` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | kernel weights |
+| `ch_im_out` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of filters, i.e., output image channels |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | filter kernel size x |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | filter kernel size y |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride x |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride y |
+| `dilation_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | dilation x |
+| `dilation_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | dilation y |
+| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
+| `bias_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `Im_out` | `@c.q7_t` | output image |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y |
+| `bufferA` | `@c.q15_t` | buffer space for input |
+| `bufferB` | `@c.q7_t` | buffer space for output |
 
 ```c
 void local_conv_trans_HWC_q7_nonsquare ( const int8_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const uint16_t bias_shift , const uint16_t out_shift , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )
@@ -3142,17 +3136,15 @@ void local_conv_trans_HWC_q7_nonsquare ( const int8_t * Im_in , const uint16_t d
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_conv_trans_HWC_q7_nonsquare`](../ml.lm2#L4162):**
 
 ```lm2
-ml\nnom\local_conv_trans_HWC_q7_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
+ml\nnom\local_conv_trans_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:233](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L233)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nnom_local.h:233](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L233) · [nnom_local.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L248) · [nnom_local.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L251) · [nnom_local.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L252) · [nnom_local.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L236) · [nnom_local.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L238) · [nnom_local.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L245) · [nnom_local.h:246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L246) · [nnom_local.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L234) · [nnom_local.h:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L235) · [nnom_local.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L249) · [nnom_local.h:250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L250) · [nnom_local.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L239) · [nnom_local.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L240) · [nnom_local.h:241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L241) · [nnom_local.h:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L242) · [nnom_local.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L243) · [nnom_local.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L244) · [nnom_local.h:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L237)
 
 
 <a id="method-capi_cfda8a7e6afdaeb4"></a>
@@ -3160,31 +3152,31 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `const q15_t *` | Parameter of the source C declaration. |
-| `dim_im_in_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_in_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `ch_im_in` | `const uint16_t` | Parameter of the source C declaration. |
-| `wt` | `const q7_t *` | Parameter of the source C declaration. |
-| `ch_im_out` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `dilation_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dilation_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `bias` | `const q7_t *` | Parameter of the source C declaration. |
-| `bias_shift` | `const nnom_qformat_param_t *` | Parameter of the source C declaration. |
-| `out_shift` | `const nnom_qformat_param_t *` | Parameter of the source C declaration. |
-| `q_type` | `const nnom_qtype_t` | Parameter of the source C declaration. |
-| `Im_out` | `q15_t *` | Parameter of the source C declaration. |
-| `dim_im_out_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `bufferA` | `q15_t *` | Parameter of the source C declaration. |
-| `bufferB` | `q7_t *` | Parameter of the source C declaration. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | input image |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention x |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention y |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
+| `wt` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | kernel weights |
+| `ch_im_out` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of filters, i.e., output image channels |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | filter kernel size x |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | filter kernel size y |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride x |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride y |
+| `dilation_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | dilation x |
+| `dilation_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | dilation y |
+| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
+| `bias_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | bias shifts |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | output shift |
+| `q_type` | `c.lmx_nnom_nnom_readonly_nnom_qtype_t_e306e1106e` | per channel or per tensor |
+| `Im_out` | `@c.q15_t` | output image |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y |
+| `bufferA` | `@c.q15_t` | buffer space for input |
+| `bufferB` | `@c.q7_t` | buffer space for output |
 
 ```c
 void local_convolve_CHW_q15_nonsquare ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const nnom_qformat_param_t * bias_shift , const nnom_qformat_param_t * out_shift , const nnom_qtype_t q_type , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )
@@ -3192,17 +3184,15 @@ void local_convolve_CHW_q15_nonsquare ( const q15_t * Im_in , const uint16_t dim
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_convolve_CHW_q15_nonsquare`](../ml.lm2#L4450):**
 
 ```lm2
-ml\nnom\local_convolve_CHW_q15_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; q_type := input_q_type; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
+ml\nnom\local_convolve_CHW_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:667](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L667)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nnom_local.h:667](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L667) · [nnom_local.h:667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L667) · [nnom_local.h:685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L685) · [nnom_local.h:682](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L682) · [nnom_local.h:688](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L688) · [nnom_local.h:689](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L689) · [nnom_local.h:670](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L670) · [nnom_local.h:672](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L672) · [nnom_local.h:679](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L679) · [nnom_local.h:680](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L680) · [nnom_local.h:668](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L668) · [nnom_local.h:669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L669) · [nnom_local.h:686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L686) · [nnom_local.h:687](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L687) · [nnom_local.h:673](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L673) · [nnom_local.h:674](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L674) · [nnom_local.h:683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L683) · [nnom_local.h:675](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L675) · [nnom_local.h:676](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L676) · [nnom_local.h:684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L684) · [nnom_local.h:677](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L677) · [nnom_local.h:678](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L678) · [nnom_local.h:671](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L671)
 
 
 <a id="method-capi_efe2b540a0a51020"></a>
@@ -3210,31 +3200,31 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `const q7_t *` | Parameter of the source C declaration. |
-| `dim_im_in_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_in_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `ch_im_in` | `const uint16_t` | Parameter of the source C declaration. |
-| `wt` | `const q7_t *` | Parameter of the source C declaration. |
-| `ch_im_out` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `dilation_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dilation_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `bias` | `const q7_t *` | Parameter of the source C declaration. |
-| `bias_shift` | `const nnom_qformat_param_t *` | Parameter of the source C declaration. |
-| `out_shift` | `const nnom_qformat_param_t *` | Parameter of the source C declaration. |
-| `q_type` | `const nnom_qtype_t` | Parameter of the source C declaration. |
-| `Im_out` | `q7_t *` | Parameter of the source C declaration. |
-| `dim_im_out_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `bufferA` | `q15_t *` | Parameter of the source C declaration. |
-| `bufferB` | `q7_t *` | Parameter of the source C declaration. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | input image |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention x |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention y |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
+| `wt` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | kernel weights |
+| `ch_im_out` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of filters, i.e., output image channels |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | filter kernel size x |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | filter kernel size y |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride x |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride y |
+| `dilation_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | dilation x |
+| `dilation_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | dilation y |
+| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
+| `bias_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | bias shifts |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | output shift |
+| `q_type` | `c.lmx_nnom_nnom_readonly_nnom_qtype_t_e306e1106e` | per channel or per tensor |
+| `Im_out` | `@c.q7_t` | output image |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y |
+| `bufferA` | `@c.q15_t` | buffer space for input |
+| `bufferB` | `@c.q7_t` | buffer space for output |
 
 ```c
 void local_convolve_CHW_q7_nonsquare ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const nnom_qformat_param_t * bias_shift , const nnom_qformat_param_t * out_shift , const nnom_qtype_t q_type , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )
@@ -3242,17 +3232,15 @@ void local_convolve_CHW_q7_nonsquare ( const q7_t * Im_in , const uint16_t dim_i
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_convolve_CHW_q7_nonsquare`](../ml.lm2#L4762):**
 
 ```lm2
-ml\nnom\local_convolve_CHW_q7_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; q_type := input_q_type; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
+ml\nnom\local_convolve_CHW_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:208](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L208)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nnom_local.h:208](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L208) · [nnom_local.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L208) · [nnom_local.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L226) · [nnom_local.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L223) · [nnom_local.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L229) · [nnom_local.h:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L230) · [nnom_local.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L211) · [nnom_local.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L213) · [nnom_local.h:220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L220) · [nnom_local.h:221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L221) · [nnom_local.h:209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L209) · [nnom_local.h:210](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L210) · [nnom_local.h:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L227) · [nnom_local.h:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L228) · [nnom_local.h:214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L214) · [nnom_local.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L215) · [nnom_local.h:224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L224) · [nnom_local.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L216) · [nnom_local.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L217) · [nnom_local.h:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L225) · [nnom_local.h:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L218) · [nnom_local.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L219) · [nnom_local.h:212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L212)
 
 
 <a id="method-capi_aae3cce675cf2043"></a>
@@ -3260,31 +3248,31 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `const q15_t *` | Parameter of the source C declaration. |
-| `dim_im_in_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_in_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `ch_im_in` | `const uint16_t` | Parameter of the source C declaration. |
-| `wt` | `const q7_t *` | Parameter of the source C declaration. |
-| `ch_im_out` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `dilation_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dilation_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `bias` | `const q7_t *` | Parameter of the source C declaration. |
-| `bias_shift` | `const nnom_qformat_param_t *` | Parameter of the source C declaration. |
-| `out_shift` | `const nnom_qformat_param_t *` | Parameter of the source C declaration. |
-| `q_type` | `const nnom_qtype_t` | Parameter of the source C declaration. |
-| `Im_out` | `q15_t *` | Parameter of the source C declaration. |
-| `dim_im_out_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `bufferA` | `q15_t *` | Parameter of the source C declaration. |
-| `bufferB` | `q7_t *` | Parameter of the source C declaration. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | input image |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention x |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention y |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
+| `wt` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | kernel weights |
+| `ch_im_out` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of filters, i.e., output image channels |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | filter kernel size x |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | filter kernel size y |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride x |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride y |
+| `dilation_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | dilation x |
+| `dilation_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | dilation y |
+| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
+| `bias_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | bias shifts |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | output shift |
+| `q_type` | `c.lmx_nnom_nnom_readonly_nnom_qtype_t_e306e1106e` | per channel or per tensor |
+| `Im_out` | `@c.q15_t` | output image |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y |
+| `bufferA` | `@c.q15_t` | buffer space for input |
+| `bufferB` | `@c.q7_t` | buffer space for output |
 
 ```c
 void local_convolve_HWC_q15_nonsquare ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const nnom_qformat_param_t * bias_shift , const nnom_qformat_param_t * out_shift , const nnom_qtype_t q_type , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )
@@ -3292,17 +3280,15 @@ void local_convolve_HWC_q15_nonsquare ( const q15_t * Im_in , const uint16_t dim
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_convolve_HWC_q15_nonsquare`](../ml.lm2#L4477):**
 
 ```lm2
-ml\nnom\local_convolve_HWC_q15_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; q_type := input_q_type; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
+ml\nnom\local_convolve_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:643](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L643)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nnom_local.h:643](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L643) · [nnom_local.h:643](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L643) · [nnom_local.h:661](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L661) · [nnom_local.h:658](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L658) · [nnom_local.h:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L664) · [nnom_local.h:665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L665) · [nnom_local.h:646](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L646) · [nnom_local.h:648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L648) · [nnom_local.h:655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L655) · [nnom_local.h:656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L656) · [nnom_local.h:644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L644) · [nnom_local.h:645](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L645) · [nnom_local.h:662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L662) · [nnom_local.h:663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L663) · [nnom_local.h:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L649) · [nnom_local.h:650](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L650) · [nnom_local.h:659](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L659) · [nnom_local.h:651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L651) · [nnom_local.h:652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L652) · [nnom_local.h:660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L660) · [nnom_local.h:653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L653) · [nnom_local.h:654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L654) · [nnom_local.h:647](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L647)
 
 
 <a id="method-capi_7a70ab1e9c57dd75"></a>
@@ -3310,31 +3296,31 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `const q7_t *` | Parameter of the source C declaration. |
-| `dim_im_in_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_in_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `ch_im_in` | `const uint16_t` | Parameter of the source C declaration. |
-| `wt` | `const q7_t *` | Parameter of the source C declaration. |
-| `ch_im_out` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `dilation_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dilation_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `bias` | `const q7_t *` | Parameter of the source C declaration. |
-| `bias_shift` | `const nnom_qformat_param_t *` | Parameter of the source C declaration. |
-| `out_shift` | `const nnom_qformat_param_t *` | Parameter of the source C declaration. |
-| `q_type` | `const nnom_qtype_t` | Parameter of the source C declaration. |
-| `Im_out` | `q7_t *` | Parameter of the source C declaration. |
-| `dim_im_out_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `bufferA` | `q15_t *` | Parameter of the source C declaration. |
-| `bufferB` | `q7_t *` | Parameter of the source C declaration. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | input image |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention x |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention y |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
+| `wt` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | kernel weights |
+| `ch_im_out` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of filters, i.e., output image channels |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | filter kernel size x |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | filter kernel size y |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride x |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride y |
+| `dilation_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | dilation x |
+| `dilation_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | dilation y |
+| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
+| `bias_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | bias shifts |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | output shift |
+| `q_type` | `c.lmx_nnom_nnom_readonly_nnom_qtype_t_e306e1106e` | per channel or per tensor |
+| `Im_out` | `@c.q7_t` | output image |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y |
+| `bufferA` | `@c.q15_t` | buffer space for input |
+| `bufferB` | `@c.q7_t` | buffer space for output |
 
 ```c
 void local_convolve_HWC_q7_nonsquare ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const nnom_qformat_param_t * bias_shift , const nnom_qformat_param_t * out_shift , const nnom_qtype_t q_type , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )
@@ -3342,17 +3328,15 @@ void local_convolve_HWC_q7_nonsquare ( const q7_t * Im_in , const uint16_t dim_i
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_convolve_HWC_q7_nonsquare`](../ml.lm2#L4789):**
 
 ```lm2
-ml\nnom\local_convolve_HWC_q7_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; q_type := input_q_type; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
+ml\nnom\local_convolve_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:183](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L183)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nnom_local.h:183](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L183) · [nnom_local.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L183) · [nnom_local.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L201) · [nnom_local.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L198) · [nnom_local.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L204) · [nnom_local.h:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L205) · [nnom_local.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L186) · [nnom_local.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L188) · [nnom_local.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L195) · [nnom_local.h:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L196) · [nnom_local.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L184) · [nnom_local.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L185) · [nnom_local.h:202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L202) · [nnom_local.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L203) · [nnom_local.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L189) · [nnom_local.h:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L190) · [nnom_local.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L199) · [nnom_local.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L191) · [nnom_local.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L192) · [nnom_local.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L200) · [nnom_local.h:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L193) · [nnom_local.h:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L194) · [nnom_local.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L187)
 
 
 <a id="method-capi_5567691e640b7c7b"></a>
@@ -3360,19 +3344,19 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `const q15_t *` | Parameter of the source C declaration. |
-| `dim_im_in_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_in_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `ch_im_in` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_top` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_bottom` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_left` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_right` | `const uint16_t` | Parameter of the source C declaration. |
-| `Im_out` | `q15_t *` | Parameter of the source C declaration. |
-| `dim_im_out_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_y` | `const uint16_t` | Parameter of the source C declaration. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | input image |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention x |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention y |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
+| `padding_top` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
+| `padding_bottom` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
+| `padding_left` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
+| `padding_right` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
+| `Im_out` | `@c.q15_t` | output image |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
 
 ```c
 void local_cropping_CHW_q15 ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -3380,17 +3364,15 @@ void local_cropping_CHW_q15 ( const q15_t * Im_in , const uint16_t dim_im_in_x ,
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_cropping_CHW_q15`](../ml.lm2#L4283):**
 
 ```lm2
-ml\nnom\local_cropping_CHW_q15(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; padding_top := input_padding_top; padding_bottom := input_padding_bottom; padding_left := input_padding_left; padding_right := input_padding_right; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y)
+ml\nnom\local_cropping_CHW_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:800](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L800)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nnom_local.h:800](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L800) · [nnom_local.h:800](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L800) · [nnom_local.h:808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L808) · [nnom_local.h:803](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L803) · [nnom_local.h:801](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L801) · [nnom_local.h:802](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L802) · [nnom_local.h:809](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L809) · [nnom_local.h:805](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L805) · [nnom_local.h:806](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L806) · [nnom_local.h:807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L807) · [nnom_local.h:804](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L804)
 
 
 <a id="method-capi_662a5b23e56c19ef"></a>
@@ -3398,19 +3380,19 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `const q7_t *` | Parameter of the source C declaration. |
-| `dim_im_in_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_in_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `ch_im_in` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_top` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_bottom` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_left` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_right` | `const uint16_t` | Parameter of the source C declaration. |
-| `Im_out` | `q7_t *` | Parameter of the source C declaration. |
-| `dim_im_out_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_y` | `const uint16_t` | Parameter of the source C declaration. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | input image |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention x |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention y |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
+| `padding_top` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
+| `padding_bottom` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
+| `padding_left` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
+| `padding_right` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
+| `Im_out` | `@c.q7_t` | output image |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
 
 ```c
 void local_cropping_CHW_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -3418,17 +3400,15 @@ void local_cropping_CHW_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x , c
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_cropping_CHW_q7`](../ml.lm2#L5050):**
 
 ```lm2
-ml\nnom\local_cropping_CHW_q7(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; padding_top := input_padding_top; padding_bottom := input_padding_bottom; padding_left := input_padding_left; padding_right := input_padding_right; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y)
+ml\nnom\local_cropping_CHW_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:341](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L341)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nnom_local.h:341](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L341) · [nnom_local.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L341) · [nnom_local.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L349) · [nnom_local.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L344) · [nnom_local.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L342) · [nnom_local.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L343) · [nnom_local.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L350) · [nnom_local.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L346) · [nnom_local.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L347) · [nnom_local.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L348) · [nnom_local.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L345)
 
 
 <a id="method-capi_766c3d1b6c398061"></a>
@@ -3436,19 +3416,19 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `const q15_t *` | Parameter of the source C declaration. |
-| `dim_im_in_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_in_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `ch_im_in` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_top` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_bottom` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_left` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_right` | `const uint16_t` | Parameter of the source C declaration. |
-| `Im_out` | `q15_t *` | Parameter of the source C declaration. |
-| `dim_im_out_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_y` | `const uint16_t` | Parameter of the source C declaration. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | input image |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention x |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention y |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
+| `padding_top` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
+| `padding_bottom` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
+| `padding_left` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
+| `padding_right` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
+| `Im_out` | `@c.q15_t` | output image |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
 
 ```c
 void local_cropping_HWC_q15 ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -3456,17 +3436,15 @@ void local_cropping_HWC_q15 ( const q15_t * Im_in , const uint16_t dim_im_in_x ,
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_cropping_HWC_q15`](../ml.lm2#L4298):**
 
 ```lm2
-ml\nnom\local_cropping_HWC_q15(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; padding_top := input_padding_top; padding_bottom := input_padding_bottom; padding_left := input_padding_left; padding_right := input_padding_right; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y)
+ml\nnom\local_cropping_HWC_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:788](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L788)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nnom_local.h:788](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L788) · [nnom_local.h:788](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L788) · [nnom_local.h:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L796) · [nnom_local.h:791](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L791) · [nnom_local.h:789](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L789) · [nnom_local.h:790](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L790) · [nnom_local.h:797](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L797) · [nnom_local.h:793](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L793) · [nnom_local.h:794](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L794) · [nnom_local.h:795](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L795) · [nnom_local.h:792](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L792)
 
 
 <a id="method-capi_a69114c43f0fb0a3"></a>
@@ -3474,19 +3452,19 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `const q7_t *` | Parameter of the source C declaration. |
-| `dim_im_in_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_in_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `ch_im_in` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_top` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_bottom` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_left` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_right` | `const uint16_t` | Parameter of the source C declaration. |
-| `Im_out` | `q7_t *` | Parameter of the source C declaration. |
-| `dim_im_out_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_y` | `const uint16_t` | Parameter of the source C declaration. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | input image |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention x |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention y |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
+| `padding_top` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
+| `padding_bottom` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
+| `padding_left` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
+| `padding_right` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
+| `Im_out` | `@c.q7_t` | output image |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
 
 ```c
 void local_cropping_HWC_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -3494,17 +3472,15 @@ void local_cropping_HWC_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x , c
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_cropping_HWC_q7`](../ml.lm2#L5065):**
 
 ```lm2
-ml\nnom\local_cropping_HWC_q7(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; padding_top := input_padding_top; padding_bottom := input_padding_bottom; padding_left := input_padding_left; padding_right := input_padding_right; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y)
+ml\nnom\local_cropping_HWC_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:329](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L329)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nnom_local.h:329](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L329) · [nnom_local.h:329](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L329) · [nnom_local.h:337](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L337) · [nnom_local.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L332) · [nnom_local.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L330) · [nnom_local.h:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L331) · [nnom_local.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L338) · [nnom_local.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L334) · [nnom_local.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L335) · [nnom_local.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L336) · [nnom_local.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L333)
 
 
 <a id="method-capi_d2897f108f255f7e"></a>
@@ -3512,31 +3488,31 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `const q15_t *` | Parameter of the source C declaration. |
-| `dim_im_in_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_in_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `ch_im_in` | `const uint16_t` | Parameter of the source C declaration. |
-| `wt` | `const q7_t *` | Parameter of the source C declaration. |
-| `ch_im_out` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `dilation_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dilation_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `bias` | `const q7_t *` | Parameter of the source C declaration. |
-| `bias_shift` | `const nnom_qformat_param_t *` | Parameter of the source C declaration. |
-| `out_shift` | `const nnom_qformat_param_t *` | Parameter of the source C declaration. |
-| `q_type` | `const nnom_qtype_t` | Parameter of the source C declaration. |
-| `Im_out` | `q15_t *` | Parameter of the source C declaration. |
-| `dim_im_out_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `bufferA` | `q15_t *` | Parameter of the source C declaration. |
-| `bufferB` | `q7_t *` | Parameter of the source C declaration. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | input image |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention x |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention y |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
+| `wt` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | kernel weights |
+| `ch_im_out` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of filters, i.e., output image channels |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | filter kernel size x |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | filter kernel size y |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride x |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride y |
+| `dilation_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | dilation x |
+| `dilation_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | dilation y |
+| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
+| `bias_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | bias shifts |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | output shift |
+| `q_type` | `c.lmx_nnom_nnom_readonly_nnom_qtype_t_e306e1106e` | per channel or per tensor |
+| `Im_out` | `@c.q15_t` | output image |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y |
+| `bufferA` | `@c.q15_t` | buffer space for input |
+| `bufferB` | `@c.q7_t` | buffer space for output |
 
 ```c
 void local_depthwise_separable_conv_CHW_q15_nonsquare ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const nnom_qformat_param_t * bias_shift , const nnom_qformat_param_t * out_shift , const nnom_qtype_t q_type , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )
@@ -3544,17 +3520,15 @@ void local_depthwise_separable_conv_CHW_q15_nonsquare ( const q15_t * Im_in , co
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_depthwise_separable_conv_CHW_q15_nonsquare`](../ml.lm2#L4504):**
 
 ```lm2
-ml\nnom\local_depthwise_separable_conv_CHW_q15_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; q_type := input_q_type; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
+ml\nnom\local_depthwise_separable_conv_CHW_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:739](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L739)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nnom_local.h:739](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L739) · [nnom_local.h:739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L739) · [nnom_local.h:757](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L757) · [nnom_local.h:754](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L754) · [nnom_local.h:760](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L760) · [nnom_local.h:761](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L761) · [nnom_local.h:742](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L742) · [nnom_local.h:744](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L744) · [nnom_local.h:751](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L751) · [nnom_local.h:752](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L752) · [nnom_local.h:740](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L740) · [nnom_local.h:741](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L741) · [nnom_local.h:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L758) · [nnom_local.h:759](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L759) · [nnom_local.h:745](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L745) · [nnom_local.h:746](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L746) · [nnom_local.h:755](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L755) · [nnom_local.h:747](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L747) · [nnom_local.h:748](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L748) · [nnom_local.h:756](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L756) · [nnom_local.h:749](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L749) · [nnom_local.h:750](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L750) · [nnom_local.h:743](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L743)
 
 
 <a id="method-capi_7fc4c3d2e3704bf6"></a>
@@ -3562,31 +3536,31 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `const q7_t *` | Parameter of the source C declaration. |
-| `dim_im_in_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_in_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `ch_im_in` | `const uint16_t` | Parameter of the source C declaration. |
-| `wt` | `const q7_t *` | Parameter of the source C declaration. |
-| `ch_im_out` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `dilation_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dilation_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `bias` | `const q7_t *` | Parameter of the source C declaration. |
-| `bias_shift` | `const nnom_qformat_param_t *` | Parameter of the source C declaration. |
-| `out_shift` | `const nnom_qformat_param_t *` | Parameter of the source C declaration. |
-| `q_type` | `const nnom_qtype_t` | Parameter of the source C declaration. |
-| `Im_out` | `q7_t *` | Parameter of the source C declaration. |
-| `dim_im_out_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `bufferA` | `q15_t *` | Parameter of the source C declaration. |
-| `bufferB` | `q7_t *` | Parameter of the source C declaration. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | input image |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention x |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention y |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
+| `wt` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | kernel weights |
+| `ch_im_out` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of filters, i.e., output image channels |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | filter kernel size x |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | filter kernel size y |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride x |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride y |
+| `dilation_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | dilation x |
+| `dilation_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | dilation y |
+| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
+| `bias_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | bias shifts |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | output shift |
+| `q_type` | `c.lmx_nnom_nnom_readonly_nnom_qtype_t_e306e1106e` | per channel or per tensor |
+| `Im_out` | `@c.q7_t` | output image |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y |
+| `bufferA` | `@c.q15_t` | buffer space for input |
+| `bufferB` | `@c.q7_t` | buffer space for output |
 
 ```c
 void local_depthwise_separable_conv_CHW_q7_nonsquare ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const nnom_qformat_param_t * bias_shift , const nnom_qformat_param_t * out_shift , const nnom_qtype_t q_type , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )
@@ -3594,17 +3568,15 @@ void local_depthwise_separable_conv_CHW_q7_nonsquare ( const q7_t * Im_in , cons
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_depthwise_separable_conv_CHW_q7_nonsquare`](../ml.lm2#L4816):**
 
 ```lm2
-ml\nnom\local_depthwise_separable_conv_CHW_q7_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; q_type := input_q_type; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
+ml\nnom\local_depthwise_separable_conv_CHW_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:280](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L280)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nnom_local.h:280](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L280) · [nnom_local.h:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L280) · [nnom_local.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L298) · [nnom_local.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L295) · [nnom_local.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L301) · [nnom_local.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L302) · [nnom_local.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L283) · [nnom_local.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L285) · [nnom_local.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L292) · [nnom_local.h:293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L293) · [nnom_local.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L281) · [nnom_local.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L282) · [nnom_local.h:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L299) · [nnom_local.h:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L300) · [nnom_local.h:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L286) · [nnom_local.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L287) · [nnom_local.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L296) · [nnom_local.h:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L288) · [nnom_local.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L289) · [nnom_local.h:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L297) · [nnom_local.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L290) · [nnom_local.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L291) · [nnom_local.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L284)
 
 
 <a id="method-capi_21748bc3c4387762"></a>
@@ -3612,31 +3584,31 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `const q15_t *` | Parameter of the source C declaration. |
-| `dim_im_in_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_in_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `ch_im_in` | `const uint16_t` | Parameter of the source C declaration. |
-| `wt` | `const q7_t *` | Parameter of the source C declaration. |
-| `ch_im_out` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `dilation_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dilation_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `bias` | `const q7_t *` | Parameter of the source C declaration. |
-| `bias_shift` | `const nnom_qformat_param_t *` | Parameter of the source C declaration. |
-| `out_shift` | `const nnom_qformat_param_t *` | Parameter of the source C declaration. |
-| `q_type` | `const nnom_qtype_t` | Parameter of the source C declaration. |
-| `Im_out` | `q15_t *` | Parameter of the source C declaration. |
-| `dim_im_out_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `bufferA` | `q15_t *` | Parameter of the source C declaration. |
-| `bufferB` | `q7_t *` | Parameter of the source C declaration. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | input image |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention x |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention y |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
+| `wt` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | kernel weights |
+| `ch_im_out` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of filters, i.e., output image channels |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | filter kernel size x |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | filter kernel size y |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride x |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride y |
+| `dilation_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | dilation x |
+| `dilation_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | dilation y |
+| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
+| `bias_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | bias shifts |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | output shift |
+| `q_type` | `c.lmx_nnom_nnom_readonly_nnom_qtype_t_e306e1106e` | per channel or per tensor |
+| `Im_out` | `@c.q15_t` | output image |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y |
+| `bufferA` | `@c.q15_t` | buffer space for input |
+| `bufferB` | `@c.q7_t` | buffer space for output |
 
 ```c
 void local_depthwise_separable_conv_HWC_q15_nonsquare ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const nnom_qformat_param_t * bias_shift , const nnom_qformat_param_t * out_shift , const nnom_qtype_t q_type , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )
@@ -3644,17 +3616,15 @@ void local_depthwise_separable_conv_HWC_q15_nonsquare ( const q15_t * Im_in , co
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_depthwise_separable_conv_HWC_q15_nonsquare`](../ml.lm2#L4531):**
 
 ```lm2
-ml\nnom\local_depthwise_separable_conv_HWC_q15_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; q_type := input_q_type; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
+ml\nnom\local_depthwise_separable_conv_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:714](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L714)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nnom_local.h:714](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L714) · [nnom_local.h:714](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L714) · [nnom_local.h:732](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L732) · [nnom_local.h:729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L729) · [nnom_local.h:735](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L735) · [nnom_local.h:736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L736) · [nnom_local.h:717](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L717) · [nnom_local.h:719](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L719) · [nnom_local.h:726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L726) · [nnom_local.h:727](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L727) · [nnom_local.h:715](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L715) · [nnom_local.h:716](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L716) · [nnom_local.h:733](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L733) · [nnom_local.h:734](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L734) · [nnom_local.h:720](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L720) · [nnom_local.h:721](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L721) · [nnom_local.h:730](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L730) · [nnom_local.h:722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L722) · [nnom_local.h:723](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L723) · [nnom_local.h:731](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L731) · [nnom_local.h:724](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L724) · [nnom_local.h:725](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L725) · [nnom_local.h:718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L718)
 
 
 <a id="method-capi_f7c0467fd2f7dc53"></a>
@@ -3662,31 +3632,31 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `const q7_t *` | Parameter of the source C declaration. |
-| `dim_im_in_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_in_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `ch_im_in` | `const uint16_t` | Parameter of the source C declaration. |
-| `wt` | `const q7_t *` | Parameter of the source C declaration. |
-| `ch_im_out` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `dilation_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dilation_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `bias` | `const q7_t *` | Parameter of the source C declaration. |
-| `bias_shift` | `const nnom_qformat_param_t *` | Parameter of the source C declaration. |
-| `out_shift` | `const nnom_qformat_param_t *` | Parameter of the source C declaration. |
-| `q_type` | `const nnom_qtype_t` | Parameter of the source C declaration. |
-| `Im_out` | `q7_t *` | Parameter of the source C declaration. |
-| `dim_im_out_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `bufferA` | `q15_t *` | Parameter of the source C declaration. |
-| `bufferB` | `q7_t *` | Parameter of the source C declaration. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | input image |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention x |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention y |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
+| `wt` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | kernel weights |
+| `ch_im_out` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of filters, i.e., output image channels |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | filter kernel size x |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | filter kernel size y |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride x |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride y |
+| `dilation_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | dilation x |
+| `dilation_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | dilation y |
+| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
+| `bias_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | bias shifts |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | output shift |
+| `q_type` | `c.lmx_nnom_nnom_readonly_nnom_qtype_t_e306e1106e` | per channel or per tensor |
+| `Im_out` | `@c.q7_t` | output image |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y |
+| `bufferA` | `@c.q15_t` | buffer space for input |
+| `bufferB` | `@c.q7_t` | buffer space for output |
 
 ```c
 void local_depthwise_separable_conv_HWC_q7_nonsquare ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const nnom_qformat_param_t * bias_shift , const nnom_qformat_param_t * out_shift , const nnom_qtype_t q_type , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )
@@ -3694,17 +3664,15 @@ void local_depthwise_separable_conv_HWC_q7_nonsquare ( const q7_t * Im_in , cons
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_depthwise_separable_conv_HWC_q7_nonsquare`](../ml.lm2#L4843):**
 
 ```lm2
-ml\nnom\local_depthwise_separable_conv_HWC_q7_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; q_type := input_q_type; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
+ml\nnom\local_depthwise_separable_conv_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:255](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L255)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nnom_local.h:255](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L255) · [nnom_local.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L255) · [nnom_local.h:273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L273) · [nnom_local.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L270) · [nnom_local.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L276) · [nnom_local.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L277) · [nnom_local.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L258) · [nnom_local.h:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L260) · [nnom_local.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L267) · [nnom_local.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L268) · [nnom_local.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L256) · [nnom_local.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L257) · [nnom_local.h:274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L274) · [nnom_local.h:275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L275) · [nnom_local.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L261) · [nnom_local.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L262) · [nnom_local.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L271) · [nnom_local.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L263) · [nnom_local.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L264) · [nnom_local.h:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L272) · [nnom_local.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L265) · [nnom_local.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L266) · [nnom_local.h:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L259)
 
 
 <a id="method-capi_133c764da66c1ea2"></a>
@@ -3712,14 +3680,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pV` | `const q15_t *` | Parameter of the source C declaration. |
-| `pM` | `const q15_t *` | Parameter of the source C declaration. |
-| `dim_vec` | `const uint16_t` | Parameter of the source C declaration. |
-| `num_of_rows` | `const uint16_t` | Parameter of the source C declaration. |
-| `out_shift` | `const uint16_t` | Parameter of the source C declaration. |
-| `pOut` | `q15_t *` | Parameter of the source C declaration. |
+| `pV` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | pointer to vector |
+| `pM` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | pointer to matrix |
+| `dim_vec` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | length of the vector |
+| `num_of_rows` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | numCol of A |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | amount of right-shift for output |
+| `pOut` | `@c.q15_t` | — |
 
 ```c
 void local_dot_q15 ( const q15_t * pV , const q15_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t out_shift , q15_t * pOut )
@@ -3727,17 +3695,15 @@ void local_dot_q15 ( const q15_t * pV , const q15_t * pM , const uint16_t dim_ve
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_dot_q15`](../ml.lm2#L4683):**
 
 ```lm2
-ml\nnom\local_dot_q15(pV := input_pV; pM := input_pM; dim_vec := input_dim_vec; num_of_rows := input_num_of_rows; out_shift := input_out_shift; pOut := input_pOut)
+ml\nnom\local_dot_q15(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:813](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L813)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nnom_local.h:813](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L813) · [nnom_local.h:815](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L815) · [nnom_local.h:816](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L816) · [nnom_local.h:817](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L817) · [nnom_local.h:814](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L814) · [nnom_local.h:813](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L813)
 
 
 <a id="method-capi_d189fe571d39b18f"></a>
@@ -3745,14 +3711,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pV` | `const q15_t *` | Parameter of the source C declaration. |
-| `pM` | `const q15_t *` | Parameter of the source C declaration. |
-| `dim_vec` | `const uint16_t` | Parameter of the source C declaration. |
-| `num_of_rows` | `const uint16_t` | Parameter of the source C declaration. |
-| `out_shift` | `const uint16_t` | Parameter of the source C declaration. |
-| `pOut` | `q15_t *` | Parameter of the source C declaration. |
+| `pV` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | — |
+| `pM` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | — |
+| `dim_vec` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `num_of_rows` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `pOut` | `@c.q15_t` | — |
 
 ```c
 void local_dot_q15_opt ( const q15_t * pV , const q15_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t out_shift , q15_t * pOut )
@@ -3760,10 +3726,10 @@ void local_dot_q15_opt ( const q15_t * pV , const q15_t * pM , const uint16_t di
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_dot_q15_opt`](../ml.lm2#L4693):**
 
 ```lm2
-ml\nnom\local_dot_q15_opt(pV := input_pV; pM := input_pM; dim_vec := input_dim_vec; num_of_rows := input_num_of_rows; out_shift := input_out_shift; pOut := input_pOut)
+ml\nnom\local_dot_q15_opt(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3778,14 +3744,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pV` | `const q7_t *` | Parameter of the source C declaration. |
-| `pM` | `const q7_t *` | Parameter of the source C declaration. |
-| `dim_vec` | `const uint16_t` | Parameter of the source C declaration. |
-| `num_of_rows` | `const uint16_t` | Parameter of the source C declaration. |
-| `out_shift` | `const uint16_t` | Parameter of the source C declaration. |
-| `pOut` | `q7_t *` | Parameter of the source C declaration. |
+| `pV` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | pointer to vector |
+| `pM` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | pointer to matrix |
+| `dim_vec` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | length of the vector |
+| `num_of_rows` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | numCol of A |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | amount of right-shift for output |
+| `pOut` | `@c.q7_t` | — |
 
 ```c
 void local_dot_q7 ( const q7_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t out_shift , q7_t * pOut )
@@ -3793,17 +3759,15 @@ void local_dot_q7 ( const q7_t * pV , const q7_t * pM , const uint16_t dim_vec ,
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_dot_q7`](../ml.lm2#L4952):**
 
 ```lm2
-ml\nnom\local_dot_q7(pV := input_pV; pM := input_pM; dim_vec := input_dim_vec; num_of_rows := input_num_of_rows; out_shift := input_out_shift; pOut := input_pOut)
+ml\nnom\local_dot_q7(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:381](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L381)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nnom_local.h:381](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L381) · [nnom_local.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L383) · [nnom_local.h:384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L384) · [nnom_local.h:385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L385) · [nnom_local.h:382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L382) · [nnom_local.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L381)
 
 
 <a id="method-capi_0066e4d819140266"></a>
@@ -3811,14 +3775,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pV` | `const q7_t *` | Parameter of the source C declaration. |
-| `pM` | `const q7_t *` | Parameter of the source C declaration. |
-| `dim_vec` | `const uint16_t` | Parameter of the source C declaration. |
-| `num_of_rows` | `const uint16_t` | Parameter of the source C declaration. |
-| `out_shift` | `const uint16_t` | Parameter of the source C declaration. |
-| `pOut` | `q7_t *` | Parameter of the source C declaration. |
+| `pV` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | pointer to vector |
+| `pM` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | pointer to matrix |
+| `dim_vec` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | length of the vector |
+| `num_of_rows` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | numCol of A |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | amount of right-shift for output |
+| `pOut` | `@c.q7_t` | — |
 
 ```c
 void local_dot_q7_opt ( const q7_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t out_shift , q7_t * pOut )
@@ -3828,15 +3792,15 @@ matrix dot, it takes reorderd weight as input, (see dense layer for detail. this
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_dot_q7_opt`](../ml.lm2#L4964):**
 
 ```lm2
-ml\nnom\local_dot_q7_opt(pV := input_pV; pM := input_pM; dim_vec := input_dim_vec; num_of_rows := input_num_of_rows; out_shift := input_out_shift; pOut := input_pOut)
+ml\nnom\local_dot_q7_opt(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:372](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L372) · [nnom_local.h:374](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L374)
+Source: [nnom_local.h:372](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L372) · [nnom_local.h:374](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L374) · [nnom_local.h:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L376) · [nnom_local.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L377) · [nnom_local.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L378) · [nnom_local.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L375) · [nnom_local.h:374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L374)
 
 
 <a id="method-capi_8afbdfa0d3fbb5bd"></a>
@@ -3844,17 +3808,17 @@ Source: [nnom_local.h:372](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pV` | `const q15_t *` | Parameter of the source C declaration. |
-| `pM` | `const q7_t *` | Parameter of the source C declaration. |
-| `dim_vec` | `const uint16_t` | Parameter of the source C declaration. |
-| `num_of_rows` | `const uint16_t` | Parameter of the source C declaration. |
-| `bias_shift` | `const uint16_t` | Parameter of the source C declaration. |
-| `out_shift` | `const uint16_t` | Parameter of the source C declaration. |
-| `bias` | `const q7_t *` | Parameter of the source C declaration. |
-| `pOut` | `q15_t *` | Parameter of the source C declaration. |
-| `vec_buffer` | `q15_t *` | Parameter of the source C declaration. |
+| `pV` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | pointer to vector |
+| `pM` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | pointer to matrix |
+| `dim_vec` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | length of the vector |
+| `num_of_rows` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | numCol of A |
+| `bias_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | amount of left-shift for bias |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | amount of right-shift for output |
+| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
+| `pOut` | `@c.q15_t` | output |
+| `vec_buffer` | `@c.q15_t` | — |
 
 ```c
 void local_fully_connected_mat_q7_vec_q15 ( const q15_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t bias_shift , const uint16_t out_shift , const q7_t * bias , q15_t * pOut , q15_t * vec_buffer )
@@ -3864,15 +3828,15 @@ original implementation this support none bias, the it will perform like a dot. 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_fully_connected_mat_q7_vec_q15`](../ml.lm2#L4651):**
 
 ```lm2
-ml\nnom\local_fully_connected_mat_q7_vec_q15(pV := input_pV; pM := input_pM; dim_vec := input_dim_vec; num_of_rows := input_num_of_rows; bias_shift := input_bias_shift; out_shift := input_out_shift; bias := input_bias; pOut := input_pOut; vec_buffer := input_vec_buffer)
+ml\nnom\local_fully_connected_mat_q7_vec_q15(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:827](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L827) · [nnom_local.h:830](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L830)
+Source: [nnom_local.h:827](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L827) · [nnom_local.h:830](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L830) · [nnom_local.h:834](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L834) · [nnom_local.h:832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L832) · [nnom_local.h:833](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L833) · [nnom_local.h:835](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L835) · [nnom_local.h:831](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L831) · [nnom_local.h:837](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L837) · [nnom_local.h:830](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L830)
 
 
 <a id="method-capi_68d40c0480e847a0"></a>
@@ -3880,17 +3844,17 @@ Source: [nnom_local.h:827](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pV` | `const q15_t *` | Parameter of the source C declaration. |
-| `pM` | `const q7_t *` | Parameter of the source C declaration. |
-| `dim_vec` | `const uint16_t` | Parameter of the source C declaration. |
-| `num_of_rows` | `const uint16_t` | Parameter of the source C declaration. |
-| `bias_shift` | `const uint16_t` | Parameter of the source C declaration. |
-| `out_shift` | `const uint16_t` | Parameter of the source C declaration. |
-| `bias` | `const q7_t *` | Parameter of the source C declaration. |
-| `pOut` | `q15_t *` | Parameter of the source C declaration. |
-| `vec_buffer` | `q15_t *` | Parameter of the source C declaration. |
+| `pV` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | — |
+| `pM` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
+| `dim_vec` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `num_of_rows` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `bias_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
+| `pOut` | `@c.q15_t` | — |
+| `vec_buffer` | `@c.q15_t` | — |
 
 ```c
 void local_fully_connected_mat_q7_vec_q15_opt ( const q15_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t bias_shift , const uint16_t out_shift , const q7_t * bias , q15_t * pOut , q15_t * vec_buffer )
@@ -3898,10 +3862,10 @@ void local_fully_connected_mat_q7_vec_q15_opt ( const q15_t * pV , const q7_t * 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_fully_connected_mat_q7_vec_q15_opt`](../ml.lm2#L4664):**
 
 ```lm2
-ml\nnom\local_fully_connected_mat_q7_vec_q15_opt(pV := input_pV; pM := input_pM; dim_vec := input_dim_vec; num_of_rows := input_num_of_rows; bias_shift := input_bias_shift; out_shift := input_out_shift; bias := input_bias; pOut := input_pOut; vec_buffer := input_vec_buffer)
+ml\nnom\local_fully_connected_mat_q7_vec_q15_opt(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3916,17 +3880,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pV` | `const q7_t *` | Parameter of the source C declaration. |
-| `pM` | `const q7_t *` | Parameter of the source C declaration. |
-| `dim_vec` | `const uint16_t` | Parameter of the source C declaration. |
-| `num_of_rows` | `const uint16_t` | Parameter of the source C declaration. |
-| `bias_shift` | `const uint16_t` | Parameter of the source C declaration. |
-| `out_shift` | `const uint16_t` | Parameter of the source C declaration. |
-| `bias` | `const q7_t *` | Parameter of the source C declaration. |
-| `pOut` | `q7_t *` | Parameter of the source C declaration. |
-| `vec_buffer` | `q15_t *` | Parameter of the source C declaration. |
+| `pV` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | pointer to vector |
+| `pM` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | pointer to matrix |
+| `dim_vec` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | length of the vector |
+| `num_of_rows` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | numCol of A |
+| `bias_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | amount of left-shift for bias |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | amount of right-shift for output |
+| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
+| `pOut` | `@c.q7_t` | output operand |
+| `vec_buffer` | `@c.q15_t` | — |
 
 ```c
 void local_fully_connected_q7 ( const q7_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t bias_shift , const uint16_t out_shift , const q7_t * bias , q7_t * pOut , q15_t * vec_buffer )
@@ -3934,17 +3898,15 @@ void local_fully_connected_q7 ( const q7_t * pV , const q7_t * pM , const uint16
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_fully_connected_q7`](../ml.lm2#L5120):**
 
 ```lm2
-ml\nnom\local_fully_connected_q7(pV := input_pV; pM := input_pM; dim_vec := input_dim_vec; num_of_rows := input_num_of_rows; bias_shift := input_bias_shift; out_shift := input_out_shift; bias := input_bias; pOut := input_pOut; vec_buffer := input_vec_buffer)
+ml\nnom\local_fully_connected_q7(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:363](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L363)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nnom_local.h:363](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L363) · [nnom_local.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L367) · [nnom_local.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L365) · [nnom_local.h:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L366) · [nnom_local.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L368) · [nnom_local.h:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L364) · [nnom_local.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L369) · [nnom_local.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L363)
 
 
 <a id="method-capi_befe592940661307"></a>
@@ -3952,17 +3914,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pV` | `const q7_t *` | Parameter of the source C declaration. |
-| `pM` | `const q7_t *` | Parameter of the source C declaration. |
-| `dim_vec` | `const uint16_t` | Parameter of the source C declaration. |
-| `num_of_rows` | `const uint16_t` | Parameter of the source C declaration. |
-| `bias_shift` | `const uint16_t` | Parameter of the source C declaration. |
-| `out_shift` | `const uint16_t` | Parameter of the source C declaration. |
-| `bias` | `const q7_t *` | Parameter of the source C declaration. |
-| `pOut` | `q7_t *` | Parameter of the source C declaration. |
-| `vec_buffer` | `q15_t *` | Parameter of the source C declaration. |
+| `pV` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | pointer to vector |
+| `pM` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | pointer to matrix |
+| `dim_vec` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | length of the vector |
+| `num_of_rows` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | numCol of A |
+| `bias_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | amount of left-shift for bias |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | amount of right-shift for output |
+| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
+| `pOut` | `@c.q7_t` | output operand |
+| `vec_buffer` | `@c.q15_t` | — |
 
 ```c
 void local_fully_connected_q7_opt ( const q7_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t bias_shift , const uint16_t out_shift , const q7_t * bias , q7_t * pOut , q15_t * vec_buffer )
@@ -3970,17 +3932,15 @@ void local_fully_connected_q7_opt ( const q7_t * pV , const q7_t * pM , const ui
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_fully_connected_q7_opt`](../ml.lm2#L5133):**
 
 ```lm2
-ml\nnom\local_fully_connected_q7_opt(pV := input_pV; pM := input_pM; dim_vec := input_dim_vec; num_of_rows := input_num_of_rows; bias_shift := input_bias_shift; out_shift := input_out_shift; bias := input_bias; pOut := input_pOut; vec_buffer := input_vec_buffer)
+ml\nnom\local_fully_connected_q7_opt(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:353](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L353)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nnom_local.h:353](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L353) · [nnom_local.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L357) · [nnom_local.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L355) · [nnom_local.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L356) · [nnom_local.h:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L358) · [nnom_local.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L354) · [nnom_local.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L359) · [nnom_local.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L353)
 
 
 <a id="method-capi_f4e2f9cb4d15b702"></a>
@@ -3988,11 +3948,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `q15_t *` | Parameter of the source C declaration. |
-| `size` | `uint32_t` | Parameter of the source C declaration. |
-| `dec_bit` | `int16_t` | Parameter of the source C declaration. |
+| `data` | `@c.q15_t` | — |
+| `size` | `c.uint32_t` | — |
+| `dec_bit` | `c.int16_t` | — |
 
 ```c
 void local_hard_sigmoid_q15 ( q15_t * data , uint32_t size , int16_t dec_bit )
@@ -4002,10 +3962,10 @@ hard sigmoid, y=-1 if x < -2.5 y=1 if x > 2.5 otherwise y = 0.2 * x + 0.5 (y=0.2
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_hard_sigmoid_q15`](../ml.lm2#L5665):**
 
 ```lm2
-ml\nnom\local_hard_sigmoid_q15(data := input_data; size := input_size; dec_bit := input_dec_bit)
+ml\nnom\local_hard_sigmoid_q15(input_data input_size input_dec_bit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4018,11 +3978,11 @@ Source: [nnom_local_q15.c:1333](https://github.com/majianjia/nnom/blob/4d1d8fc05
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `q7_t *` | Parameter of the source C declaration. |
-| `size` | `uint32_t` | Parameter of the source C declaration. |
-| `dec_bit` | `int16_t` | Parameter of the source C declaration. |
+| `data` | `@c.q7_t` | — |
+| `size` | `c.uint32_t` | — |
+| `dec_bit` | `c.int16_t` | — |
 
 ```c
 void local_hard_sigmoid_q7 ( q7_t * data , uint32_t size , int16_t dec_bit )
@@ -4032,10 +3992,10 @@ hard sigmoid, y=-1 if x < -2.5 y=1 if x > 2.5 otherwise y = 0.2 * x + 0.5 (y=0.2
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_hard_sigmoid_q7`](../ml.lm2#L5841):**
 
 ```lm2
-ml\nnom\local_hard_sigmoid_q7(data := input_data; size := input_size; dec_bit := input_dec_bit)
+ml\nnom\local_hard_sigmoid_q7(input_data input_size input_dec_bit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4048,11 +4008,11 @@ Source: [nnom_local.c:1359](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `q15_t *` | Parameter of the source C declaration. |
-| `size` | `uint32_t` | Parameter of the source C declaration. |
-| `dec_bit` | `int16_t` | Parameter of the source C declaration. |
+| `data` | `@c.q15_t` | — |
+| `size` | `c.uint32_t` | — |
+| `dec_bit` | `c.int16_t` | — |
 
 ```c
 void local_hard_tanh_q15 ( q15_t * data , uint32_t size , int16_t dec_bit )
@@ -4062,10 +4022,10 @@ hard tanh y=-1 if x < -1 y=1 if x > 1 otherwise y = x
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_hard_tanh_q15`](../ml.lm2#L5673):**
 
 ```lm2
-ml\nnom\local_hard_tanh_q15(data := input_data; size := input_size; dec_bit := input_dec_bit)
+ml\nnom\local_hard_tanh_q15(input_data input_size input_dec_bit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4078,11 +4038,11 @@ Source: [nnom_local_q15.c:1357](https://github.com/majianjia/nnom/blob/4d1d8fc05
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `q7_t *` | Parameter of the source C declaration. |
-| `size` | `uint32_t` | Parameter of the source C declaration. |
-| `dec_bit` | `int16_t` | Parameter of the source C declaration. |
+| `data` | `@c.q7_t` | — |
+| `size` | `c.uint32_t` | — |
+| `dec_bit` | `c.int16_t` | — |
 
 ```c
 void local_hard_tanh_q7 ( q7_t * data , uint32_t size , int16_t dec_bit )
@@ -4092,10 +4052,10 @@ hard tanh y=-1 if x < -1 y=1 if x > 1 otherwise y = x
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_hard_tanh_q7`](../ml.lm2#L5849):**
 
 ```lm2
-ml\nnom\local_hard_tanh_q7(data := input_data; size := input_size; dec_bit := input_dec_bit)
+ml\nnom\local_hard_tanh_q7(input_data input_size input_dec_bit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4108,11 +4068,11 @@ Source: [nnom_local.c:1383](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `q15_t *` | Parameter of the source C declaration. |
-| `alpha` | `q7_t` | Parameter of the source C declaration. |
-| `size` | `uint32_t` | Parameter of the source C declaration. |
+| `data` | `@c.q15_t` | — |
+| `alpha` | `c.q7_t` | — |
+| `size` | `c.uint32_t` | — |
 
 ```c
 void local_leaky_relu_q15 ( q15_t * data , q7_t alpha , uint32_t size )
@@ -4122,10 +4082,10 @@ alpha in q7 format with dec_bit=7
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_leaky_relu_q15`](../ml.lm2#L5640):**
 
 ```lm2
-ml\nnom\local_leaky_relu_q15(data := input_data; alpha := input_alpha; size := input_size)
+ml\nnom\local_leaky_relu_q15(input_data input_alpha input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4138,11 +4098,11 @@ Source: [nnom_local_q15.c:1408](https://github.com/majianjia/nnom/blob/4d1d8fc05
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `q7_t *` | Parameter of the source C declaration. |
-| `alpha` | `q7_t` | Parameter of the source C declaration. |
-| `size` | `uint32_t` | Parameter of the source C declaration. |
+| `data` | `@c.q7_t` | — |
+| `alpha` | `c.q7_t` | — |
+| `size` | `c.uint32_t` | — |
 
 ```c
 void local_leaky_relu_q7 ( q7_t * data , q7_t alpha , uint32_t size )
@@ -4154,10 +4114,10 @@ alpha in q7 format with dec_bit=7
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_leaky_relu_q7`](../ml.lm2#L5815):**
 
 ```lm2
-ml\nnom\local_leaky_relu_q7(data := input_data; alpha := input_alpha; size := input_size)
+ml\nnom\local_leaky_relu_q7(input_data input_alpha input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4170,22 +4130,22 @@ Source: [nnom_local.c:1504](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `const q15_t *` | Parameter of the source C declaration. |
-| `dim_im_in_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_in_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `ch_im_in` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `bufferA` | `q7_t *` | Parameter of the source C declaration. |
-| `Im_out` | `q15_t *` | Parameter of the source C declaration. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | input image |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension x or W |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension y or H |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x or W |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y or H |
+| `bufferA` | `@c.q7_t` | a buffer for local storage, NULL by now |
+| `Im_out` | `@c.q15_t` | — |
 
 ```c
 void local_maxpool_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q15_t * Im_out )
@@ -4193,17 +4153,15 @@ void local_maxpool_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_x , 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_maxpool_q15_CHW`](../ml.lm2#L4363):**
 
 ```lm2
-ml\nnom\local_maxpool_q15_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
+ml\nnom\local_maxpool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:574](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L574)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nnom_local.h:574](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L574) · [nnom_local.h:574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L574) · [nnom_local.h:586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L586) · [nnom_local.h:577](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L577) · [nnom_local.h:575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L575) · [nnom_local.h:576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L576) · [nnom_local.h:584](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L584) · [nnom_local.h:585](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L585) · [nnom_local.h:578](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L578) · [nnom_local.h:579](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L579) · [nnom_local.h:580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L580) · [nnom_local.h:581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L581) · [nnom_local.h:582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L582) · [nnom_local.h:583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L583)
 
 
 <a id="method-capi_f443cabe83bb9114"></a>
@@ -4211,22 +4169,22 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `const q15_t *` | Parameter of the source C declaration. |
-| `dim_im_in_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_in_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `ch_im_in` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `bufferA` | `q7_t *` | Parameter of the source C declaration. |
-| `Im_out` | `q15_t *` | Parameter of the source C declaration. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | input image |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension x or W |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension y or H |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x or W |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y or H |
+| `bufferA` | `@c.q7_t` | a buffer for local storage, NULL by now |
+| `Im_out` | `@c.q15_t` | — |
 
 ```c
 void local_maxpool_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q15_t * Im_out )
@@ -4234,17 +4192,15 @@ void local_maxpool_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_x , 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_maxpool_q15_HWC`](../ml.lm2#L4381):**
 
 ```lm2
-ml\nnom\local_maxpool_q15_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
+ml\nnom\local_maxpool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:559](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L559)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nnom_local.h:559](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L559) · [nnom_local.h:559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L559) · [nnom_local.h:571](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L571) · [nnom_local.h:562](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L562) · [nnom_local.h:560](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L560) · [nnom_local.h:561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L561) · [nnom_local.h:569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L569) · [nnom_local.h:570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L570) · [nnom_local.h:563](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L563) · [nnom_local.h:564](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L564) · [nnom_local.h:565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L565) · [nnom_local.h:566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L566) · [nnom_local.h:567](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L567) · [nnom_local.h:568](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L568)
 
 
 <a id="method-capi_4ffc1ce146e3a577"></a>
@@ -4252,22 +4208,22 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `const q7_t *` | Parameter of the source C declaration. |
-| `dim_im_in_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_in_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `ch_im_in` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `bufferA` | `q7_t *` | Parameter of the source C declaration. |
-| `Im_out` | `q7_t *` | Parameter of the source C declaration. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | input image |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension x or W |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension y or H |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x or W |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y or H |
+| `bufferA` | `@c.q7_t` | a buffer for local storage, NULL by now |
+| `Im_out` | `@c.q7_t` | — |
 
 ```c
 void local_maxpool_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )
@@ -4275,17 +4231,15 @@ void local_maxpool_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x , co
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_maxpool_q7_CHW`](../ml.lm2#L4878):**
 
 ```lm2
-ml\nnom\local_maxpool_q7_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
+ml\nnom\local_maxpool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:115](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L115)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nnom_local.h:115](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L115) · [nnom_local.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L115) · [nnom_local.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L127) · [nnom_local.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L118) · [nnom_local.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L116) · [nnom_local.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L117) · [nnom_local.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L125) · [nnom_local.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L126) · [nnom_local.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L119) · [nnom_local.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L120) · [nnom_local.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L121) · [nnom_local.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L122) · [nnom_local.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L123) · [nnom_local.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L124)
 
 
 <a id="method-capi_4adb7d56989960f2"></a>
@@ -4293,22 +4247,22 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `const q7_t *` | Parameter of the source C declaration. |
-| `dim_im_in_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_in_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `ch_im_in` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `bufferA` | `q7_t *` | Parameter of the source C declaration. |
-| `Im_out` | `q7_t *` | Parameter of the source C declaration. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | input image |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension x or W |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension y or H |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x or W |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y or H |
+| `bufferA` | `@c.q7_t` | a buffer for local storage, NULL by now |
+| `Im_out` | `@c.q7_t` | — |
 
 ```c
 void local_maxpool_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )
@@ -4318,15 +4272,15 @@ modified from CMSIS-NN test_ref
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_maxpool_q7_HWC`](../ml.lm2#L4897):**
 
 ```lm2
-ml\nnom\local_maxpool_q7_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
+ml\nnom\local_maxpool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:99](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L99) · [nnom_local.h:100](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L100)
+Source: [nnom_local.h:99](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L99) · [nnom_local.h:100](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L100) · [nnom_local.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L100) · [nnom_local.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L112) · [nnom_local.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L103) · [nnom_local.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L101) · [nnom_local.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L102) · [nnom_local.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L110) · [nnom_local.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L111) · [nnom_local.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L104) · [nnom_local.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L105) · [nnom_local.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L106) · [nnom_local.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L107) · [nnom_local.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L108) · [nnom_local.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L109)
 
 
 <a id="method-capi_ab994b9a68ea22f5"></a>
@@ -4334,13 +4288,13 @@ Source: [nnom_local.h:99](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pSrcA` | `q15_t *` | Parameter of the source C declaration. |
-| `pSrcB` | `q15_t *` | Parameter of the source C declaration. |
-| `pDst` | `q15_t *` | Parameter of the source C declaration. |
-| `out_shift` | `const uint16_t` | Parameter of the source C declaration. |
-| `blockSize` | `uint32_t` | Parameter of the source C declaration. |
+| `pSrcA` | `@c.q15_t` | — |
+| `pSrcB` | `@c.q15_t` | — |
+| `pDst` | `@c.q15_t` | — |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `blockSize` | `c.uint32_t` | — |
 
 ```c
 void local_mult_q15 ( q15_t * pSrcA , q15_t * pSrcB , q15_t * pDst , const uint16_t out_shift , uint32_t blockSize )
@@ -4350,10 +4304,10 @@ matrix ops q15
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_mult_q15`](../ml.lm2#L5737):**
 
 ```lm2
-ml\nnom\local_mult_q15(pSrcA := input_pSrcA; pSrcB := input_pSrcB; pDst := input_pDst; out_shift := input_out_shift; blockSize := input_blockSize)
+ml\nnom\local_mult_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4366,13 +4320,13 @@ Source: [nnom_local_q15.c:1480](https://github.com/majianjia/nnom/blob/4d1d8fc05
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pSrcA` | `q7_t *` | Parameter of the source C declaration. |
-| `pSrcB` | `q7_t *` | Parameter of the source C declaration. |
-| `pDst` | `q7_t *` | Parameter of the source C declaration. |
-| `out_shift` | `const uint16_t` | Parameter of the source C declaration. |
-| `blockSize` | `uint32_t` | Parameter of the source C declaration. |
+| `pSrcA` | `@c.q7_t` | — |
+| `pSrcB` | `@c.q7_t` | — |
+| `pDst` | `@c.q7_t` | — |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `blockSize` | `c.uint32_t` | — |
 
 ```c
 void local_mult_q7 ( q7_t * pSrcA , q7_t * pSrcB , q7_t * pDst , const uint16_t out_shift , uint32_t blockSize )
@@ -4382,10 +4336,10 @@ matrix ops
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_mult_q7`](../ml.lm2#L5898):**
 
 ```lm2
-ml\nnom\local_mult_q7(pSrcA := input_pSrcA; pSrcB := input_pSrcB; pDst := input_pDst; out_shift := input_out_shift; blockSize := input_blockSize)
+ml\nnom\local_mult_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4398,13 +4352,13 @@ Source: [nnom_local.c:1536](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p_dst` | `q15_t *` | Parameter of the source C declaration. |
-| `out_shift` | `const int16_t` | Parameter of the source C declaration. |
-| `block_size` | `uint32_t` | Parameter of the source C declaration. |
-| `num_block` | `uint32_t` | Parameter of the source C declaration. |
-| `p_src` | `q15_t * *` | Parameter of the source C declaration. |
+| `p_dst` | `@c.q15_t` | — |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_int16_t_23bae81949` | — |
+| `block_size` | `c.uint32_t` | — |
+| `num_block` | `c.uint32_t` | — |
+| `p_src` | `@@c.q15_t` | — |
 
 ```c
 void local_multiple_add_q15 ( q15_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q15_t * * p_src )
@@ -4414,10 +4368,10 @@ matrix operation Q15
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_multiple_add_q15`](../ml.lm2#L5590):**
 
 ```lm2
-ml\nnom\local_multiple_add_q15(p_dst := input_p_dst; out_shift := input_out_shift; block_size := input_block_size; num_block := input_num_block; p_src := input_p_src)
+ml\nnom\local_multiple_add_q15(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4430,13 +4384,13 @@ Source: [nnom_local.h:852](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p_dst` | `q7_t *` | Parameter of the source C declaration. |
-| `out_shift` | `const int16_t` | Parameter of the source C declaration. |
-| `block_size` | `uint32_t` | Parameter of the source C declaration. |
-| `num_block` | `uint32_t` | Parameter of the source C declaration. |
-| `p_src` | `q7_t * *` | Parameter of the source C declaration. |
+| `p_dst` | `@c.q7_t` | — |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_int16_t_23bae81949` | — |
+| `block_size` | `c.uint32_t` | — |
+| `num_block` | `c.uint32_t` | — |
+| `p_src` | `@@c.q7_t` | — |
 
 ```c
 void local_multiple_add_q7 ( q7_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q7_t * * p_src )
@@ -4446,10 +4400,10 @@ take multiple blocks (>2) as input
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_multiple_add_q7`](../ml.lm2#L5765):**
 
 ```lm2
-ml\nnom\local_multiple_add_q7(p_dst := input_p_dst; out_shift := input_out_shift; block_size := input_block_size; num_block := input_num_block; p_src := input_p_src)
+ml\nnom\local_multiple_add_q7(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4462,13 +4416,13 @@ Source: [nnom_local.h:430](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p_dst` | `q15_t *` | Parameter of the source C declaration. |
-| `out_shift` | `const int16_t` | Parameter of the source C declaration. |
-| `block_size` | `uint32_t` | Parameter of the source C declaration. |
-| `num_block` | `uint32_t` | Parameter of the source C declaration. |
-| `p_src` | `q15_t * *` | Parameter of the source C declaration. |
+| `p_dst` | `@c.q15_t` | — |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_int16_t_23bae81949` | — |
+| `block_size` | `c.uint32_t` | — |
+| `num_block` | `c.uint32_t` | — |
+| `p_src` | `@@c.q15_t` | — |
 
 ```c
 void local_multiple_mult_q15 ( q15_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q15_t * * p_src )
@@ -4476,10 +4430,10 @@ void local_multiple_mult_q15 ( q15_t * p_dst , const int16_t out_shift , uint32_
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_multiple_mult_q15`](../ml.lm2#L5599):**
 
 ```lm2
-ml\nnom\local_multiple_mult_q15(p_dst := input_p_dst; out_shift := input_out_shift; block_size := input_block_size; num_block := input_num_block; p_src := input_p_src)
+ml\nnom\local_multiple_mult_q15(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4494,13 +4448,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p_dst` | `q7_t *` | Parameter of the source C declaration. |
-| `out_shift` | `const int16_t` | Parameter of the source C declaration. |
-| `block_size` | `uint32_t` | Parameter of the source C declaration. |
-| `num_block` | `uint32_t` | Parameter of the source C declaration. |
-| `p_src` | `q7_t * *` | Parameter of the source C declaration. |
+| `p_dst` | `@c.q7_t` | — |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_int16_t_23bae81949` | — |
+| `block_size` | `c.uint32_t` | — |
+| `num_block` | `c.uint32_t` | — |
+| `p_src` | `@@c.q7_t` | — |
 
 ```c
 void local_multiple_mult_q7 ( q7_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q7_t * * p_src )
@@ -4508,10 +4462,10 @@ void local_multiple_mult_q7 ( q7_t * p_dst , const int16_t out_shift , uint32_t 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_multiple_mult_q7`](../ml.lm2#L5774):**
 
 ```lm2
-ml\nnom\local_multiple_mult_q7(p_dst := input_p_dst; out_shift := input_out_shift; block_size := input_block_size; num_block := input_num_block; p_src := input_p_src)
+ml\nnom\local_multiple_mult_q7(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4526,13 +4480,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p_dst` | `q15_t *` | Parameter of the source C declaration. |
-| `out_shift` | `const int16_t` | Parameter of the source C declaration. |
-| `block_size` | `uint32_t` | Parameter of the source C declaration. |
-| `num_block` | `uint32_t` | Parameter of the source C declaration. |
-| `p_src` | `q15_t * *` | Parameter of the source C declaration. |
+| `p_dst` | `@c.q15_t` | — |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_int16_t_23bae81949` | — |
+| `block_size` | `c.uint32_t` | — |
+| `num_block` | `c.uint32_t` | — |
+| `p_src` | `@@c.q15_t` | — |
 
 ```c
 void local_multiple_sub_q15 ( q15_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q15_t * * p_src )
@@ -4540,10 +4494,10 @@ void local_multiple_sub_q15 ( q15_t * p_dst , const int16_t out_shift , uint32_t
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_multiple_sub_q15`](../ml.lm2#L5608):**
 
 ```lm2
-ml\nnom\local_multiple_sub_q15(p_dst := input_p_dst; out_shift := input_out_shift; block_size := input_block_size; num_block := input_num_block; p_src := input_p_src)
+ml\nnom\local_multiple_sub_q15(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4558,13 +4512,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p_dst` | `q7_t *` | Parameter of the source C declaration. |
-| `out_shift` | `const int16_t` | Parameter of the source C declaration. |
-| `block_size` | `uint32_t` | Parameter of the source C declaration. |
-| `num_block` | `uint32_t` | Parameter of the source C declaration. |
-| `p_src` | `q7_t * *` | Parameter of the source C declaration. |
+| `p_dst` | `@c.q7_t` | — |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_int16_t_23bae81949` | — |
+| `block_size` | `c.uint32_t` | — |
+| `num_block` | `c.uint32_t` | — |
+| `p_src` | `@@c.q7_t` | — |
 
 ```c
 void local_multiple_sub_q7 ( q7_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q7_t * * p_src )
@@ -4572,10 +4526,10 @@ void local_multiple_sub_q7 ( q7_t * p_dst , const int16_t out_shift , uint32_t b
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_multiple_sub_q7`](../ml.lm2#L5783):**
 
 ```lm2
-ml\nnom\local_multiple_sub_q7(p_dst := input_p_dst; out_shift := input_out_shift; block_size := input_block_size; num_block := input_num_block; p_src := input_p_src)
+ml\nnom\local_multiple_sub_q7(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4590,12 +4544,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const q15_t *` | Parameter of the source C declaration. |
-| `des` | `q7_t *` | Parameter of the source C declaration. |
-| `shift` | `uint32_t` | Parameter of the source C declaration. |
-| `size` | `uint32_t` | Parameter of the source C declaration. |
+| `src` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | — |
+| `des` | `@c.q7_t` | — |
+| `shift` | `c.uint32_t` | — |
+| `size` | `c.uint32_t` | — |
 
 ```c
 void local_q15_to_q7 ( const q15_t * src , q7_t * des , uint32_t shift , uint32_t size )
@@ -4607,10 +4561,10 @@ right shift q15 to q7
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_q15_to_q7`](../ml.lm2#L4709):**
 
 ```lm2
-ml\nnom\local_q15_to_q7(src := input_src; des := input_des; shift := input_shift; size := input_size)
+ml\nnom\local_q15_to_q7(input_src input_des input_shift input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4623,11 +4577,11 @@ Source: [nnom_local.c:1679](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const q7_t *` | Parameter of the source C declaration. |
-| `des` | `q15_t *` | Parameter of the source C declaration. |
-| `size` | `uint32_t` | Parameter of the source C declaration. |
+| `src` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
+| `des` | `@c.q15_t` | — |
+| `size` | `c.uint32_t` | — |
 
 ```c
 void local_q7_to_q15 ( const q7_t * src , q15_t * des , uint32_t size )
@@ -4635,10 +4589,10 @@ void local_q7_to_q15 ( const q7_t * src , q15_t * des , uint32_t size )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_q7_to_q15`](../ml.lm2#L5201):**
 
 ```lm2
-ml\nnom\local_q7_to_q15(src := input_src; des := input_des; size := input_size)
+ml\nnom\local_q7_to_q15(input_src input_des input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4653,11 +4607,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const q7_t *` | Parameter of the source C declaration. |
-| `des` | `q15_t *` | Parameter of the source C declaration. |
-| `size` | `uint32_t` | Parameter of the source C declaration. |
+| `src` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
+| `des` | `@c.q15_t` | — |
+| `size` | `c.uint32_t` | — |
 
 ```c
 void local_q7_to_q15_no_shift ( const q7_t * src , q15_t * des , uint32_t size )
@@ -4667,10 +4621,10 @@ Convert Q7 to Q15
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_q7_to_q15_no_shift`](../ml.lm2#L5209):**
 
 ```lm2
-ml\nnom\local_q7_to_q15_no_shift(src := input_src; des := input_des; size := input_size)
+ml\nnom\local_q7_to_q15_no_shift(input_src input_des input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4683,10 +4637,10 @@ Source: [nnom_local.h:879](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `q15_t *` | Parameter of the source C declaration. |
-| `size` | `uint32_t` | Parameter of the source C declaration. |
+| `data` | `@c.q15_t` | — |
+| `size` | `c.uint32_t` | — |
 
 ```c
 void local_relu_q15 ( q15_t * data , uint32_t size )
@@ -4694,10 +4648,10 @@ void local_relu_q15 ( q15_t * data , uint32_t size )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_relu_q15`](../ml.lm2#L5651):**
 
 ```lm2
-ml\nnom\local_relu_q15(data := input_data; size := input_size)
+ml\nnom\local_relu_q15(input_data input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4712,10 +4666,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `q7_t *` | Parameter of the source C declaration. |
-| `size` | `uint32_t` | Parameter of the source C declaration. |
+| `data` | `@c.q7_t` | — |
+| `size` | `c.uint32_t` | — |
 
 ```c
 void local_relu_q7 ( q7_t * data , uint32_t size )
@@ -4725,10 +4679,10 @@ relu
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_relu_q7`](../ml.lm2#L5827):**
 
 ```lm2
-ml\nnom\local_relu_q7(data := input_data; size := input_size)
+ml\nnom\local_relu_q7(input_data input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4741,11 +4695,11 @@ Source: [nnom_local.h:399](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `q15_t *` | Parameter of the source C declaration. |
-| `size` | `uint32_t` | Parameter of the source C declaration. |
-| `int_width` | `uint16_t` | Parameter of the source C declaration. |
+| `data` | `@c.q15_t` | — |
+| `size` | `c.uint32_t` | — |
+| `int_width` | `c.uint16_t` | — |
 
 ```c
 void local_sigmoid_q15 ( q15_t * data , uint32_t size , uint16_t int_width )
@@ -4753,10 +4707,10 @@ void local_sigmoid_q15 ( q15_t * data , uint32_t size , uint16_t int_width )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_sigmoid_q15`](../ml.lm2#L5686):**
 
 ```lm2
-ml\nnom\local_sigmoid_q15(data := input_data; size := input_size; int_width := input_int_width)
+ml\nnom\local_sigmoid_q15(input_data input_size input_int_width)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4771,11 +4725,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `q7_t *` | Parameter of the source C declaration. |
-| `size` | `uint32_t` | Parameter of the source C declaration. |
-| `int_width` | `int16_t` | Parameter of the source C declaration. |
+| `data` | `@c.q7_t` | — |
+| `size` | `c.uint32_t` | — |
+| `int_width` | `c.int16_t` | — |
 
 ```c
 void local_sigmoid_q7 ( q7_t * data , uint32_t size , int16_t int_width )
@@ -4785,10 +4739,10 @@ sigmoid
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_sigmoid_q7`](../ml.lm2#L5862):**
 
 ```lm2
-ml\nnom\local_sigmoid_q7(data := input_data; size := input_size; int_width := input_int_width)
+ml\nnom\local_sigmoid_q7(input_data input_size input_int_width)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4801,11 +4755,11 @@ Source: [nnom_local.h:393](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vec_in` | `const q15_t *` | Parameter of the source C declaration. |
-| `dim_vec` | `const uint16_t` | Parameter of the source C declaration. |
-| `p_out` | `q15_t *` | Parameter of the source C declaration. |
+| `vec_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | — |
+| `dim_vec` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `p_out` | `@c.q15_t` | — |
 
 ```c
 void local_softmax_q15 ( const q15_t * vec_in , const uint16_t dim_vec , q15_t * p_out )
@@ -4815,10 +4769,10 @@ This softmax is a copy from ARM CMSIS implimentation as it was efficient and wri
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_softmax_q15`](../ml.lm2#L4397):**
 
 ```lm2
-ml\nnom\local_softmax_q15(vec_in := input_vec_in; dim_vec := input_dim_vec; p_out := input_p_out)
+ml\nnom\local_softmax_q15(input_vec_in input_dim_vec input_p_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4831,11 +4785,11 @@ Source: [nnom_local_q15.c:1275](https://github.com/majianjia/nnom/blob/4d1d8fc05
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vec_in` | `const q7_t *` | Parameter of the source C declaration. |
-| `dim_vec` | `const uint32_t` | Parameter of the source C declaration. |
-| `p_out` | `q7_t *` | Parameter of the source C declaration. |
+| `vec_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
+| `dim_vec` | `c.lmx_nnom_nnom_readonly_uint32_t_b2c366cf1d` | — |
+| `p_out` | `@c.q7_t` | — |
 
 ```c
 void local_softmax_q7 ( const q7_t * vec_in , const uint32_t dim_vec , q7_t * p_out )
@@ -4843,10 +4797,10 @@ void local_softmax_q7 ( const q7_t * vec_in , const uint32_t dim_vec , q7_t * p_
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_softmax_q7`](../ml.lm2#L5188):**
 
 ```lm2
-ml\nnom\local_softmax_q7(vec_in := input_vec_in; dim_vec := input_dim_vec; p_out := input_p_out)
+ml\nnom\local_softmax_q7(input_vec_in input_dim_vec input_p_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4861,13 +4815,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pSrcA` | `q15_t *` | Parameter of the source C declaration. |
-| `pSrcB` | `q15_t *` | Parameter of the source C declaration. |
-| `pDst` | `q15_t *` | Parameter of the source C declaration. |
-| `out_shift` | `const uint16_t` | Parameter of the source C declaration. |
-| `blockSize` | `uint32_t` | Parameter of the source C declaration. |
+| `pSrcA` | `@c.q15_t` | — |
+| `pSrcB` | `@c.q15_t` | — |
+| `pDst` | `@c.q15_t` | — |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `blockSize` | `c.uint32_t` | — |
 
 ```c
 void local_sub_q15 ( q15_t * pSrcA , q15_t * pSrcB , q15_t * pDst , const uint16_t out_shift , uint32_t blockSize )
@@ -4877,10 +4831,10 @@ sub
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_sub_q15`](../ml.lm2#L5747):**
 
 ```lm2
-ml\nnom\local_sub_q15(pSrcA := input_pSrcA; pSrcB := input_pSrcB; pDst := input_pDst; out_shift := input_out_shift; blockSize := input_blockSize)
+ml\nnom\local_sub_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4893,13 +4847,13 @@ Source: [nnom_local.h:876](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pSrcA` | `q7_t *` | Parameter of the source C declaration. |
-| `pSrcB` | `q7_t *` | Parameter of the source C declaration. |
-| `pDst` | `q7_t *` | Parameter of the source C declaration. |
-| `out_shift` | `const uint16_t` | Parameter of the source C declaration. |
-| `blockSize` | `uint32_t` | Parameter of the source C declaration. |
+| `pSrcA` | `@c.q7_t` | — |
+| `pSrcB` | `@c.q7_t` | — |
+| `pDst` | `@c.q7_t` | — |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `blockSize` | `c.uint32_t` | — |
 
 ```c
 void local_sub_q7 ( q7_t * pSrcA , q7_t * pSrcB , q7_t * pDst , const uint16_t out_shift , uint32_t blockSize )
@@ -4909,10 +4863,10 @@ sub
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_sub_q7`](../ml.lm2#L5908):**
 
 ```lm2
-ml\nnom\local_sub_q7(pSrcA := input_pSrcA; pSrcB := input_pSrcB; pDst := input_pDst; out_shift := input_out_shift; blockSize := input_blockSize)
+ml\nnom\local_sub_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4925,23 +4879,23 @@ Source: [nnom_local.h:427](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `const q15_t *` | Parameter of the source C declaration. |
-| `dim_im_in_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_in_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `ch_im_in` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `output_shift` | `const uint16_t` | Parameter of the source C declaration. |
-| `bufferA` | `q7_t *` | Parameter of the source C declaration. |
-| `Im_out` | `q15_t *` | Parameter of the source C declaration. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | input image |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension x or W |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension y or H |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x or W |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y or H |
+| `output_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output right shift |
+| `bufferA` | `@c.q7_t` | a buffer for local storage, size = 4*output_size |
+| `Im_out` | `@c.q15_t` | — |
 
 ```c
 void local_sumpool_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q15_t * Im_out )
@@ -4949,17 +4903,15 @@ void local_sumpool_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_x , 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_sumpool_q15_CHW`](../ml.lm2#L4606):**
 
 ```lm2
-ml\nnom\local_sumpool_q15_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; output_shift := input_output_shift; bufferA := input_bufferA; Im_out := input_Im_out)
+ml\nnom\local_sumpool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:605](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L605)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nnom_local.h:605](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L605) · [nnom_local.h:605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L605) · [nnom_local.h:618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L618) · [nnom_local.h:608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L608) · [nnom_local.h:606](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L606) · [nnom_local.h:607](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L607) · [nnom_local.h:615](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L615) · [nnom_local.h:616](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L616) · [nnom_local.h:609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L609) · [nnom_local.h:610](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L610) · [nnom_local.h:617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L617) · [nnom_local.h:611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L611) · [nnom_local.h:612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L612) · [nnom_local.h:613](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L613) · [nnom_local.h:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L614)
 
 
 <a id="method-capi_7a90846fde5fd2d4"></a>
@@ -4967,23 +4919,23 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `const q15_t *` | Parameter of the source C declaration. |
-| `dim_im_in_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_in_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `ch_im_in` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `output_shift` | `const uint16_t` | Parameter of the source C declaration. |
-| `bufferA` | `q7_t *` | Parameter of the source C declaration. |
-| `Im_out` | `q15_t *` | Parameter of the source C declaration. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | input image |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension x or W |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension y or H |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x or W |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y or H |
+| `output_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output right shift |
+| `bufferA` | `@c.q7_t` | a buffer for local storage, size = 4*output_size |
+| `Im_out` | `@c.q15_t` | — |
 
 ```c
 void local_sumpool_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q15_t * Im_out )
@@ -4991,17 +4943,15 @@ void local_sumpool_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_x , 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_sumpool_q15_HWC`](../ml.lm2#L4625):**
 
 ```lm2
-ml\nnom\local_sumpool_q15_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; output_shift := input_output_shift; bufferA := input_bufferA; Im_out := input_Im_out)
+ml\nnom\local_sumpool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:589](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L589)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nnom_local.h:589](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L589) · [nnom_local.h:589](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L589) · [nnom_local.h:602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L602) · [nnom_local.h:592](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L592) · [nnom_local.h:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L590) · [nnom_local.h:591](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L591) · [nnom_local.h:599](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L599) · [nnom_local.h:600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L600) · [nnom_local.h:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L593) · [nnom_local.h:594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L594) · [nnom_local.h:601](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L601) · [nnom_local.h:595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L595) · [nnom_local.h:596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L596) · [nnom_local.h:597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L597) · [nnom_local.h:598](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L598)
 
 
 <a id="method-capi_fc4cd25a95722229"></a>
@@ -5009,22 +4959,22 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `const q7_t *` | Parameter of the source C declaration. |
-| `dim_im_in_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_in_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `ch_im_in` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `bufferA` | `q7_t *` | Parameter of the source C declaration. |
-| `Im_out` | `q7_t *` | Parameter of the source C declaration. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | input image |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension x or W |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension y or H |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x or W |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y or H |
+| `bufferA` | `@c.q7_t` | a buffer for local storage, size = 4*output_size |
+| `Im_out` | `@c.q7_t` | — |
 
 ```c
 void local_sumpool_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )
@@ -5032,17 +4982,15 @@ void local_sumpool_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x , co
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_sumpool_q7_CHW`](../ml.lm2#L4915):**
 
 ```lm2
-ml\nnom\local_sumpool_q7_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
+ml\nnom\local_sumpool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:145](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L145)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nnom_local.h:145](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L145) · [nnom_local.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L145) · [nnom_local.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L157) · [nnom_local.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L148) · [nnom_local.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L146) · [nnom_local.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L147) · [nnom_local.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L155) · [nnom_local.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L156) · [nnom_local.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L149) · [nnom_local.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L150) · [nnom_local.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L151) · [nnom_local.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L152) · [nnom_local.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L153) · [nnom_local.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L154)
 
 
 <a id="method-capi_b060a1ac8c5c4e8b"></a>
@@ -5050,22 +4998,22 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `const q7_t *` | Parameter of the source C declaration. |
-| `dim_im_in_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_in_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `ch_im_in` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `stride_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `bufferA` | `q7_t *` | Parameter of the source C declaration. |
-| `Im_out` | `q7_t *` | Parameter of the source C declaration. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | input image |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension x or W |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension y or H |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x or W |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y or H |
+| `bufferA` | `@c.q7_t` | a buffer for local storage, size = 4*output_size |
+| `Im_out` | `@c.q7_t` | — |
 
 ```c
 void local_sumpool_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )
@@ -5073,17 +5021,15 @@ void local_sumpool_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , co
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_sumpool_q7_HWC`](../ml.lm2#L4933):**
 
 ```lm2
-ml\nnom\local_sumpool_q7_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
+ml\nnom\local_sumpool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:130](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L130)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nnom_local.h:130](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L130) · [nnom_local.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L130) · [nnom_local.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L142) · [nnom_local.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L133) · [nnom_local.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L131) · [nnom_local.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L132) · [nnom_local.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L140) · [nnom_local.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L141) · [nnom_local.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L134) · [nnom_local.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L135) · [nnom_local.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L136) · [nnom_local.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L137) · [nnom_local.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L138) · [nnom_local.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L139)
 
 
 <a id="method-capi_847018e101398e20"></a>
@@ -5091,11 +5037,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `q15_t *` | Parameter of the source C declaration. |
-| `size` | `uint32_t` | Parameter of the source C declaration. |
-| `int_width` | `uint16_t` | Parameter of the source C declaration. |
+| `data` | `@c.q15_t` | — |
+| `size` | `c.uint32_t` | — |
+| `int_width` | `c.uint16_t` | — |
 
 ```c
 void local_tanh_q15 ( q15_t * data , uint32_t size , uint16_t int_width )
@@ -5103,10 +5049,10 @@ void local_tanh_q15 ( q15_t * data , uint32_t size , uint16_t int_width )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_tanh_q15`](../ml.lm2#L5693):**
 
 ```lm2
-ml\nnom\local_tanh_q15(data := input_data; size := input_size; int_width := input_int_width)
+ml\nnom\local_tanh_q15(input_data input_size input_int_width)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5121,11 +5067,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `q7_t *` | Parameter of the source C declaration. |
-| `size` | `uint32_t` | Parameter of the source C declaration. |
-| `int_width` | `int16_t` | Parameter of the source C declaration. |
+| `data` | `@c.q7_t` | — |
+| `size` | `c.uint32_t` | — |
+| `int_width` | `c.int16_t` | — |
 
 ```c
 void local_tanh_q7 ( q7_t * data , uint32_t size , int16_t int_width )
@@ -5135,10 +5081,10 @@ tanh
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_tanh_q7`](../ml.lm2#L5870):**
 
 ```lm2
-ml\nnom\local_tanh_q7(data := input_data; size := input_size; int_width := input_int_width)
+ml\nnom\local_tanh_q7(input_data input_size input_int_width)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5151,18 +5097,18 @@ Source: [nnom_local.h:396](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `const q15_t *` | Parameter of the source C declaration. |
-| `dim_im_in_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_in_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `ch_im_in` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `bufferA` | `q7_t *` | Parameter of the source C declaration. |
-| `Im_out` | `q15_t *` | Parameter of the source C declaration. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | input image |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension x or W |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension y or H |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x or W |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y or H |
+| `bufferA` | `@c.q7_t` | a buffer for local storage, NULL by now |
+| `Im_out` | `@c.q15_t` | — |
 
 ```c
 void local_up_sampling_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q15_t * Im_out )
@@ -5170,17 +5116,15 @@ void local_up_sampling_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_up_sampling_q15_CHW`](../ml.lm2#L4240):**
 
 ```lm2
-ml\nnom\local_up_sampling_q15_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
+ml\nnom\local_up_sampling_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:632](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L632)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nnom_local.h:632](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L632) · [nnom_local.h:632](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L632) · [nnom_local.h:640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L640) · [nnom_local.h:635](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L635) · [nnom_local.h:633](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L633) · [nnom_local.h:634](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L634) · [nnom_local.h:638](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L638) · [nnom_local.h:639](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L639) · [nnom_local.h:636](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L636) · [nnom_local.h:637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L637)
 
 
 <a id="method-capi_cf06dbd33f931166"></a>
@@ -5188,18 +5132,18 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `const q15_t *` | Parameter of the source C declaration. |
-| `dim_im_in_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_in_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `ch_im_in` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `bufferA` | `q7_t *` | Parameter of the source C declaration. |
-| `Im_out` | `q15_t *` | Parameter of the source C declaration. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | input image |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension x or W |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension y or H |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x or W |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y or H |
+| `bufferA` | `@c.q7_t` | a buffer for local storage, NULL by now |
+| `Im_out` | `@c.q15_t` | — |
 
 ```c
 void local_up_sampling_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q15_t * Im_out )
@@ -5207,17 +5151,15 @@ void local_up_sampling_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_up_sampling_q15_HWC`](../ml.lm2#L4254):**
 
 ```lm2
-ml\nnom\local_up_sampling_q15_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
+ml\nnom\local_up_sampling_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:621](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L621)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nnom_local.h:621](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L621) · [nnom_local.h:621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L621) · [nnom_local.h:629](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L629) · [nnom_local.h:624](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L624) · [nnom_local.h:622](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L622) · [nnom_local.h:623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L623) · [nnom_local.h:627](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L627) · [nnom_local.h:628](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L628) · [nnom_local.h:625](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L625) · [nnom_local.h:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L626)
 
 
 <a id="method-capi_b8aac59256ded00d"></a>
@@ -5225,18 +5167,18 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `const q7_t *` | Parameter of the source C declaration. |
-| `dim_im_in_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_in_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `ch_im_in` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `bufferA` | `q7_t *` | Parameter of the source C declaration. |
-| `Im_out` | `q7_t *` | Parameter of the source C declaration. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | input image |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension x or W |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension y or H |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x or W |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y or H |
+| `bufferA` | `@c.q7_t` | a buffer for local storage, NULL by now |
+| `Im_out` | `@c.q7_t` | — |
 
 ```c
 void local_up_sampling_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )
@@ -5244,17 +5186,15 @@ void local_up_sampling_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_up_sampling_q7_CHW`](../ml.lm2#L5160):**
 
 ```lm2
-ml\nnom\local_up_sampling_q7_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
+ml\nnom\local_up_sampling_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:172](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L172)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nnom_local.h:172](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L172) · [nnom_local.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L172) · [nnom_local.c:395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local.c#L395) · [nnom_local.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L175) · [nnom_local.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L173) · [nnom_local.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L174) · [nnom_local.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L178) · [nnom_local.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L179) · [nnom_local.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L176) · [nnom_local.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L177)
 
 
 <a id="method-capi_681bd15372495969"></a>
@@ -5262,18 +5202,18 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `const q7_t *` | Parameter of the source C declaration. |
-| `dim_im_in_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_in_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `ch_im_in` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_kernel_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `bufferA` | `q7_t *` | Parameter of the source C declaration. |
-| `Im_out` | `q7_t *` | Parameter of the source C declaration. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | input image |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension x or W |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension y or H |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x or W |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y or H |
+| `bufferA` | `@c.q7_t` | a buffer for local storage, NULL by now |
+| `Im_out` | `@c.q7_t` | — |
 
 ```c
 void local_up_sampling_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )
@@ -5283,15 +5223,15 @@ customised up sample pooling
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_up_sampling_q7_HWC`](../ml.lm2#L5175):**
 
 ```lm2
-ml\nnom\local_up_sampling_q7_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
+ml\nnom\local_up_sampling_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:160](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L160) · [nnom_local.h:161](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L161)
+Source: [nnom_local.h:160](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L160) · [nnom_local.h:161](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L161) · [nnom_local.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L161) · [nnom_local.c:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local.c#L363) · [nnom_local.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L164) · [nnom_local.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L162) · [nnom_local.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L163) · [nnom_local.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L167) · [nnom_local.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L168) · [nnom_local.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L165) · [nnom_local.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L166)
 
 
 <a id="method-capi_e5f9854b4ca84c6a"></a>
@@ -5299,19 +5239,19 @@ Source: [nnom_local.h:160](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `const q15_t *` | Parameter of the source C declaration. |
-| `dim_im_in_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_in_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `ch_im_in` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_top` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_bottom` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_left` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_right` | `const uint16_t` | Parameter of the source C declaration. |
-| `Im_out` | `q15_t *` | Parameter of the source C declaration. |
-| `dim_im_out_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_y` | `const uint16_t` | Parameter of the source C declaration. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | input image |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention x |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention y |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
+| `padding_top` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
+| `padding_bottom` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
+| `padding_left` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
+| `padding_right` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
+| `Im_out` | `@c.q15_t` | output image |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
 
 ```c
 void local_zero_padding_CHW_q15 ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -5319,17 +5259,15 @@ void local_zero_padding_CHW_q15 ( const q15_t * Im_in , const uint16_t dim_im_in
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_zero_padding_CHW_q15`](../ml.lm2#L4313):**
 
 ```lm2
-ml\nnom\local_zero_padding_CHW_q15(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; padding_top := input_padding_top; padding_bottom := input_padding_bottom; padding_left := input_padding_left; padding_right := input_padding_right; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y)
+ml\nnom\local_zero_padding_CHW_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:776](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L776)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nnom_local.h:776](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L776) · [nnom_local.h:776](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L776) · [nnom_local.h:784](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L784) · [nnom_local.h:779](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L779) · [nnom_local.h:777](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L777) · [nnom_local.h:778](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L778) · [nnom_local.h:785](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L785) · [nnom_local.h:781](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L781) · [nnom_local.h:782](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L782) · [nnom_local.h:783](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L783) · [nnom_local.h:780](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L780)
 
 
 <a id="method-capi_4c50973bce36f336"></a>
@@ -5337,19 +5275,19 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `const q7_t *` | Parameter of the source C declaration. |
-| `dim_im_in_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_in_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `ch_im_in` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_top` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_bottom` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_left` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_right` | `const uint16_t` | Parameter of the source C declaration. |
-| `Im_out` | `q7_t *` | Parameter of the source C declaration. |
-| `dim_im_out_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_y` | `const uint16_t` | Parameter of the source C declaration. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | input image |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention x |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention y |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
+| `padding_top` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
+| `padding_bottom` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
+| `padding_left` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
+| `padding_right` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
+| `Im_out` | `@c.q7_t` | output image |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
 
 ```c
 void local_zero_padding_CHW_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -5357,17 +5295,15 @@ void local_zero_padding_CHW_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_zero_padding_CHW_q7`](../ml.lm2#L5080):**
 
 ```lm2
-ml\nnom\local_zero_padding_CHW_q7(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; padding_top := input_padding_top; padding_bottom := input_padding_bottom; padding_left := input_padding_left; padding_right := input_padding_right; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y)
+ml\nnom\local_zero_padding_CHW_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:317](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L317)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nnom_local.h:317](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L317) · [nnom_local.h:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L317) · [nnom_local.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L325) · [nnom_local.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L320) · [nnom_local.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L318) · [nnom_local.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L319) · [nnom_local.h:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L326) · [nnom_local.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L322) · [nnom_local.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L323) · [nnom_local.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L324) · [nnom_local.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L321)
 
 
 <a id="method-capi_443afb356b10bdfc"></a>
@@ -5375,19 +5311,19 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `const q15_t *` | Parameter of the source C declaration. |
-| `dim_im_in_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_in_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `ch_im_in` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_top` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_bottom` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_left` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_right` | `const uint16_t` | Parameter of the source C declaration. |
-| `Im_out` | `q15_t *` | Parameter of the source C declaration. |
-| `dim_im_out_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_y` | `const uint16_t` | Parameter of the source C declaration. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | input image |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention x |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention y |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
+| `padding_top` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
+| `padding_bottom` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
+| `padding_left` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
+| `padding_right` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
+| `Im_out` | `@c.q15_t` | output image |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
 
 ```c
 void local_zero_padding_HWC_q15 ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -5395,17 +5331,15 @@ void local_zero_padding_HWC_q15 ( const q15_t * Im_in , const uint16_t dim_im_in
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_zero_padding_HWC_q15`](../ml.lm2#L4328):**
 
 ```lm2
-ml\nnom\local_zero_padding_HWC_q15(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; padding_top := input_padding_top; padding_bottom := input_padding_bottom; padding_left := input_padding_left; padding_right := input_padding_right; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y)
+ml\nnom\local_zero_padding_HWC_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:764](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L764)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nnom_local.h:764](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L764) · [nnom_local.h:764](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L764) · [nnom_local.h:772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L772) · [nnom_local.h:767](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L767) · [nnom_local.h:765](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L765) · [nnom_local.h:766](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L766) · [nnom_local.h:773](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L773) · [nnom_local.h:769](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L769) · [nnom_local.h:770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L770) · [nnom_local.h:771](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L771) · [nnom_local.h:768](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L768)
 
 
 <a id="method-capi_630f6b16dab37e85"></a>
@@ -5413,19 +5347,19 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `const q7_t *` | Parameter of the source C declaration. |
-| `dim_im_in_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_in_y` | `const uint16_t` | Parameter of the source C declaration. |
-| `ch_im_in` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_top` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_bottom` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_left` | `const uint16_t` | Parameter of the source C declaration. |
-| `padding_right` | `const uint16_t` | Parameter of the source C declaration. |
-| `Im_out` | `q7_t *` | Parameter of the source C declaration. |
-| `dim_im_out_x` | `const uint16_t` | Parameter of the source C declaration. |
-| `dim_im_out_y` | `const uint16_t` | Parameter of the source C declaration. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | input image |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention x |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention y |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
+| `padding_top` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
+| `padding_bottom` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
+| `padding_left` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
+| `padding_right` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
+| `Im_out` | `@c.q7_t` | output image |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
 
 ```c
 void local_zero_padding_HWC_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -5433,17 +5367,15 @@ void local_zero_padding_HWC_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`local_zero_padding_HWC_q7`](../ml.lm2#L5095):**
 
 ```lm2
-ml\nnom\local_zero_padding_HWC_q7(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; padding_top := input_padding_top; padding_bottom := input_padding_bottom; padding_left := input_padding_left; padding_right := input_padding_right; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y)
+ml\nnom\local_zero_padding_HWC_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:305](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L305)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nnom_local.h:305](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L305) · [nnom_local.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L305) · [nnom_local.h:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L313) · [nnom_local.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L308) · [nnom_local.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L306) · [nnom_local.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L307) · [nnom_local.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L314) · [nnom_local.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L310) · [nnom_local.h:311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L311) · [nnom_local.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L312) · [nnom_local.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L309)
 
 
 <a id="method-capi_f44b3b92028ee8aa"></a>
@@ -5451,9 +5383,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cell` | `nnom_rnn_cell_t *` | Parameter of the source C declaration. |
+| `cell` | `@c.nnom_rnn_cell_t` | — |
 
 ```c
 nnom_status_t lstm_cell_free ( nnom_rnn_cell_t * cell )
@@ -5461,10 +5393,10 @@ nnom_status_t lstm_cell_free ( nnom_rnn_cell_t * cell )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`lstm_cell_free`](../ml.lm2#L6426):**
 
 ```lm2
-ml\nnom\lstm_cell_free(cell := input_cell)
+ml\nnom\lstm_cell_free(input_cell)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5479,9 +5411,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cell` | `nnom_rnn_cell_t *` | Parameter of the source C declaration. |
+| `cell` | `@c.nnom_rnn_cell_t` | — |
 
 ```c
 nnom_status_t lstm_cell_q7_q15_build ( nnom_rnn_cell_t * cell )
@@ -5491,10 +5423,10 @@ the state buffer and computational buffer shape of the cell
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`lstm_cell_q7_q15_build`](../ml.lm2#L6432):**
 
 ```lm2
-ml\nnom\lstm_cell_q7_q15_build(cell := input_cell)
+ml\nnom\lstm_cell_q7_q15_build(input_cell)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5507,9 +5439,9 @@ Source: [nnom_lstm_cell.c:86](https://github.com/majianjia/nnom/blob/4d1d8fc0599
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cell` | `nnom_rnn_cell_t *` | Parameter of the source C declaration. |
+| `cell` | `@c.nnom_rnn_cell_t` | — |
 
 ```c
 nnom_status_t lstm_cell_q7_q15_run ( nnom_rnn_cell_t * cell )
@@ -5519,10 +5451,10 @@ Q7 input output Q7 weights Q15 states and intermediate buffer
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`lstm_cell_q7_q15_run`](../ml.lm2#L6438):**
 
 ```lm2
-ml\nnom\lstm_cell_q7_q15_run(cell := input_cell)
+ml\nnom\lstm_cell_q7_q15_run(input_cell)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5535,9 +5467,9 @@ Source: [nnom_lstm_cell.c:118](https://github.com/majianjia/nnom/blob/4d1d8fc059
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `const nnom_lstm_cell_config_t *` | Parameter of the source C declaration. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_lstm_cell_config_t_31a5ec5be2` | — |
 
 ```c
 nnom_rnn_cell_t * lstm_cell_s ( const nnom_lstm_cell_config_t * config )
@@ -5551,10 +5483,10 @@ type of activation
 
 **Native result:** `nnom_rnn_cell_t *`.
 
-**Call shape:**
+**Call shape [`lstm_cell_s`](../ml.lm2#L3911):**
 
 ```lm2
-ml\nnom\lstm_cell_s(config := input_config)
+ml\nnom\lstm_cell_s(input_config)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5567,9 +5499,9 @@ Source: [nnom_lstm_cell.c:27](https://github.com/majianjia/nnom/blob/4d1d8fc0599
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t maxpool_build ( nnom_layer_t * layer )
@@ -5579,10 +5511,10 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`maxpool_build`](../ml.lm2#L6222):**
 
 ```lm2
-ml\nnom\maxpool_build(layer := input_layer)
+ml\nnom\maxpool_build(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5595,9 +5527,9 @@ Source: [nnom_maxpool.h:51](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t maxpool_run ( nnom_layer_t * layer )
@@ -5605,10 +5537,10 @@ nnom_status_t maxpool_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`maxpool_run`](../ml.lm2#L6227):**
 
 ```lm2
-ml\nnom\maxpool_run(layer := input_layer)
+ml\nnom\maxpool_run(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5623,9 +5555,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `const nnom_pool_config_t *` | Parameter of the source C declaration. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_pool_config_t_ba3ecbc48d` | — |
 
 ```c
 nnom_layer_t * maxpool_s ( const nnom_pool_config_t * config )
@@ -5635,10 +5567,10 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`maxpool_s`](../ml.lm2#L3949):**
 
 ```lm2
-ml\nnom\maxpool_s(config := input_config)
+ml\nnom\maxpool_s(input_config)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5651,11 +5583,11 @@ Source: [nnom_maxpool.h:55](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `nnom_model_t *` | Parameter of the source C declaration. |
-| `input` | `nnom_layer_t *` | Parameter of the source C declaration. |
-| `output` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `m` | `@c.nnom_model_t` | — |
+| `input` | `@c.nnom_layer_t` | — |
+| `output` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t model_compile ( nnom_model_t * m , nnom_layer_t * input , nnom_layer_t * output )
@@ -5669,10 +5601,10 @@ in this case, if output = NULL, the compile can find it by its own.
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`model_compile`](../ml.lm2#L5484):**
 
 ```lm2
-ml\nnom\model_compile(m := input_m; input := input_input; output := input_output)
+ml\nnom\model_compile(input_m input_input input_output)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5685,9 +5617,9 @@ Source: [nnom.c:920](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `nnom_model_t *` | Parameter of the source C declaration. |
+| `m` | `@c.nnom_model_t` | — |
 
 ```c
 void model_delete ( nnom_model_t * m )
@@ -5697,10 +5629,10 @@ delete model.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`model_delete`](../ml.lm2#L6350):**
 
 ```lm2
-ml\nnom\model_delete(m := input_m)
+ml\nnom\model_delete(input_m)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5713,9 +5645,9 @@ Source: [nnom.h:399](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `nnom_model_t *` | Parameter of the source C declaration. |
+| `m` | `@c.nnom_model_t` | — |
 
 ```c
 void model_delete_callback ( nnom_model_t * m )
@@ -5725,10 +5657,10 @@ delete callback.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`model_delete_callback`](../ml.lm2#L6356):**
 
 ```lm2
-ml\nnom\model_delete_callback(m := input_m)
+ml\nnom\model_delete_callback(input_m)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5741,9 +5673,9 @@ Source: [nnom.c:1085](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `nnom_model_t *` | Parameter of the source C declaration. |
+| `m` | `@c.nnom_model_t` | — |
 
 ```c
 void model_io_format ( nnom_model_t * m )
@@ -5751,10 +5683,10 @@ void model_io_format ( nnom_model_t * m )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`model_io_format`](../ml.lm2#L6361):**
 
 ```lm2
-ml\nnom\model_io_format(m := input_m)
+ml\nnom\model_io_format(input_m)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5769,9 +5701,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `nnom_model_t *` | Parameter of the source C declaration. |
+| `m` | `@c.nnom_model_t` | — |
 
 ```c
 nnom_status_t model_run ( nnom_model_t * m )
@@ -5783,10 +5715,10 @@ run all layers.
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`model_run`](../ml.lm2#L6335):**
 
 ```lm2
-ml\nnom\model_run(m := input_m)
+ml\nnom\model_run(input_m)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5799,10 +5731,10 @@ Source: [nnom.c:1069](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `nnom_model_t *` | Parameter of the source C declaration. |
-| `layer_callback` | `nnom_status_t ( * ) ( nnom_model_t * m , nnom_layer_t * layer )` | Parameter of the source C declaration. |
+| `m` | `@c.nnom_model_t` | — |
+| `layer_callback` | `c.lmx_nnom_nnom_nnom_status_t_nnom_model_t_m_nnom_layer_t_layer_367741a150` | — |
 
 ```c
 nnom_status_t model_set_callback ( nnom_model_t * m , nnom_status_t ( * layer_callback ) ( nnom_model_t * m , nnom_layer_t * layer ) )
@@ -5814,10 +5746,10 @@ callback, called after each layer has finished the calculation.
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`model_set_callback`](../ml.lm2#L5451):**
 
 ```lm2
-ml\nnom\model_set_callback(m := input_m; layer_callback := input_layer_callback)
+ml\nnom\model_set_callback(input_m input_layer_callback)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5830,9 +5762,9 @@ Source: [nnom.c:1075](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `nnom_model_t *` | Parameter of the source C declaration. |
+| `m` | `@c.nnom_model_t` | — |
 
 ```c
 void model_stat ( nnom_model_t * m )
@@ -5840,10 +5772,10 @@ void model_stat ( nnom_model_t * m )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`model_stat`](../ml.lm2#L6366):**
 
 ```lm2
-ml\nnom\model_stat(m := input_m)
+ml\nnom\model_stat(input_m)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5858,9 +5790,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t mult_run ( nnom_layer_t * layer )
@@ -5868,10 +5800,10 @@ nnom_status_t mult_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`mult_run`](../ml.lm2#L6232):**
 
 ```lm2
-ml\nnom\mult_run(layer := input_layer)
+ml\nnom\mult_run(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5886,9 +5818,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `const nnom_matrix_config_t *` | Parameter of the source C declaration. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_matrix_config_t_1390dc8cd5` | — |
 
 ```c
 nnom_layer_t * mult_s ( const nnom_matrix_config_t * config )
@@ -5896,10 +5828,10 @@ nnom_layer_t * mult_s ( const nnom_matrix_config_t * config )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`mult_s`](../ml.lm2#L3927):**
 
 ```lm2
-ml\nnom\mult_s(config := input_config)
+ml\nnom\mult_s(input_config)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5914,9 +5846,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `nnom_model_t *` | Parameter of the source C declaration. |
+| `m` | `@c.nnom_model_t` | — |
 
 ```c
 nnom_model_t * new_model ( nnom_model_t * m )
@@ -5928,10 +5860,10 @@ when model=NULL, it create a new sequential model
 
 **Native result:** `nnom_model_t *`.
 
-**Call shape:**
+**Call shape [`new_model`](../ml.lm2#L6325):**
 
 ```lm2
-ml\nnom\new_model(m := input_m)
+ml\nnom\new_model(input_m)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5944,11 +5876,11 @@ Source: [nnom.c:270](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `type` | `nnom_qtype_t` | Parameter of the source C declaration. |
-| `num_dim` | `uint32_t` | Parameter of the source C declaration. |
-| `num_channel` | `uint32_t` | Parameter of the source C declaration. |
+| `type` | `c.nnom_qtype_t` | — |
+| `num_dim` | `c.uint32_t` | — |
+| `num_channel` | `c.uint32_t` | — |
 
 ```c
 nnom_tensor_t * new_tensor ( nnom_qtype_t type , uint32_t num_dim , uint32_t num_channel )
@@ -5958,10 +5890,10 @@ initialise/create new tensor
 
 **Native result:** `nnom_tensor_t *`.
 
-**Call shape:**
+**Call shape [`new_tensor`](../ml.lm2#L5312):**
 
 ```lm2
-ml\nnom\new_tensor(type := input_type; num_dim := input_num_dim; num_channel := input_num_channel)
+ml\nnom\new_tensor(input_type input_num_dim input_num_channel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5974,10 +5906,10 @@ Source: [nnom_tensor.c:52](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `size_t` | Parameter of the source C declaration. |
-| `alignment` | `uint32_t` | Parameter of the source C declaration. |
+| `value` | `size_t` | — |
+| `alignment` | `c.uint32_t` | — |
 
 ```c
 size_t nnom_alignto ( size_t value , uint32_t alignment )
@@ -5987,10 +5919,10 @@ utils
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`nnom_alignto`](../ml.lm2#L5936):**
 
 ```lm2
-ml\nnom\nnom_alignto(value := input_value; alignment := input_alignment)
+ml\nnom\nnom_alignto(input_value input_alignment)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6003,9 +5935,9 @@ Source: [nnom.h:379](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `void *` | Parameter of the source C declaration. |
+| `p` | `@` | — |
 
 ```c
 void nnom_free ( void * p )
@@ -6013,10 +5945,10 @@ void nnom_free ( void * p )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`nnom_free`](../ml.lm2#L6002):**
 
 ```lm2
-ml\nnom\nnom_free(p := input_p)
+ml\nnom\nnom_free(input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6031,9 +5963,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `hook` | `nnom_layer_hook_t *` | Parameter of the source C declaration. |
+| `hook` | `@c.nnom_layer_hook_t` | — |
 
 ```c
 size_t nnom_hook_length ( nnom_layer_hook_t * hook )
@@ -6043,10 +5975,10 @@ return the length of the hook lists
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`nnom_hook_length`](../ml.lm2#L6044):**
 
 ```lm2
-ml\nnom\nnom_hook_length(hook := input_hook)
+ml\nnom\nnom_hook_length(input_hook)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6059,9 +5991,9 @@ Source: [nnom.c:470](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `io` | `nnom_layer_io_t *` | Parameter of the source C declaration. |
+| `io` | `@c.nnom_layer_io_t` | — |
 
 ```c
 size_t nnom_io_length ( nnom_layer_io_t * io )
@@ -6071,10 +6003,10 @@ return the length of the io lists
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`nnom_io_length`](../ml.lm2#L6055):**
 
 ```lm2
-ml\nnom\nnom_io_length(io := input_io)
+ml\nnom\nnom_io_length(input_io)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6087,9 +6019,9 @@ Source: [nnom.c:456](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `size` | `size_t` | Parameter of the source C declaration. |
+| `size` | `size_t` | — |
 
 ```c
 void * nnom_malloc ( size_t size )
@@ -6097,10 +6029,10 @@ void * nnom_malloc ( size_t size )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`nnom_malloc`](../ml.lm2#L6563):**
 
 ```lm2
-ml\nnom\nnom_malloc(size := input_size)
+ml\nnom\nnom_malloc(input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6115,9 +6047,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `size` | `size_t` | Parameter of the source C declaration. |
+| `size` | `size_t` | — |
 
 ```c
 void * nnom_mem ( size_t size )
@@ -6127,10 +6059,10 @@ memory (malloc + memeset 0)
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`nnom_mem`](../ml.lm2#L6569):**
 
 ```lm2
-ml\nnom\nnom_mem(size := input_size)
+ml\nnom\nnom_mem(input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6153,7 +6085,7 @@ get how much memory has been taken
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`nnom_mem_stat`](../ml.lm2#L5993):**
 
 ```lm2
 ml\nnom\nnom_mem_stat()
@@ -6169,11 +6101,11 @@ Source: [nnom.h:387](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `nnom_model_t *` | Parameter of the source C declaration. |
-| `label` | `uint32_t *` | Parameter of the source C declaration. |
-| `prob` | `float *` | Parameter of the source C declaration. |
+| `m` | `@c.nnom_model_t` | — |
+| `label` | `@c.uint32_t` | — |
+| `prob` | `@float` | — |
 
 ```c
 nnom_status_t nnom_predict ( nnom_model_t * m , uint32_t * label , float * prob )
@@ -6191,10 +6123,10 @@ this api test one set of data, return the prediction
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`nnom_predict`](../ml.lm2#L5499):**
 
 ```lm2
-ml\nnom\nnom_predict(m := input_m; label := input_label; prob := input_prob)
+ml\nnom\nnom_predict(input_m input_label input_prob)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6207,10 +6139,10 @@ Source: [nnom_utils.c:256](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `void *` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
+| `buf` | `@` | — |
+| `size` | `size_t` | — |
 
 ```c
 void nnom_set_static_buf ( void * buf , size_t size )
@@ -6220,10 +6152,10 @@ local static functions when libc is not available
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`nnom_set_static_buf`](../ml.lm2#L5423):**
 
 ```lm2
-ml\nnom\nnom_set_static_buf(buf := input_buf; size := input_size)
+ml\nnom\nnom_set_static_buf(input_buf input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6236,9 +6168,9 @@ Source: [nnom.h:333](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t output_build ( nnom_layer_t * layer )
@@ -6248,7 +6180,7 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+**Call form `output_build`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
 Source: [nnom_output.h:31](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_output.h#L31) · [nnom_output.h:32](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_output.h#L32)
 
@@ -6258,9 +6190,9 @@ Source: [nnom_output.h:31](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t output_run ( nnom_layer_t * layer )
@@ -6268,10 +6200,10 @@ nnom_status_t output_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`output_run`](../ml.lm2#L6237):**
 
 ```lm2
-ml\nnom\output_run(layer := input_layer)
+ml\nnom\output_run(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6286,9 +6218,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `const nnom_io_config_t *` | Parameter of the source C declaration. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_io_config_t_5ed8f4d331` | — |
 
 ```c
 nnom_layer_t * output_s ( const nnom_io_config_t * config )
@@ -6298,10 +6230,10 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`output_s`](../ml.lm2#L3889):**
 
 ```lm2
-ml\nnom\output_s(config := input_config)
+ml\nnom\output_s(input_config)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6314,12 +6246,12 @@ Source: [nnom_output.h:35](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `nnom_model_t *` | Parameter of the source C declaration. |
-| `buf_prediction` | `int8_t *` | Parameter of the source C declaration. |
-| `label_num` | `size_t` | Parameter of the source C declaration. |
-| `top_k_size` | `size_t` | Parameter of the source C declaration. |
+| `m` | `@c.nnom_model_t` | — |
+| `buf_prediction` | `@c.int8_t` | — |
+| `label_num` | `size_t` | — |
+| `top_k_size` | `size_t` | — |
 
 ```c
 nnom_predict_t * prediction_create ( nnom_model_t * m , int8_t * buf_prediction , size_t label_num , size_t top_k_size )
@@ -6329,10 +6261,10 @@ create a prediction input model, the buf pointer to the softwmax output (Tempora
 
 **Native result:** `nnom_predict_t *`.
 
-**Call shape:**
+**Call shape [`prediction_create`](../ml.lm2#L5469):**
 
 ```lm2
-ml\nnom\prediction_create(m := input_m; buf_prediction := input_buf_prediction; label_num := input_label_num; top_k_size := input_top_k_size)
+ml\nnom\prediction_create(input_m input_buf_prediction input_label_num input_top_k_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6345,9 +6277,9 @@ Source: [nnom_utils.c:60](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pre` | `nnom_predict_t *` | Parameter of the source C declaration. |
+| `pre` | `@c.nnom_predict_t` | — |
 
 ```c
 void prediction_delete ( nnom_predict_t * pre )
@@ -6357,10 +6289,10 @@ free all resources
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`prediction_delete`](../ml.lm2#L6376):**
 
 ```lm2
-ml\nnom\prediction_delete(pre := input_pre)
+ml\nnom\prediction_delete(input_pre)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6373,9 +6305,9 @@ Source: [nnom_utils.h:63](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pre` | `nnom_predict_t *` | Parameter of the source C declaration. |
+| `pre` | `@c.nnom_predict_t` | — |
 
 ```c
 void prediction_end ( nnom_predict_t * pre )
@@ -6385,10 +6317,10 @@ to mark prediction finished
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`prediction_end`](../ml.lm2#L6382):**
 
 ```lm2
-ml\nnom\prediction_end(pre := input_pre)
+ml\nnom\prediction_end(input_pre)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6401,9 +6333,9 @@ Source: [nnom_utils.h:60](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pre` | `nnom_predict_t *` | Parameter of the source C declaration. |
+| `pre` | `@c.nnom_predict_t` | — |
 
 ```c
 void prediction_matrix ( nnom_predict_t * pre )
@@ -6413,10 +6345,10 @@ print matrix
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`prediction_matrix`](../ml.lm2#L6388):**
 
 ```lm2
-ml\nnom\prediction_matrix(pre := input_pre)
+ml\nnom\prediction_matrix(input_pre)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6429,12 +6361,12 @@ Source: [nnom_utils.h:66](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pre` | `nnom_predict_t *` | Parameter of the source C declaration. |
-| `true_label` | `uint32_t` | Parameter of the source C declaration. |
-| `predict_label` | `uint32_t *` | Parameter of the source C declaration. |
-| `prob` | `float *` | Parameter of the source C declaration. |
+| `pre` | `@c.nnom_predict_t` | — |
+| `true_label` | `c.uint32_t` | — |
+| `predict_label` | `@c.uint32_t` | — |
+| `prob` | `@float` | — |
 
 ```c
 nnom_status_t prediction_run ( nnom_predict_t * pre , uint32_t true_label , uint32_t * predict_label , float * prob )
@@ -6444,10 +6376,10 @@ after a new data is set in input feed data to prediction input the current label
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`prediction_run`](../ml.lm2#L5517):**
 
 ```lm2
-ml\nnom\prediction_run(pre := input_pre; true_label := input_true_label; predict_label := input_predict_label; prob := input_prob)
+ml\nnom\prediction_run(input_pre input_true_label input_predict_label input_prob)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6460,9 +6392,9 @@ Source: [nnom_utils.c:84](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pre` | `nnom_predict_t *` | Parameter of the source C declaration. |
+| `pre` | `@c.nnom_predict_t` | — |
 
 ```c
 void prediction_summary ( nnom_predict_t * pre )
@@ -6472,10 +6404,10 @@ this function is to print sumarry
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`prediction_summary`](../ml.lm2#L6394):**
 
 ```lm2
-ml\nnom\prediction_summary(pre := input_pre)
+ml\nnom\prediction_summary(input_pre)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6488,9 +6420,9 @@ Source: [nnom_utils.c:226](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pre` | `nnom_predict_t *` | Parameter of the source C declaration. |
+| `pre` | `@c.nnom_predict_t` | — |
 
 ```c
 void prediction_top_k ( nnom_predict_t * pre )
@@ -6502,10 +6434,10 @@ top-k
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`prediction_top_k`](../ml.lm2#L6400):**
 
 ```lm2
-ml\nnom\prediction_top_k(pre := input_pre)
+ml\nnom\prediction_top_k(input_pre)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6518,9 +6450,9 @@ Source: [nnom_utils.c:208](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t reshape_build ( nnom_layer_t * layer )
@@ -6528,10 +6460,10 @@ nnom_status_t reshape_build ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`reshape_build`](../ml.lm2#L6242):**
 
 ```lm2
-ml\nnom\reshape_build(layer := input_layer)
+ml\nnom\reshape_build(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6546,9 +6478,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t reshape_free ( nnom_layer_t * layer )
@@ -6556,7 +6488,7 @@ nnom_status_t reshape_free ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+**Call form `reshape_free`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
 Source: [nnom_reshape.h:47](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_reshape.h#L47)
 
@@ -6568,9 +6500,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t reshape_run ( nnom_layer_t * layer )
@@ -6580,10 +6512,10 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`reshape_run`](../ml.lm2#L6248):**
 
 ```lm2
-ml\nnom\reshape_run(layer := input_layer)
+ml\nnom\reshape_run(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6596,9 +6528,9 @@ Source: [nnom_reshape.h:44](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `const nnom_reshape_config_t *` | Parameter of the source C declaration. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_reshape_config_t_cf8b4ce91e` | — |
 
 ```c
 nnom_layer_t * reshape_s ( const nnom_reshape_config_t * config )
@@ -6608,10 +6540,10 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`reshape_s`](../ml.lm2#L3966):**
 
 ```lm2
-ml\nnom\reshape_s(config := input_config)
+ml\nnom\reshape_s(input_config)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6624,9 +6556,9 @@ Source: [nnom_reshape.h:49](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t rnn_build ( nnom_layer_t * layer )
@@ -6634,10 +6566,10 @@ nnom_status_t rnn_build ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`rnn_build`](../ml.lm2#L6253):**
 
 ```lm2
-ml\nnom\rnn_build(layer := input_layer)
+ml\nnom\rnn_build(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6652,9 +6584,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t rnn_free ( nnom_layer_t * layer )
@@ -6662,10 +6594,10 @@ nnom_status_t rnn_free ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`rnn_free`](../ml.lm2#L6258):**
 
 ```lm2
-ml\nnom\rnn_free(layer := input_layer)
+ml\nnom\rnn_free(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6680,9 +6612,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t rnn_run ( nnom_layer_t * layer )
@@ -6690,10 +6622,10 @@ nnom_status_t rnn_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`rnn_run`](../ml.lm2#L6263):**
 
 ```lm2
-ml\nnom\rnn_run(layer := input_layer)
+ml\nnom\rnn_run(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6708,10 +6640,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cell` | `nnom_rnn_cell_t *` | Parameter of the source C declaration. |
-| `config` | `const nnom_rnn_config_t *` | Parameter of the source C declaration. |
+| `cell` | `@c.nnom_rnn_cell_t` | — |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_rnn_config_t_b5ab49fc6c` | — |
 
 ```c
 nnom_layer_t * rnn_s ( nnom_rnn_cell_t * cell , const nnom_rnn_config_t * config )
@@ -6723,10 +6655,10 @@ RNN
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`rnn_s`](../ml.lm2#L5530):**
 
 ```lm2
-ml\nnom\rnn_s(cell := input_cell; config := input_config)
+ml\nnom\rnn_s(input_cell input_config)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6739,9 +6671,9 @@ Source: [nnom_rnn.c:26](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `nnom_model_t *` | Parameter of the source C declaration. |
+| `m` | `@c.nnom_model_t` | — |
 
 ```c
 nnom_status_t sequencial_compile ( nnom_model_t * m )
@@ -6754,10 +6686,10 @@ this does not require specified Input / Output layers
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`sequencial_compile`](../ml.lm2#L6341):**
 
 ```lm2
-ml\nnom\sequencial_compile(m := input_m)
+ml\nnom\sequencial_compile(input_m)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6770,11 +6702,11 @@ Source: [nnom.c:997](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `size_t` | Parameter of the source C declaration. |
-| `w` | `size_t` | Parameter of the source C declaration. |
-| `c` | `size_t` | Parameter of the source C declaration. |
+| `h` | `size_t` | — |
+| `w` | `size_t` | — |
+| `c` | `size_t` | — |
 
 ```c
 nnom_3d_shape_t shape ( size_t h , size_t w , size_t c )
@@ -6784,10 +6716,10 @@ properties
 
 **Native result:** `nnom_3d_shape_t`.
 
-**Call shape:**
+**Call shape [`shape`](../ml.lm2#L6554):**
 
 ```lm2
-ml\nnom\shape(h := input_h; w := input_w; c := input_c)
+ml\nnom\shape(input_h input_w input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6800,9 +6732,9 @@ Source: [nnom_layers.h:27](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `nnom_3d_shape_t *` | Parameter of the source C declaration. |
+| `s` | `@c.nnom_3d_shape_t` | — |
 
 ```c
 size_t shape_size ( nnom_3d_shape_t * s )
@@ -6812,10 +6744,10 @@ nnom_qformat_t qformat(int8_t m, int8_t n);
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`shape_size`](../ml.lm2#L6013):**
 
 ```lm2
-ml\nnom\shape_size(s := input_s)
+ml\nnom\shape_size(input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6828,9 +6760,9 @@ Source: [nnom_layers.h:33](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cell` | `nnom_rnn_cell_t *` | Parameter of the source C declaration. |
+| `cell` | `@c.nnom_rnn_cell_t` | — |
 
 ```c
 nnom_status_t simple_cell_build ( nnom_rnn_cell_t * cell )
@@ -6840,10 +6772,10 @@ the state buffer and computational buffer shape of the cell
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`simple_cell_build`](../ml.lm2#L6444):**
 
 ```lm2
-ml\nnom\simple_cell_build(cell := input_cell)
+ml\nnom\simple_cell_build(input_cell)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6856,9 +6788,9 @@ Source: [nnom_simple_cell.c:62](https://github.com/majianjia/nnom/blob/4d1d8fc05
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cell` | `nnom_rnn_cell_t *` | Parameter of the source C declaration. |
+| `cell` | `@c.nnom_rnn_cell_t` | — |
 
 ```c
 nnom_status_t simple_cell_free ( nnom_rnn_cell_t * cell )
@@ -6866,10 +6798,10 @@ nnom_status_t simple_cell_free ( nnom_rnn_cell_t * cell )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`simple_cell_free`](../ml.lm2#L6449):**
 
 ```lm2
-ml\nnom\simple_cell_free(cell := input_cell)
+ml\nnom\simple_cell_free(input_cell)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6884,9 +6816,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cell` | `nnom_rnn_cell_t *` | Parameter of the source C declaration. |
+| `cell` | `@c.nnom_rnn_cell_t` | — |
 
 ```c
 nnom_status_t simple_cell_run ( nnom_rnn_cell_t * cell )
@@ -6906,10 +6838,10 @@ return output, new_state
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`simple_cell_run`](../ml.lm2#L6455):**
 
 ```lm2
-ml\nnom\simple_cell_run(cell := input_cell)
+ml\nnom\simple_cell_run(input_cell)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6922,9 +6854,9 @@ Source: [nnom_simple_cell.c:100](https://github.com/majianjia/nnom/blob/4d1d8fc0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `const nnom_simple_cell_config_t *` | Parameter of the source C declaration. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_simple_cell_config_t_6d0b5389e7` | — |
 
 ```c
 nnom_rnn_cell_t * simple_cell_s ( const nnom_simple_cell_config_t * config )
@@ -6940,10 +6872,10 @@ type of activation
 
 **Native result:** `nnom_rnn_cell_t *`.
 
-**Call shape:**
+**Call shape [`simple_cell_s`](../ml.lm2#L3977):**
 
 ```lm2
-ml\nnom\simple_cell_s(config := input_config)
+ml\nnom\simple_cell_s(input_config)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6956,9 +6888,9 @@ Source: [nnom_simple_cell.c:27](https://github.com/majianjia/nnom/blob/4d1d8fc05
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t softmax_build ( nnom_layer_t * layer )
@@ -6966,10 +6898,10 @@ nnom_status_t softmax_build ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`softmax_build`](../ml.lm2#L6268):**
 
 ```lm2
-ml\nnom\softmax_build(layer := input_layer)
+ml\nnom\softmax_build(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6984,9 +6916,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t softmax_run ( nnom_layer_t * layer )
@@ -6996,10 +6928,10 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`softmax_run`](../ml.lm2#L6274):**
 
 ```lm2
-ml\nnom\softmax_run(layer := input_layer)
+ml\nnom\softmax_run(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7012,9 +6944,9 @@ Source: [nnom_softmax.h:35](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `const nnom_softmax_config_t *` | Parameter of the source C declaration. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_softmax_config_t_c1ed23005b` | — |
 
 ```c
 nnom_layer_t * softmax_s ( const nnom_softmax_config_t * config )
@@ -7024,10 +6956,10 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`softmax_s`](../ml.lm2#L3988):**
 
 ```lm2
-ml\nnom\softmax_s(config := input_config)
+ml\nnom\softmax_s(input_config)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7040,10 +6972,10 @@ Source: [nnom_softmax.h:39](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `size_t` | Parameter of the source C declaration. |
-| `w` | `size_t` | Parameter of the source C declaration. |
+| `h` | `size_t` | — |
+| `w` | `size_t` | — |
 
 ```c
 nnom_3d_shape_t stride ( size_t h , size_t w )
@@ -7051,10 +6983,10 @@ nnom_3d_shape_t stride ( size_t h , size_t w )
 
 **Native result:** `nnom_3d_shape_t`.
 
-**Call shape:**
+**Call shape [`stride`](../ml.lm2#L6540):**
 
 ```lm2
-ml\nnom\stride(h := input_h; w := input_w)
+ml\nnom\stride(input_h input_w)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7069,9 +7001,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t sub_run ( nnom_layer_t * layer )
@@ -7079,10 +7011,10 @@ nnom_status_t sub_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`sub_run`](../ml.lm2#L6279):**
 
 ```lm2
-ml\nnom\sub_run(layer := input_layer)
+ml\nnom\sub_run(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7097,9 +7029,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `const nnom_matrix_config_t *` | Parameter of the source C declaration. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_matrix_config_t_1390dc8cd5` | — |
 
 ```c
 nnom_layer_t * sub_s ( const nnom_matrix_config_t * config )
@@ -7107,10 +7039,10 @@ nnom_layer_t * sub_s ( const nnom_matrix_config_t * config )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`sub_s`](../ml.lm2#L3932):**
 
 ```lm2
-ml\nnom\sub_s(config := input_config)
+ml\nnom\sub_s(input_config)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7125,9 +7057,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t sumpool_build ( nnom_layer_t * layer )
@@ -7137,10 +7069,10 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`sumpool_build`](../ml.lm2#L6285):**
 
 ```lm2
-ml\nnom\sumpool_build(layer := input_layer)
+ml\nnom\sumpool_build(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7153,9 +7085,9 @@ Source: [nnom_sumpool.h:34](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t sumpool_run ( nnom_layer_t * layer )
@@ -7165,10 +7097,10 @@ sum pooling, dynamic change Q format, must be used in the last layer before soft
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`sumpool_run`](../ml.lm2#L6291):**
 
 ```lm2
-ml\nnom\sumpool_run(layer := input_layer)
+ml\nnom\sumpool_run(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7181,9 +7113,9 @@ Source: [nnom_sumpool.c:72](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `const nnom_pool_config_t *` | Parameter of the source C declaration. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_pool_config_t_ba3ecbc48d` | — |
 
 ```c
 nnom_layer_t * sumpool_s ( const nnom_pool_config_t * config )
@@ -7193,10 +7125,10 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`sumpool_s`](../ml.lm2#L3955):**
 
 ```lm2
-ml\nnom\sumpool_s(config := input_config)
+ml\nnom\sumpool_s(input_config)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7209,10 +7141,10 @@ Source: [nnom_sumpool.h:38](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `des` | `nnom_tensor_t *` | Parameter of the source C declaration. |
-| `src` | `nnom_tensor_t *` | Parameter of the source C declaration. |
+| `des` | `@c.nnom_tensor_t` | — |
+| `src` | `@c.nnom_tensor_t` | — |
 
 ```c
 void tensor_chw2hwc_q7 ( nnom_tensor_t * des , nnom_tensor_t * src )
@@ -7225,10 +7157,10 @@ change format from CHW to HWC
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`tensor_chw2hwc_q7`](../ml.lm2#L6481):**
 
 ```lm2
-ml\nnom\tensor_chw2hwc_q7(des := input_des; src := input_src)
+ml\nnom\tensor_chw2hwc_q7(input_des input_src)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7241,10 +7173,10 @@ Source: [nnom_tensor.c:181](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `des` | `nnom_tensor_t *` | Parameter of the source C declaration. |
-| `src` | `nnom_tensor_t *` | Parameter of the source C declaration. |
+| `des` | `@c.nnom_tensor_t` | — |
+| `src` | `@c.nnom_tensor_t` | — |
 
 ```c
 nnom_tensor_t * tensor_cpy_attr ( nnom_tensor_t * des , nnom_tensor_t * src )
@@ -7254,10 +7186,10 @@ this method copy the attributes of a tensor to a new tensor before that, src and
 
 **Native result:** `nnom_tensor_t *`.
 
-**Call shape:**
+**Call shape [`tensor_cpy_attr`](../ml.lm2#L6470):**
 
 ```lm2
-ml\nnom\tensor_cpy_attr(des := input_des; src := input_src)
+ml\nnom\tensor_cpy_attr(input_des input_src)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7270,9 +7202,9 @@ Source: [nnom_tensor.c:134](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `nnom_tensor_t *` | Parameter of the source C declaration. |
+| `t` | `@c.nnom_tensor_t` | — |
 
 ```c
 size_t tensor_get_num_channel ( nnom_tensor_t * t )
@@ -7280,10 +7212,10 @@ size_t tensor_get_num_channel ( nnom_tensor_t * t )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`tensor_get_num_channel`](../ml.lm2#L6497):**
 
 ```lm2
-ml\nnom\tensor_get_num_channel(t := input_t)
+ml\nnom\tensor_get_num_channel(input_t)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7298,10 +7230,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `des` | `nnom_tensor_t *` | Parameter of the source C declaration. |
-| `src` | `nnom_tensor_t *` | Parameter of the source C declaration. |
+| `des` | `@c.nnom_tensor_t` | — |
+| `src` | `@c.nnom_tensor_t` | — |
 
 ```c
 void tensor_hwc2chw_q7 ( nnom_tensor_t * des , nnom_tensor_t * src )
@@ -7314,10 +7246,10 @@ the shape of the data, input data, output data
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`tensor_hwc2chw_q7`](../ml.lm2#L6488):**
 
 ```lm2
-ml\nnom\tensor_hwc2chw_q7(des := input_des; src := input_src)
+ml\nnom\tensor_hwc2chw_q7(input_des input_src)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7330,14 +7262,14 @@ Source: [nnom_tensor.c:160](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `nnom_tensor_t *` | Parameter of the source C declaration. |
-| `dec_bit` | `nnom_qformat_param_t *` | Parameter of the source C declaration. |
-| `offset` | `nnom_qformat_param_t *` | Parameter of the source C declaration. |
-| `dim` | `nnom_shape_data_t *` | Parameter of the source C declaration. |
-| `num_dim` | `uint32_t` | Parameter of the source C declaration. |
-| `bitwidth` | `uint8_t` | Parameter of the source C declaration. |
+| `t` | `@c.nnom_tensor_t` | — |
+| `dec_bit` | `@c.nnom_qformat_param_t` | — |
+| `offset` | `@c.nnom_qformat_param_t` | — |
+| `dim` | `@c.nnom_shape_data_t` | — |
+| `num_dim` | `c.uint32_t` | — |
+| `bitwidth` | `c.uint8_t` | — |
 
 ```c
 nnom_tensor_t * tensor_set_attr ( nnom_tensor_t * t , nnom_qformat_param_t * dec_bit , nnom_qformat_param_t * offset , nnom_shape_data_t * dim , uint32_t num_dim , uint8_t bitwidth )
@@ -7347,10 +7279,10 @@ set tensor by pointer for tensor with quantized type NNOM_QTYPE_PER_AXIS
 
 **Native result:** `nnom_tensor_t *`.
 
-**Call shape:**
+**Call shape [`tensor_set_attr`](../ml.lm2#L5572):**
 
 ```lm2
-ml\nnom\tensor_set_attr(t := input_t; dec_bit := input_dec_bit; offset := input_offset; dim := input_dim; num_dim := input_num_dim; bitwidth := input_bitwidth)
+ml\nnom\tensor_set_attr(input_t input_dec_bit input_offset input_dim input_num_dim input_bitwidth)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7363,14 +7295,14 @@ Source: [nnom_tensor.c:109](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `nnom_tensor_t *` | Parameter of the source C declaration. |
-| `dec_bit` | `nnom_qformat_param_t` | Parameter of the source C declaration. |
-| `offset` | `nnom_qformat_param_t` | Parameter of the source C declaration. |
-| `dim` | `nnom_shape_data_t *` | Parameter of the source C declaration. |
-| `num_dim` | `uint32_t` | Parameter of the source C declaration. |
-| `bitwidth` | `uint8_t` | Parameter of the source C declaration. |
+| `t` | `@c.nnom_tensor_t` | — |
+| `dec_bit` | `c.nnom_qformat_param_t` | — |
+| `offset` | `c.nnom_qformat_param_t` | — |
+| `dim` | `@c.nnom_shape_data_t` | — |
+| `num_dim` | `c.uint32_t` | — |
+| `bitwidth` | `c.uint8_t` | — |
 
 ```c
 nnom_tensor_t * tensor_set_attr_v ( nnom_tensor_t * t , nnom_qformat_param_t dec_bit , nnom_qformat_param_t offset , nnom_shape_data_t * dim , uint32_t num_dim , uint8_t bitwidth )
@@ -7380,10 +7312,10 @@ set tensor by value for tensor with quantized type NNOM_QTYPE_PER_TENSOR
 
 **Native result:** `nnom_tensor_t *`.
 
-**Call shape:**
+**Call shape [`tensor_set_attr_v`](../ml.lm2#L5551):**
 
 ```lm2
-ml\nnom\tensor_set_attr_v(t := input_t; dec_bit := input_dec_bit; offset := input_offset; dim := input_dim; num_dim := input_num_dim; bitwidth := input_bitwidth)
+ml\nnom\tensor_set_attr_v(input_t input_dec_bit input_offset input_dim input_num_dim input_bitwidth)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7396,9 +7328,9 @@ Source: [nnom_tensor.c:91](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `nnom_tensor_t *` | Parameter of the source C declaration. |
+| `t` | `@c.nnom_tensor_t` | — |
 
 ```c
 size_t tensor_size ( nnom_tensor_t * t )
@@ -7408,10 +7340,10 @@ tensor size
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`tensor_size`](../ml.lm2#L6503):**
 
 ```lm2
-ml\nnom\tensor_size(t := input_t)
+ml\nnom\tensor_size(input_t)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7424,9 +7356,9 @@ Source: [nnom_tensor.c:21](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `nnom_tensor_t *` | Parameter of the source C declaration. |
+| `t` | `@c.nnom_tensor_t` | — |
 
 ```c
 size_t tensor_size_byte ( nnom_tensor_t * t )
@@ -7434,10 +7366,10 @@ size_t tensor_size_byte ( nnom_tensor_t * t )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`tensor_size_byte`](../ml.lm2#L6508):**
 
 ```lm2
-ml\nnom\tensor_size_byte(t := input_t)
+ml\nnom\tensor_size_byte(input_t)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7452,9 +7384,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t upsample_build ( nnom_layer_t * layer )
@@ -7464,10 +7396,10 @@ Methods
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`upsample_build`](../ml.lm2#L6297):**
 
 ```lm2
-ml\nnom\upsample_build(layer := input_layer)
+ml\nnom\upsample_build(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7480,9 +7412,9 @@ Source: [nnom_upsample.h:46](https://github.com/majianjia/nnom/blob/4d1d8fc05999
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t upsample_run ( nnom_layer_t * layer )
@@ -7492,10 +7424,10 @@ up sampling, or so called unpooling
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`upsample_run`](../ml.lm2#L6303):**
 
 ```lm2
-ml\nnom\upsample_run(layer := input_layer)
+ml\nnom\upsample_run(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7508,9 +7440,9 @@ Source: [nnom_upsample.c:87](https://github.com/majianjia/nnom/blob/4d1d8fc05999
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `const nnom_upsample_config_t *` | Parameter of the source C declaration. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_upsample_config_t_999c13603f` | — |
 
 ```c
 nnom_layer_t * upsample_s ( const nnom_upsample_config_t * config )
@@ -7520,10 +7452,10 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`upsample_s`](../ml.lm2#L3999):**
 
 ```lm2
-ml\nnom\upsample_s(config := input_config)
+ml\nnom\upsample_s(input_config)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7536,9 +7468,9 @@ Source: [nnom_upsample.h:42](https://github.com/majianjia/nnom/blob/4d1d8fc05999
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t zero_padding_build ( nnom_layer_t * layer )
@@ -7548,10 +7480,10 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`zero_padding_build`](../ml.lm2#L6309):**
 
 ```lm2
-ml\nnom\zero_padding_build(layer := input_layer)
+ml\nnom\zero_padding_build(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7564,9 +7496,9 @@ Source: [nnom_zero_padding.h:46](https://github.com/majianjia/nnom/blob/4d1d8fc0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Parameter of the source C declaration. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t zero_padding_run ( nnom_layer_t * layer )
@@ -7574,10 +7506,10 @@ nnom_status_t zero_padding_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape:**
+**Call shape [`zero_padding_run`](../ml.lm2#L6314):**
 
 ```lm2
-ml\nnom\zero_padding_run(layer := input_layer)
+ml\nnom\zero_padding_run(input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7592,9 +7524,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `const nnom_zero_padding_config_t *` | Parameter of the source C declaration. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_zero_padding_config_t_ec861fbe62` | — |
 
 ```c
 nnom_layer_t * zeropadding_s ( const nnom_zero_padding_config_t * config )
@@ -7604,10 +7536,10 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape:**
+**Call shape [`zeropadding_s`](../ml.lm2#L4010):**
 
 ```lm2
-ml\nnom\zeropadding_s(config := input_config)
+ml\nnom\zeropadding_s(input_config)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

@@ -4,15 +4,17 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_1fe68c07d348c766"></a>
 ## `njDecode`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `jpeg` | `const void *` | Параметр исходного C-объявления. |
-| `size` | `const int` | Параметр исходного C-объявления. |
+| `jpeg` | `c.lmx_graphics_nanojpeg_readonly_void_f2c9c02075` | — |
+| `size` | `c.lmx_graphics_nanojpeg_readonly_int_6d25af5a9d` | — |
 
 ```c
 nj_result_t njDecode ( const void * jpeg , const int size )
@@ -22,10 +24,10 @@ njDecode: декодировать изображение JPEG. Декодиру
 
 **Результат:** error code в случае неудачи или NJ_OK (ноль) в случае успеха.
 
-**Форма вызова:**
+**Форма вызова [`njDecode`](../image.lm2#L64756):**
 
 ```lm2
-image\nanojpeg\njDecode(jpeg := input_jpeg; size := input_size)
+image\nanojpeg\njDecode(input_jpeg input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -48,7 +50,7 @@ njDone: Деинициализировать NanoJPEG. Сбрасывает вн
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`njDone`](../image.lm2#L64809):**
 
 ```lm2
 image\nanojpeg\njDone()
@@ -74,7 +76,7 @@ njGetHeight: Возвращает высоту (в пикселях) после�
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`njGetHeight`](../image.lm2#L64779):**
 
 ```lm2
 image\nanojpeg\njGetHeight()
@@ -100,7 +102,7 @@ njGetImage: возвращает декодированные данные из�
 
 **Native result:** `unsigned char *`.
 
-**Форма вызова:**
+**Форма вызова [`njGetImage`](../image.lm2#L64769):**
 
 ```lm2
 image\nanojpeg\njGetImage()
@@ -126,7 +128,7 @@ njGetImageSize: Возвращает размер (в byte) данных изо�
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`njGetImageSize`](../image.lm2#L64786):**
 
 ```lm2
 image\nanojpeg\njGetImageSize()
@@ -152,7 +154,7 @@ njGetWidth: Возвращает ширину (в пикселях) послед
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`njGetWidth`](../image.lm2#L64793):**
 
 ```lm2
 image\nanojpeg\njGetWidth()
@@ -178,7 +180,7 @@ njInit: инициализировать NanoJPEG. По соображениям
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`njInit`](../image.lm2#L64816):**
 
 ```lm2
 image\nanojpeg\njInit()
@@ -204,7 +206,7 @@ njIsColor: Возвращает 1, если последнее декодиро�
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`njIsColor`](../image.lm2#L64800):**
 
 ```lm2
 image\nanojpeg\njIsColor()

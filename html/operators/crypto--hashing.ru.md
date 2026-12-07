@@ -32,10 +32,10 @@
 
 - [`crypto\crypto_blake2b`](../../docs/core_catalog/bindings/crypto.lm2#L24184)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_blake2b`](../../docs/core_catalog/bindings/crypto.lm2#L24184):**
 
   ```lm2
-  crypto\monocypher\crypto_blake2b(hash := input_hash; hash_size := input_hash_size; message := input_message; message_size := input_message_size)
+  crypto\monocypher\crypto_blake2b(input_hash input_hash_size input_message input_message_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -46,10 +46,10 @@
 
 - [`crypto\crypto_blake2b_final`](../../docs/core_catalog/bindings/crypto.lm2#L23878)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_blake2b_final`](../../docs/core_catalog/bindings/crypto.lm2#L23878):**
 
   ```lm2
-  crypto\monocypher\crypto_blake2b_final(ctx := input_ctx; hash := input_hash)
+  crypto\monocypher\crypto_blake2b_final(input_ctx input_hash)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -60,10 +60,10 @@
 
 - [`crypto\crypto_blake2b_init`](../../docs/core_catalog/bindings/crypto.lm2#L23889)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_blake2b_init`](../../docs/core_catalog/bindings/crypto.lm2#L23889):**
 
   ```lm2
-  crypto\monocypher\crypto_blake2b_init(ctx := input_ctx; hash_size := input_hash_size)
+  crypto\monocypher\crypto_blake2b_init(input_ctx input_hash_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -74,10 +74,10 @@
 
 - [`crypto\crypto_blake2b_keyed`](../../docs/core_catalog/bindings/crypto.lm2#L24203)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_blake2b_keyed`](../../docs/core_catalog/bindings/crypto.lm2#L24203):**
 
   ```lm2
-  crypto\monocypher\crypto_blake2b_keyed(hash := input_hash; hash_size := input_hash_size; key := input_key; key_size := input_key_size; message := input_message; message_size := input_message_size)
+  crypto\monocypher\crypto_blake2b_keyed(input_hash input_hash_size input_key input_key_size input_message input_message_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -88,10 +88,10 @@
 
 - [`crypto\crypto_blake2b_keyed_init`](../../docs/core_catalog/bindings/crypto.lm2#L23904)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_blake2b_keyed_init`](../../docs/core_catalog/bindings/crypto.lm2#L23904):**
 
   ```lm2
-  crypto\monocypher\crypto_blake2b_keyed_init(ctx := input_ctx; hash_size := input_hash_size; key := input_key; key_size := input_key_size)
+  crypto\monocypher\crypto_blake2b_keyed_init(input_ctx input_hash_size input_key input_key_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -102,10 +102,10 @@
 
 - [`crypto\crypto_blake2b_update`](../../docs/core_catalog/bindings/crypto.lm2#L23867)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_blake2b_update`](../../docs/core_catalog/bindings/crypto.lm2#L23867):**
 
   ```lm2
-  crypto\monocypher\crypto_blake2b_update(ctx := input_ctx; message := input_message; message_size := input_message_size)
+  crypto\monocypher\crypto_blake2b_update(input_ctx input_message input_message_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -116,10 +116,10 @@
 
 - [`crypto\crypto_generichash`](../../docs/core_catalog/bindings/crypto.lm2#L4494)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_generichash`](../../docs/core_catalog/bindings/crypto.lm2#L4494):**
 
   ```lm2
-  crypto\libsodium\crypto_generichash(out := input_out; outlen := input_outlen; in := input_in; inlen := input_inlen; key := input_key; keylen := input_keylen)
+  crypto\libsodium\crypto_generichash(input_out input_outlen input_in input_inlen input_key input_keylen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -130,10 +130,10 @@
 
 - [`crypto\crypto_generichash_blake2b`](../../docs/core_catalog/bindings/crypto.lm2#L4504)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_generichash_blake2b`](../../docs/core_catalog/bindings/crypto.lm2#L4504):**
 
   ```lm2
-  crypto\libsodium\crypto_generichash_blake2b(out := input_out; outlen := input_outlen; in := input_in; inlen := input_inlen; key := input_key; keylen := input_keylen)
+  crypto\libsodium\crypto_generichash_blake2b(input_out input_outlen input_in input_inlen input_key input_keylen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -144,7 +144,7 @@
 
 - [`crypto\crypto_generichash_blake2b_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6735)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_generichash_blake2b_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6735):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_blake2b_bytes()
@@ -158,7 +158,7 @@
 
 - [`crypto\crypto_generichash_blake2b_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6740)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_generichash_blake2b_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6740):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_blake2b_bytes_max()
@@ -172,7 +172,7 @@
 
 - [`crypto\crypto_generichash_blake2b_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6745)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_generichash_blake2b_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6745):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_blake2b_bytes_min()
@@ -186,10 +186,10 @@
 
 - [`crypto\crypto_generichash_blake2b_final`](../../docs/core_catalog/bindings/crypto.lm2#L5311)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_generichash_blake2b_final`](../../docs/core_catalog/bindings/crypto.lm2#L5311):**
 
   ```lm2
-  crypto\libsodium\crypto_generichash_blake2b_final(state := input_state; out := input_out; outlen := input_outlen)
+  crypto\libsodium\crypto_generichash_blake2b_final(input_state input_out input_outlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -200,10 +200,10 @@
 
 - [`crypto\crypto_generichash_blake2b_init`](../../docs/core_catalog/bindings/crypto.lm2#L5297)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_generichash_blake2b_init`](../../docs/core_catalog/bindings/crypto.lm2#L5297):**
 
   ```lm2
-  crypto\libsodium\crypto_generichash_blake2b_init(state := input_state; key := input_key; keylen := input_keylen; outlen := input_outlen)
+  crypto\libsodium\crypto_generichash_blake2b_init(input_state input_key input_keylen input_outlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -214,10 +214,10 @@
 
 - [`crypto\crypto_generichash_blake2b_init_salt_personal`](../../docs/core_catalog/bindings/crypto.lm2#L5281)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_generichash_blake2b_init_salt_personal`](../../docs/core_catalog/bindings/crypto.lm2#L5281):**
 
   ```lm2
-  crypto\libsodium\crypto_generichash_blake2b_init_salt_personal(state := input_state; key := input_key; keylen := input_keylen; outlen := input_outlen; salt := input_salt; personal := input_personal)
+  crypto\libsodium\crypto_generichash_blake2b_init_salt_personal(input_state input_key input_keylen input_outlen input_salt input_personal)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -228,7 +228,7 @@
 
 - [`crypto\crypto_generichash_blake2b_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6750)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_generichash_blake2b_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6750):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_blake2b_keybytes()
@@ -242,7 +242,7 @@
 
 - [`crypto\crypto_generichash_blake2b_keybytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6755)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_generichash_blake2b_keybytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6755):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_blake2b_keybytes_max()
@@ -256,7 +256,7 @@
 
 - [`crypto\crypto_generichash_blake2b_keybytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6760)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_generichash_blake2b_keybytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6760):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_blake2b_keybytes_min()
@@ -270,10 +270,10 @@
 
 - [`crypto\crypto_generichash_blake2b_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L1983)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_generichash_blake2b_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L1983):**
 
   ```lm2
-  crypto\libsodium\crypto_generichash_blake2b_keygen(k := input_k)
+  crypto\libsodium\crypto_generichash_blake2b_keygen(input_k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -284,7 +284,7 @@
 
 - [`crypto\crypto_generichash_blake2b_personalbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6765)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_generichash_blake2b_personalbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6765):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_blake2b_personalbytes()
@@ -298,10 +298,10 @@
 
 - [`crypto\crypto_generichash_blake2b_salt_personal`](../../docs/core_catalog/bindings/crypto.lm2#L4474)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_generichash_blake2b_salt_personal`](../../docs/core_catalog/bindings/crypto.lm2#L4474):**
 
   ```lm2
-  crypto\libsodium\crypto_generichash_blake2b_salt_personal(out := input_out; outlen := input_outlen; in := input_in; inlen := input_inlen; key := input_key; keylen := input_keylen; salt := input_salt; personal := input_personal)
+  crypto\libsodium\crypto_generichash_blake2b_salt_personal(input_out input_outlen input_in input_inlen input_key input_keylen input_salt input_personal)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -312,7 +312,7 @@
 
 - [`crypto\crypto_generichash_blake2b_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6770)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_generichash_blake2b_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6770):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_blake2b_saltbytes()
@@ -326,7 +326,7 @@
 
 - [`crypto\crypto_generichash_blake2b_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6775)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_generichash_blake2b_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6775):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_blake2b_statebytes()
@@ -340,10 +340,10 @@
 
 - [`crypto\crypto_generichash_blake2b_update`](../../docs/core_catalog/bindings/crypto.lm2#L5261)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_generichash_blake2b_update`](../../docs/core_catalog/bindings/crypto.lm2#L5261):**
 
   ```lm2
-  crypto\libsodium\crypto_generichash_blake2b_update(state := input_state; in := input_in; inlen := input_inlen)
+  crypto\libsodium\crypto_generichash_blake2b_update(input_state input_in input_inlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -354,7 +354,7 @@
 
 - [`crypto\crypto_generichash_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6780)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_generichash_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6780):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_bytes()
@@ -368,7 +368,7 @@
 
 - [`crypto\crypto_generichash_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6785)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_generichash_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6785):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_bytes_max()
@@ -382,7 +382,7 @@
 
 - [`crypto\crypto_generichash_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6790)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_generichash_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6790):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_bytes_min()
@@ -396,10 +396,10 @@
 
 - [`crypto\crypto_generichash_final`](../../docs/core_catalog/bindings/crypto.lm2#L5355)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_generichash_final`](../../docs/core_catalog/bindings/crypto.lm2#L5355):**
 
   ```lm2
-  crypto\libsodium\crypto_generichash_final(state := input_state; out := input_out; outlen := input_outlen)
+  crypto\libsodium\crypto_generichash_final(input_state input_out input_outlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -410,10 +410,10 @@
 
 - [`crypto\crypto_generichash_init`](../../docs/core_catalog/bindings/crypto.lm2#L5341)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_generichash_init`](../../docs/core_catalog/bindings/crypto.lm2#L5341):**
 
   ```lm2
-  crypto\libsodium\crypto_generichash_init(state := input_state; key := input_key; keylen := input_keylen; outlen := input_outlen)
+  crypto\libsodium\crypto_generichash_init(input_state input_key input_keylen input_outlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -424,7 +424,7 @@
 
 - [`crypto\crypto_generichash_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6795)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_generichash_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6795):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_keybytes()
@@ -438,7 +438,7 @@
 
 - [`crypto\crypto_generichash_keybytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6800)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_generichash_keybytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6800):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_keybytes_max()
@@ -452,7 +452,7 @@
 
 - [`crypto\crypto_generichash_keybytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6805)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_generichash_keybytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6805):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_keybytes_min()
@@ -466,10 +466,10 @@
 
 - [`crypto\crypto_generichash_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L1974)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_generichash_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L1974):**
 
   ```lm2
-  crypto\libsodium\crypto_generichash_keygen(k := input_k)
+  crypto\libsodium\crypto_generichash_keygen(input_k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -480,7 +480,7 @@
 
 - [`crypto\crypto_generichash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6070)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_generichash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6070):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_primitive()
@@ -494,7 +494,7 @@
 
 - [`crypto\crypto_generichash_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6810)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_generichash_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6810):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_statebytes()
@@ -508,10 +508,10 @@
 
 - [`crypto\crypto_generichash_update`](../../docs/core_catalog/bindings/crypto.lm2#L5325)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_generichash_update`](../../docs/core_catalog/bindings/crypto.lm2#L5325):**
 
   ```lm2
-  crypto\libsodium\crypto_generichash_update(state := input_state; in := input_in; inlen := input_inlen)
+  crypto\libsodium\crypto_generichash_update(input_state input_in input_inlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -534,21 +534,21 @@
 
 - [`crypto\crypto_hash`](../../docs/core_catalog/bindings/crypto.lm2#L2872)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_hash`](../../docs/core_catalog/bindings/crypto.lm2#L2872):**
 
   ```lm2
-  crypto\libsodium\crypto_hash(out := input_out; in := input_in; inlen := input_inlen)
+  crypto\libsodium\crypto_hash(input_out input_in input_inlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_hash.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash.h#L28)
+  Источник: [crypto_hash.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash.h#L28) · [crypto_hash.c:11](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_hash/crypto_hash.c#L11)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_5d8e52e8566b5e2b).
 
 - [`crypto\crypto_hash_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6815)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_hash_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6815):**
 
   ```lm2
   crypto\libsodium\crypto_hash_bytes()
@@ -562,7 +562,7 @@
 
 - [`crypto\crypto_hash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6075)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_hash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6075):**
 
   ```lm2
   crypto\libsodium\crypto_hash_primitive()
@@ -580,10 +580,10 @@
 
   **Результат:** 0 в случае успеха
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_internal_ripemd160_process`](../../docs/core_catalog/bindings/crypto.lm2#L18438):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_internal_ripemd160_process(ctx := input_ctx; data := input_data)
+  crypto\mbedtls\mbedtls_internal_ripemd160_process(input_ctx input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -599,10 +599,10 @@
   **Результат:** `0` об успехе.
   #MBEDTLS_ERR_MD_BAD_INPUT_DATA при сбое проверки parameter.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_md`](../../docs/core_catalog/bindings/crypto.lm2#L11103):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md(md_info := input_md_info; input := input_input; ilen := input_ilen; output := input_output)
+  crypto\mbedtls\mbedtls_md(input_md_info input_input input_ilen input_output)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -619,10 +619,10 @@
   #MBEDTLS_ERR_MD_BAD_INPUT_DATA при сбое проверки parameter.
   #MBEDTLS_ERR_MD_FEATURE_UNAVAILABLE, если оба context не используют один и тот же механизм. Этого можно избежать, переместив вызов psa_crypto_init() перед первым вызовом mbedtls_md_setup().
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_md_clone`](../../docs/core_catalog/bindings/crypto.lm2#L17285):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md_clone(dst := input_dst; src := input_src)
+  crypto\mbedtls\mbedtls_md_clone(input_dst input_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -639,10 +639,10 @@
   #MBEDTLS_ERR_MD_FILE_IO_ERROR при ошибке ввода-вывода при доступе к файлу, указанному `path.`.
   #MBEDTLS_ERR_MD_BAD_INPUT_DATA, если `md_info` был NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_md_file`](../../docs/core_catalog/bindings/crypto.lm2#L11120):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md_file(md_info := input_md_info; path := input_path; output := input_output)
+  crypto\mbedtls\mbedtls_md_file(input_md_info input_path input_output)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -658,10 +658,10 @@
   **Результат:** `0` об успехе.
   #MBEDTLS_ERR_MD_BAD_INPUT_DATA при сбое проверки parameter.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_md_finish`](../../docs/core_catalog/bindings/crypto.lm2#L17365):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md_finish(ctx := input_ctx; output := input_output)
+  crypto\mbedtls\mbedtls_md_finish(input_ctx input_output)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -694,6 +694,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
+  **Форма вызова [`mbedtls_md_free`](../../docs/core_catalog/bindings/crypto.lm2#L21412):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_md_free(input_ctx)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [md.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L161) · [md.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L174)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_934cceda0091a734).
@@ -704,10 +712,10 @@
 
   **Результат:** Имя дайджеста сообщения.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_md_get_name`](../../docs/core_catalog/bindings/crypto.lm2#L9394):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md_get_name(md_info := input_md_info)
+  crypto\mbedtls\mbedtls_md_get_name(input_md_info)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -742,6 +750,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
+  **Форма вызова [`mbedtls_md_get_size`](../../docs/core_catalog/bindings/crypto.lm2#L9405):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_md_get_size(input_md_info)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [md.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L226) · [md.h:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L235)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_4febc6afb8366bc4).
@@ -752,10 +768,10 @@
 
   **Результат:** Размер вывода дайджеста сообщения в byte или 0, если type дайджеста сообщения неизвестен.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_md_get_size_from_type`](../../docs/core_catalog/bindings/crypto.lm2#L9908):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md_get_size_from_type(md_type := input_md_type)
+  crypto\mbedtls\mbedtls_md_get_size_from_type(input_md_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -770,10 +786,10 @@
 
   **Результат:** type дайджеста сообщения.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_md_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L9416):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md_get_type(md_info := input_md_info)
+  crypto\mbedtls\mbedtls_md_get_type(input_md_info)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -789,10 +805,10 @@
   **Результат:** Информация дайджеста сообщения, связанная с `ctx.`
   `NULL` , если `ctx`: `NULL.`.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_md_info_from_ctx`](../../docs/core_catalog/bindings/crypto.lm2#L9382):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md_info_from_ctx(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_md_info_from_ctx(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -808,10 +824,10 @@
   **Результат:** Информация о дайджесте сообщения, связанная с `md_name.`
   NULL , если соответствующая информация о дайджесте сообщения не найдена.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_md_info_from_string`](../../docs/core_catalog/bindings/crypto.lm2#L9108):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md_info_from_string(md_name := input_md_name)
+  crypto\mbedtls\mbedtls_md_info_from_string(input_md_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -847,6 +863,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
+  **Форма вызова [`mbedtls_md_info_from_type`](../../docs/core_catalog/bindings/crypto.lm2#L9897):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_md_info_from_type(input_md_type)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [md.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L140) · [md.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L149)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0075fb115fb5cc43).
@@ -875,6 +899,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
+  **Форма вызова [`mbedtls_md_init`](../../docs/core_catalog/bindings/crypto.lm2#L21418):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_md_init(input_ctx)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [md.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L151) · [md.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L159)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_636b128c08ddfed9).
@@ -886,7 +918,7 @@
   **Результат:** Статически выделенный array дайджестов. Каждый элемент в возвращаемом списке представляет собой integer, принадлежащее перечислению дайджеста сообщения #mbedtls_md_type_t.
   Последняя запись — 0.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_md_list`](../../docs/core_catalog/bindings/crypto.lm2#L20619):**
 
   ```lm2
   crypto\mbedtls\mbedtls_md_list()
@@ -904,10 +936,10 @@
 
   **Результат:** Идентификатор алгоритма PSA, связанный с `md_type`, независимо от того, поддерживается он или нет.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_md_psa_alg_from_type`](../../docs/core_catalog/bindings/crypto.lm2#L9919):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md_psa_alg_from_type(md_type := input_md_type)
+  crypto\mbedtls\mbedtls_md_psa_alg_from_type(input_md_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -944,6 +976,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
+  **Форма вызова [`mbedtls_md_setup`](../../docs/core_catalog/bindings/crypto.lm2#L17269):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_md_setup(input_ctx input_md_info input_hmac)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [md.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L177) · [md.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L197)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6a5ed46942b97c49).
@@ -955,10 +995,10 @@
   **Результат:** `0` об успехе.
   #MBEDTLS_ERR_MD_BAD_INPUT_DATA при сбое проверки parameter.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_md_starts`](../../docs/core_catalog/bindings/crypto.lm2#L21402):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md_starts(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_md_starts(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -973,10 +1013,10 @@
 
   **Результат:** type MD, связанный с `psa_alg`, независимо от того, поддерживается он или нет.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_md_type_from_psa_alg`](../../docs/core_catalog/bindings/crypto.lm2#L10010):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md_type_from_psa_alg(psa_alg := input_psa_alg)
+  crypto\mbedtls\mbedtls_md_type_from_psa_alg(input_psa_alg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -992,10 +1032,10 @@
   **Результат:** `0` об успехе.
   #MBEDTLS_ERR_MD_BAD_INPUT_DATA при сбое проверки parameter.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_md_update`](../../docs/core_catalog/bindings/crypto.lm2#L17310):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md_update(ctx := input_ctx; input := input_input; ilen := input_ilen)
+  crypto\mbedtls\mbedtls_md_update(input_ctx input_input input_ilen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1010,10 +1050,10 @@
 
   **Результат:** 0 в случае успеха
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ripemd160`](../../docs/core_catalog/bindings/crypto.lm2#L12016):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ripemd160(input := input_input; ilen := input_ilen; output := input_output)
+  crypto\mbedtls\mbedtls_ripemd160(input_input input_ilen input_output)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1026,10 +1066,10 @@
 
   Клонировать (состояние) context RIPEMD-160
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ripemd160_clone`](../../docs/core_catalog/bindings/crypto.lm2#L18408):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ripemd160_clone(dst := input_dst; src := input_src)
+  crypto\mbedtls\mbedtls_ripemd160_clone(input_dst input_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1044,10 +1084,10 @@
 
   **Результат:** 0 в случае успеха
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ripemd160_finish`](../../docs/core_catalog/bindings/crypto.lm2#L18452):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ripemd160_finish(ctx := input_ctx; output := input_output)
+  crypto\mbedtls\mbedtls_ripemd160_finish(input_ctx input_output)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1060,10 +1100,10 @@
 
   Очистить context RIPEMD-160
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ripemd160_free`](../../docs/core_catalog/bindings/crypto.lm2#L21599):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ripemd160_free(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_ripemd160_free(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1076,10 +1116,10 @@
 
   Инициализировать context RIPEMD-160
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ripemd160_init`](../../docs/core_catalog/bindings/crypto.lm2#L21605):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ripemd160_init(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_ripemd160_init(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1094,10 +1134,10 @@
 
   **Результат:** 0 в случае успеха или 1, если тест не пройден.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ripemd160_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10245):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ripemd160_self_test(verbose := input_verbose)
+  crypto\mbedtls\mbedtls_ripemd160_self_test(input_verbose)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1112,10 +1152,10 @@
 
   **Результат:** 0 в случае успеха
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ripemd160_starts`](../../docs/core_catalog/bindings/crypto.lm2#L21590):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ripemd160_starts(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_ripemd160_starts(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1130,10 +1170,10 @@
 
   **Результат:** 0 в случае успеха
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ripemd160_update`](../../docs/core_catalog/bindings/crypto.lm2#L18424):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ripemd160_update(ctx := input_ctx; input := input_input; ilen := input_ilen)
+  crypto\mbedtls\mbedtls_ripemd160_update(input_ctx input_input input_ilen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1148,10 +1188,10 @@
 
   **Результат:** 1, если PSA может обрабатывать `hash_alg`, 0 , в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_can_do_hash`](../../docs/core_catalog/bindings/crypto.lm2#L9999):**
 
   ```lm2
-  crypto\mbedtls\psa_can_do_hash(hash_alg := input_hash_alg)
+  crypto\mbedtls\psa_can_do_hash(input_hash_alg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1171,10 +1211,10 @@
   #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_hash_abort`](../../docs/core_catalog/bindings/crypto.lm2#L21757):**
 
   ```lm2
-  crypto\mbedtls\psa_hash_abort(operation := input_operation)
+  crypto\mbedtls\psa_hash_abort(input_operation)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1195,10 +1235,10 @@
   #PSA_ERROR_BAD_STATE Состояние `source_operation` недопустимо (оно должно быть активно), либо состояние `target_operation` недопустимо (оно должно быть неактивно), либо библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_hash_clone`](../../docs/core_catalog/bindings/crypto.lm2#L11631):**
 
   ```lm2
-  crypto\mbedtls\psa_hash_clone(source_operation := input_source_operation; target_operation := input_target_operation)
+  crypto\mbedtls\psa_hash_clone(input_source_operation input_target_operation)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1222,10 +1262,10 @@
   #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_hash_compare`](../../docs/core_catalog/bindings/crypto.lm2#L13697):**
 
   ```lm2
-  crypto\mbedtls\psa_hash_compare(alg := input_alg; input := input_input; input_length := input_input_length; hash := input_hash; hash_length := input_hash_length)
+  crypto\mbedtls\psa_hash_compare(input_alg input_input input_input_length input_hash input_hash_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1249,10 +1289,10 @@
   #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_hash_compute`](../../docs/core_catalog/bindings/crypto.lm2#L13725):**
 
   ```lm2
-  crypto\mbedtls\psa_hash_compute(alg := input_alg; input := input_input; input_length := input_input_length; hash := input_hash; hash_size := input_hash_size; hash_length := input_hash_length)
+  crypto\mbedtls\psa_hash_compute(input_alg input_input input_input_length input_hash input_hash_size input_hash_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1275,10 +1315,10 @@
   #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_hash_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19663):**
 
   ```lm2
-  crypto\mbedtls\psa_hash_finish(operation := input_operation; hash := input_hash; hash_size := input_hash_size; hash_length := input_hash_length)
+  crypto\mbedtls\psa_hash_finish(input_operation input_hash input_hash_size input_hash_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1291,7 +1331,7 @@
 
   Возвращает начальное значение для object хэш-операции.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_hash_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20701):**
 
   ```lm2
   crypto\mbedtls\psa_hash_operation_init()
@@ -1317,10 +1357,10 @@
   #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть неактивным), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_hash_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19638):**
 
   ```lm2
-  crypto\mbedtls\psa_hash_setup(operation := input_operation; alg := input_alg)
+  crypto\mbedtls\psa_hash_setup(input_operation input_alg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1341,10 +1381,10 @@
   #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_hash_update`](../../docs/core_catalog/bindings/crypto.lm2#L19617):**
 
   ```lm2
-  crypto\mbedtls\psa_hash_update(operation := input_operation; input := input_input; input_length := input_input_length)
+  crypto\mbedtls\psa_hash_update(input_operation input_input input_input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1366,10 +1406,10 @@
   #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_hash_verify`](../../docs/core_catalog/bindings/crypto.lm2#L19598):**
 
   ```lm2
-  crypto\mbedtls\psa_hash_verify(operation := input_operation; hash := input_hash; hash_length := input_hash_length)
+  crypto\mbedtls\psa_hash_verify(input_operation input_hash input_hash_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1391,21 +1431,21 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_hash_sha256`](../../docs/core_catalog/bindings/crypto.lm2#L2879)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_hash_sha256`](../../docs/core_catalog/bindings/crypto.lm2#L2879):**
 
   ```lm2
-  crypto\libsodium\crypto_hash_sha256(out := input_out; in := input_in; inlen := input_inlen)
+  crypto\libsodium\crypto_hash_sha256(input_out input_in input_inlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_hash_sha256.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha256.h#L38)
+  Источник: [crypto_hash_sha256.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha256.h#L38) · [hash_sha256_cp.c:246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_hash/sha256/cp/hash_sha256_cp.c#L246)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_95f857204b37b4fc).
 
 - [`crypto\crypto_hash_sha256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6820)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_hash_sha256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6820):**
 
   ```lm2
   crypto\libsodium\crypto_hash_sha256_bytes()
@@ -1419,35 +1459,35 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_hash_sha256_final`](../../docs/core_catalog/bindings/crypto.lm2#L5381)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_hash_sha256_final`](../../docs/core_catalog/bindings/crypto.lm2#L5381):**
 
   ```lm2
-  crypto\libsodium\crypto_hash_sha256_final(state := input_state; out := input_out)
+  crypto\libsodium\crypto_hash_sha256_final(input_state input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_hash_sha256.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha256.h#L52)
+  Источник: [crypto_hash_sha256.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha256.h#L52) · [hash_sha256_cp.c:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_hash/sha256/cp/hash_sha256_cp.c#L233)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_ea5d2941a3f7f43c).
 
 - [`crypto\crypto_hash_sha256_init`](../../docs/core_catalog/bindings/crypto.lm2#L7910)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_hash_sha256_init`](../../docs/core_catalog/bindings/crypto.lm2#L7910):**
 
   ```lm2
-  crypto\libsodium\crypto_hash_sha256_init(state := input_state)
+  crypto\libsodium\crypto_hash_sha256_init(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_hash_sha256.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha256.h#L42)
+  Источник: [crypto_hash_sha256.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha256.h#L42) · [hash_sha256_cp.c:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_hash/sha256/cp/hash_sha256_cp.c#L177)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_f366ff213529d8d2).
 
 - [`crypto\crypto_hash_sha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6825)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_hash_sha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6825):**
 
   ```lm2
   crypto\libsodium\crypto_hash_sha256_statebytes()
@@ -1461,35 +1501,35 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_hash_sha256_update`](../../docs/core_catalog/bindings/crypto.lm2#L5369)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_hash_sha256_update`](../../docs/core_catalog/bindings/crypto.lm2#L5369):**
 
   ```lm2
-  crypto\libsodium\crypto_hash_sha256_update(state := input_state; in := input_in; inlen := input_inlen)
+  crypto\libsodium\crypto_hash_sha256_update(input_state input_in input_inlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_hash_sha256.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha256.h#L46)
+  Источник: [crypto_hash_sha256.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha256.h#L46) · [hash_sha256_cp.c:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_hash/sha256/cp/hash_sha256_cp.c#L191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_df6c8df17efedd20).
 
 - [`crypto\crypto_hash_sha512`](../../docs/core_catalog/bindings/crypto.lm2#L2900)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_hash_sha512`](../../docs/core_catalog/bindings/crypto.lm2#L2900):**
 
   ```lm2
-  crypto\libsodium\crypto_hash_sha512(out := input_out; in := input_in; inlen := input_inlen)
+  crypto\libsodium\crypto_hash_sha512(input_out input_in input_inlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_hash_sha512.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha512.h#L38)
+  Источник: [crypto_hash_sha512.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha512.h#L38) · [hash_sha512_cp.c:274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_hash/sha512/cp/hash_sha512_cp.c#L274)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_e9838d728a64b785).
 
 - [`crypto\crypto_hash_sha512_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6850)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_hash_sha512_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6850):**
 
   ```lm2
   crypto\libsodium\crypto_hash_sha512_bytes()
@@ -1503,35 +1543,35 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_hash_sha512_final`](../../docs/core_catalog/bindings/crypto.lm2#L5459)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_hash_sha512_final`](../../docs/core_catalog/bindings/crypto.lm2#L5459):**
 
   ```lm2
-  crypto\libsodium\crypto_hash_sha512_final(state := input_state; out := input_out)
+  crypto\libsodium\crypto_hash_sha512_final(input_state input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_hash_sha512.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha512.h#L52)
+  Источник: [crypto_hash_sha512.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha512.h#L52) · [hash_sha512_cp.c:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_hash/sha512/cp/hash_sha512_cp.c#L261)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_4e1756a23d8a7cec).
 
 - [`crypto\crypto_hash_sha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L7940)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_hash_sha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L7940):**
 
   ```lm2
-  crypto\libsodium\crypto_hash_sha512_init(state := input_state)
+  crypto\libsodium\crypto_hash_sha512_init(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_hash_sha512.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha512.h#L42)
+  Источник: [crypto_hash_sha512.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha512.h#L42) · [hash_sha512_cp.c:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_hash/sha512/cp/hash_sha512_cp.c#L196)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_3ef79d7b64756e47).
 
 - [`crypto\crypto_hash_sha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6855)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_hash_sha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6855):**
 
   ```lm2
   crypto\libsodium\crypto_hash_sha512_statebytes()
@@ -1545,15 +1585,15 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_hash_sha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L5447)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_hash_sha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L5447):**
 
   ```lm2
-  crypto\libsodium\crypto_hash_sha512_update(state := input_state; in := input_in; inlen := input_inlen)
+  crypto\libsodium\crypto_hash_sha512_update(input_state input_in input_inlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_hash_sha512.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha512.h#L46)
+  Источник: [crypto_hash_sha512.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha512.h#L46) · [hash_sha512_cp.c:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_hash/sha512/cp/hash_sha512_cp.c#L211)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_92a09b6955b1f336).
 
@@ -1564,10 +1604,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_internal_sha256_process`](../../docs/core_catalog/bindings/crypto.lm2#L19017):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_internal_sha256_process(ctx := input_ctx; data := input_data)
+  crypto\mbedtls\mbedtls_internal_sha256_process(input_ctx input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1583,10 +1623,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_internal_sha512_process`](../../docs/core_catalog/bindings/crypto.lm2#L19170):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_internal_sha512_process(ctx := input_ctx; data := input_data)
+  crypto\mbedtls\mbedtls_internal_sha512_process(input_ctx input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1602,10 +1642,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   **Результат:** `0` об успехе.
   `1` при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_sha224_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10266):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha224_self_test(verbose := input_verbose)
+  crypto\mbedtls\mbedtls_sha224_self_test(input_verbose)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1641,6 +1681,14 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
+  **Форма вызова [`mbedtls_sha256`](../../docs/core_catalog/bindings/crypto.lm2#L12046):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_sha256(input_input input_ilen input_output input_is224)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [sha256.c:773](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/sha256.c#L773) · [sha256.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha256.h#L145)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0fcc607dc4263d4b).
@@ -1649,10 +1697,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   Эта function клонирует состояние context SHA-256 .
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_sha256_clone`](../../docs/core_catalog/bindings/crypto.lm2#L19001):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha256_clone(dst := input_dst; src := input_src)
+  crypto\mbedtls\mbedtls_sha256_clone(input_dst input_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1668,10 +1716,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_sha256_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19051):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha256_finish(ctx := input_ctx; output := input_output)
+  crypto\mbedtls\mbedtls_sha256_finish(input_ctx input_output)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1684,10 +1732,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   Эта function очищает context SHA-256 .
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_sha256_free`](../../docs/core_catalog/bindings/crypto.lm2#L21672):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha256_free(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_sha256_free(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1700,10 +1748,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   Эта function инициализирует context SHA-256 .
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_sha256_init`](../../docs/core_catalog/bindings/crypto.lm2#L21678):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha256_init(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_sha256_init(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1719,10 +1767,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   **Результат:** `0` об успехе.
   `1` при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_sha256_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10273):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha256_self_test(verbose := input_verbose)
+  crypto\mbedtls\mbedtls_sha256_self_test(input_verbose)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1738,10 +1786,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_sha256_starts`](../../docs/core_catalog/bindings/crypto.lm2#L19065):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha256_starts(ctx := input_ctx; is224 := input_is224)
+  crypto\mbedtls\mbedtls_sha256_starts(input_ctx input_is224)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1757,10 +1805,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_sha256_update`](../../docs/core_catalog/bindings/crypto.lm2#L19035):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha256_update(ctx := input_ctx; input := input_input; ilen := input_ilen)
+  crypto\mbedtls\mbedtls_sha256_update(input_ctx input_input input_ilen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1776,10 +1824,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   **Результат:** `0` об успехе.
   `1` при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_sha384_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10280):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha384_self_test(verbose := input_verbose)
+  crypto\mbedtls\mbedtls_sha384_self_test(input_verbose)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1795,10 +1843,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_sha512`](../../docs/core_catalog/bindings/crypto.lm2#L12065):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha512(input := input_input; ilen := input_ilen; output := input_output; is384 := input_is384)
+  crypto\mbedtls\mbedtls_sha512(input_input input_ilen input_output input_is384)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1811,10 +1859,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   Эта function клонирует состояние context SHA-512 .
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_sha512_clone`](../../docs/core_catalog/bindings/crypto.lm2#L19136):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha512_clone(dst := input_dst; src := input_src)
+  crypto\mbedtls\mbedtls_sha512_clone(input_dst input_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1830,10 +1878,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_sha512_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19186):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha512_finish(ctx := input_ctx; output := input_output)
+  crypto\mbedtls\mbedtls_sha512_finish(input_ctx input_output)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1846,10 +1894,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   Эта function очищает context SHA-512 .
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_sha512_free`](../../docs/core_catalog/bindings/crypto.lm2#L21706):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha512_free(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_sha512_free(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1862,10 +1910,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   Эта function инициализирует context SHA-512 .
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_sha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L21712):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha512_init(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_sha512_init(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1881,10 +1929,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   **Результат:** `0` об успехе.
   `1` при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_sha512_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10294):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha512_self_test(verbose := input_verbose)
+  crypto\mbedtls\mbedtls_sha512_self_test(input_verbose)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1900,10 +1948,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_sha512_starts`](../../docs/core_catalog/bindings/crypto.lm2#L19200):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha512_starts(ctx := input_ctx; is384 := input_is384)
+  crypto\mbedtls\mbedtls_sha512_starts(input_ctx input_is384)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1919,10 +1967,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_sha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L19154):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha512_update(ctx := input_ctx; input := input_input; ilen := input_ilen)
+  crypto\mbedtls\mbedtls_sha512_update(input_ctx input_input input_ilen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1944,21 +1992,21 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_hash_sha3256`](../../docs/core_catalog/bindings/crypto.lm2#L2886)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_hash_sha3256`](../../docs/core_catalog/bindings/crypto.lm2#L2886):**
 
   ```lm2
-  crypto\libsodium\crypto_hash_sha3256(out := input_out; in := input_in; inlen := input_inlen)
+  crypto\libsodium\crypto_hash_sha3256(input_out input_in input_inlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_hash_sha3.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha3.h#L28)
+  Источник: [crypto_hash_sha3.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha3.h#L28) · [hash_sha3.c:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_hash/sha3/hash_sha3.c#L153)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_d57bb3043ad5fbe9).
 
 - [`crypto\crypto_hash_sha3256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6830)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_hash_sha3256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6830):**
 
   ```lm2
   crypto\libsodium\crypto_hash_sha3256_bytes()
@@ -1972,35 +2020,35 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_hash_sha3256_final`](../../docs/core_catalog/bindings/crypto.lm2#L5407)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_hash_sha3256_final`](../../docs/core_catalog/bindings/crypto.lm2#L5407):**
 
   ```lm2
-  crypto\libsodium\crypto_hash_sha3256_final(state := input_state; out := input_out)
+  crypto\libsodium\crypto_hash_sha3256_final(input_state input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_hash_sha3.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha3.h#L42)
+  Источник: [crypto_hash_sha3.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha3.h#L42) · [hash_sha3.c:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_hash/sha3/hash_sha3.c#L147)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_89104bc4c8b0a7df).
 
 - [`crypto\crypto_hash_sha3256_init`](../../docs/core_catalog/bindings/crypto.lm2#L7920)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_hash_sha3256_init`](../../docs/core_catalog/bindings/crypto.lm2#L7920):**
 
   ```lm2
-  crypto\libsodium\crypto_hash_sha3256_init(state := input_state)
+  crypto\libsodium\crypto_hash_sha3256_init(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_hash_sha3.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha3.h#L32)
+  Источник: [crypto_hash_sha3.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha3.h#L32) · [hash_sha3.c:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_hash/sha3/hash_sha3.c#L132)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_086b121892e32ee7).
 
 - [`crypto\crypto_hash_sha3256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6835)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_hash_sha3256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6835):**
 
   ```lm2
   crypto\libsodium\crypto_hash_sha3256_statebytes()
@@ -2014,35 +2062,35 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_hash_sha3256_update`](../../docs/core_catalog/bindings/crypto.lm2#L5395)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_hash_sha3256_update`](../../docs/core_catalog/bindings/crypto.lm2#L5395):**
 
   ```lm2
-  crypto\libsodium\crypto_hash_sha3256_update(state := input_state; in := input_in; inlen := input_inlen)
+  crypto\libsodium\crypto_hash_sha3256_update(input_state input_in input_inlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_hash_sha3.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha3.h#L36)
+  Источник: [crypto_hash_sha3.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha3.h#L36) · [hash_sha3.c:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_hash/sha3/hash_sha3.c#L140)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_30b164620f72ae91).
 
 - [`crypto\crypto_hash_sha3512`](../../docs/core_catalog/bindings/crypto.lm2#L2893)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_hash_sha3512`](../../docs/core_catalog/bindings/crypto.lm2#L2893):**
 
   ```lm2
-  crypto\libsodium\crypto_hash_sha3512(out := input_out; in := input_in; inlen := input_inlen)
+  crypto\libsodium\crypto_hash_sha3512(input_out input_in input_inlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_hash_sha3.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha3.h#L58)
+  Источник: [crypto_hash_sha3.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha3.h#L58) · [hash_sha3.c:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_hash/sha3/hash_sha3.c#L199)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_0407636f120105f4).
 
 - [`crypto\crypto_hash_sha3512_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6840)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_hash_sha3512_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6840):**
 
   ```lm2
   crypto\libsodium\crypto_hash_sha3512_bytes()
@@ -2056,35 +2104,35 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_hash_sha3512_final`](../../docs/core_catalog/bindings/crypto.lm2#L5433)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_hash_sha3512_final`](../../docs/core_catalog/bindings/crypto.lm2#L5433):**
 
   ```lm2
-  crypto\libsodium\crypto_hash_sha3512_final(state := input_state; out := input_out)
+  crypto\libsodium\crypto_hash_sha3512_final(input_state input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_hash_sha3.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha3.h#L72)
+  Источник: [crypto_hash_sha3.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha3.h#L72) · [hash_sha3.c:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_hash/sha3/hash_sha3.c#L193)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_5a0870bf61a990a1).
 
 - [`crypto\crypto_hash_sha3512_init`](../../docs/core_catalog/bindings/crypto.lm2#L7930)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_hash_sha3512_init`](../../docs/core_catalog/bindings/crypto.lm2#L7930):**
 
   ```lm2
-  crypto\libsodium\crypto_hash_sha3512_init(state := input_state)
+  crypto\libsodium\crypto_hash_sha3512_init(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_hash_sha3.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha3.h#L62)
+  Источник: [crypto_hash_sha3.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha3.h#L62) · [hash_sha3.c:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_hash/sha3/hash_sha3.c#L178)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_3305ed985fa3d92e).
 
 - [`crypto\crypto_hash_sha3512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6845)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_hash_sha3512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6845):**
 
   ```lm2
   crypto\libsodium\crypto_hash_sha3512_statebytes()
@@ -2098,15 +2146,15 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_hash_sha3512_update`](../../docs/core_catalog/bindings/crypto.lm2#L5421)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_hash_sha3512_update`](../../docs/core_catalog/bindings/crypto.lm2#L5421):**
 
   ```lm2
-  crypto\libsodium\crypto_hash_sha3512_update(state := input_state; in := input_in; inlen := input_inlen)
+  crypto\libsodium\crypto_hash_sha3512_update(input_state input_in input_inlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_hash_sha3.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha3.h#L66)
+  Источник: [crypto_hash_sha3.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha3.h#L66) · [hash_sha3.c:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_hash/sha3/hash_sha3.c#L186)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_868943eed543030f).
 
@@ -2117,10 +2165,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_sha3`](../../docs/core_catalog/bindings/crypto.lm2#L13096):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha3(id := input_id; input := input_input; ilen := input_ilen; output := input_output; olen := input_olen)
+  crypto\mbedtls\mbedtls_sha3(input_id input_input input_ilen input_output input_olen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2133,10 +2181,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   Эта function клонирует состояние context SHA-3 .
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_sha3_clone`](../../docs/core_catalog/bindings/crypto.lm2#L19077):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha3_clone(dst := input_dst; src := input_src)
+  crypto\mbedtls\mbedtls_sha3_clone(input_dst input_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2152,10 +2200,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_sha3_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19124):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha3_finish(ctx := input_ctx; output := input_output; olen := input_olen)
+  crypto\mbedtls\mbedtls_sha3_finish(input_ctx input_output input_olen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2168,10 +2216,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   Эта function очищает context SHA-3 .
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_sha3_free`](../../docs/core_catalog/bindings/crypto.lm2#L21689):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha3_free(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_sha3_free(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2184,10 +2232,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   Эта function инициализирует context SHA-3 .
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_sha3_init`](../../docs/core_catalog/bindings/crypto.lm2#L21695):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha3_init(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_sha3_init(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2202,10 +2250,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   **Результат:** 0 в случае успеха или 1, если тест не пройден.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_sha3_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10287):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha3_self_test(verbose := input_verbose)
+  crypto\mbedtls\mbedtls_sha3_self_test(input_verbose)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2221,10 +2269,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_sha3_starts`](../../docs/core_catalog/bindings/crypto.lm2#L19107):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha3_starts(ctx := input_ctx; id := input_id)
+  crypto\mbedtls\mbedtls_sha3_starts(input_ctx input_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2240,10 +2288,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_sha3_update`](../../docs/core_catalog/bindings/crypto.lm2#L19093):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha3_update(ctx := input_ctx; input := input_input; ilen := input_ilen)
+  crypto\mbedtls\mbedtls_sha3_update(input_ctx input_input input_ilen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2264,10 +2312,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_shorthash`](../../docs/core_catalog/bindings/crypto.lm2#L3714)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_shorthash`](../../docs/core_catalog/bindings/crypto.lm2#L3714):**
 
   ```lm2
-  crypto\libsodium\crypto_shorthash(out := input_out; in := input_in; inlen := input_inlen; k := input_k)
+  crypto\libsodium\crypto_shorthash(input_out input_in input_inlen input_k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2278,7 +2326,7 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_shorthash_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7582)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_shorthash_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7582):**
 
   ```lm2
   crypto\libsodium\crypto_shorthash_bytes()
@@ -2292,7 +2340,7 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_shorthash_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7587)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_shorthash_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7587):**
 
   ```lm2
   crypto\libsodium\crypto_shorthash_keybytes()
@@ -2306,10 +2354,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_shorthash_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2100)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_shorthash_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2100):**
 
   ```lm2
-  crypto\libsodium\crypto_shorthash_keygen(k := input_k)
+  crypto\libsodium\crypto_shorthash_keygen(input_k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2320,7 +2368,7 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_shorthash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6135)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_shorthash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6135):**
 
   ```lm2
   crypto\libsodium\crypto_shorthash_primitive()
@@ -2334,10 +2382,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_shorthash_siphash24`](../../docs/core_catalog/bindings/crypto.lm2#L3722)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_shorthash_siphash24`](../../docs/core_catalog/bindings/crypto.lm2#L3722):**
 
   ```lm2
-  crypto\libsodium\crypto_shorthash_siphash24(out := input_out; in := input_in; inlen := input_inlen; k := input_k)
+  crypto\libsodium\crypto_shorthash_siphash24(input_out input_in input_inlen input_k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2350,7 +2398,7 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   -- 64-битовый вывод --
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_shorthash_siphash24_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7593):**
 
   ```lm2
   crypto\libsodium\crypto_shorthash_siphash24_bytes()
@@ -2364,7 +2412,7 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_shorthash_siphash24_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7598)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_shorthash_siphash24_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7598):**
 
   ```lm2
   crypto\libsodium\crypto_shorthash_siphash24_keybytes()
@@ -2378,10 +2426,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_shorthash_siphashx24`](../../docs/core_catalog/bindings/crypto.lm2#L3730)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_shorthash_siphashx24`](../../docs/core_catalog/bindings/crypto.lm2#L3730):**
 
   ```lm2
-  crypto\libsodium\crypto_shorthash_siphashx24(out := input_out; in := input_in; inlen := input_inlen; k := input_k)
+  crypto\libsodium\crypto_shorthash_siphashx24(input_out input_in input_inlen input_k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2394,7 +2442,7 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   -- 128-битовый вывод --
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_shorthash_siphashx24_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7604):**
 
   ```lm2
   crypto\libsodium\crypto_shorthash_siphashx24_bytes()
@@ -2408,7 +2456,7 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_shorthash_siphashx24_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7609)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_shorthash_siphashx24_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7609):**
 
   ```lm2
   crypto\libsodium\crypto_shorthash_siphashx24_keybytes()
@@ -2432,10 +2480,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_xof_shake128`](../../docs/core_catalog/bindings/crypto.lm2#L4538)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_xof_shake128`](../../docs/core_catalog/bindings/crypto.lm2#L4538):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_shake128(out := input_out; outlen := input_outlen; in := input_in; inlen := input_inlen)
+  crypto\libsodium\crypto_xof_shake128(input_out input_outlen input_in input_inlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2446,7 +2494,7 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_xof_shake128_blockbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7811)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_xof_shake128_blockbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7811):**
 
   ```lm2
   crypto\libsodium\crypto_xof_shake128_blockbytes()
@@ -2460,7 +2508,7 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_xof_shake128_domain_standard`](../../docs/core_catalog/bindings/crypto.lm2#L6173)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_xof_shake128_domain_standard`](../../docs/core_catalog/bindings/crypto.lm2#L6173):**
 
   ```lm2
   crypto\libsodium\crypto_xof_shake128_domain_standard()
@@ -2474,10 +2522,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_xof_shake128_init`](../../docs/core_catalog/bindings/crypto.lm2#L7979)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_xof_shake128_init`](../../docs/core_catalog/bindings/crypto.lm2#L7979):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_shake128_init(state := input_state)
+  crypto\libsodium\crypto_xof_shake128_init(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2488,10 +2536,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_xof_shake128_init_with_domain`](../../docs/core_catalog/bindings/crypto.lm2#L5817)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_xof_shake128_init_with_domain`](../../docs/core_catalog/bindings/crypto.lm2#L5817):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_shake128_init_with_domain(state := input_state; domain := input_domain)
+  crypto\libsodium\crypto_xof_shake128_init_with_domain(input_state input_domain)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2502,10 +2550,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_xof_shake128_squeeze`](../../docs/core_catalog/bindings/crypto.lm2#L5805)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_xof_shake128_squeeze`](../../docs/core_catalog/bindings/crypto.lm2#L5805):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_shake128_squeeze(state := input_state; out := input_out; outlen := input_outlen)
+  crypto\libsodium\crypto_xof_shake128_squeeze(input_state input_out input_outlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2516,7 +2564,7 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_xof_shake128_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7816)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_xof_shake128_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7816):**
 
   ```lm2
   crypto\libsodium\crypto_xof_shake128_statebytes()
@@ -2530,10 +2578,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_xof_shake128_update`](../../docs/core_catalog/bindings/crypto.lm2#L5791)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_xof_shake128_update`](../../docs/core_catalog/bindings/crypto.lm2#L5791):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_shake128_update(state := input_state; in := input_in; inlen := input_inlen)
+  crypto\libsodium\crypto_xof_shake128_update(input_state input_in input_inlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2546,10 +2594,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   Одноразовый API
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_xof_shake256`](../../docs/core_catalog/bindings/crypto.lm2#L4547):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_shake256(out := input_out; outlen := input_outlen; in := input_in; inlen := input_inlen)
+  crypto\libsodium\crypto_xof_shake256(input_out input_outlen input_in input_inlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2560,7 +2608,7 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_xof_shake256_blockbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7821)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_xof_shake256_blockbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7821):**
 
   ```lm2
   crypto\libsodium\crypto_xof_shake256_blockbytes()
@@ -2574,7 +2622,7 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_xof_shake256_domain_standard`](../../docs/core_catalog/bindings/crypto.lm2#L6178)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_xof_shake256_domain_standard`](../../docs/core_catalog/bindings/crypto.lm2#L6178):**
 
   ```lm2
   crypto\libsodium\crypto_xof_shake256_domain_standard()
@@ -2590,10 +2638,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   Потоковая передача API со стандартным доменом
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_xof_shake256_init`](../../docs/core_catalog/bindings/crypto.lm2#L7990):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_shake256_init(state := input_state)
+  crypto\libsodium\crypto_xof_shake256_init(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2606,10 +2654,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   Потоковая передача API с личным доменом
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_xof_shake256_init_with_domain`](../../docs/core_catalog/bindings/crypto.lm2#L5858):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_shake256_init_with_domain(state := input_state; domain := input_domain)
+  crypto\libsodium\crypto_xof_shake256_init_with_domain(input_state input_domain)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2620,10 +2668,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_xof_shake256_squeeze`](../../docs/core_catalog/bindings/crypto.lm2#L5845)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_xof_shake256_squeeze`](../../docs/core_catalog/bindings/crypto.lm2#L5845):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_shake256_squeeze(state := input_state; out := input_out; outlen := input_outlen)
+  crypto\libsodium\crypto_xof_shake256_squeeze(input_state input_out input_outlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2634,7 +2682,7 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_xof_shake256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7826)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_xof_shake256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7826):**
 
   ```lm2
   crypto\libsodium\crypto_xof_shake256_statebytes()
@@ -2648,10 +2696,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_xof_shake256_update`](../../docs/core_catalog/bindings/crypto.lm2#L5831)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_xof_shake256_update`](../../docs/core_catalog/bindings/crypto.lm2#L5831):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_shake256_update(state := input_state; in := input_in; inlen := input_inlen)
+  crypto\libsodium\crypto_xof_shake256_update(input_state input_in input_inlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2664,10 +2712,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   Одноразовый API
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_xof_turboshake128`](../../docs/core_catalog/bindings/crypto.lm2#L4556):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_turboshake128(out := input_out; outlen := input_outlen; in := input_in; inlen := input_inlen)
+  crypto\libsodium\crypto_xof_turboshake128(input_out input_outlen input_in input_inlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2678,7 +2726,7 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_xof_turboshake128_blockbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7831)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_xof_turboshake128_blockbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7831):**
 
   ```lm2
   crypto\libsodium\crypto_xof_turboshake128_blockbytes()
@@ -2692,7 +2740,7 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_xof_turboshake128_domain_standard`](../../docs/core_catalog/bindings/crypto.lm2#L6183)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_xof_turboshake128_domain_standard`](../../docs/core_catalog/bindings/crypto.lm2#L6183):**
 
   ```lm2
   crypto\libsodium\crypto_xof_turboshake128_domain_standard()
@@ -2708,10 +2756,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   Потоковая передача API со стандартным доменом
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_xof_turboshake128_init`](../../docs/core_catalog/bindings/crypto.lm2#L8001):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_turboshake128_init(state := input_state)
+  crypto\libsodium\crypto_xof_turboshake128_init(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2724,10 +2772,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   Потоковая передача API с личным доменом
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_xof_turboshake128_init_with_domain`](../../docs/core_catalog/bindings/crypto.lm2#L5899):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_turboshake128_init_with_domain(state := input_state; domain := input_domain)
+  crypto\libsodium\crypto_xof_turboshake128_init_with_domain(input_state input_domain)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2738,10 +2786,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_xof_turboshake128_squeeze`](../../docs/core_catalog/bindings/crypto.lm2#L5886)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_xof_turboshake128_squeeze`](../../docs/core_catalog/bindings/crypto.lm2#L5886):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_turboshake128_squeeze(state := input_state; out := input_out; outlen := input_outlen)
+  crypto\libsodium\crypto_xof_turboshake128_squeeze(input_state input_out input_outlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2752,7 +2800,7 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_xof_turboshake128_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7836)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_xof_turboshake128_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7836):**
 
   ```lm2
   crypto\libsodium\crypto_xof_turboshake128_statebytes()
@@ -2766,10 +2814,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_xof_turboshake128_update`](../../docs/core_catalog/bindings/crypto.lm2#L5872)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_xof_turboshake128_update`](../../docs/core_catalog/bindings/crypto.lm2#L5872):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_turboshake128_update(state := input_state; in := input_in; inlen := input_inlen)
+  crypto\libsodium\crypto_xof_turboshake128_update(input_state input_in input_inlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2782,10 +2830,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   Одноразовый API
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_xof_turboshake256`](../../docs/core_catalog/bindings/crypto.lm2#L4565):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_turboshake256(out := input_out; outlen := input_outlen; in := input_in; inlen := input_inlen)
+  crypto\libsodium\crypto_xof_turboshake256(input_out input_outlen input_in input_inlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2796,7 +2844,7 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_xof_turboshake256_blockbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7841)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_xof_turboshake256_blockbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7841):**
 
   ```lm2
   crypto\libsodium\crypto_xof_turboshake256_blockbytes()
@@ -2810,7 +2858,7 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_xof_turboshake256_domain_standard`](../../docs/core_catalog/bindings/crypto.lm2#L6188)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_xof_turboshake256_domain_standard`](../../docs/core_catalog/bindings/crypto.lm2#L6188):**
 
   ```lm2
   crypto\libsodium\crypto_xof_turboshake256_domain_standard()
@@ -2826,10 +2874,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   Потоковая передача API со стандартным доменом
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_xof_turboshake256_init`](../../docs/core_catalog/bindings/crypto.lm2#L8012):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_turboshake256_init(state := input_state)
+  crypto\libsodium\crypto_xof_turboshake256_init(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2842,10 +2890,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   Потоковая передача API с личным доменом
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_xof_turboshake256_init_with_domain`](../../docs/core_catalog/bindings/crypto.lm2#L5940):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_turboshake256_init_with_domain(state := input_state; domain := input_domain)
+  crypto\libsodium\crypto_xof_turboshake256_init_with_domain(input_state input_domain)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2856,10 +2904,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_xof_turboshake256_squeeze`](../../docs/core_catalog/bindings/crypto.lm2#L5927)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_xof_turboshake256_squeeze`](../../docs/core_catalog/bindings/crypto.lm2#L5927):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_turboshake256_squeeze(state := input_state; out := input_out; outlen := input_outlen)
+  crypto\libsodium\crypto_xof_turboshake256_squeeze(input_state input_out input_outlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2870,7 +2918,7 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_xof_turboshake256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7846)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_xof_turboshake256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7846):**
 
   ```lm2
   crypto\libsodium\crypto_xof_turboshake256_statebytes()
@@ -2884,10 +2932,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_xof_turboshake256_update`](../../docs/core_catalog/bindings/crypto.lm2#L5913)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_xof_turboshake256_update`](../../docs/core_catalog/bindings/crypto.lm2#L5913):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_turboshake256_update(state := input_state; in := input_in; inlen := input_inlen)
+  crypto\libsodium\crypto_xof_turboshake256_update(input_state input_in input_inlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2912,10 +2960,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   **Результат:** 0 в случае успеха
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_internal_md5_process`](../../docs/core_catalog/bindings/crypto.lm2#L17237):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_internal_md5_process(ctx := input_ctx; data := input_data)
+  crypto\mbedtls\mbedtls_internal_md5_process(input_ctx input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2930,10 +2978,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   **Результат:** 0 в случае успеха
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_md5`](../../docs/core_catalog/bindings/crypto.lm2#L12081):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md5(input := input_input; ilen := input_ilen; output := input_output)
+  crypto\mbedtls\mbedtls_md5(input_input input_ilen input_output)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2946,10 +2994,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   Клонировать (состояние) context MD5
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_md5_clone`](../../docs/core_catalog/bindings/crypto.lm2#L17207):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md5_clone(dst := input_dst; src := input_src)
+  crypto\mbedtls\mbedtls_md5_clone(input_dst input_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2964,10 +3012,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   **Результат:** 0 в случае успеха
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_md5_finish`](../../docs/core_catalog/bindings/crypto.lm2#L17251):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md5_finish(ctx := input_ctx; output := input_output)
+  crypto\mbedtls\mbedtls_md5_finish(input_ctx input_output)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2980,10 +3028,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   Очистить context MD5
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_md5_free`](../../docs/core_catalog/bindings/crypto.lm2#L21377):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md5_free(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_md5_free(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2996,10 +3044,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   Инициализировать context MD5
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_md5_init`](../../docs/core_catalog/bindings/crypto.lm2#L21383):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md5_init(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_md5_init(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3014,10 +3062,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   **Результат:** 0 в случае успеха или 1, если тест не пройден.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_md5_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10203):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md5_self_test(verbose := input_verbose)
+  crypto\mbedtls\mbedtls_md5_self_test(input_verbose)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3032,10 +3080,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   **Результат:** 0 в случае успеха
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_md5_starts`](../../docs/core_catalog/bindings/crypto.lm2#L21368):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md5_starts(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_md5_starts(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3050,10 +3098,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   **Результат:** 0 в случае успеха
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_md5_update`](../../docs/core_catalog/bindings/crypto.lm2#L17223):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md5_update(ctx := input_ctx; input := input_input; ilen := input_ilen)
+  crypto\mbedtls\mbedtls_md5_update(input_ctx input_input input_ilen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3079,10 +3127,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_internal_sha1_process`](../../docs/core_catalog/bindings/crypto.lm2#L18974):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_internal_sha1_process(ctx := input_ctx; data := input_data)
+  crypto\mbedtls\mbedtls_internal_sha1_process(input_ctx input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3098,10 +3146,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_sha1`](../../docs/core_catalog/bindings/crypto.lm2#L12026):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha1(input := input_input; ilen := input_ilen; output := input_output)
+  crypto\mbedtls\mbedtls_sha1(input_input input_ilen input_output)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3114,10 +3162,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   Эта function клонирует состояние context SHA-1 .
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_sha1_clone`](../../docs/core_catalog/bindings/crypto.lm2#L18942):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha1_clone(dst := input_dst; src := input_src)
+  crypto\mbedtls\mbedtls_sha1_clone(input_dst input_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3133,10 +3181,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_sha1_finish`](../../docs/core_catalog/bindings/crypto.lm2#L18989):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha1_finish(ctx := input_ctx; output := input_output)
+  crypto\mbedtls\mbedtls_sha1_finish(input_ctx input_output)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3149,10 +3197,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   Эта function очищает context SHA-1 .
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_sha1_free`](../../docs/core_catalog/bindings/crypto.lm2#L21655):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha1_free(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_sha1_free(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3165,10 +3213,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   Эта function инициализирует context SHA-1 .
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_sha1_init`](../../docs/core_catalog/bindings/crypto.lm2#L21661):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha1_init(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_sha1_init(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3184,10 +3232,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   **Результат:** `0` об успехе.
   `1` при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_sha1_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10259):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha1_self_test(verbose := input_verbose)
+  crypto\mbedtls\mbedtls_sha1_self_test(input_verbose)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3203,10 +3251,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_sha1_starts`](../../docs/core_catalog/bindings/crypto.lm2#L21645):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha1_starts(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_sha1_starts(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3222,10 +3270,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_sha1_update`](../../docs/core_catalog/bindings/crypto.lm2#L18959):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha1_update(ctx := input_ctx; input := input_input; ilen := input_ilen)
+  crypto\mbedtls\mbedtls_sha1_update(input_ctx input_input input_ilen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3245,10 +3293,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_core_keccak1600_extract_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L2397)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_core_keccak1600_extract_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L2397):**
 
   ```lm2
-  crypto\libsodium\crypto_core_keccak1600_extract_bytes(state := input_state; bytes := input_bytes; offset := input_offset; length := input_length)
+  crypto\libsodium\crypto_core_keccak1600_extract_bytes(input_state input_bytes input_offset input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3259,10 +3307,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_core_keccak1600_init`](../../docs/core_catalog/bindings/crypto.lm2#L7890)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_core_keccak1600_init`](../../docs/core_catalog/bindings/crypto.lm2#L7890):**
 
   ```lm2
-  crypto\libsodium\crypto_core_keccak1600_init(state := input_state)
+  crypto\libsodium\crypto_core_keccak1600_init(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3273,10 +3321,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_core_keccak1600_permute_12`](../../docs/core_catalog/bindings/crypto.lm2#L7895)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_core_keccak1600_permute_12`](../../docs/core_catalog/bindings/crypto.lm2#L7895):**
 
   ```lm2
-  crypto\libsodium\crypto_core_keccak1600_permute_12(state := input_state)
+  crypto\libsodium\crypto_core_keccak1600_permute_12(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3287,10 +3335,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_core_keccak1600_permute_24`](../../docs/core_catalog/bindings/crypto.lm2#L7900)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_core_keccak1600_permute_24`](../../docs/core_catalog/bindings/crypto.lm2#L7900):**
 
   ```lm2
-  crypto\libsodium\crypto_core_keccak1600_permute_24(state := input_state)
+  crypto\libsodium\crypto_core_keccak1600_permute_24(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3301,7 +3349,7 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_core_keccak1600_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6650)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_core_keccak1600_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6650):**
 
   ```lm2
   crypto\libsodium\crypto_core_keccak1600_statebytes()
@@ -3315,10 +3363,10 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
 - [`crypto\crypto_core_keccak1600_xor_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L5247)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_core_keccak1600_xor_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L5247):**
 
   ```lm2
-  crypto\libsodium\crypto_core_keccak1600_xor_bytes(state := input_state; bytes := input_bytes; offset := input_offset; length := input_length)
+  crypto\libsodium\crypto_core_keccak1600_xor_bytes(input_state input_bytes input_offset input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

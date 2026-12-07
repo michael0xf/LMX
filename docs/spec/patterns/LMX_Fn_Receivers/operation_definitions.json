@@ -153,7 +153,7 @@
     },
     {
       "name": "->",
-      "signature": "`->`(inputTypes...; resultType)",
+      "signature": "`->`(inputTypes..., resultType)",
       "scope": "ordered TYPE tokens, result last; one result TYPE constructs a nullary signature",
       "variants": [
         {
@@ -253,7 +253,7 @@
     },
     {
       "name": "apply",
-      "signature": "apply(operation; args)",
+      "signature": "apply(operation args)",
       "scope": "arbitrary actual record vector; result record including explicit void",
       "variants": [
         {
@@ -303,7 +303,7 @@
     },
     {
       "name": "partial",
-      "signature": "partial(operation; prefix)",
+      "signature": "partial(operation prefix)",
       "scope": "prefix 0..N; exact residual signature, complete prefix yields thunk",
       "variants": [
         {
@@ -358,7 +358,7 @@
     },
     {
       "name": "uncurry",
-      "signature": "uncurry(operation; contract; failures)",
+      "signature": "uncurry(operation contract failures)",
       "scope": "explicit full target contract and stage failures, callable result preserved",
       "variants": [
         {
@@ -468,7 +468,7 @@
     },
     {
       "name": "compose",
-      "signature": "compose(outer; inner)",
+      "signature": "compose(outer inner)",
       "scope": "inner arbitrary arity; outer consumes its one result; exact final R",
       "variants": [
         {
@@ -568,7 +568,7 @@
     },
     {
       "name": "map",
-      "signature": "map(items; transform)",
+      "signature": "map(items transform)",
       "scope": "universal sequence, ordinary callback admission/defaults, result reference vector",
       "variants": [
         {
@@ -618,7 +618,7 @@
     },
     {
       "name": "filter",
-      "signature": "filter(items; accepts)",
+      "signature": "filter(items accepts)",
       "scope": "universal sequence; stable storage-preserving selection and int predicate",
       "variants": [
         {
@@ -668,7 +668,7 @@
     },
     {
       "name": "foldl",
-      "signature": "foldl(items; seed; step)",
+      "signature": "foldl(items seed step)",
       "scope": "left fold over any accumulator/item/result records",
       "variants": [
         {
@@ -718,7 +718,7 @@
     },
     {
       "name": "zip",
-      "signature": "zip(first; second)",
+      "signature": "zip(first second)",
       "scope": "pairs of typed records, min length",
       "variants": [
         {
@@ -768,7 +768,7 @@
     },
     {
       "name": "zipWith",
-      "signature": "zipWith(first; second; combine)",
+      "signature": "zipWith(first second combine)",
       "scope": "arbitrary binary callback types, result records",
       "variants": [
         {
@@ -818,7 +818,7 @@
     },
     {
       "name": "scanl",
-      "signature": "scanl(items; seed; step)",
+      "signature": "scanl(items seed step)",
       "scope": "seeded scan, n+1 records; accumulator type not hardwired",
       "variants": [
         {
@@ -868,7 +868,7 @@
     },
     {
       "name": "bind",
-      "signature": "bind(input; next)",
+      "signature": "bind(input next)",
       "scope": "Maybe of any typed record; next gets actual payload value",
       "variants": [
         {
@@ -981,7 +981,7 @@
     },
     {
       "name": "traverse",
-      "signature": "traverse(items; next)",
+      "signature": "traverse(items next)",
       "scope": "Maybe of direct Structure record vector; stop at first absence",
       "variants": [
         {
@@ -1031,7 +1031,7 @@
     },
     {
       "name": "memoize",
-      "signature": "memoize(operation; sameKey=0)",
+      "signature": "memoize(operation, sameKey=0)",
       "scope": "Memoize accepted snapshots using shared ordinary/deep Array equality or an explicit comparator",
       "variants": [
         {
@@ -1082,7 +1082,7 @@
     {
       "name": "fix",
       "signature": "fix(operation)",
-      "scope": "F(self;T0..Tn)->R becomes T0..Tn->R",
+      "scope": "F(self, T0..Tn)->R becomes T0..Tn->R",
       "variants": [
         {
           "family": "default",
@@ -1131,7 +1131,7 @@
     },
     {
       "name": "select",
-      "signature": "select(source; indices)",
+      "signature": "select(source indices)",
       "scope": "actual-type selection preserving dense/reference profile",
       "variants": [
         {
@@ -1181,7 +1181,7 @@
     },
     {
       "name": "omit",
-      "signature": "omit(source; indices)",
+      "signature": "omit(source indices)",
       "scope": "actual-type omissions preserving dense/reference profile",
       "variants": [
         {
@@ -1231,7 +1231,7 @@
     },
     {
       "name": "rename",
-      "signature": "rename(source; indices; labels)",
+      "signature": "rename(source indices labels)",
       "scope": "one graph copy then canonical field names updated",
       "variants": [
         {
@@ -1281,7 +1281,7 @@
     },
     {
       "name": "reorder",
-      "signature": "reorder(source; permutation)",
+      "signature": "reorder(source permutation)",
       "scope": "full checked permutation, any field value types",
       "variants": [
         {
@@ -1331,7 +1331,7 @@
     },
     {
       "name": "project",
-      "signature": "project(source; indices)",
+      "signature": "project(source indices)",
       "scope": "one shared graph copy of selected fields",
       "variants": [
         {
@@ -1381,8 +1381,8 @@
     },
     {
       "name": "defaults",
-      "signature": "defaults(source; fallback)",
-      "scope": "merge(fallback; source), existing presence including uninit wins",
+      "signature": "defaults(source fallback)",
+      "scope": "merge(fallback source), existing presence including uninit wins",
       "variants": [
         {
           "family": "default",
@@ -1431,7 +1431,7 @@
     },
     {
       "name": "diff",
-      "signature": "diff(before; after)",
+      "signature": "diff(before after)",
       "scope": "identity-vector patch, not deep payload equality",
       "variants": [
         {
@@ -1481,7 +1481,7 @@
     },
     {
       "name": "patch",
-      "signature": "patch(source; change)",
+      "signature": "patch(source change)",
       "scope": "prevalidated identity-vector patch in fresh container",
       "variants": [
         {
@@ -1531,7 +1531,7 @@
     },
     {
       "name": "bindFields",
-      "signature": "bindFields(operation; bindings)",
+      "signature": "bindFields(operation bindings)",
       "scope": "DATA defaults through merge; residual input positions not removed",
       "variants": [
         {
@@ -1581,7 +1581,7 @@
     },
     {
       "name": "derive",
-      "signature": "derive(base; extension)",
+      "signature": "derive(base extension)",
       "scope": "ordinary merge composition",
       "variants": [
         {
@@ -1681,7 +1681,7 @@
     },
     {
       "name": "groupBy",
-      "signature": "groupBy(items; keyOf=0; sameKey=0)",
+      "signature": "groupBy(items, keyOf=0, sameKey=0)",
       "scope": "stable grouping; optional identity projection and shared equality, each key computed once",
       "variants": [
         {
@@ -1881,7 +1881,7 @@
     },
     {
       "name": "repeat",
-      "signature": "repeat(operation; count; args=())",
+      "signature": "repeat(operation, count, args=())",
       "scope": "count calls with arbitrary typed actual vector; result records",
       "variants": [
         {
@@ -1931,7 +1931,7 @@
     },
     {
       "name": "runUntil",
-      "signature": "runUntil(step; finished; initial)",
+      "signature": "runUntil(step finished initial)",
       "scope": "record state; step then predicate, no fixed payload type",
       "variants": [
         {
@@ -1981,7 +1981,7 @@
     },
     {
       "name": "retryCall",
-      "signature": "retryCall(operation; attempts; args=())",
+      "signature": "retryCall(operation, attempts, args=())",
       "scope": "finite attempts, declared failures retained in FxCallFailure envelope",
       "variants": [
         {
@@ -2031,7 +2031,7 @@
     },
     {
       "name": "bracket",
-      "signature": "bracket(acquire; release; action; arguments=())",
+      "signature": "bracket(acquire, release, action, arguments=())",
       "scope": "any resource/result; finally release; arbitrary extra action inputs",
       "variants": [
         {
@@ -2096,7 +2096,7 @@
     },
     {
       "name": "recover",
-      "signature": "recover(operation; handler)",
+      "signature": "recover(operation handler)",
       "scope": "exact signature; handler(name,payload,actualVector) -> R",
       "variants": [
         {
@@ -2146,7 +2146,7 @@
     },
     {
       "name": "adapter",
-      "signature": "adapter(operation; before; after; contract)",
+      "signature": "adapter(operation before after contract)",
       "scope": "arbitrary external/internal arity, explicit new exact contract",
       "variants": [
         {
@@ -2196,7 +2196,7 @@
     },
     {
       "name": "permute",
-      "signature": "permute(operation; permutation)",
+      "signature": "permute(operation permutation)",
       "scope": "arbitrary N, reorder interface and actuals together",
       "variants": [
         {
@@ -2246,7 +2246,7 @@
     },
     {
       "name": "overload",
-      "signature": "overload(candidates; accepts; contract)",
+      "signature": "overload(candidates accepts contract)",
       "scope": "explicit pure predicates, exactly one branch, full external signature",
       "variants": [
         {
@@ -2346,7 +2346,7 @@
     },
     {
       "name": "guard",
-      "signature": "guard(operation; accepts)",
+      "signature": "guard(operation accepts)",
       "scope": "same exact signature with precondition over all actuals",
       "variants": [
         {
@@ -2396,7 +2396,7 @@
     },
     {
       "name": "trace",
-      "signature": "trace(operation; sink)",
+      "signature": "trace(operation sink)",
       "scope": "arbitrary signature, events retain typed args/result/void distinction",
       "variants": [
         {
@@ -2446,7 +2446,7 @@
     },
     {
       "name": "contract",
-      "signature": "contract(operation; pre; post)",
+      "signature": "contract(operation pre post)",
       "scope": "same signature, pre(args), post(args,result) or post(args) for void",
       "variants": [
         {
@@ -2496,7 +2496,7 @@
     },
     {
       "name": "composeData",
-      "signature": "composeData(code; overlay)",
+      "signature": "composeData(code overlay)",
       "scope": "merge actual parent DATA with explicit data overlay",
       "variants": [
         {
@@ -2546,7 +2546,7 @@
     },
     {
       "name": "record",
-      "signature": "record(left; right=())",
+      "signature": "record(left, right=())",
       "scope": "suffix value capture; pointer to typed record, no value dereference",
       "variants": [
         {
@@ -2996,7 +2996,7 @@
     },
     {
       "name": "range",
-      "signature": "range(start; stop; step=1) / range(start; stop; step; profile)",
+      "signature": "range(start, stop, step=1) / range(start stop step profile)",
       "scope": "dense int range, stop excluded, checked extent",
       "variants": [
         {
@@ -3072,7 +3072,7 @@
     },
     {
       "name": "slice",
-      "signature": "slice(source; begin; end)",
+      "signature": "slice(source begin end)",
       "scope": "validated half-open selection preserving actual storage profile",
       "variants": [
         {
@@ -3222,7 +3222,7 @@
     },
     {
       "name": "compress",
-      "signature": "compress(source; mask)",
+      "signature": "compress(source mask)",
       "scope": "same-length int truth mask; stable profile-preserving selection",
       "variants": [
         {
@@ -3272,7 +3272,7 @@
     },
     {
       "name": "any",
-      "signature": "any(items; accepts)",
+      "signature": "any(items accepts)",
       "scope": "ordered predicate calls, stop at first true",
       "variants": [
         {
@@ -3322,7 +3322,7 @@
     },
     {
       "name": "all",
-      "signature": "all(items; accepts)",
+      "signature": "all(items accepts)",
       "scope": "ordered predicate calls, stop at first false",
       "variants": [
         {
@@ -3372,7 +3372,7 @@
     },
     {
       "name": "index",
-      "signature": "index(items; accepts)",
+      "signature": "index(items accepts)",
       "scope": "Maybe of first int index, none when absent",
       "variants": [
         {
@@ -3422,7 +3422,7 @@
     },
     {
       "name": "count",
-      "signature": "count(items; accepts)",
+      "signature": "count(items accepts)",
       "scope": "count accepted items in source order",
       "variants": [
         {
@@ -3472,7 +3472,7 @@
     },
     {
       "name": "replaceRange",
-      "signature": "replaceRange(target; begin; end; values)",
+      "signature": "replaceRange(target begin end values)",
       "scope": "preflight then overlap-safe replacement, same target descriptor",
       "variants": [
         {
@@ -3522,7 +3522,7 @@
     },
     {
       "name": "splice",
-      "signature": "splice(target; begin; end; values)",
+      "signature": "splice(target begin end values)",
       "scope": "same replacement; return a fresh shallow snapshot of removed elements, preserving dense/reference profile",
       "variants": [
         {
@@ -3572,7 +3572,7 @@
     },
     {
       "name": "append",
-      "signature": "append(target; values)",
+      "signature": "append(target values)",
       "scope": "same target, source values fixed before writes",
       "variants": [
         {
@@ -3622,7 +3622,7 @@
     },
     {
       "name": "insert",
-      "signature": "insert(target; position; values)",
+      "signature": "insert(target position values)",
       "scope": "replaceRange at one position",
       "variants": [
         {
@@ -3672,7 +3672,7 @@
     },
     {
       "name": "deleteAt",
-      "signature": "deleteAt(target; begin; end)",
+      "signature": "deleteAt(target begin end)",
       "scope": "replaceRange with no inserted values",
       "variants": [
         {
@@ -3872,7 +3872,7 @@
     },
     {
       "name": "within",
-      "signature": "within(first; last; order=0)",
+      "signature": "within(first, last, order=0)",
       "scope": "ordinary text-pattern builder; see REGEX_IMPLEMENTATION.md",
       "variants": [
         {
@@ -4182,7 +4182,7 @@
     },
     {
       "name": "repeated",
-      "signature": "repeated(pattern; minimum=0; maximum=unbounded; order=extendFirst)",
+      "signature": "repeated(pattern, minimum=0, maximum=unbounded, order=extendFirst)",
       "scope": "ordinary text-pattern builder; see REGEX_IMPLEMENTATION.md",
       "variants": [
         {
@@ -4282,7 +4282,7 @@
     },
     {
       "name": "capture",
-      "signature": "capture(name; pattern)",
+      "signature": "capture(name pattern)",
       "scope": "ordinary text-pattern builder; see REGEX_IMPLEMENTATION.md",
       "variants": [
         {
@@ -4632,7 +4632,7 @@
     },
     {
       "name": "matchAt",
-      "signature": "matchAt(source; pattern; position)",
+      "signature": "matchAt(source pattern position)",
       "scope": "ordinary text-pattern receiver; see REGEX_IMPLEMENTATION.md",
       "variants": [
         {
@@ -4682,7 +4682,7 @@
     },
     {
       "name": "wholeMatch",
-      "signature": "wholeMatch(source; pattern)",
+      "signature": "wholeMatch(source pattern)",
       "scope": "ordinary text-pattern receiver; see REGEX_IMPLEMENTATION.md",
       "variants": [
         {
@@ -4732,7 +4732,7 @@
     },
     {
       "name": "find",
-      "signature": "find(source; pattern)",
+      "signature": "find(source pattern)",
       "scope": "ordinary text-pattern receiver; see REGEX_IMPLEMENTATION.md",
       "variants": [
         {
@@ -4782,7 +4782,7 @@
     },
     {
       "name": "eachMatch",
-      "signature": "eachMatch(source; pattern)",
+      "signature": "eachMatch(source pattern)",
       "scope": "ordinary text-pattern receiver; see REGEX_IMPLEMENTATION.md",
       "variants": [
         {
@@ -4832,7 +4832,7 @@
     },
     {
       "name": "contains",
-      "signature": "contains(source; pattern)",
+      "signature": "contains(source pattern)",
       "scope": "ordinary text-pattern receiver; see REGEX_IMPLEMENTATION.md",
       "variants": [
         {
@@ -4882,7 +4882,7 @@
     },
     {
       "name": "hasPrefix",
-      "signature": "hasPrefix(source; pattern)",
+      "signature": "hasPrefix(source pattern)",
       "scope": "ordinary text-pattern receiver; see REGEX_IMPLEMENTATION.md",
       "variants": [
         {
@@ -4932,7 +4932,7 @@
     },
     {
       "name": "hasSuffix",
-      "signature": "hasSuffix(source; pattern)",
+      "signature": "hasSuffix(source pattern)",
       "scope": "ordinary text-pattern receiver; see REGEX_IMPLEMENTATION.md",
       "variants": [
         {
@@ -4982,7 +4982,7 @@
     },
     {
       "name": "matches",
-      "signature": "matches(source; pattern)",
+      "signature": "matches(source pattern)",
       "scope": "ordinary text-pattern receiver; see REGEX_IMPLEMENTATION.md",
       "variants": [
         {
@@ -5132,7 +5132,7 @@
     },
     {
       "name": "captureSpans",
-      "signature": "captureSpans(result; name)",
+      "signature": "captureSpans(result name)",
       "scope": "ordinary text-pattern receiver; see REGEX_IMPLEMENTATION.md",
       "variants": [
         {
@@ -5182,7 +5182,7 @@
     },
     {
       "name": "lastCapture",
-      "signature": "lastCapture(result; name)",
+      "signature": "lastCapture(result name)",
       "scope": "ordinary text-pattern receiver; see REGEX_IMPLEMENTATION.md",
       "variants": [
         {
@@ -5232,7 +5232,7 @@
     },
     {
       "name": "captureValue",
-      "signature": "captureValue(result; name)",
+      "signature": "captureValue(result name)",
       "scope": "ordinary text-pattern receiver; see REGEX_IMPLEMENTATION.md",
       "variants": [
         {
@@ -5282,7 +5282,7 @@
     },
     {
       "name": "captureValues",
-      "signature": "captureValues(result; name)",
+      "signature": "captureValues(result name)",
       "scope": "ordinary text-pattern receiver; see REGEX_IMPLEMENTATION.md",
       "variants": [
         {
@@ -5332,7 +5332,7 @@
     },
     {
       "name": "replaceFirst",
-      "signature": "replaceFirst(source; pattern; replacement)",
+      "signature": "replaceFirst(source pattern replacement)",
       "scope": "ordinary text-pattern receiver; see REGEX_IMPLEMENTATION.md",
       "variants": [
         {
@@ -5392,7 +5392,7 @@
     },
     {
       "name": "replace",
-      "signature": "replace(source; pattern; replacement)",
+      "signature": "replace(source pattern replacement)",
       "scope": "ordinary text-pattern receiver; see REGEX_IMPLEMENTATION.md",
       "variants": [
         {
@@ -5452,7 +5452,7 @@
     },
     {
       "name": "split",
-      "signature": "split(source; pattern)",
+      "signature": "split(source pattern)",
       "scope": "ordinary text-pattern receiver; see REGEX_IMPLEMENTATION.md",
       "variants": [
         {
@@ -5502,7 +5502,7 @@
     },
     {
       "name": "times",
-      "signature": "times(left; right)",
+      "signature": "times(left right)",
       "scope": "ordinary Pattern operand with common left/right ABI",
       "variants": [
         {
@@ -5552,7 +5552,7 @@
     },
     {
       "name": "atLeast",
-      "signature": "atLeast(left; right)",
+      "signature": "atLeast(left right)",
       "scope": "ordinary Pattern operand with common left/right ABI",
       "variants": [
         {
@@ -5602,7 +5602,7 @@
     },
     {
       "name": "atMost",
-      "signature": "atMost(left; right)",
+      "signature": "atMost(left right)",
       "scope": "ordinary Pattern operand with common left/right ABI",
       "variants": [
         {
@@ -5652,7 +5652,7 @@
     },
     {
       "name": "optional",
-      "signature": "optional(left; right)",
+      "signature": "optional(left right)",
       "scope": "ordinary Pattern operand with common left/right ABI",
       "variants": [
         {
@@ -5702,7 +5702,7 @@
     },
     {
       "name": "findFirst",
-      "signature": "findFirst(items; accepts)",
+      "signature": "findFirst(items accepts)",
       "scope": "first accepted typed element as some(record), none for absence; ordered short-circuit over dense Arrays and Structures",
       "variants": [
         {
@@ -5752,7 +5752,7 @@
     },
     {
       "name": "allOf",
-      "signature": "allOf(predicates; contract=0)",
+      "signature": "allOf(predicates, contract=0)",
       "scope": "arbitrary finite predicate composition with a shared ordered signature, preserved input places and short-circuit; empty set requires an explicit contract",
       "variants": [
         {
@@ -5802,7 +5802,7 @@
     },
     {
       "name": "equalFields",
-      "signature": "equalFields(first; second; same=0)",
+      "signature": "equalFields(first, second, same=0)",
       "scope": "ordered recursive equality through one shared range comparison; optional whole-element comparator",
       "variants": [
         {
@@ -5852,7 +5852,7 @@
     },
     {
       "name": "retryPost",
-      "signature": "retryPost(request; retryOn; attempts; delay; firstDelay; maxDelay; timeoutMs; complete)",
+      "signature": "retryPost(request retryOn attempts delay firstDelay maxDelay timeoutMs complete)",
       "scope": "Message-owned bounded retry with saturated backoff, transport timeout and policy cancellation; persistent terminal result and late-reply draining",
       "variants": [
         {
@@ -5902,7 +5902,7 @@
     },
     {
       "name": "between",
-      "signature": "between(left; right)",
+      "signature": "between(left right)",
       "scope": "prepared operand for inclusive ordered bounds; exactly two right values, ordinary actual comparison types and the priority of <=",
       "variants": [
         {
@@ -5952,7 +5952,7 @@
     },
     {
       "name": "iterateUntilStop",
-      "signature": "iterateUntilStop(iteration; body)",
+      "signature": "iterateUntilStop(iteration body)",
       "scope": "execute accepted declaration DATA and associated body in their receiving activation; source Stop terminates, other declared exits retain name/payload in FxCallFailure; requires AE01",
       "variants": [
         {
@@ -6007,7 +6007,7 @@
     },
     {
       "name": "sort",
-      "signature": "sort(items; compare)",
+      "signature": "sort(items compare)",
       "scope": "stable nonmutating generic merge sort; three-way int comparator; fresh outer array preserving source profile and element identity; empty/singleton supported; callback failure does not modify input",
       "variants": [
         {
@@ -6057,7 +6057,7 @@
     },
     {
       "name": "unique",
-      "signature": "unique(items; same=0)",
+      "signature": "unique(items, same=0)",
       "scope": "stable storage-preserving distinct values; optional shared equality; finite acyclic sequence recursion",
       "variants": [
         {
@@ -6107,7 +6107,7 @@
     },
     {
       "name": "take",
-      "signature": "take(items; count)",
+      "signature": "take(items count)",
       "scope": "Fresh prefix; count is clamped to 0..length.",
       "variants": [
         {
@@ -6157,7 +6157,7 @@
     },
     {
       "name": "drop",
-      "signature": "drop(items; count)",
+      "signature": "drop(items count)",
       "scope": "Fresh suffix after a clamped count.",
       "variants": [
         {
@@ -6207,7 +6207,7 @@
     },
     {
       "name": "splitAt",
-      "signature": "splitAt(items; count)",
+      "signature": "splitAt(items count)",
       "scope": "Both slices use one clamped cut; source remains unchanged.",
       "variants": [
         {
@@ -6257,7 +6257,7 @@
     },
     {
       "name": "takeWhile",
-      "signature": "takeWhile(items; accepts)",
+      "signature": "takeWhile(items accepts)",
       "scope": "Longest true prefix; predicate runs once per visited item, including first rejection.",
       "variants": [
         {
@@ -6307,7 +6307,7 @@
     },
     {
       "name": "dropWhile",
-      "signature": "dropWhile(items; accepts)",
+      "signature": "dropWhile(items accepts)",
       "scope": "Suffix begins with first rejected item; no later predicates are evaluated.",
       "variants": [
         {
@@ -6357,7 +6357,7 @@
     },
     {
       "name": "span",
-      "signature": "span(items; accepts)",
+      "signature": "span(items accepts)",
       "scope": "One prefix scan supplies both parts, without reevaluating an effectful predicate.",
       "variants": [
         {
@@ -6407,7 +6407,7 @@
     },
     {
       "name": "partition",
-      "signature": "partition(items; accepts)",
+      "signature": "partition(items accepts)",
       "scope": "Stable two-way partition with exactly one predicate call per item.",
       "variants": [
         {
@@ -6457,7 +6457,7 @@
     },
     {
       "name": "enumerate",
-      "signature": "enumerate(items; start=0)",
+      "signature": "enumerate(items, start=0)",
       "scope": "Indices are admitted to the current int type from exact arithmetic; no wrapping index is accepted.",
       "variants": [
         {
@@ -6507,7 +6507,7 @@
     },
     {
       "name": "windows",
-      "signature": "windows(items; width=2; step=1; partial=0)",
+      "signature": "windows(items, width=2, step=1, partial=0)",
       "scope": "Positive width/step; full windows by default. partial permits one last nonempty short window. No suffix after a window reaches the end.",
       "variants": [
         {
@@ -6557,7 +6557,7 @@
     },
     {
       "name": "chunks",
-      "signature": "chunks(items; size; strict=0)",
+      "signature": "chunks(items, size, strict=0)",
       "scope": "Nonoverlapping chunks, final short chunk permitted unless strict; invalid size fails before iteration.",
       "variants": [
         {
@@ -6607,7 +6607,7 @@
     },
     {
       "name": "intersperse",
-      "signature": "intersperse(items; separatorRecord)",
+      "signature": "intersperse(items separatorRecord)",
       "scope": "Insert an admitted separator between items; empty and singleton inputs do not admit an unused separator.",
       "variants": [
         {
@@ -6657,7 +6657,7 @@
     },
     {
       "name": "join",
-      "signature": "join(parts; separator)",
+      "signature": "join(parts separator)",
       "scope": "Separate sequence parts and concatenate; empty parts returns a fresh empty sequence of separator profile.",
       "variants": [
         {
@@ -6783,7 +6783,7 @@
     },
     {
       "name": "foldr",
-      "signature": "foldr(items; seedRecord; step)",
+      "signature": "foldr(items seedRecord step)",
       "scope": "Strict finite right fold; step(item,accumulator), right-to-left callback order.",
       "variants": [
         {
@@ -6833,7 +6833,7 @@
     },
     {
       "name": "scanr",
-      "signature": "scanr(items; seedRecord; step)",
+      "signature": "scanr(items seedRecord step)",
       "scope": "Right scan includes the seed at the final position; right-to-left callbacks.",
       "variants": [
         {
@@ -6883,7 +6883,7 @@
     },
     {
       "name": "filterMap",
-      "signature": "filterMap(items; transform)",
+      "signature": "filterMap(items transform)",
       "scope": "Map to Maybe and keep present values, preserving zero/empty/reference values.",
       "variants": [
         {
@@ -6933,7 +6933,7 @@
     },
     {
       "name": "mapWhile",
-      "signature": "mapWhile(items; transform)",
+      "signature": "mapWhile(items transform)",
       "scope": "Map to Maybe; stop at first none, without calling later items.",
       "variants": [
         {
@@ -6983,7 +6983,7 @@
     },
     {
       "name": "findMap",
-      "signature": "findMap(items; transform)",
+      "signature": "findMap(items transform)",
       "scope": "Return the first present callback result; return none when all are absent.",
       "variants": [
         {
@@ -7033,7 +7033,7 @@
     },
     {
       "name": "mapAccumL",
-      "signature": "mapAccumL(items; seedRecord; step)",
+      "signature": "mapAccumL(items seedRecord step)",
       "scope": "step(state,item) returns FxPair(next state,output); callbacks left-to-right.",
       "variants": [
         {
@@ -7083,7 +7083,7 @@
     },
     {
       "name": "mapAccumR",
-      "signature": "mapAccumR(items; seedRecord; step)",
+      "signature": "mapAccumR(items seedRecord step)",
       "scope": "Same stateful transform, callbacks right-to-left, outputs at original positions.",
       "variants": [
         {
@@ -7133,7 +7133,7 @@
     },
     {
       "name": "groupAdjacent",
-      "signature": "groupAdjacent(items; keyOf=0; sameKey=0)",
+      "signature": "groupAdjacent(items, keyOf=0, sameKey=0)",
       "scope": "stable grouping; optional identity projection and shared equality, each key computed once",
       "variants": [
         {
@@ -7183,7 +7183,7 @@
     },
     {
       "name": "replicate",
-      "signature": "replicate(valueRecord; count)",
+      "signature": "replicate(valueRecord count)",
       "scope": "Finite copies of one ready value record; negative count gives empty; reference values retain one target.",
       "variants": [
         {
@@ -7233,7 +7233,7 @@
     },
     {
       "name": "cycle",
-      "signature": "cycle(items; count; rejectNegative=0)",
+      "signature": "cycle(items, count, rejectNegative=0)",
       "scope": "Required finite repetition count; nonpositive count gives empty; preflight result size.",
       "variants": [
         {
@@ -7309,7 +7309,7 @@
     },
     {
       "name": "starmap",
-      "signature": "starmap(rows; operation)",
+      "signature": "starmap(rows operation)",
       "scope": "Each ready row becomes one actual vector; one typed callback result per row. No source graph field is executed while reading it.",
       "variants": [
         {
@@ -7359,7 +7359,7 @@
     },
     {
       "name": "zipLongest",
-      "signature": "zipLongest(first; second; fillRecord)",
+      "signature": "zipLongest(first second fillRecord)",
       "scope": "Two sequences padded to the longer length with the explicit complete fill value record.",
       "variants": [
         {
@@ -7409,7 +7409,7 @@
     },
     {
       "name": "collect",
-      "signature": "collect(next; limit=-1)",
+      "signature": "collect(next, limit=-1)",
       "scope": "Nullary producer through the existing call bridge until its Stop(), or finite limit; other declared failures retain their name and payload inside FxCallFailure.",
       "variants": [
         {
@@ -7459,7 +7459,7 @@
     },
     {
       "name": "includes",
-      "signature": "includes(items; valueRecord; same=0)",
+      "signature": "includes(items, valueRecord, same=0)",
       "scope": "Ordered short-circuit membership with explicit typed equality; no conflict with regex contains.",
       "variants": [
         {
@@ -7509,7 +7509,7 @@
     },
     {
       "name": "adjoin",
-      "signature": "adjoin(items; valueRecord; same=0)",
+      "signature": "adjoin(items, valueRecord, same=0)",
       "scope": "Return original source if already present; otherwise return a fresh same-profile Array with the new value prepended.",
       "variants": [
         {
@@ -7559,7 +7559,7 @@
     },
     {
       "name": "union",
-      "signature": "union(first; second; same=0)",
+      "signature": "union(first, second, same=0)",
       "scope": "Unique first occurrences from first then second; pure equivalence relation required.",
       "variants": [
         {
@@ -7609,7 +7609,7 @@
     },
     {
       "name": "intersection",
-      "signature": "intersection(first; second; same=0)",
+      "signature": "intersection(first, second, same=0)",
       "scope": "Unique first-source values present in second, preserving first-source order.",
       "variants": [
         {
@@ -7659,7 +7659,7 @@
     },
     {
       "name": "difference",
-      "signature": "difference(first; second; same=0)",
+      "signature": "difference(first, second, same=0)",
       "scope": "Unique first-source values absent from second; set difference, not Haskell list multiset subtraction.",
       "variants": [
         {
@@ -7709,7 +7709,7 @@
     },
     {
       "name": "symmetricDifference",
-      "signature": "symmetricDifference(first; second; same=0)",
+      "signature": "symmetricDifference(first, second, same=0)",
       "scope": "First-only values then second-only values, each once; use existing difference and concat.",
       "variants": [
         {
@@ -7759,7 +7759,7 @@
     },
     {
       "name": "isSubset",
-      "signature": "isSubset(first; second; same=0)",
+      "signature": "isSubset(first, second, same=0)",
       "scope": "Every equivalence class from first appears in second; multiplicity is ignored.",
       "variants": [
         {
@@ -7809,7 +7809,7 @@
     },
     {
       "name": "mapOption",
-      "signature": "mapOption(input; transform)",
+      "signature": "mapOption(input transform)",
       "scope": "Map one present payload to a new Maybe; absent input skips transform; Some(null) stays present.",
       "variants": [
         {
@@ -7859,7 +7859,7 @@
     },
     {
       "name": "filterOption",
-      "signature": "filterOption(input; accepts)",
+      "signature": "filterOption(input accepts)",
       "scope": "Retain the same present container when an int predicate accepts its payload; absent or rejected input yields absence.",
       "variants": [
         {
@@ -7909,7 +7909,7 @@
     },
     {
       "name": "orElse",
-      "signature": "orElse(input; fallback)",
+      "signature": "orElse(input fallback)",
       "scope": "Return the existing payload record or an already evaluated fallback record; result is not a Maybe.",
       "variants": [
         {
@@ -7959,7 +7959,7 @@
     },
     {
       "name": "orElseGet",
-      "signature": "orElseGet(input; fallback)",
+      "signature": "orElseGet(input fallback)",
       "scope": "Return the payload record; invoke a nullary fallback only when absent.",
       "variants": [
         {
@@ -8009,7 +8009,7 @@
     },
     {
       "name": "orElseOption",
-      "signature": "orElseOption(input; fallback)",
+      "signature": "orElseOption(input fallback)",
       "scope": "Return the original present Maybe, or call the nullary fallback once and return its Maybe unchanged.",
       "variants": [
         {
@@ -8059,7 +8059,7 @@
     },
     {
       "name": "foldOption",
-      "signature": "foldOption(input; whenEmpty; whenPresent)",
+      "signature": "foldOption(input whenEmpty whenPresent)",
       "scope": "Invoke exactly one branch, a nullary absent branch or unary payload branch; return its typed result record.",
       "variants": [
         {
@@ -8159,7 +8159,7 @@
     },
     {
       "name": "mapResult",
-      "signature": "mapResult(input; transform)",
+      "signature": "mapResult(input transform)",
       "scope": "Map only success payload into a fresh ok result; retain the existing error container without invoking transform.",
       "variants": [
         {
@@ -8209,7 +8209,7 @@
     },
     {
       "name": "mapErr",
-      "signature": "mapErr(input; transform)",
+      "signature": "mapErr(input transform)",
       "scope": "Map only error payload into a fresh err result; retain the existing success container without invoking transform.",
       "variants": [
         {
@@ -8259,7 +8259,7 @@
     },
     {
       "name": "orElseResult",
-      "signature": "orElseResult(input; fallback)",
+      "signature": "orElseResult(input fallback)",
       "scope": "Invoke one error-to-Result continuation only on err; return its Result without nesting; success identity retained.",
       "variants": [
         {
@@ -8309,7 +8309,7 @@
     },
     {
       "name": "foldResult",
-      "signature": "foldResult(input; onError; onSuccess)",
+      "signature": "foldResult(input onError onSuccess)",
       "scope": "Invoke exactly one unary branch with the corresponding typed payload; return its result record.",
       "variants": [
         {
@@ -8359,7 +8359,7 @@
     },
     {
       "name": "attempt",
-      "signature": "attempt(operation; args=())",
+      "signature": "attempt(operation, args=())",
       "scope": "Invoke through existing FxTry; return ok(result record) or err(typed reference record to full original FxOutcome); kernel/admission failures propagate.",
       "variants": [
         {
@@ -8409,7 +8409,7 @@
     },
     {
       "name": "tap",
-      "signature": "tap(value; action)",
+      "signature": "tap(value action)",
       "scope": "Call one effect with the actual typed payload and return the exact original value record; no deep copying or swallowing failure.",
       "variants": [
         {
@@ -8459,7 +8459,7 @@
     },
     {
       "name": "findField",
-      "signature": "findField(source; label; occurrence)",
+      "signature": "findField(source label occurrence)",
       "scope": "Maybe of the selected physical field record; required zero-based occurrence counts equal ready names only; no payload evaluation.",
       "variants": [
         {
@@ -8509,7 +8509,7 @@
     },
     {
       "name": "hasField",
-      "signature": "hasField(source; label; occurrence)",
+      "signature": "hasField(source label occurrence)",
       "scope": "Whether that physical named occurrence exists; named uninitialized payloads count as present; no payload evaluation.",
       "variants": [
         {
@@ -8559,7 +8559,7 @@
     },
     {
       "name": "getField",
-      "signature": "getField(source; label; occurrence)",
+      "signature": "getField(source label occurrence)",
       "scope": "Return the existing selected field record; missing or negative occurrence raises FxIndex; no payload evaluation.",
       "variants": [
         {
@@ -8609,7 +8609,7 @@
     },
     {
       "name": "assoc",
-      "signature": "assoc(rows; key; same=0; keyIndex=0)",
+      "signature": "assoc(rows, key, same=0, keyIndex=0)",
       "scope": "First matching row as Maybe; keyIndex=1 covers reverse association with the same search; empty rows skipped.",
       "variants": [
         {
@@ -8659,7 +8659,7 @@
     },
     {
       "name": "pairlis",
-      "signature": "pairlis(keys; values; tail=())",
+      "signature": "pairlis(keys, values, tail=())",
       "scope": "Fresh forward-ordered key/value rows then shallow tail rows; equal lengths required.",
       "variants": [
         {
@@ -8709,7 +8709,7 @@
     },
     {
       "name": "getProperty",
-      "signature": "getProperty(properties; key; same=0)",
+      "signature": "getProperty(properties, key, same=0)",
       "scope": "Maybe of the first matching flat property value; present zero/null differs from absent.",
       "variants": [
         {
@@ -8759,7 +8759,7 @@
     },
     {
       "name": "setProperty",
-      "signature": "setProperty(properties; key; value; same=0)",
+      "signature": "setProperty(properties, key, value, same=0)",
       "scope": "Update first matching value, otherwise append a key/value pair; return same target Array.",
       "variants": [
         {
@@ -8809,7 +8809,7 @@
     },
     {
       "name": "removeProperty",
-      "signature": "removeProperty(properties; key; same=0)",
+      "signature": "removeProperty(properties, key, same=0)",
       "scope": "Remove first matching key/value pair; return int 1 if found, otherwise 0.",
       "variants": [
         {
@@ -8859,7 +8859,7 @@
     },
     {
       "name": "getProperties",
-      "signature": "getProperties(properties; indicators; same=0)",
+      "signature": "getProperties(properties, indicators, same=0)",
       "scope": "First property whose key matches any indicator; Maybe of key/value/index; Array index is explicit, not a Lisp cons tail.",
       "variants": [
         {
@@ -8909,7 +8909,7 @@
     },
     {
       "name": "asOperand",
-      "signature": "asOperand(operation; priority)",
+      "signature": "asOperand(operation priority)",
       "scope": "Construct one ordinary OPERANDS_TEMPLATE-compatible prepared operand; present left then right actuals, exact source R/void and named failures. No new syntax mode.",
       "variants": [
         {
@@ -8959,7 +8959,7 @@
     },
     {
       "name": "mismatch",
-      "signature": "mismatch(first; second; same=0)",
+      "signature": "mismatch(first, second, same=0)",
       "scope": "Maybe of first differing index, or shared-prefix length when only lengths differ; no difference yields none.",
       "variants": [
         {
@@ -9009,7 +9009,7 @@
     },
     {
       "name": "searchSequence",
-      "signature": "searchSequence(items; pattern; same=0; start=0)",
+      "signature": "searchSequence(items, pattern, same=0, start=0)",
       "scope": "Maybe of first full subsequence start at or after start; empty pattern matches start; explicit equality.",
       "variants": [
         {
@@ -9059,7 +9059,7 @@
     },
     {
       "name": "substitute",
-      "signature": "substitute(items; oldValue; newValue; same=0)",
+      "signature": "substitute(items, oldValue, newValue, same=0)",
       "scope": "Fresh same-profile Array, replacing every equivalent element; source unchanged and referenced targets shared.",
       "variants": [
         {
@@ -9109,7 +9109,7 @@
     },
     {
       "name": "indexOf",
-      "signature": "indexOf(text; part; start=0; same=0)",
+      "signature": "indexOf(text, part, start=0, same=0)",
       "scope": "First literal byte-substring index at or after clamped start; -1 absent. Empty part matches the chosen valid boundary.",
       "variants": [
         {
@@ -9159,7 +9159,7 @@
     },
     {
       "name": "lastIndexOf",
-      "signature": "lastIndexOf(text; part; start=length(text); same=0)",
+      "signature": "lastIndexOf(text, part, start=length(text), same=0)",
       "scope": "Last literal byte-substring index at or before clamped start; overlapping candidates are tested, -1 absent.",
       "variants": [
         {
@@ -9209,7 +9209,7 @@
     },
     {
       "name": "compare",
-      "signature": "compare(first; second; order=0)",
+      "signature": "compare(first, second, order=0)",
       "scope": "Unsigned-octet lexicographic order -1/0/1; exact case-sensitive content, length breaks an equal-prefix tie.",
       "variants": [
         {
@@ -9259,7 +9259,7 @@
     },
     {
       "name": "trim",
-      "signature": "trim(text; chars; predicate=0; same=0) / text profile supplies whitespace",
+      "signature": "trim(text, chars, predicate=0, same=0) / text profile supplies whitespace",
       "scope": "Fresh byte slice after removing any chosen boundary characters on both sides; default is six ASCII whitespace characters.",
       "variants": [
         {
@@ -9335,7 +9335,7 @@
     },
     {
       "name": "trimStart",
-      "signature": "trimStart(text; chars; predicate=0; same=0) / text profile supplies whitespace",
+      "signature": "trimStart(text, chars, predicate=0, same=0) / text profile supplies whitespace",
       "scope": "The same shared trim algorithm at the start only.",
       "variants": [
         {
@@ -9411,7 +9411,7 @@
     },
     {
       "name": "trimEnd",
-      "signature": "trimEnd(text; chars; predicate=0; same=0) / text profile supplies whitespace",
+      "signature": "trimEnd(text, chars, predicate=0, same=0) / text profile supplies whitespace",
       "scope": "The same shared trim algorithm at the end only.",
       "variants": [
         {
@@ -9487,7 +9487,7 @@
     },
     {
       "name": "padLeft",
-      "signature": "padLeft(text; width; fill) / text profile supplies space",
+      "signature": "padLeft(text width fill) / text profile supplies space",
       "scope": "Fresh byte string of at least width units; repeat then truncate fill at the left, preserve text when already long enough.",
       "variants": [
         {
@@ -9563,7 +9563,7 @@
     },
     {
       "name": "padRight",
-      "signature": "padRight(text; width; fill) / text profile supplies space",
+      "signature": "padRight(text width fill) / text profile supplies space",
       "scope": "The same shared padding algorithm with padding on the right.",
       "variants": [
         {
@@ -9639,7 +9639,7 @@
     },
     {
       "name": "translate",
-      "signature": "translate(text; from; to; same=0)",
+      "signature": "translate(text, from, to, same=0)",
       "scope": "Simultaneous literal byte substitution, equal-size alphabets, first duplicate source entry wins, unknown bytes retained.",
       "variants": [
         {
@@ -9689,7 +9689,7 @@
     },
     {
       "name": "format",
-      "signature": "format(value; base=10) / format(value; profile; arguments=())",
+      "signature": "format(value, base=10) / format(value, profile, arguments=())",
       "scope": "Exact signed bigint to lowercase digits in radix 2..36; shared with the internal nonnegative decimal name builder.",
       "variants": [
         {
@@ -9765,7 +9765,7 @@
     },
     {
       "name": "parse",
-      "signature": "parse(text; base=10) / parse(source; profile; arguments=())",
+      "signature": "parse(text, base=10) / parse(source, profile, arguments=())",
       "scope": "Strict whole-input signed bigint parse in radix 2..36; optional sign, ASCII digits case-insensitive, no whitespace/prefix/trailing text.",
       "variants": [
         {
@@ -9841,7 +9841,7 @@
     },
     {
       "name": "removePrefix",
-      "signature": "removePrefix(text; affix; same=0)",
+      "signature": "removePrefix(text, affix, same=0)",
       "scope": "Remove one exact leading affix when present; fresh slice either way.",
       "variants": [
         {
@@ -9891,7 +9891,7 @@
     },
     {
       "name": "removeSuffix",
-      "signature": "removeSuffix(text; affix; same=0)",
+      "signature": "removeSuffix(text, affix, same=0)",
       "scope": "The same affix-removal algorithm at the end.",
       "variants": [
         {
@@ -9941,7 +9941,7 @@
     },
     {
       "name": "sum",
-      "signature": "sum(items; initial=(0 record))",
+      "signature": "sum(items, initial=(0 record))",
       "scope": "Common (+ initial copy(items)) Expression over actual ready numeric fields; empty input returns the initial value record.",
       "variants": [
         {
@@ -9991,7 +9991,7 @@
     },
     {
       "name": "product",
-      "signature": "product(items; initial=(1 record))",
+      "signature": "product(items, initial=(1 record))",
       "scope": "Common (* initial copy(items)) Expression over actual ready numeric fields; empty input returns the initial value record.",
       "variants": [
         {
@@ -10291,7 +10291,7 @@
     },
     {
       "name": "min",
-      "signature": "min(first; second)",
+      "signature": "min(first second)",
       "scope": "Choose the lesser of two typed ordered numeric value records; first identity wins ties.",
       "variants": [
         {
@@ -10341,7 +10341,7 @@
     },
     {
       "name": "max",
-      "signature": "max(first; second)",
+      "signature": "max(first second)",
       "scope": "Choose the greater of two typed ordered numeric value records; first identity wins ties.",
       "variants": [
         {
@@ -10391,7 +10391,7 @@
     },
     {
       "name": "minMax",
-      "signature": "minMax(first; second)",
+      "signature": "minMax(first second)",
       "scope": "Both original records in nondecreasing order; ties preserve input order and both identities.",
       "variants": [
         {
@@ -10441,7 +10441,7 @@
     },
     {
       "name": "clamp",
-      "signature": "clamp(value; lower; upper)",
+      "signature": "clamp(value lower upper)",
       "scope": "Closed ordered interval through shared min/max; reversed bounds raise NumericDomain.",
       "variants": [
         {
@@ -10541,8 +10541,8 @@
     },
     {
       "name": "gcd",
-      "signature": "gcd(first; second)",
-      "scope": "Exact nonnegative bigint Euclidean GCD, including gcd(0;0)=0.",
+      "signature": "gcd(first second)",
+      "scope": "Exact nonnegative bigint Euclidean GCD, including gcd(0 0)=0.",
       "variants": [
         {
           "family": "default",
@@ -10591,7 +10591,7 @@
     },
     {
       "name": "lcm",
-      "signature": "lcm(first; second)",
+      "signature": "lcm(first second)",
       "scope": "Exact nonnegative bigint LCM through gcd; any zero input yields zero.",
       "variants": [
         {
@@ -10641,7 +10641,7 @@
     },
     {
       "name": "divMod",
-      "signature": "divMod(dividend; divisor)",
+      "signature": "divMod(dividend divisor)",
       "scope": "Exact bigint floor quotient and remainder with divisor sign; zero divisor raises NumericDomain.",
       "variants": [
         {
@@ -10841,7 +10841,7 @@
     },
     {
       "name": "equals",
-      "signature": "equals(first; second; projection=0; same=0)",
+      "signature": "equals(first, second, projection=0, same=0)",
       "scope": "one projection per value followed by the shared equality",
       "variants": [
         {
@@ -10891,7 +10891,7 @@
     },
     {
       "name": "pipe",
-      "signature": "pipe(value; stages)",
+      "signature": "pipe(value stages)",
       "scope": "apply value stages in order; exact final R through FxPipeBuild",
       "variants": [
         {
@@ -10948,7 +10948,7 @@
     },
     {
       "name": "retry",
-      "signature": "retry(operation; retryOn; limit; delay=0; arguments=())",
+      "signature": "retry(operation, retryOn, limit, delay=0, arguments=())",
       "scope": "retry ordinary results by predicate/limit/delay; exact request R through FxRetryBuild",
       "variants": [
         {
@@ -11000,7 +11000,7 @@
     },
     {
       "name": "fill",
-      "signature": "fill(target; valueRecord)",
+      "signature": "fill(target valueRecord)",
       "scope": "Replace every reached element of the existing Array with one ready value through ordinary admission. Keep target identity and length; shallow references retain one target; empty Arrays perform no admission or write.",
       "variants": [
         {
@@ -11050,7 +11050,7 @@
     },
     {
       "name": "lowerBound",
-      "signature": "lowerBound(items; needleRecord; less)",
+      "signature": "lowerBound(items needleRecord less)",
       "scope": "Binary search for the first false position in a stable true-prefix/false-suffix partition under less(element, needle); return length for all true. Generic value records and callback types; no mutation; empty input performs no callback.",
       "variants": [
         {
@@ -11100,7 +11100,7 @@
     },
     {
       "name": "last",
-      "signature": "last(items; count)",
+      "signature": "last(items count)",
       "scope": "Fresh outer Array containing the last min(count,length) elements in original order, preserving the physical source profile and shallow references. Negative count raises SequenceSize; count zero returns an empty Array. This Array operation does not infer Unicode grapheme or codepoint boundaries.",
       "variants": [
         {

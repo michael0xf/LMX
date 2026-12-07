@@ -38,10 +38,10 @@
 
   **Результат:** количество прочитанных byte плюс один для отчета ID (который все еще находится в первом byte) или -1 при сбое; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_hid_get_input_report`](../../docs/core_catalog/bindings/io.lm2#L132):**
 
   ```lm2
-  io\device\sdl\hid_get_input_report(dev := input_dev; data := input_data; length := input_length)
+  io\device\sdl\hid_get_input_report(input_dev input_data input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -56,10 +56,10 @@
 
   **Результат:** количество фактически скопированных byte или -1 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_hid_get_report_descriptor`](../../docs/core_catalog/bindings/io.lm2#L100):**
 
   ```lm2
-  io\device\sdl\hid_get_report_descriptor(dev := input_dev; buf := input_buf; buf_size := input_buf_size)
+  io\device\sdl\hid_get_report_descriptor(input_dev input_buf input_buf_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -74,10 +74,10 @@
 
   **Результат:** фактическое количество прочитанных byte и -1 при сбое; позвоните SDL_GetError() для получения дополнительной информации. Если ни один packet не был доступен для чтения и handle находится в неблокирующем режиме, эта function возвращает 0.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_hid_read`](../../docs/core_catalog/bindings/io.lm2#L143):**
 
   ```lm2
-  io\device\sdl\hid_read(dev := input_dev; data := input_data; length := input_length)
+  io\device\sdl\hid_read(input_dev input_data input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -92,10 +92,10 @@
 
   **Результат:** фактическое количество прочитанных byte и включение -1 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации. Если ни один packet не был доступен для чтения в течение периода ожидания, эта function возвращает 0.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_hid_read_timeout`](../../docs/core_catalog/bindings/io.lm2#L163):**
 
   ```lm2
-  io\device\sdl\hid_read_timeout(dev := input_dev; data := input_data; length := input_length; milliseconds := input_milliseconds)
+  io\device\sdl\hid_read_timeout(input_dev input_data input_length input_milliseconds)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -120,10 +120,10 @@
 
   **Результат:** фактическое количество записанных byte и -1 при сбое; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_hid_send_feature_report`](../../docs/core_catalog/bindings/io.lm2#L75):**
 
   ```lm2
-  io\device\sdl\hid_send_feature_report(dev := input_dev; data := input_data; length := input_length)
+  io\device\sdl\hid_send_feature_report(input_dev input_data input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -138,10 +138,10 @@
 
   **Результат:** фактическое количество записанных byte и включение -1 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_hid_write`](../../docs/core_catalog/bindings/io.lm2#L84):**
 
   ```lm2
-  io\device\sdl\hid_write(dev := input_dev; data := input_data; length := input_length)
+  io\device\sdl\hid_write(input_dev input_data input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -170,10 +170,10 @@ Init/exit управляют подсистемой HID без аргумент�
 
   Запустите или остановите сканирование BLE на iOS и tvOS для сопряжения контроллеров Steam.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_hid_ble_scan`](../../docs/core_catalog/bindings/io.lm2#L13):**
 
   ```lm2
-  io\device\sdl\hid_ble_scan(active := input_active)
+  io\device\sdl\hid_ble_scan(input_active)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -188,10 +188,10 @@ Init/exit управляют подсистемой HID без аргумент�
 
   **Результат:** 0 в случае успеха или отрицательный error code в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_hid_close`](../../docs/core_catalog/bindings/io.lm2#L281):**
 
   ```lm2
-  io\device\sdl\hid_close(dev := input_dev)
+  io\device\sdl\hid_close(input_dev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -206,7 +206,7 @@ Init/exit управляют подсистемой HID без аргумент�
 
   **Результат:** счетчик изменений, который увеличивается при каждом потенциальном изменении устройства, или 0, если обнаружение изменения устройства недоступно.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_hid_device_change_count`](../../docs/core_catalog/bindings/io.lm2#L241):**
 
   ```lm2
   io\device\sdl\hid_device_change_count()
@@ -224,10 +224,10 @@ Init/exit управляют подсистемой HID без аргумент�
 
   **Результат:** pointer на связанный список type SDL_hid_device_info, содержащий информацию о подключенных к системе устройствах HID, или NULL в случае сбоя. Освободите этот связанный список, вызвав SDL_hid_free_enumeration().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_hid_enumerate`](../../docs/core_catalog/bindings/io.lm2#L42):**
 
   ```lm2
-  io\device\sdl\hid_enumerate(vendor_id := input_vendor_id; product_id := input_product_id)
+  io\device\sdl\hid_enumerate(input_vendor_id input_product_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -242,7 +242,7 @@ Init/exit управляют подсистемой HID без аргумент�
 
   **Результат:** 0 в случае успеха или отрицательный error code в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_hid_exit`](../../docs/core_catalog/bindings/io.lm2#L251):**
 
   ```lm2
   io\device\sdl\hid_exit()
@@ -258,10 +258,10 @@ Init/exit управляют подсистемой HID без аргумент�
 
   Освободите связанный список перечисления.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_hid_free_enumeration`](../../docs/core_catalog/bindings/io.lm2#L303):**
 
   ```lm2
-  io\device\sdl\hid_free_enumeration(devs := input_devs)
+  io\device\sdl\hid_free_enumeration(input_devs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -276,10 +276,10 @@ Init/exit управляют подсистемой HID без аргумент�
 
   **Результат:** pointer на SDL_hid_device_info для этого hid_device или NULL в случае сбоя; вызовите SDL_GetError() для получения дополнительной информации. Эта структура действительна до тех пор, пока устройство не будет закрыто с помощью SDL_hid_close().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_hid_get_device_info`](../../docs/core_catalog/bindings/io.lm2#L293):**
 
   ```lm2
-  io\device\sdl\hid_get_device_info(dev := input_dev)
+  io\device\sdl\hid_get_device_info(input_dev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -294,10 +294,10 @@ Init/exit управляют подсистемой HID без аргумент�
 
   **Результат:** количество прочитанных byte плюс один для отчета ID (который все еще находится в первом byte) или -1 при сбое; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_hid_get_feature_report`](../../docs/core_catalog/bindings/io.lm2#L119):**
 
   ```lm2
-  io\device\sdl\hid_get_feature_report(dev := input_dev; data := input_data; length := input_length)
+  io\device\sdl\hid_get_feature_report(input_dev input_data input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -312,10 +312,10 @@ Init/exit управляют подсистемой HID без аргумент�
 
   **Результат:** 0 в случае успеха или отрицательный error code в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_hid_get_indexed_string`](../../docs/core_catalog/bindings/io.lm2#L195):**
 
   ```lm2
-  io\device\sdl\hid_get_indexed_string(dev := input_dev; string_index := input_string_index; string := input_string; maxlen := input_maxlen)
+  io\device\sdl\hid_get_indexed_string(input_dev input_string_index input_string input_maxlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -330,10 +330,10 @@ Init/exit управляют подсистемой HID без аргумент�
 
   **Результат:** 0 в случае успеха или отрицательный error code в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_hid_get_manufacturer_string`](../../docs/core_catalog/bindings/io.lm2#L211):**
 
   ```lm2
-  io\device\sdl\hid_get_manufacturer_string(dev := input_dev; string := input_string; maxlen := input_maxlen)
+  io\device\sdl\hid_get_manufacturer_string(input_dev input_string input_maxlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -348,10 +348,10 @@ Init/exit управляют подсистемой HID без аргумент�
 
   **Результат:** 0 в случае успеха или отрицательный error code в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_hid_get_product_string`](../../docs/core_catalog/bindings/io.lm2#L220):**
 
   ```lm2
-  io\device\sdl\hid_get_product_string(dev := input_dev; string := input_string; maxlen := input_maxlen)
+  io\device\sdl\hid_get_product_string(input_dev input_string input_maxlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -366,10 +366,10 @@ Init/exit управляют подсистемой HID без аргумент�
 
   **Результат:** допустимое свойство ID в случае успеха или 0 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_hid_get_properties`](../../docs/core_catalog/bindings/io.lm2#L270):**
 
   ```lm2
-  io\device\sdl\hid_get_properties(dev := input_dev)
+  io\device\sdl\hid_get_properties(input_dev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -384,10 +384,10 @@ Init/exit управляют подсистемой HID без аргумент�
 
   **Результат:** 0 в случае успеха или отрицательный error code в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_hid_get_serial_number_string`](../../docs/core_catalog/bindings/io.lm2#L229):**
 
   ```lm2
-  io\device\sdl\hid_get_serial_number_string(dev := input_dev; string := input_string; maxlen := input_maxlen)
+  io\device\sdl\hid_get_serial_number_string(input_dev input_string input_maxlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -402,7 +402,7 @@ Init/exit управляют подсистемой HID без аргумент�
 
   **Результат:** 0 в случае успеха или отрицательный error code в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_hid_init`](../../docs/core_catalog/bindings/io.lm2#L258):**
 
   ```lm2
   io\device\sdl\hid_init()
@@ -420,10 +420,10 @@ Init/exit управляют подсистемой HID без аргумент�
 
   **Результат:** pointer на object SDL_hid_device в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_hid_open`](../../docs/core_catalog/bindings/io.lm2#L59):**
 
   ```lm2
-  io\device\sdl\hid_open(vendor_id := input_vendor_id; product_id := input_product_id; serial_number := input_serial_number)
+  io\device\sdl\hid_open(input_vendor_id input_product_id input_serial_number)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -438,10 +438,10 @@ Init/exit управляют подсистемой HID без аргумент�
 
   **Результат:** pointer на object SDL_hid_device в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_hid_open_path`](../../docs/core_catalog/bindings/io.lm2#L26):**
 
   ```lm2
-  io\device\sdl\hid_open_path(path := input_path)
+  io\device\sdl\hid_open_path(input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -456,10 +456,10 @@ Init/exit управляют подсистемой HID без аргумент�
 
   **Результат:** 0 в случае успеха или отрицательный error code в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_hid_set_nonblocking`](../../docs/core_catalog/bindings/io.lm2#L177):**
 
   ```lm2
-  io\device\sdl\hid_set_nonblocking(dev := input_dev; nonblock := input_nonblock)
+  io\device\sdl\hid_set_nonblocking(input_dev input_nonblock)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

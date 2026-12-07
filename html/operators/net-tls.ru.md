@@ -43,10 +43,10 @@ TLS защищает уже выбранное транспортное соед
 
 - [`net\tls\mbedtls_ssl_ciphersuite_from_id`](../../docs/core_catalog/bindings/net.lm2#L27057)
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_ciphersuite_from_id`](../../docs/core_catalog/bindings/net.lm2#L27057):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_ciphersuite_from_id(ciphersuite_id := input_ciphersuite_id)
+  net\tls\mbedtls\mbedtls_ssl_ciphersuite_from_id(input_ciphersuite_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -57,10 +57,10 @@ TLS защищает уже выбранное транспортное соед
 
 - [`net\tls\mbedtls_ssl_ciphersuite_from_string`](../../docs/core_catalog/bindings/net.lm2#L26801)
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_ciphersuite_from_string`](../../docs/core_catalog/bindings/net.lm2#L26801):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_ciphersuite_from_string(ciphersuite_name := input_ciphersuite_name)
+  net\tls\mbedtls\mbedtls_ssl_ciphersuite_from_string(input_ciphersuite_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -75,10 +75,10 @@ TLS защищает уже выбранное транспортное соед
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_SSL_BAD_INPUT_DATA.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_alpn_protocols`](../../docs/core_catalog/bindings/net.lm2#L27299):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_alpn_protocols(conf := input_conf; protos := input_protos)
+  net\tls\mbedtls\mbedtls_ssl_conf_alpn_protocols(input_conf input_protos)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -91,10 +91,10 @@ TLS защищает уже выбранное транспортное соед
 
   Настройте callback асинхронных операций с private key.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_async_private_cb`](../../docs/core_catalog/bindings/net.lm2#L27963):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_async_private_cb(conf := input_conf; f_async_sign := input_f_async_sign; f_async_decrypt := input_f_async_decrypt; f_async_resume := input_f_async_resume; f_async_cancel := input_f_async_cancel; config_data := input_config_data)
+  net\tls\mbedtls\mbedtls_ssl_conf_async_private_cb(input_conf input_f_async_sign input_f_async_decrypt input_f_async_resume input_f_async_cancel input_config_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -107,10 +107,10 @@ TLS защищает уже выбранное транспортное соед
 
   Установите callback доверенного сертификата.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_ca_cb`](../../docs/core_catalog/bindings/net.lm2#L27582):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_ca_cb(conf := input_conf; f_ca_cb := input_f_ca_cb; p_ca_cb := input_p_ca_cb)
+  net\tls\mbedtls\mbedtls_ssl_conf_ca_cb(input_conf input_f_ca_cb input_p_ca_cb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -123,10 +123,10 @@ TLS защищает уже выбранное транспортное соед
 
   Установите данные, необходимые для проверки однорангового сертификата
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L28025):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_ca_chain(conf := input_conf; ca_chain := input_ca_chain; ca_crl := input_ca_crl)
+  net\tls\mbedtls\mbedtls_ssl_conf_ca_chain(input_conf input_ca_chain input_ca_crl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -142,10 +142,10 @@ TLS защищает уже выбранное транспортное соед
   **Результат:** `0` об успехе.
   #MBEDTLS_ERR_SSL_BAD_INPUT_DATA, если `len` слишком велик.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_cid`](../../docs/core_catalog/bindings/net.lm2#L28046):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_cid(conf := input_conf; len := input_len; ignore_other_cids := input_ignore_other_cids)
+  net\tls\mbedtls\mbedtls_ssl_conf_cid(input_conf input_len input_ignore_other_cids)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -158,10 +158,10 @@ TLS защищает уже выбранное транспортное соед
 
   Установите список разрешенных наборов шифров и порядок предпочтений. Первый в списке имеет наибольшее предпочтение.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L27332):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_ciphersuites(conf := input_conf; ciphersuites := input_ciphersuites)
+  net\tls\mbedtls\mbedtls_ssl_conf_ciphersuites(input_conf input_ciphersuites)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -174,10 +174,10 @@ TLS защищает уже выбранное транспортное соед
 
   Установите разрешенные кривые в порядке предпочтения.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_curves`](../../docs/core_catalog/bindings/net.lm2#L27357):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_curves(conf := input_conf; curves := input_curves)
+  net\tls\mbedtls\mbedtls_ssl_conf_curves(input_conf input_curves)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -190,10 +190,10 @@ TLS защищает уже выбранное транспортное соед
 
   Установите callback отладки
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_dbg`](../../docs/core_catalog/bindings/net.lm2#L27512):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_dbg(conf := input_conf; f_dbg := input_f_dbg; p_dbg := input_p_dbg)
+  net\tls\mbedtls\mbedtls_ssl_conf_dbg(input_conf input_f_dbg input_p_dbg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -208,10 +208,10 @@ TLS защищает уже выбранное транспортное соед
 
   **Результат:** 0 в случае успеха
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_dh_param_bin`](../../docs/core_catalog/bindings/net.lm2#L27448):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_dh_param_bin(conf := input_conf; dhm_P := input_dhm_P; P_len := input_P_len; dhm_G := input_dhm_G; G_len := input_G_len)
+  net\tls\mbedtls\mbedtls_ssl_conf_dh_param_bin(input_conf input_dhm_P input_P_len input_dhm_G input_G_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -226,10 +226,10 @@ TLS защищает уже выбранное транспортное соед
 
   **Результат:** 0 в случае успеха
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_dh_param_ctx`](../../docs/core_catalog/bindings/net.lm2#L27921):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_dh_param_ctx(conf := input_conf; dhm_ctx := input_dhm_ctx)
+  net\tls\mbedtls\mbedtls_ssl_conf_dh_param_ctx(input_conf input_dhm_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -242,10 +242,10 @@ TLS защищает уже выбранное транспортное соед
 
   Установите минимальную длину для parameter Диффи-Хеллмана. (Только на стороне клиента.) (По умолчанию: bit 1024.)
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_dhm_min_bitlen`](../../docs/core_catalog/bindings/net.lm2#L28058):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_dhm_min_bitlen(conf := input_conf; bitlen := input_bitlen)
+  net\tls\mbedtls\mbedtls_ssl_conf_dhm_min_bitlen(input_conf input_bitlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -258,10 +258,10 @@ TLS защищает уже выбранное транспортное соед
 
   Установите подсказки DN, отправляемые клиенту в сообщении CertificateRequest.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L27388):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_dn_hints(conf := input_conf; crt := input_crt)
+  net\tls\mbedtls\mbedtls_ssl_conf_dn_hints(input_conf input_crt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -274,10 +274,10 @@ TLS защищает уже выбранное транспортное соед
 
   Включите или отключите защиту от повторного воспроизведения только для DTLS. (DTLS , не влияет на TLS.) По умолчанию: включено.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_dtls_anti_replay`](../../docs/core_catalog/bindings/net.lm2#L27688):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_dtls_anti_replay(conf := input_conf; mode := input_mode)
+  net\tls\mbedtls\mbedtls_ssl_conf_dtls_anti_replay(input_conf input_mode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -290,10 +290,10 @@ TLS защищает уже выбранное транспортное соед
 
   Установите ограничение на количество record с плохим MAC перед разрывом соединения. (Только DTLS, не влияет на TLS.) По умолчанию: 0 (отключено).
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_dtls_badmac_limit`](../../docs/core_catalog/bindings/net.lm2#L28070):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_dtls_badmac_limit(conf := input_conf; limit := input_limit)
+  net\tls\mbedtls\mbedtls_ssl_conf_dtls_badmac_limit(input_conf input_limit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -306,10 +306,10 @@ TLS защищает уже выбранное транспортное соед
 
   Зарегистрируйте callback для файлов cookie DTLS (только для сервера. Только для DTLS.)
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_dtls_cookies`](../../docs/core_catalog/bindings/net.lm2#L27979):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_dtls_cookies(conf := input_conf; f_cookie_write := input_f_cookie_write; f_cookie_check := input_f_cookie_check; p_cookie := input_p_cookie)
+  net\tls\mbedtls\mbedtls_ssl_conf_dtls_cookies(input_conf input_f_cookie_write input_f_cookie_check input_p_cookie)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -325,10 +325,10 @@ TLS защищает уже выбранное транспортное соед
   **Результат:** 0 об успехе
   #MBEDTLS_ERR_SSL_BAD_INPUT_DATA, если список профилей защиты неверен.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_dtls_srtp_protection_profiles`](../../docs/core_catalog/bindings/net.lm2#L27375):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_dtls_srtp_protection_profiles(conf := input_conf; profiles := input_profiles)
+  net\tls\mbedtls\mbedtls_ssl_conf_dtls_srtp_protection_profiles(input_conf input_profiles)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -341,10 +341,10 @@ TLS защищает уже выбранное транспортное соед
 
   Установить режим ранних данных. По умолчанию: отключен на сервере и клиенте.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_early_data`](../../docs/core_catalog/bindings/net.lm2#L27736):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_early_data(conf := input_conf; early_data_enabled := input_early_data_enabled)
+  net\tls\mbedtls\mbedtls_ssl_conf_early_data(input_conf input_early_data_enabled)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -357,10 +357,10 @@ TLS защищает уже выбранное транспортное соед
 
   Установите текущий type конечной точки
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_endpoint`](../../docs/core_catalog/bindings/net.lm2#L27747):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_endpoint(conf := input_conf; endpoint := input_endpoint)
+  net\tls\mbedtls\mbedtls_ssl_conf_endpoint(input_conf input_endpoint)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -373,10 +373,10 @@ TLS защищает уже выбранное транспортное соед
 
   Включите или отключите согласование расширенного главного секрета. (По умолчанию: MBEDTLS_SSL_EXTENDED_MS_ENABLED)
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_extended_master_secret`](../../docs/core_catalog/bindings/net.lm2#L27666):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_extended_master_secret(conf := input_conf; ems := input_ems)
+  net\tls\mbedtls\mbedtls_ssl_conf_extended_master_secret(input_conf input_ems)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -389,10 +389,10 @@ TLS защищает уже выбранное транспортное соед
 
   Установите разрешенные группы в порядке предпочтения.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_groups`](../../docs/core_catalog/bindings/net.lm2#L27413):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_groups(conf := input_conf; groups := input_groups)
+  net\tls\mbedtls\mbedtls_ssl_conf_groups(input_conf input_groups)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -407,10 +407,10 @@ TLS защищает уже выбранное транспортное соед
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_SSL_BAD_INPUT_DATA.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_max_frag_len`](../../docs/core_catalog/bindings/net.lm2#L27498):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_max_frag_len(conf := input_conf; mfl_code := input_mfl_code)
+  net\tls\mbedtls\mbedtls_ssl_conf_max_frag_len(input_conf input_mfl_code)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -423,10 +423,10 @@ TLS защищает уже выбранное транспортное соед
 
   Выберите порядок наборов шифров в соответствии со вторым parameter в модуле сервера SSL (MBEDTLS_SSL_SRV_C). (По умолчанию, если никогда не вызывалось: MBEDTLS_SSL_SRV_CIPHERSUITE_ORDER_SERVER)
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_preference_order`](../../docs/core_catalog/bindings/net.lm2#L27772):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_preference_order(conf := input_conf; order := input_order)
+  net\tls\mbedtls\mbedtls_ssl_conf_preference_order(input_conf input_order)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -439,10 +439,10 @@ TLS защищает уже выбранное транспортное соед
 
   Установите callback генератора случайных чисел
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_rng`](../../docs/core_catalog/bindings/net.lm2#L27935):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_rng(conf := input_conf; f_rng := input_f_rng; p_rng := input_p_rng)
+  net\tls\mbedtls\mbedtls_ssl_conf_rng(input_conf input_f_rng input_p_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -455,10 +455,10 @@ TLS защищает уже выбранное транспортное соед
 
   Настройте разрешенные алгоритмы подписи для использования при key exchange TLS.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_sig_algs`](../../docs/core_catalog/bindings/net.lm2#L27427):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_sig_algs(conf := input_conf; sig_algs := input_sig_algs)
+  net\tls\mbedtls\mbedtls_ssl_conf_sig_algs(input_conf input_sig_algs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -471,10 +471,10 @@ TLS защищает уже выбранное транспортное соед
 
   Установите разрешенные хэши для подписей во время рукопожатия.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_sig_hashes`](../../docs/core_catalog/bindings/net.lm2#L27344):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_sig_hashes(conf := input_conf; hashes := input_hashes)
+  net\tls\mbedtls\mbedtls_ssl_conf_sig_hashes(input_conf input_hashes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -487,10 +487,10 @@ TLS защищает уже выбранное транспортное соед
 
   Установите type транспорта (TLS или DTLS). По умолчанию: TLS.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_transport`](../../docs/core_catalog/bindings/net.lm2#L27823):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_transport(conf := input_conf; transport := input_transport)
+  net\tls\mbedtls\mbedtls_ssl_conf_transport(input_conf input_transport)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -508,10 +508,10 @@ TLS защищает уже выбранное транспортное соед
   #MBEDTLS_ERR_SSL_VERSION_MISMATCH, если сериализованные данные получены из другой версии или сборки Mbed TLS.
   #MBEDTLS_ERR_SSL_BAD_INPUT_DATA, если входные данные недействительны.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_context_load`](../../docs/core_catalog/bindings/net.lm2#L28170):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_context_load(ssl := input_ssl; buf := input_buf; len := input_len)
+  net\tls\mbedtls\mbedtls_ssl_context_load(input_ssl input_buf input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -529,10 +529,10 @@ TLS защищает уже выбранное транспортное соед
   #MBEDTLS_ERR_SSL_ALLOC_FAILED, если при сбросе context не удалось выделить memory.
   #MBEDTLS_ERR_SSL_BAD_INPUT_DATA, если выполняется рукопожатие, или имеются ожидающие данные для чтения или отправки, или соединение не использует DTLS 1.2  с набором шифров AEAD, или включено повторное согласование.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_context_save`](../../docs/core_catalog/bindings/net.lm2#L28275):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_context_save(ssl := input_ssl; buf := input_buf; buf_len := input_buf_len; olen := input_olen)
+  net\tls\mbedtls\mbedtls_ssl_context_save(input_ssl input_buf input_buf_len input_olen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -543,7 +543,7 @@ TLS защищает уже выбранное транспортное соед
 
 - [`net\tls\mbedtls_ssl_list_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L28781)
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_list_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L28781):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_list_ciphersuites()
@@ -561,10 +561,10 @@ TLS защищает уже выбранное транспортное соед
 
   **Результат:** 0 об успехе. Конкретная ошибка SSL при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_tls_prf`](../../docs/core_catalog/bindings/net.lm2#L27162):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_tls_prf(prf := input_prf; secret := input_secret; slen := input_slen; label := input_label; random := input_random; rlen := input_rlen; dstbuf := input_dstbuf; dlen := input_dlen)
+  net\tls\mbedtls\mbedtls_ssl_tls_prf(input_prf input_secret input_slen input_label input_random input_rlen input_dstbuf input_dlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -586,10 +586,10 @@ TLS защищает уже выбранное транспортное соед
 
 - [`net\tls\mbedtls_ssl_ciphersuite_get_id`](../../docs/core_catalog/bindings/net.lm2#L26843)
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_ciphersuite_get_id`](../../docs/core_catalog/bindings/net.lm2#L26843):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_id(info := input_info)
+  net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_id(input_info)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -600,10 +600,10 @@ TLS защищает уже выбранное транспортное соед
 
 - [`net\tls\mbedtls_ssl_ciphersuite_get_name`](../../docs/core_catalog/bindings/net.lm2#L26834)
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_ciphersuite_get_name`](../../docs/core_catalog/bindings/net.lm2#L26834):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_name(info := input_info)
+  net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_name(input_info)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -618,10 +618,10 @@ TLS защищает уже выбранное транспортное соед
 
   **Результат:** Данные конфигурации устанавливаются с помощью mbedtls_ssl_conf_async_private_cb().
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_get_async_config_data`](../../docs/core_catalog/bindings/net.lm2#L26875):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_get_async_config_data(conf := input_conf)
+  net\tls\mbedtls\mbedtls_ssl_conf_get_async_config_data(input_conf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -636,10 +636,10 @@ TLS защищает уже выбранное транспортное соед
 
   **Результат:** type конечной точки: MBEDTLS_SSL_IS_CLIENT или MBEDTLS_SSL_IS_SERVER.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_get_endpoint`](../../docs/core_catalog/bindings/net.lm2#L26864):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_get_endpoint(conf := input_conf)
+  net\tls\mbedtls\mbedtls_ssl_conf_get_endpoint(input_conf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -654,10 +654,10 @@ TLS защищает уже выбранное транспортное соед
 
   **Результат:** Текущее значение пользовательских данных.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L28820):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_get_user_data_n(conf := input_conf)
+  net\tls\mbedtls\mbedtls_ssl_conf_get_user_data_n(input_conf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -672,10 +672,10 @@ TLS защищает уже выбранное транспортное соед
 
   **Результат:** Текущее значение пользовательских данных.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L28831):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_get_user_data_p(conf := input_conf)
+  net\tls\mbedtls\mbedtls_ssl_conf_get_user_data_p(input_conf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -688,10 +688,10 @@ TLS защищает уже выбранное транспортное соед
 
   Установите максимальный объем данных 0-RTT  в byte. По умолчанию: #MBEDTLS_SSL_MAX_EARLY_DATA_SIZE.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_max_early_data_size`](../../docs/core_catalog/bindings/net.lm2#L27606):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_max_early_data_size(conf := input_conf; max_early_data_size := input_max_early_data_size)
+  net\tls\mbedtls\mbedtls_ssl_conf_max_early_data_size(input_conf input_max_early_data_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -704,10 +704,10 @@ TLS защищает уже выбранное транспортное соед
 
   Установите максимальную поддерживаемую версию, отправляемую со стороны клиента и/или принимаемую на стороне сервера.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_max_tls_version`](../../docs/core_catalog/bindings/net.lm2#L27538):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_max_tls_version(conf := input_conf; tls_version := input_tls_version)
+  net\tls\mbedtls\mbedtls_ssl_conf_max_tls_version(input_conf input_tls_version)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -720,10 +720,10 @@ TLS защищает уже выбранное транспортное соед
 
   Установите максимальную поддерживаемую версию, отправляемую со стороны клиента и/или принимаемую на стороне сервера.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_max_version`](../../docs/core_catalog/bindings/net.lm2#L27851):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_max_version(conf := input_conf; major := input_major; minor := input_minor)
+  net\tls\mbedtls\mbedtls_ssl_conf_max_version(input_conf input_major input_minor)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -736,10 +736,10 @@ TLS защищает уже выбранное транспортное соед
 
   Установите минимальную поддерживаемую версию, отправляемую со стороны клиента и/или принимаемую на стороне сервера.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_min_tls_version`](../../docs/core_catalog/bindings/net.lm2#L27546):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_min_tls_version(conf := input_conf; tls_version := input_tls_version)
+  net\tls\mbedtls\mbedtls_ssl_conf_min_tls_version(input_conf input_tls_version)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -752,10 +752,10 @@ TLS защищает уже выбранное транспортное соед
 
   Установите минимально допустимую версию протокола SSL/TLS .
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_min_version`](../../docs/core_catalog/bindings/net.lm2#L27860):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_min_version(conf := input_conf; major := input_major; minor := input_minor)
+  net\tls\mbedtls\mbedtls_ssl_conf_min_version(input_conf input_major input_minor)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -768,10 +768,10 @@ TLS защищает уже выбранное транспортное соед
 
   Управление поддержкой значения mki (идентификатор master key) в расширении use_srtp. MKI — это дополнительная часть SRTP, используемая для управления ключами и повторного набора ключей. Подробности см. в разделе RFC3711 3.1. Значение по умолчанию — #MBEDTLS_SSL_DTLS_SRTP_MKI_UNSUPPORTED.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_srtp_mki_value_supported`](../../docs/core_catalog/bindings/net.lm2#L27811):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_srtp_mki_value_supported(conf := input_conf; support_mki_value := input_support_mki_value)
+  net\tls\mbedtls\mbedtls_ssl_conf_srtp_mki_value_supported(input_conf input_support_mki_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -786,10 +786,10 @@ TLS защищает уже выбранное транспортное соед
 
   **Результат:** pointer на конфигурацию SSL, связанную с `ssl.`.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_context_get_config`](../../docs/core_catalog/bindings/net.lm2#L26913):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_context_get_config(ssl := input_ssl)
+  net\tls\mbedtls\mbedtls_ssl_context_get_config(input_ssl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -806,10 +806,10 @@ TLS защищает уже выбранное транспортное соед
   #MBEDTLS_ERR_SSL_BAD_INPUT_DATA
   #MBEDTLS_ERR_SSL_FEATURE_UNAVAILABLE
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_dtls_srtp_set_mki_value`](../../docs/core_catalog/bindings/net.lm2#L28291):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_dtls_srtp_set_mki_value(ssl := input_ssl; mki_value := input_mki_value; mki_len := input_mki_len)
+  net\tls\mbedtls\mbedtls_ssl_dtls_srtp_set_mki_value(input_ssl input_mki_value input_mki_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -824,10 +824,10 @@ TLS защищает уже выбранное транспортное соед
 
   **Результат:** Имя протокола или NULL, если протокол не согласован.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_get_alpn_protocol`](../../docs/core_catalog/bindings/net.lm2#L26888):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_alpn_protocol(ssl := input_ssl)
+  net\tls\mbedtls\mbedtls_ssl_get_alpn_protocol(input_ssl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -842,10 +842,10 @@ TLS защищает уже выбранное транспортное соед
 
   **Результат:** Пользовательский context асинхронной операции, который последний раз был установлен во время текущего установления связи. Если mbedtls_ssl_set_async_operation_data() еще не был вызван во время текущего рукопожатия, эта function возвращает
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_get_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L27003):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_async_operation_data(ssl := input_ssl)
+  net\tls\mbedtls\mbedtls_ssl_get_async_operation_data(input_ssl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -860,10 +860,10 @@ TLS защищает уже выбранное транспортное соед
 
   **Результат:** Сколько byte доступно в buffer чтения record данных приложения.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_get_bytes_avail`](../../docs/core_catalog/bindings/net.lm2#L27014):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_bytes_avail(ssl := input_ssl)
+  net\tls\mbedtls\mbedtls_ssl_get_bytes_avail(input_ssl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -878,10 +878,10 @@ TLS защищает уже выбранное транспортное соед
 
   **Результат:** string, содержащая имя набора шифров
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_get_ciphersuite`](../../docs/core_catalog/bindings/net.lm2#L26895):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_ciphersuite(ssl := input_ssl)
+  net\tls\mbedtls\mbedtls_ssl_get_ciphersuite(input_ssl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -896,10 +896,10 @@ TLS защищает уже выбранное транспортное соед
 
   **Результат:** ID с набором шифров или 0, если не найден
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L26812):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_ciphersuite_id(ciphersuite_name := input_ciphersuite_name)
+  net\tls\mbedtls\mbedtls_ssl_get_ciphersuite_id(input_ciphersuite_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -914,10 +914,10 @@ TLS защищает уже выбранное транспортное соед
 
   **Результат:** идентификатор набора шифров
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_get_ciphersuite_id_from_ssl`](../../docs/core_catalog/bindings/net.lm2#L26969):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_ciphersuite_id_from_ssl(ssl := input_ssl)
+  net\tls\mbedtls\mbedtls_ssl_get_ciphersuite_id_from_ssl(input_ssl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -932,10 +932,10 @@ TLS защищает уже выбранное транспортное соед
 
   **Результат:** string, содержащая имя набора шифров
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_get_ciphersuite_name`](../../docs/core_catalog/bindings/net.lm2#L26824):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_ciphersuite_name(ciphersuite_id := input_ciphersuite_id)
+  net\tls\mbedtls\mbedtls_ssl_get_ciphersuite_name(input_ciphersuite_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -958,10 +958,10 @@ TLS защищает уже выбранное транспортное соед
 
   #MBEDTLS_SSL_EARLY_DATA_STATUS_REJECTED, если клиент указал на использование ранних данных, но сервер отклонил их. В этой ситуации клиент может захотеть повторно отправить ранние данные, которые он, возможно, пытался отправить, вызвав mbedtls_ssl_write_early_data(), как обычные данные приложения после установления связи, вызвав mbedtls_ssl_write().
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_get_early_data_status`](../../docs/core_catalog/bindings/net.lm2#L28896):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_early_data_status(ssl := input_ssl)
+  net\tls\mbedtls\mbedtls_ssl_get_early_data_status(input_ssl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -977,10 +977,10 @@ TLS защищает уже выбранное транспортное соед
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_get_own_cid`](../../docs/core_catalog/bindings/net.lm2#L28627):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_own_cid(ssl := input_ssl; enabled := input_enabled; own_cid := input_own_cid; own_cid_len := input_own_cid_len)
+  net\tls\mbedtls\mbedtls_ssl_get_own_cid(input_ssl input_enabled input_own_cid input_own_cid_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -991,10 +991,10 @@ TLS защищает уже выбранное транспортное соед
 
 - [`net\tls\mbedtls_ssl_get_srtp_profile_as_string`](../../docs/core_catalog/bindings/net.lm2#L27047)
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_get_srtp_profile_as_string`](../../docs/core_catalog/bindings/net.lm2#L27047):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_srtp_profile_as_string(profile := input_profile)
+  net\tls\mbedtls\mbedtls_ssl_get_srtp_profile_as_string(input_profile)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1009,10 +1009,10 @@ TLS защищает уже выбранное транспортное соед
 
   **Результат:** Текущее значение пользовательских данных.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L28871):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_user_data_n(ssl := input_ssl)
+  net\tls\mbedtls\mbedtls_ssl_get_user_data_n(input_ssl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1027,10 +1027,10 @@ TLS защищает уже выбранное транспортное соед
 
   **Результат:** Текущее значение пользовательских данных.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L28962):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_user_data_p(ssl := input_ssl)
+  net\tls\mbedtls\mbedtls_ssl_get_user_data_p(input_ssl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1045,10 +1045,10 @@ TLS защищает уже выбранное транспортное соед
 
   **Результат:** string, содержащая версию TLS
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_get_version`](../../docs/core_catalog/bindings/net.lm2#L26902):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_version(ssl := input_ssl)
+  net\tls\mbedtls\mbedtls_ssl_get_version(input_ssl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1063,10 +1063,10 @@ TLS защищает уже выбранное транспортное соед
 
   **Результат:** Согласованная версия протокола.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_get_version_number`](../../docs/core_catalog/bindings/net.lm2#L26938):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_version_number(ssl := input_ssl)
+  net\tls\mbedtls\mbedtls_ssl_get_version_number(input_ssl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1092,10 +1092,10 @@ TLS защищает уже выбранное транспортное соед
 
   Задайте для пользовательских данных в конфигурации SSL integer.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L27643):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_set_user_data_n(conf := input_conf; n := input_n)
+  net\tls\mbedtls\mbedtls_ssl_conf_set_user_data_n(input_conf input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1108,10 +1108,10 @@ TLS защищает уже выбранное транспортное соед
 
   Установите пользовательские данные в конфигурации SSL в pointer.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L27890):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_set_user_data_p(conf := input_conf; p := input_p)
+  net\tls\mbedtls\mbedtls_ssl_conf_set_user_data_p(input_conf input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1126,10 +1126,10 @@ TLS защищает уже выбранное транспортное соед
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_XXX_ALLOC_FAILED в случае ошибки memory allocation.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_config_defaults`](../../docs/core_catalog/bindings/net.lm2#L27878):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_config_defaults(conf := input_conf; endpoint := input_endpoint; transport := input_transport; preset := input_preset)
+  net\tls\mbedtls\mbedtls_ssl_config_defaults(input_conf input_endpoint input_transport input_preset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1142,10 +1142,10 @@ TLS защищает уже выбранное транспортное соед
 
   Установить задержку истечения срока действия файлов cookie (по умолчанию MBEDTLS_SSL_COOKIE_TIMEOUT).
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_cookie_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L28673):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_cookie_set_timeout(ctx := input_ctx; delay := input_delay)
+  net\tls\mbedtls\mbedtls_ssl_cookie_set_timeout(input_ctx input_delay)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1158,10 +1158,10 @@ TLS защищает уже выбранное транспортное соед
 
   Настройка context cookie (генерация ключей)
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_cookie_setup`](../../docs/core_catalog/bindings/net.lm2#L28688):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_cookie_setup(ctx := input_ctx; f_rng := input_f_rng; p_rng := input_p_rng)
+  net\tls\mbedtls\mbedtls_ssl_cookie_setup(input_ctx input_f_rng input_p_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1174,10 +1174,10 @@ TLS защищает уже выбранное транспортное соед
 
   Получите пользовательский context асинхронной операции.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_set_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L28464):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_async_operation_data(ssl := input_ssl; ctx := input_ctx)
+  net\tls\mbedtls\mbedtls_ssl_set_async_operation_data(input_ssl input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1190,10 +1190,10 @@ TLS защищает уже выбранное транспортное соед
 
   Установите базовые callback BIO для записи, чтения и чтения с timeout.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_set_bio`](../../docs/core_catalog/bindings/net.lm2#L28493):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_bio(ssl := input_ssl; p_bio := input_p_bio; f_send := input_f_send; f_recv := input_f_recv; f_recv_timeout := input_f_recv_timeout)
+  net\tls\mbedtls\mbedtls_ssl_set_bio(input_ssl input_p_bio input_f_send input_f_recv input_f_recv_timeout)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1209,10 +1209,10 @@ TLS защищает уже выбранное транспортное соед
   **Результат:** `0` об успехе. В этом случае конфигурация CID применяется к последующим подтверждениям связи.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_set_cid`](../../docs/core_catalog/bindings/net.lm2#L28451):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_cid(ssl := input_ssl; enable := input_enable; own_cid := input_own_cid; own_cid_len := input_own_cid_len)
+  net\tls\mbedtls\mbedtls_ssl_set_cid(input_ssl input_enable input_own_cid input_own_cid_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1227,10 +1227,10 @@ TLS защищает уже выбранное транспортное соед
 
   **Результат:** 0 в случае успеха, MBEDTLS_ERR_SSL_BAD_INPUT_DATA, если используется на клиенте, MBEDTLS_ERR_SSL_ALLOC_FAILED, если недостаточно memory.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_set_client_transport_id`](../../docs/core_catalog/bindings/net.lm2#L28220):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_client_transport_id(ssl := input_ssl; info := input_info; ilen := input_ilen)
+  net\tls\mbedtls\mbedtls_ssl_set_client_transport_id(input_ssl input_info input_ilen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1243,10 +1243,10 @@ TLS защищает уже выбранное транспортное соед
 
   Разрешить или запретить упаковку нескольких record рукопожатия в одну datagram.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_set_datagram_packing`](../../docs/core_catalog/bindings/net.lm2#L28660):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_datagram_packing(ssl := input_ssl; allow_packing := input_allow_packing)
+  net\tls\mbedtls\mbedtls_ssl_set_datagram_packing(input_ssl input_allow_packing)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1259,10 +1259,10 @@ TLS защищает уже выбранное транспортное соед
 
   Установите данные, необходимые для проверки сертификата узла для текущего рукопожатия.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_set_hs_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L28553):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_hs_ca_chain(ssl := input_ssl; ca_chain := input_ca_chain; ca_crl := input_ca_crl)
+  net\tls\mbedtls\mbedtls_ssl_set_hs_ca_chain(input_ssl input_ca_chain input_ca_crl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1275,10 +1275,10 @@ TLS защищает уже выбранное транспортное соед
 
   Установите подсказки DN, отправляемые клиенту в сообщении CertificateRequest.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_set_hs_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L28150):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_hs_dn_hints(ssl := input_ssl; crt := input_crt)
+  net\tls\mbedtls\mbedtls_ssl_set_hs_dn_hints(input_ssl input_crt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1293,10 +1293,10 @@ TLS защищает уже выбранное транспортное соед
 
   **Результат:** 0 в случае успеха или отрицательный error code.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_set_hs_ecjpake_password`](../../docs/core_catalog/bindings/net.lm2#L28250):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password(ssl := input_ssl; pw := input_pw; pw_len := input_pw_len)
+  net\tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password(input_ssl input_pw input_pw_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1311,10 +1311,10 @@ TLS защищает уже выбранное транспортное соед
 
   **Результат:** 0 в случае успеха или отрицательный error code.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_set_hs_ecjpake_password_opaque`](../../docs/core_catalog/bindings/net.lm2#L28388):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password_opaque(ssl := input_ssl; pwd := input_pwd)
+  net\tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password_opaque(input_ssl input_pwd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1327,10 +1327,10 @@ TLS защищает уже выбранное транспортное соед
 
   Установите максимальную транспортную единицу (MTU). Специальное значение: 0 означает «не установлено» (без ограничений). Это представляет собой максимальный размер payload datagram, обрабатываемой транспортным уровнем (обычно UDP), определяемый сетевым каналом и stack. На практике это контролирует датаграмму максимального размера, которую уровень DTLS будет передавать callback f_send(), установленному с помощью `mbedtls_ssl_set_bio`().
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_set_mtu`](../../docs/core_catalog/bindings/net.lm2#L28403):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_mtu(ssl := input_ssl; mtu := input_mtu)
+  net\tls\mbedtls\mbedtls_ssl_set_mtu(input_ssl input_mtu)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1343,10 +1343,10 @@ TLS защищает уже выбранное транспортное соед
 
   Установите callback таймера (обязательно для DTLS.)
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_set_timer_cb`](../../docs/core_catalog/bindings/net.lm2#L28509):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_timer_cb(ssl := input_ssl; p_timer := input_p_timer; f_set_timer := input_f_set_timer; f_get_timer := input_f_get_timer)
+  net\tls\mbedtls\mbedtls_ssl_set_timer_cb(input_ssl input_p_timer input_f_set_timer input_f_get_timer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1359,10 +1359,10 @@ TLS защищает уже выбранное транспортное соед
 
   Установите для пользовательских данных в context SSL integer.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L28415):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_user_data_n(ssl := input_ssl; n := input_n)
+  net\tls\mbedtls\mbedtls_ssl_set_user_data_n(input_ssl input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1375,10 +1375,10 @@ TLS защищает уже выбранное транспортное соед
 
   Установите пользовательские данные в context SSL в pointer.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L28475):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_user_data_p(ssl := input_ssl; p := input_p)
+  net\tls\mbedtls\mbedtls_ssl_set_user_data_p(input_ssl input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1393,10 +1393,10 @@ TLS защищает уже выбранное транспортное соед
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_SSL_ALLOC_FAILED, если memory allocation не удалось.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_setup`](../../docs/core_catalog/bindings/net.lm2#L28117):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_setup(ssl := input_ssl; conf := input_conf)
+  net\tls\mbedtls\mbedtls_ssl_setup(input_ssl input_conf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1415,10 +1415,10 @@ TLS защищает уже выбранное транспортное соед
 
   Освободите context конфигурации SSL.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_config_free`](../../docs/core_catalog/bindings/net.lm2#L28840):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_config_free(conf := input_conf)
+  net\tls\mbedtls\mbedtls_ssl_config_free(input_conf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1431,10 +1431,10 @@ TLS защищает уже выбранное транспортное соед
 
   Бесплатный context файлов cookie
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_cookie_free`](../../docs/core_catalog/bindings/net.lm2#L28987):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_cookie_free(ctx := input_ctx)
+  net\tls\mbedtls\mbedtls_ssl_cookie_free(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1447,10 +1447,10 @@ TLS защищает уже выбранное транспортное соед
 
   Бесплатные элементы, на которые имеются ссылки, в context SSL и очистка memory.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_free`](../../docs/core_catalog/bindings/net.lm2#L28971):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_free(ssl := input_ssl)
+  net\tls\mbedtls\mbedtls_ssl_free(input_ssl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1469,10 +1469,10 @@ TLS защищает уже выбранное транспортное соед
 
   Инициализируйте context конфигурации SSL. Просто подготавливает context для mbedtls_ssl_config_defaults() или mbedtls_ssl_config_free().
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_config_init`](../../docs/core_catalog/bindings/net.lm2#L28847):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_config_init(conf := input_conf)
+  net\tls\mbedtls\mbedtls_ssl_config_init(input_conf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1485,10 +1485,10 @@ TLS защищает уже выбранное транспортное соед
 
   Инициализировать context cookie
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_cookie_init`](../../docs/core_catalog/bindings/net.lm2#L28993):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_cookie_init(ctx := input_ctx)
+  net\tls\mbedtls\mbedtls_ssl_cookie_init(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1501,10 +1501,10 @@ TLS защищает уже выбранное транспортное соед
 
   Инициализировать context SSL. Просто подготавливает context для mbedtls_ssl_setup() или mbedtls_ssl_free().
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_init`](../../docs/core_catalog/bindings/net.lm2#L28977):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_init(ssl := input_ssl)
+  net\tls\mbedtls\mbedtls_ssl_init(input_ssl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1529,10 +1529,10 @@ TLS защищает уже выбранное транспортное соед
 
 - [`net\tls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen`](../../docs/core_catalog/bindings/net.lm2#L26852)
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_ciphersuite_get_cipher_key_bitlen`](../../docs/core_catalog/bindings/net.lm2#L26852):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen(info := input_info)
+  net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen(input_info)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1547,10 +1547,10 @@ TLS защищает уже выбранное транспортное соед
 
   **Результат:** константный pointer на значение имени хоста
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_get_hostname`](../../docs/core_catalog/bindings/net.lm2#L28860):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_hostname(ssl := input_ssl)
+  net\tls\mbedtls\mbedtls_ssl_get_hostname(input_ssl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1569,10 +1569,10 @@ TLS защищает уже выбранное транспортное соед
   - значение не заканчивается '\0'. Используйте `name_len` для длины.
   - ценность не должна быть освобождена.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_get_hs_sni`](../../docs/core_catalog/bindings/net.lm2#L28646):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_hs_sni(ssl := input_ssl; name_len := input_name_len)
+  net\tls\mbedtls\mbedtls_ssl_get_hs_sni(input_ssl input_name_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1590,10 +1590,10 @@ TLS защищает уже выбранное транспортное соед
   `NULL` , если сертификат узла недоступен. Это может быть связано с тем, что выбранный набор шифров не использует CRT (например, наборы шифров на основе PSK) или потому, что
   #MBEDTLS_SSL_KEEP_PEER_CERTIFICATE отключен, что позволяет stack освободить CRT узла для экономии memory.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_get_peer_cert`](../../docs/core_catalog/bindings/net.lm2#L26927):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_peer_cert(ssl := input_ssl)
+  net\tls\mbedtls\mbedtls_ssl_get_peer_cert(input_ssl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1609,10 +1609,10 @@ TLS защищает уже выбранное транспортное соед
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_get_peer_cid`](../../docs/core_catalog/bindings/net.lm2#L28604):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_peer_cid(ssl := input_ssl; enabled := input_enabled; peer_cid := input_peer_cid; peer_cid_len := input_peer_cid_len)
+  net\tls\mbedtls\mbedtls_ssl_get_peer_cid(input_ssl input_enabled input_peer_cid input_peer_cid_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1629,10 +1629,10 @@ TLS защищает уже выбранное транспортное соед
   \c -1u, если результат недоступен. Это может произойти, например. если рукопожатие прерывается раньше времени или callback проверки возвратил фатальную ошибку.
   Побитовая комбинация flag сбоя `MBEDTLS_X509_BADCERT_XXX` и `MBEDTLS_X509_BADCRL_XXX`; см. x509.h.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_get_verify_result`](../../docs/core_catalog/bindings/net.lm2#L26951):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_verify_result(ssl := input_ssl)
+  net\tls\mbedtls\mbedtls_ssl_get_verify_result(input_ssl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1656,10 +1656,10 @@ TLS защищает уже выбранное транспортное соед
 
   Установите режим проверки сертификата. По умолчанию: NONE на сервере, REQUIRED на клиенте.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_authmode`](../../docs/core_catalog/bindings/net.lm2#L27716):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_authmode(conf := input_conf; authmode := input_authmode)
+  net\tls\mbedtls\mbedtls_ssl_conf_authmode(input_conf input_authmode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1672,10 +1672,10 @@ TLS защищает уже выбранное транспортное соед
 
   Установите callback выбора сертификата (только на стороне сервера).
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_cert_cb`](../../docs/core_catalog/bindings/net.lm2#L27525):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_cert_cb(conf := input_conf; f_cert_cb := input_f_cert_cb)
+  net\tls\mbedtls\mbedtls_ssl_conf_cert_cb(input_conf input_f_cert_cb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1688,10 +1688,10 @@ TLS защищает уже выбранное транспортное соед
 
   Установите профиль безопасности X.509, используемый для проверки.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_cert_profile`](../../docs/core_catalog/bindings/net.lm2#L27400):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_cert_profile(conf := input_conf; profile := input_profile)
+  net\tls\mbedtls\mbedtls_ssl_conf_cert_profile(input_conf input_profile)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1704,10 +1704,10 @@ TLS защищает уже выбранное транспортное соед
 
   Отправлять ли список приемлемых центров сертификации в сообщениях CertificateRequest. (По умолчанию: отправить)
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_cert_req_ca_list`](../../docs/core_catalog/bindings/net.lm2#L27655):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_cert_req_ca_list(conf := input_conf; cert_req_ca_list := input_cert_req_ca_list)
+  net\tls\mbedtls\mbedtls_ssl_conf_cert_req_ca_list(input_conf input_cert_req_ca_list)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1722,10 +1722,10 @@ TLS защищает уже выбранное транспортное соед
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_SSL_ALLOC_FAILED
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_own_cert`](../../docs/core_catalog/bindings/net.lm2#L28011):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_own_cert(conf := input_conf; own_cert := input_own_cert; pk_key := input_pk_key)
+  net\tls\mbedtls\mbedtls_ssl_conf_own_cert(input_conf input_own_cert input_pk_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1742,10 +1742,10 @@ TLS защищает уже выбранное транспортное соед
   #MBEDTLS_ERR_SSL_FEATURE_UNAVAILABLE, если больше PSK настроить невозможно. В этом случае старые PSK(s) остаются нетронутыми.
   Еще один отрицательный error code при других видах сбоев.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_psk`](../../docs/core_catalog/bindings/net.lm2#L27468):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_psk(conf := input_conf; psk := input_psk; psk_len := input_psk_len; psk_identity := input_psk_identity; psk_identity_len := input_psk_identity_len)
+  net\tls\mbedtls\mbedtls_ssl_conf_psk(input_conf input_psk input_psk_len input_psk_identity input_psk_identity_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1758,10 +1758,10 @@ TLS защищает уже выбранное транспортное соед
 
   Установите callback PSK (только на стороне сервера).
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_psk_cb`](../../docs/core_catalog/bindings/net.lm2#L27255):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_psk_cb(conf := input_conf; f_psk := input_f_psk; p_psk := input_p_psk)
+  net\tls\mbedtls\mbedtls_ssl_conf_psk_cb(input_conf input_f_psk input_p_psk)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1778,10 +1778,10 @@ TLS защищает уже выбранное транспортное соед
   #MBEDTLS_ERR_SSL_FEATURE_UNAVAILABLE, если больше PSK настроить невозможно. В этом случае старые PSK(s) остаются нетронутыми.
   Еще один отрицательный error code при других видах сбоев.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L27568):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_psk_opaque(conf := input_conf; psk := input_psk; psk_identity := input_psk_identity; psk_identity_len := input_psk_identity_len)
+  net\tls\mbedtls\mbedtls_ssl_conf_psk_opaque(input_conf input_psk input_psk_identity input_psk_identity_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1794,10 +1794,10 @@ TLS защищает уже выбранное транспортное соед
 
   Установите callback расширения ServerName TLS на стороне сервера (необязательно, только на стороне сервера).
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_sni`](../../docs/core_catalog/bindings/net.lm2#L27268):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_sni(conf := input_conf; f_sni := input_f_sni; p_sni := input_p_sni)
+  net\tls\mbedtls\mbedtls_ssl_conf_sni(input_conf input_f_sni input_p_sni)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1810,10 +1810,10 @@ TLS защищает уже выбранное транспортное соед
 
   Установите поддерживаемые режимы key exchange для подключений TLS 1.3 .
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_tls13_key_exchange_modes`](../../docs/core_catalog/bindings/net.lm2#L27319):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_tls13_key_exchange_modes(conf := input_conf; kex_modes := input_kex_modes)
+  net\tls\mbedtls\mbedtls_ssl_conf_tls13_key_exchange_modes(input_conf input_kex_modes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1826,10 +1826,10 @@ TLS защищает уже выбранное транспортное соед
 
   Установите callback для проверки (необязательно).
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_verify`](../../docs/core_catalog/bindings/net.lm2#L27283):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_verify(conf := input_conf; f_vrfy := input_f_vrfy; p_vrfy := input_p_vrfy)
+  net\tls\mbedtls\mbedtls_ssl_conf_verify(input_conf input_f_vrfy input_p_vrfy)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1846,10 +1846,10 @@ TLS защищает уже выбранное транспортное соед
   MBEDTLS_ERR_SSL_BAD_INPUT_DATA, если рукопожатие еще не завершено.
   Ошибка, специфичная для SSL, при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_export_keying_material`](../../docs/core_catalog/bindings/net.lm2#L28581):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_export_keying_material(ssl := input_ssl; out := input_out; key_len := input_key_len; label := input_label; label_len := input_label_len; context := input_context; context_len := input_context_len; use_context := input_use_context)
+  net\tls\mbedtls\mbedtls_ssl_export_keying_material(input_ssl input_out input_key_len input_label input_label_len input_context input_context_len input_use_context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1872,10 +1872,10 @@ TLS защищает уже выбранное транспортное соед
 
   Настройте callback экспорта ключа. (По умолчанию: нет.)
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_set_export_keys_cb`](../../docs/core_catalog/bindings/net.lm2#L28523):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_export_keys_cb(ssl := input_ssl; f_export_keys := input_f_export_keys; p_export_keys := input_p_export_keys)
+  net\tls\mbedtls\mbedtls_ssl_set_export_keys_cb(input_ssl input_f_export_keys input_p_export_keys)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1893,10 +1893,10 @@ TLS защищает уже выбранное транспортное соед
   Имя хоста устанавливается на то, которое указано в случае успеха (очищается при NULL). При ошибке выделения имя хоста очищается.
   При слишком длинном сбое ввода старое имя хоста не изменяется.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_set_hostname`](../../docs/core_catalog/bindings/net.lm2#L28103):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_hostname(ssl := input_ssl; hostname := input_hostname)
+  net\tls\mbedtls\mbedtls_ssl_set_hostname(input_ssl input_hostname)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1909,10 +1909,10 @@ TLS защищает уже выбранное транспортное соед
 
   Установите режим авторизации для текущего рукопожатия.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_set_hs_authmode`](../../docs/core_catalog/bindings/net.lm2#L28427):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_hs_authmode(ssl := input_ssl; authmode := input_authmode)
+  net\tls\mbedtls\mbedtls_ssl_set_hs_authmode(input_ssl input_authmode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1927,10 +1927,10 @@ TLS защищает уже выбранное транспортное соед
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_SSL_ALLOC_FAILED
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_set_hs_own_cert`](../../docs/core_catalog/bindings/net.lm2#L28539):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_hs_own_cert(ssl := input_ssl; own_cert := input_own_cert; pk_key := input_pk_key)
+  net\tls\mbedtls\mbedtls_ssl_set_hs_own_cert(input_ssl input_own_cert input_pk_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1946,10 +1946,10 @@ TLS защищает уже выбранное транспортное соед
   **Результат:** `0` в случае успеха.
   error code `MBEDTLS_ERR_SSL_XXX` при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_set_hs_psk`](../../docs/core_catalog/bindings/net.lm2#L28235):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_hs_psk(ssl := input_ssl; psk := input_psk; psk_len := input_psk_len)
+  net\tls\mbedtls\mbedtls_ssl_set_hs_psk(input_ssl input_psk input_psk_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1965,10 +1965,10 @@ TLS защищает уже выбранное транспортное соед
   **Результат:** `0` в случае успеха.
   error code `MBEDTLS_ERR_SSL_XXX` при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_set_hs_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L28375):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_hs_psk_opaque(ssl := input_ssl; psk := input_psk)
+  net\tls\mbedtls\mbedtls_ssl_set_hs_psk_opaque(input_ssl input_psk)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1981,10 +1981,10 @@ TLS защищает уже выбранное транспортное соед
 
   Установите callback для проверки конкретного соединения (optional).
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_set_verify`](../../docs/core_catalog/bindings/net.lm2#L28085):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_verify(ssl := input_ssl; f_vrfy := input_f_vrfy; p_vrfy := input_p_vrfy)
+  net\tls\mbedtls\mbedtls_ssl_set_verify(input_ssl input_f_vrfy input_p_vrfy)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2008,10 +2008,10 @@ Handshake согласует параметры и проверяет сторо
 
   Установите значения timeout повторной передачи для подтверждения связи DTLS. (Только для DTLS, на TLS это не влияет.)
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_handshake_timeout`](../../docs/core_catalog/bindings/net.lm2#L27631):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_handshake_timeout(conf := input_conf; min := input_min; max := input_max)
+  net\tls\mbedtls\mbedtls_ssl_conf_handshake_timeout(input_conf input_min input_max)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2024,10 +2024,10 @@ Handshake согласует параметры и проверяет сторо
 
   Предотвратите или разрешите пересмотр устаревших условий. (По умолчанию: MBEDTLS_SSL_LEGACY_NO_RENEGOTIATION)
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_legacy_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L27701):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_legacy_renegotiation(conf := input_conf; allow_legacy := input_allow_legacy)
+  net\tls\mbedtls\mbedtls_ssl_conf_legacy_renegotiation(input_conf input_allow_legacy)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2040,10 +2040,10 @@ Handshake согласует параметры и проверяет сторо
 
   Включить/отключить поддержку повторного согласования для соединения, инициированного узлом (по умолчанию: MBEDTLS_SSL_RENEGOTIATION_DISABLED)
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L27785):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_renegotiation(conf := input_conf; renegotiation := input_renegotiation)
+  net\tls\mbedtls\mbedtls_ssl_conf_renegotiation(input_conf input_renegotiation)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2056,10 +2056,10 @@ Handshake согласует параметры и проверяет сторо
 
   Принудительно выполнять запросы на повторное согласование. (По умолчанию: принудительно, max_records = 16)
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_renegotiation_enforced`](../../docs/core_catalog/bindings/net.lm2#L27759):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_renegotiation_enforced(conf := input_conf; max_records := input_max_records)
+  net\tls\mbedtls\mbedtls_ssl_conf_renegotiation_enforced(input_conf input_max_records)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2072,10 +2072,10 @@ Handshake согласует параметры и проверяет сторо
 
   Установите порог счетчика record для периодического повторного согласования. (По умолчанию: 2^48 - 1)
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_renegotiation_period`](../../docs/core_catalog/bindings/net.lm2#L27480):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_renegotiation_period(conf := input_conf; period := input_period)
+  net\tls\mbedtls\mbedtls_ssl_conf_renegotiation_period(input_conf input_period)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2088,10 +2088,10 @@ Handshake согласует параметры и проверяет сторо
 
   Получите согласованную информацию DTLS-SRTP : профиль защиты и значение MKI.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_get_dtls_srtp_negotiation_result`](../../docs/core_catalog/bindings/net.lm2#L27112):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_dtls_srtp_negotiation_result(ssl := input_ssl; dtls_srtp_info := input_dtls_srtp_info)
+  net\tls\mbedtls\mbedtls_ssl_get_dtls_srtp_negotiation_result(input_ssl input_dtls_srtp_info)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2114,10 +2114,10 @@ Handshake согласует параметры и проверяет сторо
   #MBEDTLS_ERR_SSL_RECEIVED_EARLY_DATA, если ранние данные, как определено в спецификации RFC 8446 (TLS 1.3 ), были получены как часть рукопожатия. Это зависит от сервера и может произойти только в том случае, если на сервере включена function ранних данных (см. документацию mbedtls_ssl_conf_early_data()). Вы должны вызвать mbedtls_ssl_read_early_data(), чтобы прочитать ранние данные, прежде чем возобновлять рукопожатие.
   Еще один error code SSL — в этом случае необходимо прекратить использование context (см. ниже).
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_handshake`](../../docs/core_catalog/bindings/net.lm2#L28918):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_handshake(ssl := input_ssl)
+  net\tls\mbedtls\mbedtls_ssl_handshake(input_ssl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2132,10 +2132,10 @@ Handshake согласует параметры и проверяет сторо
 
   **Результат:** См. mbedtls_ssl_handshake().
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_handshake_step`](../../docs/core_catalog/bindings/net.lm2#L28925):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_handshake_step(ssl := input_ssl)
+  net\tls\mbedtls\mbedtls_ssl_handshake_step(input_ssl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2150,10 +2150,10 @@ Handshake согласует параметры и проверяет сторо
 
   **Результат:** `1`, если рукопожатие завершено, `0`, если оно все еще продолжается.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_is_handshake_over`](../../docs/core_catalog/bindings/net.lm2#L28934):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_is_handshake_over(ssl := input_ssl)
+  net\tls\mbedtls\mbedtls_ssl_is_handshake_over(input_ssl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2168,10 +2168,10 @@ Handshake согласует параметры и проверяет сторо
 
   **Результат:** 0 в случае успеха или любое return value mbedtls_ssl_handshake(), за исключением #MBEDTLS_ERR_SSL_CLIENT_RECONNECT, которое не может произойти во время повторного согласования.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_renegotiate`](../../docs/core_catalog/bindings/net.lm2#L28943):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_renegotiate(ssl := input_ssl)
+  net\tls\mbedtls\mbedtls_ssl_renegotiate(input_ssl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2195,10 +2195,10 @@ Handshake согласует параметры и проверяет сторо
 
   Бесплатные ссылочные элементы в context cache и очистка memory.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_cache_free`](../../docs/core_catalog/bindings/net.lm2#L28802):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_cache_free(cache := input_cache)
+  net\tls\mbedtls\mbedtls_ssl_cache_free(input_cache)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2211,10 +2211,10 @@ Handshake согласует параметры и проверяет сторо
 
   Бесплатные ссылочные элементы в сеансе SSL, включая сертификат узла и очистку memory.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_session_free`](../../docs/core_catalog/bindings/net.lm2#L29003):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_session_free(session := input_session)
+  net\tls\mbedtls\mbedtls_ssl_session_free(input_session)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2227,10 +2227,10 @@ Handshake согласует параметры и проверяет сторо
 
   Освободите содержимое context и обнулите его.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_ticket_free`](../../docs/core_catalog/bindings/net.lm2#L29019):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_ticket_free(ctx := input_ctx)
+  net\tls\mbedtls\mbedtls_ssl_ticket_free(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2255,10 +2255,10 @@ Handshake согласует параметры и проверяет сторо
   **Результат:** `0` об успехе.
   #MBEDTLS_ERR_SSL_CACHE_ENTRY_NOT_FOUND, если не найдена запись в cache с указанным сеансом ID или любой другой отрицательный error code для других сбоев.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_cache_get`](../../docs/core_catalog/bindings/net.lm2#L27217):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_cache_get(data := input_data; session_id := input_session_id; session_id_len := input_session_id_len; session := input_session)
+  net\tls\mbedtls\mbedtls_ssl_cache_get(input_data input_session_id input_session_id_len input_session)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2273,10 +2273,10 @@ Handshake согласует параметры и проверяет сторо
 
   **Результат:** timeout записи в cache в секундах
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_cache_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L28793):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_cache_get_timeout(cache := input_cache)
+  net\tls\mbedtls\mbedtls_ssl_cache_get_timeout(input_cache)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2292,10 +2292,10 @@ Handshake согласует параметры и проверяет сторо
   **Результат:** `0` в случае успеха. В этом случае `session` можно использовать для возобновления сеанса, передав его в mbedtls_ssl_set_session(), и сериализовать для хранения через mbedtls_ssl_session_save().
   Еще один отрицательный error code при других видах сбоев.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_get_session`](../../docs/core_catalog/bindings/net.lm2#L27097):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_session(ssl := input_ssl; session := input_session)
+  net\tls\mbedtls\mbedtls_ssl_get_session(input_ssl input_session)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2310,10 +2310,10 @@ Handshake согласует параметры и проверяет сторо
 
   **Результат:** Пресет int для набора шифров.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_session_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L27026):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_session_get_ciphersuite_id(session := input_session)
+  net\tls\mbedtls\mbedtls_ssl_session_get_ciphersuite_id(input_session)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2328,10 +2328,10 @@ Handshake согласует параметры и проверяет сторо
 
   **Результат:** size_t размер buffer идентификатора сеанса.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_session_get_id_len`](../../docs/core_catalog/bindings/net.lm2#L27037):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_session_get_id_len(session := input_session)
+  net\tls\mbedtls\mbedtls_ssl_session_get_id_len(input_session)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2346,10 +2346,10 @@ Handshake согласует параметры и проверяет сторо
 
   **Результат:** 0 в случае успеха, MBEDTLS_ERR_SSL_BAD_INPUT_DATA, если ввод недействителен.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_session_get_ticket_creation_time`](../../docs/core_catalog/bindings/net.lm2#L28725):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_session_get_ticket_creation_time(session := input_session; ticket_creation_time := input_ticket_creation_time)
+  net\tls\mbedtls\mbedtls_ssl_session_get_ticket_creation_time(input_session input_ticket_creation_time)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2371,10 +2371,10 @@ Handshake согласует параметры и проверяет сторо
 
   Инициализируйте context cache SSL.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_cache_init`](../../docs/core_catalog/bindings/net.lm2#L28808):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_cache_init(cache := input_cache)
+  net\tls\mbedtls\mbedtls_ssl_cache_init(input_cache)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2387,10 +2387,10 @@ Handshake согласует параметры и проверяет сторо
 
   Количество сообщений NewSessionTicket, которые сервер должен отправить после завершения рукопожатия.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L27594):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_new_session_tickets(conf := input_conf; num_tickets := input_num_tickets)
+  net\tls\mbedtls\mbedtls_ssl_conf_new_session_tickets(input_conf input_num_tickets)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2403,10 +2403,10 @@ Handshake согласует параметры и проверяет сторо
 
   Включить/отключить обработку сообщений TLS 1.3 NewSessionTicket (только клиент, TLS 1.3 only).
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L27797):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets(conf := input_conf; signal_new_session_tickets := input_signal_new_session_tickets)
+  net\tls\mbedtls\mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets(input_conf input_signal_new_session_tickets)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2419,10 +2419,10 @@ Handshake согласует параметры и проверяет сторо
 
   Инициализировать structure сеанса SSL
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_session_init`](../../docs/core_catalog/bindings/net.lm2#L29009):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_session_init(session := input_session)
+  net\tls\mbedtls\mbedtls_ssl_session_init(input_session)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2437,10 +2437,10 @@ Handshake согласует параметры и проверяет сторо
 
   **Результат:** 0 в случае успеха, или MBEDTLS_ERR_SSL_ALLOC_FAILED или MBEDTLS_ERR_SSL_HW_ACCEL_FAILED.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_session_reset`](../../docs/core_catalog/bindings/net.lm2#L28951):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_session_reset(ssl := input_ssl)
+  net\tls\mbedtls\mbedtls_ssl_session_reset(input_ssl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2453,10 +2453,10 @@ Handshake согласует параметры и проверяет сторо
 
   Инициализируйте context заявки. (Просто подготовьте его для mbedtls_ssl_ticket_setup() или mbedtls_ssl_ticket_free().)
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_ticket_init`](../../docs/core_catalog/bindings/net.lm2#L29025):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_ticket_init(ctx := input_ctx)
+  net\tls\mbedtls\mbedtls_ssl_ticket_init(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2483,10 +2483,10 @@ Handshake согласует параметры и проверяет сторо
   **Результат:** `0` об успехе. Это указывает на то, что запись cache для сеанса с предоставленным ID удалена или не существует.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_cache_remove`](../../docs/core_catalog/bindings/net.lm2#L27179):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_cache_remove(data := input_data; session_id := input_session_id; session_id_len := input_session_id_len)
+  net\tls\mbedtls\mbedtls_ssl_cache_remove(input_data input_session_id input_session_id_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2499,10 +2499,10 @@ Handshake согласует параметры и проверяет сторо
 
   Установите callback cache сеанса (только на стороне сервера). Если этот параметр не установлен, возобновление сеанса не выполняется (за исключением случаев, когда билеты сеанса также включены).
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_session_cache`](../../docs/core_catalog/bindings/net.lm2#L27907):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_session_cache(conf := input_conf; p_cache := input_p_cache; f_get_cache := input_f_get_cache; f_set_cache := input_f_set_cache)
+  net\tls\mbedtls\mbedtls_ssl_conf_session_cache(input_conf input_p_cache input_f_get_cache input_f_set_cache)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2515,10 +2515,10 @@ Handshake согласует параметры и проверяет сторо
 
   Включить/отключить билеты сеанса TLS 1.2  (только клиент, TLS 1.2 only). Включено по умолчанию.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L27835):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_session_tickets(conf := input_conf; use_tickets := input_use_tickets)
+  net\tls\mbedtls\mbedtls_ssl_conf_session_tickets(input_conf input_use_tickets)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2531,10 +2531,10 @@ Handshake согласует параметры и проверяет сторо
 
   Настройте callback билета сеанса SSL (только для сервера). (По умолчанию: нет.)
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_session_tickets_cb`](../../docs/core_catalog/bindings/net.lm2#L27995):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_session_tickets_cb(conf := input_conf; f_ticket_write := input_f_ticket_write; f_ticket_parse := input_f_ticket_parse; p_ticket := input_p_ticket)
+  net\tls\mbedtls\mbedtls_ssl_conf_session_tickets_cb(input_conf input_f_ticket_write input_f_ticket_parse input_p_ticket)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2553,10 +2553,10 @@ Handshake согласует параметры и проверяет сторо
   #MBEDTLS_ERR_SSL_VERSION_MISMATCH, если сериализованные данные были созданы в другой версии или конфигурации Mbed TLS.
   Еще одно отрицательное значение для других типов ошибок (например, неподдерживаемых функций встроенного сертификата).
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_session_load`](../../docs/core_catalog/bindings/net.lm2#L28711):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_session_load(session := input_session; buf := input_buf; len := input_len)
+  net\tls\mbedtls\mbedtls_ssl_session_load(input_session input_buf input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2573,10 +2573,10 @@ Handshake согласует параметры и проверяет сторо
   #MBEDTLS_ERR_SSL_BUFFER_TOO_SMALL, если `buf` слишком мал.
   #MBEDTLS_ERR_SSL_FEATURE_UNAVAILABLE, если опция конфигурации MBEDTLS_SSL_SESSION_TICKETS отключена и сеанс является сеансом TLS 1.3 .
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_session_save`](../../docs/core_catalog/bindings/net.lm2#L27136):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_session_save(session := input_session; buf := input_buf; buf_len := input_buf_len; olen := input_olen)
+  net\tls\mbedtls\mbedtls_ssl_session_save(input_session input_buf input_buf_len input_olen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2591,10 +2591,10 @@ Handshake согласует параметры и проверяет сторо
 
   **Результат:** 0 в случае успеха или конкретный error code MBEDTLS_ERR_XXX.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_ticket_rotate`](../../docs/core_catalog/bindings/net.lm2#L28750):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_ticket_rotate(ctx := input_ctx; name := input_name; nlength := input_nlength; k := input_k; klength := input_klength; lifetime := input_lifetime)
+  net\tls\mbedtls\mbedtls_ssl_ticket_rotate(input_ctx input_name input_nlength input_k input_klength input_lifetime)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2620,10 +2620,10 @@ Handshake согласует параметры и проверяет сторо
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_cache_set`](../../docs/core_catalog/bindings/net.lm2#L27197):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_cache_set(data := input_data; session_id := input_session_id; session_id_len := input_session_id_len; session := input_session)
+  net\tls\mbedtls\mbedtls_ssl_cache_set(input_data input_session_id input_session_id_len input_session)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2636,10 +2636,10 @@ Handshake согласует параметры и проверяет сторо
 
   Установите максимальное количество записей в cache (по умолчанию: MBEDTLS_SSL_CACHE_DEFAULT_MAX_ENTRIES (50))).
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_cache_set_max_entries`](../../docs/core_catalog/bindings/net.lm2#L27229):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_cache_set_max_entries(cache := input_cache; max := input_max)
+  net\tls\mbedtls\mbedtls_ssl_cache_set_max_entries(input_cache input_max)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2652,10 +2652,10 @@ Handshake согласует параметры и проверяет сторо
 
   Установите timeout cache (по умолчанию: MBEDTLS_SSL_CACHE_DEFAULT_TIMEOUT (1 day))
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_cache_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L27240):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_cache_set_timeout(cache := input_cache; timeout := input_timeout)
+  net\tls\mbedtls\mbedtls_ssl_cache_set_timeout(input_cache input_timeout)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2672,10 +2672,10 @@ Handshake согласует параметры и проверяет сторо
   `MBEDTLS_ERR_SSL_FEATURE_UNAVAILABLE`, если сеанс не удалось загрузить, поскольку один сеанс уже загружен. Эта ошибка не является фатальной и не оказывает заметного влияния на context SSL или сеанс, который пытались загрузить.
   Еще один отрицательный error code при других видах сбоев.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_set_session`](../../docs/core_catalog/bindings/net.lm2#L28137):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_session(ssl := input_ssl; session := input_session)
+  net\tls\mbedtls\mbedtls_ssl_set_session(input_ssl input_session)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2690,10 +2690,10 @@ Handshake согласует параметры и проверяет сторо
 
   **Результат:** 0 в случае успеха или конкретный error code MBEDTLS_ERR_XXX.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_ticket_setup`](../../docs/core_catalog/bindings/net.lm2#L28772):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_ticket_setup(ctx := input_ctx; f_rng := input_f_rng; p_rng := input_p_rng; cipher := input_cipher; lifetime := input_lifetime)
+  net\tls\mbedtls\mbedtls_ssl_ticket_setup(input_ctx input_f_rng input_p_rng input_cipher input_lifetime)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2719,10 +2719,10 @@ Read и write обрабатывают прикладные байты чере�
 
   **Результат:** 0, если ничего не ожидается, 1 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_check_pending`](../../docs/core_catalog/bindings/net.lm2#L26962):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_check_pending(ssl := input_ssl)
+  net\tls\mbedtls\mbedtls_ssl_check_pending(input_ssl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2742,10 +2742,10 @@ Read и write обрабатывают прикладные байты чере�
   Еще один отрицательный error code при разного рода сбоях.
   В этом случае context SSL становится непригодным для использования, и его необходимо освободить или сбросить перед повторным использованием.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_check_record`](../../docs/core_catalog/bindings/net.lm2#L27079):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_check_record(ssl := input_ssl; buf := input_buf; buflen := input_buflen)
+  net\tls\mbedtls\mbedtls_ssl_check_record(input_ssl input_buf input_buflen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2760,10 +2760,10 @@ Read и write обрабатывают прикладные байты чере�
 
   **Результат:** 0 в случае успеха или конкретный error code SSL.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_close_notify`](../../docs/core_catalog/bindings/net.lm2#L28882):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_close_notify(ssl := input_ssl)
+  net\tls\mbedtls\mbedtls_ssl_close_notify(input_ssl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2776,10 +2776,10 @@ Read и write обрабатывают прикладные байты чере�
 
   Включить или отключить Encrypt-then-MAC (по умолчанию: MBEDTLS_SSL_ETM_ENABLED)
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_encrypt_then_mac`](../../docs/core_catalog/bindings/net.lm2#L27677):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_encrypt_then_mac(conf := input_conf; etm := input_etm)
+  net\tls\mbedtls\mbedtls_ssl_conf_encrypt_then_mac(input_conf input_etm)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2792,10 +2792,10 @@ Read и write обрабатывают прикладные байты чере�
 
   Установите период timeout для mbedtls_ssl_read() (по умолчанию: без timeout.)
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_conf_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L27617):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_read_timeout(conf := input_conf; timeout := input_timeout)
+  net\tls\mbedtls\mbedtls_ssl_conf_read_timeout(input_conf input_timeout)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2810,10 +2810,10 @@ Read и write обрабатывают прикладные байты чере�
 
   **Результат:** Текущая максимальная payload для входящей record или отрицательный error code.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_get_max_in_record_payload`](../../docs/core_catalog/bindings/net.lm2#L26976):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_max_in_record_payload(ssl := input_ssl)
+  net\tls\mbedtls\mbedtls_ssl_get_max_in_record_payload(input_ssl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2828,10 +2828,10 @@ Read и write обрабатывают прикладные байты чере�
 
   **Результат:** Текущая максимальная payload для исходящей record или отрицательный error code.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_get_max_out_record_payload`](../../docs/core_catalog/bindings/net.lm2#L26983):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_max_out_record_payload(ssl := input_ssl)
+  net\tls\mbedtls\mbedtls_ssl_get_max_out_record_payload(input_ssl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2846,10 +2846,10 @@ Read и write обрабатывают прикладные байты чере�
 
   **Результат:** Текущее максимальное расширение record в byte
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_get_record_expansion`](../../docs/core_catalog/bindings/net.lm2#L26990):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_record_expansion(ssl := input_ssl)
+  net\tls\mbedtls\mbedtls_ssl_get_record_expansion(input_ssl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2873,10 +2873,10 @@ Read и write обрабатывают прикладные байты чере�
   #MBEDTLS_ERR_SSL_RECEIVED_EARLY_DATA, если во время согласования соединения получены ранние данные, определённые в RFC 8446 (спецификации TLS 1.3). Этот случай возможен только на сервере и только при включённой поддержке ранних данных (см. документацию mbedtls_ssl_conf_early_data()). Прежде чем продолжить согласование, необходимо прочитать ранние данные вызовом mbedtls_ssl_read_early_data().
   Другой error code SSL означает, что необходимо прекратить использование context (см. ниже).
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_read`](../../docs/core_catalog/bindings/net.lm2#L28329):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_read(ssl := input_ssl; buf := input_buf; len := input_len)
+  net\tls\mbedtls\mbedtls_ssl_read(input_ssl input_buf input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2895,10 +2895,10 @@ Read и write обрабатывают прикладные байты чере�
   mbedtls_ssl_handshake_step(), mbedtls_ssl_read()  или mbedtls_ssl_write() для `ssl`, который вернулся
   #MBEDTLS_ERR_SSL_RECEIVED_EARLY_DATA.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_read_early_data`](../../docs/core_catalog/bindings/net.lm2#L28342):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_read_early_data(ssl := input_ssl; buf := input_buf; len := input_len)
+  net\tls\mbedtls\mbedtls_ssl_read_early_data(input_ssl input_buf input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2913,10 +2913,10 @@ Read и write обрабатывают прикладные байты чере�
 
   **Результат:** 0 в случае успеха или конкретный error code SSL.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_send_alert_message`](../../docs/core_catalog/bindings/net.lm2#L28359):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_send_alert_message(ssl := input_ssl; level := input_level; message := input_message)
+  net\tls\mbedtls\mbedtls_ssl_send_alert_message(input_ssl input_level input_message)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2938,10 +2938,10 @@ Read и write обрабатывают прикладные байты чере�
   #MBEDTLS_ERR_SSL_RECEIVED_EARLY_DATA, если ранние данные, как определено в спецификации RFC 8446 (TLS 1.3 ), были получены как часть рукопожатия. Это зависит от сервера и может произойти только в том случае, если на сервере включена function ранних данных (см. документацию mbedtls_ssl_conf_early_data()). Вы должны вызвать mbedtls_ssl_read_early_data(), чтобы прочитать ранние данные, прежде чем возобновить рукопожатие.
   Еще один error code SSL — в этом случае необходимо прекратить использование context (см. ниже).
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_write`](../../docs/core_catalog/bindings/net.lm2#L28192):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_write(ssl := input_ssl; buf := input_buf; len := input_len)
+  net\tls\mbedtls\mbedtls_ssl_write(input_ssl input_buf input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2961,10 +2961,10 @@ Read и write обрабатывают прикладные байты чере�
 
   #MBEDTLS_ERR_SSL_CANNOT_WRITE_EARLY_DATA возвращается, когда невозможно записать ранние данные для context SSL.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ssl_write_early_data`](../../docs/core_catalog/bindings/net.lm2#L28204):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_write_early_data(ssl := input_ssl; buf := input_buf; len := input_len)
+  net\tls\mbedtls\mbedtls_ssl_write_early_data(input_ssl input_buf input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

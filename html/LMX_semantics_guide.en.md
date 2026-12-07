@@ -396,7 +396,7 @@ If parent is 0, the target has no DATA. In the table, `@A` and `@C` supply known
 
 ```lmx
 call(code := @C)
-call(args := @A; code := @C)
+call(args := @A, code := @C)
 ```
 
 `args` supplies input values, while the input declarations still come from C's parent. Selecting the same body by name, path or pointer retains that relationship. For example, `NewContainer: ExistingCode` merely stores a reference to an existing body, ExistingCode, whose parent remains the original Structure. Changing a parent and constructing a new graph by deep copying are separate operations.
@@ -471,13 +471,13 @@ In the CODE role, `Producer()` calls method Producer; in the DATA role it remain
 Positional arguments fill the selected target's inputs in order. A named argument can select the next input, allowing the following positional argument to use the next position. If the name selects a different input, all remaining arguments in that call must also be named. Suppose f’s inputs are declared in the order a, then b:
 
 ```lmx
-f(a := 1; b := 2)
-f(a := 1; 2)
+f(a := 1, b := 2)
+f(a := 1, 2)
 ```
 
-Here the semicolon closes the short right side of `:=`; it is not a plain separator between values.
+Here commas separate the named and positional actuals. Whitespace also separates actual Expressions, as in `f(a := 1 b := 2)`; `:=` does not open a short form.
 
-Both forms supply a with 1 and b with 2. In `f(b := 2; 1)`, the second input is selected first, so the unnamed 1 is inadmissible: the remaining input must be named explicitly. Positional supply cannot resume after that jump.
+Both forms supply a with 1 and b with 2. In `f(b := 2, 1)`, the second input is selected first, so the unnamed 1 is inadmissible: the remaining input must be named explicitly. Positional supply cannot resume after that jump.
 
 Call checking rejects an unknown name, repeated supply of one place, an excess argument or an incompatible input type. An omitted argument differs from an explicit zero. Failure retains the selected target and argument boundaries: it does not select another target or turn several arguments into one structural argument.
 
@@ -575,7 +575,7 @@ Assignment evaluates its entire right-hand side, performs the write and returns 
 
 Within f's argument, v selects that call's input. The assignments in the table therefore change its working place, rather than a caller local of the same name or the source DATA declaration. The outer expression remains one actual argument and uses the result of that particular assignment. In the last row, read_once is called once.
 
-`f(v := 2 + 3; 6)` has two actuals: the semicolon ends the assignment's short right side. This is admitted when v is the current first input position; selecting v out of order would require the next actual to be named. Ordinary `v := v + 1` reads the current v on its right side and performs one increment.
+`f(v := 2 + 3, 6)` has two actuals: the comma makes the boundary after the assignment Expression explicit. This is admitted when v is the current first input position; selecting v out of order would require the next actual to be named. Ordinary `v := v + 1` reads the current v on its right side and performs one increment.
 
 <a id="guide-contracts"></a>
 <a id="callable-contracts"></a>
@@ -592,7 +592,7 @@ If Consumer reads only x, a compatible x field suffices. An access to `x\y` chec
 
 The complete `satisfies(candidate, requirement, Consumer)` example, with three separately defined Structures, is explained in [Semantics §9.1.2](LMX_semantics.en.md#satisfies-structural-model-example).
 
-Compare two separate implementations of f: one has inputs `(int: x; int: y 5)`, and the other only `(int: x)`. Both match the inputs supplied by `f(1)`; the first uses its own default y = 5. The call `f(x := 1; y := 25)` needs a y input. The particular method is selected first, then its interface is checked.
+Compare two separate implementations of f: one has inputs `(int: x; int: y 5)`, and the other only `(int: x)`. Both match the inputs supplied by `f(1)`; the first uses its own default y = 5. The call `f(x := 1, y := 25)` needs a y input. The particular method is selected first, then its interface is checked.
 
 The Array type `[2][3]int` is compatible with the flat requirement `[]int`; that input's `length(a)` is 6. The check preserves the value's actual type. Array assignment copies elements under the destination's shape and storage rules, while pointer transport retains a shared target—an **alias**.
 
@@ -619,8 +619,8 @@ SumContext:
 In the declaration of sumPtr, `@SumSignature` checks the already selected method sum for two int inputs and an int result. The method's own data remain in SumContext. The signature matches complete requirements by position, so its names a and b can differ from lhs and rhs:
 
 ```lmx
-sumPtr(b := 3; a := 2)
-SumContext\sum(rhs := 3; lhs := 2)
+sumPtr(b := 3, a := 2)
+SumContext\sum(rhs := 3, lhs := 2)
 ```
 
 Both calls return 5. Through sumPtr, public name b selects the second position, rhs, and a selects the first, lhs. Right-hand sides are evaluated once each in source order: first for b, then for a. This matters when computations with side effects replace the numbers. This name mapping does not rename sum itself or make lhs and rhs additional names for calls through sumPtr.
@@ -833,7 +833,7 @@ The same active context can supply the arguments by name:
 
 ```lmx
 cycles\iterate(
-    iteration := int(item numbers\next());
+    iteration := int(item numbers\next()),
     body := (
         item *= 2
         total += item
@@ -1261,9 +1261,9 @@ Select Array elements by a mask, concatenate two sequences and find a position b
 
 ```lmx
 []int: values [1 2 3]
-@: selected compress(source := values; mask := values > 1)
+@: selected compress(source := values, mask := values > 1)
 @: joined concat(parts := (values, values))
-@: found index(items := values; accepts := @Positive\run)
+@: found index(items := values, accepts := @Positive\run)
 ```
 
 The mask `values > 1` selects 2 and 3. `concat` places the two values sequences end to end, producing `[1 2 3 1 2 3]`. `index` finds the first position whose value Positive\run accepts: on success, Maybe holds the index; with no match, it represents absence. Element selection preserves the original dense int storage.

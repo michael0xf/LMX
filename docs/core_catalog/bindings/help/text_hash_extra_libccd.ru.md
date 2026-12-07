@@ -4,15 +4,17 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_18caf5ebfbf9e9b5"></a>
 ## `ccdEq`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `ccd_real_t` | Параметр исходного C-объявления. |
-| `b` | `ccd_real_t` | Параметр исходного C-объявления. |
+| `a` | `c.ccd_real_t` | — |
+| `b` | `c.ccd_real_t` | — |
 
 ```c
 _ccd_inline int ccdEq ( ccd_real_t a , ccd_real_t b )
@@ -22,10 +24,10 @@ _ccd_inline int ccdEq ( ccd_real_t a , ccd_real_t b )
 
 **Native result:** `_ccd_inline int`.
 
-**Форма вызова:**
+**Форма вызова [`ccdEq`](../geo.lm2#L1109):**
 
 ```lm2
-geo\collision\libccd\ccdEq(a := input_a; b := input_b)
+geo\collision\libccd\ccdEq(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -38,11 +40,11 @@ geo\collision\libccd\ccdEq(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `o1` | `const void *` | Параметр исходного C-объявления. |
-| `o2` | `const void *` | Параметр исходного C-объявления. |
-| `dir` | `ccd_vec3_t *` | Параметр исходного C-объявления. |
+| `o1` | `c.lmx_text_hash_extra_libccd_readonly_void_42ce094fb7` | — |
+| `o2` | `c.lmx_text_hash_extra_libccd_readonly_void_42ce094fb7` | — |
+| `dir` | `@c.ccd_vec3_t` | — |
 
 ```c
 CCD_EXPORT void ccdFirstDirDefault ( const void * o1 , const void * o2 , ccd_vec3_t * dir )
@@ -52,10 +54,10 @@ CCD_EXPORT void ccdFirstDirDefault ( const void * o1 , const void * o2 , ccd_vec
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ccdFirstDirDefault`](../geo.lm2#L1250):**
 
 ```lm2
-geo\collision\libccd\ccdFirstDirDefault(o1 := input_o1; o2 := input_o2; dir := input_dir)
+geo\collision\libccd\ccdFirstDirDefault(input_o1 input_o2 input_dir)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -68,11 +70,11 @@ geo\collision\libccd\ccdFirstDirDefault(o1 := input_o1; o2 := input_o2; dir := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj1` | `const void *` | Параметр исходного C-объявления. |
-| `obj2` | `const void *` | Параметр исходного C-объявления. |
-| `ccd` | `const ccd_t *` | Параметр исходного C-объявления. |
+| `obj1` | `c.lmx_text_hash_extra_libccd_readonly_void_42ce094fb7` | — |
+| `obj2` | `c.lmx_text_hash_extra_libccd_readonly_void_42ce094fb7` | — |
+| `ccd` | `c.lmx_text_hash_extra_libccd_readonly_ccd_t_fddb32579d` | — |
 
 ```c
 CCD_EXPORT int ccdGJKIntersect ( const void * obj1 , const void * obj2 , const ccd_t * ccd )
@@ -82,10 +84,10 @@ CCD_EXPORT int ccdGJKIntersect ( const void * obj1 , const void * obj2 , const c
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ccdGJKIntersect`](../geo.lm2#L1265):**
 
 ```lm2
-geo\collision\libccd\ccdGJKIntersect(obj1 := input_obj1; obj2 := input_obj2; ccd := input_ccd)
+geo\collision\libccd\ccdGJKIntersect(input_obj1 input_obj2 input_ccd)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -98,14 +100,14 @@ geo\collision\libccd\ccdGJKIntersect(obj1 := input_obj1; obj2 := input_obj2; ccd
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj1` | `const void *` | Параметр исходного C-объявления. |
-| `obj2` | `const void *` | Параметр исходного C-объявления. |
-| `ccd` | `const ccd_t *` | Параметр исходного C-объявления. |
-| `depth` | `ccd_real_t *` | Параметр исходного C-объявления. |
-| `dir` | `ccd_vec3_t *` | Параметр исходного C-объявления. |
-| `pos` | `ccd_vec3_t *` | Параметр исходного C-объявления. |
+| `obj1` | `c.lmx_text_hash_extra_libccd_readonly_void_42ce094fb7` | — |
+| `obj2` | `c.lmx_text_hash_extra_libccd_readonly_void_42ce094fb7` | — |
+| `ccd` | `c.lmx_text_hash_extra_libccd_readonly_ccd_t_fddb32579d` | — |
+| `depth` | `@c.ccd_real_t` | — |
+| `dir` | `@c.ccd_vec3_t` | — |
+| `pos` | `@c.ccd_vec3_t` | — |
 
 ```c
 CCD_EXPORT int ccdGJKPenetration ( const void * obj1 , const void * obj2 , const ccd_t * ccd , ccd_real_t * depth , ccd_vec3_t * dir , ccd_vec3_t * pos )
@@ -121,10 +123,10 @@ CCD_EXPORT int ccdGJKPenetration ( const void * obj1 , const void * obj2 , const
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ccdGJKPenetration`](../geo.lm2#L1315):**
 
 ```lm2
-geo\collision\libccd\ccdGJKPenetration(obj1 := input_obj1; obj2 := input_obj2; ccd := input_ccd; depth := input_depth; dir := input_dir; pos := input_pos)
+geo\collision\libccd\ccdGJKPenetration(input_obj1 input_obj2 input_ccd input_depth input_dir input_pos)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -137,12 +139,12 @@ geo\collision\libccd\ccdGJKPenetration(obj1 := input_obj1; obj2 := input_obj2; c
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj1` | `const void *` | Параметр исходного C-объявления. |
-| `obj2` | `const void *` | Параметр исходного C-объявления. |
-| `ccd` | `const ccd_t *` | Параметр исходного C-объявления. |
-| `sep` | `ccd_vec3_t *` | Параметр исходного C-объявления. |
+| `obj1` | `c.lmx_text_hash_extra_libccd_readonly_void_42ce094fb7` | — |
+| `obj2` | `c.lmx_text_hash_extra_libccd_readonly_void_42ce094fb7` | — |
+| `ccd` | `c.lmx_text_hash_extra_libccd_readonly_ccd_t_fddb32579d` | — |
+| `sep` | `@c.ccd_vec3_t` | — |
 
 ```c
 CCD_EXPORT int ccdGJKSeparate ( const void * obj1 , const void * obj2 , const ccd_t * ccd , ccd_vec3_t * sep )
@@ -152,10 +154,10 @@ CCD_EXPORT int ccdGJKSeparate ( const void * obj1 , const void * obj2 , const cc
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ccdGJKSeparate`](../geo.lm2#L1292):**
 
 ```lm2
-geo\collision\libccd\ccdGJKSeparate(obj1 := input_obj1; obj2 := input_obj2; ccd := input_ccd; sep := input_sep)
+geo\collision\libccd\ccdGJKSeparate(input_obj1 input_obj2 input_ccd input_sep)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -168,9 +170,9 @@ geo\collision\libccd\ccdGJKSeparate(obj1 := input_obj1; obj2 := input_obj2; ccd 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `val` | `ccd_real_t` | Параметр исходного C-объявления. |
+| `val` | `c.ccd_real_t` | — |
 
 ```c
 _ccd_inline int ccdIsZero ( ccd_real_t val )
@@ -180,10 +182,10 @@ _ccd_inline int ccdIsZero ( ccd_real_t val )
 
 **Native result:** `_ccd_inline int`.
 
-**Форма вызова:**
+**Форма вызова [`ccdIsZero`](../geo.lm2#L1119):**
 
 ```lm2
-geo\collision\libccd\ccdIsZero(val := input_val)
+geo\collision\libccd\ccdIsZero(input_val)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -196,11 +198,11 @@ geo\collision\libccd\ccdIsZero(val := input_val)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj1` | `const void *` | Параметр исходного C-объявления. |
-| `obj2` | `const void *` | Параметр исходного C-объявления. |
-| `ccd` | `const ccd_t *` | Параметр исходного C-объявления. |
+| `obj1` | `c.lmx_text_hash_extra_libccd_readonly_void_42ce094fb7` | — |
+| `obj2` | `c.lmx_text_hash_extra_libccd_readonly_void_42ce094fb7` | — |
+| `ccd` | `c.lmx_text_hash_extra_libccd_readonly_ccd_t_fddb32579d` | — |
 
 ```c
 CCD_EXPORT int ccdMPRIntersect ( const void * obj1 , const void * obj2 , const ccd_t * ccd )
@@ -210,10 +212,10 @@ CCD_EXPORT int ccdMPRIntersect ( const void * obj1 , const void * obj2 , const c
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ccdMPRIntersect`](../geo.lm2#L1273):**
 
 ```lm2
-geo\collision\libccd\ccdMPRIntersect(obj1 := input_obj1; obj2 := input_obj2; ccd := input_ccd)
+geo\collision\libccd\ccdMPRIntersect(input_obj1 input_obj2 input_ccd)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -226,14 +228,14 @@ geo\collision\libccd\ccdMPRIntersect(obj1 := input_obj1; obj2 := input_obj2; ccd
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj1` | `const void *` | Параметр исходного C-объявления. |
-| `obj2` | `const void *` | Параметр исходного C-объявления. |
-| `ccd` | `const ccd_t *` | Параметр исходного C-объявления. |
-| `depth` | `ccd_real_t *` | Параметр исходного C-объявления. |
-| `dir` | `ccd_vec3_t *` | Параметр исходного C-объявления. |
-| `pos` | `ccd_vec3_t *` | Параметр исходного C-объявления. |
+| `obj1` | `c.lmx_text_hash_extra_libccd_readonly_void_42ce094fb7` | — |
+| `obj2` | `c.lmx_text_hash_extra_libccd_readonly_void_42ce094fb7` | — |
+| `ccd` | `c.lmx_text_hash_extra_libccd_readonly_ccd_t_fddb32579d` | — |
+| `depth` | `@c.ccd_real_t` | — |
+| `dir` | `@c.ccd_vec3_t` | — |
+| `pos` | `@c.ccd_vec3_t` | — |
 
 ```c
 CCD_EXPORT int ccdMPRPenetration ( const void * obj1 , const void * obj2 , const ccd_t * ccd , ccd_real_t * depth , ccd_vec3_t * dir , ccd_vec3_t * pos )
@@ -247,10 +249,10 @@ CCD_EXPORT int ccdMPRPenetration ( const void * obj1 , const void * obj2 , const
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ccdMPRPenetration`](../geo.lm2#L1328):**
 
 ```lm2
-geo\collision\libccd\ccdMPRPenetration(obj1 := input_obj1; obj2 := input_obj2; ccd := input_ccd; depth := input_depth; dir := input_dir; pos := input_pos)
+geo\collision\libccd\ccdMPRPenetration(input_obj1 input_obj2 input_ccd input_depth input_dir input_pos)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -263,10 +265,10 @@ geo\collision\libccd\ccdMPRPenetration(obj1 := input_obj1; obj2 := input_obj2; c
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `ccd_quat_t *` | Параметр исходного C-объявления. |
-| `src` | `const ccd_quat_t *` | Параметр исходного C-объявления. |
+| `dest` | `@c.ccd_quat_t` | — |
+| `src` | `c.lmx_text_hash_extra_libccd_readonly_ccd_quat_t_ed83a085f0` | — |
 
 ```c
 _ccd_inline void ccdQuatCopy ( ccd_quat_t * dest , const ccd_quat_t * src )
@@ -274,10 +276,10 @@ _ccd_inline void ccdQuatCopy ( ccd_quat_t * dest , const ccd_quat_t * src )
 
 **Native result:** `_ccd_inline void`.
 
-**Форма вызова:**
+**Форма вызова [`ccdQuatCopy`](../geo.lm2#L1410):**
 
 ```lm2
-geo\collision\libccd\ccdQuatCopy(dest := input_dest; src := input_src)
+geo\collision\libccd\ccdQuatCopy(input_dest input_src)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -292,9 +294,9 @@ geo\collision\libccd\ccdQuatCopy(dest := input_dest; src := input_src)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `ccd_quat_t *` | Параметр исходного C-объявления. |
+| `q` | `@c.ccd_quat_t` | — |
 
 ```c
 _ccd_inline int ccdQuatInvert ( ccd_quat_t * q )
@@ -304,10 +306,10 @@ _ccd_inline int ccdQuatInvert ( ccd_quat_t * q )
 
 **Native result:** `_ccd_inline int`.
 
-**Форма вызова:**
+**Форма вызова [`ccdQuatInvert`](../geo.lm2#L1531):**
 
 ```lm2
-geo\collision\libccd\ccdQuatInvert(q := input_q)
+geo\collision\libccd\ccdQuatInvert(input_q)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -320,10 +322,10 @@ geo\collision\libccd\ccdQuatInvert(q := input_q)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `ccd_quat_t *` | Параметр исходного C-объявления. |
-| `src` | `const ccd_quat_t *` | Параметр исходного C-объявления. |
+| `dest` | `@c.ccd_quat_t` | — |
+| `src` | `c.lmx_text_hash_extra_libccd_readonly_ccd_quat_t_ed83a085f0` | — |
 
 ```c
 _ccd_inline int ccdQuatInvert2 ( ccd_quat_t * dest , const ccd_quat_t * src )
@@ -331,10 +333,10 @@ _ccd_inline int ccdQuatInvert2 ( ccd_quat_t * dest , const ccd_quat_t * src )
 
 **Native result:** `_ccd_inline int`.
 
-**Форма вызова:**
+**Форма вызова [`ccdQuatInvert2`](../geo.lm2#L1399):**
 
 ```lm2
-geo\collision\libccd\ccdQuatInvert2(dest := input_dest; src := input_src)
+geo\collision\libccd\ccdQuatInvert2(input_dest input_src)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -349,9 +351,9 @@ geo\collision\libccd\ccdQuatInvert2(dest := input_dest; src := input_src)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `const ccd_quat_t *` | Параметр исходного C-объявления. |
+| `q` | `c.lmx_text_hash_extra_libccd_readonly_ccd_quat_t_ed83a085f0` | — |
 
 ```c
 _ccd_inline ccd_real_t ccdQuatLen ( const ccd_quat_t * q )
@@ -359,10 +361,10 @@ _ccd_inline ccd_real_t ccdQuatLen ( const ccd_quat_t * q )
 
 **Native result:** `_ccd_inline ccd_real_t`.
 
-**Форма вызова:**
+**Форма вызова [`ccdQuatLen`](../geo.lm2#L1135):**
 
 ```lm2
-geo\collision\libccd\ccdQuatLen(q := input_q)
+geo\collision\libccd\ccdQuatLen(input_q)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -377,9 +379,9 @@ geo\collision\libccd\ccdQuatLen(q := input_q)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `const ccd_quat_t *` | Параметр исходного C-объявления. |
+| `q` | `c.lmx_text_hash_extra_libccd_readonly_ccd_quat_t_ed83a085f0` | — |
 
 ```c
 _ccd_inline ccd_real_t ccdQuatLen2 ( const ccd_quat_t * q )
@@ -389,10 +391,10 @@ _ccd_inline ccd_real_t ccdQuatLen2 ( const ccd_quat_t * q )
 
 **Native result:** `_ccd_inline ccd_real_t`.
 
-**Форма вызова:**
+**Форма вызова [`ccdQuatLen2`](../geo.lm2#L1141):**
 
 ```lm2
-geo\collision\libccd\ccdQuatLen2(q := input_q)
+geo\collision\libccd\ccdQuatLen2(input_q)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -405,10 +407,10 @@ geo\collision\libccd\ccdQuatLen2(q := input_q)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `ccd_quat_t *` | Параметр исходного C-объявления. |
-| `q2` | `const ccd_quat_t *` | Параметр исходного C-объявления. |
+| `q` | `@c.ccd_quat_t` | — |
+| `q2` | `c.lmx_text_hash_extra_libccd_readonly_ccd_quat_t_ed83a085f0` | — |
 
 ```c
 _ccd_inline void ccdQuatMul ( ccd_quat_t * q , const ccd_quat_t * q2 )
@@ -418,10 +420,10 @@ q = q * q2
 
 **Native result:** `_ccd_inline void`.
 
-**Форма вызова:**
+**Форма вызова [`ccdQuatMul`](../geo.lm2#L1422):**
 
 ```lm2
-geo\collision\libccd\ccdQuatMul(q := input_q; q2 := input_q2)
+geo\collision\libccd\ccdQuatMul(input_q input_q2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -434,11 +436,11 @@ geo\collision\libccd\ccdQuatMul(q := input_q; q2 := input_q2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `ccd_quat_t *` | Параметр исходного C-объявления. |
-| `a` | `const ccd_quat_t *` | Параметр исходного C-объявления. |
-| `b` | `const ccd_quat_t *` | Параметр исходного C-объявления. |
+| `q` | `@c.ccd_quat_t` | — |
+| `a` | `c.lmx_text_hash_extra_libccd_readonly_ccd_quat_t_ed83a085f0` | — |
+| `b` | `c.lmx_text_hash_extra_libccd_readonly_ccd_quat_t_ed83a085f0` | — |
 
 ```c
 _ccd_inline void ccdQuatMul2 ( ccd_quat_t * q , const ccd_quat_t * a , const ccd_quat_t * b )
@@ -448,10 +450,10 @@ _ccd_inline void ccdQuatMul2 ( ccd_quat_t * q , const ccd_quat_t * a , const ccd
 
 **Native result:** `_ccd_inline void`.
 
-**Форма вызова:**
+**Форма вызова [`ccdQuatMul2`](../geo.lm2#L1387):**
 
 ```lm2
-geo\collision\libccd\ccdQuatMul2(q := input_q; a := input_a; b := input_b)
+geo\collision\libccd\ccdQuatMul2(input_q input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -464,9 +466,9 @@ geo\collision\libccd\ccdQuatMul2(q := input_q; a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `ccd_quat_t *` | Параметр исходного C-объявления. |
+| `q` | `@c.ccd_quat_t` | — |
 
 ```c
 _ccd_inline int ccdQuatNormalize ( ccd_quat_t * q )
@@ -474,10 +476,10 @@ _ccd_inline int ccdQuatNormalize ( ccd_quat_t * q )
 
 **Native result:** `_ccd_inline int`.
 
-**Форма вызова:**
+**Форма вызова [`ccdQuatNormalize`](../geo.lm2#L1536):**
 
 ```lm2
-geo\collision\libccd\ccdQuatNormalize(q := input_q)
+geo\collision\libccd\ccdQuatNormalize(input_q)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -492,10 +494,10 @@ geo\collision\libccd\ccdQuatNormalize(q := input_q)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `ccd_vec3_t *` | Параметр исходного C-объявления. |
-| `q` | `const ccd_quat_t *` | Параметр исходного C-объявления. |
+| `v` | `@c.ccd_vec3_t` | — |
+| `q` | `c.lmx_text_hash_extra_libccd_readonly_ccd_quat_t_ed83a085f0` | — |
 
 ```c
 _ccd_inline void ccdQuatRotVec ( ccd_vec3_t * v , const ccd_quat_t * q )
@@ -505,10 +507,10 @@ _ccd_inline void ccdQuatRotVec ( ccd_vec3_t * v , const ccd_quat_t * q )
 
 **Native result:** `_ccd_inline void`.
 
-**Форма вызова:**
+**Форма вызова [`ccdQuatRotVec`](../geo.lm2#L1464):**
 
 ```lm2
-geo\collision\libccd\ccdQuatRotVec(v := input_v; q := input_q)
+geo\collision\libccd\ccdQuatRotVec(input_v input_q)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -521,10 +523,10 @@ geo\collision\libccd\ccdQuatRotVec(v := input_v; q := input_q)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `ccd_quat_t *` | Параметр исходного C-объявления. |
-| `k` | `ccd_real_t` | Параметр исходного C-объявления. |
+| `q` | `@c.ccd_quat_t` | — |
+| `k` | `c.ccd_real_t` | — |
 
 ```c
 _ccd_inline void ccdQuatScale ( ccd_quat_t * q , ccd_real_t k )
@@ -532,10 +534,10 @@ _ccd_inline void ccdQuatScale ( ccd_quat_t * q , ccd_real_t k )
 
 **Native result:** `_ccd_inline void`.
 
-**Форма вызова:**
+**Форма вызова [`ccdQuatScale`](../geo.lm2#L1340):**
 
 ```lm2
-geo\collision\libccd\ccdQuatScale(q := input_q; k := input_k)
+geo\collision\libccd\ccdQuatScale(input_q input_k)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -550,13 +552,13 @@ geo\collision\libccd\ccdQuatScale(q := input_q; k := input_k)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `ccd_quat_t *` | Параметр исходного C-объявления. |
-| `x` | `ccd_real_t` | Параметр исходного C-объявления. |
-| `y` | `ccd_real_t` | Параметр исходного C-объявления. |
-| `z` | `ccd_real_t` | Параметр исходного C-объявления. |
-| `w` | `ccd_real_t` | Параметр исходного C-объявления. |
+| `q` | `@c.ccd_quat_t` | — |
+| `x` | `c.ccd_real_t` | — |
+| `y` | `c.ccd_real_t` | — |
+| `z` | `c.ccd_real_t` | — |
+| `w` | `c.ccd_real_t` | — |
 
 ```c
 _ccd_inline void ccdQuatSet ( ccd_quat_t * q , ccd_real_t x , ccd_real_t y , ccd_real_t z , ccd_real_t w )
@@ -564,10 +566,10 @@ _ccd_inline void ccdQuatSet ( ccd_quat_t * q , ccd_real_t x , ccd_real_t y , ccd
 
 **Native result:** `_ccd_inline void`.
 
-**Форма вызова:**
+**Форма вызова [`ccdQuatSet`](../geo.lm2#L1358):**
 
 ```lm2
-geo\collision\libccd\ccdQuatSet(q := input_q; x := input_x; y := input_y; z := input_z; w := input_w)
+geo\collision\libccd\ccdQuatSet(input_q input_x input_y input_z input_w)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -582,11 +584,11 @@ geo\collision\libccd\ccdQuatSet(q := input_q; x := input_x; y := input_y; z := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `ccd_quat_t *` | Параметр исходного C-объявления. |
-| `angle` | `ccd_real_t` | Параметр исходного C-объявления. |
-| `axis` | `const ccd_vec3_t *` | Параметр исходного C-объявления. |
+| `q` | `@c.ccd_quat_t` | — |
+| `angle` | `c.ccd_real_t` | — |
+| `axis` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
 
 ```c
 _ccd_inline void ccdQuatSetAngleAxis ( ccd_quat_t * q , ccd_real_t angle , const ccd_vec3_t * axis )
@@ -594,10 +596,10 @@ _ccd_inline void ccdQuatSetAngleAxis ( ccd_quat_t * q , ccd_real_t angle , const
 
 **Native result:** `_ccd_inline void`.
 
-**Форма вызова:**
+**Форма вызова [`ccdQuatSetAngleAxis`](../geo.lm2#L1372):**
 
 ```lm2
-geo\collision\libccd\ccdQuatSetAngleAxis(q := input_q; angle := input_angle; axis := input_axis)
+geo\collision\libccd\ccdQuatSetAngleAxis(input_q input_angle input_axis)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -612,9 +614,9 @@ geo\collision\libccd\ccdQuatSetAngleAxis(q := input_q; angle := input_angle; axi
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `val` | `ccd_real_t` | Параметр исходного C-объявления. |
+| `val` | `c.ccd_real_t` | — |
 
 ```c
 _ccd_inline int ccdSign ( ccd_real_t val )
@@ -624,10 +626,10 @@ _ccd_inline int ccdSign ( ccd_real_t val )
 
 **Native result:** `_ccd_inline int`.
 
-**Форма вызова:**
+**Форма вызова [`ccdSign`](../geo.lm2#L1125):**
 
 ```lm2
-geo\collision\libccd\ccdSign(val := input_val)
+geo\collision\libccd\ccdSign(input_val)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -640,10 +642,10 @@ geo\collision\libccd\ccdSign(val := input_val)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `ccd_vec3_t *` | Параметр исходного C-объявления. |
-| `w` | `const ccd_vec3_t *` | Параметр исходного C-объявления. |
+| `v` | `@c.ccd_vec3_t` | — |
+| `w` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
 
 ```c
 _ccd_inline void ccdVec3Add ( ccd_vec3_t * v , const ccd_vec3_t * w )
@@ -653,10 +655,10 @@ _ccd_inline void ccdVec3Add ( ccd_vec3_t * v , const ccd_vec3_t * w )
 
 **Native result:** `_ccd_inline void`.
 
-**Форма вызова:**
+**Форма вызова [`ccdVec3Add`](../geo.lm2#L1477):**
 
 ```lm2
-geo\collision\libccd\ccdVec3Add(v := input_v; w := input_w)
+geo\collision\libccd\ccdVec3Add(input_v input_w)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -669,10 +671,10 @@ geo\collision\libccd\ccdVec3Add(v := input_v; w := input_w)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `ccd_vec3_t *` | Параметр исходного C-объявления. |
-| `w` | `const ccd_vec3_t *` | Параметр исходного C-объявления. |
+| `v` | `@c.ccd_vec3_t` | — |
+| `w` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
 
 ```c
 _ccd_inline void ccdVec3Copy ( ccd_vec3_t * v , const ccd_vec3_t * w )
@@ -682,10 +684,10 @@ v = ш
 
 **Native result:** `_ccd_inline void`.
 
-**Форма вызова:**
+**Форма вызова [`ccdVec3Copy`](../geo.lm2#L1484):**
 
 ```lm2
-geo\collision\libccd\ccdVec3Copy(v := input_v; w := input_w)
+geo\collision\libccd\ccdVec3Copy(input_v input_w)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -698,11 +700,11 @@ geo\collision\libccd\ccdVec3Copy(v := input_v; w := input_w)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `ccd_vec3_t *` | Параметр исходного C-объявления. |
-| `a` | `const ccd_vec3_t *` | Параметр исходного C-объявления. |
-| `b` | `const ccd_vec3_t *` | Параметр исходного C-объявления. |
+| `d` | `@c.ccd_vec3_t` | — |
+| `a` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
+| `b` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
 
 ```c
 _ccd_inline void ccdVec3Cross ( ccd_vec3_t * d , const ccd_vec3_t * a , const ccd_vec3_t * b )
@@ -712,10 +714,10 @@ _ccd_inline void ccdVec3Cross ( ccd_vec3_t * d , const ccd_vec3_t * a , const cc
 
 **Native result:** `_ccd_inline void`.
 
-**Форма вызова:**
+**Форма вызова [`ccdVec3Cross`](../geo.lm2#L1506):**
 
 ```lm2
-geo\collision\libccd\ccdVec3Cross(d := input_d; a := input_a; b := input_b)
+geo\collision\libccd\ccdVec3Cross(input_d input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -728,10 +730,10 @@ geo\collision\libccd\ccdVec3Cross(d := input_d; a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const ccd_vec3_t *` | Параметр исходного C-объявления. |
-| `b` | `const ccd_vec3_t *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
+| `b` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
 
 ```c
 _ccd_inline ccd_real_t ccdVec3Dist2 ( const ccd_vec3_t * a , const ccd_vec3_t * b )
@@ -741,10 +743,10 @@ _ccd_inline ccd_real_t ccdVec3Dist2 ( const ccd_vec3_t * a , const ccd_vec3_t * 
 
 **Native result:** `_ccd_inline ccd_real_t`.
 
-**Форма вызова:**
+**Форма вызова [`ccdVec3Dist2`](../geo.lm2#L1154):**
 
 ```lm2
-geo\collision\libccd\ccdVec3Dist2(a := input_a; b := input_b)
+geo\collision\libccd\ccdVec3Dist2(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -757,10 +759,10 @@ geo\collision\libccd\ccdVec3Dist2(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const ccd_vec3_t *` | Параметр исходного C-объявления. |
-| `b` | `const ccd_vec3_t *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
+| `b` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
 
 ```c
 _ccd_inline ccd_real_t ccdVec3Dot ( const ccd_vec3_t * a , const ccd_vec3_t * b )
@@ -770,10 +772,10 @@ _ccd_inline ccd_real_t ccdVec3Dot ( const ccd_vec3_t * a , const ccd_vec3_t * b 
 
 **Native result:** `_ccd_inline ccd_real_t`.
 
-**Форма вызова:**
+**Форма вызова [`ccdVec3Dot`](../geo.lm2#L1161):**
 
 ```lm2
-geo\collision\libccd\ccdVec3Dot(a := input_a; b := input_b)
+geo\collision\libccd\ccdVec3Dot(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -786,10 +788,10 @@ geo\collision\libccd\ccdVec3Dot(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const ccd_vec3_t *` | Параметр исходного C-объявления. |
-| `b` | `const ccd_vec3_t *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
+| `b` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
 
 ```c
 _ccd_inline int ccdVec3Eq ( const ccd_vec3_t * a , const ccd_vec3_t * b )
@@ -799,10 +801,10 @@ _ccd_inline int ccdVec3Eq ( const ccd_vec3_t * a , const ccd_vec3_t * b )
 
 **Native result:** `_ccd_inline int`.
 
-**Форма вызова:**
+**Форма вызова [`ccdVec3Eq`](../geo.lm2#L1173):**
 
 ```lm2
-geo\collision\libccd\ccdVec3Eq(a := input_a; b := input_b)
+geo\collision\libccd\ccdVec3Eq(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -815,9 +817,9 @@ geo\collision\libccd\ccdVec3Eq(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `const ccd_vec3_t *` | Параметр исходного C-объявления. |
+| `v` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
 
 ```c
 _ccd_inline ccd_real_t ccdVec3Len2 ( const ccd_vec3_t * v )
@@ -827,10 +829,10 @@ _ccd_inline ccd_real_t ccdVec3Len2 ( const ccd_vec3_t * v )
 
 **Native result:** `_ccd_inline ccd_real_t`.
 
-**Форма вызова:**
+**Форма вызова [`ccdVec3Len2`](../geo.lm2#L1183):**
 
 ```lm2
-geo\collision\libccd\ccdVec3Len2(v := input_v)
+geo\collision\libccd\ccdVec3Len2(input_v)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -843,9 +845,9 @@ geo\collision\libccd\ccdVec3Len2(v := input_v)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `ccd_vec3_t *` | Параметр исходного C-объявления. |
+| `d` | `@c.ccd_vec3_t` | — |
 
 ```c
 _ccd_inline void ccdVec3Normalize ( ccd_vec3_t * d )
@@ -855,10 +857,10 @@ _ccd_inline void ccdVec3Normalize ( ccd_vec3_t * d )
 
 **Native result:** `_ccd_inline void`.
 
-**Форма вызова:**
+**Форма вызова [`ccdVec3Normalize`](../geo.lm2#L1547):**
 
 ```lm2
-geo\collision\libccd\ccdVec3Normalize(d := input_d)
+geo\collision\libccd\ccdVec3Normalize(input_d)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -871,12 +873,12 @@ geo\collision\libccd\ccdVec3Normalize(d := input_d)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `P` | `const ccd_vec3_t *` | Параметр исходного C-объявления. |
-| `a` | `const ccd_vec3_t *` | Параметр исходного C-объявления. |
-| `b` | `const ccd_vec3_t *` | Параметр исходного C-объявления. |
-| `witness` | `ccd_vec3_t *` | Параметр исходного C-объявления. |
+| `P` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
+| `a` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
+| `b` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
+| `witness` | `@c.ccd_vec3_t` | — |
 
 ```c
 CCD_EXPORT ccd_real_t ccdVec3PointSegmentDist2 ( const ccd_vec3_t * P , const ccd_vec3_t * a , const ccd_vec3_t * b , ccd_vec3_t * witness )
@@ -886,10 +888,10 @@ CCD_EXPORT ccd_real_t ccdVec3PointSegmentDist2 ( const ccd_vec3_t * P , const cc
 
 **Native result:** `ccd_real_t`.
 
-**Форма вызова:**
+**Форма вызова [`ccdVec3PointSegmentDist2`](../geo.lm2#L1216):**
 
 ```lm2
-geo\collision\libccd\ccdVec3PointSegmentDist2(P := input_P; a := input_a; b := input_b; witness := input_witness)
+geo\collision\libccd\ccdVec3PointSegmentDist2(input_P input_a input_b input_witness)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -902,13 +904,13 @@ geo\collision\libccd\ccdVec3PointSegmentDist2(P := input_P; a := input_a; b := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `P` | `const ccd_vec3_t *` | Параметр исходного C-объявления. |
-| `a` | `const ccd_vec3_t *` | Параметр исходного C-объявления. |
-| `b` | `const ccd_vec3_t *` | Параметр исходного C-объявления. |
-| `c` | `const ccd_vec3_t *` | Параметр исходного C-объявления. |
-| `witness` | `ccd_vec3_t *` | Параметр исходного C-объявления. |
+| `P` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
+| `a` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
+| `b` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
+| `c` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
+| `witness` | `@c.ccd_vec3_t` | — |
 
 ```c
 CCD_EXPORT ccd_real_t ccdVec3PointTriDist2 ( const ccd_vec3_t * P , const ccd_vec3_t * a , const ccd_vec3_t * b , const ccd_vec3_t * c , ccd_vec3_t * witness )
@@ -918,10 +920,10 @@ CCD_EXPORT ccd_real_t ccdVec3PointTriDist2 ( const ccd_vec3_t * P , const ccd_ve
 
 **Native result:** `ccd_real_t`.
 
-**Форма вызова:**
+**Форма вызова [`ccdVec3PointTriDist2`](../geo.lm2#L1236):**
 
 ```lm2
-geo\collision\libccd\ccdVec3PointTriDist2(P := input_P; a := input_a; b := input_b; c := input_c; witness := input_witness)
+geo\collision\libccd\ccdVec3PointTriDist2(input_P input_a input_b input_c input_witness)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -934,10 +936,10 @@ geo\collision\libccd\ccdVec3PointTriDist2(P := input_P; a := input_a; b := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `ccd_vec3_t *` | Параметр исходного C-объявления. |
-| `k` | `ccd_real_t` | Параметр исходного C-объявления. |
+| `d` | `@c.ccd_vec3_t` | — |
+| `k` | `c.ccd_real_t` | — |
 
 ```c
 _ccd_inline void ccdVec3Scale ( ccd_vec3_t * d , ccd_real_t k )
@@ -947,10 +949,10 @@ _ccd_inline void ccdVec3Scale ( ccd_vec3_t * d , ccd_real_t k )
 
 **Native result:** `_ccd_inline void`.
 
-**Форма вызова:**
+**Форма вызова [`ccdVec3Scale`](../geo.lm2#L1435):**
 
 ```lm2
-geo\collision\libccd\ccdVec3Scale(d := input_d; k := input_k)
+geo\collision\libccd\ccdVec3Scale(input_d input_k)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -963,12 +965,12 @@ geo\collision\libccd\ccdVec3Scale(d := input_d; k := input_k)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `ccd_vec3_t *` | Параметр исходного C-объявления. |
-| `x` | `ccd_real_t` | Параметр исходного C-объявления. |
-| `y` | `ccd_real_t` | Параметр исходного C-объявления. |
-| `z` | `ccd_real_t` | Параметр исходного C-объявления. |
+| `v` | `@c.ccd_vec3_t` | — |
+| `x` | `c.ccd_real_t` | — |
+| `y` | `c.ccd_real_t` | — |
+| `z` | `c.ccd_real_t` | — |
 
 ```c
 _ccd_inline void ccdVec3Set ( ccd_vec3_t * v , ccd_real_t x , ccd_real_t y , ccd_real_t z )
@@ -976,10 +978,10 @@ _ccd_inline void ccdVec3Set ( ccd_vec3_t * v , ccd_real_t x , ccd_real_t y , ccd
 
 **Native result:** `_ccd_inline void`.
 
-**Форма вызова:**
+**Форма вызова [`ccdVec3Set`](../geo.lm2#L1451):**
 
 ```lm2
-geo\collision\libccd\ccdVec3Set(v := input_v; x := input_x; y := input_y; z := input_z)
+geo\collision\libccd\ccdVec3Set(input_v input_x input_y input_z)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -994,10 +996,10 @@ geo\collision\libccd\ccdVec3Set(v := input_v; x := input_x; y := input_y; z := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `ccd_vec3_t *` | Параметр исходного C-объявления. |
-| `w` | `const ccd_vec3_t *` | Параметр исходного C-объявления. |
+| `v` | `@c.ccd_vec3_t` | — |
+| `w` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
 
 ```c
 _ccd_inline void ccdVec3Sub ( ccd_vec3_t * v , const ccd_vec3_t * w )
@@ -1007,10 +1009,10 @@ _ccd_inline void ccdVec3Sub ( ccd_vec3_t * v , const ccd_vec3_t * w )
 
 **Native result:** `_ccd_inline void`.
 
-**Форма вызова:**
+**Форма вызова [`ccdVec3Sub`](../geo.lm2#L1491):**
 
 ```lm2
-geo\collision\libccd\ccdVec3Sub(v := input_v; w := input_w)
+geo\collision\libccd\ccdVec3Sub(input_v input_w)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1023,11 +1025,11 @@ geo\collision\libccd\ccdVec3Sub(v := input_v; w := input_w)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `ccd_vec3_t *` | Параметр исходного C-объявления. |
-| `v` | `const ccd_vec3_t *` | Параметр исходного C-объявления. |
-| `w` | `const ccd_vec3_t *` | Параметр исходного C-объявления. |
+| `d` | `@c.ccd_vec3_t` | — |
+| `v` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
+| `w` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
 
 ```c
 _ccd_inline void ccdVec3Sub2 ( ccd_vec3_t * d , const ccd_vec3_t * v , const ccd_vec3_t * w )
@@ -1037,10 +1039,10 @@ _ccd_inline void ccdVec3Sub2 ( ccd_vec3_t * d , const ccd_vec3_t * v , const ccd
 
 **Native result:** `_ccd_inline void`.
 
-**Форма вызова:**
+**Форма вызова [`ccdVec3Sub2`](../geo.lm2#L1520):**
 
 ```lm2
-geo\collision\libccd\ccdVec3Sub2(d := input_d; v := input_v; w := input_w)
+geo\collision\libccd\ccdVec3Sub2(input_d input_v input_w)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1053,9 +1055,9 @@ geo\collision\libccd\ccdVec3Sub2(d := input_d; v := input_v; w := input_w)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `const ccd_vec3_t *` | Параметр исходного C-объявления. |
+| `v` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
 
 ```c
 _ccd_inline ccd_real_t ccdVec3X ( const ccd_vec3_t * v )
@@ -1063,10 +1065,10 @@ _ccd_inline ccd_real_t ccdVec3X ( const ccd_vec3_t * v )
 
 **Native result:** `_ccd_inline ccd_real_t`.
 
-**Форма вызова:**
+**Форма вызова [`ccdVec3X`](../geo.lm2#L1188):**
 
 ```lm2
-geo\collision\libccd\ccdVec3X(v := input_v)
+geo\collision\libccd\ccdVec3X(input_v)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1081,9 +1083,9 @@ geo\collision\libccd\ccdVec3X(v := input_v)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `const ccd_vec3_t *` | Параметр исходного C-объявления. |
+| `v` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
 
 ```c
 _ccd_inline ccd_real_t ccdVec3Y ( const ccd_vec3_t * v )
@@ -1091,10 +1093,10 @@ _ccd_inline ccd_real_t ccdVec3Y ( const ccd_vec3_t * v )
 
 **Native result:** `_ccd_inline ccd_real_t`.
 
-**Форма вызова:**
+**Форма вызова [`ccdVec3Y`](../geo.lm2#L1193):**
 
 ```lm2
-geo\collision\libccd\ccdVec3Y(v := input_v)
+geo\collision\libccd\ccdVec3Y(input_v)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1109,9 +1111,9 @@ geo\collision\libccd\ccdVec3Y(v := input_v)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `const ccd_vec3_t *` | Параметр исходного C-объявления. |
+| `v` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
 
 ```c
 _ccd_inline ccd_real_t ccdVec3Z ( const ccd_vec3_t * v )
@@ -1119,10 +1121,10 @@ _ccd_inline ccd_real_t ccdVec3Z ( const ccd_vec3_t * v )
 
 **Native result:** `_ccd_inline ccd_real_t`.
 
-**Форма вызова:**
+**Форма вызова [`ccdVec3Z`](../geo.lm2#L1198):**
 
 ```lm2
-geo\collision\libccd\ccdVec3Z(v := input_v)
+geo\collision\libccd\ccdVec3Z(input_v)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

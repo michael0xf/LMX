@@ -44,7 +44,7 @@ BufferMake:
             i += 1
         []int: current [copy(cells)]
         []int: next []
-        sys\resize(next; length(cells))
+        sys\resize(next, length(cells))
         @: state (@: current 0; @: next 0)
         state\current := @current
         state\next := @next
@@ -83,12 +83,12 @@ Evolve:
     return: @
     run:
         throws: copy(@BufferMake\make\throws)
-        @: state BufferMake\make(cells; steps)
+        @: state BufferMake\make(cells steps)
         int: tick 0
         while: tick < steps
             int: i 0
             while: i < length(cells)
-                state\next[i] := Ring\value(state; i)
+                state\next[i] := Ring\value(state i)
                 i += 1
             Publish\swap(state)
             tick += 1
@@ -105,7 +105,7 @@ Fill:
     int: index
     return: @
     cell:
-        state\next[index] := Ring\value(state; index)
+        state\next[index] := Ring\value(state index)
         return: state
 
 Generation:
@@ -114,7 +114,7 @@ Generation:
     return: @
     advance:
         throws: copy(@foldl\throws) copy(@range\throws)
-        foldl(range(0; length(state\current)); state; @Fill\cell)
+        foldl(range(0, length(state\current)), state, @Fill\cell)
         return: Publish\swap(state)
 
 Evolve:
@@ -123,8 +123,8 @@ Evolve:
     return: @
     run:
         throws: copy(@BufferMake\make\throws) copy(@foldl\throws) copy(@range\throws)
-        @: initial BufferMake\make(cells; steps)
-        @: state foldl(range(0; steps); initial; @Generation\advance)
+        @: initial BufferMake\make(cells steps)
+        @: state foldl(range(0 steps), initial, @Generation\advance)
         return: state\current
 ```
 
@@ -136,7 +136,7 @@ The shared file contains creation of the two arrays, the cell rule, and the role
 
 Here, “functional” means composition of traversals, not purity without effects: the pattern's observable contract includes publication and buffer reuse. Replacing the mechanism with a new immutable array for each generation would impose a different memory policy. That substitution is not included in the comparison.
 
-Operational call after root startup: `Evolve\run([1 0 0 0 0]; 1)`. The swap `(state\current state\next) := state\next state\current` uses ordinary left-group binding; no special new handling of parentheses is introduced.
+Operational call after root startup: `Evolve\run([1 0 0 0 0], 1)`. The swap `(state\current state\next) := state\next state\current` uses ordinary left-group binding; no special new handling of parentheses is introduced.
 
 ## C++
 
@@ -233,8 +233,8 @@ LMX specification: [CORE](../../CORE.md), [semantics](../../LMX_semantics.en.md)
 
 | Form | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX — procedural | 917 | 58 |
-| LMX — functional | 1166 | 66 |
+| LMX — procedural | 915 | 58 |
+| LMX — functional | 1163 | 66 |
 | C++ | 516 | 19 |
 | Go | <span style="color:#176233"><u>478</u></span> | 28 |
 

@@ -39,7 +39,7 @@ C99Help_bundles_extra_ea_libc:
             int: value -17
             return: int
             run:
-                return: math\lmx_ea_abs(value := value)
+                return: math\lmx_ea_abs(value)
     ---
     Tests:
         []char: file "bundles_extra_ea_libc.help.lm2"
@@ -52,7 +52,7 @@ C99Help_bundles_extra_ea_libc:
             return: int
             check:
                 int: input00_00 -17
-                int: actual00 C99Help_bundles_extra_ea_libc\Examples\usage\run(value := input00_00)
+                int: actual00 C99Help_bundles_extra_ea_libc\Examples\usage\run(input00_00)
                 if: actual00 != (17)
                     return: 0
                 return: 1

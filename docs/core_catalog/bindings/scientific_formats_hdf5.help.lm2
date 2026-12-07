@@ -44,7 +44,7 @@ C99Help_scientific_formats_hdf5:
             c.hid_t: space_id
             return: c.hssize_t
             run:
-                return: document\hdf5\H5Sget_simple_extent_npoints(space_id := space_id)
+                return: document\hdf5\H5Sget_simple_extent_npoints(space_id)
     ---
     Tests:
         []char: file "scientific_formats_hdf5.help.lm2"
@@ -58,7 +58,7 @@ C99Help_scientific_formats_hdf5:
             return: int
             check:
                 c.hid_t: input00_00 space_id
-                c.hssize_t: actual00 C99Help_scientific_formats_hdf5\Examples\usage\run(space_id := input00_00)
+                c.hssize_t: actual00 C99Help_scientific_formats_hdf5\Examples\usage\run(input00_00)
                 if: actual00 != (6)
                     return: 0
                 return: 1

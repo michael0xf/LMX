@@ -21,10 +21,10 @@ AmbassadorMessage:
     @: http
     return: int
     read:
-        return: node\http\post("https://catalog.example"; "/catalog/read")
+        return: node\http\post("https://catalog.example" "/catalog/read")
     catalog:
         throws: copy(@FxThrows\call) FxArity FxPredicate FxRecordArity ReceiverIndex
-        return: retry(@read; @Http503\retryOn; 2)
+        return: retry(@read, @Http503\retryOn, 2)
 ```
 
 retry uses the shared algorithm with Http503 as an explicit policy and two attempts. Endpoint and route remain in read; the absence of a delay is expressed by simply omitting the argument. read obtains the installed provider through node\http, so intermediate calls do not replace it. The result retains the client's actual int profile. The asynchronous retryPost remains a different operation with a Message job and a separate lifecycle.
@@ -75,7 +75,7 @@ The synchronous 22-Nov contract: callbacks that complete in finite time, with re
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 220 | 8 |
+| LMX | 219 | 8 |
 | Go | 177 | 5 |
 | C# | 167 | 5 |
 

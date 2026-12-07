@@ -40,10 +40,10 @@ Reading returns data and the length actually received; handle end of input and e
   still in the first byte), or -1 on on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_hid_get_input_report`](../../docs/core_catalog/bindings/io.lm2#L132):**
 
   ```lm2
-  io\device\sdl\hid_get_input_report(dev := input_dev; data := input_data; length := input_length)
+  io\device\sdl\hid_get_input_report(input_dev input_data input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -59,10 +59,10 @@ Reading returns data and the length actually received; handle end of input and e
   **Result:** the number of bytes actually copied or -1 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_hid_get_report_descriptor`](../../docs/core_catalog/bindings/io.lm2#L100):**
 
   ```lm2
-  io\device\sdl\hid_get_report_descriptor(dev := input_dev; buf := input_buf; buf_size := input_buf_size)
+  io\device\sdl\hid_get_report_descriptor(input_dev input_buf input_buf_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -80,10 +80,10 @@ Reading returns data and the length actually received; handle end of input and e
   be read and the handle is in non-blocking mode, this function
   returns 0.
 
-  **Call shape:**
+  **Call shape [`SDL_hid_read`](../../docs/core_catalog/bindings/io.lm2#L143):**
 
   ```lm2
-  io\device\sdl\hid_read(dev := input_dev; data := input_data; length := input_length)
+  io\device\sdl\hid_read(input_dev input_data input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -100,10 +100,10 @@ Reading returns data and the length actually received; handle end of input and e
   SDL_GetError() for more information. If no packet was available to
   be read within the timeout period, this function returns 0.
 
-  **Call shape:**
+  **Call shape [`SDL_hid_read_timeout`](../../docs/core_catalog/bindings/io.lm2#L163):**
 
   ```lm2
-  io\device\sdl\hid_read_timeout(dev := input_dev; data := input_data; length := input_length; milliseconds := input_milliseconds)
+  io\device\sdl\hid_read_timeout(input_dev input_data input_length input_milliseconds)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -129,10 +129,10 @@ Writing sends prepared data and reports how much of the operation completed.
   **Result:** the actual number of bytes written and -1 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_hid_send_feature_report`](../../docs/core_catalog/bindings/io.lm2#L75):**
 
   ```lm2
-  io\device\sdl\hid_send_feature_report(dev := input_dev; data := input_data; length := input_length)
+  io\device\sdl\hid_send_feature_report(input_dev input_data input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -148,10 +148,10 @@ Writing sends prepared data and reports how much of the operation completed.
   **Result:** the actual number of bytes written and -1 on on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_hid_write`](../../docs/core_catalog/bindings/io.lm2#L84):**
 
   ```lm2
-  io\device\sdl\hid_write(dev := input_dev; data := input_data; length := input_length)
+  io\device\sdl\hid_write(input_dev input_data input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -180,10 +180,10 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   Start or stop a BLE scan on iOS and tvOS to pair Steam Controllers.
 
-  **Call shape:**
+  **Call shape [`SDL_hid_ble_scan`](../../docs/core_catalog/bindings/io.lm2#L13):**
 
   ```lm2
-  io\device\sdl\hid_ble_scan(active := input_active)
+  io\device\sdl\hid_ble_scan(input_active)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -199,10 +199,10 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   **Result:** 0 on success or a negative error code on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_hid_close`](../../docs/core_catalog/bindings/io.lm2#L281):**
 
   ```lm2
-  io\device\sdl\hid_close(dev := input_dev)
+  io\device\sdl\hid_close(input_dev)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -218,7 +218,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   **Result:** a change counter that is incremented with each potential device
   change, or 0 if device change detection isn't available.
 
-  **Call shape:**
+  **Call shape [`SDL_hid_device_change_count`](../../docs/core_catalog/bindings/io.lm2#L241):**
 
   ```lm2
   io\device\sdl\hid_device_change_count()
@@ -239,10 +239,10 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   in the case of failure. Free this linked list by calling
   SDL_hid_free_enumeration().
 
-  **Call shape:**
+  **Call shape [`SDL_hid_enumerate`](../../docs/core_catalog/bindings/io.lm2#L42):**
 
   ```lm2
-  io\device\sdl\hid_enumerate(vendor_id := input_vendor_id; product_id := input_product_id)
+  io\device\sdl\hid_enumerate(input_vendor_id input_product_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -258,7 +258,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   **Result:** 0 on success or a negative error code on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_hid_exit`](../../docs/core_catalog/bindings/io.lm2#L251):**
 
   ```lm2
   io\device\sdl\hid_exit()
@@ -274,10 +274,10 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   Free an enumeration linked list.
 
-  **Call shape:**
+  **Call shape [`SDL_hid_free_enumeration`](../../docs/core_catalog/bindings/io.lm2#L303):**
 
   ```lm2
-  io\device\sdl\hid_free_enumeration(devs := input_devs)
+  io\device\sdl\hid_free_enumeration(input_devs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -294,10 +294,10 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   on failure; call SDL_GetError() for more information. This struct
   is valid until the device is closed with SDL_hid_close().
 
-  **Call shape:**
+  **Call shape [`SDL_hid_get_device_info`](../../docs/core_catalog/bindings/io.lm2#L293):**
 
   ```lm2
-  io\device\sdl\hid_get_device_info(dev := input_dev)
+  io\device\sdl\hid_get_device_info(input_dev)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -314,10 +314,10 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   still in the first byte), or -1 on on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_hid_get_feature_report`](../../docs/core_catalog/bindings/io.lm2#L119):**
 
   ```lm2
-  io\device\sdl\hid_get_feature_report(dev := input_dev; data := input_data; length := input_length)
+  io\device\sdl\hid_get_feature_report(input_dev input_data input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -333,10 +333,10 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   **Result:** 0 on success or a negative error code on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_hid_get_indexed_string`](../../docs/core_catalog/bindings/io.lm2#L195):**
 
   ```lm2
-  io\device\sdl\hid_get_indexed_string(dev := input_dev; string_index := input_string_index; string := input_string; maxlen := input_maxlen)
+  io\device\sdl\hid_get_indexed_string(input_dev input_string_index input_string input_maxlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -352,10 +352,10 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   **Result:** 0 on success or a negative error code on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_hid_get_manufacturer_string`](../../docs/core_catalog/bindings/io.lm2#L211):**
 
   ```lm2
-  io\device\sdl\hid_get_manufacturer_string(dev := input_dev; string := input_string; maxlen := input_maxlen)
+  io\device\sdl\hid_get_manufacturer_string(input_dev input_string input_maxlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -371,10 +371,10 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   **Result:** 0 on success or a negative error code on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_hid_get_product_string`](../../docs/core_catalog/bindings/io.lm2#L220):**
 
   ```lm2
-  io\device\sdl\hid_get_product_string(dev := input_dev; string := input_string; maxlen := input_maxlen)
+  io\device\sdl\hid_get_product_string(input_dev input_string input_maxlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -390,10 +390,10 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   **Result:** a valid property ID on success or 0 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_hid_get_properties`](../../docs/core_catalog/bindings/io.lm2#L270):**
 
   ```lm2
-  io\device\sdl\hid_get_properties(dev := input_dev)
+  io\device\sdl\hid_get_properties(input_dev)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -409,10 +409,10 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   **Result:** 0 on success or a negative error code on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_hid_get_serial_number_string`](../../docs/core_catalog/bindings/io.lm2#L229):**
 
   ```lm2
-  io\device\sdl\hid_get_serial_number_string(dev := input_dev; string := input_string; maxlen := input_maxlen)
+  io\device\sdl\hid_get_serial_number_string(input_dev input_string input_maxlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -428,7 +428,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   **Result:** 0 on success or a negative error code on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_hid_init`](../../docs/core_catalog/bindings/io.lm2#L258):**
 
   ```lm2
   io\device\sdl\hid_init()
@@ -447,10 +447,10 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   **Result:** a pointer to a SDL_hid_device object on success or NULL on
   failure; call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_hid_open`](../../docs/core_catalog/bindings/io.lm2#L59):**
 
   ```lm2
-  io\device\sdl\hid_open(vendor_id := input_vendor_id; product_id := input_product_id; serial_number := input_serial_number)
+  io\device\sdl\hid_open(input_vendor_id input_product_id input_serial_number)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -466,10 +466,10 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   **Result:** a pointer to a SDL_hid_device object on success or NULL on
   failure; call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_hid_open_path`](../../docs/core_catalog/bindings/io.lm2#L26):**
 
   ```lm2
-  io\device\sdl\hid_open_path(path := input_path)
+  io\device\sdl\hid_open_path(input_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -485,10 +485,10 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   **Result:** 0 on success or a negative error code on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_hid_set_nonblocking`](../../docs/core_catalog/bindings/io.lm2#L177):**
 
   ```lm2
-  io\device\sdl\hid_set_nonblocking(dev := input_dev; nonblock := input_nonblock)
+  io\device\sdl\hid_set_nonblocking(input_dev input_nonblock)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

@@ -4,14 +4,16 @@ Pinned source version: `1.34.9`. License: MIT.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_83856ee6421bfdc5"></a>
 ## `ares_cancel`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Parameter of the source C declaration. |
+| `channel` | `@c.ares_channel_t` | — |
 
 ```c
 CARES_EXTERN void ares_cancel ( ares_channel_t * channel )
@@ -21,10 +23,10 @@ ares_cancel() cancels all ongoing requests/resolves that might be going on on th
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ares_cancel`](../net.lm2#L5771):**
 
 ```lm2
-net\dns\cares\ares_cancel(channel := input_channel)
+net\dns\cares\ares_cancel(input_channel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -37,16 +39,16 @@ Source: [ares_cancel.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `const char *` | Parameter of the source C declaration. |
-| `dnsclass` | `int` | Parameter of the source C declaration. |
-| `type` | `int` | Parameter of the source C declaration. |
-| `id` | `unsigned short` | Parameter of the source C declaration. |
-| `rd` | `int` | Parameter of the source C declaration. |
-| `buf` | `unsigned char * *` | Parameter of the source C declaration. |
-| `buflen` | `int *` | Parameter of the source C declaration. |
-| `max_udp_size` | `int` | Parameter of the source C declaration. |
+| `name` | `c.lmx_network_extra_cares_readonly_char_0fe7ee42a3` | — |
+| `dnsclass` | `int` | — |
+| `type` | `int` | — |
+| `id` | `c.lmx_network_extra_cares_unsigned_short_e93dc31bc6` | — |
+| `rd` | `int` | — |
+| `buf` | `c.lmx_network_extra_cares_unsigned_char_bb33d2b1df` | — |
+| `buflen` | `@int` | — |
+| `max_udp_size` | `int` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_record_create ) int ares_create_query ( const char * name , int dnsclass , int type , unsigned short id , int rd , unsigned char * * buf , int * buflen , int max_udp_size )
@@ -54,7 +56,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_record_create ) int ares_create_que
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_dns_record_create ) int`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `ares_create_query`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [ares.h:965](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L965)
 
@@ -66,9 +68,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Parameter of the source C declaration. |
+| `channel` | `@c.ares_channel_t` | — |
 
 ```c
 CARES_EXTERN void ares_destroy ( ares_channel_t * channel )
@@ -76,10 +78,10 @@ CARES_EXTERN void ares_destroy ( ares_channel_t * channel )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ares_destroy`](../net.lm2#L5776):**
 
 ```lm2
-net\dns\cares\ares_destroy(channel := input_channel)
+net\dns\cares\ares_destroy(input_channel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -94,9 +96,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `options` | `struct ares_options *` | Parameter of the source C declaration. |
+| `options` | `c.lmx_network_extra_cares_struct_ares_options_fcf31e049a` | — |
 
 ```c
 CARES_EXTERN void ares_destroy_options ( struct ares_options * options )
@@ -104,10 +106,10 @@ CARES_EXTERN void ares_destroy_options ( struct ares_options * options )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ares_destroy_options`](../net.lm2#L4507):**
 
 ```lm2
-net\dns\cares\ares_destroy_options(options := input_options)
+net\dns\cares\ares_destroy_options(input_options)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -122,9 +124,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `addr` | `const struct ares_addr *` | [in] properly filled address structure |
+| `addr` | `c.lmx_network_extra_cares_readonly_struct_ares_addr_82e754e7f0` | [in] properly filled address structure |
 
 ```c
 CARES_EXTERN char * ares_dns_addr_to_ptr ( const struct ares_addr * addr )
@@ -134,10 +136,10 @@ Convert an ip address into the PTR format for in-addr.arpa or in6.arpa
 
 **Result:** String representing PTR, use ares_free_string() to free
 
-**Call shape:**
+**Call shape [`ares_dns_addr_to_ptr`](../net.lm2#L4489):**
 
 ```lm2
-net\dns\cares\ares_dns_addr_to_ptr(addr := input_addr)
+net\dns\cares\ares_dns_addr_to_ptr(input_addr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -150,10 +152,10 @@ Source: [ares_dns_record.h:500](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `qclass` | `ares_dns_class_t *` | [out] Pointer passed by reference to write class |
-| `str` | `const char *` | [in] String to convert |
+| `qclass` | `@c.ares_dns_class_t` | [out] Pointer passed by reference to write class |
+| `str` | `c.lmx_network_extra_cares_readonly_char_0fe7ee42a3` | [in] String to convert |
 
 ```c
 CARES_EXTERN ares_bool_t ares_dns_class_fromstr ( ares_dns_class_t * qclass , const char * str )
@@ -163,10 +165,10 @@ Convert DNS class name as string to ares_dns_class_t
 
 **Result:** ARES_TRUE on success
 
-**Call shape:**
+**Call shape [`ares_dns_class_fromstr`](../net.lm2#L5321):**
 
 ```lm2
-net\dns\cares\ares_dns_class_fromstr(qclass := input_qclass; str := input_str)
+net\dns\cares\ares_dns_class_fromstr(input_qclass input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -179,9 +181,9 @@ Source: [ares_dns_record.h:461](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `qclass` | `ares_dns_class_t` | [in] DNS Class |
+| `qclass` | `c.ares_dns_class_t` | [in] DNS Class |
 
 ```c
 CARES_EXTERN const char * ares_dns_class_tostr ( ares_dns_class_t qclass )
@@ -191,10 +193,10 @@ String representation of DNS Class
 
 **Result:** string
 
-**Call shape:**
+**Call shape [`ares_dns_class_tostr`](../net.lm2#L4255):**
 
 ```lm2
-net\dns\cares\ares_dns_class_tostr(qclass := input_qclass)
+net\dns\cares\ares_dns_class_tostr(input_qclass)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -207,9 +209,9 @@ Source: [ares_dns_record.h:433](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `opcode` | `ares_dns_opcode_t` | [in] DNS OpCode |
+| `opcode` | `c.ares_dns_opcode_t` | [in] DNS OpCode |
 
 ```c
 CARES_EXTERN const char * ares_dns_opcode_tostr ( ares_dns_opcode_t opcode )
@@ -219,10 +221,10 @@ String representation of DNS OpCode
 
 **Result:** string
 
-**Call shape:**
+**Call shape [`ares_dns_opcode_tostr`](../net.lm2#L4267):**
 
 ```lm2
-net\dns\cares\ares_dns_opcode_tostr(opcode := input_opcode)
+net\dns\cares\ares_dns_opcode_tostr(input_opcode)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -235,10 +237,10 @@ Source: [ares_dns_record.h:440](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `ares_dns_rr_key_t` | [in] Key associated with options/parameters |
-| `opt` | `unsigned short` | [in] Option Key/Parameter |
+| `key` | `c.ares_dns_rr_key_t` | [in] Key associated with options/parameters |
+| `opt` | `c.lmx_network_extra_cares_unsigned_short_e93dc31bc6` | [in] Option Key/Parameter |
 
 ```c
 CARES_EXTERN ares_dns_opt_datatype_t ares_dns_opt_get_datatype ( ares_dns_rr_key_t key , unsigned short opt )
@@ -248,10 +250,10 @@ The options/parameters extensions to some RRs can be somewhat opaque, this is a 
 
 **Result:** Datatype
 
-**Call shape:**
+**Call shape [`ares_dns_opt_get_datatype`](../net.lm2#L4564):**
 
 ```lm2
-net\dns\cares\ares_dns_opt_get_datatype(key := input_key; opt := input_opt)
+net\dns\cares\ares_dns_opt_get_datatype(input_key input_opt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -264,10 +266,10 @@ Source: [ares_dns_record.h:508](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `ares_dns_rr_key_t` | [in] Key associated with options/parameters |
-| `opt` | `unsigned short` | [in] Option Key/Parameter |
+| `key` | `c.ares_dns_rr_key_t` | [in] Key associated with options/parameters |
+| `opt` | `c.lmx_network_extra_cares_unsigned_short_e93dc31bc6` | [in] Option Key/Parameter |
 
 ```c
 CARES_EXTERN const char * ares_dns_opt_get_name ( ares_dns_rr_key_t key , unsigned short opt )
@@ -277,10 +279,10 @@ The options/parameters extensions to some RRs can be somewhat opaque, this is a 
 
 **Result:** name, or NULL if not known.
 
-**Call shape:**
+**Call shape [`ares_dns_opt_get_name`](../net.lm2#L4578):**
 
 ```lm2
-net\dns\cares\ares_dns_opt_get_name(key := input_key; opt := input_opt)
+net\dns\cares\ares_dns_opt_get_name(input_key input_opt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -293,12 +295,12 @@ Source: [ares_dns_record.h:519](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `const unsigned char *` | [in] pointer to bytes to be parsed |
+| `buf` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | [in] pointer to bytes to be parsed |
 | `buf_len` | `size_t` | [in] Length of buf provided |
-| `flags` | `unsigned int` | [in] Flags dictating how the message should be parsed. |
-| `dnsrec` | `ares_dns_record_t * *` | [out] Pointer passed by reference for a new DNS record object that must be ares_dns_record_destroy()'d by caller. |
+| `flags` | `unsigned` | [in] Flags dictating how the message should be parsed. |
+| `dnsrec` | `@@c.ares_dns_record_t` | [out] Pointer passed by reference for a new DNS record object that must be ares_dns_record_destroy()'d by caller. |
 
 ```c
 CARES_EXTERN ares_status_t ares_dns_parse ( const unsigned char * buf , size_t buf_len , unsigned int flags , ares_dns_record_t * * dnsrec )
@@ -308,10 +310,10 @@ Parse a complete DNS message.
 
 **Result:** ARES_SUCCESS on success
 
-**Call shape:**
+**Call shape [`ares_dns_parse`](../net.lm2#L4928):**
 
 ```lm2
-net\dns\cares\ares_dns_parse(buf := input_buf; buf_len := input_buf_len; flags := input_flags; dnsrec := input_dnsrec)
+net\dns\cares\ares_dns_parse(input_buf input_buf_len input_flags input_dnsrec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -324,11 +326,11 @@ Source: [ares_dns_record.h:1079](https://github.com/michael0xf/LMX/blob/43981fc2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ipaddr` | `const char *` | [in] ASCII string form of the ip address |
-| `addr` | `struct ares_addr *` | [in,out] Must set "family" member to one of AF_UNSPEC, AF_INET, AF_INET6 on input. |
-| `out_len` | `size_t *` | [out] Length of binary form address |
+| `ipaddr` | `c.lmx_network_extra_cares_readonly_char_0fe7ee42a3` | [in] ASCII string form of the ip address |
+| `addr` | `c.lmx_network_extra_cares_struct_ares_addr_b0434f025b` | [in,out] Must set "family" member to one of AF_UNSPEC, AF_INET, AF_INET6 on input. |
+| `out_len` | `@size_t` | [out] Length of binary form address |
 
 ```c
 CARES_EXTERN const void * ares_dns_pton ( const char * ipaddr , struct ares_addr * addr , size_t * out_len )
@@ -338,10 +340,10 @@ Convert any valid ip address (ipv4 or ipv6) into struct ares_addr and return the
 
 **Result:** Pointer to start of binary address or NULL on error.
 
-**Call shape:**
+**Call shape [`ares_dns_pton`](../net.lm2#L4873):**
 
 ```lm2
-net\dns\cares\ares_dns_pton(ipaddr := input_ipaddr; addr := input_addr; out_len := input_out_len)
+net\dns\cares\ares_dns_pton(input_ipaddr input_addr input_out_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -354,9 +356,9 @@ Source: [ares_dns_record.h:487](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rcode` | `ares_dns_rcode_t` | [in] Response code to convert |
+| `rcode` | `c.ares_dns_rcode_t` | [in] Response code to convert |
 
 ```c
 CARES_EXTERN const char * ares_dns_rcode_tostr ( ares_dns_rcode_t rcode )
@@ -366,10 +368,10 @@ Convert DNS response code as string to from ares_dns_rcode_t
 
 **Result:** ARES_TRUE on success
 
-**Call shape:**
+**Call shape [`ares_dns_rcode_tostr`](../net.lm2#L4279):**
 
 ```lm2
-net\dns\cares\ares_dns_rcode_tostr(rcode := input_rcode)
+net\dns\cares\ares_dns_rcode_tostr(input_rcode)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -382,10 +384,10 @@ Source: [ares_dns_record.h:480](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `qtype` | `ares_dns_rec_type_t *` | [out] Pointer passed by reference to write record type |
-| `str` | `const char *` | [in] String to convert |
+| `qtype` | `@c.ares_dns_rec_type_t` | [out] Pointer passed by reference to write record type |
+| `str` | `c.lmx_network_extra_cares_readonly_char_0fe7ee42a3` | [in] String to convert |
 
 ```c
 CARES_EXTERN ares_bool_t ares_dns_rec_type_fromstr ( ares_dns_rec_type_t * qtype , const char * str )
@@ -395,10 +397,10 @@ Convert DNS record type as string to ares_dns_rec_type_t
 
 **Result:** ARES_TRUE on success
 
-**Call shape:**
+**Call shape [`ares_dns_rec_type_fromstr`](../net.lm2#L5335):**
 
 ```lm2
-net\dns\cares\ares_dns_rec_type_fromstr(qtype := input_qtype; str := input_str)
+net\dns\cares\ares_dns_rec_type_fromstr(input_qtype input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -411,9 +413,9 @@ Source: [ares_dns_record.h:470](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `type` | `ares_dns_rec_type_t` | [in] DNS Record Type |
+| `type` | `c.ares_dns_rec_type_t` | [in] DNS Record Type |
 
 ```c
 CARES_EXTERN const char * ares_dns_rec_type_tostr ( ares_dns_rec_type_t type )
@@ -423,10 +425,10 @@ String representation of DNS Record Type
 
 **Result:** string
 
-**Call shape:**
+**Call shape [`ares_dns_rec_type_tostr`](../net.lm2#L4291):**
 
 ```lm2
-net\dns\cares\ares_dns_rec_type_tostr(type := input_type)
+net\dns\cares\ares_dns_rec_type_tostr(input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -439,13 +441,13 @@ Source: [ares_dns_record.h:426](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dnsrec` | `ares_dns_record_t * *` | [out] Pointer passed by reference for a newly allocated record object.  Must be ares_dns_record_destroy()'d by caller. |
-| `id` | `unsigned short` | [in] DNS Query ID.  If structuring a new query to be sent with ares_send(), this value should be zero. |
-| `flags` | `unsigned short` | [in] DNS Flags from \ares_dns_flags_t |
-| `opcode` | `ares_dns_opcode_t` | [in] DNS OpCode (typically ARES_OPCODE_QUERY) |
-| `rcode` | `ares_dns_rcode_t` | [in] DNS RCode |
+| `dnsrec` | `@@c.ares_dns_record_t` | [out] Pointer passed by reference for a newly allocated record object.  Must be ares_dns_record_destroy()'d by caller. |
+| `id` | `c.lmx_network_extra_cares_unsigned_short_e93dc31bc6` | [in] DNS Query ID.  If structuring a new query to be sent with ares_send(), this value should be zero. |
+| `flags` | `c.lmx_network_extra_cares_unsigned_short_e93dc31bc6` | [in] DNS Flags from \ares_dns_flags_t |
+| `opcode` | `c.ares_dns_opcode_t` | [in] DNS OpCode (typically ARES_OPCODE_QUERY) |
+| `rcode` | `c.ares_dns_rcode_t` | [in] DNS RCode |
 
 ```c
 CARES_EXTERN ares_status_t ares_dns_record_create ( ares_dns_record_t * * dnsrec , unsigned short id , unsigned short flags , ares_dns_opcode_t opcode , ares_dns_rcode_t rcode )
@@ -455,10 +457,10 @@ Create a new DNS record object
 
 **Result:** ARES_SUCCESS on success
 
-**Call shape:**
+**Call shape [`ares_dns_record_create`](../net.lm2#L5665):**
 
 ```lm2
-net\dns\cares\ares_dns_record_create(dnsrec := input_dnsrec; id := input_id; flags := input_flags; opcode := input_opcode; rcode := input_rcode)
+net\dns\cares\ares_dns_record_create(input_dnsrec input_id input_flags input_opcode input_rcode)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -471,9 +473,9 @@ Source: [ares_dns_record.h:575](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dnsrec` | `ares_dns_record_t *` | [in] Initialized record object |
+| `dnsrec` | `@c.ares_dns_record_t` | [in] Initialized record object |
 
 ```c
 CARES_EXTERN void ares_dns_record_destroy ( ares_dns_record_t * dnsrec )
@@ -483,10 +485,10 @@ Destroy a DNS record object
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ares_dns_record_destroy`](../net.lm2#L5791):**
 
 ```lm2
-net\dns\cares\ares_dns_record_destroy(dnsrec := input_dnsrec)
+net\dns\cares\ares_dns_record_destroy(input_dnsrec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -499,9 +501,9 @@ Source: [ares_dns_record.h:593](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dnsrec` | `const ares_dns_record_t *` | [in] Pointer to initialized and filled DNS record object. |
+| `dnsrec` | `c.lmx_network_extra_cares_readonly_ares_dns_record_t_b7e90a761c` | [in] Pointer to initialized and filled DNS record object. |
 
 ```c
 CARES_EXTERN ares_dns_record_t * ares_dns_record_duplicate ( const ares_dns_record_t * dnsrec )
@@ -511,10 +513,10 @@ Duplicate a complete DNS message. This does not copy internal members (such as t
 
 **Result:** duplicated DNS record object, or NULL on out of memory.
 
-**Call shape:**
+**Call shape [`ares_dns_record_duplicate`](../net.lm2#L4421):**
 
 ```lm2
-net\dns\cares\ares_dns_record_duplicate(dnsrec := input_dnsrec)
+net\dns\cares\ares_dns_record_duplicate(input_dnsrec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -527,9 +529,9 @@ Source: [ares_dns_record.h:1104](https://github.com/michael0xf/LMX/blob/43981fc2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dnsrec` | `const ares_dns_record_t *` | [in] Initialized record object |
+| `dnsrec` | `c.lmx_network_extra_cares_readonly_ares_dns_record_t_b7e90a761c` | [in] Initialized record object |
 
 ```c
 CARES_EXTERN unsigned short ares_dns_record_get_flags ( const ares_dns_record_t * dnsrec )
@@ -539,10 +541,10 @@ Get the DNS Record Flags
 
 **Result:** One or more \ares_dns_flags_t
 
-**Call shape:**
+**Call shape [`ares_dns_record_get_flags`](../net.lm2#L4403):**
 
 ```lm2
-net\dns\cares\ares_dns_record_get_flags(dnsrec := input_dnsrec)
+net\dns\cares\ares_dns_record_get_flags(input_dnsrec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -555,9 +557,9 @@ Source: [ares_dns_record.h:616](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dnsrec` | `const ares_dns_record_t *` | [in] Initialized record object |
+| `dnsrec` | `c.lmx_network_extra_cares_readonly_ares_dns_record_t_b7e90a761c` | [in] Initialized record object |
 
 ```c
 CARES_EXTERN unsigned short ares_dns_record_get_id ( const ares_dns_record_t * dnsrec )
@@ -567,10 +569,10 @@ Get the DNS Query ID
 
 **Result:** DNS query id
 
-**Call shape:**
+**Call shape [`ares_dns_record_get_id`](../net.lm2#L4410):**
 
 ```lm2
-net\dns\cares\ares_dns_record_get_id(dnsrec := input_dnsrec)
+net\dns\cares\ares_dns_record_get_id(input_dnsrec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -583,9 +585,9 @@ Source: [ares_dns_record.h:599](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dnsrec` | `const ares_dns_record_t *` | [in] Initialized record object |
+| `dnsrec` | `c.lmx_network_extra_cares_readonly_ares_dns_record_t_b7e90a761c` | [in] Initialized record object |
 
 ```c
 CARES_EXTERN ares_dns_opcode_t ares_dns_record_get_opcode ( const ares_dns_record_t * dnsrec )
@@ -595,10 +597,10 @@ Get the DNS Record OpCode
 
 **Result:** opcode
 
-**Call shape:**
+**Call shape [`ares_dns_record_get_opcode`](../net.lm2#L4381):**
 
 ```lm2
-net\dns\cares\ares_dns_record_get_opcode(dnsrec := input_dnsrec)
+net\dns\cares\ares_dns_record_get_opcode(input_dnsrec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -611,9 +613,9 @@ Source: [ares_dns_record.h:624](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dnsrec` | `const ares_dns_record_t *` | [in] Initialized record object |
+| `dnsrec` | `c.lmx_network_extra_cares_readonly_ares_dns_record_t_b7e90a761c` | [in] Initialized record object |
 
 ```c
 CARES_EXTERN ares_dns_rcode_t ares_dns_record_get_rcode ( const ares_dns_record_t * dnsrec )
@@ -623,10 +625,10 @@ Get the DNS Record RCode
 
 **Result:** rcode
 
-**Call shape:**
+**Call shape [`ares_dns_record_get_rcode`](../net.lm2#L4392):**
 
 ```lm2
-net\dns\cares\ares_dns_record_get_rcode(dnsrec := input_dnsrec)
+net\dns\cares\ares_dns_record_get_rcode(input_dnsrec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -639,12 +641,12 @@ Source: [ares_dns_record.h:632](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dnsrec` | `ares_dns_record_t *` | [in] Initialized record object |
-| `name` | `const char *` | [in] Name/Hostname of request |
-| `qtype` | `ares_dns_rec_type_t` | [in] Type of query |
-| `qclass` | `ares_dns_class_t` | [in] Class of query (typically ARES_CLASS_IN) |
+| `dnsrec` | `@c.ares_dns_record_t` | [in] Initialized record object |
+| `name` | `c.lmx_network_extra_cares_readonly_char_0fe7ee42a3` | [in] Name/Hostname of request |
+| `qtype` | `c.ares_dns_rec_type_t` | [in] Type of query |
+| `qclass` | `c.ares_dns_class_t` | [in] Class of query (typically ARES_CLASS_IN) |
 
 ```c
 CARES_EXTERN ares_status_t ares_dns_record_query_add ( ares_dns_record_t * dnsrec , const char * name , ares_dns_rec_type_t qtype , ares_dns_class_t qclass )
@@ -654,10 +656,10 @@ Add a query to the DNS Record. Typically a record will have only 1 query. Most D
 
 **Result:** ARES_SUCCESS on success
 
-**Call shape:**
+**Call shape [`ares_dns_record_query_add`](../net.lm2#L5385):**
 
 ```lm2
-net\dns\cares\ares_dns_record_query_add(dnsrec := input_dnsrec; name := input_name; qtype := input_qtype; qclass := input_qclass)
+net\dns\cares\ares_dns_record_query_add(input_dnsrec input_name input_qtype input_qclass)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -670,9 +672,9 @@ Source: [ares_dns_record.h:640](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dnsrec` | `const ares_dns_record_t *` | [in] Initialized record object |
+| `dnsrec` | `c.lmx_network_extra_cares_readonly_ares_dns_record_t_b7e90a761c` | [in] Initialized record object |
 
 ```c
 CARES_EXTERN size_t ares_dns_record_query_cnt ( const ares_dns_record_t * dnsrec )
@@ -682,10 +684,10 @@ Get the count of queries in the DNS Record
 
 **Result:** count of queries
 
-**Call shape:**
+**Call shape [`ares_dns_record_query_cnt`](../net.lm2#L4432):**
 
 ```lm2
-net\dns\cares\ares_dns_record_query_cnt(dnsrec := input_dnsrec)
+net\dns\cares\ares_dns_record_query_cnt(input_dnsrec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -698,13 +700,13 @@ Source: [ares_dns_record.h:680](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dnsrec` | `const ares_dns_record_t *` | [in] Initialized record object |
+| `dnsrec` | `c.lmx_network_extra_cares_readonly_ares_dns_record_t_b7e90a761c` | [in] Initialized record object |
 | `idx` | `size_t` | [in] Index of query |
-| `name` | `const char * *` | [out] Optional.  Returns name, may pass NULL if not desired. This pointer will be invalided by any call to ares_dns_record_query_set_name(). |
-| `qtype` | `ares_dns_rec_type_t *` | [out] Optional.  Returns record type, may pass NULL. |
-| `qclass` | `ares_dns_class_t *` | [out] Optional.  Returns class, may pass NULL. |
+| `name` | `c.lmx_network_extra_cares_readonly_char_f1b58f7c06` | [out] Optional.  Returns name, may pass NULL if not desired. This pointer will be invalided by any call to ares_dns_record_query_set_name(). |
+| `qtype` | `@c.ares_dns_rec_type_t` | [out] Optional.  Returns record type, may pass NULL. |
+| `qclass` | `@c.ares_dns_class_t` | [out] Optional.  Returns class, may pass NULL. |
 
 ```c
 CARES_EXTERN ares_status_t ares_dns_record_query_get ( const ares_dns_record_t * dnsrec , size_t idx , const char * * name , ares_dns_rec_type_t * qtype , ares_dns_class_t * qclass )
@@ -714,10 +716,10 @@ Get the data about the query at the provided index.
 
 **Result:** ARES_SUCCESS on success
 
-**Call shape:**
+**Call shape [`ares_dns_record_query_get`](../net.lm2#L4644):**
 
 ```lm2
-net\dns\cares\ares_dns_record_query_get(dnsrec := input_dnsrec; idx := input_idx; name := input_name; qtype := input_qtype; qclass := input_qclass)
+net\dns\cares\ares_dns_record_query_get(input_dnsrec input_idx input_name input_qtype input_qclass)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -730,11 +732,11 @@ Source: [ares_dns_record.h:687](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dnsrec` | `ares_dns_record_t *` | [in] Initialized record object |
+| `dnsrec` | `@c.ares_dns_record_t` | [in] Initialized record object |
 | `idx` | `size_t` | [in] Index of question (typically 0) |
-| `name` | `const char *` | [in] Name to use as replacement. |
+| `name` | `c.lmx_network_extra_cares_readonly_char_0fe7ee42a3` | [in] Name to use as replacement. |
 
 ```c
 CARES_EXTERN ares_status_t ares_dns_record_query_set_name ( ares_dns_record_t * dnsrec , size_t idx , const char * name )
@@ -747,10 +749,10 @@ ares_dns_record_query_get().
 
 **Result:** ARES_SUCCESS on success
 
-**Call shape:**
+**Call shape [`ares_dns_record_query_set_name`](../net.lm2#L5432):**
 
 ```lm2
-net\dns\cares\ares_dns_record_query_set_name(dnsrec := input_dnsrec; idx := input_idx; name := input_name)
+net\dns\cares\ares_dns_record_query_set_name(input_dnsrec input_idx input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -763,11 +765,11 @@ Source: [ares_dns_record.h:654](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dnsrec` | `ares_dns_record_t *` | [in] Initialized record object |
+| `dnsrec` | `@c.ares_dns_record_t` | [in] Initialized record object |
 | `idx` | `size_t` | [in] Index of question (typically 0) |
-| `qtype` | `ares_dns_rec_type_t` | [in] Record Type to use as replacement. |
+| `qtype` | `c.ares_dns_rec_type_t` | [in] Record Type to use as replacement. |
 
 ```c
 CARES_EXTERN ares_status_t ares_dns_record_query_set_type ( ares_dns_record_t * dnsrec , size_t idx , ares_dns_rec_type_t qtype )
@@ -777,10 +779,10 @@ Replace the question type with a different type. This may be used when needing t
 
 **Result:** ARES_SUCCESS on success
 
-**Call shape:**
+**Call shape [`ares_dns_record_query_set_type`](../net.lm2#L5416):**
 
 ```lm2
-net\dns\cares\ares_dns_record_query_set_type(dnsrec := input_dnsrec; idx := input_idx; qtype := input_qtype)
+net\dns\cares\ares_dns_record_query_set_type(input_dnsrec input_idx input_qtype)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -793,15 +795,15 @@ Source: [ares_dns_record.h:669](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rr_out` | `ares_dns_rr_t * *` | [out] Pointer to created resource record.  This pointer is owned by the DNS record itself, this is just made available to facilitate adding RR-specific fields. |
-| `dnsrec` | `ares_dns_record_t *` | [in] Initialized record object |
-| `sect` | `ares_dns_section_t` | [in] Section to add resource record to |
-| `name` | `const char *` | [in] Resource Record name/hostname |
-| `type` | `ares_dns_rec_type_t` | [in] Record Type |
-| `rclass` | `ares_dns_class_t` | [in] Class |
-| `ttl` | `unsigned int` | [in] TTL |
+| `rr_out` | `@@c.ares_dns_rr_t` | [out] Pointer to created resource record.  This pointer is owned by the DNS record itself, this is just made available to facilitate adding RR-specific fields. |
+| `dnsrec` | `@c.ares_dns_record_t` | [in] Initialized record object |
+| `sect` | `c.ares_dns_section_t` | [in] Section to add resource record to |
+| `name` | `c.lmx_network_extra_cares_readonly_char_0fe7ee42a3` | [in] Resource Record name/hostname |
+| `type` | `c.ares_dns_rec_type_t` | [in] Record Type |
+| `rclass` | `c.ares_dns_class_t` | [in] Class |
+| `ttl` | `unsigned` | [in] TTL |
 
 ```c
 CARES_EXTERN ares_status_t ares_dns_record_rr_add ( ares_dns_rr_t * * rr_out , ares_dns_record_t * dnsrec , ares_dns_section_t sect , const char * name , ares_dns_rec_type_t type , ares_dns_class_t rclass , unsigned int ttl )
@@ -811,10 +813,10 @@ Add a Resource Record to the DNS Record.
 
 **Result:** ARES_SUCCESS on success
 
-**Call shape:**
+**Call shape [`ares_dns_record_rr_add`](../net.lm2#L5690):**
 
 ```lm2
-net\dns\cares\ares_dns_record_rr_add(rr_out := input_rr_out; dnsrec := input_dnsrec; sect := input_sect; name := input_name; type := input_type; rclass := input_rclass; ttl := input_ttl)
+net\dns\cares\ares_dns_record_rr_add(input_rr_out input_dnsrec input_sect input_name input_type input_rclass input_ttl)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -827,10 +829,10 @@ Source: [ares_dns_record.h:712](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dnsrec` | `const ares_dns_record_t *` | [in] Initialized record object |
-| `sect` | `ares_dns_section_t` | [in] Section.  ARES_SECTION_ANSWER is most used. |
+| `dnsrec` | `c.lmx_network_extra_cares_readonly_ares_dns_record_t_b7e90a761c` | [in] Initialized record object |
+| `sect` | `c.ares_dns_section_t` | [in] Section.  ARES_SECTION_ANSWER is most used. |
 
 ```c
 CARES_EXTERN size_t ares_dns_record_rr_cnt ( const ares_dns_record_t * dnsrec , ares_dns_section_t sect )
@@ -840,10 +842,10 @@ Get the count of Resource Records in the provided section
 
 **Result:** count of resource records.
 
-**Call shape:**
+**Call shape [`ares_dns_record_rr_cnt`](../net.lm2#L4658):**
 
 ```lm2
-net\dns\cares\ares_dns_record_rr_cnt(dnsrec := input_dnsrec; sect := input_sect)
+net\dns\cares\ares_dns_record_rr_cnt(input_dnsrec input_sect)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -856,10 +858,10 @@ Source: [ares_dns_record.h:702](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dnsrec` | `ares_dns_record_t *` | [in] Initialized record object |
-| `sect` | `ares_dns_section_t` | [in] Section for resource record |
+| `dnsrec` | `@c.ares_dns_record_t` | [in] Initialized record object |
+| `sect` | `c.ares_dns_section_t` | [in] Section for resource record |
 | `idx` | `size_t` | [in] Index of resource record in section |
 
 ```c
@@ -870,10 +872,10 @@ Remove the resource record based on the section and index
 
 **Result:** ARES_SUCCESS on success, otherwise an error code.
 
-**Call shape:**
+**Call shape [`ares_dns_record_rr_del`](../net.lm2#L5351):**
 
 ```lm2
-net\dns\cares\ares_dns_record_rr_del(dnsrec := input_dnsrec; sect := input_sect; idx := input_idx)
+net\dns\cares\ares_dns_record_rr_del(input_dnsrec input_sect input_idx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -886,10 +888,10 @@ Source: [ares_dns_record.h:753](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dnsrec` | `ares_dns_record_t *` | [in] Initialized record object |
-| `sect` | `ares_dns_section_t` | [in] Section for resource record |
+| `dnsrec` | `@c.ares_dns_record_t` | [in] Initialized record object |
+| `sect` | `c.ares_dns_section_t` | [in] Section for resource record |
 | `idx` | `size_t` | [in] Index of resource record in section |
 
 ```c
@@ -900,10 +902,10 @@ Fetch a writable resource record based on the section and index.
 
 **Result:** NULL on misuse, otherwise a writable pointer to the resource record
 
-**Call shape:**
+**Call shape [`ares_dns_record_rr_get`](../net.lm2#L5366):**
 
 ```lm2
-net\dns\cares\ares_dns_record_rr_get(dnsrec := input_dnsrec; sect := input_sect; idx := input_idx)
+net\dns\cares\ares_dns_record_rr_get(input_dnsrec input_sect input_idx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -916,10 +918,10 @@ Source: [ares_dns_record.h:730](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dnsrec` | `const ares_dns_record_t *` | [in] Initialized record object |
-| `sect` | `ares_dns_section_t` | [in] Section for resource record |
+| `dnsrec` | `c.lmx_network_extra_cares_readonly_ares_dns_record_t_b7e90a761c` | [in] Initialized record object |
+| `sect` | `c.ares_dns_section_t` | [in] Section for resource record |
 | `idx` | `size_t` | [in] Index of resource record in section |
 
 ```c
@@ -930,10 +932,10 @@ Fetch a non-writeable resource record based on the section and index.
 
 **Result:** NULL on misuse, otherwise a const pointer to the resource record
 
-**Call shape:**
+**Call shape [`ares_dns_record_rr_get_const`](../net.lm2#L4674):**
 
 ```lm2
-net\dns\cares\ares_dns_record_rr_get_const(dnsrec := input_dnsrec; sect := input_sect; idx := input_idx)
+net\dns\cares\ares_dns_record_rr_get_const(input_dnsrec input_sect input_idx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -946,10 +948,10 @@ Source: [ares_dns_record.h:741](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dnsrec` | `ares_dns_record_t *` | [in] Initialized record object |
-| `id` | `unsigned short` | [in] DNS query id |
+| `dnsrec` | `@c.ares_dns_record_t` | [in] Initialized record object |
+| `id` | `c.lmx_network_extra_cares_unsigned_short_e93dc31bc6` | [in] DNS query id |
 
 ```c
 CARES_EXTERN ares_bool_t ares_dns_record_set_id ( ares_dns_record_t * dnsrec , unsigned short id )
@@ -959,10 +961,10 @@ Overwrite the DNS query id
 
 **Result:** ARES_TRUE on success, ARES_FALSE on usage error
 
-**Call shape:**
+**Call shape [`ares_dns_record_set_id`](../net.lm2#L5399):**
 
 ```lm2
-net\dns\cares\ares_dns_record_set_id(dnsrec := input_dnsrec; id := input_id)
+net\dns\cares\ares_dns_record_set_id(input_dnsrec input_id)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -975,11 +977,11 @@ Source: [ares_dns_record.h:607](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dns_rr` | `ares_dns_rr_t *` | [in] Pointer to resource record |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Resource Record Key |
-| `val` | `const unsigned char *` | [in] Pointer to binary data. |
+| `dns_rr` | `@c.ares_dns_rr_t` | [in] Pointer to resource record |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Resource Record Key |
+| `val` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | [in] Pointer to binary data. |
 | `len` | `size_t` | [in] Length of binary data |
 
 ```c
@@ -990,10 +992,10 @@ Add binary array value (ABINP) data for specified resource record and key. Can o
 
 **Result:** ARES_SUCCESS on success
 
-**Call shape:**
+**Call shape [`ares_dns_rr_add_abin`](../net.lm2#L5517):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_add_abin(dns_rr := input_dns_rr; key := input_key; val := input_val; len := input_len)
+net\dns\cares\ares_dns_rr_add_abin(input_dns_rr input_key input_val input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1006,10 +1008,10 @@ Source: [ares_dns_record.h:879](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dns_rr` | `ares_dns_rr_t *` | [in] Pointer to resource record |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Resource Record Key |
+| `dns_rr` | `@c.ares_dns_rr_t` | [in] Pointer to resource record |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Resource Record Key |
 | `idx` | `size_t` | [in] Index to delete |
 
 ```c
@@ -1020,10 +1022,10 @@ Delete binary array value (ABINP) data for specified resource record and key by 
 
 **Result:** ARES_SUCCESS on success
 
-**Call shape:**
+**Call shape [`ares_dns_rr_del_abin`](../net.lm2#L5599):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_del_abin(dns_rr := input_dns_rr; key := input_key; idx := input_idx)
+net\dns\cares\ares_dns_rr_del_abin(input_dns_rr input_key input_idx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1036,11 +1038,11 @@ Source: [ares_dns_record.h:894](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dns_rr` | `ares_dns_rr_t *` | [in] Pointer to resource record |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Resource Record Key |
-| `opt` | `unsigned short` | [in] Option record key id. |
+| `dns_rr` | `@c.ares_dns_rr_t` | [in] Pointer to resource record |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Resource Record Key |
+| `opt` | `c.lmx_network_extra_cares_unsigned_short_e93dc31bc6` | [in] Option record key id. |
 
 ```c
 CARES_EXTERN ares_status_t ares_dns_rr_del_opt_byid ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , unsigned short opt )
@@ -1050,10 +1052,10 @@ Delete the option for the RR by id
 
 **Result:** ARES_SUCCESS if removed, ARES_ENOTFOUND if not found
 
-**Call shape:**
+**Call shape [`ares_dns_rr_del_opt_byid`](../net.lm2#L5482):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_del_opt_byid(dns_rr := input_dns_rr; key := input_key; opt := input_opt)
+net\dns\cares\ares_dns_rr_del_opt_byid(input_dns_rr input_key input_opt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1066,12 +1068,12 @@ Source: [ares_dns_record.h:922](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dns_rr` | `const ares_dns_rr_t *` | [in] Pointer to resource record |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Resource Record Key |
+| `dns_rr` | `c.lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f` | [in] Pointer to resource record |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Resource Record Key |
 | `idx` | `size_t` | [in] Index of value to retrieve |
-| `len` | `size_t *` | [out] Length of binary data returned |
+| `len` | `@size_t` | [out] Length of binary data returned |
 
 ```c
 CARES_EXTERN const unsigned char * ares_dns_rr_get_abin ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , size_t idx , size_t * len )
@@ -1081,10 +1083,10 @@ Retrieve a pointer to the binary array data from the specified index. Can only b
 
 **Result:** pointer binary data or NULL on error
 
-**Call shape:**
+**Call shape [`ares_dns_rr_get_abin`](../net.lm2#L4856):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_abin(dns_rr := input_dns_rr; key := input_key; idx := input_idx; len := input_len)
+net\dns\cares\ares_dns_rr_get_abin(input_dns_rr input_key input_idx input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1097,10 +1099,10 @@ Source: [ares_dns_record.h:1017](https://github.com/michael0xf/LMX/blob/43981fc2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dns_rr` | `const ares_dns_rr_t *` | [in] Pointer to resource record |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Resource Record Key |
+| `dns_rr` | `c.lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f` | [in] Pointer to resource record |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Resource Record Key |
 
 ```c
 CARES_EXTERN size_t ares_dns_rr_get_abin_cnt ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key )
@@ -1110,10 +1112,10 @@ Retrieve the count of the array of stored binary values. Can only be used on key
 
 **Result:** count of values
 
-**Call shape:**
+**Call shape [`ares_dns_rr_get_abin_cnt`](../net.lm2#L4794):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_abin_cnt(dns_rr := input_dns_rr; key := input_key)
+net\dns\cares\ares_dns_rr_get_abin_cnt(input_dns_rr input_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1126,10 +1128,10 @@ Source: [ares_dns_record.h:1007](https://github.com/michael0xf/LMX/blob/43981fc2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dns_rr` | `const ares_dns_rr_t *` | [in] Pointer to resource record |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Resource Record Key |
+| `dns_rr` | `c.lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f` | [in] Pointer to resource record |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Resource Record Key |
 
 ```c
 CARES_EXTERN const struct in_addr * ares_dns_rr_get_addr ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key )
@@ -1139,10 +1141,10 @@ Retrieve a pointer to the ipv4 address. Can only be used on keys with datatype A
 
 **Result:** pointer to ipv4 address or NULL on error
 
-**Call shape:**
+**Call shape [`ares_dns_rr_get_addr`](../net.lm2#L4754):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_addr(dns_rr := input_dns_rr; key := input_key)
+net\dns\cares\ares_dns_rr_get_addr(input_dns_rr input_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1155,10 +1157,10 @@ Source: [ares_dns_record.h:933](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dns_rr` | `const ares_dns_rr_t *` | [in] Pointer to resource record |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Resource Record Key |
+| `dns_rr` | `c.lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f` | [in] Pointer to resource record |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Resource Record Key |
 
 ```c
 CARES_EXTERN const struct ares_in6_addr * ares_dns_rr_get_addr6 ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key )
@@ -1168,10 +1170,10 @@ Retrieve a pointer to the ipv6 address. Can only be used on keys with datatype A
 
 **Result:** pointer to ipv6 address or NULL on error
 
-**Call shape:**
+**Call shape [`ares_dns_rr_get_addr6`](../net.lm2#L4741):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_addr6(dns_rr := input_dns_rr; key := input_key)
+net\dns\cares\ares_dns_rr_get_addr6(input_dns_rr input_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1184,11 +1186,11 @@ Source: [ares_dns_record.h:943](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dns_rr` | `const ares_dns_rr_t *` | [in] Pointer to resource record |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Resource Record Key |
-| `len` | `size_t *` | [out] Length of binary data returned |
+| `dns_rr` | `c.lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f` | [in] Pointer to resource record |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Resource Record Key |
+| `len` | `@size_t` | [out] Length of binary data returned |
 
 ```c
 CARES_EXTERN const unsigned char * ares_dns_rr_get_bin ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , size_t * len )
@@ -1198,10 +1200,10 @@ Retrieve a pointer to the binary data. Can only be used on keys with datatype AR
 
 **Result:** pointer binary data or NULL on error
 
-**Call shape:**
+**Call shape [`ares_dns_rr_get_bin`](../net.lm2#L4713):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_bin(dns_rr := input_dns_rr; key := input_key; len := input_len)
+net\dns\cares\ares_dns_rr_get_bin(input_dns_rr input_key input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1214,9 +1216,9 @@ Source: [ares_dns_record.h:993](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rr` | `const ares_dns_rr_t *` | [in] Pointer to resource record |
+| `rr` | `c.lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f` | [in] Pointer to resource record |
 
 ```c
 CARES_EXTERN ares_dns_class_t ares_dns_rr_get_class ( const ares_dns_rr_t * rr )
@@ -1226,10 +1228,10 @@ Retrieve the resource record class
 
 **Result:** class
 
-**Call shape:**
+**Call shape [`ares_dns_rr_get_class`](../net.lm2#L4444):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_class(rr := input_rr)
+net\dns\cares\ares_dns_rr_get_class(input_rr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1242,10 +1244,10 @@ Source: [ares_dns_record.h:779](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `type` | `ares_dns_rec_type_t` | [in] Record Type |
-| `cnt` | `size_t *` | [out] Number of keys returned |
+| `type` | `c.ares_dns_rec_type_t` | [in] Record Type |
+| `cnt` | `@size_t` | [out] Number of keys returned |
 
 ```c
 CARES_EXTERN const ares_dns_rr_key_t * ares_dns_rr_get_keys ( ares_dns_rec_type_t type , size_t * cnt )
@@ -1255,10 +1257,10 @@ Retrieve a list of Resource Record keys that can be set or retrieved for the Res
 
 **Result:** array of keys associated with Resource Record
 
-**Call shape:**
+**Call shape [`ares_dns_rr_get_keys`](../net.lm2#L4549):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_keys(type := input_type; cnt := input_cnt)
+net\dns\cares\ares_dns_rr_get_keys(input_type input_cnt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1271,9 +1273,9 @@ Source: [ares_dns_record.h:530](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rr` | `const ares_dns_rr_t *` | [in] Pointer to resource record |
+| `rr` | `c.lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f` | [in] Pointer to resource record |
 
 ```c
 CARES_EXTERN const char * ares_dns_rr_get_name ( const ares_dns_rr_t * rr )
@@ -1283,10 +1285,10 @@ Retrieve the resource record Name/Hostname
 
 **Result:** Name
 
-**Call shape:**
+**Call shape [`ares_dns_rr_get_name`](../net.lm2#L4466):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_name(rr := input_rr)
+net\dns\cares\ares_dns_rr_get_name(input_rr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1299,13 +1301,13 @@ Source: [ares_dns_record.h:765](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dns_rr` | `const ares_dns_rr_t *` | [in] Pointer to resource record |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Resource Record Key |
+| `dns_rr` | `c.lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f` | [in] Pointer to resource record |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Resource Record Key |
 | `idx` | `size_t` | [in] Index of option record |
-| `val` | `const unsigned char * *` | [out] Optional. Pointer passed by reference to hold value. Options may not have values.  Value if returned is guaranteed to be NULL terminated, however in most cases it is not printable. |
-| `val_len` | `size_t *` | [out] Optional. Pointer passed by reference to hold value length. |
+| `val` | `c.lmx_network_extra_cares_readonly_unsigned_char_713db2b324` | [out] Optional. Pointer passed by reference to hold value. Options may not have values.  Value if returned is guaranteed to be NULL terminated, however in most cases it is not printable. |
+| `val_len` | `@size_t` | [out] Optional. Pointer passed by reference to hold value length. |
 
 ```c
 CARES_EXTERN unsigned short ares_dns_rr_get_opt ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , size_t idx , const unsigned char * * val , size_t * val_len )
@@ -1315,10 +1317,10 @@ Retrieve the option for the RR by index.
 
 **Result:** option key/id on success, 65535 on misuse.
 
-**Call shape:**
+**Call shape [`ares_dns_rr_get_opt`](../net.lm2#L4836):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_opt(dns_rr := input_dns_rr; key := input_key; idx := input_idx; val := input_val; val_len := input_val_len)
+net\dns\cares\ares_dns_rr_get_opt(input_dns_rr input_key input_idx input_val input_val_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1331,13 +1333,13 @@ Source: [ares_dns_record.h:1043](https://github.com/michael0xf/LMX/blob/43981fc2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dns_rr` | `const ares_dns_rr_t *` | [in] Pointer to resource record |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Resource Record Key |
-| `opt` | `unsigned short` | [in] Option record key id (this is not the index). |
-| `val` | `const unsigned char * *` | [out] Optional. Pointer passed by reference to hold value. Options may not have values. Value if returned is guaranteed to be NULL terminated, however in most cases it is not printable. |
-| `val_len` | `size_t *` | [out] Optional. Pointer passed by reference to hold value length. |
+| `dns_rr` | `c.lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f` | [in] Pointer to resource record |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Resource Record Key |
+| `opt` | `c.lmx_network_extra_cares_unsigned_short_e93dc31bc6` | [in] Option record key id (this is not the index). |
+| `val` | `c.lmx_network_extra_cares_readonly_unsigned_char_713db2b324` | [out] Optional. Pointer passed by reference to hold value. Options may not have values. Value if returned is guaranteed to be NULL terminated, however in most cases it is not printable. |
+| `val_len` | `@size_t` | [out] Optional. Pointer passed by reference to hold value length. |
 
 ```c
 CARES_EXTERN ares_bool_t ares_dns_rr_get_opt_byid ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , unsigned short opt , const unsigned char * * val , size_t * val_len )
@@ -1347,10 +1349,10 @@ Retrieve the option for the RR by the option key/id.
 
 **Result:** ARES_TRUE on success, ARES_FALSE on misuse.
 
-**Call shape:**
+**Call shape [`ares_dns_rr_get_opt_byid`](../net.lm2#L4695):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_opt_byid(dns_rr := input_dns_rr; key := input_key; opt := input_opt; val := input_val; val_len := input_val_len)
+net\dns\cares\ares_dns_rr_get_opt_byid(input_dns_rr input_key input_opt input_val input_val_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1363,10 +1365,10 @@ Source: [ares_dns_record.h:1060](https://github.com/michael0xf/LMX/blob/43981fc2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dns_rr` | `const ares_dns_rr_t *` | [in] Pointer to resource record |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Resource Record Key |
+| `dns_rr` | `c.lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f` | [in] Pointer to resource record |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Resource Record Key |
 
 ```c
 CARES_EXTERN size_t ares_dns_rr_get_opt_cnt ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key )
@@ -1376,10 +1378,10 @@ Retrieve the number of options stored for the RR.
 
 **Result:** count, or 0 if none.
 
-**Call shape:**
+**Call shape [`ares_dns_rr_get_opt_cnt`](../net.lm2#L4802):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_opt_cnt(dns_rr := input_dns_rr; key := input_key)
+net\dns\cares\ares_dns_rr_get_opt_cnt(input_dns_rr input_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1392,10 +1394,10 @@ Source: [ares_dns_record.h:1034](https://github.com/michael0xf/LMX/blob/43981fc2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dns_rr` | `const ares_dns_rr_t *` | [in] Pointer to resource record |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Resource Record Key |
+| `dns_rr` | `c.lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f` | [in] Pointer to resource record |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Resource Record Key |
 
 ```c
 CARES_EXTERN const char * ares_dns_rr_get_str ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key )
@@ -1405,10 +1407,10 @@ Retrieve a pointer to the string. Can only be used on keys with datatype ARES_DA
 
 **Result:** pointer string or NULL on error
 
-**Call shape:**
+**Call shape [`ares_dns_rr_get_str`](../net.lm2#L4728):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_str(dns_rr := input_dns_rr; key := input_key)
+net\dns\cares\ares_dns_rr_get_str(input_dns_rr input_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1421,9 +1423,9 @@ Source: [ares_dns_record.h:953](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rr` | `const ares_dns_rr_t *` | [in] Pointer to resource record |
+| `rr` | `c.lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f` | [in] Pointer to resource record |
 
 ```c
 CARES_EXTERN unsigned int ares_dns_rr_get_ttl ( const ares_dns_rr_t * rr )
@@ -1433,10 +1435,10 @@ Retrieve the resource record TTL
 
 **Result:** TTL
 
-**Call shape:**
+**Call shape [`ares_dns_rr_get_ttl`](../net.lm2#L4477):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_ttl(rr := input_rr)
+net\dns\cares\ares_dns_rr_get_ttl(input_rr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1449,9 +1451,9 @@ Source: [ares_dns_record.h:786](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rr` | `const ares_dns_rr_t *` | [in] Pointer to resource record |
+| `rr` | `c.lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f` | [in] Pointer to resource record |
 
 ```c
 CARES_EXTERN ares_dns_rec_type_t ares_dns_rr_get_type ( const ares_dns_rr_t * rr )
@@ -1461,10 +1463,10 @@ Retrieve the resource record type
 
 **Result:** type
 
-**Call shape:**
+**Call shape [`ares_dns_rr_get_type`](../net.lm2#L4455):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_type(rr := input_rr)
+net\dns\cares\ares_dns_rr_get_type(input_rr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1477,10 +1479,10 @@ Source: [ares_dns_record.h:772](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dns_rr` | `const ares_dns_rr_t *` | [in] Pointer to resource record |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Resource Record Key |
+| `dns_rr` | `c.lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f` | [in] Pointer to resource record |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Resource Record Key |
 
 ```c
 CARES_EXTERN unsigned short ares_dns_rr_get_u16 ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key )
@@ -1490,10 +1492,10 @@ Retrieve an 16bit unsigned integer. Can only be used on keys with datatype ARES_
 
 **Result:** 16bit unsigned integer
 
-**Call shape:**
+**Call shape [`ares_dns_rr_get_u16`](../net.lm2#L4780):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_u16(dns_rr := input_dns_rr; key := input_key)
+net\dns\cares\ares_dns_rr_get_u16(input_dns_rr input_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1506,10 +1508,10 @@ Source: [ares_dns_record.h:973](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dns_rr` | `const ares_dns_rr_t *` | [in] Pointer to resource record |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Resource Record Key |
+| `dns_rr` | `c.lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f` | [in] Pointer to resource record |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Resource Record Key |
 
 ```c
 CARES_EXTERN unsigned int ares_dns_rr_get_u32 ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key )
@@ -1519,10 +1521,10 @@ Retrieve an 32bit unsigned integer. Can only be used on keys with datatype ARES_
 
 **Result:** 32bit unsigned integer
 
-**Call shape:**
+**Call shape [`ares_dns_rr_get_u32`](../net.lm2#L4815):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_u32(dns_rr := input_dns_rr; key := input_key)
+net\dns\cares\ares_dns_rr_get_u32(input_dns_rr input_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1535,10 +1537,10 @@ Source: [ares_dns_record.h:983](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dns_rr` | `const ares_dns_rr_t *` | [in] Pointer to resource record |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Resource Record Key |
+| `dns_rr` | `c.lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f` | [in] Pointer to resource record |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Resource Record Key |
 
 ```c
 CARES_EXTERN unsigned char ares_dns_rr_get_u8 ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key )
@@ -1548,10 +1550,10 @@ Retrieve an 8bit unsigned integer. Can only be used on keys with datatype ARES_D
 
 **Result:** 8bit unsigned integer
 
-**Call shape:**
+**Call shape [`ares_dns_rr_get_u8`](../net.lm2#L4767):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_u8(dns_rr := input_dns_rr; key := input_key)
+net\dns\cares\ares_dns_rr_get_u8(input_dns_rr input_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1564,9 +1566,9 @@ Source: [ares_dns_record.h:963](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `ares_dns_rr_key_t` | [in] Resource Record Key |
+| `key` | `c.ares_dns_rr_key_t` | [in] Resource Record Key |
 
 ```c
 CARES_EXTERN ares_dns_datatype_t ares_dns_rr_key_datatype ( ares_dns_rr_key_t key )
@@ -1576,10 +1578,10 @@ Retrieve the datatype associated with a Resource Record key.
 
 **Result:** datatype
 
-**Call shape:**
+**Call shape [`ares_dns_rr_key_datatype`](../net.lm2#L4303):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_key_datatype(key := input_key)
+net\dns\cares\ares_dns_rr_key_datatype(input_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1592,9 +1594,9 @@ Source: [ares_dns_record.h:540](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `ares_dns_rr_key_t` | [in] Resource Record Key |
+| `key` | `c.ares_dns_rr_key_t` | [in] Resource Record Key |
 
 ```c
 CARES_EXTERN ares_dns_rec_type_t ares_dns_rr_key_to_rec_type ( ares_dns_rr_key_t key )
@@ -1604,10 +1606,10 @@ Retrieve the DNS Resource Record type associated with a Resource Record key.
 
 **Result:** DNS Resource Record Type
 
-**Call shape:**
+**Call shape [`ares_dns_rr_key_to_rec_type`](../net.lm2#L4314):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_key_to_rec_type(key := input_key)
+net\dns\cares\ares_dns_rr_key_to_rec_type(input_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1620,9 +1622,9 @@ Source: [ares_dns_record.h:548](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `ares_dns_rr_key_t` | [in] DNS Resource Record parameter |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Resource Record parameter |
 
 ```c
 CARES_EXTERN const char * ares_dns_rr_key_tostr ( ares_dns_rr_key_t key )
@@ -1632,10 +1634,10 @@ String representation of DNS Resource Record Parameter
 
 **Result:** string
 
-**Call shape:**
+**Call shape [`ares_dns_rr_key_tostr`](../net.lm2#L4325):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_key_tostr(key := input_key)
+net\dns\cares\ares_dns_rr_key_tostr(input_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1648,11 +1650,11 @@ Source: [ares_dns_record.h:447](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dns_rr` | `ares_dns_rr_t *` | [in] Pointer to resource record |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Resource Record Key |
-| `addr` | `const struct in_addr *` | [in] Pointer to ipv4 address to use. |
+| `dns_rr` | `@c.ares_dns_rr_t` | [in] Pointer to resource record |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Resource Record Key |
+| `addr` | `c.lmx_network_extra_cares_readonly_struct_in_addr_8fe8aed042` | [in] Pointer to ipv4 address to use. |
 
 ```c
 CARES_EXTERN ares_status_t ares_dns_rr_set_addr ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , const struct in_addr * addr )
@@ -1662,10 +1664,10 @@ Set ipv4 address data type for specified resource record and key. Can only be us
 
 **Result:** ARES_SUCCESS on success
 
-**Call shape:**
+**Call shape [`ares_dns_rr_set_addr`](../net.lm2#L5466):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_set_addr(dns_rr := input_dns_rr; key := input_key; addr := input_addr)
+net\dns\cares\ares_dns_rr_set_addr(input_dns_rr input_key input_addr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1678,11 +1680,11 @@ Source: [ares_dns_record.h:793](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dns_rr` | `ares_dns_rr_t *` | [in] Pointer to resource record |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Resource Record Key |
-| `addr` | `const struct ares_in6_addr *` | [in] Pointer to ipv6 address to use. |
+| `dns_rr` | `@c.ares_dns_rr_t` | [in] Pointer to resource record |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Resource Record Key |
+| `addr` | `c.lmx_network_extra_cares_readonly_struct_ares_in6_addr_daf675fa51` | [in] Pointer to ipv6 address to use. |
 
 ```c
 CARES_EXTERN ares_status_t ares_dns_rr_set_addr6 ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , const struct ares_in6_addr * addr )
@@ -1692,10 +1694,10 @@ Set ipv6 address data type for specified resource record and key. Can only be us
 
 **Result:** ARES_SUCCESS on success
 
-**Call shape:**
+**Call shape [`ares_dns_rr_set_addr6`](../net.lm2#L5565):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_set_addr6(dns_rr := input_dns_rr; key := input_key; addr := input_addr)
+net\dns\cares\ares_dns_rr_set_addr6(input_dns_rr input_key input_addr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1708,11 +1710,11 @@ Source: [ares_dns_record.h:805](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dns_rr` | `ares_dns_rr_t *` | [in] Pointer to resource record |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Resource Record Key |
-| `val` | `const unsigned char *` | [in] Pointer to binary data. |
+| `dns_rr` | `@c.ares_dns_rr_t` | [in] Pointer to resource record |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Resource Record Key |
+| `val` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | [in] Pointer to binary data. |
 | `len` | `size_t` | [in] Length of binary data |
 
 ```c
@@ -1723,10 +1725,10 @@ Set binary (BIN or BINP) data for specified resource record and key. Can only be
 
 **Result:** ARES_SUCCESS on success
 
-**Call shape:**
+**Call shape [`ares_dns_rr_set_bin`](../net.lm2#L5528):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_set_bin(dns_rr := input_dns_rr; key := input_key; val := input_val; len := input_len)
+net\dns\cares\ares_dns_rr_set_bin(input_dns_rr input_key input_val input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1739,12 +1741,12 @@ Source: [ares_dns_record.h:865](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dns_rr` | `ares_dns_rr_t *` | [in] Pointer to resource record |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Resource Record Key |
-| `opt` | `unsigned short` | [in] Option record key id. |
-| `val` | `const unsigned char *` | [out] Optional. Value to associate with option. |
+| `dns_rr` | `@c.ares_dns_rr_t` | [in] Pointer to resource record |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Resource Record Key |
+| `opt` | `c.lmx_network_extra_cares_unsigned_short_e93dc31bc6` | [in] Option record key id. |
+| `val` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | [out] Optional. Value to associate with option. |
 | `val_len` | `size_t` | [out] Length of value passed. |
 
 ```c
@@ -1755,10 +1757,10 @@ Set the option for the RR
 
 **Result:** ARES_SUCCESS on success
 
-**Call shape:**
+**Call shape [`ares_dns_rr_set_opt`](../net.lm2#L5548):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_set_opt(dns_rr := input_dns_rr; key := input_key; opt := input_opt; val := input_val; val_len := input_val_len)
+net\dns\cares\ares_dns_rr_set_opt(input_dns_rr input_key input_opt input_val input_val_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1771,11 +1773,11 @@ Source: [ares_dns_record.h:907](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dns_rr` | `ares_dns_rr_t *` | [in] Pointer to resource record |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Resource Record Key |
-| `val` | `const char *` | [in] Pointer to string to set. |
+| `dns_rr` | `@c.ares_dns_rr_t` | [in] Pointer to resource record |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Resource Record Key |
+| `val` | `c.lmx_network_extra_cares_readonly_char_0fe7ee42a3` | [in] Pointer to string to set. |
 
 ```c
 CARES_EXTERN ares_status_t ares_dns_rr_set_str ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , const char * val )
@@ -1785,10 +1787,10 @@ Set string data for specified resource record and key. Can only be used on keys 
 
 **Result:** ARES_SUCCESS on success
 
-**Call shape:**
+**Call shape [`ares_dns_rr_set_str`](../net.lm2#L5582):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_set_str(dns_rr := input_dns_rr; key := input_key; val := input_val)
+net\dns\cares\ares_dns_rr_set_str(input_dns_rr input_key input_val)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1801,11 +1803,11 @@ Source: [ares_dns_record.h:817](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dns_rr` | `ares_dns_rr_t *` | [in] Pointer to resource record |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Resource Record Key |
-| `val` | `unsigned short` | [in] 16bit unsigned integer |
+| `dns_rr` | `@c.ares_dns_rr_t` | [in] Pointer to resource record |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Resource Record Key |
+| `val` | `c.lmx_network_extra_cares_unsigned_short_e93dc31bc6` | [in] 16bit unsigned integer |
 
 ```c
 CARES_EXTERN ares_status_t ares_dns_rr_set_u16 ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , unsigned short val )
@@ -1815,10 +1817,10 @@ Set 16bit unsigned integer for specified resource record and key. Can only be us
 
 **Result:** ARES_SUCCESS on success
 
-**Call shape:**
+**Call shape [`ares_dns_rr_set_u16`](../net.lm2#L5498):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_set_u16(dns_rr := input_dns_rr; key := input_key; val := input_val)
+net\dns\cares\ares_dns_rr_set_u16(input_dns_rr input_key input_val)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1831,11 +1833,11 @@ Source: [ares_dns_record.h:841](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dns_rr` | `ares_dns_rr_t *` | [in] Pointer to resource record |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Resource Record Key |
-| `val` | `unsigned int` | [in] 32bit unsigned integer |
+| `dns_rr` | `@c.ares_dns_rr_t` | [in] Pointer to resource record |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Resource Record Key |
+| `val` | `unsigned` | [in] 32bit unsigned integer |
 
 ```c
 CARES_EXTERN ares_status_t ares_dns_rr_set_u32 ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , unsigned int val )
@@ -1845,10 +1847,10 @@ Set 32bit unsigned integer for specified resource record and key. Can only be us
 
 **Result:** ARES_SUCCESS on success
 
-**Call shape:**
+**Call shape [`ares_dns_rr_set_u32`](../net.lm2#L5616):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_set_u32(dns_rr := input_dns_rr; key := input_key; val := input_val)
+net\dns\cares\ares_dns_rr_set_u32(input_dns_rr input_key input_val)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1861,11 +1863,11 @@ Source: [ares_dns_record.h:853](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dns_rr` | `ares_dns_rr_t *` | [in] Pointer to resource record |
-| `key` | `ares_dns_rr_key_t` | [in] DNS Resource Record Key |
-| `val` | `unsigned char` | [in] 8bit unsigned integer |
+| `dns_rr` | `@c.ares_dns_rr_t` | [in] Pointer to resource record |
+| `key` | `c.ares_dns_rr_key_t` | [in] DNS Resource Record Key |
+| `val` | `c.lmx_network_extra_cares_unsigned_char_5b6777e0c4` | [in] 8bit unsigned integer |
 
 ```c
 CARES_EXTERN ares_status_t ares_dns_rr_set_u8 ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , unsigned char val )
@@ -1875,10 +1877,10 @@ Set 8bit unsigned integer for specified resource record and key. Can only be use
 
 **Result:** ARES_SUCCESS on success
 
-**Call shape:**
+**Call shape [`ares_dns_rr_set_u8`](../net.lm2#L5449):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_set_u8(dns_rr := input_dns_rr; key := input_key; val := input_val)
+net\dns\cares\ares_dns_rr_set_u8(input_dns_rr input_key input_val)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1891,9 +1893,9 @@ Source: [ares_dns_record.h:829](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `section` | `ares_dns_section_t` | [in] Section |
+| `section` | `c.ares_dns_section_t` | [in] Section |
 
 ```c
 CARES_EXTERN const char * ares_dns_section_tostr ( ares_dns_section_t section )
@@ -1903,10 +1905,10 @@ String representation of DNS Resource Record section
 
 **Result:** string
 
-**Call shape:**
+**Call shape [`ares_dns_section_tostr`](../net.lm2#L4337):**
 
 ```lm2
-net\dns\cares\ares_dns_section_tostr(section := input_section)
+net\dns\cares\ares_dns_section_tostr(input_section)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1919,11 +1921,11 @@ Source: [ares_dns_record.h:454](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dnsrec` | `const ares_dns_record_t *` | [in] Pointer to initialized and filled DNS record object. |
-| `buf` | `unsigned char * *` | [out] Pointer passed by reference to be filled in with with DNS message.  Must be ares_free_string()'d by caller. |
-| `buf_len` | `size_t *` | [out] Length of returned buffer containing DNS message. |
+| `dnsrec` | `c.lmx_network_extra_cares_readonly_ares_dns_record_t_b7e90a761c` | [in] Pointer to initialized and filled DNS record object. |
+| `buf` | `c.lmx_network_extra_cares_unsigned_char_bb33d2b1df` | [out] Pointer passed by reference to be filled in with with DNS message.  Must be ares_free_string()'d by caller. |
+| `buf_len` | `@size_t` | [out] Length of returned buffer containing DNS message. |
 
 ```c
 CARES_EXTERN ares_status_t ares_dns_write ( const ares_dns_record_t * dnsrec , unsigned char * * buf , size_t * buf_len )
@@ -1933,10 +1935,10 @@ Write a complete DNS message
 
 **Result:** ARES_SUCCESS on success
 
-**Call shape:**
+**Call shape [`ares_dns_write`](../net.lm2#L4623):**
 
 ```lm2
-net\dns\cares\ares_dns_write(dnsrec := input_dnsrec; buf := input_buf; buf_len := input_buf_len)
+net\dns\cares\ares_dns_write(input_dnsrec input_buf input_buf_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1949,10 +1951,10 @@ Source: [ares_dns_record.h:1092](https://github.com/michael0xf/LMX/blob/43981fc2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `ares_channel_t * *` | Parameter of the source C declaration. |
-| `src` | `const ares_channel_t *` | Parameter of the source C declaration. |
+| `dest` | `@@c.ares_channel_t` | — |
+| `src` | `c.lmx_network_extra_cares_readonly_ares_channel_t_f8a8932e90` | — |
 
 ```c
 CARES_EXTERN int ares_dup ( ares_channel_t * * dest , const ares_channel_t * src )
@@ -1962,10 +1964,10 @@ ares_dup() duplicates a channel handle with all its options and returns a new ch
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`ares_dup`](../net.lm2#L5629):**
 
 ```lm2
-net\dns\cares\ares_dup(dest := input_dest; src := input_src)
+net\dns\cares\ares_dup(input_dest input_src)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1978,13 +1980,13 @@ Source: [ares_init.c:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `encoded` | `const unsigned char *` | Parameter of the source C declaration. |
-| `abuf` | `const unsigned char *` | Parameter of the source C declaration. |
-| `alen` | `int` | Parameter of the source C declaration. |
-| `s` | `char * *` | Parameter of the source C declaration. |
-| `enclen` | `long *` | Parameter of the source C declaration. |
+| `encoded` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | — |
+| `abuf` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | — |
+| `alen` | `int` | — |
+| `s` | `@@char` | — |
+| `enclen` | `@c.long` | — |
 
 ```c
 CARES_EXTERN int ares_expand_name ( const unsigned char * encoded , const unsigned char * abuf , int alen , char * * s , long * enclen )
@@ -1992,10 +1994,10 @@ CARES_EXTERN int ares_expand_name ( const unsigned char * encoded , const unsign
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`ares_expand_name`](../net.lm2#L4909):**
 
 ```lm2
-net\dns\cares\ares_expand_name(encoded := input_encoded; abuf := input_abuf; alen := input_alen; s := input_s; enclen := input_enclen)
+net\dns\cares\ares_expand_name(input_encoded input_abuf input_alen input_s input_enclen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2010,13 +2012,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `encoded` | `const unsigned char *` | Parameter of the source C declaration. |
-| `abuf` | `const unsigned char *` | Parameter of the source C declaration. |
-| `alen` | `int` | Parameter of the source C declaration. |
-| `s` | `unsigned char * *` | Parameter of the source C declaration. |
-| `enclen` | `long *` | Parameter of the source C declaration. |
+| `encoded` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | — |
+| `abuf` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | — |
+| `alen` | `int` | — |
+| `s` | `c.lmx_network_extra_cares_unsigned_char_bb33d2b1df` | — |
+| `enclen` | `@c.long` | — |
 
 ```c
 CARES_EXTERN int ares_expand_string ( const unsigned char * encoded , const unsigned char * abuf , int alen , unsigned char * * s , long * enclen )
@@ -2024,10 +2026,10 @@ CARES_EXTERN int ares_expand_string ( const unsigned char * encoded , const unsi
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`ares_expand_string`](../net.lm2#L4891):**
 
 ```lm2
-net\dns\cares\ares_expand_string(encoded := input_encoded; abuf := input_abuf; alen := input_alen; s := input_s; enclen := input_enclen)
+net\dns\cares\ares_expand_string(input_encoded input_abuf input_alen input_s input_enclen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2042,11 +2044,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `const ares_channel_t *` | Parameter of the source C declaration. |
-| `read_fds` | `fd_set *` | Parameter of the source C declaration. |
-| `write_fds` | `fd_set *` | Parameter of the source C declaration. |
+| `channel` | `c.lmx_network_extra_cares_readonly_ares_channel_t_f8a8932e90` | — |
+| `read_fds` | `@c.fd_set` | — |
+| `write_fds` | `@c.fd_set` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ARES_OPT_EVENT_THREAD or ARES_OPT_SOCK_STATE_CB ) int ares_fds ( const ares_channel_t * channel , fd_set * read_fds , fd_set * write_fds )
@@ -2054,7 +2056,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ARES_OPT_EVENT_THREAD or ARES_OPT_SOCK_STATE
 
 **Native result:** `CARES_DEPRECATED_FOR ( ARES_OPT_EVENT_THREAD or ARES_OPT_SOCK_STATE_CB ) int`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `ares_fds`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [ares.h:906](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L906)
 
@@ -2066,9 +2068,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dataptr` | `void *` | Parameter of the source C declaration. |
+| `dataptr` | `@` | — |
 
 ```c
 CARES_EXTERN void ares_free_data ( void * dataptr )
@@ -2078,10 +2080,10 @@ CARES_EXTERN void ares_free_data ( void * dataptr )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ares_free_data`](../net.lm2#L5734):**
 
 ```lm2
-net\dns\cares\ares_free_data(dataptr := input_dataptr)
+net\dns\cares\ares_free_data(input_dataptr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2094,9 +2096,9 @@ Source: [ares_data.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `host` | `struct hostent *` | Parameter of the source C declaration. |
+| `host` | `c.lmx_network_extra_cares_struct_hostent_e2738080c6` | — |
 
 ```c
 CARES_EXTERN void ares_free_hostent ( struct hostent * host )
@@ -2104,10 +2106,10 @@ CARES_EXTERN void ares_free_hostent ( struct hostent * host )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ares_free_hostent`](../net.lm2#L4516):**
 
 ```lm2
-net\dns\cares\ares_free_hostent(host := input_host)
+net\dns\cares\ares_free_hostent(input_host)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2122,9 +2124,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `void *` | Parameter of the source C declaration. |
+| `str` | `@` | — |
 
 ```c
 CARES_EXTERN void ares_free_string ( void * str )
@@ -2132,10 +2134,10 @@ CARES_EXTERN void ares_free_string ( void * str )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ares_free_string`](../net.lm2#L5742):**
 
 ```lm2
-net\dns\cares\ares_free_string(str := input_str)
+net\dns\cares\ares_free_string(input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2150,9 +2152,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ai` | `struct ares_addrinfo *` | Parameter of the source C declaration. |
+| `ai` | `c.lmx_network_extra_cares_struct_ares_addrinfo_e9d0f588d7` | — |
 
 ```c
 CARES_EXTERN void ares_freeaddrinfo ( struct ares_addrinfo * ai )
@@ -2160,10 +2162,10 @@ CARES_EXTERN void ares_freeaddrinfo ( struct ares_addrinfo * ai )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ares_freeaddrinfo`](../net.lm2#L4498):**
 
 ```lm2
-net\dns\cares\ares_freeaddrinfo(ai := input_ai)
+net\dns\cares\ares_freeaddrinfo(input_ai)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2178,10 +2180,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `const ares_channel_t *` | Parameter of the source C declaration. |
-| `servers` | `struct ares_addr_node * *` | Parameter of the source C declaration. |
+| `channel` | `c.lmx_network_extra_cares_readonly_ares_channel_t_f8a8932e90` | — |
+| `servers` | `c.lmx_network_extra_cares_struct_ares_addr_node_179658917b` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_get_servers_csv ) int ares_get_servers ( const ares_channel_t * channel , struct ares_addr_node * * servers )
@@ -2189,7 +2191,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_get_servers_csv ) int ares_get_servers 
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_get_servers_csv ) int`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `ares_get_servers`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [ares.h:1191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1191)
 
@@ -2201,9 +2203,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `const ares_channel_t *` | Parameter of the source C declaration. |
+| `channel` | `c.lmx_network_extra_cares_readonly_ares_channel_t_f8a8932e90` | — |
 
 ```c
 CARES_EXTERN char * ares_get_servers_csv ( const ares_channel_t * channel )
@@ -2211,10 +2213,10 @@ CARES_EXTERN char * ares_get_servers_csv ( const ares_channel_t * channel )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`ares_get_servers_csv`](../net.lm2#L4357):**
 
 ```lm2
-net\dns\cares\ares_get_servers_csv(channel := input_channel)
+net\dns\cares\ares_get_servers_csv(input_channel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2229,10 +2231,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `const ares_channel_t *` | Parameter of the source C declaration. |
-| `servers` | `struct ares_addr_port_node * *` | Parameter of the source C declaration. |
+| `channel` | `c.lmx_network_extra_cares_readonly_ares_channel_t_f8a8932e90` | — |
+| `servers` | `c.lmx_network_extra_cares_struct_ares_addr_port_node_0b45f2752b` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_get_servers_csv ) int ares_get_servers_ports ( const ares_channel_t * channel , struct ares_addr_port_node * * servers )
@@ -2240,7 +2242,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_get_servers_csv ) int ares_get_servers_
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_get_servers_csv ) int`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `ares_get_servers_ports`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [ares.h:1196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1196)
 
@@ -2252,14 +2254,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Parameter of the source C declaration. |
-| `node` | `const char *` | Parameter of the source C declaration. |
-| `service` | `const char *` | Parameter of the source C declaration. |
-| `hints` | `const struct ares_addrinfo_hints *` | Parameter of the source C declaration. |
-| `callback` | `ares_addrinfo_callback` | Parameter of the source C declaration. |
-| `arg` | `void *` | Parameter of the source C declaration. |
+| `channel` | `@c.ares_channel_t` | — |
+| `node` | `c.lmx_network_extra_cares_readonly_char_0fe7ee42a3` | — |
+| `service` | `c.lmx_network_extra_cares_readonly_char_0fe7ee42a3` | — |
+| `hints` | `c.lmx_network_extra_cares_readonly_struct_ares_addrinfo_hints_6f65a56872` | — |
+| `callback` | `c.ares_addrinfo_callback` | — |
+| `arg` | `@` | — |
 
 ```c
 CARES_EXTERN void ares_getaddrinfo ( ares_channel_t * channel , const char * node , const char * service , const struct ares_addrinfo_hints * hints , ares_addrinfo_callback callback , void * arg )
@@ -2267,10 +2269,10 @@ CARES_EXTERN void ares_getaddrinfo ( ares_channel_t * channel , const char * nod
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ares_getaddrinfo`](../net.lm2#L5169):**
 
 ```lm2
-net\dns\cares\ares_getaddrinfo(channel := input_channel; node := input_node; service := input_service; hints := input_hints; callback := input_callback; arg := input_arg)
+net\dns\cares\ares_getaddrinfo(input_channel input_node input_service input_hints input_callback input_arg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2285,14 +2287,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Parameter of the source C declaration. |
-| `addr` | `const void *` | Parameter of the source C declaration. |
-| `addrlen` | `int` | Parameter of the source C declaration. |
-| `family` | `int` | Parameter of the source C declaration. |
-| `callback` | `ares_host_callback` | Parameter of the source C declaration. |
-| `arg` | `void *` | Parameter of the source C declaration. |
+| `channel` | `@c.ares_channel_t` | — |
+| `addr` | `c.lmx_network_extra_cares_readonly_void_28c9004bd2` | — |
+| `addrlen` | `int` | — |
+| `family` | `int` | — |
+| `callback` | `c.ares_host_callback` | — |
+| `arg` | `@` | — |
 
 ```c
 CARES_EXTERN void ares_gethostbyaddr ( ares_channel_t * channel , const void * addr , int addrlen , int family , ares_host_callback callback , void * arg )
@@ -2300,10 +2302,10 @@ CARES_EXTERN void ares_gethostbyaddr ( ares_channel_t * channel , const void * a
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ares_gethostbyaddr`](../net.lm2#L5279):**
 
 ```lm2
-net\dns\cares\ares_gethostbyaddr(channel := input_channel; addr := input_addr; addrlen := input_addrlen; family := input_family; callback := input_callback; arg := input_arg)
+net\dns\cares\ares_gethostbyaddr(input_channel input_addr input_addrlen input_family input_callback input_arg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2318,13 +2320,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Parameter of the source C declaration. |
-| `name` | `const char *` | Parameter of the source C declaration. |
-| `family` | `int` | Parameter of the source C declaration. |
-| `callback` | `ares_host_callback` | Parameter of the source C declaration. |
-| `arg` | `void *` | Parameter of the source C declaration. |
+| `channel` | `@c.ares_channel_t` | — |
+| `name` | `c.lmx_network_extra_cares_readonly_char_0fe7ee42a3` | — |
+| `family` | `int` | — |
+| `callback` | `c.ares_host_callback` | — |
+| `arg` | `@` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_getaddrinfo ) void ares_gethostbyname ( ares_channel_t * channel , const char * name , int family , ares_host_callback callback , void * arg )
@@ -2332,7 +2334,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_getaddrinfo ) void ares_gethostbyname (
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_getaddrinfo ) void`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `ares_gethostbyname`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [ares.h:887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L887)
 
@@ -2344,12 +2346,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Parameter of the source C declaration. |
-| `name` | `const char *` | Parameter of the source C declaration. |
-| `family` | `int` | Parameter of the source C declaration. |
-| `host` | `struct hostent * *` | Parameter of the source C declaration. |
+| `channel` | `@c.ares_channel_t` | — |
+| `name` | `c.lmx_network_extra_cares_readonly_char_0fe7ee42a3` | — |
+| `family` | `int` | — |
+| `host` | `c.lmx_network_extra_cares_struct_hostent_3866dc66e1` | — |
 
 ```c
 CARES_EXTERN int ares_gethostbyname_file ( ares_channel_t * channel , const char * name , int family , struct hostent * * host )
@@ -2357,10 +2359,10 @@ CARES_EXTERN int ares_gethostbyname_file ( ares_channel_t * channel , const char
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`ares_gethostbyname_file`](../net.lm2#L5125):**
 
 ```lm2
-net\dns\cares\ares_gethostbyname_file(channel := input_channel; name := input_name; family := input_family; host := input_host)
+net\dns\cares\ares_gethostbyname_file(input_channel input_name input_family input_host)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2375,14 +2377,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Parameter of the source C declaration. |
-| `sa` | `const struct sockaddr *` | Parameter of the source C declaration. |
-| `salen` | `ares_socklen_t` | Parameter of the source C declaration. |
-| `flags` | `int` | Parameter of the source C declaration. |
-| `callback` | `ares_nameinfo_callback` | Parameter of the source C declaration. |
-| `arg` | `void *` | Parameter of the source C declaration. |
+| `channel` | `@c.ares_channel_t` | — |
+| `sa` | `c.lmx_network_extra_cares_readonly_struct_sockaddr_147d10d84f` | — |
+| `salen` | `c.ares_socklen_t` | — |
+| `flags` | `int` | — |
+| `callback` | `c.ares_nameinfo_callback` | — |
+| `arg` | `@` | — |
 
 ```c
 CARES_EXTERN void ares_getnameinfo ( ares_channel_t * channel , const struct sockaddr * sa , ares_socklen_t salen , int flags , ares_nameinfo_callback callback , void * arg )
@@ -2390,10 +2392,10 @@ CARES_EXTERN void ares_getnameinfo ( ares_channel_t * channel , const struct soc
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ares_getnameinfo`](../net.lm2#L5248):**
 
 ```lm2
-net\dns\cares\ares_getnameinfo(channel := input_channel; sa := input_sa; salen := input_salen; flags := input_flags; callback := input_callback; arg := input_arg)
+net\dns\cares\ares_getnameinfo(input_channel input_sa input_salen input_flags input_callback input_arg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2408,11 +2410,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `const ares_channel_t *` | Parameter of the source C declaration. |
-| `socks` | `ares_socket_t *` | Parameter of the source C declaration. |
-| `numsocks` | `int` | Parameter of the source C declaration. |
+| `channel` | `c.lmx_network_extra_cares_readonly_ares_channel_t_f8a8932e90` | — |
+| `socks` | `@c.ares_socket_t` | — |
+| `numsocks` | `int` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ARES_OPT_EVENT_THREAD or ARES_OPT_SOCK_STATE_CB ) int ares_getsock ( const ares_channel_t * channel , ares_socket_t * socks , int numsocks )
@@ -2420,7 +2422,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ARES_OPT_EVENT_THREAD or ARES_OPT_SOCK_STATE
 
 **Native result:** `CARES_DEPRECATED_FOR ( ARES_OPT_EVENT_THREAD or ARES_OPT_SOCK_STATE_CB ) int`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `ares_getsock`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [ares.h:911](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L911)
 
@@ -2432,12 +2434,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `af` | `int` | Parameter of the source C declaration. |
-| `src` | `const void *` | Parameter of the source C declaration. |
-| `dst` | `char *` | Parameter of the source C declaration. |
-| `size` | `ares_socklen_t` | Parameter of the source C declaration. |
+| `af` | `int` | — |
+| `src` | `c.lmx_network_extra_cares_readonly_void_28c9004bd2` | — |
+| `dst` | `@char` | — |
+| `size` | `c.ares_socklen_t` | — |
 
 ```c
 CARES_EXTERN const char * ares_inet_ntop ( int af , const void * src , char * dst , ares_socklen_t size )
@@ -2449,10 +2451,10 @@ char * inet_ntop(af, src, dst, size) convert a network format address to present
 author:
 Paul Vixie, 1996.
 
-**Call shape:**
+**Call shape [`ares_inet_ntop`](../net.lm2#L4965):**
 
 ```lm2
-net\dns\cares\ares_inet_ntop(af := input_af; src := input_src; dst := input_dst; size := input_size)
+net\dns\cares\ares_inet_ntop(input_af input_src input_dst input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2465,11 +2467,11 @@ Source: [inet_ntop.c:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `af` | `int` | Parameter of the source C declaration. |
-| `src` | `const char *` | Parameter of the source C declaration. |
-| `dst` | `void *` | Parameter of the source C declaration. |
+| `af` | `int` | — |
+| `src` | `c.lmx_network_extra_cares_readonly_char_0fe7ee42a3` | — |
+| `dst` | `@` | — |
 
 ```c
 CARES_EXTERN int ares_inet_pton ( int af , const char * src , void * dst )
@@ -2481,10 +2483,10 @@ int inet_pton(af, src, dst) convert an address (not a network) from presentation
 inet_pton() does for any unparsable input), or -1 with errno set to
 EAFNOSUPPORT if af is not supported.
 
-**Call shape:**
+**Call shape [`ares_inet_pton`](../net.lm2#L4947):**
 
 ```lm2
-net\dns\cares\ares_inet_pton(af := input_af; src := input_src; dst := input_dst)
+net\dns\cares\ares_inet_pton(input_af input_src input_dst)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2497,9 +2499,9 @@ Source: [inet_net_pton.c:429](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `channelptr` | `ares_channel_t * *` | Parameter of the source C declaration. |
+| `channelptr` | `@@c.ares_channel_t` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_init_options ) int ares_init ( ares_channel_t * * channelptr )
@@ -2509,7 +2511,7 @@ From the Bionic sources
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_init_options ) int`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `ares_init`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [ares_init.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/src/lib/ares_init.c#L51) · [ares.h:495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L495)
 
@@ -2519,11 +2521,11 @@ Source: [ares_init.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `channelptr` | `ares_channel_t * *` | Parameter of the source C declaration. |
-| `options` | `const struct ares_options *` | Parameter of the source C declaration. |
-| `optmask` | `int` | Parameter of the source C declaration. |
+| `channelptr` | `@@c.ares_channel_t` | — |
+| `options` | `c.lmx_network_extra_cares_readonly_struct_ares_options_c3490ee41c` | — |
+| `optmask` | `int` | — |
 
 ```c
 CARES_EXTERN int ares_init_options ( ares_channel_t * * channelptr , const struct ares_options * options , int optmask )
@@ -2531,10 +2533,10 @@ CARES_EXTERN int ares_init_options ( ares_channel_t * * channelptr , const struc
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`ares_init_options`](../net.lm2#L5643):**
 
 ```lm2
-net\dns\cares\ares_init_options(channelptr := input_channelptr; options := input_options; optmask := input_optmask)
+net\dns\cares\ares_init_options(input_channelptr input_options input_optmask)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2557,7 +2559,7 @@ CARES_EXTERN int ares_library_android_initialized ( void )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`ares_library_android_initialized`](../net.lm2#L5709):**
 
 ```lm2
 net\dns\cares\ares_library_android_initialized()
@@ -2583,7 +2585,7 @@ CARES_EXTERN void ares_library_cleanup ( void )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ares_library_cleanup`](../net.lm2#L5721):**
 
 ```lm2
 net\dns\cares\ares_library_cleanup()
@@ -2601,9 +2603,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `flags` | `int` | Parameter of the source C declaration. |
+| `flags` | `int` | — |
 
 ```c
 CARES_EXTERN int ares_library_init ( int flags )
@@ -2611,10 +2613,10 @@ CARES_EXTERN int ares_library_init ( int flags )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`ares_library_init`](../net.lm2#L4535):**
 
 ```lm2
-net\dns\cares\ares_library_init(flags := input_flags)
+net\dns\cares\ares_library_init(input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2629,9 +2631,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `connectivity_manager` | `jobject` | Parameter of the source C declaration. |
+| `connectivity_manager` | `c.jobject` | — |
 
 ```c
 CARES_EXTERN int ares_library_init_android ( jobject connectivity_manager )
@@ -2639,10 +2641,10 @@ CARES_EXTERN int ares_library_init_android ( jobject connectivity_manager )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`ares_library_init_android`](../net.lm2#L4347):**
 
 ```lm2
-net\dns\cares\ares_library_init_android(connectivity_manager := input_connectivity_manager)
+net\dns\cares\ares_library_init_android(input_connectivity_manager)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2657,9 +2659,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `jvm` | `JavaVM *` | Parameter of the source C declaration. |
+| `jvm` | `@c.JavaVM` | — |
 
 ```c
 CARES_EXTERN void ares_library_init_jvm ( JavaVM * jvm )
@@ -2667,10 +2669,10 @@ CARES_EXTERN void ares_library_init_jvm ( JavaVM * jvm )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ares_library_init_jvm`](../net.lm2#L5751):**
 
 ```lm2
-net\dns\cares\ares_library_init_jvm(jvm := input_jvm)
+net\dns\cares\ares_library_init_jvm(input_jvm)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2685,12 +2687,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `flags` | `int` | Parameter of the source C declaration. |
-| `amalloc` | `void * ( * ) ( size_t size )` | Parameter of the source C declaration. |
-| `afree` | `void ( * ) ( void * ptr )` | Parameter of the source C declaration. |
-| `arealloc` | `void * ( * ) ( void * ptr , size_t size )` | Parameter of the source C declaration. |
+| `flags` | `int` | — |
+| `amalloc` | `c.lmx_network_extra_cares_void_size_t_size_b9b8e22604` | — |
+| `afree` | `c.lmx_network_extra_cares_void_void_ptr_b417d82a98` | — |
+| `arealloc` | `c.lmx_network_extra_cares_void_void_ptr_size_t_size_d3d666ed29` | — |
 
 ```c
 CARES_EXTERN int ares_library_init_mem ( int flags , void * ( * amalloc ) ( size_t size ) , void ( * afree ) ( void * ptr ) , void * ( * arealloc ) ( void * ptr , size_t size ) )
@@ -2698,10 +2700,10 @@ CARES_EXTERN int ares_library_init_mem ( int flags , void * ( * amalloc ) ( size
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`ares_library_init_mem`](../net.lm2#L4981):**
 
 ```lm2
-net\dns\cares\ares_library_init_mem(flags := input_flags; amalloc := input_amalloc; afree := input_afree; arealloc := input_arealloc)
+net\dns\cares\ares_library_init_mem(input_flags input_amalloc input_afree input_arealloc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2724,7 +2726,7 @@ CARES_EXTERN int ares_library_initialized ( void )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`ares_library_initialized`](../net.lm2#L5714):**
 
 ```lm2
 net\dns\cares\ares_library_initialized()
@@ -2742,15 +2744,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `const char *` | Parameter of the source C declaration. |
-| `dnsclass` | `int` | Parameter of the source C declaration. |
-| `type` | `int` | Parameter of the source C declaration. |
-| `id` | `unsigned short` | Parameter of the source C declaration. |
-| `rd` | `int` | Parameter of the source C declaration. |
-| `buf` | `unsigned char * *` | Parameter of the source C declaration. |
-| `buflen` | `int *` | Parameter of the source C declaration. |
+| `name` | `c.lmx_network_extra_cares_readonly_char_0fe7ee42a3` | — |
+| `dnsclass` | `int` | — |
+| `type` | `int` | — |
+| `id` | `c.lmx_network_extra_cares_unsigned_short_e93dc31bc6` | — |
+| `rd` | `int` | — |
+| `buf` | `c.lmx_network_extra_cares_unsigned_char_bb33d2b1df` | — |
+| `buflen` | `@int` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_record_create ) int ares_mkquery ( const char * name , int dnsclass , int type , unsigned short id , int rd , unsigned char * * buf , int * buflen )
@@ -2758,7 +2760,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_record_create ) int ares_mkquery ( 
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_dns_record_create ) int`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `ares_mkquery`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [ares.h:969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L969)
 
@@ -2770,13 +2772,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `abuf` | `const unsigned char *` | Parameter of the source C declaration. |
-| `alen` | `int` | Parameter of the source C declaration. |
-| `host` | `struct hostent * *` | Parameter of the source C declaration. |
-| `addrttls` | `struct ares_addrttl *` | Parameter of the source C declaration. |
-| `naddrttls` | `int *` | Parameter of the source C declaration. |
+| `abuf` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | — |
+| `alen` | `int` | — |
+| `host` | `c.lmx_network_extra_cares_struct_hostent_3866dc66e1` | — |
+| `addrttls` | `c.lmx_network_extra_cares_struct_ares_addrttl_6774534a4f` | — |
+| `naddrttls` | `@int` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_a_reply ( const unsigned char * abuf , int alen , struct hostent * * host , struct ares_addrttl * addrttls , int * naddrttls )
@@ -2786,7 +2788,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_a_reply ( co
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_dns_parse ) int`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `ares_parse_a_reply`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [ares.h:1098](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1098) · [ares.h:1106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1106)
 
@@ -2796,13 +2798,13 @@ Source: [ares.h:1098](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `abuf` | `const unsigned char *` | Parameter of the source C declaration. |
-| `alen` | `int` | Parameter of the source C declaration. |
-| `host` | `struct hostent * *` | Parameter of the source C declaration. |
-| `addrttls` | `struct ares_addr6ttl *` | Parameter of the source C declaration. |
-| `naddrttls` | `int *` | Parameter of the source C declaration. |
+| `abuf` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | — |
+| `alen` | `int` | — |
+| `host` | `c.lmx_network_extra_cares_struct_hostent_3866dc66e1` | — |
+| `addrttls` | `c.lmx_network_extra_cares_struct_ares_addr6ttl_817827b6d4` | — |
+| `naddrttls` | `@int` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_aaaa_reply ( const unsigned char * abuf , int alen , struct hostent * * host , struct ares_addr6ttl * addrttls , int * naddrttls )
@@ -2810,7 +2812,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_aaaa_reply (
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_dns_parse ) int`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `ares_parse_aaaa_reply`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [ares.h:1110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1110)
 
@@ -2822,11 +2824,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `abuf` | `const unsigned char *` | Parameter of the source C declaration. |
-| `alen` | `int` | Parameter of the source C declaration. |
-| `caa_out` | `struct ares_caa_reply * *` | Parameter of the source C declaration. |
+| `abuf` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | — |
+| `alen` | `int` | — |
+| `caa_out` | `c.lmx_network_extra_cares_struct_ares_caa_reply_a116d03c82` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_caa_reply ( const unsigned char * abuf , int alen , struct ares_caa_reply * * caa_out )
@@ -2834,7 +2836,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_caa_reply ( 
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_dns_parse ) int`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `ares_parse_caa_reply`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [ares.h:1114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1114)
 
@@ -2846,11 +2848,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `abuf` | `const unsigned char *` | Parameter of the source C declaration. |
-| `alen` | `int` | Parameter of the source C declaration. |
-| `mx_out` | `struct ares_mx_reply * *` | Parameter of the source C declaration. |
+| `abuf` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | — |
+| `alen` | `int` | — |
+| `mx_out` | `c.lmx_network_extra_cares_struct_ares_mx_reply_f321356f68` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_mx_reply ( const unsigned char * abuf , int alen , struct ares_mx_reply * * mx_out )
@@ -2858,7 +2860,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_mx_reply ( c
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_dns_parse ) int`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `ares_parse_mx_reply`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [ares.h:1127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1127)
 
@@ -2870,11 +2872,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `abuf` | `const unsigned char *` | Parameter of the source C declaration. |
-| `alen` | `int` | Parameter of the source C declaration. |
-| `naptr_out` | `struct ares_naptr_reply * *` | Parameter of the source C declaration. |
+| `abuf` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | — |
+| `alen` | `int` | — |
+| `naptr_out` | `c.lmx_network_extra_cares_struct_ares_naptr_reply_d93b3332fc` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_naptr_reply ( const unsigned char * abuf , int alen , struct ares_naptr_reply * * naptr_out )
@@ -2882,7 +2884,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_naptr_reply 
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_dns_parse ) int`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `ares_parse_naptr_reply`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [ares.h:1136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1136)
 
@@ -2894,11 +2896,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `abuf` | `const unsigned char *` | Parameter of the source C declaration. |
-| `alen` | `int` | Parameter of the source C declaration. |
-| `host` | `struct hostent * *` | Parameter of the source C declaration. |
+| `abuf` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | — |
+| `alen` | `int` | — |
+| `host` | `c.lmx_network_extra_cares_struct_hostent_3866dc66e1` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_ns_reply ( const unsigned char * abuf , int alen , struct hostent * * host )
@@ -2906,7 +2908,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_ns_reply ( c
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_dns_parse ) int`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `ares_parse_ns_reply`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [ares.h:1121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1121)
 
@@ -2918,14 +2920,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `abuf` | `const unsigned char *` | Parameter of the source C declaration. |
-| `alen` | `int` | Parameter of the source C declaration. |
-| `addr` | `const void *` | Parameter of the source C declaration. |
-| `addrlen` | `int` | Parameter of the source C declaration. |
-| `family` | `int` | Parameter of the source C declaration. |
-| `host` | `struct hostent * *` | Parameter of the source C declaration. |
+| `abuf` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | — |
+| `alen` | `int` | — |
+| `addr` | `c.lmx_network_extra_cares_readonly_void_28c9004bd2` | — |
+| `addrlen` | `int` | — |
+| `family` | `int` | — |
+| `host` | `c.lmx_network_extra_cares_struct_hostent_3866dc66e1` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_ptr_reply ( const unsigned char * abuf , int alen , const void * addr , int addrlen , int family , struct hostent * * host )
@@ -2933,7 +2935,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_ptr_reply ( 
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_dns_parse ) int`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `ares_parse_ptr_reply`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [ares.h:1117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1117)
 
@@ -2945,11 +2947,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `abuf` | `const unsigned char *` | Parameter of the source C declaration. |
-| `alen` | `int` | Parameter of the source C declaration. |
-| `soa_out` | `struct ares_soa_reply * *` | Parameter of the source C declaration. |
+| `abuf` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | — |
+| `alen` | `int` | — |
+| `soa_out` | `c.lmx_network_extra_cares_struct_ares_soa_reply_0184a09d45` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_soa_reply ( const unsigned char * abuf , int alen , struct ares_soa_reply * * soa_out )
@@ -2957,7 +2959,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_soa_reply ( 
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_dns_parse ) int`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `ares_parse_soa_reply`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [ares.h:1139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1139)
 
@@ -2969,11 +2971,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `abuf` | `const unsigned char *` | Parameter of the source C declaration. |
-| `alen` | `int` | Parameter of the source C declaration. |
-| `srv_out` | `struct ares_srv_reply * *` | Parameter of the source C declaration. |
+| `abuf` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | — |
+| `alen` | `int` | — |
+| `srv_out` | `c.lmx_network_extra_cares_struct_ares_srv_reply_b84645e418` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_srv_reply ( const unsigned char * abuf , int alen , struct ares_srv_reply * * srv_out )
@@ -2981,7 +2983,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_srv_reply ( 
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_dns_parse ) int`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `ares_parse_srv_reply`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [ares.h:1124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1124)
 
@@ -2993,11 +2995,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `abuf` | `const unsigned char *` | Parameter of the source C declaration. |
-| `alen` | `int` | Parameter of the source C declaration. |
-| `txt_out` | `struct ares_txt_reply * *` | Parameter of the source C declaration. |
+| `abuf` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | — |
+| `alen` | `int` | — |
+| `txt_out` | `c.lmx_network_extra_cares_struct_ares_txt_reply_61982af07f` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_txt_reply ( const unsigned char * abuf , int alen , struct ares_txt_reply * * txt_out )
@@ -3005,7 +3007,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_txt_reply ( 
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_dns_parse ) int`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `ares_parse_txt_reply`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [ares.h:1130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1130)
 
@@ -3017,11 +3019,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `abuf` | `const unsigned char *` | Parameter of the source C declaration. |
-| `alen` | `int` | Parameter of the source C declaration. |
-| `txt_out` | `struct ares_txt_ext * *` | Parameter of the source C declaration. |
+| `abuf` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | — |
+| `alen` | `int` | — |
+| `txt_out` | `c.lmx_network_extra_cares_struct_ares_txt_ext_d9cbff769b` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_txt_reply_ext ( const unsigned char * abuf , int alen , struct ares_txt_ext * * txt_out )
@@ -3029,7 +3031,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_txt_reply_ex
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_dns_parse ) int`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `ares_parse_txt_reply_ext`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [ares.h:1133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1133)
 
@@ -3041,11 +3043,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `abuf` | `const unsigned char *` | Parameter of the source C declaration. |
-| `alen` | `int` | Parameter of the source C declaration. |
-| `uri_out` | `struct ares_uri_reply * *` | Parameter of the source C declaration. |
+| `abuf` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | — |
+| `alen` | `int` | — |
+| `uri_out` | `c.lmx_network_extra_cares_struct_ares_uri_reply_a433f1ad81` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_uri_reply ( const unsigned char * abuf , int alen , struct ares_uri_reply * * uri_out )
@@ -3053,7 +3055,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_uri_reply ( 
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_dns_parse ) int`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `ares_parse_uri_reply`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [ares.h:1142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1142)
 
@@ -3065,11 +3067,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Parameter of the source C declaration. |
-| `read_fds` | `fd_set *` | Parameter of the source C declaration. |
-| `write_fds` | `fd_set *` | Parameter of the source C declaration. |
+| `channel` | `@c.ares_channel_t` | — |
+| `read_fds` | `@c.fd_set` | — |
+| `write_fds` | `@c.fd_set` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_process_fds ) void ares_process ( ares_channel_t * channel , fd_set * read_fds , fd_set * write_fds )
@@ -3079,7 +3081,7 @@ Something interesting happened on the wire, or there was a timeout. See what's u
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_process_fds ) void`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `ares_process`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [ares_process.c:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/src/lib/ares_process.c#L406) · [ares.h:918](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L918)
 
@@ -3089,11 +3091,11 @@ Source: [ares_process.c:406](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Parameter of the source C declaration. |
-| `read_fd` | `ares_socket_t` | Parameter of the source C declaration. |
-| `write_fd` | `ares_socket_t` | Parameter of the source C declaration. |
+| `channel` | `@c.ares_channel_t` | — |
+| `read_fd` | `c.ares_socket_t` | — |
+| `write_fd` | `c.ares_socket_t` | — |
 
 ```c
 CARES_EXTERN void ares_process_fd ( ares_channel_t * channel , ares_socket_t read_fd , ares_socket_t write_fd )
@@ -3101,10 +3103,10 @@ CARES_EXTERN void ares_process_fd ( ares_channel_t * channel , ares_socket_t rea
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ares_process_fd`](../net.lm2#L5046):**
 
 ```lm2
-net\dns\cares\ares_process_fd(channel := input_channel; read_fd := input_read_fd; write_fd := input_write_fd)
+net\dns\cares\ares_process_fd(input_channel input_read_fd input_write_fd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3119,12 +3121,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `ares_channel_t *` | [in] Initialized ares channel |
-| `events` | `const ares_fd_events_t *` | [in] Array of file descriptors with events.  May be NULL if no events, but may have timeouts to process. |
+| `channel` | `@c.ares_channel_t` | [in] Initialized ares channel |
+| `events` | `c.lmx_network_extra_cares_readonly_ares_fd_events_t_b0ad1c39fe` | [in] Array of file descriptors with events.  May be NULL if no events, but may have timeouts to process. |
 | `nevents` | `size_t` | [in] Number of elements in the events array.  May be 0 if no events, but may have timeouts to process. |
-| `flags` | `unsigned int` | [in] Flags to alter behavior of the process command. |
+| `flags` | `unsigned` | [in] Flags to alter behavior of the process command. |
 
 ```c
 CARES_EXTERN ares_status_t ares_process_fds ( ares_channel_t * channel , const ares_fd_events_t * events , size_t nevents , unsigned int flags )
@@ -3135,10 +3137,10 @@ Process events on multiple file descriptors based on the event mask associated w
 **Result:** ARES_ENOMEM on out of memory, ARES_EFORMERR on misuse,
 otherwise ARES_SUCCESS
 
-**Call shape:**
+**Call shape [`ares_process_fds`](../net.lm2#L5109):**
 
 ```lm2
-net\dns\cares\ares_process_fds(channel := input_channel; events := input_events; nevents := input_nevents; flags := input_flags)
+net\dns\cares\ares_process_fds(input_channel input_events input_nevents input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3151,9 +3153,9 @@ Source: [ares.h:943](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Parameter of the source C declaration. |
+| `channel` | `@c.ares_channel_t` | — |
 
 ```c
 CARES_EXTERN void ares_process_pending_write ( ares_channel_t * channel )
@@ -3161,10 +3163,10 @@ CARES_EXTERN void ares_process_pending_write ( ares_channel_t * channel )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ares_process_pending_write`](../net.lm2#L5781):**
 
 ```lm2
-net\dns\cares\ares_process_pending_write(channel := input_channel)
+net\dns\cares\ares_process_pending_write(input_channel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3179,14 +3181,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Parameter of the source C declaration. |
-| `name` | `const char *` | Parameter of the source C declaration. |
-| `dnsclass` | `int` | Parameter of the source C declaration. |
-| `type` | `int` | Parameter of the source C declaration. |
-| `callback` | `ares_callback` | Parameter of the source C declaration. |
-| `arg` | `void *` | Parameter of the source C declaration. |
+| `channel` | `@c.ares_channel_t` | — |
+| `name` | `c.lmx_network_extra_cares_readonly_char_0fe7ee42a3` | — |
+| `dnsclass` | `int` | — |
+| `type` | `int` | — |
+| `callback` | `c.ares_callback` | — |
+| `arg` | `@` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_query_dnsrec ) void ares_query ( ares_channel_t * channel , const char * name , int dnsclass , int type , ares_callback callback , void * arg )
@@ -3194,7 +3196,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_query_dnsrec ) void ares_query ( ares_c
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_query_dnsrec ) void`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `ares_query`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [ares.h:844](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L844)
 
@@ -3206,15 +3208,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `ares_channel_t *` | [in] Pointer to channel on which queries will be sent. |
-| `name` | `const char *` | [in] Query name |
-| `dnsclass` | `ares_dns_class_t` | [in] DNS Class |
-| `type` | `ares_dns_rec_type_t` | [in] DNS Record Type |
-| `callback` | `ares_callback_dnsrec` | [in] Callback function invoked on completion or failure of the query sequence. |
-| `arg` | `void *` | [in] Additional argument passed to the callback function. |
-| `qid` | `unsigned short *` | [out] Query ID |
+| `channel` | `@c.ares_channel_t` | [in] Pointer to channel on which queries will be sent. |
+| `name` | `c.lmx_network_extra_cares_readonly_char_0fe7ee42a3` | [in] Query name |
+| `dnsclass` | `c.ares_dns_class_t` | [in] DNS Class |
+| `type` | `c.ares_dns_rec_type_t` | [in] DNS Record Type |
+| `callback` | `c.ares_callback_dnsrec` | [in] Callback function invoked on completion or failure of the query sequence. |
+| `arg` | `@` | [in] Additional argument passed to the callback function. |
+| `qid` | `c.lmx_network_extra_cares_unsigned_short_72bb1968b1` | [out] Query ID |
 
 ```c
 CARES_EXTERN ares_status_t ares_query_dnsrec ( ares_channel_t * channel , const char * name , ares_dns_class_t dnsclass , ares_dns_rec_type_t type , ares_callback_dnsrec callback , void * arg , unsigned short * qid )
@@ -3224,10 +3226,10 @@ Perform a DNS query with a callback containing the parsed DNS record.
 
 **Result:** One of the c-ares status codes.
 
-**Call shape:**
+**Call shape [`ares_query_dnsrec`](../net.lm2#L5150):**
 
 ```lm2
-net\dns\cares\ares_query_dnsrec(channel := input_channel; name := input_name; dnsclass := input_dnsclass; type := input_type; callback := input_callback; arg := input_arg; qid := input_qid)
+net\dns\cares\ares_query_dnsrec(input_channel input_name input_dnsclass input_type input_callback input_arg input_qid)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3240,9 +3242,9 @@ Source: [ares.h:848](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `const ares_channel_t *` | [in] Initialized ares channel |
+| `channel` | `c.lmx_network_extra_cares_readonly_ares_channel_t_f8a8932e90` | [in] Initialized ares channel |
 
 ```c
 CARES_EXTERN size_t ares_queue_active_queries ( const ares_channel_t * channel )
@@ -3252,10 +3254,10 @@ Retrieve the total number of active queries pending answers from servers. Some c
 
 **Result:** Number of active queries to servers
 
-**Call shape:**
+**Call shape [`ares_queue_active_queries`](../net.lm2#L4369):**
 
 ```lm2
-net\dns\cares\ares_queue_active_queries(channel := input_channel)
+net\dns\cares\ares_queue_active_queries(input_channel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3268,9 +3270,9 @@ Source: [ares.h:1224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `ares_channel_t *` | [in] Initialized ares channel |
+| `channel` | `@c.ares_channel_t` | [in] Initialized ares channel |
 | `timeout_ms` | `int` | [in] Number of milliseconds to wait for the queue to be empty. -1 for Infinite. |
 
 ```c
@@ -3284,10 +3286,10 @@ Must not be holding a channel lock already, public function only
 **Result:** ARES_ENOTIMP if not built with threading support, ARES_ETIMEOUT
 if requested timeout expires, ARES_SUCCESS when queue is empty.
 
-**Call shape:**
+**Call shape [`ares_queue_wait_empty`](../net.lm2#L5294):**
 
 ```lm2
-net\dns\cares\ares_queue_wait_empty(channel := input_channel; timeout_ms := input_timeout_ms)
+net\dns\cares\ares_queue_wait_empty(input_channel input_timeout_ms)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3300,9 +3302,9 @@ Source: [ares_threads.c:550](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Parameter of the source C declaration. |
+| `channel` | `@c.ares_channel_t` | — |
 
 ```c
 CARES_EXTERN ares_status_t ares_reinit ( ares_channel_t * channel )
@@ -3310,10 +3312,10 @@ CARES_EXTERN ares_status_t ares_reinit ( ares_channel_t * channel )
 
 **Native result:** `ares_status_t`.
 
-**Call shape:**
+**Call shape [`ares_reinit`](../net.lm2#L5761):**
 
 ```lm2
-net\dns\cares\ares_reinit(channel := input_channel)
+net\dns\cares\ares_reinit(input_channel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3328,11 +3330,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `const ares_channel_t *` | Parameter of the source C declaration. |
-| `options` | `struct ares_options *` | Parameter of the source C declaration. |
-| `optmask` | `int *` | Parameter of the source C declaration. |
+| `channel` | `c.lmx_network_extra_cares_readonly_ares_channel_t_f8a8932e90` | — |
+| `options` | `c.lmx_network_extra_cares_struct_ares_options_fcf31e049a` | — |
+| `optmask` | `@int` | — |
 
 ```c
 CARES_EXTERN int ares_save_options ( const ares_channel_t * channel , struct ares_options * options , int * optmask )
@@ -3340,10 +3342,10 @@ CARES_EXTERN int ares_save_options ( const ares_channel_t * channel , struct are
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`ares_save_options`](../net.lm2#L4592):**
 
 ```lm2
-net\dns\cares\ares_save_options(channel := input_channel; options := input_options; optmask := input_optmask)
+net\dns\cares\ares_save_options(input_channel input_options input_optmask)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3358,14 +3360,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Parameter of the source C declaration. |
-| `name` | `const char *` | Parameter of the source C declaration. |
-| `dnsclass` | `int` | Parameter of the source C declaration. |
-| `type` | `int` | Parameter of the source C declaration. |
-| `callback` | `ares_callback` | Parameter of the source C declaration. |
-| `arg` | `void *` | Parameter of the source C declaration. |
+| `channel` | `@c.ares_channel_t` | — |
+| `name` | `c.lmx_network_extra_cares_readonly_char_0fe7ee42a3` | — |
+| `dnsclass` | `int` | — |
+| `type` | `int` | — |
+| `callback` | `c.ares_callback` | — |
+| `arg` | `@` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_search_dnsrec ) void ares_search ( ares_channel_t * channel , const char * name , int dnsclass , int type , ares_callback callback , void * arg )
@@ -3375,7 +3377,7 @@ Search for a DNS name with given class and type. Wrapper around ares_search_int(
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_search_dnsrec ) void`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `ares_search`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [ares_search.c:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/src/lib/ares_search.c#L428) · [ares.h:867](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L867)
 
@@ -3385,12 +3387,12 @@ Source: [ares_search.c:428](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `ares_channel_t *` | [in] Pointer to channel on which queries will be sent. |
-| `dnsrec` | `const ares_dns_record_t *` | [in] Pointer to initialized and filled DNS record object. |
-| `callback` | `ares_callback_dnsrec` | [in] Callback function invoked on completion or failure of the query sequence. |
-| `arg` | `void *` | [in] Additional argument passed to the callback function. |
+| `channel` | `@c.ares_channel_t` | [in] Pointer to channel on which queries will be sent. |
+| `dnsrec` | `c.lmx_network_extra_cares_readonly_ares_dns_record_t_b7e90a761c` | [in] Pointer to initialized and filled DNS record object. |
+| `callback` | `c.ares_callback_dnsrec` | [in] Callback function invoked on completion or failure of the query sequence. |
+| `arg` | `@` | [in] Additional argument passed to the callback function. |
 
 ```c
 CARES_EXTERN ares_status_t ares_search_dnsrec ( ares_channel_t * channel , const ares_dns_record_t * dnsrec , ares_callback_dnsrec callback , void * arg )
@@ -3404,10 +3406,10 @@ Search for a DNS record. Wrapper around ares_search_int().
 ARES_EFORMERR due to misuse, this error code will also be sent
 to the provided callback.
 
-**Call shape:**
+**Call shape [`ares_search_dnsrec`](../net.lm2#L5087):**
 
 ```lm2
-net\dns\cares\ares_search_dnsrec(channel := input_channel; dnsrec := input_dnsrec; callback := input_callback; arg := input_arg)
+net\dns\cares\ares_search_dnsrec(input_channel input_dnsrec input_callback input_arg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3420,13 +3422,13 @@ Source: [ares_search.c:477](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Parameter of the source C declaration. |
-| `qbuf` | `const unsigned char *` | Parameter of the source C declaration. |
-| `qlen` | `int` | Parameter of the source C declaration. |
-| `callback` | `ares_callback` | Parameter of the source C declaration. |
-| `arg` | `void *` | Parameter of the source C declaration. |
+| `channel` | `@c.ares_channel_t` | — |
+| `qbuf` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | — |
+| `qlen` | `int` | — |
+| `callback` | `c.ares_callback` | — |
+| `arg` | `@` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_send_dnsrec ) void ares_send ( ares_channel_t * channel , const unsigned char * qbuf , int qlen , ares_callback callback , void * arg )
@@ -3434,7 +3436,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_send_dnsrec ) void ares_send ( ares_cha
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_send_dnsrec ) void`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `ares_send`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [ares.h:824](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L824)
 
@@ -3446,13 +3448,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `ares_channel_t *` | [in] Pointer to channel on which queries will be sent. |
-| `dnsrec` | `const ares_dns_record_t *` | [in] DNS Record to send |
-| `callback` | `ares_callback_dnsrec` | [in] Callback function invoked on completion or failure of the query sequence. |
-| `arg` | `void *` | [in] Additional argument passed to the callback function. |
-| `qid` | `unsigned short *` | [out] Query ID |
+| `channel` | `@c.ares_channel_t` | [in] Pointer to channel on which queries will be sent. |
+| `dnsrec` | `c.lmx_network_extra_cares_readonly_ares_dns_record_t_b7e90a761c` | [in] DNS Record to send |
+| `callback` | `c.ares_callback_dnsrec` | [in] Callback function invoked on completion or failure of the query sequence. |
+| `arg` | `@` | [in] Additional argument passed to the callback function. |
+| `qid` | `c.lmx_network_extra_cares_unsigned_short_72bb1968b1` | [out] Query ID |
 
 ```c
 CARES_EXTERN ares_status_t ares_send_dnsrec ( ares_channel_t * channel , const ares_dns_record_t * dnsrec , ares_callback_dnsrec callback , void * arg , unsigned short * qid )
@@ -3462,10 +3464,10 @@ Send a DNS query as an ares_dns_record_t with a callback containing the parsed D
 
 **Result:** One of the c-ares status codes.
 
-**Call shape:**
+**Call shape [`ares_send_dnsrec`](../net.lm2#L5067):**
 
 ```lm2
-net\dns\cares\ares_send_dnsrec(channel := input_channel; dnsrec := input_dnsrec; callback := input_callback; arg := input_arg; qid := input_qid)
+net\dns\cares\ares_send_dnsrec(input_channel input_dnsrec input_callback input_arg input_qid)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3478,10 +3480,10 @@ Source: [ares.h:828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Parameter of the source C declaration. |
-| `local_dev_name` | `const char *` | Parameter of the source C declaration. |
+| `channel` | `@c.ares_channel_t` | — |
+| `local_dev_name` | `c.lmx_network_extra_cares_readonly_char_0fe7ee42a3` | — |
 
 ```c
 CARES_EXTERN void ares_set_local_dev ( ares_channel_t * channel , const char * local_dev_name )
@@ -3491,10 +3493,10 @@ local_dev_name should be null terminated.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ares_set_local_dev`](../net.lm2#L5181):**
 
 ```lm2
-net\dns\cares\ares_set_local_dev(channel := input_channel; local_dev_name := input_local_dev_name)
+net\dns\cares\ares_set_local_dev(input_channel input_local_dev_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3507,10 +3509,10 @@ Source: [ares_init.c:595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Parameter of the source C declaration. |
-| `local_ip` | `unsigned int` | Parameter of the source C declaration. |
+| `channel` | `@c.ares_channel_t` | — |
+| `local_ip` | `unsigned` | — |
 
 ```c
 CARES_EXTERN void ares_set_local_ip4 ( ares_channel_t * channel , unsigned int local_ip )
@@ -3520,10 +3522,10 @@ These next 3 configure local binding for the out-going socket connection. Use th
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ares_set_local_ip4`](../net.lm2#L5307):**
 
 ```lm2
-net\dns\cares\ares_set_local_ip4(channel := input_channel; local_ip := input_local_ip)
+net\dns\cares\ares_set_local_ip4(input_channel input_local_ip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3536,10 +3538,10 @@ Source: [ares.h:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Parameter of the source C declaration. |
-| `local_ip6` | `const unsigned char *` | Parameter of the source C declaration. |
+| `channel` | `@c.ares_channel_t` | — |
+| `local_ip6` | `c.lmx_network_extra_cares_readonly_unsigned_char_510c318123` | — |
 
 ```c
 CARES_EXTERN void ares_set_local_ip6 ( ares_channel_t * channel , const unsigned char * local_ip6 )
@@ -3549,10 +3551,10 @@ local_ip6 should be 16 bytes in length
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ares_set_local_ip6`](../net.lm2#L5260):**
 
 ```lm2
-net\dns\cares\ares_set_local_ip6(channel := input_channel; local_ip6 := input_local_ip6)
+net\dns\cares\ares_set_local_ip6(input_channel input_local_ip6)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3565,11 +3567,11 @@ Source: [ares_init.c:584](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Parameter of the source C declaration. |
-| `callback` | `ares_pending_write_cb` | Parameter of the source C declaration. |
-| `user_data` | `void *` | Parameter of the source C declaration. |
+| `channel` | `@c.ares_channel_t` | — |
+| `callback` | `c.ares_pending_write_cb` | — |
+| `user_data` | `@` | — |
 
 ```c
 CARES_EXTERN void ares_set_pending_write_cb ( ares_channel_t * channel , ares_pending_write_cb callback , void * user_data )
@@ -3577,10 +3579,10 @@ CARES_EXTERN void ares_set_pending_write_cb ( ares_channel_t * channel , ares_pe
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ares_set_pending_write_cb`](../net.lm2#L4994):**
 
 ```lm2
-net\dns\cares\ares_set_pending_write_cb(channel := input_channel; callback := input_callback; user_data := input_user_data)
+net\dns\cares\ares_set_pending_write_cb(input_channel input_callback input_user_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3595,11 +3597,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Parameter of the source C declaration. |
-| `callback` | `ares_server_state_callback` | Parameter of the source C declaration. |
-| `user_data` | `void *` | Parameter of the source C declaration. |
+| `channel` | `@c.ares_channel_t` | — |
+| `callback` | `c.ares_server_state_callback` | — |
+| `user_data` | `@` | — |
 
 ```c
 CARES_EXTERN void ares_set_server_state_callback ( ares_channel_t * channel , ares_server_state_callback callback , void * user_data )
@@ -3607,10 +3609,10 @@ CARES_EXTERN void ares_set_server_state_callback ( ares_channel_t * channel , ar
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ares_set_server_state_callback`](../net.lm2#L5007):**
 
 ```lm2
-net\dns\cares\ares_set_server_state_callback(channel := input_channel; callback := input_callback; user_data := input_user_data)
+net\dns\cares\ares_set_server_state_callback(input_channel input_callback input_user_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3625,10 +3627,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Parameter of the source C declaration. |
-| `servers` | `const struct ares_addr_node *` | Parameter of the source C declaration. |
+| `channel` | `@c.ares_channel_t` | — |
+| `servers` | `c.lmx_network_extra_cares_readonly_struct_ares_addr_node_583a79608b` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_set_servers_csv ) int ares_set_servers ( ares_channel_t * channel , const struct ares_addr_node * servers )
@@ -3636,7 +3638,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_set_servers_csv ) int ares_set_servers 
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_set_servers_csv ) int`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `ares_set_servers`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [ares.h:1176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1176)
 
@@ -3648,10 +3650,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Parameter of the source C declaration. |
-| `servers` | `const char *` | Parameter of the source C declaration. |
+| `channel` | `@c.ares_channel_t` | — |
+| `servers` | `c.lmx_network_extra_cares_readonly_char_0fe7ee42a3` | — |
 
 ```c
 CARES_EXTERN int ares_set_servers_csv ( ares_channel_t * channel , const char * servers )
@@ -3663,10 +3665,10 @@ We'll go ahead and honor ports anyhow
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`ares_set_servers_csv`](../net.lm2#L5193):**
 
 ```lm2
-net\dns\cares\ares_set_servers_csv(channel := input_channel; servers := input_servers)
+net\dns\cares\ares_set_servers_csv(input_channel input_servers)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3679,10 +3681,10 @@ Source: [ares_update_servers.c:1347](https://github.com/michael0xf/LMX/blob/4398
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Parameter of the source C declaration. |
-| `servers` | `const struct ares_addr_port_node *` | Parameter of the source C declaration. |
+| `channel` | `@c.ares_channel_t` | — |
+| `servers` | `c.lmx_network_extra_cares_readonly_struct_ares_addr_port_node_8f0e779ea3` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_set_servers_ports_csv ) int ares_set_servers_ports ( ares_channel_t * channel , const struct ares_addr_port_node * servers )
@@ -3690,7 +3692,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_set_servers_ports_csv ) int ares_set_se
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_set_servers_ports_csv ) int`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `ares_set_servers_ports`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [ares.h:1181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1181)
 
@@ -3702,10 +3704,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Parameter of the source C declaration. |
-| `servers` | `const char *` | Parameter of the source C declaration. |
+| `channel` | `@c.ares_channel_t` | — |
+| `servers` | `c.lmx_network_extra_cares_readonly_char_0fe7ee42a3` | — |
 
 ```c
 CARES_EXTERN int ares_set_servers_ports_csv ( ares_channel_t * channel , const char * servers )
@@ -3713,10 +3715,10 @@ CARES_EXTERN int ares_set_servers_ports_csv ( ares_channel_t * channel , const c
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`ares_set_servers_ports_csv`](../net.lm2#L5199):**
 
 ```lm2
-net\dns\cares\ares_set_servers_ports_csv(channel := input_channel; servers := input_servers)
+net\dns\cares\ares_set_servers_ports_csv(input_channel input_servers)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3731,11 +3733,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Parameter of the source C declaration. |
-| `callback` | `ares_sock_create_callback` | Parameter of the source C declaration. |
-| `user_data` | `void *` | Parameter of the source C declaration. |
+| `channel` | `@c.ares_channel_t` | — |
+| `callback` | `c.ares_sock_create_callback` | — |
+| `user_data` | `@` | — |
 
 ```c
 CARES_EXTERN void ares_set_socket_callback ( ares_channel_t * channel , ares_sock_create_callback callback , void * user_data )
@@ -3743,10 +3745,10 @@ CARES_EXTERN void ares_set_socket_callback ( ares_channel_t * channel , ares_soc
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ares_set_socket_callback`](../net.lm2#L5033):**
 
 ```lm2
-net\dns\cares\ares_set_socket_callback(channel := input_channel; callback := input_callback; user_data := input_user_data)
+net\dns\cares\ares_set_socket_callback(input_channel input_callback input_user_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3761,11 +3763,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Parameter of the source C declaration. |
-| `callback` | `ares_sock_config_callback` | Parameter of the source C declaration. |
-| `user_data` | `void *` | Parameter of the source C declaration. |
+| `channel` | `@c.ares_channel_t` | — |
+| `callback` | `c.ares_sock_config_callback` | — |
+| `user_data` | `@` | — |
 
 ```c
 CARES_EXTERN void ares_set_socket_configure_callback ( ares_channel_t * channel , ares_sock_config_callback callback , void * user_data )
@@ -3773,10 +3775,10 @@ CARES_EXTERN void ares_set_socket_configure_callback ( ares_channel_t * channel 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ares_set_socket_configure_callback`](../net.lm2#L5020):**
 
 ```lm2
-net\dns\cares\ares_set_socket_configure_callback(channel := input_channel; callback := input_callback; user_data := input_user_data)
+net\dns\cares\ares_set_socket_configure_callback(input_channel input_callback input_user_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3791,11 +3793,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Parameter of the source C declaration. |
-| `funcs` | `const struct ares_socket_functions *` | Parameter of the source C declaration. |
-| `user_data` | `void *` | Parameter of the source C declaration. |
+| `channel` | `@c.ares_channel_t` | — |
+| `funcs` | `c.lmx_network_extra_cares_readonly_struct_ares_socket_functions_995bb39aa2` | — |
+| `user_data` | `@` | — |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_set_socket_functions_ex ) void ares_set_socket_functions ( ares_channel_t * channel , const struct ares_socket_functions * funcs , void * user_data )
@@ -3803,7 +3805,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_set_socket_functions_ex ) void ares_set
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_set_socket_functions_ex ) void`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `ares_set_socket_functions`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [ares.h:579](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L579)
 
@@ -3815,11 +3817,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `ares_channel_t *` | [in] An initialized c-ares channel. |
-| `funcs` | `const struct ares_socket_functions_ex *` | [in] Structure registering the implementations for the various functions.  See the structure definition. This will be duplicated and does not need to exist past the life of this call. |
-| `user_data` | `void *` | [in] User data thunk which will be passed to each call of the registered callbacks. |
+| `channel` | `@c.ares_channel_t` | [in] An initialized c-ares channel. |
+| `funcs` | `c.lmx_network_extra_cares_readonly_struct_ares_socket_functions_ex_6172c24334` | [in] Structure registering the implementations for the various functions.  See the structure definition. This will be duplicated and does not need to exist past the life of this call. |
+| `user_data` | `@` | [in] User data thunk which will be passed to each call of the registered callbacks. |
 
 ```c
 CARES_EXTERN ares_status_t ares_set_socket_functions_ex ( ares_channel_t * channel , const struct ares_socket_functions_ex * funcs , void * user_data )
@@ -3830,10 +3832,10 @@ Override the native socket functions for the OS with the provided set. An option
 **Result:** ARES_SUCCESS on success, or another error code such as ARES_EFORMERR
 on misuse.
 
-**Call shape:**
+**Call shape [`ares_set_socket_functions_ex`](../net.lm2#L5229):**
 
 ```lm2
-net\dns\cares\ares_set_socket_functions_ex(channel := input_channel; funcs := input_funcs; user_data := input_user_data)
+net\dns\cares\ares_set_socket_functions_ex(input_channel input_funcs input_user_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3846,10 +3848,10 @@ Source: [ares.h:805](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `ares_channel_t *` | Parameter of the source C declaration. |
-| `sortstr` | `const char *` | Parameter of the source C declaration. |
+| `channel` | `@c.ares_channel_t` | — |
+| `sortstr` | `c.lmx_network_extra_cares_readonly_char_0fe7ee42a3` | — |
 
 ```c
 CARES_EXTERN int ares_set_sortlist ( ares_channel_t * channel , const char * sortstr )
@@ -3857,10 +3859,10 @@ CARES_EXTERN int ares_set_sortlist ( ares_channel_t * channel , const char * sor
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`ares_set_sortlist`](../net.lm2#L5210):**
 
 ```lm2
-net\dns\cares\ares_set_sortlist(channel := input_channel; sortstr := input_sortstr)
+net\dns\cares\ares_set_sortlist(input_channel input_sortstr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3875,9 +3877,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `code` | `int` | Parameter of the source C declaration. |
+| `code` | `int` | — |
 
 ```c
 CARES_EXTERN const char * ares_strerror ( int code )
@@ -3885,10 +3887,10 @@ CARES_EXTERN const char * ares_strerror ( int code )
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`ares_strerror`](../net.lm2#L4526):**
 
 ```lm2
-net\dns\cares\ares_strerror(code := input_code)
+net\dns\cares\ares_strerror(input_code)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3913,7 +3915,7 @@ Whether or not the c-ares library was built with threadsafety
 
 **Result:** ARES_TRUE if built with threadsafety, ARES_FALSE if not
 
-**Call shape:**
+**Call shape [`ares_threadsafety`](../net.lm2#L5701):**
 
 ```lm2
 net\dns\cares\ares_threadsafety()
@@ -3929,11 +3931,11 @@ Source: [ares.h:1204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `const ares_channel_t *` | Parameter of the source C declaration. |
-| `maxtv` | `struct timeval *` | Parameter of the source C declaration. |
-| `tv` | `struct timeval *` | Parameter of the source C declaration. |
+| `channel` | `c.lmx_network_extra_cares_readonly_ares_channel_t_f8a8932e90` | — |
+| `maxtv` | `c.lmx_network_extra_cares_struct_timeval_500b8cbee9` | — |
+| `tv` | `c.lmx_network_extra_cares_struct_timeval_500b8cbee9` | — |
 
 ```c
 CARES_EXTERN struct timeval * ares_timeout ( const ares_channel_t * channel , struct timeval * maxtv , struct timeval * tv )
@@ -3941,10 +3943,10 @@ CARES_EXTERN struct timeval * ares_timeout ( const ares_channel_t * channel , st
 
 **Native result:** `struct timeval *`.
 
-**Call shape:**
+**Call shape [`ares_timeout`](../net.lm2#L4606):**
 
 ```lm2
-net\dns\cares\ares_timeout(channel := input_channel; maxtv := input_maxtv; tv := input_tv)
+net\dns\cares\ares_timeout(input_channel input_maxtv input_tv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3959,9 +3961,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `version` | `int *` | Parameter of the source C declaration. |
+| `version` | `@int` | — |
 
 ```c
 CARES_EXTERN const char * ares_version ( int * version )
@@ -3969,10 +3971,10 @@ CARES_EXTERN const char * ares_version ( int * version )
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`ares_version`](../net.lm2#L5801):**
 
 ```lm2
-net\dns\cares\ares_version(version := input_version)
+net\dns\cares\ares_version(input_version)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

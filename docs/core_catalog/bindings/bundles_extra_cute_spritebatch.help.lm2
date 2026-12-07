@@ -49,7 +49,7 @@ C99Help_bundles_extra_cute_spritebatch:
             @c.spritebatch_t: sb
             return: int
             run:
-                return: image\sprite\spritebatch_flush(sb := sb)
+                return: image\sprite\spritebatch_flush(sb)
     ---
     Tests:
         []char: file "bundles_extra_cute_spritebatch.help.lm2"
@@ -71,10 +71,10 @@ C99Help_bundles_extra_cute_spritebatch:
                 throws: copy(@observeCallbackInvocations\throws)
                 @C99Help_bundles_extra_cute_spritebatch\Contracts\ObserveCallbackInvocations: savedCallbackInvocations observeCallbackInvocations
                 @c.spritebatch_t: input00_00 sb
-                int: actual00 C99Help_bundles_extra_cute_spritebatch\Examples\usage\run(sb := input00_00)
+                int: actual00 C99Help_bundles_extra_cute_spritebatch\Examples\usage\run(input00_00)
                 if: actual00 != (0)
                     return: 0
-                size_t: observed0CallbackInvocations savedCallbackInvocations(input0 := input00_00; nativeResult := actual00)
+                size_t: observed0CallbackInvocations savedCallbackInvocations(input00_00 actual00)
                 if: observed0CallbackInvocations != (0)
                     return: 0
                 return: 1

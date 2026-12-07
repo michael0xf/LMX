@@ -9,5 +9,5 @@ RecordPatch:
 MergeProbe:
     return: int
     run:
-        @: result derive(@RecordModel; @RecordPatch)
+        @: result derive(@RecordModel, @RecordPatch)
         return: result\width * 100 + result\height * 10 + result\depth

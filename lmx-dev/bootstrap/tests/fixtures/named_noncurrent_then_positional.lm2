@@ -7,4 +7,4 @@ probe:
             return: a * 10 + b
     ---
     run:
-        pair\combine(b := 2; 1)
+        pair\combine(b := 2, 1)

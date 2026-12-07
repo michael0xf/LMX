@@ -45,7 +45,7 @@ C99Help_text_paths_utf8:
             c.utf8_int32_t: chr
             return: size_t
             run:
-                return: text\utf8codepointsize(chr := chr)
+                return: text\utf8codepointsize(chr)
     ---
     Tests:
         []char: file "text_paths_utf8.help.lm2"
@@ -59,7 +59,7 @@ C99Help_text_paths_utf8:
             return: int
             check:
                 c.utf8_int32_t: input00_00 chr
-                size_t: actual00 C99Help_text_paths_utf8\Examples\usage\run(chr := input00_00)
+                size_t: actual00 C99Help_text_paths_utf8\Examples\usage\run(input00_00)
                 if: actual00 != (3)
                     return: 0
                 return: 1

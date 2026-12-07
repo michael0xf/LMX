@@ -4,14 +4,16 @@ Pinned source version: `v1.38.0 (release tag); shipped NNabla header 1.34.0.dev1
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_5053ff09decb8782"></a>
 ## `allocate_abs_local_context`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_abs_local_context ( rt_function_t * f )
@@ -23,10 +25,10 @@ Abs
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_abs_local_context`](../ml.lm2#L2150):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_abs_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_abs_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -39,9 +41,9 @@ Source: [abs.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_add2_local_context ( rt_function_t * f )
@@ -53,10 +55,10 @@ Add2
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_add2_local_context`](../ml.lm2#L2156):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_add2_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_add2_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -69,9 +71,9 @@ Source: [add2.c:27](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_add_scalar_local_context ( rt_function_t * f )
@@ -83,10 +85,10 @@ AddScalar
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_add_scalar_local_context`](../ml.lm2#L2162):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_add_scalar_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_add_scalar_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -99,9 +101,9 @@ Source: [add_scalar.c:28](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_affine_local_context ( rt_function_t * f )
@@ -113,10 +115,10 @@ Affine
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_affine_local_context`](../ml.lm2#L2168):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_affine_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_affine_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -129,9 +131,9 @@ Source: [affine.c:26](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_average_pooling_local_context ( rt_function_t * f )
@@ -141,10 +143,10 @@ Allocate AveragePooling local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_average_pooling_local_context`](../ml.lm2#L2174):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_average_pooling_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_average_pooling_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -157,9 +159,9 @@ Source: [functions.h:416](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_batch_matmul_local_context ( rt_function_t * f )
@@ -171,10 +173,10 @@ BatchMatmul
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_batch_matmul_local_context`](../ml.lm2#L2180):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_batch_matmul_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_batch_matmul_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -187,9 +189,9 @@ Source: [batch_matmul.c:47](https://github.com/sony/nnabla-c-runtime/blob/8ca090
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_batch_normalization_local_context ( rt_function_t * f )
@@ -201,10 +203,10 @@ BatchNormalization
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_batch_normalization_local_context`](../ml.lm2#L2186):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_batch_normalization_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_batch_normalization_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -217,9 +219,9 @@ Source: [batch_normalization.c:36](https://github.com/sony/nnabla-c-runtime/blob
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_binary_connect_affine_local_context ( rt_function_t * f )
@@ -231,10 +233,10 @@ BinaryConnectAffine
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_binary_connect_affine_local_context`](../ml.lm2#L2192):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_binary_connect_affine_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_binary_connect_affine_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -247,9 +249,9 @@ Source: [binary_connect_affine.c:24](https://github.com/sony/nnabla-c-runtime/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_binary_connect_convolution_local_context ( rt_function_t * f )
@@ -259,10 +261,10 @@ Allocate BinaryConnectConvolution local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_binary_connect_convolution_local_context`](../ml.lm2#L2198):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_binary_connect_convolution_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_binary_connect_convolution_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -275,9 +277,9 @@ Source: [functions.h:3991](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_binary_sigmoid_local_context ( rt_function_t * f )
@@ -293,10 +295,10 @@ BinarySigmoid
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_binary_sigmoid_local_context`](../ml.lm2#L2204):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_binary_sigmoid_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_binary_sigmoid_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -309,9 +311,9 @@ Source: [binary_sigmoid.c:35](https://github.com/sony/nnabla-c-runtime/blob/8ca0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_binary_tanh_local_context ( rt_function_t * f )
@@ -323,10 +325,10 @@ BinaryTanh
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_binary_tanh_local_context`](../ml.lm2#L2210):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_binary_tanh_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_binary_tanh_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -339,9 +341,9 @@ Source: [binary_tanh.c:35](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_binary_weight_affine_local_context ( rt_function_t * f )
@@ -353,10 +355,10 @@ BinaryWeightAffine
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_binary_weight_affine_local_context`](../ml.lm2#L2216):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_binary_weight_affine_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_binary_weight_affine_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -369,9 +371,9 @@ Source: [binary_weight_affine.c:25](https://github.com/sony/nnabla-c-runtime/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_binary_weight_convolution_local_context ( rt_function_t * f )
@@ -381,10 +383,10 @@ Allocate BinaryWeightConvolution local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_binary_weight_convolution_local_context`](../ml.lm2#L2222):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_binary_weight_convolution_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_binary_weight_convolution_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -397,9 +399,9 @@ Source: [functions.h:4038](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_celu_local_context ( rt_function_t * f )
@@ -411,10 +413,10 @@ CELU
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_celu_local_context`](../ml.lm2#L2228):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_celu_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_celu_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -427,9 +429,9 @@ Source: [celu.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_concatenate_local_context ( rt_function_t * f )
@@ -441,10 +443,10 @@ Concatenate
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_concatenate_local_context`](../ml.lm2#L2234):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_concatenate_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_concatenate_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -457,9 +459,9 @@ Source: [concatenate.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_convolution_local_context ( rt_function_t * f )
@@ -469,10 +471,10 @@ Allocate Convolution local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_convolution_local_context`](../ml.lm2#L2240):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_convolution_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_convolution_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -485,9 +487,9 @@ Source: [functions.h:204](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_crelu_local_context ( rt_function_t * f )
@@ -499,10 +501,10 @@ CReLU
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_crelu_local_context`](../ml.lm2#L2246):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_crelu_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_crelu_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -515,9 +517,9 @@ Source: [crelu.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_deconvolution_local_context ( rt_function_t * f )
@@ -529,10 +531,10 @@ Deconvolution
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_deconvolution_local_context`](../ml.lm2#L2252):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_deconvolution_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_deconvolution_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -545,9 +547,9 @@ Source: [deconvolution.c:51](https://github.com/sony/nnabla-c-runtime/blob/8ca09
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_depthwise_convolution_local_context ( rt_function_t * f )
@@ -557,10 +559,10 @@ Allocate DepthwiseConvolution local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_depthwise_convolution_local_context`](../ml.lm2#L2258):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_depthwise_convolution_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_depthwise_convolution_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -573,9 +575,9 @@ Source: [functions.h:277](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_div2_local_context ( rt_function_t * f )
@@ -587,10 +589,10 @@ Div2
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_div2_local_context`](../ml.lm2#L2264):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_div2_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_div2_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -603,9 +605,9 @@ Source: [div2.c:27](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_dropout_local_context ( rt_function_t * f )
@@ -617,10 +619,10 @@ Dropout
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_dropout_local_context`](../ml.lm2#L2270):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_dropout_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_dropout_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -633,9 +635,9 @@ Source: [dropout.c:33](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_elu_local_context ( rt_function_t * f )
@@ -645,10 +647,10 @@ Allocate ELU local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_elu_local_context`](../ml.lm2#L2276):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_elu_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_elu_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -661,9 +663,9 @@ Source: [functions.h:649](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_exp_local_context ( rt_function_t * f )
@@ -675,10 +677,10 @@ Exp
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_exp_local_context`](../ml.lm2#L2282):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_exp_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_exp_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -691,9 +693,9 @@ Source: [exp.c:37](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_flip_local_context ( rt_function_t * f )
@@ -705,10 +707,10 @@ Flip
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_flip_local_context`](../ml.lm2#L2288):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_flip_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_flip_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -721,9 +723,9 @@ Source: [flip.c:37](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_identity_local_context ( rt_function_t * f )
@@ -735,10 +737,10 @@ Identity
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_identity_local_context`](../ml.lm2#L2294):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_identity_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_identity_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -751,9 +753,9 @@ Source: [identity.c:34](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_leaky_relu_local_context ( rt_function_t * f )
@@ -765,10 +767,10 @@ LeakyReLU
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_leaky_relu_local_context`](../ml.lm2#L2300):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_leaky_relu_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_leaky_relu_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -781,9 +783,9 @@ Source: [leakyrelu.c:27](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_log_local_context ( rt_function_t * f )
@@ -795,10 +797,10 @@ Log
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_log_local_context`](../ml.lm2#L2306):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_log_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_log_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -811,9 +813,9 @@ Source: [log.c:36](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_matrix_diag_local_context ( rt_function_t * f )
@@ -825,10 +827,10 @@ MatrixDiag
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_matrix_diag_local_context`](../ml.lm2#L2312):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -841,9 +843,9 @@ Source: [matrix_diag.c:35](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_matrix_diag_part_local_context ( rt_function_t * f )
@@ -855,10 +857,10 @@ MatrixDiag
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_matrix_diag_part_local_context`](../ml.lm2#L2318):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_part_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_part_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -871,9 +873,9 @@ Source: [matrix_diag_part.c:35](https://github.com/sony/nnabla-c-runtime/blob/8c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_max_pooling_local_context ( rt_function_t * f )
@@ -883,10 +885,10 @@ Allocate MaxPooling local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_max_pooling_local_context`](../ml.lm2#L2324):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_max_pooling_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_max_pooling_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -899,9 +901,9 @@ Source: [functions.h:392](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_maximum2_local_context ( rt_function_t * f )
@@ -913,10 +915,10 @@ Maximum2
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_maximum2_local_context`](../ml.lm2#L2330):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_maximum2_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_maximum2_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -929,9 +931,9 @@ Source: [maximum2.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_maximum_scalar_local_context ( rt_function_t * f )
@@ -943,10 +945,10 @@ MaximumScalar
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_maximum_scalar_local_context`](../ml.lm2#L2336):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_maximum_scalar_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_maximum_scalar_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -959,9 +961,9 @@ Source: [maximum_scalar.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_mean_subtraction_local_context ( rt_function_t * f )
@@ -973,10 +975,10 @@ MeanSubtraction
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_mean_subtraction_local_context`](../ml.lm2#L2342):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_mean_subtraction_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_mean_subtraction_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -989,9 +991,9 @@ Source: [mean_subtraction.c:27](https://github.com/sony/nnabla-c-runtime/blob/8c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_minimum2_local_context ( rt_function_t * f )
@@ -1003,10 +1005,10 @@ Minimum2
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_minimum2_local_context`](../ml.lm2#L2348):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_minimum2_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_minimum2_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1019,9 +1021,9 @@ Source: [minimum2.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_minimum_scalar_local_context ( rt_function_t * f )
@@ -1033,10 +1035,10 @@ MinimumScalar
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_minimum_scalar_local_context`](../ml.lm2#L2354):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_minimum_scalar_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_minimum_scalar_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1049,9 +1051,9 @@ Source: [minimum_scalar.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_mul2_local_context ( rt_function_t * f )
@@ -1063,10 +1065,10 @@ Mul2
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_mul2_local_context`](../ml.lm2#L2360):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_mul2_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_mul2_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1079,9 +1081,9 @@ Source: [mul2.c:28](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_mul_scalar_local_context ( rt_function_t * f )
@@ -1093,10 +1095,10 @@ MulScalar
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_mul_scalar_local_context`](../ml.lm2#L2366):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_mul_scalar_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_mul_scalar_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1109,9 +1111,9 @@ Source: [mul_scalar.c:27](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_pad_local_context ( rt_function_t * f )
@@ -1123,10 +1125,10 @@ Pad
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_pad_local_context`](../ml.lm2#L2372):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_pad_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_pad_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1139,9 +1141,9 @@ Source: [pad.c:39](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_pow2_local_context ( rt_function_t * f )
@@ -1153,10 +1155,10 @@ Pow2
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_pow2_local_context`](../ml.lm2#L2378):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_pow2_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_pow2_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1169,9 +1171,9 @@ Source: [pow2.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_pow_scalar_local_context ( rt_function_t * f )
@@ -1183,10 +1185,10 @@ PowScalar
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_pow_scalar_local_context`](../ml.lm2#L2384):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_pow_scalar_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_pow_scalar_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1199,9 +1201,9 @@ Source: [pow_scalar.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_prelu_local_context ( rt_function_t * f )
@@ -1213,10 +1215,10 @@ PRelu
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_prelu_local_context`](../ml.lm2#L2390):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_prelu_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_prelu_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1229,9 +1231,9 @@ Source: [prelu.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_r_div_scalar_local_context ( rt_function_t * f )
@@ -1243,10 +1245,10 @@ RDivScalar
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_r_div_scalar_local_context`](../ml.lm2#L2396):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_r_div_scalar_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_r_div_scalar_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1259,9 +1261,9 @@ Source: [r_div_scalar.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_r_pow_scalar_local_context ( rt_function_t * f )
@@ -1273,10 +1275,10 @@ RPowScalar
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_r_pow_scalar_local_context`](../ml.lm2#L2402):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_r_pow_scalar_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_r_pow_scalar_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1289,9 +1291,9 @@ Source: [r_pow_scalar.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_r_sub_scalar_local_context ( rt_function_t * f )
@@ -1303,10 +1305,10 @@ RSubScalar
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_r_sub_scalar_local_context`](../ml.lm2#L2408):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_r_sub_scalar_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_r_sub_scalar_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1319,9 +1321,9 @@ Source: [r_sub_scalar.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_relu_local_context ( rt_function_t * f )
@@ -1333,10 +1335,10 @@ Relu
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_relu_local_context`](../ml.lm2#L2414):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_relu_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_relu_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1349,9 +1351,9 @@ Source: [relu.c:40](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_reshape_local_context ( rt_function_t * f )
@@ -1363,10 +1365,10 @@ Reshape
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_reshape_local_context`](../ml.lm2#L2420):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_reshape_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_reshape_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1379,9 +1381,9 @@ Source: [reshape.c:37](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_round_local_context ( rt_function_t * f )
@@ -1393,10 +1395,10 @@ Round
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_round_local_context`](../ml.lm2#L2426):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_round_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_round_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1409,9 +1411,9 @@ Source: [round.c:36](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_selu_local_context ( rt_function_t * f )
@@ -1421,10 +1423,10 @@ Allocate SELU local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_selu_local_context`](../ml.lm2#L2432):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_selu_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_selu_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1437,9 +1439,9 @@ Source: [functions.h:669](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_shift_local_context ( rt_function_t * f )
@@ -1451,10 +1453,10 @@ Shift
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_shift_local_context`](../ml.lm2#L2438):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_shift_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_shift_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1467,9 +1469,9 @@ Source: [shift.c:44](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_sigmoid_local_context ( rt_function_t * f )
@@ -1485,10 +1487,10 @@ Sigmoid
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_sigmoid_local_context`](../ml.lm2#L2444):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_sigmoid_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_sigmoid_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1501,9 +1503,9 @@ Source: [sigmoid.c:37](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_sign_local_context ( rt_function_t * f )
@@ -1515,10 +1517,10 @@ Sign
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_sign_local_context`](../ml.lm2#L2450):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_sign_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_sign_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1531,9 +1533,9 @@ Source: [sign.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_slice_local_context ( rt_function_t * f )
@@ -1545,10 +1547,10 @@ Slice
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_slice_local_context`](../ml.lm2#L2456):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_slice_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_slice_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1561,9 +1563,9 @@ Source: [slice.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_softmax_local_context ( rt_function_t * f )
@@ -1573,10 +1575,10 @@ Allocate Softmax local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_softmax_local_context`](../ml.lm2#L2462):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_softmax_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_softmax_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1589,9 +1591,9 @@ Source: [functions.h:611](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_split_local_context ( rt_function_t * f )
@@ -1603,10 +1605,10 @@ Split
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_split_local_context`](../ml.lm2#L2468):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_split_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_split_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1619,9 +1621,9 @@ Source: [split.c:39](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_stack_local_context ( rt_function_t * f )
@@ -1633,10 +1635,10 @@ Stack
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_stack_local_context`](../ml.lm2#L2474):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_stack_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_stack_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1649,9 +1651,9 @@ Source: [stack.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_sub2_local_context ( rt_function_t * f )
@@ -1663,10 +1665,10 @@ Sub2
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_sub2_local_context`](../ml.lm2#L2480):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_sub2_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_sub2_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1679,9 +1681,9 @@ Source: [sub2.c:28](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_sum_local_context ( rt_function_t * f )
@@ -1693,10 +1695,10 @@ Sum
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_sum_local_context`](../ml.lm2#L2486):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_sum_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_sum_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1709,9 +1711,9 @@ Source: [sum.c:36](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_sum_pooling_local_context ( rt_function_t * f )
@@ -1721,10 +1723,10 @@ Allocate SumPooling local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_sum_pooling_local_context`](../ml.lm2#L2492):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_sum_pooling_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_sum_pooling_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1737,9 +1739,9 @@ Source: [functions.h:453](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_swish_local_context ( rt_function_t * f )
@@ -1751,10 +1753,10 @@ Swish
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_swish_local_context`](../ml.lm2#L2498):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_swish_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_swish_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1767,9 +1769,9 @@ Source: [swish.c:37](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_tanh_local_context ( rt_function_t * f )
@@ -1781,10 +1783,10 @@ Tanh
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_tanh_local_context`](../ml.lm2#L2504):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_tanh_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_tanh_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1797,9 +1799,9 @@ Source: [tanh.c:37](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_transpose_local_context ( rt_function_t * f )
@@ -1811,10 +1813,10 @@ Transpose
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_transpose_local_context`](../ml.lm2#L2510):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_transpose_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_transpose_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1827,9 +1829,9 @@ Source: [transpose.c:40](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t allocate_unpooling_local_context ( rt_function_t * f )
@@ -1839,10 +1841,10 @@ Allocate Unpooling local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`allocate_unpooling_local_context`](../ml.lm2#L2516):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_unpooling_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\allocate_unpooling_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1855,9 +1857,9 @@ Source: [functions.h:473](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_abs ( rt_function_t * f )
@@ -1867,10 +1869,10 @@ Exec Abs
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_abs`](../ml.lm2#L2522):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_abs(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_abs(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1883,9 +1885,9 @@ Source: [functions.h:2226](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_add2 ( rt_function_t * f )
@@ -1895,10 +1897,10 @@ Exec Add2
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_add2`](../ml.lm2#L2528):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_add2(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_add2(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1911,9 +1913,9 @@ Source: [functions.h:1420](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_add_scalar ( rt_function_t * f )
@@ -1923,10 +1925,10 @@ Exec AddScalar
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_add_scalar`](../ml.lm2#L2534):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_add_scalar(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_add_scalar(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1939,9 +1941,9 @@ Source: [functions.h:1561](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_affine ( rt_function_t * f )
@@ -1951,10 +1953,10 @@ Exec Affine
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_affine`](../ml.lm2#L2540):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_affine(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_affine(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1967,9 +1969,9 @@ Source: [functions.h:112](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_average_pooling ( rt_function_t * f )
@@ -1979,10 +1981,10 @@ Exec AveragePooling
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_average_pooling`](../ml.lm2#L2546):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_average_pooling(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_average_pooling(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1995,9 +1997,9 @@ Source: [functions.h:422](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_batch_matmul ( rt_function_t * f )
@@ -2007,10 +2009,10 @@ Exec BatchMatmul
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_batch_matmul`](../ml.lm2#L2552):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_batch_matmul(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_batch_matmul(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2023,9 +2025,9 @@ Source: [functions.h:2285](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_batch_normalization ( rt_function_t * f )
@@ -2035,10 +2037,10 @@ Exec BatchNormalization
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_batch_normalization`](../ml.lm2#L2558):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_batch_normalization(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_batch_normalization(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2051,9 +2053,9 @@ Source: [functions.h:931](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_binary_connect_affine ( rt_function_t * f )
@@ -2063,10 +2065,10 @@ Exec BinaryConnectAffine
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_binary_connect_affine`](../ml.lm2#L2564):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_binary_connect_affine(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_binary_connect_affine(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2079,9 +2081,9 @@ Source: [functions.h:3973](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_binary_connect_convolution ( rt_function_t * f )
@@ -2091,10 +2093,10 @@ Exec BinaryConnectConvolution
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_binary_connect_convolution`](../ml.lm2#L2570):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_binary_connect_convolution(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_binary_connect_convolution(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2107,9 +2109,9 @@ Source: [functions.h:3999](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_binary_sigmoid ( rt_function_t * f )
@@ -2119,10 +2121,10 @@ Exec BinarySigmoid
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_binary_sigmoid`](../ml.lm2#L2576):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_binary_sigmoid(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_binary_sigmoid(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2135,9 +2137,9 @@ Source: [functions.h:3939](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_binary_tanh ( rt_function_t * f )
@@ -2147,10 +2149,10 @@ Exec BinaryTanh
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_binary_tanh`](../ml.lm2#L2582):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_binary_tanh(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_binary_tanh(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2163,9 +2165,9 @@ Source: [functions.h:3952](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_binary_weight_affine ( rt_function_t * f )
@@ -2175,10 +2177,10 @@ Exec BinaryWeightAffine
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_binary_weight_affine`](../ml.lm2#L2588):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_binary_weight_affine(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_binary_weight_affine(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2191,9 +2193,9 @@ Source: [functions.h:4020](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_binary_weight_convolution ( rt_function_t * f )
@@ -2203,10 +2205,10 @@ Exec BinaryWeightConvolution
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_binary_weight_convolution`](../ml.lm2#L2594):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_binary_weight_convolution(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_binary_weight_convolution(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2219,9 +2221,9 @@ Source: [functions.h:4046](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_celu ( rt_function_t * f )
@@ -2235,10 +2237,10 @@ Definition 2.1. CReLU activation, denoted by ρc : R →R2
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_celu`](../ml.lm2#L2600):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_celu(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_celu(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2251,9 +2253,9 @@ Source: [celu.c:88](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_concatenate ( rt_function_t * f )
@@ -2263,10 +2265,10 @@ Exec Concatenate
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_concatenate`](../ml.lm2#L2606):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_concatenate(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_concatenate(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2279,9 +2281,9 @@ Source: [functions.h:2518](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_convolution ( rt_function_t * f )
@@ -2291,10 +2293,10 @@ Exec Convolution
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_convolution`](../ml.lm2#L2612):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_convolution(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_convolution(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2307,9 +2309,9 @@ Source: [functions.h:210](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_crelu ( rt_function_t * f )
@@ -2323,10 +2325,10 @@ Definition 2.1. CReLU activation, denoted by ρc : R →R2
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_crelu`](../ml.lm2#L2618):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_crelu(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_crelu(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2339,9 +2341,9 @@ Source: [crelu.c:89](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_deconvolution ( rt_function_t * f )
@@ -2351,10 +2353,10 @@ Exec Deconvolution
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_deconvolution`](../ml.lm2#L2624):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_deconvolution(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_deconvolution(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2367,9 +2369,9 @@ Source: [functions.h:309](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_depthwise_convolution ( rt_function_t * f )
@@ -2379,10 +2381,10 @@ Exec DepthwiseConvolution
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_depthwise_convolution`](../ml.lm2#L2630):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_depthwise_convolution(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_depthwise_convolution(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2395,9 +2397,9 @@ Source: [functions.h:284](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_div2 ( rt_function_t * f )
@@ -2407,10 +2409,10 @@ Exec Div2
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_div2`](../ml.lm2#L2636):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_div2(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_div2(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2423,9 +2425,9 @@ Source: [functions.h:1522](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_dropout ( rt_function_t * f )
@@ -2435,10 +2437,10 @@ Exec Dropout
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_dropout`](../ml.lm2#L2642):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_dropout(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_dropout(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2451,9 +2453,9 @@ Source: [functions.h:3353](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_elu ( rt_function_t * f )
@@ -2463,10 +2465,10 @@ Exec ELU
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_elu`](../ml.lm2#L2648):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_elu(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_elu(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2479,9 +2481,9 @@ Source: [functions.h:655](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_exp ( rt_function_t * f )
@@ -2491,10 +2493,10 @@ Exec Exp
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_exp`](../ml.lm2#L2654):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_exp(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_exp(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2507,9 +2509,9 @@ Source: [functions.h:2239](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_flip ( rt_function_t * f )
@@ -2519,10 +2521,10 @@ Exec Flip
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_flip`](../ml.lm2#L2660):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_flip(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_flip(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2535,9 +2537,9 @@ Source: [functions.h:2720](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_identity ( rt_function_t * f )
@@ -2547,10 +2549,10 @@ Exec Identity
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_identity`](../ml.lm2#L2666):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_identity(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_identity(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2563,9 +2565,9 @@ Source: [functions.h:2265](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_leaky_relu ( rt_function_t * f )
@@ -2575,10 +2577,10 @@ Exec LeakyReLU
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_leaky_relu`](../ml.lm2#L2672):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_leaky_relu(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_leaky_relu(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2591,9 +2593,9 @@ Source: [functions.h:598](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_log ( rt_function_t * f )
@@ -2603,10 +2605,10 @@ Exec Log
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_log`](../ml.lm2#L2678):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_log(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_log(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2619,9 +2621,9 @@ Source: [functions.h:2252](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_matrix_diag ( rt_function_t * f )
@@ -2631,10 +2633,10 @@ Exec MatrixDiag
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_matrix_diag`](../ml.lm2#L2684):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_matrix_diag(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_matrix_diag(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2647,9 +2649,9 @@ Source: [functions.h:2822](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_matrix_diag_part ( rt_function_t * f )
@@ -2659,10 +2661,10 @@ Exec MatrixDiagPart
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_matrix_diag_part`](../ml.lm2#L2690):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_matrix_diag_part(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_matrix_diag_part(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2675,9 +2677,9 @@ Source: [functions.h:2835](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_max_pooling ( rt_function_t * f )
@@ -2687,10 +2689,10 @@ Exec MaxPooling
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_max_pooling`](../ml.lm2#L2696):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_max_pooling(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_max_pooling(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2703,9 +2705,9 @@ Source: [functions.h:398](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_maximum2 ( rt_function_t * f )
@@ -2715,10 +2717,10 @@ Exec Maximum2
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_maximum2`](../ml.lm2#L2702):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_maximum2(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_maximum2(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2731,9 +2733,9 @@ Source: [functions.h:1709](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_maximum_scalar ( rt_function_t * f )
@@ -2743,10 +2745,10 @@ Exec MaximumScalar
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_maximum_scalar`](../ml.lm2#L2708):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_maximum_scalar(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_maximum_scalar(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2759,9 +2761,9 @@ Source: [functions.h:1747](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_mean_subtraction ( rt_function_t * f )
@@ -2774,10 +2776,10 @@ we do not update running mean any more.
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_mean_subtraction`](../ml.lm2#L2714):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_mean_subtraction(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_mean_subtraction(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2790,9 +2792,9 @@ Source: [mean_subtraction.c:58](https://github.com/sony/nnabla-c-runtime/blob/8c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_minimum2 ( rt_function_t * f )
@@ -2802,10 +2804,10 @@ Exec Minimum2
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_minimum2`](../ml.lm2#L2720):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_minimum2(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_minimum2(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2818,9 +2820,9 @@ Source: [functions.h:1696](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_minimum_scalar ( rt_function_t * f )
@@ -2830,10 +2832,10 @@ Exec MinimumScalar
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_minimum_scalar`](../ml.lm2#L2726):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_minimum_scalar(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_minimum_scalar(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2846,9 +2848,9 @@ Source: [functions.h:1728](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_mul2 ( rt_function_t * f )
@@ -2858,10 +2860,10 @@ Exec Mul2
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_mul2`](../ml.lm2#L2732):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_mul2(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_mul2(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2874,9 +2876,9 @@ Source: [functions.h:1490](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_mul_scalar ( rt_function_t * f )
@@ -2886,10 +2888,10 @@ Exec MulScalar
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_mul_scalar`](../ml.lm2#L2738):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_mul_scalar(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_mul_scalar(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2902,9 +2904,9 @@ Source: [functions.h:1581](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_pad ( rt_function_t * f )
@@ -2914,10 +2916,10 @@ Exec Pad
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_pad`](../ml.lm2#L2744):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_pad(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_pad(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2930,9 +2932,9 @@ Source: [functions.h:2606](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_pow2 ( rt_function_t * f )
@@ -2942,10 +2944,10 @@ Exec Pow2
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_pow2`](../ml.lm2#L2750):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_pow2(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_pow2(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2958,9 +2960,9 @@ Source: [functions.h:1541](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_pow_scalar ( rt_function_t * f )
@@ -2970,10 +2972,10 @@ Exec PowScalar
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_pow_scalar`](../ml.lm2#L2756):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_pow_scalar(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_pow_scalar(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2986,9 +2988,9 @@ Source: [functions.h:1601](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_prelu ( rt_function_t * f )
@@ -2998,10 +3000,10 @@ Exec PReLU
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_prelu`](../ml.lm2#L2762):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_prelu(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_prelu(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3014,9 +3016,9 @@ Source: [functions.h:733](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_r_div_scalar ( rt_function_t * f )
@@ -3026,10 +3028,10 @@ Exec RDivScalar
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_r_div_scalar`](../ml.lm2#L2768):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_r_div_scalar(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_r_div_scalar(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3042,9 +3044,9 @@ Source: [functions.h:1639](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_r_pow_scalar ( rt_function_t * f )
@@ -3054,10 +3056,10 @@ Exec RPowScalar
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_r_pow_scalar`](../ml.lm2#L2774):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_r_pow_scalar(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_r_pow_scalar(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3070,9 +3072,9 @@ Source: [functions.h:1658](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_r_sub_scalar ( rt_function_t * f )
@@ -3082,10 +3084,10 @@ Exec RSubScalar
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_r_sub_scalar`](../ml.lm2#L2780):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_r_sub_scalar(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_r_sub_scalar(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3098,9 +3100,9 @@ Source: [functions.h:1620](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_relu ( rt_function_t * f )
@@ -3110,10 +3112,10 @@ Exec ReLU
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_relu`](../ml.lm2#L2786):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_relu(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_relu(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3126,9 +3128,9 @@ Source: [functions.h:578](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_reshape ( rt_function_t * f )
@@ -3138,10 +3140,10 @@ Exec Reshape
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_reshape`](../ml.lm2#L2792):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_reshape(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_reshape(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3154,9 +3156,9 @@ Source: [functions.h:2789](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_round ( rt_function_t * f )
@@ -3166,10 +3168,10 @@ Exec Round
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_round`](../ml.lm2#L2798):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_round(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_round(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3182,9 +3184,9 @@ Source: [functions.h:2298](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_selu ( rt_function_t * f )
@@ -3194,10 +3196,10 @@ Exec SELU
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_selu`](../ml.lm2#L2804):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_selu(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_selu(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3210,9 +3212,9 @@ Source: [functions.h:675](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_shift ( rt_function_t * f )
@@ -3222,10 +3224,10 @@ Exec Shift
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_shift`](../ml.lm2#L2810):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_shift(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_shift(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3238,9 +3240,9 @@ Source: [functions.h:2747](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_sigmoid ( rt_function_t * f )
@@ -3250,10 +3252,10 @@ Exec Sigmoid
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_sigmoid`](../ml.lm2#L2816):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_sigmoid(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_sigmoid(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3266,9 +3268,9 @@ Source: [functions.h:533](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_sign ( rt_function_t * f )
@@ -3278,10 +3280,10 @@ Exec Sign
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_sign`](../ml.lm2#L2822):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_sign(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_sign(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3294,9 +3296,9 @@ Source: [functions.h:1683](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_slice ( rt_function_t * f )
@@ -3306,10 +3308,10 @@ Exec Slice
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_slice`](../ml.lm2#L2828):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_slice(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_slice(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3322,9 +3324,9 @@ Source: [functions.h:2577](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_softmax ( rt_function_t * f )
@@ -3334,10 +3336,10 @@ Exec Softmax
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_softmax`](../ml.lm2#L2834):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_softmax(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_softmax(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3350,9 +3352,9 @@ Source: [functions.h:617](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_split ( rt_function_t * f )
@@ -3362,10 +3364,10 @@ Exec Split
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_split`](../ml.lm2#L2840):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_split(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_split(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3378,9 +3380,9 @@ Source: [functions.h:2537](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_stack ( rt_function_t * f )
@@ -3390,10 +3392,10 @@ Exec Stack
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_stack`](../ml.lm2#L2846):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_stack(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_stack(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3406,9 +3408,9 @@ Source: [functions.h:2556](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_sub2 ( rt_function_t * f )
@@ -3418,10 +3420,10 @@ Exec Sub2
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_sub2`](../ml.lm2#L2852):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_sub2(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_sub2(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3434,9 +3436,9 @@ Source: [functions.h:1471](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_sum ( rt_function_t * f )
@@ -3446,10 +3448,10 @@ Exec Sum
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_sum`](../ml.lm2#L2858):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_sum(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_sum(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3462,9 +3464,9 @@ Source: [functions.h:1222](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_sum_pooling ( rt_function_t * f )
@@ -3474,10 +3476,10 @@ Exec SumPooling
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_sum_pooling`](../ml.lm2#L2864):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_sum_pooling(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_sum_pooling(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3490,9 +3492,9 @@ Source: [functions.h:459](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_swish ( rt_function_t * f )
@@ -3502,10 +3504,10 @@ Exec Swish
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_swish`](../ml.lm2#L2870):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_swish(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_swish(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3518,9 +3520,9 @@ Source: [functions.h:546](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_tanh ( rt_function_t * f )
@@ -3530,10 +3532,10 @@ Exec Tanh
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_tanh`](../ml.lm2#L2876):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_tanh(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_tanh(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3546,9 +3548,9 @@ Source: [functions.h:559](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_transpose ( rt_function_t * f )
@@ -3558,10 +3560,10 @@ Exec Transpose
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_transpose`](../ml.lm2#L2882):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_transpose(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_transpose(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3574,9 +3576,9 @@ Source: [functions.h:2625](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t exec_unpooling ( rt_function_t * f )
@@ -3586,10 +3588,10 @@ Exec Unpooling
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`exec_unpooling`](../ml.lm2#L2888):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_unpooling(f := input_f)
+ml\nnabla\nnabla_c_runtime\exec_unpooling(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3602,9 +3604,9 @@ Source: [functions.h:479](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_abs_local_context ( rt_function_t * f )
@@ -3614,10 +3616,10 @@ Free Abs local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_abs_local_context`](../ml.lm2#L2894):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_abs_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_abs_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3630,9 +3632,9 @@ Source: [functions.h:2223](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_add2_local_context ( rt_function_t * f )
@@ -3642,10 +3644,10 @@ Free Add2 local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_add2_local_context`](../ml.lm2#L2900):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_add2_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_add2_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3658,9 +3660,9 @@ Source: [functions.h:1417](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_add_scalar_local_context ( rt_function_t * f )
@@ -3670,10 +3672,10 @@ Free AddScalar local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_add_scalar_local_context`](../ml.lm2#L2906):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_add_scalar_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_add_scalar_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3686,9 +3688,9 @@ Source: [functions.h:1558](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_affine_local_context ( rt_function_t * f )
@@ -3698,10 +3700,10 @@ Free Affine local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_affine_local_context`](../ml.lm2#L2912):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_affine_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_affine_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3714,9 +3716,9 @@ Source: [functions.h:109](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_average_pooling_local_context ( rt_function_t * f )
@@ -3726,10 +3728,10 @@ Free AveragePooling local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_average_pooling_local_context`](../ml.lm2#L2918):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_average_pooling_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_average_pooling_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3742,9 +3744,9 @@ Source: [functions.h:419](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_batch_matmul_local_context ( rt_function_t * f )
@@ -3754,10 +3756,10 @@ Free BatchMatmul local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_batch_matmul_local_context`](../ml.lm2#L2924):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_batch_matmul_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_batch_matmul_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3770,9 +3772,9 @@ Source: [functions.h:2282](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_batch_normalization_local_context ( rt_function_t * f )
@@ -3782,10 +3784,10 @@ Free BatchNormalization local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_batch_normalization_local_context`](../ml.lm2#L2930):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_batch_normalization_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_batch_normalization_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3798,9 +3800,9 @@ Source: [functions.h:928](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_binary_connect_affine_local_context ( rt_function_t * f )
@@ -3810,10 +3812,10 @@ Free BinaryConnectAffine local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_binary_connect_affine_local_context`](../ml.lm2#L2936):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_binary_connect_affine_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_binary_connect_affine_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3826,9 +3828,9 @@ Source: [functions.h:3970](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_binary_connect_convolution_local_context ( rt_function_t * f )
@@ -3838,10 +3840,10 @@ Free BinaryConnectConvolution local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_binary_connect_convolution_local_context`](../ml.lm2#L2942):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_binary_connect_convolution_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_binary_connect_convolution_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3854,9 +3856,9 @@ Source: [functions.h:3995](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_binary_sigmoid_local_context ( rt_function_t * f )
@@ -3866,10 +3868,10 @@ Free BinarySigmoid local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_binary_sigmoid_local_context`](../ml.lm2#L2948):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_binary_sigmoid_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_binary_sigmoid_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3882,9 +3884,9 @@ Source: [functions.h:3936](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_binary_tanh_local_context ( rt_function_t * f )
@@ -3894,10 +3896,10 @@ Free BinaryTanh local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_binary_tanh_local_context`](../ml.lm2#L2954):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_binary_tanh_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_binary_tanh_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3910,9 +3912,9 @@ Source: [functions.h:3949](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_binary_weight_affine_local_context ( rt_function_t * f )
@@ -3922,10 +3924,10 @@ Free BinaryWeightAffine local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_binary_weight_affine_local_context`](../ml.lm2#L2960):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_binary_weight_affine_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_binary_weight_affine_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3938,9 +3940,9 @@ Source: [functions.h:4017](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_binary_weight_convolution_local_context ( rt_function_t * f )
@@ -3950,10 +3952,10 @@ Free BinaryWeightConvolution local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_binary_weight_convolution_local_context`](../ml.lm2#L2966):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_binary_weight_convolution_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_binary_weight_convolution_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3966,9 +3968,9 @@ Source: [functions.h:4042](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_celu_local_context ( rt_function_t * f )
@@ -3978,10 +3980,10 @@ Free CELU local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_celu_local_context`](../ml.lm2#L2972):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_celu_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_celu_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3994,9 +3996,9 @@ Source: [functions.h:711](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_concatenate_local_context ( rt_function_t * f )
@@ -4006,10 +4008,10 @@ Free Concatenate local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_concatenate_local_context`](../ml.lm2#L2978):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_concatenate_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_concatenate_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4022,9 +4024,9 @@ Source: [functions.h:2515](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_convolution_local_context ( rt_function_t * f )
@@ -4034,10 +4036,10 @@ Free Convolution local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_convolution_local_context`](../ml.lm2#L2984):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_convolution_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_convolution_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4050,9 +4052,9 @@ Source: [functions.h:207](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_crelu_local_context ( rt_function_t * f )
@@ -4062,10 +4064,10 @@ Free CReLU local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_crelu_local_context`](../ml.lm2#L2990):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_crelu_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_crelu_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4078,9 +4080,9 @@ Source: [functions.h:691](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_deconvolution_local_context ( rt_function_t * f )
@@ -4090,10 +4092,10 @@ Free Deconvolution local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_deconvolution_local_context`](../ml.lm2#L2996):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_deconvolution_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_deconvolution_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4106,9 +4108,9 @@ Source: [functions.h:306](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_depthwise_convolution_local_context ( rt_function_t * f )
@@ -4118,10 +4120,10 @@ Free DepthwiseConvolution local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_depthwise_convolution_local_context`](../ml.lm2#L3002):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_depthwise_convolution_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_depthwise_convolution_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4134,9 +4136,9 @@ Source: [functions.h:281](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_div2_local_context ( rt_function_t * f )
@@ -4146,10 +4148,10 @@ Free Div2 local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_div2_local_context`](../ml.lm2#L3008):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_div2_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_div2_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4162,9 +4164,9 @@ Source: [functions.h:1519](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_dropout_local_context ( rt_function_t * f )
@@ -4174,10 +4176,10 @@ Free Dropout local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_dropout_local_context`](../ml.lm2#L3014):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_dropout_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_dropout_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4190,9 +4192,9 @@ Source: [functions.h:3350](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_elu_local_context ( rt_function_t * f )
@@ -4202,10 +4204,10 @@ Free ELU local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_elu_local_context`](../ml.lm2#L3020):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_elu_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_elu_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4218,9 +4220,9 @@ Source: [functions.h:652](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_exp_local_context ( rt_function_t * f )
@@ -4230,10 +4232,10 @@ Free Exp local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_exp_local_context`](../ml.lm2#L3026):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_exp_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_exp_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4246,9 +4248,9 @@ Source: [functions.h:2236](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_flip_local_context ( rt_function_t * f )
@@ -4258,10 +4260,10 @@ Free Flip local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_flip_local_context`](../ml.lm2#L3032):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_flip_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_flip_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4274,9 +4276,9 @@ Source: [functions.h:2717](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_identity_local_context ( rt_function_t * f )
@@ -4286,10 +4288,10 @@ Free Identity local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_identity_local_context`](../ml.lm2#L3038):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_identity_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_identity_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4302,9 +4304,9 @@ Source: [functions.h:2262](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_leaky_relu_local_context ( rt_function_t * f )
@@ -4314,10 +4316,10 @@ Free LeakyReLU local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_leaky_relu_local_context`](../ml.lm2#L3044):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_leaky_relu_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_leaky_relu_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4330,9 +4332,9 @@ Source: [functions.h:595](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_log_local_context ( rt_function_t * f )
@@ -4342,10 +4344,10 @@ Free Log local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_log_local_context`](../ml.lm2#L3050):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_log_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_log_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4358,9 +4360,9 @@ Source: [functions.h:2249](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_matrix_diag_local_context ( rt_function_t * f )
@@ -4370,10 +4372,10 @@ Free MatrixDiag local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_matrix_diag_local_context`](../ml.lm2#L3056):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_matrix_diag_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_matrix_diag_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4386,9 +4388,9 @@ Source: [functions.h:2819](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_matrix_diag_part_local_context ( rt_function_t * f )
@@ -4398,10 +4400,10 @@ Free MatrixDiagPart local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_matrix_diag_part_local_context`](../ml.lm2#L3062):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_matrix_diag_part_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_matrix_diag_part_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4414,9 +4416,9 @@ Source: [functions.h:2832](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_max_pooling_local_context ( rt_function_t * f )
@@ -4426,10 +4428,10 @@ Free MaxPooling local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_max_pooling_local_context`](../ml.lm2#L3068):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_max_pooling_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_max_pooling_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4442,9 +4444,9 @@ Source: [functions.h:395](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_maximum2_local_context ( rt_function_t * f )
@@ -4454,10 +4456,10 @@ Free Maximum2 local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_maximum2_local_context`](../ml.lm2#L3074):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_maximum2_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_maximum2_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4470,9 +4472,9 @@ Source: [functions.h:1706](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_maximum_scalar_local_context ( rt_function_t * f )
@@ -4482,10 +4484,10 @@ Free MaximumScalar local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_maximum_scalar_local_context`](../ml.lm2#L3080):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_maximum_scalar_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_maximum_scalar_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4498,9 +4500,9 @@ Source: [functions.h:1744](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_mean_subtraction_local_context ( rt_function_t * f )
@@ -4510,10 +4512,10 @@ Free MeanSubtraction local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_mean_subtraction_local_context`](../ml.lm2#L3086):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_mean_subtraction_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_mean_subtraction_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4526,9 +4528,9 @@ Source: [functions.h:1160](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_minimum2_local_context ( rt_function_t * f )
@@ -4538,10 +4540,10 @@ Free Minimum2 local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_minimum2_local_context`](../ml.lm2#L3092):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_minimum2_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_minimum2_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4554,9 +4556,9 @@ Source: [functions.h:1693](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_minimum_scalar_local_context ( rt_function_t * f )
@@ -4566,10 +4568,10 @@ Free MinimumScalar local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_minimum_scalar_local_context`](../ml.lm2#L3098):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_minimum_scalar_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_minimum_scalar_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4582,9 +4584,9 @@ Source: [functions.h:1725](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_mul2_local_context ( rt_function_t * f )
@@ -4594,10 +4596,10 @@ Free Mul2 local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_mul2_local_context`](../ml.lm2#L3104):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_mul2_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_mul2_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4610,9 +4612,9 @@ Source: [functions.h:1487](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_mul_scalar_local_context ( rt_function_t * f )
@@ -4622,10 +4624,10 @@ Free MulScalar local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_mul_scalar_local_context`](../ml.lm2#L3110):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_mul_scalar_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_mul_scalar_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4638,9 +4640,9 @@ Source: [functions.h:1578](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_pad_local_context ( rt_function_t * f )
@@ -4650,10 +4652,10 @@ Free Pad local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_pad_local_context`](../ml.lm2#L3116):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_pad_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_pad_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4666,9 +4668,9 @@ Source: [functions.h:2603](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_pow2_local_context ( rt_function_t * f )
@@ -4678,10 +4680,10 @@ Free Pow2 local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_pow2_local_context`](../ml.lm2#L3122):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_pow2_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_pow2_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4694,9 +4696,9 @@ Source: [functions.h:1538](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_pow_scalar_local_context ( rt_function_t * f )
@@ -4706,10 +4708,10 @@ Free PowScalar local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_pow_scalar_local_context`](../ml.lm2#L3128):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_pow_scalar_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_pow_scalar_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4722,9 +4724,9 @@ Source: [functions.h:1598](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_prelu_local_context ( rt_function_t * f )
@@ -4734,10 +4736,10 @@ Free PReLU local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_prelu_local_context`](../ml.lm2#L3134):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_prelu_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_prelu_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4750,9 +4752,9 @@ Source: [functions.h:730](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_r_div_scalar_local_context ( rt_function_t * f )
@@ -4762,10 +4764,10 @@ Free RDivScalar local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_r_div_scalar_local_context`](../ml.lm2#L3140):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_r_div_scalar_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_r_div_scalar_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4778,9 +4780,9 @@ Source: [functions.h:1636](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_r_pow_scalar_local_context ( rt_function_t * f )
@@ -4790,10 +4792,10 @@ Free RPowScalar local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_r_pow_scalar_local_context`](../ml.lm2#L3146):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_r_pow_scalar_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_r_pow_scalar_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4806,9 +4808,9 @@ Source: [functions.h:1655](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_r_sub_scalar_local_context ( rt_function_t * f )
@@ -4818,10 +4820,10 @@ Free RSubScalar local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_r_sub_scalar_local_context`](../ml.lm2#L3152):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_r_sub_scalar_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_r_sub_scalar_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4834,9 +4836,9 @@ Source: [functions.h:1617](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_relu_local_context ( rt_function_t * f )
@@ -4846,10 +4848,10 @@ Free ReLU local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_relu_local_context`](../ml.lm2#L3158):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_relu_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_relu_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4862,9 +4864,9 @@ Source: [functions.h:575](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_reshape_local_context ( rt_function_t * f )
@@ -4874,10 +4876,10 @@ Free Reshape local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_reshape_local_context`](../ml.lm2#L3164):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_reshape_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_reshape_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4890,9 +4892,9 @@ Source: [functions.h:2786](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_round_local_context ( rt_function_t * f )
@@ -4902,10 +4904,10 @@ Free Round local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_round_local_context`](../ml.lm2#L3170):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_round_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_round_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4918,9 +4920,9 @@ Source: [functions.h:2295](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_selu_local_context ( rt_function_t * f )
@@ -4930,10 +4932,10 @@ Free SELU local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_selu_local_context`](../ml.lm2#L3176):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_selu_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_selu_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4946,9 +4948,9 @@ Source: [functions.h:672](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_shift_local_context ( rt_function_t * f )
@@ -4958,10 +4960,10 @@ Free Shift local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_shift_local_context`](../ml.lm2#L3182):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_shift_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_shift_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4974,9 +4976,9 @@ Source: [functions.h:2744](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_sigmoid_local_context ( rt_function_t * f )
@@ -4986,10 +4988,10 @@ Free Sigmoid local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_sigmoid_local_context`](../ml.lm2#L3188):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_sigmoid_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_sigmoid_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5002,9 +5004,9 @@ Source: [functions.h:530](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_sign_local_context ( rt_function_t * f )
@@ -5014,10 +5016,10 @@ Free Sign local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_sign_local_context`](../ml.lm2#L3194):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_sign_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_sign_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5030,9 +5032,9 @@ Source: [functions.h:1680](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_slice_local_context ( rt_function_t * f )
@@ -5042,10 +5044,10 @@ Free Slice local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_slice_local_context`](../ml.lm2#L3200):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_slice_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_slice_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5058,9 +5060,9 @@ Source: [functions.h:2574](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_softmax_local_context ( rt_function_t * f )
@@ -5070,10 +5072,10 @@ Free Softmax local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_softmax_local_context`](../ml.lm2#L3206):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_softmax_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_softmax_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5086,9 +5088,9 @@ Source: [functions.h:614](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_split_local_context ( rt_function_t * f )
@@ -5098,10 +5100,10 @@ Free Split local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_split_local_context`](../ml.lm2#L3212):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_split_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_split_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5114,9 +5116,9 @@ Source: [functions.h:2534](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_stack_local_context ( rt_function_t * f )
@@ -5126,10 +5128,10 @@ Free Stack local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_stack_local_context`](../ml.lm2#L3218):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_stack_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_stack_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5142,9 +5144,9 @@ Source: [functions.h:2553](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_sub2_local_context ( rt_function_t * f )
@@ -5154,10 +5156,10 @@ Free Sub2 local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_sub2_local_context`](../ml.lm2#L3224):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_sub2_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_sub2_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5170,9 +5172,9 @@ Source: [functions.h:1468](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_sum_local_context ( rt_function_t * f )
@@ -5182,10 +5184,10 @@ Free Sum local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_sum_local_context`](../ml.lm2#L3230):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_sum_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_sum_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5198,9 +5200,9 @@ Source: [functions.h:1219](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_sum_pooling_local_context ( rt_function_t * f )
@@ -5210,10 +5212,10 @@ Free SumPooling local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_sum_pooling_local_context`](../ml.lm2#L3236):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_sum_pooling_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_sum_pooling_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5226,9 +5228,9 @@ Source: [functions.h:456](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_swish_local_context ( rt_function_t * f )
@@ -5238,10 +5240,10 @@ Free Swish local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_swish_local_context`](../ml.lm2#L3242):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_swish_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_swish_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5254,9 +5256,9 @@ Source: [functions.h:543](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_tanh_local_context ( rt_function_t * f )
@@ -5266,10 +5268,10 @@ Free Tanh local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_tanh_local_context`](../ml.lm2#L3248):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_tanh_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_tanh_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5282,9 +5284,9 @@ Source: [functions.h:556](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_transpose_local_context ( rt_function_t * f )
@@ -5294,10 +5296,10 @@ Free Transpose local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_transpose_local_context`](../ml.lm2#L3254):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_transpose_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_transpose_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5310,9 +5312,9 @@ Source: [functions.h:2622](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `rt_function_t *` | Parameter of the source C declaration. |
+| `f` | `@c.rt_function_t` | — |
 
 ```c
 rt_function_error_t free_unpooling_local_context ( rt_function_t * f )
@@ -5322,10 +5324,10 @@ Free Unpooling local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape:**
+**Call shape [`free_unpooling_local_context`](../ml.lm2#L3260):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_unpooling_local_context(f := input_f)
+ml\nnabla\nnabla_c_runtime\free_unpooling_local_context(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5338,11 +5340,11 @@ Source: [functions.h:476](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `rt_context_pointer` | Parameter of the source C declaration. |
-| `data` | `void *` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
+| `context` | `c.rt_context_pointer` | — |
+| `data` | `@` | — |
+| `size` | `size_t` | — |
 
 ```c
 int lmx_nnabla_initialize_nnb ( rt_context_pointer context , void * data , size_t size )
@@ -5350,10 +5352,10 @@ int lmx_nnabla_initialize_nnb ( rt_context_pointer context , void * data , size_
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_nnabla_initialize_nnb`](../ml.lm2#L1966):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\lmx_nnabla_initialize_nnb(context := input_context; data := input_data; size := input_size)
+ml\nnabla\nnabla_c_runtime\lmx_nnabla_initialize_nnb(input_context input_data input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5368,10 +5370,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const void *` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
+| `data` | `c.lmx_nnabla_c_runtime_nnabla_c_runtime_readonly_void_8f837bc70a` | — |
+| `size` | `size_t` | — |
 
 ```c
 int lmx_nnabla_validate_nnb ( const void * data , size_t size )
@@ -5379,10 +5381,10 @@ int lmx_nnabla_validate_nnb ( const void * data , size_t size )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_nnabla_validate_nnb`](../ml.lm2#L1936):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\lmx_nnabla_validate_nnb(data := input_data; size := input_size)
+ml\nnabla\nnabla_c_runtime\lmx_nnabla_validate_nnb(input_data input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5397,11 +5399,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `rt_context_pointer` | [in] |
-| `type` | `nn_function_type_t` | [in] |
-| `allocate_local_context` | `rt_return_value_t ( * ) ( nn_network_t * net , void * function_context )` | [in] |
+| `context` | `c.rt_context_pointer` | [in] |
+| `type` | `c.nn_function_type_t` | [in] |
+| `allocate_local_context` | `c.lmx_nnabla_c_runtime_nnabla_c_runtime_rt_return_value_t_nn_network_t_net_void_function_d01f2028ae` | [in] |
 
 ```c
 rt_return_value_t rt_add_callback ( rt_context_pointer context , nn_function_type_t type , rt_return_value_t ( * allocate_local_context ) ( nn_network_t * net , void * function_context ) )
@@ -5411,10 +5413,10 @@ Add callback function to runtime context.
 
 **Result:** `rt_return_value_t`
 
-**Call shape:**
+**Call shape [`rt_add_callback`](../ml.lm2#L1952):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_add_callback(context := input_context; type := input_type; allocate_local_context := input_allocate_local_context)
+ml\nnabla\nnabla_c_runtime\rt_add_callback(input_context input_type input_allocate_local_context)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5427,9 +5429,9 @@ Source: [runtime.h:159](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `rt_context_pointer *` | [out] Pointer to created context. It must be freed by @ref rt_free_context() |
+| `context` | `@c.rt_context_pointer` | [out] Pointer to created context. It must be freed by @ref rt_free_context() |
 
 ```c
 rt_return_value_t rt_allocate_context ( rt_context_pointer * context )
@@ -5439,10 +5441,10 @@ Create runtime context. In this function only allocates runtime context. You mus
 
 **Result:** `rt_return_value_t`
 
-**Call shape:**
+**Call shape [`rt_allocate_context`](../ml.lm2#L2132):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_allocate_context(context := input_context)
+ml\nnabla\nnabla_c_runtime\rt_allocate_context(input_context)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5465,7 +5467,7 @@ return c runtime version string
 
 **Native result:** `const char * const`.
 
-**Call shape:**
+**Call shape [`rt_c_runtime_version`](../ml.lm2#L2098):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_c_runtime_version()
@@ -5481,9 +5483,9 @@ Source: [runtime.h:316](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `rt_context_pointer` | [in] |
+| `context` | `c.rt_context_pointer` | [in] |
 
 ```c
 rt_return_value_t rt_forward ( rt_context_pointer context )
@@ -5493,10 +5495,10 @@ Execute feed forward calculation.
 
 **Result:** `rt_return_value_t`
 
-**Call shape:**
+**Call shape [`rt_forward`](../ml.lm2#L1906):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_forward(context := input_context)
+ml\nnabla\nnabla_c_runtime\rt_forward(input_context)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5509,9 +5511,9 @@ Source: [runtime.h:292](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `rt_context_pointer *` | [in] |
+| `context` | `@c.rt_context_pointer` | [in] |
 
 ```c
 rt_return_value_t rt_free_context ( rt_context_pointer * context )
@@ -5521,10 +5523,10 @@ Free context.
 
 **Result:** `rt_return_value_t`
 
-**Call shape:**
+**Call shape [`rt_free_context`](../ml.lm2#L2139):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_free_context(context := input_context)
+ml\nnabla\nnabla_c_runtime\rt_free_context(input_context)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5537,10 +5539,10 @@ Source: [runtime.h:205](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `rt_context_pointer` | [out] Pointer to created context. It must be freed by @ref rt_free_context() |
-| `network` | `nn_network_t *` | [in] |
+| `context` | `c.rt_context_pointer` | [out] Pointer to created context. It must be freed by @ref rt_free_context() |
+| `network` | `@c.nn_network_t` | [in] |
 
 ```c
 rt_return_value_t rt_initialize_context ( rt_context_pointer context , nn_network_t * network )
@@ -5573,10 +5575,10 @@ endif
 
 **Result:** `rt_return_value_t`
 
-**Call shape:**
+**Call shape [`rt_initialize_context`](../ml.lm2#L1981):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_initialize_context(context := input_context; network := input_network)
+ml\nnabla\nnabla_c_runtime\rt_initialize_context(input_context input_network)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5589,9 +5591,9 @@ Source: [runtime.h:169](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `rt_context_pointer` | [in] |
+| `context` | `c.rt_context_pointer` | [in] |
 | `index` | `size_t` | [in] |
 
 ```c
@@ -5602,10 +5604,10 @@ Get input buffer at index NOTE: This function may use for debug purpose.
 
 **Result:** pointer
 
-**Call shape:**
+**Call shape [`rt_input_buffer`](../ml.lm2#L2032):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_input_buffer(context := input_context; index := input_index)
+ml\nnabla\nnabla_c_runtime\rt_input_buffer(input_context input_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5618,9 +5620,9 @@ Source: [runtime.h:235](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `rt_context_pointer` | [in] |
+| `context` | `c.rt_context_pointer` | [in] |
 | `index` | `size_t` | [in] |
 
 ```c
@@ -5631,10 +5633,10 @@ Get dimension of input data at index
 
 **Result:** Dimension size
 
-**Call shape:**
+**Call shape [`rt_input_dimension`](../ml.lm2#L1995):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_input_dimension(context := input_context; index := input_index)
+ml\nnabla\nnabla_c_runtime\rt_input_dimension(input_context input_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5647,9 +5649,9 @@ Source: [runtime.h:221](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `rt_context_pointer` | [in] |
+| `context` | `c.rt_context_pointer` | [in] |
 | `index` | `size_t` | [in] |
 | `shape_index` | `size_t` | [in] |
 
@@ -5661,10 +5663,10 @@ Shape size at shape_index.
 
 **Result:** Size
 
-**Call shape:**
+**Call shape [`rt_input_shape`](../ml.lm2#L2079):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_input_shape(context := input_context; index := input_index; shape_index := input_shape_index)
+ml\nnabla\nnabla_c_runtime\rt_input_shape(input_context input_index input_shape_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5677,9 +5679,9 @@ Source: [runtime.h:227](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `rt_context_pointer` | [in] |
+| `context` | `c.rt_context_pointer` | [in] |
 | `index` | `size_t` | [in] |
 
 ```c
@@ -5690,10 +5692,10 @@ Size of input data at index
 
 **Result:** Size of data
 
-**Call shape:**
+**Call shape [`rt_input_size`](../ml.lm2#L2003):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_input_size(context := input_context; index := input_index)
+ml\nnabla\nnabla_c_runtime\rt_input_size(input_context input_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5706,9 +5708,9 @@ Source: [runtime.h:215](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `rt_context_pointer` | [in] |
+| `context` | `c.rt_context_pointer` | [in] |
 | `index` | `size_t` | [in] |
 
 ```c
@@ -5719,10 +5721,10 @@ Get input variable description at index This function obtains variable descripti
 
 **Result:** pointer to variable description.
 
-**Call shape:**
+**Call shape [`rt_input_variable`](../ml.lm2#L2054):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_input_variable(context := input_context; index := input_index)
+ml\nnabla\nnabla_c_runtime\rt_input_variable(input_context input_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5745,7 +5747,7 @@ return nnabla version string
 
 **Native result:** `const char * const`.
 
-**Call shape:**
+**Call shape [`rt_nnabla_version`](../ml.lm2#L2104):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_nnabla_version()
@@ -5771,7 +5773,7 @@ return nnb revision
 
 **Native result:** `const char * const`.
 
-**Call shape:**
+**Call shape [`rt_nnb_revision`](../ml.lm2#L2110):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_nnb_revision()
@@ -5805,7 +5807,7 @@ ml\nnabla\nnabla_c_runtime\rt_nnb_version()
 
 Source-grounded example from the component help. Expected result: 3. Execution: NOT_RUN.
 
-**Call shape:**
+**Call shape [`rt_nnb_version`](../ml.lm2#L2119):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_nnb_version()
@@ -5821,9 +5823,9 @@ Source: [runtime.h:319](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `rt_context_pointer` | [in] |
+| `context` | `c.rt_context_pointer` | [in] |
 
 ```c
 int rt_num_of_input ( rt_context_pointer context )
@@ -5833,10 +5835,10 @@ Get number of network inputs.
 
 **Result:** Number of inputs
 
-**Call shape:**
+**Call shape [`rt_num_of_input`](../ml.lm2#L1917):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_num_of_input(context := input_context)
+ml\nnabla\nnabla_c_runtime\rt_num_of_input(input_context)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5849,9 +5851,9 @@ Source: [runtime.h:210](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `rt_context_pointer` | [in] |
+| `context` | `c.rt_context_pointer` | [in] |
 
 ```c
 int rt_num_of_output ( rt_context_pointer context )
@@ -5861,10 +5863,10 @@ Get number of network outputs.
 
 **Result:** Number of outputs
 
-**Call shape:**
+**Call shape [`rt_num_of_output`](../ml.lm2#L1924):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_num_of_output(context := input_context)
+ml\nnabla\nnabla_c_runtime\rt_num_of_output(input_context)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5877,9 +5879,9 @@ Source: [runtime.h:242](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `rt_context_pointer` | [in] |
+| `context` | `c.rt_context_pointer` | [in] |
 | `index` | `size_t` | [in] |
 
 ```c
@@ -5890,10 +5892,10 @@ Get output buffer at index NOTE: This function may use for debug purpose.
 
 **Result:** pointer
 
-**Call shape:**
+**Call shape [`rt_output_buffer`](../ml.lm2#L2040):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_output_buffer(context := input_context; index := input_index)
+ml\nnabla\nnabla_c_runtime\rt_output_buffer(input_context input_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5906,9 +5908,9 @@ Source: [runtime.h:267](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `rt_context_pointer` | [in] |
+| `context` | `c.rt_context_pointer` | [in] |
 | `index` | `size_t` | [in] |
 
 ```c
@@ -5919,10 +5921,10 @@ Get dimension of output data at index
 
 **Result:** Dimension size
 
-**Call shape:**
+**Call shape [`rt_output_dimension`](../ml.lm2#L2011):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_output_dimension(context := input_context; index := input_index)
+ml\nnabla\nnabla_c_runtime\rt_output_dimension(input_context input_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5935,9 +5937,9 @@ Source: [runtime.h:253](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `rt_context_pointer` | [in] |
+| `context` | `c.rt_context_pointer` | [in] |
 | `index` | `size_t` | [in] |
 | `shape_index` | `size_t` | [in] |
 
@@ -5949,10 +5951,10 @@ Shape size at shape_index.
 
 **Result:** Size
 
-**Call shape:**
+**Call shape [`rt_output_shape`](../ml.lm2#L2088):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_output_shape(context := input_context; index := input_index; shape_index := input_shape_index)
+ml\nnabla\nnabla_c_runtime\rt_output_shape(input_context input_index input_shape_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5965,9 +5967,9 @@ Source: [runtime.h:259](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `rt_context_pointer` | [in] |
+| `context` | `c.rt_context_pointer` | [in] |
 | `index` | `size_t` | [in] |
 
 ```c
@@ -5978,10 +5980,10 @@ Size of output data at index
 
 **Result:** Size of data
 
-**Call shape:**
+**Call shape [`rt_output_size`](../ml.lm2#L2019):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_output_size(context := input_context; index := input_index)
+ml\nnabla\nnabla_c_runtime\rt_output_size(input_context input_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5994,9 +5996,9 @@ Source: [runtime.h:247](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `rt_context_pointer` | [in] |
+| `context` | `c.rt_context_pointer` | [in] |
 | `index` | `size_t` | [in] |
 
 ```c
@@ -6007,10 +6009,10 @@ Get output variable description at index This function obtains variable descript
 
 **Result:** pointer to variable description.
 
-**Call shape:**
+**Call shape [`rt_output_variable`](../ml.lm2#L2063):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_output_variable(context := input_context; index := input_index)
+ml\nnabla\nnabla_c_runtime\rt_output_variable(input_context input_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6023,9 +6025,9 @@ Source: [runtime.h:283](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `user_free` | `void ( * ) ( void * ptr )` | [in] |
+| `user_free` | `c.lmx_nnabla_c_runtime_nnabla_c_runtime_void_void_ptr_1fb56710c4` | [in] |
 
 ```c
 void rt_set_free ( void ( * user_free ) ( void * ptr ) )
@@ -6035,10 +6037,10 @@ user set free func.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`rt_set_free`](../ml.lm2#L1888):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_set_free(user_free := input_user_free)
+ml\nnabla\nnabla_c_runtime\rt_set_free(input_user_free)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6051,9 +6053,9 @@ Source: [runtime.h:309](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `user_malloc` | `void * ( * ) ( size_t size )` | [in] |
+| `user_malloc` | `c.lmx_nnabla_c_runtime_nnabla_c_runtime_void_size_t_size_a4aad7ab94` | [in] |
 
 ```c
 void rt_set_malloc ( void * ( * user_malloc ) ( size_t size ) )
@@ -6063,10 +6065,10 @@ user set malloc func.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`rt_set_malloc`](../ml.lm2#L1872):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_set_malloc(user_malloc := input_user_malloc)
+ml\nnabla\nnabla_c_runtime\rt_set_malloc(input_user_malloc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6079,9 +6081,9 @@ Source: [runtime.h:305](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `user_free` | `void ( * ) ( void * ptr )` | [in] |
+| `user_free` | `c.lmx_nnabla_c_runtime_nnabla_c_runtime_void_void_ptr_1fb56710c4` | [in] |
 
 ```c
 void rt_set_variable_free ( void ( * user_free ) ( void * ptr ) )
@@ -6091,10 +6093,10 @@ user set variable free func.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`rt_set_variable_free`](../ml.lm2#L1894):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_set_variable_free(user_free := input_user_free)
+ml\nnabla\nnabla_c_runtime\rt_set_variable_free(input_user_free)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6107,9 +6109,9 @@ Source: [runtime.h:301](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `user_malloc` | `void * ( * ) ( size_t size )` | [in] |
+| `user_malloc` | `c.lmx_nnabla_c_runtime_nnabla_c_runtime_void_size_t_size_a4aad7ab94` | [in] |
 
 ```c
 void rt_set_variable_malloc ( void * ( * user_malloc ) ( size_t size ) )
@@ -6119,10 +6121,10 @@ user set variable malloc func.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`rt_set_variable_malloc`](../ml.lm2#L1878):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_set_variable_malloc(user_malloc := input_user_malloc)
+ml\nnabla\nnabla_c_runtime\rt_set_variable_malloc(input_user_malloc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

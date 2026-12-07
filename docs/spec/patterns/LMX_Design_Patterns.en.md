@@ -103,15 +103,15 @@ strategy:
         return: operation(value)
     demo:
         @: selected @twice
-        int: first apply(5; selected)
+        int: first apply(5 selected)
         selected := @thrice
-        return: first + apply(5; selected)
+        return: first + apply(5 selected)
 ```
 **Call:** `strategy\demo()`. **Expected result: 25.**
 
 The Python functions `twice`, `thrice`, `apply`, and `demo` become methods of one group. Its DATA describes the numeric input, the default operation reference, and the result.
 
-`@: selected @twice` initializes the driver's reference. `apply(5; selected)` explicitly fills `value` and `operation`; `operation(value)` then passes the numeric input to the chosen method. These methods reuse the same active DATA: the explicit numeric actual is processed again and updates its common value place. CODE locals remain separate.
+`@: selected @twice` initializes the driver's reference. `apply(5 selected)` explicitly fills `value` and `operation`; `operation(value)` then passes the numeric input to the chosen method. These methods reuse the same active DATA: the explicit numeric actual is processed again and updates its common value place. CODE locals remain separate.
 
 After `selected := @thrice`, the second call returns 15 instead of 10, giving 25 overall. On a new independent DATA activation, `apply(5)` uses the default `twice`. Inside the still-active shared DATA, omission preserves the operation most recently supplied explicitly. A same-named CODE local does not silently replace it.
 
@@ -133,10 +133,10 @@ Product:
         return: Product
         small:
             Product\payload := 10
-            return: (merge(@Product; ()))
+            return: (merge(@Product, ()))
         large:
             Product\payload := 20
-            return: (merge(@Product; ()))
+            return: (merge(@Product, ()))
 
 add1:
     @: product @Product
@@ -152,7 +152,7 @@ add1:
 
 The author's `Product` structure supplies the prototype, its reader, and two factory methods. The consumer and its demonstration share `add1`.
 
-`Product\payload` selects the persistent prototype field, initialized to 0. Each factory sets its value before `(merge(@Product; ()))` creates a separate product. `execute` reads the supplied product and adds one: the two calls return 11 and 21.
+`Product\payload` selects the persistent prototype field, initialized to 0. Each factory sets its value before `(merge(@Product, ()))` creates a separate product. `execute` reads the supplied product and adds one: the two calls return 11 and 21.
 
 If both products are retained, their readers continue to return 10 and 20 after the second creation; the prototype itself contains 20. `import: Product` exposes `create`, while `execute` is already available in its own group.
 
@@ -177,17 +177,17 @@ adapter:
     int: right
     return: int
     subtract:
-        return: legacy\subtract(right; left)
+        return: legacy\subtract(right left)
     demo:
-        return: subtract(8; 3)
+        return: subtract(8 3)
 ```
 **Call:** `adapter\demo()`. **Expected result: 5.**
 
 The legacy method declares `right` before `left`. The adapter presents `left` before `right`, retaining two DATA descriptions because the different orders are the interface mismatch being resolved.
 
-`subtract(8; 3)` gives the adapter `left = 8` and `right = 3`. It delegates `legacy\subtract(right; left)`, sending 3 to the legacy first input and 8 to the second. The result is 5.
+`subtract(8 3)` gives the adapter `left = 8` and `right = 3`. It delegates `legacy\subtract(right left)`, sending 3 to the legacy first input and 8 to the second. The result is 5.
 
-Calling `legacy\subtract(8; 3)` directly would instead produce −5. Equal primitive types do not establish the intended meanings of positions.
+Calling `legacy\subtract(8 3)` directly would instead produce −5. Equal primitive types do not establish the intended meanings of positions.
 
 `demo` directly calls the adapter. The unused intermediate callable variable and its extra type declaration have also been removed from the other languages. The adapter still performs real delegation; the arithmetic has not been replaced with a different standalone implementation.
 
@@ -281,12 +281,12 @@ commands:
     demo:
         @: state (int: value 0)
         invoke(state)
-        invoke(state; @twice)
+        invoke(state, @twice)
         return: state\value
 ```
 **Call:** `commands\demo()`. **Expected result: 4.**
 
-The driver copies CommandState with `value = 0`. `invoke(state)` executes its default `add_two`, then `invoke(state; @twice)` chooses the second command; both change the same state's value, producing 4.
+The driver copies CommandState with `value = 0`. `invoke(state)` executes its default `add_two`, then `invoke(state, @twice)` chooses the second command; both change the same state's value, producing 4.
 
 `state` is an ordinary declared input of the command group. `invoke` calls `command(state)`, passing the same reference. Both commands address `state\value` explicitly; no intermediary needs to establish a dynamic alias. Every demo creates a fresh state object.
 
@@ -316,14 +316,14 @@ pipeline:
         value := prepare(value)
         return: finish(value)
     demo:
-        int: first execute(4; @increment; @twice)
-        return: first + execute(4; @increment; @square)
+        int: first execute(4, @increment, @twice)
+        return: first + execute(4, @increment, @square)
 ```
 **Call:** `pipeline\demo()`. **Expected result: 35.**
 
 The arithmetic steps, `execute`, and `demo` share one group. The driver passes `increment` and either `twice` or `square` as explicit step arguments.
 
-`execute(4; @increment; @twice)` supplies the numeric input and two callable inputs to the common active DATA. `prepare(value)` processes its explicit actual 4 and returns 5. The assignment updates the shared value place; `finish(value)` processes the explicit 5 in that same DATA. The CODE entries have separate locals and results.
+`execute(4, @increment, @twice)` supplies the numeric input and two callable inputs to the common active DATA. `prepare(value)` processes its explicit actual 4 and returns 5. The assignment updates the shared value place; `finish(value)` processes the explicit 5 in that same DATA. The CODE entries have separate locals and results.
 
 With `twice`, the result is 10. Passing `square` for the next run returns 25, making 35 overall. Each run begins with its explicit input 4, and the source graph's numeric field is unchanged.
 
@@ -421,16 +421,16 @@ The following figures come from all 72 programs in the nine companion files. The
 | Pattern | LMX | Python | Java | C++ | C# | TypeScript | Go | Rust |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Iterator | 287 | 363 | 524 | 375 | 389 | 413 | 391 | 424 |
-| Strategy | 209 | 204 | 428 | 304 | 360 | 345 | 318 | 305 |
+| Strategy | 207 | 204 | 428 | 304 | 360 | 345 | 318 | 305 |
 | Factory | 324 | 328 | 411 | 297 | 395 | 394 | 390 | 364 |
-| Adapter | 163 | 160 | 203 | 165 | 209 | 217 | 179 | 165 |
+| Adapter | 161 | 160 | 203 | 165 | 209 | 217 | 179 | 165 |
 | Observer | 232 | 425 | 565 | 469 | 552 | 543 | 468 | 662 |
 | Decorator | 138 | 140 | 197 | 153 | 203 | 213 | 176 | 151 |
 | Command | 204 | 185 | 317 | 252 | 250 | 210 | 214 | 281 |
 | Template Method | 247 | 305 | 543 | 376 | 458 | 478 | 397 | 381 |
 | Visitor | 463 | 482 | 717 | 627 | 597 | 619 | 716 | 713 |
-| **Total** | **2267** | **2592** | **3905** | **3018** | **3413** | **3432** | **3249** | **3446** |
-| **Total / LMX** | 1.000× | 1.143× | 1.723× | 1.331× | 1.506× | 1.514× | 1.433× | 1.520× |
+| **Total** | **2263** | **2592** | **3905** | **3018** | **3413** | **3432** | **3249** | **3446** |
+| **Total / LMX** | 1.000× | 1.145× | 1.726× | 1.334× | 1.508× | 1.517× | 1.436× | 1.523× |
 
 These numbers describe the displayed programs. Names are not normalized, Python omits optional annotations, and identical static guarantees are not claimed. The examples compare concrete scenarios: two Observer subscriptions, a fixed Decorator chain, two Visitor visits, and one numeric field in Factory products.
 

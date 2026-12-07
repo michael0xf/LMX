@@ -45,10 +45,10 @@
 
   Вернуть pointer на знаменатель.
 
-  **Форма вызова:**
+  **Форма вызова [`MP_DENOM_P`](../../docs/core_catalog/bindings/number.lm2#L390):**
 
   ```lm2
-  number\bigint\imath\MP_DENOM_P(Q := input_Q)
+  number\bigint\imath\MP_DENOM_P(input_Q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -61,10 +61,10 @@
 
   Вернуть pointer на числитель.
 
-  **Форма вызова:**
+  **Форма вызова [`MP_NUMER_P`](../../docs/core_catalog/bindings/number.lm2#L396):**
 
   ```lm2
-  number\bigint\imath\MP_NUMER_P(Q := input_Q)
+  number\bigint\imath\MP_NUMER_P(input_Q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -77,10 +77,10 @@
 
   Сообщает длину в byte buffer, необходимого для преобразования `r` с помощью function `mp_rat_to_decimal()` с указанными `radix` и `prec`. Оценка размера buffer может немного превышать фактическую требуемую емкость.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_decimal_len`](../../docs/core_catalog/bindings/number.lm2#L1190):**
 
   ```lm2
-  number\bigint\imath\mp_rat_decimal_len(r := input_r; radix := input_radix; prec := input_prec)
+  number\bigint\imath\mp_rat_decimal_len(input_r input_radix input_prec)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -93,10 +93,10 @@
 
   Устанавливает `ipart` в целую часть `r`, а `fpart` в разность `r - ipart`. Если `r < 0`, то знаки `ipart` и `fpart` также будут отрицательными, если только они не равны нулю.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_decompose`](../../docs/core_catalog/bindings/number.lm2#L1080):**
 
   ```lm2
-  number\bigint\imath\mp_rat_decompose(r := input_r; ipart := input_ipart; fpart := input_fpart)
+  number\bigint\imath\mp_rat_decompose(input_r input_ipart input_fpart)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -109,10 +109,10 @@
 
   Устанавливает `z` в копию знаменателя `r`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_denom`](../../docs/core_catalog/bindings/number.lm2#L1003):**
 
   ```lm2
-  number\bigint\imath\mp_rat_denom(r := input_r; z := input_z)
+  number\bigint\imath\mp_rat_denom(input_r input_z)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -125,10 +125,10 @@
 
   Возвращает pointer на знаменатель `r`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_denom_ref`](../../docs/core_catalog/bindings/number.lm2#L521):**
 
   ```lm2
-  number\bigint\imath\mp_rat_denom_ref(r := input_r)
+  number\bigint\imath\mp_rat_denom_ref(input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -141,10 +141,10 @@
 
   Устанавливает `z` в копию числителя `r`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_numer`](../../docs/core_catalog/bindings/number.lm2#L1010):**
 
   ```lm2
-  number\bigint\imath\mp_rat_numer(r := input_r; z := input_z)
+  number\bigint\imath\mp_rat_numer(input_r input_z)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -157,10 +157,10 @@
 
   Возвращает pointer на числитель `r`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_numer_ref`](../../docs/core_catalog/bindings/number.lm2#L527):**
 
   ```lm2
-  number\bigint\imath\mp_rat_numer_ref(r := input_r)
+  number\bigint\imath\mp_rat_numer_ref(input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -173,10 +173,10 @@
 
   Устанавливает `r` в значение, представленное string с нулевым завершением `str` в format `"z.ffff"`, включая flag знака. Он возвращает `MP_UNDEF`, если эффективный знаменатель равен нулю. Если `end` не NULL, то `*end` устанавливается так, чтобы указывать на первый неиспользуемый символ в string после анализа.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_read_cdecimal`](../../docs/core_catalog/bindings/number.lm2#L1138):**
 
   ```lm2
-  number\bigint\imath\mp_rat_read_cdecimal(r := input_r; radix := input_radix; str := input_str; end := input_end)
+  number\bigint\imath\mp_rat_read_cdecimal(input_r input_radix input_str input_end)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -189,10 +189,10 @@
 
   Устанавливает `r` в значение, представленное string с нулевым завершением `str` в format `"n/d"`, включая flag знака. Он возвращает `MP_UNDEF`, если закодированный знаменатель имеет нулевое значение. Если `end` не NULL, то `*end` устанавливается так, чтобы указывать на первый неиспользуемый символ в string после анализа.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_read_cstring`](../../docs/core_catalog/bindings/number.lm2#L1149):**
 
   ```lm2
-  number\bigint\imath\mp_rat_read_cstring(r := input_r; radix := input_radix; str := input_str; end := input_end)
+  number\bigint\imath\mp_rat_read_cstring(input_r input_radix input_str input_end)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -205,10 +205,10 @@
 
   Устанавливает `r` в значение, представленное string с нулевым завершением `str` в format `"z.ffff"`, включая flag знака. Он возвращает `MP_UNDEF`, если эффективный знаменатель равен нулю.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_read_decimal`](../../docs/core_catalog/bindings/number.lm2#L1110):**
 
   ```lm2
-  number\bigint\imath\mp_rat_read_decimal(r := input_r; radix := input_radix; str := input_str)
+  number\bigint\imath\mp_rat_read_decimal(input_r input_radix input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -221,10 +221,10 @@
 
   Устанавливает `r` в значение, представленное string с нулевым завершением `str` в format `"n/d"`, включая flag знака. Он возвращает `MP_UNDEF`, если закодированный знаменатель имеет нулевое значение.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_read_string`](../../docs/core_catalog/bindings/number.lm2#L1119):**
 
   ```lm2
-  number\bigint\imath\mp_rat_read_string(r := input_r; radix := input_radix; str := input_str)
+  number\bigint\imath\mp_rat_read_string(input_r input_radix input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -237,10 +237,10 @@
 
   Устанавливает `r` в значение, представленное string с нулевым завершением `str`, имеющей один из следующих format, каждый из которых имеет необязательный flag ведущего знака:
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_read_ustring`](../../docs/core_catalog/bindings/number.lm2#L1159):**
 
   ```lm2
-  number\bigint\imath\mp_rat_read_ustring(r := input_r; radix := input_radix; str := input_str; end := input_end)
+  number\bigint\imath\mp_rat_read_ustring(input_r input_radix input_str input_end)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -253,10 +253,10 @@
 
   Устанавливает значение `r` в соотношении подписанного `numer` к подписанному `denom`. Он возвращает `MP_UNDEF`, если `denom` равен нулю.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_set`](../../docs/core_catalog/bindings/number.lm2#L1026):**
 
   ```lm2
-  number\bigint\imath\mp_rat_set(r := input_r; numer := input_numer; denom := input_denom)
+  number\bigint\imath\mp_rat_set(input_r input_numer input_denom)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -269,10 +269,10 @@
 
   Устанавливает значение `r` как отношение unsigned `numer` к unsigned `denom`. Он возвращает `MP_UNDEF`, если `denom` равен нулю.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_set_uvalue`](../../docs/core_catalog/bindings/number.lm2#L1293):**
 
   ```lm2
-  number\bigint\imath\mp_rat_set_uvalue(r := input_r; numer := input_numer; denom := input_denom)
+  number\bigint\imath\mp_rat_set_uvalue(input_r input_numer input_denom)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -285,10 +285,10 @@
 
   Устанавливает значение `r` в соотношении подписанного `numer` к подписанному `denom`. Он возвращает `MP_UNDEF`, если `denom` равен нулю.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_set_value`](../../docs/core_catalog/bindings/number.lm2#L1263):**
 
   ```lm2
-  number\bigint\imath\mp_rat_set_value(r := input_r; numer := input_numer; denom := input_denom)
+  number\bigint\imath\mp_rat_set_value(input_r input_numer input_denom)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -301,10 +301,10 @@
 
   Сообщает минимальное количество символов, необходимое для представления `r` как string с нулевым завершением в заданном `radix`. Требуется `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_string_len`](../../docs/core_catalog/bindings/number.lm2#L1094):**
 
   ```lm2
-  number\bigint\imath\mp_rat_string_len(r := input_r; radix := input_radix)
+  number\bigint\imath\mp_rat_string_len(input_r input_radix)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -317,10 +317,10 @@
 
   Преобразует значение `r` в string в формате десятичной точки с указанным основанием, записывая не более `limit` byte данных в заданный output buffer. Он генерирует цифры точности `prec` и требует `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_to_decimal`](../../docs/core_catalog/bindings/number.lm2#L1213):**
 
   ```lm2
-  number\bigint\imath\mp_rat_to_decimal(r := input_r; radix := input_radix; prec := input_prec; round := input_round; str := input_str; limit := input_limit)
+  number\bigint\imath\mp_rat_to_decimal(input_r input_radix input_prec input_round input_str input_limit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -333,10 +333,10 @@
 
   Сообщает, могут ли числитель и знаменатель `r` быть представлены в виде небольших целых чисел со знаком, и если да, то сохраняет соответствующие значения в `num` и `den`. Он возвращает `MP_RANGE`, если любой из них не может быть представлен таким образом.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_to_ints`](../../docs/core_catalog/bindings/number.lm2#L1309):**
 
   ```lm2
-  number\bigint\imath\mp_rat_to_ints(r := input_r; num := input_num; den := input_den)
+  number\bigint\imath\mp_rat_to_ints(input_r input_num input_den)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -349,10 +349,10 @@
 
   Преобразует `r` в string с нулевым завершением format `"n/d"` с `n` и `d` в указанном основании и записывает не более `limit` byte в заданный output buffer `str`. Выходные данные числителя включают flag знака, если `r` отрицательный. Требуется `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_to_string`](../../docs/core_catalog/bindings/number.lm2#L1232):**
 
   ```lm2
-  number\bigint\imath\mp_rat_to_string(r := input_r; radix := input_radix; str := input_str; limit := input_limit)
+  number\bigint\imath\mp_rat_to_string(input_r input_radix input_str input_limit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -375,10 +375,10 @@
 
   Возвращает pointer на короткую, удобочитаемую string с нулевым завершением, описывающую `res`. Возвращаемая string статически выделяется и не может быть освобождена вызывающей стороной.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_error_string`](../../docs/core_catalog/bindings/number.lm2#L597):**
 
   ```lm2
-  number\bigint\imath\mp_error_string(res := input_res)
+  number\bigint\imath\mp_error_string(input_res)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -391,10 +391,10 @@
 
   error code в string char*
 
-  **Форма вызова:**
+  **Форма вызова [`mp_error_to_string`](../../docs/core_catalog/bindings/number.lm2#L1729):**
 
   ```lm2
-  number\bigint\libtommath\error_to_string(code := input_code)
+  number\bigint\libtommath\error_to_string(input_code)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -407,7 +407,7 @@
 
   экспортировать двоичные данные
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `mp_export`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L373) · [tommath.h:374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L374)
 
@@ -417,10 +417,10 @@
 
   прочитать bigint из файлового stream в ASCII
 
-  **Форма вызова:**
+  **Форма вызова [`mp_fread`](../../docs/core_catalog/bindings/number.lm2#L2830):**
 
   ```lm2
-  number\bigint\libtommath\fread(a := input_a; radix := input_radix; stream := input_stream)
+  number\bigint\libtommath\fread(input_a input_radix input_stream)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -433,10 +433,10 @@
 
   чтение ячейки со знаком, обратный порядок byte, первый byte 0==положительный или 1==отрицательный
 
-  **Форма вызова:**
+  **Форма вызова [`mp_from_sbin`](../../docs/core_catalog/bindings/number.lm2#L2587):**
 
   ```lm2
-  number\bigint\libtommath\from_sbin(a := input_a; buf := input_buf; size := input_size)
+  number\bigint\libtommath\from_sbin(input_a input_buf input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -449,10 +449,10 @@
 
   читает unsigned array char, предполагает, что старший бит сохраняется первым [с прямым порядком байтов]
 
-  **Форма вызова:**
+  **Форма вызова [`mp_from_ubin`](../../docs/core_catalog/bindings/number.lm2#L2595):**
 
   ```lm2
-  number\bigint\libtommath\from_ubin(a := input_a; buf := input_buf; size := input_size)
+  number\bigint\libtommath\from_ubin(input_a input_buf input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -463,10 +463,10 @@
 
 - [`number\bigint\fwrite`](../../docs/core_catalog/bindings/number.lm2#L2091)
 
-  **Форма вызова:**
+  **Форма вызова [`mp_fwrite`](../../docs/core_catalog/bindings/number.lm2#L2091):**
 
   ```lm2
-  number\bigint\libtommath\fwrite(a := input_a; radix := input_radix; stream := input_stream)
+  number\bigint\libtommath\fwrite(input_a input_radix input_stream)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -479,7 +479,7 @@
 
   Проверяет bit в позиции b и возвращает MP_YES, если bit равен 1, MP_NO , если это 0, и MP_VAL в случае ошибки.
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `mp_get_bit`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L444) · [tommath.h:448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L448)
 
@@ -489,10 +489,10 @@
 
   получить и установить дубли
 
-  **Форма вызова:**
+  **Форма вызова [`mp_get_double`](../../docs/core_catalog/bindings/number.lm2#L1667):**
 
   ```lm2
-  number\bigint\libtommath\get_double(a := input_a)
+  number\bigint\libtommath\get_double(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -505,10 +505,10 @@
 
   получить integer, установить integer и инициализировать integer (int32_t)
 
-  **Форма вызова:**
+  **Форма вызова [`mp_get_i32`](../../docs/core_catalog/bindings/number.lm2#L1576):**
 
   ```lm2
-  number\bigint\libtommath\get_i32(a := input_a)
+  number\bigint\libtommath\get_i32(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -521,10 +521,10 @@
 
   получить integer, установить integer и инициализировать integer (int64_t)
 
-  **Форма вызова:**
+  **Форма вызова [`mp_get_i64`](../../docs/core_catalog/bindings/number.lm2#L1586):**
 
   ```lm2
-  number\bigint\libtommath\get_i64(a := input_a)
+  number\bigint\libtommath\get_i64(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -537,7 +537,7 @@
 
   получить integer, установить integer и инициализировать integer (устарело)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `mp_get_int`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L354) · [tommath.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L355)
 
@@ -547,10 +547,10 @@
 
   получить integer, установить integer (длинное)
 
-  **Форма вызова:**
+  **Форма вызова [`mp_get_l`](../../docs/core_catalog/bindings/number.lm2#L1605):**
 
   ```lm2
-  number\bigint\libtommath\get_l(a := input_a)
+  number\bigint\libtommath\get_l(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -563,7 +563,7 @@
 
   получить integer, установить integer (длинное длинное)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `mp_get_ll`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L340) · [tommath.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L341)
 
@@ -571,7 +571,7 @@
 
 - [`number\bigint\get_long`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_e22a4119a07b9d1e)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `mp_get_long`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L356)
 
@@ -579,7 +579,7 @@
 
 - [`number\bigint\get_long_long`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_d8e24dc8034caa63)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `mp_get_long_long`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L357)
 
@@ -589,10 +589,10 @@
 
   получить величину
 
-  **Форма вызова:**
+  **Форма вызова [`mp_get_mag_u32`](../../docs/core_catalog/bindings/number.lm2#L1648):**
 
   ```lm2
-  number\bigint\libtommath\get_mag_u32(a := input_a)
+  number\bigint\libtommath\get_mag_u32(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -603,10 +603,10 @@
 
 - [`number\bigint\get_mag_u64`](../../docs/core_catalog/bindings/number.lm2#L1657)
 
-  **Форма вызова:**
+  **Форма вызова [`mp_get_mag_u64`](../../docs/core_catalog/bindings/number.lm2#L1657):**
 
   ```lm2
-  number\bigint\libtommath\get_mag_u64(a := input_a)
+  number\bigint\libtommath\get_mag_u64(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -617,10 +617,10 @@
 
 - [`number\bigint\get_mag_ul`](../../docs/core_catalog/bindings/number.lm2#L1595)
 
-  **Форма вызова:**
+  **Форма вызова [`mp_get_mag_ul`](../../docs/core_catalog/bindings/number.lm2#L1595):**
 
   ```lm2
-  number\bigint\libtommath\get_mag_ul(a := input_a)
+  number\bigint\libtommath\get_mag_ul(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -631,7 +631,7 @@
 
 - [`number\bigint\get_mag_ull`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_80db944468b6045c)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `mp_get_mag_ull`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L328)
 
@@ -641,7 +641,7 @@
 
   импортировать двоичные данные
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `mp_import`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L377) · [tommath.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L378)
 
@@ -651,10 +651,10 @@
 
   Возвращает количество byte, представляющих `z` в дополнительном двоичном файле 2.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_binary_len`](../../docs/core_catalog/bindings/number.lm2#L329):**
 
   ```lm2
-  number\bigint\imath\mp_int_binary_len(z := input_z)
+  number\bigint\imath\mp_int_binary_len(input_z)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -667,10 +667,10 @@
 
   Считывает двоичное значение, дополняющее 2, из `buf` в `z`, где `len` — длина buffer. Содержимое `buf` может быть перезаписано во время обработки, однако оно будет восстановлено при возврате function.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_read_binary`](../../docs/core_catalog/bindings/number.lm2#L632):**
 
   ```lm2
-  number\bigint\imath\mp_int_read_binary(z := input_z; buf := input_buf; len := input_len)
+  number\bigint\imath\mp_int_read_binary(input_z input_buf input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -683,10 +683,10 @@
 
   Считывает string цифр ASCII в указанном `radix` из `str` с нулевым завершением, предоставленного в `z`. Для значений `radix > 10` принимаются буквы `A`..`Z`  или `a`..`z` a. Буквы интерпретируются без учета регистра.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_read_cstring`](../../docs/core_catalog/bindings/number.lm2#L731):**
 
   ```lm2
-  number\bigint\imath\mp_int_read_cstring(z := input_z; radix := input_radix; str := input_str; end := input_end)
+  number\bigint\imath\mp_int_read_cstring(input_z input_radix input_str input_end)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -699,10 +699,10 @@
 
   Считывает string цифр ASCII в указанном `radix` из `str` с нулевым завершением, предоставленного в `z`. Для значений `radix > 10` принимаются буквы `A`..`Z`  или `a`..`z` a. Буквы интерпретируются без учета регистра.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_read_string`](../../docs/core_catalog/bindings/number.lm2#L712):**
 
   ```lm2
-  number\bigint\imath\mp_int_read_string(z := input_z; radix := input_radix; str := input_str)
+  number\bigint\imath\mp_int_read_string(input_z input_radix input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -715,10 +715,10 @@
 
   Считывает unsigned двоичное значение из `buf` в `z`, где `len` — длина buffer. Содержимое `buf` не изменяется во время обработки.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_read_unsigned`](../../docs/core_catalog/bindings/number.lm2#L641):**
 
   ```lm2
-  number\bigint\imath\mp_int_read_unsigned(z := input_z; buf := input_buf; len := input_len)
+  number\bigint\imath\mp_int_read_unsigned(input_z input_buf input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -731,10 +731,10 @@
 
   Устанавливает `z` в значение указанного unsigned `value`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_set_uvalue`](../../docs/core_catalog/bindings/number.lm2#L962):**
 
   ```lm2
-  number\bigint\imath\mp_int_set_uvalue(z := input_z; uvalue := input_uvalue)
+  number\bigint\imath\mp_int_set_uvalue(input_z input_uvalue)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -747,10 +747,10 @@
 
   Устанавливает `z` в значение указанного `value` со знаком.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_set_value`](../../docs/core_catalog/bindings/number.lm2#L781):**
 
   ```lm2
-  number\bigint\imath\mp_int_set_value(z := input_z; value := input_value)
+  number\bigint\imath\mp_int_set_value(input_z input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -763,10 +763,10 @@
 
   Сообщает минимальное количество символов, необходимое для представления `z` как string с нулевым завершением в заданном `radix`. Требуется `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_string_len`](../../docs/core_catalog/bindings/number.lm2#L695):**
 
   ```lm2
-  number\bigint\imath\mp_int_string_len(z := input_z; radix := input_radix)
+  number\bigint\imath\mp_int_string_len(input_z input_radix)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -779,10 +779,10 @@
 
   Преобразует `z` в дополнительный двоичный файл 2, записывая не более byte `limit` в заданный `buf`. Возвращает `MP_TRUNC`, если предел buffer слишком мал, чтобы вместить все значение. Если это произойдет, содержимое buf будет фактически мусором, поскольку function использует buffer как scratch space.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_to_binary`](../../docs/core_catalog/bindings/number.lm2#L657):**
 
   ```lm2
-  number\bigint\imath\mp_int_to_binary(z := input_z; buf := input_buf; limit := input_limit)
+  number\bigint\imath\mp_int_to_binary(input_z input_buf input_limit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -795,10 +795,10 @@
 
   Возвращает `MP_OK`, если `z` можно представить как `mp_small`, иначе `MP_RANGE`. Если `out` не равен NULL, `*out` , то для `MP_OK` устанавливается значение `z`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_to_int`](../../docs/core_catalog/bindings/number.lm2#L976):**
 
   ```lm2
-  number\bigint\imath\mp_int_to_int(z := input_z; out := input_out)
+  number\bigint\imath\mp_int_to_int(input_z input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -811,10 +811,10 @@
 
   Преобразует `z` в string символов с нулевым завершением в указанном `radix`, записывая не более символов `limit` в `str`, включая завершающее значение NUL. Ведущий `-` используется для обозначения отрицательного значения.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_to_string`](../../docs/core_catalog/bindings/number.lm2#L749):**
 
   ```lm2
-  number\bigint\imath\mp_int_to_string(z := input_z; radix := input_radix; str := input_str; limit := input_limit)
+  number\bigint\imath\mp_int_to_string(input_z input_radix input_str input_limit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -827,10 +827,10 @@
 
   Возвращает `MP_OK`, если `z` можно представить как `mp_usmall` или `MP_RANGE`. Если `out` не равен NULL, `*out` , то для `MP_OK` устанавливается значение `z`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_to_uint`](../../docs/core_catalog/bindings/number.lm2#L990):**
 
   ```lm2
-  number\bigint\imath\mp_int_to_uint(z := input_z; out := input_out)
+  number\bigint\imath\mp_int_to_uint(input_z input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -843,10 +843,10 @@
 
   Преобразует величину `z` в unsigned двоичный формат, записывая не более byte `limit` в заданный `buf`. Знак `z` игнорируется, но `z` не изменяется. Возвращает `MP_TRUNC`, если предел buffer слишком мал, чтобы вместить все значение. Если это произойдет, содержимое `buf` будет фактически мусором, поскольку function использует buffer в качестве scratch space во время преобразования.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_to_unsigned`](../../docs/core_catalog/bindings/number.lm2#L668):**
 
   ```lm2
-  number\bigint\imath\mp_int_to_unsigned(z := input_z; buf := input_buf; limit := input_limit)
+  number\bigint\imath\mp_int_to_unsigned(input_z input_buf input_limit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -859,10 +859,10 @@
 
   Возвращает количество byte, необходимое для представления `z` как unsigned двоичного значения в базе 256.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_unsigned_len`](../../docs/core_catalog/bindings/number.lm2#L341):**
 
   ```lm2
-  number\bigint\imath\mp_int_unsigned_len(z := input_z)
+  number\bigint\imath\mp_int_unsigned_len(input_z)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -875,10 +875,10 @@
 
   на основе GMP mpz_export. см. http://gmplib.org/manual/Integer-Import-and-Export.html
 
-  **Форма вызова:**
+  **Форма вызова [`mp_pack`](../../docs/core_catalog/bindings/number.lm2#L2413):**
 
   ```lm2
-  number\bigint\libtommath\pack(rop := input_rop; maxcount := input_maxcount; written := input_written; order := input_order; size := input_size; endian := input_endian; nails := input_nails; op := input_op)
+  number\bigint\libtommath\pack(input_rop input_maxcount input_written input_order input_size input_endian input_nails input_op)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -891,10 +891,10 @@
 
   упаковать двоичные данные
 
-  **Форма вызова:**
+  **Форма вызова [`mp_pack_count`](../../docs/core_catalog/bindings/number.lm2#L2388):**
 
   ```lm2
-  number\bigint\libtommath\pack_count(a := input_a; nails := input_nails; size := input_size)
+  number\bigint\libtommath\pack_count(input_a input_nails input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -907,10 +907,10 @@
 
   прочитать string [ASCII] в заданном основании
 
-  **Форма вызова:**
+  **Форма вызова [`mp_read_radix`](../../docs/core_catalog/bindings/number.lm2#L2472):**
 
   ```lm2
-  number\bigint\libtommath\read_radix(a := input_a; str := input_str; radix := input_radix)
+  number\bigint\libtommath\read_radix(input_a input_str input_radix)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -921,7 +921,7 @@
 
 - [`number\bigint\read_signed_bin`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_a9c9a7811d664895)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `mp_read_signed_bin`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:740](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L740)
 
@@ -929,7 +929,7 @@
 
 - [`number\bigint\read_unsigned_bin`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_a9efc5ed0670483a)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `mp_read_unsigned_bin`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:735](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L735)
 
@@ -939,10 +939,10 @@
 
   устанавливается на одну unsigned цифру, до MP_DIGIT_MAX
 
-  **Форма вызова:**
+  **Форма вызова [`mp_set`](../../docs/core_catalog/bindings/number.lm2#L2664):**
 
   ```lm2
-  number\bigint\libtommath\set(a := input_a; b := input_b)
+  number\bigint\libtommath\set(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -953,10 +953,10 @@
 
 - [`number\bigint\set_double`](../../docs/core_catalog/bindings/number.lm2#L2722)
 
-  **Форма вызова:**
+  **Форма вызова [`mp_set_double`](../../docs/core_catalog/bindings/number.lm2#L2722):**
 
   ```lm2
-  number\bigint\libtommath\set_double(a := input_a; b := input_b)
+  number\bigint\libtommath\set_double(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -967,10 +967,10 @@
 
 - [`number\bigint\set_i32`](../../docs/core_catalog/bindings/number.lm2#L2435)
 
-  **Форма вызова:**
+  **Форма вызова [`mp_set_i32`](../../docs/core_catalog/bindings/number.lm2#L2435):**
 
   ```lm2
-  number\bigint\libtommath\set_i32(a := input_a; b := input_b)
+  number\bigint\libtommath\set_i32(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -981,10 +981,10 @@
 
 - [`number\bigint\set_i64`](../../docs/core_catalog/bindings/number.lm2#L2457)
 
-  **Форма вызова:**
+  **Форма вызова [`mp_set_i64`](../../docs/core_catalog/bindings/number.lm2#L2457):**
 
   ```lm2
-  number\bigint\libtommath\set_i64(a := input_a; b := input_b)
+  number\bigint\libtommath\set_i64(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -995,7 +995,7 @@
 
 - [`number\bigint\set_int`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_5144b5e315e767c4)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `mp_set_int`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L358)
 
@@ -1003,10 +1003,10 @@
 
 - [`number\bigint\set_l`](../../docs/core_catalog/bindings/number.lm2#L2640)
 
-  **Форма вызова:**
+  **Форма вызова [`mp_set_l`](../../docs/core_catalog/bindings/number.lm2#L2640):**
 
   ```lm2
-  number\bigint\libtommath\set_l(a := input_a; b := input_b)
+  number\bigint\libtommath\set_l(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1017,7 +1017,7 @@
 
 - [`number\bigint\set_ll`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_fca3e4b3bec760a3)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `mp_set_ll`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L342)
 
@@ -1025,7 +1025,7 @@
 
 - [`number\bigint\set_long`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_fe203695bb62caa7)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `mp_set_long`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L359)
 
@@ -1033,7 +1033,7 @@
 
 - [`number\bigint\set_long_long`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_cfef607d4d87abd1)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `mp_set_long_long`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L360)
 
@@ -1043,10 +1043,10 @@
 
   получить integer, установить integer и инициализировать integer, ведет себя как дополнение к двум отрицательным числам (uint32_t)
 
-  **Форма вызова:**
+  **Форма вызова [`mp_set_u32`](../../docs/core_catalog/bindings/number.lm2#L2687):**
 
   ```lm2
-  number\bigint\libtommath\set_u32(a := input_a; b := input_b)
+  number\bigint\libtommath\set_u32(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1059,10 +1059,10 @@
 
   получить integer, установить integer и инициализировать integer, ведет себя как дополнение к двум отрицательным числам (uint64_t)
 
-  **Форма вызова:**
+  **Форма вызова [`mp_set_u64`](../../docs/core_catalog/bindings/number.lm2#L2710):**
 
   ```lm2
-  number\bigint\libtommath\set_u64(a := input_a; b := input_b)
+  number\bigint\libtommath\set_u64(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1075,10 +1075,10 @@
 
   получить integer, установить integer (длинное без знака)
 
-  **Форма вызова:**
+  **Форма вызова [`mp_set_ul`](../../docs/core_catalog/bindings/number.lm2#L2618):**
 
   ```lm2
-  number\bigint\libtommath\set_ul(a := input_a; b := input_b)
+  number\bigint\libtommath\set_ul(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1091,7 +1091,7 @@
 
   получить integer, установить integer (длинное без знака)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `mp_set_ull`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L345) · [tommath.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L347)
 
@@ -1101,10 +1101,10 @@
 
   хранит большое число в виде string ASCII в заданном основании (2..64)
 
-  **Форма вызова:**
+  **Форма вызова [`mp_to_radix`](../../docs/core_catalog/bindings/number.lm2#L2373):**
 
   ```lm2
-  number\bigint\libtommath\to_radix(a := input_a; str := input_str; maxlen := input_maxlen; written := input_written; radix := input_radix)
+  number\bigint\libtommath\to_radix(input_a input_str input_maxlen input_written input_radix)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1117,10 +1117,10 @@
 
   хранить в подписанном format [big endian]
 
-  **Форма вызова:**
+  **Форма вызова [`mp_to_sbin`](../../docs/core_catalog/bindings/number.lm2#L1864):**
 
   ```lm2
-  number\bigint\libtommath\to_sbin(a := input_a; buf := input_buf; maxlen := input_maxlen; written := input_written)
+  number\bigint\libtommath\to_sbin(input_a input_buf input_maxlen input_written)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1131,7 +1131,7 @@
 
 - [`number\bigint\to_signed_bin`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_73221b50acdfd89c)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `mp_to_signed_bin`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:741](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L741)
 
@@ -1139,7 +1139,7 @@
 
 - [`number\bigint\to_signed_bin_n`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_129283116da75af2)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `mp_to_signed_bin_n`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:742](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L742)
 
@@ -1149,10 +1149,10 @@
 
   хранить в unsigned format [с прямым порядком байтов]
 
-  **Форма вызова:**
+  **Форма вызова [`mp_to_ubin`](../../docs/core_catalog/bindings/number.lm2#L1873):**
 
   ```lm2
-  number\bigint\libtommath\to_ubin(a := input_a; buf := input_buf; maxlen := input_maxlen; written := input_written)
+  number\bigint\libtommath\to_ubin(input_a input_buf input_maxlen input_written)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1163,7 +1163,7 @@
 
 - [`number\bigint\to_unsigned_bin`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_dadc010eca5339ea)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `mp_to_unsigned_bin`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L736)
 
@@ -1171,7 +1171,7 @@
 
 - [`number\bigint\to_unsigned_bin_n`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0ffb1d8448bd98fb)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `mp_to_unsigned_bin_n`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:737](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L737)
 
@@ -1179,7 +1179,7 @@
 
 - [`number\bigint\toradix`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c63dea798718a2c4)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `mp_toradix`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:753](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L753)
 
@@ -1187,7 +1187,7 @@
 
 - [`number\bigint\toradix_n`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_cae0ffc1e379c7a2)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `mp_toradix_n`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:754](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L754)
 
@@ -1197,10 +1197,10 @@
 
   распаковать двоичные данные
 
-  **Форма вызова:**
+  **Форма вызова [`mp_unpack`](../../docs/core_catalog/bindings/number.lm2#L2853):**
 
   ```lm2
-  number\bigint\libtommath\unpack(rop := input_rop; count := input_count; order := input_order; size := input_size; endian := input_endian; nails := input_nails; op := input_op)
+  number\bigint\libtommath\unpack(input_rop input_count input_order input_size input_endian input_nails input_op)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1220,10 +1220,10 @@
 
 - [`number\bigint\MP_SIGN`](../../docs/core_catalog/bindings/number.lm2#L21)
 
-  **Форма вызова:**
+  **Форма вызова [`MP_SIGN`](../../docs/core_catalog/bindings/number.lm2#L21):**
 
   ```lm2
-  number\bigint\imath\MP_SIGN(Z := input_Z)
+  number\bigint\imath\MP_SIGN(input_Z)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1236,10 +1236,10 @@
 
   обрезать неиспользуемые цифры
 
-  **Форма вызова:**
+  **Форма вызова [`mp_clamp`](../../docs/core_catalog/bindings/number.lm2#L2891):**
 
   ```lm2
-  number\bigint\libtommath\clamp(a := input_a)
+  number\bigint\libtommath\clamp(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1252,10 +1252,10 @@
 
   сравнить а и б
 
-  **Форма вызова:**
+  **Форма вызова [`mp_cmp`](../../docs/core_catalog/bindings/number.lm2#L1711):**
 
   ```lm2
-  number\bigint\libtommath\cmp(a := input_a; b := input_b)
+  number\bigint\libtommath\cmp(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1268,10 +1268,10 @@
 
   сравнить с одной цифрой
 
-  **Форма вызова:**
+  **Форма вызова [`mp_cmp_d`](../../docs/core_catalog/bindings/number.lm2#L2014):**
 
   ```lm2
-  number\bigint\libtommath\cmp_d(a := input_a; b := input_b)
+  number\bigint\libtommath\cmp_d(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1284,10 +1284,10 @@
 
   сравнить |а| до |b|
 
-  **Форма вызова:**
+  **Форма вызова [`mp_cmp_mag`](../../docs/core_catalog/bindings/number.lm2#L1718):**
 
   ```lm2
-  number\bigint\libtommath\cmp_mag(a := input_a; b := input_b)
+  number\bigint\libtommath\cmp_mag(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1300,10 +1300,10 @@
 
   Возвращает компаратор `a` и `b`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_compare`](../../docs/core_catalog/bindings/number.lm2#L75):**
 
   ```lm2
-  number\bigint\imath\mp_int_compare(a := input_a; b := input_b)
+  number\bigint\imath\mp_int_compare(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1316,10 +1316,10 @@
 
   Возвращает компаратор величин `a` и `b`, независимо от их знаков. Ни `a`, ни `b` не изменяются при сравнении.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_compare_unsigned`](../../docs/core_catalog/bindings/number.lm2#L83):**
 
   ```lm2
-  number\bigint\imath\mp_int_compare_unsigned(a := input_a; b := input_b)
+  number\bigint\imath\mp_int_compare_unsigned(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1332,10 +1332,10 @@
 
   Возвращает компаратор `z` и unsigned значения `uv`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_compare_uvalue`](../../docs/core_catalog/bindings/number.lm2#L943):**
 
   ```lm2
-  number\bigint\imath\mp_int_compare_uvalue(z := input_z; uv := input_uv)
+  number\bigint\imath\mp_int_compare_uvalue(input_z input_uv)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1348,10 +1348,10 @@
 
   Возвращает компаратор `z` и значения со знаком `v`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_compare_value`](../../docs/core_catalog/bindings/number.lm2#L793):**
 
   ```lm2
-  number\bigint\imath\mp_int_compare_value(z := input_z; v := input_v)
+  number\bigint\imath\mp_int_compare_value(input_z input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1364,10 +1364,10 @@
 
   Возвращает компаратор `z` и нуля.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_compare_zero`](../../docs/core_catalog/bindings/number.lm2#L351):**
 
   ```lm2
-  number\bigint\imath\mp_int_compare_zero(z := input_z)
+  number\bigint\imath\mp_int_compare_zero(input_z)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1380,10 +1380,10 @@
 
   Сообщает, является ли `z` четным, имея остаток 0 при делении на 2.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_is_even`](../../docs/core_catalog/bindings/number.lm2#L303):**
 
   ```lm2
-  number\bigint\imath\mp_int_is_even(z := input_z)
+  number\bigint\imath\mp_int_is_even(input_z)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1396,10 +1396,10 @@
 
   Сообщает, является ли `z` нечетным, имея остаток 1 при делении на 2.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_is_odd`](../../docs/core_catalog/bindings/number.lm2#L309):**
 
   ```lm2
-  number\bigint\imath\mp_int_is_odd(z := input_z)
+  number\bigint\imath\mp_int_is_odd(input_z)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1412,10 +1412,10 @@
 
   Возвращает `k >= 0` так, что `z` — это `2^k`, если такой `k` существует. Если такого `k` не существует, function возвращает -1.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_is_pow2`](../../docs/core_catalog/bindings/number.lm2#L357):**
 
   ```lm2
-  number\bigint\imath\mp_int_is_pow2(z := input_z)
+  number\bigint\imath\mp_int_is_pow2(input_z)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1428,10 +1428,10 @@
 
   число квадратное?
 
-  **Форма вызова:**
+  **Форма вызова [`mp_is_square`](../../docs/core_catalog/bindings/number.lm2#L2239):**
 
   ```lm2
-  number\bigint\libtommath\is_square(arg := input_arg; ret := input_ret)
+  number\bigint\libtommath\is_square(input_arg input_ret)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1444,10 +1444,10 @@
 
   ---> Основные манипуляции <---
 
-  **Форма вызова:**
+  **Форма вызова [`mp_iseven`](../../docs/core_catalog/bindings/number.lm2#L1621):**
 
   ```lm2
-  number\bigint\libtommath\iseven(a := input_a)
+  number\bigint\libtommath\iseven(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1458,10 +1458,10 @@
 
 - [`number\bigint\isodd`](../../docs/core_catalog/bindings/number.lm2#L1626)
 
-  **Форма вызова:**
+  **Форма вызова [`mp_isodd`](../../docs/core_catalog/bindings/number.lm2#L1626):**
 
   ```lm2
-  number\bigint\libtommath\isodd(a := input_a)
+  number\bigint\libtommath\isodd(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1474,10 +1474,10 @@
 
   Возвращает компаратор `a` и `b`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_compare`](../../docs/core_catalog/bindings/number.lm2#L408):**
 
   ```lm2
-  number\bigint\imath\mp_rat_compare(a := input_a; b := input_b)
+  number\bigint\imath\mp_rat_compare(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1490,10 +1490,10 @@
 
   Возвращает компаратор величин `a` и `b`, независимо от их знаков. Ни `a`, ни `b` не изменяются при сравнении.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_compare_unsigned`](../../docs/core_catalog/bindings/number.lm2#L416):**
 
   ```lm2
-  number\bigint\imath\mp_rat_compare_unsigned(a := input_a; b := input_b)
+  number\bigint\imath\mp_rat_compare_unsigned(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1506,10 +1506,10 @@
 
   Возвращает компаратор `r` и signed отношения `n / d`. Он возвращает `MP_UNDEF`, если `d` равен нулю.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_compare_value`](../../docs/core_catalog/bindings/number.lm2#L1277):**
 
   ```lm2
-  number\bigint\imath\mp_rat_compare_value(r := input_r; n := input_n; d := input_d)
+  number\bigint\imath\mp_rat_compare_value(input_r input_n input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1522,10 +1522,10 @@
 
   Возвращает компаратор `r` и нуля.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_compare_zero`](../../docs/core_catalog/bindings/number.lm2#L563):**
 
   ```lm2
-  number\bigint\imath\mp_rat_compare_zero(r := input_r)
+  number\bigint\imath\mp_rat_compare_zero(input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1538,10 +1538,10 @@
 
   Сообщает, является ли `r` integer с каноническим знаменателем 1.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_is_integer`](../../docs/core_catalog/bindings/number.lm2#L511):**
 
   ```lm2
-  number\bigint\imath\mp_rat_is_integer(r := input_r)
+  number\bigint\imath\mp_rat_is_integer(input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1554,10 +1554,10 @@
 
   Сообщает знак `r`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_sign`](../../docs/core_catalog/bindings/number.lm2#L553):**
 
   ```lm2
-  number\bigint\imath\mp_rat_sign(r := input_r)
+  number\bigint\imath\mp_rat_sign(input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1568,7 +1568,7 @@
 
 - [`number\bigint\signed_bin_size`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_4947d9db285bfb16)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `mp_signed_bin_size`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L739)
 
@@ -1578,10 +1578,10 @@
 
   сдвиг вправо на определенное количество bit с расширением знака
 
-  **Форма вызова:**
+  **Форма вызова [`mp_signed_rsh`](../../docs/core_catalog/bindings/number.lm2#L2155):**
 
   ```lm2
-  number\bigint\libtommath\signed_rsh(a := input_a; b := input_b; c := input_c)
+  number\bigint\libtommath\signed_rsh(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1603,7 +1603,7 @@ Examples:
         c.mp_int: z
         return: int
         run:
-            return: number\bigint\mp_int_compare_zero(z := z)
+            return: number\bigint\mp_int_compare_zero(z)
 ```
 
 Нативные входы этого примера:
@@ -1641,10 +1641,10 @@ Examples:
 
   б = |а|
 
-  **Форма вызова:**
+  **Форма вызова [`mp_abs`](../../docs/core_catalog/bindings/number.lm2#L2288):**
 
   ```lm2
-  number\bigint\libtommath\abs(a := input_a; b := input_b)
+  number\bigint\libtommath\abs(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1657,10 +1657,10 @@ Examples:
 
   в = а + б
 
-  **Форма вызова:**
+  **Форма вызова [`mp_add`](../../docs/core_catalog/bindings/number.lm2#L1888):**
 
   ```lm2
-  number\bigint\libtommath\add(a := input_a; b := input_b; c := input_c)
+  number\bigint\libtommath\add(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1673,10 +1673,10 @@ Examples:
 
   в = а + б
 
-  **Форма вызова:**
+  **Форма вызова [`mp_add_d`](../../docs/core_catalog/bindings/number.lm2#L2061):**
 
   ```lm2
-  number\bigint\libtommath\add_d(a := input_a; b := input_b; c := input_c)
+  number\bigint\libtommath\add_d(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1689,10 +1689,10 @@ Examples:
 
   d = a + b (по модулю c)
 
-  **Форма вызова:**
+  **Форма вызова [`mp_addmod`](../../docs/core_catalog/bindings/number.lm2#L1829):**
 
   ```lm2
-  number\bigint\libtommath\addmod(a := input_a; b := input_b; c := input_c; d := input_d)
+  number\bigint\libtommath\addmod(input_a input_b input_c input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1705,10 +1705,10 @@ Examples:
 
   Уменьшите "a" на единицу, например "a--". Меняет ввод!
 
-  **Форма вызова:**
+  **Форма вызова [`mp_decr`](../../docs/core_catalog/bindings/number.lm2#L2864):**
 
   ```lm2
-  number\bigint\libtommath\decr(a := input_a)
+  number\bigint\libtommath\decr(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1721,10 +1721,10 @@ Examples:
 
   a/b => cb + d == а
 
-  **Форма вызова:**
+  **Форма вызова [`mp_div`](../../docs/core_catalog/bindings/number.lm2#L1758):**
 
   ```lm2
-  number\bigint\libtommath\div(a := input_a; b := input_b; c := input_c; d := input_d)
+  number\bigint\libtommath\div(input_a input_b input_c input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1737,10 +1737,10 @@ Examples:
 
   б = а/2
 
-  **Форма вызова:**
+  **Форма вызова [`mp_div_2`](../../docs/core_catalog/bindings/number.lm2#L2309):**
 
   ```lm2
-  number\bigint\libtommath\div_2(a := input_a; b := input_b)
+  number\bigint\libtommath\div_2(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1753,10 +1753,10 @@ Examples:
 
   c = a / 2**b, реализовано как c = a >> b
 
-  **Форма вызова:**
+  **Форма вызова [`mp_div_2d`](../../docs/core_catalog/bindings/number.lm2#L2172):**
 
   ```lm2
-  number\bigint\libtommath\div_2d(a := input_a; b := input_b; c := input_c; d := input_d)
+  number\bigint\libtommath\div_2d(input_a input_b input_c input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1769,7 +1769,7 @@ Examples:
 
   а/3 => 3c + d == а
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `mp_div_3`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L405) · [tommath.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L406)
 
@@ -1779,10 +1779,10 @@ Examples:
 
   a/b => cb + d == а
 
-  **Форма вызова:**
+  **Форма вызова [`mp_div_d`](../../docs/core_catalog/bindings/number.lm2#L2031):**
 
   ```lm2
-  number\bigint\libtommath\div_d(a := input_a; b := input_b; c := input_c; d := input_d)
+  number\bigint\libtommath\div_d(input_a input_b input_c input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1795,10 +1795,10 @@ Examples:
 
   Увеличьте "a" на единицу, например "a++". Меняет ввод!
 
-  **Форма вызова:**
+  **Форма вызова [`mp_incr`](../../docs/core_catalog/bindings/number.lm2#L2870):**
 
   ```lm2
-  number\bigint\libtommath\incr(a := input_a)
+  number\bigint\libtommath\incr(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1811,10 +1811,10 @@ Examples:
 
   Устанавливает `c` в абсолютное значение `a`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_abs`](../../docs/core_catalog/bindings/number.lm2#L202):**
 
   ```lm2
-  number\bigint\imath\mp_int_abs(a := input_a; c := input_c)
+  number\bigint\imath\mp_int_abs(input_a input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1827,10 +1827,10 @@ Examples:
 
   Устанавливает `c` в сумму `a` и `b`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_add`](../../docs/core_catalog/bindings/number.lm2#L97):**
 
   ```lm2
-  number\bigint\imath\mp_int_add(a := input_a; b := input_b; c := input_c)
+  number\bigint\imath\mp_int_add(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1843,10 +1843,10 @@ Examples:
 
   Устанавливает `c` в сумму `a` и `value`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_add_value`](../../docs/core_catalog/bindings/number.lm2#L822):**
 
   ```lm2
-  number\bigint\imath\mp_int_add_value(a := input_a; value := input_value; c := input_c)
+  number\bigint\imath\mp_int_add_value(input_a input_value input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1859,10 +1859,10 @@ Examples:
 
   Устанавливает `q` и `r` в частное и остаток от `a / b`, так что уравнение `a == b*q + r` удовлетворяется и `0 <= |r| < |b|`. Деление по степеням 2 обнаруживается и эффективно обрабатывается.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_div`](../../docs/core_catalog/bindings/number.lm2#L190):**
 
   ```lm2
-  number\bigint\imath\mp_int_div(a := input_a; b := input_b; q := input_q; r := input_r)
+  number\bigint\imath\mp_int_div(input_a input_b input_q input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1875,10 +1875,10 @@ Examples:
 
   Устанавливает `q` и `r` в частное и остаток от `a / 2^p2`. Это особый случай деления на степени двойки, который более эффективен, чем обычное деление. Обратите внимание, что `mp_int_div()` автоматически обрабатывает этот случай. Эта function предназначена для случаев, когда у вас есть только показатель степени.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_div_pow2`](../../docs/core_catalog/bindings/number.lm2#L880):**
 
   ```lm2
-  number\bigint\imath\mp_int_div_pow2(a := input_a; p2 := input_p2; q := input_q; r := input_r)
+  number\bigint\imath\mp_int_div_pow2(input_a input_p2 input_q input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1891,10 +1891,10 @@ Examples:
 
   Устанавливает `q` и `*r` в частное и остаток от `a / value`. Деление по степеням 2 обнаруживается и эффективно обрабатывается. Остаток закреплен за `0 <= *r < b`. Любой из `q` или `r` может быть NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_div_value`](../../docs/core_catalog/bindings/number.lm2#L915):**
 
   ```lm2
-  number\bigint\imath\mp_int_div_value(a := input_a; value := input_value; q := input_q; r := input_r)
+  number\bigint\imath\mp_int_div_value(input_a input_value input_q input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1907,10 +1907,10 @@ Examples:
 
   Устанавливает `c` в остаток `a / m`. Он возвращает `MP_UNDEF`, если `m == 0`, или `MP_RANGE`, если `m < 0`. В противном случае остаток закрепляется за `0 <= c < m`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_mod`](../../docs/core_catalog/bindings/number.lm2#L267):**
 
   ```lm2
-  number\bigint\imath\mp_int_mod(a := input_a; m := input_m; c := input_c)
+  number\bigint\imath\mp_int_mod(input_a input_m input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1923,10 +1923,10 @@ Examples:
 
   Устанавливает `*r` в остаток `a / value`. Остаток закреплен за `0 <= r < value`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_mod_value`](../../docs/core_catalog/bindings/number.lm2#L930):**
 
   ```lm2
-  number\bigint\imath\mp_int_mod_value(a := input_a; value := input_value; r := input_r)
+  number\bigint\imath\mp_int_mod_value(input_a input_value input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1939,10 +1939,10 @@ Examples:
 
   Устанавливает `c` в продукт `a` и `b`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_mul`](../../docs/core_catalog/bindings/number.lm2#L129):**
 
   ```lm2
-  number\bigint\imath\mp_int_mul(a := input_a; b := input_b; c := input_c)
+  number\bigint\imath\mp_int_mul(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1955,10 +1955,10 @@ Examples:
 
   Устанавливает `c` в продукт `a` и `2^p2`. Требуется `p2 >= 0`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_mul_pow2`](../../docs/core_catalog/bindings/number.lm2#L808):**
 
   ```lm2
-  number\bigint\imath\mp_int_mul_pow2(a := input_a; p2 := input_p2; c := input_c)
+  number\bigint\imath\mp_int_mul_pow2(input_a input_p2 input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1971,10 +1971,10 @@ Examples:
 
   Устанавливает `c` в продукт `a` и `value`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_mul_value`](../../docs/core_catalog/bindings/number.lm2#L830):**
 
   ```lm2
-  number\bigint\imath\mp_int_mul_value(a := input_a; value := input_value; c := input_c)
+  number\bigint\imath\mp_int_mul_value(input_a input_value input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1987,10 +1987,10 @@ Examples:
 
   Устанавливает количество цифр, ниже которого при умножении будет использоваться стандартный алгоритм квадратичного умножения "schoolbook", а не алгоритм Карацубы-Офмана. Требуется `ndigits >= sizeof(mp_word)`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_multiply_threshold`](../../docs/core_catalog/bindings/number.lm2#L616):**
 
   ```lm2
-  number\bigint\imath\mp_int_multiply_threshold(ndigits := input_ndigits)
+  number\bigint\imath\mp_int_multiply_threshold(input_ndigits)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2003,10 +2003,10 @@ Examples:
 
   Устанавливает `c` в аддитивную инверсию (отрицание) `a`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_neg`](../../docs/core_catalog/bindings/number.lm2#L217):**
 
   ```lm2
-  number\bigint\imath\mp_int_neg(a := input_a; c := input_c)
+  number\bigint\imath\mp_int_neg(input_a input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2019,10 +2019,10 @@ Examples:
 
   Устанавливает `c` в квадрат `a`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_sqr`](../../docs/core_catalog/bindings/number.lm2#L224):**
 
   ```lm2
-  number\bigint\imath\mp_int_sqr(a := input_a; c := input_c)
+  number\bigint\imath\mp_int_sqr(input_a input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2035,10 +2035,10 @@ Examples:
 
   Устанавливает `c` на разницу `a` минус `b`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_sub`](../../docs/core_catalog/bindings/number.lm2#L137):**
 
   ```lm2
-  number\bigint\imath\mp_int_sub(a := input_a; b := input_b; c := input_c)
+  number\bigint\imath\mp_int_sub(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2051,10 +2051,10 @@ Examples:
 
   Устанавливает `c` на разницу `a` минус `value`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_sub_value`](../../docs/core_catalog/bindings/number.lm2#L838):**
 
   ```lm2
-  number\bigint\imath\mp_int_sub_value(a := input_a; value := input_value; c := input_c)
+  number\bigint\imath\mp_int_sub_value(input_a input_value input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2067,10 +2067,10 @@ Examples:
 
   Устанавливает `z` в ноль. Выделенное storage `z` не изменяется.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_zero`](../../docs/core_catalog/bindings/number.lm2#L379):**
 
   ```lm2
-  number\bigint\imath\mp_int_zero(z := input_z)
+  number\bigint\imath\mp_int_zero(input_z)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2083,10 +2083,10 @@ Examples:
 
   c = a mod b, 0 <= c < b
 
-  **Форма вызова:**
+  **Форма вызова [`mp_mod`](../../docs/core_catalog/bindings/number.lm2#L1928):**
 
   ```lm2
-  number\bigint\libtommath\mod(a := input_a; b := input_b; c := input_c)
+  number\bigint\libtommath\mod(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2099,10 +2099,10 @@ Examples:
 
   c = мод 2**b
 
-  **Форма вызова:**
+  **Форма вызова [`mp_mod_2d`](../../docs/core_catalog/bindings/number.lm2#L2131):**
 
   ```lm2
-  number\bigint\libtommath\mod_2d(a := input_a; b := input_b; c := input_c)
+  number\bigint\libtommath\mod_2d(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2115,10 +2115,10 @@ Examples:
 
   c = a mod b, 0 <= c < b
 
-  **Форма вызова:**
+  **Форма вызова [`mp_mod_d`](../../docs/core_catalog/bindings/number.lm2#L2046):**
 
   ```lm2
-  number\bigint\libtommath\mod_d(a := input_a; b := input_b; c := input_c)
+  number\bigint\libtommath\mod_d(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2131,10 +2131,10 @@ Examples:
 
   в = а * б
 
-  **Форма вызова:**
+  **Форма вызова [`mp_mul`](../../docs/core_catalog/bindings/number.lm2#L1936):**
 
   ```lm2
-  number\bigint\libtommath\mul(a := input_a; b := input_b; c := input_c)
+  number\bigint\libtommath\mul(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2147,10 +2147,10 @@ Examples:
 
   б = а*2
 
-  **Форма вызова:**
+  **Форма вызова [`mp_mul_2`](../../docs/core_catalog/bindings/number.lm2#L2316):**
 
   ```lm2
-  number\bigint\libtommath\mul_2(a := input_a; b := input_b)
+  number\bigint\libtommath\mul_2(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2163,10 +2163,10 @@ Examples:
 
   c = a * 2**b, реализовано как c = a << b
 
-  **Форма вызова:**
+  **Форма вызова [`mp_mul_2d`](../../docs/core_catalog/bindings/number.lm2#L2139):**
 
   ```lm2
-  number\bigint\libtommath\mul_2d(a := input_a; b := input_b; c := input_c)
+  number\bigint\libtommath\mul_2d(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2179,10 +2179,10 @@ Examples:
 
   в = а * б
 
-  **Форма вызова:**
+  **Форма вызова [`mp_mul_d`](../../docs/core_catalog/bindings/number.lm2#L2069):**
 
   ```lm2
-  number\bigint\libtommath\mul_d(a := input_a; b := input_b; c := input_c)
+  number\bigint\libtommath\mul_d(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2195,10 +2195,10 @@ Examples:
 
   d = a * b (модуль c)
 
-  **Форма вызова:**
+  **Форма вызова [`mp_mulmod`](../../docs/core_catalog/bindings/number.lm2#L1838):**
 
   ```lm2
-  number\bigint\libtommath\mulmod(a := input_a; b := input_b; c := input_c; d := input_d)
+  number\bigint\libtommath\mulmod(input_a input_b input_c input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2211,10 +2211,10 @@ Examples:
 
   б = -а
 
-  **Форма вызова:**
+  **Форма вызова [`mp_neg`](../../docs/core_catalog/bindings/number.lm2#L2323):**
 
   ```lm2
-  number\bigint\libtommath\neg(a := input_a; b := input_b)
+  number\bigint\libtommath\neg(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2227,10 +2227,10 @@ Examples:
 
   б = а*а
 
-  **Форма вызова:**
+  **Форма вызова [`mp_sqr`](../../docs/core_catalog/bindings/number.lm2#L2330):**
 
   ```lm2
-  number\bigint\libtommath\sqr(a := input_a; b := input_b)
+  number\bigint\libtommath\sqr(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2243,10 +2243,10 @@ Examples:
 
   в = а - б
 
-  **Форма вызова:**
+  **Форма вызова [`mp_sub`](../../docs/core_catalog/bindings/number.lm2#L1960):**
 
   ```lm2
-  number\bigint\libtommath\sub(a := input_a; b := input_b; c := input_c)
+  number\bigint\libtommath\sub(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2259,10 +2259,10 @@ Examples:
 
   в = а - б
 
-  **Форма вызова:**
+  **Форма вызова [`mp_sub_d`](../../docs/core_catalog/bindings/number.lm2#L2077):**
 
   ```lm2
-  number\bigint\libtommath\sub_d(a := input_a; b := input_b; c := input_c)
+  number\bigint\libtommath\sub_d(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2275,10 +2275,10 @@ Examples:
 
   d = a - b (по модулю c)
 
-  **Форма вызова:**
+  **Форма вызова [`mp_submod`](../../docs/core_catalog/bindings/number.lm2#L1847):**
 
   ```lm2
-  number\bigint\libtommath\submod(a := input_a; b := input_b; c := input_c; d := input_d)
+  number\bigint\libtommath\submod(input_a input_b input_c input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2291,7 +2291,7 @@ Examples:
 
   сдвиг вправо с расширением знака
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `mp_tc_div_2d`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L465) · [tommath.h:466](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L466)
 
@@ -2301,10 +2301,10 @@ Examples:
 
   установить на ноль
 
-  **Форма вызова:**
+  **Форма вызова [`mp_zero`](../../docs/core_catalog/bindings/number.lm2#L2903):**
 
   ```lm2
-  number\bigint\libtommath\zero(a := input_a)
+  number\bigint\libtommath\zero(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2325,10 +2325,10 @@ Examples:
 
   Устанавливает `c` в абсолютное значение `a`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_abs`](../../docs/core_catalog/bindings/number.lm2#L466):**
 
   ```lm2
-  number\bigint\imath\mp_rat_abs(a := input_a; c := input_c)
+  number\bigint\imath\mp_rat_abs(input_a input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2341,10 +2341,10 @@ Examples:
 
   Устанавливает `c` в сумму `a` и `b`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_add`](../../docs/core_catalog/bindings/number.lm2#L430):**
 
   ```lm2
-  number\bigint\imath\mp_rat_add(a := input_a; b := input_b; c := input_c)
+  number\bigint\imath\mp_rat_add(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2357,10 +2357,10 @@ Examples:
 
   Устанавливает `c` в сумму `a` и integer `b`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_add_int`](../../docs/core_catalog/bindings/number.lm2#L1041):**
 
   ```lm2
-  number\bigint\imath\mp_rat_add_int(a := input_a; b := input_b; c := input_c)
+  number\bigint\imath\mp_rat_add_int(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2373,10 +2373,10 @@ Examples:
 
   Устанавливает для `c` соотношение `a / b`, если это соотношение определено. Он возвращает `MP_UNDEF`, если `b` равен нулю.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_div`](../../docs/core_catalog/bindings/number.lm2#L438):**
 
   ```lm2
-  number\bigint\imath\mp_rat_div(a := input_a; b := input_b; c := input_c)
+  number\bigint\imath\mp_rat_div(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2389,10 +2389,10 @@ Examples:
 
   Устанавливает для `c` соотношение `a / b`, если это соотношение определено. Он возвращает `MP_UNDEF`, если `b` равен нулю.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_div_int`](../../docs/core_catalog/bindings/number.lm2#L1049):**
 
   ```lm2
-  number\bigint\imath\mp_rat_div_int(a := input_a; b := input_b; c := input_c)
+  number\bigint\imath\mp_rat_div_int(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2405,10 +2405,10 @@ Examples:
 
   Устанавливает `c` в продукт `a` и `b`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_mul`](../../docs/core_catalog/bindings/number.lm2#L446):**
 
   ```lm2
-  number\bigint\imath\mp_rat_mul(a := input_a; b := input_b; c := input_c)
+  number\bigint\imath\mp_rat_mul(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2421,10 +2421,10 @@ Examples:
 
   Устанавливает `c` в произведение `a` и integer `b`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_mul_int`](../../docs/core_catalog/bindings/number.lm2#L1057):**
 
   ```lm2
-  number\bigint\imath\mp_rat_mul_int(a := input_a; b := input_b; c := input_c)
+  number\bigint\imath\mp_rat_mul_int(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2437,10 +2437,10 @@ Examples:
 
   Устанавливает `c` в абсолютное значение `a`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_neg`](../../docs/core_catalog/bindings/number.lm2#L481):**
 
   ```lm2
-  number\bigint\imath\mp_rat_neg(a := input_a; c := input_c)
+  number\bigint\imath\mp_rat_neg(input_a input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2453,10 +2453,10 @@ Examples:
 
   Устанавливает `c` в значение, обратное `a`, если обратное значение определено. Он возвращает `MP_UNDEF`, если `a` равен нулю.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_recip`](../../docs/core_catalog/bindings/number.lm2#L488):**
 
   ```lm2
-  number\bigint\imath\mp_rat_recip(a := input_a; c := input_c)
+  number\bigint\imath\mp_rat_recip(input_a input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2469,10 +2469,10 @@ Examples:
 
   Устанавливает `c` на разницу `a` минус `b`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_sub`](../../docs/core_catalog/bindings/number.lm2#L454):**
 
   ```lm2
-  number\bigint\imath\mp_rat_sub(a := input_a; b := input_b; c := input_c)
+  number\bigint\imath\mp_rat_sub(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2485,10 +2485,10 @@ Examples:
 
   Устанавливает `c` на разницу `a` минус integer `b`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_sub_int`](../../docs/core_catalog/bindings/number.lm2#L1065):**
 
   ```lm2
-  number\bigint\imath\mp_rat_sub_int(a := input_a; b := input_b; c := input_c)
+  number\bigint\imath\mp_rat_sub_int(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2501,10 +2501,10 @@ Examples:
 
   Устанавливает `r` в ноль. Выделенное storage `r` не изменяется.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_zero`](../../docs/core_catalog/bindings/number.lm2#L585):**
 
   ```lm2
-  number\bigint\imath\mp_rat_zero(r := input_r)
+  number\bigint\imath\mp_rat_zero(input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2525,10 +2525,10 @@ Examples:
 
   два дополнения и
 
-  **Форма вызова:**
+  **Форма вызова [`mp_and`](../../docs/core_catalog/bindings/number.lm2#L1896):**
 
   ```lm2
-  number\bigint\libtommath\and(a := input_a; b := input_b; c := input_c)
+  number\bigint\libtommath\and(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2541,10 +2541,10 @@ Examples:
 
   Подсчитывает количество младших разрядов, которые равны нулю перед первым нулевым bit.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_cnt_lsb`](../../docs/core_catalog/bindings/number.lm2#L1677):**
 
   ```lm2
-  number\bigint\libtommath\cnt_lsb(a := input_a)
+  number\bigint\libtommath\cnt_lsb(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2557,10 +2557,10 @@ Examples:
 
   b = ~a (побитовое нет, два дополнения)
 
-  **Форма вызова:**
+  **Форма вызова [`mp_complement`](../../docs/core_catalog/bindings/number.lm2#L2295):**
 
   ```lm2
-  number\bigint\libtommath\complement(a := input_a; b := input_b)
+  number\bigint\libtommath\complement(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2573,10 +2573,10 @@ Examples:
 
   ---> преобразование системы счисления <---
 
-  **Форма вызова:**
+  **Форма вызова [`mp_count_bits`](../../docs/core_catalog/bindings/number.lm2#L1683):**
 
   ```lm2
-  number\bigint\libtommath\count_bits(a := input_a)
+  number\bigint\libtommath\count_bits(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2589,10 +2589,10 @@ Examples:
 
   Возвращает количество значащих bit в `z`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_count_bits`](../../docs/core_catalog/bindings/number.lm2#L335):**
 
   ```lm2
-  number\bigint\imath\mp_int_count_bits(z := input_z)
+  number\bigint\imath\mp_int_count_bits(input_z)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2605,10 +2605,10 @@ Examples:
 
   сдвиг влево на цифры "b"
 
-  **Форма вызова:**
+  **Форма вызова [`mp_lshd`](../../docs/core_catalog/bindings/number.lm2#L2766):**
 
   ```lm2
-  number\bigint\libtommath\lshd(a := input_a; b := input_b)
+  number\bigint\libtommath\lshd(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2621,10 +2621,10 @@ Examples:
 
   два дополнения или
 
-  **Форма вызова:**
+  **Форма вызова [`mp_or`](../../docs/core_catalog/bindings/number.lm2#L1944):**
 
   ```lm2
-  number\bigint\libtommath\or(a := input_a; b := input_b; c := input_c)
+  number\bigint\libtommath\or(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2637,10 +2637,10 @@ Examples:
 
   сдвиг вправо на цифры "b"
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rshd`](../../docs/core_catalog/bindings/number.lm2#L2784):**
 
   ```lm2
-  number\bigint\libtommath\rshd(a := input_a; b := input_b)
+  number\bigint\libtommath\rshd(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2653,7 +2653,7 @@ Examples:
 
   c = a AND b (двоичное дополнение)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `mp_tc_and`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L458) · [tommath.h:459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L459)
 
@@ -2663,7 +2663,7 @@ Examples:
 
   c = a OR b (двоичное дополнение)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `mp_tc_or`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L454) · [tommath.h:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L455)
 
@@ -2673,7 +2673,7 @@ Examples:
 
   c = a XOR b (двоичное дополнение)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `mp_tc_xor`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L450) · [tommath.h:451](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L451)
 
@@ -2683,10 +2683,10 @@ Examples:
 
   два дополнения XOR
 
-  **Форма вызова:**
+  **Форма вызова [`mp_xor`](../../docs/core_catalog/bindings/number.lm2#L1968):**
 
   ```lm2
-  number\bigint\libtommath\xor(a := input_a; b := input_b; c := input_c)
+  number\bigint\libtommath\xor(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2704,10 +2704,10 @@ Examples:
 
   Устанавливает количество цифр по умолчанию, выделенное для `mp_int`, созданного `mp_int_init_size()` с помощью `prec == 0`. Распределения округляются до кратных этому значению. `MP_DEFAULT_PREC` — значение по умолчанию. Требуется `ndigits > 0`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_default_precision`](../../docs/core_catalog/bindings/number.lm2#L609):**
 
   ```lm2
-  number\bigint\imath\mp_int_default_precision(ndigits := input_ndigits)
+  number\bigint\imath\mp_int_default_precision(input_ndigits)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2729,10 +2729,10 @@ Examples:
 
   вычисляет a = 2**b
 
-  **Форма вызова:**
+  **Форма вызова [`mp_2expt`](../../docs/core_catalog/bindings/number.lm2#L2773):**
 
   ```lm2
-  number\bigint\libtommath\op_2expt(a := input_a; b := input_b)
+  number\bigint\libtommath\op_2expt(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2743,7 +2743,7 @@ Examples:
 
 - [`number\bigint\expt_d`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_e51991dbf753d87d)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `mp_expt_d`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:560](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L560)
 
@@ -2751,7 +2751,7 @@ Examples:
 
 - [`number\bigint\expt_d_ex`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_faa180432200c00b)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `mp_expt_d_ex`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L561)
 
@@ -2761,10 +2761,10 @@ Examples:
 
   с = а**б
 
-  **Форма вызова:**
+  **Форма вызова [`mp_expt_n`](../../docs/core_catalog/bindings/number.lm2#L2123):**
 
   ```lm2
-  number\bigint\libtommath\expt_n(a := input_a; b := input_b; c := input_c)
+  number\bigint\libtommath\expt_n(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2775,7 +2775,7 @@ Examples:
 
 - [`number\bigint\expt_u32`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_e96d4cc438076720)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `mp_expt_u32`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L559)
 
@@ -2785,10 +2785,10 @@ Examples:
 
   Устанавливает для `c` значение `a`, возведенное в степень `b`. Он возвращает `MP_RANGE`, если `b < 0`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_expt`](../../docs/core_catalog/bindings/number.lm2#L852):**
 
   ```lm2
-  number\bigint\imath\mp_int_expt(a := input_a; b := input_b; c := input_c)
+  number\bigint\imath\mp_int_expt(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2801,10 +2801,10 @@ Examples:
 
   Устанавливает для `c` значение `a`, возведенное в степень `b`. Он возвращает `MP_RANGE`), если `b < 0`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_expt_full`](../../docs/core_catalog/bindings/number.lm2#L105):**
 
   ```lm2
-  number\bigint\imath\mp_int_expt_full(a := input_a; b := input_b; c := input_c)
+  number\bigint\imath\mp_int_expt_full(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2817,10 +2817,10 @@ Examples:
 
   Устанавливает для `c` значение `a`, возведенное в степень `b`. Он возвращает `MP_RANGE`, если `b < 0`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_expt_value`](../../docs/core_catalog/bindings/number.lm2#L1342):**
 
   ```lm2
-  number\bigint\imath\mp_int_expt_value(a := input_a; b := input_b; c := input_c)
+  number\bigint\imath\mp_int_expt_value(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2833,10 +2833,10 @@ Examples:
 
   Устанавливает для `c` наибольшее integer, не меньшее `b`-го корня из `a`, используя алгоритм поиска корня Ньютона. Он возвращает `MP_UNDEF`, если `a < 0` и `b` четные.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_root`](../../docs/core_catalog/bindings/number.lm2#L861):**
 
   ```lm2
-  number\bigint\imath\mp_int_root(a := input_a; b := input_b; c := input_c)
+  number\bigint\imath\mp_int_root(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2849,10 +2849,10 @@ Examples:
 
   Устанавливает для `c` наибольшее integer, не меньшее квадратного корня из `a`. Это частный случай `mp_int_root()`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_sqrt`](../../docs/core_catalog/bindings/number.lm2#L232):**
 
   ```lm2
-  number\bigint\imath\mp_int_sqrt(a := input_a; c := input_c)
+  number\bigint\imath\mp_int_sqrt(input_a input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2865,10 +2865,10 @@ Examples:
 
   integer логарифм по основанию integer
 
-  **Форма вызова:**
+  **Форма вызова [`mp_log_n`](../../docs/core_catalog/bindings/number.lm2#L2187):**
 
   ```lm2
-  number\bigint\libtommath\log_n(a := input_a; base := input_base; c := input_c)
+  number\bigint\libtommath\log_n(input_a input_base input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2879,7 +2879,7 @@ Examples:
 
 - [`number\bigint\log_u32`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_77d4ecf2485fd4db)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `mp_log_u32`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:555](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L555)
 
@@ -2887,7 +2887,7 @@ Examples:
 
 - [`number\bigint\n_root`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_d91ded948cc87e45)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `mp_n_root`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L569)
 
@@ -2895,7 +2895,7 @@ Examples:
 
 - [`number\bigint\n_root_ex`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c0e5e0c8808e062d)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `mp_n_root_ex`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L570)
 
@@ -2905,10 +2905,10 @@ Examples:
 
   Устанавливает для `c` значение `a`, возведенное в степень `b`. Он возвращает `MP_RANGE`, если `b < 0`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_expt`](../../docs/core_catalog/bindings/number.lm2#L1247):**
 
   ```lm2
-  number\bigint\imath\mp_rat_expt(a := input_a; b := input_b; c := input_c)
+  number\bigint\imath\mp_rat_expt(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2921,10 +2921,10 @@ Examples:
 
   находит один из корней b-й степени a, такой что |c|**b <= |a|
 
-  **Форма вызова:**
+  **Форма вызова [`mp_root_n`](../../docs/core_catalog/bindings/number.lm2#L2147):**
 
   ```lm2
-  number\bigint\libtommath\root_n(a := input_a; b := input_b; c := input_c)
+  number\bigint\libtommath\root_n(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2935,7 +2935,7 @@ Examples:
 
 - [`number\bigint\root_u32`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0b572148d32896ad)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `mp_root_u32`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:568](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L568)
 
@@ -2945,10 +2945,10 @@ Examples:
 
   специальный алгоритм sqrt
 
-  **Форма вызова:**
+  **Форма вызова [`mp_sqrt`](../../docs/core_catalog/bindings/number.lm2#L2354):**
 
   ```lm2
-  number\bigint\libtommath\sqrt(arg := input_arg; ret := input_ret)
+  number\bigint\libtommath\sqrt(input_arg input_ret)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2977,10 +2977,10 @@ Examples:
 
   возвращает 1, если a является допустимым модулем DR
 
-  **Форма вызова:**
+  **Форма вызова [`mp_dr_is_modulus`](../../docs/core_catalog/bindings/number.lm2#L1615):**
 
   ```lm2
-  number\bigint\libtommath\dr_is_modulus(a := input_a)
+  number\bigint\libtommath\dr_is_modulus(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2993,10 +2993,10 @@ Examples:
 
   уменьшает по модулю n, используя method уменьшенного основания
 
-  **Форма вызова:**
+  **Форма вызова [`mp_dr_reduce`](../../docs/core_catalog/bindings/number.lm2#L2572):**
 
   ```lm2
-  number\bigint\libtommath\dr_reduce(x := input_x; n := input_n; k := input_k)
+  number\bigint\libtommath\dr_reduce(input_x input_n input_k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3009,10 +3009,10 @@ Examples:
 
   устанавливает значение "d", необходимое для mp_dr_reduce
 
-  **Форма вызова:**
+  **Форма вызова [`mp_dr_setup`](../../docs/core_catalog/bindings/number.lm2#L2263):**
 
   ```lm2
-  number\bigint\libtommath\dr_setup(a := input_a; d := input_d)
+  number\bigint\libtommath\dr_setup(input_a input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3025,10 +3025,10 @@ Examples:
 
   Y = G**X (мод. P)
 
-  **Форма вызова:**
+  **Форма вызова [`mp_exptmod`](../../docs/core_catalog/bindings/number.lm2#L1813):**
 
   ```lm2
-  number\bigint\libtommath\exptmod(G := input_G; X := input_X; P := input_P; Y := input_Y)
+  number\bigint\libtommath\exptmod(input_G input_X input_P input_Y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3041,10 +3041,10 @@ Examples:
 
   выдает такое значение, что U1*a + U2*b = U3
 
-  **Форма вызова:**
+  **Форма вызова [`mp_exteuclid`](../../docs/core_catalog/bindings/number.lm2#L2001):**
 
   ```lm2
-  number\bigint\libtommath\exteuclid(a := input_a; b := input_b; U1 := input_U1; U2 := input_U2; U3 := input_U3)
+  number\bigint\libtommath\exteuclid(input_a input_b input_U1 input_U2 input_U3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3057,10 +3057,10 @@ Examples:
 
   в = (а, б)
 
-  **Форма вызова:**
+  **Форма вызова [`mp_gcd`](../../docs/core_catalog/bindings/number.lm2#L1904):**
 
   ```lm2
-  number\bigint\libtommath\gcd(a := input_a; b := input_b; c := input_c)
+  number\bigint\libtommath\gcd(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3073,10 +3073,10 @@ Examples:
 
   Сообщает, делится ли `a` на `v`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_divisible_value`](../../docs/core_catalog/bindings/number.lm2#L762):**
 
   ```lm2
-  number\bigint\imath\mp_int_divisible_value(a := input_a; v := input_v)
+  number\bigint\imath\mp_int_divisible_value(input_a input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3089,10 +3089,10 @@ Examples:
 
   Устанавливает для `c` наибольший общий делитель `a` и `b`, а для `x` и `y` — значения, удовлетворяющие тождеству Безу `gcd(a, b) = ax + by`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_egcd`](../../docs/core_catalog/bindings/number.lm2#L156):**
 
   ```lm2
-  number\bigint\imath\mp_int_egcd(a := input_a; b := input_b; c := input_c; x := input_x; y := input_y)
+  number\bigint\imath\mp_int_egcd(input_a input_b input_c input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3105,10 +3105,10 @@ Examples:
 
   Устанавливает для `c` значение `a`, возведенное в степень `b`, уменьшенное по модулю `m`. Он возвращает `MP_RANGE`, если `b < 0`, или `MP_UNDEF`, если `m == 0`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_exptmod`](../../docs/core_catalog/bindings/number.lm2#L173):**
 
   ```lm2
-  number\bigint\imath\mp_int_exptmod(a := input_a; b := input_b; m := input_m; c := input_c)
+  number\bigint\imath\mp_int_exptmod(input_a input_b input_m input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3121,10 +3121,10 @@ Examples:
 
   Устанавливает для `c` значение `value`, возведенное в степень `b` по модулю `m`. Он возвращает `MP_RANGE`, если `b < 0`, или `MP_UNDEF`, если `m == 0`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_exptmod_bvalue`](../../docs/core_catalog/bindings/number.lm2#L1327):**
 
   ```lm2
-  number\bigint\imath\mp_int_exptmod_bvalue(value := input_value; b := input_b; m := input_m; c := input_c)
+  number\bigint\imath\mp_int_exptmod_bvalue(input_value input_b input_m input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3137,10 +3137,10 @@ Examples:
 
   Устанавливает для `c` значение `a`, возведенное в степень `value` по модулю `m`. Он возвращает `MP_RANGE`, если `value < 0`, или `MP_UNDEF`, если `m == 0`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_exptmod_evalue`](../../docs/core_catalog/bindings/number.lm2#L897):**
 
   ```lm2
-  number\bigint\imath\mp_int_exptmod_evalue(a := input_a; value := input_value; m := input_m; c := input_c)
+  number\bigint\imath\mp_int_exptmod_evalue(input_a input_value input_m input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3153,10 +3153,10 @@ Examples:
 
   Устанавливает `c` в значение `a`, возведенное в степень `b`, уменьшенное по модулю `m`, с учетом заранее вычисленной константы приведения `mu`, определенной для алгоритма модульного приведения Барретта.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_exptmod_known`](../../docs/core_catalog/bindings/number.lm2#L63):**
 
   ```lm2
-  number\bigint\imath\mp_int_exptmod_known(a := input_a; b := input_b; m := input_m; mu := input_mu; c := input_c)
+  number\bigint\imath\mp_int_exptmod_known(input_a input_b input_m input_mu input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3169,10 +3169,10 @@ Examples:
 
   Устанавливает `c` как наибольший общий делитель `a` и `b`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_gcd`](../../docs/core_catalog/bindings/number.lm2#L113):**
 
   ```lm2
-  number\bigint\imath\mp_int_gcd(a := input_a; b := input_b; c := input_c)
+  number\bigint\imath\mp_int_gcd(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3185,10 +3185,10 @@ Examples:
 
   Устанавливает `c` в мультипликативное значение, обратное `a` по модулю `m`, если он существует. Вычисляется наименьший неотрицательный представитель class конгруэнтности.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_invmod`](../../docs/core_catalog/bindings/number.lm2#L258):**
 
   ```lm2
-  number\bigint\imath\mp_int_invmod(a := input_a; m := input_m; c := input_c)
+  number\bigint\imath\mp_int_invmod(input_a input_m input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3201,10 +3201,10 @@ Examples:
 
   Устанавливает `c` как наименьшее общее кратное `a` и `b`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_lcm`](../../docs/core_catalog/bindings/number.lm2#L121):**
 
   ```lm2
-  number\bigint\imath\mp_int_lcm(a := input_a; b := input_b; c := input_c)
+  number\bigint\imath\mp_int_lcm(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3217,10 +3217,10 @@ Examples:
 
   Устанавливает `c` в константу уменьшения Барретта по модулю `m`. Требуется, чтобы `c` и `m` указывали на разные местоположения.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_redux_const`](../../docs/core_catalog/bindings/number.lm2#L280):**
 
   ```lm2
-  number\bigint\imath\mp_int_redux_const(m := input_m; c := input_c)
+  number\bigint\imath\mp_int_redux_const(input_m input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3233,10 +3233,10 @@ Examples:
 
   c = 1/a (мод b)
 
-  **Форма вызова:**
+  **Форма вызова [`mp_invmod`](../../docs/core_catalog/bindings/number.lm2#L1912):**
 
   ```lm2
-  number\bigint\libtommath\invmod(a := input_a; b := input_b; c := input_c)
+  number\bigint\libtommath\invmod(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3249,7 +3249,7 @@ Examples:
 
   вычисляет Якоби c = (a | n) (или Лежандра, если b простое число)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `mp_jacobi`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L581) · [tommath.h:582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L582)
 
@@ -3259,10 +3259,10 @@ Examples:
 
   вычисляет символ Кронекера c = (a | p) (как jacobi(), но с {a,p} в Z
 
-  **Форма вызова:**
+  **Форма вызова [`mp_kronecker`](../../docs/core_catalog/bindings/number.lm2#L1796):**
 
   ```lm2
-  number\bigint\libtommath\kronecker(a := input_a; p := input_p; c := input_c)
+  number\bigint\libtommath\kronecker(input_a input_p input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3275,10 +3275,10 @@ Examples:
 
   c = [a, b] или (a*b)/(a, b)
 
-  **Форма вызова:**
+  **Форма вызова [`mp_lcm`](../../docs/core_catalog/bindings/number.lm2#L1920):**
 
   ```lm2
-  number\bigint\libtommath\lcm(a := input_a; b := input_b; c := input_c)
+  number\bigint\libtommath\lcm(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3291,10 +3291,10 @@ Examples:
 
   вычисляет a = B**n mod b без деления и умножения, что полезно для нормализации чисел в системе Монтгомери.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_montgomery_calc_normalization`](../../docs/core_catalog/bindings/number.lm2#L2493):**
 
   ```lm2
-  number\bigint\libtommath\montgomery_calc_normalization(a := input_a; b := input_b)
+  number\bigint\libtommath\montgomery_calc_normalization(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3307,10 +3307,10 @@ Examples:
 
   вычисляет x/R == x (mod N) с помощью сокращения Монтгомери
 
-  **Форма вызова:**
+  **Форма вызова [`mp_montgomery_reduce`](../../docs/core_catalog/bindings/number.lm2#L2558):**
 
   ```lm2
-  number\bigint\libtommath\montgomery_reduce(x := input_x; n := input_n; rho := input_rho)
+  number\bigint\libtommath\montgomery_reduce(input_x input_n input_rho)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3323,10 +3323,10 @@ Examples:
 
   настраивает редукцию Монтгомери
 
-  **Форма вызова:**
+  **Форма вызова [`mp_montgomery_setup`](../../docs/core_catalog/bindings/number.lm2#L2275):**
 
   ```lm2
-  number\bigint\libtommath\montgomery_setup(n := input_n; rho := input_rho)
+  number\bigint\libtommath\montgomery_setup(input_n input_rho)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3339,10 +3339,10 @@ Examples:
 
   выполняет один тест Ферма "a" с использованием базы "b". Устанавливает результат 0, если составной, или 1, если вероятно простое число.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_prime_fermat`](../../docs/core_catalog/bindings/number.lm2#L1773):**
 
   ```lm2
-  number\bigint\libtommath\prime_fermat(a := input_a; b := input_b; result := input_result)
+  number\bigint\libtommath\prime_fermat(input_a input_b input_result)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3355,10 +3355,10 @@ Examples:
 
   выполняет один тест Фробениуса "a", как описано Полом Андервудом. Устанавливает результат 0, если составной, или 1, если вероятно простое число.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_prime_frobenius_underwood`](../../docs/core_catalog/bindings/number.lm2#L2215):**
 
   ```lm2
-  number\bigint\libtommath\prime_frobenius_underwood(N := input_N; result := input_result)
+  number\bigint\libtommath\prime_frobenius_underwood(input_N input_result)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3371,7 +3371,7 @@ Examples:
 
   result=1, если a делится на одно из первых простых чисел PRIME_SIZE
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `mp_prime_is_divisible`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L651) · [tommath.h:652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L652)
 
@@ -3381,10 +3381,10 @@ Examples:
 
   выполняет t случайных раундов Миллера-Рабина на "a" дополнительно к базам 2 и 3. Также выполняет начальное сито пробного деления. Определяет, является ли "a" простым числом с вероятностью ошибки не более (1/4)**t). Во время компиляции доступны как сильный тест Лукаса-Селфриджа для завершения теста BPSW, так и отдельный тест Фробениуса. При t<0 выполняется детерминированный тест для простых чисел до 318665857834031151167461. С t<13 (abs(t)-13) дополнительные тесты с последовательными маленькими простыми числами выполняются, начиная с 43. Соответствует ли Fips 186.4, если вызывается с t, вычисленным mp_prime_rabin_miller_trials();
 
-  **Форма вызова:**
+  **Форма вызова [`mp_prime_is_prime`](../../docs/core_catalog/bindings/number.lm2#L2108):**
 
   ```lm2
-  number\bigint\libtommath\prime_is_prime(a := input_a; t := input_t; result := input_result)
+  number\bigint\libtommath\prime_is_prime(input_a input_t input_result)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3397,10 +3397,10 @@ Examples:
 
   выполняет один тест Миллера-Рабина "a" с использованием базы "b". Устанавливает результат 0, если составной, или 1, если вероятно простое число.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_prime_miller_rabin`](../../docs/core_catalog/bindings/number.lm2#L1781):**
 
   ```lm2
-  number\bigint\libtommath\prime_miller_rabin(a := input_a; b := input_b; result := input_result)
+  number\bigint\libtommath\prime_miller_rabin(input_a input_b input_result)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3413,10 +3413,10 @@ Examples:
 
   находит следующее простое число после числа "a", используя "t" испытания Миллера-Рабина.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_prime_next_prime`](../../docs/core_catalog/bindings/number.lm2#L2799):**
 
   ```lm2
-  number\bigint\libtommath\prime_next_prime(a := input_a; t := input_t; bbs_style := input_bbs_style)
+  number\bigint\libtommath\prime_next_prime(input_a input_t input_bbs_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3437,16 +3437,24 @@ Examples:
 
   Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 6. Пример не запускался (NOT_RUN).
 
+  **Форма вызова [`mp_prime_rabin_miller_trials`](../../docs/core_catalog/bindings/number.lm2#L1741):**
+
+  ```lm2
+  number\bigint\libtommath\prime_rabin_miller_trials(input_size)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [bn_mp_prime_rabin_miller_trials.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_prime_rabin_miller_trials.c#L31) · [tommath.h:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L664)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_b86a2b9115a978ef).
 
 - [`number\bigint\prime_rand`](../../docs/core_catalog/bindings/number.lm2#L2815)
 
-  **Форма вызова:**
+  **Форма вызова [`mp_prime_rand`](../../docs/core_catalog/bindings/number.lm2#L2815):**
 
   ```lm2
-  number\bigint\libtommath\prime_rand(a := input_a; t := input_t; size := input_size; flags := input_flags)
+  number\bigint\libtommath\prime_rand(input_a input_t input_size input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3459,7 +3467,7 @@ Examples:
 
   создает действительно случайное простое число заданного размера (в bit),
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `mp_prime_random_ex`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:713](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L713) · [tommath.h:726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L726)
 
@@ -3469,10 +3477,10 @@ Examples:
 
   выполняет один сильный тест Лукаса-Селфриджа "a". Устанавливает результат 0, если составной, или 1, если вероятно простое число.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_prime_strong_lucas_selfridge`](../../docs/core_catalog/bindings/number.lm2#L2227):**
 
   ```lm2
-  number\bigint\libtommath\prime_strong_lucas_selfridge(a := input_a; result := input_result)
+  number\bigint\libtommath\prime_strong_lucas_selfridge(input_a input_result)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3485,10 +3493,10 @@ Examples:
 
   Сокращение Барретта: вычисляет a (mod b) с заранее вычисленным значением c.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_reduce`](../../docs/core_catalog/bindings/number.lm2#L2529):**
 
   ```lm2
-  number\bigint\libtommath\reduce(x := input_x; m := input_m; mu := input_mu)
+  number\bigint\libtommath\reduce(input_x input_m input_mu)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3501,10 +3509,10 @@ Examples:
 
   уменьшает a по модулю b, где b имеет вид 2**p - k [0 <= a]
 
-  **Форма вызова:**
+  **Форма вызова [`mp_reduce_2k`](../../docs/core_catalog/bindings/number.lm2#L2544):**
 
   ```lm2
-  number\bigint\libtommath\reduce_2k(a := input_a; n := input_n; d := input_d)
+  number\bigint\libtommath\reduce_2k(input_a input_n input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3517,10 +3525,10 @@ Examples:
 
   уменьшает a по модулю b, где b имеет вид 2**p - k [0 <= a]
 
-  **Форма вызова:**
+  **Форма вызова [`mp_reduce_2k_l`](../../docs/core_catalog/bindings/number.lm2#L2515):**
 
   ```lm2
-  number\bigint\libtommath\reduce_2k_l(a := input_a; n := input_n; d := input_d)
+  number\bigint\libtommath\reduce_2k_l(input_a input_n input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3533,10 +3541,10 @@ Examples:
 
   определяет значение k для уменьшения на 2k
 
-  **Форма вызова:**
+  **Форма вызова [`mp_reduce_2k_setup`](../../docs/core_catalog/bindings/number.lm2#L2252):**
 
   ```lm2
-  number\bigint\libtommath\reduce_2k_setup(a := input_a; d := input_d)
+  number\bigint\libtommath\reduce_2k_setup(input_a input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3549,10 +3557,10 @@ Examples:
 
   определяет значение k для уменьшения на 2k
 
-  **Форма вызова:**
+  **Форма вызова [`mp_reduce_2k_setup_l`](../../docs/core_catalog/bindings/number.lm2#L2342):**
 
   ```lm2
-  number\bigint\libtommath\reduce_2k_setup_l(a := input_a; d := input_d)
+  number\bigint\libtommath\reduce_2k_setup_l(input_a input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3565,10 +3573,10 @@ Examples:
 
   возвращает true, если a можно уменьшить с помощью mp_reduce_2k
 
-  **Форма вызова:**
+  **Форма вызова [`mp_reduce_is_2k`](../../docs/core_catalog/bindings/number.lm2#L1632):**
 
   ```lm2
-  number\bigint\libtommath\reduce_is_2k(a := input_a)
+  number\bigint\libtommath\reduce_is_2k(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3581,10 +3589,10 @@ Examples:
 
   возвращает true, если a можно уменьшить с помощью mp_reduce_2k_l
 
-  **Форма вызова:**
+  **Форма вызова [`mp_reduce_is_2k_l`](../../docs/core_catalog/bindings/number.lm2#L1638):**
 
   ```lm2
-  number\bigint\libtommath\reduce_is_2k_l(a := input_a)
+  number\bigint\libtommath\reduce_is_2k_l(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3597,10 +3605,10 @@ Examples:
 
   используется для настройки уменьшения Барретта для данного модуля b
 
-  **Форма вызова:**
+  **Форма вызова [`mp_reduce_setup`](../../docs/core_catalog/bindings/number.lm2#L2500):**
 
   ```lm2
-  number\bigint\libtommath\reduce_setup(a := input_a; b := input_b)
+  number\bigint\libtommath\reduce_setup(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3613,10 +3621,10 @@ Examples:
 
   с = а * а (мод b)
 
-  **Форма вызова:**
+  **Форма вызова [`mp_sqrmod`](../../docs/core_catalog/bindings/number.lm2#L1952):**
 
   ```lm2
-  number\bigint\libtommath\sqrmod(a := input_a; b := input_b; c := input_c)
+  number\bigint\libtommath\sqrmod(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3629,10 +3637,10 @@ Examples:
 
   специальный sqrt (мод прайм)
 
-  **Форма вызова:**
+  **Форма вызова [`mp_sqrtmod_prime`](../../docs/core_catalog/bindings/number.lm2#L1982):**
 
   ```lm2
-  number\bigint\libtommath\sqrtmod_prime(n := input_n; prime := input_prime; ret := input_ret)
+  number\bigint\libtommath\sqrtmod_prime(input_n input_prime input_ret)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3652,7 +3660,7 @@ Examples:
         int: size 2048
         return: int
         run:
-            return: number\bigint\prime_rabin_miller_trials(size := size)
+            return: number\bigint\prime_rabin_miller_trials(size)
 ```
 
 С этими начальными значениями вызов в CODE:
@@ -3676,10 +3684,10 @@ C99Help_base_libtommath\Examples\usage\run()
 
   Сокращает `r` на месте до наименьших значений и канонической формы.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_reduce`](../../docs/core_catalog/bindings/number.lm2#L543):**
 
   ```lm2
-  number\bigint\imath\mp_rat_reduce(r := input_r)
+  number\bigint\imath\mp_rat_reduce(input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3700,10 +3708,10 @@ C99Help_base_libtommath\Examples\usage\run()
 
   создает псевдослучайный mp_int заданного размера
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rand`](../../docs/core_catalog/bindings/number.lm2#L2735):**
 
   ```lm2
-  number\bigint\libtommath\rand(a := input_a; digits := input_digits)
+  number\bigint\libtommath\rand(input_a input_digits)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3716,7 +3724,7 @@ C99Help_base_libtommath\Examples\usage\run()
 
   создает псевдослучайный маленький int заданного размера
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `mp_rand_digit`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L427) · [tommath.h:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L428)
 
@@ -3726,10 +3734,10 @@ C99Help_base_libtommath\Examples\usage\run()
 
   использовать собственный источник случайных данных вместо источника, предоставленного платформой
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rand_source`](../../docs/core_catalog/bindings/number.lm2#L1565):**
 
   ```lm2
-  number\bigint\libtommath\rand_source(source := input_source)
+  number\bigint\libtommath\rand_source(input_source)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3754,10 +3762,10 @@ C99Help_base_libtommath\Examples\usage\run()
 
 - [`number\bigint\MP_ALLOC`](../../docs/core_catalog/bindings/number.lm2#L30)
 
-  **Форма вызова:**
+  **Форма вызова [`MP_ALLOC`](../../docs/core_catalog/bindings/number.lm2#L30):**
 
   ```lm2
-  number\bigint\imath\MP_ALLOC(Z := input_Z)
+  number\bigint\imath\MP_ALLOC(input_Z)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3768,10 +3776,10 @@ C99Help_base_libtommath\Examples\usage\run()
 
 - [`number\bigint\MP_DIGITS`](../../docs/core_catalog/bindings/number.lm2#L44)
 
-  **Форма вызова:**
+  **Форма вызова [`MP_DIGITS`](../../docs/core_catalog/bindings/number.lm2#L44):**
 
   ```lm2
-  number\bigint\imath\MP_DIGITS(Z := input_Z)
+  number\bigint\imath\MP_DIGITS(input_Z)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3782,10 +3790,10 @@ C99Help_base_libtommath\Examples\usage\run()
 
 - [`number\bigint\MP_USED`](../../docs/core_catalog/bindings/number.lm2#L35)
 
-  **Форма вызова:**
+  **Форма вызова [`MP_USED`](../../docs/core_catalog/bindings/number.lm2#L35):**
 
   ```lm2
-  number\bigint\imath\MP_USED(Z := input_Z)
+  number\bigint\imath\MP_USED(input_Z)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3798,10 +3806,10 @@ C99Help_base_libtommath\Examples\usage\run()
 
   освободить бигнум
 
-  **Форма вызова:**
+  **Форма вызова [`mp_clear`](../../docs/core_catalog/bindings/number.lm2#L2897):**
 
   ```lm2
-  number\bigint\libtommath\clear(a := input_a)
+  number\bigint\libtommath\clear(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3814,7 +3822,7 @@ C99Help_base_libtommath\Examples\usage\run()
 
   очистить серию argument, оканчивающуюся нулем
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `mp_clear_multi`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [tommath.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L276) · [tommath.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L277)
 
@@ -3824,10 +3832,10 @@ C99Help_base_libtommath\Examples\usage\run()
 
   копия, б = а
 
-  **Форма вызова:**
+  **Форма вызова [`mp_copy`](../../docs/core_catalog/bindings/number.lm2#L2302):**
 
   ```lm2
-  number\bigint\libtommath\copy(a := input_a; b := input_b)
+  number\bigint\libtommath\copy(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3840,10 +3848,10 @@ C99Help_base_libtommath\Examples\usage\run()
 
   поменять два целых числа
 
-  **Форма вызова:**
+  **Форма вызова [`mp_exch`](../../docs/core_catalog/bindings/number.lm2#L2914):**
 
   ```lm2
-  number\bigint\libtommath\exch(a := input_a; b := input_b)
+  number\bigint\libtommath\exch(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3856,10 +3864,10 @@ C99Help_base_libtommath\Examples\usage\run()
 
   вырастить int до заданного размера
 
-  **Форма вызова:**
+  **Форма вызова [`mp_grow`](../../docs/core_catalog/bindings/number.lm2#L2747):**
 
   ```lm2
-  number\bigint\libtommath\grow(a := input_a; size := input_size)
+  number\bigint\libtommath\grow(input_a input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3872,10 +3880,10 @@ C99Help_base_libtommath\Examples\usage\run()
 
   инициализировать большое число
 
-  **Форма вызова:**
+  **Форма вызова [`mp_init`](../../docs/core_catalog/bindings/number.lm2#L2876):**
 
   ```lm2
-  number\bigint\libtommath\init(a := input_a)
+  number\bigint\libtommath\init(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3888,10 +3896,10 @@ C99Help_base_libtommath\Examples\usage\run()
 
   инициализации и копии, a = b
 
-  **Форма вызова:**
+  **Форма вызова [`mp_init_copy`](../../docs/core_catalog/bindings/number.lm2#L2485):**
 
   ```lm2
-  number\bigint\libtommath\init_copy(a := input_a; b := input_b)
+  number\bigint\libtommath\init_copy(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3902,10 +3910,10 @@ C99Help_base_libtommath\Examples\usage\run()
 
 - [`number\bigint\init_i32`](../../docs/core_catalog/bindings/number.lm2#L2425)
 
-  **Форма вызова:**
+  **Форма вызова [`mp_init_i32`](../../docs/core_catalog/bindings/number.lm2#L2425):**
 
   ```lm2
-  number\bigint\libtommath\init_i32(a := input_a; b := input_b)
+  number\bigint\libtommath\init_i32(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3916,10 +3924,10 @@ C99Help_base_libtommath\Examples\usage\run()
 
 - [`number\bigint\init_i64`](../../docs/core_catalog/bindings/number.lm2#L2447)
 
-  **Форма вызова:**
+  **Форма вызова [`mp_init_i64`](../../docs/core_catalog/bindings/number.lm2#L2447):**
 
   ```lm2
-  number\bigint\libtommath\init_i64(a := input_a; b := input_b)
+  number\bigint\libtommath\init_i64(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3930,10 +3938,10 @@ C99Help_base_libtommath\Examples\usage\run()
 
 - [`number\bigint\init_l`](../../docs/core_catalog/bindings/number.lm2#L2630)
 
-  **Форма вызова:**
+  **Форма вызова [`mp_init_l`](../../docs/core_catalog/bindings/number.lm2#L2630):**
 
   ```lm2
-  number\bigint\libtommath\init_l(a := input_a; b := input_b)
+  number\bigint\libtommath\init_l(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3944,7 +3952,7 @@ C99Help_base_libtommath\Examples\usage\run()
 
 - [`number\bigint\init_ll`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_599af3be7720a827)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `mp_init_ll`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L343)
 
@@ -3954,7 +3962,7 @@ C99Help_base_libtommath\Examples\usage\run()
 
   инициализировать серию argument, завершающуюся нулем
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `mp_init_multi`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [tommath.h:273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L273) · [tommath.h:274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L274)
 
@@ -3964,10 +3972,10 @@ C99Help_base_libtommath\Examples\usage\run()
 
   инициализировать и установить цифру
 
-  **Форма вызова:**
+  **Форма вызова [`mp_init_set`](../../docs/core_catalog/bindings/number.lm2#L2653):**
 
   ```lm2
-  number\bigint\libtommath\init_set(a := input_a; b := input_b)
+  number\bigint\libtommath\init_set(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3978,7 +3986,7 @@ C99Help_base_libtommath\Examples\usage\run()
 
 - [`number\bigint\init_set_int`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_31a7332a96b2a366)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `mp_init_set_int`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L361)
 
@@ -3988,10 +3996,10 @@ C99Help_base_libtommath\Examples\usage\run()
 
   инициализировать заданное количество цифр
 
-  **Форма вызова:**
+  **Форма вызова [`mp_init_size`](../../docs/core_catalog/bindings/number.lm2#L2754):**
 
   ```lm2
-  number\bigint\libtommath\init_size(a := input_a; size := input_size)
+  number\bigint\libtommath\init_size(input_a input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4002,10 +4010,10 @@ C99Help_base_libtommath\Examples\usage\run()
 
 - [`number\bigint\init_u32`](../../docs/core_catalog/bindings/number.lm2#L2676)
 
-  **Форма вызова:**
+  **Форма вызова [`mp_init_u32`](../../docs/core_catalog/bindings/number.lm2#L2676):**
 
   ```lm2
-  number\bigint\libtommath\init_u32(a := input_a; b := input_b)
+  number\bigint\libtommath\init_u32(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4016,10 +4024,10 @@ C99Help_base_libtommath\Examples\usage\run()
 
 - [`number\bigint\init_u64`](../../docs/core_catalog/bindings/number.lm2#L2699)
 
-  **Форма вызова:**
+  **Форма вызова [`mp_init_u64`](../../docs/core_catalog/bindings/number.lm2#L2699):**
 
   ```lm2
-  number\bigint\libtommath\init_u64(a := input_a; b := input_b)
+  number\bigint\libtommath\init_u64(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4030,10 +4038,10 @@ C99Help_base_libtommath\Examples\usage\run()
 
 - [`number\bigint\init_ul`](../../docs/core_catalog/bindings/number.lm2#L2607)
 
-  **Форма вызова:**
+  **Форма вызова [`mp_init_ul`](../../docs/core_catalog/bindings/number.lm2#L2607):**
 
   ```lm2
-  number\bigint\libtommath\init_ul(a := input_a; b := input_b)
+  number\bigint\libtommath\init_ul(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4044,7 +4052,7 @@ C99Help_base_libtommath\Examples\usage\run()
 
 - [`number\bigint\init_ull`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c355d766de326d31)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `mp_init_ull`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L348)
 
@@ -4054,7 +4062,7 @@ C99Help_base_libtommath\Examples\usage\run()
 
   Выделяет в heap новый `mpz_t` с нулевым значением, возвращая NULL в случае ошибки. Единственная возможная ошибка — нехватка memory.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_alloc`](../../docs/core_catalog/bindings/number.lm2#L1353):**
 
   ```lm2
   number\bigint\imath\mp_int_alloc()
@@ -4070,10 +4078,10 @@ C99Help_base_libtommath\Examples\usage\run()
 
   Освобождает storage, используемое `z`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_clear`](../../docs/core_catalog/bindings/number.lm2#L366):**
 
   ```lm2
-  number\bigint\imath\mp_int_clear(z := input_z)
+  number\bigint\imath\mp_int_clear(input_z)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4086,10 +4094,10 @@ C99Help_base_libtommath\Examples\usage\run()
 
   Заменяет значение `c` копией значения `a`. Новая memory не выделяется, если `a` не имеет более значащих цифр, чем выделено `c`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_copy`](../../docs/core_catalog/bindings/number.lm2#L210):**
 
   ```lm2
-  number\bigint\imath\mp_int_copy(a := input_a; c := input_c)
+  number\bigint\imath\mp_int_copy(input_a input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4102,10 +4110,10 @@ C99Help_base_libtommath\Examples\usage\run()
 
   Освобождает storage, используемое `z`, а также сам `z`. Это следует использовать только для `z`, выделенного `mp_int_alloc()`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_free`](../../docs/core_catalog/bindings/number.lm2#L373):**
 
   ```lm2
-  number\bigint\imath\mp_int_free(z := input_z)
+  number\bigint\imath\mp_int_free(input_z)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4118,10 +4126,10 @@ C99Help_base_libtommath\Examples\usage\run()
 
   Инициализирует `z` с точностью в один разряд и устанавливает его значение в ноль. function не может завершиться ошибкой, кроме случая `z == NULL`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_init`](../../docs/core_catalog/bindings/number.lm2#L319):**
 
   ```lm2
-  number\bigint\imath\mp_int_init(z := input_z)
+  number\bigint\imath\mp_int_init(input_z)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4134,10 +4142,10 @@ C99Help_base_libtommath\Examples\usage\run()
 
   Инициализирует `z` как копию уже инициализированного значения в `old`. Новая копия не использует общее storage с оригиналом.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_init_copy`](../../docs/core_catalog/bindings/number.lm2#L293):**
 
   ```lm2
-  number\bigint\imath\mp_int_init_copy(z := input_z; old := input_old)
+  number\bigint\imath\mp_int_init_copy(input_z input_old)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4150,10 +4158,10 @@ C99Help_base_libtommath\Examples\usage\run()
 
   Инициализирует `z`, используя не менее `prec` цифр памяти, и устанавливает его в ноль. Если `prec` равен нулю, используется точность по умолчанию. В любом случае размер округляется до ближайшего кратного размера слова.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_init_size`](../../docs/core_catalog/bindings/number.lm2#L682):**
 
   ```lm2
-  number\bigint\imath\mp_int_init_size(z := input_z; prec := input_prec)
+  number\bigint\imath\mp_int_init_size(input_z input_prec)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4166,10 +4174,10 @@ C99Help_base_libtommath\Examples\usage\run()
 
   Инициализирует `z` указанным unsigned `value` с точностью по умолчанию.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_init_uvalue`](../../docs/core_catalog/bindings/number.lm2#L955):**
 
   ```lm2
-  number\bigint\imath\mp_int_init_uvalue(z := input_z; uvalue := input_uvalue)
+  number\bigint\imath\mp_int_init_uvalue(input_z input_uvalue)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4182,10 +4190,10 @@ C99Help_base_libtommath\Examples\usage\run()
 
   Инициализирует `z` указанным знаком `value` с точностью по умолчанию.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_init_value`](../../docs/core_catalog/bindings/number.lm2#L774):**
 
   ```lm2
-  number\bigint\imath\mp_int_init_value(z := input_z; value := input_value)
+  number\bigint\imath\mp_int_init_value(input_z input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4198,10 +4206,10 @@ C99Help_base_libtommath\Examples\usage\run()
 
   Меняет местами значения и storage между `a` и `c`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_int_swap`](../../docs/core_catalog/bindings/number.lm2#L243):**
 
   ```lm2
-  number\bigint\imath\mp_int_swap(a := input_a; c := input_c)
+  number\bigint\imath\mp_int_swap(input_a input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4214,10 +4222,10 @@ C99Help_base_libtommath\Examples\usage\run()
 
   возвращает размер представления ASCII
 
-  **Форма вызова:**
+  **Форма вызова [`mp_radix_size`](../../docs/core_catalog/bindings/number.lm2#L2201):**
 
   ```lm2
-  number\bigint\libtommath\radix_size(a := input_a; radix := input_radix; size := input_size)
+  number\bigint\libtommath\radix_size(input_a input_radix input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4230,10 +4238,10 @@ C99Help_base_libtommath\Examples\usage\run()
 
   получить размер подписанного эквивалента
 
-  **Форма вызова:**
+  **Форма вызова [`mp_sbin_size`](../../docs/core_catalog/bindings/number.lm2#L1693):**
 
   ```lm2
-  number\bigint\libtommath\sbin_size(a := input_a)
+  number\bigint\libtommath\sbin_size(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4246,10 +4254,10 @@ C99Help_base_libtommath\Examples\usage\run()
 
   для бигнума требуется термоусадочный плунжер
 
-  **Форма вызова:**
+  **Форма вызова [`mp_shrink`](../../docs/core_catalog/bindings/number.lm2#L2882):**
 
   ```lm2
-  number\bigint\libtommath\shrink(a := input_a)
+  number\bigint\libtommath\shrink(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4262,10 +4270,10 @@ C99Help_base_libtommath\Examples\usage\run()
 
   получить размер unsigned эквивалента
 
-  **Форма вызова:**
+  **Форма вызова [`mp_ubin_size`](../../docs/core_catalog/bindings/number.lm2#L1699):**
 
   ```lm2
-  number\bigint\libtommath\ubin_size(a := input_a)
+  number\bigint\libtommath\ubin_size(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4276,7 +4284,7 @@ C99Help_base_libtommath\Examples\usage\run()
 
 - [`number\bigint\unsigned_bin_size`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_191d70292c07264e)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `mp_unsigned_bin_size`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:734](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L734)
 
@@ -4294,7 +4302,7 @@ C99Help_base_libtommath\Examples\usage\run()
 
   Выделяет в heap новый `mpq_t` с нулевым значением, возвращая NULL в случае ошибки. Единственная возможная ошибка — нехватка memory.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_alloc`](../../docs/core_catalog/bindings/number.lm2#L1363):**
 
   ```lm2
   number\bigint\imath\mp_rat_alloc()
@@ -4310,10 +4318,10 @@ C99Help_base_libtommath\Examples\usage\run()
 
   Освобождает storage, используемое `r`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_clear`](../../docs/core_catalog/bindings/number.lm2#L572):**
 
   ```lm2
-  number\bigint\imath\mp_rat_clear(r := input_r)
+  number\bigint\imath\mp_rat_clear(input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4326,10 +4334,10 @@ C99Help_base_libtommath\Examples\usage\run()
 
   Устанавливает `c` в копию значения `a`. Новая memory не выделяется, если только терм `a` не имеет более значащих цифр, чем выделенный соответствующий терм `c`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_copy`](../../docs/core_catalog/bindings/number.lm2#L474):**
 
   ```lm2
-  number\bigint\imath\mp_rat_copy(a := input_a; c := input_c)
+  number\bigint\imath\mp_rat_copy(input_a input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4342,10 +4350,10 @@ C99Help_base_libtommath\Examples\usage\run()
 
   Освобождает storage, используемое `r`, а также сам `r`. Это следует использовать только для `r`, выделенного `mp_rat_alloc()`.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_free`](../../docs/core_catalog/bindings/number.lm2#L579):**
 
   ```lm2
-  number\bigint\imath\mp_rat_free(r := input_r)
+  number\bigint\imath\mp_rat_free(input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4358,10 +4366,10 @@ C99Help_base_libtommath\Examples\usage\run()
 
   Инициализирует `r` с точностью до цифры 1 и устанавливает ее в ноль. Эта function не может завершиться ошибкой, если `r` не равен NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_init`](../../docs/core_catalog/bindings/number.lm2#L537):**
 
   ```lm2
-  number\bigint\imath\mp_rat_init(r := input_r)
+  number\bigint\imath\mp_rat_init(input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4374,10 +4382,10 @@ C99Help_base_libtommath\Examples\usage\run()
 
   Инициализирует `r` как копию уже инициализированного значения в `old`. Новая копия не использует общее storage с оригиналом.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_init_copy`](../../docs/core_catalog/bindings/number.lm2#L501):**
 
   ```lm2
-  number\bigint\imath\mp_rat_init_copy(r := input_r; old := input_old)
+  number\bigint\imath\mp_rat_init_copy(input_r input_old)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4390,10 +4398,10 @@ C99Help_base_libtommath\Examples\usage\run()
 
   Инициализирует `r`, используя не менее `n_prec` цифр для хранения числителя и `d_prec` цифр для хранения знаменателя, а также нулевое значение.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_rat_init_size`](../../docs/core_catalog/bindings/number.lm2#L1175):**
 
   ```lm2
-  number\bigint\imath\mp_rat_init_size(r := input_r; n_prec := input_n_prec; d_prec := input_d_prec)
+  number\bigint\imath\mp_rat_init_size(input_r input_n_prec input_d_prec)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

@@ -68,7 +68,7 @@ must serve all four.
 
 ## Physical field lookup
 
-`findField(source; label; occurrence)` is a single physical-order scan of the
+`findField(source label occurrence)` is a single physical-order scan of the
 existing canonical name vector. `occurrence` is a required zero-based ordinal
 among equal ready names. It returns some(existing field record), or none.
 `hasField` and `getField` reuse that scan; neither contains a second lookup

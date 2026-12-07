@@ -4,17 +4,19 @@ Pinned source version: `2.0.1`. License: BSD-3-Clause (ERFA/SOFA-derived notice 
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_bde448c0023b3706"></a>
 ## `eraA2af`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ndp` | `int` | Parameter of the source C declaration. |
-| `angle` | `double` | Parameter of the source C declaration. |
-| `sign` | `char *` | Parameter of the source C declaration. |
-| `idmsf` | `int [ 4 ]` | Parameter of the source C declaration. |
+| `ndp` | `int` | [in] resolution |
+| `angle` | `double` | [in] angle in radians |
+| `sign` | `@char` | [out] '+' or '-' |
+| `idmsf` | `c.lmx_science_extra_erfa_int_4_fff91b6e71` | [out] degrees, arcminutes, arcseconds, fraction |
 
 ```c
 void eraA2af ( int ndp , double angle , char * sign , int idmsf [ 4 ] )
@@ -24,15 +26,15 @@ VectorMatrix/AngleOps
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraA2af`](../astro.lm2#L3628):**
 
 ```lm2
-astro\erfa\eraA2af(ndp := input_ndp; angle := input_angle; sign := input_sign; idmsf := input_idmsf)
+astro\erfa\eraA2af(input_ndp input_angle input_sign input_idmsf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L442) · [erfa.h:443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L443)
+Source: [erfa.h:442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L442) · [erfa.h:443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L443) · [a2af.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/a2af.c#L14) · [a2af.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/a2af.c#L18) · [a2af.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/a2af.c#L13) · [a2af.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/a2af.c#L17)
 
 
 <a id="method-capi_3ea308b92df3baa5"></a>
@@ -40,12 +42,12 @@ Source: [erfa.h:442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ndp` | `int` | Parameter of the source C declaration. |
-| `angle` | `double` | Parameter of the source C declaration. |
-| `sign` | `char *` | Parameter of the source C declaration. |
-| `ihmsf` | `int [ 4 ]` | Parameter of the source C declaration. |
+| `ndp` | `int` | [in] resolution |
+| `angle` | `double` | [in] angle in radians |
+| `sign` | `@char` | [out] '+' or '-' |
+| `ihmsf` | `c.lmx_science_extra_erfa_int_4_fff91b6e71` | [out] hours, minutes, seconds, fraction |
 
 ```c
 void eraA2tf ( int ndp , double angle , char * sign , int ihmsf [ 4 ] )
@@ -53,17 +55,15 @@ void eraA2tf ( int ndp , double angle , char * sign , int ihmsf [ 4 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraA2tf`](../astro.lm2#L3642):**
 
 ```lm2
-astro\erfa\eraA2tf(ndp := input_ndp; angle := input_angle; sign := input_sign; ihmsf := input_ihmsf)
+astro\erfa\eraA2tf(input_ndp input_angle input_sign input_ihmsf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L444)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L444) · [a2tf.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/a2tf.c#L14) · [a2tf.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/a2tf.c#L18) · [a2tf.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/a2tf.c#L13) · [a2tf.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/a2tf.c#L17)
 
 
 <a id="method-capi_ff365e3a0423b5da"></a>
@@ -71,13 +71,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pnat` | `double [ 3 ]` | Parameter of the source C declaration. |
-| `v` | `double [ 3 ]` | Parameter of the source C declaration. |
-| `s` | `double` | Parameter of the source C declaration. |
-| `bm1` | `double` | Parameter of the source C declaration. |
-| `ppr` | `double [ 3 ]` | Parameter of the source C declaration. |
+| `pnat` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] natural direction to the source (unit vector) |
+| `v` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] observer barycentric velocity in units of c |
+| `s` | `double` | [in] distance between the Sun and the observer (au) |
+| `bm1` | `double` | [in] sqrt(1-\|v\|^2): reciprocal of Lorenz factor |
+| `ppr` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] proper direction to source (unit vector) |
 
 ```c
 void eraAb ( double pnat [ 3 ] , double v [ 3 ] , double s , double bm1 , double ppr [ 3 ] )
@@ -87,15 +87,15 @@ Astronomy/Astrometry
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraAb`](../astro.lm2#L777):**
 
 ```lm2
-astro\erfa\eraAb(pnat := input_pnat; v := input_v; s := input_s; bm1 := input_bm1; ppr := input_ppr)
+astro\erfa\eraAb(input_pnat input_v input_s input_bm1 input_ppr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L60) · [erfa.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L61)
+Source: [erfa.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L60) · [erfa.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L61) · [ab.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ab.c#L18) · [ab.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ab.c#L15) · [ab.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ab.c#L21) · [ab.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ab.c#L17) · [ab.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ab.c#L16)
 
 
 <a id="method-capi_f1f961242d064650"></a>
@@ -103,13 +103,13 @@ Source: [erfa.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `az` | `double` | Parameter of the source C declaration. |
-| `el` | `double` | Parameter of the source C declaration. |
-| `phi` | `double` | Parameter of the source C declaration. |
-| `ha` | `double *` | Parameter of the source C declaration. |
-| `dec` | `double *` | Parameter of the source C declaration. |
+| `az` | `double` | [in] azimuth (radians) |
+| `el` | `double` | [in] altitude (informally, elevation) (radians) |
+| `phi` | `double` | [in] site latitude (radians) |
+| `ha` | `@double` | [out] hour angle (local) (radians) |
+| `dec` | `@double` | [out] declination (radians) |
 
 ```c
 void eraAe2hd ( double az , double el , double phi , double * ha , double * dec )
@@ -119,15 +119,15 @@ Astronomy/HorizonEquatorial
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraAe2hd`](../astro.lm2#L2749):**
 
 ```lm2
-astro\erfa\eraAe2hd(az := input_az; el := input_el; phi := input_phi; ha := input_ha; dec := input_dec)
+astro\erfa\eraAe2hd(input_az input_el input_phi input_ha input_dec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L423) · [erfa.h:424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L424)
+Source: [erfa.h:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L423) · [erfa.h:424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L424) · [ae2hd.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ae2hd.c#L14) · [ae2hd.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ae2hd.c#L20) · [ae2hd.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ae2hd.c#L15) · [ae2hd.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ae2hd.c#L19) · [ae2hd.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ae2hd.c#L16)
 
 
 <a id="method-capi_4129ce2fef72493d"></a>
@@ -135,13 +135,13 @@ Source: [erfa.h:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `char` | Parameter of the source C declaration. |
-| `ideg` | `int` | Parameter of the source C declaration. |
-| `iamin` | `int` | Parameter of the source C declaration. |
-| `asec` | `double` | Parameter of the source C declaration. |
-| `rad` | `double *` | Parameter of the source C declaration. |
+| `s` | `char` | [in] sign: '-' = negative, otherwise positive |
+| `ideg` | `int` | [in] degrees |
+| `iamin` | `int` | [in] arcminutes |
+| `asec` | `double` | [in] arcseconds |
+| `rad` | `@double` | [out] angle in radians |
 
 ```c
 int eraAf2a ( char s , int ideg , int iamin , double asec , double * rad )
@@ -149,17 +149,15 @@ int eraAf2a ( char s , int ideg , int iamin , double asec , double * rad )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraAf2a`](../astro.lm2#L1047):**
 
 ```lm2
-astro\erfa\eraAf2a(s := input_s; ideg := input_ideg; iamin := input_iamin; asec := input_asec; rad := input_rad)
+astro\erfa\eraAf2a(input_s input_ideg input_iamin input_asec input_rad)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L445)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L445) · [af2a.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/af2a.c#L17) · [af2a.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/af2a.c#L16) · [af2a.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/af2a.c#L15) · [af2a.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/af2a.c#L20) · [af2a.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/af2a.c#L14)
 
 
 <a id="method-capi_d75e5c4f7bf302fb"></a>
@@ -167,9 +165,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `double` | Parameter of the source C declaration. |
+| `a` | `double` | [in] angle (radians) |
 
 ```c
 double eraAnp ( double a )
@@ -185,17 +183,15 @@ astro\erfa\eraAnp(-0.1)
 
 Source-grounded example from the component help. Expected result: 6.183185307179587. Execution: NOT_RUN.
 
-**Call shape:**
+**Call shape [`eraAnp`](../astro.lm2#L205):**
 
 ```lm2
-astro\erfa\eraAnp(a := input_a)
+astro\erfa\eraAnp(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L446)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L446) · [anp.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/anp.c#L13)
 
 
 <a id="method-capi_f8c98d4361137977"></a>
@@ -203,9 +199,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `double` | Parameter of the source C declaration. |
+| `a` | `double` | [in] angle (radians) |
 
 ```c
 double eraAnpm ( double a )
@@ -213,17 +209,15 @@ double eraAnpm ( double a )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraAnpm`](../astro.lm2#L210):**
 
 ```lm2
-astro\erfa\eraAnpm(a := input_a)
+astro\erfa\eraAnpm(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L447)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L447) · [anpm.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/anpm.c#L13)
 
 
 <a id="method-capi_9641288de014e81e"></a>
@@ -231,13 +225,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `ebpv` | `double [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
-| `ehp` | `double [ 3 ]` | Parameter of the source C declaration. |
-| `astrom` | `eraASTROM *` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TDB as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TDB as a 2-part Julian Date; the date is `date1 + date2`. |
+| `ebpv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] Earth barycentric pos/vel (au, au/day) |
+| `ehp` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Earth heliocentric position (au) |
+| `astrom` | `@c.eraASTROM` | [out] star-independent astrometry parameters: |
 
 ```c
 void eraApcg ( double date1 , double date2 , double ebpv [ 2 ] [ 3 ] , double ehp [ 3 ] , eraASTROM * astrom )
@@ -245,17 +239,15 @@ void eraApcg ( double date1 , double date2 , double ebpv [ 2 ] [ 3 ] , double eh
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraApcg`](../astro.lm2#L1316):**
 
 ```lm2
-astro\erfa\eraApcg(date1 := input_date1; date2 := input_date2; ebpv := input_ebpv; ehp := input_ehp; astrom := input_astrom)
+astro\erfa\eraApcg(input_date1 input_date2 input_ebpv input_ehp input_astrom)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L63)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L63) · [apcg.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apcg.c#L26) · [apcg.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apcg.c#L20) · [apcg.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apcg.c#L21) · [apcg.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apcg.c#L22) · [apcg.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apcg.c#L23)
 
 
 <a id="method-capi_c18a7e65781cbb04"></a>
@@ -263,11 +255,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `astrom` | `eraASTROM *` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TDB as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TDB as a 2-part Julian Date; the date is `date1 + date2`. |
+| `astrom` | `@c.eraASTROM` | [out] star-independent astrometry parameters: |
 
 ```c
 void eraApcg13 ( double date1 , double date2 , eraASTROM * astrom )
@@ -275,17 +267,15 @@ void eraApcg13 ( double date1 , double date2 , eraASTROM * astrom )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraApcg13`](../astro.lm2#L2999):**
 
 ```lm2
-astro\erfa\eraApcg13(date1 := input_date1; date2 := input_date2; astrom := input_astrom)
+astro\erfa\eraApcg13(input_date1 input_date2 input_astrom)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L66)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L66) · [apcg13.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apcg13.c#L23) · [apcg13.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apcg13.c#L19) · [apcg13.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apcg13.c#L20)
 
 
 <a id="method-capi_b1ce12b61a28f528"></a>
@@ -293,16 +283,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `ebpv` | `double [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
-| `ehp` | `double [ 3 ]` | Parameter of the source C declaration. |
-| `x` | `double` | Parameter of the source C declaration. |
-| `y` | `double` | Parameter of the source C declaration. |
-| `s` | `double` | Parameter of the source C declaration. |
-| `astrom` | `eraASTROM *` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TDB as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TDB as a 2-part Julian Date; the date is `date1 + date2`. |
+| `ebpv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] Earth barycentric position/velocity (au, au/day) |
+| `ehp` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Earth heliocentric position (au) |
+| `x` | `double` | [in] CIP X,Y (components of unit vector) (argument 1 of the source group `x, y`). |
+| `y` | `double` | [in] CIP X,Y (components of unit vector) (argument 2 of the source group `x, y`). |
+| `s` | `double` | [in] the CIO locator s (radians) |
+| `astrom` | `@c.eraASTROM` | [out] star-independent astrometry parameters: |
 
 ```c
 void eraApci ( double date1 , double date2 , double ebpv [ 2 ] [ 3 ] , double ehp [ 3 ] , double x , double y , double s , eraASTROM * astrom )
@@ -310,17 +300,15 @@ void eraApci ( double date1 , double date2 , double ebpv [ 2 ] [ 3 ] , double eh
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraApci`](../astro.lm2#L1380):**
 
 ```lm2
-astro\erfa\eraApci(date1 := input_date1; date2 := input_date2; ebpv := input_ebpv; ehp := input_ehp; x := input_x; y := input_y; s := input_s; astrom := input_astrom)
+astro\erfa\eraApci(input_date1 input_date2 input_ebpv input_ehp input_x input_y input_s input_astrom)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L67)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L67) · [apci.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apci.c#L30) · [apci.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apci.c#L22) · [apci.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apci.c#L23) · [apci.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apci.c#L24) · [apci.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apci.c#L25) · [apci.c:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apci.c#L27) · [apci.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apci.c#L26)
 
 
 <a id="method-capi_f752eef5efb3ff57"></a>
@@ -328,12 +316,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `astrom` | `eraASTROM *` | Parameter of the source C declaration. |
-| `eo` | `double *` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TDB as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TDB as a 2-part Julian Date; the date is `date1 + date2`. |
+| `astrom` | `@c.eraASTROM` | [out] star-independent astrometry parameters: |
+| `eo` | `@double` | [out] equation of the origins (ERA-GST, radians) |
 
 ```c
 void eraApci13 ( double date1 , double date2 , eraASTROM * astrom , double * eo )
@@ -341,17 +329,15 @@ void eraApci13 ( double date1 , double date2 , eraASTROM * astrom , double * eo 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraApci13`](../astro.lm2#L3047):**
 
 ```lm2
-astro\erfa\eraApci13(date1 := input_date1; date2 := input_date2; astrom := input_astrom; eo := input_eo)
+astro\erfa\eraApci13(input_date1 input_date2 input_astrom input_eo)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L71)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L71) · [apci13.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apci13.c#L24) · [apci13.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apci13.c#L20) · [apci13.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apci13.c#L21) · [apci13.c:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apci13.c#L41)
 
 
 <a id="method-capi_2cabe8723cb5562f"></a>
@@ -359,25 +345,25 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `ebpv` | `double [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
-| `ehp` | `double [ 3 ]` | Parameter of the source C declaration. |
-| `x` | `double` | Parameter of the source C declaration. |
-| `y` | `double` | Parameter of the source C declaration. |
-| `s` | `double` | Parameter of the source C declaration. |
-| `theta` | `double` | Parameter of the source C declaration. |
-| `elong` | `double` | Parameter of the source C declaration. |
-| `phi` | `double` | Parameter of the source C declaration. |
-| `hm` | `double` | Parameter of the source C declaration. |
-| `xp` | `double` | Parameter of the source C declaration. |
-| `yp` | `double` | Parameter of the source C declaration. |
-| `sp` | `double` | Parameter of the source C declaration. |
-| `refa` | `double` | Parameter of the source C declaration. |
-| `refb` | `double` | Parameter of the source C declaration. |
-| `astrom` | `eraASTROM *` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TDB as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TDB as a 2-part Julian Date; the date is `date1 + date2`. |
+| `ebpv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] Earth barycentric PV (au, au/day, Note 2) |
+| `ehp` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Earth heliocentric P (au, Note 2) |
+| `x` | `double` | [in] CIP X,Y (components of unit vector) (argument 1 of the source group `x, y`). |
+| `y` | `double` | [in] CIP X,Y (components of unit vector) (argument 2 of the source group `x, y`). |
+| `s` | `double` | [in] the CIO locator s (radians) |
+| `theta` | `double` | [in] Earth rotation angle (radians) |
+| `elong` | `double` | [in] longitude (radians, east +ve, Note 3) |
+| `phi` | `double` | [in] latitude (geodetic, radians, Note 3) |
+| `hm` | `double` | [in] height above ellipsoid (m, geodetic, Note 3) |
+| `xp` | `double` | [in] polar motion coordinates (radians, Note 4) (argument 1 of the source group `xp, yp`). |
+| `yp` | `double` | [in] polar motion coordinates (radians, Note 4) (argument 2 of the source group `xp, yp`). |
+| `sp` | `double` | [in] the TIO locator s' (radians, Note 4) |
+| `refa` | `double` | [in] refraction constant A (radians, Note 5) |
+| `refb` | `double` | [in] refraction constant B (radians, Note 5) |
+| `astrom` | `@c.eraASTROM` | [out] star-independent astrometry parameters: |
 
 ```c
 void eraApco ( double date1 , double date2 , double ebpv [ 2 ] [ 3 ] , double ehp [ 3 ] , double x , double y , double s , double theta , double elong , double phi , double hm , double xp , double yp , double sp , double refa , double refb , eraASTROM * astrom )
@@ -385,17 +371,15 @@ void eraApco ( double date1 , double date2 , double ebpv [ 2 ] [ 3 ] , double eh
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraApco`](../astro.lm2#L1357):**
 
 ```lm2
-astro\erfa\eraApco(date1 := input_date1; date2 := input_date2; ebpv := input_ebpv; ehp := input_ehp; x := input_x; y := input_y; s := input_s; theta := input_theta; elong := input_elong; phi := input_phi; hm := input_hm; xp := input_xp; yp := input_yp; sp := input_sp; refa := input_refa; refb := input_refb; astrom := input_astrom)
+astro\erfa\eraApco(input_date1 input_date2 input_ebpv input_ehp input_x input_y input_s input_theta input_elong input_phi input_hm input_xp input_yp input_sp input_refa input_refb input_astrom)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L73)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L73) · [apco.c:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apco.c#L39) · [apco.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apco.c#L23) · [apco.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apco.c#L24) · [apco.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apco.c#L25) · [apco.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apco.c#L26) · [apco.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apco.c#L30) · [apco.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apco.c#L32) · [apco.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apco.c#L31) · [apco.c:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apco.c#L35) · [apco.c:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apco.c#L36) · [apco.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apco.c#L28) · [apco.c:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apco.c#L34) · [apco.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apco.c#L29) · [apco.c:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apco.c#L27) · [apco.c:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apco.c#L33)
 
 
 <a id="method-capi_6392f7b04d673f98"></a>
@@ -403,22 +387,22 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `utc1` | `double` | Parameter of the source C declaration. |
-| `utc2` | `double` | Parameter of the source C declaration. |
-| `dut1` | `double` | Parameter of the source C declaration. |
-| `elong` | `double` | Parameter of the source C declaration. |
-| `phi` | `double` | Parameter of the source C declaration. |
-| `hm` | `double` | Parameter of the source C declaration. |
-| `xp` | `double` | Parameter of the source C declaration. |
-| `yp` | `double` | Parameter of the source C declaration. |
-| `phpa` | `double` | Parameter of the source C declaration. |
-| `tc` | `double` | Parameter of the source C declaration. |
-| `rh` | `double` | Parameter of the source C declaration. |
-| `wl` | `double` | Parameter of the source C declaration. |
-| `astrom` | `eraASTROM *` | Parameter of the source C declaration. |
-| `eo` | `double *` | Parameter of the source C declaration. |
+| `utc1` | `double` | [in] First part of UTC as a 2-part quasi Julian Date; the date is `utc1 + utc2`. |
+| `utc2` | `double` | [in] Second part of UTC as a 2-part quasi Julian Date; the date is `utc1 + utc2`. |
+| `dut1` | `double` | [in] UT1-UTC (seconds, Note 3) |
+| `elong` | `double` | [in] longitude (radians, east +ve, Note 4) |
+| `phi` | `double` | [in] latitude (geodetic, radians, Note 4) |
+| `hm` | `double` | [in] height above ellipsoid (m, geodetic, Notes 4,6) |
+| `xp` | `double` | [in] polar motion coordinates (radians, Note 5) (argument 1 of the source group `xp, yp`). |
+| `yp` | `double` | [in] polar motion coordinates (radians, Note 5) (argument 2 of the source group `xp, yp`). |
+| `phpa` | `double` | [in] pressure at the observer (hPa = mB, Note 6) |
+| `tc` | `double` | [in] ambient temperature at the observer (deg C) |
+| `rh` | `double` | [in] relative humidity at the observer (range 0-1) |
+| `wl` | `double` | [in] wavelength (micrometers, Note 7) |
+| `astrom` | `@c.eraASTROM` | [out] star-independent astrometry parameters: |
+| `eo` | `@double` | [out] equation of the origins (ERA-GST, radians) |
 
 ```c
 int eraApco13 ( double utc1 , double utc2 , double dut1 , double elong , double phi , double hm , double xp , double yp , double phpa , double tc , double rh , double wl , eraASTROM * astrom , double * eo )
@@ -426,17 +410,15 @@ int eraApco13 ( double utc1 , double utc2 , double dut1 , double elong , double 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraApco13`](../astro.lm2#L1994):**
 
 ```lm2
-astro\erfa\eraApco13(utc1 := input_utc1; utc2 := input_utc2; dut1 := input_dut1; elong := input_elong; phi := input_phi; hm := input_hm; xp := input_xp; yp := input_yp; phpa := input_phpa; tc := input_tc; rh := input_rh; wl := input_wl; astrom := input_astrom; eo := input_eo)
+astro\erfa\eraApco13(input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_astrom input_eo)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L80)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L80) · [apco13.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apco13.c#L37) · [apco13.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apco13.c#L26) · [apco13.c:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apco13.c#L27) · [apco13.c:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apco13.c#L54) · [apco13.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apco13.c#L29) · [apco13.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apco13.c#L28) · [apco13.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apco13.c#L31) · [apco13.c:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apco13.c#L33) · [apco13.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apco13.c#L32) · [apco13.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apco13.c#L24) · [apco13.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apco13.c#L25) · [apco13.c:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apco13.c#L34) · [apco13.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apco13.c#L30)
 
 
 <a id="method-capi_11f913ec19c559ef"></a>
@@ -444,14 +426,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `pv` | `double [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
-| `ebpv` | `double [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
-| `ehp` | `double [ 3 ]` | Parameter of the source C declaration. |
-| `astrom` | `eraASTROM *` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TDB as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TDB as a 2-part Julian Date; the date is `date1 + date2`. |
+| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] observer's geocentric pos/vel (m, m/s) |
+| `ebpv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] Earth barycentric PV (au, au/day) |
+| `ehp` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Earth heliocentric P (au) |
+| `astrom` | `@c.eraASTROM` | [out] star-independent astrometry parameters: |
 
 ```c
 void eraApcs ( double date1 , double date2 , double pv [ 2 ] [ 3 ] , double ebpv [ 2 ] [ 3 ] , double ehp [ 3 ] , eraASTROM * astrom )
@@ -459,17 +441,15 @@ void eraApcs ( double date1 , double date2 , double pv [ 2 ] [ 3 ] , double ebpv
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraApcs`](../astro.lm2#L1299):**
 
 ```lm2
-astro\erfa\eraApcs(date1 := input_date1; date2 := input_date2; pv := input_pv; ebpv := input_ebpv; ehp := input_ehp; astrom := input_astrom)
+astro\erfa\eraApcs(input_date1 input_date2 input_pv input_ebpv input_ehp input_astrom)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L84)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L84) · [apcs.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apcs.c#L29) · [apcs.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apcs.c#L22) · [apcs.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apcs.c#L23) · [apcs.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apcs.c#L25) · [apcs.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apcs.c#L26) · [apcs.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apcs.c#L24)
 
 
 <a id="method-capi_b997d9b7d2b39929"></a>
@@ -477,12 +457,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `pv` | `double [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
-| `astrom` | `eraASTROM *` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TDB as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TDB as a 2-part Julian Date; the date is `date1 + date2`. |
+| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] observer's geocentric pos/vel |
+| `astrom` | `@c.eraASTROM` | [out] star-independent astrometry parameters: |
 
 ```c
 void eraApcs13 ( double date1 , double date2 , double pv [ 2 ] [ 3 ] , eraASTROM * astrom )
@@ -490,17 +470,15 @@ void eraApcs13 ( double date1 , double date2 , double pv [ 2 ] [ 3 ] , eraASTROM
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraApcs13`](../astro.lm2#L1395):**
 
 ```lm2
-astro\erfa\eraApcs13(date1 := input_date1; date2 := input_date2; pv := input_pv; astrom := input_astrom)
+astro\erfa\eraApcs13(input_date1 input_date2 input_pv input_astrom)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L87)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L87) · [apcs13.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apcs13.c#L24) · [apcs13.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apcs13.c#L19) · [apcs13.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apcs13.c#L20) · [apcs13.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apcs13.c#L21)
 
 
 <a id="method-capi_b994973c0d659b75"></a>
@@ -508,10 +486,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `theta` | `double` | Parameter of the source C declaration. |
-| `astrom` | `eraASTROM *` | Parameter of the source C declaration. |
+| `theta` | `double` | [in] Earth rotation angle (radians, Note 2) |
+| `astrom` | `@c.eraASTROM` | [in] star-independent astrometry parameters: |
 
 ```c
 void eraAper ( double theta , eraASTROM * astrom )
@@ -519,17 +497,15 @@ void eraAper ( double theta , eraASTROM * astrom )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraAper`](../astro.lm2#L3518):**
 
 ```lm2
-astro\erfa\eraAper(theta := input_theta; astrom := input_astrom)
+astro\erfa\eraAper(input_theta input_astrom)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L89)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L89) · [aper.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/aper.c#L14) · [aper.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/aper.c#L13)
 
 
 <a id="method-capi_da0fc0d436c2e8a7"></a>
@@ -537,11 +513,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ut11` | `double` | Parameter of the source C declaration. |
-| `ut12` | `double` | Parameter of the source C declaration. |
-| `astrom` | `eraASTROM *` | Parameter of the source C declaration. |
+| `ut11` | `double` | [in] First part of UT1 as a 2-part Julian Date; the date is `ut11 + ut12`. |
+| `ut12` | `double` | [in] Second part of UT1 as a 2-part Julian Date; the date is `ut11 + ut12`. |
+| `astrom` | `@c.eraASTROM` | [in] star-independent astrometry parameters: |
 
 ```c
 void eraAper13 ( double ut11 , double ut12 , eraASTROM * astrom )
@@ -549,17 +525,15 @@ void eraAper13 ( double ut11 , double ut12 , eraASTROM * astrom )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraAper13`](../astro.lm2#L3011):**
 
 ```lm2
-astro\erfa\eraAper13(ut11 := input_ut11; ut12 := input_ut12; astrom := input_astrom)
+astro\erfa\eraAper13(input_ut11 input_ut12 input_astrom)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L90)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L90) · [aper13.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/aper13.c#L15) · [aper13.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/aper13.c#L13) · [aper13.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/aper13.c#L14)
 
 
 <a id="method-capi_1b652591afe78167"></a>
@@ -567,18 +541,18 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sp` | `double` | Parameter of the source C declaration. |
-| `theta` | `double` | Parameter of the source C declaration. |
-| `elong` | `double` | Parameter of the source C declaration. |
-| `phi` | `double` | Parameter of the source C declaration. |
-| `hm` | `double` | Parameter of the source C declaration. |
-| `xp` | `double` | Parameter of the source C declaration. |
-| `yp` | `double` | Parameter of the source C declaration. |
-| `refa` | `double` | Parameter of the source C declaration. |
-| `refb` | `double` | Parameter of the source C declaration. |
-| `astrom` | `eraASTROM *` | Parameter of the source C declaration. |
+| `sp` | `double` | [in] the TIO locator s' (radians, Note 1) |
+| `theta` | `double` | [in] Earth rotation angle (radians) |
+| `elong` | `double` | [in] longitude (radians, east +ve, Note 2) |
+| `phi` | `double` | [in] geodetic latitude (radians, Note 2) |
+| `hm` | `double` | [in] height above ellipsoid (m, geodetic Note 2) |
+| `xp` | `double` | [in] polar motion coordinates (radians, Note 3) (argument 1 of the source group `xp, yp`). |
+| `yp` | `double` | [in] polar motion coordinates (radians, Note 3) (argument 2 of the source group `xp, yp`). |
+| `refa` | `double` | [in] refraction constant A (radians, Note 4) |
+| `refb` | `double` | [in] refraction constant B (radians, Note 4) |
+| `astrom` | `@c.eraASTROM` | [out] star-independent astrometry parameters: |
 
 ```c
 void eraApio ( double sp , double theta , double elong , double phi , double hm , double xp , double yp , double refa , double refb , eraASTROM * astrom )
@@ -586,17 +560,15 @@ void eraApio ( double sp , double theta , double elong , double phi , double hm 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraApio`](../astro.lm2#L2217):**
 
 ```lm2
-astro\erfa\eraApio(sp := input_sp; theta := input_theta; elong := input_elong; phi := input_phi; hm := input_hm; xp := input_xp; yp := input_yp; refa := input_refa; refb := input_refb; astrom := input_astrom)
+astro\erfa\eraApio(input_sp input_theta input_elong input_phi input_hm input_xp input_yp input_refa input_refb input_astrom)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L91)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L91) · [apio.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apio.c#L29) · [apio.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apio.c#L21) · [apio.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apio.c#L23) · [apio.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apio.c#L22) · [apio.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apio.c#L25) · [apio.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apio.c#L26) · [apio.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apio.c#L19) · [apio.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apio.c#L20) · [apio.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apio.c#L24)
 
 
 <a id="method-capi_7d16dc7a278e65c0"></a>
@@ -604,21 +576,21 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `utc1` | `double` | Parameter of the source C declaration. |
-| `utc2` | `double` | Parameter of the source C declaration. |
-| `dut1` | `double` | Parameter of the source C declaration. |
-| `elong` | `double` | Parameter of the source C declaration. |
-| `phi` | `double` | Parameter of the source C declaration. |
-| `hm` | `double` | Parameter of the source C declaration. |
-| `xp` | `double` | Parameter of the source C declaration. |
-| `yp` | `double` | Parameter of the source C declaration. |
-| `phpa` | `double` | Parameter of the source C declaration. |
-| `tc` | `double` | Parameter of the source C declaration. |
-| `rh` | `double` | Parameter of the source C declaration. |
-| `wl` | `double` | Parameter of the source C declaration. |
-| `astrom` | `eraASTROM *` | Parameter of the source C declaration. |
+| `utc1` | `double` | [in] First part of UTC as a 2-part quasi Julian Date; the date is `utc1 + utc2`. |
+| `utc2` | `double` | [in] Second part of UTC as a 2-part quasi Julian Date; the date is `utc1 + utc2`. |
+| `dut1` | `double` | [in] UT1-UTC (seconds) |
+| `elong` | `double` | [in] longitude (radians, east +ve, Note 3) |
+| `phi` | `double` | [in] geodetic latitude (radians, Note 3) |
+| `hm` | `double` | [in] height above ellipsoid (m, geodetic Notes 4,6) |
+| `xp` | `double` | [in] polar motion coordinates (radians, Note 5) (argument 1 of the source group `xp, yp`). |
+| `yp` | `double` | [in] polar motion coordinates (radians, Note 5) (argument 2 of the source group `xp, yp`). |
+| `phpa` | `double` | [in] pressure at the observer (hPa = mB, Note 6) |
+| `tc` | `double` | [in] ambient temperature at the observer (deg C) |
+| `rh` | `double` | [in] relative humidity at the observer (range 0-1) |
+| `wl` | `double` | [in] wavelength (micrometers, Note 7) |
+| `astrom` | `@c.eraASTROM` | [out] star-independent astrometry parameters: |
 
 ```c
 int eraApio13 ( double utc1 , double utc2 , double dut1 , double elong , double phi , double hm , double xp , double yp , double phpa , double tc , double rh , double wl , eraASTROM * astrom )
@@ -626,17 +598,15 @@ int eraApio13 ( double utc1 , double utc2 , double dut1 , double elong , double 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraApio13`](../astro.lm2#L2134):**
 
 ```lm2
-astro\erfa\eraApio13(utc1 := input_utc1; utc2 := input_utc2; dut1 := input_dut1; elong := input_elong; phi := input_phi; hm := input_hm; xp := input_xp; yp := input_yp; phpa := input_phpa; tc := input_tc; rh := input_rh; wl := input_wl; astrom := input_astrom)
+astro\erfa\eraApio13(input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_astrom)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L95)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L95) · [apio13.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apio13.c#L32) · [apio13.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apio13.c#L21) · [apio13.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apio13.c#L22) · [apio13.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apio13.c#L24) · [apio13.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apio13.c#L23) · [apio13.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apio13.c#L26) · [apio13.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apio13.c#L28) · [apio13.c:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apio13.c#L27) · [apio13.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apio13.c#L19) · [apio13.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apio13.c#L20) · [apio13.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apio13.c#L29) · [apio13.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apio13.c#L25)
 
 
 <a id="method-capi_35e679a3d0933544"></a>
@@ -644,18 +614,18 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rc` | `double` | Parameter of the source C declaration. |
-| `dc` | `double` | Parameter of the source C declaration. |
-| `pr` | `double` | Parameter of the source C declaration. |
-| `pd` | `double` | Parameter of the source C declaration. |
-| `px` | `double` | Parameter of the source C declaration. |
-| `rv` | `double` | Parameter of the source C declaration. |
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `ra` | `double *` | Parameter of the source C declaration. |
-| `da` | `double *` | Parameter of the source C declaration. |
+| `rc` | `double` | [in] ICRS right ascension at J2000.0 (radians, Note 1) |
+| `dc` | `double` | [in] ICRS declination at J2000.0 (radians, Note 1) |
+| `pr` | `double` | [in] RA proper motion (radians/year, Note 2) |
+| `pd` | `double` | [in] Dec proper motion (radians/year) |
+| `px` | `double` | [in] parallax (arcsec) |
+| `rv` | `double` | [in] radial velocity (km/s, +ve if receding) |
+| `date1` | `double` | [in] First part of TDB as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TDB as a 2-part Julian Date; the date is `date1 + date2`. |
+| `ra` | `@double` | [out] ICRS astrometric RA (radians) |
+| `da` | `@double` | [out] ICRS astrometric Dec (radians) |
 
 ```c
 void eraAtcc13 ( double rc , double dc , double pr , double pd , double px , double rv , double date1 , double date2 , double * ra , double * da )
@@ -663,17 +633,15 @@ void eraAtcc13 ( double rc , double dc , double pr , double pd , double px , dou
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraAtcc13`](../astro.lm2#L2273):**
 
 ```lm2
-astro\erfa\eraAtcc13(rc := input_rc; dc := input_dc; pr := input_pr; pd := input_pd; px := input_px; rv := input_rv; date1 := input_date1; date2 := input_date2; ra := input_ra; da := input_da)
+astro\erfa\eraAtcc13(input_rc input_dc input_pr input_pd input_px input_rv input_date1 input_date2 input_ra input_da)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L99)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L99) · [atcc13.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atcc13.c#L26) · [atcc13.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atcc13.c#L22) · [atcc13.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atcc13.c#L23) · [atcc13.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atcc13.c#L17) · [atcc13.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atcc13.c#L19) · [atcc13.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atcc13.c#L18) · [atcc13.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atcc13.c#L20) · [atcc13.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atcc13.c#L16) · [atcc13.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atcc13.c#L21)
 
 
 <a id="method-capi_5f36dfcc0cef4539"></a>
@@ -681,17 +649,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rc` | `double` | Parameter of the source C declaration. |
-| `dc` | `double` | Parameter of the source C declaration. |
-| `pr` | `double` | Parameter of the source C declaration. |
-| `pd` | `double` | Parameter of the source C declaration. |
-| `px` | `double` | Parameter of the source C declaration. |
-| `rv` | `double` | Parameter of the source C declaration. |
-| `astrom` | `eraASTROM *` | Parameter of the source C declaration. |
-| `ra` | `double *` | Parameter of the source C declaration. |
-| `da` | `double *` | Parameter of the source C declaration. |
+| `rc` | `double` | [in] ICRS RA at J2000.0 (radians) |
+| `dc` | `double` | [in] ICRS Dec at J2000.0 (radians) |
+| `pr` | `double` | [in] RA proper motion (radians/year, Note 3) |
+| `pd` | `double` | [in] Dec proper motion (radians/year) |
+| `px` | `double` | [in] parallax (arcsec) |
+| `rv` | `double` | [in] radial velocity (km/s, +ve if receding) |
+| `astrom` | `@c.eraASTROM` | [in] star-independent astrometry parameters: |
+| `ra` | `@double` | [out] ICRS astrometric RA (radians) |
+| `da` | `@double` | [out] ICRS astrometric Dec (radians) |
 
 ```c
 void eraAtccq ( double rc , double dc , double pr , double pd , double px , double rv , eraASTROM * astrom , double * ra , double * da )
@@ -699,17 +667,15 @@ void eraAtccq ( double rc , double dc , double pr , double pd , double px , doub
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraAtccq`](../astro.lm2#L2327):**
 
 ```lm2
-astro\erfa\eraAtccq(rc := input_rc; dc := input_dc; pr := input_pr; pd := input_pd; px := input_px; rv := input_rv; astrom := input_astrom; ra := input_ra; da := input_da)
+astro\erfa\eraAtccq(input_rc input_dc input_pr input_pd input_px input_rv input_astrom input_ra input_da)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L103)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L103) · [atccq.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atccq.c#L29) · [atccq.c:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atccq.c#L48) · [atccq.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atccq.c#L24) · [atccq.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atccq.c#L26) · [atccq.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atccq.c#L25) · [atccq.c:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atccq.c#L27) · [atccq.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atccq.c#L28)
 
 
 <a id="method-capi_9b9506036c1f2dc4"></a>
@@ -717,19 +683,19 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rc` | `double` | Parameter of the source C declaration. |
-| `dc` | `double` | Parameter of the source C declaration. |
-| `pr` | `double` | Parameter of the source C declaration. |
-| `pd` | `double` | Parameter of the source C declaration. |
-| `px` | `double` | Parameter of the source C declaration. |
-| `rv` | `double` | Parameter of the source C declaration. |
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `ri` | `double *` | Parameter of the source C declaration. |
-| `di` | `double *` | Parameter of the source C declaration. |
-| `eo` | `double *` | Parameter of the source C declaration. |
+| `rc` | `double` | [in] ICRS right ascension at J2000.0 (radians, Note 1) |
+| `dc` | `double` | [in] ICRS declination at J2000.0 (radians, Note 1) |
+| `pr` | `double` | [in] RA proper motion (radians/year, Note 2) |
+| `pd` | `double` | [in] Dec proper motion (radians/year) |
+| `px` | `double` | [in] parallax (arcsec) |
+| `rv` | `double` | [in] radial velocity (km/s, +ve if receding) |
+| `date1` | `double` | [in] First part of TDB as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TDB as a 2-part Julian Date; the date is `date1 + date2`. |
+| `ri` | `@double` | [out] CIRS geocentric RA (radians) |
+| `di` | `@double` | [out] CIRS geocentric Dec (radians) |
+| `eo` | `@double` | [out] equation of the origins (ERA-GST, radians, Note 5) |
 
 ```c
 void eraAtci13 ( double rc , double dc , double pr , double pd , double px , double rv , double date1 , double date2 , double * ri , double * di , double * eo )
@@ -737,17 +703,15 @@ void eraAtci13 ( double rc , double dc , double pr , double pd , double px , dou
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraAtci13`](../astro.lm2#L2246):**
 
 ```lm2
-astro\erfa\eraAtci13(rc := input_rc; dc := input_dc; pr := input_pr; pd := input_pd; px := input_px; rv := input_rv; date1 := input_date1; date2 := input_date2; ri := input_ri; di := input_di; eo := input_eo)
+astro\erfa\eraAtci13(input_rc input_dc input_pr input_pd input_px input_rv input_date1 input_date2 input_ri input_di input_eo)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L106)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L106) · [atci13.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atci13.c#L21) · [atci13.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atci13.c#L22) · [atci13.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atci13.c#L16) · [atci13.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atci13.c#L25) · [atci13.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atci13.c#L26) · [atci13.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atci13.c#L18) · [atci13.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atci13.c#L17) · [atci13.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atci13.c#L19) · [atci13.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atci13.c#L15) · [atci13.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atci13.c#L20)
 
 
 <a id="method-capi_6de117ee0c709430"></a>
@@ -755,17 +719,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rc` | `double` | Parameter of the source C declaration. |
-| `dc` | `double` | Parameter of the source C declaration. |
-| `pr` | `double` | Parameter of the source C declaration. |
-| `pd` | `double` | Parameter of the source C declaration. |
-| `px` | `double` | Parameter of the source C declaration. |
-| `rv` | `double` | Parameter of the source C declaration. |
-| `astrom` | `eraASTROM *` | Parameter of the source C declaration. |
-| `ri` | `double *` | Parameter of the source C declaration. |
-| `di` | `double *` | Parameter of the source C declaration. |
+| `rc` | `double` | [in] ICRS RA at J2000.0 (radians, Note 1) |
+| `dc` | `double` | [in] ICRS Dec at J2000.0 (radians, Note 1) |
+| `pr` | `double` | [in] RA proper motion (radians/year, Note 2) |
+| `pd` | `double` | [in] Dec proper motion (radians/year) |
+| `px` | `double` | [in] parallax (arcsec) |
+| `rv` | `double` | [in] radial velocity (km/s, +ve if receding) |
+| `astrom` | `@c.eraASTROM` | [in] star-independent astrometry parameters: |
+| `ri` | `@double` | [out] CIRS RA (radians) |
+| `di` | `@double` | [out] CIRS Dec (radians) |
 
 ```c
 void eraAtciq ( double rc , double dc , double pr , double pd , double px , double rv , eraASTROM * astrom , double * ri , double * di )
@@ -773,17 +737,15 @@ void eraAtciq ( double rc , double dc , double pr , double pd , double px , doub
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraAtciq`](../astro.lm2#L2351):**
 
 ```lm2
-astro\erfa\eraAtciq(rc := input_rc; dc := input_dc; pr := input_pr; pd := input_pd; px := input_px; rv := input_rv; astrom := input_astrom; ri := input_ri; di := input_di)
+astro\erfa\eraAtciq(input_rc input_dc input_pr input_pd input_px input_rv input_astrom input_ri input_di)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L110)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L110) · [atciq.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atciq.c#L28) · [atciq.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atciq.c#L23) · [atciq.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atciq.c#L47) · [atciq.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atciq.c#L25) · [atciq.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atciq.c#L24) · [atciq.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atciq.c#L26) · [atciq.c:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atciq.c#L27)
 
 
 <a id="method-capi_e79a904e5f5a16e2"></a>
@@ -791,19 +753,19 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rc` | `double` | Parameter of the source C declaration. |
-| `dc` | `double` | Parameter of the source C declaration. |
-| `pr` | `double` | Parameter of the source C declaration. |
-| `pd` | `double` | Parameter of the source C declaration. |
-| `px` | `double` | Parameter of the source C declaration. |
-| `rv` | `double` | Parameter of the source C declaration. |
-| `astrom` | `eraASTROM *` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
-| `b` | `eraLDBODY [ ]` | Parameter of the source C declaration. |
-| `ri` | `double *` | Parameter of the source C declaration. |
-| `di` | `double *` | Parameter of the source C declaration. |
+| `rc` | `double` | [in] ICRS RA at J2000.0 (radians) |
+| `dc` | `double` | [in] ICRS Dec at J2000.0 (radians) |
+| `pr` | `double` | [in] RA proper motion (radians/year, Note 3) |
+| `pd` | `double` | [in] Dec proper motion (radians/year) |
+| `px` | `double` | [in] parallax (arcsec) |
+| `rv` | `double` | [in] radial velocity (km/s, +ve if receding) |
+| `astrom` | `@c.eraASTROM` | [in] star-independent astrometry parameters: |
+| `n` | `int` | [in] number of bodies |
+| `b` | `c.lmx_science_extra_erfa_eraLDBODY_6042e8b6d2` | [in] data for each of the n bodies: |
+| `ri` | `@double` | [out] CIRS RA (radians) |
+| `di` | `@double` | [out] CIRS Dec (radians) |
 
 ```c
 void eraAtciqn ( double rc , double dc , double pr , double pd , double px , double rv , eraASTROM * astrom , int n , eraLDBODY b [ ] , double * ri , double * di )
@@ -811,17 +773,15 @@ void eraAtciqn ( double rc , double dc , double pr , double pd , double px , dou
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraAtciqn`](../astro.lm2#L2302):**
 
 ```lm2
-astro\erfa\eraAtciqn(rc := input_rc; dc := input_dc; pr := input_pr; pd := input_pd; px := input_px; rv := input_rv; astrom := input_astrom; n := input_n; b := input_b; ri := input_ri; di := input_di)
+astro\erfa\eraAtciqn(input_rc input_dc input_pr input_pd input_px input_rv input_astrom input_n input_b input_ri input_di)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L113)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L113) · [atciqn.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atciqn.c#L32) · [atciqn.c:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atciqn.c#L50) · [atciqn.c:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atciqn.c#L27) · [atciqn.c:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atciqn.c#L56) · [atciqn.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atciqn.c#L49) · [atciqn.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atciqn.c#L29) · [atciqn.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atciqn.c#L28) · [atciqn.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atciqn.c#L30) · [atciqn.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atciqn.c#L31)
 
 
 <a id="method-capi_e2f7313009c21a01"></a>
@@ -829,13 +789,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rc` | `double` | Parameter of the source C declaration. |
-| `dc` | `double` | Parameter of the source C declaration. |
-| `astrom` | `eraASTROM *` | Parameter of the source C declaration. |
-| `ri` | `double *` | Parameter of the source C declaration. |
-| `di` | `double *` | Parameter of the source C declaration. |
+| `rc` | `double` | [in] ICRS astrometric RA (radians) |
+| `dc` | `double` | [in] ICRS astrometric Dec (radians) |
+| `astrom` | `@c.eraASTROM` | [in] star-independent astrometry parameters: |
+| `ri` | `@double` | [out] CIRS RA (radians) |
+| `di` | `@double` | [out] CIRS Dec (radians) |
 
 ```c
 void eraAtciqz ( double rc , double dc , eraASTROM * astrom , double * ri , double * di )
@@ -843,17 +803,15 @@ void eraAtciqz ( double rc , double dc , eraASTROM * astrom , double * ri , doub
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraAtciqz`](../astro.lm2#L3064):**
 
 ```lm2
-astro\erfa\eraAtciqz(rc := input_rc; dc := input_dc; astrom := input_astrom; ri := input_ri; di := input_di)
+astro\erfa\eraAtciqz(input_rc input_dc input_astrom input_ri input_di)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L116)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L116) · [atciqz.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atciqz.c#L24) · [atciqz.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atciqz.c#L23) · [atciqz.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atciqz.c#L43)
 
 
 <a id="method-capi_ff2ea1a979a80e1f"></a>
@@ -861,32 +819,32 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rc` | `double` | Parameter of the source C declaration. |
-| `dc` | `double` | Parameter of the source C declaration. |
-| `pr` | `double` | Parameter of the source C declaration. |
-| `pd` | `double` | Parameter of the source C declaration. |
-| `px` | `double` | Parameter of the source C declaration. |
-| `rv` | `double` | Parameter of the source C declaration. |
-| `utc1` | `double` | Parameter of the source C declaration. |
-| `utc2` | `double` | Parameter of the source C declaration. |
-| `dut1` | `double` | Parameter of the source C declaration. |
-| `elong` | `double` | Parameter of the source C declaration. |
-| `phi` | `double` | Parameter of the source C declaration. |
-| `hm` | `double` | Parameter of the source C declaration. |
-| `xp` | `double` | Parameter of the source C declaration. |
-| `yp` | `double` | Parameter of the source C declaration. |
-| `phpa` | `double` | Parameter of the source C declaration. |
-| `tc` | `double` | Parameter of the source C declaration. |
-| `rh` | `double` | Parameter of the source C declaration. |
-| `wl` | `double` | Parameter of the source C declaration. |
-| `aob` | `double *` | Parameter of the source C declaration. |
-| `zob` | `double *` | Parameter of the source C declaration. |
-| `hob` | `double *` | Parameter of the source C declaration. |
-| `dob` | `double *` | Parameter of the source C declaration. |
-| `rob` | `double *` | Parameter of the source C declaration. |
-| `eo` | `double *` | Parameter of the source C declaration. |
+| `rc` | `double` | [in] ICRS RA at J2000.0 (radians, Note 1) |
+| `dc` | `double` | [in] ICRS Dec at J2000.0 (radians, Note 1) |
+| `pr` | `double` | [in] RA proper motion (radians/year, Note 2) |
+| `pd` | `double` | [in] Dec proper motion (radians/year) |
+| `px` | `double` | [in] parallax (arcsec) |
+| `rv` | `double` | [in] radial velocity (km/s, +ve if receding) |
+| `utc1` | `double` | [in] First part of UTC as a 2-part quasi Julian Date; the date is `utc1 + utc2`. |
+| `utc2` | `double` | [in] Second part of UTC as a 2-part quasi Julian Date; the date is `utc1 + utc2`. |
+| `dut1` | `double` | [in] UT1-UTC (seconds, Note 5) |
+| `elong` | `double` | [in] longitude (radians, east +ve, Note 6) |
+| `phi` | `double` | [in] latitude (geodetic, radians, Note 6) |
+| `hm` | `double` | [in] height above ellipsoid (m, geodetic, Notes 6,8) |
+| `xp` | `double` | [in] polar motion coordinates (radians, Note 7) (argument 1 of the source group `xp, yp`). |
+| `yp` | `double` | [in] polar motion coordinates (radians, Note 7) (argument 2 of the source group `xp, yp`). |
+| `phpa` | `double` | [in] pressure at the observer (hPa = mB, Note 8) |
+| `tc` | `double` | [in] ambient temperature at the observer (deg C) |
+| `rh` | `double` | [in] relative humidity at the observer (range 0-1) |
+| `wl` | `double` | [in] wavelength (micrometers, Note 9) |
+| `aob` | `@double` | [out] observed azimuth (radians: N=0,E=90) |
+| `zob` | `@double` | [out] observed zenith distance (radians) |
+| `hob` | `@double` | [out] observed hour angle (radians) |
+| `dob` | `@double` | [out] observed declination (radians) |
+| `rob` | `@double` | [out] observed right ascension (CIO-based, radians) |
+| `eo` | `@double` | [out] equation of the origins (ERA-GST, radians) |
 
 ```c
 int eraAtco13 ( double rc , double dc , double pr , double pd , double px , double rv , double utc1 , double utc2 , double dut1 , double elong , double phi , double hm , double xp , double yp , double phpa , double tc , double rh , double wl , double * aob , double * zob , double * hob , double * dob , double * rob , double * eo )
@@ -894,17 +852,15 @@ int eraAtco13 ( double rc , double dc , double pr , double pd , double px , doub
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraAtco13`](../astro.lm2#L2190):**
 
 ```lm2
-astro\erfa\eraAtco13(rc := input_rc; dc := input_dc; pr := input_pr; pd := input_pd; px := input_px; rv := input_rv; utc1 := input_utc1; utc2 := input_utc2; dut1 := input_dut1; elong := input_elong; phi := input_phi; hm := input_hm; xp := input_xp; yp := input_yp; phpa := input_phpa; tc := input_tc; rh := input_rh; wl := input_wl; aob := input_aob; zob := input_zob; hob := input_hob; dob := input_dob; rob := input_rob; eo := input_eo)
+astro\erfa\eraAtco13(input_rc input_dc input_pr input_pd input_px input_rv input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_aob input_zob input_hob input_dob input_rob input_eo)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L118)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L118) · [atco13.c:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atco13.c#L41) · [atciq.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atciq.c#L23) · [atco13.c:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atco13.c#L174) · [atco13.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atco13.c#L44) · [atco13.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atco13.c#L30) · [atco13.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atco13.c#L31) · [atco13.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atco13.c#L46) · [atco13.c:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atco13.c#L33) · [atco13.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atco13.c#L43) · [atco13.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atco13.c#L25) · [atco13.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atco13.c#L32) · [atco13.c:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atco13.c#L35) · [atco13.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atco13.c#L24) · [atco13.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atco13.c#L26) · [atco13.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atco13.c#L37) · [atco13.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atco13.c#L45) · [atco13.c:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atco13.c#L27) · [atco13.c:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atco13.c#L36) · [atco13.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atco13.c#L28) · [atco13.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atco13.c#L29) · [atco13.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atco13.c#L38) · [atco13.c:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atco13.c#L34) · [atco13.c:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atco13.c#L42)
 
 
 <a id="method-capi_3697f0fcb511338c"></a>
@@ -912,15 +868,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ri` | `double` | Parameter of the source C declaration. |
-| `di` | `double` | Parameter of the source C declaration. |
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `rc` | `double *` | Parameter of the source C declaration. |
-| `dc` | `double *` | Parameter of the source C declaration. |
-| `eo` | `double *` | Parameter of the source C declaration. |
+| `ri` | `double` | [in] CIRS geocentric RA (radians) |
+| `di` | `double` | [in] CIRS geocentric Dec (radians) |
+| `date1` | `double` | [in] First part of TDB as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TDB as a 2-part Julian Date; the date is `date1 + date2`. |
+| `rc` | `@double` | [out] ICRS astrometric RA (radians) |
+| `dc` | `@double` | [out] ICRS astrometric Dec (radians) |
+| `eo` | `@double` | [out] equation of the origins (ERA-GST, radians, Note 4) |
 
 ```c
 void eraAtic13 ( double ri , double di , double date1 , double date2 , double * rc , double * dc , double * eo )
@@ -928,17 +884,15 @@ void eraAtic13 ( double ri , double di , double date1 , double date2 , double * 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraAtic13`](../astro.lm2#L2684):**
 
 ```lm2
-astro\erfa\eraAtic13(ri := input_ri; di := input_di; date1 := input_date1; date2 := input_date2; rc := input_rc; dc := input_dc; eo := input_eo)
+astro\erfa\eraAtic13(input_ri input_di input_date1 input_date2 input_rc input_dc input_eo)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L125)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L125) · [atic13.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atic13.c#L14) · [atic13.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atic13.c#L15) · [atic13.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atic13.c#L18) · [atic13.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atic13.c#L13) · [atic13.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atic13.c#L19)
 
 
 <a id="method-capi_7e1fa7c37acdbbbe"></a>
@@ -946,13 +900,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ri` | `double` | Parameter of the source C declaration. |
-| `di` | `double` | Parameter of the source C declaration. |
-| `astrom` | `eraASTROM *` | Parameter of the source C declaration. |
-| `rc` | `double *` | Parameter of the source C declaration. |
-| `dc` | `double *` | Parameter of the source C declaration. |
+| `ri` | `double` | [in] CIRS RA (radians) |
+| `di` | `double` | [in] CIRS Dec (radians) |
+| `astrom` | `@c.eraASTROM` | [in] star-independent astrometry parameters: |
+| `rc` | `@double` | [out] ICRS astrometric RA (radians) |
+| `dc` | `@double` | [out] ICRS astrometric Dec (radians) |
 
 ```c
 void eraAticq ( double ri , double di , eraASTROM * astrom , double * rc , double * dc )
@@ -960,17 +914,15 @@ void eraAticq ( double ri , double di , eraASTROM * astrom , double * rc , doubl
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraAticq`](../astro.lm2#L3080):**
 
 ```lm2
-astro\erfa\eraAticq(ri := input_ri; di := input_di; astrom := input_astrom; rc := input_rc; dc := input_dc)
+astro\erfa\eraAticq(input_ri input_di input_astrom input_rc input_dc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L128)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L128) · [aticq.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/aticq.c#L21) · [aticq.c:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/aticq.c#L40) · [aticq.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/aticq.c#L20)
 
 
 <a id="method-capi_677019739754799e"></a>
@@ -978,15 +930,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ri` | `double` | Parameter of the source C declaration. |
-| `di` | `double` | Parameter of the source C declaration. |
-| `astrom` | `eraASTROM *` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
-| `b` | `eraLDBODY [ ]` | Parameter of the source C declaration. |
-| `rc` | `double *` | Parameter of the source C declaration. |
-| `dc` | `double *` | Parameter of the source C declaration. |
+| `ri` | `double` | [in] CIRS RA (radians) |
+| `di` | `double` | [in] CIRS Dec (radians) |
+| `astrom` | `@c.eraASTROM` | [in] star-independent astrometry parameters: |
+| `n` | `int` | [in] number of bodies |
+| `b` | `c.lmx_science_extra_erfa_eraLDBODY_6042e8b6d2` | [in] data for each of the n bodies: |
+| `rc` | `@double` | [out] ICRS astrometric RA (radians) |
+| `dc` | `@double` | [out] ICRS astrometric Dec (radians) |
 
 ```c
 void eraAticqn ( double ri , double di , eraASTROM * astrom , int n , eraLDBODY b [ ] , double * rc , double * dc )
@@ -994,17 +946,15 @@ void eraAticqn ( double ri , double di , eraASTROM * astrom , int n , eraLDBODY 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraAticqn`](../astro.lm2#L3032):**
 
 ```lm2
-astro\erfa\eraAticqn(ri := input_ri; di := input_di; astrom := input_astrom; n := input_n; b := input_b; rc := input_rc; dc := input_dc)
+astro\erfa\eraAticqn(input_ri input_di input_astrom input_n input_b input_rc input_dc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L130)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L130) · [aticqn.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/aticqn.c#L25) · [aticqn.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/aticqn.c#L43) · [aticqn.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/aticqn.c#L49) · [aticqn.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/aticqn.c#L24) · [aticqn.c:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/aticqn.c#L42)
 
 
 <a id="method-capi_eca2081316433be3"></a>
@@ -1012,27 +962,27 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ri` | `double` | Parameter of the source C declaration. |
-| `di` | `double` | Parameter of the source C declaration. |
-| `utc1` | `double` | Parameter of the source C declaration. |
-| `utc2` | `double` | Parameter of the source C declaration. |
-| `dut1` | `double` | Parameter of the source C declaration. |
-| `elong` | `double` | Parameter of the source C declaration. |
-| `phi` | `double` | Parameter of the source C declaration. |
-| `hm` | `double` | Parameter of the source C declaration. |
-| `xp` | `double` | Parameter of the source C declaration. |
-| `yp` | `double` | Parameter of the source C declaration. |
-| `phpa` | `double` | Parameter of the source C declaration. |
-| `tc` | `double` | Parameter of the source C declaration. |
-| `rh` | `double` | Parameter of the source C declaration. |
-| `wl` | `double` | Parameter of the source C declaration. |
-| `aob` | `double *` | Parameter of the source C declaration. |
-| `zob` | `double *` | Parameter of the source C declaration. |
-| `hob` | `double *` | Parameter of the source C declaration. |
-| `dob` | `double *` | Parameter of the source C declaration. |
-| `rob` | `double *` | Parameter of the source C declaration. |
+| `ri` | `double` | [in] CIRS right ascension (CIO-based, radians) |
+| `di` | `double` | [in] CIRS declination (radians) |
+| `utc1` | `double` | [in] First part of UTC as a 2-part quasi Julian Date; the date is `utc1 + utc2`. |
+| `utc2` | `double` | [in] Second part of UTC as a 2-part quasi Julian Date; the date is `utc1 + utc2`. |
+| `dut1` | `double` | [in] UT1-UTC (seconds, Note 3) |
+| `elong` | `double` | [in] longitude (radians, east +ve, Note 4) |
+| `phi` | `double` | [in] geodetic latitude (radians, Note 4) |
+| `hm` | `double` | [in] height above ellipsoid (m, geodetic Notes 4,6) |
+| `xp` | `double` | [in] polar motion coordinates (radians, Note 5) (argument 1 of the source group `xp, yp`). |
+| `yp` | `double` | [in] polar motion coordinates (radians, Note 5) (argument 2 of the source group `xp, yp`). |
+| `phpa` | `double` | [in] pressure at the observer (hPa = mB, Note 6) |
+| `tc` | `double` | [in] ambient temperature at the observer (deg C) |
+| `rh` | `double` | [in] relative humidity at the observer (range 0-1) |
+| `wl` | `double` | [in] wavelength (micrometers, Note 7) |
+| `aob` | `@double` | [out] observed azimuth (radians: N=0,E=90) |
+| `zob` | `@double` | [out] observed zenith distance (radians) |
+| `hob` | `@double` | [out] observed hour angle (radians) |
+| `dob` | `@double` | [out] observed declination (radians) |
+| `rob` | `@double` | [out] observed right ascension (CIO-based, radians) |
 
 ```c
 int eraAtio13 ( double ri , double di , double utc1 , double utc2 , double dut1 , double elong , double phi , double hm , double xp , double yp , double phpa , double tc , double rh , double wl , double * aob , double * zob , double * hob , double * dob , double * rob )
@@ -1040,17 +990,15 @@ int eraAtio13 ( double ri , double di , double utc1 , double utc2 , double dut1 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraAtio13`](../astro.lm2#L2100):**
 
 ```lm2
-astro\erfa\eraAtio13(ri := input_ri; di := input_di; utc1 := input_utc1; utc2 := input_utc2; dut1 := input_dut1; elong := input_elong; phi := input_phi; hm := input_hm; xp := input_xp; yp := input_yp; phpa := input_phpa; tc := input_tc; rh := input_rh; wl := input_wl; aob := input_aob; zob := input_zob; hob := input_hob; dob := input_dob; rob := input_rob)
+astro\erfa\eraAtio13(input_ri input_di input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_aob input_zob input_hob input_dob input_rob)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L132)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L132) · [atio13.c:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atio13.c#L34) · [atio13.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atio13.c#L20) · [atio13.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atio13.c#L37) · [atio13.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atio13.c#L23) · [atio13.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atio13.c#L24) · [atio13.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atio13.c#L26) · [atio13.c:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atio13.c#L36) · [atio13.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atio13.c#L25) · [atio13.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atio13.c#L28) · [atio13.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atio13.c#L30) · [atio13.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atio13.c#L19) · [atio13.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atio13.c#L38) · [atio13.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atio13.c#L29) · [atio13.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atio13.c#L21) · [atio13.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atio13.c#L22) · [atio13.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atio13.c#L31) · [atio13.c:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atio13.c#L27) · [atio13.c:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atio13.c#L35)
 
 
 <a id="method-capi_c3f2da91d5d49571"></a>
@@ -1058,16 +1006,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ri` | `double` | Parameter of the source C declaration. |
-| `di` | `double` | Parameter of the source C declaration. |
-| `astrom` | `eraASTROM *` | Parameter of the source C declaration. |
-| `aob` | `double *` | Parameter of the source C declaration. |
-| `zob` | `double *` | Parameter of the source C declaration. |
-| `hob` | `double *` | Parameter of the source C declaration. |
-| `dob` | `double *` | Parameter of the source C declaration. |
-| `rob` | `double *` | Parameter of the source C declaration. |
+| `ri` | `double` | [in] CIRS right ascension |
+| `di` | `double` | [in] CIRS declination |
+| `astrom` | `@c.eraASTROM` | [in] star-independent astrometry parameters: |
+| `aob` | `@double` | [out] observed azimuth (radians: N=0,E=90) |
+| `zob` | `@double` | [out] observed zenith distance (radians) |
+| `hob` | `@double` | [out] observed hour angle (radians) |
+| `dob` | `@double` | [out] observed declination (radians) |
+| `rob` | `@double` | [out] observed right ascension (CIO-based, radians) |
 
 ```c
 void eraAtioq ( double ri , double di , eraASTROM * astrom , double * aob , double * zob , double * hob , double * dob , double * rob )
@@ -1075,17 +1023,15 @@ void eraAtioq ( double ri , double di , eraASTROM * astrom , double * aob , doub
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraAtioq`](../astro.lm2#L3103):**
 
 ```lm2
-astro\erfa\eraAtioq(ri := input_ri; di := input_di; astrom := input_astrom; aob := input_aob; zob := input_zob; hob := input_hob; dob := input_dob; rob := input_rob)
+astro\erfa\eraAtioq(input_ri input_di input_astrom input_aob input_zob input_hob input_dob input_rob)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L138)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L138) · [atioq.c:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atioq.c#L40) · [atioq.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atioq.c#L21) · [atioq.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atioq.c#L20) · [atioq.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atioq.c#L43) · [atioq.c:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atioq.c#L42) · [atioq.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atioq.c#L19) · [atioq.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atioq.c#L44) · [atioq.c:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atioq.c#L41)
 
 
 <a id="method-capi_38f8cab91a6cb835"></a>
@@ -1093,25 +1039,25 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `type` | `const char *` | Parameter of the source C declaration. |
-| `ob1` | `double` | Parameter of the source C declaration. |
-| `ob2` | `double` | Parameter of the source C declaration. |
-| `utc1` | `double` | Parameter of the source C declaration. |
-| `utc2` | `double` | Parameter of the source C declaration. |
-| `dut1` | `double` | Parameter of the source C declaration. |
-| `elong` | `double` | Parameter of the source C declaration. |
-| `phi` | `double` | Parameter of the source C declaration. |
-| `hm` | `double` | Parameter of the source C declaration. |
-| `xp` | `double` | Parameter of the source C declaration. |
-| `yp` | `double` | Parameter of the source C declaration. |
-| `phpa` | `double` | Parameter of the source C declaration. |
-| `tc` | `double` | Parameter of the source C declaration. |
-| `rh` | `double` | Parameter of the source C declaration. |
-| `wl` | `double` | Parameter of the source C declaration. |
-| `rc` | `double *` | Parameter of the source C declaration. |
-| `dc` | `double *` | Parameter of the source C declaration. |
+| `type` | `c.lmx_science_extra_erfa_readonly_char_307e5c8482` | [in] type of coordinates - "R", "H" or "A" |
+| `ob1` | `double` | [in] observed Az, HA or RA (radians; Az is N=0,E=90) |
+| `ob2` | `double` | [in] observed ZD or Dec (radians) |
+| `utc1` | `double` | [in] First part of UTC as a 2-part quasi Julian Date; the date is `utc1 + utc2`. |
+| `utc2` | `double` | [in] Second part of UTC as a 2-part quasi Julian Date; the date is `utc1 + utc2`. |
+| `dut1` | `double` | [in] UT1-UTC (seconds, Note 5) |
+| `elong` | `double` | [in] longitude (radians, east +ve, Note 6) |
+| `phi` | `double` | [in] geodetic latitude (radians, Note 6) |
+| `hm` | `double` | [in] height above ellipsoid (m, geodetic Notes 6,8) |
+| `xp` | `double` | [in] polar motion coordinates (radians, Note 7) (argument 1 of the source group `xp, yp`). |
+| `yp` | `double` | [in] polar motion coordinates (radians, Note 7) (argument 2 of the source group `xp, yp`). |
+| `phpa` | `double` | [in] pressure at the observer (hPa = mB, Note 8) |
+| `tc` | `double` | [in] ambient temperature at the observer (deg C) |
+| `rh` | `double` | [in] relative humidity at the observer (range 0-1) |
+| `wl` | `double` | [in] wavelength (micrometers, Note 9) |
+| `rc` | `@double` | [out] ICRS astrometric RA (radians) |
+| `dc` | `@double` | [out] ICRS astrometric Dec (radians) |
 
 ```c
 int eraAtoc13 ( const char * type , double ob1 , double ob2 , double utc1 , double utc2 , double dut1 , double elong , double phi , double hm , double xp , double yp , double phpa , double tc , double rh , double wl , double * rc , double * dc )
@@ -1119,17 +1065,15 @@ int eraAtoc13 ( const char * type , double ob1 , double ob2 , double utc1 , doub
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraAtoc13`](../astro.lm2#L937):**
 
 ```lm2
-astro\erfa\eraAtoc13(type := input_type; ob1 := input_ob1; ob2 := input_ob2; utc1 := input_utc1; utc2 := input_utc2; dut1 := input_dut1; elong := input_elong; phi := input_phi; hm := input_hm; xp := input_xp; yp := input_yp; phpa := input_phpa; tc := input_tc; rh := input_rh; wl := input_wl; rc := input_rc; dc := input_dc)
+astro\erfa\eraAtoc13(input_type input_ob1 input_ob2 input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_rc input_dc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L141)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L141) · [atoc13.c:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atoc13.c#L35) · [atoc13.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atoc13.c#L24) · [atoc13.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atoc13.c#L25) · [atoc13.c:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atoc13.c#L27) · [atoc13.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atoc13.c#L20) · [atoc13.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atoc13.c#L21) · [atoc13.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atoc13.c#L26) · [atoc13.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atoc13.c#L29) · [atoc13.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atoc13.c#L31) · [atoc13.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atoc13.c#L30) · [atoc13.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atoc13.c#L19) · [atoc13.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atoc13.c#L22) · [atoc13.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atoc13.c#L23) · [atoc13.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atoc13.c#L32) · [atoc13.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atoc13.c#L28)
 
 
 <a id="method-capi_4bc39aa12870d107"></a>
@@ -1137,25 +1081,25 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `type` | `const char *` | Parameter of the source C declaration. |
-| `ob1` | `double` | Parameter of the source C declaration. |
-| `ob2` | `double` | Parameter of the source C declaration. |
-| `utc1` | `double` | Parameter of the source C declaration. |
-| `utc2` | `double` | Parameter of the source C declaration. |
-| `dut1` | `double` | Parameter of the source C declaration. |
-| `elong` | `double` | Parameter of the source C declaration. |
-| `phi` | `double` | Parameter of the source C declaration. |
-| `hm` | `double` | Parameter of the source C declaration. |
-| `xp` | `double` | Parameter of the source C declaration. |
-| `yp` | `double` | Parameter of the source C declaration. |
-| `phpa` | `double` | Parameter of the source C declaration. |
-| `tc` | `double` | Parameter of the source C declaration. |
-| `rh` | `double` | Parameter of the source C declaration. |
-| `wl` | `double` | Parameter of the source C declaration. |
-| `ri` | `double *` | Parameter of the source C declaration. |
-| `di` | `double *` | Parameter of the source C declaration. |
+| `type` | `c.lmx_science_extra_erfa_readonly_char_307e5c8482` | [in] type of coordinates - "R", "H" or "A" |
+| `ob1` | `double` | [in] observed Az, HA or RA (radians; Az is N=0,E=90) |
+| `ob2` | `double` | [in] observed ZD or Dec (radians) |
+| `utc1` | `double` | [in] First part of UTC as a 2-part quasi Julian Date; the date is `utc1 + utc2`. |
+| `utc2` | `double` | [in] Second part of UTC as a 2-part quasi Julian Date; the date is `utc1 + utc2`. |
+| `dut1` | `double` | [in] UT1-UTC (seconds, Note 5) |
+| `elong` | `double` | [in] longitude (radians, east +ve, Note 6) |
+| `phi` | `double` | [in] geodetic latitude (radians, Note 6) |
+| `hm` | `double` | [in] height above the ellipsoid (meters, Notes 6,8) |
+| `xp` | `double` | [in] polar motion coordinates (radians, Note 7) (argument 1 of the source group `xp, yp`). |
+| `yp` | `double` | [in] polar motion coordinates (radians, Note 7) (argument 2 of the source group `xp, yp`). |
+| `phpa` | `double` | [in] pressure at the observer (hPa = mB, Note 8) |
+| `tc` | `double` | [in] ambient temperature at the observer (deg C) |
+| `rh` | `double` | [in] relative humidity at the observer (range 0-1) |
+| `wl` | `double` | [in] wavelength (micrometers, Note 9) |
+| `ri` | `@double` | [out] CIRS right ascension (CIO-based, radians) |
+| `di` | `@double` | [out] CIRS declination (radians) |
 
 ```c
 int eraAtoi13 ( const char * type , double ob1 , double ob2 , double utc1 , double utc2 , double dut1 , double elong , double phi , double hm , double xp , double yp , double phpa , double tc , double rh , double wl , double * ri , double * di )
@@ -1163,17 +1107,15 @@ int eraAtoi13 ( const char * type , double ob1 , double ob2 , double utc1 , doub
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraAtoi13`](../astro.lm2#L978):**
 
 ```lm2
-astro\erfa\eraAtoi13(type := input_type; ob1 := input_ob1; ob2 := input_ob2; utc1 := input_utc1; utc2 := input_utc2; dut1 := input_dut1; elong := input_elong; phi := input_phi; hm := input_hm; xp := input_xp; yp := input_yp; phpa := input_phpa; tc := input_tc; rh := input_rh; wl := input_wl; ri := input_ri; di := input_di)
+astro\erfa\eraAtoi13(input_type input_ob1 input_ob2 input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_ri input_di)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L146)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L146) · [atoi13.c:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atoi13.c#L35) · [atoi13.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atoi13.c#L23) · [atoi13.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atoi13.c#L24) · [atoi13.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atoi13.c#L26) · [atoi13.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atoi13.c#L19) · [atoi13.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atoi13.c#L20) · [atoi13.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atoi13.c#L25) · [atoi13.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atoi13.c#L28) · [atoi13.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atoi13.c#L30) · [atoi13.c:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atoi13.c#L34) · [atoi13.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atoi13.c#L29) · [atoi13.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atoi13.c#L18) · [atoi13.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atoi13.c#L21) · [atoi13.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atoi13.c#L22) · [atoi13.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atoi13.c#L31) · [atoi13.c:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atoi13.c#L27)
 
 
 <a id="method-capi_d852a2cf08b186c0"></a>
@@ -1181,14 +1123,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `type` | `const char *` | Parameter of the source C declaration. |
-| `ob1` | `double` | Parameter of the source C declaration. |
-| `ob2` | `double` | Parameter of the source C declaration. |
-| `astrom` | `eraASTROM *` | Parameter of the source C declaration. |
-| `ri` | `double *` | Parameter of the source C declaration. |
-| `di` | `double *` | Parameter of the source C declaration. |
+| `type` | `c.lmx_science_extra_erfa_readonly_char_307e5c8482` | [in] type of coordinates: "R", "H" or "A" |
+| `ob1` | `double` | [in] observed Az, HA or RA (radians; Az is N=0,E=90) |
+| `ob2` | `double` | [in] observed ZD or Dec (radians) |
+| `astrom` | `@c.eraASTROM` | [in] star-independent astrometry parameters: |
+| `ri` | `@double` | [out] CIRS right ascension (CIO-based, radians) |
+| `di` | `@double` | [out] CIRS declination (radians) |
 
 ```c
 void eraAtoiq ( const char * type , double ob1 , double ob2 , eraASTROM * astrom , double * ri , double * di )
@@ -1196,17 +1138,15 @@ void eraAtoiq ( const char * type , double ob1 , double ob2 , eraASTROM * astrom
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraAtoiq`](../astro.lm2#L895):**
 
 ```lm2
-astro\erfa\eraAtoiq(type := input_type; ob1 := input_ob1; ob2 := input_ob2; astrom := input_astrom; ri := input_ri; di := input_di)
+astro\erfa\eraAtoiq(input_type input_ob1 input_ob2 input_astrom input_ri input_di)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L151)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L151) · [atoiq.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atoiq.c#L23) · [atoiq.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atoiq.c#L43) · [atoiq.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atoiq.c#L21) · [atoiq.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atoiq.c#L22) · [atoiq.c:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atoiq.c#L42) · [atoiq.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atoiq.c#L20)
 
 
 <a id="method-capi_1382de5cd58da2b9"></a>
@@ -1214,11 +1154,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dpsibi` | `double *` | Parameter of the source C declaration. |
-| `depsbi` | `double *` | Parameter of the source C declaration. |
-| `dra` | `double *` | Parameter of the source C declaration. |
+| `dpsibi` | `@double` | [out] longitude corrections |
+| `depsbi` | `@double` | [out] obliquity corrections |
+| `dra` | `@double` | [out] the ICRS RA of the J2000.0 mean equinox |
 
 ```c
 void eraBi00 ( double * dpsibi , double * depsbi , double * dra )
@@ -1228,15 +1168,15 @@ Astronomy/PrecNutPolar
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraBi00`](../astro.lm2#L3770):**
 
 ```lm2
-astro\erfa\eraBi00(dpsibi := input_dpsibi; depsbi := input_depsbi; dra := input_dra)
+astro\erfa\eraBi00(input_dpsibi input_depsbi input_dra)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L194) · [erfa.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L195)
+Source: [erfa.h:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L194) · [erfa.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L195) · [bi00.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/bi00.c#L15) · [bi00.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/bi00.c#L16)
 
 
 <a id="method-capi_0f1392ca24809929"></a>
@@ -1244,13 +1184,13 @@ Source: [erfa.h:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `rb` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
-| `rp` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
-| `rbp` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `rb` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] frame bias matrix |
+| `rp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] precession matrix |
+| `rbp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] bias-precession matrix |
 
 ```c
 void eraBp00 ( double date1 , double date2 , double rb [ 3 ] [ 3 ] , double rp [ 3 ] [ 3 ] , double rbp [ 3 ] [ 3 ] )
@@ -1258,17 +1198,15 @@ void eraBp00 ( double date1 , double date2 , double rb [ 3 ] [ 3 ] , double rp [
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraBp00`](../astro.lm2#L1573):**
 
 ```lm2
-astro\erfa\eraBp00(date1 := input_date1; date2 := input_date2; rb := input_rb; rp := input_rp; rbp := input_rbp)
+astro\erfa\eraBp00(input_date1 input_date2 input_rb input_rp input_rbp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L196)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L196) · [bp00.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/bp00.c#L14) · [bp00.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/bp00.c#L17) · [bp00.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/bp00.c#L19) · [bp00.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/bp00.c#L18)
 
 
 <a id="method-capi_cae8a0298ff8d917"></a>
@@ -1276,13 +1214,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `rb` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
-| `rp` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
-| `rbp` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `rb` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] frame bias matrix |
+| `rp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] precession matrix |
+| `rbp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] bias-precession matrix |
 
 ```c
 void eraBp06 ( double date1 , double date2 , double rb [ 3 ] [ 3 ] , double rp [ 3 ] [ 3 ] , double rbp [ 3 ] [ 3 ] )
@@ -1290,17 +1228,15 @@ void eraBp06 ( double date1 , double date2 , double rb [ 3 ] [ 3 ] , double rp [
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraBp06`](../astro.lm2#L1582):**
 
 ```lm2
-astro\erfa\eraBp06(date1 := input_date1; date2 := input_date2; rb := input_rb; rp := input_rp; rbp := input_rbp)
+astro\erfa\eraBp06(input_date1 input_date2 input_rb input_rp input_rbp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L198)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L198) · [bp06.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/bp06.c#L14) · [bp06.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/bp06.c#L17) · [bp06.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/bp06.c#L19) · [bp06.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/bp06.c#L18)
 
 
 <a id="method-capi_e6cd1feb1ba521aa"></a>
@@ -1308,11 +1244,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rbpn` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
-| `x` | `double *` | Parameter of the source C declaration. |
-| `y` | `double *` | Parameter of the source C declaration. |
+| `rbpn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] celestial-to-true matrix |
+| `x` | `@double` | [out] Celestial Intermediate Pole (argument 1 of the source group `x, y`). |
+| `y` | `@double` | [out] Celestial Intermediate Pole (argument 2 of the source group `x, y`). |
 
 ```c
 void eraBpn2xy ( double rbpn [ 3 ] [ 3 ] , double * x , double * y )
@@ -1320,17 +1256,15 @@ void eraBpn2xy ( double rbpn [ 3 ] [ 3 ] , double * x , double * y )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraBpn2xy`](../astro.lm2#L748):**
 
 ```lm2
-astro\erfa\eraBpn2xy(rbpn := input_rbpn; x := input_x; y := input_y)
+astro\erfa\eraBpn2xy(input_rbpn input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L200)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L200) · [bpn2xy.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/bpn2xy.c#L13) · [bpn2xy.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/bpn2xy.c#L16)
 
 
 <a id="method-capi_0d6bcb59a4b60397"></a>
@@ -1338,11 +1272,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `rc2i` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `rc2i` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] celestial-to-intermediate matrix |
 
 ```c
 void eraC2i00a ( double date1 , double date2 , double rc2i [ 3 ] [ 3 ] )
@@ -1350,17 +1284,15 @@ void eraC2i00a ( double date1 , double date2 , double rc2i [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraC2i00a`](../astro.lm2#L1446):**
 
 ```lm2
-astro\erfa\eraC2i00a(date1 := input_date1; date2 := input_date2; rc2i := input_rc2i)
+astro\erfa\eraC2i00a(input_date1 input_date2 input_rc2i)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L201)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L201) · [c2i00a.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2i00a.c#L13) · [c2i00a.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2i00a.c#L16)
 
 
 <a id="method-capi_b926a4079219f0dd"></a>
@@ -1368,11 +1300,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `rc2i` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `rc2i` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] celestial-to-intermediate matrix |
 
 ```c
 void eraC2i00b ( double date1 , double date2 , double rc2i [ 3 ] [ 3 ] )
@@ -1380,17 +1312,15 @@ void eraC2i00b ( double date1 , double date2 , double rc2i [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraC2i00b`](../astro.lm2#L1453):**
 
 ```lm2
-astro\erfa\eraC2i00b(date1 := input_date1; date2 := input_date2; rc2i := input_rc2i)
+astro\erfa\eraC2i00b(input_date1 input_date2 input_rc2i)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L202)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L202) · [c2i00b.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2i00b.c#L13) · [c2i00b.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2i00b.c#L16)
 
 
 <a id="method-capi_a604c98d74210608"></a>
@@ -1398,11 +1328,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `rc2i` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `rc2i` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] celestial-to-intermediate matrix |
 
 ```c
 void eraC2i06a ( double date1 , double date2 , double rc2i [ 3 ] [ 3 ] )
@@ -1410,17 +1340,15 @@ void eraC2i06a ( double date1 , double date2 , double rc2i [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraC2i06a`](../astro.lm2#L1460):**
 
 ```lm2
-astro\erfa\eraC2i06a(date1 := input_date1; date2 := input_date2; rc2i := input_rc2i)
+astro\erfa\eraC2i06a(input_date1 input_date2 input_rc2i)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L203)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L203) · [c2i06a.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2i06a.c#L13) · [c2i06a.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2i06a.c#L16)
 
 
 <a id="method-capi_eefcf8047ca96e1b"></a>
@@ -1428,12 +1356,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `rbpn` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
-| `rc2i` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `rbpn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] celestial-to-true matrix |
+| `rc2i` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] celestial-to-intermediate matrix |
 
 ```c
 void eraC2ibpn ( double date1 , double date2 , double rbpn [ 3 ] [ 3 ] , double rc2i [ 3 ] [ 3 ] )
@@ -1441,17 +1369,15 @@ void eraC2ibpn ( double date1 , double date2 , double rbpn [ 3 ] [ 3 ] , double 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraC2ibpn`](../astro.lm2#L1556):**
 
 ```lm2
-astro\erfa\eraC2ibpn(date1 := input_date1; date2 := input_date2; rbpn := input_rbpn; rc2i := input_rc2i)
+astro\erfa\eraC2ibpn(input_date1 input_date2 input_rbpn input_rc2i)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L204)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L204) · [c2ibpn.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2ibpn.c#L14) · [c2ibpn.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2ibpn.c#L15) · [c2ibpn.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2ibpn.c#L18)
 
 
 <a id="method-capi_bd77b5e2a75decb6"></a>
@@ -1459,13 +1385,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `x` | `double` | Parameter of the source C declaration. |
-| `y` | `double` | Parameter of the source C declaration. |
-| `rc2i` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `x` | `double` | [in] Celestial Intermediate Pole (argument 1 of the source group `x, y`). |
+| `y` | `double` | [in] Celestial Intermediate Pole (argument 2 of the source group `x, y`). |
+| `rc2i` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] celestial-to-intermediate matrix |
 
 ```c
 void eraC2ixy ( double date1 , double date2 , double x , double y , double rc2i [ 3 ] [ 3 ] )
@@ -1473,17 +1399,15 @@ void eraC2ixy ( double date1 , double date2 , double x , double y , double rc2i 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraC2ixy`](../astro.lm2#L1723):**
 
 ```lm2
-astro\erfa\eraC2ixy(date1 := input_date1; date2 := input_date2; x := input_x; y := input_y; rc2i := input_rc2i)
+astro\erfa\eraC2ixy(input_date1 input_date2 input_x input_y input_rc2i)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L206)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L206) · [c2ixy.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2ixy.c#L14) · [c2ixy.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2ixy.c#L18) · [c2ixy.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2ixy.c#L15)
 
 
 <a id="method-capi_3985e7f0805b1e70"></a>
@@ -1491,12 +1415,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `double` | Parameter of the source C declaration. |
-| `y` | `double` | Parameter of the source C declaration. |
-| `s` | `double` | Parameter of the source C declaration. |
-| `rc2i` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `x` | `double` | [in] Celestial Intermediate Pole (argument 1 of the source group `x, y`). |
+| `y` | `double` | [in] Celestial Intermediate Pole (argument 2 of the source group `x, y`). |
+| `s` | `double` | [in] the CIO locator s |
+| `rc2i` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] celestial-to-intermediate matrix |
 
 ```c
 void eraC2ixys ( double x , double y , double s , double rc2i [ 3 ] [ 3 ] )
@@ -1504,17 +1428,15 @@ void eraC2ixys ( double x , double y , double s , double rc2i [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraC2ixys`](../astro.lm2#L1677):**
 
 ```lm2
-astro\erfa\eraC2ixys(x := input_x; y := input_y; s := input_s; rc2i := input_rc2i)
+astro\erfa\eraC2ixys(input_x input_y input_s input_rc2i)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L208)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L208) · [c2ixys.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2ixys.c#L17) · [c2ixys.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2ixys.c#L14) · [c2ixys.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2ixys.c#L13)
 
 
 <a id="method-capi_e197142b743eb051"></a>
@@ -1522,11 +1444,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `double [ 3 ]` | Parameter of the source C declaration. |
-| `theta` | `double *` | Parameter of the source C declaration. |
-| `phi` | `double *` | Parameter of the source C declaration. |
+| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] p-vector |
+| `theta` | `@double` | [out] longitude angle (radians) |
+| `phi` | `@double` | [out] latitude angle (radians) |
 
 ```c
 void eraC2s ( double p [ 3 ] , double * theta , double * phi )
@@ -1536,15 +1458,15 @@ VectorMatrix/SphericalCartesian
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraC2s`](../astro.lm2#L861):**
 
 ```lm2
-astro\erfa\eraC2s(p := input_p; theta := input_theta; phi := input_phi)
+astro\erfa\eraC2s(input_p input_theta input_phi)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L490) · [erfa.h:491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L491)
+Source: [erfa.h:490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L490) · [erfa.h:491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L491) · [c2s.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2s.c#L12) · [c2s.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2s.c#L16) · [c2s.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2s.c#L15)
 
 
 <a id="method-capi_d026b92b33e5e607"></a>
@@ -1552,15 +1474,15 @@ Source: [erfa.h:490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tta` | `double` | Parameter of the source C declaration. |
-| `ttb` | `double` | Parameter of the source C declaration. |
-| `uta` | `double` | Parameter of the source C declaration. |
-| `utb` | `double` | Parameter of the source C declaration. |
-| `xp` | `double` | Parameter of the source C declaration. |
-| `yp` | `double` | Parameter of the source C declaration. |
-| `rc2t` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `tta` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `tta + ttb`. |
+| `ttb` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `tta + ttb`. |
+| `uta` | `double` | [in] First part of UT1 as a 2-part Julian Date; the date is `uta + utb`. |
+| `utb` | `double` | [in] Second part of UT1 as a 2-part Julian Date; the date is `uta + utb`. |
+| `xp` | `double` | [in] CIP coordinates (radians, Note 2) (argument 1 of the source group `xp, yp`). |
+| `yp` | `double` | [in] CIP coordinates (radians, Note 2) (argument 2 of the source group `xp, yp`). |
+| `rc2t` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] celestial-to-terrestrial matrix |
 
 ```c
 void eraC2t00a ( double tta , double ttb , double uta , double utb , double xp , double yp , double rc2t [ 3 ] [ 3 ] )
@@ -1568,17 +1490,15 @@ void eraC2t00a ( double tta , double ttb , double uta , double utb , double xp ,
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraC2t00a`](../astro.lm2#L1839):**
 
 ```lm2
-astro\erfa\eraC2t00a(tta := input_tta; ttb := input_ttb; uta := input_uta; utb := input_utb; xp := input_xp; yp := input_yp; rc2t := input_rc2t)
+astro\erfa\eraC2t00a(input_tta input_ttb input_uta input_utb input_xp input_yp input_rc2t)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L209)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L209) · [c2t00a.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2t00a.c#L19) · [c2t00a.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2t00a.c#L14) · [c2t00a.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2t00a.c#L15) · [c2t00a.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2t00a.c#L16)
 
 
 <a id="method-capi_80cce4532c2f5aa0"></a>
@@ -1586,15 +1506,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tta` | `double` | Parameter of the source C declaration. |
-| `ttb` | `double` | Parameter of the source C declaration. |
-| `uta` | `double` | Parameter of the source C declaration. |
-| `utb` | `double` | Parameter of the source C declaration. |
-| `xp` | `double` | Parameter of the source C declaration. |
-| `yp` | `double` | Parameter of the source C declaration. |
-| `rc2t` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `tta` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `tta + ttb`. |
+| `ttb` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `tta + ttb`. |
+| `uta` | `double` | [in] First part of UT1 as a 2-part Julian Date; the date is `uta + utb`. |
+| `utb` | `double` | [in] Second part of UT1 as a 2-part Julian Date; the date is `uta + utb`. |
+| `xp` | `double` | [in] coordinates of the pole (radians, Note 2) (argument 1 of the source group `xp, yp`). |
+| `yp` | `double` | [in] coordinates of the pole (radians, Note 2) (argument 2 of the source group `xp, yp`). |
+| `rc2t` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] celestial-to-terrestrial matrix |
 
 ```c
 void eraC2t00b ( double tta , double ttb , double uta , double utb , double xp , double yp , double rc2t [ 3 ] [ 3 ] )
@@ -1602,17 +1522,15 @@ void eraC2t00b ( double tta , double ttb , double uta , double utb , double xp ,
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraC2t00b`](../astro.lm2#L1850):**
 
 ```lm2
-astro\erfa\eraC2t00b(tta := input_tta; ttb := input_ttb; uta := input_uta; utb := input_utb; xp := input_xp; yp := input_yp; rc2t := input_rc2t)
+astro\erfa\eraC2t00b(input_tta input_ttb input_uta input_utb input_xp input_yp input_rc2t)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L211)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L211) · [c2t00b.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2t00b.c#L19) · [c2t00b.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2t00b.c#L14) · [c2t00b.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2t00b.c#L15) · [c2t00b.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2t00b.c#L16)
 
 
 <a id="method-capi_322d0f7f73d34ac8"></a>
@@ -1620,15 +1538,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tta` | `double` | Parameter of the source C declaration. |
-| `ttb` | `double` | Parameter of the source C declaration. |
-| `uta` | `double` | Parameter of the source C declaration. |
-| `utb` | `double` | Parameter of the source C declaration. |
-| `xp` | `double` | Parameter of the source C declaration. |
-| `yp` | `double` | Parameter of the source C declaration. |
-| `rc2t` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `tta` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `tta + ttb`. |
+| `ttb` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `tta + ttb`. |
+| `uta` | `double` | [in] First part of UT1 as a 2-part Julian Date; the date is `uta + utb`. |
+| `utb` | `double` | [in] Second part of UT1 as a 2-part Julian Date; the date is `uta + utb`. |
+| `xp` | `double` | [in] coordinates of the pole (radians, Note 2) (argument 1 of the source group `xp, yp`). |
+| `yp` | `double` | [in] coordinates of the pole (radians, Note 2) (argument 2 of the source group `xp, yp`). |
+| `rc2t` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] celestial-to-terrestrial matrix |
 
 ```c
 void eraC2t06a ( double tta , double ttb , double uta , double utb , double xp , double yp , double rc2t [ 3 ] [ 3 ] )
@@ -1636,17 +1554,15 @@ void eraC2t06a ( double tta , double ttb , double uta , double utb , double xp ,
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraC2t06a`](../astro.lm2#L1861):**
 
 ```lm2
-astro\erfa\eraC2t06a(tta := input_tta; ttb := input_ttb; uta := input_uta; utb := input_utb; xp := input_xp; yp := input_yp; rc2t := input_rc2t)
+astro\erfa\eraC2t06a(input_tta input_ttb input_uta input_utb input_xp input_yp input_rc2t)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L213)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L213) · [c2t06a.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2t06a.c#L20) · [c2t06a.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2t06a.c#L15) · [c2t06a.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2t06a.c#L16) · [c2t06a.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2t06a.c#L17)
 
 
 <a id="method-capi_20856b3514f7a915"></a>
@@ -1654,12 +1570,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rc2i` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
-| `era` | `double` | Parameter of the source C declaration. |
-| `rpom` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
-| `rc2t` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `rc2i` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] celestial-to-intermediate matrix |
+| `era` | `double` | [in] Earth rotation angle (radians) |
+| `rpom` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] polar-motion matrix |
+| `rc2t` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] celestial-to-terrestrial matrix |
 
 ```c
 void eraC2tcio ( double rc2i [ 3 ] [ 3 ] , double era , double rpom [ 3 ] [ 3 ] , double rc2t [ 3 ] [ 3 ] )
@@ -1667,17 +1583,15 @@ void eraC2tcio ( double rc2i [ 3 ] [ 3 ] , double era , double rpom [ 3 ] [ 3 ] 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraC2tcio`](../astro.lm2#L735):**
 
 ```lm2
-astro\erfa\eraC2tcio(rc2i := input_rc2i; era := input_era; rpom := input_rpom; rc2t := input_rc2t)
+astro\erfa\eraC2tcio(input_rc2i input_era input_rpom input_rc2t)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L215)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L215) · [c2tcio.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2tcio.c#L16) · [c2tcio.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2tcio.c#L15) · [c2tcio.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2tcio.c#L20) · [c2tcio.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2tcio.c#L17)
 
 
 <a id="method-capi_ffbb72c297b40898"></a>
@@ -1685,12 +1599,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rbpn` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
-| `gst` | `double` | Parameter of the source C declaration. |
-| `rpom` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
-| `rc2t` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `rbpn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] celestial-to-true matrix |
+| `gst` | `double` | [in] Greenwich (apparent) Sidereal Time (radians) |
+| `rpom` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] polar-motion matrix |
+| `rc2t` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] celestial-to-terrestrial matrix |
 
 ```c
 void eraC2teqx ( double rbpn [ 3 ] [ 3 ] , double gst , double rpom [ 3 ] [ 3 ] , double rc2t [ 3 ] [ 3 ] )
@@ -1698,17 +1612,15 @@ void eraC2teqx ( double rbpn [ 3 ] [ 3 ] , double gst , double rpom [ 3 ] [ 3 ] 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraC2teqx`](../astro.lm2#L721):**
 
 ```lm2
-astro\erfa\eraC2teqx(rbpn := input_rbpn; gst := input_gst; rpom := input_rpom; rc2t := input_rc2t)
+astro\erfa\eraC2teqx(input_rbpn input_gst input_rpom input_rc2t)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L217)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L217) · [c2teqx.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2teqx.c#L16) · [c2teqx.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2teqx.c#L15) · [c2teqx.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2teqx.c#L20) · [c2teqx.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2teqx.c#L17)
 
 
 <a id="method-capi_a8e722688b787874"></a>
@@ -1716,17 +1628,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tta` | `double` | Parameter of the source C declaration. |
-| `ttb` | `double` | Parameter of the source C declaration. |
-| `uta` | `double` | Parameter of the source C declaration. |
-| `utb` | `double` | Parameter of the source C declaration. |
-| `dpsi` | `double` | Parameter of the source C declaration. |
-| `deps` | `double` | Parameter of the source C declaration. |
-| `xp` | `double` | Parameter of the source C declaration. |
-| `yp` | `double` | Parameter of the source C declaration. |
-| `rc2t` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `tta` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `tta + ttb`. |
+| `ttb` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `tta + ttb`. |
+| `uta` | `double` | [in] First part of UT1 as a 2-part Julian Date; the date is `uta + utb`. |
+| `utb` | `double` | [in] Second part of UT1 as a 2-part Julian Date; the date is `uta + utb`. |
+| `dpsi` | `double` | [in] nutation (argument 1 of the source group `dpsi, deps`). |
+| `deps` | `double` | [in] nutation (argument 2 of the source group `dpsi, deps`). |
+| `xp` | `double` | [in] coordinates of the pole (radians, Note 3) (argument 1 of the source group `xp, yp`). |
+| `yp` | `double` | [in] coordinates of the pole (radians, Note 3) (argument 2 of the source group `xp, yp`). |
+| `rc2t` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] celestial-to-terrestrial matrix |
 
 ```c
 void eraC2tpe ( double tta , double ttb , double uta , double utb , double dpsi , double deps , double xp , double yp , double rc2t [ 3 ] [ 3 ] )
@@ -1734,17 +1646,15 @@ void eraC2tpe ( double tta , double ttb , double uta , double utb , double dpsi 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraC2tpe`](../astro.lm2#L1934):**
 
 ```lm2
-astro\erfa\eraC2tpe(tta := input_tta; ttb := input_ttb; uta := input_uta; utb := input_utb; dpsi := input_dpsi; deps := input_deps; xp := input_xp; yp := input_yp; rc2t := input_rc2t)
+astro\erfa\eraC2tpe(input_tta input_ttb input_uta input_utb input_dpsi input_deps input_xp input_yp input_rc2t)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L219)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L219) · [c2tpe.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2tpe.c#L17) · [c2tpe.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2tpe.c#L21) · [c2tpe.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2tpe.c#L15) · [c2tpe.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2tpe.c#L16) · [c2tpe.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2tpe.c#L18)
 
 
 <a id="method-capi_aaa8b17238543440"></a>
@@ -1752,17 +1662,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tta` | `double` | Parameter of the source C declaration. |
-| `ttb` | `double` | Parameter of the source C declaration. |
-| `uta` | `double` | Parameter of the source C declaration. |
-| `utb` | `double` | Parameter of the source C declaration. |
-| `x` | `double` | Parameter of the source C declaration. |
-| `y` | `double` | Parameter of the source C declaration. |
-| `xp` | `double` | Parameter of the source C declaration. |
-| `yp` | `double` | Parameter of the source C declaration. |
-| `rc2t` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `tta` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `tta + ttb`. |
+| `ttb` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `tta + ttb`. |
+| `uta` | `double` | [in] First part of UT1 as a 2-part Julian Date; the date is `uta + utb`. |
+| `utb` | `double` | [in] Second part of UT1 as a 2-part Julian Date; the date is `uta + utb`. |
+| `x` | `double` | [in] Celestial Intermediate Pole (argument 1 of the source group `x, y`). |
+| `y` | `double` | [in] Celestial Intermediate Pole (argument 2 of the source group `x, y`). |
+| `xp` | `double` | [in] coordinates of the pole (radians, Note 3) (argument 1 of the source group `xp, yp`). |
+| `yp` | `double` | [in] coordinates of the pole (radians, Note 3) (argument 2 of the source group `xp, yp`). |
+| `rc2t` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] celestial-to-terrestrial matrix |
 
 ```c
 void eraC2txy ( double tta , double ttb , double uta , double utb , double x , double y , double xp , double yp , double rc2t [ 3 ] [ 3 ] )
@@ -1770,17 +1680,15 @@ void eraC2txy ( double tta , double ttb , double uta , double utb , double x , d
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraC2txy`](../astro.lm2#L1958):**
 
 ```lm2
-astro\erfa\eraC2txy(tta := input_tta; ttb := input_ttb; uta := input_uta; utb := input_utb; x := input_x; y := input_y; xp := input_xp; yp := input_yp; rc2t := input_rc2t)
+astro\erfa\eraC2txy(input_tta input_ttb input_uta input_utb input_x input_y input_xp input_yp input_rc2t)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L222)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L222) · [c2txy.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2txy.c#L21) · [c2txy.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2txy.c#L15) · [c2txy.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2txy.c#L16) · [c2txy.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2txy.c#L17) · [c2txy.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2txy.c#L18)
 
 
 <a id="method-capi_d862494f7b336d95"></a>
@@ -1788,13 +1696,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `iy` | `int` | Parameter of the source C declaration. |
-| `im` | `int` | Parameter of the source C declaration. |
-| `id` | `int` | Parameter of the source C declaration. |
-| `djm0` | `double *` | Parameter of the source C declaration. |
-| `djm` | `double *` | Parameter of the source C declaration. |
+| `iy` | `int` | [in] year in Gregorian calendar |
+| `im` | `int` | [in] month in Gregorian calendar |
+| `id` | `int` | [in] day in Gregorian calendar |
+| `djm0` | `@double` | [out] MJD zero-point: always 2400000.5 |
+| `djm` | `@double` | [out] Modified Julian Date for 0 hrs |
 
 ```c
 int eraCal2jd ( int iy , int im , int id , double * djm0 , double * djm )
@@ -1804,15 +1712,15 @@ Astronomy/Calendars
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraCal2jd`](../astro.lm2#L3693):**
 
 ```lm2
-astro\erfa\eraCal2jd(iy := input_iy; im := input_im; id := input_id; djm0 := input_djm0; djm := input_djm)
+astro\erfa\eraCal2jd(input_iy input_im input_id input_djm0 input_djm)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L50) · [erfa.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L51)
+Source: [erfa.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L50) · [erfa.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L51) · [cal2jd.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/cal2jd.c#L17) · [cal2jd.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/cal2jd.c#L16) · [cal2jd.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/cal2jd.c#L13)
 
 
 <a id="method-capi_f257df4a71838d8e"></a>
@@ -1820,10 +1728,10 @@ Source: [erfa.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `double [ 3 ]` | Parameter of the source C declaration. |
-| `c` | `double [ 3 ]` | Parameter of the source C declaration. |
+| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] p-vector to be copied |
+| `c` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] copy |
 
 ```c
 void eraCp ( double p [ 3 ] , double c [ 3 ] )
@@ -1833,15 +1741,15 @@ VectorMatrix/CopyExtendExtract
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraCp`](../astro.lm2#L195):**
 
 ```lm2
-astro\erfa\eraCp(p := input_p; c := input_c)
+astro\erfa\eraCp(input_p input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L457) · [erfa.h:458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L458)
+Source: [erfa.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L457) · [erfa.h:458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L458) · [cp.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/cp.c#L15) · [cp.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/cp.c#L12)
 
 
 <a id="method-capi_1a7bf4f302bc16f0"></a>
@@ -1849,10 +1757,10 @@ Source: [erfa.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pv` | `double [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
-| `c` | `double [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
+| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] position/velocity vector to be copied |
+| `c` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] copy |
 
 ```c
 void eraCpv ( double pv [ 2 ] [ 3 ] , double c [ 2 ] [ 3 ] )
@@ -1860,17 +1768,15 @@ void eraCpv ( double pv [ 2 ] [ 3 ] , double c [ 2 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraCpv`](../astro.lm2#L49):**
 
 ```lm2
-astro\erfa\eraCpv(pv := input_pv; c := input_c)
+astro\erfa\eraCpv(input_pv input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L459)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L459) · [cpv.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/cpv.c#L15) · [cpv.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/cpv.c#L12)
 
 
 <a id="method-capi_0c4ddeb7a8f5c811"></a>
@@ -1878,10 +1784,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
-| `c` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `r` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] r-matrix to be copied |
+| `c` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] copy |
 
 ```c
 void eraCr ( double r [ 3 ] [ 3 ] , double c [ 3 ] [ 3 ] )
@@ -1889,17 +1795,15 @@ void eraCr ( double r [ 3 ] [ 3 ] , double c [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraCr`](../astro.lm2#L105):**
 
 ```lm2
-astro\erfa\eraCr(r := input_r; c := input_c)
+astro\erfa\eraCr(input_r input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L460)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L460) · [cr.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/cr.c#L15) · [cr.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/cr.c#L12)
 
 
 <a id="method-capi_84563a7958ef2fa5"></a>
@@ -1907,16 +1811,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `scale` | `const char *` | Parameter of the source C declaration. |
-| `ndp` | `int` | Parameter of the source C declaration. |
-| `d1` | `double` | Parameter of the source C declaration. |
-| `d2` | `double` | Parameter of the source C declaration. |
-| `iy` | `int *` | Parameter of the source C declaration. |
-| `im` | `int *` | Parameter of the source C declaration. |
-| `id` | `int *` | Parameter of the source C declaration. |
-| `ihmsf` | `int [ 4 ]` | Parameter of the source C declaration. |
+| `scale` | `c.lmx_science_extra_erfa_readonly_char_307e5c8482` | [in] time scale ID |
+| `ndp` | `int` | [in] resolution |
+| `d1` | `double` | [in] First part of time as a 2-part Julian Date; the date is `d1 + d2`. |
+| `d2` | `double` | [in] Second part of time as a 2-part Julian Date; the date is `d1 + d2`. |
+| `iy` | `@int` | [out] year in Gregorian calendar |
+| `im` | `@int` | [out] month in Gregorian calendar |
+| `id` | `@int` | [out] day in Gregorian calendar |
+| `ihmsf` | `c.lmx_science_extra_erfa_int_4_fff91b6e71` | [out] hours, minutes, seconds, fraction |
 
 ```c
 int eraD2dtf ( const char * scale , int ndp , double d1 , double d2 , int * iy , int * im , int * id , int ihmsf [ 4 ] )
@@ -1926,15 +1830,15 @@ Astronomy/Timescales
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraD2dtf`](../astro.lm2#L1003):**
 
 ```lm2
-astro\erfa\eraD2dtf(scale := input_scale; ndp := input_ndp; d1 := input_d1; d2 := input_d2; iy := input_iy; im := input_im; id := input_id; ihmsf := input_ihmsf)
+astro\erfa\eraD2dtf(input_scale input_ndp input_d1 input_d2 input_iy input_im input_id input_ihmsf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L390) · [erfa.h:391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L391)
+Source: [erfa.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L390) · [erfa.h:391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L391) · [d2dtf.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/d2dtf.c#L18) · [d2dtf.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/d2dtf.c#L21) · [d2dtf.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/d2dtf.c#L22) · [d2dtf.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/d2dtf.c#L17) · [d2dtf.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/d2dtf.c#L16)
 
 
 <a id="method-capi_cc8390b8546f6d6f"></a>
@@ -1942,12 +1846,12 @@ Source: [erfa.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ndp` | `int` | Parameter of the source C declaration. |
-| `days` | `double` | Parameter of the source C declaration. |
-| `sign` | `char *` | Parameter of the source C declaration. |
-| `ihmsf` | `int [ 4 ]` | Parameter of the source C declaration. |
+| `ndp` | `int` | [in] resolution |
+| `days` | `double` | [in] interval in days |
+| `sign` | `@char` | [out] '+' or '-' |
+| `ihmsf` | `c.lmx_science_extra_erfa_int_4_fff91b6e71` | [out] hours, minutes, seconds, fraction |
 
 ```c
 void eraD2tf ( int ndp , double days , char * sign , int ihmsf [ 4 ] )
@@ -1955,17 +1859,15 @@ void eraD2tf ( int ndp , double days , char * sign , int ihmsf [ 4 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraD2tf`](../astro.lm2#L3656):**
 
 ```lm2
-astro\erfa\eraD2tf(ndp := input_ndp; days := input_days; sign := input_sign; ihmsf := input_ihmsf)
+astro\erfa\eraD2tf(input_ndp input_days input_sign input_ihmsf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L448)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L448) · [d2tf.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/d2tf.c#L14) · [d2tf.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/d2tf.c#L18) · [d2tf.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/d2tf.c#L13) · [d2tf.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/d2tf.c#L17)
 
 
 <a id="method-capi_1672d6a71f0d69de"></a>
@@ -1973,13 +1875,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `iy` | `int` | Parameter of the source C declaration. |
-| `im` | `int` | Parameter of the source C declaration. |
-| `id` | `int` | Parameter of the source C declaration. |
-| `fd` | `double` | Parameter of the source C declaration. |
-| `deltat` | `double *` | Parameter of the source C declaration. |
+| `iy` | `int` | [in] UTC: year (Notes 1 and 2) |
+| `im` | `int` | [in] month |
+| `id` | `int` | [in] day (Notes 2 and 3) |
+| `fd` | `double` | [in] fraction of day |
+| `deltat` | `@double` | [out] TAI minus UTC, seconds |
 
 ```c
 int eraDat ( int iy , int im , int id , double fd , double * deltat )
@@ -1987,17 +1889,15 @@ int eraDat ( int iy , int im , int id , double fd , double * deltat )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraDat`](../astro.lm2#L3674):**
 
 ```lm2
-astro\erfa\eraDat(iy := input_iy; im := input_im; id := input_id; fd := input_fd; deltat := input_deltat)
+astro\erfa\eraDat(input_iy input_im input_id input_fd input_deltat)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L393)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L393) · [dat.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/dat.c#L51) · [dat.c:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/dat.c#L48) · [dat.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/dat.c#L47) · [dat.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/dat.c#L46) · [dat.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/dat.c#L45)
 
 
 <a id="method-capi_491474806ca8e7d9"></a>
@@ -2005,14 +1905,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `ut` | `double` | Parameter of the source C declaration. |
-| `elong` | `double` | Parameter of the source C declaration. |
-| `u` | `double` | Parameter of the source C declaration. |
-| `v` | `double` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] date, TDB (argument 1 of the source group `date1, date2`). |
+| `date2` | `double` | [in] date, TDB (argument 2 of the source group `date1, date2`). |
+| `ut` | `double` | [in] universal time (UT1, fraction of one day) |
+| `elong` | `double` | [in] longitude (east positive, radians) |
+| `u` | `double` | [in] distance from Earth spin axis (km) |
+| `v` | `double` | [in] distance north of equatorial plane (km) |
 
 ```c
 double eraDtdb ( double date1 , double date2 , double ut , double elong , double u , double v )
@@ -2020,17 +1920,15 @@ double eraDtdb ( double date1 , double date2 , double ut , double elong , double
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraDtdb`](../astro.lm2#L345):**
 
 ```lm2
-astro\erfa\eraDtdb(date1 := input_date1; date2 := input_date2; ut := input_ut; elong := input_elong; u := input_u; v := input_v)
+astro\erfa\eraDtdb(input_date1 input_date2 input_ut input_elong input_u input_v)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L394)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L394) · [dtdb.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/dtdb.c#L45) · [dtdb.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/dtdb.c#L47) · [dtdb.c:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/dtdb.c#L48) · [dtdb.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/dtdb.c#L46) · [dtdb.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/dtdb.c#L49)
 
 
 <a id="method-capi_14e353024bc3ffa7"></a>
@@ -2038,17 +1936,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `scale` | `const char *` | Parameter of the source C declaration. |
-| `iy` | `int` | Parameter of the source C declaration. |
-| `im` | `int` | Parameter of the source C declaration. |
-| `id` | `int` | Parameter of the source C declaration. |
-| `ihr` | `int` | Parameter of the source C declaration. |
-| `imn` | `int` | Parameter of the source C declaration. |
-| `sec` | `double` | Parameter of the source C declaration. |
-| `d1` | `double *` | Parameter of the source C declaration. |
-| `d2` | `double *` | Parameter of the source C declaration. |
+| `scale` | `c.lmx_science_extra_erfa_readonly_char_307e5c8482` | [in] time scale ID |
+| `iy` | `int` | [in] year in Gregorian calendar |
+| `im` | `int` | [in] month in Gregorian calendar |
+| `id` | `int` | [in] day in Gregorian calendar |
+| `ihr` | `int` | [in] hour |
+| `imn` | `int` | [in] minute |
+| `sec` | `double` | [in] seconds |
+| `d1` | `@double` | [out] First part of 2-part Julian Date; the date is `d1 + d2`. |
+| `d2` | `@double` | [out] Second part of 2-part Julian Date; the date is `d1 + d2`. |
 
 ```c
 int eraDtf2d ( const char * scale , int iy , int im , int id , int ihr , int imn , double sec , double * d1 , double * d2 )
@@ -2056,17 +1954,15 @@ int eraDtf2d ( const char * scale , int iy , int im , int id , int ihr , int imn
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraDtf2d`](../astro.lm2#L1029):**
 
 ```lm2
-astro\erfa\eraDtf2d(scale := input_scale; iy := input_iy; im := input_im; id := input_id; ihr := input_ihr; imn := input_imn; sec := input_sec; d1 := input_d1; d2 := input_d2)
+astro\erfa\eraDtf2d(input_scale input_iy input_im input_id input_ihr input_imn input_sec input_d1 input_d2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L396)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L396) · [dtf2d.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/dtf2d.c#L23) · [dtf2d.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/dtf2d.c#L18) · [dtf2d.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/dtf2d.c#L19) · [dtf2d.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/dtf2d.c#L17) · [dtf2d.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/dtf2d.c#L20)
 
 
 <a id="method-capi_5795082fb0d9b156"></a>
@@ -2074,14 +1970,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `dl` | `double` | Parameter of the source C declaration. |
-| `db` | `double` | Parameter of the source C declaration. |
-| `dr` | `double *` | Parameter of the source C declaration. |
-| `dd` | `double *` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian date; the date is `date1 + date2`. |
+| `dl` | `double` | [in] ecliptic longitude (radians) |
+| `db` | `double` | [in] ecliptic latitude (radians) |
+| `dr` | `@double` | [out] ICRS right ascension (radians) |
+| `dd` | `@double` | [out] ICRS declination (radians) |
 
 ```c
 void eraEceq06 ( double date1 , double date2 , double dl , double db , double * dr , double * dd )
@@ -2091,15 +1987,15 @@ Astronomy/EclipticCoordinates
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraEceq06`](../astro.lm2#L2553):**
 
 ```lm2
-astro\erfa\eraEceq06(date1 := input_date1; date2 := input_date2; dl := input_dl; db := input_db; dr := input_dr; dd := input_dd)
+astro\erfa\eraEceq06(input_date1 input_date2 input_dl input_db input_dr input_dd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L365) · [erfa.h:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L366)
+Source: [erfa.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L365) · [erfa.h:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L366) · [eceq06.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/eceq06.c#L14) · [eceq06.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/eceq06.c#L15) · [eceq06.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/eceq06.c#L18)
 
 
 <a id="method-capi_a140c0a9261f6966"></a>
@@ -2107,11 +2003,11 @@ Source: [erfa.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `rm` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian date; the date is `date1 + date2`. |
+| `rm` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] ICRS to ecliptic rotation matrix |
 
 ```c
 void eraEcm06 ( double date1 , double date2 , double rm [ 3 ] [ 3 ] )
@@ -2119,17 +2015,15 @@ void eraEcm06 ( double date1 , double date2 , double rm [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraEcm06`](../astro.lm2#L1472):**
 
 ```lm2
-astro\erfa\eraEcm06(date1 := input_date1; date2 := input_date2; rm := input_rm)
+astro\erfa\eraEcm06(input_date1 input_date2 input_rm)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L368)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L368) · [ecm06.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ecm06.c#L12) · [ecm06.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ecm06.c#L15)
 
 
 <a id="method-capi_22796729158b9a98"></a>
@@ -2137,12 +2031,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `epsa` | `double` | Parameter of the source C declaration. |
-| `dpsi` | `double` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `epsa` | `double` | [in] mean obliquity |
+| `dpsi` | `double` | [in] nutation in longitude |
 
 ```c
 double eraEe00 ( double date1 , double date2 , double epsa , double dpsi )
@@ -2152,15 +2046,15 @@ Astronomy/RotationAndTime
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraEe00`](../astro.lm2#L326):**
 
 ```lm2
-astro\erfa\eraEe00(date1 := input_date1; date2 := input_date2; epsa := input_epsa; dpsi := input_dpsi)
+astro\erfa\eraEe00(input_date1 input_date2 input_epsa input_dpsi)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L303) · [erfa.h:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L304)
+Source: [erfa.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L303) · [erfa.h:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L304) · [ee00.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ee00.c#L13) · [ee00.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ee00.c#L15) · [ee00.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ee00.c#L14)
 
 
 <a id="method-capi_7b97cc4d4fbe88d2"></a>
@@ -2168,10 +2062,10 @@ Source: [erfa.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 
 ```c
 double eraEe00a ( double date1 , double date2 )
@@ -2179,17 +2073,15 @@ double eraEe00a ( double date1 , double date2 )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraEe00a`](../astro.lm2#L244):**
 
 ```lm2
-astro\erfa\eraEe00a(date1 := input_date1; date2 := input_date2)
+astro\erfa\eraEe00a(input_date1 input_date2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L305)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L305) · [ee00a.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ee00a.c#L12)
 
 
 <a id="method-capi_15fdbada9272dd7e"></a>
@@ -2197,10 +2089,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 
 ```c
 double eraEe00b ( double date1 , double date2 )
@@ -2208,17 +2100,15 @@ double eraEe00b ( double date1 , double date2 )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraEe00b`](../astro.lm2#L250):**
 
 ```lm2
-astro\erfa\eraEe00b(date1 := input_date1; date2 := input_date2)
+astro\erfa\eraEe00b(input_date1 input_date2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L306)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L306) · [ee00b.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ee00b.c#L13)
 
 
 <a id="method-capi_886720143bbb84d1"></a>
@@ -2226,10 +2116,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 
 ```c
 double eraEe06a ( double date1 , double date2 )
@@ -2237,17 +2127,15 @@ double eraEe06a ( double date1 , double date2 )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraEe06a`](../astro.lm2#L256):**
 
 ```lm2
-astro\erfa\eraEe06a(date1 := input_date1; date2 := input_date2)
+astro\erfa\eraEe06a(input_date1 input_date2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L307)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L307) · [ee06a.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ee06a.c#L13)
 
 
 <a id="method-capi_168114aa60da3dfd"></a>
@@ -2255,10 +2143,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 
 ```c
 double eraEect00 ( double date1 , double date2 )
@@ -2266,17 +2154,15 @@ double eraEect00 ( double date1 , double date2 )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraEect00`](../astro.lm2#L262):**
 
 ```lm2
-astro\erfa\eraEect00(date1 := input_date1; date2 := input_date2)
+astro\erfa\eraEect00(input_date1 input_date2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L308)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L308) · [eect00.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/eect00.c#L14)
 
 
 <a id="method-capi_0c754ba51202fdf5"></a>
@@ -2284,11 +2170,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
-| `a` | `double *` | Parameter of the source C declaration. |
-| `f` | `double *` | Parameter of the source C declaration. |
+| `n` | `int` | [in] ellipsoid identifier |
+| `a` | `@double` | [out] equatorial radius (meters, Note 2) |
+| `f` | `@double` | [out] flattening |
 
 ```c
 int eraEform ( int n , double * a , double * f )
@@ -2298,15 +2184,15 @@ Astronomy/GeodeticGeocentric
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraEform`](../astro.lm2#L3708):**
 
 ```lm2
-astro\erfa\eraEform(n := input_n; a := input_a; f := input_f)
+astro\erfa\eraEform(input_n input_a input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L379) · [erfa.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L380)
+Source: [erfa.h:379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L379) · [erfa.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L380) · [eform.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/eform.c#L16) · [eform.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/eform.c#L17) · [eform.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/eform.c#L13)
 
 
 <a id="method-capi_e5bb57e8fb25c33c"></a>
@@ -2314,10 +2200,10 @@ Source: [erfa.h:379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 
 ```c
 double eraEo06a ( double date1 , double date2 )
@@ -2325,17 +2211,15 @@ double eraEo06a ( double date1 , double date2 )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraEo06a`](../astro.lm2#L268):**
 
 ```lm2
-astro\erfa\eraEo06a(date1 := input_date1; date2 := input_date2)
+astro\erfa\eraEo06a(input_date1 input_date2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L225)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L225) · [eo06a.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/eo06a.c#L12)
 
 
 <a id="method-capi_c424759edced09b1"></a>
@@ -2343,10 +2227,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rnpb` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
-| `s` | `double` | Parameter of the source C declaration. |
+| `rnpb` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] classical nutation x precession x bias matrix |
+| `s` | `double` | [in] the quantity s (the CIO locator) in radians |
 
 ```c
 double eraEors ( double rnpb [ 3 ] [ 3 ] , double s )
@@ -2354,17 +2238,15 @@ double eraEors ( double rnpb [ 3 ] [ 3 ] , double s )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraEors`](../astro.lm2#L706):**
 
 ```lm2
-astro\erfa\eraEors(rnpb := input_rnpb; s := input_s)
+astro\erfa\eraEors(input_rnpb input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L226)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L226) · [eors.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/eors.c#L13) · [eors.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/eors.c#L14)
 
 
 <a id="method-capi_cff463e139ba6d73"></a>
@@ -2372,10 +2254,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dj1` | `double` | Parameter of the source C declaration. |
-| `dj2` | `double` | Parameter of the source C declaration. |
+| `dj1` | `double` | [in] Julian Date (argument 1 of the source group `dj1, dj2`). |
+| `dj2` | `double` | [in] Julian Date (argument 2 of the source group `dj1, dj2`). |
 
 ```c
 double eraEpb ( double dj1 , double dj2 )
@@ -2383,17 +2265,15 @@ double eraEpb ( double dj1 , double dj2 )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraEpb`](../astro.lm2#L379):**
 
 ```lm2
-astro\erfa\eraEpb(dj1 := input_dj1; dj2 := input_dj2)
+astro\erfa\eraEpb(input_dj1 input_dj2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L52)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L52) · [epb.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/epb.c#L13)
 
 
 <a id="method-capi_1e81448e2b4dbbc3"></a>
@@ -2401,11 +2281,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `epb` | `double` | Parameter of the source C declaration. |
-| `djm0` | `double *` | Parameter of the source C declaration. |
-| `djm` | `double *` | Parameter of the source C declaration. |
+| `epb` | `double` | [in] Besselian Epoch (e.g. 1957.3) |
+| `djm0` | `@double` | [out] MJD zero-point: always 2400000.5 |
+| `djm` | `@double` | [out] Modified Julian Date |
 
 ```c
 void eraEpb2jd ( double epb , double * djm0 , double * djm )
@@ -2413,17 +2293,15 @@ void eraEpb2jd ( double epb , double * djm0 , double * djm )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraEpb2jd`](../astro.lm2#L3531):**
 
 ```lm2
-astro\erfa\eraEpb2jd(epb := input_epb; djm0 := input_djm0; djm := input_djm)
+astro\erfa\eraEpb2jd(input_epb input_djm0 input_djm)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L53)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L53) · [epb2jd.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/epb2jd.c#L17) · [epb2jd.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/epb2jd.c#L16) · [epb2jd.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/epb2jd.c#L13)
 
 
 <a id="method-capi_2d019c8fcddcccef"></a>
@@ -2431,10 +2309,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dj1` | `double` | Parameter of the source C declaration. |
-| `dj2` | `double` | Parameter of the source C declaration. |
+| `dj1` | `double` | [in] Julian Date (argument 1 of the source group `dj1, dj2`). |
+| `dj2` | `double` | [in] Julian Date (argument 2 of the source group `dj1, dj2`). |
 
 ```c
 double eraEpj ( double dj1 , double dj2 )
@@ -2442,17 +2320,15 @@ double eraEpj ( double dj1 , double dj2 )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraEpj`](../astro.lm2#L385):**
 
 ```lm2
-astro\erfa\eraEpj(dj1 := input_dj1; dj2 := input_dj2)
+astro\erfa\eraEpj(input_dj1 input_dj2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L54)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L54) · [epj.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/epj.c#L13)
 
 
 <a id="method-capi_6020d808bfe2a7d3"></a>
@@ -2460,11 +2336,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `epj` | `double` | Parameter of the source C declaration. |
-| `djm0` | `double *` | Parameter of the source C declaration. |
-| `djm` | `double *` | Parameter of the source C declaration. |
+| `epj` | `double` | [in] Julian Epoch (e.g. 1996.8) |
+| `djm0` | `@double` | [out] MJD zero-point: always 2400000.5 |
+| `djm` | `@double` | [out] Modified Julian Date |
 
 ```c
 void eraEpj2jd ( double epj , double * djm0 , double * djm )
@@ -2472,17 +2348,15 @@ void eraEpj2jd ( double epj , double * djm0 , double * djm )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraEpj2jd`](../astro.lm2#L3543):**
 
 ```lm2
-astro\erfa\eraEpj2jd(epj := input_epj; djm0 := input_djm0; djm := input_djm)
+astro\erfa\eraEpj2jd(input_epj input_djm0 input_djm)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L55)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L55) · [epj2jd.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/epj2jd.c#L17) · [epj2jd.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/epj2jd.c#L16) · [epj2jd.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/epj2jd.c#L13)
 
 
 <a id="method-capi_a181ee2fab5178d3"></a>
@@ -2490,12 +2364,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `pvh` | `double [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
-| `pvb` | `double [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] TDB date (argument 1 of the source group `date1, date2`). |
+| `date2` | `double` | [in] TDB date (argument 2 of the source group `date1, date2`). |
+| `pvh` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] heliocentric Earth position/velocity |
+| `pvb` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] barycentric Earth position/velocity |
 
 ```c
 int eraEpv00 ( double date1 , double date2 , double pvh [ 2 ] [ 3 ] , double pvb [ 2 ] [ 3 ] )
@@ -2505,15 +2379,15 @@ Astronomy/Ephemerides
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraEpv00`](../astro.lm2#L1266):**
 
 ```lm2
-astro\erfa\eraEpv00(date1 := input_date1; date2 := input_date2; pvh := input_pvh; pvb := input_pvb)
+astro\erfa\eraEpv00(input_date1 input_date2 input_pvh input_pvb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L172) · [erfa.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L173)
+Source: [erfa.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L172) · [erfa.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L173) · [epv00.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/epv00.c#L15) · [epv00.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/epv00.c#L19) · [epv00.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/epv00.c#L18)
 
 
 <a id="method-capi_22ac651c50c352a5"></a>
@@ -2521,14 +2395,14 @@ Source: [erfa.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `dr` | `double` | Parameter of the source C declaration. |
-| `dd` | `double` | Parameter of the source C declaration. |
-| `dl` | `double *` | Parameter of the source C declaration. |
-| `db` | `double *` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian date; the date is `date1 + date2`. |
+| `dr` | `double` | [in] ICRS right ascension (radians) |
+| `dd` | `double` | [in] ICRS declination (radians) |
+| `dl` | `@double` | [out] ecliptic longitude (radians) |
+| `db` | `@double` | [out] ecliptic latitude (radians) |
 
 ```c
 void eraEqec06 ( double date1 , double date2 , double dr , double dd , double * dl , double * db )
@@ -2536,17 +2410,15 @@ void eraEqec06 ( double date1 , double date2 , double dr , double dd , double * 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraEqec06`](../astro.lm2#L2571):**
 
 ```lm2
-astro\erfa\eraEqec06(date1 := input_date1; date2 := input_date2; dr := input_dr; dd := input_dd; dl := input_dl; db := input_db)
+astro\erfa\eraEqec06(input_date1 input_date2 input_dr input_dd input_dl input_db)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L369)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L369) · [eqec06.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/eqec06.c#L15) · [eqec06.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/eqec06.c#L19) · [eqec06.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/eqec06.c#L16)
 
 
 <a id="method-capi_9de21b86113e84d5"></a>
@@ -2554,10 +2426,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] TDB date (argument 1 of the source group `date1, date2`). |
+| `date2` | `double` | [in] TDB date (argument 2 of the source group `date1, date2`). |
 
 ```c
 double eraEqeq94 ( double date1 , double date2 )
@@ -2565,17 +2437,15 @@ double eraEqeq94 ( double date1 , double date2 )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraEqeq94`](../astro.lm2#L274):**
 
 ```lm2
-astro\erfa\eraEqeq94(date1 := input_date1; date2 := input_date2)
+astro\erfa\eraEqeq94(input_date1 input_date2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L309)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L309) · [eqeq94.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/eqeq94.c#L13)
 
 
 <a id="method-capi_0dc6ed437c19e835"></a>
@@ -2583,10 +2453,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dj1` | `double` | Parameter of the source C declaration. |
-| `dj2` | `double` | Parameter of the source C declaration. |
+| `dj1` | `double` | [in] First part of UT1 as a 2-part Julian Date (see note); the date is `dj1 + dj2`. |
+| `dj2` | `double` | [in] Second part of UT1 as a 2-part Julian Date (see note); the date is `dj1 + dj2`. |
 
 ```c
 double eraEra00 ( double dj1 , double dj2 )
@@ -2594,17 +2464,15 @@ double eraEra00 ( double dj1 , double dj2 )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraEra00`](../astro.lm2#L391):**
 
 ```lm2
-astro\erfa\eraEra00(dj1 := input_dj1; dj2 := input_dj2)
+astro\erfa\eraEra00(input_dj1 input_dj2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L310)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L310) · [era00.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/era00.c#L13)
 
 
 <a id="method-capi_22047e155dbb40be"></a>
@@ -2612,9 +2480,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `double` | Parameter of the source C declaration. |
+| `t` | `double` | [in] TDB, Julian centuries since J2000.0 |
 
 ```c
 double eraFad03 ( double t )
@@ -2624,15 +2492,15 @@ Astronomy/FundamentalArgs
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraFad03`](../astro.lm2#L420):**
 
 ```lm2
-astro\erfa\eraFad03(t := input_t)
+astro\erfa\eraFad03(input_t)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L178) · [erfa.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L179)
+Source: [erfa.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L178) · [erfa.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L179) · [fad03.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fad03.c#L14)
 
 
 <a id="method-capi_5bf2fc2cec699fa1"></a>
@@ -2640,9 +2508,9 @@ Source: [erfa.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `double` | Parameter of the source C declaration. |
+| `t` | `double` | [in] TDB, Julian centuries since J2000.0 |
 
 ```c
 double eraFae03 ( double t )
@@ -2650,17 +2518,15 @@ double eraFae03 ( double t )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraFae03`](../astro.lm2#L425):**
 
 ```lm2
-astro\erfa\eraFae03(t := input_t)
+astro\erfa\eraFae03(input_t)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L180)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L180) · [fae03.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fae03.c#L14)
 
 
 <a id="method-capi_5f8c48e8a8d6b6e7"></a>
@@ -2668,9 +2534,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `double` | Parameter of the source C declaration. |
+| `t` | `double` | [in] TDB, Julian centuries since J2000.0 |
 
 ```c
 double eraFaf03 ( double t )
@@ -2678,17 +2544,15 @@ double eraFaf03 ( double t )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraFaf03`](../astro.lm2#L430):**
 
 ```lm2
-astro\erfa\eraFaf03(t := input_t)
+astro\erfa\eraFaf03(input_t)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L181)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L181) · [faf03.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/faf03.c#L15)
 
 
 <a id="method-capi_eb8db714fce43f5c"></a>
@@ -2696,9 +2560,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `double` | Parameter of the source C declaration. |
+| `t` | `double` | [in] TDB, Julian centuries since J2000.0 |
 
 ```c
 double eraFaju03 ( double t )
@@ -2706,17 +2570,15 @@ double eraFaju03 ( double t )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraFaju03`](../astro.lm2#L435):**
 
 ```lm2
-astro\erfa\eraFaju03(t := input_t)
+astro\erfa\eraFaju03(input_t)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L182)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L182) · [faju03.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/faju03.c#L14)
 
 
 <a id="method-capi_d3fbc4ea010dd6ef"></a>
@@ -2724,9 +2586,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `double` | Parameter of the source C declaration. |
+| `t` | `double` | [in] TDB, Julian centuries since J2000.0 |
 
 ```c
 double eraFal03 ( double t )
@@ -2734,17 +2596,15 @@ double eraFal03 ( double t )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraFal03`](../astro.lm2#L440):**
 
 ```lm2
-astro\erfa\eraFal03(t := input_t)
+astro\erfa\eraFal03(input_t)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L183)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L183) · [fal03.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fal03.c#L14)
 
 
 <a id="method-capi_464f30d393b4fe0d"></a>
@@ -2752,9 +2612,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `double` | Parameter of the source C declaration. |
+| `t` | `double` | [in] TDB, Julian centuries since J2000.0 |
 
 ```c
 double eraFalp03 ( double t )
@@ -2762,17 +2622,15 @@ double eraFalp03 ( double t )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraFalp03`](../astro.lm2#L445):**
 
 ```lm2
-astro\erfa\eraFalp03(t := input_t)
+astro\erfa\eraFalp03(input_t)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L184)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L184) · [falp03.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/falp03.c#L14)
 
 
 <a id="method-capi_3356a2b1cb73824a"></a>
@@ -2780,9 +2638,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `double` | Parameter of the source C declaration. |
+| `t` | `double` | [in] TDB, Julian centuries since J2000.0 |
 
 ```c
 double eraFama03 ( double t )
@@ -2790,17 +2648,15 @@ double eraFama03 ( double t )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraFama03`](../astro.lm2#L450):**
 
 ```lm2
-astro\erfa\eraFama03(t := input_t)
+astro\erfa\eraFama03(input_t)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L185)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L185) · [fama03.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fama03.c#L14)
 
 
 <a id="method-capi_d240f645b1163ca6"></a>
@@ -2808,9 +2664,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `double` | Parameter of the source C declaration. |
+| `t` | `double` | [in] TDB, Julian centuries since J2000.0 |
 
 ```c
 double eraFame03 ( double t )
@@ -2818,17 +2674,15 @@ double eraFame03 ( double t )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraFame03`](../astro.lm2#L455):**
 
 ```lm2
-astro\erfa\eraFame03(t := input_t)
+astro\erfa\eraFame03(input_t)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L186)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L186) · [fame03.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fame03.c#L14)
 
 
 <a id="method-capi_ff8d4cffa8328b35"></a>
@@ -2836,9 +2690,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `double` | Parameter of the source C declaration. |
+| `t` | `double` | [in] TDB, Julian centuries since J2000.0 |
 
 ```c
 double eraFane03 ( double t )
@@ -2846,17 +2700,15 @@ double eraFane03 ( double t )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraFane03`](../astro.lm2#L460):**
 
 ```lm2
-astro\erfa\eraFane03(t := input_t)
+astro\erfa\eraFane03(input_t)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L187)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L187) · [fane03.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fane03.c#L14)
 
 
 <a id="method-capi_b61a57aed52c8178"></a>
@@ -2864,9 +2716,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `double` | Parameter of the source C declaration. |
+| `t` | `double` | [in] TDB, Julian centuries since J2000.0 |
 
 ```c
 double eraFaom03 ( double t )
@@ -2874,17 +2726,15 @@ double eraFaom03 ( double t )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraFaom03`](../astro.lm2#L465):**
 
 ```lm2
-astro\erfa\eraFaom03(t := input_t)
+astro\erfa\eraFaom03(input_t)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L188)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L188) · [faom03.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/faom03.c#L14)
 
 
 <a id="method-capi_655d1eda1c937779"></a>
@@ -2892,9 +2742,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `double` | Parameter of the source C declaration. |
+| `t` | `double` | [in] TDB, Julian centuries since J2000.0 |
 
 ```c
 double eraFapa03 ( double t )
@@ -2902,17 +2752,15 @@ double eraFapa03 ( double t )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraFapa03`](../astro.lm2#L470):**
 
 ```lm2
-astro\erfa\eraFapa03(t := input_t)
+astro\erfa\eraFapa03(input_t)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L189)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L189) · [fapa03.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fapa03.c#L13)
 
 
 <a id="method-capi_fb7d125a0bace9bc"></a>
@@ -2920,9 +2768,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `double` | Parameter of the source C declaration. |
+| `t` | `double` | [in] TDB, Julian centuries since J2000.0 |
 
 ```c
 double eraFasa03 ( double t )
@@ -2930,17 +2778,15 @@ double eraFasa03 ( double t )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraFasa03`](../astro.lm2#L475):**
 
 ```lm2
-astro\erfa\eraFasa03(t := input_t)
+astro\erfa\eraFasa03(input_t)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L190)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L190) · [fasa03.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fasa03.c#L14)
 
 
 <a id="method-capi_a40e58ed44e8337f"></a>
@@ -2948,9 +2794,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `double` | Parameter of the source C declaration. |
+| `t` | `double` | [in] TDB, Julian centuries since J2000.0 |
 
 ```c
 double eraFaur03 ( double t )
@@ -2958,17 +2804,15 @@ double eraFaur03 ( double t )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraFaur03`](../astro.lm2#L480):**
 
 ```lm2
-astro\erfa\eraFaur03(t := input_t)
+astro\erfa\eraFaur03(input_t)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L191)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L191) · [faur03.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/faur03.c#L14)
 
 
 <a id="method-capi_a61f8622bd5a590f"></a>
@@ -2976,9 +2820,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `double` | Parameter of the source C declaration. |
+| `t` | `double` | [in] TDB, Julian centuries since J2000.0 |
 
 ```c
 double eraFave03 ( double t )
@@ -2986,17 +2830,15 @@ double eraFave03 ( double t )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraFave03`](../astro.lm2#L485):**
 
 ```lm2
-astro\erfa\eraFave03(t := input_t)
+astro\erfa\eraFave03(input_t)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L192)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L192) · [fave03.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fave03.c#L14)
 
 
 <a id="method-capi_80a86ba93eaa0b89"></a>
@@ -3004,20 +2846,20 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r1950` | `double` | Parameter of the source C declaration. |
-| `d1950` | `double` | Parameter of the source C declaration. |
-| `dr1950` | `double` | Parameter of the source C declaration. |
-| `dd1950` | `double` | Parameter of the source C declaration. |
-| `p1950` | `double` | Parameter of the source C declaration. |
-| `v1950` | `double` | Parameter of the source C declaration. |
-| `r2000` | `double *` | Parameter of the source C declaration. |
-| `d2000` | `double *` | Parameter of the source C declaration. |
-| `dr2000` | `double *` | Parameter of the source C declaration. |
-| `dd2000` | `double *` | Parameter of the source C declaration. |
-| `p2000` | `double *` | Parameter of the source C declaration. |
-| `v2000` | `double *` | Parameter of the source C declaration. |
+| `r1950` | `double` | [in] B1950.0 RA (rad) (all B1950.0, FK4) |
+| `d1950` | `double` | [in] B1950.0 Dec (rad) (all B1950.0, FK4) |
+| `dr1950` | `double` | [in] B1950.0 proper motions (rad/trop.yr) (all B1950.0, FK4) (argument 1 of the source group `dr1950, dd1950`). |
+| `dd1950` | `double` | [in] B1950.0 proper motions (rad/trop.yr) (all B1950.0, FK4) (argument 2 of the source group `dr1950, dd1950`). |
+| `p1950` | `double` | [in] parallax (arcsec) (all B1950.0, FK4) |
+| `v1950` | `double` | [in] radial velocity (km/s, +ve = moving away) (all B1950.0, FK4) |
+| `r2000` | `@double` | [out] J2000.0 RA (rad) (all J2000.0, FK5) |
+| `d2000` | `@double` | [out] J2000.0 Dec (rad) (all J2000.0, FK5) |
+| `dr2000` | `@double` | [out] J2000.0 proper motions (rad/Jul.yr) (all J2000.0, FK5) (argument 1 of the source group `dr2000, dd2000`). |
+| `dd2000` | `@double` | [out] J2000.0 proper motions (rad/Jul.yr) (all J2000.0, FK5) (argument 2 of the source group `dr2000, dd2000`). |
+| `p2000` | `@double` | [out] parallax (arcsec) (all J2000.0, FK5) |
+| `v2000` | `@double` | [out] radial velocity (km/s, +ve = moving away) (all J2000.0, FK5) |
 
 ```c
 void eraFk425 ( double r1950 , double d1950 , double dr1950 , double dd1950 , double p1950 , double v1950 , double * r2000 , double * d2000 , double * dr2000 , double * dd2000 , double * p2000 , double * v2000 )
@@ -3027,15 +2869,15 @@ Astronomy/StarCatalogs
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraFk425`](../astro.lm2#L2383):**
 
 ```lm2
-astro\erfa\eraFk425(r1950 := input_r1950; d1950 := input_d1950; dr1950 := input_dr1950; dd1950 := input_dd1950; p1950 := input_p1950; v1950 := input_v1950; r2000 := input_r2000; d2000 := input_d2000; dr2000 := input_dr2000; dd2000 := input_dd2000; p2000 := input_p2000; v2000 := input_v2000)
+astro\erfa\eraFk425(input_r1950 input_d1950 input_dr1950 input_dd1950 input_p1950 input_v1950 input_r2000 input_d2000 input_dr2000 input_dd2000 input_p2000 input_v2000)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L328) · [erfa.h:329](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L329)
+Source: [erfa.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L328) · [erfa.h:329](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L329) · [fk425.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk425.c#L21) · [fk425.c:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk425.c#L27) · [fk425.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk425.c#L22) · [fk425.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk425.c#L28) · [fk425.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk425.c#L23) · [fk425.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk425.c#L29) · [fk425.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk425.c#L24) · [fk425.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk425.c#L30)
 
 
 <a id="method-capi_b68a9880a1b134c6"></a>
@@ -3043,13 +2885,13 @@ Source: [erfa.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r1950` | `double` | Parameter of the source C declaration. |
-| `d1950` | `double` | Parameter of the source C declaration. |
-| `bepoch` | `double` | Parameter of the source C declaration. |
-| `r2000` | `double *` | Parameter of the source C declaration. |
-| `d2000` | `double *` | Parameter of the source C declaration. |
+| `r1950` | `double` | [in] B1950.0 FK4 RA at epoch (rad) |
+| `d1950` | `double` | [in] B1950.0 FK4 Dec at epoch (rad) |
+| `bepoch` | `double` | [in] Besselian epoch (e.g. 1979.3) |
+| `r2000` | `@double` | [out] J2000.0 FK5 RA (rad) |
+| `d2000` | `@double` | [out] J2000.0 FK5 Dec (rad) |
 
 ```c
 void eraFk45z ( double r1950 , double d1950 , double bepoch , double * r2000 , double * d2000 )
@@ -3057,17 +2899,15 @@ void eraFk45z ( double r1950 , double d1950 , double bepoch , double * r2000 , d
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraFk45z`](../astro.lm2#L2813):**
 
 ```lm2
-astro\erfa\eraFk45z(r1950 := input_r1950; d1950 := input_d1950; bepoch := input_bepoch; r2000 := input_r2000; d2000 := input_d2000)
+astro\erfa\eraFk45z(input_r1950 input_d1950 input_bepoch input_r2000 input_d2000)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L335)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L335) · [fk45z.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk45z.c#L23) · [fk45z.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk45z.c#L22) · [fk45z.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk45z.c#L26)
 
 
 <a id="method-capi_cdacf2dd329e4716"></a>
@@ -3075,20 +2915,20 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r2000` | `double` | Parameter of the source C declaration. |
-| `d2000` | `double` | Parameter of the source C declaration. |
-| `dr2000` | `double` | Parameter of the source C declaration. |
-| `dd2000` | `double` | Parameter of the source C declaration. |
-| `p2000` | `double` | Parameter of the source C declaration. |
-| `v2000` | `double` | Parameter of the source C declaration. |
-| `r1950` | `double *` | Parameter of the source C declaration. |
-| `d1950` | `double *` | Parameter of the source C declaration. |
-| `dr1950` | `double *` | Parameter of the source C declaration. |
-| `dd1950` | `double *` | Parameter of the source C declaration. |
-| `p1950` | `double *` | Parameter of the source C declaration. |
-| `v1950` | `double *` | Parameter of the source C declaration. |
+| `r2000` | `double` | [in] J2000.0 RA (rad) (all J2000.0, FK5) |
+| `d2000` | `double` | [in] J2000.0 Dec (rad) (all J2000.0, FK5) |
+| `dr2000` | `double` | [in] J2000.0 proper motions (rad/Jul.yr) (all J2000.0, FK5) (argument 1 of the source group `dr2000, dd2000`). |
+| `dd2000` | `double` | [in] J2000.0 proper motions (rad/Jul.yr) (all J2000.0, FK5) (argument 2 of the source group `dr2000, dd2000`). |
+| `p2000` | `double` | [in] parallax (arcsec) (all J2000.0, FK5) |
+| `v2000` | `double` | [in] radial velocity (km/s, +ve = moving away) (all J2000.0, FK5) |
+| `r1950` | `@double` | [out] B1950.0 RA (rad) (all B1950.0, FK4) |
+| `d1950` | `@double` | [out] B1950.0 Dec (rad) (all B1950.0, FK4) |
+| `dr1950` | `@double` | [out] B1950.0 proper motions (rad/trop.yr) (all B1950.0, FK4) (argument 1 of the source group `dr1950, dd1950`). |
+| `dd1950` | `@double` | [out] B1950.0 proper motions (rad/trop.yr) (all B1950.0, FK4) (argument 2 of the source group `dr1950, dd1950`). |
+| `p1950` | `@double` | [out] parallax (arcsec) (all B1950.0, FK4) |
+| `v1950` | `@double` | [out] radial velocity (km/s, +ve = moving away) (all B1950.0, FK4) |
 
 ```c
 void eraFk524 ( double r2000 , double d2000 , double dr2000 , double dd2000 , double p2000 , double v2000 , double * r1950 , double * d1950 , double * dr1950 , double * dd1950 , double * p1950 , double * v1950 )
@@ -3096,17 +2936,15 @@ void eraFk524 ( double r2000 , double d2000 , double dr2000 , double dd2000 , do
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraFk524`](../astro.lm2#L2413):**
 
 ```lm2
-astro\erfa\eraFk524(r2000 := input_r2000; d2000 := input_d2000; dr2000 := input_dr2000; dd2000 := input_dd2000; p2000 := input_p2000; v2000 := input_v2000; r1950 := input_r1950; d1950 := input_d1950; dr1950 := input_dr1950; dd1950 := input_dd1950; p1950 := input_p1950; v1950 := input_v1950)
+astro\erfa\eraFk524(input_r2000 input_d2000 input_dr2000 input_dd2000 input_p2000 input_v2000 input_r1950 input_d1950 input_dr1950 input_dd1950 input_p1950 input_v1950)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:337](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L337)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:337](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L337) · [fk524.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk524.c#L24) · [fk524.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk524.c#L18) · [fk524.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk524.c#L25) · [fk524.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk524.c#L19) · [fk524.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk524.c#L26) · [fk524.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk524.c#L20) · [fk524.c:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk524.c#L27) · [fk524.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk524.c#L21)
 
 
 <a id="method-capi_aedb50d0e2d979ca"></a>
@@ -3114,20 +2952,20 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r5` | `double` | Parameter of the source C declaration. |
-| `d5` | `double` | Parameter of the source C declaration. |
-| `dr5` | `double` | Parameter of the source C declaration. |
-| `dd5` | `double` | Parameter of the source C declaration. |
-| `px5` | `double` | Parameter of the source C declaration. |
-| `rv5` | `double` | Parameter of the source C declaration. |
-| `rh` | `double *` | Parameter of the source C declaration. |
-| `dh` | `double *` | Parameter of the source C declaration. |
-| `drh` | `double *` | Parameter of the source C declaration. |
-| `ddh` | `double *` | Parameter of the source C declaration. |
-| `pxh` | `double *` | Parameter of the source C declaration. |
-| `rvh` | `double *` | Parameter of the source C declaration. |
+| `r5` | `double` | [in] RA (radians) |
+| `d5` | `double` | [in] Dec (radians) |
+| `dr5` | `double` | [in] proper motion in RA (dRA/dt, rad/Jyear) |
+| `dd5` | `double` | [in] proper motion in Dec (dDec/dt, rad/Jyear) |
+| `px5` | `double` | [in] parallax (arcsec) |
+| `rv5` | `double` | [in] radial velocity (km/s, positive = receding) |
+| `rh` | `@double` | [out] RA (radians) |
+| `dh` | `@double` | [out] Dec (radians) |
+| `drh` | `@double` | [out] proper motion in RA (dRA/dt, rad/Jyear) |
+| `ddh` | `@double` | [out] proper motion in Dec (dDec/dt, rad/Jyear) |
+| `pxh` | `@double` | [out] parallax (arcsec) |
+| `rvh` | `@double` | [out] radial velocity (km/s, positive = receding) |
 
 ```c
 void eraFk52h ( double r5 , double d5 , double dr5 , double dd5 , double px5 , double rv5 , double * rh , double * dh , double * drh , double * ddh , double * pxh , double * rvh )
@@ -3135,17 +2973,15 @@ void eraFk52h ( double r5 , double d5 , double dr5 , double dd5 , double px5 , d
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraFk52h`](../astro.lm2#L2443):**
 
 ```lm2
-astro\erfa\eraFk52h(r5 := input_r5; d5 := input_d5; dr5 := input_dr5; dd5 := input_dd5; px5 := input_px5; rv5 := input_rv5; rh := input_rh; dh := input_dh; drh := input_drh; ddh := input_ddh; pxh := input_pxh; rvh := input_rvh)
+astro\erfa\eraFk52h(input_r5 input_d5 input_dr5 input_dd5 input_px5 input_rv5 input_rh input_dh input_drh input_ddh input_pxh input_rvh)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L343)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L343) · [fk52h.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk52h.c#L16) · [fk52h.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk52h.c#L18) · [fk52h.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk52h.c#L26) · [fk52h.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk52h.c#L24) · [fk52h.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk52h.c#L17) · [fk52h.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk52h.c#L25) · [fk52h.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk52h.c#L19) · [fk52h.c:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk52h.c#L27) · [fk52h.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk52h.c#L15) · [fk52h.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk52h.c#L23) · [fk52h.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk52h.c#L20) · [fk52h.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk52h.c#L28)
 
 
 <a id="method-capi_61666c86b501ed2e"></a>
@@ -3153,15 +2989,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r2000` | `double` | Parameter of the source C declaration. |
-| `d2000` | `double` | Parameter of the source C declaration. |
-| `bepoch` | `double` | Parameter of the source C declaration. |
-| `r1950` | `double *` | Parameter of the source C declaration. |
-| `d1950` | `double *` | Parameter of the source C declaration. |
-| `dr1950` | `double *` | Parameter of the source C declaration. |
-| `dd1950` | `double *` | Parameter of the source C declaration. |
+| `r2000` | `double` | [in] J2000.0 FK5 RA (rad) |
+| `d2000` | `double` | [in] J2000.0 FK5 Dec (rad) |
+| `bepoch` | `double` | [in] Besselian epoch (e.g. 1950.0) |
+| `r1950` | `@double` | [out] B1950.0 FK4 RA (rad) at epoch BEPOCH |
+| `d1950` | `@double` | [out] B1950.0 FK4 Dec (rad) at epoch BEPOCH |
+| `dr1950` | `@double` | [out] B1950.0 FK4 proper motions (rad/trop.yr) (argument 1 of the source group `dr1950, dd1950`). |
+| `dd1950` | `@double` | [out] B1950.0 FK4 proper motions (rad/trop.yr) (argument 2 of the source group `dr1950, dd1950`). |
 
 ```c
 void eraFk54z ( double r2000 , double d2000 , double bepoch , double * r1950 , double * d1950 , double * dr1950 , double * dd1950 )
@@ -3169,17 +3005,15 @@ void eraFk54z ( double r2000 , double d2000 , double bepoch , double * r1950 , d
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraFk54z`](../astro.lm2#L2970):**
 
 ```lm2
-astro\erfa\eraFk54z(r2000 := input_r2000; d2000 := input_d2000; bepoch := input_bepoch; r1950 := input_r1950; d1950 := input_d1950; dr1950 := input_dr1950; dd1950 := input_dd1950)
+astro\erfa\eraFk54z(input_r2000 input_d2000 input_bepoch input_r1950 input_d1950 input_dr1950 input_dd1950)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L347)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L347) · [fk54z.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk54z.c#L16) · [fk54z.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk54z.c#L19) · [fk54z.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk54z.c#L15) · [fk54z.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk54z.c#L20)
 
 
 <a id="method-capi_8e7131031ffefe61"></a>
@@ -3187,10 +3021,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r5h` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
-| `s5h` | `double [ 3 ]` | Parameter of the source C declaration. |
+| `r5h` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] r-matrix: FK5 rotation wrt Hipparcos |
+| `s5h` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] r-vector: FK5 spin wrt Hipparcos |
 
 ```c
 void eraFk5hip ( double r5h [ 3 ] [ 3 ] , double s5h [ 3 ] )
@@ -3198,17 +3032,15 @@ void eraFk5hip ( double r5h [ 3 ] [ 3 ] , double s5h [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraFk5hip`](../astro.lm2#L632):**
 
 ```lm2
-astro\erfa\eraFk5hip(r5h := input_r5h; s5h := input_s5h)
+astro\erfa\eraFk5hip(input_r5h input_s5h)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L350)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L350) · [fk5hip.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk5hip.c#L13) · [fk5hip.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk5hip.c#L14)
 
 
 <a id="method-capi_9e7dcf4d5f6e6ec4"></a>
@@ -3216,14 +3048,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r5` | `double` | Parameter of the source C declaration. |
-| `d5` | `double` | Parameter of the source C declaration. |
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `rh` | `double *` | Parameter of the source C declaration. |
-| `dh` | `double *` | Parameter of the source C declaration. |
+| `r5` | `double` | [in] FK5 RA (radians), equinox J2000.0, at date |
+| `d5` | `double` | [in] FK5 Dec (radians), equinox J2000.0, at date |
+| `date1` | `double` | [in] TDB date (argument 1 of the source group `date1, date2`). |
+| `date2` | `double` | [in] TDB date (argument 2 of the source group `date1, date2`). |
+| `rh` | `@double` | [out] Hipparcos RA (radians) |
+| `dh` | `@double` | [out] Hipparcos Dec (radians) |
 
 ```c
 void eraFk5hz ( double r5 , double d5 , double date1 , double date2 , double * rh , double * dh )
@@ -3231,17 +3063,15 @@ void eraFk5hz ( double r5 , double d5 , double date1 , double date2 , double * r
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraFk5hz`](../astro.lm2#L2625):**
 
 ```lm2
-astro\erfa\eraFk5hz(r5 := input_r5; d5 := input_d5; date1 := input_date1; date2 := input_date2; rh := input_rh; dh := input_dh)
+astro\erfa\eraFk5hz(input_r5 input_d5 input_date1 input_date2 input_rh input_dh)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L351)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L351) · [fk5hz.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk5hz.c#L16) · [fk5hz.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk5hz.c#L17) · [fk5hz.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk5hz.c#L21) · [fk5hz.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk5hz.c#L15) · [fk5hz.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk5hz.c#L20)
 
 
 <a id="method-capi_4309205f39b217ca"></a>
@@ -3249,13 +3079,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `gamb` | `double` | Parameter of the source C declaration. |
-| `phib` | `double` | Parameter of the source C declaration. |
-| `psi` | `double` | Parameter of the source C declaration. |
-| `eps` | `double` | Parameter of the source C declaration. |
-| `r` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `gamb` | `double` | [in] F-W angle gamma_bar (radians) |
+| `phib` | `double` | [in] F-W angle phi_bar (radians) |
+| `psi` | `double` | [in] F-W angle psi (radians) |
+| `eps` | `double` | [in] F-W angle epsilon (radians) |
+| `r` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] rotation matrix |
 
 ```c
 void eraFw2m ( double gamb , double phib , double psi , double eps , double r [ 3 ] [ 3 ] )
@@ -3263,17 +3093,15 @@ void eraFw2m ( double gamb , double phib , double psi , double eps , double r [ 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraFw2m`](../astro.lm2#L1739):**
 
 ```lm2
-astro\erfa\eraFw2m(gamb := input_gamb; phib := input_phib; psi := input_psi; eps := input_eps; r := input_r)
+astro\erfa\eraFw2m(input_gamb input_phib input_psi input_eps input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L227)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L227) · [fw2m.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fw2m.c#L16) · [fw2m.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fw2m.c#L13) · [fw2m.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fw2m.c#L14) · [fw2m.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fw2m.c#L15) · [fw2m.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fw2m.c#L19)
 
 
 <a id="method-capi_61da7f64009d3585"></a>
@@ -3281,14 +3109,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `gamb` | `double` | Parameter of the source C declaration. |
-| `phib` | `double` | Parameter of the source C declaration. |
-| `psi` | `double` | Parameter of the source C declaration. |
-| `eps` | `double` | Parameter of the source C declaration. |
-| `x` | `double *` | Parameter of the source C declaration. |
-| `y` | `double *` | Parameter of the source C declaration. |
+| `gamb` | `double` | [in] F-W angle gamma_bar (radians) |
+| `phib` | `double` | [in] F-W angle phi_bar (radians) |
+| `psi` | `double` | [in] F-W angle psi (radians) |
+| `eps` | `double` | [in] F-W angle epsilon (radians) |
+| `x` | `@double` | [out] CIP unit vector X,Y (argument 1 of the source group `x, y`). |
+| `y` | `@double` | [out] CIP unit vector X,Y (argument 2 of the source group `x, y`). |
 
 ```c
 void eraFw2xy ( double gamb , double phib , double psi , double eps , double * x , double * y )
@@ -3296,17 +3124,15 @@ void eraFw2xy ( double gamb , double phib , double psi , double eps , double * x
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraFw2xy`](../astro.lm2#L2589):**
 
 ```lm2
-astro\erfa\eraFw2xy(gamb := input_gamb; phib := input_phib; psi := input_psi; eps := input_eps; x := input_x; y := input_y)
+astro\erfa\eraFw2xy(input_gamb input_phib input_psi input_eps input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L229)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L229) · [fw2xy.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fw2xy.c#L16) · [fw2xy.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fw2xy.c#L13) · [fw2xy.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fw2xy.c#L14) · [fw2xy.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fw2xy.c#L15) · [fw2xy.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fw2xy.c#L19)
 
 
 <a id="method-capi_8a89ac616fdf1860"></a>
@@ -3314,12 +3140,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dl` | `double` | Parameter of the source C declaration. |
-| `db` | `double` | Parameter of the source C declaration. |
-| `dr` | `double *` | Parameter of the source C declaration. |
-| `dd` | `double *` | Parameter of the source C declaration. |
+| `dl` | `double` | [in] Galactic longitude (radians) |
+| `db` | `double` | [in] Galactic latitude (radians) |
+| `dr` | `@double` | [out] ICRS right ascension (radians) |
+| `dd` | `@double` | [out] ICRS declination (radians) |
 
 ```c
 void eraG2icrs ( double dl , double db , double * dr , double * dd )
@@ -3329,15 +3155,15 @@ Astronomy/GalacticCoordinates
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraG2icrs`](../astro.lm2#L3185):**
 
 ```lm2
-astro\erfa\eraG2icrs(dl := input_dl; db := input_db; dr := input_dr; dd := input_dd)
+astro\erfa\eraG2icrs(input_dl input_db input_dr input_dd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L375) · [erfa.h:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L376)
+Source: [erfa.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L375) · [erfa.h:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L376) · [g2icrs.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/g2icrs.c#L14) · [g2icrs.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/g2icrs.c#L18) · [g2icrs.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/g2icrs.c#L13) · [g2icrs.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/g2icrs.c#L17)
 
 
 <a id="method-capi_9319bd88f71867a4"></a>
@@ -3345,13 +3171,13 @@ Source: [erfa.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
-| `xyz` | `double [ 3 ]` | Parameter of the source C declaration. |
-| `elong` | `double *` | Parameter of the source C declaration. |
-| `phi` | `double *` | Parameter of the source C declaration. |
-| `height` | `double *` | Parameter of the source C declaration. |
+| `n` | `int` | [in] ellipsoid identifier |
+| `xyz` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] geocentric vector |
+| `elong` | `@double` | [out] longitude (radians, east +ve, Note 3) |
+| `phi` | `@double` | [out] latitude (geodetic, radians, Note 3) |
+| `height` | `@double` | [out] height above ellipsoid (geodetic, Notes 2,3) |
 
 ```c
 int eraGc2gd ( int n , double xyz [ 3 ] , double * elong , double * phi , double * height )
@@ -3359,17 +3185,15 @@ int eraGc2gd ( int n , double xyz [ 3 ] , double * elong , double * phi , double
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraGc2gd`](../astro.lm2#L3561):**
 
 ```lm2
-astro\erfa\eraGc2gd(n := input_n; xyz := input_xyz; elong := input_elong; phi := input_phi; height := input_height)
+astro\erfa\eraGc2gd(input_n input_xyz input_elong input_phi input_height)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L381)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L381) · [gc2gd.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/gc2gd.c#L19) · [gc2gd.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/gc2gd.c#L21) · [gc2gd.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/gc2gd.c#L15) · [gc2gd.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/gc2gd.c#L20) · [gc2gd.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/gc2gd.c#L16)
 
 
 <a id="method-capi_38e80c6131081f35"></a>
@@ -3377,14 +3201,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `double` | Parameter of the source C declaration. |
-| `f` | `double` | Parameter of the source C declaration. |
-| `xyz` | `double [ 3 ]` | Parameter of the source C declaration. |
-| `elong` | `double *` | Parameter of the source C declaration. |
-| `phi` | `double *` | Parameter of the source C declaration. |
-| `height` | `double *` | Parameter of the source C declaration. |
+| `a` | `double` | [in] equatorial radius |
+| `f` | `double` | [in] flattening |
+| `xyz` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] geocentric vector |
+| `elong` | `@double` | [out] longitude (radians, east +ve) |
+| `phi` | `@double` | [out] latitude (geodetic, radians) |
+| `height` | `@double` | [out] height above ellipsoid (geodetic, Note 4) |
 
 ```c
 int eraGc2gde ( double a , double f , double xyz [ 3 ] , double * elong , double * phi , double * height )
@@ -3392,17 +3216,15 @@ int eraGc2gde ( double a , double f , double xyz [ 3 ] , double * elong , double
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraGc2gde`](../astro.lm2#L1648):**
 
 ```lm2
-astro\erfa\eraGc2gde(a := input_a; f := input_f; xyz := input_xyz; elong := input_elong; phi := input_phi; height := input_height)
+astro\erfa\eraGc2gde(input_a input_f input_xyz input_elong input_phi input_height)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L383)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L383) · [gc2gde.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/gc2gde.c#L15) · [gc2gde.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/gc2gde.c#L20) · [gc2gde.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/gc2gde.c#L16) · [gc2gde.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/gc2gde.c#L22) · [gc2gde.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/gc2gde.c#L21) · [gc2gde.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/gc2gde.c#L17)
 
 
 <a id="method-capi_001e11d2b327849b"></a>
@@ -3410,13 +3232,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
-| `elong` | `double` | Parameter of the source C declaration. |
-| `phi` | `double` | Parameter of the source C declaration. |
-| `height` | `double` | Parameter of the source C declaration. |
-| `xyz` | `double [ 3 ]` | Parameter of the source C declaration. |
+| `n` | `int` | [in] ellipsoid identifier |
+| `elong` | `double` | [in] longitude (radians, east +ve, Note 3) |
+| `phi` | `double` | [in] latitude (geodetic, radians, Note 3) |
+| `height` | `double` | [in] height above ellipsoid (geodetic, Notes 2,3) |
+| `xyz` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] geocentric vector |
 
 ```c
 int eraGd2gc ( int n , double elong , double phi , double height , double xyz [ 3 ] )
@@ -3424,17 +3246,15 @@ int eraGd2gc ( int n , double elong , double phi , double height , double xyz [ 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraGd2gc`](../astro.lm2#L3612):**
 
 ```lm2
-astro\erfa\eraGd2gc(n := input_n; elong := input_elong; phi := input_phi; height := input_height; xyz := input_xyz)
+astro\erfa\eraGd2gc(input_n input_elong input_phi input_height input_xyz)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L385)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L385) · [gd2gc.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/gd2gc.c#L16) · [gd2gc.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/gd2gc.c#L18) · [gd2gc.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/gd2gc.c#L15) · [gd2gc.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/gd2gc.c#L17) · [gd2gc.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/gd2gc.c#L21)
 
 
 <a id="method-capi_8a269af365036b05"></a>
@@ -3442,14 +3262,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `double` | Parameter of the source C declaration. |
-| `f` | `double` | Parameter of the source C declaration. |
-| `elong` | `double` | Parameter of the source C declaration. |
-| `phi` | `double` | Parameter of the source C declaration. |
-| `height` | `double` | Parameter of the source C declaration. |
-| `xyz` | `double [ 3 ]` | Parameter of the source C declaration. |
+| `a` | `double` | [in] equatorial radius |
+| `f` | `double` | [in] flattening |
+| `elong` | `double` | [in] longitude (radians, east +ve, Note 4) |
+| `phi` | `double` | [in] latitude (geodetic, radians, Note 4) |
+| `height` | `double` | [in] height above ellipsoid (geodetic, Notes 3,4) |
+| `xyz` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] geocentric vector |
 
 ```c
 int eraGd2gce ( double a , double f , double elong , double phi , double height , double xyz [ 3 ] )
@@ -3457,17 +3277,15 @@ int eraGd2gce ( double a , double f , double elong , double phi , double height 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraGd2gce`](../astro.lm2#L1776):**
 
 ```lm2
-astro\erfa\eraGd2gce(a := input_a; f := input_f; elong := input_elong; phi := input_phi; height := input_height; xyz := input_xyz)
+astro\erfa\eraGd2gce(input_a input_f input_elong input_phi input_height input_xyz)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L387)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L387) · [gd2gce.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/gd2gce.c#L15) · [gd2gce.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/gd2gce.c#L17) · [gd2gce.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/gd2gce.c#L16) · [gd2gce.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/gd2gce.c#L19) · [gd2gce.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/gd2gce.c#L18) · [gd2gce.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/gd2gce.c#L22)
 
 
 <a id="method-capi_a8c0d5ac95784893"></a>
@@ -3475,9 +3293,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `leapseconds` | `eraLEAPSECOND * *` | Parameter of the source C declaration. |
+| `leapseconds` | `@@c.eraLEAPSECOND` | [out] Array of year, month, TAI minus UTC |
 
 ```c
 int eraGetLeapSeconds ( eraLEAPSECOND * * leapseconds )
@@ -3485,17 +3303,15 @@ int eraGetLeapSeconds ( eraLEAPSECOND * * leapseconds )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraGetLeapSeconds`](../astro.lm2#L3780):**
 
 ```lm2
-astro\erfa\eraGetLeapSeconds(leapseconds := input_leapseconds)
+astro\erfa\eraGetLeapSeconds(input_leapseconds)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfaextra.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfaextra.h#L74)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfaextra.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfaextra.h#L74) · [erfadatextra.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfadatextra.c#L30)
 
 
 <a id="method-capi_935565e21b67b9de"></a>
@@ -3503,12 +3319,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `uta` | `double` | Parameter of the source C declaration. |
-| `utb` | `double` | Parameter of the source C declaration. |
-| `tta` | `double` | Parameter of the source C declaration. |
-| `ttb` | `double` | Parameter of the source C declaration. |
+| `uta` | `double` | [in] First part of UT1 as a 2-part Julian Date; the date is `uta + utb`. |
+| `utb` | `double` | [in] Second part of UT1 as a 2-part Julian Date; the date is `uta + utb`. |
+| `tta` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `tta + ttb`. |
+| `ttb` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `tta + ttb`. |
 
 ```c
 double eraGmst00 ( double uta , double utb , double tta , double ttb )
@@ -3516,17 +3332,15 @@ double eraGmst00 ( double uta , double utb , double tta , double ttb )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraGmst00`](../astro.lm2#L517):**
 
 ```lm2
-astro\erfa\eraGmst00(uta := input_uta; utb := input_utb; tta := input_tta; ttb := input_ttb)
+astro\erfa\eraGmst00(input_uta input_utb input_tta input_ttb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L311)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L311) · [gmst00.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/gmst00.c#L15) · [gmst00.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/gmst00.c#L14)
 
 
 <a id="method-capi_53e5e20ffcb5d3f3"></a>
@@ -3534,12 +3348,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `uta` | `double` | Parameter of the source C declaration. |
-| `utb` | `double` | Parameter of the source C declaration. |
-| `tta` | `double` | Parameter of the source C declaration. |
-| `ttb` | `double` | Parameter of the source C declaration. |
+| `uta` | `double` | [in] First part of UT1 as a 2-part Julian Date; the date is `uta + utb`. |
+| `utb` | `double` | [in] Second part of UT1 as a 2-part Julian Date; the date is `uta + utb`. |
+| `tta` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `tta + ttb`. |
+| `ttb` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `tta + ttb`. |
 
 ```c
 double eraGmst06 ( double uta , double utb , double tta , double ttb )
@@ -3547,17 +3361,15 @@ double eraGmst06 ( double uta , double utb , double tta , double ttb )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraGmst06`](../astro.lm2#L525):**
 
 ```lm2
-astro\erfa\eraGmst06(uta := input_uta; utb := input_utb; tta := input_tta; ttb := input_ttb)
+astro\erfa\eraGmst06(input_uta input_utb input_tta input_ttb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L312)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L312) · [gmst06.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/gmst06.c#L14) · [gmst06.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/gmst06.c#L13)
 
 
 <a id="method-capi_eda3c471c61a9754"></a>
@@ -3565,10 +3377,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dj1` | `double` | Parameter of the source C declaration. |
-| `dj2` | `double` | Parameter of the source C declaration. |
+| `dj1` | `double` | [in] UT1 Julian Date (see note) (argument 1 of the source group `dj1, dj2`). |
+| `dj2` | `double` | [in] UT1 Julian Date (see note) (argument 2 of the source group `dj1, dj2`). |
 
 ```c
 double eraGmst82 ( double dj1 , double dj2 )
@@ -3576,17 +3388,15 @@ double eraGmst82 ( double dj1 , double dj2 )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraGmst82`](../astro.lm2#L397):**
 
 ```lm2
-astro\erfa\eraGmst82(dj1 := input_dj1; dj2 := input_dj2)
+astro\erfa\eraGmst82(input_dj1 input_dj2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L313)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L313) · [gmst82.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/gmst82.c#L13)
 
 
 <a id="method-capi_20d4792532a4304b"></a>
@@ -3594,12 +3404,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `uta` | `double` | Parameter of the source C declaration. |
-| `utb` | `double` | Parameter of the source C declaration. |
-| `tta` | `double` | Parameter of the source C declaration. |
-| `ttb` | `double` | Parameter of the source C declaration. |
+| `uta` | `double` | [in] First part of UT1 as a 2-part Julian Date; the date is `uta + utb`. |
+| `utb` | `double` | [in] Second part of UT1 as a 2-part Julian Date; the date is `uta + utb`. |
+| `tta` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `tta + ttb`. |
+| `ttb` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `tta + ttb`. |
 
 ```c
 double eraGst00a ( double uta , double utb , double tta , double ttb )
@@ -3607,17 +3417,15 @@ double eraGst00a ( double uta , double utb , double tta , double ttb )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraGst00a`](../astro.lm2#L533):**
 
 ```lm2
-astro\erfa\eraGst00a(uta := input_uta; utb := input_utb; tta := input_tta; ttb := input_ttb)
+astro\erfa\eraGst00a(input_uta input_utb input_tta input_ttb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L314)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L314) · [gst00a.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/gst00a.c#L14) · [gst00a.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/gst00a.c#L13)
 
 
 <a id="method-capi_36a43bea025a80f9"></a>
@@ -3625,10 +3433,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `uta` | `double` | Parameter of the source C declaration. |
-| `utb` | `double` | Parameter of the source C declaration. |
+| `uta` | `double` | [in] First part of UT1 as a 2-part Julian Date; the date is `uta + utb`. |
+| `utb` | `double` | [in] Second part of UT1 as a 2-part Julian Date; the date is `uta + utb`. |
 
 ```c
 double eraGst00b ( double uta , double utb )
@@ -3636,17 +3444,15 @@ double eraGst00b ( double uta , double utb )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraGst00b`](../astro.lm2#L496):**
 
 ```lm2
-astro\erfa\eraGst00b(uta := input_uta; utb := input_utb)
+astro\erfa\eraGst00b(input_uta input_utb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L315)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L315) · [gst00b.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/gst00b.c#L13)
 
 
 <a id="method-capi_a8489185266070a3"></a>
@@ -3654,13 +3460,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `uta` | `double` | Parameter of the source C declaration. |
-| `utb` | `double` | Parameter of the source C declaration. |
-| `tta` | `double` | Parameter of the source C declaration. |
-| `ttb` | `double` | Parameter of the source C declaration. |
-| `rnpb` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `uta` | `double` | [in] First part of UT1 as a 2-part Julian Date; the date is `uta + utb`. |
+| `utb` | `double` | [in] Second part of UT1 as a 2-part Julian Date; the date is `uta + utb`. |
+| `tta` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `tta + ttb`. |
+| `ttb` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `tta + ttb`. |
+| `rnpb` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] nutation x precession x bias matrix |
 
 ```c
 double eraGst06 ( double uta , double utb , double tta , double ttb , double rnpb [ 3 ] [ 3 ] )
@@ -3668,17 +3474,15 @@ double eraGst06 ( double uta , double utb , double tta , double ttb , double rnp
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraGst06`](../astro.lm2#L1756):**
 
 ```lm2
-astro\erfa\eraGst06(uta := input_uta; utb := input_utb; tta := input_tta; ttb := input_ttb; rnpb := input_rnpb)
+astro\erfa\eraGst06(input_uta input_utb input_tta input_ttb input_rnpb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L316)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L316) · [gst06.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/gst06.c#L15) · [gst06.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/gst06.c#L14) · [gst06.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/gst06.c#L13)
 
 
 <a id="method-capi_7ff690c64216005a"></a>
@@ -3686,12 +3490,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `uta` | `double` | Parameter of the source C declaration. |
-| `utb` | `double` | Parameter of the source C declaration. |
-| `tta` | `double` | Parameter of the source C declaration. |
-| `ttb` | `double` | Parameter of the source C declaration. |
+| `uta` | `double` | [in] First part of UT1 as a 2-part Julian Date; the date is `uta + utb`. |
+| `utb` | `double` | [in] Second part of UT1 as a 2-part Julian Date; the date is `uta + utb`. |
+| `tta` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `tta + ttb`. |
+| `ttb` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `tta + ttb`. |
 
 ```c
 double eraGst06a ( double uta , double utb , double tta , double ttb )
@@ -3699,17 +3503,15 @@ double eraGst06a ( double uta , double utb , double tta , double ttb )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraGst06a`](../astro.lm2#L541):**
 
 ```lm2
-astro\erfa\eraGst06a(uta := input_uta; utb := input_utb; tta := input_tta; ttb := input_ttb)
+astro\erfa\eraGst06a(input_uta input_utb input_tta input_ttb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L318)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L318) · [gst06a.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/gst06a.c#L14) · [gst06a.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/gst06a.c#L13)
 
 
 <a id="method-capi_a1706a175bf5c7d5"></a>
@@ -3717,10 +3519,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `uta` | `double` | Parameter of the source C declaration. |
-| `utb` | `double` | Parameter of the source C declaration. |
+| `uta` | `double` | [in] First part of UT1 as a 2-part Julian Date; the date is `uta + utb`. |
+| `utb` | `double` | [in] Second part of UT1 as a 2-part Julian Date; the date is `uta + utb`. |
 
 ```c
 double eraGst94 ( double uta , double utb )
@@ -3728,17 +3530,15 @@ double eraGst94 ( double uta , double utb )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraGst94`](../astro.lm2#L502):**
 
 ```lm2
-astro\erfa\eraGst94(uta := input_uta; utb := input_utb)
+astro\erfa\eraGst94(input_uta input_utb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L319)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L319) · [gst94.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/gst94.c#L13)
 
 
 <a id="method-capi_c42ee8ccb204c2c7"></a>
@@ -3746,20 +3546,20 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rh` | `double` | Parameter of the source C declaration. |
-| `dh` | `double` | Parameter of the source C declaration. |
-| `drh` | `double` | Parameter of the source C declaration. |
-| `ddh` | `double` | Parameter of the source C declaration. |
-| `pxh` | `double` | Parameter of the source C declaration. |
-| `rvh` | `double` | Parameter of the source C declaration. |
-| `r5` | `double *` | Parameter of the source C declaration. |
-| `d5` | `double *` | Parameter of the source C declaration. |
-| `dr5` | `double *` | Parameter of the source C declaration. |
-| `dd5` | `double *` | Parameter of the source C declaration. |
-| `px5` | `double *` | Parameter of the source C declaration. |
-| `rv5` | `double *` | Parameter of the source C declaration. |
+| `rh` | `double` | [in] RA (radians) |
+| `dh` | `double` | [in] Dec (radians) |
+| `drh` | `double` | [in] proper motion in RA (dRA/dt, rad/Jyear) |
+| `ddh` | `double` | [in] proper motion in Dec (dDec/dt, rad/Jyear) |
+| `pxh` | `double` | [in] parallax (arcsec) |
+| `rvh` | `double` | [in] radial velocity (km/s, positive = receding) |
+| `r5` | `@double` | [out] RA (radians) |
+| `d5` | `@double` | [out] Dec (radians) |
+| `dr5` | `@double` | [out] proper motion in RA (dRA/dt, rad/Jyear) |
+| `dd5` | `@double` | [out] proper motion in Dec (dDec/dt, rad/Jyear) |
+| `px5` | `@double` | [out] parallax (arcsec) |
+| `rv5` | `@double` | [out] radial velocity (km/s, positive = receding) |
 
 ```c
 void eraH2fk5 ( double rh , double dh , double drh , double ddh , double pxh , double rvh , double * r5 , double * d5 , double * dr5 , double * dd5 , double * px5 , double * rv5 )
@@ -3767,17 +3567,15 @@ void eraH2fk5 ( double rh , double dh , double drh , double ddh , double pxh , d
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraH2fk5`](../astro.lm2#L2473):**
 
 ```lm2
-astro\erfa\eraH2fk5(rh := input_rh; dh := input_dh; drh := input_drh; ddh := input_ddh; pxh := input_pxh; rvh := input_rvh; r5 := input_r5; d5 := input_d5; dr5 := input_dr5; dd5 := input_dd5; px5 := input_px5; rv5 := input_rv5)
+astro\erfa\eraH2fk5(input_rh input_dh input_drh input_ddh input_pxh input_rvh input_r5 input_d5 input_dr5 input_dd5 input_px5 input_rv5)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L353)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L353) · [h2fk5.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/h2fk5.c#L24) · [h2fk5.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/h2fk5.c#L26) · [h2fk5.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/h2fk5.c#L18) · [h2fk5.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/h2fk5.c#L16) · [h2fk5.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/h2fk5.c#L25) · [h2fk5.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/h2fk5.c#L17) · [h2fk5.c:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/h2fk5.c#L27) · [h2fk5.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/h2fk5.c#L19) · [h2fk5.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/h2fk5.c#L23) · [h2fk5.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/h2fk5.c#L15) · [h2fk5.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/h2fk5.c#L28) · [h2fk5.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/h2fk5.c#L20)
 
 
 <a id="method-capi_c1d9a23f88e92484"></a>
@@ -3785,13 +3583,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ha` | `double` | Parameter of the source C declaration. |
-| `dec` | `double` | Parameter of the source C declaration. |
-| `phi` | `double` | Parameter of the source C declaration. |
-| `az` | `double *` | Parameter of the source C declaration. |
-| `el` | `double *` | Parameter of the source C declaration. |
+| `ha` | `double` | [in] hour angle (local) (radians) |
+| `dec` | `double` | [in] declination (radians) |
+| `phi` | `double` | [in] site latitude (radians) |
+| `az` | `@double` | [out] azimuth (radians) |
+| `el` | `@double` | [out] altitude (informally, elevation) (radians) |
 
 ```c
 void eraHd2ae ( double ha , double dec , double phi , double * az , double * el )
@@ -3799,17 +3597,15 @@ void eraHd2ae ( double ha , double dec , double phi , double * az , double * el 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraHd2ae`](../astro.lm2#L2797):**
 
 ```lm2
-astro\erfa\eraHd2ae(ha := input_ha; dec := input_dec; phi := input_phi; az := input_az; el := input_el)
+astro\erfa\eraHd2ae(input_ha input_dec input_phi input_az input_el)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L426)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L426) · [hd2ae.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/hd2ae.c#L20) · [hd2ae.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/hd2ae.c#L16) · [hd2ae.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/hd2ae.c#L21) · [hd2ae.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/hd2ae.c#L15) · [hd2ae.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/hd2ae.c#L17)
 
 
 <a id="method-capi_ce86a33a043a00e4"></a>
@@ -3817,11 +3613,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ha` | `double` | Parameter of the source C declaration. |
-| `dec` | `double` | Parameter of the source C declaration. |
-| `phi` | `double` | Parameter of the source C declaration. |
+| `ha` | `double` | [in] hour angle (radians) |
+| `dec` | `double` | [in] declination (radians) |
+| `phi` | `double` | [in] site latitude (radians) |
 
 ```c
 double eraHd2pa ( double ha , double dec , double phi )
@@ -3829,17 +3625,15 @@ double eraHd2pa ( double ha , double dec , double phi )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraHd2pa`](../astro.lm2#L410):**
 
 ```lm2
-astro\erfa\eraHd2pa(ha := input_ha; dec := input_dec; phi := input_phi)
+astro\erfa\eraHd2pa(input_ha input_dec input_phi)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L428)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L428) · [hd2pa.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/hd2pa.c#L13) · [hd2pa.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/hd2pa.c#L12) · [hd2pa.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/hd2pa.c#L14)
 
 
 <a id="method-capi_d9cf81620e119b33"></a>
@@ -3847,16 +3641,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rh` | `double` | Parameter of the source C declaration. |
-| `dh` | `double` | Parameter of the source C declaration. |
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `r5` | `double *` | Parameter of the source C declaration. |
-| `d5` | `double *` | Parameter of the source C declaration. |
-| `dr5` | `double *` | Parameter of the source C declaration. |
-| `dd5` | `double *` | Parameter of the source C declaration. |
+| `rh` | `double` | [in] Hipparcos RA (radians) |
+| `dh` | `double` | [in] Hipparcos Dec (radians) |
+| `date1` | `double` | [in] TDB date (argument 1 of the source group `date1, date2`). |
+| `date2` | `double` | [in] TDB date (argument 2 of the source group `date1, date2`). |
+| `r5` | `@double` | [out] RA (radians) |
+| `d5` | `@double` | [out] Dec (radians) |
+| `dr5` | `@double` | [out] RA proper motion (rad/year, Note 4) |
+| `dd5` | `@double` | [out] Dec proper motion (rad/year, Note 4) |
 
 ```c
 void eraHfk5z ( double rh , double dh , double date1 , double date2 , double * r5 , double * d5 , double * dr5 , double * dd5 )
@@ -3864,17 +3658,15 @@ void eraHfk5z ( double rh , double dh , double date1 , double date2 , double * r
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraHfk5z`](../astro.lm2#L2707):**
 
 ```lm2
-astro\erfa\eraHfk5z(rh := input_rh; dh := input_dh; date1 := input_date1; date2 := input_date2; r5 := input_r5; d5 := input_d5; dr5 := input_dr5; dd5 := input_dd5)
+astro\erfa\eraHfk5z(input_rh input_dh input_date1 input_date2 input_r5 input_d5 input_dr5 input_dd5)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L357)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L357) · [hfk5z.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/hfk5z.c#L21) · [hfk5z.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/hfk5z.c#L17) · [hfk5z.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/hfk5z.c#L23) · [hfk5z.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/hfk5z.c#L16) · [hfk5z.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/hfk5z.c#L22) · [hfk5z.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/hfk5z.c#L20) · [hfk5z.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/hfk5z.c#L15)
 
 
 <a id="method-capi_d0f1c8dab6ba3b1b"></a>
@@ -3882,12 +3674,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dr` | `double` | Parameter of the source C declaration. |
-| `dd` | `double` | Parameter of the source C declaration. |
-| `dl` | `double *` | Parameter of the source C declaration. |
-| `db` | `double *` | Parameter of the source C declaration. |
+| `dr` | `double` | [in] ICRS right ascension (radians) |
+| `dd` | `double` | [in] ICRS declination (radians) |
+| `dl` | `@double` | [out] Galactic longitude (radians) |
+| `db` | `@double` | [out] Galactic latitude (radians) |
 
 ```c
 void eraIcrs2g ( double dr , double dd , double * dl , double * db )
@@ -3895,17 +3687,15 @@ void eraIcrs2g ( double dr , double dd , double * dl , double * db )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraIcrs2g`](../astro.lm2#L3199):**
 
 ```lm2
-astro\erfa\eraIcrs2g(dr := input_dr; dd := input_dd; dl := input_dl; db := input_db)
+astro\erfa\eraIcrs2g(input_dr input_dd input_dl input_db)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L377)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L377) · [icrs2g.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/icrs2g.c#L17) · [icrs2g.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/icrs2g.c#L13) · [icrs2g.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/icrs2g.c#L16) · [icrs2g.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/icrs2g.c#L12)
 
 
 <a id="method-capi_7448f064615586d6"></a>
@@ -3913,9 +3703,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `r` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] r-matrix |
 
 ```c
 void eraIr ( double r [ 3 ] [ 3 ] )
@@ -3925,15 +3715,15 @@ VectorMatrix/Initialization
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraIr`](../astro.lm2#L90):**
 
 ```lm2
-astro\erfa\eraIr(r := input_r)
+astro\erfa\eraIr(input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L464) · [erfa.h:465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L465)
+Source: [erfa.h:464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L464) · [erfa.h:465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L465) · [ir.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ir.c#L12)
 
 
 <a id="method-capi_306e36455a585a81"></a>
@@ -3941,14 +3731,14 @@ Source: [erfa.h:464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dj1` | `double` | Parameter of the source C declaration. |
-| `dj2` | `double` | Parameter of the source C declaration. |
-| `iy` | `int *` | Parameter of the source C declaration. |
-| `im` | `int *` | Parameter of the source C declaration. |
-| `id` | `int *` | Parameter of the source C declaration. |
-| `fd` | `double *` | Parameter of the source C declaration. |
+| `dj1` | `double` | [in] Julian Date (argument 1 of the source group `dj1, dj2`). |
+| `dj2` | `double` | [in] Julian Date (argument 2 of the source group `dj1, dj2`). |
+| `iy` | `@int` | [out] year |
+| `im` | `@int` | [out] month |
+| `id` | `@int` | [out] day |
+| `fd` | `@double` | [out] fraction of day |
 
 ```c
 int eraJd2cal ( double dj1 , double dj2 , int * iy , int * im , int * id , double * fd )
@@ -3956,17 +3746,15 @@ int eraJd2cal ( double dj1 , double dj2 , int * iy , int * im , int * id , doubl
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraJd2cal`](../astro.lm2#L3507):**
 
 ```lm2
-astro\erfa\eraJd2cal(dj1 := input_dj1; dj2 := input_dj2; iy := input_iy; im := input_im; id := input_id; fd := input_fd)
+astro\erfa\eraJd2cal(input_dj1 input_dj2 input_iy input_im input_id input_fd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L56)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L56) · [jd2cal.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/jd2cal.c#L15) · [jd2cal.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/jd2cal.c#L21) · [jd2cal.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/jd2cal.c#L20) · [jd2cal.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/jd2cal.c#L19) · [jd2cal.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/jd2cal.c#L18)
 
 
 <a id="method-capi_9ddad21dc7040360"></a>
@@ -3974,12 +3762,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ndp` | `int` | Parameter of the source C declaration. |
-| `dj1` | `double` | Parameter of the source C declaration. |
-| `dj2` | `double` | Parameter of the source C declaration. |
-| `iymdf` | `int [ 4 ]` | Parameter of the source C declaration. |
+| `ndp` | `int` | [in] number of decimal places of days in fraction |
+| `dj1` | `double` | [in] dj1+dj2 = Julian Date (argument 1 of the source group `dj1, dj2`). |
+| `dj2` | `double` | [in] dj1+dj2 = Julian Date (argument 2 of the source group `dj1, dj2`). |
+| `iymdf` | `c.lmx_science_extra_erfa_int_4_fff91b6e71` | [out] year, month, day, fraction in Gregorian calendar |
 
 ```c
 int eraJdcalf ( int ndp , double dj1 , double dj2 , int iymdf [ 4 ] )
@@ -3987,17 +3775,15 @@ int eraJdcalf ( int ndp , double dj1 , double dj2 , int iymdf [ 4 ] )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraJdcalf`](../astro.lm2#L3594):**
 
 ```lm2
-astro\erfa\eraJdcalf(ndp := input_ndp; dj1 := input_dj1; dj2 := input_dj2; iymdf := input_iymdf)
+astro\erfa\eraJdcalf(input_ndp input_dj1 input_dj2 input_iymdf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L58)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L58) · [jdcalf.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/jdcalf.c#L15) · [jdcalf.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/jdcalf.c#L18) · [jdcalf.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/jdcalf.c#L14)
 
 
 <a id="method-capi_e5e07e6896ff9648"></a>
@@ -4005,15 +3791,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `bm` | `double` | Parameter of the source C declaration. |
-| `p` | `double [ 3 ]` | Parameter of the source C declaration. |
-| `q` | `double [ 3 ]` | Parameter of the source C declaration. |
-| `e` | `double [ 3 ]` | Parameter of the source C declaration. |
-| `em` | `double` | Parameter of the source C declaration. |
-| `dlim` | `double` | Parameter of the source C declaration. |
-| `p1` | `double [ 3 ]` | Parameter of the source C declaration. |
+| `bm` | `double` | [in] mass of the gravitating body (solar masses) |
+| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] direction from observer to source (unit vector) |
+| `q` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] direction from body to source (unit vector) |
+| `e` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] direction from body to observer (unit vector) |
+| `em` | `double` | [in] distance from body to observer (au) |
+| `dlim` | `double` | [in] deflection limiter |
+| `p1` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] observer to deflected source (unit vector) |
 
 ```c
 void eraLd ( double bm , double p [ 3 ] , double q [ 3 ] , double e [ 3 ] , double em , double dlim , double p1 [ 3 ] )
@@ -4021,17 +3807,15 @@ void eraLd ( double bm , double p [ 3 ] , double q [ 3 ] , double e [ 3 ] , doub
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraLd`](../astro.lm2#L1223):**
 
 ```lm2
-astro\erfa\eraLd(bm := input_bm; p := input_p; q := input_q; e := input_e; em := input_em; dlim := input_dlim; p1 := input_p1)
+astro\erfa\eraLd(input_bm input_p input_q input_e input_em input_dlim input_p1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L154)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L154) · [ld.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ld.c#L15) · [ld.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ld.c#L20) · [ld.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ld.c#L18) · [ld.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ld.c#L19) · [ld.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ld.c#L16) · [ld.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ld.c#L23) · [ld.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ld.c#L17)
 
 
 <a id="method-capi_60fe4944af12c910"></a>
@@ -4039,13 +3823,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
-| `b` | `eraLDBODY [ ]` | Parameter of the source C declaration. |
-| `ob` | `double [ 3 ]` | Parameter of the source C declaration. |
-| `sc` | `double [ 3 ]` | Parameter of the source C declaration. |
-| `sn` | `double [ 3 ]` | Parameter of the source C declaration. |
+| `n` | `int` | [in] number of bodies |
+| `b` | `c.lmx_science_extra_erfa_eraLDBODY_6042e8b6d2` | [in] data for each of the n bodies: |
+| `ob` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] barycentric position of the observer (au) |
+| `sc` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] observer to star coord direction (unit vector) |
+| `sn` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] observer to deflected star (unit vector) |
 
 ```c
 void eraLdn ( int n , eraLDBODY b [ ] , double ob [ 3 ] , double sc [ 3 ] , double sn [ 3 ] )
@@ -4053,17 +3837,15 @@ void eraLdn ( int n , eraLDBODY b [ ] , double ob [ 3 ] , double sc [ 3 ] , doub
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraLdn`](../astro.lm2#L3578):**
 
 ```lm2
-astro\erfa\eraLdn(n := input_n; b := input_b; ob := input_ob; sc := input_sc; sn := input_sn)
+astro\erfa\eraLdn(input_n input_b input_ob input_sc input_sn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L156)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L156) · [ldn.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ldn.c#L16) · [ldn.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ldn.c#L15) · [ldn.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ldn.c#L20) · [ldn.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ldn.c#L21) · [ldn.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ldn.c#L24)
 
 
 <a id="method-capi_10be2e4f54b9597d"></a>
@@ -4071,12 +3853,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `double [ 3 ]` | Parameter of the source C declaration. |
-| `e` | `double [ 3 ]` | Parameter of the source C declaration. |
-| `em` | `double` | Parameter of the source C declaration. |
-| `p1` | `double [ 3 ]` | Parameter of the source C declaration. |
+| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] direction from observer to star (unit vector) |
+| `e` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] direction from Sun to observer (unit vector) |
+| `em` | `double` | [in] distance from Sun to observer (au) |
+| `p1` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] observer to deflected star (unit vector) |
 
 ```c
 void eraLdsun ( double p [ 3 ] , double e [ 3 ] , double em , double p1 [ 3 ] )
@@ -4084,17 +3866,15 @@ void eraLdsun ( double p [ 3 ] , double e [ 3 ] , double em , double p1 [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraLdsun`](../astro.lm2#L792):**
 
 ```lm2
-astro\erfa\eraLdsun(p := input_p; e := input_e; em := input_em; p1 := input_p1)
+astro\erfa\eraLdsun(input_p input_e input_em input_p1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L158)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L158) · [ldsun.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ldsun.c#L13) · [ldsun.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ldsun.c#L14) · [ldsun.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ldsun.c#L12) · [ldsun.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ldsun.c#L17)
 
 
 <a id="method-capi_07ff2b10d45d65c3"></a>
@@ -4102,13 +3882,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `epj` | `double` | Parameter of the source C declaration. |
-| `dl` | `double` | Parameter of the source C declaration. |
-| `db` | `double` | Parameter of the source C declaration. |
-| `dr` | `double *` | Parameter of the source C declaration. |
-| `dd` | `double *` | Parameter of the source C declaration. |
+| `epj` | `double` | [in] Julian epoch (TT) |
+| `dl` | `double` | [in] ecliptic longitude (radians) |
+| `db` | `double` | [in] ecliptic latitude (radians) |
+| `dr` | `@double` | [out] ICRS right ascension (radians) |
+| `dd` | `@double` | [out] ICRS declination (radians) |
 
 ```c
 void eraLteceq ( double epj , double dl , double db , double * dr , double * dd )
@@ -4116,17 +3896,15 @@ void eraLteceq ( double epj , double dl , double db , double * dr , double * dd 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraLteceq`](../astro.lm2#L2765):**
 
 ```lm2
-astro\erfa\eraLteceq(epj := input_epj; dl := input_dl; db := input_db; dr := input_dr; dd := input_dd)
+astro\erfa\eraLteceq(input_epj input_dl input_db input_dr input_dd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:371](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L371)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:371](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L371) · [lteceq.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/lteceq.c#L14) · [lteceq.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/lteceq.c#L17) · [lteceq.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/lteceq.c#L13)
 
 
 <a id="method-capi_b0646f3beb0ed6da"></a>
@@ -4134,10 +3912,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `epj` | `double` | Parameter of the source C declaration. |
-| `rm` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `epj` | `double` | [in] Julian epoch (TT) |
+| `rm` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] ICRS to ecliptic rotation matrix |
 
 ```c
 void eraLtecm ( double epj , double rm [ 3 ] [ 3 ] )
@@ -4145,17 +3923,15 @@ void eraLtecm ( double epj , double rm [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraLtecm`](../astro.lm2#L1130):**
 
 ```lm2
-astro\erfa\eraLtecm(epj := input_epj; rm := input_rm)
+astro\erfa\eraLtecm(input_epj input_rm)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L372)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L372) · [ltecm.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ltecm.c#L13) · [ltecm.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ltecm.c#L16)
 
 
 <a id="method-capi_bc07d0569f2bfc6b"></a>
@@ -4163,13 +3939,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `epj` | `double` | Parameter of the source C declaration. |
-| `dr` | `double` | Parameter of the source C declaration. |
-| `dd` | `double` | Parameter of the source C declaration. |
-| `dl` | `double *` | Parameter of the source C declaration. |
-| `db` | `double *` | Parameter of the source C declaration. |
+| `epj` | `double` | [in] Julian epoch (TT) |
+| `dr` | `double` | [in] ICRS right ascension (radians) |
+| `dd` | `double` | [in] ICRS declination (radians) |
+| `dl` | `@double` | [out] ecliptic longitude (radians) |
+| `db` | `@double` | [out] ecliptic latitude (radians) |
 
 ```c
 void eraLteqec ( double epj , double dr , double dd , double * dl , double * db )
@@ -4177,17 +3953,15 @@ void eraLteqec ( double epj , double dr , double dd , double * dl , double * db 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraLteqec`](../astro.lm2#L2781):**
 
 ```lm2
-astro\erfa\eraLteqec(epj := input_epj; dr := input_dr; dd := input_dd; dl := input_dl; db := input_db)
+astro\erfa\eraLteqec(input_epj input_dr input_dd input_dl input_db)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L373)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L373) · [lteqec.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/lteqec.c#L17) · [lteqec.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/lteqec.c#L14) · [lteqec.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/lteqec.c#L13)
 
 
 <a id="method-capi_b7f2f61b98cebd22"></a>
@@ -4195,10 +3969,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `epj` | `double` | Parameter of the source C declaration. |
-| `rp` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `epj` | `double` | [in] Julian epoch (TT) |
+| `rp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] precession matrix, J2000.0 to date |
 
 ```c
 void eraLtp ( double epj , double rp [ 3 ] [ 3 ] )
@@ -4206,17 +3980,15 @@ void eraLtp ( double epj , double rp [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraLtp`](../astro.lm2#L1140):**
 
 ```lm2
-astro\erfa\eraLtp(epj := input_epj; rp := input_rp)
+astro\erfa\eraLtp(input_epj input_rp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L231)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L231) · [ltp.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ltp.c#L12) · [ltp.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ltp.c#L15)
 
 
 <a id="method-capi_8e021044852681f3"></a>
@@ -4224,10 +3996,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `epj` | `double` | Parameter of the source C declaration. |
-| `rpb` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `epj` | `double` | [in] Julian epoch (TT) |
+| `rpb` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] precession+bias matrix, J2000.0 to date |
 
 ```c
 void eraLtpb ( double epj , double rpb [ 3 ] [ 3 ] )
@@ -4235,17 +4007,15 @@ void eraLtpb ( double epj , double rpb [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraLtpb`](../astro.lm2#L1150):**
 
 ```lm2
-astro\erfa\eraLtpb(epj := input_epj; rpb := input_rpb)
+astro\erfa\eraLtpb(input_epj input_rpb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L232)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L232) · [ltpb.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ltpb.c#L13) · [ltpb.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ltpb.c#L16)
 
 
 <a id="method-capi_d686904272bfb00e"></a>
@@ -4253,10 +4023,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `epj` | `double` | Parameter of the source C declaration. |
-| `vec` | `double [ 3 ]` | Parameter of the source C declaration. |
+| `epj` | `double` | [in] Julian epoch (TT) |
+| `vec` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] ecliptic pole unit vector |
 
 ```c
 void eraLtpecl ( double epj , double vec [ 3 ] )
@@ -4264,17 +4034,15 @@ void eraLtpecl ( double epj , double vec [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraLtpecl`](../astro.lm2#L1192):**
 
 ```lm2
-astro\erfa\eraLtpecl(epj := input_epj; vec := input_vec)
+astro\erfa\eraLtpecl(input_epj input_vec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L233)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L233) · [ltpecl.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ltpecl.c#L13) · [ltpecl.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ltpecl.c#L16)
 
 
 <a id="method-capi_c98496e6d1d2fc6d"></a>
@@ -4282,10 +4050,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `epj` | `double` | Parameter of the source C declaration. |
-| `veq` | `double [ 3 ]` | Parameter of the source C declaration. |
+| `epj` | `double` | [in] Julian epoch (TT) |
+| `veq` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] equator pole unit vector |
 
 ```c
 void eraLtpequ ( double epj , double veq [ 3 ] )
@@ -4293,17 +4061,15 @@ void eraLtpequ ( double epj , double veq [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraLtpequ`](../astro.lm2#L1202):**
 
 ```lm2
-astro\erfa\eraLtpequ(epj := input_epj; veq := input_veq)
+astro\erfa\eraLtpequ(input_epj input_veq)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L234)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L234) · [ltpequ.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ltpequ.c#L13) · [ltpequ.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ltpequ.c#L16)
 
 
 <a id="method-capi_efc8851b3578c9d6"></a>
@@ -4311,11 +4077,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `pv` | `double [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] TT date part A |
+| `date2` | `double` | [in] TT date part B |
+| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] Moon p,v, GCRS (au, au/d, Note 5) |
 
 ```c
 void eraMoon98 ( double date1 , double date2 , double pv [ 2 ] [ 3 ] )
@@ -4323,17 +4089,15 @@ void eraMoon98 ( double date1 , double date2 , double pv [ 2 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraMoon98`](../astro.lm2#L1249):**
 
 ```lm2
-astro\erfa\eraMoon98(date1 := input_date1; date2 := input_date2; pv := input_pv)
+astro\erfa\eraMoon98(input_date1 input_date2 input_pv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L175)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L175) · [moon98.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/moon98.c#L16) · [moon98.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/moon98.c#L17) · [moon98.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/moon98.c#L20)
 
 
 <a id="method-capi_04dbe3231e82a72c"></a>
@@ -4341,11 +4105,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `rmatn` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `rmatn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] nutation matrix |
 
 ```c
 void eraNum00a ( double date1 , double date2 , double rmatn [ 3 ] [ 3 ] )
@@ -4353,17 +4117,15 @@ void eraNum00a ( double date1 , double date2 , double rmatn [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraNum00a`](../astro.lm2#L1484):**
 
 ```lm2
-astro\erfa\eraNum00a(date1 := input_date1; date2 := input_date2; rmatn := input_rmatn)
+astro\erfa\eraNum00a(input_date1 input_date2 input_rmatn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L235)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L235) · [num00a.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/num00a.c#L12) · [num00a.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/num00a.c#L15)
 
 
 <a id="method-capi_46e1a617821dc77c"></a>
@@ -4371,11 +4133,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `rmatn` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `rmatn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] nutation matrix |
 
 ```c
 void eraNum00b ( double date1 , double date2 , double rmatn [ 3 ] [ 3 ] )
@@ -4383,17 +4145,15 @@ void eraNum00b ( double date1 , double date2 , double rmatn [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraNum00b`](../astro.lm2#L1491):**
 
 ```lm2
-astro\erfa\eraNum00b(date1 := input_date1; date2 := input_date2; rmatn := input_rmatn)
+astro\erfa\eraNum00b(input_date1 input_date2 input_rmatn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L236)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L236) · [num00b.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/num00b.c#L12) · [num00b.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/num00b.c#L15)
 
 
 <a id="method-capi_7fb9df4aa33a644a"></a>
@@ -4401,11 +4161,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `rmatn` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `rmatn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] nutation matrix |
 
 ```c
 void eraNum06a ( double date1 , double date2 , double rmatn [ 3 ] [ 3 ] )
@@ -4413,17 +4173,15 @@ void eraNum06a ( double date1 , double date2 , double rmatn [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraNum06a`](../astro.lm2#L1498):**
 
 ```lm2
-astro\erfa\eraNum06a(date1 := input_date1; date2 := input_date2; rmatn := input_rmatn)
+astro\erfa\eraNum06a(input_date1 input_date2 input_rmatn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L237)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L237) · [num06a.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/num06a.c#L12) · [num06a.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/num06a.c#L15)
 
 
 <a id="method-capi_f7e99c4c45207030"></a>
@@ -4431,12 +4189,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `epsa` | `double` | Parameter of the source C declaration. |
-| `dpsi` | `double` | Parameter of the source C declaration. |
-| `deps` | `double` | Parameter of the source C declaration. |
-| `rmatn` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `epsa` | `double` | [in] mean obliquity of date |
+| `dpsi` | `double` | [in] nutation (argument 1 of the source group `dpsi, deps`). |
+| `deps` | `double` | [in] nutation (argument 2 of the source group `dpsi, deps`). |
+| `rmatn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] nutation matrix |
 
 ```c
 void eraNumat ( double epsa , double dpsi , double deps , double rmatn [ 3 ] [ 3 ] )
@@ -4444,17 +4202,15 @@ void eraNumat ( double epsa , double dpsi , double deps , double rmatn [ 3 ] [ 3
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraNumat`](../astro.lm2#L1663):**
 
 ```lm2
-astro\erfa\eraNumat(epsa := input_epsa; dpsi := input_dpsi; deps := input_deps; rmatn := input_rmatn)
+astro\erfa\eraNumat(input_epsa input_dpsi input_deps input_rmatn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L238)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L238) · [numat.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/numat.c#L13) · [numat.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/numat.c#L12) · [numat.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/numat.c#L16)
 
 
 <a id="method-capi_65927e5a5251823d"></a>
@@ -4462,12 +4218,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `dpsi` | `double *` | Parameter of the source C declaration. |
-| `deps` | `double *` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `dpsi` | `@double` | [out] nutation, luni-solar + planetary (argument 1 of the source group `dpsi, deps`). |
+| `deps` | `@double` | [out] nutation, luni-solar + planetary (argument 2 of the source group `dpsi, deps`). |
 
 ```c
 void eraNut00a ( double date1 , double date2 , double * dpsi , double * deps )
@@ -4475,17 +4231,15 @@ void eraNut00a ( double date1 , double date2 , double * dpsi , double * deps )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraNut00a`](../astro.lm2#L3118):**
 
 ```lm2
-astro\erfa\eraNut00a(date1 := input_date1; date2 := input_date2; dpsi := input_dpsi; deps := input_deps)
+astro\erfa\eraNut00a(input_date1 input_date2 input_dpsi input_deps)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L239)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L239) · [nut00a.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/nut00a.c#L14) · [nut00a.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/nut00a.c#L17)
 
 
 <a id="method-capi_44ac6eb22c3f483c"></a>
@@ -4493,12 +4247,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `dpsi` | `double *` | Parameter of the source C declaration. |
-| `deps` | `double *` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `dpsi` | `@double` | [out] nutation, luni-solar + planetary (argument 1 of the source group `dpsi, deps`). |
+| `deps` | `@double` | [out] nutation, luni-solar + planetary (argument 2 of the source group `dpsi, deps`). |
 
 ```c
 void eraNut00b ( double date1 , double date2 , double * dpsi , double * deps )
@@ -4506,17 +4260,15 @@ void eraNut00b ( double date1 , double date2 , double * dpsi , double * deps )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraNut00b`](../astro.lm2#L3126):**
 
 ```lm2
-astro\erfa\eraNut00b(date1 := input_date1; date2 := input_date2; dpsi := input_dpsi; deps := input_deps)
+astro\erfa\eraNut00b(input_date1 input_date2 input_dpsi input_deps)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L240)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L240) · [nut00b.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/nut00b.c#L13) · [nut00b.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/nut00b.c#L16)
 
 
 <a id="method-capi_993933c37341d545"></a>
@@ -4524,12 +4276,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `dpsi` | `double *` | Parameter of the source C declaration. |
-| `deps` | `double *` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `dpsi` | `@double` | [out] nutation, luni-solar + planetary (argument 1 of the source group `dpsi, deps`). |
+| `deps` | `@double` | [out] nutation, luni-solar + planetary (argument 2 of the source group `dpsi, deps`). |
 
 ```c
 void eraNut06a ( double date1 , double date2 , double * dpsi , double * deps )
@@ -4537,17 +4289,15 @@ void eraNut06a ( double date1 , double date2 , double * dpsi , double * deps )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraNut06a`](../astro.lm2#L3134):**
 
 ```lm2
-astro\erfa\eraNut06a(date1 := input_date1; date2 := input_date2; dpsi := input_dpsi; deps := input_deps)
+astro\erfa\eraNut06a(input_date1 input_date2 input_dpsi input_deps)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L241)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L241) · [nut06a.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/nut06a.c#L14) · [nut06a.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/nut06a.c#L17)
 
 
 <a id="method-capi_2c18d5b542494ebb"></a>
@@ -4555,12 +4305,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `dpsi` | `double *` | Parameter of the source C declaration. |
-| `deps` | `double *` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `dpsi` | `@double` | [out] nutation in longitude (radians) |
+| `deps` | `@double` | [out] nutation in obliquity (radians) |
 
 ```c
 void eraNut80 ( double date1 , double date2 , double * dpsi , double * deps )
@@ -4568,17 +4318,15 @@ void eraNut80 ( double date1 , double date2 , double * dpsi , double * deps )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraNut80`](../astro.lm2#L3142):**
 
 ```lm2
-astro\erfa\eraNut80(date1 := input_date1; date2 := input_date2; dpsi := input_dpsi; deps := input_deps)
+astro\erfa\eraNut80(input_date1 input_date2 input_dpsi input_deps)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L242)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L242) · [nut80.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/nut80.c#L13) · [nut80.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/nut80.c#L17) · [nut80.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/nut80.c#L16)
 
 
 <a id="method-capi_bcd9d64dcb182e0b"></a>
@@ -4586,11 +4334,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `rmatn` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] TDB date (argument 1 of the source group `date1, date2`). |
+| `date2` | `double` | [in] TDB date (argument 2 of the source group `date1, date2`). |
+| `rmatn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] nutation matrix |
 
 ```c
 void eraNutm80 ( double date1 , double date2 , double rmatn [ 3 ] [ 3 ] )
@@ -4598,17 +4346,15 @@ void eraNutm80 ( double date1 , double date2 , double rmatn [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraNutm80`](../astro.lm2#L1505):**
 
 ```lm2
-astro\erfa\eraNutm80(date1 := input_date1; date2 := input_date2; rmatn := input_rmatn)
+astro\erfa\eraNutm80(input_date1 input_date2 input_rmatn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L243)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L243) · [nutm80.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/nutm80.c#L12) · [nutm80.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/nutm80.c#L15)
 
 
 <a id="method-capi_cf96cef6d16df9e8"></a>
@@ -4616,10 +4362,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 
 ```c
 double eraObl06 ( double date1 , double date2 )
@@ -4627,17 +4373,15 @@ double eraObl06 ( double date1 , double date2 )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraObl06`](../astro.lm2#L280):**
 
 ```lm2
-astro\erfa\eraObl06(date1 := input_date1; date2 := input_date2)
+astro\erfa\eraObl06(input_date1 input_date2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L244)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L244) · [obl06.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/obl06.c#L13)
 
 
 <a id="method-capi_d5faa0c84fc2ba63"></a>
@@ -4645,10 +4389,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 
 ```c
 double eraObl80 ( double date1 , double date2 )
@@ -4656,17 +4400,15 @@ double eraObl80 ( double date1 , double date2 )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraObl80`](../astro.lm2#L286):**
 
 ```lm2
-astro\erfa\eraObl80(date1 := input_date1; date2 := input_date2)
+astro\erfa\eraObl80(input_date1 input_date2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L245)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L245) · [obl80.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/obl80.c#L13)
 
 
 <a id="method-capi_e73dd73718b7d56b"></a>
@@ -4674,26 +4416,26 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `eps0` | `double *` | Parameter of the source C declaration. |
-| `psia` | `double *` | Parameter of the source C declaration. |
-| `oma` | `double *` | Parameter of the source C declaration. |
-| `bpa` | `double *` | Parameter of the source C declaration. |
-| `bqa` | `double *` | Parameter of the source C declaration. |
-| `pia` | `double *` | Parameter of the source C declaration. |
-| `bpia` | `double *` | Parameter of the source C declaration. |
-| `epsa` | `double *` | Parameter of the source C declaration. |
-| `chia` | `double *` | Parameter of the source C declaration. |
-| `za` | `double *` | Parameter of the source C declaration. |
-| `zetaa` | `double *` | Parameter of the source C declaration. |
-| `thetaa` | `double *` | Parameter of the source C declaration. |
-| `pa` | `double *` | Parameter of the source C declaration. |
-| `gam` | `double *` | Parameter of the source C declaration. |
-| `phi` | `double *` | Parameter of the source C declaration. |
-| `psi` | `double *` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `eps0` | `@double` | [out] epsilon_0 |
+| `psia` | `@double` | [out] psi_A |
+| `oma` | `@double` | [out] omega_A |
+| `bpa` | `@double` | [out] P_A |
+| `bqa` | `@double` | [out] Q_A |
+| `pia` | `@double` | [out] pi_A |
+| `bpia` | `@double` | [out] Pi_A |
+| `epsa` | `@double` | [out] obliquity epsilon_A |
+| `chia` | `@double` | [out] chi_A |
+| `za` | `@double` | [out] z_A |
+| `zetaa` | `@double` | [out] zeta_A |
+| `thetaa` | `@double` | [out] theta_A |
+| `pa` | `@double` | [out] p_A |
+| `gam` | `@double` | [out] F-W angle gamma_J2000 |
+| `phi` | `@double` | [out] F-W angle phi_J2000 |
+| `psi` | `@double` | [out] F-W angle psi_J2000 |
 
 ```c
 void eraP06e ( double date1 , double date2 , double * eps0 , double * psia , double * oma , double * bpa , double * bqa , double * pia , double * bpia , double * epsa , double * chia , double * za , double * zetaa , double * thetaa , double * pa , double * gam , double * phi , double * psi )
@@ -4701,17 +4443,15 @@ void eraP06e ( double date1 , double date2 , double * eps0 , double * psia , dou
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraP06e`](../astro.lm2#L3487):**
 
 ```lm2
-astro\erfa\eraP06e(date1 := input_date1; date2 := input_date2; eps0 := input_eps0; psia := input_psia; oma := input_oma; bpa := input_bpa; bqa := input_bqa; pia := input_pia; bpia := input_bpia; epsa := input_epsa; chia := input_chia; za := input_za; zetaa := input_zetaa; thetaa := input_thetaa; pa := input_pa; gam := input_gam; phi := input_phi; psi := input_psi)
+astro\erfa\eraP06e(input_date1 input_date2 input_eps0 input_psia input_oma input_bpa input_bqa input_pia input_bpia input_epsa input_chia input_za input_zetaa input_thetaa input_pa input_gam input_phi input_psi)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L246)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L246) · [p06e.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/p06e.c#L24) · [p06e.c:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/p06e.c#L27) · [p06e.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/p06e.c#L25) · [p06e.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/p06e.c#L29) · [p06e.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/p06e.c#L18) · [p06e.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/p06e.c#L21) · [p06e.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/p06e.c#L28) · [p06e.c:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/p06e.c#L34) · [p06e.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/p06e.c#L23) · [p06e.c:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/p06e.c#L33) · [p06e.c:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/p06e.c#L35) · [p06e.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/p06e.c#L26) · [p06e.c:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/p06e.c#L36) · [p06e.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/p06e.c#L22) · [p06e.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/p06e.c#L32) · [p06e.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/p06e.c#L30) · [p06e.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/p06e.c#L31)
 
 
 <a id="method-capi_03f0bbbee1018129"></a>
@@ -4719,10 +4459,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `double [ 3 ]` | Parameter of the source C declaration. |
-| `pv` | `double [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
+| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] p-vector |
+| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] pv-vector |
 
 ```c
 void eraP2pv ( double p [ 3 ] , double pv [ 2 ] [ 3 ] )
@@ -4730,17 +4470,15 @@ void eraP2pv ( double p [ 3 ] , double pv [ 2 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraP2pv`](../astro.lm2#L819):**
 
 ```lm2
-astro\erfa\eraP2pv(p := input_p; pv := input_pv)
+astro\erfa\eraP2pv(input_p input_pv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L461)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L461) · [p2pv.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/p2pv.c#L12) · [p2pv.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/p2pv.c#L15)
 
 
 <a id="method-capi_fddd09db243795cd"></a>
@@ -4748,12 +4486,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `double [ 3 ]` | Parameter of the source C declaration. |
-| `theta` | `double *` | Parameter of the source C declaration. |
-| `phi` | `double *` | Parameter of the source C declaration. |
-| `r` | `double *` | Parameter of the source C declaration. |
+| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] p-vector |
+| `theta` | `@double` | [out] longitude angle (radians) |
+| `phi` | `@double` | [out] latitude angle (radians) |
+| `r` | `@double` | [out] radial distance |
 
 ```c
 void eraP2s ( double p [ 3 ] , double * theta , double * phi , double * r )
@@ -4761,17 +4499,15 @@ void eraP2s ( double p [ 3 ] , double * theta , double * phi , double * r )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraP2s`](../astro.lm2#L876):**
 
 ```lm2
-astro\erfa\eraP2s(p := input_p; theta := input_theta; phi := input_phi; r := input_r)
+astro\erfa\eraP2s(input_p input_theta input_phi input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L492)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L492) · [p2s.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/p2s.c#L12) · [p2s.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/p2s.c#L16) · [p2s.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/p2s.c#L17) · [p2s.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/p2s.c#L15)
 
 
 <a id="method-capi_a0caf67b36370b1e"></a>
@@ -4779,10 +4515,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `double [ 3 ]` | Parameter of the source C declaration. |
-| `b` | `double [ 3 ]` | Parameter of the source C declaration. |
+| `a` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] direction of reference point |
+| `b` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] direction of point whose PA is required |
 
 ```c
 double eraPap ( double a [ 3 ] , double b [ 3 ] )
@@ -4792,15 +4528,15 @@ VectorMatrix/SeparationAndAngle
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraPap`](../astro.lm2#L154):**
 
 ```lm2
-astro\erfa\eraPap(a := input_a; b := input_b)
+astro\erfa\eraPap(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:484](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L484) · [erfa.h:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L485)
+Source: [erfa.h:484](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L484) · [erfa.h:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L485) · [pap.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pap.c#L12) · [pap.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pap.c#L13)
 
 
 <a id="method-capi_55eb6951dec08043"></a>
@@ -4808,12 +4544,12 @@ Source: [erfa.h:484](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `al` | `double` | Parameter of the source C declaration. |
-| `ap` | `double` | Parameter of the source C declaration. |
-| `bl` | `double` | Parameter of the source C declaration. |
-| `bp` | `double` | Parameter of the source C declaration. |
+| `al` | `double` | [in] longitude of point A (e.g. RA) in radians |
+| `ap` | `double` | [in] latitude of point A (e.g. Dec) in radians |
+| `bl` | `double` | [in] longitude of point B |
+| `bp` | `double` | [in] latitude of point B |
 
 ```c
 double eraPas ( double al , double ap , double bl , double bp )
@@ -4821,17 +4557,15 @@ double eraPas ( double al , double ap , double bl , double bp )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraPas`](../astro.lm2#L225):**
 
 ```lm2
-astro\erfa\eraPas(al := input_al; ap := input_ap; bl := input_bl; bp := input_bp)
+astro\erfa\eraPas(input_al input_ap input_bl input_bp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:486](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L486)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:486](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L486) · [pas.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pas.c#L12) · [pas.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pas.c#L13) · [pas.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pas.c#L14) · [pas.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pas.c#L15)
 
 
 <a id="method-capi_0617d01ad64e9ba2"></a>
@@ -4839,13 +4573,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `bzeta` | `double *` | Parameter of the source C declaration. |
-| `bz` | `double *` | Parameter of the source C declaration. |
-| `btheta` | `double *` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `bzeta` | `@double` | [out] 1st rotation: radians cw around z |
+| `bz` | `@double` | [out] 3rd rotation: radians cw around z |
+| `btheta` | `@double` | [out] 2nd rotation: radians ccw around y |
 
 ```c
 void eraPb06 ( double date1 , double date2 , double * bzeta , double * bz , double * btheta )
@@ -4853,17 +4587,15 @@ void eraPb06 ( double date1 , double date2 , double * bzeta , double * bz , doub
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraPb06`](../astro.lm2#L3336):**
 
 ```lm2
-astro\erfa\eraPb06(date1 := input_date1; date2 := input_date2; bzeta := input_bzeta; bz := input_bz; btheta := input_btheta)
+astro\erfa\eraPb06(input_date1 input_date2 input_bzeta input_bz input_btheta)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L252)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L252) · [pb06.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pb06.c#L20) · [pb06.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pb06.c#L19) · [pb06.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pb06.c#L18) · [pb06.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pb06.c#L15)
 
 
 <a id="method-capi_46012da0a9b23792"></a>
@@ -4871,10 +4603,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `double [ 3 ]` | Parameter of the source C declaration. |
-| `b` | `double [ 3 ]` | Parameter of the source C declaration. |
+| `a` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] first p-vector |
+| `b` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] second p-vector |
 
 ```c
 double eraPdp ( double a [ 3 ] , double b [ 3 ] )
@@ -4884,15 +4616,15 @@ VectorMatrix/VectorOps
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraPdp`](../astro.lm2#L161):**
 
 ```lm2
-astro\erfa\eraPdp(a := input_a; b := input_b)
+astro\erfa\eraPdp(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L502) · [erfa.h:503](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L503)
+Source: [erfa.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L502) · [erfa.h:503](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L503) · [pdp.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pdp.c#L12) · [pdp.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pdp.c#L13)
 
 
 <a id="method-capi_a9fed392bd892dfa"></a>
@@ -4900,14 +4632,14 @@ Source: [erfa.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `gamb` | `double *` | Parameter of the source C declaration. |
-| `phib` | `double *` | Parameter of the source C declaration. |
-| `psib` | `double *` | Parameter of the source C declaration. |
-| `epsa` | `double *` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `gamb` | `@double` | [out] F-W angle gamma_bar (radians) |
+| `phib` | `@double` | [out] F-W angle phi_bar (radians) |
+| `psib` | `@double` | [out] F-W angle psi_bar (radians) |
+| `epsa` | `@double` | [out] F-W angle epsilon_A (radians) |
 
 ```c
 void eraPfw06 ( double date1 , double date2 , double * gamb , double * phib , double * psib , double * epsa )
@@ -4915,17 +4647,15 @@ void eraPfw06 ( double date1 , double date2 , double * gamb , double * phib , do
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraPfw06`](../astro.lm2#L3444):**
 
 ```lm2
-astro\erfa\eraPfw06(date1 := input_date1; date2 := input_date2; gamb := input_gamb; phib := input_phib; psib := input_psib; epsa := input_epsa)
+astro\erfa\eraPfw06(input_date1 input_date2 input_gamb input_phib input_psib input_epsa)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L254)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L254) · [pfw06.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pfw06.c#L14) · [pfw06.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pfw06.c#L20) · [pfw06.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pfw06.c#L17) · [pfw06.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pfw06.c#L18) · [pfw06.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pfw06.c#L19)
 
 
 <a id="method-capi_2e4a79ca59c0ab83"></a>
@@ -4933,12 +4663,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `np` | `int` | Parameter of the source C declaration. |
-| `pv` | `double [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] TDB date part A |
+| `date2` | `double` | [in] TDB date part B |
+| `np` | `int` | [in] planet (1=Mercury, 2=Venus, 3=EMB, 4=Mars, 5=Jupiter, 6=Saturn, 7=Uranus, 8=Neptune) |
+| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] planet p,v (heliocentric, J2000.0, au,au/d) |
 
 ```c
 int eraPlan94 ( double date1 , double date2 , int np , double pv [ 2 ] [ 3 ] )
@@ -4946,17 +4676,15 @@ int eraPlan94 ( double date1 , double date2 , int np , double pv [ 2 ] [ 3 ] )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraPlan94`](../astro.lm2#L2986):**
 
 ```lm2
-astro\erfa\eraPlan94(date1 := input_date1; date2 := input_date2; np := input_np; pv := input_pv)
+astro\erfa\eraPlan94(input_date1 input_date2 input_np input_pv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L176)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L176) · [plan94.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/plan94.c#L17) · [plan94.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/plan94.c#L18) · [plan94.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/plan94.c#L19) · [plan94.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/plan94.c#L23)
 
 
 <a id="method-capi_1211587f2ddd1f98"></a>
@@ -4964,9 +4692,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `double [ 3 ]` | Parameter of the source C declaration. |
+| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] p-vector |
 
 ```c
 double eraPm ( double p [ 3 ] )
@@ -4974,17 +4702,15 @@ double eraPm ( double p [ 3 ] )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraPm`](../astro.lm2#L176):**
 
 ```lm2
-astro\erfa\eraPm(p := input_p)
+astro\erfa\eraPm(input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L504)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L504) · [pm.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pm.c#L12)
 
 
 <a id="method-capi_725fd345760f7b12"></a>
@@ -4992,11 +4718,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `rbp` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `rbp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] bias-precession matrix |
 
 ```c
 void eraPmat00 ( double date1 , double date2 , double rbp [ 3 ] [ 3 ] )
@@ -5004,17 +4730,15 @@ void eraPmat00 ( double date1 , double date2 , double rbp [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraPmat00`](../astro.lm2#L1408):**
 
 ```lm2
-astro\erfa\eraPmat00(date1 := input_date1; date2 := input_date2; rbp := input_rbp)
+astro\erfa\eraPmat00(input_date1 input_date2 input_rbp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L256)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L256) · [pmat00.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pmat00.c#L13) · [pmat00.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pmat00.c#L16)
 
 
 <a id="method-capi_e13128b09ebee9e1"></a>
@@ -5022,11 +4746,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `rbp` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `rbp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] bias-precession matrix |
 
 ```c
 void eraPmat06 ( double date1 , double date2 , double rbp [ 3 ] [ 3 ] )
@@ -5034,17 +4758,15 @@ void eraPmat06 ( double date1 , double date2 , double rbp [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraPmat06`](../astro.lm2#L1415):**
 
 ```lm2
-astro\erfa\eraPmat06(date1 := input_date1; date2 := input_date2; rbp := input_rbp)
+astro\erfa\eraPmat06(input_date1 input_date2 input_rbp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L257)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L257) · [pmat06.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pmat06.c#L13) · [pmat06.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pmat06.c#L16)
 
 
 <a id="method-capi_431601e72cc80bd3"></a>
@@ -5052,11 +4774,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `rmatp` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] ending date, TT (argument 1 of the source group `date1, date2`). |
+| `date2` | `double` | [in] ending date, TT (argument 2 of the source group `date1, date2`). |
+| `rmatp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] precession matrix, J2000.0 -> date1+date2 |
 
 ```c
 void eraPmat76 ( double date1 , double date2 , double rmatp [ 3 ] [ 3 ] )
@@ -5064,17 +4786,15 @@ void eraPmat76 ( double date1 , double date2 , double rmatp [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraPmat76`](../astro.lm2#L1517):**
 
 ```lm2
-astro\erfa\eraPmat76(date1 := input_date1; date2 := input_date2; rmatp := input_rmatp)
+astro\erfa\eraPmat76(input_date1 input_date2 input_rmatp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L258)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L258) · [pmat76.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pmat76.c#L13) · [pmat76.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pmat76.c#L16)
 
 
 <a id="method-capi_89c0a274ef433bf9"></a>
@@ -5082,11 +4802,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `double [ 3 ]` | Parameter of the source C declaration. |
-| `b` | `double [ 3 ]` | Parameter of the source C declaration. |
-| `amb` | `double [ 3 ]` | Parameter of the source C declaration. |
+| `a` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] first p-vector |
+| `b` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] second p-vector |
+| `amb` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] a - b |
 
 ```c
 void eraPmp ( double a [ 3 ] , double b [ 3 ] , double amb [ 3 ] )
@@ -5094,17 +4814,15 @@ void eraPmp ( double a [ 3 ] , double b [ 3 ] , double amb [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraPmp`](../astro.lm2#L118):**
 
 ```lm2
-astro\erfa\eraPmp(a := input_a; b := input_b; amb := input_amb)
+astro\erfa\eraPmp(input_a input_b input_amb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L505)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L505) · [pmp.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pmp.c#L12) · [pmp.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pmp.c#L16) · [pmp.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pmp.c#L13)
 
 
 <a id="method-capi_9146216701150a2b"></a>
@@ -5112,17 +4830,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rc` | `double` | Parameter of the source C declaration. |
-| `dc` | `double` | Parameter of the source C declaration. |
-| `pr` | `double` | Parameter of the source C declaration. |
-| `pd` | `double` | Parameter of the source C declaration. |
-| `px` | `double` | Parameter of the source C declaration. |
-| `rv` | `double` | Parameter of the source C declaration. |
-| `pmt` | `double` | Parameter of the source C declaration. |
-| `pob` | `double [ 3 ]` | Parameter of the source C declaration. |
-| `pco` | `double [ 3 ]` | Parameter of the source C declaration. |
+| `rc` | `double` | [in] ICRS RA at catalog epoch (radians) |
+| `dc` | `double` | [in] ICRS Dec at catalog epoch (radians) |
+| `pr` | `double` | [in] RA proper motion (radians/year, Note 1) |
+| `pd` | `double` | [in] Dec proper motion (radians/year) |
+| `px` | `double` | [in] parallax (arcsec) |
+| `rv` | `double` | [in] radial velocity (km/s, +ve if receding) |
+| `pmt` | `double` | [in] proper motion time interval (SSB, Julian years) |
+| `pob` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] SSB to observer vector (au) |
+| `pco` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] coordinate direction (BCRS unit vector) |
 
 ```c
 void eraPmpx ( double rc , double dc , double pr , double pd , double px , double rv , double pmt , double pob [ 3 ] , double pco [ 3 ] )
@@ -5130,17 +4848,15 @@ void eraPmpx ( double rc , double dc , double pr , double pd , double px , doubl
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraPmpx`](../astro.lm2#L1909):**
 
 ```lm2
-astro\erfa\eraPmpx(rc := input_rc; dc := input_dc; pr := input_pr; pd := input_pd; px := input_px; rv := input_rv; pmt := input_pmt; pob := input_pob; pco := input_pco)
+astro\erfa\eraPmpx(input_rc input_dc input_pr input_pd input_px input_rv input_pmt input_pob input_pco)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L159)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L159) · [pmpx.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pmpx.c#L15) · [pmpx.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pmpx.c#L24) · [pmpx.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pmpx.c#L17) · [pmpx.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pmpx.c#L20) · [pmpx.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pmpx.c#L21) · [pmpx.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pmpx.c#L16) · [pmpx.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pmpx.c#L18) · [pmpx.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pmpx.c#L19)
 
 
 <a id="method-capi_a03069dffbf7f552"></a>
@@ -5148,24 +4864,24 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ra1` | `double` | Parameter of the source C declaration. |
-| `dec1` | `double` | Parameter of the source C declaration. |
-| `pmr1` | `double` | Parameter of the source C declaration. |
-| `pmd1` | `double` | Parameter of the source C declaration. |
-| `px1` | `double` | Parameter of the source C declaration. |
-| `rv1` | `double` | Parameter of the source C declaration. |
-| `ep1a` | `double` | Parameter of the source C declaration. |
-| `ep1b` | `double` | Parameter of the source C declaration. |
-| `ep2a` | `double` | Parameter of the source C declaration. |
-| `ep2b` | `double` | Parameter of the source C declaration. |
-| `ra2` | `double *` | Parameter of the source C declaration. |
-| `dec2` | `double *` | Parameter of the source C declaration. |
-| `pmr2` | `double *` | Parameter of the source C declaration. |
-| `pmd2` | `double *` | Parameter of the source C declaration. |
-| `px2` | `double *` | Parameter of the source C declaration. |
-| `rv2` | `double *` | Parameter of the source C declaration. |
+| `ra1` | `double` | [in] right ascension (radians), before |
+| `dec1` | `double` | [in] declination (radians), before |
+| `pmr1` | `double` | [in] RA proper motion (radians/year), before |
+| `pmd1` | `double` | [in] Dec proper motion (radians/year), before |
+| `px1` | `double` | [in] parallax (arcseconds), before |
+| `rv1` | `double` | [in] radial velocity (km/s, +ve = receding), before |
+| `ep1a` | `double` | [in] "before" epoch, part A |
+| `ep1b` | `double` | [in] "before" epoch, part B |
+| `ep2a` | `double` | [in] "after" epoch, part A |
+| `ep2b` | `double` | [in] "after" epoch, part B |
+| `ra2` | `@double` | [out] right ascension (radians), after |
+| `dec2` | `@double` | [out] declination (radians), after |
+| `pmr2` | `@double` | [out] RA proper motion (radians/year), after |
+| `pmd2` | `@double` | [out] Dec proper motion (radians/year), after |
+| `px2` | `@double` | [out] parallax (arcseconds), after |
+| `rv2` | `@double` | [out] radial velocity (km/s, +ve = receding), after |
 
 ```c
 int eraPmsafe ( double ra1 , double dec1 , double pmr1 , double pmd1 , double px1 , double rv1 , double ep1a , double ep1b , double ep2a , double ep2b , double * ra2 , double * dec2 , double * pmr2 , double * pmd2 , double * px2 , double * rv2 )
@@ -5173,17 +4889,15 @@ int eraPmsafe ( double ra1 , double dec1 , double pmr1 , double pmd1 , double px
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraPmsafe`](../astro.lm2#L2034):**
 
 ```lm2
-astro\erfa\eraPmsafe(ra1 := input_ra1; dec1 := input_dec1; pmr1 := input_pmr1; pmd1 := input_pmd1; px1 := input_px1; rv1 := input_rv1; ep1a := input_ep1a; ep1b := input_ep1b; ep2a := input_ep2a; ep2b := input_ep2b; ra2 := input_ra2; dec2 := input_dec2; pmr2 := input_pmr2; pmd2 := input_pmd2; px2 := input_px2; rv2 := input_rv2)
+astro\erfa\eraPmsafe(input_ra1 input_dec1 input_pmr1 input_pmd1 input_px1 input_rv1 input_ep1a input_ep1b input_ep2a input_ep2b input_ra2 input_dec2 input_pmr2 input_pmd2 input_px2 input_rv2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L162)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L162) · [pmsafe.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pmsafe.c#L18) · [pmsafe.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pmsafe.c#L30) · [pmsafe.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pmsafe.c#L23) · [pmsafe.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pmsafe.c#L24) · [pmsafe.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pmsafe.c#L25) · [pmsafe.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pmsafe.c#L26) · [pmsafe.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pmsafe.c#L20) · [pmsafe.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pmsafe.c#L32) · [pmsafe.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pmsafe.c#L19) · [pmsafe.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pmsafe.c#L31) · [pmsafe.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pmsafe.c#L21) · [pmsafe.c:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pmsafe.c#L33) · [pmsafe.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pmsafe.c#L17) · [pmsafe.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pmsafe.c#L29) · [pmsafe.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pmsafe.c#L22) · [pmsafe.c:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pmsafe.c#L34)
 
 
 <a id="method-capi_58a213635e1f3c33"></a>
@@ -5191,11 +4905,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `double [ 3 ]` | Parameter of the source C declaration. |
-| `r` | `double *` | Parameter of the source C declaration. |
-| `u` | `double [ 3 ]` | Parameter of the source C declaration. |
+| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] p-vector |
+| `r` | `@double` | [out] modulus |
+| `u` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] unit vector |
 
 ```c
 void eraPn ( double p [ 3 ] , double * r , double u [ 3 ] )
@@ -5203,17 +4917,15 @@ void eraPn ( double p [ 3 ] , double * r , double u [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraPn`](../astro.lm2#L847):**
 
 ```lm2
-astro\erfa\eraPn(p := input_p; r := input_r; u := input_u)
+astro\erfa\eraPn(input_p input_r input_u)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L506)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L506) · [pn.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn.c#L12) · [pn.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn.c#L15) · [pn.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn.c#L16)
 
 
 <a id="method-capi_31173781bb289bc3"></a>
@@ -5221,18 +4933,18 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `dpsi` | `double` | Parameter of the source C declaration. |
-| `deps` | `double` | Parameter of the source C declaration. |
-| `epsa` | `double *` | Parameter of the source C declaration. |
-| `rb` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
-| `rp` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
-| `rbp` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
-| `rn` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
-| `rbpn` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `dpsi` | `double` | [in] nutation (argument 1 of the source group `dpsi, deps`). |
+| `deps` | `double` | [in] nutation (argument 2 of the source group `dpsi, deps`). |
+| `epsa` | `@double` | [out] mean obliquity |
+| `rb` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] frame bias matrix |
+| `rp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] precession matrix |
+| `rbp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] bias-precession matrix |
+| `rn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] nutation matrix |
+| `rbpn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] GCRS-to-true matrix |
 
 ```c
 void eraPn00 ( double date1 , double date2 , double dpsi , double deps , double * epsa , double rb [ 3 ] [ 3 ] , double rp [ 3 ] [ 3 ] , double rbp [ 3 ] [ 3 ] , double rn [ 3 ] [ 3 ] , double rbpn [ 3 ] [ 3 ] )
@@ -5240,17 +4952,15 @@ void eraPn00 ( double date1 , double date2 , double dpsi , double deps , double 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraPn00`](../astro.lm2#L2500):**
 
 ```lm2
-astro\erfa\eraPn00(date1 := input_date1; date2 := input_date2; dpsi := input_dpsi; deps := input_deps; epsa := input_epsa; rb := input_rb; rp := input_rp; rbp := input_rbp; rn := input_rn; rbpn := input_rbpn)
+astro\erfa\eraPn00(input_date1 input_date2 input_dpsi input_deps input_epsa input_rb input_rp input_rbp input_rn input_rbpn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L259)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L259) · [pn00.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn00.c#L17) · [pn00.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn00.c#L18) · [pn00.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn00.c#L21) · [pn00.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn00.c#L22) · [pn00.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn00.c#L24) · [pn00.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn00.c#L26) · [pn00.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn00.c#L25) · [pn00.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn00.c#L23)
 
 
 <a id="method-capi_dd5b54774aeb471d"></a>
@@ -5258,18 +4968,18 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `dpsi` | `double *` | Parameter of the source C declaration. |
-| `deps` | `double *` | Parameter of the source C declaration. |
-| `epsa` | `double *` | Parameter of the source C declaration. |
-| `rb` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
-| `rp` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
-| `rbp` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
-| `rn` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
-| `rbpn` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `dpsi` | `@double` | [out] nutation (argument 1 of the source group `dpsi, deps`). |
+| `deps` | `@double` | [out] nutation (argument 2 of the source group `dpsi, deps`). |
+| `epsa` | `@double` | [out] mean obliquity |
+| `rb` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] frame bias matrix |
+| `rp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] precession matrix |
+| `rbp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] bias-precession matrix |
+| `rn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] nutation matrix |
+| `rbpn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] GCRS-to-true matrix |
 
 ```c
 void eraPn00a ( double date1 , double date2 , double * dpsi , double * deps , double * epsa , double rb [ 3 ] [ 3 ] , double rp [ 3 ] [ 3 ] , double rbp [ 3 ] [ 3 ] , double rn [ 3 ] [ 3 ] , double rbpn [ 3 ] [ 3 ] )
@@ -5277,17 +4987,15 @@ void eraPn00a ( double date1 , double date2 , double * dpsi , double * deps , do
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraPn00a`](../astro.lm2#L3397):**
 
 ```lm2
-astro\erfa\eraPn00a(date1 := input_date1; date2 := input_date2; dpsi := input_dpsi; deps := input_deps; epsa := input_epsa; rb := input_rb; rp := input_rp; rbp := input_rbp; rn := input_rn; rbpn := input_rbpn)
+astro\erfa\eraPn00a(input_date1 input_date2 input_dpsi input_deps input_epsa input_rb input_rp input_rbp input_rn input_rbpn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L263)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L263) · [pn00a.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn00a.c#L17) · [pn00a.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn00a.c#L20) · [pn00a.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn00a.c#L21) · [pn00a.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn00a.c#L22) · [pn00a.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn00a.c#L24) · [pn00a.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn00a.c#L26) · [pn00a.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn00a.c#L25) · [pn00a.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn00a.c#L23)
 
 
 <a id="method-capi_bbfb71eb1e1cf729"></a>
@@ -5295,18 +5003,18 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `dpsi` | `double *` | Parameter of the source C declaration. |
-| `deps` | `double *` | Parameter of the source C declaration. |
-| `epsa` | `double *` | Parameter of the source C declaration. |
-| `rb` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
-| `rp` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
-| `rbp` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
-| `rn` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
-| `rbpn` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `dpsi` | `@double` | [out] nutation (argument 1 of the source group `dpsi, deps`). |
+| `deps` | `@double` | [out] nutation (argument 2 of the source group `dpsi, deps`). |
+| `epsa` | `@double` | [out] mean obliquity |
+| `rb` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] frame bias matrix |
+| `rp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] precession matrix |
+| `rbp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] bias-precession matrix |
+| `rn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] nutation matrix |
+| `rbpn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] GCRS-to-true matrix |
 
 ```c
 void eraPn00b ( double date1 , double date2 , double * dpsi , double * deps , double * epsa , double rb [ 3 ] [ 3 ] , double rp [ 3 ] [ 3 ] , double rbp [ 3 ] [ 3 ] , double rn [ 3 ] [ 3 ] , double rbpn [ 3 ] [ 3 ] )
@@ -5314,17 +5022,15 @@ void eraPn00b ( double date1 , double date2 , double * dpsi , double * deps , do
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraPn00b`](../astro.lm2#L3411):**
 
 ```lm2
-astro\erfa\eraPn00b(date1 := input_date1; date2 := input_date2; dpsi := input_dpsi; deps := input_deps; epsa := input_epsa; rb := input_rb; rp := input_rp; rbp := input_rbp; rn := input_rn; rbpn := input_rbpn)
+astro\erfa\eraPn00b(input_date1 input_date2 input_dpsi input_deps input_epsa input_rb input_rp input_rbp input_rn input_rbpn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L267)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L267) · [pn00b.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn00b.c#L17) · [pn00b.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn00b.c#L20) · [pn00b.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn00b.c#L21) · [pn00b.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn00b.c#L22) · [pn00b.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn00b.c#L24) · [pn00b.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn00b.c#L26) · [pn00b.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn00b.c#L25) · [pn00b.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn00b.c#L23)
 
 
 <a id="method-capi_2b0c4287886e31d5"></a>
@@ -5332,18 +5038,18 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `dpsi` | `double` | Parameter of the source C declaration. |
-| `deps` | `double` | Parameter of the source C declaration. |
-| `epsa` | `double *` | Parameter of the source C declaration. |
-| `rb` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
-| `rp` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
-| `rbp` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
-| `rn` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
-| `rbpn` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `dpsi` | `double` | [in] nutation (argument 1 of the source group `dpsi, deps`). |
+| `deps` | `double` | [in] nutation (argument 2 of the source group `dpsi, deps`). |
+| `epsa` | `@double` | [out] mean obliquity |
+| `rb` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] frame bias matrix |
+| `rp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] precession matrix |
+| `rbp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] bias-precession matrix |
+| `rn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] nutation matrix |
+| `rbpn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] GCRS-to-true matrix |
 
 ```c
 void eraPn06 ( double date1 , double date2 , double dpsi , double deps , double * epsa , double rb [ 3 ] [ 3 ] , double rp [ 3 ] [ 3 ] , double rbp [ 3 ] [ 3 ] , double rn [ 3 ] [ 3 ] , double rbpn [ 3 ] [ 3 ] )
@@ -5351,17 +5057,15 @@ void eraPn06 ( double date1 , double date2 , double dpsi , double deps , double 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraPn06`](../astro.lm2#L2514):**
 
 ```lm2
-astro\erfa\eraPn06(date1 := input_date1; date2 := input_date2; dpsi := input_dpsi; deps := input_deps; epsa := input_epsa; rb := input_rb; rp := input_rp; rbp := input_rbp; rn := input_rn; rbpn := input_rbpn)
+astro\erfa\eraPn06(input_date1 input_date2 input_dpsi input_deps input_epsa input_rb input_rp input_rbp input_rn input_rbpn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L271)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L271) · [pn06.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn06.c#L18) · [pn06.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn06.c#L19) · [pn06.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn06.c#L22) · [pn06.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn06.c#L23) · [pn06.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn06.c#L25) · [pn06.c:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn06.c#L27) · [pn06.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn06.c#L26) · [pn06.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn06.c#L24)
 
 
 <a id="method-capi_f31af7d836933260"></a>
@@ -5369,18 +5073,18 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `dpsi` | `double *` | Parameter of the source C declaration. |
-| `deps` | `double *` | Parameter of the source C declaration. |
-| `epsa` | `double *` | Parameter of the source C declaration. |
-| `rb` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
-| `rp` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
-| `rbp` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
-| `rn` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
-| `rbpn` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `dpsi` | `@double` | [out] nutation (argument 1 of the source group `dpsi, deps`). |
+| `deps` | `@double` | [out] nutation (argument 2 of the source group `dpsi, deps`). |
+| `epsa` | `@double` | [out] mean obliquity |
+| `rb` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] frame bias matrix |
+| `rp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] precession matrix |
+| `rbp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] bias-precession matrix |
+| `rn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] nutation matrix |
+| `rbpn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] GCRS-to-true matrix |
 
 ```c
 void eraPn06a ( double date1 , double date2 , double * dpsi , double * deps , double * epsa , double rb [ 3 ] [ 3 ] , double rp [ 3 ] [ 3 ] , double rbp [ 3 ] [ 3 ] , double rn [ 3 ] [ 3 ] , double rbpn [ 3 ] [ 3 ] )
@@ -5388,17 +5092,15 @@ void eraPn06a ( double date1 , double date2 , double * dpsi , double * deps , do
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraPn06a`](../astro.lm2#L3425):**
 
 ```lm2
-astro\erfa\eraPn06a(date1 := input_date1; date2 := input_date2; dpsi := input_dpsi; deps := input_deps; epsa := input_epsa; rb := input_rb; rp := input_rp; rbp := input_rbp; rn := input_rn; rbpn := input_rbpn)
+astro\erfa\eraPn06a(input_date1 input_date2 input_dpsi input_deps input_epsa input_rb input_rp input_rbp input_rn input_rbpn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L275)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L275) · [pn06a.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn06a.c#L17) · [pn06a.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn06a.c#L20) · [pn06a.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn06a.c#L21) · [pn06a.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn06a.c#L22) · [pn06a.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn06a.c#L24) · [pn06a.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn06a.c#L26) · [pn06a.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn06a.c#L25) · [pn06a.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn06a.c#L23)
 
 
 <a id="method-capi_3a564a5b0ac52a3a"></a>
@@ -5406,11 +5108,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `rbpn` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `rbpn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] bias-precession-nutation matrix |
 
 ```c
 void eraPnm00a ( double date1 , double date2 , double rbpn [ 3 ] [ 3 ] )
@@ -5418,17 +5120,15 @@ void eraPnm00a ( double date1 , double date2 , double rbpn [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraPnm00a`](../astro.lm2#L1427):**
 
 ```lm2
-astro\erfa\eraPnm00a(date1 := input_date1; date2 := input_date2; rbpn := input_rbpn)
+astro\erfa\eraPnm00a(input_date1 input_date2 input_rbpn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L279)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L279) · [pnm00a.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pnm00a.c#L13) · [pnm00a.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pnm00a.c#L16)
 
 
 <a id="method-capi_c3b1c88c57b0326e"></a>
@@ -5436,11 +5136,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `rbpn` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `rbpn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] bias-precession-nutation matrix |
 
 ```c
 void eraPnm00b ( double date1 , double date2 , double rbpn [ 3 ] [ 3 ] )
@@ -5448,17 +5148,15 @@ void eraPnm00b ( double date1 , double date2 , double rbpn [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraPnm00b`](../astro.lm2#L1434):**
 
 ```lm2
-astro\erfa\eraPnm00b(date1 := input_date1; date2 := input_date2; rbpn := input_rbpn)
+astro\erfa\eraPnm00b(input_date1 input_date2 input_rbpn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L280)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L280) · [pnm00b.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pnm00b.c#L13) · [pnm00b.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pnm00b.c#L16)
 
 
 <a id="method-capi_467676fb91f33166"></a>
@@ -5466,11 +5164,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `rnpb` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `rnpb` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] bias-precession-nutation matrix |
 
 ```c
 void eraPnm06a ( double date1 , double date2 , double rnpb [ 3 ] [ 3 ] )
@@ -5478,17 +5176,15 @@ void eraPnm06a ( double date1 , double date2 , double rnpb [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraPnm06a`](../astro.lm2#L1541):**
 
 ```lm2
-astro\erfa\eraPnm06a(date1 := input_date1; date2 := input_date2; rnpb := input_rnpb)
+astro\erfa\eraPnm06a(input_date1 input_date2 input_rnpb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L281)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L281) · [pnm06a.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pnm06a.c#L14) · [pnm06a.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pnm06a.c#L17)
 
 
 <a id="method-capi_bb18df9a705af6c8"></a>
@@ -5496,11 +5192,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `rmatpn` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `rmatpn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] combined precession/nutation matrix |
 
 ```c
 void eraPnm80 ( double date1 , double date2 , double rmatpn [ 3 ] [ 3 ] )
@@ -5508,17 +5204,15 @@ void eraPnm80 ( double date1 , double date2 , double rmatpn [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraPnm80`](../astro.lm2#L1529):**
 
 ```lm2
-astro\erfa\eraPnm80(date1 := input_date1; date2 := input_date2; rmatpn := input_rmatpn)
+astro\erfa\eraPnm80(input_date1 input_date2 input_rmatpn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L282)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L282) · [pnm80.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pnm80.c#L13) · [pnm80.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pnm80.c#L16)
 
 
 <a id="method-capi_630ad5a4c70b413d"></a>
@@ -5526,12 +5220,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `xp` | `double` | Parameter of the source C declaration. |
-| `yp` | `double` | Parameter of the source C declaration. |
-| `sp` | `double` | Parameter of the source C declaration. |
-| `rpom` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `xp` | `double` | [in] coordinates of the pole (radians, Note 1) (argument 1 of the source group `xp, yp`). |
+| `yp` | `double` | [in] coordinates of the pole (radians, Note 1) (argument 2 of the source group `xp, yp`). |
+| `sp` | `double` | [in] the TIO locator s' (radians, Note 2) |
+| `rpom` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] polar-motion matrix |
 
 ```c
 void eraPom00 ( double xp , double yp , double sp , double rpom [ 3 ] [ 3 ] )
@@ -5539,17 +5233,15 @@ void eraPom00 ( double xp , double yp , double sp , double rpom [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraPom00`](../astro.lm2#L1691):**
 
 ```lm2
-astro\erfa\eraPom00(xp := input_xp; yp := input_yp; sp := input_sp; rpom := input_rpom)
+astro\erfa\eraPom00(input_xp input_yp input_sp input_rpom)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L283)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L283) · [pom00.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pom00.c#L16) · [pom00.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pom00.c#L13) · [pom00.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pom00.c#L12)
 
 
 <a id="method-capi_5aea49dd05f0f6a2"></a>
@@ -5557,11 +5249,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `double [ 3 ]` | Parameter of the source C declaration. |
-| `b` | `double [ 3 ]` | Parameter of the source C declaration. |
-| `apb` | `double [ 3 ]` | Parameter of the source C declaration. |
+| `a` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] first p-vector |
+| `b` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] second p-vector |
+| `apb` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] a + b |
 
 ```c
 void eraPpp ( double a [ 3 ] , double b [ 3 ] , double apb [ 3 ] )
@@ -5569,17 +5261,15 @@ void eraPpp ( double a [ 3 ] , double b [ 3 ] , double apb [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraPpp`](../astro.lm2#L130):**
 
 ```lm2
-astro\erfa\eraPpp(a := input_a; b := input_b; apb := input_apb)
+astro\erfa\eraPpp(input_a input_b input_apb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L507)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L507) · [ppp.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ppp.c#L12) · [ppp.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ppp.c#L16) · [ppp.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ppp.c#L13)
 
 
 <a id="method-capi_14a5de8fcc65b38e"></a>
@@ -5587,12 +5277,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `double [ 3 ]` | Parameter of the source C declaration. |
-| `s` | `double` | Parameter of the source C declaration. |
-| `b` | `double [ 3 ]` | Parameter of the source C declaration. |
-| `apsb` | `double [ 3 ]` | Parameter of the source C declaration. |
+| `a` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] first p-vector |
+| `s` | `double` | [in] scalar (multiplier for b) |
+| `b` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] second p-vector |
+| `apsb` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] a + s*b |
 
 ```c
 void eraPpsp ( double a [ 3 ] , double s , double b [ 3 ] , double apsb [ 3 ] )
@@ -5600,17 +5290,15 @@ void eraPpsp ( double a [ 3 ] , double s , double b [ 3 ] , double apsb [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraPpsp`](../astro.lm2#L834):**
 
 ```lm2
-astro\erfa\eraPpsp(a := input_a; s := input_s; b := input_b; apsb := input_apsb)
+astro\erfa\eraPpsp(input_a input_s input_b input_apsb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L508)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L508) · [ppsp.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ppsp.c#L12) · [ppsp.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ppsp.c#L17) · [ppsp.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ppsp.c#L14) · [ppsp.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ppsp.c#L13)
 
 
 <a id="method-capi_b711333f615992c4"></a>
@@ -5618,12 +5306,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `dpsipr` | `double *` | Parameter of the source C declaration. |
-| `depspr` | `double *` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `dpsipr` | `@double` | [out] precession corrections (argument 1 of the source group `dpsipr, depspr`). |
+| `depspr` | `@double` | [out] precession corrections (argument 2 of the source group `dpsipr, depspr`). |
 
 ```c
 void eraPr00 ( double date1 , double date2 , double * dpsipr , double * depspr )
@@ -5631,17 +5319,15 @@ void eraPr00 ( double date1 , double date2 , double * dpsipr , double * depspr )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraPr00`](../astro.lm2#L3156):**
 
 ```lm2
-astro\erfa\eraPr00(date1 := input_date1; date2 := input_date2; dpsipr := input_dpsipr; depspr := input_depspr)
+astro\erfa\eraPr00(input_date1 input_date2 input_dpsipr input_depspr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L284)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L284) · [pr00.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pr00.c#L14) · [pr00.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pr00.c#L17)
 
 
 <a id="method-capi_53ae70c91e9d5979"></a>
@@ -5649,15 +5335,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date01` | `double` | Parameter of the source C declaration. |
-| `date02` | `double` | Parameter of the source C declaration. |
-| `date11` | `double` | Parameter of the source C declaration. |
-| `date12` | `double` | Parameter of the source C declaration. |
-| `zeta` | `double *` | Parameter of the source C declaration. |
-| `z` | `double *` | Parameter of the source C declaration. |
-| `theta` | `double *` | Parameter of the source C declaration. |
+| `date01` | `double` | [in] TDB starting date (argument 1 of the source group `date01, date02`). |
+| `date02` | `double` | [in] TDB starting date (argument 2 of the source group `date01, date02`). |
+| `date11` | `double` | [in] TDB ending date (argument 1 of the source group `date11, date12`). |
+| `date12` | `double` | [in] TDB ending date (argument 2 of the source group `date11, date12`). |
+| `zeta` | `@double` | [out] 1st rotation: radians cw around z |
+| `z` | `@double` | [out] 3rd rotation: radians cw around z |
+| `theta` | `@double` | [out] 2nd rotation: radians ccw around y |
 
 ```c
 void eraPrec76 ( double date01 , double date02 , double date11 , double date12 , double * zeta , double * z , double * theta )
@@ -5665,17 +5351,15 @@ void eraPrec76 ( double date01 , double date02 , double date11 , double date12 ,
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraPrec76`](../astro.lm2#L2664):**
 
 ```lm2
-astro\erfa\eraPrec76(date01 := input_date01; date02 := input_date02; date11 := input_date11; date12 := input_date12; zeta := input_zeta; z := input_z; theta := input_theta)
+astro\erfa\eraPrec76(input_date01 input_date02 input_date11 input_date12 input_zeta input_z input_theta)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L286)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L286) · [prec76.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/prec76.c#L18) · [prec76.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/prec76.c#L19) · [prec76.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/prec76.c#L24) · [prec76.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/prec76.c#L23) · [prec76.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/prec76.c#L22)
 
 
 <a id="method-capi_ccea65c4d349e75f"></a>
@@ -5683,10 +5367,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pv` | `double [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
-| `p` | `double [ 3 ]` | Parameter of the source C declaration. |
+| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] pv-vector |
+| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] p-vector |
 
 ```c
 void eraPv2p ( double pv [ 2 ] [ 3 ] , double p [ 3 ] )
@@ -5694,17 +5378,15 @@ void eraPv2p ( double pv [ 2 ] [ 3 ] , double p [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraPv2p`](../astro.lm2#L552):**
 
 ```lm2
-astro\erfa\eraPv2p(pv := input_pv; p := input_p)
+astro\erfa\eraPv2p(input_pv input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L462)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L462) · [pv2p.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pv2p.c#L15) · [pv2p.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pv2p.c#L12)
 
 
 <a id="method-capi_72c52fa57a85e345"></a>
@@ -5712,15 +5394,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pv` | `double [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
-| `theta` | `double *` | Parameter of the source C declaration. |
-| `phi` | `double *` | Parameter of the source C declaration. |
-| `r` | `double *` | Parameter of the source C declaration. |
-| `td` | `double *` | Parameter of the source C declaration. |
-| `pd` | `double *` | Parameter of the source C declaration. |
-| `rd` | `double *` | Parameter of the source C declaration. |
+| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] pv-vector |
+| `theta` | `@double` | [out] longitude angle (radians) |
+| `phi` | `@double` | [out] latitude angle (radians) |
+| `r` | `@double` | [out] radial distance |
+| `td` | `@double` | [out] rate of change of theta |
+| `pd` | `@double` | [out] rate of change of phi |
+| `rd` | `@double` | [out] rate of change of r |
 
 ```c
 void eraPv2s ( double pv [ 2 ] [ 3 ] , double * theta , double * phi , double * r , double * td , double * pd , double * rd )
@@ -5728,17 +5410,15 @@ void eraPv2s ( double pv [ 2 ] [ 3 ] , double * theta , double * phi , double * 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraPv2s`](../astro.lm2#L608):**
 
 ```lm2
-astro\erfa\eraPv2s(pv := input_pv; theta := input_theta; phi := input_phi; r := input_r; td := input_td; pd := input_pd; rd := input_rd)
+astro\erfa\eraPv2s(input_pv input_theta input_phi input_r input_td input_pd input_rd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:493](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L493)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:493](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L493) · [pv2s.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pv2s.c#L21) · [pv2s.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pv2s.c#L18) · [pv2s.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pv2s.c#L14) · [pv2s.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pv2s.c#L19) · [pv2s.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pv2s.c#L22) · [pv2s.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pv2s.c#L20) · [pv2s.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pv2s.c#L17)
 
 
 <a id="method-capi_924e83b3e06c27a0"></a>
@@ -5746,11 +5426,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `double [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
-| `b` | `double [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
-| `adb` | `double [ 2 ]` | Parameter of the source C declaration. |
+| `a` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] first pv-vector |
+| `b` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] second pv-vector |
+| `adb` | `c.lmx_science_extra_erfa_double_2_94299801b3` | [out] a . b (see note) |
 
 ```c
 void eraPvdpv ( double a [ 2 ] [ 3 ] , double b [ 2 ] [ 3 ] , double adb [ 2 ] )
@@ -5758,17 +5438,15 @@ void eraPvdpv ( double a [ 2 ] [ 3 ] , double b [ 2 ] [ 3 ] , double adb [ 2 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraPvdpv`](../astro.lm2#L565):**
 
 ```lm2
-astro\erfa\eraPvdpv(a := input_a; b := input_b; adb := input_adb)
+astro\erfa\eraPvdpv(input_a input_b input_adb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L509)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L509) · [pvdpv.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pvdpv.c#L12) · [pvdpv.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pvdpv.c#L16) · [pvdpv.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pvdpv.c#L13)
 
 
 <a id="method-capi_f30f3d104f504308"></a>
@@ -5776,11 +5454,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pv` | `double [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
-| `r` | `double *` | Parameter of the source C declaration. |
-| `s` | `double *` | Parameter of the source C declaration. |
+| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] pv-vector |
+| `r` | `@double` | [out] modulus of position component |
+| `s` | `@double` | [out] modulus of velocity component |
 
 ```c
 void eraPvm ( double pv [ 2 ] [ 3 ] , double * r , double * s )
@@ -5788,17 +5466,15 @@ void eraPvm ( double pv [ 2 ] [ 3 ] , double * r , double * s )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraPvm`](../astro.lm2#L621):**
 
 ```lm2
-astro\erfa\eraPvm(pv := input_pv; r := input_r; s := input_s)
+astro\erfa\eraPvm(input_pv input_r input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L510)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L510) · [pvm.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pvm.c#L12) · [pvm.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pvm.c#L15) · [pvm.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pvm.c#L16)
 
 
 <a id="method-capi_1650c429e91e1fce"></a>
@@ -5806,11 +5482,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `double [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
-| `b` | `double [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
-| `amb` | `double [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
+| `a` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] first pv-vector |
+| `b` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] second pv-vector |
+| `amb` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] a - b |
 
 ```c
 void eraPvmpv ( double a [ 2 ] [ 3 ] , double b [ 2 ] [ 3 ] , double amb [ 2 ] [ 3 ] )
@@ -5818,17 +5494,15 @@ void eraPvmpv ( double a [ 2 ] [ 3 ] , double b [ 2 ] [ 3 ] , double amb [ 2 ] [
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraPvmpv`](../astro.lm2#L15):**
 
 ```lm2
-astro\erfa\eraPvmpv(a := input_a; b := input_b; amb := input_amb)
+astro\erfa\eraPvmpv(input_a input_b input_amb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L511)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L511) · [pvmpv.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pvmpv.c#L12) · [pvmpv.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pvmpv.c#L16) · [pvmpv.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pvmpv.c#L13)
 
 
 <a id="method-capi_fc091eb467fb53e6"></a>
@@ -5836,11 +5510,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `double [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
-| `b` | `double [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
-| `apb` | `double [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
+| `a` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] first pv-vector |
+| `b` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] second pv-vector |
+| `apb` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] a + b |
 
 ```c
 void eraPvppv ( double a [ 2 ] [ 3 ] , double b [ 2 ] [ 3 ] , double apb [ 2 ] [ 3 ] )
@@ -5848,17 +5522,15 @@ void eraPvppv ( double a [ 2 ] [ 3 ] , double b [ 2 ] [ 3 ] , double apb [ 2 ] [
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraPvppv`](../astro.lm2#L27):**
 
 ```lm2
-astro\erfa\eraPvppv(a := input_a; b := input_b; apb := input_apb)
+astro\erfa\eraPvppv(input_a input_b input_apb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L512)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L512) · [pvppv.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pvppv.c#L12) · [pvppv.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pvppv.c#L16) · [pvppv.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pvppv.c#L13)
 
 
 <a id="method-capi_247e308844c15175"></a>
@@ -5866,15 +5538,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pv` | `double [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
-| `ra` | `double *` | Parameter of the source C declaration. |
-| `dec` | `double *` | Parameter of the source C declaration. |
-| `pmr` | `double *` | Parameter of the source C declaration. |
-| `pmd` | `double *` | Parameter of the source C declaration. |
-| `px` | `double *` | Parameter of the source C declaration. |
-| `rv` | `double *` | Parameter of the source C declaration. |
+| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] pv-vector (au, au/day) |
+| `ra` | `@double` | [out] right ascension (radians) |
+| `dec` | `@double` | [out] declination (radians) |
+| `pmr` | `@double` | [out] RA proper motion (radians/year) |
+| `pmd` | `@double` | [out] Dec proper motion (radians/year) |
+| `px` | `@double` | [out] parallax (arcsec) |
+| `rv` | `@double` | [out] radial velocity (km/s, positive = receding) |
 
 ```c
 int eraPvstar ( double pv [ 2 ] [ 3 ] , double * ra , double * dec , double * pmr , double * pmd , double * px , double * rv )
@@ -5884,15 +5556,15 @@ Astronomy/SpaceMotion
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraPvstar`](../astro.lm2#L588):**
 
 ```lm2
-astro\erfa\eraPvstar(pv := input_pv; ra := input_ra; dec := input_dec; pmr := input_pmr; pmd := input_pmd; px := input_px; rv := input_rv)
+astro\erfa\eraPvstar(input_pv input_ra input_dec input_pmr input_pmd input_px input_rv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L321) · [erfa.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L322)
+Source: [erfa.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L321) · [erfa.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L322) · [pvstar.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pvstar.c#L18) · [pvstar.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pvstar.c#L20) · [pvstar.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pvstar.c#L19) · [pvstar.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pvstar.c#L14) · [pvstar.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pvstar.c#L21) · [pvstar.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pvstar.c#L17) · [pvstar.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pvstar.c#L22)
 
 
 <a id="method-capi_6f80fdd849af0442"></a>
@@ -5900,16 +5572,16 @@ Source: [erfa.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `elong` | `double` | Parameter of the source C declaration. |
-| `phi` | `double` | Parameter of the source C declaration. |
-| `height` | `double` | Parameter of the source C declaration. |
-| `xp` | `double` | Parameter of the source C declaration. |
-| `yp` | `double` | Parameter of the source C declaration. |
-| `sp` | `double` | Parameter of the source C declaration. |
-| `theta` | `double` | Parameter of the source C declaration. |
-| `pv` | `double [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
+| `elong` | `double` | [in] longitude (radians, east +ve, Note 1) |
+| `phi` | `double` | [in] latitude (geodetic, radians, Note 1) |
+| `height` | `double` | [in] height above ref. ellipsoid (geodetic, m) |
+| `xp` | `double` | [in] coordinates of the pole (radians, Note 2) (argument 1 of the source group `xp, yp`). |
+| `yp` | `double` | [in] coordinates of the pole (radians, Note 2) (argument 2 of the source group `xp, yp`). |
+| `sp` | `double` | [in] the TIO locator s' (radians, Note 2) |
+| `theta` | `double` | [in] Earth rotation angle (radians, Note 3) |
+| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] position/velocity vector (m, m/s, CIRS) |
 
 ```c
 void eraPvtob ( double elong , double phi , double height , double xp , double yp , double sp , double theta , double pv [ 2 ] [ 3 ] )
@@ -5917,17 +5589,15 @@ void eraPvtob ( double elong , double phi , double height , double xp , double y
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraPvtob`](../astro.lm2#L1884):**
 
 ```lm2
-astro\erfa\eraPvtob(elong := input_elong; phi := input_phi; height := input_height; xp := input_xp; yp := input_yp; sp := input_sp; theta := input_theta; pv := input_pv)
+astro\erfa\eraPvtob(input_elong input_phi input_height input_xp input_yp input_sp input_theta input_pv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L167)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L167) · [pvtob.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pvtob.c#L15) · [pvtob.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pvtob.c#L17) · [pvtob.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pvtob.c#L16) · [pvtob.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pvtob.c#L23) · [pvtob.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pvtob.c#L19) · [pvtob.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pvtob.c#L20) · [pvtob.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pvtob.c#L18)
 
 
 <a id="method-capi_6255a08c7a492a19"></a>
@@ -5935,11 +5605,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dt` | `double` | Parameter of the source C declaration. |
-| `pv` | `double [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
-| `upv` | `double [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
+| `dt` | `double` | [in] time interval |
+| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] pv-vector |
+| `upv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] p updated, v unchanged |
 
 ```c
 void eraPvu ( double dt , double pv [ 2 ] [ 3 ] , double upv [ 2 ] [ 3 ] )
@@ -5947,17 +5617,15 @@ void eraPvu ( double dt , double pv [ 2 ] [ 3 ] , double upv [ 2 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraPvu`](../astro.lm2#L1107):**
 
 ```lm2
-astro\erfa\eraPvu(dt := input_dt; pv := input_pv; upv := input_upv)
+astro\erfa\eraPvu(input_dt input_pv input_upv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L513)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L513) · [pvu.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pvu.c#L12) · [pvu.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pvu.c#L13) · [pvu.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pvu.c#L16)
 
 
 <a id="method-capi_173cbac2f675ecbe"></a>
@@ -5965,11 +5633,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dt` | `double` | Parameter of the source C declaration. |
-| `pv` | `double [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
-| `p` | `double [ 3 ]` | Parameter of the source C declaration. |
+| `dt` | `double` | [in] time interval |
+| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] pv-vector |
+| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] p-vector |
 
 ```c
 void eraPvup ( double dt , double pv [ 2 ] [ 3 ] , double p [ 3 ] )
@@ -5977,17 +5645,15 @@ void eraPvup ( double dt , double pv [ 2 ] [ 3 ] , double p [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraPvup`](../astro.lm2#L1094):**
 
 ```lm2
-astro\erfa\eraPvup(dt := input_dt; pv := input_pv; p := input_p)
+astro\erfa\eraPvup(input_dt input_pv input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L514)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L514) · [pvup.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pvup.c#L12) · [pvup.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pvup.c#L16) · [pvup.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pvup.c#L13)
 
 
 <a id="method-capi_62a289c32c42fc7f"></a>
@@ -5995,11 +5661,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `double [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
-| `b` | `double [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
-| `axb` | `double [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
+| `a` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] first pv-vector |
+| `b` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] second pv-vector |
+| `axb` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] a x b |
 
 ```c
 void eraPvxpv ( double a [ 2 ] [ 3 ] , double b [ 2 ] [ 3 ] , double axb [ 2 ] [ 3 ] )
@@ -6007,17 +5673,15 @@ void eraPvxpv ( double a [ 2 ] [ 3 ] , double b [ 2 ] [ 3 ] , double axb [ 2 ] [
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraPvxpv`](../astro.lm2#L39):**
 
 ```lm2
-astro\erfa\eraPvxpv(a := input_a; b := input_b; axb := input_axb)
+astro\erfa\eraPvxpv(input_a input_b input_axb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L515)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L515) · [pvxpv.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pvxpv.c#L12) · [pvxpv.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pvxpv.c#L16) · [pvxpv.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pvxpv.c#L13)
 
 
 <a id="method-capi_914b5519b824f9c3"></a>
@@ -6025,11 +5689,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `double [ 3 ]` | Parameter of the source C declaration. |
-| `b` | `double [ 3 ]` | Parameter of the source C declaration. |
-| `axb` | `double [ 3 ]` | Parameter of the source C declaration. |
+| `a` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] first p-vector |
+| `b` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] second p-vector |
+| `axb` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] a x b |
 
 ```c
 void eraPxp ( double a [ 3 ] , double b [ 3 ] , double axb [ 3 ] )
@@ -6037,17 +5701,15 @@ void eraPxp ( double a [ 3 ] , double b [ 3 ] , double axb [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraPxp`](../astro.lm2#L142):**
 
 ```lm2
-astro\erfa\eraPxp(a := input_a; b := input_b; axb := input_axb)
+astro\erfa\eraPxp(input_a input_b input_axb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L516)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L516) · [pxp.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pxp.c#L12) · [pxp.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pxp.c#L16) · [pxp.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pxp.c#L13)
 
 
 <a id="method-capi_b00c1b2a57321d9b"></a>
@@ -6055,14 +5717,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `phpa` | `double` | Parameter of the source C declaration. |
-| `tc` | `double` | Parameter of the source C declaration. |
-| `rh` | `double` | Parameter of the source C declaration. |
-| `wl` | `double` | Parameter of the source C declaration. |
-| `refa` | `double *` | Parameter of the source C declaration. |
-| `refb` | `double *` | Parameter of the source C declaration. |
+| `phpa` | `double` | [in] pressure at the observer (hPa = millibar) |
+| `tc` | `double` | [in] ambient temperature at the observer (deg C) |
+| `rh` | `double` | [in] relative humidity at the observer (range 0-1) |
+| `wl` | `double` | [in] wavelength (micrometers) |
+| `refa` | `@double` | [out] tan Z coefficient (radians) |
+| `refb` | `@double` | [out] tan^3 Z coefficient (radians) |
 
 ```c
 void eraRefco ( double phpa , double tc , double rh , double wl , double * refa , double * refb )
@@ -6070,17 +5732,15 @@ void eraRefco ( double phpa , double tc , double rh , double wl , double * refa 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraRefco`](../astro.lm2#L2607):**
 
 ```lm2
-astro\erfa\eraRefco(phpa := input_phpa; tc := input_tc; rh := input_rh; wl := input_wl; refa := input_refa; refb := input_refb)
+astro\erfa\eraRefco(input_phpa input_tc input_rh input_wl input_refa input_refb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L169)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L169) · [refco.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/refco.c#L19) · [refco.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/refco.c#L25) · [refco.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/refco.c#L26) · [refco.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/refco.c#L21) · [refco.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/refco.c#L20) · [refco.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/refco.c#L22)
 
 
 <a id="method-capi_0003c13aa1446c24"></a>
@@ -6088,10 +5748,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
-| `w` | `double [ 3 ]` | Parameter of the source C declaration. |
+| `r` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] rotation matrix |
+| `w` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] rotation vector |
 
 ```c
 void eraRm2v ( double r [ 3 ] [ 3 ] , double w [ 3 ] )
@@ -6101,15 +5761,15 @@ VectorMatrix/RotationVectors
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraRm2v`](../astro.lm2#L643):**
 
 ```lm2
-astro\erfa\eraRm2v(r := input_r; w := input_w)
+astro\erfa\eraRm2v(input_r input_w)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L480) · [erfa.h:481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L481)
+Source: [erfa.h:480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L480) · [erfa.h:481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L481) · [rm2v.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/rm2v.c#L12) · [rm2v.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/rm2v.c#L15)
 
 
 <a id="method-capi_1aad26e2bf9fe3b5"></a>
@@ -6117,10 +5777,10 @@ Source: [erfa.h:480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `w` | `double [ 3 ]` | Parameter of the source C declaration. |
-| `r` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `w` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] rotation vector |
+| `r` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] rotation matrix |
 
 ```c
 void eraRv2m ( double w [ 3 ] , double r [ 3 ] [ 3 ] )
@@ -6128,17 +5788,15 @@ void eraRv2m ( double w [ 3 ] , double r [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraRv2m`](../astro.lm2#L759):**
 
 ```lm2
-astro\erfa\eraRv2m(w := input_w; r := input_r)
+astro\erfa\eraRv2m(input_w input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L482)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L482) · [rv2m.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/rv2m.c#L15) · [rv2m.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/rv2m.c#L12)
 
 
 <a id="method-capi_ffafccf0aa489ca5"></a>
@@ -6146,10 +5804,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `phi` | `double` | Parameter of the source C declaration. |
-| `r` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `phi` | `double` | [in] angle (radians) |
+| `r` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in,out] r-matrix, rotated |
 
 ```c
 void eraRx ( double phi , double r [ 3 ] [ 3 ] )
@@ -6159,15 +5817,15 @@ VectorMatrix/BuildRotations
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraRx`](../astro.lm2#L1161):**
 
 ```lm2
-astro\erfa\eraRx(phi := input_phi; r := input_r)
+astro\erfa\eraRx(input_phi input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L452) · [erfa.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L453)
+Source: [erfa.h:452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L452) · [erfa.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L453) · [rx.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/rx.c#L12) · [rx.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/rx.c#L15)
 
 
 <a id="method-capi_13a0b2a5781299af"></a>
@@ -6175,11 +5833,11 @@ Source: [erfa.h:452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
-| `p` | `double [ 3 ]` | Parameter of the source C declaration. |
-| `rp` | `double [ 3 ]` | Parameter of the source C declaration. |
+| `r` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] r-matrix |
+| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] p-vector |
+| `rp` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] r * p |
 
 ```c
 void eraRxp ( double r [ 3 ] [ 3 ] , double p [ 3 ] , double rp [ 3 ] )
@@ -6189,15 +5847,15 @@ VectorMatrix/MatrixVectorProducts
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraRxp`](../astro.lm2#L682):**
 
 ```lm2
-astro\erfa\eraRxp(r := input_r; p := input_p; rp := input_rp)
+astro\erfa\eraRxp(input_r input_p input_rp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L474) · [erfa.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L475)
+Source: [erfa.h:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L474) · [erfa.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L475) · [rxp.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/rxp.c#L13) · [rxp.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/rxp.c#L12) · [rxp.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/rxp.c#L16)
 
 
 <a id="method-capi_d4b1dfb196dac001"></a>
@@ -6205,11 +5863,11 @@ Source: [erfa.h:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
-| `pv` | `double [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
-| `rpv` | `double [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
+| `r` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] r-matrix |
+| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] pv-vector |
+| `rpv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] r * pv |
 
 ```c
 void eraRxpv ( double r [ 3 ] [ 3 ] , double pv [ 2 ] [ 3 ] , double rpv [ 2 ] [ 3 ] )
@@ -6217,17 +5875,15 @@ void eraRxpv ( double r [ 3 ] [ 3 ] , double pv [ 2 ] [ 3 ] , double rpv [ 2 ] [
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraRxpv`](../astro.lm2#L656):**
 
 ```lm2
-astro\erfa\eraRxpv(r := input_r; pv := input_pv; rpv := input_rpv)
+astro\erfa\eraRxpv(input_r input_pv input_rpv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L476)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L476) · [rxpv.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/rxpv.c#L13) · [rxpv.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/rxpv.c#L12) · [rxpv.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/rxpv.c#L16)
 
 
 <a id="method-capi_9d724135dc16fb82"></a>
@@ -6235,11 +5891,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
-| `b` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
-| `atb` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `a` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] first r-matrix |
+| `b` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] second r-matrix |
+| `atb` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] a * b |
 
 ```c
 void eraRxr ( double a [ 3 ] [ 3 ] , double b [ 3 ] [ 3 ] , double atb [ 3 ] [ 3 ] )
@@ -6249,15 +5905,15 @@ VectorMatrix/MatrixOps
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraRxr`](../astro.lm2#L71):**
 
 ```lm2
-astro\erfa\eraRxr(a := input_a; b := input_b; atb := input_atb)
+astro\erfa\eraRxr(input_a input_b input_atb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L470) · [erfa.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L471)
+Source: [erfa.h:470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L470) · [erfa.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L471) · [rxr.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/rxr.c#L12) · [rxr.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/rxr.c#L16) · [rxr.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/rxr.c#L13)
 
 
 <a id="method-capi_2878fa4197ef9687"></a>
@@ -6265,10 +5921,10 @@ Source: [erfa.h:470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `theta` | `double` | Parameter of the source C declaration. |
-| `r` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `theta` | `double` | [in] angle (radians) |
+| `r` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in,out] r-matrix, rotated |
 
 ```c
 void eraRy ( double theta , double r [ 3 ] [ 3 ] )
@@ -6276,17 +5932,15 @@ void eraRy ( double theta , double r [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraRy`](../astro.lm2#L1181):**
 
 ```lm2
-astro\erfa\eraRy(theta := input_theta; r := input_r)
+astro\erfa\eraRy(input_theta input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L454)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L454) · [ry.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ry.c#L15) · [ry.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ry.c#L12)
 
 
 <a id="method-capi_7af55ce6e6145a79"></a>
@@ -6294,10 +5948,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `psi` | `double` | Parameter of the source C declaration. |
-| `r` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `psi` | `double` | [in] angle (radians) |
+| `r` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in,out] r-matrix, rotated |
 
 ```c
 void eraRz ( double psi , double r [ 3 ] [ 3 ] )
@@ -6305,17 +5959,15 @@ void eraRz ( double psi , double r [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraRz`](../astro.lm2#L1171):**
 
 ```lm2
-astro\erfa\eraRz(psi := input_psi; r := input_r)
+astro\erfa\eraRz(input_psi input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L455)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L455) · [rz.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/rz.c#L12) · [rz.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/rz.c#L15)
 
 
 <a id="method-capi_621d64311cdf694a"></a>
@@ -6323,12 +5975,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `x` | `double` | Parameter of the source C declaration. |
-| `y` | `double` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `x` | `double` | [in] CIP coordinates (argument 1 of the source group `x, y`). |
+| `y` | `double` | [in] CIP coordinates (argument 2 of the source group `x, y`). |
 
 ```c
 double eraS00 ( double date1 , double date2 , double x , double y )
@@ -6336,17 +5988,15 @@ double eraS00 ( double date1 , double date2 , double x , double y )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraS00`](../astro.lm2#L360):**
 
 ```lm2
-astro\erfa\eraS00(date1 := input_date1; date2 := input_date2; x := input_x; y := input_y)
+astro\erfa\eraS00(input_date1 input_date2 input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L289)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L289) · [s00.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/s00.c#L15) · [s00.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/s00.c#L16)
 
 
 <a id="method-capi_0afe551e5626306b"></a>
@@ -6354,10 +6004,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 
 ```c
 double eraS00a ( double date1 , double date2 )
@@ -6365,17 +6015,15 @@ double eraS00a ( double date1 , double date2 )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraS00a`](../astro.lm2#L292):**
 
 ```lm2
-astro\erfa\eraS00a(date1 := input_date1; date2 := input_date2)
+astro\erfa\eraS00a(input_date1 input_date2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L290)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L290) · [s00a.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/s00a.c#L14)
 
 
 <a id="method-capi_3ff6f16c46bab0df"></a>
@@ -6383,10 +6031,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 
 ```c
 double eraS00b ( double date1 , double date2 )
@@ -6394,17 +6042,15 @@ double eraS00b ( double date1 , double date2 )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraS00b`](../astro.lm2#L298):**
 
 ```lm2
-astro\erfa\eraS00b(date1 := input_date1; date2 := input_date2)
+astro\erfa\eraS00b(input_date1 input_date2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L291)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L291) · [s00b.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/s00b.c#L14)
 
 
 <a id="method-capi_7dfbcb94d5e76607"></a>
@@ -6412,12 +6058,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `x` | `double` | Parameter of the source C declaration. |
-| `y` | `double` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `x` | `double` | [in] CIP coordinates (argument 1 of the source group `x, y`). |
+| `y` | `double` | [in] CIP coordinates (argument 2 of the source group `x, y`). |
 
 ```c
 double eraS06 ( double date1 , double date2 , double x , double y )
@@ -6425,17 +6071,15 @@ double eraS06 ( double date1 , double date2 , double x , double y )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraS06`](../astro.lm2#L368):**
 
 ```lm2
-astro\erfa\eraS06(date1 := input_date1; date2 := input_date2; x := input_x; y := input_y)
+astro\erfa\eraS06(input_date1 input_date2 input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L292)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L292) · [s06.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/s06.c#L15) · [s06.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/s06.c#L16)
 
 
 <a id="method-capi_0ca2aeb745da2c50"></a>
@@ -6443,10 +6087,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 
 ```c
 double eraS06a ( double date1 , double date2 )
@@ -6454,17 +6098,15 @@ double eraS06a ( double date1 , double date2 )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraS06a`](../astro.lm2#L304):**
 
 ```lm2
-astro\erfa\eraS06a(date1 := input_date1; date2 := input_date2)
+astro\erfa\eraS06a(input_date1 input_date2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L293)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L293) · [s06a.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/s06a.c#L14)
 
 
 <a id="method-capi_00e949a4d10d7562"></a>
@@ -6472,11 +6114,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `theta` | `double` | Parameter of the source C declaration. |
-| `phi` | `double` | Parameter of the source C declaration. |
-| `c` | `double [ 3 ]` | Parameter of the source C declaration. |
+| `theta` | `double` | [in] longitude angle (radians) |
+| `phi` | `double` | [in] latitude angle (radians) |
+| `c` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] direction cosines |
 
 ```c
 void eraS2c ( double theta , double phi , double c [ 3 ] )
@@ -6484,17 +6126,15 @@ void eraS2c ( double theta , double phi , double c [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraS2c`](../astro.lm2#L1595):**
 
 ```lm2
-astro\erfa\eraS2c(theta := input_theta; phi := input_phi; c := input_c)
+astro\erfa\eraS2c(input_theta input_phi input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L496)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L496) · [s2c.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/s2c.c#L16) · [s2c.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/s2c.c#L13) · [s2c.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/s2c.c#L12)
 
 
 <a id="method-capi_3c83e5d66dd6caa0"></a>
@@ -6502,12 +6142,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `theta` | `double` | Parameter of the source C declaration. |
-| `phi` | `double` | Parameter of the source C declaration. |
-| `r` | `double` | Parameter of the source C declaration. |
-| `p` | `double [ 3 ]` | Parameter of the source C declaration. |
+| `theta` | `double` | [in] longitude angle (radians) |
+| `phi` | `double` | [in] latitude angle (radians) |
+| `r` | `double` | [in] radial distance |
+| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] Cartesian coordinates |
 
 ```c
 void eraS2p ( double theta , double phi , double r , double p [ 3 ] )
@@ -6515,17 +6155,15 @@ void eraS2p ( double theta , double phi , double r , double p [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraS2p`](../astro.lm2#L1706):**
 
 ```lm2
-astro\erfa\eraS2p(theta := input_theta; phi := input_phi; r := input_r; p := input_p)
+astro\erfa\eraS2p(input_theta input_phi input_r input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:497](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L497)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:497](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L497) · [s2p.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/s2p.c#L17) · [s2p.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/s2p.c#L13) · [s2p.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/s2p.c#L14) · [s2p.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/s2p.c#L12)
 
 
 <a id="method-capi_b60d234589f2793a"></a>
@@ -6533,15 +6171,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `theta` | `double` | Parameter of the source C declaration. |
-| `phi` | `double` | Parameter of the source C declaration. |
-| `r` | `double` | Parameter of the source C declaration. |
-| `td` | `double` | Parameter of the source C declaration. |
-| `pd` | `double` | Parameter of the source C declaration. |
-| `rd` | `double` | Parameter of the source C declaration. |
-| `pv` | `double [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
+| `theta` | `double` | [in] longitude angle (radians) |
+| `phi` | `double` | [in] latitude angle (radians) |
+| `r` | `double` | [in] radial distance |
+| `td` | `double` | [in] rate of change of theta |
+| `pd` | `double` | [in] rate of change of phi |
+| `rd` | `double` | [in] rate of change of r |
+| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] pv-vector |
 
 ```c
 void eraS2pv ( double theta , double phi , double r , double td , double pd , double rd , double pv [ 2 ] [ 3 ] )
@@ -6549,17 +6187,15 @@ void eraS2pv ( double theta , double phi , double r , double td , double pd , do
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraS2pv`](../astro.lm2#L1818):**
 
 ```lm2
-astro\erfa\eraS2pv(theta := input_theta; phi := input_phi; r := input_r; td := input_td; pd := input_pd; rd := input_rd; pv := input_pv)
+astro\erfa\eraS2pv(input_theta input_phi input_r input_td input_pd input_rd input_pv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L498)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L498) · [s2pv.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/s2pv.c#L18) · [s2pv.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/s2pv.c#L15) · [s2pv.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/s2pv.c#L22) · [s2pv.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/s2pv.c#L16) · [s2pv.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/s2pv.c#L19) · [s2pv.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/s2pv.c#L17) · [s2pv.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/s2pv.c#L14)
 
 
 <a id="method-capi_42e45fe6f38ba8f1"></a>
@@ -6567,12 +6203,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s1` | `double` | Parameter of the source C declaration. |
-| `s2` | `double` | Parameter of the source C declaration. |
-| `pv` | `double [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
-| `spv` | `double [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
+| `s1` | `double` | [in] scalar to multiply position component by |
+| `s2` | `double` | [in] scalar to multiply velocity component by |
+| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] pv-vector |
+| `spv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] pv-vector: p scaled by s1, v scaled by s2 |
 
 ```c
 void eraS2xpv ( double s1 , double s2 , double pv [ 2 ] [ 3 ] , double spv [ 2 ] [ 3 ] )
@@ -6580,17 +6216,15 @@ void eraS2xpv ( double s1 , double s2 , double pv [ 2 ] [ 3 ] , double spv [ 2 ]
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraS2xpv`](../astro.lm2#L1280):**
 
 ```lm2
-astro\erfa\eraS2xpv(s1 := input_s1; s2 := input_s2; pv := input_pv; spv := input_spv)
+astro\erfa\eraS2xpv(input_s1 input_s2 input_pv input_spv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:517](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L517)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:517](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L517) · [s2xpv.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/s2xpv.c#L14) · [s2xpv.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/s2xpv.c#L12) · [s2xpv.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/s2xpv.c#L13) · [s2xpv.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/s2xpv.c#L17)
 
 
 <a id="method-capi_790e032e5187fc2c"></a>
@@ -6598,10 +6232,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `double [ 3 ]` | Parameter of the source C declaration. |
-| `b` | `double [ 3 ]` | Parameter of the source C declaration. |
+| `a` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] first p-vector (not necessarily unit length) |
+| `b` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] second p-vector (not necessarily unit length) |
 
 ```c
 double eraSepp ( double a [ 3 ] , double b [ 3 ] )
@@ -6609,17 +6243,15 @@ double eraSepp ( double a [ 3 ] , double b [ 3 ] )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraSepp`](../astro.lm2#L167):**
 
 ```lm2
-astro\erfa\eraSepp(a := input_a; b := input_b)
+astro\erfa\eraSepp(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L487)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L487) · [sepp.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/sepp.c#L12) · [sepp.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/sepp.c#L13)
 
 
 <a id="method-capi_72017a131272651b"></a>
@@ -6627,12 +6259,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `al` | `double` | Parameter of the source C declaration. |
-| `ap` | `double` | Parameter of the source C declaration. |
-| `bl` | `double` | Parameter of the source C declaration. |
-| `bp` | `double` | Parameter of the source C declaration. |
+| `al` | `double` | [in] first longitude (radians) |
+| `ap` | `double` | [in] first latitude (radians) |
+| `bl` | `double` | [in] second longitude (radians) |
+| `bp` | `double` | [in] second latitude (radians) |
 
 ```c
 double eraSeps ( double al , double ap , double bl , double bp )
@@ -6640,17 +6272,15 @@ double eraSeps ( double al , double ap , double bl , double bp )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraSeps`](../astro.lm2#L233):**
 
 ```lm2
-astro\erfa\eraSeps(al := input_al; ap := input_ap; bl := input_bl; bp := input_bp)
+astro\erfa\eraSeps(input_al input_ap input_bl input_bp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L488)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L488) · [seps.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/seps.c#L12) · [seps.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/seps.c#L13) · [seps.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/seps.c#L14) · [seps.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/seps.c#L15)
 
 
 <a id="method-capi_ad160e1e554f91c6"></a>
@@ -6658,10 +6288,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `leapseconds` | `eraLEAPSECOND *` | Parameter of the source C declaration. |
-| `count` | `int` | Parameter of the source C declaration. |
+| `leapseconds` | `@c.eraLEAPSECOND` | [in] Array of year, month, TAI minus UTC |
+| `count` | `int` | [in] Number of entries. If <= 0, causes a reset of the table to the built-in version. |
 
 ```c
 void eraSetLeapSeconds ( eraLEAPSECOND * leapseconds , int count )
@@ -6669,17 +6299,15 @@ void eraSetLeapSeconds ( eraLEAPSECOND * leapseconds , int count )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraSetLeapSeconds`](../astro.lm2#L3719):**
 
 ```lm2
-astro\erfa\eraSetLeapSeconds(leapseconds := input_leapseconds; count := input_count)
+astro\erfa\eraSetLeapSeconds(input_leapseconds input_count)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfaextra.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfaextra.h#L75)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfaextra.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfaextra.h#L75) · [erfadatextra.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfadatextra.c#L55) · [erfadatextra.c:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfadatextra.c#L54)
 
 
 <a id="method-capi_829cb52971946b97"></a>
@@ -6697,7 +6325,7 @@ const char * eraSofaVersion ( void )
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`eraSofaVersion`](../astro.lm2#L3729):**
 
 ```lm2
 astro\erfa\eraSofaVersion()
@@ -6713,10 +6341,10 @@ Source: [erfaextra.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 
 ```c
 double eraSp00 ( double date1 , double date2 )
@@ -6724,17 +6352,15 @@ double eraSp00 ( double date1 , double date2 )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`eraSp00`](../astro.lm2#L310):**
 
 ```lm2
-astro\erfa\eraSp00(date1 := input_date1; date2 := input_date2)
+astro\erfa\eraSp00(input_date1 input_date2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L294)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L294) · [sp00.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/sp00.c#L14)
 
 
 <a id="method-capi_03ba7de34033ed33"></a>
@@ -6742,24 +6368,24 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ra1` | `double` | Parameter of the source C declaration. |
-| `dec1` | `double` | Parameter of the source C declaration. |
-| `pmr1` | `double` | Parameter of the source C declaration. |
-| `pmd1` | `double` | Parameter of the source C declaration. |
-| `px1` | `double` | Parameter of the source C declaration. |
-| `rv1` | `double` | Parameter of the source C declaration. |
-| `ep1a` | `double` | Parameter of the source C declaration. |
-| `ep1b` | `double` | Parameter of the source C declaration. |
-| `ep2a` | `double` | Parameter of the source C declaration. |
-| `ep2b` | `double` | Parameter of the source C declaration. |
-| `ra2` | `double *` | Parameter of the source C declaration. |
-| `dec2` | `double *` | Parameter of the source C declaration. |
-| `pmr2` | `double *` | Parameter of the source C declaration. |
-| `pmd2` | `double *` | Parameter of the source C declaration. |
-| `px2` | `double *` | Parameter of the source C declaration. |
-| `rv2` | `double *` | Parameter of the source C declaration. |
+| `ra1` | `double` | [in] right ascension (radians), before |
+| `dec1` | `double` | [in] declination (radians), before |
+| `pmr1` | `double` | [in] RA proper motion (radians/year), before |
+| `pmd1` | `double` | [in] Dec proper motion (radians/year), before |
+| `px1` | `double` | [in] parallax (arcseconds), before |
+| `rv1` | `double` | [in] radial velocity (km/s, +ve = receding), before |
+| `ep1a` | `double` | [in] "before" epoch, part A |
+| `ep1b` | `double` | [in] "before" epoch, part B |
+| `ep2a` | `double` | [in] "after" epoch, part A |
+| `ep2b` | `double` | [in] "after" epoch, part B |
+| `ra2` | `@double` | [out] right ascension (radians), after |
+| `dec2` | `@double` | [out] declination (radians), after |
+| `pmr2` | `@double` | [out] RA proper motion (radians/year), after |
+| `pmd2` | `@double` | [out] Dec proper motion (radians/year), after |
+| `px2` | `@double` | [out] parallax (arcseconds), after |
+| `rv2` | `@double` | [out] radial velocity (km/s, +ve = receding), after |
 
 ```c
 int eraStarpm ( double ra1 , double dec1 , double pmr1 , double pmd1 , double px1 , double rv1 , double ep1a , double ep1b , double ep2a , double ep2b , double * ra2 , double * dec2 , double * pmr2 , double * pmd2 , double * px2 , double * rv2 )
@@ -6767,17 +6393,15 @@ int eraStarpm ( double ra1 , double dec1 , double pmr1 , double pmd1 , double px
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraStarpm`](../astro.lm2#L2054):**
 
 ```lm2
-astro\erfa\eraStarpm(ra1 := input_ra1; dec1 := input_dec1; pmr1 := input_pmr1; pmd1 := input_pmd1; px1 := input_px1; rv1 := input_rv1; ep1a := input_ep1a; ep1b := input_ep1b; ep2a := input_ep2a; ep2b := input_ep2b; ra2 := input_ra2; dec2 := input_dec2; pmr2 := input_pmr2; pmd2 := input_pmd2; px2 := input_px2; rv2 := input_rv2)
+astro\erfa\eraStarpm(input_ra1 input_dec1 input_pmr1 input_pmd1 input_px1 input_rv1 input_ep1a input_ep1b input_ep2a input_ep2b input_ra2 input_dec2 input_pmr2 input_pmd2 input_px2 input_rv2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L359)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L359) · [starpm.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/starpm.c#L18) · [starpm.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/starpm.c#L30) · [starpm.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/starpm.c#L23) · [starpm.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/starpm.c#L24) · [starpm.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/starpm.c#L25) · [starpm.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/starpm.c#L26) · [starpm.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/starpm.c#L20) · [starpm.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/starpm.c#L32) · [starpm.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/starpm.c#L19) · [starpm.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/starpm.c#L31) · [starpm.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/starpm.c#L21) · [starpm.c:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/starpm.c#L33) · [starpm.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/starpm.c#L17) · [starpm.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/starpm.c#L29) · [starpm.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/starpm.c#L22) · [starpm.c:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/starpm.c#L34)
 
 
 <a id="method-capi_e1de34387e2598da"></a>
@@ -6785,15 +6409,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ra` | `double` | Parameter of the source C declaration. |
-| `dec` | `double` | Parameter of the source C declaration. |
-| `pmr` | `double` | Parameter of the source C declaration. |
-| `pmd` | `double` | Parameter of the source C declaration. |
-| `px` | `double` | Parameter of the source C declaration. |
-| `rv` | `double` | Parameter of the source C declaration. |
-| `pv` | `double [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
+| `ra` | `double` | [in] right ascension (radians) |
+| `dec` | `double` | [in] declination (radians) |
+| `pmr` | `double` | [in] RA proper motion (radians/year) |
+| `pmd` | `double` | [in] Dec proper motion (radians/year) |
+| `px` | `double` | [in] parallax (arcseconds) |
+| `rv` | `double` | [in] radial velocity (km/s, positive = receding) |
+| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] pv-vector (au, au/day) |
 
 ```c
 int eraStarpv ( double ra , double dec , double pmr , double pmd , double px , double rv , double pv [ 2 ] [ 3 ] )
@@ -6801,17 +6425,15 @@ int eraStarpv ( double ra , double dec , double pmr , double pmd , double px , d
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraStarpv`](../astro.lm2#L1798):**
 
 ```lm2
-astro\erfa\eraStarpv(ra := input_ra; dec := input_dec; pmr := input_pmr; pmd := input_pmd; px := input_px; rv := input_rv; pv := input_pv)
+astro\erfa\eraStarpv(input_ra input_dec input_pmr input_pmd input_px input_rv input_pv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L324)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L324) · [starpv.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/starpv.c#L16) · [starpv.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/starpv.c#L18) · [starpv.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/starpv.c#L17) · [starpv.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/starpv.c#L23) · [starpv.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/starpv.c#L19) · [starpv.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/starpv.c#L15) · [starpv.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/starpv.c#L20)
 
 
 <a id="method-capi_3e7ffb75bee67400"></a>
@@ -6819,11 +6441,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `double` | Parameter of the source C declaration. |
-| `p` | `double [ 3 ]` | Parameter of the source C declaration. |
-| `sp` | `double [ 3 ]` | Parameter of the source C declaration. |
+| `s` | `double` | [in] scalar |
+| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] p-vector |
+| `sp` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] s * p |
 
 ```c
 void eraSxp ( double s , double p [ 3 ] , double sp [ 3 ] )
@@ -6831,17 +6453,15 @@ void eraSxp ( double s , double p [ 3 ] , double sp [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraSxp`](../astro.lm2#L1236):**
 
 ```lm2
-astro\erfa\eraSxp(s := input_s; p := input_p; sp := input_sp)
+astro\erfa\eraSxp(input_s input_p input_sp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:518](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L518)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:518](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L518) · [sxp.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/sxp.c#L13) · [sxp.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/sxp.c#L12) · [sxp.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/sxp.c#L16)
 
 
 <a id="method-capi_013c165b836e2c08"></a>
@@ -6849,11 +6469,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `double` | Parameter of the source C declaration. |
-| `pv` | `double [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
-| `spv` | `double [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
+| `s` | `double` | [in] scalar |
+| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] pv-vector |
+| `spv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] s * pv |
 
 ```c
 void eraSxpv ( double s , double pv [ 2 ] [ 3 ] , double spv [ 2 ] [ 3 ] )
@@ -6861,17 +6481,15 @@ void eraSxpv ( double s , double pv [ 2 ] [ 3 ] , double spv [ 2 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraSxpv`](../astro.lm2#L1119):**
 
 ```lm2
-astro\erfa\eraSxpv(s := input_s; pv := input_pv; spv := input_spv)
+astro\erfa\eraSxpv(input_s input_pv input_spv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L519)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L519) · [sxpv.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/sxpv.c#L13) · [sxpv.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/sxpv.c#L12) · [sxpv.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/sxpv.c#L16)
 
 
 <a id="method-capi_720b0ecd03d398dd"></a>
@@ -6879,12 +6497,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tai1` | `double` | Parameter of the source C declaration. |
-| `tai2` | `double` | Parameter of the source C declaration. |
-| `tt1` | `double *` | Parameter of the source C declaration. |
-| `tt2` | `double *` | Parameter of the source C declaration. |
+| `tai1` | `double` | [in] First part of TAI as a 2-part Julian Date; the date is `tai1 + tai2`. |
+| `tai2` | `double` | [in] Second part of TAI as a 2-part Julian Date; the date is `tai1 + tai2`. |
+| `tt1` | `@double` | [out] First part of TT as a 2-part Julian Date; the date is `tt1 + tt2`. |
+| `tt2` | `@double` | [out] Second part of TT as a 2-part Julian Date; the date is `tt1 + tt2`. |
 
 ```c
 int eraTaitt ( double tai1 , double tai2 , double * tt1 , double * tt2 )
@@ -6892,17 +6510,15 @@ int eraTaitt ( double tai1 , double tai2 , double * tt1 , double * tt2 )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraTaitt`](../astro.lm2#L3214):**
 
 ```lm2
-astro\erfa\eraTaitt(tai1 := input_tai1; tai2 := input_tai2; tt1 := input_tt1; tt2 := input_tt2)
+astro\erfa\eraTaitt(input_tai1 input_tai2 input_tt1 input_tt2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L398)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L398) · [taitt.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/taitt.c#L14) · [taitt.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/taitt.c#L17)
 
 
 <a id="method-capi_69e08451d8750d34"></a>
@@ -6910,13 +6526,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tai1` | `double` | Parameter of the source C declaration. |
-| `tai2` | `double` | Parameter of the source C declaration. |
-| `dta` | `double` | Parameter of the source C declaration. |
-| `ut11` | `double *` | Parameter of the source C declaration. |
-| `ut12` | `double *` | Parameter of the source C declaration. |
+| `tai1` | `double` | [in] First part of TAI as a 2-part Julian Date; the date is `tai1 + tai2`. |
+| `tai2` | `double` | [in] Second part of TAI as a 2-part Julian Date; the date is `tai1 + tai2`. |
+| `dta` | `double` | [in] UT1-TAI in seconds |
+| `ut11` | `@double` | [out] First part of UT1 as a 2-part Julian Date; the date is `ut11 + ut12`. |
+| `ut12` | `@double` | [out] Second part of UT1 as a 2-part Julian Date; the date is `ut11 + ut12`. |
 
 ```c
 int eraTaiut1 ( double tai1 , double tai2 , double dta , double * ut11 , double * ut12 )
@@ -6924,17 +6540,15 @@ int eraTaiut1 ( double tai1 , double tai2 , double dta , double * ut11 , double 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraTaiut1`](../astro.lm2#L2830):**
 
 ```lm2
-astro\erfa\eraTaiut1(tai1 := input_tai1; tai2 := input_tai2; dta := input_dta; ut11 := input_ut11; ut12 := input_ut12)
+astro\erfa\eraTaiut1(input_tai1 input_tai2 input_dta input_ut11 input_ut12)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L399)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L399) · [taiut1.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/taiut1.c#L16) · [taiut1.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/taiut1.c#L15) · [taiut1.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/taiut1.c#L19)
 
 
 <a id="method-capi_da4fad6d481de084"></a>
@@ -6942,12 +6556,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tai1` | `double` | Parameter of the source C declaration. |
-| `tai2` | `double` | Parameter of the source C declaration. |
-| `utc1` | `double *` | Parameter of the source C declaration. |
-| `utc2` | `double *` | Parameter of the source C declaration. |
+| `tai1` | `double` | [in] First part of TAI as a 2-part Julian Date; the date is `tai1 + tai2`. |
+| `tai2` | `double` | [in] Second part of TAI as a 2-part Julian Date; the date is `tai1 + tai2`. |
+| `utc1` | `@double` | [out] First part of UTC as a 2-part quasi Julian Date; the date is `utc1 + utc2`. |
+| `utc2` | `@double` | [out] Second part of UTC as a 2-part quasi Julian Date; the date is `utc1 + utc2`. |
 
 ```c
 int eraTaiutc ( double tai1 , double tai2 , double * utc1 , double * utc2 )
@@ -6955,17 +6569,15 @@ int eraTaiutc ( double tai1 , double tai2 , double * utc1 , double * utc2 )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraTaiutc`](../astro.lm2#L3229):**
 
 ```lm2
-astro\erfa\eraTaiutc(tai1 := input_tai1; tai2 := input_tai2; utc1 := input_utc1; utc2 := input_utc2)
+astro\erfa\eraTaiutc(input_tai1 input_tai2 input_utc1 input_utc2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L401)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L401) · [taiutc.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/taiutc.c#L13) · [taiutc.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/taiutc.c#L16)
 
 
 <a id="method-capi_2bf88bd9a8ffa433"></a>
@@ -6973,12 +6585,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tcb1` | `double` | Parameter of the source C declaration. |
-| `tcb2` | `double` | Parameter of the source C declaration. |
-| `tdb1` | `double *` | Parameter of the source C declaration. |
-| `tdb2` | `double *` | Parameter of the source C declaration. |
+| `tcb1` | `double` | [in] First part of TCB as a 2-part Julian Date; the date is `tcb1 + tcb2`. |
+| `tcb2` | `double` | [in] Second part of TCB as a 2-part Julian Date; the date is `tcb1 + tcb2`. |
+| `tdb1` | `@double` | [out] First part of TDB as a 2-part Julian Date; the date is `tdb1 + tdb2`. |
+| `tdb2` | `@double` | [out] Second part of TDB as a 2-part Julian Date; the date is `tdb1 + tdb2`. |
 
 ```c
 int eraTcbtdb ( double tcb1 , double tcb2 , double * tdb1 , double * tdb2 )
@@ -6986,17 +6598,15 @@ int eraTcbtdb ( double tcb1 , double tcb2 , double * tdb1 , double * tdb2 )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraTcbtdb`](../astro.lm2#L3244):**
 
 ```lm2
-astro\erfa\eraTcbtdb(tcb1 := input_tcb1; tcb2 := input_tcb2; tdb1 := input_tdb1; tdb2 := input_tdb2)
+astro\erfa\eraTcbtdb(input_tcb1 input_tcb2 input_tdb1 input_tdb2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L402)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L402) · [tcbtdb.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tcbtdb.c#L14) · [tcbtdb.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tcbtdb.c#L17)
 
 
 <a id="method-capi_100cca20ceb1c1db"></a>
@@ -7004,12 +6614,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tcg1` | `double` | Parameter of the source C declaration. |
-| `tcg2` | `double` | Parameter of the source C declaration. |
-| `tt1` | `double *` | Parameter of the source C declaration. |
-| `tt2` | `double *` | Parameter of the source C declaration. |
+| `tcg1` | `double` | [in] First part of TCG as a 2-part Julian Date; the date is `tcg1 + tcg2`. |
+| `tcg2` | `double` | [in] Second part of TCG as a 2-part Julian Date; the date is `tcg1 + tcg2`. |
+| `tt1` | `@double` | [out] First part of TT as a 2-part Julian Date; the date is `tt1 + tt2`. |
+| `tt2` | `@double` | [out] Second part of TT as a 2-part Julian Date; the date is `tt1 + tt2`. |
 
 ```c
 int eraTcgtt ( double tcg1 , double tcg2 , double * tt1 , double * tt2 )
@@ -7017,17 +6627,15 @@ int eraTcgtt ( double tcg1 , double tcg2 , double * tt1 , double * tt2 )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraTcgtt`](../astro.lm2#L3259):**
 
 ```lm2
-astro\erfa\eraTcgtt(tcg1 := input_tcg1; tcg2 := input_tcg2; tt1 := input_tt1; tt2 := input_tt2)
+astro\erfa\eraTcgtt(input_tcg1 input_tcg2 input_tt1 input_tt2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L403)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L403) · [tcgtt.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tcgtt.c#L14) · [tcgtt.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tcgtt.c#L17)
 
 
 <a id="method-capi_77b21084c415350d"></a>
@@ -7035,12 +6643,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tdb1` | `double` | Parameter of the source C declaration. |
-| `tdb2` | `double` | Parameter of the source C declaration. |
-| `tcb1` | `double *` | Parameter of the source C declaration. |
-| `tcb2` | `double *` | Parameter of the source C declaration. |
+| `tdb1` | `double` | [in] First part of TDB as a 2-part Julian Date; the date is `tdb1 + tdb2`. |
+| `tdb2` | `double` | [in] Second part of TDB as a 2-part Julian Date; the date is `tdb1 + tdb2`. |
+| `tcb1` | `@double` | [out] First part of TCB as a 2-part Julian Date; the date is `tcb1 + tcb2`. |
+| `tcb2` | `@double` | [out] Second part of TCB as a 2-part Julian Date; the date is `tcb1 + tcb2`. |
 
 ```c
 int eraTdbtcb ( double tdb1 , double tdb2 , double * tcb1 , double * tcb2 )
@@ -7048,17 +6656,15 @@ int eraTdbtcb ( double tdb1 , double tdb2 , double * tcb1 , double * tcb2 )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraTdbtcb`](../astro.lm2#L3274):**
 
 ```lm2
-astro\erfa\eraTdbtcb(tdb1 := input_tdb1; tdb2 := input_tdb2; tcb1 := input_tcb1; tcb2 := input_tcb2)
+astro\erfa\eraTdbtcb(input_tdb1 input_tdb2 input_tcb1 input_tcb2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L404)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L404) · [tdbtcb.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tdbtcb.c#L17) · [tdbtcb.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tdbtcb.c#L14)
 
 
 <a id="method-capi_9114d3b4d1f7bdd8"></a>
@@ -7066,13 +6672,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tdb1` | `double` | Parameter of the source C declaration. |
-| `tdb2` | `double` | Parameter of the source C declaration. |
-| `dtr` | `double` | Parameter of the source C declaration. |
-| `tt1` | `double *` | Parameter of the source C declaration. |
-| `tt2` | `double *` | Parameter of the source C declaration. |
+| `tdb1` | `double` | [in] First part of TDB as a 2-part Julian Date; the date is `tdb1 + tdb2`. |
+| `tdb2` | `double` | [in] Second part of TDB as a 2-part Julian Date; the date is `tdb1 + tdb2`. |
+| `dtr` | `double` | [in] TDB-TT in seconds |
+| `tt1` | `@double` | [out] First part of TT as a 2-part Julian Date; the date is `tt1 + tt2`. |
+| `tt2` | `@double` | [out] Second part of TT as a 2-part Julian Date; the date is `tt1 + tt2`. |
 
 ```c
 int eraTdbtt ( double tdb1 , double tdb2 , double dtr , double * tt1 , double * tt2 )
@@ -7080,17 +6686,15 @@ int eraTdbtt ( double tdb1 , double tdb2 , double dtr , double * tt1 , double * 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraTdbtt`](../astro.lm2#L2847):**
 
 ```lm2
-astro\erfa\eraTdbtt(tdb1 := input_tdb1; tdb2 := input_tdb2; dtr := input_dtr; tt1 := input_tt1; tt2 := input_tt2)
+astro\erfa\eraTdbtt(input_tdb1 input_tdb2 input_dtr input_tt1 input_tt2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L405)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L405) · [tdbtt.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tdbtt.c#L16) · [tdbtt.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tdbtt.c#L15) · [tdbtt.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tdbtt.c#L19)
 
 
 <a id="method-capi_1466c81d2dad6cc5"></a>
@@ -7098,13 +6702,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `char` | Parameter of the source C declaration. |
-| `ihour` | `int` | Parameter of the source C declaration. |
-| `imin` | `int` | Parameter of the source C declaration. |
-| `sec` | `double` | Parameter of the source C declaration. |
-| `rad` | `double *` | Parameter of the source C declaration. |
+| `s` | `char` | [in] sign: '-' = negative, otherwise positive |
+| `ihour` | `int` | [in] hours |
+| `imin` | `int` | [in] minutes |
+| `sec` | `double` | [in] seconds |
+| `rad` | `@double` | [out] angle in radians |
 
 ```c
 int eraTf2a ( char s , int ihour , int imin , double sec , double * rad )
@@ -7112,17 +6716,15 @@ int eraTf2a ( char s , int ihour , int imin , double sec , double * rad )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraTf2a`](../astro.lm2#L1081):**
 
 ```lm2
-astro\erfa\eraTf2a(s := input_s; ihour := input_ihour; imin := input_imin; sec := input_sec; rad := input_rad)
+astro\erfa\eraTf2a(input_s input_ihour input_imin input_sec input_rad)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L449)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L449) · [tf2a.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tf2a.c#L15) · [tf2a.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tf2a.c#L16) · [tf2a.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tf2a.c#L20) · [tf2a.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tf2a.c#L14) · [tf2a.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tf2a.c#L17)
 
 
 <a id="method-capi_6a25e7f41335fe72"></a>
@@ -7130,13 +6732,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `char` | Parameter of the source C declaration. |
-| `ihour` | `int` | Parameter of the source C declaration. |
-| `imin` | `int` | Parameter of the source C declaration. |
-| `sec` | `double` | Parameter of the source C declaration. |
-| `days` | `double *` | Parameter of the source C declaration. |
+| `s` | `char` | [in] sign: '-' = negative, otherwise positive |
+| `ihour` | `int` | [in] hours |
+| `imin` | `int` | [in] minutes |
+| `sec` | `double` | [in] seconds |
+| `days` | `@double` | [out] interval in days |
 
 ```c
 int eraTf2d ( char s , int ihour , int imin , double sec , double * days )
@@ -7144,17 +6746,15 @@ int eraTf2d ( char s , int ihour , int imin , double sec , double * days )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraTf2d`](../astro.lm2#L1064):**
 
 ```lm2
-astro\erfa\eraTf2d(s := input_s; ihour := input_ihour; imin := input_imin; sec := input_sec; days := input_days)
+astro\erfa\eraTf2d(input_s input_ihour input_imin input_sec input_days)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L450)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L450) · [tf2d.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tf2d.c#L20) · [tf2d.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tf2d.c#L15) · [tf2d.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tf2d.c#L16) · [tf2d.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tf2d.c#L14) · [tf2d.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tf2d.c#L17)
 
 
 <a id="method-capi_ab7954310ea5d9d6"></a>
@@ -7162,16 +6762,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `xi` | `double` | Parameter of the source C declaration. |
-| `eta` | `double` | Parameter of the source C declaration. |
-| `a` | `double` | Parameter of the source C declaration. |
-| `b` | `double` | Parameter of the source C declaration. |
-| `a01` | `double *` | Parameter of the source C declaration. |
-| `b01` | `double *` | Parameter of the source C declaration. |
-| `a02` | `double *` | Parameter of the source C declaration. |
-| `b02` | `double *` | Parameter of the source C declaration. |
+| `xi` | `double` | [in] rectangular coordinates of star image (argument 1 of the source group `xi, eta`). (radians) |
+| `eta` | `double` | [in] rectangular coordinates of star image (argument 2 of the source group `xi, eta`). (radians) |
+| `a` | `double` | [in] star's spherical coordinates (argument 1 of the source group `a, b`). (radians) |
+| `b` | `double` | [in] star's spherical coordinates (argument 2 of the source group `a, b`). (radians) |
+| `a01` | `@double` | [out] tangent point's spherical coordinates, Soln. 1 (argument 1 of the source group `a01, b01`). (radians) |
+| `b01` | `@double` | [out] tangent point's spherical coordinates, Soln. 1 (argument 2 of the source group `a01, b01`). (radians) |
+| `a02` | `@double` | [out] tangent point's spherical coordinates, Soln. 2 (argument 1 of the source group `a02, b02`). (radians) |
+| `b02` | `@double` | [out] tangent point's spherical coordinates, Soln. 2 (argument 2 of the source group `a02, b02`). (radians) |
 
 ```c
 int eraTpors ( double xi , double eta , double a , double b , double * a01 , double * b01 , double * a02 , double * b02 )
@@ -7181,15 +6781,15 @@ Astronomy/Gnomonic
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraTpors`](../astro.lm2#L2731):**
 
 ```lm2
-astro\erfa\eraTpors(xi := input_xi; eta := input_eta; a := input_a; b := input_b; a01 := input_a01; b01 := input_b01; a02 := input_a02; b02 := input_b02)
+astro\erfa\eraTpors(input_xi input_eta input_a input_b input_a01 input_b01 input_a02 input_b02)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L430) · [erfa.h:431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L431)
+Source: [erfa.h:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L430) · [erfa.h:431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L431) · [tpors.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tpors.c#L16) · [tpors.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tpors.c#L19) · [tpors.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tpors.c#L20) · [tpors.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tpors.c#L15)
 
 
 <a id="method-capi_a55945cd2b0f7321"></a>
@@ -7197,13 +6797,13 @@ Source: [erfa.h:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `xi` | `double` | Parameter of the source C declaration. |
-| `eta` | `double` | Parameter of the source C declaration. |
-| `v` | `double [ 3 ]` | Parameter of the source C declaration. |
-| `v01` | `double [ 3 ]` | Parameter of the source C declaration. |
-| `v02` | `double [ 3 ]` | Parameter of the source C declaration. |
+| `xi` | `double` | [in] rectangular coordinates of star image (argument 1 of the source group `xi, eta`). |
+| `eta` | `double` | [in] rectangular coordinates of star image (argument 2 of the source group `xi, eta`). |
+| `v` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] star's direction cosines |
+| `v01` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] tangent point's direction cosines, Solution 1 |
+| `v02` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] tangent point's direction cosines, Solution 2 |
 
 ```c
 int eraTporv ( double xi , double eta , double v [ 3 ] , double v01 [ 3 ] , double v02 [ 3 ] )
@@ -7211,17 +6811,15 @@ int eraTporv ( double xi , double eta , double v [ 3 ] , double v01 [ 3 ] , doub
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraTporv`](../astro.lm2#L1613):**
 
 ```lm2
-astro\erfa\eraTporv(xi := input_xi; eta := input_eta; v := input_v; v01 := input_v01; v02 := input_v02)
+astro\erfa\eraTporv(input_xi input_eta input_v input_v01 input_v02)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L433)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L433) · [tporv.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tporv.c#L15) · [tporv.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tporv.c#L16) · [tporv.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tporv.c#L19) · [tporv.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tporv.c#L20)
 
 
 <a id="method-capi_199e0fdcff3ffb67"></a>
@@ -7229,14 +6827,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `xi` | `double` | Parameter of the source C declaration. |
-| `eta` | `double` | Parameter of the source C declaration. |
-| `a0` | `double` | Parameter of the source C declaration. |
-| `b0` | `double` | Parameter of the source C declaration. |
-| `a` | `double *` | Parameter of the source C declaration. |
-| `b` | `double *` | Parameter of the source C declaration. |
+| `xi` | `double` | [in] rectangular coordinates of star image (argument 1 of the source group `xi, eta`). (radians) |
+| `eta` | `double` | [in] rectangular coordinates of star image (argument 2 of the source group `xi, eta`). (radians) |
+| `a0` | `double` | [in] tangent point's spherical coordinates (argument 1 of the source group `a0, b0`). (radians) |
+| `b0` | `double` | [in] tangent point's spherical coordinates (argument 2 of the source group `a0, b0`). (radians) |
+| `a` | `@double` | [out] star's spherical coordinates (argument 1 of the source group `a, b`). (radians) |
+| `b` | `@double` | [out] star's spherical coordinates (argument 2 of the source group `a, b`). (radians) |
 
 ```c
 void eraTpsts ( double xi , double eta , double a0 , double b0 , double * a , double * b )
@@ -7244,17 +6842,15 @@ void eraTpsts ( double xi , double eta , double a0 , double b0 , double * a , do
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraTpsts`](../astro.lm2#L2643):**
 
 ```lm2
-astro\erfa\eraTpsts(xi := input_xi; eta := input_eta; a0 := input_a0; b0 := input_b0; a := input_a; b := input_b)
+astro\erfa\eraTpsts(input_xi input_eta input_a0 input_b0 input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L435)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L435) · [tpsts.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tpsts.c#L19) · [tpsts.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tpsts.c#L16) · [tpsts.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tpsts.c#L15)
 
 
 <a id="method-capi_1a3f84e6700c045c"></a>
@@ -7262,12 +6858,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `xi` | `double` | Parameter of the source C declaration. |
-| `eta` | `double` | Parameter of the source C declaration. |
-| `v0` | `double [ 3 ]` | Parameter of the source C declaration. |
-| `v` | `double [ 3 ]` | Parameter of the source C declaration. |
+| `xi` | `double` | [in] rectangular coordinates of star image (argument 1 of the source group `xi, eta`). |
+| `eta` | `double` | [in] rectangular coordinates of star image (argument 2 of the source group `xi, eta`). |
+| `v0` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] tangent point's direction cosines |
+| `v` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] star's direction cosines |
 
 ```c
 void eraTpstv ( double xi , double eta , double v0 [ 3 ] , double v [ 3 ] )
@@ -7275,17 +6871,15 @@ void eraTpstv ( double xi , double eta , double v0 [ 3 ] , double v [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraTpstv`](../astro.lm2#L1628):**
 
 ```lm2
-astro\erfa\eraTpstv(xi := input_xi; eta := input_eta; v0 := input_v0; v := input_v)
+astro\erfa\eraTpstv(input_xi input_eta input_v0 input_v)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L437)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L437) · [tpstv.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tpstv.c#L14) · [tpstv.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tpstv.c#L18) · [tpstv.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tpstv.c#L15)
 
 
 <a id="method-capi_fccf0ba41cb92f11"></a>
@@ -7293,14 +6887,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `double` | Parameter of the source C declaration. |
-| `b` | `double` | Parameter of the source C declaration. |
-| `a0` | `double` | Parameter of the source C declaration. |
-| `b0` | `double` | Parameter of the source C declaration. |
-| `xi` | `double *` | Parameter of the source C declaration. |
-| `eta` | `double *` | Parameter of the source C declaration. |
+| `a` | `double` | [in] star's spherical coordinates (argument 1 of the source group `a, b`). (radians) |
+| `b` | `double` | [in] star's spherical coordinates (argument 2 of the source group `a, b`). (radians) |
+| `a0` | `double` | [in] tangent point's spherical coordinates (argument 1 of the source group `a0, b0`). (radians) |
+| `b0` | `double` | [in] tangent point's spherical coordinates (argument 2 of the source group `a0, b0`). (radians) |
+| `xi` | `@double` | [out] rectangular coordinates of star image (argument 1 of the source group `xi, eta`). (radians) |
+| `eta` | `@double` | [out] rectangular coordinates of star image (argument 2 of the source group `xi, eta`). (radians) |
 
 ```c
 int eraTpxes ( double a , double b , double a0 , double b0 , double * xi , double * eta )
@@ -7308,17 +6902,15 @@ int eraTpxes ( double a , double b , double a0 , double b0 , double * xi , doubl
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraTpxes`](../astro.lm2#L2534):**
 
 ```lm2
-astro\erfa\eraTpxes(a := input_a; b := input_b; a0 := input_a0; b0 := input_b0; xi := input_xi; eta := input_eta)
+astro\erfa\eraTpxes(input_a input_b input_a0 input_b0 input_xi input_eta)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L438)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L438) · [tpxes.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tpxes.c#L15) · [tpxes.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tpxes.c#L16) · [tpxes.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tpxes.c#L19)
 
 
 <a id="method-capi_2748d3262367a39b"></a>
@@ -7326,12 +6918,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `double [ 3 ]` | Parameter of the source C declaration. |
-| `v0` | `double [ 3 ]` | Parameter of the source C declaration. |
-| `xi` | `double *` | Parameter of the source C declaration. |
-| `eta` | `double *` | Parameter of the source C declaration. |
+| `v` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] direction cosines of star |
+| `v0` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] direction cosines of tangent point |
+| `xi` | `@double` | [out] tangent plane coordinates of star (argument 1 of the source group `xi, eta`). |
+| `eta` | `@double` | [out] tangent plane coordinates of star (argument 2 of the source group `xi, eta`). |
 
 ```c
 int eraTpxev ( double v [ 3 ] , double v0 [ 3 ] , double * xi , double * eta )
@@ -7339,17 +6931,15 @@ int eraTpxev ( double v [ 3 ] , double v0 [ 3 ] , double * xi , double * eta )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraTpxev`](../astro.lm2#L808):**
 
 ```lm2
-astro\erfa\eraTpxev(v := input_v; v0 := input_v0; xi := input_xi; eta := input_eta)
+astro\erfa\eraTpxev(input_v input_v0 input_xi input_eta)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L440)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L440) · [tpxev.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tpxev.c#L18) · [tpxev.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tpxev.c#L14) · [tpxev.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tpxev.c#L15)
 
 
 <a id="method-capi_fe6e091c5096977d"></a>
@@ -7357,10 +6947,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
-| `rt` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `r` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] r-matrix |
+| `rt` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] transpose |
 
 ```c
 void eraTr ( double r [ 3 ] [ 3 ] , double rt [ 3 ] [ 3 ] )
@@ -7368,17 +6958,15 @@ void eraTr ( double r [ 3 ] [ 3 ] , double rt [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraTr`](../astro.lm2#L81):**
 
 ```lm2
-astro\erfa\eraTr(r := input_r; rt := input_rt)
+astro\erfa\eraTr(input_r input_rt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L472)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L472) · [tr.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tr.c#L12) · [tr.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tr.c#L15)
 
 
 <a id="method-capi_e40fc85faea00690"></a>
@@ -7386,11 +6974,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
-| `p` | `double [ 3 ]` | Parameter of the source C declaration. |
-| `trp` | `double [ 3 ]` | Parameter of the source C declaration. |
+| `r` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] r-matrix |
+| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] p-vector |
+| `trp` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] r^T * p |
 
 ```c
 void eraTrxp ( double r [ 3 ] [ 3 ] , double p [ 3 ] , double trp [ 3 ] )
@@ -7398,17 +6986,15 @@ void eraTrxp ( double r [ 3 ] [ 3 ] , double p [ 3 ] , double trp [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraTrxp`](../astro.lm2#L694):**
 
 ```lm2
-astro\erfa\eraTrxp(r := input_r; p := input_p; trp := input_trp)
+astro\erfa\eraTrxp(input_r input_p input_trp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L477)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L477) · [trxp.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/trxp.c#L13) · [trxp.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/trxp.c#L12) · [trxp.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/trxp.c#L16)
 
 
 <a id="method-capi_39e7252d42c6300e"></a>
@@ -7416,11 +7002,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
-| `pv` | `double [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
-| `trpv` | `double [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
+| `r` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] r-matrix |
+| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] pv-vector |
+| `trpv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] r^T * pv |
 
 ```c
 void eraTrxpv ( double r [ 3 ] [ 3 ] , double pv [ 2 ] [ 3 ] , double trpv [ 2 ] [ 3 ] )
@@ -7428,17 +7014,15 @@ void eraTrxpv ( double r [ 3 ] [ 3 ] , double pv [ 2 ] [ 3 ] , double trpv [ 2 ]
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraTrxpv`](../astro.lm2#L668):**
 
 ```lm2
-astro\erfa\eraTrxpv(r := input_r; pv := input_pv; trpv := input_trpv)
+astro\erfa\eraTrxpv(input_r input_pv input_trpv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L478)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L478) · [trxpv.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/trxpv.c#L13) · [trxpv.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/trxpv.c#L12) · [trxpv.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/trxpv.c#L16)
 
 
 <a id="method-capi_4b2d637c0c9698ed"></a>
@@ -7446,12 +7030,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tt1` | `double` | Parameter of the source C declaration. |
-| `tt2` | `double` | Parameter of the source C declaration. |
-| `tai1` | `double *` | Parameter of the source C declaration. |
-| `tai2` | `double *` | Parameter of the source C declaration. |
+| `tt1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `tt1 + tt2`. |
+| `tt2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `tt1 + tt2`. |
+| `tai1` | `@double` | [out] First part of TAI as a 2-part Julian Date; the date is `tai1 + tai2`. |
+| `tai2` | `@double` | [out] Second part of TAI as a 2-part Julian Date; the date is `tai1 + tai2`. |
 
 ```c
 int eraTttai ( double tt1 , double tt2 , double * tai1 , double * tai2 )
@@ -7459,17 +7043,15 @@ int eraTttai ( double tt1 , double tt2 , double * tai1 , double * tai2 )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraTttai`](../astro.lm2#L3289):**
 
 ```lm2
-astro\erfa\eraTttai(tt1 := input_tt1; tt2 := input_tt2; tai1 := input_tai1; tai2 := input_tai2)
+astro\erfa\eraTttai(input_tt1 input_tt2 input_tai1 input_tai2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L407)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L407) · [tttai.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tttai.c#L17) · [tttai.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tttai.c#L14)
 
 
 <a id="method-capi_e1226554e9e2cfe1"></a>
@@ -7477,12 +7059,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tt1` | `double` | Parameter of the source C declaration. |
-| `tt2` | `double` | Parameter of the source C declaration. |
-| `tcg1` | `double *` | Parameter of the source C declaration. |
-| `tcg2` | `double *` | Parameter of the source C declaration. |
+| `tt1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `tt1 + tt2`. |
+| `tt2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `tt1 + tt2`. |
+| `tcg1` | `@double` | [out] First part of TCG as a 2-part Julian Date; the date is `tcg1 + tcg2`. |
+| `tcg2` | `@double` | [out] Second part of TCG as a 2-part Julian Date; the date is `tcg1 + tcg2`. |
 
 ```c
 int eraTttcg ( double tt1 , double tt2 , double * tcg1 , double * tcg2 )
@@ -7490,17 +7072,15 @@ int eraTttcg ( double tt1 , double tt2 , double * tcg1 , double * tcg2 )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraTttcg`](../astro.lm2#L3304):**
 
 ```lm2
-astro\erfa\eraTttcg(tt1 := input_tt1; tt2 := input_tt2; tcg1 := input_tcg1; tcg2 := input_tcg2)
+astro\erfa\eraTttcg(input_tt1 input_tt2 input_tcg1 input_tcg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L408)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L408) · [tttcg.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tttcg.c#L17) · [tttcg.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tttcg.c#L14)
 
 
 <a id="method-capi_1cb9cb9f27cba9bc"></a>
@@ -7508,13 +7088,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tt1` | `double` | Parameter of the source C declaration. |
-| `tt2` | `double` | Parameter of the source C declaration. |
-| `dtr` | `double` | Parameter of the source C declaration. |
-| `tdb1` | `double *` | Parameter of the source C declaration. |
-| `tdb2` | `double *` | Parameter of the source C declaration. |
+| `tt1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `tt1 + tt2`. |
+| `tt2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `tt1 + tt2`. |
+| `dtr` | `double` | [in] TDB-TT in seconds |
+| `tdb1` | `@double` | [out] First part of TDB as a 2-part Julian Date; the date is `tdb1 + tdb2`. |
+| `tdb2` | `@double` | [out] Second part of TDB as a 2-part Julian Date; the date is `tdb1 + tdb2`. |
 
 ```c
 int eraTttdb ( double tt1 , double tt2 , double dtr , double * tdb1 , double * tdb2 )
@@ -7522,17 +7102,15 @@ int eraTttdb ( double tt1 , double tt2 , double dtr , double * tdb1 , double * t
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraTttdb`](../astro.lm2#L2881):**
 
 ```lm2
-astro\erfa\eraTttdb(tt1 := input_tt1; tt2 := input_tt2; dtr := input_dtr; tdb1 := input_tdb1; tdb2 := input_tdb2)
+astro\erfa\eraTttdb(input_tt1 input_tt2 input_dtr input_tdb1 input_tdb2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:409](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L409)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:409](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L409) · [tttdb.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tttdb.c#L16) · [tttdb.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tttdb.c#L19) · [tttdb.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tttdb.c#L15)
 
 
 <a id="method-capi_0544b8941b15bf93"></a>
@@ -7540,13 +7118,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tt1` | `double` | Parameter of the source C declaration. |
-| `tt2` | `double` | Parameter of the source C declaration. |
-| `dt` | `double` | Parameter of the source C declaration. |
-| `ut11` | `double *` | Parameter of the source C declaration. |
-| `ut12` | `double *` | Parameter of the source C declaration. |
+| `tt1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `tt1 + tt2`. |
+| `tt2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `tt1 + tt2`. |
+| `dt` | `double` | [in] TT-UT1 in seconds |
+| `ut11` | `@double` | [out] First part of UT1 as a 2-part Julian Date; the date is `ut11 + ut12`. |
+| `ut12` | `@double` | [out] Second part of UT1 as a 2-part Julian Date; the date is `ut11 + ut12`. |
 
 ```c
 int eraTtut1 ( double tt1 , double tt2 , double dt , double * ut11 , double * ut12 )
@@ -7554,17 +7132,15 @@ int eraTtut1 ( double tt1 , double tt2 , double dt , double * ut11 , double * ut
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraTtut1`](../astro.lm2#L2864):**
 
 ```lm2
-astro\erfa\eraTtut1(tt1 := input_tt1; tt2 := input_tt2; dt := input_dt; ut11 := input_ut11; ut12 := input_ut12)
+astro\erfa\eraTtut1(input_tt1 input_tt2 input_dt input_ut11 input_ut12)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L411)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L411) · [ttut1.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ttut1.c#L16) · [ttut1.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ttut1.c#L15) · [ttut1.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ttut1.c#L19)
 
 
 <a id="method-capi_f9f4c81d988afe20"></a>
@@ -7572,13 +7148,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ut11` | `double` | Parameter of the source C declaration. |
-| `ut12` | `double` | Parameter of the source C declaration. |
-| `dta` | `double` | Parameter of the source C declaration. |
-| `tai1` | `double *` | Parameter of the source C declaration. |
-| `tai2` | `double *` | Parameter of the source C declaration. |
+| `ut11` | `double` | [in] First part of UT1 as a 2-part Julian Date; the date is `ut11 + ut12`. |
+| `ut12` | `double` | [in] Second part of UT1 as a 2-part Julian Date; the date is `ut11 + ut12`. |
+| `dta` | `double` | [in] UT1-TAI in seconds |
+| `tai1` | `@double` | [out] First part of TAI as a 2-part Julian Date; the date is `tai1 + tai2`. |
+| `tai2` | `@double` | [out] Second part of TAI as a 2-part Julian Date; the date is `tai1 + tai2`. |
 
 ```c
 int eraUt1tai ( double ut11 , double ut12 , double dta , double * tai1 , double * tai2 )
@@ -7586,17 +7162,15 @@ int eraUt1tai ( double ut11 , double ut12 , double dta , double * tai1 , double 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraUt1tai`](../astro.lm2#L2915):**
 
 ```lm2
-astro\erfa\eraUt1tai(ut11 := input_ut11; ut12 := input_ut12; dta := input_dta; tai1 := input_tai1; tai2 := input_tai2)
+astro\erfa\eraUt1tai(input_ut11 input_ut12 input_dta input_tai1 input_tai2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L413)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L413) · [ut1tai.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ut1tai.c#L16) · [ut1tai.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ut1tai.c#L19) · [ut1tai.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ut1tai.c#L15)
 
 
 <a id="method-capi_d352980bb2e0c9e8"></a>
@@ -7604,13 +7178,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ut11` | `double` | Parameter of the source C declaration. |
-| `ut12` | `double` | Parameter of the source C declaration. |
-| `dt` | `double` | Parameter of the source C declaration. |
-| `tt1` | `double *` | Parameter of the source C declaration. |
-| `tt2` | `double *` | Parameter of the source C declaration. |
+| `ut11` | `double` | [in] First part of UT1 as a 2-part Julian Date; the date is `ut11 + ut12`. |
+| `ut12` | `double` | [in] Second part of UT1 as a 2-part Julian Date; the date is `ut11 + ut12`. |
+| `dt` | `double` | [in] TT-UT1 in seconds |
+| `tt1` | `@double` | [out] First part of TT as a 2-part Julian Date; the date is `tt1 + tt2`. |
+| `tt2` | `@double` | [out] Second part of TT as a 2-part Julian Date; the date is `tt1 + tt2`. |
 
 ```c
 int eraUt1tt ( double ut11 , double ut12 , double dt , double * tt1 , double * tt2 )
@@ -7618,17 +7192,15 @@ int eraUt1tt ( double ut11 , double ut12 , double dt , double * tt1 , double * t
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraUt1tt`](../astro.lm2#L2898):**
 
 ```lm2
-astro\erfa\eraUt1tt(ut11 := input_ut11; ut12 := input_ut12; dt := input_dt; tt1 := input_tt1; tt2 := input_tt2)
+astro\erfa\eraUt1tt(input_ut11 input_ut12 input_dt input_tt1 input_tt2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L415)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L415) · [ut1tt.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ut1tt.c#L16) · [ut1tt.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ut1tt.c#L19) · [ut1tt.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ut1tt.c#L15)
 
 
 <a id="method-capi_f3b8a0f419dad119"></a>
@@ -7636,13 +7208,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ut11` | `double` | Parameter of the source C declaration. |
-| `ut12` | `double` | Parameter of the source C declaration. |
-| `dut1` | `double` | Parameter of the source C declaration. |
-| `utc1` | `double *` | Parameter of the source C declaration. |
-| `utc2` | `double *` | Parameter of the source C declaration. |
+| `ut11` | `double` | [in] First part of UT1 as a 2-part Julian Date; the date is `ut11 + ut12`. |
+| `ut12` | `double` | [in] Second part of UT1 as a 2-part Julian Date; the date is `ut11 + ut12`. |
+| `dut1` | `double` | [in] Delta UT1: UT1-UTC in seconds |
+| `utc1` | `@double` | [out] First part of UTC as a 2-part quasi Julian Date; the date is `utc1 + utc2`. |
+| `utc2` | `@double` | [out] Second part of UTC as a 2-part quasi Julian Date; the date is `utc1 + utc2`. |
 
 ```c
 int eraUt1utc ( double ut11 , double ut12 , double dut1 , double * utc1 , double * utc2 )
@@ -7650,17 +7222,15 @@ int eraUt1utc ( double ut11 , double ut12 , double dut1 , double * utc1 , double
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraUt1utc`](../astro.lm2#L2932):**
 
 ```lm2
-astro\erfa\eraUt1utc(ut11 := input_ut11; ut12 := input_ut12; dut1 := input_dut1; utc1 := input_utc1; utc2 := input_utc2)
+astro\erfa\eraUt1utc(input_ut11 input_ut12 input_dut1 input_utc1 input_utc2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L417)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L417) · [ut1utc.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ut1utc.c#L16) · [ut1utc.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ut1utc.c#L15) · [ut1utc.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ut1utc.c#L19)
 
 
 <a id="method-capi_43b09af049d9ef69"></a>
@@ -7668,12 +7238,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `utc1` | `double` | Parameter of the source C declaration. |
-| `utc2` | `double` | Parameter of the source C declaration. |
-| `tai1` | `double *` | Parameter of the source C declaration. |
-| `tai2` | `double *` | Parameter of the source C declaration. |
+| `utc1` | `double` | [in] First part of UTC as a 2-part quasi Julian Date; the date is `utc1 + utc2`. |
+| `utc2` | `double` | [in] Second part of UTC as a 2-part quasi Julian Date; the date is `utc1 + utc2`. |
+| `tai1` | `@double` | [out] First part of TAI as a 2-part Julian Date; the date is `tai1 + tai2`. |
+| `tai2` | `@double` | [out] Second part of TAI as a 2-part Julian Date; the date is `tai1 + tai2`. |
 
 ```c
 int eraUtctai ( double utc1 , double utc2 , double * tai1 , double * tai2 )
@@ -7681,17 +7251,15 @@ int eraUtctai ( double utc1 , double utc2 , double * tai1 , double * tai2 )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraUtctai`](../astro.lm2#L3319):**
 
 ```lm2
-astro\erfa\eraUtctai(utc1 := input_utc1; utc2 := input_utc2; tai1 := input_tai1; tai2 := input_tai2)
+astro\erfa\eraUtctai(input_utc1 input_utc2 input_tai1 input_tai2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L419)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L419) · [utctai.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/utctai.c#L17) · [utctai.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/utctai.c#L14)
 
 
 <a id="method-capi_d4f8240129e0d054"></a>
@@ -7699,13 +7267,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `utc1` | `double` | Parameter of the source C declaration. |
-| `utc2` | `double` | Parameter of the source C declaration. |
-| `dut1` | `double` | Parameter of the source C declaration. |
-| `ut11` | `double *` | Parameter of the source C declaration. |
-| `ut12` | `double *` | Parameter of the source C declaration. |
+| `utc1` | `double` | [in] First part of UTC as a 2-part quasi Julian Date; the date is `utc1 + utc2`. |
+| `utc2` | `double` | [in] Second part of UTC as a 2-part quasi Julian Date; the date is `utc1 + utc2`. |
+| `dut1` | `double` | [in] Delta UT1 = UT1-UTC in seconds |
+| `ut11` | `@double` | [out] First part of UT1 as a 2-part Julian Date; the date is `ut11 + ut12`. |
+| `ut12` | `@double` | [out] Second part of UT1 as a 2-part Julian Date; the date is `ut11 + ut12`. |
 
 ```c
 int eraUtcut1 ( double utc1 , double utc2 , double dut1 , double * ut11 , double * ut12 )
@@ -7713,17 +7281,15 @@ int eraUtcut1 ( double utc1 , double utc2 , double dut1 , double * ut11 , double
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraUtcut1`](../astro.lm2#L2949):**
 
 ```lm2
-astro\erfa\eraUtcut1(utc1 := input_utc1; utc2 := input_utc2; dut1 := input_dut1; ut11 := input_ut11; ut12 := input_ut12)
+astro\erfa\eraUtcut1(input_utc1 input_utc2 input_dut1 input_ut11 input_ut12)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L420)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L420) · [utcut1.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/utcut1.c#L15) · [utcut1.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/utcut1.c#L18) · [utcut1.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/utcut1.c#L14)
 
 
 <a id="method-capi_a3fc426a4cda2cba"></a>
@@ -7746,7 +7312,7 @@ in the call to the compiler.
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`eraVersion`](../astro.lm2#L3735):**
 
 ```lm2
 astro\erfa\eraVersion()
@@ -7772,7 +7338,7 @@ int eraVersionMajor ( void )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraVersionMajor`](../astro.lm2#L3744):**
 
 ```lm2
 astro\erfa\eraVersionMajor()
@@ -7798,7 +7364,7 @@ int eraVersionMicro ( void )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraVersionMicro`](../astro.lm2#L3750):**
 
 ```lm2
 astro\erfa\eraVersionMicro()
@@ -7824,7 +7390,7 @@ int eraVersionMinor ( void )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`eraVersionMinor`](../astro.lm2#L3756):**
 
 ```lm2
 astro\erfa\eraVersionMinor()
@@ -7840,12 +7406,12 @@ Source: [erfaextra.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `x` | `double *` | Parameter of the source C declaration. |
-| `y` | `double *` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `x` | `@double` | [out] CIP X,Y coordinates (argument 1 of the source group `x, y`). |
+| `y` | `@double` | [out] CIP X,Y coordinates (argument 2 of the source group `x, y`). |
 
 ```c
 void eraXy06 ( double date1 , double date2 , double * x , double * y )
@@ -7853,17 +7419,15 @@ void eraXy06 ( double date1 , double date2 , double * x , double * y )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraXy06`](../astro.lm2#L3170):**
 
 ```lm2
-astro\erfa\eraXy06(date1 := input_date1; date2 := input_date2; x := input_x; y := input_y)
+astro\erfa\eraXy06(input_date1 input_date2 input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L295)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L295) · [xy06.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/xy06.c#L14) · [xy06.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/xy06.c#L17)
 
 
 <a id="method-capi_13024ac1d68b8a86"></a>
@@ -7871,13 +7435,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `x` | `double *` | Parameter of the source C declaration. |
-| `y` | `double *` | Parameter of the source C declaration. |
-| `s` | `double *` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `x` | `@double` | [out] Celestial Intermediate Pole (argument 1 of the source group `x, y`). |
+| `y` | `@double` | [out] Celestial Intermediate Pole (argument 2 of the source group `x, y`). |
+| `s` | `@double` | [out] the CIO locator s |
 
 ```c
 void eraXys00a ( double date1 , double date2 , double * x , double * y , double * s )
@@ -7885,17 +7449,15 @@ void eraXys00a ( double date1 , double date2 , double * x , double * y , double 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraXys00a`](../astro.lm2#L3352):**
 
 ```lm2
-astro\erfa\eraXys00a(date1 := input_date1; date2 := input_date2; x := input_x; y := input_y; s := input_s)
+astro\erfa\eraXys00a(input_date1 input_date2 input_x input_y input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L296)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L296) · [xys00a.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/xys00a.c#L15) · [xys00a.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/xys00a.c#L19) · [xys00a.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/xys00a.c#L18)
 
 
 <a id="method-capi_ab74c5ba44fee39c"></a>
@@ -7903,13 +7465,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `x` | `double *` | Parameter of the source C declaration. |
-| `y` | `double *` | Parameter of the source C declaration. |
-| `s` | `double *` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `x` | `@double` | [out] Celestial Intermediate Pole (argument 1 of the source group `x, y`). |
+| `y` | `@double` | [out] Celestial Intermediate Pole (argument 2 of the source group `x, y`). |
+| `s` | `@double` | [out] the CIO locator s |
 
 ```c
 void eraXys00b ( double date1 , double date2 , double * x , double * y , double * s )
@@ -7917,17 +7479,15 @@ void eraXys00b ( double date1 , double date2 , double * x , double * y , double 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraXys00b`](../astro.lm2#L3361):**
 
 ```lm2
-astro\erfa\eraXys00b(date1 := input_date1; date2 := input_date2; x := input_x; y := input_y; s := input_s)
+astro\erfa\eraXys00b(input_date1 input_date2 input_x input_y input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L298)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L298) · [xys00b.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/xys00b.c#L15) · [xys00b.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/xys00b.c#L19) · [xys00b.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/xys00b.c#L18)
 
 
 <a id="method-capi_436c8f93896a53b3"></a>
@@ -7935,13 +7495,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date1` | `double` | Parameter of the source C declaration. |
-| `date2` | `double` | Parameter of the source C declaration. |
-| `x` | `double *` | Parameter of the source C declaration. |
-| `y` | `double *` | Parameter of the source C declaration. |
-| `s` | `double *` | Parameter of the source C declaration. |
+| `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
+| `x` | `@double` | [out] Celestial Intermediate Pole (argument 1 of the source group `x, y`). |
+| `y` | `@double` | [out] Celestial Intermediate Pole (argument 2 of the source group `x, y`). |
+| `s` | `@double` | [out] the CIO locator s |
 
 ```c
 void eraXys06a ( double date1 , double date2 , double * x , double * y , double * s )
@@ -7949,17 +7509,15 @@ void eraXys06a ( double date1 , double date2 , double * x , double * y , double 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraXys06a`](../astro.lm2#L3370):**
 
 ```lm2
-astro\erfa\eraXys06a(date1 := input_date1; date2 := input_date2; x := input_x; y := input_y; s := input_s)
+astro\erfa\eraXys06a(input_date1 input_date2 input_x input_y input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L300)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L300) · [xys06a.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/xys06a.c#L15) · [xys06a.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/xys06a.c#L19) · [xys06a.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/xys06a.c#L18)
 
 
 <a id="method-capi_4066e082bc59350a"></a>
@@ -7967,9 +7525,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `double [ 3 ]` | Parameter of the source C declaration. |
+| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] zero p-vector |
 
 ```c
 void eraZp ( double p [ 3 ] )
@@ -7977,17 +7535,15 @@ void eraZp ( double p [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraZp`](../astro.lm2#L184):**
 
 ```lm2
-astro\erfa\eraZp(p := input_p)
+astro\erfa\eraZp(input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:466](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L466)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:466](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L466) · [zp.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/zp.c#L12)
 
 
 <a id="method-capi_5d0bd9d99c1e60d3"></a>
@@ -7995,9 +7551,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pv` | `double [ 2 ] [ 3 ]` | Parameter of the source C declaration. |
+| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] zero pv-vector |
 
 ```c
 void eraZpv ( double pv [ 2 ] [ 3 ] )
@@ -8005,17 +7561,15 @@ void eraZpv ( double pv [ 2 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraZpv`](../astro.lm2#L57):**
 
 ```lm2
-astro\erfa\eraZpv(pv := input_pv)
+astro\erfa\eraZpv(input_pv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L467)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L467) · [zpv.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/zpv.c#L12)
 
 
 <a id="method-capi_b944969d956b00fb"></a>
@@ -8023,9 +7577,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `double [ 3 ] [ 3 ]` | Parameter of the source C declaration. |
+| `r` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] r-matrix |
 
 ```c
 void eraZr ( double r [ 3 ] [ 3 ] )
@@ -8033,14 +7587,12 @@ void eraZr ( double r [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`eraZr`](../astro.lm2#L95):**
 
 ```lm2
-astro\erfa\eraZr(r := input_r)
+astro\erfa\eraZr(input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [erfa.h:468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L468)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [erfa.h:468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L468) · [zr.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/zr.c#L12)

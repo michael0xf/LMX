@@ -4,16 +4,18 @@ Pinned source version: `upstream-snapshot-2026-11-25`. License: MIT.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_fa156a7169e8f8e5"></a>
 ## `lmx_sparse_cc`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
-| `x` | `double [ ]` | Parameter of the source C declaration. |
-| `w` | `double [ ]` | Parameter of the source C declaration. |
+| `n` | `int` | [in] the order of the rule. 1 <= N. |
+| `x` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] the abscissas. |
+| `w` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] the weights. |
 
 ```c
 void lmx_sparse_cc ( int n , double x [ ] , double w [ ] )
@@ -21,17 +23,15 @@ void lmx_sparse_cc ( int n , double x [ ] , double w [ ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_cc`](../math.lm2#L3876):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_cc(n := input_n; x := input_x; w := input_w)
+math\integrate\sparse_grid_hw\lmx_sparse_cc(input_n input_x input_w)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:11](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L11)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:11](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L11) · [sparse_grid_hw.c:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L238) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L245) · [sparse_grid_hw.c:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L243)
 
 
 <a id="method-capi_3f328afa80aba66f"></a>
@@ -39,9 +39,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `int` | Parameter of the source C declaration. |
+| `l` | `int` | [in] the level of the rule. 1 <= L. |
 
 ```c
 int lmx_sparse_cce_order ( int l )
@@ -57,17 +57,15 @@ math\integrate\sparse_grid_hw\lmx_sparse_cce_order(3)
 
 Source-grounded example from the component help. Expected result: 5. Execution: NOT_RUN.
 
-**Call shape:**
+**Call shape [`lmx_sparse_cce_order`](../math.lm2#L3682):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_cce_order(l := input_l)
+math\integrate\sparse_grid_hw\lmx_sparse_cce_order(input_l)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:8](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L8)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:8](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L8) · [sparse_grid_hw.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L32) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276)
 
 
 <a id="method-capi_0bb0caf1568caef1"></a>
@@ -75,9 +73,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `int` | Parameter of the source C declaration. |
+| `l` | `int` | [in] the level of the rule. 1 <= L. |
 
 ```c
 int lmx_sparse_ccl_order ( int l )
@@ -85,17 +83,15 @@ int lmx_sparse_ccl_order ( int l )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_ccl_order`](../math.lm2#L3687):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_ccl_order(l := input_l)
+math\integrate\sparse_grid_hw\lmx_sparse_ccl_order(input_l)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:9](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L9)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:9](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L9) · [sparse_grid_hw.c:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L85) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276)
 
 
 <a id="method-capi_a03526b6db4d8f63"></a>
@@ -103,9 +99,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `int` | Parameter of the source C declaration. |
+| `l` | `int` | [in] the level of the rule. 1 <= L. |
 
 ```c
 int lmx_sparse_ccs_order ( int l )
@@ -113,17 +109,15 @@ int lmx_sparse_ccs_order ( int l )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_ccs_order`](../math.lm2#L3692):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_ccs_order(l := input_l)
+math\integrate\sparse_grid_hw\lmx_sparse_ccs_order(input_l)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:10](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L10)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:10](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L10) · [sparse_grid_hw.c:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L165) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276)
 
 
 <a id="method-capi_d9a08dbbd164a0cd"></a>
@@ -131,9 +125,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `int` | Parameter of the source C declaration. |
+| `d` | `int` | [in] the spatial dimension. |
 
 ```c
 double lmx_sparse_fn_integral ( int d )
@@ -141,17 +135,15 @@ double lmx_sparse_fn_integral ( int d )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_fn_integral`](../math.lm2#L3631):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_fn_integral(d := input_d)
+math\integrate\sparse_grid_hw\lmx_sparse_fn_integral(input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L12)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L12) · [sparse_grid_hw.c:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L343) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276)
 
 
 <a id="method-capi_243072d639cc1dc5"></a>
@@ -159,11 +151,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `int` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
-| `x` | `double [ ]` | Parameter of the source C declaration. |
+| `d` | `int` | [in] the spatial dimension. |
+| `n` | `int` | [in] the number of points. |
+| `x` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the points. |
 
 ```c
 double * lmx_sparse_fn_value ( int d , int n , double x [ ] )
@@ -171,17 +163,15 @@ double * lmx_sparse_fn_value ( int d , int n , double x [ ] )
 
 **Native result:** `double *`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_fn_value`](../math.lm2#L4075):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_fn_value(d := input_d; n := input_n; x := input_x)
+math\integrate\sparse_grid_hw\lmx_sparse_fn_value(input_d input_n input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L13)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L13) · [sparse_grid_hw.c:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L381) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L383) · [sparse_grid_hw.c:385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L385)
 
 
 <a id="method-capi_f5494d257c69f42e"></a>
@@ -189,9 +179,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `int` | Parameter of the source C declaration. |
+| `d` | `int` | [in] the spatial dimension. |
 
 ```c
 double lmx_sparse_fu_integral ( int d )
@@ -199,17 +189,15 @@ double lmx_sparse_fu_integral ( int d )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_fu_integral`](../math.lm2#L3636):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_fu_integral(d := input_d)
+math\integrate\sparse_grid_hw\lmx_sparse_fu_integral(input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L14)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L14) · [sparse_grid_hw.c:434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L434) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276)
 
 
 <a id="method-capi_f034acd3ce33d027"></a>
@@ -217,11 +205,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `int` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
-| `x` | `double [ ]` | Parameter of the source C declaration. |
+| `d` | `int` | [in] the spatial dimension. |
+| `n` | `int` | [in] the number of points. |
+| `x` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the points. |
 
 ```c
 double * lmx_sparse_fu_value ( int d , int n , double x [ ] )
@@ -229,17 +217,15 @@ double * lmx_sparse_fu_value ( int d , int n , double x [ ] )
 
 **Native result:** `double *`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_fu_value`](../math.lm2#L4082):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_fu_value(d := input_d; n := input_n; x := input_x)
+math\integrate\sparse_grid_hw\lmx_sparse_fu_value(input_d input_n input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L15)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L15) · [sparse_grid_hw.c:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L471) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L473) · [sparse_grid_hw.c:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L475)
 
 
 <a id="method-capi_825e28996303e99b"></a>
@@ -247,11 +233,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `int` | Parameter of the source C declaration. |
-| `norm` | `int` | Parameter of the source C declaration. |
-| `seq_num` | `int` | Parameter of the source C declaration. |
+| `d` | `int` | [in] the dimension. 1 <= D. |
+| `norm` | `int` | [in] the value that each row must sum to. D <= NORM. |
+| `seq_num` | `int` | [in] the number of rows of FS. |
 
 ```c
 int * lmx_sparse_get_seq ( int d , int norm , int seq_num )
@@ -259,17 +245,15 @@ int * lmx_sparse_get_seq ( int d , int norm , int seq_num )
 
 **Native result:** `int *`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_get_seq`](../math.lm2#L3622):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_get_seq(d := input_d; norm := input_norm; seq_num := input_seq_num)
+math\integrate\sparse_grid_hw\lmx_sparse_get_seq(input_d input_norm input_seq_num)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L16)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L16) · [sparse_grid_hw.c:547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L547) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L550) · [sparse_grid_hw.c:553](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L553)
 
 
 <a id="method-capi_054f664d7cc7334b"></a>
@@ -277,11 +261,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
-| `x` | `double [ ]` | Parameter of the source C declaration. |
-| `w` | `double [ ]` | Parameter of the source C declaration. |
+| `n` | `int` | [in] the number of points and weights. 1 <= N <= 25. |
+| `x` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] the nodes. |
+| `w` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] the weights. |
 
 ```c
 void lmx_sparse_gqn ( int n , double x [ ] , double w [ ] )
@@ -289,17 +273,15 @@ void lmx_sparse_gqn ( int n , double x [ ] , double w [ ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_gqn`](../math.lm2#L3883):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_gqn(n := input_n; x := input_x; w := input_w)
+math\integrate\sparse_grid_hw\lmx_sparse_gqn(input_n input_x input_w)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L17)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L17) · [sparse_grid_hw.c:674](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L674) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:681](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L681) · [sparse_grid_hw.c:679](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L679)
 
 
 <a id="method-capi_ae2124eb7d074bc9"></a>
@@ -307,9 +289,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `int` | Parameter of the source C declaration. |
+| `l` | `int` | [in] the level of the rule. 1 <= L. |
 
 ```c
 int lmx_sparse_gqn2_order ( int l )
@@ -317,17 +299,15 @@ int lmx_sparse_gqn2_order ( int l )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_gqn2_order`](../math.lm2#L3697):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_gqn2_order(l := input_l)
+math\integrate\sparse_grid_hw\lmx_sparse_gqn2_order(input_l)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L19)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L19) · [sparse_grid_hw.c:1191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L1191) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276)
 
 
 <a id="method-capi_f71b55cd3e6f56bf"></a>
@@ -335,9 +315,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `int` | Parameter of the source C declaration. |
+| `l` | `int` | [in] the level of the rule. 1 <= L. |
 
 ```c
 int lmx_sparse_gqn_order ( int l )
@@ -345,17 +325,15 @@ int lmx_sparse_gqn_order ( int l )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_gqn_order`](../math.lm2#L3702):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_gqn_order(l := input_l)
+math\integrate\sparse_grid_hw\lmx_sparse_gqn_order(input_l)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L18)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L18) · [sparse_grid_hw.c:1128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L1128) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276)
 
 
 <a id="method-capi_71a0683b022c6735"></a>
@@ -363,11 +341,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
-| `x` | `double [ ]` | Parameter of the source C declaration. |
-| `w` | `double [ ]` | Parameter of the source C declaration. |
+| `n` | `int` | [in] the number of points and weights. 1 <= N <= 25. |
+| `x` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] the nodes. |
+| `w` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] the weights. |
 
 ```c
 void lmx_sparse_gqu ( int n , double x [ ] , double w [ ] )
@@ -375,17 +353,15 @@ void lmx_sparse_gqu ( int n , double x [ ] , double w [ ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_gqu`](../math.lm2#L3890):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_gqu(n := input_n; x := input_x; w := input_w)
+math\integrate\sparse_grid_hw\lmx_sparse_gqu(input_n input_x input_w)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L20)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L20) · [sparse_grid_hw.c:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L1260) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:1267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L1267) · [sparse_grid_hw.c:1265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L1265)
 
 
 <a id="method-capi_bdbbee1ccb7cb112"></a>
@@ -393,9 +369,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `int` | Parameter of the source C declaration. |
+| `l` | `int` | [in] the level of the rule. 1 <= L <= 25. |
 
 ```c
 int lmx_sparse_gqu_order ( int l )
@@ -403,17 +379,15 @@ int lmx_sparse_gqu_order ( int l )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_gqu_order`](../math.lm2#L3707):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_gqu_order(l := input_l)
+math\integrate\sparse_grid_hw\lmx_sparse_gqu_order(input_l)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L21)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L21) · [sparse_grid_hw.c:1714](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L1714) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276)
 
 
 <a id="method-capi_32d2ef686613e5ab"></a>
@@ -421,10 +395,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
-| `k` | `int` | Parameter of the source C declaration. |
+| `n` | `int` | [in] are the values of N and K. (argument 1 of the source group `n, k`). |
+| `k` | `int` | [in] are the values of N and K. (argument 2 of the source group `n, k`). |
 
 ```c
 int lmx_sparse_i4_choose ( int n , int k )
@@ -432,17 +406,15 @@ int lmx_sparse_i4_choose ( int n , int k )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_i4_choose`](../math.lm2#L3737):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_i4_choose(n := input_n; k := input_k)
+math\integrate\sparse_grid_hw\lmx_sparse_i4_choose(input_n input_k)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L22)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L22) · [sparse_grid_hw.c:1788](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L1788) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276)
 
 
 <a id="method-capi_6a4ebd4d5476d844"></a>
@@ -450,9 +422,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
+| `n` | `int` | [in] the argument of the double factorial function. If N is less than 1, I4_FACTORIAL2 is returned as 1. |
 
 ```c
 int lmx_sparse_i4_factorial2 ( int n )
@@ -460,17 +432,15 @@ int lmx_sparse_i4_factorial2 ( int n )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_i4_factorial2`](../math.lm2#L3726):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_i4_factorial2(n := input_n)
+math\integrate\sparse_grid_hw\lmx_sparse_i4_factorial2(input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L23)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L23) · [sparse_grid_hw.c:1853](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L1853) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276)
 
 
 <a id="method-capi_f1098ad99975f5bd"></a>
@@ -478,10 +448,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `i1` | `int` | Parameter of the source C declaration. |
-| `i2` | `int` | Parameter of the source C declaration. |
+| `i1` | `int` | [in] are two integers to be compared. (argument 1 of the source group `i1, i2`). |
+| `i2` | `int` | [in] are two integers to be compared. (argument 2 of the source group `i1, i2`). |
 
 ```c
 int lmx_sparse_i4_max ( int i1 , int i2 )
@@ -489,17 +459,15 @@ int lmx_sparse_i4_max ( int i1 , int i2 )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_i4_max`](../math.lm2#L3656):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_i4_max(i1 := input_i1; i2 := input_i2)
+math\integrate\sparse_grid_hw\lmx_sparse_i4_max(input_i1 input_i2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L24)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L24) · [sparse_grid_hw.c:1905](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L1905) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276)
 
 
 <a id="method-capi_35f0ec3f3cabee4a"></a>
@@ -507,10 +475,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `i1` | `int` | Parameter of the source C declaration. |
-| `i2` | `int` | Parameter of the source C declaration. |
+| `i1` | `int` | [in] two integers to be compared. (argument 1 of the source group `i1, i2`). |
+| `i2` | `int` | [in] two integers to be compared. (argument 2 of the source group `i1, i2`). |
 
 ```c
 int lmx_sparse_i4_min ( int i1 , int i2 )
@@ -518,17 +486,15 @@ int lmx_sparse_i4_min ( int i1 , int i2 )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_i4_min`](../math.lm2#L3662):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_i4_min(i1 := input_i1; i2 := input_i2)
+math\integrate\sparse_grid_hw\lmx_sparse_i4_min(input_i1 input_i2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L25)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L25) · [sparse_grid_hw.c:1948](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L1948) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276)
 
 
 <a id="method-capi_af88064caed3e68e"></a>
@@ -536,9 +502,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `i` | `int` | Parameter of the source C declaration. |
+| `i` | `int` | [in] the power of -1. |
 
 ```c
 int lmx_sparse_i4_mop ( int i )
@@ -546,17 +512,15 @@ int lmx_sparse_i4_mop ( int i )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_i4_mop`](../math.lm2#L3645):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_i4_mop(i := input_i)
+math\integrate\sparse_grid_hw\lmx_sparse_i4_mop(input_i)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L26)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L26) · [sparse_grid_hw.c:1995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L1995) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276)
 
 
 <a id="method-capi_f2d8ab7c06fde24b"></a>
@@ -564,10 +528,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `i` | `int` | Parameter of the source C declaration. |
-| `j` | `int` | Parameter of the source C declaration. |
+| `i` | `int` | [in] the base and the power. J should be nonnegative. (argument 1 of the source group `i, j`). |
+| `j` | `int` | [in] the base and the power. J should be nonnegative. (argument 2 of the source group `i, j`). |
 
 ```c
 int lmx_sparse_i4_power ( int i , int j )
@@ -575,17 +539,15 @@ int lmx_sparse_i4_power ( int i , int j )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_i4_power`](../math.lm2#L3673):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_i4_power(i := input_i; j := input_j)
+math\integrate\sparse_grid_hw\lmx_sparse_i4_power(input_i input_j)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L27)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L27) · [sparse_grid_hw.c:2039](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L2039) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276)
 
 
 <a id="method-capi_b748b42163c8afa5"></a>
@@ -593,12 +555,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `int` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
-| `a` | `int [ ]` | Parameter of the source C declaration. |
-| `title` | `char *` | Parameter of the source C declaration. |
+| `m` | `int` | [in] the number of rows in A. |
+| `n` | `int` | [in] the number of columns in A. |
+| `a` | `c.lmx_base_sparse_grid_hw_int_710491617a` | [in] the M by N matrix. |
+| `title` | `@char` | [in] a title. |
 
 ```c
 void lmx_sparse_i4mat_print ( int m , int n , int a [ ] , char * title )
@@ -606,17 +568,15 @@ void lmx_sparse_i4mat_print ( int m , int n , int a [ ] , char * title )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_i4mat_print`](../math.lm2#L4243):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_i4mat_print(m := input_m; n := input_n; a := input_a; title := input_title)
+math\integrate\sparse_grid_hw\lmx_sparse_i4mat_print(input_m input_n input_a input_title)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L28)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L28) · [sparse_grid_hw.c:2127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L2127) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:2123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L2123) · [sparse_grid_hw.c:2125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L2125) · [sparse_grid_hw.c:2129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L2129)
 
 
 <a id="method-capi_b34539324294eec9"></a>
@@ -624,16 +584,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `int` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
-| `a` | `int [ ]` | Parameter of the source C declaration. |
-| `ilo` | `int` | Parameter of the source C declaration. |
-| `jlo` | `int` | Parameter of the source C declaration. |
-| `ihi` | `int` | Parameter of the source C declaration. |
-| `jhi` | `int` | Parameter of the source C declaration. |
-| `title` | `char *` | Parameter of the source C declaration. |
+| `m` | `int` | [in] the number of rows of the matrix. M must be positive. |
+| `n` | `int` | [in] the number of columns of the matrix. N must be positive. |
+| `a` | `c.lmx_base_sparse_grid_hw_int_710491617a` | [in] the matrix. |
+| `ilo` | `int` | [in] designate the first row and column, and the last row and column to be printed. (argument 1 of the source group `ilo, jlo, ihi, jhi`). |
+| `jlo` | `int` | [in] designate the first row and column, and the last row and column to be printed. (argument 2 of the source group `ilo, jlo, ihi, jhi`). |
+| `ihi` | `int` | [in] designate the first row and column, and the last row and column to be printed. (argument 3 of the source group `ilo, jlo, ihi, jhi`). |
+| `jhi` | `int` | [in] designate the first row and column, and the last row and column to be printed. (argument 4 of the source group `ilo, jlo, ihi, jhi`). |
+| `title` | `@char` | [in] a title. |
 
 ```c
 void lmx_sparse_i4mat_print_some ( int m , int n , int a [ ] , int ilo , int jlo , int ihi , int jhi , char * title )
@@ -641,17 +601,15 @@ void lmx_sparse_i4mat_print_some ( int m , int n , int a [ ] , int ilo , int jlo
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_i4mat_print_some`](../math.lm2#L4228):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_i4mat_print_some(m := input_m; n := input_n; a := input_a; ilo := input_ilo; jlo := input_jlo; ihi := input_ihi; jhi := input_jhi; title := input_title)
+math\integrate\sparse_grid_hw\lmx_sparse_i4mat_print_some(input_m input_n input_a input_ilo input_jlo input_ihi input_jhi input_title)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L29)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L29) · [sparse_grid_hw.c:2171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L2171) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:2173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L2173) · [sparse_grid_hw.c:2165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L2165) · [sparse_grid_hw.c:2168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L2168) · [sparse_grid_hw.c:2176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L2176)
 
 
 <a id="method-capi_1d0abb9cdf9922b3"></a>
@@ -659,10 +617,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
-| `a` | `int [ ]` | Parameter of the source C declaration. |
+| `n` | `int` | [in] the number of entries in the vector. |
+| `a` | `c.lmx_base_sparse_grid_hw_int_710491617a` | [in] the vector to be summed. |
 
 ```c
 int * lmx_sparse_i4vec_cum0_new ( int n , int a [ ] )
@@ -670,17 +628,15 @@ int * lmx_sparse_i4vec_cum0_new ( int n , int a [ ] )
 
 **Native result:** `int *`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_i4vec_cum0_new`](../math.lm2#L4018):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_i4vec_cum0_new(n := input_n; a := input_a)
+math\integrate\sparse_grid_hw\lmx_sparse_i4vec_cum0_new(input_n input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L31)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L31) · [sparse_grid_hw.c:2286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L2286) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:2284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L2284)
 
 
 <a id="method-capi_23a5d0bfa4e94e7d"></a>
@@ -688,11 +644,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
-| `a` | `int [ ]` | Parameter of the source C declaration. |
-| `title` | `char *` | Parameter of the source C declaration. |
+| `n` | `int` | [in] the number of components of the vector. |
+| `a` | `c.lmx_base_sparse_grid_hw_int_710491617a` | [in] the vector to be printed. |
+| `title` | `@char` | [in] a title. |
 
 ```c
 void lmx_sparse_i4vec_print ( int n , int a [ ] , char * title )
@@ -700,17 +656,15 @@ void lmx_sparse_i4vec_print ( int n , int a [ ] , char * title )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_i4vec_print`](../math.lm2#L4054):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_i4vec_print(n := input_n; a := input_a; title := input_title)
+math\integrate\sparse_grid_hw\lmx_sparse_i4vec_print(input_n input_a input_title)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L32)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L32) · [sparse_grid_hw.c:2337](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L2337) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:2335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L2335) · [sparse_grid_hw.c:2339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L2339)
 
 
 <a id="method-capi_c206b04bde242206"></a>
@@ -718,10 +672,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
-| `a` | `int [ ]` | Parameter of the source C declaration. |
+| `n` | `int` | [in] the number of entries in the vector. |
+| `a` | `c.lmx_base_sparse_grid_hw_int_710491617a` | [in] the vector |
 
 ```c
 int lmx_sparse_i4vec_product ( int n , int a [ ] )
@@ -729,17 +683,15 @@ int lmx_sparse_i4vec_product ( int n , int a [ ] )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_i4vec_product`](../math.lm2#L4001):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_i4vec_product(n := input_n; a := input_a)
+math\integrate\sparse_grid_hw\lmx_sparse_i4vec_product(input_n input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L33)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L33) · [sparse_grid_hw.c:2394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L2394) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:2392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L2392)
 
 
 <a id="method-capi_dc74f509b3ff66a9"></a>
@@ -747,10 +699,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
-| `a` | `int [ ]` | Parameter of the source C declaration. |
+| `n` | `int` | [in] the number of entries in the vector. |
+| `a` | `c.lmx_base_sparse_grid_hw_int_710491617a` | [in] the vector to be summed. |
 
 ```c
 int lmx_sparse_i4vec_sum ( int n , int a [ ] )
@@ -758,17 +710,15 @@ int lmx_sparse_i4vec_sum ( int n , int a [ ] )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_i4vec_sum`](../math.lm2#L4007):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_i4vec_sum(n := input_n; a := input_a)
+math\integrate\sparse_grid_hw\lmx_sparse_i4vec_sum(input_n input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L34)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L34) · [sparse_grid_hw.c:2452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L2452) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:2450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L2450)
 
 
 <a id="method-capi_39df382874b79cad"></a>
@@ -776,11 +726,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
-| `a` | `int [ ]` | Parameter of the source C declaration. |
-| `title` | `char *` | Parameter of the source C declaration. |
+| `n` | `int` | [in] the number of components of the vector. |
+| `a` | `c.lmx_base_sparse_grid_hw_int_710491617a` | [in] the vector to be printed. |
+| `title` | `@char` | [in] a title. |
 
 ```c
 void lmx_sparse_i4vec_transpose_print ( int n , int a [ ] , char * title )
@@ -788,17 +738,15 @@ void lmx_sparse_i4vec_transpose_print ( int n , int a [ ] , char * title )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_i4vec_transpose_print`](../math.lm2#L4061):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_i4vec_transpose_print(n := input_n; a := input_a; title := input_title)
+math\integrate\sparse_grid_hw\lmx_sparse_i4vec_transpose_print(input_n input_a input_title)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L35)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L35) · [sparse_grid_hw.c:2509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L2509) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:2507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L2507) · [sparse_grid_hw.c:2511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L2511)
 
 
 <a id="method-capi_a1aab498d4e8cea6"></a>
@@ -806,11 +754,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
-| `x` | `double [ ]` | Parameter of the source C declaration. |
-| `w` | `double [ ]` | Parameter of the source C declaration. |
+| `n` | `int` | [in] the order of the rule. |
+| `x` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] the nodes. |
+| `w` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] the weights. |
 
 ```c
 void lmx_sparse_kpn ( int n , double x [ ] , double w [ ] )
@@ -818,17 +766,15 @@ void lmx_sparse_kpn ( int n , double x [ ] , double w [ ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_kpn`](../math.lm2#L3897):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_kpn(n := input_n; x := input_x; w := input_w)
+math\integrate\sparse_grid_hw\lmx_sparse_kpn(input_n input_x input_w)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L36)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L36) · [sparse_grid_hw.c:2592](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L2592) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:2598](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L2598) · [sparse_grid_hw.c:2596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L2596)
 
 
 <a id="method-capi_f756b6934fee4c63"></a>
@@ -836,9 +782,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `int` | Parameter of the source C declaration. |
+| `l` | `int` | [in] the level of the rule. 1 <= L <= 25 |
 
 ```c
 int lmx_sparse_kpn_order ( int l )
@@ -846,17 +792,15 @@ int lmx_sparse_kpn_order ( int l )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_kpn_order`](../math.lm2#L3712):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_kpn_order(l := input_l)
+math\integrate\sparse_grid_hw\lmx_sparse_kpn_order(input_l)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L37)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L37) · [sparse_grid_hw.c:2808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L2808) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276)
 
 
 <a id="method-capi_de3c2cb2f132d4a4"></a>
@@ -864,11 +808,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
-| `x` | `double [ ]` | Parameter of the source C declaration. |
-| `w` | `double [ ]` | Parameter of the source C declaration. |
+| `n` | `int` | [in] the order of the rule. Only 1, 3, 7, 15, 31 and 63 are legal input values for N. |
+| `x` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] the nodes. |
+| `w` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] the weights. |
 
 ```c
 void lmx_sparse_kpu ( int n , double x [ ] , double w [ ] )
@@ -876,17 +820,15 @@ void lmx_sparse_kpu ( int n , double x [ ] , double w [ ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_kpu`](../math.lm2#L3904):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_kpu(n := input_n; x := input_x; w := input_w)
+math\integrate\sparse_grid_hw\lmx_sparse_kpu(input_n input_x input_w)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L38)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L38) · [sparse_grid_hw.c:2923](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L2923) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:2930](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L2930) · [sparse_grid_hw.c:2928](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L2928)
 
 
 <a id="method-capi_36c3d264245cd136"></a>
@@ -894,9 +836,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `int` | Parameter of the source C declaration. |
+| `l` | `int` | [in] the level of the rule. 1 <= L <= 25 |
 
 ```c
 int lmx_sparse_kpu_order ( int l )
@@ -904,17 +846,15 @@ int lmx_sparse_kpu_order ( int l )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_kpu_order`](../math.lm2#L3717):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_kpu_order(l := input_l)
+math\integrate\sparse_grid_hw\lmx_sparse_kpu_order(input_l)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L39)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L39) · [sparse_grid_hw.c:3255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L3255) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276)
 
 
 <a id="method-capi_131b799265049547"></a>
@@ -922,10 +862,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
-| `k` | `int` | Parameter of the source C declaration. |
+| `n` | `int` | [in] the integer whose compositions are desired. |
+| `k` | `int` | [in] the number of parts in the composition. |
 
 ```c
 int lmx_sparse_num_seq ( int n , int k )
@@ -933,17 +873,15 @@ int lmx_sparse_num_seq ( int n , int k )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_num_seq`](../math.lm2#L3743):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_num_seq(n := input_n; k := input_k)
+math\integrate\sparse_grid_hw\lmx_sparse_num_seq(input_n input_k)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L40)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L40) · [sparse_grid_hw.c:3370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L3370) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:3368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L3368)
 
 
 <a id="method-capi_8ef60fba332a9c76"></a>
@@ -951,16 +889,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rule` | `void ( int n , double x [ ] , double w [ ] )` | Parameter of the source C declaration. |
-| `rule_order` | `int ( int l )` | Parameter of the source C declaration. |
-| `dim` | `int` | Parameter of the source C declaration. |
-| `k` | `int` | Parameter of the source C declaration. |
-| `r_size` | `int` | Parameter of the source C declaration. |
-| `s_size` | `int *` | Parameter of the source C declaration. |
-| `nodes` | `double [ ]` | Parameter of the source C declaration. |
-| `weights` | `double [ ]` | Parameter of the source C declaration. |
+| `rule` | `c.lmx_base_sparse_grid_hw_void_int_n_double_x_double_w_883e5244a1` | [in] the name of a function which is given the order N and returns the points X and weights W of the corresponding 1D quadrature rule. |
+| `rule_order` | `c.lmx_base_sparse_grid_hw_int_int_l_1a09cc9781` | [in] the name of a function which is given the level L and returns the order N of the corresponding 1D rule. |
+| `dim` | `int` | [in] the spatial dimension. |
+| `k` | `int` | [in] the level of the sparse rule. |
+| `r_size` | `int` | [in] the "size" of the sparse rule. |
+| `s_size` | `@int` | [out] the size of the sparse rule, after duplicate points have been merged. |
+| `nodes` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] the nodes of the sparse rule. |
+| `weights` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] the weights of the sparse rule. |
 
 ```c
 void lmx_sparse_nwspgr ( void rule ( int n , double x [ ] , double w [ ] ) , int rule_order ( int l ) , int dim , int k , int r_size , int * s_size , double nodes [ ] , double weights [ ] )
@@ -968,17 +906,15 @@ void lmx_sparse_nwspgr ( void rule ( int n , double x [ ] , double w [ ] ) , int
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_nwspgr`](../math.lm2#L3780):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_nwspgr(rule := input_rule; rule_order := input_rule_order; dim := input_dim; k := input_k; r_size := input_r_size; s_size := input_s_size; nodes := input_nodes; weights := input_weights)
+math\integrate\sparse_grid_hw\lmx_sparse_nwspgr(input_rule input_rule_order input_dim input_k input_r_size input_s_size input_nodes input_weights)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L41)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L41) · [sparse_grid_hw.c:3425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L3425) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:3427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L3427) · [sparse_grid_hw.c:3436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L3436) · [sparse_grid_hw.c:3429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L3429) · [sparse_grid_hw.c:3418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L3418) · [sparse_grid_hw.c:3422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L3422) · [sparse_grid_hw.c:3433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L3433) · [sparse_grid_hw.c:3438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L3438)
 
 
 <a id="method-capi_40334215c1498655"></a>
@@ -986,11 +922,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rule_order` | `int ( int l )` | Parameter of the source C declaration. |
-| `dim` | `int` | Parameter of the source C declaration. |
-| `k` | `int` | Parameter of the source C declaration. |
+| `rule_order` | `c.lmx_base_sparse_grid_hw_int_int_l_1a09cc9781` | [in] the name of a function which is given the level L and returns the order N of the corresponding rule. |
+| `dim` | `int` | [in] the dimension of the integration problem. |
+| `k` | `int` | [in] the level. When using the built in 1D rules, the resulting sparse grid will be exact for polynomials up to total order 2*K-1. When using the built-in quadrature rules, the maximum value of K that is available is 25. |
 
 ```c
 int lmx_sparse_nwspgr_size ( int rule_order ( int l ) , int dim , int k )
@@ -998,17 +934,15 @@ int lmx_sparse_nwspgr_size ( int rule_order ( int l ) , int dim , int k )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_nwspgr_size`](../math.lm2#L3757):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_nwspgr_size(rule_order := input_rule_order; dim := input_dim; k := input_k)
+math\integrate\sparse_grid_hw\lmx_sparse_nwspgr_size(input_rule_order input_dim input_k)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L44)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L44) · [sparse_grid_hw.c:3743](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L3743) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:3745](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L3745) · [sparse_grid_hw.c:3740](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L3740)
 
 
 <a id="method-capi_4d71ee1acfcfe636"></a>
@@ -1016,13 +950,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `int` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
-| `x` | `double [ ]` | Parameter of the source C declaration. |
-| `w` | `double [ ]` | Parameter of the source C declaration. |
-| `title` | `char *` | Parameter of the source C declaration. |
+| `m` | `int` | [in] the spatial dimension. |
+| `n` | `int` | [in] the number of points. |
+| `x` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the abscissas. |
+| `w` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the weights. |
+| `title` | `@char` | [in] a title for the rule. |
 
 ```c
 void lmx_sparse_quad_rule_print ( int m , int n , double x [ ] , double w [ ] , char * title )
@@ -1030,17 +964,15 @@ void lmx_sparse_quad_rule_print ( int m , int n , double x [ ] , double w [ ] , 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_quad_rule_print`](../math.lm2#L4114):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_quad_rule_print(m := input_m; n := input_n; x := input_x; w := input_w; title := input_title)
+math\integrate\sparse_grid_hw\lmx_sparse_quad_rule_print(input_m input_n input_x input_w input_title)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L45)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L45) · [sparse_grid_hw.c:3845](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L3845) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:3847](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L3847) · [sparse_grid_hw.c:3853](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L3853) · [sparse_grid_hw.c:3851](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L3851) · [sparse_grid_hw.c:3849](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L3849)
 
 
 <a id="method-capi_dfc10c309502fbe4"></a>
@@ -1048,9 +980,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `seed` | `int *` | Parameter of the source C declaration. |
+| `seed` | `@int` | — |
 
 ```c
 double lmx_sparse_r8_uniform_01 ( int * seed )
@@ -1058,10 +990,10 @@ double lmx_sparse_r8_uniform_01 ( int * seed )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_r8_uniform_01`](../math.lm2#L4309):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_r8_uniform_01(seed := input_seed)
+math\integrate\sparse_grid_hw\lmx_sparse_r8_uniform_01(input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1076,10 +1008,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `int` | Parameter of the source C declaration. |
-| `nr` | `int [ ]` | Parameter of the source C declaration. |
+| `m` | `int` | [in] the number of rows in the array. |
+| `nr` | `c.lmx_base_sparse_grid_hw_int_710491617a` | [in] the row sizes. |
 
 ```c
 int * lmx_sparse_r8cvv_offset ( int m , int nr [ ] )
@@ -1087,17 +1019,15 @@ int * lmx_sparse_r8cvv_offset ( int m , int nr [ ] )
 
 **Native result:** `int *`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_r8cvv_offset`](../math.lm2#L3990):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_r8cvv_offset(m := input_m; nr := input_nr)
+math\integrate\sparse_grid_hw\lmx_sparse_r8cvv_offset(input_m input_nr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L47)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L47) · [sparse_grid_hw.c:4003](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4003) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:4005](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4005)
 
 
 <a id="method-capi_b7e47b9e7be4a1b6"></a>
@@ -1105,13 +1035,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mn` | `int` | Parameter of the source C declaration. |
-| `a` | `double [ ]` | Parameter of the source C declaration. |
-| `m` | `int` | Parameter of the source C declaration. |
-| `roff` | `int [ ]` | Parameter of the source C declaration. |
-| `title` | `char *` | Parameter of the source C declaration. |
+| `mn` | `int` | [in] the size of the cell array. |
+| `a` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the cell array. |
+| `m` | `int` | [in] the number of rows in the array. |
+| `roff` | `c.lmx_base_sparse_grid_hw_int_710491617a` | [in] the row offsets. |
+| `title` | `@char` | [in] a title. |
 
 ```c
 void lmx_sparse_r8cvv_print ( int mn , double a [ ] , int m , int roff [ ] , char * title )
@@ -1119,17 +1049,15 @@ void lmx_sparse_r8cvv_print ( int mn , double a [ ] , int m , int roff [ ] , cha
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_r8cvv_print`](../math.lm2#L3958):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_r8cvv_print(mn := input_mn; a := input_a; m := input_m; roff := input_roff; title := input_title)
+math\integrate\sparse_grid_hw\lmx_sparse_r8cvv_print(input_mn input_a input_m input_roff input_title)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L48)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L48) · [sparse_grid_hw.c:4055](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4055) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:4057](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4057) · [sparse_grid_hw.c:4053](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4053) · [sparse_grid_hw.c:4059](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4059) · [sparse_grid_hw.c:4061](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4061)
 
 
 <a id="method-capi_8d6e703a8830ddf7"></a>
@@ -1137,13 +1065,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mn` | `int` | Parameter of the source C declaration. |
-| `a` | `double [ ]` | Parameter of the source C declaration. |
-| `m` | `int` | Parameter of the source C declaration. |
-| `roff` | `int [ ]` | Parameter of the source C declaration. |
-| `i` | `int` | Parameter of the source C declaration. |
+| `mn` | `int` | [in] the size of the cell array. |
+| `a` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the cell array. |
+| `m` | `int` | [in] the number of rows in the array. |
+| `roff` | `c.lmx_base_sparse_grid_hw_int_710491617a` | [in] the row offsets. |
+| `i` | `int` | [in] the row. 0 <= I < M. |
 
 ```c
 double * lmx_sparse_r8cvv_rget_new ( int mn , double a [ ] , int m , int roff [ ] , int i )
@@ -1151,17 +1079,15 @@ double * lmx_sparse_r8cvv_rget_new ( int mn , double a [ ] , int m , int roff [ 
 
 **Native result:** `double *`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_r8cvv_rget_new`](../math.lm2#L3941):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_r8cvv_rget_new(mn := input_mn; a := input_a; m := input_m; roff := input_roff; i := input_i)
+math\integrate\sparse_grid_hw\lmx_sparse_r8cvv_rget_new(input_mn input_a input_m input_roff input_i)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L49)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L49) · [sparse_grid_hw.c:4131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4131) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:4137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4137) · [sparse_grid_hw.c:4133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4133) · [sparse_grid_hw.c:4129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4129) · [sparse_grid_hw.c:4135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4135)
 
 
 <a id="method-capi_87e59a5c74bba415"></a>
@@ -1169,14 +1095,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mn` | `int` | Parameter of the source C declaration. |
-| `a` | `double [ ]` | Parameter of the source C declaration. |
-| `m` | `int` | Parameter of the source C declaration. |
-| `roff` | `int [ ]` | Parameter of the source C declaration. |
-| `i` | `int` | Parameter of the source C declaration. |
-| `ai` | `double [ ]` | Parameter of the source C declaration. |
+| `mn` | `int` | [in] the size of the cell array. |
+| `a` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the cell array. |
+| `m` | `int` | [in] the number of rows in the array. |
+| `roff` | `c.lmx_base_sparse_grid_hw_int_710491617a` | [in] the row offsets. |
+| `i` | `int` | [in] the row. 0 <= I < M. |
+| `ai` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | — |
 
 ```c
 void lmx_sparse_r8cvv_rset ( int mn , double a [ ] , int m , int roff [ ] , int i , double ai [ ] )
@@ -1184,17 +1110,15 @@ void lmx_sparse_r8cvv_rset ( int mn , double a [ ] , int m , int roff [ ] , int 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_r8cvv_rset`](../math.lm2#L3923):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_r8cvv_rset(mn := input_mn; a := input_a; m := input_m; roff := input_roff; i := input_i; ai := input_ai)
+math\integrate\sparse_grid_hw\lmx_sparse_r8cvv_rset(input_mn input_a input_m input_roff input_i input_ai)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L50)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L50) · [sparse_grid_hw.c:4192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4192) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:4198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4198) · [sparse_grid_hw.c:4194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4194) · [sparse_grid_hw.c:4190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4190) · [sparse_grid_hw.c:4196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4196)
 
 
 <a id="method-capi_d69cc6c96f475a19"></a>
@@ -1202,11 +1126,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `int` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
-| `seed` | `int *` | Parameter of the source C declaration. |
+| `m` | `int` | [in] the number of rows and columns in the array. (argument 1 of the source group `m, n`). |
+| `n` | `int` | [in] the number of rows and columns in the array. (argument 2 of the source group `m, n`). |
+| `seed` | `@int` | [in] the "seed" value, which should NOT be 0. |
 
 ```c
 double * lmx_sparse_r8mat_normal_01_new ( int m , int n , int * seed )
@@ -1214,17 +1138,15 @@ double * lmx_sparse_r8mat_normal_01_new ( int m , int n , int * seed )
 
 **Native result:** `double *`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_r8mat_normal_01_new`](../math.lm2#L4257):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_r8mat_normal_01_new(m := input_m; n := input_n; seed := input_seed)
+math\integrate\sparse_grid_hw\lmx_sparse_r8mat_normal_01_new(input_m input_n input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L51)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L51) · [sparse_grid_hw.c:4265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4265) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:4267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4267)
 
 
 <a id="method-capi_4a168f806e29c712"></a>
@@ -1232,12 +1154,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `int` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
-| `a` | `double [ ]` | Parameter of the source C declaration. |
-| `title` | `char *` | Parameter of the source C declaration. |
+| `m` | `int` | [in] the number of rows and columns. (argument 1 of the source group `m, n`). |
+| `n` | `int` | [in] the number of rows and columns. (argument 2 of the source group `m, n`). |
+| `a` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] an M by N matrix to be printed. |
+| `title` | `@char` | [in] a title. |
 
 ```c
 void lmx_sparse_r8mat_transpose_print ( int m , int n , double a [ ] , char * title )
@@ -1245,17 +1167,15 @@ void lmx_sparse_r8mat_transpose_print ( int m , int n , double a [ ] , char * ti
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_r8mat_transpose_print`](../math.lm2#L4205):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_r8mat_transpose_print(m := input_m; n := input_n; a := input_a; title := input_title)
+math\integrate\sparse_grid_hw\lmx_sparse_r8mat_transpose_print(input_m input_n input_a input_title)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L52)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L52) · [sparse_grid_hw.c:4313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4313) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:4311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4311) · [sparse_grid_hw.c:4315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4315)
 
 
 <a id="method-capi_26cf9f010176a88f"></a>
@@ -1263,16 +1183,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `int` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
-| `a` | `double [ ]` | Parameter of the source C declaration. |
-| `ilo` | `int` | Parameter of the source C declaration. |
-| `jlo` | `int` | Parameter of the source C declaration. |
-| `ihi` | `int` | Parameter of the source C declaration. |
-| `jhi` | `int` | Parameter of the source C declaration. |
-| `title` | `char *` | Parameter of the source C declaration. |
+| `m` | `int` | [in] the number of rows and columns. (argument 1 of the source group `m, n`). |
+| `n` | `int` | [in] the number of rows and columns. (argument 2 of the source group `m, n`). |
+| `a` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] an M by N matrix to be printed. |
+| `ilo` | `int` | [in] the first row and column to print. (argument 1 of the source group `ilo, jlo`). |
+| `jlo` | `int` | [in] the first row and column to print. (argument 2 of the source group `ilo, jlo`). |
+| `ihi` | `int` | [in] the last row and column to print. (argument 1 of the source group `ihi, jhi`). |
+| `jhi` | `int` | [in] the last row and column to print. (argument 2 of the source group `ihi, jhi`). |
+| `title` | `@char` | [in] a title. |
 
 ```c
 void lmx_sparse_r8mat_transpose_print_some ( int m , int n , double a [ ] , int ilo , int jlo , int ihi , int jhi , char * title )
@@ -1280,17 +1200,15 @@ void lmx_sparse_r8mat_transpose_print_some ( int m , int n , double a [ ] , int 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_r8mat_transpose_print_some`](../math.lm2#L4190):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_r8mat_transpose_print_some(m := input_m; n := input_n; a := input_a; ilo := input_ilo; jlo := input_jlo; ihi := input_ihi; jhi := input_jhi; title := input_title)
+math\integrate\sparse_grid_hw\lmx_sparse_r8mat_transpose_print_some(input_m input_n input_a input_ilo input_jlo input_ihi input_jhi input_title)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L53)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L53) · [sparse_grid_hw.c:4354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4354) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:4358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4358) · [sparse_grid_hw.c:4356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4356) · [sparse_grid_hw.c:4352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4352) · [sparse_grid_hw.c:4360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4360)
 
 
 <a id="method-capi_79507666fe5f37b4"></a>
@@ -1298,11 +1216,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `int` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
-| `seed` | `int *` | Parameter of the source C declaration. |
+| `m` | `int` | [in] the number of rows and columns. (argument 1 of the source group `m, n`). |
+| `n` | `int` | [in] the number of rows and columns. (argument 2 of the source group `m, n`). |
+| `seed` | `@int` | [in] the "seed" value. |
 
 ```c
 double * lmx_sparse_r8mat_uniform_01_new ( int m , int n , int * seed )
@@ -1310,17 +1228,15 @@ double * lmx_sparse_r8mat_uniform_01_new ( int m , int n , int * seed )
 
 **Native result:** `double *`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_r8mat_uniform_01_new`](../math.lm2#L4264):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_r8mat_uniform_01_new(m := input_m; n := input_n; seed := input_seed)
+math\integrate\sparse_grid_hw\lmx_sparse_r8mat_uniform_01_new(input_m input_n input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L55)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L55) · [sparse_grid_hw.c:4475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4475) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:4477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4477)
 
 
 <a id="method-capi_2d856230c5e48b71"></a>
@@ -1328,11 +1244,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
-| `a1` | `double [ ]` | Parameter of the source C declaration. |
-| `a2` | `double [ ]` | Parameter of the source C declaration. |
+| `n` | `int` | [in] the number of entries in the vectors. |
+| `a1` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the vector to be copied. |
+| `a2` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the copy of A1. |
 
 ```c
 void lmx_sparse_r8vec_copy ( int n , double a1 [ ] , double a2 [ ] )
@@ -1340,17 +1256,15 @@ void lmx_sparse_r8vec_copy ( int n , double a1 [ ] , double a2 [ ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_r8vec_copy`](../math.lm2#L3864):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_r8vec_copy(n := input_n; a1 := input_a1; a2 := input_a2)
+math\integrate\sparse_grid_hw\lmx_sparse_r8vec_copy(input_n input_a1 input_a2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L56)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L56) · [sparse_grid_hw.c:4541](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4541) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:4543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4543) · [sparse_grid_hw.c:4539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4539)
 
 
 <a id="method-capi_70a197e5934a0973"></a>
@@ -1358,14 +1272,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `factor_index` | `int` | Parameter of the source C declaration. |
-| `factor_order` | `int` | Parameter of the source C declaration. |
-| `factor_value` | `double [ ]` | Parameter of the source C declaration. |
-| `factor_num` | `int` | Parameter of the source C declaration. |
-| `point_num` | `int` | Parameter of the source C declaration. |
-| `x` | `double [ ]` | Parameter of the source C declaration. |
+| `factor_index` | `int` | [in] the index of the factor being processed. The first factor processed must be factor 0. |
+| `factor_order` | `int` | [in] the order of the factor. |
+| `factor_value` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the factor values for factor FACTOR_INDEX. |
+| `factor_num` | `int` | [in] the number of factors. |
+| `point_num` | `int` | [in] the number of elements in the direct product. |
+| `x` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the elements of the direct product, which are built up gradually. |
 
 ```c
 void lmx_sparse_r8vec_direct_product ( int factor_index , int factor_order , double factor_value [ ] , int factor_num , int point_num , double x [ ] )
@@ -1373,17 +1287,15 @@ void lmx_sparse_r8vec_direct_product ( int factor_index , int factor_order , dou
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_r8vec_direct_product`](../math.lm2#L4167):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_r8vec_direct_product(factor_index := input_factor_index; factor_order := input_factor_order; factor_value := input_factor_value; factor_num := input_factor_num; point_num := input_point_num; x := input_x)
+math\integrate\sparse_grid_hw\lmx_sparse_r8vec_direct_product(input_factor_index input_factor_order input_factor_value input_factor_num input_point_num input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L57)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L57) · [sparse_grid_hw.c:4653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4653) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:4661](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4661) · [sparse_grid_hw.c:4656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4656) · [sparse_grid_hw.c:4658](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4658) · [sparse_grid_hw.c:4663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4663) · [sparse_grid_hw.c:4665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4665)
 
 
 <a id="method-capi_c51bfc183c00966c"></a>
@@ -1391,14 +1303,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `factor_index` | `int` | Parameter of the source C declaration. |
-| `factor_order` | `int` | Parameter of the source C declaration. |
-| `factor_value` | `double [ ]` | Parameter of the source C declaration. |
-| `factor_num` | `int` | Parameter of the source C declaration. |
-| `point_num` | `int` | Parameter of the source C declaration. |
-| `w` | `double [ ]` | Parameter of the source C declaration. |
+| `factor_index` | `int` | [in] the index of the factor being processed. The first factor processed must be factor 0. |
+| `factor_order` | `int` | [in] the order of the factor. |
+| `factor_value` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the factor values for factor FACTOR_INDEX. |
+| `factor_num` | `int` | [in] the number of factors. |
+| `point_num` | `int` | [in] the number of elements in the direct product. |
+| `w` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the elements of the direct product, which are built up gradually. |
 
 ```c
 void lmx_sparse_r8vec_direct_product2 ( int factor_index , int factor_order , double factor_value [ ] , int factor_num , int point_num , double w [ ] )
@@ -1406,17 +1318,15 @@ void lmx_sparse_r8vec_direct_product2 ( int factor_index , int factor_order , do
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_r8vec_direct_product2`](../math.lm2#L4149):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_r8vec_direct_product2(factor_index := input_factor_index; factor_order := input_factor_order; factor_value := input_factor_value; factor_num := input_factor_num; point_num := input_point_num; w := input_w)
+math\integrate\sparse_grid_hw\lmx_sparse_r8vec_direct_product2(input_factor_index input_factor_order input_factor_value input_factor_num input_point_num input_w)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L59)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L59) · [sparse_grid_hw.c:4826](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4826) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:4834](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4834) · [sparse_grid_hw.c:4829](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4829) · [sparse_grid_hw.c:4831](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4831) · [sparse_grid_hw.c:4836](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4836) · [sparse_grid_hw.c:4838](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4838)
 
 
 <a id="method-capi_9ac12f74d9bc8647"></a>
@@ -1424,11 +1334,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
-| `a1` | `double [ ]` | Parameter of the source C declaration. |
-| `a2` | `double [ ]` | Parameter of the source C declaration. |
+| `n` | `int` | [in] the number of entries in the vectors. |
+| `a1` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the two vectors to be considered. (argument 1 of the source group `a1, a2`). |
+| `a2` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the two vectors to be considered. (argument 2 of the source group `a1, a2`). |
 
 ```c
 double lmx_sparse_r8vec_dot_product ( int n , double a1 [ ] , double a2 [ ] )
@@ -1436,17 +1346,15 @@ double lmx_sparse_r8vec_dot_product ( int n , double a1 [ ] , double a2 [ ] )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_r8vec_dot_product`](../math.lm2#L3852):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_r8vec_dot_product(n := input_n; a1 := input_a1; a2 := input_a2)
+math\integrate\sparse_grid_hw\lmx_sparse_r8vec_dot_product(input_n input_a1 input_a2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L61)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L61) · [sparse_grid_hw.c:4924](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4924) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:4922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4922)
 
 
 <a id="method-capi_df9e8b5ad8dfe5d4"></a>
@@ -1454,10 +1362,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
-| `seed` | `int *` | Parameter of the source C declaration. |
+| `n` | `int` | [in] the number of values desired. If N is negative, then the code will flush its internal memory; in particular, if there is a saved value to be used on the next call, it is instead discarded. This is useful if the user has reset the random number seed, for instance. |
+| `seed` | `@int` | [in] a seed for the random number generator. |
 
 ```c
 double * lmx_sparse_r8vec_normal_01_new ( int n , int * seed )
@@ -1465,17 +1373,15 @@ double * lmx_sparse_r8vec_normal_01_new ( int n , int * seed )
 
 **Native result:** `double *`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_r8vec_normal_01_new`](../math.lm2#L4276):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_r8vec_normal_01_new(n := input_n; seed := input_seed)
+math\integrate\sparse_grid_hw\lmx_sparse_r8vec_normal_01_new(input_n input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L62)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L62) · [sparse_grid_hw.c:4983](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4983) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:4989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L4989)
 
 
 <a id="method-capi_59e36911b4825f45"></a>
@@ -1483,11 +1389,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
-| `a` | `double [ ]` | Parameter of the source C declaration. |
-| `title` | `char *` | Parameter of the source C declaration. |
+| `n` | `int` | [in] the number of components of the vector. |
+| `a` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the vector to be printed. |
+| `title` | `@char` | [in] a title. |
 
 ```c
 void lmx_sparse_r8vec_print ( int n , double a [ ] , char * title )
@@ -1495,17 +1401,15 @@ void lmx_sparse_r8vec_print ( int n , double a [ ] , char * title )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_r8vec_print`](../math.lm2#L3971):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_r8vec_print(n := input_n; a := input_a; title := input_title)
+math\integrate\sparse_grid_hw\lmx_sparse_r8vec_print(input_n input_a input_title)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L63)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L63) · [sparse_grid_hw.c:5169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L5169) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:5167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L5167) · [sparse_grid_hw.c:5171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L5171)
 
 
 <a id="method-capi_1e1fc2a0f21cba3a"></a>
@@ -1513,10 +1417,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
-| `a` | `double [ ]` | Parameter of the source C declaration. |
+| `n` | `int` | [in] the number of entries in the vector. |
+| `a` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the vector. |
 
 ```c
 double lmx_sparse_r8vec_sum ( int n , double a [ ] )
@@ -1524,17 +1428,15 @@ double lmx_sparse_r8vec_sum ( int n , double a [ ] )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_r8vec_sum`](../math.lm2#L3813):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_r8vec_sum(n := input_n; a := input_a)
+math\integrate\sparse_grid_hw\lmx_sparse_r8vec_sum(input_n input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L64)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L64) · [sparse_grid_hw.c:5216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L5216) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:5214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L5214)
 
 
 <a id="method-capi_c275a9d34f8ccf4a"></a>
@@ -1542,11 +1444,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
-| `a` | `double [ ]` | Parameter of the source C declaration. |
-| `title` | `char *` | Parameter of the source C declaration. |
+| `n` | `int` | [in] the number of components of the vector. |
+| `a` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the vector to be printed. |
+| `title` | `@char` | [in] a title. |
 
 ```c
 void lmx_sparse_r8vec_transpose_print ( int n , double a [ ] , char * title )
@@ -1554,17 +1456,15 @@ void lmx_sparse_r8vec_transpose_print ( int n , double a [ ] , char * title )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_r8vec_transpose_print`](../math.lm2#L3978):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_r8vec_transpose_print(n := input_n; a := input_a; title := input_title)
+math\integrate\sparse_grid_hw\lmx_sparse_r8vec_transpose_print(input_n input_a input_title)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L65)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L65) · [sparse_grid_hw.c:5275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L5275) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:5273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L5273) · [sparse_grid_hw.c:5277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L5277)
 
 
 <a id="method-capi_b451e74d53563739"></a>
@@ -1572,10 +1472,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
-| `seed` | `int *` | Parameter of the source C declaration. |
+| `n` | `int` | [in] the number of entries in the vector. |
+| `seed` | `@int` | [in] a seed for the random number generator. |
 
 ```c
 double * lmx_sparse_r8vec_uniform_01_new ( int n , int * seed )
@@ -1583,17 +1483,15 @@ double * lmx_sparse_r8vec_uniform_01_new ( int n , int * seed )
 
 **Native result:** `double *`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_r8vec_uniform_01_new`](../math.lm2#L4282):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_r8vec_uniform_01_new(n := input_n; seed := input_seed)
+math\integrate\sparse_grid_hw\lmx_sparse_r8vec_uniform_01_new(input_n input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L66)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L66) · [sparse_grid_hw.c:5369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L5369) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:5371](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L5371)
 
 
 <a id="method-capi_b9402640310133f9"></a>
@@ -1601,15 +1499,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `double` | Parameter of the source C declaration. |
-| `b` | `double` | Parameter of the source C declaration. |
-| `c` | `double` | Parameter of the source C declaration. |
-| `d` | `double` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
-| `x` | `double [ ]` | Parameter of the source C declaration. |
-| `w` | `double [ ]` | Parameter of the source C declaration. |
+| `a` | `double` | [in] the left and right endpoints of the original interval. (argument 1 of the source group `a, b`). |
+| `b` | `double` | [in] the left and right endpoints of the original interval. (argument 2 of the source group `a, b`). |
+| `c` | `double` | [in] the left and right endpoints of the new interval. (argument 1 of the source group `c, d`). |
+| `d` | `double` | [in] the left and right endpoints of the new interval. (argument 2 of the source group `c, d`). |
+| `n` | `int` | [in] the order of the rule. 1 <= N. |
+| `x` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the abscissas. |
+| `w` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the weights. |
 
 ```c
 void lmx_sparse_rule_adjust ( double a , double b , double c , double d , int n , double x [ ] , double w [ ] )
@@ -1617,17 +1515,15 @@ void lmx_sparse_rule_adjust ( double a , double b , double c , double d , int n 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_rule_adjust`](../math.lm2#L3801):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_rule_adjust(a := input_a; b := input_b; c := input_c; d := input_d; n := input_n; x := input_x; w := input_w)
+math\integrate\sparse_grid_hw\lmx_sparse_rule_adjust(input_a input_b input_c input_d input_n input_x input_w)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L67)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L67) · [sparse_grid_hw.c:5441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L5441) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:5444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L5444) · [sparse_grid_hw.c:5447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L5447) · [sparse_grid_hw.c:5452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L5452) · [sparse_grid_hw.c:5450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L5450)
 
 
 <a id="method-capi_f9361a2476db9801"></a>
@@ -1635,12 +1531,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `int` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
-| `x` | `double [ ]` | Parameter of the source C declaration. |
-| `w` | `double [ ]` | Parameter of the source C declaration. |
+| `m` | `int` | [in] the number of rows and columns. (argument 1 of the source group `m, n`). |
+| `n` | `int` | [in] the number of rows and columns. (argument 2 of the source group `m, n`). |
+| `x` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the points and weights. (argument 1 of the source group `x, w`). |
+| `w` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the points and weights. (argument 2 of the source group `x, w`). |
 
 ```c
 void lmx_sparse_rule_sort ( int m , int n , double x [ ] , double w [ ] )
@@ -1648,17 +1544,15 @@ void lmx_sparse_rule_sort ( int m , int n , double x [ ] , double w [ ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_rule_sort`](../math.lm2#L4097):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_rule_sort(m := input_m; n := input_n; x := input_x; w := input_w)
+math\integrate\sparse_grid_hw\lmx_sparse_rule_sort(input_m input_n input_x input_w)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L69)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L69) · [sparse_grid_hw.c:5509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L5509) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:5511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L5511)
 
 
 <a id="method-capi_2e76b0db8c0f4d12"></a>
@@ -1666,13 +1560,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
-| `indx` | `int *` | Parameter of the source C declaration. |
-| `i` | `int *` | Parameter of the source C declaration. |
-| `j` | `int *` | Parameter of the source C declaration. |
-| `isgn` | `int` | Parameter of the source C declaration. |
+| `n` | `int` | [in] the length of the input list. |
+| `indx` | `@int` | — |
+| `i` | `@int` | [out] *J. On return with INDX positive, elements I and J of the user's list should be interchanged. On return with INDX negative, elements I and J are to be compared by the user. |
+| `j` | `@int` | [out] and a positive value otherwise. If INDX is 0, the sorting is done. |
+| `isgn` | `int` | — |
 
 ```c
 void lmx_sparse_sort_heap_external ( int n , int * indx , int * i , int * j , int isgn )
@@ -1680,17 +1574,15 @@ void lmx_sparse_sort_heap_external ( int n , int * indx , int * i , int * j , in
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_sort_heap_external`](../math.lm2#L4299):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_sort_heap_external(n := input_n; indx := input_indx; i := input_i; j := input_j; isgn := input_isgn)
+math\integrate\sparse_grid_hw\lmx_sparse_sort_heap_external(input_n input_indx input_i input_j input_isgn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L70)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L70) · [sparse_grid_hw.c:5657](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L5657) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:5654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L5654) · [sparse_grid_hw.c:5637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L5637)
 
 
 <a id="method-capi_aef59598771a4dfc"></a>
@@ -1698,12 +1590,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `nr` | `int` | Parameter of the source C declaration. |
-| `dim` | `int` | Parameter of the source C declaration. |
-| `nodes` | `double [ ]` | Parameter of the source C declaration. |
-| `x0` | `double` | Parameter of the source C declaration. |
+| `nr` | `int` | [in] the dimension of the rule in the positive orthant. |
+| `dim` | `int` | [in] the dimension. |
+| `nodes` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the nodes for the positive orthant. |
+| `x0` | `double` | [in] the point of symmetry for the 1D rule, typically 0. |
 
 ```c
 int lmx_sparse_symmetric_sparse_size ( int nr , int dim , double nodes [ ] , double x0 )
@@ -1711,17 +1603,15 @@ int lmx_sparse_symmetric_sparse_size ( int nr , int dim , double nodes [ ] , dou
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_symmetric_sparse_size`](../math.lm2#L4130):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_symmetric_sparse_size(nr := input_nr; dim := input_dim; nodes := input_nodes; x0 := input_x0)
+math\integrate\sparse_grid_hw\lmx_sparse_symmetric_sparse_size(input_nr input_dim input_nodes input_x0)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L71)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L71) · [sparse_grid_hw.c:5820](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L5820) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:5825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L5825) · [sparse_grid_hw.c:5822](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L5822) · [sparse_grid_hw.c:5827](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L5827)
 
 
 <a id="method-capi_2e10068388e92b71"></a>
@@ -1729,16 +1619,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `int` | Parameter of the source C declaration. |
-| `order1d` | `int [ ]` | Parameter of the source C declaration. |
-| `n1d` | `int` | Parameter of the source C declaration. |
-| `x1d` | `double [ ]` | Parameter of the source C declaration. |
-| `w1d` | `double [ ]` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
-| `xnd` | `double [ ]` | Parameter of the source C declaration. |
-| `wnd` | `double [ ]` | Parameter of the source C declaration. |
+| `d` | `int` | [in] the spatial dimension. |
+| `order1d` | `c.lmx_base_sparse_grid_hw_int_710491617a` | [in] the order of each 1D rule. |
+| `n1d` | `int` | [in] the number of 1D items. |
+| `x1d` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the 1D nodes. |
+| `w1d` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the 1D weights. |
+| `n` | `int` | [in] the number of N-dimensional items. |
+| `xnd` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] the nodes. |
+| `wnd` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] the weights. |
 
 ```c
 void lmx_sparse_tensor_product ( int d , int order1d [ ] , int n1d , double x1d [ ] , double w1d [ ] , int n , double xnd [ ] , double wnd [ ] )
@@ -1746,17 +1636,15 @@ void lmx_sparse_tensor_product ( int d , int order1d [ ] , int n1d , double x1d 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_tensor_product`](../math.lm2#L4041):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_tensor_product(d := input_d; order1d := input_order1d; n1d := input_n1d; x1d := input_x1d; w1d := input_w1d; n := input_n; xnd := input_xnd; wnd := input_wnd)
+math\integrate\sparse_grid_hw\lmx_sparse_tensor_product(input_d input_order1d input_n1d input_x1d input_w1d input_n input_xnd input_wnd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L72)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L72) · [sparse_grid_hw.c:5903](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L5903) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:5913](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L5913) · [sparse_grid_hw.c:5907](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L5907) · [sparse_grid_hw.c:5905](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L5905) · [sparse_grid_hw.c:5911](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L5911) · [sparse_grid_hw.c:5919](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L5919) · [sparse_grid_hw.c:5909](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L5909) · [sparse_grid_hw.c:5917](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L5917)
 
 
 <a id="method-capi_05de92f1b3ab9f8d"></a>
@@ -1764,17 +1652,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `nc` | `int` | Parameter of the source C declaration. |
-| `xc` | `double [ ]` | Parameter of the source C declaration. |
-| `wc` | `double [ ]` | Parameter of the source C declaration. |
-| `dim` | `int` | Parameter of the source C declaration. |
-| `nr` | `int [ ]` | Parameter of the source C declaration. |
-| `roff` | `int [ ]` | Parameter of the source C declaration. |
-| `np` | `int` | Parameter of the source C declaration. |
-| `xp` | `double [ ]` | Parameter of the source C declaration. |
-| `wp` | `double [ ]` | Parameter of the source C declaration. |
+| `nc` | `int` | [in] the number of items in the cell arrays. |
+| `xc` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] a cell array containing points for 1D rules. |
+| `wc` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] a cell array containing weights for 1D rules. |
+| `dim` | `int` | [in] the spatial dimension. |
+| `nr` | `c.lmx_base_sparse_grid_hw_int_710491617a` | [in] the length of each row of the cell array. |
+| `roff` | `c.lmx_base_sparse_grid_hw_int_710491617a` | [in] offsets for the cell arrays. |
+| `np` | `int` | [in] the number of points in the product rule. |
+| `xp` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] the nodes. |
+| `wp` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] the weights. |
 
 ```c
 void lmx_sparse_tensor_product_cell ( int nc , double xc [ ] , double wc [ ] , int dim , int nr [ ] , int roff [ ] , int np , double xp [ ] , double wp [ ] )
@@ -1782,14 +1670,12 @@ void lmx_sparse_tensor_product_cell ( int nc , double xc [ ] , double wc [ ] , i
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lmx_sparse_tensor_product_cell`](../math.lm2#L3838):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_tensor_product_cell(nc := input_nc; xc := input_xc; wc := input_wc; dim := input_dim; nr := input_nr; roff := input_roff; np := input_np; xp := input_xp; wp := input_wp)
+math\integrate\sparse_grid_hw\lmx_sparse_tensor_product_cell(input_nc input_xc input_wc input_dim input_nr input_roff input_np input_xp input_wp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_sparse_grid_hw.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L74)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_sparse_grid_hw.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L74) · [sparse_grid_hw.c:5993](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L5993) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:5985](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L5985) · [sparse_grid_hw.c:6000](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L6000) · [sparse_grid_hw.c:5995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L5995) · [sparse_grid_hw.c:5998](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L5998) · [sparse_grid_hw.c:5990](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L5990) · [sparse_grid_hw.c:6006](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L6006) · [sparse_grid_hw.c:5987](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L5987) · [sparse_grid_hw.c:6004](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L6004)

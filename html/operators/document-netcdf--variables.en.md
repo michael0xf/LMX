@@ -10,8 +10,8 @@ Group: `document\netcdf`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L63547) | Reading and writing scientific arrays, dimensions, variables and metadata. |
-| PnetCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L72604) | Parallel NetCDF exposes scientific-array metadata and I/O through MPI-aware file handles. |
+| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L63551) | Reading and writing scientific arrays, dimensions, variables and metadata. |
+| PnetCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L72608) | Parallel NetCDF exposes scientific-array metadata and I/O through MPI-aware file handles. |
 
 <a id="purpose-variables"></a>
 ## Variable definitions
@@ -28,16 +28,16 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 | `dimidsp`, `ndims`, `ndimsp`, `dimids` | A dimension and its length; a variable receives ndims entries in dimids. Include_parents includes parent-group dimensions in a query. |
 | `varidp`, `dimidsp`, `xtypep`, `ndimsp`, `nattsp`, `nvars`, `varids` | Variable lookup/description outputs: ID, datatype, dimensions and attribute count; varids/nvars returns the variable list. |
 
-- [`document\netcdf\NC_NOTNC4_inq_varids`](../../docs/core_catalog/bindings/document.lm2#L70831)
+- [`document\netcdf\NC_NOTNC4_inq_varids`](../../docs/core_catalog/bindings/document.lm2#L70835)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape:**
+  **Call shape [`NC_NOTNC4_inq_varids`](../../docs/core_catalog/bindings/document.lm2#L70835):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_varids(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  document\netcdf\netcdf\NC_NOTNC4_inq_varids(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -46,16 +46,16 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_869a5ee4046bb2bc).
 
-- [`document\netcdf\NC_RO_def_var`](../../docs/core_catalog/bindings/document.lm2#L64744)
+- [`document\netcdf\NC_RO_def_var`](../../docs/core_catalog/bindings/document.lm2#L64748)
 
   Not allowed for read-only access.
 
   **Result:** ::NC_EPERM Not allowed.
 
-  **Call shape:**
+  **Call shape [`NC_RO_def_var`](../../docs/core_catalog/bindings/document.lm2#L64748):**
 
   ```lm2
-  document\netcdf\netcdf\NC_RO_def_var(ncid := input_ncid; name := input_name; xtype := input_xtype; ndims := input_ndims; dimidsp := input_dimidsp; varidp := input_varidp)
+  document\netcdf\netcdf\NC_RO_def_var(input_ncid input_name input_xtype input_ndims input_dimidsp input_varidp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -64,16 +64,16 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_a9ce9e32baddc26f).
 
-- [`document\netcdf\NC_RO_rename_var`](../../docs/core_catalog/bindings/document.lm2#L66510)
+- [`document\netcdf\NC_RO_rename_var`](../../docs/core_catalog/bindings/document.lm2#L66514)
 
   Not allowed for read-only access.
 
   **Result:** ::NC_EPERM Not allowed.
 
-  **Call shape:**
+  **Call shape [`NC_RO_rename_var`](../../docs/core_catalog/bindings/document.lm2#L66514):**
 
   ```lm2
-  document\netcdf\netcdf\NC_RO_rename_var(ncid := input_ncid; varid := input_varid; name := input_name)
+  document\netcdf\netcdf\NC_RO_rename_var(input_ncid input_varid input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -82,14 +82,14 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_7eb0ebe92b787783).
 
-- [`document\netcdf\cdl_hdr_inq_var`](../../docs/core_catalog/bindings/document.lm2#L86268)
+- [`document\netcdf\cdl_hdr_inq_var`](../../docs/core_catalog/bindings/document.lm2#L86272)
 
   Returns the metadata of a variable, specified by its ID, 'varid'. The returned metadata includes the variable's name, external netCDF data type, number of dimensions, and a pointer to an arrays storing all the dimension IDs. Note users should not alter the contents pointed by arguments 'name' and 'dimids'.
 
-  **Call shape:**
+  **Call shape [`cdl_hdr_inq_var`](../../docs/core_catalog/bindings/document.lm2#L86272):**
 
   ```lm2
-  document\netcdf\pnetcdf\cdl_hdr_inq_var(hid := input_hid; varid := input_varid; name := input_name; xtype := input_xtype; ndims := input_ndims; dimids := input_dimids)
+  document\netcdf\pnetcdf\cdl_hdr_inq_var(input_hid input_varid input_name input_xtype input_ndims input_dimids)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -98,7 +98,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_470e3e63720d5a08).
 
-- [`document\netcdf\nc_def_var`](../../docs/core_catalog/bindings/document.lm2#L64766)
+- [`document\netcdf\nc_def_var`](../../docs/core_catalog/bindings/document.lm2#L64770)
 
   Begin _var
 
@@ -144,11 +144,19 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_def_var`](../../docs/core_catalog/bindings/document.lm2#L64770):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_def_var(input_ncid input_name input_xtype input_ndims input_dimidsp input_varidp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dvar.c:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L141) · [netcdf.h:1239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1239)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_d37cf70c99e74823).
 
-- [`document\netcdf\nc_inq_var`](../../docs/core_catalog/bindings/document.lm2#L69946)
+- [`document\netcdf\nc_inq_var`](../../docs/core_catalog/bindings/document.lm2#L69950)
 
   nc_inq_var_example_id_query_2 Example (find ID of a variable)
 
@@ -181,11 +189,19 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_inq_var`](../../docs/core_catalog/bindings/document.lm2#L69950):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_inq_var(input_ncid input_varid input_name input_xtypep input_ndimsp input_dimidsp input_nattsp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dvarinq.c:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarinq.c#L68) · [netcdf.h:1246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1246)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_a3cc35a377878e4b).
 
-- [`document\netcdf\nc_inq_varid`](../../docs/core_catalog/bindings/document.lm2#L64983)
+- [`document\netcdf\nc_inq_varid`](../../docs/core_catalog/bindings/document.lm2#L64987)
 
   nc_inq_varid_example_id_query Example (find ID of a variable)
 
@@ -209,21 +225,29 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_inq_varid`](../../docs/core_catalog/bindings/document.lm2#L64987):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_inq_varid(input_ncid input_name input_varidp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dvarinq.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarinq.c#L22) · [netcdf.h:1250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1250)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_f5aee3a7923cf9c6).
 
-- [`document\netcdf\nc_inq_varids`](../../docs/core_catalog/bindings/document.lm2#L70914)
+- [`document\netcdf\nc_inq_varids`](../../docs/core_catalog/bindings/document.lm2#L70918)
 
   Get a list of ids for all the variables in a group.
 
   **Result:** ::NC_NOERR No error.
   ::NC_EBADID Bad ncid.
 
-  **Call shape:**
+  **Call shape [`nc_inq_varids`](../../docs/core_catalog/bindings/document.lm2#L70918):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_varids(ncid := input_ncid; nvars := input_nvars; varids := input_varids)
+  document\netcdf\netcdf\nc_inq_varids(input_ncid input_nvars input_varids)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -232,16 +256,16 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e6386adb2874c50f).
 
-- [`document\netcdf\nc_inq_varname`](../../docs/core_catalog/bindings/document.lm2#L69904)
+- [`document\netcdf\nc_inq_varname`](../../docs/core_catalog/bindings/document.lm2#L69908)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EBADID Bad ncid.
   ::NC_ENOTVAR Invalid variable ID.
 
-  **Call shape:**
+  **Call shape [`nc_inq_varname`](../../docs/core_catalog/bindings/document.lm2#L69908):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_varname(ncid := input_ncid; varid := input_varid; name := input_name)
+  document\netcdf\netcdf\nc_inq_varname(input_ncid input_varid input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -250,7 +274,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_5c55614b1020eda2).
 
-- [`document\netcdf\nc_inq_varnatts`](../../docs/core_catalog/bindings/document.lm2#L70120)
+- [`document\netcdf\nc_inq_varnatts`](../../docs/core_catalog/bindings/document.lm2#L70124)
 
   Learn how many attributes are associated with a variable.
 
@@ -258,10 +282,10 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
   ::NC_EBADID Bad ncid.
   ::NC_ENOTVAR Invalid variable ID.
 
-  **Call shape:**
+  **Call shape [`nc_inq_varnatts`](../../docs/core_catalog/bindings/document.lm2#L70124):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_varnatts(ncid := input_ncid; varid := input_varid; nattsp := input_nattsp)
+  document\netcdf\netcdf\nc_inq_varnatts(input_ncid input_varid input_nattsp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -270,7 +294,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_1990d8bde4ea7808).
 
-- [`document\netcdf\nc_inq_varndims`](../../docs/core_catalog/bindings/document.lm2#L70136)
+- [`document\netcdf\nc_inq_varndims`](../../docs/core_catalog/bindings/document.lm2#L70140)
 
   Learn how many dimensions are associated with a variable.
 
@@ -278,10 +302,10 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
   ::NC_EBADID Bad ncid.
   ::NC_ENOTVAR Invalid variable ID.
 
-  **Call shape:**
+  **Call shape [`nc_inq_varndims`](../../docs/core_catalog/bindings/document.lm2#L70140):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_varndims(ncid := input_ncid; varid := input_varid; ndimsp := input_ndimsp)
+  document\netcdf\netcdf\nc_inq_varndims(input_ncid input_varid input_ndimsp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -290,7 +314,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_04ab56fc199fc37d).
 
-- [`document\netcdf\nc_inq_vartype`](../../docs/core_catalog/bindings/document.lm2#L69841)
+- [`document\netcdf\nc_inq_vartype`](../../docs/core_catalog/bindings/document.lm2#L69845)
 
   Learn the type of a variable.
 
@@ -298,10 +322,10 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
   ::NC_EBADID Bad ncid.
   ::NC_ENOTVAR Invalid variable ID.
 
-  **Call shape:**
+  **Call shape [`nc_inq_vartype`](../../docs/core_catalog/bindings/document.lm2#L69845):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_vartype(ncid := input_ncid; varid := input_varid; xtypep := input_xtypep)
+  document\netcdf\netcdf\nc_inq_vartype(input_ncid input_varid input_xtypep)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -310,7 +334,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_0e95e65422892144).
 
-- [`document\netcdf\nc_rename_var`](../../docs/core_catalog/bindings/document.lm2#L66534)
+- [`document\netcdf\nc_rename_var`](../../docs/core_catalog/bindings/document.lm2#L66538)
 
   Rename a variable.
 
@@ -346,119 +370,127 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_rename_var`](../../docs/core_catalog/bindings/document.lm2#L66538):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_rename_var(input_ncid input_varid input_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dvar.c:890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L890) · [netcdf.h:1268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1268)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_8ed84bddddd0cca2).
 
-- [`document\netcdf\ncmpi_def_var`](../../docs/core_catalog/bindings/document.lm2#L72819)
+- [`document\netcdf\ncmpi_def_var`](../../docs/core_catalog/bindings/document.lm2#L72823)
 
-  **Call shape:**
+  **Call shape [`ncmpi_def_var`](../../docs/core_catalog/bindings/document.lm2#L72823):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_def_var(ncid := input_ncid; name := input_name; xtype := input_xtype; ndims := input_ndims; dimidsp := input_dimidsp; varidp := input_varidp)
+  document\netcdf\pnetcdf\ncmpi_def_var(input_ncid input_name input_xtype input_ndims input_dimidsp input_varidp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:814](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L814)
+  Source: [pnetcdf.h.in:814](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L814) · [pnetcdf.m4:1130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1130)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_ddb1e0d510fe79c9).
 
-- [`document\netcdf\ncmpi_inq_var`](../../docs/core_catalog/bindings/document.lm2#L82042)
+- [`document\netcdf\ncmpi_inq_var`](../../docs/core_catalog/bindings/document.lm2#L82046)
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_var`](../../docs/core_catalog/bindings/document.lm2#L82046):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_var(ncid := input_ncid; varid := input_varid; name := input_name; xtypep := input_xtypep; ndimsp := input_ndimsp; dimidsp := input_dimidsp; nattsp := input_nattsp)
+  document\netcdf\pnetcdf\ncmpi_inq_var(input_ncid input_varid input_name input_xtypep input_ndimsp input_dimidsp input_nattsp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:875](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L875)
+  Source: [pnetcdf.h.in:875](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L875) · [variable.c:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/variable.c#L308)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_85dd51e689f17e90).
 
-- [`document\netcdf\ncmpi_inq_varid`](../../docs/core_catalog/bindings/document.lm2#L72863)
+- [`document\netcdf\ncmpi_inq_varid`](../../docs/core_catalog/bindings/document.lm2#L72867)
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_varid`](../../docs/core_catalog/bindings/document.lm2#L72867):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_varid(ncid := input_ncid; name := input_name; varidp := input_varidp)
+  document\netcdf\pnetcdf\ncmpi_inq_varid(input_ncid input_name input_varidp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:879](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L879)
+  Source: [pnetcdf.h.in:879](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L879) · [variable.c:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/variable.c#L286)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_8896a1fa5c62cfff).
 
-- [`document\netcdf\ncmpi_inq_varname`](../../docs/core_catalog/bindings/document.lm2#L82004)
+- [`document\netcdf\ncmpi_inq_varname`](../../docs/core_catalog/bindings/document.lm2#L82008)
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_varname`](../../docs/core_catalog/bindings/document.lm2#L82008):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_varname(ncid := input_ncid; varid := input_varid; name := input_name)
+  document\netcdf\pnetcdf\ncmpi_inq_varname(input_ncid input_varid input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:882](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L882)
+  Source: [pnetcdf.h.in:882](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L882) · [variable.c:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/variable.c#L342)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_98a0a6e0c507d8c0).
 
-- [`document\netcdf\ncmpi_inq_varnatts`](../../docs/core_catalog/bindings/document.lm2#L82206)
+- [`document\netcdf\ncmpi_inq_varnatts`](../../docs/core_catalog/bindings/document.lm2#L82210)
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_varnatts`](../../docs/core_catalog/bindings/document.lm2#L82210):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_varnatts(ncid := input_ncid; varid := input_varid; nattsp := input_nattsp)
+  document\netcdf\pnetcdf\ncmpi_inq_varnatts(input_ncid input_varid input_nattsp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:894](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L894)
+  Source: [pnetcdf.h.in:894](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L894) · [variable.c:460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/variable.c#L460)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_a6567e217ce48677).
 
-- [`document\netcdf\ncmpi_inq_varndims`](../../docs/core_catalog/bindings/document.lm2#L82219)
+- [`document\netcdf\ncmpi_inq_varndims`](../../docs/core_catalog/bindings/document.lm2#L82223)
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_varndims`](../../docs/core_catalog/bindings/document.lm2#L82223):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_varndims(ncid := input_ncid; varid := input_varid; ndimsp := input_ndimsp)
+  document\netcdf\pnetcdf\ncmpi_inq_varndims(input_ncid input_varid input_ndimsp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:888](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L888)
+  Source: [pnetcdf.h.in:888](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L888) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_0fbac260f3f9b604).
 
-- [`document\netcdf\ncmpi_inq_vartype`](../../docs/core_catalog/bindings/document.lm2#L81920)
+- [`document\netcdf\ncmpi_inq_vartype`](../../docs/core_catalog/bindings/document.lm2#L81924)
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_vartype`](../../docs/core_catalog/bindings/document.lm2#L81924):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_vartype(ncid := input_ncid; varid := input_varid; xtypep := input_xtypep)
+  document\netcdf\pnetcdf\ncmpi_inq_vartype(input_ncid input_varid input_xtypep)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:885](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L885)
+  Source: [pnetcdf.h.in:885](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L885) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_12b108fcce8b74a9).
 
-- [`document\netcdf\ncmpi_rename_var`](../../docs/core_catalog/bindings/document.lm2#L79244)
+- [`document\netcdf\ncmpi_rename_var`](../../docs/core_catalog/bindings/document.lm2#L79248)
 
-  **Call shape:**
+  **Call shape [`ncmpi_rename_var`](../../docs/core_catalog/bindings/document.lm2#L79248):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_rename_var(ncid := input_ncid; varid := input_varid; name := input_name)
+  document\netcdf\pnetcdf\ncmpi_rename_var(input_ncid input_varid input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:821](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L821)
+  Source: [pnetcdf.h.in:821](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L821) · [variable.c:600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/variable.c#L600)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_00f17b2dec580ede).
 
@@ -477,7 +509,7 @@ Examples:
         @int: varidp
         return: int
         run:
-            return: document\netcdf\nc_inq_varid(ncid := ncid; name := name; varidp := varidp)
+            return: document\netcdf\nc_inq_varid(ncid name varidp)
 ```
 
 Native inputs of this example:
@@ -514,7 +546,7 @@ Examples:
         @int: varidp
         return: int
         run:
-            return: document\netcdf\ncmpi_inq_varid(ncid := ncid; name := name; varidp := varidp)
+            return: document\netcdf\ncmpi_inq_varid(ncid name varidp)
 ```
 
 Native inputs of this example:
@@ -547,16 +579,16 @@ Test execution status: `NOT_RUN`.
 | `nparams`, `id`, `params`, `filterids`, `nfilters`, `size`, `nelems`, `preemption` | Chunk-cache capacity/entry count, eviction policy, alignment or a filter and parameter array. Inq retrieves current settings; set/def supplies new ones. |
 | `no_fill`, `fill_value`, `chunksizesp`, `storage`, `shuffle`, `deflate`, `deflate_level`, `endian` | Storage layout/chunk dimensions, fill, filters, byte order and quantization. Fill_value has the variable’s datatype. |
 
-- [`document\netcdf\NC_NOOP_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L70381)
+- [`document\netcdf\NC_NOOP_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L70385)
 
   No-op for filter inquiry. Reports zero filters.
 
   **Result:** ::NC_NOERR No error.
 
-  **Call shape:**
+  **Call shape [`NC_NOOP_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L70385):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOOP_inq_var_filter_ids(ncid := input_ncid; varid := input_varid; nfilters := input_nfilters; filterids := input_filterids)
+  document\netcdf\netcdf\NC_NOOP_inq_var_filter_ids(input_ncid input_varid input_nfilters input_filterids)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -565,16 +597,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_855542a0a7d4e68e).
 
-- [`document\netcdf\NC_NOOP_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L70513)
+- [`document\netcdf\NC_NOOP_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L70517)
 
   No-op for filter info inquiry. Always returns NC_ENOFILTER.
 
   **Result:** ::NC_ENOFILTER No filter defined.
 
-  **Call shape:**
+  **Call shape [`NC_NOOP_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L70517):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOOP_inq_var_filter_info(ncid := input_ncid; varid := input_varid; id := input_id; nparams := input_nparams; params := input_params)
+  document\netcdf\netcdf\NC_NOOP_inq_var_filter_info(input_ncid input_varid input_id input_nparams input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -583,16 +615,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_1b166bce154036a1).
 
-- [`document\netcdf\NC_NOTNC4_def_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L69619)
+- [`document\netcdf\NC_NOTNC4_def_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L69623)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape:**
+  **Call shape [`NC_NOTNC4_def_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L69623):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_def_var_chunking(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  document\netcdf\netcdf\NC_NOTNC4_def_var_chunking(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -601,16 +633,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_f6e0e3f51e5678df).
 
-- [`document\netcdf\NC_NOTNC4_def_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L63693)
+- [`document\netcdf\NC_NOTNC4_def_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L63697)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape:**
+  **Call shape [`NC_NOTNC4_def_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L63697):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_def_var_deflate(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+  document\netcdf\netcdf\NC_NOTNC4_def_var_deflate(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -619,16 +651,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_72097f93d3f1d6c9).
 
-- [`document\netcdf\NC_NOTNC4_def_var_endian`](../../docs/core_catalog/bindings/document.lm2#L63639)
+- [`document\netcdf\NC_NOTNC4_def_var_endian`](../../docs/core_catalog/bindings/document.lm2#L63643)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape:**
+  **Call shape [`NC_NOTNC4_def_var_endian`](../../docs/core_catalog/bindings/document.lm2#L63643):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_def_var_endian(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  document\netcdf\netcdf\NC_NOTNC4_def_var_endian(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -637,16 +669,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_53ac984006016a4b).
 
-- [`document\netcdf\NC_NOTNC4_def_var_filter`](../../docs/core_catalog/bindings/document.lm2#L70558)
+- [`document\netcdf\NC_NOTNC4_def_var_filter`](../../docs/core_catalog/bindings/document.lm2#L70562)
 
   These functions are for dispatch layers that don't implement the enhanced model. They return NC_ENOTNC4.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table
 
-  **Call shape:**
+  **Call shape [`NC_NOTNC4_def_var_filter`](../../docs/core_catalog/bindings/document.lm2#L70562):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_def_var_filter(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+  document\netcdf\netcdf\NC_NOTNC4_def_var_filter(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -655,16 +687,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_b7ad7bba2cd8b6f9).
 
-- [`document\netcdf\NC_NOTNC4_def_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L63648)
+- [`document\netcdf\NC_NOTNC4_def_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L63652)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape:**
+  **Call shape [`NC_NOTNC4_def_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L63652):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_def_var_fletcher32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  document\netcdf\netcdf\NC_NOTNC4_def_var_fletcher32(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -673,16 +705,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_72b8729ee81e3a99).
 
-- [`document\netcdf\NC_NOTNC4_def_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L63674)
+- [`document\netcdf\NC_NOTNC4_def_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L63678)
 
   Not implemented in some dispatch tables
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table
 
-  **Call shape:**
+  **Call shape [`NC_NOTNC4_def_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L63678):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_def_var_quantize(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  document\netcdf\netcdf\NC_NOTNC4_def_var_quantize(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -691,16 +723,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_4c844d6239b7445c).
 
-- [`document\netcdf\NC_NOTNC4_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L70391)
+- [`document\netcdf\NC_NOTNC4_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L70395)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not a netCDF-4 file.
 
-  **Call shape:**
+  **Call shape [`NC_NOTNC4_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L70395):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_var_filter_ids(ncid := input_ncid; varid := input_varid; nfilters := input_nfilters; filterids := input_filterids)
+  document\netcdf\netcdf\NC_NOTNC4_inq_var_filter_ids(input_ncid input_varid input_nfilters input_filterids)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -709,16 +741,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_f0a90662feade137).
 
-- [`document\netcdf\NC_NOTNC4_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L70524)
+- [`document\netcdf\NC_NOTNC4_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L70528)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not a netCDF-4 file.
 
-  **Call shape:**
+  **Call shape [`NC_NOTNC4_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L70528):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_var_filter_info(ncid := input_ncid; varid := input_varid; id := input_id; nparams := input_nparams; params := input_params)
+  document\netcdf\netcdf\NC_NOTNC4_inq_var_filter_info(input_ncid input_varid input_id input_nparams input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -727,16 +759,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_7121ac3c167f796c).
 
-- [`document\netcdf\NC_NOTNC4_inq_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L70174)
+- [`document\netcdf\NC_NOTNC4_inq_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L70178)
 
   Not implemented in some dispatch tables
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table
 
-  **Call shape:**
+  **Call shape [`NC_NOTNC4_inq_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L70178):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_var_quantize(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  document\netcdf\netcdf\NC_NOTNC4_inq_var_quantize(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -745,16 +777,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_44e006f847da6eb3).
 
-- [`document\netcdf\NC_NOTNC4_set_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L70469)
+- [`document\netcdf\NC_NOTNC4_set_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L70473)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape:**
+  **Call shape [`NC_NOTNC4_set_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L70473):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_set_var_chunk_cache(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+  document\netcdf\netcdf\NC_NOTNC4_set_var_chunk_cache(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -763,16 +795,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_653cf386f607aa5f).
 
-- [`document\netcdf\NC_NOTNC4_var_par_access`](../../docs/core_catalog/bindings/document.lm2#L63657)
+- [`document\netcdf\NC_NOTNC4_var_par_access`](../../docs/core_catalog/bindings/document.lm2#L63661)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape:**
+  **Call shape [`NC_NOTNC4_var_par_access`](../../docs/core_catalog/bindings/document.lm2#L63661):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_var_par_access(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  document\netcdf\netcdf\NC_NOTNC4_var_par_access(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -781,16 +813,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_1239948be6926fa9).
 
-- [`document\netcdf\NC_RO_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L69668)
+- [`document\netcdf\NC_RO_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L69672)
 
   Not allowed for classic model access.
 
   **Result:** ::NC_EPERM Not allowed.
 
-  **Call shape:**
+  **Call shape [`NC_RO_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L69672):**
 
   ```lm2
-  document\netcdf\netcdf\NC_RO_def_var_fill(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  document\netcdf\netcdf\NC_RO_def_var_fill(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -799,16 +831,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_349173e1120e5b38).
 
-- [`document\netcdf\nc_copy_var`](../../docs/core_catalog/bindings/document.lm2#L63829)
+- [`document\netcdf\nc_copy_var`](../../docs/core_catalog/bindings/document.lm2#L63833)
 
   This will copy a variable that is an array of primitive type and its attributes from one file to another, assuming dimensions in the output file are already defined and have same dimension IDs and length. However it doesn't work for copying netCDF-4 variables of type string or a user-defined type.
 
   **Result:** ::NC_NOERR No error.
 
-  **Call shape:**
+  **Call shape [`nc_copy_var`](../../docs/core_catalog/bindings/document.lm2#L63833):**
 
   ```lm2
-  document\netcdf\netcdf\nc_copy_var(ncid_in := input_ncid_in; varid := input_varid; ncid_out := input_ncid_out)
+  document\netcdf\netcdf\nc_copy_var(input_ncid_in input_varid input_ncid_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -817,16 +849,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_d82a0b4864b355a5).
 
-- [`document\netcdf\nc_def_var_blosc`](../../docs/core_catalog/bindings/document.lm2#L70599)
+- [`document\netcdf\nc_def_var_blosc`](../../docs/core_catalog/bindings/document.lm2#L70603)
 
   Turn on blosc for a variable.
 
   **Result:** 0 for success, error code otherwise.
 
-  **Call shape:**
+  **Call shape [`nc_def_var_blosc`](../../docs/core_catalog/bindings/document.lm2#L70603):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_var_blosc(ncid := input_ncid; varid := input_varid; subcompressor := input_subcompressor; level := input_level; blocksize := input_blocksize; addshuffle := input_addshuffle)
+  document\netcdf\netcdf\nc_def_var_blosc(input_ncid input_varid input_subcompressor input_level input_blocksize input_addshuffle)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -835,16 +867,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_b09f7ce46d6e96a3).
 
-- [`document\netcdf\nc_def_var_bzip2`](../../docs/core_catalog/bindings/document.lm2#L63897)
+- [`document\netcdf\nc_def_var_bzip2`](../../docs/core_catalog/bindings/document.lm2#L63901)
 
   Functions for accessing standardized filters
 
   **Result:** 0 for success, error code otherwise.
 
-  **Call shape:**
+  **Call shape [`nc_def_var_bzip2`](../../docs/core_catalog/bindings/document.lm2#L63901):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_var_bzip2(ncid := input_ncid; varid := input_varid; level := input_level)
+  document\netcdf\netcdf\nc_def_var_bzip2(input_ncid input_varid input_level)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -853,7 +885,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_9ead0530927b2205).
 
-- [`document\netcdf\nc_def_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L69650)
+- [`document\netcdf\nc_def_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L69654)
 
   Define chunking for a variable. This must be done after nc_def_var and before nc_enddef.
 
@@ -916,11 +948,19 @@ Test execution status: `NOT_RUN`.
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_def_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L69654):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_def_var_chunking(input_ncid input_varid input_storage input_chunksizesp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dvar.c:620](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L620) · [netcdf.h:987](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L987)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_00e531642dc6ec99).
 
-- [`document\netcdf\nc_def_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L64004)
+- [`document\netcdf\nc_def_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L64008)
 
   Set compression settings for a variable. Lower is faster, higher is better. Must be called after nc_def_var and before nc_enddef.
 
@@ -983,11 +1023,19 @@ Test execution status: `NOT_RUN`.
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_def_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L64008):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_def_var_deflate(input_ncid input_varid input_shuffle input_deflate input_deflate_level)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dvar.c:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L326) · [netcdf.h:959](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L959)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_4c58eea15c9cc8d5).
 
-- [`document\netcdf\nc_def_var_endian`](../../docs/core_catalog/bindings/document.lm2#L63863)
+- [`document\netcdf\nc_def_var_endian`](../../docs/core_catalog/bindings/document.lm2#L63867)
 
   Define the endianness of a variable.
 
@@ -1033,11 +1081,19 @@ Test execution status: `NOT_RUN`.
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_def_var_endian`](../../docs/core_catalog/bindings/document.lm2#L63867):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_def_var_endian(input_ncid input_varid input_endian)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dvar.c:741](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L741) · [netcdf.h:1005](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1005)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_8c239c93b87a15a8).
 
-- [`document\netcdf\nc_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L69692)
+- [`document\netcdf\nc_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L69696)
 
   Define fill value behavior for a variable. This must be done after nc_def_var and before nc_enddef.
 
@@ -1088,11 +1144,19 @@ Test execution status: `NOT_RUN`.
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L69696):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_def_var_fill(input_ncid input_varid input_no_fill input_fill_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dvar.c:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L229) · [netcdf.h:996](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L996)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_362115b1a5bbb586).
 
-- [`document\netcdf\nc_def_var_filter`](../../docs/core_catalog/bindings/document.lm2#L70577)
+- [`document\netcdf\nc_def_var_filter`](../../docs/core_catalog/bindings/document.lm2#L70581)
 
   Define a filter for a variable
 
@@ -1100,10 +1164,10 @@ Test execution status: `NOT_RUN`.
   ::NC_EINVAL Variable must be chunked.
   ::NC_EBADID Bad ID.
 
-  **Call shape:**
+  **Call shape [`nc_def_var_filter`](../../docs/core_catalog/bindings/document.lm2#L70581):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_var_filter(ncid := input_ncid; varid := input_varid; id := input_id; nparams := input_nparams; parms := input_parms)
+  document\netcdf\netcdf\nc_def_var_filter(input_ncid input_varid input_id input_nparams input_parms)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1112,7 +1176,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_c1bf7a7826c9acf8).
 
-- [`document\netcdf\nc_def_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L63881)
+- [`document\netcdf\nc_def_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L63885)
 
   Set fletcher32 checksum for a var. This must be done after nc_def_var and before nc_enddef.
 
@@ -1126,10 +1190,10 @@ Test execution status: `NOT_RUN`.
   ::NC_ELATEDEF Too late to change settings for this variable.
   ::NC_EINVAL Invalid input
 
-  **Call shape:**
+  **Call shape [`nc_def_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L63885):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_var_fletcher32(ncid := input_ncid; varid := input_varid; fletcher32 := input_fletcher32)
+  document\netcdf\netcdf\nc_def_var_fletcher32(input_ncid input_varid input_fletcher32)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1138,7 +1202,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e621a9a185d11660).
 
-- [`document\netcdf\nc_def_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L63976)
+- [`document\netcdf\nc_def_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L63980)
 
   Set quantization settings for a variable. Quantizing data improves later compression. Must be called after nc_def_var and before nc_enddef.
 
@@ -1153,10 +1217,10 @@ Test execution status: `NOT_RUN`.
   ::NC_ELATEDEF Too late to change settings for this variable.
   ::NC_EINVAL Invalid input.
 
-  **Call shape:**
+  **Call shape [`nc_def_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L63980):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_var_quantize(ncid := input_ncid; varid := input_varid; quantize_mode := input_quantize_mode; nsd := input_nsd)
+  document\netcdf\netcdf\nc_def_var_quantize(input_ncid input_varid input_quantize_mode input_nsd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1165,7 +1229,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_161b8e5f04a4fa21).
 
-- [`document\netcdf\nc_def_var_szip`](../../docs/core_catalog/bindings/document.lm2#L63932)
+- [`document\netcdf\nc_def_var_szip`](../../docs/core_catalog/bindings/document.lm2#L63936)
 
   Set szip compression for a variable.
 
@@ -1179,10 +1243,10 @@ Test execution status: `NOT_RUN`.
   ::NC_EINVAL Invalid input, or zlib filter already applied
   to this var.
 
-  **Call shape:**
+  **Call shape [`nc_def_var_szip`](../../docs/core_catalog/bindings/document.lm2#L63936):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_var_szip(ncid := input_ncid; varid := input_varid; options_mask := input_options_mask; pixels_per_block := input_pixels_per_block)
+  document\netcdf\netcdf\nc_def_var_szip(input_ncid input_varid input_options_mask input_pixels_per_block)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1191,16 +1255,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_40c8e1c80552f50c).
 
-- [`document\netcdf\nc_def_var_zstandard`](../../docs/core_catalog/bindings/document.lm2#L63909)
+- [`document\netcdf\nc_def_var_zstandard`](../../docs/core_catalog/bindings/document.lm2#L63913)
 
   Note use of 'zstandard' instead of 'zstd'
 
   **Result:** 0 for success, error code otherwise.
 
-  **Call shape:**
+  **Call shape [`nc_def_var_zstandard`](../../docs/core_catalog/bindings/document.lm2#L63913):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_var_zstandard(ncid := input_ncid; varid := input_varid; level := input_level)
+  document\netcdf\netcdf\nc_def_var_zstandard(input_ncid input_varid input_level)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1209,7 +1273,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_eb7561ffadab822d).
 
-- [`document\netcdf\nc_inq_type_equal`](../../docs/core_catalog/bindings/document.lm2#L65367)
+- [`document\netcdf\nc_inq_type_equal`](../../docs/core_catalog/bindings/document.lm2#L65371)
 
   Are two types equal?
 
@@ -1221,10 +1285,10 @@ Test execution status: `NOT_RUN`.
   will occur if either of the types have not been committed to the file
   (with an nc_enddef()).
 
-  **Call shape:**
+  **Call shape [`nc_inq_type_equal`](../../docs/core_catalog/bindings/document.lm2#L65371):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_type_equal(ncid1 := input_ncid1; typeid1 := input_typeid1; ncid2 := input_ncid2; typeid2 := input_typeid2; equal := input_equal)
+  document\netcdf\netcdf\nc_inq_type_equal(input_ncid1 input_typeid1 input_ncid2 input_typeid2 input_equal)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1233,16 +1297,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_1eb69ffc8bc03653).
 
-- [`document\netcdf\nc_inq_var_blosc`](../../docs/core_catalog/bindings/document.lm2#L70318)
+- [`document\netcdf\nc_inq_var_blosc`](../../docs/core_catalog/bindings/document.lm2#L70322)
 
   Learn whether Blosc compression is on for a variable, and, if so, the settings.
 
   **Result:** 0 for success, error code otherwise.
 
-  **Call shape:**
+  **Call shape [`nc_inq_var_blosc`](../../docs/core_catalog/bindings/document.lm2#L70322):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_blosc(ncid := input_ncid; varid := input_varid; hasfilterp := input_hasfilterp; subcompressorp := input_subcompressorp; levelp := input_levelp; blocksizep := input_blocksizep; addshufflep := input_addshufflep)
+  document\netcdf\netcdf\nc_inq_var_blosc(input_ncid input_varid input_hasfilterp input_subcompressorp input_levelp input_blocksizep input_addshufflep)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1251,16 +1315,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_2f6269c497998aeb).
 
-- [`document\netcdf\nc_inq_var_bzip2`](../../docs/core_catalog/bindings/document.lm2#L70192)
+- [`document\netcdf\nc_inq_var_bzip2`](../../docs/core_catalog/bindings/document.lm2#L70196)
 
   Learn whether bzip2 compression is on for a variable, and, if so, the level setting.
 
   **Result:** 0 for success, error code otherwise.
 
-  **Call shape:**
+  **Call shape [`nc_inq_var_bzip2`](../../docs/core_catalog/bindings/document.lm2#L70196):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_bzip2(ncid := input_ncid; varid := input_varid; hasfilterp := input_hasfilterp; levelp := input_levelp)
+  document\netcdf\netcdf\nc_inq_var_bzip2(input_ncid input_varid input_hasfilterp input_levelp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1269,7 +1333,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_5483fdcc1e1f077c).
 
-- [`document\netcdf\nc_inq_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L70292)
+- [`document\netcdf\nc_inq_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L70296)
 
   Inq chunking stuff for a var.
 
@@ -1316,11 +1380,19 @@ Test execution status: `NOT_RUN`.
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_inq_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L70296):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_inq_var_chunking(input_ncid input_varid input_storagep input_chunksizesp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dvarinq.c:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarinq.c#L404) · [netcdf.h:992](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L992)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_7ab8a83265040399).
 
-- [`document\netcdf\nc_inq_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L70270)
+- [`document\netcdf\nc_inq_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L70274)
 
   Find out compression settings of a var.
 
@@ -1328,10 +1400,10 @@ Test execution status: `NOT_RUN`.
   ::NC_EBADID Bad ncid.
   ::NC_ENOTVAR Invalid variable ID.
 
-  **Call shape:**
+  **Call shape [`nc_inq_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L70274):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_deflate(ncid := input_ncid; varid := input_varid; shufflep := input_shufflep; deflatep := input_deflatep; deflate_levelp := input_deflate_levelp)
+  document\netcdf\netcdf\nc_inq_var_deflate(input_ncid input_varid input_shufflep input_deflatep input_deflate_levelp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1340,7 +1412,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_4962ac6426ecf82f).
 
-- [`document\netcdf\nc_inq_var_endian`](../../docs/core_catalog/bindings/document.lm2#L70073)
+- [`document\netcdf\nc_inq_var_endian`](../../docs/core_catalog/bindings/document.lm2#L70077)
 
   Learn about the endianness of a variable.
 
@@ -1349,10 +1421,10 @@ Test execution status: `NOT_RUN`.
   ::NC_EBADID Bad ncid.
   ::NC_ENOTVAR Invalid variable ID.
 
-  **Call shape:**
+  **Call shape [`nc_inq_var_endian`](../../docs/core_catalog/bindings/document.lm2#L70077):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_endian(ncid := input_ncid; varid := input_varid; endianp := input_endianp)
+  document\netcdf\netcdf\nc_inq_var_endian(input_ncid input_varid input_endianp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1361,7 +1433,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_b3efe86c7cca5d43).
 
-- [`document\netcdf\nc_inq_var_fill`](../../docs/core_catalog/bindings/document.lm2#L70156)
+- [`document\netcdf\nc_inq_var_fill`](../../docs/core_catalog/bindings/document.lm2#L70160)
 
   Inq fill value setting for a var.
 
@@ -1369,10 +1441,10 @@ Test execution status: `NOT_RUN`.
   ::NC_EBADID Bad ncid.
   ::NC_ENOTVAR Invalid variable ID.
 
-  **Call shape:**
+  **Call shape [`nc_inq_var_fill`](../../docs/core_catalog/bindings/document.lm2#L70160):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_fill(ncid := input_ncid; varid := input_varid; no_fill := input_no_fill; fill_valuep := input_fill_valuep)
+  document\netcdf\netcdf\nc_inq_var_fill(input_ncid input_varid input_no_fill input_fill_valuep)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1381,7 +1453,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e0465e3ca14fbd46).
 
-- [`document\netcdf\nc_inq_var_filter`](../../docs/core_catalog/bindings/document.lm2#L69573)
+- [`document\netcdf\nc_inq_var_filter`](../../docs/core_catalog/bindings/document.lm2#L69577)
 
   Learn about the first filter on a variable
 
@@ -1390,10 +1462,10 @@ Test execution status: `NOT_RUN`.
   ::NC_EBADID Bad ncid.
   ::NC_ENOTVAR Invalid variable ID.
 
-  **Call shape:**
+  **Call shape [`nc_inq_var_filter`](../../docs/core_catalog/bindings/document.lm2#L69577):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_filter(ncid := input_ncid; varid := input_varid; idp := input_idp; nparams := input_nparams; params := input_params)
+  document\netcdf\netcdf\nc_inq_var_filter(input_ncid input_varid input_idp input_nparams input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1402,7 +1474,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_7d52961a8446bde3).
 
-- [`document\netcdf\nc_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L70404)
+- [`document\netcdf\nc_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L70408)
 
   As is usual, it is expected that this will be called twice: once to get the number of filters, and then a second time to read the ids
 
@@ -1412,10 +1484,10 @@ Test execution status: `NOT_RUN`.
   ::NC_ENOTVAR Invalid variable ID.
   ::NC_EINVAL Invalid arguments
 
-  **Call shape:**
+  **Call shape [`nc_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L70408):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_filter_ids(ncid := input_ncid; varid := input_varid; nfilters := input_nfilters; filterids := input_filterids)
+  document\netcdf\netcdf\nc_inq_var_filter_ids(input_ncid input_varid input_nfilters input_filterids)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1424,7 +1496,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_98525674d546605c).
 
-- [`document\netcdf\nc_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L70538)
+- [`document\netcdf\nc_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L70542)
 
   Learn about the filter with specified id wrt a variable
 
@@ -1434,10 +1506,10 @@ Test execution status: `NOT_RUN`.
   ::NC_ENOTVAR Invalid variable ID.
   ::NC_ENOFILTER Specified filter not defined for this variable.
 
-  **Call shape:**
+  **Call shape [`nc_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L70542):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_filter_info(ncid := input_ncid; varid := input_varid; id := input_id; nparams := input_nparams; params := input_params)
+  document\netcdf\netcdf\nc_inq_var_filter_info(input_ncid input_varid input_id input_nparams input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1446,7 +1518,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e797dd2c9b42b6b6).
 
-- [`document\netcdf\nc_inq_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L70091)
+- [`document\netcdf\nc_inq_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L70095)
 
   Inquire about fletcher32 checksum for a var.
 
@@ -1455,10 +1527,10 @@ Test execution status: `NOT_RUN`.
   ::NC_ENOTNC4 Not a netCDF-4 file.
   ::NC_ENOTVAR Invalid variable ID.
 
-  **Call shape:**
+  **Call shape [`nc_inq_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L70095):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_fletcher32(ncid := input_ncid; varid := input_varid; fletcher32p := input_fletcher32p)
+  document\netcdf\netcdf\nc_inq_var_fletcher32(input_ncid input_varid input_fletcher32p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1467,16 +1539,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_25fcc724a31ca07e).
 
-- [`document\netcdf\nc_inq_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L70245)
+- [`document\netcdf\nc_inq_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L70249)
 
   Find out quantization settings of a var.
 
   **Result:** 0 for success, error code otherwise.
 
-  **Call shape:**
+  **Call shape [`nc_inq_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L70249):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_quantize(ncid := input_ncid; varid := input_varid; quantize_modep := input_quantize_modep; nsdp := input_nsdp)
+  document\netcdf\netcdf\nc_inq_var_quantize(input_ncid input_varid input_quantize_modep input_nsdp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1485,7 +1557,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_0e1e778d135fb414).
 
-- [`document\netcdf\nc_inq_var_szip`](../../docs/core_catalog/bindings/document.lm2#L70227)
+- [`document\netcdf\nc_inq_var_szip`](../../docs/core_catalog/bindings/document.lm2#L70231)
 
   Find out szip settings of a var.
 
@@ -1494,10 +1566,10 @@ Test execution status: `NOT_RUN`.
   ::NC_ENOTVAR Invalid variable ID.
   ::NC_EFILTER Filter error.
 
-  **Call shape:**
+  **Call shape [`nc_inq_var_szip`](../../docs/core_catalog/bindings/document.lm2#L70231):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_szip(ncid := input_ncid; varid := input_varid; options_maskp := input_options_maskp; pixels_per_blockp := input_pixels_per_blockp)
+  document\netcdf\netcdf\nc_inq_var_szip(input_ncid input_varid input_options_maskp input_pixels_per_blockp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1506,16 +1578,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_4ef6730158b17e47).
 
-- [`document\netcdf\nc_inq_var_zstandard`](../../docs/core_catalog/bindings/document.lm2#L70204)
+- [`document\netcdf\nc_inq_var_zstandard`](../../docs/core_catalog/bindings/document.lm2#L70208)
 
   Learn whether Zstandard compression is on for a variable, and, if so, the level setting.
 
   **Result:** 0 for success, error code otherwise.
 
-  **Call shape:**
+  **Call shape [`nc_inq_var_zstandard`](../../docs/core_catalog/bindings/document.lm2#L70208):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_zstandard(ncid := input_ncid; varid := input_varid; hasfilterp := input_hasfilterp; levelp := input_levelp)
+  document\netcdf\netcdf\nc_inq_var_zstandard(input_ncid input_varid input_hasfilterp input_levelp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1524,7 +1596,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_33e3755842542838).
 
-- [`document\netcdf\nc_set_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L70493)
+- [`document\netcdf\nc_set_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L70497)
 
   Set the per-variable cache size, nelems, and preemption policy.
 
@@ -1562,11 +1634,19 @@ Test execution status: `NOT_RUN`.
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_set_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L70497):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_set_var_chunk_cache(input_ncid input_varid input_size input_nelems input_preemption)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dvar.c:1335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L1335) · [netcdf.h:1038](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1038)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_da8bfe0e26c036f7).
 
-- [`document\netcdf\nc_var_par_access`](../../docs/core_catalog/bindings/document.lm2#L63950)
+- [`document\netcdf\nc_var_par_access`](../../docs/core_catalog/bindings/document.lm2#L63954)
 
   Change a variable from independent (the default) to collective access.
 
@@ -1617,32 +1697,40 @@ Test execution status: `NOT_RUN`.
 
   Example included in the pinned source documentation; not executed here.
 
-  Source: [dparallel.c:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dparallel.c#L292) · [netcdf_par.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_par.h#L44)
-
-  [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_611929f078aaa144).
-
-- [`document\netcdf\ncmpi_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L81752)
-
-  **Call shape:**
+  **Call shape [`nc_var_par_access`](../../docs/core_catalog/bindings/document.lm2#L63954):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_def_var_fill(ncid := input_ncid; varid := input_varid; no_fill := input_no_fill; fill_value := input_fill_value)
+  document\netcdf\netcdf\nc_var_par_access(input_ncid input_varid input_par_access)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:801](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L801)
+  Source: [dparallel.c:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dparallel.c#L292) · [netcdf_par.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_par.h#L44)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_611929f078aaa144).
+
+- [`document\netcdf\ncmpi_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L81756)
+
+  **Call shape [`ncmpi_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L81756):**
+
+  ```lm2
+  document\netcdf\pnetcdf\ncmpi_def_var_fill(input_ncid input_varid input_no_fill input_fill_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [pnetcdf.h.in:801](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L801) · [variable.c:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/variable.c#L238)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_98ad0ab0d042adb2).
 
-- [`document\netcdf\ncmpi_fill_var_rec`](../../docs/core_catalog/bindings/document.lm2#L72939)
+- [`document\netcdf\ncmpi_fill_var_rec`](../../docs/core_catalog/bindings/document.lm2#L72943)
 
   this API is collective and can only be called in collective data mode
 
-  **Call shape:**
+  **Call shape [`ncmpi_fill_var_rec`](../../docs/core_catalog/bindings/document.lm2#L72943):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_fill_var_rec(ncid := input_ncid; varid := input_varid; recno := input_recno)
+  document\netcdf\pnetcdf\ncmpi_fill_var_rec(input_ncid input_varid input_recno)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1651,14 +1739,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_2135a21b4726326f).
 
-- [`document\netcdf\ncmpi_inq_num_fix_vars`](../../docs/core_catalog/bindings/document.lm2#L86485)
+- [`document\netcdf\ncmpi_inq_num_fix_vars`](../../docs/core_catalog/bindings/document.lm2#L86489)
 
   This is an independent subroutine.
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_num_fix_vars`](../../docs/core_catalog/bindings/document.lm2#L86489):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_num_fix_vars(ncid := input_ncid; nvarsp := input_nvarsp)
+  document\netcdf\pnetcdf\ncmpi_inq_num_fix_vars(input_ncid input_nvarsp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1667,14 +1755,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_9390036dd809a723).
 
-- [`document\netcdf\ncmpi_inq_num_rec_vars`](../../docs/core_catalog/bindings/document.lm2#L86492)
+- [`document\netcdf\ncmpi_inq_num_rec_vars`](../../docs/core_catalog/bindings/document.lm2#L86496)
 
   This is an independent subroutine.
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_num_rec_vars`](../../docs/core_catalog/bindings/document.lm2#L86496):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_num_rec_vars(ncid := input_ncid; nvarsp := input_nvarsp)
+  document\netcdf\pnetcdf\ncmpi_inq_num_rec_vars(input_ncid input_nvarsp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1683,42 +1771,42 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_4c81b34e7c4b67b2).
 
-- [`document\netcdf\ncmpi_inq_var_fill`](../../docs/core_catalog/bindings/document.lm2#L86196)
+- [`document\netcdf\ncmpi_inq_var_fill`](../../docs/core_catalog/bindings/document.lm2#L86200)
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_var_fill`](../../docs/core_catalog/bindings/document.lm2#L86200):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_var_fill(ncid := input_ncid; varid := input_varid; no_fill := input_no_fill; fill_value := input_fill_value)
+  document\netcdf\pnetcdf\ncmpi_inq_var_fill(input_ncid input_varid input_no_fill input_fill_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:927](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L927)
+  Source: [pnetcdf.h.in:927](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L927) · [variable.c:510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/variable.c#L510)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_2bce5e1237e23352).
 
-- [`document\netcdf\ncmpi_inq_varoffset`](../../docs/core_catalog/bindings/document.lm2#L81869)
+- [`document\netcdf\ncmpi_inq_varoffset`](../../docs/core_catalog/bindings/document.lm2#L81873)
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_varoffset`](../../docs/core_catalog/bindings/document.lm2#L81873):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_varoffset(ncid := input_ncid; varid := input_varid; offset := input_offset)
+  document\netcdf\pnetcdf\ncmpi_inq_varoffset(input_ncid input_varid input_offset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:897](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L897)
+  Source: [pnetcdf.h.in:897](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L897) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_58cbecb9e00a8ee3).
 
-- [`document\netcdf\ncvardef`](../../docs/core_catalog/bindings/document.lm2#L64722)
+- [`document\netcdf\ncvardef`](../../docs/core_catalog/bindings/document.lm2#L64726)
 
   **Result:** varid or -1 for failure.
 
-  **Call shape:**
+  **Call shape [`ncvardef`](../../docs/core_catalog/bindings/document.lm2#L64726):**
 
   ```lm2
-  document\netcdf\netcdf\ncvardef(ncid := input_ncid; name := input_name; xtype := input_xtype; ndims := input_ndims; dimidsp := input_dimidsp)
+  document\netcdf\netcdf\ncvardef(input_ncid input_name input_xtype input_ndims input_dimidsp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1727,14 +1815,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ecce0d206bc512e6).
 
-- [`document\netcdf\ncvarid`](../../docs/core_catalog/bindings/document.lm2#L64689)
+- [`document\netcdf\ncvarid`](../../docs/core_catalog/bindings/document.lm2#L64693)
 
   **Result:** varid or -1 for failure.
 
-  **Call shape:**
+  **Call shape [`ncvarid`](../../docs/core_catalog/bindings/document.lm2#L64693):**
 
   ```lm2
-  document\netcdf\netcdf\ncvarid(ncid := input_ncid; name := input_name)
+  document\netcdf\netcdf\ncvarid(input_ncid input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

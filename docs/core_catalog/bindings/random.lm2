@@ -23,7 +23,7 @@ random:
                 # Mix the randomness pools.
                 # Usage and sources: help/platform_extra_apr.md#method-capi_4a8a1d1159d364bb
                 random_add_entropy:
-                    c.apr_random_add_entropy(g; entropy_; bytes)
+                    c.apr_random_add_entropy(g entropy_ bytes)
         ---
         mixed_ref_c_apr_random_t_ref__c_apr_size_t:
             g_random_bytes_to_c_apr_status_t:
@@ -38,7 +38,7 @@ random:
                 # Generate cryptographically insecure random bytes.
                 # Usage and sources: help/platform_extra_apr.md#method-capi_943dbc67fa2274c0
                 random_insecure_bytes:
-                    return: c.apr_random_insecure_bytes(g; random; bytes)
+                    return: c.apr_random_insecure_bytes(g random bytes)
                 # Arguments:
                 #   g (apr_random_t *): The RNG state
                 #   random (void *): Buffer to fill with random bytes
@@ -46,7 +46,7 @@ random:
                 # Generate cryptographically secure random bytes.
                 # Usage and sources: help/platform_extra_apr.md#method-capi_7326c957fecf2a12
                 random_secure_bytes:
-                    return: c.apr_random_secure_bytes(g; random; bytes)
+                    return: c.apr_random_secure_bytes(g random bytes)
         ---
         mixed_ref_c_apr_random_t_ref_c_apr_pool_t_ref_c_apr_crypto_hash_t_re_6ba3d9f8a00f:
             g_p_pool_hash_key_hash_prng_hash_to_void:
@@ -64,7 +64,7 @@ random:
                 # Initialize a PRNG state
                 # Usage and sources: help/platform_extra_apr.md#method-capi_9d1d43dd36251ef3
                 random_init:
-                    c.apr_random_init(g; p; pool_hash; key_hash; prng_hash)
+                    c.apr_random_init(g p pool_hash key_hash prng_hash)
         ---
         ref_c_apr_pool_t:
             p_to_ref_c_apr_crypto_hash_t:
@@ -156,7 +156,7 @@ random:
                 # Parse a standard-format string into a UUID
                 # Usage and sources: help/platform_extra_apr_util.md#method-capi_34b97f96923644e7
                 uuid_parse:
-                    return: c.apr_uuid_parse(uuid; uuid_str)
+                    return: c.apr_uuid_parse(uuid uuid_str)
         ---
         mixed_ref_char_c_lmx_platform_extra_apr_util_readonly_apr_uuid_t_5f2d5ba7d1:
             buffer_uuid_to_void:
@@ -169,7 +169,7 @@ random:
                 # Format a UUID into a string, following the standard format
                 # Usage and sources: help/platform_extra_apr_util.md#method-capi_fbe994e41d96a8ff
                 uuid_format:
-                    c.apr_uuid_format(buffer; uuid)
+                    c.apr_uuid_format(buffer uuid)
         ---
         ref_c_apr_uuid_t:
             uuid_to_void:
@@ -235,7 +235,7 @@ random:
                 #   higher_inc (f64)
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_ccf0940d17054247
                 random_range_f64:
-                    return: c.gb_random_range_f64(r; lower_inc; higher_inc)
+                    return: c.gb_random_range_f64(r lower_inc higher_inc)
         ---
         mixed_ref_c_gbRandom_c_i64_c_i64:
             r_lower_inc_higher_inc_to_c_i64:
@@ -249,7 +249,7 @@ random:
                 #   higher_inc (i64)
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_278c8e3b0a9f02d2
                 random_range_i64:
-                    return: c.gb_random_range_i64(r; lower_inc; higher_inc)
+                    return: c.gb_random_range_i64(r lower_inc higher_inc)
         ---
         mixed_ref_c_gbRandom_c_isize_c_isize:
             r_lower_inc_higher_inc_to_c_isize:
@@ -263,7 +263,7 @@ random:
                 #   higher_inc (isize)
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_532176c5187f581a
                 random_range_isize:
-                    return: c.gb_random_range_isize(r; lower_inc; higher_inc)
+                    return: c.gb_random_range_isize(r lower_inc higher_inc)
         ---
         ref_c_gbRandom:
             r_to_c_isize:
@@ -353,7 +353,7 @@ random:
                 # -- NaCl compatibility interface --
                 # Usage and sources: help/base_libsodium.md#method-capi_7b510d3d3aada5a0
                 randombytes:
-                    c.randombytes(buf; buf_len)
+                    c.randombytes(buf buf_len)
         ---
         mixed_c_lmx_base_libsodium_void_const_b5a97409db_c_lmx_base_libsodiu_28141812ce28:
             buf_size_to_void:
@@ -364,7 +364,7 @@ random:
                 #   size (const size_t)
                 # Usage and sources: help/base_libsodium.md#method-capi_74b85365313baa3d
                 randombytes_buf:
-                    c.randombytes_buf(buf; size)
+                    c.randombytes_buf(buf size)
         ---
         mixed_c_lmx_base_libsodium_void_const_b5a97409db_c_lmx_base_libsodiu_5c80ce24b5d0:
             buf_size_seed_to_void:
@@ -377,7 +377,7 @@ random:
                 #   seed (const unsigned char [ randombytes_SEEDBYTES ])
                 # Usage and sources: help/base_libsodium.md#method-capi_fc17fa4684b3cc68
                 randombytes_buf_deterministic:
-                    c.randombytes_buf_deterministic(buf; size; seed)
+                    c.randombytes_buf_deterministic(buf size seed)
         ---
         none:
             empty_to_c_lmx_base_libsodium_readonly_char_a2908f506f:
@@ -474,7 +474,7 @@ random:
                 # Result: 0 if successful, or MBEDTLS_ERR_ENTROPY_SOURCE_FAILED
                 # Usage and sources: help/base_mbedtls.md#method-capi_97ebd74f82ebc8e2
                 mbedtls_entropy_func:
-                    return: c.mbedtls_entropy_func(data; output; len)
+                    return: c.mbedtls_entropy_func(data output len)
         ---
         mixed_ref_c_mbedtls_entropy_context_c_lmx_base_mbedtls_readonly_char_03c8b7470a:
             ctx_path_to_int:
@@ -489,7 +489,7 @@ random:
                 # Result: 0 if successful, MBEDTLS_ERR_ENTROPY_FILE_IO_ERROR on file error, MBEDTLS_ERR_ENTROPY_SOURCE_FAILED
                 # Usage and sources: help/base_mbedtls.md#method-capi_12f632056d46028a
                 mbedtls_entropy_update_seed_file:
-                    return: c.mbedtls_entropy_update_seed_file(ctx; path)
+                    return: c.mbedtls_entropy_update_seed_file(ctx path)
                 # Arguments:
                 #   ctx (mbedtls_entropy_context *): Entropy context
                 #   path (const char *): Name of the file
@@ -497,7 +497,7 @@ random:
                 # Result: 0 if successful, MBEDTLS_ERR_ENTROPY_FILE_IO_ERROR on file error, or MBEDTLS_ERR_ENTROPY_SOURCE_FAILED
                 # Usage and sources: help/base_mbedtls.md#method-capi_e23c84f9aa8139a6
                 mbedtls_entropy_write_seed_file:
-                    return: c.mbedtls_entropy_write_seed_file(ctx; path)
+                    return: c.mbedtls_entropy_write_seed_file(ctx path)
         ---
         mixed_ref_c_mbedtls_entropy_context_c_lmx_base_mbedtls_readonly_unsi_974ff4a0da62:
             ctx_data_len_to_int:
@@ -513,7 +513,7 @@ random:
                 # Result: 0 if successful
                 # Usage and sources: help/base_mbedtls.md#method-capi_089ed8b52c65daa4
                 mbedtls_entropy_update_manual:
-                    return: c.mbedtls_entropy_update_manual(ctx; data; len)
+                    return: c.mbedtls_entropy_update_manual(ctx data len)
         ---
         mixed_ref_c_mbedtls_entropy_context_c_mbedtls_entropy_f_source_ptr_ref__size_t_int:
             ctx_f_source_p_source_threshold_strong_to_int:
@@ -535,7 +535,7 @@ random:
                 # Result: 0 if successful or MBEDTLS_ERR_ENTROPY_MAX_SOURCES
                 # Usage and sources: help/base_mbedtls.md#method-capi_d3d17acfdede26c4
                 mbedtls_entropy_add_source:
-                    return: c.mbedtls_entropy_add_source(ctx; f_source; p_source; threshold; strong)
+                    return: c.mbedtls_entropy_add_source(ctx f_source p_source threshold strong)
         ---
         ref_c_mbedtls_entropy_context:
             ctx_to_int:
@@ -1208,7 +1208,7 @@ random:
                 #   seq (pcg128_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_f92079e77ad6691a
                 pcg64_srandom:
-                    c.pcg64_srandom(seed; seq)
+                    c.pcg64_srandom(seed seq)
             ---
             state:
                 c.pcg128_t: state
@@ -1237,7 +1237,7 @@ random:
                 #   cur_plus (pcg128_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_6ccb3ebc25abf562
                 pcg_advance_lcg_128:
-                    return: c.pcg_advance_lcg_128(state; delta; cur_mult; cur_plus)
+                    return: c.pcg_advance_lcg_128(state delta cur_mult cur_plus)
             ---
             state_to_c_uint64_t:
                 c.pcg128_t: state
@@ -1287,7 +1287,7 @@ random:
                 # Multi-step advance functions (jump-ahead, jump-back)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_952fea5211ca5731
                 pcg_advance_lcg_16:
-                    return: c.pcg_advance_lcg_16(state; delta; cur_mult; cur_plus)
+                    return: c.pcg_advance_lcg_16(state delta cur_mult cur_plus)
             ---
             state_to_c_uint8_t:
                 c.uint16_t: state
@@ -1344,7 +1344,7 @@ random:
                 # Multi-step advance functions (jump-ahead, jump-back)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_e000c6683127fa83
                 pcg_advance_lcg_32:
-                    return: c.pcg_advance_lcg_32(state; delta; cur_mult; cur_plus)
+                    return: c.pcg_advance_lcg_32(state delta cur_mult cur_plus)
             ---
             state_to_c_uint16_t:
                 c.uint32_t: state
@@ -1391,7 +1391,7 @@ random:
                 #   seq (uint64_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_5971cc980d84298c
                 pcg32_srandom:
-                    c.pcg32_srandom(seed; seq)
+                    c.pcg32_srandom(seed seq)
             ---
             state:
                 c.uint64_t: state
@@ -1422,7 +1422,7 @@ random:
                 # Multi-step advance functions (jump-ahead, jump-back)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_ca9649cb98eec0d8
                 pcg_advance_lcg_64:
-                    return: c.pcg_advance_lcg_64(state; delta; cur_mult; cur_plus)
+                    return: c.pcg_advance_lcg_64(state delta cur_mult cur_plus)
             ---
             state_to_c_uint32_t:
                 c.uint64_t: state
@@ -1474,7 +1474,7 @@ random:
                 # Multi-step advance functions (jump-ahead, jump-back)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_99c5fdabb60cd9ad
                 pcg_advance_lcg_8:
-                    return: c.pcg_advance_lcg_8(state; delta; cur_mult; cur_plus)
+                    return: c.pcg_advance_lcg_8(state delta cur_mult cur_plus)
         ---
         mixed_c_lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782_c_pcg128_t:
             rng_bound_to_c_pcg128_t:
@@ -1486,25 +1486,25 @@ random:
                 #   bound (pcg128_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_d1e139d4cafa5abb
                 pcg_oneseq_128_rxs_m_xs_128_boundedrand_r:
-                    return: c.pcg_oneseq_128_rxs_m_xs_128_boundedrand_r(rng; bound)
+                    return: c.pcg_oneseq_128_rxs_m_xs_128_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_128 *)
                 #   bound (pcg128_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_f3ca2055211e8cd1
                 pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r:
-                    return: c.pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r(rng; bound)
+                    return: c.pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_128 *)
                 #   bound (pcg128_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_b1749c95b267bf05
                 pcg_unique_128_rxs_m_xs_128_boundedrand_r:
-                    return: c.pcg_unique_128_rxs_m_xs_128_boundedrand_r(rng; bound)
+                    return: c.pcg_unique_128_rxs_m_xs_128_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_128 *)
                 #   bound (pcg128_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_4a766cefb7bebd84
                 pcg_unique_128_xsl_rr_rr_128_boundedrand_r:
-                    return: c.pcg_unique_128_xsl_rr_rr_128_boundedrand_r(rng; bound)
+                    return: c.pcg_unique_128_xsl_rr_rr_128_boundedrand_r(rng bound)
             ---
             rng_delta_to_void:
                 c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782: rng
@@ -1514,19 +1514,19 @@ random:
                 #   delta (pcg128_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_315539de2b3d6c0e
                 pcg_mcg_128_advance_r:
-                    c.pcg_mcg_128_advance_r(rng; delta)
+                    c.pcg_mcg_128_advance_r(rng delta)
                 # Arguments:
                 #   rng (struct pcg_state_128 *)
                 #   delta (pcg128_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_d897b771ec04af1f
                 pcg_oneseq_128_advance_r:
-                    c.pcg_oneseq_128_advance_r(rng; delta)
+                    c.pcg_oneseq_128_advance_r(rng delta)
                 # Arguments:
                 #   rng (struct pcg_state_128 *)
                 #   delta (pcg128_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_69deb3aedcc47a74
                 pcg_unique_128_advance_r:
-                    c.pcg_unique_128_advance_r(rng; delta)
+                    c.pcg_unique_128_advance_r(rng delta)
             ---
             rng_initstate_to_void:
                 c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782: rng
@@ -1536,19 +1536,19 @@ random:
                 #   initstate (pcg128_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_485f42077a7dbeab
                 pcg_mcg_128_srandom_r:
-                    c.pcg_mcg_128_srandom_r(rng; initstate)
+                    c.pcg_mcg_128_srandom_r(rng initstate)
                 # Arguments:
                 #   rng (struct pcg_state_128 *)
                 #   initstate (pcg128_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_ee8ebedc76a2be7b
                 pcg_oneseq_128_srandom_r:
-                    c.pcg_oneseq_128_srandom_r(rng; initstate)
+                    c.pcg_oneseq_128_srandom_r(rng initstate)
                 # Arguments:
                 #   rng (struct pcg_state_128 *)
                 #   initstate (pcg128_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_7f19bad2b739a529
                 pcg_unique_128_srandom_r:
-                    c.pcg_unique_128_srandom_r(rng; initstate)
+                    c.pcg_unique_128_srandom_r(rng initstate)
         ---
         mixed_c_lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782_c_uint64_t:
             rng_bound_to_c_uint64_t:
@@ -1560,73 +1560,73 @@ random:
                 #   bound (uint64_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_4e620ae50ec0a2a3
                 pcg_mcg_128_rxs_m_64_boundedrand_r:
-                    return: c.pcg_mcg_128_rxs_m_64_boundedrand_r(rng; bound)
+                    return: c.pcg_mcg_128_rxs_m_64_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_128 *)
                 #   bound (uint64_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_e011c8c5d78fca7c
                 pcg_mcg_128_xsh_rr_64_boundedrand_r:
-                    return: c.pcg_mcg_128_xsh_rr_64_boundedrand_r(rng; bound)
+                    return: c.pcg_mcg_128_xsh_rr_64_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_128 *)
                 #   bound (uint64_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_481a05759909255e
                 pcg_mcg_128_xsh_rs_64_boundedrand_r:
-                    return: c.pcg_mcg_128_xsh_rs_64_boundedrand_r(rng; bound)
+                    return: c.pcg_mcg_128_xsh_rs_64_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_128 *)
                 #   bound (uint64_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_a09850d8391e1f73
                 pcg_mcg_128_xsl_rr_64_boundedrand_r:
-                    return: c.pcg_mcg_128_xsl_rr_64_boundedrand_r(rng; bound)
+                    return: c.pcg_mcg_128_xsl_rr_64_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_128 *)
                 #   bound (uint64_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_4b06a58d11c610b5
                 pcg_oneseq_128_rxs_m_64_boundedrand_r:
-                    return: c.pcg_oneseq_128_rxs_m_64_boundedrand_r(rng; bound)
+                    return: c.pcg_oneseq_128_rxs_m_64_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_128 *)
                 #   bound (uint64_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_41828eb97a01a35d
                 pcg_oneseq_128_xsh_rr_64_boundedrand_r:
-                    return: c.pcg_oneseq_128_xsh_rr_64_boundedrand_r(rng; bound)
+                    return: c.pcg_oneseq_128_xsh_rr_64_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_128 *)
                 #   bound (uint64_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_9e4a0170375de54b
                 pcg_oneseq_128_xsh_rs_64_boundedrand_r:
-                    return: c.pcg_oneseq_128_xsh_rs_64_boundedrand_r(rng; bound)
+                    return: c.pcg_oneseq_128_xsh_rs_64_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_128 *)
                 #   bound (uint64_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_39f119b0afdb77f5
                 pcg_oneseq_128_xsl_rr_64_boundedrand_r:
-                    return: c.pcg_oneseq_128_xsl_rr_64_boundedrand_r(rng; bound)
+                    return: c.pcg_oneseq_128_xsl_rr_64_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_128 *)
                 #   bound (uint64_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_b3926941df6583a1
                 pcg_unique_128_rxs_m_64_boundedrand_r:
-                    return: c.pcg_unique_128_rxs_m_64_boundedrand_r(rng; bound)
+                    return: c.pcg_unique_128_rxs_m_64_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_128 *)
                 #   bound (uint64_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_48953b1ad160dd24
                 pcg_unique_128_xsh_rr_64_boundedrand_r:
-                    return: c.pcg_unique_128_xsh_rr_64_boundedrand_r(rng; bound)
+                    return: c.pcg_unique_128_xsh_rr_64_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_128 *)
                 #   bound (uint64_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_07f0d0750f8328ef
                 pcg_unique_128_xsh_rs_64_boundedrand_r:
-                    return: c.pcg_unique_128_xsh_rs_64_boundedrand_r(rng; bound)
+                    return: c.pcg_unique_128_xsh_rs_64_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_128 *)
                 #   bound (uint64_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_e125e4e3b8c89c8c
                 pcg_unique_128_xsl_rr_64_boundedrand_r:
-                    return: c.pcg_unique_128_xsl_rr_64_boundedrand_r(rng; bound)
+                    return: c.pcg_unique_128_xsl_rr_64_boundedrand_r(rng bound)
         ---
         mixed_c_lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7_c_uint16_t:
             rng_bound_to_c_uint16_t:
@@ -1638,13 +1638,13 @@ random:
                 #   bound (uint16_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_98df24e0a4a0672a
                 pcg_oneseq_16_rxs_m_xs_16_boundedrand_r:
-                    return: c.pcg_oneseq_16_rxs_m_xs_16_boundedrand_r(rng; bound)
+                    return: c.pcg_oneseq_16_rxs_m_xs_16_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_16 *)
                 #   bound (uint16_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_5aa23bf7b163f1ea
                 pcg_unique_16_rxs_m_xs_16_boundedrand_r:
-                    return: c.pcg_unique_16_rxs_m_xs_16_boundedrand_r(rng; bound)
+                    return: c.pcg_unique_16_rxs_m_xs_16_boundedrand_r(rng bound)
             ---
             rng_delta_to_void:
                 c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7: rng
@@ -1654,19 +1654,19 @@ random:
                 #   delta (uint16_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_8b99675462eb5062
                 pcg_mcg_16_advance_r:
-                    c.pcg_mcg_16_advance_r(rng; delta)
+                    c.pcg_mcg_16_advance_r(rng delta)
                 # Arguments:
                 #   rng (struct pcg_state_16 *)
                 #   delta (uint16_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_e53e067c7ea173f5
                 pcg_oneseq_16_advance_r:
-                    c.pcg_oneseq_16_advance_r(rng; delta)
+                    c.pcg_oneseq_16_advance_r(rng delta)
                 # Arguments:
                 #   rng (struct pcg_state_16 *)
                 #   delta (uint16_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_c1e9a8ea276336ee
                 pcg_unique_16_advance_r:
-                    c.pcg_unique_16_advance_r(rng; delta)
+                    c.pcg_unique_16_advance_r(rng delta)
             ---
             rng_initstate_to_void:
                 c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7: rng
@@ -1676,19 +1676,19 @@ random:
                 #   initstate (uint16_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_fb07d877f4d21bae
                 pcg_mcg_16_srandom_r:
-                    c.pcg_mcg_16_srandom_r(rng; initstate)
+                    c.pcg_mcg_16_srandom_r(rng initstate)
                 # Arguments:
                 #   rng (struct pcg_state_16 *)
                 #   initstate (uint16_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_75e3764763cf19fa
                 pcg_oneseq_16_srandom_r:
-                    c.pcg_oneseq_16_srandom_r(rng; initstate)
+                    c.pcg_oneseq_16_srandom_r(rng initstate)
                 # Arguments:
                 #   rng (struct pcg_state_16 *)
                 #   initstate (uint16_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_73398861602c3366
                 pcg_unique_16_srandom_r:
-                    c.pcg_unique_16_srandom_r(rng; initstate)
+                    c.pcg_unique_16_srandom_r(rng initstate)
         ---
         mixed_c_lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7_c_uint8_t:
             rng_bound_to_c_uint8_t:
@@ -1700,55 +1700,55 @@ random:
                 #   bound (uint8_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_384b5e895951fe18
                 pcg_mcg_16_rxs_m_8_boundedrand_r:
-                    return: c.pcg_mcg_16_rxs_m_8_boundedrand_r(rng; bound)
+                    return: c.pcg_mcg_16_rxs_m_8_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_16 *)
                 #   bound (uint8_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_58a5d7e9a6f8b73b
                 pcg_mcg_16_xsh_rr_8_boundedrand_r:
-                    return: c.pcg_mcg_16_xsh_rr_8_boundedrand_r(rng; bound)
+                    return: c.pcg_mcg_16_xsh_rr_8_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_16 *)
                 #   bound (uint8_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_1253f0c848c86fef
                 pcg_mcg_16_xsh_rs_8_boundedrand_r:
-                    return: c.pcg_mcg_16_xsh_rs_8_boundedrand_r(rng; bound)
+                    return: c.pcg_mcg_16_xsh_rs_8_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_16 *)
                 #   bound (uint8_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_97bfb1fd1d0e92c1
                 pcg_oneseq_16_rxs_m_8_boundedrand_r:
-                    return: c.pcg_oneseq_16_rxs_m_8_boundedrand_r(rng; bound)
+                    return: c.pcg_oneseq_16_rxs_m_8_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_16 *)
                 #   bound (uint8_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_4edc5709be983b83
                 pcg_oneseq_16_xsh_rr_8_boundedrand_r:
-                    return: c.pcg_oneseq_16_xsh_rr_8_boundedrand_r(rng; bound)
+                    return: c.pcg_oneseq_16_xsh_rr_8_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_16 *)
                 #   bound (uint8_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_34f7bac947f1ce0b
                 pcg_oneseq_16_xsh_rs_8_boundedrand_r:
-                    return: c.pcg_oneseq_16_xsh_rs_8_boundedrand_r(rng; bound)
+                    return: c.pcg_oneseq_16_xsh_rs_8_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_16 *)
                 #   bound (uint8_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_1e5d955c16e22d2a
                 pcg_unique_16_rxs_m_8_boundedrand_r:
-                    return: c.pcg_unique_16_rxs_m_8_boundedrand_r(rng; bound)
+                    return: c.pcg_unique_16_rxs_m_8_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_16 *)
                 #   bound (uint8_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_606957d4d1bf22b4
                 pcg_unique_16_xsh_rr_8_boundedrand_r:
-                    return: c.pcg_unique_16_xsh_rr_8_boundedrand_r(rng; bound)
+                    return: c.pcg_unique_16_xsh_rr_8_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_16 *)
                 #   bound (uint8_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_4231db207c6da996
                 pcg_unique_16_xsh_rs_8_boundedrand_r:
-                    return: c.pcg_unique_16_xsh_rs_8_boundedrand_r(rng; bound)
+                    return: c.pcg_unique_16_xsh_rs_8_boundedrand_r(rng bound)
         ---
         mixed_c_lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386_c_uint16_t:
             rng_bound_to_c_uint16_t:
@@ -1760,55 +1760,55 @@ random:
                 #   bound (uint16_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_c2232d81c13ec2d6
                 pcg_mcg_32_rxs_m_16_boundedrand_r:
-                    return: c.pcg_mcg_32_rxs_m_16_boundedrand_r(rng; bound)
+                    return: c.pcg_mcg_32_rxs_m_16_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_32 *)
                 #   bound (uint16_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_f2a5d2e6d270736a
                 pcg_mcg_32_xsh_rr_16_boundedrand_r:
-                    return: c.pcg_mcg_32_xsh_rr_16_boundedrand_r(rng; bound)
+                    return: c.pcg_mcg_32_xsh_rr_16_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_32 *)
                 #   bound (uint16_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_87bc803d70e66f80
                 pcg_mcg_32_xsh_rs_16_boundedrand_r:
-                    return: c.pcg_mcg_32_xsh_rs_16_boundedrand_r(rng; bound)
+                    return: c.pcg_mcg_32_xsh_rs_16_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_32 *)
                 #   bound (uint16_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_caf983b07d91275e
                 pcg_oneseq_32_rxs_m_16_boundedrand_r:
-                    return: c.pcg_oneseq_32_rxs_m_16_boundedrand_r(rng; bound)
+                    return: c.pcg_oneseq_32_rxs_m_16_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_32 *)
                 #   bound (uint16_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_1ddc73ea577e45cc
                 pcg_oneseq_32_xsh_rr_16_boundedrand_r:
-                    return: c.pcg_oneseq_32_xsh_rr_16_boundedrand_r(rng; bound)
+                    return: c.pcg_oneseq_32_xsh_rr_16_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_32 *)
                 #   bound (uint16_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_3f367bcec7a5febd
                 pcg_oneseq_32_xsh_rs_16_boundedrand_r:
-                    return: c.pcg_oneseq_32_xsh_rs_16_boundedrand_r(rng; bound)
+                    return: c.pcg_oneseq_32_xsh_rs_16_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_32 *)
                 #   bound (uint16_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_d305b0cbd0455956
                 pcg_unique_32_rxs_m_16_boundedrand_r:
-                    return: c.pcg_unique_32_rxs_m_16_boundedrand_r(rng; bound)
+                    return: c.pcg_unique_32_rxs_m_16_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_32 *)
                 #   bound (uint16_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_d41b02514baf51e7
                 pcg_unique_32_xsh_rr_16_boundedrand_r:
-                    return: c.pcg_unique_32_xsh_rr_16_boundedrand_r(rng; bound)
+                    return: c.pcg_unique_32_xsh_rr_16_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_32 *)
                 #   bound (uint16_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_81d93aa7abd3d269
                 pcg_unique_32_xsh_rs_16_boundedrand_r:
-                    return: c.pcg_unique_32_xsh_rs_16_boundedrand_r(rng; bound)
+                    return: c.pcg_unique_32_xsh_rs_16_boundedrand_r(rng bound)
         ---
         mixed_c_lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386_c_uint32_t:
             rng_bound_to_c_uint32_t:
@@ -1820,13 +1820,13 @@ random:
                 #   bound (uint32_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_06cb0d49ee1593be
                 pcg_oneseq_32_rxs_m_xs_32_boundedrand_r:
-                    return: c.pcg_oneseq_32_rxs_m_xs_32_boundedrand_r(rng; bound)
+                    return: c.pcg_oneseq_32_rxs_m_xs_32_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_32 *)
                 #   bound (uint32_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_668eda75048321f9
                 pcg_unique_32_rxs_m_xs_32_boundedrand_r:
-                    return: c.pcg_unique_32_rxs_m_xs_32_boundedrand_r(rng; bound)
+                    return: c.pcg_unique_32_rxs_m_xs_32_boundedrand_r(rng bound)
             ---
             rng_delta_to_void:
                 c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386: rng
@@ -1836,19 +1836,19 @@ random:
                 #   delta (uint32_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_4ba60886e68d39f8
                 pcg_mcg_32_advance_r:
-                    c.pcg_mcg_32_advance_r(rng; delta)
+                    c.pcg_mcg_32_advance_r(rng delta)
                 # Arguments:
                 #   rng (struct pcg_state_32 *)
                 #   delta (uint32_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_bb4ecf84019e8676
                 pcg_oneseq_32_advance_r:
-                    c.pcg_oneseq_32_advance_r(rng; delta)
+                    c.pcg_oneseq_32_advance_r(rng delta)
                 # Arguments:
                 #   rng (struct pcg_state_32 *)
                 #   delta (uint32_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_f540f6cf940007db
                 pcg_unique_32_advance_r:
-                    c.pcg_unique_32_advance_r(rng; delta)
+                    c.pcg_unique_32_advance_r(rng delta)
             ---
             rng_initstate_to_void:
                 c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386: rng
@@ -1858,19 +1858,19 @@ random:
                 #   initstate (uint32_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_ddf27cf90bccb526
                 pcg_mcg_32_srandom_r:
-                    c.pcg_mcg_32_srandom_r(rng; initstate)
+                    c.pcg_mcg_32_srandom_r(rng initstate)
                 # Arguments:
                 #   rng (struct pcg_state_32 *)
                 #   initstate (uint32_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_6399f7e6ea7875bd
                 pcg_oneseq_32_srandom_r:
-                    c.pcg_oneseq_32_srandom_r(rng; initstate)
+                    c.pcg_oneseq_32_srandom_r(rng initstate)
                 # Arguments:
                 #   rng (struct pcg_state_32 *)
                 #   initstate (uint32_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_2f9e73c4eb0ba821
                 pcg_unique_32_srandom_r:
-                    c.pcg_unique_32_srandom_r(rng; initstate)
+                    c.pcg_unique_32_srandom_r(rng initstate)
         ---
         mixed_c_lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde_c_uint32_t:
             rng_bound_to_c_uint32_t:
@@ -1882,73 +1882,73 @@ random:
                 #   bound (uint32_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_bb976145bbab438d
                 pcg_mcg_64_rxs_m_32_boundedrand_r:
-                    return: c.pcg_mcg_64_rxs_m_32_boundedrand_r(rng; bound)
+                    return: c.pcg_mcg_64_rxs_m_32_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_64 *)
                 #   bound (uint32_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_71d47cccf9a07b6f
                 pcg_mcg_64_xsh_rr_32_boundedrand_r:
-                    return: c.pcg_mcg_64_xsh_rr_32_boundedrand_r(rng; bound)
+                    return: c.pcg_mcg_64_xsh_rr_32_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_64 *)
                 #   bound (uint32_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_f11aa83b64a612f3
                 pcg_mcg_64_xsh_rs_32_boundedrand_r:
-                    return: c.pcg_mcg_64_xsh_rs_32_boundedrand_r(rng; bound)
+                    return: c.pcg_mcg_64_xsh_rs_32_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_64 *)
                 #   bound (uint32_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_eff099859e59ff83
                 pcg_mcg_64_xsl_rr_32_boundedrand_r:
-                    return: c.pcg_mcg_64_xsl_rr_32_boundedrand_r(rng; bound)
+                    return: c.pcg_mcg_64_xsl_rr_32_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_64 *)
                 #   bound (uint32_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_94c4431a0cbfb22a
                 pcg_oneseq_64_rxs_m_32_boundedrand_r:
-                    return: c.pcg_oneseq_64_rxs_m_32_boundedrand_r(rng; bound)
+                    return: c.pcg_oneseq_64_rxs_m_32_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_64 *)
                 #   bound (uint32_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_a02c6db75b7a7d7d
                 pcg_oneseq_64_xsh_rr_32_boundedrand_r:
-                    return: c.pcg_oneseq_64_xsh_rr_32_boundedrand_r(rng; bound)
+                    return: c.pcg_oneseq_64_xsh_rr_32_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_64 *)
                 #   bound (uint32_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_cdb85f61eb9afb9b
                 pcg_oneseq_64_xsh_rs_32_boundedrand_r:
-                    return: c.pcg_oneseq_64_xsh_rs_32_boundedrand_r(rng; bound)
+                    return: c.pcg_oneseq_64_xsh_rs_32_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_64 *)
                 #   bound (uint32_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_8f02453f3820eabd
                 pcg_oneseq_64_xsl_rr_32_boundedrand_r:
-                    return: c.pcg_oneseq_64_xsl_rr_32_boundedrand_r(rng; bound)
+                    return: c.pcg_oneseq_64_xsl_rr_32_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_64 *)
                 #   bound (uint32_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_181149d1bb34a207
                 pcg_unique_64_rxs_m_32_boundedrand_r:
-                    return: c.pcg_unique_64_rxs_m_32_boundedrand_r(rng; bound)
+                    return: c.pcg_unique_64_rxs_m_32_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_64 *)
                 #   bound (uint32_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_20bf3fc909614362
                 pcg_unique_64_xsh_rr_32_boundedrand_r:
-                    return: c.pcg_unique_64_xsh_rr_32_boundedrand_r(rng; bound)
+                    return: c.pcg_unique_64_xsh_rr_32_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_64 *)
                 #   bound (uint32_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_eab368e6577f7a93
                 pcg_unique_64_xsh_rs_32_boundedrand_r:
-                    return: c.pcg_unique_64_xsh_rs_32_boundedrand_r(rng; bound)
+                    return: c.pcg_unique_64_xsh_rs_32_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_64 *)
                 #   bound (uint32_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_daea004da0a17b21
                 pcg_unique_64_xsl_rr_32_boundedrand_r:
-                    return: c.pcg_unique_64_xsl_rr_32_boundedrand_r(rng; bound)
+                    return: c.pcg_unique_64_xsl_rr_32_boundedrand_r(rng bound)
         ---
         mixed_c_lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde_c_uint64_t:
             rng_bound_to_c_uint64_t:
@@ -1960,25 +1960,25 @@ random:
                 #   bound (uint64_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_976f47f7cd46e142
                 pcg_oneseq_64_rxs_m_xs_64_boundedrand_r:
-                    return: c.pcg_oneseq_64_rxs_m_xs_64_boundedrand_r(rng; bound)
+                    return: c.pcg_oneseq_64_rxs_m_xs_64_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_64 *)
                 #   bound (uint64_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_90e6cf3d9c7d4335
                 pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r:
-                    return: c.pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r(rng; bound)
+                    return: c.pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_64 *)
                 #   bound (uint64_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_bccbdb40d991011f
                 pcg_unique_64_rxs_m_xs_64_boundedrand_r:
-                    return: c.pcg_unique_64_rxs_m_xs_64_boundedrand_r(rng; bound)
+                    return: c.pcg_unique_64_rxs_m_xs_64_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_64 *)
                 #   bound (uint64_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_21511586ac55e9c2
                 pcg_unique_64_xsl_rr_rr_64_boundedrand_r:
-                    return: c.pcg_unique_64_xsl_rr_rr_64_boundedrand_r(rng; bound)
+                    return: c.pcg_unique_64_xsl_rr_rr_64_boundedrand_r(rng bound)
             ---
             rng_delta_to_void:
                 c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde: rng
@@ -1988,19 +1988,19 @@ random:
                 #   delta (uint64_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_20d8d9d15e88695b
                 pcg_mcg_64_advance_r:
-                    c.pcg_mcg_64_advance_r(rng; delta)
+                    c.pcg_mcg_64_advance_r(rng delta)
                 # Arguments:
                 #   rng (struct pcg_state_64 *)
                 #   delta (uint64_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_96fbdbd062a37cb8
                 pcg_oneseq_64_advance_r:
-                    c.pcg_oneseq_64_advance_r(rng; delta)
+                    c.pcg_oneseq_64_advance_r(rng delta)
                 # Arguments:
                 #   rng (struct pcg_state_64 *)
                 #   delta (uint64_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_39209439ad62d786
                 pcg_unique_64_advance_r:
-                    c.pcg_unique_64_advance_r(rng; delta)
+                    c.pcg_unique_64_advance_r(rng delta)
             ---
             rng_initstate_to_void:
                 c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde: rng
@@ -2010,19 +2010,19 @@ random:
                 #   initstate (uint64_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_a5e7d24f6efa6373
                 pcg_mcg_64_srandom_r:
-                    c.pcg_mcg_64_srandom_r(rng; initstate)
+                    c.pcg_mcg_64_srandom_r(rng initstate)
                 # Arguments:
                 #   rng (struct pcg_state_64 *)
                 #   initstate (uint64_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_e769c4bdb43fd285
                 pcg_oneseq_64_srandom_r:
-                    c.pcg_oneseq_64_srandom_r(rng; initstate)
+                    c.pcg_oneseq_64_srandom_r(rng initstate)
                 # Arguments:
                 #   rng (struct pcg_state_64 *)
                 #   initstate (uint64_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_2701047ef2719977
                 pcg_unique_64_srandom_r:
-                    c.pcg_unique_64_srandom_r(rng; initstate)
+                    c.pcg_unique_64_srandom_r(rng initstate)
         ---
         mixed_c_lmx_numeric_extra_pcg_c_struct_pcg_state_8_ab2afbf123_c_uint8_t:
             rng_bound_to_c_uint8_t:
@@ -2034,7 +2034,7 @@ random:
                 #   bound (uint8_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_b9573cac2996157a
                 pcg_oneseq_8_rxs_m_xs_8_boundedrand_r:
-                    return: c.pcg_oneseq_8_rxs_m_xs_8_boundedrand_r(rng; bound)
+                    return: c.pcg_oneseq_8_rxs_m_xs_8_boundedrand_r(rng bound)
             ---
             rng_delta_to_void:
                 c.lmx_numeric_extra_pcg_c_struct_pcg_state_8_ab2afbf123: rng
@@ -2044,19 +2044,19 @@ random:
                 #   delta (uint8_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_deffe3a4bada7f8c
                 pcg_mcg_8_advance_r:
-                    c.pcg_mcg_8_advance_r(rng; delta)
+                    c.pcg_mcg_8_advance_r(rng delta)
                 # Arguments:
                 #   rng (struct pcg_state_8 *)
                 #   delta (uint8_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_12f80f2164a8f7ef
                 pcg_oneseq_8_advance_r:
-                    c.pcg_oneseq_8_advance_r(rng; delta)
+                    c.pcg_oneseq_8_advance_r(rng delta)
                 # Arguments:
                 #   rng (struct pcg_state_8 *)
                 #   delta (uint8_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_e2a529dfc44bc698
                 pcg_unique_8_advance_r:
-                    c.pcg_unique_8_advance_r(rng; delta)
+                    c.pcg_unique_8_advance_r(rng delta)
             ---
             rng_initstate_to_void:
                 c.lmx_numeric_extra_pcg_c_struct_pcg_state_8_ab2afbf123: rng
@@ -2066,7 +2066,7 @@ random:
                 #   initstate (uint8_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_a56651c32f65409a
                 pcg_mcg_8_srandom_r:
-                    c.pcg_mcg_8_srandom_r(rng; initstate)
+                    c.pcg_mcg_8_srandom_r(rng initstate)
                 # Arguments:
                 #   rng (struct pcg_state_8 *)
                 #   initstate (uint8_t)
@@ -2074,13 +2074,13 @@ random:
                 # users can and should call these functions.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_93920cefc66320a8
                 pcg_oneseq_8_srandom_r:
-                    c.pcg_oneseq_8_srandom_r(rng; initstate)
+                    c.pcg_oneseq_8_srandom_r(rng initstate)
                 # Arguments:
                 #   rng (struct pcg_state_8 *)
                 #   initstate (uint8_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_64d9de1ae5a3d874
                 pcg_unique_8_srandom_r:
-                    c.pcg_unique_8_srandom_r(rng; initstate)
+                    c.pcg_unique_8_srandom_r(rng initstate)
         ---
         mixed_c_lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_128_792efa7b7c_c_pcg128_t:
             rng_bound_to_c_pcg128_t:
@@ -2092,13 +2092,13 @@ random:
                 #   bound (pcg128_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_36fe166bf0766b61
                 pcg_setseq_128_rxs_m_xs_128_boundedrand_r:
-                    return: c.pcg_setseq_128_rxs_m_xs_128_boundedrand_r(rng; bound)
+                    return: c.pcg_setseq_128_rxs_m_xs_128_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_setseq_128 *)
                 #   bound (pcg128_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_a7f1ebc8b6bea40a
                 pcg_setseq_128_xsl_rr_rr_128_boundedrand_r:
-                    return: c.pcg_setseq_128_xsl_rr_rr_128_boundedrand_r(rng; bound)
+                    return: c.pcg_setseq_128_xsl_rr_rr_128_boundedrand_r(rng bound)
             ---
             rng_delta_to_void:
                 c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_128_792efa7b7c: rng
@@ -2108,7 +2108,7 @@ random:
                 #   delta (pcg128_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_fb6f0fc357e43c28
                 pcg_setseq_128_advance_r:
-                    c.pcg_setseq_128_advance_r(rng; delta)
+                    c.pcg_setseq_128_advance_r(rng delta)
         ---
         mixed_c_lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_128_792efa7b7c_c_uint64_t:
             rng_bound_to_c_uint64_t:
@@ -2120,25 +2120,25 @@ random:
                 #   bound (uint64_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_1074f7f1a48f2ea6
                 pcg_setseq_128_rxs_m_64_boundedrand_r:
-                    return: c.pcg_setseq_128_rxs_m_64_boundedrand_r(rng; bound)
+                    return: c.pcg_setseq_128_rxs_m_64_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_setseq_128 *)
                 #   bound (uint64_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_44af70dac4e90a67
                 pcg_setseq_128_xsh_rr_64_boundedrand_r:
-                    return: c.pcg_setseq_128_xsh_rr_64_boundedrand_r(rng; bound)
+                    return: c.pcg_setseq_128_xsh_rr_64_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_setseq_128 *)
                 #   bound (uint64_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_7310bb1a8058bac8
                 pcg_setseq_128_xsh_rs_64_boundedrand_r:
-                    return: c.pcg_setseq_128_xsh_rs_64_boundedrand_r(rng; bound)
+                    return: c.pcg_setseq_128_xsh_rs_64_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_setseq_128 *)
                 #   bound (uint64_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_c58a2a71bd63f583
                 pcg_setseq_128_xsl_rr_64_boundedrand_r:
-                    return: c.pcg_setseq_128_xsl_rr_64_boundedrand_r(rng; bound)
+                    return: c.pcg_setseq_128_xsl_rr_64_boundedrand_r(rng bound)
         ---
         mixed_c_lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_128_792efa7b_c17e92ad965d:
             rng_initstate_initseq_to_void:
@@ -2151,7 +2151,7 @@ random:
                 #   initseq (pcg128_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_4345d1718715cb60
                 pcg_setseq_128_srandom_r:
-                    c.pcg_setseq_128_srandom_r(rng; initstate; initseq)
+                    c.pcg_setseq_128_srandom_r(rng initstate initseq)
         ---
         mixed_c_lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_16_1cd2c8ea5_0d380438ec53:
             rng_initstate_initseq_to_void:
@@ -2164,7 +2164,7 @@ random:
                 #   initseq (uint16_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_9666adc5c84cba8f
                 pcg_setseq_16_srandom_r:
-                    c.pcg_setseq_16_srandom_r(rng; initstate; initseq)
+                    c.pcg_setseq_16_srandom_r(rng initstate initseq)
         ---
         mixed_c_lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_16_1cd2c8ea5a_c_uint16_t:
             rng_bound_to_c_uint16_t:
@@ -2176,7 +2176,7 @@ random:
                 #   bound (uint16_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_3cc90009c1248fae
                 pcg_setseq_16_rxs_m_xs_16_boundedrand_r:
-                    return: c.pcg_setseq_16_rxs_m_xs_16_boundedrand_r(rng; bound)
+                    return: c.pcg_setseq_16_rxs_m_xs_16_boundedrand_r(rng bound)
             ---
             rng_delta_to_void:
                 c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_16_1cd2c8ea5a: rng
@@ -2186,7 +2186,7 @@ random:
                 #   delta (uint16_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_f3b806ff95a1aed8
                 pcg_setseq_16_advance_r:
-                    c.pcg_setseq_16_advance_r(rng; delta)
+                    c.pcg_setseq_16_advance_r(rng delta)
         ---
         mixed_c_lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_16_1cd2c8ea5a_c_uint8_t:
             rng_bound_to_c_uint8_t:
@@ -2198,19 +2198,19 @@ random:
                 #   bound (uint8_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_0f74905c382ddc8b
                 pcg_setseq_16_rxs_m_8_boundedrand_r:
-                    return: c.pcg_setseq_16_rxs_m_8_boundedrand_r(rng; bound)
+                    return: c.pcg_setseq_16_rxs_m_8_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_setseq_16 *)
                 #   bound (uint8_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_d8c302c078c50d78
                 pcg_setseq_16_xsh_rr_8_boundedrand_r:
-                    return: c.pcg_setseq_16_xsh_rr_8_boundedrand_r(rng; bound)
+                    return: c.pcg_setseq_16_xsh_rr_8_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_setseq_16 *)
                 #   bound (uint8_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_1115b67dc4f4daf6
                 pcg_setseq_16_xsh_rs_8_boundedrand_r:
-                    return: c.pcg_setseq_16_xsh_rs_8_boundedrand_r(rng; bound)
+                    return: c.pcg_setseq_16_xsh_rs_8_boundedrand_r(rng bound)
         ---
         mixed_c_lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_32_ab0b1f6cd3_c_uint16_t:
             rng_bound_to_c_uint16_t:
@@ -2222,19 +2222,19 @@ random:
                 #   bound (uint16_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_0977ea334dbdc8bf
                 pcg_setseq_32_rxs_m_16_boundedrand_r:
-                    return: c.pcg_setseq_32_rxs_m_16_boundedrand_r(rng; bound)
+                    return: c.pcg_setseq_32_rxs_m_16_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_setseq_32 *)
                 #   bound (uint16_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_c5525100d130cb68
                 pcg_setseq_32_xsh_rr_16_boundedrand_r:
-                    return: c.pcg_setseq_32_xsh_rr_16_boundedrand_r(rng; bound)
+                    return: c.pcg_setseq_32_xsh_rr_16_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_setseq_32 *)
                 #   bound (uint16_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_c515d2fbd2c59c89
                 pcg_setseq_32_xsh_rs_16_boundedrand_r:
-                    return: c.pcg_setseq_32_xsh_rs_16_boundedrand_r(rng; bound)
+                    return: c.pcg_setseq_32_xsh_rs_16_boundedrand_r(rng bound)
         ---
         mixed_c_lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_32_ab0b1f6cd3_c_uint32_t:
             rng_bound_to_c_uint32_t:
@@ -2246,7 +2246,7 @@ random:
                 #   bound (uint32_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_e60e5e0bff393dff
                 pcg_setseq_32_rxs_m_xs_32_boundedrand_r:
-                    return: c.pcg_setseq_32_rxs_m_xs_32_boundedrand_r(rng; bound)
+                    return: c.pcg_setseq_32_rxs_m_xs_32_boundedrand_r(rng bound)
             ---
             rng_delta_to_void:
                 c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_32_ab0b1f6cd3: rng
@@ -2256,7 +2256,7 @@ random:
                 #   delta (uint32_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_f6815fc60ccf204c
                 pcg_setseq_32_advance_r:
-                    c.pcg_setseq_32_advance_r(rng; delta)
+                    c.pcg_setseq_32_advance_r(rng delta)
         ---
         mixed_c_lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_32_ab0b1f6cd_9414e184db89:
             rng_initstate_initseq_to_void:
@@ -2269,7 +2269,7 @@ random:
                 #   initseq (uint32_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_f18e28abf138b9db
                 pcg_setseq_32_srandom_r:
-                    c.pcg_setseq_32_srandom_r(rng; initstate; initseq)
+                    c.pcg_setseq_32_srandom_r(rng initstate initseq)
         ---
         mixed_c_lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_64_e6c1b0aaf3_c_uint32_t:
             rng_bound_to_c_uint32_t:
@@ -2281,25 +2281,25 @@ random:
                 #   bound (uint32_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_de7fbee6a5ef8cb0
                 pcg_setseq_64_rxs_m_32_boundedrand_r:
-                    return: c.pcg_setseq_64_rxs_m_32_boundedrand_r(rng; bound)
+                    return: c.pcg_setseq_64_rxs_m_32_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_setseq_64 *)
                 #   bound (uint32_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_f0d444d7d4a762b2
                 pcg_setseq_64_xsh_rr_32_boundedrand_r:
-                    return: c.pcg_setseq_64_xsh_rr_32_boundedrand_r(rng; bound)
+                    return: c.pcg_setseq_64_xsh_rr_32_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_setseq_64 *)
                 #   bound (uint32_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_9ecd49ff11f185a4
                 pcg_setseq_64_xsh_rs_32_boundedrand_r:
-                    return: c.pcg_setseq_64_xsh_rs_32_boundedrand_r(rng; bound)
+                    return: c.pcg_setseq_64_xsh_rs_32_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_setseq_64 *)
                 #   bound (uint32_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_1187d13081d675ec
                 pcg_setseq_64_xsl_rr_32_boundedrand_r:
-                    return: c.pcg_setseq_64_xsl_rr_32_boundedrand_r(rng; bound)
+                    return: c.pcg_setseq_64_xsl_rr_32_boundedrand_r(rng bound)
         ---
         mixed_c_lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_64_e6c1b0aaf3_c_uint64_t:
             rng_bound_to_c_uint64_t:
@@ -2311,13 +2311,13 @@ random:
                 #   bound (uint64_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_7f160badbf351733
                 pcg_setseq_64_rxs_m_xs_64_boundedrand_r:
-                    return: c.pcg_setseq_64_rxs_m_xs_64_boundedrand_r(rng; bound)
+                    return: c.pcg_setseq_64_rxs_m_xs_64_boundedrand_r(rng bound)
                 # Arguments:
                 #   rng (struct pcg_state_setseq_64 *)
                 #   bound (uint64_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_6522081f0390abed
                 pcg_setseq_64_xsl_rr_rr_64_boundedrand_r:
-                    return: c.pcg_setseq_64_xsl_rr_rr_64_boundedrand_r(rng; bound)
+                    return: c.pcg_setseq_64_xsl_rr_rr_64_boundedrand_r(rng bound)
             ---
             rng_delta_to_void:
                 c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_64_e6c1b0aaf3: rng
@@ -2327,7 +2327,7 @@ random:
                 #   delta (uint64_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_567e0a12ff144f9b
                 pcg_setseq_64_advance_r:
-                    c.pcg_setseq_64_advance_r(rng; delta)
+                    c.pcg_setseq_64_advance_r(rng delta)
         ---
         mixed_c_lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_64_e6c1b0aaf_6f13ecc9c399:
             rng_initstate_initseq_to_void:
@@ -2340,7 +2340,7 @@ random:
                 #   initseq (uint64_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_46c6b8f65765acb1
                 pcg_setseq_64_srandom_r:
-                    c.pcg_setseq_64_srandom_r(rng; initstate; initseq)
+                    c.pcg_setseq_64_srandom_r(rng initstate initseq)
         ---
         mixed_c_lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_8_c06601654e_c_uint8_t:
             rng_bound_to_c_uint8_t:
@@ -2352,7 +2352,7 @@ random:
                 #   bound (uint8_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_5afe2d7bd8862f41
                 pcg_setseq_8_rxs_m_xs_8_boundedrand_r:
-                    return: c.pcg_setseq_8_rxs_m_xs_8_boundedrand_r(rng; bound)
+                    return: c.pcg_setseq_8_rxs_m_xs_8_boundedrand_r(rng bound)
             ---
             rng_delta_to_void:
                 c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_8_c06601654e: rng
@@ -2362,7 +2362,7 @@ random:
                 #   delta (uint8_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_ba3a420e673fe4d9
                 pcg_setseq_8_advance_r:
-                    c.pcg_setseq_8_advance_r(rng; delta)
+                    c.pcg_setseq_8_advance_r(rng delta)
         ---
         mixed_c_lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_8_c06601654e_c_uint8_t_c_uint8_t:
             rng_initstate_initseq_to_void:
@@ -2375,7 +2375,7 @@ random:
                 #   initseq (uint8_t)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_d93c106b0cf1558c
                 pcg_setseq_8_srandom_r:
-                    c.pcg_setseq_8_srandom_r(rng; initstate; initseq)
+                    c.pcg_setseq_8_srandom_r(rng initstate initseq)
         ---
         mixed_c_pcg128_t_unsigned:
             value_rot:
@@ -2387,7 +2387,7 @@ random:
                 #   rot (unsigned int)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_9c57dc7331564dea
                 pcg_rotr_128:
-                    return: c.pcg_rotr_128(value; rot)
+                    return: c.pcg_rotr_128(value rot)
         ---
         mixed_c_uint16_t_unsigned:
             value_rot:
@@ -2399,7 +2399,7 @@ random:
                 #   rot (unsigned int)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_62d6371796764174
                 pcg_rotr_16:
-                    return: c.pcg_rotr_16(value; rot)
+                    return: c.pcg_rotr_16(value rot)
         ---
         mixed_c_uint32_t_unsigned:
             value_rot:
@@ -2411,7 +2411,7 @@ random:
                 #   rot (unsigned int)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_4f29a9cd2f2ca546
                 pcg_rotr_32:
-                    return: c.pcg_rotr_32(value; rot)
+                    return: c.pcg_rotr_32(value rot)
         ---
         mixed_c_uint64_t_unsigned:
             value_rot:
@@ -2423,7 +2423,7 @@ random:
                 #   rot (unsigned int)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_7249e14e362ba561
                 pcg_rotr_64:
-                    return: c.pcg_rotr_64(value; rot)
+                    return: c.pcg_rotr_64(value rot)
         ---
         mixed_c_uint8_t_unsigned:
             value_rot:
@@ -2436,7 +2436,7 @@ random:
                 # Rotate helper functions.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_4f1b77aa4f1093d9
                 pcg_rotr_8:
-                    return: c.pcg_rotr_8(value; rot)
+                    return: c.pcg_rotr_8(value rot)
         ---
         none:
             empty_to_c_uint32_t:
@@ -2834,7 +2834,7 @@ random:
                 # Result: a random value in the range of [0 .. n-1].
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_544f262ba894999e
                 rand_r:
-                    return: c.SDL_rand_r(state; n)
+                    return: c.SDL_rand_r(state n)
         ---
         none:
             empty_to_c_Uint32:
@@ -2905,13 +2905,13 @@ random:
                 #   i2 (long long int)
                 # Usage and sources: help/base_sobol.md#method-capi_5d89d35b53330372
                 lmx_sobol_i8_max:
-                    return: c.lmx_sobol_i8_max(i1; i2)
+                    return: c.lmx_sobol_i8_max(i1 i2)
                 # Arguments:
                 #   i1 (long long int)
                 #   i2 (long long int)
                 # Usage and sources: help/base_sobol.md#method-capi_c7432dabe4d0b62b
                 lmx_sobol_i8_min:
-                    return: c.lmx_sobol_i8_min(i1; i2)
+                    return: c.lmx_sobol_i8_min(i1 i2)
             ---
             n_to_int:
                 c.lmx_base_sobol_long_long_int_6042f5167c: n
@@ -2968,7 +2968,7 @@ random:
                 #   skip (int)
                 # Usage and sources: help/base_sobol.md#method-capi_a3d3f56dd0689856
                 lmx_sobol_i8_sobol_generate:
-                    return: c.lmx_sobol_i8_sobol_generate(m; n; skip)
+                    return: c.lmx_sobol_i8_sobol_generate(m n skip)
             ---
             m_n_skip_to_ref_float:
                 int: m
@@ -2981,7 +2981,7 @@ random:
                 #   skip (int)
                 # Usage and sources: help/base_sobol.md#method-capi_eaecd999e5c8238f
                 lmx_sobol_i4_sobol_generate:
-                    return: c.lmx_sobol_i4_sobol_generate(m; n; skip)
+                    return: c.lmx_sobol_i4_sobol_generate(m n skip)
             ---
             n:
                 int: n
@@ -3009,7 +3009,7 @@ random:
                 #   seed (int *)
                 # Usage and sources: help/base_sobol.md#method-capi_1fb22e8da2737599
                 lmx_sobol_i8_uniform:
-                    return: c.lmx_sobol_i8_uniform(b; c; seed)
+                    return: c.lmx_sobol_i8_uniform(b c seed)
         ---
         mixed_c_lmx_base_sobol_readonly_char_e1e8393f87_int_int_c_lmx_base_s_830027e3d46c:
             output_filename_m_n_table_to_void:
@@ -3024,7 +3024,7 @@ random:
                 #   table (double [ ])
                 # Usage and sources: help/base_sobol.md#method-capi_31fbb99a05d7ccf8
                 lmx_sobol_r8mat_write:
-                    c.lmx_sobol_r8mat_write(output_filename; m; n; table)
+                    c.lmx_sobol_r8mat_write(output_filename m n table)
         ---
         mixed_int_c_lmx_base_sobol_long_long_int_62532b666f_c_lmx_base_sobol_double_0738b3c8e5:
             dim_num_seed_quasi_to_void:
@@ -3037,7 +3037,7 @@ random:
                 #   quasi (double [ ])
                 # Usage and sources: help/base_sobol.md#method-capi_ecc1af41f18c7ad4
                 lmx_sobol_i8_sobol:
-                    c.lmx_sobol_i8_sobol(dim_num; seed; quasi)
+                    c.lmx_sobol_i8_sobol(dim_num seed quasi)
         ---
         mixed_int_int_ref_int:
             b_c_seed:
@@ -3051,7 +3051,7 @@ random:
                 #   seed (int *)
                 # Usage and sources: help/base_sobol.md#method-capi_1bb9e7eb8ef21eb4
                 lmx_sobol_i4_uniform:
-                    return: c.lmx_sobol_i4_uniform(b; c; seed)
+                    return: c.lmx_sobol_i4_uniform(b c seed)
         ---
         mixed_int_ref_int_c_lmx_base_sobol_float_2198e14e15:
             dim_num_seed_quasi_to_void:
@@ -3064,7 +3064,7 @@ random:
                 #   quasi (float [ ])
                 # Usage and sources: help/base_sobol.md#method-capi_21a3a5887bf50a42
                 lmx_sobol_i4_sobol:
-                    c.lmx_sobol_i4_sobol(dim_num; seed; quasi)
+                    c.lmx_sobol_i4_sobol(dim_num seed quasi)
         ---
         ref_int:
             seed_to_double:
@@ -3128,7 +3128,7 @@ random:
                 #   jump (const uint64_t [ 4 ])
                 # Usage and sources: help/base_xoshiro.md#method-capi_6c3cf423212f5210
                 lmx_rng_jump_n:
-                    c.lmx_rng_jump_n(rng; jump)
+                    c.lmx_rng_jump_n(rng jump)
         ---
         mixed_ref_c_lmx_rng_c_uint64_t:
             rng_seed_to_void:
@@ -3140,7 +3140,7 @@ random:
                 # Seed before first use; SplitMix64 expands any 64-bit seed to a valid state.
                 # Usage and sources: help/base_xoshiro.md#method-capi_57e95fda36331ea3
                 lmx_rng_seed:
-                    c.lmx_rng_seed(rng; seed)
+                    c.lmx_rng_seed(rng seed)
         ---
         mixed_ref_c_lmx_rng_c_uint64_t_c_uint32_t:
             rng_c_e_to_void:
@@ -3153,7 +3153,7 @@ random:
                 #   e (uint32_t)
                 # Usage and sources: help/base_xoshiro.md#method-capi_00e5ef6fcc01711f
                 lmx_rng_jump_ce:
-                    c.lmx_rng_jump_ce(rng; c; e)
+                    c.lmx_rng_jump_ce(rng c e)
         ---
         ref_c_lmx_rng:
             rng_to_c_uint64_t:
@@ -3209,8 +3209,10 @@ random:
         @xoshiro_ref_c_lmx_rng_rng_to_c_uint64_t: lmx_rng_next random\xoshiro\ref_c_lmx_rng\rng_to_c_uint64_t\lmx_rng_next
         @xoshiro_mixed_ref_c_lmx_rng_c_uint64_t_rng_seed_to_void: lmx_rng_seed random\xoshiro\mixed_ref_c_lmx_rng_c_uint64_t\rng_seed_to_void\lmx_rng_seed
         @xoshiro_ref_c_lmx_rng_rng_to_double: lmx_rng_uniform random\xoshiro\ref_c_lmx_rng\rng_to_double\lmx_rng_uniform
+    @random\apr\apr_mixed_ref_c_apr_random_t_ref_c_apr_pool_t_ref_c_apr_crypto_hash_6e0c2aae785c: apr_random_init random\apr\mixed_ref_c_apr_random_t_ref_c_apr_pool_t_ref_c_apr_crypto_hash_t_re_6ba3d9f8a00f\g_p_pool_hash_key_hash_prng_hash_to_void\random_init
     @random\xoshiro\xoshiro_ref_c_lmx_rng_rng_to_double: c99_gsl_rng_uniform random\xoshiro\ref_c_lmx_rng\rng_to_double\c99_gsl_rng_uniform
     @random\apr\apr_ref_c_apr_pool_t_p_to_ref_c_apr_crypto_hash_t: crypto_sha256_new random\apr\ref_c_apr_pool_t\p_to_ref_c_apr_crypto_hash_t\crypto_sha256_new
+    @random\gb\gb_ref_c_gbRandom_r_to_void: gb_random_init random\gb\ref_c_gbRandom\r_to_void\random_init
     @random\ea_libc\ea_libc_none_empty_to_int: lmx_ea_rand random\ea_libc\none\empty_to_int\lmx_ea_rand
     @random\ea_libc\ea_libc_c_lmx_bundles_extra_ea_libc_unsigned_int_deb30ac336_state_to_int: lmx_ea_rand_r random\ea_libc\c_lmx_bundles_extra_ea_libc_unsigned_int_deb30ac336\state_to_int\lmx_ea_rand_r
     @random\ea_libc\ea_libc_unsigned_seed_to_void: lmx_ea_srand random\ea_libc\unsigned\seed_to_void\lmx_ea_srand
@@ -3514,7 +3516,7 @@ random:
     @random\gb\gb_ref_c_gbRandom_r_to_c_u32: random_gen_u32 random\gb\ref_c_gbRandom\r_to_c_u32\random_gen_u32
     @random\gb\gb_ref_c_gbRandom_r_to_c_u32: random_gen_u32_unique random\gb\ref_c_gbRandom\r_to_c_u32\random_gen_u32_unique
     @random\gb\gb_ref_c_gbRandom_r_to_c_u64: random_gen_u64 random\gb\ref_c_gbRandom\r_to_c_u64\random_gen_u64
-    @random\apr\apr_mixed_ref_c_apr_random_t_ref_c_apr_pool_t_ref_c_apr_crypto_hash_6e0c2aae785c: random_init random\apr\mixed_ref_c_apr_random_t_ref_c_apr_pool_t_ref_c_apr_crypto_hash_t_re_6ba3d9f8a00f\g_p_pool_hash_key_hash_prng_hash_to_void\random_init
+    @random\apr\apr_mixed_ref_c_apr_random_t_ref_c_apr_pool_t_ref_c_apr_crypto_hash_6e0c2aae785c: random_init random\apr_random_init
     @random\apr\apr_mixed_ref_c_apr_random_t_ref__c_apr_size_t_g_random_bytes_to_c_apr_status_t: random_insecure_bytes random\apr\mixed_ref_c_apr_random_t_ref__c_apr_size_t\g_random_bytes_to_c_apr_status_t\random_insecure_bytes
     @random\apr\apr_ref_c_apr_random_t_r_to_c_apr_status_t: random_insecure_ready random\apr\ref_c_apr_random_t\r_to_c_apr_status_t\random_insecure_ready
     @random\gb\gb_mixed_ref_c_gbRandom_c_f64_c_f64_r_lower_inc_higher_inc_to_c_f64: random_range_f64 random\gb\mixed_ref_c_gbRandom_c_f64_c_f64\r_lower_inc_higher_inc_to_c_f64\random_range_f64

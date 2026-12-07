@@ -4,14 +4,16 @@ Pinned source version: `v0.7.4`. License: BSD-2-Clause.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_c6d7dccb26ef706d"></a>
 ## `spng_ctx_free`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
 
 ```c
 SPNG_API void spng_ctx_free ( spng_ctx * ctx )
@@ -39,10 +41,10 @@ const char *color_type_str(enum spng_color_type color_type)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
 
-**Call shape:**
+**Call shape [`spng_ctx_free`](../image.lm2#L60897):**
 
 ```lm2
-image\libspng\spng_ctx_free(ctx := input_ctx)
+image\libspng\spng_ctx_free(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -57,9 +59,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `flags` | `int` | Parameter of the source C declaration. |
+| `flags` | `int` | — |
 
 ```c
 SPNG_API spng_ctx * spng_ctx_new ( int flags )
@@ -87,10 +89,10 @@ spng_set_option(ctx, SPNG_ENCODE_TO_BUFFER, 1);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
 
-**Call shape:**
+**Call shape [`spng_ctx_new`](../image.lm2#L60195):**
 
 ```lm2
-image\libspng\spng_ctx_new(flags := input_flags)
+image\libspng\spng_ctx_new(input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -105,10 +107,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `alloc` | `struct spng_alloc *` | Parameter of the source C declaration. |
-| `flags` | `int` | Parameter of the source C declaration. |
+| `alloc` | `c.lmx_graphics_libspng_struct_spng_alloc_65559f71ec` | — |
+| `flags` | `int` | — |
 
 ```c
 SPNG_API spng_ctx * spng_ctx_new2 ( struct spng_alloc * alloc , int flags )
@@ -116,10 +118,10 @@ SPNG_API spng_ctx * spng_ctx_new2 ( struct spng_alloc * alloc , int flags )
 
 **Native result:** `spng_ctx *`.
 
-**Call shape:**
+**Call shape [`spng_ctx_new2`](../image.lm2#L60207):**
 
 ```lm2
-image\libspng\spng_ctx_new2(alloc := input_alloc; flags := input_flags)
+image\libspng\spng_ctx_new2(input_alloc input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -134,9 +136,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
 
 ```c
 SPNG_API int spng_decode_chunks ( spng_ctx * ctx )
@@ -144,10 +146,10 @@ SPNG_API int spng_decode_chunks ( spng_ctx * ctx )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_decode_chunks`](../image.lm2#L60884):**
 
 ```lm2
-image\libspng\spng_decode_chunks(ctx := input_ctx)
+image\libspng\spng_decode_chunks(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -162,13 +164,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `out` | `void *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `fmt` | `int` | Parameter of the source C declaration. |
-| `flags` | `int` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `out` | `@` | — |
+| `len` | `size_t` | — |
+| `fmt` | `int` | — |
+| `flags` | `int` | — |
 
 ```c
 SPNG_API int spng_decode_image ( spng_ctx * ctx , void * out , size_t len , int fmt , int flags )
@@ -198,10 +200,10 @@ if(ret)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
 
-**Call shape:**
+**Call shape [`spng_decode_image`](../image.lm2#L60747):**
 
 ```lm2
-image\libspng\spng_decode_image(ctx := input_ctx; out := input_out; len := input_len; fmt := input_fmt; flags := input_flags)
+image\libspng\spng_decode_image(input_ctx input_out input_len input_fmt input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -214,11 +216,11 @@ Source: [spng.h:465](https://github.com/randy408/libspng/blob/fb768002d428859008
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `out` | `void *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `out` | `@` | — |
+| `len` | `size_t` | — |
 
 ```c
 SPNG_API int spng_decode_row ( spng_ctx * ctx , void * out , size_t len )
@@ -246,10 +248,10 @@ if(ret != SPNG_EOI)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
 
-**Call shape:**
+**Call shape [`spng_decode_row`](../image.lm2#L60720):**
 
 ```lm2
-image\libspng\spng_decode_row(ctx := input_ctx; out := input_out; len := input_len)
+image\libspng\spng_decode_row(input_ctx input_out input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -264,11 +266,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `out` | `void *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `out` | `@` | — |
+| `len` | `size_t` | — |
 
 ```c
 SPNG_API int spng_decode_scanline ( spng_ctx * ctx , void * out , size_t len )
@@ -278,10 +280,10 @@ Progressive decode
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_decode_scanline`](../image.lm2#L60728):**
 
 ```lm2
-image\libspng\spng_decode_scanline(ctx := input_ctx; out := input_out; len := input_len)
+image\libspng\spng_decode_scanline(input_ctx input_out input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -294,11 +296,11 @@ Source: [spng.h:468](https://github.com/randy408/libspng/blob/fb768002d428859008
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `fmt` | `int` | Parameter of the source C declaration. |
-| `len` | `size_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `fmt` | `int` | — |
+| `len` | `@size_t` | — |
 
 ```c
 SPNG_API int spng_decoded_image_size ( spng_ctx * ctx , int fmt , size_t * len )
@@ -326,10 +328,10 @@ if(image == NULL) goto error;
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
 
-**Call shape:**
+**Call shape [`spng_decoded_image_size`](../image.lm2#L60706):**
 
 ```lm2
-image\libspng\spng_decoded_image_size(ctx := input_ctx; fmt := input_fmt; len := input_len)
+image\libspng\spng_decoded_image_size(input_ctx input_fmt input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -344,9 +346,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
 
 ```c
 SPNG_API int spng_encode_chunks ( spng_ctx * ctx )
@@ -354,10 +356,10 @@ SPNG_API int spng_encode_chunks ( spng_ctx * ctx )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_encode_chunks`](../image.lm2#L60889):**
 
 ```lm2
-image\libspng\spng_encode_chunks(ctx := input_ctx)
+image\libspng\spng_encode_chunks(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -372,13 +374,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `img` | `const void *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `fmt` | `int` | Parameter of the source C declaration. |
-| `flags` | `int` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `img` | `c.lmx_graphics_libspng_readonly_void_6e8e2c5dba` | — |
+| `len` | `size_t` | — |
+| `fmt` | `int` | — |
+| `flags` | `int` | — |
 
 ```c
 SPNG_API int spng_encode_image ( spng_ctx * ctx , const void * img , size_t len , int fmt , int flags )
@@ -408,10 +410,10 @@ if(ret)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
 
-**Call shape:**
+**Call shape [`spng_encode_image`](../image.lm2#L60295):**
 
 ```lm2
-image\libspng\spng_encode_image(ctx := input_ctx; img := input_img; len := input_len; fmt := input_fmt; flags := input_flags)
+image\libspng\spng_encode_image(input_ctx input_img input_len input_fmt input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -424,11 +426,11 @@ Source: [spng.h:476](https://github.com/randy408/libspng/blob/fb768002d428859008
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `row` | `const void *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `row` | `c.lmx_graphics_libspng_readonly_void_6e8e2c5dba` | — |
+| `len` | `size_t` | — |
 
 ```c
 SPNG_API int spng_encode_row ( spng_ctx * ctx , const void * row , size_t len )
@@ -436,10 +438,10 @@ SPNG_API int spng_encode_row ( spng_ctx * ctx , const void * row , size_t len )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_encode_row`](../image.lm2#L60262):**
 
 ```lm2
-image\libspng\spng_encode_row(ctx := input_ctx; row := input_row; len := input_len)
+image\libspng\spng_encode_row(input_ctx input_row input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -454,11 +456,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `scanline` | `const void *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `scanline` | `c.lmx_graphics_libspng_readonly_void_6e8e2c5dba` | — |
+| `len` | `size_t` | — |
 
 ```c
 SPNG_API int spng_encode_scanline ( spng_ctx * ctx , const void * scanline , size_t len )
@@ -468,10 +470,10 @@ Progressive encode
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_encode_scanline`](../image.lm2#L60276):**
 
 ```lm2
-image\libspng\spng_encode_scanline(ctx := input_ctx; scanline := input_scanline; len := input_len)
+image\libspng\spng_encode_scanline(input_ctx input_scanline input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -484,10 +486,10 @@ Source: [spng.h:479](https://github.com/randy408/libspng/blob/fb768002d428859008
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `bkgd` | `struct spng_bkgd *` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `bkgd` | `c.lmx_graphics_libspng_struct_spng_bkgd_f0085a28ae` | — |
 
 ```c
 SPNG_API int spng_get_bkgd ( spng_ctx * ctx , struct spng_bkgd * bkgd )
@@ -495,10 +497,10 @@ SPNG_API int spng_get_bkgd ( spng_ctx * ctx , struct spng_bkgd * bkgd )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_get_bkgd`](../image.lm2#L60307):**
 
 ```lm2
-image\libspng\spng_get_bkgd(ctx := input_ctx; bkgd := input_bkgd)
+image\libspng\spng_get_bkgd(input_ctx input_bkgd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -513,10 +515,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `chrm` | `struct spng_chrm *` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `chrm` | `c.lmx_graphics_libspng_struct_spng_chrm_fb484e9445` | — |
 
 ```c
 SPNG_API int spng_get_chrm ( spng_ctx * ctx , struct spng_chrm * chrm )
@@ -524,10 +526,10 @@ SPNG_API int spng_get_chrm ( spng_ctx * ctx , struct spng_chrm * chrm )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_get_chrm`](../image.lm2#L60325):**
 
 ```lm2
-image\libspng\spng_get_chrm(ctx := input_ctx; chrm := input_chrm)
+image\libspng\spng_get_chrm(input_ctx input_chrm)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -542,10 +544,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `chrm_int` | `struct spng_chrm_int *` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `chrm_int` | `c.lmx_graphics_libspng_struct_spng_chrm_int_556bab73ae` | — |
 
 ```c
 SPNG_API int spng_get_chrm_int ( spng_ctx * ctx , struct spng_chrm_int * chrm_int )
@@ -553,10 +555,10 @@ SPNG_API int spng_get_chrm_int ( spng_ctx * ctx , struct spng_chrm_int * chrm_in
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_get_chrm_int`](../image.lm2#L60343):**
 
 ```lm2
-image\libspng\spng_get_chrm_int(ctx := input_ctx; chrm_int := input_chrm_int)
+image\libspng\spng_get_chrm_int(input_ctx input_chrm_int)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -571,11 +573,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `chunk_size` | `size_t *` | Parameter of the source C declaration. |
-| `cache_size` | `size_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `chunk_size` | `@size_t` | — |
+| `cache_size` | `@size_t` | — |
 
 ```c
 SPNG_API int spng_get_chunk_limits ( spng_ctx * ctx , size_t * chunk_size , size_t * cache_size )
@@ -583,10 +585,10 @@ SPNG_API int spng_get_chunk_limits ( spng_ctx * ctx , size_t * chunk_size , size
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_get_chunk_limits`](../image.lm2#L60851):**
 
 ```lm2
-image\libspng\spng_get_chunk_limits(ctx := input_ctx; chunk_size := input_chunk_size; cache_size := input_cache_size)
+image\libspng\spng_get_chunk_limits(input_ctx input_chunk_size input_cache_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -601,10 +603,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `exif` | `struct spng_exif *` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `exif` | `c.lmx_graphics_libspng_struct_spng_exif_cc12ae68ed` | — |
 
 ```c
 SPNG_API int spng_get_exif ( spng_ctx * ctx , struct spng_exif * exif )
@@ -612,10 +614,10 @@ SPNG_API int spng_get_exif ( spng_ctx * ctx , struct spng_exif * exif )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_get_exif`](../image.lm2#L60361):**
 
 ```lm2
-image\libspng\spng_get_exif(ctx := input_ctx; exif := input_exif)
+image\libspng\spng_get_exif(input_ctx input_exif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -630,10 +632,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `gamma` | `double *` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `gamma` | `@double` | — |
 
 ```c
 SPNG_API int spng_get_gama ( spng_ctx * ctx , double * gamma )
@@ -641,10 +643,10 @@ SPNG_API int spng_get_gama ( spng_ctx * ctx , double * gamma )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_get_gama`](../image.lm2#L60823):**
 
 ```lm2
-image\libspng\spng_get_gama(ctx := input_ctx; gamma := input_gamma)
+image\libspng\spng_get_gama(input_ctx input_gamma)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -659,10 +661,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `gama_int` | `uint32_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `gama_int` | `@c.uint32_t` | — |
 
 ```c
 SPNG_API int spng_get_gama_int ( spng_ctx * ctx , uint32_t * gama_int )
@@ -670,10 +672,10 @@ SPNG_API int spng_get_gama_int ( spng_ctx * ctx , uint32_t * gama_int )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_get_gama_int`](../image.lm2#L60785):**
 
 ```lm2
-image\libspng\spng_get_gama_int(ctx := input_ctx; gama_int := input_gama_int)
+image\libspng\spng_get_gama_int(input_ctx input_gama_int)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -688,10 +690,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `hist` | `struct spng_hist *` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `hist` | `c.lmx_graphics_libspng_struct_spng_hist_8ba768fca5` | — |
 
 ```c
 SPNG_API int spng_get_hist ( spng_ctx * ctx , struct spng_hist * hist )
@@ -699,10 +701,10 @@ SPNG_API int spng_get_hist ( spng_ctx * ctx , struct spng_hist * hist )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_get_hist`](../image.lm2#L60379):**
 
 ```lm2
-image\libspng\spng_get_hist(ctx := input_ctx; hist := input_hist)
+image\libspng\spng_get_hist(input_ctx input_hist)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -717,10 +719,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `iccp` | `struct spng_iccp *` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `iccp` | `c.lmx_graphics_libspng_struct_spng_iccp_9ace9384f7` | — |
 
 ```c
 SPNG_API int spng_get_iccp ( spng_ctx * ctx , struct spng_iccp * iccp )
@@ -728,10 +730,10 @@ SPNG_API int spng_get_iccp ( spng_ctx * ctx , struct spng_iccp * iccp )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_get_iccp`](../image.lm2#L60397):**
 
 ```lm2
-image\libspng\spng_get_iccp(ctx := input_ctx; iccp := input_iccp)
+image\libspng\spng_get_iccp(input_ctx input_iccp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -746,10 +748,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `ihdr` | `struct spng_ihdr *` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `ihdr` | `c.lmx_graphics_libspng_struct_spng_ihdr_b740daceab` | — |
 
 ```c
 SPNG_API int spng_get_ihdr ( spng_ctx * ctx , struct spng_ihdr * ihdr )
@@ -777,10 +779,10 @@ if(ret)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
 
-**Call shape:**
+**Call shape [`spng_get_ihdr`](../image.lm2#L60415):**
 
 ```lm2
-image\libspng\spng_get_ihdr(ctx := input_ctx; ihdr := input_ihdr)
+image\libspng\spng_get_ihdr(input_ctx input_ihdr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -795,11 +797,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `width` | `uint32_t *` | Parameter of the source C declaration. |
-| `height` | `uint32_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `width` | `@c.uint32_t` | — |
+| `height` | `@c.uint32_t` | — |
 
 ```c
 SPNG_API int spng_get_image_limits ( spng_ctx * ctx , uint32_t * width , uint32_t * height )
@@ -807,10 +809,10 @@ SPNG_API int spng_get_image_limits ( spng_ctx * ctx , uint32_t * width , uint32_
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_get_image_limits`](../image.lm2#L60799):**
 
 ```lm2
-image\libspng\spng_get_image_limits(ctx := input_ctx; width := input_width; height := input_height)
+image\libspng\spng_get_image_limits(input_ctx input_width input_height)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -825,10 +827,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `offs` | `struct spng_offs *` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `offs` | `c.lmx_graphics_libspng_struct_spng_offs_82d4b67b7d` | — |
 
 ```c
 SPNG_API int spng_get_offs ( spng_ctx * ctx , struct spng_offs * offs )
@@ -838,10 +840,10 @@ Official extensions
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_get_offs`](../image.lm2#L60434):**
 
 ```lm2
-image\libspng\spng_get_offs(ctx := input_ctx; offs := input_offs)
+image\libspng\spng_get_offs(input_ctx input_offs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -854,11 +856,11 @@ Source: [spng.h:502](https://github.com/randy408/libspng/blob/fb768002d428859008
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `option` | `enum spng_option` | Parameter of the source C declaration. |
-| `value` | `int *` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `option` | `c.lmx_graphics_libspng_enum_spng_option_2d0765c816` | — |
+| `value` | `@int` | — |
 
 ```c
 SPNG_API int spng_get_option ( spng_ctx * ctx , enum spng_option option , int * value )
@@ -866,10 +868,10 @@ SPNG_API int spng_get_option ( spng_ctx * ctx , enum spng_option option , int * 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_get_option`](../image.lm2#L60235):**
 
 ```lm2
-image\libspng\spng_get_option(ctx := input_ctx; option := input_option; value := input_value)
+image\libspng\spng_get_option(input_ctx input_option input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -884,10 +886,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `phys` | `struct spng_phys *` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `phys` | `c.lmx_graphics_libspng_struct_spng_phys_d2e6904b41` | — |
 
 ```c
 SPNG_API int spng_get_phys ( spng_ctx * ctx , struct spng_phys * phys )
@@ -895,10 +897,10 @@ SPNG_API int spng_get_phys ( spng_ctx * ctx , struct spng_phys * phys )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_get_phys`](../image.lm2#L60453):**
 
 ```lm2
-image\libspng\spng_get_phys(ctx := input_ctx; phys := input_phys)
+image\libspng\spng_get_phys(input_ctx input_phys)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -913,10 +915,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `plte` | `struct spng_plte *` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `plte` | `c.lmx_graphics_libspng_struct_spng_plte_64f6c18f85` | — |
 
 ```c
 SPNG_API int spng_get_plte ( spng_ctx * ctx , struct spng_plte * plte )
@@ -944,10 +946,10 @@ if(ret && ret != SPNG_ECHUNKAVAIL)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
 
-**Call shape:**
+**Call shape [`spng_get_plte`](../image.lm2#L60471):**
 
 ```lm2
-image\libspng\spng_get_plte(ctx := input_ctx; plte := input_plte)
+image\libspng\spng_get_plte(input_ctx input_plte)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -962,11 +964,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `len` | `size_t *` | Parameter of the source C declaration. |
-| `error` | `int *` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `len` | `@size_t` | — |
+| `error` | `@int` | — |
 
 ```c
 SPNG_API void * spng_get_png_buffer ( spng_ctx * ctx , size_t * len , int * error )
@@ -994,10 +996,10 @@ if(png_buf == NULL)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
 
-**Call shape:**
+**Call shape [`spng_get_png_buffer`](../image.lm2#L60837):**
 
 ```lm2
-image\libspng\spng_get_png_buffer(ctx := input_ctx; len := input_len; error := input_error)
+image\libspng\spng_get_png_buffer(input_ctx input_len input_error)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1012,10 +1014,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `row_info` | `struct spng_row_info *` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `row_info` | `c.lmx_graphics_libspng_struct_spng_row_info_5b5bfca158` | — |
 
 ```c
 SPNG_API int spng_get_row_info ( spng_ctx * ctx , struct spng_row_info * row_info )
@@ -1045,10 +1047,10 @@ if(ret != SPNG_EOI)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
 
-**Call shape:**
+**Call shape [`spng_get_row_info`](../image.lm2#L60490):**
 
 ```lm2
-image\libspng\spng_get_row_info(ctx := input_ctx; row_info := input_row_info)
+image\libspng\spng_get_row_info(input_ctx input_row_info)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1061,10 +1063,10 @@ Source: [spng.h:473](https://github.com/randy408/libspng/blob/fb768002d428859008
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `sbit` | `struct spng_sbit *` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `sbit` | `c.lmx_graphics_libspng_struct_spng_sbit_bef3174d50` | — |
 
 ```c
 SPNG_API int spng_get_sbit ( spng_ctx * ctx , struct spng_sbit * sbit )
@@ -1072,10 +1074,10 @@ SPNG_API int spng_get_sbit ( spng_ctx * ctx , struct spng_sbit * sbit )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_get_sbit`](../image.lm2#L60502):**
 
 ```lm2
-image\libspng\spng_get_sbit(ctx := input_ctx; sbit := input_sbit)
+image\libspng\spng_get_sbit(input_ctx input_sbit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1090,11 +1092,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `splt` | `struct spng_splt *` | Parameter of the source C declaration. |
-| `n_splt` | `uint32_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `splt` | `c.lmx_graphics_libspng_struct_spng_splt_2d4556bea8` | — |
+| `n_splt` | `@c.uint32_t` | — |
 
 ```c
 SPNG_API int spng_get_splt ( spng_ctx * ctx , struct spng_splt * splt , uint32_t * n_splt )
@@ -1102,10 +1104,10 @@ SPNG_API int spng_get_splt ( spng_ctx * ctx , struct spng_splt * splt , uint32_t
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_get_splt`](../image.lm2#L60536):**
 
 ```lm2
-image\libspng\spng_get_splt(ctx := input_ctx; splt := input_splt; n_splt := input_n_splt)
+image\libspng\spng_get_splt(input_ctx input_splt input_n_splt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1120,10 +1122,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `rendering_intent` | `uint8_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `rendering_intent` | `@c.uint8_t` | — |
 
 ```c
 SPNG_API int spng_get_srgb ( spng_ctx * ctx , uint8_t * rendering_intent )
@@ -1131,10 +1133,10 @@ SPNG_API int spng_get_srgb ( spng_ctx * ctx , uint8_t * rendering_intent )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_get_srgb`](../image.lm2#L60811):**
 
 ```lm2
-image\libspng\spng_get_srgb(ctx := input_ctx; rendering_intent := input_rendering_intent)
+image\libspng\spng_get_srgb(input_ctx input_rendering_intent)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1149,11 +1151,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `text` | `struct spng_text *` | Parameter of the source C declaration. |
-| `n_text` | `uint32_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `text` | `c.lmx_graphics_libspng_struct_spng_text_1406e39d71` | — |
+| `n_text` | `@c.uint32_t` | — |
 
 ```c
 SPNG_API int spng_get_text ( spng_ctx * ctx , struct spng_text * text , uint32_t * n_text )
@@ -1181,10 +1183,10 @@ if(ret == SPNG_ECHUNKAVAIL) /* No text chunks in file */
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
 
-**Call shape:**
+**Call shape [`spng_get_text`](../image.lm2#L60564):**
 
 ```lm2
-image\libspng\spng_get_text(ctx := input_ctx; text := input_text; n_text := input_n_text)
+image\libspng\spng_get_text(input_ctx input_text input_n_text)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1199,10 +1201,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `time` | `struct spng_time *` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `time` | `c.lmx_graphics_libspng_struct_spng_time_d8de838f60` | — |
 
 ```c
 SPNG_API int spng_get_time ( spng_ctx * ctx , struct spng_time * time )
@@ -1210,10 +1212,10 @@ SPNG_API int spng_get_time ( spng_ctx * ctx , struct spng_time * time )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_get_time`](../image.lm2#L60576):**
 
 ```lm2
-image\libspng\spng_get_time(ctx := input_ctx; time := input_time)
+image\libspng\spng_get_time(input_ctx input_time)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1228,10 +1230,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `trns` | `struct spng_trns *` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `trns` | `c.lmx_graphics_libspng_struct_spng_trns_0f08a29356` | — |
 
 ```c
 SPNG_API int spng_get_trns ( spng_ctx * ctx , struct spng_trns * trns )
@@ -1239,10 +1241,10 @@ SPNG_API int spng_get_trns ( spng_ctx * ctx , struct spng_trns * trns )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_get_trns`](../image.lm2#L60594):**
 
 ```lm2
-image\libspng\spng_get_trns(ctx := input_ctx; trns := input_trns)
+image\libspng\spng_get_trns(input_ctx input_trns)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1257,11 +1259,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `chunks` | `struct spng_unknown_chunk *` | Parameter of the source C declaration. |
-| `n_chunks` | `uint32_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `chunks` | `c.lmx_graphics_libspng_struct_spng_unknown_chunk_44cc4d77f1` | — |
+| `n_chunks` | `@c.uint32_t` | — |
 
 ```c
 SPNG_API int spng_get_unknown_chunks ( spng_ctx * ctx , struct spng_unknown_chunk * chunks , uint32_t * n_chunks )
@@ -1269,10 +1271,10 @@ SPNG_API int spng_get_unknown_chunks ( spng_ctx * ctx , struct spng_unknown_chun
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_get_unknown_chunks`](../image.lm2#L60614):**
 
 ```lm2
-image\libspng\spng_get_unknown_chunks(ctx := input_ctx; chunks := input_chunks; n_chunks := input_n_chunks)
+image\libspng\spng_get_unknown_chunks(input_ctx input_chunks input_n_chunks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1287,10 +1289,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `bkgd` | `struct spng_bkgd *` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `bkgd` | `c.lmx_graphics_libspng_struct_spng_bkgd_f0085a28ae` | — |
 
 ```c
 SPNG_API int spng_set_bkgd ( spng_ctx * ctx , struct spng_bkgd * bkgd )
@@ -1298,10 +1300,10 @@ SPNG_API int spng_set_bkgd ( spng_ctx * ctx , struct spng_bkgd * bkgd )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_set_bkgd`](../image.lm2#L60313):**
 
 ```lm2
-image\libspng\spng_set_bkgd(ctx := input_ctx; bkgd := input_bkgd)
+image\libspng\spng_set_bkgd(input_ctx input_bkgd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1316,10 +1318,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `chrm` | `struct spng_chrm *` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `chrm` | `c.lmx_graphics_libspng_struct_spng_chrm_fb484e9445` | — |
 
 ```c
 SPNG_API int spng_set_chrm ( spng_ctx * ctx , struct spng_chrm * chrm )
@@ -1327,10 +1329,10 @@ SPNG_API int spng_set_chrm ( spng_ctx * ctx , struct spng_chrm * chrm )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_set_chrm`](../image.lm2#L60331):**
 
 ```lm2
-image\libspng\spng_set_chrm(ctx := input_ctx; chrm := input_chrm)
+image\libspng\spng_set_chrm(input_ctx input_chrm)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1345,10 +1347,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `chrm_int` | `struct spng_chrm_int *` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `chrm_int` | `c.lmx_graphics_libspng_struct_spng_chrm_int_556bab73ae` | — |
 
 ```c
 SPNG_API int spng_set_chrm_int ( spng_ctx * ctx , struct spng_chrm_int * chrm_int )
@@ -1356,10 +1358,10 @@ SPNG_API int spng_set_chrm_int ( spng_ctx * ctx , struct spng_chrm_int * chrm_in
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_set_chrm_int`](../image.lm2#L60349):**
 
 ```lm2
-image\libspng\spng_set_chrm_int(ctx := input_ctx; chrm_int := input_chrm_int)
+image\libspng\spng_set_chrm_int(input_ctx input_chrm_int)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1374,11 +1376,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `chunk_size` | `size_t` | Parameter of the source C declaration. |
-| `cache_size` | `size_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `chunk_size` | `size_t` | — |
+| `cache_size` | `size_t` | — |
 
 ```c
 SPNG_API int spng_set_chunk_limits ( spng_ctx * ctx , size_t chunk_size , size_t cache_size )
@@ -1406,10 +1408,10 @@ ret = spng_get_ihdr(ctx, &ihdr);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
 
-**Call shape:**
+**Call shape [`spng_set_chunk_limits`](../image.lm2#L60865):**
 
 ```lm2
-image\libspng\spng_set_chunk_limits(ctx := input_ctx; chunk_size := input_chunk_size; cache_size := input_cache_size)
+image\libspng\spng_set_chunk_limits(input_ctx input_chunk_size input_cache_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1424,11 +1426,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `critical` | `int` | Parameter of the source C declaration. |
-| `ancillary` | `int` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `critical` | `int` | — |
+| `ancillary` | `int` | — |
 
 ```c
 SPNG_API int spng_set_crc_action ( spng_ctx * ctx , int critical , int ancillary )
@@ -1456,10 +1458,10 @@ spng_set_chunk_limits(ctx, limit, limit);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
 
-**Call shape:**
+**Call shape [`spng_set_crc_action`](../image.lm2#L60692):**
 
 ```lm2
-image\libspng\spng_set_crc_action(ctx := input_ctx; critical := input_critical; ancillary := input_ancillary)
+image\libspng\spng_set_crc_action(input_ctx input_critical input_ancillary)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1474,10 +1476,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `exif` | `struct spng_exif *` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `exif` | `c.lmx_graphics_libspng_struct_spng_exif_cc12ae68ed` | — |
 
 ```c
 SPNG_API int spng_set_exif ( spng_ctx * ctx , struct spng_exif * exif )
@@ -1485,10 +1487,10 @@ SPNG_API int spng_set_exif ( spng_ctx * ctx , struct spng_exif * exif )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_set_exif`](../image.lm2#L60367):**
 
 ```lm2
-image\libspng\spng_set_exif(ctx := input_ctx; exif := input_exif)
+image\libspng\spng_set_exif(input_ctx input_exif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1503,10 +1505,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `gamma` | `double` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `gamma` | `double` | — |
 
 ```c
 SPNG_API int spng_set_gama ( spng_ctx * ctx , double gamma )
@@ -1514,10 +1516,10 @@ SPNG_API int spng_set_gama ( spng_ctx * ctx , double gamma )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_set_gama`](../image.lm2#L60678):**
 
 ```lm2
-image\libspng\spng_set_gama(ctx := input_ctx; gamma := input_gamma)
+image\libspng\spng_set_gama(input_ctx input_gamma)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1532,10 +1534,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `gamma` | `uint32_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `gamma` | `c.uint32_t` | — |
 
 ```c
 SPNG_API int spng_set_gama_int ( spng_ctx * ctx , uint32_t gamma )
@@ -1543,10 +1545,10 @@ SPNG_API int spng_set_gama_int ( spng_ctx * ctx , uint32_t gamma )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_set_gama_int`](../image.lm2#L60640):**
 
 ```lm2
-image\libspng\spng_set_gama_int(ctx := input_ctx; gamma := input_gamma)
+image\libspng\spng_set_gama_int(input_ctx input_gamma)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1561,10 +1563,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `hist` | `struct spng_hist *` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `hist` | `c.lmx_graphics_libspng_struct_spng_hist_8ba768fca5` | — |
 
 ```c
 SPNG_API int spng_set_hist ( spng_ctx * ctx , struct spng_hist * hist )
@@ -1572,10 +1574,10 @@ SPNG_API int spng_set_hist ( spng_ctx * ctx , struct spng_hist * hist )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_set_hist`](../image.lm2#L60385):**
 
 ```lm2
-image\libspng\spng_set_hist(ctx := input_ctx; hist := input_hist)
+image\libspng\spng_set_hist(input_ctx input_hist)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1590,10 +1592,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `iccp` | `struct spng_iccp *` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `iccp` | `c.lmx_graphics_libspng_struct_spng_iccp_9ace9384f7` | — |
 
 ```c
 SPNG_API int spng_set_iccp ( spng_ctx * ctx , struct spng_iccp * iccp )
@@ -1601,10 +1603,10 @@ SPNG_API int spng_set_iccp ( spng_ctx * ctx , struct spng_iccp * iccp )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_set_iccp`](../image.lm2#L60403):**
 
 ```lm2
-image\libspng\spng_set_iccp(ctx := input_ctx; iccp := input_iccp)
+image\libspng\spng_set_iccp(input_ctx input_iccp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1619,10 +1621,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `ihdr` | `struct spng_ihdr *` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `ihdr` | `c.lmx_graphics_libspng_struct_spng_ihdr_b740daceab` | — |
 
 ```c
 SPNG_API int spng_set_ihdr ( spng_ctx * ctx , struct spng_ihdr * ihdr )
@@ -1650,10 +1652,10 @@ ret = spng_encode_image(ctx, image, length, fmt, SPNG_ENCODE_FINALIZE);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
 
-**Call shape:**
+**Call shape [`spng_set_ihdr`](../image.lm2#L60421):**
 
 ```lm2
-image\libspng\spng_set_ihdr(ctx := input_ctx; ihdr := input_ihdr)
+image\libspng\spng_set_ihdr(input_ctx input_ihdr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1668,11 +1670,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `width` | `uint32_t` | Parameter of the source C declaration. |
-| `height` | `uint32_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `width` | `c.uint32_t` | — |
+| `height` | `c.uint32_t` | — |
 
 ```c
 SPNG_API int spng_set_image_limits ( spng_ctx * ctx , uint32_t width , uint32_t height )
@@ -1680,10 +1682,10 @@ SPNG_API int spng_set_image_limits ( spng_ctx * ctx , uint32_t width , uint32_t 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_set_image_limits`](../image.lm2#L60654):**
 
 ```lm2
-image\libspng\spng_set_image_limits(ctx := input_ctx; width := input_width; height := input_height)
+image\libspng\spng_set_image_limits(input_ctx input_width input_height)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1698,10 +1700,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `offs` | `struct spng_offs *` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `offs` | `c.lmx_graphics_libspng_struct_spng_offs_82d4b67b7d` | — |
 
 ```c
 SPNG_API int spng_set_offs ( spng_ctx * ctx , struct spng_offs * offs )
@@ -1711,10 +1713,10 @@ Official extensions
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_set_offs`](../image.lm2#L60441):**
 
 ```lm2
-image\libspng\spng_set_offs(ctx := input_ctx; offs := input_offs)
+image\libspng\spng_set_offs(input_ctx input_offs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1727,11 +1729,11 @@ Source: [spng.h:525](https://github.com/randy408/libspng/blob/fb768002d428859008
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `option` | `enum spng_option` | Parameter of the source C declaration. |
-| `value` | `int` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `option` | `c.lmx_graphics_libspng_enum_spng_option_2d0765c816` | — |
+| `value` | `int` | — |
 
 ```c
 SPNG_API int spng_set_option ( spng_ctx * ctx , enum spng_option option , int value )
@@ -1759,10 +1761,10 @@ ihdr.color_type = color_type;
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
 
-**Call shape:**
+**Call shape [`spng_set_option`](../image.lm2#L60221):**
 
 ```lm2
-image\libspng\spng_set_option(ctx := input_ctx; option := input_option; value := input_value)
+image\libspng\spng_set_option(input_ctx input_option input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1777,10 +1779,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `phys` | `struct spng_phys *` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `phys` | `c.lmx_graphics_libspng_struct_spng_phys_d2e6904b41` | — |
 
 ```c
 SPNG_API int spng_set_phys ( spng_ctx * ctx , struct spng_phys * phys )
@@ -1788,10 +1790,10 @@ SPNG_API int spng_set_phys ( spng_ctx * ctx , struct spng_phys * phys )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_set_phys`](../image.lm2#L60459):**
 
 ```lm2
-image\libspng\spng_set_phys(ctx := input_ctx; phys := input_phys)
+image\libspng\spng_set_phys(input_ctx input_phys)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1806,10 +1808,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `plte` | `struct spng_plte *` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `plte` | `c.lmx_graphics_libspng_struct_spng_plte_64f6c18f85` | — |
 
 ```c
 SPNG_API int spng_set_plte ( spng_ctx * ctx , struct spng_plte * plte )
@@ -1817,10 +1819,10 @@ SPNG_API int spng_set_plte ( spng_ctx * ctx , struct spng_plte * plte )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_set_plte`](../image.lm2#L60477):**
 
 ```lm2
-image\libspng\spng_set_plte(ctx := input_ctx; plte := input_plte)
+image\libspng\spng_set_plte(input_ctx input_plte)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1835,11 +1837,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `buf` | `const void *` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `buf` | `c.lmx_graphics_libspng_readonly_void_6e8e2c5dba` | — |
+| `size` | `size_t` | — |
 
 ```c
 SPNG_API int spng_set_png_buffer ( spng_ctx * ctx , const void * buf , size_t size )
@@ -1847,10 +1849,10 @@ SPNG_API int spng_set_png_buffer ( spng_ctx * ctx , const void * buf , size_t si
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_set_png_buffer`](../image.lm2#L60249):**
 
 ```lm2
-image\libspng\spng_set_png_buffer(ctx := input_ctx; buf := input_buf; size := input_size)
+image\libspng\spng_set_png_buffer(input_ctx input_buf input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1865,10 +1867,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `file` | `FILE *` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `file` | `@c.FILE` | — |
 
 ```c
 SPNG_API int spng_set_png_file ( spng_ctx * ctx , FILE * file )
@@ -1896,10 +1898,10 @@ if(ret)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
 
-**Call shape:**
+**Call shape [`spng_set_png_file`](../image.lm2#L60759):**
 
 ```lm2
-image\libspng\spng_set_png_file(ctx := input_ctx; file := input_file)
+image\libspng\spng_set_png_file(input_ctx input_file)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1914,11 +1916,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `rw_func` | `spng_rw_fn *` | Parameter of the source C declaration. |
-| `user` | `void *` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `rw_func` | `@c.spng_rw_fn` | — |
+| `user` | `@` | — |
 
 ```c
 SPNG_API int spng_set_png_stream ( spng_ctx * ctx , spng_rw_fn * rw_func , void * user )
@@ -1926,10 +1928,10 @@ SPNG_API int spng_set_png_stream ( spng_ctx * ctx , spng_rw_fn * rw_func , void 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_set_png_stream`](../image.lm2#L60773):**
 
 ```lm2
-image\libspng\spng_set_png_stream(ctx := input_ctx; rw_func := input_rw_func; user := input_user)
+image\libspng\spng_set_png_stream(input_ctx input_rw_func input_user)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1944,10 +1946,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `sbit` | `struct spng_sbit *` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `sbit` | `c.lmx_graphics_libspng_struct_spng_sbit_bef3174d50` | — |
 
 ```c
 SPNG_API int spng_set_sbit ( spng_ctx * ctx , struct spng_sbit * sbit )
@@ -1955,10 +1957,10 @@ SPNG_API int spng_set_sbit ( spng_ctx * ctx , struct spng_sbit * sbit )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_set_sbit`](../image.lm2#L60508):**
 
 ```lm2
-image\libspng\spng_set_sbit(ctx := input_ctx; sbit := input_sbit)
+image\libspng\spng_set_sbit(input_ctx input_sbit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1973,11 +1975,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `splt` | `struct spng_splt *` | Parameter of the source C declaration. |
-| `n_splt` | `uint32_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `splt` | `c.lmx_graphics_libspng_struct_spng_splt_2d4556bea8` | — |
+| `n_splt` | `c.uint32_t` | — |
 
 ```c
 SPNG_API int spng_set_splt ( spng_ctx * ctx , struct spng_splt * splt , uint32_t n_splt )
@@ -1985,10 +1987,10 @@ SPNG_API int spng_set_splt ( spng_ctx * ctx , struct spng_splt * splt , uint32_t
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_set_splt`](../image.lm2#L60522):**
 
 ```lm2
-image\libspng\spng_set_splt(ctx := input_ctx; splt := input_splt; n_splt := input_n_splt)
+image\libspng\spng_set_splt(input_ctx input_splt input_n_splt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2003,10 +2005,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `rendering_intent` | `uint8_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `rendering_intent` | `c.uint8_t` | — |
 
 ```c
 SPNG_API int spng_set_srgb ( spng_ctx * ctx , uint8_t rendering_intent )
@@ -2014,10 +2016,10 @@ SPNG_API int spng_set_srgb ( spng_ctx * ctx , uint8_t rendering_intent )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_set_srgb`](../image.lm2#L60666):**
 
 ```lm2
-image\libspng\spng_set_srgb(ctx := input_ctx; rendering_intent := input_rendering_intent)
+image\libspng\spng_set_srgb(input_ctx input_rendering_intent)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2032,11 +2034,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `text` | `struct spng_text *` | Parameter of the source C declaration. |
-| `n_text` | `uint32_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `text` | `c.lmx_graphics_libspng_struct_spng_text_1406e39d71` | — |
+| `n_text` | `c.uint32_t` | — |
 
 ```c
 SPNG_API int spng_set_text ( spng_ctx * ctx , struct spng_text * text , uint32_t n_text )
@@ -2044,10 +2046,10 @@ SPNG_API int spng_set_text ( spng_ctx * ctx , struct spng_text * text , uint32_t
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_set_text`](../image.lm2#L60550):**
 
 ```lm2
-image\libspng\spng_set_text(ctx := input_ctx; text := input_text; n_text := input_n_text)
+image\libspng\spng_set_text(input_ctx input_text input_n_text)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2062,10 +2064,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `time` | `struct spng_time *` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `time` | `c.lmx_graphics_libspng_struct_spng_time_d8de838f60` | — |
 
 ```c
 SPNG_API int spng_set_time ( spng_ctx * ctx , struct spng_time * time )
@@ -2073,10 +2075,10 @@ SPNG_API int spng_set_time ( spng_ctx * ctx , struct spng_time * time )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_set_time`](../image.lm2#L60582):**
 
 ```lm2
-image\libspng\spng_set_time(ctx := input_ctx; time := input_time)
+image\libspng\spng_set_time(input_ctx input_time)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2091,10 +2093,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `trns` | `struct spng_trns *` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `trns` | `c.lmx_graphics_libspng_struct_spng_trns_0f08a29356` | — |
 
 ```c
 SPNG_API int spng_set_trns ( spng_ctx * ctx , struct spng_trns * trns )
@@ -2102,10 +2104,10 @@ SPNG_API int spng_set_trns ( spng_ctx * ctx , struct spng_trns * trns )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_set_trns`](../image.lm2#L60600):**
 
 ```lm2
-image\libspng\spng_set_trns(ctx := input_ctx; trns := input_trns)
+image\libspng\spng_set_trns(input_ctx input_trns)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2120,11 +2122,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `spng_ctx *` | Parameter of the source C declaration. |
-| `chunks` | `struct spng_unknown_chunk *` | Parameter of the source C declaration. |
-| `n_chunks` | `uint32_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.spng_ctx` | — |
+| `chunks` | `c.lmx_graphics_libspng_struct_spng_unknown_chunk_44cc4d77f1` | — |
+| `n_chunks` | `c.uint32_t` | — |
 
 ```c
 SPNG_API int spng_set_unknown_chunks ( spng_ctx * ctx , struct spng_unknown_chunk * chunks , uint32_t n_chunks )
@@ -2132,10 +2134,10 @@ SPNG_API int spng_set_unknown_chunks ( spng_ctx * ctx , struct spng_unknown_chun
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spng_set_unknown_chunks`](../image.lm2#L60628):**
 
 ```lm2
-image\libspng\spng_set_unknown_chunks(ctx := input_ctx; chunks := input_chunks; n_chunks := input_n_chunks)
+image\libspng\spng_set_unknown_chunks(input_ctx input_chunks input_n_chunks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2150,9 +2152,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `err` | `int` | Parameter of the source C declaration. |
+| `err` | `int` | — |
 
 ```c
 SPNG_API const char * spng_strerror ( int err )
@@ -2180,10 +2182,10 @@ void *png_buf = NULL;
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
 
-**Call shape:**
+**Call shape [`spng_strerror`](../image.lm2#L60186):**
 
 ```lm2
-image\libspng\spng_strerror(err := input_err)
+image\libspng\spng_strerror(input_err)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2206,7 +2208,7 @@ SPNG_API const char * spng_version_string ( void )
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`spng_version_string`](../image.lm2#L60874):**
 
 ```lm2
 image\libspng\spng_version_string()

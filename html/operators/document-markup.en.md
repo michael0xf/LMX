@@ -10,11 +10,11 @@ Group: `document\markup`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| ezXML | [Help](../../docs/core_catalog/bindings/documents_ezxml.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L61863) | Parse XML into trees with borrowed attribute/text strings. |
-| Gumbo | [Help](../../docs/core_catalog/bindings/documents_gumbo.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L62123) | HTML5 document parsing and bounded string/vector helpers. |
-| MD4C | [Help](../../docs/core_catalog/bindings/documents_md4c.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L62295) | Markdown parsing through synchronous block, span and text callbacks. |
-| yxml | [Help](../../docs/core_catalog/bindings/documents_yxml.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L62340) | Parse XML one byte at a time with caller-owned parser and stack storage. |
-| Expat | [Help](../../docs/core_catalog/bindings/xlsxio_expat.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L60866) | Streaming XML parsing with handlers for elements with attributes and character data. |
+| ezXML | [Help](../../docs/core_catalog/bindings/documents_ezxml.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L61867) | Parse XML into trees with borrowed attribute/text strings. |
+| Gumbo | [Help](../../docs/core_catalog/bindings/documents_gumbo.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L62127) | HTML5 document parsing and bounded string/vector helpers. |
+| MD4C | [Help](../../docs/core_catalog/bindings/documents_md4c.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L62299) | Markdown parsing through synchronous block, span and text callbacks. |
+| yxml | [Help](../../docs/core_catalog/bindings/documents_yxml.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L62344) | Parse XML one byte at a time with caller-owned parser and stack storage. |
+| Expat | [Help](../../docs/core_catalog/bindings/xlsxio_expat.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L60870) | Streaming XML parsing with handlers for elements with attributes and character data. |
 
 ## Contents
 
@@ -34,12 +34,12 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 | `len`, `isFinal`, `s`, `buffer`, `text`, `size`, `buffer_length`, `userdata` | An input-text chunk and byte length; isFinal ends the Expat stream. MD4C delivers HTML output chunks to process_output with userdata. |
 | `encoding`, `namespaceSeparator`, `handler`, `memsuite` | Event callbacks and their state, encoding and Expat’s namespace-name separator. Memsuite supplies compatible parser allocators. |
 
-- [`document\markup\XML_ExternalEntityParserCreate`](../../docs/core_catalog/bindings/document.lm2#L61452)
+- [`document\markup\XML_ExternalEntityParserCreate`](../../docs/core_catalog/bindings/document.lm2#L61456)
 
-  **Call shape:**
+  **Call shape [`XML_ExternalEntityParserCreate`](../../docs/core_catalog/bindings/document.lm2#L61456):**
 
   ```lm2
-  document\markup\expat\XML_ExternalEntityParserCreate(parser := input_parser; context := input_context; encoding := input_encoding)
+  document\markup\expat\XML_ExternalEntityParserCreate(input_parser input_context input_encoding)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -48,12 +48,12 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_c0746902cd2ae0dd).
 
-- [`document\markup\XML_Parse`](../../docs/core_catalog/bindings/document.lm2#L61468)
+- [`document\markup\XML_Parse`](../../docs/core_catalog/bindings/document.lm2#L61472)
 
-  **Call shape:**
+  **Call shape [`XML_Parse`](../../docs/core_catalog/bindings/document.lm2#L61472):**
 
   ```lm2
-  document\markup\expat\XML_Parse(parser := input_parser; s := input_s; len := input_len; isFinal := input_isFinal)
+  document\markup\expat\XML_Parse(input_parser input_s input_len input_isFinal)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -62,12 +62,12 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_05824a9ffe42e3ee).
 
-- [`document\markup\XML_Parse64`](../../docs/core_catalog/bindings/document.lm2#L61484)
+- [`document\markup\XML_Parse64`](../../docs/core_catalog/bindings/document.lm2#L61488)
 
-  **Call shape:**
+  **Call shape [`XML_Parse64`](../../docs/core_catalog/bindings/document.lm2#L61488):**
 
   ```lm2
-  document\markup\expat\XML_Parse64(parser := input_parser; s := input_s; len := input_len; isFinal := input_isFinal)
+  document\markup\expat\XML_Parse64(input_parser input_s input_len input_isFinal)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -76,12 +76,12 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_5e8706ef1c7c4a01).
 
-- [`document\markup\XML_ParseBuffer`](../../docs/core_catalog/bindings/document.lm2#L61568)
+- [`document\markup\XML_ParseBuffer`](../../docs/core_catalog/bindings/document.lm2#L61572)
 
-  **Call shape:**
+  **Call shape [`XML_ParseBuffer`](../../docs/core_catalog/bindings/document.lm2#L61572):**
 
   ```lm2
-  document\markup\expat\XML_ParseBuffer(parser := input_parser; len := input_len; isFinal := input_isFinal)
+  document\markup\expat\XML_ParseBuffer(input_parser input_len input_isFinal)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -90,7 +90,7 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_0b4f821583baddb2).
 
-- [`document\markup\XML_ParseBuffer64`](../../docs/core_catalog/bindings/document.lm2#L61661)
+- [`document\markup\XML_ParseBuffer64`](../../docs/core_catalog/bindings/document.lm2#L61665)
 
   **Upstream usage excerpt:**
 
@@ -112,11 +112,19 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
 
+  **Call shape [`XML_ParseBuffer64`](../../docs/core_catalog/bindings/document.lm2#L61665):**
+
+  ```lm2
+  document\markup\expat\XML_ParseBuffer64(input_parser input_len input_isFinal)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [expat.h:804](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L804) · [elements.c:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/elements.c#L107)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_49d7a904d935c5d9).
 
-- [`document\markup\XML_ParserCreate`](../../docs/core_catalog/bindings/document.lm2#L60972)
+- [`document\markup\XML_ParserCreate`](../../docs/core_catalog/bindings/document.lm2#L60976)
 
   **Upstream usage excerpt:**
 
@@ -138,16 +146,24 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
 
+  **Call shape [`XML_ParserCreate`](../../docs/core_catalog/bindings/document.lm2#L60976):**
+
+  ```lm2
+  document\markup\expat\XML_ParserCreate(input_encoding)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [expat.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L262) · [elements.c:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/elements.c#L77)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_4ee9f74c4d42665e).
 
-- [`document\markup\XML_ParserCreateNS`](../../docs/core_catalog/bindings/document.lm2#L61673)
+- [`document\markup\XML_ParserCreateNS`](../../docs/core_catalog/bindings/document.lm2#L61677)
 
-  **Call shape:**
+  **Call shape [`XML_ParserCreateNS`](../../docs/core_catalog/bindings/document.lm2#L61677):**
 
   ```lm2
-  document\markup\expat\XML_ParserCreateNS(encoding := input_encoding; namespaceSeparator := input_namespaceSeparator)
+  document\markup\expat\XML_ParserCreateNS(input_encoding input_namespaceSeparator)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -156,12 +172,12 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_86661bd30cfac284).
 
-- [`document\markup\XML_ParserCreate_MM`](../../docs/core_catalog/bindings/document.lm2#L61687)
+- [`document\markup\XML_ParserCreate_MM`](../../docs/core_catalog/bindings/document.lm2#L61691)
 
-  **Call shape:**
+  **Call shape [`XML_ParserCreate_MM`](../../docs/core_catalog/bindings/document.lm2#L61691):**
 
   ```lm2
-  document\markup\expat\XML_ParserCreate_MM(encoding := input_encoding; memsuite := input_memsuite; namespaceSeparator := input_namespaceSeparator)
+  document\markup\expat\XML_ParserCreate_MM(input_encoding input_memsuite input_namespaceSeparator)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -170,7 +186,7 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_62bc54b9f78c93c4).
 
-- [`document\markup\XML_ParserFree`](../../docs/core_catalog/bindings/document.lm2#L60947)
+- [`document\markup\XML_ParserFree`](../../docs/core_catalog/bindings/document.lm2#L60951)
 
   **Upstream usage excerpt:**
 
@@ -192,16 +208,24 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
 
+  **Call shape [`XML_ParserFree`](../../docs/core_catalog/bindings/document.lm2#L60951):**
+
+  ```lm2
+  document\markup\expat\XML_ParserFree(input_parser)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [expat.h:1031](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1031) · [elements.c:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/elements.c#L93)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_f0c0f3421de2450d).
 
-- [`document\markup\XML_ParserReset`](../../docs/core_catalog/bindings/document.lm2#L61427)
+- [`document\markup\XML_ParserReset`](../../docs/core_catalog/bindings/document.lm2#L61431)
 
-  **Call shape:**
+  **Call shape [`XML_ParserReset`](../../docs/core_catalog/bindings/document.lm2#L61431):**
 
   ```lm2
-  document\markup\expat\XML_ParserReset(parser := input_parser; encoding := input_encoding)
+  document\markup\expat\XML_ParserReset(input_parser input_encoding)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -210,12 +234,12 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_4d8855cb3ef63ed4).
 
-- [`document\markup\XML_ResumeParser`](../../docs/core_catalog/bindings/document.lm2#L60892)
+- [`document\markup\XML_ResumeParser`](../../docs/core_catalog/bindings/document.lm2#L60896)
 
-  **Call shape:**
+  **Call shape [`XML_ResumeParser`](../../docs/core_catalog/bindings/document.lm2#L60896):**
 
   ```lm2
-  document\markup\expat\XML_ResumeParser(parser := input_parser)
+  document\markup\expat\XML_ResumeParser(input_parser)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -224,12 +248,12 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_fb0a37ff6a66a134).
 
-- [`document\markup\XML_SetReparseDeferralEnabled`](../../docs/core_catalog/bindings/document.lm2#L60995)
+- [`document\markup\XML_SetReparseDeferralEnabled`](../../docs/core_catalog/bindings/document.lm2#L60999)
 
-  **Call shape:**
+  **Call shape [`XML_SetReparseDeferralEnabled`](../../docs/core_catalog/bindings/document.lm2#L60999):**
 
   ```lm2
-  document\markup\expat\XML_SetReparseDeferralEnabled(parser := input_parser; enabled := input_enabled)
+  document\markup\expat\XML_SetReparseDeferralEnabled(input_parser input_enabled)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -238,12 +262,12 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_8bf773e1af9d9c4d).
 
-- [`document\markup\XML_SetUnparsedEntityDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61297)
+- [`document\markup\XML_SetUnparsedEntityDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61301)
 
-  **Call shape:**
+  **Call shape [`XML_SetUnparsedEntityDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61301):**
 
   ```lm2
-  document\markup\expat\XML_SetUnparsedEntityDeclHandler(parser := input_parser; handler := input_handler)
+  document\markup\expat\XML_SetUnparsedEntityDeclHandler(input_parser input_handler)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -252,7 +276,7 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_5ea75af69220e706).
 
-- [`document\markup\XML_StopParser`](../../docs/core_catalog/bindings/document.lm2#L61006)
+- [`document\markup\XML_StopParser`](../../docs/core_catalog/bindings/document.lm2#L61010)
 
   **Upstream usage excerpt:**
 
@@ -274,16 +298,24 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
 
+  **Call shape [`XML_StopParser`](../../docs/core_catalog/bindings/document.lm2#L61010):**
+
+  ```lm2
+  document\markup\expat\XML_StopParser(input_parser input_resumable)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [expat.h:838](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L838) · [element_declarations.c:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/element_declarations.c#L185)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_0295af201fc02376).
 
-- [`document\markup\XML_UseParserAsHandlerArg`](../../docs/core_catalog/bindings/document.lm2#L60952)
+- [`document\markup\XML_UseParserAsHandlerArg`](../../docs/core_catalog/bindings/document.lm2#L60956)
 
-  **Call shape:**
+  **Call shape [`XML_UseParserAsHandlerArg`](../../docs/core_catalog/bindings/document.lm2#L60956):**
 
   ```lm2
-  document\markup\expat\XML_UseParserAsHandlerArg(parser := input_parser)
+  document\markup\expat\XML_UseParserAsHandlerArg(input_parser)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -292,14 +324,14 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_e8720628062353ae).
 
-- [`document\markup\ezxml_parse_fd`](../../docs/core_catalog/bindings/document.lm2#L61934)
+- [`document\markup\ezxml_parse_fd`](../../docs/core_catalog/bindings/document.lm2#L61938)
 
   A wrapper for ezxml_parse_str() that accepts a file descriptor. First attempts to mem map the file. Failing that, reads the file into memory. Returns NULL on failure.
 
-  **Call shape:**
+  **Call shape [`ezxml_parse_fd`](../../docs/core_catalog/bindings/document.lm2#L61938):**
 
   ```lm2
-  document\markup\ezxml\ezxml_parse_fd(fd := input_fd)
+  document\markup\ezxml\ezxml_parse_fd(input_fd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -308,14 +340,14 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_e05c0ef009c8dde9).
 
-- [`document\markup\ezxml_parse_file`](../../docs/core_catalog/bindings/document.lm2#L61912)
+- [`document\markup\ezxml_parse_file`](../../docs/core_catalog/bindings/document.lm2#L61916)
 
   a wrapper for ezxml_parse_fd() that accepts a file name
 
-  **Call shape:**
+  **Call shape [`ezxml_parse_file`](../../docs/core_catalog/bindings/document.lm2#L61916):**
 
   ```lm2
-  document\markup\ezxml\ezxml_parse_file(file := input_file)
+  document\markup\ezxml\ezxml_parse_file(input_file)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -324,14 +356,14 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_465a455d60beba97).
 
-- [`document\markup\ezxml_parse_fp`](../../docs/core_catalog/bindings/document.lm2#L62084)
+- [`document\markup\ezxml_parse_fp`](../../docs/core_catalog/bindings/document.lm2#L62088)
 
   Wrapper for ezxml_parse_str() that accepts a file stream. Reads the entire stream into memory and then parses it. For xml files, use ezxml_parse_file() or ezxml_parse_fd()
 
-  **Call shape:**
+  **Call shape [`ezxml_parse_fp`](../../docs/core_catalog/bindings/document.lm2#L62088):**
 
   ```lm2
-  document\markup\ezxml\ezxml_parse_fp(fp := input_fp)
+  document\markup\ezxml\ezxml_parse_fp(input_fp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -340,14 +372,14 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_1db9d26b8a0fa878).
 
-- [`document\markup\ezxml_parse_str`](../../docs/core_catalog/bindings/document.lm2#L62072)
+- [`document\markup\ezxml_parse_str`](../../docs/core_catalog/bindings/document.lm2#L62076)
 
   Given a string of xml data and its length, parses it and creates an ezxml structure. For efficiency, modifies the data by adding null terminators and decoding ampersand sequences. If you don't want this, copy the data and pass in the copy. Returns NULL on failure.
 
-  **Call shape:**
+  **Call shape [`ezxml_parse_str`](../../docs/core_catalog/bindings/document.lm2#L62076):**
 
   ```lm2
-  document\markup\ezxml\ezxml_parse_str(s := input_s; len := input_len)
+  document\markup\ezxml\ezxml_parse_str(input_s input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -356,14 +388,14 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_fda3a8e750816438).
 
-- [`document\markup\gumbo_parse`](../../docs/core_catalog/bindings/document.lm2#L62178)
+- [`document\markup\gumbo_parse`](../../docs/core_catalog/bindings/document.lm2#L62182)
 
   Parses a buffer of UTF8 text into an GumboNode parse tree. The buffer must live at least as long as the parse tree, as some fields (eg. original_text) point directly into the original buffer.
 
-  **Call shape:**
+  **Call shape [`gumbo_parse`](../../docs/core_catalog/bindings/document.lm2#L62182):**
 
   ```lm2
-  document\markup\gumbo\gumbo_parse(buffer := input_buffer)
+  document\markup\gumbo\gumbo_parse(input_buffer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -372,7 +404,7 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_c9ebbb232ddc24bc).
 
-- [`document\markup\gumbo_parse_with_options`](../../docs/core_catalog/bindings/document.lm2#L62204)
+- [`document\markup\gumbo_parse_with_options`](../../docs/core_catalog/bindings/document.lm2#L62208)
 
   Extended version of gumbo_parse that takes an explicit options structure, buffer, and length.
 
@@ -395,18 +427,26 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN. Source prerequisites: HTML-файл пользователя.
 
+  **Call shape [`gumbo_parse_with_options`](../../docs/core_catalog/bindings/document.lm2#L62208):**
+
+  ```lm2
+  document\markup\gumbo\gumbo_parse_with_options(input_options input_buffer input_buffer_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [gumbo.h:657](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L657) · [gumbo.h:661](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L661)
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_53d532c4109be566).
 
-- [`document\markup\md_parse`](../../docs/core_catalog/bindings/document.lm2#L62333)
+- [`document\markup\md_parse`](../../docs/core_catalog/bindings/document.lm2#L62337)
 
   Parse the Markdown document stored in the string 'text' of size 'size'. The parser provides callbacks to be called during the parsing so the caller can render the document on the screen or convert the Markdown to another format.
 
-  **Call shape:**
+  **Call shape [`md_parse`](../../docs/core_catalog/bindings/document.lm2#L62337):**
 
   ```lm2
-  document\markup\md4c\md_parse(text := input_text; size := input_size; parser := input_parser; userdata := input_userdata)
+  document\markup\md4c\md_parse(input_text input_size input_parser input_userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -415,12 +455,12 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_md4c.md#method-capi_30bf1b1fd3228f1f).
 
-- [`document\markup\yxml_parse`](../../docs/core_catalog/bindings/document.lm2#L62365)
+- [`document\markup\yxml_parse`](../../docs/core_catalog/bindings/document.lm2#L62369)
 
-  **Call shape:**
+  **Call shape [`yxml_parse`](../../docs/core_catalog/bindings/document.lm2#L62369):**
 
   ```lm2
-  document\markup\yxml\yxml_parse(arg1 := input_arg1; arg2 := input_arg2)
+  document\markup\yxml\yxml_parse(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -445,7 +485,7 @@ Examples:
         @: userdata
         return: int
         run:
-            return: document\markup\md_parse(text := text; size := size; parser := parser; userdata := userdata)
+            return: document\markup\md_parse(text size parser userdata)
 ```
 
 Native inputs of this example:
@@ -486,9 +526,9 @@ An ezXML tree supports finding or adding child elements. Expat reports attribute
 | `xml`, `parser` | The selected library’s parser or parsed document. Options configures Gumbo and is also used when releasing output. |
 | `name`, `off` | An ezXML element/attribute name/value, same-name child index and insertion target; off specifies text position for insertion. |
 
-- [`document\markup\XML_GetFeatureList`](../../docs/core_catalog/bindings/document.lm2#L61704)
+- [`document\markup\XML_GetFeatureList`](../../docs/core_catalog/bindings/document.lm2#L61708)
 
-  **Call shape:**
+  **Call shape [`XML_GetFeatureList`](../../docs/core_catalog/bindings/document.lm2#L61708):**
 
   ```lm2
   document\markup\expat\XML_GetFeatureList()
@@ -500,12 +540,12 @@ An ezXML tree supports finding or adding child elements. Expat reports attribute
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_11b025eec4a97283).
 
-- [`document\markup\XML_SetAttlistDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L60983)
+- [`document\markup\XML_SetAttlistDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L60987)
 
-  **Call shape:**
+  **Call shape [`XML_SetAttlistDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L60987):**
 
   ```lm2
-  document\markup\expat\XML_SetAttlistDeclHandler(parser := input_parser; attdecl := input_attdecl)
+  document\markup\expat\XML_SetAttlistDeclHandler(input_parser input_attdecl)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -514,14 +554,14 @@ An ezXML tree supports finding or adding child elements. Expat reports attribute
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_e8787e17092ed803).
 
-- [`document\markup\ezxml_add_child`](../../docs/core_catalog/bindings/document.lm2#L62030)
+- [`document\markup\ezxml_add_child`](../../docs/core_catalog/bindings/document.lm2#L62034)
 
   Adds a child tag. off is the offset of the child tag relative to the start of the parent tag's character content. Returns the child tag.
 
-  **Call shape:**
+  **Call shape [`ezxml_add_child`](../../docs/core_catalog/bindings/document.lm2#L62034):**
 
   ```lm2
-  document\markup\ezxml\ezxml_add_child(xml := input_xml; name := input_name; off := input_off)
+  document\markup\ezxml\ezxml_add_child(input_xml input_name input_off)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -530,14 +570,14 @@ An ezXML tree supports finding or adding child elements. Expat reports attribute
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_5e5993d402406093).
 
-- [`document\markup\ezxml_child`](../../docs/core_catalog/bindings/document.lm2#L61974)
+- [`document\markup\ezxml_child`](../../docs/core_catalog/bindings/document.lm2#L61978)
 
   returns the first child tag (one level deeper) with the given name or NULL if not found
 
-  **Call shape:**
+  **Call shape [`ezxml_child`](../../docs/core_catalog/bindings/document.lm2#L61978):**
 
   ```lm2
-  document\markup\ezxml\ezxml_child(xml := input_xml; name := input_name)
+  document\markup\ezxml\ezxml_child(input_xml input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -559,12 +599,12 @@ Expat handlers receive parsing events, while position and error queries describe
 | `handler`, `start`, `end`, `userData`, `encodingHandlerData`, `arg`, `encoding` | Event callbacks and their state, encoding and Expat’s namespace-name separator. Memsuite supplies compatible parser allocators. |
 | `property`, `value`, `activationThresholdBytes`, `maximumAmplificationFactor`, `hash_salt`, `entropy`, `parsing`, `do_nst` | A parser property/value, amplification limit, hash salt and DTD/namespace settings. ThresholdBytes counts input bytes. |
 
-- [`document\markup\XML_DefaultCurrent`](../../docs/core_catalog/bindings/document.lm2#L60942)
+- [`document\markup\XML_DefaultCurrent`](../../docs/core_catalog/bindings/document.lm2#L60946)
 
-  **Call shape:**
+  **Call shape [`XML_DefaultCurrent`](../../docs/core_catalog/bindings/document.lm2#L60946):**
 
   ```lm2
-  document\markup\expat\XML_DefaultCurrent(parser := input_parser)
+  document\markup\expat\XML_DefaultCurrent(input_parser)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -573,12 +613,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_5e236de9a4cbdf48).
 
-- [`document\markup\XML_SetAllocTrackerActivationThreshold`](../../docs/core_catalog/bindings/document.lm2#L61508)
+- [`document\markup\XML_SetAllocTrackerActivationThreshold`](../../docs/core_catalog/bindings/document.lm2#L61512)
 
-  **Call shape:**
+  **Call shape [`XML_SetAllocTrackerActivationThreshold`](../../docs/core_catalog/bindings/document.lm2#L61512):**
 
   ```lm2
-  document\markup\expat\XML_SetAllocTrackerActivationThreshold(parser := input_parser; activationThresholdBytes := input_activationThresholdBytes)
+  document\markup\expat\XML_SetAllocTrackerActivationThreshold(input_parser input_activationThresholdBytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -587,12 +627,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_a767b61602670e98).
 
-- [`document\markup\XML_SetAllocTrackerMaximumAmplification`](../../docs/core_catalog/bindings/document.lm2#L61526)
+- [`document\markup\XML_SetAllocTrackerMaximumAmplification`](../../docs/core_catalog/bindings/document.lm2#L61530)
 
-  **Call shape:**
+  **Call shape [`XML_SetAllocTrackerMaximumAmplification`](../../docs/core_catalog/bindings/document.lm2#L61530):**
 
   ```lm2
-  document\markup\expat\XML_SetAllocTrackerMaximumAmplification(parser := input_parser; maximumAmplificationFactor := input_maximumAmplificationFactor)
+  document\markup\expat\XML_SetAllocTrackerMaximumAmplification(input_parser input_maximumAmplificationFactor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -601,12 +641,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_2592bf059f378030).
 
-- [`document\markup\XML_SetBase`](../../docs/core_catalog/bindings/document.lm2#L61416)
+- [`document\markup\XML_SetBase`](../../docs/core_catalog/bindings/document.lm2#L61420)
 
-  **Call shape:**
+  **Call shape [`XML_SetBase`](../../docs/core_catalog/bindings/document.lm2#L61420):**
 
   ```lm2
-  document\markup\expat\XML_SetBase(parser := input_parser; base := input_base)
+  document\markup\expat\XML_SetBase(input_parser input_base)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -615,12 +655,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_aaffce21d516dc3e).
 
-- [`document\markup\XML_SetBillionLaughsAttackProtectionActivationThreshold`](../../docs/core_catalog/bindings/document.lm2#L61514)
+- [`document\markup\XML_SetBillionLaughsAttackProtectionActivationThreshold`](../../docs/core_catalog/bindings/document.lm2#L61518)
 
-  **Call shape:**
+  **Call shape [`XML_SetBillionLaughsAttackProtectionActivationThreshold`](../../docs/core_catalog/bindings/document.lm2#L61518):**
 
   ```lm2
-  document\markup\expat\XML_SetBillionLaughsAttackProtectionActivationThreshold(parser := input_parser; activationThresholdBytes := input_activationThresholdBytes)
+  document\markup\expat\XML_SetBillionLaughsAttackProtectionActivationThreshold(input_parser input_activationThresholdBytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -629,12 +669,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_48901735b112caa2).
 
-- [`document\markup\XML_SetBillionLaughsAttackProtectionMaximumAmplification`](../../docs/core_catalog/bindings/document.lm2#L61532)
+- [`document\markup\XML_SetBillionLaughsAttackProtectionMaximumAmplification`](../../docs/core_catalog/bindings/document.lm2#L61536)
 
-  **Call shape:**
+  **Call shape [`XML_SetBillionLaughsAttackProtectionMaximumAmplification`](../../docs/core_catalog/bindings/document.lm2#L61536):**
 
   ```lm2
-  document\markup\expat\XML_SetBillionLaughsAttackProtectionMaximumAmplification(parser := input_parser; maximumAmplificationFactor := input_maximumAmplificationFactor)
+  document\markup\expat\XML_SetBillionLaughsAttackProtectionMaximumAmplification(input_parser input_maximumAmplificationFactor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -643,12 +683,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_40989275a185221d).
 
-- [`document\markup\XML_SetCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L61201)
+- [`document\markup\XML_SetCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L61205)
 
-  **Call shape:**
+  **Call shape [`XML_SetCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L61205):**
 
   ```lm2
-  document\markup\expat\XML_SetCdataSectionHandler(parser := input_parser; start := input_start; end := input_end)
+  document\markup\expat\XML_SetCdataSectionHandler(input_parser input_start input_end)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -657,12 +697,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_728d60d2550eb950).
 
-- [`document\markup\XML_SetCharacterDataHandler`](../../docs/core_catalog/bindings/document.lm2#L61028)
+- [`document\markup\XML_SetCharacterDataHandler`](../../docs/core_catalog/bindings/document.lm2#L61032)
 
-  **Call shape:**
+  **Call shape [`XML_SetCharacterDataHandler`](../../docs/core_catalog/bindings/document.lm2#L61032):**
 
   ```lm2
-  document\markup\expat\XML_SetCharacterDataHandler(parser := input_parser; handler := input_handler)
+  document\markup\expat\XML_SetCharacterDataHandler(input_parser input_handler)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -671,12 +711,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_c6799fae3f8c5fa1).
 
-- [`document\markup\XML_SetCommentHandler`](../../docs/core_catalog/bindings/document.lm2#L61039)
+- [`document\markup\XML_SetCommentHandler`](../../docs/core_catalog/bindings/document.lm2#L61043)
 
-  **Call shape:**
+  **Call shape [`XML_SetCommentHandler`](../../docs/core_catalog/bindings/document.lm2#L61043):**
 
   ```lm2
-  document\markup\expat\XML_SetCommentHandler(parser := input_parser; handler := input_handler)
+  document\markup\expat\XML_SetCommentHandler(input_parser input_handler)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -685,12 +725,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_be0afb9d2301c46f).
 
-- [`document\markup\XML_SetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L61050)
+- [`document\markup\XML_SetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L61054)
 
-  **Call shape:**
+  **Call shape [`XML_SetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L61054):**
 
   ```lm2
-  document\markup\expat\XML_SetDefaultHandler(parser := input_parser; handler := input_handler)
+  document\markup\expat\XML_SetDefaultHandler(input_parser input_handler)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -699,12 +739,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_dd25818782d71bf5).
 
-- [`document\markup\XML_SetDefaultHandlerExpand`](../../docs/core_catalog/bindings/document.lm2#L61056)
+- [`document\markup\XML_SetDefaultHandlerExpand`](../../docs/core_catalog/bindings/document.lm2#L61060)
 
-  **Call shape:**
+  **Call shape [`XML_SetDefaultHandlerExpand`](../../docs/core_catalog/bindings/document.lm2#L61060):**
 
   ```lm2
-  document\markup\expat\XML_SetDefaultHandlerExpand(parser := input_parser; handler := input_handler)
+  document\markup\expat\XML_SetDefaultHandlerExpand(input_parser input_handler)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -713,12 +753,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_1336f1937a8971c3).
 
-- [`document\markup\XML_SetDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61225)
+- [`document\markup\XML_SetDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61229)
 
-  **Call shape:**
+  **Call shape [`XML_SetDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61229):**
 
   ```lm2
-  document\markup\expat\XML_SetDoctypeDeclHandler(parser := input_parser; start := input_start; end := input_end)
+  document\markup\expat\XML_SetDoctypeDeclHandler(input_parser input_start input_end)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -727,7 +767,7 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_7ebb3ba4a5a246bc).
 
-- [`document\markup\XML_SetElementDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61067)
+- [`document\markup\XML_SetElementDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61071)
 
   **Upstream usage excerpt:**
 
@@ -749,11 +789,19 @@ Expat handlers receive parsing events, while position and error queries describe
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
 
+  **Call shape [`XML_SetElementDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61071):**
+
+  ```lm2
+  document\markup\expat\XML_SetElementDeclHandler(input_parser input_eldecl)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [expat.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L219) · [element_declarations.c:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/element_declarations.c#L200)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_3bfa2aea74fd02d2).
 
-- [`document\markup\XML_SetElementHandler`](../../docs/core_catalog/bindings/document.lm2#L61249)
+- [`document\markup\XML_SetElementHandler`](../../docs/core_catalog/bindings/document.lm2#L61253)
 
   **Upstream usage excerpt:**
 
@@ -775,16 +823,24 @@ Expat handlers receive parsing events, while position and error queries describe
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
 
+  **Call shape [`XML_SetElementHandler`](../../docs/core_catalog/bindings/document.lm2#L61253):**
+
+  ```lm2
+  document\markup\expat\XML_SetElementHandler(input_parser input_start input_end)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [expat.h:579](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L579) · [elements.c:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/elements.c#L87)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_2e2aa41854eb3787).
 
-- [`document\markup\XML_SetEncoding`](../../docs/core_catalog/bindings/document.lm2#L61438)
+- [`document\markup\XML_SetEncoding`](../../docs/core_catalog/bindings/document.lm2#L61442)
 
-  **Call shape:**
+  **Call shape [`XML_SetEncoding`](../../docs/core_catalog/bindings/document.lm2#L61442):**
 
   ```lm2
-  document\markup\expat\XML_SetEncoding(parser := input_parser; encoding := input_encoding)
+  document\markup\expat\XML_SetEncoding(input_parser input_encoding)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -793,12 +849,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_f6690b77df546973).
 
-- [`document\markup\XML_SetEndCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L61078)
+- [`document\markup\XML_SetEndCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L61082)
 
-  **Call shape:**
+  **Call shape [`XML_SetEndCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L61082):**
 
   ```lm2
-  document\markup\expat\XML_SetEndCdataSectionHandler(parser := input_parser; end := input_end)
+  document\markup\expat\XML_SetEndCdataSectionHandler(input_parser input_end)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -807,12 +863,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_dee98d1c89ec874d).
 
-- [`document\markup\XML_SetEndDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61089)
+- [`document\markup\XML_SetEndDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61093)
 
-  **Call shape:**
+  **Call shape [`XML_SetEndDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61093):**
 
   ```lm2
-  document\markup\expat\XML_SetEndDoctypeDeclHandler(parser := input_parser; end := input_end)
+  document\markup\expat\XML_SetEndDoctypeDeclHandler(input_parser input_end)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -821,12 +877,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_a6c38536e31815c5).
 
-- [`document\markup\XML_SetEndElementHandler`](../../docs/core_catalog/bindings/document.lm2#L61100)
+- [`document\markup\XML_SetEndElementHandler`](../../docs/core_catalog/bindings/document.lm2#L61104)
 
-  **Call shape:**
+  **Call shape [`XML_SetEndElementHandler`](../../docs/core_catalog/bindings/document.lm2#L61104):**
 
   ```lm2
-  document\markup\expat\XML_SetEndElementHandler(parser := input_parser; handler := input_handler)
+  document\markup\expat\XML_SetEndElementHandler(input_parser input_handler)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -835,12 +891,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_0d0ec409060bdff5).
 
-- [`document\markup\XML_SetEndNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61111)
+- [`document\markup\XML_SetEndNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61115)
 
-  **Call shape:**
+  **Call shape [`XML_SetEndNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61115):**
 
   ```lm2
-  document\markup\expat\XML_SetEndNamespaceDeclHandler(parser := input_parser; end := input_end)
+  document\markup\expat\XML_SetEndNamespaceDeclHandler(input_parser input_end)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -849,12 +905,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_484ddf04e0aaf05d).
 
-- [`document\markup\XML_SetEntityDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61122)
+- [`document\markup\XML_SetEntityDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61126)
 
-  **Call shape:**
+  **Call shape [`XML_SetEntityDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61126):**
 
   ```lm2
-  document\markup\expat\XML_SetEntityDeclHandler(parser := input_parser; handler := input_handler)
+  document\markup\expat\XML_SetEntityDeclHandler(input_parser input_handler)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -863,12 +919,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_965075ee6f9785fd).
 
-- [`document\markup\XML_SetExternalEntityRefHandler`](../../docs/core_catalog/bindings/document.lm2#L61133)
+- [`document\markup\XML_SetExternalEntityRefHandler`](../../docs/core_catalog/bindings/document.lm2#L61137)
 
-  **Call shape:**
+  **Call shape [`XML_SetExternalEntityRefHandler`](../../docs/core_catalog/bindings/document.lm2#L61137):**
 
   ```lm2
-  document\markup\expat\XML_SetExternalEntityRefHandler(parser := input_parser; handler := input_handler)
+  document\markup\expat\XML_SetExternalEntityRefHandler(input_parser input_handler)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -877,12 +933,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_b25eff3919e44acf).
 
-- [`document\markup\XML_SetExternalEntityRefHandlerArg`](../../docs/core_catalog/bindings/document.lm2#L61579)
+- [`document\markup\XML_SetExternalEntityRefHandlerArg`](../../docs/core_catalog/bindings/document.lm2#L61583)
 
-  **Call shape:**
+  **Call shape [`XML_SetExternalEntityRefHandlerArg`](../../docs/core_catalog/bindings/document.lm2#L61583):**
 
   ```lm2
-  document\markup\expat\XML_SetExternalEntityRefHandlerArg(parser := input_parser; arg := input_arg)
+  document\markup\expat\XML_SetExternalEntityRefHandlerArg(input_parser input_arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -895,18 +951,18 @@ Expat handlers receive parsing events, while position and error queries describe
 
   DEPRECATED since Expat 2.8.0.
 
-  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Call form `XML_SetHashSalt`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
   Source: [xmlparse.c:2309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/xmlparse.c#L2309) · [expat.h:934](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L934)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_e3adcb4782dc1a7e).
 
-- [`document\markup\XML_SetHashSalt16Bytes`](../../docs/core_catalog/bindings/document.lm2#L61496)
+- [`document\markup\XML_SetHashSalt16Bytes`](../../docs/core_catalog/bindings/document.lm2#L61500)
 
-  **Call shape:**
+  **Call shape [`XML_SetHashSalt16Bytes`](../../docs/core_catalog/bindings/document.lm2#L61500):**
 
   ```lm2
-  document\markup\expat\XML_SetHashSalt16Bytes(parser := input_parser; entropy := input_entropy)
+  document\markup\expat\XML_SetHashSalt16Bytes(input_parser input_entropy)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -915,12 +971,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_b6cc821d0286eb16).
 
-- [`document\markup\XML_SetNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61273)
+- [`document\markup\XML_SetNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61277)
 
-  **Call shape:**
+  **Call shape [`XML_SetNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61277):**
 
   ```lm2
-  document\markup\expat\XML_SetNamespaceDeclHandler(parser := input_parser; start := input_start; end := input_end)
+  document\markup\expat\XML_SetNamespaceDeclHandler(input_parser input_start input_end)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -929,12 +985,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_b250b4e07ab4975a).
 
-- [`document\markup\XML_SetNotStandaloneHandler`](../../docs/core_catalog/bindings/document.lm2#L61144)
+- [`document\markup\XML_SetNotStandaloneHandler`](../../docs/core_catalog/bindings/document.lm2#L61148)
 
-  **Call shape:**
+  **Call shape [`XML_SetNotStandaloneHandler`](../../docs/core_catalog/bindings/document.lm2#L61148):**
 
   ```lm2
-  document\markup\expat\XML_SetNotStandaloneHandler(parser := input_parser; handler := input_handler)
+  document\markup\expat\XML_SetNotStandaloneHandler(input_parser input_handler)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -943,12 +999,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_efdc3dc869b1a84d).
 
-- [`document\markup\XML_SetNotationDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61155)
+- [`document\markup\XML_SetNotationDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61159)
 
-  **Call shape:**
+  **Call shape [`XML_SetNotationDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61159):**
 
   ```lm2
-  document\markup\expat\XML_SetNotationDeclHandler(parser := input_parser; handler := input_handler)
+  document\markup\expat\XML_SetNotationDeclHandler(input_parser input_handler)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -957,12 +1013,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_ce7de13d8d9cda3a).
 
-- [`document\markup\XML_SetParamEntityParsing`](../../docs/core_catalog/bindings/document.lm2#L61320)
+- [`document\markup\XML_SetParamEntityParsing`](../../docs/core_catalog/bindings/document.lm2#L61324)
 
-  **Call shape:**
+  **Call shape [`XML_SetParamEntityParsing`](../../docs/core_catalog/bindings/document.lm2#L61324):**
 
   ```lm2
-  document\markup\expat\XML_SetParamEntityParsing(parser := input_parser; parsing := input_parsing)
+  document\markup\expat\XML_SetParamEntityParsing(input_parser input_parsing)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -971,12 +1027,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_62c9b326f1331e78).
 
-- [`document\markup\XML_SetProcessingInstructionHandler`](../../docs/core_catalog/bindings/document.lm2#L61166)
+- [`document\markup\XML_SetProcessingInstructionHandler`](../../docs/core_catalog/bindings/document.lm2#L61170)
 
-  **Call shape:**
+  **Call shape [`XML_SetProcessingInstructionHandler`](../../docs/core_catalog/bindings/document.lm2#L61170):**
 
   ```lm2
-  document\markup\expat\XML_SetProcessingInstructionHandler(parser := input_parser; handler := input_handler)
+  document\markup\expat\XML_SetProcessingInstructionHandler(input_parser input_handler)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -985,12 +1041,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_eabd178e02e3e11f).
 
-- [`document\markup\XML_SetPropertyBool`](../../docs/core_catalog/bindings/document.lm2#L61334)
+- [`document\markup\XML_SetPropertyBool`](../../docs/core_catalog/bindings/document.lm2#L61338)
 
-  **Call shape:**
+  **Call shape [`XML_SetPropertyBool`](../../docs/core_catalog/bindings/document.lm2#L61338):**
 
   ```lm2
-  document\markup\expat\XML_SetPropertyBool(parser := input_parser; property := input_property; value := input_value)
+  document\markup\expat\XML_SetPropertyBool(input_parser input_property input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -999,12 +1055,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_f7993c84d3164ab8).
 
-- [`document\markup\XML_SetPropertyDouble`](../../docs/core_catalog/bindings/document.lm2#L61362)
+- [`document\markup\XML_SetPropertyDouble`](../../docs/core_catalog/bindings/document.lm2#L61366)
 
-  **Call shape:**
+  **Call shape [`XML_SetPropertyDouble`](../../docs/core_catalog/bindings/document.lm2#L61366):**
 
   ```lm2
-  document\markup\expat\XML_SetPropertyDouble(parser := input_parser; property := input_property; value := input_value)
+  document\markup\expat\XML_SetPropertyDouble(input_parser input_property input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1013,12 +1069,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_47372c1b3b48b66b).
 
-- [`document\markup\XML_SetPropertyUInt64`](../../docs/core_catalog/bindings/document.lm2#L61348)
+- [`document\markup\XML_SetPropertyUInt64`](../../docs/core_catalog/bindings/document.lm2#L61352)
 
-  **Call shape:**
+  **Call shape [`XML_SetPropertyUInt64`](../../docs/core_catalog/bindings/document.lm2#L61352):**
 
   ```lm2
-  document\markup\expat\XML_SetPropertyUInt64(parser := input_parser; property := input_property; value := input_value)
+  document\markup\expat\XML_SetPropertyUInt64(input_parser input_property input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1027,12 +1083,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_b64ff9a5959b8413).
 
-- [`document\markup\XML_SetReturnNSTriplet`](../../docs/core_catalog/bindings/document.lm2#L61543)
+- [`document\markup\XML_SetReturnNSTriplet`](../../docs/core_catalog/bindings/document.lm2#L61547)
 
-  **Call shape:**
+  **Call shape [`XML_SetReturnNSTriplet`](../../docs/core_catalog/bindings/document.lm2#L61547):**
 
   ```lm2
-  document\markup\expat\XML_SetReturnNSTriplet(parser := input_parser; do_nst := input_do_nst)
+  document\markup\expat\XML_SetReturnNSTriplet(input_parser input_do_nst)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1041,12 +1097,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_1eeb86dc0a90d0ba).
 
-- [`document\markup\XML_SetSkippedEntityHandler`](../../docs/core_catalog/bindings/document.lm2#L61177)
+- [`document\markup\XML_SetSkippedEntityHandler`](../../docs/core_catalog/bindings/document.lm2#L61181)
 
-  **Call shape:**
+  **Call shape [`XML_SetSkippedEntityHandler`](../../docs/core_catalog/bindings/document.lm2#L61181):**
 
   ```lm2
-  document\markup\expat\XML_SetSkippedEntityHandler(parser := input_parser; handler := input_handler)
+  document\markup\expat\XML_SetSkippedEntityHandler(input_parser input_handler)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1055,12 +1111,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_ffeabc04a4a77d5b).
 
-- [`document\markup\XML_SetStartCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L61188)
+- [`document\markup\XML_SetStartCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L61192)
 
-  **Call shape:**
+  **Call shape [`XML_SetStartCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L61192):**
 
   ```lm2
-  document\markup\expat\XML_SetStartCdataSectionHandler(parser := input_parser; start := input_start)
+  document\markup\expat\XML_SetStartCdataSectionHandler(input_parser input_start)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1069,12 +1125,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_08500afb4606471b).
 
-- [`document\markup\XML_SetStartDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61212)
+- [`document\markup\XML_SetStartDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61216)
 
-  **Call shape:**
+  **Call shape [`XML_SetStartDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61216):**
 
   ```lm2
-  document\markup\expat\XML_SetStartDoctypeDeclHandler(parser := input_parser; start := input_start)
+  document\markup\expat\XML_SetStartDoctypeDeclHandler(input_parser input_start)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1083,12 +1139,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_854408799efbcc16).
 
-- [`document\markup\XML_SetStartElementHandler`](../../docs/core_catalog/bindings/document.lm2#L61236)
+- [`document\markup\XML_SetStartElementHandler`](../../docs/core_catalog/bindings/document.lm2#L61240)
 
-  **Call shape:**
+  **Call shape [`XML_SetStartElementHandler`](../../docs/core_catalog/bindings/document.lm2#L61240):**
 
   ```lm2
-  document\markup\expat\XML_SetStartElementHandler(parser := input_parser; handler := input_handler)
+  document\markup\expat\XML_SetStartElementHandler(input_parser input_handler)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1097,12 +1153,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_28d1d33903a48ba3).
 
-- [`document\markup\XML_SetStartNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61260)
+- [`document\markup\XML_SetStartNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61264)
 
-  **Call shape:**
+  **Call shape [`XML_SetStartNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61264):**
 
   ```lm2
-  document\markup\expat\XML_SetStartNamespaceDeclHandler(parser := input_parser; start := input_start)
+  document\markup\expat\XML_SetStartNamespaceDeclHandler(input_parser input_start)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1111,12 +1167,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_a8d752857e97365f).
 
-- [`document\markup\XML_SetUnknownEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L61286)
+- [`document\markup\XML_SetUnknownEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L61290)
 
-  **Call shape:**
+  **Call shape [`XML_SetUnknownEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L61290):**
 
   ```lm2
-  document\markup\expat\XML_SetUnknownEncodingHandler(parser := input_parser; handler := input_handler; encodingHandlerData := input_encodingHandlerData)
+  document\markup\expat\XML_SetUnknownEncodingHandler(input_parser input_handler input_encodingHandlerData)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1125,7 +1181,7 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_ffa691af2a3a42cc).
 
-- [`document\markup\XML_SetUserData`](../../docs/core_catalog/bindings/document.lm2#L61599)
+- [`document\markup\XML_SetUserData`](../../docs/core_catalog/bindings/document.lm2#L61603)
 
   **Upstream usage excerpt:**
 
@@ -1147,16 +1203,24 @@ Expat handlers receive parsing events, while position and error queries describe
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
 
+  **Call shape [`XML_SetUserData`](../../docs/core_catalog/bindings/document.lm2#L61603):**
+
+  ```lm2
+  document\markup\expat\XML_SetUserData(input_parser input_userData)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [expat.h:706](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L706) · [elements.c:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/elements.c#L86)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_80fe0daacd35fea2).
 
-- [`document\markup\XML_SetXmlDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61308)
+- [`document\markup\XML_SetXmlDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61312)
 
-  **Call shape:**
+  **Call shape [`XML_SetXmlDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61312):**
 
   ```lm2
-  document\markup\expat\XML_SetXmlDeclHandler(parser := input_parser; xmldecl := input_xmldecl)
+  document\markup\expat\XML_SetXmlDeclHandler(input_parser input_xmldecl)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1165,12 +1229,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_ef0ebe7d44df20aa).
 
-- [`document\markup\XML_UseForeignDTD`](../../docs/core_catalog/bindings/document.lm2#L61017)
+- [`document\markup\XML_UseForeignDTD`](../../docs/core_catalog/bindings/document.lm2#L61021)
 
-  **Call shape:**
+  **Call shape [`XML_UseForeignDTD`](../../docs/core_catalog/bindings/document.lm2#L61021):**
 
   ```lm2
-  document\markup\expat\XML_UseForeignDTD(parser := input_parser; useDTD := input_useDTD)
+  document\markup\expat\XML_UseForeignDTD(input_parser input_useDTD)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1186,7 +1250,7 @@ Expat handlers receive parsing events, while position and error queries describe
 | `parser` | The selected library’s parser or parsed document. Options configures Gumbo and is also used when releasing output. |
 | `code`, `status` | An error code to describe as text, or storage for the current XML_ParsingStatus. |
 
-- [`document\markup\XML_ErrorString`](../../docs/core_catalog/bindings/document.lm2#L60962)
+- [`document\markup\XML_ErrorString`](../../docs/core_catalog/bindings/document.lm2#L60966)
 
   **Upstream usage excerpt:**
 
@@ -1208,13 +1272,21 @@ Expat handlers receive parsing events, while position and error queries describe
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
 
+  **Call shape [`XML_ErrorString`](../../docs/core_catalog/bindings/document.lm2#L60966):**
+
+  ```lm2
+  document\markup\expat\XML_ErrorString(input_code)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [expat.h:1035](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1035) · [elements.c:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/elements.c#L110)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_47aa5b7890ac2eb4).
 
-- [`document\markup\XML_ExpatVersion`](../../docs/core_catalog/bindings/document.lm2#L61712)
+- [`document\markup\XML_ExpatVersion`](../../docs/core_catalog/bindings/document.lm2#L61716)
 
-  **Call shape:**
+  **Call shape [`XML_ExpatVersion`](../../docs/core_catalog/bindings/document.lm2#L61716):**
 
   ```lm2
   document\markup\expat\XML_ExpatVersion()
@@ -1226,9 +1298,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_580f9c57f65d092f).
 
-- [`document\markup\XML_ExpatVersionInfo`](../../docs/core_catalog/bindings/document.lm2#L61696)
+- [`document\markup\XML_ExpatVersionInfo`](../../docs/core_catalog/bindings/document.lm2#L61700)
 
-  **Call shape:**
+  **Call shape [`XML_ExpatVersionInfo`](../../docs/core_catalog/bindings/document.lm2#L61700):**
 
   ```lm2
   document\markup\expat\XML_ExpatVersionInfo()
@@ -1244,18 +1316,18 @@ Expat handlers receive parsing events, while position and error queries describe
 
   DEPRECATED since Expat 2.9.0.
 
-  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Call form `XML_GetCurrentByteCount`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
   Source: [xmlparse.c:2969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/xmlparse.c#L2969) · [expat.h:987](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L987)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_3c8b73831a16ce0a).
 
-- [`document\markup\XML_GetCurrentByteCount64`](../../docs/core_catalog/bindings/document.lm2#L60910)
+- [`document\markup\XML_GetCurrentByteCount64`](../../docs/core_catalog/bindings/document.lm2#L60914)
 
-  **Call shape:**
+  **Call shape [`XML_GetCurrentByteCount64`](../../docs/core_catalog/bindings/document.lm2#L60914):**
 
   ```lm2
-  document\markup\expat\XML_GetCurrentByteCount64(parser := input_parser)
+  document\markup\expat\XML_GetCurrentByteCount64(input_parser)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1268,18 +1340,18 @@ Expat handlers receive parsing events, while position and error queries describe
 
   DEPRECATED since Expat 2.9.0.
 
-  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Call form `XML_GetCurrentByteIndex`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
   Source: [xmlparse.c:2948](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/xmlparse.c#L2948) · [expat.h:979](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L979)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_2e5126f02e2cb4ea).
 
-- [`document\markup\XML_GetCurrentByteIndex64`](../../docs/core_catalog/bindings/document.lm2#L60874)
+- [`document\markup\XML_GetCurrentByteIndex64`](../../docs/core_catalog/bindings/document.lm2#L60878)
 
-  **Call shape:**
+  **Call shape [`XML_GetCurrentByteIndex64`](../../docs/core_catalog/bindings/document.lm2#L60878):**
 
   ```lm2
-  document\markup\expat\XML_GetCurrentByteIndex64(parser := input_parser)
+  document\markup\expat\XML_GetCurrentByteIndex64(input_parser)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1292,18 +1364,18 @@ Expat handlers receive parsing events, while position and error queries describe
 
   DEPRECATED since Expat 2.9.0.
 
-  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Call form `XML_GetCurrentColumnNumber`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
   Source: [xmlparse.c:3066](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/xmlparse.c#L3066) · [expat.h:976](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L976)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_8f61b7318e3fdeca).
 
-- [`document\markup\XML_GetCurrentColumnNumber64`](../../docs/core_catalog/bindings/document.lm2#L60915)
+- [`document\markup\XML_GetCurrentColumnNumber64`](../../docs/core_catalog/bindings/document.lm2#L60919)
 
-  **Call shape:**
+  **Call shape [`XML_GetCurrentColumnNumber64`](../../docs/core_catalog/bindings/document.lm2#L60919):**
 
   ```lm2
-  document\markup\expat\XML_GetCurrentColumnNumber64(parser := input_parser)
+  document\markup\expat\XML_GetCurrentColumnNumber64(input_parser)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1316,13 +1388,13 @@ Expat handlers receive parsing events, while position and error queries describe
 
   DEPRECATED since Expat 2.9.0.
 
-  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Call form `XML_GetCurrentLineNumber`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
   Source: [xmlparse.c:3043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/xmlparse.c#L3043) · [expat.h:973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L973)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_1ad544854b5b006b).
 
-- [`document\markup\XML_GetCurrentLineNumber64`](../../docs/core_catalog/bindings/document.lm2#L60920)
+- [`document\markup\XML_GetCurrentLineNumber64`](../../docs/core_catalog/bindings/document.lm2#L60924)
 
   **Upstream usage excerpt:**
 
@@ -1344,11 +1416,19 @@ Expat handlers receive parsing events, while position and error queries describe
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
 
+  **Call shape [`XML_GetCurrentLineNumber64`](../../docs/core_catalog/bindings/document.lm2#L60924):**
+
+  ```lm2
+  document\markup\expat\XML_GetCurrentLineNumber64(input_parser)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [expat.h:974](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L974) · [elements.c:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/elements.c#L109)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_34b7ef32abb4b031).
 
-- [`document\markup\XML_GetErrorCode`](../../docs/core_catalog/bindings/document.lm2#L60883)
+- [`document\markup\XML_GetErrorCode`](../../docs/core_catalog/bindings/document.lm2#L60887)
 
   **Upstream usage excerpt:**
 
@@ -1370,16 +1450,24 @@ Expat handlers receive parsing events, while position and error queries describe
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
 
+  **Call shape [`XML_GetErrorCode`](../../docs/core_catalog/bindings/document.lm2#L60887):**
+
+  ```lm2
+  document\markup\expat\XML_GetErrorCode(input_parser)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [expat.h:950](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L950) · [elements.c:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/elements.c#L110)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_73a8f7b613882994).
 
-- [`document\markup\XML_GetParsingStatus`](../../docs/core_catalog/bindings/document.lm2#L61621)
+- [`document\markup\XML_GetParsingStatus`](../../docs/core_catalog/bindings/document.lm2#L61625)
 
-  **Call shape:**
+  **Call shape [`XML_GetParsingStatus`](../../docs/core_catalog/bindings/document.lm2#L61625):**
 
   ```lm2
-  document\markup\expat\XML_GetParsingStatus(parser := input_parser; status := input_status)
+  document\markup\expat\XML_GetParsingStatus(input_parser input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1401,7 +1489,7 @@ Examples:
         c.XML_Parser: parser
         return: c.uint64_t
         run:
-            return: document\markup\XML_GetCurrentLineNumber64(parser := parser)
+            return: document\markup\XML_GetCurrentLineNumber64(parser)
 ```
 
 Native inputs of this example:
@@ -1429,7 +1517,7 @@ Test execution status: `NOT_RUN`.
 | `size`, `len` | An input-text chunk and byte length; isFinal ends the Expat stream. MD4C delivers HTML output chunks to process_output with userdata. |
 | `property`, `value`, `ptr`, `offset`, `model` | Memory/content model allocated by the parser, or a queried property. Offset receives the current input-context position. |
 
-- [`document\markup\XML_FreeContentModel`](../../docs/core_catalog/bindings/document.lm2#L61610)
+- [`document\markup\XML_FreeContentModel`](../../docs/core_catalog/bindings/document.lm2#L61614)
 
   **Upstream usage excerpt:**
 
@@ -1451,16 +1539,24 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
 
+  **Call shape [`XML_FreeContentModel`](../../docs/core_catalog/bindings/document.lm2#L61614):**
+
+  ```lm2
+  document\markup\expat\XML_FreeContentModel(input_parser input_model)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [expat.h:1014](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1014) · [element_declarations.c:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/element_declarations.c#L183)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_87474315b2bf15c3).
 
-- [`document\markup\XML_GetBase`](../../docs/core_catalog/bindings/document.lm2#L60901)
+- [`document\markup\XML_GetBase`](../../docs/core_catalog/bindings/document.lm2#L60905)
 
-  **Call shape:**
+  **Call shape [`XML_GetBase`](../../docs/core_catalog/bindings/document.lm2#L60905):**
 
   ```lm2
-  document\markup\expat\XML_GetBase(parser := input_parser)
+  document\markup\expat\XML_GetBase(input_parser)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1469,7 +1565,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_373d980f444c88ae).
 
-- [`document\markup\XML_GetBuffer`](../../docs/core_catalog/bindings/document.lm2#L61554)
+- [`document\markup\XML_GetBuffer`](../../docs/core_catalog/bindings/document.lm2#L61558)
 
   **Upstream usage excerpt:**
 
@@ -1491,16 +1587,24 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
 
+  **Call shape [`XML_GetBuffer`](../../docs/core_catalog/bindings/document.lm2#L61558):**
+
+  ```lm2
+  document\markup\expat\XML_GetBuffer(input_parser input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [expat.h:793](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L793) · [elements.c:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/elements.c#L90)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_bb3ecd4e78be4eec).
 
-- [`document\markup\XML_GetBuffer64`](../../docs/core_catalog/bindings/document.lm2#L61647)
+- [`document\markup\XML_GetBuffer64`](../../docs/core_catalog/bindings/document.lm2#L61651)
 
-  **Call shape:**
+  **Call shape [`XML_GetBuffer64`](../../docs/core_catalog/bindings/document.lm2#L61651):**
 
   ```lm2
-  document\markup\expat\XML_GetBuffer64(parser := input_parser; len := input_len)
+  document\markup\expat\XML_GetBuffer64(input_parser input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1509,12 +1613,12 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_98c2d91e795620fc).
 
-- [`document\markup\XML_GetIdAttributeIndex`](../../docs/core_catalog/bindings/document.lm2#L60929)
+- [`document\markup\XML_GetIdAttributeIndex`](../../docs/core_catalog/bindings/document.lm2#L60933)
 
-  **Call shape:**
+  **Call shape [`XML_GetIdAttributeIndex`](../../docs/core_catalog/bindings/document.lm2#L60933):**
 
   ```lm2
-  document\markup\expat\XML_GetIdAttributeIndex(parser := input_parser)
+  document\markup\expat\XML_GetIdAttributeIndex(input_parser)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1527,18 +1631,18 @@ Test execution status: `NOT_RUN`.
 
   DEPRECATED since Expat 2.9.0.
 
-  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Call form `XML_GetInputContext`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
   Source: [xmlparse.c:2998](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/xmlparse.c#L2998) · [expat.h:1003](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1003)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_bac70aff323f748c).
 
-- [`document\markup\XML_GetInputContext64`](../../docs/core_catalog/bindings/document.lm2#L61635)
+- [`document\markup\XML_GetInputContext64`](../../docs/core_catalog/bindings/document.lm2#L61639)
 
-  **Call shape:**
+  **Call shape [`XML_GetInputContext64`](../../docs/core_catalog/bindings/document.lm2#L61639):**
 
   ```lm2
-  document\markup\expat\XML_GetInputContext64(parser := input_parser; offset := input_offset; size := input_size)
+  document\markup\expat\XML_GetInputContext64(input_parser input_offset input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1547,12 +1651,12 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_dd8288bf54fed455).
 
-- [`document\markup\XML_GetPropertyBool`](../../docs/core_catalog/bindings/document.lm2#L61376)
+- [`document\markup\XML_GetPropertyBool`](../../docs/core_catalog/bindings/document.lm2#L61380)
 
-  **Call shape:**
+  **Call shape [`XML_GetPropertyBool`](../../docs/core_catalog/bindings/document.lm2#L61380):**
 
   ```lm2
-  document\markup\expat\XML_GetPropertyBool(parser := input_parser; property := input_property; value := input_value)
+  document\markup\expat\XML_GetPropertyBool(input_parser input_property input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1561,12 +1665,12 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_714bed509313ae45).
 
-- [`document\markup\XML_GetPropertyDouble`](../../docs/core_catalog/bindings/document.lm2#L61404)
+- [`document\markup\XML_GetPropertyDouble`](../../docs/core_catalog/bindings/document.lm2#L61408)
 
-  **Call shape:**
+  **Call shape [`XML_GetPropertyDouble`](../../docs/core_catalog/bindings/document.lm2#L61408):**
 
   ```lm2
-  document\markup\expat\XML_GetPropertyDouble(parser := input_parser; property := input_property; value := input_value)
+  document\markup\expat\XML_GetPropertyDouble(input_parser input_property input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1575,12 +1679,12 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_10a19c4c3251c35f).
 
-- [`document\markup\XML_GetPropertyUInt64`](../../docs/core_catalog/bindings/document.lm2#L61390)
+- [`document\markup\XML_GetPropertyUInt64`](../../docs/core_catalog/bindings/document.lm2#L61394)
 
-  **Call shape:**
+  **Call shape [`XML_GetPropertyUInt64`](../../docs/core_catalog/bindings/document.lm2#L61394):**
 
   ```lm2
-  document\markup\expat\XML_GetPropertyUInt64(parser := input_parser; property := input_property; value := input_value)
+  document\markup\expat\XML_GetPropertyUInt64(input_parser input_property input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1589,12 +1693,12 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_165a7bd9809470a1).
 
-- [`document\markup\XML_GetSpecifiedAttributeCount`](../../docs/core_catalog/bindings/document.lm2#L60934)
+- [`document\markup\XML_GetSpecifiedAttributeCount`](../../docs/core_catalog/bindings/document.lm2#L60938)
 
-  **Call shape:**
+  **Call shape [`XML_GetSpecifiedAttributeCount`](../../docs/core_catalog/bindings/document.lm2#L60938):**
 
   ```lm2
-  document\markup\expat\XML_GetSpecifiedAttributeCount(parser := input_parser)
+  document\markup\expat\XML_GetSpecifiedAttributeCount(input_parser)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1603,12 +1707,12 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_7ecae66ef4559ba7).
 
-- [`document\markup\XML_MemFree`](../../docs/core_catalog/bindings/document.lm2#L61589)
+- [`document\markup\XML_MemFree`](../../docs/core_catalog/bindings/document.lm2#L61593)
 
-  **Call shape:**
+  **Call shape [`XML_MemFree`](../../docs/core_catalog/bindings/document.lm2#L61593):**
 
   ```lm2
-  document\markup\expat\XML_MemFree(parser := input_parser; ptr := input_ptr)
+  document\markup\expat\XML_MemFree(input_parser input_ptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1619,7 +1723,7 @@ Test execution status: `NOT_RUN`.
 
 - [`document\markup\XML_MemMalloc`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_d7a9b4b51bc49ae8)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `XML_MemMalloc`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [expat.h:1020](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1020)
 
@@ -1627,7 +1731,7 @@ Test execution status: `NOT_RUN`.
 
 - [`document\markup\XML_MemRealloc`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_7bd378b9cde779d8)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `XML_MemRealloc`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [expat.h:1024](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1024)
 
@@ -1641,14 +1745,14 @@ Test execution status: `NOT_RUN`.
 | `s`, `input`, `input_size`, `userdata`, `process_output` | An input-text chunk and byte length; isFinal ends the Expat stream. MD4C delivers HTML output chunks to process_output with userdata. |
 | `name`, `attr`, `value`, `txt`, `idx`, `off`, `dest`, `target` | An ezXML element/attribute name/value, same-name child index and insertion target; off specifies text position for insertion. |
 
-- [`document\markup\ezxml_attr`](../../docs/core_catalog/bindings/document.lm2#L61962)
+- [`document\markup\ezxml_attr`](../../docs/core_catalog/bindings/document.lm2#L61966)
 
   returns the value of the requested tag attribute, or NULL if not found
 
-  **Call shape:**
+  **Call shape [`ezxml_attr`](../../docs/core_catalog/bindings/document.lm2#L61966):**
 
   ```lm2
-  document\markup\ezxml\ezxml_attr(xml := input_xml; attr := input_attr)
+  document\markup\ezxml\ezxml_attr(input_xml input_attr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1657,14 +1761,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_d40db43917262b03).
 
-- [`document\markup\ezxml_cut`](../../docs/core_catalog/bindings/document.lm2#L61872)
+- [`document\markup\ezxml_cut`](../../docs/core_catalog/bindings/document.lm2#L61876)
 
   removes a tag along with its subtags without freeing its memory
 
-  **Call shape:**
+  **Call shape [`ezxml_cut`](../../docs/core_catalog/bindings/document.lm2#L61876):**
 
   ```lm2
-  document\markup\ezxml\ezxml_cut(xml := input_xml)
+  document\markup\ezxml\ezxml_cut(input_xml)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1673,14 +1777,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_23e3cb58bf89e52b).
 
-- [`document\markup\ezxml_error`](../../docs/core_catalog/bindings/document.lm2#L61882)
+- [`document\markup\ezxml_error`](../../docs/core_catalog/bindings/document.lm2#L61886)
 
   returns parser error message or empty string if none
 
-  **Call shape:**
+  **Call shape [`ezxml_error`](../../docs/core_catalog/bindings/document.lm2#L61886):**
 
   ```lm2
-  document\markup\ezxml\ezxml_error(xml := input_xml)
+  document\markup\ezxml\ezxml_error(input_xml)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1689,14 +1793,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_faee904cba24c597).
 
-- [`document\markup\ezxml_free`](../../docs/core_catalog/bindings/document.lm2#L61901)
+- [`document\markup\ezxml_free`](../../docs/core_catalog/bindings/document.lm2#L61905)
 
   frees the memory allocated for an ezxml structure
 
-  **Call shape:**
+  **Call shape [`ezxml_free`](../../docs/core_catalog/bindings/document.lm2#L61905):**
 
   ```lm2
-  document\markup\ezxml\ezxml_free(xml := input_xml)
+  document\markup\ezxml\ezxml_free(input_xml)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1709,20 +1813,20 @@ Test execution status: `NOT_RUN`.
 
   Traverses the ezxml sturcture to retrieve a specific subtag. Takes a variable length list of tag names and indexes. The argument list must be terminated by either an index of -1 or an empty string tag name. Example: title = ezxml_get(library, "shelf", 0, "book", 2, "title", -1); This retrieves the title of the 3rd book on the 1st shelf of library. Returns NULL if not found.
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `ezxml_get`:** variadic arguments require a finite typed specialization
 
   Source: [ezxml.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L96) · [ezxml.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L102)
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_e15635c914c8e95e).
 
-- [`document\markup\ezxml_idx`](../../docs/core_catalog/bindings/document.lm2#L62057)
+- [`document\markup\ezxml_idx`](../../docs/core_catalog/bindings/document.lm2#L62061)
 
   Returns the Nth tag with the same name in the same section at the same depth or NULL if not found. An index of 0 returns the tag given.
 
-  **Call shape:**
+  **Call shape [`ezxml_idx`](../../docs/core_catalog/bindings/document.lm2#L62061):**
 
   ```lm2
-  document\markup\ezxml\ezxml_idx(xml := input_xml; idx := input_idx)
+  document\markup\ezxml\ezxml_idx(input_xml input_idx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1731,14 +1835,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_e808c9fb7010b0a3).
 
-- [`document\markup\ezxml_insert`](../../docs/core_catalog/bindings/document.lm2#L61949)
+- [`document\markup\ezxml_insert`](../../docs/core_catalog/bindings/document.lm2#L61953)
 
   inserts an existing tag into an ezxml structure
 
-  **Call shape:**
+  **Call shape [`ezxml_insert`](../../docs/core_catalog/bindings/document.lm2#L61953):**
 
   ```lm2
-  document\markup\ezxml\ezxml_insert(xml := input_xml; dest := input_dest; off := input_off)
+  document\markup\ezxml\ezxml_insert(input_xml input_dest input_off)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1747,14 +1851,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_6f2046823b043242).
 
-- [`document\markup\ezxml_new`](../../docs/core_catalog/bindings/document.lm2#L61922)
+- [`document\markup\ezxml_new`](../../docs/core_catalog/bindings/document.lm2#L61926)
 
   returns a new empty ezxml structure with the given root tag name
 
-  **Call shape:**
+  **Call shape [`ezxml_new`](../../docs/core_catalog/bindings/document.lm2#L61926):**
 
   ```lm2
-  document\markup\ezxml\ezxml_new(name := input_name)
+  document\markup\ezxml\ezxml_new(input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1763,14 +1867,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_9bc2d779acaa09fb).
 
-- [`document\markup\ezxml_pi`](../../docs/core_catalog/bindings/document.lm2#L61986)
+- [`document\markup\ezxml_pi`](../../docs/core_catalog/bindings/document.lm2#L61990)
 
   returns a NULL terminated array of processing instructions for the given target
 
-  **Call shape:**
+  **Call shape [`ezxml_pi`](../../docs/core_catalog/bindings/document.lm2#L61990):**
 
   ```lm2
-  document\markup\ezxml\ezxml_pi(xml := input_xml; target := input_target)
+  document\markup\ezxml\ezxml_pi(input_xml input_target)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1779,14 +1883,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_98090be0e798bf9f).
 
-- [`document\markup\ezxml_set_attr`](../../docs/core_catalog/bindings/document.lm2#L62014)
+- [`document\markup\ezxml_set_attr`](../../docs/core_catalog/bindings/document.lm2#L62018)
 
   Sets the given tag attribute or adds a new attribute if not found. A value of NULL will remove the specified attribute. Returns the tag given.
 
-  **Call shape:**
+  **Call shape [`ezxml_set_attr`](../../docs/core_catalog/bindings/document.lm2#L62018):**
 
   ```lm2
-  document\markup\ezxml\ezxml_set_attr(xml := input_xml; name := input_name; value := input_value)
+  document\markup\ezxml\ezxml_set_attr(input_xml input_name input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1795,14 +1899,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_de5b4a1fa60dd301).
 
-- [`document\markup\ezxml_set_flag`](../../docs/core_catalog/bindings/document.lm2#L62043)
+- [`document\markup\ezxml_set_flag`](../../docs/core_catalog/bindings/document.lm2#L62047)
 
   sets a flag for the given tag and returns the tag
 
-  **Call shape:**
+  **Call shape [`ezxml_set_flag`](../../docs/core_catalog/bindings/document.lm2#L62047):**
 
   ```lm2
-  document\markup\ezxml\ezxml_set_flag(xml := input_xml; flag := input_flag)
+  document\markup\ezxml\ezxml_set_flag(input_xml input_flag)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1811,14 +1915,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_bbe2b58e6c125af7).
 
-- [`document\markup\ezxml_set_txt`](../../docs/core_catalog/bindings/document.lm2#L61998)
+- [`document\markup\ezxml_set_txt`](../../docs/core_catalog/bindings/document.lm2#L62002)
 
   sets the character content for the given tag and returns the tag
 
-  **Call shape:**
+  **Call shape [`ezxml_set_txt`](../../docs/core_catalog/bindings/document.lm2#L62002):**
 
   ```lm2
-  document\markup\ezxml\ezxml_set_txt(xml := input_xml; txt := input_txt)
+  document\markup\ezxml\ezxml_set_txt(input_xml input_txt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1827,14 +1931,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_d1e703225cac16c7).
 
-- [`document\markup\ezxml_toxml`](../../docs/core_catalog/bindings/document.lm2#L61892)
+- [`document\markup\ezxml_toxml`](../../docs/core_catalog/bindings/document.lm2#L61896)
 
   Converts an ezxml structure back to xml. Returns a string of xml data that must be freed.
 
-  **Call shape:**
+  **Call shape [`ezxml_toxml`](../../docs/core_catalog/bindings/document.lm2#L61896):**
 
   ```lm2
-  document\markup\ezxml\ezxml_toxml(xml := input_xml)
+  document\markup\ezxml\ezxml_toxml(input_xml)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1843,7 +1947,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_3f78ca0b18a71760).
 
-- [`document\markup\md_html`](../../docs/core_catalog/bindings/document.lm2#L62314)
+- [`document\markup\md_html`](../../docs/core_catalog/bindings/document.lm2#L62318)
 
   Render Markdown into HTML.
 
@@ -1867,18 +1971,26 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Markdown из stdin или указанного файла.
 
+  **Call shape [`md_html`](../../docs/core_catalog/bindings/document.lm2#L62318):**
+
+  ```lm2
+  document\markup\md4c\md_html(input_input input_input_size input_process_output input_userdata input_parser_flags input_renderer_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [md4c-html.h:43](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c-html.h#L43) · [md4c-html.h:59](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c-html.h#L59)
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_md4c.md#method-capi_cc00007eea7cd145).
 
-- [`document\markup\yxml_eof`](../../docs/core_catalog/bindings/document.lm2#L62392)
+- [`document\markup\yxml_eof`](../../docs/core_catalog/bindings/document.lm2#L62396)
 
   May be called after the last character has been given to yxml_parse(). Returns YXML_OK if the XML document is valid, YXML_EEOF otherwise. Using this function isn't really necessary, but can be used to detect documents that don't end correctly. In particular, an error is returned when the XML document did not contain a (complete) root element, or when the document ended while in a comment or processing instruction.
 
-  **Call shape:**
+  **Call shape [`yxml_eof`](../../docs/core_catalog/bindings/document.lm2#L62396):**
 
   ```lm2
-  document\markup\yxml\yxml_eof(arg1 := input_arg1)
+  document\markup\yxml\yxml_eof(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1887,12 +1999,12 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_yxml.md#method-capi_23a6863cfadd7c26).
 
-- [`document\markup\yxml_init`](../../docs/core_catalog/bindings/document.lm2#L62378)
+- [`document\markup\yxml_init`](../../docs/core_catalog/bindings/document.lm2#L62382)
 
-  **Call shape:**
+  **Call shape [`yxml_init`](../../docs/core_catalog/bindings/document.lm2#L62382):**
 
   ```lm2
-  document\markup\yxml\yxml_init(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  document\markup\yxml\yxml_init(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1901,14 +2013,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_yxml.md#method-capi_9ebfdf3b6695c6fa).
 
-- [`document\markup\yxml_symlen`](../../docs/core_catalog/bindings/document.lm2#L62353)
+- [`document\markup\yxml_symlen`](../../docs/core_catalog/bindings/document.lm2#L62357)
 
   Returns the length of the element name (x->elem), attribute name (x->attr), or PI name (x->pi). This function should ONLY be used directly after the YXML_ELEMSTART, YXML_ATTRSTART or YXML_PISTART (respectively) tokens have been returned by yxml_parse(), calling this at any other time may not give the correct results. This function should also NOT be used on strings other than x->elem, x->attr or x->pi.
 
-  **Call shape:**
+  **Call shape [`yxml_symlen`](../../docs/core_catalog/bindings/document.lm2#L62357):**
 
   ```lm2
-  document\markup\yxml\yxml_symlen(x := input_x; s := input_s)
+  document\markup\yxml\yxml_symlen(input_x input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1931,7 +2043,7 @@ Examples:
         c.lmx_documents_ezxml_readonly_char_5a2ccfaee5: attr
         return: c.lmx_documents_ezxml_readonly_char_8c60f8b37f
         run:
-            return: document\markup\ezxml_attr(xml := xml; attr := attr)
+            return: document\markup\ezxml_attr(xml attr)
 ```
 
 Native inputs of this example:
@@ -1961,7 +2073,7 @@ Examples:
         c.lmx_documents_yxml_readonly_char_ab82662916: s
         return: size_t
         run:
-            return: document\markup\yxml_symlen(x := x; s := s)
+            return: document\markup\yxml_symlen(x s)
 ```
 
 Native inputs of this example:
@@ -1991,7 +2103,7 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
 | `options`, `output` | The selected library’s parser or parsed document. Options configures Gumbo and is also used when releasing output. |
 | `tagname`, `str1`, `str2`, `tag`, `name`, `attrs`, `text`, `length` | A Gumbo tag/attribute name or string range. A vector contains parsed-tree elements; element identifies the item to find. |
 
-- [`document\markup\gumbo_destroy_output`](../../docs/core_catalog/bindings/document.lm2#L62216)
+- [`document\markup\gumbo_destroy_output`](../../docs/core_catalog/bindings/document.lm2#L62220)
 
   Release the memory used for the parse tree & parse errors.
 
@@ -2010,18 +2122,26 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN. Source prerequisites: HTML-файл пользователя.
 
+  **Call shape [`gumbo_destroy_output`](../../docs/core_catalog/bindings/document.lm2#L62220):**
+
+  ```lm2
+  document\markup\gumbo\gumbo_destroy_output(input_options input_output)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [gumbo.h:664](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L664) · [gumbo.h:665](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L665)
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_be734616003b04fd).
 
-- [`document\markup\gumbo_get_attribute`](../../docs/core_catalog/bindings/document.lm2#L62230)
+- [`document\markup\gumbo_get_attribute`](../../docs/core_catalog/bindings/document.lm2#L62234)
 
   Given a vector of GumboAttributes, look up the one with the specified name and return it, or NULL if no such attribute exists. This uses a case-insensitive match, as HTML is case-insensitive.
 
-  **Call shape:**
+  **Call shape [`gumbo_get_attribute`](../../docs/core_catalog/bindings/document.lm2#L62234):**
 
   ```lm2
-  document\markup\gumbo\gumbo_get_attribute(attrs := input_attrs; name := input_name)
+  document\markup\gumbo\gumbo_get_attribute(input_attrs input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2030,14 +2150,14 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_ae6679635bb5e163).
 
-- [`document\markup\gumbo_normalize_svg_tagname`](../../docs/core_catalog/bindings/document.lm2#L62166)
+- [`document\markup\gumbo_normalize_svg_tagname`](../../docs/core_catalog/bindings/document.lm2#L62170)
 
   Fixes the case of SVG elements that are not all lowercase. http://www.whatwg.org/specs/web-apps/current-work/multipage/tree-construction.html#parsing-main-inforeign This is not done at parse time because there's no place to store a mutated tag name. tag_name is an enum (which will be TAG_UNKNOWN for most SVG tags without special handling), while original_tag_name is a pointer into the original buffer. Instead, we provide this helper function that clients can use to rename SVG tags as appropriate. Returns the case-normalized SVG tagname if a replacement is found, or NULL if no normalization is called for. The return value is static data and owned by the library.
 
-  **Call shape:**
+  **Call shape [`gumbo_normalize_svg_tagname`](../../docs/core_catalog/bindings/document.lm2#L62170):**
 
   ```lm2
-  document\markup\gumbo\gumbo_normalize_svg_tagname(tagname := input_tagname)
+  document\markup\gumbo\gumbo_normalize_svg_tagname(input_tagname)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2046,14 +2166,14 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_dd70a688154d68a9).
 
-- [`document\markup\gumbo_normalized_tagname`](../../docs/core_catalog/bindings/document.lm2#L62133)
+- [`document\markup\gumbo_normalized_tagname`](../../docs/core_catalog/bindings/document.lm2#L62137)
 
   Returns the normalized (usually all-lowercased, except for foreign content) tag name for an GumboTag enum. Return value is static data owned by the library.
 
-  **Call shape:**
+  **Call shape [`gumbo_normalized_tagname`](../../docs/core_catalog/bindings/document.lm2#L62137):**
 
   ```lm2
-  document\markup\gumbo\gumbo_normalized_tagname(tag := input_tag)
+  document\markup\gumbo\gumbo_normalized_tagname(input_tag)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2062,14 +2182,14 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_0e1e4b31c44256f7).
 
-- [`document\markup\gumbo_string_equals`](../../docs/core_catalog/bindings/document.lm2#L62146)
+- [`document\markup\gumbo_string_equals`](../../docs/core_catalog/bindings/document.lm2#L62150)
 
   Compares two GumboStringPieces, and returns true if they're equal or false otherwise.
 
-  **Call shape:**
+  **Call shape [`gumbo_string_equals`](../../docs/core_catalog/bindings/document.lm2#L62150):**
 
   ```lm2
-  document\markup\gumbo\gumbo_string_equals(str1 := input_str1; str2 := input_str2)
+  document\markup\gumbo\gumbo_string_equals(input_str1 input_str2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2078,14 +2198,14 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_cafcbfab56552dae).
 
-- [`document\markup\gumbo_string_equals_ignore_case`](../../docs/core_catalog/bindings/document.lm2#L62153)
+- [`document\markup\gumbo_string_equals_ignore_case`](../../docs/core_catalog/bindings/document.lm2#L62157)
 
   Compares two GumboStringPieces ignoring case, and returns true if they're equal or false otherwise.
 
-  **Call shape:**
+  **Call shape [`gumbo_string_equals_ignore_case`](../../docs/core_catalog/bindings/document.lm2#L62157):**
 
   ```lm2
-  document\markup\gumbo\gumbo_string_equals_ignore_case(str1 := input_str1; str2 := input_str2)
+  document\markup\gumbo\gumbo_string_equals_ignore_case(input_str1 input_str2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2094,14 +2214,14 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_b28737df7f011191).
 
-- [`document\markup\gumbo_tag_enum`](../../docs/core_catalog/bindings/document.lm2#L62189)
+- [`document\markup\gumbo_tag_enum`](../../docs/core_catalog/bindings/document.lm2#L62193)
 
   Converts a tag name string (which may be in upper or mixed case) to a tag enum. The `tag` version expects `tagname` to be NULL-terminated
 
-  **Call shape:**
+  **Call shape [`gumbo_tag_enum`](../../docs/core_catalog/bindings/document.lm2#L62193):**
 
   ```lm2
-  document\markup\gumbo\gumbo_tag_enum(tagname := input_tagname)
+  document\markup\gumbo\gumbo_tag_enum(input_tagname)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2110,14 +2230,14 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_1e16ec3fea535930).
 
-- [`document\markup\gumbo_tag_from_original_text`](../../docs/core_catalog/bindings/document.lm2#L62269)
+- [`document\markup\gumbo_tag_from_original_text`](../../docs/core_catalog/bindings/document.lm2#L62273)
 
   Extracts the tag name from the original_text field of an element or token by stripping off </> characters and attributes and adjusting the passed-in GumboStringPiece appropriately. The tag name is in the original case and shares a buffer with the original text, to simplify memory management. Behavior is undefined if a string-piece that doesn't represent an HTML tag (<tagname> or </tagname>) is passed in. If the string piece is completely empty (NULL data pointer), then this function will exit successfully as a no-op.
 
-  **Call shape:**
+  **Call shape [`gumbo_tag_from_original_text`](../../docs/core_catalog/bindings/document.lm2#L62273):**
 
   ```lm2
-  document\markup\gumbo\gumbo_tag_from_original_text(text := input_text)
+  document\markup\gumbo\gumbo_tag_from_original_text(input_text)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2126,12 +2246,12 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_7888b70b8f37675f).
 
-- [`document\markup\gumbo_tagn_enum`](../../docs/core_catalog/bindings/document.lm2#L62242)
+- [`document\markup\gumbo_tagn_enum`](../../docs/core_catalog/bindings/document.lm2#L62246)
 
-  **Call shape:**
+  **Call shape [`gumbo_tagn_enum`](../../docs/core_catalog/bindings/document.lm2#L62246):**
 
   ```lm2
-  document\markup\gumbo\gumbo_tagn_enum(tagname := input_tagname; length := input_length)
+  document\markup\gumbo\gumbo_tagn_enum(input_tagname input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2140,14 +2260,14 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_b63b50c074d02711).
 
-- [`document\markup\gumbo_vector_index_of`](../../docs/core_catalog/bindings/document.lm2#L62256)
+- [`document\markup\gumbo_vector_index_of`](../../docs/core_catalog/bindings/document.lm2#L62260)
 
   Returns the first index at which an element appears in this vector (testing by pointer equality), or -1 if it never does.
 
-  **Call shape:**
+  **Call shape [`gumbo_vector_index_of`](../../docs/core_catalog/bindings/document.lm2#L62260):**
 
   ```lm2
-  document\markup\gumbo\gumbo_vector_index_of(vector := input_vector; element := input_element)
+  document\markup\gumbo\gumbo_vector_index_of(input_vector input_element)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2170,7 +2290,7 @@ Examples:
         c.lmx_documents_gumbo_readonly_GumboStringPiece_cd53162408: str2
         return: c.bool
         run:
-            return: document\markup\gumbo_string_equals(str1 := str1; str2 := str2)
+            return: document\markup\gumbo_string_equals(str1 str2)
 ```
 
 Native inputs of this example:

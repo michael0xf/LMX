@@ -45,7 +45,7 @@ C99Help_bundles_extra_gb:
             char: c
             return: char
             run:
-                return: os\char_to_lower(c := c)
+                return: os\char_to_lower(c)
     ---
     Tests:
         []char: file "bundles_extra_gb.help.lm2"
@@ -59,7 +59,7 @@ C99Help_bundles_extra_gb:
             return: int
             check:
                 char: input00_00 c
-                char: actual00 C99Help_bundles_extra_gb\Examples\usage\run(c := input00_00)
+                char: actual00 C99Help_bundles_extra_gb\Examples\usage\run(input00_00)
                 if: actual00 != (97)
                     return: 0
                 return: 1

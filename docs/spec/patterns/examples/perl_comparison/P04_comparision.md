@@ -50,11 +50,11 @@ Example:
         throws: copy(@FxSeqPush\append\throws) copy(@record\throws)
         []@: out []
         int: total initial
-        FxSeqPush\append(out; (total record))
+        FxSeqPush\append(out, (total record))
         int: i 0
         while: i < length(deltas)
             total += deltas[i]
-            FxSeqPush\append(out; (total record))
+            FxSeqPush\append(out, (total record))
             i += 1
         return: out
 ```
@@ -70,7 +70,7 @@ Example:
     return: @
     run:
         throws: copy(@scanl\throws) copy(@record\throws)
-        return: scanl(deltas; (initial record); `+`)
+        return: scanl(deltas, (initial record), `+`)
 ```
 
 [Полный исходник](source/lmx/P04.lm3). 129 непробельных символов; 7 непустых строк. Все объявления и Throws включены.

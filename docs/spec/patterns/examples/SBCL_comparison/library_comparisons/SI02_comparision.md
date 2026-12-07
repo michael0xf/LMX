@@ -27,8 +27,8 @@ FxSeqAny:
         @: callback accepts
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(sourceItems; i)
-            @: value FxApply\apply(callback; FxOne\make(item))
+            @: item FxSeqRead\read(sourceItems i)
+            @: value FxApply\apply(callback, FxOne\make(item))
             if: FxSeqPredicate\truth(value) != 0
                 return: 1
             i += 1
@@ -48,8 +48,8 @@ FxSeqAll:
         @: callback accepts
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(sourceItems; i)
-            @: value FxApply\apply(callback; FxOne\make(item))
+            @: item FxSeqRead\read(sourceItems i)
+            @: value FxApply\apply(callback, FxOne\make(item))
             if: FxSeqPredicate\truth(value) = 0
                 return: 0
             i += 1
@@ -69,8 +69,8 @@ FxSeqIndex:
         @: callback accepts
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(sourceItems; i)
-            @: value FxApply\apply(callback; FxOne\make(item))
+            @: item FxSeqRead\read(sourceItems i)
+            @: value FxApply\apply(callback, FxOne\make(item))
             if: FxSeqPredicate\truth(value) != 0
                 return: FxSome\some(value := (i FxRecordOperands\record))
             i += 1

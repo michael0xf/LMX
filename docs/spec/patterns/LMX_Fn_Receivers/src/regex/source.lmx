@@ -56,7 +56,7 @@ RxTextLiteralUnits:
     make:
         throws: copy(@FxThrows\pattern)
         []char: text \value
-        @: prepared RxTextBuild\make(text; profile\profile)
+        @: prepared RxTextBuild\make(text profile\profile)
         return: prepared\units
 
 RxArrayDomain:
@@ -74,9 +74,9 @@ RxArrayPrepare:
         throws: copy(@FxThrows\pattern)
         FxSeqInfo\get(source\items)
         return: RxSourceMake\make(
-            source;
-            source\items;
-            @RxArrayDomain;
+            source,
+            source\items,
+            @RxArrayDomain,
             @RxArrayProfile
         )
 
@@ -86,7 +86,7 @@ RxTextPrepareSource:
     make:
         throws: copy(@FxThrows\pattern)
         @: text RxPrepare\make(source)
-        return: RxSourceMake\make(source; text\units; @RxTextDomain; text)
+        return: RxSourceMake\make(source, text\units, @RxTextDomain, text)
 
 # Public views explicitly carry their preparing operation. No classification by
 # guessed field contents and no global source-domain registry is used.
@@ -111,10 +111,10 @@ RxTextRangeUnit:
     return: @
     get:
         throws: copy(@FxThrows\pattern)
-        @: units RxTextLiteralUnits\make(value; profile)
+        @: units RxTextLiteralUnits\make(value profile)
         if: length(units) != 1
             throw: PatternArgument()
-        return: FxSeqRead\read(units; 0)
+        return: FxSeqRead\read(units 0)
 
 RxArraySourceSlice:
     @RxPreparedSource: source
@@ -123,7 +123,7 @@ RxArraySourceSlice:
     return: @
     copyValue:
         throws: copy(@FxThrows\pattern)
-        return: FxSeqSlice\slice(source\units; begin; end)
+        return: FxSeqSlice\slice(source\units begin end)
 
 RxTextSourceSlice:
     @RxPreparedSource: source
@@ -135,7 +135,7 @@ RxTextSourceSlice:
         @RxPreparedText: text source\profile
         if: begin < 0 || end < begin || end > length(text\units)
             throw: PatternPosition()
-        return: FxSeqSlice\slice(text\source; text\byteOffsets[begin]; text\byteOffsets[end])
+        return: FxSeqSlice\slice(text\source, text\byteOffsets[begin], text\byteOffsets[end])
 
 RxSourceSlice:
     @RxPreparedSource: source
@@ -145,7 +145,7 @@ RxSourceSlice:
     copyValue:
         throws: copy(@FxThrows\pattern)
         @: slice source\domain\slice
-        return: slice(source := source; begin := begin; end := end)
+        return: slice(source := source, begin := begin, end := end)
 
 RxSourceAppend:
     @: target
@@ -154,8 +154,8 @@ RxSourceAppend:
     append:
         throws: copy(@FxThrows\pattern)
         @: validate source\domain\literalUnits
-        validate(value := fragment; profile := source\profile)
-        FxSeqAppend\append(target; fragment)
+        validate(value := fragment, profile := source\profile)
+        FxSeqAppend\append(target fragment)
 
 RxSourceAppendSpan:
     @: target
@@ -164,7 +164,7 @@ RxSourceAppendSpan:
     int: end
     append:
         throws: copy(@FxThrows\pattern)
-        FxSeqAppend\append(target; RxSourceSlice\copyValue(source; begin; end))
+        FxSeqAppend\append(target, RxSourceSlice\copyValue(source begin end))
 
 # A public replacement is accepted in the chosen literal/callable role before
 # matching. These two adapters are ordinary actor-context entries.
@@ -202,8 +202,8 @@ RxReplacementValue:
         throws: copy(@FxThrows\pattern)
         @: result replacement\literal
         if: replacement\operation != 0
-            result := FxApply\apply(replacement\operation; FxOne\make(matched))
+            result := FxApply\apply(replacement\operation, FxOne\make(matched))
         @RxPreparedSource: source matched\prepared
         @: validate source\domain\literalUnits
-        validate(value := result; profile := source\profile)
+        validate(value := result, profile := source\profile)
         return: result

@@ -53,13 +53,13 @@ Full algorithms and the exact frame lifecycle are in [ADAPTER_IMPLEMENTATION.md]
 
 `bind` publishes distinct Maybe, Result and Array requirements under one name. The ordinary and operand paths share each family's existing body. Maybe and Result short-circuit; Array bind concatenates one level into the declared reference-record Array. No field-count test or speculative callback chooses a family. `then` belongs to generic Pattern composition.
 
-`compose` constructs a callable; `pipe(value; stages)` immediately applies stages. The internal engine returns a result record, while `FxPipeBuild` publishes exact T → R through `FxWrap`. `FxRetryBuild` similarly publishes the request's exact R for result-based `retry`. Preparation and execution retain separate finite failure contracts. `retryCall` repeats declared failures; `retryPost` owns its asynchronous Message state. See [PUBLICATION_CONTRACT.md](PUBLICATION_CONTRACT.md).
+`compose` constructs a callable; `pipe(value stages)` immediately applies stages. The internal engine returns a result record, while `FxPipeBuild` publishes exact T → R through `FxWrap`. `FxRetryBuild` similarly publishes the request's exact R for result-based `retry`. Preparation and execution retain separate finite failure contracts. `retryCall` repeats declared failures; `retryPost` owns its asynchronous Message state. See [PUBLICATION_CONTRACT.md](PUBLICATION_CONTRACT.md).
 
 ## Partial and curry
 
 A written prefix is admitted under its real Ti before publication. Dense and reference-array inputs use typed access. Primitives are captured by value; targets of reference values retain identity and normal lifetime. The residual source namespace still contains captured positions, so dependent defaults work in the original context.
 
-Partial with an empty prefix, `partial(F; prefix := ())`, keeps the ordinary mapped input behavior. A full prefix returns a nullary callable and does not invoke F immediately. Flip/permute move source policies with positions.
+Partial with an empty prefix, `partial(F, prefix := ())`, keeps the ordinary mapped input behavior. A full prefix returns a nullary callable and does not invoke F immediately. Flip/permute move source policies with positions.
 
 Curry keeps its stagewise meaning: a non-final stage consumes and captures its one current accepted input, then constructs a persistent next-stage graph. It keeps no expired frame. Future positions are not forced merely to return the next stage. Its own reference-valued middle-stage protocol does not become a restriction on independently supplied uncurry chains.
 

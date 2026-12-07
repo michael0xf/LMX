@@ -30,7 +30,7 @@ SamplingCheck:
         return: 7
     check:
         node\calls := 0
-        int: result candidate(gain := 4; read := fixedRead)
+        int: result candidate(gain := 4, read := fixedRead)
         if: result != 28
             return: 0
         return: node\calls = 1
@@ -62,7 +62,7 @@ SamplingCheck:
         return: 7
     check:
         node\calls := 0
-        int: result candidate(gain := 4; read := fixedRead)
+        int: result candidate(gain := 4, read := fixedRead)
         return: result = 28 && node\calls = 1
 ```
 

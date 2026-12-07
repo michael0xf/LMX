@@ -4,14 +4,16 @@ Pinned source version: `767aab25013acefbdcc6d68a2a7a2c9081303e3f`. License: ISC.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_bf627c39be5dfc64"></a>
 ## `nestegg_destroy`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `nestegg *` | #nestegg context to be freed.  @see nestegg_init |
+| `context` | `@c.nestegg` | #nestegg context to be freed.  @see nestegg_init |
 
 ```c
 void nestegg_destroy ( nestegg * context )
@@ -21,10 +23,10 @@ Destroy a nestegg context and free associated memory.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`nestegg_destroy`](../video.lm2#L2627):**
 
 ```lm2
-video\nestegg\nestegg_destroy(context := input_context)
+video\nestegg\nestegg_destroy(input_context)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -37,10 +39,10 @@ Source: [nestegg.h:231](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `nestegg *` | Stream context initialized by #nestegg_init. |
-| `duration` | `uint64_t *` | Storage for the queried duration. |
+| `context` | `@c.nestegg` | Stream context initialized by #nestegg_init. |
+| `duration` | `@c.uint64_t` | Storage for the queried duration. |
 
 ```c
 int nestegg_duration ( nestegg * context , uint64_t * duration )
@@ -51,10 +53,10 @@ Query the duration of the media stream in nanoseconds.
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape:**
+**Call shape [`nestegg_duration`](../video.lm2#L2343):**
 
 ```lm2
-video\nestegg\nestegg_duration(context := input_context; duration := input_duration)
+video\nestegg\nestegg_duration(input_context input_duration)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -67,9 +69,9 @@ Source: [nestegg.h:235](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `packet` | `nestegg_packet *` | #nestegg_packet to be freed. @see nestegg_read_packet |
+| `packet` | `@c.nestegg_packet` | #nestegg_packet to be freed. @see nestegg_read_packet |
 
 ```c
 void nestegg_free_packet ( nestegg_packet * packet )
@@ -79,10 +81,10 @@ Destroy a nestegg_packet and free associated memory.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`nestegg_free_packet`](../video.lm2#L2660):**
 
 ```lm2
-video\nestegg\nestegg_free_packet(packet := input_packet)
+video\nestegg\nestegg_free_packet(input_packet)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -95,14 +97,14 @@ Source: [nestegg.h:421](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `nestegg *` | Stream context initialized by #nestegg_init. |
-| `cluster_num` | `unsigned int` | Zero-based cluster number; order they appear in cues. |
-| `max_offset` | `int64_t` | Optional maximum offset to be read. Set -1 to ignore. |
-| `start_pos` | `int64_t *` | Starting offset of the cluster. -1 means non-existant. |
-| `end_pos` | `int64_t *` | Starting offset of the cluster. -1 means non-existant or final cluster. |
-| `tstamp` | `uint64_t *` | Starting timestamp of the cluster. |
+| `context` | `@c.nestegg` | Stream context initialized by #nestegg_init. |
+| `cluster_num` | `unsigned` | Zero-based cluster number; order they appear in cues. |
+| `max_offset` | `c.int64_t` | Optional maximum offset to be read. Set -1 to ignore. |
+| `start_pos` | `@c.int64_t` | Starting offset of the cluster. -1 means non-existant. |
+| `end_pos` | `@c.int64_t` | Starting offset of the cluster. -1 means non-existant or final cluster. |
+| `tstamp` | `@c.uint64_t` | Starting timestamp of the cluster. |
 
 ```c
 int nestegg_get_cue_point ( nestegg * context , unsigned int cluster_num , int64_t max_offset , int64_t * start_pos , int64_t * end_pos , uint64_t * tstamp )
@@ -113,10 +115,10 @@ Query the start and end offset for a particular cluster.
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape:**
+**Call shape [`nestegg_get_cue_point`](../video.lm2#L2442):**
 
 ```lm2
-video\nestegg\nestegg_get_cue_point(context := input_context; cluster_num := input_cluster_num; max_offset := input_max_offset; start_pos := input_start_pos; end_pos := input_end_pos; tstamp := input_tstamp)
+video\nestegg\nestegg_get_cue_point(input_context input_cluster_num input_max_offset input_start_pos input_end_pos input_tstamp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -129,9 +131,9 @@ Source: [nestegg.h:258](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `nestegg *` | Stream context initialized by #nestegg_init. |
+| `context` | `@c.nestegg` | Stream context initialized by #nestegg_init. |
 
 ```c
 int nestegg_has_cues ( nestegg * context )
@@ -142,10 +144,10 @@ Query the presence of cues.
 **Result:** 0 The media has no cues.
 1 The media has cues.
 
-**Call shape:**
+**Call shape [`nestegg_has_cues`](../video.lm2#L2611):**
 
 ```lm2
-video\nestegg\nestegg_has_cues(context := input_context)
+video\nestegg\nestegg_has_cues(input_context)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -158,12 +160,12 @@ Source: [nestegg.h:548](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `nestegg * *` | Storage for the new nestegg context.  @see nestegg_destroy |
-| `io` | `nestegg_io` | User supplied IO context. |
-| `callback` | `nestegg_log` | Optional logging callback function pointer.  May be NULL. |
-| `max_offset` | `int64_t` | Optional maximum offset to be read. Set -1 to ignore. |
+| `context` | `@@c.nestegg` | Storage for the new nestegg context.  @see nestegg_destroy |
+| `io` | `c.nestegg_io` | User supplied IO context. |
+| `callback` | `c.nestegg_log` | Optional logging callback function pointer.  May be NULL. |
+| `max_offset` | `c.int64_t` | Optional maximum offset to be read. Set -1 to ignore. |
 
 ```c
 int nestegg_init ( nestegg * * context , nestegg_io io , nestegg_log callback , int64_t max_offset )
@@ -174,10 +176,10 @@ Initialize a nestegg context. During initialization the parser will read forward
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape:**
+**Call shape [`nestegg_init`](../video.lm2#L2599):**
 
 ```lm2
-video\nestegg\nestegg_init(context := input_context; io := input_io; callback := input_callback; max_offset := input_max_offset)
+video\nestegg\nestegg_init(input_context input_io input_callback input_max_offset)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -190,10 +192,10 @@ Source: [nestegg.h:220](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `nestegg *` | Stream context initialized by #nestegg_init. |
-| `offset` | `uint64_t` | Absolute offset in bytes. |
+| `context` | `@c.nestegg` | Stream context initialized by #nestegg_init. |
+| `offset` | `c.uint64_t` | Absolute offset in bytes. |
 
 ```c
 int nestegg_offset_seek ( nestegg * context , uint64_t offset )
@@ -204,10 +206,10 @@ Seek to `offset.` Stream will seek directly to offset. Must be used to seek to t
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape:**
+**Call shape [`nestegg_offset_seek`](../video.lm2#L2160):**
 
 ```lm2
-video\nestegg\nestegg_offset_seek(context := input_context; offset := input_offset)
+video\nestegg\nestegg_offset_seek(input_context input_offset)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -220,12 +222,12 @@ Source: [nestegg.h:272](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `packet` | `nestegg_packet *` | Packet initialized by #nestegg_read_packet. |
-| `id` | `unsigned int` | Codec specific identifer. For VP8, use 1 to get a VP8 encoded frame containing an alpha channel in its Y plane. |
-| `data` | `unsigned char * *` | Storage for the queried data pointer. The data is owned by the #nestegg_packet packet. |
-| `length` | `size_t *` | Storage for the queried data size. |
+| `packet` | `@c.nestegg_packet` | Packet initialized by #nestegg_read_packet. |
+| `id` | `unsigned` | Codec specific identifer. For VP8, use 1 to get a VP8 encoded frame containing an alpha channel in its Y plane. |
+| `data` | `c.lmx_media_nestegg_unsigned_char_d965891725` | Storage for the queried data pointer. The data is owned by the #nestegg_packet packet. |
+| `length` | `@size_t` | Storage for the queried data size. |
 
 ```c
 int nestegg_packet_additional_data ( nestegg_packet * packet , unsigned int id , unsigned char * * data , size_t * length )
@@ -236,10 +238,10 @@ Get a pointer to additional data with identifier `id` of additional packet data.
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape:**
+**Call shape [`nestegg_packet_additional_data`](../video.lm2#L2311):**
 
 ```lm2
-video\nestegg\nestegg_packet_additional_data(packet := input_packet; id := input_id; data := input_data; length := input_length)
+video\nestegg\nestegg_packet_additional_data(input_packet input_id input_data input_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -252,10 +254,10 @@ Source: [nestegg.h:472](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `packet` | `nestegg_packet *` | Packet initialized by #nestegg_read_packet. |
-| `count` | `unsigned int *` | Storage for the queried chunk count. |
+| `packet` | `@c.nestegg_packet` | Packet initialized by #nestegg_read_packet. |
+| `count` | `c.lmx_media_nestegg_unsigned_int_c3e88591f6` | Storage for the queried chunk count. |
 
 ```c
 int nestegg_packet_count ( nestegg_packet * packet , unsigned int * count )
@@ -266,10 +268,10 @@ Query the number of data chunks contained in `packet.`
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape:**
+**Call shape [`nestegg_packet_count`](../video.lm2#L2208):**
 
 ```lm2
-video\nestegg\nestegg_packet_count(packet := input_packet; count := input_count)
+video\nestegg\nestegg_packet_count(input_packet input_count)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -282,12 +284,12 @@ Source: [nestegg.h:454](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `packet` | `nestegg_packet *` | Packet initialized by #nestegg_read_packet. |
-| `item` | `unsigned int` | Zero based chunk item number. |
-| `data` | `unsigned char * *` | Storage for the queried data pointer. The data is owned by the #nestegg_packet packet. |
-| `length` | `size_t *` | Storage for the queried data size. |
+| `packet` | `@c.nestegg_packet` | Packet initialized by #nestegg_read_packet. |
+| `item` | `unsigned` | Zero based chunk item number. |
+| `data` | `c.lmx_media_nestegg_unsigned_char_d965891725` | Storage for the queried data pointer. The data is owned by the #nestegg_packet packet. |
+| `length` | `@size_t` | Storage for the queried data size. |
 
 ```c
 int nestegg_packet_data ( nestegg_packet * packet , unsigned int item , unsigned char * * data , size_t * length )
@@ -298,10 +300,10 @@ Get a pointer to chunk number `item` of packet data.
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape:**
+**Call shape [`nestegg_packet_data`](../video.lm2#L2329):**
 
 ```lm2
-video\nestegg\nestegg_packet_data(packet := input_packet; item := input_item; data := input_data; length := input_length)
+video\nestegg\nestegg_packet_data(input_packet input_item input_data input_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -314,10 +316,10 @@ Source: [nestegg.h:461](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `packet` | `nestegg_packet *` | Packet initialized by #nestegg_read_packet. |
-| `discard_padding` | `int64_t *` | pointer to store discard padding in. |
+| `packet` | `@c.nestegg_packet` | Packet initialized by #nestegg_read_packet. |
+| `discard_padding` | `@c.int64_t` | pointer to store discard padding in. |
 
 ```c
 int nestegg_packet_discard_padding ( nestegg_packet * packet , int64_t * discard_padding )
@@ -328,10 +330,10 @@ Returns discard_padding for given packet
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape:**
+**Call shape [`nestegg_packet_discard_padding`](../video.lm2#L2235):**
 
 ```lm2
-video\nestegg\nestegg_packet_discard_padding(packet := input_packet; discard_padding := input_discard_padding)
+video\nestegg\nestegg_packet_discard_padding(input_packet input_discard_padding)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -344,10 +346,10 @@ Source: [nestegg.h:485](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `packet` | `nestegg_packet *` | Packet initialized by #nestegg_read_packet. |
-| `duration` | `uint64_t *` | Storage for the queried duration in nanoseconds. |
+| `packet` | `@c.nestegg_packet` | Packet initialized by #nestegg_read_packet. |
+| `duration` | `@c.uint64_t` | Storage for the queried duration in nanoseconds. |
 
 ```c
 int nestegg_packet_duration ( nestegg_packet * packet , uint64_t * duration )
@@ -358,10 +360,10 @@ Query the duration in nanoseconds of `packet.`
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape:**
+**Call shape [`nestegg_packet_duration`](../video.lm2#L2277):**
 
 ```lm2
-video\nestegg\nestegg_packet_duration(packet := input_packet; duration := input_duration)
+video\nestegg\nestegg_packet_duration(input_packet input_duration)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -374,9 +376,9 @@ Source: [nestegg.h:447](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `packet` | `nestegg_packet *` | Packet initialized by #nestegg_read_packet. |
+| `packet` | `@c.nestegg_packet` | Packet initialized by #nestegg_read_packet. |
 
 ```c
 int nestegg_packet_encryption ( nestegg_packet * packet )
@@ -394,10 +396,10 @@ encryption infomation read from packet.
 encryption and parition information read from packet.
 -1 Error.
 
-**Call shape:**
+**Call shape [`nestegg_packet_encryption`](../video.lm2#L2643):**
 
 ```lm2
-video\nestegg\nestegg_packet_encryption(packet := input_packet)
+video\nestegg\nestegg_packet_encryption(input_packet)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -410,10 +412,10 @@ Source: [nestegg.h:493](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `packet` | `nestegg_packet *` | Packet initialized by #nestegg_read_packet. |
-| `end_offset` | `int64_t *` | Storage for the queried offset. |
+| `packet` | `@c.nestegg_packet` | Packet initialized by #nestegg_read_packet. |
+| `end_offset` | `@c.int64_t` | Storage for the queried offset. |
 
 ```c
 int nestegg_packet_end_offset ( nestegg_packet * packet , int64_t * end_offset )
@@ -424,10 +426,10 @@ Query the logical stream position after a packet has been fully read. For Simple
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape:**
+**Call shape [`nestegg_packet_end_offset`](../video.lm2#L2250):**
 
 ```lm2
-video\nestegg\nestegg_packet_end_offset(packet := input_packet; end_offset := input_end_offset)
+video\nestegg\nestegg_packet_end_offset(input_packet input_end_offset)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -440,9 +442,9 @@ Source: [nestegg.h:538](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `packet` | `nestegg_packet *` | Packet initialized by #nestegg_read_packet. |
+| `packet` | `@c.nestegg_packet` | Packet initialized by #nestegg_read_packet. |
 
 ```c
 int nestegg_packet_has_keyframe ( nestegg_packet * packet )
@@ -455,10 +457,10 @@ Query the keyframe status for a given packet.
 #NESTEGG_PACKET_HAS_KEYFRAME_UNKNOWN Unknown packet keyframe content.
 -1 Error.
 
-**Call shape:**
+**Call shape [`nestegg_packet_has_keyframe`](../video.lm2#L2651):**
 
 ```lm2
-video\nestegg\nestegg_packet_has_keyframe(packet := input_packet)
+video\nestegg\nestegg_packet_has_keyframe(input_packet)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -471,11 +473,11 @@ Source: [nestegg.h:425](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `packet` | `nestegg_packet *` | Packet initialized by #nestegg_read_packet. |
-| `iv` | `unsigned char const * *` | Storage for queried iv. |
-| `length` | `size_t *` | Length of returned iv, may be 0. The data is owned by the #nestegg_packet packet. |
+| `packet` | `@c.nestegg_packet` | Packet initialized by #nestegg_read_packet. |
+| `iv` | `c.lmx_media_nestegg_unsigned_char_const_9e1bd5a2fb` | Storage for queried iv. |
+| `length` | `@size_t` | Length of returned iv, may be 0. The data is owned by the #nestegg_packet packet. |
 
 ```c
 int nestegg_packet_iv ( nestegg_packet * packet , unsigned char const * * iv , size_t * length )
@@ -486,10 +488,10 @@ Query the IV for an encrypted packet. Expects a packet from an encrypted track, 
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape:**
+**Call shape [`nestegg_packet_iv`](../video.lm2#L2194):**
 
 ```lm2
-video\nestegg\nestegg_packet_iv(packet := input_packet; iv := input_iv; length := input_length)
+video\nestegg\nestegg_packet_iv(input_packet input_iv input_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -502,11 +504,11 @@ Source: [nestegg.h:506](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `packet` | `nestegg_packet *` | Packet initialized by #nestegg_read_packet. |
-| `partition_offsets` | `uint32_t const * *` | Storage for queried offsets. |
-| `num_offsets` | `uint8_t *` | Length of returned offsets, may be 0. The data is owned by the #nestegg_packet packet. |
+| `packet` | `@c.nestegg_packet` | Packet initialized by #nestegg_read_packet. |
+| `partition_offsets` | `c.lmx_media_nestegg_uint32_t_const_c9f8aa697f` | Storage for queried offsets. |
+| `num_offsets` | `@c.uint8_t` | Length of returned offsets, may be 0. The data is owned by the #nestegg_packet packet. |
 
 ```c
 int nestegg_packet_offsets ( nestegg_packet * packet , uint32_t const * * partition_offsets , uint8_t * num_offsets )
@@ -517,10 +519,10 @@ Query the packet for offsets.
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape:**
+**Call shape [`nestegg_packet_offsets`](../video.lm2#L2177):**
 
 ```lm2
-video\nestegg\nestegg_packet_offsets(packet := input_packet; partition_offsets := input_partition_offsets; num_offsets := input_num_offsets)
+video\nestegg\nestegg_packet_offsets(input_packet input_partition_offsets input_num_offsets)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -533,10 +535,10 @@ Source: [nestegg.h:518](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `packet` | `nestegg_packet *` | Packet initialized by #nestegg_read_packet. |
-| `reference_block` | `int64_t *` | pointer to store reference block in. |
+| `packet` | `@c.nestegg_packet` | Packet initialized by #nestegg_read_packet. |
+| `reference_block` | `@c.int64_t` | pointer to store reference block in. |
 
 ```c
 int nestegg_packet_reference_block ( nestegg_packet * packet , int64_t * reference_block )
@@ -547,10 +549,10 @@ Returns reference_block given packet
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape:**
+**Call shape [`nestegg_packet_reference_block`](../video.lm2#L2263):**
 
 ```lm2
-video\nestegg\nestegg_packet_reference_block(packet := input_packet; reference_block := input_reference_block)
+video\nestegg\nestegg_packet_reference_block(input_packet input_reference_block)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -563,10 +565,10 @@ Source: [nestegg.h:530](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `packet` | `nestegg_packet *` | Packet initialized by #nestegg_read_packet. |
-| `track` | `unsigned int *` | Storage for the queried zero based track index. |
+| `packet` | `@c.nestegg_packet` | Packet initialized by #nestegg_read_packet. |
+| `track` | `c.lmx_media_nestegg_unsigned_int_c3e88591f6` | Storage for the queried zero based track index. |
 
 ```c
 int nestegg_packet_track ( nestegg_packet * packet , unsigned int * track )
@@ -577,10 +579,10 @@ Query the track number of `packet.`
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape:**
+**Call shape [`nestegg_packet_track`](../video.lm2#L2221):**
 
 ```lm2
-video\nestegg\nestegg_packet_track(packet := input_packet; track := input_track)
+video\nestegg\nestegg_packet_track(input_packet input_track)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -593,10 +595,10 @@ Source: [nestegg.h:433](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `packet` | `nestegg_packet *` | Packet initialized by #nestegg_read_packet. |
-| `tstamp` | `uint64_t *` | Storage for the queried timestamp in nanoseconds. |
+| `packet` | `@c.nestegg_packet` | Packet initialized by #nestegg_read_packet. |
+| `tstamp` | `@c.uint64_t` | Storage for the queried timestamp in nanoseconds. |
 
 ```c
 int nestegg_packet_tstamp ( nestegg_packet * packet , uint64_t * tstamp )
@@ -607,10 +609,10 @@ Query the timestamp in nanoseconds of `packet.`
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape:**
+**Call shape [`nestegg_packet_tstamp`](../video.lm2#L2290):**
 
 ```lm2
-video\nestegg\nestegg_packet_tstamp(packet := input_packet; tstamp := input_tstamp)
+video\nestegg\nestegg_packet_tstamp(input_packet input_tstamp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -623,11 +625,11 @@ Source: [nestegg.h:440](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `nestegg *` | Stream context initialized by #nestegg_init. |
-| `track` | `unsigned int` | Zero based track number. |
-| `packet` | `nestegg_packet * *` | Storage for the returned nestegg_packet. |
+| `context` | `@c.nestegg` | Stream context initialized by #nestegg_init. |
+| `track` | `unsigned` | Zero based track number. |
+| `packet` | `@@c.nestegg_packet` | Storage for the returned nestegg_packet. |
 
 ```c
 int nestegg_read_last_packet ( nestegg * context , unsigned int track , nestegg_packet * * packet )
@@ -638,10 +640,10 @@ Read the last packet for a track without affecting current parser state.
 **Result:** 0       Success.
 -1      Error.
 
-**Call shape:**
+**Call shape [`nestegg_read_last_packet`](../video.lm2#L2560):**
 
 ```lm2
-video\nestegg\nestegg_read_last_packet(context := input_context; track := input_track; packet := input_packet)
+video\nestegg\nestegg_read_last_packet(input_context input_track input_packet)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -654,10 +656,10 @@ Source: [nestegg.h:403](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `nestegg *` | Context returned by #nestegg_init. |
-| `packet` | `nestegg_packet * *` | Storage for the returned nestegg_packet. |
+| `context` | `@c.nestegg` | Context returned by #nestegg_init. |
+| `packet` | `@@c.nestegg_packet` | Storage for the returned nestegg_packet. |
 
 ```c
 int nestegg_read_packet ( nestegg * context , nestegg_packet * * packet )
@@ -669,10 +671,10 @@ Read a packet of media data. A packet consists of one or more chunks of data ass
 0 End of stream.
 -1 Error.
 
-**Call shape:**
+**Call shape [`nestegg_read_packet`](../video.lm2#L2386):**
 
 ```lm2
-video\nestegg\nestegg_read_packet(context := input_context; packet := input_packet)
+video\nestegg\nestegg_read_packet(input_context input_packet)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -685,9 +687,9 @@ Source: [nestegg.h:392](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `nestegg *` | Stream context initialized by #nestegg_init. |
+| `context` | `@c.nestegg` | Stream context initialized by #nestegg_init. |
 
 ```c
 int nestegg_read_reset ( nestegg * context )
@@ -698,10 +700,10 @@ Reset parser state to the last valid state before nestegg_read_packet failed.
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape:**
+**Call shape [`nestegg_read_reset`](../video.lm2#L2618):**
 
 ```lm2
-video\nestegg\nestegg_read_reset(context := input_context)
+video\nestegg\nestegg_read_reset(input_context)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -714,10 +716,10 @@ Source: [nestegg.h:386](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `nestegg *` | Stream context initialized by #nestegg_init. |
-| `frames_out` | `uint64_t *` | Storage for the returned total frames count. |
+| `context` | `@c.nestegg` | Stream context initialized by #nestegg_init. |
+| `frames_out` | `@c.uint64_t` | Storage for the returned total frames count. |
 
 ```c
 int nestegg_read_total_frames_count ( nestegg * context , uint64_t * frames_out )
@@ -728,10 +730,10 @@ Read total frame count for a track without affecting current parser state.\ This
 **Result:** 0         Success.
 -1        Error.
 
-**Call shape:**
+**Call shape [`nestegg_read_total_frames_count`](../video.lm2#L2357):**
 
 ```lm2
-video\nestegg\nestegg_read_total_frames_count(context := input_context; frames_out := input_frames_out)
+video\nestegg\nestegg_read_total_frames_count(input_context input_frames_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -744,9 +746,9 @@ Source: [nestegg.h:413](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `unsigned char const *` | A buffer containing the beginning of a media file. |
+| `buffer` | `c.lmx_media_nestegg_unsigned_char_const_8f1b2a25b8` | A buffer containing the beginning of a media file. |
 | `length` | `size_t` | The size of the buffer. |
 
 ```c
@@ -758,10 +760,10 @@ Try to determine if the buffer looks like the beginning of a Mkv file.
 **Result:** 0 The file is not a Mkv file.
 1 The file is a Mkv Mkv.
 
-**Call shape:**
+**Call shape [`nestegg_sniff_mkv`](../video.lm2#L2123):**
 
 ```lm2
-video\nestegg\nestegg_sniff_mkv(buffer := input_buffer; length := input_length)
+video\nestegg\nestegg_sniff_mkv(input_buffer input_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -774,9 +776,9 @@ Source: [nestegg.h:561](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `unsigned char const *` | A buffer containing the beginning of a media file. |
+| `buffer` | `c.lmx_media_nestegg_unsigned_char_const_8f1b2a25b8` | A buffer containing the beginning of a media file. |
 | `length` | `size_t` | The size of the buffer. |
 
 ```c
@@ -788,10 +790,10 @@ Try to determine if the buffer looks like the beginning of a WebM file.
 **Result:** 0 The file is not a WebM file.
 1 The file is a WebM file.
 
-**Call shape:**
+**Call shape [`nestegg_sniff_webm`](../video.lm2#L2131):**
 
 ```lm2
-video\nestegg\nestegg_sniff_webm(buffer := input_buffer; length := input_length)
+video\nestegg\nestegg_sniff_webm(input_buffer input_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -804,11 +806,11 @@ Source: [nestegg.h:554](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `nestegg *` | Stream context initialized by #nestegg_init. |
-| `track` | `unsigned int` | Zero based track number. |
-| `params` | `nestegg_audio_params *` | Storage for the queried audio parameters. |
+| `context` | `@c.nestegg` | Stream context initialized by #nestegg_init. |
+| `track` | `unsigned` | Zero based track number. |
+| `params` | `@c.nestegg_audio_params` | Storage for the queried audio parameters. |
 
 ```c
 int nestegg_track_audio_params ( nestegg * context , unsigned int track , nestegg_audio_params * params )
@@ -819,10 +821,10 @@ Query the audio parameters specified by `track.`
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape:**
+**Call shape [`nestegg_track_audio_params`](../video.lm2#L2511):**
 
 ```lm2
-video\nestegg\nestegg_track_audio_params(context := input_context; track := input_track; params := input_params)
+video\nestegg\nestegg_track_audio_params(input_context input_track input_params)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -835,13 +837,13 @@ Source: [nestegg.h:345](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `nestegg *` | Stream context initialized by #nestegg_init. |
-| `track` | `unsigned int` | Zero based track number. |
-| `item` | `unsigned int` | Zero based chunk item number. |
-| `data` | `unsigned char * *` | Storage for the queried data pointer. The data is owned by the #nestegg context. |
-| `length` | `size_t *` | Storage for the queried data size. |
+| `context` | `@c.nestegg` | Stream context initialized by #nestegg_init. |
+| `track` | `unsigned` | Zero based track number. |
+| `item` | `unsigned` | Zero based chunk item number. |
+| `data` | `c.lmx_media_nestegg_unsigned_char_d965891725` | Storage for the queried data pointer. The data is owned by the #nestegg context. |
+| `length` | `@size_t` | Storage for the queried data size. |
 
 ```c
 int nestegg_track_codec_data ( nestegg * context , unsigned int track , unsigned int item , unsigned char * * data , size_t * length )
@@ -852,10 +854,10 @@ Get a pointer to chunk number `item` of codec initialization data for track.
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape:**
+**Call shape [`nestegg_track_codec_data`](../video.lm2#L2580):**
 
 ```lm2
-video\nestegg\nestegg_track_codec_data(context := input_context; track := input_track; item := input_item; data := input_data; length := input_length)
+video\nestegg\nestegg_track_codec_data(input_context input_track input_item input_data input_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -868,11 +870,11 @@ Source: [nestegg.h:323](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `nestegg *` | Stream context initialized by #nestegg_init. |
-| `track` | `unsigned int` | Zero based track number. |
-| `count` | `unsigned int *` | Storage for the queried chunk count. |
+| `context` | `@c.nestegg` | Stream context initialized by #nestegg_init. |
+| `track` | `unsigned` | Zero based track number. |
+| `count` | `c.lmx_media_nestegg_unsigned_int_c3e88591f6` | Storage for the queried chunk count. |
 
 ```c
 int nestegg_track_codec_data_count ( nestegg * context , unsigned int track , unsigned int * count )
@@ -883,10 +885,10 @@ Query the number of codec initialization chunks for `track.` Each chunk of data 
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape:**
+**Call shape [`nestegg_track_codec_data_count`](../video.lm2#L2478):**
 
 ```lm2
-video\nestegg\nestegg_track_codec_data_count(context := input_context; track := input_track; count := input_count)
+video\nestegg\nestegg_track_codec_data_count(input_context input_track input_count)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -899,10 +901,10 @@ Source: [nestegg.h:312](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `nestegg *` | Stream context initialized by #nestegg_init. |
-| `track` | `unsigned int` | Zero based track number. |
+| `context` | `@c.nestegg` | Stream context initialized by #nestegg_init. |
+| `track` | `unsigned` | Zero based track number. |
 
 ```c
 int nestegg_track_codec_id ( nestegg * context , unsigned int track )
@@ -918,10 +920,10 @@ Query the codec ID specified by `track.`
 #NESTEGG_CODEC_UNKNOWN Track codec is unknown.
 -1 Error.
 
-**Call shape:**
+**Call shape [`nestegg_track_codec_id`](../video.lm2#L2402):**
 
 ```lm2
-video\nestegg\nestegg_track_codec_id(context := input_context; track := input_track)
+video\nestegg\nestegg_track_codec_id(input_context input_track)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -934,12 +936,12 @@ Source: [nestegg.h:300](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `nestegg *` | Stream context initialized by #nestegg_init. |
-| `track` | `unsigned int` | Zero based track number. |
-| `content_enc_key_id` | `unsigned char const * *` | Storage for queried id. The content encryption key used. Owned by nestegg and will be freed separately. |
-| `content_enc_key_id_length` | `size_t *` | Length of the queried ContentEncKeyId in bytes. |
+| `context` | `@c.nestegg` | Stream context initialized by #nestegg_init. |
+| `track` | `unsigned` | Zero based track number. |
+| `content_enc_key_id` | `c.lmx_media_nestegg_unsigned_char_const_9e1bd5a2fb` | Storage for queried id. The content encryption key used. Owned by nestegg and will be freed separately. |
+| `content_enc_key_id_length` | `@size_t` | Length of the queried ContentEncKeyId in bytes. |
 
 ```c
 int nestegg_track_content_enc_key_id ( nestegg * context , unsigned int track , unsigned char const * * content_enc_key_id , size_t * content_enc_key_id_length )
@@ -950,10 +952,10 @@ Query the ContentEncKeyId for `track.` Will return an error if the track in not 
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape:**
+**Call shape [`nestegg_track_content_enc_key_id`](../video.lm2#L2461):**
 
 ```lm2
-video\nestegg\nestegg_track_content_enc_key_id(context := input_context; track := input_track; content_enc_key_id := input_content_enc_key_id; content_enc_key_id_length := input_content_enc_key_id_length)
+video\nestegg\nestegg_track_content_enc_key_id(input_context input_track input_content_enc_key_id input_content_enc_key_id_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -966,10 +968,10 @@ Source: [nestegg.h:363](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `nestegg *` | Stream context initialized by #nestegg_init. |
-| `tracks` | `unsigned int *` | Storage for the queried track count. |
+| `context` | `@c.nestegg` | Stream context initialized by #nestegg_init. |
+| `tracks` | `c.lmx_media_nestegg_unsigned_int_c3e88591f6` | Storage for the queried track count. |
 
 ```c
 int nestegg_track_count ( nestegg * context , unsigned int * tracks )
@@ -980,10 +982,10 @@ Query the number of tracks in the media stream.
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape:**
+**Call shape [`nestegg_track_count`](../video.lm2#L2145):**
 
 ```lm2
-video\nestegg\nestegg_track_count(context := input_context; tracks := input_tracks)
+video\nestegg\nestegg_track_count(input_context input_tracks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -996,11 +998,11 @@ Source: [nestegg.h:251](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `nestegg *` | Stream context initialized by #nestegg_init. |
-| `track` | `unsigned int` | Zero based track number. |
-| `duration` | `uint64_t *` | Storage for the default duration in nanoseconds. |
+| `context` | `@c.nestegg` | Stream context initialized by #nestegg_init. |
+| `track` | `unsigned` | Zero based track number. |
+| `duration` | `@c.uint64_t` | Storage for the default duration in nanoseconds. |
 
 ```c
 int nestegg_track_default_duration ( nestegg * context , unsigned int track , uint64_t * duration )
@@ -1011,10 +1013,10 @@ Query the default frame duration for `track.` For a video track, this is typical
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape:**
+**Call shape [`nestegg_track_default_duration`](../video.lm2#L2544):**
 
 ```lm2
-video\nestegg\nestegg_track_default_duration(context := input_context; track := input_track; duration := input_duration)
+video\nestegg\nestegg_track_default_duration(input_context input_track input_duration)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1027,10 +1029,10 @@ Source: [nestegg.h:376](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `nestegg *` | Stream context initialized by #nestegg_init. |
-| `track` | `unsigned int` | Zero based track number. |
+| `context` | `@c.nestegg` | Stream context initialized by #nestegg_init. |
+| `track` | `unsigned` | Zero based track number. |
 
 ```c
 int nestegg_track_encoding ( nestegg * context , unsigned int track )
@@ -1042,10 +1044,10 @@ Query the encoding status for `track.` If a track has multiple encodings the fir
 #NESTEGG_ENCODING_ENCRYPTION The track is encrypted and compressed.
 -1 Error.
 
-**Call shape:**
+**Call shape [`nestegg_track_encoding`](../video.lm2#L2411):**
 
 ```lm2
-video\nestegg\nestegg_track_encoding(context := input_context; track := input_track)
+video\nestegg\nestegg_track_encoding(input_context input_track)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1058,11 +1060,11 @@ Source: [nestegg.h:354](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `nestegg *` | Stream context initialized by #nestegg_init. |
-| `track` | `unsigned int` | Zero based track number. |
-| `tstamp` | `uint64_t` | Absolute timestamp in nanoseconds. |
+| `context` | `@c.nestegg` | Stream context initialized by #nestegg_init. |
+| `track` | `unsigned` | Zero based track number. |
+| `tstamp` | `c.uint64_t` | Absolute timestamp in nanoseconds. |
 
 ```c
 int nestegg_track_seek ( nestegg * context , unsigned int track , uint64_t tstamp )
@@ -1073,10 +1075,10 @@ Seek `track` to `tstamp.` Stream seek will terminate at the earliest key point i
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape:**
+**Call shape [`nestegg_track_seek`](../video.lm2#L2495):**
 
 ```lm2
-video\nestegg\nestegg_track_seek(context := input_context; track := input_track; tstamp := input_tstamp)
+video\nestegg\nestegg_track_seek(input_context input_track input_tstamp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1089,10 +1091,10 @@ Source: [nestegg.h:281](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `nestegg *` | Stream context initialized by #nestegg_init. |
-| `track` | `unsigned int` | Zero based track number. |
+| `context` | `@c.nestegg` | Stream context initialized by #nestegg_init. |
+| `track` | `unsigned` | Zero based track number. |
 
 ```c
 int nestegg_track_type ( nestegg * context , unsigned int track )
@@ -1105,10 +1107,10 @@ Query the type specified by `track.`
 #NESTEGG_TRACK_UNKNOWN Track type is unknown.
 -1 Error.
 
-**Call shape:**
+**Call shape [`nestegg_track_type`](../video.lm2#L2420):**
 
 ```lm2
-video\nestegg\nestegg_track_type(context := input_context; track := input_track)
+video\nestegg\nestegg_track_type(input_context input_track)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1121,11 +1123,11 @@ Source: [nestegg.h:291](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `nestegg *` | Stream context initialized by #nestegg_init. |
-| `track` | `unsigned int` | Zero based track number. |
-| `params` | `nestegg_video_params *` | Storage for the queried video parameters. |
+| `context` | `@c.nestegg` | Stream context initialized by #nestegg_init. |
+| `track` | `unsigned` | Zero based track number. |
+| `params` | `@c.nestegg_video_params` | Storage for the queried video parameters. |
 
 ```c
 int nestegg_track_video_params ( nestegg * context , unsigned int track , nestegg_video_params * params )
@@ -1136,10 +1138,10 @@ Query the video parameters specified by `track.`
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape:**
+**Call shape [`nestegg_track_video_params`](../video.lm2#L2527):**
 
 ```lm2
-video\nestegg\nestegg_track_video_params(context := input_context; track := input_track; params := input_params)
+video\nestegg\nestegg_track_video_params(input_context input_track input_params)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1152,10 +1154,10 @@ Source: [nestegg.h:336](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `nestegg *` | Stream context initialized by #nestegg_init. |
-| `scale` | `uint64_t *` | Storage for the queried scale factor. |
+| `context` | `@c.nestegg` | Stream context initialized by #nestegg_init. |
+| `scale` | `@c.uint64_t` | Storage for the queried scale factor. |
 
 ```c
 int nestegg_tstamp_scale ( nestegg * context , uint64_t * scale )
@@ -1169,10 +1171,10 @@ Query the tstamp scale of the media stream in nanoseconds.
 note: Timestamps presented by nestegg have been scaled by this value
 before presentation to the caller.
 
-**Call shape:**
+**Call shape [`nestegg_tstamp_scale`](../video.lm2#L2370):**
 
 ```lm2
-video\nestegg\nestegg_tstamp_scale(context := input_context; scale := input_scale)
+video\nestegg\nestegg_tstamp_scale(input_context input_scale)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

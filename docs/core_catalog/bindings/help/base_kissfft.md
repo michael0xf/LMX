@@ -4,6 +4,8 @@ Pinned source version: `131.1.0`. License: BSD-3-Clause.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_99508543c44899a0"></a>
 ## `kfc_cleanup`
 
@@ -19,7 +21,7 @@ free all cached objects
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kfc_cleanup`](../math.lm2#L37613):**
 
 ```lm2
 math\transform\kissfft\kfc_cleanup()
@@ -35,11 +37,11 @@ Source: [kfc.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `nfft` | `int` | Parameter of the source C declaration. |
-| `fin` | `const kiss_fft_cpx *` | Parameter of the source C declaration. |
-| `fout` | `kiss_fft_cpx *` | Parameter of the source C declaration. |
+| `nfft` | `int` | — |
+| `fin` | `c.lmx_base_kissfft_readonly_kiss_fft_cpx_f68f835a77` | — |
+| `fout` | `@c.kiss_fft_cpx` | — |
 
 ```c
 void KISS_FFT_API kfc_fft ( int nfft , const kiss_fft_cpx * fin , kiss_fft_cpx * fout )
@@ -49,10 +51,10 @@ forward complex FFT
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kfc_fft`](../math.lm2#L37564):**
 
 ```lm2
-math\transform\kissfft\kfc_fft(nfft := input_nfft; fin := input_fin; fout := input_fout)
+math\transform\kissfft\kfc_fft(input_nfft input_fin input_fout)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -65,11 +67,11 @@ Source: [kfc.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `nfft` | `int` | Parameter of the source C declaration. |
-| `fin` | `const kiss_fft_cpx *` | Parameter of the source C declaration. |
-| `fout` | `kiss_fft_cpx *` | Parameter of the source C declaration. |
+| `nfft` | `int` | — |
+| `fin` | `c.lmx_base_kissfft_readonly_kiss_fft_cpx_f68f835a77` | — |
+| `fout` | `@c.kiss_fft_cpx` | — |
 
 ```c
 void KISS_FFT_API kfc_ifft ( int nfft , const kiss_fft_cpx * fin , kiss_fft_cpx * fout )
@@ -79,10 +81,10 @@ reverse complex FFT
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kfc_ifft`](../math.lm2#L37572):**
 
 ```lm2
-math\transform\kissfft\kfc_ifft(nfft := input_nfft; fin := input_fin; fout := input_fout)
+math\transform\kissfft\kfc_ifft(input_nfft input_fin input_fout)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -95,11 +97,11 @@ Source: [kfc.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cfg` | `kiss_fft_cfg` | Parameter of the source C declaration. |
-| `fin` | `const kiss_fft_cpx *` | Parameter of the source C declaration. |
-| `fout` | `kiss_fft_cpx *` | Parameter of the source C declaration. |
+| `cfg` | `c.kiss_fft_cfg` | — |
+| `fin` | `c.lmx_base_kissfft_readonly_kiss_fft_cpx_f68f835a77` | — |
+| `fout` | `@c.kiss_fft_cpx` | — |
 
 ```c
 void KISS_FFT_API kiss_fft ( kiss_fft_cfg cfg , const kiss_fft_cpx * fin , kiss_fft_cpx * fout )
@@ -116,10 +118,10 @@ f[k].r and f[k].i
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kiss_fft`](../math.lm2#L37428):**
 
 ```lm2
-math\transform\kissfft\kiss_fft(cfg := input_cfg; fin := input_fin; fout := input_fout)
+math\transform\kissfft\kiss_fft(input_cfg input_fin input_fout)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -132,12 +134,12 @@ Source: [kiss_fft.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `nfft` | `int` | Parameter of the source C declaration. |
-| `inverse_fft` | `int` | Parameter of the source C declaration. |
-| `mem` | `void *` | Parameter of the source C declaration. |
-| `lenmem` | `size_t *` | Parameter of the source C declaration. |
+| `nfft` | `int` | — |
+| `inverse_fft` | `int` | — |
+| `mem` | `@` | — |
+| `lenmem` | `@size_t` | — |
 
 ```c
 kiss_fft_cfg KISS_FFT_API kiss_fft_alloc ( int nfft , int inverse_fft , void * mem , size_t * lenmem )
@@ -171,10 +173,10 @@ It can be freed with free(), rather than a kiss_fft-specific function.
 
 **Native result:** `kiss_fft_cfg`.
 
-**Call shape:**
+**Call shape [`kiss_fft_alloc`](../math.lm2#L37589):**
 
 ```lm2
-math\transform\kissfft\kiss_fft_alloc(nfft := input_nfft; inverse_fft := input_inverse_fft; mem := input_mem; lenmem := input_lenmem)
+math\transform\kissfft\kiss_fft_alloc(input_nfft input_inverse_fft input_mem input_lenmem)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -197,7 +199,7 @@ Cleans up some memory that gets managed internally. Not necessary to call, but i
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kiss_fft_cleanup`](../math.lm2#L37620):**
 
 ```lm2
 math\transform\kissfft\kiss_fft_cleanup()
@@ -213,9 +215,9 @@ Source: [kiss_fft.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
+| `n` | `int` | — |
 
 ```c
 int KISS_FFT_API kiss_fft_next_fast_size ( int n )
@@ -233,10 +235,10 @@ math\transform\kissfft\kiss_fft_next_fast_size(17)
 
 Source-grounded example from the component help. Expected result: 18. Execution: NOT_RUN.
 
-**Call shape:**
+**Call shape [`kiss_fft_next_fast_size`](../math.lm2#L37414):**
 
 ```lm2
-math\transform\kissfft\kiss_fft_next_fast_size(n := input_n)
+math\transform\kissfft\kiss_fft_next_fast_size(input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -249,12 +251,12 @@ Source: [kiss_fft.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cfg` | `kiss_fft_cfg` | Parameter of the source C declaration. |
-| `fin` | `const kiss_fft_cpx *` | Parameter of the source C declaration. |
-| `fout` | `kiss_fft_cpx *` | Parameter of the source C declaration. |
-| `fin_stride` | `int` | Parameter of the source C declaration. |
+| `cfg` | `c.kiss_fft_cfg` | — |
+| `fin` | `c.lmx_base_kissfft_readonly_kiss_fft_cpx_f68f835a77` | — |
+| `fout` | `@c.kiss_fft_cpx` | — |
+| `fin_stride` | `int` | — |
 
 ```c
 void KISS_FFT_API kiss_fft_stride ( kiss_fft_cfg cfg , const kiss_fft_cpx * fin , kiss_fft_cpx * fout , int fin_stride )
@@ -264,10 +266,10 @@ A more generic version of the above function. It reads its input from every Nth 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kiss_fft_stride`](../math.lm2#L37444):**
 
 ```lm2
-math\transform\kissfft\kiss_fft_stride(cfg := input_cfg; fin := input_fin; fout := input_fout; fin_stride := input_fin_stride)
+math\transform\kissfft\kiss_fft_stride(input_cfg input_fin input_fout input_fin_stride)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -280,11 +282,11 @@ Source: [kiss_fft.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cfg` | `kiss_fftnd_cfg` | Parameter of the source C declaration. |
-| `fin` | `const kiss_fft_cpx *` | Parameter of the source C declaration. |
-| `fout` | `kiss_fft_cpx *` | Parameter of the source C declaration. |
+| `cfg` | `c.kiss_fftnd_cfg` | — |
+| `fin` | `c.lmx_base_kissfft_readonly_kiss_fft_cpx_f68f835a77` | — |
+| `fout` | `@c.kiss_fft_cpx` | — |
 
 ```c
 void KISS_FFT_API kiss_fftnd ( kiss_fftnd_cfg cfg , const kiss_fft_cpx * fin , kiss_fft_cpx * fout )
@@ -352,10 +354,10 @@ sum( [ sum(ap) sum(bp) sum(cp) sum(dp) ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kiss_fftnd`](../math.lm2#L37458):**
 
 ```lm2
-math\transform\kissfft\kiss_fftnd(cfg := input_cfg; fin := input_fin; fout := input_fout)
+math\transform\kissfft\kiss_fftnd(input_cfg input_fin input_fout)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -368,13 +370,13 @@ Source: [kiss_fftnd.c:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dims` | `const int *` | Parameter of the source C declaration. |
-| `ndims` | `int` | Parameter of the source C declaration. |
-| `inverse_fft` | `int` | Parameter of the source C declaration. |
-| `mem` | `void *` | Parameter of the source C declaration. |
-| `lenmem` | `size_t *` | Parameter of the source C declaration. |
+| `dims` | `c.lmx_base_kissfft_readonly_int_a8f883e564` | — |
+| `ndims` | `int` | — |
+| `inverse_fft` | `int` | — |
+| `mem` | `@` | — |
+| `lenmem` | `@size_t` | — |
 
 ```c
 kiss_fftnd_cfg KISS_FFT_API kiss_fftnd_alloc ( const int * dims , int ndims , int inverse_fft , void * mem , size_t * lenmem )
@@ -382,10 +384,10 @@ kiss_fftnd_cfg KISS_FFT_API kiss_fftnd_alloc ( const int * dims , int ndims , in
 
 **Native result:** `kiss_fftnd_cfg`.
 
-**Call shape:**
+**Call shape [`kiss_fftnd_alloc`](../math.lm2#L37533):**
 
 ```lm2
-math\transform\kissfft\kiss_fftnd_alloc(dims := input_dims; ndims := input_ndims; inverse_fft := input_inverse_fft; mem := input_mem; lenmem := input_lenmem)
+math\transform\kissfft\kiss_fftnd_alloc(input_dims input_ndims input_inverse_fft input_mem input_lenmem)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -400,11 +402,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cfg` | `kiss_fftndr_cfg` | Parameter of the source C declaration. |
-| `timedata` | `const kiss_fft_scalar *` | Parameter of the source C declaration. |
-| `freqdata` | `kiss_fft_cpx *` | Parameter of the source C declaration. |
+| `cfg` | `c.kiss_fftndr_cfg` | — |
+| `timedata` | `c.lmx_base_kissfft_readonly_kiss_fft_scalar_8df1cb6d20` | — |
+| `freqdata` | `@c.kiss_fft_cpx` | — |
 
 ```c
 void KISS_FFT_API kiss_fftndr ( kiss_fftndr_cfg cfg , const kiss_fft_scalar * timedata , kiss_fft_cpx * freqdata )
@@ -416,10 +418,10 @@ If you don't care to allocate space, use mem = lenmem = NULL
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kiss_fftndr`](../math.lm2#L37487):**
 
 ```lm2
-math\transform\kissfft\kiss_fftndr(cfg := input_cfg; timedata := input_timedata; freqdata := input_freqdata)
+math\transform\kissfft\kiss_fftndr(input_cfg input_timedata input_freqdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -432,13 +434,13 @@ Source: [kiss_fftndr.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dims` | `const int *` | Parameter of the source C declaration. |
-| `ndims` | `int` | Parameter of the source C declaration. |
-| `inverse_fft` | `int` | Parameter of the source C declaration. |
-| `mem` | `void *` | Parameter of the source C declaration. |
-| `lenmem` | `size_t *` | Parameter of the source C declaration. |
+| `dims` | `c.lmx_base_kissfft_readonly_int_a8f883e564` | — |
+| `ndims` | `int` | — |
+| `inverse_fft` | `int` | — |
+| `mem` | `@` | — |
+| `lenmem` | `@size_t` | — |
 
 ```c
 kiss_fftndr_cfg KISS_FFT_API kiss_fftndr_alloc ( const int * dims , int ndims , int inverse_fft , void * mem , size_t * lenmem )
@@ -446,10 +448,10 @@ kiss_fftndr_cfg KISS_FFT_API kiss_fftndr_alloc ( const int * dims , int ndims , 
 
 **Native result:** `kiss_fftndr_cfg`.
 
-**Call shape:**
+**Call shape [`kiss_fftndr_alloc`](../math.lm2#L37550):**
 
 ```lm2
-math\transform\kissfft\kiss_fftndr_alloc(dims := input_dims; ndims := input_ndims; inverse_fft := input_inverse_fft; mem := input_mem; lenmem := input_lenmem)
+math\transform\kissfft\kiss_fftndr_alloc(input_dims input_ndims input_inverse_fft input_mem input_lenmem)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -464,11 +466,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cfg` | `kiss_fftndr_cfg` | Parameter of the source C declaration. |
-| `freqdata` | `const kiss_fft_cpx *` | Parameter of the source C declaration. |
-| `timedata` | `kiss_fft_scalar *` | Parameter of the source C declaration. |
+| `cfg` | `c.kiss_fftndr_cfg` | — |
+| `freqdata` | `c.lmx_base_kissfft_readonly_kiss_fft_cpx_f68f835a77` | — |
+| `timedata` | `@c.kiss_fft_scalar` | — |
 
 ```c
 void KISS_FFT_API kiss_fftndri ( kiss_fftndr_cfg cfg , const kiss_fft_cpx * freqdata , kiss_fft_scalar * timedata )
@@ -478,10 +480,10 @@ input timedata has dims[0] X dims[1] X ... X dims[ndims-1] scalar points output 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kiss_fftndri`](../math.lm2#L37473):**
 
 ```lm2
-math\transform\kissfft\kiss_fftndri(cfg := input_cfg; freqdata := input_freqdata; timedata := input_timedata)
+math\transform\kissfft\kiss_fftndri(input_cfg input_freqdata input_timedata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -494,11 +496,11 @@ Source: [kiss_fftndr.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cfg` | `kiss_fftr_cfg` | Parameter of the source C declaration. |
-| `timedata` | `const kiss_fft_scalar *` | Parameter of the source C declaration. |
-| `freqdata` | `kiss_fft_cpx *` | Parameter of the source C declaration. |
+| `cfg` | `c.kiss_fftr_cfg` | — |
+| `timedata` | `c.lmx_base_kissfft_readonly_kiss_fft_scalar_8df1cb6d20` | — |
+| `freqdata` | `@c.kiss_fft_cpx` | — |
 
 ```c
 void KISS_FFT_API kiss_fftr ( kiss_fftr_cfg cfg , const kiss_fft_scalar * timedata , kiss_fft_cpx * freqdata )
@@ -510,10 +512,10 @@ If you don't care to allocate space, use mem = lenmem = NULL
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kiss_fftr`](../math.lm2#L37515):**
 
 ```lm2
-math\transform\kissfft\kiss_fftr(cfg := input_cfg; timedata := input_timedata; freqdata := input_freqdata)
+math\transform\kissfft\kiss_fftr(input_cfg input_timedata input_freqdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -526,12 +528,12 @@ Source: [kiss_fftr.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `nfft` | `int` | Parameter of the source C declaration. |
-| `inverse_fft` | `int` | Parameter of the source C declaration. |
-| `mem` | `void *` | Parameter of the source C declaration. |
-| `lenmem` | `size_t *` | Parameter of the source C declaration. |
+| `nfft` | `int` | — |
+| `inverse_fft` | `int` | — |
+| `mem` | `@` | — |
+| `lenmem` | `@size_t` | — |
 
 ```c
 kiss_fftr_cfg KISS_FFT_API kiss_fftr_alloc ( int nfft , int inverse_fft , void * mem , size_t * lenmem )
@@ -539,10 +541,10 @@ kiss_fftr_cfg KISS_FFT_API kiss_fftr_alloc ( int nfft , int inverse_fft , void *
 
 **Native result:** `kiss_fftr_cfg`.
 
-**Call shape:**
+**Call shape [`kiss_fftr_alloc`](../math.lm2#L37604):**
 
 ```lm2
-math\transform\kissfft\kiss_fftr_alloc(nfft := input_nfft; inverse_fft := input_inverse_fft; mem := input_mem; lenmem := input_lenmem)
+math\transform\kissfft\kiss_fftr_alloc(input_nfft input_inverse_fft input_mem input_lenmem)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -557,11 +559,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cfg` | `kiss_fftr_cfg` | Parameter of the source C declaration. |
-| `freqdata` | `const kiss_fft_cpx *` | Parameter of the source C declaration. |
-| `timedata` | `kiss_fft_scalar *` | Parameter of the source C declaration. |
+| `cfg` | `c.kiss_fftr_cfg` | — |
+| `freqdata` | `c.lmx_base_kissfft_readonly_kiss_fft_cpx_f68f835a77` | — |
+| `timedata` | `@c.kiss_fft_scalar` | — |
 
 ```c
 void KISS_FFT_API kiss_fftri ( kiss_fftr_cfg cfg , const kiss_fft_cpx * freqdata , kiss_fft_scalar * timedata )
@@ -571,10 +573,10 @@ input timedata has nfft scalar points output freqdata has nfft/2+1 complex point
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kiss_fftri`](../math.lm2#L37501):**
 
 ```lm2
-math\transform\kissfft\kiss_fftri(cfg := input_cfg; freqdata := input_freqdata; timedata := input_timedata)
+math\transform\kissfft\kiss_fftri(input_cfg input_freqdata input_timedata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

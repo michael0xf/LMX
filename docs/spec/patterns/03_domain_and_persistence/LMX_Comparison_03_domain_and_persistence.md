@@ -1,6 +1,6 @@
 # Доменная модель и хранение данных
 
-Редакция 5 декабря 2026 года. Полные размеры листингов.
+Редакция 7 декабря 2026 года. Полные размеры листингов.
 
 ## Доменная модель и хранение данных
 
@@ -9,13 +9,13 @@
 | ID | Сценарий | LMX | Python | C# | Слой |
 | --- | --- | --- | --- | --- | --- |
 | 016 | Repository | 258 | <span style="color:#176233"><u>189</u></span> | 227 | Клиент |
-| 094 | FindById — implementation | 393 | <span style="color:#176233"><u>68</u></span> | 266 | Реализация |
-| 017 | Unit of Work | <span style="color:#176233"><u>226</u></span> | 233 | 339 | Сценарий |
-| 018 | Data Mapper | <span style="color:#176233"><u>245</u></span> | 260 | 302 | Сценарий |
-| 019 | Active Record | <span style="color:#176233"><u>159</u></span> | 229 | 300 | Сценарий |
-| 020 | Table Data Gateway | <span style="color:#176233"><u>169</u></span> | 214 | 280 | Сценарий |
-| 021 | Row Data Gateway | <span style="color:#176233"><u>121</u></span> | 176 | 214 | Сценарий |
-| 022 | DAO — Data Access Object | <span style="color:#176233"><u>198</u></span> | 214 | 349 | Сценарий |
+| 094 | FindById — implementation | 392 | <span style="color:#176233"><u>68</u></span> | 266 | Реализация |
+| 017 | Unit of Work | <span style="color:#176233"><u>224</u></span> | 233 | 339 | Сценарий |
+| 018 | Data Mapper | <span style="color:#176233"><u>244</u></span> | 260 | 302 | Сценарий |
+| 019 | Active Record | <span style="color:#176233"><u>158</u></span> | 229 | 300 | Сценарий |
+| 020 | Table Data Gateway | <span style="color:#176233"><u>166</u></span> | 214 | 280 | Сценарий |
+| 021 | Row Data Gateway | <span style="color:#176233"><u>119</u></span> | 176 | 214 | Сценарий |
+| 022 | DAO — Data Access Object | <span style="color:#176233"><u>197</u></span> | 214 | 349 | Сценарий |
 | 023 | DTO — Data Transfer Object | <span style="color:#176233"><u>137</u></span> | 145 | 197 | Сценарий |
 | 024 | Domain Model | <span style="color:#176233"><u>144</u></span> | 179 | 224 | Сценарий |
 | 025 | Transaction Script | 294 | <span style="color:#176233"><u>222</u></span> | 387 | Сценарий |
@@ -23,13 +23,13 @@
 | 027 | Service Layer | 250 | <span style="color:#176233"><u>150</u></span> | 387 | Сценарий |
 | 028 | Identity Map | <span style="color:#176233"><u>98</u></span> | 148 | 245 | Сценарий |
 | 029 | Lazy Load | <span style="color:#176233"><u>133</u></span> | 176 | 155 | Сценарий |
-| 030 | Query Object | <span style="color:#176233"><u>178</u></span> | 254 | 294 | Сценарий |
+| 030 | Query Object | <span style="color:#176233"><u>176</u></span> | 254 | 294 | Сценарий |
 | 031 | Specification | 218 | <span style="color:#176233"><u>140</u></span> | 274 | Клиент |
-| 095 | Specification combinator — implementation | 1561 | <span style="color:#176233"><u>83</u></span> | 176 | Реализация |
+| 095 | Specification combinator — implementation | 1558 | <span style="color:#176233"><u>83</u></span> | 176 | Реализация |
 | 032 | Value Object | 569 | 213 | <span style="color:#176233"><u>203</u></span> | Клиент |
-| 096 | Money value equality — implementation | 299 | <span style="color:#176233"><u>268</u></span> | 335 | Реализация |
-| 033 | Optimistic Offline Lock | 114 | <span style="color:#176233"><u>100</u></span> | 242 | Сценарий |
-| 034 | Pessimistic Offline Lock | <span style="color:#176233"><u>200</u></span> | 295 | 438 | Сценарий |
+| 096 | Money value equality — implementation | 295 | <span style="color:#176233"><u>268</u></span> | 335 | Реализация |
+| 033 | Optimistic Offline Lock | 112 | <span style="color:#176233"><u>100</u></span> | 242 | Сценарий |
+| 034 | Pessimistic Offline Lock | <span style="color:#176233"><u>194</u></span> | 295 | 438 | Сценарий |
 
 Python показывает компактные функции, dataclass и явные адаптеры; C# — records, интерфейсы и привычную организацию прикладного доступа к данным. LMX сопоставляется с обоими без обязательной иерархии классов.
 

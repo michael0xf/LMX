@@ -64,12 +64,12 @@ Example:
                 skipped += 1
             if: i > begin && i - begin >= minimum
                 []char: word []
-                sys\resize(word; i - begin)
+                sys\resize(word, i - begin)
                 int: j 0
                 while: j < length(word)
                     word[j] := text[begin + j]
                     j += 1
-                FxSeqPush\append(out; (word record))
+                FxSeqPush\append(out, (word record))
         ---
         return: (out; skipped)
 ```
@@ -92,8 +92,8 @@ Example:
     return: @
     run:
         throws: copy(@partial\throws) copy(@byteText\throws) copy(@atLeast\throws) copy(@eachMatch\throws) copy(@collect\throws) copy(@map\throws) copy(@matchedValue\throws) copy(@filter\throws)
-        @: words map(collect(eachMatch(byteText(text); (asciiLetter atLeast 1))); matchedValue)
-        @: selected filter(words; partial(@LongWord\test; (minimum)))
+        @: words map(collect(eachMatch(byteText(text), (asciiLetter atLeast 1))), matchedValue)
+        @: selected filter(words, partial(@LongWord\test, (minimum)))
         return: (selected; length(words) - length(selected))
 ```
 

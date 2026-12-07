@@ -32,10 +32,10 @@ Execute advances parsing; state queries read the parsed method or response statu
 
 - [`net\http\llhttp__internal_execute`](../../docs/core_catalog/bindings/net.lm2#L14912)
 
-  **Call shape:**
+  **Call shape [`llhttp__internal_execute`](../../docs/core_catalog/bindings/net.lm2#L14912):**
 
   ```lm2
-  net\http\llhttp\llhttp__internal_execute(s := input_s; p := input_p; endp := input_endp)
+  net\http\llhttp\llhttp__internal_execute(input_s input_p input_endp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -48,10 +48,10 @@ Execute advances parsing; state queries read the parsed method or response statu
 
   Parse full or partial request/response, invoking user callbacks along the way.
 
-  **Call shape:**
+  **Call shape [`llhttp_execute`](../../docs/core_catalog/bindings/net.lm2#L14954):**
 
   ```lm2
-  net\http\llhttp\llhttp_execute(parser := input_parser; data := input_data; len := input_len)
+  net\http\llhttp\llhttp_execute(input_parser input_data input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -62,10 +62,10 @@ Execute advances parsing; state queries read the parsed method or response statu
 
 - [`net\http\llhttp_get_method`](../../docs/core_catalog/bindings/net.lm2#L15088)
 
-  **Call shape:**
+  **Call shape [`llhttp_get_method`](../../docs/core_catalog/bindings/net.lm2#L15088):**
 
   ```lm2
-  net\http\llhttp\llhttp_get_method(parser := input_parser)
+  net\http\llhttp\llhttp_get_method(input_parser)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -76,10 +76,10 @@ Execute advances parsing; state queries read the parsed method or response statu
 
 - [`net\http\llhttp_get_status_code`](../../docs/core_catalog/bindings/net.lm2#L15108)
 
-  **Call shape:**
+  **Call shape [`llhttp_get_status_code`](../../docs/core_catalog/bindings/net.lm2#L15108):**
 
   ```lm2
-  net\http\llhttp\llhttp_get_status_code(parser := input_parser)
+  net\http\llhttp\llhttp_get_status_code(input_parser)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -92,10 +92,10 @@ Execute advances parsing; state queries read the parsed method or response statu
 
   Returns textual name of HTTP method
 
-  **Call shape:**
+  **Call shape [`llhttp_method_name`](../../docs/core_catalog/bindings/net.lm2#L14832):**
 
   ```lm2
-  net\http\llhttp\llhttp_method_name(method := input_method)
+  net\http\llhttp\llhttp_method_name(input_method)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -108,10 +108,10 @@ Execute advances parsing; state queries read the parsed method or response statu
 
   Returns textual name of HTTP status
 
-  **Call shape:**
+  **Call shape [`llhttp_status_name`](../../docs/core_catalog/bindings/net.lm2#L14843):**
 
   ```lm2
-  net\http\llhttp\llhttp_status_name(status := input_status)
+  net\http\llhttp\llhttp_status_name(input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -131,10 +131,10 @@ These parameters control parser allowances for header and chunked-body formats.
 
   Enables/disables lenient handling of conflicting `Transfer-Encoding` and `Content-Length` headers (disabled by default).
 
-  **Call shape:**
+  **Call shape [`llhttp_set_lenient_chunked_length`](../../docs/core_catalog/bindings/net.lm2#L14967):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_chunked_length(parser := input_parser; enabled := input_enabled)
+  net\http\llhttp\llhttp_set_lenient_chunked_length(input_parser input_enabled)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -147,10 +147,10 @@ These parameters control parser allowances for header and chunked-body formats.
 
   Enables/disables relaxed handling of unusual characters in header values.
 
-  **Call shape:**
+  **Call shape [`llhttp_set_lenient_header_value_relaxed`](../../docs/core_catalog/bindings/net.lm2#L14981):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_header_value_relaxed(parser := input_parser; enabled := input_enabled)
+  net\http\llhttp\llhttp_set_lenient_header_value_relaxed(input_parser input_enabled)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -163,10 +163,10 @@ These parameters control parser allowances for header and chunked-body formats.
 
   Enables/disables lenient header value parsing (disabled by default).
 
-  **Call shape:**
+  **Call shape [`llhttp_set_lenient_headers`](../../docs/core_catalog/bindings/net.lm2#L14988):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_headers(parser := input_parser; enabled := input_enabled)
+  net\http\llhttp\llhttp_set_lenient_headers(input_parser input_enabled)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -179,10 +179,10 @@ These parameters control parser allowances for header and chunked-body formats.
 
   Enables/disables lenient handling of chunks not separated via CRLF.
 
-  **Call shape:**
+  **Call shape [`llhttp_set_lenient_optional_crlf_after_chunk`](../../docs/core_catalog/bindings/net.lm2#L15009):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_optional_crlf_after_chunk(parser := input_parser; enabled := input_enabled)
+  net\http\llhttp\llhttp_set_lenient_optional_crlf_after_chunk(input_parser input_enabled)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -195,10 +195,10 @@ These parameters control parser allowances for header and chunked-body formats.
 
   Enables/disables lenient handling of spaces after chunk size.
 
-  **Call shape:**
+  **Call shape [`llhttp_set_lenient_spaces_after_chunk_size`](../../docs/core_catalog/bindings/net.lm2#L15023):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_spaces_after_chunk_size(parser := input_parser; enabled := input_enabled)
+  net\http\llhttp\llhttp_set_lenient_spaces_after_chunk_size(input_parser input_enabled)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -220,10 +220,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
 - [`net\http\llhttp__internal_init`](../../docs/core_catalog/bindings/net.lm2#L15047)
 
-  **Call shape:**
+  **Call shape [`llhttp__internal_init`](../../docs/core_catalog/bindings/net.lm2#L15047):**
 
   ```lm2
-  net\http\llhttp\llhttp__internal_init(s := input_s)
+  net\http\llhttp\llhttp__internal_init(input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -234,10 +234,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
 - [`net\http\llhttp_alloc`](../../docs/core_catalog/bindings/net.lm2#L14853)
 
-  **Call shape:**
+  **Call shape [`llhttp_alloc`](../../docs/core_catalog/bindings/net.lm2#L14853):**
 
   ```lm2
-  net\http\llhttp\llhttp_alloc(type := input_type)
+  net\http\llhttp\llhttp_alloc(input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -248,10 +248,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
 - [`net\http\llhttp_free`](../../docs/core_catalog/bindings/net.lm2#L15116)
 
-  **Call shape:**
+  **Call shape [`llhttp_free`](../../docs/core_catalog/bindings/net.lm2#L15116):**
 
   ```lm2
-  net\http\llhttp\llhttp_free(parser := input_parser)
+  net\http\llhttp\llhttp_free(input_parser)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -264,10 +264,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
   Initialize the parser with specific type and user settings.
 
-  **Call shape:**
+  **Call shape [`llhttp_init`](../../docs/core_catalog/bindings/net.lm2#L14926):**
 
   ```lm2
-  net\http\llhttp\llhttp_init(parser := input_parser; type := input_type; settings := input_settings)
+  net\http\llhttp\llhttp_init(input_parser input_type input_settings)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -280,10 +280,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
   Reset an already initialized parser back to the start state, preserving the existing parser type, callback settings, user data, and lenient flags.
 
-  **Call shape:**
+  **Call shape [`llhttp_reset`](../../docs/core_catalog/bindings/net.lm2#L15129):**
 
   ```lm2
-  net\http\llhttp\llhttp_reset(parser := input_parser)
+  net\http\llhttp\llhttp_reset(input_parser)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -296,10 +296,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
   Initialize the settings object
 
-  **Call shape:**
+  **Call shape [`llhttp_settings_init`](../../docs/core_catalog/bindings/net.lm2#L15057):**
 
   ```lm2
-  net\http\llhttp\llhttp_settings_init(settings := input_settings)
+  net\http\llhttp\llhttp_settings_init(input_settings)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -318,10 +318,10 @@ Error codes and text describe operation outcomes; capability information helps s
 
   Returns textual name of error code
 
-  **Call shape:**
+  **Call shape [`llhttp_errno_name`](../../docs/core_catalog/bindings/net.lm2#L14821):**
 
   ```lm2
-  net\http\llhttp\llhttp_errno_name(err := input_err)
+  net\http\llhttp\llhttp_errno_name(input_err)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -334,10 +334,10 @@ Error codes and text describe operation outcomes; capability information helps s
 
   Returns the latest return error
 
-  **Call shape:**
+  **Call shape [`llhttp_get_errno`](../../docs/core_catalog/bindings/net.lm2#L14864):**
 
   ```lm2
-  net\http\llhttp\llhttp_get_errno(parser := input_parser)
+  net\http\llhttp\llhttp_get_errno(input_parser)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -350,10 +350,10 @@ Error codes and text describe operation outcomes; capability information helps s
 
   Returns the pointer to the last parsed byte before the returned error. The pointer is relative to the `data` argument of `llhttp_execute()`.
 
-  **Call shape:**
+  **Call shape [`llhttp_get_error_pos`](../../docs/core_catalog/bindings/net.lm2#L14875):**
 
   ```lm2
-  net\http\llhttp\llhttp_get_error_pos(parser := input_parser)
+  net\http\llhttp\llhttp_get_error_pos(input_parser)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -366,10 +366,10 @@ Error codes and text describe operation outcomes; capability information helps s
 
   Returns the verbal explanation of the latest returned error.
 
-  **Call shape:**
+  **Call shape [`llhttp_get_error_reason`](../../docs/core_catalog/bindings/net.lm2#L14881):**
 
   ```lm2
-  net\http\llhttp\llhttp_get_error_reason(parser := input_parser)
+  net\http\llhttp\llhttp_get_error_reason(input_parser)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -382,10 +382,10 @@ Error codes and text describe operation outcomes; capability information helps s
 
   Assign verbal description to the returned error. Must be called in user callbacks right before returning the errno.
 
-  **Call shape:**
+  **Call shape [`llhttp_set_error_reason`](../../docs/core_catalog/bindings/net.lm2#L14939):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_error_reason(parser := input_parser; reason := input_reason)
+  net\http\llhttp\llhttp_set_error_reason(input_parser input_reason)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -404,10 +404,10 @@ The parser preserves progress between input chunks and reports parsed message el
 
   This method should be called when the other side has no further bytes to send (e.g. shutdown of readable side of the TCP connection.)
 
-  **Call shape:**
+  **Call shape [`llhttp_finish`](../../docs/core_catalog/bindings/net.lm2#L15069):**
 
   ```lm2
-  net\http\llhttp\llhttp_finish(parser := input_parser)
+  net\http\llhttp\llhttp_finish(input_parser)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -420,10 +420,10 @@ The parser preserves progress between input chunks and reports parsed message el
 
   Make further calls of `llhttp_execute()` return `HPE_PAUSED` and set appropriate error reason.
 
-  **Call shape:**
+  **Call shape [`llhttp_pause`](../../docs/core_catalog/bindings/net.lm2#L15122):**
 
   ```lm2
-  net\http\llhttp\llhttp_pause(parser := input_parser)
+  net\http\llhttp\llhttp_pause(input_parser)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -436,10 +436,10 @@ The parser preserves progress between input chunks and reports parsed message el
 
   Might be called to resume the execution after the pause in user's callback. See `llhttp_execute()` above for details.
 
-  **Call shape:**
+  **Call shape [`llhttp_resume`](../../docs/core_catalog/bindings/net.lm2#L15136):**
 
   ```lm2
-  net\http\llhttp\llhttp_resume(parser := input_parser)
+  net\http\llhttp\llhttp_resume(input_parser)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -452,10 +452,10 @@ The parser preserves progress between input chunks and reports parsed message el
 
   Might be called to resume the execution after the pause in user's callback. See `llhttp_execute()` above for details.
 
-  **Call shape:**
+  **Call shape [`llhttp_resume_after_upgrade`](../../docs/core_catalog/bindings/net.lm2#L15143):**
 
   ```lm2
-  net\http\llhttp\llhttp_resume_after_upgrade(parser := input_parser)
+  net\http\llhttp\llhttp_resume_after_upgrade(input_parser)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -472,10 +472,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`net\http\llhttp_get_http_major`](../../docs/core_catalog/bindings/net.lm2#L15078)
 
-  **Call shape:**
+  **Call shape [`llhttp_get_http_major`](../../docs/core_catalog/bindings/net.lm2#L15078):**
 
   ```lm2
-  net\http\llhttp\llhttp_get_http_major(parser := input_parser)
+  net\http\llhttp\llhttp_get_http_major(input_parser)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -486,10 +486,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`net\http\llhttp_get_http_minor`](../../docs/core_catalog/bindings/net.lm2#L15083)
 
-  **Call shape:**
+  **Call shape [`llhttp_get_http_minor`](../../docs/core_catalog/bindings/net.lm2#L15083):**
 
   ```lm2
-  net\http\llhttp\llhttp_get_http_minor(parser := input_parser)
+  net\http\llhttp\llhttp_get_http_minor(input_parser)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -502,10 +502,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Some getters required to get stuff from the parser
 
-  **Call shape:**
+  **Call shape [`llhttp_get_type`](../../docs/core_catalog/bindings/net.lm2#L15094):**
 
   ```lm2
-  net\http\llhttp\llhttp_get_type(parser := input_parser)
+  net\http\llhttp\llhttp_get_type(input_parser)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -516,10 +516,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`net\http\llhttp_get_upgrade`](../../docs/core_catalog/bindings/net.lm2#L15099)
 
-  **Call shape:**
+  **Call shape [`llhttp_get_upgrade`](../../docs/core_catalog/bindings/net.lm2#L15099):**
 
   ```lm2
-  net\http\llhttp\llhttp_get_upgrade(parser := input_parser)
+  net\http\llhttp\llhttp_get_upgrade(input_parser)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -532,10 +532,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Returns `1` if the incoming message is parsed until the last byte, and has to be completed by calling `llhttp_finish()` on EOF
 
-  **Call shape:**
+  **Call shape [`llhttp_message_needs_eof`](../../docs/core_catalog/bindings/net.lm2#L14892):**
 
   ```lm2
-  net\http\llhttp\llhttp_message_needs_eof(parser := input_parser)
+  net\http\llhttp\llhttp_message_needs_eof(input_parser)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -548,10 +548,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Returns `1` if there might be any other messages following the last that was successfully parsed.
 
-  **Call shape:**
+  **Call shape [`llhttp_should_keep_alive`](../../docs/core_catalog/bindings/net.lm2#L14898):**
 
   ```lm2
-  net\http\llhttp\llhttp_should_keep_alive(parser := input_parser)
+  net\http\llhttp\llhttp_should_keep_alive(input_parser)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -573,7 +573,7 @@ Examples:
         @c.llhttp_t: parser
         return: c.uint8_t
         run:
-            return: net\http\llhttp_get_http_major(parser := parser)
+            return: net\http\llhttp_get_http_major(parser)
 ```
 
 Native inputs of this example:
@@ -602,10 +602,10 @@ These settings allow specific deviations from the usual HTTP message format.
 
   Enables/disables lenient handling of additional data received after a message ends and keep-alive is disabled.
 
-  **Call shape:**
+  **Call shape [`llhttp_set_lenient_data_after_close`](../../docs/core_catalog/bindings/net.lm2#L14974):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_data_after_close(parser := input_parser; enabled := input_enabled)
+  net\http\llhttp\llhttp_set_lenient_data_after_close(input_parser input_enabled)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -618,10 +618,10 @@ These settings allow specific deviations from the usual HTTP message format.
 
   Enables/disables lenient handling of `Connection: close` and HTTP/1.0 requests responses.
 
-  **Call shape:**
+  **Call shape [`llhttp_set_lenient_keep_alive`](../../docs/core_catalog/bindings/net.lm2#L14995):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_keep_alive(parser := input_parser; enabled := input_enabled)
+  net\http\llhttp\llhttp_set_lenient_keep_alive(input_parser input_enabled)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -634,10 +634,10 @@ These settings allow specific deviations from the usual HTTP message format.
 
   Enables/disables lenient handling of line separators.
 
-  **Call shape:**
+  **Call shape [`llhttp_set_lenient_optional_cr_before_lf`](../../docs/core_catalog/bindings/net.lm2#L15002):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_optional_cr_before_lf(parser := input_parser; enabled := input_enabled)
+  net\http\llhttp\llhttp_set_lenient_optional_cr_before_lf(input_parser input_enabled)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -650,10 +650,10 @@ These settings allow specific deviations from the usual HTTP message format.
 
   Enables/disables lenient handling of incomplete CRLF sequences.
 
-  **Call shape:**
+  **Call shape [`llhttp_set_lenient_optional_lf_after_cr`](../../docs/core_catalog/bindings/net.lm2#L15016):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_optional_lf_after_cr(parser := input_parser; enabled := input_enabled)
+  net\http\llhttp\llhttp_set_lenient_optional_lf_after_cr(input_parser input_enabled)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -666,10 +666,10 @@ These settings allow specific deviations from the usual HTTP message format.
 
   Enables/disables lenient handling of `Transfer-Encoding` header.
 
-  **Call shape:**
+  **Call shape [`llhttp_set_lenient_transfer_encoding`](../../docs/core_catalog/bindings/net.lm2#L15030):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_transfer_encoding(parser := input_parser; enabled := input_enabled)
+  net\http\llhttp\llhttp_set_lenient_transfer_encoding(input_parser input_enabled)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -682,10 +682,10 @@ These settings allow specific deviations from the usual HTTP message format.
 
   Enables/disables lenient handling of HTTP version.
 
-  **Call shape:**
+  **Call shape [`llhttp_set_lenient_version`](../../docs/core_catalog/bindings/net.lm2#L15037):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_version(parser := input_parser; enabled := input_enabled)
+  net\http\llhttp\llhttp_set_lenient_version(input_parser input_enabled)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

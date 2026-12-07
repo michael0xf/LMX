@@ -27,7 +27,7 @@ video:
                 #   z (i32)
                 # Usage and sources: help/media_h264bsd.md#method-capi_cd69c1cba3d2e1c3
                 clip:
-                    return: c.clip(x; y; z)
+                    return: c.clip(x y z)
         ---
         c_mbType_e:
             mbType_to_c_mbPartPredMode_e:
@@ -126,7 +126,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_d95083c99fbd0633
                 h264bsdCountLeadingZeros:
-                    return: c.h264bsdCountLeadingZeros(value; length)
+                    return: c.h264bsdCountLeadingZeros(value length)
         ---
         mixed_c_u32_c_u32_ref_c_u8_ref_c_u32:
             width_height_data_pOutput_to_void:
@@ -143,7 +143,7 @@ video:
                 # Result: none ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_98a5337727438e35
                 h264bsdConvertToBGRA:
-                    c.h264bsdConvertToBGRA(width; height; data; pOutput)
+                    c.h264bsdConvertToBGRA(width height data pOutput)
                 # Arguments:
                 #   width (u32)
                 #   height (u32)
@@ -153,7 +153,7 @@ video:
                 # Result: none ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_264231cb63c00539
                 h264bsdConvertToRGBA:
-                    c.h264bsdConvertToRGBA(width; height; data; pOutput)
+                    c.h264bsdConvertToRGBA(width height data pOutput)
                 # Arguments:
                 #   width (u32)
                 #   height (u32)
@@ -163,7 +163,7 @@ video:
                 # Result: none ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_29584b41e7b9e2a0
                 h264bsdConvertToYCbCrA:
-                    c.h264bsdConvertToYCbCrA(width; height; data; pOutput)
+                    c.h264bsdConvertToYCbCrA(width height data pOutput)
         ---
         mixed_ref_c_dpbStorage_t_c_u32:
             dpb_index_to_ref_c_u8:
@@ -178,7 +178,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_dfcb44ba833de815
                 h264bsdGetRefPicData:
-                    return: c.h264bsdGetRefPicData(dpb; index)
+                    return: c.h264bsdGetRefPicData(dpb index)
         ---
         mixed_ref_c_dpbStorage_t_c_u32_c_u32_c_u32:
             dpb_frameNum_isRefPic_gapsAllowed_to_c_u32:
@@ -198,7 +198,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_854002bebf34e96e
                 h264bsdCheckGapsInFrameNum:
-                    return: c.h264bsdCheckGapsInFrameNum(dpb; frameNum; isRefPic; gapsAllowed)
+                    return: c.h264bsdCheckGapsInFrameNum(dpb frameNum isRefPic gapsAllowed)
         ---
         mixed_ref_c_dpbStorage_t_c_u32_c_u32_c_u32_c_u32_c_u32:
             dpb_picSizeInMbs_dpbSize_numRefFrames_maxFrameNum_noReordering_to_c_u32:
@@ -221,7 +221,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_ad7b814ea506c5d5
                 h264bsdInitDpb:
-                    return: c.h264bsdInitDpb(dpb; picSizeInMbs; dpbSize; numRefFrames; maxFrameNum; noReordering)
+                    return: c.h264bsdInitDpb(dpb picSizeInMbs dpbSize numRefFrames maxFrameNum noReordering)
                 # Arguments:
                 #   dpb (dpbStorage_t *)
                 #   picSizeInMbs (u32)
@@ -232,7 +232,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_c1d16e32da79d3d5
                 h264bsdResetDpb:
-                    return: c.h264bsdResetDpb(dpb; picSizeInMbs; dpbSize; numRefFrames; maxFrameNum; noReordering)
+                    return: c.h264bsdResetDpb(dpb picSizeInMbs dpbSize numRefFrames maxFrameNum noReordering)
         ---
         mixed_ref_c_dpbStorage_t_ref_c_decRefPicMarking_t_ref_c_image_t_c_u3_c719432ff27b:
             dpb_mark_image_frameNum_picOrderCnt_isIdr_picId_numErrMbs_to_c_u32:
@@ -259,7 +259,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_d0a5348bd356ca82
                 h264bsdMarkDecRefPic:
-                    return: c.h264bsdMarkDecRefPic(dpb; mark; image; frameNum; picOrderCnt; isIdr; picId; numErrMbs)
+                    return: c.h264bsdMarkDecRefPic(dpb mark image frameNum picOrderCnt isIdr picId numErrMbs)
         ---
         mixed_ref_c_dpbStorage_t_ref_c_refPicListReordering_t_c_u32_c_u32:
             dpb_order_currFrameNum_numRefIdxActive_to_c_u32:
@@ -278,7 +278,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_72f3c6d65475bb8e
                 h264bsdReorderRefPicList:
-                    return: c.h264bsdReorderRefPicList(dpb; order; currFrameNum; numRefIdxActive)
+                    return: c.h264bsdReorderRefPicList(dpb order currFrameNum numRefIdxActive)
         ---
         mixed_ref_c_i32_c_u32:
             data_qp_to_void:
@@ -291,7 +291,7 @@ video:
                 # Result: none ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_3d41c472e7d9f2f5
                 h264bsdProcessChromaDc:
-                    c.h264bsdProcessChromaDc(data; qp)
+                    c.h264bsdProcessChromaDc(data qp)
                 # Arguments:
                 #   data (i32 *)
                 #   qp (u32)
@@ -299,7 +299,7 @@ video:
                 # Result: none ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_c41a555846e8967f
                 h264bsdProcessLumaDc:
-                    c.h264bsdProcessLumaDc(data; qp)
+                    c.h264bsdProcessLumaDc(data qp)
         ---
         mixed_ref_c_i32_c_u32_c_u32_c_u32:
             data_qp_skip_coeffMap_to_c_u32:
@@ -318,7 +318,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_7601d609de7ec625
                 h264bsdProcessBlock:
-                    return: c.h264bsdProcessBlock(data; qp; skip; coeffMap)
+                    return: c.h264bsdProcessBlock(data qp skip coeffMap)
         ---
         mixed_ref_c_image_t_c_u32:
             image_mbNum_to_void:
@@ -331,7 +331,7 @@ video:
                 # Result: none ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_01bb584f85f220df
                 h264bsdSetCurrImageMbPointers:
-                    c.h264bsdSetCurrImageMbPointers(image; mbNum)
+                    c.h264bsdSetCurrImageMbPointers(image mbNum)
         ---
         mixed_ref_c_image_t_c_u32_ref_c_u8_c_lmx_media_h264bsd_i32_16_9667daccb5:
             image_mbNum_data_residual_to_void:
@@ -348,7 +348,7 @@ video:
                 # Result: none ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_15865c2a605ca3ba
                 h264bsdWriteOutputBlocks:
-                    c.h264bsdWriteOutputBlocks(image; mbNum; data; residual)
+                    c.h264bsdWriteOutputBlocks(image mbNum data residual)
         ---
         mixed_ref_c_image_t_ref_c_mbStorage_t:
             image_mb_to_void:
@@ -359,7 +359,7 @@ video:
                 #   mb (mbStorage_t *)
                 # Usage and sources: help/media_h264bsd.md#method-capi_dc57902dcaabb57f
                 h264bsdFilterPicture:
-                    c.h264bsdFilterPicture(image; mb)
+                    c.h264bsdFilterPicture(image mb)
         ---
         mixed_ref_c_image_t_ref_c_u8:
             image_data_to_void:
@@ -372,7 +372,7 @@ video:
                 # Result: none ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_d31a2e527fceba26
                 h264bsdWriteMacroblock:
-                    c.h264bsdWriteMacroblock(image; data)
+                    c.h264bsdWriteMacroblock(image data)
         ---
         mixed_ref_c_image_t_ref_c_u8_ref_c_u8_c_u32:
             image_above_left_mbNum_to_void:
@@ -388,7 +388,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_687c36def289e346
                 h264bsdGetNeighbourPels:
-                    c.h264bsdGetNeighbourPels(image; above; left; mbNum)
+                    c.h264bsdGetNeighbourPels(image above left mbNum)
         ---
         mixed_ref_c_macroblockLayer_t_c_u32:
             pMbLayer_size_to_c_u32:
@@ -400,7 +400,7 @@ video:
                 #   size (u32)
                 # Usage and sources: help/media_h264bsd.md#method-capi_6088d056e53aaeea
                 h264bsdClearMbLayer:
-                    return: c.h264bsdClearMbLayer(pMbLayer; size)
+                    return: c.h264bsdClearMbLayer(pMbLayer size)
         ---
         mixed_ref_c_mbStorage_t_c_neighbourMb_e:
             pMb_neighbour:
@@ -415,7 +415,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_fdbe85514e459fad
                 h264bsdGetNeighbourMb:
-                    return: c.h264bsdGetNeighbourMb(pMb; neighbour)
+                    return: c.h264bsdGetNeighbourMb(pMb neighbour)
         ---
         mixed_ref_c_mbStorage_t_c_u32_c_u32:
             pMbStorage_picWidth_picSizeInMbs_to_void:
@@ -430,7 +430,7 @@ video:
                 # Result: none ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_22238c7504f53c6d
                 h264bsdInitMbNeighbours:
-                    c.h264bsdInitMbNeighbours(pMbStorage; picWidth; picSizeInMbs)
+                    c.h264bsdInitMbNeighbours(pMbStorage picWidth picSizeInMbs)
         ---
         mixed_ref_c_mbStorage_t_ref_c_macroblockLayer_t_ref_c_dpbStorage_t_c_67a0634b4967:
             pMb_pMbLayer_dpb_mbNum_image_data_to_c_u32:
@@ -453,7 +453,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_28e37bd1f0987b97
                 h264bsdInterPrediction:
-                    return: c.h264bsdInterPrediction(pMb; pMbLayer; dpb; mbNum; image; data)
+                    return: c.h264bsdInterPrediction(pMb pMbLayer dpb mbNum image data)
         ---
         mixed_ref_c_mbStorage_t_ref_c_macroblockLayer_t_ref_c_image_t_c_u32_c_u32_ref_c_u8:
             pMb_mbLayer_image_mbNum_constrainedIntraPred_data_to_c_u32:
@@ -476,7 +476,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_d905bc8433842a0e
                 h264bsdIntraPrediction:
-                    return: c.h264bsdIntraPrediction(pMb; mbLayer; image; mbNum; constrainedIntraPred; data)
+                    return: c.h264bsdIntraPrediction(pMb mbLayer image mbNum constrainedIntraPred data)
         ---
         mixed_ref_c_mbStorage_t_ref_c_macroblockLayer_t_ref_c_image_t_ref_c_904cf7130ba7:
             pMb_pMbLayer_currImage_dpb_qpY_mbNum_constrainedIntraPredFlag_data_to_c_u32:
@@ -503,7 +503,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_f127c7289ff61b3f
                 h264bsdDecodeMacroblock:
-                    return: c.h264bsdDecodeMacroblock(pMb; pMbLayer; currImage; dpb; qpY; mbNum; constrainedIntraPredFlag; data)
+                    return: c.h264bsdDecodeMacroblock(pMb pMbLayer currImage dpb qpY mbNum constrainedIntraPredFlag data)
         ---
         mixed_ref_c_mbStorage_t_ref_c_u8_c_lmx_media_h264bsd_i32_16_9667dacc_7eef87c23e4b:
             pMb_data_residual_above_left_predMode_constrainedIntraPred_to_c_u32:
@@ -526,7 +526,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_4b894d0350c67b9c
                 h264bsdIntraChromaPrediction:
-                    return: c.h264bsdIntraChromaPrediction(pMb; data; residual; above; left; predMode; constrainedIntraPred)
+                    return: c.h264bsdIntraChromaPrediction(pMb data residual above left predMode constrainedIntraPred)
         ---
         mixed_ref_c_mbStorage_t_ref_c_u8_c_lmx_media_h264bsd_i32_16_9667dacc_cf45b601c350:
             pMb_data_residual_above_left_constrainedIntraPred_to_c_u32:
@@ -547,7 +547,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_446275260a8f3a01
                 h264bsdIntra16x16Prediction:
-                    return: c.h264bsdIntra16x16Prediction(pMb; data; residual; above; left; constrainedIntraPred)
+                    return: c.h264bsdIntra16x16Prediction(pMb data residual above left constrainedIntraPred)
         ---
         mixed_ref_c_mbStorage_t_ref_c_u8_ref_c_macroblockLayer_t_ref_c_u8_ref_c_u8_c_u32:
             pMb_data_mbLayer_above_left_constrainedIntraPred_to_c_u32:
@@ -568,7 +568,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_3ba0fd1fdcdb8fbf
                 h264bsdIntra4x4Prediction:
-                    return: c.h264bsdIntra4x4Prediction(pMb; data; mbLayer; above; left; constrainedIntraPred)
+                    return: c.h264bsdIntra4x4Prediction(pMb data mbLayer above left constrainedIntraPred)
         ---
         mixed_ref_c_pocStorage_t_ref_c_seqParamSet_t_ref_c_sliceHeader_t_ref_c_nalUnit_t:
             poc_sps_sliceHeader_pNalUnit_to_c_i32:
@@ -586,7 +586,7 @@ video:
                 # Result: picture order count ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_f39c65f309ebcf44
                 h264bsdDecodePicOrderCnt:
-                    return: c.h264bsdDecodePicOrderCnt(poc; sps; sliceHeader; pNalUnit)
+                    return: c.h264bsdDecodePicOrderCnt(poc sps sliceHeader pNalUnit)
         ---
         mixed_ref_c_storage_t_c_u32:
             pStorage_firstMbInSlice_to_void:
@@ -599,7 +599,7 @@ video:
                 # Result: none ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_4def623b1bb73491
                 h264bsdMarkSliceCorrupted:
-                    c.h264bsdMarkSliceCorrupted(pStorage; firstMbInSlice)
+                    c.h264bsdMarkSliceCorrupted(pStorage firstMbInSlice)
             ---
             pStorage_noOutputReordering_to_c_u32:
                 @c.storage_t: pStorage
@@ -612,7 +612,7 @@ video:
                 # Result: none ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_e999410b22010c2b
                 h264bsdInit:
-                    return: c.h264bsdInit(pStorage; noOutputReordering)
+                    return: c.h264bsdInit(pStorage noOutputReordering)
             ---
             pStorage_sliceGroupChangeCycle_to_void:
                 @c.storage_t: pStorage
@@ -624,7 +624,7 @@ video:
                 # Result: none ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_c7d4a661db36e98d
                 h264bsdComputeSliceGroupMap:
-                    c.h264bsdComputeSliceGroupMap(pStorage; sliceGroupChangeCycle)
+                    c.h264bsdComputeSliceGroupMap(pStorage sliceGroupChangeCycle)
         ---
         mixed_ref_c_storage_t_c_u32_c_u32:
             pStorage_ppsId_isIdr_to_c_u32:
@@ -642,7 +642,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_30389ad9f77b4304
                 h264bsdActivateParamSets:
-                    return: c.h264bsdActivateParamSets(pStorage; ppsId; isIdr)
+                    return: c.h264bsdActivateParamSets(pStorage ppsId isIdr)
         ---
         mixed_ref_c_storage_t_ref_c_image_t_c_u32:
             pStorage_currImage_sliceType_to_c_u32:
@@ -658,7 +658,7 @@ video:
                 # Result: HANTRO_OK ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_01075c0dd3ed3069
                 h264bsdConceal:
-                    return: c.h264bsdConceal(pStorage; currImage; sliceType)
+                    return: c.h264bsdConceal(pStorage currImage sliceType)
         ---
         mixed_ref_c_storage_t_ref_c_picParamSet_t:
             pStorage_pPicParamSet_to_c_u32:
@@ -673,7 +673,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_4c539e78770fd624
                 h264bsdStorePicParamSet:
-                    return: c.h264bsdStorePicParamSet(pStorage; pPicParamSet)
+                    return: c.h264bsdStorePicParamSet(pStorage pPicParamSet)
         ---
         mixed_ref_c_storage_t_ref_c_seqParamSet_t:
             pStorage_pSeqParamSet_to_c_u32:
@@ -688,7 +688,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_09fdf163378b50fa
                 h264bsdStoreSeqParamSet:
-                    return: c.h264bsdStoreSeqParamSet(pStorage; pSeqParamSet)
+                    return: c.h264bsdStoreSeqParamSet(pStorage pSeqParamSet)
         ---
         mixed_ref_c_storage_t_ref_c_u32_ref_c_u32:
             pStorage_sarWidth_sarHeight_to_void:
@@ -702,7 +702,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_183b82f896aae20d
                 h264bsdSampleAspectRatio:
-                    c.h264bsdSampleAspectRatio(pStorage; sarWidth; sarHeight)
+                    c.h264bsdSampleAspectRatio(pStorage sarWidth sarHeight)
         ---
         mixed_ref_c_storage_t_ref_c_u32_ref_c_u32_ref_c_u32:
             pStorage_picId_isIdrPic_numErrMbs_to_ref_c_u32:
@@ -721,7 +721,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_bf0a65bd2bc1c67e
                 h264bsdNextOutputPictureBGRA:
-                    return: c.h264bsdNextOutputPictureBGRA(pStorage; picId; isIdrPic; numErrMbs)
+                    return: c.h264bsdNextOutputPictureBGRA(pStorage picId isIdrPic numErrMbs)
                 # Arguments:
                 #   pStorage (storage_t *)
                 #   picId (u32 *)
@@ -732,7 +732,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_f7978bacba2f298c
                 h264bsdNextOutputPictureRGBA:
-                    return: c.h264bsdNextOutputPictureRGBA(pStorage; picId; isIdrPic; numErrMbs)
+                    return: c.h264bsdNextOutputPictureRGBA(pStorage picId isIdrPic numErrMbs)
                 # Arguments:
                 #   pStorage (storage_t *)
                 #   picId (u32 *)
@@ -743,7 +743,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_15de9c4d105ffd52
                 h264bsdNextOutputPictureYCbCrA:
-                    return: c.h264bsdNextOutputPictureYCbCrA(pStorage; picId; isIdrPic; numErrMbs)
+                    return: c.h264bsdNextOutputPictureYCbCrA(pStorage picId isIdrPic numErrMbs)
             ---
             pStorage_picId_isIdrPic_numErrMbs_to_ref_c_u8:
                 @c.storage_t: pStorage
@@ -761,7 +761,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_c063a63c80af8cae
                 h264bsdNextOutputPicture:
-                    return: c.h264bsdNextOutputPicture(pStorage; picId; isIdrPic; numErrMbs)
+                    return: c.h264bsdNextOutputPicture(pStorage picId isIdrPic numErrMbs)
         ---
         mixed_ref_c_storage_t_ref_c_u32_ref_c_u32_ref_c_u32_ref_c_u32_ref_c_u32:
             pStorage_croppingFlag_left_width_top_height_to_void:
@@ -782,7 +782,7 @@ video:
                 # Result: none ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_439d7a02394763d4
                 h264bsdCroppingParams:
-                    c.h264bsdCroppingParams(pStorage; croppingFlag; left; width; top; height)
+                    c.h264bsdCroppingParams(pStorage croppingFlag left width top height)
         ---
         mixed_ref_c_storage_t_ref_c_u8_c_u32_c_u32_ref_c_u32:
             pStorage_byteStrm_len_picId_readBytes_to_c_u32:
@@ -805,7 +805,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_c1b625c2f0adf553
                 h264bsdDecode:
-                    return: c.h264bsdDecode(pStorage; byteStrm; len; picId; readBytes)
+                    return: c.h264bsdDecode(pStorage byteStrm len picId readBytes)
         ---
         mixed_ref_c_strmData_t_c_u32:
             pStrmData_numBits_to_c_u32:
@@ -820,7 +820,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_8868a3288054e45a
                 h264bsdFlushBits:
-                    return: c.h264bsdFlushBits(pStrmData; numBits)
+                    return: c.h264bsdFlushBits(pStrmData numBits)
                 # Arguments:
                 #   pStrmData (strmData_t *)
                 #   numBits (u32)
@@ -829,7 +829,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_d9def4e63af4b46b
                 h264bsdGetBits:
-                    return: c.h264bsdGetBits(pStrmData; numBits)
+                    return: c.h264bsdGetBits(pStrmData numBits)
         ---
         mixed_ref_c_strmData_t_c_u32_c_nalUnitType_e_ref_c_u32:
             pStrmData_maxFrameNum_nalUnitType_idrPicId_to_c_u32:
@@ -848,7 +848,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_6db9ea50442da3cf
                 h264bsdCheckIdrPicId:
-                    return: c.h264bsdCheckIdrPicId(pStrmData; maxFrameNum; nalUnitType; idrPicId)
+                    return: c.h264bsdCheckIdrPicId(pStrmData maxFrameNum nalUnitType idrPicId)
         ---
         mixed_ref_c_strmData_t_c_u32_ref_c_u32:
             pStrmData_maxFrameNum_frameNum_to_c_u32:
@@ -865,7 +865,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_81591d8beefe24c3
                 h264bsdCheckFrameNum:
-                    return: c.h264bsdCheckFrameNum(pStrmData; maxFrameNum; frameNum)
+                    return: c.h264bsdCheckFrameNum(pStrmData maxFrameNum frameNum)
         ---
         mixed_ref_c_strmData_t_ref_c_i32:
             pStrmData_value_to_c_u32:
@@ -880,7 +880,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_a0d615548b14b32e
                 h264bsdDecodeExpGolombSigned:
-                    return: c.h264bsdDecodeExpGolombSigned(pStrmData; value)
+                    return: c.h264bsdDecodeExpGolombSigned(pStrmData value)
         ---
         mixed_ref_c_strmData_t_ref_c_i32_c_i32_c_u32:
             pStrmData_coeffLevel_nc_maxNumCoeff_to_c_u32:
@@ -900,7 +900,7 @@ video:
                 # error in stream ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_020e9d6074e0b5d6
                 h264bsdDecodeResidualBlockCavlc:
-                    return: c.h264bsdDecodeResidualBlockCavlc(pStrmData; coeffLevel; nc; maxNumCoeff)
+                    return: c.h264bsdDecodeResidualBlockCavlc(pStrmData coeffLevel nc maxNumCoeff)
         ---
         mixed_ref_c_strmData_t_ref_c_macroblockLayer_t_ref_c_mbStorage_t_c_u32_c_u32:
             pStrmData_pMbLayer_pMb_sliceType_numRefIdxActive_to_c_u32:
@@ -921,7 +921,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_1d8d36d391e6dd1d
                 h264bsdDecodeMacroblockLayer:
-                    return: c.h264bsdDecodeMacroblockLayer(pStrmData; pMbLayer; pMb; sliceType; numRefIdxActive)
+                    return: c.h264bsdDecodeMacroblockLayer(pStrmData pMbLayer pMb sliceType numRefIdxActive)
         ---
         mixed_ref_c_strmData_t_ref_c_nalUnit_t:
             pStrmData_pNalUnit_to_c_u32:
@@ -936,7 +936,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_6f60c16618fc31a5
                 h264bsdDecodeNalUnit:
-                    return: c.h264bsdDecodeNalUnit(pStrmData; pNalUnit)
+                    return: c.h264bsdDecodeNalUnit(pStrmData pNalUnit)
         ---
         mixed_ref_c_strmData_t_ref_c_nalUnit_t_ref_c_storage_t_ref_c_u32:
             strm_nuNext_storage_accessUnitBoundaryFlag_to_c_u32:
@@ -955,7 +955,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_579f9a88f15a1e05
                 h264bsdCheckAccessUnitBoundary:
-                    return: c.h264bsdCheckAccessUnitBoundary(strm; nuNext; storage; accessUnitBoundaryFlag)
+                    return: c.h264bsdCheckAccessUnitBoundary(strm nuNext storage accessUnitBoundaryFlag)
         ---
         mixed_ref_c_strmData_t_ref_c_picParamSet_t:
             pStrmData_pPicParamSet_to_c_u32:
@@ -970,7 +970,7 @@ video:
                 # memory allocation failure ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_be94eaeff1db64dd
                 h264bsdDecodePicParamSet:
-                    return: c.h264bsdDecodePicParamSet(pStrmData; pPicParamSet)
+                    return: c.h264bsdDecodePicParamSet(pStrmData pPicParamSet)
         ---
         mixed_ref_c_strmData_t_ref_c_seqParamSet_t:
             pStrmData_pSeqParamSet_to_c_u32:
@@ -985,7 +985,7 @@ video:
                 # memory allocation failure ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_e90b532a937a7790
                 h264bsdDecodeSeqParamSet:
-                    return: c.h264bsdDecodeSeqParamSet(pStrmData; pSeqParamSet)
+                    return: c.h264bsdDecodeSeqParamSet(pStrmData pSeqParamSet)
         ---
         mixed_ref_c_strmData_t_ref_c_seqParamSet_t_c_nalUnitType_e_c_u32_ref_c_i32:
             pStrmData_pSeqParamSet_nalUnitType_picOrderPresentFlag_deltaPicOrderCnt_to_c_u32:
@@ -1006,7 +1006,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_0db8ed298694531d
                 h264bsdCheckDeltaPicOrderCnt:
-                    return: c.h264bsdCheckDeltaPicOrderCnt(pStrmData; pSeqParamSet; nalUnitType; picOrderPresentFlag; deltaPicOrderCnt)
+                    return: c.h264bsdCheckDeltaPicOrderCnt(pStrmData pSeqParamSet nalUnitType picOrderPresentFlag deltaPicOrderCnt)
         ---
         mixed_ref_c_strmData_t_ref_c_seqParamSet_t_c_nalUnitType_e_ref_c_i32:
             pStrmData_pSeqParamSet_nalUnitType_deltaPicOrderCntBottom_to_c_u32:
@@ -1025,7 +1025,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_1174148e5fbc6891
                 h264bsdCheckDeltaPicOrderCntBottom:
-                    return: c.h264bsdCheckDeltaPicOrderCntBottom(pStrmData; pSeqParamSet; nalUnitType; deltaPicOrderCntBottom)
+                    return: c.h264bsdCheckDeltaPicOrderCntBottom(pStrmData pSeqParamSet nalUnitType deltaPicOrderCntBottom)
         ---
         mixed_ref_c_strmData_t_ref_c_seqParamSet_t_c_nalUnitType_e_ref_c_u32:
             pStrmData_pSeqParamSet_nalUnitType_picOrderCntLsb_to_c_u32:
@@ -1044,7 +1044,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_e9dd66b725dd4ab7
                 h264bsdCheckPicOrderCntLsb:
-                    return: c.h264bsdCheckPicOrderCntLsb(pStrmData; pSeqParamSet; nalUnitType; picOrderCntLsb)
+                    return: c.h264bsdCheckPicOrderCntLsb(pStrmData pSeqParamSet nalUnitType picOrderCntLsb)
         ---
         mixed_ref_c_strmData_t_ref_c_seqParamSet_t_ref_c_picParamSet_t_c_nalUnitType_e_ref_c_u32:
             pStrmData_pSeqParamSet_pPicParamSet_nalUnitType_redundantPicCnt_to_c_u32:
@@ -1065,7 +1065,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_7b562c93a5e8138e
                 h264bsdCheckRedundantPicCnt:
-                    return: c.h264bsdCheckRedundantPicCnt(pStrmData; pSeqParamSet; pPicParamSet; nalUnitType; redundantPicCnt)
+                    return: c.h264bsdCheckRedundantPicCnt(pStrmData pSeqParamSet pPicParamSet nalUnitType redundantPicCnt)
         ---
         mixed_ref_c_strmData_t_ref_c_seqParamSet_t_ref_c_seiMessage_t_c_u32:
             pStrmData_pSeqParamSet_pSeiMessage_numSliceGroups_to_c_u32:
@@ -1082,7 +1082,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_797ef26fa893361f
                 h264bsdDecodeSeiMessage:
-                    return: c.h264bsdDecodeSeiMessage(pStrmData; pSeqParamSet; pSeiMessage; numSliceGroups)
+                    return: c.h264bsdDecodeSeiMessage(pStrmData pSeqParamSet pSeiMessage numSliceGroups)
         ---
         mixed_ref_c_strmData_t_ref_c_sliceHeader_t_ref_c_seqParamSet_t_ref_c_44d90b7a98fb:
             pStrmData_pSliceHeader_pSeqParamSet_pPicParamSet_pNalUnit_to_c_u32:
@@ -1103,7 +1103,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_c50b0b5fcf92f1b4
                 h264bsdDecodeSliceHeader:
-                    return: c.h264bsdDecodeSliceHeader(pStrmData; pSliceHeader; pSeqParamSet; pPicParamSet; pNalUnit)
+                    return: c.h264bsdDecodeSliceHeader(pStrmData pSliceHeader pSeqParamSet pPicParamSet pNalUnit)
         ---
         mixed_ref_c_strmData_t_ref_c_storage_t_ref_c_image_t_ref_c_sliceHeader_t:
             pStrmData_pStorage_currImage_pSliceHeader_to_c_u32:
@@ -1122,7 +1122,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_9ba2b212d6e708d9
                 h264bsdDecodeSliceData:
-                    return: c.h264bsdDecodeSliceData(pStrmData; pStorage; currImage; pSliceHeader)
+                    return: c.h264bsdDecodeSliceData(pStrmData pStorage currImage pSliceHeader)
         ---
         mixed_ref_c_strmData_t_ref_c_u32:
             pStrmData_ppsId_to_c_u32:
@@ -1137,7 +1137,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_cf139f0a061b16fd
                 h264bsdCheckPpsId:
-                    return: c.h264bsdCheckPpsId(pStrmData; ppsId)
+                    return: c.h264bsdCheckPpsId(pStrmData ppsId)
             ---
             pStrmData_value_to_c_u32:
                 @c.strmData_t: pStrmData
@@ -1151,7 +1151,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_a886825cfffaf152
                 h264bsdDecodeExpGolombUnsigned:
-                    return: c.h264bsdDecodeExpGolombUnsigned(pStrmData; value)
+                    return: c.h264bsdDecodeExpGolombUnsigned(pStrmData value)
         ---
         mixed_ref_c_strmData_t_ref_c_u32_c_u32:
             pStrmData_value_greaterThanOne_to_c_u32:
@@ -1168,7 +1168,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_79617c18407b9545
                 h264bsdDecodeExpGolombTruncated:
-                    return: c.h264bsdDecodeExpGolombTruncated(pStrmData; value; greaterThanOne)
+                    return: c.h264bsdDecodeExpGolombTruncated(pStrmData value greaterThanOne)
             ---
             pStrmData_value_isIntra_to_c_u32:
                 @c.strmData_t: pStrmData
@@ -1184,7 +1184,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_178837f759e78f26
                 h264bsdDecodeExpGolombMapped:
-                    return: c.h264bsdDecodeExpGolombMapped(pStrmData; value; isIntra)
+                    return: c.h264bsdDecodeExpGolombMapped(pStrmData value isIntra)
         ---
         mixed_ref_c_strmData_t_ref_c_vuiParameters_t:
             pStrmData_pVuiParameters_to_c_u32:
@@ -1199,7 +1199,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_1617ef3ec9108f8f
                 h264bsdDecodeVuiParameters:
-                    return: c.h264bsdDecodeVuiParameters(pStrmData; pVuiParameters)
+                    return: c.h264bsdDecodeVuiParameters(pStrmData pVuiParameters)
         ---
         mixed_ref_c_u32_c_lmx_media_h264bsd_readonly_strmData_t_2afada3e0c_c_a80cb00a02b9:
             noOutputOfPriorPicsFlag_pStrmData_pSeqParamSet_pPicParamSet_nalUnitType_to_c_u32:
@@ -1218,7 +1218,7 @@ video:
                 # lint -e715 disable lint info nalUnitType not referenced
                 # Usage and sources: help/media_h264bsd.md#method-capi_fefd7a42662d0e33
                 h264bsdCheckPriorPicsFlag:
-                    return: c.h264bsdCheckPriorPicsFlag(noOutputOfPriorPicsFlag; pStrmData; pSeqParamSet; pPicParamSet; nalUnitType)
+                    return: c.h264bsdCheckPriorPicsFlag(noOutputOfPriorPicsFlag pStrmData pSeqParamSet pPicParamSet nalUnitType)
         ---
         mixed_ref_c_u32_c_u32_c_u32:
             pSliceGroupMap_picSizeInMbs_currMbAddr_to_c_u32:
@@ -1235,7 +1235,7 @@ video:
                 # currMbAddr ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_5126d8296006af97
                 h264bsdNextMbAddress:
-                    return: c.h264bsdNextMbAddress(pSliceGroupMap; picSizeInMbs; currMbAddr)
+                    return: c.h264bsdNextMbAddress(pSliceGroupMap picSizeInMbs currMbAddr)
         ---
         mixed_ref_c_u32_ref_c_picParamSet_t_c_u32_c_u32_c_u32:
             map_pps_sliceGroupChangeCycle_picWidth_picHeight_to_void:
@@ -1254,7 +1254,7 @@ video:
                 # Result: none ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_b543ee9a4291dc61
                 h264bsdDecodeSliceGroupMap:
-                    c.h264bsdDecodeSliceGroupMap(map; pps; sliceGroupChangeCycle; picWidth; picHeight)
+                    c.h264bsdDecodeSliceGroupMap(map pps sliceGroupChangeCycle picWidth picHeight)
         ---
         mixed_ref_c_u8_c_u32_ref_c_strmData_t_ref_c_u32:
             pByteStream_len_pStrmData_readBytes_to_c_u32:
@@ -1273,7 +1273,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_425f413b59555bf9
                 h264bsdExtractNalUnit:
-                    return: c.h264bsdExtractNalUnit(pByteStream; len; pStrmData; readBytes)
+                    return: c.h264bsdExtractNalUnit(pByteStream len pStrmData readBytes)
         ---
         mixed_ref_c_u8_ref_c_mv_t_ref_c_image_t_c_u32_c_u32_c_u32_c_u32_c_u32_c_u32:
             data_mv_refPic_xA_yA_partX_partY_partWidth_partHeight_to_void:
@@ -1299,7 +1299,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_e25035e4e205a74f
                 h264bsdPredictSamples:
-                    c.h264bsdPredictSamples(data; mv; refPic; xA; yA; partX; partY; partWidth; partHeight)
+                    c.h264bsdPredictSamples(data mv refPic xA yA partX partY partWidth partHeight)
         ---
         mixed_ref_c_u8_ref_c_u8_c_i32_c_i32_c_i32:
             ref_fill_left_center_right_to_void:
@@ -1317,7 +1317,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_69a14b56f2011420
                 h264bsdFillRow7:
-                    c.h264bsdFillRow7(ref; fill; left; center; right)
+                    c.h264bsdFillRow7(ref fill left center right)
         ---
         mixed_ref_c_u8_ref_c_u8_c_i32_c_i32_c_u32_c_u32_c_u32_c_u32:
             ref_mb_x0_y0_width_height_partWidth_partHeight_to_void:
@@ -1341,7 +1341,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_329ffed4f5c73b8b
                 h264bsdInterpolateHorHalf:
-                    c.h264bsdInterpolateHorHalf(ref; mb; x0; y0; width; height; partWidth; partHeight)
+                    c.h264bsdInterpolateHorHalf(ref mb x0 y0 width height partWidth partHeight)
                 # Arguments:
                 #   ref (u8 *)
                 #   mb (u8 *)
@@ -1354,7 +1354,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_20e234fad4438fd9
                 h264bsdInterpolateMidHalf:
-                    c.h264bsdInterpolateMidHalf(ref; mb; x0; y0; width; height; partWidth; partHeight)
+                    c.h264bsdInterpolateMidHalf(ref mb x0 y0 width height partWidth partHeight)
                 # Arguments:
                 #   ref (u8 *)
                 #   mb (u8 *)
@@ -1367,7 +1367,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_b712f13b26b16e2b
                 h264bsdInterpolateVerHalf:
-                    c.h264bsdInterpolateVerHalf(ref; mb; x0; y0; width; height; partWidth; partHeight)
+                    c.h264bsdInterpolateVerHalf(ref mb x0 y0 width height partWidth partHeight)
         ---
         mixed_ref_c_u8_ref_c_u8_c_i32_c_i32_c_u32_c_u32_c_u32_c_u32_c_u32:
             pRef_predPartChroma_x0_y0_width_height_xFrac_chromaPartWidth_chromaPartHeight_to_void:
@@ -1393,7 +1393,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_292820b9aef5ab22
                 h264bsdInterpolateChromaHor:
-                    c.h264bsdInterpolateChromaHor(pRef; predPartChroma; x0; y0; width; height; xFrac; chromaPartWidth; chromaPartHeight)
+                    c.h264bsdInterpolateChromaHor(pRef predPartChroma x0 y0 width height xFrac chromaPartWidth chromaPartHeight)
             ---
             pRef_predPartChroma_x0_y0_width_height_yFrac_chromaPartWidth_chromaPartHeight_to_void:
                 @c.u8: pRef
@@ -1418,7 +1418,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_abc96977cdd27008
                 h264bsdInterpolateChromaVer:
-                    c.h264bsdInterpolateChromaVer(pRef; predPartChroma; x0; y0; width; height; yFrac; chromaPartWidth; chromaPartHeight)
+                    c.h264bsdInterpolateChromaVer(pRef predPartChroma x0 y0 width height yFrac chromaPartWidth chromaPartHeight)
             ---
             ref_fill_x0_y0_width_height_blockWidth_blockHeight_fillScanLength_to_void:
                 @c.u8: ref
@@ -1443,7 +1443,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_7a04e6c7054e3e58
                 h264bsdFillBlock:
-                    c.h264bsdFillBlock(ref; fill; x0; y0; width; height; blockWidth; blockHeight; fillScanLength)
+                    c.h264bsdFillBlock(ref fill x0 y0 width height blockWidth blockHeight fillScanLength)
             ---
             ref_mb_x0_y0_width_height_partWidth_partHeight_horOffset_to_void:
                 @c.u8: ref
@@ -1467,7 +1467,7 @@ video:
                 #   horOffset (u32)
                 # Usage and sources: help/media_h264bsd.md#method-capi_df782ee064db3416
                 h264bsdInterpolateHorQuarter:
-                    c.h264bsdInterpolateHorQuarter(ref; mb; x0; y0; width; height; partWidth; partHeight; horOffset)
+                    c.h264bsdInterpolateHorQuarter(ref mb x0 y0 width height partWidth partHeight horOffset)
                 # Arguments:
                 #   ref (u8 *)
                 #   mb (u8 *)
@@ -1480,7 +1480,7 @@ video:
                 #   horOffset (u32)
                 # Usage and sources: help/media_h264bsd.md#method-capi_cfa505135aa089d3
                 h264bsdInterpolateMidHorQuarter:
-                    c.h264bsdInterpolateMidHorQuarter(ref; mb; x0; y0; width; height; partWidth; partHeight; horOffset)
+                    c.h264bsdInterpolateMidHorQuarter(ref mb x0 y0 width height partWidth partHeight horOffset)
             ---
             ref_mb_x0_y0_width_height_partWidth_partHeight_horVerOffset_to_void:
                 @c.u8: ref
@@ -1504,7 +1504,7 @@ video:
                 #   horVerOffset (u32)
                 # Usage and sources: help/media_h264bsd.md#method-capi_c8d1cabd6db659b9
                 h264bsdInterpolateHorVerQuarter:
-                    c.h264bsdInterpolateHorVerQuarter(ref; mb; x0; y0; width; height; partWidth; partHeight; horVerOffset)
+                    c.h264bsdInterpolateHorVerQuarter(ref mb x0 y0 width height partWidth partHeight horVerOffset)
             ---
             ref_mb_x0_y0_width_height_partWidth_partHeight_verOffset_to_void:
                 @c.u8: ref
@@ -1528,7 +1528,7 @@ video:
                 #   verOffset (u32)
                 # Usage and sources: help/media_h264bsd.md#method-capi_17d2cec8eb918880
                 h264bsdInterpolateMidVerQuarter:
-                    c.h264bsdInterpolateMidVerQuarter(ref; mb; x0; y0; width; height; partWidth; partHeight; verOffset)
+                    c.h264bsdInterpolateMidVerQuarter(ref mb x0 y0 width height partWidth partHeight verOffset)
                 # Arguments:
                 #   ref (u8 *)
                 #   mb (u8 *)
@@ -1541,7 +1541,7 @@ video:
                 #   verOffset (u32)
                 # Usage and sources: help/media_h264bsd.md#method-capi_ef7fc9fd00a72f6b
                 h264bsdInterpolateVerQuarter:
-                    c.h264bsdInterpolateVerQuarter(ref; mb; x0; y0; width; height; partWidth; partHeight; verOffset)
+                    c.h264bsdInterpolateVerQuarter(ref mb x0 y0 width height partWidth partHeight verOffset)
         ---
         mixed_ref_c_u8_ref_c_u8_c_i32_c_i32_c_u32_c_u32_c_u32_c_u32_c_u32_c_u32:
             ref_predPartChroma_x0_y0_width_height_xFrac_yFrac_chromaPartWidth_ch_0d71a0ac04d7:
@@ -1569,7 +1569,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_8a07b90eb85010f2
                 h264bsdInterpolateChromaHorVer:
-                    c.h264bsdInterpolateChromaHorVer(ref; predPartChroma; x0; y0; width; height; xFrac; yFrac; chromaPartWidth; chromaPartHeight)
+                    c.h264bsdInterpolateChromaHorVer(ref predPartChroma x0 y0 width height xFrac yFrac chromaPartWidth chromaPartHeight)
         ---
         ref_c_dpbStorage_t:
             dpb_to_ref_c_dpbOutPicture_t:
@@ -1631,7 +1631,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_4ca6aeee957e07bd
                 h264bsdIsNeighbourAvailable:
-                    return: c.h264bsdIsNeighbourAvailable(pMb; pNeighbour)
+                    return: c.h264bsdIsNeighbourAvailable(pMb pNeighbour)
         ---
         ref_c_seqParamSet_t:
             pSps1_pSps2_to_c_u32:
@@ -1644,7 +1644,7 @@ video:
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_6bc174804c2ab2a4
                 h264bsdCompareSeqParamSets:
-                    return: c.h264bsdCompareSeqParamSets(pSps1; pSps2)
+                    return: c.h264bsdCompareSeqParamSets(pSps1 pSps2)
         ---
         ref_c_storage_t:
             pStorage_to_c_u32:
@@ -2024,7 +2024,7 @@ video:
                 # JO_MPEG_HEADER_FILE_ONLY, and then include jo_mpeg.c from it.
                 # Usage and sources: help/media_jo_mpeg.md#method-capi_4b1df25f0240a045
                 jo_write_mpeg:
-                    c.jo_write_mpeg(fp; rgbx; width; height; fps)
+                    c.jo_write_mpeg(fp rgbx width height fps)
         ---
         jo_mpeg_mixed_ref_c_FILE_c_lmx_media_jo_mpeg_readonly_unsigned_char_40eb4a3006cb :: video\jo_mpeg\mixed_ref_c_FILE_c_lmx_media_jo_mpeg_readonly_unsigned_char_f938239db2_int_int_int\fp_rgbx_width_height_fps_to_void
         @jo_mpeg_mixed_ref_c_FILE_c_lmx_media_jo_mpeg_readonly_unsigned_char_40eb4a3006cb: jo_write_mpeg video\jo_mpeg\mixed_ref_c_FILE_c_lmx_media_jo_mpeg_readonly_unsigned_char_f938239db2_int_int_int\fp_rgbx_width_height_fps_to_void\jo_write_mpeg
@@ -2046,7 +2046,7 @@ video:
                 # error = H264E_init(enc, param); }
                 # Usage and sources: help/media_minih264.md#method-capi_456860c95259f83f
                 H264E_sizeof:
-                    return: c.H264E_sizeof(param; sizeof_persist; sizeof_scratch)
+                    return: c.H264E_sizeof(param sizeof_persist sizeof_scratch)
         ---
         mixed_ref_c_H264E_persist_t_c_lmx_media_minih264_readonly_H264E_crea_f239241b9486:
             enc_param_to_int:
@@ -2060,7 +2060,7 @@ video:
                 # Result: -zero in case of success -error code (H264E_STATUS_*), if fails
                 # Usage and sources: help/media_minih264.md#method-capi_2f2d699135e1cf63
                 H264E_init:
-                    return: c.H264E_init(enc; param)
+                    return: c.H264E_init(enc param)
         ---
         mixed_ref_c_H264E_persist_t_int_int:
             enc_vbv_size_bytes_vbv_fullness_bytes_to_void:
@@ -2076,7 +2076,7 @@ video:
                 # without implementing custom rate-control.
                 # Usage and sources: help/media_minih264.md#method-capi_27a199f78f570bbc
                 H264E_set_vbv_state:
-                    c.H264E_set_vbv_state(enc; vbv_size_bytes; vbv_fullness_bytes)
+                    c.H264E_set_vbv_state(enc vbv_size_bytes vbv_fullness_bytes)
         ---
         mixed_ref_c_H264E_persist_t_ref_c_H264E_scratch_t_c_lmx_media_minih2_5b6830ca7e51:
             enc_scratch_run_param_frame_coded_data_sizeof_coded_data_to_int:
@@ -2098,7 +2098,7 @@ video:
                 # Result: -zero in case of success -error code (H264E_STATUS_*), if fails
                 # Usage and sources: help/media_minih264.md#method-capi_dc0749b163baf200
                 H264E_encode:
-                    return: c.H264E_encode(enc; scratch; run_param; frame; coded_data; sizeof_coded_data)
+                    return: c.H264E_encode(enc scratch run_param frame coded_data sizeof_coded_data)
         ---
         minih264_mixed_c_lmx_media_minih264_readonly_H264E_create_param_t_b7_aa47df3953aa :: video\minih264\mixed_c_lmx_media_minih264_readonly_H264E_create_param_t_b7702f6ef8_ref_int_ref_int\param_sizeof_persist_sizeof_scratch_to_int
         minih264_mixed_ref_c_H264E_persist_t_c_lmx_media_minih264_readonly_H_960c023fd745 :: video\minih264\mixed_ref_c_H264E_persist_t_c_lmx_media_minih264_readonly_H264E_crea_f239241b9486\enc_param_to_int
@@ -2121,7 +2121,7 @@ video:
                 # Result: 0 The file is not a Mkv file. 1 The file is a Mkv Mkv.
                 # Usage and sources: help/media_nestegg.md#method-capi_66f52b7e9b1664f1
                 nestegg_sniff_mkv:
-                    return: c.nestegg_sniff_mkv(buffer; length)
+                    return: c.nestegg_sniff_mkv(buffer length)
                 # Arguments:
                 #   buffer (unsigned char const *): A buffer containing the beginning of a media file.
                 #   length (size_t): The size of the buffer.
@@ -2129,7 +2129,7 @@ video:
                 # Result: 0 The file is not a WebM file. 1 The file is a WebM file.
                 # Usage and sources: help/media_nestegg.md#method-capi_10edd758cdb5fa82
                 nestegg_sniff_webm:
-                    return: c.nestegg_sniff_webm(buffer; length)
+                    return: c.nestegg_sniff_webm(buffer length)
         ---
         mixed_ref_c_nestegg_c_lmx_media_nestegg_unsigned_int_c3e88591f6:
             context_tracks_to_int:
@@ -2143,7 +2143,7 @@ video:
                 # Result: 0 Success. -1 Error.
                 # Usage and sources: help/media_nestegg.md#method-capi_733291c55bf38748
                 nestegg_track_count:
-                    return: c.nestegg_track_count(context; tracks)
+                    return: c.nestegg_track_count(context tracks)
         ---
         mixed_ref_c_nestegg_c_uint64_t:
             context_offset_to_int:
@@ -2158,7 +2158,7 @@ video:
                 # Result: 0 Success. -1 Error.
                 # Usage and sources: help/media_nestegg.md#method-capi_b8c46b23489e6e1d
                 nestegg_offset_seek:
-                    return: c.nestegg_offset_seek(context; offset)
+                    return: c.nestegg_offset_seek(context offset)
         ---
         mixed_ref_c_nestegg_packet_c_lmx_media_nestegg_uint32_t_const_c9f8aa697f_ref_c_uint8_t:
             packet_partition_offsets_num_offsets_to_int:
@@ -2175,7 +2175,7 @@ video:
                 # Result: 0 Success. -1 Error.
                 # Usage and sources: help/media_nestegg.md#method-capi_8d69ba33acb9ce16
                 nestegg_packet_offsets:
-                    return: c.nestegg_packet_offsets(packet; partition_offsets; num_offsets)
+                    return: c.nestegg_packet_offsets(packet partition_offsets num_offsets)
         ---
         mixed_ref_c_nestegg_packet_c_lmx_media_nestegg_unsigned_char_const_9e1bd5a2fb_ref_size_t:
             packet_iv_length_to_int:
@@ -2192,7 +2192,7 @@ video:
                 # Result: 0 Success. -1 Error.
                 # Usage and sources: help/media_nestegg.md#method-capi_c4695af0858ffc8b
                 nestegg_packet_iv:
-                    return: c.nestegg_packet_iv(packet; iv; length)
+                    return: c.nestegg_packet_iv(packet iv length)
         ---
         mixed_ref_c_nestegg_packet_c_lmx_media_nestegg_unsigned_int_c3e88591f6:
             packet_count_to_int:
@@ -2206,7 +2206,7 @@ video:
                 # Result: 0 Success. -1 Error.
                 # Usage and sources: help/media_nestegg.md#method-capi_4c74fcf8cb812ce7
                 nestegg_packet_count:
-                    return: c.nestegg_packet_count(packet; count)
+                    return: c.nestegg_packet_count(packet count)
             ---
             packet_track_to_int:
                 @c.nestegg_packet: packet
@@ -2219,7 +2219,7 @@ video:
                 # Result: 0 Success. -1 Error.
                 # Usage and sources: help/media_nestegg.md#method-capi_e53b4d7e411647eb
                 nestegg_packet_track:
-                    return: c.nestegg_packet_track(packet; track)
+                    return: c.nestegg_packet_track(packet track)
         ---
         mixed_ref_c_nestegg_packet_ref_c_int64_t:
             packet_discard_padding_to_int:
@@ -2233,7 +2233,7 @@ video:
                 # Result: 0 Success. -1 Error.
                 # Usage and sources: help/media_nestegg.md#method-capi_d49d119ea0ff5c8e
                 nestegg_packet_discard_padding:
-                    return: c.nestegg_packet_discard_padding(packet; discard_padding)
+                    return: c.nestegg_packet_discard_padding(packet discard_padding)
             ---
             packet_end_offset_to_int:
                 @c.nestegg_packet: packet
@@ -2248,7 +2248,7 @@ video:
                 # Result: 0 Success. -1 Error.
                 # Usage and sources: help/media_nestegg.md#method-capi_2a6d5f4302b3a832
                 nestegg_packet_end_offset:
-                    return: c.nestegg_packet_end_offset(packet; end_offset)
+                    return: c.nestegg_packet_end_offset(packet end_offset)
             ---
             packet_reference_block_to_int:
                 @c.nestegg_packet: packet
@@ -2261,7 +2261,7 @@ video:
                 # Result: 0 Success. -1 Error.
                 # Usage and sources: help/media_nestegg.md#method-capi_423ff4390deb92b0
                 nestegg_packet_reference_block:
-                    return: c.nestegg_packet_reference_block(packet; reference_block)
+                    return: c.nestegg_packet_reference_block(packet reference_block)
         ---
         mixed_ref_c_nestegg_packet_ref_c_uint64_t:
             packet_duration_to_int:
@@ -2275,7 +2275,7 @@ video:
                 # Result: 0 Success. -1 Error.
                 # Usage and sources: help/media_nestegg.md#method-capi_78230c810cfe533b
                 nestegg_packet_duration:
-                    return: c.nestegg_packet_duration(packet; duration)
+                    return: c.nestegg_packet_duration(packet duration)
             ---
             packet_tstamp_to_int:
                 @c.nestegg_packet: packet
@@ -2288,7 +2288,7 @@ video:
                 # Result: 0 Success. -1 Error.
                 # Usage and sources: help/media_nestegg.md#method-capi_7340c45ae49c9152
                 nestegg_packet_tstamp:
-                    return: c.nestegg_packet_tstamp(packet; tstamp)
+                    return: c.nestegg_packet_tstamp(packet tstamp)
         ---
         mixed_ref_c_nestegg_packet_unsigned_c_lmx_media_nestegg_unsigned_cha_b45191b126e3:
             packet_id_data_length_to_int:
@@ -2309,7 +2309,7 @@ video:
                 # Result: 0 Success. -1 Error.
                 # Usage and sources: help/media_nestegg.md#method-capi_9def6d9d2205e8dc
                 nestegg_packet_additional_data:
-                    return: c.nestegg_packet_additional_data(packet; id; data; length)
+                    return: c.nestegg_packet_additional_data(packet id data length)
             ---
             packet_item_data_length_to_int:
                 @c.nestegg_packet: packet
@@ -2327,7 +2327,7 @@ video:
                 # Result: 0 Success. -1 Error.
                 # Usage and sources: help/media_nestegg.md#method-capi_737b85f7fb38af76
                 nestegg_packet_data:
-                    return: c.nestegg_packet_data(packet; item; data; length)
+                    return: c.nestegg_packet_data(packet item data length)
         ---
         mixed_ref_c_nestegg_ref_c_uint64_t:
             context_duration_to_int:
@@ -2341,7 +2341,7 @@ video:
                 # Result: 0 Success. -1 Error.
                 # Usage and sources: help/media_nestegg.md#method-capi_bf4e76c6c116bd73
                 nestegg_duration:
-                    return: c.nestegg_duration(context; duration)
+                    return: c.nestegg_duration(context duration)
             ---
             context_frames_out_to_int:
                 @c.nestegg: context
@@ -2355,7 +2355,7 @@ video:
                 # Result: 0 Success. -1 Error.
                 # Usage and sources: help/media_nestegg.md#method-capi_2aefd2c70e0dc63b
                 nestegg_read_total_frames_count:
-                    return: c.nestegg_read_total_frames_count(context; frames_out)
+                    return: c.nestegg_read_total_frames_count(context frames_out)
             ---
             context_scale_to_int:
                 @c.nestegg: context
@@ -2368,7 +2368,7 @@ video:
                 # Result: 0 Success. -1 Error.
                 # Usage and sources: help/media_nestegg.md#method-capi_e8192bcbe59db5ff
                 nestegg_tstamp_scale:
-                    return: c.nestegg_tstamp_scale(context; scale)
+                    return: c.nestegg_tstamp_scale(context scale)
         ---
         mixed_ref_c_nestegg_ref_ref_c_nestegg_packet:
             context_packet_to_int:
@@ -2384,7 +2384,7 @@ video:
                 # Result: 1 Additional packets may be read in subsequent calls. 0 End of stream. -1 Error.
                 # Usage and sources: help/media_nestegg.md#method-capi_18b563ab2e1eae7f
                 nestegg_read_packet:
-                    return: c.nestegg_read_packet(context; packet)
+                    return: c.nestegg_read_packet(context packet)
         ---
         mixed_ref_c_nestegg_unsigned:
             context_track_to_int:
@@ -2400,7 +2400,7 @@ video:
                 # #NESTEGG_CODEC_UNKNOWN Track codec is unknown. -1 Error.
                 # Usage and sources: help/media_nestegg.md#method-capi_78dc994acee1cd41
                 nestegg_track_codec_id:
-                    return: c.nestegg_track_codec_id(context; track)
+                    return: c.nestegg_track_codec_id(context track)
                 # Arguments:
                 #   context (nestegg *): Stream context initialized by #nestegg_init.
                 #   track (unsigned int): Zero based track number.
@@ -2409,7 +2409,7 @@ video:
                 # The track is encrypted and compressed. -1 Error.
                 # Usage and sources: help/media_nestegg.md#method-capi_2841089fd82ca616
                 nestegg_track_encoding:
-                    return: c.nestegg_track_encoding(context; track)
+                    return: c.nestegg_track_encoding(context track)
                 # Arguments:
                 #   context (nestegg *): Stream context initialized by #nestegg_init.
                 #   track (unsigned int): Zero based track number.
@@ -2418,7 +2418,7 @@ video:
                 # #NESTEGG_TRACK_UNKNOWN Track type is unknown. -1 Error.
                 # Usage and sources: help/media_nestegg.md#method-capi_8c60cd4a03dcbfe9
                 nestegg_track_type:
-                    return: c.nestegg_track_type(context; track)
+                    return: c.nestegg_track_type(context track)
         ---
         mixed_ref_c_nestegg_unsigned_c_int64_t_ref_c_int64_t_ref_c_int64_t_ref_c_uint64_t:
             context_cluster_num_max_offset_start_pos_end_pos_tstamp_to_int:
@@ -2440,7 +2440,7 @@ video:
                 # Result: 0 Success. -1 Error.
                 # Usage and sources: help/media_nestegg.md#method-capi_9d7e3bfa6b458193
                 nestegg_get_cue_point:
-                    return: c.nestegg_get_cue_point(context; cluster_num; max_offset; start_pos; end_pos; tstamp)
+                    return: c.nestegg_get_cue_point(context cluster_num max_offset start_pos end_pos tstamp)
         ---
         mixed_ref_c_nestegg_unsigned_c_lmx_media_nestegg_unsigned_char_const_78643d01298b:
             context_track_content_enc_key_id_content_enc_key_id_length_to_int:
@@ -2459,7 +2459,7 @@ video:
                 # Result: 0 Success. -1 Error.
                 # Usage and sources: help/media_nestegg.md#method-capi_539a23147bacaa97
                 nestegg_track_content_enc_key_id:
-                    return: c.nestegg_track_content_enc_key_id(context; track; content_enc_key_id; content_enc_key_id_length)
+                    return: c.nestegg_track_content_enc_key_id(context track content_enc_key_id content_enc_key_id_length)
         ---
         mixed_ref_c_nestegg_unsigned_c_lmx_media_nestegg_unsigned_int_c3e88591f6:
             context_track_count_to_int:
@@ -2476,7 +2476,7 @@ video:
                 # Result: 0 Success. -1 Error.
                 # Usage and sources: help/media_nestegg.md#method-capi_671b2b4e6b37e393
                 nestegg_track_codec_data_count:
-                    return: c.nestegg_track_codec_data_count(context; track; count)
+                    return: c.nestegg_track_codec_data_count(context track count)
         ---
         mixed_ref_c_nestegg_unsigned_c_uint64_t:
             context_track_tstamp_to_int:
@@ -2493,7 +2493,7 @@ video:
                 # Result: 0 Success. -1 Error.
                 # Usage and sources: help/media_nestegg.md#method-capi_3e7869317e00aff3
                 nestegg_track_seek:
-                    return: c.nestegg_track_seek(context; track; tstamp)
+                    return: c.nestegg_track_seek(context track tstamp)
         ---
         mixed_ref_c_nestegg_unsigned_ref_c_nestegg_audio_params:
             context_track_params_to_int:
@@ -2509,7 +2509,7 @@ video:
                 # Result: 0 Success. -1 Error.
                 # Usage and sources: help/media_nestegg.md#method-capi_0d9c77ab854a72e4
                 nestegg_track_audio_params:
-                    return: c.nestegg_track_audio_params(context; track; params)
+                    return: c.nestegg_track_audio_params(context track params)
         ---
         mixed_ref_c_nestegg_unsigned_ref_c_nestegg_video_params:
             context_track_params_to_int:
@@ -2525,7 +2525,7 @@ video:
                 # Result: 0 Success. -1 Error.
                 # Usage and sources: help/media_nestegg.md#method-capi_086d87a73a2b1579
                 nestegg_track_video_params:
-                    return: c.nestegg_track_video_params(context; track; params)
+                    return: c.nestegg_track_video_params(context track params)
         ---
         mixed_ref_c_nestegg_unsigned_ref_c_uint64_t:
             context_track_duration_to_int:
@@ -2542,7 +2542,7 @@ video:
                 # Result: 0 Success. -1 Error.
                 # Usage and sources: help/media_nestegg.md#method-capi_7822adac378c2a23
                 nestegg_track_default_duration:
-                    return: c.nestegg_track_default_duration(context; track; duration)
+                    return: c.nestegg_track_default_duration(context track duration)
         ---
         mixed_ref_c_nestegg_unsigned_ref_ref_c_nestegg_packet:
             context_track_packet_to_int:
@@ -2558,7 +2558,7 @@ video:
                 # Result: 0 Success. -1 Error.
                 # Usage and sources: help/media_nestegg.md#method-capi_84009f994768b882
                 nestegg_read_last_packet:
-                    return: c.nestegg_read_last_packet(context; track; packet)
+                    return: c.nestegg_read_last_packet(context track packet)
         ---
         mixed_ref_c_nestegg_unsigned_unsigned_c_lmx_media_nestegg_unsigned_c_87f3d4a6d27d:
             context_track_item_data_length_to_int:
@@ -2578,7 +2578,7 @@ video:
                 # Result: 0 Success. -1 Error.
                 # Usage and sources: help/media_nestegg.md#method-capi_0026c79e2638eb9e
                 nestegg_track_codec_data:
-                    return: c.nestegg_track_codec_data(context; track; item; data; length)
+                    return: c.nestegg_track_codec_data(context track item data length)
         ---
         mixed_ref_ref_c_nestegg_c_nestegg_io_c_nestegg_log_c_int64_t:
             context_io_callback_max_offset_to_int:
@@ -2597,7 +2597,7 @@ video:
                 # Result: 0 Success. -1 Error.
                 # Usage and sources: help/media_nestegg.md#method-capi_e5ab1d9446f52ebb
                 nestegg_init:
-                    return: c.nestegg_init(context; io; callback; max_offset)
+                    return: c.nestegg_init(context io callback max_offset)
         ---
         ref_c_nestegg:
             context_to_int:
@@ -2769,7 +2769,7 @@ video:
                 #   user (void *)
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_1976bae8d7aa807b
                 plm_buffer_create_with_callbacks:
-                    return: c.plm_buffer_create_with_callbacks(load_callback; seek_callback; tell_callback; length; user)
+                    return: c.plm_buffer_create_with_callbacks(load_callback seek_callback tell_callback length user)
         ---
         mixed_ref_c_FILE_int:
             fh_close_when_done_to_ref_c_plm_buffer_t:
@@ -2783,7 +2783,7 @@ video:
                 # handle when plm_destroy() is called.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_b246fecd1b92d4d0
                 plm_buffer_create_with_file:
-                    return: c.plm_buffer_create_with_file(fh; close_when_done)
+                    return: c.plm_buffer_create_with_file(fh close_when_done)
             ---
             fh_close_when_done_to_ref_c_plm_t:
                 @c.FILE: fh
@@ -2796,7 +2796,7 @@ video:
                 # handle when plm_destroy() is called.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_4040ce82df5de804
                 plm_create_with_file:
-                    return: c.plm_create_with_file(fh; close_when_done)
+                    return: c.plm_create_with_file(fh close_when_done)
         ---
         mixed_ref_c_plm_audio_t_double:
             self_time_to_void:
@@ -2809,7 +2809,7 @@ video:
                 # and want to enforce a correct timestamps.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_0fa71fd8d5709c4d
                 plm_audio_set_time:
-                    c.plm_audio_set_time(self; time)
+                    c.plm_audio_set_time(self time)
         ---
         mixed_ref_c_plm_buffer_t_c_plm_buffer_load_callback_ref_:
             self_fp_user_to_void:
@@ -2823,7 +2823,7 @@ video:
                 # Set a callback that is called whenever the buffer needs more data
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_f09a8dfede7ffa01
                 plm_buffer_set_load_callback:
-                    c.plm_buffer_set_load_callback(self; fp; user)
+                    c.plm_buffer_set_load_callback(self fp user)
         ---
         mixed_ref_c_plm_buffer_t_int:
             buffer_destroy_when_done_to_ref_c_plm_audio_t:
@@ -2837,7 +2837,7 @@ video:
                 # Audio Layer II ("mp2") data into raw samples
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_069b75a031c88c74
                 plm_audio_create_with_buffer:
-                    return: c.plm_audio_create_with_buffer(buffer; destroy_when_done)
+                    return: c.plm_audio_create_with_buffer(buffer destroy_when_done)
             ---
             buffer_destroy_when_done_to_ref_c_plm_demux_t:
                 @c.plm_buffer_t: buffer
@@ -2850,7 +2850,7 @@ video:
                 # the buffer.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_f5a8a67966f42592
                 plm_demux_create:
-                    return: c.plm_demux_create(buffer; destroy_when_done)
+                    return: c.plm_demux_create(buffer destroy_when_done)
             ---
             buffer_destroy_when_done_to_ref_c_plm_t:
                 @c.plm_buffer_t: buffer
@@ -2863,7 +2863,7 @@ video:
                 # plm_buffer_destroy() on the buffer when plm_destroy() is called.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_2c17d8d8fba73a68
                 plm_create_with_buffer:
-                    return: c.plm_create_with_buffer(buffer; destroy_when_done)
+                    return: c.plm_create_with_buffer(buffer destroy_when_done)
             ---
             buffer_destroy_when_done_to_ref_c_plm_video_t:
                 @c.plm_buffer_t: buffer
@@ -2876,7 +2876,7 @@ video:
                 # Video ("mpeg1") data into raw YCrCb frames
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_f49d2556caf8a110
                 plm_video_create_with_buffer:
-                    return: c.plm_video_create_with_buffer(buffer; destroy_when_done)
+                    return: c.plm_video_create_with_buffer(buffer destroy_when_done)
         ---
         mixed_ref_c_plm_buffer_t_ref_c_uint8_t_size_t:
             self_bytes_length_to_size_t:
@@ -2893,7 +2893,7 @@ video:
                 # passed in length, except when the buffer was created _with_memory() for which _write() is forbidden.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_a488ad56c0c1531f
                 plm_buffer_write:
-                    return: c.plm_buffer_write(self; bytes; length)
+                    return: c.plm_buffer_write(self bytes length)
         ---
         mixed_ref_c_plm_demux_t_double_int_int:
             self_time_type_force_intra_to_ref_c_plm_packet_t:
@@ -2913,7 +2913,7 @@ video:
                 # data source.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_90e1f437cf511582
                 plm_demux_seek:
-                    return: c.plm_demux_seek(self; time; type; force_intra)
+                    return: c.plm_demux_seek(self time type force_intra)
         ---
         mixed_ref_c_plm_demux_t_int:
             self_type_to_double:
@@ -2927,7 +2927,7 @@ video:
                 # data source. This only makes sense when the underlying data source is a file or fixed memory.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_31e779aa19ca91b9
                 plm_demux_get_duration:
-                    return: c.plm_demux_get_duration(self; type)
+                    return: c.plm_demux_get_duration(self type)
                 # Arguments:
                 #   self (plm_demux_t *)
                 #   type (int)
@@ -2935,7 +2935,7 @@ video:
                 # can be found.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_0daf4d70df4f7909
                 plm_demux_get_start_time:
-                    return: c.plm_demux_get_start_time(self; type)
+                    return: c.plm_demux_get_start_time(self type)
         ---
         mixed_ref_c_plm_demux_t_size_t:
             self_probesize_to_int:
@@ -2948,7 +2948,7 @@ video:
                 # Probe the file for the actual number of video/audio streams. See plm_probe() for the details.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_967b052762243906
                 plm_demux_probe:
-                    return: c.plm_demux_probe(self; probesize)
+                    return: c.plm_demux_probe(self probesize)
         ---
         mixed_ref_c_plm_frame_t_ref_c_uint8_t_int:
             frame_dest_stride_to_void:
@@ -2961,28 +2961,28 @@ video:
                 #   stride (int)
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_b1002f651a6d421f
                 plm_frame_to_abgr:
-                    c.plm_frame_to_abgr(frame; dest; stride)
+                    c.plm_frame_to_abgr(frame dest stride)
                 # Arguments:
                 #   frame (plm_frame_t *)
                 #   dest (uint8_t *)
                 #   stride (int)
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_2855ef61a6a164ea
                 plm_frame_to_argb:
-                    c.plm_frame_to_argb(frame; dest; stride)
+                    c.plm_frame_to_argb(frame dest stride)
                 # Arguments:
                 #   frame (plm_frame_t *)
                 #   dest (uint8_t *)
                 #   stride (int)
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_69a55a427504b5d9
                 plm_frame_to_bgr:
-                    c.plm_frame_to_bgr(frame; dest; stride)
+                    c.plm_frame_to_bgr(frame dest stride)
                 # Arguments:
                 #   frame (plm_frame_t *)
                 #   dest (uint8_t *)
                 #   stride (int)
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_5008a17da6722f8b
                 plm_frame_to_bgra:
-                    c.plm_frame_to_bgra(frame; dest; stride)
+                    c.plm_frame_to_bgra(frame dest stride)
                 # Arguments:
                 #   frame (plm_frame_t *)
                 #   dest (uint8_t *)
@@ -2993,14 +2993,14 @@ video:
                 # frame->height). Note...
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_28c98a79871b5fe4
                 plm_frame_to_rgb:
-                    c.plm_frame_to_rgb(frame; dest; stride)
+                    c.plm_frame_to_rgb(frame dest stride)
                 # Arguments:
                 #   frame (plm_frame_t *)
                 #   dest (uint8_t *)
                 #   stride (int)
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_1da46370362eaf4c
                 plm_frame_to_rgba:
-                    c.plm_frame_to_rgba(frame; dest; stride)
+                    c.plm_frame_to_rgba(frame dest stride)
         ---
         mixed_ref_c_plm_t_c_plm_audio_decode_callback_ref_:
             self_fp_user_to_void:
@@ -3015,7 +3015,7 @@ video:
                 # ignored and not be decoded. The *user Parameter will be passed to your callback.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_977bdad319c83b6b
                 plm_set_audio_decode_callback:
-                    c.plm_set_audio_decode_callback(self; fp; user)
+                    c.plm_set_audio_decode_callback(self fp user)
         ---
         mixed_ref_c_plm_t_c_plm_video_decode_callback_ref_:
             self_fp_user_to_void:
@@ -3030,7 +3030,7 @@ video:
                 # ignored and not be decoded. The *user Parameter will be passed to your callback.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_f3f3fd7d4a3f17e4
                 plm_set_video_decode_callback:
-                    c.plm_set_video_decode_callback(self; fp; user)
+                    c.plm_set_video_decode_callback(self fp user)
         ---
         mixed_ref_c_plm_t_double:
             self_lead_time_to_void:
@@ -3041,7 +3041,7 @@ video:
                 #   lead_time (double)
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_e2adb93da36f5a9c
                 plm_set_audio_lead_time:
-                    c.plm_set_audio_lead_time(self; lead_time)
+                    c.plm_set_audio_lead_time(self lead_time)
             ---
             self_seconds_to_void:
                 @c.plm_t: self
@@ -3054,7 +3054,7 @@ video:
                 # everything up to current time will be decoded.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_aa7d79717a64849e
                 plm_decode:
-                    c.plm_decode(self; seconds)
+                    c.plm_decode(self seconds)
         ---
         mixed_ref_c_plm_t_double_int:
             self_time_seek_exact_to_int:
@@ -3072,7 +3072,7 @@ video:
                 # seeking...
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_f2ba0036b618aae1
                 plm_seek:
-                    return: c.plm_seek(self; time; seek_exact)
+                    return: c.plm_seek(self time seek_exact)
             ---
             self_time_seek_exact_to_ref_c_plm_frame_t:
                 @c.plm_t: self
@@ -3087,7 +3087,7 @@ video:
                 # to sync audio. Returns the found frame or NULL if no frame could be found.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_14d9f1531c40c96c
                 plm_seek_frame:
-                    return: c.plm_seek_frame(self; time; seek_exact)
+                    return: c.plm_seek_frame(self time seek_exact)
         ---
         mixed_ref_c_plm_t_int:
             self_enabled_to_void:
@@ -3098,13 +3098,13 @@ video:
                 #   enabled (int)
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_1c202554890cedfe
                 plm_set_audio_enabled:
-                    c.plm_set_audio_enabled(self; enabled)
+                    c.plm_set_audio_enabled(self enabled)
                 # Arguments:
                 #   self (plm_t *)
                 #   enabled (int)
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_ae210cf1c115cc84
                 plm_set_video_enabled:
-                    c.plm_set_video_enabled(self; enabled)
+                    c.plm_set_video_enabled(self enabled)
             ---
             self_loop_to_void:
                 @c.plm_t: self
@@ -3114,7 +3114,7 @@ video:
                 #   loop (int)
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_6244fb58bb4df129
                 plm_set_loop:
-                    c.plm_set_loop(self; loop)
+                    c.plm_set_loop(self loop)
             ---
             self_stream_index_to_void:
                 @c.plm_t: self
@@ -3125,7 +3125,7 @@ video:
                 # Set the desired audio stream (0--3). Default 0.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_863a59573d2ce816
                 plm_set_audio_stream:
-                    c.plm_set_audio_stream(self; stream_index)
+                    c.plm_set_audio_stream(self stream_index)
         ---
         mixed_ref_c_plm_t_size_t:
             self_probesize_to_int:
@@ -3141,7 +3141,7 @@ video:
                 # _for_appending...
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_7bc68a7c90d49306
                 plm_probe:
-                    return: c.plm_probe(self; probesize)
+                    return: c.plm_probe(self probesize)
         ---
         mixed_ref_c_plm_video_t_double:
             self_time_to_void:
@@ -3154,7 +3154,7 @@ video:
                 # and want to enforce a correct timestamps.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_564dbdba3f98aa0b
                 plm_video_set_time:
-                    c.plm_video_set_time(self; time)
+                    c.plm_video_set_time(self time)
         ---
         mixed_ref_c_plm_video_t_int:
             self_no_delay_to_void:
@@ -3167,7 +3167,7 @@ video:
                 # useful for reducing lag when streaming. The default is FALSE.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_ef8a04937f5a9069
                 plm_video_set_no_delay:
-                    c.plm_video_set_no_delay(self; no_delay)
+                    c.plm_video_set_no_delay(self no_delay)
         ---
         mixed_ref_c_uint8_t_size_t_int:
             bytes_length_free_when_done_to_ref_c_plm_buffer_t:
@@ -3183,7 +3183,7 @@ video:
                 # are not copied. Pass 1 to free_when_done to let plmpeg call free() on the pointer when plm_destroy() is called.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_d6c4353762a6f289
                 plm_buffer_create_with_memory:
-                    return: c.plm_buffer_create_with_memory(bytes; length; free_when_done)
+                    return: c.plm_buffer_create_with_memory(bytes length free_when_done)
             ---
             bytes_length_free_when_done_to_ref_c_plm_t:
                 @c.uint8_t: bytes
@@ -3196,7 +3196,7 @@ video:
                 #   free_when_done (int)
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_f42e08836ef9cf52
                 plm_create_with_memory:
-                    return: c.plm_create_with_memory(bytes; length; free_when_done)
+                    return: c.plm_create_with_memory(bytes length free_when_done)
         ---
         ref_c_plm_audio_t:
             self_to_double:

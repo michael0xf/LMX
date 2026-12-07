@@ -29,7 +29,7 @@ RetryMessage:
     ---
     run:
         throws: copy(@FxThrows\call) copy(@partial\throws) FxArity FxPredicate FxRecordArity ReceiverIndex
-        return: retry(request; @Http503\retryOn; 3; delay := partial(@Wait\pause; (delay)))
+        return: retry(request, @Http503\retryOn, 3, delay := partial(@Wait\pause, (delay)))
 ```
 
 The shared retry accepts a callback, a retry predicate, a limit, and an optional delay. Http503 specifies only the domain condition status = 503; Wait converts the completed attempt number into the previous intervals 1, 2. Iteration, retention of the actual result, and stopping reside in the core. request/read/delay are not executed when their references are passed. The synchronous provider is called in a separate Message and does not wait for its own mailbox. This is the same idempotent HTTP-read profile, not a new timer or scheduler guarantee.

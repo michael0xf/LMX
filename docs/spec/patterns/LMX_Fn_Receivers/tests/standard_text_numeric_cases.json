@@ -5,7 +5,7 @@
   "cases": [
     {
       "id": "TN_EQ_EMPTY",
-      "operation": "matches(byteText(first);second)",
+      "operation": "matches(byteText(first), second)",
       "inputs": {
         "first": "",
         "second": ""
@@ -16,7 +16,7 @@
     },
     {
       "id": "TN_EQ_CASE",
-      "operation": "matches(byteText(first);second)",
+      "operation": "matches(byteText(first), second)",
       "inputs": {
         "first": "ResourceFailure",
         "second": "resourcefailure"
@@ -27,7 +27,7 @@
     },
     {
       "id": "TN_EQ_NORM",
-      "operation": "matches(utf8Text(first);second)",
+      "operation": "matches(utf8Text(first), second)",
       "inputs": {
         "first": "é",
         "second": "é"

@@ -49,7 +49,7 @@ C99Help_numeric_extra_libtomfloat:
             @c.mp_float: b
             return: int
             run:
-                return: number\real\mpf_cmp(a := a; b := b)
+                return: number\real\mpf_cmp(a b)
     ---
     Tests:
         []char: file "numeric_extra_libtomfloat.help.lm2"
@@ -65,7 +65,7 @@ C99Help_numeric_extra_libtomfloat:
             check:
                 @c.mp_float: input00_00 a
                 @c.mp_float: input00_01 b
-                int: actual00 C99Help_numeric_extra_libtomfloat\Examples\usage\run(a := input00_00; b := input00_01)
+                int: actual00 C99Help_numeric_extra_libtomfloat\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (-1)
                     return: 0
                 return: 1

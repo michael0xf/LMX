@@ -4,14 +4,16 @@ Pinned source version: `snapshot b871f94ebbeb`. License: MIT.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_3b81ddd5a532c191"></a>
 ## `PIDController_Init`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pid` | `PIDController *` | Parameter of the source C declaration. |
+| `pid` | `@c.PIDController` | — |
 
 ```c
 void PIDController_Init ( PIDController * pid )
@@ -19,10 +21,10 @@ void PIDController_Init ( PIDController * pid )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`PIDController_Init`](../control.lm2#L25):**
 
 ```lm2
-control\pid\PIDController_Init(pid := input_pid)
+control\pid\PIDController_Init(input_pid)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -37,11 +39,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pid` | `PIDController *` | Parameter of the source C declaration. |
-| `setpoint` | `float` | Parameter of the source C declaration. |
-| `measurement` | `float` | Parameter of the source C declaration. |
+| `pid` | `@c.PIDController` | — |
+| `setpoint` | `float` | — |
+| `measurement` | `float` | — |
 
 ```c
 float PIDController_Update ( PIDController * pid , float setpoint , float measurement )
@@ -49,10 +51,10 @@ float PIDController_Update ( PIDController * pid , float setpoint , float measur
 
 **Native result:** `float`.
 
-**Call shape:**
+**Call shape [`PIDController_Update`](../control.lm2#L16):**
 
 ```lm2
-control\pid\PIDController_Update(pid := input_pid; setpoint := input_setpoint; measurement := input_measurement)
+control\pid\PIDController_Update(input_pid input_setpoint input_measurement)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

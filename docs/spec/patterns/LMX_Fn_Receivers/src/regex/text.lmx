@@ -33,15 +33,15 @@ RxTextBuild:
         []int: offsets []
         # Exact upper bounds: an octet cannot create more than one scalar.
         @: unitInfo FxSeqInfo\get(source := units)
-        int: unitCapacity FxSeqSize\sum(0; length(source); unitInfo\maxLength)
-        int: offsetCapacity FxSeqSize\sum(length(source); 1; unitInfo\maxLength)
-        sys\resize(units; unitCapacity)
-        sys\resize(offsets; offsetCapacity)
+        int: unitCapacity FxSeqSize\sum(0, length(source), unitInfo\maxLength)
+        int: offsetCapacity FxSeqSize\sum(length(source), 1, unitInfo\maxLength)
+        sys\resize(units unitCapacity)
+        sys\resize(offsets offsetCapacity)
         int: byteAt 0
         int: used 0
         while: byteAt < length(source)
             offsets[used] := byteAt
-            int: first RxOctet\read(source; byteAt)
+            int: first RxOctet\read(source byteAt)
             int: code first
             int: width 1
             int: lower 0
@@ -70,7 +70,7 @@ RxTextBuild:
                     throw: PatternEncoding()
                 int: tail 1
                 while: tail < width
-                    int: nextByte RxOctet\read(source; byteAt + tail)
+                    int: nextByte RxOctet\read(source, byteAt + tail)
                     if: nextByte < 128 || nextByte > 191
                         throw: PatternEncoding()
                     code := code * 64 + nextByte - 128
@@ -84,15 +84,15 @@ RxTextBuild:
             used += 1
             byteAt += width
         offsets[used] := byteAt
-        sys\resize(units; used)
-        sys\resize(offsets; used + 1)
+        sys\resize(units used)
+        sys\resize(offsets, used + 1)
         @: out (@TextView: view 0; int: profile 0; []char: source ""; []int: units []; []int: byteOffsets [])
         out\profile := profile
-        sys\resize(out\source; length(source))
+        sys\resize(out\source, length(source))
         out\source := source
-        sys\resize(out\units; length(units))
+        sys\resize(out\units, length(units))
         out\units := units
-        sys\resize(out\byteOffsets; length(offsets))
+        sys\resize(out\byteOffsets, length(offsets))
         out\byteOffsets := offsets
         return: out
 
@@ -103,9 +103,9 @@ RxTextViewMake:
     int: profile
     return: @
     make:
-        @: validated RxTextBuild\make(source := source; profile := profile)
+        @: validated RxTextBuild\make(source := source, profile := profile)
         @: out (@: prepare @RxTextPrepareSource\make; int: profile 0; []char: source "")
-        sys\resize(out\source; length(source))
+        sys\resize(out\source, length(source))
         out\source := source
         out\profile := profile
         return: out
@@ -114,7 +114,7 @@ RxPrepare:
     @TextView: source
     return: @
     make:
-        @: prepared RxTextBuild\make(source := source\source; profile := source\profile)
+        @: prepared RxTextBuild\make(source := source\source, profile := source\profile)
         prepared\view := source
         return: prepared
 
@@ -122,13 +122,13 @@ RxUtf8Text:
     []char: source
     return: @
     utf8Text:
-        return: RxTextViewMake\make(source := source; profile := 0)
+        return: RxTextViewMake\make(source := source, profile := 0)
 
 RxByteText:
     []char: source
     return: @
     byteText:
-        return: RxTextViewMake\make(source := source; profile := 1)
+        return: RxTextViewMake\make(source := source, profile := 1)
 
 RxTextSlice:
     @RxPreparedText: source
@@ -139,4 +139,4 @@ RxTextSlice:
         throws: copy(@FxThrows\pattern)
         if: begin < 0 || end < begin || end > length(source\units)
             throw: PatternPosition()
-        return: \FxSeqSlice\slice(source\source; source\byteOffsets[begin]; source\byteOffsets[end])
+        return: \FxSeqSlice\slice(source\source, source\byteOffsets[begin], source\byteOffsets[end])

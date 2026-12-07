@@ -4,15 +4,17 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_4df48167934c523d"></a>
 ## `bufferevent_add_to_rate_limit_group`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bev` | `struct bufferevent *` | Параметр исходного C-объявления. |
-| `g` | `struct bufferevent_rate_limit_group *` | Параметр исходного C-объявления. |
+| `bev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
+| `g` | `c.lmx_network_extra_libevent_struct_bufferevent_rate_limit_group_3a0bab48b5` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_add_to_rate_limit_group ( struct bufferevent * bev , struct bufferevent_rate_limit_group * g )
@@ -27,10 +29,10 @@ EVENT2_EXPORT_SYMBOL int bufferevent_add_to_rate_limit_group ( struct buffereven
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_add_to_rate_limit_group`](../net.lm2#L9816):**
 
 ```lm2
-net\event\libevent\bufferevent_add_to_rate_limit_group(bev := input_bev; g := input_g)
+net\event\libevent\bufferevent_add_to_rate_limit_group(input_bev input_g)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -43,10 +45,10 @@ net\event\libevent\bufferevent_add_to_rate_limit_group(bev := input_bev; g := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct event_base *` | event_base, возвращаемый event_init() |
-| `bufev` | `struct bufferevent *` | структура bufferevent, возвращаемая bufferevent_new() или bufferevent_socket_new() |
+| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | event_base, возвращаемый event_init() |
+| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | структура bufferevent, возвращаемая bufferevent_new() или bufferevent_socket_new() |
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_base_set ( struct event_base * base , struct bufferevent * bufev )
@@ -62,10 +64,10 @@ XXXX Должны ли это поддерживать события, не от
 
 см.: bufferevent_new()
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_base_set`](../net.lm2#L11754):**
 
 ```lm2
-net\event\libevent\bufferevent_base_set(base := input_base; bufev := input_bufev)
+net\event\libevent\bufferevent_base_set(input_base input_bufev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -78,9 +80,9 @@ net\event\libevent\bufferevent_base_set(base := input_base; bufev := input_bufev
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `struct bufferevent *` | буферное событие для уменьшения счетчика ссылок |
+| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | буферное событие для уменьшения счетчика ссылок |
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_decref ( struct bufferevent * bufev )
@@ -92,10 +94,10 @@ EVENT2_EXPORT_SYMBOL int bufferevent_decref ( struct bufferevent * bufev )
 
 **Результат:** 1, если событие буфера было освобождено, в противном случае 0 (ссылка все еще присутствует)
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_decref`](../net.lm2#L8420):**
 
 ```lm2
-net\event\libevent\bufferevent_decref(bufev := input_bufev)
+net\event\libevent\bufferevent_decref(input_bufev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -108,10 +110,10 @@ net\event\libevent\bufferevent_decref(bufev := input_bufev)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bev` | `struct bufferevent *` | Параметр исходного C-объявления. |
-| `decr` | `ev_ssize_t` | Параметр исходного C-объявления. |
+| `bev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
+| `decr` | `c.ev_ssize_t` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_decrement_read_limit ( struct bufferevent * bev , ev_ssize_t decr )
@@ -119,10 +121,10 @@ EVENT2_EXPORT_SYMBOL int bufferevent_decrement_read_limit ( struct bufferevent *
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_decrement_read_limit`](../net.lm2#L9737):**
 
 ```lm2
-net\event\libevent\bufferevent_decrement_read_limit(bev := input_bev; decr := input_decr)
+net\event\libevent\bufferevent_decrement_read_limit(input_bev input_decr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -137,10 +139,10 @@ net\event\libevent\bufferevent_decrement_read_limit(bev := input_bev; decr := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bev` | `struct bufferevent *` | Параметр исходного C-объявления. |
-| `decr` | `ev_ssize_t` | Параметр исходного C-объявления. |
+| `bev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
+| `decr` | `c.ev_ssize_t` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_decrement_write_limit ( struct bufferevent * bev , ev_ssize_t decr )
@@ -148,10 +150,10 @@ EVENT2_EXPORT_SYMBOL int bufferevent_decrement_write_limit ( struct bufferevent 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_decrement_write_limit`](../net.lm2#L9743):**
 
 ```lm2
-net\event\libevent\bufferevent_decrement_write_limit(bev := input_bev; decr := input_decr)
+net\event\libevent\bufferevent_decrement_write_limit(input_bev input_decr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -166,10 +168,10 @@ net\event\libevent\bufferevent_decrement_write_limit(bev := input_bev; decr := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `struct bufferevent *` | буферное событие, которое нужно отключить |
-| `event` | `short` | любая комбинация EV_READ \| EV_WRITE. |
+| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | буферное событие, которое нужно отключить |
+| `event` | `c.short` | любая комбинация EV_READ \| EV_WRITE. |
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_disable ( struct bufferevent * bufev , short event )
@@ -181,10 +183,10 @@ EVENT2_EXPORT_SYMBOL int bufferevent_disable ( struct bufferevent * bufev , shor
 
 см.: bufferevent_enable()
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_disable`](../net.lm2#L9923):**
 
 ```lm2
-net\event\libevent\bufferevent_disable(bufev := input_bufev; event := input_event)
+net\event\libevent\bufferevent_disable(input_bufev input_event)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -197,10 +199,10 @@ net\event\libevent\bufferevent_disable(bufev := input_bufev; event := input_even
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `struct bufferevent *` | буферное событие, которое нужно включить |
-| `event` | `short` | любая комбинация EV_READ \| EV_WRITE. |
+| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | буферное событие, которое нужно включить |
+| `event` | `c.short` | любая комбинация EV_READ \| EV_WRITE. |
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_enable ( struct bufferevent * bufev , short event )
@@ -212,10 +214,10 @@ EVENT2_EXPORT_SYMBOL int bufferevent_enable ( struct bufferevent * bufev , short
 
 см.: bufferevent_disable()
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_enable`](../net.lm2#L9931):**
 
 ```lm2
-net\event\libevent\bufferevent_enable(bufev := input_bufev; event := input_event)
+net\event\libevent\bufferevent_enable(input_bufev input_event)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -228,14 +230,14 @@ net\event\libevent\bufferevent_enable(bufev := input_bufev; event := input_event
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `underlying` | `struct bufferevent *` | базовое буферное событие. |
-| `input_filter` | `bufferevent_filter_cb` | Фильтр, применяемый к данным, которые мы читаем из базового буферного события. |
-| `output_filter` | `bufferevent_filter_cb` | Фильтр, применяемый к данным, которые мы записываем в базовое буферное событие. |
+| `underlying` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | базовое буферное событие. |
+| `input_filter` | `c.bufferevent_filter_cb` | Фильтр, применяемый к данным, которые мы читаем из базового буферного события. |
+| `output_filter` | `c.bufferevent_filter_cb` | Фильтр, применяемый к данным, которые мы записываем в базовое буферное событие. |
 | `options` | `int` | Битовое поле опций буферного события. |
-| `free_context` | `void ( * ) ( void * )` | function, используемая для освобождения context фильтра при освобождении этого буферного события. |
-| `ctx` | `void *` | pointer context для передачи function фильтра. |
+| `free_context` | `c.lmx_network_extra_libevent_void_void_fd48c7156c` | function, используемая для освобождения context фильтра при освобождении этого буферного события. |
+| `ctx` | `@` | pointer context для передачи function фильтра. |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_filter_new ( struct bufferevent * underlying , bufferevent_filter_cb input_filter , bufferevent_filter_cb output_filter , int options , void ( * free_context ) ( void * ) , void * ctx )
@@ -245,10 +247,10 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_filter_new ( struct buffer
 
 **Native result:** `struct bufferevent *`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_filter_new`](../net.lm2#L9725):**
 
 ```lm2
-net\event\libevent\bufferevent_filter_new(underlying := input_underlying; input_filter := input_input_filter; output_filter := input_output_filter; options := input_options; free_context := input_free_context; ctx := input_ctx)
+net\event\libevent\bufferevent_filter_new(input_underlying input_input_filter input_output_filter input_options input_free_context input_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -261,11 +263,11 @@ net\event\libevent\bufferevent_filter_new(underlying := input_underlying; input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `struct bufferevent *` | object буферного события |
-| `iotype` | `short` | либо EV_READ, либо EV_WRITE, либо оба. |
-| `mode` | `enum bufferevent_flush_mode` | либо BEV_NORMAL, либо BEV_FLUSH, либо BEV_FINISHED |
+| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | object буферного события |
+| `iotype` | `c.short` | либо EV_READ, либо EV_WRITE, либо оба. |
+| `mode` | `c.lmx_network_extra_libevent_enum_bufferevent_flush_mode_9c82347a10` | либо BEV_NORMAL, либо BEV_FLUSH, либо BEV_FINISHED |
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_flush ( struct bufferevent * bufev , short iotype , enum bufferevent_flush_mode mode )
@@ -275,10 +277,10 @@ EVENT2_EXPORT_SYMBOL int bufferevent_flush ( struct bufferevent * bufev , short 
 
 **Результат:** -1 в случае сбоя, 0, если данные не были созданы, 1, если данные были созданы
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_flush`](../net.lm2#L9909):**
 
 ```lm2
-net\event\libevent\bufferevent_flush(bufev := input_bufev; iotype := input_iotype; mode := input_mode)
+net\event\libevent\bufferevent_flush(input_bufev input_iotype input_mode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -291,9 +293,9 @@ net\event\libevent\bufferevent_flush(bufev := input_bufev; iotype := input_iotyp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `struct bufferevent *` | structure буфера событий, которую необходимо освободить. |
+| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | structure буфера событий, которую необходимо освободить. |
 
 ```c
 EVENT2_EXPORT_SYMBOL void bufferevent_free ( struct bufferevent * bufev )
@@ -305,10 +307,10 @@ EVENT2_EXPORT_SYMBOL void bufferevent_free ( struct bufferevent * bufev )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_free`](../net.lm2#L8429):**
 
 ```lm2
-net\event\libevent\bufferevent_free(bufev := input_bufev)
+net\event\libevent\bufferevent_free(input_bufev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -321,9 +323,9 @@ net\event\libevent\bufferevent_free(bufev := input_bufev)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bev` | `struct bufferevent *` | Параметр исходного C-объявления. |
+| `bev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct event_base * bufferevent_get_base ( struct bufferevent * bev )
@@ -333,10 +335,10 @@ EVENT2_EXPORT_SYMBOL struct event_base * bufferevent_get_base ( struct buffereve
 
 **Native result:** `struct event_base *`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_get_base`](../net.lm2#L8309):**
 
 ```lm2
-net\event\libevent\bufferevent_get_base(bev := input_bev)
+net\event\libevent\bufferevent_get_base(input_bev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -349,9 +351,9 @@ net\event\libevent\bufferevent_get_base(bev := input_bev)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `struct bufferevent *` | буферное событие для проверки |
+| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | буферное событие для проверки |
 
 ```c
 EVENT2_EXPORT_SYMBOL short bufferevent_get_enabled ( struct bufferevent * bufev )
@@ -361,10 +363,10 @@ EVENT2_EXPORT_SYMBOL short bufferevent_get_enabled ( struct bufferevent * bufev 
 
 **Результат:** Комбинация EV_READ | EV_WRITE
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_get_enabled`](../net.lm2#L8409):**
 
 ```lm2
-net\event\libevent\bufferevent_get_enabled(bufev := input_bufev)
+net\event\libevent\bufferevent_get_enabled(input_bufev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -377,9 +379,9 @@ net\event\libevent\bufferevent_get_enabled(bufev := input_bufev)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `struct bufferevent *` | буферное событие, из которого можно получить evbuffer |
+| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | буферное событие, из которого можно получить evbuffer |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evbuffer * bufferevent_get_input ( struct bufferevent * bufev )
@@ -391,10 +393,10 @@ EVENT2_EXPORT_SYMBOL struct evbuffer * bufferevent_get_input ( struct buffereven
 
 **Результат:** object evbuffer для input buffer
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_get_input`](../net.lm2#L8381):**
 
 ```lm2
-net\event\libevent\bufferevent_get_input(bufev := input_bufev)
+net\event\libevent\bufferevent_get_input(input_bufev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -407,9 +409,9 @@ net\event\libevent\bufferevent_get_input(bufev := input_bufev)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bev` | `struct bufferevent *` | Параметр исходного C-объявления. |
+| `bev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_max_single_read ( struct bufferevent * bev )
@@ -419,10 +421,10 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_max_single_read ( struct buffere
 
 **Native result:** `ev_ssize_t`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_get_max_single_read`](../net.lm2#L8258):**
 
 ```lm2
-net\event\libevent\bufferevent_get_max_single_read(bev := input_bev)
+net\event\libevent\bufferevent_get_max_single_read(input_bev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -435,9 +437,9 @@ net\event\libevent\bufferevent_get_max_single_read(bev := input_bev)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bev` | `struct bufferevent *` | Параметр исходного C-объявления. |
+| `bev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_max_single_write ( struct bufferevent * bev )
@@ -447,10 +449,10 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_max_single_write ( struct buffer
 
 **Native result:** `ev_ssize_t`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_get_max_single_write`](../net.lm2#L8264):**
 
 ```lm2
-net\event\libevent\bufferevent_get_max_single_write(bev := input_bev)
+net\event\libevent\bufferevent_get_max_single_write(input_bev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -463,9 +465,9 @@ net\event\libevent\bufferevent_get_max_single_write(bev := input_bev)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bev` | `struct bufferevent *` | Параметр исходного C-объявления. |
+| `bev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_max_to_read ( struct bufferevent * bev )
@@ -473,10 +475,10 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_max_to_read ( struct bufferevent
 
 **Native result:** `ev_ssize_t`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_get_max_to_read`](../net.lm2#L8269):**
 
 ```lm2
-net\event\libevent\bufferevent_get_max_to_read(bev := input_bev)
+net\event\libevent\bufferevent_get_max_to_read(input_bev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -491,9 +493,9 @@ net\event\libevent\bufferevent_get_max_to_read(bev := input_bev)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bev` | `struct bufferevent *` | Параметр исходного C-объявления. |
+| `bev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_max_to_write ( struct bufferevent * bev )
@@ -501,10 +503,10 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_max_to_write ( struct buffereven
 
 **Native result:** `ev_ssize_t`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_get_max_to_write`](../net.lm2#L8274):**
 
 ```lm2
-net\event\libevent\bufferevent_get_max_to_write(bev := input_bev)
+net\event\libevent\bufferevent_get_max_to_write(input_bev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -519,9 +521,9 @@ net\event\libevent\bufferevent_get_max_to_write(bev := input_bev)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bev` | `struct bufferevent *` | Параметр исходного C-объявления. |
+| `bev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL unsigned long bufferevent_get_openssl_error ( struct bufferevent * bev )
@@ -531,10 +533,10 @@ EVENT2_EXPORT_SYMBOL unsigned long bufferevent_get_openssl_error ( struct buffer
 
 **Native result:** `unsigned long`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_get_openssl_error`](../net.lm2#L8319):**
 
 ```lm2
-net\event\libevent\bufferevent_get_openssl_error(bev := input_bev)
+net\event\libevent\bufferevent_get_openssl_error(input_bev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -547,9 +549,9 @@ net\event\libevent\bufferevent_get_openssl_error(bev := input_bev)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `struct bufferevent *` | буферное событие, из которого можно получить evbuffer |
+| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | буферное событие, из которого можно получить evbuffer |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evbuffer * bufferevent_get_output ( struct bufferevent * bufev )
@@ -563,10 +565,10 @@ EVENT2_EXPORT_SYMBOL struct evbuffer * bufferevent_get_output ( struct buffereve
 
 **Результат:** object evbuffer для output buffer
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_get_output`](../net.lm2#L8388):**
 
 ```lm2
-net\event\libevent\bufferevent_get_output(bufev := input_bufev)
+net\event\libevent\bufferevent_get_output(input_bufev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -579,9 +581,9 @@ net\event\libevent\bufferevent_get_output(bufev := input_bufev)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `const struct bufferevent *` | Параметр исходного C-объявления. |
+| `bufev` | `c.lmx_network_extra_libevent_readonly_struct_bufferevent_d7782f0786` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_get_priority ( const struct bufferevent * bufev )
@@ -593,10 +595,10 @@ EVENT2_EXPORT_SYMBOL int bufferevent_get_priority ( const struct bufferevent * b
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_get_priority`](../net.lm2#L7990):**
 
 ```lm2
-net\event\libevent\bufferevent_get_priority(bufev := input_bufev)
+net\event\libevent\bufferevent_get_priority(input_bufev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -609,9 +611,9 @@ net\event\libevent\bufferevent_get_priority(bufev := input_bufev)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bev` | `struct bufferevent *` | Параметр исходного C-объявления. |
+| `bev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_read_limit ( struct bufferevent * bev )
@@ -621,10 +623,10 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_read_limit ( struct bufferevent 
 
 **Native result:** `ev_ssize_t`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_get_read_limit`](../net.lm2#L8281):**
 
 ```lm2
-net\event\libevent\bufferevent_get_read_limit(bev := input_bev)
+net\event\libevent\bufferevent_get_read_limit(input_bev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -637,9 +639,9 @@ net\event\libevent\bufferevent_get_read_limit(bev := input_bev)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bev` | `const struct bufferevent *` | Параметр исходного C-объявления. |
+| `bev` | `c.lmx_network_extra_libevent_readonly_struct_bufferevent_d7782f0786` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL const struct ev_token_bucket_cfg * bufferevent_get_token_bucket_cfg ( const struct bufferevent * bev )
@@ -647,10 +649,10 @@ EVENT2_EXPORT_SYMBOL const struct ev_token_bucket_cfg * bufferevent_get_token_bu
 
 **Native result:** `const struct ev_token_bucket_cfg *`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_get_token_bucket_cfg`](../net.lm2#L7980):**
 
 ```lm2
-net\event\libevent\bufferevent_get_token_bucket_cfg(bev := input_bev)
+net\event\libevent\bufferevent_get_token_bucket_cfg(input_bev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -665,9 +667,9 @@ net\event\libevent\bufferevent_get_token_bucket_cfg(bev := input_bev)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `struct bufferevent *` | Параметр исходного C-объявления. |
+| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_get_underlying ( struct bufferevent * bufev )
@@ -677,10 +679,10 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_get_underlying ( struct bu
 
 **Native result:** `struct bufferevent *`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_get_underlying`](../net.lm2#L8370):**
 
 ```lm2
-net\event\libevent\bufferevent_get_underlying(bufev := input_bufev)
+net\event\libevent\bufferevent_get_underlying(input_bufev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -693,9 +695,9 @@ net\event\libevent\bufferevent_get_underlying(bufev := input_bufev)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bev` | `struct bufferevent *` | Параметр исходного C-объявления. |
+| `bev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_write_limit ( struct bufferevent * bev )
@@ -705,10 +707,10 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_write_limit ( struct bufferevent
 
 **Native result:** `ev_ssize_t`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_get_write_limit`](../net.lm2#L8288):**
 
 ```lm2
-net\event\libevent\bufferevent_get_write_limit(bev := input_bev)
+net\event\libevent\bufferevent_get_write_limit(input_bev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -721,13 +723,13 @@ net\event\libevent\bufferevent_get_write_limit(bev := input_bev)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `struct bufferevent *` | буферное событие для проверки. |
-| `readcb_ptr` | `bufferevent_data_cb *` | если readcb_ptr не имеет значения NULL, *readcb_ptr устанавливается в текущий callback чтения для события буфера. |
-| `writecb_ptr` | `bufferevent_data_cb *` | если writecb_ptr не имеет значения NULL, *writecb_ptr устанавливается в текущий callback записи для события буфера. |
-| `eventcb_ptr` | `bufferevent_event_cb *` | если eventcb_ptr не имеет значения NULL, *eventcb_ptr устанавливается на callback текущего события для буферного события. |
-| `cbarg_ptr` | `void * *` | если cbarg_ptr не имеет значения NULL, *cbarg_ptr устанавливается в текущий argument callback для буферного события. |
+| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | буферное событие для проверки. |
+| `readcb_ptr` | `@c.bufferevent_data_cb` | если readcb_ptr не имеет значения NULL, *readcb_ptr устанавливается в текущий callback чтения для события буфера. |
+| `writecb_ptr` | `@c.bufferevent_data_cb` | если writecb_ptr не имеет значения NULL, *writecb_ptr устанавливается в текущий callback записи для события буфера. |
+| `eventcb_ptr` | `@c.bufferevent_event_cb` | если eventcb_ptr не имеет значения NULL, *eventcb_ptr устанавливается на callback текущего события для буферного события. |
+| `cbarg_ptr` | `@@` | если cbarg_ptr не имеет значения NULL, *cbarg_ptr устанавливается в текущий argument callback для буферного события. |
 
 ```c
 EVENT2_EXPORT_SYMBOL void bufferevent_getcb ( struct bufferevent * bufev , bufferevent_data_cb * readcb_ptr , bufferevent_data_cb * writecb_ptr , bufferevent_event_cb * eventcb_ptr , void * * cbarg_ptr )
@@ -739,10 +741,10 @@ EVENT2_EXPORT_SYMBOL void bufferevent_getcb ( struct bufferevent * bufev , buffe
 
 см.: buffervent_setcb()
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_getcb`](../net.lm2#L10034):**
 
 ```lm2
-net\event\libevent\bufferevent_getcb(bufev := input_bufev; readcb_ptr := input_readcb_ptr; writecb_ptr := input_writecb_ptr; eventcb_ptr := input_eventcb_ptr; cbarg_ptr := input_cbarg_ptr)
+net\event\libevent\bufferevent_getcb(input_bufev input_readcb_ptr input_writecb_ptr input_eventcb_ptr input_cbarg_ptr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -755,9 +757,9 @@ net\event\libevent\bufferevent_getcb(bufev := input_bufev; readcb_ptr := input_r
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `struct bufferevent *` | Параметр исходного C-объявления. |
+| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL evutil_socket_t bufferevent_getfd ( struct bufferevent * bufev )
@@ -767,10 +769,10 @@ EVENT2_EXPORT_SYMBOL evutil_socket_t bufferevent_getfd ( struct bufferevent * bu
 
 **Native result:** `evutil_socket_t`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_getfd`](../net.lm2#L8359):**
 
 ```lm2
-net\event\libevent\bufferevent_getfd(bufev := input_bufev)
+net\event\libevent\bufferevent_getfd(input_bufev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -783,12 +785,12 @@ net\event\libevent\bufferevent_getfd(bufev := input_bufev)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `struct bufferevent *` | буферное событие, которое нужно проверить |
-| `events` | `short` | EV_READ или EV_WRITE |
-| `lowmark` | `size_t *` | получает нижний водяной знак, если не NULL |
-| `highmark` | `size_t *` | получает верхний водяной знак, если не NULL |
+| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | буферное событие, которое нужно проверить |
+| `events` | `c.short` | EV_READ или EV_WRITE |
+| `lowmark` | `@size_t` | получает нижний водяной знак, если не NULL |
+| `highmark` | `@size_t` | получает верхний водяной знак, если не NULL |
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_getwatermark ( struct bufferevent * bufev , short events , size_t * lowmark , size_t * highmark )
@@ -798,10 +800,10 @@ EVENT2_EXPORT_SYMBOL int bufferevent_getwatermark ( struct bufferevent * bufev ,
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_getwatermark`](../net.lm2#L9893):**
 
 ```lm2
-net\event\libevent\bufferevent_getwatermark(bufev := input_bufev; events := input_events; lowmark := input_lowmark; highmark := input_highmark)
+net\event\libevent\bufferevent_getwatermark(input_bufev input_events input_lowmark input_highmark)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -814,9 +816,9 @@ net\event\libevent\bufferevent_getwatermark(bufev := input_bufev; events := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `struct bufferevent *` | буферное событие для увеличения счетчика ссылок |
+| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | буферное событие для увеличения счетчика ссылок |
 
 ```c
 EVENT2_EXPORT_SYMBOL void bufferevent_incref ( struct bufferevent * bufev )
@@ -826,10 +828,10 @@ EVENT2_EXPORT_SYMBOL void bufferevent_incref ( struct bufferevent * bufev )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_incref`](../net.lm2#L8436):**
 
 ```lm2
-net\event\libevent\bufferevent_incref(bufev := input_bufev)
+net\event\libevent\bufferevent_incref(input_bufev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -842,9 +844,9 @@ net\event\libevent\bufferevent_incref(bufev := input_bufev)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `struct bufferevent *` | Параметр исходного C-объявления. |
+| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void bufferevent_lock ( struct bufferevent * bufev )
@@ -856,10 +858,10 @@ EVENT2_EXPORT_SYMBOL void bufferevent_lock ( struct bufferevent * bufev )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_lock`](../net.lm2#L8442):**
 
 ```lm2
-net\event\libevent\bufferevent_lock(bufev := input_bufev)
+net\event\libevent\bufferevent_lock(input_bufev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -872,13 +874,13 @@ net\event\libevent\bufferevent_lock(bufev := input_bufev)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fd` | `evutil_socket_t` | file descriptor, из которого считываются и записываются данные. Этот file descriptor не может быть каналом (2). |
-| `readcb` | `evbuffercb` | callback для вызова, когда есть данные для чтения, или NULL, если callback не требуется |
-| `writecb` | `evbuffercb` | callback для вызова, когда file descriptor готов к записи, или NULL, если callback не требуется |
-| `errorcb` | `everrorcb` | callback для вызова при возникновении ошибки в file descriptor |
-| `cbarg` | `void *` | argument, который будет передан каждому из callback (readcb, writecb и errorcb) |
+| `fd` | `c.evutil_socket_t` | file descriptor, из которого считываются и записываются данные. Этот file descriptor не может быть каналом (2). |
+| `readcb` | `c.evbuffercb` | callback для вызова, когда есть данные для чтения, или NULL, если callback не требуется |
+| `writecb` | `c.evbuffercb` | callback для вызова, когда file descriptor готов к записи, или NULL, если callback не требуется |
+| `errorcb` | `c.everrorcb` | callback для вызова при возникновении ошибки в file descriptor |
+| `cbarg` | `@` | argument, который будет передан каждому из callback (readcb, writecb и errorcb) |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_new ( evutil_socket_t fd , evbuffercb readcb , evbuffercb writecb , everrorcb errorcb , void * cbarg )
@@ -904,10 +906,10 @@ Libevent предоставляет абстракцию поверх обычн
 
 см.: bufferevent_base_set(), bufferevent_free()
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_new`](../net.lm2#L9322):**
 
 ```lm2
-net\event\libevent\bufferevent_new(fd := input_fd; readcb := input_readcb; writecb := input_writecb; errorcb := input_errorcb; cbarg := input_cbarg)
+net\event\libevent\bufferevent_new(input_fd input_readcb input_writecb input_errorcb input_cbarg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -920,12 +922,12 @@ net\event\libevent\bufferevent_new(fd := input_fd; readcb := input_readcb; write
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct event_base *` | event_base для использования для обнаружения чтения и записи.  Оно также должно быть основой для базового буферного события. |
-| `underlying` | `struct bufferevent *` | Розетка для этого SSL |
-| `ssl` | `struct ssl_st *` | object SSL* из openssl. |
-| `state` | `enum bufferevent_ssl_state` | Текущее состояние соединения SSL |
+| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | event_base для использования для обнаружения чтения и записи.  Оно также должно быть основой для базового буферного события. |
+| `underlying` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | Розетка для этого SSL |
+| `ssl` | `c.lmx_network_extra_libevent_struct_ssl_st_225fd09fe2` | object SSL* из openssl. |
+| `state` | `c.lmx_network_extra_libevent_enum_bufferevent_ssl_state_6456aabc8b` | Текущее состояние соединения SSL |
 | `options` | `int` | Один или несколько bufferevent_options |
 
 ```c
@@ -936,10 +938,10 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_openssl_filter_new ( struc
 
 **Результат:** Новое событие буфера в случае успеха или NULL в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_openssl_filter_new`](../net.lm2#L11670):**
 
 ```lm2
-net\event\libevent\bufferevent_openssl_filter_new(base := input_base; underlying := input_underlying; ssl := input_ssl; state := input_state; options := input_options)
+net\event\libevent\bufferevent_openssl_filter_new(input_base input_underlying input_ssl input_state input_options)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -952,9 +954,9 @@ net\event\libevent\bufferevent_openssl_filter_new(base := input_base; underlying
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bev` | `struct bufferevent *` | Параметр исходного C-объявления. |
+| `bev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_openssl_get_allow_dirty_shutdown ( struct bufferevent * bev )
@@ -971,10 +973,10 @@ EVENT2_EXPORT_SYMBOL int bufferevent_openssl_get_allow_dirty_shutdown ( struct b
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_openssl_get_allow_dirty_shutdown`](../net.lm2#L8329):**
 
 ```lm2
-net\event\libevent\bufferevent_openssl_get_allow_dirty_shutdown(bev := input_bev)
+net\event\libevent\bufferevent_openssl_get_allow_dirty_shutdown(input_bev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -987,9 +989,9 @@ net\event\libevent\bufferevent_openssl_get_allow_dirty_shutdown(bev := input_bev
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `struct bufferevent *` | Параметр исходного C-объявления. |
+| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct ssl_st * bufferevent_openssl_get_ssl ( struct bufferevent * bufev )
@@ -999,10 +1001,10 @@ EVENT2_EXPORT_SYMBOL struct ssl_st * bufferevent_openssl_get_ssl ( struct buffer
 
 **Native result:** `struct ssl_st *`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_openssl_get_ssl`](../net.lm2#L8398):**
 
 ```lm2
-net\event\libevent\bufferevent_openssl_get_ssl(bufev := input_bufev)
+net\event\libevent\bufferevent_openssl_get_ssl(input_bufev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1015,10 +1017,10 @@ net\event\libevent\bufferevent_openssl_get_ssl(bufev := input_bufev)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bev` | `struct bufferevent *` | Параметр исходного C-объявления. |
-| `allow_dirty_shutdown` | `int` | Параметр исходного C-объявления. |
+| `bev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
+| `allow_dirty_shutdown` | `int` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void bufferevent_openssl_set_allow_dirty_shutdown ( struct bufferevent * bev , int allow_dirty_shutdown )
@@ -1026,10 +1028,10 @@ EVENT2_EXPORT_SYMBOL void bufferevent_openssl_set_allow_dirty_shutdown ( struct 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_openssl_set_allow_dirty_shutdown`](../net.lm2#L9985):**
 
 ```lm2
-net\event\libevent\bufferevent_openssl_set_allow_dirty_shutdown(bev := input_bev; allow_dirty_shutdown := input_allow_dirty_shutdown)
+net\event\libevent\bufferevent_openssl_set_allow_dirty_shutdown(input_bev input_allow_dirty_shutdown)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1044,12 +1046,12 @@ net\event\libevent\bufferevent_openssl_set_allow_dirty_shutdown(bev := input_bev
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct event_base *` | event_base для использования для обнаружения чтения и записи. |
-| `fd` | `evutil_socket_t` | Розетка для этого SSL |
-| `ssl` | `struct ssl_st *` | object SSL* из openssl. |
-| `state` | `enum bufferevent_ssl_state` | Текущее состояние соединения SSL |
+| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | event_base для использования для обнаружения чтения и записи. |
+| `fd` | `c.evutil_socket_t` | Розетка для этого SSL |
+| `ssl` | `c.lmx_network_extra_libevent_struct_ssl_st_225fd09fe2` | object SSL* из openssl. |
+| `state` | `c.lmx_network_extra_libevent_enum_bufferevent_ssl_state_6456aabc8b` | Текущее состояние соединения SSL |
 | `options` | `int` | Один или несколько bufferevent_options |
 
 ```c
@@ -1060,10 +1062,10 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_openssl_socket_new ( struc
 
 **Результат:** Новое буферное событие в случае успеха или NULL в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_openssl_socket_new`](../net.lm2#L11607):**
 
 ```lm2
-net\event\libevent\bufferevent_openssl_socket_new(base := input_base; fd := input_fd; ssl := input_ssl; state := input_state; options := input_options)
+net\event\libevent\bufferevent_openssl_socket_new(input_base input_fd input_ssl input_state input_options)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1076,9 +1078,9 @@ net\event\libevent\bufferevent_openssl_socket_new(base := input_base; fd := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bev` | `struct bufferevent *` | Параметр исходного C-объявления. |
+| `bev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_pair_get_partner ( struct bufferevent * bev )
@@ -1088,10 +1090,10 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_pair_get_partner ( struct 
 
 **Native result:** `struct bufferevent *`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_pair_get_partner`](../net.lm2#L8299):**
 
 ```lm2
-net\event\libevent\bufferevent_pair_get_partner(bev := input_bev)
+net\event\libevent\bufferevent_pair_get_partner(input_bev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1104,11 +1106,11 @@ net\event\libevent\bufferevent_pair_get_partner(bev := input_bev)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct event_base *` | База событий для связи с парой сокетов. |
+| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | База событий для связи с парой сокетов. |
 | `options` | `int` | Набор опций для этого буферного события |
-| `pair` | `struct bufferevent * [ 2 ]` | pointer на array, в котором будут храниться два новых object bufferevent. |
+| `pair` | `c.lmx_network_extra_libevent_struct_bufferevent_2_e9f573fee7` | pointer на array, в котором будут храниться два новых object bufferevent. |
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_pair_new ( struct event_base * base , int options , struct bufferevent * pair [ 2 ] )
@@ -1118,10 +1120,10 @@ EVENT2_EXPORT_SYMBOL int bufferevent_pair_new ( struct event_base * base , int o
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_pair_new`](../net.lm2#L11875):**
 
 ```lm2
-net\event\libevent\bufferevent_pair_new(base := input_base; options := input_options; pair := input_pair)
+net\event\libevent\bufferevent_pair_new(input_base input_options input_pair)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1134,9 +1136,9 @@ net\event\libevent\bufferevent_pair_new(base := input_base; options := input_opt
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `struct bufferevent *` | структура буфера событий |
+| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | структура буфера событий |
 | `pri` | `int` | приоритет, который будет присвоен |
 
 ```c
@@ -1151,10 +1153,10 @@ XXXX Должны ли это поддерживать события, не от
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_priority_set`](../net.lm2#L9998):**
 
 ```lm2
-net\event\libevent\bufferevent_priority_set(bufev := input_bufev; pri := input_pri)
+net\event\libevent\bufferevent_priority_set(input_bufev input_pri)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1167,10 +1169,10 @@ net\event\libevent\bufferevent_priority_set(bufev := input_bufev; pri := input_p
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct bufferevent_rate_limit_group *` | Параметр исходного C-объявления. |
-| `arg2` | `ev_ssize_t` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_network_extra_libevent_struct_bufferevent_rate_limit_group_3a0bab48b5` | — |
+| `arg2` | `c.ev_ssize_t` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_rate_limit_group_decrement_read ( struct bufferevent_rate_limit_group * , ev_ssize_t )
@@ -1178,10 +1180,10 @@ EVENT2_EXPORT_SYMBOL int bufferevent_rate_limit_group_decrement_read ( struct bu
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_rate_limit_group_decrement_read`](../net.lm2#L10082):**
 
 ```lm2
-net\event\libevent\bufferevent_rate_limit_group_decrement_read(arg1 := input_arg1; arg2 := input_arg2)
+net\event\libevent\bufferevent_rate_limit_group_decrement_read(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1196,10 +1198,10 @@ net\event\libevent\bufferevent_rate_limit_group_decrement_read(arg1 := input_arg
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct bufferevent_rate_limit_group *` | Параметр исходного C-объявления. |
-| `arg2` | `ev_ssize_t` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_network_extra_libevent_struct_bufferevent_rate_limit_group_3a0bab48b5` | — |
+| `arg2` | `c.ev_ssize_t` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_rate_limit_group_decrement_write ( struct bufferevent_rate_limit_group * , ev_ssize_t )
@@ -1207,10 +1209,10 @@ EVENT2_EXPORT_SYMBOL int bufferevent_rate_limit_group_decrement_write ( struct b
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_rate_limit_group_decrement_write`](../net.lm2#L10088):**
 
 ```lm2
-net\event\libevent\bufferevent_rate_limit_group_decrement_write(arg1 := input_arg1; arg2 := input_arg2)
+net\event\libevent\bufferevent_rate_limit_group_decrement_write(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1225,9 +1227,9 @@ net\event\libevent\bufferevent_rate_limit_group_decrement_write(arg1 := input_ar
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct bufferevent_rate_limit_group *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_network_extra_libevent_struct_bufferevent_rate_limit_group_3a0bab48b5` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void bufferevent_rate_limit_group_free ( struct bufferevent_rate_limit_group * )
@@ -1237,10 +1239,10 @@ EVENT2_EXPORT_SYMBOL void bufferevent_rate_limit_group_free ( struct bufferevent
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_rate_limit_group_free`](../net.lm2#L8476):**
 
 ```lm2
-net\event\libevent\bufferevent_rate_limit_group_free(arg1 := input_arg1)
+net\event\libevent\bufferevent_rate_limit_group_free(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1253,9 +1255,9 @@ net\event\libevent\bufferevent_rate_limit_group_free(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct bufferevent_rate_limit_group *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_network_extra_libevent_struct_bufferevent_rate_limit_group_3a0bab48b5` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_rate_limit_group_get_read_limit ( struct bufferevent_rate_limit_group * )
@@ -1265,10 +1267,10 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_rate_limit_group_get_read_limit ( st
 
 **Native result:** `ev_ssize_t`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_rate_limit_group_get_read_limit`](../net.lm2#L8460):**
 
 ```lm2
-net\event\libevent\bufferevent_rate_limit_group_get_read_limit(arg1 := input_arg1)
+net\event\libevent\bufferevent_rate_limit_group_get_read_limit(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1281,11 +1283,11 @@ net\event\libevent\bufferevent_rate_limit_group_get_read_limit(arg1 := input_arg
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `grp` | `struct bufferevent_rate_limit_group *` | Параметр исходного C-объявления. |
-| `total_read_out` | `ev_uint64_t *` | Параметр исходного C-объявления. |
-| `total_written_out` | `ev_uint64_t *` | Параметр исходного C-объявления. |
+| `grp` | `c.lmx_network_extra_libevent_struct_bufferevent_rate_limit_group_3a0bab48b5` | — |
+| `total_read_out` | `@c.ev_uint64_t` | — |
+| `total_written_out` | `@c.ev_uint64_t` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void bufferevent_rate_limit_group_get_totals ( struct bufferevent_rate_limit_group * grp , ev_uint64_t * total_read_out , ev_uint64_t * total_written_out )
@@ -1297,10 +1299,10 @@ EVENT2_EXPORT_SYMBOL void bufferevent_rate_limit_group_get_totals ( struct buffe
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_rate_limit_group_get_totals`](../net.lm2#L10102):**
 
 ```lm2
-net\event\libevent\bufferevent_rate_limit_group_get_totals(grp := input_grp; total_read_out := input_total_read_out; total_written_out := input_total_written_out)
+net\event\libevent\bufferevent_rate_limit_group_get_totals(input_grp input_total_read_out input_total_written_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1313,9 +1315,9 @@ net\event\libevent\bufferevent_rate_limit_group_get_totals(grp := input_grp; tot
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct bufferevent_rate_limit_group *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_network_extra_libevent_struct_bufferevent_rate_limit_group_3a0bab48b5` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_rate_limit_group_get_write_limit ( struct bufferevent_rate_limit_group * )
@@ -1325,10 +1327,10 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_rate_limit_group_get_write_limit ( s
 
 **Native result:** `ev_ssize_t`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_rate_limit_group_get_write_limit`](../net.lm2#L8467):**
 
 ```lm2
-net\event\libevent\bufferevent_rate_limit_group_get_write_limit(arg1 := input_arg1)
+net\event\libevent\bufferevent_rate_limit_group_get_write_limit(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1341,10 +1343,10 @@ net\event\libevent\bufferevent_rate_limit_group_get_write_limit(arg1 := input_ar
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct event_base *` | event_base для запуска всех необходимых timeout для группы. Обратите внимание, что все буферные события в группе не обязательно должны использовать этот event_base. |
-| `cfg` | `const struct ev_token_bucket_cfg *` | Ограничение скорости для этой группы.  Обратите внимание, что все ограничения скорости в настоящее время являются максимально возможными: будущие версии Libevent могут реализовать их более жестко.  Также обратите внимание, что только некоторые type буферных событий в настоящее время поддерживают ограничение скорости. Это: буферные события на основе socket (обычные и на основе IOCP) и буферные события на основе SSL. |
+| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | event_base для запуска всех необходимых timeout для группы. Обратите внимание, что все буферные события в группе не обязательно должны использовать этот event_base. |
+| `cfg` | `c.lmx_network_extra_libevent_readonly_struct_ev_token_bucket_cfg_ddfe7bd0c5` | Ограничение скорости для этой группы.  Обратите внимание, что все ограничения скорости в настоящее время являются максимально возможными: будущие версии Libevent могут реализовать их более жестко.  Также обратите внимание, что только некоторые type буферных событий в настоящее время поддерживают ограничение скорости. Это: буферные события на основе socket (обычные и на основе IOCP) и буферные события на основе SSL. |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct bufferevent_rate_limit_group * bufferevent_rate_limit_group_new ( struct event_base * base , const struct ev_token_bucket_cfg * cfg )
@@ -1354,10 +1356,10 @@ EVENT2_EXPORT_SYMBOL struct bufferevent_rate_limit_group * bufferevent_rate_limi
 
 **Native result:** `struct bufferevent_rate_limit_group *`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_rate_limit_group_new`](../net.lm2#L11812):**
 
 ```lm2
-net\event\libevent\bufferevent_rate_limit_group_new(base := input_base; cfg := input_cfg)
+net\event\libevent\bufferevent_rate_limit_group_new(input_base input_cfg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1370,9 +1372,9 @@ net\event\libevent\bufferevent_rate_limit_group_new(base := input_base; cfg := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `grp` | `struct bufferevent_rate_limit_group *` | Параметр исходного C-объявления. |
+| `grp` | `c.lmx_network_extra_libevent_struct_bufferevent_rate_limit_group_3a0bab48b5` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void bufferevent_rate_limit_group_reset_totals ( struct bufferevent_rate_limit_group * grp )
@@ -1384,10 +1386,10 @@ EVENT2_EXPORT_SYMBOL void bufferevent_rate_limit_group_reset_totals ( struct buf
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_rate_limit_group_reset_totals`](../net.lm2#L8485):**
 
 ```lm2
-net\event\libevent\bufferevent_rate_limit_group_reset_totals(grp := input_grp)
+net\event\libevent\bufferevent_rate_limit_group_reset_totals(input_grp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1400,10 +1402,10 @@ net\event\libevent\bufferevent_rate_limit_group_reset_totals(grp := input_grp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct bufferevent_rate_limit_group *` | Параметр исходного C-объявления. |
-| `arg2` | `const struct ev_token_bucket_cfg *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_network_extra_libevent_struct_bufferevent_rate_limit_group_3a0bab48b5` | — |
+| `arg2` | `c.lmx_network_extra_libevent_readonly_struct_ev_token_bucket_cfg_ddfe7bd0c5` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_rate_limit_group_set_cfg ( struct bufferevent_rate_limit_group * , const struct ev_token_bucket_cfg * )
@@ -1415,10 +1417,10 @@ EVENT2_EXPORT_SYMBOL int bufferevent_rate_limit_group_set_cfg ( struct buffereve
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_rate_limit_group_set_cfg`](../net.lm2#L10115):**
 
 ```lm2
-net\event\libevent\bufferevent_rate_limit_group_set_cfg(arg1 := input_arg1; arg2 := input_arg2)
+net\event\libevent\bufferevent_rate_limit_group_set_cfg(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1431,10 +1433,10 @@ net\event\libevent\bufferevent_rate_limit_group_set_cfg(arg1 := input_arg1; arg2
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct bufferevent_rate_limit_group *` | Параметр исходного C-объявления. |
-| `arg2` | `size_t` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_network_extra_libevent_struct_bufferevent_rate_limit_group_3a0bab48b5` | — |
+| `arg2` | `size_t` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_rate_limit_group_set_min_share ( struct bufferevent_rate_limit_group * , size_t )
@@ -1450,10 +1452,10 @@ EVENT2_EXPORT_SYMBOL int bufferevent_rate_limit_group_set_min_share ( struct buf
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_rate_limit_group_set_min_share`](../net.lm2#L10129):**
 
 ```lm2
-net\event\libevent\bufferevent_rate_limit_group_set_min_share(arg1 := input_arg1; arg2 := input_arg2)
+net\event\libevent\bufferevent_rate_limit_group_set_min_share(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1466,10 +1468,10 @@ net\event\libevent\bufferevent_rate_limit_group_set_min_share(arg1 := input_arg1
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `struct bufferevent *` | буферное событие, из которого нужно прочитать |
-| `data` | `void *` | pointer на buffer, в котором будут храниться данные |
+| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | буферное событие, из которого нужно прочитать |
+| `data` | `@` | pointer на buffer, в котором будут храниться данные |
 | `size` | `size_t` | размер buffer данных, в byte |
 
 ```c
@@ -1482,10 +1484,10 @@ function bufferevent_read() используется для чтения дан�
 
 **Результат:** объем прочитанных данных в byte.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_read`](../net.lm2#L10050):**
 
 ```lm2
-net\event\libevent\bufferevent_read(bufev := input_bufev; data := input_data; size := input_size)
+net\event\libevent\bufferevent_read(input_bufev input_data input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1498,10 +1500,10 @@ net\event\libevent\bufferevent_read(bufev := input_bufev; data := input_data; si
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `struct bufferevent *` | буферное событие, из которого нужно прочитать |
-| `buf` | `struct evbuffer *` | evbuffer, в который нужно добавить данные |
+| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | буферное событие, из которого нужно прочитать |
+| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer, в который нужно добавить данные |
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_read_buffer ( struct bufferevent * bufev , struct evbuffer * buf )
@@ -1511,10 +1513,10 @@ EVENT2_EXPORT_SYMBOL int bufferevent_read_buffer ( struct bufferevent * bufev , 
 
 **Результат:** 0 в случае успеха или -1 в случае возникновения ошибки.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_read_buffer`](../net.lm2#L9852):**
 
 ```lm2
-net\event\libevent\bufferevent_read_buffer(bufev := input_bufev; buf := input_buf)
+net\event\libevent\bufferevent_read_buffer(input_bufev input_buf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1527,9 +1529,9 @@ net\event\libevent\bufferevent_read_buffer(bufev := input_bufev; buf := input_bu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bev` | `struct bufferevent *` | Параметр исходного C-объявления. |
+| `bev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_remove_from_rate_limit_group ( struct bufferevent * bev )
@@ -1539,10 +1541,10 @@ EVENT2_EXPORT_SYMBOL int bufferevent_remove_from_rate_limit_group ( struct buffe
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_remove_from_rate_limit_group`](../net.lm2#L8335):**
 
 ```lm2
-net\event\libevent\bufferevent_remove_from_rate_limit_group(bev := input_bev)
+net\event\libevent\bufferevent_remove_from_rate_limit_group(input_bev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1555,10 +1557,10 @@ net\event\libevent\bufferevent_remove_from_rate_limit_group(bev := input_bev)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bev` | `struct bufferevent *` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
+| `bev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
+| `size` | `size_t` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_set_max_single_read ( struct bufferevent * bev , size_t size )
@@ -1572,10 +1574,10 @@ EVENT2_EXPORT_SYMBOL int bufferevent_set_max_single_read ( struct bufferevent * 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_set_max_single_read`](../net.lm2#L10063):**
 
 ```lm2
-net\event\libevent\bufferevent_set_max_single_read(bev := input_bev; size := input_size)
+net\event\libevent\bufferevent_set_max_single_read(input_bev input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1588,10 +1590,10 @@ net\event\libevent\bufferevent_set_max_single_read(bev := input_bev; size := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bev` | `struct bufferevent *` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
+| `bev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
+| `size` | `size_t` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_set_max_single_write ( struct bufferevent * bev , size_t size )
@@ -1605,10 +1607,10 @@ EVENT2_EXPORT_SYMBOL int bufferevent_set_max_single_write ( struct bufferevent *
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_set_max_single_write`](../net.lm2#L10070):**
 
 ```lm2
-net\event\libevent\bufferevent_set_max_single_write(bev := input_bev; size := input_size)
+net\event\libevent\bufferevent_set_max_single_write(input_bev input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1621,10 +1623,10 @@ net\event\libevent\bufferevent_set_max_single_write(bev := input_bev; size := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bev` | `struct bufferevent *` | Параметр исходного C-объявления. |
-| `cfg` | `struct ev_token_bucket_cfg *` | Параметр исходного C-объявления. |
+| `bev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
+| `cfg` | `c.lmx_network_extra_libevent_struct_ev_token_bucket_cfg_758eec960d` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_set_rate_limit ( struct bufferevent * bev , struct ev_token_bucket_cfg * cfg )
@@ -1639,10 +1641,10 @@ EVENT2_EXPORT_SYMBOL int bufferevent_set_rate_limit ( struct bufferevent * bev ,
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_set_rate_limit`](../net.lm2#L9802):**
 
 ```lm2
-net\event\libevent\bufferevent_set_rate_limit(bev := input_bev; cfg := input_cfg)
+net\event\libevent\bufferevent_set_rate_limit(input_bev input_cfg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1655,11 +1657,11 @@ net\event\libevent\bufferevent_set_rate_limit(bev := input_bev; cfg := input_cfg
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `struct bufferevent *` | буферное событие, которое нужно изменить |
-| `timeout_read` | `const struct timeval *` | timeout чтения или NULL |
-| `timeout_write` | `const struct timeval *` | timeout записи или NULL |
+| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | буферное событие, которое нужно изменить |
+| `timeout_read` | `c.lmx_network_extra_libevent_readonly_struct_timeval_453beb0296` | timeout чтения или NULL |
+| `timeout_write` | `c.lmx_network_extra_libevent_readonly_struct_timeval_453beb0296` | timeout записи или NULL |
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_set_timeouts ( struct bufferevent * bufev , const struct timeval * timeout_read , const struct timeval * timeout_write )
@@ -1677,10 +1679,10 @@ timeout буферного события сработает в первый р�
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_set_timeouts`](../net.lm2#L9875):**
 
 ```lm2
-net\event\libevent\bufferevent_set_timeouts(bufev := input_bufev; timeout_read := input_timeout_read; timeout_write := input_timeout_write)
+net\event\libevent\bufferevent_set_timeouts(input_bufev input_timeout_read input_timeout_write)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1693,13 +1695,13 @@ net\event\libevent\bufferevent_set_timeouts(bufev := input_bufev; timeout_read :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `struct bufferevent *` | object bufferevent, для которого можно изменить callback |
-| `readcb` | `bufferevent_data_cb` | callback для вызова, когда есть данные для чтения, или NULL, если callback не требуется |
-| `writecb` | `bufferevent_data_cb` | callback для вызова, когда file descriptor готов к записи, или NULL, если callback не требуется |
-| `eventcb` | `bufferevent_event_cb` | callback для вызова при возникновении события в file descriptor |
-| `cbarg` | `void *` | argument, который будет передан каждому из callback (readcb, writecb и errorcb) |
+| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | object bufferevent, для которого можно изменить callback |
+| `readcb` | `c.bufferevent_data_cb` | callback для вызова, когда есть данные для чтения, или NULL, если callback не требуется |
+| `writecb` | `c.bufferevent_data_cb` | callback для вызова, когда file descriptor готов к записи, или NULL, если callback не требуется |
+| `eventcb` | `c.bufferevent_event_cb` | callback для вызова при возникновении события в file descriptor |
+| `cbarg` | `@` | argument, который будет передан каждому из callback (readcb, writecb и errorcb) |
 
 ```c
 EVENT2_EXPORT_SYMBOL void bufferevent_setcb ( struct bufferevent * bufev , bufferevent_data_cb readcb , bufferevent_data_cb writecb , bufferevent_event_cb eventcb , void * cbarg )
@@ -1711,10 +1713,10 @@ EVENT2_EXPORT_SYMBOL void bufferevent_setcb ( struct bufferevent * bufev , buffe
 
 см.: bufferevent_new()
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_setcb`](../net.lm2#L9703):**
 
 ```lm2
-net\event\libevent\bufferevent_setcb(bufev := input_bufev; readcb := input_readcb; writecb := input_writecb; eventcb := input_eventcb; cbarg := input_cbarg)
+net\event\libevent\bufferevent_setcb(input_bufev input_readcb input_writecb input_eventcb input_cbarg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1727,10 +1729,10 @@ net\event\libevent\bufferevent_setcb(bufev := input_bufev; readcb := input_readc
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `struct bufferevent *` | object bufferevent, для которого нужно изменить file descriptor |
-| `fd` | `evutil_socket_t` | file descriptor, с которым нужно работать |
+| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | object bufferevent, для которого нужно изменить file descriptor |
+| `fd` | `c.evutil_socket_t` | file descriptor, с которым нужно работать |
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_setfd ( struct bufferevent * bufev , evutil_socket_t fd )
@@ -1740,10 +1742,10 @@ EVENT2_EXPORT_SYMBOL int bufferevent_setfd ( struct bufferevent * bufev , evutil
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_setfd`](../net.lm2#L9756):**
 
 ```lm2
-net\event\libevent\bufferevent_setfd(bufev := input_bufev; fd := input_fd)
+net\event\libevent\bufferevent_setfd(input_bufev input_fd)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1756,9 +1758,9 @@ net\event\libevent\bufferevent_setfd(bufev := input_bufev; fd := input_fd)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `struct bufferevent *` | буферное событие, которое нужно изменить |
+| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | буферное событие, которое нужно изменить |
 | `timeout_read` | `int` | timeout чтения |
 | `timeout_write` | `int` | timeout записи |
 
@@ -1772,10 +1774,10 @@ EVENT2_EXPORT_SYMBOL void bufferevent_settimeout ( struct bufferevent * bufev , 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_settimeout`](../net.lm2#L10012):**
 
 ```lm2
-net\event\libevent\bufferevent_settimeout(bufev := input_bufev; timeout_read := input_timeout_read; timeout_write := input_timeout_write)
+net\event\libevent\bufferevent_settimeout(input_bufev input_timeout_read input_timeout_write)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1788,10 +1790,10 @@ net\event\libevent\bufferevent_settimeout(bufev := input_bufev; timeout_read := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `struct bufferevent *` | буферное событие, которое нужно изменить |
-| `events` | `short` | EV_READ, EV_WRITE или оба |
+| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | буферное событие, которое нужно изменить |
+| `events` | `c.short` | EV_READ, EV_WRITE или оба |
 | `lowmark` | `size_t` | нижний водяной знак, который нужно установить |
 | `highmark` | `size_t` | верхний водяной знак, который нужно установить |
 
@@ -1810,10 +1812,10 @@ EVENT2_EXPORT_SYMBOL void bufferevent_setwatermark ( struct bufferevent * bufev 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_setwatermark`](../net.lm2#L9974):**
 
 ```lm2
-net\event\libevent\bufferevent_setwatermark(bufev := input_bufev; events := input_events; lowmark := input_lowmark; highmark := input_highmark)
+net\event\libevent\bufferevent_setwatermark(input_bufev input_events input_lowmark input_highmark)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1826,11 +1828,11 @@ net\event\libevent\bufferevent_setwatermark(bufev := input_bufev; events := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct bufferevent *` | Параметр исходного C-объявления. |
-| `arg2` | `const struct sockaddr *` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
+| `arg2` | `c.lmx_network_extra_libevent_readonly_struct_sockaddr_d827372134` | — |
+| `arg3` | `int` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_socket_connect ( struct bufferevent * , const struct sockaddr * , int )
@@ -1846,10 +1848,10 @@ EVENT2_EXPORT_SYMBOL int bufferevent_socket_connect ( struct bufferevent * , con
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_socket_connect`](../net.lm2#L9772):**
 
 ```lm2
-net\event\libevent\bufferevent_socket_connect(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+net\event\libevent\bufferevent_socket_connect(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1862,13 +1864,13 @@ net\event\libevent\bufferevent_socket_connect(arg1 := input_arg1; arg2 := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct bufferevent *` | Параметр исходного C-объявления. |
-| `arg2` | `struct evdns_base *` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
-| `arg4` | `const char *` | Параметр исходного C-объявления. |
-| `arg5` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
+| `arg2` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | — |
+| `arg3` | `int` | — |
+| `arg4` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `arg5` | `int` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_socket_connect_hostname ( struct bufferevent * , struct evdns_base * , int , const char * , int )
@@ -1887,10 +1889,10 @@ www.example.com	(hostname)
 
 Примечание по производительности: если вы не укажете evdns_base, эта function может заблокироваться, пока она ожидает ответа DNS.	 Вероятно, это не то, чего вы хотите.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_socket_connect_hostname`](../net.lm2#L9838):**
 
 ```lm2
-net\event\libevent\bufferevent_socket_connect_hostname(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+net\event\libevent\bufferevent_socket_connect_hostname(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1903,9 +1905,9 @@ net\event\libevent\bufferevent_socket_connect_hostname(arg1 := input_arg1; arg2 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bev` | `struct bufferevent *` | object буферного события. |
+| `bev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | object буферного события. |
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_socket_get_dns_error ( struct bufferevent * bev )
@@ -1917,10 +1919,10 @@ EVENT2_EXPORT_SYMBOL int bufferevent_socket_get_dns_error ( struct bufferevent *
 
 см.: evutil_gai_strerror()
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_socket_get_dns_error`](../net.lm2#L8342):**
 
 ```lm2
-net\event\libevent\bufferevent_socket_get_dns_error(bev := input_bev)
+net\event\libevent\bufferevent_socket_get_dns_error(input_bev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1933,10 +1935,10 @@ net\event\libevent\bufferevent_socket_get_dns_error(bev := input_bev)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct event_base *` | база событий, которую нужно связать с новым буферным событием. |
-| `fd` | `evutil_socket_t` | file descriptor, из которого считываются и записываются данные. Этот file descriptor не может быть каналом (2). Безопасно установить fd в -1, если вы позже установите его с помощью bufferevent_setfd или bufferevent_socket_connect(). |
+| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | база событий, которую нужно связать с новым буферным событием. |
+| `fd` | `c.evutil_socket_t` | file descriptor, из которого считываются и записываются данные. Этот file descriptor не может быть каналом (2). Безопасно установить fd в -1, если вы позже установите его с помощью bufferevent_setfd или bufferevent_socket_connect(). |
 | `options` | `int` | Ноль или более flag BEV_OPT_*. |
 
 ```c
@@ -1949,10 +1951,10 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_socket_new ( struct event_
 
 см.: bufferevent_free()
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_socket_new`](../net.lm2#L11649):**
 
 ```lm2
-net\event\libevent\bufferevent_socket_new(base := input_base; fd := input_fd; options := input_options)
+net\event\libevent\bufferevent_socket_new(input_base input_fd input_options)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1965,9 +1967,9 @@ net\event\libevent\bufferevent_socket_new(base := input_base; fd := input_fd; op
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bev` | `struct bufferevent *` | Параметр исходного C-объявления. |
+| `bev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_ssl_renegotiate ( struct bufferevent * bev )
@@ -1977,10 +1979,10 @@ EVENT2_EXPORT_SYMBOL int bufferevent_ssl_renegotiate ( struct bufferevent * bev 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_ssl_renegotiate`](../net.lm2#L8348):**
 
 ```lm2
-net\event\libevent\bufferevent_ssl_renegotiate(bev := input_bev)
+net\event\libevent\bufferevent_ssl_renegotiate(input_bev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1993,11 +1995,11 @@ net\event\libevent\bufferevent_ssl_renegotiate(bev := input_bev)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `struct bufferevent *` | object буферного события |
-| `iotype` | `short` | либо EV_READ, либо EV_WRITE, либо оба. |
-| `options` | `int` | Параметр исходного C-объявления. |
+| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | object буферного события |
+| `iotype` | `c.short` | либо EV_READ, либо EV_WRITE, либо оба. |
+| `options` | `int` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void bufferevent_trigger ( struct bufferevent * bufev , short iotype , int options )
@@ -2009,10 +2011,10 @@ function будет учитывать водяные знаки, если па�
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_trigger`](../net.lm2#L9945):**
 
 ```lm2
-net\event\libevent\bufferevent_trigger(bufev := input_bufev; iotype := input_iotype; options := input_options)
+net\event\libevent\bufferevent_trigger(input_bufev input_iotype input_options)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2025,11 +2027,11 @@ net\event\libevent\bufferevent_trigger(bufev := input_bufev; iotype := input_iot
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `struct bufferevent *` | object буферного события |
-| `what` | `short` | flag для передачи в callback события |
-| `options` | `int` | Параметр исходного C-объявления. |
+| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | object буферного события |
+| `what` | `c.short` | flag для передачи в callback события |
+| `options` | `int` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void bufferevent_trigger_event ( struct bufferevent * bufev , short what , int options )
@@ -2041,10 +2043,10 @@ EVENT2_EXPORT_SYMBOL void bufferevent_trigger_event ( struct bufferevent * bufev
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_trigger_event`](../net.lm2#L9958):**
 
 ```lm2
-net\event\libevent\bufferevent_trigger_event(bufev := input_bufev; what := input_what; options := input_options)
+net\event\libevent\bufferevent_trigger_event(input_bufev input_what input_options)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2057,9 +2059,9 @@ net\event\libevent\bufferevent_trigger_event(bufev := input_bufev; what := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `struct bufferevent *` | Параметр исходного C-объявления. |
+| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void bufferevent_unlock ( struct bufferevent * bufev )
@@ -2069,10 +2071,10 @@ EVENT2_EXPORT_SYMBOL void bufferevent_unlock ( struct bufferevent * bufev )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_unlock`](../net.lm2#L8448):**
 
 ```lm2
-net\event\libevent\bufferevent_unlock(bufev := input_bufev)
+net\event\libevent\bufferevent_unlock(input_bufev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2085,10 +2087,10 @@ net\event\libevent\bufferevent_unlock(bufev := input_bufev)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `struct bufferevent *` | буферное событие, в которое будет записано |
-| `data` | `const void *` | pointer на данные, которые нужно записать |
+| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | буферное событие, в которое будет записано |
+| `data` | `c.lmx_network_extra_libevent_readonly_void_d5de575cbe` | pointer на данные, которые нужно записать |
 | `size` | `size_t` | длина данных в byte |
 
 ```c
@@ -2103,10 +2105,10 @@ function bufferevent_write() можно использовать для запи
 
 см.: bufferevent_write_buffer()
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_write`](../net.lm2#L9788):**
 
 ```lm2
-net\event\libevent\bufferevent_write(bufev := input_bufev; data := input_data; size := input_size)
+net\event\libevent\bufferevent_write(input_bufev input_data input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2119,10 +2121,10 @@ net\event\libevent\bufferevent_write(bufev := input_bufev; data := input_data; s
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `struct bufferevent *` | буферное событие, в которое будет записано |
-| `buf` | `struct evbuffer *` | евбуфер, который нужно записать |
+| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | буферное событие, в которое будет записано |
+| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | евбуфер, который нужно записать |
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_write_buffer ( struct bufferevent * bufev , struct evbuffer * buf )
@@ -2134,10 +2136,10 @@ EVENT2_EXPORT_SYMBOL int bufferevent_write_buffer ( struct bufferevent * bufev ,
 
 см.: bufferevent_write()
 
-**Форма вызова:**
+**Форма вызова [`bufferevent_write_buffer`](../net.lm2#L9860):**
 
 ```lm2
-net\event\libevent\bufferevent_write_buffer(bufev := input_bufev; buf := input_buf)
+net\event\libevent\bufferevent_write_buffer(input_bufev input_buf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2150,9 +2152,9 @@ net\event\libevent\bufferevent_write_buffer(bufev := input_bufev; buf := input_b
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cfg` | `struct ev_token_bucket_cfg *` | Параметр исходного C-объявления. |
+| `cfg` | `c.lmx_network_extra_libevent_struct_ev_token_bucket_cfg_758eec960d` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void ev_token_bucket_cfg_free ( struct ev_token_bucket_cfg * cfg )
@@ -2164,10 +2166,10 @@ EVENT2_EXPORT_SYMBOL void ev_token_bucket_cfg_free ( struct ev_token_bucket_cfg 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ev_token_bucket_cfg_free`](../net.lm2#L8495):**
 
 ```lm2
-net\event\libevent\ev_token_bucket_cfg_free(cfg := input_cfg)
+net\event\libevent\ev_token_bucket_cfg_free(input_cfg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2180,13 +2182,13 @@ net\event\libevent\ev_token_bucket_cfg_free(cfg := input_cfg)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
 | `read_rate` | `size_t` | Максимальное количество byte, которые можно прочитать за такт в среднем. |
 | `read_burst` | `size_t` | Максимальное количество byte, которые можно прочитать за один такт. |
 | `write_rate` | `size_t` | Максимальное количество byte, записываемых в среднем за такт. |
 | `write_burst` | `size_t` | Максимальное количество byte для записи за один такт. |
-| `tick_len` | `const struct timeval *` | Длина одного тика.	 По умолчанию одна секунда. Любые доли миллисекунды игнорируются.  Обратите внимание, что все ограничения скорости в настоящее время являются максимально возможными: будущие версии Libevent могут реализовать их более жестко. |
+| `tick_len` | `c.lmx_network_extra_libevent_readonly_struct_timeval_453beb0296` | Длина одного тика.	 По умолчанию одна секунда. Любые доли миллисекунды игнорируются.  Обратите внимание, что все ограничения скорости в настоящее время являются максимально возможными: будущие версии Libevent могут реализовать их более жестко. |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct ev_token_bucket_cfg * ev_token_bucket_cfg_new ( size_t read_rate , size_t read_burst , size_t write_rate , size_t write_burst , const struct timeval * tick_len )
@@ -2196,10 +2198,10 @@ EVENT2_EXPORT_SYMBOL struct ev_token_bucket_cfg * ev_token_bucket_cfg_new ( size
 
 **Native result:** `struct ev_token_bucket_cfg *`.
 
-**Форма вызова:**
+**Форма вызова [`ev_token_bucket_cfg_new`](../net.lm2#L13225):**
 
 ```lm2
-net\event\libevent\ev_token_bucket_cfg_new(read_rate := input_read_rate; read_burst := input_read_burst; write_rate := input_write_rate; write_burst := input_write_burst; tick_len := input_tick_len)
+net\event\libevent\ev_token_bucket_cfg_new(input_read_rate input_read_burst input_write_rate input_write_burst input_tick_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2212,10 +2214,10 @@ net\event\libevent\ev_token_bucket_cfg_new(read_rate := input_read_rate; read_bu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `struct evbuffer *` | evbuffer, к которому нужно добавить |
-| `data` | `const void *` | pointer на начало buffer данных |
+| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer, к которому нужно добавить |
+| `data` | `c.lmx_network_extra_libevent_readonly_void_d5de575cbe` | pointer на начало buffer данных |
 | `datlen` | `size_t` | количество byte, которые необходимо скопировать из buffer данных |
 
 ```c
@@ -2228,10 +2230,10 @@ EVENT2_EXPORT_SYMBOL int evbuffer_add ( struct evbuffer * buf , const void * dat
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_add`](../net.lm2#L10558):**
 
 ```lm2
-net\event\libevent\evbuffer_add(buf := input_buf; data := input_data; datlen := input_datlen)
+net\event\libevent\evbuffer_add(input_buf input_data input_datlen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2244,10 +2246,10 @@ net\event\libevent\evbuffer_add(buf := input_buf; data := input_data; datlen := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `outbuf` | `struct evbuffer *` | output buffer |
-| `inbuf` | `struct evbuffer *` | input buffer |
+| `outbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | output buffer |
+| `inbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | input buffer |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_add_buffer ( struct evbuffer * outbuf , struct evbuffer * inbuf )
@@ -2261,10 +2263,10 @@ EVENT2_EXPORT_SYMBOL int evbuffer_add_buffer ( struct evbuffer * outbuf , struct
 
 см.: evbuffer_remove_buffer()
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_add_buffer`](../net.lm2#L8563):**
 
 ```lm2
-net\event\libevent\evbuffer_add_buffer(outbuf := input_outbuf; inbuf := input_inbuf)
+net\event\libevent\evbuffer_add_buffer(input_outbuf input_inbuf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2277,10 +2279,10 @@ net\event\libevent\evbuffer_add_buffer(outbuf := input_outbuf; inbuf := input_in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `outbuf` | `struct evbuffer *` | output buffer |
-| `inbuf` | `struct evbuffer *` | input buffer |
+| `outbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | output buffer |
+| `inbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | input buffer |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_add_buffer_reference ( struct evbuffer * outbuf , struct evbuffer * inbuf )
@@ -2294,10 +2296,10 @@ EVENT2_EXPORT_SYMBOL int evbuffer_add_buffer_reference ( struct evbuffer * outbu
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_add_buffer_reference`](../net.lm2#L8571):**
 
 ```lm2
-net\event\libevent\evbuffer_add_buffer_reference(outbuf := input_outbuf; inbuf := input_inbuf)
+net\event\libevent\evbuffer_add_buffer_reference(input_outbuf input_inbuf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2310,11 +2312,11 @@ net\event\libevent\evbuffer_add_buffer_reference(outbuf := input_outbuf; inbuf :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `struct evbuffer *` | evbuffer для мониторинга |
-| `cb` | `evbuffer_cb_func` | callback, вызываемая при изменении evbuffer, или NULL для удаления всех callback. |
-| `cbarg` | `void *` | argument, который будет предоставлен callback |
+| `buffer` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer для мониторинга |
+| `cb` | `c.evbuffer_cb_func` | callback, вызываемая при изменении evbuffer, или NULL для удаления всех callback. |
+| `cbarg` | `@` | argument, который будет предоставлен callback |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evbuffer_cb_entry * evbuffer_add_cb ( struct evbuffer * buffer , evbuffer_cb_func cb , void * cbarg )
@@ -2326,10 +2328,10 @@ EVENT2_EXPORT_SYMBOL struct evbuffer_cb_entry * evbuffer_add_cb ( struct evbuffe
 
 **Результат:** handle callback в случае успеха или NULL в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_add_cb`](../net.lm2#L10405):**
 
 ```lm2
-net\event\libevent\evbuffer_add_cb(buffer := input_buffer; cb := input_cb; cbarg := input_cbarg)
+net\event\libevent\evbuffer_add_cb(input_buffer input_cb input_cbarg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2342,12 +2344,12 @@ net\event\libevent\evbuffer_add_cb(buffer := input_buffer; cb := input_cb; cbarg
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `outbuf` | `struct evbuffer *` | output buffer |
+| `outbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | output buffer |
 | `fd` | `int` | file descriptor |
-| `offset` | `ev_off_t` | offset, из которого следует читать данные |
-| `length` | `ev_off_t` | сколько данных читать, или -1, чтобы прочитать как можно больше. (-1 требует, чтобы 'fd' поддерживал fstat.) |
+| `offset` | `c.ev_off_t` | offset, из которого следует читать данные |
+| `length` | `c.ev_off_t` | сколько данных читать, или -1, чтобы прочитать как можно больше. (-1 требует, чтобы 'fd' поддерживал fstat.) |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_add_file ( struct evbuffer * outbuf , int fd , ev_off_t offset , ev_off_t length )
@@ -2365,10 +2367,10 @@ function владеет полученным file descriptor и закроет �
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_add_file`](../net.lm2#L10826):**
 
 ```lm2
-net\event\libevent\evbuffer_add_file(outbuf := input_outbuf; fd := input_fd; offset := input_offset; length := input_length)
+net\event\libevent\evbuffer_add_file(input_outbuf input_fd input_offset input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2381,12 +2383,12 @@ net\event\libevent\evbuffer_add_file(outbuf := input_outbuf; fd := input_fd; off
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `struct evbuffer *` | evbuffer для добавления |
-| `seg` | `struct evbuffer_file_segment *` | сегмент, который нужно добавить |
-| `offset` | `ev_off_t` | offset внутри сегмента, с которого начинается |
-| `length` | `ev_off_t` | количество добавляемых данных или -1, чтобы добавить все. |
+| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer для добавления |
+| `seg` | `c.lmx_network_extra_libevent_struct_evbuffer_file_segment_82af1c0dd5` | сегмент, который нужно добавить |
+| `offset` | `c.ev_off_t` | offset внутри сегмента, с которого начинается |
+| `length` | `c.ev_off_t` | количество добавляемых данных или -1, чтобы добавить все. |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_add_file_segment ( struct evbuffer * buf , struct evbuffer_file_segment * seg , ev_off_t offset , ev_off_t length )
@@ -2400,10 +2402,10 @@ EVENT2_EXPORT_SYMBOL int evbuffer_add_file_segment ( struct evbuffer * buf , str
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_add_file_segment`](../net.lm2#L10661):**
 
 ```lm2
-net\event\libevent\evbuffer_add_file_segment(buf := input_buf; seg := input_seg; offset := input_offset; length := input_length)
+net\event\libevent\evbuffer_add_file_segment(input_buf input_seg input_offset input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2416,10 +2418,10 @@ net\event\libevent\evbuffer_add_file_segment(buf := input_buf; seg := input_seg;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `struct evbuffer *` | buffer назначения |
-| `vec` | `struct evbuffer_iovec *` | источник iovec |
+| `buffer` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | buffer назначения |
+| `vec` | `c.lmx_network_extra_libevent_struct_evbuffer_iovec_78e867aef4` | источник iovec |
 | `n_vec` | `int` | количество structure iovec. |
 
 ```c
@@ -2432,10 +2434,10 @@ EVENT2_EXPORT_SYMBOL size_t evbuffer_add_iovec ( struct evbuffer * buffer , stru
 
 **Результат:** количество byte, успешно записанных в output buffer.
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_add_iovec`](../net.lm2#L10604):**
 
 ```lm2
-net\event\libevent\evbuffer_add_iovec(buffer := input_buffer; vec := input_vec; n_vec := input_n_vec)
+net\event\libevent\evbuffer_add_iovec(input_buffer input_vec input_n_vec)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2448,13 +2450,13 @@ net\event\libevent\evbuffer_add_iovec(buffer := input_buffer; vec := input_vec; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `struct evbuffer *` | evbuffer, который будет добавлен к |
-| `fmt` | `const char *` | string format |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer, который будет добавлен к |
+| `fmt` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | string format |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_add_printf ( struct evbuffer * buf , const char * fmt , ... ) __attribute__ ( ( format ( printf , 2 , 3 ) ) )
@@ -2470,7 +2472,7 @@ string имеет формат printf.
 
 см.: evutil_printf(), evbuffer_add_vprintf()
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `evbuffer_add_printf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [buffer.h:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L649) · [buffer.h:662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L662)
 
@@ -2480,13 +2482,13 @@ string имеет формат printf.
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `outbuf` | `struct evbuffer *` | output buffer |
-| `data` | `const void *` | memory для ссылки |
+| `outbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | output buffer |
+| `data` | `c.lmx_network_extra_libevent_readonly_void_d5de575cbe` | memory для ссылки |
 | `datlen` | `size_t` | как обращаться к memory |
-| `cleanupfn` | `evbuffer_ref_cleanup_cb` | callback, который будет вызван, когда этот evbuffer больше не обращается к memory. |
-| `cleanupfn_arg` | `void *` | необязательный argument callback очистки |
+| `cleanupfn` | `c.evbuffer_ref_cleanup_cb` | callback, который будет вызван, когда этот evbuffer больше не обращается к memory. |
+| `cleanupfn_arg` | `@` | необязательный argument callback очистки |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_add_reference ( struct evbuffer * outbuf , const void * data , size_t datlen , evbuffer_ref_cleanup_cb cleanupfn , void * cleanupfn_arg )
@@ -2498,10 +2500,10 @@ memory должна оставаться действительной до те�
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_add_reference`](../net.lm2#L10643):**
 
 ```lm2
-net\event\libevent\evbuffer_add_reference(outbuf := input_outbuf; data := input_data; datlen := input_datlen; cleanupfn := input_cleanupfn; cleanupfn_arg := input_cleanupfn_arg)
+net\event\libevent\evbuffer_add_reference(input_outbuf input_data input_datlen input_cleanupfn input_cleanupfn_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2514,11 +2516,11 @@ net\event\libevent\evbuffer_add_reference(outbuf := input_outbuf; data := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `struct evbuffer *` | evbuffer, который будет добавлен к |
-| `fmt` | `const char *` | string format |
-| `ap` | `va_list` | array argument varargs va_list, который будет передан в vprintf(3) |
+| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer, который будет добавлен к |
+| `fmt` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | string format |
+| `ap` | `c.va_list` | array argument varargs va_list, который будет передан в vprintf(3) |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_add_vprintf ( struct evbuffer * buf , const char * fmt , va_list ap ) __attribute__ ( ( format ( printf , 2 , 0 ) ) )
@@ -2528,10 +2530,10 @@ EVENT2_EXPORT_SYMBOL int evbuffer_add_vprintf ( struct evbuffer * buf , const ch
 
 **Результат:** Количество добавленных byte в случае успеха или -1 в случае возникновения ошибки.
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_add_vprintf`](../net.lm2#L10770):**
 
 ```lm2
-net\event\libevent\evbuffer_add_vprintf(buf := input_buf; fmt := input_fmt; ap := input_ap)
+net\event\libevent\evbuffer_add_vprintf(input_buf input_fmt input_ap)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2544,11 +2546,11 @@ net\event\libevent\evbuffer_add_vprintf(buf := input_buf; fmt := input_fmt; ap :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `struct evbuffer *` | evbuffer, за которым наблюдает callback. |
-| `cb` | `struct evbuffer_cb_entry *` | callback, статус которого мы хотим изменить. |
-| `flags` | `ev_uint32_t` | EVBUFFER_CB_ENABLED, чтобы отключить callback. |
+| `buffer` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer, за которым наблюдает callback. |
+| `cb` | `c.lmx_network_extra_libevent_struct_evbuffer_cb_entry_716eb601f5` | callback, статус которого мы хотим изменить. |
+| `flags` | `c.ev_uint32_t` | EVBUFFER_CB_ENABLED, чтобы отключить callback. |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_cb_clear_flags ( struct evbuffer * buffer , struct evbuffer_cb_entry * cb , ev_uint32_t flags )
@@ -2558,10 +2560,10 @@ EVENT2_EXPORT_SYMBOL int evbuffer_cb_clear_flags ( struct evbuffer * buffer , st
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_cb_clear_flags`](../net.lm2#L10519):**
 
 ```lm2
-net\event\libevent\evbuffer_cb_clear_flags(buffer := input_buffer; cb := input_cb; flags := input_flags)
+net\event\libevent\evbuffer_cb_clear_flags(input_buffer input_cb input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2574,11 +2576,11 @@ net\event\libevent\evbuffer_cb_clear_flags(buffer := input_buffer; cb := input_c
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `struct evbuffer *` | evbuffer, за которым наблюдает callback. |
-| `cb` | `struct evbuffer_cb_entry *` | callback, статус которого мы хотим изменить. |
-| `flags` | `ev_uint32_t` | EVBUFFER_CB_ENABLED, чтобы повторно включить callback. |
+| `buffer` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer, за которым наблюдает callback. |
+| `cb` | `c.lmx_network_extra_libevent_struct_evbuffer_cb_entry_716eb601f5` | callback, статус которого мы хотим изменить. |
+| `flags` | `c.ev_uint32_t` | EVBUFFER_CB_ENABLED, чтобы повторно включить callback. |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_cb_set_flags ( struct evbuffer * buffer , struct evbuffer_cb_entry * cb , ev_uint32_t flags )
@@ -2588,10 +2590,10 @@ EVENT2_EXPORT_SYMBOL int evbuffer_cb_set_flags ( struct evbuffer * buffer , stru
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_cb_set_flags`](../net.lm2#L10528):**
 
 ```lm2
-net\event\libevent\evbuffer_cb_set_flags(buffer := input_buffer; cb := input_cb; flags := input_flags)
+net\event\libevent\evbuffer_cb_set_flags(input_buffer input_cb input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2604,10 +2606,10 @@ net\event\libevent\evbuffer_cb_set_flags(buffer := input_buffer; cb := input_cb;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `struct evbuffer *` | Параметр исходного C-объявления. |
-| `flags` | `ev_uint64_t` | Один или несколько вариантов EVBUFFER_FLAG_* |
+| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
+| `flags` | `c.ev_uint64_t` | Один или несколько вариантов EVBUFFER_FLAG_* |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_clear_flags ( struct evbuffer * buf , ev_uint64_t flags )
@@ -2617,10 +2619,10 @@ EVENT2_EXPORT_SYMBOL int evbuffer_clear_flags ( struct evbuffer * buf , ev_uint6
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_clear_flags`](../net.lm2#L10370):**
 
 ```lm2
-net\event\libevent\evbuffer_clear_flags(buf := input_buf; flags := input_flags)
+net\event\libevent\evbuffer_clear_flags(input_buf input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2633,10 +2635,10 @@ net\event\libevent\evbuffer_clear_flags(buf := input_buf; flags := input_flags)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `struct evbuffer *` | evbuffer, в котором резервируется пространство. |
-| `vec` | `struct evbuffer_iovec *` | один или два экстента, возвращаемые evbuffer_reserve_space. |
+| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer, в котором резервируется пространство. |
+| `vec` | `c.lmx_network_extra_libevent_struct_evbuffer_iovec_78e867aef4` | один или два экстента, возвращаемые evbuffer_reserve_space. |
 | `n_vecs` | `int` | количество экстентов. |
 
 ```c
@@ -2655,10 +2657,10 @@ EVENT2_EXPORT_SYMBOL int evbuffer_commit_space ( struct evbuffer * buf , struct 
 
 см.: evbuffer_reserve_space()
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_commit_space`](../net.lm2#L10589):**
 
 ```lm2
-net\event\libevent\evbuffer_commit_space(buf := input_buf; vec := input_vec; n_vecs := input_n_vecs)
+net\event\libevent\evbuffer_commit_space(input_buf input_vec input_n_vecs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2671,10 +2673,10 @@ net\event\libevent\evbuffer_commit_space(buf := input_buf; vec := input_vec; n_v
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `struct evbuffer *` | evbuffer, из которого нужно читать |
-| `data_out` | `void *` | buffer назначения для хранения результата |
+| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer, из которого нужно читать |
+| `data_out` | `@` | buffer назначения для хранения результата |
 | `datlen` | `size_t` | максимальный размер buffer назначения |
 
 ```c
@@ -2687,10 +2689,10 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t evbuffer_copyout ( struct evbuffer * buf , void 
 
 **Результат:** количество прочитанных byte или -1, если мы не можем очистить buffer.
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_copyout`](../net.lm2#L10871):**
 
 ```lm2
-net\event\libevent\evbuffer_copyout(buf := input_buf; data_out := input_data_out; datlen := input_datlen)
+net\event\libevent\evbuffer_copyout(input_buf input_data_out input_datlen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2703,11 +2705,11 @@ net\event\libevent\evbuffer_copyout(buf := input_buf; data_out := input_data_out
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `struct evbuffer *` | evbuffer, из которого нужно читать |
-| `pos` | `const struct evbuffer_ptr *` | позиция, с которой можно начать чтение |
-| `data_out` | `void *` | buffer назначения для хранения результата |
+| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer, из которого нужно читать |
+| `pos` | `c.lmx_network_extra_libevent_readonly_struct_evbuffer_ptr_b80411bcc6` | позиция, с которой можно начать чтение |
+| `data_out` | `@` | buffer назначения для хранения результата |
 | `datlen` | `size_t` | максимальный размер buffer назначения |
 
 ```c
@@ -2720,10 +2722,10 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t evbuffer_copyout_from ( struct evbuffer * buf , 
 
 **Результат:** количество прочитанных byte или -1, если мы не можем очистить buffer.
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_copyout_from`](../net.lm2#L10696):**
 
 ```lm2
-net\event\libevent\evbuffer_copyout_from(buf := input_buf; pos := input_pos; data_out := input_data_out; datlen := input_datlen)
+net\event\libevent\evbuffer_copyout_from(input_buf input_pos input_data_out input_datlen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2736,10 +2738,10 @@ net\event\libevent\evbuffer_copyout_from(buf := input_buf; pos := input_pos; dat
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `struct evbuffer *` | Параметр исходного C-объявления. |
-| `base` | `struct event_base *` | Параметр исходного C-объявления. |
+| `buffer` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
+| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_defer_callbacks ( struct evbuffer * buffer , struct event_base * base )
@@ -2751,10 +2753,10 @@ EVENT2_EXPORT_SYMBOL int evbuffer_defer_callbacks ( struct evbuffer * buffer , s
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_defer_callbacks`](../net.lm2#L10542):**
 
 ```lm2
-net\event\libevent\evbuffer_defer_callbacks(buffer := input_buffer; base := input_base)
+net\event\libevent\evbuffer_defer_callbacks(input_buffer input_base)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2767,9 +2769,9 @@ net\event\libevent\evbuffer_defer_callbacks(buffer := input_buffer; base := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `struct evbuffer *` | evbuffer, который нужно осушить |
+| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer, который нужно осушить |
 | `len` | `size_t` | количество byte, которые необходимо слить с начала buffer |
 
 ```c
@@ -2780,10 +2782,10 @@ EVENT2_EXPORT_SYMBOL int evbuffer_drain ( struct evbuffer * buf , size_t len )
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_drain`](../net.lm2#L10967):**
 
 ```lm2
-net\event\libevent\evbuffer_drain(buf := input_buf; len := input_len)
+net\event\libevent\evbuffer_drain(input_buf input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2796,10 +2798,10 @@ net\event\libevent\evbuffer_drain(buf := input_buf; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `struct evbuffer *` | Евбуфер, который можно заблокировать. |
-| `lock` | `void *` | object lock или NULL, если нам нужно выделить свой собственный. |
+| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | Евбуфер, который можно заблокировать. |
+| `lock` | `@` | object lock или NULL, если нам нужно выделить свой собственный. |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_enable_locking ( struct evbuffer * buf , void * lock )
@@ -2811,10 +2813,10 @@ EVENT2_EXPORT_SYMBOL int evbuffer_enable_locking ( struct evbuffer * buf , void 
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_enable_locking`](../net.lm2#L10840):**
 
 ```lm2
-net\event\libevent\evbuffer_enable_locking(buf := input_buf; lock := input_lock)
+net\event\libevent\evbuffer_enable_locking(input_buf input_lock)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2827,9 +2829,9 @@ net\event\libevent\evbuffer_enable_locking(buf := input_buf; lock := input_lock)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `struct evbuffer *` | evbuffer будет расширен |
+| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer будет расширен |
 | `datlen` | `size_t` | новое требование минимальной длины |
 
 ```c
@@ -2842,10 +2844,10 @@ EVENT2_EXPORT_SYMBOL int evbuffer_expand ( struct evbuffer * buf , size_t datlen
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_expand`](../net.lm2#L10954):**
 
 ```lm2
-net\event\libevent\evbuffer_expand(buf := input_buf; datlen := input_datlen)
+net\event\libevent\evbuffer_expand(input_buf input_datlen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2858,11 +2860,11 @@ net\event\libevent\evbuffer_expand(buf := input_buf; datlen := input_datlen)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `seg` | `struct evbuffer_file_segment *` | Параметр исходного C-объявления. |
-| `cb` | `evbuffer_file_segment_cleanup_cb` | Параметр исходного C-объявления. |
-| `arg` | `void *` | Параметр исходного C-объявления. |
+| `seg` | `c.lmx_network_extra_libevent_struct_evbuffer_file_segment_82af1c0dd5` | — |
+| `cb` | `c.evbuffer_file_segment_cleanup_cb` | — |
+| `arg` | `@` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evbuffer_file_segment_add_cleanup_cb ( struct evbuffer_file_segment * seg , evbuffer_file_segment_cleanup_cb cb , void * arg )
@@ -2874,10 +2876,10 @@ callback очистки будет вызван, когда больше не б
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_file_segment_add_cleanup_cb`](../net.lm2#L10981):**
 
 ```lm2
-net\event\libevent\evbuffer_file_segment_add_cleanup_cb(seg := input_seg; cb := input_cb; arg := input_arg)
+net\event\libevent\evbuffer_file_segment_add_cleanup_cb(input_seg input_cb input_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2890,9 +2892,9 @@ net\event\libevent\evbuffer_file_segment_add_cleanup_cb(seg := input_seg; cb := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `seg` | `struct evbuffer_file_segment *` | Параметр исходного C-объявления. |
+| `seg` | `c.lmx_network_extra_libevent_struct_evbuffer_file_segment_82af1c0dd5` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evbuffer_file_segment_free ( struct evbuffer_file_segment * seg )
@@ -2904,10 +2906,10 @@ EVENT2_EXPORT_SYMBOL void evbuffer_file_segment_free ( struct evbuffer_file_segm
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_file_segment_free`](../net.lm2#L8581):**
 
 ```lm2
-net\event\libevent\evbuffer_file_segment_free(seg := input_seg)
+net\event\libevent\evbuffer_file_segment_free(input_seg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2920,11 +2922,11 @@ net\event\libevent\evbuffer_file_segment_free(seg := input_seg)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
 | `fd` | `int` | открытый файл для чтения. |
-| `offset` | `ev_off_t` | index внутри файла, с которого начинается чтение |
-| `length` | `ev_off_t` | сколько данных читать, или -1, чтобы прочитать как можно больше. (-1 требует, чтобы 'fd' поддерживал fstat.) |
+| `offset` | `c.ev_off_t` | index внутри файла, с которого начинается чтение |
+| `length` | `c.ev_off_t` | сколько данных читать, или -1, чтобы прочитать как можно больше. (-1 требует, чтобы 'fd' поддерживал fstat.) |
 | `flags` | `unsigned` | любое количество flag EVBUF_FS_* |
 
 ```c
@@ -2943,10 +2945,10 @@ TODO(niels): мы можем добавить автоматическое пр�
 
 **Результат:** новый evbuffer_file_segment или NULL в случае сбоя.
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_file_segment_new`](../net.lm2#L12993):**
 
 ```lm2
-net\event\libevent\evbuffer_file_segment_new(fd := input_fd; offset := input_offset; length := input_length; flags := input_flags)
+net\event\libevent\evbuffer_file_segment_new(input_fd input_offset input_length input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2959,10 +2961,10 @@ net\event\libevent\evbuffer_file_segment_new(fd := input_fd; offset := input_off
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `struct evbuffer *` | evbuffer для поиска |
-| `what` | `const unsigned char *` | string, которую нужно найти |
+| `buffer` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer для поиска |
+| `what` | `c.lmx_network_extra_libevent_readonly_unsigned_char_81278350ce` | string, которую нужно найти |
 | `len` | `size_t` | длина string поиска |
 
 ```c
@@ -2973,10 +2975,10 @@ EVENT2_EXPORT_SYMBOL unsigned char * evbuffer_find ( struct evbuffer * buffer , 
 
 **Результат:** pointer на начало string поиска или NULL, если поиск не удался.
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_find`](../net.lm2#L10712):**
 
 ```lm2
-net\event\libevent\evbuffer_find(buffer := input_buffer; what := input_what; len := input_len)
+net\event\libevent\evbuffer_find(input_buffer input_what input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2989,9 +2991,9 @@ net\event\libevent\evbuffer_find(buffer := input_buffer; what := input_what; len
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `struct evbuffer *` | pointer на evbuffer, который нужно освободить |
+| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | pointer на evbuffer, который нужно освободить |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evbuffer_free ( struct evbuffer * buf )
@@ -3001,10 +3003,10 @@ EVENT2_EXPORT_SYMBOL void evbuffer_free ( struct evbuffer * buf )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_free`](../net.lm2#L8505):**
 
 ```lm2
-net\event\libevent\evbuffer_free(buf := input_buf)
+net\event\libevent\evbuffer_free(input_buf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3017,9 +3019,9 @@ net\event\libevent\evbuffer_free(buf := input_buf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `struct evbuffer *` | buffer для заморозки |
+| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | buffer для заморозки |
 | `at_front` | `int` | Если это правда, мы замораживаем переднюю часть buffer.  Если false, мы замораживаем обратную сторону. |
 
 ```c
@@ -3032,10 +3034,10 @@ EVENT2_EXPORT_SYMBOL int evbuffer_freeze ( struct evbuffer * buf , int at_front 
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_freeze`](../net.lm2#L10799):**
 
 ```lm2
-net\event\libevent\evbuffer_freeze(buf := input_buf; at_front := input_at_front)
+net\event\libevent\evbuffer_freeze(input_buf input_at_front)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3048,9 +3050,9 @@ net\event\libevent\evbuffer_freeze(buf := input_buf; at_front := input_at_front)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `const struct evbuffer *` | pointer на евбуфер |
+| `buf` | `c.lmx_network_extra_libevent_readonly_struct_evbuffer_d8de71bd36` | pointer на евбуфер |
 
 ```c
 EVENT2_EXPORT_SYMBOL size_t evbuffer_get_contiguous_space ( const struct evbuffer * buf )
@@ -3062,10 +3064,10 @@ EVENT2_EXPORT_SYMBOL size_t evbuffer_get_contiguous_space ( const struct evbuffe
 
 **Результат:** 0, если данные недоступны, в противном случае количество доступных byte в первой цепочке buffer.
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_get_contiguous_space`](../net.lm2#L8002):**
 
 ```lm2
-net\event\libevent\evbuffer_get_contiguous_space(buf := input_buf)
+net\event\libevent\evbuffer_get_contiguous_space(input_buf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3078,9 +3080,9 @@ net\event\libevent\evbuffer_get_contiguous_space(buf := input_buf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `const struct evbuffer *` | pointer на евбуфер |
+| `buf` | `c.lmx_network_extra_libevent_readonly_struct_evbuffer_d8de71bd36` | pointer на евбуфер |
 
 ```c
 EVENT2_EXPORT_SYMBOL size_t evbuffer_get_length ( const struct evbuffer * buf )
@@ -3090,10 +3092,10 @@ EVENT2_EXPORT_SYMBOL size_t evbuffer_get_length ( const struct evbuffer * buf )
 
 **Результат:** количество byte, хранящихся в evbuffer
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_get_length`](../net.lm2#L8009):**
 
 ```lm2
-net\event\libevent\evbuffer_get_length(buf := input_buf)
+net\event\libevent\evbuffer_get_length(input_buf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3106,9 +3108,9 @@ net\event\libevent\evbuffer_get_length(buf := input_buf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `struct evbuffer *` | Параметр исходного C-объявления. |
+| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evbuffer_lock ( struct evbuffer * buf )
@@ -3118,10 +3120,10 @@ EVENT2_EXPORT_SYMBOL void evbuffer_lock ( struct evbuffer * buf )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_lock`](../net.lm2#L8511):**
 
 ```lm2
-net\event\libevent\evbuffer_lock(buf := input_buf)
+net\event\libevent\evbuffer_lock(input_buf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3144,7 +3146,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer * evbuffer_new ( void )
 
 **Результат:** pointer на вновь выделенную структуру evbuffer или NULL, если произошла ошибка
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_new`](../net.lm2#L13293):**
 
 ```lm2
 net\event\libevent\evbuffer_new()
@@ -3160,12 +3162,12 @@ net\event\libevent\evbuffer_new()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `struct evbuffer *` | евбуфер, в который можно заглянуть, |
-| `len` | `ev_ssize_t` | количество byte, которые нужно попытаться просмотреть.  Если len отрицательный, мы постараемся заполнить как можно большую часть vec_out.  Если len отрицательное значение и vec_out не указан, мы возвращаем число evbuffer_iovecs, которое потребуется для получения всех данных в buffer. |
-| `start_at` | `struct evbuffer_ptr *` | evbuffer_ptr, указывающий точку, с которой нам следует начать поиск данных.  NULL означает «В начале buffer». |
-| `vec_out` | `struct evbuffer_iovec *` | array evbuffer_iovec |
+| `buffer` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | евбуфер, в который можно заглянуть, |
+| `len` | `c.ev_ssize_t` | количество byte, которые нужно попытаться просмотреть.  Если len отрицательный, мы постараемся заполнить как можно большую часть vec_out.  Если len отрицательное значение и vec_out не указан, мы возвращаем число evbuffer_iovecs, которое потребуется для получения всех данных в buffer. |
+| `start_at` | `c.lmx_network_extra_libevent_struct_evbuffer_ptr_6eeb2f9d34` | evbuffer_ptr, указывающий точку, с которой нам следует начать поиск данных.  NULL означает «В начале buffer». |
+| `vec_out` | `c.lmx_network_extra_libevent_struct_evbuffer_iovec_78e867aef4` | array evbuffer_iovec |
 | `n_vec` | `int` | длина vec_out.  Если 0, мы подсчитываем только то, сколько экстентов необходимо, чтобы указать на запрошенный объем данных. |
 
 ```c
@@ -3180,10 +3182,10 @@ pointer на данные возвращаются путем заполнени
 
 **Результат:** Необходимое количество экстентов.  Это может быть меньше, чем n_vec, если нам не нужны все данные evbuffer_iovecs, или больше, чем n_vec, если нам нужно больше, чтобы вернуть все запрошенные данные.
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_peek`](../net.lm2#L10174):**
 
 ```lm2
-net\event\libevent\evbuffer_peek(buffer := input_buffer; len := input_len; start_at := input_start_at; vec_out := input_vec_out; n_vec := input_n_vec)
+net\event\libevent\evbuffer_peek(input_buffer input_len input_start_at input_vec_out input_n_vec)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3196,10 +3198,10 @@ net\event\libevent\evbuffer_peek(buffer := input_buffer; len := input_len; start
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `struct evbuffer *` | evbuffer, к которому добавляются данные |
-| `data` | `const void *` | pointer на memory для добавления |
+| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer, к которому добавляются данные |
+| `data` | `c.lmx_network_extra_libevent_readonly_void_d5de575cbe` | pointer на memory для добавления |
 | `size` | `size_t` | количество byte для добавления в начало |
 
 ```c
@@ -3210,10 +3212,10 @@ EVENT2_EXPORT_SYMBOL int evbuffer_prepend ( struct evbuffer * buf , const void *
 
 **Результат:** 0 в случае успеха или -1 в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_prepend`](../net.lm2#L10573):**
 
 ```lm2
-net\event\libevent\evbuffer_prepend(buf := input_buf; data := input_data; size := input_size)
+net\event\libevent\evbuffer_prepend(input_buf input_data input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3226,10 +3228,10 @@ net\event\libevent\evbuffer_prepend(buf := input_buf; data := input_data; size :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst` | `struct evbuffer *` | evbuffer, к которому добавляются данные |
-| `src` | `struct evbuffer *` | evbuffer для добавления; в результате он будет опустошен |
+| `dst` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer, к которому добавляются данные |
+| `src` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer для добавления; в результате он будет опустошен |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_prepend_buffer ( struct evbuffer * dst , struct evbuffer * src )
@@ -3239,10 +3241,10 @@ EVENT2_EXPORT_SYMBOL int evbuffer_prepend_buffer ( struct evbuffer * dst , struc
 
 **Результат:** 0 в случае успеха или -1 в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_prepend_buffer`](../net.lm2#L8541):**
 
 ```lm2
-net\event\libevent\evbuffer_prepend_buffer(dst := input_dst; src := input_src)
+net\event\libevent\evbuffer_prepend_buffer(input_dst input_src)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3255,12 +3257,12 @@ net\event\libevent\evbuffer_prepend_buffer(dst := input_dst; src := input_src)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `struct evbuffer *` | evbuffer для поиска |
-| `ptr` | `struct evbuffer_ptr *` | pointer на структуру evbuffer_ptr |
+| `buffer` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer для поиска |
+| `ptr` | `c.lmx_network_extra_libevent_struct_evbuffer_ptr_6eeb2f9d34` | pointer на структуру evbuffer_ptr |
 | `position` | `size_t` | позиция, с которой следует начать следующий поиск |
-| `how` | `enum evbuffer_ptr_how` | определяет, как следует манипулировать pointer. |
+| `how` | `c.lmx_network_extra_libevent_enum_evbuffer_ptr_how_2eeb9ccd1f` | определяет, как следует манипулировать pointer. |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_ptr_set ( struct evbuffer * buffer , struct evbuffer_ptr * ptr , size_t position , enum evbuffer_ptr_how how )
@@ -3276,10 +3278,10 @@ evbuffer_ptr может представлять любую позицию от 
 
 **Результат:** 0 в случае успеха или -1 в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_ptr_set`](../net.lm2#L10622):**
 
 ```lm2
-net\event\libevent\evbuffer_ptr_set(buffer := input_buffer; ptr := input_ptr; position := input_position; how := input_how)
+net\event\libevent\evbuffer_ptr_set(input_buffer input_ptr input_position input_how)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3292,10 +3294,10 @@ net\event\libevent\evbuffer_ptr_set(buffer := input_buffer; ptr := input_ptr; po
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `struct evbuffer *` | evbuffer, чтобы сделать непрерывным |
-| `size` | `ev_ssize_t` | количество byte, которые необходимо сделать непрерывными, или -1, чтобы сделать весь buffer непрерывным. |
+| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer, чтобы сделать непрерывным |
+| `size` | `c.ev_ssize_t` | количество byte, которые необходимо сделать непрерывными, или -1, чтобы сделать весь buffer непрерывным. |
 
 ```c
 EVENT2_EXPORT_SYMBOL unsigned char * evbuffer_pullup ( struct evbuffer * buf , ev_ssize_t size )
@@ -3305,10 +3307,10 @@ EVENT2_EXPORT_SYMBOL unsigned char * evbuffer_pullup ( struct evbuffer * buf , e
 
 **Результат:** pointer на непрерывный array memory или NULL, если размер параметра запрашивает больше данных, чем присутствует в buffer.
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_pullup`](../net.lm2#L10189):**
 
 ```lm2
-net\event\libevent\evbuffer_pullup(buf := input_buf; size := input_size)
+net\event\libevent\evbuffer_pullup(input_buf input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3321,10 +3323,10 @@ net\event\libevent\evbuffer_pullup(buf := input_buf; size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `struct evbuffer *` | evbuffer для хранения результата |
-| `fd` | `evutil_socket_t` | file descriptor для чтения |
+| `buffer` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer для хранения результата |
+| `fd` | `c.evutil_socket_t` | file descriptor для чтения |
 | `howmuch` | `int` | количество byte, которые необходимо прочитать. Если заданное число отрицательное или превышает максимальное количество byte за одно чтение, будет прочитано столько byte, сколько возможно. |
 
 ```c
@@ -3339,10 +3341,10 @@ TODO(niels): должна ли эта function возвращать ev_ssize_t �
 
 см.: evbuffer_write()
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_read`](../net.lm2#L10484):**
 
 ```lm2
-net\event\libevent\evbuffer_read(buffer := input_buffer; fd := input_fd; howmuch := input_howmuch)
+net\event\libevent\evbuffer_read(input_buffer input_fd input_howmuch)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3355,9 +3357,9 @@ net\event\libevent\evbuffer_read(buffer := input_buffer; fd := input_fd; howmuch
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `struct evbuffer *` | evbuffer для чтения |
+| `buffer` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer для чтения |
 
 ```c
 EVENT2_EXPORT_SYMBOL char * evbuffer_readline ( struct evbuffer * buffer )
@@ -3372,10 +3374,10 @@ EVENT2_EXPORT_SYMBOL char * evbuffer_readline ( struct evbuffer * buffer )
 
 устарела: эта function признана устаревшей, поскольку ее поведение некорректно практически для любого протокола, а также потому, что она полностью включена в состав evbuffer_readln().
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_readline`](../net.lm2#L8528):**
 
 ```lm2
-net\event\libevent\evbuffer_readline(buffer := input_buffer)
+net\event\libevent\evbuffer_readline(input_buffer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3388,11 +3390,11 @@ net\event\libevent\evbuffer_readline(buffer := input_buffer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `struct evbuffer *` | evbuffer для чтения |
-| `n_read_out` | `size_t *` | если не NULL, указывает на size_t, для которого установлено количество символов в возвращаемой string.  Это полезно для string, которые могут содержать символы NUL. |
-| `eol_style` | `enum evbuffer_eol_style` | стиль окончания строки, который нужно использовать. |
+| `buffer` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer для чтения |
+| `n_read_out` | `@size_t` | если не NULL, указывает на size_t, для которого установлено количество символов в возвращаемой string.  Это полезно для string, которые могут содержать символы NUL. |
+| `eol_style` | `c.lmx_network_extra_libevent_enum_evbuffer_eol_style_353d327aeb` | стиль окончания строки, который нужно использовать. |
 
 ```c
 EVENT2_EXPORT_SYMBOL char * evbuffer_readln ( struct evbuffer * buffer , size_t * n_read_out , enum evbuffer_eol_style eol_style )
@@ -3404,10 +3406,10 @@ EVENT2_EXPORT_SYMBOL char * evbuffer_readln ( struct evbuffer * buffer , size_t 
 
 **Результат:** pointer на одну строку или NULL, если произошла ошибка
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_readln`](../net.lm2#L10940):**
 
 ```lm2
-net\event\libevent\evbuffer_readln(buffer := input_buffer; n_read_out := input_n_read_out; eol_style := input_eol_style)
+net\event\libevent\evbuffer_readln(input_buffer input_n_read_out input_eol_style)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3420,10 +3422,10 @@ net\event\libevent\evbuffer_readln(buffer := input_buffer; n_read_out := input_n
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `struct evbuffer *` | evbuffer, из которого нужно читать |
-| `data` | `void *` | buffer назначения для хранения результата |
+| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer, из которого нужно читать |
+| `data` | `@` | buffer назначения для хранения результата |
 | `datlen` | `size_t` | максимальный размер buffer назначения |
 
 ```c
@@ -3438,10 +3440,10 @@ EVENT2_EXPORT_SYMBOL int evbuffer_remove ( struct evbuffer * buf , void * data ,
 
 **Результат:** количество прочитанных byte или -1, если мы не можем очистить buffer.
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_remove`](../net.lm2#L10856):**
 
 ```lm2
-net\event\libevent\evbuffer_remove(buf := input_buf; data := input_data; datlen := input_datlen)
+net\event\libevent\evbuffer_remove(input_buf input_data input_datlen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3454,10 +3456,10 @@ net\event\libevent\evbuffer_remove(buf := input_buf; data := input_data; datlen 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `struct evbuffer *` | evbuffer, из которого нужно читать |
-| `dst` | `struct evbuffer *` | целевой evbuffer для сохранения результата |
+| `src` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer, из которого нужно читать |
+| `dst` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | целевой evbuffer для сохранения результата |
 | `datlen` | `size_t` | максимальное количество byte для передачи |
 
 ```c
@@ -3472,10 +3474,10 @@ XXXX должен вернуть ev_ssize_t.
 
 **Результат:** количество прочитанных byte
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_remove_buffer`](../net.lm2#L10678):**
 
 ```lm2
-net\event\libevent\evbuffer_remove_buffer(src := input_src; dst := input_dst; datlen := input_datlen)
+net\event\libevent\evbuffer_remove_buffer(input_src input_dst input_datlen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3488,11 +3490,11 @@ net\event\libevent\evbuffer_remove_buffer(src := input_src; dst := input_dst; da
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `struct evbuffer *` | Параметр исходного C-объявления. |
-| `cb` | `evbuffer_cb_func` | Параметр исходного C-объявления. |
-| `cbarg` | `void *` | Параметр исходного C-объявления. |
+| `buffer` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
+| `cb` | `c.evbuffer_cb_func` | — |
+| `cbarg` | `@` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_remove_cb ( struct evbuffer * buffer , evbuffer_cb_func cb , void * cbarg )
@@ -3502,10 +3504,10 @@ EVENT2_EXPORT_SYMBOL int evbuffer_remove_cb ( struct evbuffer * buffer , evbuffe
 
 **Результат:** 0, если callback был удален, или -1, если соответствующий callback не найден.
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_remove_cb`](../net.lm2#L10420):**
 
 ```lm2
-net\event\libevent\evbuffer_remove_cb(buffer := input_buffer; cb := input_cb; cbarg := input_cbarg)
+net\event\libevent\evbuffer_remove_cb(input_buffer input_cb input_cbarg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3518,10 +3520,10 @@ net\event\libevent\evbuffer_remove_cb(buffer := input_buffer; cb := input_cb; cb
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `struct evbuffer *` | Параметр исходного C-объявления. |
-| `ent` | `struct evbuffer_cb_entry *` | Параметр исходного C-объявления. |
+| `buffer` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
+| `ent` | `c.lmx_network_extra_libevent_struct_evbuffer_cb_entry_716eb601f5` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_remove_cb_entry ( struct evbuffer * buffer , struct evbuffer_cb_entry * ent )
@@ -3533,10 +3535,10 @@ EVENT2_EXPORT_SYMBOL int evbuffer_remove_cb_entry ( struct evbuffer * buffer , s
 
 **Результат:** 0, если callback был удален, или -1, если соответствующий callback не найден.
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_remove_cb_entry`](../net.lm2#L10784):**
 
 ```lm2
-net\event\libevent\evbuffer_remove_cb_entry(buffer := input_buffer; ent := input_ent)
+net\event\libevent\evbuffer_remove_cb_entry(input_buffer input_ent)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3549,11 +3551,11 @@ net\event\libevent\evbuffer_remove_cb_entry(buffer := input_buffer; ent := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `struct evbuffer *` | evbuffer, в котором резервируется пространство. |
-| `size` | `ev_ssize_t` | как минимум, сколько места освободить.  Общая длина экстентов может превышать запрошенную длину. |
-| `vec` | `struct evbuffer_iovec *` | array из одной или нескольких structure evbuffer_iovec для хранения pointer на зарезервированные области memory. |
+| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer, в котором резервируется пространство. |
+| `size` | `c.ev_ssize_t` | как минимум, сколько места освободить.  Общая длина экстентов может превышать запрошенную длину. |
+| `vec` | `c.lmx_network_extra_libevent_struct_evbuffer_iovec_78e867aef4` | array из одной или нескольких structure evbuffer_iovec для хранения pointer на зарезервированные области memory. |
 | `n_vec` | `int` | Длина array vec.  Должно быть как минимум 1; 2 , это более эффективно. |
 
 ```c
@@ -3577,10 +3579,10 @@ EVENT2_EXPORT_SYMBOL int evbuffer_reserve_space ( struct evbuffer * buf , ev_ssi
 
 см.: evbuffer_commit_space()
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_reserve_space`](../net.lm2#L10149):**
 
 ```lm2
-net\event\libevent\evbuffer_reserve_space(buf := input_buf; size := input_size; vec := input_vec; n_vec := input_n_vec)
+net\event\libevent\evbuffer_reserve_space(input_buf input_size input_vec input_n_vec)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3593,12 +3595,12 @@ net\event\libevent\evbuffer_reserve_space(buf := input_buf; size := input_size; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `struct evbuffer *` | evbuffer для поиска |
-| `what` | `const char *` | string, которую нужно найти |
+| `buffer` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer для поиска |
+| `what` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | string, которую нужно найти |
 | `len` | `size_t` | длина string поиска |
-| `start` | `const struct evbuffer_ptr *` | NULL или pointer на действительную структуру evbuffer_ptr. |
+| `start` | `c.lmx_network_extra_libevent_readonly_struct_evbuffer_ptr_b80411bcc6` | NULL или pointer на действительную структуру evbuffer_ptr. |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evbuffer_ptr evbuffer_search ( struct evbuffer * buffer , const char * what , size_t len , const struct evbuffer_ptr * start )
@@ -3608,10 +3610,10 @@ EVENT2_EXPORT_SYMBOL struct evbuffer_ptr evbuffer_search ( struct evbuffer * buf
 
 **Результат:** структура evbuffer_ptr, field 'pos' которой имеет offset первого вхождения string в buffer после 'start'.  field 'pos' результата равно -1, если string не найдена.
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_search`](../net.lm2#L10754):**
 
 ```lm2
-net\event\libevent\evbuffer_search(buffer := input_buffer; what := input_what; len := input_len; start := input_start)
+net\event\libevent\evbuffer_search(input_buffer input_what input_len input_start)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3624,12 +3626,12 @@ net\event\libevent\evbuffer_search(buffer := input_buffer; what := input_what; l
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `struct evbuffer *` | evbuffer для поиска |
-| `start` | `struct evbuffer_ptr *` | NULL или pointer на действительную структуру evbuffer_ptr, с которой следует начать поиск. |
-| `eol_len_out` | `size_t *` | Если это не NULL, указанное значение будет установлено равным длине строки конца строки. |
-| `eol_style` | `enum evbuffer_eol_style` | Тип EOL, который нужно искать; см. evbuffer_readln() для получения дополнительной информации. |
+| `buffer` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer для поиска |
+| `start` | `c.lmx_network_extra_libevent_struct_evbuffer_ptr_6eeb2f9d34` | NULL или pointer на действительную структуру evbuffer_ptr, с которой следует начать поиск. |
+| `eol_len_out` | `@size_t` | Если это не NULL, указанное значение будет установлено равным длине строки конца строки. |
+| `eol_style` | `c.lmx_network_extra_libevent_enum_evbuffer_eol_style_353d327aeb` | Тип EOL, который нужно искать; см. evbuffer_readln() для получения дополнительной информации. |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evbuffer_ptr evbuffer_search_eol ( struct evbuffer * buffer , struct evbuffer_ptr * start , size_t * eol_len_out , enum evbuffer_eol_style eol_style )
@@ -3639,10 +3641,10 @@ EVENT2_EXPORT_SYMBOL struct evbuffer_ptr evbuffer_search_eol ( struct evbuffer *
 
 **Результат:** структура evbuffer_ptr, field 'pos' которой имеет offset первого вхождения EOL в buffer после 'start'.  field 'pos' результата равно -1, если string не найдена.
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_search_eol`](../net.lm2#L10503):**
 
 ```lm2
-net\event\libevent\evbuffer_search_eol(buffer := input_buffer; start := input_start; eol_len_out := input_eol_len_out; eol_style := input_eol_style)
+net\event\libevent\evbuffer_search_eol(input_buffer input_start input_eol_len_out input_eol_style)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3655,13 +3657,13 @@ net\event\libevent\evbuffer_search_eol(buffer := input_buffer; start := input_st
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `struct evbuffer *` | evbuffer для поиска |
-| `what` | `const char *` | string, которую нужно найти |
+| `buffer` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer для поиска |
+| `what` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | string, которую нужно найти |
 | `len` | `size_t` | длина string поиска |
-| `start` | `const struct evbuffer_ptr *` | NULL или pointer на действительную структуру evbuffer_ptr, указывающую, с чего нам следует начать поиск. |
-| `end` | `const struct evbuffer_ptr *` | NULL или pointer на действительную структуру evbuffer_ptr, указывающую, где нам следует прекратить поиск. |
+| `start` | `c.lmx_network_extra_libevent_readonly_struct_evbuffer_ptr_b80411bcc6` | NULL или pointer на действительную структуру evbuffer_ptr, указывающую, с чего нам следует начать поиск. |
+| `end` | `c.lmx_network_extra_libevent_readonly_struct_evbuffer_ptr_b80411bcc6` | NULL или pointer на действительную структуру evbuffer_ptr, указывающую, где нам следует прекратить поиск. |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evbuffer_ptr evbuffer_search_range ( struct evbuffer * buffer , const char * what , size_t len , const struct evbuffer_ptr * start , const struct evbuffer_ptr * end )
@@ -3671,10 +3673,10 @@ EVENT2_EXPORT_SYMBOL struct evbuffer_ptr evbuffer_search_range ( struct evbuffer
 
 **Результат:** структура evbuffer_ptr, field 'pos' которой имеет offset первого вхождения string в buffer после 'start'.  field 'pos' результата равно -1, если string не найдена.
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_search_range`](../net.lm2#L10735):**
 
 ```lm2
-net\event\libevent\evbuffer_search_range(buffer := input_buffer; what := input_what; len := input_len; start := input_start; end := input_end)
+net\event\libevent\evbuffer_search_range(input_buffer input_what input_len input_start input_end)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3687,10 +3689,10 @@ net\event\libevent\evbuffer_search_range(buffer := input_buffer; what := input_w
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `struct evbuffer *` | Параметр исходного C-объявления. |
-| `flags` | `ev_uint64_t` | Один или несколько вариантов EVBUFFER_FLAG_* |
+| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
+| `flags` | `c.ev_uint64_t` | Один или несколько вариантов EVBUFFER_FLAG_* |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_set_flags ( struct evbuffer * buf , ev_uint64_t flags )
@@ -3700,10 +3702,10 @@ EVENT2_EXPORT_SYMBOL int evbuffer_set_flags ( struct evbuffer * buf , ev_uint64_
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_set_flags`](../net.lm2#L10378):**
 
 ```lm2
-net\event\libevent\evbuffer_set_flags(buf := input_buf; flags := input_flags)
+net\event\libevent\evbuffer_set_flags(input_buf input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3716,11 +3718,11 @@ net\event\libevent\evbuffer_set_flags(buf := input_buf; flags := input_flags)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `struct evbuffer *` | evbuffer для мониторинга |
-| `cb` | `evbuffer_cb` | callback, вызываемая при изменении evbuffer, или NULL для удаления всех callback. |
-| `cbarg` | `void *` | argument, который будет предоставлен callback |
+| `buffer` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer для мониторинга |
+| `cb` | `c.evbuffer_cb` | callback, вызываемая при изменении evbuffer, или NULL для удаления всех callback. |
+| `cbarg` | `@` | argument, который будет предоставлен callback |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_setcb ( struct evbuffer * buffer , evbuffer_cb cb , void * cbarg )
@@ -3734,10 +3736,10 @@ EVENT2_EXPORT_SYMBOL int evbuffer_setcb ( struct evbuffer * buffer , evbuffer_cb
 
 устарела: эта function устарела, поскольку она очищает все предыдущие callback, установленные в evbuffer, что может привести к путанице в поведении, если несколько частей кода хотят добавить свои собственные callback в buffer.  Вместо этого используйте evbuffer_add(), evbuffer_del(),  и evbuffer_setflags() для управления собственными callback evbuffer, не мешая callback, установленным другими.
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_setcb`](../net.lm2#L10437):**
 
 ```lm2
-net\event\libevent\evbuffer_setcb(buffer := input_buffer; cb := input_cb; cbarg := input_cbarg)
+net\event\libevent\evbuffer_setcb(input_buffer input_cb input_cbarg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3750,9 +3752,9 @@ net\event\libevent\evbuffer_setcb(buffer := input_buffer; cb := input_cb; cbarg 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `struct evbuffer *` | buffer для размораживания |
+| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | buffer для размораживания |
 | `at_front` | `int` | Если это правда, мы размораживаем переднюю часть buffer.  Если false, мы размораживаем заднюю часть. |
 
 ```c
@@ -3763,10 +3765,10 @@ EVENT2_EXPORT_SYMBOL int evbuffer_unfreeze ( struct evbuffer * buf , int at_fron
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_unfreeze`](../net.lm2#L10807):**
 
 ```lm2
-net\event\libevent\evbuffer_unfreeze(buf := input_buf; at_front := input_at_front)
+net\event\libevent\evbuffer_unfreeze(input_buf input_at_front)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3779,9 +3781,9 @@ net\event\libevent\evbuffer_unfreeze(buf := input_buf; at_front := input_at_fron
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `struct evbuffer *` | Параметр исходного C-объявления. |
+| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evbuffer_unlock ( struct evbuffer * buf )
@@ -3791,10 +3793,10 @@ EVENT2_EXPORT_SYMBOL void evbuffer_unlock ( struct evbuffer * buf )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_unlock`](../net.lm2#L8517):**
 
 ```lm2
-net\event\libevent\evbuffer_unlock(buf := input_buf)
+net\event\libevent\evbuffer_unlock(input_buf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3807,10 +3809,10 @@ net\event\libevent\evbuffer_unlock(buf := input_buf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `struct evbuffer *` | evbuffer будет записан и очищен |
-| `fd` | `evutil_socket_t` | file descriptor, в который нужно записать |
+| `buffer` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer будет записан и очищен |
+| `fd` | `c.evutil_socket_t` | file descriptor, в который нужно записать |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_write ( struct evbuffer * buffer , evutil_socket_t fd )
@@ -3824,10 +3826,10 @@ EVENT2_EXPORT_SYMBOL int evbuffer_write ( struct evbuffer * buffer , evutil_sock
 
 см.: evbuffer_read()
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_write`](../net.lm2#L10467):**
 
 ```lm2
-net\event\libevent\evbuffer_write(buffer := input_buffer; fd := input_fd)
+net\event\libevent\evbuffer_write(input_buffer input_fd)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3840,11 +3842,11 @@ net\event\libevent\evbuffer_write(buffer := input_buffer; fd := input_fd)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `struct evbuffer *` | evbuffer будет записан и очищен |
-| `fd` | `evutil_socket_t` | file descriptor, в который нужно записать |
-| `howmuch` | `ev_ssize_t` | максимально допустимое количество byte для записи или -1, чтобы записать как можно больше byte. |
+| `buffer` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer будет записан и очищен |
+| `fd` | `c.evutil_socket_t` | file descriptor, в который нужно записать |
+| `howmuch` | `c.ev_ssize_t` | максимально допустимое количество byte для записи или -1, чтобы записать как можно больше byte. |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_write_atmost ( struct evbuffer * buffer , evutil_socket_t fd , ev_ssize_t howmuch )
@@ -3858,10 +3860,10 @@ EVENT2_EXPORT_SYMBOL int evbuffer_write_atmost ( struct evbuffer * buffer , evut
 
 см.: evbuffer_read()
 
-**Форма вызова:**
+**Форма вызова [`evbuffer_write_atmost`](../net.lm2#L10453):**
 
 ```lm2
-net\event\libevent\evbuffer_write_atmost(buffer := input_buffer; fd := input_fd; howmuch := input_howmuch)
+net\event\libevent\evbuffer_write_atmost(input_buffer input_fd input_howmuch)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3874,9 +3876,9 @@ net\event\libevent\evbuffer_write_atmost(buffer := input_buffer; fd := input_fd;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lev` | `struct evconnlistener *` | Параметр исходного C-объявления. |
+| `lev` | `c.lmx_network_extra_libevent_struct_evconnlistener_8432595d72` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evconnlistener_disable ( struct evconnlistener * lev )
@@ -3886,10 +3888,10 @@ EVENT2_EXPORT_SYMBOL int evconnlistener_disable ( struct evconnlistener * lev )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evconnlistener_disable`](../net.lm2#L8612):**
 
 ```lm2
-net\event\libevent\evconnlistener_disable(lev := input_lev)
+net\event\libevent\evconnlistener_disable(input_lev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3902,9 +3904,9 @@ net\event\libevent\evconnlistener_disable(lev := input_lev)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lev` | `struct evconnlistener *` | Параметр исходного C-объявления. |
+| `lev` | `c.lmx_network_extra_libevent_struct_evconnlistener_8432595d72` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evconnlistener_enable ( struct evconnlistener * lev )
@@ -3914,10 +3916,10 @@ EVENT2_EXPORT_SYMBOL int evconnlistener_enable ( struct evconnlistener * lev )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evconnlistener_enable`](../net.lm2#L8618):**
 
 ```lm2
-net\event\libevent\evconnlistener_enable(lev := input_lev)
+net\event\libevent\evconnlistener_enable(input_lev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3930,9 +3932,9 @@ net\event\libevent\evconnlistener_enable(lev := input_lev)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lev` | `struct evconnlistener *` | Параметр исходного C-объявления. |
+| `lev` | `c.lmx_network_extra_libevent_struct_evconnlistener_8432595d72` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evconnlistener_free ( struct evconnlistener * lev )
@@ -3942,10 +3944,10 @@ EVENT2_EXPORT_SYMBOL void evconnlistener_free ( struct evconnlistener * lev )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evconnlistener_free`](../net.lm2#L8627):**
 
 ```lm2
-net\event\libevent\evconnlistener_free(lev := input_lev)
+net\event\libevent\evconnlistener_free(input_lev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3958,9 +3960,9 @@ net\event\libevent\evconnlistener_free(lev := input_lev)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lev` | `struct evconnlistener *` | Параметр исходного C-объявления. |
+| `lev` | `c.lmx_network_extra_libevent_struct_evconnlistener_8432595d72` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct event_base * evconnlistener_get_base ( struct evconnlistener * lev )
@@ -3970,10 +3972,10 @@ EVENT2_EXPORT_SYMBOL struct event_base * evconnlistener_get_base ( struct evconn
 
 **Native result:** `struct event_base *`.
 
-**Форма вызова:**
+**Форма вызова [`evconnlistener_get_base`](../net.lm2#L8602):**
 
 ```lm2
-net\event\libevent\evconnlistener_get_base(lev := input_lev)
+net\event\libevent\evconnlistener_get_base(input_lev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3986,9 +3988,9 @@ net\event\libevent\evconnlistener_get_base(lev := input_lev)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lev` | `struct evconnlistener *` | Параметр исходного C-объявления. |
+| `lev` | `c.lmx_network_extra_libevent_struct_evconnlistener_8432595d72` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL evutil_socket_t evconnlistener_get_fd ( struct evconnlistener * lev )
@@ -3998,10 +4000,10 @@ EVENT2_EXPORT_SYMBOL evutil_socket_t evconnlistener_get_fd ( struct evconnlisten
 
 **Native result:** `evutil_socket_t`.
 
-**Форма вызова:**
+**Форма вызова [`evconnlistener_get_fd`](../net.lm2#L8592):**
 
 ```lm2
-net\event\libevent\evconnlistener_get_fd(lev := input_lev)
+net\event\libevent\evconnlistener_get_fd(input_lev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4014,14 +4016,14 @@ net\event\libevent\evconnlistener_get_fd(lev := input_lev)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct event_base *` | База событий, с которой можно связать прослушиватель. |
-| `cb` | `evconnlistener_cb` | callback, который будет вызываться при поступлении нового соединения.  Если callback — NULL, прослушиватель будет считаться отключенным до тех пор, пока callback не будет установлен. |
-| `ptr` | `void *` | Предоставленный пользователем pointer для callback. |
+| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | База событий, с которой можно связать прослушиватель. |
+| `cb` | `c.evconnlistener_cb` | callback, который будет вызываться при поступлении нового соединения.  Если callback — NULL, прослушиватель будет считаться отключенным до тех пор, пока callback не будет установлен. |
+| `ptr` | `@` | Предоставленный пользователем pointer для callback. |
 | `flags` | `unsigned` | Любое количество flag LEV_OPT_*. |
 | `backlog` | `int` | Передается в вызов Listen() для определения длины допустимого отставания соединения.  Установите значение -1 для разумного значения по умолчанию. Установите значение 0, если socket уже прослушивает. |
-| `fd` | `evutil_socket_t` | file descriptor для прослушивания.  Это должен быть неблокирующий file descriptor, и он уже должен быть привязан к соответствующему порту и адресу. |
+| `fd` | `c.evutil_socket_t` | file descriptor для прослушивания.  Это должен быть неблокирующий file descriptor, и он уже должен быть привязан к соответствующему порту и адресу. |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evconnlistener * evconnlistener_new ( struct event_base * base , evconnlistener_cb cb , void * ptr , unsigned flags , int backlog , evutil_socket_t fd )
@@ -4031,10 +4033,10 @@ EVENT2_EXPORT_SYMBOL struct evconnlistener * evconnlistener_new ( struct event_b
 
 **Native result:** `struct evconnlistener *`.
 
-**Форма вызова:**
+**Форма вызова [`evconnlistener_new`](../net.lm2#L11631):**
 
 ```lm2
-net\event\libevent\evconnlistener_new(base := input_base; cb := input_cb; ptr := input_ptr; flags := input_flags; backlog := input_backlog; fd := input_fd)
+net\event\libevent\evconnlistener_new(input_base input_cb input_ptr input_flags input_backlog input_fd)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4047,14 +4049,14 @@ net\event\libevent\evconnlistener_new(base := input_base; cb := input_cb; ptr :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct event_base *` | База событий, с которой можно связать прослушиватель. |
-| `cb` | `evconnlistener_cb` | callback, который будет вызываться при поступлении нового соединения. Если callback — NULL, прослушиватель будет считаться отключенным до тех пор, пока callback не будет установлен. |
-| `ptr` | `void *` | Предоставленный пользователем pointer для callback. |
+| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | База событий, с которой можно связать прослушиватель. |
+| `cb` | `c.evconnlistener_cb` | callback, который будет вызываться при поступлении нового соединения. Если callback — NULL, прослушиватель будет считаться отключенным до тех пор, пока callback не будет установлен. |
+| `ptr` | `@` | Предоставленный пользователем pointer для callback. |
 | `flags` | `unsigned` | Любое количество flag LEV_OPT_*. |
 | `backlog` | `int` | Передается в вызов Listen() для определения длины допустимого отставания соединения.  Установите значение -1 для разумного значения по умолчанию. |
-| `sa` | `const struct sockaddr *` | Параметр исходного C-объявления. |
+| `sa` | `c.lmx_network_extra_libevent_readonly_struct_sockaddr_d827372134` | — |
 | `socklen` | `int` | Длина адреса. |
 
 ```c
@@ -4065,10 +4067,10 @@ EVENT2_EXPORT_SYMBOL struct evconnlistener * evconnlistener_new_bind ( struct ev
 
 **Native result:** `struct evconnlistener *`.
 
-**Форма вызова:**
+**Форма вызова [`evconnlistener_new_bind`](../net.lm2#L11494):**
 
 ```lm2
-net\event\libevent\evconnlistener_new_bind(base := input_base; cb := input_cb; ptr := input_ptr; flags := input_flags; backlog := input_backlog; sa := input_sa; socklen := input_socklen)
+net\event\libevent\evconnlistener_new_bind(input_base input_cb input_ptr input_flags input_backlog input_sa input_socklen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4081,11 +4083,11 @@ net\event\libevent\evconnlistener_new_bind(base := input_base; cb := input_cb; p
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lev` | `struct evconnlistener *` | Параметр исходного C-объявления. |
-| `cb` | `evconnlistener_cb` | Параметр исходного C-объявления. |
-| `arg` | `void *` | Параметр исходного C-объявления. |
+| `lev` | `c.lmx_network_extra_libevent_struct_evconnlistener_8432595d72` | — |
+| `cb` | `c.evconnlistener_cb` | — |
+| `arg` | `@` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evconnlistener_set_cb ( struct evconnlistener * lev , evconnlistener_cb cb , void * arg )
@@ -4095,10 +4097,10 @@ EVENT2_EXPORT_SYMBOL void evconnlistener_set_cb ( struct evconnlistener * lev , 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evconnlistener_set_cb`](../net.lm2#L10995):**
 
 ```lm2
-net\event\libevent\evconnlistener_set_cb(lev := input_lev; cb := input_cb; arg := input_arg)
+net\event\libevent\evconnlistener_set_cb(input_lev input_cb input_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4111,10 +4113,10 @@ net\event\libevent\evconnlistener_set_cb(lev := input_lev; cb := input_cb; arg :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lev` | `struct evconnlistener *` | Параметр исходного C-объявления. |
-| `errorcb` | `evconnlistener_errorcb` | Параметр исходного C-объявления. |
+| `lev` | `c.lmx_network_extra_libevent_struct_evconnlistener_8432595d72` | — |
+| `errorcb` | `c.evconnlistener_errorcb` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evconnlistener_set_error_cb ( struct evconnlistener * lev , evconnlistener_errorcb errorcb )
@@ -4124,10 +4126,10 @@ EVENT2_EXPORT_SYMBOL void evconnlistener_set_error_cb ( struct evconnlistener * 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evconnlistener_set_error_cb`](../net.lm2#L11007):**
 
 ```lm2
-net\event\libevent\evconnlistener_set_error_cb(lev := input_lev; errorcb := input_errorcb)
+net\event\libevent\evconnlistener_set_error_cb(input_lev input_errorcb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4140,12 +4142,12 @@ net\event\libevent\evconnlistener_set_error_cb(lev := input_lev; errorcb := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `socket` | `evutil_socket_t` | Параметр исходного C-объявления. |
-| `flags` | `int` | Параметр исходного C-объявления. |
-| `callback` | `evdns_request_callback_fn_type` | Параметр исходного C-объявления. |
-| `user_data` | `void *` | Параметр исходного C-объявления. |
+| `socket` | `c.evutil_socket_t` | — |
+| `flags` | `int` | — |
+| `callback` | `c.evdns_request_callback_fn_type` | — |
+| `user_data` | `@` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evdns_server_port * evdns_add_server_port ( evutil_socket_t socket , int flags , evdns_request_callback_fn_type callback , void * user_data )
@@ -4157,10 +4159,10 @@ EVENT2_EXPORT_SYMBOL struct evdns_server_port * evdns_add_server_port ( evutil_s
 
 устарела: эта function устарела, поскольку она не позволяет вызывающему объекту указать, какой even_base он использует.  Рекомендуемая function — evdns_add_server_port_with_base().
 
-**Форма вызова:**
+**Форма вызова [`evdns_add_server_port`](../net.lm2#L9358):**
 
 ```lm2
-net\event\libevent\evdns_add_server_port(socket := input_socket; flags := input_flags; callback := input_callback; user_data := input_user_data)
+net\event\libevent\evdns_add_server_port(input_socket input_flags input_callback input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4173,13 +4175,13 @@ net\event\libevent\evdns_add_server_port(socket := input_socket; flags := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct event_base *` | База событий для обработки событий для порта сервера. |
-| `socket` | `evutil_socket_t` | socket UDP для приема запросов DNS. |
+| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | База событий для обработки событий для порта сервера. |
+| `socket` | `c.evutil_socket_t` | socket UDP для приема запросов DNS. |
 | `flags` | `int` | Пока всегда 0. |
-| `callback` | `evdns_request_callback_fn_type` | function, вызываемая всякий раз, когда мы получаем запрос DNS в socket. |
-| `user_data` | `void *` | Данные для передачи в callback. |
+| `callback` | `c.evdns_request_callback_fn_type` | function, вызываемая всякий раз, когда мы получаем запрос DNS в socket. |
+| `user_data` | `@` | Данные для передачи в callback. |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evdns_server_port * evdns_add_server_port_with_base ( struct event_base * base , evutil_socket_t socket , int flags , evdns_request_callback_fn_type callback , void * user_data )
@@ -4191,10 +4193,10 @@ EVENT2_EXPORT_SYMBOL struct evdns_server_port * evdns_add_server_port_with_base 
 
 **Результат:** structure evdns_server_port для этого порта сервера или NULL, если произошла ошибка.
 
-**Форма вызова:**
+**Форма вызова [`evdns_add_server_port_with_base`](../net.lm2#L11587):**
 
 ```lm2
-net\event\libevent\evdns_add_server_port_with_base(base := input_base; socket := input_socket; flags := input_flags; callback := input_callback; user_data := input_user_data)
+net\event\libevent\evdns_add_server_port_with_base(input_base input_socket input_flags input_callback input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4207,9 +4209,9 @@ net\event\libevent\evdns_add_server_port_with_base(base := input_base; socket :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct evdns_base *` | Параметр исходного C-объявления. |
+| `base` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evdns_base_clear_host_addresses ( struct evdns_base * base )
@@ -4219,10 +4221,10 @@ EVENT2_EXPORT_SYMBOL void evdns_base_clear_host_addresses ( struct evdns_base * 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evdns_base_clear_host_addresses`](../net.lm2#L8674):**
 
 ```lm2
-net\event\libevent\evdns_base_clear_host_addresses(base := input_base)
+net\event\libevent\evdns_base_clear_host_addresses(input_base)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4235,9 +4237,9 @@ net\event\libevent\evdns_base_clear_host_addresses(base := input_base)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct evdns_base *` | evdns_base, к которому можно применить эту операцию |
+| `base` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | evdns_base, к которому можно применить эту операцию |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_base_clear_nameservers_and_suspend ( struct evdns_base * base )
@@ -4253,10 +4255,10 @@ Resolves не обязательно будет повторяться до те
 
 см.: evdns_base_resume()
 
-**Форма вызова:**
+**Форма вызова [`evdns_base_clear_nameservers_and_suspend`](../net.lm2#L8650):**
 
 ```lm2
-net\event\libevent\evdns_base_clear_nameservers_and_suspend(base := input_base)
+net\event\libevent\evdns_base_clear_nameservers_and_suspend(input_base)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4269,9 +4271,9 @@ net\event\libevent\evdns_base_clear_nameservers_and_suspend(base := input_base)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct evdns_base *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_base_config_windows_nameservers ( struct evdns_base * )
@@ -4285,10 +4287,10 @@ EVENT2_EXPORT_SYMBOL int evdns_base_config_windows_nameservers ( struct evdns_ba
 
 см.: evdns_resolv_conf_parse()
 
-**Форма вызова:**
+**Форма вызова [`evdns_base_config_windows_nameservers`](../net.lm2#L8639):**
 
 ```lm2
-net\event\libevent\evdns_base_config_windows_nameservers(arg1 := input_arg1)
+net\event\libevent\evdns_base_config_windows_nameservers(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4301,9 +4303,9 @@ net\event\libevent\evdns_base_config_windows_nameservers(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct evdns_base *` | evdns_base, к которому можно применить эту операцию |
+| `base` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | evdns_base, к которому можно применить эту операцию |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_base_count_nameservers ( struct evdns_base * base )
@@ -4319,10 +4321,10 @@ EVENT2_EXPORT_SYMBOL int evdns_base_count_nameservers ( struct evdns_base * base
 
 см.: evdns_base_nameserver_add()
 
-**Форма вызова:**
+**Форма вызова [`evdns_base_count_nameservers`](../net.lm2#L8657):**
 
 ```lm2
-net\event\libevent\evdns_base_count_nameservers(base := input_base)
+net\event\libevent\evdns_base_count_nameservers(input_base)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4335,9 +4337,9 @@ net\event\libevent\evdns_base_count_nameservers(base := input_base)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct evdns_base *` | Параметр исходного C-объявления. |
+| `base` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | — |
 | `fail_requests` | `int` | если ноль, активные запросы будут прерваны; если ненулевое значение, активные запросы вернут DNS_ERR_SHUTDOWN. |
 
 ```c
@@ -4352,10 +4354,10 @@ EVENT2_EXPORT_SYMBOL void evdns_base_free ( struct evdns_base * base , int fail_
 
 см.: evdns_base_new()
 
-**Форма вызова:**
+**Форма вызова [`evdns_base_free`](../net.lm2#L11220):**
 
 ```lm2
-net\event\libevent\evdns_base_free(base := input_base; fail_requests := input_fail_requests)
+net\event\libevent\evdns_base_free(input_base input_fail_requests)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4368,12 +4370,12 @@ net\event\libevent\evdns_base_free(base := input_base; fail_requests := input_fa
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct evdns_base *` | evdns_base для проверки. |
+| `base` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | evdns_base для проверки. |
 | `idx` | `int` | index сервера имен, адрес которого требуется получить. |
-| `sa` | `struct sockaddr *` | Место для получения адреса сервера. |
-| `len` | `ev_socklen_t` | Количество byte, доступных в sa. |
+| `sa` | `c.lmx_network_extra_libevent_struct_sockaddr_0213275181` | Место для получения адреса сервера. |
+| `len` | `c.ev_socklen_t` | Количество byte, доступных в sa. |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_base_get_nameserver_addr ( struct evdns_base * base , int idx , struct sockaddr * sa , ev_socklen_t len )
@@ -4383,10 +4385,10 @@ EVENT2_EXPORT_SYMBOL int evdns_base_get_nameserver_addr ( struct evdns_base * ba
 
 **Результат:** количество byte, записанных в sa в случае успеха.  В случае ошибки возвращает -1, если idx больше количества настроенных серверов имен, или значение больше 'len', если len недостаточно велико.
 
-**Форма вызова:**
+**Форма вызова [`evdns_base_get_nameserver_addr`](../net.lm2#L11239):**
 
 ```lm2
-net\event\libevent\evdns_base_get_nameserver_addr(base := input_base; idx := input_idx; sa := input_sa; len := input_len)
+net\event\libevent\evdns_base_get_nameserver_addr(input_base input_idx input_sa input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4399,10 +4401,10 @@ net\event\libevent\evdns_base_get_nameserver_addr(base := input_base; idx := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct evdns_base *` | Параметр исходного C-объявления. |
-| `hosts_fname` | `const char *` | Параметр исходного C-объявления. |
+| `base` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | — |
+| `hosts_fname` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_base_load_hosts ( struct evdns_base * base , const char * hosts_fname )
@@ -4420,10 +4422,10 @@ EVENT2_EXPORT_SYMBOL int evdns_base_load_hosts ( struct evdns_base * base , cons
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evdns_base_load_hosts`](../net.lm2#L11086):**
 
 ```lm2
-net\event\libevent\evdns_base_load_hosts(base := input_base; hosts_fname := input_hosts_fname)
+net\event\libevent\evdns_base_load_hosts(input_base input_hosts_fname)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4436,10 +4438,10 @@ net\event\libevent\evdns_base_load_hosts(base := input_base; hosts_fname := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct evdns_base *` | evdns_base, к которому нужно добавить сервер имен |
-| `address` | `unsigned long int` | адрес IP в сетевом byte order |
+| `base` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | evdns_base, к которому нужно добавить сервер имен |
+| `address` | `c.lmx_network_extra_libevent_unsigned_long_int_c98ab2c49f` | адрес IP в сетевом byte order |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_base_nameserver_add ( struct evdns_base * base , unsigned long int address )
@@ -4456,10 +4458,10 @@ type адреса выбирается таким, чтобы он соотве�
 
 см.: evdns_base_nameserver_ip_add()
 
-**Форма вызова:**
+**Форма вызова [`evdns_base_nameserver_add`](../net.lm2#L11050):**
 
 ```lm2
-net\event\libevent\evdns_base_nameserver_add(base := input_base; address := input_address)
+net\event\libevent\evdns_base_nameserver_add(input_base input_address)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4472,10 +4474,10 @@ net\event\libevent\evdns_base_nameserver_add(base := input_base; address := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct evdns_base *` | evdns_base, к которому можно применить эту операцию |
-| `ip_as_string` | `const char *` | Параметр исходного C-объявления. |
+| `base` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | evdns_base, к которому можно применить эту операцию |
+| `ip_as_string` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_base_nameserver_ip_add ( struct evdns_base * base , const char * ip_as_string )
@@ -4498,10 +4500,10 @@ EVENT2_EXPORT_SYMBOL int evdns_base_nameserver_ip_add ( struct evdns_base * base
 
 см.: evdns_base_nameserver_add()
 
-**Форма вызова:**
+**Форма вызова [`evdns_base_nameserver_ip_add`](../net.lm2#L11099):**
 
 ```lm2
-net\event\libevent\evdns_base_nameserver_ip_add(base := input_base; ip_as_string := input_ip_as_string)
+net\event\libevent\evdns_base_nameserver_ip_add(input_base input_ip_as_string)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4514,12 +4516,12 @@ net\event\libevent\evdns_base_nameserver_ip_add(base := input_base; ip_as_string
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct evdns_base *` | Параметр исходного C-объявления. |
-| `sa` | `const struct sockaddr *` | Параметр исходного C-объявления. |
-| `len` | `ev_socklen_t` | Параметр исходного C-объявления. |
-| `flags` | `unsigned` | Параметр исходного C-объявления. |
+| `base` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | — |
+| `sa` | `c.lmx_network_extra_libevent_readonly_struct_sockaddr_d827372134` | — |
+| `len` | `c.ev_socklen_t` | — |
+| `flags` | `unsigned` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_base_nameserver_sockaddr_add ( struct evdns_base * base , const struct sockaddr * sa , ev_socklen_t len , unsigned flags )
@@ -4529,10 +4531,10 @@ EVENT2_EXPORT_SYMBOL int evdns_base_nameserver_sockaddr_add ( struct evdns_base 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evdns_base_nameserver_sockaddr_add`](../net.lm2#L11024):**
 
 ```lm2
-net\event\libevent\evdns_base_nameserver_sockaddr_add(base := input_base; sa := input_sa; len := input_len; flags := input_flags)
+net\event\libevent\evdns_base_nameserver_sockaddr_add(input_base input_sa input_len input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4545,10 +4547,10 @@ net\event\libevent\evdns_base_nameserver_sockaddr_add(base := input_base; sa := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `event_base` | `struct event_base *` | база событий для связи DNS-клиента с |
-| `initialize_nameservers` | `int` | Параметр исходного C-объявления. |
+| `event_base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | база событий для связи DNS-клиента с |
+| `initialize_nameservers` | `int` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evdns_base * evdns_base_new ( struct event_base * event_base , int initialize_nameservers )
@@ -4562,10 +4564,10 @@ EVENT2_EXPORT_SYMBOL struct evdns_base * evdns_base_new ( struct event_base * ev
 
 см.: evdns_base_free()
 
-**Форма вызова:**
+**Форма вызова [`evdns_base_new`](../net.lm2#L11858):**
 
 ```lm2
-net\event\libevent\evdns_base_new(event_base := input_event_base; initialize_nameservers := input_initialize_nameservers)
+net\event\libevent\evdns_base_new(input_event_base input_initialize_nameservers)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4578,11 +4580,11 @@ net\event\libevent\evdns_base_new(event_base := input_event_base; initialize_nam
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct evdns_base *` | evdns_base, к которому можно применить эту операцию |
+| `base` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | evdns_base, к которому можно применить эту операцию |
 | `flags` | `int` | любой из DNS_OPTION_NAMESERVERS\|DNS_OPTION_SEARCH\|DNS_OPTION_MISC\| DNS_OPTION_HOSTSFILE\|DNS_OPTIONS_ALL\|DNS_OPTION_NAMESERVERS_NO_DEFAULT |
-| `filename` | `const char * const` | путь к файлу resolv.conf |
+| `filename` | `c.lmx_network_extra_libevent_readonly_char_const_63a9287782` | путь к файлу resolv.conf |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_base_resolv_conf_parse ( struct evdns_base * base , int flags , const char * const filename )
@@ -4602,10 +4604,10 @@ parameter 'flags' определяет, какая информация анал
 
 см.: resolv.conf(3), evdns_config_windows_nameservers()
 
-**Форма вызова:**
+**Форма вызова [`evdns_base_resolv_conf_parse`](../net.lm2#L11256):**
 
 ```lm2
-net\event\libevent\evdns_base_resolv_conf_parse(base := input_base; flags := input_flags; filename := input_filename)
+net\event\libevent\evdns_base_resolv_conf_parse(input_base input_flags input_filename)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4618,13 +4620,13 @@ net\event\libevent\evdns_base_resolv_conf_parse(base := input_base; flags := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct evdns_base *` | evdns_base, к которому можно применить эту операцию |
-| `name` | `const char *` | имя хоста DNS |
+| `base` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | evdns_base, к которому можно применить эту операцию |
+| `name` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | имя хоста DNS |
 | `flags` | `int` | либо 0, либо DNS_QUERY_NO_SEARCH, чтобы отключить поиск по этому запросу. |
-| `callback` | `evdns_callback_type` | callback, вызываемая после завершения запроса |
-| `ptr` | `void *` | argument для передачи в callback |
+| `callback` | `c.evdns_callback_type` | callback, вызываемая после завершения запроса |
+| `ptr` | `@` | argument для передачи в callback |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evdns_request * evdns_base_resolve_ipv4 ( struct evdns_base * base , const char * name , int flags , evdns_callback_type callback , void * ptr )
@@ -4638,10 +4640,10 @@ EVENT2_EXPORT_SYMBOL struct evdns_request * evdns_base_resolve_ipv4 ( struct evd
 
 см.: evdns_resolve_ipv6(), evdns_resolve_reverse(), evdns_resolve_reverse_ipv6(), evdns_cancel_request()
 
-**Форма вызова:**
+**Форма вызова [`evdns_base_resolve_ipv4`](../net.lm2#L11119):**
 
 ```lm2
-net\event\libevent\evdns_base_resolve_ipv4(base := input_base; name := input_name; flags := input_flags; callback := input_callback; ptr := input_ptr)
+net\event\libevent\evdns_base_resolve_ipv4(input_base input_name input_flags input_callback input_ptr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4654,13 +4656,13 @@ net\event\libevent\evdns_base_resolve_ipv4(base := input_base; name := input_nam
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct evdns_base *` | evdns_base, к которому можно применить эту операцию |
-| `name` | `const char *` | имя хоста DNS |
+| `base` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | evdns_base, к которому можно применить эту операцию |
+| `name` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | имя хоста DNS |
 | `flags` | `int` | либо 0, либо DNS_QUERY_NO_SEARCH, чтобы отключить поиск по этому запросу. |
-| `callback` | `evdns_callback_type` | callback, вызываемая после завершения запроса |
-| `ptr` | `void *` | argument для передачи в callback |
+| `callback` | `c.evdns_callback_type` | callback, вызываемая после завершения запроса |
+| `ptr` | `@` | argument для передачи в callback |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evdns_request * evdns_base_resolve_ipv6 ( struct evdns_base * base , const char * name , int flags , evdns_callback_type callback , void * ptr )
@@ -4674,10 +4676,10 @@ EVENT2_EXPORT_SYMBOL struct evdns_request * evdns_base_resolve_ipv6 ( struct evd
 
 см.: evdns_resolve_ipv4(), evdns_resolve_reverse(), evdns_resolve_reverse_ipv6(), evdns_cancel_request()
 
-**Форма вызова:**
+**Форма вызова [`evdns_base_resolve_ipv6`](../net.lm2#L11130):**
 
 ```lm2
-net\event\libevent\evdns_base_resolve_ipv6(base := input_base; name := input_name; flags := input_flags; callback := input_callback; ptr := input_ptr)
+net\event\libevent\evdns_base_resolve_ipv6(input_base input_name input_flags input_callback input_ptr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4690,13 +4692,13 @@ net\event\libevent\evdns_base_resolve_ipv6(base := input_base; name := input_nam
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct evdns_base *` | evdns_base, к которому можно применить эту операцию |
-| `in` | `const struct in_addr *` | IPv4-адрес |
+| `base` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | evdns_base, к которому можно применить эту операцию |
+| `in` | `c.lmx_network_extra_libevent_readonly_struct_in_addr_4a7034d748` | IPv4-адрес |
 | `flags` | `int` | либо 0, либо DNS_QUERY_NO_SEARCH, чтобы отключить поиск по этому запросу. |
-| `callback` | `evdns_callback_type` | callback, вызываемая после завершения запроса |
-| `ptr` | `void *` | argument для передачи в callback |
+| `callback` | `c.evdns_callback_type` | callback, вызываемая после завершения запроса |
+| `ptr` | `@` | argument для передачи в callback |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evdns_request * evdns_base_resolve_reverse ( struct evdns_base * base , const struct in_addr * in , int flags , evdns_callback_type callback , void * ptr )
@@ -4708,10 +4710,10 @@ EVENT2_EXPORT_SYMBOL struct evdns_request * evdns_base_resolve_reverse ( struct 
 
 см.: evdns_resolve_reverse_ipv6(), evdns_cancel_request()
 
-**Форма вызова:**
+**Форма вызова [`evdns_base_resolve_reverse`](../net.lm2#L11187):**
 
 ```lm2
-net\event\libevent\evdns_base_resolve_reverse(base := input_base; in := input_in; flags := input_flags; callback := input_callback; ptr := input_ptr)
+net\event\libevent\evdns_base_resolve_reverse(input_base input_in input_flags input_callback input_ptr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4724,13 +4726,13 @@ net\event\libevent\evdns_base_resolve_reverse(base := input_base; in := input_in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct evdns_base *` | evdns_base, к которому можно применить эту операцию |
-| `in` | `const struct in6_addr *` | IPv6-адрес |
+| `base` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | evdns_base, к которому можно применить эту операцию |
+| `in` | `c.lmx_network_extra_libevent_readonly_struct_in6_addr_05809611fc` | IPv6-адрес |
 | `flags` | `int` | либо 0, либо DNS_QUERY_NO_SEARCH, чтобы отключить поиск по этому запросу. |
-| `callback` | `evdns_callback_type` | callback, вызываемая после завершения запроса |
-| `ptr` | `void *` | argument для передачи в callback |
+| `callback` | `c.evdns_callback_type` | callback, вызываемая после завершения запроса |
+| `ptr` | `@` | argument для передачи в callback |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evdns_request * evdns_base_resolve_reverse_ipv6 ( struct evdns_base * base , const struct in6_addr * in , int flags , evdns_callback_type callback , void * ptr )
@@ -4742,10 +4744,10 @@ EVENT2_EXPORT_SYMBOL struct evdns_request * evdns_base_resolve_reverse_ipv6 ( st
 
 см.: evdns_resolve_reverse_ipv6(), evdns_cancel_request()
 
-**Форма вызова:**
+**Форма вызова [`evdns_base_resolve_reverse_ipv6`](../net.lm2#L11207):**
 
 ```lm2
-net\event\libevent\evdns_base_resolve_reverse_ipv6(base := input_base; in := input_in; flags := input_flags; callback := input_callback; ptr := input_ptr)
+net\event\libevent\evdns_base_resolve_reverse_ipv6(input_base input_in input_flags input_callback input_ptr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4758,9 +4760,9 @@ net\event\libevent\evdns_base_resolve_reverse_ipv6(base := input_base; in := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct evdns_base *` | evdns_base, к которому можно применить эту операцию |
+| `base` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | evdns_base, к которому можно применить эту операцию |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_base_resume ( struct evdns_base * base )
@@ -4776,10 +4778,10 @@ EVENT2_EXPORT_SYMBOL int evdns_base_resume ( struct evdns_base * base )
 
 см.: evdns_base_clear_nameservers_and_suspend()
 
-**Форма вызова:**
+**Форма вызова [`evdns_base_resume`](../net.lm2#L8664):**
 
 ```lm2
-net\event\libevent\evdns_base_resume(base := input_base)
+net\event\libevent\evdns_base_resume(input_base)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4792,10 +4794,10 @@ net\event\libevent\evdns_base_resume(base := input_base)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct evdns_base *` | Параметр исходного C-объявления. |
-| `domain` | `const char *` | домен, который нужно добавить в список поиска |
+| `base` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | — |
+| `domain` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | домен, который нужно добавить в список поиска |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evdns_base_search_add ( struct evdns_base * base , const char * domain )
@@ -4807,10 +4809,10 @@ EVENT2_EXPORT_SYMBOL void evdns_base_search_add ( struct evdns_base * base , con
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evdns_base_search_add`](../net.lm2#L11074):**
 
 ```lm2
-net\event\libevent\evdns_base_search_add(base := input_base; domain := input_domain)
+net\event\libevent\evdns_base_search_add(input_base input_domain)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4823,9 +4825,9 @@ net\event\libevent\evdns_base_search_add(base := input_base; domain := input_dom
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct evdns_base *` | Параметр исходного C-объявления. |
+| `base` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evdns_base_search_clear ( struct evdns_base * base )
@@ -4837,10 +4839,10 @@ EVENT2_EXPORT_SYMBOL void evdns_base_search_clear ( struct evdns_base * base )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evdns_base_search_clear`](../net.lm2#L8680):**
 
 ```lm2
-net\event\libevent\evdns_base_search_clear(base := input_base)
+net\event\libevent\evdns_base_search_clear(input_base)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4853,10 +4855,10 @@ net\event\libevent\evdns_base_search_clear(base := input_base)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct evdns_base *` | Параметр исходного C-объявления. |
-| `ndots` | `const int` | новый parameter ndots |
+| `base` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | — |
+| `ndots` | `c.lmx_network_extra_libevent_readonly_int_e11717862e` | новый parameter ndots |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evdns_base_search_ndots_set ( struct evdns_base * base , const int ndots )
@@ -4870,10 +4872,10 @@ EVENT2_EXPORT_SYMBOL void evdns_base_search_ndots_set ( struct evdns_base * base
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evdns_base_search_ndots_set`](../net.lm2#L11062):**
 
 ```lm2
-net\event\libevent\evdns_base_search_ndots_set(base := input_base; ndots := input_ndots)
+net\event\libevent\evdns_base_search_ndots_set(input_base input_ndots)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4886,11 +4888,11 @@ net\event\libevent\evdns_base_search_ndots_set(base := input_base; ndots := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct evdns_base *` | evdns_base, к которому можно применить эту операцию |
-| `option` | `const char *` | имя параметра конфигурации, который нужно изменить |
-| `val` | `const char *` | значение, которое нужно установить |
+| `base` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | evdns_base, к которому можно применить эту операцию |
+| `option` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | имя параметра конфигурации, который нужно изменить |
+| `val` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | значение, которое нужно установить |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_base_set_option ( struct evdns_base * base , const char * option , const char * val )
@@ -4908,10 +4910,10 @@ ndots, timeout, макс-timeout, макс-inflight, попытки, случа�
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова:**
+**Форма вызова [`evdns_base_set_option`](../net.lm2#L11167):**
 
 ```lm2
-net\event\libevent\evdns_base_set_option(base := input_base; option := input_option; val := input_val)
+net\event\libevent\evdns_base_set_option(input_base input_option input_val)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4924,10 +4926,10 @@ net\event\libevent\evdns_base_set_option(base := input_base; option := input_opt
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct evdns_base *` | evdns_base, который использовался для выполнения запроса |
-| `req` | `struct evdns_request *` | evdns_request, который был возвращен при вызове function разрешения. |
+| `base` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | evdns_base, который использовался для выполнения запроса |
+| `req` | `c.lmx_network_extra_libevent_struct_evdns_request_e783943af4` | evdns_request, который был возвращен при вызове function разрешения. |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evdns_cancel_request ( struct evdns_base * base , struct evdns_request * req )
@@ -4941,10 +4943,10 @@ EVENT2_EXPORT_SYMBOL void evdns_cancel_request ( struct evdns_base * base , stru
 
 см.: evdns_base_resolve_ipv4(), evdns_base_resolve_ipv6, evdns_base_resolve_reverse
 
-**Форма вызова:**
+**Форма вызова [`evdns_cancel_request`](../net.lm2#L11036):**
 
 ```lm2
-net\event\libevent\evdns_cancel_request(base := input_base; req := input_req)
+net\event\libevent\evdns_cancel_request(input_base input_req)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4973,7 +4975,7 @@ Resolves не обязательно будет повторяться до те
 
 см.: evdns_resume()
 
-**Форма вызова:**
+**Форма вызова [`evdns_clear_nameservers_and_suspend`](../net.lm2#L13364):**
 
 ```lm2
 net\event\libevent\evdns_clear_nameservers_and_suspend()
@@ -4989,9 +4991,9 @@ net\event\libevent\evdns_clear_nameservers_and_suspend()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `port` | `struct evdns_server_port *` | Параметр исходного C-объявления. |
+| `port` | `c.lmx_network_extra_libevent_struct_evdns_server_port_3ed0d25bd0` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evdns_close_server_port ( struct evdns_server_port * port )
@@ -5003,10 +5005,10 @@ EVENT2_EXPORT_SYMBOL void evdns_close_server_port ( struct evdns_server_port * p
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evdns_close_server_port`](../net.lm2#L8701):**
 
 ```lm2
-net\event\libevent\evdns_close_server_port(port := input_port)
+net\event\libevent\evdns_close_server_port(input_port)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5027,7 +5029,7 @@ EVENT2_EXPORT_SYMBOL int evdns_config_windows_nameservers ( void )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evdns_config_windows_nameservers`](../net.lm2#L13369):**
 
 ```lm2
 net\event\libevent\evdns_config_windows_nameservers()
@@ -5061,7 +5063,7 @@ EVENT2_EXPORT_SYMBOL int evdns_count_nameservers ( void )
 
 см.: evdns_nameserver_add()
 
-**Форма вызова:**
+**Форма вызова [`evdns_count_nameservers`](../net.lm2#L13376):**
 
 ```lm2
 net\event\libevent\evdns_count_nameservers()
@@ -5077,7 +5079,7 @@ net\event\libevent\evdns_count_nameservers()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
 | `err` | `int` | error code DNS |
 
@@ -5089,10 +5091,10 @@ EVENT2_EXPORT_SYMBOL const char * evdns_err_to_string ( int err )
 
 **Результат:** string, содержащая объяснение error code
 
-**Форма вызова:**
+**Форма вызова [`evdns_err_to_string`](../net.lm2#L9275):**
 
 ```lm2
-net\event\libevent\evdns_err_to_string(err := input_err)
+net\event\libevent\evdns_err_to_string(input_err)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5117,7 +5119,7 @@ EVENT2_EXPORT_SYMBOL struct evdns_base * evdns_get_global_base ( void )
 
 устарела: эта function устарела, поскольку использование глобального evdns_base подвержено ошибкам.
 
-**Форма вызова:**
+**Форма вызова [`evdns_get_global_base`](../net.lm2#L13302):**
 
 ```lm2
 net\event\libevent\evdns_get_global_base()
@@ -5133,14 +5135,14 @@ net\event\libevent\evdns_get_global_base()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dns_base` | `struct evdns_base *` | Параметр исходного C-объявления. |
-| `nodename` | `const char *` | Параметр исходного C-объявления. |
-| `servname` | `const char *` | Параметр исходного C-объявления. |
-| `hints_in` | `const struct evutil_addrinfo *` | Параметр исходного C-объявления. |
-| `cb` | `evdns_getaddrinfo_cb` | Параметр исходного C-объявления. |
-| `arg` | `void *` | Параметр исходного C-объявления. |
+| `dns_base` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | — |
+| `nodename` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `servname` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `hints_in` | `c.lmx_network_extra_libevent_readonly_struct_evutil_addrinfo_b7b689cfd6` | — |
+| `cb` | `c.evdns_getaddrinfo_cb` | — |
+| `arg` | `@` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evdns_getaddrinfo_request * evdns_getaddrinfo ( struct evdns_base * dns_base , const char * nodename , const char * servname , const struct evutil_addrinfo * hints_in , evdns_getaddrinfo_cb cb , void * arg )
@@ -5160,10 +5162,10 @@ EVENT2_EXPORT_SYMBOL struct evdns_getaddrinfo_request * evdns_getaddrinfo ( stru
 
 **Native result:** `struct evdns_getaddrinfo_request *`.
 
-**Форма вызова:**
+**Форма вызова [`evdns_getaddrinfo`](../net.lm2#L11151):**
 
 ```lm2
-net\event\libevent\evdns_getaddrinfo(dns_base := input_dns_base; nodename := input_nodename; servname := input_servname; hints_in := input_hints_in; cb := input_cb; arg := input_arg)
+net\event\libevent\evdns_getaddrinfo(input_dns_base input_nodename input_servname input_hints_in input_cb input_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5176,9 +5178,9 @@ net\event\libevent\evdns_getaddrinfo(dns_base := input_dns_base; nodename := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `struct evdns_getaddrinfo_request *` | Параметр исходного C-объявления. |
+| `req` | `c.lmx_network_extra_libevent_struct_evdns_getaddrinfo_request_233af77ce8` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evdns_getaddrinfo_cancel ( struct evdns_getaddrinfo_request * req )
@@ -5188,10 +5190,10 @@ EVENT2_EXPORT_SYMBOL void evdns_getaddrinfo_cancel ( struct evdns_getaddrinfo_re
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evdns_getaddrinfo_cancel`](../net.lm2#L8691):**
 
 ```lm2
-net\event\libevent\evdns_getaddrinfo_cancel(req := input_req)
+net\event\libevent\evdns_getaddrinfo_cancel(input_req)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5220,7 +5222,7 @@ EVENT2_EXPORT_SYMBOL int evdns_init ( void )
 
 см.: evdns_shutdown()
 
-**Форма вызова:**
+**Форма вызова [`evdns_init`](../net.lm2#L13383):**
 
 ```lm2
 net\event\libevent\evdns_init()
@@ -5236,9 +5238,9 @@ net\event\libevent\evdns_init()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `address` | `unsigned long int` | адрес IP в сетевом byte order |
+| `address` | `c.lmx_network_extra_libevent_unsigned_long_int_c98ab2c49f` | адрес IP в сетевом byte order |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_nameserver_add ( unsigned long int address )
@@ -5255,10 +5257,10 @@ type адреса выбран такой, чтобы он соответств�
 
 см.: evdns_nameserver_ip_add()
 
-**Форма вызова:**
+**Форма вызова [`evdns_nameserver_add`](../net.lm2#L9224):**
 
 ```lm2
-net\event\libevent\evdns_nameserver_add(address := input_address)
+net\event\libevent\evdns_nameserver_add(input_address)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5271,9 +5273,9 @@ net\event\libevent\evdns_nameserver_add(address := input_address)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ip_as_string` | `const char *` | Параметр исходного C-объявления. |
+| `ip_as_string` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_nameserver_ip_add ( const char * ip_as_string )
@@ -5289,10 +5291,10 @@ EVENT2_EXPORT_SYMBOL int evdns_nameserver_ip_add ( const char * ip_as_string )
 
 см.: evdns_nameserver_add()
 
-**Форма вызова:**
+**Форма вызова [`evdns_nameserver_ip_add`](../net.lm2#L7911):**
 
 ```lm2
-net\event\libevent\evdns_nameserver_ip_add(ip_as_string := input_ip_as_string)
+net\event\libevent\evdns_nameserver_ip_add(input_ip_as_string)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5305,10 +5307,10 @@ net\event\libevent\evdns_nameserver_ip_add(ip_as_string := input_ip_as_string)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
 | `flags` | `int` | любой из DNS_OPTION_NAMESERVERS\|DNS_OPTION_SEARCH\|DNS_OPTION_MISC\| DNS_OPTIONS_ALL |
-| `filename` | `const char * const` | путь к файлу resolv.conf |
+| `filename` | `c.lmx_network_extra_libevent_readonly_char_const_63a9287782` | путь к файлу resolv.conf |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_resolv_conf_parse ( int flags , const char * const filename )
@@ -5328,10 +5330,10 @@ parameter 'flags' определяет, какая информация анал
 
 см.: resolv.conf(3), evdns_config_windows_nameservers()
 
-**Форма вызова:**
+**Форма вызова [`evdns_resolv_conf_parse`](../net.lm2#L13039):**
 
 ```lm2
-net\event\libevent\evdns_resolv_conf_parse(flags := input_flags; filename := input_filename)
+net\event\libevent\evdns_resolv_conf_parse(input_flags input_filename)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5344,12 +5346,12 @@ net\event\libevent\evdns_resolv_conf_parse(flags := input_flags; filename := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `const char *` | имя хоста DNS |
+| `name` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | имя хоста DNS |
 | `flags` | `int` | либо 0, либо DNS_QUERY_NO_SEARCH, чтобы отключить поиск по этому запросу. |
-| `callback` | `evdns_callback_type` | callback, вызываемая после завершения запроса |
-| `ptr` | `void *` | argument для передачи в callback |
+| `callback` | `c.evdns_callback_type` | callback, вызываемая после завершения запроса |
+| `ptr` | `@` | argument для передачи в callback |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_resolve_ipv4 ( const char * name , int flags , evdns_callback_type callback , void * ptr )
@@ -5363,10 +5365,10 @@ EVENT2_EXPORT_SYMBOL int evdns_resolve_ipv4 ( const char * name , int flags , ev
 
 см.: evdns_resolve_ipv6(), evdns_resolve_reverse(), evdns_resolve_reverse_ipv6()
 
-**Форма вызова:**
+**Форма вызова [`evdns_resolve_ipv4`](../net.lm2#L9510):**
 
 ```lm2
-net\event\libevent\evdns_resolve_ipv4(name := input_name; flags := input_flags; callback := input_callback; ptr := input_ptr)
+net\event\libevent\evdns_resolve_ipv4(input_name input_flags input_callback input_ptr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5379,12 +5381,12 @@ net\event\libevent\evdns_resolve_ipv4(name := input_name; flags := input_flags; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `const char *` | имя хоста DNS |
+| `name` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | имя хоста DNS |
 | `flags` | `int` | либо 0, либо DNS_QUERY_NO_SEARCH, чтобы отключить поиск по этому запросу. |
-| `callback` | `evdns_callback_type` | callback, вызываемая после завершения запроса |
-| `ptr` | `void *` | argument для передачи в callback |
+| `callback` | `c.evdns_callback_type` | callback, вызываемая после завершения запроса |
+| `ptr` | `@` | argument для передачи в callback |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_resolve_ipv6 ( const char * name , int flags , evdns_callback_type callback , void * ptr )
@@ -5396,10 +5398,10 @@ EVENT2_EXPORT_SYMBOL int evdns_resolve_ipv6 ( const char * name , int flags , ev
 
 см.: evdns_resolve_ipv4(), evdns_resolve_reverse(), evdns_resolve_reverse_ipv6()
 
-**Форма вызова:**
+**Форма вызова [`evdns_resolve_ipv6`](../net.lm2#L9520):**
 
 ```lm2
-net\event\libevent\evdns_resolve_ipv6(name := input_name; flags := input_flags; callback := input_callback; ptr := input_ptr)
+net\event\libevent\evdns_resolve_ipv6(input_name input_flags input_callback input_ptr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5412,12 +5414,12 @@ net\event\libevent\evdns_resolve_ipv6(name := input_name; flags := input_flags; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `in` | `const struct in_addr *` | IPv4-адрес |
+| `in` | `c.lmx_network_extra_libevent_readonly_struct_in_addr_4a7034d748` | IPv4-адрес |
 | `flags` | `int` | либо 0, либо DNS_QUERY_NO_SEARCH, чтобы отключить поиск по этому запросу. |
-| `callback` | `evdns_callback_type` | callback, вызываемая после завершения запроса |
-| `ptr` | `void *` | argument для передачи в callback |
+| `callback` | `c.evdns_callback_type` | callback, вызываемая после завершения запроса |
+| `ptr` | `@` | argument для передачи в callback |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_resolve_reverse ( const struct in_addr * in , int flags , evdns_callback_type callback , void * ptr )
@@ -5431,10 +5433,10 @@ EVENT2_EXPORT_SYMBOL int evdns_resolve_reverse ( const struct in_addr * in , int
 
 см.: evdns_resolve_reverse_ipv6()
 
-**Форма вызова:**
+**Форма вызова [`evdns_resolve_reverse`](../net.lm2#L9666):**
 
 ```lm2
-net\event\libevent\evdns_resolve_reverse(in := input_in; flags := input_flags; callback := input_callback; ptr := input_ptr)
+net\event\libevent\evdns_resolve_reverse(input_in input_flags input_callback input_ptr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5447,12 +5449,12 @@ net\event\libevent\evdns_resolve_reverse(in := input_in; flags := input_flags; c
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `in` | `const struct in6_addr *` | IPv6-адрес |
+| `in` | `c.lmx_network_extra_libevent_readonly_struct_in6_addr_05809611fc` | IPv6-адрес |
 | `flags` | `int` | либо 0, либо DNS_QUERY_NO_SEARCH, чтобы отключить поиск по этому запросу. |
-| `callback` | `evdns_callback_type` | callback, вызываемая после завершения запроса |
-| `ptr` | `void *` | argument для передачи в callback |
+| `callback` | `c.evdns_callback_type` | callback, вызываемая после завершения запроса |
+| `ptr` | `@` | argument для передачи в callback |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_resolve_reverse_ipv6 ( const struct in6_addr * in , int flags , evdns_callback_type callback , void * ptr )
@@ -5466,10 +5468,10 @@ EVENT2_EXPORT_SYMBOL int evdns_resolve_reverse_ipv6 ( const struct in6_addr * in
 
 см.: evdns_resolve_reverse_ipv6()
 
-**Форма вызова:**
+**Форма вызова [`evdns_resolve_reverse_ipv6`](../net.lm2#L9648):**
 
 ```lm2
-net\event\libevent\evdns_resolve_reverse_ipv6(in := input_in; flags := input_flags; callback := input_callback; ptr := input_ptr)
+net\event\libevent\evdns_resolve_reverse_ipv6(input_in input_flags input_callback input_ptr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5498,7 +5500,7 @@ EVENT2_EXPORT_SYMBOL int evdns_resume ( void )
 
 см.: evdns_clear_nameservers_and_suspend()
 
-**Форма вызова:**
+**Форма вызова [`evdns_resume`](../net.lm2#L13390):**
 
 ```lm2
 net\event\libevent\evdns_resume()
@@ -5514,9 +5516,9 @@ net\event\libevent\evdns_resume()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `domain` | `const char *` | домен, который нужно добавить в список поиска |
+| `domain` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | домен, который нужно добавить в список поиска |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evdns_search_add ( const char * domain )
@@ -5528,10 +5530,10 @@ EVENT2_EXPORT_SYMBOL void evdns_search_add ( const char * domain )
 
 устарела: эта function устарела, поскольку она не позволяет вызывающей стороне указать, к какому evdns_base она применяется.  Рекомендуемая function — evdns_base_search_add().
 
-**Форма вызова:**
+**Форма вызова [`evdns_search_add`](../net.lm2#L7889):**
 
 ```lm2
-net\event\libevent\evdns_search_add(domain := input_domain)
+net\event\libevent\evdns_search_add(input_domain)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5556,7 +5558,7 @@ EVENT2_EXPORT_SYMBOL void evdns_search_clear ( void )
 
 устарела: эта function устарела, поскольку она не позволяет вызывающей стороне указать, к какому evdns_base она применяется.  Рекомендуемая function — evdns_base_search_clear().
 
-**Форма вызова:**
+**Форма вызова [`evdns_search_clear`](../net.lm2#L13453):**
 
 ```lm2
 net\event\libevent\evdns_search_clear()
@@ -5572,9 +5574,9 @@ net\event\libevent\evdns_search_clear()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ndots` | `const int` | новый parameter ndots |
+| `ndots` | `c.lmx_network_extra_libevent_readonly_int_e11717862e` | новый parameter ndots |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evdns_search_ndots_set ( const int ndots )
@@ -5588,10 +5590,10 @@ EVENT2_EXPORT_SYMBOL void evdns_search_ndots_set ( const int ndots )
 
 устарела: эта function устарела, поскольку она не позволяет вызывающей стороне указать, к какому evdns_base она применяется.  Рекомендуемая function — evdns_base_search_ndots_set().
 
-**Форма вызова:**
+**Форма вызова [`evdns_search_ndots_set`](../net.lm2#L7970):**
 
 ```lm2
-net\event\libevent\evdns_search_ndots_set(ndots := input_ndots)
+net\event\libevent\evdns_search_ndots_set(input_ndots)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5604,13 +5606,13 @@ net\event\libevent\evdns_search_ndots_set(ndots := input_ndots)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `struct evdns_server_request *` | Параметр исходного C-объявления. |
-| `name` | `const char *` | Параметр исходного C-объявления. |
-| `n` | `int` | Параметр исходного C-объявления. |
-| `addrs` | `const void *` | Параметр исходного C-объявления. |
-| `ttl` | `int` | Параметр исходного C-объявления. |
+| `req` | `c.lmx_network_extra_libevent_struct_evdns_server_request_5789370930` | — |
+| `name` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `n` | `int` | — |
+| `addrs` | `c.lmx_network_extra_libevent_readonly_void_d5de575cbe` | — |
+| `ttl` | `int` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_server_request_add_a_reply ( struct evdns_server_request * req , const char * name , int n , const void * addrs , int ttl )
@@ -5620,10 +5622,10 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_add_a_reply ( struct evdns_server_
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evdns_server_request_add_a_reply`](../net.lm2#L11316):**
 
 ```lm2
-net\event\libevent\evdns_server_request_add_a_reply(req := input_req; name := input_name; n := input_n; addrs := input_addrs; ttl := input_ttl)
+net\event\libevent\evdns_server_request_add_a_reply(input_req input_name input_n input_addrs input_ttl)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5636,13 +5638,13 @@ net\event\libevent\evdns_server_request_add_a_reply(req := input_req; name := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `struct evdns_server_request *` | Параметр исходного C-объявления. |
-| `name` | `const char *` | Параметр исходного C-объявления. |
-| `n` | `int` | Параметр исходного C-объявления. |
-| `addrs` | `const void *` | Параметр исходного C-объявления. |
-| `ttl` | `int` | Параметр исходного C-объявления. |
+| `req` | `c.lmx_network_extra_libevent_struct_evdns_server_request_5789370930` | — |
+| `name` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `n` | `int` | — |
+| `addrs` | `c.lmx_network_extra_libevent_readonly_void_d5de575cbe` | — |
+| `ttl` | `int` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_server_request_add_aaaa_reply ( struct evdns_server_request * req , const char * name , int n , const void * addrs , int ttl )
@@ -5652,10 +5654,10 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_add_aaaa_reply ( struct evdns_serv
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evdns_server_request_add_aaaa_reply`](../net.lm2#L11326):**
 
 ```lm2
-net\event\libevent\evdns_server_request_add_aaaa_reply(req := input_req; name := input_name; n := input_n; addrs := input_addrs; ttl := input_ttl)
+net\event\libevent\evdns_server_request_add_aaaa_reply(input_req input_name input_n input_addrs input_ttl)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5668,12 +5670,12 @@ net\event\libevent\evdns_server_request_add_aaaa_reply(req := input_req; name :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `struct evdns_server_request *` | Параметр исходного C-объявления. |
-| `name` | `const char *` | Параметр исходного C-объявления. |
-| `cname` | `const char *` | Параметр исходного C-объявления. |
-| `ttl` | `int` | Параметр исходного C-объявления. |
+| `req` | `c.lmx_network_extra_libevent_struct_evdns_server_request_5789370930` | — |
+| `name` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `cname` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `ttl` | `int` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_server_request_add_cname_reply ( struct evdns_server_request * req , const char * name , const char * cname , int ttl )
@@ -5683,10 +5685,10 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_add_cname_reply ( struct evdns_ser
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evdns_server_request_add_cname_reply`](../net.lm2#L11297):**
 
 ```lm2
-net\event\libevent\evdns_server_request_add_cname_reply(req := input_req; name := input_name; cname := input_cname; ttl := input_ttl)
+net\event\libevent\evdns_server_request_add_cname_reply(input_req input_name input_cname input_ttl)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5699,13 +5701,13 @@ net\event\libevent\evdns_server_request_add_cname_reply(req := input_req; name :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `struct evdns_server_request *` | Параметр исходного C-объявления. |
-| `in` | `struct in_addr *` | Параметр исходного C-объявления. |
-| `inaddr_name` | `const char *` | Параметр исходного C-объявления. |
-| `hostname` | `const char *` | Параметр исходного C-объявления. |
-| `ttl` | `int` | Параметр исходного C-объявления. |
+| `req` | `c.lmx_network_extra_libevent_struct_evdns_server_request_5789370930` | — |
+| `in` | `c.lmx_network_extra_libevent_struct_in_addr_833b4240ac` | — |
+| `inaddr_name` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `hostname` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `ttl` | `int` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_server_request_add_ptr_reply ( struct evdns_server_request * req , struct in_addr * in , const char * inaddr_name , const char * hostname , int ttl )
@@ -5715,10 +5717,10 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_add_ptr_reply ( struct evdns_serve
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evdns_server_request_add_ptr_reply`](../net.lm2#L11387):**
 
 ```lm2
-net\event\libevent\evdns_server_request_add_ptr_reply(req := input_req; in := input_in; inaddr_name := input_inaddr_name; hostname := input_hostname; ttl := input_ttl)
+net\event\libevent\evdns_server_request_add_ptr_reply(input_req input_in input_inaddr_name input_hostname input_ttl)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5731,17 +5733,17 @@ net\event\libevent\evdns_server_request_add_ptr_reply(req := input_req; in := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `struct evdns_server_request *` | Параметр исходного C-объявления. |
-| `section` | `int` | Параметр исходного C-объявления. |
-| `name` | `const char *` | Параметр исходного C-объявления. |
-| `type` | `int` | Параметр исходного C-объявления. |
-| `dns_class` | `int` | Параметр исходного C-объявления. |
-| `ttl` | `int` | Параметр исходного C-объявления. |
-| `datalen` | `int` | Параметр исходного C-объявления. |
-| `is_name` | `int` | Параметр исходного C-объявления. |
-| `data` | `const char *` | Параметр исходного C-объявления. |
+| `req` | `c.lmx_network_extra_libevent_struct_evdns_server_request_5789370930` | — |
+| `section` | `int` | — |
+| `name` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `type` | `int` | — |
+| `dns_class` | `int` | — |
+| `ttl` | `int` | — |
+| `datalen` | `int` | — |
+| `is_name` | `int` | — |
+| `data` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_server_request_add_reply ( struct evdns_server_request * req , int section , const char * name , int type , int dns_class , int ttl , int datalen , int is_name , const char * data )
@@ -5753,10 +5755,10 @@ function для добавления ответа к обрабатываемо�
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evdns_server_request_add_reply`](../net.lm2#L11353):**
 
 ```lm2
-net\event\libevent\evdns_server_request_add_reply(req := input_req; section := input_section; name := input_name; type := input_type; dns_class := input_dns_class; ttl := input_ttl; datalen := input_datalen; is_name := input_is_name; data := input_data)
+net\event\libevent\evdns_server_request_add_reply(input_req input_section input_name input_type input_dns_class input_ttl input_datalen input_is_name input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5769,9 +5771,9 @@ net\event\libevent\evdns_server_request_add_reply(req := input_req; section := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `struct evdns_server_request *` | Параметр исходного C-объявления. |
+| `req` | `c.lmx_network_extra_libevent_struct_evdns_server_request_5789370930` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_server_request_drop ( struct evdns_server_request * req )
@@ -5783,10 +5785,10 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_drop ( struct evdns_server_request
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evdns_server_request_drop`](../net.lm2#L8712):**
 
 ```lm2
-net\event\libevent\evdns_server_request_drop(req := input_req)
+net\event\libevent\evdns_server_request_drop(input_req)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5799,11 +5801,11 @@ net\event\libevent\evdns_server_request_drop(req := input_req)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `struct evdns_server_request *` | Параметр исходного C-объявления. |
-| `sa` | `struct sockaddr *` | Параметр исходного C-объявления. |
-| `addr_len` | `int` | Параметр исходного C-объявления. |
+| `req` | `c.lmx_network_extra_libevent_struct_evdns_server_request_5789370930` | — |
+| `sa` | `c.lmx_network_extra_libevent_struct_sockaddr_0213275181` | — |
+| `addr_len` | `int` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_server_request_get_requesting_addr ( struct evdns_server_request * req , struct sockaddr * sa , int addr_len )
@@ -5815,10 +5817,10 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_get_requesting_addr ( struct evdns
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evdns_server_request_get_requesting_addr`](../net.lm2#L11368):**
 
 ```lm2
-net\event\libevent\evdns_server_request_get_requesting_addr(req := input_req; sa := input_sa; addr_len := input_addr_len)
+net\event\libevent\evdns_server_request_get_requesting_addr(input_req input_sa input_addr_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5831,10 +5833,10 @@ net\event\libevent\evdns_server_request_get_requesting_addr(req := input_req; sa
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `struct evdns_server_request *` | Параметр исходного C-объявления. |
-| `err` | `int` | Параметр исходного C-объявления. |
+| `req` | `c.lmx_network_extra_libevent_struct_evdns_server_request_5789370930` | — |
+| `err` | `int` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_server_request_respond ( struct evdns_server_request * req , int err )
@@ -5846,10 +5848,10 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_respond ( struct evdns_server_requ
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evdns_server_request_respond`](../net.lm2#L11269):**
 
 ```lm2
-net\event\libevent\evdns_server_request_respond(req := input_req; err := input_err)
+net\event\libevent\evdns_server_request_respond(input_req input_err)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5862,10 +5864,10 @@ net\event\libevent\evdns_server_request_respond(req := input_req; err := input_e
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `struct evdns_server_request *` | Параметр исходного C-объявления. |
-| `flags` | `int` | Параметр исходного C-объявления. |
+| `req` | `c.lmx_network_extra_libevent_struct_evdns_server_request_5789370930` | — |
+| `flags` | `int` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evdns_server_request_set_flags ( struct evdns_server_request * req , int flags )
@@ -5877,10 +5879,10 @@ EVENT2_EXPORT_SYMBOL void evdns_server_request_set_flags ( struct evdns_server_r
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evdns_server_request_set_flags`](../net.lm2#L11280):**
 
 ```lm2
-net\event\libevent\evdns_server_request_set_flags(req := input_req; flags := input_flags)
+net\event\libevent\evdns_server_request_set_flags(input_req input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5893,9 +5895,9 @@ net\event\libevent\evdns_server_request_set_flags(req := input_req; flags := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fn` | `evdns_debug_log_fn_type` | callback, который будет вызываться при создании сообщения журнала |
+| `fn` | `c.evdns_debug_log_fn_type` | callback, который будет вызываться при создании сообщения журнала |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evdns_set_log_fn ( evdns_debug_log_fn_type fn )
@@ -5905,10 +5907,10 @@ EVENT2_EXPORT_SYMBOL void evdns_set_log_fn ( evdns_debug_log_fn_type fn )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evdns_set_log_fn`](../net.lm2#L7783):**
 
 ```lm2
-net\event\libevent\evdns_set_log_fn(fn := input_fn)
+net\event\libevent\evdns_set_log_fn(input_fn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5921,10 +5923,10 @@ net\event\libevent\evdns_set_log_fn(fn := input_fn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `option` | `const char *` | имя параметра конфигурации, который нужно изменить |
-| `val` | `const char *` | значение, которое нужно установить |
+| `option` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | имя параметра конфигурации, который нужно изменить |
+| `val` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | значение, которое нужно установить |
 | `flags` | `int` | Игнорируется. |
 
 ```c
@@ -5941,10 +5943,10 @@ ndots, timeout, максимальное timeout, максимальное вр�
 
 устарела: эта function устарела, поскольку она не позволяет вызывающей стороне указать, к какому evdns_base она применяется.  Рекомендуемая function — evdns_base_set_option().
 
-**Форма вызова:**
+**Форма вызова [`evdns_set_option`](../net.lm2#L9440):**
 
 ```lm2
-net\event\libevent\evdns_set_option(option := input_option; val := input_val; flags := input_flags)
+net\event\libevent\evdns_set_option(input_option input_val input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5957,9 +5959,9 @@ net\event\libevent\evdns_set_option(option := input_option; val := input_val; fl
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fn` | `void ( * ) ( char * , size_t )` | Параметр исходного C-объявления. |
+| `fn` | `c.lmx_network_extra_libevent_void_char_size_t_fb14d21ffc` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evdns_set_random_bytes_fn ( void ( * fn ) ( char * , size_t ) )
@@ -5971,10 +5973,10 @@ EVENT2_EXPORT_SYMBOL void evdns_set_random_bytes_fn ( void ( * fn ) ( char * , s
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evdns_set_random_bytes_fn`](../net.lm2#L9247):**
 
 ```lm2
-net\event\libevent\evdns_set_random_bytes_fn(fn := input_fn)
+net\event\libevent\evdns_set_random_bytes_fn(input_fn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5987,9 +5989,9 @@ net\event\libevent\evdns_set_random_bytes_fn(fn := input_fn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fn` | `ev_uint16_t ( * ) ( void )` | новый callback или NULL, чтобы использовать значение по умолчанию.  Примечание. Эта function не действует в Libevent 2.0.4-alpha и более поздних версиях, поскольку Libevent теперь предоставляет собственный безопасный RNG. |
+| `fn` | `c.lmx_network_extra_libevent_ev_uint16_t_void_f0dd5af908` | новый callback или NULL, чтобы использовать значение по умолчанию.  Примечание. Эта function не действует в Libevent 2.0.4-alpha и более поздних версиях, поскольку Libevent теперь предоставляет собственный безопасный RNG. |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evdns_set_transaction_id_fn ( ev_uint16_t ( * fn ) ( void ) )
@@ -5999,10 +6001,10 @@ EVENT2_EXPORT_SYMBOL void evdns_set_transaction_id_fn ( ev_uint16_t ( * fn ) ( v
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evdns_set_transaction_id_fn`](../net.lm2#L7879):**
 
 ```lm2
-net\event\libevent\evdns_set_transaction_id_fn(fn := input_fn)
+net\event\libevent\evdns_set_transaction_id_fn(input_fn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6015,7 +6017,7 @@ net\event\libevent\evdns_set_transaction_id_fn(fn := input_fn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
 | `fail_requests` | `int` | если ноль, активные запросы будут прерваны; если ненулевое значение, активные запросы вернут DNS_ERR_SHUTDOWN. |
 
@@ -6033,10 +6035,10 @@ EVENT2_EXPORT_SYMBOL void evdns_shutdown ( int fail_requests )
 
 см.: evdns_init()
 
-**Форма вызова:**
+**Форма вызова [`evdns_shutdown`](../net.lm2#L9300):**
 
 ```lm2
-net\event\libevent\evdns_shutdown(fail_requests := input_fail_requests)
+net\event\libevent\evdns_shutdown(input_fail_requests)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6049,11 +6051,11 @@ net\event\libevent\evdns_shutdown(fail_requests := input_fail_requests)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ev` | `struct event *` | событие, которое нужно активизировать. |
+| `ev` | `c.lmx_network_extra_libevent_struct_event_28a99bdd0b` | событие, которое нужно активизировать. |
 | `res` | `int` | набор flag для передачи callback события. |
-| `ncalls` | `short` | устаревший argument: он игнорируется. |
+| `ncalls` | `c.short` | устаревший argument: он игнорируется. |
 
 ```c
 EVENT2_EXPORT_SYMBOL void event_active ( struct event * ev , int res , short ncalls )
@@ -6067,10 +6069,10 @@ EVENT2_EXPORT_SYMBOL void event_active ( struct event * ev , int res , short nca
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`event_active`](../net.lm2#L11469):**
 
 ```lm2
-net\event\libevent\active(ev := input_ev; res := input_res; ncalls := input_ncalls)
+net\event\libevent\active(input_ev input_res input_ncalls)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6083,10 +6085,10 @@ net\event\libevent\active(ev := input_ev; res := input_res; ncalls := input_ncal
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ev` | `struct event *` | структура события, инициализированная с помощью event_assign() или event_new() |
-| `timeout` | `const struct timeval *` | максимальное время ожидания события или NULL, чтобы ждать вечно |
+| `ev` | `c.lmx_network_extra_libevent_struct_event_28a99bdd0b` | структура события, инициализированная с помощью event_assign() или event_new() |
+| `timeout` | `c.lmx_network_extra_libevent_readonly_struct_timeval_453beb0296` | максимальное время ожидания события или NULL, чтобы ждать вечно |
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_add ( struct event * ev , const struct timeval * timeout )
@@ -6102,10 +6104,10 @@ function event_add() планирует выполнение события 'ev'
 
 см.: event_del(), event_assign(), event_new()
 
-**Форма вызова:**
+**Форма вызова [`event_add`](../net.lm2#L11441):**
 
 ```lm2
-net\event\libevent\add(ev := input_ev; timeout := input_timeout)
+net\event\libevent\add(input_ev input_timeout)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6118,14 +6120,14 @@ net\event\libevent\add(ev := input_ev; timeout := input_timeout)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct event *` | Параметр исходного C-объявления. |
-| `arg2` | `struct event_base *` | Параметр исходного C-объявления. |
-| `arg3` | `evutil_socket_t` | Параметр исходного C-объявления. |
-| `arg4` | `short` | Параметр исходного C-объявления. |
-| `arg5` | `event_callback_fn` | Параметр исходного C-объявления. |
-| `arg6` | `void *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_network_extra_libevent_struct_event_28a99bdd0b` | — |
+| `arg2` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
+| `arg3` | `c.evutil_socket_t` | — |
+| `arg4` | `c.short` | — |
+| `arg5` | `c.event_callback_fn` | — |
+| `arg6` | `@` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_assign ( struct event * , struct event_base * , evutil_socket_t , short , event_callback_fn , void * )
@@ -6149,10 +6151,10 @@ argument этой function и поведение создаваемых ею с�
 см.: event_new(), event_add(), event_del(), event_base_once(),
 event_get_struct_event_size()
 
-**Форма вызова:**
+**Форма вызова [`event_assign`](../net.lm2#L11427):**
 
 ```lm2
-net\event\libevent\assign(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6)
+net\event\libevent\assign(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6165,11 +6167,11 @@ net\event\libevent\assign(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct event_base *` | event_base, на котором активируются события. |
-| `fd` | `evutil_socket_t` | FD для активных событий. |
-| `events` | `short` | Один или несколько из EV_{READ,WRITE,TIMEOUT}. |
+| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | event_base, на котором активируются события. |
+| `fd` | `c.evutil_socket_t` | FD для активных событий. |
+| `events` | `c.short` | Один или несколько из EV_{READ,WRITE,TIMEOUT}. |
 
 ```c
 EVENT2_EXPORT_SYMBOL void event_base_active_by_fd ( struct event_base * base , evutil_socket_t fd , short events )
@@ -6181,10 +6183,10 @@ EVENT2_EXPORT_SYMBOL void event_base_active_by_fd ( struct event_base * base , e
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`event_base_active_by_fd`](../net.lm2#L11567):**
 
 ```lm2
-net\event\libevent\base_active_by_fd(base := input_base; fd := input_fd; events := input_events)
+net\event\libevent\base_active_by_fd(input_base input_fd input_events)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6197,10 +6199,10 @@ net\event\libevent\base_active_by_fd(base := input_base; fd := input_fd; events 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct event_base *` | event_base, на котором активируются события. |
-| `sig` | `int` | Параметр исходного C-объявления. |
+| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | event_base, на котором активируются события. |
+| `sig` | `int` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void event_base_active_by_signal ( struct event_base * base , int sig )
@@ -6212,10 +6214,10 @@ EVENT2_EXPORT_SYMBOL void event_base_active_by_signal ( struct event_base * base
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`event_base_active_by_signal`](../net.lm2#L11845):**
 
 ```lm2
-net\event\libevent\base_active_by_signal(base := input_base; sig := input_sig)
+net\event\libevent\base_active_by_signal(input_base input_sig)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6228,9 +6230,9 @@ net\event\libevent\base_active_by_signal(base := input_base; sig := input_sig)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct event_base *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_base_dispatch ( struct event_base * )
@@ -6244,10 +6246,10 @@ EVENT2_EXPORT_SYMBOL int event_base_dispatch ( struct event_base * )
 
 см.: event_base_loop()
 
-**Форма вызова:**
+**Форма вызова [`event_base_dispatch`](../net.lm2#L8777):**
 
 ```lm2
-net\event\libevent\base_dispatch(arg1 := input_arg1)
+net\event\libevent\base_dispatch(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6260,10 +6262,10 @@ net\event\libevent\base_dispatch(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct event_base *` | Параметр исходного C-объявления. |
-| `arg2` | `FILE *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
+| `arg2` | `@c.FILE` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void event_base_dump_events ( struct event_base * , FILE * )
@@ -6275,10 +6277,10 @@ EVENT2_EXPORT_SYMBOL void event_base_dump_events ( struct event_base * , FILE * 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`event_base_dump_events`](../net.lm2#L11887):**
 
 ```lm2
-net\event\libevent\base_dump_events(arg1 := input_arg1; arg2 := input_arg2)
+net\event\libevent\base_dump_events(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6291,11 +6293,11 @@ net\event\libevent\base_dump_events(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct event_base *` | event_base для сканирования событий. |
-| `fn` | `event_base_foreach_event_cb` | callback для получения событий. |
-| `arg` | `void *` | argument, передаваемый в callback. |
+| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | event_base для сканирования событий. |
+| `fn` | `c.event_base_foreach_event_cb` | callback для получения событий. |
+| `arg` | `@` | argument, передаваемый в callback. |
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_base_foreach_event ( struct event_base * base , event_base_foreach_event_cb fn , void * arg )
@@ -6313,10 +6315,10 @@ callback должна вернуть 0, чтобы продолжить итер
 
 **Результат:** 0, если мы перебирали каждое событие, или значение, возвращаемое callback, если цикл завершился досрочно.
 
-**Форма вызова:**
+**Форма вызова [`event_base_foreach_event`](../net.lm2#L11533):**
 
 ```lm2
-net\event\libevent\base_foreach_event(base := input_base; fn := input_fn; arg := input_arg)
+net\event\libevent\base_foreach_event(input_base input_fn input_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6329,9 +6331,9 @@ net\event\libevent\base_foreach_event(base := input_base; fn := input_fn; arg :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct event_base *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void event_base_free ( struct event_base * )
@@ -6345,10 +6347,10 @@ EVENT2_EXPORT_SYMBOL void event_base_free ( struct event_base * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`event_base_free`](../net.lm2#L8814):**
 
 ```lm2
-net\event\libevent\base_free(arg1 := input_arg1)
+net\event\libevent\base_free(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6361,9 +6363,9 @@ net\event\libevent\base_free(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct event_base *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void event_base_free_nofinalize ( struct event_base * )
@@ -6373,10 +6375,10 @@ EVENT2_EXPORT_SYMBOL void event_base_free_nofinalize ( struct event_base * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`event_base_free_nofinalize`](../net.lm2#L8820):**
 
 ```lm2
-net\event\libevent\base_free_nofinalize(arg1 := input_arg1)
+net\event\libevent\base_free_nofinalize(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6389,9 +6391,9 @@ net\event\libevent\base_free_nofinalize(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `const struct event_base *` | Параметр исходного C-объявления. |
+| `base` | `c.lmx_network_extra_libevent_readonly_struct_event_base_def1459ba8` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_base_get_features ( const struct event_base * base )
@@ -6403,10 +6405,10 @@ EVENT2_EXPORT_SYMBOL int event_base_get_features ( const struct event_base * bas
 
 см.: event_method_feature
 
-**Форма вызова:**
+**Форма вызова [`event_base_get_features`](../net.lm2#L8100):**
 
 ```lm2
-net\event\libevent\base_get_features(base := input_base)
+net\event\libevent\base_get_features(input_base)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6419,11 +6421,11 @@ net\event\libevent\base_get_features(base := input_base)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct event_base *` | Параметр исходного C-объявления. |
-| `arg2` | `unsigned int` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
+| `arg2` | `unsigned` | — |
+| `arg3` | `int` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_base_get_max_events ( struct event_base * , unsigned int , int )
@@ -6433,10 +6435,10 @@ EVENT2_EXPORT_SYMBOL int event_base_get_max_events ( struct event_base * , unsig
 
 **Результат:** количество событий, указанное во flag
 
-**Форма вызова:**
+**Форма вызова [`event_base_get_max_events`](../net.lm2#L11917):**
 
 ```lm2
-net\event\libevent\base_get_max_events(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+net\event\libevent\base_get_max_events(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6449,9 +6451,9 @@ net\event\libevent\base_get_max_events(arg1 := input_arg1; arg2 := input_arg2; a
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct event_base *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_network_extra_libevent_readonly_struct_event_base_def1459ba8` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * event_base_get_method ( const struct event_base * )
@@ -6461,10 +6463,10 @@ EVENT2_EXPORT_SYMBOL const char * event_base_get_method ( const struct event_bas
 
 **Результат:** string, идентифицирующая механизм событий ядра (kqueue, epoll и т. д.).
 
-**Форма вызова:**
+**Форма вызова [`event_base_get_method`](../net.lm2#L8089):**
 
 ```lm2
-net\event\libevent\base_get_method(arg1 := input_arg1)
+net\event\libevent\base_get_method(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6477,9 +6479,9 @@ net\event\libevent\base_get_method(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `eb` | `struct event_base *` | structure event_base, возвращаемая event_base_new() |
+| `eb` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | structure event_base, возвращаемая event_base_new() |
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_base_get_npriorities ( struct event_base * eb )
@@ -6491,10 +6493,10 @@ EVENT2_EXPORT_SYMBOL int event_base_get_npriorities ( struct event_base * eb )
 
 см.: event_base_priority_init()
 
-**Форма вызова:**
+**Форма вызова [`event_base_get_npriorities`](../net.lm2#L8889):**
 
 ```lm2
-net\event\libevent\base_get_npriorities(eb := input_eb)
+net\event\libevent\base_get_npriorities(input_eb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6507,10 +6509,10 @@ net\event\libevent\base_get_npriorities(eb := input_eb)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct event_base *` | Параметр исходного C-объявления. |
-| `arg2` | `unsigned int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
+| `arg2` | `unsigned` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_base_get_num_events ( struct event_base * , unsigned int )
@@ -6524,10 +6526,10 @@ EVENT2_EXPORT_SYMBOL int event_base_get_num_events ( struct event_base * , unsig
 
 **Результат:** количество событий, указанное во flag
 
-**Форма вызова:**
+**Форма вызова [`event_base_get_num_events`](../net.lm2#L11901):**
 
 ```lm2
-net\event\libevent\base_get_num_events(arg1 := input_arg1; arg2 := input_arg2)
+net\event\libevent\base_get_num_events(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6540,9 +6542,9 @@ net\event\libevent\base_get_num_events(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct event_base *` | Параметр исходного C-объявления. |
+| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct event * event_base_get_running_event ( struct event_base * base )
@@ -6554,10 +6556,10 @@ EVENT2_EXPORT_SYMBOL struct event * event_base_get_running_event ( struct event_
 
 **Native result:** `struct event *`.
 
-**Форма вызова:**
+**Форма вызова [`event_base_get_running_event`](../net.lm2#L8830):**
 
 ```lm2
-net\event\libevent\base_get_running_event(base := input_base)
+net\event\libevent\base_get_running_event(input_base)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6570,10 +6572,10 @@ net\event\libevent\base_get_running_event(base := input_base)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct event_base *` | Параметр исходного C-объявления. |
-| `tv` | `struct timeval *` | Параметр исходного C-объявления. |
+| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
+| `tv` | `c.lmx_network_extra_libevent_struct_timeval_ec4082b56b` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_base_gettimeofday_cached ( struct event_base * base , struct timeval * tv )
@@ -6587,10 +6589,10 @@ EVENT2_EXPORT_SYMBOL int event_base_gettimeofday_cached ( struct event_base * ba
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`event_base_gettimeofday_cached`](../net.lm2#L11780):**
 
 ```lm2
-net\event\libevent\base_gettimeofday_cached(base := input_base; tv := input_tv)
+net\event\libevent\base_gettimeofday_cached(input_base input_tv)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6603,9 +6605,9 @@ net\event\libevent\base_gettimeofday_cached(base := input_base; tv := input_tv)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct event_base *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_base_got_break ( struct event_base * )
@@ -6620,10 +6622,10 @@ EVENT2_EXPORT_SYMBOL int event_base_got_break ( struct event_base * )
 см.: event_base_loopbreak()
 см.: event_base_got_exit()
 
-**Форма вызова:**
+**Форма вызова [`event_base_got_break`](../net.lm2#L8784):**
 
 ```lm2
-net\event\libevent\base_got_break(arg1 := input_arg1)
+net\event\libevent\base_got_break(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6636,9 +6638,9 @@ net\event\libevent\base_got_break(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct event_base *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_base_got_exit ( struct event_base * )
@@ -6653,10 +6655,10 @@ EVENT2_EXPORT_SYMBOL int event_base_got_exit ( struct event_base * )
 см.: event_base_loopexit()
 см.: event_base_got_break()
 
-**Форма вызова:**
+**Форма вызова [`event_base_got_exit`](../net.lm2#L8791):**
 
 ```lm2
-net\event\libevent\base_got_exit(arg1 := input_arg1)
+net\event\libevent\base_got_exit(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6669,10 +6671,10 @@ net\event\libevent\base_got_exit(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct event_base *` | Параметр исходного C-объявления. |
-| `duration` | `const struct timeval *` | Параметр исходного C-объявления. |
+| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
+| `duration` | `c.lmx_network_extra_libevent_readonly_struct_timeval_453beb0296` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL const struct timeval * event_base_init_common_timeout ( struct event_base * base , const struct timeval * duration )
@@ -6688,10 +6690,10 @@ EVENT2_EXPORT_SYMBOL const struct timeval * event_base_init_common_timeout ( str
 
 **Native result:** `const struct timeval *`.
 
-**Форма вызова:**
+**Форма вызова [`event_base_init_common_timeout`](../net.lm2#L11696):**
 
 ```lm2
-net\event\libevent\base_init_common_timeout(base := input_base; duration := input_duration)
+net\event\libevent\base_init_common_timeout(input_base input_duration)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6704,10 +6706,10 @@ net\event\libevent\base_init_common_timeout(base := input_base; duration := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct event_base *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
+| `arg2` | `int` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_base_loop ( struct event_base * , int )
@@ -6724,10 +6726,10 @@ EVENT2_EXPORT_SYMBOL int event_base_loop ( struct event_base * , int )
 см.: event_base_loopexit(), event_base_dispatch(), EVLOOP_ONCE,
 EVLOOP_NONBLOCK
 
-**Форма вызова:**
+**Форма вызова [`event_base_loop`](../net.lm2#L11826):**
 
 ```lm2
-net\event\libevent\base_loop(arg1 := input_arg1; arg2 := input_arg2)
+net\event\libevent\base_loop(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6740,9 +6742,9 @@ net\event\libevent\base_loop(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct event_base *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_base_loopbreak ( struct event_base * )
@@ -6759,10 +6761,10 @@ event_base_loop() прервет цикл после завершения сле
 
 см.: event_base_loopexit()
 
-**Форма вызова:**
+**Форма вызова [`event_base_loopbreak`](../net.lm2#L8798):**
 
 ```lm2
-net\event\libevent\base_loopbreak(arg1 := input_arg1)
+net\event\libevent\base_loopbreak(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6775,9 +6777,9 @@ net\event\libevent\base_loopbreak(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct event_base *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_base_loopcontinue ( struct event_base * )
@@ -6796,10 +6798,10 @@ event_base_loopbreak() обычно вызывается из callback этог�
 
 см.: event_base_loopbreak()
 
-**Форма вызова:**
+**Форма вызова [`event_base_loopcontinue`](../net.lm2#L8805):**
 
 ```lm2
-net\event\libevent\base_loopcontinue(arg1 := input_arg1)
+net\event\libevent\base_loopcontinue(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6812,10 +6814,10 @@ net\event\libevent\base_loopcontinue(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct event_base *` | Параметр исходного C-объявления. |
-| `arg2` | `const struct timeval *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
+| `arg2` | `c.lmx_network_extra_libevent_readonly_struct_timeval_453beb0296` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_base_loopexit ( struct event_base * , const struct timeval * )
@@ -6831,10 +6833,10 @@ EVENT2_EXPORT_SYMBOL int event_base_loopexit ( struct event_base * , const struc
 
 см.: event_base_loopbreak()
 
-**Форма вызова:**
+**Форма вызова [`event_base_loopexit`](../net.lm2#L11684):**
 
 ```lm2
-net\event\libevent\base_loopexit(arg1 := input_arg1; arg2 := input_arg2)
+net\event\libevent\base_loopexit(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6859,7 +6861,7 @@ EVENT2_EXPORT_SYMBOL struct event_base * event_base_new ( void )
 
 см.: event_base_free(), event_base_new_with_config()
 
-**Форма вызова:**
+**Форма вызова [`event_base_new`](../net.lm2#L13312):**
 
 ```lm2
 net\event\libevent\base_new()
@@ -6875,9 +6877,9 @@ net\event\libevent\base_new()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct event_config *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_network_extra_libevent_readonly_struct_event_config_d6b6e4effd` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct event_base * event_base_new_with_config ( const struct event_config * )
@@ -6891,10 +6893,10 @@ EVENT2_EXPORT_SYMBOL struct event_base * event_base_new_with_config ( const stru
 
 см.: event_base_new(), event_base_free(), event_init(), event_assign()
 
-**Форма вызова:**
+**Форма вызова [`event_base_new_with_config`](../net.lm2#L8113):**
 
 ```lm2
-net\event\libevent\base_new_with_config(arg1 := input_arg1)
+net\event\libevent\base_new_with_config(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6907,14 +6909,14 @@ net\event\libevent\base_new_with_config(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct event_base *` | Параметр исходного C-объявления. |
-| `arg2` | `evutil_socket_t` | Параметр исходного C-объявления. |
-| `arg3` | `short` | Параметр исходного C-объявления. |
-| `arg4` | `event_callback_fn` | Параметр исходного C-объявления. |
-| `arg5` | `void *` | Параметр исходного C-объявления. |
-| `arg6` | `const struct timeval *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
+| `arg2` | `c.evutil_socket_t` | — |
+| `arg3` | `c.short` | — |
+| `arg4` | `c.event_callback_fn` | — |
+| `arg5` | `@` | — |
+| `arg6` | `c.lmx_network_extra_libevent_readonly_struct_timeval_453beb0296` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_base_once ( struct event_base * , evutil_socket_t , short , event_callback_fn , void * , const struct timeval * )
@@ -6928,10 +6930,10 @@ function event_base_once() аналогична event_new().  Однако он 
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова:**
+**Форма вызова [`event_base_once`](../net.lm2#L11516):**
 
 ```lm2
-net\event\libevent\base_once(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6)
+net\event\libevent\base_once(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6944,10 +6946,10 @@ net\event\libevent\base_once(arg1 := input_arg1; arg2 := input_arg2; arg3 := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct event_base *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
+| `arg2` | `int` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_base_priority_init ( struct event_base * , int )
@@ -6966,10 +6968,10 @@ EVENT2_EXPORT_SYMBOL int event_base_priority_init ( struct event_base * , int )
 
 см.: event_priority_set()
 
-**Форма вызова:**
+**Форма вызова [`event_base_priority_init`](../net.lm2#L11834):**
 
 ```lm2
-net\event\libevent\base_priority_init(arg1 := input_arg1; arg2 := input_arg2)
+net\event\libevent\base_priority_init(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6982,10 +6984,10 @@ net\event\libevent\base_priority_init(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct event_base *` | Параметр исходного C-объявления. |
-| `arg2` | `struct event *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
+| `arg2` | `c.lmx_network_extra_libevent_struct_event_28a99bdd0b` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_base_set ( struct event_base * , struct event * )
@@ -6997,10 +6999,10 @@ EVENT2_EXPORT_SYMBOL int event_base_set ( struct event_base * , struct event * )
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`event_base_set`](../net.lm2#L11794):**
 
 ```lm2
-net\event\libevent\base_set(arg1 := input_arg1; arg2 := input_arg2)
+net\event\libevent\base_set(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7013,9 +7015,9 @@ net\event\libevent\base_set(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct event_base *` | Параметр исходного C-объявления. |
+| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_base_update_cache_time ( struct event_base * base )
@@ -7029,10 +7031,10 @@ EVENT2_EXPORT_SYMBOL int event_base_update_cache_time ( struct event_base * base
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`event_base_update_cache_time`](../net.lm2#L8864):**
 
 ```lm2
-net\event\libevent\base_update_cache_time(base := input_base)
+net\event\libevent\base_update_cache_time(input_base)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7045,10 +7047,10 @@ net\event\libevent\base_update_cache_time(base := input_base)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cfg` | `struct event_config *` | object конфигурации события |
-| `method` | `const char *` | имя method события, которого следует избегать |
+| `cfg` | `c.lmx_network_extra_libevent_struct_event_config_77095226bc` | object конфигурации события |
+| `method` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | имя method события, которого следует избегать |
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_config_avoid_method ( struct event_config * cfg , const char * method )
@@ -7060,10 +7062,10 @@ EVENT2_EXPORT_SYMBOL int event_config_avoid_method ( struct event_config * cfg ,
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`event_config_avoid_method`](../net.lm2#L11931):**
 
 ```lm2
-net\event\libevent\config_avoid_method(cfg := input_cfg; method := input_method)
+net\event\libevent\config_avoid_method(input_cfg input_method)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7076,9 +7078,9 @@ net\event\libevent\config_avoid_method(cfg := input_cfg; method := input_method)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cfg` | `struct event_config *` | object конфигурации события, который необходимо освободить. |
+| `cfg` | `c.lmx_network_extra_libevent_struct_event_config_77095226bc` | object конфигурации события, который необходимо освободить. |
 
 ```c
 EVENT2_EXPORT_SYMBOL void event_config_free ( struct event_config * cfg )
@@ -7088,10 +7090,10 @@ EVENT2_EXPORT_SYMBOL void event_config_free ( struct event_config * cfg )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`event_config_free`](../net.lm2#L8899):**
 
 ```lm2
-net\event\libevent\config_free(cfg := input_cfg)
+net\event\libevent\config_free(input_cfg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7118,7 +7120,7 @@ object конфигурации событий можно использоват
 
 см.: event_base_new_with_config(), event_config_free(), event_config
 
-**Форма вызова:**
+**Форма вызова [`event_config_new`](../net.lm2#L13328):**
 
 ```lm2
 net\event\libevent\config_new()
@@ -7134,9 +7136,9 @@ net\event\libevent\config_new()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cfg` | `struct event_config *` | object конфигурации события |
+| `cfg` | `c.lmx_network_extra_libevent_struct_event_config_77095226bc` | object конфигурации события |
 | `feature` | `int` | битовое поле одного или нескольких значений event_method_feature. Заменяет значения из предыдущих вызовов этой function. |
 
 ```c
@@ -7154,10 +7156,10 @@ event_config_require_features(cfg, 0); база = event_base_new_with_config(cfg
 
 см.: event_method_feature, event_base_new_with_config()
 
-**Форма вызова:**
+**Форма вызова [`event_config_require_features`](../net.lm2#L11985):**
 
 ```lm2
-net\event\libevent\config_require_features(cfg := input_cfg; feature := input_feature)
+net\event\libevent\config_require_features(input_cfg input_feature)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7170,10 +7172,10 @@ net\event\libevent\config_require_features(cfg := input_cfg; feature := input_fe
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cfg` | `struct event_config *` | Параметр исходного C-объявления. |
-| `flag` | `int` | Параметр исходного C-объявления. |
+| `cfg` | `c.lmx_network_extra_libevent_struct_event_config_77095226bc` | — |
+| `flag` | `int` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_config_set_flag ( struct event_config * cfg , int flag )
@@ -7185,10 +7187,10 @@ EVENT2_EXPORT_SYMBOL int event_config_set_flag ( struct event_config * cfg , int
 
 см.: event_base_config_flags, event_base_new_with_config()
 
-**Форма вызова:**
+**Форма вызова [`event_config_set_flag`](../net.lm2#L11998):**
 
 ```lm2
-net\event\libevent\config_set_flag(cfg := input_cfg; flag := input_flag)
+net\event\libevent\config_set_flag(input_cfg input_flag)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7201,10 +7203,10 @@ net\event\libevent\config_set_flag(cfg := input_cfg; flag := input_flag)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cfg` | `struct event_config *` | object конфигурации event_base. |
-| `max_interval` | `const struct timeval *` | Интервал, по истечении которого Libevent должен прекратить выполнение callback и проверить наличие дополнительных событий, или NULL, если такого интервала не должно быть. |
+| `cfg` | `c.lmx_network_extra_libevent_struct_event_config_77095226bc` | object конфигурации event_base. |
+| `max_interval` | `c.lmx_network_extra_libevent_readonly_struct_timeval_453beb0296` | Интервал, по истечении которого Libevent должен прекратить выполнение callback и проверить наличие дополнительных событий, или NULL, если такого интервала не должно быть. |
 | `max_callbacks` | `int` | Количество callback, после которых Libevent должен прекратить выполнение callback и проверить наличие дополнительных событий, или -1, если такого ограничения не должно быть. |
 | `min_priority` | `int` | Приоритет, ниже которого max_interval и max_callbacks не должны применяться.  Если для этого параметра установлено значение 0, они применяются для событий любого приоритета; если для него установлено значение 1, они применяются для событий с приоритетом 1 и выше и так далее. |
 
@@ -7218,10 +7220,10 @@ EVENT2_EXPORT_SYMBOL int event_config_set_max_dispatch_interval ( struct event_c
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`event_config_set_max_dispatch_interval`](../net.lm2#L11956):**
 
 ```lm2
-net\event\libevent\config_set_max_dispatch_interval(cfg := input_cfg; max_interval := input_max_interval; max_callbacks := input_max_callbacks; min_priority := input_min_priority)
+net\event\libevent\config_set_max_dispatch_interval(input_cfg input_max_interval input_max_callbacks input_min_priority)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7234,9 +7236,9 @@ net\event\libevent\config_set_max_dispatch_interval(cfg := input_cfg; max_interv
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cfg` | `struct event_config *` | object конфигурации события |
+| `cfg` | `c.lmx_network_extra_libevent_struct_event_config_77095226bc` | object конфигурации события |
 | `cpus` | `int` | количество процессоров |
 
 ```c
@@ -7247,10 +7249,10 @@ EVENT2_EXPORT_SYMBOL int event_config_set_num_cpus_hint ( struct event_config * 
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`event_config_set_num_cpus_hint`](../net.lm2#L11971):**
 
 ```lm2
-net\event\libevent\config_set_num_cpus_hint(cfg := input_cfg; cpus := input_cpus)
+net\event\libevent\config_set_num_cpus_hint(input_cfg input_cpus)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7263,9 +7265,9 @@ net\event\libevent\config_set_num_cpus_hint(cfg := input_cfg; cpus := input_cpus
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct event *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_network_extra_libevent_struct_event_28a99bdd0b` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void event_debug_unassign ( struct event * )
@@ -7279,10 +7281,10 @@ EVENT2_EXPORT_SYMBOL void event_debug_unassign ( struct event * )
 
 см.: event_enable_debug_mode()
 
-**Форма вызова:**
+**Форма вызова [`event_debug_unassign`](../net.lm2#L8734):**
 
 ```lm2
-net\event\libevent\debug_unassign(arg1 := input_arg1)
+net\event\libevent\debug_unassign(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7295,9 +7297,9 @@ net\event\libevent\debug_unassign(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct event *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_network_extra_libevent_struct_event_28a99bdd0b` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_del ( struct event * )
@@ -7311,10 +7313,10 @@ function event_del() отменит событие в argument ev.  Если с�
 
 см.: event_add()
 
-**Форма вызова:**
+**Форма вызова [`event_del`](../net.lm2#L8724):**
 
 ```lm2
-net\event\libevent\del(arg1 := input_arg1)
+net\event\libevent\del(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7327,9 +7329,9 @@ net\event\libevent\del(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ev` | `struct event *` | Параметр исходного C-объявления. |
+| `ev` | `c.lmx_network_extra_libevent_struct_event_28a99bdd0b` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_del_block ( struct event * ev )
@@ -7339,10 +7341,10 @@ EVENT2_EXPORT_SYMBOL int event_del_block ( struct event * ev )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`event_del_block`](../net.lm2#L8751):**
 
 ```lm2
-net\event\libevent\del_block(ev := input_ev)
+net\event\libevent\del_block(input_ev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7355,9 +7357,9 @@ net\event\libevent\del_block(ev := input_ev)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ev` | `struct event *` | Параметр исходного C-объявления. |
+| `ev` | `c.lmx_network_extra_libevent_struct_event_28a99bdd0b` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_del_noblock ( struct event * ev )
@@ -7367,10 +7369,10 @@ EVENT2_EXPORT_SYMBOL int event_del_noblock ( struct event * ev )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`event_del_noblock`](../net.lm2#L8758):**
 
 ```lm2
-net\event\libevent\del_noblock(ev := input_ev)
+net\event\libevent\del_noblock(input_ev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7401,7 +7403,7 @@ EVENT2_EXPORT_SYMBOL int event_dispatch ( void )
 
 см.: event_base_dispatch(), event_init()
 
-**Форма вызова:**
+**Форма вызова [`event_dispatch`](../net.lm2#L13357):**
 
 ```lm2
 net\event\libevent\dispatch()
@@ -7417,9 +7419,9 @@ net\event\libevent\dispatch()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `which` | `ev_uint32_t` | Управляет включением отладочных сообщений.  Эта опция пока не используется; для прямой совместимости необходимо передать константу "EVENT_DBG_ALL", чтобы включить журналы отладки, или "EVENT_DBG_NONE", чтобы отключить журналы отладки. |
+| `which` | `c.ev_uint32_t` | Управляет включением отладочных сообщений.  Эта опция пока не используется; для прямой совместимости необходимо передать константу "EVENT_DBG_ALL", чтобы включить журналы отладки, или "EVENT_DBG_NONE", чтобы отключить журналы отладки. |
 
 ```c
 EVENT2_EXPORT_SYMBOL void event_enable_debug_logging ( ev_uint32_t which )
@@ -7433,10 +7435,10 @@ EVENT2_EXPORT_SYMBOL void event_enable_debug_logging ( ev_uint32_t which )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`event_enable_debug_logging`](../net.lm2#L7772):**
 
 ```lm2
-net\event\libevent\enable_debug_logging(which := input_which)
+net\event\libevent\enable_debug_logging(input_which)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7466,7 +7468,7 @@ EVENT2_EXPORT_SYMBOL void event_enable_debug_mode ( void )
 
 см.: event_debug_unassign()
 
-**Форма вызова:**
+**Форма вызова [`event_enable_debug_mode`](../net.lm2#L13447):**
 
 ```lm2
 net\event\libevent\enable_debug_mode()
@@ -7482,11 +7484,11 @@ net\event\libevent\enable_debug_mode()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `unsigned` | Параметр исходного C-объявления. |
-| `arg2` | `struct event *` | Параметр исходного C-объявления. |
-| `arg3` | `event_finalize_callback_fn` | Параметр исходного C-объявления. |
+| `arg1` | `unsigned` | — |
+| `arg2` | `c.lmx_network_extra_libevent_struct_event_28a99bdd0b` | — |
+| `arg3` | `c.event_finalize_callback_fn` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_finalize ( unsigned , struct event * , event_finalize_callback_fn )
@@ -7494,10 +7496,10 @@ EVENT2_EXPORT_SYMBOL int event_finalize ( unsigned , struct event * , event_fina
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`event_finalize`](../net.lm2#L13239):**
 
 ```lm2
-net\event\libevent\finalize(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+net\event\libevent\finalize(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7512,9 +7514,9 @@ net\event\libevent\finalize(arg1 := input_arg1; arg2 := input_arg2; arg3 := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct event *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_network_extra_libevent_struct_event_28a99bdd0b` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void event_free ( struct event * )
@@ -7526,10 +7528,10 @@ EVENT2_EXPORT_SYMBOL void event_free ( struct event * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`event_free`](../net.lm2#L8740):**
 
 ```lm2
-net\event\libevent\free(arg1 := input_arg1)
+net\event\libevent\free(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7542,11 +7544,11 @@ net\event\libevent\free(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `unsigned` | Параметр исходного C-объявления. |
-| `arg2` | `struct event *` | Параметр исходного C-объявления. |
-| `arg3` | `event_finalize_callback_fn` | Параметр исходного C-объявления. |
+| `arg1` | `unsigned` | — |
+| `arg2` | `c.lmx_network_extra_libevent_struct_event_28a99bdd0b` | — |
+| `arg3` | `c.event_finalize_callback_fn` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_free_finalize ( unsigned , struct event * , event_finalize_callback_fn )
@@ -7554,10 +7556,10 @@ EVENT2_EXPORT_SYMBOL int event_free_finalize ( unsigned , struct event * , event
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`event_free_finalize`](../net.lm2#L13246):**
 
 ```lm2
-net\event\libevent\free_finalize(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+net\event\libevent\free_finalize(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7572,14 +7574,14 @@ net\event\libevent\free_finalize(arg1 := input_arg1; arg2 := input_arg2; arg3 :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `event` | `const struct event *` | Параметр исходного C-объявления. |
-| `base_out` | `struct event_base * *` | Параметр исходного C-объявления. |
-| `fd_out` | `evutil_socket_t *` | Параметр исходного C-объявления. |
-| `events_out` | `short *` | Параметр исходного C-объявления. |
-| `callback_out` | `event_callback_fn *` | Параметр исходного C-объявления. |
-| `arg_out` | `void * *` | Параметр исходного C-объявления. |
+| `event` | `c.lmx_network_extra_libevent_readonly_struct_event_048d2b26a5` | — |
+| `base_out` | `c.lmx_network_extra_libevent_struct_event_base_aedb2a13d3` | — |
+| `fd_out` | `@c.evutil_socket_t` | — |
+| `events_out` | `@c.short` | — |
+| `callback_out` | `@c.event_callback_fn` | — |
+| `arg_out` | `@@` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void event_get_assignment ( const struct event * event , struct event_base * * base_out , evutil_socket_t * fd_out , short * events_out , event_callback_fn * callback_out , void * * arg_out )
@@ -7591,10 +7593,10 @@ EVENT2_EXPORT_SYMBOL void event_get_assignment ( const struct event * event , st
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`event_get_assignment`](../net.lm2#L9598):**
 
 ```lm2
-net\event\libevent\get_assignment(event := input_event; base_out := input_base_out; fd_out := input_fd_out; events_out := input_events_out; callback_out := input_callback_out; arg_out := input_arg_out)
+net\event\libevent\get_assignment(input_event input_base_out input_fd_out input_events_out input_callback_out input_arg_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7607,9 +7609,9 @@ net\event\libevent\get_assignment(event := input_event; base_out := input_base_o
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ev` | `const struct event *` | Параметр исходного C-объявления. |
+| `ev` | `c.lmx_network_extra_libevent_readonly_struct_event_048d2b26a5` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct event_base * event_get_base ( const struct event * ev )
@@ -7619,10 +7621,10 @@ EVENT2_EXPORT_SYMBOL struct event_base * event_get_base ( const struct event * e
 
 **Native result:** `struct event_base *`.
 
-**Форма вызова:**
+**Форма вызова [`event_get_base`](../net.lm2#L8040):**
 
 ```lm2
-net\event\libevent\get_base(ev := input_ev)
+net\event\libevent\get_base(input_ev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7635,9 +7637,9 @@ net\event\libevent\get_base(ev := input_ev)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ev` | `const struct event *` | Параметр исходного C-объявления. |
+| `ev` | `c.lmx_network_extra_libevent_readonly_struct_event_048d2b26a5` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL event_callback_fn event_get_callback ( const struct event * ev )
@@ -7647,10 +7649,10 @@ EVENT2_EXPORT_SYMBOL event_callback_fn event_get_callback ( const struct event *
 
 **Native result:** `event_callback_fn`.
 
-**Форма вызова:**
+**Форма вызова [`event_get_callback`](../net.lm2#L8020):**
 
 ```lm2
-net\event\libevent\get_callback(ev := input_ev)
+net\event\libevent\get_callback(input_ev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7663,9 +7665,9 @@ net\event\libevent\get_callback(ev := input_ev)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ev` | `const struct event *` | Параметр исходного C-объявления. |
+| `ev` | `c.lmx_network_extra_libevent_readonly_struct_event_048d2b26a5` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void * event_get_callback_arg ( const struct event * ev )
@@ -7675,10 +7677,10 @@ EVENT2_EXPORT_SYMBOL void * event_get_callback_arg ( const struct event * ev )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`event_get_callback_arg`](../net.lm2#L8077):**
 
 ```lm2
-net\event\libevent\get_callback_arg(ev := input_ev)
+net\event\libevent\get_callback_arg(input_ev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7691,9 +7693,9 @@ net\event\libevent\get_callback_arg(ev := input_ev)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ev` | `const struct event *` | Параметр исходного C-объявления. |
+| `ev` | `c.lmx_network_extra_libevent_readonly_struct_event_048d2b26a5` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL short event_get_events ( const struct event * ev )
@@ -7703,10 +7705,10 @@ EVENT2_EXPORT_SYMBOL short event_get_events ( const struct event * ev )
 
 **Native result:** `short`.
 
-**Форма вызова:**
+**Форма вызова [`event_get_events`](../net.lm2#L8050):**
 
 ```lm2
-net\event\libevent\get_events(ev := input_ev)
+net\event\libevent\get_events(input_ev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7719,9 +7721,9 @@ net\event\libevent\get_events(ev := input_ev)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ev` | `const struct event *` | Параметр исходного C-объявления. |
+| `ev` | `c.lmx_network_extra_libevent_readonly_struct_event_048d2b26a5` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL evutil_socket_t event_get_fd ( const struct event * ev )
@@ -7731,10 +7733,10 @@ EVENT2_EXPORT_SYMBOL evutil_socket_t event_get_fd ( const struct event * ev )
 
 **Native result:** `evutil_socket_t`.
 
-**Форма вызова:**
+**Форма вызова [`event_get_fd`](../net.lm2#L8030):**
 
 ```lm2
-net\event\libevent\get_fd(ev := input_ev)
+net\event\libevent\get_fd(input_ev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7763,7 +7765,7 @@ thread-safe интерфейс не требуется — информация 
 
 см.: event_base_get_method()
 
-**Форма вызова:**
+**Форма вызова [`event_get_method`](../net.lm2#L13265):**
 
 ```lm2
 net\event\libevent\get_method()
@@ -7779,9 +7781,9 @@ net\event\libevent\get_method()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ev` | `const struct event *` | Параметр исходного C-объявления. |
+| `ev` | `c.lmx_network_extra_libevent_readonly_struct_event_048d2b26a5` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_get_priority ( const struct event * ev )
@@ -7793,10 +7795,10 @@ EVENT2_EXPORT_SYMBOL int event_get_priority ( const struct event * ev )
 
 см.: event_priority_init(), event_get_priority()
 
-**Форма вызова:**
+**Форма вызова [`event_get_priority`](../net.lm2#L8060):**
 
 ```lm2
-net\event\libevent\get_priority(ev := input_ev)
+net\event\libevent\get_priority(input_ev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7824,7 +7826,7 @@ EVENT2_EXPORT_SYMBOL size_t event_get_struct_event_size ( void )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`event_get_struct_event_size`](../net.lm2#L13437):**
 
 ```lm2
 net\event\libevent\get_struct_event_size()
@@ -7853,7 +7855,7 @@ EVENT2_EXPORT_SYMBOL const char * * event_get_supported_methods ( void )
 **Результат:** array с pointer на имена method поддержки.
 Конец array обозначается pointer NULL.  При возникновении ошибки возвращается NULL.
 
-**Форма вызова:**
+**Форма вызова [`event_get_supported_methods`](../net.lm2#L13283):**
 
 ```lm2
 net\event\libevent\get_supported_methods()
@@ -7883,7 +7885,7 @@ function для отладки
 
 **Результат:** string, содержащая номер версии Libevent
 
-**Форма вызова:**
+**Форма вызова [`event_get_version`](../net.lm2#L13272):**
 
 ```lm2
 net\event\libevent\get_version()
@@ -7913,7 +7915,7 @@ EVENT2_EXPORT_SYMBOL ev_uint32_t event_get_version_number ( void )
 
 **Native result:** `ev_uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`event_get_version_number`](../net.lm2#L13256):**
 
 ```lm2
 net\event\libevent\get_version_number()
@@ -7929,10 +7931,10 @@ net\event\libevent\get_version_number()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct event_base *` | Параметр исходного C-объявления. |
-| `tp` | `struct timeval *` | Параметр исходного C-объявления. |
+| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
+| `tp` | `c.lmx_network_extra_libevent_struct_timeval_ec4082b56b` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_gettime_monotonic ( struct event_base * base , struct timeval * tp )
@@ -7944,10 +7946,10 @@ EVENT2_EXPORT_SYMBOL int event_gettime_monotonic ( struct event_base * base , st
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`event_gettime_monotonic`](../net.lm2#L11767):**
 
 ```lm2
-net\event\libevent\gettime_monotonic(base := input_base; tp := input_tp)
+net\event\libevent\gettime_monotonic(input_base input_tp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7977,7 +7979,7 @@ event_base,  и совершенно небезопасна для многоп�
 
 см.: event_base_set(), event_base_new()
 
-**Форма вызова:**
+**Форма вызова [`event_init`](../net.lm2#L13318):**
 
 ```lm2
 net\event\libevent\init()
@@ -7993,9 +7995,9 @@ net\event\libevent\init()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ev` | `const struct event *` | structure событий для тестирования |
+| `ev` | `c.lmx_network_extra_libevent_readonly_struct_event_048d2b26a5` | structure событий для тестирования |
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_initialized ( const struct event * ev )
@@ -8009,10 +8011,10 @@ function event_initialized() можно использовать для пров
 
 **Результат:** 1, если structure может быть инициализирована, или 0, если она не была инициализирована.
 
-**Форма вызова:**
+**Форма вызова [`event_initialized`](../net.lm2#L8067):**
 
 ```lm2
-net\event\libevent\initialized(ev := input_ev)
+net\event\libevent\initialized(input_ev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8025,9 +8027,9 @@ net\event\libevent\initialized(ev := input_ev)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `int` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_loop ( int )
@@ -8045,10 +8047,10 @@ EVENT2_EXPORT_SYMBOL int event_loop ( int )
 
 см.: event_base_loop(), event_init()
 
-**Форма вызова:**
+**Форма вызова [`event_loop`](../net.lm2#L9258):**
 
 ```lm2
-net\event\libevent\loop(arg1 := input_arg1)
+net\event\libevent\loop(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8077,7 +8079,7 @@ EVENT2_EXPORT_SYMBOL int event_loopbreak ( void )
 
 см.: event_base_loopbreak(), event_init()
 
-**Форма вызова:**
+**Форма вызова [`event_loopbreak`](../net.lm2#L13418):**
 
 ```lm2
 net\event\libevent\loopbreak()
@@ -8093,9 +8095,9 @@ net\event\libevent\loopbreak()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct timeval *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_network_extra_libevent_readonly_struct_timeval_453beb0296` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_loopexit ( const struct timeval * )
@@ -8111,10 +8113,10 @@ EVENT2_EXPORT_SYMBOL int event_loopexit ( const struct timeval * )
 
 см.: event_init, event_base_loopexit()
 
-**Форма вызова:**
+**Форма вызова [`event_loopexit`](../net.lm2#L8247):**
 
 ```lm2
-net\event\libevent\loopexit(arg1 := input_arg1)
+net\event\libevent\loopexit(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8127,13 +8129,13 @@ net\event\libevent\loopexit(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct event_base *` | Параметр исходного C-объявления. |
-| `arg2` | `evutil_socket_t` | Параметр исходного C-объявления. |
-| `arg3` | `short` | Параметр исходного C-объявления. |
-| `arg4` | `event_callback_fn` | Параметр исходного C-объявления. |
-| `arg5` | `void *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
+| `arg2` | `c.evutil_socket_t` | — |
+| `arg3` | `c.short` | — |
+| `arg4` | `c.event_callback_fn` | — |
+| `arg5` | `@` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct event * event_new ( struct event_base * , evutil_socket_t , short , event_callback_fn , void * )
@@ -8160,10 +8162,10 @@ EV_READ, EV_WRITE,  или EV_SIGNAL.  Здесь flag EV_TIMEOUT указыва
 
 см.: event_free(), event_add(), event_del(), event_assign()
 
-**Форма вызова:**
+**Форма вызова [`event_new`](../net.lm2#L11553):**
 
 ```lm2
-net\event\libevent\new(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+net\event\libevent\new(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8176,13 +8178,13 @@ net\event\libevent\new(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `evutil_socket_t` | Параметр исходного C-объявления. |
-| `arg2` | `short` | Параметр исходного C-объявления. |
-| `arg3` | `void ( * ) ( evutil_socket_t , short , void * )` | Параметр исходного C-объявления. |
-| `arg4` | `void *` | Параметр исходного C-объявления. |
-| `arg5` | `const struct timeval *` | Параметр исходного C-объявления. |
+| `arg1` | `c.evutil_socket_t` | — |
+| `arg2` | `c.short` | — |
+| `arg3` | `c.lmx_network_extra_libevent_void_evutil_socket_t_short_void_a2bdf1b865` | — |
+| `arg4` | `@` | — |
+| `arg5` | `c.lmx_network_extra_libevent_readonly_struct_timeval_453beb0296` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_once ( evutil_socket_t , short , void ( * ) ( evutil_socket_t , short , void * ) , void * , const struct timeval * )
@@ -8198,10 +8200,10 @@ EVENT2_EXPORT_SYMBOL int event_once ( evutil_socket_t , short , void ( * ) ( evu
 
 см.: event_base_once()
 
-**Форма вызова:**
+**Форма вызова [`event_once`](../net.lm2#L9341):**
 
 ```lm2
-net\event\libevent\once(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+net\event\libevent\once(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8214,11 +8216,11 @@ net\event\libevent\once(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_ar
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ev` | `const struct event *` | структура события, ранее переданная в event_add() |
-| `events` | `short` | запрошенный type события; любой из EV_TIMEOUT\|EV_READ\| EV_WRITE\|EV_SIGNAL |
-| `tv` | `struct timeval *` | если это field не NULL и событие имеет timeout, в этом field указывается время истечения timeout. |
+| `ev` | `c.lmx_network_extra_libevent_readonly_struct_event_048d2b26a5` | структура события, ранее переданная в event_add() |
+| `events` | `c.short` | запрошенный type события; любой из EV_TIMEOUT\|EV_READ\| EV_WRITE\|EV_SIGNAL |
+| `tv` | `c.lmx_network_extra_libevent_struct_timeval_ec4082b56b` | если это field не NULL и событие имеет timeout, в этом field указывается время истечения timeout. |
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_pending ( const struct event * ev , short events , struct timeval * tv )
@@ -8228,10 +8230,10 @@ EVENT2_EXPORT_SYMBOL int event_pending ( const struct event * ev , short events 
 
 **Результат:** true, если событие ожидает какого-либо события в 'what' (то есть оно было добавлено) или 0, если событие не добавлено.
 
-**Форма вызова:**
+**Форма вызова [`event_pending`](../net.lm2#L9616):**
 
 ```lm2
-net\event\libevent\pending(ev := input_ev; events := input_events; tv := input_tv)
+net\event\libevent\pending(input_ev input_events input_tv)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8244,9 +8246,9 @@ net\event\libevent\pending(ev := input_ev; events := input_events; tv := input_t
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `int` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_priority_init ( int )
@@ -8260,10 +8262,10 @@ EVENT2_EXPORT_SYMBOL int event_priority_init ( int )
 
 см.: event_base_priority_init()
 
-**Форма вызова:**
+**Форма вызова [`event_priority_init`](../net.lm2#L9264):**
 
 ```lm2
-net\event\libevent\priority_init(arg1 := input_arg1)
+net\event\libevent\priority_init(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8276,10 +8278,10 @@ net\event\libevent\priority_init(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct event *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_network_extra_libevent_struct_event_28a99bdd0b` | — |
+| `arg2` | `int` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_priority_set ( struct event * , int )
@@ -8293,10 +8295,10 @@ EVENT2_EXPORT_SYMBOL int event_priority_set ( struct event * , int )
 
 см.: event_priority_init(), event_get_priority()
 
-**Форма вызова:**
+**Форма вызова [`event_priority_set`](../net.lm2#L11455):**
 
 ```lm2
-net\event\libevent\priority_set(arg1 := input_arg1; arg2 := input_arg2)
+net\event\libevent\priority_set(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8309,9 +8311,9 @@ net\event\libevent\priority_set(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct event_base *` | база событий, которую необходимо повторно инициализировать |
+| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | база событий, которую необходимо повторно инициализировать |
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_reinit ( struct event_base * base )
@@ -8327,10 +8329,10 @@ EVENT2_EXPORT_SYMBOL int event_reinit ( struct event_base * base )
 
 см.: event_base_new()
 
-**Форма вызова:**
+**Форма вызова [`event_reinit`](../net.lm2#L8878):**
 
 ```lm2
-net\event\libevent\reinit(base := input_base)
+net\event\libevent\reinit(input_base)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8343,9 +8345,9 @@ net\event\libevent\reinit(base := input_base)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ev` | `struct event *` | структура события, инициализированная с помощью event_assign() или event_new() |
+| `ev` | `c.lmx_network_extra_libevent_struct_event_28a99bdd0b` | структура события, инициализированная с помощью event_assign() или event_new() |
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_remove_timer ( struct event * ev )
@@ -8357,10 +8359,10 @@ EVENT2_EXPORT_SYMBOL int event_remove_timer ( struct event * ev )
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова:**
+**Форма вызова [`event_remove_timer`](../net.lm2#L8765):**
 
 ```lm2
-net\event\libevent\remove_timer(ev := input_ev)
+net\event\libevent\remove_timer(input_ev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8393,7 +8395,7 @@ struct event *ev = event_new(base, sock,events,callback,%event_self_cbarg());
 
 см.: event_new(), event_assign()
 
-**Форма вызова:**
+**Форма вызова [`event_self_cbarg`](../net.lm2#L13428):**
 
 ```lm2
 net\event\libevent\self_cbarg()
@@ -8409,13 +8411,13 @@ net\event\libevent\self_cbarg()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct event *` | Параметр исходного C-объявления. |
-| `arg2` | `evutil_socket_t` | Параметр исходного C-объявления. |
-| `arg3` | `short` | Параметр исходного C-объявления. |
-| `arg4` | `void ( * ) ( evutil_socket_t , short , void * )` | Параметр исходного C-объявления. |
-| `arg5` | `void *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_network_extra_libevent_struct_event_28a99bdd0b` | — |
+| `arg2` | `c.evutil_socket_t` | — |
+| `arg3` | `c.short` | — |
+| `arg4` | `c.lmx_network_extra_libevent_void_evutil_socket_t_short_void_a2bdf1b865` | — |
+| `arg5` | `@` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void event_set ( struct event * , evutil_socket_t , short , void ( * ) ( evutil_socket_t , short , void * ) , void * )
@@ -8428,10 +8430,10 @@ EVENT2_EXPORT_SYMBOL void event_set ( struct event * , evutil_socket_t , short ,
 устарело: event_set() не рекомендуется для нового кода, поскольку в большинстве случаев для безопасности требуется последующий вызов event_base_set().
 Вместо этого используйте event_assign() или event_new().
 
-**Форма вызова:**
+**Форма вызова [`event_set`](../net.lm2#L11405):**
 
 ```lm2
-net\event\libevent\set(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+net\event\libevent\set(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8444,9 +8446,9 @@ net\event\libevent\set(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cb` | `event_fatal_cb` | Параметр исходного C-объявления. |
+| `cb` | `c.event_fatal_cb` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void event_set_fatal_callback ( event_fatal_cb cb )
@@ -8460,10 +8462,10 @@ Libevent (почти) всегда регистрирует сообщение E
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`event_set_fatal_callback`](../net.lm2#L7793):**
 
 ```lm2
-net\event\libevent\set_fatal_callback(cb := input_cb)
+net\event\libevent\set_fatal_callback(input_cb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8476,9 +8478,9 @@ net\event\libevent\set_fatal_callback(cb := input_cb)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cb` | `event_log_cb` | function, принимающая два argument: integer между EVENT_LOG_DEBUG и EVENT_LOG_ERR и string.  Если cb — NULL, то используется журнал по умолчанию.  Примечание. Предоставляемая вами function *не должна* вызывать какие-либо другие function libevent.  Это может привести к неопределенному поведению. |
+| `cb` | `c.event_log_cb` | function, принимающая два argument: integer между EVENT_LOG_DEBUG и EVENT_LOG_ERR и string.  Если cb — NULL, то используется журнал по умолчанию.  Примечание. Предоставляемая вами function *не должна* вызывать какие-либо другие function libevent.  Это может привести к неопределенному поведению. |
 
 ```c
 EVENT2_EXPORT_SYMBOL void event_set_log_callback ( event_log_cb cb )
@@ -8488,10 +8490,10 @@ EVENT2_EXPORT_SYMBOL void event_set_log_callback ( event_log_cb cb )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`event_set_log_callback`](../net.lm2#L7805):**
 
 ```lm2
-net\event\libevent\set_log_callback(cb := input_cb)
+net\event\libevent\set_log_callback(input_cb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8504,11 +8506,11 @@ net\event\libevent\set_log_callback(cb := input_cb)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `malloc_fn` | `void * ( * ) ( size_t sz )` | Замена malloc. |
-| `realloc_fn` | `void * ( * ) ( void * ptr , size_t sz )` | Замена Realloc |
-| `free_fn` | `void ( * ) ( void * ptr )` | Замена бесплатно. |
+| `malloc_fn` | `c.lmx_network_extra_libevent_void_size_t_sz_5e7ca2e806` | Замена malloc. |
+| `realloc_fn` | `c.lmx_network_extra_libevent_void_void_ptr_size_t_sz_468ced08b7` | Замена Realloc |
+| `free_fn` | `c.lmx_network_extra_libevent_void_void_ptr_8ba7fbaaea` | Замена бесплатно. |
 
 ```c
 EVENT2_EXPORT_SYMBOL void event_set_mem_functions ( void * ( * malloc_fn ) ( size_t sz ) , void * ( * realloc_fn ) ( void * ptr , size_t sz ) , void ( * free_fn ) ( void * ptr ) )
@@ -8525,10 +8527,10 @@ EVENT2_EXPORT_SYMBOL void event_set_mem_functions ( void * ( * malloc_fn ) ( siz
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`event_set_mem_functions`](../net.lm2#L12960):**
 
 ```lm2
-net\event\libevent\set_mem_functions(malloc_fn := input_malloc_fn; realloc_fn := input_realloc_fn; free_fn := input_free_fn)
+net\event\libevent\set_mem_functions(input_malloc_fn input_realloc_fn input_free_fn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8541,10 +8543,10 @@ net\event\libevent\set_mem_functions(malloc_fn := input_malloc_fn; realloc_fn :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `struct evhttp *` | pointer на object evhttp |
-| `fd` | `evutil_socket_t` | socket fd, готовый принимать соединения |
+| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | pointer на object evhttp |
+| `fd` | `c.evutil_socket_t` | socket fd, готовый принимать соединения |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_accept_socket ( struct evhttp * http , evutil_socket_t fd )
@@ -8560,10 +8562,10 @@ EVENT2_EXPORT_SYMBOL int evhttp_accept_socket ( struct evhttp * http , evutil_so
 
 см.: evhttp_bind_socket()
 
-**Форма вызова:**
+**Форма вызова [`evhttp_accept_socket`](../net.lm2#L12060):**
 
 ```lm2
-net\event\libevent\evhttp_accept_socket(http := input_http; fd := input_fd)
+net\event\libevent\evhttp_accept_socket(input_http input_fd)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8576,10 +8578,10 @@ net\event\libevent\evhttp_accept_socket(http := input_http; fd := input_fd)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `struct evhttp *` | pointer на object evhttp |
-| `fd` | `evutil_socket_t` | socket fd, готовый принимать соединения |
+| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | pointer на object evhttp |
+| `fd` | `c.evutil_socket_t` | socket fd, готовый принимать соединения |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evhttp_bound_socket * evhttp_accept_socket_with_handle ( struct evhttp * http , evutil_socket_t fd )
@@ -8593,10 +8595,10 @@ EVENT2_EXPORT_SYMBOL struct evhttp_bound_socket * evhttp_accept_socket_with_hand
 
 см.: evhttp_accept_socket(), evhttp_del_accept_socket()
 
-**Форма вызова:**
+**Форма вызова [`evhttp_accept_socket_with_handle`](../net.lm2#L12047):**
 
 ```lm2
-net\event\libevent\evhttp_accept_socket_with_handle(http := input_http; fd := input_fd)
+net\event\libevent\evhttp_accept_socket_with_handle(input_http input_fd)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8609,11 +8611,11 @@ net\event\libevent\evhttp_accept_socket_with_handle(http := input_http; fd := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `headers` | `struct evkeyvalq *` | object evkeyvalq, к которому нужно добавить заголовок |
-| `key` | `const char *` | название заголовка |
-| `value` | `const char *` | значение, принадлежащее заголовку |
+| `headers` | `c.lmx_network_extra_libevent_struct_evkeyvalq_ba79a81da4` | object evkeyvalq, к которому нужно добавить заголовок |
+| `key` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | название заголовка |
+| `value` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | значение, принадлежащее заголовку |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_add_header ( struct evkeyvalq * headers , const char * key , const char * value )
@@ -8625,10 +8627,10 @@ EVENT2_EXPORT_SYMBOL int evhttp_add_header ( struct evkeyvalq * headers , const 
 
 см.: evhttp_find_header(), evhttp_clear_headers()
 
-**Форма вызова:**
+**Форма вызова [`evhttp_add_header`](../net.lm2#L12727):**
 
 ```lm2
-net\event\libevent\evhttp_add_header(headers := input_headers; key := input_key; value := input_value)
+net\event\libevent\evhttp_add_header(input_headers input_key input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8641,10 +8643,10 @@ net\event\libevent\evhttp_add_header(headers := input_headers; key := input_key;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `struct evhttp *` | object evhttp |
-| `alias` | `const char *` | псевдоним, который нужно добавить |
+| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | object evhttp |
+| `alias` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | псевдоним, который нужно добавить |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_add_server_alias ( struct evhttp * http , const char * alias )
@@ -8656,10 +8658,10 @@ EVENT2_EXPORT_SYMBOL int evhttp_add_server_alias ( struct evhttp * http , const 
 
 см.: evhttp_add_remove_alias()
 
-**Форма вызова:**
+**Форма вызова [`evhttp_add_server_alias`](../net.lm2#L12173):**
 
 ```lm2
-net\event\libevent\evhttp_add_server_alias(http := input_http; alias := input_alias)
+net\event\libevent\evhttp_add_server_alias(input_http input_alias)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8672,11 +8674,11 @@ net\event\libevent\evhttp_add_server_alias(http := input_http; alias := input_al
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `struct evhttp *` | object evhttp, к которому нужно добавить виртуальный хост |
-| `pattern` | `const char *` | шаблон glob, которому соответствует имя хоста. Сопоставление нечувствительно к регистру и в остальном соответствует обычному сопоставлению оболочки. |
-| `vhost` | `struct evhttp *` | виртуальный хост для добавления обычного http-сервера. |
+| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | object evhttp, к которому нужно добавить виртуальный хост |
+| `pattern` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | шаблон glob, которому соответствует имя хоста. Сопоставление нечувствительно к регистру и в остальном соответствует обычному сопоставлению оболочки. |
+| `vhost` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | виртуальный хост для добавления обычного http-сервера. |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_add_virtual_host ( struct evhttp * http , const char * pattern , struct evhttp * vhost )
@@ -8694,10 +8696,10 @@ EVENT2_EXPORT_SYMBOL int evhttp_add_virtual_host ( struct evhttp * http , const 
 
 см.: evhttp_remove_virtual_host()
 
-**Форма вызова:**
+**Форма вызова [`evhttp_add_virtual_host`](../net.lm2#L12101):**
 
 ```lm2
-net\event\libevent\evhttp_add_virtual_host(http := input_http; pattern := input_pattern; vhost := input_vhost)
+net\event\libevent\evhttp_add_virtual_host(input_http input_pattern input_vhost)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8710,10 +8712,10 @@ net\event\libevent\evhttp_add_virtual_host(http := input_http; pattern := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `struct evhttp *` | Параметр исходного C-объявления. |
-| `listener` | `struct evconnlistener *` | Параметр исходного C-объявления. |
+| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | — |
+| `listener` | `c.lmx_network_extra_libevent_struct_evconnlistener_8432595d72` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evhttp_bound_socket * evhttp_bind_listener ( struct evhttp * http , struct evconnlistener * listener )
@@ -8723,10 +8725,10 @@ EVENT2_EXPORT_SYMBOL struct evhttp_bound_socket * evhttp_bind_listener ( struct 
 
 **Native result:** `struct evhttp_bound_socket *`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_bind_listener`](../net.lm2#L12129):**
 
 ```lm2
-net\event\libevent\evhttp_bind_listener(http := input_http; listener := input_listener)
+net\event\libevent\evhttp_bind_listener(input_http input_listener)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8739,11 +8741,11 @@ net\event\libevent\evhttp_bind_listener(http := input_http; listener := input_li
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `struct evhttp *` | pointer на object evhttp |
-| `address` | `const char *` | string, содержащая адрес IP для прослушивания (2) |
-| `port` | `ev_uint16_t` | номер порта для прослушивания |
+| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | pointer на object evhttp |
+| `address` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | string, содержащая адрес IP для прослушивания (2) |
+| `port` | `c.ev_uint16_t` | номер порта для прослушивания |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_bind_socket ( struct evhttp * http , const char * address , ev_uint16_t port )
@@ -8757,10 +8759,10 @@ EVENT2_EXPORT_SYMBOL int evhttp_bind_socket ( struct evhttp * http , const char 
 
 см.: evhttp_accept_socket()
 
-**Форма вызова:**
+**Форма вызова [`evhttp_bind_socket`](../net.lm2#L12238):**
 
 ```lm2
-net\event\libevent\evhttp_bind_socket(http := input_http; address := input_address; port := input_port)
+net\event\libevent\evhttp_bind_socket(input_http input_address input_port)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8773,11 +8775,11 @@ net\event\libevent\evhttp_bind_socket(http := input_http; address := input_addre
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `struct evhttp *` | pointer на object evhttp |
-| `address` | `const char *` | string, содержащая адрес IP для прослушивания (2) |
-| `port` | `ev_uint16_t` | номер порта для прослушивания |
+| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | pointer на object evhttp |
+| `address` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | string, содержащая адрес IP для прослушивания (2) |
+| `port` | `c.ev_uint16_t` | номер порта для прослушивания |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evhttp_bound_socket * evhttp_bind_socket_with_handle ( struct evhttp * http , const char * address , ev_uint16_t port )
@@ -8791,10 +8793,10 @@ EVENT2_EXPORT_SYMBOL struct evhttp_bound_socket * evhttp_bind_socket_with_handle
 
 см.: evhttp_bind_socket(), evhttp_del_accept_socket()
 
-**Форма вызова:**
+**Форма вызова [`evhttp_bind_socket_with_handle`](../net.lm2#L12223):**
 
 ```lm2
-net\event\libevent\evhttp_bind_socket_with_handle(http := input_http; address := input_address; port := input_port)
+net\event\libevent\evhttp_bind_socket_with_handle(input_http input_address input_port)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8807,9 +8809,9 @@ net\event\libevent\evhttp_bind_socket_with_handle(http := input_http; address :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bound_socket` | `struct evhttp_bound_socket *` | handle, возвращаемый evhttp_{bind,accept}_socket_with_handle |
+| `bound_socket` | `c.lmx_network_extra_libevent_struct_evhttp_bound_socket_f89e80525c` | handle, возвращаемый evhttp_{bind,accept}_socket_with_handle |
 
 ```c
 EVENT2_EXPORT_SYMBOL evutil_socket_t evhttp_bound_socket_get_fd ( struct evhttp_bound_socket * bound_socket )
@@ -8821,10 +8823,10 @@ EVENT2_EXPORT_SYMBOL evutil_socket_t evhttp_bound_socket_get_fd ( struct evhttp_
 
 см.: evhttp_bind_socket_with_handle(), evhttp_accept_socket_with_handle()
 
-**Форма вызова:**
+**Форма вызова [`evhttp_bound_socket_get_fd`](../net.lm2#L8945):**
 
 ```lm2
-net\event\libevent\evhttp_bound_socket_get_fd(bound_socket := input_bound_socket)
+net\event\libevent\evhttp_bound_socket_get_fd(input_bound_socket)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8837,9 +8839,9 @@ net\event\libevent\evhttp_bound_socket_get_fd(bound_socket := input_bound_socket
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bound` | `struct evhttp_bound_socket *` | Параметр исходного C-объявления. |
+| `bound` | `c.lmx_network_extra_libevent_struct_evhttp_bound_socket_f89e80525c` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evconnlistener * evhttp_bound_socket_get_listener ( struct evhttp_bound_socket * bound )
@@ -8849,10 +8851,10 @@ EVENT2_EXPORT_SYMBOL struct evconnlistener * evhttp_bound_socket_get_listener ( 
 
 **Native result:** `struct evconnlistener *`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_bound_socket_get_listener`](../net.lm2#L8955):**
 
 ```lm2
-net\event\libevent\evhttp_bound_socket_get_listener(bound := input_bound)
+net\event\libevent\evhttp_bound_socket_get_listener(input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8865,9 +8867,9 @@ net\event\libevent\evhttp_bound_socket_get_listener(bound := input_bound)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `struct evhttp_request *` | evhttp_request для отмены; req становится недействительным после этого вызова. |
+| `req` | `c.lmx_network_extra_libevent_struct_evhttp_request_8d827371fe` | evhttp_request для отмены; req становится недействительным после этого вызова. |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_cancel_request ( struct evhttp_request * req )
@@ -8881,10 +8883,10 @@ EVENT2_EXPORT_SYMBOL void evhttp_cancel_request ( struct evhttp_request * req )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_cancel_request`](../net.lm2#L9087):**
 
 ```lm2
-net\event\libevent\evhttp_cancel_request(req := input_req)
+net\event\libevent\evhttp_cancel_request(input_req)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8897,9 +8899,9 @@ net\event\libevent\evhttp_cancel_request(req := input_req)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `headers` | `struct evkeyvalq *` | object evkeyvalq, из которого нужно удалить все заголовки |
+| `headers` | `c.lmx_network_extra_libevent_struct_evkeyvalq_ba79a81da4` | object evkeyvalq, из которого нужно удалить все заголовки |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_clear_headers ( struct evkeyvalq * headers )
@@ -8909,10 +8911,10 @@ EVENT2_EXPORT_SYMBOL void evhttp_clear_headers ( struct evkeyvalq * headers )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_clear_headers`](../net.lm2#L9125):**
 
 ```lm2
-net\event\libevent\evhttp_clear_headers(headers := input_headers)
+net\event\libevent\evhttp_clear_headers(input_headers)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8925,13 +8927,13 @@ net\event\libevent\evhttp_clear_headers(headers := input_headers)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct event_base *` | event_base, который будет использоваться для управления соединением. |
-| `dnsbase` | `struct evdns_base *` | dns_base, который будет использоваться для разрешения имен хостов; если не указано, разрешение имени хоста будет заблокировано. |
-| `bev` | `struct bufferevent *` | буферное событие, используемое для подключения к серверу; если NULL, будет создано событие буфера на основе socket.  Этот buffrevent будет освобожден при закрытии соединения.  На нем не должно быть установлено fd. |
-| `address` | `const char *` | адрес, к которому можно подключиться |
-| `port` | `ev_uint16_t` | порт для подключения |
+| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | event_base, который будет использоваться для управления соединением. |
+| `dnsbase` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | dns_base, который будет использоваться для разрешения имен хостов; если не указано, разрешение имени хоста будет заблокировано. |
+| `bev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | буферное событие, используемое для подключения к серверу; если NULL, будет создано событие буфера на основе socket.  Этот buffrevent будет освобожден при закрытии соединения.  На нем не должно быть установлено fd. |
+| `address` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | адрес, к которому можно подключиться |
+| `port` | `c.ev_uint16_t` | порт для подключения |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evhttp_connection * evhttp_connection_base_bufferevent_new ( struct event_base * base , struct evdns_base * dnsbase , struct bufferevent * bev , const char * address , ev_uint16_t port )
@@ -8941,10 +8943,10 @@ EVENT2_EXPORT_SYMBOL struct evhttp_connection * evhttp_connection_base_buffereve
 
 **Результат:** object evhttp_connection, который можно использовать для выполнения запросов, или NULL в случае ошибки
 
-**Форма вызова:**
+**Форма вызова [`evhttp_connection_base_bufferevent_new`](../net.lm2#L11720):**
 
 ```lm2
-net\event\libevent\evhttp_connection_base_bufferevent_new(base := input_base; dnsbase := input_dnsbase; bev := input_bev; address := input_address; port := input_port)
+net\event\libevent\evhttp_connection_base_bufferevent_new(input_base input_dnsbase input_bev input_address input_port)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8957,12 +8959,12 @@ net\event\libevent\evhttp_connection_base_bufferevent_new(base := input_base; dn
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct event_base *` | event_base, который будет использоваться для управления соединением. |
-| `dnsbase` | `struct evdns_base *` | dns_base, который будет использоваться для разрешения имен хостов; если не указано, разрешение имени хоста будет заблокировано. |
-| `address` | `const char *` | адрес, к которому можно подключиться |
-| `port` | `ev_uint16_t` | порт для подключения |
+| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | event_base, который будет использоваться для управления соединением. |
+| `dnsbase` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | dns_base, который будет использоваться для разрешения имен хостов; если не указано, разрешение имени хоста будет заблокировано. |
+| `address` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | адрес, к которому можно подключиться |
+| `port` | `c.ev_uint16_t` | порт для подключения |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evhttp_connection * evhttp_connection_base_new ( struct event_base * base , struct evdns_base * dnsbase , const char * address , ev_uint16_t port )
@@ -8972,10 +8974,10 @@ EVENT2_EXPORT_SYMBOL struct evhttp_connection * evhttp_connection_base_new ( str
 
 **Результат:** object evhttp_connection, который можно использовать для выполнения запросов, или NULL в случае ошибки
 
-**Форма вызова:**
+**Форма вызова [`evhttp_connection_base_new`](../net.lm2#L11740):**
 
 ```lm2
-net\event\libevent\evhttp_connection_base_new(base := input_base; dnsbase := input_dnsbase; address := input_address; port := input_port)
+net\event\libevent\evhttp_connection_base_new(input_base input_dnsbase input_address input_port)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8988,9 +8990,9 @@ net\event\libevent\evhttp_connection_base_new(base := input_base; dnsbase := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evcon` | `struct evhttp_connection *` | Параметр исходного C-объявления. |
+| `evcon` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_free ( struct evhttp_connection * evcon )
@@ -9002,10 +9004,10 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_free ( struct evhttp_connection * ev
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_connection_free`](../net.lm2#L8997):**
 
 ```lm2
-net\event\libevent\evhttp_connection_free(evcon := input_evcon)
+net\event\libevent\evhttp_connection_free(input_evcon)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9018,9 +9020,9 @@ net\event\libevent\evhttp_connection_free(evcon := input_evcon)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evcon` | `struct evhttp_connection *` | Параметр исходного C-объявления. |
+| `evcon` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_free_on_completion ( struct evhttp_connection * evcon )
@@ -9032,10 +9034,10 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_free_on_completion ( struct evhttp_c
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_connection_free_on_completion`](../net.lm2#L9003):**
 
 ```lm2
-net\event\libevent\evhttp_connection_free_on_completion(evcon := input_evcon)
+net\event\libevent\evhttp_connection_free_on_completion(input_evcon)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9048,9 +9050,9 @@ net\event\libevent\evhttp_connection_free_on_completion(evcon := input_evcon)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evcon` | `struct evhttp_connection *` | Параметр исходного C-объявления. |
+| `evcon` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL const struct sockaddr * evhttp_connection_get_addr ( struct evhttp_connection * evcon )
@@ -9060,10 +9062,10 @@ EVENT2_EXPORT_SYMBOL const struct sockaddr * evhttp_connection_get_addr ( struct
 
 **Результат:** NULL, если getpeername() возвращает неудачный результат или соединение не установлено, в противном случае возвращается pointer на структуру sockaddr_storage.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_connection_get_addr`](../net.lm2#L8968):**
 
 ```lm2
-net\event\libevent\evhttp_connection_get_addr(evcon := input_evcon)
+net\event\libevent\evhttp_connection_get_addr(input_evcon)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9076,9 +9078,9 @@ net\event\libevent\evhttp_connection_get_addr(evcon := input_evcon)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `struct evhttp_connection *` | Параметр исходного C-объявления. |
+| `req` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct event_base * evhttp_connection_get_base ( struct evhttp_connection * req )
@@ -9088,10 +9090,10 @@ EVENT2_EXPORT_SYMBOL struct event_base * evhttp_connection_get_base ( struct evh
 
 **Native result:** `struct event_base *`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_connection_get_base`](../net.lm2#L9013):**
 
 ```lm2
-net\event\libevent\evhttp_connection_get_base(req := input_req)
+net\event\libevent\evhttp_connection_get_base(input_req)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9104,9 +9106,9 @@ net\event\libevent\evhttp_connection_get_base(req := input_req)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evcon` | `struct evhttp_connection *` | Параметр исходного C-объявления. |
+| `evcon` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct bufferevent * evhttp_connection_get_bufferevent ( struct evhttp_connection * evcon )
@@ -9116,10 +9118,10 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * evhttp_connection_get_bufferevent ( st
 
 **Native result:** `struct bufferevent *`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_connection_get_bufferevent`](../net.lm2#L8978):**
 
 ```lm2
-net\event\libevent\evhttp_connection_get_bufferevent(evcon := input_evcon)
+net\event\libevent\evhttp_connection_get_bufferevent(input_evcon)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9132,11 +9134,11 @@ net\event\libevent\evhttp_connection_get_bufferevent(evcon := input_evcon)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evcon` | `struct evhttp_connection *` | Параметр исходного C-объявления. |
-| `address` | `char * *` | Параметр исходного C-объявления. |
-| `port` | `ev_uint16_t *` | Параметр исходного C-объявления. |
+| `evcon` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | — |
+| `address` | `@@char` | — |
+| `port` | `@c.ev_uint16_t` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_get_peer ( struct evhttp_connection * evcon , char * * address , ev_uint16_t * port )
@@ -9146,10 +9148,10 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_get_peer ( struct evhttp_connection 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_connection_get_peer`](../net.lm2#L12384):**
 
 ```lm2
-net\event\libevent\evhttp_connection_get_peer(evcon := input_evcon; address := input_address; port := input_port)
+net\event\libevent\evhttp_connection_get_peer(input_evcon input_address input_port)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9162,9 +9164,9 @@ net\event\libevent\evhttp_connection_get_peer(evcon := input_evcon; address := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evcon` | `struct evhttp_connection *` | Параметр исходного C-объявления. |
+| `evcon` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evhttp * evhttp_connection_get_server ( struct evhttp_connection * evcon )
@@ -9174,10 +9176,10 @@ EVENT2_EXPORT_SYMBOL struct evhttp * evhttp_connection_get_server ( struct evhtt
 
 **Native result:** `struct evhttp *`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_connection_get_server`](../net.lm2#L8988):**
 
 ```lm2
-net\event\libevent\evhttp_connection_get_server(evcon := input_evcon)
+net\event\libevent\evhttp_connection_get_server(input_evcon)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9190,10 +9192,10 @@ net\event\libevent\evhttp_connection_get_server(evcon := input_evcon)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `address` | `const char *` | Параметр исходного C-объявления. |
-| `port` | `ev_uint16_t` | Параметр исходного C-объявления. |
+| `address` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `port` | `c.ev_uint16_t` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evhttp_connection * evhttp_connection_new ( const char * address , ev_uint16_t port )
@@ -9209,10 +9211,10 @@ object соединения, который можно использовать 
 
 устарело: невозможно указать базу событий.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_connection_new`](../net.lm2#L9389):**
 
 ```lm2
-net\event\libevent\evhttp_connection_new(address := input_address; port := input_port)
+net\event\libevent\evhttp_connection_new(input_address input_port)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9225,10 +9227,10 @@ net\event\libevent\evhttp_connection_new(address := input_address; port := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evcon` | `struct evhttp_connection *` | Параметр исходного C-объявления. |
-| `base` | `struct event_base *` | Параметр исходного C-объявления. |
+| `evcon` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | — |
+| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_base ( struct evhttp_connection * evcon , struct event_base * base )
@@ -9240,10 +9242,10 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_base ( struct evhttp_connection 
 
 устарел: XXXX Почему?
 
-**Форма вызова:**
+**Форма вызова [`evhttp_connection_set_base`](../net.lm2#L12415):**
 
 ```lm2
-net\event\libevent\evhttp_connection_set_base(evcon := input_evcon; base := input_base)
+net\event\libevent\evhttp_connection_set_base(input_evcon input_base)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9256,11 +9258,11 @@ net\event\libevent\evhttp_connection_set_base(evcon := input_evcon; base := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evcon` | `struct evhttp_connection *` | Параметр исходного C-объявления. |
-| `arg2` | `void ( * ) ( struct evhttp_connection * , void * )` | Параметр исходного C-объявления. |
-| `arg3` | `void *` | Параметр исходного C-объявления. |
+| `evcon` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | — |
+| `arg2` | `c.lmx_network_extra_libevent_void_struct_evhttp_connection_void_3d77e2dfa5` | — |
+| `arg3` | `@` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_closecb ( struct evhttp_connection * evcon , void ( * ) ( struct evhttp_connection * , void * ) , void * )
@@ -9270,10 +9272,10 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_closecb ( struct evhttp_connecti
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_connection_set_closecb`](../net.lm2#L12450):**
 
 ```lm2
-net\event\libevent\evhttp_connection_set_closecb(evcon := input_evcon; arg2 := input_arg2; arg3 := input_arg3)
+net\event\libevent\evhttp_connection_set_closecb(input_evcon input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9286,10 +9288,10 @@ net\event\libevent\evhttp_connection_set_closecb(evcon := input_evcon; arg2 := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evcon` | `struct evhttp_connection *` | Параметр исходного C-объявления. |
-| `family` | `int` | Параметр исходного C-объявления. |
+| `evcon` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | — |
+| `family` | `int` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_family ( struct evhttp_connection * evcon , int family )
@@ -9299,10 +9301,10 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_family ( struct evhttp_connectio
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_connection_set_family`](../net.lm2#L12323):**
 
 ```lm2
-net\event\libevent\evhttp_connection_set_family(evcon := input_evcon; family := input_family)
+net\event\libevent\evhttp_connection_set_family(input_evcon input_family)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9315,10 +9317,10 @@ net\event\libevent\evhttp_connection_set_family(evcon := input_evcon; family := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evcon` | `struct evhttp_connection *` | Параметр исходного C-объявления. |
-| `flags` | `int` | Параметр исходного C-объявления. |
+| `evcon` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | — |
+| `flags` | `int` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_connection_set_flags ( struct evhttp_connection * evcon , int flags )
@@ -9330,10 +9332,10 @@ EVENT2_EXPORT_SYMBOL int evhttp_connection_set_flags ( struct evhttp_connection 
 
 см.: EVHTTP_CON_*
 
-**Форма вызова:**
+**Форма вызова [`evhttp_connection_set_flags`](../net.lm2#L12336):**
 
 ```lm2
-net\event\libevent\evhttp_connection_set_flags(evcon := input_evcon; flags := input_flags)
+net\event\libevent\evhttp_connection_set_flags(input_evcon input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9346,10 +9348,10 @@ net\event\libevent\evhttp_connection_set_flags(evcon := input_evcon; flags := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evcon` | `struct evhttp_connection *` | Параметр исходного C-объявления. |
-| `tv` | `const struct timeval *` | Параметр исходного C-объявления. |
+| `evcon` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | — |
+| `tv` | `c.lmx_network_extra_libevent_readonly_struct_timeval_453beb0296` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_initial_retry_tv ( struct evhttp_connection * evcon , const struct timeval * tv )
@@ -9359,10 +9361,10 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_initial_retry_tv ( struct evhttp
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_connection_set_initial_retry_tv`](../net.lm2#L12429):**
 
 ```lm2
-net\event\libevent\evhttp_connection_set_initial_retry_tv(evcon := input_evcon; tv := input_tv)
+net\event\libevent\evhttp_connection_set_initial_retry_tv(input_evcon input_tv)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9375,10 +9377,10 @@ net\event\libevent\evhttp_connection_set_initial_retry_tv(evcon := input_evcon; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evcon` | `struct evhttp_connection *` | Параметр исходного C-объявления. |
-| `address` | `const char *` | Параметр исходного C-объявления. |
+| `evcon` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | — |
+| `address` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_local_address ( struct evhttp_connection * evcon , const char * address )
@@ -9388,10 +9390,10 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_local_address ( struct evhttp_co
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_connection_set_local_address`](../net.lm2#L12370):**
 
 ```lm2
-net\event\libevent\evhttp_connection_set_local_address(evcon := input_evcon; address := input_address)
+net\event\libevent\evhttp_connection_set_local_address(input_evcon input_address)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9404,10 +9406,10 @@ net\event\libevent\evhttp_connection_set_local_address(evcon := input_evcon; add
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evcon` | `struct evhttp_connection *` | Параметр исходного C-объявления. |
-| `port` | `ev_uint16_t` | Параметр исходного C-объявления. |
+| `evcon` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | — |
+| `port` | `c.ev_uint16_t` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_local_port ( struct evhttp_connection * evcon , ev_uint16_t port )
@@ -9417,10 +9419,10 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_local_port ( struct evhttp_conne
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_connection_set_local_port`](../net.lm2#L12311):**
 
 ```lm2
-net\event\libevent\evhttp_connection_set_local_port(evcon := input_evcon; port := input_port)
+net\event\libevent\evhttp_connection_set_local_port(input_evcon input_port)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9433,10 +9435,10 @@ net\event\libevent\evhttp_connection_set_local_port(evcon := input_evcon; port :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evcon` | `struct evhttp_connection *` | Параметр исходного C-объявления. |
-| `new_max_body_size` | `ev_ssize_t` | Параметр исходного C-объявления. |
+| `evcon` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | — |
+| `new_max_body_size` | `c.ev_ssize_t` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_max_body_size ( struct evhttp_connection * evcon , ev_ssize_t new_max_body_size )
@@ -9444,10 +9446,10 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_max_body_size ( struct evhttp_co
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_connection_set_max_body_size`](../net.lm2#L12289):**
 
 ```lm2
-net\event\libevent\evhttp_connection_set_max_body_size(evcon := input_evcon; new_max_body_size := input_new_max_body_size)
+net\event\libevent\evhttp_connection_set_max_body_size(input_evcon input_new_max_body_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9462,10 +9464,10 @@ net\event\libevent\evhttp_connection_set_max_body_size(evcon := input_evcon; new
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evcon` | `struct evhttp_connection *` | Параметр исходного C-объявления. |
-| `new_max_headers_size` | `ev_ssize_t` | Параметр исходного C-объявления. |
+| `evcon` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | — |
+| `new_max_headers_size` | `c.ev_ssize_t` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_max_headers_size ( struct evhttp_connection * evcon , ev_ssize_t new_max_headers_size )
@@ -9473,10 +9475,10 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_max_headers_size ( struct evhttp
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_connection_set_max_headers_size`](../net.lm2#L12299):**
 
 ```lm2
-net\event\libevent\evhttp_connection_set_max_headers_size(evcon := input_evcon; new_max_headers_size := input_new_max_headers_size)
+net\event\libevent\evhttp_connection_set_max_headers_size(input_evcon input_new_max_headers_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9491,10 +9493,10 @@ net\event\libevent\evhttp_connection_set_max_headers_size(evcon := input_evcon; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evcon` | `struct evhttp_connection *` | Параметр исходного C-объявления. |
-| `retry_max` | `int` | Параметр исходного C-объявления. |
+| `evcon` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | — |
+| `retry_max` | `int` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_retries ( struct evhttp_connection * evcon , int retry_max )
@@ -9504,10 +9506,10 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_retries ( struct evhttp_connecti
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_connection_set_retries`](../net.lm2#L12347):**
 
 ```lm2
-net\event\libevent\evhttp_connection_set_retries(evcon := input_evcon; retry_max := input_retry_max)
+net\event\libevent\evhttp_connection_set_retries(input_evcon input_retry_max)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9520,10 +9522,10 @@ net\event\libevent\evhttp_connection_set_retries(evcon := input_evcon; retry_max
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evcon` | `struct evhttp_connection *` | Параметр исходного C-объявления. |
-| `timeout_in_secs` | `int` | Параметр исходного C-объявления. |
+| `evcon` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | — |
+| `timeout_in_secs` | `int` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_timeout ( struct evhttp_connection * evcon , int timeout_in_secs )
@@ -9533,10 +9535,10 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_timeout ( struct evhttp_connecti
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_connection_set_timeout`](../net.lm2#L12358):**
 
 ```lm2
-net\event\libevent\evhttp_connection_set_timeout(evcon := input_evcon; timeout_in_secs := input_timeout_in_secs)
+net\event\libevent\evhttp_connection_set_timeout(input_evcon input_timeout_in_secs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9549,10 +9551,10 @@ net\event\libevent\evhttp_connection_set_timeout(evcon := input_evcon; timeout_i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evcon` | `struct evhttp_connection *` | Параметр исходного C-объявления. |
-| `tv` | `const struct timeval *` | Параметр исходного C-объявления. |
+| `evcon` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | — |
+| `tv` | `c.lmx_network_extra_libevent_readonly_struct_timeval_453beb0296` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_timeout_tv ( struct evhttp_connection * evcon , const struct timeval * tv )
@@ -9562,10 +9564,10 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_timeout_tv ( struct evhttp_conne
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_connection_set_timeout_tv`](../net.lm2#L12436):**
 
 ```lm2
-net\event\libevent\evhttp_connection_set_timeout_tv(evcon := input_evcon; tv := input_tv)
+net\event\libevent\evhttp_connection_set_timeout_tv(input_evcon input_tv)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9578,9 +9580,9 @@ net\event\libevent\evhttp_connection_set_timeout_tv(evcon := input_evcon; tv := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri` | `const char *` | закодированный URI |
+| `uri` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | закодированный URI |
 
 ```c
 EVENT2_EXPORT_SYMBOL char * evhttp_decode_uri ( const char * uri )
@@ -9596,10 +9598,10 @@ EVENT2_EXPORT_SYMBOL char * evhttp_decode_uri ( const char * uri )
 
 устарела: эта function устарела; вместо этого вы, вероятно, захотите использовать evhttp_uridecode.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_decode_uri`](../net.lm2#L7960):**
 
 ```lm2
-net\event\libevent\evhttp_decode_uri(uri := input_uri)
+net\event\libevent\evhttp_decode_uri(input_uri)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9612,10 +9614,10 @@ net\event\libevent\evhttp_decode_uri(uri := input_uri)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `struct evhttp *` | pointer на object evhttp |
-| `bound_socket` | `struct evhttp_bound_socket *` | handle, возвращаемый evhttp_{bind,accept}_socket_with_handle |
+| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | pointer на object evhttp |
+| `bound_socket` | `c.lmx_network_extra_libevent_struct_evhttp_bound_socket_f89e80525c` | handle, возвращаемый evhttp_{bind,accept}_socket_with_handle |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_del_accept_socket ( struct evhttp * http , struct evhttp_bound_socket * bound_socket )
@@ -9634,10 +9636,10 @@ bound_socket является недопустимым pointer после воз
 
 см.: evhttp_bind_socket_with_handle(), evhttp_accept_socket_with_handle()
 
-**Форма вызова:**
+**Форма вызова [`evhttp_del_accept_socket`](../net.lm2#L12072):**
 
 ```lm2
-net\event\libevent\evhttp_del_accept_socket(http := input_http; bound_socket := input_bound_socket)
+net\event\libevent\evhttp_del_accept_socket(input_http input_bound_socket)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9650,10 +9652,10 @@ net\event\libevent\evhttp_del_accept_socket(http := input_http; bound_socket := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct evhttp *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | — |
+| `arg2` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_del_cb ( struct evhttp * , const char * )
@@ -9663,10 +9665,10 @@ EVENT2_EXPORT_SYMBOL int evhttp_del_cb ( struct evhttp * , const char * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_del_cb`](../net.lm2#L12161):**
 
 ```lm2
-net\event\libevent\evhttp_del_cb(arg1 := input_arg1; arg2 := input_arg2)
+net\event\libevent\evhttp_del_cb(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9679,9 +9681,9 @@ net\event\libevent\evhttp_del_cb(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const char *` | незакодированная string |
+| `str` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | незакодированная string |
 
 ```c
 EVENT2_EXPORT_SYMBOL char * evhttp_encode_uri ( const char * str )
@@ -9693,10 +9695,10 @@ EVENT2_EXPORT_SYMBOL char * evhttp_encode_uri ( const char * str )
 
 **Результат:** вновь выделенная string в кодировке URI или NULL в случае сбоя
 
-**Форма вызова:**
+**Форма вызова [`evhttp_encode_uri`](../net.lm2#L7947):**
 
 ```lm2
-net\event\libevent\evhttp_encode_uri(str := input_str)
+net\event\libevent\evhttp_encode_uri(input_str)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9709,10 +9711,10 @@ net\event\libevent\evhttp_encode_uri(str := input_str)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `headers` | `const struct evkeyvalq *` | object evkeyvalq, в котором можно найти заголовок |
-| `key` | `const char *` | название заголовка, который нужно найти |
+| `headers` | `c.lmx_network_extra_libevent_readonly_struct_evkeyvalq_d4cc2945b1` | object evkeyvalq, в котором можно найти заголовок |
+| `key` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | название заголовка, который нужно найти |
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * evhttp_find_header ( const struct evkeyvalq * headers , const char * key )
@@ -9724,10 +9726,10 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_find_header ( const struct evkeyvalq * 
 
 см.: evhttp_add_header(), evhttp_remove_header()
 
-**Форма вызова:**
+**Форма вызова [`evhttp_find_header`](../net.lm2#L9630):**
 
 ```lm2
-net\event\libevent\evhttp_find_header(headers := input_headers; key := input_key)
+net\event\libevent\evhttp_find_header(input_headers input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9740,11 +9742,11 @@ net\event\libevent\evhttp_find_header(headers := input_headers; key := input_key
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `struct evhttp *` | pointer на object evhttp |
-| `function` | `evhttp_bound_socket_foreach_fn *` | function для применения к каждому связанному socket |
-| `argument` | `void *` | значение pointer, передаваемое в function для каждого итерированного socket |
+| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | pointer на object evhttp |
+| `function` | `@c.evhttp_bound_socket_foreach_fn` | function для применения к каждому связанному socket |
+| `argument` | `@` | значение pointer, передаваемое в function для каждого итерированного socket |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_foreach_bound_socket ( struct evhttp * http , evhttp_bound_socket_foreach_fn * function , void * argument )
@@ -9754,10 +9756,10 @@ EVENT2_EXPORT_SYMBOL void evhttp_foreach_bound_socket ( struct evhttp * http , e
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_foreach_bound_socket`](../net.lm2#L12278):**
 
 ```lm2
-net\event\libevent\evhttp_foreach_bound_socket(http := input_http; function := input_function; argument := input_argument)
+net\event\libevent\evhttp_foreach_bound_socket(input_http input_function input_argument)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9770,9 +9772,9 @@ net\event\libevent\evhttp_foreach_bound_socket(http := input_http; function := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `struct evhttp *` | object сервера evhttp, который нужно освободить |
+| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | object сервера evhttp, который нужно освободить |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_free ( struct evhttp * http )
@@ -9786,10 +9788,10 @@ EVENT2_EXPORT_SYMBOL void evhttp_free ( struct evhttp * http )
 
 см.: evhttp_start()
 
-**Форма вызова:**
+**Форма вызова [`evhttp_free`](../net.lm2#L8909):**
 
 ```lm2
-net\event\libevent\evhttp_free(http := input_http)
+net\event\libevent\evhttp_free(input_http)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9802,9 +9804,9 @@ net\event\libevent\evhttp_free(http := input_http)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `html` | `const char *` | неэкранированная string HTML |
+| `html` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | неэкранированная string HTML |
 
 ```c
 EVENT2_EXPORT_SYMBOL char * evhttp_htmlescape ( const char * html )
@@ -9822,10 +9824,10 @@ EVENT2_EXPORT_SYMBOL char * evhttp_htmlescape ( const char * html )
 
 **Результат:** экранированная string HTML или NULL в случае ошибки
 
-**Форма вызова:**
+**Форма вызова [`evhttp_htmlescape`](../net.lm2#L7900):**
 
 ```lm2
-net\event\libevent\evhttp_htmlescape(html := input_html)
+net\event\libevent\evhttp_htmlescape(input_html)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9838,12 +9840,12 @@ net\event\libevent\evhttp_htmlescape(html := input_html)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evcon` | `struct evhttp_connection *` | object evhttp_connection, по которому следует отправить запрос |
-| `req` | `struct evhttp_request *` | ранее созданный и настроенный object запроса |
-| `type` | `enum evhttp_cmd_type` | type запроса EVHTTP_REQ_GET, EVHTTP_REQ_POST, etc. |
-| `uri` | `const char *` | URI, связанный с запросом |
+| `evcon` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | object evhttp_connection, по которому следует отправить запрос |
+| `req` | `c.lmx_network_extra_libevent_struct_evhttp_request_8d827371fe` | ранее созданный и настроенный object запроса |
+| `type` | `c.lmx_network_extra_libevent_enum_evhttp_cmd_type_6ae12d0cca` | type запроса EVHTTP_REQ_GET, EVHTTP_REQ_POST, etc. |
+| `uri` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | URI, связанный с запросом |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_make_request ( struct evhttp_connection * evcon , struct evhttp_request * req , enum evhttp_cmd_type type , const char * uri )
@@ -9860,10 +9862,10 @@ EVENT2_EXPORT_SYMBOL int evhttp_make_request ( struct evhttp_connection * evcon 
 
 см.: evhttp_cancel_request()
 
-**Форма вызова:**
+**Форма вызова [`evhttp_make_request`](../net.lm2#L12402):**
 
 ```lm2
-net\event\libevent\evhttp_make_request(evcon := input_evcon; req := input_req; type := input_type; uri := input_uri)
+net\event\libevent\evhttp_make_request(input_evcon input_req input_type input_uri)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9876,9 +9878,9 @@ net\event\libevent\evhttp_make_request(evcon := input_evcon; req := input_req; t
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct event_base *` | (optional) — база событий для получения событий HTTP. |
+| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | (optional) — база событий для получения событий HTTP. |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evhttp * evhttp_new ( struct event_base * base )
@@ -9890,10 +9892,10 @@ EVENT2_EXPORT_SYMBOL struct evhttp * evhttp_new ( struct event_base * base )
 
 см.: evhttp_free()
 
-**Форма вызова:**
+**Форма вызова [`evhttp_new`](../net.lm2#L8841):**
 
 ```lm2
-net\event\libevent\evhttp_new(base := input_base)
+net\event\libevent\evhttp_new(input_base)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9906,10 +9908,10 @@ net\event\libevent\evhttp_new(base := input_base)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri` | `const char *` | запрос URI |
-| `headers` | `struct evkeyvalq *` | глава queue эвкейвала |
+| `uri` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | запрос URI |
+| `headers` | `c.lmx_network_extra_libevent_struct_evkeyvalq_ba79a81da4` | глава queue эвкейвала |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_parse_query ( const char * uri , struct evkeyvalq * headers )
@@ -9929,10 +9931,10 @@ http://foo.com/?q=test&s=some+thing
 
 устарела: эта function устарела начиная с Libevent 2.0.9.  . Вместо нее используйте evhttp_uri_parse и evhttp_parse_query_str.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_parse_query`](../net.lm2#L9416):**
 
 ```lm2
-net\event\libevent\evhttp_parse_query(uri := input_uri; headers := input_headers)
+net\event\libevent\evhttp_parse_query(input_uri input_headers)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9945,10 +9947,10 @@ net\event\libevent\evhttp_parse_query(uri := input_uri; headers := input_headers
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri` | `const char *` | Параметр исходного C-объявления. |
-| `headers` | `struct evkeyvalq *` | глава queue эвкейвала |
+| `uri` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `headers` | `c.lmx_network_extra_libevent_struct_evkeyvalq_ba79a81da4` | глава queue эвкейвала |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_parse_query_str ( const char * uri , struct evkeyvalq * headers )
@@ -9966,10 +9968,10 @@ q=тест&s=что-то+вещь
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_parse_query_str`](../net.lm2#L9424):**
 
 ```lm2
-net\event\libevent\evhttp_parse_query_str(uri := input_uri; headers := input_headers)
+net\event\libevent\evhttp_parse_query_str(input_uri input_headers)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9982,10 +9984,10 @@ net\event\libevent\evhttp_parse_query_str(uri := input_uri; headers := input_hea
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `headers` | `struct evkeyvalq *` | object evkeyvalq, из которого нужно удалить заголовок |
-| `key` | `const char *` | имя заголовка, который нужно удалить |
+| `headers` | `c.lmx_network_extra_libevent_struct_evkeyvalq_ba79a81da4` | object evkeyvalq, из которого нужно удалить заголовок |
+| `key` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | имя заголовка, который нужно удалить |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_remove_header ( struct evkeyvalq * headers , const char * key )
@@ -10000,10 +10002,10 @@ EVENT2_EXPORT_SYMBOL int evhttp_remove_header ( struct evkeyvalq * headers , con
 
 см.: evhttp_find_header(), evhttp_add_header()
 
-**Форма вызова:**
+**Форма вызова [`evhttp_remove_header`](../net.lm2#L12711):**
 
 ```lm2
-net\event\libevent\evhttp_remove_header(headers := input_headers; key := input_key)
+net\event\libevent\evhttp_remove_header(input_headers input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10016,10 +10018,10 @@ net\event\libevent\evhttp_remove_header(headers := input_headers; key := input_k
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `struct evhttp *` | object evhttp |
-| `alias` | `const char *` | псевдоним, который нужно удалить |
+| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | object evhttp |
+| `alias` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | псевдоним, который нужно удалить |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_remove_server_alias ( struct evhttp * http , const char * alias )
@@ -10031,10 +10033,10 @@ EVENT2_EXPORT_SYMBOL int evhttp_remove_server_alias ( struct evhttp * http , con
 
 см.: evhttp_add_server_alias()
 
-**Форма вызова:**
+**Форма вызова [`evhttp_remove_server_alias`](../net.lm2#L12180):**
 
 ```lm2
-net\event\libevent\evhttp_remove_server_alias(http := input_http; alias := input_alias)
+net\event\libevent\evhttp_remove_server_alias(input_http input_alias)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10047,10 +10049,10 @@ net\event\libevent\evhttp_remove_server_alias(http := input_http; alias := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `struct evhttp *` | object evhttp, из которого нужно удалить виртуальный хост |
-| `vhost` | `struct evhttp *` | виртуальный хост, который нужно удалить с обычного http-сервера. |
+| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | object evhttp, из которого нужно удалить виртуальный хост |
+| `vhost` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | виртуальный хост, который нужно удалить с обычного http-сервера. |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_remove_virtual_host ( struct evhttp * http , struct evhttp * vhost )
@@ -10062,10 +10064,10 @@ EVENT2_EXPORT_SYMBOL int evhttp_remove_virtual_host ( struct evhttp * http , str
 
 см.: evhttp_add_virtual_host()
 
-**Форма вызова:**
+**Форма вызова [`evhttp_remove_virtual_host`](../net.lm2#L8922):**
 
 ```lm2
-net\event\libevent\evhttp_remove_virtual_host(http := input_http; vhost := input_vhost)
+net\event\libevent\evhttp_remove_virtual_host(input_http input_vhost)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10078,9 +10080,9 @@ net\event\libevent\evhttp_remove_virtual_host(http := input_http; vhost := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `struct evhttp_request *` | Параметр исходного C-объявления. |
+| `req` | `c.lmx_network_extra_libevent_struct_evhttp_request_8d827371fe` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_request_free ( struct evhttp_request * req )
@@ -10090,10 +10092,10 @@ EVENT2_EXPORT_SYMBOL void evhttp_request_free ( struct evhttp_request * req )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_request_free`](../net.lm2#L9093):**
 
 ```lm2
-net\event\libevent\evhttp_request_free(req := input_req)
+net\event\libevent\evhttp_request_free(input_req)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10106,9 +10108,9 @@ net\event\libevent\evhttp_request_free(req := input_req)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `const struct evhttp_request *` | Параметр исходного C-объявления. |
+| `req` | `c.lmx_network_extra_libevent_readonly_struct_evhttp_request_d388a40470` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL enum evhttp_cmd_type evhttp_request_get_command ( const struct evhttp_request * req )
@@ -10118,10 +10120,10 @@ EVENT2_EXPORT_SYMBOL enum evhttp_cmd_type evhttp_request_get_command ( const str
 
 **Native result:** `enum evhttp_cmd_type`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_request_get_command`](../net.lm2#L8124):**
 
 ```lm2
-net\event\libevent\evhttp_request_get_command(req := input_req)
+net\event\libevent\evhttp_request_get_command(input_req)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10134,9 +10136,9 @@ net\event\libevent\evhttp_request_get_command(req := input_req)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `struct evhttp_request *` | Параметр исходного C-объявления. |
+| `req` | `c.lmx_network_extra_libevent_struct_evhttp_request_8d827371fe` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evhttp_connection * evhttp_request_get_connection ( struct evhttp_request * req )
@@ -10148,10 +10150,10 @@ EVENT2_EXPORT_SYMBOL struct evhttp_connection * evhttp_request_get_connection ( 
 
 **Native result:** `struct evhttp_connection *`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_request_get_connection`](../net.lm2#L9052):**
 
 ```lm2
-net\event\libevent\evhttp_request_get_connection(req := input_req)
+net\event\libevent\evhttp_request_get_connection(input_req)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10164,9 +10166,9 @@ net\event\libevent\evhttp_request_get_connection(req := input_req)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `const struct evhttp_request *` | Параметр исходного C-объявления. |
+| `req` | `c.lmx_network_extra_libevent_readonly_struct_evhttp_request_d388a40470` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL const struct evhttp_uri * evhttp_request_get_evhttp_uri ( const struct evhttp_request * req )
@@ -10176,10 +10178,10 @@ EVENT2_EXPORT_SYMBOL const struct evhttp_uri * evhttp_request_get_evhttp_uri ( c
 
 **Native result:** `const struct evhttp_uri *`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_request_get_evhttp_uri`](../net.lm2#L8149):**
 
 ```lm2
-net\event\libevent\evhttp_request_get_evhttp_uri(req := input_req)
+net\event\libevent\evhttp_request_get_evhttp_uri(input_req)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10192,9 +10194,9 @@ net\event\libevent\evhttp_request_get_evhttp_uri(req := input_req)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `struct evhttp_request *` | Параметр исходного C-объявления. |
+| `req` | `c.lmx_network_extra_libevent_struct_evhttp_request_8d827371fe` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * evhttp_request_get_host ( struct evhttp_request * req )
@@ -10204,10 +10206,10 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_request_get_host ( struct evhttp_reques
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_request_get_host`](../net.lm2#L9026):**
 
 ```lm2
-net\event\libevent\evhttp_request_get_host(req := input_req)
+net\event\libevent\evhttp_request_get_host(input_req)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10220,9 +10222,9 @@ net\event\libevent\evhttp_request_get_host(req := input_req)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `struct evhttp_request *` | Параметр исходного C-объявления. |
+| `req` | `c.lmx_network_extra_libevent_struct_evhttp_request_8d827371fe` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evbuffer * evhttp_request_get_input_buffer ( struct evhttp_request * req )
@@ -10232,10 +10234,10 @@ EVENT2_EXPORT_SYMBOL struct evbuffer * evhttp_request_get_input_buffer ( struct 
 
 **Native result:** `struct evbuffer *`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_request_get_input_buffer`](../net.lm2#L9036):**
 
 ```lm2
-net\event\libevent\evhttp_request_get_input_buffer(req := input_req)
+net\event\libevent\evhttp_request_get_input_buffer(input_req)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10248,9 +10250,9 @@ net\event\libevent\evhttp_request_get_input_buffer(req := input_req)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `struct evhttp_request *` | Параметр исходного C-объявления. |
+| `req` | `c.lmx_network_extra_libevent_struct_evhttp_request_8d827371fe` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evkeyvalq * evhttp_request_get_input_headers ( struct evhttp_request * req )
@@ -10260,10 +10262,10 @@ EVENT2_EXPORT_SYMBOL struct evkeyvalq * evhttp_request_get_input_headers ( struc
 
 **Native result:** `struct evkeyvalq *`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_request_get_input_headers`](../net.lm2#L9062):**
 
 ```lm2
-net\event\libevent\evhttp_request_get_input_headers(req := input_req)
+net\event\libevent\evhttp_request_get_input_headers(input_req)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10276,9 +10278,9 @@ net\event\libevent\evhttp_request_get_input_headers(req := input_req)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `struct evhttp_request *` | Параметр исходного C-объявления. |
+| `req` | `c.lmx_network_extra_libevent_struct_evhttp_request_8d827371fe` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evbuffer * evhttp_request_get_output_buffer ( struct evhttp_request * req )
@@ -10288,10 +10290,10 @@ EVENT2_EXPORT_SYMBOL struct evbuffer * evhttp_request_get_output_buffer ( struct
 
 **Native result:** `struct evbuffer *`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_request_get_output_buffer`](../net.lm2#L9042):**
 
 ```lm2
-net\event\libevent\evhttp_request_get_output_buffer(req := input_req)
+net\event\libevent\evhttp_request_get_output_buffer(input_req)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10304,9 +10306,9 @@ net\event\libevent\evhttp_request_get_output_buffer(req := input_req)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `struct evhttp_request *` | Параметр исходного C-объявления. |
+| `req` | `c.lmx_network_extra_libevent_struct_evhttp_request_8d827371fe` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evkeyvalq * evhttp_request_get_output_headers ( struct evhttp_request * req )
@@ -10316,10 +10318,10 @@ EVENT2_EXPORT_SYMBOL struct evkeyvalq * evhttp_request_get_output_headers ( stru
 
 **Native result:** `struct evkeyvalq *`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_request_get_output_headers`](../net.lm2#L9068):**
 
 ```lm2
-net\event\libevent\evhttp_request_get_output_headers(req := input_req)
+net\event\libevent\evhttp_request_get_output_headers(input_req)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10332,9 +10334,9 @@ net\event\libevent\evhttp_request_get_output_headers(req := input_req)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `const struct evhttp_request *` | Параметр исходного C-объявления. |
+| `req` | `c.lmx_network_extra_libevent_readonly_struct_evhttp_request_d388a40470` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_request_get_response_code ( const struct evhttp_request * req )
@@ -10342,10 +10344,10 @@ EVENT2_EXPORT_SYMBOL int evhttp_request_get_response_code ( const struct evhttp_
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_request_get_response_code`](../net.lm2#L8158):**
 
 ```lm2
-net\event\libevent\evhttp_request_get_response_code(req := input_req)
+net\event\libevent\evhttp_request_get_response_code(input_req)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10360,9 +10362,9 @@ net\event\libevent\evhttp_request_get_response_code(req := input_req)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `const struct evhttp_request *` | Параметр исходного C-объявления. |
+| `req` | `c.lmx_network_extra_libevent_readonly_struct_evhttp_request_d388a40470` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * evhttp_request_get_response_code_line ( const struct evhttp_request * req )
@@ -10370,10 +10372,10 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_request_get_response_code_line ( const 
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_request_get_response_code_line`](../net.lm2#L8133):**
 
 ```lm2
-net\event\libevent\evhttp_request_get_response_code_line(req := input_req)
+net\event\libevent\evhttp_request_get_response_code_line(input_req)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10388,9 +10390,9 @@ net\event\libevent\evhttp_request_get_response_code_line(req := input_req)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `const struct evhttp_request *` | Параметр исходного C-объявления. |
+| `req` | `c.lmx_network_extra_libevent_readonly_struct_evhttp_request_d388a40470` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * evhttp_request_get_uri ( const struct evhttp_request * req )
@@ -10402,10 +10404,10 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_request_get_uri ( const struct evhttp_r
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_request_get_uri`](../net.lm2#L8139):**
 
 ```lm2
-net\event\libevent\evhttp_request_get_uri(req := input_req)
+net\event\libevent\evhttp_request_get_uri(input_req)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10418,9 +10420,9 @@ net\event\libevent\evhttp_request_get_uri(req := input_req)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `struct evhttp_request *` | Параметр исходного C-объявления. |
+| `req` | `c.lmx_network_extra_libevent_struct_evhttp_request_8d827371fe` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_request_is_owned ( struct evhttp_request * req )
@@ -10430,10 +10432,10 @@ EVENT2_EXPORT_SYMBOL int evhttp_request_is_owned ( struct evhttp_request * req )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_request_is_owned`](../net.lm2#L9078):**
 
 ```lm2
-net\event\libevent\evhttp_request_is_owned(req := input_req)
+net\event\libevent\evhttp_request_is_owned(input_req)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10446,10 +10448,10 @@ net\event\libevent\evhttp_request_is_owned(req := input_req)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cb` | `void ( * ) ( struct evhttp_request * , void * )` | Параметр исходного C-объявления. |
-| `arg` | `void *` | Параметр исходного C-объявления. |
+| `cb` | `c.lmx_network_extra_libevent_void_struct_evhttp_request_void_21638bab56` | — |
+| `arg` | `@` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evhttp_request * evhttp_request_new ( void ( * cb ) ( struct evhttp_request * , void * ) , void * arg )
@@ -10461,10 +10463,10 @@ EVENT2_EXPORT_SYMBOL struct evhttp_request * evhttp_request_new ( void ( * cb ) 
 
 **Native result:** `struct evhttp_request *`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_request_new`](../net.lm2#L12974):**
 
 ```lm2
-net\event\libevent\evhttp_request_new(cb := input_cb; arg := input_arg)
+net\event\libevent\evhttp_request_new(input_cb input_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10477,9 +10479,9 @@ net\event\libevent\evhttp_request_new(cb := input_cb; arg := input_arg)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `struct evhttp_request *` | Параметр исходного C-объявления. |
+| `req` | `c.lmx_network_extra_libevent_struct_evhttp_request_8d827371fe` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_request_own ( struct evhttp_request * req )
@@ -10491,10 +10493,10 @@ EVENT2_EXPORT_SYMBOL void evhttp_request_own ( struct evhttp_request * req )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_request_own`](../net.lm2#L9099):**
 
 ```lm2
-net\event\libevent\evhttp_request_own(req := input_req)
+net\event\libevent\evhttp_request_own(input_req)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10507,10 +10509,10 @@ net\event\libevent\evhttp_request_own(req := input_req)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct evhttp_request *` | Параметр исходного C-объявления. |
-| `cb` | `void ( * ) ( struct evhttp_request * , void * )` | будет вызываться после каждого чтения данных с тем же argument, что и callback завершения. Никогда не будет вызван по пустому ответу. Может истощить input buffer; при возвращении он будет слит автоматически. |
+| `arg1` | `c.lmx_network_extra_libevent_struct_evhttp_request_8d827371fe` | — |
+| `cb` | `c.lmx_network_extra_libevent_void_struct_evhttp_request_void_21638bab56` | будет вызываться после каждого чтения данных с тем же argument, что и callback завершения. Никогда не будет вызван по пустому ответу. Может истощить input buffer; при возвращении он будет слит автоматически. |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_request_set_chunked_cb ( struct evhttp_request * , void ( * cb ) ( struct evhttp_request * , void * ) )
@@ -10520,10 +10522,10 @@ EVENT2_EXPORT_SYMBOL void evhttp_request_set_chunked_cb ( struct evhttp_request 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_request_set_chunked_cb`](../net.lm2#L12563):**
 
 ```lm2
-net\event\libevent\evhttp_request_set_chunked_cb(arg1 := input_arg1; cb := input_cb)
+net\event\libevent\evhttp_request_set_chunked_cb(input_arg1 input_cb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10536,10 +10538,10 @@ net\event\libevent\evhttp_request_set_chunked_cb(arg1 := input_arg1; cb := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct evhttp_request *` | Параметр исходного C-объявления. |
-| `arg2` | `void ( * ) ( enum evhttp_request_error , void * )` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_network_extra_libevent_struct_evhttp_request_8d827371fe` | — |
+| `arg2` | `c.lmx_network_extra_libevent_void_enum_evhttp_request_error_void_908eb5cc92` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_request_set_error_cb ( struct evhttp_request * , void ( * ) ( enum evhttp_request_error , void * ) )
@@ -10553,10 +10555,10 @@ type ошибок см. в evhttp_request_error.
 
 В случае ошибки будут вызваны как callback при ошибке, так и обычный callback, callback при ошибке вызывается перед обычным callback.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_request_set_error_cb`](../net.lm2#L12490):**
 
 ```lm2
-net\event\libevent\evhttp_request_set_error_cb(arg1 := input_arg1; arg2 := input_arg2)
+net\event\libevent\evhttp_request_set_error_cb(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10569,10 +10571,10 @@ net\event\libevent\evhttp_request_set_error_cb(arg1 := input_arg1; arg2 := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct evhttp_request *` | Параметр исходного C-объявления. |
-| `cb` | `int ( * ) ( struct evhttp_request * , void * )` | будет вызван после получения и анализа полного заголовка. Он позволяет проанализировать заголовок и, возможно, закрыть соединение, вернув значение < 0. |
+| `arg1` | `c.lmx_network_extra_libevent_struct_evhttp_request_8d827371fe` | — |
+| `cb` | `c.lmx_network_extra_libevent_int_struct_evhttp_request_void_4633ad2404` | будет вызван после получения и анализа полного заголовка. Он позволяет проанализировать заголовок и, возможно, закрыть соединение, вернув значение < 0. |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_request_set_header_cb ( struct evhttp_request * , int ( * cb ) ( struct evhttp_request * , void * ) )
@@ -10582,10 +10584,10 @@ EVENT2_EXPORT_SYMBOL void evhttp_request_set_header_cb ( struct evhttp_request *
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_request_set_header_cb`](../net.lm2#L12576):**
 
 ```lm2
-net\event\libevent\evhttp_request_set_header_cb(arg1 := input_arg1; cb := input_cb)
+net\event\libevent\evhttp_request_set_header_cb(input_arg1 input_cb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10598,11 +10600,11 @@ net\event\libevent\evhttp_request_set_header_cb(arg1 := input_arg1; cb := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `struct evhttp_request *` | object запроса |
-| `cb` | `void ( * ) ( struct evhttp_request * , void * )` | callback, которая будет вызываться после завершения запроса |
-| `cb_arg` | `void *` | дополнительный argument context для callback |
+| `req` | `c.lmx_network_extra_libevent_struct_evhttp_request_8d827371fe` | object запроса |
+| `cb` | `c.lmx_network_extra_libevent_void_struct_evhttp_request_void_21638bab56` | callback, которая будет вызываться после завершения запроса |
+| `cb_arg` | `@` | дополнительный argument context для callback |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_request_set_on_complete_cb ( struct evhttp_request * req , void ( * cb ) ( struct evhttp_request * , void * ) , void * cb_arg )
@@ -10614,10 +10616,10 @@ callback будет вызвана по завершении запроса по
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_request_set_on_complete_cb`](../net.lm2#L12521):**
 
 ```lm2
-net\event\libevent\evhttp_request_set_on_complete_cb(req := input_req; cb := input_cb; cb_arg := input_cb_arg)
+net\event\libevent\evhttp_request_set_on_complete_cb(input_req input_cb input_cb_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10630,11 +10632,11 @@ net\event\libevent\evhttp_request_set_on_complete_cb(req := input_req; cb := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `struct evhttp_request *` | object запроса |
+| `req` | `c.lmx_network_extra_libevent_struct_evhttp_request_8d827371fe` | object запроса |
 | `error` | `int` | error code HTTP |
-| `reason` | `const char *` | краткое объяснение ошибки.  Если это NULL, мы просто будем использовать стандартное значение error code. |
+| `reason` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | краткое объяснение ошибки.  Если это NULL, мы просто будем использовать стандартное значение error code. |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_send_error ( struct evhttp_request * req , int error , const char * reason )
@@ -10646,10 +10648,10 @@ EVENT2_EXPORT_SYMBOL void evhttp_send_error ( struct evhttp_request * req , int 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_send_error`](../net.lm2#L12478):**
 
 ```lm2
-net\event\libevent\evhttp_send_error(req := input_req; error := input_error; reason := input_reason)
+net\event\libevent\evhttp_send_error(input_req input_error input_reason)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10662,12 +10664,12 @@ net\event\libevent\evhttp_send_error(req := input_req; error := input_error; rea
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `struct evhttp_request *` | object запроса |
+| `req` | `c.lmx_network_extra_libevent_struct_evhttp_request_8d827371fe` | object запроса |
 | `code` | `int` | код ответа HTTP для отправки |
-| `reason` | `const char *` | короткое сообщение для отправки с кодом ответа |
-| `databuf` | `struct evbuffer *` | тело ответа |
+| `reason` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | короткое сообщение для отправки с кодом ответа |
+| `databuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | тело ответа |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_send_reply ( struct evhttp_request * req , int code , const char * reason , struct evbuffer * databuf )
@@ -10679,10 +10681,10 @@ EVENT2_EXPORT_SYMBOL void evhttp_send_reply ( struct evhttp_request * req , int 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_send_reply`](../net.lm2#L12537):**
 
 ```lm2
-net\event\libevent\evhttp_send_reply(req := input_req; code := input_code; reason := input_reason; databuf := input_databuf)
+net\event\libevent\evhttp_send_reply(input_req input_code input_reason input_databuf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10695,10 +10697,10 @@ net\event\libevent\evhttp_send_reply(req := input_req; code := input_code; reaso
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `struct evhttp_request *` | object запроса |
-| `databuf` | `struct evbuffer *` | фрагмент данных для отправки как часть ответа. |
+| `req` | `c.lmx_network_extra_libevent_struct_evhttp_request_8d827371fe` | object запроса |
+| `databuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | фрагмент данных для отправки как часть ответа. |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_send_reply_chunk ( struct evhttp_request * req , struct evbuffer * databuf )
@@ -10710,10 +10712,10 @@ EVENT2_EXPORT_SYMBOL void evhttp_send_reply_chunk ( struct evhttp_request * req 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_send_reply_chunk`](../net.lm2#L12549):**
 
 ```lm2
-net\event\libevent\evhttp_send_reply_chunk(req := input_req; databuf := input_databuf)
+net\event\libevent\evhttp_send_reply_chunk(input_req input_databuf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10726,12 +10728,12 @@ net\event\libevent\evhttp_send_reply_chunk(req := input_req; databuf := input_da
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct evhttp_request *` | Параметр исходного C-объявления. |
-| `arg2` | `struct evbuffer *` | Параметр исходного C-объявления. |
-| `cb` | `void ( * ) ( struct evhttp_connection * , void * )` | callback |
-| `arg` | `void *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_network_extra_libevent_struct_evhttp_request_8d827371fe` | — |
+| `arg2` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
+| `cb` | `c.lmx_network_extra_libevent_void_struct_evhttp_connection_void_3d77e2dfa5` | callback |
+| `arg` | `@` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_send_reply_chunk_with_cb ( struct evhttp_request * , struct evbuffer * , void ( * cb ) ( struct evhttp_connection * , void * ) , void * arg )
@@ -10743,10 +10745,10 @@ EVENT2_EXPORT_SYMBOL void evhttp_send_reply_chunk_with_cb ( struct evhttp_reques
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_send_reply_chunk_with_cb`](../net.lm2#L12506):**
 
 ```lm2
-net\event\libevent\evhttp_send_reply_chunk_with_cb(arg1 := input_arg1; arg2 := input_arg2; cb := input_cb; arg := input_arg)
+net\event\libevent\evhttp_send_reply_chunk_with_cb(input_arg1 input_arg2 input_cb input_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10759,9 +10761,9 @@ net\event\libevent\evhttp_send_reply_chunk_with_cb(arg1 := input_arg1; arg2 := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `struct evhttp_request *` | object запроса |
+| `req` | `c.lmx_network_extra_libevent_struct_evhttp_request_8d827371fe` | object запроса |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_send_reply_end ( struct evhttp_request * req )
@@ -10771,10 +10773,10 @@ EVENT2_EXPORT_SYMBOL void evhttp_send_reply_end ( struct evhttp_request * req )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_send_reply_end`](../net.lm2#L9105):**
 
 ```lm2
-net\event\libevent\evhttp_send_reply_end(req := input_req)
+net\event\libevent\evhttp_send_reply_end(input_req)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10787,11 +10789,11 @@ net\event\libevent\evhttp_send_reply_end(req := input_req)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `struct evhttp_request *` | object запроса |
+| `req` | `c.lmx_network_extra_libevent_struct_evhttp_request_8d827371fe` | object запроса |
 | `code` | `int` | код ответа HTTP для отправки |
-| `reason` | `const char *` | короткое сообщение для отправки с кодом ответа |
+| `reason` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | короткое сообщение для отправки с кодом ответа |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_send_reply_start ( struct evhttp_request * req , int code , const char * reason )
@@ -10805,10 +10807,10 @@ EVENT2_EXPORT_SYMBOL void evhttp_send_reply_start ( struct evhttp_request * req 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_send_reply_start`](../net.lm2#L12464):**
 
 ```lm2
-net\event\libevent\evhttp_send_reply_start(req := input_req; code := input_code; reason := input_reason)
+net\event\libevent\evhttp_send_reply_start(input_req input_code input_reason)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10821,10 +10823,10 @@ net\event\libevent\evhttp_send_reply_start(req := input_req; code := input_code;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `struct evhttp *` | http-сервер, на котором можно установить method |
-| `methods` | `ev_uint16_t` | bitmask, построенная из значений evhttp_cmd_type |
+| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | http-сервер, на котором можно установить method |
+| `methods` | `c.ev_uint16_t` | bitmask, построенная из значений evhttp_cmd_type |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_set_allowed_methods ( struct evhttp * http , ev_uint16_t methods )
@@ -10838,10 +10840,10 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_allowed_methods ( struct evhttp * http , ev
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_set_allowed_methods`](../net.lm2#L12033):**
 
 ```lm2
-net\event\libevent\evhttp_set_allowed_methods(http := input_http; methods := input_methods)
+net\event\libevent\evhttp_set_allowed_methods(input_http input_methods)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10854,11 +10856,11 @@ net\event\libevent\evhttp_set_allowed_methods(http := input_http; methods := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `struct evhttp *` | object сервера evhttp, для которого нужно установить callback |
-| `cb` | `struct bufferevent * ( * ) ( struct event_base * , void * )` | callback для вызова входящих соединений |
-| `arg` | `void *` | argument context для callback |
+| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | object сервера evhttp, для которого нужно установить callback |
+| `cb` | `c.lmx_network_extra_libevent_struct_bufferevent_struct_event_base_void_d66aabff3b` | callback для вызова входящих соединений |
+| `arg` | `@` | argument context для callback |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_set_bevcb ( struct evhttp * http , struct bufferevent * ( * cb ) ( struct event_base * , void * ) , void * arg )
@@ -10872,10 +10874,10 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_bevcb ( struct evhttp * http , struct buffe
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_set_bevcb`](../net.lm2#L12207):**
 
 ```lm2
-net\event\libevent\evhttp_set_bevcb(http := input_http; cb := input_cb; arg := input_arg)
+net\event\libevent\evhttp_set_bevcb(input_http input_cb input_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10888,12 +10890,12 @@ net\event\libevent\evhttp_set_bevcb(http := input_http; cb := input_cb; arg := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `struct evhttp *` | HTTP-сервер, на котором можно установить callback |
-| `path` | `const char *` | путь для вызова callback |
-| `cb` | `void ( * ) ( struct evhttp_request * , void * )` | callback, которая вызывается при запросе пути |
-| `cb_arg` | `void *` | дополнительный argument context для callback |
+| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | HTTP-сервер, на котором можно установить callback |
+| `path` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | путь для вызова callback |
+| `cb` | `c.lmx_network_extra_libevent_void_struct_evhttp_request_void_21638bab56` | callback, которая вызывается при запросе пути |
+| `cb_arg` | `@` | дополнительный argument context для callback |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_set_cb ( struct evhttp * http , const char * path , void ( * cb ) ( struct evhttp_request * , void * ) , void * cb_arg )
@@ -10903,10 +10905,10 @@ EVENT2_EXPORT_SYMBOL int evhttp_set_cb ( struct evhttp * http , const char * pat
 
 **Результат:** 0 в случае успеха, -1, если callback уже существовал, -2 в случае сбоя.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_set_cb`](../net.lm2#L12148):**
 
 ```lm2
-net\event\libevent\evhttp_set_cb(http := input_http; path := input_path; cb := input_cb; cb_arg := input_cb_arg)
+net\event\libevent\evhttp_set_cb(input_http input_path input_cb input_cb_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10919,10 +10921,10 @@ net\event\libevent\evhttp_set_cb(http := input_http; path := input_path; cb := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `struct evhttp *` | http-сервер, на котором можно установить type контента по умолчанию |
-| `content_type` | `const char *` | значение заголовка Content-Type |
+| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | http-сервер, на котором можно установить type контента по умолчанию |
+| `content_type` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | значение заголовка Content-Type |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_set_default_content_type ( struct evhttp * http , const char * content_type )
@@ -10932,10 +10934,10 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_default_content_type ( struct evhttp * http
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_set_default_content_type`](../net.lm2#L12192):**
 
 ```lm2
-net\event\libevent\evhttp_set_default_content_type(http := input_http; content_type := input_content_type)
+net\event\libevent\evhttp_set_default_content_type(input_http input_content_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10948,10 +10950,10 @@ net\event\libevent\evhttp_set_default_content_type(http := input_http; content_t
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `struct evhttp *` | Параметр исходного C-объявления. |
-| `flags` | `int` | Параметр исходного C-объявления. |
+| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | — |
+| `flags` | `int` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_set_flags ( struct evhttp * http , int flags )
@@ -10963,10 +10965,10 @@ EVENT2_EXPORT_SYMBOL int evhttp_set_flags ( struct evhttp * http , int flags )
 
 см.: EVHTTP_SERVER_*
 
-**Форма вызова:**
+**Форма вызова [`evhttp_set_flags`](../net.lm2#L12252):**
 
 ```lm2
-net\event\libevent\evhttp_set_flags(http := input_http; flags := input_flags)
+net\event\libevent\evhttp_set_flags(input_http input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10979,11 +10981,11 @@ net\event\libevent\evhttp_set_flags(http := input_http; flags := input_flags)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `struct evhttp *` | object сервера evhttp, для которого нужно установить callback |
-| `cb` | `void ( * ) ( struct evhttp_request * , void * )` | callback для вызова любых несовпадающих запросов |
-| `arg` | `void *` | argument context для callback |
+| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | object сервера evhttp, для которого нужно установить callback |
+| `cb` | `c.lmx_network_extra_libevent_void_struct_evhttp_request_void_21638bab56` | callback для вызова любых несовпадающих запросов |
+| `arg` | `@` | argument context для callback |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_set_gencb ( struct evhttp * http , void ( * cb ) ( struct evhttp_request * , void * ) , void * arg )
@@ -10995,10 +10997,10 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_gencb ( struct evhttp * http , void ( * cb 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_set_gencb`](../net.lm2#L12115):**
 
 ```lm2
-net\event\libevent\evhttp_set_gencb(http := input_http; cb := input_cb; arg := input_arg)
+net\event\libevent\evhttp_set_gencb(input_http input_cb input_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11011,10 +11013,10 @@ net\event\libevent\evhttp_set_gencb(http := input_http; cb := input_cb; arg := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `struct evhttp *` | Параметр исходного C-объявления. |
-| `max_body_size` | `ev_ssize_t` | Параметр исходного C-объявления. |
+| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | — |
+| `max_body_size` | `c.ev_ssize_t` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_set_max_body_size ( struct evhttp * http , ev_ssize_t max_body_size )
@@ -11024,10 +11026,10 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_max_body_size ( struct evhttp * http , ev_s
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_set_max_body_size`](../net.lm2#L12010):**
 
 ```lm2
-net\event\libevent\evhttp_set_max_body_size(http := input_http; max_body_size := input_max_body_size)
+net\event\libevent\evhttp_set_max_body_size(input_http input_max_body_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11040,10 +11042,10 @@ net\event\libevent\evhttp_set_max_body_size(http := input_http; max_body_size :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `struct evhttp *` | Параметр исходного C-объявления. |
-| `max_headers_size` | `ev_ssize_t` | Параметр исходного C-объявления. |
+| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | — |
+| `max_headers_size` | `c.ev_ssize_t` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_set_max_headers_size ( struct evhttp * http , ev_ssize_t max_headers_size )
@@ -11053,10 +11055,10 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_max_headers_size ( struct evhttp * http , e
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_set_max_headers_size`](../net.lm2#L12021):**
 
 ```lm2
-net\event\libevent\evhttp_set_max_headers_size(http := input_http; max_headers_size := input_max_headers_size)
+net\event\libevent\evhttp_set_max_headers_size(input_http input_max_headers_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11069,9 +11071,9 @@ net\event\libevent\evhttp_set_max_headers_size(http := input_http; max_headers_s
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `struct evhttp *` | object evhttp |
+| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | object evhttp |
 | `timeout_in_secs` | `int` | timeout в секундах |
 
 ```c
@@ -11082,10 +11084,10 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_timeout ( struct evhttp * http , int timeou
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_set_timeout`](../net.lm2#L12263):**
 
 ```lm2
-net\event\libevent\evhttp_set_timeout(http := input_http; timeout_in_secs := input_timeout_in_secs)
+net\event\libevent\evhttp_set_timeout(input_http input_timeout_in_secs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11098,10 +11100,10 @@ net\event\libevent\evhttp_set_timeout(http := input_http; timeout_in_secs := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `struct evhttp *` | object evhttp |
-| `tv` | `const struct timeval *` | timeout или NULL |
+| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | object evhttp |
+| `tv` | `c.lmx_network_extra_libevent_readonly_struct_timeval_453beb0296` | timeout или NULL |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_set_timeout_tv ( struct evhttp * http , const struct timeval * tv )
@@ -11111,10 +11113,10 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_timeout_tv ( struct evhttp * http , const s
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_set_timeout_tv`](../net.lm2#L12084):**
 
 ```lm2
-net\event\libevent\evhttp_set_timeout_tv(http := input_http; tv := input_tv)
+net\event\libevent\evhttp_set_timeout_tv(input_http input_tv)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11127,10 +11129,10 @@ net\event\libevent\evhttp_set_timeout_tv(http := input_http; tv := input_tv)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `address` | `const char *` | адрес, к которому должен быть привязан сервер HTTP |
-| `port` | `ev_uint16_t` | номер порта, который должен прослушивать сервер HTTP |
+| `address` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | адрес, к которому должен быть привязан сервер HTTP |
+| `port` | `c.ev_uint16_t` | номер порта, который должен прослушивать сервер HTTP |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evhttp * evhttp_start ( const char * address , ev_uint16_t port )
@@ -11144,10 +11146,10 @@ EVENT2_EXPORT_SYMBOL struct evhttp * evhttp_start ( const char * address , ev_ui
 
 устарело: невозможно указать базу событий.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_start`](../net.lm2#L9402):**
 
 ```lm2
-net\event\libevent\evhttp_start(address := input_address; port := input_port)
+net\event\libevent\evhttp_start(input_address input_port)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11160,9 +11162,9 @@ net\event\libevent\evhttp_start(address := input_address; port := input_port)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri` | `struct evhttp_uri *` | контейнер с проанализированными данными |
+| `uri` | `c.lmx_network_extra_libevent_struct_evhttp_uri_b79bd51ab9` | контейнер с проанализированными данными |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_uri_free ( struct evhttp_uri * uri )
@@ -11174,10 +11176,10 @@ EVENT2_EXPORT_SYMBOL void evhttp_uri_free ( struct evhttp_uri * uri )
 
 см.: evhttp_uri_parse()
 
-**Форма вызова:**
+**Форма вызова [`evhttp_uri_free`](../net.lm2#L9115):**
 
 ```lm2
-net\event\libevent\evhttp_uri_free(uri := input_uri)
+net\event\libevent\evhttp_uri_free(input_uri)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11190,9 +11192,9 @@ net\event\libevent\evhttp_uri_free(uri := input_uri)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri` | `const struct evhttp_uri *` | Параметр исходного C-объявления. |
+| `uri` | `c.lmx_network_extra_libevent_readonly_struct_evhttp_uri_83b7523c19` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_fragment ( const struct evhttp_uri * uri )
@@ -11202,10 +11204,10 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_fragment ( const struct evhttp_
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_uri_get_fragment`](../net.lm2#L8169):**
 
 ```lm2
-net\event\libevent\evhttp_uri_get_fragment(uri := input_uri)
+net\event\libevent\evhttp_uri_get_fragment(input_uri)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11218,9 +11220,9 @@ net\event\libevent\evhttp_uri_get_fragment(uri := input_uri)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri` | `const struct evhttp_uri *` | Параметр исходного C-объявления. |
+| `uri` | `c.lmx_network_extra_libevent_readonly_struct_evhttp_uri_83b7523c19` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_host ( const struct evhttp_uri * uri )
@@ -11232,10 +11234,10 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_host ( const struct evhttp_uri 
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_uri_get_host`](../net.lm2#L8177):**
 
 ```lm2
-net\event\libevent\evhttp_uri_get_host(uri := input_uri)
+net\event\libevent\evhttp_uri_get_host(input_uri)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11248,9 +11250,9 @@ net\event\libevent\evhttp_uri_get_host(uri := input_uri)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri` | `const struct evhttp_uri *` | Параметр исходного C-объявления. |
+| `uri` | `c.lmx_network_extra_libevent_readonly_struct_evhttp_uri_83b7523c19` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_path ( const struct evhttp_uri * uri )
@@ -11260,10 +11262,10 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_path ( const struct evhttp_uri 
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_uri_get_path`](../net.lm2#L8183):**
 
 ```lm2
-net\event\libevent\evhttp_uri_get_path(uri := input_uri)
+net\event\libevent\evhttp_uri_get_path(input_uri)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11276,9 +11278,9 @@ net\event\libevent\evhttp_uri_get_path(uri := input_uri)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri` | `const struct evhttp_uri *` | Параметр исходного C-объявления. |
+| `uri` | `c.lmx_network_extra_libevent_readonly_struct_evhttp_uri_83b7523c19` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_uri_get_port ( const struct evhttp_uri * uri )
@@ -11288,10 +11290,10 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_get_port ( const struct evhttp_uri * uri )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_uri_get_port`](../net.lm2#L8212):**
 
 ```lm2
-net\event\libevent\evhttp_uri_get_port(uri := input_uri)
+net\event\libevent\evhttp_uri_get_port(input_uri)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11304,9 +11306,9 @@ net\event\libevent\evhttp_uri_get_port(uri := input_uri)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri` | `const struct evhttp_uri *` | Параметр исходного C-объявления. |
+| `uri` | `c.lmx_network_extra_libevent_readonly_struct_evhttp_uri_83b7523c19` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_query ( const struct evhttp_uri * uri )
@@ -11316,10 +11318,10 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_query ( const struct evhttp_uri
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_uri_get_query`](../net.lm2#L8189):**
 
 ```lm2
-net\event\libevent\evhttp_uri_get_query(uri := input_uri)
+net\event\libevent\evhttp_uri_get_query(input_uri)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11332,9 +11334,9 @@ net\event\libevent\evhttp_uri_get_query(uri := input_uri)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri` | `const struct evhttp_uri *` | Параметр исходного C-объявления. |
+| `uri` | `c.lmx_network_extra_libevent_readonly_struct_evhttp_uri_83b7523c19` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_scheme ( const struct evhttp_uri * uri )
@@ -11344,10 +11346,10 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_scheme ( const struct evhttp_ur
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_uri_get_scheme`](../net.lm2#L8196):**
 
 ```lm2
-net\event\libevent\evhttp_uri_get_scheme(uri := input_uri)
+net\event\libevent\evhttp_uri_get_scheme(input_uri)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11360,9 +11362,9 @@ net\event\libevent\evhttp_uri_get_scheme(uri := input_uri)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri` | `const struct evhttp_uri *` | Параметр исходного C-объявления. |
+| `uri` | `c.lmx_network_extra_libevent_readonly_struct_evhttp_uri_83b7523c19` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_userinfo ( const struct evhttp_uri * uri )
@@ -11372,10 +11374,10 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_userinfo ( const struct evhttp_
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_uri_get_userinfo`](../net.lm2#L8202):**
 
 ```lm2
-net\event\libevent\evhttp_uri_get_userinfo(uri := input_uri)
+net\event\libevent\evhttp_uri_get_userinfo(input_uri)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11388,10 +11390,10 @@ net\event\libevent\evhttp_uri_get_userinfo(uri := input_uri)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri` | `struct evhttp_uri *` | контейнер с проанализированными данными |
-| `buf` | `char *` | buffer назначения |
+| `uri` | `c.lmx_network_extra_libevent_struct_evhttp_uri_b79bd51ab9` | контейнер с проанализированными данными |
+| `buf` | `@char` | buffer назначения |
 | `limit` | `size_t` | размер buffer назначения |
 
 ```c
@@ -11406,10 +11408,10 @@ EVENT2_EXPORT_SYMBOL char * evhttp_uri_join ( struct evhttp_uri * uri , char * b
 
 см.: evhttp_uri_parse()
 
-**Форма вызова:**
+**Форма вызова [`evhttp_uri_join`](../net.lm2#L12685):**
 
 ```lm2
-net\event\libevent\evhttp_uri_join(uri := input_uri; buf := input_buf; limit := input_limit)
+net\event\libevent\evhttp_uri_join(input_uri input_buf input_limit)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11432,7 +11434,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_uri * evhttp_uri_new ( void )
 
 **Native result:** `struct evhttp_uri *`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_uri_new`](../net.lm2#L13337):**
 
 ```lm2
 net\event\libevent\evhttp_uri_new()
@@ -11448,9 +11450,9 @@ net\event\libevent\evhttp_uri_new()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `source_uri` | `const char *` | Параметр исходного C-объявления. |
+| `source_uri` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evhttp_uri * evhttp_uri_parse ( const char * source_uri )
@@ -11460,10 +11462,10 @@ EVENT2_EXPORT_SYMBOL struct evhttp_uri * evhttp_uri_parse ( const char * source_
 
 **Native result:** `struct evhttp_uri *`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_uri_parse`](../net.lm2#L7921):**
 
 ```lm2
-net\event\libevent\evhttp_uri_parse(source_uri := input_source_uri)
+net\event\libevent\evhttp_uri_parse(input_source_uri)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11476,9 +11478,9 @@ net\event\libevent\evhttp_uri_parse(source_uri := input_source_uri)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `source_uri` | `const char *` | запрос URI |
+| `source_uri` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | запрос URI |
 | `flags` | `unsigned` | Ноль или более flag EVHTTP_URI_*, влияющих на поведение анализатора. |
 
 ```c
@@ -11508,10 +11510,10 @@ URL,  и ftp:username@example.com не является приемлемым FTP
 
 см.: evhttp_uri_free()
 
-**Форма вызова:**
+**Форма вызова [`evhttp_uri_parse_with_flags`](../net.lm2#L9577):**
 
 ```lm2
-net\event\libevent\evhttp_uri_parse_with_flags(source_uri := input_source_uri; flags := input_flags)
+net\event\libevent\evhttp_uri_parse_with_flags(input_source_uri input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11524,10 +11526,10 @@ net\event\libevent\evhttp_uri_parse_with_flags(source_uri := input_source_uri; f
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri` | `struct evhttp_uri *` | Параметр исходного C-объявления. |
-| `flags` | `unsigned` | Параметр исходного C-объявления. |
+| `uri` | `c.lmx_network_extra_libevent_struct_evhttp_uri_b79bd51ab9` | — |
+| `flags` | `unsigned` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_uri_set_flags ( struct evhttp_uri * uri , unsigned flags )
@@ -11537,10 +11539,10 @@ EVENT2_EXPORT_SYMBOL void evhttp_uri_set_flags ( struct evhttp_uri * uri , unsig
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_uri_set_flags`](../net.lm2#L12697):**
 
 ```lm2
-net\event\libevent\evhttp_uri_set_flags(uri := input_uri; flags := input_flags)
+net\event\libevent\evhttp_uri_set_flags(input_uri input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11553,10 +11555,10 @@ net\event\libevent\evhttp_uri_set_flags(uri := input_uri; flags := input_flags)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri` | `struct evhttp_uri *` | Параметр исходного C-объявления. |
-| `fragment` | `const char *` | Параметр исходного C-объявления. |
+| `uri` | `c.lmx_network_extra_libevent_struct_evhttp_uri_b79bd51ab9` | — |
+| `fragment` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_uri_set_fragment ( struct evhttp_uri * uri , const char * fragment )
@@ -11566,10 +11568,10 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_set_fragment ( struct evhttp_uri * uri , con
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_uri_set_fragment`](../net.lm2#L12590):**
 
 ```lm2
-net\event\libevent\evhttp_uri_set_fragment(uri := input_uri; fragment := input_fragment)
+net\event\libevent\evhttp_uri_set_fragment(input_uri input_fragment)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11582,10 +11584,10 @@ net\event\libevent\evhttp_uri_set_fragment(uri := input_uri; fragment := input_f
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri` | `struct evhttp_uri *` | Параметр исходного C-объявления. |
-| `host` | `const char *` | Параметр исходного C-объявления. |
+| `uri` | `c.lmx_network_extra_libevent_struct_evhttp_uri_b79bd51ab9` | — |
+| `host` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_uri_set_host ( struct evhttp_uri * uri , const char * host )
@@ -11595,10 +11597,10 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_set_host ( struct evhttp_uri * uri , const c
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_uri_set_host`](../net.lm2#L12603):**
 
 ```lm2
-net\event\libevent\evhttp_uri_set_host(uri := input_uri; host := input_host)
+net\event\libevent\evhttp_uri_set_host(input_uri input_host)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11611,10 +11613,10 @@ net\event\libevent\evhttp_uri_set_host(uri := input_uri; host := input_host)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri` | `struct evhttp_uri *` | Параметр исходного C-объявления. |
-| `path` | `const char *` | Параметр исходного C-объявления. |
+| `uri` | `c.lmx_network_extra_libevent_struct_evhttp_uri_b79bd51ab9` | — |
+| `path` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_uri_set_path ( struct evhttp_uri * uri , const char * path )
@@ -11624,10 +11626,10 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_set_path ( struct evhttp_uri * uri , const c
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_uri_set_path`](../net.lm2#L12616):**
 
 ```lm2
-net\event\libevent\evhttp_uri_set_path(uri := input_uri; path := input_path)
+net\event\libevent\evhttp_uri_set_path(input_uri input_path)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11640,10 +11642,10 @@ net\event\libevent\evhttp_uri_set_path(uri := input_uri; path := input_path)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri` | `struct evhttp_uri *` | Параметр исходного C-объявления. |
-| `port` | `int` | Параметр исходного C-объявления. |
+| `uri` | `c.lmx_network_extra_libevent_struct_evhttp_uri_b79bd51ab9` | — |
+| `port` | `int` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_uri_set_port ( struct evhttp_uri * uri , int port )
@@ -11653,10 +11655,10 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_set_port ( struct evhttp_uri * uri , int por
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_uri_set_port`](../net.lm2#L12669):**
 
 ```lm2
-net\event\libevent\evhttp_uri_set_port(uri := input_uri; port := input_port)
+net\event\libevent\evhttp_uri_set_port(input_uri input_port)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11669,10 +11671,10 @@ net\event\libevent\evhttp_uri_set_port(uri := input_uri; port := input_port)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri` | `struct evhttp_uri *` | Параметр исходного C-объявления. |
-| `query` | `const char *` | Параметр исходного C-объявления. |
+| `uri` | `c.lmx_network_extra_libevent_struct_evhttp_uri_b79bd51ab9` | — |
+| `query` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_uri_set_query ( struct evhttp_uri * uri , const char * query )
@@ -11682,10 +11684,10 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_set_query ( struct evhttp_uri * uri , const 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_uri_set_query`](../net.lm2#L12629):**
 
 ```lm2
-net\event\libevent\evhttp_uri_set_query(uri := input_uri; query := input_query)
+net\event\libevent\evhttp_uri_set_query(input_uri input_query)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11698,10 +11700,10 @@ net\event\libevent\evhttp_uri_set_query(uri := input_uri; query := input_query)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri` | `struct evhttp_uri *` | Параметр исходного C-объявления. |
-| `scheme` | `const char *` | Параметр исходного C-объявления. |
+| `uri` | `c.lmx_network_extra_libevent_struct_evhttp_uri_b79bd51ab9` | — |
+| `scheme` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_uri_set_scheme ( struct evhttp_uri * uri , const char * scheme )
@@ -11711,10 +11713,10 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_set_scheme ( struct evhttp_uri * uri , const
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_uri_set_scheme`](../net.lm2#L12642):**
 
 ```lm2
-net\event\libevent\evhttp_uri_set_scheme(uri := input_uri; scheme := input_scheme)
+net\event\libevent\evhttp_uri_set_scheme(input_uri input_scheme)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11727,10 +11729,10 @@ net\event\libevent\evhttp_uri_set_scheme(uri := input_uri; scheme := input_schem
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri` | `struct evhttp_uri *` | Параметр исходного C-объявления. |
-| `userinfo` | `const char *` | Параметр исходного C-объявления. |
+| `uri` | `c.lmx_network_extra_libevent_struct_evhttp_uri_b79bd51ab9` | — |
+| `userinfo` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_uri_set_userinfo ( struct evhttp_uri * uri , const char * userinfo )
@@ -11740,10 +11742,10 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_set_userinfo ( struct evhttp_uri * uri , con
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_uri_set_userinfo`](../net.lm2#L12655):**
 
 ```lm2
-net\event\libevent\evhttp_uri_set_userinfo(uri := input_uri; userinfo := input_userinfo)
+net\event\libevent\evhttp_uri_set_userinfo(input_uri input_userinfo)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11756,11 +11758,11 @@ net\event\libevent\evhttp_uri_set_userinfo(uri := input_uri; userinfo := input_u
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri` | `const char *` | код URI, закодированный URI |
+| `uri` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | код URI, закодированный URI |
 | `decode_plus` | `int` | определяет, конвертируем ли мы '+' в пробел. |
-| `size_out` | `size_t *` | если size_out не NULL, *size_out , устанавливается размер возвращаемой string |
+| `size_out` | `@size_t` | если size_out не NULL, *size_out , устанавливается размер возвращаемой string |
 
 ```c
 EVENT2_EXPORT_SYMBOL char * evhttp_uridecode ( const char * uri , int decode_plus , size_t * size_out )
@@ -11774,10 +11776,10 @@ EVENT2_EXPORT_SYMBOL char * evhttp_uridecode ( const char * uri , int decode_plu
 
 **Результат:** вновь выделенный незакодированный URI или NULL в случае сбоя
 
-**Форма вызова:**
+**Форма вызова [`evhttp_uridecode`](../net.lm2#L9536):**
 
 ```lm2
-net\event\libevent\evhttp_uridecode(uri := input_uri; decode_plus := input_decode_plus; size_out := input_size_out)
+net\event\libevent\evhttp_uridecode(input_uri input_decode_plus input_size_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11790,10 +11792,10 @@ net\event\libevent\evhttp_uridecode(uri := input_uri; decode_plus := input_decod
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const char *` | незакодированная string |
-| `size` | `ev_ssize_t` | длина кодируемой string или -1, если string заканчивается NUL |
+| `str` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | незакодированная string |
+| `size` | `c.ev_ssize_t` | длина кодируемой string или -1, если string заканчивается NUL |
 | `space_to_plus` | `int` | если true, символы пробела в 'str' кодируются как +, а не %20. |
 
 ```c
@@ -11809,10 +11811,10 @@ EVENT2_EXPORT_SYMBOL char * evhttp_uriencode ( const char * str , ev_ssize_t siz
 
 **Результат:** вновь выделяемая string в кодировке URI или NULL в случае сбоя.
 
-**Форма вызова:**
+**Форма вызова [`evhttp_uriencode`](../net.lm2#L9375):**
 
 ```lm2
-net\event\libevent\evhttp_uriencode(str := input_str; size := input_size; space_to_plus := input_space_to_plus)
+net\event\libevent\evhttp_uriencode(input_str input_size input_space_to_plus)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11825,12 +11827,12 @@ net\event\libevent\evhttp_uriencode(str := input_str; size := input_size; space_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vbase` | `void *` | pointer на структуру evrpc_base или структуру evrpc_pool |
-| `hook_type` | `enum EVRPC_HOOK_TYPE` | либо INPUT, либо OUTPUT |
-| `cb` | `int ( * ) ( void * , struct evhttp_request * , struct evbuffer * , void * )` | callback для вызова при активации перехватчика |
-| `cb_arg` | `void *` | дополнительный argument для callback |
+| `vbase` | `@` | pointer на структуру evrpc_base или структуру evrpc_pool |
+| `hook_type` | `c.lmx_network_extra_libevent_enum_EVRPC_HOOK_TYPE_d6b8fb1773` | либо INPUT, либо OUTPUT |
+| `cb` | `c.lmx_network_extra_libevent_int_void_struct_evhttp_request_struct_evbuffer_v_02fd11f036` | callback для вызова при активации перехватчика |
+| `cb_arg` | `@` | дополнительный argument для callback |
 
 ```c
 EVENT2_EXPORT_SYMBOL void * evrpc_add_hook ( void * vbase , enum EVRPC_HOOK_TYPE hook_type , int ( * cb ) ( void * , struct evhttp_request * , struct evbuffer * , void * ) , void * cb_arg )
@@ -11846,10 +11848,10 @@ function добавления возвращают handle, которые мож
 
 см.: evrpc_remove_hook()
 
-**Форма вызова:**
+**Форма вызова [`evrpc_add_hook`](../net.lm2#L13108):**
 
 ```lm2
-net\event\libevent\evrpc_add_hook(vbase := input_vbase; hook_type := input_hook_type; cb := input_cb; cb_arg := input_cb_arg)
+net\event\libevent\evrpc_add_hook(input_vbase input_hook_type input_cb input_cb_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11862,9 +11864,9 @@ net\event\libevent\evrpc_add_hook(vbase := input_vbase; hook_type := input_hook_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct evrpc_base *` | object evrpc_base, который нужно освободить |
+| `base` | `c.lmx_network_extra_libevent_struct_evrpc_base_266bdd050f` | object evrpc_base, который нужно освободить |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evrpc_free ( struct evrpc_base * base )
@@ -11878,10 +11880,10 @@ EVENT2_EXPORT_SYMBOL void evrpc_free ( struct evrpc_base * base )
 
 см.: evrpc_init
 
-**Форма вызова:**
+**Форма вызова [`evrpc_free`](../net.lm2#L9135):**
 
 ```lm2
-net\event\libevent\evrpc_free(base := input_base)
+net\event\libevent\evrpc_free(input_base)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11894,9 +11896,9 @@ net\event\libevent\evrpc_free(base := input_base)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `struct evrpc_req_generic *` | Параметр исходного C-объявления. |
+| `req` | `c.lmx_network_extra_libevent_struct_evrpc_req_generic_bed99eaade` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void * evrpc_get_reply ( struct evrpc_req_generic * req )
@@ -11904,10 +11906,10 @@ EVENT2_EXPORT_SYMBOL void * evrpc_get_reply ( struct evrpc_req_generic * req )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`evrpc_get_reply`](../net.lm2#L9155):**
 
 ```lm2
-net\event\libevent\evrpc_get_reply(req := input_req)
+net\event\libevent\evrpc_get_reply(input_req)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11922,9 +11924,9 @@ net\event\libevent\evrpc_get_reply(req := input_req)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `struct evrpc_req_generic *` | Параметр исходного C-объявления. |
+| `req` | `c.lmx_network_extra_libevent_struct_evrpc_req_generic_bed99eaade` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void * evrpc_get_request ( struct evrpc_req_generic * req )
@@ -11934,10 +11936,10 @@ EVENT2_EXPORT_SYMBOL void * evrpc_get_request ( struct evrpc_req_generic * req )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`evrpc_get_request`](../net.lm2#L9161):**
 
 ```lm2
-net\event\libevent\evrpc_get_request(req := input_req)
+net\event\libevent\evrpc_get_request(input_req)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11950,11 +11952,11 @@ net\event\libevent\evrpc_get_request(req := input_req)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `void *` | context, предоставленный вызову ловушки |
-| `key` | `const char *` | c-string, заканчивающаяся NUL |
-| `data` | `const void *` | данные, которые будут связаны с ключом |
+| `ctx` | `@` | context, предоставленный вызову ловушки |
+| `key` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | c-string, заканчивающаяся NUL |
+| `data` | `c.lmx_network_extra_libevent_readonly_void_d5de575cbe` | данные, которые будут связаны с ключом |
 | `data_size` | `size_t` | размер данных |
 
 ```c
@@ -11969,10 +11971,10 @@ evrpc_hook_add_meta() позволяет перехватчикам добавл
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evrpc_hook_add_meta`](../net.lm2#L13124):**
 
 ```lm2
-net\event\libevent\evrpc_hook_add_meta(ctx := input_ctx; key := input_key; data := input_data; data_size := input_data_size)
+net\event\libevent\evrpc_hook_add_meta(input_ctx input_key input_data input_data_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11985,12 +11987,12 @@ net\event\libevent\evrpc_hook_add_meta(ctx := input_ctx; key := input_key; data 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `void *` | context, предоставленный вызову ловушки |
-| `key` | `const char *` | c-string, заканчивающаяся NUL |
-| `data` | `void * *` | pointer на pointer данных, который будет содержать полученные данные |
-| `data_size` | `size_t *` | pointer на размер данных |
+| `ctx` | `@` | context, предоставленный вызову ловушки |
+| `key` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | c-string, заканчивающаяся NUL |
+| `data` | `@@` | pointer на pointer данных, который будет содержать полученные данные |
+| `data_size` | `@size_t` | pointer на размер данных |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evrpc_hook_find_meta ( void * ctx , const char * key , void * * data , size_t * data_size )
@@ -12002,10 +12004,10 @@ evrpc_hook_find_meta() можно использовать для получен
 
 **Результат:** 0 в случае успеха или -1 в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`evrpc_hook_find_meta`](../net.lm2#L13142):**
 
 ```lm2
-net\event\libevent\evrpc_hook_find_meta(ctx := input_ctx; key := input_key; data := input_data; data_size := input_data_size)
+net\event\libevent\evrpc_hook_find_meta(input_ctx input_key input_data input_data_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12018,9 +12020,9 @@ net\event\libevent\evrpc_hook_find_meta(ctx := input_ctx; key := input_key; data
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `void *` | context, предоставленный вызову ловушки |
+| `ctx` | `@` | context, предоставленный вызову ловушки |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evhttp_connection * evrpc_hook_get_connection ( void * ctx )
@@ -12030,10 +12032,10 @@ EVENT2_EXPORT_SYMBOL struct evhttp_connection * evrpc_hook_get_connection ( void
 
 **Результат:** pointer на object evhttp_connection или NULL, если произошла ошибка
 
-**Форма вызова:**
+**Форма вызова [`evrpc_hook_get_connection`](../net.lm2#L13491):**
 
 ```lm2
-net\event\libevent\evrpc_hook_get_connection(ctx := input_ctx)
+net\event\libevent\evrpc_hook_get_connection(input_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12046,9 +12048,9 @@ net\event\libevent\evrpc_hook_get_connection(ctx := input_ctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `server` | `struct evhttp *` | pointer на существующий сервер HTTP |
+| `server` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | pointer на существующий сервер HTTP |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evrpc_base * evrpc_init ( struct evhttp * server )
@@ -12060,10 +12062,10 @@ EVENT2_EXPORT_SYMBOL struct evrpc_base * evrpc_init ( struct evhttp * server )
 
 см.: evrpc_free()
 
-**Форма вызова:**
+**Форма вызова [`evrpc_init`](../net.lm2#L8933):**
 
 ```lm2
-net\event\libevent\evrpc_init(server := input_server)
+net\event\libevent\evrpc_init(input_server)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12076,9 +12078,9 @@ net\event\libevent\evrpc_init(server := input_server)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `struct evrpc_request_wrapper *` | context из EVRPC_MAKE_CTX() |
+| `ctx` | `c.lmx_network_extra_libevent_struct_evrpc_request_wrapper_1d53313e9a` | context из EVRPC_MAKE_CTX() |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evrpc_make_request ( struct evrpc_request_wrapper * ctx )
@@ -12092,10 +12094,10 @@ EVENT2_EXPORT_SYMBOL int evrpc_make_request ( struct evrpc_request_wrapper * ctx
 
 см.: EVRPC_MAKE_REQUEST(), EVRPC_MAKE_CTX()
 
-**Форма вызова:**
+**Форма вызова [`evrpc_make_request`](../net.lm2#L9192):**
 
 ```lm2
-net\event\libevent\evrpc_make_request(ctx := input_ctx)
+net\event\libevent\evrpc_make_request(input_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12108,17 +12110,17 @@ net\event\libevent\evrpc_make_request(ctx := input_ctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `struct evrpc_pool *` | Параметр исходного C-объявления. |
-| `request` | `void *` | Параметр исходного C-объявления. |
-| `reply` | `void *` | Параметр исходного C-объявления. |
-| `rpcname` | `const char *` | Параметр исходного C-объявления. |
-| `req_marshal` | `void ( * ) ( struct evbuffer * , void * )` | Параметр исходного C-объявления. |
-| `rpl_clear` | `void ( * ) ( void * )` | Параметр исходного C-объявления. |
-| `rpl_unmarshal` | `int ( * ) ( void * , struct evbuffer * )` | Параметр исходного C-объявления. |
-| `cb` | `void ( * ) ( struct evrpc_status * , void * , void * , void * )` | Параметр исходного C-объявления. |
-| `cbarg` | `void *` | Параметр исходного C-объявления. |
+| `pool` | `c.lmx_network_extra_libevent_struct_evrpc_pool_91c617cca0` | — |
+| `request` | `@` | — |
+| `reply` | `@` | — |
+| `rpcname` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `req_marshal` | `c.lmx_network_extra_libevent_void_struct_evbuffer_void_426b87740e` | — |
+| `rpl_clear` | `c.lmx_network_extra_libevent_void_void_fd48c7156c` | — |
+| `rpl_unmarshal` | `c.lmx_network_extra_libevent_int_void_struct_evbuffer_5e25b3ea97` | — |
+| `cb` | `c.lmx_network_extra_libevent_void_struct_evrpc_status_void_void_void_b28d468b01` | — |
+| `cbarg` | `@` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evrpc_request_wrapper * evrpc_make_request_ctx ( struct evrpc_pool * pool , void * request , void * reply , const char * rpcname , void ( * req_marshal ) ( struct evbuffer * , void * ) , void ( * rpl_clear ) ( void * ) , int ( * rpl_unmarshal ) ( void * , struct evbuffer * ) , void ( * cb ) ( struct evrpc_status * , void * , void * , void * ) , void * cbarg )
@@ -12128,10 +12130,10 @@ EVENT2_EXPORT_SYMBOL struct evrpc_request_wrapper * evrpc_make_request_ctx ( str
 
 **Native result:** `struct evrpc_request_wrapper *`.
 
-**Форма вызова:**
+**Форма вызова [`evrpc_make_request_ctx`](../net.lm2#L12854):**
 
 ```lm2
-net\event\libevent\evrpc_make_request_ctx(pool := input_pool; request := input_request; reply := input_reply; rpcname := input_rpcname; req_marshal := input_req_marshal; rpl_clear := input_rpl_clear; rpl_unmarshal := input_rpl_unmarshal; cb := input_cb; cbarg := input_cbarg)
+net\event\libevent\evrpc_make_request_ctx(input_pool input_request input_reply input_rpcname input_req_marshal input_rpl_clear input_rpl_unmarshal input_cb input_cbarg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12144,10 +12146,10 @@ net\event\libevent\evrpc_make_request_ctx(pool := input_pool; request := input_r
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `struct evrpc_pool *` | пул, в который добавить соединение |
-| `evcon` | `struct evhttp_connection *` | соединение для добавления в пул. |
+| `pool` | `c.lmx_network_extra_libevent_struct_evrpc_pool_91c617cca0` | пул, в который добавить соединение |
+| `evcon` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | соединение для добавления в пул. |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evrpc_pool_add_connection ( struct evrpc_pool * pool , struct evhttp_connection * evcon )
@@ -12161,10 +12163,10 @@ object соединения должен быть создан заново.
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evrpc_pool_add_connection`](../net.lm2#L12805):**
 
 ```lm2
-net\event\libevent\evrpc_pool_add_connection(pool := input_pool; evcon := input_evcon)
+net\event\libevent\evrpc_pool_add_connection(input_pool input_evcon)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12177,9 +12179,9 @@ net\event\libevent\evrpc_pool_add_connection(pool := input_pool; evcon := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `struct evrpc_pool *` | pointer на evrpc_pool, выделенный с помощью evrpc_pool_new() |
+| `pool` | `c.lmx_network_extra_libevent_struct_evrpc_pool_91c617cca0` | pointer на evrpc_pool, выделенный с помощью evrpc_pool_new() |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evrpc_pool_free ( struct evrpc_pool * pool )
@@ -12191,10 +12193,10 @@ EVENT2_EXPORT_SYMBOL void evrpc_pool_free ( struct evrpc_pool * pool )
 
 см.: evrpc_pool_new()
 
-**Форма вызова:**
+**Форма вызова [`evrpc_pool_free`](../net.lm2#L9145):**
 
 ```lm2
-net\event\libevent\evrpc_pool_free(pool := input_pool)
+net\event\libevent\evrpc_pool_free(input_pool)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12207,9 +12209,9 @@ net\event\libevent\evrpc_pool_free(pool := input_pool)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct event_base *` | pointer на object структуры event_based; в однопоточных приложениях можно оставить NULL |
+| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | pointer на object структуры event_based; в однопоточных приложениях можно оставить NULL |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evrpc_pool * evrpc_pool_new ( struct event_base * base )
@@ -12224,10 +12226,10 @@ EVENT2_EXPORT_SYMBOL struct evrpc_pool * evrpc_pool_new ( struct event_base * ba
 
 см.: evrpc_pool_free()
 
-**Форма вызова:**
+**Форма вызова [`evrpc_pool_new`](../net.lm2#L8853):**
 
 ```lm2
-net\event\libevent\evrpc_pool_new(base := input_base)
+net\event\libevent\evrpc_pool_new(input_base)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12240,10 +12242,10 @@ net\event\libevent\evrpc_pool_new(base := input_base)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `struct evrpc_pool *` | пул, из которого удалить соединение |
-| `evcon` | `struct evhttp_connection *` | соединение, которое нужно удалить из пула. |
+| `pool` | `c.lmx_network_extra_libevent_struct_evrpc_pool_91c617cca0` | пул, из которого удалить соединение |
+| `evcon` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | соединение, которое нужно удалить из пула. |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evrpc_pool_remove_connection ( struct evrpc_pool * pool , struct evhttp_connection * evcon )
@@ -12255,10 +12257,10 @@ object соединения должен быть создан заново.
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evrpc_pool_remove_connection`](../net.lm2#L12812):**
 
 ```lm2
-net\event\libevent\evrpc_pool_remove_connection(pool := input_pool; evcon := input_evcon)
+net\event\libevent\evrpc_pool_remove_connection(input_pool input_evcon)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12271,9 +12273,9 @@ net\event\libevent\evrpc_pool_remove_connection(pool := input_pool; evcon := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `struct evrpc_pool *` | pointer на object структуры evrpc_pool |
+| `pool` | `c.lmx_network_extra_libevent_struct_evrpc_pool_91c617cca0` | pointer на object структуры evrpc_pool |
 | `timeout_in_secs` | `int` | количество секунд, по истечении которых запрос должен истечь и в callback будет возвращен сбой. |
 
 ```c
@@ -12286,10 +12288,10 @@ EVENT2_EXPORT_SYMBOL void evrpc_pool_set_timeout ( struct evrpc_pool * pool , in
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evrpc_pool_set_timeout`](../net.lm2#L12827):**
 
 ```lm2
-net\event\libevent\evrpc_pool_set_timeout(pool := input_pool; timeout_in_secs := input_timeout_in_secs)
+net\event\libevent\evrpc_pool_set_timeout(input_pool input_timeout_in_secs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12302,21 +12304,21 @@ net\event\libevent\evrpc_pool_set_timeout(pool := input_pool; timeout_in_secs :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct evrpc_base *` | Параметр исходного C-объявления. |
-| `name` | `const char *` | Параметр исходного C-объявления. |
-| `callback` | `void ( * ) ( struct evrpc_req_generic * , void * )` | Параметр исходного C-объявления. |
-| `cbarg` | `void *` | Параметр исходного C-объявления. |
-| `req_new` | `void * ( * ) ( void * )` | Параметр исходного C-объявления. |
-| `req_new_arg` | `void *` | Параметр исходного C-объявления. |
-| `req_free` | `void ( * ) ( void * )` | Параметр исходного C-объявления. |
-| `req_unmarshal` | `int ( * ) ( void * , struct evbuffer * )` | Параметр исходного C-объявления. |
-| `rpl_new` | `void * ( * ) ( void * )` | Параметр исходного C-объявления. |
-| `rpl_new_arg` | `void *` | Параметр исходного C-объявления. |
-| `rpl_free` | `void ( * ) ( void * )` | Параметр исходного C-объявления. |
-| `rpl_complete` | `int ( * ) ( void * )` | Параметр исходного C-объявления. |
-| `rpl_marshal` | `void ( * ) ( struct evbuffer * , void * )` | Параметр исходного C-объявления. |
+| `base` | `c.lmx_network_extra_libevent_struct_evrpc_base_266bdd050f` | — |
+| `name` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `callback` | `c.lmx_network_extra_libevent_void_struct_evrpc_req_generic_void_b0f7f94b40` | — |
+| `cbarg` | `@` | — |
+| `req_new` | `c.lmx_network_extra_libevent_void_void_83134179ce` | — |
+| `req_new_arg` | `@` | — |
+| `req_free` | `c.lmx_network_extra_libevent_void_void_fd48c7156c` | — |
+| `req_unmarshal` | `c.lmx_network_extra_libevent_int_void_struct_evbuffer_5e25b3ea97` | — |
+| `rpl_new` | `c.lmx_network_extra_libevent_void_void_83134179ce` | — |
+| `rpl_new_arg` | `@` | — |
+| `rpl_free` | `c.lmx_network_extra_libevent_void_void_fd48c7156c` | — |
+| `rpl_complete` | `c.lmx_network_extra_libevent_int_void_1fbe88d59b` | — |
+| `rpl_marshal` | `c.lmx_network_extra_libevent_void_struct_evbuffer_void_426b87740e` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evrpc_register_generic ( struct evrpc_base * base , const char * name , void ( * callback ) ( struct evrpc_req_generic * , void * ) , void * cbarg , void * ( * req_new ) ( void * ) , void * req_new_arg , void ( * req_free ) ( void * ) , int ( * req_unmarshal ) ( void * , struct evbuffer * ) , void * ( * rpl_new ) ( void * ) , void * rpl_new_arg , void ( * rpl_free ) ( void * ) , int ( * rpl_complete ) ( void * ) , void ( * rpl_marshal ) ( struct evbuffer * , void * ) )
@@ -12330,10 +12332,10 @@ function для регистрации универсального RPC с ба�
 
 см.: EVRPC_REGISTER()
 
-**Форма вызова:**
+**Форма вызова [`evrpc_register_generic`](../net.lm2#L12779):**
 
 ```lm2
-net\event\libevent\evrpc_register_generic(base := input_base; name := input_name; callback := input_callback; cbarg := input_cbarg; req_new := input_req_new; req_new_arg := input_req_new_arg; req_free := input_req_free; req_unmarshal := input_req_unmarshal; rpl_new := input_rpl_new; rpl_new_arg := input_rpl_new_arg; rpl_free := input_rpl_free; rpl_complete := input_rpl_complete; rpl_marshal := input_rpl_marshal)
+net\event\libevent\evrpc_register_generic(input_base input_name input_callback input_cbarg input_req_new input_req_new_arg input_req_free input_req_unmarshal input_rpl_new input_rpl_new_arg input_rpl_free input_rpl_complete input_rpl_marshal)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12346,12 +12348,12 @@ net\event\libevent\evrpc_register_generic(base := input_base; name := input_name
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct evrpc_base *` | Параметр исходного C-объявления. |
-| `arg2` | `struct evrpc *` | Параметр исходного C-объявления. |
-| `arg3` | `void ( * ) ( struct evrpc_req_generic * , void * )` | Параметр исходного C-объявления. |
-| `arg4` | `void *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_network_extra_libevent_struct_evrpc_base_266bdd050f` | — |
+| `arg2` | `c.lmx_network_extra_libevent_struct_evrpc_81989b2206` | — |
+| `arg3` | `c.lmx_network_extra_libevent_void_struct_evrpc_req_generic_void_b0f7f94b40` | — |
+| `arg4` | `@` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evrpc_register_rpc ( struct evrpc_base * , struct evrpc * , void ( * ) ( struct evrpc_req_generic * , void * ) , void * )
@@ -12365,10 +12367,10 @@ function низкого уровня для регистрации RPC на се
 
 см.: EVRPC_REGISTER()
 
-**Форма вызова:**
+**Форма вызова [`evrpc_register_rpc`](../net.lm2#L12744):**
 
 ```lm2
-net\event\libevent\evrpc_register_rpc(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+net\event\libevent\evrpc_register_rpc(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12381,11 +12383,11 @@ net\event\libevent\evrpc_register_rpc(arg1 := input_arg1; arg2 := input_arg2; ar
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vbase` | `void *` | pointer на структуру evrpc_base или структуру evrpc_pool |
-| `hook_type` | `enum EVRPC_HOOK_TYPE` | либо INPUT, либо OUTPUT |
-| `handle` | `void *` | handle, возвращаемый evrpc_add_hook() |
+| `vbase` | `@` | pointer на структуру evrpc_base или структуру evrpc_pool |
+| `hook_type` | `c.lmx_network_extra_libevent_enum_EVRPC_HOOK_TYPE_d6b8fb1773` | либо INPUT, либо OUTPUT |
+| `handle` | `@` | handle, возвращаемый evrpc_add_hook() |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evrpc_remove_hook ( void * vbase , enum EVRPC_HOOK_TYPE hook_type , void * handle )
@@ -12399,10 +12401,10 @@ EVENT2_EXPORT_SYMBOL int evrpc_remove_hook ( void * vbase , enum EVRPC_HOOK_TYPE
 
 см.: evrpc_add_hook()
 
-**Форма вызова:**
+**Форма вызова [`evrpc_remove_hook`](../net.lm2#L13089):**
 
 ```lm2
-net\event\libevent\evrpc_remove_hook(vbase := input_vbase; hook_type := input_hook_type; handle := input_handle)
+net\event\libevent\evrpc_remove_hook(input_vbase input_hook_type input_handle)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12415,9 +12417,9 @@ net\event\libevent\evrpc_remove_hook(vbase := input_vbase; hook_type := input_ho
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `struct evrpc_req_generic *` | Параметр исходного C-объявления. |
+| `req` | `c.lmx_network_extra_libevent_struct_evrpc_req_generic_bed99eaade` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evrpc_request_done ( struct evrpc_req_generic * req )
@@ -12427,10 +12429,10 @@ EVENT2_EXPORT_SYMBOL void evrpc_request_done ( struct evrpc_req_generic * req )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evrpc_request_done`](../net.lm2#L9170):**
 
 ```lm2
-net\event\libevent\evrpc_request_done(req := input_req)
+net\event\libevent\evrpc_request_done(input_req)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12443,9 +12445,9 @@ net\event\libevent\evrpc_request_done(req := input_req)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `struct evrpc_request_wrapper *` | Параметр исходного C-объявления. |
+| `ctx` | `c.lmx_network_extra_libevent_struct_evrpc_request_wrapper_1d53313e9a` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evrpc_pool * evrpc_request_get_pool ( struct evrpc_request_wrapper * ctx )
@@ -12455,10 +12457,10 @@ EVENT2_EXPORT_SYMBOL struct evrpc_pool * evrpc_request_get_pool ( struct evrpc_r
 
 **Native result:** `struct evrpc_pool *`.
 
-**Форма вызова:**
+**Форма вызова [`evrpc_request_get_pool`](../net.lm2#L9181):**
 
 ```lm2
-net\event\libevent\evrpc_request_get_pool(ctx := input_ctx)
+net\event\libevent\evrpc_request_get_pool(input_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12471,11 +12473,11 @@ net\event\libevent\evrpc_request_get_pool(ctx := input_ctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `struct evrpc_request_wrapper *` | Параметр исходного C-объявления. |
-| `cb` | `void ( * ) ( struct evrpc_status * , void * request , void * reply , void * arg )` | Параметр исходного C-объявления. |
-| `cb_arg` | `void *` | Параметр исходного C-объявления. |
+| `ctx` | `c.lmx_network_extra_libevent_struct_evrpc_request_wrapper_1d53313e9a` | — |
+| `cb` | `c.lmx_network_extra_libevent_void_struct_evrpc_status_void_request_void_reply_bfbb15eac9` | — |
+| `cb_arg` | `@` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evrpc_request_set_cb ( struct evrpc_request_wrapper * ctx , void ( * cb ) ( struct evrpc_status * , void * request , void * reply , void * arg ) , void * cb_arg )
@@ -12483,10 +12485,10 @@ EVENT2_EXPORT_SYMBOL void evrpc_request_set_cb ( struct evrpc_request_wrapper * 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evrpc_request_set_cb`](../net.lm2#L12894):**
 
 ```lm2
-net\event\libevent\evrpc_request_set_cb(ctx := input_ctx; cb := input_cb; cb_arg := input_cb_arg)
+net\event\libevent\evrpc_request_set_cb(input_ctx input_cb input_cb_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12501,10 +12503,10 @@ net\event\libevent\evrpc_request_set_cb(ctx := input_ctx; cb := input_cb; cb_arg
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `struct evrpc_request_wrapper *` | Параметр исходного C-объявления. |
-| `pool` | `struct evrpc_pool *` | Параметр исходного C-объявления. |
+| `ctx` | `c.lmx_network_extra_libevent_struct_evrpc_request_wrapper_1d53313e9a` | — |
+| `pool` | `c.lmx_network_extra_libevent_struct_evrpc_pool_91c617cca0` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evrpc_request_set_pool ( struct evrpc_request_wrapper * ctx , struct evrpc_pool * pool )
@@ -12512,10 +12514,10 @@ EVENT2_EXPORT_SYMBOL void evrpc_request_set_pool ( struct evrpc_request_wrapper 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evrpc_request_set_pool`](../net.lm2#L12905):**
 
 ```lm2
-net\event\libevent\evrpc_request_set_pool(ctx := input_ctx; pool := input_pool)
+net\event\libevent\evrpc_request_set_pool(input_ctx input_pool)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12530,11 +12532,11 @@ net\event\libevent\evrpc_request_set_pool(ctx := input_ctx; pool := input_pool)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vbase` | `void *` | pointer на структуру evrpc_base или структуру evrpc_pool |
-| `ctx` | `void *` | pointer context, предоставленный исходному вызову перехватчика |
-| `res` | `enum EVRPC_HOOK_RESULT` | Параметр исходного C-объявления. |
+| `vbase` | `@` | pointer на структуру evrpc_base или структуру evrpc_pool |
+| `ctx` | `@` | pointer context, предоставленный исходному вызову перехватчика |
+| `res` | `c.lmx_network_extra_libevent_enum_EVRPC_HOOK_RESULT_b619f7d55a` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evrpc_resume_request ( void * vbase , void * ctx , enum EVRPC_HOOK_RESULT res )
@@ -12544,10 +12546,10 @@ EVENT2_EXPORT_SYMBOL int evrpc_resume_request ( void * vbase , void * ctx , enum
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evrpc_resume_request`](../net.lm2#L13157):**
 
 ```lm2
-net\event\libevent\evrpc_resume_request(vbase := input_vbase; ctx := input_ctx; res := input_res)
+net\event\libevent\evrpc_resume_request(input_vbase input_ctx input_res)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12560,17 +12562,17 @@ net\event\libevent\evrpc_resume_request(vbase := input_vbase; ctx := input_ctx; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `struct evrpc_pool *` | Параметр исходного C-объявления. |
-| `request` | `void *` | Параметр исходного C-объявления. |
-| `reply` | `void *` | Параметр исходного C-объявления. |
-| `cb` | `void ( * ) ( struct evrpc_status * , void * , void * , void * )` | Параметр исходного C-объявления. |
-| `cb_arg` | `void *` | Параметр исходного C-объявления. |
-| `rpcname` | `const char *` | Параметр исходного C-объявления. |
-| `req_marshal` | `void ( * ) ( struct evbuffer * , void * )` | Параметр исходного C-объявления. |
-| `rpl_clear` | `void ( * ) ( void * )` | Параметр исходного C-объявления. |
-| `rpl_unmarshal` | `int ( * ) ( void * , struct evbuffer * )` | Параметр исходного C-объявления. |
+| `pool` | `c.lmx_network_extra_libevent_struct_evrpc_pool_91c617cca0` | — |
+| `request` | `@` | — |
+| `reply` | `@` | — |
+| `cb` | `c.lmx_network_extra_libevent_void_struct_evrpc_status_void_void_void_b28d468b01` | — |
+| `cb_arg` | `@` | — |
+| `rpcname` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `req_marshal` | `c.lmx_network_extra_libevent_void_struct_evbuffer_void_426b87740e` | — |
+| `rpl_clear` | `c.lmx_network_extra_libevent_void_void_fd48c7156c` | — |
+| `rpl_unmarshal` | `c.lmx_network_extra_libevent_int_void_struct_evbuffer_5e25b3ea97` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evrpc_send_request_generic ( struct evrpc_pool * pool , void * request , void * reply , void ( * cb ) ( struct evrpc_status * , void * , void * , void * ) , void * cb_arg , const char * rpcname , void ( * req_marshal ) ( struct evbuffer * , void * ) , void ( * rpl_clear ) ( void * ) , int ( * rpl_unmarshal ) ( void * , struct evbuffer * ) )
@@ -12584,10 +12586,10 @@ function для отправки общего запроса RPC.
 
 см.: EVRPC_MAKE_REQUEST()
 
-**Форма вызова:**
+**Форма вызова [`evrpc_send_request_generic`](../net.lm2#L12881):**
 
 ```lm2
-net\event\libevent\evrpc_send_request_generic(pool := input_pool; request := input_request; reply := input_reply; cb := input_cb; cb_arg := input_cb_arg; rpcname := input_rpcname; req_marshal := input_req_marshal; rpl_clear := input_rpl_clear; rpl_unmarshal := input_rpl_unmarshal)
+net\event\libevent\evrpc_send_request_generic(input_pool input_request input_reply input_cb input_cb_arg input_rpcname input_req_marshal input_rpl_clear input_rpl_unmarshal)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12600,10 +12602,10 @@ net\event\libevent\evrpc_send_request_generic(pool := input_pool; request := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct evrpc_base *` | object evrpc_base, из которого можно отменить регистрацию RPC |
-| `name` | `const char *` | имя RPC, регистрацию которого нужно отменить |
+| `base` | `c.lmx_network_extra_libevent_struct_evrpc_base_266bdd050f` | object evrpc_base, из которого можно отменить регистрацию RPC |
+| `name` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | имя RPC, регистрацию которого нужно отменить |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evrpc_unregister_rpc ( struct evrpc_base * base , const char * name )
@@ -12615,10 +12617,10 @@ EVENT2_EXPORT_SYMBOL int evrpc_unregister_rpc ( struct evrpc_base * base , const
 
 см.: EVRPC_REGISTER()
 
-**Форма вызова:**
+**Форма вызова [`evrpc_unregister_rpc`](../net.lm2#L12793):**
 
 ```lm2
-net\event\libevent\evrpc_unregister_rpc(base := input_base; name := input_name)
+net\event\libevent\evrpc_unregister_rpc(input_base input_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12631,9 +12633,9 @@ net\event\libevent\evrpc_unregister_rpc(base := input_base; name := input_name)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evbuf` | `struct evbuffer *` | Параметр исходного C-объявления. |
+| `evbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evtag_consume ( struct evbuffer * evbuf )
@@ -12641,10 +12643,10 @@ EVENT2_EXPORT_SYMBOL int evtag_consume ( struct evbuffer * evbuf )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evtag_consume`](../net.lm2#L8550):**
 
 ```lm2
-net\event\libevent\evtag_consume(evbuf := input_evbuf)
+net\event\libevent\evtag_consume(input_evbuf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12659,10 +12661,10 @@ net\event\libevent\evtag_consume(evbuf := input_evbuf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evbuf` | `struct evbuffer *` | evbuffer для хранения закодированного числа |
-| `number` | `ev_uint32_t` | 32-битное integer |
+| `evbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer для хранения закодированного числа |
+| `number` | `c.ev_uint32_t` | 32-битное integer |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evtag_encode_int ( struct evbuffer * evbuf , ev_uint32_t number )
@@ -12674,10 +12676,10 @@ EVENT2_EXPORT_SYMBOL void evtag_encode_int ( struct evbuffer * evbuf , ev_uint32
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evtag_encode_int`](../net.lm2#L10325):**
 
 ```lm2
-net\event\libevent\evtag_encode_int(evbuf := input_evbuf; number := input_number)
+net\event\libevent\evtag_encode_int(input_evbuf input_number)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12690,10 +12692,10 @@ net\event\libevent\evtag_encode_int(evbuf := input_evbuf; number := input_number
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evbuf` | `struct evbuffer *` | Параметр исходного C-объявления. |
-| `number` | `ev_uint64_t` | Параметр исходного C-объявления. |
+| `evbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
+| `number` | `c.ev_uint64_t` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evtag_encode_int64 ( struct evbuffer * evbuf , ev_uint64_t number )
@@ -12701,10 +12703,10 @@ EVENT2_EXPORT_SYMBOL void evtag_encode_int64 ( struct evbuffer * evbuf , ev_uint
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evtag_encode_int64`](../net.lm2#L10388):**
 
 ```lm2
-net\event\libevent\evtag_encode_int64(evbuf := input_evbuf; number := input_number)
+net\event\libevent\evtag_encode_int64(input_evbuf input_number)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12729,7 +12731,7 @@ EVENT2_EXPORT_SYMBOL void evtag_init ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evtag_init`](../net.lm2#L13460):**
 
 ```lm2
 net\event\libevent\evtag_init()
@@ -12745,12 +12747,12 @@ net\event\libevent\evtag_init()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evbuf` | `struct evbuffer *` | Параметр исходного C-объявления. |
-| `tag` | `ev_uint32_t` | Параметр исходного C-объявления. |
-| `data` | `const void *` | Параметр исходного C-объявления. |
-| `len` | `ev_uint32_t` | Параметр исходного C-объявления. |
+| `evbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
+| `tag` | `c.ev_uint32_t` | — |
+| `data` | `c.lmx_network_extra_libevent_readonly_void_d5de575cbe` | — |
+| `len` | `c.ev_uint32_t` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evtag_marshal ( struct evbuffer * evbuf , ev_uint32_t tag , const void * data , ev_uint32_t len )
@@ -12762,10 +12764,10 @@ EVENT2_EXPORT_SYMBOL void evtag_marshal ( struct evbuffer * evbuf , ev_uint32_t 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evtag_marshal`](../net.lm2#L10233):**
 
 ```lm2
-net\event\libevent\evtag_marshal(evbuf := input_evbuf; tag := input_tag; data := input_data; len := input_len)
+net\event\libevent\evtag_marshal(input_evbuf input_tag input_data input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12778,11 +12780,11 @@ net\event\libevent\evtag_marshal(evbuf := input_evbuf; tag := input_tag; data :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evbuf` | `struct evbuffer *` | Параметр исходного C-объявления. |
-| `tag` | `ev_uint32_t` | Параметр исходного C-объявления. |
-| `data` | `struct evbuffer *` | Параметр исходного C-объявления. |
+| `evbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
+| `tag` | `c.ev_uint32_t` | — |
+| `data` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evtag_marshal_buffer ( struct evbuffer * evbuf , ev_uint32_t tag , struct evbuffer * data )
@@ -12790,10 +12792,10 @@ EVENT2_EXPORT_SYMBOL void evtag_marshal_buffer ( struct evbuffer * evbuf , ev_ui
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evtag_marshal_buffer`](../net.lm2#L10313):**
 
 ```lm2
-net\event\libevent\evtag_marshal_buffer(evbuf := input_evbuf; tag := input_tag; data := input_data)
+net\event\libevent\evtag_marshal_buffer(input_evbuf input_tag input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12808,11 +12810,11 @@ net\event\libevent\evtag_marshal_buffer(evbuf := input_evbuf; tag := input_tag; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evbuf` | `struct evbuffer *` | Параметр исходного C-объявления. |
-| `tag` | `ev_uint32_t` | Параметр исходного C-объявления. |
-| `integer` | `ev_uint32_t` | Параметр исходного C-объявления. |
+| `evbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
+| `tag` | `c.ev_uint32_t` | — |
+| `integer` | `c.ev_uint32_t` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evtag_marshal_int ( struct evbuffer * evbuf , ev_uint32_t tag , ev_uint32_t integer )
@@ -12822,10 +12824,10 @@ EVENT2_EXPORT_SYMBOL void evtag_marshal_int ( struct evbuffer * evbuf , ev_uint3
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evtag_marshal_int`](../net.lm2#L10287):**
 
 ```lm2
-net\event\libevent\evtag_marshal_int(evbuf := input_evbuf; tag := input_tag; integer := input_integer)
+net\event\libevent\evtag_marshal_int(input_evbuf input_tag input_integer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12838,11 +12840,11 @@ net\event\libevent\evtag_marshal_int(evbuf := input_evbuf; tag := input_tag; int
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evbuf` | `struct evbuffer *` | Параметр исходного C-объявления. |
-| `tag` | `ev_uint32_t` | Параметр исходного C-объявления. |
-| `integer` | `ev_uint64_t` | Параметр исходного C-объявления. |
+| `evbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
+| `tag` | `c.ev_uint32_t` | — |
+| `integer` | `c.ev_uint64_t` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evtag_marshal_int64 ( struct evbuffer * evbuf , ev_uint32_t tag , ev_uint64_t integer )
@@ -12850,10 +12852,10 @@ EVENT2_EXPORT_SYMBOL void evtag_marshal_int64 ( struct evbuffer * evbuf , ev_uin
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evtag_marshal_int64`](../net.lm2#L10217):**
 
 ```lm2
-net\event\libevent\evtag_marshal_int64(evbuf := input_evbuf; tag := input_tag; integer := input_integer)
+net\event\libevent\evtag_marshal_int64(input_evbuf input_tag input_integer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12868,11 +12870,11 @@ net\event\libevent\evtag_marshal_int64(evbuf := input_evbuf; tag := input_tag; i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `struct evbuffer *` | Параметр исходного C-объявления. |
-| `tag` | `ev_uint32_t` | Параметр исходного C-объявления. |
-| `string` | `const char *` | Параметр исходного C-объявления. |
+| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
+| `tag` | `c.ev_uint32_t` | — |
+| `string` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evtag_marshal_string ( struct evbuffer * buf , ev_uint32_t tag , const char * string )
@@ -12880,10 +12882,10 @@ EVENT2_EXPORT_SYMBOL void evtag_marshal_string ( struct evbuffer * buf , ev_uint
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evtag_marshal_string`](../net.lm2#L10300):**
 
 ```lm2
-net\event\libevent\evtag_marshal_string(buf := input_buf; tag := input_tag; string := input_string)
+net\event\libevent\evtag_marshal_string(input_buf input_tag input_string)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12898,11 +12900,11 @@ net\event\libevent\evtag_marshal_string(buf := input_buf; tag := input_tag; stri
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evbuf` | `struct evbuffer *` | Параметр исходного C-объявления. |
-| `tag` | `ev_uint32_t` | Параметр исходного C-объявления. |
-| `tv` | `struct timeval *` | Параметр исходного C-объявления. |
+| `evbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
+| `tag` | `c.ev_uint32_t` | — |
+| `tv` | `c.lmx_network_extra_libevent_struct_timeval_ec4082b56b` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evtag_marshal_timeval ( struct evbuffer * evbuf , ev_uint32_t tag , struct timeval * tv )
@@ -12910,10 +12912,10 @@ EVENT2_EXPORT_SYMBOL void evtag_marshal_timeval ( struct evbuffer * evbuf , ev_u
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evtag_marshal_timeval`](../net.lm2#L10273):**
 
 ```lm2
-net\event\libevent\evtag_marshal_timeval(evbuf := input_evbuf; tag := input_tag; tv := input_tv)
+net\event\libevent\evtag_marshal_timeval(input_evbuf input_tag input_tv)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12928,10 +12930,10 @@ net\event\libevent\evtag_marshal_timeval(evbuf := input_evbuf; tag := input_tag;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evbuf` | `struct evbuffer *` | Параметр исходного C-объявления. |
-| `plength` | `ev_uint32_t *` | Параметр исходного C-объявления. |
+| `evbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
+| `plength` | `@c.ev_uint32_t` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evtag_payload_length ( struct evbuffer * evbuf , ev_uint32_t * plength )
@@ -12939,10 +12941,10 @@ EVENT2_EXPORT_SYMBOL int evtag_payload_length ( struct evbuffer * evbuf , ev_uin
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evtag_payload_length`](../net.lm2#L10898):**
 
 ```lm2
-net\event\libevent\evtag_payload_length(evbuf := input_evbuf; plength := input_plength)
+net\event\libevent\evtag_payload_length(input_evbuf input_plength)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12957,10 +12959,10 @@ net\event\libevent\evtag_payload_length(evbuf := input_evbuf; plength := input_p
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evbuf` | `struct evbuffer *` | Параметр исходного C-объявления. |
-| `ptag` | `ev_uint32_t *` | Параметр исходного C-объявления. |
+| `evbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
+| `ptag` | `@c.ev_uint32_t` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evtag_peek ( struct evbuffer * evbuf , ev_uint32_t * ptag )
@@ -12968,10 +12970,10 @@ EVENT2_EXPORT_SYMBOL int evtag_peek ( struct evbuffer * evbuf , ev_uint32_t * pt
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evtag_peek`](../net.lm2#L10915):**
 
 ```lm2
-net\event\libevent\evtag_peek(evbuf := input_evbuf; ptag := input_ptag)
+net\event\libevent\evtag_peek(input_evbuf input_ptag)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12986,10 +12988,10 @@ net\event\libevent\evtag_peek(evbuf := input_evbuf; ptag := input_ptag)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evbuf` | `struct evbuffer *` | Параметр исходного C-объявления. |
-| `plength` | `ev_uint32_t *` | Параметр исходного C-объявления. |
+| `evbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
+| `plength` | `@c.ev_uint32_t` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evtag_peek_length ( struct evbuffer * evbuf , ev_uint32_t * plength )
@@ -12997,10 +12999,10 @@ EVENT2_EXPORT_SYMBOL int evtag_peek_length ( struct evbuffer * evbuf , ev_uint32
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evtag_peek_length`](../net.lm2#L10904):**
 
 ```lm2
-net\event\libevent\evtag_peek_length(evbuf := input_evbuf; plength := input_plength)
+net\event\libevent\evtag_peek_length(input_evbuf input_plength)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13015,11 +13017,11 @@ net\event\libevent\evtag_peek_length(evbuf := input_evbuf; plength := input_plen
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `struct evbuffer *` | Параметр исходного C-объявления. |
-| `ptag` | `ev_uint32_t *` | Параметр исходного C-объявления. |
-| `dst` | `struct evbuffer *` | Параметр исходного C-объявления. |
+| `src` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
+| `ptag` | `@c.ev_uint32_t` | — |
+| `dst` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evtag_unmarshal ( struct evbuffer * src , ev_uint32_t * ptag , struct evbuffer * dst )
@@ -13029,10 +13031,10 @@ EVENT2_EXPORT_SYMBOL int evtag_unmarshal ( struct evbuffer * src , ev_uint32_t *
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evtag_unmarshal`](../net.lm2#L10886):**
 
 ```lm2
-net\event\libevent\evtag_unmarshal(src := input_src; ptag := input_ptag; dst := input_dst)
+net\event\libevent\evtag_unmarshal(input_src input_ptag input_dst)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13045,12 +13047,12 @@ net\event\libevent\evtag_unmarshal(src := input_src; ptag := input_ptag; dst := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `struct evbuffer *` | Параметр исходного C-объявления. |
-| `need_tag` | `ev_uint32_t` | Параметр исходного C-объявления. |
-| `data` | `void *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
+| `src` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
+| `need_tag` | `c.ev_uint32_t` | — |
+| `data` | `@` | — |
+| `len` | `size_t` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evtag_unmarshal_fixed ( struct evbuffer * src , ev_uint32_t need_tag , void * data , size_t len )
@@ -13060,10 +13062,10 @@ EVENT2_EXPORT_SYMBOL int evtag_unmarshal_fixed ( struct evbuffer * src , ev_uint
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evtag_unmarshal_fixed`](../net.lm2#L10342):**
 
 ```lm2
-net\event\libevent\evtag_unmarshal_fixed(src := input_src; need_tag := input_need_tag; data := input_data; len := input_len)
+net\event\libevent\evtag_unmarshal_fixed(input_src input_need_tag input_data input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13076,10 +13078,10 @@ net\event\libevent\evtag_unmarshal_fixed(src := input_src; need_tag := input_nee
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evbuf` | `struct evbuffer *` | buffer, из которого можно демаршалировать данные |
-| `ptag` | `ev_uint32_t *` | pointer, в котором хранится идентификатор тега |
+| `evbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | buffer, из которого можно демаршалировать данные |
+| `ptag` | `@c.ev_uint32_t` | pointer, в котором хранится идентификатор тега |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evtag_unmarshal_header ( struct evbuffer * evbuf , ev_uint32_t * ptag )
@@ -13093,10 +13095,10 @@ EVENT2_EXPORT_SYMBOL int evtag_unmarshal_header ( struct evbuffer * evbuf , ev_u
 
 **Результат:** -1 в случае сбоя или количество byte в оставшейся payload.
 
-**Форма вызова:**
+**Форма вызова [`evtag_unmarshal_header`](../net.lm2#L10923):**
 
 ```lm2
-net\event\libevent\evtag_unmarshal_header(evbuf := input_evbuf; ptag := input_ptag)
+net\event\libevent\evtag_unmarshal_header(input_evbuf input_ptag)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13109,11 +13111,11 @@ net\event\libevent\evtag_unmarshal_header(evbuf := input_evbuf; ptag := input_pt
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evbuf` | `struct evbuffer *` | Параметр исходного C-объявления. |
-| `need_tag` | `ev_uint32_t` | Параметр исходного C-объявления. |
-| `pinteger` | `ev_uint32_t *` | Параметр исходного C-объявления. |
+| `evbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
+| `need_tag` | `c.ev_uint32_t` | — |
+| `pinteger` | `@c.ev_uint32_t` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evtag_unmarshal_int ( struct evbuffer * evbuf , ev_uint32_t need_tag , ev_uint32_t * pinteger )
@@ -13123,10 +13125,10 @@ EVENT2_EXPORT_SYMBOL int evtag_unmarshal_int ( struct evbuffer * evbuf , ev_uint
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evtag_unmarshal_int`](../net.lm2#L10204):**
 
 ```lm2
-net\event\libevent\evtag_unmarshal_int(evbuf := input_evbuf; need_tag := input_need_tag; pinteger := input_pinteger)
+net\event\libevent\evtag_unmarshal_int(input_evbuf input_need_tag input_pinteger)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13139,11 +13141,11 @@ net\event\libevent\evtag_unmarshal_int(evbuf := input_evbuf; need_tag := input_n
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evbuf` | `struct evbuffer *` | Параметр исходного C-объявления. |
-| `need_tag` | `ev_uint32_t` | Параметр исходного C-объявления. |
-| `pinteger` | `ev_uint64_t *` | Параметр исходного C-объявления. |
+| `evbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
+| `need_tag` | `c.ev_uint32_t` | — |
+| `pinteger` | `@c.ev_uint64_t` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evtag_unmarshal_int64 ( struct evbuffer * evbuf , ev_uint32_t need_tag , ev_uint64_t * pinteger )
@@ -13151,10 +13153,10 @@ EVENT2_EXPORT_SYMBOL int evtag_unmarshal_int64 ( struct evbuffer * evbuf , ev_ui
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evtag_unmarshal_int64`](../net.lm2#L10247):**
 
 ```lm2
-net\event\libevent\evtag_unmarshal_int64(evbuf := input_evbuf; need_tag := input_need_tag; pinteger := input_pinteger)
+net\event\libevent\evtag_unmarshal_int64(input_evbuf input_need_tag input_pinteger)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13169,11 +13171,11 @@ net\event\libevent\evtag_unmarshal_int64(evbuf := input_evbuf; need_tag := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evbuf` | `struct evbuffer *` | Параметр исходного C-объявления. |
-| `need_tag` | `ev_uint32_t` | Параметр исходного C-объявления. |
-| `pstring` | `char * *` | Параметр исходного C-объявления. |
+| `evbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
+| `need_tag` | `c.ev_uint32_t` | — |
+| `pstring` | `@@char` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evtag_unmarshal_string ( struct evbuffer * evbuf , ev_uint32_t need_tag , char * * pstring )
@@ -13181,10 +13183,10 @@ EVENT2_EXPORT_SYMBOL int evtag_unmarshal_string ( struct evbuffer * evbuf , ev_u
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evtag_unmarshal_string`](../net.lm2#L10356):**
 
 ```lm2
-net\event\libevent\evtag_unmarshal_string(evbuf := input_evbuf; need_tag := input_need_tag; pstring := input_pstring)
+net\event\libevent\evtag_unmarshal_string(input_evbuf input_need_tag input_pstring)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13199,11 +13201,11 @@ net\event\libevent\evtag_unmarshal_string(evbuf := input_evbuf; need_tag := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evbuf` | `struct evbuffer *` | Параметр исходного C-объявления. |
-| `need_tag` | `ev_uint32_t` | Параметр исходного C-объявления. |
-| `ptv` | `struct timeval *` | Параметр исходного C-объявления. |
+| `evbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
+| `need_tag` | `c.ev_uint32_t` | — |
+| `ptv` | `c.lmx_network_extra_libevent_struct_timeval_ec4082b56b` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evtag_unmarshal_timeval ( struct evbuffer * evbuf , ev_uint32_t need_tag , struct timeval * ptv )
@@ -13211,10 +13213,10 @@ EVENT2_EXPORT_SYMBOL int evtag_unmarshal_timeval ( struct evbuffer * evbuf , ev_
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evtag_unmarshal_timeval`](../net.lm2#L10261):**
 
 ```lm2
-net\event\libevent\evtag_unmarshal_timeval(evbuf := input_evbuf; need_tag := input_need_tag; ptv := input_ptv)
+net\event\libevent\evtag_unmarshal_timeval(input_evbuf input_need_tag input_ptv)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13241,7 +13243,7 @@ EVENT2_EXPORT_SYMBOL void evthread_enable_lock_debugging ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evthread_enable_lock_debugging`](../net.lm2#L13467):**
 
 ```lm2
 net\event\libevent\evthread_enable_lock_debugging()
@@ -13269,7 +13271,7 @@ EVENT2_EXPORT_SYMBOL void evthread_enable_lock_debuging ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evthread_enable_lock_debuging`](../net.lm2#L13473):**
 
 ```lm2
 net\event\libevent\evthread_enable_lock_debuging()
@@ -13285,9 +13287,9 @@ net\event\libevent\evthread_enable_lock_debuging()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `struct event_base *` | Параметр исходного C-объявления. |
+| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evthread_make_base_notifiable ( struct event_base * base )
@@ -13299,10 +13301,10 @@ EVENT2_EXPORT_SYMBOL int evthread_make_base_notifiable ( struct event_base * bas
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`evthread_make_base_notifiable`](../net.lm2#L8871):**
 
 ```lm2
-net\event\libevent\evthread_make_base_notifiable(base := input_base)
+net\event\libevent\evthread_make_base_notifiable(input_base)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13315,9 +13317,9 @@ net\event\libevent\evthread_make_base_notifiable(base := input_base)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct evthread_condition_callbacks *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_network_extra_libevent_readonly_struct_evthread_condition_callbacks_bfa24699f5` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evthread_set_condition_callbacks ( const struct evthread_condition_callbacks * )
@@ -13329,10 +13331,10 @@ EVENT2_EXPORT_SYMBOL int evthread_set_condition_callbacks ( const struct evthrea
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evthread_set_condition_callbacks`](../net.lm2#L8224):**
 
 ```lm2
-net\event\libevent\evthread_set_condition_callbacks(arg1 := input_arg1)
+net\event\libevent\evthread_set_condition_callbacks(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13345,9 +13347,9 @@ net\event\libevent\evthread_set_condition_callbacks(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `id_fn` | `unsigned long ( * ) ( void )` | function идентификации, которую Libevent должна вызвать, чтобы определить идентичность thread. |
+| `id_fn` | `c.lmx_network_extra_libevent_unsigned_long_void_252eb55cb4` | function идентификации, которую Libevent должна вызвать, чтобы определить идентичность thread. |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evthread_set_id_callback ( unsigned long ( * id_fn ) ( void ) )
@@ -13357,10 +13359,10 @@ EVENT2_EXPORT_SYMBOL void evthread_set_id_callback ( unsigned long ( * id_fn ) (
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evthread_set_id_callback`](../net.lm2#L9235):**
 
 ```lm2
-net\event\libevent\evthread_set_id_callback(id_fn := input_id_fn)
+net\event\libevent\evthread_set_id_callback(input_id_fn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13373,9 +13375,9 @@ net\event\libevent\evthread_set_id_callback(id_fn := input_id_fn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct evthread_lock_callbacks *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_network_extra_libevent_readonly_struct_evthread_lock_callbacks_301a991a0e` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evthread_set_lock_callbacks ( const struct evthread_lock_callbacks * )
@@ -13387,10 +13389,10 @@ EVENT2_EXPORT_SYMBOL int evthread_set_lock_callbacks ( const struct evthread_loc
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evthread_set_lock_callbacks`](../net.lm2#L8236):**
 
 ```lm2
-net\event\libevent\evthread_set_lock_callbacks(arg1 := input_arg1)
+net\event\libevent\evthread_set_lock_callbacks(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13413,7 +13415,7 @@ EVENT2_EXPORT_SYMBOL int evthread_use_pthreads ( void )
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`evthread_use_pthreads`](../net.lm2#L13398):**
 
 ```lm2
 net\event\libevent\evthread_use_pthreads()
@@ -13439,7 +13441,7 @@ EVENT2_EXPORT_SYMBOL int evthread_use_windows_threads ( void )
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`evthread_use_windows_threads`](../net.lm2#L13406):**
 
 ```lm2
 net\event\libevent\evthread_use_windows_threads()
@@ -13455,10 +13457,10 @@ net\event\libevent\evthread_use_windows_threads()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str1` | `const char *` | Параметр исходного C-объявления. |
-| `str2` | `const char *` | Параметр исходного C-объявления. |
+| `str1` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `str2` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_ascii_strcasecmp ( const char * str1 , const char * str2 )
@@ -13468,10 +13470,10 @@ EVENT2_EXPORT_SYMBOL int evutil_ascii_strcasecmp ( const char * str1 , const cha
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evutil_ascii_strcasecmp`](../net.lm2#L7934):**
 
 ```lm2
-net\event\libevent\evutil_ascii_strcasecmp(str1 := input_str1; str2 := input_str2)
+net\event\libevent\evutil_ascii_strcasecmp(input_str1 input_str2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13484,11 +13486,11 @@ net\event\libevent\evutil_ascii_strcasecmp(str1 := input_str1; str2 := input_str
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str1` | `const char *` | Параметр исходного C-объявления. |
-| `str2` | `const char *` | Параметр исходного C-объявления. |
-| `n` | `size_t` | Параметр исходного C-объявления. |
+| `str1` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `str2` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `n` | `size_t` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_ascii_strncasecmp ( const char * str1 , const char * str2 , size_t n )
@@ -13498,10 +13500,10 @@ EVENT2_EXPORT_SYMBOL int evutil_ascii_strncasecmp ( const char * str1 , const ch
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evutil_ascii_strncasecmp`](../net.lm2#L9473):**
 
 ```lm2
-net\event\libevent\evutil_ascii_strncasecmp(str1 := input_str1; str2 := input_str2; n := input_n)
+net\event\libevent\evutil_ascii_strncasecmp(input_str1 input_str2 input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13514,9 +13516,9 @@ net\event\libevent\evutil_ascii_strncasecmp(str1 := input_str1; str2 := input_st
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sock` | `evutil_socket_t` | Розетка, которую нужно закрыть |
+| `sock` | `c.evutil_socket_t` | Розетка, которую нужно закрыть |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_closesocket ( evutil_socket_t sock )
@@ -13526,10 +13528,10 @@ EVENT2_EXPORT_SYMBOL int evutil_closesocket ( evutil_socket_t sock )
 
 **Результат:** 0 в случае успеха (независимо от того, поддерживается операция или нет), -1 в случае сбоя
 
-**Форма вызова:**
+**Форма вызова [`evutil_closesocket`](../net.lm2#L7817):**
 
 ```lm2
-net\event\libevent\evutil_closesocket(sock := input_sock)
+net\event\libevent\evutil_closesocket(input_sock)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13542,10 +13544,10 @@ net\event\libevent\evutil_closesocket(sock := input_sock)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `timer` | `struct evutil_monotonic_timer *` | Параметр исходного C-объявления. |
-| `flags` | `int` | Параметр исходного C-объявления. |
+| `timer` | `c.lmx_network_extra_libevent_struct_evutil_monotonic_timer_98e34f0269` | — |
+| `flags` | `int` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_configure_monotonic_time ( struct evutil_monotonic_timer * timer , int flags )
@@ -13557,10 +13559,10 @@ EVENT2_EXPORT_SYMBOL int evutil_configure_monotonic_time ( struct evutil_monoton
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evutil_configure_monotonic_time`](../net.lm2#L12918):**
 
 ```lm2
-net\event\libevent\evutil_configure_monotonic_time(timer := input_timer; flags := input_flags)
+net\event\libevent\evutil_configure_monotonic_time(input_timer input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13573,11 +13575,11 @@ net\event\libevent\evutil_configure_monotonic_time(timer := input_timer; flags :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `date` | `char *` | Параметр исходного C-объявления. |
-| `datelen` | `const size_t` | Параметр исходного C-объявления. |
-| `tm` | `const struct tm *` | Параметр исходного C-объявления. |
+| `date` | `@char` | — |
+| `datelen` | `c.lmx_network_extra_libevent_readonly_size_t_e18feb590e` | — |
+| `tm` | `c.lmx_network_extra_libevent_readonly_struct_tm_890c908c8c` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_date_rfc1123 ( char * date , const size_t datelen , const struct tm * tm )
@@ -13587,10 +13589,10 @@ EVENT2_EXPORT_SYMBOL int evutil_date_rfc1123 ( char * date , const size_t datele
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evutil_date_rfc1123`](../net.lm2#L13186):**
 
 ```lm2
-net\event\libevent\evutil_date_rfc1123(date := input_date; datelen := input_datelen; tm := input_tm)
+net\event\libevent\evutil_date_rfc1123(input_date input_datelen input_tm)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13603,9 +13605,9 @@ net\event\libevent\evutil_date_rfc1123(date := input_date; datelen := input_date
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ai` | `struct evutil_addrinfo *` | Параметр исходного C-объявления. |
+| `ai` | `c.lmx_network_extra_libevent_struct_evutil_addrinfo_b78ac58428` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evutil_freeaddrinfo ( struct evutil_addrinfo * ai )
@@ -13615,10 +13617,10 @@ EVENT2_EXPORT_SYMBOL void evutil_freeaddrinfo ( struct evutil_addrinfo * ai )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evutil_freeaddrinfo`](../net.lm2#L9202):**
 
 ```lm2
-net\event\libevent\evutil_freeaddrinfo(ai := input_ai)
+net\event\libevent\evutil_freeaddrinfo(input_ai)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13631,9 +13633,9 @@ net\event\libevent\evutil_freeaddrinfo(ai := input_ai)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `err` | `int` | Параметр исходного C-объявления. |
+| `err` | `int` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * evutil_gai_strerror ( int err )
@@ -13641,10 +13643,10 @@ EVENT2_EXPORT_SYMBOL const char * evutil_gai_strerror ( int err )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`evutil_gai_strerror`](../net.lm2#L9280):**
 
 ```lm2
-net\event\libevent\evutil_gai_strerror(err := input_err)
+net\event\libevent\evutil_gai_strerror(input_err)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13659,12 +13661,12 @@ net\event\libevent\evutil_gai_strerror(err := input_err)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nodename` | `const char *` | Параметр исходного C-объявления. |
-| `servname` | `const char *` | Параметр исходного C-объявления. |
-| `hints_in` | `const struct evutil_addrinfo *` | Параметр исходного C-объявления. |
-| `res` | `struct evutil_addrinfo * *` | Параметр исходного C-объявления. |
+| `nodename` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `servname` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `hints_in` | `c.lmx_network_extra_libevent_readonly_struct_evutil_addrinfo_b7b689cfd6` | — |
+| `res` | `c.lmx_network_extra_libevent_struct_evutil_addrinfo_be8f5ff9ee` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_getaddrinfo ( const char * nodename , const char * servname , const struct evutil_addrinfo * hints_in , struct evutil_addrinfo * * res )
@@ -13680,10 +13682,10 @@ EVENT2_EXPORT_SYMBOL int evutil_getaddrinfo ( const char * nodename , const char
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evutil_getaddrinfo`](../net.lm2#L9457):**
 
 ```lm2
-net\event\libevent\evutil_getaddrinfo(nodename := input_nodename; servname := input_servname; hints_in := input_hints_in; res := input_res)
+net\event\libevent\evutil_getaddrinfo(input_nodename input_servname input_hints_in input_res)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13696,10 +13698,10 @@ net\event\libevent\evutil_getaddrinfo(nodename := input_nodename; servname := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `timer` | `struct evutil_monotonic_timer *` | Параметр исходного C-объявления. |
-| `tp` | `struct timeval *` | Параметр исходного C-объявления. |
+| `timer` | `c.lmx_network_extra_libevent_struct_evutil_monotonic_timer_98e34f0269` | — |
+| `tp` | `c.lmx_network_extra_libevent_struct_timeval_ec4082b56b` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_gettime_monotonic ( struct evutil_monotonic_timer * timer , struct timeval * tp )
@@ -13713,10 +13715,10 @@ EVENT2_EXPORT_SYMBOL int evutil_gettime_monotonic ( struct evutil_monotonic_time
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evutil_gettime_monotonic`](../net.lm2#L12934):**
 
 ```lm2
-net\event\libevent\evutil_gettime_monotonic(timer := input_timer; tp := input_tp)
+net\event\libevent\evutil_gettime_monotonic(input_timer input_tp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13729,10 +13731,10 @@ net\event\libevent\evutil_gettime_monotonic(timer := input_timer; tp := input_tp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tv` | `struct timeval *` | Параметр исходного C-объявления. |
-| `tz` | `struct timezone *` | Параметр исходного C-объявления. |
+| `tv` | `c.lmx_network_extra_libevent_struct_timeval_ec4082b56b` | — |
+| `tz` | `c.lmx_network_extra_libevent_struct_timezone_b0a6b91fbc` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_gettimeofday ( struct timeval * tv , struct timezone * tz )
@@ -13740,10 +13742,10 @@ EVENT2_EXPORT_SYMBOL int evutil_gettimeofday ( struct timeval * tv , struct time
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evutil_gettimeofday`](../net.lm2#L12946):**
 
 ```lm2
-net\event\libevent\evutil_gettimeofday(tv := input_tv; tz := input_tz)
+net\event\libevent\evutil_gettimeofday(input_tv input_tz)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13758,12 +13760,12 @@ net\event\libevent\evutil_gettimeofday(tv := input_tv; tz := input_tz)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `af` | `int` | Параметр исходного C-объявления. |
-| `src` | `const void *` | Параметр исходного C-объявления. |
-| `dst` | `char *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
+| `af` | `int` | — |
+| `src` | `c.lmx_network_extra_libevent_readonly_void_d5de575cbe` | — |
+| `dst` | `@char` | — |
+| `len` | `size_t` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * evutil_inet_ntop ( int af , const void * src , char * dst , size_t len )
@@ -13773,10 +13775,10 @@ EVENT2_EXPORT_SYMBOL const char * evutil_inet_ntop ( int af , const void * src ,
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`evutil_inet_ntop`](../net.lm2#L13056):**
 
 ```lm2
-net\event\libevent\evutil_inet_ntop(af := input_af; src := input_src; dst := input_dst; len := input_len)
+net\event\libevent\evutil_inet_ntop(input_af input_src input_dst input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13789,11 +13791,11 @@ net\event\libevent\evutil_inet_ntop(af := input_af; src := input_src; dst := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `af` | `int` | Параметр исходного C-объявления. |
-| `src` | `const char *` | Параметр исходного C-объявления. |
-| `dst` | `void *` | Параметр исходного C-объявления. |
+| `af` | `int` | — |
+| `src` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `dst` | `@` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_inet_pton ( int af , const char * src , void * dst )
@@ -13803,10 +13805,10 @@ EVENT2_EXPORT_SYMBOL int evutil_inet_pton ( int af , const char * src , void * d
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evutil_inet_pton`](../net.lm2#L13008):**
 
 ```lm2
-net\event\libevent\evutil_inet_pton(af := input_af; src := input_src; dst := input_dst)
+net\event\libevent\evutil_inet_pton(input_af input_src input_dst)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13819,12 +13821,12 @@ net\event\libevent\evutil_inet_pton(af := input_af; src := input_src; dst := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `af` | `int` | Параметр исходного C-объявления. |
-| `src` | `const char *` | Параметр исходного C-объявления. |
-| `dst` | `void *` | Параметр исходного C-объявления. |
-| `indexp` | `unsigned *` | Параметр исходного C-объявления. |
+| `af` | `int` | — |
+| `src` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `dst` | `@` | — |
+| `indexp` | `@unsigned` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_inet_pton_scope ( int af , const char * src , void * dst , unsigned * indexp )
@@ -13834,10 +13836,10 @@ EVENT2_EXPORT_SYMBOL int evutil_inet_pton_scope ( int af , const char * src , vo
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evutil_inet_pton_scope`](../net.lm2#L13025):**
 
 ```lm2
-net\event\libevent\evutil_inet_pton_scope(af := input_af; src := input_src; dst := input_dst; indexp := input_indexp)
+net\event\libevent\evutil_inet_pton_scope(input_af input_src input_dst input_indexp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13850,9 +13852,9 @@ net\event\libevent\evutil_inet_pton_scope(af := input_af; src := input_src; dst 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sock` | `evutil_socket_t` | Socket, для которого нужно включить режим ipv6only |
+| `sock` | `c.evutil_socket_t` | Socket, для которого нужно включить режим ipv6only |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_make_listen_socket_ipv6only ( evutil_socket_t sock )
@@ -13864,10 +13866,10 @@ EVENT2_EXPORT_SYMBOL int evutil_make_listen_socket_ipv6only ( evutil_socket_t so
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`evutil_make_listen_socket_ipv6only`](../net.lm2#L7824):**
 
 ```lm2
-net\event\libevent\evutil_make_listen_socket_ipv6only(sock := input_sock)
+net\event\libevent\evutil_make_listen_socket_ipv6only(input_sock)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13880,9 +13882,9 @@ net\event\libevent\evutil_make_listen_socket_ipv6only(sock := input_sock)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sock` | `evutil_socket_t` | Розетку сделать многоразовой |
+| `sock` | `c.evutil_socket_t` | Розетку сделать многоразовой |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_make_listen_socket_reuseable ( evutil_socket_t sock )
@@ -13896,10 +13898,10 @@ EVENT2_EXPORT_SYMBOL int evutil_make_listen_socket_reuseable ( evutil_socket_t s
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`evutil_make_listen_socket_reuseable`](../net.lm2#L7831):**
 
 ```lm2
-net\event\libevent\evutil_make_listen_socket_reuseable(sock := input_sock)
+net\event\libevent\evutil_make_listen_socket_reuseable(input_sock)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13912,9 +13914,9 @@ net\event\libevent\evutil_make_listen_socket_reuseable(sock := input_sock)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sock` | `evutil_socket_t` | Розетку сделать многоразовой |
+| `sock` | `c.evutil_socket_t` | Розетку сделать многоразовой |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_make_listen_socket_reuseable_port ( evutil_socket_t sock )
@@ -13928,10 +13930,10 @@ EVENT2_EXPORT_SYMBOL int evutil_make_listen_socket_reuseable_port ( evutil_socke
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`evutil_make_listen_socket_reuseable_port`](../net.lm2#L7838):**
 
 ```lm2
-net\event\libevent\evutil_make_listen_socket_reuseable_port(sock := input_sock)
+net\event\libevent\evutil_make_listen_socket_reuseable_port(input_sock)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13944,9 +13946,9 @@ net\event\libevent\evutil_make_listen_socket_reuseable_port(sock := input_sock)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sock` | `evutil_socket_t` | Розетка, которую нужно закрыть |
+| `sock` | `c.evutil_socket_t` | Розетка, которую нужно закрыть |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_make_socket_closeonexec ( evutil_socket_t sock )
@@ -13956,10 +13958,10 @@ EVENT2_EXPORT_SYMBOL int evutil_make_socket_closeonexec ( evutil_socket_t sock )
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`evutil_make_socket_closeonexec`](../net.lm2#L7846):**
 
 ```lm2
-net\event\libevent\evutil_make_socket_closeonexec(sock := input_sock)
+net\event\libevent\evutil_make_socket_closeonexec(input_sock)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13972,9 +13974,9 @@ net\event\libevent\evutil_make_socket_closeonexec(sock := input_sock)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sock` | `evutil_socket_t` | socket сделать неблокирующим |
+| `sock` | `c.evutil_socket_t` | socket сделать неблокирующим |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_make_socket_nonblocking ( evutil_socket_t sock )
@@ -13984,10 +13986,10 @@ EVENT2_EXPORT_SYMBOL int evutil_make_socket_nonblocking ( evutil_socket_t sock )
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`evutil_make_socket_nonblocking`](../net.lm2#L7853):**
 
 ```lm2
-net\event\libevent\evutil_make_socket_nonblocking(sock := input_sock)
+net\event\libevent\evutil_make_socket_nonblocking(input_sock)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14000,9 +14002,9 @@ net\event\libevent\evutil_make_socket_nonblocking(sock := input_sock)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sock` | `evutil_socket_t` | socket прослушивания для выполнения отложенного |
+| `sock` | `c.evutil_socket_t` | socket прослушивания для выполнения отложенного |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_make_tcp_listen_socket_deferred ( evutil_socket_t sock )
@@ -14014,10 +14016,10 @@ EVENT2_EXPORT_SYMBOL int evutil_make_tcp_listen_socket_deferred ( evutil_socket_
 
 **Результат:** 0 в случае успеха (независимо от того, поддерживается операция или нет), -1 в случае сбоя
 
-**Форма вызова:**
+**Форма вызова [`evutil_make_tcp_listen_socket_deferred`](../net.lm2#L7861):**
 
 ```lm2
-net\event\libevent\evutil_make_tcp_listen_socket_deferred(sock := input_sock)
+net\event\libevent\evutil_make_tcp_listen_socket_deferred(input_sock)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14030,9 +14032,9 @@ net\event\libevent\evutil_make_tcp_listen_socket_deferred(sock := input_sock)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `timer` | `struct evutil_monotonic_timer *` | Параметр исходного C-объявления. |
+| `timer` | `c.lmx_network_extra_libevent_struct_evutil_monotonic_timer_98e34f0269` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evutil_monotonic_timer_free ( struct evutil_monotonic_timer * timer )
@@ -14044,10 +14046,10 @@ EVENT2_EXPORT_SYMBOL void evutil_monotonic_timer_free ( struct evutil_monotonic_
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evutil_monotonic_timer_free`](../net.lm2#L9212):**
 
 ```lm2
-net\event\libevent\evutil_monotonic_timer_free(timer := input_timer)
+net\event\libevent\evutil_monotonic_timer_free(input_timer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14072,7 +14074,7 @@ EVENT2_EXPORT_SYMBOL struct evutil_monotonic_timer * evutil_monotonic_timer_new 
 
 **Native result:** `struct evutil_monotonic_timer *`.
 
-**Форма вызова:**
+**Форма вызова [`evutil_monotonic_timer_new`](../net.lm2#L13348):**
 
 ```lm2
 net\event\libevent\evutil_monotonic_timer_new()
@@ -14088,11 +14090,11 @@ net\event\libevent\evutil_monotonic_timer_new()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const char *` | string для анализа. |
-| `out` | `struct sockaddr *` | Структура sockaddr для хранения результата.  Вероятно, это должна быть структура sockaddr_storage. |
-| `outlen` | `int *` | pointer на число byte, которое буфер 'out' может безопасно вместить. При успехе по этому pointer записывается число byte, фактически использованных в 'out'. |
+| `str` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | string для анализа. |
+| `out` | `c.lmx_network_extra_libevent_struct_sockaddr_0213275181` | Структура sockaddr для хранения результата.  Вероятно, это должна быть структура sockaddr_storage. |
+| `outlen` | `@int` | pointer на число byte, которое буфер 'out' может безопасно вместить. При успехе по этому pointer записывается число byte, фактически использованных в 'out'. |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_parse_sockaddr_port ( const char * str , struct sockaddr * out , int * outlen )
@@ -14111,10 +14113,10 @@ EVENT2_EXPORT_SYMBOL int evutil_parse_sockaddr_port ( const char * str , struct 
 
 **Результат:** -1, если адрес сформирован неправильно, если порт находится вне диапазона или если out недостаточно велик для хранения результата.  В противном случае в случае успеха возвращается 0.
 
-**Форма вызова:**
+**Форма вызова [`evutil_parse_sockaddr_port`](../net.lm2#L9492):**
 
 ```lm2
-net\event\libevent\evutil_parse_sockaddr_port(str := input_str; out := input_out; outlen := input_outlen)
+net\event\libevent\evutil_parse_sockaddr_port(input_str input_out input_outlen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14127,9 +14129,9 @@ net\event\libevent\evutil_parse_sockaddr_port(str := input_str; out := input_out
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dat` | `const char *` | buffer, полный мощного источника случайных чисел |
+| `dat` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | buffer, полный мощного источника случайных чисел |
 | `datlen` | `size_t` | количество byte, которые нужно прочитать из datlen |
 
 ```c
@@ -14144,10 +14146,10 @@ EVENT2_EXPORT_SYMBOL void evutil_secure_rng_add_bytes ( const char * dat , size_
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evutil_secure_rng_add_bytes`](../net.lm2#L9563):**
 
 ```lm2
-net\event\libevent\evutil_secure_rng_add_bytes(dat := input_dat; datlen := input_datlen)
+net\event\libevent\evutil_secure_rng_add_bytes(input_dat input_datlen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14160,10 +14162,10 @@ net\event\libevent\evutil_secure_rng_add_bytes(dat := input_dat; datlen := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `void *` | Параметр исходного C-объявления. |
-| `n` | `size_t` | Параметр исходного C-объявления. |
+| `buf` | `@` | — |
+| `n` | `size_t` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evutil_secure_rng_get_bytes ( void * buf , size_t n )
@@ -14175,10 +14177,10 @@ EVENT2_EXPORT_SYMBOL void evutil_secure_rng_get_bytes ( void * buf , size_t n )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`evutil_secure_rng_get_bytes`](../net.lm2#L13169):**
 
 ```lm2
-net\event\libevent\evutil_secure_rng_get_bytes(buf := input_buf; n := input_n)
+net\event\libevent\evutil_secure_rng_get_bytes(input_buf input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14205,7 +14207,7 @@ EVENT2_EXPORT_SYMBOL int evutil_secure_rng_init ( void )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evutil_secure_rng_init`](../net.lm2#L13412):**
 
 ```lm2
 net\event\libevent\evutil_secure_rng_init()
@@ -14221,9 +14223,9 @@ net\event\libevent\evutil_secure_rng_init()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fname` | `char *` | Параметр исходного C-объявления. |
+| `fname` | `@char` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_secure_rng_set_urandom_device_file ( char * fname )
@@ -14241,10 +14243,10 @@ EVENT2_EXPORT_SYMBOL int evutil_secure_rng_set_urandom_device_file ( char * fnam
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evutil_secure_rng_set_urandom_device_file`](../net.lm2#L13502):**
 
 ```lm2
-net\event\libevent\evutil_secure_rng_set_urandom_device_file(fname := input_fname)
+net\event\libevent\evutil_secure_rng_set_urandom_device_file(input_fname)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14257,14 +14259,14 @@ net\event\libevent\evutil_secure_rng_set_urandom_device_file(fname := input_fnam
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `char *` | Параметр исходного C-объявления. |
-| `buflen` | `size_t` | Параметр исходного C-объявления. |
-| `format` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `buf` | `@char` | — |
+| `buflen` | `size_t` | — |
+| `format` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_snprintf ( char * buf , size_t buflen , const char * format , ... ) __attribute__ ( ( format ( printf , 3 , 4 ) ) )
@@ -14274,7 +14276,7 @@ EVENT2_EXPORT_SYMBOL int evutil_snprintf ( char * buf , size_t buflen , const ch
 
 **Native result:** `int`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `evutil_snprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [util.h:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L593) · [util.h:597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L597)
 
@@ -14284,11 +14286,11 @@ EVENT2_EXPORT_SYMBOL int evutil_snprintf ( char * buf , size_t buflen , const ch
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sa1` | `const struct sockaddr *` | Параметр исходного C-объявления. |
-| `sa2` | `const struct sockaddr *` | Параметр исходного C-объявления. |
-| `include_port` | `int` | Параметр исходного C-объявления. |
+| `sa1` | `c.lmx_network_extra_libevent_readonly_struct_sockaddr_d827372134` | — |
+| `sa2` | `c.lmx_network_extra_libevent_readonly_struct_sockaddr_d827372134` | — |
+| `include_port` | `int` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_sockaddr_cmp ( const struct sockaddr * sa1 , const struct sockaddr * sa2 , int include_port )
@@ -14298,10 +14300,10 @@ EVENT2_EXPORT_SYMBOL int evutil_sockaddr_cmp ( const struct sockaddr * sa1 , con
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evutil_sockaddr_cmp`](../net.lm2#L9683):**
 
 ```lm2
-net\event\libevent\evutil_sockaddr_cmp(sa1 := input_sa1; sa2 := input_sa2; include_port := input_include_port)
+net\event\libevent\evutil_sockaddr_cmp(input_sa1 input_sa2 input_include_port)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14314,9 +14316,9 @@ net\event\libevent\evutil_sockaddr_cmp(sa1 := input_sa1; sa2 := input_sa2; inclu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `errcode` | `int` | Параметр исходного C-объявления. |
+| `errcode` | `int` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * evutil_socket_error_to_string ( int errcode )
@@ -14328,10 +14330,10 @@ EVENT2_EXPORT_SYMBOL const char * evutil_socket_error_to_string ( int errcode )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`evutil_socket_error_to_string`](../net.lm2#L9290):**
 
 ```lm2
-net\event\libevent\evutil_socket_error_to_string(errcode := input_errcode)
+net\event\libevent\evutil_socket_error_to_string(input_errcode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14344,9 +14346,9 @@ net\event\libevent\evutil_socket_error_to_string(errcode := input_errcode)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sock` | `evutil_socket_t` | Параметр исходного C-объявления. |
+| `sock` | `c.evutil_socket_t` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_socket_geterror ( evutil_socket_t sock )
@@ -14356,10 +14358,10 @@ EVENT2_EXPORT_SYMBOL int evutil_socket_geterror ( evutil_socket_t sock )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evutil_socket_geterror`](../net.lm2#L7867):**
 
 ```lm2
-net\event\libevent\evutil_socket_geterror(sock := input_sock)
+net\event\libevent\evutil_socket_geterror(input_sock)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14372,12 +14374,12 @@ net\event\libevent\evutil_socket_geterror(sock := input_sock)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `int` | Параметр исходного C-объявления. |
-| `type` | `int` | Параметр исходного C-объявления. |
-| `protocol` | `int` | Параметр исходного C-объявления. |
-| `sv` | `evutil_socket_t [ 2 ]` | Параметр исходного C-объявления. |
+| `d` | `int` | — |
+| `type` | `int` | — |
+| `protocol` | `int` | — |
+| `sv` | `c.lmx_network_extra_libevent_evutil_socket_t_2_82db32f2e4` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_socketpair ( int d , int type , int protocol , evutil_socket_t sv [ 2 ] )
@@ -14393,10 +14395,10 @@ parameter и return value такие же, как для сокетной пар
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evutil_socketpair`](../net.lm2#L13073):**
 
 ```lm2
-net\event\libevent\evutil_socketpair(d := input_d; type := input_type; protocol := input_protocol; sv := input_sv)
+net\event\libevent\evutil_socketpair(input_d input_type input_protocol input_sv)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14409,11 +14411,11 @@ net\event\libevent\evutil_socketpair(d := input_d; type := input_type; protocol 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const char *` | Параметр исходного C-объявления. |
-| `endptr` | `char * *` | Параметр исходного C-объявления. |
-| `base` | `int` | Параметр исходного C-объявления. |
+| `s` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `endptr` | `@@char` | — |
+| `base` | `int` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL ev_int64_t evutil_strtoll ( const char * s , char * * endptr , int base )
@@ -14423,10 +14425,10 @@ EVENT2_EXPORT_SYMBOL ev_int64_t evutil_strtoll ( const char * s , char * * endpt
 
 **Native result:** `ev_int64_t`.
 
-**Форма вызова:**
+**Форма вызова [`evutil_strtoll`](../net.lm2#L9551):**
 
 ```lm2
-net\event\libevent\evutil_strtoll(s := input_s; endptr := input_endptr; base := input_base)
+net\event\libevent\evutil_strtoll(input_s input_endptr input_base)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14439,12 +14441,12 @@ net\event\libevent\evutil_strtoll(s := input_s; endptr := input_endptr; base := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `char *` | Параметр исходного C-объявления. |
-| `buflen` | `size_t` | Параметр исходного C-объявления. |
-| `format` | `const char *` | Параметр исходного C-объявления. |
-| `ap` | `va_list` | Параметр исходного C-объявления. |
+| `buf` | `@char` | — |
+| `buflen` | `size_t` | — |
+| `format` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `ap` | `c.va_list` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_vsnprintf ( char * buf , size_t buflen , const char * format , va_list ap ) __attribute__ ( ( format ( printf , 3 , 0 ) ) )
@@ -14454,10 +14456,10 @@ EVENT2_EXPORT_SYMBOL int evutil_vsnprintf ( char * buf , size_t buflen , const c
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`evutil_vsnprintf`](../net.lm2#L13204):**
 
 ```lm2
-net\event\libevent\evutil_vsnprintf(buf := input_buf; buflen := input_buflen; format := input_format; ap := input_ap)
+net\event\libevent\evutil_vsnprintf(input_buf input_buflen input_format input_ap)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14486,7 +14488,7 @@ EVENT2_EXPORT_SYMBOL void libevent_global_shutdown ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`libevent_global_shutdown`](../net.lm2#L13479):**
 
 ```lm2
 net\event\libevent\libevent_global_shutdown()

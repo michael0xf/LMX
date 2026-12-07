@@ -36,10 +36,10 @@
 
   векторное произведение vec3
 
-  **Форма вызова:**
+  **Форма вызова [`glm_cross`](../../docs/core_catalog/bindings/math.lm2#L12909):**
 
   ```lm2
-  math\linear\cglm\cross(a := input_a; b := input_b; d := input_d)
+  math\linear\cglm\cross(input_a input_b input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -54,10 +54,10 @@
 
   **Результат:** скалярное произведение
 
-  **Форма вызова:**
+  **Форма вызова [`glm_dot`](../../docs/core_catalog/bindings/math.lm2#L12823):**
 
   ```lm2
-  math\linear\cglm\dot(a := input_a; b := input_b)
+  math\linear\cglm\dot(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -70,10 +70,10 @@
 
   нормализовать vec3 и сохранить результат в том же vec
 
-  **Форма вызова:**
+  **Форма вызова [`glm_normalize`](../../docs/core_catalog/bindings/math.lm2#L13332):**
 
   ```lm2
-  math\linear\cglm\normalize(v := input_v)
+  math\linear\cglm\normalize(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -86,10 +86,10 @@
 
   нормализовать vec3 до dest
 
-  **Форма вызова:**
+  **Форма вызова [`glm_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L13075):**
 
   ```lm2
-  math\linear\cglm\normalize_to(v := input_v; dest := input_dest)
+  math\linear\cglm\normalize_to(input_v input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -104,10 +104,10 @@
 
   **Результат:** значение шума Перлина
 
-  **Форма вызова:**
+  **Форма вызова [`glm_perlin_vec3`](../../docs/core_catalog/bindings/math.lm2#L13006):**
 
   ```lm2
-  math\linear\cglm\perlin_vec3(point := input_point)
+  math\linear\cglm\perlin_vec3(input_point)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -120,10 +120,10 @@
 
   инициализировать vec3 с помощью vec4
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3`](../../docs/core_catalog/bindings/math.lm2#L25518):**
 
   ```lm2
-  math\linear\cglm\vec3(v4 := input_v4; dest := input_dest)
+  math\linear\cglm\vec3(input_v4 input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -136,10 +136,10 @@
 
   абсолютное значение каждого элемента вектора
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_abs`](../../docs/core_catalog/bindings/math.lm2#L13082):**
 
   ```lm2
-  math\linear\cglm\vec3_abs(v := input_v; dest := input_dest)
+  math\linear\cglm\vec3_abs(input_v input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -152,10 +152,10 @@
 
   добавить вектор в вектор b, сохранить результат в dest
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_add`](../../docs/core_catalog/bindings/math.lm2#L12605):**
 
   ```lm2
-  math\linear\cglm\vec3_add(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\vec3_add(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -168,10 +168,10 @@
 
   добавить два вектора и добавить результат к сумме
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_addadd`](../../docs/core_catalog/bindings/math.lm2#L12613):**
 
   ```lm2
-  math\linear\cglm\vec3_addadd(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\vec3_addadd(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -184,10 +184,10 @@
 
   добавить скаляр к вектору v, сохранить результат в dest (d = v + s)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_adds`](../../docs/core_catalog/bindings/math.lm2#L24865):**
 
   ```lm2
-  math\linear\cglm\vec3_adds(v := input_v; s := input_s; dest := input_dest)
+  math\linear\cglm\vec3_adds(input_v input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -200,10 +200,10 @@
 
   добавить два вектора и дополнительный результат в dest
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_addsub`](../../docs/core_catalog/bindings/math.lm2#L12621):**
 
   ```lm2
-  math\linear\cglm\vec3_addsub(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\vec3_addsub(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -218,10 +218,10 @@
 
   **Результат:** угол в радианах
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_angle`](../../docs/core_catalog/bindings/math.lm2#L12855):**
 
   ```lm2
-  math\linear\cglm\vec3_angle(a := input_a; b := input_b)
+  math\linear\cglm\vec3_angle(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -236,10 +236,10 @@
 
   **Результат:** simd_float3
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_applesimd`](../../docs/core_catalog/bindings/math.lm2#L13214):**
 
   ```lm2
-  math\linear\cglm\vec3_applesimd(v := input_v)
+  math\linear\cglm\vec3_applesimd(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -252,10 +252,10 @@
 
   заполнить вектор указанным значением
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_broadcast`](../../docs/core_catalog/bindings/math.lm2#L26872):**
 
   ```lm2
-  math\linear\cglm\vec3_broadcast(val := input_val; d := input_d)
+  math\linear\cglm\vec3_broadcast(input_val input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -268,10 +268,10 @@
 
   найти центральную точку двух векторов
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_center`](../../docs/core_catalog/bindings/math.lm2#L12629):**
 
   ```lm2
-  math\linear\cglm\vec3_center(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\vec3_center(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -284,10 +284,10 @@
 
   зафиксировать отдельные элементы вектора между минимальным и максимальным значениями
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_clamp`](../../docs/core_catalog/bindings/math.lm2#L24948):**
 
   ```lm2
-  math\linear\cglm\vec3_clamp(v := input_v; minVal := input_minVal; maxVal := input_maxVal)
+  math\linear\cglm\vec3_clamp(input_v input_minVal input_maxVal)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -300,10 +300,10 @@
 
   скопировать все member [a] в [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_copy`](../../docs/core_catalog/bindings/math.lm2#L12774):**
 
   ```lm2
-  math\linear\cglm\vec3_copy(a := input_a; dest := input_dest)
+  math\linear\cglm\vec3_copy(input_a input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -316,10 +316,10 @@
 
   векторное произведение двух векторов (RH)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_cross`](../../docs/core_catalog/bindings/math.lm2#L12637):**
 
   ```lm2
-  math\linear\cglm\vec3_cross(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\vec3_cross(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -332,10 +332,10 @@
 
   векторное произведение двух векторов (RH) и нормализовать результат
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_crossn`](../../docs/core_catalog/bindings/math.lm2#L12645):**
 
   ```lm2
-  math\linear\cglm\vec3_crossn(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\vec3_crossn(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -350,10 +350,10 @@
 
   **Результат:** расстояние возврата
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_distance`](../../docs/core_catalog/bindings/math.lm2#L12863):**
 
   ```lm2
-  math\linear\cglm\vec3_distance(a := input_a; b := input_b)
+  math\linear\cglm\vec3_distance(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -368,10 +368,10 @@
 
   **Результат:** возвращает квадрат расстояния (расстояние * расстояние)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_distance2`](../../docs/core_catalog/bindings/math.lm2#L12871):**
 
   ```lm2
-  math\linear\cglm\vec3_distance2(a := input_a; b := input_b)
+  math\linear\cglm\vec3_distance2(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -384,10 +384,10 @@
 
   вектор div с другим покомпонентным делением: d = a/b
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_div`](../../docs/core_catalog/bindings/math.lm2#L12653):**
 
   ```lm2
-  math\linear\cglm\vec3_div(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\vec3_div(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -400,10 +400,10 @@
 
   вектор div со скаляром: d = v/s
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_divs`](../../docs/core_catalog/bindings/math.lm2#L24873):**
 
   ```lm2
-  math\linear\cglm\vec3_divs(v := input_v; s := input_s; dest := input_dest)
+  math\linear\cglm\vec3_divs(input_v input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -418,10 +418,10 @@
 
   **Результат:** скалярное произведение
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_dot`](../../docs/core_catalog/bindings/math.lm2#L12879):**
 
   ```lm2
-  math\linear\cglm\vec3_dot(a := input_a; b := input_b)
+  math\linear\cglm\vec3_dot(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -434,10 +434,10 @@
 
   проверьте, равен ли вектор значению (без эпсилон)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_eq`](../../docs/core_catalog/bindings/math.lm2#L24693):**
 
   ```lm2
-  math\linear\cglm\vec3_eq(v := input_v; val := input_val)
+  math\linear\cglm\vec3_eq(input_v input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -450,10 +450,10 @@
 
   проверить, равны ли member вектора (без эпсилона)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_eq_all`](../../docs/core_catalog/bindings/math.lm2#L13161):**
 
   ```lm2
-  math\linear\cglm\vec3_eq_all(v := input_v)
+  math\linear\cglm\vec3_eq_all(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -466,10 +466,10 @@
 
   проверьте, равен ли вектор значению (с эпсилоном)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L24700):**
 
   ```lm2
-  math\linear\cglm\vec3_eq_eps(v := input_v; val := input_val)
+  math\linear\cglm\vec3_eq_eps(input_v input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -482,10 +482,10 @@
 
   проверить, равен ли вектор другому (без эпсилона)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_eqv`](../../docs/core_catalog/bindings/math.lm2#L12786):**
 
   ```lm2
-  math\linear\cglm\vec3_eqv(a := input_a; b := input_b)
+  math\linear\cglm\vec3_eqv(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -498,10 +498,10 @@
 
   проверьте, равен ли вектор другому (с эпсилоном)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L12793):**
 
   ```lm2
-  math\linear\cglm\vec3_eqv_eps(a := input_a; b := input_b)
+  math\linear\cglm\vec3_eqv_eps(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -514,10 +514,10 @@
 
   вектор, указывающий в том же направлении, что и другой
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_faceforward`](../../docs/core_catalog/bindings/math.lm2#L12990):**
 
   ```lm2
-  math\linear\cglm\vec3_faceforward(n := input_n; v := input_v; nref := input_nref; dest := input_dest)
+  math\linear\cglm\vec3_faceforward(input_n input_v input_nref input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -530,10 +530,10 @@
 
   заполнить вектор указанным значением
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_fill`](../../docs/core_catalog/bindings/math.lm2#L24734):**
 
   ```lm2
-  math\linear\cglm\vec3_fill(v := input_v; val := input_val)
+  math\linear\cglm\vec3_fill(input_v input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -546,10 +546,10 @@
 
   пол каждого векторного элемента
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_floor`](../../docs/core_catalog/bindings/math.lm2#L13089):**
 
   ```lm2
-  math\linear\cglm\vec3_floor(v := input_v; dest := input_dest)
+  math\linear\cglm\vec3_floor(input_v input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -562,10 +562,10 @@
 
   дробная часть каждого элемента вектора
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_fract`](../../docs/core_catalog/bindings/math.lm2#L13096):**
 
   ```lm2
-  math\linear\cglm\vec3_fract(v := input_v; dest := input_dest)
+  math\linear\cglm\vec3_fract(input_v input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -580,10 +580,10 @@
 
   **Результат:** сумма всех элементов вектора
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_hadd`](../../docs/core_catalog/bindings/math.lm2#L13260):**
 
   ```lm2
-  math\linear\cglm\vec3_hadd(v := input_v)
+  math\linear\cglm\vec3_hadd(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -596,10 +596,10 @@
 
   проверьте, является ли один из элементов INFINITY, вы должны использовать его только в режиме DEBUG или при очень критических утверждениях.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_isinf`](../../docs/core_catalog/bindings/math.lm2#L13167):**
 
   ```lm2
-  math\linear\cglm\vec3_isinf(v := input_v)
+  math\linear\cglm\vec3_isinf(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -612,10 +612,10 @@
 
   проверьте, является ли один из элементов NaN (а не числом), вы должны использовать это только в режиме DEBUG или в очень критических утверждениях
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_isnan`](../../docs/core_catalog/bindings/math.lm2#L13173):**
 
   ```lm2
-  math\linear\cglm\vec3_isnan(v := input_v)
+  math\linear\cglm\vec3_isnan(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -628,10 +628,10 @@
 
   проверьте, все ли элементы действительны. Номер следует использовать только в режиме DEBUG или при очень критических утверждениях.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_isvalid`](../../docs/core_catalog/bindings/math.lm2#L13179):**
 
   ```lm2
-  math\linear\cglm\vec3_isvalid(v := input_v)
+  math\linear\cglm\vec3_isvalid(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -644,10 +644,10 @@
 
   линейная интерполяция между двумя векторами
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_lerp`](../../docs/core_catalog/bindings/math.lm2#L24392):**
 
   ```lm2
-  math\linear\cglm\vec3_lerp(from := input_from; to := input_to; t := input_t; dest := input_dest)
+  math\linear\cglm\vec3_lerp(input_from input_to input_t input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -660,10 +660,10 @@
 
   линейная интерполяция между двумя векторами (с фиксированием)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_lerpc`](../../docs/core_catalog/bindings/math.lm2#L24401):**
 
   ```lm2
-  math\linear\cglm\vec3_lerpc(from := input_from; to := input_to; t := input_t; dest := input_dest)
+  math\linear\cglm\vec3_lerpc(input_from input_to input_t input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -676,10 +676,10 @@
 
   Создать трехмерный вектор из pointer
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_make`](../../docs/core_catalog/bindings/math.lm2#L18243):**
 
   ```lm2
-  math\linear\cglm\vec3_make(src := input_src; dest := input_dest)
+  math\linear\cglm\vec3_make(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -692,10 +692,10 @@
 
   максимальное значение вектора
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_max`](../../docs/core_catalog/bindings/math.lm2#L13266):**
 
   ```lm2
-  math\linear\cglm\vec3_max(v := input_v)
+  math\linear\cglm\vec3_max(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -708,10 +708,10 @@
 
   добавить максимум два вектора в результат/назначение
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_maxadd`](../../docs/core_catalog/bindings/math.lm2#L12661):**
 
   ```lm2
-  math\linear\cglm\vec3_maxadd(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\vec3_maxadd(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -724,10 +724,10 @@
 
   субмакс. из двух векторов для результата/назначения
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_maxsub`](../../docs/core_catalog/bindings/math.lm2#L12669):**
 
   ```lm2
-  math\linear\cglm\vec3_maxsub(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\vec3_maxsub(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -740,10 +740,10 @@
 
   максимальные значения векторов
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_maxv`](../../docs/core_catalog/bindings/math.lm2#L12677):**
 
   ```lm2
-  math\linear\cglm\vec3_maxv(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\vec3_maxv(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -756,10 +756,10 @@
 
   минимальное значение вектора
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_min`](../../docs/core_catalog/bindings/math.lm2#L13272):**
 
   ```lm2
-  math\linear\cglm\vec3_min(v := input_v)
+  math\linear\cglm\vec3_min(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -772,10 +772,10 @@
 
   добавить минимум двух векторов в результат/назначение
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_minadd`](../../docs/core_catalog/bindings/math.lm2#L12685):**
 
   ```lm2
-  math\linear\cglm\vec3_minadd(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\vec3_minadd(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -788,10 +788,10 @@
 
   субминимум двух векторов для результата/назначения
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_minsub`](../../docs/core_catalog/bindings/math.lm2#L12693):**
 
   ```lm2
-  math\linear\cglm\vec3_minsub(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\vec3_minsub(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -804,10 +804,10 @@
 
   минимальные значения векторов
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_minv`](../../docs/core_catalog/bindings/math.lm2#L12701):**
 
   ```lm2
-  math\linear\cglm\vec3_minv(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\vec3_minv(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -820,10 +820,10 @@
 
   линейная интерполяция между двумя векторами
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_mix`](../../docs/core_catalog/bindings/math.lm2#L24410):**
 
   ```lm2
-  math\linear\cglm\vec3_mix(from := input_from; to := input_to; t := input_t; dest := input_dest)
+  math\linear\cglm\vec3_mix(input_from input_to input_t input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -836,10 +836,10 @@
 
   линейная интерполяция между двумя векторами (с фиксированием)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_mixc`](../../docs/core_catalog/bindings/math.lm2#L24419):**
 
   ```lm2
-  math\linear\cglm\vec3_mixc(from := input_from; to := input_to; t := input_t; dest := input_dest)
+  math\linear\cglm\vec3_mixc(input_from input_to input_t input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -852,10 +852,10 @@
 
   mod каждого элемента вектора, результат записывается в dest (dest = v % s)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_mods`](../../docs/core_catalog/bindings/math.lm2#L24881):**
 
   ```lm2
-  math\linear\cglm\vec3_mods(v := input_v; s := input_s; dest := input_dest)
+  math\linear\cglm\vec3_mods(input_v input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -868,10 +868,10 @@
 
   умножить два вектора (покомпонентное умножение)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_mul`](../../docs/core_catalog/bindings/math.lm2#L12709):**
 
   ```lm2
-  math\linear\cglm\vec3_mul(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\vec3_mul(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -884,10 +884,10 @@
 
   mul двух векторов и добавить результат в dest
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_muladd`](../../docs/core_catalog/bindings/math.lm2#L12717):**
 
   ```lm2
-  math\linear\cglm\vec3_muladd(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\vec3_muladd(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -900,10 +900,10 @@
 
   вектор mul со скаляром и добавить результат к сумме
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_muladds`](../../docs/core_catalog/bindings/math.lm2#L24769):**
 
   ```lm2
-  math\linear\cglm\vec3_muladds(a := input_a; s := input_s; dest := input_dest)
+  math\linear\cglm\vec3_muladds(input_a input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -916,10 +916,10 @@
 
   mul двух векторов и дополнительный результат в dest
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_mulsub`](../../docs/core_catalog/bindings/math.lm2#L12725):**
 
   ```lm2
-  math\linear\cglm\vec3_mulsub(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\vec3_mulsub(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -932,10 +932,10 @@
 
   вектор mul со скаляром и дополнительным результатом для dest
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L24777):**
 
   ```lm2
-  math\linear\cglm\vec3_mulsubs(a := input_a; s := input_s; dest := input_dest)
+  math\linear\cglm\vec3_mulsubs(input_a input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -948,10 +948,10 @@
 
   отрицание векторных компонентов
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_negate`](../../docs/core_catalog/bindings/math.lm2#L13338):**
 
   ```lm2
-  math\linear\cglm\vec3_negate(v := input_v)
+  math\linear\cglm\vec3_negate(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -964,10 +964,10 @@
 
   инвертировать компоненты вектора и сохранить результат в dest
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_negate_to`](../../docs/core_catalog/bindings/math.lm2#L13103):**
 
   ```lm2
-  math\linear\cglm\vec3_negate_to(v := input_v; dest := input_dest)
+  math\linear\cglm\vec3_negate_to(input_v input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -982,10 +982,10 @@
 
   **Результат:** норма
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_norm`](../../docs/core_catalog/bindings/math.lm2#L13279):**
 
   ```lm2
-  math\linear\cglm\vec3_norm(v := input_v)
+  math\linear\cglm\vec3_norm(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1000,10 +1000,10 @@
 
   **Результат:** норма * норма
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_norm2`](../../docs/core_catalog/bindings/math.lm2#L13286):**
 
   ```lm2
-  math\linear\cglm\vec3_norm2(v := input_v)
+  math\linear\cglm\vec3_norm2(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1018,10 +1018,10 @@
 
   **Результат:** норма бесконечности
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_norm_inf`](../../docs/core_catalog/bindings/math.lm2#L13294):**
 
   ```lm2
-  math\linear\cglm\vec3_norm_inf(v := input_v)
+  math\linear\cglm\vec3_norm_inf(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1036,10 +1036,10 @@
 
   **Результат:** L1 норма
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_norm_one`](../../docs/core_catalog/bindings/math.lm2#L13303):**
 
   ```lm2
-  math\linear\cglm\vec3_norm_one(v := input_v)
+  math\linear\cglm\vec3_norm_one(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1052,10 +1052,10 @@
 
   нормализовать vec3 и сохранить результат в том же vec
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_normalize`](../../docs/core_catalog/bindings/math.lm2#L13344):**
 
   ```lm2
-  math\linear\cglm\vec3_normalize(v := input_v)
+  math\linear\cglm\vec3_normalize(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1068,10 +1068,10 @@
 
   нормализовать vec3 до dest
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L13110):**
 
   ```lm2
-  math\linear\cglm\vec3_normalize_to(v := input_v; dest := input_dest)
+  math\linear\cglm\vec3_normalize_to(input_v input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1084,10 +1084,10 @@
 
   сделать вектор одним
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_one`](../../docs/core_catalog/bindings/math.lm2#L13350):**
 
   ```lm2
-  math\linear\cglm\vec3_one(v := input_v)
+  math\linear\cglm\vec3_one(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1100,10 +1100,10 @@
 
   возможный ортогональный/перпендикулярный вектор
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_ortho`](../../docs/core_catalog/bindings/math.lm2#L13117):**
 
   ```lm2
-  math\linear\cglm\vec3_ortho(v := input_v; dest := input_dest)
+  math\linear\cglm\vec3_ortho(input_v input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1114,10 +1114,10 @@
 
 - [`math\linear\vec3_print`](../../docs/core_catalog/bindings/math.lm2#L23566)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_print`](../../docs/core_catalog/bindings/math.lm2#L23566):**
 
   ```lm2
-  math\linear\cglm\vec3_print(vec := input_vec; ostream := input_ostream)
+  math\linear\cglm\vec3_print(input_vec input_ostream)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1130,10 +1130,10 @@
 
   проецировать вектор на вектор b
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_proj`](../../docs/core_catalog/bindings/math.lm2#L12733):**
 
   ```lm2
-  math\linear\cglm\vec3_proj(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\vec3_proj(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1146,10 +1146,10 @@
 
   вектор отражения с использованием падающего луча и нормали к поверхности
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_reflect`](../../docs/core_catalog/bindings/math.lm2#L13151):**
 
   ```lm2
-  math\linear\cglm\vec3_reflect(v := input_v; n := input_n; dest := input_dest)
+  math\linear\cglm\vec3_reflect(input_v input_n input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1164,10 +1164,10 @@
 
   **Результат:** true, если происходит рефракция; false, если происходит полное внутреннее отражение.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_refract`](../../docs/core_catalog/bindings/math.lm2#L24477):**
 
   ```lm2
-  math\linear\cglm\vec3_refract(v := input_v; n := input_n; eta := input_eta; dest := input_dest)
+  math\linear\cglm\vec3_refract(input_v input_n input_eta input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1180,10 +1180,10 @@
 
   повернуть vec3 вокруг оси на угол, используя формулу вращения Родригеса
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_rotate`](../../docs/core_catalog/bindings/math.lm2#L24817):**
 
   ```lm2
-  math\linear\cglm\vec3_rotate(v := input_v; angle := input_angle; axis := input_axis)
+  math\linear\cglm\vec3_rotate(input_v input_angle input_axis)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1196,10 +1196,10 @@
 
   применить матрицу вращения к вектору
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_rotate_m3`](../../docs/core_catalog/bindings/math.lm2#L19643):**
 
   ```lm2
-  math\linear\cglm\vec3_rotate_m3(m := input_m; v := input_v; dest := input_dest)
+  math\linear\cglm\vec3_rotate_m3(input_m input_v input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1212,10 +1212,10 @@
 
   применить матрицу вращения к вектору
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_rotate_m4`](../../docs/core_catalog/bindings/math.lm2#L21114):**
 
   ```lm2
-  math\linear\cglm\vec3_rotate_m4(m := input_m; v := input_v; dest := input_dest)
+  math\linear\cglm\vec3_rotate_m4(input_m input_v input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1228,10 +1228,10 @@
 
   умножить/масштабировать вектор vec3 со скаляром: результат = v * s
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_scale`](../../docs/core_catalog/bindings/math.lm2#L24889):**
 
   ```lm2
-  math\linear\cglm\vec3_scale(v := input_v; s := input_s; dest := input_dest)
+  math\linear\cglm\vec3_scale(input_v input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1244,10 +1244,10 @@
 
   сделайте векторный масштаб vec3, как указано: результат = единица (v) * s
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_scale_as`](../../docs/core_catalog/bindings/math.lm2#L24897):**
 
   ```lm2
-  math\linear\cglm\vec3_scale_as(v := input_v; s := input_s; dest := input_dest)
+  math\linear\cglm\vec3_scale_as(input_v input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1260,10 +1260,10 @@
 
   получить знак bit 32 float как +1, -1, 0
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_sign`](../../docs/core_catalog/bindings/math.lm2#L13124):**
 
   ```lm2
-  math\linear\cglm\vec3_sign(v := input_v; dest := input_dest)
+  math\linear\cglm\vec3_sign(input_v input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1276,10 +1276,10 @@
 
   гладкая интерполяция Эрмита между двумя векторами
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L24428):**
 
   ```lm2
-  math\linear\cglm\vec3_smoothinterp(from := input_from; to := input_to; t := input_t; dest := input_dest)
+  math\linear\cglm\vec3_smoothinterp(input_from input_to input_t input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1292,10 +1292,10 @@
 
   гладкая интерполяция Эрмита между двумя векторами (с фиксированием)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L24437):**
 
   ```lm2
-  math\linear\cglm\vec3_smoothinterpc(from := input_from; to := input_to; t := input_t; dest := input_dest)
+  math\linear\cglm\vec3_smoothinterpc(input_from input_to input_t input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1308,10 +1308,10 @@
 
   пороговая function с плавным переходом
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L12947):**
 
   ```lm2
-  math\linear\cglm\vec3_smoothstep(edge0 := input_edge0; edge1 := input_edge1; x := input_x; dest := input_dest)
+  math\linear\cglm\vec3_smoothstep(input_edge0 input_edge1 input_x input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1324,10 +1324,10 @@
 
   пороговая function с плавным переходом (одномерная)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_smoothstep_uni`](../../docs/core_catalog/bindings/math.lm2#L27108):**
 
   ```lm2
-  math\linear\cglm\vec3_smoothstep_uni(edge0 := input_edge0; edge1 := input_edge1; x := input_x; dest := input_dest)
+  math\linear\cglm\vec3_smoothstep_uni(input_edge0 input_edge1 input_x input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1340,10 +1340,10 @@
 
   квадратный корень из каждого элемента вектора
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_sqrt`](../../docs/core_catalog/bindings/math.lm2#L13131):**
 
   ```lm2
-  math\linear\cglm\vec3_sqrt(v := input_v; dest := input_dest)
+  math\linear\cglm\vec3_sqrt(input_v input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1356,10 +1356,10 @@
 
   пороговая function
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_step`](../../docs/core_catalog/bindings/math.lm2#L12967):**
 
   ```lm2
-  math\linear\cglm\vec3_step(edge := input_edge; x := input_x; dest := input_dest)
+  math\linear\cglm\vec3_step(input_edge input_x input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1372,10 +1372,10 @@
 
   пороговое значение с *вектором* в качестве порогового условия: (x <edge[i]) ? 0.0 : 1.0
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_stepr`](../../docs/core_catalog/bindings/math.lm2#L24797):**
 
   ```lm2
-  math\linear\cglm\vec3_stepr(edge := input_edge; x := input_x; dest := input_dest)
+  math\linear\cglm\vec3_stepr(input_edge input_x input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1388,10 +1388,10 @@
 
   пороговое значение каждого элемента вектора со скалярным условием: (x[i] < ребро) ? 0.0 : 1.0
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_steps`](../../docs/core_catalog/bindings/math.lm2#L26893):**
 
   ```lm2
-  math\linear\cglm\vec3_steps(edge := input_edge; x := input_x; dest := input_dest)
+  math\linear\cglm\vec3_steps(input_edge input_x input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1404,10 +1404,10 @@
 
   вычесть вектор b из векторного хранилища результата в dest
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_sub`](../../docs/core_catalog/bindings/math.lm2#L12741):**
 
   ```lm2
-  math\linear\cglm\vec3_sub(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\vec3_sub(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1420,10 +1420,10 @@
 
   под два вектора и добавить результат в dest
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L12749):**
 
   ```lm2
-  math\linear\cglm\vec3_subadd(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\vec3_subadd(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1436,10 +1436,10 @@
 
   вычесть скаляр из вектора v, сохранить результат в dest (d = v - s)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_subs`](../../docs/core_catalog/bindings/math.lm2#L24905):**
 
   ```lm2
-  math\linear\cglm\vec3_subs(v := input_v; s := input_s; dest := input_dest)
+  math\linear\cglm\vec3_subs(input_v input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1452,10 +1452,10 @@
 
   под два вектора и подрезультат к dest
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L12757):**
 
   ```lm2
-  math\linear\cglm\vec3_subsub(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\vec3_subsub(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1468,10 +1468,10 @@
 
   поменять местами два вектора
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_swap`](../../docs/core_catalog/bindings/math.lm2#L12896):**
 
   ```lm2
-  math\linear\cglm\vec3_swap(a := input_a; b := input_b)
+  math\linear\cglm\vec3_swap(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1484,10 +1484,10 @@
 
   Компоненты вектора Swizzle
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_swizzle`](../../docs/core_catalog/bindings/math.lm2#L24969):**
 
   ```lm2
-  math\linear\cglm\vec3_swizzle(v := input_v; mask := input_mask; dest := input_dest)
+  math\linear\cglm\vec3_swizzle(input_v input_mask input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1500,10 +1500,10 @@
 
   сделать вектор нулевым
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec3_zero`](../../docs/core_catalog/bindings/math.lm2#L13356):**
 
   ```lm2
-  math\linear\cglm\vec3_zero(v := input_v)
+  math\linear\cglm\vec3_zero(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1525,10 +1525,10 @@
 
   инициализировать ivec2, используя vec3 или vec4
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec2`](../../docs/core_catalog/bindings/math.lm2#L17847):**
 
   ```lm2
-  math\linear\cglm\ivec2(v := input_v; dest := input_dest)
+  math\linear\cglm\ivec2(input_v input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1541,10 +1541,10 @@
 
   абсолютное значение v
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec2_abs`](../../docs/core_catalog/bindings/math.lm2#L8195):**
 
   ```lm2
-  math\linear\cglm\ivec2_abs(v := input_v; dest := input_dest)
+  math\linear\cglm\ivec2_abs(input_v input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1557,10 +1557,10 @@
 
   добавить вектор [a] к вектору [b] и сохранить результат в [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec2_add`](../../docs/core_catalog/bindings/math.lm2#L7944):**
 
   ```lm2
-  math\linear\cglm\ivec2_add(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec2_add(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1573,10 +1573,10 @@
 
   добавить вектор [a] с вектором [b] и добавить результат в вектор [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L7952):**
 
   ```lm2
-  math\linear\cglm\ivec2_addadd(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec2_addadd(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1589,10 +1589,10 @@
 
   добавить скаляр [s] к вектору [a] и добавить результат к вектору [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec2_addadds`](../../docs/core_catalog/bindings/math.lm2#L16893):**
 
   ```lm2
-  math\linear\cglm\ivec2_addadds(a := input_a; s := input_s; dest := input_dest)
+  math\linear\cglm\ivec2_addadds(input_a input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1605,10 +1605,10 @@
 
   добавить скаляр к вектору [v] и сохранить результат в [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec2_adds`](../../docs/core_catalog/bindings/math.lm2#L16974):**
 
   ```lm2
-  math\linear\cglm\ivec2_adds(v := input_v; s := input_s; dest := input_dest)
+  math\linear\cglm\ivec2_adds(input_v input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1621,10 +1621,10 @@
 
   добавить вектор [a] к вектору [b] и вычесть результат из [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L7960):**
 
   ```lm2
-  math\linear\cglm\ivec2_addsub(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec2_addsub(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1637,10 +1637,10 @@
 
   добавить скаляр [s] к вектору [a] и вычесть результат из [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec2_addsubs`](../../docs/core_catalog/bindings/math.lm2#L16901):**
 
   ```lm2
-  math\linear\cglm\ivec2_addsubs(a := input_a; s := input_s; dest := input_dest)
+  math\linear\cglm\ivec2_addsubs(input_a input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1653,10 +1653,10 @@
 
   зажмите каждый member [v] между minVal и maxVal (включительно)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L17019):**
 
   ```lm2
-  math\linear\cglm\ivec2_clamp(v := input_v; minVal := input_minVal; maxVal := input_maxVal)
+  math\linear\cglm\ivec2_clamp(input_v input_minVal input_maxVal)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1669,10 +1669,10 @@
 
   скопировать все member [a] в [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec2_copy`](../../docs/core_catalog/bindings/math.lm2#L8089):**
 
   ```lm2
-  math\linear\cglm\ivec2_copy(a := input_a; dest := input_dest)
+  math\linear\cglm\ivec2_copy(input_a input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1687,10 +1687,10 @@
 
   **Результат:** Z-компонент векторного произведения
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec2_cross`](../../docs/core_catalog/bindings/math.lm2#L8162):**
 
   ```lm2
-  math\linear\cglm\ivec2_cross(a := input_a; b := input_b)
+  math\linear\cglm\ivec2_cross(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1705,10 +1705,10 @@
 
   **Результат:** расстояние возврата
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec2_distance`](../../docs/core_catalog/bindings/math.lm2#L8131):**
 
   ```lm2
-  math\linear\cglm\ivec2_distance(a := input_a; b := input_b)
+  math\linear\cglm\ivec2_distance(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1723,10 +1723,10 @@
 
   **Результат:** возвращает квадрат расстояния (расстояние * расстояние)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L8170):**
 
   ```lm2
-  math\linear\cglm\ivec2_distance2(a := input_a; b := input_b)
+  math\linear\cglm\ivec2_distance2(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1739,10 +1739,10 @@
 
   вектор div с другим покомпонентным делением: d = a/b
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec2_div`](../../docs/core_catalog/bindings/math.lm2#L7968):**
 
   ```lm2
-  math\linear\cglm\ivec2_div(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec2_div(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1755,10 +1755,10 @@
 
   вектор div со скаляром: d = v/s
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec2_divs`](../../docs/core_catalog/bindings/math.lm2#L16982):**
 
   ```lm2
-  math\linear\cglm\ivec2_divs(v := input_v; s := input_s; dest := input_dest)
+  math\linear\cglm\ivec2_divs(input_v input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1773,10 +1773,10 @@
 
   **Результат:** скалярное произведение
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec2_dot`](../../docs/core_catalog/bindings/math.lm2#L8178):**
 
   ```lm2
-  math\linear\cglm\ivec2_dot(a := input_a; b := input_b)
+  math\linear\cglm\ivec2_dot(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1789,10 +1789,10 @@
 
   проверьте, равен ли вектор значению
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec2_eq`](../../docs/core_catalog/bindings/math.lm2#L16809):**
 
   ```lm2
-  math\linear\cglm\ivec2_eq(v := input_v; val := input_val)
+  math\linear\cglm\ivec2_eq(input_v input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1805,10 +1805,10 @@
 
   проверить, равен ли вектор другому
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L8101):**
 
   ```lm2
-  math\linear\cglm\ivec2_eqv(a := input_a; b := input_b)
+  math\linear\cglm\ivec2_eqv(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1821,10 +1821,10 @@
 
   заполнить вектор указанным значением
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec2_fill`](../../docs/core_catalog/bindings/math.lm2#L16837):**
 
   ```lm2
-  math\linear\cglm\ivec2_fill(v := input_v; val := input_val)
+  math\linear\cglm\ivec2_fill(input_v input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1837,10 +1837,10 @@
 
   добавить максимум вектора [a] и вектора [b] к вектору [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L7976):**
 
   ```lm2
-  math\linear\cglm\ivec2_maxadd(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec2_maxadd(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1853,10 +1853,10 @@
 
   вычесть максимум вектора [a] и вектора [b] из вектора [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L7984):**
 
   ```lm2
-  math\linear\cglm\ivec2_maxsub(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec2_maxsub(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1869,10 +1869,10 @@
 
   установите каждый member dest на большее из векторов a и b
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L7992):**
 
   ```lm2
-  math\linear\cglm\ivec2_maxv(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec2_maxv(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1885,10 +1885,10 @@
 
   добавить минимум вектора [a] и вектора [b] к вектору [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L8000):**
 
   ```lm2
-  math\linear\cglm\ivec2_minadd(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec2_minadd(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1901,10 +1901,10 @@
 
   вычесть минимум вектора [a] и вектора [b] из вектора [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L8008):**
 
   ```lm2
-  math\linear\cglm\ivec2_minsub(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec2_minsub(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1917,10 +1917,10 @@
 
   установите каждый member dest на меньший из векторов a и b
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec2_minv`](../../docs/core_catalog/bindings/math.lm2#L8016):**
 
   ```lm2
-  math\linear\cglm\ivec2_minv(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec2_minv(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1933,10 +1933,10 @@
 
   вектор mod с другим покомпонентным модулем: d = a % b
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec2_mod`](../../docs/core_catalog/bindings/math.lm2#L8024):**
 
   ```lm2
-  math\linear\cglm\ivec2_mod(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec2_mod(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1949,10 +1949,10 @@
 
   умножить вектор [a] на вектор [b] и сохранить результат в [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec2_mul`](../../docs/core_catalog/bindings/math.lm2#L8032):**
 
   ```lm2
-  math\linear\cglm\ivec2_mul(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec2_mul(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1965,10 +1965,10 @@
 
   умножьте вектор [a] на вектор [b] и добавьте результат в [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L8040):**
 
   ```lm2
-  math\linear\cglm\ivec2_muladd(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec2_muladd(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1981,10 +1981,10 @@
 
   умножьте вектор [a] на скаляр [s] и добавьте результат в [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L16909):**
 
   ```lm2
-  math\linear\cglm\ivec2_muladds(a := input_a; s := input_s; dest := input_dest)
+  math\linear\cglm\ivec2_muladds(input_a input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1997,10 +1997,10 @@
 
   умножьте вектор [a] и вектор [b] и вычтите результат из [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L8048):**
 
   ```lm2
-  math\linear\cglm\ivec2_mulsub(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec2_mulsub(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2013,10 +2013,10 @@
 
   умножьте вектор [a] на скаляр [s] и вычтите результат из [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L16917):**
 
   ```lm2
-  math\linear\cglm\ivec2_mulsubs(a := input_a; s := input_s; dest := input_dest)
+  math\linear\cglm\ivec2_mulsubs(input_a input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2029,10 +2029,10 @@
 
   установить все member [v] в одно
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec2_one`](../../docs/core_catalog/bindings/math.lm2#L8214):**
 
   ```lm2
-  math\linear\cglm\ivec2_one(v := input_v)
+  math\linear\cglm\ivec2_one(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2043,10 +2043,10 @@
 
 - [`math\linear\ivec2_print`](../../docs/core_catalog/bindings/math.lm2#L16796)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec2_print`](../../docs/core_catalog/bindings/math.lm2#L16796):**
 
   ```lm2
-  math\linear\cglm\ivec2_print(vec := input_vec; ostream := input_ostream)
+  math\linear\cglm\ivec2_print(input_vec input_ostream)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2059,10 +2059,10 @@
 
   умножить вектор [a] на скаляр s и сохранить результат в [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec2_scale`](../../docs/core_catalog/bindings/math.lm2#L16990):**
 
   ```lm2
-  math\linear\cglm\ivec2_scale(v := input_v; s := input_s; dest := input_dest)
+  math\linear\cglm\ivec2_scale(input_v input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2075,10 +2075,10 @@
 
   вычесть вектор [b] из вектора [a] и сохранить результат в [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec2_sub`](../../docs/core_catalog/bindings/math.lm2#L8056):**
 
   ```lm2
-  math\linear\cglm\ivec2_sub(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec2_sub(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2091,10 +2091,10 @@
 
   вычесть вектор [a] из вектора [b] и добавить результат в [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L8064):**
 
   ```lm2
-  math\linear\cglm\ivec2_subadd(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec2_subadd(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2107,10 +2107,10 @@
 
   вычесть скаляр [s] из вектора [a] и добавить результат в [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec2_subadds`](../../docs/core_catalog/bindings/math.lm2#L16925):**
 
   ```lm2
-  math\linear\cglm\ivec2_subadds(a := input_a; s := input_s; dest := input_dest)
+  math\linear\cglm\ivec2_subadds(input_a input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2123,10 +2123,10 @@
 
   вычесть скаляр s из вектора [v] и сохранить результат в [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec2_subs`](../../docs/core_catalog/bindings/math.lm2#L16998):**
 
   ```lm2
-  math\linear\cglm\ivec2_subs(v := input_v; s := input_s; dest := input_dest)
+  math\linear\cglm\ivec2_subs(input_v input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2139,10 +2139,10 @@
 
   вычесть вектор [a] из вектора [b] и вычесть результат из [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L8072):**
 
   ```lm2
-  math\linear\cglm\ivec2_subsub(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec2_subsub(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2155,10 +2155,10 @@
 
   вычесть скаляр [s] из вектора [a] и вычесть результат из [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec2_subsubs`](../../docs/core_catalog/bindings/math.lm2#L16933):**
 
   ```lm2
-  math\linear\cglm\ivec2_subsubs(a := input_a; s := input_s; dest := input_dest)
+  math\linear\cglm\ivec2_subsubs(input_a input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2171,10 +2171,10 @@
 
   установить все member [v] в ноль
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec2_zero`](../../docs/core_catalog/bindings/math.lm2#L8220):**
 
   ```lm2
-  math\linear\cglm\ivec2_zero(v := input_v)
+  math\linear\cglm\ivec2_zero(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2196,10 +2196,10 @@
 
   инициализировать ivec3 с помощью ivec4
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec3`](../../docs/core_catalog/bindings/math.lm2#L17535):**
 
   ```lm2
-  math\linear\cglm\ivec3(v4 := input_v4; dest := input_dest)
+  math\linear\cglm\ivec3(input_v4 input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2212,10 +2212,10 @@
 
   абсолютное значение v
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec3_abs`](../../docs/core_catalog/bindings/math.lm2#L8768):**
 
   ```lm2
-  math\linear\cglm\ivec3_abs(v := input_v; dest := input_dest)
+  math\linear\cglm\ivec3_abs(input_v input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2228,10 +2228,10 @@
 
   добавить вектор [a] к вектору [b] и сохранить результат в [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec3_add`](../../docs/core_catalog/bindings/math.lm2#L8531):**
 
   ```lm2
-  math\linear\cglm\ivec3_add(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec3_add(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2244,10 +2244,10 @@
 
   добавить вектор [a] с вектором [b] и добавить результат в вектор [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec3_addadd`](../../docs/core_catalog/bindings/math.lm2#L8539):**
 
   ```lm2
-  math\linear\cglm\ivec3_addadd(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec3_addadd(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2260,10 +2260,10 @@
 
   добавить скаляр [s] к вектору [a] и добавить результат к вектору [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec3_addadds`](../../docs/core_catalog/bindings/math.lm2#L17242):**
 
   ```lm2
-  math\linear\cglm\ivec3_addadds(a := input_a; s := input_s; dest := input_dest)
+  math\linear\cglm\ivec3_addadds(input_a input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2276,10 +2276,10 @@
 
   добавить скаляр к вектору [v] и сохранить результат в [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec3_adds`](../../docs/core_catalog/bindings/math.lm2#L17323):**
 
   ```lm2
-  math\linear\cglm\ivec3_adds(v := input_v; s := input_s; dest := input_dest)
+  math\linear\cglm\ivec3_adds(input_v input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2292,10 +2292,10 @@
 
   добавить вектор [a] к вектору [b] и вычесть результат из [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec3_addsub`](../../docs/core_catalog/bindings/math.lm2#L8547):**
 
   ```lm2
-  math\linear\cglm\ivec3_addsub(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec3_addsub(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2308,10 +2308,10 @@
 
   добавить скаляр [s] к вектору [a] и вычесть результат из [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec3_addsubs`](../../docs/core_catalog/bindings/math.lm2#L17250):**
 
   ```lm2
-  math\linear\cglm\ivec3_addsubs(a := input_a; s := input_s; dest := input_dest)
+  math\linear\cglm\ivec3_addsubs(input_a input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2324,10 +2324,10 @@
 
   зажмите каждый member [v] между minVal и maxVal (включительно)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec3_clamp`](../../docs/core_catalog/bindings/math.lm2#L17389):**
 
   ```lm2
-  math\linear\cglm\ivec3_clamp(v := input_v; minVal := input_minVal; maxVal := input_maxVal)
+  math\linear\cglm\ivec3_clamp(input_v input_minVal input_maxVal)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2340,10 +2340,10 @@
 
   скопировать все member [a] в [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec3_copy`](../../docs/core_catalog/bindings/math.lm2#L8676):**
 
   ```lm2
-  math\linear\cglm\ivec3_copy(a := input_a; dest := input_dest)
+  math\linear\cglm\ivec3_copy(input_a input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2358,10 +2358,10 @@
 
   **Результат:** расстояние возврата
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec3_distance`](../../docs/core_catalog/bindings/math.lm2#L8718):**
 
   ```lm2
-  math\linear\cglm\ivec3_distance(a := input_a; b := input_b)
+  math\linear\cglm\ivec3_distance(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2376,10 +2376,10 @@
 
   **Результат:** возвращает квадрат расстояния (расстояние * расстояние)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec3_distance2`](../../docs/core_catalog/bindings/math.lm2#L8743):**
 
   ```lm2
-  math\linear\cglm\ivec3_distance2(a := input_a; b := input_b)
+  math\linear\cglm\ivec3_distance2(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2392,10 +2392,10 @@
 
   вектор div с другим покомпонентным делением: d = a/b
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec3_div`](../../docs/core_catalog/bindings/math.lm2#L8555):**
 
   ```lm2
-  math\linear\cglm\ivec3_div(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec3_div(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2408,10 +2408,10 @@
 
   вектор div со скаляром: d = v/s
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec3_divs`](../../docs/core_catalog/bindings/math.lm2#L17331):**
 
   ```lm2
-  math\linear\cglm\ivec3_divs(v := input_v; s := input_s; dest := input_dest)
+  math\linear\cglm\ivec3_divs(input_v input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2426,10 +2426,10 @@
 
   **Результат:** скалярное произведение
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec3_dot`](../../docs/core_catalog/bindings/math.lm2#L8751):**
 
   ```lm2
-  math\linear\cglm\ivec3_dot(a := input_a; b := input_b)
+  math\linear\cglm\ivec3_dot(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2442,10 +2442,10 @@
 
   проверьте, равен ли вектор значению
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec3_eq`](../../docs/core_catalog/bindings/math.lm2#L17158):**
 
   ```lm2
-  math\linear\cglm\ivec3_eq(v := input_v; val := input_val)
+  math\linear\cglm\ivec3_eq(input_v input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2458,10 +2458,10 @@
 
   проверить, равен ли вектор другому
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec3_eqv`](../../docs/core_catalog/bindings/math.lm2#L8688):**
 
   ```lm2
-  math\linear\cglm\ivec3_eqv(a := input_a; b := input_b)
+  math\linear\cglm\ivec3_eqv(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2474,10 +2474,10 @@
 
   заполнить вектор указанным значением
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec3_fill`](../../docs/core_catalog/bindings/math.lm2#L17186):**
 
   ```lm2
-  math\linear\cglm\ivec3_fill(v := input_v; val := input_val)
+  math\linear\cglm\ivec3_fill(input_v input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2490,10 +2490,10 @@
 
   добавить максимум вектора [a] и вектора [b] к вектору [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec3_maxadd`](../../docs/core_catalog/bindings/math.lm2#L8563):**
 
   ```lm2
-  math\linear\cglm\ivec3_maxadd(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec3_maxadd(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2506,10 +2506,10 @@
 
   вычесть максимум вектора [a] и вектора [b] из вектора [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec3_maxsub`](../../docs/core_catalog/bindings/math.lm2#L8571):**
 
   ```lm2
-  math\linear\cglm\ivec3_maxsub(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec3_maxsub(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2522,10 +2522,10 @@
 
   установите каждый member dest на большее из векторов a и b
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec3_maxv`](../../docs/core_catalog/bindings/math.lm2#L8579):**
 
   ```lm2
-  math\linear\cglm\ivec3_maxv(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec3_maxv(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2538,10 +2538,10 @@
 
   добавить минимум вектора [a] и вектора [b] к вектору [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec3_minadd`](../../docs/core_catalog/bindings/math.lm2#L8587):**
 
   ```lm2
-  math\linear\cglm\ivec3_minadd(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec3_minadd(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2554,10 +2554,10 @@
 
   вычесть минимум вектора [a] и вектора [b] из вектора [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec3_minsub`](../../docs/core_catalog/bindings/math.lm2#L8595):**
 
   ```lm2
-  math\linear\cglm\ivec3_minsub(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec3_minsub(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2570,10 +2570,10 @@
 
   установите каждый member dest на меньший из векторов a и b
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec3_minv`](../../docs/core_catalog/bindings/math.lm2#L8603):**
 
   ```lm2
-  math\linear\cglm\ivec3_minv(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec3_minv(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2586,10 +2586,10 @@
 
   Поэлементная операция по модулю над векторами ivec3: dest = a % b
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec3_mod`](../../docs/core_catalog/bindings/math.lm2#L8611):**
 
   ```lm2
-  math\linear\cglm\ivec3_mod(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec3_mod(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2602,10 +2602,10 @@
 
   умножить вектор [a] на вектор [b] и сохранить результат в [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec3_mul`](../../docs/core_catalog/bindings/math.lm2#L8619):**
 
   ```lm2
-  math\linear\cglm\ivec3_mul(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec3_mul(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2618,10 +2618,10 @@
 
   умножьте вектор [a] на вектор [b] и добавьте результат в [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec3_muladd`](../../docs/core_catalog/bindings/math.lm2#L8627):**
 
   ```lm2
-  math\linear\cglm\ivec3_muladd(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec3_muladd(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2634,10 +2634,10 @@
 
   умножьте вектор [a] на скаляр [s] и добавьте результат в [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec3_muladds`](../../docs/core_catalog/bindings/math.lm2#L17258):**
 
   ```lm2
-  math\linear\cglm\ivec3_muladds(a := input_a; s := input_s; dest := input_dest)
+  math\linear\cglm\ivec3_muladds(input_a input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2650,10 +2650,10 @@
 
   умножьте вектор [a] и вектор [b] и вычтите результат из [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec3_mulsub`](../../docs/core_catalog/bindings/math.lm2#L8635):**
 
   ```lm2
-  math\linear\cglm\ivec3_mulsub(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec3_mulsub(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2666,10 +2666,10 @@
 
   умножьте вектор [a] на скаляр [s] и вычтите результат из [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec3_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L17266):**
 
   ```lm2
-  math\linear\cglm\ivec3_mulsubs(a := input_a; s := input_s; dest := input_dest)
+  math\linear\cglm\ivec3_mulsubs(input_a input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2684,10 +2684,10 @@
 
   **Результат:** норма
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec3_norm`](../../docs/core_catalog/bindings/math.lm2#L8789):**
 
   ```lm2
-  math\linear\cglm\ivec3_norm(v := input_v)
+  math\linear\cglm\ivec3_norm(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2702,10 +2702,10 @@
 
   **Результат:** норма * норма
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec3_norm2`](../../docs/core_catalog/bindings/math.lm2#L8796):**
 
   ```lm2
-  math\linear\cglm\ivec3_norm2(v := input_v)
+  math\linear\cglm\ivec3_norm2(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2718,10 +2718,10 @@
 
   установить все member [v] в одно
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec3_one`](../../docs/core_catalog/bindings/math.lm2#L8815):**
 
   ```lm2
-  math\linear\cglm\ivec3_one(v := input_v)
+  math\linear\cglm\ivec3_one(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2732,10 +2732,10 @@
 
 - [`math\linear\ivec3_print`](../../docs/core_catalog/bindings/math.lm2#L17145)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec3_print`](../../docs/core_catalog/bindings/math.lm2#L17145):**
 
   ```lm2
-  math\linear\cglm\ivec3_print(vec := input_vec; ostream := input_ostream)
+  math\linear\cglm\ivec3_print(input_vec input_ostream)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2748,10 +2748,10 @@
 
   умножить вектор [a] на скаляр s и сохранить результат в [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec3_scale`](../../docs/core_catalog/bindings/math.lm2#L17339):**
 
   ```lm2
-  math\linear\cglm\ivec3_scale(v := input_v; s := input_s; dest := input_dest)
+  math\linear\cglm\ivec3_scale(input_v input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2764,10 +2764,10 @@
 
   вычесть вектор [b] из вектора [a] и сохранить результат в [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec3_sub`](../../docs/core_catalog/bindings/math.lm2#L8643):**
 
   ```lm2
-  math\linear\cglm\ivec3_sub(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec3_sub(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2780,10 +2780,10 @@
 
   вычесть вектор [a] из вектора [b] и добавить результат в [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L8651):**
 
   ```lm2
-  math\linear\cglm\ivec3_subadd(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec3_subadd(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2796,10 +2796,10 @@
 
   вычесть скаляр [s] из вектора [a] и добавить результат в [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec3_subadds`](../../docs/core_catalog/bindings/math.lm2#L17274):**
 
   ```lm2
-  math\linear\cglm\ivec3_subadds(a := input_a; s := input_s; dest := input_dest)
+  math\linear\cglm\ivec3_subadds(input_a input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2812,10 +2812,10 @@
 
   вычесть скаляр s из вектора [v] и сохранить результат в [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec3_subs`](../../docs/core_catalog/bindings/math.lm2#L17347):**
 
   ```lm2
-  math\linear\cglm\ivec3_subs(v := input_v; s := input_s; dest := input_dest)
+  math\linear\cglm\ivec3_subs(input_v input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2828,10 +2828,10 @@
 
   вычесть вектор [a] из вектора [b] и вычесть результат из [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L8659):**
 
   ```lm2
-  math\linear\cglm\ivec3_subsub(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec3_subsub(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2844,10 +2844,10 @@
 
   вычесть скаляр [s] из вектора [a] и вычесть результат из [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec3_subsubs`](../../docs/core_catalog/bindings/math.lm2#L17282):**
 
   ```lm2
-  math\linear\cglm\ivec3_subsubs(a := input_a; s := input_s; dest := input_dest)
+  math\linear\cglm\ivec3_subsubs(input_a input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2860,10 +2860,10 @@
 
   установить все member [v] в ноль
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec3_zero`](../../docs/core_catalog/bindings/math.lm2#L8821):**
 
   ```lm2
-  math\linear\cglm\ivec3_zero(v := input_v)
+  math\linear\cglm\ivec3_zero(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2885,10 +2885,10 @@
 
   инициализировать ivec4 с помощью ivec3
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec4`](../../docs/core_catalog/bindings/math.lm2#L17368):**
 
   ```lm2
-  math\linear\cglm\ivec4(v3 := input_v3; last := input_last; dest := input_dest)
+  math\linear\cglm\ivec4(input_v3 input_last input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2901,10 +2901,10 @@
 
   абсолютное значение v
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec4_abs`](../../docs/core_catalog/bindings/math.lm2#L9310):**
 
   ```lm2
-  math\linear\cglm\ivec4_abs(v := input_v; dest := input_dest)
+  math\linear\cglm\ivec4_abs(input_v input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2917,10 +2917,10 @@
 
   добавить вектор [a] к вектору [b] и сохранить результат в [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec4_add`](../../docs/core_catalog/bindings/math.lm2#L9126):**
 
   ```lm2
-  math\linear\cglm\ivec4_add(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec4_add(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2933,10 +2933,10 @@
 
   добавить вектор [a] с вектором [b] и добавить результат в вектор [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L9134):**
 
   ```lm2
-  math\linear\cglm\ivec4_addadd(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec4_addadd(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2949,10 +2949,10 @@
 
   добавить скаляр [s] к вектору [a] и добавить результат к вектору [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec4_addadds`](../../docs/core_catalog/bindings/math.lm2#L17602):**
 
   ```lm2
-  math\linear\cglm\ivec4_addadds(a := input_a; s := input_s; dest := input_dest)
+  math\linear\cglm\ivec4_addadds(input_a input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2965,10 +2965,10 @@
 
   добавить скаляр к вектору [v] и сохранить результат в [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec4_adds`](../../docs/core_catalog/bindings/math.lm2#L17676):**
 
   ```lm2
-  math\linear\cglm\ivec4_adds(v := input_v; s := input_s; dest := input_dest)
+  math\linear\cglm\ivec4_adds(input_v input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2981,10 +2981,10 @@
 
   добавить вектор [a] к вектору [b] и вычесть результат из [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L9142):**
 
   ```lm2
-  math\linear\cglm\ivec4_addsub(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec4_addsub(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2997,10 +2997,10 @@
 
   добавить скаляр [s] к вектору [a] и вычесть результат из [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec4_addsubs`](../../docs/core_catalog/bindings/math.lm2#L17610):**
 
   ```lm2
-  math\linear\cglm\ivec4_addsubs(a := input_a; s := input_s; dest := input_dest)
+  math\linear\cglm\ivec4_addsubs(input_a input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3013,10 +3013,10 @@
 
   зажмите каждый member [v] между minVal и maxVal (включительно)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L17713):**
 
   ```lm2
-  math\linear\cglm\ivec4_clamp(v := input_v; minVal := input_minVal; maxVal := input_maxVal)
+  math\linear\cglm\ivec4_clamp(input_v input_minVal input_maxVal)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3029,10 +3029,10 @@
 
   скопировать все member [a] в [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec4_copy`](../../docs/core_catalog/bindings/math.lm2#L9255):**
 
   ```lm2
-  math\linear\cglm\ivec4_copy(a := input_a; dest := input_dest)
+  math\linear\cglm\ivec4_copy(input_a input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3047,10 +3047,10 @@
 
   **Результат:** расстояние возврата
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec4_distance`](../../docs/core_catalog/bindings/math.lm2#L9274):**
 
   ```lm2
-  math\linear\cglm\ivec4_distance(a := input_a; b := input_b)
+  math\linear\cglm\ivec4_distance(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3065,10 +3065,10 @@
 
   **Результат:** возвращает квадрат расстояния (расстояние * расстояние)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L9293):**
 
   ```lm2
-  math\linear\cglm\ivec4_distance2(a := input_a; b := input_b)
+  math\linear\cglm\ivec4_distance2(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3081,10 +3081,10 @@
 
   добавить максимум вектора [a] и вектора [b] к вектору [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec4_maxadd`](../../docs/core_catalog/bindings/math.lm2#L9150):**
 
   ```lm2
-  math\linear\cglm\ivec4_maxadd(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec4_maxadd(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3097,10 +3097,10 @@
 
   вычесть максимум вектора [a] и вектора [b] из вектора [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec4_maxsub`](../../docs/core_catalog/bindings/math.lm2#L9158):**
 
   ```lm2
-  math\linear\cglm\ivec4_maxsub(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec4_maxsub(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3113,10 +3113,10 @@
 
   установите каждый member dest на большее из векторов a и b
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec4_maxv`](../../docs/core_catalog/bindings/math.lm2#L9166):**
 
   ```lm2
-  math\linear\cglm\ivec4_maxv(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec4_maxv(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3129,10 +3129,10 @@
 
   добавить минимум вектора [a] и вектора [b] к вектору [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec4_minadd`](../../docs/core_catalog/bindings/math.lm2#L9174):**
 
   ```lm2
-  math\linear\cglm\ivec4_minadd(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec4_minadd(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3145,10 +3145,10 @@
 
   вычесть минимум вектора [a] и вектора [b] из вектора [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec4_minsub`](../../docs/core_catalog/bindings/math.lm2#L9182):**
 
   ```lm2
-  math\linear\cglm\ivec4_minsub(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec4_minsub(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3161,10 +3161,10 @@
 
   установите каждый member dest на меньший из векторов a и b
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec4_minv`](../../docs/core_catalog/bindings/math.lm2#L9190):**
 
   ```lm2
-  math\linear\cglm\ivec4_minv(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec4_minv(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3177,10 +3177,10 @@
 
   умножить вектор [a] на вектор [b] и сохранить результат в [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec4_mul`](../../docs/core_catalog/bindings/math.lm2#L9198):**
 
   ```lm2
-  math\linear\cglm\ivec4_mul(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec4_mul(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3193,10 +3193,10 @@
 
   умножьте вектор [a] на вектор [b] и добавьте результат в [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec4_muladd`](../../docs/core_catalog/bindings/math.lm2#L9206):**
 
   ```lm2
-  math\linear\cglm\ivec4_muladd(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec4_muladd(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3209,10 +3209,10 @@
 
   умножьте вектор [a] на скаляр [s] и добавьте результат в [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec4_muladds`](../../docs/core_catalog/bindings/math.lm2#L17618):**
 
   ```lm2
-  math\linear\cglm\ivec4_muladds(a := input_a; s := input_s; dest := input_dest)
+  math\linear\cglm\ivec4_muladds(input_a input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3225,10 +3225,10 @@
 
   умножьте вектор [a] и вектор [b] и вычтите результат из [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec4_mulsub`](../../docs/core_catalog/bindings/math.lm2#L9214):**
 
   ```lm2
-  math\linear\cglm\ivec4_mulsub(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec4_mulsub(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3241,10 +3241,10 @@
 
   умножьте вектор [a] на скаляр [s] и вычтите результат из [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec4_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L17626):**
 
   ```lm2
-  math\linear\cglm\ivec4_mulsubs(a := input_a; s := input_s; dest := input_dest)
+  math\linear\cglm\ivec4_mulsubs(input_a input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3257,10 +3257,10 @@
 
   установить все member [v] в одно
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec4_one`](../../docs/core_catalog/bindings/math.lm2#L9329):**
 
   ```lm2
-  math\linear\cglm\ivec4_one(v := input_v)
+  math\linear\cglm\ivec4_one(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3271,10 +3271,10 @@
 
 - [`math\linear\ivec4_print`](../../docs/core_catalog/bindings/math.lm2#L17546)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec4_print`](../../docs/core_catalog/bindings/math.lm2#L17546):**
 
   ```lm2
-  math\linear\cglm\ivec4_print(vec := input_vec; ostream := input_ostream)
+  math\linear\cglm\ivec4_print(input_vec input_ostream)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3287,10 +3287,10 @@
 
   умножить вектор [a] на скаляр s и сохранить результат в [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec4_scale`](../../docs/core_catalog/bindings/math.lm2#L17684):**
 
   ```lm2
-  math\linear\cglm\ivec4_scale(v := input_v; s := input_s; dest := input_dest)
+  math\linear\cglm\ivec4_scale(input_v input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3303,10 +3303,10 @@
 
   вычесть вектор [b] из вектора [a] и сохранить результат в [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec4_sub`](../../docs/core_catalog/bindings/math.lm2#L9222):**
 
   ```lm2
-  math\linear\cglm\ivec4_sub(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec4_sub(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3319,10 +3319,10 @@
 
   вычесть вектор [a] из вектора [b] и добавить результат в [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec4_subadd`](../../docs/core_catalog/bindings/math.lm2#L9230):**
 
   ```lm2
-  math\linear\cglm\ivec4_subadd(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec4_subadd(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3335,10 +3335,10 @@
 
   вычесть скаляр [s] из вектора [a] и добавить результат в [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec4_subadds`](../../docs/core_catalog/bindings/math.lm2#L17634):**
 
   ```lm2
-  math\linear\cglm\ivec4_subadds(a := input_a; s := input_s; dest := input_dest)
+  math\linear\cglm\ivec4_subadds(input_a input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3351,10 +3351,10 @@
 
   вычесть скаляр s из вектора [v] и сохранить результат в [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec4_subs`](../../docs/core_catalog/bindings/math.lm2#L17692):**
 
   ```lm2
-  math\linear\cglm\ivec4_subs(v := input_v; s := input_s; dest := input_dest)
+  math\linear\cglm\ivec4_subs(input_v input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3367,10 +3367,10 @@
 
   вычесть вектор [a] из вектора [b] и вычесть результат из [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec4_subsub`](../../docs/core_catalog/bindings/math.lm2#L9238):**
 
   ```lm2
-  math\linear\cglm\ivec4_subsub(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\ivec4_subsub(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3383,10 +3383,10 @@
 
   вычесть скаляр [s] из вектора [a] и вычесть результат из [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec4_subsubs`](../../docs/core_catalog/bindings/math.lm2#L17642):**
 
   ```lm2
-  math\linear\cglm\ivec4_subsubs(a := input_a; s := input_s; dest := input_dest)
+  math\linear\cglm\ivec4_subsubs(input_a input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3399,10 +3399,10 @@
 
   установить все member [v] в ноль
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ivec4_zero`](../../docs/core_catalog/bindings/math.lm2#L9335):**
 
   ```lm2
-  math\linear\cglm\ivec4_zero(v := input_v)
+  math\linear\cglm\ivec4_zero(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3429,10 +3429,10 @@
 
   **Результат:** значение шума Перлина
 
-  **Форма вызова:**
+  **Форма вызова [`glm_perlin_vec2`](../../docs/core_catalog/bindings/math.lm2#L11901):**
 
   ```lm2
-  math\linear\cglm\perlin_vec2(point := input_point)
+  math\linear\cglm\perlin_vec2(input_point)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3445,10 +3445,10 @@
 
   инициализировать vec2, используя другой вектор
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2`](../../docs/core_catalog/bindings/math.lm2#L17829):**
 
   ```lm2
-  math\linear\cglm\vec2(v := input_v; dest := input_dest)
+  math\linear\cglm\vec2(input_v input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3461,10 +3461,10 @@
 
   абсолютное значение v
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_abs`](../../docs/core_catalog/bindings/math.lm2#L11942):**
 
   ```lm2
-  math\linear\cglm\vec2_abs(v := input_v; dest := input_dest)
+  math\linear\cglm\vec2_abs(input_v input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3477,10 +3477,10 @@
 
   добавить вектор в вектор b, сохранить результат в dest
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_add`](../../docs/core_catalog/bindings/math.lm2#L11583):**
 
   ```lm2
-  math\linear\cglm\vec2_add(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\vec2_add(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3493,10 +3493,10 @@
 
   добавить два вектора и добавить результат к сумме
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L11591):**
 
   ```lm2
-  math\linear\cglm\vec2_addadd(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\vec2_addadd(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3509,10 +3509,10 @@
 
   добавить скаляр к вектору v, сохранить результат в dest (d = v + s)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_adds`](../../docs/core_catalog/bindings/math.lm2#L23249):**
 
   ```lm2
-  math\linear\cglm\vec2_adds(v := input_v; s := input_s; dest := input_dest)
+  math\linear\cglm\vec2_adds(input_v input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3525,10 +3525,10 @@
 
   добавить два вектора и дополнительный результат в dest
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L11599):**
 
   ```lm2
-  math\linear\cglm\vec2_addsub(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\vec2_addsub(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3541,10 +3541,10 @@
 
   найти центральную точку двух векторов
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_center`](../../docs/core_catalog/bindings/math.lm2#L11607):**
 
   ```lm2
-  math\linear\cglm\vec2_center(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\vec2_center(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3557,10 +3557,10 @@
 
   зафиксировать отдельные элементы вектора между минимальным и максимальным значениями
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L23310):**
 
   ```lm2
-  math\linear\cglm\vec2_clamp(v := input_v; minval := input_minval; maxval := input_maxval)
+  math\linear\cglm\vec2_clamp(input_v input_minval input_maxval)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3573,10 +3573,10 @@
 
   рассматривайте вектор как комплексное число и сопрягайте его как таковое.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_complex_conjugate`](../../docs/core_catalog/bindings/math.lm2#L11750):**
 
   ```lm2
-  math\linear\cglm\vec2_complex_conjugate(a := input_a; dest := input_dest)
+  math\linear\cglm\vec2_complex_conjugate(input_a input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3589,10 +3589,10 @@
 
   рассматривать векторы как комплексные числа и делить их как таковые.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_complex_div`](../../docs/core_catalog/bindings/math.lm2#L11615):**
 
   ```lm2
-  math\linear\cglm\vec2_complex_div(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\vec2_complex_div(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3605,10 +3605,10 @@
 
   относитесь к векторам как к комплексным числам и умножайте их как таковые.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_complex_mul`](../../docs/core_catalog/bindings/math.lm2#L11623):**
 
   ```lm2
-  math\linear\cglm\vec2_complex_mul(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\vec2_complex_mul(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3621,10 +3621,10 @@
 
   скопировать все member [a] в [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_copy`](../../docs/core_catalog/bindings/math.lm2#L11757):**
 
   ```lm2
-  math\linear\cglm\vec2_copy(a := input_a; dest := input_dest)
+  math\linear\cglm\vec2_copy(input_a input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3639,10 +3639,10 @@
 
   **Результат:** Z-компонент векторного произведения
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_cross`](../../docs/core_catalog/bindings/math.lm2#L11824):**
 
   ```lm2
-  math\linear\cglm\vec2_cross(a := input_a; b := input_b)
+  math\linear\cglm\vec2_cross(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3657,10 +3657,10 @@
 
   **Результат:** расстояние возврата
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_distance`](../../docs/core_catalog/bindings/math.lm2#L11832):**
 
   ```lm2
-  math\linear\cglm\vec2_distance(a := input_a; b := input_b)
+  math\linear\cglm\vec2_distance(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3675,10 +3675,10 @@
 
   **Результат:** возвращает квадрат расстояния (расстояние * расстояние)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L11840):**
 
   ```lm2
-  math\linear\cglm\vec2_distance2(a := input_a; b := input_b)
+  math\linear\cglm\vec2_distance2(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3691,10 +3691,10 @@
 
   вектор div с другим покомпонентным делением: d = a/b
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_div`](../../docs/core_catalog/bindings/math.lm2#L11631):**
 
   ```lm2
-  math\linear\cglm\vec2_div(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\vec2_div(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3707,10 +3707,10 @@
 
   вектор div со скаляром: d = v/s
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_divs`](../../docs/core_catalog/bindings/math.lm2#L23257):**
 
   ```lm2
-  math\linear\cglm\vec2_divs(v := input_v; s := input_s; dest := input_dest)
+  math\linear\cglm\vec2_divs(input_v input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3725,10 +3725,10 @@
 
   **Результат:** скалярное произведение
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_dot`](../../docs/core_catalog/bindings/math.lm2#L11848):**
 
   ```lm2
-  math\linear\cglm\vec2_dot(a := input_a; b := input_b)
+  math\linear\cglm\vec2_dot(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3741,10 +3741,10 @@
 
   проверьте, равен ли вектор значению (без эпсилон)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_eq`](../../docs/core_catalog/bindings/math.lm2#L23083):**
 
   ```lm2
-  math\linear\cglm\vec2_eq(v := input_v; val := input_val)
+  math\linear\cglm\vec2_eq(input_v input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3757,10 +3757,10 @@
 
   проверить, равны ли member вектора (без эпсилона)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_eq_all`](../../docs/core_catalog/bindings/math.lm2#L12014):**
 
   ```lm2
-  math\linear\cglm\vec2_eq_all(v := input_v)
+  math\linear\cglm\vec2_eq_all(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3773,10 +3773,10 @@
 
   проверьте, равен ли вектор значению (с эпсилоном)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L23090):**
 
   ```lm2
-  math\linear\cglm\vec2_eq_eps(v := input_v; val := input_val)
+  math\linear\cglm\vec2_eq_eps(input_v input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3789,10 +3789,10 @@
 
   проверить, равен ли вектор другому (без эпсилона)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L11769):**
 
   ```lm2
-  math\linear\cglm\vec2_eqv(a := input_a; b := input_b)
+  math\linear\cglm\vec2_eqv(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3805,10 +3805,10 @@
 
   проверьте, равен ли вектор другому (с эпсилоном)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L11776):**
 
   ```lm2
-  math\linear\cglm\vec2_eqv_eps(a := input_a; b := input_b)
+  math\linear\cglm\vec2_eqv_eps(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3821,10 +3821,10 @@
 
   заполнить вектор указанным значением
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_fill`](../../docs/core_catalog/bindings/math.lm2#L23118):**
 
   ```lm2
-  math\linear\cglm\vec2_fill(v := input_v; val := input_val)
+  math\linear\cglm\vec2_fill(input_v input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3837,10 +3837,10 @@
 
   пол каждого векторного элемента
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_floor`](../../docs/core_catalog/bindings/math.lm2#L11949):**
 
   ```lm2
-  math\linear\cglm\vec2_floor(v := input_v; dest := input_dest)
+  math\linear\cglm\vec2_floor(input_v input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3853,10 +3853,10 @@
 
   дробная часть каждого элемента вектора
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_fract`](../../docs/core_catalog/bindings/math.lm2#L11956):**
 
   ```lm2
-  math\linear\cglm\vec2_fract(v := input_v; dest := input_dest)
+  math\linear\cglm\vec2_fract(input_v input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3869,10 +3869,10 @@
 
   проверьте, является ли один из элементов INFINITY, вы должны использовать его только в режиме DEBUG или при очень критических утверждениях.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_isinf`](../../docs/core_catalog/bindings/math.lm2#L12020):**
 
   ```lm2
-  math\linear\cglm\vec2_isinf(v := input_v)
+  math\linear\cglm\vec2_isinf(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3885,10 +3885,10 @@
 
   проверьте, является ли один из элементов NaN (а не числом), вы должны использовать это только в режиме DEBUG или в очень критических утверждениях
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_isnan`](../../docs/core_catalog/bindings/math.lm2#L12026):**
 
   ```lm2
-  math\linear\cglm\vec2_isnan(v := input_v)
+  math\linear\cglm\vec2_isnan(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3901,10 +3901,10 @@
 
   проверьте, все ли элементы действительны. Номер следует использовать только в режиме DEBUG или при очень критических утверждениях.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_isvalid`](../../docs/core_catalog/bindings/math.lm2#L12032):**
 
   ```lm2
-  math\linear\cglm\vec2_isvalid(v := input_v)
+  math\linear\cglm\vec2_isvalid(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3917,10 +3917,10 @@
 
   линейная интерполяция между двумя векторами
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_lerp`](../../docs/core_catalog/bindings/math.lm2#L23038):**
 
   ```lm2
-  math\linear\cglm\vec2_lerp(from := input_from; to := input_to; t := input_t; dest := input_dest)
+  math\linear\cglm\vec2_lerp(input_from input_to input_t input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3933,10 +3933,10 @@
 
   Создать двумерный вектор из pointer
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_make`](../../docs/core_catalog/bindings/math.lm2#L18225):**
 
   ```lm2
-  math\linear\cglm\vec2_make(src := input_src; dest := input_dest)
+  math\linear\cglm\vec2_make(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3949,10 +3949,10 @@
 
   максимальное значение вектора
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_max`](../../docs/core_catalog/bindings/math.lm2#L12052):**
 
   ```lm2
-  math\linear\cglm\vec2_max(v := input_v)
+  math\linear\cglm\vec2_max(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3965,10 +3965,10 @@
 
   добавить максимум два вектора в результат/назначение
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L11639):**
 
   ```lm2
-  math\linear\cglm\vec2_maxadd(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\vec2_maxadd(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3981,10 +3981,10 @@
 
   субмакс. из двух векторов для результата/назначения
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L11647):**
 
   ```lm2
-  math\linear\cglm\vec2_maxsub(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\vec2_maxsub(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3997,10 +3997,10 @@
 
   максимальные значения векторов
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L11655):**
 
   ```lm2
-  math\linear\cglm\vec2_maxv(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\vec2_maxv(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4013,10 +4013,10 @@
 
   минимальное значение вектора
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_min`](../../docs/core_catalog/bindings/math.lm2#L12058):**
 
   ```lm2
-  math\linear\cglm\vec2_min(v := input_v)
+  math\linear\cglm\vec2_min(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4029,10 +4029,10 @@
 
   добавить минимум двух векторов в результат/назначение
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L11663):**
 
   ```lm2
-  math\linear\cglm\vec2_minadd(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\vec2_minadd(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4045,10 +4045,10 @@
 
   субминимум двух векторов для результата/назначения
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L11671):**
 
   ```lm2
-  math\linear\cglm\vec2_minsub(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\vec2_minsub(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4061,10 +4061,10 @@
 
   минимальные значения векторов
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_minv`](../../docs/core_catalog/bindings/math.lm2#L11679):**
 
   ```lm2
-  math\linear\cglm\vec2_minv(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\vec2_minv(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4077,10 +4077,10 @@
 
   mod каждого элемента вектора, результат записывается в dest (dest = v % s)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_mods`](../../docs/core_catalog/bindings/math.lm2#L23265):**
 
   ```lm2
-  math\linear\cglm\vec2_mods(v := input_v; s := input_s; dest := input_dest)
+  math\linear\cglm\vec2_mods(input_v input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4093,10 +4093,10 @@
 
   умножить два вектора (покомпонентное умножение)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_mul`](../../docs/core_catalog/bindings/math.lm2#L11687):**
 
   ```lm2
-  math\linear\cglm\vec2_mul(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\vec2_mul(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4109,10 +4109,10 @@
 
   mul двух векторов и добавить результат в dest
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L11695):**
 
   ```lm2
-  math\linear\cglm\vec2_muladd(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\vec2_muladd(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4125,10 +4125,10 @@
 
   вектор mul со скаляром и добавить результат к сумме
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L23146):**
 
   ```lm2
-  math\linear\cglm\vec2_muladds(a := input_a; s := input_s; dest := input_dest)
+  math\linear\cglm\vec2_muladds(input_a input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4141,10 +4141,10 @@
 
   mul двух векторов и дополнительный результат в dest
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L11703):**
 
   ```lm2
-  math\linear\cglm\vec2_mulsub(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\vec2_mulsub(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4157,10 +4157,10 @@
 
   вектор mul со скаляром и дополнительным результатом для суммирования
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L23154):**
 
   ```lm2
-  math\linear\cglm\vec2_mulsubs(a := input_a; s := input_s; dest := input_dest)
+  math\linear\cglm\vec2_mulsubs(input_a input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4173,10 +4173,10 @@
 
   отрицание векторных компонентов
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_negate`](../../docs/core_catalog/bindings/math.lm2#L12094):**
 
   ```lm2
-  math\linear\cglm\vec2_negate(v := input_v)
+  math\linear\cglm\vec2_negate(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4189,10 +4189,10 @@
 
   инвертировать компоненты вектора и сохранить результат в dest
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_negate_to`](../../docs/core_catalog/bindings/math.lm2#L11963):**
 
   ```lm2
-  math\linear\cglm\vec2_negate_to(v := input_v; dest := input_dest)
+  math\linear\cglm\vec2_negate_to(input_v input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4207,10 +4207,10 @@
 
   **Результат:** норма
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_norm`](../../docs/core_catalog/bindings/math.lm2#L12123):**
 
   ```lm2
-  math\linear\cglm\vec2_norm(vec := input_vec)
+  math\linear\cglm\vec2_norm(input_vec)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4225,10 +4225,10 @@
 
   **Результат:** норма * норма
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_norm2`](../../docs/core_catalog/bindings/math.lm2#L12065):**
 
   ```lm2
-  math\linear\cglm\vec2_norm2(v := input_v)
+  math\linear\cglm\vec2_norm2(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4241,10 +4241,10 @@
 
   нормализовать вектор и сохранить результат в том же векторе
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_normalize`](../../docs/core_catalog/bindings/math.lm2#L12100):**
 
   ```lm2
-  math\linear\cglm\vec2_normalize(v := input_v)
+  math\linear\cglm\vec2_normalize(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4257,10 +4257,10 @@
 
   нормализовать вектор до dest
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L11970):**
 
   ```lm2
-  math\linear\cglm\vec2_normalize_to(v := input_v; dest := input_dest)
+  math\linear\cglm\vec2_normalize_to(input_v input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4273,10 +4273,10 @@
 
   сделать вектор одним
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_one`](../../docs/core_catalog/bindings/math.lm2#L12106):**
 
   ```lm2
-  math\linear\cglm\vec2_one(v := input_v)
+  math\linear\cglm\vec2_one(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4287,10 +4287,10 @@
 
 - [`math\linear\vec2_print`](../../docs/core_catalog/bindings/math.lm2#L22967)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_print`](../../docs/core_catalog/bindings/math.lm2#L22967):**
 
   ```lm2
-  math\linear\cglm\vec2_print(vec := input_vec; ostream := input_ostream)
+  math\linear\cglm\vec2_print(input_vec input_ostream)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4303,10 +4303,10 @@
 
   вектор отражения с использованием падающего луча и нормали к поверхности
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_reflect`](../../docs/core_catalog/bindings/math.lm2#L12004):**
 
   ```lm2
-  math\linear\cglm\vec2_reflect(v := input_v; n := input_n; dest := input_dest)
+  math\linear\cglm\vec2_reflect(input_v input_n input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4321,10 +4321,10 @@
 
   **Результат:** true, если происходит рефракция; false, если происходит полное внутреннее отражение.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_refract`](../../docs/core_catalog/bindings/math.lm2#L23055):**
 
   ```lm2
-  math\linear\cglm\vec2_refract(v := input_v; n := input_n; eta := input_eta; dest := input_dest)
+  math\linear\cglm\vec2_refract(input_v input_n input_eta input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4337,10 +4337,10 @@
 
   повернуть vec2 вокруг начала координат на угол (CCW: против часовой стрелки)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_rotate`](../../docs/core_catalog/bindings/math.lm2#L23194):**
 
   ```lm2
-  math\linear\cglm\vec2_rotate(v := input_v; angle := input_angle; dest := input_dest)
+  math\linear\cglm\vec2_rotate(input_v input_angle input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4353,10 +4353,10 @@
 
   вектор умножения/масштабирования со скаляром: результат = v * s
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_scale`](../../docs/core_catalog/bindings/math.lm2#L23273):**
 
   ```lm2
-  math\linear\cglm\vec2_scale(v := input_v; s := input_s; dest := input_dest)
+  math\linear\cglm\vec2_scale(input_v input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4369,10 +4369,10 @@
 
   масштабировать как указанный вектор: результат = единица (v) * с
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_scale_as`](../../docs/core_catalog/bindings/math.lm2#L23281):**
 
   ```lm2
-  math\linear\cglm\vec2_scale_as(v := input_v; s := input_s; dest := input_dest)
+  math\linear\cglm\vec2_scale_as(input_v input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4385,10 +4385,10 @@
 
   получить знак bit 32 float как +1, -1, 0
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_sign`](../../docs/core_catalog/bindings/math.lm2#L11977):**
 
   ```lm2
-  math\linear\cglm\vec2_sign(v := input_v; dest := input_dest)
+  math\linear\cglm\vec2_sign(input_v input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4401,10 +4401,10 @@
 
   квадратный корень из каждого элемента вектора
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_sqrt`](../../docs/core_catalog/bindings/math.lm2#L11984):**
 
   ```lm2
-  math\linear\cglm\vec2_sqrt(v := input_v; dest := input_dest)
+  math\linear\cglm\vec2_sqrt(input_v input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4417,10 +4417,10 @@
 
   пороговая function
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_step`](../../docs/core_catalog/bindings/math.lm2#L11885):**
 
   ```lm2
-  math\linear\cglm\vec2_step(edge := input_edge; x := input_x; dest := input_dest)
+  math\linear\cglm\vec2_step(input_edge input_x input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4433,10 +4433,10 @@
 
   пороговое значение с *вектором* в качестве порогового условия: (x <edge[i]) ? 0.0 : 1.0
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_stepr`](../../docs/core_catalog/bindings/math.lm2#L23174):**
 
   ```lm2
-  math\linear\cglm\vec2_stepr(edge := input_edge; x := input_x; dest := input_dest)
+  math\linear\cglm\vec2_stepr(input_edge input_x input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4449,10 +4449,10 @@
 
   пороговое значение каждого элемента вектора со скалярным условием: (x[i] < ребро) ? 0.0 : 1.0
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_steps`](../../docs/core_catalog/bindings/math.lm2#L26842):**
 
   ```lm2
-  math\linear\cglm\vec2_steps(edge := input_edge; x := input_x; dest := input_dest)
+  math\linear\cglm\vec2_steps(input_edge input_x input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4465,10 +4465,10 @@
 
   вычесть вектор b из векторного хранилища результата в dest
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_sub`](../../docs/core_catalog/bindings/math.lm2#L11711):**
 
   ```lm2
-  math\linear\cglm\vec2_sub(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\vec2_sub(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4481,10 +4481,10 @@
 
   под два вектора и добавить результат в dest
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L11719):**
 
   ```lm2
-  math\linear\cglm\vec2_subadd(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\vec2_subadd(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4497,10 +4497,10 @@
 
   вычесть скаляр из вектора v, сохранить результат в dest (d = v - s)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_subs`](../../docs/core_catalog/bindings/math.lm2#L23289):**
 
   ```lm2
-  math\linear\cglm\vec2_subs(v := input_v; s := input_s; dest := input_dest)
+  math\linear\cglm\vec2_subs(input_v input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4513,10 +4513,10 @@
 
   под два вектора и подрезультат к dest
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L11727):**
 
   ```lm2
-  math\linear\cglm\vec2_subsub(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\vec2_subsub(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4529,10 +4529,10 @@
 
   поменять местами два вектора
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_swap`](../../docs/core_catalog/bindings/math.lm2#L11865):**
 
   ```lm2
-  math\linear\cglm\vec2_swap(a := input_a; b := input_b)
+  math\linear\cglm\vec2_swap(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4545,10 +4545,10 @@
 
   Компоненты вектора Swizzle
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_swizzle`](../../docs/core_catalog/bindings/math.lm2#L23331):**
 
   ```lm2
-  math\linear\cglm\vec2_swizzle(v := input_v; mask := input_mask; dest := input_dest)
+  math\linear\cglm\vec2_swizzle(input_v input_mask input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4561,10 +4561,10 @@
 
   сделать вектор нулевым
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec2_zero`](../../docs/core_catalog/bindings/math.lm2#L12112):**
 
   ```lm2
-  math\linear\cglm\vec2_zero(v := input_v)
+  math\linear\cglm\vec2_zero(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4588,10 +4588,10 @@
 
   **Результат:** значение шума Перлина
 
-  **Форма вызова:**
+  **Форма вызова [`glm_perlin_vec4`](../../docs/core_catalog/bindings/math.lm2#L14555):**
 
   ```lm2
-  math\linear\cglm\perlin_vec4(point := input_point)
+  math\linear\cglm\perlin_vec4(input_point)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4604,10 +4604,10 @@
 
   нормализует самолет
 
-  **Форма вызова:**
+  **Форма вызова [`glm_plane_normalize`](../../docs/core_catalog/bindings/math.lm2#L14539):**
 
   ```lm2
-  math\linear\cglm\plane_normalize(plane := input_plane)
+  math\linear\cglm\plane_normalize(input_plane)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4620,10 +4620,10 @@
 
   инициализировать vec4 с помощью vec3
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec4`](../../docs/core_catalog/bindings/math.lm2#L24927):**
 
   ```lm2
-  math\linear\cglm\vec4(v3 := input_v3; last := input_last; dest := input_dest)
+  math\linear\cglm\vec4(input_v3 input_last input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4636,10 +4636,10 @@
 
   абсолютное значение каждого элемента вектора
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec4_abs`](../../docs/core_catalog/bindings/math.lm2#L14679):**
 
   ```lm2
-  math\linear\cglm\vec4_abs(v := input_v; dest := input_dest)
+  math\linear\cglm\vec4_abs(input_v input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4652,10 +4652,10 @@
 
   добавить вектор b в результат векторного сохранения в dest
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec4_add`](../../docs/core_catalog/bindings/math.lm2#L14242):**
 
   ```lm2
-  math\linear\cglm\vec4_add(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\vec4_add(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4668,10 +4668,10 @@
 
   добавить два вектора и добавить результат к сумме
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L14250):**
 
   ```lm2
-  math\linear\cglm\vec4_addadd(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\vec4_addadd(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4684,10 +4684,10 @@
 
   добавить скаляр к вектору v, сохранить результат в dest (d = v + vec(s))
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec4_adds`](../../docs/core_catalog/bindings/math.lm2#L25834):**
 
   ```lm2
-  math\linear\cglm\vec4_adds(v := input_v; s := input_s; dest := input_dest)
+  math\linear\cglm\vec4_adds(input_v input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4700,10 +4700,10 @@
 
   добавить два вектора и дополнительный результат в dest
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L14258):**
 
   ```lm2
-  math\linear\cglm\vec4_addsub(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\vec4_addsub(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4718,10 +4718,10 @@
 
   **Результат:** simd_float4
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec4_applesimd`](../../docs/core_catalog/bindings/math.lm2#L14818):**
 
   ```lm2
-  math\linear\cglm\vec4_applesimd(v := input_v)
+  math\linear\cglm\vec4_applesimd(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4734,10 +4734,10 @@
 
   заполнить вектор указанным значением
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec4_broadcast`](../../docs/core_catalog/bindings/math.lm2#L26966):**
 
   ```lm2
-  math\linear\cglm\vec4_broadcast(val := input_val; d := input_d)
+  math\linear\cglm\vec4_broadcast(input_val input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4750,10 +4750,10 @@
 
   зафиксировать отдельные элементы вектора между минимальным и максимальным значениями
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L25895):**
 
   ```lm2
-  math\linear\cglm\vec4_clamp(v := input_v; minVal := input_minVal; maxVal := input_maxVal)
+  math\linear\cglm\vec4_clamp(input_v input_minVal input_maxVal)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4766,10 +4766,10 @@
 
   скопировать все member [a] в [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec4_copy`](../../docs/core_catalog/bindings/math.lm2#L14686):**
 
   ```lm2
-  math\linear\cglm\vec4_copy(v := input_v; dest := input_dest)
+  math\linear\cglm\vec4_copy(input_v input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4782,10 +4782,10 @@
 
   скопировать первые элементы 3 из [a] в [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec4_copy3`](../../docs/core_catalog/bindings/math.lm2#L25477):**
 
   ```lm2
-  math\linear\cglm\vec4_copy3(a := input_a; dest := input_dest)
+  math\linear\cglm\vec4_copy3(input_a input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4798,10 +4798,10 @@
 
   помощник для заполнения vec4 как [S^3, S^2, S, 1]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec4_cubic`](../../docs/core_catalog/bindings/math.lm2#L26949):**
 
   ```lm2
-  math\linear\cglm\vec4_cubic(s := input_s; dest := input_dest)
+  math\linear\cglm\vec4_cubic(input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4816,10 +4816,10 @@
 
   **Результат:** расстояние возврата
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec4_distance`](../../docs/core_catalog/bindings/math.lm2#L14429):**
 
   ```lm2
-  math\linear\cglm\vec4_distance(a := input_a; b := input_b)
+  math\linear\cglm\vec4_distance(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4834,10 +4834,10 @@
 
   **Результат:** возвращает квадрат расстояния
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L14437):**
 
   ```lm2
-  math\linear\cglm\vec4_distance2(a := input_a; b := input_b)
+  math\linear\cglm\vec4_distance2(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4850,10 +4850,10 @@
 
   вектор div с другим покомпонентным делением: d = a/b
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec4_div`](../../docs/core_catalog/bindings/math.lm2#L14266):**
 
   ```lm2
-  math\linear\cglm\vec4_div(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\vec4_div(input_a input_b input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4866,10 +4866,10 @@
 
   Вектор div vec4 со скаляром: d = v/s
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec4_divs`](../../docs/core_catalog/bindings/math.lm2#L25842):**
 
   ```lm2
-  math\linear\cglm\vec4_divs(v := input_v; s := input_s; dest := input_dest)
+  math\linear\cglm\vec4_divs(input_v input_s input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4884,10 +4884,10 @@
 
   **Результат:** скалярное произведение
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec4_dot`](../../docs/core_catalog/bindings/math.lm2#L14445):**
 
   ```lm2
-  math\linear\cglm\vec4_dot(a := input_a; b := input_b)
+  math\linear\cglm\vec4_dot(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4900,10 +4900,10 @@
 
   проверьте, равен ли вектор значению (без эпсилон)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec4_eq`](../../docs/core_catalog/bindings/math.lm2#L25682):**
 
   ```lm2
-  math\linear\cglm\vec4_eq(v := input_v; val := input_val)
+  math\linear\cglm\vec4_eq(input_v input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4916,10 +4916,10 @@
 
   проверить, равны ли member вектора (без эпсилона)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec4_eq_all`](../../docs/core_catalog/bindings/math.lm2#L14765):**
 
   ```lm2
-  math\linear\cglm\vec4_eq_all(v := input_v)
+  math\linear\cglm\vec4_eq_all(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4932,10 +4932,10 @@
 
   проверьте, равен ли вектор значению (с эпсилоном)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_vec4_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L25689):**
 
   ```lm2
-  math\linear\cglm\vec4_eq_eps(v := input_v; val := input_val)
+  math\linear\cglm\vec4_eq_eps(input_v input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

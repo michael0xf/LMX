@@ -5,7 +5,7 @@ Sonnet, 29 ноября 2026, по запросу Opus. Только чтени�
 по `l2_frontend_emit.lm2`, `l2_frontend_lower.lm2`, `l2_frontend_resolve.lm2`,
 `lmx_walk_values.lm2`, байты этих файлов равны байтам принятой стадии.
 
-## L1 для `SumContext\sum(first := 2; second := 3)`
+## L1 для `SumContext\sum(first := 2, second := 3)`
 
 L1 нет: трансляция отказывает до эмиссии, в каталогах `prog/l17_l2spec_direct`
 и `forms/run01/hosted/h09_value_named-native` остаётся только журнал L2.

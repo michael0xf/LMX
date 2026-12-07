@@ -9,10 +9,10 @@ FxPipe:
         @: current value
         int: i 0
         while: i < length(heldStages)
-            @: stage \FxSeqRead\read(heldStages; i)
+            @: stage \FxSeqRead\read(heldStages i)
             @: shape FxKernel\signature(stage)
             if: length(shape\inputTypes) != 1 || shape\hasResult = 0
                 throw: FxArity()
-            current := FxApply\apply(stage; FxOne\make(current))
+            current := FxApply\apply(stage, FxOne\make(current))
             i += 1
         return: current

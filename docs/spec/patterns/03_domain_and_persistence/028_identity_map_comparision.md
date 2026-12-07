@@ -20,7 +20,7 @@ Session:
     return: @
     get:
         if: !cache\has(id)
-            cache\set(id; load(id))
+            cache\set(id, load(id))
         return: cache\get(id)
 ```
 

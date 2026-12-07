@@ -42,10 +42,10 @@ This is the 32-bit xxHash variant with one-shot and streaming interfaces.
 
   Copies one `XXH32_state_t` to another.
 
-  **Call shape:**
+  **Call shape [`XXH32_copyState`](../../docs/core_catalog/bindings/hash.lm2#L2182):**
 
   ```lm2
-  hash\xxhash_modern\XXH32_copyState(dst_state := input_dst_state; src_state := input_src_state)
+  hash\xxhash_modern\XXH32_copyState(input_dst_state input_src_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -61,7 +61,7 @@ This is the 32-bit xxHash variant with one-shot and streaming interfaces.
   **Result:** An allocated pointer of `XXH32_state_t` on success.
   `NULL` on failure.
 
-  **Call shape:**
+  **Call shape [`XXH32_createState`](../../docs/core_catalog/bindings/hash.lm2#L2240):**
 
   ```lm2
   hash\xxhash_modern\XXH32_createState()
@@ -79,10 +79,10 @@ This is the 32-bit xxHash variant with one-shot and streaming interfaces.
 
   **Result:** `XXH_OK`.
 
-  **Call shape:**
+  **Call shape [`XXH32_freeState`](../../docs/core_catalog/bindings/hash.lm2#L2270):**
 
   ```lm2
-  hash\xxhash_modern\XXH32_freeState(statePtr := input_statePtr)
+  hash\xxhash_modern\XXH32_freeState(input_statePtr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -95,10 +95,10 @@ This is the 32-bit xxHash variant with one-shot and streaming interfaces.
 
   Sets up the initial accumulator state for XXH32().
 
-  **Call shape:**
+  **Call shape [`XXH32_initAccs`](../../docs/core_catalog/bindings/hash.lm2#L2207):**
 
   ```lm2
-  hash\xxhash_modern\XXH32_initAccs(acc := input_acc; seed := input_seed)
+  hash\xxhash_modern\XXH32_initAccs(input_acc input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -114,10 +114,10 @@ This is the 32-bit xxHash variant with one-shot and streaming interfaces.
   **Result:** `XXH_OK` on success.
   `XXH_ERROR` on failure.
 
-  **Call shape:**
+  **Call shape [`XXH32_reset`](../../docs/core_catalog/bindings/hash.lm2#L2154):**
 
   ```lm2
-  hash\xxhash_modern\XXH32_reset(statePtr := input_statePtr; seed := input_seed)
+  hash\xxhash_modern\XXH32_reset(input_statePtr input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -133,10 +133,10 @@ This is the 32-bit xxHash variant with one-shot and streaming interfaces.
   **Result:** `XXH_OK` on success.
   `XXH_ERROR` on failure.
 
-  **Call shape:**
+  **Call shape [`XXH32_update`](../../docs/core_catalog/bindings/hash.lm2#L2170):**
 
   ```lm2
-  hash\xxhash_modern\XXH32_update(statePtr := input_statePtr; input := input_input; length := input_length)
+  hash\xxhash_modern\XXH32_update(input_statePtr input_input input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -163,10 +163,10 @@ Choose the output size and seed or secret variant, then use the matching interfa
   **Result:** `XXH_OK` on success.
   `XXH_ERROR` on failure.
 
-  **Call shape:**
+  **Call shape [`XXH3_128bits_reset`](../../docs/core_catalog/bindings/hash.lm2#L603):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_128bits_reset(statePtr := input_statePtr)
+  hash\xxhash_modern\XXH3_128bits_reset(input_statePtr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -189,10 +189,10 @@ Choose the output size and seed or secret variant, then use the matching interfa
   When in doubt about the randomness of a candidate `secret`,
   consider employing `XXH3_generateSecret()` instead (see below).
 
-  **Call shape:**
+  **Call shape [`XXH3_128bits_reset_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L998):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_128bits_reset_withSecret(statePtr := input_statePtr; secret := input_secret; secretSize := input_secretSize)
+  hash\xxhash_modern\XXH3_128bits_reset_withSecret(input_statePtr input_secret input_secretSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -208,10 +208,10 @@ Choose the output size and seed or secret variant, then use the matching interfa
   **Result:** `XXH_OK` on success.
   `XXH_ERROR` on failure.
 
-  **Call shape:**
+  **Call shape [`XXH3_128bits_reset_withSecretandSeed`](../../docs/core_catalog/bindings/hash.lm2#L922):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_128bits_reset_withSecretandSeed(statePtr := input_statePtr; secret := input_secret; secretSize := input_secretSize; seed64 := input_seed64)
+  hash\xxhash_modern\XXH3_128bits_reset_withSecretandSeed(input_statePtr input_secret input_secretSize input_seed64)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -227,10 +227,10 @@ Choose the output size and seed or secret variant, then use the matching interfa
   **Result:** `XXH_OK` on success.
   `XXH_ERROR` on failure.
 
-  **Call shape:**
+  **Call shape [`XXH3_128bits_reset_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L946):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_128bits_reset_withSeed(statePtr := input_statePtr; seed := input_seed)
+  hash\xxhash_modern\XXH3_128bits_reset_withSeed(input_statePtr input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -246,10 +246,10 @@ Choose the output size and seed or secret variant, then use the matching interfa
   **Result:** `XXH_OK` on success.
   `XXH_ERROR` on failure.
 
-  **Call shape:**
+  **Call shape [`XXH3_128bits_update`](../../docs/core_catalog/bindings/hash.lm2#L970):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_128bits_update(statePtr := input_statePtr; input := input_input; length := input_length)
+  hash\xxhash_modern\XXH3_128bits_update(input_statePtr input_input input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -265,10 +265,10 @@ Choose the output size and seed or secret variant, then use the matching interfa
   **Result:** `XXH_OK` on success.
   `XXH_ERROR` on failure.
 
-  **Call shape:**
+  **Call shape [`XXH3_64bits_reset`](../../docs/core_catalog/bindings/hash.lm2#L610):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_64bits_reset(statePtr := input_statePtr)
+  hash\xxhash_modern\XXH3_64bits_reset(input_statePtr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -284,10 +284,10 @@ Choose the output size and seed or secret variant, then use the matching interfa
   **Result:** `XXH_OK` on success.
   `XXH_ERROR` on failure.
 
-  **Call shape:**
+  **Call shape [`XXH3_64bits_reset_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1007):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_64bits_reset_withSecret(statePtr := input_statePtr; secret := input_secret; secretSize := input_secretSize)
+  hash\xxhash_modern\XXH3_64bits_reset_withSecret(input_statePtr input_secret input_secretSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -303,10 +303,10 @@ Choose the output size and seed or secret variant, then use the matching interfa
   **Result:** `XXH_OK` on success.
   `XXH_ERROR` on failure.
 
-  **Call shape:**
+  **Call shape [`XXH3_64bits_reset_withSecretandSeed`](../../docs/core_catalog/bindings/hash.lm2#L932):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_64bits_reset_withSecretandSeed(statePtr := input_statePtr; secret := input_secret; secretSize := input_secretSize; seed64 := input_seed64)
+  hash\xxhash_modern\XXH3_64bits_reset_withSecretandSeed(input_statePtr input_secret input_secretSize input_seed64)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -322,10 +322,10 @@ Choose the output size and seed or secret variant, then use the matching interfa
   **Result:** `XXH_OK` on success.
   `XXH_ERROR` on failure.
 
-  **Call shape:**
+  **Call shape [`XXH3_64bits_reset_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L954):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_64bits_reset_withSeed(statePtr := input_statePtr; seed := input_seed)
+  hash\xxhash_modern\XXH3_64bits_reset_withSeed(input_statePtr input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -341,10 +341,10 @@ Choose the output size and seed or secret variant, then use the matching interfa
   **Result:** `XXH_OK` on success.
   `XXH_ERROR` on failure.
 
-  **Call shape:**
+  **Call shape [`XXH3_64bits_update`](../../docs/core_catalog/bindings/hash.lm2#L979):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_64bits_update(statePtr := input_statePtr; input := input_input; length := input_length)
+  hash\xxhash_modern\XXH3_64bits_update(input_statePtr input_input input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -357,10 +357,10 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   Copies one `XXH3_state_t` to another.
 
-  **Call shape:**
+  **Call shape [`XXH3_copyState`](../../docs/core_catalog/bindings/hash.lm2#L904):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_copyState(dst_state := input_dst_state; src_state := input_src_state)
+  hash\xxhash_modern\XXH3_copyState(input_dst_state input_src_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -371,7 +371,7 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
 - [`hash\XXH3_createState`](../../docs/core_catalog/bindings/hash.lm2#L2248)
 
-  **Call shape:**
+  **Call shape [`XXH3_createState`](../../docs/core_catalog/bindings/hash.lm2#L2248):**
 
   ```lm2
   hash\xxhash_modern\XXH3_createState()
@@ -385,15 +385,15 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
 - [`hash\XXH3_freeState`](../../docs/core_catalog/bindings/hash.lm2#L2280)
 
-  **Call shape:**
+  **Call shape [`XXH3_freeState`](../../docs/core_catalog/bindings/hash.lm2#L2280):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_freeState(statePtr := input_statePtr)
+  hash\xxhash_modern\XXH3_freeState(input_statePtr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [xxhash.h:1238](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1238)
+  Source: [xxhash.h:1238](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1238) · [xxhash.h:6587](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xxhash/xxhash.h#L6587)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_06463f115aee73fc).
 
@@ -401,10 +401,10 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   This function accepts f_acc and f_scramble as function pointers, making it possible to implement multiple variants with different acc & scramble stages. This is notably useful to implement multiple vector variants with different intrinsics.
 
-  **Call shape:**
+  **Call shape [`XXH3_update`](../../docs/core_catalog/bindings/hash.lm2#L880):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_update(state := input_state; input := input_input; len := input_len; f_acc := input_f_acc; f_scramble := input_f_scramble)
+  hash\xxhash_modern\XXH3_update(input_state input_input input_len input_f_acc input_f_scramble)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -417,10 +417,10 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   Both XXH3_64bits_update and XXH3_128bits_update use this routine.
 
-  **Call shape:**
+  **Call shape [`XXH3_update_regular`](../../docs/core_catalog/bindings/hash.lm2#L1021):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_update_regular(state := input_state; input := input_input; len := input_len)
+  hash\xxhash_modern\XXH3_update_regular(input_state input_input input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -444,10 +444,10 @@ This is the 64-bit xxHash variant; the seed and byte sequence determine the resu
 
   Copies one `XXH64_state_t` to another.
 
-  **Call shape:**
+  **Call shape [`XXH64_copyState`](../../docs/core_catalog/bindings/hash.lm2#L1075):**
 
   ```lm2
-  hash\xxhash_modern\XXH64_copyState(dst_state := input_dst_state; src_state := input_src_state)
+  hash\xxhash_modern\XXH64_copyState(input_dst_state input_src_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -463,7 +463,7 @@ This is the 64-bit xxHash variant; the seed and byte sequence determine the resu
   **Result:** An allocated pointer of `XXH64_state_t` on success.
   `NULL` on failure.
 
-  **Call shape:**
+  **Call shape [`XXH64_createState`](../../docs/core_catalog/bindings/hash.lm2#L2258):**
 
   ```lm2
   hash\xxhash_modern\XXH64_createState()
@@ -481,10 +481,10 @@ This is the 64-bit xxHash variant; the seed and byte sequence determine the resu
 
   **Result:** The finalized hash
 
-  **Call shape:**
+  **Call shape [`XXH64_finalize`](../../docs/core_catalog/bindings/hash.lm2#L2093):**
 
   ```lm2
-  hash\xxhash_modern\XXH64_finalize(hash := input_hash; ptr := input_ptr; len := input_len; align := input_align)
+  hash\xxhash_modern\XXH64_finalize(input_hash input_ptr input_len input_align)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -499,10 +499,10 @@ This is the 64-bit xxHash variant; the seed and byte sequence determine the resu
 
   **Result:** `XXH_OK`.
 
-  **Call shape:**
+  **Call shape [`XXH64_freeState`](../../docs/core_catalog/bindings/hash.lm2#L2292):**
 
   ```lm2
-  hash\xxhash_modern\XXH64_freeState(statePtr := input_statePtr)
+  hash\xxhash_modern\XXH64_freeState(input_statePtr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -515,10 +515,10 @@ This is the 64-bit xxHash variant; the seed and byte sequence determine the resu
 
   Sets up the initial accumulator state for XXH64().
 
-  **Call shape:**
+  **Call shape [`XXH64_initAccs`](../../docs/core_catalog/bindings/hash.lm2#L2219):**
 
   ```lm2
-  hash\xxhash_modern\XXH64_initAccs(acc := input_acc; seed := input_seed)
+  hash\xxhash_modern\XXH64_initAccs(input_acc input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -534,10 +534,10 @@ This is the 64-bit xxHash variant; the seed and byte sequence determine the resu
   **Result:** `XXH_OK` on success.
   `XXH_ERROR` on failure.
 
-  **Call shape:**
+  **Call shape [`XXH64_reset`](../../docs/core_catalog/bindings/hash.lm2#L1047):**
 
   ```lm2
-  hash\xxhash_modern\XXH64_reset(statePtr := input_statePtr; seed := input_seed)
+  hash\xxhash_modern\XXH64_reset(input_statePtr input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -553,10 +553,10 @@ This is the 64-bit xxHash variant; the seed and byte sequence determine the resu
   **Result:** `XXH_OK` on success.
   `XXH_ERROR` on failure.
 
-  **Call shape:**
+  **Call shape [`XXH64_update`](../../docs/core_catalog/bindings/hash.lm2#L1063):**
 
   ```lm2
-  hash\xxhash_modern\XXH64_update(statePtr := input_statePtr; input := input_input; length := input_length)
+  hash\xxhash_modern\XXH64_update(input_statePtr input_input input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -580,10 +580,10 @@ Supporting operations compute a check value or convert an existing result to the
 
   MD4 finalization. Ends an MD4 message-digest operation, writing the message digest and zeroing the context
 
-  **Call shape:**
+  **Call shape [`apr_md4_final`](../../docs/core_catalog/bindings/hash.lm2#L135):**
 
   ```lm2
-  hash\apr_util\md4_final(digest := input_digest; context := input_context)
+  hash\apr_util\md4_final(input_digest input_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -596,10 +596,10 @@ Supporting operations compute a check value or convert an existing result to the
 
   MD4 Initialize. Begins an MD4 operation, writing a new context.
 
-  **Call shape:**
+  **Call shape [`apr_md4_init`](../../docs/core_catalog/bindings/hash.lm2#L343):**
 
   ```lm2
-  hash\apr_util\md4_init(context := input_context)
+  hash\apr_util\md4_init(input_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -612,10 +612,10 @@ Supporting operations compute a check value or convert an existing result to the
 
   MD4 block update operation. Continue an MD4 message-digest operation, processing another message block, and updating the context.
 
-  **Call shape:**
+  **Call shape [`apr_md4_update`](../../docs/core_catalog/bindings/hash.lm2#L260):**
 
   ```lm2
-  hash\apr_util\md4_update(context := input_context; input := input_input; inputLen := input_inputLen)
+  hash\apr_util\md4_update(input_context input_input input_inputLen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -628,10 +628,10 @@ Supporting operations compute a check value or convert an existing result to the
 
   MD5 finalization. Ends an MD5 message-digest operation, writing the message digest and zeroing the context
 
-  **Call shape:**
+  **Call shape [`apr_md5_final`](../../docs/core_catalog/bindings/hash.lm2#L163):**
 
   ```lm2
-  hash\apr_util\md5_final(digest := input_digest; context := input_context)
+  hash\apr_util\md5_final(input_digest input_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -644,10 +644,10 @@ Supporting operations compute a check value or convert an existing result to the
 
   MD5 Initialize. Begins an MD5 operation, writing a new context.
 
-  **Call shape:**
+  **Call shape [`apr_md5_init`](../../docs/core_catalog/bindings/hash.lm2#L354):**
 
   ```lm2
-  hash\apr_util\md5_init(context := input_context)
+  hash\apr_util\md5_init(input_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -660,10 +660,10 @@ Supporting operations compute a check value or convert an existing result to the
 
   MD5 block update operation. Continue an MD5 message-digest operation, processing another message block, and updating the context.
 
-  **Call shape:**
+  **Call shape [`apr_md5_update`](../../docs/core_catalog/bindings/hash.lm2#L290):**
 
   ```lm2
-  hash\apr_util\md5_update(context := input_context; input := input_input; inputLen := input_inputLen)
+  hash\apr_util\md5_update(input_context input_input input_inputLen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -676,10 +676,10 @@ Supporting operations compute a check value or convert an existing result to the
 
   Finish computing the SHA digest
 
-  **Call shape:**
+  **Call shape [`apr_sha1_final`](../../docs/core_catalog/bindings/hash.lm2#L190):**
 
   ```lm2
-  hash\apr_util\sha1_final(digest := input_digest; context := input_context)
+  hash\apr_util\sha1_final(input_digest input_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -692,10 +692,10 @@ Supporting operations compute a check value or convert an existing result to the
 
   Initialize the SHA digest
 
-  **Call shape:**
+  **Call shape [`apr_sha1_init`](../../docs/core_catalog/bindings/hash.lm2#L364):**
 
   ```lm2
-  hash\apr_util\sha1_init(context := input_context)
+  hash\apr_util\sha1_init(input_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -708,10 +708,10 @@ Supporting operations compute a check value or convert an existing result to the
 
   Update the SHA digest
 
-  **Call shape:**
+  **Call shape [`apr_sha1_update`](../../docs/core_catalog/bindings/hash.lm2#L318):**
 
   ```lm2
-  hash\apr_util\sha1_update(context := input_context; input := input_input; inputLen := input_inputLen)
+  hash\apr_util\sha1_update(input_context input_input input_inputLen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -724,10 +724,10 @@ Supporting operations compute a check value or convert an existing result to the
 
   Update the SHA digest with binary data
 
-  **Call shape:**
+  **Call shape [`apr_sha1_update_binary`](../../docs/core_catalog/bindings/hash.lm2#L332):**
 
   ```lm2
-  hash\apr_util\sha1_update_binary(context := input_context; input := input_input; inputLen := input_inputLen)
+  hash\apr_util\sha1_update_binary(input_context input_input input_inputLen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -740,10 +740,10 @@ Supporting operations compute a check value or convert an existing result to the
 
   MDr4 translation setup. Provides the APR translation handle to be used for translating the content before calculating the digest.
 
-  **Call shape:**
+  **Call shape [`apr_md4_set_xlate`](../../docs/core_catalog/bindings/hash.lm2#L274):**
 
   ```lm2
-  hash\apr_util\md4_set_xlate(context := input_context; xlate := input_xlate)
+  hash\apr_util\md4_set_xlate(input_context input_xlate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -777,10 +777,10 @@ Supporting operations compute a check value or convert an existing result to the
 
   **Result:** a CRC-16 checksum value of all blocks in the data set.
 
-  **Call shape:**
+  **Call shape [`SDL_crc16`](../../docs/core_catalog/bindings/hash.lm2#L538):**
 
   ```lm2
-  hash\sdl\crc16(crc := input_crc; data := input_data; len := input_len)
+  hash\sdl\crc16(input_crc input_data input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -795,10 +795,10 @@ Supporting operations compute a check value or convert an existing result to the
 
   **Result:** a CRC-32 checksum value of all blocks in the data set.
 
-  **Call shape:**
+  **Call shape [`SDL_crc32`](../../docs/core_catalog/bindings/hash.lm2#L554):**
 
   ```lm2
-  hash\sdl\crc32(crc := input_crc; data := input_data; len := input_len)
+  hash\sdl\crc32(input_crc input_data input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -813,10 +813,10 @@ Supporting operations compute a check value or convert an existing result to the
 
   **Result:** a Murmur3 32-bit hash value.
 
-  **Call shape:**
+  **Call shape [`SDL_murmur3_32`](../../docs/core_catalog/bindings/hash.lm2#L570):**
 
   ```lm2
-  hash\sdl\murmur3_32(data := input_data; len := input_len; seed := input_seed)
+  hash\sdl\murmur3_32(input_data input_len input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -829,10 +829,10 @@ Supporting operations compute a check value or convert an existing result to the
 
   Performs an unaligned vector load and byte swaps it on big endian.
 
-  **Call shape:**
+  **Call shape [`XXH_vec_loadu`](../../docs/core_catalog/bindings/hash.lm2#L748):**
 
   ```lm2
-  hash\xxhash_modern\XXH_vec_loadu(ptr := input_ptr)
+  hash\xxhash_modern\XXH_vec_loadu(input_ptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -843,10 +843,10 @@ Supporting operations compute a check value or convert an existing result to the
 
 - [`hash\XXH_vec_mule`](../../docs/core_catalog/bindings/hash.lm2#L793)
 
-  **Call shape:**
+  **Call shape [`XXH_vec_mule`](../../docs/core_catalog/bindings/hash.lm2#L793):**
 
   ```lm2
-  hash\xxhash_modern\XXH_vec_mule(a := input_a; b := input_b)
+  hash\xxhash_modern\XXH_vec_mule(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -859,10 +859,10 @@ Supporting operations compute a check value or convert an existing result to the
 
   Adapted from https://github.com/google/highwayhash/blob/master/highwayhash/hh_vsx.h.
 
-  **Call shape:**
+  **Call shape [`XXH_vec_mulo`](../../docs/core_catalog/bindings/hash.lm2#L800):**
 
   ```lm2
-  hash\xxhash_modern\XXH_vec_mulo(a := input_a; b := input_b)
+  hash\xxhash_modern\XXH_vec_mulo(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -875,10 +875,10 @@ Supporting operations compute a check value or convert an existing result to the
 
   A polyfill for POWER9's vec_revb().
 
-  **Call shape:**
+  **Call shape [`XXH_vec_revb`](../../docs/core_catalog/bindings/hash.lm2#L840):**
 
   ```lm2
-  hash\xxhash_modern\XXH_vec_revb(val := input_val)
+  hash\xxhash_modern\XXH_vec_revb(input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -893,7 +893,7 @@ Supporting operations compute a check value or convert an existing result to the
 
   **Result:** `XXH_VERSION_NUMBER` of the invoked library.
 
-  **Call shape:**
+  **Call shape [`XXH_versionNumber`](../../docs/core_catalog/bindings/hash.lm2#L2230):**
 
   ```lm2
   hash\xxhash_modern\XXH_versionNumber()
@@ -909,10 +909,10 @@ Supporting operations compute a check value or convert an existing result to the
 
   `vld1q_u64` but faster and alignment-safe.
 
-  **Call shape:**
+  **Call shape [`XXH_vld1q_u64`](../../docs/core_catalog/bindings/hash.lm2#L781):**
 
   ```lm2
-  hash\xxhash_modern\XXH_vld1q_u64(ptr := input_ptr)
+  hash\xxhash_modern\XXH_vld1q_u64(input_ptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -925,10 +925,10 @@ Supporting operations compute a check value or convert an existing result to the
 
   XXH_vmlal_low_u32 Assume the compiler converts this to vmlal_high_u32 on aarch64
 
-  **Call shape:**
+  **Call shape [`XXH_vmlal_high_u32`](../../docs/core_catalog/bindings/hash.lm2#L2067):**
 
   ```lm2
-  hash\xxhash_modern\XXH_vmlal_high_u32(acc := input_acc; lhs := input_lhs; rhs := input_rhs)
+  hash\xxhash_modern\XXH_vmlal_high_u32(input_acc input_lhs input_rhs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -941,10 +941,10 @@ Supporting operations compute a check value or convert an existing result to the
 
   `vmlal_u32` on low and high halves of a vector.
 
-  **Call shape:**
+  **Call shape [`XXH_vmlal_low_u32`](../../docs/core_catalog/bindings/hash.lm2#L2075):**
 
   ```lm2
-  hash\xxhash_modern\XXH_vmlal_low_u32(acc := input_acc; lhs := input_lhs; rhs := input_rhs)
+  hash\xxhash_modern\XXH_vmlal_low_u32(input_acc input_lhs input_rhs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -957,10 +957,10 @@ Supporting operations compute a check value or convert an existing result to the
 
   Seems to produce slightly better code on GCC for some reason.
 
-  **Call shape:**
+  **Call shape [`XXH_xorshift64`](../../docs/core_catalog/bindings/hash.lm2#L2106):**
 
   ```lm2
-  hash\xxhash_modern\XXH_xorshift64(v64 := input_v64; shift := input_shift)
+  hash\xxhash_modern\XXH_xorshift64(input_v64 input_shift)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -973,10 +973,10 @@ Supporting operations compute a check value or convert an existing result to the
 
   Encode a password using the bcrypt algorithm
 
-  **Call shape:**
+  **Call shape [`apr_bcrypt_encode`](../../docs/core_catalog/bindings/hash.lm2#L74):**
 
   ```lm2
-  hash\apr_util\bcrypt_encode(pw := input_pw; count := input_count; salt := input_salt; salt_len := input_salt_len; out := input_out; out_len := input_out_len)
+  hash\apr_util\bcrypt_encode(input_pw input_count input_salt input_salt_len input_out input_out_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -989,10 +989,10 @@ Supporting operations compute a check value or convert an existing result to the
 
   MD5 in one step
 
-  **Call shape:**
+  **Call shape [`apr_md5`](../../docs/core_catalog/bindings/hash.lm2#L178):**
 
   ```lm2
-  hash\apr_util\md5(digest := input_digest; input := input_input; inputLen := input_inputLen)
+  hash\apr_util\md5(input_digest input_input input_inputLen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1005,10 +1005,10 @@ Supporting operations compute a check value or convert an existing result to the
 
   Encode a password using an MD5 algorithm
 
-  **Call shape:**
+  **Call shape [`apr_md5_encode`](../../docs/core_catalog/bindings/hash.lm2#L38):**
 
   ```lm2
-  hash\apr_util\md5_encode(password := input_password; salt := input_salt; result := input_result; nbytes := input_nbytes)
+  hash\apr_util\md5_encode(input_password input_salt input_result input_nbytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1021,10 +1021,10 @@ Supporting operations compute a check value or convert an existing result to the
 
   MD5 translation setup. Provides the APR translation handle to be used for translating the content before calculating the digest.
 
-  **Call shape:**
+  **Call shape [`apr_md5_set_xlate`](../../docs/core_catalog/bindings/hash.lm2#L304):**
 
   ```lm2
-  hash\apr_util\md5_set_xlate(context := input_context; xlate := input_xlate)
+  hash\apr_util\md5_set_xlate(input_context input_xlate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1037,10 +1037,10 @@ Supporting operations compute a check value or convert an existing result to the
 
   Validate hashes created by APR-supported algorithms: md5, bcrypt, and sha1. hashes created by crypt are supported only on platforms that provide crypt(3), so don't rely on that function unless you know that your application will be run only on platforms that support it. On platforms that don't support crypt(3), this falls back to a clear text string comparison.
 
-  **Call shape:**
+  **Call shape [`apr_password_validate`](../../docs/core_catalog/bindings/hash.lm2#L21):**
 
   ```lm2
-  hash\apr_util\password_validate(passwd := input_passwd; hash := input_hash)
+  hash\apr_util\password_validate(input_passwd input_hash)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1053,10 +1053,10 @@ Supporting operations compute a check value or convert an existing result to the
 
   Provide a means to SHA1 crypt/encode a plaintext password in a way which makes password file compatible with those commonly use in netscape web and ldap installations.
 
-  **Call shape:**
+  **Call shape [`apr_sha1_base64`](../../docs/core_catalog/bindings/hash.lm2#L53):**
 
   ```lm2
-  hash\apr_util\sha1_base64(clear := input_clear; len := input_len; out := input_out)
+  hash\apr_util\sha1_base64(input_clear input_len input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1071,10 +1071,10 @@ Supporting operations compute a check value or convert an existing result to the
 
   **Result:** The hash value as a 64bit unsigned integer
 
-  **Call shape:**
+  **Call shape [`apr_siphash`](../../docs/core_catalog/bindings/hash.lm2#L122):**
 
   ```lm2
-  hash\apr_util\siphash(src := input_src; len := input_len; key := input_key; c := input_c; d := input_d)
+  hash\apr_util\siphash(input_src input_len input_key input_c input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1089,10 +1089,10 @@ Supporting operations compute a check value or convert an existing result to the
 
   **Result:** The hash value as a 64bit unsigned integer
 
-  **Call shape:**
+  **Call shape [`apr_siphash24`](../../docs/core_catalog/bindings/hash.lm2#L91):**
 
   ```lm2
-  hash\apr_util\siphash24(src := input_src; len := input_len; key := input_key)
+  hash\apr_util\siphash24(input_src input_len input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1107,10 +1107,10 @@ Supporting operations compute a check value or convert an existing result to the
 
   **Result:** The hash value as a 64bit unsigned integer
 
-  **Call shape:**
+  **Call shape [`apr_siphash24_auth`](../../docs/core_catalog/bindings/hash.lm2#L232):**
 
   ```lm2
-  hash\apr_util\siphash24_auth(out := input_out; src := input_src; len := input_len; key := input_key)
+  hash\apr_util\siphash24_auth(input_out input_src input_len input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1125,10 +1125,10 @@ Supporting operations compute a check value or convert an existing result to the
 
   **Result:** The hash value as a 64bit unsigned integer
 
-  **Call shape:**
+  **Call shape [`apr_siphash48`](../../docs/core_catalog/bindings/hash.lm2#L101):**
 
   ```lm2
-  hash\apr_util\siphash48(src := input_src; len := input_len; key := input_key)
+  hash\apr_util\siphash48(input_src input_len input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1143,10 +1143,10 @@ Supporting operations compute a check value or convert an existing result to the
 
   **Result:** The hash value as a 64bit unsigned integer
 
-  **Call shape:**
+  **Call shape [`apr_siphash48_auth`](../../docs/core_catalog/bindings/hash.lm2#L244):**
 
   ```lm2
-  hash\apr_util\siphash48_auth(out := input_out; src := input_src; len := input_len; key := input_key)
+  hash\apr_util\siphash48_auth(input_out input_src input_len input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1161,10 +1161,10 @@ Supporting operations compute a check value or convert an existing result to the
 
   **Result:** The hash value as a 64bit unsigned integer
 
-  **Call shape:**
+  **Call shape [`apr_siphash_auth`](../../docs/core_catalog/bindings/hash.lm2#L213):**
 
   ```lm2
-  hash\apr_util\siphash_auth(out := input_out; src := input_src; len := input_len; key := input_key; c := input_c; d := input_d)
+  hash\apr_util\siphash_auth(input_out input_src input_len input_key input_c input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1177,10 +1177,10 @@ Supporting operations compute a check value or convert an existing result to the
 
   /////////////////////////////////////////////////////////////
 
-  **Call shape:**
+  **Call shape [`gb_adler32`](../../docs/core_catalog/bindings/hash.lm2#L424):**
 
   ```lm2
-  hash\gb\adler32(data := input_data; len := input_len)
+  hash\gb\adler32(input_data input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1191,10 +1191,10 @@ Supporting operations compute a check value or convert an existing result to the
 
 - [`hash\crc32`](../../docs/core_catalog/bindings/hash.lm2#L430)
 
-  **Call shape:**
+  **Call shape [`gb_crc32`](../../docs/core_catalog/bindings/hash.lm2#L430):**
 
   ```lm2
-  hash\gb\crc32(data := input_data; len := input_len)
+  hash\gb\crc32(input_data input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1205,10 +1205,10 @@ Supporting operations compute a check value or convert an existing result to the
 
 - [`hash\crc64`](../../docs/core_catalog/bindings/hash.lm2#L460)
 
-  **Call shape:**
+  **Call shape [`gb_crc64`](../../docs/core_catalog/bindings/hash.lm2#L460):**
 
   ```lm2
-  hash\gb\crc64(data := input_data; len := input_len)
+  hash\gb\crc64(input_data input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1219,10 +1219,10 @@ Supporting operations compute a check value or convert an existing result to the
 
 - [`hash\fnv32`](../../docs/core_catalog/bindings/hash.lm2#L436)
 
-  **Call shape:**
+  **Call shape [`gb_fnv32`](../../docs/core_catalog/bindings/hash.lm2#L436):**
 
   ```lm2
-  hash\gb\fnv32(data := input_data; len := input_len)
+  hash\gb\fnv32(input_data input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1233,10 +1233,10 @@ Supporting operations compute a check value or convert an existing result to the
 
 - [`hash\fnv32a`](../../docs/core_catalog/bindings/hash.lm2#L442)
 
-  **Call shape:**
+  **Call shape [`gb_fnv32a`](../../docs/core_catalog/bindings/hash.lm2#L442):**
 
   ```lm2
-  hash\gb\fnv32a(data := input_data; len := input_len)
+  hash\gb\fnv32a(input_data input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1247,10 +1247,10 @@ Supporting operations compute a check value or convert an existing result to the
 
 - [`hash\fnv64`](../../docs/core_catalog/bindings/hash.lm2#L466)
 
-  **Call shape:**
+  **Call shape [`gb_fnv64`](../../docs/core_catalog/bindings/hash.lm2#L466):**
 
   ```lm2
-  hash\gb\fnv64(data := input_data; len := input_len)
+  hash\gb\fnv64(input_data input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1261,10 +1261,10 @@ Supporting operations compute a check value or convert an existing result to the
 
 - [`hash\fnv64a`](../../docs/core_catalog/bindings/hash.lm2#L472)
 
-  **Call shape:**
+  **Call shape [`gb_fnv64a`](../../docs/core_catalog/bindings/hash.lm2#L472):**
 
   ```lm2
-  hash\gb\fnv64a(data := input_data; len := input_len)
+  hash\gb\fnv64a(input_data input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1277,10 +1277,10 @@ Supporting operations compute a check value or convert an existing result to the
 
   Default seed of 0x9747b28c NOTE(bill): I prefer using murmur64 for most hashes
 
-  **Call shape:**
+  **Call shape [`gb_murmur32`](../../docs/core_catalog/bindings/hash.lm2#L449):**
 
   ```lm2
-  hash\gb\murmur32(data := input_data; len := input_len)
+  hash\gb\murmur32(input_data input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1291,10 +1291,10 @@ Supporting operations compute a check value or convert an existing result to the
 
 - [`hash\murmur32_seed`](../../docs/core_catalog/bindings/hash.lm2#L492)
 
-  **Call shape:**
+  **Call shape [`gb_murmur32_seed`](../../docs/core_catalog/bindings/hash.lm2#L492):**
 
   ```lm2
-  hash\gb\murmur32_seed(data := input_data; len := input_len; seed := input_seed)
+  hash\gb\murmur32_seed(input_data input_len input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1305,10 +1305,10 @@ Supporting operations compute a check value or convert an existing result to the
 
 - [`hash\murmur64`](../../docs/core_catalog/bindings/hash.lm2#L478)
 
-  **Call shape:**
+  **Call shape [`gb_murmur64`](../../docs/core_catalog/bindings/hash.lm2#L478):**
 
   ```lm2
-  hash\gb\murmur64(data := input_data; len := input_len)
+  hash\gb\murmur64(input_data input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1319,10 +1319,10 @@ Supporting operations compute a check value or convert an existing result to the
 
 - [`hash\murmur64_seed`](../../docs/core_catalog/bindings/hash.lm2#L506)
 
-  **Call shape:**
+  **Call shape [`gb_murmur64_seed`](../../docs/core_catalog/bindings/hash.lm2#L506):**
 
   ```lm2
-  hash\gb\murmur64_seed(data := input_data; len := input_len; seed := input_seed)
+  hash\gb\murmur64_seed(input_data input_len input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1335,10 +1335,10 @@ Supporting operations compute a check value or convert an existing result to the
 
   MD4 digest computation
 
-  **Call shape:**
+  **Call shape [`apr_md4`](../../docs/core_catalog/bindings/hash.lm2#L150):**
 
   ```lm2
-  hash\apr_util\md4(digest := input_digest; input := input_input; inputLen := input_inputLen)
+  hash\apr_util\md4(input_digest input_input input_inputLen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1366,10 +1366,10 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   **Result:** The calculated 128-bit XXH3 value.
 
-  **Call shape:**
+  **Call shape [`XXH128`](../../docs/core_catalog/bindings/hash.lm2#L1186):**
 
   ```lm2
-  hash\xxhash_modern\XXH128(data := input_data; len := input_len; seed := input_seed)
+  hash\xxhash_modern\XXH128(input_data input_len input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1391,10 +1391,10 @@ Choose the output size and seed or secret variant, then use the matching interfa
   it may have slightly better performance due to constant propagation of the
   defaults.
 
-  **Call shape:**
+  **Call shape [`XXH3_128bits`](../../docs/core_catalog/bindings/hash.lm2#L1235):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_128bits(data := input_data; len := input_len)
+  hash\xxhash_modern\XXH3_128bits(input_data input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1409,10 +1409,10 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   **Result:** The calculated XXH3 128-bit hash value from that state.
 
-  **Call shape:**
+  **Call shape [`XXH3_128bits_digest`](../../docs/core_catalog/bindings/hash.lm2#L634):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_128bits_digest(statePtr := input_statePtr)
+  hash\xxhash_modern\XXH3_128bits_digest(input_statePtr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1442,10 +1442,10 @@ Choose the output size and seed or secret variant, then use the matching interfa
   This is not necessarily the case when using the blob of bytes directly
   because, when hashing _small_ inputs, only a portion of the secret is employed.
 
-  **Call shape:**
+  **Call shape [`XXH3_128bits_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1170):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_128bits_withSecret(data := input_data; len := input_len; secret := input_secret; secretSize := input_secretSize)
+  hash\xxhash_modern\XXH3_128bits_withSecret(input_data input_len input_secret input_secretSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1461,10 +1461,10 @@ Choose the output size and seed or secret variant, then use the matching interfa
   **Result:** `XXH_OK` on success.
   `XXH_ERROR` on failure.
 
-  **Call shape:**
+  **Call shape [`XXH3_128bits_withSecretandSeed`](../../docs/core_catalog/bindings/hash.lm2#L1126):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_128bits_withSecretandSeed(input := input_input; length := input_length; secret := input_secret; secretSize := input_secretSize; seed64 := input_seed64)
+  hash\xxhash_modern\XXH3_128bits_withSecretandSeed(input_input input_length input_secret input_secretSize input_seed64)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1479,10 +1479,10 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   **Result:** The calculated 128-bit variant of XXH3 value.
 
-  **Call shape:**
+  **Call shape [`XXH3_128bits_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L1195):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_128bits_withSeed(data := input_data; len := input_len; seed := input_seed)
+  hash\xxhash_modern\XXH3_128bits_withSeed(input_data input_len input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1497,10 +1497,10 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   **Result:** The calculated 64-bit XXH3 hash value.
 
-  **Call shape:**
+  **Call shape [`XXH3_64bits`](../../docs/core_catalog/bindings/hash.lm2#L1248):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_64bits(input := input_input; length := input_length)
+  hash\xxhash_modern\XXH3_64bits(input_input input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1515,10 +1515,10 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   **Result:** The calculated XXH3 64-bit hash value from that state.
 
-  **Call shape:**
+  **Call shape [`XXH3_64bits_digest`](../../docs/core_catalog/bindings/hash.lm2#L645):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_64bits_digest(statePtr := input_statePtr)
+  hash\xxhash_modern\XXH3_64bits_digest(input_statePtr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1533,10 +1533,10 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   **Result:** The calculated 64-bit XXH3 hash value.
 
-  **Call shape:**
+  **Call shape [`XXH3_64bits_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1144):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_64bits_withSecret(data := input_data; len := input_len; secret := input_secret; secretSize := input_secretSize)
+  hash\xxhash_modern\XXH3_64bits_withSecret(input_data input_len input_secret input_secretSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1549,10 +1549,10 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   Calculates 64/128-bit seeded variant of XXH3 hash of `data.`
 
-  **Call shape:**
+  **Call shape [`XXH3_64bits_withSecretandSeed`](../../docs/core_catalog/bindings/hash.lm2#L1107):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_64bits_withSecretandSeed(data := input_data; len := input_len; secret := input_secret; secretSize := input_secretSize; seed := input_seed)
+  hash\xxhash_modern\XXH3_64bits_withSecretandSeed(input_data input_len input_secret input_secretSize input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1567,10 +1567,10 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   **Result:** The calculated 64-bit XXH3 hash value.
 
-  **Call shape:**
+  **Call shape [`XXH3_64bits_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L1210):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_64bits_withSeed(input := input_input; length := input_length; seed := input_seed)
+  hash\xxhash_modern\XXH3_64bits_withSeed(input_input input_length input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1581,10 +1581,10 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
 - [`hash\XXH3_combine16`](../../docs/core_catalog/bindings/hash.lm2#L2117)
 
-  **Call shape:**
+  **Call shape [`XXH3_combine16`](../../docs/core_catalog/bindings/hash.lm2#L2117):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_combine16(dst := input_dst; h128 := input_h128)
+  hash\xxhash_modern\XXH3_combine16(input_dst input_h128)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1595,10 +1595,10 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
 - [`hash\XXH3_digest_long`](../../docs/core_catalog/bindings/hash.lm2#L2195)
 
-  **Call shape:**
+  **Call shape [`XXH3_digest_long`](../../docs/core_catalog/bindings/hash.lm2#L2195):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_digest_long(acc := input_acc; state := input_state; secret := input_secret)
+  hash\xxhash_modern\XXH3_digest_long(input_acc input_state input_secret)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1650,6 +1650,14 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`XXH3_generateSecret`](../../docs/core_catalog/bindings/hash.lm2#L1272):**
+
+  ```lm2
+  hash\xxhash_modern\XXH3_generateSecret(input_secretBuffer input_secretSize input_customSeed input_customSeedSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [xxhash.h:1837](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1837) · [xxhash.h:1895](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1895)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_8cc758caf46133f6).
@@ -1690,6 +1698,14 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`XXH3_generateSecret_fromSeed`](../../docs/core_catalog/bindings/hash.lm2#L1285):**
+
+  ```lm2
+  hash\xxhash_modern\XXH3_generateSecret_fromSeed(input_secretBuffer input_seed)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [xxhash.h:1897](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1897) · [xxhash.h:1935](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1935)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_5022c866a9fdd82d).
@@ -1698,10 +1714,10 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   Scalar round for `XXH3_accumulate_512_scalar`().
 
-  **Call shape:**
+  **Call shape [`XXH3_scalarRound`](../../docs/core_catalog/bindings/hash.lm2#L1844):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_scalarRound(acc := input_acc; input := input_input; secret := input_secret; lane := input_lane)
+  hash\xxhash_modern\XXH3_scalarRound(input_acc input_input input_secret input_lane)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1712,10 +1728,10 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
 - [`hash\XXH3_scalarScrambleRound`](../../docs/core_catalog/bindings/hash.lm2#L1828)
 
-  **Call shape:**
+  **Call shape [`XXH3_scalarScrambleRound`](../../docs/core_catalog/bindings/hash.lm2#L1828):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_scalarScrambleRound(acc := input_acc; secret := input_secret; lane := input_lane)
+  hash\xxhash_modern\XXH3_scalarScrambleRound(input_acc input_secret input_lane)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1726,10 +1742,10 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
 - [`hash\XXH3_initCustomSecret_rvv`](../../docs/core_catalog/bindings/hash.lm2#L1809)
 
-  **Call shape:**
+  **Call shape [`XXH3_initCustomSecret_rvv`](../../docs/core_catalog/bindings/hash.lm2#L1809):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_initCustomSecret_rvv(customSecret := input_customSecret; seed64 := input_seed64)
+  hash\xxhash_modern\XXH3_initCustomSecret_rvv(input_customSecret input_seed64)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1740,10 +1756,10 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
 - [`hash\XXH3_initCustomSecret_scalar`](../../docs/core_catalog/bindings/hash.lm2#L1815)
 
-  **Call shape:**
+  **Call shape [`XXH3_initCustomSecret_scalar`](../../docs/core_catalog/bindings/hash.lm2#L1815):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_initCustomSecret_scalar(customSecret := input_customSecret; seed64 := input_seed64)
+  hash\xxhash_modern\XXH3_initCustomSecret_scalar(input_customSecret input_seed64)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1770,10 +1786,10 @@ This family contains algorithm steps for different input lengths and instruction
 
   A bit slower than XXH3_mix16B, but handles multiply by zero better.
 
-  **Call shape:**
+  **Call shape [`XXH128_mix32B`](../../docs/core_catalog/bindings/hash.lm2#L859):**
 
   ```lm2
-  hash\xxhash_modern\XXH128_mix32B(acc := input_acc; input_1 := input_input_1; input_2 := input_input_2; secret := input_secret; seed := input_seed)
+  hash\xxhash_modern\XXH128_mix32B(input_acc input_input_1 input_input_2 input_secret input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1784,10 +1800,10 @@ This family contains algorithm steps for different input lengths and instruction
 
 - [`hash\XXH3_128bits_internal`](../../docs/core_catalog/bindings/hash.lm2#L1547)
 
-  **Call shape:**
+  **Call shape [`XXH3_128bits_internal`](../../docs/core_catalog/bindings/hash.lm2#L1547):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_128bits_internal(input := input_input; len := input_len; seed64 := input_seed64; secret := input_secret; secretLen := input_secretLen; f_hl128 := input_f_hl128)
+  hash\xxhash_modern\XXH3_128bits_internal(input_input input_len input_seed64 input_secret input_secretLen input_f_hl128)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1798,10 +1814,10 @@ This family contains algorithm steps for different input lengths and instruction
 
 - [`hash\XXH3_64bits_internal`](../../docs/core_catalog/bindings/hash.lm2#L1305)
 
-  **Call shape:**
+  **Call shape [`XXH3_64bits_internal`](../../docs/core_catalog/bindings/hash.lm2#L1305):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_64bits_internal(input := input_input; len := input_len; seed64 := input_seed64; secret := input_secret; secretLen := input_secretLen; f_hashLong := input_f_hashLong)
+  hash\xxhash_modern\XXH3_64bits_internal(input_input input_len input_seed64 input_secret input_secretLen input_f_hashLong)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1812,10 +1828,10 @@ This family contains algorithm steps for different input lengths and instruction
 
 - [`hash\XXH3_accumulate_512_avx2`](../../docs/core_catalog/bindings/hash.lm2#L1858)
 
-  **Call shape:**
+  **Call shape [`XXH3_accumulate_512_avx2`](../../docs/core_catalog/bindings/hash.lm2#L1858):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_accumulate_512_avx2(acc := input_acc; input := input_input; secret := input_secret)
+  hash\xxhash_modern\XXH3_accumulate_512_avx2(input_acc input_input input_secret)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1826,10 +1842,10 @@ This family contains algorithm steps for different input lengths and instruction
 
 - [`hash\XXH3_accumulate_512_avx512`](../../docs/core_catalog/bindings/hash.lm2#L1871)
 
-  **Call shape:**
+  **Call shape [`XXH3_accumulate_512_avx512`](../../docs/core_catalog/bindings/hash.lm2#L1871):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_accumulate_512_avx512(acc := input_acc; input := input_input; secret := input_secret)
+  hash\xxhash_modern\XXH3_accumulate_512_avx512(input_acc input_input input_secret)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1840,10 +1856,10 @@ This family contains algorithm steps for different input lengths and instruction
 
 - [`hash\XXH3_accumulate_512_lasx`](../../docs/core_catalog/bindings/hash.lm2#L1896)
 
-  **Call shape:**
+  **Call shape [`XXH3_accumulate_512_lasx`](../../docs/core_catalog/bindings/hash.lm2#L1896):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_accumulate_512_lasx(acc := input_acc; input := input_input; secret := input_secret)
+  hash\xxhash_modern\XXH3_accumulate_512_lasx(input_acc input_input input_secret)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1854,10 +1870,10 @@ This family contains algorithm steps for different input lengths and instruction
 
 - [`hash\XXH3_accumulate_512_lsx`](../../docs/core_catalog/bindings/hash.lm2#L1903)
 
-  **Call shape:**
+  **Call shape [`XXH3_accumulate_512_lsx`](../../docs/core_catalog/bindings/hash.lm2#L1903):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_accumulate_512_lsx(acc := input_acc; input := input_input; secret := input_secret)
+  hash\xxhash_modern\XXH3_accumulate_512_lsx(input_acc input_input input_secret)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1870,10 +1886,10 @@ This family contains algorithm steps for different input lengths and instruction
 
   The bulk processing loop for NEON and WASM SIMD128.
 
-  **Call shape:**
+  **Call shape [`XXH3_accumulate_512_neon`](../../docs/core_catalog/bindings/hash.lm2#L1911):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_accumulate_512_neon(acc := input_acc; input := input_input; secret := input_secret)
+  hash\xxhash_modern\XXH3_accumulate_512_neon(input_acc input_input input_secret)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1884,10 +1900,10 @@ This family contains algorithm steps for different input lengths and instruction
 
 - [`hash\XXH3_accumulate_512_rvv`](../../docs/core_catalog/bindings/hash.lm2#L1918)
 
-  **Call shape:**
+  **Call shape [`XXH3_accumulate_512_rvv`](../../docs/core_catalog/bindings/hash.lm2#L1918):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_accumulate_512_rvv(acc := input_acc; input := input_input; secret := input_secret)
+  hash\xxhash_modern\XXH3_accumulate_512_rvv(input_acc input_input input_secret)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1900,10 +1916,10 @@ This family contains algorithm steps for different input lengths and instruction
 
   Processes a 64 byte block of data using the scalar path.
 
-  **Call shape:**
+  **Call shape [`XXH3_accumulate_512_scalar`](../../docs/core_catalog/bindings/hash.lm2#L1926):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_accumulate_512_scalar(acc := input_acc; input := input_input; secret := input_secret)
+  hash\xxhash_modern\XXH3_accumulate_512_scalar(input_acc input_input input_secret)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1914,10 +1930,10 @@ This family contains algorithm steps for different input lengths and instruction
 
 - [`hash\XXH3_accumulate_512_sse2`](../../docs/core_catalog/bindings/hash.lm2#L1884)
 
-  **Call shape:**
+  **Call shape [`XXH3_accumulate_512_sse2`](../../docs/core_catalog/bindings/hash.lm2#L1884):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_accumulate_512_sse2(acc := input_acc; input := input_input; secret := input_secret)
+  hash\xxhash_modern\XXH3_accumulate_512_sse2(input_acc input_input input_secret)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1928,10 +1944,10 @@ This family contains algorithm steps for different input lengths and instruction
 
 - [`hash\XXH3_accumulate_512_sve`](../../docs/core_catalog/bindings/hash.lm2#L1933)
 
-  **Call shape:**
+  **Call shape [`XXH3_accumulate_512_sve`](../../docs/core_catalog/bindings/hash.lm2#L1933):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_accumulate_512_sve(acc := input_acc; input := input_input; secret := input_secret)
+  hash\xxhash_modern\XXH3_accumulate_512_sve(input_acc input_input input_secret)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1942,10 +1958,10 @@ This family contains algorithm steps for different input lengths and instruction
 
 - [`hash\XXH3_accumulate_512_vsx`](../../docs/core_catalog/bindings/hash.lm2#L1940)
 
-  **Call shape:**
+  **Call shape [`XXH3_accumulate_512_vsx`](../../docs/core_catalog/bindings/hash.lm2#L1940):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_accumulate_512_vsx(acc := input_acc; input := input_input; secret := input_secret)
+  hash\xxhash_modern\XXH3_accumulate_512_vsx(input_acc input_input input_secret)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1956,10 +1972,10 @@ This family contains algorithm steps for different input lengths and instruction
 
 - [`hash\XXH3_accumulate_sve`](../../docs/core_catalog/bindings/hash.lm2#L2031)
 
-  **Call shape:**
+  **Call shape [`XXH3_accumulate_sve`](../../docs/core_catalog/bindings/hash.lm2#L2031):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_accumulate_sve(acc := input_acc; input := input_input; secret := input_secret; nbStripes := input_nbStripes)
+  hash\xxhash_modern\XXH3_accumulate_sve(input_acc input_input input_secret input_nbStripes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1974,10 +1990,10 @@ This family contains algorithm steps for different input lengths and instruction
 
   **Result:** Pointer past the end of `input` after processing
 
-  **Call shape:**
+  **Call shape [`XXH3_consumeStripes`](../../docs/core_catalog/bindings/hash.lm2#L2016):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_consumeStripes(acc := input_acc; nbStripesSoFarPtr := input_nbStripesSoFarPtr; nbStripesPerBlock := input_nbStripesPerBlock; input := input_input; nbStripes := input_nbStripes; secret := input_secret; secretLimit := input_secretLimit; f_acc := input_f_acc; f_scramble := input_f_scramble)
+  hash\xxhash_modern\XXH3_consumeStripes(input_acc input_nbStripesSoFarPtr input_nbStripesPerBlock input_input input_nbStripes input_secret input_secretLimit input_f_acc input_f_scramble)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1990,10 +2006,10 @@ This family contains algorithm steps for different input lengths and instruction
 
   It's important for performance that XXH3_hashLong() is not inlined.
 
-  **Call shape:**
+  **Call shape [`XXH3_hashLong_128b_default`](../../docs/core_catalog/bindings/hash.lm2#L1343):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_hashLong_128b_default(input := input_input; len := input_len; seed64 := input_seed64; secret := input_secret; secretLen := input_secretLen)
+  hash\xxhash_modern\XXH3_hashLong_128b_default(input_input input_len input_seed64 input_secret input_secretLen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2004,10 +2020,10 @@ This family contains algorithm steps for different input lengths and instruction
 
 - [`hash\XXH3_hashLong_128b_internal`](../../docs/core_catalog/bindings/hash.lm2#L1443)
 
-  **Call shape:**
+  **Call shape [`XXH3_hashLong_128b_internal`](../../docs/core_catalog/bindings/hash.lm2#L1443):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_hashLong_128b_internal(input := input_input; len := input_len; secret := input_secret; secretSize := input_secretSize; f_acc := input_f_acc; f_scramble := input_f_scramble)
+  hash\xxhash_modern\XXH3_hashLong_128b_internal(input_input input_len input_secret input_secretSize input_f_acc input_f_scramble)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2020,10 +2036,10 @@ This family contains algorithm steps for different input lengths and instruction
 
   It's important for performance to pass `secretLen` (when it's static) to the compiler, so that it can properly optimize the vectorized loop.
 
-  **Call shape:**
+  **Call shape [`XXH3_hashLong_128b_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1325):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_hashLong_128b_withSecret(input := input_input; len := input_len; seed64 := input_seed64; secret := input_secret; secretLen := input_secretLen)
+  hash\xxhash_modern\XXH3_hashLong_128b_withSecret(input_input input_len input_seed64 input_secret input_secretLen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2036,10 +2052,10 @@ This family contains algorithm steps for different input lengths and instruction
 
   It's important for performance that XXH3_hashLong is not inlined.
 
-  **Call shape:**
+  **Call shape [`XXH3_hashLong_128b_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L1505):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_hashLong_128b_withSeed(input := input_input; len := input_len; seed64 := input_seed64; secret := input_secret; secretLen := input_secretLen)
+  hash\xxhash_modern\XXH3_hashLong_128b_withSeed(input_input input_len input_seed64 input_secret input_secretLen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2050,10 +2066,10 @@ This family contains algorithm steps for different input lengths and instruction
 
 - [`hash\XXH3_hashLong_128b_withSeed_internal`](../../docs/core_catalog/bindings/hash.lm2#L1463)
 
-  **Call shape:**
+  **Call shape [`XXH3_hashLong_128b_withSeed_internal`](../../docs/core_catalog/bindings/hash.lm2#L1463):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_hashLong_128b_withSeed_internal(input := input_input; len := input_len; seed64 := input_seed64; f_acc := input_f_acc; f_scramble := input_f_scramble; f_initSec := input_f_initSec)
+  hash\xxhash_modern\XXH3_hashLong_128b_withSeed_internal(input_input input_len input_seed64 input_f_acc input_f_scramble input_f_initSec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2066,10 +2082,10 @@ This family contains algorithm steps for different input lengths and instruction
 
   It's preferable for performance that XXH3_hashLong is not inlined, as it results in a smaller function for small data, easier to the instruction cache. Note that inside this no_inline function, we do inline the internal loop, and provide a statically defined secret size to allow optimization of vector loop.
 
-  **Call shape:**
+  **Call shape [`XXH3_hashLong_64b_default`](../../docs/core_catalog/bindings/hash.lm2#L1385):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_hashLong_64b_default(input := input_input; len := input_len; seed64 := input_seed64; secret := input_secret; secretLen := input_secretLen)
+  hash\xxhash_modern\XXH3_hashLong_64b_default(input_input input_len input_seed64 input_secret input_secretLen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2080,10 +2096,10 @@ This family contains algorithm steps for different input lengths and instruction
 
 - [`hash\XXH3_hashLong_64b_internal`](../../docs/core_catalog/bindings/hash.lm2#L1423)
 
-  **Call shape:**
+  **Call shape [`XXH3_hashLong_64b_internal`](../../docs/core_catalog/bindings/hash.lm2#L1423):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_hashLong_64b_internal(input := input_input; len := input_len; secret := input_secret; secretSize := input_secretSize; f_acc := input_f_acc; f_scramble := input_f_scramble)
+  hash\xxhash_modern\XXH3_hashLong_64b_internal(input_input input_len input_secret input_secretSize input_f_acc input_f_scramble)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2096,10 +2112,10 @@ This family contains algorithm steps for different input lengths and instruction
 
   It's important for performance to transmit secret's size (when it's static) so that the compiler can properly optimize the vectorized loop. This makes a big performance difference for "medium" keys (<1 KB) when using AVX instruction set. When the secret size is unknown, or on GCC 12 where the mix of NO_INLINE and FORCE_INLINE breaks -Og, this is XXH_NO_INLINE.
 
-  **Call shape:**
+  **Call shape [`XXH3_hashLong_64b_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1365):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_hashLong_64b_withSecret(input := input_input; len := input_len; seed64 := input_seed64; secret := input_secret; secretLen := input_secretLen)
+  hash\xxhash_modern\XXH3_hashLong_64b_withSecret(input_input input_len input_seed64 input_secret input_secretLen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2112,10 +2128,10 @@ This family contains algorithm steps for different input lengths and instruction
 
   It's important for performance that XXH3_hashLong is not inlined.
 
-  **Call shape:**
+  **Call shape [`XXH3_hashLong_64b_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L1403):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_hashLong_64b_withSeed(input := input_input; len := input_len; seed := input_seed; secret := input_secret; secretLen := input_secretLen)
+  hash\xxhash_modern\XXH3_hashLong_64b_withSeed(input_input input_len input_seed input_secret input_secretLen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2128,10 +2144,10 @@ This family contains algorithm steps for different input lengths and instruction
 
   Generate a custom key based on alteration of default XXH3_kSecret with the seed, and then use this key for long mode hashing.
 
-  **Call shape:**
+  **Call shape [`XXH3_hashLong_64b_withSeed_internal`](../../docs/core_catalog/bindings/hash.lm2#L1527):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_hashLong_64b_withSeed_internal(input := input_input; len := input_len; seed := input_seed; f_acc := input_f_acc; f_scramble := input_f_scramble; f_initSec := input_f_initSec)
+  hash\xxhash_modern\XXH3_hashLong_64b_withSeed_internal(input_input input_len input_seed input_f_acc input_f_scramble input_f_initSec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2142,10 +2158,10 @@ This family contains algorithm steps for different input lengths and instruction
 
 - [`hash\XXH3_hashLong_internal_loop`](../../docs/core_catalog/bindings/hash.lm2#L2052)
 
-  **Call shape:**
+  **Call shape [`XXH3_hashLong_internal_loop`](../../docs/core_catalog/bindings/hash.lm2#L2052):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_hashLong_internal_loop(acc := input_acc; input := input_input; len := input_len; secret := input_secret; secretSize := input_secretSize; f_acc := input_f_acc; f_scramble := input_f_scramble)
+  hash\xxhash_modern\XXH3_hashLong_internal_loop(input_acc input_input input_len input_secret input_secretSize input_f_acc input_f_scramble)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2158,10 +2174,10 @@ This family contains algorithm steps for different input lengths and instruction
 
   Assumption: `secret` size is >= XXH3_SECRET_SIZE_MIN
 
-  **Call shape:**
+  **Call shape [`XXH3_len_0to16_128b`](../../docs/core_catalog/bindings/hash.lm2#L1698):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_len_0to16_128b(input := input_input; len := input_len; secret := input_secret; seed := input_seed)
+  hash\xxhash_modern\XXH3_len_0to16_128b(input_input input_len input_secret input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2172,10 +2188,10 @@ This family contains algorithm steps for different input lengths and instruction
 
 - [`hash\XXH3_len_0to16_64b`](../../docs/core_catalog/bindings/hash.lm2#L1740)
 
-  **Call shape:**
+  **Call shape [`XXH3_len_0to16_64b`](../../docs/core_catalog/bindings/hash.lm2#L1740):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_len_0to16_64b(input := input_input; len := input_len; secret := input_secret; seed := input_seed)
+  hash\xxhash_modern\XXH3_len_0to16_64b(input_input input_len input_secret input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2186,10 +2202,10 @@ This family contains algorithm steps for different input lengths and instruction
 
 - [`hash\XXH3_len_129to240_128b`](../../docs/core_catalog/bindings/hash.lm2#L1638)
 
-  **Call shape:**
+  **Call shape [`XXH3_len_129to240_128b`](../../docs/core_catalog/bindings/hash.lm2#L1638):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_len_129to240_128b(input := input_input; len := input_len; secret := input_secret; secretSize := input_secretSize; seed := input_seed)
+  hash\xxhash_modern\XXH3_len_129to240_128b(input_input input_len input_secret input_secretSize input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2200,10 +2216,10 @@ This family contains algorithm steps for different input lengths and instruction
 
 - [`hash\XXH3_len_129to240_64b`](../../docs/core_catalog/bindings/hash.lm2#L1611)
 
-  **Call shape:**
+  **Call shape [`XXH3_len_129to240_64b`](../../docs/core_catalog/bindings/hash.lm2#L1611):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_len_129to240_64b(input := input_input; len := input_len; secret := input_secret; secretSize := input_secretSize; seed := input_seed)
+  hash\xxhash_modern\XXH3_len_129to240_64b(input_input input_len input_secret input_secretSize input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2214,10 +2230,10 @@ This family contains algorithm steps for different input lengths and instruction
 
 - [`hash\XXH3_len_17to128_128b`](../../docs/core_catalog/bindings/hash.lm2#L1647)
 
-  **Call shape:**
+  **Call shape [`XXH3_len_17to128_128b`](../../docs/core_catalog/bindings/hash.lm2#L1647):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_len_17to128_128b(input := input_input; len := input_len; secret := input_secret; secretSize := input_secretSize; seed := input_seed)
+  hash\xxhash_modern\XXH3_len_17to128_128b(input_input input_len input_secret input_secretSize input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2230,10 +2246,10 @@ This family contains algorithm steps for different input lengths and instruction
 
   For mid range keys, XXH3 uses a Mum-hash variant.
 
-  **Call shape:**
+  **Call shape [`XXH3_len_17to128_64b`](../../docs/core_catalog/bindings/hash.lm2#L1621):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_len_17to128_64b(input := input_input; len := input_len; secret := input_secret; secretSize := input_secretSize; seed := input_seed)
+  hash\xxhash_modern\XXH3_len_17to128_64b(input_input input_len input_secret input_secretSize input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2246,10 +2262,10 @@ This family contains algorithm steps for different input lengths and instruction
 
   ========================================== XXH3 128 bits (a.k.a XXH128) ========================================== XXH3's 128-bit variant has better mixing and strength than the 64-bit variant, even without counting the significantly larger output size.
 
-  **Call shape:**
+  **Call shape [`XXH3_len_1to3_128b`](../../docs/core_catalog/bindings/hash.lm2#L1709):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_len_1to3_128b(input := input_input; len := input_len; secret := input_secret; seed := input_seed)
+  hash\xxhash_modern\XXH3_len_1to3_128b(input_input input_len input_secret input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2262,10 +2278,10 @@ This family contains algorithm steps for different input lengths and instruction
 
   At very short lengths, there isn't enough input to fully hide secrets, or use the entire secret.
 
-  **Call shape:**
+  **Call shape [`XXH3_len_1to3_64b`](../../docs/core_catalog/bindings/hash.lm2#L1749):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_len_1to3_64b(input := input_input; len := input_len; secret := input_secret; seed := input_seed)
+  hash\xxhash_modern\XXH3_len_1to3_64b(input_input input_len input_secret input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2276,10 +2292,10 @@ This family contains algorithm steps for different input lengths and instruction
 
 - [`hash\XXH3_len_4to8_128b`](../../docs/core_catalog/bindings/hash.lm2#L1717)
 
-  **Call shape:**
+  **Call shape [`XXH3_len_4to8_128b`](../../docs/core_catalog/bindings/hash.lm2#L1717):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_len_4to8_128b(input := input_input; len := input_len; secret := input_secret; seed := input_seed)
+  hash\xxhash_modern\XXH3_len_4to8_128b(input_input input_len input_secret input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2290,10 +2306,10 @@ This family contains algorithm steps for different input lengths and instruction
 
 - [`hash\XXH3_len_4to8_64b`](../../docs/core_catalog/bindings/hash.lm2#L1757)
 
-  **Call shape:**
+  **Call shape [`XXH3_len_4to8_64b`](../../docs/core_catalog/bindings/hash.lm2#L1757):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_len_4to8_64b(input := input_input; len := input_len; secret := input_secret; seed := input_seed)
+  hash\xxhash_modern\XXH3_len_4to8_64b(input_input input_len input_secret input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2304,10 +2320,10 @@ This family contains algorithm steps for different input lengths and instruction
 
 - [`hash\XXH3_len_9to16_128b`](../../docs/core_catalog/bindings/hash.lm2#L1725)
 
-  **Call shape:**
+  **Call shape [`XXH3_len_9to16_128b`](../../docs/core_catalog/bindings/hash.lm2#L1725):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_len_9to16_128b(input := input_input; len := input_len; secret := input_secret; seed := input_seed)
+  hash\xxhash_modern\XXH3_len_9to16_128b(input_input input_len input_secret input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2318,10 +2334,10 @@ This family contains algorithm steps for different input lengths and instruction
 
 - [`hash\XXH3_len_9to16_64b`](../../docs/core_catalog/bindings/hash.lm2#L1765)
 
-  **Call shape:**
+  **Call shape [`XXH3_len_9to16_64b`](../../docs/core_catalog/bindings/hash.lm2#L1765):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_len_9to16_64b(input := input_input; len := input_len; secret := input_secret; seed := input_seed)
+  hash\xxhash_modern\XXH3_len_9to16_64b(input_input input_len input_secret input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2334,10 +2350,10 @@ This family contains algorithm steps for different input lengths and instruction
 
   DISCLAIMER: the mid-size code path built on XXH3_mix16B() (lengths 17 to 240) has known collision weaknesses. XXH3 is a non-cryptographic hash: collision resistance is not one of its guarantees, and the seed (or custom secret) only makes intentional collisions *harder*, it is not a security boundary. These weaknesses are nonetheless documented here, so that users relying on a seed for a low per-pair collision probability know what to expect.
 
-  **Call shape:**
+  **Call shape [`XXH3_mix16B`](../../docs/core_catalog/bindings/hash.lm2#L1593):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_mix16B(input := input_input; secret := input_secret; seed64 := input_seed64)
+  hash\xxhash_modern\XXH3_mix16B(input_input input_secret input_seed64)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2348,10 +2364,10 @@ This family contains algorithm steps for different input lengths and instruction
 
 - [`hash\XXH3_mix2Accs`](../../docs/core_catalog/bindings/hash.lm2#L1575)
 
-  **Call shape:**
+  **Call shape [`XXH3_mix2Accs`](../../docs/core_catalog/bindings/hash.lm2#L1575):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_mix2Accs(acc := input_acc; secret := input_secret)
+  hash\xxhash_modern\XXH3_mix2Accs(input_acc input_secret)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2362,7 +2378,7 @@ This family contains algorithm steps for different input lengths and instruction
 
 - [`hash\XXH3_scrambleAcc_avx2`](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_de4f1a92b1b8b1e1)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `XXH3_scrambleAcc_avx2`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [xxhash.h:5177](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5177)
 
@@ -2372,7 +2388,7 @@ This family contains algorithm steps for different input lengths and instruction
 
   XXH3_scrambleAcc: Scrambles the accumulators to improve mixing.
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `XXH3_scrambleAcc_avx512`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [xxhash.h:5067](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5067) · [xxhash.h:5089](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5089)
 
@@ -2380,7 +2396,7 @@ This family contains algorithm steps for different input lengths and instruction
 
 - [`hash\XXH3_scrambleAcc_lasx`](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_e30849b89f0144a5)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `XXH3_scrambleAcc_lasx`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [xxhash.h:5856](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5856)
 
@@ -2388,7 +2404,7 @@ This family contains algorithm steps for different input lengths and instruction
 
 - [`hash\XXH3_scrambleAcc_lsx`](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_1680c2be9980631b)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `XXH3_scrambleAcc_lsx`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [xxhash.h:5792](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5792)
 
@@ -2396,7 +2412,7 @@ This family contains algorithm steps for different input lengths and instruction
 
 - [`hash\XXH3_scrambleAcc_neon`](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_b880b90303149929)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `XXH3_scrambleAcc_neon`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [xxhash.h:5519](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5519)
 
@@ -2404,7 +2420,7 @@ This family contains algorithm steps for different input lengths and instruction
 
 - [`hash\XXH3_scrambleAcc_rvv`](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_97f4f147cc069c63)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `XXH3_scrambleAcc_rvv`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [xxhash.h:5939](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5939)
 
@@ -2414,10 +2430,10 @@ This family contains algorithm steps for different input lengths and instruction
 
   Scrambles the accumulators after a large chunk has been read
 
-  **Call shape:**
+  **Call shape [`XXH3_scrambleAcc_scalar`](../../docs/core_catalog/bindings/hash.lm2#L1952):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_scrambleAcc_scalar(acc := input_acc; secret := input_secret)
+  hash\xxhash_modern\XXH3_scrambleAcc_scalar(input_acc input_secret)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2428,7 +2444,7 @@ This family contains algorithm steps for different input lengths and instruction
 
 - [`hash\XXH3_scrambleAcc_sse2`](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_d523b2b61a48315e)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `XXH3_scrambleAcc_sse2`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [xxhash.h:5284](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5284)
 
@@ -2436,7 +2452,7 @@ This family contains algorithm steps for different input lengths and instruction
 
 - [`hash\XXH3_scrambleAcc_vsx`](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_6cebb4ceafdbe727)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `XXH3_scrambleAcc_vsx`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [xxhash.h:5614](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5614)
 
@@ -2448,10 +2464,10 @@ This family contains algorithm steps for different input lengths and instruction
 
   **Result:** 64-bit product of the low 32 bits of `x` and `y.`
 
-  **Call shape:**
+  **Call shape [`XXH_mult32to64`](../../docs/core_catalog/bindings/hash.lm2#L829):**
 
   ```lm2
-  hash\xxhash_modern\XXH_mult32to64(x := input_x; y := input_y)
+  hash\xxhash_modern\XXH_mult32to64(input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2464,10 +2480,10 @@ This family contains algorithm steps for different input lengths and instruction
 
   In XXH3_scalarRound(), GCC and Clang have a similar codegen issue, where they emit an excess mask and a full 64-bit multiply-add (MADD X-form).
 
-  **Call shape:**
+  **Call shape [`XXH_mult32to64_add64`](../../docs/core_catalog/bindings/hash.lm2#L816):**
 
   ```lm2
-  hash\xxhash_modern\XXH_mult32to64_add64(lhs := input_lhs; rhs := input_rhs; acc := input_acc)
+  hash\xxhash_modern\XXH_mult32to64_add64(input_lhs input_rhs input_acc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2478,10 +2494,10 @@ This family contains algorithm steps for different input lengths and instruction
 
 - [`hash\XXH_readBE32`](../../docs/core_catalog/bindings/hash.lm2#L717)
 
-  **Call shape:**
+  **Call shape [`XXH_readBE32`](../../docs/core_catalog/bindings/hash.lm2#L717):**
 
   ```lm2
-  hash\xxhash_modern\XXH_readBE32(memPtr := input_memPtr)
+  hash\xxhash_modern\XXH_readBE32(input_memPtr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2492,10 +2508,10 @@ This family contains algorithm steps for different input lengths and instruction
 
 - [`hash\XXH_readBE64`](../../docs/core_catalog/bindings/hash.lm2#L732)
 
-  **Call shape:**
+  **Call shape [`XXH_readBE64`](../../docs/core_catalog/bindings/hash.lm2#L732):**
 
   ```lm2
-  hash\xxhash_modern\XXH_readBE64(memPtr := input_memPtr)
+  hash\xxhash_modern\XXH_readBE64(input_memPtr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2508,10 +2524,10 @@ This family contains algorithm steps for different input lengths and instruction
 
   XXH_FORCE_MEMORY_ACCESS==3 is an endian-independent byteshift load.
 
-  **Call shape:**
+  **Call shape [`XXH_readLE32`](../../docs/core_catalog/bindings/hash.lm2#L723):**
 
   ```lm2
-  hash\xxhash_modern\XXH_readLE32(memPtr := input_memPtr)
+  hash\xxhash_modern\XXH_readLE32(input_memPtr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2522,10 +2538,10 @@ This family contains algorithm steps for different input lengths and instruction
 
 - [`hash\XXH_readLE32_align`](../../docs/core_catalog/bindings/hash.lm2#L1475)
 
-  **Call shape:**
+  **Call shape [`XXH_readLE32_align`](../../docs/core_catalog/bindings/hash.lm2#L1475):**
 
   ```lm2
-  hash\xxhash_modern\XXH_readLE32_align(ptr := input_ptr; align := input_align)
+  hash\xxhash_modern\XXH_readLE32_align(input_ptr input_align)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2538,10 +2554,10 @@ This family contains algorithm steps for different input lengths and instruction
 
   XXH_FORCE_MEMORY_ACCESS==3 is an endian-independent byteshift load.
 
-  **Call shape:**
+  **Call shape [`XXH_readLE64`](../../docs/core_catalog/bindings/hash.lm2#L738):**
 
   ```lm2
-  hash\xxhash_modern\XXH_readLE64(memPtr := input_memPtr)
+  hash\xxhash_modern\XXH_readLE64(input_memPtr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2552,10 +2568,10 @@ This family contains algorithm steps for different input lengths and instruction
 
 - [`hash\XXH_readLE64_align`](../../docs/core_catalog/bindings/hash.lm2#L1486)
 
-  **Call shape:**
+  **Call shape [`XXH_readLE64_align`](../../docs/core_catalog/bindings/hash.lm2#L1486):**
 
   ```lm2
-  hash\xxhash_modern\XXH_readLE64_align(ptr := input_ptr; align := input_align)
+  hash\xxhash_modern\XXH_readLE64_align(input_ptr input_align)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2566,10 +2582,10 @@ This family contains algorithm steps for different input lengths and instruction
 
 - [`hash\XXH_writeLE64`](../../docs/core_catalog/bindings/hash.lm2#L2128)
 
-  **Call shape:**
+  **Call shape [`XXH_writeLE64`](../../docs/core_catalog/bindings/hash.lm2#L2128):**
 
   ```lm2
-  hash\xxhash_modern\XXH_writeLE64(dst := input_dst; v64 := input_v64)
+  hash\xxhash_modern\XXH_writeLE64(input_dst input_v64)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2580,10 +2596,10 @@ This family contains algorithm steps for different input lengths and instruction
 
 - [`hash\XXH3_initCustomSecret_avx2`](../../docs/core_catalog/bindings/hash.lm2#L1788)
 
-  **Call shape:**
+  **Call shape [`XXH3_initCustomSecret_avx2`](../../docs/core_catalog/bindings/hash.lm2#L1788):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_initCustomSecret_avx2(customSecret := input_customSecret; seed64 := input_seed64)
+  hash\xxhash_modern\XXH3_initCustomSecret_avx2(input_customSecret input_seed64)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2594,10 +2610,10 @@ This family contains algorithm steps for different input lengths and instruction
 
 - [`hash\XXH3_initCustomSecret_avx512`](../../docs/core_catalog/bindings/hash.lm2#L1799)
 
-  **Call shape:**
+  **Call shape [`XXH3_initCustomSecret_avx512`](../../docs/core_catalog/bindings/hash.lm2#L1799):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_initCustomSecret_avx512(customSecret := input_customSecret; seed64 := input_seed64)
+  hash\xxhash_modern\XXH3_initCustomSecret_avx512(input_customSecret input_seed64)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2608,10 +2624,10 @@ This family contains algorithm steps for different input lengths and instruction
 
 - [`hash\XXH3_initCustomSecret_sse2`](../../docs/core_catalog/bindings/hash.lm2#L1777)
 
-  **Call shape:**
+  **Call shape [`XXH3_initCustomSecret_sse2`](../../docs/core_catalog/bindings/hash.lm2#L1777):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_initCustomSecret_sse2(customSecret := input_customSecret; seed64 := input_seed64)
+  hash\xxhash_modern\XXH3_initCustomSecret_sse2(input_customSecret input_seed64)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2637,10 +2653,10 @@ This is the 32-bit xxHash variant with one-shot and streaming interfaces.
 
   **Result:** The calculated 32-bit xxHash32 value.
 
-  **Call shape:**
+  **Call shape [`XXH32`](../../docs/core_catalog/bindings/hash.lm2#L1563):**
 
   ```lm2
-  hash\xxhash_modern\XXH32(input := input_input; length := input_length; seed := input_seed)
+  hash\xxhash_modern\XXH32(input_input input_length input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2655,10 +2671,10 @@ This is the 32-bit xxHash variant with one-shot and streaming interfaces.
 
   **Result:** the end input pointer.
 
-  **Call shape:**
+  **Call shape [`XXH32_consumeLong`](../../docs/core_catalog/bindings/hash.lm2#L1970):**
 
   ```lm2
-  hash\xxhash_modern\XXH32_consumeLong(acc := input_acc; input := input_input; len := input_len; align := input_align)
+  hash\xxhash_modern\XXH32_consumeLong(input_acc input_input input_len input_align)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2673,10 +2689,10 @@ This is the 32-bit xxHash variant with one-shot and streaming interfaces.
 
   **Result:** The calculated 32-bit xxHash32 value from that state.
 
-  **Call shape:**
+  **Call shape [`XXH32_digest`](../../docs/core_catalog/bindings/hash.lm2#L707):**
 
   ```lm2
-  hash\xxhash_modern\XXH32_digest(statePtr := input_statePtr)
+  hash\xxhash_modern\XXH32_digest(input_statePtr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2687,10 +2703,10 @@ This is the 32-bit xxHash variant with one-shot and streaming interfaces.
 
 - [`hash\XXH32_endian_align`](../../docs/core_catalog/bindings/hash.lm2#L1681)
 
-  **Call shape:**
+  **Call shape [`XXH32_endian_align`](../../docs/core_catalog/bindings/hash.lm2#L1681):**
 
   ```lm2
-  hash\xxhash_modern\XXH32_endian_align(input := input_input; len := input_len; seed := input_seed; align := input_align)
+  hash\xxhash_modern\XXH32_endian_align(input_input input_len input_seed input_align)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2703,10 +2719,10 @@ This is the 32-bit xxHash variant with one-shot and streaming interfaces.
 
   Merges the accumulator lanes together for XXH32()
 
-  **Call shape:**
+  **Call shape [`XXH32_mergeAccs`](../../docs/core_catalog/bindings/hash.lm2#L759):**
 
   ```lm2
-  hash\xxhash_modern\XXH32_mergeAccs(acc := input_acc)
+  hash\xxhash_modern\XXH32_mergeAccs(input_acc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2730,7 +2746,7 @@ Examples:
         c.XXH32_hash_t: seed
         return: c.lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH32_hash_t_578fed0766
         run:
-            return: hash\XXH32(input := input; length := length; seed := seed)
+            return: hash\XXH32(input length seed)
 ```
 
 Native inputs of this example:
@@ -2768,10 +2784,10 @@ This is the 64-bit xxHash variant; the seed and byte sequence determine the resu
 
   **Result:** The calculated 64-bit xxHash64 value.
 
-  **Call shape:**
+  **Call shape [`XXH64`](../../docs/core_catalog/bindings/hash.lm2#L1219):**
 
   ```lm2
-  hash\xxhash_modern\XXH64(input := input_input; length := input_length; seed := input_seed)
+  hash\xxhash_modern\XXH64(input_input input_length input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2786,10 +2802,10 @@ This is the 64-bit xxHash variant; the seed and byte sequence determine the resu
 
   **Result:** the end input pointer.
 
-  **Call shape:**
+  **Call shape [`XXH64_consumeLong`](../../docs/core_catalog/bindings/hash.lm2#L1988):**
 
   ```lm2
-  hash\xxhash_modern\XXH64_consumeLong(acc := input_acc; input := input_input; len := input_len; align := input_align)
+  hash\xxhash_modern\XXH64_consumeLong(input_acc input_input input_len input_align)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2804,10 +2820,10 @@ This is the 64-bit xxHash variant; the seed and byte sequence determine the resu
 
   **Result:** The calculated 64-bit xxHash64 value from that state.
 
-  **Call shape:**
+  **Call shape [`XXH64_digest`](../../docs/core_catalog/bindings/hash.lm2#L669):**
 
   ```lm2
-  hash\xxhash_modern\XXH64_digest(statePtr := input_statePtr)
+  hash\xxhash_modern\XXH64_digest(input_statePtr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2822,10 +2838,10 @@ This is the 64-bit xxHash variant; the seed and byte sequence determine the resu
 
   **Result:** The calculated hash.
 
-  **Call shape:**
+  **Call shape [`XXH64_endian_align`](../../docs/core_catalog/bindings/hash.lm2#L1665):**
 
   ```lm2
-  hash\xxhash_modern\XXH64_endian_align(input := input_input; len := input_len; seed := input_seed; align := input_align)
+  hash\xxhash_modern\XXH64_endian_align(input_input input_len input_seed input_align)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2838,10 +2854,10 @@ This is the 64-bit xxHash variant; the seed and byte sequence determine the resu
 
   Merges the accumulator lanes together for XXH64()
 
-  **Call shape:**
+  **Call shape [`XXH64_mergeAccs`](../../docs/core_catalog/bindings/hash.lm2#L770):**
 
   ```lm2
-  hash\xxhash_modern\XXH64_mergeAccs(acc := input_acc)
+  hash\xxhash_modern\XXH64_mergeAccs(input_acc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2864,10 +2880,10 @@ An existing hash is converted to a stable byte representation or compared with a
 
   Converts an `XXH128_hash_t` to a big endian `XXH128_canonical_t`.
 
-  **Call shape:**
+  **Call shape [`XXH128_canonicalFromHash`](../../docs/core_catalog/bindings/hash.lm2#L892):**
 
   ```lm2
-  hash\xxhash_modern\XXH128_canonicalFromHash(dst := input_dst; hash := input_hash)
+  hash\xxhash_modern\XXH128_canonicalFromHash(input_dst input_hash)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2884,10 +2900,10 @@ An existing hash is converted to a stable byte representation or compared with a
   =0 if `h128_1` == `h128_2`
   <0 if `h128_1`  < `h128_2`
 
-  **Call shape:**
+  **Call shape [`XXH128_cmp`](../../docs/core_catalog/bindings/hash.lm2#L683):**
 
   ```lm2
-  hash\xxhash_modern\XXH128_cmp(h128_1 := input_h128_1; h128_2 := input_h128_2)
+  hash\xxhash_modern\XXH128_cmp(input_h128_1 input_h128_2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2902,10 +2918,10 @@ An existing hash is converted to a stable byte representation or compared with a
 
   **Result:** The converted hash.
 
-  **Call shape:**
+  **Call shape [`XXH128_hashFromCanonical`](../../docs/core_catalog/bindings/hash.lm2#L622):**
 
   ```lm2
-  hash\xxhash_modern\XXH128_hashFromCanonical(src := input_src)
+  hash\xxhash_modern\XXH128_hashFromCanonical(input_src)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2921,10 +2937,10 @@ An existing hash is converted to a stable byte representation or compared with a
   **Result:** `1` if `h1` and `h2` are equal.
   `0` if they are not.
 
-  **Call shape:**
+  **Call shape [`XXH128_isEqual`](../../docs/core_catalog/bindings/hash.lm2#L591):**
 
   ```lm2
-  hash\xxhash_modern\XXH128_isEqual(h1 := input_h1; h2 := input_h2)
+  hash\xxhash_modern\XXH128_isEqual(input_h1 input_h2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2937,10 +2953,10 @@ An existing hash is converted to a stable byte representation or compared with a
 
   Converts an `XXH32_hash_t` to a big endian `XXH32_canonical_t`.
 
-  **Call shape:**
+  **Call shape [`XXH32_canonicalFromHash`](../../docs/core_catalog/bindings/hash.lm2#L2140):**
 
   ```lm2
-  hash\xxhash_modern\XXH32_canonicalFromHash(dst := input_dst; hash := input_hash)
+  hash\xxhash_modern\XXH32_canonicalFromHash(input_dst input_hash)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2955,10 +2971,10 @@ An existing hash is converted to a stable byte representation or compared with a
 
   **Result:** The converted hash.
 
-  **Call shape:**
+  **Call shape [`XXH32_hashFromCanonical`](../../docs/core_catalog/bindings/hash.lm2#L695):**
 
   ```lm2
-  hash\xxhash_modern\XXH32_hashFromCanonical(src := input_src)
+  hash\xxhash_modern\XXH32_hashFromCanonical(input_src)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2971,10 +2987,10 @@ An existing hash is converted to a stable byte representation or compared with a
 
   Converts an `XXH64_hash_t` to a big endian `XXH64_canonical_t`.
 
-  **Call shape:**
+  **Call shape [`XXH64_canonicalFromHash`](../../docs/core_catalog/bindings/hash.lm2#L1033):**
 
   ```lm2
-  hash\xxhash_modern\XXH64_canonicalFromHash(dst := input_dst; hash := input_hash)
+  hash\xxhash_modern\XXH64_canonicalFromHash(input_dst input_hash)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2989,10 +3005,10 @@ An existing hash is converted to a stable byte representation or compared with a
 
   **Result:** The converted hash.
 
-  **Call shape:**
+  **Call shape [`XXH64_hashFromCanonical`](../../docs/core_catalog/bindings/hash.lm2#L657):**
 
   ```lm2
-  hash\xxhash_modern\XXH64_hashFromCanonical(src := input_src)
+  hash\xxhash_modern\XXH64_hashFromCanonical(input_src)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

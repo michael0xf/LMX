@@ -48,7 +48,7 @@ C99Help_documents_ezxml:
             c.lmx_documents_ezxml_readonly_char_5a2ccfaee5: attr
             return: c.lmx_documents_ezxml_readonly_char_8c60f8b37f
             run:
-                return: document\markup\ezxml_attr(xml := xml; attr := attr)
+                return: document\markup\ezxml_attr(xml attr)
     ---
     Tests:
         []char: file "documents_ezxml.help.lm2"
@@ -64,7 +64,7 @@ C99Help_documents_ezxml:
             check:
                 c.ezxml_t: input00_00 xml
                 c.lmx_documents_ezxml_readonly_char_5a2ccfaee5: input00_01 attr
-                c.lmx_documents_ezxml_readonly_char_8c60f8b37f: actual00 C99Help_documents_ezxml\Examples\usage\run(xml := input00_00; attr := input00_01)
+                c.lmx_documents_ezxml_readonly_char_8c60f8b37f: actual00 C99Help_documents_ezxml\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != 0
                     return: 0
                 return: 1

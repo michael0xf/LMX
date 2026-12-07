@@ -12,7 +12,7 @@ FxMapOption:
         throws: copy(@FxThrows\call)
         if: input\present = 0
             return: input
-        @: value FxApply\apply(transform; FxOne\make(input\value))
+        @: value FxApply\apply(transform, FxOne\make(input\value))
         return: FxSome\some(value := value)
 
 FxFilterOption:
@@ -24,7 +24,7 @@ FxFilterOption:
         @: heldInput input
         if: heldInput\present = 0
             return: heldInput
-        @: accepted FxApply\apply(accepts; FxOne\make(heldInput\value))
+        @: accepted FxApply\apply(accepts, FxOne\make(heldInput\value))
         if: FxSeqPredicate\truth(accepted) = 0
             return: FxNone\none()
         return: heldInput
@@ -48,7 +48,7 @@ FxOrElseGet:
         throws: copy(@FxThrows\call)
         if: input\present != 0
             return: input\value
-        return: FxApply\apply(fallback; ())
+        return: FxApply\apply(fallback, ())
 
 # C++/Rust/Scala optional fallback returns another container. Keep that contract
 # distinct from Java's payload-returning orElse/orElseGet.
@@ -60,7 +60,7 @@ FxOrElseOption:
         throws: copy(@FxThrows\call)
         if: input\present != 0
             return: input
-        @: record FxApply\apply(fallback; ())
+        @: record FxApply\apply(fallback, ())
         @FxMaybe: result record
         return: result
 
@@ -73,8 +73,8 @@ FxFoldOption:
     return: @
     foldOption:
         throws: copy(@FxThrows\call)
-        @: mapped FxMapOption\mapOption(input; whenPresent)
-        return: FxOrElseGet\orElseGet(mapped; whenEmpty)
+        @: mapped FxMapOption\mapOption(input whenPresent)
+        return: FxOrElseGet\orElseGet(mapped whenEmpty)
 
 FxFlattenOption:
     @FxMaybe: input
@@ -93,7 +93,7 @@ FxMapResult:
         throws: copy(@FxThrows\call)
         if: input\ok = 0
             return: input
-        @: value FxApply\apply(transform; FxOne\make(input\value))
+        @: value FxApply\apply(transform, FxOne\make(input\value))
         return: FxOk\ok(value := value)
 
 FxMapErr:
@@ -104,7 +104,7 @@ FxMapErr:
         throws: copy(@FxThrows\call)
         if: input\ok != 0
             return: input
-        @: reason FxApply\apply(transform; FxOne\make(input\reason))
+        @: reason FxApply\apply(transform, FxOne\make(input\reason))
         return: FxErr\err(reason := reason)
 
 # Result.or_else invokes one error-to-Result continuation. It does not wrap
@@ -117,7 +117,7 @@ FxOrElseResult:
         throws: copy(@FxThrows\call)
         if: input\ok != 0
             return: input
-        @: record FxApply\apply(fallback; FxOne\make(input\reason))
+        @: record FxApply\apply(fallback, FxOne\make(input\reason))
         @FxResult: result record
         return: result
 
@@ -136,7 +136,7 @@ FxFoldResult:
         else:
             operation := onError
             value := input\reason
-        return: FxApply\apply(operation; FxOne\make(value))
+        return: FxApply\apply(operation, FxOne\make(value))
 
 # Capture only the target's declared recoverable failures through FxTry.
 # Error payload is the complete FxOutcome as a typed @ record, preserving the
@@ -148,7 +148,7 @@ FxAttemptResult:
     return: @
     attempt:
         throws: copy(@FxThrows\kernel) FxRecordArity
-        @: outcome FxTry\attempt(operation; args)
+        @: outcome FxTry\attempt(operation args)
         if: outcome\ok != 0
             return: FxOk\ok(value := outcome\value)
         @: reason FxRecords\reference(outcome)
@@ -163,7 +163,7 @@ FxTap:
     tap:
         throws: copy(@FxThrows\call)
         @: heldValue value
-        FxApply\apply(action; FxOne\make(heldValue))
+        FxApply\apply(action, FxOne\make(heldValue))
         return: heldValue
 
 # One physical-name traversal; all three interfaces share its inputs and body.
@@ -187,9 +187,9 @@ FxFindField:
         while: i < length(labels)
             @[]char: candidate \labels[i]
             if: candidate != nil
-                if: FxEqualFields\equalFields(candidate; label) != 0
+                if: FxEqualFields\equalFields(candidate label) != 0
                     if: matched = occurrence
-                        return: FxSome\some(FxSeqRead\read(source; i))
+                        return: FxSome\some(FxSeqRead\read(source i))
                     matched += 1
             ---
             i += 1
@@ -200,7 +200,7 @@ FxHasField:
     return: int
     hasField:
         throws: copy(@FxThrows\sequence) FxIndex
-        @FxMaybe: found FxFindField\findField(source; label; occurrence)
+        @FxMaybe: found FxFindField\findField(source label occurrence)
         return: found\present
 
 FxGetField:
@@ -208,7 +208,7 @@ FxGetField:
     return: @
     getField:
         throws: copy(@FxThrows\sequence) FxIndex
-        @FxMaybe: found FxFindField\findField(source; label; occurrence)
+        @FxMaybe: found FxFindField\findField(source label occurrence)
         if: found\present = 0
             throw: FxIndex()
         return: found\value

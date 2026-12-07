@@ -4,15 +4,17 @@ Pinned source version: `c871f2be022ece7ef4f64230b4fb8e1fb9eb6023`. License: MIT.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_069b75a031c88c74"></a>
 ## `plm_audio_create_with_buffer`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `plm_buffer_t *` | Parameter of the source C declaration. |
-| `destroy_when_done` | `int` | Parameter of the source C declaration. |
+| `buffer` | `@c.plm_buffer_t` | — |
+| `destroy_when_done` | `int` | — |
 
 ```c
 plm_audio_t * plm_audio_create_with_buffer ( plm_buffer_t * buffer , int destroy_when_done )
@@ -24,10 +26,10 @@ Create an audio decoder with a plm_buffer as source.
 
 **Native result:** `plm_audio_t *`.
 
-**Call shape:**
+**Call shape [`plm_audio_create_with_buffer`](../video.lm2#L2839):**
 
 ```lm2
-video\pl_mpeg\plm_audio_create_with_buffer(buffer := input_buffer; destroy_when_done := input_destroy_when_done)
+video\pl_mpeg\plm_audio_create_with_buffer(input_buffer input_destroy_when_done)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -40,9 +42,9 @@ Source: [pl_mpeg.h:755](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_audio_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_audio_t` | — |
 
 ```c
 plm_samples_t * plm_audio_decode ( plm_audio_t * self )
@@ -52,10 +54,10 @@ Decode and return one "frame" of audio and advance the internal time by (PLM_AUD
 
 **Native result:** `plm_samples_t *`.
 
-**Call shape:**
+**Call shape [`plm_audio_decode`](../video.lm2#L3243):**
 
 ```lm2
-video\pl_mpeg\plm_audio_decode(self := input_self)
+video\pl_mpeg\plm_audio_decode(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -68,9 +70,9 @@ Source: [pl_mpeg.h:803](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_audio_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_audio_t` | — |
 
 ```c
 void plm_audio_destroy ( plm_audio_t * self )
@@ -80,10 +82,10 @@ Destroy an audio decoder and free all data.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`plm_audio_destroy`](../video.lm2#L3252):**
 
 ```lm2
-video\pl_mpeg\plm_audio_destroy(self := input_self)
+video\pl_mpeg\plm_audio_destroy(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -96,9 +98,9 @@ Source: [pl_mpeg.h:765](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_audio_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_audio_t` | — |
 
 ```c
 int plm_audio_get_samplerate ( plm_audio_t * self )
@@ -108,10 +110,10 @@ Get the samplerate in samples per second.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`plm_audio_get_samplerate`](../video.lm2#L3219):**
 
 ```lm2
-video\pl_mpeg\plm_audio_get_samplerate(self := input_self)
+video\pl_mpeg\plm_audio_get_samplerate(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -124,9 +126,9 @@ Source: [pl_mpeg.h:776](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_audio_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_audio_t` | — |
 
 ```c
 double plm_audio_get_time ( plm_audio_t * self )
@@ -136,10 +138,10 @@ Get the current internal time in seconds.
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`plm_audio_get_time`](../video.lm2#L3209):**
 
 ```lm2
-video\pl_mpeg\plm_audio_get_time(self := input_self)
+video\pl_mpeg\plm_audio_get_time(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -152,9 +154,9 @@ Source: [pl_mpeg.h:781](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_audio_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_audio_t` | — |
 
 ```c
 int plm_audio_has_ended ( plm_audio_t * self )
@@ -164,10 +166,10 @@ Get whether the file has ended. This will be cleared on rewind.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`plm_audio_has_ended`](../video.lm2#L3225):**
 
 ```lm2
-video\pl_mpeg\plm_audio_has_ended(self := input_self)
+video\pl_mpeg\plm_audio_has_ended(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -180,9 +182,9 @@ Source: [pl_mpeg.h:798](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_audio_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_audio_t` | — |
 
 ```c
 int plm_audio_has_header ( plm_audio_t * self )
@@ -192,10 +194,10 @@ Get whether a frame header was found and we can accurately report on samplerate.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`plm_audio_has_header`](../video.lm2#L3231):**
 
 ```lm2
-video\pl_mpeg\plm_audio_has_header(self := input_self)
+video\pl_mpeg\plm_audio_has_header(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -208,9 +210,9 @@ Source: [pl_mpeg.h:770](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_audio_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_audio_t` | — |
 
 ```c
 void plm_audio_rewind ( plm_audio_t * self )
@@ -220,10 +222,10 @@ Rewind the internal buffer. See plm_buffer_rewind().
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`plm_audio_rewind`](../video.lm2#L3258):**
 
 ```lm2
-video\pl_mpeg\plm_audio_rewind(self := input_self)
+video\pl_mpeg\plm_audio_rewind(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -236,10 +238,10 @@ Source: [pl_mpeg.h:793](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_audio_t *` | Parameter of the source C declaration. |
-| `time` | `double` | Parameter of the source C declaration. |
+| `self` | `@c.plm_audio_t` | — |
+| `time` | `double` | — |
 
 ```c
 void plm_audio_set_time ( plm_audio_t * self , double time )
@@ -249,10 +251,10 @@ Set the current internal time in seconds. This is only useful when you manipulat
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`plm_audio_set_time`](../video.lm2#L2811):**
 
 ```lm2
-video\pl_mpeg\plm_audio_set_time(self := input_self; time := input_time)
+video\pl_mpeg\plm_audio_set_time(input_self input_time)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -265,9 +267,9 @@ Source: [pl_mpeg.h:786](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `initial_capacity` | `size_t` | Parameter of the source C declaration. |
+| `initial_capacity` | `size_t` | — |
 
 ```c
 plm_buffer_t * plm_buffer_create_for_appending ( size_t initial_capacity )
@@ -277,10 +279,10 @@ Create an empty buffer with an initial capacity. The buffer will grow as needed.
 
 **Native result:** `plm_buffer_t *`.
 
-**Call shape:**
+**Call shape [`plm_buffer_create_for_appending`](../video.lm2#L3607):**
 
 ```lm2
-video\pl_mpeg\plm_buffer_create_for_appending(initial_capacity := input_initial_capacity)
+video\pl_mpeg\plm_buffer_create_for_appending(input_initial_capacity)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -293,13 +295,13 @@ Source: [pl_mpeg.h:522](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `load_callback` | `plm_buffer_load_callback` | Parameter of the source C declaration. |
-| `seek_callback` | `plm_buffer_seek_callback` | Parameter of the source C declaration. |
-| `tell_callback` | `plm_buffer_tell_callback` | Parameter of the source C declaration. |
-| `length` | `size_t` | Parameter of the source C declaration. |
-| `user` | `void *` | Parameter of the source C declaration. |
+| `load_callback` | `c.plm_buffer_load_callback` | — |
+| `seek_callback` | `c.plm_buffer_seek_callback` | — |
+| `tell_callback` | `c.plm_buffer_tell_callback` | — |
+| `length` | `size_t` | — |
+| `user` | `@` | — |
 
 ```c
 plm_buffer_t * plm_buffer_create_with_callbacks ( plm_buffer_load_callback load_callback , plm_buffer_seek_callback seek_callback , plm_buffer_tell_callback tell_callback , size_t length , void * user )
@@ -307,10 +309,10 @@ plm_buffer_t * plm_buffer_create_with_callbacks ( plm_buffer_load_callback load_
 
 **Native result:** `plm_buffer_t *`.
 
-**Call shape:**
+**Call shape [`plm_buffer_create_with_callbacks`](../video.lm2#L2771):**
 
 ```lm2
-video\pl_mpeg\plm_buffer_create_with_callbacks(load_callback := input_load_callback; seek_callback := input_seek_callback; tell_callback := input_tell_callback; length := input_length; user := input_user)
+video\pl_mpeg\plm_buffer_create_with_callbacks(input_load_callback input_seek_callback input_tell_callback input_length input_user)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -325,9 +327,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `capacity` | `size_t` | Parameter of the source C declaration. |
+| `capacity` | `size_t` | — |
 
 ```c
 plm_buffer_t * plm_buffer_create_with_capacity ( size_t capacity )
@@ -337,10 +339,10 @@ Create an empty buffer with an initial capacity. The buffer will grow as needed.
 
 **Native result:** `plm_buffer_t *`.
 
-**Call shape:**
+**Call shape [`plm_buffer_create_with_capacity`](../video.lm2#L3595):**
 
 ```lm2
-video\pl_mpeg\plm_buffer_create_with_capacity(capacity := input_capacity)
+video\pl_mpeg\plm_buffer_create_with_capacity(input_capacity)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -353,10 +355,10 @@ Source: [pl_mpeg.h:516](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fh` | `FILE *` | Parameter of the source C declaration. |
-| `close_when_done` | `int` | Parameter of the source C declaration. |
+| `fh` | `@c.FILE` | — |
+| `close_when_done` | `int` | — |
 
 ```c
 plm_buffer_t * plm_buffer_create_with_file ( FILE * fh , int close_when_done )
@@ -366,10 +368,10 @@ Create a buffer instance with a file handle. Pass TRUE to close_when_done to let
 
 **Native result:** `plm_buffer_t *`.
 
-**Call shape:**
+**Call shape [`plm_buffer_create_with_file`](../video.lm2#L2785):**
 
 ```lm2
-video\pl_mpeg\plm_buffer_create_with_file(fh := input_fh; close_when_done := input_close_when_done)
+video\pl_mpeg\plm_buffer_create_with_file(input_fh input_close_when_done)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -382,9 +384,9 @@ Source: [pl_mpeg.h:486](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const char *` | Parameter of the source C declaration. |
+| `filename` | `c.lmx_media_pl_mpeg_readonly_char_d5993fb4ba` | — |
 
 ```c
 plm_buffer_t * plm_buffer_create_with_filename ( const char * filename )
@@ -394,10 +396,10 @@ Create a buffer instance with a filename. Returns NULL if the file could not be 
 
 **Native result:** `plm_buffer_t *`.
 
-**Call shape:**
+**Call shape [`plm_buffer_create_with_filename`](../video.lm2#L2743):**
 
 ```lm2
-video\pl_mpeg\plm_buffer_create_with_filename(filename := input_filename)
+video\pl_mpeg\plm_buffer_create_with_filename(input_filename)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -410,11 +412,11 @@ Source: [pl_mpeg.h:480](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `bytes` | `uint8_t *` | Parameter of the source C declaration. |
-| `length` | `size_t` | Parameter of the source C declaration. |
-| `free_when_done` | `int` | Parameter of the source C declaration. |
+| `bytes` | `@c.uint8_t` | — |
+| `length` | `size_t` | — |
+| `free_when_done` | `int` | — |
 
 ```c
 plm_buffer_t * plm_buffer_create_with_memory ( uint8_t * bytes , size_t length , int free_when_done )
@@ -424,10 +426,10 @@ Create a buffer instance with a pointer to memory as source. This assumes the wh
 
 **Native result:** `plm_buffer_t *`.
 
-**Call shape:**
+**Call shape [`plm_buffer_create_with_memory`](../video.lm2#L3185):**
 
 ```lm2
-video\pl_mpeg\plm_buffer_create_with_memory(bytes := input_bytes; length := input_length; free_when_done := input_free_when_done)
+video\pl_mpeg\plm_buffer_create_with_memory(input_bytes input_length input_free_when_done)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -440,9 +442,9 @@ Source: [pl_mpeg.h:508](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_buffer_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_buffer_t` | — |
 
 ```c
 void plm_buffer_destroy ( plm_buffer_t * self )
@@ -452,10 +454,10 @@ Destroy a buffer instance and free all data
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`plm_buffer_destroy`](../video.lm2#L3295):**
 
 ```lm2
-video\pl_mpeg\plm_buffer_destroy(self := input_self)
+video\pl_mpeg\plm_buffer_destroy(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -468,9 +470,9 @@ Source: [pl_mpeg.h:530](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_buffer_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_buffer_t` | — |
 
 ```c
 size_t plm_buffer_get_remaining ( plm_buffer_t * self )
@@ -480,10 +482,10 @@ Get the number of remaining (yet unread) bytes in the buffer. This can be useful
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`plm_buffer_get_remaining`](../video.lm2#L3279):**
 
 ```lm2
-video\pl_mpeg\plm_buffer_get_remaining(self := input_self)
+video\pl_mpeg\plm_buffer_get_remaining(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -496,9 +498,9 @@ Source: [pl_mpeg.h:569](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_buffer_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_buffer_t` | — |
 
 ```c
 size_t plm_buffer_get_size ( plm_buffer_t * self )
@@ -508,10 +510,10 @@ Get the total size. For files, this returns the file size. For all other types i
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`plm_buffer_get_size`](../video.lm2#L3286):**
 
 ```lm2
-video\pl_mpeg\plm_buffer_get_size(self := input_self)
+video\pl_mpeg\plm_buffer_get_size(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -524,9 +526,9 @@ Source: [pl_mpeg.h:563](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_buffer_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_buffer_t` | — |
 
 ```c
 int plm_buffer_has_ended ( plm_buffer_t * self )
@@ -536,10 +538,10 @@ Get whether the read position of the buffer is at the end and no more data is ex
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`plm_buffer_has_ended`](../video.lm2#L3269):**
 
 ```lm2
-video\pl_mpeg\plm_buffer_has_ended(self := input_self)
+video\pl_mpeg\plm_buffer_has_ended(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -552,9 +554,9 @@ Source: [pl_mpeg.h:575](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_buffer_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_buffer_t` | — |
 
 ```c
 void plm_buffer_rewind ( plm_buffer_t * self )
@@ -564,10 +566,10 @@ Rewind the buffer back to the beginning. When loading from a file handle, this a
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`plm_buffer_rewind`](../video.lm2#L3302):**
 
 ```lm2
-video\pl_mpeg\plm_buffer_rewind(self := input_self)
+video\pl_mpeg\plm_buffer_rewind(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -580,11 +582,11 @@ Source: [pl_mpeg.h:557](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_buffer_t *` | Parameter of the source C declaration. |
-| `fp` | `plm_buffer_load_callback` | Parameter of the source C declaration. |
-| `user` | `void *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_buffer_t` | — |
+| `fp` | `c.plm_buffer_load_callback` | — |
+| `user` | `@` | — |
 
 ```c
 void plm_buffer_set_load_callback ( plm_buffer_t * self , plm_buffer_load_callback fp , void * user )
@@ -594,10 +596,10 @@ Set a callback that is called whenever the buffer needs more data
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`plm_buffer_set_load_callback`](../video.lm2#L2825):**
 
 ```lm2
-video\pl_mpeg\plm_buffer_set_load_callback(self := input_self; fp := input_fp; user := input_user)
+video\pl_mpeg\plm_buffer_set_load_callback(input_self input_fp input_user)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -610,9 +612,9 @@ Source: [pl_mpeg.h:552](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_buffer_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_buffer_t` | — |
 
 ```c
 void plm_buffer_signal_end ( plm_buffer_t * self )
@@ -622,10 +624,10 @@ Mark the current byte length as the end of this buffer and signal that no more d
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`plm_buffer_signal_end`](../video.lm2#L3310):**
 
 ```lm2
-video\pl_mpeg\plm_buffer_signal_end(self := input_self)
+video\pl_mpeg\plm_buffer_signal_end(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -638,11 +640,11 @@ Source: [pl_mpeg.h:544](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_buffer_t *` | Parameter of the source C declaration. |
-| `bytes` | `uint8_t *` | Parameter of the source C declaration. |
-| `length` | `size_t` | Parameter of the source C declaration. |
+| `self` | `@c.plm_buffer_t` | — |
+| `bytes` | `@c.uint8_t` | — |
+| `length` | `size_t` | — |
 
 ```c
 size_t plm_buffer_write ( plm_buffer_t * self , uint8_t * bytes , size_t length )
@@ -652,10 +654,10 @@ Copy data into the buffer. If the data to be written is larger than the availabl
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`plm_buffer_write`](../video.lm2#L2895):**
 
 ```lm2
-video\pl_mpeg\plm_buffer_write(self := input_self; bytes := input_bytes; length := input_length)
+video\pl_mpeg\plm_buffer_write(input_self input_bytes input_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -668,10 +670,10 @@ Source: [pl_mpeg.h:535](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `plm_buffer_t *` | Parameter of the source C declaration. |
-| `destroy_when_done` | `int` | Parameter of the source C declaration. |
+| `buffer` | `@c.plm_buffer_t` | — |
+| `destroy_when_done` | `int` | — |
 
 ```c
 plm_t * plm_create_with_buffer ( plm_buffer_t * buffer , int destroy_when_done )
@@ -681,10 +683,10 @@ Create a plmpeg instance with a plm_buffer as source. Pass TRUE to destroy_when_
 
 **Native result:** `plm_t *`.
 
-**Call shape:**
+**Call shape [`plm_create_with_buffer`](../video.lm2#L2865):**
 
 ```lm2
-video\pl_mpeg\plm_create_with_buffer(buffer := input_buffer; destroy_when_done := input_destroy_when_done)
+video\pl_mpeg\plm_create_with_buffer(input_buffer input_destroy_when_done)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -697,10 +699,10 @@ Source: [pl_mpeg.h:287](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fh` | `FILE *` | Parameter of the source C declaration. |
-| `close_when_done` | `int` | Parameter of the source C declaration. |
+| `fh` | `@c.FILE` | — |
+| `close_when_done` | `int` | — |
 
 ```c
 plm_t * plm_create_with_file ( FILE * fh , int close_when_done )
@@ -710,10 +712,10 @@ Create a plmpeg instance with a file handle. Pass TRUE to close_when_done to let
 
 **Native result:** `plm_t *`.
 
-**Call shape:**
+**Call shape [`plm_create_with_file`](../video.lm2#L2798):**
 
 ```lm2
-video\pl_mpeg\plm_create_with_file(fh := input_fh; close_when_done := input_close_when_done)
+video\pl_mpeg\plm_create_with_file(input_fh input_close_when_done)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -726,9 +728,9 @@ Source: [pl_mpeg.h:271](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const char *` | Parameter of the source C declaration. |
+| `filename` | `c.lmx_media_pl_mpeg_readonly_char_d5993fb4ba` | — |
 
 ```c
 plm_t * plm_create_with_filename ( const char * filename )
@@ -738,10 +740,10 @@ Create a plmpeg instance with a filename. Returns NULL if the file could not be 
 
 **Native result:** `plm_t *`.
 
-**Call shape:**
+**Call shape [`plm_create_with_filename`](../video.lm2#L2753):**
 
 ```lm2
-video\pl_mpeg\plm_create_with_filename(filename := input_filename)
+video\pl_mpeg\plm_create_with_filename(input_filename)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -754,11 +756,11 @@ Source: [pl_mpeg.h:265](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `bytes` | `uint8_t *` | Parameter of the source C declaration. |
-| `length` | `size_t` | Parameter of the source C declaration. |
-| `free_when_done` | `int` | Parameter of the source C declaration. |
+| `bytes` | `@c.uint8_t` | — |
+| `length` | `size_t` | — |
+| `free_when_done` | `int` | — |
 
 ```c
 plm_t * plm_create_with_memory ( uint8_t * bytes , size_t length , int free_when_done )
@@ -766,10 +768,10 @@ plm_t * plm_create_with_memory ( uint8_t * bytes , size_t length , int free_when
 
 **Native result:** `plm_t *`.
 
-**Call shape:**
+**Call shape [`plm_create_with_memory`](../video.lm2#L3198):**
 
 ```lm2
-video\pl_mpeg\plm_create_with_memory(bytes := input_bytes; length := input_length; free_when_done := input_free_when_done)
+video\pl_mpeg\plm_create_with_memory(input_bytes input_length input_free_when_done)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -784,10 +786,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_t *` | Parameter of the source C declaration. |
-| `seconds` | `double` | Parameter of the source C declaration. |
+| `self` | `@c.plm_t` | — |
+| `seconds` | `double` | — |
 
 ```c
 void plm_decode ( plm_t * self , double seconds )
@@ -797,10 +799,10 @@ Advance the internal timer by seconds and decode video/audio up to this time. Th
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`plm_decode`](../video.lm2#L3056):**
 
 ```lm2
-video\pl_mpeg\plm_decode(self := input_self; seconds := input_seconds)
+video\pl_mpeg\plm_decode(input_self input_seconds)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -813,9 +815,9 @@ Source: [pl_mpeg.h:417](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_t` | — |
 
 ```c
 plm_samples_t * plm_decode_audio ( plm_t * self )
@@ -825,10 +827,10 @@ Decode and return one audio frame. Returns NULL if no frame could be decoded (ei
 
 **Native result:** `plm_samples_t *`.
 
-**Call shape:**
+**Call shape [`plm_decode_audio`](../video.lm2#L3493):**
 
 ```lm2
-video\pl_mpeg\plm_decode_audio(self := input_self)
+video\pl_mpeg\plm_decode_audio(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -841,9 +843,9 @@ Source: [pl_mpeg.h:434](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_t` | — |
 
 ```c
 plm_frame_t * plm_decode_video ( plm_t * self )
@@ -853,10 +855,10 @@ Decode and return one video frame. Returns NULL if no frame could be decoded (ei
 
 **Native result:** `plm_frame_t *`.
 
-**Call shape:**
+**Call shape [`plm_decode_video`](../video.lm2#L3481):**
 
 ```lm2
-video\pl_mpeg\plm_decode_video(self := input_self)
+video\pl_mpeg\plm_decode_video(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -869,10 +871,10 @@ Source: [pl_mpeg.h:425](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `plm_buffer_t *` | Parameter of the source C declaration. |
-| `destroy_when_done` | `int` | Parameter of the source C declaration. |
+| `buffer` | `@c.plm_buffer_t` | — |
+| `destroy_when_done` | `int` | — |
 
 ```c
 plm_demux_t * plm_demux_create ( plm_buffer_t * buffer , int destroy_when_done )
@@ -882,10 +884,10 @@ Create a demuxer with a plm_buffer as source. This will also attempt to read the
 
 **Native result:** `plm_demux_t *`.
 
-**Call shape:**
+**Call shape [`plm_demux_create`](../video.lm2#L2852):**
 
 ```lm2
-video\pl_mpeg\plm_demux_create(buffer := input_buffer; destroy_when_done := input_destroy_when_done)
+video\pl_mpeg\plm_demux_create(input_buffer input_destroy_when_done)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -898,9 +900,9 @@ Source: [pl_mpeg.h:597](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_demux_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_demux_t` | — |
 
 ```c
 plm_packet_t * plm_demux_decode ( plm_demux_t * self )
@@ -910,10 +912,10 @@ Decode and return the next packet. The returned packet_t is valid until the next
 
 **Native result:** `plm_packet_t *`.
 
-**Call shape:**
+**Call shape [`plm_demux_decode`](../video.lm2#L3353):**
 
 ```lm2
-video\pl_mpeg\plm_demux_decode(self := input_self)
+video\pl_mpeg\plm_demux_decode(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -926,9 +928,9 @@ Source: [pl_mpeg.h:664](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_demux_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_demux_t` | — |
 
 ```c
 void plm_demux_destroy ( plm_demux_t * self )
@@ -938,10 +940,10 @@ Destroy a demuxer and free all data.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`plm_demux_destroy`](../video.lm2#L3362):**
 
 ```lm2
-video\pl_mpeg\plm_demux_destroy(self := input_self)
+video\pl_mpeg\plm_demux_destroy(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -954,10 +956,10 @@ Source: [pl_mpeg.h:603](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_demux_t *` | Parameter of the source C declaration. |
-| `type` | `int` | Parameter of the source C declaration. |
+| `self` | `@c.plm_demux_t` | — |
+| `type` | `int` | — |
 
 ```c
 double plm_demux_get_duration ( plm_demux_t * self , int type )
@@ -967,10 +969,10 @@ Get the duration for the specified packet type - i.e. the span between the the f
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`plm_demux_get_duration`](../video.lm2#L2929):**
 
 ```lm2
-video\pl_mpeg\plm_demux_get_duration(self := input_self; type := input_type)
+video\pl_mpeg\plm_demux_get_duration(input_self input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -983,9 +985,9 @@ Source: [pl_mpeg.h:657](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_demux_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_demux_t` | — |
 
 ```c
 int plm_demux_get_num_audio_streams ( plm_demux_t * self )
@@ -995,10 +997,10 @@ Returns the number of audio streams found in the system header. This will attemp
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`plm_demux_get_num_audio_streams`](../video.lm2#L3322):**
 
 ```lm2
-video\pl_mpeg\plm_demux_get_num_audio_streams(self := input_self)
+video\pl_mpeg\plm_demux_get_num_audio_streams(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1011,9 +1013,9 @@ Source: [pl_mpeg.h:626](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_demux_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_demux_t` | — |
 
 ```c
 int plm_demux_get_num_video_streams ( plm_demux_t * self )
@@ -1023,10 +1025,10 @@ Returns the number of video streams found in the system header. This will attemp
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`plm_demux_get_num_video_streams`](../video.lm2#L3329):**
 
 ```lm2
-video\pl_mpeg\plm_demux_get_num_video_streams(self := input_self)
+video\pl_mpeg\plm_demux_get_num_video_streams(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1039,10 +1041,10 @@ Source: [pl_mpeg.h:620](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_demux_t *` | Parameter of the source C declaration. |
-| `type` | `int` | Parameter of the source C declaration. |
+| `self` | `@c.plm_demux_t` | — |
+| `type` | `int` | — |
 
 ```c
 double plm_demux_get_start_time ( plm_demux_t * self , int type )
@@ -1052,10 +1054,10 @@ Get the PTS of the first packet of this type. Returns PLM_PACKET_INVALID_TS if n
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`plm_demux_get_start_time`](../video.lm2#L2937):**
 
 ```lm2
-video\pl_mpeg\plm_demux_get_start_time(self := input_self; type := input_type)
+video\pl_mpeg\plm_demux_get_start_time(input_self input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1068,9 +1070,9 @@ Source: [pl_mpeg.h:651](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_demux_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_demux_t` | — |
 
 ```c
 int plm_demux_has_ended ( plm_demux_t * self )
@@ -1080,10 +1082,10 @@ Get whether the file has ended. This will be cleared on seeking or rewind.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`plm_demux_has_ended`](../video.lm2#L3335):**
 
 ```lm2
-video\pl_mpeg\plm_demux_has_ended(self := input_self)
+video\pl_mpeg\plm_demux_has_ended(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1096,9 +1098,9 @@ Source: [pl_mpeg.h:637](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_demux_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_demux_t` | — |
 
 ```c
 int plm_demux_has_headers ( plm_demux_t * self )
@@ -1108,10 +1110,10 @@ Returns TRUE/FALSE whether pack and system headers have been found. This will at
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`plm_demux_has_headers`](../video.lm2#L3342):**
 
 ```lm2
-video\pl_mpeg\plm_demux_has_headers(self := input_self)
+video\pl_mpeg\plm_demux_has_headers(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1124,10 +1126,10 @@ Source: [pl_mpeg.h:608](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_demux_t *` | Parameter of the source C declaration. |
-| `probesize` | `size_t` | Parameter of the source C declaration. |
+| `self` | `@c.plm_demux_t` | — |
+| `probesize` | `size_t` | — |
 
 ```c
 int plm_demux_probe ( plm_demux_t * self , size_t probesize )
@@ -1137,10 +1139,10 @@ Probe the file for the actual number of video/audio streams. See plm_probe() for
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`plm_demux_probe`](../video.lm2#L2950):**
 
 ```lm2
-video\pl_mpeg\plm_demux_probe(self := input_self; probesize := input_probesize)
+video\pl_mpeg\plm_demux_probe(input_self input_probesize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1153,9 +1155,9 @@ Source: [pl_mpeg.h:614](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_demux_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_demux_t` | — |
 
 ```c
 void plm_demux_rewind ( plm_demux_t * self )
@@ -1165,10 +1167,10 @@ Rewind the internal buffer. See plm_buffer_rewind().
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`plm_demux_rewind`](../video.lm2#L3368):**
 
 ```lm2
-video\pl_mpeg\plm_demux_rewind(self := input_self)
+video\pl_mpeg\plm_demux_rewind(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1181,12 +1183,12 @@ Source: [pl_mpeg.h:632](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_demux_t *` | Parameter of the source C declaration. |
-| `time` | `double` | Parameter of the source C declaration. |
-| `type` | `int` | Parameter of the source C declaration. |
-| `force_intra` | `int` | Parameter of the source C declaration. |
+| `self` | `@c.plm_demux_t` | — |
+| `time` | `double` | — |
+| `type` | `int` | — |
+| `force_intra` | `int` | — |
 
 ```c
 plm_packet_t * plm_demux_seek ( plm_demux_t * self , double time , int type , int force_intra )
@@ -1196,10 +1198,10 @@ Seek to a packet of the specified type with a PTS just before specified time. If
 
 **Native result:** `plm_packet_t *`.
 
-**Call shape:**
+**Call shape [`plm_demux_seek`](../video.lm2#L2915):**
 
 ```lm2
-video\pl_mpeg\plm_demux_seek(self := input_self; time := input_time; type := input_type; force_intra := input_force_intra)
+video\pl_mpeg\plm_demux_seek(input_self input_time input_type input_force_intra)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1212,9 +1214,9 @@ Source: [pl_mpeg.h:642](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_t` | — |
 
 ```c
 void plm_destroy ( plm_t * self )
@@ -1224,10 +1226,10 @@ Destroy a plmpeg instance and free all data.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`plm_destroy`](../video.lm2#L3502):**
 
 ```lm2
-video\pl_mpeg\plm_destroy(self := input_self)
+video\pl_mpeg\plm_destroy(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1240,11 +1242,11 @@ Source: [pl_mpeg.h:294](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `frame` | `plm_frame_t *` | Parameter of the source C declaration. |
-| `dest` | `uint8_t *` | Parameter of the source C declaration. |
-| `stride` | `int` | Parameter of the source C declaration. |
+| `frame` | `@c.plm_frame_t` | — |
+| `dest` | `@c.uint8_t` | — |
+| `stride` | `int` | — |
 
 ```c
 void plm_frame_to_abgr ( plm_frame_t * frame , uint8_t * dest , int stride )
@@ -1252,10 +1254,10 @@ void plm_frame_to_abgr ( plm_frame_t * frame , uint8_t * dest , int stride )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`plm_frame_to_abgr`](../video.lm2#L2963):**
 
 ```lm2
-video\pl_mpeg\plm_frame_to_abgr(frame := input_frame; dest := input_dest; stride := input_stride)
+video\pl_mpeg\plm_frame_to_abgr(input_frame input_dest input_stride)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1270,11 +1272,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `frame` | `plm_frame_t *` | Parameter of the source C declaration. |
-| `dest` | `uint8_t *` | Parameter of the source C declaration. |
-| `stride` | `int` | Parameter of the source C declaration. |
+| `frame` | `@c.plm_frame_t` | — |
+| `dest` | `@c.uint8_t` | — |
+| `stride` | `int` | — |
 
 ```c
 void plm_frame_to_argb ( plm_frame_t * frame , uint8_t * dest , int stride )
@@ -1282,10 +1284,10 @@ void plm_frame_to_argb ( plm_frame_t * frame , uint8_t * dest , int stride )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`plm_frame_to_argb`](../video.lm2#L2970):**
 
 ```lm2
-video\pl_mpeg\plm_frame_to_argb(frame := input_frame; dest := input_dest; stride := input_stride)
+video\pl_mpeg\plm_frame_to_argb(input_frame input_dest input_stride)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1300,11 +1302,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `frame` | `plm_frame_t *` | Parameter of the source C declaration. |
-| `dest` | `uint8_t *` | Parameter of the source C declaration. |
-| `stride` | `int` | Parameter of the source C declaration. |
+| `frame` | `@c.plm_frame_t` | — |
+| `dest` | `@c.uint8_t` | — |
+| `stride` | `int` | — |
 
 ```c
 void plm_frame_to_bgr ( plm_frame_t * frame , uint8_t * dest , int stride )
@@ -1312,10 +1314,10 @@ void plm_frame_to_bgr ( plm_frame_t * frame , uint8_t * dest , int stride )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`plm_frame_to_bgr`](../video.lm2#L2977):**
 
 ```lm2
-video\pl_mpeg\plm_frame_to_bgr(frame := input_frame; dest := input_dest; stride := input_stride)
+video\pl_mpeg\plm_frame_to_bgr(input_frame input_dest input_stride)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1330,11 +1332,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `frame` | `plm_frame_t *` | Parameter of the source C declaration. |
-| `dest` | `uint8_t *` | Parameter of the source C declaration. |
-| `stride` | `int` | Parameter of the source C declaration. |
+| `frame` | `@c.plm_frame_t` | — |
+| `dest` | `@c.uint8_t` | — |
+| `stride` | `int` | — |
 
 ```c
 void plm_frame_to_bgra ( plm_frame_t * frame , uint8_t * dest , int stride )
@@ -1342,10 +1344,10 @@ void plm_frame_to_bgra ( plm_frame_t * frame , uint8_t * dest , int stride )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`plm_frame_to_bgra`](../video.lm2#L2984):**
 
 ```lm2
-video\pl_mpeg\plm_frame_to_bgra(frame := input_frame; dest := input_dest; stride := input_stride)
+video\pl_mpeg\plm_frame_to_bgra(input_frame input_dest input_stride)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1360,11 +1362,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `frame` | `plm_frame_t *` | Parameter of the source C declaration. |
-| `dest` | `uint8_t *` | Parameter of the source C declaration. |
-| `stride` | `int` | Parameter of the source C declaration. |
+| `frame` | `@c.plm_frame_t` | — |
+| `dest` | `@c.uint8_t` | — |
+| `stride` | `int` | — |
 
 ```c
 void plm_frame_to_rgb ( plm_frame_t * frame , uint8_t * dest , int stride )
@@ -1374,10 +1376,10 @@ Convert the YCrCb data of a frame into interleaved R G B data. The stride specif
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`plm_frame_to_rgb`](../video.lm2#L2995):**
 
 ```lm2
-video\pl_mpeg\plm_frame_to_rgb(frame := input_frame; dest := input_dest; stride := input_stride)
+video\pl_mpeg\plm_frame_to_rgb(input_frame input_dest input_stride)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1390,11 +1392,11 @@ Source: [pl_mpeg.h:740](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `frame` | `plm_frame_t *` | Parameter of the source C declaration. |
-| `dest` | `uint8_t *` | Parameter of the source C declaration. |
-| `stride` | `int` | Parameter of the source C declaration. |
+| `frame` | `@c.plm_frame_t` | — |
+| `dest` | `@c.uint8_t` | — |
+| `stride` | `int` | — |
 
 ```c
 void plm_frame_to_rgba ( plm_frame_t * frame , uint8_t * dest , int stride )
@@ -1402,10 +1404,10 @@ void plm_frame_to_rgba ( plm_frame_t * frame , uint8_t * dest , int stride )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`plm_frame_to_rgba`](../video.lm2#L3002):**
 
 ```lm2
-video\pl_mpeg\plm_frame_to_rgba(frame := input_frame; dest := input_dest; stride := input_stride)
+video\pl_mpeg\plm_frame_to_rgba(input_frame input_dest input_stride)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1420,9 +1422,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_t` | — |
 
 ```c
 int plm_get_audio_enabled ( plm_t * self )
@@ -1432,10 +1434,10 @@ Get or set whether audio decoding is enabled. Default TRUE.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`plm_get_audio_enabled`](../video.lm2#L3414):**
 
 ```lm2
-video\pl_mpeg\plm_get_audio_enabled(self := input_self)
+video\pl_mpeg\plm_get_audio_enabled(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1448,9 +1450,9 @@ Source: [pl_mpeg.h:346](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_t` | — |
 
 ```c
 double plm_get_audio_lead_time ( plm_t * self )
@@ -1460,10 +1462,10 @@ Get or set the audio lead time in seconds - the time in which audio samples are 
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`plm_get_audio_lead_time`](../video.lm2#L3381):**
 
 ```lm2
-video\pl_mpeg\plm_get_audio_lead_time(self := input_self)
+video\pl_mpeg\plm_get_audio_lead_time(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1476,9 +1478,9 @@ Source: [pl_mpeg.h:367](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_t` | — |
 
 ```c
 double plm_get_duration ( plm_t * self )
@@ -1488,10 +1490,10 @@ Get the video duration of the underlying source in seconds.
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`plm_get_duration`](../video.lm2#L3387):**
 
 ```lm2
-video\pl_mpeg\plm_get_duration(self := input_self)
+video\pl_mpeg\plm_get_duration(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1504,9 +1506,9 @@ Source: [pl_mpeg.h:381](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_t` | — |
 
 ```c
 double plm_get_framerate ( plm_t * self )
@@ -1516,10 +1518,10 @@ Get the framerate of the video stream in frames per second.
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`plm_get_framerate`](../video.lm2#L3393):**
 
 ```lm2
-video\pl_mpeg\plm_get_framerate(self := input_self)
+video\pl_mpeg\plm_get_framerate(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1532,9 +1534,9 @@ Source: [pl_mpeg.h:341](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_t` | — |
 
 ```c
 int plm_get_height ( plm_t * self )
@@ -1542,10 +1544,10 @@ int plm_get_height ( plm_t * self )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`plm_get_height`](../video.lm2#L3419):**
 
 ```lm2
-video\pl_mpeg\plm_get_height(self := input_self)
+video\pl_mpeg\plm_get_height(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1560,9 +1562,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_t` | — |
 
 ```c
 int plm_get_loop ( plm_t * self )
@@ -1572,10 +1574,10 @@ Get or set looping. Default FALSE.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`plm_get_loop`](../video.lm2#L3425):**
 
 ```lm2
-video\pl_mpeg\plm_get_loop(self := input_self)
+video\pl_mpeg\plm_get_loop(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1588,9 +1590,9 @@ Source: [pl_mpeg.h:391](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_t` | — |
 
 ```c
 int plm_get_num_audio_streams ( plm_t * self )
@@ -1600,10 +1602,10 @@ Get the number of audio streams (0--4) reported in the system header.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`plm_get_num_audio_streams`](../video.lm2#L3431):**
 
 ```lm2
-video\pl_mpeg\plm_get_num_audio_streams(self := input_self)
+video\pl_mpeg\plm_get_num_audio_streams(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1616,9 +1618,9 @@ Source: [pl_mpeg.h:352](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_t` | — |
 
 ```c
 int plm_get_num_video_streams ( plm_t * self )
@@ -1628,10 +1630,10 @@ Get the number of video streams (0--1) reported in the system header.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`plm_get_num_video_streams`](../video.lm2#L3437):**
 
 ```lm2
-video\pl_mpeg\plm_get_num_video_streams(self := input_self)
+video\pl_mpeg\plm_get_num_video_streams(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1644,9 +1646,9 @@ Source: [pl_mpeg.h:329](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_t` | — |
 
 ```c
 double plm_get_pixel_aspect_ratio ( plm_t * self )
@@ -1654,10 +1656,10 @@ double plm_get_pixel_aspect_ratio ( plm_t * self )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`plm_get_pixel_aspect_ratio`](../video.lm2#L3398):**
 
 ```lm2
-video\pl_mpeg\plm_get_pixel_aspect_ratio(self := input_self)
+video\pl_mpeg\plm_get_pixel_aspect_ratio(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1672,9 +1674,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_t` | — |
 
 ```c
 int plm_get_samplerate ( plm_t * self )
@@ -1684,10 +1686,10 @@ Get the samplerate of the audio stream in samples per second.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`plm_get_samplerate`](../video.lm2#L3443):**
 
 ```lm2
-video\pl_mpeg\plm_get_samplerate(self := input_self)
+video\pl_mpeg\plm_get_samplerate(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1700,9 +1702,9 @@ Source: [pl_mpeg.h:362](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_t` | — |
 
 ```c
 double plm_get_time ( plm_t * self )
@@ -1712,10 +1714,10 @@ Get the current internal time in seconds.
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`plm_get_time`](../video.lm2#L3404):**
 
 ```lm2
-video\pl_mpeg\plm_get_time(self := input_self)
+video\pl_mpeg\plm_get_time(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1728,9 +1730,9 @@ Source: [pl_mpeg.h:376](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_t` | — |
 
 ```c
 int plm_get_video_enabled ( plm_t * self )
@@ -1740,10 +1742,10 @@ Get or set whether video decoding is enabled. Default TRUE.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`plm_get_video_enabled`](../video.lm2#L3449):**
 
 ```lm2
-video\pl_mpeg\plm_get_video_enabled(self := input_self)
+video\pl_mpeg\plm_get_video_enabled(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1756,9 +1758,9 @@ Source: [pl_mpeg.h:323](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_t` | — |
 
 ```c
 int plm_get_width ( plm_t * self )
@@ -1768,10 +1770,10 @@ Get the display width/height of the video stream.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`plm_get_width`](../video.lm2#L3455):**
 
 ```lm2
-video\pl_mpeg\plm_get_width(self := input_self)
+video\pl_mpeg\plm_get_width(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1784,9 +1786,9 @@ Source: [pl_mpeg.h:334](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_t` | — |
 
 ```c
 int plm_has_ended ( plm_t * self )
@@ -1796,10 +1798,10 @@ Get whether the file has ended. If looping is enabled, this will always return F
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`plm_has_ended`](../video.lm2#L3461):**
 
 ```lm2
-video\pl_mpeg\plm_has_ended(self := input_self)
+video\pl_mpeg\plm_has_ended(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1812,9 +1814,9 @@ Source: [pl_mpeg.h:397](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_t` | — |
 
 ```c
 int plm_has_headers ( plm_t * self )
@@ -1824,10 +1826,10 @@ Get whether we have headers on all available streams and we can report the numbe
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`plm_has_headers`](../video.lm2#L3469):**
 
 ```lm2
-video\pl_mpeg\plm_has_headers(self := input_self)
+video\pl_mpeg\plm_has_headers(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1840,10 +1842,10 @@ Source: [pl_mpeg.h:299](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_t *` | Parameter of the source C declaration. |
-| `probesize` | `size_t` | Parameter of the source C declaration. |
+| `self` | `@c.plm_t` | — |
+| `probesize` | `size_t` | — |
 
 ```c
 int plm_probe ( plm_t * self , size_t probesize )
@@ -1853,10 +1855,10 @@ Probe the MPEG-PS data to find the actual number of video and audio streams with
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`plm_probe`](../video.lm2#L3143):**
 
 ```lm2
-video\pl_mpeg\plm_probe(self := input_self; probesize := input_probesize)
+video\pl_mpeg\plm_probe(input_self input_probesize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1869,9 +1871,9 @@ Source: [pl_mpeg.h:308](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_t` | — |
 
 ```c
 void plm_rewind ( plm_t * self )
@@ -1881,10 +1883,10 @@ Rewind all buffers back to the beginning.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`plm_rewind`](../video.lm2#L3508):**
 
 ```lm2
-video\pl_mpeg\plm_rewind(self := input_self)
+video\pl_mpeg\plm_rewind(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1897,11 +1899,11 @@ Source: [pl_mpeg.h:386](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_t *` | Parameter of the source C declaration. |
-| `time` | `double` | Parameter of the source C declaration. |
-| `seek_exact` | `int` | Parameter of the source C declaration. |
+| `self` | `@c.plm_t` | — |
+| `time` | `double` | — |
+| `seek_exact` | `int` | — |
 
 ```c
 int plm_seek ( plm_t * self , double time , int seek_exact )
@@ -1911,10 +1913,10 @@ Seek to the specified time, clamped between 0 -- duration. This can only be used
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`plm_seek`](../video.lm2#L3074):**
 
 ```lm2
-video\pl_mpeg\plm_seek(self := input_self; time := input_time; seek_exact := input_seek_exact)
+video\pl_mpeg\plm_seek(input_self input_time input_seek_exact)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1927,11 +1929,11 @@ Source: [pl_mpeg.h:443](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_t *` | Parameter of the source C declaration. |
-| `time` | `double` | Parameter of the source C declaration. |
-| `seek_exact` | `int` | Parameter of the source C declaration. |
+| `self` | `@c.plm_t` | — |
+| `time` | `double` | — |
+| `seek_exact` | `int` | — |
 
 ```c
 plm_frame_t * plm_seek_frame ( plm_t * self , double time , int seek_exact )
@@ -1941,10 +1943,10 @@ Similar to plm_seek(), but will not call the video_decode_callback, audio_decode
 
 **Native result:** `plm_frame_t *`.
 
-**Call shape:**
+**Call shape [`plm_seek_frame`](../video.lm2#L3089):**
 
 ```lm2
-video\pl_mpeg\plm_seek_frame(self := input_self; time := input_time; seek_exact := input_seek_exact)
+video\pl_mpeg\plm_seek_frame(input_self input_time input_seek_exact)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1957,11 +1959,11 @@ Source: [pl_mpeg.h:459](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_t *` | Parameter of the source C declaration. |
-| `fp` | `plm_audio_decode_callback` | Parameter of the source C declaration. |
-| `user` | `void *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_t` | — |
+| `fp` | `c.plm_audio_decode_callback` | — |
+| `user` | `@` | — |
 
 ```c
 void plm_set_audio_decode_callback ( plm_t * self , plm_audio_decode_callback fp , void * user )
@@ -1971,10 +1973,10 @@ Set the callback for decoded audio samples used with plm_decode(). If no callbac
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`plm_set_audio_decode_callback`](../video.lm2#L3017):**
 
 ```lm2
-video\pl_mpeg\plm_set_audio_decode_callback(self := input_self; fp := input_fp; user := input_user)
+video\pl_mpeg\plm_set_audio_decode_callback(input_self input_fp input_user)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1987,10 +1989,10 @@ Source: [pl_mpeg.h:410](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_t *` | Parameter of the source C declaration. |
-| `enabled` | `int` | Parameter of the source C declaration. |
+| `self` | `@c.plm_t` | — |
+| `enabled` | `int` | — |
 
 ```c
 void plm_set_audio_enabled ( plm_t * self , int enabled )
@@ -1998,10 +2000,10 @@ void plm_set_audio_enabled ( plm_t * self , int enabled )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`plm_set_audio_enabled`](../video.lm2#L3100):**
 
 ```lm2
-video\pl_mpeg\plm_set_audio_enabled(self := input_self; enabled := input_enabled)
+video\pl_mpeg\plm_set_audio_enabled(input_self input_enabled)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2016,10 +2018,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_t *` | Parameter of the source C declaration. |
-| `lead_time` | `double` | Parameter of the source C declaration. |
+| `self` | `@c.plm_t` | — |
+| `lead_time` | `double` | — |
 
 ```c
 void plm_set_audio_lead_time ( plm_t * self , double lead_time )
@@ -2027,10 +2029,10 @@ void plm_set_audio_lead_time ( plm_t * self , double lead_time )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`plm_set_audio_lead_time`](../video.lm2#L3043):**
 
 ```lm2
-video\pl_mpeg\plm_set_audio_lead_time(self := input_self; lead_time := input_lead_time)
+video\pl_mpeg\plm_set_audio_lead_time(input_self input_lead_time)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2045,10 +2047,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_t *` | Parameter of the source C declaration. |
-| `stream_index` | `int` | Parameter of the source C declaration. |
+| `self` | `@c.plm_t` | — |
+| `stream_index` | `int` | — |
 
 ```c
 void plm_set_audio_stream ( plm_t * self , int stream_index )
@@ -2058,10 +2060,10 @@ Set the desired audio stream (0--3). Default 0.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`plm_set_audio_stream`](../video.lm2#L3127):**
 
 ```lm2
-video\pl_mpeg\plm_set_audio_stream(self := input_self; stream_index := input_stream_index)
+video\pl_mpeg\plm_set_audio_stream(input_self input_stream_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2074,10 +2076,10 @@ Source: [pl_mpeg.h:357](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_t *` | Parameter of the source C declaration. |
-| `loop` | `int` | Parameter of the source C declaration. |
+| `self` | `@c.plm_t` | — |
+| `loop` | `int` | — |
 
 ```c
 void plm_set_loop ( plm_t * self , int loop )
@@ -2085,10 +2087,10 @@ void plm_set_loop ( plm_t * self , int loop )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`plm_set_loop`](../video.lm2#L3116):**
 
 ```lm2
-video\pl_mpeg\plm_set_loop(self := input_self; loop := input_loop)
+video\pl_mpeg\plm_set_loop(input_self input_loop)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2103,11 +2105,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_t *` | Parameter of the source C declaration. |
-| `fp` | `plm_video_decode_callback` | Parameter of the source C declaration. |
-| `user` | `void *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_t` | — |
+| `fp` | `c.plm_video_decode_callback` | — |
+| `user` | `@` | — |
 
 ```c
 void plm_set_video_decode_callback ( plm_t * self , plm_video_decode_callback fp , void * user )
@@ -2117,10 +2119,10 @@ Set the callback for decoded video frames used with plm_decode(). If no callback
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`plm_set_video_decode_callback`](../video.lm2#L3032):**
 
 ```lm2
-video\pl_mpeg\plm_set_video_decode_callback(self := input_self; fp := input_fp; user := input_user)
+video\pl_mpeg\plm_set_video_decode_callback(input_self input_fp input_user)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2133,10 +2135,10 @@ Source: [pl_mpeg.h:403](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_t *` | Parameter of the source C declaration. |
-| `enabled` | `int` | Parameter of the source C declaration. |
+| `self` | `@c.plm_t` | — |
+| `enabled` | `int` | — |
 
 ```c
 void plm_set_video_enabled ( plm_t * self , int enabled )
@@ -2144,10 +2146,10 @@ void plm_set_video_enabled ( plm_t * self , int enabled )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`plm_set_video_enabled`](../video.lm2#L3106):**
 
 ```lm2
-video\pl_mpeg\plm_set_video_enabled(self := input_self; enabled := input_enabled)
+video\pl_mpeg\plm_set_video_enabled(input_self input_enabled)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2162,10 +2164,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `plm_buffer_t *` | Parameter of the source C declaration. |
-| `destroy_when_done` | `int` | Parameter of the source C declaration. |
+| `buffer` | `@c.plm_buffer_t` | — |
+| `destroy_when_done` | `int` | — |
 
 ```c
 plm_video_t * plm_video_create_with_buffer ( plm_buffer_t * buffer , int destroy_when_done )
@@ -2177,10 +2179,10 @@ Create a video decoder with a plm_buffer as source.
 
 **Native result:** `plm_video_t *`.
 
-**Call shape:**
+**Call shape [`plm_video_create_with_buffer`](../video.lm2#L2878):**
 
 ```lm2
-video\pl_mpeg\plm_video_create_with_buffer(buffer := input_buffer; destroy_when_done := input_destroy_when_done)
+video\pl_mpeg\plm_video_create_with_buffer(input_buffer input_destroy_when_done)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2193,9 +2195,9 @@ Source: [pl_mpeg.h:671](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_video_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_video_t` | — |
 
 ```c
 plm_frame_t * plm_video_decode ( plm_video_t * self )
@@ -2205,10 +2207,10 @@ Decode and return one frame of video and advance the internal time by 1/framerat
 
 **Native result:** `plm_frame_t *`.
 
-**Call shape:**
+**Call shape [`plm_video_decode`](../video.lm2#L3568):**
 
 ```lm2
-video\pl_mpeg\plm_video_decode(self := input_self)
+video\pl_mpeg\plm_video_decode(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2221,9 +2223,9 @@ Source: [pl_mpeg.h:733](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_video_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_video_t` | — |
 
 ```c
 void plm_video_destroy ( plm_video_t * self )
@@ -2233,10 +2235,10 @@ Destroy a video decoder and free all data.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`plm_video_destroy`](../video.lm2#L3577):**
 
 ```lm2
-video\pl_mpeg\plm_video_destroy(self := input_self)
+video\pl_mpeg\plm_video_destroy(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2249,9 +2251,9 @@ Source: [pl_mpeg.h:681](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_video_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_video_t` | — |
 
 ```c
 double plm_video_get_framerate ( plm_video_t * self )
@@ -2261,10 +2263,10 @@ Get the framerate in frames per second.
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`plm_video_get_framerate`](../video.lm2#L3519):**
 
 ```lm2
-video\pl_mpeg\plm_video_get_framerate(self := input_self)
+video\pl_mpeg\plm_video_get_framerate(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2277,9 +2279,9 @@ Source: [pl_mpeg.h:692](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_video_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_video_t` | — |
 
 ```c
 int plm_video_get_height ( plm_video_t * self )
@@ -2287,10 +2289,10 @@ int plm_video_get_height ( plm_video_t * self )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`plm_video_get_height`](../video.lm2#L3539):**
 
 ```lm2
-video\pl_mpeg\plm_video_get_height(self := input_self)
+video\pl_mpeg\plm_video_get_height(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2305,9 +2307,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_video_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_video_t` | — |
 
 ```c
 double plm_video_get_pixel_aspect_ratio ( plm_video_t * self )
@@ -2315,10 +2317,10 @@ double plm_video_get_pixel_aspect_ratio ( plm_video_t * self )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`plm_video_get_pixel_aspect_ratio`](../video.lm2#L3524):**
 
 ```lm2
-video\pl_mpeg\plm_video_get_pixel_aspect_ratio(self := input_self)
+video\pl_mpeg\plm_video_get_pixel_aspect_ratio(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2333,9 +2335,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_video_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_video_t` | — |
 
 ```c
 double plm_video_get_time ( plm_video_t * self )
@@ -2345,10 +2347,10 @@ Get the current internal time in seconds.
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`plm_video_get_time`](../video.lm2#L3530):**
 
 ```lm2
-video\pl_mpeg\plm_video_get_time(self := input_self)
+video\pl_mpeg\plm_video_get_time(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2361,9 +2363,9 @@ Source: [pl_mpeg.h:711](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_video_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_video_t` | — |
 
 ```c
 int plm_video_get_width ( plm_video_t * self )
@@ -2373,10 +2375,10 @@ Get the display width/height.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`plm_video_get_width`](../video.lm2#L3545):**
 
 ```lm2
-video\pl_mpeg\plm_video_get_width(self := input_self)
+video\pl_mpeg\plm_video_get_width(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2389,9 +2391,9 @@ Source: [pl_mpeg.h:698](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_video_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_video_t` | — |
 
 ```c
 int plm_video_has_ended ( plm_video_t * self )
@@ -2401,10 +2403,10 @@ Get whether the file has ended. This will be cleared on rewind.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`plm_video_has_ended`](../video.lm2#L3551):**
 
 ```lm2
-video\pl_mpeg\plm_video_has_ended(self := input_self)
+video\pl_mpeg\plm_video_has_ended(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2417,9 +2419,9 @@ Source: [pl_mpeg.h:728](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_video_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_video_t` | — |
 
 ```c
 int plm_video_has_header ( plm_video_t * self )
@@ -2429,10 +2431,10 @@ Get whether a sequence header was found and we can accurately report on dimensio
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`plm_video_has_header`](../video.lm2#L3557):**
 
 ```lm2
-video\pl_mpeg\plm_video_has_header(self := input_self)
+video\pl_mpeg\plm_video_has_header(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2445,9 +2447,9 @@ Source: [pl_mpeg.h:686](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_video_t *` | Parameter of the source C declaration. |
+| `self` | `@c.plm_video_t` | — |
 
 ```c
 void plm_video_rewind ( plm_video_t * self )
@@ -2457,10 +2459,10 @@ Rewind the internal buffer. See plm_buffer_rewind().
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`plm_video_rewind`](../video.lm2#L3583):**
 
 ```lm2
-video\pl_mpeg\plm_video_rewind(self := input_self)
+video\pl_mpeg\plm_video_rewind(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2473,10 +2475,10 @@ Source: [pl_mpeg.h:723](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_video_t *` | Parameter of the source C declaration. |
-| `no_delay` | `int` | Parameter of the source C declaration. |
+| `self` | `@c.plm_video_t` | — |
+| `no_delay` | `int` | — |
 
 ```c
 void plm_video_set_no_delay ( plm_video_t * self , int no_delay )
@@ -2486,10 +2488,10 @@ Set "no delay" mode. When enabled, the decoder assumes that the video does *not*
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`plm_video_set_no_delay`](../video.lm2#L3169):**
 
 ```lm2
-video\pl_mpeg\plm_video_set_no_delay(self := input_self; no_delay := input_no_delay)
+video\pl_mpeg\plm_video_set_no_delay(input_self input_no_delay)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2502,10 +2504,10 @@ Source: [pl_mpeg.h:704](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `plm_video_t *` | Parameter of the source C declaration. |
-| `time` | `double` | Parameter of the source C declaration. |
+| `self` | `@c.plm_video_t` | — |
+| `time` | `double` | — |
 
 ```c
 void plm_video_set_time ( plm_video_t * self , double time )
@@ -2515,10 +2517,10 @@ Set the current internal time in seconds. This is only useful when you manipulat
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`plm_video_set_time`](../video.lm2#L3156):**
 
 ```lm2
-video\pl_mpeg\plm_video_set_time(self := input_self; time := input_time)
+video\pl_mpeg\plm_video_set_time(input_self input_time)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

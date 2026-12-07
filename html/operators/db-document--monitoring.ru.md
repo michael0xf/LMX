@@ -26,10 +26,10 @@
 
 - [`db\document\mongoc_apm_command_failed_get_command_name`](../../docs/core_catalog/bindings/db.lm2#L1341)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_command_failed_get_command_name`](../../docs/core_catalog/bindings/db.lm2#L1341):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_failed_get_command_name(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_command_failed_get_command_name(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -40,10 +40,10 @@
 
 - [`db\document\mongoc_apm_command_failed_get_context`](../../docs/core_catalog/bindings/db.lm2#L1373)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_command_failed_get_context`](../../docs/core_catalog/bindings/db.lm2#L1373):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_failed_get_context(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_command_failed_get_context(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -54,10 +54,10 @@
 
 - [`db\document\mongoc_apm_command_failed_get_database_name`](../../docs/core_catalog/bindings/db.lm2#L1346)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_command_failed_get_database_name`](../../docs/core_catalog/bindings/db.lm2#L1346):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_failed_get_database_name(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_command_failed_get_database_name(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -70,10 +70,10 @@
 
   field событий, выполненных с ошибкой команды
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_command_failed_get_duration`](../../docs/core_catalog/bindings/db.lm2#L1299):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_failed_get_duration(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_command_failed_get_duration(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -84,10 +84,10 @@
 
 - [`db\document\mongoc_apm_command_failed_get_error`](../../docs/core_catalog/bindings/db.lm2#L3416)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_command_failed_get_error`](../../docs/core_catalog/bindings/db.lm2#L3416):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_failed_get_error(event := input_event; error := input_error)
+  db\document\mongo_c_driver\mongoc_apm_command_failed_get_error(input_event input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -98,10 +98,10 @@
 
 - [`db\document\mongoc_apm_command_failed_get_host`](../../docs/core_catalog/bindings/db.lm2#L1355)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_command_failed_get_host`](../../docs/core_catalog/bindings/db.lm2#L1355):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_failed_get_host(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_command_failed_get_host(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -112,10 +112,10 @@
 
 - [`db\document\mongoc_apm_command_failed_get_operation_id`](../../docs/core_catalog/bindings/db.lm2#L1304)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_command_failed_get_operation_id`](../../docs/core_catalog/bindings/db.lm2#L1304):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_failed_get_operation_id(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_command_failed_get_operation_id(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -126,10 +126,10 @@
 
 - [`db\document\mongoc_apm_command_failed_get_reply`](../../docs/core_catalog/bindings/db.lm2#L1332)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_command_failed_get_reply`](../../docs/core_catalog/bindings/db.lm2#L1332):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_failed_get_reply(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_command_failed_get_reply(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -140,10 +140,10 @@
 
 - [`db\document\mongoc_apm_command_failed_get_request_id`](../../docs/core_catalog/bindings/db.lm2#L1309)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_command_failed_get_request_id`](../../docs/core_catalog/bindings/db.lm2#L1309):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_failed_get_request_id(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_command_failed_get_request_id(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -154,10 +154,10 @@
 
 - [`db\document\mongoc_apm_command_failed_get_server_connection_id_int64`](../../docs/core_catalog/bindings/db.lm2#L1314)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_command_failed_get_server_connection_id_int64`](../../docs/core_catalog/bindings/db.lm2#L1314):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_failed_get_server_connection_id_int64(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_command_failed_get_server_connection_id_int64(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -168,10 +168,10 @@
 
 - [`db\document\mongoc_apm_command_failed_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L1364)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_command_failed_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L1364):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_failed_get_server_id(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_command_failed_get_server_id(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -182,10 +182,10 @@
 
 - [`db\document\mongoc_apm_command_failed_get_service_id`](../../docs/core_catalog/bindings/db.lm2#L1323)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_command_failed_get_service_id`](../../docs/core_catalog/bindings/db.lm2#L1323):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_failed_get_service_id(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_command_failed_get_service_id(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -198,10 +198,10 @@
 
   field событий, запускаемых командой
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_command_started_get_command`](../../docs/core_catalog/bindings/db.lm2#L1412):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_started_get_command(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_command_started_get_command(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -212,10 +212,10 @@
 
 - [`db\document\mongoc_apm_command_started_get_command_name`](../../docs/core_catalog/bindings/db.lm2#L1421)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_command_started_get_command_name`](../../docs/core_catalog/bindings/db.lm2#L1421):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_started_get_command_name(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_command_started_get_command_name(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -226,10 +226,10 @@
 
 - [`db\document\mongoc_apm_command_started_get_context`](../../docs/core_catalog/bindings/db.lm2#L1453)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_command_started_get_context`](../../docs/core_catalog/bindings/db.lm2#L1453):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_started_get_context(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_command_started_get_context(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -240,10 +240,10 @@
 
 - [`db\document\mongoc_apm_command_started_get_database_name`](../../docs/core_catalog/bindings/db.lm2#L1426)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_command_started_get_database_name`](../../docs/core_catalog/bindings/db.lm2#L1426):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_started_get_database_name(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_command_started_get_database_name(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -254,10 +254,10 @@
 
 - [`db\document\mongoc_apm_command_started_get_host`](../../docs/core_catalog/bindings/db.lm2#L1435)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_command_started_get_host`](../../docs/core_catalog/bindings/db.lm2#L1435):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_started_get_host(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_command_started_get_host(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -268,10 +268,10 @@
 
 - [`db\document\mongoc_apm_command_started_get_operation_id`](../../docs/core_catalog/bindings/db.lm2#L1383)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_command_started_get_operation_id`](../../docs/core_catalog/bindings/db.lm2#L1383):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_started_get_operation_id(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_command_started_get_operation_id(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -282,10 +282,10 @@
 
 - [`db\document\mongoc_apm_command_started_get_request_id`](../../docs/core_catalog/bindings/db.lm2#L1388)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_command_started_get_request_id`](../../docs/core_catalog/bindings/db.lm2#L1388):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_started_get_request_id(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_command_started_get_request_id(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -296,10 +296,10 @@
 
 - [`db\document\mongoc_apm_command_started_get_server_connection_id_int64`](../../docs/core_catalog/bindings/db.lm2#L1393)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_command_started_get_server_connection_id_int64`](../../docs/core_catalog/bindings/db.lm2#L1393):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_started_get_server_connection_id_int64(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_command_started_get_server_connection_id_int64(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -310,10 +310,10 @@
 
 - [`db\document\mongoc_apm_command_started_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L1444)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_command_started_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L1444):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_started_get_server_id(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_command_started_get_server_id(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -324,10 +324,10 @@
 
 - [`db\document\mongoc_apm_command_started_get_service_id`](../../docs/core_catalog/bindings/db.lm2#L1402)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_command_started_get_service_id`](../../docs/core_catalog/bindings/db.lm2#L1402):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_started_get_service_id(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_command_started_get_service_id(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -338,10 +338,10 @@
 
 - [`db\document\mongoc_apm_command_succeeded_get_command_name`](../../docs/core_catalog/bindings/db.lm2#L1506)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_command_succeeded_get_command_name`](../../docs/core_catalog/bindings/db.lm2#L1506):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_command_name(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_command_name(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -352,10 +352,10 @@
 
 - [`db\document\mongoc_apm_command_succeeded_get_context`](../../docs/core_catalog/bindings/db.lm2#L1538)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_command_succeeded_get_context`](../../docs/core_catalog/bindings/db.lm2#L1538):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_context(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_context(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -366,10 +366,10 @@
 
 - [`db\document\mongoc_apm_command_succeeded_get_database_name`](../../docs/core_catalog/bindings/db.lm2#L1511)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_command_succeeded_get_database_name`](../../docs/core_catalog/bindings/db.lm2#L1511):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_database_name(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_database_name(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -382,10 +382,10 @@
 
   field событий, выполненных командой
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_command_succeeded_get_duration`](../../docs/core_catalog/bindings/db.lm2#L1464):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_duration(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_duration(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -396,10 +396,10 @@
 
 - [`db\document\mongoc_apm_command_succeeded_get_host`](../../docs/core_catalog/bindings/db.lm2#L1520)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_command_succeeded_get_host`](../../docs/core_catalog/bindings/db.lm2#L1520):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_host(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_host(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -410,10 +410,10 @@
 
 - [`db\document\mongoc_apm_command_succeeded_get_operation_id`](../../docs/core_catalog/bindings/db.lm2#L1469)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_command_succeeded_get_operation_id`](../../docs/core_catalog/bindings/db.lm2#L1469):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_operation_id(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_operation_id(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -424,10 +424,10 @@
 
 - [`db\document\mongoc_apm_command_succeeded_get_reply`](../../docs/core_catalog/bindings/db.lm2#L1497)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_command_succeeded_get_reply`](../../docs/core_catalog/bindings/db.lm2#L1497):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_reply(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_reply(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -438,10 +438,10 @@
 
 - [`db\document\mongoc_apm_command_succeeded_get_request_id`](../../docs/core_catalog/bindings/db.lm2#L1474)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_command_succeeded_get_request_id`](../../docs/core_catalog/bindings/db.lm2#L1474):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_request_id(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_request_id(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -452,10 +452,10 @@
 
 - [`db\document\mongoc_apm_command_succeeded_get_server_connection_id_int64`](../../docs/core_catalog/bindings/db.lm2#L1479)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_command_succeeded_get_server_connection_id_int64`](../../docs/core_catalog/bindings/db.lm2#L1479):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_server_connection_id_int64(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_server_connection_id_int64(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -466,10 +466,10 @@
 
 - [`db\document\mongoc_apm_command_succeeded_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L1529)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_command_succeeded_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L1529):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_server_id(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_server_id(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -480,10 +480,10 @@
 
 - [`db\document\mongoc_apm_command_succeeded_get_service_id`](../../docs/core_catalog/bindings/db.lm2#L1488)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_command_succeeded_get_service_id`](../../docs/core_catalog/bindings/db.lm2#L1488):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_service_id(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_service_id(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -494,10 +494,10 @@
 
 - [`db\document\mongoc_apm_set_command_failed_cb`](../../docs/core_catalog/bindings/db.lm2#L4777)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_set_command_failed_cb`](../../docs/core_catalog/bindings/db.lm2#L4777):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_set_command_failed_cb(callbacks := input_callbacks; cb := input_cb)
+  db\document\mongo_c_driver\mongoc_apm_set_command_failed_cb(input_callbacks input_cb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -508,10 +508,10 @@
 
 - [`db\document\mongoc_apm_set_command_started_cb`](../../docs/core_catalog/bindings/db.lm2#L4788)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_set_command_started_cb`](../../docs/core_catalog/bindings/db.lm2#L4788):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_set_command_started_cb(callbacks := input_callbacks; cb := input_cb)
+  db\document\mongo_c_driver\mongoc_apm_set_command_started_cb(input_callbacks input_cb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -522,10 +522,10 @@
 
 - [`db\document\mongoc_apm_set_command_succeeded_cb`](../../docs/core_catalog/bindings/db.lm2#L4799)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_set_command_succeeded_cb`](../../docs/core_catalog/bindings/db.lm2#L4799):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_set_command_succeeded_cb(callbacks := input_callbacks; cb := input_cb)
+  db\document\mongo_c_driver\mongoc_apm_set_command_succeeded_cb(input_callbacks input_cb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -543,10 +543,10 @@
 
 - [`db\document\mongoc_apm_server_changed_get_context`](../../docs/core_catalog/bindings/db.lm2#L1572)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_server_changed_get_context`](../../docs/core_catalog/bindings/db.lm2#L1572):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_changed_get_context(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_server_changed_get_context(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -559,10 +559,10 @@
 
   field событий, измененные сервером
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_server_changed_get_host`](../../docs/core_catalog/bindings/db.lm2#L1549):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_changed_get_host(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_server_changed_get_host(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -573,10 +573,10 @@
 
 - [`db\document\mongoc_apm_server_changed_get_new_description`](../../docs/core_catalog/bindings/db.lm2#L1558)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_server_changed_get_new_description`](../../docs/core_catalog/bindings/db.lm2#L1558):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_changed_get_new_description(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_server_changed_get_new_description(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -587,10 +587,10 @@
 
 - [`db\document\mongoc_apm_server_changed_get_previous_description`](../../docs/core_catalog/bindings/db.lm2#L1563)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_server_changed_get_previous_description`](../../docs/core_catalog/bindings/db.lm2#L1563):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_changed_get_previous_description(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_server_changed_get_previous_description(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -601,10 +601,10 @@
 
 - [`db\document\mongoc_apm_server_changed_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L3427)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_server_changed_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L3427):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_changed_get_topology_id(event := input_event; topology_id := input_topology_id)
+  db\document\mongo_c_driver\mongoc_apm_server_changed_get_topology_id(input_event input_topology_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -615,10 +615,10 @@
 
 - [`db\document\mongoc_apm_server_closed_get_context`](../../docs/core_catalog/bindings/db.lm2#L1592)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_server_closed_get_context`](../../docs/core_catalog/bindings/db.lm2#L1592):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_closed_get_context(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_server_closed_get_context(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -631,10 +631,10 @@
 
   field событий закрытия сервера
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_server_closed_get_host`](../../docs/core_catalog/bindings/db.lm2#L1583):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_closed_get_host(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_server_closed_get_host(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -645,10 +645,10 @@
 
 - [`db\document\mongoc_apm_server_closed_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L3438)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_server_closed_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L3438):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_closed_get_topology_id(event := input_event; topology_id := input_topology_id)
+  db\document\mongo_c_driver\mongoc_apm_server_closed_get_topology_id(input_event input_topology_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -659,10 +659,10 @@
 
 - [`db\document\mongoc_apm_server_heartbeat_failed_get_awaited`](../../docs/core_catalog/bindings/db.lm2#L1649)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_server_heartbeat_failed_get_awaited`](../../docs/core_catalog/bindings/db.lm2#L1649):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_failed_get_awaited(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_failed_get_awaited(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -673,10 +673,10 @@
 
 - [`db\document\mongoc_apm_server_heartbeat_failed_get_context`](../../docs/core_catalog/bindings/db.lm2#L1677)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_server_heartbeat_failed_get_context`](../../docs/core_catalog/bindings/db.lm2#L1677):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_failed_get_context(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_failed_get_context(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -689,10 +689,10 @@
 
   field событий с ошибкой Heartbeat
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_server_heartbeat_failed_get_duration`](../../docs/core_catalog/bindings/db.lm2#L1659):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_failed_get_duration(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_failed_get_duration(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -703,10 +703,10 @@
 
 - [`db\document\mongoc_apm_server_heartbeat_failed_get_error`](../../docs/core_catalog/bindings/db.lm2#L3449)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_server_heartbeat_failed_get_error`](../../docs/core_catalog/bindings/db.lm2#L3449):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_failed_get_error(event := input_event; error := input_error)
+  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_failed_get_error(input_event input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -717,10 +717,10 @@
 
 - [`db\document\mongoc_apm_server_heartbeat_failed_get_host`](../../docs/core_catalog/bindings/db.lm2#L1668)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_server_heartbeat_failed_get_host`](../../docs/core_catalog/bindings/db.lm2#L1668):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_failed_get_host(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_failed_get_host(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -731,10 +731,10 @@
 
 - [`db\document\mongoc_apm_server_heartbeat_started_get_awaited`](../../docs/core_catalog/bindings/db.lm2#L1687)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_server_heartbeat_started_get_awaited`](../../docs/core_catalog/bindings/db.lm2#L1687):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_started_get_awaited(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_started_get_awaited(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -745,10 +745,10 @@
 
 - [`db\document\mongoc_apm_server_heartbeat_started_get_context`](../../docs/core_catalog/bindings/db.lm2#L1706)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_server_heartbeat_started_get_context`](../../docs/core_catalog/bindings/db.lm2#L1706):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_started_get_context(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_started_get_context(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -761,10 +761,10 @@
 
   field события, начавшегося с пульса
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_server_heartbeat_started_get_host`](../../docs/core_catalog/bindings/db.lm2#L1697):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_started_get_host(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_started_get_host(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -775,10 +775,10 @@
 
 - [`db\document\mongoc_apm_server_heartbeat_succeeded_get_awaited`](../../docs/core_catalog/bindings/db.lm2#L1602)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_server_heartbeat_succeeded_get_awaited`](../../docs/core_catalog/bindings/db.lm2#L1602):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_succeeded_get_awaited(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_succeeded_get_awaited(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -789,10 +789,10 @@
 
 - [`db\document\mongoc_apm_server_heartbeat_succeeded_get_context`](../../docs/core_catalog/bindings/db.lm2#L1639)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_server_heartbeat_succeeded_get_context`](../../docs/core_catalog/bindings/db.lm2#L1639):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_succeeded_get_context(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_succeeded_get_context(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -805,10 +805,10 @@
 
   field событий, прошедших контрольное сообщение
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_server_heartbeat_succeeded_get_duration`](../../docs/core_catalog/bindings/db.lm2#L1612):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_succeeded_get_duration(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_succeeded_get_duration(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -819,10 +819,10 @@
 
 - [`db\document\mongoc_apm_server_heartbeat_succeeded_get_host`](../../docs/core_catalog/bindings/db.lm2#L1630)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_server_heartbeat_succeeded_get_host`](../../docs/core_catalog/bindings/db.lm2#L1630):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_succeeded_get_host(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_succeeded_get_host(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -833,10 +833,10 @@
 
 - [`db\document\mongoc_apm_server_heartbeat_succeeded_get_reply`](../../docs/core_catalog/bindings/db.lm2#L1621)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_server_heartbeat_succeeded_get_reply`](../../docs/core_catalog/bindings/db.lm2#L1621):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_succeeded_get_reply(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_succeeded_get_reply(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -847,10 +847,10 @@
 
 - [`db\document\mongoc_apm_server_opening_get_context`](../../docs/core_catalog/bindings/db.lm2#L1726)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_server_opening_get_context`](../../docs/core_catalog/bindings/db.lm2#L1726):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_opening_get_context(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_server_opening_get_context(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -863,10 +863,10 @@
 
   field событий открытия сервера
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_server_opening_get_host`](../../docs/core_catalog/bindings/db.lm2#L1717):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_opening_get_host(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_server_opening_get_host(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -877,10 +877,10 @@
 
 - [`db\document\mongoc_apm_server_opening_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L3460)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_server_opening_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L3460):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_opening_get_topology_id(event := input_event; topology_id := input_topology_id)
+  db\document\mongo_c_driver\mongoc_apm_server_opening_get_topology_id(input_event input_topology_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -891,10 +891,10 @@
 
 - [`db\document\mongoc_apm_set_server_changed_cb`](../../docs/core_catalog/bindings/db.lm2#L4810)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_set_server_changed_cb`](../../docs/core_catalog/bindings/db.lm2#L4810):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_set_server_changed_cb(callbacks := input_callbacks; cb := input_cb)
+  db\document\mongo_c_driver\mongoc_apm_set_server_changed_cb(input_callbacks input_cb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -905,10 +905,10 @@
 
 - [`db\document\mongoc_apm_set_server_closed_cb`](../../docs/core_catalog/bindings/db.lm2#L4821)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_set_server_closed_cb`](../../docs/core_catalog/bindings/db.lm2#L4821):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_set_server_closed_cb(callbacks := input_callbacks; cb := input_cb)
+  db\document\mongo_c_driver\mongoc_apm_set_server_closed_cb(input_callbacks input_cb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -919,10 +919,10 @@
 
 - [`db\document\mongoc_apm_set_server_heartbeat_failed_cb`](../../docs/core_catalog/bindings/db.lm2#L4832)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_set_server_heartbeat_failed_cb`](../../docs/core_catalog/bindings/db.lm2#L4832):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_set_server_heartbeat_failed_cb(callbacks := input_callbacks; cb := input_cb)
+  db\document\mongo_c_driver\mongoc_apm_set_server_heartbeat_failed_cb(input_callbacks input_cb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -933,10 +933,10 @@
 
 - [`db\document\mongoc_apm_set_server_heartbeat_started_cb`](../../docs/core_catalog/bindings/db.lm2#L4843)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_set_server_heartbeat_started_cb`](../../docs/core_catalog/bindings/db.lm2#L4843):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_set_server_heartbeat_started_cb(callbacks := input_callbacks; cb := input_cb)
+  db\document\mongo_c_driver\mongoc_apm_set_server_heartbeat_started_cb(input_callbacks input_cb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -947,10 +947,10 @@
 
 - [`db\document\mongoc_apm_set_server_heartbeat_succeeded_cb`](../../docs/core_catalog/bindings/db.lm2#L4854)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_set_server_heartbeat_succeeded_cb`](../../docs/core_catalog/bindings/db.lm2#L4854):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_set_server_heartbeat_succeeded_cb(callbacks := input_callbacks; cb := input_cb)
+  db\document\mongo_c_driver\mongoc_apm_set_server_heartbeat_succeeded_cb(input_callbacks input_cb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -961,10 +961,10 @@
 
 - [`db\document\mongoc_apm_set_server_opening_cb`](../../docs/core_catalog/bindings/db.lm2#L4865)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_set_server_opening_cb`](../../docs/core_catalog/bindings/db.lm2#L4865):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_set_server_opening_cb(callbacks := input_callbacks; cb := input_cb)
+  db\document\mongo_c_driver\mongoc_apm_set_server_opening_cb(input_callbacks input_cb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -975,10 +975,10 @@
 
 - [`db\document\mongoc_apm_set_topology_changed_cb`](../../docs/core_catalog/bindings/db.lm2#L4876)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_set_topology_changed_cb`](../../docs/core_catalog/bindings/db.lm2#L4876):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_set_topology_changed_cb(callbacks := input_callbacks; cb := input_cb)
+  db\document\mongo_c_driver\mongoc_apm_set_topology_changed_cb(input_callbacks input_cb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -989,10 +989,10 @@
 
 - [`db\document\mongoc_apm_set_topology_closed_cb`](../../docs/core_catalog/bindings/db.lm2#L4887)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_set_topology_closed_cb`](../../docs/core_catalog/bindings/db.lm2#L4887):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_set_topology_closed_cb(callbacks := input_callbacks; cb := input_cb)
+  db\document\mongo_c_driver\mongoc_apm_set_topology_closed_cb(input_callbacks input_cb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1003,10 +1003,10 @@
 
 - [`db\document\mongoc_apm_set_topology_opening_cb`](../../docs/core_catalog/bindings/db.lm2#L4898)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_set_topology_opening_cb`](../../docs/core_catalog/bindings/db.lm2#L4898):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_set_topology_opening_cb(callbacks := input_callbacks; cb := input_cb)
+  db\document\mongo_c_driver\mongoc_apm_set_topology_opening_cb(input_callbacks input_cb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1017,10 +1017,10 @@
 
 - [`db\document\mongoc_apm_topology_changed_get_context`](../../docs/core_catalog/bindings/db.lm2#L1750)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_topology_changed_get_context`](../../docs/core_catalog/bindings/db.lm2#L1750):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_topology_changed_get_context(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_topology_changed_get_context(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1031,10 +1031,10 @@
 
 - [`db\document\mongoc_apm_topology_changed_get_new_description`](../../docs/core_catalog/bindings/db.lm2#L1736)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_topology_changed_get_new_description`](../../docs/core_catalog/bindings/db.lm2#L1736):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_topology_changed_get_new_description(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_topology_changed_get_new_description(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1045,10 +1045,10 @@
 
 - [`db\document\mongoc_apm_topology_changed_get_previous_description`](../../docs/core_catalog/bindings/db.lm2#L1741)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_topology_changed_get_previous_description`](../../docs/core_catalog/bindings/db.lm2#L1741):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_topology_changed_get_previous_description(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_topology_changed_get_previous_description(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1061,10 +1061,10 @@
 
   field событий с измененной топологией
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_topology_changed_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L3472):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_topology_changed_get_topology_id(event := input_event; topology_id := input_topology_id)
+  db\document\mongo_c_driver\mongoc_apm_topology_changed_get_topology_id(input_event input_topology_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1075,10 +1075,10 @@
 
 - [`db\document\mongoc_apm_topology_closed_get_context`](../../docs/core_catalog/bindings/db.lm2#L1760)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_topology_closed_get_context`](../../docs/core_catalog/bindings/db.lm2#L1760):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_topology_closed_get_context(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_topology_closed_get_context(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1091,10 +1091,10 @@
 
   field событий с закрытой топологией
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_topology_closed_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L3484):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_topology_closed_get_topology_id(event := input_event; topology_id := input_topology_id)
+  db\document\mongo_c_driver\mongoc_apm_topology_closed_get_topology_id(input_event input_topology_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1105,10 +1105,10 @@
 
 - [`db\document\mongoc_apm_topology_opening_get_context`](../../docs/core_catalog/bindings/db.lm2#L1770)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_topology_opening_get_context`](../../docs/core_catalog/bindings/db.lm2#L1770):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_topology_opening_get_context(event := input_event)
+  db\document\mongo_c_driver\mongoc_apm_topology_opening_get_context(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1121,10 +1121,10 @@
 
   field события открытия топологии
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_topology_opening_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L3496):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_topology_opening_get_topology_id(event := input_event; topology_id := input_topology_id)
+  db\document\mongo_c_driver\mongoc_apm_topology_opening_get_topology_id(input_event input_topology_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1135,10 +1135,10 @@
 
 - [`db\document\mongoc_server_api_deprecation_errors`](../../docs/core_catalog/bindings/db.lm2#L8453)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_server_api_deprecation_errors`](../../docs/core_catalog/bindings/db.lm2#L8453):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_api_deprecation_errors(api := input_api; deprecation_errors := input_deprecation_errors)
+  db\document\mongo_c_driver\mongoc_server_api_deprecation_errors(input_api input_deprecation_errors)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1149,10 +1149,10 @@
 
 - [`db\document\mongoc_server_api_get_deprecation_errors`](../../docs/core_catalog/bindings/db.lm2#L2361)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_server_api_get_deprecation_errors`](../../docs/core_catalog/bindings/db.lm2#L2361):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_api_get_deprecation_errors(api := input_api)
+  db\document\mongo_c_driver\mongoc_server_api_get_deprecation_errors(input_api)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1172,10 +1172,10 @@
 
   --------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_topology_description_destroy`](../../docs/core_catalog/bindings/db.lm2#L10506):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_topology_description_destroy(description := input_description)
+  db\document\mongo_c_driver\mongoc_topology_description_destroy(input_description)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1186,10 +1186,10 @@
 
 - [`db\document\mongoc_topology_description_get_servers`](../../docs/core_catalog/bindings/db.lm2#L3696)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_topology_description_get_servers`](../../docs/core_catalog/bindings/db.lm2#L3696):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_topology_description_get_servers(td := input_td; n := input_n)
+  db\document\mongo_c_driver\mongoc_topology_description_get_servers(input_td input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1202,10 +1202,10 @@
 
   --------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_topology_description_has_readable_server`](../../docs/core_catalog/bindings/db.lm2#L3709):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_topology_description_has_readable_server(td := input_td; prefs := input_prefs)
+  db\document\mongo_c_driver\mongoc_topology_description_has_readable_server(input_td input_prefs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1218,10 +1218,10 @@
 
   --------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_topology_description_has_writable_server`](../../docs/core_catalog/bindings/db.lm2#L2574):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_topology_description_has_writable_server(td := input_td)
+  db\document\mongo_c_driver\mongoc_topology_description_has_writable_server(input_td)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1241,10 +1241,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_topology_description_new_copy`](../../docs/core_catalog/bindings/db.lm2#L2564):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_topology_description_new_copy(description := input_description)
+  db\document\mongo_c_driver\mongoc_topology_description_new_copy(input_description)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1261,10 +1261,10 @@
 
   --------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_topology_description_type`](../../docs/core_catalog/bindings/db.lm2#L2585):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_topology_description_type(td := input_td)
+  db\document\mongo_c_driver\mongoc_topology_description_type(input_td)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1275,10 +1275,10 @@
 
 - [`db\document\mongoc_uri_get_server_monitoring_mode`](../../docs/core_catalog/bindings/db.lm2#L2690)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_uri_get_server_monitoring_mode`](../../docs/core_catalog/bindings/db.lm2#L2690):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_server_monitoring_mode(uri := input_uri)
+  db\document\mongo_c_driver\mongoc_uri_get_server_monitoring_mode(input_uri)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1289,10 +1289,10 @@
 
 - [`db\document\mongoc_uri_set_server_monitoring_mode`](../../docs/core_catalog/bindings/db.lm2#L9062)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_uri_set_server_monitoring_mode`](../../docs/core_catalog/bindings/db.lm2#L9062):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_server_monitoring_mode(uri := input_uri; value := input_value)
+  db\document\mongo_c_driver\mongoc_uri_set_server_monitoring_mode(input_uri input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1312,10 +1312,10 @@
 
 - [`db\document\mongoc_client_pool_set_structured_log_opts`](../../docs/core_catalog/bindings/db.lm2#L6323)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_client_pool_set_structured_log_opts`](../../docs/core_catalog/bindings/db.lm2#L6323):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_set_structured_log_opts(pool := input_pool; opts := input_opts)
+  db\document\mongo_c_driver\mongoc_client_pool_set_structured_log_opts(input_pool input_opts)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1326,10 +1326,10 @@
 
 - [`db\document\mongoc_client_set_structured_log_opts`](../../docs/core_catalog/bindings/db.lm2#L6569)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_client_set_structured_log_opts`](../../docs/core_catalog/bindings/db.lm2#L6569):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_set_structured_log_opts(client := input_client; opts := input_opts)
+  db\document\mongo_c_driver\mongoc_client_set_structured_log_opts(input_client input_opts)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1340,7 +1340,7 @@
 
 - [`db\document\mongoc_log`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8978f1b99abc518f)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `mongoc_log`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [mongoc-log.h:95](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-log.h#L95)
 
@@ -1348,10 +1348,10 @@
 
 - [`db\document\mongoc_log_default_handler`](../../docs/core_catalog/bindings/db.lm2#L4008)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_log_default_handler`](../../docs/core_catalog/bindings/db.lm2#L4008):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_log_default_handler(log_level := input_log_level; log_domain := input_log_domain; message := input_message; user_data := input_user_data)
+  db\document\mongo_c_driver\mongoc_log_default_handler(input_log_level input_log_domain input_message input_user_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1362,35 +1362,35 @@
 
 - [`db\document\mongoc_log_level_str`](../../docs/core_catalog/bindings/db.lm2#L2922)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_log_level_str`](../../docs/core_catalog/bindings/db.lm2#L2922):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_log_level_str(log_level := input_log_level)
+  db\document\mongo_c_driver\mongoc_log_level_str(input_log_level)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-log.h:109](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-log.h#L109)
+  Источник: [mongoc-log.h:109](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-log.h#L109) · [mongoc-log.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-log.h#L104)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_8c55f9af925ed001).
 
 - [`db\document\mongoc_log_set_handler`](../../docs/core_catalog/bindings/db.lm2#L3993)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_log_set_handler`](../../docs/core_catalog/bindings/db.lm2#L3993):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_log_set_handler(log_func := input_log_func; user_data := input_user_data)
+  db\document\mongo_c_driver\mongoc_log_set_handler(input_log_func input_user_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-log.h:78](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-log.h#L78)
+  Источник: [mongoc-log.h:78](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-log.h#L78) · [mongoc-log.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-log.h#L72)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_0d17eb64b3e65bed).
 
 - [`db\document\mongoc_log_trace_disable`](../../docs/core_catalog/bindings/db.lm2#L9540)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_log_trace_disable`](../../docs/core_catalog/bindings/db.lm2#L9540):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_log_trace_disable()
@@ -1404,7 +1404,7 @@
 
 - [`db\document\mongoc_log_trace_enable`](../../docs/core_catalog/bindings/db.lm2#L9545)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_log_trace_enable`](../../docs/core_catalog/bindings/db.lm2#L9545):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_log_trace_enable()
@@ -1418,10 +1418,10 @@
 
 - [`db\document\mongoc_structured_log_entry_get_component`](../../docs/core_catalog/bindings/db.lm2#L2522)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_structured_log_entry_get_component`](../../docs/core_catalog/bindings/db.lm2#L2522):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_entry_get_component(entry := input_entry)
+  db\document\mongo_c_driver\mongoc_structured_log_entry_get_component(input_entry)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1432,10 +1432,10 @@
 
 - [`db\document\mongoc_structured_log_entry_get_level`](../../docs/core_catalog/bindings/db.lm2#L2531)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_structured_log_entry_get_level`](../../docs/core_catalog/bindings/db.lm2#L2531):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_entry_get_level(entry := input_entry)
+  db\document\mongo_c_driver\mongoc_structured_log_entry_get_level(input_entry)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1446,10 +1446,10 @@
 
 - [`db\document\mongoc_structured_log_entry_get_message_string`](../../docs/core_catalog/bindings/db.lm2#L2513)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_structured_log_entry_get_message_string`](../../docs/core_catalog/bindings/db.lm2#L2513):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_entry_get_message_string(entry := input_entry)
+  db\document\mongo_c_driver\mongoc_structured_log_entry_get_message_string(input_entry)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1460,10 +1460,10 @@
 
 - [`db\document\mongoc_structured_log_entry_message_as_bson`](../../docs/core_catalog/bindings/db.lm2#L2540)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_structured_log_entry_message_as_bson`](../../docs/core_catalog/bindings/db.lm2#L2540):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_entry_message_as_bson(entry := input_entry)
+  db\document\mongo_c_driver\mongoc_structured_log_entry_message_as_bson(input_entry)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1474,10 +1474,10 @@
 
 - [`db\document\mongoc_structured_log_get_component_name`](../../docs/core_catalog/bindings/db.lm2#L2971)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_structured_log_get_component_name`](../../docs/core_catalog/bindings/db.lm2#L2971):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_get_component_name(component := input_component)
+  db\document\mongo_c_driver\mongoc_structured_log_get_component_name(input_component)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1488,10 +1488,10 @@
 
 - [`db\document\mongoc_structured_log_get_level_name`](../../docs/core_catalog/bindings/db.lm2#L2981)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_structured_log_get_level_name`](../../docs/core_catalog/bindings/db.lm2#L2981):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_get_level_name(level := input_level)
+  db\document\mongo_c_driver\mongoc_structured_log_get_level_name(input_level)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1502,10 +1502,10 @@
 
 - [`db\document\mongoc_structured_log_get_named_component`](../../docs/core_catalog/bindings/db.lm2#L3311)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_structured_log_get_named_component`](../../docs/core_catalog/bindings/db.lm2#L3311):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_get_named_component(name := input_name; out := input_out)
+  db\document\mongo_c_driver\mongoc_structured_log_get_named_component(input_name input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1516,10 +1516,10 @@
 
 - [`db\document\mongoc_structured_log_get_named_level`](../../docs/core_catalog/bindings/db.lm2#L3287)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_structured_log_get_named_level`](../../docs/core_catalog/bindings/db.lm2#L3287):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_get_named_level(name := input_name; out := input_out)
+  db\document\mongo_c_driver\mongoc_structured_log_get_named_level(input_name input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1530,10 +1530,10 @@
 
 - [`db\document\mongoc_structured_log_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10495)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_structured_log_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10495):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_opts_destroy(opts := input_opts)
+  db\document\mongo_c_driver\mongoc_structured_log_opts_destroy(input_opts)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1544,10 +1544,10 @@
 
 - [`db\document\mongoc_structured_log_opts_get_max_document_length`](../../docs/core_catalog/bindings/db.lm2#L2550)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_structured_log_opts_get_max_document_length`](../../docs/core_catalog/bindings/db.lm2#L2550):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_opts_get_max_document_length(opts := input_opts)
+  db\document\mongo_c_driver\mongoc_structured_log_opts_get_max_document_length(input_opts)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1558,10 +1558,10 @@
 
 - [`db\document\mongoc_structured_log_opts_get_max_level_for_component`](../../docs/core_catalog/bindings/db.lm2#L3684)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_structured_log_opts_get_max_level_for_component`](../../docs/core_catalog/bindings/db.lm2#L3684):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_opts_get_max_level_for_component(opts := input_opts; component := input_component)
+  db\document\mongo_c_driver\mongoc_structured_log_opts_get_max_level_for_component(input_opts input_component)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1572,7 +1572,7 @@
 
 - [`db\document\mongoc_structured_log_opts_new`](../../docs/core_catalog/bindings/db.lm2#L9510)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_structured_log_opts_new`](../../docs/core_catalog/bindings/db.lm2#L9510):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_structured_log_opts_new()
@@ -1586,10 +1586,10 @@
 
 - [`db\document\mongoc_structured_log_opts_set_handler`](../../docs/core_catalog/bindings/db.lm2#L8862)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_structured_log_opts_set_handler`](../../docs/core_catalog/bindings/db.lm2#L8862):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_opts_set_handler(opts := input_opts; log_func := input_log_func; user_data := input_user_data)
+  db\document\mongo_c_driver\mongoc_structured_log_opts_set_handler(input_opts input_log_func input_user_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1600,10 +1600,10 @@
 
 - [`db\document\mongoc_structured_log_opts_set_max_document_length`](../../docs/core_catalog/bindings/db.lm2#L8886)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_structured_log_opts_set_max_document_length`](../../docs/core_catalog/bindings/db.lm2#L8886):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_opts_set_max_document_length(opts := input_opts; max_document_length := input_max_document_length)
+  db\document\mongo_c_driver\mongoc_structured_log_opts_set_max_document_length(input_opts input_max_document_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1614,10 +1614,10 @@
 
 - [`db\document\mongoc_structured_log_opts_set_max_document_length_from_env`](../../docs/core_catalog/bindings/db.lm2#L10482)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_structured_log_opts_set_max_document_length_from_env`](../../docs/core_catalog/bindings/db.lm2#L10482):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_opts_set_max_document_length_from_env(opts := input_opts)
+  db\document\mongo_c_driver\mongoc_structured_log_opts_set_max_document_length_from_env(input_opts)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1628,10 +1628,10 @@
 
 - [`db\document\mongoc_structured_log_opts_set_max_level_for_all_components`](../../docs/core_catalog/bindings/db.lm2#L8874)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_structured_log_opts_set_max_level_for_all_components`](../../docs/core_catalog/bindings/db.lm2#L8874):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_opts_set_max_level_for_all_components(opts := input_opts; level := input_level)
+  db\document\mongo_c_driver\mongoc_structured_log_opts_set_max_level_for_all_components(input_opts input_level)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1642,10 +1642,10 @@
 
 - [`db\document\mongoc_structured_log_opts_set_max_level_for_component`](../../docs/core_catalog/bindings/db.lm2#L8849)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_structured_log_opts_set_max_level_for_component`](../../docs/core_catalog/bindings/db.lm2#L8849):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_opts_set_max_level_for_component(opts := input_opts; component := input_component; level := input_level)
+  db\document\mongo_c_driver\mongoc_structured_log_opts_set_max_level_for_component(input_opts input_component input_level)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1656,10 +1656,10 @@
 
 - [`db\document\mongoc_structured_log_opts_set_max_levels_from_env`](../../docs/core_catalog/bindings/db.lm2#L10487)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_structured_log_opts_set_max_levels_from_env`](../../docs/core_catalog/bindings/db.lm2#L10487):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_opts_set_max_levels_from_env(opts := input_opts)
+  db\document\mongo_c_driver\mongoc_structured_log_opts_set_max_levels_from_env(input_opts)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1678,15 +1678,15 @@
 
 - [`db\document\mongoc_apm_callbacks_destroy`](../../docs/core_catalog/bindings/db.lm2#L9697)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_callbacks_destroy`](../../docs/core_catalog/bindings/db.lm2#L9697):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_callbacks_destroy(callbacks := input_callbacks)
+  db\document\mongo_c_driver\mongoc_apm_callbacks_destroy(input_callbacks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-apm.h:337](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-apm.h#L337)
+  Источник: [mongoc-apm.h:337](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-apm.h#L337) · [mongoc-apm.c:818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-apm.c#L818)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_d3063d78c813325e).
 
@@ -1694,7 +1694,7 @@
 
   регистрация callback
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_apm_callbacks_new`](../../docs/core_catalog/bindings/db.lm2#L9326):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_apm_callbacks_new()
@@ -1710,10 +1710,10 @@
 
   Возвращает true, если произошла ошибка верхнего уровня.
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwriteexception_error`](../../docs/core_catalog/bindings/db.lm2#L3509):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteexception_error(self := input_self; error := input_error)
+  db\document\mongo_c_driver\mongoc_bulkwriteexception_error(input_self input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1724,10 +1724,10 @@
 
 - [`db\document\mongoc_bulkwriteexception_errorreply`](../../docs/core_catalog/bindings/db.lm2#L1840)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwriteexception_errorreply`](../../docs/core_catalog/bindings/db.lm2#L1840):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteexception_errorreply(self := input_self)
+  db\document\mongo_c_driver\mongoc_bulkwriteexception_errorreply(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1738,10 +1738,10 @@
 
 - [`db\document\mongoc_bulkwriteexception_writeconcernerrors`](../../docs/core_catalog/bindings/db.lm2#L1845)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwriteexception_writeconcernerrors`](../../docs/core_catalog/bindings/db.lm2#L1845):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteexception_writeconcernerrors(self := input_self)
+  db\document\mongo_c_driver\mongoc_bulkwriteexception_writeconcernerrors(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1752,10 +1752,10 @@
 
 - [`db\document\mongoc_bulkwriteexception_writeerrors`](../../docs/core_catalog/bindings/db.lm2#L1850)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwriteexception_writeerrors`](../../docs/core_catalog/bindings/db.lm2#L1850):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteexception_writeerrors(self := input_self)
+  db\document\mongo_c_driver\mongoc_bulkwriteexception_writeerrors(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1766,10 +1766,10 @@
 
 - [`db\document\mongoc_change_stream_error_document`](../../docs/core_catalog/bindings/db.lm2#L3523)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_change_stream_error_document`](../../docs/core_catalog/bindings/db.lm2#L3523):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_change_stream_error_document(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  db\document\mongo_c_driver\mongoc_change_stream_error_document(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1780,10 +1780,10 @@
 
 - [`db\document\mongoc_client_new_from_uri_with_error`](../../docs/core_catalog/bindings/db.lm2#L3732)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_client_new_from_uri_with_error`](../../docs/core_catalog/bindings/db.lm2#L3732):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_new_from_uri_with_error(uri := input_uri; error := input_error)
+  db\document\mongo_c_driver\mongoc_client_new_from_uri_with_error(input_uri input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1794,10 +1794,10 @@
 
 - [`db\document\mongoc_client_pool_new_with_error`](../../docs/core_catalog/bindings/db.lm2#L3721)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_client_pool_new_with_error`](../../docs/core_catalog/bindings/db.lm2#L3721):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_new_with_error(uri := input_uri; error := input_error)
+  db\document\mongo_c_driver\mongoc_client_pool_new_with_error(input_uri input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1808,10 +1808,10 @@
 
 - [`db\document\mongoc_client_pool_set_apm_callbacks`](../../docs/core_catalog/bindings/db.lm2#L6397)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_client_pool_set_apm_callbacks`](../../docs/core_catalog/bindings/db.lm2#L6397):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_set_apm_callbacks(pool := input_pool; callbacks := input_callbacks; context := input_context)
+  db\document\mongo_c_driver\mongoc_client_pool_set_apm_callbacks(input_pool input_callbacks input_context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1822,10 +1822,10 @@
 
 - [`db\document\mongoc_client_pool_set_error_api`](../../docs/core_catalog/bindings/db.lm2#L6295)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_client_pool_set_error_api`](../../docs/core_catalog/bindings/db.lm2#L6295):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_set_error_api(pool := input_pool; version := input_version)
+  db\document\mongo_c_driver\mongoc_client_pool_set_error_api(input_pool input_version)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1836,10 +1836,10 @@
 
 - [`db\document\mongoc_client_session_get_transaction_state`](../../docs/core_catalog/bindings/db.lm2#L1950)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_client_session_get_transaction_state`](../../docs/core_catalog/bindings/db.lm2#L1950):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_get_transaction_state(session := input_session)
+  db\document\mongo_c_driver\mongoc_client_session_get_transaction_state(input_session)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1850,10 +1850,10 @@
 
 - [`db\document\mongoc_client_set_apm_callbacks`](../../docs/core_catalog/bindings/db.lm2#L6941)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_client_set_apm_callbacks`](../../docs/core_catalog/bindings/db.lm2#L6941):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_set_apm_callbacks(client := input_client; callbacks := input_callbacks; context := input_context)
+  db\document\mongo_c_driver\mongoc_client_set_apm_callbacks(input_client input_callbacks input_context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1884,6 +1884,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0 и включённые уведомления о сторонних компонентах. Пример не запускался (NOT_RUN). Условия запуска: Локальный или тестовый MongoDB без обязательных TLS и SCRAM; URI/host/port задаются через argv.
 
+  **Форма вызова [`mongoc_client_set_error_api`](../../docs/core_catalog/bindings/db.lm2#L6544):**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_client_set_error_api(input_client input_version)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [mongoc-client.h:256](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L256) · [example-client.c:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libmongoc/examples/example-client.c#L48)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_75c7394486279335).
@@ -1910,16 +1918,24 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0 и включённые уведомления о сторонних компонентах. Пример не запускался (NOT_RUN). Условия запуска: Локальный или тестовый MongoDB без обязательных TLS и SCRAM; URI/host/port задаются через argv.
 
+  **Форма вызова [`mongoc_cursor_error`](../../docs/core_catalog/bindings/db.lm2#L7580):**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_cursor_error(input_cursor input_error)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [mongoc-cursor.h:50](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L50) · [example-client.c:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libmongoc/examples/example-client.c#L63)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_509a5949dbd3451c).
 
 - [`db\document\mongoc_cursor_error_document`](../../docs/core_catalog/bindings/db.lm2#L7594)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_cursor_error_document`](../../docs/core_catalog/bindings/db.lm2#L7594):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_error_document(cursor := input_cursor; error := input_error; doc := input_doc)
+  db\document\mongo_c_driver\mongoc_cursor_error_document(input_cursor input_error input_doc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1930,10 +1946,10 @@
 
 - [`db\document\mongoc_error_has_label`](../../docs/core_catalog/bindings/db.lm2#L3237)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_error_has_label`](../../docs/core_catalog/bindings/db.lm2#L3237):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_error_has_label(reply := input_reply; label := input_label)
+  db\document\mongo_c_driver\mongoc_error_has_label(input_reply input_label)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1944,10 +1960,10 @@
 
 - [`db\document\mongoc_gridfs_bucket_stream_error`](../../docs/core_catalog/bindings/db.lm2#L8795)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_gridfs_bucket_stream_error`](../../docs/core_catalog/bindings/db.lm2#L8795):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_bucket_stream_error(stream := input_stream; error := input_error)
+  db\document\mongo_c_driver\mongoc_gridfs_bucket_stream_error(input_stream input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1958,10 +1974,10 @@
 
 - [`db\document\mongoc_gridfs_file_error`](../../docs/core_catalog/bindings/db.lm2#L8223)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_gridfs_file_error`](../../docs/core_catalog/bindings/db.lm2#L8223):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_error(file := input_file; error := input_error)
+  db\document\mongo_c_driver\mongoc_gridfs_file_error(input_file input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1972,10 +1988,10 @@
 
 - [`db\document\mongoc_gridfs_file_list_error`](../../docs/core_catalog/bindings/db.lm2#L8120)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_gridfs_file_list_error`](../../docs/core_catalog/bindings/db.lm2#L8120):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_list_error(list := input_list; error := input_error)
+  db\document\mongo_c_driver\mongoc_gridfs_file_list_error(input_list input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1986,7 +2002,7 @@
 
 - [`db\document\mongoc_rand_status`](../../docs/core_catalog/bindings/db.lm2#L9299)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_rand_status`](../../docs/core_catalog/bindings/db.lm2#L9299):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_rand_status()
@@ -2020,6 +2036,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0 и включённые уведомления о сторонних компонентах. Пример не запускался (NOT_RUN). Условия запуска: Локальный или тестовый MongoDB без обязательных TLS и SCRAM; URI/host/port задаются через argv.
 
+  **Форма вызова [`mongoc_uri_new_with_error`](../../docs/core_catalog/bindings/db.lm2#L3323):**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_uri_new_with_error(input_uri_string input_error)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [mongoc-uri.h:105](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L105) · [example-client.c:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libmongoc/examples/example-client.c#L34)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_e33c45ffe6c1d02d).
@@ -2028,7 +2052,7 @@
 
   Учитывая l-значение pointer `bson_error_t`, убедитесь, что оно не равно нулю, и очистите все значения ошибок, которые оно может содержать.
 
-  **Форма вызова:** Результат: для type C необходимо определить соответствующее объявление
+  **Форма вызова `void`:** Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [error.h:71](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/error.h#L71) · [error.h:83](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/error.h#L83)
 

@@ -44,10 +44,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqttpropadd_sessionexpiry]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTTPropAdd_SessionExpiry`](../../docs/core_catalog/bindings/net.lm2#L24187):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_SessionExpiry(pPropertyBuilder := input_pPropertyBuilder; sessionExpiry := input_sessionExpiry; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
+  net\mqtt\coremqtt\MQTTPropAdd_SessionExpiry(input_pPropertyBuilder input_sessionExpiry input_pOptionalMqttPacketType)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -60,10 +60,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqttpropadd_willdelayinterval]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTTPropAdd_WillDelayInterval`](../../docs/core_catalog/bindings/net.lm2#L24215):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_WillDelayInterval(pPropertyBuilder := input_pPropertyBuilder; willDelayInterval := input_willDelayInterval; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
+  net\mqtt\coremqtt\MQTTPropAdd_WillDelayInterval(input_pPropertyBuilder input_willDelayInterval input_pOptionalMqttPacketType)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -76,10 +76,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_checkconnectstatus]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_CheckConnectStatus`](../../docs/core_catalog/bindings/net.lm2#L22710):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_CheckConnectStatus(pContext := input_pContext)
+  net\mqtt\coremqtt\MQTT_CheckConnectStatus(input_pContext)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -92,10 +92,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_connect]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_Connect`](../../docs/core_catalog/bindings/net.lm2#L23842):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_Connect(pContext := input_pContext; pConnectInfo := input_pConnectInfo; pWillInfo := input_pWillInfo; timeoutMs := input_timeoutMs; pSessionPresent := input_pSessionPresent; pPropertyBuilder := input_pPropertyBuilder; pWillPropertyBuilder := input_pWillPropertyBuilder)
+  net\mqtt\coremqtt\MQTT_Connect(input_pContext input_pConnectInfo input_pWillInfo input_timeoutMs input_pSessionPresent input_pPropertyBuilder input_pWillPropertyBuilder)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -108,10 +108,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_deserializedisconnect]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_DeserializeDisconnect`](../../docs/core_catalog/bindings/net.lm2#L23018):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_DeserializeDisconnect(pPacket := input_pPacket; maxPacketSize := input_maxPacketSize; pDisconnectInfo := input_pDisconnectInfo; pPropBuffer := input_pPropBuffer)
+  net\mqtt\coremqtt\MQTT_DeserializeDisconnect(input_pPacket input_maxPacketSize input_pDisconnectInfo input_pPropBuffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -124,10 +124,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_disconnect]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_Disconnect`](../../docs/core_catalog/bindings/net.lm2#L23857):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_Disconnect(pContext := input_pContext; pPropertyBuilder := input_pPropertyBuilder; pReasonCode := input_pReasonCode)
+  net\mqtt\coremqtt\MQTT_Disconnect(input_pContext input_pPropertyBuilder input_pReasonCode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -140,10 +140,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_processloop]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_ProcessLoop`](../../docs/core_catalog/bindings/net.lm2#L24300):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_ProcessLoop(pContext := input_pContext)
+  net\mqtt\coremqtt\MQTT_ProcessLoop(input_pContext)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -156,10 +156,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_receiveloop]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_ReceiveLoop`](../../docs/core_catalog/bindings/net.lm2#L24306):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_ReceiveLoop(pContext := input_pContext)
+  net\mqtt\coremqtt\MQTT_ReceiveLoop(input_pContext)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -172,10 +172,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_serializeconnect]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_SerializeConnect`](../../docs/core_catalog/bindings/net.lm2#L22834):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_SerializeConnect(pConnectInfo := input_pConnectInfo; pWillInfo := input_pWillInfo; pConnectProperties := input_pConnectProperties; pWillProperties := input_pWillProperties; remainingLength := input_remainingLength; pFixedBuffer := input_pFixedBuffer)
+  net\mqtt\coremqtt\MQTT_SerializeConnect(input_pConnectInfo input_pWillInfo input_pConnectProperties input_pWillProperties input_remainingLength input_pFixedBuffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -188,10 +188,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_serializedisconnect]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_SerializeDisconnect`](../../docs/core_catalog/bindings/net.lm2#L23527):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_SerializeDisconnect(pDisconnectProperties := input_pDisconnectProperties; pReasonCode := input_pReasonCode; remainingLength := input_remainingLength; pFixedBuffer := input_pFixedBuffer)
+  net\mqtt\coremqtt\MQTT_SerializeDisconnect(input_pDisconnectProperties input_pReasonCode input_remainingLength input_pFixedBuffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -204,10 +204,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_validateconnectproperties]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_ValidateConnectProperties`](../../docs/core_catalog/bindings/net.lm2#L23510):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_ValidateConnectProperties(pPropertyBuilder := input_pPropertyBuilder; isRequestProblemInfoSet := input_isRequestProblemInfoSet; pPacketMaxSizeValue := input_pPacketMaxSizeValue)
+  net\mqtt\coremqtt\MQTT_ValidateConnectProperties(input_pPropertyBuilder input_isRequestProblemInfoSet input_pPacketMaxSizeValue)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -220,10 +220,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_validatedisconnectproperties]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_ValidateDisconnectProperties`](../../docs/core_catalog/bindings/net.lm2#L23802):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_ValidateDisconnectProperties(connectSessionExpiry := input_connectSessionExpiry; pPropertyBuilder := input_pPropertyBuilder)
+  net\mqtt\coremqtt\MQTT_ValidateDisconnectProperties(input_connectSessionExpiry input_pPropertyBuilder)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -236,10 +236,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_validatewillproperties]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_ValidateWillProperties`](../../docs/core_catalog/bindings/net.lm2#L22744):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_ValidateWillProperties(pPropertyBuilder := input_pPropertyBuilder)
+  net\mqtt\coremqtt\MQTT_ValidateWillProperties(input_pPropertyBuilder)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -280,6 +280,14 @@ MQTT передаёт сообщения через broker по именован
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
+  **Форма вызова [`updateContextWithConnectProps`](../../docs/core_catalog/bindings/net.lm2#L23353):**
+
+  ```lm2
+  net\mqtt\coremqtt\updateContextWithConnectProps(input_pPropBuilder input_pConnectProperties)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [core_mqtt_serializer.h:2481](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2481) · [core_mqtt_serializer.h:2517](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2517)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_67837a5665a0b094).
@@ -298,10 +306,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqttpropget_sessionexpiry]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTTPropGet_SessionExpiry`](../../docs/core_catalog/bindings/net.lm2#L23143):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_SessionExpiry(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pSessionExpiry := input_pSessionExpiry)
+  net\mqtt\coremqtt\MQTTPropGet_SessionExpiry(input_pPropertyBuilder input_currentIndex input_pSessionExpiry)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -314,10 +322,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_getconnectpacketsize]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_GetConnectPacketSize`](../../docs/core_catalog/bindings/net.lm2#L22855):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_GetConnectPacketSize(pConnectInfo := input_pConnectInfo; pWillInfo := input_pWillInfo; pConnectProperties := input_pConnectProperties; pWillProperties := input_pWillProperties; pRemainingLength := input_pRemainingLength; pPacketSize := input_pPacketSize)
+  net\mqtt\coremqtt\MQTT_GetConnectPacketSize(input_pConnectInfo input_pWillInfo input_pConnectProperties input_pWillProperties input_pRemainingLength input_pPacketSize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -330,10 +338,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_getdisconnectpacketsize]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_GetDisconnectPacketSize`](../../docs/core_catalog/bindings/net.lm2#L23191):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_GetDisconnectPacketSize(pDisconnectProperties := input_pDisconnectProperties; pRemainingLength := input_pRemainingLength; pPacketSize := input_pPacketSize; maxPacketSize := input_maxPacketSize; pReasonCode := input_pReasonCode)
+  net\mqtt\coremqtt\MQTT_GetDisconnectPacketSize(input_pDisconnectProperties input_pRemainingLength input_pPacketSize input_maxPacketSize input_pReasonCode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -352,10 +360,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_initconnect]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_InitConnect`](../../docs/core_catalog/bindings/net.lm2#L24283):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_InitConnect(pConnectProperties := input_pConnectProperties)
+  net\mqtt\coremqtt\MQTT_InitConnect(input_pConnectProperties)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -379,10 +387,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqttpropadd_authdata]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTTPropAdd_AuthData`](../../docs/core_catalog/bindings/net.lm2#L24005):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_AuthData(pPropertyBuilder := input_pPropertyBuilder; authData := input_authData; authDataLength := input_authDataLength; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
+  net\mqtt\coremqtt\MQTTPropAdd_AuthData(input_pPropertyBuilder input_authData input_authDataLength input_pOptionalMqttPacketType)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -395,10 +403,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqttpropadd_authmethod]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTTPropAdd_AuthMethod`](../../docs/core_catalog/bindings/net.lm2#L24021):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_AuthMethod(pPropertyBuilder := input_pPropertyBuilder; authMethod := input_authMethod; authMethodLength := input_authMethodLength; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
+  net\mqtt\coremqtt\MQTTPropAdd_AuthMethod(input_pPropertyBuilder input_authMethod input_authMethodLength input_pOptionalMqttPacketType)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -411,10 +419,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqttpropget_authdata]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTTPropGet_AuthData`](../../docs/core_catalog/bindings/net.lm2#L23208):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_AuthData(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pAuthData := input_pAuthData; pAuthDataLen := input_pAuthDataLen)
+  net\mqtt\coremqtt\MQTTPropGet_AuthData(input_pPropertyBuilder input_currentIndex input_pAuthData input_pAuthDataLen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -427,10 +435,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqttpropget_authmethod]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTTPropGet_AuthMethod`](../../docs/core_catalog/bindings/net.lm2#L23224):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_AuthMethod(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pAuthMethod := input_pAuthMethod; pAuthMethodLen := input_pAuthMethodLen)
+  net\mqtt\coremqtt\MQTTPropGet_AuthMethod(input_pPropertyBuilder input_currentIndex input_pAuthMethod input_pAuthMethodLen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -455,10 +463,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqttpropadd_subscriptionid]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTTPropAdd_SubscriptionId`](../../docs/core_catalog/bindings/net.lm2#L24201):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_SubscriptionId(pPropertyBuilder := input_pPropertyBuilder; subscriptionId := input_subscriptionId; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
+  net\mqtt\coremqtt\MQTTPropAdd_SubscriptionId(input_pPropertyBuilder input_subscriptionId input_pOptionalMqttPacketType)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -471,10 +479,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqttpropget_subscriptionid]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTTPropGet_SubscriptionId`](../../docs/core_catalog/bindings/net.lm2#L23157):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_SubscriptionId(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pSubscriptionId := input_pSubscriptionId)
+  net\mqtt\coremqtt\MQTTPropGet_SubscriptionId(input_pPropertyBuilder input_currentIndex input_pSubscriptionId)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -487,10 +495,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_getsubscribepacketsize]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_GetSubscribePacketSize`](../../docs/core_catalog/bindings/net.lm2#L23701):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_GetSubscribePacketSize(pSubscriptionList := input_pSubscriptionList; subscriptionCount := input_subscriptionCount; pSubscribeProperties := input_pSubscribeProperties; pRemainingLength := input_pRemainingLength; pPacketSize := input_pPacketSize; maxPacketSize := input_maxPacketSize)
+  net\mqtt\coremqtt\MQTT_GetSubscribePacketSize(input_pSubscriptionList input_subscriptionCount input_pSubscribeProperties input_pRemainingLength input_pPacketSize input_maxPacketSize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -503,10 +511,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_getunsubscribepacketsize]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_GetUnsubscribePacketSize`](../../docs/core_catalog/bindings/net.lm2#L23721):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_GetUnsubscribePacketSize(pSubscriptionList := input_pSubscriptionList; subscriptionCount := input_subscriptionCount; pUnsubscribeProperties := input_pUnsubscribeProperties; pRemainingLength := input_pRemainingLength; pPacketSize := input_pPacketSize; maxPacketSize := input_maxPacketSize)
+  net\mqtt\coremqtt\MQTT_GetUnsubscribePacketSize(input_pSubscriptionList input_subscriptionCount input_pUnsubscribeProperties input_pRemainingLength input_pPacketSize input_maxPacketSize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -519,10 +527,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_serializesubscribe]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_SerializeSubscribe`](../../docs/core_catalog/bindings/net.lm2#L23660):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_SerializeSubscribe(pSubscriptionList := input_pSubscriptionList; subscriptionCount := input_subscriptionCount; pSubscribeProperties := input_pSubscribeProperties; packetId := input_packetId; remainingLength := input_remainingLength; pFixedBuffer := input_pFixedBuffer)
+  net\mqtt\coremqtt\MQTT_SerializeSubscribe(input_pSubscriptionList input_subscriptionCount input_pSubscribeProperties input_packetId input_remainingLength input_pFixedBuffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -535,10 +543,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_serializeunsubscribe]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_SerializeUnsubscribe`](../../docs/core_catalog/bindings/net.lm2#L23680):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_SerializeUnsubscribe(pSubscriptionList := input_pSubscriptionList; subscriptionCount := input_subscriptionCount; pUnsubscribeProperties := input_pUnsubscribeProperties; packetId := input_packetId; remainingLength := input_remainingLength; pFixedBuffer := input_pFixedBuffer)
+  net\mqtt\coremqtt\MQTT_SerializeUnsubscribe(input_pSubscriptionList input_subscriptionCount input_pUnsubscribeProperties input_packetId input_remainingLength input_pFixedBuffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -551,10 +559,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_subscribe]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_Subscribe`](../../docs/core_catalog/bindings/net.lm2#L23893):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_Subscribe(pContext := input_pContext; pSubscriptionList := input_pSubscriptionList; subscriptionCount := input_subscriptionCount; packetId := input_packetId; pPropertyBuilder := input_pPropertyBuilder)
+  net\mqtt\coremqtt\MQTT_Subscribe(input_pContext input_pSubscriptionList input_subscriptionCount input_packetId input_pPropertyBuilder)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -567,10 +575,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_unsubscribe]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_Unsubscribe`](../../docs/core_catalog/bindings/net.lm2#L23903):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_Unsubscribe(pContext := input_pContext; pSubscriptionList := input_pSubscriptionList; subscriptionCount := input_subscriptionCount; packetId := input_packetId; pPropertyBuilder := input_pPropertyBuilder)
+  net\mqtt\coremqtt\MQTT_Unsubscribe(input_pContext input_pSubscriptionList input_subscriptionCount input_packetId input_pPropertyBuilder)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -583,10 +591,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_validatesubscribeproperties]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_ValidateSubscribeProperties`](../../docs/core_catalog/bindings/net.lm2#L22813):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_ValidateSubscribeProperties(isSubscriptionIdAvailable := input_isSubscriptionIdAvailable; propBuilder := input_propBuilder)
+  net\mqtt\coremqtt\MQTT_ValidateSubscribeProperties(input_isSubscriptionIdAvailable input_propBuilder)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -599,10 +607,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_validateunsubscribeproperties]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_ValidateUnsubscribeProperties`](../../docs/core_catalog/bindings/net.lm2#L22738):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_ValidateUnsubscribeProperties(pPropertyBuilder := input_pPropertyBuilder)
+  net\mqtt\coremqtt\MQTT_ValidateUnsubscribeProperties(input_pPropertyBuilder)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -633,10 +641,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqttpropadd_messageexpiry]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTTPropAdd_MessageExpiry`](../../docs/core_catalog/bindings/net.lm2#L24173):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_MessageExpiry(pPropertyBuilder := input_pPropertyBuilder; messageExpiry := input_messageExpiry; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
+  net\mqtt\coremqtt\MQTTPropAdd_MessageExpiry(input_pPropertyBuilder input_messageExpiry input_pOptionalMqttPacketType)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -649,10 +657,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqttpropadd_payloadformat]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTTPropAdd_PayloadFormat`](../../docs/core_catalog/bindings/net.lm2#L23960):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_PayloadFormat(pPropertyBuilder := input_pPropertyBuilder; payloadFormat := input_payloadFormat; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
+  net\mqtt\coremqtt\MQTTPropAdd_PayloadFormat(input_pPropertyBuilder input_payloadFormat input_pOptionalMqttPacketType)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -665,10 +673,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqttpropadd_responsetopic]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTTPropAdd_ResponseTopic`](../../docs/core_catalog/bindings/net.lm2#L24069):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_ResponseTopic(pPropertyBuilder := input_pPropertyBuilder; responseTopic := input_responseTopic; responseTopicLength := input_responseTopicLength; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
+  net\mqtt\coremqtt\MQTTPropAdd_ResponseTopic(input_pPropertyBuilder input_responseTopic input_responseTopicLength input_pOptionalMqttPacketType)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -681,10 +689,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqttpropadd_topicalias]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTTPropAdd_TopicAlias`](../../docs/core_catalog/bindings/net.lm2#L24144):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_TopicAlias(pPropertyBuilder := input_pPropertyBuilder; topicAlias := input_topicAlias; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
+  net\mqtt\coremqtt\MQTTPropAdd_TopicAlias(input_pPropertyBuilder input_topicAlias input_pOptionalMqttPacketType)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -697,10 +705,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqttpropadd_topicaliasmax]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTTPropAdd_TopicAliasMax`](../../docs/core_catalog/bindings/net.lm2#L24130):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_TopicAliasMax(pPropertyBuilder := input_pPropertyBuilder; topicAliasMax := input_topicAliasMax; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
+  net\mqtt\coremqtt\MQTTPropAdd_TopicAliasMax(input_pPropertyBuilder input_topicAliasMax input_pOptionalMqttPacketType)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -713,10 +721,10 @@ MQTT передаёт сообщения через broker по именован
 
   DOXYGEN_IGNORE Doxygen следует игнорировать это определение, эта function является частной.
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_CalculateStatePublish`](../../docs/core_catalog/bindings/net.lm2#L22785):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_CalculateStatePublish(opType := input_opType; qos := input_qos)
+  net\mqtt\coremqtt\MQTT_CalculateStatePublish(input_opType input_qos)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -729,10 +737,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_deserializepublish]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_DeserializePublish`](../../docs/core_catalog/bindings/net.lm2#L23001):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_DeserializePublish(pIncomingPacket := input_pIncomingPacket; pPacketId := input_pPacketId; pPublishInfo := input_pPublishInfo; propBuffer := input_propBuffer; maxPacketSize := input_maxPacketSize; topicAliasMax := input_topicAliasMax)
+  net\mqtt\coremqtt\MQTT_DeserializePublish(input_pIncomingPacket input_pPacketId input_pPublishInfo input_propBuffer input_maxPacketSize input_topicAliasMax)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -775,6 +783,14 @@ MQTT передаёт сообщения через broker по именован
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
+  **Форма вызова [`MQTT_MatchTopic`](../../docs/core_catalog/bindings/net.lm2#L23759):**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_MatchTopic(input_pTopicName input_topicNameLength input_pTopicFilter input_topicFilterLength input_pIsMatch)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [core_mqtt.h:1383](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1383) · [core_mqtt.h:1431](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1431)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_629031c47f1f59fa).
@@ -783,10 +799,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_publish]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_Publish`](../../docs/core_catalog/bindings/net.lm2#L23874):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_Publish(pContext := input_pContext; pPublishInfo := input_pPublishInfo; packetId := input_packetId; pPropertyBuilder := input_pPropertyBuilder)
+  net\mqtt\coremqtt\MQTT_Publish(input_pContext input_pPublishInfo input_packetId input_pPropertyBuilder)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -799,10 +815,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_publishtoresend]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_PublishToResend`](../../docs/core_catalog/bindings/net.lm2#L22902):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_PublishToResend(pMqttContext := input_pMqttContext; pCursor := input_pCursor)
+  net\mqtt\coremqtt\MQTT_PublishToResend(input_pMqttContext input_pCursor)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -815,10 +831,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_serializepublish]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_SerializePublish`](../../docs/core_catalog/bindings/net.lm2#L23599):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_SerializePublish(pPublishInfo := input_pPublishInfo; pPublishProperties := input_pPublishProperties; packetId := input_packetId; remainingLength := input_remainingLength; pFixedBuffer := input_pFixedBuffer)
+  net\mqtt\coremqtt\MQTT_SerializePublish(input_pPublishInfo input_pPublishProperties input_packetId input_remainingLength input_pFixedBuffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -831,10 +847,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_serializepublishheader]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_SerializePublishHeader`](../../docs/core_catalog/bindings/net.lm2#L23639):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_SerializePublishHeader(pPublishInfo := input_pPublishInfo; pPublishProperties := input_pPublishProperties; packetId := input_packetId; remainingLength := input_remainingLength; pFixedBuffer := input_pFixedBuffer; pHeaderSize := input_pHeaderSize)
+  net\mqtt\coremqtt\MQTT_SerializePublishHeader(input_pPublishInfo input_pPublishProperties input_packetId input_remainingLength input_pFixedBuffer input_pHeaderSize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -847,10 +863,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_serializepublishheaderwithouttopic]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_SerializePublishHeaderWithoutTopic`](../../docs/core_catalog/bindings/net.lm2#L23580):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_SerializePublishHeaderWithoutTopic(pPublishInfo := input_pPublishInfo; remainingLength := input_remainingLength; pBuffer := input_pBuffer; headerSize := input_headerSize)
+  net\mqtt\coremqtt\MQTT_SerializePublishHeaderWithoutTopic(input_pPublishInfo input_remainingLength input_pBuffer input_headerSize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -863,10 +879,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_updateduplicatepublishflag]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_UpdateDuplicatePublishFlag`](../../docs/core_catalog/bindings/net.lm2#L24260):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_UpdateDuplicatePublishFlag(pHeader := input_pHeader; set := input_set)
+  net\mqtt\coremqtt\MQTT_UpdateDuplicatePublishFlag(input_pHeader input_set)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -879,10 +895,10 @@ MQTT передаёт сообщения через broker по именован
 
   DOXYGEN_IGNORE Doxygen следует игнорировать это определение, эта function является частной.
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_UpdateStatePublish`](../../docs/core_catalog/bindings/net.lm2#L22889):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_UpdateStatePublish(pMqttContext := input_pMqttContext; packetId := input_packetId; opType := input_opType; qos := input_qos; pNewState := input_pNewState)
+  net\mqtt\coremqtt\MQTT_UpdateStatePublish(input_pMqttContext input_packetId input_opType input_qos input_pNewState)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -895,10 +911,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_validatepublishackproperties]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_ValidatePublishAckProperties`](../../docs/core_catalog/bindings/net.lm2#L22732):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_ValidatePublishAckProperties(pPropertyBuilder := input_pPropertyBuilder)
+  net\mqtt\coremqtt\MQTT_ValidatePublishAckProperties(input_pPropertyBuilder)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -911,10 +927,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_validatepublishparams]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_ValidatePublishParams`](../../docs/core_catalog/bindings/net.lm2#L23618):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_ValidatePublishParams(pPublishInfo := input_pPublishInfo; retainAvailable := input_retainAvailable; maxQos := input_maxQos; topicAlias := input_topicAlias; maxPacketSize := input_maxPacketSize)
+  net\mqtt\coremqtt\MQTT_ValidatePublishParams(input_pPublishInfo input_retainAvailable input_maxQos input_topicAlias input_maxPacketSize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -927,10 +943,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_validatepublishproperties]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_ValidatePublishProperties`](../../docs/core_catalog/bindings/net.lm2#L23789):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_ValidatePublishProperties(serverTopicAliasMax := input_serverTopicAliasMax; propBuilder := input_propBuilder; topicAlias := input_topicAlias)
+  net\mqtt\coremqtt\MQTT_ValidatePublishProperties(input_serverTopicAliasMax input_propBuilder input_topicAlias)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -953,10 +969,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqttpropget_messageexpiryinterval]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTTPropGet_MessageExpiryInterval`](../../docs/core_catalog/bindings/net.lm2#L23129):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_MessageExpiryInterval(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pMessageExpiry := input_pMessageExpiry)
+  net\mqtt\coremqtt\MQTTPropGet_MessageExpiryInterval(input_pPropertyBuilder input_currentIndex input_pMessageExpiry)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -969,10 +985,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqttpropget_payloadformatindicator]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTTPropGet_PayloadFormatIndicator`](../../docs/core_catalog/bindings/net.lm2#L23439):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_PayloadFormatIndicator(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pPayloadFormat := input_pPayloadFormat)
+  net\mqtt\coremqtt\MQTTPropGet_PayloadFormatIndicator(input_pPropertyBuilder input_currentIndex input_pPayloadFormat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -985,10 +1001,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqttpropget_responsetopic]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTTPropGet_ResponseTopic`](../../docs/core_catalog/bindings/net.lm2#L23320):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_ResponseTopic(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pResponseTopic := input_pResponseTopic; pResponseTopicLength := input_pResponseTopicLength)
+  net\mqtt\coremqtt\MQTTPropGet_ResponseTopic(input_pPropertyBuilder input_currentIndex input_pResponseTopic input_pResponseTopicLength)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1001,10 +1017,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqttpropget_topicalias]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTTPropGet_TopicAlias`](../../docs/core_catalog/bindings/net.lm2#L23410):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_TopicAlias(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pTopicAlias := input_pTopicAlias)
+  net\mqtt\coremqtt\MQTTPropGet_TopicAlias(input_pPropertyBuilder input_currentIndex input_pTopicAlias)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1017,10 +1033,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqttpropget_topicaliasmax]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTTPropGet_TopicAliasMax`](../../docs/core_catalog/bindings/net.lm2#L23396):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_TopicAliasMax(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pTopicAliasMax := input_pTopicAliasMax)
+  net\mqtt\coremqtt\MQTTPropGet_TopicAliasMax(input_pPropertyBuilder input_currentIndex input_pTopicAliasMax)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1033,10 +1049,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_getpublishpacketsize]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_GetPublishPacketSize`](../../docs/core_catalog/bindings/net.lm2#L23563):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_GetPublishPacketSize(pPublishInfo := input_pPublishInfo; pPublishProperties := input_pPublishProperties; pRemainingLength := input_pRemainingLength; pPacketSize := input_pPacketSize; maxPacketSize := input_maxPacketSize)
+  net\mqtt\coremqtt\MQTT_GetPublishPacketSize(input_pPublishInfo input_pPublishProperties input_pRemainingLength input_pPacketSize input_maxPacketSize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1068,10 +1084,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqttpropadd_contenttype]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTTPropAdd_ContentType`](../../docs/core_catalog/bindings/net.lm2#L24037):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_ContentType(pPropertyBuilder := input_pPropertyBuilder; contentType := input_contentType; contentTypeLength := input_contentTypeLength; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
+  net\mqtt\coremqtt\MQTTPropAdd_ContentType(input_pPropertyBuilder input_contentType input_contentTypeLength input_pOptionalMqttPacketType)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1084,10 +1100,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqttpropadd_correlationdata]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTTPropAdd_CorrelationData`](../../docs/core_catalog/bindings/net.lm2#L24101):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_CorrelationData(pPropertyBuilder := input_pPropertyBuilder; pCorrelationData := input_pCorrelationData; correlationLength := input_correlationLength; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
+  net\mqtt\coremqtt\MQTTPropAdd_CorrelationData(input_pPropertyBuilder input_pCorrelationData input_correlationLength input_pOptionalMqttPacketType)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1100,10 +1116,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqttpropadd_maxpacketsize]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTTPropAdd_MaxPacketSize`](../../docs/core_catalog/bindings/net.lm2#L24159):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_MaxPacketSize(pPropertyBuilder := input_pPropertyBuilder; maxPacketSize := input_maxPacketSize; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
+  net\mqtt\coremqtt\MQTTPropAdd_MaxPacketSize(input_pPropertyBuilder input_maxPacketSize input_pOptionalMqttPacketType)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1116,10 +1132,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqttpropadd_reasonstring]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTTPropAdd_ReasonString`](../../docs/core_catalog/bindings/net.lm2#L24053):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_ReasonString(pPropertyBuilder := input_pPropertyBuilder; pReasonString := input_pReasonString; reasonStringLength := input_reasonStringLength; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
+  net\mqtt\coremqtt\MQTTPropAdd_ReasonString(input_pPropertyBuilder input_pReasonString input_reasonStringLength input_pOptionalMqttPacketType)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1132,10 +1148,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqttpropadd_receivemax]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTTPropAdd_ReceiveMax`](../../docs/core_catalog/bindings/net.lm2#L24116):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_ReceiveMax(pPropertyBuilder := input_pPropertyBuilder; receiveMax := input_receiveMax; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
+  net\mqtt\coremqtt\MQTTPropAdd_ReceiveMax(input_pPropertyBuilder input_receiveMax input_pOptionalMqttPacketType)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1148,10 +1164,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqttpropadd_requestprobinfo]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTTPropAdd_RequestProbInfo`](../../docs/core_catalog/bindings/net.lm2#L23974):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_RequestProbInfo(pPropertyBuilder := input_pPropertyBuilder; requestProblemInfo := input_requestProblemInfo; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
+  net\mqtt\coremqtt\MQTTPropAdd_RequestProbInfo(input_pPropertyBuilder input_requestProblemInfo input_pOptionalMqttPacketType)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1164,10 +1180,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqttpropadd_requestrespinfo]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTTPropAdd_RequestRespInfo`](../../docs/core_catalog/bindings/net.lm2#L23988):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_RequestRespInfo(pPropertyBuilder := input_pPropertyBuilder; requestResponseInfo := input_requestResponseInfo; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
+  net\mqtt\coremqtt\MQTTPropAdd_RequestRespInfo(input_pPropertyBuilder input_requestResponseInfo input_pOptionalMqttPacketType)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1180,10 +1196,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqttpropadd_userprop]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTTPropAdd_UserProp`](../../docs/core_catalog/bindings/net.lm2#L24084):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_UserProp(pPropertyBuilder := input_pPropertyBuilder; userProperty := input_userProperty; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
+  net\mqtt\coremqtt\MQTTPropAdd_UserProp(input_pPropertyBuilder input_userProperty input_pOptionalMqttPacketType)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1196,10 +1212,10 @@ MQTT передаёт сообщения через broker по именован
 
   DOXYGEN_IGNORE Doxygen следует игнорировать это определение, эта function является частной.
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_CalculateStateAck`](../../docs/core_catalog/bindings/net.lm2#L22772):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_CalculateStateAck(packetType := input_packetType; opType := input_opType; qos := input_qos)
+  net\mqtt\coremqtt\MQTT_CalculateStateAck(input_packetType input_opType input_qos)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1212,10 +1228,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_deserializeack]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_DeserializeAck`](../../docs/core_catalog/bindings/net.lm2#L23066):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_DeserializeAck(pIncomingPacket := input_pIncomingPacket; pPacketId := input_pPacketId; pReasonCode := input_pReasonCode; pPropBuffer := input_pPropBuffer; pConnectProperties := input_pConnectProperties)
+  net\mqtt\coremqtt\MQTT_DeserializeAck(input_pIncomingPacket input_pPacketId input_pReasonCode input_pPropBuffer input_pConnectProperties)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1228,10 +1244,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_deserializeconnack]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_DeserializeConnAck`](../../docs/core_catalog/bindings/net.lm2#L23083):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_DeserializeConnAck(pIncomingPacket := input_pIncomingPacket; pSessionPresent := input_pSessionPresent; pPropBuffer := input_pPropBuffer; pConnectProperties := input_pConnectProperties)
+  net\mqtt\coremqtt\MQTT_DeserializeConnAck(input_pIncomingPacket input_pSessionPresent input_pPropBuffer input_pConnectProperties)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1244,10 +1260,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_ping]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_Ping`](../../docs/core_catalog/bindings/net.lm2#L24294):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_Ping(pContext := input_pContext)
+  net\mqtt\coremqtt\MQTT_Ping(input_pContext)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1260,10 +1276,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_processincomingpackettypeandlength]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_ProcessIncomingPacketTypeAndLength`](../../docs/core_catalog/bindings/net.lm2#L23774):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_ProcessIncomingPacketTypeAndLength(pBuffer := input_pBuffer; pIndex := input_pIndex; pIncomingPacket := input_pIncomingPacket)
+  net\mqtt\coremqtt\MQTT_ProcessIncomingPacketTypeAndLength(input_pBuffer input_pIndex input_pIncomingPacket)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1276,10 +1292,10 @@ MQTT передаёт сообщения через broker по именован
 
   DOXYGEN_IGNORE Doxygen следует игнорировать это определение, эта function является частной.
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_PubrelToResend`](../../docs/core_catalog/bindings/net.lm2#L22961):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_PubrelToResend(pMqttContext := input_pMqttContext; pCursor := input_pCursor; pState := input_pState)
+  net\mqtt\coremqtt\MQTT_PubrelToResend(input_pMqttContext input_pCursor input_pState)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1292,10 +1308,10 @@ MQTT передаёт сообщения через broker по именован
 
   DOXYGEN_IGNORE Doxygen следует игнорировать это определение, эта function является частной.
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_RemoveStateRecord`](../../docs/core_catalog/bindings/net.lm2#L22946):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_RemoveStateRecord(pMqttContext := input_pMqttContext; packetId := input_packetId)
+  net\mqtt\coremqtt\MQTT_RemoveStateRecord(input_pMqttContext input_packetId)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1308,10 +1324,10 @@ MQTT передаёт сообщения через broker по именован
 
   DOXYGEN_IGNORE Doxygen следует игнорировать это определение, эта function является частной.
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_ReserveState`](../../docs/core_catalog/bindings/net.lm2#L22870):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_ReserveState(pMqttContext := input_pMqttContext; packetId := input_packetId; qos := input_qos)
+  net\mqtt\coremqtt\MQTT_ReserveState(input_pMqttContext input_packetId input_qos)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1324,10 +1340,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_serializeack]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_SerializeAck`](../../docs/core_catalog/bindings/net.lm2#L22980):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_SerializeAck(pFixedBuffer := input_pFixedBuffer; packetType := input_packetType; packetId := input_packetId; pAckProperties := input_pAckProperties; pReasonCode := input_pReasonCode)
+  net\mqtt\coremqtt\MQTT_SerializeAck(input_pFixedBuffer input_packetType input_packetId input_pAckProperties input_pReasonCode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1340,10 +1356,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_serializemqttvec]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_SerializeMQTTVec`](../../docs/core_catalog/bindings/net.lm2#L24272):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_SerializeMQTTVec(pAllocatedMem := input_pAllocatedMem; pVec := input_pVec)
+  net\mqtt\coremqtt\MQTT_SerializeMQTTVec(input_pAllocatedMem input_pVec)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1356,10 +1372,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_serializepingreq]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_SerializePingreq`](../../docs/core_catalog/bindings/net.lm2#L22721):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_SerializePingreq(pFixedBuffer := input_pFixedBuffer)
+  net\mqtt\coremqtt\MQTT_SerializePingreq(input_pFixedBuffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1425,6 +1441,14 @@ MQTT передаёт сообщения через broker по именован
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
+  **Форма вызова [`MQTT_SkipNextProperty`](../../docs/core_catalog/bindings/net.lm2#L23100):**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_SkipNextProperty(input_pPropertyBuilder input_currentIndex)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [core_mqtt_serializer.h:2545](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2545) · [core_mqtt_serializer.h:2611](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2611)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_4d65f54fae9159ac).
@@ -1433,10 +1457,10 @@ MQTT передаёт сообщения через broker по именован
 
   DOXYGEN_IGNORE Doxygen следует игнорировать это определение, эта function является частной.
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_State_strerror`](../../docs/core_catalog/bindings/net.lm2#L22688):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_State_strerror(state := input_state)
+  net\mqtt\coremqtt\MQTT_State_strerror(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1449,10 +1473,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_status_strerror]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_Status_strerror`](../../docs/core_catalog/bindings/net.lm2#L22699):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_Status_strerror(status := input_status)
+  net\mqtt\coremqtt\MQTT_Status_strerror(input_status)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1465,10 +1489,10 @@ MQTT передаёт сообщения через broker по именован
 
   DOXYGEN_IGNORE Doxygen следует игнорировать это определение, эта function является частной.
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_UpdateStateAck`](../../docs/core_catalog/bindings/net.lm2#L22921):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_UpdateStateAck(pMqttContext := input_pMqttContext; packetId := input_packetId; packetType := input_packetType; opType := input_opType; pNewState := input_pNewState)
+  net\mqtt\coremqtt\MQTT_UpdateStateAck(input_pMqttContext input_packetId input_packetType input_opType input_pNewState)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1494,10 +1518,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqttpropget_assignedclientid]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTTPropGet_AssignedClientId`](../../docs/core_catalog/bindings/net.lm2#L23240):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_AssignedClientId(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pClientId := input_pClientId; pClientIdLength := input_pClientIdLength)
+  net\mqtt\coremqtt\MQTTPropGet_AssignedClientId(input_pPropertyBuilder input_currentIndex input_pClientId input_pClientIdLength)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1510,10 +1534,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqttpropget_contenttype]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTTPropGet_ContentType`](../../docs/core_catalog/bindings/net.lm2#L23256):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_ContentType(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pContentType := input_pContentType; pContentTypeLength := input_pContentTypeLength)
+  net\mqtt\coremqtt\MQTTPropGet_ContentType(input_pPropertyBuilder input_currentIndex input_pContentType input_pContentTypeLength)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1526,10 +1550,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqttpropget_correlationdata]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTTPropGet_CorrelationData`](../../docs/core_catalog/bindings/net.lm2#L23272):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_CorrelationData(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pCorrelationData := input_pCorrelationData; pCorrelationDataLength := input_pCorrelationDataLength)
+  net\mqtt\coremqtt\MQTTPropGet_CorrelationData(input_pPropertyBuilder input_currentIndex input_pCorrelationData input_pCorrelationDataLength)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1542,10 +1566,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqttpropget_maxpacketsize]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTTPropGet_MaxPacketSize`](../../docs/core_catalog/bindings/net.lm2#L23115):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_MaxPacketSize(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pMaxPacketSize := input_pMaxPacketSize)
+  net\mqtt\coremqtt\MQTTPropGet_MaxPacketSize(input_pPropertyBuilder input_currentIndex input_pMaxPacketSize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1558,10 +1582,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqttpropget_maxqos]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTTPropGet_MaxQos`](../../docs/core_catalog/bindings/net.lm2#L23425):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_MaxQos(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pMaxQos := input_pMaxQos)
+  net\mqtt\coremqtt\MQTTPropGet_MaxQos(input_pPropertyBuilder input_currentIndex input_pMaxQos)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1574,10 +1598,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqttpropget_reasonstring]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTTPropGet_ReasonString`](../../docs/core_catalog/bindings/net.lm2#L23288):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_ReasonString(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pReasonString := input_pReasonString; pReasonStringLength := input_pReasonStringLength)
+  net\mqtt\coremqtt\MQTTPropGet_ReasonString(input_pPropertyBuilder input_currentIndex input_pReasonString input_pReasonStringLength)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1590,10 +1614,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqttpropget_receivemax]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTTPropGet_ReceiveMax`](../../docs/core_catalog/bindings/net.lm2#L23368):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_ReceiveMax(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pReceiveMax := input_pReceiveMax)
+  net\mqtt\coremqtt\MQTTPropGet_ReceiveMax(input_pPropertyBuilder input_currentIndex input_pReceiveMax)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1606,10 +1630,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqttpropget_responseinfo]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTTPropGet_ResponseInfo`](../../docs/core_catalog/bindings/net.lm2#L23304):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_ResponseInfo(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pResponseInfo := input_pResponseInfo; pResponseInfoLength := input_pResponseInfoLength)
+  net\mqtt\coremqtt\MQTTPropGet_ResponseInfo(input_pPropertyBuilder input_currentIndex input_pResponseInfo input_pResponseInfoLength)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1622,10 +1646,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqttpropget_retainavailable]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTTPropGet_RetainAvailable`](../../docs/core_catalog/bindings/net.lm2#L23453):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_RetainAvailable(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pRetainAvailable := input_pRetainAvailable)
+  net\mqtt\coremqtt\MQTTPropGet_RetainAvailable(input_pPropertyBuilder input_currentIndex input_pRetainAvailable)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1638,10 +1662,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqttpropget_serverkeepalive]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTTPropGet_ServerKeepAlive`](../../docs/core_catalog/bindings/net.lm2#L23382):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_ServerKeepAlive(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pServerKeepAlive := input_pServerKeepAlive)
+  net\mqtt\coremqtt\MQTTPropGet_ServerKeepAlive(input_pPropertyBuilder input_currentIndex input_pServerKeepAlive)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1654,10 +1678,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqttpropget_serverref]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTTPropGet_ServerRef`](../../docs/core_catalog/bindings/net.lm2#L23336):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_ServerRef(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pServerRef := input_pServerRef; pServerRefLength := input_pServerRefLength)
+  net\mqtt\coremqtt\MQTTPropGet_ServerRef(input_pPropertyBuilder input_currentIndex input_pServerRef input_pServerRefLength)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1670,10 +1694,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqttpropget_sharedsubavailable]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTTPropGet_SharedSubAvailable`](../../docs/core_catalog/bindings/net.lm2#L23467):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_SharedSubAvailable(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pSharedSubAvailable := input_pSharedSubAvailable)
+  net\mqtt\coremqtt\MQTTPropGet_SharedSubAvailable(input_pPropertyBuilder input_currentIndex input_pSharedSubAvailable)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1686,10 +1710,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqttpropget_subsidavailable]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTTPropGet_SubsIdAvailable`](../../docs/core_catalog/bindings/net.lm2#L23481):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_SubsIdAvailable(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pSubsIdAvailable := input_pSubsIdAvailable)
+  net\mqtt\coremqtt\MQTTPropGet_SubsIdAvailable(input_pPropertyBuilder input_currentIndex input_pSubsIdAvailable)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1702,10 +1726,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqttpropget_userprop]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTTPropGet_UserProp`](../../docs/core_catalog/bindings/net.lm2#L23172):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_UserProp(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pUserProperty := input_pUserProperty)
+  net\mqtt\coremqtt\MQTTPropGet_UserProp(input_pPropertyBuilder input_currentIndex input_pUserProperty)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1718,10 +1742,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqttpropget_wildcardid]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTTPropGet_WildcardId`](../../docs/core_catalog/bindings/net.lm2#L23495):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_WildcardId(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pWildcardAvailable := input_pWildcardAvailable)
+  net\mqtt\coremqtt\MQTTPropGet_WildcardId(input_pPropertyBuilder input_currentIndex input_pWildcardAvailable)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1734,10 +1758,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_getackpacketsize]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_GetAckPacketSize`](../../docs/core_catalog/bindings/net.lm2#L24247):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_GetAckPacketSize(pRemainingLength := input_pRemainingLength; pPacketSize := input_pPacketSize; maxPacketSize := input_maxPacketSize; ackPropertyLength := input_ackPropertyLength)
+  net\mqtt\coremqtt\MQTT_GetAckPacketSize(input_pRemainingLength input_pPacketSize input_maxPacketSize input_ackPropertyLength)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1750,10 +1774,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_getbytesinmqttvec]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_GetBytesInMQTTVec`](../../docs/core_catalog/bindings/net.lm2#L23734):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_GetBytesInMQTTVec(pVec := input_pVec; pOutput := input_pOutput)
+  net\mqtt\coremqtt\MQTT_GetBytesInMQTTVec(input_pVec input_pOutput)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1766,10 +1790,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_getincomingpackettypeandlength]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_GetIncomingPacketTypeAndLength`](../../docs/core_catalog/bindings/net.lm2#L22800):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_GetIncomingPacketTypeAndLength(readFunc := input_readFunc; pNetworkContext := input_pNetworkContext; pIncomingPacket := input_pIncomingPacket)
+  net\mqtt\coremqtt\MQTT_GetIncomingPacketTypeAndLength(input_readFunc input_pNetworkContext input_pIncomingPacket)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1785,10 +1809,10 @@ MQTT передаёт сообщения через broker по именован
   **Результат:** #MQTTSuccess, если type свойства получен и действителен;
   #MQTTBadParameter, если переданы недопустимые parameter, index выходит за пределы или type свойства не распознан.
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_GetNextPropertyType`](../../docs/core_catalog/bindings/net.lm2#L23544):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_GetNextPropertyType(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; property := input_property)
+  net\mqtt\coremqtt\MQTT_GetNextPropertyType(input_pPropertyBuilder input_currentIndex input_property)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1801,10 +1825,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_getpacketid]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_GetPacketId`](../../docs/core_catalog/bindings/net.lm2#L24316):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_GetPacketId(pContext := input_pContext)
+  net\mqtt\coremqtt\MQTT_GetPacketId(input_pContext)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1830,6 +1854,14 @@ MQTT передаёт сообщения через broker по именован
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
+  **Форма вызова [`MQTT_GetPacketTypeString`](../../docs/core_catalog/bindings/net.lm2#L22757):**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_GetPacketTypeString(input_packetType)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [core_mqtt.h:1669](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1669) · [core_mqtt.h:1691](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1691)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_7f8485c0a53372a9).
@@ -1838,10 +1870,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_getpingreqpacketsize]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_GetPingreqPacketSize`](../../docs/core_catalog/bindings/net.lm2#L24327):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_GetPingreqPacketSize(pPacketSize := input_pPacketSize)
+  net\mqtt\coremqtt\MQTT_GetPingreqPacketSize(input_pPacketSize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1854,10 +1886,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_getsubackstatuscodes]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_GetSubAckStatusCodes`](../../docs/core_catalog/bindings/net.lm2#L23033):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_GetSubAckStatusCodes(pSubackPacket := input_pSubackPacket; pPayloadStart := input_pPayloadStart; pPayloadSize := input_pPayloadSize)
+  net\mqtt\coremqtt\MQTT_GetSubAckStatusCodes(input_pSubackPacket input_pPayloadStart input_pPayloadSize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1870,10 +1902,10 @@ MQTT передаёт сообщения через broker по именован
 
   @[declare_mqtt_getunsubackstatuscodes]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_GetUnsubAckStatusCodes`](../../docs/core_catalog/bindings/net.lm2#L23047):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_GetUnsubAckStatusCodes(pUnsubackPacket := input_pUnsubackPacket; pPayloadStart := input_pPayloadStart; pPayloadSize := input_pPayloadSize)
+  net\mqtt\coremqtt\MQTT_GetUnsubAckStatusCodes(input_pUnsubackPacket input_pPayloadStart input_pPayloadSize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1895,7 +1927,7 @@ Examples:
         @c.MQTTContext_t: pContext
         return: c.uint16_t
         run:
-            return: net\mqtt\MQTT_GetPacketId(pContext := pContext)
+            return: net\mqtt\MQTT_GetPacketId(pContext)
 ```
 
 Нативные входы этого примера:
@@ -1935,10 +1967,10 @@ Examples:
 
   @[declare_mqttpropertybuilder_init]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTTPropertyBuilder_Init`](../../docs/core_catalog/bindings/net.lm2#L24230):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropertyBuilder_Init(pPropertyBuilder := input_pPropertyBuilder; buffer := input_buffer; length := input_length)
+  net\mqtt\coremqtt\MQTTPropertyBuilder_Init(input_pPropertyBuilder input_buffer input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1951,10 +1983,10 @@ Examples:
 
   @[declare_mqtt_init]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_Init`](../../docs/core_catalog/bindings/net.lm2#L23922):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_Init(pContext := input_pContext; pTransportInterface := input_pTransportInterface; getTimeFunction := input_getTimeFunction; userCallback := input_userCallback; pNetworkBuffer := input_pNetworkBuffer)
+  net\mqtt\coremqtt\MQTT_Init(input_pContext input_pTransportInterface input_getTimeFunction input_userCallback input_pNetworkBuffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1967,10 +1999,10 @@ Examples:
 
   @[declare_mqtt_initretransmits]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_InitRetransmits`](../../docs/core_catalog/bindings/net.lm2#L23819):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_InitRetransmits(pContext := input_pContext; storeFunction := input_storeFunction; retrieveFunction := input_retrieveFunction; clearFunction := input_clearFunction)
+  net\mqtt\coremqtt\MQTT_InitRetransmits(input_pContext input_storeFunction input_retrieveFunction input_clearFunction)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1983,10 +2015,10 @@ Examples:
 
   @[declare_mqtt_initstatefulqos]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_InitStatefulQoS`](../../docs/core_catalog/bindings/net.lm2#L23945):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_InitStatefulQoS(pContext := input_pContext; pOutgoingPublishRecords := input_pOutgoingPublishRecords; outgoingPublishCount := input_outgoingPublishCount; pIncomingPublishRecords := input_pIncomingPublishRecords; incomingPublishCount := input_incomingPublishCount; pAckPropsBuf := input_pAckPropsBuf; ackPropsBufLength := input_ackPropsBufLength)
+  net\mqtt\coremqtt\MQTT_InitStatefulQoS(input_pContext input_pOutgoingPublishRecords input_outgoingPublishCount input_pIncomingPublishRecords input_incomingPublishCount input_pAckPropsBuf input_ackPropsBufLength)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2005,10 +2037,10 @@ Examples:
 
   @[declare_mqtt_cancelcallback]
 
-  **Форма вызова:**
+  **Форма вызова [`MQTT_CancelCallback`](../../docs/core_catalog/bindings/net.lm2#L22934):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_CancelCallback(pContext := input_pContext; packetId := input_packetId)
+  net\mqtt\coremqtt\MQTT_CancelCallback(input_pContext input_packetId)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

@@ -35,10 +35,10 @@ Layout rules distribute available space among subsequent widgets.
 
 - [`ui\mu_begin_panel_ex`](../../docs/core_catalog/bindings/ui.lm2#L170)
 
-  **Call shape:**
+  **Call shape [`mu_begin_panel_ex`](../../docs/core_catalog/bindings/ui.lm2#L170):**
 
   ```lm2
-  ui\microui\mu_begin_panel_ex(ctx := input_ctx; name := input_name; opt := input_opt)
+  ui\microui\mu_begin_panel_ex(input_ctx input_name input_opt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -49,10 +49,10 @@ Layout rules distribute available space among subsequent widgets.
 
 - [`ui\mu_end_panel`](../../docs/core_catalog/bindings/ui.lm2#L667)
 
-  **Call shape:**
+  **Call shape [`mu_end_panel`](../../docs/core_catalog/bindings/ui.lm2#L667):**
 
   ```lm2
-  ui\microui\mu_end_panel(ctx := input_ctx)
+  ui\microui\mu_end_panel(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -63,10 +63,10 @@ Layout rules distribute available space among subsequent widgets.
 
 - [`ui\mu_layout_begin_column`](../../docs/core_catalog/bindings/ui.lm2#L692)
 
-  **Call shape:**
+  **Call shape [`mu_layout_begin_column`](../../docs/core_catalog/bindings/ui.lm2#L692):**
 
   ```lm2
-  ui\microui\mu_layout_begin_column(ctx := input_ctx)
+  ui\microui\mu_layout_begin_column(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -77,10 +77,10 @@ Layout rules distribute available space among subsequent widgets.
 
 - [`ui\mu_layout_end_column`](../../docs/core_catalog/bindings/ui.lm2#L697)
 
-  **Call shape:**
+  **Call shape [`mu_layout_end_column`](../../docs/core_catalog/bindings/ui.lm2#L697):**
 
   ```lm2
-  ui\microui\mu_layout_end_column(ctx := input_ctx)
+  ui\microui\mu_layout_end_column(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -91,10 +91,10 @@ Layout rules distribute available space among subsequent widgets.
 
 - [`ui\mu_layout_height`](../../docs/core_catalog/bindings/ui.lm2#L371)
 
-  **Call shape:**
+  **Call shape [`mu_layout_height`](../../docs/core_catalog/bindings/ui.lm2#L371):**
 
   ```lm2
-  ui\microui\mu_layout_height(ctx := input_ctx; height := input_height)
+  ui\microui\mu_layout_height(input_ctx input_height)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -105,10 +105,10 @@ Layout rules distribute available space among subsequent widgets.
 
 - [`ui\mu_layout_next`](../../docs/core_catalog/bindings/ui.lm2#L640)
 
-  **Call shape:**
+  **Call shape [`mu_layout_next`](../../docs/core_catalog/bindings/ui.lm2#L640):**
 
   ```lm2
-  ui\microui\mu_layout_next(ctx := input_ctx)
+  ui\microui\mu_layout_next(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -119,10 +119,10 @@ Layout rules distribute available space among subsequent widgets.
 
 - [`ui\mu_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L412)
 
-  **Call shape:**
+  **Call shape [`mu_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L412):**
 
   ```lm2
-  ui\microui\mu_layout_row(ctx := input_ctx; items := input_items; widths := input_widths; height := input_height)
+  ui\microui\mu_layout_row(input_ctx input_items input_widths input_height)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -133,10 +133,10 @@ Layout rules distribute available space among subsequent widgets.
 
 - [`ui\mu_layout_set_next`](../../docs/core_catalog/bindings/ui.lm2#L360)
 
-  **Call shape:**
+  **Call shape [`mu_layout_set_next`](../../docs/core_catalog/bindings/ui.lm2#L360):**
 
   ```lm2
-  ui\microui\mu_layout_set_next(ctx := input_ctx; r := input_r; relative := input_relative)
+  ui\microui\mu_layout_set_next(input_ctx input_r input_relative)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -147,10 +147,10 @@ Layout rules distribute available space among subsequent widgets.
 
 - [`ui\mu_layout_width`](../../docs/core_catalog/bindings/ui.lm2#L397)
 
-  **Call shape:**
+  **Call shape [`mu_layout_width`](../../docs/core_catalog/bindings/ui.lm2#L397):**
 
   ```lm2
-  ui\microui\mu_layout_width(ctx := input_ctx; width := input_width)
+  ui\microui\mu_layout_width(input_ctx input_width)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -165,10 +165,10 @@ Layout rules distribute available space among subsequent widgets.
 
   **Result:** `nk_rect` with both position and size of the next row
 
-  **Call shape:**
+  **Call shape [`nk_layout_ratio_from_pixel`](../../docs/core_catalog/bindings/ui.lm2#L2376):**
 
   ```lm2
-  ui\nuklear\nk_layout_ratio_from_pixel(ctx := input_ctx; pixel_width := input_pixel_width)
+  ui\nuklear\nk_layout_ratio_from_pixel(input_ctx input_pixel_width)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -181,10 +181,10 @@ Layout rules distribute available space among subsequent widgets.
 
   Reset the currently used minimum row height back to `font_height + text_padding + padding` ```c void nk_layout_reset_min_row_height(struct nk_context*); ```
 
-  **Call shape:**
+  **Call shape [`nk_layout_reset_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L1512):**
 
   ```lm2
-  ui\nuklear\nk_layout_reset_min_row_height(arg1 := input_arg1)
+  ui\nuklear\nk_layout_reset_min_row_height(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -217,6 +217,14 @@ Layout rules distribute available space among subsequent widgets.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L5266):**
+
+  ```lm2
+  ui\nuklear\nk_layout_row(input_arg1 input_arg2 input_height input_cols input_ratio)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:2578](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2578) · [nuklear.h:2591](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2591)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_8c322fbaed76900a).
@@ -244,6 +252,14 @@ Layout rules distribute available space among subsequent widgets.
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  **Call shape [`nk_layout_row_begin`](../../docs/core_catalog/bindings/ui.lm2#L4188):**
+
+  ```lm2
+  ui\nuklear\nk_layout_row_begin(input_ctx input_fmt input_row_height input_cols)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [nuklear.h:2538](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2538) · [nuklear.h:2551](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2551)
 
@@ -273,6 +289,14 @@ Layout rules distribute available space among subsequent widgets.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_layout_row_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L6452):**
+
+  ```lm2
+  ui\nuklear\nk_layout_row_dynamic(input_ctx input_height input_cols)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:2505](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2505) · [nuklear.h:2519](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2519)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_9ab58dae79083606).
@@ -300,6 +324,14 @@ Layout rules distribute available space among subsequent widgets.
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  **Call shape [`nk_layout_row_end`](../../docs/core_catalog/bindings/ui.lm2#L1518):**
+
+  ```lm2
+  ui\nuklear\nk_layout_row_end(input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [nuklear.h:2566](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2566) · [nuklear.h:2576](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2576)
 
@@ -329,6 +361,14 @@ Layout rules distribute available space among subsequent widgets.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_layout_row_push`](../../docs/core_catalog/bindings/ui.lm2#L6366):**
+
+  ```lm2
+  ui\nuklear\nk_layout_row_push(input_arg1 input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:2553](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2553) · [nuklear.h:2564](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2564)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_e924f453a39a8dcf).
@@ -356,6 +396,14 @@ Layout rules distribute available space among subsequent widgets.
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  **Call shape [`nk_layout_row_static`](../../docs/core_catalog/bindings/ui.lm2#L6470):**
+
+  ```lm2
+  ui\nuklear\nk_layout_row_static(input_ctx input_height input_item_width input_cols)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [nuklear.h:2521](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2521) · [nuklear.h:2536](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2536)
 
@@ -385,6 +433,14 @@ Layout rules distribute available space among subsequent widgets.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_layout_row_template_begin`](../../docs/core_catalog/bindings/ui.lm2#L6354):**
+
+  ```lm2
+  ui\nuklear\nk_layout_row_template_begin(input_arg1 input_row_height)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:2593](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2593) · [nuklear.h:2605](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2605)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_aedf8f97e4515b68).
@@ -412,6 +468,14 @@ Layout rules distribute available space among subsequent widgets.
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  **Call shape [`nk_layout_row_template_end`](../../docs/core_catalog/bindings/ui.lm2#L1525):**
+
+  ```lm2
+  ui\nuklear\nk_layout_row_template_end(input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [nuklear.h:2649](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2649) · [nuklear.h:2660](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2660)
 
@@ -441,6 +505,14 @@ Layout rules distribute available space among subsequent widgets.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_layout_row_template_push_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L1532):**
+
+  ```lm2
+  ui\nuklear\nk_layout_row_template_push_dynamic(input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:2607](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2607) · [nuklear.h:2619](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2619)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_96d583d0b18f9b8a).
@@ -468,6 +540,14 @@ Layout rules distribute available space among subsequent widgets.
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  **Call shape [`nk_layout_row_template_push_static`](../../docs/core_catalog/bindings/ui.lm2#L6389):**
+
+  ```lm2
+  ui\nuklear\nk_layout_row_template_push_static(input_arg1 input_width)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [nuklear.h:2635](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2635) · [nuklear.h:2647](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2647)
 
@@ -497,6 +577,14 @@ Layout rules distribute available space among subsequent widgets.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_layout_row_template_push_variable`](../../docs/core_catalog/bindings/ui.lm2#L6342):**
+
+  ```lm2
+  ui\nuklear\nk_layout_row_template_push_variable(input_arg1 input_min_width)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:2621](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2621) · [nuklear.h:2633](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2633)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_4a052d8a50d0914a).
@@ -505,10 +593,10 @@ Layout rules distribute available space among subsequent widgets.
 
   Sets the currently used minimum row height.
 
-  **Call shape:**
+  **Call shape [`nk_layout_set_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L6330):**
 
   ```lm2
-  ui\nuklear\nk_layout_set_min_row_height(arg1 := input_arg1; height := input_height)
+  ui\nuklear\nk_layout_set_min_row_height(input_arg1 input_height)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -541,6 +629,14 @@ Layout rules distribute available space among subsequent widgets.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_layout_space_begin`](../../docs/core_catalog/bindings/ui.lm2#L4172):**
+
+  ```lm2
+  ui\nuklear\nk_layout_space_begin(input_arg1 input_arg2 input_height input_widget_count)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:2662](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2662) · [nuklear.h:2676](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2676)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_f3ec732a44bcf670).
@@ -571,6 +667,14 @@ Layout rules distribute available space among subsequent widgets.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_layout_space_bounds`](../../docs/core_catalog/bindings/ui.lm2#L1129):**
+
+  ```lm2
+  ui\nuklear\nk_layout_space_bounds(input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:2705](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2705) · [nuklear.h:2718](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2718)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_e36226d25a3be3ff).
@@ -598,6 +702,14 @@ Layout rules distribute available space among subsequent widgets.
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  **Call shape [`nk_layout_space_end`](../../docs/core_catalog/bindings/ui.lm2#L1538):**
+
+  ```lm2
+  ui\nuklear\nk_layout_space_end(input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [nuklear.h:2692](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2692) · [nuklear.h:2703](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2703)
 
@@ -627,6 +739,14 @@ Layout rules distribute available space among subsequent widgets.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_layout_space_push`](../../docs/core_catalog/bindings/ui.lm2#L3798):**
+
+  ```lm2
+  ui\nuklear\nk_layout_space_push(input_arg1 input_bounds)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:2678](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2678) · [nuklear.h:2690](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2690)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a9695fa654c36aa6).
@@ -637,10 +757,10 @@ Layout rules distribute available space among subsequent widgets.
 
   **Result:** transformed `nk_vec2` in layout space coordinates
 
-  **Call shape:**
+  **Call shape [`nk_layout_space_to_local`](../../docs/core_catalog/bindings/ui.lm2#L2228):**
 
   ```lm2
-  ui\nuklear\nk_layout_space_to_local(ctx := input_ctx; vec := input_vec)
+  ui\nuklear\nk_layout_space_to_local(input_ctx input_vec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -675,6 +795,14 @@ Layout rules distribute available space among subsequent widgets.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_layout_space_to_screen`](../../docs/core_catalog/bindings/ui.lm2#L2238):**
+
+  ```lm2
+  ui\nuklear\nk_layout_space_to_screen(input_ctx input_vec)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:2720](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2720) · [nuklear.h:2734](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2734)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_c5538d4193524ca5).
@@ -685,10 +813,10 @@ Layout rules distribute available space among subsequent widgets.
 
   **Result:** `nk_rect` with both position and size of the next row
 
-  **Call shape:**
+  **Call shape [`nk_layout_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L1137):**
 
   ```lm2
-  ui\nuklear\nk_layout_widget_bounds(ctx := input_ctx)
+  ui\nuklear\nk_layout_widget_bounds(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -699,10 +827,10 @@ Layout rules distribute available space among subsequent widgets.
 
 - [`ui\nk_push_scissor`](../../docs/core_catalog/bindings/ui.lm2#L2963)
 
-  **Call shape:**
+  **Call shape [`nk_push_scissor`](../../docs/core_catalog/bindings/ui.lm2#L2963):**
 
   ```lm2
-  ui\nuklear\nk_push_scissor(arg1 := input_arg1; arg2 := input_arg2)
+  ui\nuklear\nk_push_scissor(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -715,10 +843,10 @@ Layout rules distribute available space among subsequent widgets.
 
   # # nk_spacer Spacer is a dummy widget that consumes space as usual but doesn't draw anything ```c void nk_spacer(struct nk_context* ); ```
 
-  **Call shape:**
+  **Call shape [`nk_spacer`](../../docs/core_catalog/bindings/ui.lm2#L1623):**
 
   ```lm2
-  ui\nuklear\nk_spacer(ctx := input_ctx)
+  ui\nuklear\nk_spacer(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -749,6 +877,14 @@ Layout rules distribute available space among subsequent widgets.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_spacing`](../../docs/core_catalog/bindings/ui.lm2#L6521):**
+
+  ```lm2
+  ui\nuklear\nk_spacing(input_arg1 input_cols)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:3335](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3335) · [overview.c:607](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L607)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_fe7314f11e816f4e).
@@ -775,16 +911,24 @@ Layout rules distribute available space among subsequent widgets.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L1055):**
+
+  ```lm2
+  ui\nuklear\nk_widget_bounds(input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:3327](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3327) · [overview.c:810](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L810)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_f82a5e7873553b85).
 
 - [`ui\nk_widget_position`](../../docs/core_catalog/bindings/ui.lm2#L1064)
 
-  **Call shape:**
+  **Call shape [`nk_widget_position`](../../docs/core_catalog/bindings/ui.lm2#L1064):**
 
   ```lm2
-  ui\nuklear\nk_widget_position(arg1 := input_arg1)
+  ui\nuklear\nk_widget_position(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -795,10 +939,10 @@ Layout rules distribute available space among subsequent widgets.
 
 - [`ui\nk_widget_size`](../../docs/core_catalog/bindings/ui.lm2#L1069)
 
-  **Call shape:**
+  **Call shape [`nk_widget_size`](../../docs/core_catalog/bindings/ui.lm2#L1069):**
 
   ```lm2
-  ui\nuklear\nk_widget_size(arg1 := input_arg1)
+  ui\nuklear\nk_widget_size(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -835,6 +979,14 @@ Layout rules distribute available space among subsequent widgets.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_window_get_bounds`](../../docs/core_catalog/bindings/ui.lm2#L1145):**
+
+  ```lm2
+  ui\nuklear\nk_window_get_bounds(input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:1618](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1618) · [nuklear.h:1635](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1635)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_e626cb3cee8535f9).
@@ -848,10 +1000,10 @@ Layout rules distribute available space among subsequent widgets.
 
   `nk_vec2` struct with size the visible space inside the current window
 
-  **Call shape:**
+  **Call shape [`nk_window_get_content_region_size`](../../docs/core_catalog/bindings/ui.lm2#L1185):**
 
   ```lm2
-  ui\nuklear\nk_window_get_content_region_size(ctx := input_ctx)
+  ui\nuklear\nk_window_get_content_region_size(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -888,6 +1040,14 @@ Layout rules distribute available space among subsequent widgets.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_window_get_panel`](../../docs/core_catalog/bindings/ui.lm2#L1116):**
+
+  ```lm2
+  ui\nuklear\nk_window_get_panel(input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:1712](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1712) · [nuklear.h:1731](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1731)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_c526e77ab4497639).
@@ -900,10 +1060,10 @@ Layout rules distribute available space among subsequent widgets.
 
   a `nk_vec2` struct with window upper left position
 
-  **Call shape:**
+  **Call shape [`nk_window_get_position`](../../docs/core_catalog/bindings/ui.lm2#L1192):**
 
   ```lm2
-  ui\nuklear\nk_window_get_position(ctx := input_ctx)
+  ui\nuklear\nk_window_get_position(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -920,10 +1080,10 @@ Layout rules distribute available space among subsequent widgets.
 
   a `nk_vec2` struct with window width and height
 
-  **Call shape:**
+  **Call shape [`nk_window_get_size`](../../docs/core_catalog/bindings/ui.lm2#L1200):**
 
   ```lm2
-  ui\nuklear\nk_window_get_size(ctx := input_ctx)
+  ui\nuklear\nk_window_get_size(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -936,10 +1096,10 @@ Layout rules distribute available space among subsequent widgets.
 
   # # nk_window_set_bounds Updates position and size of window with passed in name ```c void nk_window_set_bounds(struct nk_context*, const char *name, struct nk_rect bounds); ```
 
-  **Call shape:**
+  **Call shape [`nk_window_set_bounds`](../../docs/core_catalog/bindings/ui.lm2#L5812):**
 
   ```lm2
-  ui\nuklear\nk_window_set_bounds(ctx := input_ctx; name := input_name; bounds := input_bounds)
+  ui\nuklear\nk_window_set_bounds(input_ctx input_name input_bounds)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -952,10 +1112,10 @@ Layout rules distribute available space among subsequent widgets.
 
   # # nk_window_set_position Updates position of window with passed name ```c void nk_window_set_position(struct nk_context*, const char *name, struct nk_vec2 pos); ```
 
-  **Call shape:**
+  **Call shape [`nk_window_set_position`](../../docs/core_catalog/bindings/ui.lm2#L3633):**
 
   ```lm2
-  ui\nuklear\nk_window_set_position(ctx := input_ctx; name := input_name; pos := input_pos)
+  ui\nuklear\nk_window_set_position(input_ctx input_name input_pos)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -968,10 +1128,10 @@ Layout rules distribute available space among subsequent widgets.
 
   # # nk_window_set_size Updates size of window with passed in name ```c void nk_window_set_size(struct nk_context*, const char *name, struct nk_vec2); ```
 
-  **Call shape:**
+  **Call shape [`nk_window_set_size`](../../docs/core_catalog/bindings/ui.lm2#L3647):**
 
   ```lm2
-  ui\nuklear\nk_window_set_size(ctx := input_ctx; name := input_name; size := input_size)
+  ui\nuklear\nk_window_set_size(input_ctx input_name input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -994,10 +1154,10 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
 - [`ui\mu_check_clip`](../../docs/core_catalog/bindings/ui.lm2#L300)
 
-  **Call shape:**
+  **Call shape [`mu_check_clip`](../../docs/core_catalog/bindings/ui.lm2#L300):**
 
   ```lm2
-  ui\microui\mu_check_clip(ctx := input_ctx; r := input_r)
+  ui\microui\mu_check_clip(input_ctx input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1008,10 +1168,10 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
 - [`ui\mu_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L464)
 
-  **Call shape:**
+  **Call shape [`mu_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L464):**
 
   ```lm2
-  ui\microui\mu_input_scroll(ctx := input_ctx; x := input_x; y := input_y)
+  ui\microui\mu_input_scroll(input_ctx input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1022,10 +1182,10 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
 - [`ui\mu_set_clip`](../../docs/core_catalog/bindings/ui.lm2#L327)
 
-  **Call shape:**
+  **Call shape [`mu_set_clip`](../../docs/core_catalog/bindings/ui.lm2#L327):**
 
   ```lm2
-  ui\microui\mu_set_clip(ctx := input_ctx; rect := input_rect)
+  ui\microui\mu_set_clip(input_ctx input_rect)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1038,10 +1198,10 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   # # nk_group_get_scroll Gets the scroll position of the given group. ```c void nk_group_get_scroll(struct nk_context*, const char *id, nk_uint *x_offset, nk_uint *y_offset); ```
 
-  **Call shape:**
+  **Call shape [`nk_group_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4717):**
 
   ```lm2
-  ui\nuklear\nk_group_get_scroll(arg1 := input_arg1; id := input_id; x_offset := input_x_offset; y_offset := input_y_offset)
+  ui\nuklear\nk_group_get_scroll(input_arg1 input_id input_x_offset input_y_offset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1056,10 +1216,10 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   **Result:** `true(1)` if visible and fillable with widgets or `false(0)` otherwise
 
-  **Call shape:**
+  **Call shape [`nk_group_scrolled_begin`](../../docs/core_catalog/bindings/ui.lm2#L3818):**
 
   ```lm2
-  ui\nuklear\nk_group_scrolled_begin(arg1 := input_arg1; off := input_off; title := input_title; arg4 := input_arg4)
+  ui\nuklear\nk_group_scrolled_begin(input_arg1 input_off input_title input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1072,10 +1232,10 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   # # nk_group_scrolled_end Ends a widget group after calling nk_group_scrolled_offset_begin or nk_group_scrolled_begin. ```c void nk_group_scrolled_end(struct nk_context*); ```
 
-  **Call shape:**
+  **Call shape [`nk_group_scrolled_end`](../../docs/core_catalog/bindings/ui.lm2#L1491):**
 
   ```lm2
-  ui\nuklear\nk_group_scrolled_end(arg1 := input_arg1)
+  ui\nuklear\nk_group_scrolled_end(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1090,10 +1250,10 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   **Result:** `true(1)` if visible and fillable with widgets or `false(0)` otherwise
 
-  **Call shape:**
+  **Call shape [`nk_group_scrolled_offset_begin`](../../docs/core_catalog/bindings/ui.lm2#L6666):**
 
   ```lm2
-  ui\nuklear\nk_group_scrolled_offset_begin(arg1 := input_arg1; x_offset := input_x_offset; y_offset := input_y_offset; title := input_title; flags := input_flags)
+  ui\nuklear\nk_group_scrolled_offset_begin(input_arg1 input_x_offset input_y_offset input_title input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1106,10 +1266,10 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   # # nk_group_set_scroll Sets the scroll position of the given group. ```c void nk_group_set_scroll(struct nk_context*, const char *id, nk_uint x_offset, nk_uint y_offset); ```
 
-  **Call shape:**
+  **Call shape [`nk_group_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L3293):**
 
   ```lm2
-  ui\nuklear\nk_group_set_scroll(arg1 := input_arg1; id := input_id; x_offset := input_x_offset; y_offset := input_y_offset)
+  ui\nuklear\nk_group_set_scroll(input_arg1 input_id input_x_offset input_y_offset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1122,10 +1282,10 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   Copies the last mouse scroll value to nuklear.
 
-  **Call shape:**
+  **Call shape [`nk_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4106):**
 
   ```lm2
-  ui\nuklear\nk_input_scroll(arg1 := input_arg1; val := input_val)
+  ui\nuklear\nk_input_scroll(input_arg1 input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1136,10 +1296,10 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
 - [`ui\nk_popup_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L2389)
 
-  **Call shape:**
+  **Call shape [`nk_popup_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L2389):**
 
   ```lm2
-  ui\nuklear\nk_popup_get_scroll(arg1 := input_arg1; offset_x := input_offset_x; offset_y := input_offset_y)
+  ui\nuklear\nk_popup_get_scroll(input_arg1 input_offset_x input_offset_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1150,10 +1310,10 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
 - [`ui\nk_popup_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6282)
 
-  **Call shape:**
+  **Call shape [`nk_popup_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6282):**
 
   ```lm2
-  ui\nuklear\nk_popup_set_scroll(arg1 := input_arg1; offset_x := input_offset_x; offset_y := input_offset_y)
+  ui\nuklear\nk_popup_set_scroll(input_arg1 input_offset_x input_offset_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1166,10 +1326,10 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   # # nk_window_get_scroll Gets the scroll offset for the current window
 
-  **Call shape:**
+  **Call shape [`nk_window_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L2402):**
 
   ```lm2
-  ui\nuklear\nk_window_get_scroll(ctx := input_ctx; offset_x := input_offset_x; offset_y := input_offset_y)
+  ui\nuklear\nk_window_get_scroll(input_ctx input_offset_x input_offset_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1182,10 +1342,10 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   # # nk_window_set_scroll Sets the scroll offset for the current window
 
-  **Call shape:**
+  **Call shape [`nk_window_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6295):**
 
   ```lm2
-  ui\nuklear\nk_window_set_scroll(ctx := input_ctx; offset_x := input_offset_x; offset_y := input_offset_y)
+  ui\nuklear\nk_window_set_scroll(input_ctx input_offset_x input_offset_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1208,7 +1368,7 @@ Examples:
         c.mu_Rect: r
         return: int
         run:
-            return: ui\mu_check_clip(ctx := ctx; r := r)
+            return: ui\mu_check_clip(ctx r)
 ```
 
 Native inputs of this example:

@@ -4,14 +4,16 @@ Pinned source version: `0850aba86095`. License: MIT.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_cd5612ad9db98577"></a>
 ## `mu_begin`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
 
 ```c
 void mu_begin ( mu_Context * ctx )
@@ -19,10 +21,10 @@ void mu_begin ( mu_Context * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mu_begin`](../ui.lm2#L657):**
 
 ```lm2
-ui\microui\mu_begin(ctx := input_ctx)
+ui\microui\mu_begin(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -37,11 +39,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `name` | `const char *` | Parameter of the source C declaration. |
-| `opt` | `int` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `name` | `c.lmx_graphics_microui_readonly_char_15b1f747a3` | — |
+| `opt` | `int` | — |
 
 ```c
 void mu_begin_panel_ex ( mu_Context * ctx , const char * name , int opt )
@@ -49,10 +51,10 @@ void mu_begin_panel_ex ( mu_Context * ctx , const char * name , int opt )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mu_begin_panel_ex`](../ui.lm2#L170):**
 
 ```lm2
-ui\microui\mu_begin_panel_ex(ctx := input_ctx; name := input_name; opt := input_opt)
+ui\microui\mu_begin_panel_ex(input_ctx input_name input_opt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -67,10 +69,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `name` | `const char *` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `name` | `c.lmx_graphics_microui_readonly_char_15b1f747a3` | — |
 
 ```c
 int mu_begin_popup ( mu_Context * ctx , const char * name )
@@ -78,10 +80,10 @@ int mu_begin_popup ( mu_Context * ctx , const char * name )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mu_begin_popup`](../ui.lm2#L61):**
 
 ```lm2
-ui\microui\mu_begin_popup(ctx := input_ctx; name := input_name)
+ui\microui\mu_begin_popup(input_ctx input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -96,11 +98,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `label` | `const char *` | Parameter of the source C declaration. |
-| `opt` | `int` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `label` | `c.lmx_graphics_microui_readonly_char_15b1f747a3` | — |
+| `opt` | `int` | — |
 
 ```c
 int mu_begin_treenode_ex ( mu_Context * ctx , const char * label , int opt )
@@ -108,10 +110,10 @@ int mu_begin_treenode_ex ( mu_Context * ctx , const char * label , int opt )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mu_begin_treenode_ex`](../ui.lm2#L151):**
 
 ```lm2
-ui\microui\mu_begin_treenode_ex(ctx := input_ctx; label := input_label; opt := input_opt)
+ui\microui\mu_begin_treenode_ex(input_ctx input_label input_opt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -126,12 +128,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `title` | `const char *` | Parameter of the source C declaration. |
-| `rect` | `mu_Rect` | Parameter of the source C declaration. |
-| `opt` | `int` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `title` | `c.lmx_graphics_microui_readonly_char_15b1f747a3` | — |
+| `rect` | `c.mu_Rect` | — |
+| `opt` | `int` | — |
 
 ```c
 int mu_begin_window_ex ( mu_Context * ctx , const char * title , mu_Rect rect , int opt )
@@ -139,10 +141,10 @@ int mu_begin_window_ex ( mu_Context * ctx , const char * title , mu_Rect rect , 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mu_begin_window_ex`](../ui.lm2#L120):**
 
 ```lm2
-ui\microui\mu_begin_window_ex(ctx := input_ctx; title := input_title; rect := input_rect; opt := input_opt)
+ui\microui\mu_begin_window_ex(input_ctx input_title input_rect input_opt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -157,10 +159,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `cnt` | `mu_Container *` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `cnt` | `@c.mu_Container` | — |
 
 ```c
 void mu_bring_to_front ( mu_Context * ctx , mu_Container * cnt )
@@ -168,10 +170,10 @@ void mu_bring_to_front ( mu_Context * ctx , mu_Container * cnt )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mu_bring_to_front`](../ui.lm2#L498):**
 
 ```lm2
-ui\microui\mu_bring_to_front(ctx := input_ctx; cnt := input_cnt)
+ui\microui\mu_bring_to_front(input_ctx input_cnt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -186,12 +188,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `label` | `const char *` | Parameter of the source C declaration. |
-| `icon` | `int` | Parameter of the source C declaration. |
-| `opt` | `int` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `label` | `c.lmx_graphics_microui_readonly_char_15b1f747a3` | — |
+| `icon` | `int` | — |
+| `opt` | `int` | — |
 
 ```c
 int mu_button_ex ( mu_Context * ctx , const char * label , int icon , int opt )
@@ -199,10 +201,10 @@ int mu_button_ex ( mu_Context * ctx , const char * label , int icon , int opt )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mu_button_ex`](../ui.lm2#L186):**
 
 ```lm2
-ui\microui\mu_button_ex(ctx := input_ctx; label := input_label; icon := input_icon; opt := input_opt)
+ui\microui\mu_button_ex(input_ctx input_label input_icon input_opt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -217,10 +219,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `r` | `mu_Rect` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `r` | `c.mu_Rect` | — |
 
 ```c
 int mu_check_clip ( mu_Context * ctx , mu_Rect r )
@@ -228,10 +230,10 @@ int mu_check_clip ( mu_Context * ctx , mu_Rect r )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mu_check_clip`](../ui.lm2#L300):**
 
 ```lm2
-ui\microui\mu_check_clip(ctx := input_ctx; r := input_r)
+ui\microui\mu_check_clip(input_ctx input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -246,11 +248,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `label` | `const char *` | Parameter of the source C declaration. |
-| `state` | `int *` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `label` | `c.lmx_graphics_microui_readonly_char_15b1f747a3` | — |
+| `state` | `@int` | — |
 
 ```c
 int mu_checkbox ( mu_Context * ctx , const char * label , int * state )
@@ -258,10 +260,10 @@ int mu_checkbox ( mu_Context * ctx , const char * label , int * state )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mu_checkbox`](../ui.lm2#L200):**
 
 ```lm2
-ui\microui\mu_checkbox(ctx := input_ctx; label := input_label; state := input_state)
+ui\microui\mu_checkbox(input_ctx input_label input_state)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -276,12 +278,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `int` | Parameter of the source C declaration. |
-| `g` | `int` | Parameter of the source C declaration. |
-| `b` | `int` | Parameter of the source C declaration. |
-| `a` | `int` | Parameter of the source C declaration. |
+| `r` | `int` | — |
+| `g` | `int` | — |
+| `b` | `int` | — |
+| `a` | `int` | — |
 
 ```c
 mu_Color mu_color ( int r , int g , int b , int a )
@@ -289,10 +291,10 @@ mu_Color mu_color ( int r , int g , int b , int a )
 
 **Native result:** `mu_Color`.
 
-**Call shape:**
+**Call shape [`mu_color`](../ui.lm2#L23):**
 
 ```lm2
-ui\microui\mu_color(r := input_r; g := input_g; b := input_b; a := input_a)
+ui\microui\mu_color(input_r input_g input_b input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -307,11 +309,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `rect` | `mu_Rect` | Parameter of the source C declaration. |
-| `color` | `mu_Color` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `rect` | `c.mu_Rect` | — |
+| `color` | `c.mu_Color` | — |
 
 ```c
 void mu_draw_box ( mu_Context * ctx , mu_Rect rect , mu_Color color )
@@ -319,10 +321,10 @@ void mu_draw_box ( mu_Context * ctx , mu_Rect rect , mu_Color color )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mu_draw_box`](../ui.lm2#L340):**
 
 ```lm2
-ui\microui\mu_draw_box(ctx := input_ctx; rect := input_rect; color := input_color)
+ui\microui\mu_draw_box(input_ctx input_rect input_color)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -337,13 +339,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `id` | `mu_Id` | Parameter of the source C declaration. |
-| `rect` | `mu_Rect` | Parameter of the source C declaration. |
-| `colorid` | `int` | Parameter of the source C declaration. |
-| `opt` | `int` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `id` | `c.mu_Id` | — |
+| `rect` | `c.mu_Rect` | — |
+| `colorid` | `int` | — |
+| `opt` | `int` | — |
 
 ```c
 void mu_draw_control_frame ( mu_Context * ctx , mu_Id id , mu_Rect rect , int colorid , int opt )
@@ -351,10 +353,10 @@ void mu_draw_control_frame ( mu_Context * ctx , mu_Id id , mu_Rect rect , int co
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mu_draw_control_frame`](../ui.lm2#L288):**
 
 ```lm2
-ui\microui\mu_draw_control_frame(ctx := input_ctx; id := input_id; rect := input_rect; colorid := input_colorid; opt := input_opt)
+ui\microui\mu_draw_control_frame(input_ctx input_id input_rect input_colorid input_opt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -369,13 +371,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `str` | `const char *` | Parameter of the source C declaration. |
-| `rect` | `mu_Rect` | Parameter of the source C declaration. |
-| `colorid` | `int` | Parameter of the source C declaration. |
-| `opt` | `int` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `str` | `c.lmx_graphics_microui_readonly_char_15b1f747a3` | — |
+| `rect` | `c.mu_Rect` | — |
+| `colorid` | `int` | — |
+| `opt` | `int` | — |
 
 ```c
 void mu_draw_control_text ( mu_Context * ctx , const char * str , mu_Rect rect , int colorid , int opt )
@@ -383,10 +385,10 @@ void mu_draw_control_text ( mu_Context * ctx , const char * str , mu_Rect rect ,
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mu_draw_control_text`](../ui.lm2#L137):**
 
 ```lm2
-ui\microui\mu_draw_control_text(ctx := input_ctx; str := input_str; rect := input_rect; colorid := input_colorid; opt := input_opt)
+ui\microui\mu_draw_control_text(input_ctx input_str input_rect input_colorid input_opt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -401,12 +403,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `id` | `int` | Parameter of the source C declaration. |
-| `rect` | `mu_Rect` | Parameter of the source C declaration. |
-| `color` | `mu_Color` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `id` | `int` | — |
+| `rect` | `c.mu_Rect` | — |
+| `color` | `c.mu_Color` | — |
 
 ```c
 void mu_draw_icon ( mu_Context * ctx , int id , mu_Rect rect , mu_Color color )
@@ -414,10 +416,10 @@ void mu_draw_icon ( mu_Context * ctx , int id , mu_Rect rect , mu_Color color )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mu_draw_icon`](../ui.lm2#L427):**
 
 ```lm2
-ui\microui\mu_draw_icon(ctx := input_ctx; id := input_id; rect := input_rect; color := input_color)
+ui\microui\mu_draw_icon(input_ctx input_id input_rect input_color)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -432,11 +434,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `rect` | `mu_Rect` | Parameter of the source C declaration. |
-| `color` | `mu_Color` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `rect` | `c.mu_Rect` | — |
+| `color` | `c.mu_Color` | — |
 
 ```c
 void mu_draw_rect ( mu_Context * ctx , mu_Rect rect , mu_Color color )
@@ -444,10 +446,10 @@ void mu_draw_rect ( mu_Context * ctx , mu_Rect rect , mu_Color color )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mu_draw_rect`](../ui.lm2#L347):**
 
 ```lm2
-ui\microui\mu_draw_rect(ctx := input_ctx; rect := input_rect; color := input_color)
+ui\microui\mu_draw_rect(input_ctx input_rect input_color)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -462,14 +464,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `font` | `mu_Font` | Parameter of the source C declaration. |
-| `str` | `const char *` | Parameter of the source C declaration. |
-| `len` | `int` | Parameter of the source C declaration. |
-| `pos` | `mu_Vec2` | Parameter of the source C declaration. |
-| `color` | `mu_Color` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `font` | `c.mu_Font` | — |
+| `str` | `c.lmx_graphics_microui_readonly_char_15b1f747a3` | — |
+| `len` | `int` | — |
+| `pos` | `c.mu_Vec2` | — |
+| `color` | `c.mu_Color` | — |
 
 ```c
 void mu_draw_text ( mu_Context * ctx , mu_Font font , const char * str , int len , mu_Vec2 pos , mu_Color color )
@@ -477,10 +479,10 @@ void mu_draw_text ( mu_Context * ctx , mu_Font font , const char * str , int len
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mu_draw_text`](../ui.lm2#L245):**
 
 ```lm2
-ui\microui\mu_draw_text(ctx := input_ctx; font := input_font; str := input_str; len := input_len; pos := input_pos; color := input_color)
+ui\microui\mu_draw_text(input_ctx input_font input_str input_len input_pos input_color)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -495,9 +497,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
 
 ```c
 void mu_end ( mu_Context * ctx )
@@ -505,10 +507,10 @@ void mu_end ( mu_Context * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mu_end`](../ui.lm2#L662):**
 
 ```lm2
-ui\microui\mu_end(ctx := input_ctx)
+ui\microui\mu_end(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -523,9 +525,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
 
 ```c
 void mu_end_panel ( mu_Context * ctx )
@@ -533,10 +535,10 @@ void mu_end_panel ( mu_Context * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mu_end_panel`](../ui.lm2#L667):**
 
 ```lm2
-ui\microui\mu_end_panel(ctx := input_ctx)
+ui\microui\mu_end_panel(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -551,9 +553,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
 
 ```c
 void mu_end_popup ( mu_Context * ctx )
@@ -561,10 +563,10 @@ void mu_end_popup ( mu_Context * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mu_end_popup`](../ui.lm2#L672):**
 
 ```lm2
-ui\microui\mu_end_popup(ctx := input_ctx)
+ui\microui\mu_end_popup(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -579,9 +581,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
 
 ```c
 void mu_end_treenode ( mu_Context * ctx )
@@ -589,10 +591,10 @@ void mu_end_treenode ( mu_Context * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mu_end_treenode`](../ui.lm2#L677):**
 
 ```lm2
-ui\microui\mu_end_treenode(ctx := input_ctx)
+ui\microui\mu_end_treenode(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -607,9 +609,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
 
 ```c
 void mu_end_window ( mu_Context * ctx )
@@ -617,10 +619,10 @@ void mu_end_window ( mu_Context * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mu_end_window`](../ui.lm2#L682):**
 
 ```lm2
-ui\microui\mu_end_window(ctx := input_ctx)
+ui\microui\mu_end_window(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -635,9 +637,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
 
 ```c
 mu_Rect mu_get_clip_rect ( mu_Context * ctx )
@@ -645,10 +647,10 @@ mu_Rect mu_get_clip_rect ( mu_Context * ctx )
 
 **Native result:** `mu_Rect`.
 
-**Call shape:**
+**Call shape [`mu_get_clip_rect`](../ui.lm2#L635):**
 
 ```lm2
-ui\microui\mu_get_clip_rect(ctx := input_ctx)
+ui\microui\mu_get_clip_rect(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -663,10 +665,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `name` | `const char *` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `name` | `c.lmx_graphics_microui_readonly_char_15b1f747a3` | — |
 
 ```c
 mu_Container * mu_get_container ( mu_Context * ctx , const char * name )
@@ -674,10 +676,10 @@ mu_Container * mu_get_container ( mu_Context * ctx , const char * name )
 
 **Native result:** `mu_Container *`.
 
-**Call shape:**
+**Call shape [`mu_get_container`](../ui.lm2#L72):**
 
 ```lm2
-ui\microui\mu_get_container(ctx := input_ctx; name := input_name)
+ui\microui\mu_get_container(input_ctx input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -692,9 +694,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
 
 ```c
 mu_Container * mu_get_current_container ( mu_Context * ctx )
@@ -702,10 +704,10 @@ mu_Container * mu_get_current_container ( mu_Context * ctx )
 
 **Native result:** `mu_Container *`.
 
-**Call shape:**
+**Call shape [`mu_get_current_container`](../ui.lm2#L649):**
 
 ```lm2
-ui\microui\mu_get_current_container(ctx := input_ctx)
+ui\microui\mu_get_current_container(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -720,11 +722,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `data` | `const void *` | Parameter of the source C declaration. |
-| `size` | `int` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `data` | `c.lmx_graphics_microui_readonly_void_e80c4e068c` | — |
+| `size` | `int` | — |
 
 ```c
 mu_Id mu_get_id ( mu_Context * ctx , const void * data , int size )
@@ -732,10 +734,10 @@ mu_Id mu_get_id ( mu_Context * ctx , const void * data , int size )
 
 **Native result:** `mu_Id`.
 
-**Call shape:**
+**Call shape [`mu_get_id`](../ui.lm2#L214):**
 
 ```lm2
-ui\microui\mu_get_id(ctx := input_ctx; data := input_data; size := input_size)
+ui\microui\mu_get_id(input_ctx input_data input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -750,11 +752,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `label` | `const char *` | Parameter of the source C declaration. |
-| `opt` | `int` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `label` | `c.lmx_graphics_microui_readonly_char_15b1f747a3` | — |
+| `opt` | `int` | — |
 
 ```c
 int mu_header_ex ( mu_Context * ctx , const char * label , int opt )
@@ -762,10 +764,10 @@ int mu_header_ex ( mu_Context * ctx , const char * label , int opt )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mu_header_ex`](../ui.lm2#L158):**
 
 ```lm2
-ui\microui\mu_header_ex(ctx := input_ctx; label := input_label; opt := input_opt)
+ui\microui\mu_header_ex(input_ctx input_label input_opt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -780,9 +782,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
 
 ```c
 void mu_init ( mu_Context * ctx )
@@ -790,10 +792,10 @@ void mu_init ( mu_Context * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mu_init`](../ui.lm2#L687):**
 
 ```lm2
-ui\microui\mu_init(ctx := input_ctx)
+ui\microui\mu_init(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -808,10 +810,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `key` | `int` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `key` | `int` | — |
 
 ```c
 void mu_input_keydown ( mu_Context * ctx , int key )
@@ -819,10 +821,10 @@ void mu_input_keydown ( mu_Context * ctx , int key )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mu_input_keydown`](../ui.lm2#L381):**
 
 ```lm2
-ui\microui\mu_input_keydown(ctx := input_ctx; key := input_key)
+ui\microui\mu_input_keydown(input_ctx input_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -837,10 +839,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `key` | `int` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `key` | `int` | — |
 
 ```c
 void mu_input_keyup ( mu_Context * ctx , int key )
@@ -848,10 +850,10 @@ void mu_input_keyup ( mu_Context * ctx , int key )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mu_input_keyup`](../ui.lm2#L387):**
 
 ```lm2
-ui\microui\mu_input_keyup(ctx := input_ctx; key := input_key)
+ui\microui\mu_input_keyup(input_ctx input_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -866,12 +868,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `x` | `int` | Parameter of the source C declaration. |
-| `y` | `int` | Parameter of the source C declaration. |
-| `btn` | `int` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `btn` | `int` | — |
 
 ```c
 void mu_input_mousedown ( mu_Context * ctx , int x , int y , int btn )
@@ -879,10 +881,10 @@ void mu_input_mousedown ( mu_Context * ctx , int x , int y , int btn )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mu_input_mousedown`](../ui.lm2#L479):**
 
 ```lm2
-ui\microui\mu_input_mousedown(ctx := input_ctx; x := input_x; y := input_y; btn := input_btn)
+ui\microui\mu_input_mousedown(input_ctx input_x input_y input_btn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -897,11 +899,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `x` | `int` | Parameter of the source C declaration. |
-| `y` | `int` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
 
 ```c
 void mu_input_mousemove ( mu_Context * ctx , int x , int y )
@@ -911,10 +913,10 @@ void mu_input_mousemove ( mu_Context * ctx , int x , int y )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mu_input_mousemove`](../ui.lm2#L457):**
 
 ```lm2
-ui\microui\mu_input_mousemove(ctx := input_ctx; x := input_x; y := input_y)
+ui\microui\mu_input_mousemove(input_ctx input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -927,12 +929,12 @@ Source: [microui.c:376](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `x` | `int` | Parameter of the source C declaration. |
-| `y` | `int` | Parameter of the source C declaration. |
-| `btn` | `int` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `btn` | `int` | — |
 
 ```c
 void mu_input_mouseup ( mu_Context * ctx , int x , int y , int btn )
@@ -940,10 +942,10 @@ void mu_input_mouseup ( mu_Context * ctx , int x , int y , int btn )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mu_input_mouseup`](../ui.lm2#L487):**
 
 ```lm2
-ui\microui\mu_input_mouseup(ctx := input_ctx; x := input_x; y := input_y; btn := input_btn)
+ui\microui\mu_input_mouseup(input_ctx input_x input_y input_btn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -958,11 +960,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `x` | `int` | Parameter of the source C declaration. |
-| `y` | `int` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
 
 ```c
 void mu_input_scroll ( mu_Context * ctx , int x , int y )
@@ -970,10 +972,10 @@ void mu_input_scroll ( mu_Context * ctx , int x , int y )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mu_input_scroll`](../ui.lm2#L464):**
 
 ```lm2
-ui\microui\mu_input_scroll(ctx := input_ctx; x := input_x; y := input_y)
+ui\microui\mu_input_scroll(input_ctx input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -988,10 +990,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `text` | `const char *` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `text` | `c.lmx_graphics_microui_readonly_char_15b1f747a3` | — |
 
 ```c
 void mu_input_text ( mu_Context * ctx , const char * text )
@@ -999,10 +1001,10 @@ void mu_input_text ( mu_Context * ctx , const char * text )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mu_input_text`](../ui.lm2#L92):**
 
 ```lm2
-ui\microui\mu_input_text(ctx := input_ctx; text := input_text)
+ui\microui\mu_input_text(input_ctx input_text)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1017,10 +1019,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `text` | `const char *` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `text` | `c.lmx_graphics_microui_readonly_char_15b1f747a3` | — |
 
 ```c
 void mu_label ( mu_Context * ctx , const char * text )
@@ -1028,10 +1030,10 @@ void mu_label ( mu_Context * ctx , const char * text )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mu_label`](../ui.lm2#L98):**
 
 ```lm2
-ui\microui\mu_label(ctx := input_ctx; text := input_text)
+ui\microui\mu_label(input_ctx input_text)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1046,9 +1048,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
 
 ```c
 void mu_layout_begin_column ( mu_Context * ctx )
@@ -1056,10 +1058,10 @@ void mu_layout_begin_column ( mu_Context * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mu_layout_begin_column`](../ui.lm2#L692):**
 
 ```lm2
-ui\microui\mu_layout_begin_column(ctx := input_ctx)
+ui\microui\mu_layout_begin_column(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1074,9 +1076,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
 
 ```c
 void mu_layout_end_column ( mu_Context * ctx )
@@ -1084,10 +1086,10 @@ void mu_layout_end_column ( mu_Context * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mu_layout_end_column`](../ui.lm2#L697):**
 
 ```lm2
-ui\microui\mu_layout_end_column(ctx := input_ctx)
+ui\microui\mu_layout_end_column(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1102,10 +1104,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `height` | `int` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `height` | `int` | — |
 
 ```c
 void mu_layout_height ( mu_Context * ctx , int height )
@@ -1113,10 +1115,10 @@ void mu_layout_height ( mu_Context * ctx , int height )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mu_layout_height`](../ui.lm2#L371):**
 
 ```lm2
-ui\microui\mu_layout_height(ctx := input_ctx; height := input_height)
+ui\microui\mu_layout_height(input_ctx input_height)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1131,9 +1133,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
 
 ```c
 mu_Rect mu_layout_next ( mu_Context * ctx )
@@ -1141,10 +1143,10 @@ mu_Rect mu_layout_next ( mu_Context * ctx )
 
 **Native result:** `mu_Rect`.
 
-**Call shape:**
+**Call shape [`mu_layout_next`](../ui.lm2#L640):**
 
 ```lm2
-ui\microui\mu_layout_next(ctx := input_ctx)
+ui\microui\mu_layout_next(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1159,12 +1161,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `items` | `int` | Parameter of the source C declaration. |
-| `widths` | `const int *` | Parameter of the source C declaration. |
-| `height` | `int` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `items` | `int` | — |
+| `widths` | `c.lmx_graphics_microui_readonly_int_7b6929b461` | — |
+| `height` | `int` | — |
 
 ```c
 void mu_layout_row ( mu_Context * ctx , int items , const int * widths , int height )
@@ -1172,10 +1174,10 @@ void mu_layout_row ( mu_Context * ctx , int items , const int * widths , int hei
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mu_layout_row`](../ui.lm2#L412):**
 
 ```lm2
-ui\microui\mu_layout_row(ctx := input_ctx; items := input_items; widths := input_widths; height := input_height)
+ui\microui\mu_layout_row(input_ctx input_items input_widths input_height)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1190,11 +1192,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `r` | `mu_Rect` | Parameter of the source C declaration. |
-| `relative` | `int` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `r` | `c.mu_Rect` | — |
+| `relative` | `int` | — |
 
 ```c
 void mu_layout_set_next ( mu_Context * ctx , mu_Rect r , int relative )
@@ -1202,10 +1204,10 @@ void mu_layout_set_next ( mu_Context * ctx , mu_Rect r , int relative )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mu_layout_set_next`](../ui.lm2#L360):**
 
 ```lm2
-ui\microui\mu_layout_set_next(ctx := input_ctx; r := input_r; relative := input_relative)
+ui\microui\mu_layout_set_next(input_ctx input_r input_relative)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1220,10 +1222,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `width` | `int` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `width` | `int` | — |
 
 ```c
 void mu_layout_width ( mu_Context * ctx , int width )
@@ -1231,10 +1233,10 @@ void mu_layout_width ( mu_Context * ctx , int width )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mu_layout_width`](../ui.lm2#L397):**
 
 ```lm2
-ui\microui\mu_layout_width(ctx := input_ctx; width := input_width)
+ui\microui\mu_layout_width(input_ctx input_width)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1249,10 +1251,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `rect` | `mu_Rect` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `rect` | `c.mu_Rect` | — |
 
 ```c
 int mu_mouse_over ( mu_Context * ctx , mu_Rect rect )
@@ -1260,10 +1262,10 @@ int mu_mouse_over ( mu_Context * ctx , mu_Rect rect )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mu_mouse_over`](../ui.lm2#L311):**
 
 ```lm2
-ui\microui\mu_mouse_over(ctx := input_ctx; rect := input_rect)
+ui\microui\mu_mouse_over(input_ctx input_rect)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1278,10 +1280,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `cmd` | `mu_Command * *` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `cmd` | `@@c.mu_Command` | — |
 
 ```c
 int mu_next_command ( mu_Context * ctx , mu_Command * * cmd )
@@ -1289,10 +1291,10 @@ int mu_next_command ( mu_Context * ctx , mu_Command * * cmd )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mu_next_command`](../ui.lm2#L625):**
 
 ```lm2
-ui\microui\mu_next_command(ctx := input_ctx; cmd := input_cmd)
+ui\microui\mu_next_command(input_ctx input_cmd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1307,13 +1309,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `value` | `mu_Real *` | Parameter of the source C declaration. |
-| `step` | `mu_Real` | Parameter of the source C declaration. |
-| `fmt` | `const char *` | Parameter of the source C declaration. |
-| `opt` | `int` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `value` | `@c.mu_Real` | — |
+| `step` | `c.mu_Real` | — |
+| `fmt` | `c.lmx_graphics_microui_readonly_char_15b1f747a3` | — |
+| `opt` | `int` | — |
 
 ```c
 int mu_number_ex ( mu_Context * ctx , mu_Real * value , mu_Real step , const char * fmt , int opt )
@@ -1321,10 +1323,10 @@ int mu_number_ex ( mu_Context * ctx , mu_Real * value , mu_Real step , const cha
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mu_number_ex`](../ui.lm2#L555):**
 
 ```lm2
-ui\microui\mu_number_ex(ctx := input_ctx; value := input_value; step := input_step; fmt := input_fmt; opt := input_opt)
+ui\microui\mu_number_ex(input_ctx input_value input_step input_fmt input_opt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1339,10 +1341,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `name` | `const char *` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `name` | `c.lmx_graphics_microui_readonly_char_15b1f747a3` | — |
 
 ```c
 void mu_open_popup ( mu_Context * ctx , const char * name )
@@ -1350,10 +1352,10 @@ void mu_open_popup ( mu_Context * ctx , const char * name )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mu_open_popup`](../ui.lm2#L82):**
 
 ```lm2
-ui\microui\mu_open_popup(ctx := input_ctx; name := input_name)
+ui\microui\mu_open_popup(input_ctx input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1368,12 +1370,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `items` | `mu_PoolItem *` | Parameter of the source C declaration. |
-| `len` | `int` | Parameter of the source C declaration. |
-| `id` | `mu_Id` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `items` | `@c.mu_PoolItem` | — |
+| `len` | `int` | — |
+| `id` | `c.mu_Id` | — |
 
 ```c
 int mu_pool_get ( mu_Context * ctx , mu_PoolItem * items , int len , mu_Id id )
@@ -1381,10 +1383,10 @@ int mu_pool_get ( mu_Context * ctx , mu_PoolItem * items , int len , mu_Id id )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mu_pool_get`](../ui.lm2#L527):**
 
 ```lm2
-ui\microui\mu_pool_get(ctx := input_ctx; items := input_items; len := input_len; id := input_id)
+ui\microui\mu_pool_get(input_ctx input_items input_len input_id)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1399,12 +1401,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `items` | `mu_PoolItem *` | Parameter of the source C declaration. |
-| `len` | `int` | Parameter of the source C declaration. |
-| `id` | `mu_Id` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `items` | `@c.mu_PoolItem` | — |
+| `len` | `int` | — |
+| `id` | `c.mu_Id` | — |
 
 ```c
 int mu_pool_init ( mu_Context * ctx , mu_PoolItem * items , int len , mu_Id id )
@@ -1414,10 +1416,10 @@ int mu_pool_init ( mu_Context * ctx , mu_PoolItem * items , int len , mu_Id id )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mu_pool_init`](../ui.lm2#L537):**
 
 ```lm2
-ui\microui\mu_pool_init(ctx := input_ctx; items := input_items; len := input_len; id := input_id)
+ui\microui\mu_pool_init(input_ctx input_items input_len input_id)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1430,11 +1432,11 @@ Source: [microui.c:342](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `items` | `mu_PoolItem *` | Parameter of the source C declaration. |
-| `idx` | `int` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `items` | `@c.mu_PoolItem` | — |
+| `idx` | `int` | — |
 
 ```c
 void mu_pool_update ( mu_Context * ctx , mu_PoolItem * items , int idx )
@@ -1442,10 +1444,10 @@ void mu_pool_update ( mu_Context * ctx , mu_PoolItem * items , int idx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mu_pool_update`](../ui.lm2#L511):**
 
 ```lm2
-ui\microui\mu_pool_update(ctx := input_ctx; items := input_items; idx := input_idx)
+ui\microui\mu_pool_update(input_ctx input_items input_idx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1460,9 +1462,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
 
 ```c
 void mu_pop_clip_rect ( mu_Context * ctx )
@@ -1470,10 +1472,10 @@ void mu_pop_clip_rect ( mu_Context * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mu_pop_clip_rect`](../ui.lm2#L702):**
 
 ```lm2
-ui\microui\mu_pop_clip_rect(ctx := input_ctx)
+ui\microui\mu_pop_clip_rect(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1488,9 +1490,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
 
 ```c
 void mu_pop_id ( mu_Context * ctx )
@@ -1498,10 +1500,10 @@ void mu_pop_id ( mu_Context * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mu_pop_id`](../ui.lm2#L707):**
 
 ```lm2
-ui\microui\mu_pop_id(ctx := input_ctx)
+ui\microui\mu_pop_id(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1516,10 +1518,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `rect` | `mu_Rect` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `rect` | `c.mu_Rect` | — |
 
 ```c
 void mu_push_clip_rect ( mu_Context * ctx , mu_Rect rect )
@@ -1527,10 +1529,10 @@ void mu_push_clip_rect ( mu_Context * ctx , mu_Rect rect )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mu_push_clip_rect`](../ui.lm2#L321):**
 
 ```lm2
-ui\microui\mu_push_clip_rect(ctx := input_ctx; rect := input_rect)
+ui\microui\mu_push_clip_rect(input_ctx input_rect)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1545,11 +1547,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `type` | `int` | Parameter of the source C declaration. |
-| `size` | `int` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `type` | `int` | — |
+| `size` | `int` | — |
 
 ```c
 mu_Command * mu_push_command ( mu_Context * ctx , int type , int size )
@@ -1559,10 +1561,10 @@ mu_Command * mu_push_command ( mu_Context * ctx , int type , int size )
 
 **Native result:** `mu_Command *`.
 
-**Call shape:**
+**Call shape [`mu_push_command`](../ui.lm2#L443):**
 
 ```lm2
-ui\microui\mu_push_command(ctx := input_ctx; type := input_type; size := input_size)
+ui\microui\mu_push_command(input_ctx input_type input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1575,11 +1577,11 @@ Source: [microui.c:423](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `data` | `const void *` | Parameter of the source C declaration. |
-| `size` | `int` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `data` | `c.lmx_graphics_microui_readonly_void_e80c4e068c` | — |
+| `size` | `int` | — |
 
 ```c
 void mu_push_id ( mu_Context * ctx , const void * data , int size )
@@ -1587,10 +1589,10 @@ void mu_push_id ( mu_Context * ctx , const void * data , int size )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mu_push_id`](../ui.lm2#L226):**
 
 ```lm2
-ui\microui\mu_push_id(ctx := input_ctx; data := input_data; size := input_size)
+ui\microui\mu_push_id(input_ctx input_data input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1605,12 +1607,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `int` | Parameter of the source C declaration. |
-| `y` | `int` | Parameter of the source C declaration. |
-| `w` | `int` | Parameter of the source C declaration. |
-| `h` | `int` | Parameter of the source C declaration. |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
 
 ```c
 mu_Rect mu_rect ( int x , int y , int w , int h )
@@ -1618,10 +1620,10 @@ mu_Rect mu_rect ( int x , int y , int w , int h )
 
 **Native result:** `mu_Rect`.
 
-**Call shape:**
+**Call shape [`mu_rect`](../ui.lm2#L49):**
 
 ```lm2
-ui\microui\mu_rect(x := input_x; y := input_y; w := input_w; h := input_h)
+ui\microui\mu_rect(input_x input_y input_w input_h)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1636,10 +1638,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `rect` | `mu_Rect` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `rect` | `c.mu_Rect` | — |
 
 ```c
 void mu_set_clip ( mu_Context * ctx , mu_Rect rect )
@@ -1647,10 +1649,10 @@ void mu_set_clip ( mu_Context * ctx , mu_Rect rect )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mu_set_clip`](../ui.lm2#L327):**
 
 ```lm2
-ui\microui\mu_set_clip(ctx := input_ctx; rect := input_rect)
+ui\microui\mu_set_clip(input_ctx input_rect)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1665,10 +1667,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `id` | `mu_Id` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `id` | `c.mu_Id` | — |
 
 ```c
 void mu_set_focus ( mu_Context * ctx , mu_Id id )
@@ -1676,10 +1678,10 @@ void mu_set_focus ( mu_Context * ctx , mu_Id id )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mu_set_focus`](../ui.lm2#L256):**
 
 ```lm2
-ui\microui\mu_set_focus(ctx := input_ctx; id := input_id)
+ui\microui\mu_set_focus(input_ctx input_id)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1694,15 +1696,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `value` | `mu_Real *` | Parameter of the source C declaration. |
-| `low` | `mu_Real` | Parameter of the source C declaration. |
-| `high` | `mu_Real` | Parameter of the source C declaration. |
-| `step` | `mu_Real` | Parameter of the source C declaration. |
-| `fmt` | `const char *` | Parameter of the source C declaration. |
-| `opt` | `int` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `value` | `@c.mu_Real` | — |
+| `low` | `c.mu_Real` | — |
+| `high` | `c.mu_Real` | — |
+| `step` | `c.mu_Real` | — |
+| `fmt` | `c.lmx_graphics_microui_readonly_char_15b1f747a3` | — |
+| `opt` | `int` | — |
 
 ```c
 int mu_slider_ex ( mu_Context * ctx , mu_Real * value , mu_Real low , mu_Real high , mu_Real step , const char * fmt , int opt )
@@ -1710,10 +1712,10 @@ int mu_slider_ex ( mu_Context * ctx , mu_Real * value , mu_Real low , mu_Real hi
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mu_slider_ex`](../ui.lm2#L577):**
 
 ```lm2
-ui\microui\mu_slider_ex(ctx := input_ctx; value := input_value; low := input_low; high := input_high; step := input_step; fmt := input_fmt; opt := input_opt)
+ui\microui\mu_slider_ex(input_ctx input_value input_low input_high input_step input_fmt input_opt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1728,10 +1730,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `text` | `const char *` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `text` | `c.lmx_graphics_microui_readonly_char_15b1f747a3` | — |
 
 ```c
 void mu_text ( mu_Context * ctx , const char * text )
@@ -1739,10 +1741,10 @@ void mu_text ( mu_Context * ctx , const char * text )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mu_text`](../ui.lm2#L104):**
 
 ```lm2
-ui\microui\mu_text(ctx := input_ctx; text := input_text)
+ui\microui\mu_text(input_ctx input_text)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1757,12 +1759,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `buf` | `char *` | Parameter of the source C declaration. |
-| `bufsz` | `int` | Parameter of the source C declaration. |
-| `opt` | `int` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `buf` | `@char` | — |
+| `bufsz` | `int` | — |
+| `opt` | `int` | — |
 
 ```c
 int mu_textbox_ex ( mu_Context * ctx , char * buf , int bufsz , int opt )
@@ -1770,10 +1772,10 @@ int mu_textbox_ex ( mu_Context * ctx , char * buf , int bufsz , int opt )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mu_textbox_ex`](../ui.lm2#L613):**
 
 ```lm2
-ui\microui\mu_textbox_ex(ctx := input_ctx; buf := input_buf; bufsz := input_bufsz; opt := input_opt)
+ui\microui\mu_textbox_ex(input_ctx input_buf input_bufsz input_opt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1788,14 +1790,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `buf` | `char *` | Parameter of the source C declaration. |
-| `bufsz` | `int` | Parameter of the source C declaration. |
-| `id` | `mu_Id` | Parameter of the source C declaration. |
-| `r` | `mu_Rect` | Parameter of the source C declaration. |
-| `opt` | `int` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `buf` | `@char` | — |
+| `bufsz` | `int` | — |
+| `id` | `c.mu_Id` | — |
+| `r` | `c.mu_Rect` | — |
+| `opt` | `int` | — |
 
 ```c
 int mu_textbox_raw ( mu_Context * ctx , char * buf , int bufsz , mu_Id id , mu_Rect r , int opt )
@@ -1803,10 +1805,10 @@ int mu_textbox_raw ( mu_Context * ctx , char * buf , int bufsz , mu_Id id , mu_R
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mu_textbox_raw`](../ui.lm2#L597):**
 
 ```lm2
-ui\microui\mu_textbox_raw(ctx := input_ctx; buf := input_buf; bufsz := input_bufsz; id := input_id; r := input_r; opt := input_opt)
+ui\microui\mu_textbox_raw(input_ctx input_buf input_bufsz input_id input_r input_opt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1821,12 +1823,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mu_Context *` | Parameter of the source C declaration. |
-| `id` | `mu_Id` | Parameter of the source C declaration. |
-| `rect` | `mu_Rect` | Parameter of the source C declaration. |
-| `opt` | `int` | Parameter of the source C declaration. |
+| `ctx` | `@c.mu_Context` | — |
+| `id` | `c.mu_Id` | — |
+| `rect` | `c.mu_Rect` | — |
+| `opt` | `int` | — |
 
 ```c
 void mu_update_control ( mu_Context * ctx , mu_Id id , mu_Rect rect , int opt )
@@ -1834,10 +1836,10 @@ void mu_update_control ( mu_Context * ctx , mu_Id id , mu_Rect rect , int opt )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mu_update_control`](../ui.lm2#L271):**
 
 ```lm2
-ui\microui\mu_update_control(ctx := input_ctx; id := input_id; rect := input_rect; opt := input_opt)
+ui\microui\mu_update_control(input_ctx input_id input_rect input_opt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1852,10 +1854,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `int` | Parameter of the source C declaration. |
-| `y` | `int` | Parameter of the source C declaration. |
+| `x` | `int` | — |
+| `y` | `int` | — |
 
 ```c
 mu_Vec2 mu_vec2 ( int x , int y )
@@ -1863,10 +1865,10 @@ mu_Vec2 mu_vec2 ( int x , int y )
 
 **Native result:** `mu_Vec2`.
 
-**Call shape:**
+**Call shape [`mu_vec2`](../ui.lm2#L34):**
 
 ```lm2
-ui\microui\mu_vec2(x := input_x; y := input_y)
+ui\microui\mu_vec2(input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

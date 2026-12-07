@@ -4,15 +4,17 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_44616543c9845426"></a>
 ## `genann_act_linear`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ann` | `const genann *` | Параметр исходного C-объявления. |
-| `a` | `double` | Параметр исходного C-объявления. |
+| `ann` | `c.lmx_genann_genann_readonly_genann_5be5289624` | — |
+| `a` | `double` | — |
 
 ```c
 double genann_act_linear ( const genann * ann , double a )
@@ -20,10 +22,10 @@ double genann_act_linear ( const genann * ann , double a )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`genann_act_linear`](../ml.lm2#L305):**
 
 ```lm2
-ml\genann\genann_act_linear(ann := input_ann; a := input_a)
+ml\genann\genann_act_linear(input_ann input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -38,10 +40,10 @@ ml\genann\genann_act_linear(ann := input_ann; a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ann` | `const genann *` | Параметр исходного C-объявления. |
-| `a` | `double` | Параметр исходного C-объявления. |
+| `ann` | `c.lmx_genann_genann_readonly_genann_5be5289624` | — |
+| `a` | `double` | — |
 
 ```c
 double genann_act_relu ( const genann * ann , double a )
@@ -49,10 +51,10 @@ double genann_act_relu ( const genann * ann , double a )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`genann_act_relu`](../ml.lm2#L311):**
 
 ```lm2
-ml\genann\genann_act_relu(ann := input_ann; a := input_a)
+ml\genann\genann_act_relu(input_ann input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -67,10 +69,10 @@ ml\genann\genann_act_relu(ann := input_ann; a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ann` | `const genann *` | Параметр исходного C-объявления. |
-| `a` | `double` | Параметр исходного C-объявления. |
+| `ann` | `c.lmx_genann_genann_readonly_genann_5be5289624` | — |
+| `a` | `double` | — |
 
 ```c
 double genann_act_sigmoid ( const genann * ann , double a )
@@ -78,10 +80,10 @@ double genann_act_sigmoid ( const genann * ann , double a )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`genann_act_sigmoid`](../ml.lm2#L317):**
 
 ```lm2
-ml\genann\genann_act_sigmoid(ann := input_ann; a := input_a)
+ml\genann\genann_act_sigmoid(input_ann input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -96,10 +98,10 @@ ml\genann\genann_act_sigmoid(ann := input_ann; a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ann` | `const genann *` | Параметр исходного C-объявления. |
-| `a` | `double` | Параметр исходного C-объявления. |
+| `ann` | `c.lmx_genann_genann_readonly_genann_5be5289624` | — |
+| `a` | `double` | — |
 
 ```c
 double genann_act_sigmoid_cached ( const genann * ann , double a )
@@ -107,10 +109,10 @@ double genann_act_sigmoid_cached ( const genann * ann , double a )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`genann_act_sigmoid_cached`](../ml.lm2#L323):**
 
 ```lm2
-ml\genann\genann_act_sigmoid_cached(ann := input_ann; a := input_a)
+ml\genann\genann_act_sigmoid_cached(input_ann input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -125,10 +127,10 @@ ml\genann\genann_act_sigmoid_cached(ann := input_ann; a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ann` | `const genann *` | Параметр исходного C-объявления. |
-| `a` | `double` | Параметр исходного C-объявления. |
+| `ann` | `c.lmx_genann_genann_readonly_genann_5be5289624` | — |
+| `a` | `double` | — |
 
 ```c
 double genann_act_tanh ( const genann * ann , double a )
@@ -136,10 +138,10 @@ double genann_act_tanh ( const genann * ann , double a )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`genann_act_tanh`](../ml.lm2#L329):**
 
 ```lm2
-ml\genann\genann_act_tanh(ann := input_ann; a := input_a)
+ml\genann\genann_act_tanh(input_ann input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -154,10 +156,10 @@ ml\genann\genann_act_tanh(ann := input_ann; a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ann` | `const genann *` | Параметр исходного C-объявления. |
-| `a` | `double` | Параметр исходного C-объявления. |
+| `ann` | `c.lmx_genann_genann_readonly_genann_5be5289624` | — |
+| `a` | `double` | — |
 
 ```c
 double genann_act_threshold ( const genann * ann , double a )
@@ -165,10 +167,10 @@ double genann_act_threshold ( const genann * ann , double a )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`genann_act_threshold`](../ml.lm2#L335):**
 
 ```lm2
-ml\genann\genann_act_threshold(ann := input_ann; a := input_a)
+ml\genann\genann_act_threshold(input_ann input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -183,9 +185,9 @@ ml\genann\genann_act_threshold(ann := input_ann; a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ann` | `genann const *` | Параметр исходного C-объявления. |
+| `ann` | `c.lmx_genann_genann_genann_const_bf7652e51e` | — |
 
 ```c
 genann * genann_copy ( genann const * ann )
@@ -195,10 +197,10 @@ genann * genann_copy ( genann const * ann )
 
 **Native result:** `genann *`.
 
-**Форма вызова:**
+**Форма вызова [`genann_copy`](../ml.lm2#L226):**
 
 ```lm2
-ml\genann\genann_copy(ann := input_ann)
+ml\genann\genann_copy(input_ann)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -211,9 +213,9 @@ ml\genann\genann_copy(ann := input_ann)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ann` | `genann *` | Параметр исходного C-объявления. |
+| `ann` | `@c.genann` | — |
 
 ```c
 void genann_free ( genann * ann )
@@ -223,10 +225,10 @@ void genann_free ( genann * ann )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`genann_free`](../ml.lm2#L356):**
 
 ```lm2
-ml\genann\genann_free(ann := input_ann)
+ml\genann\genann_free(input_ann)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -239,12 +241,12 @@ ml\genann\genann_free(ann := input_ann)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inputs` | `int` | Параметр исходного C-объявления. |
-| `hidden_layers` | `int` | Параметр исходного C-объявления. |
-| `hidden` | `int` | Параметр исходного C-объявления. |
-| `outputs` | `int` | Параметр исходного C-объявления. |
+| `inputs` | `int` | — |
+| `hidden_layers` | `int` | — |
+| `hidden` | `int` | — |
+| `outputs` | `int` | — |
 
 ```c
 genann * genann_init ( int inputs , int hidden_layers , int hidden , int outputs )
@@ -254,10 +256,10 @@ genann * genann_init ( int inputs , int hidden_layers , int hidden , int outputs
 
 **Native result:** `genann *`.
 
-**Форма вызова:**
+**Форма вызова [`genann_init`](../ml.lm2#L252):**
 
 ```lm2
-ml\genann\genann_init(inputs := input_inputs; hidden_layers := input_hidden_layers; hidden := input_hidden; outputs := input_outputs)
+ml\genann\genann_init(input_inputs input_hidden_layers input_hidden input_outputs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -270,9 +272,9 @@ ml\genann\genann_init(inputs := input_inputs; hidden_layers := input_hidden_laye
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ann` | `const genann *` | Параметр исходного C-объявления. |
+| `ann` | `c.lmx_genann_genann_readonly_genann_5be5289624` | — |
 
 ```c
 void genann_init_sigmoid_lookup ( const genann * ann )
@@ -280,10 +282,10 @@ void genann_init_sigmoid_lookup ( const genann * ann )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`genann_init_sigmoid_lookup`](../ml.lm2#L235):**
 
 ```lm2
-ml\genann\genann_init_sigmoid_lookup(ann := input_ann)
+ml\genann\genann_init_sigmoid_lookup(input_ann)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -298,9 +300,9 @@ ml\genann\genann_init_sigmoid_lookup(ann := input_ann)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ann` | `genann *` | Параметр исходного C-объявления. |
+| `ann` | `@c.genann` | — |
 
 ```c
 void genann_randomize ( genann * ann )
@@ -310,10 +312,10 @@ void genann_randomize ( genann * ann )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`genann_randomize`](../ml.lm2#L362):**
 
 ```lm2
-ml\genann\genann_randomize(ann := input_ann)
+ml\genann\genann_randomize(input_ann)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -326,9 +328,9 @@ ml\genann\genann_randomize(ann := input_ann)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `in` | `FILE *` | Параметр исходного C-объявления. |
+| `in` | `@c.FILE` | — |
 
 ```c
 genann * genann_read ( FILE * in )
@@ -338,10 +340,10 @@ genann * genann_read ( FILE * in )
 
 **Native result:** `genann *`.
 
-**Форма вызова:**
+**Форма вызова [`genann_read`](../ml.lm2#L346):**
 
 ```lm2
-ml\genann\genann_read(in := input_in)
+ml\genann\genann_read(input_in)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -354,10 +356,10 @@ ml\genann\genann_read(in := input_in)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ann` | `genann const *` | Параметр исходного C-объявления. |
-| `inputs` | `double const *` | Параметр исходного C-объявления. |
+| `ann` | `c.lmx_genann_genann_genann_const_bf7652e51e` | — |
+| `inputs` | `c.lmx_genann_genann_double_const_59f2c3b79a` | — |
 
 ```c
 double const * genann_run ( genann const * ann , double const * inputs )
@@ -367,10 +369,10 @@ double const * genann_run ( genann const * ann , double const * inputs )
 
 **Native result:** `double const *`.
 
-**Форма вызова:**
+**Форма вызова [`genann_run`](../ml.lm2#L265):**
 
 ```lm2
-ml\genann\genann_run(ann := input_ann; inputs := input_inputs)
+ml\genann\genann_run(input_ann input_inputs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -383,12 +385,12 @@ ml\genann\genann_run(ann := input_ann; inputs := input_inputs)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ann` | `genann const *` | Параметр исходного C-объявления. |
-| `inputs` | `double const *` | Параметр исходного C-объявления. |
-| `desired_outputs` | `double const *` | Параметр исходного C-объявления. |
-| `learning_rate` | `double` | Параметр исходного C-объявления. |
+| `ann` | `c.lmx_genann_genann_genann_const_bf7652e51e` | — |
+| `inputs` | `c.lmx_genann_genann_double_const_59f2c3b79a` | — |
+| `desired_outputs` | `c.lmx_genann_genann_double_const_59f2c3b79a` | — |
+| `learning_rate` | `double` | — |
 
 ```c
 void genann_train ( genann const * ann , double const * inputs , double const * desired_outputs , double learning_rate )
@@ -398,10 +400,10 @@ void genann_train ( genann const * ann , double const * inputs , double const * 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`genann_train`](../ml.lm2#L281):**
 
 ```lm2
-ml\genann\genann_train(ann := input_ann; inputs := input_inputs; desired_outputs := input_desired_outputs; learning_rate := input_learning_rate)
+ml\genann\genann_train(input_ann input_inputs input_desired_outputs input_learning_rate)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -414,10 +416,10 @@ ml\genann\genann_train(ann := input_ann; inputs := input_inputs; desired_outputs
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ann` | `genann const *` | Параметр исходного C-объявления. |
-| `out` | `FILE *` | Параметр исходного C-объявления. |
+| `ann` | `c.lmx_genann_genann_genann_const_bf7652e51e` | — |
+| `out` | `@c.FILE` | — |
 
 ```c
 void genann_write ( genann const * ann , FILE * out )
@@ -427,10 +429,10 @@ void genann_write ( genann const * ann , FILE * out )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`genann_write`](../ml.lm2#L293):**
 
 ```lm2
-ml\genann\genann_write(ann := input_ann; out := input_out)
+ml\genann\genann_write(input_ann input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

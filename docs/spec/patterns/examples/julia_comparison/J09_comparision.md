@@ -76,7 +76,7 @@ Example:
     return: int
     run:
         throws: copy(@zipWith\throws) copy(@sum\throws)
-        return: \sum(zipWith(left; right; @Shortage\value))
+        return: \sum(zipWith(left, right, @Shortage\value))
 ```
 
 [Полный исходник](source/lmx/J09.lm3). 237 непробельных символов; 16 непустых строк. Все объявления и Throws включены.

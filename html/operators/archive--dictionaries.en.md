@@ -33,7 +33,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
 - [`archive\ZDICT_addEntropyTablesFromBuffer`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_cef05ddcb09d3baa)
 
-  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Call form `ZDICT_addEntropyTablesFromBuffer`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
   Source: [zdict.h:474](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L474)
 
@@ -43,10 +43,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   Given a custom content as a basis for dictionary, and a set of samples, finalize dictionary by adding headers and statistics according to the zstd dictionary format.
 
-  **Call shape:**
+  **Call shape [`ZDICT_finalizeDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12110):**
 
   ```lm2
-  archive\zstd\ZDICT_finalizeDictionary(dstDictBuffer := input_dstDictBuffer; maxDictSize := input_maxDictSize; dictContent := input_dictContent; dictContentSize := input_dictContentSize; samplesBuffer := input_samplesBuffer; samplesSizes := input_samplesSizes; nbSamples := input_nbSamples; parameters := input_parameters)
+  archive\zstd\ZDICT_finalizeDictionary(input_dstDictBuffer input_maxDictSize input_dictContent input_dictContentSize input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -59,10 +59,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   returns dict header size; returns a ZSTD error code on failure
 
-  **Call shape:**
+  **Call shape [`ZDICT_getDictHeaderSize`](../../docs/core_catalog/bindings/archive.lm2#L11634):**
 
   ```lm2
-  archive\zstd\ZDICT_getDictHeaderSize(dictBuffer := input_dictBuffer; dictSize := input_dictSize)
+  archive\zstd\ZDICT_getDictHeaderSize(input_dictBuffer input_dictSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -75,10 +75,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   < extracts dictID; @return zero if error (not a valid dictionary)
 
-  **Call shape:**
+  **Call shape [`ZDICT_getDictID`](../../docs/core_catalog/bindings/archive.lm2#L11646):**
 
   ```lm2
-  archive\zstd\ZDICT_getDictID(dictBuffer := input_dictBuffer; dictSize := input_dictSize)
+  archive\zstd\ZDICT_getDictID(input_dictBuffer input_dictSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -89,10 +89,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
 - [`archive\ZDICT_getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L13502)
 
-  **Call shape:**
+  **Call shape [`ZDICT_getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L13502):**
 
   ```lm2
-  archive\zstd\ZDICT_getErrorName(errorCode := input_errorCode)
+  archive\zstd\ZDICT_getErrorName(input_errorCode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -103,10 +103,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
 - [`archive\ZDICT_isError`](../../docs/core_catalog/bindings/archive.lm2#L13511)
 
-  **Call shape:**
+  **Call shape [`ZDICT_isError`](../../docs/core_catalog/bindings/archive.lm2#L13511):**
 
   ```lm2
-  archive\zstd\ZDICT_isError(errorCode := input_errorCode)
+  archive\zstd\ZDICT_isError(input_errorCode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -119,10 +119,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   The same requirements as above hold for all the parameters except `parameters`. This function tries many parameter combinations and picks the best parameters. `*parameters` is filled with the best parameters found, dictionary constructed with those parameters is stored in `dictBuffer`.
 
-  **Call shape:**
+  **Call shape [`ZDICT_optimizeTrainFromBuffer_cover`](../../docs/core_catalog/bindings/archive.lm2#L12038):**
 
   ```lm2
-  archive\zstd\ZDICT_optimizeTrainFromBuffer_cover(dictBuffer := input_dictBuffer; dictBufferCapacity := input_dictBufferCapacity; samplesBuffer := input_samplesBuffer; samplesSizes := input_samplesSizes; nbSamples := input_nbSamples; parameters := input_parameters)
+  archive\zstd\ZDICT_optimizeTrainFromBuffer_cover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -135,10 +135,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   The same requirements as above hold for all the parameters except `parameters`. This function tries many parameter combinations (specifically, k and d combinations) and picks the best parameters. `*parameters` is filled with the best parameters found, dictionary constructed with those parameters is stored in `dictBuffer`. All of the parameters d, k, steps, f, and accel are optional. If d is non-zero then we don't check multiple values of d, otherwise we check d = {6, 8}. if steps is zero it defaults to its default value. If k is non-zero then we don't check multiple values of k, otherwise we check steps values in [50, 2000]. If f is zero, default value of 20 is used. If accel is zero, default value of 1 is used.
 
-  **Call shape:**
+  **Call shape [`ZDICT_optimizeTrainFromBuffer_fastCover`](../../docs/core_catalog/bindings/archive.lm2#L12084):**
 
   ```lm2
-  archive\zstd\ZDICT_optimizeTrainFromBuffer_fastCover(dictBuffer := input_dictBuffer; dictBufferCapacity := input_dictBufferCapacity; samplesBuffer := input_samplesBuffer; samplesSizes := input_samplesSizes; nbSamples := input_nbSamples; parameters := input_parameters)
+  archive\zstd\ZDICT_optimizeTrainFromBuffer_fastCover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -151,10 +151,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   Train a dictionary from an array of samples. Redirect towards ZDICT_optimizeTrainFromBuffer_fastCover() single-threaded, with d=8, steps=4, f=20, and accel=1. Samples must be stored concatenated in a single flat buffer `samplesBuffer`, supplied with an array of sizes `samplesSizes`, providing the size of each sample, in order. The resulting dictionary will be saved into `dictBuffer`.
 
-  **Call shape:**
+  **Call shape [`ZDICT_trainFromBuffer`](../../docs/core_catalog/bindings/archive.lm2#L12060):**
 
   ```lm2
-  archive\zstd\ZDICT_trainFromBuffer(dictBuffer := input_dictBuffer; dictBufferCapacity := input_dictBufferCapacity; samplesBuffer := input_samplesBuffer; samplesSizes := input_samplesSizes; nbSamples := input_nbSamples)
+  archive\zstd\ZDICT_trainFromBuffer(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -167,10 +167,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   Train a dictionary from an array of samples using the COVER algorithm. Samples must be stored concatenated in a single flat buffer `samplesBuffer`, supplied with an array of sizes `samplesSizes`, providing the size of each sample, in order. The resulting dictionary will be saved into `dictBuffer`.
 
-  **Call shape:**
+  **Call shape [`ZDICT_trainFromBuffer_cover`](../../docs/core_catalog/bindings/archive.lm2#L12015):**
 
   ```lm2
-  archive\zstd\ZDICT_trainFromBuffer_cover(dictBuffer := input_dictBuffer; dictBufferCapacity := input_dictBufferCapacity; samplesBuffer := input_samplesBuffer; samplesSizes := input_samplesSizes; nbSamples := input_nbSamples; parameters := input_parameters)
+  archive\zstd\ZDICT_trainFromBuffer_cover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -183,10 +183,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   Train a dictionary from an array of samples using a modified version of COVER algorithm. Samples must be stored concatenated in a single flat buffer `samplesBuffer`, supplied with an array of sizes `samplesSizes`, providing the size of each sample, in order. d and k are required. All other parameters are optional, will use default values if not provided The resulting dictionary will be saved into `dictBuffer`.
 
-  **Call shape:**
+  **Call shape [`ZDICT_trainFromBuffer_fastCover`](../../docs/core_catalog/bindings/archive.lm2#L11968):**
 
   ```lm2
-  archive\zstd\ZDICT_trainFromBuffer_fastCover(dictBuffer := input_dictBuffer; dictBufferCapacity := input_dictBufferCapacity; samplesBuffer := input_samplesBuffer; samplesSizes := input_samplesSizes; nbSamples := input_nbSamples; parameters := input_parameters)
+  archive\zstd\ZDICT_trainFromBuffer_fastCover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -199,10 +199,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   Train a dictionary from an array of samples. Samples must be stored concatenated in a single flat buffer `samplesBuffer`, supplied with an array of sizes `samplesSizes`, providing the size of each sample, in order. The resulting dictionary will be saved into `dictBuffer`. `parameters` is optional and can be provided with values set to 0 to mean "default".
 
-  **Call shape:**
+  **Call shape [`ZDICT_trainFromBuffer_legacy`](../../docs/core_catalog/bindings/archive.lm2#L11992):**
 
   ```lm2
-  archive\zstd\ZDICT_trainFromBuffer_legacy(dictBuffer := input_dictBuffer; dictBufferCapacity := input_dictBufferCapacity; samplesBuffer := input_samplesBuffer; samplesSizes := input_samplesSizes; nbSamples := input_nbSamples; parameters := input_parameters)
+  archive\zstd\ZDICT_trainFromBuffer_legacy(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -215,10 +215,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   Requires v1.5.0+ Provides the dictID of the dictionary loaded into `cdict`. If @return == 0, the dictionary is not conformant to Zstandard specification, or empty. Non-conformant dictionaries can still be loaded, but as content-only dictionaries.
 
-  **Call shape:**
+  **Call shape [`ZSTD_getDictID_fromCDict`](../../docs/core_catalog/bindings/archive.lm2#L11441):**
 
   ```lm2
-  archive\zstd\getDictID_fromCDict(cdict := input_cdict)
+  archive\zstd\getDictID_fromCDict(input_cdict)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -251,6 +251,14 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
+  **Call shape [`ZSTD_getDictID_fromDDict`](../../docs/core_catalog/bindings/archive.lm2#L11483):**
+
+  ```lm2
+  archive\zstd\getDictID_fromDDict(input_ddict)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [zstd.h:1100](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1100) · [zstd.h:1104](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1104)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_6ae584679becb71d).
@@ -259,10 +267,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   Requires v1.4.0+ Provides the dictID stored within dictionary. if @return == 0, the dictionary is not conformant with Zstandard specification. It can still be loaded, but as a content-only dictionary.
 
-  **Call shape:**
+  **Call shape [`ZSTD_getDictID_fromDict`](../../docs/core_catalog/bindings/archive.lm2#L11659):**
 
   ```lm2
-  archive\zstd\getDictID_fromDict(dict := input_dict; dictSize := input_dictSize)
+  archive\zstd\getDictID_fromDict(input_dict input_dictSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -295,6 +303,14 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
+  **Call shape [`ZSTD_getDictID_fromFrame`](../../docs/core_catalog/bindings/archive.lm2#L11767):**
+
+  ```lm2
+  archive\zstd\getDictID_fromFrame(input_src input_srcSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [zstd.h:1106](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1106) · [zstd.h:1116](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1116)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_c5e192fbf915632c).
@@ -314,10 +330,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   **Result:** : digested dictionary for compression, or NULL if failed
 
-  **Call shape:**
+  **Call shape [`LZ4F_createCDict`](../../docs/core_catalog/bindings/archive.lm2#L1229):**
 
   ```lm2
-  archive\lz4\LZ4F_createCDict(dictBuffer := input_dictBuffer; dictSize := input_dictSize)
+  archive\lz4\LZ4F_createCDict(input_dictBuffer input_dictSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -330,10 +346,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   -*************************************************** Dictionary compression ***************************************************
 
-  **Call shape:**
+  **Call shape [`LZ4F_createCDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L987):**
 
   ```lm2
-  archive\lz4\LZ4F_createCDict_advanced(customMem := input_customMem; dictBuffer := input_dictBuffer; dictSize := input_dictSize)
+  archive\lz4\LZ4F_createCDict_advanced(input_customMem input_dictBuffer input_dictSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -344,10 +360,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
 - [`archive\LZ4F_freeCDict`](../../docs/core_catalog/bindings/archive.lm2#L2413)
 
-  **Call shape:**
+  **Call shape [`LZ4F_freeCDict`](../../docs/core_catalog/bindings/archive.lm2#L2413):**
 
   ```lm2
-  archive\lz4\LZ4F_freeCDict(CDict := input_CDict)
+  archive\lz4\LZ4F_freeCDict(input_CDict)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -360,10 +376,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   stable since v1.10.0 This API allows for the efficient re-use of a static dictionary many times.
 
-  **Call shape:**
+  **Call shape [`LZ4_attach_HC_dictionary`](../../docs/core_catalog/bindings/archive.lm2#L1829):**
 
   ```lm2
-  archive\lz4\attach_HC_dictionary(working_stream := input_working_stream; dictionary_stream := input_dictionary_stream)
+  archive\lz4\attach_HC_dictionary(input_working_stream input_dictionary_stream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -376,10 +392,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   stable since v1.10.0
 
-  **Call shape:**
+  **Call shape [`LZ4_attach_dictionary`](../../docs/core_catalog/bindings/archive.lm2#L1955):**
 
   ```lm2
-  archive\lz4\attach_dictionary(workingStream := input_workingStream; dictionaryStream := input_dictionaryStream)
+  archive\lz4\attach_dictionary(input_workingStream input_dictionaryStream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -394,10 +410,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   **Result:** : loaded dictionary size, in bytes (note: only the last 64 KB are loaded)
 
-  **Call shape:**
+  **Call shape [`LZ4_loadDict`](../../docs/core_catalog/bindings/archive.lm2#L1974):**
 
   ```lm2
-  archive\lz4\loadDict(streamPtr := input_streamPtr; dictionary := input_dictionary; dictSize := input_dictSize)
+  archive\lz4\loadDict(input_streamPtr input_dictionary input_dictSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -410,10 +426,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   LZ4_streamHCPtr is presumed properly initialized
 
-  **Call shape:**
+  **Call shape [`LZ4_loadDictHC`](../../docs/core_catalog/bindings/archive.lm2#L1844):**
 
   ```lm2
-  archive\lz4\loadDictHC(streamHCPtr := input_streamHCPtr; dictionary := input_dictionary; dictSize := input_dictSize)
+  archive\lz4\loadDictHC(input_streamHCPtr input_dictionary input_dictSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -428,10 +444,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   **Result:** : loaded dictionary size, in bytes (note: only the last 64 KB are loaded)
 
-  **Call shape:**
+  **Call shape [`LZ4_loadDictSlow`](../../docs/core_catalog/bindings/archive.lm2#L1985):**
 
   ```lm2
-  archive\lz4\loadDictSlow(streamPtr := input_streamPtr; dictionary := input_dictionary; dictSize := input_dictSize)
+  archive\lz4\loadDictSlow(input_streamPtr input_dictionary input_dictSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -448,10 +464,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   : saved dictionary size in bytes (necessarily <= dictSize), or 0 if error.
 
-  **Call shape:**
+  **Call shape [`LZ4_saveDict`](../../docs/core_catalog/bindings/archive.lm2#L2036):**
 
   ```lm2
-  archive\lz4\saveDict(streamPtr := input_streamPtr; safeBuffer := input_safeBuffer; maxDictSize := input_maxDictSize)
+  archive\lz4\saveDict(input_streamPtr input_safeBuffer input_maxDictSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -469,10 +485,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   To this end, let's remind that (NULL,0) is valid,
   but (NULL,!0) is not, and will result in a segfault (or assert() depending on compilation mode).
 
-  **Call shape:**
+  **Call shape [`LZ4_saveDictHC`](../../docs/core_catalog/bindings/archive.lm2#L1943):**
 
   ```lm2
-  archive\lz4\saveDictHC(streamHCPtr := input_streamHCPtr; safeBuffer := input_safeBuffer; maxDictSize := input_maxDictSize)
+  archive\lz4\saveDictHC(input_streamHCPtr input_safeBuffer input_maxDictSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -504,10 +520,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   If you want to employ LDM on some large dictionary content,
   prefer employing ZSTD_CCtx_refPrefix() described below.
 
-  **Call shape:**
+  **Call shape [`ZSTD_CCtx_loadDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12414):**
 
   ```lm2
-  archive\zstd\CCtx_loadDictionary(cctx := input_cctx; dict := input_dict; dictSize := input_dictSize)
+  archive\zstd\CCtx_loadDictionary(input_cctx input_dict input_dictSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -520,10 +536,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   Requires v1.6.0+ Same as ZSTD_CCtx_loadDictionary(), but gives finer control over how to load the dictionary (by copy ? by reference ?) and how to interpret it (automatic ? force raw mode ? full mode only ?)
 
-  **Call shape:**
+  **Call shape [`ZSTD_CCtx_loadDictionary_advanced`](../../docs/core_catalog/bindings/archive.lm2#L12370):**
 
   ```lm2
-  archive\zstd\CCtx_loadDictionary_advanced(cctx := input_cctx; dict := input_dict; dictSize := input_dictSize; dictLoadMethod := input_dictLoadMethod; dictContentType := input_dictContentType)
+  archive\zstd\CCtx_loadDictionary_advanced(input_cctx input_dict input_dictSize input_dictLoadMethod input_dictContentType)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -542,10 +558,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   Referencing a new dictionary effectively "discards" any previous one.
   Note 2 : CDict is just referenced, its lifetime must outlive its usage within CCtx.
 
-  **Call shape:**
+  **Call shape [`ZSTD_CCtx_refCDict`](../../docs/core_catalog/bindings/archive.lm2#L12350):**
 
   ```lm2
-  archive\zstd\CCtx_refCDict(cctx := input_cctx; cdict := input_cdict)
+  archive\zstd\CCtx_refCDict(input_cctx input_cdict)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -571,10 +587,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   Note 3 : Use ZSTD_DCtx_loadDictionary_advanced() to take control of
   how dictionary content is loaded and interpreted.
 
-  **Call shape:**
+  **Call shape [`ZSTD_DCtx_loadDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12949):**
 
   ```lm2
-  archive\zstd\DCtx_loadDictionary(dctx := input_dctx; dict := input_dict; dictSize := input_dictSize)
+  archive\zstd\DCtx_loadDictionary(input_dctx input_dict input_dictSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -587,10 +603,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   Requires v1.6.0+ Same as ZSTD_DCtx_loadDictionary(), but gives direct control over how to load the dictionary (by copy ? by reference ?) and how to interpret it (automatic ? force raw mode ? full mode only ?).
 
-  **Call shape:**
+  **Call shape [`ZSTD_DCtx_loadDictionary_advanced`](../../docs/core_catalog/bindings/archive.lm2#L12925):**
 
   ```lm2
-  archive\zstd\DCtx_loadDictionary_advanced(dctx := input_dctx; dict := input_dict; dictSize := input_dictSize; dictLoadMethod := input_dictLoadMethod; dictContentType := input_dictContentType)
+  archive\zstd\DCtx_loadDictionary_advanced(input_dctx input_dict input_dictSize input_dictLoadMethod input_dictContentType)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -607,10 +623,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   Special: referencing a NULL DDict means "return to no-dictionary mode".
   Note 2 : DDict is just referenced, its lifetime must outlive its usage from DCtx.
 
-  **Call shape:**
+  **Call shape [`ZSTD_DCtx_refDDict`](../../docs/core_catalog/bindings/archive.lm2#L12880):**
 
   ```lm2
-  archive\zstd\DCtx_refDDict(dctx := input_dctx; ddict := input_ddict)
+  archive\zstd\DCtx_refDDict(input_dctx input_ddict)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -643,16 +659,24 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
+  **Call shape [`ZSTD_createCDict`](../../docs/core_catalog/bindings/archive.lm2#L11844):**
+
+  ```lm2
+  archive\zstd\createCDict(input_dictBuffer input_dictSize input_compressionLevel)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [zstd.h:1022](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1022) · [zstd.h:1034](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1034)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_06471215fc1afac5).
 
 - [`archive\createCDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11805)
 
-  **Call shape:**
+  **Call shape [`ZSTD_createCDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11805):**
 
   ```lm2
-  archive\zstd\createCDict_advanced(dict := input_dict; dictSize := input_dictSize; dictLoadMethod := input_dictLoadMethod; dictContentType := input_dictContentType; cParams := input_cParams; customMem := input_customMem)
+  archive\zstd\createCDict_advanced(input_dict input_dictSize input_dictLoadMethod input_dictContentType input_cParams input_customMem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -665,10 +689,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   This API is temporary and is expected to change or disappear in the future!
 
-  **Call shape:**
+  **Call shape [`ZSTD_createCDict_advanced2`](../../docs/core_catalog/bindings/archive.lm2#L11826):**
 
   ```lm2
-  archive\zstd\createCDict_advanced2(dict := input_dict; dictSize := input_dictSize; dictLoadMethod := input_dictLoadMethod; dictContentType := input_dictContentType; cctxParams := input_cctxParams; customMem := input_customMem)
+  archive\zstd\createCDict_advanced2(input_dict input_dictSize input_dictLoadMethod input_dictContentType input_cctxParams input_customMem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -701,16 +725,24 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
+  **Call shape [`ZSTD_createDDict`](../../docs/core_catalog/bindings/archive.lm2#L11613):**
+
+  ```lm2
+  archive\zstd\createDDict(input_dictBuffer input_dictSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [zstd.h:1055](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1055) · [zstd.h:1058](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1058)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_6a8ab66afd95b092).
 
 - [`archive\createDDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11785)
 
-  **Call shape:**
+  **Call shape [`ZSTD_createDDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11785):**
 
   ```lm2
-  archive\zstd\createDDict_advanced(dict := input_dict; dictSize := input_dictSize; dictLoadMethod := input_dictLoadMethod; dictContentType := input_dictContentType; customMem := input_customMem)
+  archive\zstd\createDDict_advanced(input_dict input_dictSize input_dictLoadMethod input_dictContentType input_customMem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -723,10 +755,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   ZSTD_estimate?DictSize() : ZSTD_estimateCDictSize() will bet that src size is relatively "small", and content is copied, like ZSTD_createCDict(). ZSTD_estimateCDictSize_advanced() makes it possible to control compression parameters precisely, like ZSTD_createCDict_advanced(). These estimates return an error code if dictSize is too large. Check the result with ZSTD_isError(). Note : dictionaries created by reference (`ZSTD_dlm_byRef`) are logically smaller.
 
-  **Call shape:**
+  **Call shape [`ZSTD_estimateCDictSize`](../../docs/core_catalog/bindings/archive.lm2#L13229):**
 
   ```lm2
-  archive\zstd\estimateCDictSize(dictSize := input_dictSize; compressionLevel := input_compressionLevel)
+  archive\zstd\estimateCDictSize(input_dictSize input_compressionLevel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -737,10 +769,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
 - [`archive\estimateCDictSize_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13201)
 
-  **Call shape:**
+  **Call shape [`ZSTD_estimateCDictSize_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13201):**
 
   ```lm2
-  archive\zstd\estimateCDictSize_advanced(dictSize := input_dictSize; cParams := input_cParams; dictLoadMethod := input_dictLoadMethod)
+  archive\zstd\estimateCDictSize_advanced(input_dictSize input_cParams input_dictLoadMethod)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -751,10 +783,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
 - [`archive\estimateDDictSize`](../../docs/core_catalog/bindings/archive.lm2#L13213)
 
-  **Call shape:**
+  **Call shape [`ZSTD_estimateDDictSize`](../../docs/core_catalog/bindings/archive.lm2#L13213):**
 
   ```lm2
-  archive\zstd\estimateDDictSize(dictSize := input_dictSize; dictLoadMethod := input_dictLoadMethod)
+  archive\zstd\estimateDDictSize(input_dictSize input_dictLoadMethod)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -783,6 +815,14 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
+  **Call shape [`ZSTD_freeCDict`](../../docs/core_catalog/bindings/archive.lm2#L13408):**
+
+  ```lm2
+  archive\zstd\freeCDict(input_CDict)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [zstd.h:1037](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1037) · [zstd.h:1040](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1040)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_b8f26b19fb621e5a).
@@ -807,13 +847,21 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
+  **Call shape [`ZSTD_freeDDict`](../../docs/core_catalog/bindings/archive.lm2#L13464):**
+
+  ```lm2
+  archive\zstd\freeDDict(input_ddict)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [zstd.h:1067](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1067) · [zstd.h:1070](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1070)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_8194a25f0ec8d847).
 
 - [`archive\initCStream_usingCDict`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_d73c0b39a455dd4a)
 
-  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Call form `ZSTD_initCStream_usingCDict`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
   Source: [zstd.h:2765](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2765)
 
@@ -821,7 +869,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
 - [`archive\initCStream_usingCDict_advanced`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_a2f606ed3fcaf549)
 
-  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Call form `ZSTD_initCStream_usingCDict_advanced`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
   Source: [zstd.h:2781](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2781)
 
@@ -829,7 +877,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
 - [`archive\initCStream_usingDict`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_cc19338a9fd0065e)
 
-  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Call form `ZSTD_initCStream_usingDict`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
   Source: [zstd.h:2732](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2732)
 
@@ -837,7 +885,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
 - [`archive\initDStream_usingDDict`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_db92c717ae962271)
 
-  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Call form `ZSTD_initDStream_usingDDict`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
   Source: [zstd.h:2864](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2864)
 
@@ -845,7 +893,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
 - [`archive\initDStream_usingDict`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_bf58228fbdd4a13d)
 
-  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Call form `ZSTD_initDStream_usingDict`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
   Source: [zstd.h:2853](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2853)
 
@@ -853,24 +901,24 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
 - [`archive\initStaticCDict`](../../docs/core_catalog/bindings/archive.lm2#L12132)
 
-  **Call shape:**
+  **Call shape [`ZSTD_initStaticCDict`](../../docs/core_catalog/bindings/archive.lm2#L12132):**
 
   ```lm2
-  archive\zstd\initStaticCDict(workspace := input_workspace; workspaceSize := input_workspaceSize; dict := input_dict; dictSize := input_dictSize; dictLoadMethod := input_dictLoadMethod; dictContentType := input_dictContentType; cParams := input_cParams)
+  archive\zstd\initStaticCDict(input_workspace input_workspaceSize input_dict input_dictSize input_dictLoadMethod input_dictContentType input_cParams)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [zstd.h:1925](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1925)
+  Source: [zstd.h:1925](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1925) · [zstd.c:29349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/archives/generated/zstd.c#L29349)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_fa5375ef900d0d39).
 
 - [`archive\initStaticDDict`](../../docs/core_catalog/bindings/archive.lm2#L12152)
 
-  **Call shape:**
+  **Call shape [`ZSTD_initStaticDDict`](../../docs/core_catalog/bindings/archive.lm2#L12152):**
 
   ```lm2
-  archive\zstd\initStaticDDict(workspace := input_workspace; workspaceSize := input_workspaceSize; dict := input_dict; dictSize := input_dictSize; dictLoadMethod := input_dictLoadMethod; dictContentType := input_dictContentType)
+  archive\zstd\initStaticDDict(input_workspace input_workspaceSize input_dict input_dictSize input_dictLoadMethod input_dictContentType)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -881,10 +929,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
 - [`archive\sizeof_CDict`](../../docs/core_catalog/bindings/archive.lm2#L11429)
 
-  **Call shape:**
+  **Call shape [`ZSTD_sizeof_CDict`](../../docs/core_catalog/bindings/archive.lm2#L11429):**
 
   ```lm2
-  archive\zstd\sizeof_CDict(cdict := input_cdict)
+  archive\zstd\sizeof_CDict(input_cdict)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -895,10 +943,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
 - [`archive\sizeof_DDict`](../../docs/core_catalog/bindings/archive.lm2#L11471)
 
-  **Call shape:**
+  **Call shape [`ZSTD_sizeof_DDict`](../../docs/core_catalog/bindings/archive.lm2#L11471):**
 
   ```lm2
-  archive\zstd\sizeof_DDict(ddict := input_ddict)
+  archive\zstd\sizeof_DDict(input_ddict)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -911,10 +959,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   Same as ZSTD_CCtx_loadDictionary(), but dictionary content is referenced, instead of being copied into CCtx. It saves some memory, but also requires that `dict` outlives its usage within `cctx`
 
-  **Call shape:**
+  **Call shape [`ZSTD_CCtx_loadDictionary_byReference`](../../docs/core_catalog/bindings/archive.lm2#L12423):**
 
   ```lm2
-  archive\zstd\CCtx_loadDictionary_byReference(cctx := input_cctx; dict := input_dict; dictSize := input_dictSize)
+  archive\zstd\CCtx_loadDictionary_byReference(input_cctx input_dict input_dictSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -927,10 +975,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   Same as ZSTD_DCtx_loadDictionary(), but references `dict` content instead of copying it into `dctx`. This saves memory if `dict` remains around., However, it's imperative that `dict` remains accessible (and unmodified) while being used, so it must outlive decompression.
 
-  **Call shape:**
+  **Call shape [`ZSTD_DCtx_loadDictionary_byReference`](../../docs/core_catalog/bindings/archive.lm2#L12959):**
 
   ```lm2
-  archive\zstd\DCtx_loadDictionary_byReference(dctx := input_dctx; dict := input_dict; dictSize := input_dictSize)
+  archive\zstd\DCtx_loadDictionary_byReference(input_dctx input_dict input_dictSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -943,10 +991,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   Create a digested dictionary for compression Dictionary content is just referenced, not duplicated. As a consequence, `dictBuffer` **must** outlive CDict, and its content must remain unmodified throughout the lifetime of CDict. note: equivalent to ZSTD_createCDict_advanced(), with dictLoadMethod==ZSTD_dlm_byRef
 
-  **Call shape:**
+  **Call shape [`ZSTD_createCDict_byReference`](../../docs/core_catalog/bindings/archive.lm2#L11854):**
 
   ```lm2
-  archive\zstd\createCDict_byReference(dictBuffer := input_dictBuffer; dictSize := input_dictSize; compressionLevel := input_compressionLevel)
+  archive\zstd\createCDict_byReference(input_dictBuffer input_dictSize input_compressionLevel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -959,10 +1007,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   Requires v1.6.0+ Create a digested dictionary, ready to start decompression operation without startup delay. Dictionary content is referenced, and therefore stays in dictBuffer. It is important that dictBuffer outlives DDict, it must remain read accessible throughout the lifetime of DDict
 
-  **Call shape:**
+  **Call shape [`ZSTD_createDDict_byReference`](../../docs/core_catalog/bindings/archive.lm2#L11622):**
 
   ```lm2
-  archive\zstd\createDDict_byReference(dictBuffer := input_dictBuffer; dictSize := input_dictSize)
+  archive\zstd\createDDict_byReference(input_dictBuffer input_dictSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -990,10 +1038,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   dstCapacity == 0 is rejected (LZ4F_ERROR_dstCapacity_tooSmall) when output remains, without modifying the frame.
   LZ4F_flush() requires a frame in progress.
 
-  **Call shape:**
+  **Call shape [`LZ4F_flush`](../../docs/core_catalog/bindings/archive.lm2#L1504):**
 
   ```lm2
-  archive\lz4\LZ4F_flush(cctx := input_cctx; dstBuffer := input_dstBuffer; dstCapacity := input_dstCapacity; cOptPtr := input_cOptPtr)
+  archive\lz4\LZ4F_flush(input_cctx input_dstBuffer input_dstCapacity input_cOptPtr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1008,10 +1056,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   the maximum block size associated with @blockSizeID,
   or an error code (can be tested using LZ4F_isError()) if @blockSizeID is invalid.
 
-  **Call shape:**
+  **Call shape [`LZ4F_getBlockSize`](../../docs/core_catalog/bindings/archive.lm2#L848):**
 
   ```lm2
-  archive\lz4\LZ4F_getBlockSize(blockSizeID := input_blockSizeID)
+  archive\lz4\LZ4F_getBlockSize(input_blockSizeID)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1034,10 +1082,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   note 1 : in case of error, dctx is not modified. Decoding operations can resume from where they stopped.
   note 2 : frame parameters are *copied into* an already allocated LZ4F_frameInfo_t structure.
 
-  **Call shape:**
+  **Call shape [`LZ4F_getFrameInfo`](../../docs/core_catalog/bindings/archive.lm2#L1722):**
 
   ```lm2
-  archive\lz4\LZ4F_getFrameInfo(dctx := input_dctx; frameInfoPtr := input_frameInfoPtr; srcBuffer := input_srcBuffer; srcSizePtr := input_srcSizePtr)
+  archive\lz4\LZ4F_getFrameInfo(input_dctx input_frameInfoPtr input_srcBuffer input_srcSizePtr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1058,10 +1106,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   : size of frame header
   or an error code, which can be tested using LZ4F_isError()
 
-  **Call shape:**
+  **Call shape [`LZ4F_headerSize`](../../docs/core_catalog/bindings/archive.lm2#L1245):**
 
   ```lm2
-  archive\lz4\LZ4F_headerSize(src := input_src; srcSize := input_srcSize)
+  archive\lz4\LZ4F_headerSize(input_src input_srcSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1076,10 +1124,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   **Result:** : 0, or an error code (can be tested using LZ4F_isError())
 
-  **Call shape:**
+  **Call shape [`LZ4F_resumeFrame`](../../docs/core_catalog/bindings/archive.lm2#L1637):**
 
   ```lm2
-  archive\lz4\LZ4F_resumeFrame(dctx := input_dctx; frameInfo := input_frameInfo; decodedPos := input_decodedPos; dict := input_dict; dictSize := input_dictSize)
+  archive\lz4\LZ4F_resumeFrame(input_dctx input_frameInfo input_decodedPos input_dict input_dictSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1092,10 +1140,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   Byte *MatchFinder_GetPointerToCurrentPos(CMatchFinder *p);
 
-  **Call shape:**
+  **Call shape [`MatchFinder_MoveBlock`](../../docs/core_catalog/bindings/archive.lm2#L5638):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_MoveBlock(p := input_p)
+  archive\lzma_sdk\MatchFinder_MoveBlock(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1106,10 +1154,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
 - [`archive\XzBlock_Parse`](../../docs/core_catalog/bindings/archive.lm2#L4825)
 
-  **Call shape:**
+  **Call shape [`XzBlock_Parse`](../../docs/core_catalog/bindings/archive.lm2#L4825):**
 
   ```lm2
-  archive\lzma_sdk\XzBlock_Parse(p := input_p; header := input_header)
+  archive\lzma_sdk\XzBlock_Parse(input_p input_header)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1120,10 +1168,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
 - [`archive\XzBlock_ReadHeader`](../../docs/core_catalog/bindings/archive.lm2#L4813)
 
-  **Call shape:**
+  **Call shape [`XzBlock_ReadHeader`](../../docs/core_catalog/bindings/archive.lm2#L4813):**
 
   ```lm2
-  archive\lzma_sdk\XzBlock_ReadHeader(p := input_p; inStream := input_inStream; isIndex := input_isIndex; headerSizeRes := input_headerSizeRes)
+  archive\lzma_sdk\XzBlock_ReadHeader(input_p input_inStream input_isIndex input_headerSizeRes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1134,10 +1182,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
 - [`archive\Xzs_GetNumBlocks`](../../docs/core_catalog/bindings/archive.lm2#L2968)
 
-  **Call shape:**
+  **Call shape [`Xzs_GetNumBlocks`](../../docs/core_catalog/bindings/archive.lm2#L2968):**
 
   ```lm2
-  archive\lzma_sdk\Xzs_GetNumBlocks(p := input_p)
+  archive\lzma_sdk\Xzs_GetNumBlocks(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1148,10 +1196,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
 - [`archive\estimateDStreamSize_fromFrame`](../../docs/core_catalog/bindings/archive.lm2#L11731)
 
-  **Call shape:**
+  **Call shape [`ZSTD_estimateDStreamSize_fromFrame`](../../docs/core_catalog/bindings/archive.lm2#L11731):**
 
   ```lm2
-  archive\zstd\estimateDStreamSize_fromFrame(src := input_src; srcSize := input_srcSize)
+  archive\zstd\estimateDStreamSize_fromFrame(input_src input_srcSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1167,10 +1215,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   **Result:** : size of the Frame Header,
   or an error code (if srcSize is too small)
 
-  **Call shape:**
+  **Call shape [`ZSTD_frameHeaderSize`](../../docs/core_catalog/bindings/archive.lm2#L11752):**
 
   ```lm2
-  archive\zstd\frameHeaderSize(src := input_src; srcSize := input_srcSize)
+  archive\zstd\frameHeaderSize(input_src input_srcSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1181,7 +1229,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
 - [`archive\getBlockSize`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_6d220f0cceac8118)
 
-  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Call form `ZSTD_getBlockSize`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
   Source: [zstd.h:3283](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3283)
 
@@ -1215,6 +1263,14 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
+  **Call shape [`ZSTD_getFrameContentSize`](../../docs/core_catalog/bindings/archive.lm2#L11710):**
+
+  ```lm2
+  archive\zstd\getFrameContentSize(input_src input_srcSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [zstd.h:179](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L179) · [zstd.h:205](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L205)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_13af5c9a3b508a69).
@@ -1227,10 +1283,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   >0 => `srcSize` is too small, @return value is the wanted `srcSize` amount, `zfhPtr` is not filled,
   or an error code, which can be tested using ZSTD_isError()
 
-  **Call shape:**
+  **Call shape [`ZSTD_getFrameHeader`](../../docs/core_catalog/bindings/archive.lm2#L13155):**
 
   ```lm2
-  archive\zstd\getFrameHeader(zfhPtr := input_zfhPtr; src := input_src; srcSize := input_srcSize)
+  archive\zstd\getFrameHeader(input_zfhPtr input_src input_srcSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1243,10 +1299,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   same as ZSTD_getFrameHeader(), with added capability to select a format (like ZSTD_f_zstd1_magicless)
 
-  **Call shape:**
+  **Call shape [`ZSTD_getFrameHeader_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13172):**
 
   ```lm2
-  archive\zstd\getFrameHeader_advanced(zfhPtr := input_zfhPtr; src := input_src; srcSize := input_srcSize; format := input_format)
+  archive\zstd\getFrameHeader_advanced(input_zfhPtr input_src input_srcSize input_format)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1259,10 +1315,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   tells how much data has been ingested (read from input) consumed (input actually compressed) and produced (output) for current frame. Note : (ingested - consumed) is amount of input data buffered internally, not yet compressed. Aggregates progression inside active worker threads.
 
-  **Call shape:**
+  **Call shape [`ZSTD_getFrameProgression`](../../docs/core_catalog/bindings/archive.lm2#L11393):**
 
   ```lm2
-  archive\zstd\getFrameProgression(cctx := input_cctx)
+  archive\zstd\getFrameProgression(input_cctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1275,7 +1331,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   < insert uncompressed block into `dctx` history. Useful for multi-blocks decompression.
 
-  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Call form `ZSTD_insertBlock`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
   Source: [zstd.h:3289](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3289) · [zstd.h:3289](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3289)
 
@@ -1285,10 +1341,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   Tells if the content of `buffer` starts with a valid Frame Identifier. Note : Frame Identifier is 4 bytes. If `size < 4`, @return will always be 0. Note 2 : Legacy Frame Identifiers are considered valid only if Legacy Support is enabled. Note 3 : Skippable Frame Identifiers are considered valid.
 
-  **Call shape:**
+  **Call shape [`ZSTD_isFrame`](../../docs/core_catalog/bindings/archive.lm2#L11593):**
 
   ```lm2
-  archive\zstd\isFrame(buffer := input_buffer; size := input_size)
+  archive\zstd\isFrame(input_buffer input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1301,10 +1357,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   Tells if the content of `buffer` starts with a valid Frame Identifier for a skippable frame.
 
-  **Call shape:**
+  **Call shape [`ZSTD_isSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L11600):**
 
   ```lm2
-  archive\zstd\isSkippableFrame(buffer := input_buffer; size := input_size)
+  archive\zstd\isSkippableFrame(input_buffer input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1319,10 +1375,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   **Result:** : number of sequences left after merging
 
-  **Call shape:**
+  **Call shape [`ZSTD_mergeBlockDelimiters`](../../docs/core_catalog/bindings/archive.lm2#L13187):**
 
   ```lm2
-  archive\zstd\mergeBlockDelimiters(sequences := input_sequences; seqsSize := input_seqsSize)
+  archive\zstd\mergeBlockDelimiters(input_sequences input_seqsSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1337,10 +1393,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   **Result:** : number of bytes written or a ZSTD error.
 
-  **Call shape:**
+  **Call shape [`ZSTD_readSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L12237):**
 
   ```lm2
-  archive\zstd\readSkippableFrame(dst := input_dst; dstCapacity := input_dstCapacity; magicVariant := input_magicVariant; src := input_src; srcSize := input_srcSize)
+  archive\zstd\readSkippableFrame(input_dst input_dstCapacity input_magicVariant input_src input_srcSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1355,10 +1411,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   **Result:** : number of bytes written or a ZSTD error.
 
-  **Call shape:**
+  **Call shape [`ZSTD_writeSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L12217):**
 
   ```lm2
-  archive\zstd\writeSkippableFrame(dst := input_dst; dstCapacity := input_dstCapacity; src := input_src; srcSize := input_srcSize; magicVariant := input_magicVariant)
+  archive\zstd\writeSkippableFrame(input_dst input_dstCapacity input_src input_srcSize input_magicVariant)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1377,10 +1433,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   former name, kept for compatibility
 
-  **Call shape:**
+  **Call shape [`LZ4F_getErrorCode`](../../docs/core_catalog/bindings/archive.lm2#L2539):**
 
   ```lm2
-  archive\lz4\LZ4F_getErrorCode(functionResult := input_functionResult)
+  archive\lz4\LZ4F_getErrorCode(input_functionResult)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1393,10 +1449,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   < return error code string; for debugging
 
-  **Call shape:**
+  **Call shape [`LZ4F_getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L859):**
 
   ```lm2
-  archive\lz4\LZ4F_getErrorName(code := input_code)
+  archive\lz4\LZ4F_getErrorName(input_code)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1409,10 +1465,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   < tells when a function result is an error code
 
-  **Call shape:**
+  **Call shape [`LZ4F_isError`](../../docs/core_catalog/bindings/archive.lm2#L869):**
 
   ```lm2
-  archive\lz4\LZ4F_isError(code := input_code)
+  archive\lz4\LZ4F_isError(input_code)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1434,10 +1490,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   Context size inspection : v1.11.0+ These functions return the total memory footprint of the provided context.
 
-  **Call shape:**
+  **Call shape [`LZ4F_cctx_size`](../../docs/core_catalog/bindings/archive.lm2#L880):**
 
   ```lm2
-  archive\lz4\LZ4F_cctx_size(cctx := input_cctx)
+  archive\lz4\LZ4F_cctx_size(input_cctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1448,10 +1504,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
 - [`archive\LZ4F_dctx_size`](../../docs/core_catalog/bindings/archive.lm2#L890)
 
-  **Call shape:**
+  **Call shape [`LZ4F_dctx_size`](../../docs/core_catalog/bindings/archive.lm2#L890):**
 
   ```lm2
-  archive\lz4\LZ4F_dctx_size(dctx := input_dctx)
+  archive\lz4\LZ4F_dctx_size(input_dctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1468,7 +1524,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   0 when this library is compiled without multi-threading support (LZ4F_MULTITHREAD),
   otherwise the cap applied to LZ4F_preferences_t.nbWorkers (1024, or 128 on 32-bit systems).
 
-  **Call shape:**
+  **Call shape [`LZ4F_getMaxNbWorkers`](../../docs/core_catalog/bindings/archive.lm2#L2393):**
 
   ```lm2
   archive\lz4\LZ4F_getMaxNbWorkers()
@@ -1482,7 +1538,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
 - [`archive\LZ4F_getVersion`](../../docs/core_catalog/bindings/archive.lm2#L2398)
 
-  **Call shape:**
+  **Call shape [`LZ4F_getVersion`](../../docs/core_catalog/bindings/archive.lm2#L2398):**
 
   ```lm2
   archive\lz4\LZ4F_getVersion()
@@ -1500,10 +1556,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   **Result:** : 0, or an error code (which can be tested with ZSTD_isError()).
 
-  **Call shape:**
+  **Call shape [`ZSTD_CCtxParams_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L11578):**
 
   ```lm2
-  archive\zstd\CCtxParams_getParameter(params := input_params; param := input_param; value := input_value)
+  archive\zstd\CCtxParams_getParameter(input_params input_param input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1516,10 +1572,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   Initializes the compression parameters of cctxParams according to compression level. All other parameters are reset to their default values.
 
-  **Call shape:**
+  **Call shape [`ZSTD_CCtxParams_init`](../../docs/core_catalog/bindings/archive.lm2#L12519):**
 
   ```lm2
-  archive\zstd\CCtxParams_init(cctxParams := input_cctxParams; compressionLevel := input_compressionLevel)
+  archive\zstd\CCtxParams_init(input_cctxParams input_compressionLevel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1543,13 +1599,21 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
           @c.ZSTD_CCtx_params: options c.ZSTD_createCCtxParams()
           if: options = 0
               return: 0
-          c.ZSTD_parameters: parameters c.ZSTD_getParams(3; 0U; 0U)
-          size_t: status archive\zstd\CCtxParams_init_advanced(options; parameters)
+          c.ZSTD_parameters: parameters c.ZSTD_getParams(3 0U 0U)
+          size_t: status archive\zstd\CCtxParams_init_advanced(options parameters)
           c.ZSTD_freeCCtxParams(options)
           return: c.ZSTD_isError(status) = 0
   ```
 
   Written LMX example: creates and releases its own native parameter object and checks the native status. Load the zstd binding with its advanced-API native header profile. This configures parameters only; it does not compress data. Execution: NOT_RUN.
+
+  **Call shape [`ZSTD_CCtxParams_init_advanced`](../../docs/core_catalog/bindings/archive.lm2#L12505):**
+
+  ```lm2
+  archive\zstd\CCtxParams_init_advanced(input_cctxParams input_params)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [zstd.c:23978](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/archives/generated/zstd.c#L23978) · [zstd.h:2468](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2468)
 
@@ -1559,10 +1623,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   Reset params to default values.
 
-  **Call shape:**
+  **Call shape [`ZSTD_CCtxParams_reset`](../../docs/core_catalog/bindings/archive.lm2#L13391):**
 
   ```lm2
-  archive\zstd\CCtxParams_reset(params := input_params)
+  archive\zstd\CCtxParams_reset(input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1578,10 +1642,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   **Result:** : a code representing success or failure (which can be tested with
   ZSTD_isError()).
 
-  **Call shape:**
+  **Call shape [`ZSTD_CCtxParams_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L12486):**
 
   ```lm2
-  archive\zstd\CCtxParams_setParameter(params := input_params; param := input_param; value := input_value)
+  archive\zstd\CCtxParams_setParameter(input_params input_param input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1596,10 +1660,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   **Result:** : 0, or an error code (which can be tested with ZSTD_isError()).
 
-  **Call shape:**
+  **Call shape [`ZSTD_CCtx_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L11561):**
 
   ```lm2
-  archive\zstd\CCtx_getParameter(cctx := input_cctx; param := input_param; value := input_value)
+  archive\zstd\CCtx_getParameter(input_cctx input_param input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1625,10 +1689,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   Note 4 : By default, the prefix is interpreted as raw content (ZSTD_dct_rawContent).
   Use experimental ZSTD_CCtx_refPrefix_advanced() to alter dictionary interpretation.
 
-  **Call shape:**
+  **Call shape [`ZSTD_CCtx_refPrefix`](../../docs/core_catalog/bindings/archive.lm2#L12448):**
 
   ```lm2
-  archive\zstd\CCtx_refPrefix(cctx := input_cctx; prefix := input_prefix; prefixSize := input_prefixSize)
+  archive\zstd\CCtx_refPrefix(input_cctx input_prefix input_prefixSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1641,10 +1705,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   Same as ZSTD_CCtx_refPrefix(), but gives finer control over how to interpret prefix content (automatic ? force raw mode (default) ? full mode only ?)
 
-  **Call shape:**
+  **Call shape [`ZSTD_CCtx_refPrefix_advanced`](../../docs/core_catalog/bindings/archive.lm2#L12388):**
 
   ```lm2
-  archive\zstd\CCtx_refPrefix_advanced(cctx := input_cctx; prefix := input_prefix; prefixSize := input_prefixSize; dictContentType := input_dictContentType)
+  archive\zstd\CCtx_refPrefix_advanced(input_cctx input_prefix input_prefixSize input_dictContentType)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1660,10 +1724,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   **Result:** 0 on success, or an error code (can be checked with ZSTD_isError()).
   On failure, no parameters are updated.
 
-  **Call shape:**
+  **Call shape [`ZSTD_CCtx_setCParams`](../../docs/core_catalog/bindings/archive.lm2#L12287):**
 
   ```lm2
-  archive\zstd\CCtx_setCParams(cctx := input_cctx; cparams := input_cparams)
+  archive\zstd\CCtx_setCParams(input_cctx input_cparams)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1678,10 +1742,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   **Result:** 0 on success, or an error code (can be checked with ZSTD_isError()).
 
-  **Call shape:**
+  **Call shape [`ZSTD_CCtx_setFParams`](../../docs/core_catalog/bindings/archive.lm2#L12301):**
 
   ```lm2
-  archive\zstd\CCtx_setFParams(cctx := input_cctx; fparams := input_fparams)
+  archive\zstd\CCtx_setFParams(input_cctx input_fparams)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1716,6 +1780,14 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
+  **Call shape [`ZSTD_CCtx_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L12271):**
+
+  ```lm2
+  archive\zstd\CCtx_setParameter(input_cctx input_param input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [zstd.h:584](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L584) · [zstd.h:595](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L595)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_93c9693e62b6a194).
@@ -1724,10 +1796,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   Apply a set of ZSTD_CCtx_params to the compression context. This can be done even after compression is started, if nbWorkers==0, this will have no impact until a new compression is started. if nbWorkers>=1, new parameters will be picked up at next job, with a few restrictions (windowLog, pledgedSrcSize, nbWorkers, jobSize, and overlapLog are not updated).
 
-  **Call shape:**
+  **Call shape [`ZSTD_CCtx_setParametersUsingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L12330):**
 
   ```lm2
-  archive\zstd\CCtx_setParametersUsingCCtxParams(cctx := input_cctx; params := input_params)
+  archive\zstd\CCtx_setParametersUsingCCtxParams(input_cctx input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1742,10 +1814,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   **Result:** 0 on success, or an error code (can be checked with ZSTD_isError()).
 
-  **Call shape:**
+  **Call shape [`ZSTD_CCtx_setParams`](../../docs/core_catalog/bindings/archive.lm2#L12315):**
 
   ```lm2
-  archive\zstd\CCtx_setParams(cctx := input_cctx; params := input_params)
+  archive\zstd\CCtx_setParams(input_cctx input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1760,10 +1832,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   **Result:** : 0, or an error code (which can be tested with ZSTD_isError()).
 
-  **Call shape:**
+  **Call shape [`ZSTD_DCtx_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L12863):**
 
   ```lm2
-  archive\zstd\DCtx_getParameter(dctx := input_dctx; param := input_param; value := input_value)
+  archive\zstd\DCtx_getParameter(input_dctx input_param input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1790,10 +1862,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   Note 4 : Referencing a raw content prefix has almost no cpu nor memory cost.
   A full dictionary is more costly, as it requires building tables.
 
-  **Call shape:**
+  **Call shape [`ZSTD_DCtx_refPrefix`](../../docs/core_catalog/bindings/archive.lm2#L12991):**
 
   ```lm2
-  archive\zstd\DCtx_refPrefix(dctx := input_dctx; prefix := input_prefix; prefixSize := input_prefixSize)
+  archive\zstd\DCtx_refPrefix(input_dctx input_prefix input_prefixSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1806,10 +1878,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   Same as ZSTD_DCtx_refPrefix(), but gives finer control over how to interpret prefix content (automatic ? force raw mode (default) ? full mode only ?). The prefix has the same single-use lifetime and reset behavior described by ZSTD_DCtx_refPrefix().
 
-  **Call shape:**
+  **Call shape [`ZSTD_DCtx_refPrefix_advanced`](../../docs/core_catalog/bindings/archive.lm2#L12905):**
 
   ```lm2
-  archive\zstd\DCtx_refPrefix_advanced(dctx := input_dctx; prefix := input_prefix; prefixSize := input_prefixSize; dictContentType := input_dictContentType)
+  archive\zstd\DCtx_refPrefix_advanced(input_dctx input_prefix input_prefixSize input_dictContentType)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1820,7 +1892,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
 - [`archive\DCtx_setFormat`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_d3c29a0d00eaf687)
 
-  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Call form `ZSTD_DCtx_setFormat`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
   Source: [zstd.h:2677](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2677)
 
@@ -1832,10 +1904,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   **Result:** : 0, or an error code (which can be tested using ZSTD_isError()).
 
-  **Call shape:**
+  **Call shape [`ZSTD_DCtx_setMaxWindowSize`](../../docs/core_catalog/bindings/archive.lm2#L13112):**
 
   ```lm2
-  archive\zstd\DCtx_setMaxWindowSize(dctx := input_dctx; maxWindowSize := input_maxWindowSize)
+  archive\zstd\DCtx_setMaxWindowSize(input_dctx input_maxWindowSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1850,10 +1922,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   **Result:** : 0, or an error code (which can be tested using ZSTD_isError()).
 
-  **Call shape:**
+  **Call shape [`ZSTD_DCtx_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L12847):**
 
   ```lm2
-  archive\zstd\DCtx_setParameter(dctx := input_dctx; param := input_param; value := input_value)
+  archive\zstd\DCtx_setParameter(input_dctx input_param input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1866,10 +1938,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   optimize params for a given `srcSize` and `dictSize`. `srcSize` can be unknown, in which case use ZSTD_CONTENTSIZE_UNKNOWN. `dictSize` must be `0` when there is no dictionary. cPar can be invalid : all parameters will be clamped within valid range in the @return struct. This function never fails (wide contract)
 
-  **Call shape:**
+  **Call shape [`ZSTD_adjustCParams`](../../docs/core_catalog/bindings/archive.lm2#L11545):**
 
   ```lm2
-  archive\zstd\adjustCParams(cPar := input_cPar; srcSize := input_srcSize; dictSize := input_dictSize)
+  archive\zstd\adjustCParams(input_cPar input_srcSize input_dictSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1886,10 +1958,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   - an error status field, which must be tested using ZSTD_isError()
   - lower and upper bounds, both inclusive
 
-  **Call shape:**
+  **Call shape [`ZSTD_cParam_getBounds`](../../docs/core_catalog/bindings/archive.lm2#L11303):**
 
   ```lm2
-  archive\zstd\cParam_getBounds(cParam := input_cParam)
+  archive\zstd\cParam_getBounds(input_cParam)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1904,10 +1976,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   **Result:** 0 on success, or an error code (can be checked with ZSTD_isError())
 
-  **Call shape:**
+  **Call shape [`ZSTD_checkCParams`](../../docs/core_catalog/bindings/archive.lm2#L11329):**
 
   ```lm2
-  archive\zstd\checkCParams(params := input_params)
+  archive\zstd\checkCParams(input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1920,7 +1992,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   ZSTD_CCtx_params : Quick howto : - ZSTD_createCCtxParams() : Create a ZSTD_CCtx_params structure - ZSTD_CCtxParams_setParameter() : Push parameters one by one into an existing ZSTD_CCtx_params structure. This is similar to ZSTD_CCtx_setParameter(). - ZSTD_CCtx_setParametersUsingCCtxParams() : Apply parameters to an existing CCtx. These parameters will be applied to all subsequent frames. - ZSTD_compressStream2() : Do compression using the CCtx. - ZSTD_freeCCtxParams() : Free the memory, accept NULL pointer.
 
-  **Call shape:**
+  **Call shape [`ZSTD_createCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L13289):**
 
   ```lm2
   archive\zstd\createCCtxParams()
@@ -1940,10 +2012,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   - an error status field, which must be tested using ZSTD_isError()
   - both lower and upper bounds, inclusive
 
-  **Call shape:**
+  **Call shape [`ZSTD_dParam_getBounds`](../../docs/core_catalog/bindings/archive.lm2#L11380):**
 
   ```lm2
-  archive\zstd\dParam_getBounds(dParam := input_dParam)
+  archive\zstd\dParam_getBounds(input_dParam)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1954,10 +2026,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
 - [`archive\estimateCCtxSize_usingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L11414)
 
-  **Call shape:**
+  **Call shape [`ZSTD_estimateCCtxSize_usingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L11414):**
 
   ```lm2
-  archive\zstd\estimateCCtxSize_usingCCtxParams(params := input_params)
+  archive\zstd\estimateCCtxSize_usingCCtxParams(input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1968,10 +2040,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
 - [`archive\estimateCCtxSize_usingCParams`](../../docs/core_catalog/bindings/archive.lm2#L11313)
 
-  **Call shape:**
+  **Call shape [`ZSTD_estimateCCtxSize_usingCParams`](../../docs/core_catalog/bindings/archive.lm2#L11313):**
 
   ```lm2
-  archive\zstd\estimateCCtxSize_usingCParams(cParams := input_cParams)
+  archive\zstd\estimateCCtxSize_usingCParams(input_cParams)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1982,10 +2054,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
 - [`archive\estimateCStreamSize_usingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L11419)
 
-  **Call shape:**
+  **Call shape [`ZSTD_estimateCStreamSize_usingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L11419):**
 
   ```lm2
-  archive\zstd\estimateCStreamSize_usingCCtxParams(params := input_params)
+  archive\zstd\estimateCStreamSize_usingCCtxParams(input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1996,10 +2068,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
 - [`archive\estimateCStreamSize_usingCParams`](../../docs/core_catalog/bindings/archive.lm2#L11318)
 
-  **Call shape:**
+  **Call shape [`ZSTD_estimateCStreamSize_usingCParams`](../../docs/core_catalog/bindings/archive.lm2#L11318):**
 
   ```lm2
-  archive\zstd\estimateCStreamSize_usingCParams(cParams := input_cParams)
+  archive\zstd\estimateCStreamSize_usingCParams(input_cParams)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2012,10 +2084,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   accept NULL pointer
 
-  **Call shape:**
+  **Call shape [`ZSTD_freeCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L13397):**
 
   ```lm2
-  archive\zstd\freeCCtxParams(params := input_params)
+  archive\zstd\freeCCtxParams(input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2029,10 +2101,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   **Result:** ZSTD_compressionParameters structure for a selected compression level and estimated srcSize.
   `estimatedSrcSize` value is optional, select 0 if not known
 
-  **Call shape:**
+  **Call shape [`ZSTD_getCParams`](../../docs/core_catalog/bindings/archive.lm2#L11870):**
 
   ```lm2
-  archive\zstd\getCParams(compressionLevel := input_compressionLevel; estimatedSrcSize := input_estimatedSrcSize; dictSize := input_dictSize)
+  archive\zstd\getCParams(input_compressionLevel input_estimatedSrcSize input_dictSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2045,10 +2117,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   same as ZSTD_getCParams(), but @return a full `ZSTD_parameters` object instead of sub-component `ZSTD_compressionParameters`. All fields of `ZSTD_frameParameters` are set to default : contentSize=1, checksum=0, noDictID=0
 
-  **Call shape:**
+  **Call shape [`ZSTD_getParams`](../../docs/core_catalog/bindings/archive.lm2#L11886):**
 
   ```lm2
-  archive\zstd\getParams(compressionLevel := input_compressionLevel; estimatedSrcSize := input_estimatedSrcSize; dictSize := input_dictSize)
+  archive\zstd\getParams(input_compressionLevel input_estimatedSrcSize input_dictSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2061,10 +2133,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   Set the internal buffer size used by this library's functions for file to size. The default buffer size is 8192 bytes. This function must be called after gzopen() or gzdopen(), and before any other calls that read or write the file. The buffer memory allocation is always deferred to the first read or write. Three times that size in buffer space is allocated. A larger buffer size of, for example, 64K or 128K bytes will noticeably increase the speed of decompression (reading).
 
-  **Call shape:**
+  **Call shape [`gzsetparams`](../../docs/core_catalog/bindings/archive.lm2#L10336):**
 
   ```lm2
-  archive\zlib\gzsetparams(file := input_file; level := input_level; strategy := input_strategy)
+  archive\zlib\gzsetparams(input_file input_level input_strategy)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

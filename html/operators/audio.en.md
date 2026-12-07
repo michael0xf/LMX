@@ -62,10 +62,10 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   Helper for initializing a wave file for writing using stdio.
 
-  **Call shape:**
+  **Call shape [`drwav_init_file_write`](../../docs/core_catalog/bindings/audio.lm2#L3019):**
 
   ```lm2
-  audio\dr_wav\drwav_init_file_write(pWav := input_pWav; filename := input_filename; pFormat := input_pFormat; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_init_file_write(input_pWav input_filename input_pFormat input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -76,10 +76,10 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
 - [`audio\drwav_init_file_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L3002)
 
-  **Call shape:**
+  **Call shape [`drwav_init_file_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L3002):**
 
   ```lm2
-  audio\dr_wav\drwav_init_file_write_sequential(pWav := input_pWav; filename := input_filename; pFormat := input_pFormat; totalSampleCount := input_totalSampleCount; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_init_file_write_sequential(input_pWav input_filename input_pFormat input_totalSampleCount input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -90,10 +90,10 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
 - [`audio\drwav_init_file_write_sequential_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L2985)
 
-  **Call shape:**
+  **Call shape [`drwav_init_file_write_sequential_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L2985):**
 
   ```lm2
-  audio\dr_wav\drwav_init_file_write_sequential_pcm_frames(pWav := input_pWav; filename := input_filename; pFormat := input_pFormat; totalPCMFrameCount := input_totalPCMFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_init_file_write_sequential_pcm_frames(input_pWav input_filename input_pFormat input_totalPCMFrameCount input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -104,10 +104,10 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
 - [`audio\drwav_init_file_write_sequential_pcm_frames_w`](../../docs/core_catalog/bindings/audio.lm2#L3228)
 
-  **Call shape:**
+  **Call shape [`drwav_init_file_write_sequential_pcm_frames_w`](../../docs/core_catalog/bindings/audio.lm2#L3228):**
 
   ```lm2
-  audio\dr_wav\drwav_init_file_write_sequential_pcm_frames_w(pWav := input_pWav; filename := input_filename; pFormat := input_pFormat; totalPCMFrameCount := input_totalPCMFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_init_file_write_sequential_pcm_frames_w(input_pWav input_filename input_pFormat input_totalPCMFrameCount input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -118,10 +118,10 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
 - [`audio\drwav_init_file_write_sequential_w`](../../docs/core_catalog/bindings/audio.lm2#L3245)
 
-  **Call shape:**
+  **Call shape [`drwav_init_file_write_sequential_w`](../../docs/core_catalog/bindings/audio.lm2#L3245):**
 
   ```lm2
-  audio\dr_wav\drwav_init_file_write_sequential_w(pWav := input_pWav; filename := input_filename; pFormat := input_pFormat; totalSampleCount := input_totalSampleCount; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_init_file_write_sequential_w(input_pWav input_filename input_pFormat input_totalSampleCount input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -132,10 +132,10 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
 - [`audio\drwav_init_file_write_w`](../../docs/core_catalog/bindings/audio.lm2#L3261)
 
-  **Call shape:**
+  **Call shape [`drwav_init_file_write_w`](../../docs/core_catalog/bindings/audio.lm2#L3261):**
 
   ```lm2
-  audio\dr_wav\drwav_init_file_write_w(pWav := input_pWav; filename := input_filename; pFormat := input_pFormat; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_init_file_write_w(input_pWav input_filename input_pFormat input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -148,10 +148,10 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   Helper for initializing a writer which outputs data to a memory buffer.
 
-  **Call shape:**
+  **Call shape [`drwav_init_memory_write`](../../docs/core_catalog/bindings/audio.lm2#L3467):**
 
   ```lm2
-  audio\dr_wav\drwav_init_memory_write(pWav := input_pWav; ppData := input_ppData; pDataSize := input_pDataSize; pFormat := input_pFormat; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_init_memory_write(input_pWav input_ppData input_pDataSize input_pFormat input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -162,10 +162,10 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
 - [`audio\drwav_init_memory_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L3506)
 
-  **Call shape:**
+  **Call shape [`drwav_init_memory_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L3506):**
 
   ```lm2
-  audio\dr_wav\drwav_init_memory_write_sequential(pWav := input_pWav; ppData := input_ppData; pDataSize := input_pDataSize; pFormat := input_pFormat; totalSampleCount := input_totalSampleCount; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_init_memory_write_sequential(input_pWav input_ppData input_pDataSize input_pFormat input_totalSampleCount input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -176,10 +176,10 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
 - [`audio\drwav_init_memory_write_sequential_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3487)
 
-  **Call shape:**
+  **Call shape [`drwav_init_memory_write_sequential_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3487):**
 
   ```lm2
-  audio\dr_wav\drwav_init_memory_write_sequential_pcm_frames(pWav := input_pWav; ppData := input_ppData; pDataSize := input_pDataSize; pFormat := input_pFormat; totalPCMFrameCount := input_totalPCMFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_init_memory_write_sequential_pcm_frames(input_pWav input_ppData input_pDataSize input_pFormat input_totalPCMFrameCount input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -192,10 +192,10 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   Initializes a pre-allocated drwav object for writing.
 
-  **Call shape:**
+  **Call shape [`drwav_init_write`](../../docs/core_catalog/bindings/audio.lm2#L3103):**
 
   ```lm2
-  audio\dr_wav\drwav_init_write(pWav := input_pWav; pFormat := input_pFormat; onWrite := input_onWrite; onSeek := input_onSeek; pUserData := input_pUserData; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_init_write(input_pWav input_pFormat input_onWrite input_onSeek input_pUserData input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -206,10 +206,10 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
 - [`audio\drwav_init_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L3082)
 
-  **Call shape:**
+  **Call shape [`drwav_init_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L3082):**
 
   ```lm2
-  audio\dr_wav\drwav_init_write_sequential(pWav := input_pWav; pFormat := input_pFormat; totalSampleCount := input_totalSampleCount; onWrite := input_onWrite; pUserData := input_pUserData; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_init_write_sequential(input_pWav input_pFormat input_totalSampleCount input_onWrite input_pUserData input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -220,10 +220,10 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
 - [`audio\drwav_init_write_sequential_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3063)
 
-  **Call shape:**
+  **Call shape [`drwav_init_write_sequential_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3063):**
 
   ```lm2
-  audio\dr_wav\drwav_init_write_sequential_pcm_frames(pWav := input_pWav; pFormat := input_pFormat; totalPCMFrameCount := input_totalPCMFrameCount; onWrite := input_onWrite; pUserData := input_pUserData; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_init_write_sequential_pcm_frames(input_pWav input_pFormat input_totalPCMFrameCount input_onWrite input_pUserData input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -234,10 +234,10 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
 - [`audio\drwav_init_write_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3043)
 
-  **Call shape:**
+  **Call shape [`drwav_init_write_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3043):**
 
   ```lm2
-  audio\dr_wav\drwav_init_write_with_metadata(pWav := input_pWav; pFormat := input_pFormat; onWrite := input_onWrite; onSeek := input_onSeek; pUserData := input_pUserData; pAllocationCallbacks := input_pAllocationCallbacks; pMetadata := input_pMetadata; metadataCount := input_metadataCount)
+  audio\dr_wav\drwav_init_write_with_metadata(input_pWav input_pFormat input_onWrite input_onSeek input_pUserData input_pAllocationCallbacks input_pMetadata input_metadataCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -250,10 +250,10 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   Utility function to determine the target size of the entire data to be written (including all headers and chunks).
 
-  **Call shape:**
+  **Call shape [`drwav_target_write_size_bytes`](../../docs/core_catalog/bindings/audio.lm2#L2553):**
 
   ```lm2
-  audio\dr_wav\drwav_target_write_size_bytes(pFormat := input_pFormat; totalFrameCount := input_totalFrameCount; pMetadata := input_pMetadata; metadataCount := input_metadataCount)
+  audio\dr_wav\drwav_target_write_size_bytes(input_pFormat input_totalFrameCount input_pMetadata input_metadataCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -266,10 +266,10 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   Writes PCM frames.
 
-  **Call shape:**
+  **Call shape [`drwav_write_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L2786):**
 
   ```lm2
-  audio\dr_wav\drwav_write_pcm_frames(pWav := input_pWav; framesToWrite := input_framesToWrite; pData := input_pData)
+  audio\dr_wav\drwav_write_pcm_frames(input_pWav input_framesToWrite input_pData)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -280,10 +280,10 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
 - [`audio\drwav_write_pcm_frames_be`](../../docs/core_catalog/bindings/audio.lm2#L2793)
 
-  **Call shape:**
+  **Call shape [`drwav_write_pcm_frames_be`](../../docs/core_catalog/bindings/audio.lm2#L2793):**
 
   ```lm2
-  audio\dr_wav\drwav_write_pcm_frames_be(pWav := input_pWav; framesToWrite := input_framesToWrite; pData := input_pData)
+  audio\dr_wav\drwav_write_pcm_frames_be(input_pWav input_framesToWrite input_pData)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -294,10 +294,10 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
 - [`audio\drwav_write_pcm_frames_le`](../../docs/core_catalog/bindings/audio.lm2#L2800)
 
-  **Call shape:**
+  **Call shape [`drwav_write_pcm_frames_le`](../../docs/core_catalog/bindings/audio.lm2#L2800):**
 
   ```lm2
-  audio\dr_wav\drwav_write_pcm_frames_le(pWav := input_pWav; framesToWrite := input_framesToWrite; pData := input_pData)
+  audio\dr_wav\drwav_write_pcm_frames_le(input_pWav input_framesToWrite input_pData)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -310,10 +310,10 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   Writes raw audio data.
 
-  **Call shape:**
+  **Call shape [`drwav_write_raw`](../../docs/core_catalog/bindings/audio.lm2#L3521):**
 
   ```lm2
-  audio\dr_wav\drwav_write_raw(pWav := input_pWav; bytesToWrite := input_bytesToWrite; pData := input_pData)
+  audio\dr_wav\drwav_write_raw(input_pWav input_bytesToWrite input_pData)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -326,10 +326,10 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   public domain Simple, Minimalistic MPEG Layer 1 decoder - http://jonolick.com
 
-  **Call shape:**
+  **Call shape [`jo_read_mp1`](../../docs/core_catalog/bindings/audio.lm2#L37144):**
 
   ```lm2
-  audio\jo_mp1\jo_read_mp1(input := input_input; inputSize := input_inputSize; output := input_output; outputSize := input_outputSize; hz := input_hz; channels := input_channels)
+  audio\jo_mp1\jo_read_mp1(input_input input_inputSize input_output input_outputSize input_hz input_channels)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -360,16 +360,24 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Устройство ввода; программа пишет WAV по указанному имени.; Интерактивный запуск; аудиоустройства при отборе не открывались.
 
+  **Call shape [`ma_encoder_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40644):**
+
+  ```lm2
+  audio\miniaudio\ma_encoder_config_init(input_encodingFormat input_format input_channels input_sampleRate)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [miniaudio.h:10152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10152) · [simple_capture.c:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/miniaudio/examples/simple_capture.c#L36)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_c462d4b4d607406a).
 
 - [`audio\ma_encoder_init`](../../docs/core_catalog/bindings/audio.lm2#L40628)
 
-  **Call shape:**
+  **Call shape [`ma_encoder_init`](../../docs/core_catalog/bindings/audio.lm2#L40628):**
 
   ```lm2
-  audio\miniaudio\ma_encoder_init(onWrite := input_onWrite; onSeek := input_onSeek; pUserData := input_pUserData; pConfig := input_pConfig; pEncoder := input_pEncoder)
+  audio\miniaudio\ma_encoder_init(input_onWrite input_onSeek input_pUserData input_pConfig input_pEncoder)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -400,16 +408,24 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Устройство ввода; программа пишет WAV по указанному имени.; Интерактивный запуск; аудиоустройства при отборе не открывались.
 
+  **Call shape [`ma_encoder_init_file`](../../docs/core_catalog/bindings/audio.lm2#L38396):**
+
+  ```lm2
+  audio\miniaudio\ma_encoder_init_file(input_pFilePath input_pConfig input_pEncoder)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [miniaudio.h:10177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10177) · [simple_capture.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/miniaudio/examples/simple_capture.c#L38)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_4660b8065af5f0f4).
 
 - [`audio\ma_encoder_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L40578)
 
-  **Call shape:**
+  **Call shape [`ma_encoder_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L40578):**
 
   ```lm2
-  audio\miniaudio\ma_encoder_init_file_w(pFilePath := input_pFilePath; pConfig := input_pConfig; pEncoder := input_pEncoder)
+  audio\miniaudio\ma_encoder_init_file_w(input_pFilePath input_pConfig input_pEncoder)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -420,10 +436,10 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
 - [`audio\ma_encoder_init_vfs`](../../docs/core_catalog/bindings/audio.lm2#L46643)
 
-  **Call shape:**
+  **Call shape [`ma_encoder_init_vfs`](../../docs/core_catalog/bindings/audio.lm2#L46643):**
 
   ```lm2
-  audio\miniaudio\ma_encoder_init_vfs(pVFS := input_pVFS; pFilePath := input_pFilePath; pConfig := input_pConfig; pEncoder := input_pEncoder)
+  audio\miniaudio\ma_encoder_init_vfs(input_pVFS input_pFilePath input_pConfig input_pEncoder)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -434,10 +450,10 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
 - [`audio\ma_encoder_init_vfs_w`](../../docs/core_catalog/bindings/audio.lm2#L46745)
 
-  **Call shape:**
+  **Call shape [`ma_encoder_init_vfs_w`](../../docs/core_catalog/bindings/audio.lm2#L46745):**
 
   ```lm2
-  audio\miniaudio\ma_encoder_init_vfs_w(pVFS := input_pVFS; pFilePath := input_pFilePath; pConfig := input_pConfig; pEncoder := input_pEncoder)
+  audio\miniaudio\ma_encoder_init_vfs_w(input_pVFS input_pFilePath input_pConfig input_pEncoder)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -463,6 +479,14 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Устройство ввода; программа пишет WAV по указанному имени.; Интерактивный запуск; аудиоустройства при отборе не открывались.
+
+  **Call shape [`ma_encoder_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47516):**
+
+  ```lm2
+  audio\miniaudio\ma_encoder_uninit(input_pEncoder)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [miniaudio.h:10179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10179) · [simple_capture.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/miniaudio/examples/simple_capture.c#L67)
 
@@ -490,6 +514,14 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Устройство ввода; программа пишет WAV по указанному имени.; Интерактивный запуск; аудиоустройства при отборе не открывались.
 
+  **Call shape [`ma_encoder_write_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L42931):**
+
+  ```lm2
+  audio\miniaudio\ma_encoder_write_pcm_frames(input_pEncoder input_pFramesIn input_frameCount input_pFramesWritten)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [miniaudio.h:10180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10180) · [simple_capture.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/miniaudio/examples/simple_capture.c#L18)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_dcd35321e2d25b42).
@@ -498,10 +530,10 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   Does not copy. Increments the reference count if already exists and returns MA_SUCCESS.
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_register_encoded_data`](../../docs/core_catalog/bindings/audio.lm2#L44971):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_register_encoded_data(pResourceManager := input_pResourceManager; pName := input_pName; pData := input_pData; sizeInBytes := input_sizeInBytes)
+  audio\miniaudio\ma_resource_manager_register_encoded_data(input_pResourceManager input_pName input_pData input_sizeInBytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -512,10 +544,10 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
 - [`audio\ma_resource_manager_register_encoded_data_w`](../../docs/core_catalog/bindings/audio.lm2#L45204)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_register_encoded_data_w`](../../docs/core_catalog/bindings/audio.lm2#L45204):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_register_encoded_data_w(pResourceManager := input_pResourceManager; pName := input_pName; pData := input_pData; sizeInBytes := input_sizeInBytes)
+  audio\miniaudio\ma_resource_manager_register_encoded_data_w(input_pResourceManager input_pName input_pData input_sizeInBytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -542,7 +574,7 @@ Examples:
         @int: channels
         return: c.bool
         run:
-            return: audio\jo_read_mp1(input := input; inputSize := inputSize; output := output; outputSize := outputSize; hz := hz; channels := channels)
+            return: audio\jo_read_mp1(input inputSize output outputSize hz channels)
 ```
 
 Native inputs of this example:
@@ -584,10 +616,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_linear_resampler_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40797)
 
-  **Call shape:**
+  **Call shape [`ma_linear_resampler_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40797):**
 
   ```lm2
-  audio\miniaudio\ma_linear_resampler_config_init(format := input_format; channels := input_channels; sampleRateIn := input_sampleRateIn; sampleRateOut := input_sampleRateOut)
+  audio\miniaudio\ma_linear_resampler_config_init(input_format input_channels input_sampleRateIn input_sampleRateOut)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -598,10 +630,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_linear_resampler_get_expected_output_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L39569)
 
-  **Call shape:**
+  **Call shape [`ma_linear_resampler_get_expected_output_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L39569):**
 
   ```lm2
-  audio\miniaudio\ma_linear_resampler_get_expected_output_frame_count(pResampler := input_pResampler; inputFrameCount := input_inputFrameCount; pOutputFrameCount := input_pOutputFrameCount)
+  audio\miniaudio\ma_linear_resampler_get_expected_output_frame_count(input_pResampler input_inputFrameCount input_pOutputFrameCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -612,10 +644,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_linear_resampler_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L39622)
 
-  **Call shape:**
+  **Call shape [`ma_linear_resampler_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L39622):**
 
   ```lm2
-  audio\miniaudio\ma_linear_resampler_get_heap_size(pConfig := input_pConfig; pHeapSizeInBytes := input_pHeapSizeInBytes)
+  audio\miniaudio\ma_linear_resampler_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -626,10 +658,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_linear_resampler_get_input_latency`](../../docs/core_catalog/bindings/audio.lm2#L37428)
 
-  **Call shape:**
+  **Call shape [`ma_linear_resampler_get_input_latency`](../../docs/core_catalog/bindings/audio.lm2#L37428):**
 
   ```lm2
-  audio\miniaudio\ma_linear_resampler_get_input_latency(pResampler := input_pResampler)
+  audio\miniaudio\ma_linear_resampler_get_input_latency(input_pResampler)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -640,10 +672,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_linear_resampler_get_output_latency`](../../docs/core_catalog/bindings/audio.lm2#L37433)
 
-  **Call shape:**
+  **Call shape [`ma_linear_resampler_get_output_latency`](../../docs/core_catalog/bindings/audio.lm2#L37433):**
 
   ```lm2
-  audio\miniaudio\ma_linear_resampler_get_output_latency(pResampler := input_pResampler)
+  audio\miniaudio\ma_linear_resampler_get_output_latency(input_pResampler)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -654,10 +686,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_linear_resampler_get_required_input_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L39582)
 
-  **Call shape:**
+  **Call shape [`ma_linear_resampler_get_required_input_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L39582):**
 
   ```lm2
-  audio\miniaudio\ma_linear_resampler_get_required_input_frame_count(pResampler := input_pResampler; outputFrameCount := input_outputFrameCount; pInputFrameCount := input_pInputFrameCount)
+  audio\miniaudio\ma_linear_resampler_get_required_input_frame_count(input_pResampler input_outputFrameCount input_pInputFrameCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -668,10 +700,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_linear_resampler_init`](../../docs/core_catalog/bindings/audio.lm2#L39596)
 
-  **Call shape:**
+  **Call shape [`ma_linear_resampler_init`](../../docs/core_catalog/bindings/audio.lm2#L39596):**
 
   ```lm2
-  audio\miniaudio\ma_linear_resampler_init(pConfig := input_pConfig; pAllocationCallbacks := input_pAllocationCallbacks; pResampler := input_pResampler)
+  audio\miniaudio\ma_linear_resampler_init(input_pConfig input_pAllocationCallbacks input_pResampler)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -682,10 +714,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_linear_resampler_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L39610)
 
-  **Call shape:**
+  **Call shape [`ma_linear_resampler_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L39610):**
 
   ```lm2
-  audio\miniaudio\ma_linear_resampler_init_preallocated(pConfig := input_pConfig; pHeap := input_pHeap; pResampler := input_pResampler)
+  audio\miniaudio\ma_linear_resampler_init_preallocated(input_pConfig input_pHeap input_pResampler)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -696,10 +728,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_linear_resampler_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L43725)
 
-  **Call shape:**
+  **Call shape [`ma_linear_resampler_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L43725):**
 
   ```lm2
-  audio\miniaudio\ma_linear_resampler_process_pcm_frames(pResampler := input_pResampler; pFramesIn := input_pFramesIn; pFrameCountIn := input_pFrameCountIn; pFramesOut := input_pFramesOut; pFrameCountOut := input_pFrameCountOut)
+  audio\miniaudio\ma_linear_resampler_process_pcm_frames(input_pResampler input_pFramesIn input_pFrameCountIn input_pFramesOut input_pFrameCountOut)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -710,10 +742,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_linear_resampler_reset`](../../docs/core_catalog/bindings/audio.lm2#L47706)
 
-  **Call shape:**
+  **Call shape [`ma_linear_resampler_reset`](../../docs/core_catalog/bindings/audio.lm2#L47706):**
 
   ```lm2
-  audio\miniaudio\ma_linear_resampler_reset(pResampler := input_pResampler)
+  audio\miniaudio\ma_linear_resampler_reset(input_pResampler)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -724,10 +756,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_linear_resampler_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L43739)
 
-  **Call shape:**
+  **Call shape [`ma_linear_resampler_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L43739):**
 
   ```lm2
-  audio\miniaudio\ma_linear_resampler_set_rate(pResampler := input_pResampler; sampleRateIn := input_sampleRateIn; sampleRateOut := input_sampleRateOut)
+  audio\miniaudio\ma_linear_resampler_set_rate(input_pResampler input_sampleRateIn input_sampleRateOut)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -738,10 +770,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_linear_resampler_set_rate_ratio`](../../docs/core_catalog/bindings/audio.lm2#L43751)
 
-  **Call shape:**
+  **Call shape [`ma_linear_resampler_set_rate_ratio`](../../docs/core_catalog/bindings/audio.lm2#L43751):**
 
   ```lm2
-  audio\miniaudio\ma_linear_resampler_set_rate_ratio(pResampler := input_pResampler; ratioInOut := input_ratioInOut)
+  audio\miniaudio\ma_linear_resampler_set_rate_ratio(input_pResampler input_ratioInOut)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -752,10 +784,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_linear_resampler_uninit`](../../docs/core_catalog/bindings/audio.lm2#L43707)
 
-  **Call shape:**
+  **Call shape [`ma_linear_resampler_uninit`](../../docs/core_catalog/bindings/audio.lm2#L43707):**
 
   ```lm2
-  audio\miniaudio\ma_linear_resampler_uninit(pResampler := input_pResampler; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_linear_resampler_uninit(input_pResampler input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -766,10 +798,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_resampler_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40815)
 
-  **Call shape:**
+  **Call shape [`ma_resampler_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40815):**
 
   ```lm2
-  audio\miniaudio\ma_resampler_config_init(format := input_format; channels := input_channels; sampleRateIn := input_sampleRateIn; sampleRateOut := input_sampleRateOut; algorithm := input_algorithm)
+  audio\miniaudio\ma_resampler_config_init(input_format input_channels input_sampleRateIn input_sampleRateOut input_algorithm)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -782,10 +814,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   Calculates the number of whole output frames that would be output after fully reading and consuming the specified number of input frames.
 
-  **Call shape:**
+  **Call shape [`ma_resampler_get_expected_output_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L40201):**
 
   ```lm2
-  audio\miniaudio\ma_resampler_get_expected_output_frame_count(pResampler := input_pResampler; inputFrameCount := input_inputFrameCount; pOutputFrameCount := input_pOutputFrameCount)
+  audio\miniaudio\ma_resampler_get_expected_output_frame_count(input_pResampler input_inputFrameCount input_pOutputFrameCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -796,10 +828,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_resampler_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L40185)
 
-  **Call shape:**
+  **Call shape [`ma_resampler_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L40185):**
 
   ```lm2
-  audio\miniaudio\ma_resampler_get_heap_size(pConfig := input_pConfig; pHeapSizeInBytes := input_pHeapSizeInBytes)
+  audio\miniaudio\ma_resampler_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -812,10 +844,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   Retrieves the latency introduced by the resampler in input frames.
 
-  **Call shape:**
+  **Call shape [`ma_resampler_get_input_latency`](../../docs/core_catalog/bindings/audio.lm2#L37613):**
 
   ```lm2
-  audio\miniaudio\ma_resampler_get_input_latency(pResampler := input_pResampler)
+  audio\miniaudio\ma_resampler_get_input_latency(input_pResampler)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -828,10 +860,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   Retrieves the latency introduced by the resampler in output frames.
 
-  **Call shape:**
+  **Call shape [`ma_resampler_get_output_latency`](../../docs/core_catalog/bindings/audio.lm2#L37619):**
 
   ```lm2
-  audio\miniaudio\ma_resampler_get_output_latency(pResampler := input_pResampler)
+  audio\miniaudio\ma_resampler_get_output_latency(input_pResampler)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -844,10 +876,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   Calculates the number of whole input frames that would need to be read from the client in order to output the specified number of output frames.
 
-  **Call shape:**
+  **Call shape [`ma_resampler_get_required_input_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L40216):**
 
   ```lm2
-  audio\miniaudio\ma_resampler_get_required_input_frame_count(pResampler := input_pResampler; outputFrameCount := input_outputFrameCount; pInputFrameCount := input_pInputFrameCount)
+  audio\miniaudio\ma_resampler_get_required_input_frame_count(input_pResampler input_outputFrameCount input_pInputFrameCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -860,10 +892,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   Initializes a new resampler object from a config.
 
-  **Call shape:**
+  **Call shape [`ma_resampler_init`](../../docs/core_catalog/bindings/audio.lm2#L40173):**
 
   ```lm2
-  audio\miniaudio\ma_resampler_init(pConfig := input_pConfig; pAllocationCallbacks := input_pAllocationCallbacks; pResampler := input_pResampler)
+  audio\miniaudio\ma_resampler_init(input_pConfig input_pAllocationCallbacks input_pResampler)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -874,10 +906,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_resampler_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L40158)
 
-  **Call shape:**
+  **Call shape [`ma_resampler_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L40158):**
 
   ```lm2
-  audio\miniaudio\ma_resampler_init_preallocated(pConfig := input_pConfig; pHeap := input_pHeap; pResampler := input_pResampler)
+  audio\miniaudio\ma_resampler_init_preallocated(input_pConfig input_pHeap input_pResampler)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -890,10 +922,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   Converts the given input data.
 
-  **Call shape:**
+  **Call shape [`ma_resampler_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44870):**
 
   ```lm2
-  audio\miniaudio\ma_resampler_process_pcm_frames(pResampler := input_pResampler; pFramesIn := input_pFramesIn; pFrameCountIn := input_pFrameCountIn; pFramesOut := input_pFramesOut; pFrameCountOut := input_pFrameCountOut)
+  audio\miniaudio\ma_resampler_process_pcm_frames(input_pResampler input_pFramesIn input_pFrameCountIn input_pFramesOut input_pFrameCountOut)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -906,10 +938,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   Resets the resampler's timer and clears its internal cache.
 
-  **Call shape:**
+  **Call shape [`ma_resampler_reset`](../../docs/core_catalog/bindings/audio.lm2#L47951):**
 
   ```lm2
-  audio\miniaudio\ma_resampler_reset(pResampler := input_pResampler)
+  audio\miniaudio\ma_resampler_reset(input_pResampler)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -922,10 +954,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   Sets the input and output sample rate.
 
-  **Call shape:**
+  **Call shape [`ma_resampler_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L44885):**
 
   ```lm2
-  audio\miniaudio\ma_resampler_set_rate(pResampler := input_pResampler; sampleRateIn := input_sampleRateIn; sampleRateOut := input_sampleRateOut)
+  audio\miniaudio\ma_resampler_set_rate(input_pResampler input_sampleRateIn input_sampleRateOut)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -938,10 +970,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   Sets the input and output sample rate as a ratio.
 
-  **Call shape:**
+  **Call shape [`ma_resampler_set_rate_ratio`](../../docs/core_catalog/bindings/audio.lm2#L44898):**
 
   ```lm2
-  audio\miniaudio\ma_resampler_set_rate_ratio(pResampler := input_pResampler; ratio := input_ratio)
+  audio\miniaudio\ma_resampler_set_rate_ratio(input_pResampler input_ratio)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -954,10 +986,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   Uninitializes a resampler.
 
-  **Call shape:**
+  **Call shape [`ma_resampler_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44851):**
 
   ```lm2
-  audio\miniaudio\ma_resampler_uninit(pResampler := input_pResampler; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_resampler_uninit(input_pResampler input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -984,10 +1016,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_MixAudio`](../../docs/core_catalog/bindings/audio.lm2#L52005):**
 
   ```lm2
-  audio\sdl\MixAudio(dst := input_dst; src := input_src; format := input_format; len := input_len; volume := input_volume)
+  audio\sdl\MixAudio(input_dst input_src input_format input_len input_volume)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1003,10 +1035,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetAudioPostmixCallback`](../../docs/core_catalog/bindings/audio.lm2#L51584):**
 
   ```lm2
-  audio\sdl\SetAudioPostmixCallback(devid := input_devid; callback := input_callback; userdata := input_userdata)
+  audio\sdl\SetAudioPostmixCallback(input_devid input_callback input_userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1017,10 +1049,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_apply_volume_factor_f32`](../../docs/core_catalog/bindings/audio.lm2#L47064)
 
-  **Call shape:**
+  **Call shape [`ma_apply_volume_factor_f32`](../../docs/core_catalog/bindings/audio.lm2#L47064):**
 
   ```lm2
-  audio\miniaudio\ma_apply_volume_factor_f32(pSamples := input_pSamples; sampleCount := input_sampleCount; factor := input_factor)
+  audio\miniaudio\ma_apply_volume_factor_f32(input_pSamples input_sampleCount input_factor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1031,10 +1063,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_apply_volume_factor_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41891)
 
-  **Call shape:**
+  **Call shape [`ma_apply_volume_factor_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41891):**
 
   ```lm2
-  audio\miniaudio\ma_apply_volume_factor_pcm_frames(pFrames := input_pFrames; frameCount := input_frameCount; format := input_format; channels := input_channels; factor := input_factor)
+  audio\miniaudio\ma_apply_volume_factor_pcm_frames(input_pFrames input_frameCount input_format input_channels input_factor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1045,10 +1077,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_apply_volume_factor_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L47051)
 
-  **Call shape:**
+  **Call shape [`ma_apply_volume_factor_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L47051):**
 
   ```lm2
-  audio\miniaudio\ma_apply_volume_factor_pcm_frames_f32(pFrames := input_pFrames; frameCount := input_frameCount; channels := input_channels; factor := input_factor)
+  audio\miniaudio\ma_apply_volume_factor_pcm_frames_f32(input_pFrames input_frameCount input_channels input_factor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1059,10 +1091,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_apply_volume_factor_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L43559)
 
-  **Call shape:**
+  **Call shape [`ma_apply_volume_factor_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L43559):**
 
   ```lm2
-  audio\miniaudio\ma_apply_volume_factor_pcm_frames_s16(pFrames := input_pFrames; frameCount := input_frameCount; channels := input_channels; factor := input_factor)
+  audio\miniaudio\ma_apply_volume_factor_pcm_frames_s16(input_pFrames input_frameCount input_channels input_factor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1073,10 +1105,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_apply_volume_factor_pcm_frames_s24`](../../docs/core_catalog/bindings/audio.lm2#L41906)
 
-  **Call shape:**
+  **Call shape [`ma_apply_volume_factor_pcm_frames_s24`](../../docs/core_catalog/bindings/audio.lm2#L41906):**
 
   ```lm2
-  audio\miniaudio\ma_apply_volume_factor_pcm_frames_s24(pFrames := input_pFrames; frameCount := input_frameCount; channels := input_channels; factor := input_factor)
+  audio\miniaudio\ma_apply_volume_factor_pcm_frames_s24(input_pFrames input_frameCount input_channels input_factor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1087,10 +1119,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_apply_volume_factor_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L43647)
 
-  **Call shape:**
+  **Call shape [`ma_apply_volume_factor_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L43647):**
 
   ```lm2
-  audio\miniaudio\ma_apply_volume_factor_pcm_frames_s32(pFrames := input_pFrames; frameCount := input_frameCount; channels := input_channels; factor := input_factor)
+  audio\miniaudio\ma_apply_volume_factor_pcm_frames_s32(input_pFrames input_frameCount input_channels input_factor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1101,10 +1133,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_apply_volume_factor_pcm_frames_u8`](../../docs/core_catalog/bindings/audio.lm2#L46614)
 
-  **Call shape:**
+  **Call shape [`ma_apply_volume_factor_pcm_frames_u8`](../../docs/core_catalog/bindings/audio.lm2#L46614):**
 
   ```lm2
-  audio\miniaudio\ma_apply_volume_factor_pcm_frames_u8(pFrames := input_pFrames; frameCount := input_frameCount; channels := input_channels; factor := input_factor)
+  audio\miniaudio\ma_apply_volume_factor_pcm_frames_u8(input_pFrames input_frameCount input_channels input_factor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1115,10 +1147,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_apply_volume_factor_s16`](../../docs/core_catalog/bindings/audio.lm2#L43572)
 
-  **Call shape:**
+  **Call shape [`ma_apply_volume_factor_s16`](../../docs/core_catalog/bindings/audio.lm2#L43572):**
 
   ```lm2
-  audio\miniaudio\ma_apply_volume_factor_s16(pSamples := input_pSamples; sampleCount := input_sampleCount; factor := input_factor)
+  audio\miniaudio\ma_apply_volume_factor_s16(input_pSamples input_sampleCount input_factor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1129,10 +1161,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_apply_volume_factor_s24`](../../docs/core_catalog/bindings/audio.lm2#L41919)
 
-  **Call shape:**
+  **Call shape [`ma_apply_volume_factor_s24`](../../docs/core_catalog/bindings/audio.lm2#L41919):**
 
   ```lm2
-  audio\miniaudio\ma_apply_volume_factor_s24(pSamples := input_pSamples; sampleCount := input_sampleCount; factor := input_factor)
+  audio\miniaudio\ma_apply_volume_factor_s24(input_pSamples input_sampleCount input_factor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1143,10 +1175,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_apply_volume_factor_s32`](../../docs/core_catalog/bindings/audio.lm2#L43660)
 
-  **Call shape:**
+  **Call shape [`ma_apply_volume_factor_s32`](../../docs/core_catalog/bindings/audio.lm2#L43660):**
 
   ```lm2
-  audio\miniaudio\ma_apply_volume_factor_s32(pSamples := input_pSamples; sampleCount := input_sampleCount; factor := input_factor)
+  audio\miniaudio\ma_apply_volume_factor_s32(input_pSamples input_sampleCount input_factor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1157,10 +1189,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_apply_volume_factor_u8`](../../docs/core_catalog/bindings/audio.lm2#L46627)
 
-  **Call shape:**
+  **Call shape [`ma_apply_volume_factor_u8`](../../docs/core_catalog/bindings/audio.lm2#L46627):**
 
   ```lm2
-  audio\miniaudio\ma_apply_volume_factor_u8(pSamples := input_pSamples; sampleCount := input_sampleCount; factor := input_factor)
+  audio\miniaudio\ma_apply_volume_factor_u8(input_pSamples input_sampleCount input_factor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1173,10 +1205,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   Blends two frames in floating point format.
 
-  **Call shape:**
+  **Call shape [`ma_blend_f32`](../../docs/core_catalog/bindings/audio.lm2#L47082):**
 
   ```lm2
-  audio\miniaudio\ma_blend_f32(pOut := input_pOut; pInA := input_pInA; pInB := input_pInB; factor := input_factor; channels := input_channels)
+  audio\miniaudio\ma_blend_f32(input_pOut input_pInA input_pInB input_factor input_channels)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1187,10 +1219,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_clip_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41753)
 
-  **Call shape:**
+  **Call shape [`ma_clip_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41753):**
 
   ```lm2
-  audio\miniaudio\ma_clip_pcm_frames(pDst := input_pDst; pSrc := input_pSrc; frameCount := input_frameCount; format := input_format; channels := input_channels)
+  audio\miniaudio\ma_clip_pcm_frames(input_pDst input_pSrc input_frameCount input_format input_channels)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1201,10 +1233,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_clip_samples_f32`](../../docs/core_catalog/bindings/audio.lm2#L46993)
 
-  **Call shape:**
+  **Call shape [`ma_clip_samples_f32`](../../docs/core_catalog/bindings/audio.lm2#L46993):**
 
   ```lm2
-  audio\miniaudio\ma_clip_samples_f32(pDst := input_pDst; pSrc := input_pSrc; count := input_count)
+  audio\miniaudio\ma_clip_samples_f32(input_pDst input_pSrc input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1215,10 +1247,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_clip_samples_s16`](../../docs/core_catalog/bindings/audio.lm2#L43529)
 
-  **Call shape:**
+  **Call shape [`ma_clip_samples_s16`](../../docs/core_catalog/bindings/audio.lm2#L43529):**
 
   ```lm2
-  audio\miniaudio\ma_clip_samples_s16(pDst := input_pDst; pSrc := input_pSrc; count := input_count)
+  audio\miniaudio\ma_clip_samples_s16(input_pDst input_pSrc input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1229,10 +1261,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_clip_samples_s24`](../../docs/core_catalog/bindings/audio.lm2#L46551)
 
-  **Call shape:**
+  **Call shape [`ma_clip_samples_s24`](../../docs/core_catalog/bindings/audio.lm2#L46551):**
 
   ```lm2
-  audio\miniaudio\ma_clip_samples_s24(pDst := input_pDst; pSrc := input_pSrc; count := input_count)
+  audio\miniaudio\ma_clip_samples_s24(input_pDst input_pSrc input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1243,10 +1275,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_clip_samples_s32`](../../docs/core_catalog/bindings/audio.lm2#L43617)
 
-  **Call shape:**
+  **Call shape [`ma_clip_samples_s32`](../../docs/core_catalog/bindings/audio.lm2#L43617):**
 
   ```lm2
-  audio\miniaudio\ma_clip_samples_s32(pDst := input_pDst; pSrc := input_pSrc; count := input_count)
+  audio\miniaudio\ma_clip_samples_s32(input_pDst input_pSrc input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1259,10 +1291,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   Clips samples.
 
-  **Call shape:**
+  **Call shape [`ma_clip_samples_u8`](../../docs/core_catalog/bindings/audio.lm2#L46538):**
 
   ```lm2
-  audio\miniaudio\ma_clip_samples_u8(pDst := input_pDst; pSrc := input_pSrc; count := input_count)
+  audio\miniaudio\ma_clip_samples_u8(input_pDst input_pSrc input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1273,10 +1305,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_copy_and_apply_volume_and_clip_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41701)
 
-  **Call shape:**
+  **Call shape [`ma_copy_and_apply_volume_and_clip_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41701):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_and_clip_pcm_frames(pDst := input_pDst; pSrc := input_pSrc; frameCount := input_frameCount; format := input_format; channels := input_channels; volume := input_volume)
+  audio\miniaudio\ma_copy_and_apply_volume_and_clip_pcm_frames(input_pDst input_pSrc input_frameCount input_format input_channels input_volume)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1287,10 +1319,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_copy_and_apply_volume_and_clip_samples_f32`](../../docs/core_catalog/bindings/audio.lm2#L47008)
 
-  **Call shape:**
+  **Call shape [`ma_copy_and_apply_volume_and_clip_samples_f32`](../../docs/core_catalog/bindings/audio.lm2#L47008):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_and_clip_samples_f32(pDst := input_pDst; pSrc := input_pSrc; count := input_count; volume := input_volume)
+  audio\miniaudio\ma_copy_and_apply_volume_and_clip_samples_f32(input_pDst input_pSrc input_count input_volume)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1301,10 +1333,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_copy_and_apply_volume_and_clip_samples_s16`](../../docs/core_catalog/bindings/audio.lm2#L43544)
 
-  **Call shape:**
+  **Call shape [`ma_copy_and_apply_volume_and_clip_samples_s16`](../../docs/core_catalog/bindings/audio.lm2#L43544):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_and_clip_samples_s16(pDst := input_pDst; pSrc := input_pSrc; count := input_count; volume := input_volume)
+  audio\miniaudio\ma_copy_and_apply_volume_and_clip_samples_s16(input_pDst input_pSrc input_count input_volume)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1315,10 +1347,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_copy_and_apply_volume_and_clip_samples_s24`](../../docs/core_catalog/bindings/audio.lm2#L46566)
 
-  **Call shape:**
+  **Call shape [`ma_copy_and_apply_volume_and_clip_samples_s24`](../../docs/core_catalog/bindings/audio.lm2#L46566):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_and_clip_samples_s24(pDst := input_pDst; pSrc := input_pSrc; count := input_count; volume := input_volume)
+  audio\miniaudio\ma_copy_and_apply_volume_and_clip_samples_s24(input_pDst input_pSrc input_count input_volume)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1329,10 +1361,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_copy_and_apply_volume_and_clip_samples_s32`](../../docs/core_catalog/bindings/audio.lm2#L43632)
 
-  **Call shape:**
+  **Call shape [`ma_copy_and_apply_volume_and_clip_samples_s32`](../../docs/core_catalog/bindings/audio.lm2#L43632):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_and_clip_samples_s32(pDst := input_pDst; pSrc := input_pSrc; count := input_count; volume := input_volume)
+  audio\miniaudio\ma_copy_and_apply_volume_and_clip_samples_s32(input_pDst input_pSrc input_count input_volume)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1343,10 +1375,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_copy_and_apply_volume_and_clip_samples_u8`](../../docs/core_catalog/bindings/audio.lm2#L46524)
 
-  **Call shape:**
+  **Call shape [`ma_copy_and_apply_volume_and_clip_samples_u8`](../../docs/core_catalog/bindings/audio.lm2#L46524):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_and_clip_samples_u8(pDst := input_pDst; pSrc := input_pSrc; count := input_count; volume := input_volume)
+  audio\miniaudio\ma_copy_and_apply_volume_and_clip_samples_u8(input_pDst input_pSrc input_count input_volume)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1357,10 +1389,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_copy_and_apply_volume_factor_f32`](../../docs/core_catalog/bindings/audio.lm2#L47022)
 
-  **Call shape:**
+  **Call shape [`ma_copy_and_apply_volume_factor_f32`](../../docs/core_catalog/bindings/audio.lm2#L47022):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_factor_f32(pSamplesOut := input_pSamplesOut; pSamplesIn := input_pSamplesIn; sampleCount := input_sampleCount; factor := input_factor)
+  audio\miniaudio\ma_copy_and_apply_volume_factor_f32(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1371,10 +1403,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_copy_and_apply_volume_factor_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41719)
 
-  **Call shape:**
+  **Call shape [`ma_copy_and_apply_volume_factor_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41719):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_factor_pcm_frames(pFramesOut := input_pFramesOut; pFramesIn := input_pFramesIn; frameCount := input_frameCount; format := input_format; channels := input_channels; factor := input_factor)
+  audio\miniaudio\ma_copy_and_apply_volume_factor_pcm_frames(input_pFramesOut input_pFramesIn input_frameCount input_format input_channels input_factor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1385,10 +1417,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_copy_and_apply_volume_factor_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L46963)
 
-  **Call shape:**
+  **Call shape [`ma_copy_and_apply_volume_factor_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L46963):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_f32(pFramesOut := input_pFramesOut; pFramesIn := input_pFramesIn; frameCount := input_frameCount; channels := input_channels; factor := input_factor)
+  audio\miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_f32(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1399,10 +1431,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_copy_and_apply_volume_factor_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L43501)
 
-  **Call shape:**
+  **Call shape [`ma_copy_and_apply_volume_factor_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L43501):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_s16(pFramesOut := input_pFramesOut; pFramesIn := input_pFramesIn; frameCount := input_frameCount; channels := input_channels; factor := input_factor)
+  audio\miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_s16(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1413,10 +1445,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_copy_and_apply_volume_factor_pcm_frames_s24`](../../docs/core_catalog/bindings/audio.lm2#L41667)
 
-  **Call shape:**
+  **Call shape [`ma_copy_and_apply_volume_factor_pcm_frames_s24`](../../docs/core_catalog/bindings/audio.lm2#L41667):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_s24(pFramesOut := input_pFramesOut; pFramesIn := input_pFramesIn; frameCount := input_frameCount; channels := input_channels; factor := input_factor)
+  audio\miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_s24(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1427,10 +1459,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_copy_and_apply_volume_factor_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L43589)
 
-  **Call shape:**
+  **Call shape [`ma_copy_and_apply_volume_factor_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L43589):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_s32(pFramesOut := input_pFramesOut; pFramesIn := input_pFramesIn; frameCount := input_frameCount; channels := input_channels; factor := input_factor)
+  audio\miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_s32(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1441,10 +1473,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_copy_and_apply_volume_factor_pcm_frames_u8`](../../docs/core_catalog/bindings/audio.lm2#L46599)
 
-  **Call shape:**
+  **Call shape [`ma_copy_and_apply_volume_factor_pcm_frames_u8`](../../docs/core_catalog/bindings/audio.lm2#L46599):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_u8(pFramesOut := input_pFramesOut; pFramesIn := input_pFramesIn; frameCount := input_frameCount; channels := input_channels; factor := input_factor)
+  audio\miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_u8(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1455,10 +1487,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_copy_and_apply_volume_factor_per_channel_f32`](../../docs/core_catalog/bindings/audio.lm2#L46980)
 
-  **Call shape:**
+  **Call shape [`ma_copy_and_apply_volume_factor_per_channel_f32`](../../docs/core_catalog/bindings/audio.lm2#L46980):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_factor_per_channel_f32(pFramesOut := input_pFramesOut; pFramesIn := input_pFramesIn; frameCount := input_frameCount; channels := input_channels; pChannelGains := input_pChannelGains)
+  audio\miniaudio\ma_copy_and_apply_volume_factor_per_channel_f32(input_pFramesOut input_pFramesIn input_frameCount input_channels input_pChannelGains)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1469,10 +1501,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_copy_and_apply_volume_factor_s16`](../../docs/core_catalog/bindings/audio.lm2#L43516)
 
-  **Call shape:**
+  **Call shape [`ma_copy_and_apply_volume_factor_s16`](../../docs/core_catalog/bindings/audio.lm2#L43516):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_factor_s16(pSamplesOut := input_pSamplesOut; pSamplesIn := input_pSamplesIn; sampleCount := input_sampleCount; factor := input_factor)
+  audio\miniaudio\ma_copy_and_apply_volume_factor_s16(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1483,10 +1515,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_copy_and_apply_volume_factor_s24`](../../docs/core_catalog/bindings/audio.lm2#L41682)
 
-  **Call shape:**
+  **Call shape [`ma_copy_and_apply_volume_factor_s24`](../../docs/core_catalog/bindings/audio.lm2#L41682):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_factor_s24(pSamplesOut := input_pSamplesOut; pSamplesIn := input_pSamplesIn; sampleCount := input_sampleCount; factor := input_factor)
+  audio\miniaudio\ma_copy_and_apply_volume_factor_s24(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1497,10 +1529,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
 - [`audio\ma_copy_and_apply_volume_factor_s32`](../../docs/core_catalog/bindings/audio.lm2#L43604)
 
-  **Call shape:**
+  **Call shape [`ma_copy_and_apply_volume_factor_s32`](../../docs/core_catalog/bindings/audio.lm2#L43604):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_factor_s32(pSamplesOut := input_pSamplesOut; pSamplesIn := input_pSamplesIn; sampleCount := input_sampleCount; factor := input_factor)
+  audio\miniaudio\ma_copy_and_apply_volume_factor_s32(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1513,10 +1545,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   Helper for applying a volume factor to samples.
 
-  **Call shape:**
+  **Call shape [`ma_copy_and_apply_volume_factor_u8`](../../docs/core_catalog/bindings/audio.lm2#L46582):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_factor_u8(pSamplesOut := input_pSamplesOut; pSamplesIn := input_pSamplesIn; sampleCount := input_sampleCount; factor := input_factor)
+  audio\miniaudio\ma_copy_and_apply_volume_factor_u8(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1529,10 +1561,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   Copies PCM frames from one buffer to another.
 
-  **Call shape:**
+  **Call shape [`ma_copy_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41737):**
 
   ```lm2
-  audio\miniaudio\ma_copy_pcm_frames(dst := input_dst; src := input_src; frameCount := input_frameCount; format := input_format; channels := input_channels)
+  audio\miniaudio\ma_copy_pcm_frames(input_dst input_src input_frameCount input_format input_channels)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1545,10 +1577,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   Mixes the specified number of frames in floating point format with a volume factor.
 
-  **Call shape:**
+  **Call shape [`ma_mix_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L46947):**
 
   ```lm2
-  audio\miniaudio\ma_mix_pcm_frames_f32(pDst := input_pDst; pSrc := input_pSrc; frameCount := input_frameCount; channels := input_channels; volume := input_volume)
+  audio\miniaudio\ma_mix_pcm_frames_f32(input_pDst input_pSrc input_frameCount input_channels input_volume)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1561,10 +1593,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   Helper for converting gain in decibels to a linear factor.
 
-  **Call shape:**
+  **Call shape [`ma_volume_db_to_linear`](../../docs/core_catalog/bindings/audio.lm2#L38382):**
 
   ```lm2
-  audio\miniaudio\ma_volume_db_to_linear(gain := input_gain)
+  audio\miniaudio\ma_volume_db_to_linear(input_gain)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1577,10 +1609,10 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   Helper for converting a linear factor to gain in decibels.
 
-  **Call shape:**
+  **Call shape [`ma_volume_linear_to_db`](../../docs/core_catalog/bindings/audio.lm2#L38372):**
 
   ```lm2
-  audio\miniaudio\ma_volume_linear_to_db(factor := input_factor)
+  audio\miniaudio\ma_volume_linear_to_db(input_factor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1602,7 +1634,7 @@ Examples:
         float: gain
         return: float
         run:
-            return: audio\ma_volume_db_to_linear(gain := gain)
+            return: audio\ma_volume_db_to_linear(gain)
 ```
 
 Native inputs of this example:

@@ -47,7 +47,7 @@ P0 builds the source tree from indentation and the common structural boundaries.
 In this method-body fragment, `if`, `else` and the last `return` are siblings:
 
 ```lmx
-@size_t: place reserve_query\find(arena; item)
+@size_t: place reserve_query\find(arena item)
 if: place = 0
     \result := item\length
 else:
@@ -387,7 +387,7 @@ Sources: §§4.1, 4.2.1–4.2.1.1, 15.
 
 A comma separates fields within the current segment and keeps an open short tail. A semicolon ends the current segment at its scan depth. An open short form completes first under its existing rule, and its neighboring segment starts at the form’s level. An already open headless segment ends at its own level. A single trailing separator is allowed, including at file root.
 
-Inside parentheses, in square-bracket regions delegated to the common parser, and in block bodies, `;` separates segments into anonymous child Structures. Both `f(1;2)` and `(1;2)` contain two Structures with one atom each. The head name has no effect on parsing the body. `(a b; c d)` contains two Structures of two fields each. Only an open short form uses `;` to close that form at its own depth: in `f(a := 1; b := 2)` the first short form ends before `b`. The file root and each local Mix root follow the same rule. A segment can span several nonblank lines at the same level. A blank line closes open forms back to the current document root. A rank initializer reads segment boundaries as row ends.
+Inside parentheses, in square-bracket regions delegated to the common parser, and in block bodies, `;` separates segments into anonymous child Structures. Both `f(1;2)` and `(1;2)` contain two Structures with one atom each. The head name has no effect on parsing the body. `(a b; c d)` contains two Structures of two fields each. Only an open short form uses `;` to close that form at its own depth: in `f(a: 1; b: 2)` the first short form ends before `b`. Ordinary actuals use whitespace or commas: `subtract(right left)` and `subtract(right + 1, left)`. The operator `:=` does not open a short form; `f(a := 1, b := 2)` supplies two named actuals. The file root and each local Mix root follow the same rule. A segment can span several nonblank lines at the same level. A blank line closes open forms back to the current document root. A rank initializer reads segment boundaries as row ends.
 
 Repeated separators `a,,c`, `a;;c`, `a,;c`, `a;,c` denote a positional skip where the context admits empty positions; a leading separator may skip the first position. P0 preserves the skip without shifting the other arguments. A consumer admits it only for an argument with an allowed default, otherwise reporting an error. `()` is a present empty Structure, not a skip.
 
@@ -907,7 +907,7 @@ Power `**` has priority 131: above multiplication 110 and the unary `+`/`-` argu
 
 Heads `@:`, `@@:`, `@@@:` and further depths use one parameterized ordinary method mechanism. Prefix type heads include `[]Model:`, `@Model:`, `[](R)Model:`, and `@(P)Model:`; in TYPE the group after `[]` is the rank or the array of axis sizes and after `@` the depth, never a description of the base. A following base is optional and does not determine this reading: `[](3)` is a complete void-array TYPE with three unspecified axes, whereas `[](3)int` also requires int elements ([§30](#dynamic-type-postfix)). Their complete written type descriptions are preserved. A type constructor returns a canonical TypeRef even without a following colon; the colon begins an ordinary declaration Frame with that resolved head.
 
-In `@: ptr @myModel`, the `@` head declares a void pointer. In `@Model: ptr @myModel`, the `@Model` head requires the target to satisfy `Model`. In both declarations `ptr` names the place and `@myModel` in VALUE position supplies the target pointer. Bare myModel is an lmx-link and is not implicitly the ordinary pointer. The old three-argument requirement/candidate shorthand is withdrawn. `@int: p @value` has a TYPE head, a raw declaration NAME, and an address VALUE initializer. `F(@T; @x)` has two actuals separated by ordinary syntax. Neither future signatures nor trial execution determine those boundaries. In a completed declaration Frame, `@(name)` and `[](name)` have the NAME contracts of `@: name` and `[]: name`; the TYPE reading does not replace this compact declaration contract. In `@(N)Lib\T`, N supplies the depth and the following qualified name supplies the base.
+In `@: ptr @myModel`, the `@` head declares a void pointer. In `@Model: ptr @myModel`, the `@Model` head requires the target to satisfy `Model`. In both declarations `ptr` names the place and `@myModel` in VALUE position supplies the target pointer. Bare myModel is an lmx-link and is not implicitly the ordinary pointer. The old three-argument requirement/candidate shorthand is withdrawn. `@int: p @value` has a TYPE head, a raw declaration NAME, and an address VALUE initializer. `F(@T, @x)` has two actuals separated by ordinary syntax. Neither future signatures nor trial execution determine those boundaries. In a completed declaration Frame, `@(name)` and `[](name)` have the NAME contracts of `@: name` and `[]: name`; the TYPE reading does not replace this compact declaration contract. In `@(N)Lib\T`, N supplies the depth and the following qualified name supplies the base.
 
 A bounded group used as a head may occupy several physical lines; P0 retains the complete group, its source positions and internal boundaries. A group before `:` with no prefix, as in `(Model): p`, is structurally a Frame with a group head; a group after a type prefix is the count of the prefix, not the base of a head. This is a parsing statement, not a promise that every arbitrary group normalizes to an admissible method or type. Parentheses are not silently discarded.
 
@@ -1058,7 +1058,7 @@ These are source forms of the existing Expression/method mechanism. The [square 
 
 `a ? b : c` is one operation named `?:`. At each current structural level, a colon closes the nearest pending question before it can become a slice delimiter or a head/body colon. Nested groups, complete Frames, Mix regions, protected literals and exact identifiers keep their own contexts. P0 retains both RAW arms without evaluating either. Ordinary grouping provides one left condition and two right arm occurrences; no field is added to `left, depth, right` and ordinary conditional use leaves depth absent.
 
-The conditional precedence is below `||` and above assignments, with right association. Each chosen region retains its live context and ordinary demand rules. `` `?:`(a; b; c) `` uses the same lazy body, not eager argument evaluation. Examples and complete contracts: [conditional](TERNARY_AND_SLICES.en.md#conditional).
+The conditional precedence is below `||` and above assignments, with right association. Each chosen region retains its live context and ordinary demand rules. `` `?:`(a b c) `` uses the same lazy body, not eager argument evaluation. Examples and complete contracts: [conditional](TERNARY_AND_SLICES.en.md#conditional).
 
 Within an INDEX suffix, one or two current-level colons not owned by a conditional divide start/stop/step. `a[::2]` therefore has two slice separators; this contextual tokenization does not change `::` inside a nested ordinary group or outside INDEX. `:=` and `.:` remain complete tokens and never become slice separators.
 
@@ -1074,7 +1074,7 @@ Every present field is a full ordinary expression. A missing field is absent, no
 
 ### Traversal depth modifier
 
-The only attached modifier is `.(expression)op`, including `.(expression)[op …]` and prefix `.(expression)myFunc(A; B)`. Generic `.op`, `..op`, `...op`, and the old square modifier are not forms of this mechanism.
+The only attached modifier is `.(expression)op`, including `.(expression)[op …]` and prefix `.(expression)myFunc(A B)`. Generic `.op`, `..op`, `...op`, and the old square modifier are not forms of this mechanism.
 
 | Source | Base operation | Actual depth |
 | --- | --- | --- |
@@ -1082,7 +1082,7 @@ The only attached modifier is `.(expression)op`, including `.(expression)[op …
 | `a .(0)+ b` | `+` | Present integer 0 |
 | `a .(d + 1)+ b` | `+` | Value of the complete expression `d + 1` |
 | `a .(2)[*] b` | `[*]` | Present 2, applied to this whole/default method |
-| `.(d)myFunc(A; B)` | `myFunc` | Present value d |
+| `.(d)myFunc(A B)` | `myFunc` | Present value d |
 
 The common parser consumes the complete `(...)` modifier region, including nested source, and returns its next position. The grouper sees its graph occurrence and ready base-operation priority, not source brackets. The normal executor obtains a present depth exactly once when the application is demanded. An unselected branch causes no depth-expression effects. The common transport admits the declared integer type, including negative integers. Its meaning is chosen by the resolved method/profile; the standard Array traversal separately rejects negative depth and unsupported cell/frame contracts as translator/interpreter diagnostics.
 

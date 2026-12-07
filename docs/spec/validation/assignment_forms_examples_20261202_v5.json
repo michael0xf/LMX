@@ -317,7 +317,7 @@
       "id": "assignment_forms__012_fused_assignment",
       "source": "spec/examples/assignment_forms/012_fused_assignment.lm3",
       "title": "Свежий результат fuse и обычное присваивание в исходный массив",
-      "entrypoint": "FusedAssignment\\run(values; scale; bias)",
+      "entrypoint": "FusedAssignment\\run(values scale bias)",
       "inputs": [
         {
           "values": [
@@ -520,7 +520,7 @@
       "id": "assignment_forms__014_shape_mismatch",
       "source": "spec/examples/assignment_forms/negative/014_shape_mismatch.lm3",
       "title": "Отказ: число элементов не совпадает; singleton Array не скаляр",
-      "entrypoint": "ShapeMismatch\\run(values; useSingleton)",
+      "entrypoint": "ShapeMismatch\\run(values useSingleton)",
       "inputs": [
         {
           "values": [
@@ -597,7 +597,7 @@
       "id": "assignment_forms__016_fuse_contraction",
       "source": "spec/examples/assignment_forms/negative/016_fuse_contraction.lm3",
       "title": "Отказ: fuse не превращает свёртку в поэлементное умножение",
-      "entrypoint": "FuseContraction\\run(values; factors)",
+      "entrypoint": "FuseContraction\\run(values factors)",
       "inputs": [
         {
           "values": [

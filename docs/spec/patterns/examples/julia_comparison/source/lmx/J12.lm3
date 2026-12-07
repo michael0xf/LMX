@@ -10,4 +10,4 @@ Example:
     return: @
     run:
         throws: copy(@groupBy\throws) copy(@unique\throws)
-        return: groupBy(unique(xs); @Parity\key)
+        return: groupBy(unique(xs), @Parity\key)

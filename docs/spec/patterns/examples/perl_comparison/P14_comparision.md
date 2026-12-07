@@ -57,12 +57,12 @@ Example:
                 if: i = begin
                     empty += 1
                 []char: part []
-                sys\resize(part; i - begin)
+                sys\resize(part, i - begin)
                 int: j 0
                 while: j < length(part)
                     part[j] := text[begin + j]
                     j += 1
-                FxSeqPush\append(out; (part record))
+                FxSeqPush\append(out, (part record))
                 if: i = length(text)
                     return: (out; length(out) = columns; empty)
                 begin := i + 1
@@ -86,8 +86,8 @@ Example:
     return: @
     run:
         throws: copy(@byteText\throws) copy(@split\throws) copy(@count\throws)
-        @: fields split(byteText(text); ",")
-        return: (fields; length(fields) = columns; count(fields; @Empty\test))
+        @: fields split(byteText(text), ",")
+        return: (fields; length(fields) = columns; count(fields, @Empty\test))
 ```
 
 [Полный исходник](source/lmx/P14.lm3). 259 непробельных символов; 13 непустых строк. Все объявления и Throws включены.

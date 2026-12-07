@@ -48,7 +48,7 @@ SDL_GetNumAllocations вызывается без аргументов и воз
 
   **Результат:** количество выделений или -1, если подсчет выделений отключен.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetNumAllocations`](../../docs/core_catalog/bindings/os.lm2#L4365):**
 
   ```lm2
   os\memory\sdl\GetNumAllocations()
@@ -64,10 +64,10 @@ SDL_GetNumAllocations вызывается без аргументов и воз
 
   Удалить mmap'ed.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_mmap_delete`](../../docs/core_catalog/bindings/os.lm2#L3183):**
 
   ```lm2
-  os\memory\apr\mmap_delete(mm := input_mm)
+  os\memory\apr\mmap_delete(input_mm)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -80,10 +80,10 @@ SDL_GetNumAllocations вызывается без аргументов и воз
 
   Удалить именованный ресурс, связанный с сегментом общей memory, предотвращая присоединения к ресурсу. Эта function поддерживается только на платформах, которые поддерживают сегменты общей memory на основе имен, и возвращает APR_ENOTIMPL на платформах без такой поддержки. Удаление файла во время использования shm не является полностью переносимым, вызывающая сторона может использовать это для повышения неясности ресурса, но будьте готовы к сбою вызова и к тому, что одновременные попытки создать ресурс с тем же именем также завершатся неудачей. Очистка пула apr_shm_create (apr_shm_destroy)  также удаляет указанный ресурс.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_shm_delete`](../../docs/core_catalog/bindings/os.lm2#L3273):**
 
   ```lm2
-  os\memory\apr\shm_delete(m := input_m)
+  os\memory\apr\shm_delete(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -112,10 +112,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Результат:** pointer на выровненную memory или NULL, если выделение не удалось.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_aligned_alloc`](../../docs/core_catalog/bindings/os.lm2#L4395):**
 
   ```lm2
-  os\memory\sdl\aligned_alloc(alignment := input_alignment; size := input_size)
+  os\memory\sdl\aligned_alloc(input_alignment input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -128,10 +128,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Свободная memory, выделенная SDL_aligned_alloc().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_aligned_free`](../../docs/core_catalog/bindings/os.lm2#L4375):**
 
   ```lm2
-  os\memory\sdl\aligned_free(mem := input_mem)
+  os\memory\sdl\aligned_free(input_mem)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -146,10 +146,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Результат:** Выровненный размер (или ноль при переполнении apr_size_t)
 
-  **Форма вызова:**
+  **Форма вызова [`apr_allocator_align`](../../docs/core_catalog/bindings/os.lm2#L2610):**
 
   ```lm2
-  os\memory\apr\allocator_align(allocator := input_allocator; size := input_size)
+  os\memory\apr\allocator_align(input_allocator input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -162,10 +162,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Это достойное alignment по умолчанию?
 
-  **Форма вызова:**
+  **Форма вызова [`gb_alloc_align`](../../docs/core_catalog/bindings/os.lm2#L3736):**
 
   ```lm2
-  os\memory\gb\alloc_align(a := input_a; size := input_size; alignment := input_alignment)
+  os\memory\gb\alloc_align(input_a input_size input_alignment)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -176,10 +176,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
 - [`os\memory\alloc_copy_align`](../../docs/core_catalog/bindings/os.lm2#L3793)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_alloc_copy_align`](../../docs/core_catalog/bindings/os.lm2#L3793):**
 
   ```lm2
-  os\memory\gb\alloc_copy_align(a := input_a; src := input_src; size := input_size; alignment := input_alignment)
+  os\memory\gb\alloc_copy_align(input_a input_src input_size input_alignment)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -190,10 +190,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
 - [`os\memory\pool_init_align`](../../docs/core_catalog/bindings/os.lm2#L4117)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_pool_init_align`](../../docs/core_catalog/bindings/os.lm2#L4117):**
 
   ```lm2
-  os\memory\gb\pool_init_align(pool := input_pool; backing := input_backing; num_blocks := input_num_blocks; block_size := input_block_size; block_align := input_block_align)
+  os\memory\gb\pool_init_align(input_pool input_backing input_num_blocks input_block_size input_block_align)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -204,7 +204,7 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
 - [`os\memory\tlsf_alloc_overhead`](../../docs/core_catalog/bindings/os.lm2#L4583)
 
-  **Форма вызова:**
+  **Форма вызова [`tlsf_alloc_overhead`](../../docs/core_catalog/bindings/os.lm2#L4583):**
 
   ```lm2
   os\memory\tlsf\tlsf_alloc_overhead()
@@ -220,7 +220,7 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   * Накладные расходы structure TLSF в данном блоке memory, передаваемые на * tlsf_add_pool, равные накладным расходам свободного блока и * дозорного блока.
 
-  **Форма вызова:**
+  **Форма вызова [`tlsf_pool_overhead`](../../docs/core_catalog/bindings/os.lm2#L4600):**
 
   ```lm2
   os\memory\tlsf\tlsf_pool_overhead()
@@ -252,7 +252,7 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Результат:** pointer на выделенный array или NULL, если выделение не удалось.
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `SDL_calloc`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [SDL_stdinc.h:1344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1344) · [SDL_stdinc.h:1367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1367)
 
@@ -264,10 +264,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Результат:** pointer на выделенную memory или NULL, если выделить memory не удалось.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_malloc`](../../docs/core_catalog/bindings/os.lm2#L4406):**
 
   ```lm2
-  os\memory\sdl\malloc(size := input_size)
+  os\memory\sdl\malloc(input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -282,7 +282,7 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Результат:** pointer на вновь выделенную memory или NULL, если выделение не удалось.
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `SDL_realloc`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [SDL_stdinc.h:1369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1369) · [SDL_stdinc.h:1407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1407)
 
@@ -294,10 +294,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Результат:** Выделенная memory
 
-  **Форма вызова:**
+  **Форма вызова [`apr_palloc`](../../docs/core_catalog/bindings/os.lm2#L2685):**
 
   ```lm2
-  os\memory\apr\palloc(p := input_p; size := input_size)
+  os\memory\apr\palloc(input_p input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -312,10 +312,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Результат:** См.: apr_palloc.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_palloc_debug`](../../docs/core_catalog/bindings/os.lm2#L2709):**
 
   ```lm2
-  os\memory\apr\palloc_debug(p := input_p; size := input_size; file_line := input_file_line)
+  os\memory\apr\palloc_debug(input_p input_size input_file_line)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -330,10 +330,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Результат:** Выделенная memory
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pcalloc`](../../docs/core_catalog/bindings/os.lm2#L2693):**
 
   ```lm2
-  os\memory\apr\pcalloc(p := input_p; size := input_size)
+  os\memory\apr\pcalloc(input_p input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -348,10 +348,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Результат:** См.: apr_pcalloc.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pcalloc_debug`](../../docs/core_catalog/bindings/os.lm2#L2718):**
 
   ```lm2
-  os\memory\apr\pcalloc_debug(p := input_p; size := input_size; file_line := input_file_line)
+  os\memory\apr\pcalloc_debug(input_p input_size input_file_line)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -364,10 +364,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Выделите memory из блока перемещаемой memory и инициализируйте ее нулем.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_rmm_calloc`](../../docs/core_catalog/bindings/os.lm2#L3477):**
 
   ```lm2
-  os\memory\apr_util\rmm_calloc(rmm := input_rmm; reqsize := input_reqsize)
+  os\memory\apr_util\rmm_calloc(input_rmm input_reqsize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -380,10 +380,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Выделить memory из блока перемещаемой memory.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_rmm_malloc`](../../docs/core_catalog/bindings/os.lm2#L3484):**
 
   ```lm2
-  os\memory\apr_util\rmm_malloc(rmm := input_rmm; reqsize := input_reqsize)
+  os\memory\apr_util\rmm_malloc(input_rmm input_reqsize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -396,10 +396,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Перераспределить memory из блока перемещаемой memory.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_rmm_realloc`](../../docs/core_catalog/bindings/os.lm2#L3512):**
 
   ```lm2
-  os\memory\apr_util\rmm_realloc(rmm := input_rmm; entity := input_entity; reqsize := input_reqsize)
+  os\memory\apr_util\rmm_realloc(input_rmm input_entity input_reqsize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -410,10 +410,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
 - [`os\memory\alloc`](../../docs/core_catalog/bindings/os.lm2#L3721)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_alloc`](../../docs/core_catalog/bindings/os.lm2#L3721):**
 
   ```lm2
-  os\memory\gb\alloc(a := input_a; size := input_size)
+  os\memory\gb\alloc(input_a input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -426,10 +426,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Для gb_resize необходимо ли использовать old_size или только new_size?
 
-  **Форма вызова:**
+  **Форма вызова [`gb_alloc_copy`](../../docs/core_catalog/bindings/os.lm2#L3777):**
 
   ```lm2
-  os\memory\gb\alloc_copy(a := input_a; src := input_src; size := input_size)
+  os\memory\gb\alloc_copy(input_a input_src input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -440,10 +440,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
 - [`os\memory\alloc_str`](../../docs/core_catalog/bindings/os.lm2#L3748)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_alloc_str`](../../docs/core_catalog/bindings/os.lm2#L3748):**
 
   ```lm2
-  os\memory\gb\alloc_str(a := input_a; str := input_str)
+  os\memory\gb\alloc_str(input_a input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -454,10 +454,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
 - [`os\memory\alloc_str_len`](../../docs/core_catalog/bindings/os.lm2#L3762)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_alloc_str_len`](../../docs/core_catalog/bindings/os.lm2#L3762):**
 
   ```lm2
-  os\memory\gb\alloc_str_len(a := input_a; str := input_str; len := input_len)
+  os\memory\gb\alloc_str_len(input_a input_str input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -468,10 +468,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
 - [`os\memory\allocation_header`](../../docs/core_catalog/bindings/os.lm2#L4138)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_allocation_header`](../../docs/core_catalog/bindings/os.lm2#L4138):**
 
   ```lm2
-  os\memory\gb\allocation_header(data := input_data)
+  os\memory\gb\allocation_header(input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -482,10 +482,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
 - [`os\memory\allocation_header_fill`](../../docs/core_catalog/bindings/os.lm2#L4002)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_allocation_header_fill`](../../docs/core_catalog/bindings/os.lm2#L4002):**
 
   ```lm2
-  os\memory\gb\allocation_header_fill(header := input_header; data := input_data; size := input_size)
+  os\memory\gb\allocation_header_fill(input_header input_data input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -496,10 +496,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
 - [`os\memory\lmx_ea_calloc`](../../docs/core_catalog/bindings/os.lm2#L3685)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_calloc`](../../docs/core_catalog/bindings/os.lm2#L3685):**
 
   ```lm2
-  os\memory\ea_libc\lmx_ea_calloc(count := input_count; size := input_size)
+  os\memory\ea_libc\lmx_ea_calloc(input_count input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -524,10 +524,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Освободить выделенную memory.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_free`](../../docs/core_catalog/bindings/os.lm2#L4381):**
 
   ```lm2
-  os\memory\sdl\free(mem := input_mem)
+  os\memory\sdl\free(input_mem)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -540,10 +540,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Бесплатное распределение возвращается apr_rmm_malloc или apr_rmm_calloc.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_rmm_free`](../../docs/core_catalog/bindings/os.lm2#L3451):**
 
   ```lm2
-  os\memory\apr_util\rmm_free(rmm := input_rmm; entity := input_entity)
+  os\memory\apr_util\rmm_free(input_rmm input_entity)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -554,10 +554,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
 - [`os\memory\arena_free`](../../docs/core_catalog/bindings/os.lm2#L4162)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_arena_free`](../../docs/core_catalog/bindings/os.lm2#L4162):**
 
   ```lm2
-  os\memory\gb\arena_free(arena := input_arena)
+  os\memory\gb\arena_free(input_arena)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -568,10 +568,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
 - [`os\memory\free`](../../docs/core_catalog/bindings/os.lm2#L3804)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_free`](../../docs/core_catalog/bindings/os.lm2#L3804):**
 
   ```lm2
-  os\memory\gb\free(a := input_a; ptr := input_ptr)
+  os\memory\gb\free(input_a input_ptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -582,10 +582,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
 - [`os\memory\free_all`](../../docs/core_catalog/bindings/os.lm2#L3709)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_free_all`](../../docs/core_catalog/bindings/os.lm2#L3709):**
 
   ```lm2
-  os\memory\gb\free_all(a := input_a)
+  os\memory\gb\free_all(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -596,10 +596,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
 - [`os\memory\free_list_init`](../../docs/core_catalog/bindings/os.lm2#L4085)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_free_list_init`](../../docs/core_catalog/bindings/os.lm2#L4085):**
 
   ```lm2
-  os\memory\gb\free_list_init(fl := input_fl; start := input_start; size := input_size)
+  os\memory\gb\free_list_init(input_fl input_start input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -635,10 +635,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Выделить блок памяти из allocator
 
-  **Форма вызова:**
+  **Форма вызова [`apr_allocator_alloc`](../../docs/core_catalog/bindings/os.lm2#L2622):**
 
   ```lm2
-  os\memory\apr\allocator_alloc(allocator := input_allocator; size := input_size)
+  os\memory\apr\allocator_alloc(input_allocator input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -651,10 +651,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Создать новый allocator
 
-  **Форма вызова:**
+  **Форма вызова [`apr_allocator_create`](../../docs/core_catalog/bindings/os.lm2#L3296):**
 
   ```lm2
-  os\memory\apr\allocator_create(allocator := input_allocator)
+  os\memory\apr\allocator_create(input_allocator)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -667,10 +667,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Уничтожение allocator. Любые мемноды, не возвращенные allocator до уничтожения, будут _not_ как free()d.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_allocator_destroy`](../../docs/core_catalog/bindings/os.lm2#L3172):**
 
   ```lm2
-  os\memory\apr\allocator_destroy(allocator := input_allocator)
+  os\memory\apr\allocator_destroy(input_allocator)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -683,10 +683,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Освободите список блоков памяти, вернув их allocator. Список обычно завершается мемнодом со следующим field, установленным в NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_allocator_free`](../../docs/core_catalog/bindings/os.lm2#L2646):**
 
   ```lm2
-  os\memory\apr\allocator_free(allocator := input_allocator; memnode := input_memnode)
+  os\memory\apr\allocator_free(input_allocator input_memnode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -699,10 +699,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Установите текущий порог, при котором allocator должен начать возвращать блоки в систему.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_allocator_max_free_set`](../../docs/core_catalog/bindings/os.lm2#L2633):**
 
   ```lm2
-  os\memory\apr\allocator_max_free_set(allocator := input_allocator; size := input_size)
+  os\memory\apr\allocator_max_free_set(input_allocator input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -715,10 +715,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Получить mutex, установленный в данный момент для allocator.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_allocator_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L3163):**
 
   ```lm2
-  os\memory\apr\allocator_mutex_get(allocator := input_allocator)
+  os\memory\apr\allocator_mutex_get(input_allocator)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -731,10 +731,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Установите mutex для использования allocator
 
-  **Форма вызова:**
+  **Форма вызова [`apr_allocator_mutex_set`](../../docs/core_catalog/bindings/os.lm2#L2671):**
 
   ```lm2
-  os\memory\apr\allocator_mutex_set(allocator := input_allocator; mutex := input_mutex)
+  os\memory\apr\allocator_mutex_set(input_allocator input_mutex)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -747,10 +747,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Получить текущего владельца allocator
 
-  **Форма вызова:**
+  **Форма вызова [`apr_allocator_owner_get`](../../docs/core_catalog/bindings/os.lm2#L3153):**
 
   ```lm2
-  os\memory\apr\allocator_owner_get(allocator := input_allocator)
+  os\memory\apr\allocator_owner_get(input_allocator)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -763,10 +763,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   XXX: посмотрим, сможем ли мы придумать что-нибудь получше. В настоящее время вы можете сделать пул владельцем, но если пул не использует allocator, он никогда не будет уничтожен.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_allocator_owner_set`](../../docs/core_catalog/bindings/os.lm2#L2659):**
 
   ```lm2
-  os\memory\apr\allocator_owner_set(allocator := input_allocator; pool := input_pool)
+  os\memory\apr\allocator_owner_set(input_allocator input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -781,10 +781,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Результат:** function прерывания для данного пула.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pool_abort_get`](../../docs/core_catalog/bindings/os.lm2#L3249):**
 
   ```lm2
-  os\memory\apr\pool_abort_get(pool := input_pool)
+  os\memory\apr\pool_abort_get(input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -797,10 +797,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Установите function, которая будет вызываться при возникновении ошибки выделения. Если программа хочет, чтобы APR завершил работу при ошибке memory allocation, то можно вызвать эту function, чтобы установить используемый callback (для выполнения очистки и последующего выхода). Если эта function не вызывается, то APR вернет ошибку и ожидает, что вызывающая программа обработает ее соответствующим образом.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pool_abort_set`](../../docs/core_catalog/bindings/os.lm2#L2555):**
 
   ```lm2
-  os\memory\apr\pool_abort_set(abortfunc := input_abortfunc; pool := input_pool)
+  os\memory\apr\pool_abort_set(input_abortfunc input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -813,10 +813,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Найдите allocator пула
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pool_allocator_get`](../../docs/core_catalog/bindings/os.lm2#L3259):**
 
   ```lm2
-  os\memory\apr\pool_allocator_get(pool := input_pool)
+  os\memory\apr\pool_allocator_get(input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -829,10 +829,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Замените дочернюю function очистки ранее зарегистрированной очистки.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pool_child_cleanup_set`](../../docs/core_catalog/bindings/os.lm2#L2770):**
 
   ```lm2
-  os\memory\apr\pool_child_cleanup_set(p := input_p; data := input_data; plain_cleanup := input_plain_cleanup; child_cleanup := input_child_cleanup)
+  os\memory\apr\pool_child_cleanup_set(input_p input_data input_plain_cleanup input_child_cleanup)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -845,7 +845,7 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Запустите все зарегистрированные дочерние процессы очистки для подготовки к вызову exec() в разветвленном дочернем элементе - закройте файлы и т. д., но *не* очищайте buffer ввода-вывода, *не* ждите подпроцессов и *не* освобождайте memory.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pool_cleanup_for_exec`](../../docs/core_catalog/bindings/os.lm2#L3124):**
 
   ```lm2
   os\memory\apr\pool_cleanup_for_exec()
@@ -861,10 +861,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Удалите ранее зарегистрированную function очистки.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pool_cleanup_kill`](../../docs/core_catalog/bindings/os.lm2#L2794):**
 
   ```lm2
-  os\memory\apr\pool_cleanup_kill(p := input_p; data := input_data; cleanup := input_cleanup)
+  os\memory\apr\pool_cleanup_kill(input_p input_data input_cleanup)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -877,10 +877,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Пустая function очистки.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pool_cleanup_null`](../../docs/core_catalog/bindings/os.lm2#L3142):**
 
   ```lm2
-  os\memory\apr\pool_cleanup_null(data := input_data)
+  os\memory\apr\pool_cleanup_null(input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -893,10 +893,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Зарегистрируйте function, которая будет вызываться при очистке или уничтожении пула.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pool_cleanup_register`](../../docs/core_catalog/bindings/os.lm2#L2780):**
 
   ```lm2
-  os\memory\apr\pool_cleanup_register(p := input_p; data := input_data; plain_cleanup := input_plain_cleanup; child_cleanup := input_child_cleanup)
+  os\memory\apr\pool_cleanup_register(input_p input_data input_plain_cleanup input_child_cleanup)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -909,10 +909,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Немедленно запустите указанную function очистки и отмените ее регистрацию.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pool_cleanup_run`](../../docs/core_catalog/bindings/os.lm2#L2847):**
 
   ```lm2
-  os\memory\apr\pool_cleanup_run(p := input_p; data := input_data; cleanup := input_cleanup)
+  os\memory\apr\pool_cleanup_run(input_p input_data input_cleanup)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -925,10 +925,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Очистите всю memory в пуле и запустите все очистки. Это также уничтожает все подпулы. На самом деле это не освобождает memory, а просто позволяет пулу повторно использовать эту memory для следующего выделения.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pool_clear`](../../docs/core_catalog/bindings/os.lm2#L3220):**
 
   ```lm2
-  os\memory\apr\pool_clear(p := input_p)
+  os\memory\apr\pool_clear(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -941,10 +941,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Отладочная версия apr_pool_clear. Доступно только в том случае, если определен APR_POOL_DEBUG. Вызовите это напрямую, если у вас есть вызовы apr_pool_clear в function-оболочке и вы хотите переопределить argument file_line, чтобы отразить вызывающую сторону вашей function-оболочки. Если у вас нет apr_pool_clear в оболочке, доверьтесь макросу и не вызывайте apr_pool_destroy_clear напрямую.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pool_clear_debug`](../../docs/core_catalog/bindings/os.lm2#L2733):**
 
   ```lm2
-  os\memory\apr\pool_clear_debug(p := input_p; file_line := input_file_line)
+  os\memory\apr\pool_clear_debug(input_p input_file_line)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -957,10 +957,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Создайте новый пул. Эта function является thread-safe в том смысле, что несколько thread могут безопасно создавать подпулы одного и того же родительского пула одновременно. Аналогично, подпул может быть создан одним thread в то время, когда другой thread обращается к родительскому пулу.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pool_create`](../../docs/core_catalog/bindings/os.lm2#L2985):**
 
   ```lm2
-  os\memory\apr\pool_create(newpool := input_newpool; parent := input_parent)
+  os\memory\apr\pool_create(input_newpool input_parent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -973,10 +973,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Создайте новый неуправляемый пул.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pool_create_core`](../../docs/core_catalog/bindings/os.lm2#L3307):**
 
   ```lm2
-  os\memory\apr\pool_create_core(newpool := input_newpool)
+  os\memory\apr\pool_create_core(input_newpool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -989,10 +989,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Создайте новый пул.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pool_create_core_ex`](../../docs/core_catalog/bindings/os.lm2#L2929):**
 
   ```lm2
-  os\memory\apr\pool_create_core_ex(newpool := input_newpool; abort_fn := input_abort_fn; allocator := input_allocator)
+  os\memory\apr\pool_create_core_ex(input_newpool input_abort_fn input_allocator)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1005,10 +1005,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Отладочная версия apr_pool_create_core_ex.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pool_create_core_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L2957):**
 
   ```lm2
-  os\memory\apr\pool_create_core_ex_debug(newpool := input_newpool; abort_fn := input_abort_fn; allocator := input_allocator; file_line := input_file_line)
+  os\memory\apr\pool_create_core_ex_debug(input_newpool input_abort_fn input_allocator input_file_line)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1021,10 +1021,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Создайте новый пул. Эта function является thread-safe в том смысле, что несколько thread могут безопасно создавать подпулы одного и того же родительского пула одновременно. Аналогично, подпул может быть создан одним thread в то время, когда другой thread обращается к родительскому пулу.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pool_create_ex`](../../docs/core_catalog/bindings/os.lm2#L3028):**
 
   ```lm2
-  os\memory\apr\pool_create_ex(newpool := input_newpool; parent := input_parent; abort_fn := input_abort_fn; allocator := input_allocator)
+  os\memory\apr\pool_create_ex(input_newpool input_parent input_abort_fn input_allocator)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1037,10 +1037,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Отладочная версия apr_pool_create_ex. Доступно только в том случае, если определен APR_POOL_DEBUG. Вызовите это напрямую, если у вас есть вызовы apr_pool_create_ex в function-оболочке и вы хотите переопределить argument file_line, чтобы отразить вызывающую сторону вашей function-оболочки. Если у вас нет apr_pool_create_ex в оболочке, доверьтесь макросу и не вызывайте apr_pool_create_ex_debug напрямую.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pool_create_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L3007):**
 
   ```lm2
-  os\memory\apr\pool_create_ex_debug(newpool := input_newpool; parent := input_parent; abort_fn := input_abort_fn; allocator := input_allocator; file_line := input_file_line)
+  os\memory\apr\pool_create_ex_debug(input_newpool input_parent input_abort_fn input_allocator input_file_line)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1051,10 +1051,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
 - [`os\memory\pool_create_unmanaged`](../../docs/core_catalog/bindings/os.lm2#L3312)
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pool_create_unmanaged`](../../docs/core_catalog/bindings/os.lm2#L3312):**
 
   ```lm2
-  os\memory\apr\pool_create_unmanaged(newpool := input_newpool)
+  os\memory\apr\pool_create_unmanaged(input_newpool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1067,10 +1067,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Создайте новый неуправляемый пул. Неуправляемый пул — это специальный пул без родительского элемента; он не будет уничтожен при apr_terminate. Его необходимо явно уничтожить, вызвав apr_pool_destroy, чтобы предотвратить утечку memory. Использование этой function не рекомендуется, подумайте дважды, действительно ли она вам нужна.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pool_create_unmanaged_ex`](../../docs/core_catalog/bindings/os.lm2#L2940):**
 
   ```lm2
-  os\memory\apr\pool_create_unmanaged_ex(newpool := input_newpool; abort_fn := input_abort_fn; allocator := input_allocator)
+  os\memory\apr\pool_create_unmanaged_ex(input_newpool input_abort_fn input_allocator)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1083,10 +1083,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Отладочная версия apr_pool_create_unmanaged_ex. Доступно только в том случае, если определен APR_POOL_DEBUG. Вызовите это напрямую, если у вас есть вызовы apr_pool_create_unmanaged_ex в function-оболочке и вы хотите переопределить argument file_line, чтобы отразить вызывающую сторону вашей function-оболочки. Если у вас нет apr_pool_create_core_ex в оболочке, доверьтесь макросу и не вызывайте apr_pool_create_core_ex_debug напрямую.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pool_create_unmanaged_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L2969):**
 
   ```lm2
-  os\memory\apr\pool_create_unmanaged_ex_debug(newpool := input_newpool; abort_fn := input_abort_fn; allocator := input_allocator; file_line := input_file_line)
+  os\memory\apr\pool_create_unmanaged_ex_debug(input_newpool input_abort_fn input_allocator input_file_line)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1099,10 +1099,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Уничтожьте бассейн. Это действие аналогично apr_pool_clear(), а затем освобождает всю memory. Это действительно освободит memory
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pool_destroy`](../../docs/core_catalog/bindings/os.lm2#L3227):**
 
   ```lm2
-  os\memory\apr\pool_destroy(p := input_p)
+  os\memory\apr\pool_destroy(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1115,10 +1115,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Отладочная версия apr_pool_destroy. Доступно только в том случае, если определен APR_POOL_DEBUG. Вызовите это напрямую, если у вас есть вызовы apr_pool_destroy в function-оболочке и вы хотите переопределить argument file_line, чтобы отразить вызывающую сторону вашей function-оболочки. Если у вас нет apr_pool_destroy в оболочке, доверьтесь макросу и не вызывайте apr_pool_destroy_debug напрямую.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pool_destroy_debug`](../../docs/core_catalog/bindings/os.lm2#L2743):**
 
   ```lm2
-  os\memory\apr\pool_destroy_debug(p := input_p; file_line := input_file_line)
+  os\memory\apr\pool_destroy_debug(input_p input_file_line)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1133,10 +1133,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Результат:** Пул, в котором он размещен
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pool_find`](../../docs/core_catalog/bindings/os.lm2#L2540):**
 
   ```lm2
-  os\memory\apr\pool_find(mem := input_mem)
+  os\memory\apr\pool_find(input_mem)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1149,7 +1149,7 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Настройте все внутренние structure, необходимые для использования пулов. Программам не нужно вызывать это напрямую. APR автоматически вызовет это из apr_initialize.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pool_initialize`](../../docs/core_catalog/bindings/os.lm2#L3115):**
 
   ```lm2
   os\memory\apr\pool_initialize()
@@ -1167,10 +1167,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Результат:** Истинно, если a является предком b, NULL считается предком всех пулов.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pool_is_ancestor`](../../docs/core_catalog/bindings/os.lm2#L3199):**
 
   ```lm2
-  os\memory\apr\pool_is_ancestor(a := input_a; b := input_b)
+  os\memory\apr\pool_is_ancestor(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1183,10 +1183,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Гарантируйте, что подпул имеет то же lifetime, что и родительский.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pool_join`](../../docs/core_catalog/bindings/os.lm2#L3210):**
 
   ```lm2
-  os\memory\apr\pool_join(p := input_p; sub := input_sub)
+  os\memory\apr\pool_join(input_p input_sub)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1199,10 +1199,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Заблокировать пул
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pool_lock`](../../docs/core_catalog/bindings/os.lm2#L2832):**
 
   ```lm2
-  os\memory\apr\pool_lock(pool := input_pool; flag := input_flag)
+  os\memory\apr\pool_lock(input_pool input_flag)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1217,10 +1217,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Результат:** Количество byte
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pool_num_bytes`](../../docs/core_catalog/bindings/os.lm2#L2821):**
 
   ```lm2
-  os\memory\apr\pool_num_bytes(p := input_p; recurse := input_recurse)
+  os\memory\apr\pool_num_bytes(input_p input_recurse)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1235,10 +1235,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Результат:** Родитель данного пула.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pool_parent_get`](../../docs/core_catalog/bindings/os.lm2#L3238):**
 
   ```lm2
-  os\memory\apr\pool_parent_get(pool := input_pool)
+  os\memory\apr\pool_parent_get(input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1251,10 +1251,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Зарегистрируйте function, которая будет вызываться при очистке или уничтожении пула.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pool_pre_cleanup_register`](../../docs/core_catalog/bindings/os.lm2#L2807):**
 
   ```lm2
-  os\memory\apr\pool_pre_cleanup_register(p := input_p; data := input_data; plain_cleanup := input_plain_cleanup)
+  os\memory\apr\pool_pre_cleanup_register(input_p input_data input_plain_cleanup)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1267,10 +1267,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Пометить пул (дать ему имя)
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pool_tag`](../../docs/core_catalog/bindings/os.lm2#L2754):**
 
   ```lm2
-  os\memory\apr\pool_tag(pool := input_pool; tag := input_tag)
+  os\memory\apr\pool_tag(input_pool input_tag)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1283,7 +1283,7 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Уничтожьте все внутренние structure, необходимые для использования пулов. Программам не нужно вызывать это напрямую. APR автоматически вызовет это из apr_terminate.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pool_terminate`](../../docs/core_catalog/bindings/os.lm2#L3131):**
 
   ```lm2
   os\memory\apr\pool_terminate()
@@ -1299,10 +1299,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Верните данные, связанные с текущим пулом.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pool_userdata_get`](../../docs/core_catalog/bindings/os.lm2#L2862):**
 
   ```lm2
-  os\memory\apr\pool_userdata_get(data := input_data; key := input_key; pool := input_pool)
+  os\memory\apr\pool_userdata_get(input_data input_key input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1315,10 +1315,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Установите данные, связанные с текущим пулом
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pool_userdata_set`](../../docs/core_catalog/bindings/os.lm2#L2587):**
 
   ```lm2
-  os\memory\apr\pool_userdata_set(data := input_data; key := input_key; cleanup := input_cleanup; pool := input_pool)
+  os\memory\apr\pool_userdata_set(input_data input_key input_cleanup input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1331,10 +1331,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Установите данные, связанные с текущим пулом
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pool_userdata_setn`](../../docs/core_catalog/bindings/os.lm2#L2596):**
 
   ```lm2
-  os\memory\apr\pool_userdata_setn(data := input_data; key := input_key; cleanup := input_cleanup; pool := input_pool)
+  os\memory\apr\pool_userdata_setn(input_data input_key input_cleanup input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1347,10 +1347,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   type распределения: alloc, free_all, изменение размера.
 
-  **Форма вызова:**
+  **Форма вызова [`gb_arena_allocator`](../../docs/core_catalog/bindings/os.lm2#L4149):**
 
   ```lm2
-  os\memory\gb\arena_allocator(arena := input_arena)
+  os\memory\gb\arena_allocator(input_arena)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1361,10 +1361,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
 - [`os\memory\arena_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L3895)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_arena_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L3895):**
 
   ```lm2
-  os\memory\gb\arena_allocator_proc(allocator_data := input_allocator_data; type := input_type; size := input_size; alignment := input_alignment; old_memory := input_old_memory; old_size := input_old_size; flags := input_flags)
+  os\memory\gb\arena_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1375,10 +1375,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
 - [`os\memory\arena_init_from_allocator`](../../docs/core_catalog/bindings/os.lm2#L4015)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_arena_init_from_allocator`](../../docs/core_catalog/bindings/os.lm2#L4015):**
 
   ```lm2
-  os\memory\gb\arena_init_from_allocator(arena := input_arena; backing := input_backing; size := input_size)
+  os\memory\gb\arena_init_from_allocator(input_arena input_backing input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1391,10 +1391,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   type распределения: выделить, бесплатно, free_all, изменить размер.
 
-  **Форма вызова:**
+  **Форма вызова [`gb_free_list_allocator`](../../docs/core_catalog/bindings/os.lm2#L4173):**
 
   ```lm2
-  os\memory\gb\free_list_allocator(fl := input_fl)
+  os\memory\gb\free_list_allocator(input_fl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1405,10 +1405,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
 - [`os\memory\free_list_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L3906)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_free_list_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L3906):**
 
   ```lm2
-  os\memory\gb\free_list_allocator_proc(allocator_data := input_allocator_data; type := input_type; size := input_size; alignment := input_alignment; old_memory := input_old_memory; old_size := input_old_size; flags := input_flags)
+  os\memory\gb\free_list_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1419,10 +1419,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
 - [`os\memory\free_list_init_from_allocator`](../../docs/core_catalog/bindings/os.lm2#L4072)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_free_list_init_from_allocator`](../../docs/core_catalog/bindings/os.lm2#L4072):**
 
   ```lm2
-  os\memory\gb\free_list_init_from_allocator(fl := input_fl; backing := input_backing; size := input_size)
+  os\memory\gb\free_list_init_from_allocator(input_fl input_backing input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1435,7 +1435,7 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Возможно, вы используете специальную систему распределения heap, которая не зависит от malloc/free. Базируйте ее на TCMalloc или чем-то еще? Или что-то совершенно индивидуальное?
 
-  **Форма вызова:**
+  **Форма вызова [`gb_heap_allocator`](../../docs/core_catalog/bindings/os.lm2#L4128):**
 
   ```lm2
   os\memory\gb\heap_allocator()
@@ -1449,10 +1449,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
 - [`os\memory\heap_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L3917)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_heap_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L3917):**
 
   ```lm2
-  os\memory\gb\heap_allocator_proc(allocator_data := input_allocator_data; type := input_type; size := input_size; alignment := input_alignment; old_memory := input_old_memory; old_size := input_old_size; flags := input_flags)
+  os\memory\gb\heap_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1465,10 +1465,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   type распределения: распределять, бесплатно
 
-  **Форма вызова:**
+  **Форма вызова [`gb_pool_allocator`](../../docs/core_catalog/bindings/os.lm2#L4184):**
 
   ```lm2
-  os\memory\gb\pool_allocator(pool := input_pool)
+  os\memory\gb\pool_allocator(input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1479,10 +1479,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
 - [`os\memory\pool_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L3928)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_pool_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L3928):**
 
   ```lm2
-  os\memory\gb\pool_allocator_proc(allocator_data := input_allocator_data; type := input_type; size := input_size; alignment := input_alignment; old_memory := input_old_memory; old_size := input_old_size; flags := input_flags)
+  os\memory\gb\pool_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1493,10 +1493,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
 - [`os\memory\pool_free`](../../docs/core_catalog/bindings/os.lm2#L4192)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_pool_free`](../../docs/core_catalog/bindings/os.lm2#L4192):**
 
   ```lm2
-  os\memory\gb\pool_free(pool := input_pool)
+  os\memory\gb\pool_free(input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1507,10 +1507,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
 - [`os\memory\pool_init`](../../docs/core_catalog/bindings/os.lm2#L4100)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_pool_init`](../../docs/core_catalog/bindings/os.lm2#L4100):**
 
   ```lm2
-  os\memory\gb\pool_init(pool := input_pool; backing := input_backing; num_blocks := input_num_blocks; block_size := input_block_size)
+  os\memory\gb\pool_init(input_pool input_backing input_num_blocks input_block_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1523,10 +1523,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Добавить/удалить пулы memory.
 
-  **Форма вызова:**
+  **Форма вызова [`tlsf_add_pool`](../../docs/core_catalog/bindings/os.lm2#L4513):**
 
   ```lm2
-  os\memory\tlsf\tlsf_add_pool(tlsf := input_tlsf; mem := input_mem; bytes := input_bytes)
+  os\memory\tlsf\tlsf_add_pool(input_tlsf input_mem input_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1537,10 +1537,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
 - [`os\memory\tlsf_check_pool`](../../docs/core_catalog/bindings/os.lm2#L4435)
 
-  **Форма вызова:**
+  **Форма вызова [`tlsf_check_pool`](../../docs/core_catalog/bindings/os.lm2#L4435):**
 
   ```lm2
-  os\memory\tlsf\tlsf_check_pool(pool := input_pool)
+  os\memory\tlsf\tlsf_check_pool(input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1551,10 +1551,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
 - [`os\memory\tlsf_create_with_pool`](../../docs/core_catalog/bindings/os.lm2#L4569)
 
-  **Форма вызова:**
+  **Форма вызова [`tlsf_create_with_pool`](../../docs/core_catalog/bindings/os.lm2#L4569):**
 
   ```lm2
-  os\memory\tlsf\tlsf_create_with_pool(mem := input_mem; bytes := input_bytes)
+  os\memory\tlsf\tlsf_create_with_pool(input_mem input_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1565,10 +1565,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
 - [`os\memory\tlsf_free`](../../docs/core_catalog/bindings/os.lm2#L4498)
 
-  **Форма вызова:**
+  **Форма вызова [`tlsf_free`](../../docs/core_catalog/bindings/os.lm2#L4498):**
 
   ```lm2
-  os\memory\tlsf\tlsf_free(tlsf := input_tlsf; ptr := input_ptr)
+  os\memory\tlsf\tlsf_free(input_tlsf input_ptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1579,10 +1579,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
 - [`os\memory\tlsf_get_pool`](../../docs/core_catalog/bindings/os.lm2#L4445)
 
-  **Форма вызова:**
+  **Форма вызова [`tlsf_get_pool`](../../docs/core_catalog/bindings/os.lm2#L4445):**
 
   ```lm2
-  os\memory\tlsf\tlsf_get_pool(tlsf := input_tlsf)
+  os\memory\tlsf\tlsf_get_pool(input_tlsf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1595,10 +1595,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   malloc/memalign/realloc/free замены.
 
-  **Форма вызова:**
+  **Форма вызова [`tlsf_malloc`](../../docs/core_catalog/bindings/os.lm2#L4543):**
 
   ```lm2
-  os\memory\tlsf\tlsf_malloc(tlsf := input_tlsf; bytes := input_bytes)
+  os\memory\tlsf\tlsf_malloc(input_tlsf input_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1617,10 +1617,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
   - Если запрос невозможно удовлетворить, исходный buffer остаётся нетронутым.
   - При увеличении buffer содержимое дополнительно выделенной области не определено.
 
-  **Форма вызова:**
+  **Форма вызова [`tlsf_realloc`](../../docs/core_catalog/bindings/os.lm2#L4530):**
 
   ```lm2
-  os\memory\tlsf\tlsf_realloc(tlsf := input_tlsf; ptr := input_ptr; size := input_size)
+  os\memory\tlsf\tlsf_realloc(input_tlsf input_ptr input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1631,10 +1631,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
 - [`os\memory\tlsf_remove_pool`](../../docs/core_catalog/bindings/os.lm2#L4487)
 
-  **Форма вызова:**
+  **Форма вызова [`tlsf_remove_pool`](../../docs/core_catalog/bindings/os.lm2#L4487):**
 
   ```lm2
-  os\memory\tlsf\tlsf_remove_pool(tlsf := input_tlsf; pool := input_pool)
+  os\memory\tlsf\tlsf_remove_pool(input_tlsf input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1645,10 +1645,10 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
 - [`os\memory\tlsf_walk_pool`](../../docs/core_catalog/bindings/os.lm2#L4476)
 
-  **Форма вызова:**
+  **Форма вызова [`tlsf_walk_pool`](../../docs/core_catalog/bindings/os.lm2#L4476):**
 
   ```lm2
-  os\memory\tlsf\tlsf_walk_pool(pool := input_pool; walker := input_walker; user := input_user)
+  os\memory\tlsf\tlsf_walk_pool(input_pool input_walker input_user)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1674,10 +1674,10 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   Создайте новый файл mmap из существующего файла APR.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_mmap_create`](../../docs/core_catalog/bindings/os.lm2#L2899):**
 
   ```lm2
-  os\memory\apr\mmap_create(newmmap := input_newmmap; file := input_file; offset := input_offset; size := input_size; flag := input_flag; cntxt := input_cntxt)
+  os\memory\apr\mmap_create(input_newmmap input_file input_offset input_size input_flag input_cntxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1690,10 +1690,10 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   Дублируйте указанный MMAP.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_mmap_dup`](../../docs/core_catalog/bindings/os.lm2#L2914):**
 
   ```lm2
-  os\memory\apr\mmap_dup(new_mmap := input_new_mmap; old_mmap := input_old_mmap; p := input_p)
+  os\memory\apr\mmap_dup(input_new_mmap input_old_mmap input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1706,10 +1706,10 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   Переместите pointer в файл, обработанный mmap, на указанное offset.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_mmap_offset`](../../docs/core_catalog/bindings/os.lm2#L2877):**
 
   ```lm2
-  os\memory\apr\mmap_offset(addr := input_addr; mm := input_mm; offset := input_offset)
+  os\memory\apr\mmap_offset(input_addr input_mm input_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1722,10 +1722,10 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   Присоединитесь к сегменту общей memory, созданному другим процессом.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_shm_attach`](../../docs/core_catalog/bindings/os.lm2#L3086):**
 
   ```lm2
-  os\memory\apr\shm_attach(m := input_m; filename := input_filename; pool := input_pool)
+  os\memory\apr\shm_attach(input_m input_filename input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1738,10 +1738,10 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   Присоединитесь к сегменту общей memory, созданному другим процессом, с обработкой, зависящей от платформы.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_shm_attach_ex`](../../docs/core_catalog/bindings/os.lm2#L3104):**
 
   ```lm2
-  os\memory\apr\shm_attach_ex(m := input_m; filename := input_filename; pool := input_pool; flags := input_flags)
+  os\memory\apr\shm_attach_ex(input_m input_filename input_pool input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1756,10 +1756,10 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Результат:** адрес, выровненный по APR_ALIGN_DEFAULT.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_shm_baseaddr_get`](../../docs/core_catalog/bindings/os.lm2#L2528):**
 
   ```lm2
-  os\memory\apr\shm_baseaddr_get(m := input_m)
+  os\memory\apr\shm_baseaddr_get(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1772,10 +1772,10 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   Создайте и сделайте доступным сегмент общей memory со свойствами по умолчанию. Примечание об анонимных и именованных сегментах общей memory: не все платформы поддерживают анонимные сегменты общей memory, но в некоторых случаях они предпочтительнее других type реализаций общей memory. Передача parameter NULL 'file'  в эту function приведет к тому, что подсистема будет использовать анонимные сегменты общей memory. Если такой системы нет, возвращается APR_ENOTIMPL. Примечание о размерах выделения: на некоторых платформах необходимо хранить некоторую метаинформацию о сегменте внутри фактического сегмента. Чтобы предоставить вызывающему объекту запрошенный размер, реализации может потребоваться запросить у подсистемы сегмент немного большей длины. Во всех случаях function apr_shm_baseaddr_get() вернет первый пригодный для использования byte memory.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_shm_create`](../../docs/core_catalog/bindings/os.lm2#L3070):**
 
   ```lm2
-  os\memory\apr\shm_create(m := input_m; reqsize := input_reqsize; filename := input_filename; pool := input_pool)
+  os\memory\apr\shm_create(input_m input_reqsize input_filename input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1788,10 +1788,10 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   Создайте и сделайте доступным сегмент общей memory с обработкой, зависящей от платформы. Примечание об анонимных и именованных сегментах общей memory: не все платформы поддерживают анонимные сегменты общей memory, но в некоторых случаях они предпочтительнее других type реализаций общей memory. Передача parameter NULL 'file'  в эту function приведет к тому, что подсистема будет использовать анонимные сегменты общей memory. Если такой системы нет, возвращается APR_ENOTIMPL. Примечание о размерах выделения: на некоторых платформах необходимо хранить некоторую метаинформацию о сегменте внутри фактического сегмента. Чтобы предоставить вызывающему объекту запрошенный размер, реализации может потребоваться запросить у подсистемы сегмент немного большей длины. Во всех случаях function apr_shm_baseaddr_get() вернет первый пригодный для использования byte memory.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_shm_create_ex`](../../docs/core_catalog/bindings/os.lm2#L3050):**
 
   ```lm2
-  os\memory\apr\shm_create_ex(m := input_m; reqsize := input_reqsize; filename := input_filename; pool := input_pool; flags := input_flags)
+  os\memory\apr\shm_create_ex(input_m input_reqsize input_filename input_pool input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1804,10 +1804,10 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   Уничтожить сегмент общей memory и связанную с ним memory.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_shm_destroy`](../../docs/core_catalog/bindings/os.lm2#L3279):**
 
   ```lm2
-  os\memory\apr\shm_destroy(m := input_m)
+  os\memory\apr\shm_destroy(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1820,10 +1820,10 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   Отсоединиться от сегмента общей memory, не уничтожая его.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_shm_detach`](../../docs/core_catalog/bindings/os.lm2#L3285):**
 
   ```lm2
-  os\memory\apr\shm_detach(m := input_m)
+  os\memory\apr\shm_detach(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1836,10 +1836,10 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   Удалить именованный ресурс, связанный с сегментом общей memory, предотвращая присоединения к ресурсу, но не уничтожая его. Эта function поддерживается только на платформах, которые поддерживают сегменты общей memory на основе имен, и возвращает APR_ENOTIMPL на платформах без такой поддержки. Удаление файла во время использования shm не является полностью переносимым, вызывающая сторона может использовать это для повышения неясности ресурса, но будьте готовы к сбою вызова и к тому, что одновременные попытки создать ресурс с тем же именем также завершатся неудачей. Очистка пула apr_shm_create (apr_shm_destroy)  также удаляет указанный ресурс.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_shm_remove`](../../docs/core_catalog/bindings/os.lm2#L2570):**
 
   ```lm2
-  os\memory\apr\shm_remove(filename := input_filename; pool := input_pool)
+  os\memory\apr\shm_remove(input_filename input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1852,10 +1852,10 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   Получить длину сегмента общей memory в byte.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_shm_size_get`](../../docs/core_catalog/bindings/os.lm2#L2515):**
 
   ```lm2
-  os\memory\apr\shm_size_get(m := input_m)
+  os\memory\apr\shm_size_get(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1868,10 +1868,10 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   Возвращает внутренний размер блока, а не исходный размер запроса
 
-  **Форма вызова:**
+  **Форма вызова [`tlsf_block_size`](../../docs/core_catalog/bindings/os.lm2#L4627):**
 
   ```lm2
-  os\memory\tlsf\tlsf_block_size(ptr := input_ptr)
+  os\memory\tlsf\tlsf_block_size(input_ptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1882,7 +1882,7 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
 - [`os\memory\tlsf_block_size_max`](../../docs/core_catalog/bindings/os.lm2#L4588)
 
-  **Форма вызова:**
+  **Форма вызова [`tlsf_block_size_max`](../../docs/core_catalog/bindings/os.lm2#L4588):**
 
   ```lm2
   os\memory\tlsf\tlsf_block_size_max()
@@ -1896,7 +1896,7 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
 - [`os\memory\tlsf_block_size_min`](../../docs/core_catalog/bindings/os.lm2#L4593)
 
-  **Форма вызова:**
+  **Форма вызова [`tlsf_block_size_min`](../../docs/core_catalog/bindings/os.lm2#L4593):**
 
   ```lm2
   os\memory\tlsf\tlsf_block_size_min()
@@ -1928,10 +1928,10 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L4296):**
 
   ```lm2
-  os\memory\sdl\SetMemoryFunctions(malloc_func := input_malloc_func; calloc_func := input_calloc_func; realloc_func := input_realloc_func; free_func := input_free_func)
+  os\memory\sdl\SetMemoryFunctions(input_malloc_func input_calloc_func input_realloc_func input_free_func)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1946,10 +1946,10 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Результат:** меньше нуля, если s1 равно "less than" s2, больше нуля, если s1 равно "greater than" s2, и ноль, если buffer совпадают точно для byte `len`.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_memcmp`](../../docs/core_catalog/bindings/os.lm2#L4313):**
 
   ```lm2
-  os\memory\sdl\memcmp(s1 := input_s1; s2 := input_s2; len := input_len)
+  os\memory\sdl\memcmp(input_s1 input_s2 input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1964,7 +1964,7 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Результат:** `dst`.
 
-  **Форма вызова:** argument dst: составное объявление C необходимо уточнить по исходникам; argument src: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `SDL_memcpy`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
 
   Источник: [SDL_stdinc.h:2487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2487) · [SDL_stdinc.h:2505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2505)
 
@@ -1976,7 +1976,7 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Результат:** `dst`.
 
-  **Форма вызова:** argument dst: составное объявление C необходимо уточнить по исходникам; argument src: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `SDL_memmove`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
 
   Источник: [SDL_stdinc.h:2544](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2544) · [SDL_stdinc.h:2561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2561)
 
@@ -1988,7 +1988,7 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Результат:** `dst`.
 
-  **Форма вызова:** argument dst: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `SDL_memset`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
 
   Источник: [SDL_stdinc.h:2571](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2571) · [SDL_stdinc.h:2589](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2589)
 
@@ -2000,10 +2000,10 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Результат:** `dst`.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_memset4`](../../docs/core_catalog/bindings/os.lm2#L4329):**
 
   ```lm2
-  os\memory\sdl\memset4(dst := input_dst; val := input_val; dwords := input_dwords)
+  os\memory\sdl\memset4(input_dst input_val input_dwords)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2016,10 +2016,10 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   Вычислить offset перемещаемого выделения memory
 
-  **Форма вызова:**
+  **Форма вызова [`apr_rmm_offset_get`](../../docs/core_catalog/bindings/os.lm2#L3497):**
 
   ```lm2
-  os\memory\apr_util\rmm_offset_get(rmm := input_rmm; entity := input_entity)
+  os\memory\apr_util\rmm_offset_get(input_rmm input_entity)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2030,10 +2030,10 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
 - [`os\memory\memcompare`](../../docs/core_catalog/bindings/os.lm2#L3852)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_memcompare`](../../docs/core_catalog/bindings/os.lm2#L3852):**
 
   ```lm2
-  os\memory\gb\memcompare(s1 := input_s1; s2 := input_s2; size := input_size)
+  os\memory\gb\memcompare(input_s1 input_s2 input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2044,10 +2044,10 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
 - [`os\memory\memcopy`](../../docs/core_catalog/bindings/os.lm2#L3955)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_memcopy`](../../docs/core_catalog/bindings/os.lm2#L3955):**
 
   ```lm2
-  os\memory\gb\memcopy(dest := input_dest; source := input_source; size := input_size)
+  os\memory\gb\memcopy(input_dest input_source input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2058,10 +2058,10 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
 - [`os\memory\memmove`](../../docs/core_catalog/bindings/os.lm2#L3962)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_memmove`](../../docs/core_catalog/bindings/os.lm2#L3962):**
 
   ```lm2
-  os\memory\gb\memmove(dest := input_dest; source := input_source; size := input_size)
+  os\memory\gb\memmove(input_dest input_source input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2072,10 +2072,10 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
 - [`os\memory\memset`](../../docs/core_catalog/bindings/os.lm2#L3976)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_memset`](../../docs/core_catalog/bindings/os.lm2#L3976):**
 
   ```lm2
-  os\memory\gb\memset(data := input_data; byte_value := input_byte_value; size := input_size)
+  os\memory\gb\memset(input_data input_byte_value input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2086,10 +2086,10 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
 - [`os\memory\memswap`](../../docs/core_catalog/bindings/os.lm2#L3989)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_memswap`](../../docs/core_catalog/bindings/os.lm2#L3989):**
 
   ```lm2
-  os\memory\gb\memswap(i := input_i; j := input_j; size := input_size)
+  os\memory\gb\memswap(input_i input_j input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2100,10 +2100,10 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
 - [`os\memory\lmx_ea_memcmp`](../../docs/core_catalog/bindings/os.lm2#L3601)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_memcmp`](../../docs/core_catalog/bindings/os.lm2#L3601):**
 
   ```lm2
-  os\memory\ea_libc\lmx_ea_memcmp(a := input_a; b := input_b; n := input_n)
+  os\memory\ea_libc\lmx_ea_memcmp(input_a input_b input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2114,10 +2114,10 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
 - [`os\memory\lmx_ea_memcpy`](../../docs/core_catalog/bindings/os.lm2#L3652)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_memcpy`](../../docs/core_catalog/bindings/os.lm2#L3652):**
 
   ```lm2
-  os\memory\ea_libc\lmx_ea_memcpy(dst := input_dst; src := input_src; n := input_n)
+  os\memory\ea_libc\lmx_ea_memcpy(input_dst input_src input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2128,10 +2128,10 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
 - [`os\memory\lmx_ea_memmove`](../../docs/core_catalog/bindings/os.lm2#L3659)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_memmove`](../../docs/core_catalog/bindings/os.lm2#L3659):**
 
   ```lm2
-  os\memory\ea_libc\lmx_ea_memmove(dst := input_dst; src := input_src; n := input_n)
+  os\memory\ea_libc\lmx_ea_memmove(input_dst input_src input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2142,10 +2142,10 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
 - [`os\memory\lmx_ea_memset`](../../docs/core_catalog/bindings/os.lm2#L3673)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_memset`](../../docs/core_catalog/bindings/os.lm2#L3673):**
 
   ```lm2
-  os\memory\ea_libc\lmx_ea_memset(dst := input_dst; value := input_value; n := input_n)
+  os\memory\ea_libc\lmx_ea_memset(input_dst input_value input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2177,10 +2177,10 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   Получите текущий набор function memory SDL.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L4345):**
 
   ```lm2
-  os\memory\sdl\GetMemoryFunctions(malloc_func := input_malloc_func; calloc_func := input_calloc_func; realloc_func := input_realloc_func; free_func := input_free_func)
+  os\memory\sdl\GetMemoryFunctions(input_malloc_func input_calloc_func input_realloc_func input_free_func)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2193,10 +2193,10 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   Получите оригинальный набор function memory SDL.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetOriginalMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L4354):**
 
   ```lm2
-  os\memory\sdl\GetOriginalMemoryFunctions(malloc_func := input_malloc_func; calloc_func := input_calloc_func; realloc_func := input_realloc_func; free_func := input_free_func)
+  os\memory\sdl\GetOriginalMemoryFunctions(input_malloc_func input_calloc_func input_realloc_func input_free_func)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2211,10 +2211,10 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Результат:** адрес Адрес, выровненный по APR_ALIGN_DEFAULT.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_rmm_addr_get`](../../docs/core_catalog/bindings/os.lm2#L3464):**
 
   ```lm2
-  os\memory\apr_util\rmm_addr_get(rmm := input_rmm; entity := input_entity)
+  os\memory\apr_util\rmm_addr_get(input_rmm input_entity)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2227,10 +2227,10 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   Подключитесь к перемещаемому блоку memory, уже управляемому apr_rmm API..
 
-  **Форма вызова:**
+  **Форма вызова [`apr_rmm_attach`](../../docs/core_catalog/bindings/os.lm2#L3549):**
 
   ```lm2
-  os\memory\apr_util\rmm_attach(rmm := input_rmm; lock := input_lock; membuf := input_membuf; cont := input_cont)
+  os\memory\apr_util\rmm_attach(input_rmm input_lock input_membuf input_cont)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2243,10 +2243,10 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   Отсоединиться от управляемого блока memory.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_rmm_detach`](../../docs/core_catalog/bindings/os.lm2#L3566):**
 
   ```lm2
-  os\memory\apr_util\rmm_detach(rmm := input_rmm)
+  os\memory\apr_util\rmm_detach(input_rmm)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2259,10 +2259,10 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   Инициализируйте перемещаемый блок memory, который будет управляться apr_rmm API. . Оба @param membuf и @param memsize должны быть выровнены (например, с помощью APR_ALIGN_DEFAULT).
 
-  **Форма вызова:**
+  **Форма вызова [`apr_rmm_init`](../../docs/core_catalog/bindings/os.lm2#L3532):**
 
   ```lm2
-  os\memory\apr_util\rmm_init(rmm := input_rmm; lock := input_lock; membuf := input_membuf; memsize := input_memsize; cont := input_cont)
+  os\memory\apr_util\rmm_init(input_rmm input_lock input_membuf input_memsize input_cont)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2273,10 +2273,10 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
 - [`os\memory\arena_check`](../../docs/core_catalog/bindings/os.lm2#L4157)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_arena_check`](../../docs/core_catalog/bindings/os.lm2#L4157):**
 
   ```lm2
-  os\memory\gb\arena_check(arena := input_arena)
+  os\memory\gb\arena_check(input_arena)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2287,10 +2287,10 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
 - [`os\memory\arena_init_from_memory`](../../docs/core_catalog/bindings/os.lm2#L4046)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_arena_init_from_memory`](../../docs/core_catalog/bindings/os.lm2#L4046):**
 
   ```lm2
-  os\memory\gb\arena_init_from_memory(arena := input_arena; start := input_start; size := input_size)
+  os\memory\gb\arena_init_from_memory(input_arena input_start input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2301,10 +2301,10 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
 - [`os\memory\arena_init_sub`](../../docs/core_catalog/bindings/os.lm2#L4059)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_arena_init_sub`](../../docs/core_catalog/bindings/os.lm2#L4059):**
 
   ```lm2
-  os\memory\gb\arena_init_sub(arena := input_arena; parent_arena := input_parent_arena; size := input_size)
+  os\memory\gb\arena_init_sub(input_arena input_parent_arena input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2315,10 +2315,10 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
 - [`os\memory\memchr`](../../docs/core_catalog/bindings/os.lm2#L3866)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_memchr`](../../docs/core_catalog/bindings/os.lm2#L3866):**
 
   ```lm2
-  os\memory\gb\memchr(data := input_data; byte_value := input_byte_value; size := input_size)
+  os\memory\gb\memchr(input_data input_byte_value input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2329,10 +2329,10 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
 - [`os\memory\memrchr`](../../docs/core_catalog/bindings/os.lm2#L3873)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_memrchr`](../../docs/core_catalog/bindings/os.lm2#L3873):**
 
   ```lm2
-  os\memory\gb\memrchr(data := input_data; byte_value := input_byte_value; size := input_size)
+  os\memory\gb\memrchr(input_data input_byte_value input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2345,10 +2345,10 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   /////////////////////////////////////////////////////////////
 
-  **Форма вызова:**
+  **Форма вызова [`gb_virtual_memory`](../../docs/core_catalog/bindings/os.lm2#L3941):**
 
   ```lm2
-  os\memory\gb\virtual_memory(data := input_data; size := input_size)
+  os\memory\gb\virtual_memory(input_data input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2359,10 +2359,10 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
 - [`os\memory\lmx_ea_memchr`](../../docs/core_catalog/bindings/os.lm2#L3615)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_memchr`](../../docs/core_catalog/bindings/os.lm2#L3615):**
 
   ```lm2
-  os\memory\ea_libc\lmx_ea_memchr(src := input_src; value := input_value; n := input_n)
+  os\memory\ea_libc\lmx_ea_memchr(input_src input_value input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2373,10 +2373,10 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
 - [`os\memory\lmx_ea_memmem`](../../docs/core_catalog/bindings/os.lm2#L3638)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_memmem`](../../docs/core_catalog/bindings/os.lm2#L3638):**
 
   ```lm2
-  os\memory\ea_libc\lmx_ea_memmem(hay := input_hay; hay_n := input_hay_n; needle := input_needle; needle_n := input_needle_n)
+  os\memory\ea_libc\lmx_ea_memmem(input_hay input_hay_n input_needle input_needle_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2387,10 +2387,10 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
 - [`os\memory\lmx_ea_memrchr`](../../docs/core_catalog/bindings/os.lm2#L3622)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_memrchr`](../../docs/core_catalog/bindings/os.lm2#L3622):**
 
   ```lm2
-  os\memory\ea_libc\lmx_ea_memrchr(src := input_src; value := input_value; n := input_n)
+  os\memory\ea_libc\lmx_ea_memrchr(input_src input_value input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2411,10 +2411,10 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   Уничтожить управляемый блок memory.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_rmm_destroy`](../../docs/core_catalog/bindings/os.lm2#L3560):**
 
   ```lm2
-  os\memory\apr_util\rmm_destroy(rmm := input_rmm)
+  os\memory\apr_util\rmm_destroy(input_rmm)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2441,10 +2441,10 @@ Tlsf_align_size и tlsf_size без аргументов возвращают б
 
   Вычислите необходимое перераспределение memory, необходимое для размещения n выделенных мест.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_rmm_overhead_get`](../../docs/core_catalog/bindings/os.lm2#L3438):**
 
   ```lm2
-  os\memory\apr_util\rmm_overhead_get(n := input_n)
+  os\memory\apr_util\rmm_overhead_get(input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2455,10 +2455,10 @@ Tlsf_align_size и tlsf_size без аргументов возвращают б
 
 - [`os\memory\arena_alignment_of`](../../docs/core_catalog/bindings/os.lm2#L4027)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_arena_alignment_of`](../../docs/core_catalog/bindings/os.lm2#L4027):**
 
   ```lm2
-  os\memory\gb\arena_alignment_of(arena := input_arena; alignment := input_alignment)
+  os\memory\gb\arena_alignment_of(input_arena input_alignment)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2469,10 +2469,10 @@ Tlsf_align_size и tlsf_size без аргументов возвращают б
 
 - [`os\memory\arena_size_remaining`](../../docs/core_catalog/bindings/os.lm2#L4033)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_arena_size_remaining`](../../docs/core_catalog/bindings/os.lm2#L4033):**
 
   ```lm2
-  os\memory\gb\arena_size_remaining(arena := input_arena; alignment := input_alignment)
+  os\memory\gb\arena_size_remaining(input_arena input_alignment)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2483,10 +2483,10 @@ Tlsf_align_size и tlsf_size без аргументов возвращают б
 
 - [`os\memory\resize`](../../docs/core_catalog/bindings/os.lm2#L3820)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_resize`](../../docs/core_catalog/bindings/os.lm2#L3820):**
 
   ```lm2
-  os\memory\gb\resize(a := input_a; ptr := input_ptr; old_size := input_old_size; new_size := input_new_size)
+  os\memory\gb\resize(input_a input_ptr input_old_size input_new_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2497,10 +2497,10 @@ Tlsf_align_size и tlsf_size без аргументов возвращают б
 
 - [`os\memory\resize_align`](../../docs/core_catalog/bindings/os.lm2#L3838)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_resize_align`](../../docs/core_catalog/bindings/os.lm2#L3838):**
 
   ```lm2
-  os\memory\gb\resize_align(a := input_a; ptr := input_ptr; old_size := input_old_size; new_size := input_new_size; alignment := input_alignment)
+  os\memory\gb\resize_align(input_a input_ptr input_old_size input_new_size input_alignment)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2511,10 +2511,10 @@ Tlsf_align_size и tlsf_size без аргументов возвращают б
 
 - [`os\memory\virtual_memory_page_size`](../../docs/core_catalog/bindings/os.lm2#L4202)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_virtual_memory_page_size`](../../docs/core_catalog/bindings/os.lm2#L4202):**
 
   ```lm2
-  os\memory\gb\virtual_memory_page_size(alignment_out := input_alignment_out)
+  os\memory\gb\virtual_memory_page_size(input_alignment_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2533,16 +2533,24 @@ Tlsf_align_size и tlsf_size без аргументов возвращают б
 
   Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 8. Пример не запускался (NOT_RUN).
 
+  **Форма вызова [`tlsf_align_size`](../../docs/core_catalog/bindings/os.lm2#L4578):**
+
+  ```lm2
+  os\memory\tlsf\tlsf_align_size()
+  ```
+
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
+
   Источник: [tlsf.h:73](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L73)
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_tlsf.ru.md#method-capi_3fc7eeb5bb58776d).
 
 - [`os\memory\tlsf_memalign`](../../docs/core_catalog/bindings/os.lm2#L4557)
 
-  **Форма вызова:**
+  **Форма вызова [`tlsf_memalign`](../../docs/core_catalog/bindings/os.lm2#L4557):**
 
   ```lm2
-  os\memory\tlsf\tlsf_memalign(tlsf := input_tlsf; align := input_align; bytes := input_bytes)
+  os\memory\tlsf\tlsf_memalign(input_tlsf input_align input_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2555,7 +2563,7 @@ Tlsf_align_size и tlsf_size без аргументов возвращают б
 
   Накладные расходы/ограничения внутренних structure.
 
-  **Форма вызова:**
+  **Форма вызова [`tlsf_size`](../../docs/core_catalog/bindings/os.lm2#L4606):**
 
   ```lm2
   os\memory\tlsf\tlsf_size()
@@ -2609,10 +2617,10 @@ C99Help_core_helpers_tlsf\Examples\usage\run()
 
   Возвращает ненулевое значение, если какая-либо проверка внутренней согласованности не удалась.
 
-  **Форма вызова:**
+  **Форма вызова [`tlsf_check`](../../docs/core_catalog/bindings/os.lm2#L4455):**
 
   ```lm2
-  os\memory\tlsf\tlsf_check(tlsf := input_tlsf)
+  os\memory\tlsf\tlsf_check(input_tlsf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2625,10 +2633,10 @@ C99Help_core_helpers_tlsf\Examples\usage\run()
 
   Создать/уничтожить пул memory.
 
-  **Форма вызова:**
+  **Форма вызова [`tlsf_create`](../../docs/core_catalog/bindings/os.lm2#L4617):**
 
   ```lm2
-  os\memory\tlsf\tlsf_create(mem := input_mem)
+  os\memory\tlsf\tlsf_create(input_mem)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2639,10 +2647,10 @@ C99Help_core_helpers_tlsf\Examples\usage\run()
 
 - [`os\memory\tlsf_destroy`](../../docs/core_catalog/bindings/os.lm2#L4463)
 
-  **Форма вызова:**
+  **Форма вызова [`tlsf_destroy`](../../docs/core_catalog/bindings/os.lm2#L4463):**
 
   ```lm2
-  os\memory\tlsf\tlsf_destroy(tlsf := input_tlsf)
+  os\memory\tlsf\tlsf_destroy(input_tlsf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

@@ -15,7 +15,7 @@ RxSelectAt:
         int: heldPosition position
         int: heldWhole whole
         int: heldNonEmpty nonEmpty
-        @: cursor RxOpen\open(heldPattern; heldSource; heldPosition; 0)
+        @: cursor RxOpen\open(heldPattern heldSource heldPosition 0)
         @: next cursor()
         while: next\present != 0
             @: candidate next\value
@@ -25,7 +25,7 @@ RxSelectAt:
             if: heldNonEmpty != 0 && candidate\position = heldPosition
                 accepted := 0
             if: accepted != 0
-                return: FxSome\some(value := RxMatchMake\make(heldSource; heldPosition; candidate))
+                return: FxSome\some(value := RxMatchMake\make(heldSource heldPosition candidate))
             next := cursor()
         return: FxNone\none()
 
@@ -38,7 +38,7 @@ RxMatchAt:
         throws: copy(@FxThrows\pattern)
         @: prepared RxPrepareSource\make(source := source)
         @: ready RxNormalize\make(value := pattern)
-        return: RxSelectAt\select(source := prepared; pattern := ready; position := position)
+        return: RxSelectAt\select(source := prepared, pattern := ready, position := position)
 
 RxWholeMatch:
     @: source
@@ -48,7 +48,7 @@ RxWholeMatch:
         throws: copy(@FxThrows\pattern)
         @: prepared RxPrepareSource\make(source := source)
         @: ready RxNormalize\make(value := pattern)
-        return: RxSelectAt\select(source := prepared; pattern := ready; position := 0; whole := 1)
+        return: RxSelectAt\select(source := prepared, pattern := ready, position := 0, whole := 1)
 
 RxFindState:
     @: source 0
@@ -76,7 +76,7 @@ RxFindNext:
             return: FxNone\none()
         int: end length(heldState\source\units)
         while: heldState\position <= end
-            @: selected RxSelectAt\select(source := heldState\source; pattern := heldState\pattern; position := heldState\position; nonEmpty := heldState\nonEmpty)
+            @: selected RxSelectAt\select(source := heldState\source, pattern := heldState\pattern, position := heldState\position, nonEmpty := heldState\nonEmpty)
             if: selected\present != 0
                 @: matched selected\value
                 if: matched\end > matched\begin
@@ -105,7 +105,7 @@ RxFind:
         throws: copy(@FxThrows\pattern)
         @: prepared RxPrepareSource\make(source := source)
         @: ready RxNormalize\make(value := pattern)
-        @: state RxFindStateMake\make(prepared; ready)
+        @: state RxFindStateMake\make(prepared ready)
         return: RxFindNext\step(state := state)
 
 RxFindAllOwner:
@@ -131,9 +131,9 @@ RxEachMatch:
         @: prepared RxPrepareSource\make(source := source)
         @: ready RxNormalize\make(value := pattern)
         # Construct the graph before installing this search state.
-        @: owner (merge(@RxFindAllOwner; ()))
+        @: owner (merge(@RxFindAllOwner, ()))
         owner := parent(parent(@owner\Next\next))
-        owner\state := RxFindStateMake\make(prepared; ready)
+        owner\state := RxFindStateMake\make(prepared ready)
         return: @owner\Next\next
 
 RxContains:
@@ -142,7 +142,7 @@ RxContains:
     return: int
     contains:
         throws: copy(@FxThrows\pattern)
-        @: found RxFind\find(source := source; pattern := pattern)
+        @: found RxFind\find(source := source, pattern := pattern)
         return: found\present
 
 RxHasPrefix:
@@ -151,7 +151,7 @@ RxHasPrefix:
     return: int
     hasPrefix:
         throws: copy(@FxThrows\pattern)
-        @: found RxMatchAt\matchAt(source := source; pattern := pattern; position := 0)
+        @: found RxMatchAt\matchAt(source := source, pattern := pattern, position := 0)
         return: found\present
 
 RxHasSuffix:
@@ -167,7 +167,7 @@ RxHasSuffix:
         # Try every valid start on the same complete prepared source.
         # Filtering while enumerating preserves alternatives and overlaps.
         while: position <= end
-            @: found RxSelectAt\select(source := prepared; pattern := ready; position := position; whole := 1)
+            @: found RxSelectAt\select(source := prepared, pattern := ready, position := position, whole := 1)
             if: found\present != 0
                 return: 1
             if: position = end
@@ -181,20 +181,20 @@ RxMatches:
     return: int
     matches:
         throws: copy(@FxThrows\pattern)
-        @: found RxWholeMatch\wholeMatch(source := source; pattern := pattern)
+        @: found RxWholeMatch\wholeMatch(source := source, pattern := pattern)
         return: found\present
 
 RxMatchedSpan:
     @Match: result
     return: @
     matchedSpan:
-        return: RxSpanMake\make(result\prepared; result\begin; result\end)
+        return: RxSpanMake\make(result\prepared result\begin result\end)
 
 RxMatchedValue:
     @Match: result
     return: @
     matchedValue:
-        return: RxSourceSlice\copyValue(result\prepared; result\begin; result\end)
+        return: RxSourceSlice\copyValue(result\prepared result\begin result\end)
 
 RxCaptureSpans:
     @Match: result
@@ -204,16 +204,16 @@ RxCaptureSpans:
         int: count 0
         @: cursor result\captures
         while: cursor != 0
-            if: FxEqualFields\equalFields(cursor\name; name) != 0
+            if: FxEqualFields\equalFields(cursor\name name) != 0
                 count += 1
             cursor := cursor\previous
         []@: spans []
-        sys\resize(spans; count)
+        sys\resize(spans count)
         cursor := result\captures
         while: cursor != 0
-            if: FxEqualFields\equalFields(cursor\name; name) != 0
+            if: FxEqualFields\equalFields(cursor\name name) != 0
                 count -= 1
-                spans[count] := RxSpanMake\make(result\prepared; cursor\begin; cursor\end)
+                spans[count] := RxSpanMake\make(result\prepared cursor\begin cursor\end)
             cursor := cursor\previous
         return: spans
 
@@ -222,22 +222,22 @@ RxLastCapture:
     []char: name
     return: @
     lastCapture:
-        @: latest RxCaptureLatest\find(result\captures; name)
+        @: latest RxCaptureLatest\find(result\captures name)
         if: latest\present = 0
             return: latest
         @: entry latest\value
-        return: FxSome\some(value := RxSpanMake\make(result\prepared; entry\begin; entry\end))
+        return: FxSome\some(value := RxSpanMake\make(result\prepared entry\begin entry\end))
 
 RxCaptureValue:
     @Match: result
     []char: name
     return: @
     captureValue:
-        @: latest RxLastCapture\lastCapture(result; name)
+        @: latest RxLastCapture\lastCapture(result name)
         if: latest\present = 0
             return: latest
         @: span latest\value
-        @: text RxSourceSlice\copyValue(span\prepared; span\begin; span\end)
+        @: text RxSourceSlice\copyValue(span\prepared span\begin span\end)
         return: FxSome\some(value := text)
 
 RxCaptureValues:
@@ -245,13 +245,13 @@ RxCaptureValues:
     []char: name
     return: @
     captureValues:
-        @: spans RxCaptureSpans\captureSpans(result; name)
+        @: spans RxCaptureSpans\captureSpans(result name)
         []@: texts []
-        sys\resize(texts; length(spans))
+        sys\resize(texts, length(spans))
         int: i 0
         while: i < length(spans)
             @: span spans[i]
-            @: text RxSourceSlice\copyValue(span\prepared; span\begin; span\end)
+            @: text RxSourceSlice\copyValue(span\prepared span\begin span\end)
             texts[i] := text
             i += 1
         return: texts
@@ -266,16 +266,16 @@ RxReplaceFirst:
         @: admittedReplacement replacement
         @: prepared RxPrepareSource\make(source := source)
         @: ready RxNormalize\make(value := pattern)
-        @: state RxFindStateMake\make(prepared; ready)
+        @: state RxFindStateMake\make(prepared ready)
         @: selected RxFindNext\step(state := state)
         if: selected\present = 0
-            return: RxSourceSlice\copyValue(prepared; 0; length(prepared\units))
+            return: RxSourceSlice\copyValue(prepared, 0, length(prepared\units))
         @: matched selected\value
-        @: replacementValue RxReplacementValue\make(admittedReplacement; matched)
-        @: out RxSourceSlice\copyValue(prepared; 0; 0)
-        RxSourceAppendSpan\append(out; prepared; 0; matched\begin)
-        RxSourceAppend\append(out; replacementValue; prepared)
-        RxSourceAppendSpan\append(out; prepared; matched\end; length(prepared\units))
+        @: replacementValue RxReplacementValue\make(admittedReplacement matched)
+        @: out RxSourceSlice\copyValue(prepared 0 0)
+        RxSourceAppendSpan\append(out prepared 0 matched\begin)
+        RxSourceAppend\append(out replacementValue prepared)
+        RxSourceAppendSpan\append(out, prepared, matched\end, length(prepared\units))
         return: out
 
 RxReplace:
@@ -288,19 +288,19 @@ RxReplace:
         @: admittedReplacement replacement
         @: prepared RxPrepareSource\make(source := source)
         @: ready RxNormalize\make(value := pattern)
-        @: state RxFindStateMake\make(prepared; ready)
-        @: out RxSourceSlice\copyValue(prepared; 0; 0)
+        @: state RxFindStateMake\make(prepared ready)
+        @: out RxSourceSlice\copyValue(prepared 0 0)
         int: copiedUntil 0
         @: selected RxFindNext\step(state := state)
         while: selected\present != 0
             @: matched selected\value
-            @: replacementValue RxReplacementValue\make(admittedReplacement; matched)
-            RxSourceAppendSpan\append(out; prepared; copiedUntil; matched\begin)
-            RxSourceAppend\append(out; replacementValue; prepared)
+            @: replacementValue RxReplacementValue\make(admittedReplacement matched)
+            RxSourceAppendSpan\append(out prepared copiedUntil matched\begin)
+            RxSourceAppend\append(out replacementValue prepared)
             copiedUntil := matched\end
             selected := RxFindNext\step(state := state)
         # Search position and source-copy position remain separate.
-        RxSourceAppendSpan\append(out; prepared; copiedUntil; length(prepared\units))
+        RxSourceAppendSpan\append(out, prepared, copiedUntil, length(prepared\units))
         return: out
 
 RxSplit:
@@ -311,16 +311,16 @@ RxSplit:
         throws: copy(@FxThrows\pattern)
         @: prepared RxPrepareSource\make(source := source)
         @: ready RxNormalize\make(value := pattern)
-        @: state RxFindStateMake\make(prepared; ready)
+        @: state RxFindStateMake\make(prepared ready)
         []@: parts []
         int: copiedUntil 0
         @: selected RxFindNext\step(state := state)
         while: selected\present != 0
             @: matched selected\value
-            @: text RxSourceSlice\copyValue(prepared; copiedUntil; matched\begin)
-            FxSeqPush\append(parts; text)
+            @: text RxSourceSlice\copyValue(prepared copiedUntil matched\begin)
+            FxSeqPush\append(parts text)
             copiedUntil := matched\end
             selected := RxFindNext\step(state := state)
-        @: tail RxSourceSlice\copyValue(prepared; copiedUntil; length(prepared\units))
-        FxSeqPush\append(parts; tail)
+        @: tail RxSourceSlice\copyValue(prepared, copiedUntil, length(prepared\units))
+        FxSeqPush\append(parts tail)
         return: parts

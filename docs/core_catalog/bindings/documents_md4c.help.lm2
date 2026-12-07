@@ -66,7 +66,7 @@ C99Help_documents_md4c:
             @: userdata
             return: int
             run:
-                return: document\markup\md_parse(text := text; size := size; parser := parser; userdata := userdata)
+                return: document\markup\md_parse(text size parser userdata)
     ---
     Tests:
         []char: file "documents_md4c.help.lm2"
@@ -115,21 +115,21 @@ C99Help_documents_md4c:
                 c.MD_SIZE: input00_01 size
                 c.lmx_documents_md4c_readonly_MD_PARSER_2815142f06: input00_02 parser
                 @: input00_03 userdata
-                int: actual00 C99Help_documents_md4c\Examples\usage\run(text := input00_00; size := input00_01; parser := input00_02; userdata := input00_03)
+                int: actual00 C99Help_documents_md4c\Examples\usage\run(input00_00 input00_01 input00_02 input00_03)
                 if: actual00 != (0)
                     return: 0
-                size_t: observed0EventCount savedEventCount(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; nativeResult := actual00)
+                size_t: observed0EventCount savedEventCount(input00_00 input00_01 input00_02 input00_03 actual00)
                 if: observed0EventCount != (5)
                     return: 0
-                unsigned: observed0HeadingLevel savedHeadingLevel(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; nativeResult := actual00)
+                unsigned: observed0HeadingLevel savedHeadingLevel(input00_00 input00_01 input00_02 input00_03 actual00)
                 if: observed0HeadingLevel != (1)
                     return: 0
-                []u8: observed0HeadingText savedHeadingText(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; nativeResult := actual00)
+                []u8: observed0HeadingText savedHeadingText(input00_00 input00_01 input00_02 input00_03 actual00)
                 if: length(observed0HeadingText) != 1
                     return: 0
                 if: observed0HeadingText[0] != 72
                     return: 0
-                int: observed0BalancedHeadingEvents savedBalancedHeadingEvents(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; nativeResult := actual00)
+                int: observed0BalancedHeadingEvents savedBalancedHeadingEvents(input00_00 input00_01 input00_02 input00_03 actual00)
                 if: observed0BalancedHeadingEvents != (1)
                     return: 0
                 return: 1

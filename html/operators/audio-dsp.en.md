@@ -58,10 +58,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   Create auto-correlator object with a particular window length and delay
 
-  **Call shape:**
+  **Call shape [`autocorr_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L30715):**
 
   ```lm2
-  audio\dsp\liquid_dsp\autocorr_cccf_create(_window_size := input__window_size; _delay := input__delay)
+  audio\dsp\liquid_dsp\autocorr_cccf_create(input__window_size input__delay)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -74,10 +74,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   Destroy auto-correlator object, freeing internal memory
 
-  **Call shape:**
+  **Call shape [`autocorr_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4245):**
 
   ```lm2
-  audio\dsp\liquid_dsp\autocorr_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\autocorr_cccf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -90,10 +90,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   Compute single auto-correlation output
 
-  **Call shape:**
+  **Call shape [`autocorr_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12513):**
 
   ```lm2
-  audio\dsp\liquid_dsp\autocorr_cccf_execute(_q := input__q; _rxx := input__rxx)
+  audio\dsp\liquid_dsp\autocorr_cccf_execute(input__q input__rxx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -106,10 +106,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   Compute auto-correlation on block of samples; the input and output arrays may have the same pointer
 
-  **Call shape:**
+  **Call shape [`autocorr_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L12545):**
 
   ```lm2
-  audio\dsp\liquid_dsp\autocorr_cccf_execute_block(_q := input__q; _x := input__x; _n := input__n; _rxx := input__rxx)
+  audio\dsp\liquid_dsp\autocorr_cccf_execute_block(input__q input__x input__n input__rxx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -122,10 +122,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   return sum of squares of buffered samples
 
-  **Call shape:**
+  **Call shape [`autocorr_cccf_get_energy`](../../docs/core_catalog/bindings/audio.lm2#L4235):**
 
   ```lm2
-  audio\dsp\liquid_dsp\autocorr_cccf_get_energy(_q := input__q)
+  audio\dsp\liquid_dsp\autocorr_cccf_get_energy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -138,10 +138,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   Print auto-correlator parameters to stdout
 
-  **Call shape:**
+  **Call shape [`autocorr_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L4251):**
 
   ```lm2
-  audio\dsp\liquid_dsp\autocorr_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\autocorr_cccf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -154,10 +154,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   Push sample into auto-correlator object
 
-  **Call shape:**
+  **Call shape [`autocorr_cccf_push`](../../docs/core_catalog/bindings/audio.lm2#L12500):**
 
   ```lm2
-  audio\dsp\liquid_dsp\autocorr_cccf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\autocorr_cccf_push(input__q input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -170,10 +170,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   Reset auto-correlator object's internals
 
-  **Call shape:**
+  **Call shape [`autocorr_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L4257):**
 
   ```lm2
-  audio\dsp\liquid_dsp\autocorr_cccf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\autocorr_cccf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -186,10 +186,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   Write block of samples to auto-correlator object
 
-  **Call shape:**
+  **Call shape [`autocorr_cccf_write`](../../docs/core_catalog/bindings/audio.lm2#L12528):**
 
   ```lm2
-  audio\dsp\liquid_dsp\autocorr_cccf_write(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\autocorr_cccf_write(input__q input__x input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -202,10 +202,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   Create auto-correlator object with a particular window length and delay
 
-  **Call shape:**
+  **Call shape [`autocorr_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L30727):**
 
   ```lm2
-  audio\dsp\liquid_dsp\autocorr_rrrf_create(_window_size := input__window_size; _delay := input__delay)
+  audio\dsp\liquid_dsp\autocorr_rrrf_create(input__window_size input__delay)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -218,10 +218,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   Destroy auto-correlator object, freeing internal memory
 
-  **Call shape:**
+  **Call shape [`autocorr_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4278):**
 
   ```lm2
-  audio\dsp\liquid_dsp\autocorr_rrrf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\autocorr_rrrf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -234,10 +234,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   Compute single auto-correlation output
 
-  **Call shape:**
+  **Call shape [`autocorr_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12571):**
 
   ```lm2
-  audio\dsp\liquid_dsp\autocorr_rrrf_execute(_q := input__q; _rxx := input__rxx)
+  audio\dsp\liquid_dsp\autocorr_rrrf_execute(input__q input__rxx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -250,10 +250,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   Compute auto-correlation on block of samples; the input and output arrays may have the same pointer
 
-  **Call shape:**
+  **Call shape [`autocorr_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L12603):**
 
   ```lm2
-  audio\dsp\liquid_dsp\autocorr_rrrf_execute_block(_q := input__q; _x := input__x; _n := input__n; _rxx := input__rxx)
+  audio\dsp\liquid_dsp\autocorr_rrrf_execute_block(input__q input__x input__n input__rxx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -266,10 +266,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   return sum of squares of buffered samples
 
-  **Call shape:**
+  **Call shape [`autocorr_rrrf_get_energy`](../../docs/core_catalog/bindings/audio.lm2#L4268):**
 
   ```lm2
-  audio\dsp\liquid_dsp\autocorr_rrrf_get_energy(_q := input__q)
+  audio\dsp\liquid_dsp\autocorr_rrrf_get_energy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -282,10 +282,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   Print auto-correlator parameters to stdout
 
-  **Call shape:**
+  **Call shape [`autocorr_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L4284):**
 
   ```lm2
-  audio\dsp\liquid_dsp\autocorr_rrrf_print(_q := input__q)
+  audio\dsp\liquid_dsp\autocorr_rrrf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -298,10 +298,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   Push sample into auto-correlator object
 
-  **Call shape:**
+  **Call shape [`autocorr_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L12558):**
 
   ```lm2
-  audio\dsp\liquid_dsp\autocorr_rrrf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\autocorr_rrrf_push(input__q input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -314,10 +314,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   Reset auto-correlator object's internals
 
-  **Call shape:**
+  **Call shape [`autocorr_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L4290):**
 
   ```lm2
-  audio\dsp\liquid_dsp\autocorr_rrrf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\autocorr_rrrf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -330,10 +330,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   Write block of samples to auto-correlator object
 
-  **Call shape:**
+  **Call shape [`autocorr_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L12586):**
 
   ```lm2
-  audio\dsp\liquid_dsp\autocorr_rrrf_write(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\autocorr_rrrf_write(input__q input__x input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -346,10 +346,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   accumulate the 1's in a binary sequence
 
-  **Call shape:**
+  **Call shape [`bsequence_accumulate`](../../docs/core_catalog/bindings/audio.lm2#L4447):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsequence_accumulate(_bs := input__bs)
+  audio\dsp\liquid_dsp\bsequence_accumulate(input__bs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -362,10 +362,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   compute the binary addition of two bit sequences
 
-  **Call shape:**
+  **Call shape [`bsequence_add`](../../docs/core_catalog/bindings/audio.lm2#L4389):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsequence_add(_bs1 := input__bs1; _bs2 := input__bs2; _bs3 := input__bs3)
+  audio\dsp\liquid_dsp\bsequence_add(input__bs1 input__bs2 input__bs3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -378,10 +378,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   circular shift (left)
 
-  **Call shape:**
+  **Call shape [`bsequence_circshift`](../../docs/core_catalog/bindings/audio.lm2#L4419):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsequence_circshift(_bs := input__bs)
+  audio\dsp\liquid_dsp\bsequence_circshift(input__bs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -394,10 +394,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   Correlate two binary sequences together
 
-  **Call shape:**
+  **Call shape [`bsequence_correlate`](../../docs/core_catalog/bindings/audio.lm2#L4409):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsequence_correlate(_bs1 := input__bs1; _bs2 := input__bs2)
+  audio\dsp\liquid_dsp\bsequence_correlate(input__bs1 input__bs2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -410,10 +410,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   Create a binary sequence of a specific length (number of bits)
 
-  **Call shape:**
+  **Call shape [`bsequence_create`](../../docs/core_catalog/bindings/audio.lm2#L30813):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsequence_create(num_bits := input_num_bits)
+  audio\dsp\liquid_dsp\bsequence_create(input_num_bits)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -426,10 +426,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   Complementary codes
 
-  **Call shape:**
+  **Call shape [`bsequence_create_ccodes`](../../docs/core_catalog/bindings/audio.lm2#L4375):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsequence_create_ccodes(_a := input__a; _b := input__b)
+  audio\dsp\liquid_dsp\bsequence_create_ccodes(input__a input__b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -442,10 +442,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   Free memory in a binary sequence
 
-  **Call shape:**
+  **Call shape [`bsequence_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4425):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsequence_destroy(_bs := input__bs)
+  audio\dsp\liquid_dsp\bsequence_destroy(input__bs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -458,10 +458,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   Gen length of binary sequence object (number of bits)
 
-  **Call shape:**
+  **Call shape [`bsequence_get_length`](../../docs/core_catalog/bindings/audio.lm2#L4453):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsequence_get_length(_bs := input__bs)
+  audio\dsp\liquid_dsp\bsequence_get_length(input__bs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -474,10 +474,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   Gen bit value of binary sequence indexed a particular bit
 
-  **Call shape:**
+  **Call shape [`bsequence_index`](../../docs/core_catalog/bindings/audio.lm2#L12772):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsequence_index(_bs := input__bs; _i := input__i)
+  audio\dsp\liquid_dsp\bsequence_index(input__bs input__i)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -490,10 +490,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   initialize sequence on external array
 
-  **Call shape:**
+  **Call shape [`bsequence_init`](../../docs/core_catalog/bindings/audio.lm2#L12734):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsequence_init(_bs := input__bs; _v := input__v)
+  audio\dsp\liquid_dsp\bsequence_init(input__bs input__v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -506,10 +506,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   Initialize a bsequence object on an msequence object
 
-  **Call shape:**
+  **Call shape [`bsequence_init_msequence`](../../docs/core_catalog/bindings/audio.lm2#L12747):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsequence_init_msequence(_bs := input__bs; _ms := input__ms)
+  audio\dsp\liquid_dsp\bsequence_init_msequence(input__bs input__ms)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -522,10 +522,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   compute the binary multiplication of two bit sequences
 
-  **Call shape:**
+  **Call shape [`bsequence_mul`](../../docs/core_catalog/bindings/audio.lm2#L4397):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsequence_mul(_bs1 := input__bs1; _bs2 := input__bs2; _bs3 := input__bs3)
+  audio\dsp\liquid_dsp\bsequence_mul(input__bs1 input__bs2 input__bs3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -538,10 +538,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   Print sequence to the screen
 
-  **Call shape:**
+  **Call shape [`bsequence_print`](../../docs/core_catalog/bindings/audio.lm2#L4431):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsequence_print(_bs := input__bs)
+  audio\dsp\liquid_dsp\bsequence_print(input__bs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -554,10 +554,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   Push bit into to back of a binary sequence
 
-  **Call shape:**
+  **Call shape [`bsequence_push`](../../docs/core_catalog/bindings/audio.lm2#L12760):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsequence_push(_bs := input__bs; _bit := input__bit)
+  audio\dsp\liquid_dsp\bsequence_push(input__bs input__bit)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -570,10 +570,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   Clear binary sequence (set to 0's)
 
-  **Call shape:**
+  **Call shape [`bsequence_reset`](../../docs/core_catalog/bindings/audio.lm2#L4437):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsequence_reset(_bs := input__bs)
+  audio\dsp\liquid_dsp\bsequence_reset(input__bs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -586,10 +586,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   Advance msequence on shift register, returning output bit
 
-  **Call shape:**
+  **Call shape [`msequence_advance`](../../docs/core_catalog/bindings/audio.lm2#L8239):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msequence_advance(_ms := input__ms)
+  audio\dsp\liquid_dsp\msequence_advance(input__ms)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -602,10 +602,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   Copy maximal-length sequence (m-sequence) object
 
-  **Call shape:**
+  **Call shape [`msequence_copy`](../../docs/core_catalog/bindings/audio.lm2#L8279):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msequence_copy(q_orig := input_q_orig)
+  audio\dsp\liquid_dsp\msequence_copy(input_q_orig)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -618,10 +618,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   Create a maximal-length sequence (m-sequence) object with an internal shift register length of _m bits.
 
-  **Call shape:**
+  **Call shape [`msequence_create`](../../docs/core_catalog/bindings/audio.lm2#L30204):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msequence_create(_m := input__m; _g := input__g; _a := input__a)
+  audio\dsp\liquid_dsp\msequence_create(input__m input__g input__a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -634,10 +634,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   Creates a default maximal-length sequence
 
-  **Call shape:**
+  **Call shape [`msequence_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30250):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msequence_create_default(_m := input__m)
+  audio\dsp\liquid_dsp\msequence_create_default(input__m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -650,10 +650,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   create a maximal-length sequence (m-sequence) object from a generator polynomial
 
-  **Call shape:**
+  **Call shape [`msequence_create_genpoly`](../../docs/core_catalog/bindings/audio.lm2#L29947):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msequence_create_genpoly(_g := input__g)
+  audio\dsp\liquid_dsp\msequence_create_genpoly(input__g)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -666,10 +666,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   Destroy an msequence object, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`msequence_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8213):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msequence_destroy(_m := input__m)
+  audio\dsp\liquid_dsp\msequence_destroy(input__m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -682,10 +682,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   Generate pseudo-random symbol from shift register by advancing _bps bits and returning compacted symbol
 
-  **Call shape:**
+  **Call shape [`msequence_generate_symbol`](../../docs/core_catalog/bindings/audio.lm2#L18854):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msequence_generate_symbol(_ms := input__ms; _bps := input__bps)
+  audio\dsp\liquid_dsp\msequence_generate_symbol(input__ms input__bps)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -698,10 +698,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   Measure the period of a generator polynomial
 
-  **Call shape:**
+  **Call shape [`msequence_genpoly_period`](../../docs/core_catalog/bindings/audio.lm2#L29901):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msequence_genpoly_period(_g := input__g)
+  audio\dsp\liquid_dsp\msequence_genpoly_period(input__g)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -714,10 +714,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   Get the generator polynomial, g
 
-  **Call shape:**
+  **Call shape [`msequence_get_genpoly`](../../docs/core_catalog/bindings/audio.lm2#L8245):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msequence_get_genpoly(_ms := input__ms)
+  audio\dsp\liquid_dsp\msequence_get_genpoly(input__ms)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -730,10 +730,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   Get the length of the generator polynomial, g (m)
 
-  **Call shape:**
+  **Call shape [`msequence_get_genpoly_length`](../../docs/core_catalog/bindings/audio.lm2#L8251):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msequence_get_genpoly_length(_ms := input__ms)
+  audio\dsp\liquid_dsp\msequence_get_genpoly_length(input__ms)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -746,10 +746,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   Get the length of the sequence (n=2^m-1)
 
-  **Call shape:**
+  **Call shape [`msequence_get_length`](../../docs/core_catalog/bindings/audio.lm2#L8257):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msequence_get_length(_ms := input__ms)
+  audio\dsp\liquid_dsp\msequence_get_length(input__ms)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -762,10 +762,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   Get the internal state of the sequence
 
-  **Call shape:**
+  **Call shape [`msequence_get_state`](../../docs/core_catalog/bindings/audio.lm2#L8263):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msequence_get_state(_ms := input__ms)
+  audio\dsp\liquid_dsp\msequence_get_state(input__ms)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -778,10 +778,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   Measure the period the shift register (should be 2^m-1 with a proper generator polynomial)
 
-  **Call shape:**
+  **Call shape [`msequence_measure_period`](../../docs/core_catalog/bindings/audio.lm2#L8269):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msequence_measure_period(_ms := input__ms)
+  audio\dsp\liquid_dsp\msequence_measure_period(input__ms)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -794,10 +794,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   Prints the sequence's internal state to the screen
 
-  **Call shape:**
+  **Call shape [`msequence_print`](../../docs/core_catalog/bindings/audio.lm2#L8219):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msequence_print(_m := input__m)
+  audio\dsp\liquid_dsp\msequence_print(input__m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -810,10 +810,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   Reset msequence shift register to original state, typically '1'
 
-  **Call shape:**
+  **Call shape [`msequence_reset`](../../docs/core_catalog/bindings/audio.lm2#L8229):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msequence_reset(_ms := input__ms)
+  audio\dsp\liquid_dsp\msequence_reset(input__ms)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -826,10 +826,10 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   Set the internal state of the sequence
 
-  **Call shape:**
+  **Call shape [`msequence_set_state`](../../docs/core_catalog/bindings/audio.lm2#L18842):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msequence_set_state(_ms := input__ms; _a := input__a)
+  audio\dsp\liquid_dsp\msequence_set_state(input__ms input__a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -852,57 +852,57 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
 - [`audio\dsp\blackmanharris`](../../docs/core_catalog/bindings/audio.lm2#L30000)
 
-  **Call shape:**
+  **Call shape [`blackmanharris`](../../docs/core_catalog/bindings/audio.lm2#L30000):**
 
   ```lm2
-  audio\dsp\liquid_dsp\blackmanharris(_i := input__i; _wlen := input__wlen)
+  audio\dsp\liquid_dsp\blackmanharris(input__i input__wlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [liquid.h:7979](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7979)
+  Source: [liquid.h:7979](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7979) · [windows.c:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/math/src/windows.c#L383)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_eb3a8fb5c02aba7f).
 
 - [`audio\dsp\blackmanharris7`](../../docs/core_catalog/bindings/audio.lm2#L30006)
 
-  **Call shape:**
+  **Call shape [`blackmanharris7`](../../docs/core_catalog/bindings/audio.lm2#L30006):**
 
   ```lm2
-  audio\dsp\liquid_dsp\blackmanharris7(_i := input__i; _wlen := input__wlen)
+  audio\dsp\liquid_dsp\blackmanharris7(input__i input__wlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [liquid.h:7980](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7980)
+  Source: [liquid.h:7980](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7980) · [windows.c:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/math/src/windows.c#L386)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3bf9eb5810615c0d).
 
 - [`audio\dsp\flattop`](../../docs/core_catalog/bindings/audio.lm2#L30012)
 
-  **Call shape:**
+  **Call shape [`flattop`](../../docs/core_catalog/bindings/audio.lm2#L30012):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flattop(_i := input__i; _wlen := input__wlen)
+  audio\dsp\liquid_dsp\flattop(input__i input__wlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [liquid.h:7981](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7981)
+  Source: [liquid.h:7981](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7981) · [windows.c:389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/math/src/windows.c#L389)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d69d076b56c60874).
 
 - [`audio\dsp\hann`](../../docs/core_catalog/bindings/audio.lm2#L30024)
 
-  **Call shape:**
+  **Call shape [`hann`](../../docs/core_catalog/bindings/audio.lm2#L30024):**
 
   ```lm2
-  audio\dsp\liquid_dsp\hann(_i := input__i; _wlen := input__wlen)
+  audio\dsp\liquid_dsp\hann(input__i input__wlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [liquid.h:7978](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7978)
+  Source: [liquid.h:7978](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7978) · [windows.c:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/math/src/windows.c#L380)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_8311e57dfc27fa6a).
 
@@ -910,10 +910,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   shim to support legacy APIs (backwards compatible with 1.3.2)
 
-  **Call shape:**
+  **Call shape [`kaiser`](../../docs/core_catalog/bindings/audio.lm2#L28843):**
 
   ```lm2
-  audio\dsp\liquid_dsp\kaiser(_i := input__i; _wlen := input__wlen; _beta := input__beta; _dt := input__dt)
+  audio\dsp\liquid_dsp\kaiser(input__i input__wlen input__beta input__dt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -926,10 +926,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   returns the Kaiser window beta factor give the filter's target stop-band attenuation (As) [Vaidyanathan:1993]
 
-  **Call shape:**
+  **Call shape [`kaiser_beta_As`](../../docs/core_catalog/bindings/audio.lm2#L11524):**
 
   ```lm2
-  audio\dsp\liquid_dsp\kaiser_beta_As(_as := input__as)
+  audio\dsp\liquid_dsp\kaiser_beta_As(input__as)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -940,29 +940,29 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
 - [`audio\dsp\kbd`](../../docs/core_catalog/bindings/audio.lm2#L28619)
 
-  **Call shape:**
+  **Call shape [`kbd`](../../docs/core_catalog/bindings/audio.lm2#L28619):**
 
   ```lm2
-  audio\dsp\liquid_dsp\kbd(_i := input__i; _wlen := input__wlen; _beta := input__beta)
+  audio\dsp\liquid_dsp\kbd(input__i input__wlen input__beta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [liquid.h:7984](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7984)
+  Source: [liquid.h:7984](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7984) · [windows.c:398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/math/src/windows.c#L398)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3dce0343f807f168).
 
 - [`audio\dsp\kbd_window`](../../docs/core_catalog/bindings/audio.lm2#L27871)
 
-  **Call shape:**
+  **Call shape [`kbd_window`](../../docs/core_catalog/bindings/audio.lm2#L27871):**
 
   ```lm2
-  audio\dsp\liquid_dsp\kbd_window(_wlen := input__wlen; _beta := input__beta; _w := input__w)
+  audio\dsp\liquid_dsp\kbd_window(input__wlen input__beta input__w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [liquid.h:7985](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7985)
+  Source: [liquid.h:7985](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7985) · [windows.c:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/math/src/windows.c#L401)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_005937bc3daca490).
 
@@ -970,10 +970,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Blackman-harris window
 
-  **Call shape:**
+  **Call shape [`liquid_blackmanharris`](../../docs/core_catalog/bindings/audio.lm2#L30031):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_blackmanharris(_i := input__i; _wlen := input__wlen)
+  audio\dsp\liquid_dsp\liquid_blackmanharris(input__i input__wlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -986,10 +986,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   7th order Blackman-harris window
 
-  **Call shape:**
+  **Call shape [`liquid_blackmanharris7`](../../docs/core_catalog/bindings/audio.lm2#L30038):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_blackmanharris7(_i := input__i; _wlen := input__wlen)
+  audio\dsp\liquid_dsp\liquid_blackmanharris7(input__i input__wlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1002,10 +1002,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Flat-top window
 
-  **Call shape:**
+  **Call shape [`liquid_flattop`](../../docs/core_catalog/bindings/audio.lm2#L30045):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_flattop(_i := input__i; _wlen := input__wlen)
+  audio\dsp\liquid_dsp\liquid_flattop(input__i input__wlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1018,10 +1018,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Hann window
 
-  **Call shape:**
+  **Call shape [`liquid_hann`](../../docs/core_catalog/bindings/audio.lm2#L30059):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_hann(_i := input__i; _wlen := input__wlen)
+  audio\dsp\liquid_dsp\liquid_hann(input__i input__wlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1034,10 +1034,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Kaiser window
 
-  **Call shape:**
+  **Call shape [`liquid_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L28627):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_kaiser(_i := input__i; _wlen := input__wlen; _beta := input__beta)
+  audio\dsp\liquid_dsp\liquid_kaiser(input__i input__wlen input__beta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1050,10 +1050,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Kaiser-Bessel derived window (single sample)
 
-  **Call shape:**
+  **Call shape [`liquid_kbd`](../../docs/core_catalog/bindings/audio.lm2#L28635):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_kbd(_i := input__i; _wlen := input__wlen; _beta := input__beta)
+  audio\dsp\liquid_dsp\liquid_kbd(input__i input__wlen input__beta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1066,10 +1066,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Kaiser-Bessel derived window (full window)
 
-  **Call shape:**
+  **Call shape [`liquid_kbd_window`](../../docs/core_catalog/bindings/audio.lm2#L27879):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_kbd_window(_wlen := input__wlen; _beta := input__beta; _w := input__w)
+  audio\dsp\liquid_dsp\liquid_kbd_window(input__wlen input__beta input__w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1082,10 +1082,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   raised-cosine tapering window
 
-  **Call shape:**
+  **Call shape [`liquid_rcostaper_window`](../../docs/core_catalog/bindings/audio.lm2#L29982):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_rcostaper_window(_i := input__i; _wlen := input__wlen; _t := input__t)
+  audio\dsp\liquid_dsp\liquid_rcostaper_window(input__i input__wlen input__t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1096,15 +1096,15 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
 - [`audio\dsp\liquid_rcostaper_windowf`](../../docs/core_catalog/bindings/audio.lm2#L29989)
 
-  **Call shape:**
+  **Call shape [`liquid_rcostaper_windowf`](../../docs/core_catalog/bindings/audio.lm2#L29989):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_rcostaper_windowf(_i := input__i; _wlen := input__wlen; _t := input__t)
+  audio\dsp\liquid_dsp\liquid_rcostaper_windowf(input__i input__wlen input__t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [liquid.h:7983](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7983)
+  Source: [liquid.h:7983](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7983) · [windows.c:395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/math/src/windows.c#L395)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a73a7a2079c2249d).
 
@@ -1112,10 +1112,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   generic window function given type
 
-  **Call shape:**
+  **Call shape [`liquid_windowf`](../../docs/core_catalog/bindings/audio.lm2#L18299):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_windowf(_type := input__type; _i := input__i; _wlen := input__wlen; _arg := input__arg)
+  audio\dsp\liquid_dsp\liquid_windowf(input__type input__i input__wlen input__arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1128,10 +1128,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`windowcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L11352):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowcf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\windowcf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1144,10 +1144,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Create window buffer object of a fixed length. Samples may be pushed into the buffer which retains the most recent \(n\) samples.
 
-  **Call shape:**
+  **Call shape [`windowcf_create`](../../docs/core_catalog/bindings/audio.lm2#L30414):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowcf_create(_n := input__n)
+  audio\dsp\liquid_dsp\windowcf_create(input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1160,10 +1160,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Print window object to stdout (with extra information)
 
-  **Call shape:**
+  **Call shape [`windowcf_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L11362):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowcf_debug_print(_q := input__q)
+  audio\dsp\liquid_dsp\windowcf_debug_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1176,10 +1176,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Destroy window object, freeing all internally memory
 
-  **Call shape:**
+  **Call shape [`windowcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L11368):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\windowcf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1192,10 +1192,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Index single element in buffer at a particular index This retrieves the \(i^{th}\) sample in the window, storing the output value in _v. This is equivalent to first invoking read() and then indexing on the resulting pointer; however the result is obtained much faster. Therefore setting the index to 0 returns the oldest value in the window.
 
-  **Call shape:**
+  **Call shape [`windowcf_index`](../../docs/core_catalog/bindings/audio.lm2#L22621):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowcf_index(_q := input__q; _i := input__i; _v := input__v)
+  audio\dsp\liquid_dsp\windowcf_index(input__q input__i input__v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1208,10 +1208,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Print window object to stdout
 
-  **Call shape:**
+  **Call shape [`windowcf_print`](../../docs/core_catalog/bindings/audio.lm2#L11374):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\windowcf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1224,10 +1224,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Shifts a single sample into the right side of the window, pushing the oldest (left-most) sample out of the end. Unlike stacks, the window object has no equivalent "pop" method, as values are retained in memory until they are overwritten.
 
-  **Call shape:**
+  **Call shape [`windowcf_push`](../../docs/core_catalog/bindings/audio.lm2#L22556):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowcf_push(_q := input__q; _v := input__v)
+  audio\dsp\liquid_dsp\windowcf_push(input__q input__v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1240,10 +1240,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Read the contents of the window by returning a pointer to the aligned internal memory array. This method guarantees that the elements are linearized. This method should only be used for reading; writing values to the buffer has unspecified results. Note that the returned pointer is only valid until another operation is performed on the window buffer object
 
-  **Call shape:**
+  **Call shape [`windowcf_read`](../../docs/core_catalog/bindings/audio.lm2#L22588):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowcf_read(_q := input__q; _v := input__v)
+  audio\dsp\liquid_dsp\windowcf_read(input__q input__v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1256,10 +1256,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Recreate window buffer object with new length. This extends an existing window's size, similar to the standard C library's realloc() to n samples. If the size of the new window is larger than the old one, the newest values are retained at the beginning of the buffer and the oldest values are truncated. If the size of the new window is smaller than the old one, the oldest values are truncated.
 
-  **Call shape:**
+  **Call shape [`windowcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L22604):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowcf_recreate(_q := input__q; _n := input__n)
+  audio\dsp\liquid_dsp\windowcf_recreate(input__q input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1272,10 +1272,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Reset window object (initialize to zeros)
 
-  **Call shape:**
+  **Call shape [`windowcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L11380):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\windowcf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1288,10 +1288,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Write array of elements onto window buffer Effectively, this is equivalent to pushing each sample one at a time, but executes much faster.
 
-  **Call shape:**
+  **Call shape [`windowcf_write`](../../docs/core_catalog/bindings/audio.lm2#L22572):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowcf_write(_q := input__q; _v := input__v; _n := input__n)
+  audio\dsp\liquid_dsp\windowcf_write(input__q input__v input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1304,10 +1304,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`windowf_copy`](../../docs/core_catalog/bindings/audio.lm2#L11391):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\windowf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1320,10 +1320,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Create window buffer object of a fixed length. Samples may be pushed into the buffer which retains the most recent \(n\) samples.
 
-  **Call shape:**
+  **Call shape [`windowf_create`](../../docs/core_catalog/bindings/audio.lm2#L30425):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowf_create(_n := input__n)
+  audio\dsp\liquid_dsp\windowf_create(input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1336,10 +1336,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Print window object to stdout (with extra information)
 
-  **Call shape:**
+  **Call shape [`windowf_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L11401):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowf_debug_print(_q := input__q)
+  audio\dsp\liquid_dsp\windowf_debug_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1352,10 +1352,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Destroy window object, freeing all internally memory
 
-  **Call shape:**
+  **Call shape [`windowf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L11407):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\windowf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1368,10 +1368,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Index single element in buffer at a particular index This retrieves the \(i^{th}\) sample in the window, storing the output value in _v. This is equivalent to first invoking read() and then indexing on the resulting pointer; however the result is obtained much faster. Therefore setting the index to 0 returns the oldest value in the window.
 
-  **Call shape:**
+  **Call shape [`windowf_index`](../../docs/core_catalog/bindings/audio.lm2#L22701):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowf_index(_q := input__q; _i := input__i; _v := input__v)
+  audio\dsp\liquid_dsp\windowf_index(input__q input__i input__v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1384,10 +1384,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Print window object to stdout
 
-  **Call shape:**
+  **Call shape [`windowf_print`](../../docs/core_catalog/bindings/audio.lm2#L11413):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowf_print(_q := input__q)
+  audio\dsp\liquid_dsp\windowf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1400,10 +1400,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Shifts a single sample into the right side of the window, pushing the oldest (left-most) sample out of the end. Unlike stacks, the window object has no equivalent "pop" method, as values are retained in memory until they are overwritten.
 
-  **Call shape:**
+  **Call shape [`windowf_push`](../../docs/core_catalog/bindings/audio.lm2#L22636):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowf_push(_q := input__q; _v := input__v)
+  audio\dsp\liquid_dsp\windowf_push(input__q input__v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1416,10 +1416,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Read the contents of the window by returning a pointer to the aligned internal memory array. This method guarantees that the elements are linearized. This method should only be used for reading; writing values to the buffer has unspecified results. Note that the returned pointer is only valid until another operation is performed on the window buffer object
 
-  **Call shape:**
+  **Call shape [`windowf_read`](../../docs/core_catalog/bindings/audio.lm2#L22668):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowf_read(_q := input__q; _v := input__v)
+  audio\dsp\liquid_dsp\windowf_read(input__q input__v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1432,10 +1432,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Recreate window buffer object with new length. This extends an existing window's size, similar to the standard C library's realloc() to n samples. If the size of the new window is larger than the old one, the newest values are retained at the beginning of the buffer and the oldest values are truncated. If the size of the new window is smaller than the old one, the oldest values are truncated.
 
-  **Call shape:**
+  **Call shape [`windowf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L22684):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowf_recreate(_q := input__q; _n := input__n)
+  audio\dsp\liquid_dsp\windowf_recreate(input__q input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1448,10 +1448,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Reset window object (initialize to zeros)
 
-  **Call shape:**
+  **Call shape [`windowf_reset`](../../docs/core_catalog/bindings/audio.lm2#L11419):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\windowf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1464,10 +1464,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Write array of elements onto window buffer Effectively, this is equivalent to pushing each sample one at a time, but executes much faster.
 
-  **Call shape:**
+  **Call shape [`windowf_write`](../../docs/core_catalog/bindings/audio.lm2#L22652):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowf_write(_q := input__q; _v := input__v; _n := input__n)
+  audio\dsp\liquid_dsp\windowf_write(input__q input__v input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1490,10 +1490,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Create cvsd object for encoding/decoding audio signal NOTE: _alpha must be in [0,1]
 
-  **Call shape:**
+  **Call shape [`cvsd_create`](../../docs/core_catalog/bindings/audio.lm2#L27621):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cvsd_create(_num_bits := input__num_bits; _zeta := input__zeta; _alpha := input__alpha)
+  audio\dsp\liquid_dsp\cvsd_create(input__num_bits input__zeta input__alpha)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1506,10 +1506,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Decode a single sample from input bit, returning the output sample value
 
-  **Call shape:**
+  **Call shape [`cvsd_decode`](../../docs/core_catalog/bindings/audio.lm2#L13227):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cvsd_decode(_q := input__q; _bit := input__bit)
+  audio\dsp\liquid_dsp\cvsd_decode(input__q input__bit)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1522,10 +1522,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Decode eight samples at a time
 
-  **Call shape:**
+  **Call shape [`cvsd_decode8`](../../docs/core_catalog/bindings/audio.lm2#L13242):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cvsd_decode8(_q := input__q; _data := input__data; _audio := input__audio)
+  audio\dsp\liquid_dsp\cvsd_decode8(input__q input__data input__audio)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1538,10 +1538,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Destroy cvsd object, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`cvsd_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4926):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cvsd_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\cvsd_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1554,10 +1554,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Encode a single sample, returning a single bit for encoding
 
-  **Call shape:**
+  **Call shape [`cvsd_encode`](../../docs/core_catalog/bindings/audio.lm2#L13255):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cvsd_encode(_q := input__q; _audio_sample := input__audio_sample)
+  audio\dsp\liquid_dsp\cvsd_encode(input__q input__audio_sample)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1570,10 +1570,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Encode eight samples at a time
 
-  **Call shape:**
+  **Call shape [`cvsd_encode8`](../../docs/core_catalog/bindings/audio.lm2#L13270):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cvsd_encode8(_q := input__q; _audio := input__audio; _data := input__data)
+  audio\dsp\liquid_dsp\cvsd_encode8(input__q input__audio input__data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1586,10 +1586,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Print cvsd object parameters to stdout
 
-  **Call shape:**
+  **Call shape [`cvsd_print`](../../docs/core_catalog/bindings/audio.lm2#L4932):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cvsd_print(_q := input__q)
+  audio\dsp\liquid_dsp\cvsd_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1602,10 +1602,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   float compress_alaw(float _x, float _a); float expand_alaw(float _x, float _a);
 
-  **Call shape:**
+  **Call shape [`quantize_adc`](../../docs/core_catalog/bindings/audio.lm2#L22812):**
 
   ```lm2
-  audio\dsp\liquid_dsp\quantize_adc(_x := input__x; _num_bits := input__num_bits)
+  audio\dsp\liquid_dsp\quantize_adc(input__x input__num_bits)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1616,10 +1616,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
 - [`audio\dsp\quantize_dac`](../../docs/core_catalog/bindings/audio.lm2#L30703)
 
-  **Call shape:**
+  **Call shape [`quantize_dac`](../../docs/core_catalog/bindings/audio.lm2#L30703):**
 
   ```lm2
-  audio\dsp\liquid_dsp\quantize_dac(_s := input__s; _num_bits := input__num_bits)
+  audio\dsp\liquid_dsp\quantize_dac(input__s input__num_bits)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1632,10 +1632,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Create quantizer object given compander type, input range, and the number of bits to represent the output
 
-  **Call shape:**
+  **Call shape [`quantizercf_create`](../../docs/core_catalog/bindings/audio.lm2#L17934):**
 
   ```lm2
-  audio\dsp\liquid_dsp\quantizercf_create(_ctype := input__ctype; _range := input__range; _num_bits := input__num_bits)
+  audio\dsp\liquid_dsp\quantizercf_create(input__ctype input__range input__num_bits)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1648,10 +1648,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Destroy object, freeing all internally-allocated memory.
 
-  **Call shape:**
+  **Call shape [`quantizercf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9569):**
 
   ```lm2
-  audio\dsp\liquid_dsp\quantizercf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\quantizercf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1664,10 +1664,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Execute quantizer as analog-to-digital converter, accepting input sample and returning digitized output bits
 
-  **Call shape:**
+  **Call shape [`quantizercf_execute_adc`](../../docs/core_catalog/bindings/audio.lm2#L20265):**
 
   ```lm2
-  audio\dsp\liquid_dsp\quantizercf_execute_adc(_q := input__q; _x := input__x; _s := input__s)
+  audio\dsp\liquid_dsp\quantizercf_execute_adc(input__q input__x input__s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1680,10 +1680,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Execute quantizer as digital-to-analog converter, accepting input bits and returning representation of original input sample
 
-  **Call shape:**
+  **Call shape [`quantizercf_execute_dac`](../../docs/core_catalog/bindings/audio.lm2#L20281):**
 
   ```lm2
-  audio\dsp\liquid_dsp\quantizercf_execute_dac(_q := input__q; _s := input__s; _x := input__x)
+  audio\dsp\liquid_dsp\quantizercf_execute_dac(input__q input__s input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1696,10 +1696,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Print object properties to stdout, including compander type and number of bits per sample
 
-  **Call shape:**
+  **Call shape [`quantizercf_print`](../../docs/core_catalog/bindings/audio.lm2#L9575):**
 
   ```lm2
-  audio\dsp\liquid_dsp\quantizercf_print(_q := input__q)
+  audio\dsp\liquid_dsp\quantizercf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1712,10 +1712,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Create quantizer object given compander type, input range, and the number of bits to represent the output
 
-  **Call shape:**
+  **Call shape [`quantizerf_create`](../../docs/core_catalog/bindings/audio.lm2#L17948):**
 
   ```lm2
-  audio\dsp\liquid_dsp\quantizerf_create(_ctype := input__ctype; _range := input__range; _num_bits := input__num_bits)
+  audio\dsp\liquid_dsp\quantizerf_create(input__ctype input__range input__num_bits)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1728,10 +1728,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Destroy object, freeing all internally-allocated memory.
 
-  **Call shape:**
+  **Call shape [`quantizerf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9586):**
 
   ```lm2
-  audio\dsp\liquid_dsp\quantizerf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\quantizerf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1744,10 +1744,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Execute quantizer as analog-to-digital converter, accepting input sample and returning digitized output bits
 
-  **Call shape:**
+  **Call shape [`quantizerf_execute_adc`](../../docs/core_catalog/bindings/audio.lm2#L20296):**
 
   ```lm2
-  audio\dsp\liquid_dsp\quantizerf_execute_adc(_q := input__q; _x := input__x; _s := input__s)
+  audio\dsp\liquid_dsp\quantizerf_execute_adc(input__q input__x input__s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1760,10 +1760,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Execute quantizer as digital-to-analog converter, accepting input bits and returning representation of original input sample
 
-  **Call shape:**
+  **Call shape [`quantizerf_execute_dac`](../../docs/core_catalog/bindings/audio.lm2#L20312):**
 
   ```lm2
-  audio\dsp\liquid_dsp\quantizerf_execute_dac(_q := input__q; _s := input__s; _x := input__x)
+  audio\dsp\liquid_dsp\quantizerf_execute_dac(input__q input__s input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1776,10 +1776,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Print object properties to stdout, including compander type and number of bits per sample
 
-  **Call shape:**
+  **Call shape [`quantizerf_print`](../../docs/core_catalog/bindings/audio.lm2#L9592):**
 
   ```lm2
-  audio\dsp\liquid_dsp\quantizerf_print(_q := input__q)
+  audio\dsp\liquid_dsp\quantizerf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1802,10 +1802,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   portable aligned memory allocation
 
-  **Call shape:**
+  **Call shape [`liquid_aligned_alloc`](../../docs/core_catalog/bindings/audio.lm2#L29784):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_aligned_alloc(_alignment := input__alignment; _size := input__size)
+  audio\dsp\liquid_dsp\liquid_aligned_alloc(input__alignment input__size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1818,10 +1818,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   portable aligned free
 
-  **Call shape:**
+  **Call shape [`liquid_aligned_free`](../../docs/core_catalog/bindings/audio.lm2#L29631):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_aligned_free(_p := input__p)
+  audio\dsp\liquid_dsp\liquid_aligned_free(input__p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1834,7 +1834,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   print build information
 
-  **Call shape:**
+  **Call shape [`liquid_build_info_print`](../../docs/core_catalog/bindings/audio.lm2#L29607):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_build_info_print()
@@ -1850,7 +1850,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   report error specifically for invalid object configuration
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `liquid_error_config_fl`:** variadic arguments require a finite typed specialization
 
   Source: [liquid.h:229](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L229) · [liquid.h:230](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L230)
 
@@ -1860,7 +1860,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   report error
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `liquid_error_fl`:** variadic arguments require a finite typed specialization
 
   Source: [liquid.h:226](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L226) · [liquid.h:227](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L227)
 
@@ -1870,10 +1870,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   get error string given code
 
-  **Call shape:**
+  **Call shape [`liquid_error_info`](../../docs/core_catalog/bindings/audio.lm2#L7759):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_error_info(_code := input__code)
+  audio\dsp\liquid_dsp\liquid_error_info(input__code)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1886,10 +1886,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   check which instruction extensions are supported on this system
 
-  **Call shape:**
+  **Call shape [`liquid_get_cpuinfo`](../../docs/core_catalog/bindings/audio.lm2#L7748):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_get_cpuinfo(_cpu := input__cpu)
+  audio\dsp\liquid_dsp\liquid_get_cpuinfo(input__cpu)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1902,10 +1902,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   returns crc_scheme based on input string
 
-  **Call shape:**
+  **Call shape [`liquid_getopt_str2crc`](../../docs/core_catalog/bindings/audio.lm2#L7930):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_getopt_str2crc(_str := input__str)
+  audio\dsp\liquid_dsp\liquid_getopt_str2crc(input__str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1918,10 +1918,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   returns fec_scheme based on input string
 
-  **Call shape:**
+  **Call shape [`liquid_getopt_str2fec`](../../docs/core_catalog/bindings/audio.lm2#L7940):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_getopt_str2fec(_str := input__str)
+  audio\dsp\liquid_dsp\liquid_getopt_str2fec(input__str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1934,10 +1934,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   returns filter type based on input string
 
-  **Call shape:**
+  **Call shape [`liquid_getopt_str2firfilt`](../../docs/core_catalog/bindings/audio.lm2#L7970):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_getopt_str2firfilt(_str := input__str)
+  audio\dsp\liquid_dsp\liquid_getopt_str2firfilt(input__str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1950,10 +1950,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   returns modulation_scheme based on input string
 
-  **Call shape:**
+  **Call shape [`liquid_getopt_str2mod`](../../docs/core_catalog/bindings/audio.lm2#L7960):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_getopt_str2mod(_str := input__str)
+  audio\dsp\liquid_dsp\liquid_getopt_str2mod(input__str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1966,10 +1966,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   returns window type based on input string
 
-  **Call shape:**
+  **Call shape [`liquid_getopt_str2window`](../../docs/core_catalog/bindings/audio.lm2#L7950):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_getopt_str2window(_str := input__str)
+  audio\dsp\liquid_dsp\liquid_getopt_str2window(input__str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1982,10 +1982,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   determine if all requested keywords are present in the existing keywords returns true if every non-empty keyword in _requested also appears in _existing as an exact, comma-delimited token match; an empty _requested is considered a subset of any _existing (returns true)
 
-  **Call shape:**
+  **Call shape [`liquid_keywords_subset`](../../docs/core_catalog/bindings/audio.lm2#L7920):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_keywords_subset(_existing := input__existing; _requested := input__requested)
+  audio\dsp\liquid_dsp\liquid_keywords_subset(input__existing input__requested)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1996,7 +1996,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
 - [`audio\dsp\liquid_libversion`](../../docs/core_catalog/bindings/audio.lm2#L29569)
 
-  **Call shape:**
+  **Call shape [`liquid_libversion`](../../docs/core_catalog/bindings/audio.lm2#L29569):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_libversion()
@@ -2010,7 +2010,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
 - [`audio\dsp\liquid_libversion_number`](../../docs/core_catalog/bindings/audio.lm2#L29620)
 
-  **Call shape:**
+  **Call shape [`liquid_libversion_number`](../../docs/core_catalog/bindings/audio.lm2#L29620):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_libversion_number()
@@ -2026,10 +2026,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   MODULE : utility
 
-  **Call shape:**
+  **Call shape [`liquid_malloc_copy`](../../docs/core_catalog/bindings/audio.lm2#L23626):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_malloc_copy(_orig := input__orig; _num := input__num; _size := input__size)
+  audio\dsp\liquid_dsp\liquid_malloc_copy(input__orig input__num input__size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2042,10 +2042,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Print string of bits to stdout
 
-  **Call shape:**
+  **Call shape [`liquid_print_bitstring`](../../docs/core_catalog/bindings/audio.lm2#L30791):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_print_bitstring(_x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\liquid_print_bitstring(input__x input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2058,7 +2058,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Print compact list of existing and available CRC schemes
 
-  **Call form:** C99 f() does not establish the argument contract
+  **Call form `liquid_print_crc_schemes`:** C99 f() does not establish the argument contract
 
   Source: [liquid.h:1711](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1711) · [liquid.h:1712](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1712)
 
@@ -2068,7 +2068,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Print compact list of existing and available FEC schemes
 
-  **Call form:** C99 f() does not establish the argument contract
+  **Call form `liquid_print_fec_schemes`:** C99 f() does not establish the argument contract
 
   Source: [liquid.h:1802](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1802) · [liquid.h:1803](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1803)
 
@@ -2078,7 +2078,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Print compact list of existing and available modulation schemes
 
-  **Call form:** C99 f() does not establish the argument contract
+  **Call form `liquid_print_modulation_schemes`:** C99 f() does not establish the argument contract
 
   Source: [liquid.h:8801](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8801) · [liquid.h:8802](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8802)
 
@@ -2088,7 +2088,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   Print compact list of existing and available windowing functions
 
-  **Call form:** C99 f() does not establish the argument contract
+  **Call form `liquid_print_windows`:** C99 f() does not establish the argument contract
 
   Source: [liquid.h:7889](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7889) · [liquid.h:7890](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7890)
 
@@ -2098,10 +2098,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   detect best runtime hardware acceleration mode to NULL for generic build-time version. For example, the CPU might support AVX2, but the algorithm might not have an implementation for AVX2 in which case liquid_runtime_detect() would return the next best option.
 
-  **Call shape:**
+  **Call shape [`liquid_runtime_detect`](../../docs/core_catalog/bindings/audio.lm2#L7996):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_runtime_detect(_impl := input__impl)
+  audio\dsp\liquid_dsp\liquid_runtime_detect(input__impl)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2114,10 +2114,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   check which instruction extensions are supported on this system
 
-  **Call shape:**
+  **Call shape [`liquid_runtime_supported`](../../docs/core_catalog/bindings/audio.lm2#L7872):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_runtime_supported(_q := input__q)
+  audio\dsp\liquid_dsp\liquid_runtime_supported(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2130,7 +2130,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   compact: create and start timer
 
-  **Call shape:**
+  **Call shape [`liquid_tic`](../../docs/core_catalog/bindings/audio.lm2#L29561):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_tic()
@@ -2146,10 +2146,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   create and start timer
 
-  **Call shape:**
+  **Call shape [`liquid_timer_create`](../../docs/core_catalog/bindings/audio.lm2#L12001):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_timer_create(_type := input__type)
+  audio\dsp\liquid_dsp\liquid_timer_create(input__type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2162,10 +2162,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   destroy timer
 
-  **Call shape:**
+  **Call shape [`liquid_timer_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7899):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_timer_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\liquid_timer_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2178,10 +2178,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   reset timer
 
-  **Call shape:**
+  **Call shape [`liquid_timer_tic`](../../docs/core_catalog/bindings/audio.lm2#L7905):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_timer_tic(_q := input__q)
+  audio\dsp\liquid_dsp\liquid_timer_tic(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2194,10 +2194,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   retrieve runtime in seconds since last tic
 
-  **Call shape:**
+  **Call shape [`liquid_timer_toc`](../../docs/core_catalog/bindings/audio.lm2#L7883):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_timer_toc(_q := input__q)
+  audio\dsp\liquid_dsp\liquid_timer_toc(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2210,10 +2210,10 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   compact: destroy timer and retrieve runtime in seconds
 
-  **Call shape:**
+  **Call shape [`liquid_toc`](../../docs/core_catalog/bindings/audio.lm2#L7889):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_toc(_q := input__q)
+  audio\dsp\liquid_dsp\liquid_toc(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

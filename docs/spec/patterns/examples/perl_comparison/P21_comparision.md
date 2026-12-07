@@ -24,7 +24,7 @@
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
 | LMX процедурный | 287 | 554 | 21 |
-| LMX функциональный | 133 | 174 | 6 |
+| LMX функциональный | 131 | 172 | 6 |
 | Perl | <span style="color:#176233"><u>90</u></span> | 115 | 6 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -40,7 +40,7 @@ Example:
         []char: from "ACGT"
         []char: to "TGCA"
         []char: out []
-        sys\resize(out; length(text))
+        sys\resize(out, length(text))
         int: i 0
         while: i < length(text)
             char: value text[i]
@@ -65,10 +65,10 @@ Example:
     return: []char
     run:
         throws: copy(@translate\throws) copy(@reverse\throws)
-        return: \reverse(translate(text; "ACGT"; "TGCA"))
+        return: \reverse(translate(text "ACGT" "TGCA"))
 ```
 
-[Полный исходник](source/lmx/P21.lm3). 133 непробельных символов; 6 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/P21.lm3). 131 непробельных символов; 6 непустых строк. Все объявления и Throws включены.
 
 ## Perl
 

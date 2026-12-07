@@ -176,15 +176,18 @@ class ExpressionTests(unittest.TestCase):
         self.assertEqual(tree.args[1].value, '&&')
 
     def test_call_paths_named_actuals_and_c_door(self):
-        tree = self.expr('math\\sum(b := 2; a := c.strlen("x"))')
+        tree = self.expr('math\\sum(b := 2, a := c.strlen("x"))')
         self.assertEqual(tree.args[0].kind, 'path')
         self.assertEqual(tree.args[0].value, 'sum')
         self.assertEqual([a.value for a in tree.args[1:]], ['b', 'a'])
         self.assertEqual(tree.args[2].args[0].args[0].value, 'c.strlen')
 
-    def test_comma_does_not_close_named_actual(self):
-        with self.assertRaisesRegex(BootstrapError, 'comma does not close'):
-            self.expr('f(a := 1, b := 2)')
+    def test_named_actuals_use_ordinary_space_and_comma_boundaries(self):
+        expected = self.shape(self.expr('f(a := 1, b := 2)'))
+        for text in ('f(a := 1 b := 2)', 'f(a := 1; b := 2)'):
+            with self.subTest(text=text):
+                self.assertEqual(self.shape(self.expr(text)), expected)
+        self.assertEqual([a.kind for a in self.expr('f(a := 1, 2)').args[1:]], ['named', 'number'])
         self.assertEqual(len(self.expr('f(1, 2)').args), 3)
 
     def test_grouping_is_not_flattened(self):
@@ -290,15 +293,24 @@ class ExpressionTests(unittest.TestCase):
         mixed = self.shape(self.expr('f(a, 1 + 1, c)'))
         self.assertEqual(self.shape(self.expr('f(a 1 + 1 c)')), mixed)
         self.assertEqual(self.shape(self.expr('f(a; 1 + 1; c)')), mixed)
-        # A named actual is closed by its semicolon, as before.
+        # Single-field semicolon Structures still unwrap during evaluation.
         named = self.expr('f(a; b := 1; c)')
         self.assertEqual([item.kind for item in named.args[1:]], ['name', 'named', 'name'])
 
     def test_a_segment_of_two_atoms_is_a_limit_of_the_bootstrap_subset(self):
         # In the language `f(a; b c)` is a call whose second actual is an anonymous Structure of two fields. The
         # bootstrap subset holds no such actual yet and says so; the form itself is not wrong.
-        with self.assertRaisesRegex(BootstrapError, 'outside the bootstrap subset'):
-            self.expr('f(a; b c)')
+        for text in ('f(a; b c)', 'f(a := 1 b := 2; c := 3)'):
+            with self.subTest(text=text), self.assertRaisesRegex(BootstrapError, 'outside the bootstrap subset'):
+                self.expr(text)
+
+    def test_trailing_semicolon_keeps_the_structure_boundary(self):
+        for text in ('f(a b;)', 'f(a := 1 b := 2;)'):
+            with self.subTest(text=text), self.assertRaisesRegex(BootstrapError, 'multi-field semicolon'):
+                self.expr(text)
+        for trailing, plain in (('f(a;)', 'f(a)'), ('f(a := 1;)', 'f(a := 1)')):
+            with self.subTest(text=trailing):
+                self.assertEqual(self.shape(self.expr(trailing)), self.shape(self.expr(plain)))
 
     def test_unsupported_forms_are_not_partially_accepted(self):
         for text in ['a b', 'f(1;;2)', 'a[1:2]', 'a ** b', '1 +', 'a[1)']:

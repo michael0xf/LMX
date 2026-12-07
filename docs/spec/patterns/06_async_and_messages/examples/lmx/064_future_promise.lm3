@@ -6,7 +6,7 @@ FutureMessage:
     @: waiters
     @: replies
     reply:
-        replies\send(requestId; node\value)
+        replies\send(requestId node\value)
     get:
         if: node\ready = 1
             reply()

@@ -43,10 +43,10 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   Fetch a dbm record value by key
 
-  **Call shape:**
+  **Call shape [`apr_dbm_fetch`](../../docs/core_catalog/bindings/db.lm2#L112):**
 
   ```lm2
-  db\apr_util\dbm_fetch(dbm := input_dbm; key := input_key; pvalue := input_pvalue)
+  db\apr_util\dbm_fetch(input_dbm input_key input_pvalue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -59,10 +59,10 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   Retrieve the first record key from a dbm
 
-  **Call shape:**
+  **Call shape [`apr_dbm_firstkey`](../../docs/core_catalog/bindings/db.lm2#L125):**
 
   ```lm2
-  db\apr_util\dbm_firstkey(dbm := input_dbm; pkey := input_pkey)
+  db\apr_util\dbm_firstkey(input_dbm input_pkey)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -75,10 +75,10 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   If the specified file/path were passed to apr_dbm_open(), return the actual file/path names which would be (created and) used. At most, two files may be used; used2 may be NULL if only one file is used. The dbm file(s) don't need to exist. This function only manipulates the pathnames.
 
-  **Call shape:**
+  **Call shape [`apr_dbm_get_usednames`](../../docs/core_catalog/bindings/db.lm2#L489):**
 
   ```lm2
-  db\apr_util\dbm_get_usednames(pool := input_pool; pathname := input_pathname; used1 := input_used1; used2 := input_used2)
+  db\apr_util\dbm_get_usednames(input_pool input_pathname input_used1 input_used2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -93,10 +93,10 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   **Result:** An error if the specified type is invalid.
 
-  **Call shape:**
+  **Call shape [`apr_dbm_get_usednames_ex`](../../docs/core_catalog/bindings/db.lm2#L445):**
 
   ```lm2
-  db\apr_util\dbm_get_usednames_ex(pool := input_pool; type := input_type; pathname := input_pathname; used1 := input_used1; used2 := input_used2)
+  db\apr_util\dbm_get_usednames_ex(input_pool input_type input_pathname input_used1 input_used2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -111,10 +111,10 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   **Result:** The errbuf parameter, for convenience.
 
-  **Call shape:**
+  **Call shape [`apr_dbm_geterror`](../../docs/core_catalog/bindings/db.lm2#L150):**
 
   ```lm2
-  db\apr_util\dbm_geterror(dbm := input_dbm; errcode := input_errcode; errbuf := input_errbuf; errbufsize := input_errbufsize)
+  db\apr_util\dbm_geterror(input_dbm input_errcode input_errbuf input_errbufsize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -127,10 +127,10 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   Retrieve the next record key from a dbm
 
-  **Call shape:**
+  **Call shape [`apr_dbm_nextkey`](../../docs/core_catalog/bindings/db.lm2#L132):**
 
   ```lm2
-  db\apr_util\dbm_nextkey(dbm := input_dbm; pkey := input_pkey)
+  db\apr_util\dbm_nextkey(input_dbm input_pkey)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -143,10 +143,10 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   Add a key to a hash for a multiget query if the hash (*value) is NULL it will be created
 
-  **Call shape:**
+  **Call shape [`apr_memcache_add_multget_key`](../../docs/core_catalog/bindings/db.lm2#L422):**
 
   ```lm2
-  db\apr_util\memcache_add_multget_key(data_pool := input_data_pool; key := input_key; values := input_values)
+  db\apr_util\memcache_add_multget_key(input_data_pool input_key input_values)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -161,10 +161,10 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   **Result:** Server with matching Hostname and Port, or NULL if none was found.
 
-  **Call shape:**
+  **Call shape [`apr_memcache_find_server`](../../docs/core_catalog/bindings/db.lm2#L305):**
 
   ```lm2
-  db\apr_util\memcache_find_server(mc := input_mc; host := input_host; port := input_port)
+  db\apr_util\memcache_find_server(input_mc input_host input_port)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -179,10 +179,10 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   **Result:** server that controls specified hash
 
-  **Call shape:**
+  **Call shape [`apr_memcache_find_server_hash`](../../docs/core_catalog/bindings/db.lm2#L194):**
 
   ```lm2
-  db\apr_util\memcache_find_server_hash(mc := input_mc; hash := input_hash)
+  db\apr_util\memcache_find_server_hash(input_mc input_hash)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -195,10 +195,10 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   server selection compatible with the standard Perl Client.
 
-  **Call shape:**
+  **Call shape [`apr_memcache_find_server_hash_default`](../../docs/core_catalog/bindings/db.lm2#L46):**
 
   ```lm2
-  db\apr_util\memcache_find_server_hash_default(baton := input_baton; mc := input_mc; hash := input_hash)
+  db\apr_util\memcache_find_server_hash_default(input_baton input_mc input_hash)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -211,10 +211,10 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   Gets a value from the server, allocating the value out of p
 
-  **Call shape:**
+  **Call shape [`apr_memcache_getp`](../../docs/core_catalog/bindings/db.lm2#L373):**
 
   ```lm2
-  db\apr_util\memcache_getp(mc := input_mc; p := input_p; key := input_key; baton := input_baton; len := input_len; flags := input_flags)
+  db\apr_util\memcache_getp(input_mc input_p input_key input_baton input_len input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -227,10 +227,10 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   Gets multiple values from the server, allocating the values out of p
 
-  **Call shape:**
+  **Call shape [`apr_memcache_multgetp`](../../docs/core_catalog/bindings/db.lm2#L391):**
 
   ```lm2
-  db\apr_util\memcache_multgetp(mc := input_mc; temp_pool := input_temp_pool; data_pool := input_data_pool; values := input_values)
+  db\apr_util\memcache_multgetp(input_mc input_temp_pool input_data_pool input_values)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -243,10 +243,10 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   Fetch an sdbm record value by key
 
-  **Call shape:**
+  **Call shape [`apr_sdbm_fetch`](../../docs/core_catalog/bindings/db.lm2#L573):**
 
   ```lm2
-  db\apr_util\sdbm_fetch(db := input_db; value := input_value; key := input_key)
+  db\apr_util\sdbm_fetch(input_db input_value input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -259,10 +259,10 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   Retrieve the first record key from a dbm The keys returned are not ordered. To traverse the list of keys for an sdbm opened with APR_SHARELOCK, the caller must use apr_sdbm_lock prior to retrieving the first record, and hold the lock until after the last call to apr_sdbm_nextkey.
 
-  **Call shape:**
+  **Call shape [`apr_sdbm_firstkey`](../../docs/core_catalog/bindings/db.lm2#L551):**
 
   ```lm2
-  db\apr_util\sdbm_firstkey(db := input_db; key := input_key)
+  db\apr_util\sdbm_firstkey(input_db input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -275,10 +275,10 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   Retrieve the next record key from an sdbm
 
-  **Call shape:**
+  **Call shape [`apr_sdbm_nextkey`](../../docs/core_catalog/bindings/db.lm2#L558):**
 
   ```lm2
-  db\apr_util\sdbm_nextkey(db := input_db; key := input_key)
+  db\apr_util\sdbm_nextkey(input_db input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -303,10 +303,10 @@ Writing associates a key with a value; deletion removes that association. Local 
 
   Delete a dbm record value by key It is not an error to delete a non-existent record.
 
-  **Call shape:**
+  **Call shape [`apr_dbm_delete`](../../docs/core_catalog/bindings/db.lm2#L70):**
 
   ```lm2
-  db\apr_util\dbm_delete(dbm := input_dbm; key := input_key)
+  db\apr_util\dbm_delete(input_dbm input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -319,10 +319,10 @@ Writing associates a key with a value; deletion removes that association. Local 
 
   Deletes a key from a server
 
-  **Call shape:**
+  **Call shape [`apr_memcache_delete`](../../docs/core_catalog/bindings/db.lm2#L320):**
 
   ```lm2
-  db\apr_util\memcache_delete(mc := input_mc; key := input_key; timeout := input_timeout)
+  db\apr_util\memcache_delete(input_mc input_key input_timeout)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -335,10 +335,10 @@ Writing associates a key with a value; deletion removes that association. Local 
 
   Sets a value by key on the server
 
-  **Call shape:**
+  **Call shape [`apr_memcache_set`](../../docs/core_catalog/bindings/db.lm2#L289):**
 
   ```lm2
-  db\apr_util\memcache_set(mc := input_mc; key := input_key; baton := input_baton; data_size := input_data_size; timeout := input_timeout; flags := input_flags)
+  db\apr_util\memcache_set(input_mc input_key input_baton input_data_size input_timeout input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -351,10 +351,10 @@ Writing associates a key with a value; deletion removes that association. Local 
 
   Delete an sdbm record value by key It is not an error to delete a non-existent record.
 
-  **Call shape:**
+  **Call shape [`apr_sdbm_delete`](../../docs/core_catalog/bindings/db.lm2#L520):**
 
   ```lm2
-  db\apr_util\sdbm_delete(db := input_db; key := input_key)
+  db\apr_util\sdbm_delete(input_db input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -380,10 +380,10 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   Close a dbm file previously opened by apr_dbm_open
 
-  **Call shape:**
+  **Call shape [`apr_dbm_close`](../../docs/core_catalog/bindings/db.lm2#L655):**
 
   ```lm2
-  db\apr_util\dbm_close(dbm := input_dbm)
+  db\apr_util\dbm_close(input_dbm)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -396,10 +396,10 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   Search for a key within the dbm
 
-  **Call shape:**
+  **Call shape [`apr_dbm_exists`](../../docs/core_catalog/bindings/db.lm2#L82):**
 
   ```lm2
-  db\apr_util\dbm_exists(dbm := input_dbm; key := input_key)
+  db\apr_util\dbm_exists(input_dbm input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -412,10 +412,10 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   Proactively toss any memory associated with the apr_datum_t.
 
-  **Call shape:**
+  **Call shape [`apr_dbm_freedatum`](../../docs/core_catalog/bindings/db.lm2#L58):**
 
   ```lm2
-  db\apr_util\dbm_freedatum(dbm := input_dbm; data := input_data)
+  db\apr_util\dbm_freedatum(input_dbm input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -428,10 +428,10 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   Open a dbm file by file name The dbm name may not be a true file name, as many dbm packages append suffixes for seperate data and index files.
 
-  **Call shape:**
+  **Call shape [`apr_dbm_open`](../../docs/core_catalog/bindings/db.lm2#L622):**
 
   ```lm2
-  db\apr_util\dbm_open(dbm := input_dbm; name := input_name; mode := input_mode; perm := input_perm; cntxt := input_cntxt)
+  db\apr_util\dbm_open(input_dbm input_name input_mode input_perm input_cntxt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -444,10 +444,10 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   Open a dbm file by file name and type of DBM The dbm name may not be a true file name, as many dbm packages append suffixes for seperate data and index files. In apr-util 0.9 and 1.x, the type arg was case insensitive. This was highly inefficient, and as of 2.x the dbm name must be provided in the correct case (lower case for all bundled providers)
 
-  **Call shape:**
+  **Call shape [`apr_dbm_open_ex`](../../docs/core_catalog/bindings/db.lm2#L600):**
 
   ```lm2
-  db\apr_util\dbm_open_ex(dbm := input_dbm; type := input_type; name := input_name; mode := input_mode; perm := input_perm; cntxt := input_cntxt)
+  db\apr_util\dbm_open_ex(input_dbm input_type input_name input_mode input_perm input_cntxt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -460,10 +460,10 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   Store a dbm record value by key
 
-  **Call shape:**
+  **Call shape [`apr_dbm_store`](../../docs/core_catalog/bindings/db.lm2#L97):**
 
   ```lm2
-  db\apr_util\dbm_store(dbm := input_dbm; key := input_key; value := input_value)
+  db\apr_util\dbm_store(input_dbm input_key input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -479,10 +479,10 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
   **Result:** APR_SUCCESS if the key was added, APR_EEXIST if the key
   already exists on the server.
 
-  **Call shape:**
+  **Call shape [`apr_memcache_add`](../../docs/core_catalog/bindings/db.lm2#L266):**
 
   ```lm2
-  db\apr_util\memcache_add(mc := input_mc; key := input_key; baton := input_baton; data_size := input_data_size; timeout := input_timeout; flags := input_flags)
+  db\apr_util\memcache_add(input_mc input_key input_baton input_data_size input_timeout input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -495,10 +495,10 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   Adds a server to a client object Adding servers is not thread safe, and should be done once at startup.
 
-  **Call shape:**
+  **Call shape [`apr_memcache_add_server`](../../docs/core_catalog/bindings/db.lm2#L352):**
 
   ```lm2
-  db\apr_util\memcache_add_server(mc := input_mc; server := input_server)
+  db\apr_util\memcache_add_server(input_mc input_server)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -511,10 +511,10 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   Creates a new memcached client object
 
-  **Call shape:**
+  **Call shape [`apr_memcache_create`](../../docs/core_catalog/bindings/db.lm2#L408):**
 
   ```lm2
-  db\apr_util\memcache_create(p := input_p; max_servers := input_max_servers; flags := input_flags; mc := input_mc)
+  db\apr_util\memcache_create(input_p input_max_servers input_flags input_mc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -527,10 +527,10 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   Decrements a value
 
-  **Call shape:**
+  **Call shape [`apr_memcache_decr`](../../docs/core_catalog/bindings/db.lm2#L228):**
 
   ```lm2
-  db\apr_util\memcache_decr(mc := input_mc; key := input_key; n := input_n; new_value := input_new_value)
+  db\apr_util\memcache_decr(input_mc input_key input_n input_new_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -543,10 +543,10 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   Disable a Server
 
-  **Call shape:**
+  **Call shape [`apr_memcache_disable_server`](../../docs/core_catalog/bindings/db.lm2#L333):**
 
   ```lm2
-  db\apr_util\memcache_disable_server(mc := input_mc; ms := input_ms)
+  db\apr_util\memcache_disable_server(input_mc input_ms)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -559,10 +559,10 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   Enables a Server for use again
 
-  **Call shape:**
+  **Call shape [`apr_memcache_enable_server`](../../docs/core_catalog/bindings/db.lm2#L340):**
 
   ```lm2
-  db\apr_util\memcache_enable_server(mc := input_mc; ms := input_ms)
+  db\apr_util\memcache_enable_server(input_mc input_ms)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -577,10 +577,10 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   **Result:** crc32 hash of data
 
-  **Call shape:**
+  **Call shape [`apr_memcache_hash`](../../docs/core_catalog/bindings/db.lm2#L211):**
 
   ```lm2
-  db\apr_util\memcache_hash(mc := input_mc; data := input_data; data_len := input_data_len)
+  db\apr_util\memcache_hash(input_mc input_data input_data_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -593,10 +593,10 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   Pure CRC32 Hash. Used by some clients.
 
-  **Call shape:**
+  **Call shape [`apr_memcache_hash_crc32`](../../docs/core_catalog/bindings/db.lm2#L23):**
 
   ```lm2
-  db\apr_util\memcache_hash_crc32(baton := input_baton; data := input_data; data_len := input_data_len)
+  db\apr_util\memcache_hash_crc32(input_baton input_data input_data_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -609,10 +609,10 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   hash compatible with the standard Perl Client.
 
-  **Call shape:**
+  **Call shape [`apr_memcache_hash_default`](../../docs/core_catalog/bindings/db.lm2#L31):**
 
   ```lm2
-  db\apr_util\memcache_hash_default(baton := input_baton; data := input_data; data_len := input_data_len)
+  db\apr_util\memcache_hash_default(input_baton input_data input_data_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -625,10 +625,10 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   Increments a value
 
-  **Call shape:**
+  **Call shape [`apr_memcache_incr`](../../docs/core_catalog/bindings/db.lm2#L244):**
 
   ```lm2
-  db\apr_util\memcache_incr(mc := input_mc; key := input_key; n := input_n; nv := input_nv)
+  db\apr_util\memcache_incr(input_mc input_key input_n input_nv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -644,10 +644,10 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
   **Result:** APR_SUCCESS if the key was added, APR_EEXIST if the key
   did not exist on the server.
 
-  **Call shape:**
+  **Call shape [`apr_memcache_replace`](../../docs/core_catalog/bindings/db.lm2#L278):**
 
   ```lm2
-  db\apr_util\memcache_replace(mc := input_mc; key := input_key; baton := input_baton; data_size := input_data_size; timeout := input_timeout; flags := input_flags)
+  db\apr_util\memcache_replace(input_mc input_key input_baton input_data_size input_timeout input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -660,10 +660,10 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   Creates a new Server Object min, smax, and max are only used when APR_HAS_THREADS
 
-  **Call shape:**
+  **Call shape [`apr_memcache_server_create`](../../docs/core_catalog/bindings/db.lm2#L470):**
 
   ```lm2
-  db\apr_util\memcache_server_create(p := input_p; host := input_host; port := input_port; min := input_min; smax := input_smax; max := input_max; ttl := input_ttl; ns := input_ns)
+  db\apr_util\memcache_server_create(input_p input_host input_port input_min input_smax input_max input_ttl input_ns)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -676,10 +676,10 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   Query a server for statistics
 
-  **Call shape:**
+  **Call shape [`apr_memcache_stats`](../../docs/core_catalog/bindings/db.lm2#L165):**
 
   ```lm2
-  db\apr_util\memcache_stats(ms := input_ms; p := input_p; stats := input_stats)
+  db\apr_util\memcache_stats(input_ms input_p input_stats)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -692,10 +692,10 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   Query a server's version
 
-  **Call shape:**
+  **Call shape [`apr_memcache_version`](../../docs/core_catalog/bindings/db.lm2#L180):**
 
   ```lm2
-  db\apr_util\memcache_version(ms := input_ms; p := input_p; baton := input_baton)
+  db\apr_util\memcache_version(input_ms input_p input_baton)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -708,10 +708,10 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   Close an sdbm file previously opened by apr_sdbm_open
 
-  **Call shape:**
+  **Call shape [`apr_sdbm_close`](../../docs/core_catalog/bindings/db.lm2#L666):**
 
   ```lm2
-  db\apr_util\sdbm_close(db := input_db)
+  db\apr_util\sdbm_close(input_db)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -724,10 +724,10 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   Lock an sdbm database for concurency of multiple operations Calls to apr_sdbm_lock may be nested. All apr_sdbm functions perform implicit locking. Since an APR_FLOCK_SHARED lock cannot be portably promoted to an APR_FLOCK_EXCLUSIVE lock, apr_sdbm_store and apr_sdbm_delete calls will fail if an APR_FLOCK_SHARED lock is held. The apr_sdbm_lock call requires the database to be opened with the APR_SHARELOCK mode value.
 
-  **Call shape:**
+  **Call shape [`apr_sdbm_lock`](../../docs/core_catalog/bindings/db.lm2#L536):**
 
   ```lm2
-  db\apr_util\sdbm_lock(db := input_db; type := input_type)
+  db\apr_util\sdbm_lock(input_db input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -740,10 +740,10 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   Open an sdbm database by file name The sdbm name is not a true file name, as sdbm appends suffixes for seperate data and index files.
 
-  **Call shape:**
+  **Call shape [`apr_sdbm_open`](../../docs/core_catalog/bindings/db.lm2#L645):**
 
   ```lm2
-  db\apr_util\sdbm_open(db := input_db; name := input_name; mode := input_mode; perms := input_perms; p := input_p)
+  db\apr_util\sdbm_open(input_db input_name input_mode input_perms input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -756,10 +756,10 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   Returns true if the sdbm database opened for read-only access
 
-  **Call shape:**
+  **Call shape [`apr_sdbm_rdonly`](../../docs/core_catalog/bindings/db.lm2#L682):**
 
   ```lm2
-  db\apr_util\sdbm_rdonly(db := input_db)
+  db\apr_util\sdbm_rdonly(input_db)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -772,10 +772,10 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   Store an sdbm record value by key
 
-  **Call shape:**
+  **Call shape [`apr_sdbm_store`](../../docs/core_catalog/bindings/db.lm2#L507):**
 
   ```lm2
-  db\apr_util\sdbm_store(db := input_db; key := input_key; value := input_value; opt := input_opt)
+  db\apr_util\sdbm_store(input_db input_key input_value input_opt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -788,10 +788,10 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   Release an sdbm lock previously aquired by apr_sdbm_lock
 
-  **Call shape:**
+  **Call shape [`apr_sdbm_unlock`](../../docs/core_catalog/bindings/db.lm2#L672):**
 
   ```lm2
-  db\apr_util\sdbm_unlock(db := input_db)
+  db\apr_util\sdbm_unlock(input_db)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

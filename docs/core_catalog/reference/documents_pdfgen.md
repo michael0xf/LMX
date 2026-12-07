@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/documents_pdfgen.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\pdf](../bindings/document.lm2#L89487).
+Адаптеры: [document\pdf](../bindings/document.lm2#L89491).
 
 Версия: `0.1.0`.
 Записей: **33**; кандидатов вызова: **29**; scalar prototypes: **0**.

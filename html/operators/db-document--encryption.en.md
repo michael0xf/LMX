@@ -28,10 +28,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_auto_encryption_opts_set_key_expiration`](../../docs/core_catalog/bindings/db.lm2#L5029)
 
-  **Call shape:**
+  **Call shape [`mongoc_auto_encryption_opts_set_key_expiration`](../../docs/core_catalog/bindings/db.lm2#L5029):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_key_expiration(opts := input_opts; expiration := input_expiration)
+  db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_key_expiration(input_opts input_expiration)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -42,10 +42,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_auto_encryption_opts_set_keyvault_client`](../../docs/core_catalog/bindings/db.lm2#L4994)
 
-  **Call shape:**
+  **Call shape [`mongoc_auto_encryption_opts_set_keyvault_client`](../../docs/core_catalog/bindings/db.lm2#L4994):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_keyvault_client(opts := input_opts; client := input_client)
+  db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_keyvault_client(input_opts input_client)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -56,10 +56,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_auto_encryption_opts_set_keyvault_client_pool`](../../docs/core_catalog/bindings/db.lm2#L5005)
 
-  **Call shape:**
+  **Call shape [`mongoc_auto_encryption_opts_set_keyvault_client_pool`](../../docs/core_catalog/bindings/db.lm2#L5005):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_keyvault_client_pool(opts := input_opts; pool := input_pool)
+  db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_keyvault_client_pool(input_opts input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -70,10 +70,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_auto_encryption_opts_set_keyvault_namespace`](../../docs/core_catalog/bindings/db.lm2#L4983)
 
-  **Call shape:**
+  **Call shape [`mongoc_auto_encryption_opts_set_keyvault_namespace`](../../docs/core_catalog/bindings/db.lm2#L4983):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_keyvault_namespace(opts := input_opts; db := input_db; coll := input_coll)
+  db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_keyvault_namespace(input_opts input_db input_coll)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -84,10 +84,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_auto_encryption_opts_set_kms_providers`](../../docs/core_catalog/bindings/db.lm2#L4950)
 
-  **Call shape:**
+  **Call shape [`mongoc_auto_encryption_opts_set_kms_providers`](../../docs/core_catalog/bindings/db.lm2#L4950):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_kms_providers(opts := input_opts; kms_providers := input_kms_providers)
+  db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_kms_providers(input_opts input_kms_providers)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -98,10 +98,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_add_key_alt_name`](../../docs/core_catalog/bindings/db.lm2#L6186)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_add_key_alt_name`](../../docs/core_catalog/bindings/db.lm2#L6186):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_add_key_alt_name(client_encryption := input_client_encryption; keyid := input_keyid; keyaltname := input_keyaltname; key_doc := input_key_doc; error := input_error)
+  db\document\mongo_c_driver\mongoc_client_encryption_add_key_alt_name(input_client_encryption input_keyid input_keyaltname input_key_doc input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -112,10 +112,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_create_datakey`](../../docs/core_catalog/bindings/db.lm2#L6101)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_create_datakey`](../../docs/core_catalog/bindings/db.lm2#L6101):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_create_datakey(client_encryption := input_client_encryption; kms_provider := input_kms_provider; opts := input_opts; keyid := input_keyid; error := input_error)
+  db\document\mongo_c_driver\mongoc_client_encryption_create_datakey(input_client_encryption input_kms_provider input_opts input_keyid input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -126,10 +126,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_datakey_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L9832)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_datakey_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L9832):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_datakey_opts_destroy(opts := input_opts)
+  db\document\mongo_c_driver\mongoc_client_encryption_datakey_opts_destroy(input_opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -140,7 +140,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_datakey_opts_new`](../../docs/core_catalog/bindings/db.lm2#L9406)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_datakey_opts_new`](../../docs/core_catalog/bindings/db.lm2#L9406):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_encryption_datakey_opts_new()
@@ -154,10 +154,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_datakey_opts_set_keyaltnames`](../../docs/core_catalog/bindings/db.lm2#L5744)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_datakey_opts_set_keyaltnames`](../../docs/core_catalog/bindings/db.lm2#L5744):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_datakey_opts_set_keyaltnames(opts := input_opts; keyaltnames := input_keyaltnames; keyaltnames_count := input_keyaltnames_count)
+  db\document\mongo_c_driver\mongoc_client_encryption_datakey_opts_set_keyaltnames(input_opts input_keyaltnames input_keyaltnames_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -168,10 +168,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_datakey_opts_set_keymaterial`](../../docs/core_catalog/bindings/db.lm2#L5720)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_datakey_opts_set_keymaterial`](../../docs/core_catalog/bindings/db.lm2#L5720):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_datakey_opts_set_keymaterial(opts := input_opts; data := input_data; len := input_len)
+  db\document\mongo_c_driver\mongoc_client_encryption_datakey_opts_set_keymaterial(input_opts input_data input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -182,10 +182,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_datakey_opts_set_masterkey`](../../docs/core_catalog/bindings/db.lm2#L5731)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_datakey_opts_set_masterkey`](../../docs/core_catalog/bindings/db.lm2#L5731):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_datakey_opts_set_masterkey(opts := input_opts; masterkey := input_masterkey)
+  db\document\mongo_c_driver\mongoc_client_encryption_datakey_opts_set_masterkey(input_opts input_masterkey)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -196,10 +196,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_delete_key`](../../docs/core_catalog/bindings/db.lm2#L6132)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_delete_key`](../../docs/core_catalog/bindings/db.lm2#L6132):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_delete_key(client_encryption := input_client_encryption; keyid := input_keyid; reply := input_reply; error := input_error)
+  db\document\mongo_c_driver\mongoc_client_encryption_delete_key(input_client_encryption input_keyid input_reply input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -210,10 +210,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_opts_set_keyaltname`](../../docs/core_catalog/bindings/db.lm2#L5800)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_encrypt_opts_set_keyaltname`](../../docs/core_catalog/bindings/db.lm2#L5800):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_keyaltname(opts := input_opts; keyaltname := input_keyaltname)
+  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_keyaltname(input_opts input_keyaltname)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -224,10 +224,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_opts_set_keyid`](../../docs/core_catalog/bindings/db.lm2#L5821)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_encrypt_opts_set_keyid`](../../docs/core_catalog/bindings/db.lm2#L5821):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_keyid(opts := input_opts; keyid := input_keyid)
+  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_keyid(input_opts input_keyid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -238,10 +238,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_get_key`](../../docs/core_catalog/bindings/db.lm2#L6117)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_get_key`](../../docs/core_catalog/bindings/db.lm2#L6117):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_get_key(client_encryption := input_client_encryption; keyid := input_keyid; key_doc := input_key_doc; error := input_error)
+  db\document\mongo_c_driver\mongoc_client_encryption_get_key(input_client_encryption input_keyid input_key_doc input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -252,10 +252,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_get_key_by_alt_name`](../../docs/core_catalog/bindings/db.lm2#L6148)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_get_key_by_alt_name`](../../docs/core_catalog/bindings/db.lm2#L6148):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_get_key_by_alt_name(client_encryption := input_client_encryption; keyaltname := input_keyaltname; key_doc := input_key_doc; error := input_error)
+  db\document\mongo_c_driver\mongoc_client_encryption_get_key_by_alt_name(input_client_encryption input_keyaltname input_key_doc input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -266,10 +266,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_get_keys`](../../docs/core_catalog/bindings/db.lm2#L6283)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_get_keys`](../../docs/core_catalog/bindings/db.lm2#L6283):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_get_keys(client_encryption := input_client_encryption; error := input_error)
+  db\document\mongo_c_driver\mongoc_client_encryption_get_keys(input_client_encryption input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -280,10 +280,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_opts_set_key_expiration`](../../docs/core_catalog/bindings/db.lm2#L6071)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_opts_set_key_expiration`](../../docs/core_catalog/bindings/db.lm2#L6071):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_opts_set_key_expiration(opts := input_opts; cache_expiration_ms := input_cache_expiration_ms)
+  db\document\mongo_c_driver\mongoc_client_encryption_opts_set_key_expiration(input_opts input_cache_expiration_ms)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -294,10 +294,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_opts_set_keyvault_client`](../../docs/core_catalog/bindings/db.lm2#L6013)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_opts_set_keyvault_client`](../../docs/core_catalog/bindings/db.lm2#L6013):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_opts_set_keyvault_client(opts := input_opts; keyvault_client := input_keyvault_client)
+  db\document\mongo_c_driver\mongoc_client_encryption_opts_set_keyvault_client(input_opts input_keyvault_client)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -308,10 +308,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_opts_set_keyvault_namespace`](../../docs/core_catalog/bindings/db.lm2#L6026)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_opts_set_keyvault_namespace`](../../docs/core_catalog/bindings/db.lm2#L6026):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_opts_set_keyvault_namespace(opts := input_opts; db := input_db; coll := input_coll)
+  db\document\mongo_c_driver\mongoc_client_encryption_opts_set_keyvault_namespace(input_opts input_db input_coll)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -322,10 +322,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_opts_set_kms_providers`](../../docs/core_catalog/bindings/db.lm2#L6037)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_opts_set_kms_providers`](../../docs/core_catalog/bindings/db.lm2#L6037):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_opts_set_kms_providers(opts := input_opts; kms_providers := input_kms_providers)
+  db\document\mongo_c_driver\mongoc_client_encryption_opts_set_kms_providers(input_opts input_kms_providers)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -336,10 +336,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_remove_key_alt_name`](../../docs/core_catalog/bindings/db.lm2#L6195)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_remove_key_alt_name`](../../docs/core_catalog/bindings/db.lm2#L6195):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_remove_key_alt_name(client_encryption := input_client_encryption; keyid := input_keyid; keyaltname := input_keyaltname; key_doc := input_key_doc; error := input_error)
+  db\document\mongo_c_driver\mongoc_client_encryption_remove_key_alt_name(input_client_encryption input_keyid input_keyaltname input_key_doc input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -350,10 +350,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_rewrap_many_datakey`](../../docs/core_catalog/bindings/db.lm2#L6168)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_rewrap_many_datakey`](../../docs/core_catalog/bindings/db.lm2#L6168):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_rewrap_many_datakey(client_encryption := input_client_encryption; filter := input_filter; provider := input_provider; master_key := input_master_key; result := input_result; error := input_error)
+  db\document\mongo_c_driver\mongoc_client_encryption_rewrap_many_datakey(input_client_encryption input_filter input_provider input_master_key input_result input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -364,10 +364,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_rewrap_many_datakey_result_destroy`](../../docs/core_catalog/bindings/db.lm2#L9913)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_rewrap_many_datakey_result_destroy`](../../docs/core_catalog/bindings/db.lm2#L9913):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_rewrap_many_datakey_result_destroy(result := input_result)
+  db\document\mongo_c_driver\mongoc_client_encryption_rewrap_many_datakey_result_destroy(input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -378,10 +378,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_rewrap_many_datakey_result_get_bulk_write_result`](../../docs/core_catalog/bindings/db.lm2#L9905)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_rewrap_many_datakey_result_get_bulk_write_result`](../../docs/core_catalog/bindings/db.lm2#L9905):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_rewrap_many_datakey_result_get_bulk_write_result(result := input_result)
+  db\document\mongo_c_driver\mongoc_client_encryption_rewrap_many_datakey_result_get_bulk_write_result(input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -392,7 +392,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_rewrap_many_datakey_result_new`](../../docs/core_catalog/bindings/db.lm2#L9474)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_rewrap_many_datakey_result_new`](../../docs/core_catalog/bindings/db.lm2#L9474):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_encryption_rewrap_many_datakey_result_new()
@@ -416,10 +416,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_auto_encryption_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L9706)
 
-  **Call shape:**
+  **Call shape [`mongoc_auto_encryption_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L9706):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_auto_encryption_opts_destroy(opts := input_opts)
+  db\document\mongo_c_driver\mongoc_auto_encryption_opts_destroy(input_opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -430,7 +430,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_auto_encryption_opts_new`](../../docs/core_catalog/bindings/db.lm2#L9334)
 
-  **Call shape:**
+  **Call shape [`mongoc_auto_encryption_opts_new`](../../docs/core_catalog/bindings/db.lm2#L9334):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_auto_encryption_opts_new()
@@ -444,10 +444,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_auto_encryption_opts_set_bypass_auto_encryption`](../../docs/core_catalog/bindings/db.lm2#L4909)
 
-  **Call shape:**
+  **Call shape [`mongoc_auto_encryption_opts_set_bypass_auto_encryption`](../../docs/core_catalog/bindings/db.lm2#L4909):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_bypass_auto_encryption(opts := input_opts; bypass_auto_encryption := input_bypass_auto_encryption)
+  db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_bypass_auto_encryption(input_opts input_bypass_auto_encryption)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -458,10 +458,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_auto_encryption_opts_set_bypass_query_analysis`](../../docs/core_catalog/bindings/db.lm2#L4919)
 
-  **Call shape:**
+  **Call shape [`mongoc_auto_encryption_opts_set_bypass_query_analysis`](../../docs/core_catalog/bindings/db.lm2#L4919):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_bypass_query_analysis(opts := input_opts; bypass_query_analysis := input_bypass_query_analysis)
+  db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_bypass_query_analysis(input_opts input_bypass_query_analysis)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -472,10 +472,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_auto_encryption_opts_set_encrypted_fields_map`](../../docs/core_catalog/bindings/db.lm2#L4930)
 
-  **Call shape:**
+  **Call shape [`mongoc_auto_encryption_opts_set_encrypted_fields_map`](../../docs/core_catalog/bindings/db.lm2#L4930):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_encrypted_fields_map(opts := input_opts; encrypted_fields_map := input_encrypted_fields_map)
+  db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_encrypted_fields_map(input_opts input_encrypted_fields_map)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -486,10 +486,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_auto_encryption_opts_set_extra`](../../docs/core_catalog/bindings/db.lm2#L4940)
 
-  **Call shape:**
+  **Call shape [`mongoc_auto_encryption_opts_set_extra`](../../docs/core_catalog/bindings/db.lm2#L4940):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_extra(opts := input_opts; extra := input_extra)
+  db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_extra(input_opts input_extra)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -500,10 +500,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_auto_encryption_opts_set_schema_map`](../../docs/core_catalog/bindings/db.lm2#L4960)
 
-  **Call shape:**
+  **Call shape [`mongoc_auto_encryption_opts_set_schema_map`](../../docs/core_catalog/bindings/db.lm2#L4960):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_schema_map(opts := input_opts; schema_map := input_schema_map)
+  db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_schema_map(input_opts input_schema_map)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -514,10 +514,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_auto_encryption_opts_set_tls_opts`](../../docs/core_catalog/bindings/db.lm2#L4970)
 
-  **Call shape:**
+  **Call shape [`mongoc_auto_encryption_opts_set_tls_opts`](../../docs/core_catalog/bindings/db.lm2#L4970):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_tls_opts(opts := input_opts; tls_opts := input_tls_opts)
+  db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_tls_opts(input_opts input_tls_opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -528,10 +528,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_enable_auto_encryption`](../../docs/core_catalog/bindings/db.lm2#L6955)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_enable_auto_encryption`](../../docs/core_catalog/bindings/db.lm2#L6955):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_enable_auto_encryption(client := input_client; opts := input_opts; error := input_error)
+  db\document\mongo_c_driver\mongoc_client_enable_auto_encryption(input_client input_opts input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -542,10 +542,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_create_encrypted_collection`](../../docs/core_catalog/bindings/db.lm2#L6219)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_create_encrypted_collection`](../../docs/core_catalog/bindings/db.lm2#L6219):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_create_encrypted_collection(enc := input_enc; database := input_database; name := input_name; in_options := input_in_options; opt_out_options := input_opt_out_options; kms_provider := input_kms_provider; opt_masterkey := input_opt_masterkey; error := input_error)
+  db\document\mongo_c_driver\mongoc_client_encryption_create_encrypted_collection(input_enc input_database input_name input_in_options input_opt_out_options input_kms_provider input_opt_masterkey input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -556,10 +556,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_pool_enable_auto_encryption`](../../docs/core_catalog/bindings/db.lm2#L6411)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_pool_enable_auto_encryption`](../../docs/core_catalog/bindings/db.lm2#L6411):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_enable_auto_encryption(pool := input_pool; opts := input_opts; error := input_error)
+  db\document\mongo_c_driver\mongoc_client_pool_enable_auto_encryption(input_pool input_opts input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -580,10 +580,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_decrypt`](../../docs/core_catalog/bindings/db.lm2#L6271)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_decrypt`](../../docs/core_catalog/bindings/db.lm2#L6271):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_decrypt(client_encryption := input_client_encryption; ciphertext := input_ciphertext; value := input_value; error := input_error)
+  db\document\mongo_c_driver\mongoc_client_encryption_decrypt(input_client_encryption input_ciphertext input_value input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -594,10 +594,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt`](../../docs/core_catalog/bindings/db.lm2#L6255)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_encrypt`](../../docs/core_catalog/bindings/db.lm2#L6255):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt(client_encryption := input_client_encryption; value := input_value; opts := input_opts; ciphertext := input_ciphertext; error := input_error)
+  db\document\mongo_c_driver\mongoc_client_encryption_encrypt(input_client_encryption input_value input_opts input_ciphertext input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -608,10 +608,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_expression`](../../docs/core_catalog/bindings/db.lm2#L6237)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_encrypt_expression`](../../docs/core_catalog/bindings/db.lm2#L6237):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_expression(client_encryption := input_client_encryption; expr := input_expr; opts := input_opts; expr_out := input_expr_out; error := input_error)
+  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_expression(input_client_encryption input_expr input_opts input_expr_out input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -622,10 +622,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L9841)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_encrypt_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L9841):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_destroy(opts := input_opts)
+  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_destroy(input_opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -636,7 +636,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_opts_new`](../../docs/core_catalog/bindings/db.lm2#L9414)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_encrypt_opts_new`](../../docs/core_catalog/bindings/db.lm2#L9414):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_new()
@@ -650,10 +650,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_opts_set_algorithm`](../../docs/core_catalog/bindings/db.lm2#L5790)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_encrypt_opts_set_algorithm`](../../docs/core_catalog/bindings/db.lm2#L5790):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_algorithm(opts := input_opts; algorithm := input_algorithm)
+  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_algorithm(input_opts input_algorithm)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -664,10 +664,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_opts_set_contention_factor`](../../docs/core_catalog/bindings/db.lm2#L5755)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_encrypt_opts_set_contention_factor`](../../docs/core_catalog/bindings/db.lm2#L5755):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_contention_factor(opts := input_opts; contention_factor := input_contention_factor)
+  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_contention_factor(input_opts input_contention_factor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -678,10 +678,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_opts_set_query_type`](../../docs/core_catalog/bindings/db.lm2#L5810)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_encrypt_opts_set_query_type`](../../docs/core_catalog/bindings/db.lm2#L5810):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_query_type(opts := input_opts; query_type := input_query_type)
+  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_query_type(input_opts input_query_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -692,10 +692,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_opts_set_range_opts`](../../docs/core_catalog/bindings/db.lm2#L5779)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_encrypt_opts_set_range_opts`](../../docs/core_catalog/bindings/db.lm2#L5779):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_range_opts(opts := input_opts; range_opts := input_range_opts)
+  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_range_opts(input_opts input_range_opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -708,10 +708,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   -------------------------------------------------------------------------- Explicit Encryption String Options --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_encrypt_opts_set_string_opts`](../../docs/core_catalog/bindings/db.lm2#L5768):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_string_opts(opts := input_opts; string_opts := input_string_opts)
+  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_string_opts(input_opts input_string_opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -722,7 +722,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_opts_set_text_opts`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_45f9ca57cc1b7e00)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mongoc_client_encryption_encrypt_opts_set_text_opts`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [mongoc-client-side-encryption.h:497](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client-side-encryption.h#L497)
 
@@ -730,10 +730,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_range_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L9850)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_encrypt_range_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L9850):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_destroy(range_opts := input_range_opts)
+  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_destroy(input_range_opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -746,7 +746,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   -------------------------------------------------------------------------- Explicit Encryption Range Options --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_encrypt_range_opts_new`](../../docs/core_catalog/bindings/db.lm2#L9424):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_new()
@@ -760,10 +760,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_range_opts_set_max`](../../docs/core_catalog/bindings/db.lm2#L5864)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_encrypt_range_opts_set_max`](../../docs/core_catalog/bindings/db.lm2#L5864):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_set_max(range_opts := input_range_opts; max := input_max)
+  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_set_max(input_range_opts input_max)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -774,10 +774,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_range_opts_set_min`](../../docs/core_catalog/bindings/db.lm2#L5874)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_encrypt_range_opts_set_min`](../../docs/core_catalog/bindings/db.lm2#L5874):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_set_min(range_opts := input_range_opts; min := input_min)
+  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_set_min(input_range_opts input_min)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -788,10 +788,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_range_opts_set_precision`](../../docs/core_catalog/bindings/db.lm2#L5832)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_encrypt_range_opts_set_precision`](../../docs/core_catalog/bindings/db.lm2#L5832):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_set_precision(range_opts := input_range_opts; precision := input_precision)
+  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_set_precision(input_range_opts input_precision)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -802,10 +802,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_range_opts_set_sparsity`](../../docs/core_catalog/bindings/db.lm2#L5853)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_encrypt_range_opts_set_sparsity`](../../docs/core_catalog/bindings/db.lm2#L5853):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_set_sparsity(range_opts := input_range_opts; sparsity := input_sparsity)
+  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_set_sparsity(input_range_opts input_sparsity)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -816,10 +816,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_range_opts_set_trim_factor`](../../docs/core_catalog/bindings/db.lm2#L5842)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_encrypt_range_opts_set_trim_factor`](../../docs/core_catalog/bindings/db.lm2#L5842):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_set_trim_factor(range_opts := input_range_opts; trim_factor := input_trim_factor)
+  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_set_trim_factor(input_range_opts input_trim_factor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -830,10 +830,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_string_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L9859)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_encrypt_string_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L9859):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_destroy(topts := input_topts)
+  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_destroy(input_topts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -844,7 +844,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_string_opts_new`](../../docs/core_catalog/bindings/db.lm2#L9432)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_encrypt_string_opts_new`](../../docs/core_catalog/bindings/db.lm2#L9432):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_new()
@@ -858,10 +858,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_string_opts_set_case_sensitive`](../../docs/core_catalog/bindings/db.lm2#L5885)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_encrypt_string_opts_set_case_sensitive`](../../docs/core_catalog/bindings/db.lm2#L5885):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_set_case_sensitive(opts := input_opts; case_sensitive := input_case_sensitive)
+  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_set_case_sensitive(input_opts input_case_sensitive)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -872,10 +872,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_string_opts_set_diacritic_sensitive`](../../docs/core_catalog/bindings/db.lm2#L5895)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_encrypt_string_opts_set_diacritic_sensitive`](../../docs/core_catalog/bindings/db.lm2#L5895):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_set_diacritic_sensitive(opts := input_opts; diacritic_sensitive := input_diacritic_sensitive)
+  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_set_diacritic_sensitive(input_opts input_diacritic_sensitive)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -888,10 +888,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   Setters for text opts
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_encrypt_string_opts_set_prefix`](../../docs/core_catalog/bindings/db.lm2#L5918):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_set_prefix(opts := input_opts; popts := input_popts)
+  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_set_prefix(input_opts input_popts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -902,10 +902,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_string_opts_set_substring`](../../docs/core_catalog/bindings/db.lm2#L5906)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_encrypt_string_opts_set_substring`](../../docs/core_catalog/bindings/db.lm2#L5906):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_set_substring(opts := input_opts; ssopts := input_ssopts)
+  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_set_substring(input_opts input_ssopts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -916,10 +916,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_string_opts_set_suffix`](../../docs/core_catalog/bindings/db.lm2#L5929)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_encrypt_string_opts_set_suffix`](../../docs/core_catalog/bindings/db.lm2#L5929):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_set_suffix(opts := input_opts; sopts := input_sopts)
+  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_set_suffix(input_opts input_sopts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -930,21 +930,21 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_string_prefix_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L9868)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_encrypt_string_prefix_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L9868):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_prefix_opts_destroy(arg1 := input_arg1)
+  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_prefix_opts_destroy(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-client-side-encryption.h:215](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client-side-encryption.h#L215)
+  Source: [mongoc-client-side-encryption.h:215](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client-side-encryption.h#L215) · [mongoc-client-side-encryption.c:525](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-side-encryption.c#L525)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f4a9ec5a3e229d70).
 
 - [`db\document\mongoc_client_encryption_encrypt_string_prefix_opts_new`](../../docs/core_catalog/bindings/db.lm2#L9440)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_encrypt_string_prefix_opts_new`](../../docs/core_catalog/bindings/db.lm2#L9440):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_prefix_opts_new()
@@ -958,10 +958,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_string_prefix_opts_set_str_max_query_length`](../../docs/core_catalog/bindings/db.lm2#L5940)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_encrypt_string_prefix_opts_set_str_max_query_length`](../../docs/core_catalog/bindings/db.lm2#L5940):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_prefix_opts_set_str_max_query_length(opts := input_opts; str_max_query_length := input_str_max_query_length)
+  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_prefix_opts_set_str_max_query_length(input_opts input_str_max_query_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -972,10 +972,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_string_prefix_opts_set_str_min_query_length`](../../docs/core_catalog/bindings/db.lm2#L5950)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_encrypt_string_prefix_opts_set_str_min_query_length`](../../docs/core_catalog/bindings/db.lm2#L5950):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_prefix_opts_set_str_min_query_length(opts := input_opts; str_min_query_length := input_str_min_query_length)
+  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_prefix_opts_set_str_min_query_length(input_opts input_str_min_query_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -986,15 +986,15 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_string_substring_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L9877)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_encrypt_string_substring_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L9877):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_substring_opts_destroy(arg1 := input_arg1)
+  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_substring_opts_destroy(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-client-side-encryption.h:221](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client-side-encryption.h#L221)
+  Source: [mongoc-client-side-encryption.h:221](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client-side-encryption.h#L221) · [mongoc-client-side-encryption.c:587](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-side-encryption.c#L587)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a5e26f763fe93182).
 
@@ -1002,7 +1002,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   Substring opts
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_encrypt_string_substring_opts_new`](../../docs/core_catalog/bindings/db.lm2#L9449):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_substring_opts_new()
@@ -1016,10 +1016,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_string_substring_opts_set_str_max_length`](../../docs/core_catalog/bindings/db.lm2#L5961)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_encrypt_string_substring_opts_set_str_max_length`](../../docs/core_catalog/bindings/db.lm2#L5961):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_substring_opts_set_str_max_length(opts := input_opts; str_max_length := input_str_max_length)
+  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_substring_opts_set_str_max_length(input_opts input_str_max_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1030,10 +1030,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_string_substring_opts_set_str_max_query_length`](../../docs/core_catalog/bindings/db.lm2#L5971)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_encrypt_string_substring_opts_set_str_max_query_length`](../../docs/core_catalog/bindings/db.lm2#L5971):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_substring_opts_set_str_max_query_length(opts := input_opts; str_max_query_length := input_str_max_query_length)
+  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_substring_opts_set_str_max_query_length(input_opts input_str_max_query_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1044,10 +1044,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_string_substring_opts_set_str_min_query_length`](../../docs/core_catalog/bindings/db.lm2#L5981)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_encrypt_string_substring_opts_set_str_min_query_length`](../../docs/core_catalog/bindings/db.lm2#L5981):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_substring_opts_set_str_min_query_length(opts := input_opts; str_min_query_length := input_str_min_query_length)
+  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_substring_opts_set_str_min_query_length(input_opts input_str_min_query_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1058,15 +1058,15 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_string_suffix_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L9886)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_encrypt_string_suffix_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L9886):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_suffix_opts_destroy(arg1 := input_arg1)
+  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_suffix_opts_destroy(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-client-side-encryption.h:218](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client-side-encryption.h#L218)
+  Source: [mongoc-client-side-encryption.h:218](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client-side-encryption.h#L218) · [mongoc-client-side-encryption.c:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-side-encryption.c#L556)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_aea404f04c36a769).
 
@@ -1074,7 +1074,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   Suffix opts
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_encrypt_string_suffix_opts_new`](../../docs/core_catalog/bindings/db.lm2#L9458):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_suffix_opts_new()
@@ -1088,10 +1088,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_string_suffix_opts_set_str_max_query_length`](../../docs/core_catalog/bindings/db.lm2#L5992)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_encrypt_string_suffix_opts_set_str_max_query_length`](../../docs/core_catalog/bindings/db.lm2#L5992):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_suffix_opts_set_str_max_query_length(opts := input_opts; str_max_query_length := input_str_max_query_length)
+  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_suffix_opts_set_str_max_query_length(input_opts input_str_max_query_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1102,10 +1102,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_string_suffix_opts_set_str_min_query_length`](../../docs/core_catalog/bindings/db.lm2#L6002)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_encrypt_string_suffix_opts_set_str_min_query_length`](../../docs/core_catalog/bindings/db.lm2#L6002):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_suffix_opts_set_str_min_query_length(opts := input_opts; str_min_query_length := input_str_min_query_length)
+  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_suffix_opts_set_str_min_query_length(input_opts input_str_min_query_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1116,7 +1116,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_text_opts_destroy`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_251e5bf103bd9b61)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mongoc_client_encryption_encrypt_text_opts_destroy`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [mongoc-client-side-encryption.h:493](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client-side-encryption.h#L493)
 
@@ -1124,7 +1124,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_text_opts_new`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5e4ea0c384a925ef)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mongoc_client_encryption_encrypt_text_opts_new`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [mongoc-client-side-encryption.h:489](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client-side-encryption.h#L489)
 
@@ -1132,7 +1132,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_text_opts_set_case_sensitive`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_79760b47de1ba220)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mongoc_client_encryption_encrypt_text_opts_set_case_sensitive`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [mongoc-client-side-encryption.h:502](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client-side-encryption.h#L502)
 
@@ -1140,7 +1140,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_text_opts_set_diacritic_sensitive`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_eae5c74e339f711e)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mongoc_client_encryption_encrypt_text_opts_set_diacritic_sensitive`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [mongoc-client-side-encryption.h:506](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client-side-encryption.h#L506)
 
@@ -1148,7 +1148,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_text_opts_set_prefix`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_150595cfb49429f9)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mongoc_client_encryption_encrypt_text_opts_set_prefix`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [mongoc-client-side-encryption.h:474](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client-side-encryption.h#L474)
 
@@ -1156,7 +1156,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_text_opts_set_substring`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_cbd8f0858b600a66)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mongoc_client_encryption_encrypt_text_opts_set_substring`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [mongoc-client-side-encryption.h:484](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client-side-encryption.h#L484)
 
@@ -1164,7 +1164,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_text_opts_set_suffix`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d127e8697c2502f6)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mongoc_client_encryption_encrypt_text_opts_set_suffix`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [mongoc-client-side-encryption.h:479](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client-side-encryption.h#L479)
 
@@ -1172,9 +1172,9 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_text_prefix_opts_destroy`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3bf729e5c15e0c97)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mongoc_client_encryption_encrypt_text_prefix_opts_destroy`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
-  Source: [mongoc-client-side-encryption.h:435](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client-side-encryption.h#L435)
+  Source: [mongoc-client-side-encryption.h:435](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client-side-encryption.h#L435) · [mongoc-client-side-encryption.c:695](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-side-encryption.c#L695)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3bf729e5c15e0c97).
 
@@ -1182,7 +1182,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   -------------------------------------------------------------------------- Deprecated "text" API wrappers. These forward to the "string" equivalents. --------------------------------------------------------------------------
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mongoc_client_encryption_encrypt_text_prefix_opts_new`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [mongoc-client-side-encryption.c:672](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client-side-encryption.c#L672) · [mongoc-client-side-encryption.h:423](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client-side-encryption.h#L423)
 
@@ -1190,7 +1190,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_text_prefix_opts_set_str_max_query_length`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_0f4b67954e586ddc)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mongoc_client_encryption_encrypt_text_prefix_opts_set_str_max_query_length`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [mongoc-client-side-encryption.h:446](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client-side-encryption.h#L446)
 
@@ -1198,7 +1198,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_text_prefix_opts_set_str_min_query_length`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_1d9d0a9e8e69f56e)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mongoc_client_encryption_encrypt_text_prefix_opts_set_str_min_query_length`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [mongoc-client-side-encryption.h:450](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client-side-encryption.h#L450)
 
@@ -1206,15 +1206,15 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_text_substring_opts_destroy`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_cde65274a181458c)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mongoc_client_encryption_encrypt_text_substring_opts_destroy`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
-  Source: [mongoc-client-side-encryption.h:442](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client-side-encryption.h#L442)
+  Source: [mongoc-client-side-encryption.h:442](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client-side-encryption.h#L442) · [mongoc-client-side-encryption.c:707](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-side-encryption.c#L707)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_cde65274a181458c).
 
 - [`db\document\mongoc_client_encryption_encrypt_text_substring_opts_new`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_0ed7cae4f41e5a59)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mongoc_client_encryption_encrypt_text_substring_opts_new`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [mongoc-client-side-encryption.h:431](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client-side-encryption.h#L431)
 
@@ -1222,7 +1222,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_text_substring_opts_set_str_max_length`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_bcc5bc4ded5a6580)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mongoc_client_encryption_encrypt_text_substring_opts_set_str_max_length`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [mongoc-client-side-encryption.h:462](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client-side-encryption.h#L462)
 
@@ -1230,7 +1230,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_text_substring_opts_set_str_max_query_length`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e6a84daecb1c7856)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mongoc_client_encryption_encrypt_text_substring_opts_set_str_max_query_length`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [mongoc-client-side-encryption.h:466](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client-side-encryption.h#L466)
 
@@ -1238,7 +1238,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_text_substring_opts_set_str_min_query_length`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c92c65cf382c9a15)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mongoc_client_encryption_encrypt_text_substring_opts_set_str_min_query_length`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [mongoc-client-side-encryption.h:470](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client-side-encryption.h#L470)
 
@@ -1246,15 +1246,15 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_text_suffix_opts_destroy`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7a7fcb2b0fa79edb)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mongoc_client_encryption_encrypt_text_suffix_opts_destroy`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
-  Source: [mongoc-client-side-encryption.h:439](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client-side-encryption.h#L439)
+  Source: [mongoc-client-side-encryption.h:439](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client-side-encryption.h#L439) · [mongoc-client-side-encryption.c:701](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-side-encryption.c#L701)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7a7fcb2b0fa79edb).
 
 - [`db\document\mongoc_client_encryption_encrypt_text_suffix_opts_new`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_36e2bbbaee0a5e90)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mongoc_client_encryption_encrypt_text_suffix_opts_new`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [mongoc-client-side-encryption.h:427](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client-side-encryption.h#L427)
 
@@ -1262,7 +1262,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_text_suffix_opts_set_str_max_query_length`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_45838d6580c18da0)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mongoc_client_encryption_encrypt_text_suffix_opts_set_str_max_query_length`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [mongoc-client-side-encryption.h:454](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client-side-encryption.h#L454)
 
@@ -1270,7 +1270,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_encrypt_text_suffix_opts_set_str_min_query_length`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_669d38d6b9978504)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mongoc_client_encryption_encrypt_text_suffix_opts_set_str_min_query_length`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [mongoc-client-side-encryption.h:458](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client-side-encryption.h#L458)
 
@@ -1287,10 +1287,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_destroy`](../../docs/core_catalog/bindings/db.lm2#L9922)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_destroy`](../../docs/core_catalog/bindings/db.lm2#L9922):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_destroy(client_encryption := input_client_encryption)
+  db\document\mongo_c_driver\mongoc_client_encryption_destroy(input_client_encryption)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1301,10 +1301,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_get_crypt_shared_version`](../../docs/core_catalog/bindings/db.lm2#L838)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_get_crypt_shared_version`](../../docs/core_catalog/bindings/db.lm2#L838):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_get_crypt_shared_version(enc := input_enc)
+  db\document\mongo_c_driver\mongoc_client_encryption_get_crypt_shared_version(input_enc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1315,10 +1315,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_new`](../../docs/core_catalog/bindings/db.lm2#L6083)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_new`](../../docs/core_catalog/bindings/db.lm2#L6083):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_new(opts := input_opts; error := input_error)
+  db\document\mongo_c_driver\mongoc_client_encryption_new(input_opts input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1329,10 +1329,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L9895)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L9895):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_opts_destroy(opts := input_opts)
+  db\document\mongo_c_driver\mongoc_client_encryption_opts_destroy(input_opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1343,7 +1343,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_opts_new`](../../docs/core_catalog/bindings/db.lm2#L9466)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_opts_new`](../../docs/core_catalog/bindings/db.lm2#L9466):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_encryption_opts_new()
@@ -1357,10 +1357,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_encryption_opts_set_tls_opts`](../../docs/core_catalog/bindings/db.lm2#L6047)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_opts_set_tls_opts`](../../docs/core_catalog/bindings/db.lm2#L6047):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_opts_set_tls_opts(opts := input_opts; tls_opts := input_tls_opts)
+  db\document\mongo_c_driver\mongoc_client_encryption_opts_set_tls_opts(input_opts input_tls_opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1371,10 +1371,10 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
 - [`db\document\mongoc_client_get_crypt_shared_version`](../../docs/core_catalog/bindings/db.lm2#L1987)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_get_crypt_shared_version`](../../docs/core_catalog/bindings/db.lm2#L1987):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_get_crypt_shared_version(client := input_client)
+  db\document\mongo_c_driver\mongoc_client_get_crypt_shared_version(input_client)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

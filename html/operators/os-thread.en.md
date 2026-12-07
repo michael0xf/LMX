@@ -12,12 +12,12 @@ A thread runs work concurrently; a mutex protects shared data, a condition varia
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| cute_sync | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_sync.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L8619) | Native atomic, mutex, semaphore and thread-pool primitives for low-level integration. |
-| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L9022) | Memory, strings, containers, files and system services. |
-| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L6696) | Apache Portable Runtime provides pools, collections and operating-system abstractions. |
-| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L8334) | Additional APR services: encoding, containers, XML and data access. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L9600) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
-| TinyCThread | [Help](../../docs/core_catalog/bindings/systems_tinycthread.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L10480) | System threads, mutexes, condition variables and thread-local storage. |
+| cute_sync | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_sync.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L8621) | Native atomic, mutex, semaphore and thread-pool primitives for low-level integration. |
+| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L9024) | Memory, strings, containers, files and system services. |
+| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L6698) | Apache Portable Runtime provides pools, collections and operating-system abstractions. |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L8336) | Additional APR services: encoding, containers, XML and data access. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L9602) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| TinyCThread | [Help](../../docs/core_catalog/bindings/systems_tinycthread.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L10482) | System threads, mutexes, condition variables and thread-local storage. |
 
 ## Contents
 
@@ -43,11 +43,11 @@ A value belongs to the current thread and a thread-local storage key.
 | `value`, `val`, `data`, `priv`, `new_mem` | A setter stores the supplied user pointer; a getter returns it or writes it through an output pointer. |
 | `destructor`, `dtor`, `cleanup`, `dest`, `cont` | A destructor/cleanup releases slot data; APR cont selects the pool owning the key. |
 
-- [`os\thread\CleanupTLS`](../../docs/core_catalog/bindings/os.lm2#L10016)
+- [`os\thread\CleanupTLS`](../../docs/core_catalog/bindings/os.lm2#L10018)
 
   Cleanup all TLS data for this thread.
 
-  **Call shape:**
+  **Call shape [`SDL_CleanupTLS`](../../docs/core_catalog/bindings/os.lm2#L10018):**
 
   ```lm2
   os\thread\sdl\CleanupTLS()
@@ -59,17 +59,17 @@ A value belongs to the current thread and a thread-local storage key.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f533ee7e0d057c80).
 
-- [`os\thread\GetTLS`](../../docs/core_catalog/bindings/os.lm2#L10301)
+- [`os\thread\GetTLS`](../../docs/core_catalog/bindings/os.lm2#L10303)
 
   Get the current thread's value associated with a thread local storage ID.
 
   **Result:** the value associated with the ID for the current thread or NULL if
   no value has been set; call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetTLS`](../../docs/core_catalog/bindings/os.lm2#L10303):**
 
   ```lm2
-  os\thread\sdl\GetTLS(id := input_id)
+  os\thread\sdl\GetTLS(input_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -78,17 +78,17 @@ A value belongs to the current thread and a thread-local storage key.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0ca4ec998132bc55).
 
-- [`os\thread\SetTLS`](../../docs/core_catalog/bindings/os.lm2#L9917)
+- [`os\thread\SetTLS`](../../docs/core_catalog/bindings/os.lm2#L9919)
 
   Set the current thread's value associated with a thread local storage ID.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetTLS`](../../docs/core_catalog/bindings/os.lm2#L9919):**
 
   ```lm2
-  os\thread\sdl\SetTLS(id := input_id; value := input_value; destructor := input_destructor)
+  os\thread\sdl\SetTLS(input_id input_value input_destructor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -97,14 +97,14 @@ A value belongs to the current thread and a thread-local storage key.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1d510bf263fdd4f1).
 
-- [`os\thread\threadkey_data_get`](../../docs/core_catalog/bindings/os.lm2#L7590)
+- [`os\thread\threadkey_data_get`](../../docs/core_catalog/bindings/os.lm2#L7592)
 
   Return the pool associated with the current threadkey.
 
-  **Call shape:**
+  **Call shape [`apr_threadkey_data_get`](../../docs/core_catalog/bindings/os.lm2#L7592):**
 
   ```lm2
-  os\thread\apr\threadkey_data_get(data := input_data; key := input_key; threadkey := input_threadkey)
+  os\thread\apr\threadkey_data_get(input_data input_key input_threadkey)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -113,14 +113,14 @@ A value belongs to the current thread and a thread-local storage key.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_59f79af9b9425f6b).
 
-- [`os\thread\threadkey_data_set`](../../docs/core_catalog/bindings/os.lm2#L7041)
+- [`os\thread\threadkey_data_set`](../../docs/core_catalog/bindings/os.lm2#L7043)
 
   Return the pool associated with the current threadkey.
 
-  **Call shape:**
+  **Call shape [`apr_threadkey_data_set`](../../docs/core_catalog/bindings/os.lm2#L7043):**
 
   ```lm2
-  os\thread\apr\threadkey_data_set(data := input_data; key := input_key; cleanup := input_cleanup; threadkey := input_threadkey)
+  os\thread\apr\threadkey_data_set(input_data input_key input_cleanup input_threadkey)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -129,14 +129,14 @@ A value belongs to the current thread and a thread-local storage key.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f85de2d81b2fafaf).
 
-- [`os\thread\threadkey_private_create`](../../docs/core_catalog/bindings/os.lm2#L7797)
+- [`os\thread\threadkey_private_create`](../../docs/core_catalog/bindings/os.lm2#L7799)
 
   Create and initialize a new thread private address space
 
-  **Call shape:**
+  **Call shape [`apr_threadkey_private_create`](../../docs/core_catalog/bindings/os.lm2#L7799):**
 
   ```lm2
-  os\thread\apr\threadkey_private_create(key := input_key; dest := input_dest; cont := input_cont)
+  os\thread\apr\threadkey_private_create(input_key input_dest input_cont)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -145,14 +145,14 @@ A value belongs to the current thread and a thread-local storage key.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7b179646dba6cb5d).
 
-- [`os\thread\threadkey_private_delete`](../../docs/core_catalog/bindings/os.lm2#L8128)
+- [`os\thread\threadkey_private_delete`](../../docs/core_catalog/bindings/os.lm2#L8130)
 
   Free the thread private memory
 
-  **Call shape:**
+  **Call shape [`apr_threadkey_private_delete`](../../docs/core_catalog/bindings/os.lm2#L8130):**
 
   ```lm2
-  os\thread\apr\threadkey_private_delete(key := input_key)
+  os\thread\apr\threadkey_private_delete(input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -161,14 +161,14 @@ A value belongs to the current thread and a thread-local storage key.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7d1f8af118e375d1).
 
-- [`os\thread\threadkey_private_get`](../../docs/core_catalog/bindings/os.lm2#L7603)
+- [`os\thread\threadkey_private_get`](../../docs/core_catalog/bindings/os.lm2#L7605)
 
   Get a pointer to the thread private memory
 
-  **Call shape:**
+  **Call shape [`apr_threadkey_private_get`](../../docs/core_catalog/bindings/os.lm2#L7605):**
 
   ```lm2
-  os\thread\apr\threadkey_private_get(new_mem := input_new_mem; key := input_key)
+  os\thread\apr\threadkey_private_get(input_new_mem input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -177,14 +177,14 @@ A value belongs to the current thread and a thread-local storage key.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_970c41216e7f1c24).
 
-- [`os\thread\threadkey_private_set`](../../docs/core_catalog/bindings/os.lm2#L7071)
+- [`os\thread\threadkey_private_set`](../../docs/core_catalog/bindings/os.lm2#L7073)
 
   Set the data to be stored in thread private memory
 
-  **Call shape:**
+  **Call shape [`apr_threadkey_private_set`](../../docs/core_catalog/bindings/os.lm2#L7073):**
 
   ```lm2
-  os\thread\apr\threadkey_private_set(priv := input_priv; key := input_key)
+  os\thread\apr\threadkey_private_set(input_priv input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -193,17 +193,17 @@ A value belongs to the current thread and a thread-local storage key.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_1c58d2c71405ed84).
 
-- [`os\thread\tss_create`](../../docs/core_catalog/bindings/os.lm2#L10674)
+- [`os\thread\tss_create`](../../docs/core_catalog/bindings/os.lm2#L10676)
 
   Create a thread-specific storage.
 
   **Result:** `thrd_success` on success, or `thrd_error` if the request could
   not be honored.
 
-  **Call shape:**
+  **Call shape [`tss_create`](../../docs/core_catalog/bindings/os.lm2#L10676):**
 
   ```lm2
-  os\thread\tinycthread\tss_create(key := input_key; dtor := input_dtor)
+  os\thread\tinycthread\tss_create(input_key input_dtor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -212,14 +212,14 @@ A value belongs to the current thread and a thread-local storage key.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinycthread.md#method-capi_f5f067a9a75ec3c2).
 
-- [`os\thread\tss_delete`](../../docs/core_catalog/bindings/os.lm2#L10523)
+- [`os\thread\tss_delete`](../../docs/core_catalog/bindings/os.lm2#L10525)
 
   Delete a thread-specific storage. The function releases any resources used by the given thread-specific storage.
 
-  **Call shape:**
+  **Call shape [`tss_delete`](../../docs/core_catalog/bindings/os.lm2#L10525):**
 
   ```lm2
-  os\thread\tinycthread\tss_delete(key := input_key)
+  os\thread\tinycthread\tss_delete(input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -228,17 +228,17 @@ A value belongs to the current thread and a thread-local storage key.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinycthread.md#method-capi_3dc0631076aa5509).
 
-- [`os\thread\tss_get`](../../docs/core_catalog/bindings/os.lm2#L10514)
+- [`os\thread\tss_get`](../../docs/core_catalog/bindings/os.lm2#L10516)
 
   Get the value for a thread-specific storage.
 
   **Result:** The value for the current thread held in the given thread-specific
   storage.
 
-  **Call shape:**
+  **Call shape [`tss_get`](../../docs/core_catalog/bindings/os.lm2#L10516):**
 
   ```lm2
-  os\thread\tinycthread\tss_get(key := input_key)
+  os\thread\tinycthread\tss_get(input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -247,17 +247,17 @@ A value belongs to the current thread and a thread-local storage key.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinycthread.md#method-capi_93e89d85a219885b).
 
-- [`os\thread\tss_set`](../../docs/core_catalog/bindings/os.lm2#L10579)
+- [`os\thread\tss_set`](../../docs/core_catalog/bindings/os.lm2#L10581)
 
   Set the value for a thread-specific storage.
 
   **Result:** `thrd_success` on success, or `thrd_error` if the request could
   not be honored.
 
-  **Call shape:**
+  **Call shape [`tss_set`](../../docs/core_catalog/bindings/os.lm2#L10581):**
 
   ```lm2
-  os\thread\tinycthread\tss_set(key := input_key; val := input_val)
+  os\thread\tinycthread\tss_set(input_key input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -281,7 +281,7 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 | `pfnBeginThread`, `pfnEndThread` | Thread start/end functions from the selected Windows runtime for SDL Runtime variants. |
 | `thr0`, `thr1` | Two input handles to test whether they identify the same thread. |
 
-- [`os\thread\CreateThread`](../../docs/core_catalog/bindings/os.lm2#L9680)
+- [`os\thread\CreateThread`](../../docs/core_catalog/bindings/os.lm2#L9682)
 
   Create a new thread with a default stack size.
 
@@ -289,10 +289,10 @@ A thread runs supplied work; join waits for completion, while detach allows inde
   new thread could not be created; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_CreateThread`](../../docs/core_catalog/bindings/os.lm2#L9682):**
 
   ```lm2
-  os\thread\sdl\CreateThread(fn := input_fn; name := input_name; data := input_data)
+  os\thread\sdl\CreateThread(input_fn input_name input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -301,7 +301,7 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d0d9a6c826722703).
 
-- [`os\thread\CreateThreadRuntime`](../../docs/core_catalog/bindings/os.lm2#L9701)
+- [`os\thread\CreateThreadRuntime`](../../docs/core_catalog/bindings/os.lm2#L9703)
 
   The actual entry point for SDL_CreateThread.
 
@@ -309,10 +309,10 @@ A thread runs supplied work; join waits for completion, while detach allows inde
   new thread could not be created; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_CreateThreadRuntime`](../../docs/core_catalog/bindings/os.lm2#L9703):**
 
   ```lm2
-  os\thread\sdl\CreateThreadRuntime(fn := input_fn; name := input_name; data := input_data; pfnBeginThread := input_pfnBeginThread; pfnEndThread := input_pfnEndThread)
+  os\thread\sdl\CreateThreadRuntime(input_fn input_name input_data input_pfnBeginThread input_pfnEndThread)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -321,7 +321,7 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5674eb5b53a84fb7).
 
-- [`os\thread\CreateThreadWithProperties`](../../docs/core_catalog/bindings/os.lm2#L9622)
+- [`os\thread\CreateThreadWithProperties`](../../docs/core_catalog/bindings/os.lm2#L9624)
 
   Create a new thread with with the specified properties.
 
@@ -329,10 +329,10 @@ A thread runs supplied work; join waits for completion, while detach allows inde
   new thread could not be created; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_CreateThreadWithProperties`](../../docs/core_catalog/bindings/os.lm2#L9624):**
 
   ```lm2
-  os\thread\sdl\CreateThreadWithProperties(props := input_props)
+  os\thread\sdl\CreateThreadWithProperties(input_props)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -341,7 +341,7 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_584b9a7e923f5630).
 
-- [`os\thread\CreateThreadWithPropertiesRuntime`](../../docs/core_catalog/bindings/os.lm2#L9663)
+- [`os\thread\CreateThreadWithPropertiesRuntime`](../../docs/core_catalog/bindings/os.lm2#L9665)
 
   The actual entry point for SDL_CreateThreadWithProperties.
 
@@ -349,10 +349,10 @@ A thread runs supplied work; join waits for completion, while detach allows inde
   new thread could not be created; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_CreateThreadWithPropertiesRuntime`](../../docs/core_catalog/bindings/os.lm2#L9665):**
 
   ```lm2
-  os\thread\sdl\CreateThreadWithPropertiesRuntime(props := input_props; pfnBeginThread := input_pfnBeginThread; pfnEndThread := input_pfnEndThread)
+  os\thread\sdl\CreateThreadWithPropertiesRuntime(input_props input_pfnBeginThread input_pfnEndThread)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -361,14 +361,14 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dc9386a2505a8c52).
 
-- [`os\thread\DetachThread`](../../docs/core_catalog/bindings/os.lm2#L10345)
+- [`os\thread\DetachThread`](../../docs/core_catalog/bindings/os.lm2#L10347)
 
   Let a thread clean up on exit without intervention.
 
-  **Call shape:**
+  **Call shape [`SDL_DetachThread`](../../docs/core_catalog/bindings/os.lm2#L10347):**
 
   ```lm2
-  os\thread\sdl\DetachThread(thread := input_thread)
+  os\thread\sdl\DetachThread(input_thread)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -377,13 +377,13 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3a5651f0de1b898d).
 
-- [`os\thread\GetCurrentThreadID`](../../docs/core_catalog/bindings/os.lm2#L9972)
+- [`os\thread\GetCurrentThreadID`](../../docs/core_catalog/bindings/os.lm2#L9974)
 
   Get the thread identifier for the current thread.
 
   **Result:** the ID of the current thread.
 
-  **Call shape:**
+  **Call shape [`SDL_GetCurrentThreadID`](../../docs/core_catalog/bindings/os.lm2#L9974):**
 
   ```lm2
   os\thread\sdl\GetCurrentThreadID()
@@ -395,17 +395,17 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5610a5532ff0f9a7).
 
-- [`os\thread\GetThreadID`](../../docs/core_catalog/bindings/os.lm2#L10313)
+- [`os\thread\GetThreadID`](../../docs/core_catalog/bindings/os.lm2#L10315)
 
   Get the thread identifier for the specified thread.
 
   **Result:** the ID of the specified thread, or the ID of the current thread if
   `thread` is NULL.
 
-  **Call shape:**
+  **Call shape [`SDL_GetThreadID`](../../docs/core_catalog/bindings/os.lm2#L10315):**
 
   ```lm2
-  os\thread\sdl\GetThreadID(thread := input_thread)
+  os\thread\sdl\GetThreadID(input_thread)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -414,17 +414,17 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7da802f46de56536).
 
-- [`os\thread\GetThreadName`](../../docs/core_catalog/bindings/os.lm2#L10335)
+- [`os\thread\GetThreadName`](../../docs/core_catalog/bindings/os.lm2#L10337)
 
   Get the thread name as it was specified in SDL_CreateThread().
 
   **Result:** a pointer to a UTF-8 string that names the specified thread, or
   NULL if it doesn't have a name.
 
-  **Call shape:**
+  **Call shape [`SDL_GetThreadName`](../../docs/core_catalog/bindings/os.lm2#L10337):**
 
   ```lm2
-  os\thread\sdl\GetThreadName(thread := input_thread)
+  os\thread\sdl\GetThreadName(input_thread)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -433,17 +433,17 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4a39918e85130b1a).
 
-- [`os\thread\GetThreadState`](../../docs/core_catalog/bindings/os.lm2#L10324)
+- [`os\thread\GetThreadState`](../../docs/core_catalog/bindings/os.lm2#L10326)
 
   Get the current state of a thread.
 
   **Result:** the current state of a thread, or SDL_THREAD_UNKNOWN if the thread
   isn't valid.
 
-  **Call shape:**
+  **Call shape [`SDL_GetThreadState`](../../docs/core_catalog/bindings/os.lm2#L10326):**
 
   ```lm2
-  os\thread\sdl\GetThreadState(thread := input_thread)
+  os\thread\sdl\GetThreadState(input_thread)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -452,17 +452,17 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9c87920c246930bb).
 
-- [`os\thread\SetCurrentThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L9634)
+- [`os\thread\SetCurrentThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L9636)
 
   Set the priority for the current thread.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetCurrentThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L9636):**
 
   ```lm2
-  os\thread\sdl\SetCurrentThreadPriority(priority := input_priority)
+  os\thread\sdl\SetCurrentThreadPriority(input_priority)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -471,14 +471,14 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c2d2b66f39be5f7a).
 
-- [`os\thread\WaitThread`](../../docs/core_catalog/bindings/os.lm2#L9931)
+- [`os\thread\WaitThread`](../../docs/core_catalog/bindings/os.lm2#L9933)
 
   Wait for a thread to finish.
 
-  **Call shape:**
+  **Call shape [`SDL_WaitThread`](../../docs/core_catalog/bindings/os.lm2#L9933):**
 
   ```lm2
-  os\thread\sdl\WaitThread(thread := input_thread; status := input_status)
+  os\thread\sdl\WaitThread(input_thread input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -487,14 +487,14 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e59bc1e1d5f7f384).
 
-- [`os\thread\thread_create`](../../docs/core_catalog/bindings/os.lm2#L7769)
+- [`os\thread\thread_create`](../../docs/core_catalog/bindings/os.lm2#L7771)
 
   Create a new thread of execution
 
-  **Call shape:**
+  **Call shape [`apr_thread_create`](../../docs/core_catalog/bindings/os.lm2#L7771):**
 
   ```lm2
-  os\thread\apr\thread_create(new_thread := input_new_thread; attr := input_attr; func := input_func; data := input_data; cont := input_cont)
+  os\thread\apr\thread_create(input_new_thread input_attr input_func input_data input_cont)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -503,14 +503,14 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_6b17f758e8e883ed).
 
-- [`os\thread\thread_data_get`](../../docs/core_catalog/bindings/os.lm2#L7575)
+- [`os\thread\thread_data_get`](../../docs/core_catalog/bindings/os.lm2#L7577)
 
   Return user data associated with the current thread.
 
-  **Call shape:**
+  **Call shape [`apr_thread_data_get`](../../docs/core_catalog/bindings/os.lm2#L7577):**
 
   ```lm2
-  os\thread\apr\thread_data_get(data := input_data; key := input_key; thread := input_thread)
+  os\thread\apr\thread_data_get(input_data input_key input_thread)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -519,14 +519,14 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_5a67951d8b140ad3).
 
-- [`os\thread\thread_data_set`](../../docs/core_catalog/bindings/os.lm2#L7058)
+- [`os\thread\thread_data_set`](../../docs/core_catalog/bindings/os.lm2#L7060)
 
   Set user data associated with the current thread.
 
-  **Call shape:**
+  **Call shape [`apr_thread_data_set`](../../docs/core_catalog/bindings/os.lm2#L7060):**
 
   ```lm2
-  os\thread\apr\thread_data_set(data := input_data; key := input_key; cleanup := input_cleanup; thread := input_thread)
+  os\thread\apr\thread_data_set(input_data input_key input_cleanup input_thread)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -535,14 +535,14 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_5c70efbbafb566f7).
 
-- [`os\thread\thread_detach`](../../docs/core_catalog/bindings/os.lm2#L8105)
+- [`os\thread\thread_detach`](../../docs/core_catalog/bindings/os.lm2#L8107)
 
   detach a thread
 
-  **Call shape:**
+  **Call shape [`apr_thread_detach`](../../docs/core_catalog/bindings/os.lm2#L8107):**
 
   ```lm2
-  os\thread\apr\thread_detach(thd := input_thd)
+  os\thread\apr\thread_detach(input_thd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -551,14 +551,14 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_203b7ce3ab50e361).
 
-- [`os\thread\thread_exit`](../../docs/core_catalog/bindings/os.lm2#L7522)
+- [`os\thread\thread_exit`](../../docs/core_catalog/bindings/os.lm2#L7524)
 
   stop the current thread
 
-  **Call shape:**
+  **Call shape [`apr_thread_exit`](../../docs/core_catalog/bindings/os.lm2#L7524):**
 
   ```lm2
-  os\thread\apr\thread_exit(thd := input_thd; retval := input_retval)
+  os\thread\apr\thread_exit(input_thd input_retval)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -567,14 +567,14 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_24d080d7da64b67d).
 
-- [`os\thread\thread_join`](../../docs/core_catalog/bindings/os.lm2#L7443)
+- [`os\thread\thread_join`](../../docs/core_catalog/bindings/os.lm2#L7445)
 
   block until the desired thread stops executing.
 
-  **Call shape:**
+  **Call shape [`apr_thread_join`](../../docs/core_catalog/bindings/os.lm2#L7445):**
 
   ```lm2
-  os\thread\apr\thread_join(retval := input_retval; thd := input_thd)
+  os\thread\apr\thread_join(input_retval input_thd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -583,11 +583,11 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d7b205692d049219).
 
-- [`os\thread\thread_yield`](../../docs/core_catalog/bindings/os.lm2#L7824)
+- [`os\thread\thread_yield`](../../docs/core_catalog/bindings/os.lm2#L7826)
 
   force the current thread to yield the processor
 
-  **Call shape:**
+  **Call shape [`apr_thread_yield`](../../docs/core_catalog/bindings/os.lm2#L7826):**
 
   ```lm2
   os\thread\apr\thread_yield()
@@ -599,14 +599,14 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_762411f74a110ec3).
 
-- [`os\thread\threadattr_create`](../../docs/core_catalog/bindings/os.lm2#L7782)
+- [`os\thread\threadattr_create`](../../docs/core_catalog/bindings/os.lm2#L7784)
 
   Create and initialize a new threadattr variable
 
-  **Call shape:**
+  **Call shape [`apr_threadattr_create`](../../docs/core_catalog/bindings/os.lm2#L7784):**
 
   ```lm2
-  os\thread\apr\threadattr_create(new_attr := input_new_attr; cont := input_cont)
+  os\thread\apr\threadattr_create(input_new_attr input_cont)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -615,17 +615,17 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0360965bfc86e0de).
 
-- [`os\thread\threadattr_detach_get`](../../docs/core_catalog/bindings/os.lm2#L8117)
+- [`os\thread\threadattr_detach_get`](../../docs/core_catalog/bindings/os.lm2#L8119)
 
   Get the detach state for this threadattr.
 
   **Result:** APR_DETACH if threads are to be detached, or APR_NOTDETACH
   if threads are to be joinable.
 
-  **Call shape:**
+  **Call shape [`apr_threadattr_detach_get`](../../docs/core_catalog/bindings/os.lm2#L8119):**
 
   ```lm2
-  os\thread\apr\threadattr_detach_get(attr := input_attr)
+  os\thread\apr\threadattr_detach_get(input_attr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -634,14 +634,14 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4f581a6bcc874e5f).
 
-- [`os\thread\threadattr_detach_set`](../../docs/core_catalog/bindings/os.lm2#L7535)
+- [`os\thread\threadattr_detach_set`](../../docs/core_catalog/bindings/os.lm2#L7537)
 
   Set if newly created threads should be created in detached state.
 
-  **Call shape:**
+  **Call shape [`apr_threadattr_detach_set`](../../docs/core_catalog/bindings/os.lm2#L7537):**
 
   ```lm2
-  os\thread\apr\threadattr_detach_set(attr := input_attr; on := input_on)
+  os\thread\apr\threadattr_detach_set(input_attr input_on)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -650,12 +650,12 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_920e659408179403).
 
-- [`os\thread\cute_thread_create`](../../docs/core_catalog/bindings/os.lm2#L8642)
+- [`os\thread\cute_thread_create`](../../docs/core_catalog/bindings/os.lm2#L8644)
 
-  **Call shape:**
+  **Call shape [`cute_thread_create`](../../docs/core_catalog/bindings/os.lm2#L8644):**
 
   ```lm2
-  os\thread\cute_sync\cute_thread_create(func := input_func; name := input_name; udata := input_udata)
+  os\thread\cute_sync\cute_thread_create(input_func input_name input_udata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -664,14 +664,14 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_b69fbdd447c214db).
 
-- [`os\thread\cute_thread_detach`](../../docs/core_catalog/bindings/os.lm2#L8927)
+- [`os\thread\cute_thread_detach`](../../docs/core_catalog/bindings/os.lm2#L8929)
 
   An optimization, meaning the thread will never have `cute_thread_wait` called on it. Useful for certain long-lived threads. It is invalid to call `cute_thread_wait` on a detached thread. It is invalid to call `cute_thread_wait` on a thread more than once. Please see this link for a longer description: https://wiki.libsdl.org/SDL3/SDL_DetachThread
 
-  **Call shape:**
+  **Call shape [`cute_thread_detach`](../../docs/core_catalog/bindings/os.lm2#L8929):**
 
   ```lm2
-  os\thread\cute_sync\cute_thread_detach(thread := input_thread)
+  os\thread\cute_sync\cute_thread_detach(input_thread)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -680,12 +680,12 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_d6b36eff8e33b8ad).
 
-- [`os\thread\cute_thread_get_id`](../../docs/core_catalog/bindings/os.lm2#L8904)
+- [`os\thread\cute_thread_get_id`](../../docs/core_catalog/bindings/os.lm2#L8906)
 
-  **Call shape:**
+  **Call shape [`cute_thread_get_id`](../../docs/core_catalog/bindings/os.lm2#L8906):**
 
   ```lm2
-  os\thread\cute_sync\cute_thread_get_id(thread := input_thread)
+  os\thread\cute_sync\cute_thread_get_id(input_thread)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -696,20 +696,20 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
 - [`os\thread\cute_thread_id`](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_9c76f3f12ee1686d)
 
-  **Call form:** C99 f() does not establish the argument contract
+  **Call form `cute_thread_id`:** C99 f() does not establish the argument contract
 
   Source: [cute_sync.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L161)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_9c76f3f12ee1686d).
 
-- [`os\thread\cute_thread_wait`](../../docs/core_catalog/bindings/os.lm2#L8916)
+- [`os\thread\cute_thread_wait`](../../docs/core_catalog/bindings/os.lm2#L8918)
 
   Waits until the thread exits (unless it has already exited), and returns the thread's return code. Unless the thread was detached, this function must be used, otherwise it is considered a leak to leave an thread hanging around (even if it finished execution and returned).
 
-  **Call shape:**
+  **Call shape [`cute_thread_wait`](../../docs/core_catalog/bindings/os.lm2#L8918):**
 
   ```lm2
-  os\thread\cute_sync\cute_thread_wait(thread := input_thread)
+  os\thread\cute_sync\cute_thread_wait(input_thread)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -718,9 +718,9 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_def9e8b0c15c1ce1).
 
-- [`os\thread\thread_current_id`](../../docs/core_catalog/bindings/os.lm2#L9397)
+- [`os\thread\thread_current_id`](../../docs/core_catalog/bindings/os.lm2#L9399)
 
-  **Call shape:**
+  **Call shape [`gb_thread_current_id`](../../docs/core_catalog/bindings/os.lm2#L9399):**
 
   ```lm2
   os\thread\gb\thread_current_id()
@@ -732,12 +732,12 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_c4106ad4f180cac5).
 
-- [`os\thread\thread_destroy`](../../docs/core_catalog/bindings/os.lm2#L9496)
+- [`os\thread\thread_destroy`](../../docs/core_catalog/bindings/os.lm2#L9498)
 
-  **Call shape:**
+  **Call shape [`gb_thread_destroy`](../../docs/core_catalog/bindings/os.lm2#L9498):**
 
   ```lm2
-  os\thread\gb\thread_destroy(t := input_t)
+  os\thread\gb\thread_destroy(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -746,12 +746,12 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_c451c028a1dffd84).
 
-- [`os\thread\thread_init`](../../docs/core_catalog/bindings/os.lm2#L9501)
+- [`os\thread\thread_init`](../../docs/core_catalog/bindings/os.lm2#L9503)
 
-  **Call shape:**
+  **Call shape [`gb_thread_init`](../../docs/core_catalog/bindings/os.lm2#L9503):**
 
   ```lm2
-  os\thread\gb\thread_init(t := input_t)
+  os\thread\gb\thread_init(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -760,12 +760,12 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_e129f5d1501a8684).
 
-- [`os\thread\thread_is_running`](../../docs/core_catalog/bindings/os.lm2#L9114)
+- [`os\thread\thread_is_running`](../../docs/core_catalog/bindings/os.lm2#L9116)
 
-  **Call shape:**
+  **Call shape [`gb_thread_is_running`](../../docs/core_catalog/bindings/os.lm2#L9116):**
 
   ```lm2
-  os\thread\gb\thread_is_running(t := input_t)
+  os\thread\gb\thread_is_running(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -774,12 +774,12 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_56245a4511cc5950).
 
-- [`os\thread\gb\thread_join`](../../docs/core_catalog/bindings/os.lm2#L9506)
+- [`os\thread\gb\thread_join`](../../docs/core_catalog/bindings/os.lm2#L9508)
 
-  **Call shape:**
+  **Call shape [`gb_thread_join`](../../docs/core_catalog/bindings/os.lm2#L9508):**
 
   ```lm2
-  os\thread\gb\thread_join(t := input_t)
+  os\thread\gb\thread_join(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -788,12 +788,12 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_9d3e630736e28ebd).
 
-- [`os\thread\thread_set_name`](../../docs/core_catalog/bindings/os.lm2#L9360)
+- [`os\thread\thread_set_name`](../../docs/core_catalog/bindings/os.lm2#L9362)
 
-  **Call shape:**
+  **Call shape [`gb_thread_set_name`](../../docs/core_catalog/bindings/os.lm2#L9362):**
 
   ```lm2
-  os\thread\gb\thread_set_name(t := input_t; name := input_name)
+  os\thread\gb\thread_set_name(input_t input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -802,12 +802,12 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_3382350793807fd4).
 
-- [`os\thread\thread_start`](../../docs/core_catalog/bindings/os.lm2#L9373)
+- [`os\thread\thread_start`](../../docs/core_catalog/bindings/os.lm2#L9375)
 
-  **Call shape:**
+  **Call shape [`gb_thread_start`](../../docs/core_catalog/bindings/os.lm2#L9375):**
 
   ```lm2
-  os\thread\gb\thread_start(t := input_t; proc := input_proc; data := input_data)
+  os\thread\gb\thread_start(input_t input_proc input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -816,12 +816,12 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_00f653f7179684a1).
 
-- [`os\thread\thread_start_with_stack`](../../docs/core_catalog/bindings/os.lm2#L9388)
+- [`os\thread\thread_start_with_stack`](../../docs/core_catalog/bindings/os.lm2#L9390)
 
-  **Call shape:**
+  **Call shape [`gb_thread_start_with_stack`](../../docs/core_catalog/bindings/os.lm2#L9390):**
 
   ```lm2
-  os\thread\gb\thread_start_with_stack(t := input_t; proc := input_proc; data := input_data; stack_size := input_stack_size)
+  os\thread\gb\thread_start_with_stack(input_t input_proc input_data input_stack_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -830,7 +830,7 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_f0d66d3c25dc4cd0).
 
-- [`os\thread\thrd_create`](../../docs/core_catalog/bindings/os.lm2#L10660)
+- [`os\thread\thrd_create`](../../docs/core_catalog/bindings/os.lm2#L10662)
 
   Create a new thread.
 
@@ -858,17 +858,25 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN.
 
+  **Call shape [`thrd_create`](../../docs/core_catalog/bindings/os.lm2#L10662):**
+
+  ```lm2
+  os\thread\tinycthread\thrd_create(input_thr input_func input_arg)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [tinycthread.h:324](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L324) · [tinycthread.h:336](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L336)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinycthread.md#method-capi_2c3107e411f68857).
 
-- [`os\thread\thrd_current`](../../docs/core_catalog/bindings/os.lm2#L10685)
+- [`os\thread\thrd_current`](../../docs/core_catalog/bindings/os.lm2#L10687)
 
   Identify the calling thread.
 
   **Result:** The identifier of the calling thread.
 
-  **Call shape:**
+  **Call shape [`thrd_current`](../../docs/core_catalog/bindings/os.lm2#L10687):**
 
   ```lm2
   os\thread\tinycthread\thrd_current()
@@ -880,14 +888,14 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinycthread.md#method-capi_0fb1f069aa7ff255).
 
-- [`os\thread\thrd_detach`](../../docs/core_catalog/bindings/os.lm2#L10502)
+- [`os\thread\thrd_detach`](../../docs/core_catalog/bindings/os.lm2#L10504)
 
   NOT YET IMPLEMENTED.
 
-  **Call shape:**
+  **Call shape [`thrd_detach`](../../docs/core_catalog/bindings/os.lm2#L10504):**
 
   ```lm2
-  os\thread\tinycthread\thrd_detach(thr := input_thr)
+  os\thread\tinycthread\thrd_detach(input_thr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -896,17 +904,17 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinycthread.md#method-capi_55d276627c6d821b).
 
-- [`os\thread\thrd_equal`](../../docs/core_catalog/bindings/os.lm2#L10492)
+- [`os\thread\thrd_equal`](../../docs/core_catalog/bindings/os.lm2#L10494)
 
   Compare two thread identifiers. The function determines if two thread identifiers refer to the same thread.
 
   **Result:** Zero if the two thread identifiers refer to different threads.
   Otherwise a nonzero value is returned.
 
-  **Call shape:**
+  **Call shape [`thrd_equal`](../../docs/core_catalog/bindings/os.lm2#L10494):**
 
   ```lm2
-  os\thread\tinycthread\thrd_equal(thr0 := input_thr0; thr1 := input_thr1)
+  os\thread\tinycthread\thrd_equal(input_thr0 input_thr1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -915,14 +923,14 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinycthread.md#method-capi_dd46ba538bf8ad27).
 
-- [`os\thread\thrd_exit`](../../docs/core_catalog/bindings/os.lm2#L10533)
+- [`os\thread\thrd_exit`](../../docs/core_catalog/bindings/os.lm2#L10535)
 
   Terminate execution of the calling thread.
 
-  **Call shape:**
+  **Call shape [`thrd_exit`](../../docs/core_catalog/bindings/os.lm2#L10535):**
 
   ```lm2
-  os\thread\tinycthread\thrd_exit(res := input_res)
+  os\thread\tinycthread\thrd_exit(input_res)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -931,7 +939,7 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinycthread.md#method-capi_04aa9365a56af247).
 
-- [`os\thread\thrd_join`](../../docs/core_catalog/bindings/os.lm2#L10565)
+- [`os\thread\thrd_join`](../../docs/core_catalog/bindings/os.lm2#L10567)
 
   Wait for a thread to terminate. The function joins the given thread with the current thread by blocking until the other thread has terminated.
 
@@ -955,6 +963,14 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN.
 
+  **Call shape [`thrd_join`](../../docs/core_catalog/bindings/os.lm2#L10567):**
+
+  ```lm2
+  os\thread\tinycthread\thrd_join(input_thr input_res)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [tinycthread.h:359](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L359) · [tinycthread.h:368](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L368)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinycthread.md#method-capi_2f84f25e3140cbce).
@@ -973,7 +989,7 @@ Examples:
         c.thrd_t: thr1
         return: int
         run:
-            return: os\thread\thrd_equal(thr0 := thr0; thr1 := thr1)
+            return: os\thread\thrd_equal(thr0 thr1)
 ```
 
 Native inputs of this example:
@@ -1001,11 +1017,11 @@ A signal can be routed to a handler or have its blocking changed in the current 
 
 `signal_handler` is the callback to which APR passes a received signal number for handling in a dedicated signal thread.
 
-- [`os\thread\setup_signal_thread`](../../docs/core_catalog/bindings/os.lm2#L7807)
+- [`os\thread\setup_signal_thread`](../../docs/core_catalog/bindings/os.lm2#L7809)
 
   Setup the process for a single thread to be used for all signal handling.
 
-  **Call shape:**
+  **Call shape [`apr_setup_signal_thread`](../../docs/core_catalog/bindings/os.lm2#L7809):**
 
   ```lm2
   os\thread\apr\setup_signal_thread()
@@ -1017,14 +1033,14 @@ A signal can be routed to a handler or have its blocking changed in the current 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_b3b9b225b1d9f692).
 
-- [`os\thread\signal_thread`](../../docs/core_catalog/bindings/os.lm2#L6708)
+- [`os\thread\signal_thread`](../../docs/core_catalog/bindings/os.lm2#L6710)
 
   Make the current thread listen for signals. This thread will loop forever, calling a provided function whenever it receives a signal. That functions should return 1 if the signal has been handled, 0 otherwise. In APR version 1.6 and ealier, SIGUSR2 was part of these ignored signals and thus was never passed in to the signal_handler. From APR 1.7 this is no more the case so SIGUSR2 can be handled in signal_handler and acted upon like the other asynchronous signals.
 
-  **Call shape:**
+  **Call shape [`apr_signal_thread`](../../docs/core_catalog/bindings/os.lm2#L6710):**
 
   ```lm2
-  os\thread\apr\signal_thread(signal_handler := input_signal_handler)
+  os\thread\apr\signal_thread(input_signal_handler)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1039,14 +1055,14 @@ These operations coordinate shared initialization among participants.
 
 `control` is the once control shared by calling threads; `func` executes once. `apr_thread_once_init` creates the control in pool `p`.
 
-- [`os\thread\thread_once`](../../docs/core_catalog/bindings/os.lm2#L7509)
+- [`os\thread\thread_once`](../../docs/core_catalog/bindings/os.lm2#L7511)
 
   Run the specified function one time, regardless of how many threads call it.
 
-  **Call shape:**
+  **Call shape [`apr_thread_once`](../../docs/core_catalog/bindings/os.lm2#L7511):**
 
   ```lm2
-  os\thread\apr\thread_once(control := input_control; func := input_func)
+  os\thread\apr\thread_once(input_control input_func)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1055,14 +1071,14 @@ These operations coordinate shared initialization among participants.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_553093cfd65cd4d7).
 
-- [`os\thread\thread_once_init`](../../docs/core_catalog/bindings/os.lm2#L7737)
+- [`os\thread\thread_once_init`](../../docs/core_catalog/bindings/os.lm2#L7739)
 
   Initialize the control variable for apr_thread_once. If this isn't called, apr_initialize won't work.
 
-  **Call shape:**
+  **Call shape [`apr_thread_once_init`](../../docs/core_catalog/bindings/os.lm2#L7739):**
 
   ```lm2
-  os\thread\apr\thread_once_init(control := input_control; p := input_p)
+  os\thread\apr\thread_once_init(input_control input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1077,14 +1093,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 `attr` is the thread-attributes object; `guardsize` sets the guard area and `stacksize` the stack size. Both sizes are bytes.
 
-- [`os\thread\threadattr_guardsize_set`](../../docs/core_catalog/bindings/os.lm2#L7548)
+- [`os\thread\threadattr_guardsize_set`](../../docs/core_catalog/bindings/os.lm2#L7550)
 
   Set the stack guard area size of newly created threads.
 
-  **Call shape:**
+  **Call shape [`apr_threadattr_guardsize_set`](../../docs/core_catalog/bindings/os.lm2#L7550):**
 
   ```lm2
-  os\thread\apr\threadattr_guardsize_set(attr := input_attr; guardsize := input_guardsize)
+  os\thread\apr\threadattr_guardsize_set(input_attr input_guardsize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1093,14 +1109,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7abd52b8140a5e6c).
 
-- [`os\thread\threadattr_stacksize_set`](../../docs/core_catalog/bindings/os.lm2#L7560)
+- [`os\thread\threadattr_stacksize_set`](../../docs/core_catalog/bindings/os.lm2#L7562)
 
   Set the stack size of newly created threads.
 
-  **Call shape:**
+  **Call shape [`apr_threadattr_stacksize_set`](../../docs/core_catalog/bindings/os.lm2#L7562):**
 
   ```lm2
-  os\thread\apr\threadattr_stacksize_set(attr := input_attr; stacksize := input_stacksize)
+  os\thread\apr\threadattr_stacksize_set(input_attr input_stacksize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1115,16 +1131,16 @@ A timer schedules handling after an interval; time queries help determine the ne
 
 `time_point` specifies a sleep duration as a timespec: seconds and nanoseconds; `remaining` receives the unused duration on interruption. Thrd_yield takes no arguments.
 
-- [`os\thread\thrd_sleep`](../../docs/core_catalog/bindings/os.lm2#L10549)
+- [`os\thread\thrd_sleep`](../../docs/core_catalog/bindings/os.lm2#L10551)
 
   Put the calling thread to sleep. Suspend execution of the calling thread.
 
   **Result:** 0 (zero) on successful sleep, or -1 if an interrupt occurred.
 
-  **Call shape:**
+  **Call shape [`thrd_sleep`](../../docs/core_catalog/bindings/os.lm2#L10551):**
 
   ```lm2
-  os\thread\tinycthread\thrd_sleep(time_point := input_time_point; remaining := input_remaining)
+  os\thread\tinycthread\thrd_sleep(input_time_point input_remaining)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1133,11 +1149,11 @@ A timer schedules handling after an interval; time queries help determine the ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinycthread.md#method-capi_eda223a0470adaa0).
 
-- [`os\thread\thrd_yield`](../../docs/core_catalog/bindings/os.lm2#L10694)
+- [`os\thread\thrd_yield`](../../docs/core_catalog/bindings/os.lm2#L10696)
 
   Yield execution to another thread. Permit other threads to run, even if the current thread would ordinarily continue to run.
 
-  **Call shape:**
+  **Call shape [`thrd_yield`](../../docs/core_catalog/bindings/os.lm2#L10696):**
 
   ```lm2
   os\thread\tinycthread\thrd_yield()
@@ -1165,14 +1181,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 | `mutex`, `m`, `mtx`, `rwlock` | An output handle or storage for a mutex/rwlock object, as specified by the selected create/init signature. |
 | `flags`, `type`, `mech`, `fname`, `pool` | Flags select the mutex type; APR mech/fname selects an interprocess mechanism and optional lock file, and pool owns the object. |
 
-- [`os\thread\CreateMutex`](../../docs/core_catalog/bindings/os.lm2#L9992)
+- [`os\thread\CreateMutex`](../../docs/core_catalog/bindings/os.lm2#L9994)
 
   Create a new mutex.
 
   **Result:** the initialized and unlocked mutex or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_CreateMutex`](../../docs/core_catalog/bindings/os.lm2#L9994):**
 
   ```lm2
   os\thread\sdl\CreateMutex()
@@ -1184,14 +1200,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_55d357ceb1608b70).
 
-- [`os\thread\CreateRWLock`](../../docs/core_catalog/bindings/os.lm2#L10003)
+- [`os\thread\CreateRWLock`](../../docs/core_catalog/bindings/os.lm2#L10005)
 
   Create a new read/write lock.
 
   **Result:** the initialized and unlocked read/write lock or NULL on failure;
   call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_CreateRWLock`](../../docs/core_catalog/bindings/os.lm2#L10005):**
 
   ```lm2
   os\thread\sdl\CreateRWLock()
@@ -1203,14 +1219,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6363dd894102b85d).
 
-- [`os\thread\global_mutex_child_init`](../../docs/core_catalog/bindings/os.lm2#L7621)
+- [`os\thread\global_mutex_child_init`](../../docs/core_catalog/bindings/os.lm2#L7623)
 
   Re-open a mutex in a child process. This function must be called to maintain portability, even if the underlying lock mechanism does not require it.
 
-  **Call shape:**
+  **Call shape [`apr_global_mutex_child_init`](../../docs/core_catalog/bindings/os.lm2#L7623):**
 
   ```lm2
-  os\thread\apr\global_mutex_child_init(mutex := input_mutex; fname := input_fname; pool := input_pool)
+  os\thread\apr\global_mutex_child_init(input_mutex input_fname input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1219,14 +1235,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f694402fb04517e4).
 
-- [`os\thread\global_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L7643)
+- [`os\thread\global_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L7645)
 
   Create and initialize a mutex that can be used to synchronize both processes and threads. Note: There is considerable overhead in using this API if only cross-process or cross-thread mutual exclusion is required. See apr_proc_mutex.h and apr_thread_mutex.h for more specialized lock routines.
 
-  **Call shape:**
+  **Call shape [`apr_global_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L7645):**
 
   ```lm2
-  os\thread\apr\global_mutex_create(mutex := input_mutex; fname := input_fname; mech := input_mech; pool := input_pool)
+  os\thread\apr\global_mutex_create(input_mutex input_fname input_mech input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1239,18 +1255,18 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   Creates an unlocked mutex.
 
-  **Call form:** C99 f() does not establish the argument contract
+  **Call form `cute_mutex_create`:** C99 f() does not establish the argument contract
 
   Source: [cute_sync.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L77) · [cute_sync.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L80)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_976e1f48c0ed3e12).
 
-- [`os\thread\mutex_init`](../../docs/core_catalog/bindings/os.lm2#L9420)
+- [`os\thread\mutex_init`](../../docs/core_catalog/bindings/os.lm2#L9422)
 
-  **Call shape:**
+  **Call shape [`gb_mutex_init`](../../docs/core_catalog/bindings/os.lm2#L9422):**
 
   ```lm2
-  os\thread\gb\mutex_init(m := input_m)
+  os\thread\gb\mutex_init(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1259,14 +1275,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_5991e23377880324).
 
-- [`os\thread\thread_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L7724)
+- [`os\thread\thread_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L7726)
 
   Create and initialize a mutex that can be used to synchronize threads.
 
-  **Call shape:**
+  **Call shape [`apr_thread_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L7726):**
 
   ```lm2
-  os\thread\apr\thread_mutex_create(mutex := input_mutex; flags := input_flags; pool := input_pool)
+  os\thread\apr\thread_mutex_create(input_mutex input_flags input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1275,14 +1291,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_dfc91ed87e6c0e90).
 
-- [`os\thread\thread_rwlock_create`](../../docs/core_catalog/bindings/os.lm2#L7750)
+- [`os\thread\thread_rwlock_create`](../../docs/core_catalog/bindings/os.lm2#L7752)
 
   Create and initialize a read-write lock that can be used to synchronize threads.
 
-  **Call shape:**
+  **Call shape [`apr_thread_rwlock_create`](../../docs/core_catalog/bindings/os.lm2#L7752):**
 
   ```lm2
-  os\thread\apr\thread_rwlock_create(rwlock := input_rwlock; pool := input_pool)
+  os\thread\apr\thread_rwlock_create(input_rwlock input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1291,17 +1307,17 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_437ba53d5061ce11).
 
-- [`os\thread\mtx_init`](../../docs/core_catalog/bindings/os.lm2#L10643)
+- [`os\thread\mtx_init`](../../docs/core_catalog/bindings/os.lm2#L10645)
 
   Create a mutex object. `mtx_plain` for a simple non-recursive mutex `mtx_timed` for a non-recursive mutex that supports timeout `mtx_try` for a non-recursive mutex that supports test and return `mtx_plain` | `mtx_recursive` (same as `mtx_plain`, but recursive) `mtx_timed` | `mtx_recursive` (same as `mtx_timed`, but recursive) `mtx_try` | `mtx_recursive` (same as `mtx_try`, but recursive)
 
   **Result:** `thrd_success` on success, or `thrd_error` if the request could
   not be honored.
 
-  **Call shape:**
+  **Call shape [`mtx_init`](../../docs/core_catalog/bindings/os.lm2#L10645):**
 
   ```lm2
-  os\thread\tinycthread\mtx_init(mtx := input_mtx; type := input_type)
+  os\thread\tinycthread\mtx_init(input_mtx input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1314,7 +1330,7 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   Constructs an unlocked mutual exclusion read/write lock. The `rw` lock can safely sit on the stack.
 
-  **Call form:** C99 f() does not establish the argument contract
+  **Call form `cute_rw_lock_create`:** C99 f() does not establish the argument contract
 
   Source: [cute_sync.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L233) · [cute_sync.h:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L237)
 
@@ -1324,14 +1340,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
 `mutex`, `rwlock`, `m`, `mtx` or `rw` selects a synchronization object to destroy. Use the destroy operation from the same API as create/init.
 
-- [`os\thread\DestroyMutex`](../../docs/core_catalog/bindings/os.lm2#L10120)
+- [`os\thread\DestroyMutex`](../../docs/core_catalog/bindings/os.lm2#L10122)
 
   Destroy a mutex created with SDL_CreateMutex().
 
-  **Call shape:**
+  **Call shape [`SDL_DestroyMutex`](../../docs/core_catalog/bindings/os.lm2#L10122):**
 
   ```lm2
-  os\thread\sdl\DestroyMutex(mutex := input_mutex)
+  os\thread\sdl\DestroyMutex(input_mutex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1340,14 +1356,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9a22f05bb899edc9).
 
-- [`os\thread\DestroyRWLock`](../../docs/core_catalog/bindings/os.lm2#L10199)
+- [`os\thread\DestroyRWLock`](../../docs/core_catalog/bindings/os.lm2#L10201)
 
   Destroy a read/write lock created with SDL_CreateRWLock().
 
-  **Call shape:**
+  **Call shape [`SDL_DestroyRWLock`](../../docs/core_catalog/bindings/os.lm2#L10201):**
 
   ```lm2
-  os\thread\sdl\DestroyRWLock(rwlock := input_rwlock)
+  os\thread\sdl\DestroyRWLock(input_rwlock)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1356,14 +1372,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e57fed687223c70f).
 
-- [`os\thread\global_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L7865)
+- [`os\thread\global_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L7867)
 
   Destroy the mutex and free the memory associated with the lock.
 
-  **Call shape:**
+  **Call shape [`apr_global_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L7867):**
 
   ```lm2
-  os\thread\apr\global_mutex_destroy(mutex := input_mutex)
+  os\thread\apr\global_mutex_destroy(input_mutex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1372,12 +1388,12 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_adc78b75b2e28bfe).
 
-- [`os\thread\cute_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L8822)
+- [`os\thread\cute_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L8824)
 
-  **Call shape:**
+  **Call shape [`cute_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L8824):**
 
   ```lm2
-  os\thread\cute_sync\cute_mutex_destroy(mutex := input_mutex)
+  os\thread\cute_sync\cute_mutex_destroy(input_mutex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1386,12 +1402,12 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_8d9fbf7bab4062b0).
 
-- [`os\thread\mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L9415)
+- [`os\thread\mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L9417)
 
-  **Call shape:**
+  **Call shape [`gb_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L9417):**
 
   ```lm2
-  os\thread\gb\mutex_destroy(m := input_m)
+  os\thread\gb\mutex_destroy(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1400,14 +1416,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_3ebfe1d1ef728b9c).
 
-- [`os\thread\thread_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L8022)
+- [`os\thread\thread_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L8024)
 
   Destroy the mutex and free the memory associated with the lock.
 
-  **Call shape:**
+  **Call shape [`apr_thread_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L8024):**
 
   ```lm2
-  os\thread\apr\thread_mutex_destroy(mutex := input_mutex)
+  os\thread\apr\thread_mutex_destroy(input_mutex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1416,14 +1432,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_b1f44a2b523467e6).
 
-- [`os\thread\thread_rwlock_destroy`](../../docs/core_catalog/bindings/os.lm2#L8054)
+- [`os\thread\thread_rwlock_destroy`](../../docs/core_catalog/bindings/os.lm2#L8056)
 
   Destroy the read-write lock and free the associated memory.
 
-  **Call shape:**
+  **Call shape [`apr_thread_rwlock_destroy`](../../docs/core_catalog/bindings/os.lm2#L8056):**
 
   ```lm2
-  os\thread\apr\thread_rwlock_destroy(rwlock := input_rwlock)
+  os\thread\apr\thread_rwlock_destroy(input_rwlock)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1432,14 +1448,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_3169cadf575645d8).
 
-- [`os\thread\mtx_destroy`](../../docs/core_catalog/bindings/os.lm2#L10771)
+- [`os\thread\mtx_destroy`](../../docs/core_catalog/bindings/os.lm2#L10773)
 
   Release any resources used by the given mutex.
 
-  **Call shape:**
+  **Call shape [`mtx_destroy`](../../docs/core_catalog/bindings/os.lm2#L10773):**
 
   ```lm2
-  os\thread\tinycthread\mtx_destroy(mtx := input_mtx)
+  os\thread\tinycthread\mtx_destroy(input_mtx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1448,14 +1464,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinycthread.md#method-capi_119d50abe17cb7d6).
 
-- [`os\thread\cute_rw_lock_destroy`](../../docs/core_catalog/bindings/os.lm2#L8844)
+- [`os\thread\cute_rw_lock_destroy`](../../docs/core_catalog/bindings/os.lm2#L8846)
 
   Destroys the internal semaphores, and mutex.
 
-  **Call shape:**
+  **Call shape [`cute_rw_lock_destroy`](../../docs/core_catalog/bindings/os.lm2#L8846):**
 
   ```lm2
-  os\thread\cute_sync\cute_rw_lock_destroy(rw := input_rw)
+  os\thread\cute_sync\cute_rw_lock_destroy(input_rw)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1472,14 +1488,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 | `timeout`, `ts` | APR timedlock takes a relative timeout in microseconds; mtx_timedlock takes an absolute UTC deadline as a timespec. |
 | `a`, `time_out` | A GB atomic spin lock uses atomic a; time_out limits attempts, and a negative value leaves the wait without that limit. |
 
-- [`os\thread\LockMutex`](../../docs/core_catalog/bindings/os.lm2#L10126)
+- [`os\thread\LockMutex`](../../docs/core_catalog/bindings/os.lm2#L10128)
 
   Lock the mutex.
 
-  **Call shape:**
+  **Call shape [`SDL_LockMutex`](../../docs/core_catalog/bindings/os.lm2#L10128):**
 
   ```lm2
-  os\thread\sdl\LockMutex(mutex := input_mutex)
+  os\thread\sdl\LockMutex(input_mutex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1488,14 +1504,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6232e39dd8ae4d1b).
 
-- [`os\thread\LockRWLockForReading`](../../docs/core_catalog/bindings/os.lm2#L10205)
+- [`os\thread\LockRWLockForReading`](../../docs/core_catalog/bindings/os.lm2#L10207)
 
   Lock the read/write lock for _read only_ operations.
 
-  **Call shape:**
+  **Call shape [`SDL_LockRWLockForReading`](../../docs/core_catalog/bindings/os.lm2#L10207):**
 
   ```lm2
-  os\thread\sdl\LockRWLockForReading(rwlock := input_rwlock)
+  os\thread\sdl\LockRWLockForReading(input_rwlock)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1504,14 +1520,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5805e9c5933e5516).
 
-- [`os\thread\LockRWLockForWriting`](../../docs/core_catalog/bindings/os.lm2#L10211)
+- [`os\thread\LockRWLockForWriting`](../../docs/core_catalog/bindings/os.lm2#L10213)
 
   Lock the read/write lock for _write_ operations.
 
-  **Call shape:**
+  **Call shape [`SDL_LockRWLockForWriting`](../../docs/core_catalog/bindings/os.lm2#L10213):**
 
   ```lm2
-  os\thread\sdl\LockRWLockForWriting(rwlock := input_rwlock)
+  os\thread\sdl\LockRWLockForWriting(input_rwlock)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1520,14 +1536,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_999320833591e84c).
 
-- [`os\thread\LockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L10282)
+- [`os\thread\LockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L10284)
 
   Lock a spin lock by setting it to a non-zero value.
 
-  **Call shape:**
+  **Call shape [`SDL_LockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L10284):**
 
   ```lm2
-  os\thread\sdl\LockSpinlock(lock := input_lock)
+  os\thread\sdl\LockSpinlock(input_lock)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1536,16 +1552,16 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ef0c05bfe9ef424e).
 
-- [`os\thread\TryLockMutex`](../../docs/core_catalog/bindings/os.lm2#L10111)
+- [`os\thread\TryLockMutex`](../../docs/core_catalog/bindings/os.lm2#L10113)
 
   Try to lock a mutex without blocking.
 
   **Result:** true on success, false if the mutex would block.
 
-  **Call shape:**
+  **Call shape [`SDL_TryLockMutex`](../../docs/core_catalog/bindings/os.lm2#L10113):**
 
   ```lm2
-  os\thread\sdl\TryLockMutex(mutex := input_mutex)
+  os\thread\sdl\TryLockMutex(input_mutex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1554,16 +1570,16 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b06f069ae97ad589).
 
-- [`os\thread\TryLockRWLockForReading`](../../docs/core_catalog/bindings/os.lm2#L10183)
+- [`os\thread\TryLockRWLockForReading`](../../docs/core_catalog/bindings/os.lm2#L10185)
 
   Try to lock a read/write lock _for reading_ without blocking.
 
   **Result:** true on success, false if the lock would block.
 
-  **Call shape:**
+  **Call shape [`SDL_TryLockRWLockForReading`](../../docs/core_catalog/bindings/os.lm2#L10185):**
 
   ```lm2
-  os\thread\sdl\TryLockRWLockForReading(rwlock := input_rwlock)
+  os\thread\sdl\TryLockRWLockForReading(input_rwlock)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1572,16 +1588,16 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_755ebdd0604da3b6).
 
-- [`os\thread\TryLockRWLockForWriting`](../../docs/core_catalog/bindings/os.lm2#L10190)
+- [`os\thread\TryLockRWLockForWriting`](../../docs/core_catalog/bindings/os.lm2#L10192)
 
   Try to lock a read/write lock _for writing_ without blocking.
 
   **Result:** true on success, false if the lock would block.
 
-  **Call shape:**
+  **Call shape [`SDL_TryLockRWLockForWriting`](../../docs/core_catalog/bindings/os.lm2#L10192):**
 
   ```lm2
-  os\thread\sdl\TryLockRWLockForWriting(rwlock := input_rwlock)
+  os\thread\sdl\TryLockRWLockForWriting(input_rwlock)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1590,16 +1606,16 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_298b0dc658ac8c3b).
 
-- [`os\thread\TryLockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L10273)
+- [`os\thread\TryLockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L10275)
 
   Try to lock a spin lock by setting it to a non-zero value.
 
   **Result:** true if the lock succeeded, false if the lock is already held.
 
-  **Call shape:**
+  **Call shape [`SDL_TryLockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L10275):**
 
   ```lm2
-  os\thread\sdl\TryLockSpinlock(lock := input_lock)
+  os\thread\sdl\TryLockSpinlock(input_lock)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1608,14 +1624,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a2230e125c37bf03).
 
-- [`os\thread\UnlockMutex`](../../docs/core_catalog/bindings/os.lm2#L10132)
+- [`os\thread\UnlockMutex`](../../docs/core_catalog/bindings/os.lm2#L10134)
 
   Unlock the mutex.
 
-  **Call shape:**
+  **Call shape [`SDL_UnlockMutex`](../../docs/core_catalog/bindings/os.lm2#L10134):**
 
   ```lm2
-  os\thread\sdl\UnlockMutex(mutex := input_mutex)
+  os\thread\sdl\UnlockMutex(input_mutex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1624,14 +1640,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ae980e51980d06b1).
 
-- [`os\thread\UnlockRWLock`](../../docs/core_catalog/bindings/os.lm2#L10217)
+- [`os\thread\UnlockRWLock`](../../docs/core_catalog/bindings/os.lm2#L10219)
 
   Unlock the read/write lock.
 
-  **Call shape:**
+  **Call shape [`SDL_UnlockRWLock`](../../docs/core_catalog/bindings/os.lm2#L10219):**
 
   ```lm2
-  os\thread\sdl\UnlockRWLock(rwlock := input_rwlock)
+  os\thread\sdl\UnlockRWLock(input_rwlock)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1640,14 +1656,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_327379b54fa91454).
 
-- [`os\thread\UnlockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L10288)
+- [`os\thread\UnlockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L10290)
 
   Unlock a spin lock by setting it to 0.
 
-  **Call shape:**
+  **Call shape [`SDL_UnlockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L10290):**
 
   ```lm2
-  os\thread\sdl\UnlockSpinlock(lock := input_lock)
+  os\thread\sdl\UnlockSpinlock(input_lock)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1656,14 +1672,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_485456a6c077d97b).
 
-- [`os\thread\global_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L7872)
+- [`os\thread\global_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L7874)
 
   Acquire the lock for the given mutex. If the mutex is already locked, the current thread will be put to sleep until the lock becomes available.
 
-  **Call shape:**
+  **Call shape [`apr_global_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L7874):**
 
   ```lm2
-  os\thread\apr\global_mutex_lock(mutex := input_mutex)
+  os\thread\apr\global_mutex_lock(input_mutex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1672,14 +1688,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_effb615d036cda06).
 
-- [`os\thread\global_mutex_lockfile`](../../docs/core_catalog/bindings/os.lm2#L7896)
+- [`os\thread\global_mutex_lockfile`](../../docs/core_catalog/bindings/os.lm2#L7898)
 
   Return the name of the lockfile for the mutex, or NULL if the mutex doesn't use a lock file
 
-  **Call shape:**
+  **Call shape [`apr_global_mutex_lockfile`](../../docs/core_catalog/bindings/os.lm2#L7898):**
 
   ```lm2
-  os\thread\apr\global_mutex_lockfile(mutex := input_mutex)
+  os\thread\apr\global_mutex_lockfile(input_mutex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1688,14 +1704,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0dca1ba254f0e266).
 
-- [`os\thread\global_mutex_mech`](../../docs/core_catalog/bindings/os.lm2#L7855)
+- [`os\thread\global_mutex_mech`](../../docs/core_catalog/bindings/os.lm2#L7857)
 
   Get the mechanism of the mutex, as it relates to the actual method used for the underlying apr_proc_mutex_t.
 
-  **Call shape:**
+  **Call shape [`apr_global_mutex_mech`](../../docs/core_catalog/bindings/os.lm2#L7857):**
 
   ```lm2
-  os\thread\apr\global_mutex_mech(mutex := input_mutex)
+  os\thread\apr\global_mutex_mech(input_mutex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1704,14 +1720,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_67d5333986d167b6).
 
-- [`os\thread\global_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L7085)
+- [`os\thread\global_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L7087)
 
   Attempt to acquire the lock for the given mutex until timeout expires. If the acquisition time outs, the call returns with APR_TIMEUP.
 
-  **Call shape:**
+  **Call shape [`apr_global_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L7087):**
 
   ```lm2
-  os\thread\apr\global_mutex_timedlock(mutex := input_mutex; timeout := input_timeout)
+  os\thread\apr\global_mutex_timedlock(input_mutex input_timeout)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1720,14 +1736,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_11510d4af85e2399).
 
-- [`os\thread\global_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L7880)
+- [`os\thread\global_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L7882)
 
   Attempt to acquire the lock for the given mutex. If the mutex has already been acquired, the call returns immediately with APR_EBUSY. Note: it is important that the APR_STATUS_IS_EBUSY(s) macro be used to determine if the return value was APR_EBUSY, for portability reasons.
 
-  **Call shape:**
+  **Call shape [`apr_global_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L7882):**
 
   ```lm2
-  os\thread\apr\global_mutex_trylock(mutex := input_mutex)
+  os\thread\apr\global_mutex_trylock(input_mutex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1736,14 +1752,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_71e3667a6b2b301f).
 
-- [`os\thread\global_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L7886)
+- [`os\thread\global_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L7888)
 
   Release the lock for the given mutex.
 
-  **Call shape:**
+  **Call shape [`apr_global_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L7888):**
 
   ```lm2
-  os\thread\apr\global_mutex_unlock(mutex := input_mutex)
+  os\thread\apr\global_mutex_unlock(input_mutex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1752,12 +1768,12 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_e94506c0fe66291d).
 
-- [`os\thread\mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L9425)
+- [`os\thread\mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L9427)
 
-  **Call shape:**
+  **Call shape [`gb_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L9427):**
 
   ```lm2
-  os\thread\gb\mutex_lock(m := input_m)
+  os\thread\gb\mutex_lock(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1766,12 +1782,12 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_b1214a9dcd114a1c).
 
-- [`os\thread\mutex_try_lock`](../../docs/core_catalog/bindings/os.lm2#L9407)
+- [`os\thread\mutex_try_lock`](../../docs/core_catalog/bindings/os.lm2#L9409)
 
-  **Call shape:**
+  **Call shape [`gb_mutex_try_lock`](../../docs/core_catalog/bindings/os.lm2#L9409):**
 
   ```lm2
-  os\thread\gb\mutex_try_lock(m := input_m)
+  os\thread\gb\mutex_try_lock(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1780,12 +1796,12 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_14f7219be35e9d60).
 
-- [`os\thread\mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L9430)
+- [`os\thread\mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L9432)
 
-  **Call shape:**
+  **Call shape [`gb_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L9432):**
 
   ```lm2
-  os\thread\gb\mutex_unlock(m := input_m)
+  os\thread\gb\mutex_unlock(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1794,14 +1810,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_9bcd799f65461f24).
 
-- [`os\thread\thread_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L8029)
+- [`os\thread\thread_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L8031)
 
   Acquire the lock for the given mutex. If the mutex is already locked, the current thread will be put to sleep until the lock becomes available.
 
-  **Call shape:**
+  **Call shape [`apr_thread_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L8031):**
 
   ```lm2
-  os\thread\apr\thread_mutex_lock(mutex := input_mutex)
+  os\thread\apr\thread_mutex_lock(input_mutex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1810,14 +1826,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_00d9f6a1d3377d42).
 
-- [`os\thread\thread_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L7494)
+- [`os\thread\thread_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L7496)
 
   Attempt to acquire the lock for the given mutex until timeout expires. If the acquisition time outs, the call returns with APR_TIMEUP.
 
-  **Call shape:**
+  **Call shape [`apr_thread_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L7496):**
 
   ```lm2
-  os\thread\apr\thread_mutex_timedlock(mutex := input_mutex; timeout := input_timeout)
+  os\thread\apr\thread_mutex_timedlock(input_mutex input_timeout)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1826,14 +1842,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c26720ecf799ffc5).
 
-- [`os\thread\thread_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L8037)
+- [`os\thread\thread_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L8039)
 
   Attempt to acquire the lock for the given mutex. If the mutex has already been acquired, the call returns immediately with APR_EBUSY. Note: it is important that the APR_STATUS_IS_EBUSY(s) macro be used to determine if the return value was APR_EBUSY, for portability reasons.
 
-  **Call shape:**
+  **Call shape [`apr_thread_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L8039):**
 
   ```lm2
-  os\thread\apr\thread_mutex_trylock(mutex := input_mutex)
+  os\thread\apr\thread_mutex_trylock(input_mutex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1842,14 +1858,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0afb38cf3b106506).
 
-- [`os\thread\thread_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L8043)
+- [`os\thread\thread_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L8045)
 
   Release the lock for the given mutex.
 
-  **Call shape:**
+  **Call shape [`apr_thread_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L8045):**
 
   ```lm2
-  os\thread\apr\thread_mutex_unlock(mutex := input_mutex)
+  os\thread\apr\thread_mutex_unlock(input_mutex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1858,14 +1874,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0116a22d236ed4c5).
 
-- [`os\thread\thread_rwlock_rdlock`](../../docs/core_catalog/bindings/os.lm2#L8061)
+- [`os\thread\thread_rwlock_rdlock`](../../docs/core_catalog/bindings/os.lm2#L8063)
 
   Acquire a shared-read lock on the given read-write lock. This will allow multiple threads to enter the same critical section while they have acquired the read lock.
 
-  **Call shape:**
+  **Call shape [`apr_thread_rwlock_rdlock`](../../docs/core_catalog/bindings/os.lm2#L8063):**
 
   ```lm2
-  os\thread\apr\thread_rwlock_rdlock(rwlock := input_rwlock)
+  os\thread\apr\thread_rwlock_rdlock(input_rwlock)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1874,14 +1890,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ee94d01ba0b043c7).
 
-- [`os\thread\thread_rwlock_tryrdlock`](../../docs/core_catalog/bindings/os.lm2#L8070)
+- [`os\thread\thread_rwlock_tryrdlock`](../../docs/core_catalog/bindings/os.lm2#L8072)
 
   Attempt to acquire the shared-read lock on the given read-write lock. This is the same as apr_thread_rwlock_rdlock(), only that the function fails if there is another thread holding the write lock, or if there are any write threads blocking on the lock. If the function fails for this case, APR_EBUSY will be returned. Note: it is important that the APR_STATUS_IS_EBUSY(s) macro be used to determine if the return value was APR_EBUSY, for portability reasons.
 
-  **Call shape:**
+  **Call shape [`apr_thread_rwlock_tryrdlock`](../../docs/core_catalog/bindings/os.lm2#L8072):**
 
   ```lm2
-  os\thread\apr\thread_rwlock_tryrdlock(rwlock := input_rwlock)
+  os\thread\apr\thread_rwlock_tryrdlock(input_rwlock)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1890,14 +1906,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2f8f2e4250b44774).
 
-- [`os\thread\thread_rwlock_trywrlock`](../../docs/core_catalog/bindings/os.lm2#L8079)
+- [`os\thread\thread_rwlock_trywrlock`](../../docs/core_catalog/bindings/os.lm2#L8081)
 
   Attempt to acquire the exclusive-write lock on the given read-write lock. This is the same as apr_thread_rwlock_wrlock(), only that the function fails if there is any other thread holding the lock (for reading or writing), in which case the function will return APR_EBUSY. Note: it is important that the APR_STATUS_IS_EBUSY(s) macro be used to determine if the return value was APR_EBUSY, for portability reasons.
 
-  **Call shape:**
+  **Call shape [`apr_thread_rwlock_trywrlock`](../../docs/core_catalog/bindings/os.lm2#L8081):**
 
   ```lm2
-  os\thread\apr\thread_rwlock_trywrlock(rwlock := input_rwlock)
+  os\thread\apr\thread_rwlock_trywrlock(input_rwlock)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1906,14 +1922,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_9215c67bb1aa4bc7).
 
-- [`os\thread\thread_rwlock_unlock`](../../docs/core_catalog/bindings/os.lm2#L8086)
+- [`os\thread\thread_rwlock_unlock`](../../docs/core_catalog/bindings/os.lm2#L8088)
 
   Release either the read or write lock currently held by the calling thread associated with the given read-write lock.
 
-  **Call shape:**
+  **Call shape [`apr_thread_rwlock_unlock`](../../docs/core_catalog/bindings/os.lm2#L8088):**
 
   ```lm2
-  os\thread\apr\thread_rwlock_unlock(rwlock := input_rwlock)
+  os\thread\apr\thread_rwlock_unlock(input_rwlock)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1922,14 +1938,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_1f3200c267743e08).
 
-- [`os\thread\thread_rwlock_wrlock`](../../docs/core_catalog/bindings/os.lm2#L8094)
+- [`os\thread\thread_rwlock_wrlock`](../../docs/core_catalog/bindings/os.lm2#L8096)
 
   Acquire an exclusive-write lock on the given read-write lock. This will allow only one single thread to enter the critical sections. If there are any threads currently holding the read-lock, this thread is put to sleep until it can have exclusive access to the lock.
 
-  **Call shape:**
+  **Call shape [`apr_thread_rwlock_wrlock`](../../docs/core_catalog/bindings/os.lm2#L8096):**
 
   ```lm2
-  os\thread\apr\thread_rwlock_wrlock(rwlock := input_rwlock)
+  os\thread\apr\thread_rwlock_wrlock(input_rwlock)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1938,17 +1954,17 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c92499534570acd4).
 
-- [`os\thread\mtx_lock`](../../docs/core_catalog/bindings/os.lm2#L10746)
+- [`os\thread\mtx_lock`](../../docs/core_catalog/bindings/os.lm2#L10748)
 
   Lock the given mutex. Blocks until the given mutex can be locked. If the mutex is non-recursive, and the calling thread already has a lock on the mutex, this call will block forever.
 
   **Result:** `thrd_success` on success, or `thrd_error` if the request could
   not be honored.
 
-  **Call shape:**
+  **Call shape [`mtx_lock`](../../docs/core_catalog/bindings/os.lm2#L10748):**
 
   ```lm2
-  os\thread\tinycthread\mtx_lock(mtx := input_mtx)
+  os\thread\tinycthread\mtx_lock(input_mtx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1957,14 +1973,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinycthread.md#method-capi_f53e11efe3b3d51e).
 
-- [`os\thread\mtx_timedlock`](../../docs/core_catalog/bindings/os.lm2#L10627)
+- [`os\thread\mtx_timedlock`](../../docs/core_catalog/bindings/os.lm2#L10629)
 
   NOT YET IMPLEMENTED.
 
-  **Call shape:**
+  **Call shape [`mtx_timedlock`](../../docs/core_catalog/bindings/os.lm2#L10629):**
 
   ```lm2
-  os\thread\tinycthread\mtx_timedlock(mtx := input_mtx; ts := input_ts)
+  os\thread\tinycthread\mtx_timedlock(input_mtx input_ts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1973,7 +1989,7 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinycthread.md#method-capi_f2a12ebae9124e1f).
 
-- [`os\thread\mtx_trylock`](../../docs/core_catalog/bindings/os.lm2#L10755)
+- [`os\thread\mtx_trylock`](../../docs/core_catalog/bindings/os.lm2#L10757)
 
   Try to lock the given mutex. The specified mutex shall support either test and return or timeout. If the mutex is already locked, the function returns without blocking.
 
@@ -1981,10 +1997,10 @@ A lock restricts concurrent access to shared data; release it after the protecte
   requested is already in use, or `thrd_error` if the request could not be
   honored.
 
-  **Call shape:**
+  **Call shape [`mtx_trylock`](../../docs/core_catalog/bindings/os.lm2#L10757):**
 
   ```lm2
-  os\thread\tinycthread\mtx_trylock(mtx := input_mtx)
+  os\thread\tinycthread\mtx_trylock(input_mtx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1993,17 +2009,17 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinycthread.md#method-capi_da17b18e1ba435d7).
 
-- [`os\thread\mtx_unlock`](../../docs/core_catalog/bindings/os.lm2#L10762)
+- [`os\thread\mtx_unlock`](../../docs/core_catalog/bindings/os.lm2#L10764)
 
   Unlock the given mutex.
 
   **Result:** `thrd_success` on success, or `thrd_error` if the request could
   not be honored.
 
-  **Call shape:**
+  **Call shape [`mtx_unlock`](../../docs/core_catalog/bindings/os.lm2#L10764):**
 
   ```lm2
-  os\thread\tinycthread\mtx_unlock(mtx := input_mtx)
+  os\thread\tinycthread\mtx_unlock(input_mtx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2012,12 +2028,12 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinycthread.md#method-capi_c4e904628b6bb302).
 
-- [`os\thread\atomic32_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L9185)
+- [`os\thread\atomic32_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L9187)
 
-  **Call shape:**
+  **Call shape [`gb_atomic32_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L9187):**
 
   ```lm2
-  os\thread\gb\atomic32_spin_lock(a := input_a; time_out := input_time_out)
+  os\thread\gb\atomic32_spin_lock(input_a input_time_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2026,12 +2042,12 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_9c1ce246a009413f).
 
-- [`os\thread\atomic32_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L9048)
+- [`os\thread\atomic32_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L9050)
 
-  **Call shape:**
+  **Call shape [`gb_atomic32_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L9050):**
 
   ```lm2
-  os\thread\gb\atomic32_spin_unlock(a := input_a)
+  os\thread\gb\atomic32_spin_unlock(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2040,12 +2056,12 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_cca08a858992820d).
 
-- [`os\thread\atomic64_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L9256)
+- [`os\thread\atomic64_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L9258)
 
-  **Call shape:**
+  **Call shape [`gb_atomic64_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L9258):**
 
   ```lm2
-  os\thread\gb\atomic64_spin_lock(a := input_a; time_out := input_time_out)
+  os\thread\gb\atomic64_spin_lock(input_a input_time_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2054,12 +2070,12 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_8beaceeb143944d7).
 
-- [`os\thread\atomic64_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L9076)
+- [`os\thread\atomic64_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L9078)
 
-  **Call shape:**
+  **Call shape [`gb_atomic64_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L9078):**
 
   ```lm2
-  os\thread\gb\atomic64_spin_unlock(a := input_a)
+  os\thread\gb\atomic64_spin_unlock(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2068,12 +2084,12 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_d4137e44e85e2ae6).
 
-- [`os\thread\atomic_ptr_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L9268)
+- [`os\thread\atomic_ptr_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L9270)
 
-  **Call shape:**
+  **Call shape [`gb_atomic_ptr_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L9270):**
 
   ```lm2
-  os\thread\gb\atomic_ptr_spin_lock(a := input_a; time_out := input_time_out)
+  os\thread\gb\atomic_ptr_spin_lock(input_a input_time_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2082,12 +2098,12 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_96894ad2f3b9357d).
 
-- [`os\thread\atomic_ptr_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L9104)
+- [`os\thread\atomic_ptr_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L9106)
 
-  **Call shape:**
+  **Call shape [`gb_atomic_ptr_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L9106):**
 
   ```lm2
-  os\thread\gb\atomic_ptr_spin_unlock(a := input_a)
+  os\thread\gb\atomic_ptr_spin_unlock(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2096,14 +2112,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_3f97887e05c08afc).
 
-- [`os\thread\cute_lock`](../../docs/core_catalog/bindings/os.lm2#L8802)
+- [`os\thread\cute_lock`](../../docs/core_catalog/bindings/os.lm2#L8804)
 
   Returns 1 on success, zero otherwise.
 
-  **Call shape:**
+  **Call shape [`cute_lock`](../../docs/core_catalog/bindings/os.lm2#L8804):**
 
   ```lm2
-  os\thread\cute_sync\cute_lock(mutex := input_mutex)
+  os\thread\cute_sync\cute_lock(input_mutex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2112,14 +2128,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_5f88c2dd009e6783).
 
-- [`os\thread\cute_read_lock`](../../docs/core_catalog/bindings/os.lm2#L8832)
+- [`os\thread\cute_read_lock`](../../docs/core_catalog/bindings/os.lm2#L8834)
 
   Locks for reading. Many simultaneous readers are allowed.
 
-  **Call shape:**
+  **Call shape [`cute_read_lock`](../../docs/core_catalog/bindings/os.lm2#L8834):**
 
   ```lm2
-  os\thread\cute_sync\cute_read_lock(rw := input_rw)
+  os\thread\cute_sync\cute_read_lock(input_rw)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2128,14 +2144,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_2f396e4c4b5f2d11).
 
-- [`os\thread\cute_read_unlock`](../../docs/core_catalog/bindings/os.lm2#L8838)
+- [`os\thread\cute_read_unlock`](../../docs/core_catalog/bindings/os.lm2#L8840)
 
   Undoes a single call to `cute_read_lock`.
 
-  **Call shape:**
+  **Call shape [`cute_read_unlock`](../../docs/core_catalog/bindings/os.lm2#L8840):**
 
   ```lm2
-  os\thread\cute_sync\cute_read_unlock(rw := input_rw)
+  os\thread\cute_sync\cute_read_unlock(input_rw)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2144,14 +2160,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_3e88166780ee8498).
 
-- [`os\thread\cute_trylock`](../../docs/core_catalog/bindings/os.lm2#L8808)
+- [`os\thread\cute_trylock`](../../docs/core_catalog/bindings/os.lm2#L8810)
 
   Attempts to lock the mutex without blocking. Returns one if lock was acquired, otherwise returns zero.
 
-  **Call shape:**
+  **Call shape [`cute_trylock`](../../docs/core_catalog/bindings/os.lm2#L8810):**
 
   ```lm2
-  os\thread\cute_sync\cute_trylock(mutex := input_mutex)
+  os\thread\cute_sync\cute_trylock(input_mutex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2160,14 +2176,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_54d4465b6ed2b8a7).
 
-- [`os\thread\cute_unlock`](../../docs/core_catalog/bindings/os.lm2#L8814)
+- [`os\thread\cute_unlock`](../../docs/core_catalog/bindings/os.lm2#L8816)
 
   Returns 1 on success, zero otherwise.
 
-  **Call shape:**
+  **Call shape [`cute_unlock`](../../docs/core_catalog/bindings/os.lm2#L8816):**
 
   ```lm2
-  os\thread\cute_sync\cute_unlock(mutex := input_mutex)
+  os\thread\cute_sync\cute_unlock(input_mutex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2176,14 +2192,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_8a6f831c599e07f8).
 
-- [`os\thread\cute_write_lock`](../../docs/core_catalog/bindings/os.lm2#L8850)
+- [`os\thread\cute_write_lock`](../../docs/core_catalog/bindings/os.lm2#L8852)
 
   Locks for writing. When locked for writing, only one writer can be present, and no readers.
 
-  **Call shape:**
+  **Call shape [`cute_write_lock`](../../docs/core_catalog/bindings/os.lm2#L8852):**
 
   ```lm2
-  os\thread\cute_sync\cute_write_lock(rw := input_rw)
+  os\thread\cute_sync\cute_write_lock(input_rw)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2192,14 +2208,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_daaa4b874469aac3).
 
-- [`os\thread\cute_write_unlock`](../../docs/core_catalog/bindings/os.lm2#L8856)
+- [`os\thread\cute_write_unlock`](../../docs/core_catalog/bindings/os.lm2#L8858)
 
   Undoes a single call to `cute_write_lock`.
 
-  **Call shape:**
+  **Call shape [`cute_write_unlock`](../../docs/core_catalog/bindings/os.lm2#L8858):**
 
   ```lm2
-  os\thread\cute_sync\cute_write_unlock(rw := input_rw)
+  os\thread\cute_sync\cute_write_unlock(input_rw)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2212,14 +2228,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
 `mutex` is an APR global mutex; the result names the mechanism it uses.
 
-- [`os\thread\global_mutex_name`](../../docs/core_catalog/bindings/os.lm2#L7903)
+- [`os\thread\global_mutex_name`](../../docs/core_catalog/bindings/os.lm2#L7905)
 
   Get the mechanism's name of the mutex, as it relates to the actual method used for the underlying apr_proc_mutex_t.
 
-  **Call shape:**
+  **Call shape [`apr_global_mutex_name`](../../docs/core_catalog/bindings/os.lm2#L7905):**
 
   ```lm2
-  os\thread\apr\global_mutex_name(mutex := input_mutex)
+  os\thread\apr\global_mutex_name(input_mutex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2234,14 +2250,14 @@ These operations coordinate shared initialization among participants.
 
 `state` is an SDL_InitState shared between threads. ShouldInit/ShouldQuit selects a thread for the transition; SetInitialized records the outcome according to `initialized`.
 
-- [`os\thread\SetInitialized`](../../docs/core_catalog/bindings/os.lm2#L9838)
+- [`os\thread\SetInitialized`](../../docs/core_catalog/bindings/os.lm2#L9840)
 
   Finish an initialization state transition.
 
-  **Call shape:**
+  **Call shape [`SDL_SetInitialized`](../../docs/core_catalog/bindings/os.lm2#L9840):**
 
   ```lm2
-  os\thread\sdl\SetInitialized(state := input_state; initialized := input_initialized)
+  os\thread\sdl\SetInitialized(input_state input_initialized)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2250,16 +2266,16 @@ These operations coordinate shared initialization among participants.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b0852243c4c3a0a5).
 
-- [`os\thread\ShouldInit`](../../docs/core_catalog/bindings/os.lm2#L10092)
+- [`os\thread\ShouldInit`](../../docs/core_catalog/bindings/os.lm2#L10094)
 
   Return whether initialization should be done.
 
   **Result:** true if initialization needs to be done, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_ShouldInit`](../../docs/core_catalog/bindings/os.lm2#L10094):**
 
   ```lm2
-  os\thread\sdl\ShouldInit(state := input_state)
+  os\thread\sdl\ShouldInit(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2268,16 +2284,16 @@ These operations coordinate shared initialization among participants.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0afe37d6128027de).
 
-- [`os\thread\ShouldQuit`](../../docs/core_catalog/bindings/os.lm2#L10099)
+- [`os\thread\ShouldQuit`](../../docs/core_catalog/bindings/os.lm2#L10101)
 
   Return whether cleanup should be done.
 
   **Result:** true if cleanup needs to be done, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_ShouldQuit`](../../docs/core_catalog/bindings/os.lm2#L10101):**
 
   ```lm2
-  os\thread\sdl\ShouldQuit(state := input_state)
+  os\thread\sdl\ShouldQuit(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2301,14 +2317,14 @@ Waiting acquires a permit and post makes a permit available to a waiting partici
 | `initial_count`, `initial_value`, `count` | Initial permit count and the number added by multi-post. |
 | `timeoutMS` | An SDL wait limit in milliseconds; -1 means an unlimited wait. |
 
-- [`os\thread\cute_semaphore_create`](../../docs/core_catalog/bindings/os.lm2#L8628)
+- [`os\thread\cute_semaphore_create`](../../docs/core_catalog/bindings/os.lm2#L8630)
 
   Creates a semaphore with an initial internal value of `initial_count`. Returns NULL on failure.
 
-  **Call shape:**
+  **Call shape [`cute_semaphore_create`](../../docs/core_catalog/bindings/os.lm2#L8630):**
 
   ```lm2
-  os\thread\cute_sync\cute_semaphore_create(initial_count := input_initial_count)
+  os\thread\cute_sync\cute_semaphore_create(input_initial_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2317,12 +2333,12 @@ Waiting acquires a permit and post makes a permit available to a waiting partici
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_152910621df72896).
 
-- [`os\thread\cute_semaphore_destroy`](../../docs/core_catalog/bindings/os.lm2#L8894)
+- [`os\thread\cute_semaphore_destroy`](../../docs/core_catalog/bindings/os.lm2#L8896)
 
-  **Call shape:**
+  **Call shape [`cute_semaphore_destroy`](../../docs/core_catalog/bindings/os.lm2#L8896):**
 
   ```lm2
-  os\thread\cute_sync\cute_semaphore_destroy(semaphore := input_semaphore)
+  os\thread\cute_sync\cute_semaphore_destroy(input_semaphore)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2331,14 +2347,14 @@ Waiting acquires a permit and post makes a permit available to a waiting partici
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_68cf45f9d492a2f7).
 
-- [`os\thread\cute_semaphore_post`](../../docs/core_catalog/bindings/os.lm2#L8868)
+- [`os\thread\cute_semaphore_post`](../../docs/core_catalog/bindings/os.lm2#L8870)
 
   Automically increments the semaphore's value and then wakes a sleeping thread. Returns 1 on success, zero otherwise.
 
-  **Call shape:**
+  **Call shape [`cute_semaphore_post`](../../docs/core_catalog/bindings/os.lm2#L8870):**
 
   ```lm2
-  os\thread\cute_sync\cute_semaphore_post(semaphore := input_semaphore)
+  os\thread\cute_sync\cute_semaphore_post(input_semaphore)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2347,14 +2363,14 @@ Waiting acquires a permit and post makes a permit available to a waiting partici
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_2cbf2cb43b92c277).
 
-- [`os\thread\cute_semaphore_try`](../../docs/core_catalog/bindings/os.lm2#L8874)
+- [`os\thread\cute_semaphore_try`](../../docs/core_catalog/bindings/os.lm2#L8876)
 
   Non-blocking version of `cute_semaphore_wait`. Returns 1 on success, zero otherwise.
 
-  **Call shape:**
+  **Call shape [`cute_semaphore_try`](../../docs/core_catalog/bindings/os.lm2#L8876):**
 
   ```lm2
-  os\thread\cute_sync\cute_semaphore_try(semaphore := input_semaphore)
+  os\thread\cute_sync\cute_semaphore_try(input_semaphore)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2363,12 +2379,12 @@ Waiting acquires a permit and post makes a permit available to a waiting partici
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_324231e1dc372afe).
 
-- [`os\thread\cute_semaphore_value`](../../docs/core_catalog/bindings/os.lm2#L8879)
+- [`os\thread\cute_semaphore_value`](../../docs/core_catalog/bindings/os.lm2#L8881)
 
-  **Call shape:**
+  **Call shape [`cute_semaphore_value`](../../docs/core_catalog/bindings/os.lm2#L8881):**
 
   ```lm2
-  os\thread\cute_sync\cute_semaphore_value(semaphore := input_semaphore)
+  os\thread\cute_sync\cute_semaphore_value(input_semaphore)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2377,14 +2393,14 @@ Waiting acquires a permit and post makes a permit available to a waiting partici
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_03970cc22bab7d03).
 
-- [`os\thread\cute_semaphore_wait`](../../docs/core_catalog/bindings/os.lm2#L8886)
+- [`os\thread\cute_semaphore_wait`](../../docs/core_catalog/bindings/os.lm2#L8888)
 
   Suspends the calling thread's execution unless the semaphore's value is positive. Will decrement the value atomically afterwards. Returns 1 on success, zero otherwise.
 
-  **Call shape:**
+  **Call shape [`cute_semaphore_wait`](../../docs/core_catalog/bindings/os.lm2#L8888):**
 
   ```lm2
-  os\thread\cute_sync\cute_semaphore_wait(semaphore := input_semaphore)
+  os\thread\cute_sync\cute_semaphore_wait(input_semaphore)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2393,12 +2409,12 @@ Waiting acquires a permit and post makes a permit available to a waiting partici
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_f3cbf45c69d469f5).
 
-- [`os\thread\semaphore_destroy`](../../docs/core_catalog/bindings/os.lm2#L9439)
+- [`os\thread\semaphore_destroy`](../../docs/core_catalog/bindings/os.lm2#L9441)
 
-  **Call shape:**
+  **Call shape [`gb_semaphore_destroy`](../../docs/core_catalog/bindings/os.lm2#L9441):**
 
   ```lm2
-  os\thread\gb\semaphore_destroy(s := input_s)
+  os\thread\gb\semaphore_destroy(input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2407,12 +2423,12 @@ Waiting acquires a permit and post makes a permit available to a waiting partici
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_6e4bce6607e93e86).
 
-- [`os\thread\semaphore_init`](../../docs/core_catalog/bindings/os.lm2#L9444)
+- [`os\thread\semaphore_init`](../../docs/core_catalog/bindings/os.lm2#L9446)
 
-  **Call shape:**
+  **Call shape [`gb_semaphore_init`](../../docs/core_catalog/bindings/os.lm2#L9446):**
 
   ```lm2
-  os\thread\gb\semaphore_init(s := input_s)
+  os\thread\gb\semaphore_init(input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2421,12 +2437,12 @@ Waiting acquires a permit and post makes a permit available to a waiting partici
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_37afd6d717e2731f).
 
-- [`os\thread\semaphore_post`](../../docs/core_catalog/bindings/os.lm2#L9338)
+- [`os\thread\semaphore_post`](../../docs/core_catalog/bindings/os.lm2#L9340)
 
-  **Call shape:**
+  **Call shape [`gb_semaphore_post`](../../docs/core_catalog/bindings/os.lm2#L9340):**
 
   ```lm2
-  os\thread\gb\semaphore_post(s := input_s; count := input_count)
+  os\thread\gb\semaphore_post(input_s input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2435,12 +2451,12 @@ Waiting acquires a permit and post makes a permit available to a waiting partici
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_dfc83f70788bb116).
 
-- [`os\thread\semaphore_release`](../../docs/core_catalog/bindings/os.lm2#L9449)
+- [`os\thread\semaphore_release`](../../docs/core_catalog/bindings/os.lm2#L9451)
 
-  **Call shape:**
+  **Call shape [`gb_semaphore_release`](../../docs/core_catalog/bindings/os.lm2#L9451):**
 
   ```lm2
-  os\thread\gb\semaphore_release(s := input_s)
+  os\thread\gb\semaphore_release(input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2449,12 +2465,12 @@ Waiting acquires a permit and post makes a permit available to a waiting partici
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_8dd71df9615edfa2).
 
-- [`os\thread\semaphore_wait`](../../docs/core_catalog/bindings/os.lm2#L9454)
+- [`os\thread\semaphore_wait`](../../docs/core_catalog/bindings/os.lm2#L9456)
 
-  **Call shape:**
+  **Call shape [`gb_semaphore_wait`](../../docs/core_catalog/bindings/os.lm2#L9456):**
 
   ```lm2
-  os\thread\gb\semaphore_wait(s := input_s)
+  os\thread\gb\semaphore_wait(input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2463,17 +2479,17 @@ Waiting acquires a permit and post makes a permit available to a waiting partici
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_06de2943195fe284).
 
-- [`os\thread\CreateSemaphore`](../../docs/core_catalog/bindings/os.lm2#L9646)
+- [`os\thread\CreateSemaphore`](../../docs/core_catalog/bindings/os.lm2#L9648)
 
   Create a semaphore.
 
   **Result:** a new semaphore or NULL on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_CreateSemaphore`](../../docs/core_catalog/bindings/os.lm2#L9648):**
 
   ```lm2
-  os\thread\sdl\CreateSemaphore(initial_value := input_initial_value)
+  os\thread\sdl\CreateSemaphore(input_initial_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2482,14 +2498,14 @@ Waiting acquires a permit and post makes a permit available to a waiting partici
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_70673d9b11c5de0b).
 
-- [`os\thread\DestroySemaphore`](../../docs/core_catalog/bindings/os.lm2#L10249)
+- [`os\thread\DestroySemaphore`](../../docs/core_catalog/bindings/os.lm2#L10251)
 
   Destroy a semaphore.
 
-  **Call shape:**
+  **Call shape [`SDL_DestroySemaphore`](../../docs/core_catalog/bindings/os.lm2#L10251):**
 
   ```lm2
-  os\thread\sdl\DestroySemaphore(sem := input_sem)
+  os\thread\sdl\DestroySemaphore(input_sem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2498,16 +2514,16 @@ Waiting acquires a permit and post makes a permit available to a waiting partici
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_907a6d8ed3685f7d).
 
-- [`os\thread\GetSemaphoreValue`](../../docs/core_catalog/bindings/os.lm2#L10229)
+- [`os\thread\GetSemaphoreValue`](../../docs/core_catalog/bindings/os.lm2#L10231)
 
   Get the current value of a semaphore.
 
   **Result:** the current value of the semaphore.
 
-  **Call shape:**
+  **Call shape [`SDL_GetSemaphoreValue`](../../docs/core_catalog/bindings/os.lm2#L10231):**
 
   ```lm2
-  os\thread\sdl\GetSemaphoreValue(sem := input_sem)
+  os\thread\sdl\GetSemaphoreValue(input_sem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2516,14 +2532,14 @@ Waiting acquires a permit and post makes a permit available to a waiting partici
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e5b02904cbe3ee3f).
 
-- [`os\thread\SignalSemaphore`](../../docs/core_catalog/bindings/os.lm2#L10255)
+- [`os\thread\SignalSemaphore`](../../docs/core_catalog/bindings/os.lm2#L10257)
 
   Atomically increment a semaphore's value and wake waiting threads.
 
-  **Call shape:**
+  **Call shape [`SDL_SignalSemaphore`](../../docs/core_catalog/bindings/os.lm2#L10257):**
 
   ```lm2
-  os\thread\sdl\SignalSemaphore(sem := input_sem)
+  os\thread\sdl\SignalSemaphore(input_sem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2532,16 +2548,16 @@ Waiting acquires a permit and post makes a permit available to a waiting partici
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c5a48287c1db4b1e).
 
-- [`os\thread\TryWaitSemaphore`](../../docs/core_catalog/bindings/os.lm2#L10240)
+- [`os\thread\TryWaitSemaphore`](../../docs/core_catalog/bindings/os.lm2#L10242)
 
   See if a semaphore has a positive value and decrement it if it does.
 
   **Result:** true if the wait succeeds, false if the wait would block.
 
-  **Call shape:**
+  **Call shape [`SDL_TryWaitSemaphore`](../../docs/core_catalog/bindings/os.lm2#L10242):**
 
   ```lm2
-  os\thread\sdl\TryWaitSemaphore(sem := input_sem)
+  os\thread\sdl\TryWaitSemaphore(input_sem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2550,14 +2566,14 @@ Waiting acquires a permit and post makes a permit available to a waiting partici
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8cfdb17f4d01142f).
 
-- [`os\thread\WaitSemaphore`](../../docs/core_catalog/bindings/os.lm2#L10261)
+- [`os\thread\WaitSemaphore`](../../docs/core_catalog/bindings/os.lm2#L10263)
 
   Wait until a semaphore has a positive value and then decrements it.
 
-  **Call shape:**
+  **Call shape [`SDL_WaitSemaphore`](../../docs/core_catalog/bindings/os.lm2#L10263):**
 
   ```lm2
-  os\thread\sdl\WaitSemaphore(sem := input_sem)
+  os\thread\sdl\WaitSemaphore(input_sem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2566,16 +2582,16 @@ Waiting acquires a permit and post makes a permit available to a waiting partici
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_22468c98da2017cd).
 
-- [`os\thread\WaitSemaphoreTimeout`](../../docs/core_catalog/bindings/os.lm2#L9900)
+- [`os\thread\WaitSemaphoreTimeout`](../../docs/core_catalog/bindings/os.lm2#L9902)
 
   Wait until a semaphore has a positive value and then decrements it.
 
   **Result:** true if the wait succeeds or false if the wait times out.
 
-  **Call shape:**
+  **Call shape [`SDL_WaitSemaphoreTimeout`](../../docs/core_catalog/bindings/os.lm2#L9902):**
 
   ```lm2
-  os\thread\sdl\WaitSemaphoreTimeout(sem := input_sem; timeoutMS := input_timeoutMS)
+  os\thread\sdl\WaitSemaphoreTimeout(input_sem input_timeoutMS)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2593,14 +2609,14 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 | `cond`, `cv`, `mutex`, `mtx` | A condition is associated with state protected by a mutex. Wait is called with the mutex locked, releases it while waiting and reacquires it before returning. |
 | `timeout`, `timeoutMS`, `ts`, `pool` | APR timeout is relative microseconds; SDL timeoutMS is milliseconds (-1 for unlimited); cnd_timedwait ts is an absolute UTC deadline. A pool owns the APR condition. |
 
-- [`os\thread\thread_cond_broadcast`](../../docs/core_catalog/bindings/os.lm2#L7997)
+- [`os\thread\thread_cond_broadcast`](../../docs/core_catalog/bindings/os.lm2#L7999)
 
   Signals all threads blocking on the given condition variable. Each thread that was signaled is then scheduled to wake up and acquire the associated mutex. This will happen in a serialized manner. If no threads are waiting on the condition variable, nothing happens.
 
-  **Call shape:**
+  **Call shape [`apr_thread_cond_broadcast`](../../docs/core_catalog/bindings/os.lm2#L7999):**
 
   ```lm2
-  os\thread\apr\thread_cond_broadcast(cond := input_cond)
+  os\thread\apr\thread_cond_broadcast(input_cond)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2609,14 +2625,14 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4a4f0d687a25bb69).
 
-- [`os\thread\thread_cond_create`](../../docs/core_catalog/bindings/os.lm2#L7707)
+- [`os\thread\thread_cond_create`](../../docs/core_catalog/bindings/os.lm2#L7709)
 
   Create and initialize a condition variable that can be used to signal and schedule threads in a single process.
 
-  **Call shape:**
+  **Call shape [`apr_thread_cond_create`](../../docs/core_catalog/bindings/os.lm2#L7709):**
 
   ```lm2
-  os\thread\apr\thread_cond_create(cond := input_cond; pool := input_pool)
+  os\thread\apr\thread_cond_create(input_cond input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2625,14 +2641,14 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_658f656c34840ce4).
 
-- [`os\thread\thread_cond_destroy`](../../docs/core_catalog/bindings/os.lm2#L8003)
+- [`os\thread\thread_cond_destroy`](../../docs/core_catalog/bindings/os.lm2#L8005)
 
   Destroy the condition variable and free the associated memory.
 
-  **Call shape:**
+  **Call shape [`apr_thread_cond_destroy`](../../docs/core_catalog/bindings/os.lm2#L8005):**
 
   ```lm2
-  os\thread\apr\thread_cond_destroy(cond := input_cond)
+  os\thread\apr\thread_cond_destroy(input_cond)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2641,14 +2657,14 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_9ad0c362b679e0a7).
 
-- [`os\thread\thread_cond_signal`](../../docs/core_catalog/bindings/os.lm2#L8011)
+- [`os\thread\thread_cond_signal`](../../docs/core_catalog/bindings/os.lm2#L8013)
 
   Signals a single thread, if one exists, that is blocking on the given condition variable. That thread is then scheduled to wake up and acquire the associated mutex. Although it is not required, if predictable scheduling is desired, that mutex must be locked while calling this function. If no threads are waiting on the condition variable, nothing happens.
 
-  **Call shape:**
+  **Call shape [`apr_thread_cond_signal`](../../docs/core_catalog/bindings/os.lm2#L8013):**
 
   ```lm2
-  os\thread\apr\thread_cond_signal(cond := input_cond)
+  os\thread\apr\thread_cond_signal(input_cond)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2657,14 +2673,14 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_5a0176a86e5dc358).
 
-- [`os\thread\thread_cond_timedwait`](../../docs/core_catalog/bindings/os.lm2#L7480)
+- [`os\thread\thread_cond_timedwait`](../../docs/core_catalog/bindings/os.lm2#L7482)
 
   Put the active calling thread to sleep until signaled to wake up or the timeout is reached. Each condition variable must be associated with a mutex, and that mutex must be locked before calling this function, or the behavior will be undefined. As the calling thread is put to sleep, the given mutex will be simultaneously released; and as this thread wakes up the lock is again simultaneously acquired.
 
-  **Call shape:**
+  **Call shape [`apr_thread_cond_timedwait`](../../docs/core_catalog/bindings/os.lm2#L7482):**
 
   ```lm2
-  os\thread\apr\thread_cond_timedwait(cond := input_cond; mutex := input_mutex; timeout := input_timeout)
+  os\thread\apr\thread_cond_timedwait(input_cond input_mutex input_timeout)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2673,14 +2689,14 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_8dee70d327cfd42e).
 
-- [`os\thread\thread_cond_wait`](../../docs/core_catalog/bindings/os.lm2#L7460)
+- [`os\thread\thread_cond_wait`](../../docs/core_catalog/bindings/os.lm2#L7462)
 
   Put the active calling thread to sleep until signaled to wake up. Each condition variable must be associated with a mutex, and that mutex must be locked before calling this function, or the behavior will be undefined. As the calling thread is put to sleep, the given mutex will be simultaneously released; and as this thread wakes up the lock is again simultaneously acquired. Spurious wakeups may occur. Before and after every call to wait on a condition variable, the caller should test whether the condition is already met.
 
-  **Call shape:**
+  **Call shape [`apr_thread_cond_wait`](../../docs/core_catalog/bindings/os.lm2#L7462):**
 
   ```lm2
-  os\thread\apr\thread_cond_wait(cond := input_cond; mutex := input_mutex)
+  os\thread\apr\thread_cond_wait(input_cond input_mutex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2689,17 +2705,17 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_bf894035f4d34ff3).
 
-- [`os\thread\cnd_broadcast`](../../docs/core_catalog/bindings/os.lm2#L10708)
+- [`os\thread\cnd_broadcast`](../../docs/core_catalog/bindings/os.lm2#L10710)
 
   Broadcast a condition variable. Unblocks all of the threads that are blocked on the given condition variable at the time of the call. If no threads are blocked on the condition variable at the time of the call, the function does nothing and return success.
 
   **Result:** `thrd_success` on success, or `thrd_error` if the request could
   not be honored.
 
-  **Call shape:**
+  **Call shape [`cnd_broadcast`](../../docs/core_catalog/bindings/os.lm2#L10710):**
 
   ```lm2
-  os\thread\tinycthread\cnd_broadcast(cond := input_cond)
+  os\thread\tinycthread\cnd_broadcast(input_cond)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2708,14 +2724,14 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinycthread.md#method-capi_29328a620c741055).
 
-- [`os\thread\cnd_destroy`](../../docs/core_catalog/bindings/os.lm2#L10733)
+- [`os\thread\cnd_destroy`](../../docs/core_catalog/bindings/os.lm2#L10735)
 
   Release any resources used by the given condition variable.
 
-  **Call shape:**
+  **Call shape [`cnd_destroy`](../../docs/core_catalog/bindings/os.lm2#L10735):**
 
   ```lm2
-  os\thread\tinycthread\cnd_destroy(cond := input_cond)
+  os\thread\tinycthread\cnd_destroy(input_cond)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2724,17 +2740,17 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinycthread.md#method-capi_d840eefd9d5ec224).
 
-- [`os\thread\cnd_init`](../../docs/core_catalog/bindings/os.lm2#L10715)
+- [`os\thread\cnd_init`](../../docs/core_catalog/bindings/os.lm2#L10717)
 
   Create a condition variable object.
 
   **Result:** `thrd_success` on success, or `thrd_error` if the request could
   not be honored.
 
-  **Call shape:**
+  **Call shape [`cnd_init`](../../docs/core_catalog/bindings/os.lm2#L10717):**
 
   ```lm2
-  os\thread\tinycthread\cnd_init(cond := input_cond)
+  os\thread\tinycthread\cnd_init(input_cond)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2743,17 +2759,17 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinycthread.md#method-capi_2276719ae21a476a).
 
-- [`os\thread\cnd_signal`](../../docs/core_catalog/bindings/os.lm2#L10724)
+- [`os\thread\cnd_signal`](../../docs/core_catalog/bindings/os.lm2#L10726)
 
   Signal a condition variable. Unblocks one of the threads that are blocked on the given condition variable at the time of the call. If no threads are blocked on the condition variable at the time of the call, the function does nothing and return success.
 
   **Result:** `thrd_success` on success, or `thrd_error` if the request could
   not be honored.
 
-  **Call shape:**
+  **Call shape [`cnd_signal`](../../docs/core_catalog/bindings/os.lm2#L10726):**
 
   ```lm2
-  os\thread\tinycthread\cnd_signal(cond := input_cond)
+  os\thread\tinycthread\cnd_signal(input_cond)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2762,17 +2778,17 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinycthread.md#method-capi_f98b5b27791c87b1).
 
-- [`os\thread\cnd_timedwait`](../../docs/core_catalog/bindings/os.lm2#L10614)
+- [`os\thread\cnd_timedwait`](../../docs/core_catalog/bindings/os.lm2#L10616)
 
   Wait for a condition variable to become signaled. The function atomically unlocks the given mutex and endeavors to block until the given condition variable is signaled by a call to cnd_signal or to cnd_broadcast, or until after the specified time. When the calling thread becomes unblocked it locks the mutex before it returns. thrd_error if the request could not be honored.
 
   **Result:** `thrd_success` upon success, or `thrd_timeout` if the time
   specified in the call was reached without acquiring the requested resource, or
 
-  **Call shape:**
+  **Call shape [`cnd_timedwait`](../../docs/core_catalog/bindings/os.lm2#L10616):**
 
   ```lm2
-  os\thread\tinycthread\cnd_timedwait(cond := input_cond; mtx := input_mtx; ts := input_ts)
+  os\thread\tinycthread\cnd_timedwait(input_cond input_mtx input_ts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2781,17 +2797,17 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinycthread.md#method-capi_6cd86149e05ecfa6).
 
-- [`os\thread\cnd_wait`](../../docs/core_catalog/bindings/os.lm2#L10595)
+- [`os\thread\cnd_wait`](../../docs/core_catalog/bindings/os.lm2#L10597)
 
   Wait for a condition variable to become signaled. The function atomically unlocks the given mutex and endeavors to block until the given condition variable is signaled by a call to cnd_signal or to cnd_broadcast. When the calling thread becomes unblocked it locks the mutex before it returns.
 
   **Result:** `thrd_success` on success, or `thrd_error` if the request could
   not be honored.
 
-  **Call shape:**
+  **Call shape [`cnd_wait`](../../docs/core_catalog/bindings/os.lm2#L10597):**
 
   ```lm2
-  os\thread\tinycthread\cnd_wait(cond := input_cond; mtx := input_mtx)
+  os\thread\tinycthread\cnd_wait(input_cond input_mtx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2800,14 +2816,14 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinycthread.md#method-capi_7940997da910fc59).
 
-- [`os\thread\BroadcastCondition`](../../docs/core_catalog/bindings/os.lm2#L10068)
+- [`os\thread\BroadcastCondition`](../../docs/core_catalog/bindings/os.lm2#L10070)
 
   Restart all threads that are waiting on the condition variable.
 
-  **Call shape:**
+  **Call shape [`SDL_BroadcastCondition`](../../docs/core_catalog/bindings/os.lm2#L10070):**
 
   ```lm2
-  os\thread\sdl\BroadcastCondition(cond := input_cond)
+  os\thread\sdl\BroadcastCondition(input_cond)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2816,14 +2832,14 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_51d43ee2819bc7ea).
 
-- [`os\thread\CreateCondition`](../../docs/core_catalog/bindings/os.lm2#L9982)
+- [`os\thread\CreateCondition`](../../docs/core_catalog/bindings/os.lm2#L9984)
 
   Create a condition variable.
 
   **Result:** a new condition variable or NULL on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_CreateCondition`](../../docs/core_catalog/bindings/os.lm2#L9984):**
 
   ```lm2
   os\thread\sdl\CreateCondition()
@@ -2835,14 +2851,14 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_90b9fa30a63ee1ff).
 
-- [`os\thread\DestroyCondition`](../../docs/core_catalog/bindings/os.lm2#L10074)
+- [`os\thread\DestroyCondition`](../../docs/core_catalog/bindings/os.lm2#L10076)
 
   Destroy a condition variable.
 
-  **Call shape:**
+  **Call shape [`SDL_DestroyCondition`](../../docs/core_catalog/bindings/os.lm2#L10076):**
 
   ```lm2
-  os\thread\sdl\DestroyCondition(cond := input_cond)
+  os\thread\sdl\DestroyCondition(input_cond)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2851,14 +2867,14 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2c9d9f8443a7194c).
 
-- [`os\thread\SignalCondition`](../../docs/core_catalog/bindings/os.lm2#L10080)
+- [`os\thread\SignalCondition`](../../docs/core_catalog/bindings/os.lm2#L10082)
 
   Restart one of the threads that are waiting on the condition variable.
 
-  **Call shape:**
+  **Call shape [`SDL_SignalCondition`](../../docs/core_catalog/bindings/os.lm2#L10082):**
 
   ```lm2
-  os\thread\sdl\SignalCondition(cond := input_cond)
+  os\thread\sdl\SignalCondition(input_cond)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2867,14 +2883,14 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_290864872afa3197).
 
-- [`os\thread\WaitCondition`](../../docs/core_catalog/bindings/os.lm2#L9810)
+- [`os\thread\WaitCondition`](../../docs/core_catalog/bindings/os.lm2#L9812)
 
   Wait until a condition variable is signaled.
 
-  **Call shape:**
+  **Call shape [`SDL_WaitCondition`](../../docs/core_catalog/bindings/os.lm2#L9812):**
 
   ```lm2
-  os\thread\sdl\WaitCondition(cond := input_cond; mutex := input_mutex)
+  os\thread\sdl\WaitCondition(input_cond input_mutex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2883,17 +2899,17 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2445621af938320e).
 
-- [`os\thread\WaitConditionTimeout`](../../docs/core_catalog/bindings/os.lm2#L9826)
+- [`os\thread\WaitConditionTimeout`](../../docs/core_catalog/bindings/os.lm2#L9828)
 
   Wait until a condition variable is signaled or a certain time has passed.
 
   **Result:** true if the condition variable is signaled, false if the condition
   is not signaled in the allotted time.
 
-  **Call shape:**
+  **Call shape [`SDL_WaitConditionTimeout`](../../docs/core_catalog/bindings/os.lm2#L9828):**
 
   ```lm2
-  os\thread\sdl\WaitConditionTimeout(cond := input_cond; mutex := input_mutex; timeoutMS := input_timeoutMS)
+  os\thread\sdl\WaitConditionTimeout(input_cond input_mutex input_timeoutMS)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2902,14 +2918,14 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6f804628e2256a20).
 
-- [`os\thread\cute_cv_wait`](../../docs/core_catalog/bindings/os.lm2#L8710)
+- [`os\thread\cute_cv_wait`](../../docs/core_catalog/bindings/os.lm2#L8712)
 
   Places a thread to wait on the condition variable. Returns 1 on success, zero otherwise.
 
-  **Call shape:**
+  **Call shape [`cute_cv_wait`](../../docs/core_catalog/bindings/os.lm2#L8712):**
 
   ```lm2
-  os\thread\cute_sync\cute_cv_wait(cv := input_cv; mutex := input_mutex)
+  os\thread\cute_sync\cute_cv_wait(input_cv input_mutex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2922,18 +2938,18 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 
   Constructs a condition variable, used to sleep or wake threads.
 
-  **Call form:** C99 f() does not establish the argument contract
+  **Call form `cute_cv_create`:** C99 f() does not establish the argument contract
 
   Source: [cute_sync.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L99) · [cute_sync.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L102)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_4db5a852c15c5a59).
 
-- [`os\thread\cute_cv_destroy`](../../docs/core_catalog/bindings/os.lm2#L8791)
+- [`os\thread\cute_cv_destroy`](../../docs/core_catalog/bindings/os.lm2#L8793)
 
-  **Call shape:**
+  **Call shape [`cute_cv_destroy`](../../docs/core_catalog/bindings/os.lm2#L8793):**
 
   ```lm2
-  os\thread\cute_sync\cute_cv_destroy(cv := input_cv)
+  os\thread\cute_sync\cute_cv_destroy(input_cv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2942,14 +2958,14 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_463fce82a5ff5123).
 
-- [`os\thread\cute_cv_wake_all`](../../docs/core_catalog/bindings/os.lm2#L8776)
+- [`os\thread\cute_cv_wake_all`](../../docs/core_catalog/bindings/os.lm2#L8778)
 
   Signals all sleeping threads to wake that are waiting on the condition variable. Returns 1 on success, zero otherwise.
 
-  **Call shape:**
+  **Call shape [`cute_cv_wake_all`](../../docs/core_catalog/bindings/os.lm2#L8778):**
 
   ```lm2
-  os\thread\cute_sync\cute_cv_wake_all(cv := input_cv)
+  os\thread\cute_sync\cute_cv_wake_all(input_cv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2958,14 +2974,14 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_bb4c907529177bf3).
 
-- [`os\thread\cute_cv_wake_one`](../../docs/core_catalog/bindings/os.lm2#L8783)
+- [`os\thread\cute_cv_wake_one`](../../docs/core_catalog/bindings/os.lm2#L8785)
 
   Signals a single thread to wake that are waiting on the condition variable. Returns 1 on success, zero otherwise.
 
-  **Call shape:**
+  **Call shape [`cute_cv_wake_one`](../../docs/core_catalog/bindings/os.lm2#L8785):**
 
   ```lm2
-  os\thread\cute_sync\cute_cv_wake_one(cv := input_cv)
+  os\thread\cute_sync\cute_cv_wake_one(input_cv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2989,16 +3005,16 @@ Each operation specifies one indivisible action on the selected variable.
 | `v`, `val`, `value`, `addend`, `operand` | A new value for store/exchange or an operand for add/bitwise operations. |
 | `oldval`, `newval`, `with`, `cmp`, `expected`, `desired` | Compare-exchange compares the current value with expected/cmp/oldval and, on a match, writes desired/with/newval; the particular function determines the return form. |
 
-- [`os\thread\AddAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L9730)
+- [`os\thread\AddAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L9732)
 
   Add to an atomic variable.
 
   **Result:** the previous value of the atomic variable.
 
-  **Call shape:**
+  **Call shape [`SDL_AddAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L9732):**
 
   ```lm2
-  os\thread\sdl\AddAtomicInt(a := input_a; v := input_v)
+  os\thread\sdl\AddAtomicInt(input_a input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3007,16 +3023,16 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cb97dedcb980c32f).
 
-- [`os\thread\AddAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L9798)
+- [`os\thread\AddAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L9800)
 
   Add to an atomic variable.
 
   **Result:** the previous value of the atomic variable.
 
-  **Call shape:**
+  **Call shape [`SDL_AddAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L9800):**
 
   ```lm2
-  os\thread\sdl\AddAtomicU32(a := input_a; v := input_v)
+  os\thread\sdl\AddAtomicU32(input_a input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3025,16 +3041,16 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_56490eb1c5919abd).
 
-- [`os\thread\CompareAndSwapAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L9754)
+- [`os\thread\CompareAndSwapAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L9756)
 
   Set an atomic variable to a new value if it is currently an old value.
 
   **Result:** true if the atomic variable was set, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_CompareAndSwapAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L9756):**
 
   ```lm2
-  os\thread\sdl\CompareAndSwapAtomicInt(a := input_a; oldval := input_oldval; newval := input_newval)
+  os\thread\sdl\CompareAndSwapAtomicInt(input_a input_oldval input_newval)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3043,16 +3059,16 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_38e33d8ac808dfd2).
 
-- [`os\thread\CompareAndSwapAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L9961)
+- [`os\thread\CompareAndSwapAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L9963)
 
   Set a pointer to a new value if it is currently an old value.
 
   **Result:** true if the pointer was set, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_CompareAndSwapAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L9963):**
 
   ```lm2
-  os\thread\sdl\CompareAndSwapAtomicPointer(a := input_a; oldval := input_oldval; newval := input_newval)
+  os\thread\sdl\CompareAndSwapAtomicPointer(input_a input_oldval input_newval)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3061,16 +3077,16 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_92aa93bb85b8e233).
 
-- [`os\thread\CompareAndSwapAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L9784)
+- [`os\thread\CompareAndSwapAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L9786)
 
   Set an atomic variable to a new value if it is currently an old value.
 
   **Result:** true if the atomic variable was set, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_CompareAndSwapAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L9786):**
 
   ```lm2
-  os\thread\sdl\CompareAndSwapAtomicU32(a := input_a; oldval := input_oldval; newval := input_newval)
+  os\thread\sdl\CompareAndSwapAtomicU32(input_a input_oldval input_newval)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3079,16 +3095,16 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_42542b04429833fc).
 
-- [`os\thread\GetAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L10046)
+- [`os\thread\GetAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L10048)
 
   Get the value of an atomic variable.
 
   **Result:** the current value of an atomic variable.
 
-  **Call shape:**
+  **Call shape [`SDL_GetAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L10048):**
 
   ```lm2
-  os\thread\sdl\GetAtomicInt(a := input_a)
+  os\thread\sdl\GetAtomicInt(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3097,16 +3113,16 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b5ec763bd89dae5b).
 
-- [`os\thread\GetAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L10357)
+- [`os\thread\GetAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L10359)
 
   Get the value of a pointer atomically.
 
   **Result:** the current value of a pointer.
 
-  **Call shape:**
+  **Call shape [`SDL_GetAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L10359):**
 
   ```lm2
-  os\thread\sdl\GetAtomicPointer(a := input_a)
+  os\thread\sdl\GetAtomicPointer(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3115,16 +3131,16 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bdff7beb77e687bf).
 
-- [`os\thread\GetAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L10058)
+- [`os\thread\GetAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L10060)
 
   Get the value of an atomic variable.
 
   **Result:** the current value of an atomic variable.
 
-  **Call shape:**
+  **Call shape [`SDL_GetAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L10060):**
 
   ```lm2
-  os\thread\sdl\GetAtomicU32(a := input_a)
+  os\thread\sdl\GetAtomicU32(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3133,16 +3149,16 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c33266f88aa19205).
 
-- [`os\thread\SetAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L9738)
+- [`os\thread\SetAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L9740)
 
   Set an atomic variable to a value.
 
   **Result:** the previous value of the atomic variable.
 
-  **Call shape:**
+  **Call shape [`SDL_SetAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L9740):**
 
   ```lm2
-  os\thread\sdl\SetAtomicInt(a := input_a; v := input_v)
+  os\thread\sdl\SetAtomicInt(input_a input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3151,16 +3167,16 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_561dae3913b891a4).
 
-- [`os\thread\SetAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L9945)
+- [`os\thread\SetAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L9947)
 
   Set a pointer to a value atomically.
 
   **Result:** the previous value of the pointer.
 
-  **Call shape:**
+  **Call shape [`SDL_SetAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L9947):**
 
   ```lm2
-  os\thread\sdl\SetAtomicPointer(a := input_a; v := input_v)
+  os\thread\sdl\SetAtomicPointer(input_a input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3169,16 +3185,16 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8a28119b5d0cc3af).
 
-- [`os\thread\SetAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L9768)
+- [`os\thread\SetAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L9770)
 
   Set an atomic variable to a value.
 
   **Result:** the previous value of the atomic variable.
 
-  **Call shape:**
+  **Call shape [`SDL_SetAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L9770):**
 
   ```lm2
-  os\thread\sdl\SetAtomicU32(a := input_a; v := input_v)
+  os\thread\sdl\SetAtomicU32(input_a input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3187,16 +3203,16 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e5a52a5bf9d4c404).
 
-- [`os\thread\atomic_add32`](../../docs/core_catalog/bindings/os.lm2#L6899)
+- [`os\thread\atomic_add32`](../../docs/core_catalog/bindings/os.lm2#L6901)
 
   atomically add 'val' to an apr_uint32_t
 
   **Result:** old value pointed to by mem
 
-  **Call shape:**
+  **Call shape [`apr_atomic_add32`](../../docs/core_catalog/bindings/os.lm2#L6901):**
 
   ```lm2
-  os\thread\apr\atomic_add32(mem := input_mem; val := input_val)
+  os\thread\apr\atomic_add32(input_mem input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3205,16 +3221,16 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_77f1eca4c5ef643e).
 
-- [`os\thread\atomic_add64`](../../docs/core_catalog/bindings/os.lm2#L6955)
+- [`os\thread\atomic_add64`](../../docs/core_catalog/bindings/os.lm2#L6957)
 
   atomically add 'val' to an apr_uint64_t
 
   **Result:** old value pointed to by mem
 
-  **Call shape:**
+  **Call shape [`apr_atomic_add64`](../../docs/core_catalog/bindings/os.lm2#L6957):**
 
   ```lm2
-  os\thread\apr\atomic_add64(mem := input_mem; val := input_val)
+  os\thread\apr\atomic_add64(input_mem input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3223,16 +3239,16 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_3b69c55fe7ebdd1a).
 
-- [`os\thread\atomic_cas32`](../../docs/core_catalog/bindings/os.lm2#L6885)
+- [`os\thread\atomic_cas32`](../../docs/core_catalog/bindings/os.lm2#L6887)
 
   compare an apr_uint32_t's value with 'cmp'. If they are the same swap the value with 'with'
 
   **Result:** the old value of *mem
 
-  **Call shape:**
+  **Call shape [`apr_atomic_cas32`](../../docs/core_catalog/bindings/os.lm2#L6887):**
 
   ```lm2
-  os\thread\apr\atomic_cas32(mem := input_mem; with := input_with; cmp := input_cmp)
+  os\thread\apr\atomic_cas32(input_mem input_with input_cmp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3241,16 +3257,16 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_12665e4fc12cd068).
 
-- [`os\thread\atomic_cas64`](../../docs/core_catalog/bindings/os.lm2#L6941)
+- [`os\thread\atomic_cas64`](../../docs/core_catalog/bindings/os.lm2#L6943)
 
   compare an apr_uint64_t's value with 'cmp'. If they are the same swap the value with 'with'
 
   **Result:** the old value of *mem
 
-  **Call shape:**
+  **Call shape [`apr_atomic_cas64`](../../docs/core_catalog/bindings/os.lm2#L6943):**
 
   ```lm2
-  os\thread\apr\atomic_cas64(mem := input_mem; with := input_with; cmp := input_cmp)
+  os\thread\apr\atomic_cas64(input_mem input_with input_cmp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3259,16 +3275,16 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c1c7ee2bd6f657a8).
 
-- [`os\thread\atomic_casptr`](../../docs/core_catalog/bindings/os.lm2#L7011)
+- [`os\thread\atomic_casptr`](../../docs/core_catalog/bindings/os.lm2#L7013)
 
   compare the pointer's value with cmp. If they are the same swap the value with 'with'
 
   **Result:** the old value of the pointer
 
-  **Call shape:**
+  **Call shape [`apr_atomic_casptr`](../../docs/core_catalog/bindings/os.lm2#L7013):**
 
   ```lm2
-  os\thread\apr\atomic_casptr(mem := input_mem; with := input_with; cmp := input_cmp)
+  os\thread\apr\atomic_casptr(input_mem input_with input_cmp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3277,16 +3293,16 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_87f87f4135af563a).
 
-- [`os\thread\atomic_dec32`](../../docs/core_catalog/bindings/os.lm2#L6737)
+- [`os\thread\atomic_dec32`](../../docs/core_catalog/bindings/os.lm2#L6739)
 
   atomically decrement an apr_uint32_t by 1
 
   **Result:** zero if the value becomes zero on decrement, otherwise non-zero
 
-  **Call shape:**
+  **Call shape [`apr_atomic_dec32`](../../docs/core_catalog/bindings/os.lm2#L6739):**
 
   ```lm2
-  os\thread\apr\atomic_dec32(mem := input_mem)
+  os\thread\apr\atomic_dec32(input_mem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3295,16 +3311,16 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_20ae26dad1f950e0).
 
-- [`os\thread\atomic_dec64`](../../docs/core_catalog/bindings/os.lm2#L6766)
+- [`os\thread\atomic_dec64`](../../docs/core_catalog/bindings/os.lm2#L6768)
 
   atomically decrement an apr_uint64_t by 1
 
   **Result:** zero if the value becomes zero on decrement, otherwise non-zero
 
-  **Call shape:**
+  **Call shape [`apr_atomic_dec64`](../../docs/core_catalog/bindings/os.lm2#L6768):**
 
   ```lm2
-  os\thread\apr\atomic_dec64(mem := input_mem)
+  os\thread\apr\atomic_dec64(input_mem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3313,16 +3329,16 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_cb0cbd1745c47af9).
 
-- [`os\thread\atomic_inc32`](../../docs/core_catalog/bindings/os.lm2#L6720)
+- [`os\thread\atomic_inc32`](../../docs/core_catalog/bindings/os.lm2#L6722)
 
   atomically increment an apr_uint32_t by 1
 
   **Result:** old value pointed to by mem
 
-  **Call shape:**
+  **Call shape [`apr_atomic_inc32`](../../docs/core_catalog/bindings/os.lm2#L6722):**
 
   ```lm2
-  os\thread\apr\atomic_inc32(mem := input_mem)
+  os\thread\apr\atomic_inc32(input_mem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3331,16 +3347,16 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_87c940f161b9501b).
 
-- [`os\thread\atomic_inc64`](../../docs/core_catalog/bindings/os.lm2#L6749)
+- [`os\thread\atomic_inc64`](../../docs/core_catalog/bindings/os.lm2#L6751)
 
   atomically increment an apr_uint64_t by 1
 
   **Result:** old value pointed to by mem
 
-  **Call shape:**
+  **Call shape [`apr_atomic_inc64`](../../docs/core_catalog/bindings/os.lm2#L6751):**
 
   ```lm2
-  os\thread\apr\atomic_inc64(mem := input_mem)
+  os\thread\apr\atomic_inc64(input_mem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3349,16 +3365,16 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_62b5b2b442cea557).
 
-- [`os\thread\atomic_init`](../../docs/core_catalog/bindings/os.lm2#L7916)
+- [`os\thread\atomic_init`](../../docs/core_catalog/bindings/os.lm2#L7918)
 
   this function is required on some platforms to initialize the atomic operation's internal structures Programs do NOT need to call this directly. APR will call this automatically from apr_initialize().
 
   **Result:** APR_SUCCESS on successful completion
 
-  **Call shape:**
+  **Call shape [`apr_atomic_init`](../../docs/core_catalog/bindings/os.lm2#L7918):**
 
   ```lm2
-  os\thread\apr\atomic_init(p := input_p)
+  os\thread\apr\atomic_init(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3367,14 +3383,14 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2404a740fc7b054d).
 
-- [`os\thread\atomic_read32`](../../docs/core_catalog/bindings/os.lm2#L6726)
+- [`os\thread\atomic_read32`](../../docs/core_catalog/bindings/os.lm2#L6728)
 
   atomically read an apr_uint32_t from memory
 
-  **Call shape:**
+  **Call shape [`apr_atomic_read32`](../../docs/core_catalog/bindings/os.lm2#L6728):**
 
   ```lm2
-  os\thread\apr\atomic_read32(mem := input_mem)
+  os\thread\apr\atomic_read32(input_mem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3383,14 +3399,14 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_373b08403921b3b5).
 
-- [`os\thread\atomic_read64`](../../docs/core_catalog/bindings/os.lm2#L6755)
+- [`os\thread\atomic_read64`](../../docs/core_catalog/bindings/os.lm2#L6757)
 
   atomically read an apr_uint64_t from memory
 
-  **Call shape:**
+  **Call shape [`apr_atomic_read64`](../../docs/core_catalog/bindings/os.lm2#L6757):**
 
   ```lm2
-  os\thread\apr\atomic_read64(mem := input_mem)
+  os\thread\apr\atomic_read64(input_mem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3399,14 +3415,14 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_862ad80b30756355).
 
-- [`os\thread\atomic_set32`](../../docs/core_catalog/bindings/os.lm2#L6918)
+- [`os\thread\atomic_set32`](../../docs/core_catalog/bindings/os.lm2#L6920)
 
   atomically set an apr_uint32_t in memory
 
-  **Call shape:**
+  **Call shape [`apr_atomic_set32`](../../docs/core_catalog/bindings/os.lm2#L6920):**
 
   ```lm2
-  os\thread\apr\atomic_set32(mem := input_mem; val := input_val)
+  os\thread\apr\atomic_set32(input_mem input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3415,14 +3431,14 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_39316844b3acdee7).
 
-- [`os\thread\atomic_set64`](../../docs/core_catalog/bindings/os.lm2#L6974)
+- [`os\thread\atomic_set64`](../../docs/core_catalog/bindings/os.lm2#L6976)
 
   atomically set an apr_uint64_t in memory
 
-  **Call shape:**
+  **Call shape [`apr_atomic_set64`](../../docs/core_catalog/bindings/os.lm2#L6976):**
 
   ```lm2
-  os\thread\apr\atomic_set64(mem := input_mem; val := input_val)
+  os\thread\apr\atomic_set64(input_mem input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3431,14 +3447,14 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0d093b8e71723400).
 
-- [`os\thread\atomic_sub32`](../../docs/core_catalog/bindings/os.lm2#L6925)
+- [`os\thread\atomic_sub32`](../../docs/core_catalog/bindings/os.lm2#L6927)
 
   atomically subtract 'val' from an apr_uint32_t
 
-  **Call shape:**
+  **Call shape [`apr_atomic_sub32`](../../docs/core_catalog/bindings/os.lm2#L6927):**
 
   ```lm2
-  os\thread\apr\atomic_sub32(mem := input_mem; val := input_val)
+  os\thread\apr\atomic_sub32(input_mem input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3447,14 +3463,14 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_00b136861fbc657a).
 
-- [`os\thread\atomic_sub64`](../../docs/core_catalog/bindings/os.lm2#L6981)
+- [`os\thread\atomic_sub64`](../../docs/core_catalog/bindings/os.lm2#L6983)
 
   atomically subtract 'val' from an apr_uint64_t
 
-  **Call shape:**
+  **Call shape [`apr_atomic_sub64`](../../docs/core_catalog/bindings/os.lm2#L6983):**
 
   ```lm2
-  os\thread\apr\atomic_sub64(mem := input_mem; val := input_val)
+  os\thread\apr\atomic_sub64(input_mem input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3463,16 +3479,16 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_953ee642f88ce588).
 
-- [`os\thread\atomic_xchg32`](../../docs/core_catalog/bindings/os.lm2#L6907)
+- [`os\thread\atomic_xchg32`](../../docs/core_catalog/bindings/os.lm2#L6909)
 
   exchange an apr_uint32_t's value with 'val'.
 
   **Result:** the old value of *mem
 
-  **Call shape:**
+  **Call shape [`apr_atomic_xchg32`](../../docs/core_catalog/bindings/os.lm2#L6909):**
 
   ```lm2
-  os\thread\apr\atomic_xchg32(mem := input_mem; val := input_val)
+  os\thread\apr\atomic_xchg32(input_mem input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3481,16 +3497,16 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4b2ccf03812ad8db).
 
-- [`os\thread\atomic_xchg64`](../../docs/core_catalog/bindings/os.lm2#L6963)
+- [`os\thread\atomic_xchg64`](../../docs/core_catalog/bindings/os.lm2#L6965)
 
   exchange an apr_uint64_t's value with 'val'.
 
   **Result:** the old value of *mem
 
-  **Call shape:**
+  **Call shape [`apr_atomic_xchg64`](../../docs/core_catalog/bindings/os.lm2#L6965):**
 
   ```lm2
-  os\thread\apr\atomic_xchg64(mem := input_mem; val := input_val)
+  os\thread\apr\atomic_xchg64(input_mem input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3499,16 +3515,16 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f12c4351973db402).
 
-- [`os\thread\atomic_xchgptr`](../../docs/core_catalog/bindings/os.lm2#L6995)
+- [`os\thread\atomic_xchgptr`](../../docs/core_catalog/bindings/os.lm2#L6997)
 
   exchange a pair of pointer values
 
   **Result:** the old value of the pointer
 
-  **Call shape:**
+  **Call shape [`apr_atomic_xchgptr`](../../docs/core_catalog/bindings/os.lm2#L6997):**
 
   ```lm2
-  os\thread\apr\atomic_xchgptr(mem := input_mem; with := input_with)
+  os\thread\apr\atomic_xchgptr(input_mem input_with)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3517,14 +3533,14 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0cbd9ff42723f5c9).
 
-- [`os\thread\cute_atomic_add`](../../docs/core_catalog/bindings/os.lm2#L8670)
+- [`os\thread\cute_atomic_add`](../../docs/core_catalog/bindings/os.lm2#L8672)
 
   Atomics implementation. Use SDL3's implementation if available, otherwise WIN32 and GCC-like compilers are supported out-of-the-box.
 
-  **Call shape:**
+  **Call shape [`cute_atomic_add`](../../docs/core_catalog/bindings/os.lm2#L8672):**
 
   ```lm2
-  os\thread\cute_sync\cute_atomic_add(atomic := input_atomic; addend := input_addend)
+  os\thread\cute_sync\cute_atomic_add(input_atomic input_addend)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3533,14 +3549,14 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_3b197b4c8378747a).
 
-- [`os\thread\cute_atomic_cas`](../../docs/core_catalog/bindings/os.lm2#L8697)
+- [`os\thread\cute_atomic_cas`](../../docs/core_catalog/bindings/os.lm2#L8699)
 
   Atomically sets `atomic` to `value` if `expected` equals `atomic`. Returns 1 of the value was set, 0 otherwise.
 
-  **Call shape:**
+  **Call shape [`cute_atomic_cas`](../../docs/core_catalog/bindings/os.lm2#L8699):**
 
   ```lm2
-  os\thread\cute_sync\cute_atomic_cas(atomic := input_atomic; expected := input_expected; value := input_value)
+  os\thread\cute_sync\cute_atomic_cas(input_atomic input_expected input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3549,14 +3565,14 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_9b0f17d04a998de7).
 
-- [`os\thread\cute_atomic_get`](../../docs/core_catalog/bindings/os.lm2#L8764)
+- [`os\thread\cute_atomic_get`](../../docs/core_catalog/bindings/os.lm2#L8766)
 
   Atomically fetches the value at `atomic`.
 
-  **Call shape:**
+  **Call shape [`cute_atomic_get`](../../docs/core_catalog/bindings/os.lm2#L8766):**
 
   ```lm2
-  os\thread\cute_sync\cute_atomic_get(atomic := input_atomic)
+  os\thread\cute_sync\cute_atomic_get(input_atomic)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3565,14 +3581,14 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_1485a27592554898).
 
-- [`os\thread\cute_atomic_ptr_cas`](../../docs/core_catalog/bindings/os.lm2#L8753)
+- [`os\thread\cute_atomic_ptr_cas`](../../docs/core_catalog/bindings/os.lm2#L8755)
 
   Atomically sets `atomic` to `value` if `expected` equals `atomic`. Returns 1 of the value was set, 0 otherwise.
 
-  **Call shape:**
+  **Call shape [`cute_atomic_ptr_cas`](../../docs/core_catalog/bindings/os.lm2#L8755):**
 
   ```lm2
-  os\thread\cute_sync\cute_atomic_ptr_cas(atomic := input_atomic; expected := input_expected; value := input_value)
+  os\thread\cute_sync\cute_atomic_ptr_cas(input_atomic input_expected input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3581,14 +3597,14 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_9a15bfa1eda3f4fa).
 
-- [`os\thread\cute_atomic_ptr_get`](../../docs/core_catalog/bindings/os.lm2#L8961)
+- [`os\thread\cute_atomic_ptr_get`](../../docs/core_catalog/bindings/os.lm2#L8963)
 
   Atomically fetches the value at `atomic`.
 
-  **Call shape:**
+  **Call shape [`cute_atomic_ptr_get`](../../docs/core_catalog/bindings/os.lm2#L8963):**
 
   ```lm2
-  os\thread\cute_sync\cute_atomic_ptr_get(atomic := input_atomic)
+  os\thread\cute_sync\cute_atomic_ptr_get(input_atomic)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3597,14 +3613,14 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_0e1dd35e3e87f689).
 
-- [`os\thread\cute_atomic_ptr_set`](../../docs/core_catalog/bindings/os.lm2#L8738)
+- [`os\thread\cute_atomic_ptr_set`](../../docs/core_catalog/bindings/os.lm2#L8740)
 
   Atomically sets `value` at `atomic` and returns the old value at `atomic`.
 
-  **Call shape:**
+  **Call shape [`cute_atomic_ptr_set`](../../docs/core_catalog/bindings/os.lm2#L8740):**
 
   ```lm2
-  os\thread\cute_sync\cute_atomic_ptr_set(atomic := input_atomic; value := input_value)
+  os\thread\cute_sync\cute_atomic_ptr_set(input_atomic input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3613,14 +3629,14 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_0110f724f313e669).
 
-- [`os\thread\cute_atomic_set`](../../docs/core_catalog/bindings/os.lm2#L8682)
+- [`os\thread\cute_atomic_set`](../../docs/core_catalog/bindings/os.lm2#L8684)
 
   Atomically sets `value` at `atomic` and returns the old value at `atomic`.
 
-  **Call shape:**
+  **Call shape [`cute_atomic_set`](../../docs/core_catalog/bindings/os.lm2#L8684):**
 
   ```lm2
-  os\thread\cute_sync\cute_atomic_set(atomic := input_atomic; value := input_value)
+  os\thread\cute_sync\cute_atomic_set(input_atomic input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3629,12 +3645,12 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_fb5c01c55b8ba325).
 
-- [`os\thread\atomic32_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L9173)
+- [`os\thread\atomic32_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L9175)
 
-  **Call shape:**
+  **Call shape [`gb_atomic32_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L9175):**
 
   ```lm2
-  os\thread\gb\atomic32_compare_exchange(a := input_a; expected := input_expected; desired := input_desired)
+  os\thread\gb\atomic32_compare_exchange(input_a input_expected input_desired)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3643,12 +3659,12 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_f54f4e32384c5fad).
 
-- [`os\thread\atomic32_exchanged`](../../docs/core_catalog/bindings/os.lm2#L9126)
+- [`os\thread\atomic32_exchanged`](../../docs/core_catalog/bindings/os.lm2#L9128)
 
-  **Call shape:**
+  **Call shape [`gb_atomic32_exchanged`](../../docs/core_catalog/bindings/os.lm2#L9128):**
 
   ```lm2
-  os\thread\gb\atomic32_exchanged(a := input_a; desired := input_desired)
+  os\thread\gb\atomic32_exchanged(input_a input_desired)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3657,12 +3673,12 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_e5d351c0454c9e63).
 
-- [`os\thread\atomic32_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L9137)
+- [`os\thread\atomic32_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L9139)
 
-  **Call shape:**
+  **Call shape [`gb_atomic32_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L9139):**
 
   ```lm2
-  os\thread\gb\atomic32_fetch_add(a := input_a; operand := input_operand)
+  os\thread\gb\atomic32_fetch_add(input_a input_operand)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3671,12 +3687,12 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_7f67492a8d992893).
 
-- [`os\thread\atomic32_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L9143)
+- [`os\thread\atomic32_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L9145)
 
-  **Call shape:**
+  **Call shape [`gb_atomic32_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L9145):**
 
   ```lm2
-  os\thread\gb\atomic32_fetch_and(a := input_a; operand := input_operand)
+  os\thread\gb\atomic32_fetch_and(input_a input_operand)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3685,12 +3701,12 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_273997d76ed17613).
 
-- [`os\thread\atomic32_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L9149)
+- [`os\thread\atomic32_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L9151)
 
-  **Call shape:**
+  **Call shape [`gb_atomic32_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L9151):**
 
   ```lm2
-  os\thread\gb\atomic32_fetch_or(a := input_a; operand := input_operand)
+  os\thread\gb\atomic32_fetch_or(input_a input_operand)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3699,12 +3715,12 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_b567a624e913d51d).
 
-- [`os\thread\atomic32_load`](../../docs/core_catalog/bindings/os.lm2#L9030)
+- [`os\thread\atomic32_load`](../../docs/core_catalog/bindings/os.lm2#L9032)
 
-  **Call shape:**
+  **Call shape [`gb_atomic32_load`](../../docs/core_catalog/bindings/os.lm2#L9032):**
 
   ```lm2
-  os\thread\gb\atomic32_load(a := input_a)
+  os\thread\gb\atomic32_load(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3713,12 +3729,12 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_25b286ffc58179e9).
 
-- [`os\thread\atomic32_store`](../../docs/core_catalog/bindings/os.lm2#L9159)
+- [`os\thread\atomic32_store`](../../docs/core_catalog/bindings/os.lm2#L9161)
 
-  **Call shape:**
+  **Call shape [`gb_atomic32_store`](../../docs/core_catalog/bindings/os.lm2#L9161):**
 
   ```lm2
-  os\thread\gb\atomic32_store(a := input_a; value := input_value)
+  os\thread\gb\atomic32_store(input_a input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3727,12 +3743,12 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_d4c1c8a57d9282ec).
 
-- [`os\thread\atomic32_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L9040)
+- [`os\thread\atomic32_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L9042)
 
-  **Call shape:**
+  **Call shape [`gb_atomic32_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L9042):**
 
   ```lm2
-  os\thread\gb\atomic32_try_acquire_lock(a := input_a)
+  os\thread\gb\atomic32_try_acquire_lock(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3741,12 +3757,12 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_8314e52a83f37d04).
 
-- [`os\thread\atomic64_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L9244)
+- [`os\thread\atomic64_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L9246)
 
-  **Call shape:**
+  **Call shape [`gb_atomic64_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L9246):**
 
   ```lm2
-  os\thread\gb\atomic64_compare_exchange(a := input_a; expected := input_expected; desired := input_desired)
+  os\thread\gb\atomic64_compare_exchange(input_a input_expected input_desired)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3755,12 +3771,12 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_9c6312391a5cbaac).
 
-- [`os\thread\atomic64_exchanged`](../../docs/core_catalog/bindings/os.lm2#L9197)
+- [`os\thread\atomic64_exchanged`](../../docs/core_catalog/bindings/os.lm2#L9199)
 
-  **Call shape:**
+  **Call shape [`gb_atomic64_exchanged`](../../docs/core_catalog/bindings/os.lm2#L9199):**
 
   ```lm2
-  os\thread\gb\atomic64_exchanged(a := input_a; desired := input_desired)
+  os\thread\gb\atomic64_exchanged(input_a input_desired)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3769,12 +3785,12 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_9bdbbb1686a1271b).
 
-- [`os\thread\atomic64_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L9208)
+- [`os\thread\atomic64_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L9210)
 
-  **Call shape:**
+  **Call shape [`gb_atomic64_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L9210):**
 
   ```lm2
-  os\thread\gb\atomic64_fetch_add(a := input_a; operand := input_operand)
+  os\thread\gb\atomic64_fetch_add(input_a input_operand)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3783,12 +3799,12 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_15bb78830ccc624b).
 
-- [`os\thread\atomic64_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L9214)
+- [`os\thread\atomic64_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L9216)
 
-  **Call shape:**
+  **Call shape [`gb_atomic64_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L9216):**
 
   ```lm2
-  os\thread\gb\atomic64_fetch_and(a := input_a; operand := input_operand)
+  os\thread\gb\atomic64_fetch_and(input_a input_operand)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3797,12 +3813,12 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_d21104d9bec842c5).
 
-- [`os\thread\atomic64_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L9220)
+- [`os\thread\atomic64_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L9222)
 
-  **Call shape:**
+  **Call shape [`gb_atomic64_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L9222):**
 
   ```lm2
-  os\thread\gb\atomic64_fetch_or(a := input_a; operand := input_operand)
+  os\thread\gb\atomic64_fetch_or(input_a input_operand)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3811,12 +3827,12 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_cd623e8bffdeb63b).
 
-- [`os\thread\atomic64_load`](../../docs/core_catalog/bindings/os.lm2#L9058)
+- [`os\thread\atomic64_load`](../../docs/core_catalog/bindings/os.lm2#L9060)
 
-  **Call shape:**
+  **Call shape [`gb_atomic64_load`](../../docs/core_catalog/bindings/os.lm2#L9060):**
 
   ```lm2
-  os\thread\gb\atomic64_load(a := input_a)
+  os\thread\gb\atomic64_load(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3825,12 +3841,12 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_9056b3ea06998072).
 
-- [`os\thread\atomic64_store`](../../docs/core_catalog/bindings/os.lm2#L9230)
+- [`os\thread\atomic64_store`](../../docs/core_catalog/bindings/os.lm2#L9232)
 
-  **Call shape:**
+  **Call shape [`gb_atomic64_store`](../../docs/core_catalog/bindings/os.lm2#L9232):**
 
   ```lm2
-  os\thread\gb\atomic64_store(a := input_a; value := input_value)
+  os\thread\gb\atomic64_store(input_a input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3839,12 +3855,12 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_5aee15c9092c7c95).
 
-- [`os\thread\atomic64_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L9068)
+- [`os\thread\atomic64_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L9070)
 
-  **Call shape:**
+  **Call shape [`gb_atomic64_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L9070):**
 
   ```lm2
-  os\thread\gb\atomic64_try_acquire_lock(a := input_a)
+  os\thread\gb\atomic64_try_acquire_lock(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3853,12 +3869,12 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_2898191b2cc70826).
 
-- [`os\thread\atomic_ptr_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L9327)
+- [`os\thread\atomic_ptr_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L9329)
 
-  **Call shape:**
+  **Call shape [`gb_atomic_ptr_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L9329):**
 
   ```lm2
-  os\thread\gb\atomic_ptr_compare_exchange(a := input_a; expected := input_expected; desired := input_desired)
+  os\thread\gb\atomic_ptr_compare_exchange(input_a input_expected input_desired)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3867,12 +3883,12 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_d78092521ca9d8c8).
 
-- [`os\thread\atomic_ptr_exchanged`](../../docs/core_catalog/bindings/os.lm2#L9280)
+- [`os\thread\atomic_ptr_exchanged`](../../docs/core_catalog/bindings/os.lm2#L9282)
 
-  **Call shape:**
+  **Call shape [`gb_atomic_ptr_exchanged`](../../docs/core_catalog/bindings/os.lm2#L9282):**
 
   ```lm2
-  os\thread\gb\atomic_ptr_exchanged(a := input_a; desired := input_desired)
+  os\thread\gb\atomic_ptr_exchanged(input_a input_desired)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3881,12 +3897,12 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_48d13eb9b1d236d8).
 
-- [`os\thread\atomic_ptr_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L9291)
+- [`os\thread\atomic_ptr_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L9293)
 
-  **Call shape:**
+  **Call shape [`gb_atomic_ptr_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L9293):**
 
   ```lm2
-  os\thread\gb\atomic_ptr_fetch_add(a := input_a; operand := input_operand)
+  os\thread\gb\atomic_ptr_fetch_add(input_a input_operand)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3895,12 +3911,12 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_5df121df5b3b34af).
 
-- [`os\thread\atomic_ptr_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L9297)
+- [`os\thread\atomic_ptr_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L9299)
 
-  **Call shape:**
+  **Call shape [`gb_atomic_ptr_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L9299):**
 
   ```lm2
-  os\thread\gb\atomic_ptr_fetch_and(a := input_a; operand := input_operand)
+  os\thread\gb\atomic_ptr_fetch_and(input_a input_operand)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3909,12 +3925,12 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_49f377f870e73f01).
 
-- [`os\thread\atomic_ptr_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L9303)
+- [`os\thread\atomic_ptr_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L9305)
 
-  **Call shape:**
+  **Call shape [`gb_atomic_ptr_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L9305):**
 
   ```lm2
-  os\thread\gb\atomic_ptr_fetch_or(a := input_a; operand := input_operand)
+  os\thread\gb\atomic_ptr_fetch_or(input_a input_operand)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3923,12 +3939,12 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_954be83385c5ec5e).
 
-- [`os\thread\atomic_ptr_load`](../../docs/core_catalog/bindings/os.lm2#L9086)
+- [`os\thread\atomic_ptr_load`](../../docs/core_catalog/bindings/os.lm2#L9088)
 
-  **Call shape:**
+  **Call shape [`gb_atomic_ptr_load`](../../docs/core_catalog/bindings/os.lm2#L9088):**
 
   ```lm2
-  os\thread\gb\atomic_ptr_load(a := input_a)
+  os\thread\gb\atomic_ptr_load(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3937,12 +3953,12 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_d5a0368b58d59949).
 
-- [`os\thread\atomic_ptr_store`](../../docs/core_catalog/bindings/os.lm2#L9313)
+- [`os\thread\atomic_ptr_store`](../../docs/core_catalog/bindings/os.lm2#L9315)
 
-  **Call shape:**
+  **Call shape [`gb_atomic_ptr_store`](../../docs/core_catalog/bindings/os.lm2#L9315):**
 
   ```lm2
-  os\thread\gb\atomic_ptr_store(a := input_a; value := input_value)
+  os\thread\gb\atomic_ptr_store(input_a input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3951,12 +3967,12 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_317b9eb67565626b).
 
-- [`os\thread\atomic_ptr_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L9096)
+- [`os\thread\atomic_ptr_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L9098)
 
-  **Call shape:**
+  **Call shape [`gb_atomic_ptr_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L9098):**
 
   ```lm2
-  os\thread\gb\atomic_ptr_try_acquire_lock(a := input_a)
+  os\thread\gb\atomic_ptr_try_acquire_lock(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3978,7 +3994,7 @@ Examples:
         @c.cute_atomic_int_t: atomic
         return: int
         run:
-            return: os\thread\cute_atomic_get(atomic := atomic)
+            return: os\thread\cute_atomic_get(atomic)
 ```
 
 Native inputs of this example:
@@ -4003,9 +4019,9 @@ Barriers define operation-observation order or coordinate participant progress a
 
 There are no explicit arguments. Compiler/acquire/release barriers impose their respective memory-access ordering; CPU pause supplies a wait instruction for a spin loop.
 
-- [`os\thread\CPUPauseInstruction`](../../docs/core_catalog/bindings/os.lm2#L10010)
+- [`os\thread\CPUPauseInstruction`](../../docs/core_catalog/bindings/os.lm2#L10012)
 
-  **Call shape:**
+  **Call shape [`SDL_CPUPauseInstruction`](../../docs/core_catalog/bindings/os.lm2#L10012):**
 
   ```lm2
   os\thread\sdl\CPUPauseInstruction()
@@ -4017,11 +4033,11 @@ There are no explicit arguments. Compiler/acquire/release barriers impose their 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a21640f0170a488d).
 
-- [`os\thread\CompilerBarrier`](../../docs/core_catalog/bindings/os.lm2#L10022)
+- [`os\thread\CompilerBarrier`](../../docs/core_catalog/bindings/os.lm2#L10024)
 
   This is correct for all CPUs when using GCC or Solaris Studio 12.1+.
 
-  **Call shape:**
+  **Call shape [`SDL_CompilerBarrier`](../../docs/core_catalog/bindings/os.lm2#L10024):**
 
   ```lm2
   os\thread\sdl\CompilerBarrier()
@@ -4033,11 +4049,11 @@ There are no explicit arguments. Compiler/acquire/release barriers impose their 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d7513c337714ce3d).
 
-- [`os\thread\MemoryBarrierAcquireFunction`](../../docs/core_catalog/bindings/os.lm2#L10028)
+- [`os\thread\MemoryBarrierAcquireFunction`](../../docs/core_catalog/bindings/os.lm2#L10030)
 
   Insert a memory acquire barrier (function version).
 
-  **Call shape:**
+  **Call shape [`SDL_MemoryBarrierAcquireFunction`](../../docs/core_catalog/bindings/os.lm2#L10030):**
 
   ```lm2
   os\thread\sdl\MemoryBarrierAcquireFunction()
@@ -4049,11 +4065,11 @@ There are no explicit arguments. Compiler/acquire/release barriers impose their 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9adfa9dc19610e4a).
 
-- [`os\thread\MemoryBarrierReleaseFunction`](../../docs/core_catalog/bindings/os.lm2#L10034)
+- [`os\thread\MemoryBarrierReleaseFunction`](../../docs/core_catalog/bindings/os.lm2#L10036)
 
   Insert a memory release barrier (function version).
 
-  **Call shape:**
+  **Call shape [`SDL_MemoryBarrierReleaseFunction`](../../docs/core_catalog/bindings/os.lm2#L10036):**
 
   ```lm2
   os\thread\sdl\MemoryBarrierReleaseFunction()
@@ -4076,12 +4092,12 @@ A synchronization object tracks participants and completion of the current phase
 
 `s` is a gbSync coordinating threads reaching a stage; `count` sets the number of participants needed to complete the stage.
 
-- [`os\thread\sync_reach_and_wait`](../../docs/core_catalog/bindings/os.lm2#L9482)
+- [`os\thread\sync_reach_and_wait`](../../docs/core_catalog/bindings/os.lm2#L9484)
 
-  **Call shape:**
+  **Call shape [`gb_sync_reach_and_wait`](../../docs/core_catalog/bindings/os.lm2#L9484):**
 
   ```lm2
-  os\thread\gb\sync_reach_and_wait(s := input_s)
+  os\thread\gb\sync_reach_and_wait(input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4090,12 +4106,12 @@ A synchronization object tracks participants and completion of the current phase
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_10442620d7714b1f).
 
-- [`os\thread\sync_destroy`](../../docs/core_catalog/bindings/os.lm2#L9472)
+- [`os\thread\sync_destroy`](../../docs/core_catalog/bindings/os.lm2#L9474)
 
-  **Call shape:**
+  **Call shape [`gb_sync_destroy`](../../docs/core_catalog/bindings/os.lm2#L9474):**
 
   ```lm2
-  os\thread\gb\sync_destroy(s := input_s)
+  os\thread\gb\sync_destroy(input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4104,12 +4120,12 @@ A synchronization object tracks participants and completion of the current phase
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_8068f30f748b3db7).
 
-- [`os\thread\sync_init`](../../docs/core_catalog/bindings/os.lm2#L9477)
+- [`os\thread\sync_init`](../../docs/core_catalog/bindings/os.lm2#L9479)
 
-  **Call shape:**
+  **Call shape [`gb_sync_init`](../../docs/core_catalog/bindings/os.lm2#L9479):**
 
   ```lm2
-  os\thread\gb\sync_init(s := input_s)
+  os\thread\gb\sync_init(input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4118,12 +4134,12 @@ A synchronization object tracks participants and completion of the current phase
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_68cfc9028daf6365).
 
-- [`os\thread\sync_reach`](../../docs/core_catalog/bindings/os.lm2#L9464)
+- [`os\thread\sync_reach`](../../docs/core_catalog/bindings/os.lm2#L9466)
 
-  **Call shape:**
+  **Call shape [`gb_sync_reach`](../../docs/core_catalog/bindings/os.lm2#L9466):**
 
   ```lm2
-  os\thread\gb\sync_reach(s := input_s)
+  os\thread\gb\sync_reach(input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4132,12 +4148,12 @@ A synchronization object tracks participants and completion of the current phase
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_d2e04f9d115524eb).
 
-- [`os\thread\sync_release`](../../docs/core_catalog/bindings/os.lm2#L9487)
+- [`os\thread\sync_release`](../../docs/core_catalog/bindings/os.lm2#L9489)
 
-  **Call shape:**
+  **Call shape [`gb_sync_release`](../../docs/core_catalog/bindings/os.lm2#L9489):**
 
   ```lm2
-  os\thread\gb\sync_release(s := input_s)
+  os\thread\gb\sync_release(input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4146,12 +4162,12 @@ A synchronization object tracks participants and completion of the current phase
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_e4758038f1c0727a).
 
-- [`os\thread\sync_set_target`](../../docs/core_catalog/bindings/os.lm2#L9349)
+- [`os\thread\sync_set_target`](../../docs/core_catalog/bindings/os.lm2#L9351)
 
-  **Call shape:**
+  **Call shape [`gb_sync_set_target`](../../docs/core_catalog/bindings/os.lm2#L9351):**
 
   ```lm2
-  os\thread\gb\sync_set_target(s := input_s; count := input_count)
+  os\thread\gb\sync_set_target(input_s input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4170,16 +4186,16 @@ Work is queued and executed by worker threads; completion is coordinated with re
 | `func`, `param`, `priority`, `owner`, `time` | A task is callback func with param; priority selects order, and owner tags tasks for grouped cancellation. APR schedule time is a delay in microseconds. |
 | `timeout`, `thd`, `val` | APR `timeout` is idle-thread wait time in microseconds. `thd` selects the thread whose task owner is written through `owner`. `val` is the queued-task threshold for creating another worker. |
 
-- [`os\thread\thread_pool_busy_count`](../../docs/core_catalog/bindings/os.lm2#L8501)
+- [`os\thread\thread_pool_busy_count`](../../docs/core_catalog/bindings/os.lm2#L8503)
 
   Get the current number of busy threads
 
   **Result:** Number of busy threads
 
-  **Call shape:**
+  **Call shape [`apr_thread_pool_busy_count`](../../docs/core_catalog/bindings/os.lm2#L8503):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_busy_count(me := input_me)
+  os\thread\apr_util\thread_pool_busy_count(input_me)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4188,17 +4204,17 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_204596c318ad5316).
 
-- [`os\thread\thread_pool_create`](../../docs/core_catalog/bindings/os.lm2#L8480)
+- [`os\thread\thread_pool_create`](../../docs/core_catalog/bindings/os.lm2#L8482)
 
   Create a thread pool
 
   **Result:** APR_SUCCESS if the thread pool was created successfully. Otherwise,
   the error code.
 
-  **Call shape:**
+  **Call shape [`apr_thread_pool_create`](../../docs/core_catalog/bindings/os.lm2#L8482):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_create(me := input_me; init_threads := input_init_threads; max_threads := input_max_threads; pool := input_pool)
+  os\thread\apr_util\thread_pool_create(input_me input_init_threads input_max_threads input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4207,16 +4223,16 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_bfd9d89b0197d32c).
 
-- [`os\thread\thread_pool_destroy`](../../docs/core_catalog/bindings/os.lm2#L8581)
+- [`os\thread\thread_pool_destroy`](../../docs/core_catalog/bindings/os.lm2#L8583)
 
   Destroy the thread pool and stop all the threads
 
   **Result:** APR_SUCCESS if all threads are stopped.
 
-  **Call shape:**
+  **Call shape [`apr_thread_pool_destroy`](../../docs/core_catalog/bindings/os.lm2#L8583):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_destroy(me := input_me)
+  os\thread\apr_util\thread_pool_destroy(input_me)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4225,16 +4241,16 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_88df12da0f7d12c4).
 
-- [`os\thread\thread_pool_idle_count`](../../docs/core_catalog/bindings/os.lm2#L8508)
+- [`os\thread\thread_pool_idle_count`](../../docs/core_catalog/bindings/os.lm2#L8510)
 
   Get the current number of idle threads
 
   **Result:** Number of idle threads
 
-  **Call shape:**
+  **Call shape [`apr_thread_pool_idle_count`](../../docs/core_catalog/bindings/os.lm2#L8510):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_idle_count(me := input_me)
+  os\thread\apr_util\thread_pool_idle_count(input_me)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4243,16 +4259,16 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_7fdc8f58edf28c2f).
 
-- [`os\thread\thread_pool_idle_max_get`](../../docs/core_catalog/bindings/os.lm2#L8515)
+- [`os\thread\thread_pool_idle_max_get`](../../docs/core_catalog/bindings/os.lm2#L8517)
 
   Access function for the maximum number of idle threads
 
   **Result:** The current maximum number
 
-  **Call shape:**
+  **Call shape [`apr_thread_pool_idle_max_get`](../../docs/core_catalog/bindings/os.lm2#L8517):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_idle_max_get(me := input_me)
+  os\thread\apr_util\thread_pool_idle_max_get(input_me)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4261,16 +4277,16 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_c0124367dbcfa6ba).
 
-- [`os\thread\thread_pool_idle_max_set`](../../docs/core_catalog/bindings/os.lm2#L8359)
+- [`os\thread\thread_pool_idle_max_set`](../../docs/core_catalog/bindings/os.lm2#L8361)
 
   Access function for the maximum number of idle threads. Number of current idle threads will be reduced to the new limit.
 
   **Result:** The number of threads that were stopped.
 
-  **Call shape:**
+  **Call shape [`apr_thread_pool_idle_max_set`](../../docs/core_catalog/bindings/os.lm2#L8361):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_idle_max_set(me := input_me; cnt := input_cnt)
+  os\thread\apr_util\thread_pool_idle_max_set(input_me input_cnt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4279,44 +4295,44 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_7dbe38e14bd04a33).
 
-- [`os\thread\thread_pool_idle_wait_get`](../../docs/core_catalog/bindings/os.lm2#L8490)
+- [`os\thread\thread_pool_idle_wait_get`](../../docs/core_catalog/bindings/os.lm2#L8492)
 
-  **Call shape:**
+  **Call shape [`apr_thread_pool_idle_wait_get`](../../docs/core_catalog/bindings/os.lm2#L8492):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_idle_wait_get(me := input_me)
+  os\thread\apr_util\thread_pool_idle_wait_get(input_me)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [apr_thread_pool.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L258)
+  Source: [apr_thread_pool.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L258) · [apr_thread_pool.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L254)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_711e0dafd1334b8d).
 
-- [`os\thread\thread_pool_idle_wait_set`](../../docs/core_catalog/bindings/os.lm2#L8344)
+- [`os\thread\thread_pool_idle_wait_set`](../../docs/core_catalog/bindings/os.lm2#L8346)
 
-  **Call shape:**
+  **Call shape [`apr_thread_pool_idle_wait_set`](../../docs/core_catalog/bindings/os.lm2#L8346):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_idle_wait_set(me := input_me; timeout := input_timeout)
+  os\thread\apr_util\thread_pool_idle_wait_set(input_me input_timeout)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [apr_thread_pool.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L248)
+  Source: [apr_thread_pool.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L248) · [apr_thread_pool.h:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L242)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_63de5dbbfd2ba162).
 
-- [`os\thread\thread_pool_push`](../../docs/core_catalog/bindings/os.lm2#L8400)
+- [`os\thread\thread_pool_push`](../../docs/core_catalog/bindings/os.lm2#L8402)
 
   Schedule a task to the bottom of the tasks of same priority.
 
   **Result:** APR_SUCCESS if the task had been scheduled successfully
 
-  **Call shape:**
+  **Call shape [`apr_thread_pool_push`](../../docs/core_catalog/bindings/os.lm2#L8402):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_push(me := input_me; func := input_func; param := input_param; priority := input_priority; owner := input_owner)
+  os\thread\apr_util\thread_pool_push(input_me input_func input_param input_priority input_owner)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4325,16 +4341,16 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_d53e43e5987cda07).
 
-- [`os\thread\thread_pool_schedule`](../../docs/core_catalog/bindings/os.lm2#L8431)
+- [`os\thread\thread_pool_schedule`](../../docs/core_catalog/bindings/os.lm2#L8433)
 
   Schedule a task to be run after a delay
 
   **Result:** APR_SUCCESS if the task had been scheduled successfully
 
-  **Call shape:**
+  **Call shape [`apr_thread_pool_schedule`](../../docs/core_catalog/bindings/os.lm2#L8433):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_schedule(me := input_me; func := input_func; param := input_param; time := input_time; owner := input_owner)
+  os\thread\apr_util\thread_pool_schedule(input_me input_func input_param input_time input_owner)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4343,16 +4359,16 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_b8f8bbae54ccd615).
 
-- [`os\thread\thread_pool_scheduled_tasks_count`](../../docs/core_catalog/bindings/os.lm2#L8522)
+- [`os\thread\thread_pool_scheduled_tasks_count`](../../docs/core_catalog/bindings/os.lm2#L8524)
 
   Get the current number of scheduled tasks waiting in the queue
 
   **Result:** Number of scheduled tasks in the queue
 
-  **Call shape:**
+  **Call shape [`apr_thread_pool_scheduled_tasks_count`](../../docs/core_catalog/bindings/os.lm2#L8524):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_scheduled_tasks_count(me := input_me)
+  os\thread\apr_util\thread_pool_scheduled_tasks_count(input_me)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4361,16 +4377,16 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_509f92dc1b8e975e).
 
-- [`os\thread\thread_pool_task_owner_get`](../../docs/core_catalog/bindings/os.lm2#L8460)
+- [`os\thread\thread_pool_task_owner_get`](../../docs/core_catalog/bindings/os.lm2#L8462)
 
   Get owner of the task currently been executed by the thread.
 
   **Result:** APR_SUCCESS if the owner is retrieved successfully
 
-  **Call shape:**
+  **Call shape [`apr_thread_pool_task_owner_get`](../../docs/core_catalog/bindings/os.lm2#L8462):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_task_owner_get(thd := input_thd; owner := input_owner)
+  os\thread\apr_util\thread_pool_task_owner_get(input_thd input_owner)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4379,16 +4395,16 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_5cefbb7a8cf8eed5).
 
-- [`os\thread\thread_pool_tasks_cancel`](../../docs/core_catalog/bindings/os.lm2#L8446)
+- [`os\thread\thread_pool_tasks_cancel`](../../docs/core_catalog/bindings/os.lm2#L8448)
 
   Cancel tasks submitted by the owner. If there is any task from the owner that is currently running, the function will spin until the task finished.
 
   **Result:** APR_SUCCESS if the task has been cancelled successfully
 
-  **Call shape:**
+  **Call shape [`apr_thread_pool_tasks_cancel`](../../docs/core_catalog/bindings/os.lm2#L8448):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_tasks_cancel(me := input_me; owner := input_owner)
+  os\thread\apr_util\thread_pool_tasks_cancel(input_me input_owner)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4397,16 +4413,16 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_35a5859698f17857).
 
-- [`os\thread\thread_pool_tasks_count`](../../docs/core_catalog/bindings/os.lm2#L8529)
+- [`os\thread\thread_pool_tasks_count`](../../docs/core_catalog/bindings/os.lm2#L8531)
 
   Get the current number of tasks waiting in the queue
 
   **Result:** Number of tasks in the queue
 
-  **Call shape:**
+  **Call shape [`apr_thread_pool_tasks_count`](../../docs/core_catalog/bindings/os.lm2#L8531):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_tasks_count(me := input_me)
+  os\thread\apr_util\thread_pool_tasks_count(input_me)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4415,44 +4431,44 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_f2c3ffecdf6cda05).
 
-- [`os\thread\thread_pool_tasks_high_count`](../../docs/core_catalog/bindings/os.lm2#L8534)
+- [`os\thread\thread_pool_tasks_high_count`](../../docs/core_catalog/bindings/os.lm2#L8536)
 
-  **Call shape:**
+  **Call shape [`apr_thread_pool_tasks_high_count`](../../docs/core_catalog/bindings/os.lm2#L8536):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_tasks_high_count(me := input_me)
+  os\thread\apr_util\thread_pool_tasks_high_count(input_me)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [apr_thread_pool.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L203)
+  Source: [apr_thread_pool.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L203) · [apr_thread_pool.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L199)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_b97b7bdca6125821).
 
-- [`os\thread\thread_pool_tasks_run_count`](../../docs/core_catalog/bindings/os.lm2#L8539)
+- [`os\thread\thread_pool_tasks_run_count`](../../docs/core_catalog/bindings/os.lm2#L8541)
 
-  **Call shape:**
+  **Call shape [`apr_thread_pool_tasks_run_count`](../../docs/core_catalog/bindings/os.lm2#L8541):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_tasks_run_count(me := input_me)
+  os\thread\apr_util\thread_pool_tasks_run_count(input_me)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [apr_thread_pool.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L195)
+  Source: [apr_thread_pool.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L195) · [apr_thread_pool.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L191)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_3c84192d1f572ae8).
 
-- [`os\thread\thread_pool_thread_max_get`](../../docs/core_catalog/bindings/os.lm2#L8546)
+- [`os\thread\thread_pool_thread_max_get`](../../docs/core_catalog/bindings/os.lm2#L8548)
 
   Access function for the maximum number of threads
 
   **Result:** The current maximum number
 
-  **Call shape:**
+  **Call shape [`apr_thread_pool_thread_max_get`](../../docs/core_catalog/bindings/os.lm2#L8548):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_thread_max_get(me := input_me)
+  os\thread\apr_util\thread_pool_thread_max_get(input_me)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4461,16 +4477,16 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_e23172f7a633e45b).
 
-- [`os\thread\thread_pool_thread_max_set`](../../docs/core_catalog/bindings/os.lm2#L8367)
+- [`os\thread\thread_pool_thread_max_set`](../../docs/core_catalog/bindings/os.lm2#L8369)
 
   Access function for the maximum number of threads.
 
   **Result:** The original maximum number of threads
 
-  **Call shape:**
+  **Call shape [`apr_thread_pool_thread_max_set`](../../docs/core_catalog/bindings/os.lm2#L8369):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_thread_max_set(me := input_me; cnt := input_cnt)
+  os\thread\apr_util\thread_pool_thread_max_set(input_me input_cnt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4479,16 +4495,16 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_2d3832a4be273cb2).
 
-- [`os\thread\thread_pool_threads_count`](../../docs/core_catalog/bindings/os.lm2#L8553)
+- [`os\thread\thread_pool_threads_count`](../../docs/core_catalog/bindings/os.lm2#L8555)
 
   Get the current number of threads
 
   **Result:** Total number of threads
 
-  **Call shape:**
+  **Call shape [`apr_thread_pool_threads_count`](../../docs/core_catalog/bindings/os.lm2#L8555):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_threads_count(me := input_me)
+  os\thread\apr_util\thread_pool_threads_count(input_me)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4497,44 +4513,44 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_d8f0aadb4c652ec3).
 
-- [`os\thread\thread_pool_threads_high_count`](../../docs/core_catalog/bindings/os.lm2#L8558)
+- [`os\thread\thread_pool_threads_high_count`](../../docs/core_catalog/bindings/os.lm2#L8560)
 
-  **Call shape:**
+  **Call shape [`apr_thread_pool_threads_high_count`](../../docs/core_catalog/bindings/os.lm2#L8560):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_threads_high_count(me := input_me)
+  os\thread\apr_util\thread_pool_threads_high_count(input_me)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [apr_thread_pool.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L211)
+  Source: [apr_thread_pool.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L211) · [apr_thread_pool.h:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L207)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_419298c4e0b7c3a6).
 
-- [`os\thread\thread_pool_threads_idle_timeout_count`](../../docs/core_catalog/bindings/os.lm2#L8563)
+- [`os\thread\thread_pool_threads_idle_timeout_count`](../../docs/core_catalog/bindings/os.lm2#L8565)
 
-  **Call shape:**
+  **Call shape [`apr_thread_pool_threads_idle_timeout_count`](../../docs/core_catalog/bindings/os.lm2#L8565):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_threads_idle_timeout_count(me := input_me)
+  os\thread\apr_util\thread_pool_threads_idle_timeout_count(input_me)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [apr_thread_pool.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L219)
+  Source: [apr_thread_pool.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L219) · [apr_thread_pool.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L215)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_5265a2d5e74dc28a).
 
-- [`os\thread\thread_pool_threshold_get`](../../docs/core_catalog/bindings/os.lm2#L8570)
+- [`os\thread\thread_pool_threshold_get`](../../docs/core_catalog/bindings/os.lm2#L8572)
 
   Access function for the threshold of tasks in queue to trigger a new thread.
 
   **Result:** The current threshold
 
-  **Call shape:**
+  **Call shape [`apr_thread_pool_threshold_get`](../../docs/core_catalog/bindings/os.lm2#L8572):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_threshold_get(me := input_me)
+  os\thread\apr_util\thread_pool_threshold_get(input_me)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4543,16 +4559,16 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_63c46f447c13c4e3).
 
-- [`os\thread\thread_pool_threshold_set`](../../docs/core_catalog/bindings/os.lm2#L8380)
+- [`os\thread\thread_pool_threshold_set`](../../docs/core_catalog/bindings/os.lm2#L8382)
 
   Access function for the threshold of tasks in queue to trigger a new thread.
 
   **Result:** The original threshold
 
-  **Call shape:**
+  **Call shape [`apr_thread_pool_threshold_set`](../../docs/core_catalog/bindings/os.lm2#L8382):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_threshold_set(me := input_me; val := input_val)
+  os\thread\apr_util\thread_pool_threshold_set(input_me input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4561,16 +4577,16 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_0b4b73150f470152).
 
-- [`os\thread\thread_pool_top`](../../docs/core_catalog/bindings/os.lm2#L8411)
+- [`os\thread\thread_pool_top`](../../docs/core_catalog/bindings/os.lm2#L8413)
 
   Schedule a task to the top of the tasks of same priority.
 
   **Result:** APR_SUCCESS if the task had been scheduled successfully
 
-  **Call shape:**
+  **Call shape [`apr_thread_pool_top`](../../docs/core_catalog/bindings/os.lm2#L8413):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_top(me := input_me; func := input_func; param := input_param; priority := input_priority; owner := input_owner)
+  os\thread\apr_util\thread_pool_top(input_me input_func input_param input_priority input_owner)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4579,14 +4595,14 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_9af599ef291c5f7b).
 
-- [`os\thread\cute_threadpool_add_task`](../../docs/core_catalog/bindings/os.lm2#L8725)
+- [`os\thread\cute_threadpool_add_task`](../../docs/core_catalog/bindings/os.lm2#L8727)
 
   Atomically adds a single task to the internal task stack (FIFO order). The task is represented as a function pointer `func`, which does work. The `param` is passed to the `func` when the task is started.
 
-  **Call shape:**
+  **Call shape [`cute_threadpool_add_task`](../../docs/core_catalog/bindings/os.lm2#L8727):**
 
   ```lm2
-  os\thread\cute_sync\cute_threadpool_add_task(pool := input_pool; func := input_func; param := input_param)
+  os\thread\cute_sync\cute_threadpool_add_task(input_pool input_func input_param)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4595,14 +4611,14 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_5309bdba957c9aad).
 
-- [`os\thread\cute_threadpool_create`](../../docs/core_catalog/bindings/os.lm2#L8656)
+- [`os\thread\cute_threadpool_create`](../../docs/core_catalog/bindings/os.lm2#L8658)
 
   Constructs a threadpool containing `thread_count`, useful for implementing job/task systems. `mem_ctx` can be NULL, and is used for custom allocation purposes.
 
-  **Call shape:**
+  **Call shape [`cute_threadpool_create`](../../docs/core_catalog/bindings/os.lm2#L8658):**
 
   ```lm2
-  os\thread\cute_sync\cute_threadpool_create(thread_count := input_thread_count; mem_ctx := input_mem_ctx)
+  os\thread\cute_sync\cute_threadpool_create(input_thread_count input_mem_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4611,14 +4627,14 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_0f6eb245efb585b9).
 
-- [`os\thread\cute_threadpool_destroy`](../../docs/core_catalog/bindings/os.lm2#L8937)
+- [`os\thread\cute_threadpool_destroy`](../../docs/core_catalog/bindings/os.lm2#L8939)
 
   Cleans up all resources created from `cute_threadpool_create`.
 
-  **Call shape:**
+  **Call shape [`cute_threadpool_destroy`](../../docs/core_catalog/bindings/os.lm2#L8939):**
 
   ```lm2
-  os\thread\cute_sync\cute_threadpool_destroy(pool := input_pool)
+  os\thread\cute_sync\cute_threadpool_destroy(input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4627,14 +4643,14 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_c826adbcc3ff62e6).
 
-- [`os\thread\cute_threadpool_kick`](../../docs/core_catalog/bindings/os.lm2#L8943)
+- [`os\thread\cute_threadpool_kick`](../../docs/core_catalog/bindings/os.lm2#L8945)
 
   Wakes internal threads to perform tasks and immediately returns.
 
-  **Call shape:**
+  **Call shape [`cute_threadpool_kick`](../../docs/core_catalog/bindings/os.lm2#L8945):**
 
   ```lm2
-  os\thread\cute_sync\cute_threadpool_kick(pool := input_pool)
+  os\thread\cute_sync\cute_threadpool_kick(input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4643,14 +4659,14 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_7ca1d6785cfa4b14).
 
-- [`os\thread\cute_threadpool_kick_and_wait`](../../docs/core_catalog/bindings/os.lm2#L8950)
+- [`os\thread\cute_threadpool_kick_and_wait`](../../docs/core_catalog/bindings/os.lm2#L8952)
 
   Wakes internal threads to perform tasks, and waits for all tasks to complete before returning. The calling thread will help perform available tasks while waiting.
 
-  **Call shape:**
+  **Call shape [`cute_threadpool_kick_and_wait`](../../docs/core_catalog/bindings/os.lm2#L8952):**
 
   ```lm2
-  os\thread\cute_sync\cute_threadpool_kick_and_wait(pool := input_pool)
+  os\thread\cute_sync\cute_threadpool_kick_and_wait(input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4680,17 +4696,17 @@ Start a process with arguments and an environment; separate methods access its s
 | `datasize`, `block` | `SDL_ReadProcess` writes its captured output length in bytes to `datasize`. `block` selects blocking behavior in `SDL_WaitProcess`. |
 | `mutex`, `fname`, `mech`, `timeout` | The separate APR process-mutex family takes `mutex`, an optional lock file `fname` and mechanism `mech`. `timeout` is relative microseconds; zero or a negative value requests an immediate attempt. |
 
-- [`os\thread\CreateProcess`](../../docs/core_catalog/bindings/os.lm2#L9716)
+- [`os\thread\CreateProcess`](../../docs/core_catalog/bindings/os.lm2#L9718)
 
   Create a new process.
 
   **Result:** the newly created and running process, or NULL if the process
   couldn't be created.
 
-  **Call shape:**
+  **Call shape [`SDL_CreateProcess`](../../docs/core_catalog/bindings/os.lm2#L9718):**
 
   ```lm2
-  os\thread\sdl\CreateProcess(args := input_args; pipe_stdio := input_pipe_stdio)
+  os\thread\sdl\CreateProcess(input_args input_pipe_stdio)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4699,17 +4715,17 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fd0bfabb5834d5df).
 
-- [`os\thread\CreateProcessWithProperties`](../../docs/core_catalog/bindings/os.lm2#L9610)
+- [`os\thread\CreateProcessWithProperties`](../../docs/core_catalog/bindings/os.lm2#L9612)
 
   Create a new process with the specified properties.
 
   **Result:** the newly created and running process, or NULL if the process
   couldn't be created.
 
-  **Call shape:**
+  **Call shape [`SDL_CreateProcessWithProperties`](../../docs/core_catalog/bindings/os.lm2#L9612):**
 
   ```lm2
-  os\thread\sdl\CreateProcessWithProperties(props := input_props)
+  os\thread\sdl\CreateProcessWithProperties(input_props)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4718,14 +4734,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_385ed41e633741d3).
 
-- [`os\thread\DestroyProcess`](../../docs/core_catalog/bindings/os.lm2#L10171)
+- [`os\thread\DestroyProcess`](../../docs/core_catalog/bindings/os.lm2#L10173)
 
   Destroy a previously created process object.
 
-  **Call shape:**
+  **Call shape [`SDL_DestroyProcess`](../../docs/core_catalog/bindings/os.lm2#L10173):**
 
   ```lm2
-  os\thread\sdl\DestroyProcess(process := input_process)
+  os\thread\sdl\DestroyProcess(input_process)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4734,17 +4750,17 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d9d41927ec4d19a4).
 
-- [`os\thread\GetProcessInput`](../../docs/core_catalog/bindings/os.lm2#L10155)
+- [`os\thread\GetProcessInput`](../../docs/core_catalog/bindings/os.lm2#L10157)
 
   Get the SDL_IOStream associated with process standard input.
 
   **Result:** the input stream or NULL on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetProcessInput`](../../docs/core_catalog/bindings/os.lm2#L10157):**
 
   ```lm2
-  os\thread\sdl\GetProcessInput(process := input_process)
+  os\thread\sdl\GetProcessInput(input_process)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4753,17 +4769,17 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fb04d02478c31de2).
 
-- [`os\thread\GetProcessOutput`](../../docs/core_catalog/bindings/os.lm2#L10162)
+- [`os\thread\GetProcessOutput`](../../docs/core_catalog/bindings/os.lm2#L10164)
 
   Get the SDL_IOStream associated with process standard output.
 
   **Result:** the output stream or NULL on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetProcessOutput`](../../docs/core_catalog/bindings/os.lm2#L10164):**
 
   ```lm2
-  os\thread\sdl\GetProcessOutput(process := input_process)
+  os\thread\sdl\GetProcessOutput(input_process)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4772,17 +4788,17 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2c62d9bd4545cea2).
 
-- [`os\thread\GetProcessProperties`](../../docs/core_catalog/bindings/os.lm2#L10144)
+- [`os\thread\GetProcessProperties`](../../docs/core_catalog/bindings/os.lm2#L10146)
 
   Get the properties associated with a process.
 
   **Result:** a valid property ID on success or 0 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetProcessProperties`](../../docs/core_catalog/bindings/os.lm2#L10146):**
 
   ```lm2
-  os\thread\sdl\GetProcessProperties(process := input_process)
+  os\thread\sdl\GetProcessProperties(input_process)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4791,17 +4807,17 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cd088d382b32750b).
 
-- [`os\thread\KillProcess`](../../docs/core_catalog/bindings/os.lm2#L9854)
+- [`os\thread\KillProcess`](../../docs/core_catalog/bindings/os.lm2#L9856)
 
   Stop a process.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_KillProcess`](../../docs/core_catalog/bindings/os.lm2#L9856):**
 
   ```lm2
-  os\thread\sdl\KillProcess(process := input_process; force := input_force)
+  os\thread\sdl\KillProcess(input_process input_force)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4810,17 +4826,17 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3e3ff47f2a17bf3c).
 
-- [`os\thread\ReadProcess`](../../docs/core_catalog/bindings/os.lm2#L9886)
+- [`os\thread\ReadProcess`](../../docs/core_catalog/bindings/os.lm2#L9888)
 
   Read all the output from a process.
 
   **Result:** the data or NULL on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_ReadProcess`](../../docs/core_catalog/bindings/os.lm2#L9888):**
 
   ```lm2
-  os\thread\sdl\ReadProcess(process := input_process; datasize := input_datasize; exitcode := input_exitcode)
+  os\thread\sdl\ReadProcess(input_process input_datasize input_exitcode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4829,14 +4845,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d762e8cbef3fd974).
 
-- [`os\thread\pool_note_subprocess`](../../docs/core_catalog/bindings/os.lm2#L7115)
+- [`os\thread\pool_note_subprocess`](../../docs/core_catalog/bindings/os.lm2#L7117)
 
   Register a process to be killed when a pool dies.
 
-  **Call shape:**
+  **Call shape [`apr_pool_note_subprocess`](../../docs/core_catalog/bindings/os.lm2#L7117):**
 
   ```lm2
-  os\thread\apr\pool_note_subprocess(a := input_a; proc := input_proc; how := input_how)
+  os\thread\apr\pool_note_subprocess(input_a input_proc input_how)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4845,14 +4861,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_64768c8245805e25).
 
-- [`os\thread\proc_create`](../../docs/core_catalog/bindings/os.lm2#L7153)
+- [`os\thread\proc_create`](../../docs/core_catalog/bindings/os.lm2#L7155)
 
   Create a new process and execute a new program within that process.
 
-  **Call shape:**
+  **Call shape [`apr_proc_create`](../../docs/core_catalog/bindings/os.lm2#L7155):**
 
   ```lm2
-  os\thread\apr\proc_create(new_proc := input_new_proc; progname := input_progname; args := input_args; env := input_env; attr := input_attr; pool := input_pool)
+  os\thread\apr\proc_create(input_new_proc input_progname input_args input_env input_attr input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4861,14 +4877,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_8082b29d759e385d).
 
-- [`os\thread\proc_detach`](../../docs/core_catalog/bindings/os.lm2#L6778)
+- [`os\thread\proc_detach`](../../docs/core_catalog/bindings/os.lm2#L6780)
 
   Detach the process from the controlling terminal.
 
-  **Call shape:**
+  **Call shape [`apr_proc_detach`](../../docs/core_catalog/bindings/os.lm2#L6780):**
 
   ```lm2
-  os\thread\apr\proc_detach(daemonize := input_daemonize)
+  os\thread\apr\proc_detach(input_daemonize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4877,14 +4893,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_6393b7e1c6aa72b4).
 
-- [`os\thread\proc_fork`](../../docs/core_catalog/bindings/os.lm2#L7219)
+- [`os\thread\proc_fork`](../../docs/core_catalog/bindings/os.lm2#L7221)
 
   This is currently the only non-portable call in APR. This executes a standard unix fork. returns APR_INCHILD for the child, and APR_INPARENT for the parent or an error.
 
-  **Call shape:**
+  **Call shape [`apr_proc_fork`](../../docs/core_catalog/bindings/os.lm2#L7221):**
 
   ```lm2
-  os\thread\apr\proc_fork(proc := input_proc; cont := input_cont)
+  os\thread\apr\proc_fork(input_proc input_cont)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4893,14 +4909,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_abfc3e230f98aaba).
 
-- [`os\thread\proc_kill`](../../docs/core_catalog/bindings/os.lm2#L7189)
+- [`os\thread\proc_kill`](../../docs/core_catalog/bindings/os.lm2#L7191)
 
   Terminate a process.
 
-  **Call shape:**
+  **Call shape [`apr_proc_kill`](../../docs/core_catalog/bindings/os.lm2#L7191):**
 
   ```lm2
-  os\thread\apr\proc_kill(proc := input_proc; sig := input_sig)
+  os\thread\apr\proc_kill(input_proc input_sig)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4909,14 +4925,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2bdce5611f79d8a4).
 
-- [`os\thread\proc_other_child_alert`](../../docs/core_catalog/bindings/os.lm2#L7205)
+- [`os\thread\proc_other_child_alert`](../../docs/core_catalog/bindings/os.lm2#L7207)
 
   Notify the maintenance callback of a registered other child process that application has detected an event, such as death. An example of code using this behavior;
 
-  **Call shape:**
+  **Call shape [`apr_proc_other_child_alert`](../../docs/core_catalog/bindings/os.lm2#L7207):**
 
   ```lm2
-  os\thread\apr\proc_other_child_alert(proc := input_proc; reason := input_reason; status := input_status)
+  os\thread\apr\proc_other_child_alert(input_proc input_reason input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4925,14 +4941,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a0f99c20c20ebb3f).
 
-- [`os\thread\proc_other_child_refresh`](../../docs/core_catalog/bindings/os.lm2#L7098)
+- [`os\thread\proc_other_child_refresh`](../../docs/core_catalog/bindings/os.lm2#L7100)
 
   Test one specific other child processes and invoke the maintenance callback with the appropriate reason code, if still running, or the appropriate reason code if the process is no longer healthy.
 
-  **Call shape:**
+  **Call shape [`apr_proc_other_child_refresh`](../../docs/core_catalog/bindings/os.lm2#L7100):**
 
   ```lm2
-  os\thread\apr\proc_other_child_refresh(ocr := input_ocr; reason := input_reason)
+  os\thread\apr\proc_other_child_refresh(input_ocr input_reason)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4941,14 +4957,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_b8a86d42524ca2eb).
 
-- [`os\thread\proc_other_child_refresh_all`](../../docs/core_catalog/bindings/os.lm2#L6788)
+- [`os\thread\proc_other_child_refresh_all`](../../docs/core_catalog/bindings/os.lm2#L6790)
 
   Test all registered other child processes and invoke the maintenance callback with the appropriate reason code, if still running, or the appropriate reason code if the process is no longer healthy.
 
-  **Call shape:**
+  **Call shape [`apr_proc_other_child_refresh_all`](../../docs/core_catalog/bindings/os.lm2#L6790):**
 
   ```lm2
-  os\thread\apr\proc_other_child_refresh_all(reason := input_reason)
+  os\thread\apr\proc_other_child_refresh_all(input_reason)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4957,14 +4973,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2bdb404b47081028).
 
-- [`os\thread\proc_other_child_register`](../../docs/core_catalog/bindings/os.lm2#L7176)
+- [`os\thread\proc_other_child_register`](../../docs/core_catalog/bindings/os.lm2#L7178)
 
   Register an other_child -- a child associated to its registered maintence callback. This callback is invoked when the process dies, is disconnected or disappears. write_fd duplicates the proc->out stream, it's really redundant and should be replaced in the APR 1.0 API with a bitflag of which proc->in/out/err handles should be health checked. no platform currently tests the pipes health.
 
-  **Call shape:**
+  **Call shape [`apr_proc_other_child_register`](../../docs/core_catalog/bindings/os.lm2#L7178):**
 
   ```lm2
-  os\thread\apr\proc_other_child_register(proc := input_proc; maintenance := input_maintenance; data := input_data; write_fd := input_write_fd; p := input_p)
+  os\thread\apr\proc_other_child_register(input_proc input_maintenance input_data input_write_fd input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4973,14 +4989,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_9e25d0cf0feb594e).
 
-- [`os\thread\proc_other_child_unregister`](../../docs/core_catalog/bindings/os.lm2#L7834)
+- [`os\thread\proc_other_child_unregister`](../../docs/core_catalog/bindings/os.lm2#L7836)
 
   Stop watching the specified other child.
 
-  **Call shape:**
+  **Call shape [`apr_proc_other_child_unregister`](../../docs/core_catalog/bindings/os.lm2#L7836):**
 
   ```lm2
-  os\thread\apr\proc_other_child_unregister(data := input_data)
+  os\thread\apr\proc_other_child_unregister(input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4989,14 +5005,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_6e5a622c84fbf213).
 
-- [`os\thread\proc_wait`](../../docs/core_catalog/bindings/os.lm2#L7241)
+- [`os\thread\proc_wait`](../../docs/core_catalog/bindings/os.lm2#L7243)
 
   Wait for a child process to die The child's status is in the return code to this process. It is one of:
 
-  **Call shape:**
+  **Call shape [`apr_proc_wait`](../../docs/core_catalog/bindings/os.lm2#L7243):**
 
   ```lm2
-  os\thread\apr\proc_wait(proc := input_proc; exitcode := input_exitcode; exitwhy := input_exitwhy; waithow := input_waithow)
+  os\thread\apr\proc_wait(input_proc input_exitcode input_exitwhy input_waithow)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5005,14 +5021,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d68365ba7ac6d9cc).
 
-- [`os\thread\proc_wait_all_procs`](../../docs/core_catalog/bindings/os.lm2#L7266)
+- [`os\thread\proc_wait_all_procs`](../../docs/core_catalog/bindings/os.lm2#L7268)
 
   Wait for any current child process to die and return information about that child. Passing proc as a *proc rather than **proc was an odd choice for some platforms... this should be revisited in 1.0
 
-  **Call shape:**
+  **Call shape [`apr_proc_wait_all_procs`](../../docs/core_catalog/bindings/os.lm2#L7268):**
 
   ```lm2
-  os\thread\apr\proc_wait_all_procs(proc := input_proc; exitcode := input_exitcode; exitwhy := input_exitwhy; waithow := input_waithow; p := input_p)
+  os\thread\apr\proc_wait_all_procs(input_proc input_exitcode input_exitwhy input_waithow input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5021,14 +5037,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_98595f99f92a2c81).
 
-- [`os\thread\procattr_addrspace_set`](../../docs/core_catalog/bindings/os.lm2#L7295)
+- [`os\thread\procattr_addrspace_set`](../../docs/core_catalog/bindings/os.lm2#L7297)
 
   Determine if the child should start in its own address space or using the current one from its parent
 
-  **Call shape:**
+  **Call shape [`apr_procattr_addrspace_set`](../../docs/core_catalog/bindings/os.lm2#L7297):**
 
   ```lm2
-  os\thread\apr\procattr_addrspace_set(attr := input_attr; addrspace := input_addrspace)
+  os\thread\apr\procattr_addrspace_set(input_attr input_addrspace)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5037,14 +5053,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c5a55bd9366b6a6a).
 
-- [`os\thread\procattr_child_err_set`](../../docs/core_catalog/bindings/os.lm2#L6835)
+- [`os\thread\procattr_child_err_set`](../../docs/core_catalog/bindings/os.lm2#L6837)
 
   Set the child_err and parent_err values to existing apr_file_t values. This is NOT a required initializer function. This is useful if you have already opened a pipe (or multiple files) that you wish to use, perhaps persistently across multiple process invocations - such as a log file. Note that calling this function with two NULL files on some platforms creates an APR_FULL_BLOCK pipe, but this behavior is neither portable nor is it supported. @see apr_procattr_io_set instead for simple pipes.
 
-  **Call shape:**
+  **Call shape [`apr_procattr_child_err_set`](../../docs/core_catalog/bindings/os.lm2#L6837):**
 
   ```lm2
-  os\thread\apr\procattr_child_err_set(attr := input_attr; child_err := input_child_err; parent_err := input_parent_err)
+  os\thread\apr\procattr_child_err_set(input_attr input_child_err input_parent_err)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5053,14 +5069,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_74302cb3fcc9cad2).
 
-- [`os\thread\procattr_child_errfn_set`](../../docs/core_catalog/bindings/os.lm2#L7413)
+- [`os\thread\procattr_child_errfn_set`](../../docs/core_catalog/bindings/os.lm2#L7415)
 
   Specify an error function to be called in the child process if APR encounters an error in the child prior to running the specified program. At the present time, it will only be called from apr_proc_create() on platforms where fork() is used. It will never be called on other platforms, on those platforms apr_proc_create() will return the error in the parent process rather than invoke the callback in the now-forked child process.
 
-  **Call shape:**
+  **Call shape [`apr_procattr_child_errfn_set`](../../docs/core_catalog/bindings/os.lm2#L7415):**
 
   ```lm2
-  os\thread\apr\procattr_child_errfn_set(attr := input_attr; errfn := input_errfn)
+  os\thread\apr\procattr_child_errfn_set(input_attr input_errfn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5069,14 +5085,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_49dc93b444814606).
 
-- [`os\thread\procattr_child_in_set`](../../docs/core_catalog/bindings/os.lm2#L6852)
+- [`os\thread\procattr_child_in_set`](../../docs/core_catalog/bindings/os.lm2#L6854)
 
   Set the child_in and/or parent_in values to existing apr_file_t values. This is NOT a required initializer function. This is useful if you have already opened a pipe (or multiple files) that you wish to use, perhaps persistently across multiple process invocations - such as a log file. You can save some extra function calls by not creating your own pipe since this creates one in the process space for you. Note that calling this function with two NULL files on some platforms creates an APR_FULL_BLOCK pipe, but this behavior is neither portable nor is it supported. @see apr_procattr_io_set instead for simple pipes.
 
-  **Call shape:**
+  **Call shape [`apr_procattr_child_in_set`](../../docs/core_catalog/bindings/os.lm2#L6854):**
 
   ```lm2
-  os\thread\apr\procattr_child_in_set(attr := input_attr; child_in := input_child_in; parent_in := input_parent_in)
+  os\thread\apr\procattr_child_in_set(input_attr input_child_in input_parent_in)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5085,14 +5101,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_aaa739b070aad5d0).
 
-- [`os\thread\procattr_child_out_set`](../../docs/core_catalog/bindings/os.lm2#L6869)
+- [`os\thread\procattr_child_out_set`](../../docs/core_catalog/bindings/os.lm2#L6871)
 
   Set the child_out and parent_out values to existing apr_file_t values. This is NOT a required initializer function. This is useful if you have already opened a pipe (or multiple files) that you wish to use, perhaps persistently across multiple process invocations - such as a log file. Note that calling this function with two NULL files on some platforms creates an APR_FULL_BLOCK pipe, but this behavior is neither portable nor is it supported. @see apr_procattr_io_set instead for simple pipes.
 
-  **Call shape:**
+  **Call shape [`apr_procattr_child_out_set`](../../docs/core_catalog/bindings/os.lm2#L6871):**
 
   ```lm2
-  os\thread\apr\procattr_child_out_set(attr := input_attr; child_out := input_child_out; parent_out := input_parent_out)
+  os\thread\apr\procattr_child_out_set(input_attr input_child_out input_parent_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5101,14 +5117,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0a5385c48d26640d).
 
-- [`os\thread\procattr_cmdtype_set`](../../docs/core_catalog/bindings/os.lm2#L7281)
+- [`os\thread\procattr_cmdtype_set`](../../docs/core_catalog/bindings/os.lm2#L7283)
 
   Set what type of command the child process will call.
 
-  **Call shape:**
+  **Call shape [`apr_procattr_cmdtype_set`](../../docs/core_catalog/bindings/os.lm2#L7283):**
 
   ```lm2
-  os\thread\apr\procattr_cmdtype_set(attr := input_attr; cmd := input_cmd)
+  os\thread\apr\procattr_cmdtype_set(input_attr input_cmd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5117,14 +5133,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_269e91fef18b4dbb).
 
-- [`os\thread\procattr_create`](../../docs/core_catalog/bindings/os.lm2#L7694)
+- [`os\thread\procattr_create`](../../docs/core_catalog/bindings/os.lm2#L7696)
 
   Create and initialize a new procattr variable
 
-  **Call shape:**
+  **Call shape [`apr_procattr_create`](../../docs/core_catalog/bindings/os.lm2#L7696):**
 
   ```lm2
-  os\thread\apr\procattr_create(new_attr := input_new_attr; cont := input_cont)
+  os\thread\apr\procattr_create(input_new_attr input_cont)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5133,14 +5149,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_73c23d7931ea7f08).
 
-- [`os\thread\procattr_detach_set`](../../docs/core_catalog/bindings/os.lm2#L7323)
+- [`os\thread\procattr_detach_set`](../../docs/core_catalog/bindings/os.lm2#L7325)
 
   Determine if the child should start in detached state.
 
-  **Call shape:**
+  **Call shape [`apr_procattr_detach_set`](../../docs/core_catalog/bindings/os.lm2#L7325):**
 
   ```lm2
-  os\thread\apr\procattr_detach_set(attr := input_attr; detach := input_detach)
+  os\thread\apr\procattr_detach_set(input_attr input_detach)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5149,14 +5165,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_04d669c849cce5ce).
 
-- [`os\thread\procattr_dir_set`](../../docs/core_catalog/bindings/os.lm2#L7369)
+- [`os\thread\procattr_dir_set`](../../docs/core_catalog/bindings/os.lm2#L7371)
 
   Set which directory the child process should start executing in.
 
-  **Call shape:**
+  **Call shape [`apr_procattr_dir_set`](../../docs/core_catalog/bindings/os.lm2#L7371):**
 
   ```lm2
-  os\thread\apr\procattr_dir_set(attr := input_attr; dir := input_dir)
+  os\thread\apr\procattr_dir_set(input_attr input_dir)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5165,14 +5181,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a599a995339db2c0).
 
-- [`os\thread\procattr_error_check_set`](../../docs/core_catalog/bindings/os.lm2#L7311)
+- [`os\thread\procattr_error_check_set`](../../docs/core_catalog/bindings/os.lm2#L7313)
 
   Specify that apr_proc_create() should do whatever it can to report failures to the caller of apr_proc_create(), rather than find out in the child. This flag only affects apr_proc_create() on platforms where fork() is used. This leads to extra overhead in the calling process, but that may help the application handle such errors more gracefully.
 
-  **Call shape:**
+  **Call shape [`apr_procattr_error_check_set`](../../docs/core_catalog/bindings/os.lm2#L7313):**
 
   ```lm2
-  os\thread\apr\procattr_error_check_set(attr := input_attr; chk := input_chk)
+  os\thread\apr\procattr_error_check_set(input_attr input_chk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5181,14 +5197,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_5f97ecd763560aac).
 
-- [`os\thread\procattr_group_set`](../../docs/core_catalog/bindings/os.lm2#L7381)
+- [`os\thread\procattr_group_set`](../../docs/core_catalog/bindings/os.lm2#L7383)
 
   Set the group used for running process
 
-  **Call shape:**
+  **Call shape [`apr_procattr_group_set`](../../docs/core_catalog/bindings/os.lm2#L7383):**
 
   ```lm2
-  os\thread\apr\procattr_group_set(attr := input_attr; groupname := input_groupname)
+  os\thread\apr\procattr_group_set(input_attr input_groupname)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5197,14 +5213,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_929599908ab0d436).
 
-- [`os\thread\procattr_io_set`](../../docs/core_catalog/bindings/os.lm2#L7340)
+- [`os\thread\procattr_io_set`](../../docs/core_catalog/bindings/os.lm2#L7342)
 
   Determine if any of stdin, stdout, or stderr should be linked to pipes when starting a child process.
 
-  **Call shape:**
+  **Call shape [`apr_procattr_io_set`](../../docs/core_catalog/bindings/os.lm2#L7342):**
 
   ```lm2
-  os\thread\apr\procattr_io_set(attr := input_attr; in := input_in; out := input_out; err := input_err)
+  os\thread\apr\procattr_io_set(input_attr input_in input_out input_err)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5213,14 +5229,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2aca5ad89811b014).
 
-- [`os\thread\procattr_limit_set`](../../docs/core_catalog/bindings/os.lm2#L7355)
+- [`os\thread\procattr_limit_set`](../../docs/core_catalog/bindings/os.lm2#L7357)
 
   Set the Resource Utilization limits when starting a new process.
 
-  **Call shape:**
+  **Call shape [`apr_procattr_limit_set`](../../docs/core_catalog/bindings/os.lm2#L7357):**
 
   ```lm2
-  os\thread\apr\procattr_limit_set(attr := input_attr; what := input_what; limit := input_limit)
+  os\thread\apr\procattr_limit_set(input_attr input_what input_limit)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5229,14 +5245,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7dfe5d7c867548fd).
 
-- [`os\thread\procattr_perms_set_register`](../../docs/core_catalog/bindings/os.lm2#L7430)
+- [`os\thread\procattr_perms_set_register`](../../docs/core_catalog/bindings/os.lm2#L7432)
 
   Register permission set function
 
-  **Call shape:**
+  **Call shape [`apr_procattr_perms_set_register`](../../docs/core_catalog/bindings/os.lm2#L7432):**
 
   ```lm2
-  os\thread\apr\procattr_perms_set_register(attr := input_attr; perms_set_fn := input_perms_set_fn; data := input_data; perms := input_perms)
+  os\thread\apr\procattr_perms_set_register(input_attr input_perms_set_fn input_data input_perms)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5245,14 +5261,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_fdfc8af80a29aed3).
 
-- [`os\thread\procattr_user_set`](../../docs/core_catalog/bindings/os.lm2#L7397)
+- [`os\thread\procattr_user_set`](../../docs/core_catalog/bindings/os.lm2#L7399)
 
   Set the username used for running process
 
-  **Call shape:**
+  **Call shape [`apr_procattr_user_set`](../../docs/core_catalog/bindings/os.lm2#L7399):**
 
   ```lm2
-  os\thread\apr\procattr_user_set(attr := input_attr; username := input_username; password := input_password)
+  os\thread\apr\procattr_user_set(input_attr input_username input_password)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5261,14 +5277,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_6b2dc9fc33ec48df).
 
-- [`os\thread\proc_mutex_child_init`](../../docs/core_catalog/bindings/os.lm2#L7661)
+- [`os\thread\proc_mutex_child_init`](../../docs/core_catalog/bindings/os.lm2#L7663)
 
   Re-open a mutex in a child process. This function must be called to maintain portability, even if the underlying lock mechanism does not require it.
 
-  **Call shape:**
+  **Call shape [`apr_proc_mutex_child_init`](../../docs/core_catalog/bindings/os.lm2#L7663):**
 
   ```lm2
-  os\thread\apr\proc_mutex_child_init(mutex := input_mutex; fname := input_fname; pool := input_pool)
+  os\thread\apr\proc_mutex_child_init(input_mutex input_fname input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5277,14 +5293,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a228df205062c310).
 
-- [`os\thread\proc_mutex_cleanup`](../../docs/core_catalog/bindings/os.lm2#L7844)
+- [`os\thread\proc_mutex_cleanup`](../../docs/core_catalog/bindings/os.lm2#L7846)
 
   Destroy the mutex and free the memory associated with the lock.
 
-  **Call shape:**
+  **Call shape [`apr_proc_mutex_cleanup`](../../docs/core_catalog/bindings/os.lm2#L7846):**
 
   ```lm2
-  os\thread\apr\proc_mutex_cleanup(mutex := input_mutex)
+  os\thread\apr\proc_mutex_cleanup(input_mutex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5293,14 +5309,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4dac23351169cce9).
 
-- [`os\thread\proc_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L7681)
+- [`os\thread\proc_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L7683)
 
   Create and initialize a mutex that can be used to synchronize processes.
 
-  **Call shape:**
+  **Call shape [`apr_proc_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L7683):**
 
   ```lm2
-  os\thread\apr\proc_mutex_create(mutex := input_mutex; fname := input_fname; mech := input_mech; pool := input_pool)
+  os\thread\apr\proc_mutex_create(input_mutex input_fname input_mech input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5309,11 +5325,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c08bfc73b1d4dd26).
 
-- [`os\thread\proc_mutex_defname`](../../docs/core_catalog/bindings/os.lm2#L7816)
+- [`os\thread\proc_mutex_defname`](../../docs/core_catalog/bindings/os.lm2#L7818)
 
   Display the name of the default mutex: APR_LOCK_DEFAULT
 
-  **Call shape:**
+  **Call shape [`apr_proc_mutex_defname`](../../docs/core_catalog/bindings/os.lm2#L7818):**
 
   ```lm2
   os\thread\apr\proc_mutex_defname()
@@ -5325,14 +5341,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0d736cb8fc874bcc).
 
-- [`os\thread\proc_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L7946)
+- [`os\thread\proc_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L7948)
 
   Destroy the mutex and free the memory associated with the lock.
 
-  **Call shape:**
+  **Call shape [`apr_proc_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L7948):**
 
   ```lm2
-  os\thread\apr\proc_mutex_destroy(mutex := input_mutex)
+  os\thread\apr\proc_mutex_destroy(input_mutex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5341,14 +5357,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_5183c36b875fc808).
 
-- [`os\thread\proc_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L7953)
+- [`os\thread\proc_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L7955)
 
   Acquire the lock for the given mutex. If the mutex is already locked, the current thread will be put to sleep until the lock becomes available.
 
-  **Call shape:**
+  **Call shape [`apr_proc_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L7955):**
 
   ```lm2
-  os\thread\apr\proc_mutex_lock(mutex := input_mutex)
+  os\thread\apr\proc_mutex_lock(input_mutex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5357,14 +5373,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f3b484c45f5f183c).
 
-- [`os\thread\proc_mutex_lockfile`](../../docs/core_catalog/bindings/os.lm2#L7977)
+- [`os\thread\proc_mutex_lockfile`](../../docs/core_catalog/bindings/os.lm2#L7979)
 
   Return the name of the lockfile for the mutex, or NULL if the mutex doesn't use a lock file
 
-  **Call shape:**
+  **Call shape [`apr_proc_mutex_lockfile`](../../docs/core_catalog/bindings/os.lm2#L7979):**
 
   ```lm2
-  os\thread\apr\proc_mutex_lockfile(mutex := input_mutex)
+  os\thread\apr\proc_mutex_lockfile(input_mutex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5373,14 +5389,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_e0bacd822e283019).
 
-- [`os\thread\proc_mutex_mech`](../../docs/core_catalog/bindings/os.lm2#L7936)
+- [`os\thread\proc_mutex_mech`](../../docs/core_catalog/bindings/os.lm2#L7938)
 
   Get the mechanism of the mutex, as it relates to the actual method used for the underlying apr_proc_mutex_t.
 
-  **Call shape:**
+  **Call shape [`apr_proc_mutex_mech`](../../docs/core_catalog/bindings/os.lm2#L7938):**
 
   ```lm2
-  os\thread\apr\proc_mutex_mech(mutex := input_mutex)
+  os\thread\apr\proc_mutex_mech(input_mutex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5389,14 +5405,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c87de296cd827bea).
 
-- [`os\thread\proc_mutex_name`](../../docs/core_catalog/bindings/os.lm2#L7984)
+- [`os\thread\proc_mutex_name`](../../docs/core_catalog/bindings/os.lm2#L7986)
 
   Get the mechanism's name of the mutex, as it relates to the actual method used for the underlying apr_proc_mutex_t.
 
-  **Call shape:**
+  **Call shape [`apr_proc_mutex_name`](../../docs/core_catalog/bindings/os.lm2#L7986):**
 
   ```lm2
-  os\thread\apr\proc_mutex_name(mutex := input_mutex)
+  os\thread\apr\proc_mutex_name(input_mutex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5405,14 +5421,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7def6ba9a5a09d98).
 
-- [`os\thread\proc_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L7129)
+- [`os\thread\proc_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L7131)
 
   Attempt to acquire the lock for the given mutex until timeout expires. If the acquisition time outs, the call returns with APR_TIMEUP.
 
-  **Call shape:**
+  **Call shape [`apr_proc_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L7131):**
 
   ```lm2
-  os\thread\apr\proc_mutex_timedlock(mutex := input_mutex; timeout := input_timeout)
+  os\thread\apr\proc_mutex_timedlock(input_mutex input_timeout)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5421,14 +5437,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_5fc86599d92fc5ca).
 
-- [`os\thread\proc_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L7961)
+- [`os\thread\proc_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L7963)
 
   Attempt to acquire the lock for the given mutex. If the mutex has already been acquired, the call returns immediately with APR_EBUSY. Note: it is important that the APR_STATUS_IS_EBUSY(s) macro be used to determine if the return value was APR_EBUSY, for portability reasons.
 
-  **Call shape:**
+  **Call shape [`apr_proc_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L7963):**
 
   ```lm2
-  os\thread\apr\proc_mutex_trylock(mutex := input_mutex)
+  os\thread\apr\proc_mutex_trylock(input_mutex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5437,14 +5453,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a1299c8ead96ee28).
 
-- [`os\thread\proc_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L7967)
+- [`os\thread\proc_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L7969)
 
   Release the lock for the given mutex.
 
-  **Call shape:**
+  **Call shape [`apr_proc_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L7969):**
 
   ```lm2
-  os\thread\apr\proc_mutex_unlock(mutex := input_mutex)
+  os\thread\apr\proc_mutex_unlock(input_mutex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5453,16 +5469,16 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_96be46d91cb2f282).
 
-- [`os\thread\WaitProcess`](../../docs/core_catalog/bindings/os.lm2#L9870)
+- [`os\thread\WaitProcess`](../../docs/core_catalog/bindings/os.lm2#L9872)
 
   Wait for a process to finish.
 
   **Result:** true if the process exited, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_WaitProcess`](../../docs/core_catalog/bindings/os.lm2#L9872):**
 
   ```lm2
-  os\thread\sdl\WaitProcess(process := input_process; block := input_block; exitcode := input_exitcode)
+  os\thread\sdl\WaitProcess(input_process input_block input_exitcode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5477,14 +5493,14 @@ A signal can be routed to a handler or have its blocking changed in the current 
 
 `signo`/`signum` selects a signal; `func` is its handler. Block/unblock changes the signal mask, description_get returns its description, and init takes pool `pglobal`.
 
-- [`os\thread\signal`](../../docs/core_catalog/bindings/os.lm2#L7024)
+- [`os\thread\signal`](../../docs/core_catalog/bindings/os.lm2#L7026)
 
   Set the signal handler function for a given signal
 
-  **Call shape:**
+  **Call shape [`apr_signal`](../../docs/core_catalog/bindings/os.lm2#L7026):**
 
   ```lm2
-  os\thread\apr\signal(signo := input_signo; func := input_func)
+  os\thread\apr\signal(input_signo input_func)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5493,16 +5509,16 @@ A signal can be routed to a handler or have its blocking changed in the current 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4f0e92b8d9167b02).
 
-- [`os\thread\signal_block`](../../docs/core_catalog/bindings/os.lm2#L6799)
+- [`os\thread\signal_block`](../../docs/core_catalog/bindings/os.lm2#L6801)
 
   Block the delivery of a particular signal
 
   **Result:** status
 
-  **Call shape:**
+  **Call shape [`apr_signal_block`](../../docs/core_catalog/bindings/os.lm2#L6801):**
 
   ```lm2
-  os\thread\apr\signal_block(signum := input_signum)
+  os\thread\apr\signal_block(input_signum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5511,16 +5527,16 @@ A signal can be routed to a handler or have its blocking changed in the current 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7c2f7cddeb7efffa).
 
-- [`os\thread\signal_description_get`](../../docs/core_catalog/bindings/os.lm2#L6817)
+- [`os\thread\signal_description_get`](../../docs/core_catalog/bindings/os.lm2#L6819)
 
   Get the description for a specific signal number
 
   **Result:** The description of the signal
 
-  **Call shape:**
+  **Call shape [`apr_signal_description_get`](../../docs/core_catalog/bindings/os.lm2#L6819):**
 
   ```lm2
-  os\thread\apr\signal_description_get(signum := input_signum)
+  os\thread\apr\signal_description_get(input_signum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5529,14 +5545,14 @@ A signal can be routed to a handler or have its blocking changed in the current 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d40215d10b5e8da7).
 
-- [`os\thread\signal_init`](../../docs/core_catalog/bindings/os.lm2#L7925)
+- [`os\thread\signal_init`](../../docs/core_catalog/bindings/os.lm2#L7927)
 
   APR-private function for initializing the signal package
 
-  **Call shape:**
+  **Call shape [`apr_signal_init`](../../docs/core_catalog/bindings/os.lm2#L7927):**
 
   ```lm2
-  os\thread\apr\signal_init(pglobal := input_pglobal)
+  os\thread\apr\signal_init(input_pglobal)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5545,16 +5561,16 @@ A signal can be routed to a handler or have its blocking changed in the current 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_3353b4a9098d206f).
 
-- [`os\thread\signal_unblock`](../../docs/core_catalog/bindings/os.lm2#L6806)
+- [`os\thread\signal_unblock`](../../docs/core_catalog/bindings/os.lm2#L6808)
 
   Enable the delivery of a particular signal
 
   **Result:** status
 
-  **Call shape:**
+  **Call shape [`apr_signal_unblock`](../../docs/core_catalog/bindings/os.lm2#L6808):**
 
   ```lm2
-  os\thread\apr\signal_unblock(signum := input_signum)
+  os\thread\apr\signal_unblock(input_signum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5573,7 +5589,7 @@ There are no arguments; the results report cache-line size in bytes, CPU core co
 
   Returns the size of CPU's L1's cache line size in bytes.
 
-  **Call form:** C99 f() does not establish the argument contract
+  **Call form `cute_cacheline_size`:** C99 f() does not establish the argument contract
 
   Source: [cute_sync.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L177) · [cute_sync.h:180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L180)
 
@@ -5583,7 +5599,7 @@ There are no arguments; the results report cache-line size in bytes, CPU core co
 
   Returns the number of CPU cores on the machine. Can be affected my machine dependent technology, such as Intel's hyperthreading.
 
-  **Call form:** C99 f() does not establish the argument contract
+  **Call form `cute_core_count`:** C99 f() does not establish the argument contract
 
   Source: [cute_sync.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L171) · [cute_sync.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L175)
 
@@ -5593,7 +5609,7 @@ There are no arguments; the results report cache-line size in bytes, CPU core co
 
   Returns the size of the machine's RAM in megabytes.
 
-  **Call form:** C99 f() does not establish the argument contract
+  **Call form `cute_ram_size`:** C99 f() does not establish the argument contract
 
   Source: [cute_sync.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L182) · [cute_sync.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L185)
 

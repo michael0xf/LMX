@@ -4,15 +4,17 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_1695c2b640333caa"></a>
 ## `pb_close_string_substream`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `pb_istream_t *` | Параметр исходного C-объявления. |
-| `substream` | `pb_istream_t *` | Параметр исходного C-объявления. |
+| `stream` | `@c.pb_istream_t` | — |
+| `substream` | `@c.pb_istream_t` | — |
 
 ```c
 bool pb_close_string_substream ( pb_istream_t * stream , pb_istream_t * substream )
@@ -20,10 +22,10 @@ bool pb_close_string_substream ( pb_istream_t * stream , pb_istream_t * substrea
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pb_close_string_substream`](../document.lm2#L7734):**
 
 ```lm2
-document\binary\nanopb\pb_close_string_substream(stream := input_stream; substream := input_substream)
+document\binary\nanopb\pb_close_string_substream(input_stream input_substream)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -38,11 +40,11 @@ document\binary\nanopb\pb_close_string_substream(stream := input_stream; substre
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `pb_istream_t *` | Параметр исходного C-объявления. |
-| `fields` | `const pb_msgdesc_t *` | Параметр исходного C-объявления. |
-| `dest_struct` | `void *` | Параметр исходного C-объявления. |
+| `stream` | `@c.pb_istream_t` | — |
+| `fields` | `c.lmx_archives_nanopb_readonly_pb_msgdesc_t_d8f1fbb82a` | — |
+| `dest_struct` | `@` | — |
 
 ```c
 bool pb_decode ( pb_istream_t * stream , const pb_msgdesc_t * fields , void * dest_struct )
@@ -62,10 +64,10 @@ pb_decode(&stream, MyMessage_fields, &msg);
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pb_decode`](../document.lm2#L7380):**
 
 ```lm2
-document\binary\nanopb\pb_decode(stream := input_stream; fields := input_fields; dest_struct := input_dest_struct)
+document\binary\nanopb\pb_decode(input_stream input_fields input_dest_struct)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -78,10 +80,10 @@ document\binary\nanopb\pb_decode(stream := input_stream; fields := input_fields;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `pb_istream_t *` | Параметр исходного C-объявления. |
-| `dest` | `bool *` | Параметр исходного C-объявления. |
+| `stream` | `@c.pb_istream_t` | — |
+| `dest` | `@c.bool` | — |
 
 ```c
 bool pb_decode_bool ( pb_istream_t * stream , bool * dest )
@@ -93,10 +95,10 @@ bool pb_decode_bool ( pb_istream_t * stream , bool * dest )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pb_decode_bool`](../document.lm2#L7426):**
 
 ```lm2
-document\binary\nanopb\pb_decode_bool(stream := input_stream; dest := input_dest)
+document\binary\nanopb\pb_decode_bool(input_stream input_dest)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -109,10 +111,10 @@ document\binary\nanopb\pb_decode_bool(stream := input_stream; dest := input_dest
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `pb_istream_t *` | Параметр исходного C-объявления. |
-| `dest` | `float *` | Параметр исходного C-объявления. |
+| `stream` | `@c.pb_istream_t` | — |
+| `dest` | `@float` | — |
 
 ```c
 bool pb_decode_double_as_float ( pb_istream_t * stream , float * dest )
@@ -122,10 +124,10 @@ bool pb_decode_double_as_float ( pb_istream_t * stream , float * dest )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pb_decode_double_as_float`](../document.lm2#L7526):**
 
 ```lm2
-document\binary\nanopb\pb_decode_double_as_float(stream := input_stream; dest := input_dest)
+document\binary\nanopb\pb_decode_double_as_float(input_stream input_dest)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -138,12 +140,12 @@ document\binary\nanopb\pb_decode_double_as_float(stream := input_stream; dest :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `pb_istream_t *` | Параметр исходного C-объявления. |
-| `fields` | `const pb_msgdesc_t *` | Параметр исходного C-объявления. |
-| `dest_struct` | `void *` | Параметр исходного C-объявления. |
-| `flags` | `unsigned int` | Параметр исходного C-объявления. |
+| `stream` | `@c.pb_istream_t` | — |
+| `fields` | `c.lmx_archives_nanopb_readonly_pb_msgdesc_t_d8f1fbb82a` | — |
+| `dest_struct` | `@` | — |
+| `flags` | `unsigned` | — |
 
 ```c
 bool pb_decode_ex ( pb_istream_t * stream , const pb_msgdesc_t * fields , void * dest_struct , unsigned int flags )
@@ -164,10 +166,10 @@ PB_DECODE_NULLTERMINATED: Остановить чтение, когда тег f
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pb_decode_ex`](../document.lm2#L7363):**
 
 ```lm2
-document\binary\nanopb\pb_decode_ex(stream := input_stream; fields := input_fields; dest_struct := input_dest_struct; flags := input_flags)
+document\binary\nanopb\pb_decode_ex(input_stream input_fields input_dest_struct input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -180,10 +182,10 @@ document\binary\nanopb\pb_decode_ex(stream := input_stream; fields := input_fiel
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `pb_istream_t *` | Параметр исходного C-объявления. |
-| `dest` | `void *` | Параметр исходного C-объявления. |
+| `stream` | `@c.pb_istream_t` | — |
+| `dest` | `@` | — |
 
 ```c
 bool pb_decode_fixed32 ( pb_istream_t * stream , void * dest )
@@ -193,10 +195,10 @@ bool pb_decode_fixed32 ( pb_istream_t * stream , void * dest )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pb_decode_fixed32`](../document.lm2#L7406):**
 
 ```lm2
-document\binary\nanopb\pb_decode_fixed32(stream := input_stream; dest := input_dest)
+document\binary\nanopb\pb_decode_fixed32(input_stream input_dest)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -209,10 +211,10 @@ document\binary\nanopb\pb_decode_fixed32(stream := input_stream; dest := input_d
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `pb_istream_t *` | Параметр исходного C-объявления. |
-| `dest` | `void *` | Параметр исходного C-объявления. |
+| `stream` | `@c.pb_istream_t` | — |
+| `dest` | `@` | — |
 
 ```c
 bool pb_decode_fixed64 ( pb_istream_t * stream , void * dest )
@@ -222,10 +224,10 @@ bool pb_decode_fixed64 ( pb_istream_t * stream , void * dest )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pb_decode_fixed64`](../document.lm2#L7413):**
 
 ```lm2
-document\binary\nanopb\pb_decode_fixed64(stream := input_stream; dest := input_dest)
+document\binary\nanopb\pb_decode_fixed64(input_stream input_dest)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -238,10 +240,10 @@ document\binary\nanopb\pb_decode_fixed64(stream := input_stream; dest := input_d
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `pb_istream_t *` | Параметр исходного C-объявления. |
-| `dest` | `int64_t *` | Параметр исходного C-объявления. |
+| `stream` | `@c.pb_istream_t` | — |
+| `dest` | `@c.int64_t` | — |
 
 ```c
 bool pb_decode_svarint ( pb_istream_t * stream , int64_t * dest )
@@ -251,10 +253,10 @@ bool pb_decode_svarint ( pb_istream_t * stream , int64_t * dest )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pb_decode_svarint`](../document.lm2#L7439):**
 
 ```lm2
-document\binary\nanopb\pb_decode_svarint(stream := input_stream; dest := input_dest)
+document\binary\nanopb\pb_decode_svarint(input_stream input_dest)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -267,12 +269,12 @@ document\binary\nanopb\pb_decode_svarint(stream := input_stream; dest := input_d
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `pb_istream_t *` | Параметр исходного C-объявления. |
-| `wire_type` | `pb_wire_type_t *` | Параметр исходного C-объявления. |
-| `tag` | `uint32_t *` | Параметр исходного C-объявления. |
-| `eof` | `bool *` | Параметр исходного C-объявления. |
+| `stream` | `@c.pb_istream_t` | — |
+| `wire_type` | `@c.pb_wire_type_t` | — |
+| `tag` | `@c.uint32_t` | — |
+| `eof` | `@c.bool` | — |
 
 ```c
 bool pb_decode_tag ( pb_istream_t * stream , pb_wire_type_t * wire_type , uint32_t * tag , bool * eof )
@@ -282,10 +284,10 @@ bool pb_decode_tag ( pb_istream_t * stream , pb_wire_type_t * wire_type , uint32
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pb_decode_tag`](../document.lm2#L7487):**
 
 ```lm2
-document\binary\nanopb\pb_decode_tag(stream := input_stream; wire_type := input_wire_type; tag := input_tag; eof := input_eof)
+document\binary\nanopb\pb_decode_tag(input_stream input_wire_type input_tag input_eof)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -298,10 +300,10 @@ document\binary\nanopb\pb_decode_tag(stream := input_stream; wire_type := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `pb_istream_t *` | Параметр исходного C-объявления. |
-| `dest` | `uint64_t *` | Параметр исходного C-объявления. |
+| `stream` | `@c.pb_istream_t` | — |
+| `dest` | `@c.uint64_t` | — |
 
 ```c
 bool pb_decode_varint ( pb_istream_t * stream , uint64_t * dest )
@@ -311,10 +313,10 @@ bool pb_decode_varint ( pb_istream_t * stream , uint64_t * dest )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pb_decode_varint`](../document.lm2#L7513):**
 
 ```lm2
-document\binary\nanopb\pb_decode_varint(stream := input_stream; dest := input_dest)
+document\binary\nanopb\pb_decode_varint(input_stream input_dest)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -327,10 +329,10 @@ document\binary\nanopb\pb_decode_varint(stream := input_stream; dest := input_de
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `pb_istream_t *` | Параметр исходного C-объявления. |
-| `dest` | `uint32_t *` | Параметр исходного C-объявления. |
+| `stream` | `@c.pb_istream_t` | — |
+| `dest` | `@c.uint32_t` | — |
 
 ```c
 bool pb_decode_varint32 ( pb_istream_t * stream , uint32_t * dest )
@@ -340,10 +342,10 @@ bool pb_decode_varint32 ( pb_istream_t * stream , uint32_t * dest )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pb_decode_varint32`](../document.lm2#L7500):**
 
 ```lm2
-document\binary\nanopb\pb_decode_varint32(stream := input_stream; dest := input_dest)
+document\binary\nanopb\pb_decode_varint32(input_stream input_dest)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -356,11 +358,11 @@ document\binary\nanopb\pb_decode_varint32(stream := input_stream; dest := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `istream` | `pb_istream_t *` | Параметр исходного C-объявления. |
-| `ostream` | `pb_ostream_t *` | Параметр исходного C-объявления. |
-| `field` | `const pb_field_t *` | Параметр исходного C-объявления. |
+| `istream` | `@c.pb_istream_t` | — |
+| `ostream` | `@c.pb_ostream_t` | — |
+| `field` | `c.lmx_archives_nanopb_readonly_pb_field_t_b470c05074` | — |
 
 ```c
 extern bool pb_default_field_callback ( pb_istream_t * istream , pb_ostream_t * ostream , const pb_field_t * field )
@@ -368,10 +370,10 @@ extern bool pb_default_field_callback ( pb_istream_t * istream , pb_ostream_t * 
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pb_default_field_callback`](../document.lm2#L7469):**
 
 ```lm2
-document\binary\nanopb\pb_default_field_callback(istream := input_istream; ostream := input_ostream; field := input_field)
+document\binary\nanopb\pb_default_field_callback(input_istream input_ostream input_field)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -386,11 +388,11 @@ document\binary\nanopb\pb_default_field_callback(istream := input_istream; ostre
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `pb_ostream_t *` | Параметр исходного C-объявления. |
-| `fields` | `const pb_msgdesc_t *` | Параметр исходного C-объявления. |
-| `src_struct` | `const void *` | Параметр исходного C-объявления. |
+| `stream` | `@c.pb_ostream_t` | — |
+| `fields` | `c.lmx_archives_nanopb_readonly_pb_msgdesc_t_d8f1fbb82a` | — |
+| `src_struct` | `c.lmx_archives_nanopb_readonly_void_f8941509d4` | — |
 
 ```c
 bool pb_encode ( pb_ostream_t * stream , const pb_msgdesc_t * fields , const void * src_struct )
@@ -413,10 +415,10 @@ pb_encode(&stream, MyMessage_fields, &msg);
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pb_encode`](../document.lm2#L7617):**
 
 ```lm2
-document\binary\nanopb\pb_encode(stream := input_stream; fields := input_fields; src_struct := input_src_struct)
+document\binary\nanopb\pb_encode(input_stream input_fields input_src_struct)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -429,12 +431,12 @@ document\binary\nanopb\pb_encode(stream := input_stream; fields := input_fields;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `pb_ostream_t *` | Параметр исходного C-объявления. |
-| `fields` | `const pb_msgdesc_t *` | Параметр исходного C-объявления. |
-| `src_struct` | `const void *` | Параметр исходного C-объявления. |
-| `flags` | `unsigned int` | Параметр исходного C-объявления. |
+| `stream` | `@c.pb_ostream_t` | — |
+| `fields` | `c.lmx_archives_nanopb_readonly_pb_msgdesc_t_d8f1fbb82a` | — |
+| `src_struct` | `c.lmx_archives_nanopb_readonly_void_f8941509d4` | — |
+| `flags` | `unsigned` | — |
 
 ```c
 bool pb_encode_ex ( pb_ostream_t * stream , const pb_msgdesc_t * fields , const void * src_struct , unsigned int flags )
@@ -450,10 +452,10 @@ PB_ENCODE_NULLTERMINATED: . Добавьте к сообщению нулево�
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pb_encode_ex`](../document.lm2#L7600):**
 
 ```lm2
-document\binary\nanopb\pb_encode_ex(stream := input_stream; fields := input_fields; src_struct := input_src_struct; flags := input_flags)
+document\binary\nanopb\pb_encode_ex(input_stream input_fields input_src_struct input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -466,10 +468,10 @@ document\binary\nanopb\pb_encode_ex(stream := input_stream; fields := input_fiel
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `pb_ostream_t *` | Параметр исходного C-объявления. |
-| `value` | `const void *` | Параметр исходного C-объявления. |
+| `stream` | `@c.pb_ostream_t` | — |
+| `value` | `c.lmx_archives_nanopb_readonly_void_f8941509d4` | — |
 
 ```c
 bool pb_encode_fixed32 ( pb_ostream_t * stream , const void * value )
@@ -479,10 +481,10 @@ bool pb_encode_fixed32 ( pb_ostream_t * stream , const void * value )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pb_encode_fixed32`](../document.lm2#L7640):**
 
 ```lm2
-document\binary\nanopb\pb_encode_fixed32(stream := input_stream; value := input_value)
+document\binary\nanopb\pb_encode_fixed32(input_stream input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -495,10 +497,10 @@ document\binary\nanopb\pb_encode_fixed32(stream := input_stream; value := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `pb_ostream_t *` | Параметр исходного C-объявления. |
-| `value` | `const void *` | Параметр исходного C-объявления. |
+| `stream` | `@c.pb_ostream_t` | — |
+| `value` | `c.lmx_archives_nanopb_readonly_void_f8941509d4` | — |
 
 ```c
 bool pb_encode_fixed64 ( pb_ostream_t * stream , const void * value )
@@ -508,10 +510,10 @@ bool pb_encode_fixed64 ( pb_ostream_t * stream , const void * value )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pb_encode_fixed64`](../document.lm2#L7647):**
 
 ```lm2
-document\binary\nanopb\pb_encode_fixed64(stream := input_stream; value := input_value)
+document\binary\nanopb\pb_encode_fixed64(input_stream input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -524,10 +526,10 @@ document\binary\nanopb\pb_encode_fixed64(stream := input_stream; value := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `pb_ostream_t *` | Параметр исходного C-объявления. |
-| `value` | `float` | Параметр исходного C-объявления. |
+| `stream` | `@c.pb_ostream_t` | — |
+| `value` | `float` | — |
 
 ```c
 bool pb_encode_float_as_double ( pb_ostream_t * stream , float value )
@@ -537,10 +539,10 @@ bool pb_encode_float_as_double ( pb_ostream_t * stream , float value )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pb_encode_float_as_double`](../document.lm2#L7689):**
 
 ```lm2
-document\binary\nanopb\pb_encode_float_as_double(stream := input_stream; value := input_value)
+document\binary\nanopb\pb_encode_float_as_double(input_stream input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -553,11 +555,11 @@ document\binary\nanopb\pb_encode_float_as_double(stream := input_stream; value :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `pb_ostream_t *` | Параметр исходного C-объявления. |
-| `buffer` | `const pb_byte_t *` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
+| `stream` | `@c.pb_ostream_t` | — |
+| `buffer` | `c.lmx_archives_nanopb_readonly_pb_byte_t_b84d97abda` | — |
+| `size` | `size_t` | — |
 
 ```c
 bool pb_encode_string ( pb_ostream_t * stream , const pb_byte_t * buffer , size_t size )
@@ -567,10 +569,10 @@ bool pb_encode_string ( pb_ostream_t * stream , const pb_byte_t * buffer , size_
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pb_encode_string`](../document.lm2#L7569):**
 
 ```lm2
-document\binary\nanopb\pb_encode_string(stream := input_stream; buffer := input_buffer; size := input_size)
+document\binary\nanopb\pb_encode_string(input_stream input_buffer input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -583,11 +585,11 @@ document\binary\nanopb\pb_encode_string(stream := input_stream; buffer := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `pb_ostream_t *` | Параметр исходного C-объявления. |
-| `fields` | `const pb_msgdesc_t *` | Параметр исходного C-объявления. |
-| `src_struct` | `const void *` | Параметр исходного C-объявления. |
+| `stream` | `@c.pb_ostream_t` | — |
+| `fields` | `c.lmx_archives_nanopb_readonly_pb_msgdesc_t_d8f1fbb82a` | — |
+| `src_struct` | `c.lmx_archives_nanopb_readonly_void_f8941509d4` | — |
 
 ```c
 bool pb_encode_submessage ( pb_ostream_t * stream , const pb_msgdesc_t * fields , const void * src_struct )
@@ -597,10 +599,10 @@ bool pb_encode_submessage ( pb_ostream_t * stream , const pb_msgdesc_t * fields 
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pb_encode_submessage`](../document.lm2#L7627):**
 
 ```lm2
-document\binary\nanopb\pb_encode_submessage(stream := input_stream; fields := input_fields; src_struct := input_src_struct)
+document\binary\nanopb\pb_encode_submessage(input_stream input_fields input_src_struct)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -613,10 +615,10 @@ document\binary\nanopb\pb_encode_submessage(stream := input_stream; fields := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `pb_ostream_t *` | Параметр исходного C-объявления. |
-| `value` | `int64_t` | Параметр исходного C-объявления. |
+| `stream` | `@c.pb_ostream_t` | — |
+| `value` | `c.int64_t` | — |
 
 ```c
 bool pb_encode_svarint ( pb_ostream_t * stream , int64_t value )
@@ -626,10 +628,10 @@ bool pb_encode_svarint ( pb_ostream_t * stream , int64_t value )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pb_encode_svarint`](../document.lm2#L7539):**
 
 ```lm2
-document\binary\nanopb\pb_encode_svarint(stream := input_stream; value := input_value)
+document\binary\nanopb\pb_encode_svarint(input_stream input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -642,11 +644,11 @@ document\binary\nanopb\pb_encode_svarint(stream := input_stream; value := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `pb_ostream_t *` | Параметр исходного C-объявления. |
-| `wiretype` | `pb_wire_type_t` | Параметр исходного C-объявления. |
-| `field_number` | `uint32_t` | Параметр исходного C-объявления. |
+| `stream` | `@c.pb_ostream_t` | — |
+| `wiretype` | `c.pb_wire_type_t` | — |
+| `field_number` | `c.uint32_t` | — |
 
 ```c
 bool pb_encode_tag ( pb_ostream_t * stream , pb_wire_type_t wiretype , uint32_t field_number )
@@ -656,10 +658,10 @@ bool pb_encode_tag ( pb_ostream_t * stream , pb_wire_type_t wiretype , uint32_t 
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pb_encode_tag`](../document.lm2#L7663):**
 
 ```lm2
-document\binary\nanopb\pb_encode_tag(stream := input_stream; wiretype := input_wiretype; field_number := input_field_number)
+document\binary\nanopb\pb_encode_tag(input_stream input_wiretype input_field_number)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -672,10 +674,10 @@ document\binary\nanopb\pb_encode_tag(stream := input_stream; wiretype := input_w
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `pb_ostream_t *` | Параметр исходного C-объявления. |
-| `field` | `const pb_field_iter_t *` | Параметр исходного C-объявления. |
+| `stream` | `@c.pb_ostream_t` | — |
+| `field` | `c.lmx_archives_nanopb_readonly_pb_field_iter_t_5774aac5e7` | — |
 
 ```c
 bool pb_encode_tag_for_field ( pb_ostream_t * stream , const pb_field_iter_t * field )
@@ -685,10 +687,10 @@ bool pb_encode_tag_for_field ( pb_ostream_t * stream , const pb_field_iter_t * f
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pb_encode_tag_for_field`](../document.lm2#L7583):**
 
 ```lm2
-document\binary\nanopb\pb_encode_tag_for_field(stream := input_stream; field := input_field)
+document\binary\nanopb\pb_encode_tag_for_field(input_stream input_field)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -701,10 +703,10 @@ document\binary\nanopb\pb_encode_tag_for_field(stream := input_stream; field := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `pb_ostream_t *` | Параметр исходного C-объявления. |
-| `value` | `uint64_t` | Параметр исходного C-объявления. |
+| `stream` | `@c.pb_ostream_t` | — |
+| `value` | `c.uint64_t` | — |
 
 ```c
 bool pb_encode_varint ( pb_ostream_t * stream , uint64_t value )
@@ -714,10 +716,10 @@ bool pb_encode_varint ( pb_ostream_t * stream , uint64_t value )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pb_encode_varint`](../document.lm2#L7676):**
 
 ```lm2
-document\binary\nanopb\pb_encode_varint(stream := input_stream; value := input_value)
+document\binary\nanopb\pb_encode_varint(input_stream input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -730,11 +732,11 @@ document\binary\nanopb\pb_encode_varint(stream := input_stream; value := input_v
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `pb_field_iter_t *` | Параметр исходного C-объявления. |
-| `desc` | `const pb_msgdesc_t *` | Параметр исходного C-объявления. |
-| `message` | `void *` | Параметр исходного C-объявления. |
+| `iter` | `@c.pb_field_iter_t` | — |
+| `desc` | `c.lmx_archives_nanopb_readonly_pb_msgdesc_t_d8f1fbb82a` | — |
+| `message` | `@` | — |
 
 ```c
 bool pb_field_iter_begin ( pb_field_iter_t * iter , const pb_msgdesc_t * desc , void * message )
@@ -744,10 +746,10 @@ bool pb_field_iter_begin ( pb_field_iter_t * iter , const pb_msgdesc_t * desc , 
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pb_field_iter_begin`](../document.lm2#L7320):**
 
 ```lm2
-document\binary\nanopb\pb_field_iter_begin(iter := input_iter; desc := input_desc; message := input_message)
+document\binary\nanopb\pb_field_iter_begin(input_iter input_desc input_message)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -760,11 +762,11 @@ document\binary\nanopb\pb_field_iter_begin(iter := input_iter; desc := input_des
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `pb_field_iter_t *` | Параметр исходного C-объявления. |
-| `desc` | `const pb_msgdesc_t *` | Параметр исходного C-объявления. |
-| `message` | `const void *` | Параметр исходного C-объявления. |
+| `iter` | `@c.pb_field_iter_t` | — |
+| `desc` | `c.lmx_archives_nanopb_readonly_pb_msgdesc_t_d8f1fbb82a` | — |
+| `message` | `c.lmx_archives_nanopb_readonly_void_f8941509d4` | — |
 
 ```c
 bool pb_field_iter_begin_const ( pb_field_iter_t * iter , const pb_msgdesc_t * desc , const void * message )
@@ -774,10 +776,10 @@ bool pb_field_iter_begin_const ( pb_field_iter_t * iter , const pb_msgdesc_t * d
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pb_field_iter_begin_const`](../document.lm2#L7305):**
 
 ```lm2
-document\binary\nanopb\pb_field_iter_begin_const(iter := input_iter; desc := input_desc; message := input_message)
+document\binary\nanopb\pb_field_iter_begin_const(input_iter input_desc input_message)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -790,10 +792,10 @@ document\binary\nanopb\pb_field_iter_begin_const(iter := input_iter; desc := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `pb_field_iter_t *` | Параметр исходного C-объявления. |
-| `extension` | `pb_extension_t *` | Параметр исходного C-объявления. |
+| `iter` | `@c.pb_field_iter_t` | — |
+| `extension` | `@c.pb_extension_t` | — |
 
 ```c
 bool pb_field_iter_begin_extension ( pb_field_iter_t * iter , pb_extension_t * extension )
@@ -803,10 +805,10 @@ bool pb_field_iter_begin_extension ( pb_field_iter_t * iter , pb_extension_t * e
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pb_field_iter_begin_extension`](../document.lm2#L7346):**
 
 ```lm2
-document\binary\nanopb\pb_field_iter_begin_extension(iter := input_iter; extension := input_extension)
+document\binary\nanopb\pb_field_iter_begin_extension(input_iter input_extension)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -819,10 +821,10 @@ document\binary\nanopb\pb_field_iter_begin_extension(iter := input_iter; extensi
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `pb_field_iter_t *` | Параметр исходного C-объявления. |
-| `extension` | `const pb_extension_t *` | Параметр исходного C-объявления. |
+| `iter` | `@c.pb_field_iter_t` | — |
+| `extension` | `c.lmx_archives_nanopb_readonly_pb_extension_t_375e4a3fc1` | — |
 
 ```c
 bool pb_field_iter_begin_extension_const ( pb_field_iter_t * iter , const pb_extension_t * extension )
@@ -830,10 +832,10 @@ bool pb_field_iter_begin_extension_const ( pb_field_iter_t * iter , const pb_ext
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pb_field_iter_begin_extension_const`](../document.lm2#L7289):**
 
 ```lm2
-document\binary\nanopb\pb_field_iter_begin_extension_const(iter := input_iter; extension := input_extension)
+document\binary\nanopb\pb_field_iter_begin_extension_const(input_iter input_extension)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -848,10 +850,10 @@ document\binary\nanopb\pb_field_iter_begin_extension_const(iter := input_iter; e
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `pb_field_iter_t *` | Параметр исходного C-объявления. |
-| `tag` | `uint32_t` | Параметр исходного C-объявления. |
+| `iter` | `@c.pb_field_iter_t` | — |
+| `tag` | `c.uint32_t` | — |
 
 ```c
 bool pb_field_iter_find ( pb_field_iter_t * iter , uint32_t tag )
@@ -861,10 +863,10 @@ bool pb_field_iter_find ( pb_field_iter_t * iter , uint32_t tag )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pb_field_iter_find`](../document.lm2#L7333):**
 
 ```lm2
-document\binary\nanopb\pb_field_iter_find(iter := input_iter; tag := input_tag)
+document\binary\nanopb\pb_field_iter_find(input_iter input_tag)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -877,9 +879,9 @@ document\binary\nanopb\pb_field_iter_find(iter := input_iter; tag := input_tag)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `pb_field_iter_t *` | Параметр исходного C-объявления. |
+| `iter` | `@c.pb_field_iter_t` | — |
 
 ```c
 bool pb_field_iter_find_extension ( pb_field_iter_t * iter )
@@ -889,10 +891,10 @@ bool pb_field_iter_find_extension ( pb_field_iter_t * iter )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pb_field_iter_find_extension`](../document.lm2#L7716):**
 
 ```lm2
-document\binary\nanopb\pb_field_iter_find_extension(iter := input_iter)
+document\binary\nanopb\pb_field_iter_find_extension(input_iter)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -905,9 +907,9 @@ document\binary\nanopb\pb_field_iter_find_extension(iter := input_iter)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `pb_field_iter_t *` | Параметр исходного C-объявления. |
+| `iter` | `@c.pb_field_iter_t` | — |
 
 ```c
 bool pb_field_iter_next ( pb_field_iter_t * iter )
@@ -917,10 +919,10 @@ bool pb_field_iter_next ( pb_field_iter_t * iter )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pb_field_iter_next`](../document.lm2#L7722):**
 
 ```lm2
-document\binary\nanopb\pb_field_iter_next(iter := input_iter)
+document\binary\nanopb\pb_field_iter_next(input_iter)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -933,11 +935,11 @@ document\binary\nanopb\pb_field_iter_next(iter := input_iter)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `size` | `size_t *` | Параметр исходного C-объявления. |
-| `fields` | `const pb_msgdesc_t *` | Параметр исходного C-объявления. |
-| `src_struct` | `const void *` | Параметр исходного C-объявления. |
+| `size` | `@size_t` | — |
+| `fields` | `c.lmx_archives_nanopb_readonly_pb_msgdesc_t_d8f1fbb82a` | — |
+| `src_struct` | `c.lmx_archives_nanopb_readonly_void_f8941509d4` | — |
 
 ```c
 bool pb_get_encoded_size ( size_t * size , const pb_msgdesc_t * fields , const void * src_struct )
@@ -947,10 +949,10 @@ bool pb_get_encoded_size ( size_t * size , const pb_msgdesc_t * fields , const v
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pb_get_encoded_size`](../document.lm2#L7704):**
 
 ```lm2
-document\binary\nanopb\pb_get_encoded_size(size := input_size; fields := input_fields; src_struct := input_src_struct)
+document\binary\nanopb\pb_get_encoded_size(input_size input_fields input_src_struct)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -963,10 +965,10 @@ document\binary\nanopb\pb_get_encoded_size(size := input_size; fields := input_f
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `const pb_byte_t *` | Параметр исходного C-объявления. |
-| `msglen` | `size_t` | Параметр исходного C-объявления. |
+| `buf` | `c.lmx_archives_nanopb_readonly_pb_byte_t_b84d97abda` | — |
+| `msglen` | `size_t` | — |
 
 ```c
 pb_istream_t pb_istream_from_buffer ( const pb_byte_t * buf , size_t msglen )
@@ -981,10 +983,10 @@ msglen должна быть фактической длиной сообщен�
 
 **Native result:** `pb_istream_t`.
 
-**Форма вызова:**
+**Форма вызова [`pb_istream_from_buffer`](../document.lm2#L7249):**
 
 ```lm2
-document\binary\nanopb\pb_istream_from_buffer(buf := input_buf; msglen := input_msglen)
+document\binary\nanopb\pb_istream_from_buffer(input_buf input_msglen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -997,10 +999,10 @@ document\binary\nanopb\pb_istream_from_buffer(buf := input_buf; msglen := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `pb_istream_t *` | Параметр исходного C-объявления. |
-| `substream` | `pb_istream_t *` | Параметр исходного C-объявления. |
+| `stream` | `@c.pb_istream_t` | — |
+| `substream` | `@c.pb_istream_t` | — |
 
 ```c
 bool pb_make_string_substream ( pb_istream_t * stream , pb_istream_t * substream )
@@ -1013,10 +1015,10 @@ bool pb_make_string_substream ( pb_istream_t * stream , pb_istream_t * substream
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pb_make_string_substream`](../document.lm2#L7741):**
 
 ```lm2
-document\binary\nanopb\pb_make_string_substream(stream := input_stream; substream := input_substream)
+document\binary\nanopb\pb_make_string_substream(input_stream input_substream)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1029,10 +1031,10 @@ document\binary\nanopb\pb_make_string_substream(stream := input_stream; substrea
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `pb_byte_t *` | Параметр исходного C-объявления. |
-| `bufsize` | `size_t` | Параметр исходного C-объявления. |
+| `buf` | `@c.pb_byte_t` | — |
+| `bufsize` | `size_t` | — |
 
 ```c
 pb_ostream_t pb_ostream_from_buffer ( pb_byte_t * buf , size_t bufsize )
@@ -1045,10 +1047,10 @@ pb_ostream_t pb_ostream_from_buffer ( pb_byte_t * buf , size_t bufsize )
 
 **Native result:** `pb_ostream_t`.
 
-**Форма вызова:**
+**Форма вызова [`pb_ostream_from_buffer`](../document.lm2#L7277):**
 
 ```lm2
-document\binary\nanopb\pb_ostream_from_buffer(buf := input_buf; bufsize := input_bufsize)
+document\binary\nanopb\pb_ostream_from_buffer(input_buf input_bufsize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1061,11 +1063,11 @@ document\binary\nanopb\pb_ostream_from_buffer(buf := input_buf; bufsize := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `pb_istream_t *` | Параметр исходного C-объявления. |
-| `buf` | `pb_byte_t *` | Параметр исходного C-объявления. |
-| `count` | `size_t` | Параметр исходного C-объявления. |
+| `stream` | `@c.pb_istream_t` | — |
+| `buf` | `@c.pb_byte_t` | — |
+| `count` | `size_t` | — |
 
 ```c
 bool pb_read ( pb_istream_t * stream , pb_byte_t * buf , size_t count )
@@ -1075,10 +1077,10 @@ function для чтения из pb_istream_t. Вы можете использ
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pb_read`](../document.lm2#L7455):**
 
 ```lm2
-document\binary\nanopb\pb_read(stream := input_stream; buf := input_buf; count := input_count)
+document\binary\nanopb\pb_read(input_stream input_buf input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1091,10 +1093,10 @@ document\binary\nanopb\pb_read(stream := input_stream; buf := input_buf; count :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fields` | `const pb_msgdesc_t *` | Параметр исходного C-объявления. |
-| `dest_struct` | `void *` | Параметр исходного C-объявления. |
+| `fields` | `c.lmx_archives_nanopb_readonly_pb_msgdesc_t_d8f1fbb82a` | — |
+| `dest_struct` | `@` | — |
 
 ```c
 void pb_release ( const pb_msgdesc_t * fields , void * dest_struct )
@@ -1104,10 +1106,10 @@ void pb_release ( const pb_msgdesc_t * fields , void * dest_struct )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pb_release`](../document.lm2#L7263):**
 
 ```lm2
-document\binary\nanopb\pb_release(fields := input_fields; dest_struct := input_dest_struct)
+document\binary\nanopb\pb_release(input_fields input_dest_struct)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1120,10 +1122,10 @@ document\binary\nanopb\pb_release(fields := input_fields; dest_struct := input_d
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `pb_istream_t *` | Параметр исходного C-объявления. |
-| `wire_type` | `pb_wire_type_t` | Параметр исходного C-объявления. |
+| `stream` | `@c.pb_istream_t` | — |
+| `wire_type` | `c.pb_wire_type_t` | — |
 
 ```c
 bool pb_skip_field ( pb_istream_t * stream , pb_wire_type_t wire_type )
@@ -1133,10 +1135,10 @@ bool pb_skip_field ( pb_istream_t * stream , pb_wire_type_t wire_type )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pb_skip_field`](../document.lm2#L7393):**
 
 ```lm2
-document\binary\nanopb\pb_skip_field(stream := input_stream; wire_type := input_wire_type)
+document\binary\nanopb\pb_skip_field(input_stream input_wire_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1149,9 +1151,9 @@ document\binary\nanopb\pb_skip_field(stream := input_stream; wire_type := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const char *` | Параметр исходного C-объявления. |
+| `s` | `c.lmx_archives_nanopb_readonly_char_bbac1b6a05` | — |
 
 ```c
 bool pb_validate_utf8 ( const char * s )
@@ -1161,10 +1163,10 @@ bool pb_validate_utf8 ( const char * s )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pb_validate_utf8`](../document.lm2#L7236):**
 
 ```lm2
-document\binary\nanopb\pb_validate_utf8(s := input_s)
+document\binary\nanopb\pb_validate_utf8(input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1177,11 +1179,11 @@ document\binary\nanopb\pb_validate_utf8(s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `pb_ostream_t *` | Параметр исходного C-объявления. |
-| `buf` | `const pb_byte_t *` | Параметр исходного C-объявления. |
-| `count` | `size_t` | Параметр исходного C-объявления. |
+| `stream` | `@c.pb_ostream_t` | — |
+| `buf` | `c.lmx_archives_nanopb_readonly_pb_byte_t_b84d97abda` | — |
+| `count` | `size_t` | — |
 
 ```c
 bool pb_write ( pb_ostream_t * stream , const pb_byte_t * buf , size_t count )
@@ -1191,10 +1193,10 @@ function для записи в stream pb_ostream_t. Вы можете испо�
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pb_write`](../document.lm2#L7555):**
 
 ```lm2
-document\binary\nanopb\pb_write(stream := input_stream; buf := input_buf; count := input_count)
+document\binary\nanopb\pb_write(input_stream input_buf input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

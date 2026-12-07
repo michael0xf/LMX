@@ -39,10 +39,10 @@
 
   **Результат:** 1, если buffer равны, 0 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_crypto_equals`](../../docs/core_catalog/bindings/crypto.lm2#L80):**
 
   ```lm2
-  crypto\apr_util\crypto_equals(buf1 := input_buf1; buf2 := input_buf2; size := input_size)
+  crypto\apr_util\crypto_equals(input_buf1 input_buf2 input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -53,10 +53,10 @@
 
 - [`crypto\crypto_verify16`](../../docs/core_catalog/bindings/crypto.lm2#L23403)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_verify16`](../../docs/core_catalog/bindings/crypto.lm2#L23403):**
 
   ```lm2
-  crypto\monocypher\crypto_verify16(a := input_a; b := input_b)
+  crypto\monocypher\crypto_verify16(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -67,10 +67,10 @@
 
 - [`crypto\crypto_verify32`](../../docs/core_catalog/bindings/crypto.lm2#L23415)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_verify32`](../../docs/core_catalog/bindings/crypto.lm2#L23415):**
 
   ```lm2
-  crypto\monocypher\crypto_verify32(a := input_a; b := input_b)
+  crypto\monocypher\crypto_verify32(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -81,10 +81,10 @@
 
 - [`crypto\crypto_verify64`](../../docs/core_catalog/bindings/crypto.lm2#L23427)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_verify64`](../../docs/core_catalog/bindings/crypto.lm2#L23427):**
 
   ```lm2
-  crypto\monocypher\crypto_verify64(a := input_a; b := input_b)
+  crypto\monocypher\crypto_verify64(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -95,10 +95,10 @@
 
 - [`crypto\crypto_verify_16`](../../docs/core_catalog/bindings/crypto.lm2#L1787)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_verify_16`](../../docs/core_catalog/bindings/crypto.lm2#L1787):**
 
   ```lm2
-  crypto\libsodium\crypto_verify_16(x := input_x; y := input_y)
+  crypto\libsodium\crypto_verify_16(input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -109,7 +109,7 @@
 
 - [`crypto\crypto_verify_16_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7796)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_verify_16_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7796):**
 
   ```lm2
   crypto\libsodium\crypto_verify_16_bytes()
@@ -123,10 +123,10 @@
 
 - [`crypto\crypto_verify_32`](../../docs/core_catalog/bindings/crypto.lm2#L1793)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_verify_32`](../../docs/core_catalog/bindings/crypto.lm2#L1793):**
 
   ```lm2
-  crypto\libsodium\crypto_verify_32(x := input_x; y := input_y)
+  crypto\libsodium\crypto_verify_32(input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -137,7 +137,7 @@
 
 - [`crypto\crypto_verify_32_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7801)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_verify_32_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7801):**
 
   ```lm2
   crypto\libsodium\crypto_verify_32_bytes()
@@ -151,10 +151,10 @@
 
 - [`crypto\crypto_verify_64`](../../docs/core_catalog/bindings/crypto.lm2#L1799)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_verify_64`](../../docs/core_catalog/bindings/crypto.lm2#L1799):**
 
   ```lm2
-  crypto\libsodium\crypto_verify_64(x := input_x; y := input_y)
+  crypto\libsodium\crypto_verify_64(input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -165,7 +165,7 @@
 
 - [`crypto\crypto_verify_64_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7806)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_verify_64_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7806):**
 
   ```lm2
   crypto\libsodium\crypto_verify_64_bytes()
@@ -179,10 +179,10 @@
 
 - [`crypto\crypto_wipe`](../../docs/core_catalog/bindings/crypto.lm2#L23772)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_wipe`](../../docs/core_catalog/bindings/crypto.lm2#L23772):**
 
   ```lm2
-  crypto\monocypher\crypto_wipe(secret := input_secret; size := input_size)
+  crypto\monocypher\crypto_wipe(input_secret input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -195,10 +195,10 @@
 
   Для size_t
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_calloc`](../../docs/core_catalog/bindings/crypto.lm2#L21953):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_calloc(n := input_n; size := input_size)
+  crypto\mbedtls\mbedtls_calloc(input_n input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -213,10 +213,10 @@
 
   **Результат:** Ноль, если содержимое двух buffer одинаковое, в противном случае ненулевое значение.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ct_memcmp`](../../docs/core_catalog/bindings/crypto.lm2#L12119):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ct_memcmp(a := input_a; b := input_b; n := input_n)
+  crypto\mbedtls\mbedtls_ct_memcmp(input_a input_b input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -229,10 +229,10 @@
 
   Получите количество выделенных/свободных на данный момент.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_memory_buffer_alloc_count_get`](../../docs/core_catalog/bindings/crypto.lm2#L21916):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_memory_buffer_alloc_count_get(alloc_count := input_alloc_count; free_count := input_free_count)
+  crypto\mbedtls\mbedtls_memory_buffer_alloc_count_get(input_alloc_count input_free_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -245,10 +245,10 @@
 
   Получить текущее использование heap
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_memory_buffer_alloc_cur_get`](../../docs/core_catalog/bindings/crypto.lm2#L21928):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_memory_buffer_alloc_cur_get(cur_used := input_cur_used; cur_blocks := input_cur_blocks)
+  crypto\mbedtls\mbedtls_memory_buffer_alloc_cur_get(input_cur_used input_cur_blocks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -261,10 +261,10 @@
 
   Инициализировать использование memory allocator на основе stack. allocator на основе stack осуществляет управление memory внутри представленного buffer и не вызывает calloc() и free(). Он устанавливает глобальные pointer mbedtls_calloc() и mbedtls_free() на свои собственные function. (При условии, что mbedtls_calloc() и mbedtls_free() являются thread-safe, если MBEDTLS_THREADING_C определен)
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_memory_buffer_alloc_init`](../../docs/core_catalog/bindings/crypto.lm2#L12178):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_memory_buffer_alloc_init(buf := input_buf; len := input_len)
+  crypto\mbedtls\mbedtls_memory_buffer_alloc_init(input_buf input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -277,10 +277,10 @@
 
   Получить пиковое использование heap на данный момент
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_memory_buffer_alloc_max_get`](../../docs/core_catalog/bindings/crypto.lm2#L21940):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_memory_buffer_alloc_max_get(max_used := input_max_used; max_blocks := input_max_blocks)
+  crypto\mbedtls\mbedtls_memory_buffer_alloc_max_get(input_max_used input_max_blocks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -293,7 +293,7 @@
 
   Сбросить пиковую статистику
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_memory_buffer_alloc_max_reset`](../../docs/core_catalog/bindings/crypto.lm2#L20823):**
 
   ```lm2
   crypto\mbedtls\mbedtls_memory_buffer_alloc_max_reset()
@@ -311,10 +311,10 @@
 
   **Результат:** 0 в случае успеха или 1, если тест не пройден.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_memory_buffer_alloc_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10210):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_memory_buffer_alloc_self_test(verbose := input_verbose)
+  crypto\mbedtls\mbedtls_memory_buffer_alloc_self_test(input_verbose)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -327,7 +327,7 @@
 
   Распечатка состояния выделенной memory (в первую очередь для использования после того, как программа должна была освободить всю memory). Распечатывает список «все еще выделенных» блоков и трассировку их stack, если определен MBEDTLS_MEMORY_BACKTRACE.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_memory_buffer_alloc_status`](../../docs/core_catalog/bindings/crypto.lm2#L20831):**
 
   ```lm2
   crypto\mbedtls\mbedtls_memory_buffer_alloc_status()
@@ -345,7 +345,7 @@
 
   **Результат:** 0, если проверено, 1 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_memory_buffer_alloc_verify`](../../docs/core_catalog/bindings/crypto.lm2#L20799):**
 
   ```lm2
   crypto\mbedtls\mbedtls_memory_buffer_alloc_verify()
@@ -361,10 +361,10 @@
 
   Определите, когда allocator должен автоматически проверять состояние всей цепочки заголовков/метаданных. (По умолчанию: MBEDTLS_MEMORY_VERIFY_NONE)
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_memory_buffer_set_verify`](../../docs/core_catalog/bindings/crypto.lm2#L10323):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_memory_buffer_set_verify(verify := input_verify)
+  crypto\mbedtls\mbedtls_memory_buffer_set_verify(input_verify)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -397,16 +397,24 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
+  **Форма вызова [`mbedtls_platform_zeroize`](../../docs/core_catalog/bindings/crypto.lm2#L13975):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_platform_zeroize(input_buf input_len)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [platform_util.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform_util.h#L137) · [platform_util.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform_util.h#L159)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_079021f9df6cbfc2).
 
 - [`crypto\add`](../../docs/core_catalog/bindings/crypto.lm2#L3743)
 
-  **Форма вызова:**
+  **Форма вызова [`sodium_add`](../../docs/core_catalog/bindings/crypto.lm2#L3743):**
 
   ```lm2
-  crypto\libsodium\add(a := input_a; b := input_b; len := input_len)
+  crypto\libsodium\add(input_a input_b input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -419,10 +427,10 @@
 
   sodium_compare() возвращает -1, если b1_ < b2_, 1 , если b1_ > b2_  и 0, если b1_ == b2_ . Он подходит для лексикографических сравнений или для сравнения одноразовых номеров и счетчиков, хранящихся в format с прямым порядком байтов. Однако он медленнее, чем sodium_memcmp().
 
-  **Форма вызова:**
+  **Форма вызова [`sodium_compare`](../../docs/core_catalog/bindings/crypto.lm2#L2531):**
 
   ```lm2
-  crypto\libsodium\compare(b1_ := input_b1_; b2_ := input_b2_; len := input_len)
+  crypto\libsodium\compare(input_b1_ input_b2_ input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -433,10 +441,10 @@
 
 - [`crypto\increment`](../../docs/core_catalog/bindings/crypto.lm2#L4264)
 
-  **Форма вызова:**
+  **Форма вызова [`sodium_increment`](../../docs/core_catalog/bindings/crypto.lm2#L4264):**
 
   ```lm2
-  crypto\libsodium\increment(n := input_n; nlen := input_nlen)
+  crypto\libsodium\increment(input_n input_nlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -447,10 +455,10 @@
 
 - [`crypto\is_zero`](../../docs/core_catalog/bindings/crypto.lm2#L2543)
 
-  **Форма вызова:**
+  **Форма вызова [`sodium_is_zero`](../../docs/core_catalog/bindings/crypto.lm2#L2543):**
 
   ```lm2
-  crypto\libsodium\is_zero(n := input_n; nlen := input_nlen)
+  crypto\libsodium\is_zero(input_n input_nlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -463,10 +471,10 @@
 
   предупреждение: sodium_memcmp() необходимо использовать для проверки равенства двух secret key за постоянное время. Он возвращает 0, если ключи равны, и -1, если они различаются. Эта function не предназначена для лексикографических сравнений.
 
-  **Форма вызова:**
+  **Форма вызова [`sodium_memcmp`](../../docs/core_catalog/bindings/crypto.lm2#L2559):**
 
   ```lm2
-  crypto\libsodium\memcmp(b1_ := input_b1_; b2_ := input_b2_; len := input_len)
+  crypto\libsodium\memcmp(input_b1_ input_b2_ input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -477,10 +485,10 @@
 
 - [`crypto\pad`](../../docs/core_catalog/bindings/crypto.lm2#L5988)
 
-  **Форма вызова:**
+  **Форма вызова [`sodium_pad`](../../docs/core_catalog/bindings/crypto.lm2#L5988):**
 
   ```lm2
-  crypto\libsodium\pad(padded_buflen_p := input_padded_buflen_p; buf := input_buf; unpadded_buflen := input_unpadded_buflen; blocksize := input_blocksize; max_buflen := input_max_buflen)
+  crypto\libsodium\pad(input_padded_buflen_p input_buf input_unpadded_buflen input_blocksize input_max_buflen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -491,10 +499,10 @@
 
 - [`crypto\sub`](../../docs/core_catalog/bindings/crypto.lm2#L3750)
 
-  **Форма вызова:**
+  **Форма вызова [`sodium_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3750):**
 
   ```lm2
-  crypto\libsodium\sub(a := input_a; b := input_b; len := input_len)
+  crypto\libsodium\sub(input_a input_b input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -505,10 +513,10 @@
 
 - [`crypto\unpad`](../../docs/core_catalog/bindings/crypto.lm2#L5970)
 
-  **Форма вызова:**
+  **Форма вызова [`sodium_unpad`](../../docs/core_catalog/bindings/crypto.lm2#L5970):**
 
   ```lm2
-  crypto\libsodium\unpad(unpadded_buflen_p := input_unpadded_buflen_p; buf := input_buf; padded_buflen := input_padded_buflen; blocksize := input_blocksize)
+  crypto\libsodium\unpad(input_unpadded_buflen_p input_buf input_padded_buflen input_blocksize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -531,7 +539,7 @@ Examples:
         c.lmx_systems_monocypher_readonly_uint8_t_16_cf3a646962: b
         return: int
         run:
-            return: crypto\crypto_verify16(a := a; b := b)
+            return: crypto\crypto_verify16(a b)
 ```
 
 Нативные входы этого примера:
@@ -562,10 +570,10 @@ Examples:
 
   Обнулить переданный buffer так, чтобы compiler не мог удалить это обнуление при оптимизации.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_crypto_memzero`](../../docs/core_catalog/bindings/crypto.lm2#L153):**
 
   ```lm2
-  crypto\apr_util\crypto_memzero(buffer := input_buffer; size := input_size)
+  crypto\apr_util\crypto_memzero(input_buffer input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -578,10 +586,10 @@ Examples:
 
   LCOV_EXCL_STOP
 
-  **Форма вызова:**
+  **Форма вызова [`sodium_memzero`](../../docs/core_catalog/bindings/crypto.lm2#L5099):**
 
   ```lm2
-  crypto\libsodium\memzero(pnt := input_pnt; len := input_len)
+  crypto\libsodium\memzero(input_pnt input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -592,10 +600,10 @@ Examples:
 
 - [`crypto\stackzero`](../../docs/core_catalog/bindings/crypto.lm2#L1751)
 
-  **Форма вызова:**
+  **Форма вызова [`sodium_stackzero`](../../docs/core_catalog/bindings/crypto.lm2#L1751):**
 
   ```lm2
-  crypto\libsodium\stackzero(len := input_len)
+  crypto\libsodium\stackzero(input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -616,10 +624,10 @@ Examples:
 
 - [`crypto\mbedtls_free`](../../docs/core_catalog/bindings/crypto.lm2#L20864)
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_free`](../../docs/core_catalog/bindings/crypto.lm2#L20864):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_free(ptr := input_ptr)
+  crypto\mbedtls\mbedtls_free(input_ptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -632,7 +640,7 @@ Examples:
 
   Освободите mutex для обеспечения потокобезопасности и очистите оставшуюся memory.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_memory_buffer_alloc_free`](../../docs/core_catalog/bindings/crypto.lm2#L20817):**
 
   ```lm2
   crypto\mbedtls\mbedtls_memory_buffer_alloc_free()
@@ -650,10 +658,10 @@ Examples:
 
   **Результат:** `0.`
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_platform_set_calloc_free`](../../docs/core_catalog/bindings/crypto.lm2#L12836):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_set_calloc_free(calloc_func := input_calloc_func; free_func := input_free_func)
+  crypto\mbedtls\mbedtls_platform_set_calloc_free(input_calloc_func input_free_func)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -685,6 +693,14 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
+  **Форма вызова [`mbedtls_psa_crypto_free`](../../docs/core_catalog/bindings/crypto.lm2#L20837):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_psa_crypto_free()
+  ```
+
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
+
   Источник: [crypto_extra.h:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L232) · [crypto_extra.h:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L242)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_fd9ac983416ebc3d).
@@ -693,7 +709,7 @@ Examples:
 
   Бесплатные глобальные mutex.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_threading_free_alt`](../../docs/core_catalog/bindings/crypto.lm2#L20843):**
 
   ```lm2
   crypto\mbedtls\mbedtls_threading_free_alt()
@@ -707,10 +723,10 @@ Examples:
 
 - [`crypto\allocarray`](../../docs/core_catalog/bindings/crypto.lm2#L8024)
 
-  **Форма вызова:**
+  **Форма вызова [`sodium_allocarray`](../../docs/core_catalog/bindings/crypto.lm2#L8024):**
 
   ```lm2
-  crypto\libsodium\allocarray(count := input_count; size := input_size)
+  crypto\libsodium\allocarray(input_count input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -721,10 +737,10 @@ Examples:
 
 - [`crypto\free`](../../docs/core_catalog/bindings/crypto.lm2#L7881)
 
-  **Форма вызова:**
+  **Форма вызова [`sodium_free`](../../docs/core_catalog/bindings/crypto.lm2#L7881):**
 
   ```lm2
-  crypto\libsodium\free(ptr := input_ptr)
+  crypto\libsodium\free(input_ptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -737,10 +753,10 @@ Examples:
 
   предупреждение: sodium_malloc() и sodium_allocarray() не являются function распределения общего назначения.
 
-  **Форма вызова:**
+  **Форма вызова [`sodium_malloc`](../../docs/core_catalog/bindings/crypto.lm2#L1761):**
 
   ```lm2
-  crypto\libsodium\malloc(size := input_size)
+  crypto\libsodium\malloc(input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -751,10 +767,10 @@ Examples:
 
 - [`crypto\mlock`](../../docs/core_catalog/bindings/crypto.lm2#L5082)
 
-  **Форма вызова:**
+  **Форма вызова [`sodium_mlock`](../../docs/core_catalog/bindings/crypto.lm2#L5082):**
 
   ```lm2
-  crypto\libsodium\mlock(addr := input_addr; len := input_len)
+  crypto\libsodium\mlock(input_addr input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -765,10 +781,10 @@ Examples:
 
 - [`crypto\mprotect_noaccess`](../../docs/core_catalog/bindings/crypto.lm2#L7863)
 
-  **Форма вызова:**
+  **Форма вызова [`sodium_mprotect_noaccess`](../../docs/core_catalog/bindings/crypto.lm2#L7863):**
 
   ```lm2
-  crypto\libsodium\mprotect_noaccess(ptr := input_ptr)
+  crypto\libsodium\mprotect_noaccess(input_ptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -779,10 +795,10 @@ Examples:
 
 - [`crypto\mprotect_readonly`](../../docs/core_catalog/bindings/crypto.lm2#L7868)
 
-  **Форма вызова:**
+  **Форма вызова [`sodium_mprotect_readonly`](../../docs/core_catalog/bindings/crypto.lm2#L7868):**
 
   ```lm2
-  crypto\libsodium\mprotect_readonly(ptr := input_ptr)
+  crypto\libsodium\mprotect_readonly(input_ptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -793,10 +809,10 @@ Examples:
 
 - [`crypto\mprotect_readwrite`](../../docs/core_catalog/bindings/crypto.lm2#L7873)
 
-  **Форма вызова:**
+  **Форма вызова [`sodium_mprotect_readwrite`](../../docs/core_catalog/bindings/crypto.lm2#L7873):**
 
   ```lm2
-  crypto\libsodium\mprotect_readwrite(ptr := input_ptr)
+  crypto\libsodium\mprotect_readwrite(input_ptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -807,10 +823,10 @@ Examples:
 
 - [`crypto\munlock`](../../docs/core_catalog/bindings/crypto.lm2#L5088)
 
-  **Форма вызова:**
+  **Форма вызова [`sodium_munlock`](../../docs/core_catalog/bindings/crypto.lm2#L5088):**
 
   ```lm2
-  crypto\libsodium\munlock(addr := input_addr; len := input_len)
+  crypto\libsodium\munlock(input_addr input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

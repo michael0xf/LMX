@@ -4,14 +4,16 @@ Pinned source version: `snapshot aa19cbf9142c`. License: MIT.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_f581149da0d44ac4"></a>
 ## `fix16_abs`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `fix16_t` | Parameter of the source C declaration. |
+| `x` | `c.fix16_t` | — |
 
 ```c
 static inline fix16_t fix16_abs ( fix16_t x )
@@ -25,10 +27,10 @@ use the functions above.
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`fix16_abs`](../number.lm2#L11211):**
 
 ```lm2
-number\fixed\libfixmath\fix16_abs(x := input_x)
+number\fixed\libfixmath\fix16_abs(input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -41,9 +43,9 @@ Source: [fix16.h:95](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf91
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `inValue` | `fix16_t` | Parameter of the source C declaration. |
+| `inValue` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_acos ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
@@ -53,10 +55,10 @@ Returns the arccosine of the given fix16_t.
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`fix16_acos`](../number.lm2#L11139):**
 
 ```lm2
-number\fixed\libfixmath\fix16_acos(inValue := input_inValue)
+number\fixed\libfixmath\fix16_acos(input_inValue)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -69,10 +71,10 @@ Source: [fix16.h:188](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `fix16_t` | Parameter of the source C declaration. |
-| `b` | `fix16_t` | Parameter of the source C declaration. |
+| `a` | `c.fix16_t` | — |
+| `b` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_add ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
@@ -82,10 +84,10 @@ Subtraction and addition with overflow detection. The versions without overflow 
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`fix16_add`](../number.lm2#L11040):**
 
 ```lm2
-number\fixed\libfixmath\fix16_add(a := input_a; b := input_b)
+number\fixed\libfixmath\fix16_add(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -98,9 +100,9 @@ Source: [fix16.c:5](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf914
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `inValue` | `fix16_t` | Parameter of the source C declaration. |
+| `inValue` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_asin ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
@@ -110,10 +112,10 @@ Returns the arcsine of the given fix16_t.
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`fix16_asin`](../number.lm2#L11145):**
 
 ```lm2
-number\fixed\libfixmath\fix16_asin(inValue := input_inValue)
+number\fixed\libfixmath\fix16_asin(input_inValue)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -126,9 +128,9 @@ Source: [fix16.h:184](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `inValue` | `fix16_t` | Parameter of the source C declaration. |
+| `inValue` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_atan ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
@@ -138,10 +140,10 @@ Returns the arctangent of the given fix16_t.
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`fix16_atan`](../number.lm2#L11151):**
 
 ```lm2
-number\fixed\libfixmath\fix16_atan(inValue := input_inValue)
+number\fixed\libfixmath\fix16_atan(input_inValue)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -154,10 +156,10 @@ Source: [fix16.h:192](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `inY` | `fix16_t` | Parameter of the source C declaration. |
-| `inX` | `fix16_t` | Parameter of the source C declaration. |
+| `inY` | `c.fix16_t` | — |
+| `inX` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_atan2 ( fix16_t inY , fix16_t inX ) FIXMATH_FUNC_ATTRS
@@ -167,10 +169,10 @@ Returns the arctangent of inY/inX.
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`fix16_atan2`](../number.lm2#L11181):**
 
 ```lm2
-number\fixed\libfixmath\fix16_atan2(inY := input_inY; inX := input_inX)
+number\fixed\libfixmath\fix16_atan2(input_inY input_inX)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -183,9 +185,9 @@ Source: [fix16.h:196](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `fix16_t` | Parameter of the source C declaration. |
+| `x` | `c.fix16_t` | — |
 
 ```c
 static inline fix16_t fix16_ceil ( fix16_t x )
@@ -193,10 +195,10 @@ static inline fix16_t fix16_ceil ( fix16_t x )
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`fix16_ceil`](../number.lm2#L11216):**
 
 ```lm2
-number\fixed\libfixmath\fix16_ceil(x := input_x)
+number\fixed\libfixmath\fix16_ceil(input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -211,11 +213,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `fix16_t` | Parameter of the source C declaration. |
-| `lo` | `fix16_t` | Parameter of the source C declaration. |
-| `hi` | `fix16_t` | Parameter of the source C declaration. |
+| `x` | `c.fix16_t` | — |
+| `lo` | `c.fix16_t` | — |
+| `hi` | `c.fix16_t` | — |
 
 ```c
 static inline fix16_t fix16_clamp ( fix16_t x , fix16_t lo , fix16_t hi )
@@ -223,10 +225,10 @@ static inline fix16_t fix16_clamp ( fix16_t x , fix16_t lo , fix16_t hi )
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`fix16_clamp`](../number.lm2#L11252):**
 
 ```lm2
-number\fixed\libfixmath\fix16_clamp(x := input_x; lo := input_lo; hi := input_hi)
+number\fixed\libfixmath\fix16_clamp(input_x input_lo input_hi)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -241,9 +243,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `inAngle` | `fix16_t` | Parameter of the source C declaration. |
+| `inAngle` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_cos ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
@@ -253,10 +255,10 @@ Returns the cosine of the given fix16_t.
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`fix16_cos`](../number.lm2#L11078):**
 
 ```lm2
-number\fixed\libfixmath\fix16_cos(inAngle := input_inAngle)
+number\fixed\libfixmath\fix16_cos(input_inAngle)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -269,9 +271,9 @@ Source: [fix16.h:176](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `degrees` | `fix16_t` | Parameter of the source C declaration. |
+| `degrees` | `c.fix16_t` | — |
 
 ```c
 static inline fix16_t fix16_deg_to_rad ( fix16_t degrees )
@@ -279,10 +281,10 @@ static inline fix16_t fix16_deg_to_rad ( fix16_t degrees )
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`fix16_deg_to_rad`](../number.lm2#L11068):**
 
 ```lm2
-number\fixed\libfixmath\fix16_deg_to_rad(degrees := input_degrees)
+number\fixed\libfixmath\fix16_deg_to_rad(input_degrees)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -297,10 +299,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `inArg0` | `fix16_t` | Parameter of the source C declaration. |
-| `inArg1` | `fix16_t` | Parameter of the source C declaration. |
+| `inArg0` | `c.fix16_t` | — |
+| `inArg1` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_div ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
@@ -314,10 +316,10 @@ do not have hardware division.
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`fix16_div`](../number.lm2#L11108):**
 
 ```lm2
-number\fixed\libfixmath\fix16_div(inArg0 := input_inArg0; inArg1 := input_inArg1)
+number\fixed\libfixmath\fix16_div(input_inArg0 input_inArg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -330,9 +332,9 @@ Source: [fix16.c:374](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `inValue` | `fix16_t` | Parameter of the source C declaration. |
+| `inValue` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_exp ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
@@ -342,10 +344,10 @@ Returns the exponent (e^) of the given fix16_t.
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`fix16_exp`](../number.lm2#L11157):**
 
 ```lm2
-number\fixed\libfixmath\fix16_exp(inValue := input_inValue)
+number\fixed\libfixmath\fix16_exp(input_inValue)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -358,9 +360,9 @@ Source: [fix16.h:219](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `fix16_t` | Parameter of the source C declaration. |
+| `x` | `c.fix16_t` | — |
 
 ```c
 static inline fix16_t fix16_floor ( fix16_t x )
@@ -368,10 +370,10 @@ static inline fix16_t fix16_floor ( fix16_t x )
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`fix16_floor`](../number.lm2#L11221):**
 
 ```lm2
-number\fixed\libfixmath\fix16_floor(x := input_x)
+number\fixed\libfixmath\fix16_floor(input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -386,9 +388,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `double` | Parameter of the source C declaration. |
+| `a` | `double` | — |
 
 ```c
 static inline fix16_t fix16_from_dbl ( double a )
@@ -396,10 +398,10 @@ static inline fix16_t fix16_from_dbl ( double a )
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`fix16_from_dbl`](../number.lm2#L11333):**
 
 ```lm2
-number\fixed\libfixmath\fix16_from_dbl(a := input_a)
+number\fixed\libfixmath\fix16_from_dbl(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -414,9 +416,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `float` | Parameter of the source C declaration. |
+| `a` | `float` | — |
 
 ```c
 static inline fix16_t fix16_from_float ( float a )
@@ -424,10 +426,10 @@ static inline fix16_t fix16_from_float ( float a )
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`fix16_from_float`](../number.lm2#L11343):**
 
 ```lm2
-number\fixed\libfixmath\fix16_from_float(a := input_a)
+number\fixed\libfixmath\fix16_from_float(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -442,9 +444,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `int` | Parameter of the source C declaration. |
+| `a` | `int` | — |
 
 ```c
 static inline fix16_t fix16_from_int ( int a )
@@ -454,10 +456,10 @@ Conversion functions between fix16_t and float/integer. These are inlined to all
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`fix16_from_int`](../number.lm2#L11355):**
 
 ```lm2
-number\fixed\libfixmath\fix16_from_int(a := input_a)
+number\fixed\libfixmath\fix16_from_int(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -470,9 +472,9 @@ Source: [fix16.h:54](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf91
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `const char *` | Parameter of the source C declaration. |
+| `buf` | `c.lmx_numeric_extra_libfixmath_readonly_char_0d7e747b47` | — |
 
 ```c
 extern fix16_t fix16_from_str ( const char * buf )
@@ -482,10 +484,10 @@ Convert string to a fix16_t value Ignores spaces at beginning and end. Returns f
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`fix16_from_str`](../number.lm2#L11299):**
 
 ```lm2
-number\fixed\libfixmath\fix16_from_str(buf := input_buf)
+number\fixed\libfixmath\fix16_from_str(input_buf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -498,11 +500,11 @@ Source: [fix16.h:240](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `inArg0` | `fix16_t` | Parameter of the source C declaration. |
-| `inArg1` | `fix16_t` | Parameter of the source C declaration. |
-| `inFract` | `uint16_t` | Parameter of the source C declaration. |
+| `inArg0` | `c.fix16_t` | — |
+| `inArg1` | `c.fix16_t` | — |
+| `inFract` | `c.uint16_t` | — |
 
 ```c
 extern fix16_t fix16_lerp16 ( fix16_t inArg0 , fix16_t inArg1 , uint16_t inFract ) FIXMATH_FUNC_ATTRS
@@ -510,10 +512,10 @@ extern fix16_t fix16_lerp16 ( fix16_t inArg0 , fix16_t inArg1 , uint16_t inFract
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`fix16_lerp16`](../number.lm2#L11369):**
 
 ```lm2
-number\fixed\libfixmath\fix16_lerp16(inArg0 := input_inArg0; inArg1 := input_inArg1; inFract := input_inFract)
+number\fixed\libfixmath\fix16_lerp16(input_inArg0 input_inArg1 input_inFract)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -528,11 +530,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `inArg0` | `fix16_t` | Parameter of the source C declaration. |
-| `inArg1` | `fix16_t` | Parameter of the source C declaration. |
-| `inFract` | `uint32_t` | Parameter of the source C declaration. |
+| `inArg0` | `c.fix16_t` | — |
+| `inArg1` | `c.fix16_t` | — |
+| `inFract` | `c.uint32_t` | — |
 
 ```c
 extern fix16_t fix16_lerp32 ( fix16_t inArg0 , fix16_t inArg1 , uint32_t inFract ) FIXMATH_FUNC_ATTRS
@@ -540,10 +542,10 @@ extern fix16_t fix16_lerp32 ( fix16_t inArg0 , fix16_t inArg1 , uint32_t inFract
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`fix16_lerp32`](../number.lm2#L11383):**
 
 ```lm2
-number\fixed\libfixmath\fix16_lerp32(inArg0 := input_inArg0; inArg1 := input_inArg1; inFract := input_inFract)
+number\fixed\libfixmath\fix16_lerp32(input_inArg0 input_inArg1 input_inFract)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -558,11 +560,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `inArg0` | `fix16_t` | Parameter of the source C declaration. |
-| `inArg1` | `fix16_t` | Parameter of the source C declaration. |
-| `inFract` | `uint8_t` | Parameter of the source C declaration. |
+| `inArg0` | `c.fix16_t` | — |
+| `inArg1` | `c.fix16_t` | — |
+| `inFract` | `c.uint8_t` | — |
 
 ```c
 extern fix16_t fix16_lerp8 ( fix16_t inArg0 , fix16_t inArg1 , uint8_t inFract ) FIXMATH_FUNC_ATTRS
@@ -572,10 +574,10 @@ Returns the linear interpolation: (inArg0 * (1 - inFract)) + (inArg1 * inFract)
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`fix16_lerp8`](../number.lm2#L11398):**
 
 ```lm2
-number\fixed\libfixmath\fix16_lerp8(inArg0 := input_inArg0; inArg1 := input_inArg1; inFract := input_inFract)
+number\fixed\libfixmath\fix16_lerp8(input_inArg0 input_inArg1 input_inFract)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -588,9 +590,9 @@ Source: [fix16.h:160](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `inValue` | `fix16_t` | Parameter of the source C declaration. |
+| `inValue` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_log ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
@@ -600,10 +602,10 @@ Returns the natural logarithm of the given fix16_t.
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`fix16_log`](../number.lm2#L11163):**
 
 ```lm2
-number\fixed\libfixmath\fix16_log(inValue := input_inValue)
+number\fixed\libfixmath\fix16_log(input_inValue)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -616,9 +618,9 @@ Source: [fix16.h:223](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `fix16_t` | Parameter of the source C declaration. |
+| `x` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_log2 ( fix16_t x ) FIXMATH_FUNC_ATTRS
@@ -637,10 +639,10 @@ This can be used as a helper function to calculate powers with non-integer power
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`fix16_log2`](../number.lm2#L11227):**
 
 ```lm2
-number\fixed\libfixmath\fix16_log2(x := input_x)
+number\fixed\libfixmath\fix16_log2(input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -653,10 +655,10 @@ Source: [fix16_exp.c:167](https://github.com/PetteriAimonen/libfixmath/blob/aa19
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `fix16_t` | Parameter of the source C declaration. |
-| `y` | `fix16_t` | Parameter of the source C declaration. |
+| `x` | `c.fix16_t` | — |
+| `y` | `c.fix16_t` | — |
 
 ```c
 static inline fix16_t fix16_max ( fix16_t x , fix16_t y )
@@ -664,10 +666,10 @@ static inline fix16_t fix16_max ( fix16_t x , fix16_t y )
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`fix16_max`](../number.lm2#L11263):**
 
 ```lm2
-number\fixed\libfixmath\fix16_max(x := input_x; y := input_y)
+number\fixed\libfixmath\fix16_max(input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -682,10 +684,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `fix16_t` | Parameter of the source C declaration. |
-| `y` | `fix16_t` | Parameter of the source C declaration. |
+| `x` | `c.fix16_t` | — |
+| `y` | `c.fix16_t` | — |
 
 ```c
 static inline fix16_t fix16_min ( fix16_t x , fix16_t y )
@@ -693,10 +695,10 @@ static inline fix16_t fix16_min ( fix16_t x , fix16_t y )
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`fix16_min`](../number.lm2#L11269):**
 
 ```lm2
-number\fixed\libfixmath\fix16_min(x := input_x; y := input_y)
+number\fixed\libfixmath\fix16_min(input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -711,10 +713,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `fix16_t` | Parameter of the source C declaration. |
-| `y` | `fix16_t` | Parameter of the source C declaration. |
+| `x` | `c.fix16_t` | — |
+| `y` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_mod ( fix16_t x , fix16_t y ) FIXMATH_FUNC_ATTRS
@@ -724,10 +726,10 @@ Divides the first given fix16_t by the second and returns the result.
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`fix16_mod`](../number.lm2#L11276):**
 
 ```lm2
-number\fixed\libfixmath\fix16_mod(x := input_x; y := input_y)
+number\fixed\libfixmath\fix16_mod(input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -740,10 +742,10 @@ Source: [fix16.h:154](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `inArg0` | `fix16_t` | Parameter of the source C declaration. |
-| `inArg1` | `fix16_t` | Parameter of the source C declaration. |
+| `inArg0` | `c.fix16_t` | — |
+| `inArg1` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_mul ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
@@ -753,10 +755,10 @@ Multiplies the two given fix16_t's and returns the result.
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`fix16_mul`](../number.lm2#L11115):**
 
 ```lm2
-number\fixed\libfixmath\fix16_mul(inArg0 := input_inArg0; inArg1 := input_inArg1)
+number\fixed\libfixmath\fix16_mul(input_inArg0 input_inArg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -769,9 +771,9 @@ Source: [fix16.h:136](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `radians` | `fix16_t` | Parameter of the source C declaration. |
+| `radians` | `c.fix16_t` | — |
 
 ```c
 static inline fix16_t fix16_rad_to_deg ( fix16_t radians )
@@ -779,10 +781,10 @@ static inline fix16_t fix16_rad_to_deg ( fix16_t radians )
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`fix16_rad_to_deg`](../number.lm2#L11199):**
 
 ```lm2
-number\fixed\libfixmath\fix16_rad_to_deg(radians := input_radians)
+number\fixed\libfixmath\fix16_rad_to_deg(input_radians)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -797,10 +799,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `fix16_t` | Parameter of the source C declaration. |
-| `b` | `fix16_t` | Parameter of the source C declaration. |
+| `a` | `c.fix16_t` | — |
+| `b` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_sadd ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
@@ -810,10 +812,10 @@ Saturating arithmetic
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`fix16_sadd`](../number.lm2#L11047):**
 
 ```lm2
-number\fixed\libfixmath\fix16_sadd(a := input_a; b := input_b)
+number\fixed\libfixmath\fix16_sadd(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -826,10 +828,10 @@ Source: [fix16.c:39](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf91
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `inArg0` | `fix16_t` | Parameter of the source C declaration. |
-| `inArg1` | `fix16_t` | Parameter of the source C declaration. |
+| `inArg0` | `c.fix16_t` | — |
+| `inArg1` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_sdiv ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
@@ -841,10 +843,10 @@ Wrapper around fix16_div to add saturating arithmetic.
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`fix16_sdiv`](../number.lm2#L11122):**
 
 ```lm2
-number\fixed\libfixmath\fix16_sdiv(inArg0 := input_inArg0; inArg1 := input_inArg1)
+number\fixed\libfixmath\fix16_sdiv(input_inArg0 input_inArg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -857,9 +859,9 @@ Source: [fix16.c:458](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `inAngle` | `fix16_t` | Parameter of the source C declaration. |
+| `inAngle` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_sin ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
@@ -869,10 +871,10 @@ Returns the sine of the given fix16_t.
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`fix16_sin`](../number.lm2#L11084):**
 
 ```lm2
-number\fixed\libfixmath\fix16_sin(inAngle := input_inAngle)
+number\fixed\libfixmath\fix16_sin(input_inAngle)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -885,9 +887,9 @@ Source: [fix16.h:172](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `inAngle` | `fix16_t` | Parameter of the source C declaration. |
+| `inAngle` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_sin_parabola ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
@@ -897,10 +899,10 @@ Returns the sine of the given fix16_t.
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`fix16_sin_parabola`](../number.lm2#L11090):**
 
 ```lm2
-number\fixed\libfixmath\fix16_sin_parabola(inAngle := input_inAngle)
+number\fixed\libfixmath\fix16_sin_parabola(input_inAngle)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -913,9 +915,9 @@ Source: [fix16.h:168](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `fix16_t` | Parameter of the source C declaration. |
+| `x` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_slog2 ( fix16_t x ) FIXMATH_FUNC_ATTRS
@@ -927,10 +929,10 @@ This is a wrapper for fix16_log2 which implements saturation arithmetic.
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`fix16_slog2`](../number.lm2#L11233):**
 
 ```lm2
-number\fixed\libfixmath\fix16_slog2(x := input_x)
+number\fixed\libfixmath\fix16_slog2(input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -943,10 +945,10 @@ Source: [fix16_exp.c:201](https://github.com/PetteriAimonen/libfixmath/blob/aa19
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `inArg0` | `fix16_t` | Parameter of the source C declaration. |
-| `inArg1` | `fix16_t` | Parameter of the source C declaration. |
+| `inArg0` | `c.fix16_t` | — |
+| `inArg1` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_smul ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
@@ -958,10 +960,10 @@ Wrapper around fix16_mul to add saturating arithmetic.
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`fix16_smul`](../number.lm2#L11129):**
 
 ```lm2
-number\fixed\libfixmath\fix16_smul(inArg0 := input_inArg0; inArg1 := input_inArg1)
+number\fixed\libfixmath\fix16_smul(input_inArg0 input_inArg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -974,9 +976,9 @@ Source: [fix16.c:257](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `fix16_t` | Parameter of the source C declaration. |
+| `x` | `c.fix16_t` | — |
 
 ```c
 static inline fix16_t fix16_sq ( fix16_t x )
@@ -986,10 +988,10 @@ Returns the square of the given fix16_t.
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`fix16_sq`](../number.lm2#L11239):**
 
 ```lm2
-number\fixed\libfixmath\fix16_sq(x := input_x)
+number\fixed\libfixmath\fix16_sq(input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1002,9 +1004,9 @@ Source: [fix16.h:214](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `inValue` | `fix16_t` | Parameter of the source C declaration. |
+| `inValue` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_sqrt ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
@@ -1023,10 +1025,10 @@ to break it for now. It doesn't slow the code much overall.
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`fix16_sqrt`](../number.lm2#L11169):**
 
 ```lm2
-number\fixed\libfixmath\fix16_sqrt(inValue := input_inValue)
+number\fixed\libfixmath\fix16_sqrt(input_inValue)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1039,10 +1041,10 @@ Source: [fix16_sqrt.c:3](https://github.com/PetteriAimonen/libfixmath/blob/aa19c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `fix16_t` | Parameter of the source C declaration. |
-| `b` | `fix16_t` | Parameter of the source C declaration. |
+| `a` | `c.fix16_t` | — |
+| `b` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_ssub ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
@@ -1050,10 +1052,10 @@ extern fix16_t fix16_ssub ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`fix16_ssub`](../number.lm2#L11053):**
 
 ```lm2
-number\fixed\libfixmath\fix16_ssub(a := input_a; b := input_b)
+number\fixed\libfixmath\fix16_ssub(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1068,10 +1070,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `fix16_t` | Parameter of the source C declaration. |
-| `b` | `fix16_t` | Parameter of the source C declaration. |
+| `a` | `c.fix16_t` | — |
+| `b` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_sub ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
@@ -1079,10 +1081,10 @@ extern fix16_t fix16_sub ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`fix16_sub`](../number.lm2#L11059):**
 
 ```lm2
-number\fixed\libfixmath\fix16_sub(a := input_a; b := input_b)
+number\fixed\libfixmath\fix16_sub(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1097,9 +1099,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `inAngle` | `fix16_t` | Parameter of the source C declaration. |
+| `inAngle` | `c.fix16_t` | — |
 
 ```c
 extern fix16_t fix16_tan ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
@@ -1109,10 +1111,10 @@ Returns the tangent of the given fix16_t.
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`fix16_tan`](../number.lm2#L11096):**
 
 ```lm2
-number\fixed\libfixmath\fix16_tan(inAngle := input_inAngle)
+number\fixed\libfixmath\fix16_tan(input_inAngle)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1125,9 +1127,9 @@ Source: [fix16.h:180](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `fix16_t` | Parameter of the source C declaration. |
+| `a` | `c.fix16_t` | — |
 
 ```c
 static inline double fix16_to_dbl ( fix16_t a )
@@ -1135,10 +1137,10 @@ static inline double fix16_to_dbl ( fix16_t a )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`fix16_to_dbl`](../number.lm2#L11009):**
 
 ```lm2
-number\fixed\libfixmath\fix16_to_dbl(a := input_a)
+number\fixed\libfixmath\fix16_to_dbl(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1153,9 +1155,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `fix16_t` | Parameter of the source C declaration. |
+| `a` | `c.fix16_t` | — |
 
 ```c
 static inline float fix16_to_float ( fix16_t a )
@@ -1163,10 +1165,10 @@ static inline float fix16_to_float ( fix16_t a )
 
 **Native result:** `float`.
 
-**Call shape:**
+**Call shape [`fix16_to_float`](../number.lm2#L11018):**
 
 ```lm2
-number\fixed\libfixmath\fix16_to_float(a := input_a)
+number\fixed\libfixmath\fix16_to_float(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1181,9 +1183,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `fix16_t` | Parameter of the source C declaration. |
+| `a` | `c.fix16_t` | — |
 
 ```c
 static inline int fix16_to_int ( fix16_t a )
@@ -1191,10 +1193,10 @@ static inline int fix16_to_int ( fix16_t a )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`fix16_to_int`](../number.lm2#L11027):**
 
 ```lm2
-number\fixed\libfixmath\fix16_to_int(a := input_a)
+number\fixed\libfixmath\fix16_to_int(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1209,11 +1211,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `fix16_t` | Parameter of the source C declaration. |
-| `buf` | `char *` | Parameter of the source C declaration. |
-| `decimals` | `int` | Parameter of the source C declaration. |
+| `value` | `c.fix16_t` | — |
+| `buf` | `@char` | — |
+| `decimals` | `int` | — |
 
 ```c
 extern void fix16_to_str ( fix16_t value , char * buf , int decimals )
@@ -1223,10 +1225,10 @@ Convert fix16_t value to a string. Required buffer length for largest values is 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`fix16_to_str`](../number.lm2#L11412):**
 
 ```lm2
-number\fixed\libfixmath\fix16_to_str(value := input_value; buf := input_buf; decimals := input_decimals)
+number\fixed\libfixmath\fix16_to_str(input_value input_buf input_decimals)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1239,9 +1241,9 @@ Source: [fix16.h:235](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `fix16_t` | Parameter of the source C declaration. |
+| `in` | `c.fix16_t` | — |
 
 ```c
 static inline uint32_t fix_abs ( fix16_t in )
@@ -1249,10 +1251,10 @@ static inline uint32_t fix_abs ( fix16_t in )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`fix_abs`](../number.lm2#L11190):**
 
 ```lm2
-number\fixed\libfixmath\fix_abs(in := input_in)
+number\fixed\libfixmath\fix_abs(input_in)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1267,10 +1269,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `inNumerator` | `uint32_t` | the unsigned integer numerator |
-| `inDenominator` | `uint32_t` | the unsigned integer denominator |
+| `inNumerator` | `c.uint32_t` | the unsigned integer numerator |
+| `inDenominator` | `c.uint32_t` | the unsigned integer denominator |
 
 ```c
 extern fract32_t fract32_create ( uint32_t inNumerator , uint32_t inDenominator )
@@ -1280,10 +1282,10 @@ Creates a fraction using unsigned integers.
 
 **Result:** a fraction using the given numerator and denominator
 
-**Call shape:**
+**Call shape [`fract32_create`](../number.lm2#L11313):**
 
 ```lm2
-number\fixed\libfixmath\fract32_create(inNumerator := input_inNumerator; inDenominator := input_inDenominator)
+number\fixed\libfixmath\fract32_create(input_inNumerator input_inDenominator)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1296,9 +1298,9 @@ Source: [fract32.h:17](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `inFract` | `fract32_t` | Parameter of the source C declaration. |
+| `inFract` | `c.fract32_t` | — |
 
 ```c
 extern fract32_t fract32_invert ( fract32_t inFract )
@@ -1308,10 +1310,10 @@ Inverts the given fraction, swapping the numerator and the denominator.
 
 **Native result:** `fract32_t`.
 
-**Call shape:**
+**Call shape [`fract32_invert`](../number.lm2#L11287):**
 
 ```lm2
-number\fixed\libfixmath\fract32_invert(inFract := input_inFract)
+number\fixed\libfixmath\fract32_invert(input_inFract)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1324,10 +1326,10 @@ Source: [fract32.h:24](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `inVal` | `int32_t` | Parameter of the source C declaration. |
-| `inFract` | `fract32_t` | Parameter of the source C declaration. |
+| `inVal` | `c.int32_t` | — |
+| `inFract` | `c.fract32_t` | — |
 
 ```c
 extern int32_t fract32_smul ( int32_t inVal , fract32_t inFract )
@@ -1337,10 +1339,10 @@ Performs saturated (overflow-protected) multiplication with the two given fracti
 
 **Native result:** `int32_t`.
 
-**Call shape:**
+**Call shape [`fract32_smul`](../number.lm2#L11426):**
 
 ```lm2
-number\fixed\libfixmath\fract32_smul(inVal := input_inVal; inFract := input_inFract)
+number\fixed\libfixmath\fract32_smul(input_inVal input_inFract)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1353,10 +1355,10 @@ Source: [fract32.h:33](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `inVal` | `uint32_t` | Parameter of the source C declaration. |
-| `inFract` | `fract32_t` | Parameter of the source C declaration. |
+| `inVal` | `c.uint32_t` | — |
+| `inFract` | `c.fract32_t` | — |
 
 ```c
 extern uint32_t fract32_usmul ( uint32_t inVal , fract32_t inFract )
@@ -1366,10 +1368,10 @@ Performs unsigned saturated (overflow-protected) multiplication with the two giv
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`fract32_usmul`](../number.lm2#L11440):**
 
 ```lm2
-number\fixed\libfixmath\fract32_usmul(inVal := input_inVal; inFract := input_inFract)
+number\fixed\libfixmath\fract32_usmul(input_inVal input_inFract)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1382,9 +1384,9 @@ Source: [fract32.h:29](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `inVal` | `uint32_t` | Parameter of the source C declaration. |
+| `inVal` | `c.uint32_t` | — |
 
 ```c
 extern uint32_t uint32_log2 ( uint32_t inVal )
@@ -1394,10 +1396,10 @@ Performs an unsigned log-base2 on the specified unsigned integer and returns the
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`uint32_log2`](../number.lm2#L11323):**
 
 ```lm2
-number\fixed\libfixmath\uint32_log2(inVal := input_inVal)
+number\fixed\libfixmath\uint32_log2(input_inVal)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

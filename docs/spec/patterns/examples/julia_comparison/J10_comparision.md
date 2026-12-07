@@ -59,7 +59,7 @@ Example:
         while: i < length(left)
             int: score 2 * left[i] + right[i] * right[i]
             if: score >= limit
-                FxSeqPush\append(out; (score record))
+                FxSeqPush\append(out, (score record))
             i += 1
         return: out
 ```
@@ -79,7 +79,7 @@ Example:
         if: length(left) != length(right)
             throw: SequenceSize()
         @: scores fuse(2 * left + right * right)
-        return: compress(scores; scores >= limit)
+        return: compress(scores, scores >= limit)
 ```
 
 [Полный исходник](source/lmx/J10.lm3). 228 непробельных символов; 11 непустых строк. Все объявления и Throws включены.

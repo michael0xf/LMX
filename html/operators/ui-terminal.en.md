@@ -50,10 +50,10 @@ The following methods operate on the selected family’s state and data.
 
   In a completion callback (usually from ic_complete_word()), use this function to add a completion. (the completion string is copied by isocline and do not need to be preserved or allocated).
 
-  **Call shape:**
+  **Call shape [`ic_add_completion`](../../docs/core_catalog/bindings/ui.lm2#L10415):**
 
   ```lm2
-  ui\terminal\isocline\ic_add_completion(cenv := input_cenv; completion := input_completion)
+  ui\terminal\isocline\ic_add_completion(input_cenv input_completion)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -66,10 +66,10 @@ The following methods operate on the selected family’s state and data.
 
   In a completion callback (usually from ic_complete_word()), use this function to add a completion. The `display` is used to display the completion in the completion menu, and `help` is displayed for hints for example. Both can be `NULL` for the default. (all are copied by isocline and do not need to be preserved or allocated).
 
-  **Call shape:**
+  **Call shape [`ic_add_completion_ex`](../../docs/core_catalog/bindings/ui.lm2#L10350):**
 
   ```lm2
-  ui\terminal\isocline\ic_add_completion_ex(cenv := input_cenv; completion := input_completion; display := input_display; help := input_help)
+  ui\terminal\isocline\ic_add_completion_ex(input_cenv input_completion input_display input_help)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -82,10 +82,10 @@ The following methods operate on the selected family’s state and data.
 
   Primitive completion, cannot be used with most transformers (like `ic_complete_word` and `ic_complete_qword`). When completed, `delete_before` _bytes_ are deleted before the cursor position, `delete_after` _bytes_ are deleted after the cursor, and finally `completion` is inserted. The `display` is used to display the completion in the completion menu, and `help` is displayed with hinting. Both `display` and `help` can be NULL. (all are copied by isocline and do not need to be preserved or allocated).
 
-  **Call shape:**
+  **Call shape [`ic_add_completion_prim`](../../docs/core_catalog/bindings/ui.lm2#L10291):**
 
   ```lm2
-  ui\terminal\isocline\ic_add_completion_prim(cenv := input_cenv; completion := input_completion; display := input_display; help := input_help; delete_before := input_delete_before; delete_after := input_delete_after)
+  ui\terminal\isocline\ic_add_completion_prim(input_cenv input_completion input_display input_help input_delete_before input_delete_after)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -98,10 +98,10 @@ The following methods operate on the selected family’s state and data.
 
   In a completion callback (usually from ic_complete_word()), use this function to add completions. The `completions` array should be terminated with a NULL element, and all elements are added as completions if they start with `prefix`.
 
-  **Call shape:**
+  **Call shape [`ic_add_completions`](../../docs/core_catalog/bindings/ui.lm2#L10308):**
 
   ```lm2
-  ui\terminal\isocline\ic_add_completions(cenv := input_cenv; prefix := input_prefix; completions := input_completions)
+  ui\terminal\isocline\ic_add_completions(input_cenv input_prefix input_completions)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -114,10 +114,10 @@ The following methods operate on the selected family’s state and data.
 
   Complete a filename. Complete a filename given a semi-colon separated list of root directories `roots` and semi-colon separated list of possible extensions (excluding directories). If `roots` is NULL, the current directory is the root ("."). If `extensions` is NULL, any extension will match. Each root directory should _not_ end with a directory separator. If a directory is completed, the `dir_separator` is added at the end if it is not `0`. Usually the `dir_separator` is `/` but it can be set to `\\` on Windows systems. For example: ``` /ho --> /home/ /home/.ba --> /home/.bashrc ``` (This already uses ic_complete_quoted_word() so do not call it from inside a word handler).
 
-  **Call shape:**
+  **Call shape [`ic_complete_filename`](../../docs/core_catalog/bindings/ui.lm2#L10401):**
 
   ```lm2
-  ui\terminal\isocline\ic_complete_filename(cenv := input_cenv; prefix := input_prefix; dir_separator := input_dir_separator; roots := input_roots; extensions := input_extensions)
+  ui\terminal\isocline\ic_complete_filename(input_cenv input_prefix input_dir_separator input_roots input_extensions)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -130,10 +130,10 @@ The following methods operate on the selected family’s state and data.
 
   Complete a quoted _word_. Calls the user provided function `fun` to complete while taking care of quotes and escape characters. Almost all user provided completers should use this function. The `prefix` passed to `fun` is modified to be unquoted and unescaped, and any results from `ic_add_completion` are automatically quoted and escaped again. For example, completing `hello world`, the `fun` always just completes `hel` or `hello w` to `hello world`, but depending on user input, it will complete as: ``` hel --> hello\ world hello\ w --> hello\ world hello w --> # no completion, the word is just 'w'> "hel --> "hello world" "hello w --> "hello world" ``` with proper quotes and escapes. If `is_word_char` is NULL, the default `&ic_char_is_nonseparator` is used.
 
-  **Call shape:**
+  **Call shape [`ic_complete_qword`](../../docs/core_catalog/bindings/ui.lm2#L10368):**
 
   ```lm2
-  ui\terminal\isocline\ic_complete_qword(cenv := input_cenv; prefix := input_prefix; fun := input_fun; is_word_char := input_is_word_char)
+  ui\terminal\isocline\ic_complete_qword(input_cenv input_prefix input_fun input_is_word_char)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -146,10 +146,10 @@ The following methods operate on the selected family’s state and data.
 
   Complete a _word_. Calls the user provided function `fun` to complete while taking care of quotes and escape characters. Almost all user provided completers should use this function. The `is_word_char` is a set of characters that are part of a "word". Use NULL for the default (`&ic_char_is_nonseparator`). The `escape_char` is the escaping character, usually `\` but use 0 to not have escape characters. The `quote_chars` define the quotes, use NULL for the default `"\'\""` quotes.
 
-  **Call shape:**
+  **Call shape [`ic_complete_qword_ex`](../../docs/core_catalog/bindings/ui.lm2#L10331):**
 
   ```lm2
-  ui\terminal\isocline\ic_complete_qword_ex(cenv := input_cenv; prefix := input_prefix; fun := input_fun; is_word_char := input_is_word_char; escape_char := input_escape_char; quote_chars := input_quote_chars)
+  ui\terminal\isocline\ic_complete_qword_ex(input_cenv input_prefix input_fun input_is_word_char input_escape_char input_quote_chars)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -162,10 +162,10 @@ The following methods operate on the selected family’s state and data.
 
   Complete a _word_ (i.e. _token_). Calls the user provided function `fun` to complete on the current _word_. Almost all user provided completers should use this function. If `is_word_char` is NULL, the default `&ic_char_is_nonseparator` is used. The `prefix` passed to `fun` is modified to only contain the current word, and any results from `ic_add_completion` are automatically adjusted to replace that part. For example, on the input "hello w", a the user `fun` only gets `w` and can just complete with "world" resulting in "hello world" without needing to consider `delete_before` etc.
 
-  **Call shape:**
+  **Call shape [`ic_complete_word`](../../docs/core_catalog/bindings/ui.lm2#L10380):**
 
   ```lm2
-  ui\terminal\isocline\ic_complete_word(cenv := input_cenv; prefix := input_prefix; fun := input_fun; is_word_char := input_is_word_char)
+  ui\terminal\isocline\ic_complete_word(input_cenv input_prefix input_fun input_is_word_char)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -178,10 +178,10 @@ The following methods operate on the selected family’s state and data.
 
   Get the completion argument passed to `ic_set_completer`.
 
-  **Call shape:**
+  **Call shape [`ic_completion_arg`](../../docs/core_catalog/bindings/ui.lm2#L10012):**
 
   ```lm2
-  ui\terminal\isocline\ic_completion_arg(cenv := input_cenv)
+  ui\terminal\isocline\ic_completion_arg(input_cenv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -192,7 +192,7 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\terminal\ic_completion_input`](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_2ba5b3b835203e44)
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `ic_completion_input`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [isocline.h:415](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L415)
 
@@ -202,10 +202,10 @@ The following methods operate on the selected family’s state and data.
 
   Add an entry to the history
 
-  **Call shape:**
+  **Call shape [`ic_history_add`](../../docs/core_catalog/bindings/ui.lm2#L9874):**
 
   ```lm2
-  ui\terminal\isocline\ic_history_add(entry := input_entry)
+  ui\terminal\isocline\ic_history_add(input_entry)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -218,7 +218,7 @@ The following methods operate on the selected family’s state and data.
 
   Clear the history.
 
-  **Call shape:**
+  **Call shape [`ic_history_clear`](../../docs/core_catalog/bindings/ui.lm2#L10503):**
 
   ```lm2
   ui\terminal\isocline\ic_history_clear()
@@ -234,7 +234,7 @@ The following methods operate on the selected family’s state and data.
 
   Remove the last entry in the history. The last returned input from ic_readline() is automatically added to the history; this function removes it.
 
-  **Call shape:**
+  **Call shape [`ic_history_remove_last`](../../docs/core_catalog/bindings/ui.lm2#L10510):**
 
   ```lm2
   ui\terminal\isocline\ic_history_remove_last()
@@ -250,10 +250,10 @@ The following methods operate on the selected family’s state and data.
 
   Convenience: Do any of the specified tokens match? Ensures not to match prefixes or suffixes, and returns the length of the match (in bytes). E.g. `ic_match_any_token("function",0,&ic_char_is_letter,{"fun","func",NULL})` returns 0. while `ic_match_any_token("func x",0,&ic_char_is_letter,{"fun","func",NULL})` returns 4.
 
-  **Call shape:**
+  **Call shape [`ic_match_any_token`](../../docs/core_catalog/bindings/ui.lm2#L10215):**
 
   ```lm2
-  ui\terminal\isocline\ic_match_any_token(s := input_s; pos := input_pos; is_token_char := input_is_token_char; tokens := input_tokens)
+  ui\terminal\isocline\ic_match_any_token(input_s input_pos input_is_token_char input_tokens)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -275,10 +275,10 @@ The following methods operate on the selected family’s state and data.
   next line without editing capability.
   See also `ic_set_prompt_marker`(), `ic_style_def`()
 
-  **Call shape:**
+  **Call shape [`ic_readline`](../../docs/core_catalog/bindings/ui.lm2#L9909):**
 
   ```lm2
-  ui\terminal\isocline\ic_readline(prompt_text := input_prompt_text)
+  ui\terminal\isocline\ic_readline(input_prompt_text)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -291,10 +291,10 @@ The following methods operate on the selected family’s state and data.
 
   ------------------------------------------------------------- Readline with temporary completer and highlighter -------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`ic_readline_ex`](../../docs/core_catalog/bindings/ui.lm2#L10254):**
 
   ```lm2
-  ui\terminal\isocline\ic_readline_ex(prompt_text := input_prompt_text; completer := input_completer; completer_arg := input_completer_arg; highlighter := input_highlighter; highlighter_arg := input_highlighter_arg)
+  ui\terminal\isocline\ic_readline_ex(input_prompt_text input_completer input_completer_arg input_highlighter input_highlighter_arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -317,10 +317,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Disable or enable duplicate entries in the history (disabled by default). Returns the previous setting.
 
-  **Call shape:**
+  **Call shape [`ic_enable_history_duplicates`](../../docs/core_catalog/bindings/ui.lm2#L9801):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_history_duplicates(enable := input_enable)
+  ui\terminal\isocline\ic_enable_history_duplicates(input_enable)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -333,10 +333,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Set millisecond delay before a hint is displayed. Can be zero. (500ms by default).
 
-  **Call shape:**
+  **Call shape [`ic_set_hint_delay`](../../docs/core_catalog/bindings/ui.lm2#L10023):**
 
   ```lm2
-  ui\terminal\isocline\ic_set_hint_delay(delay_ms := input_delay_ms)
+  ui\terminal\isocline\ic_set_hint_delay(input_delay_ms)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -347,10 +347,10 @@ Settings control subsequent work; a callback connects an event to an application
 
 - [`ui\terminal\ic_set_history`](../../docs/core_catalog/bindings/ui.lm2#L10072)
 
-  **Call shape:**
+  **Call shape [`ic_set_history`](../../docs/core_catalog/bindings/ui.lm2#L10072):**
 
   ```lm2
-  ui\terminal\isocline\ic_set_history(fname := input_fname; max_entries := input_max_entries)
+  ui\terminal\isocline\ic_set_history(input_fname input_max_entries)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -378,10 +378,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Disable or enable color output (enabled by default). Returns the previous setting.
 
-  **Call shape:**
+  **Call shape [`ic_enable_color`](../../docs/core_catalog/bindings/ui.lm2#L9775):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_color(enable := input_enable)
+  ui\terminal\isocline\ic_enable_color(input_enable)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -394,10 +394,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Similar to vterm_state_set_default_colors(), but also resets colours in the screen buffer(s)
 
-  **Call shape:**
+  **Call shape [`vterm_screen_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L11117):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_set_default_colors(screen := input_screen; default_fg := input_default_fg; default_bg := input_default_bg)
+  ui\terminal\libvterm\vterm_screen_set_default_colors(input_screen input_default_fg input_default_bg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -408,10 +408,10 @@ Settings control subsequent work; a callback connects an event to an application
 
 - [`ui\terminal\vterm_state_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L11205)
 
-  **Call shape:**
+  **Call shape [`vterm_state_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L11205):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_set_default_colors(state := input_state; default_fg := input_default_fg; default_bg := input_default_bg)
+  ui\terminal\libvterm\vterm_state_set_default_colors(input_state input_default_fg input_default_bg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -422,10 +422,10 @@ Settings control subsequent work; a callback connects an event to an application
 
 - [`ui\terminal\vterm_state_set_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L11282)
 
-  **Call shape:**
+  **Call shape [`vterm_state_set_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L11282):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_set_palette_color(state := input_state; index := input_index; col := input_col)
+  ui\terminal\libvterm\vterm_state_set_palette_color(input_state input_index input_col)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -444,7 +444,7 @@ No arguments. Closes the style region opened by ic_style_open and restores the p
 
   End a global style.
 
-  **Call shape:**
+  **Call shape [`ic_style_close`](../../docs/core_catalog/bindings/ui.lm2#L10516):**
 
   ```lm2
   ui\terminal\isocline\ic_style_close()
@@ -471,10 +471,10 @@ The following methods operate on the selected family’s state and data.
 
   Define or redefine a style.
 
-  **Call shape:**
+  **Call shape [`ic_style_def`](../../docs/core_catalog/bindings/ui.lm2#L9976):**
 
   ```lm2
-  ui\terminal\isocline\ic_style_def(style_name := input_style_name; fmt := input_fmt)
+  ui\terminal\isocline\ic_style_def(input_style_name input_fmt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -487,10 +487,10 @@ The following methods operate on the selected family’s state and data.
 
   Start a global style that is only reset when calling a matching ic_style_close().
 
-  **Call shape:**
+  **Call shape [`ic_style_open`](../../docs/core_catalog/bindings/ui.lm2#L9883):**
 
   ```lm2
-  ui\terminal\isocline\ic_style_open(fmt := input_fmt)
+  ui\terminal\isocline\ic_style_open(input_fmt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -503,10 +503,10 @@ The following methods operate on the selected family’s state and data.
 
   Set text attribute to ansi color palette index between 0 and 255 (or 256 for the ANSI "default" color). (auto matched to smaller palette if not supported)
 
-  **Call shape:**
+  **Call shape [`ic_term_color_ansi`](../../docs/core_catalog/bindings/ui.lm2#L10061):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_color_ansi(foreground := input_foreground; color := input_color)
+  ui\terminal\isocline\ic_term_color_ansi(input_foreground input_color)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -519,10 +519,10 @@ The following methods operate on the selected family’s state and data.
 
   Set text attribute to 24-bit RGB color (between `0x000000` and `0xFFFFFF`). (auto matched to smaller palette if not supported)
 
-  **Call shape:**
+  **Call shape [`ic_term_color_rgb`](../../docs/core_catalog/bindings/ui.lm2#L10048):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_color_rgb(foreground := input_foreground; color := input_color)
+  ui\terminal\isocline\ic_term_color_rgb(input_foreground input_color)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -535,10 +535,10 @@ The following methods operate on the selected family’s state and data.
 
   Set text attributes from a style.
 
-  **Call shape:**
+  **Call shape [`ic_term_style`](../../docs/core_catalog/bindings/ui.lm2#L9985):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_style(style := input_style)
+  ui\terminal\isocline\ic_term_style(input_style)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -551,10 +551,10 @@ The following methods operate on the selected family’s state and data.
 
   Construct a new VTermColor instance representing an indexed color with the given index.
 
-  **Call shape:**
+  **Call shape [`vterm_color_indexed`](../../docs/core_catalog/bindings/ui.lm2#L11051):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_color_indexed(col := input_col; idx := input_idx)
+  ui\terminal\libvterm\vterm_color_indexed(input_col input_idx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -567,10 +567,10 @@ The following methods operate on the selected family’s state and data.
 
   Constructs a new VTermColor instance representing the given RGB values.
 
-  **Call shape:**
+  **Call shape [`vterm_color_rgb`](../../docs/core_catalog/bindings/ui.lm2#L11067):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_color_rgb(col := input_col; red := input_red; green := input_green; blue := input_blue)
+  ui\terminal\libvterm\vterm_color_rgb(input_col input_red input_green input_blue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -583,10 +583,10 @@ The following methods operate on the selected family’s state and data.
 
   Same as vterm_state_convert_color_to_rgb(), but takes a `screen` instead of a `state` instance.
 
-  **Call shape:**
+  **Call shape [`vterm_screen_convert_color_to_rgb`](../../docs/core_catalog/bindings/ui.lm2#L10884):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_convert_color_to_rgb(screen := input_screen; col := input_col)
+  ui\terminal\libvterm\vterm_screen_convert_color_to_rgb(input_screen input_col)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -599,10 +599,10 @@ The following methods operate on the selected family’s state and data.
 
   Makes sure that the given color `col` is indeed an RGB colour. After this function returns, VTERM_COLOR_IS_RGB(col) will return true, while all other flags stored in `col->type` will have been reset.
 
-  **Call shape:**
+  **Call shape [`vterm_state_convert_color_to_rgb`](../../docs/core_catalog/bindings/ui.lm2#L10998):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_convert_color_to_rgb(state := input_state; col := input_col)
+  ui\terminal\libvterm\vterm_state_convert_color_to_rgb(input_state input_col)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -627,7 +627,7 @@ Ic_term_get_color_bits takes no arguments and returns the terminal’s supported
 
   Get the palette used by the terminal: This is usually initialized from the COLORTERM environment variable. The possible values of COLORTERM for each palette are given in parenthesis.
 
-  **Call shape:**
+  **Call shape [`ic_term_get_color_bits`](../../docs/core_catalog/bindings/ui.lm2#L10495):**
 
   ```lm2
   ui\terminal\isocline\ic_term_get_color_bits()
@@ -643,10 +643,10 @@ Ic_term_get_color_bits takes no arguments and returns the terminal’s supported
 
   Compares two colours. Returns true if the colors are equal, false otherwise.
 
-  **Call shape:**
+  **Call shape [`vterm_color_is_equal`](../../docs/core_catalog/bindings/ui.lm2#L10733):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_color_is_equal(a := input_a; b := input_b)
+  ui\terminal\libvterm\vterm_color_is_equal(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -657,10 +657,10 @@ Ic_term_get_color_bits takes no arguments and returns the terminal’s supported
 
 - [`ui\terminal\vterm_get_attr_type`](../../docs/core_catalog/bindings/ui.lm2#L10697)
 
-  **Call shape:**
+  **Call shape [`vterm_get_attr_type`](../../docs/core_catalog/bindings/ui.lm2#L10697):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_get_attr_type(attr := input_attr)
+  ui\terminal\libvterm\vterm_get_attr_type(input_attr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -671,10 +671,10 @@ Ic_term_get_color_bits takes no arguments and returns the terminal’s supported
 
 - [`ui\terminal\vterm_screen_get_attrs_extent`](../../docs/core_catalog/bindings/ui.lm2#L10900)
 
-  **Call shape:**
+  **Call shape [`vterm_screen_get_attrs_extent`](../../docs/core_catalog/bindings/ui.lm2#L10900):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_get_attrs_extent(screen := input_screen; extent := input_extent; pos := input_pos; attrs := input_attrs)
+  ui\terminal\libvterm\vterm_screen_get_attrs_extent(input_screen input_extent input_pos input_attrs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -685,10 +685,10 @@ Ic_term_get_color_bits takes no arguments and returns the terminal’s supported
 
 - [`ui\terminal\vterm_state_get_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L10985)
 
-  **Call shape:**
+  **Call shape [`vterm_state_get_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L10985):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_get_default_colors(state := input_state; default_fg := input_default_fg; default_bg := input_default_bg)
+  ui\terminal\libvterm\vterm_state_get_default_colors(input_state input_default_fg input_default_bg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -699,10 +699,10 @@ Ic_term_get_color_bits takes no arguments and returns the terminal’s supported
 
 - [`ui\terminal\vterm_state_get_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L10972)
 
-  **Call shape:**
+  **Call shape [`vterm_state_get_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L10972):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_get_palette_color(state := input_state; index := input_index; col := input_col)
+  ui\terminal\libvterm\vterm_state_get_palette_color(input_state input_index input_col)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -713,10 +713,10 @@ Ic_term_get_color_bits takes no arguments and returns the terminal’s supported
 
 - [`ui\terminal\vterm_state_get_penattr`](../../docs/core_catalog/bindings/ui.lm2#L10947)
 
-  **Call shape:**
+  **Call shape [`vterm_state_get_penattr`](../../docs/core_catalog/bindings/ui.lm2#L10947):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_get_penattr(state := input_state; attr := input_attr; val := input_val)
+  ui\terminal\libvterm\vterm_state_get_penattr(input_state input_attr input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -745,10 +745,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Convenience: character class for digits (`[0-9]`).
 
-  **Call shape:**
+  **Call shape [`ic_char_is_digit`](../../docs/core_catalog/bindings/ui.lm2#L10084):**
 
   ```lm2
-  ui\terminal\isocline\ic_char_is_digit(s := input_s; len := input_len)
+  ui\terminal\isocline\ic_char_is_digit(input_s input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -761,10 +761,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Convenience: character class for filename letters (_not in_ " \t\r\n`@$><=;|&\{\}\(\)\[\]]").
 
-  **Call shape:**
+  **Call shape [`ic_char_is_filename_letter`](../../docs/core_catalog/bindings/ui.lm2#L10091):**
 
   ```lm2
-  ui\terminal\isocline\ic_char_is_filename_letter(s := input_s; len := input_len)
+  ui\terminal\isocline\ic_char_is_filename_letter(input_s input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -777,10 +777,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Convenience: character class for hexadecimal digits (`[A-Fa-f0-9]`).
 
-  **Call shape:**
+  **Call shape [`ic_char_is_hexdigit`](../../docs/core_catalog/bindings/ui.lm2#L10098):**
 
   ```lm2
-  ui\terminal\isocline\ic_char_is_hexdigit(s := input_s; len := input_len)
+  ui\terminal\isocline\ic_char_is_hexdigit(input_s input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -793,10 +793,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Convenience: character class for identifier letters (`[A-Za-z0-9_-]` and any unicode > 0x80).
 
-  **Call shape:**
+  **Call shape [`ic_char_is_idletter`](../../docs/core_catalog/bindings/ui.lm2#L10105):**
 
   ```lm2
-  ui\terminal\isocline\ic_char_is_idletter(s := input_s; len := input_len)
+  ui\terminal\isocline\ic_char_is_idletter(input_s input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -809,10 +809,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Convenience: character class for letters (`[A-Za-z]` and any unicode > 0x80).
 
-  **Call shape:**
+  **Call shape [`ic_char_is_letter`](../../docs/core_catalog/bindings/ui.lm2#L10112):**
 
   ```lm2
-  ui\terminal\isocline\ic_char_is_letter(s := input_s; len := input_len)
+  ui\terminal\isocline\ic_char_is_letter(input_s input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -825,10 +825,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Convenience: character class for non-separators.
 
-  **Call shape:**
+  **Call shape [`ic_char_is_nonseparator`](../../docs/core_catalog/bindings/ui.lm2#L10119):**
 
   ```lm2
-  ui\terminal\isocline\ic_char_is_nonseparator(s := input_s; len := input_len)
+  ui\terminal\isocline\ic_char_is_nonseparator(input_s input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -841,10 +841,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Convenience: character class for non-whitespace `[^ \t\r\n]`.
 
-  **Call shape:**
+  **Call shape [`ic_char_is_nonwhite`](../../docs/core_catalog/bindings/ui.lm2#L10126):**
 
   ```lm2
-  ui\terminal\isocline\ic_char_is_nonwhite(s := input_s; len := input_len)
+  ui\terminal\isocline\ic_char_is_nonwhite(input_s input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -857,10 +857,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Convenience: character class for separators. (``[ \t\r\n,.;:/\\(){}\[\]]``.) This is used for word boundaries in isocline.
 
-  **Call shape:**
+  **Call shape [`ic_char_is_separator`](../../docs/core_catalog/bindings/ui.lm2#L10134):**
 
   ```lm2
-  ui\terminal\isocline\ic_char_is_separator(s := input_s; len := input_len)
+  ui\terminal\isocline\ic_char_is_separator(input_s input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -873,10 +873,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Convenience: character class for whitespace `[ \t\r\n]`.
 
-  **Call shape:**
+  **Call shape [`ic_char_is_white`](../../docs/core_catalog/bindings/ui.lm2#L10141):**
 
   ```lm2
-  ui\terminal\isocline\ic_char_is_white(s := input_s; len := input_len)
+  ui\terminal\isocline\ic_char_is_white(input_s input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -889,10 +889,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Convenience: If this is a token start, return the length. Otherwise return 0.
 
-  **Call shape:**
+  **Call shape [`ic_is_token`](../../docs/core_catalog/bindings/ui.lm2#L10177):**
 
   ```lm2
-  ui\terminal\isocline\ic_is_token(s := input_s; pos := input_pos; is_token_char := input_is_token_char)
+  ui\terminal\isocline\ic_is_token(input_s input_pos input_is_token_char)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -903,10 +903,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`ui\terminal\vterm_get_utf8`](../../docs/core_catalog/bindings/ui.lm2#L10743)
 
-  **Call shape:**
+  **Call shape [`vterm_get_utf8`](../../docs/core_catalog/bindings/ui.lm2#L10743):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_get_utf8(vt := input_vt)
+  ui\terminal\libvterm\vterm_get_utf8(input_vt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -919,10 +919,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Neither of these functions NUL-terminate the buffer
 
-  **Call shape:**
+  **Call shape [`vterm_screen_get_chars`](../../docs/core_catalog/bindings/ui.lm2#L10917):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_get_chars(screen := input_screen; chars := input_chars; len := input_len; rect := input_rect)
+  ui\terminal\libvterm\vterm_screen_get_chars(input_screen input_chars input_len input_rect)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -933,10 +933,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`ui\terminal\vterm_screen_get_text`](../../docs/core_catalog/bindings/ui.lm2#L10933)
 
-  **Call shape:**
+  **Call shape [`vterm_screen_get_text`](../../docs/core_catalog/bindings/ui.lm2#L10933):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_get_text(screen := input_screen; str := input_str; len := input_len; rect := input_rect)
+  ui\terminal\libvterm\vterm_screen_get_text(input_screen input_str input_len input_rect)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -959,7 +959,7 @@ Examples:
         c.long: len
         return: c.bool
         run:
-            return: ui\terminal\ic_char_is_digit(s := s; len := len)
+            return: ui\terminal\ic_char_is_digit(s len)
 ```
 
 Native inputs of this example:
@@ -994,10 +994,10 @@ The following methods operate on the selected family’s state and data.
 
   Convenience: Does this match the specified token? Ensures not to match prefixes or suffixes, and returns the length of the match (in bytes). E.g. `ic_match_token("function",0,&ic_char_is_letter,"fun")` returns 0. while `ic_match_token("fun x",0,&ic_char_is_letter,"fun"})` returns 3.
 
-  **Call shape:**
+  **Call shape [`ic_match_token`](../../docs/core_catalog/bindings/ui.lm2#L10196):**
 
   ```lm2
-  ui\terminal\isocline\ic_match_token(s := input_s; pos := input_pos; is_token_char := input_is_token_char; token := input_token)
+  ui\terminal\isocline\ic_match_token(input_s input_pos input_is_token_char input_token)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1010,10 +1010,10 @@ The following methods operate on the selected family’s state and data.
 
   Convenience: return the position of the next code point in a UTF-8 string `s` from postion `pos`. Returns `-1` if `pos < 0` or `pos >= strlen(s)` (or other errors).
 
-  **Call shape:**
+  **Call shape [`ic_next_char`](../../docs/core_catalog/bindings/ui.lm2#L10154):**
 
   ```lm2
-  ui\terminal\isocline\ic_next_char(s := input_s; pos := input_pos)
+  ui\terminal\isocline\ic_next_char(input_s input_pos)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1026,10 +1026,10 @@ The following methods operate on the selected family’s state and data.
 
   ------------------------------------------------------------- String helpers -------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`ic_prev_char`](../../docs/core_catalog/bindings/ui.lm2#L10162):**
 
   ```lm2
-  ui\terminal\isocline\ic_prev_char(s := input_s; pos := input_pos)
+  ui\terminal\isocline\ic_prev_char(input_s input_pos)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1040,10 +1040,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\terminal\vterm_keyboard_unichar`](../../docs/core_catalog/bindings/ui.lm2#L11348)
 
-  **Call shape:**
+  **Call shape [`vterm_keyboard_unichar`](../../docs/core_catalog/bindings/ui.lm2#L11348):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_keyboard_unichar(vt := input_vt; c := input_c; mod := input_mod)
+  ui\terminal\libvterm\vterm_keyboard_unichar(input_vt input_c input_mod)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1080,6 +1080,14 @@ Vt selects the terminal; is_utf8 enables or disables UTF-8 parsing of incoming t
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Файл с текстом/escape sequences либо stdin; binary/media fixtures не требуются.
 
+  **Call shape [`vterm_set_utf8`](../../docs/core_catalog/bindings/ui.lm2#L11359):**
+
+  ```lm2
+  ui\terminal\libvterm\vterm_set_utf8(input_vt input_is_utf8)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [vterm.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L351) · [vterm-dump.c:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libvterm/bin/vterm-dump.c#L229)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_ca8bfde612dab884).
@@ -1102,10 +1110,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\terminal\ic_print`](../../docs/core_catalog/bindings/ui.lm2#L9946)
 
-  **Call shape:**
+  **Call shape [`ic_print`](../../docs/core_catalog/bindings/ui.lm2#L9946):**
 
   ```lm2
-  ui\terminal\isocline\ic_print(s := input_s)
+  ui\terminal\isocline\ic_print(input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1118,7 +1126,7 @@ The following methods operate on the selected family’s state and data.
 
   Print formatted with bbcode markup.
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `ic_printf`:** variadic arguments require a finite typed specialization
 
   Source: [isocline.h:98](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L98) · [isocline.h:100](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L100)
 
@@ -1128,10 +1136,10 @@ The following methods operate on the selected family’s state and data.
 
   Print with bbcode markup ending with a newline.
 
-  **Call shape:**
+  **Call shape [`ic_println`](../../docs/core_catalog/bindings/ui.lm2#L9952):**
 
   ```lm2
-  ui\terminal\isocline\ic_println(s := input_s)
+  ui\terminal\isocline\ic_println(input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1144,7 +1152,7 @@ The following methods operate on the selected family’s state and data.
 
   Flush the terminal output. (happens automatically on newline characters ('\n') as well).
 
-  **Call shape:**
+  **Call shape [`ic_term_flush`](../../docs/core_catalog/bindings/ui.lm2#L10528):**
 
   ```lm2
   ui\terminal\isocline\ic_term_flush()
@@ -1160,10 +1168,10 @@ The following methods operate on the selected family’s state and data.
 
   Write a formatted string to the console.
 
-  **Call shape:**
+  **Call shape [`ic_term_vwritef`](../../docs/core_catalog/bindings/ui.lm2#L10227):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_vwritef(fmt := input_fmt; args := input_args)
+  ui\terminal\isocline\ic_term_vwritef(input_fmt input_args)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1176,10 +1184,10 @@ The following methods operate on the selected family’s state and data.
 
   Write a string to the console (and process CSI escape sequences).
 
-  **Call shape:**
+  **Call shape [`ic_term_write`](../../docs/core_catalog/bindings/ui.lm2#L9958):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_write(s := input_s)
+  ui\terminal\isocline\ic_term_write(input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1192,7 +1200,7 @@ The following methods operate on the selected family’s state and data.
 
   Write a formatted string to the console. (and process CSI escape sequences)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `ic_term_writef`:** variadic arguments require a finite typed specialization
 
   Source: [isocline.h:538](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L538) · [isocline.h:540](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L540)
 
@@ -1202,10 +1210,10 @@ The following methods operate on the selected family’s state and data.
 
   Write a string to the console and end with a newline (and process CSI escape sequences).
 
-  **Call shape:**
+  **Call shape [`ic_term_writeln`](../../docs/core_catalog/bindings/ui.lm2#L9964):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_writeln(s := input_s)
+  ui\terminal\isocline\ic_term_writeln(input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1218,10 +1226,10 @@ The following methods operate on the selected family’s state and data.
 
   Print formatted with bbcode markup.
 
-  **Call shape:**
+  **Call shape [`ic_vprintf`](../../docs/core_catalog/bindings/ui.lm2#L10234):**
 
   ```lm2
-  ui\terminal\isocline\ic_vprintf(fmt := input_fmt; args := input_args)
+  ui\terminal\isocline\ic_vprintf(input_fmt input_args)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1232,10 +1240,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\terminal\vterm_copy_cells`](../../docs/core_catalog/bindings/ui.lm2#L10826)
 
-  **Call shape:**
+  **Call shape [`vterm_copy_cells`](../../docs/core_catalog/bindings/ui.lm2#L10826):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_copy_cells(dest := input_dest; src := input_src; copycell := input_copycell; user := input_user)
+  ui\terminal\libvterm\vterm_copy_cells(input_dest input_src input_copycell input_user)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1266,6 +1274,14 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Файл с текстом/escape sequences либо stdin; binary/media fixtures не требуются.
 
+  **Call shape [`vterm_input_write`](../../docs/core_catalog/bindings/ui.lm2#L11335):**
+
+  ```lm2
+  ui\terminal\libvterm\vterm_input_write(input_vt input_bytes input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [vterm.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L353) · [vterm-dump.c:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libvterm/bin/vterm-dump.c#L236)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_1c04d5e5b12cc7e6).
@@ -1274,10 +1290,10 @@ The following methods operate on the selected family’s state and data.
 
   This too
 
-  **Call shape:**
+  **Call shape [`vterm_output_read`](../../docs/core_catalog/bindings/ui.lm2#L11430):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_output_read(vt := input_vt; buffer := input_buffer; len := input_len)
+  ui\terminal\libvterm\vterm_output_read(input_vt input_buffer input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1288,10 +1304,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\terminal\vterm_screen_flush_damage`](../../docs/core_catalog/bindings/ui.lm2#L11499)
 
-  **Call shape:**
+  **Call shape [`vterm_screen_flush_damage`](../../docs/core_catalog/bindings/ui.lm2#L11499):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_flush_damage(screen := input_screen)
+  ui\terminal\libvterm\vterm_screen_flush_damage(input_screen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1315,7 +1331,7 @@ Examples:
         size_t: len
         return: size_t
         run:
-            return: ui\terminal\vterm_input_write(vt := vt; bytes := bytes; len := len)
+            return: ui\terminal\vterm_input_write(vt bytes len)
 ```
 
 Native inputs of this example:
@@ -1355,10 +1371,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`ui\terminal\vterm_output_get_buffer_current`](../../docs/core_catalog/bindings/ui.lm2#L10752)
 
-  **Call shape:**
+  **Call shape [`vterm_output_get_buffer_current`](../../docs/core_catalog/bindings/ui.lm2#L10752):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_output_get_buffer_current(vt := input_vt)
+  ui\terminal\libvterm\vterm_output_get_buffer_current(input_vt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1369,10 +1385,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`ui\terminal\vterm_output_get_buffer_remaining`](../../docs/core_catalog/bindings/ui.lm2#L10757)
 
-  **Call shape:**
+  **Call shape [`vterm_output_get_buffer_remaining`](../../docs/core_catalog/bindings/ui.lm2#L10757):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_output_get_buffer_remaining(vt := input_vt)
+  ui\terminal\libvterm\vterm_output_get_buffer_remaining(input_vt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1385,10 +1401,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   These buffer functions only work if output callback is NOT set These are deprecated and will be removed in a later version
 
-  **Call shape:**
+  **Call shape [`vterm_output_get_buffer_size`](../../docs/core_catalog/bindings/ui.lm2#L10764):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_output_get_buffer_size(vt := input_vt)
+  ui\terminal\libvterm\vterm_output_get_buffer_size(input_vt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1401,10 +1417,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Copy internal to external representation of a screen cell
 
-  **Call shape:**
+  **Call shape [`vterm_screen_get_cell`](../../docs/core_catalog/bindings/ui.lm2#L10872):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_get_cell(screen := input_screen; pos := input_pos; cell := input_cell)
+  ui\terminal\libvterm\vterm_screen_get_cell(input_screen input_pos input_cell)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1424,10 +1440,10 @@ Settings control subsequent work; a callback connects an event to an application
 
 - [`ui\terminal\vterm_output_set_callback`](../../docs/core_catalog/bindings/ui.lm2#L11415)
 
-  **Call shape:**
+  **Call shape [`vterm_output_set_callback`](../../docs/core_catalog/bindings/ui.lm2#L11415):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_output_set_callback(vt := input_vt; func := input_func; user := input_user)
+  ui\terminal\libvterm\vterm_output_set_callback(input_vt input_func input_user)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1450,10 +1466,10 @@ The input stream is parsed into keys, events and control sequences.
 
 - [`ui\terminal\vterm_keyboard_end_paste`](../../docs/core_catalog/bindings/ui.lm2#L11471)
 
-  **Call shape:**
+  **Call shape [`vterm_keyboard_end_paste`](../../docs/core_catalog/bindings/ui.lm2#L11471):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_keyboard_end_paste(vt := input_vt)
+  ui\terminal\libvterm\vterm_keyboard_end_paste(input_vt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1464,10 +1480,10 @@ The input stream is parsed into keys, events and control sequences.
 
 - [`ui\terminal\vterm_keyboard_key`](../../docs/core_catalog/bindings/ui.lm2#L11295)
 
-  **Call shape:**
+  **Call shape [`vterm_keyboard_key`](../../docs/core_catalog/bindings/ui.lm2#L11295):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_keyboard_key(vt := input_vt; key := input_key; mod := input_mod)
+  ui\terminal\libvterm\vterm_keyboard_key(input_vt input_key input_mod)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1478,10 +1494,10 @@ The input stream is parsed into keys, events and control sequences.
 
 - [`ui\terminal\vterm_keyboard_start_paste`](../../docs/core_catalog/bindings/ui.lm2#L11476)
 
-  **Call shape:**
+  **Call shape [`vterm_keyboard_start_paste`](../../docs/core_catalog/bindings/ui.lm2#L11476):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_keyboard_start_paste(vt := input_vt)
+  ui\terminal\libvterm\vterm_keyboard_start_paste(input_vt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1492,10 +1508,10 @@ The input stream is parsed into keys, events and control sequences.
 
 - [`ui\terminal\vterm_mouse_button`](../../docs/core_catalog/bindings/ui.lm2#L11374)
 
-  **Call shape:**
+  **Call shape [`vterm_mouse_button`](../../docs/core_catalog/bindings/ui.lm2#L11374):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_mouse_button(vt := input_vt; button := input_button; pressed := input_pressed; mod := input_mod)
+  ui\terminal\libvterm\vterm_mouse_button(input_vt input_button input_pressed input_mod)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1506,10 +1522,10 @@ The input stream is parsed into keys, events and control sequences.
 
 - [`ui\terminal\vterm_mouse_move`](../../docs/core_catalog/bindings/ui.lm2#L11402)
 
-  **Call shape:**
+  **Call shape [`vterm_mouse_move`](../../docs/core_catalog/bindings/ui.lm2#L11402):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_mouse_move(vt := input_vt; row := input_row; col := input_col; mod := input_mod)
+  ui\terminal\libvterm\vterm_mouse_move(input_vt input_row input_col input_mod)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1533,10 +1549,10 @@ The cursor defines the current position; movement operations respect line or scr
 
   move a rect
 
-  **Call shape:**
+  **Call shape [`vterm_rect_move`](../../docs/core_catalog/bindings/ui.lm2#L11081):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_rect_move(rect := input_rect; row_delta := input_row_delta; col_delta := input_col_delta)
+  ui\terminal\libvterm\vterm_rect_move(input_rect input_row_delta input_col_delta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1547,10 +1563,10 @@ The cursor defines the current position; movement operations respect line or scr
 
 - [`ui\terminal\vterm_scroll_rect`](../../docs/core_catalog/bindings/ui.lm2#L10845)
 
-  **Call shape:**
+  **Call shape [`vterm_scroll_rect`](../../docs/core_catalog/bindings/ui.lm2#L10845):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_scroll_rect(rect := input_rect; downward := input_downward; rightward := input_rightward; moverect := input_moverect; eraserect := input_eraserect; user := input_user)
+  ui\terminal\libvterm\vterm_scroll_rect(input_rect input_downward input_rightward input_moverect input_eraserect input_user)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1561,10 +1577,10 @@ The cursor defines the current position; movement operations respect line or scr
 
 - [`ui\terminal\vterm_state_get_cursorpos`](../../docs/core_catalog/bindings/ui.lm2#L11009)
 
-  **Call shape:**
+  **Call shape [`vterm_state_get_cursorpos`](../../docs/core_catalog/bindings/ui.lm2#L11009):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_get_cursorpos(state := input_state; cursorpos := input_cursorpos)
+  ui\terminal\libvterm\vterm_state_get_cursorpos(input_state input_cursorpos)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1597,7 +1613,7 @@ The following methods operate on the selected family’s state and data.
 
   ------------------------------------------------------------- Interface -------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`ic_async_stop`](../../docs/core_catalog/bindings/ui.lm2#L10470):**
 
   ```lm2
   ui\terminal\isocline\ic_async_stop()
@@ -1613,10 +1629,10 @@ The following methods operate on the selected family’s state and data.
 
   Set the style of characters starting at position `pos`.
 
-  **Call shape:**
+  **Call shape [`ic_highlight`](../../docs/core_catalog/bindings/ui.lm2#L10447):**
 
   ```lm2
-  ui\terminal\isocline\ic_highlight(henv := input_henv; pos := input_pos; count := input_count; style := input_style)
+  ui\terminal\isocline\ic_highlight(input_henv input_pos input_count input_style)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1629,10 +1645,10 @@ The following methods operate on the selected family’s state and data.
 
   Experimental: Convenience function for highlighting with bbcodes. Can be called in a `ic_highlight_fun_t` callback to colorize the `input` using the the provided `formatted` input that is the styled `input` with bbcodes. The content of `formatted` without bbcode tags should match `input` exactly.
 
-  **Call shape:**
+  **Call shape [`ic_highlight_formatted`](../../docs/core_catalog/bindings/ui.lm2#L10431):**
 
   ```lm2
-  ui\terminal\isocline\ic_highlight_formatted(henv := input_henv; input := input_input; formatted := input_formatted)
+  ui\terminal\isocline\ic_highlight_formatted(input_henv input_input input_formatted)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1645,10 +1661,10 @@ The following methods operate on the selected family’s state and data.
 
   Convenience: does a string `s` starts with a given `prefix` ignoring (ascii) case?
 
-  **Call shape:**
+  **Call shape [`ic_istarts_with`](../../docs/core_catalog/bindings/ui.lm2#L9921):**
 
   ```lm2
-  ui\terminal\isocline\ic_istarts_with(s := input_s; prefix := input_prefix)
+  ui\terminal\isocline\ic_istarts_with(input_s input_prefix)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1661,10 +1677,10 @@ The following methods operate on the selected family’s state and data.
 
   Convenience: does a string `s` starts with a given `prefix` ?
 
-  **Call shape:**
+  **Call shape [`ic_starts_with`](../../docs/core_catalog/bindings/ui.lm2#L9928):**
 
   ```lm2
-  ui\terminal\isocline\ic_starts_with(s := input_s; prefix := input_prefix)
+  ui\terminal\isocline\ic_starts_with(input_s input_prefix)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1677,10 +1693,10 @@ The following methods operate on the selected family’s state and data.
 
   Do we already have enough completions and should we return if possible? (for improved latency)
 
-  **Call shape:**
+  **Call shape [`ic_stop_completing`](../../docs/core_catalog/bindings/ui.lm2#L10002):**
 
   ```lm2
-  ui\terminal\isocline\ic_stop_completing(cenv := input_cenv)
+  ui\terminal\isocline\ic_stop_completing(input_cenv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1693,10 +1709,10 @@ The following methods operate on the selected family’s state and data.
 
   Duplicate a string using the current memory allocator.
 
-  **Call shape:**
+  **Call shape [`ic_strdup`](../../docs/core_catalog/bindings/ui.lm2#L9938):**
 
   ```lm2
-  ui\terminal\isocline\ic_strdup(s := input_s)
+  ui\terminal\isocline\ic_strdup(input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1709,10 +1725,10 @@ The following methods operate on the selected family’s state and data.
 
   Set text attribute to bold.
 
-  **Call shape:**
+  **Call shape [`ic_term_bold`](../../docs/core_catalog/bindings/ui.lm2#L9831):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_bold(enable := input_enable)
+  ui\terminal\isocline\ic_term_bold(input_enable)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1725,7 +1741,7 @@ The following methods operate on the selected family’s state and data.
 
   Call this when done with the terminal functions.
 
-  **Call shape:**
+  **Call shape [`ic_term_done`](../../docs/core_catalog/bindings/ui.lm2#L10522):**
 
   ```lm2
   ui\terminal\isocline\ic_term_done()
@@ -1741,10 +1757,10 @@ The following methods operate on the selected family’s state and data.
 
   Set text attribute to italic.
 
-  **Call shape:**
+  **Call shape [`ic_term_italic`](../../docs/core_catalog/bindings/ui.lm2#L9837):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_italic(enable := input_enable)
+  ui\terminal\isocline\ic_term_italic(input_enable)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1757,10 +1773,10 @@ The following methods operate on the selected family’s state and data.
 
   Set text attribute to reverse video.
 
-  **Call shape:**
+  **Call shape [`ic_term_reverse`](../../docs/core_catalog/bindings/ui.lm2#L9843):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_reverse(enable := input_enable)
+  ui\terminal\isocline\ic_term_reverse(input_enable)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1773,10 +1789,10 @@ The following methods operate on the selected family’s state and data.
 
   Set text attribute to underline.
 
-  **Call shape:**
+  **Call shape [`ic_term_underline`](../../docs/core_catalog/bindings/ui.lm2#L9849):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_underline(enable := input_enable)
+  ui\terminal\isocline\ic_term_underline(input_enable)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1789,10 +1805,10 @@ The following methods operate on the selected family’s state and data.
 
   A handy macro for defaulting values out of builder fields
 
-  **Call shape:**
+  **Call shape [`vterm_build`](../../docs/core_catalog/bindings/ui.lm2#L10775):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_build(builder := input_builder)
+  ui\terminal\libvterm\vterm_build(input_builder)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1803,10 +1819,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\terminal\vterm_obtain_screen`](../../docs/core_catalog/bindings/ui.lm2#L11449)
 
-  **Call shape:**
+  **Call shape [`vterm_obtain_screen`](../../docs/core_catalog/bindings/ui.lm2#L11449):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_obtain_screen(vt := input_vt)
+  ui\terminal\libvterm\vterm_obtain_screen(input_vt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1817,10 +1833,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\terminal\vterm_obtain_state`](../../docs/core_catalog/bindings/ui.lm2#L11458)
 
-  **Call shape:**
+  **Call shape [`vterm_obtain_state`](../../docs/core_catalog/bindings/ui.lm2#L11458):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_obtain_state(vt := input_vt)
+  ui\terminal\libvterm\vterm_obtain_state(input_vt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1833,10 +1849,10 @@ The following methods operate on the selected family’s state and data.
 
   order points by on-screen flow order
 
-  **Call shape:**
+  **Call shape [`vterm_pos_cmp`](../../docs/core_catalog/bindings/ui.lm2#L10710):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_pos_cmp(a := input_a; b := input_b)
+  ui\terminal\libvterm\vterm_pos_cmp(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1849,10 +1865,10 @@ The following methods operate on the selected family’s state and data.
 
   true if the rect contains the point
 
-  **Call shape:**
+  **Call shape [`vterm_rect_contains`](../../docs/core_catalog/bindings/ui.lm2#L10811):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_rect_contains(r := input_r; p := input_p)
+  ui\terminal\libvterm\vterm_rect_contains(input_r input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1863,10 +1879,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\terminal\vterm_state_focus_in`](../../docs/core_catalog/bindings/ui.lm2#L11522)
 
-  **Call shape:**
+  **Call shape [`vterm_state_focus_in`](../../docs/core_catalog/bindings/ui.lm2#L11522):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_focus_in(state := input_state)
+  ui\terminal\libvterm\vterm_state_focus_in(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1877,10 +1893,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\terminal\vterm_state_focus_out`](../../docs/core_catalog/bindings/ui.lm2#L11527)
 
-  **Call shape:**
+  **Call shape [`vterm_state_focus_out`](../../docs/core_catalog/bindings/ui.lm2#L11527):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_focus_out(state := input_state)
+  ui\terminal\libvterm\vterm_state_focus_out(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1891,10 +1907,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\terminal\vterm_state_send_selection`](../../docs/core_catalog/bindings/ui.lm2#L11192)
 
-  **Call shape:**
+  **Call shape [`vterm_state_send_selection`](../../docs/core_catalog/bindings/ui.lm2#L11192):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_send_selection(state := input_state; mask := input_mask; frag := input_frag)
+  ui\terminal\libvterm\vterm_state_send_selection(input_state input_mask input_frag)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1923,10 +1939,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Disable or enable automatic tab completion after a completion to expand as far as possible if the completions are unique. (disabled by default). Returns the previous setting.
 
-  **Call shape:**
+  **Call shape [`ic_enable_auto_tab`](../../docs/core_catalog/bindings/ui.lm2#L9750):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_auto_tab(enable := input_enable)
+  ui\terminal\isocline\ic_enable_auto_tab(input_enable)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1939,10 +1955,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Disable or enable sound (enabled by default). A beep is used when tab cannot find any completion for example. Returns the previous setting.
 
-  **Call shape:**
+  **Call shape [`ic_enable_beep`](../../docs/core_catalog/bindings/ui.lm2#L9757):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_beep(enable := input_enable)
+  ui\terminal\isocline\ic_enable_beep(input_enable)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1955,10 +1971,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Enable automatic brace insertion (enabled by default).
 
-  **Call shape:**
+  **Call shape [`ic_enable_brace_insertion`](../../docs/core_catalog/bindings/ui.lm2#L9763):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_brace_insertion(enable := input_enable)
+  ui\terminal\isocline\ic_enable_brace_insertion(input_enable)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1971,10 +1987,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Enable highlighting of matching braces (and error highlight unmatched braces).`
 
-  **Call shape:**
+  **Call shape [`ic_enable_brace_matching`](../../docs/core_catalog/bindings/ui.lm2#L9769):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_brace_matching(enable := input_enable)
+  ui\terminal\isocline\ic_enable_brace_matching(input_enable)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1987,10 +2003,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Disable or enable preview of a completion selection (enabled by default) Returns the previous setting.
 
-  **Call shape:**
+  **Call shape [`ic_enable_completion_preview`](../../docs/core_catalog/bindings/ui.lm2#L9781):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_completion_preview(enable := input_enable)
+  ui\terminal\isocline\ic_enable_completion_preview(input_enable)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2003,10 +2019,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Disable or enable syntax highlighting (enabled by default). This applies regardless whether a syntax highlighter callback was set (`ic_set_highlighter`) Returns the previous setting.
 
-  **Call shape:**
+  **Call shape [`ic_enable_highlight`](../../docs/core_catalog/bindings/ui.lm2#L9788):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_highlight(enable := input_enable)
+  ui\terminal\isocline\ic_enable_highlight(input_enable)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2021,10 +2037,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** the previous setting.
 
-  **Call shape:**
+  **Call shape [`ic_enable_hint`](../../docs/core_catalog/bindings/ui.lm2#L9795):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_hint(enable := input_enable)
+  ui\terminal\isocline\ic_enable_hint(input_enable)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2039,10 +2055,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** the previous setting.
 
-  **Call shape:**
+  **Call shape [`ic_enable_inline_help`](../../docs/core_catalog/bindings/ui.lm2#L9809):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_inline_help(enable := input_enable)
+  ui\terminal\isocline\ic_enable_inline_help(input_enable)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2055,10 +2071,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Disable or enable multi-line input (enabled by default). Returns the previous setting.
 
-  **Call shape:**
+  **Call shape [`ic_enable_multiline`](../../docs/core_catalog/bindings/ui.lm2#L9815):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_multiline(enable := input_enable)
+  ui\terminal\isocline\ic_enable_multiline(input_enable)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2071,10 +2087,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Disable or enable automatic identation of continuation lines in multiline input so it aligns with the initial prompt. Returns the previous setting.
 
-  **Call shape:**
+  **Call shape [`ic_enable_multiline_indent`](../../docs/core_catalog/bindings/ui.lm2#L9822):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_multiline_indent(enable := input_enable)
+  ui\terminal\isocline\ic_enable_multiline_indent(input_enable)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2087,10 +2103,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Set the default completion handler.
 
-  **Call shape:**
+  **Call shape [`ic_set_default_completer`](../../docs/core_catalog/bindings/ui.lm2#L10267):**
 
   ```lm2
-  ui\terminal\isocline\ic_set_default_completer(completer := input_completer; arg := input_arg)
+  ui\terminal\isocline\ic_set_default_completer(input_completer input_arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2103,10 +2119,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Set a syntax highlighter. There can only be one highlight function, setting it again disables the previous one.
 
-  **Call shape:**
+  **Call shape [`ic_set_default_highlighter`](../../docs/core_catalog/bindings/ui.lm2#L10459):**
 
   ```lm2
-  ui\terminal\isocline\ic_set_default_highlighter(highlighter := input_highlighter; arg := input_arg)
+  ui\terminal\isocline\ic_set_default_highlighter(input_highlighter input_arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2119,10 +2135,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Set matching brace pairs for automatic insertion. Pass `NULL` for the default `()[]{}\"\"''`
 
-  **Call shape:**
+  **Call shape [`ic_set_insertion_braces`](../../docs/core_catalog/bindings/ui.lm2#L9859):**
 
   ```lm2
-  ui\terminal\isocline\ic_set_insertion_braces(brace_pairs := input_brace_pairs)
+  ui\terminal\isocline\ic_set_insertion_braces(input_brace_pairs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2135,10 +2151,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Set matching brace pairs. Pass `NULL` for the default `"()[]{}"`.
 
-  **Call shape:**
+  **Call shape [`ic_set_matching_braces`](../../docs/core_catalog/bindings/ui.lm2#L9865):**
 
   ```lm2
-  ui\terminal\isocline\ic_set_matching_braces(brace_pairs := input_brace_pairs)
+  ui\terminal\isocline\ic_set_matching_braces(input_brace_pairs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2149,10 +2165,10 @@ Settings control subsequent work; a callback connects an event to an application
 
 - [`ui\terminal\ic_set_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L9893)
 
-  **Call shape:**
+  **Call shape [`ic_set_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L9893):**
 
   ```lm2
-  ui\terminal\isocline\ic_set_prompt_marker(prompt_marker := input_prompt_marker; continuation_prompt_marker := input_continuation_prompt_marker)
+  ui\terminal\isocline\ic_set_prompt_marker(input_prompt_marker input_continuation_prompt_marker)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2165,10 +2181,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Set millisecond delay for reading escape sequences in order to distinguish a lone ESC from the start of a escape sequence. The defaults are 100ms and 10ms, but it may be increased if working with very slow terminals.
 
-  **Call shape:**
+  **Call shape [`ic_set_tty_esc_delay`](../../docs/core_catalog/bindings/ui.lm2#L10035):**
 
   ```lm2
-  ui\terminal\isocline\ic_set_tty_esc_delay(initial_delay_ms := input_initial_delay_ms; followup_delay_ms := input_followup_delay_ms)
+  ui\terminal\isocline\ic_set_tty_esc_delay(input_initial_delay_ms input_followup_delay_ms)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2199,6 +2215,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Файл с текстом/escape sequences либо stdin; binary/media fixtures не требуются.
 
+  **Call shape [`vterm_parser_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L11321):**
+
+  ```lm2
+  ui\terminal\libvterm\vterm_parser_set_callbacks(input_vt input_callbacks input_user)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [vterm.h:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L415) · [vterm-dump.c:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libvterm/bin/vterm-dump.c#L230)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_73924eec648e5832).
@@ -2227,6 +2251,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Файл с текстом/escape sequences либо stdin; binary/media fixtures не требуются.
 
+  **Call shape [`vterm_parser_set_emit_nul`](../../docs/core_catalog/bindings/ui.lm2#L11308):**
+
+  ```lm2
+  ui\terminal\libvterm\vterm_parser_set_emit_nul(input_vt input_emit)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [vterm.h:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L418) · [vterm.h:421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L421)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_4452c67a1ff86acb).
@@ -2235,10 +2267,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Back-compat alias for the brief time it was in 0.3-RC1
 
-  **Call shape:**
+  **Call shape [`vterm_screen_enable_altscreen`](../../docs/core_catalog/bindings/ui.lm2#L11155):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_enable_altscreen(screen := input_screen; altscreen := input_altscreen)
+  ui\terminal\libvterm\vterm_screen_enable_altscreen(input_screen input_altscreen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2249,10 +2281,10 @@ Settings control subsequent work; a callback connects an event to an application
 
 - [`ui\terminal\vterm_screen_enable_reflow`](../../docs/core_catalog/bindings/ui.lm2#L11103)
 
-  **Call shape:**
+  **Call shape [`vterm_screen_enable_reflow`](../../docs/core_catalog/bindings/ui.lm2#L11103):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_enable_reflow(screen := input_screen; reflow := input_reflow)
+  ui\terminal\libvterm\vterm_screen_enable_reflow(input_screen input_reflow)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2263,10 +2295,10 @@ Settings control subsequent work; a callback connects an event to an application
 
 - [`ui\terminal\vterm_screen_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L11130)
 
-  **Call shape:**
+  **Call shape [`vterm_screen_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L11130):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_set_callbacks(screen := input_screen; callbacks := input_callbacks; user := input_user)
+  ui\terminal\libvterm\vterm_screen_set_callbacks(input_screen input_callbacks input_user)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2277,10 +2309,10 @@ Settings control subsequent work; a callback connects an event to an application
 
 - [`ui\terminal\vterm_screen_set_damage_merge`](../../docs/core_catalog/bindings/ui.lm2#L11092)
 
-  **Call shape:**
+  **Call shape [`vterm_screen_set_damage_merge`](../../docs/core_catalog/bindings/ui.lm2#L11092):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_set_damage_merge(screen := input_screen; size := input_size)
+  ui\terminal\libvterm\vterm_screen_set_damage_merge(input_screen input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2291,10 +2323,10 @@ Settings control subsequent work; a callback connects an event to an application
 
 - [`ui\terminal\vterm_screen_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L11143)
 
-  **Call shape:**
+  **Call shape [`vterm_screen_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L11143):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_set_unrecognised_fallbacks(screen := input_screen; fallbacks := input_fallbacks; user := input_user)
+  ui\terminal\libvterm\vterm_screen_set_unrecognised_fallbacks(input_screen input_fallbacks input_user)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2305,10 +2337,10 @@ Settings control subsequent work; a callback connects an event to an application
 
 - [`ui\terminal\vterm_state_set_bold_highbright`](../../docs/core_catalog/bindings/ui.lm2#L11259)
 
-  **Call shape:**
+  **Call shape [`vterm_state_set_bold_highbright`](../../docs/core_catalog/bindings/ui.lm2#L11259):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_set_bold_highbright(state := input_state; bold_is_highbright := input_bold_is_highbright)
+  ui\terminal\libvterm\vterm_state_set_bold_highbright(input_state input_bold_is_highbright)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2319,10 +2351,10 @@ Settings control subsequent work; a callback connects an event to an application
 
 - [`ui\terminal\vterm_state_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L11235)
 
-  **Call shape:**
+  **Call shape [`vterm_state_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L11235):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_set_callbacks(state := input_state; callbacks := input_callbacks; user := input_user)
+  ui\terminal\libvterm\vterm_state_set_callbacks(input_state input_callbacks input_user)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2333,10 +2365,10 @@ Settings control subsequent work; a callback connects an event to an application
 
 - [`ui\terminal\vterm_state_set_selection_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L11222)
 
-  **Call shape:**
+  **Call shape [`vterm_state_set_selection_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L11222):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_set_selection_callbacks(state := input_state; callbacks := input_callbacks; user := input_user; buffer := input_buffer; buflen := input_buflen)
+  ui\terminal\libvterm\vterm_state_set_selection_callbacks(input_state input_callbacks input_user input_buffer input_buflen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2347,10 +2379,10 @@ Settings control subsequent work; a callback connects an event to an application
 
 - [`ui\terminal\vterm_state_set_termprop`](../../docs/core_catalog/bindings/ui.lm2#L11179)
 
-  **Call shape:**
+  **Call shape [`vterm_state_set_termprop`](../../docs/core_catalog/bindings/ui.lm2#L11179):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_set_termprop(state := input_state; prop := input_prop; val := input_val)
+  ui\terminal\libvterm\vterm_state_set_termprop(input_state input_prop input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2361,10 +2393,10 @@ Settings control subsequent work; a callback connects an event to an application
 
 - [`ui\terminal\vterm_state_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L11248)
 
-  **Call shape:**
+  **Call shape [`vterm_state_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L11248):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_set_unrecognised_fallbacks(state := input_state; fallbacks := input_fallbacks; user := input_user)
+  ui\terminal\libvterm\vterm_state_set_unrecognised_fallbacks(input_state input_fallbacks input_user)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2383,10 +2415,10 @@ P is isocline-allocated memory for ic_free. Vt is the terminal to release with v
 
   Free a potentially custom alloc'd pointer (in particular, the result returned from `ic_readline`)
 
-  **Call shape:**
+  **Call shape [`ic_free`](../../docs/core_catalog/bindings/ui.lm2#L10551):**
 
   ```lm2
-  ui\terminal\isocline\ic_free(p := input_p)
+  ui\terminal\isocline\ic_free(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2413,6 +2445,14 @@ P is isocline-allocated memory for ic_free. Vt is the terminal to release with v
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Файл с текстом/escape sequences либо stdin; binary/media fixtures не требуются.
 
+  **Call shape [`vterm_free`](../../docs/core_catalog/bindings/ui.lm2#L11466):**
+
+  ```lm2
+  ui\terminal\libvterm\vterm_free(input_vt)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [vterm.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L345) · [vterm-dump.c:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libvterm/bin/vterm-dump.c#L242)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_07121186a227ba91).
@@ -2434,7 +2474,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Get the current continuation prompt marker.
 
-  **Call shape:**
+  **Call shape [`ic_get_continuation_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L10479):**
 
   ```lm2
   ui\terminal\isocline\ic_get_continuation_prompt_marker()
@@ -2450,7 +2490,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Get the current prompt marker.
 
-  **Call shape:**
+  **Call shape [`ic_get_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L10485):**
 
   ```lm2
   ui\terminal\isocline\ic_get_prompt_marker()
@@ -2466,10 +2506,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Do we have already some completions?
 
-  **Call shape:**
+  **Call shape [`ic_has_completions`](../../docs/core_catalog/bindings/ui.lm2#L9996):**
 
   ```lm2
-  ui\terminal\isocline\ic_has_completions(cenv := input_cenv)
+  ui\terminal\isocline\ic_has_completions(input_cenv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2480,10 +2520,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`ui\terminal\vterm_check_version`](../../docs/core_catalog/bindings/ui.lm2#L10786)
 
-  **Call shape:**
+  **Call shape [`vterm_check_version`](../../docs/core_catalog/bindings/ui.lm2#L10786):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_check_version(major := input_major; minor := input_minor)
+  ui\terminal\libvterm\vterm_check_version(input_major input_minor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2494,10 +2534,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`ui\terminal\vterm_get_prop_type`](../../docs/core_catalog/bindings/ui.lm2#L10720)
 
-  **Call shape:**
+  **Call shape [`vterm_get_prop_type`](../../docs/core_catalog/bindings/ui.lm2#L10720):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_get_prop_type(prop := input_prop)
+  ui\terminal\libvterm\vterm_get_prop_type(input_prop)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2508,10 +2548,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`ui\terminal\vterm_get_size`](../../docs/core_catalog/bindings/ui.lm2#L11022)
 
-  **Call shape:**
+  **Call shape [`vterm_get_size`](../../docs/core_catalog/bindings/ui.lm2#L11022):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_get_size(vt := input_vt; rowsp := input_rowsp; colsp := input_colsp)
+  ui\terminal\libvterm\vterm_get_size(input_vt input_rowsp input_colsp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2522,10 +2562,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`ui\terminal\vterm_parser_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L11440)
 
-  **Call shape:**
+  **Call shape [`vterm_parser_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L11440):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_parser_get_cbdata(vt := input_vt)
+  ui\terminal\libvterm\vterm_parser_get_cbdata(input_vt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2536,10 +2576,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`ui\terminal\vterm_screen_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L11486)
 
-  **Call shape:**
+  **Call shape [`vterm_screen_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L11486):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_get_cbdata(screen := input_screen)
+  ui\terminal\libvterm\vterm_screen_get_cbdata(input_screen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2550,10 +2590,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`ui\terminal\vterm_screen_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L11491)
 
-  **Call shape:**
+  **Call shape [`vterm_screen_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L11491):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_get_unrecognised_fbdata(screen := input_screen)
+  ui\terminal\libvterm\vterm_screen_get_unrecognised_fbdata(input_screen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2564,10 +2604,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`ui\terminal\vterm_screen_is_eol`](../../docs/core_catalog/bindings/ui.lm2#L10857)
 
-  **Call shape:**
+  **Call shape [`vterm_screen_is_eol`](../../docs/core_catalog/bindings/ui.lm2#L10857):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_is_eol(screen := input_screen; pos := input_pos)
+  ui\terminal\libvterm\vterm_screen_is_eol(input_screen input_pos)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2578,10 +2618,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`ui\terminal\vterm_set_size`](../../docs/core_catalog/bindings/ui.lm2#L11387)
 
-  **Call shape:**
+  **Call shape [`vterm_set_size`](../../docs/core_catalog/bindings/ui.lm2#L11387):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_set_size(vt := input_vt; rows := input_rows; cols := input_cols)
+  ui\terminal\libvterm\vterm_set_size(input_vt input_rows input_cols)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2592,10 +2632,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`ui\terminal\vterm_state_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L11509)
 
-  **Call shape:**
+  **Call shape [`vterm_state_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L11509):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_get_cbdata(state := input_state)
+  ui\terminal\libvterm\vterm_state_get_cbdata(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2606,10 +2646,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`ui\terminal\vterm_state_get_lineinfo`](../../docs/core_catalog/bindings/ui.lm2#L10959)
 
-  **Call shape:**
+  **Call shape [`vterm_state_get_lineinfo`](../../docs/core_catalog/bindings/ui.lm2#L10959):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_get_lineinfo(state := input_state; row := input_row)
+  ui\terminal\libvterm\vterm_state_get_lineinfo(input_state input_row)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2620,10 +2660,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`ui\terminal\vterm_state_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L11514)
 
-  **Call shape:**
+  **Call shape [`vterm_state_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L11514):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_get_unrecognised_fbdata(state := input_state)
+  ui\terminal\libvterm\vterm_state_get_unrecognised_fbdata(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2649,7 +2689,7 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
 
   Initialize with custom allocation functions. This must be called as the first function in a program!
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `ic_init_custom_alloc`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [isocline.h:608](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L608) · [isocline.h:610](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L610)
 
@@ -2659,10 +2699,10 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
 
   Allocate using the current memory allocator.
 
-  **Call shape:**
+  **Call shape [`ic_malloc`](../../docs/core_catalog/bindings/ui.lm2#L10562):**
 
   ```lm2
-  ui\terminal\isocline\ic_malloc(sz := input_sz)
+  ui\terminal\isocline\ic_malloc(input_sz)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2675,7 +2715,7 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
 
   ------------------------------------------------------------- Terminal -------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`ic_term_init`](../../docs/core_catalog/bindings/ui.lm2#L10535):**
 
   ```lm2
   ui\terminal\isocline\ic_term_init()
@@ -2691,7 +2731,7 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
 
   Reset the text attributes.
 
-  **Call shape:**
+  **Call shape [`ic_term_reset`](../../docs/core_catalog/bindings/ui.lm2#L10541):**
 
   ```lm2
   ui\terminal\isocline\ic_term_reset()
@@ -2727,6 +2767,14 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Файл с текстом/escape sequences либо stdin; binary/media fixtures не требуются.
 
+  **Call shape [`vterm_new`](../../docs/core_catalog/bindings/ui.lm2#L10798):**
+
+  ```lm2
+  ui\terminal\libvterm\vterm_new(input_rows input_cols)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [vterm.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L340) · [vterm.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L341)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_89640449f9e1bbb3).
@@ -2735,10 +2783,10 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
 
   This shortcuts are generally discouraged in favour of just using vterm_build()
 
-  **Call shape:**
+  **Call shape [`vterm_new_with_allocator`](../../docs/core_catalog/bindings/ui.lm2#L11039):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_new_with_allocator(rows := input_rows; cols := input_cols; funcs := input_funcs; allocdata := input_allocdata)
+  ui\terminal\libvterm\vterm_new_with_allocator(input_rows input_cols input_funcs input_allocdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2749,10 +2797,10 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
 
 - [`ui\terminal\vterm_screen_reset`](../../docs/core_catalog/bindings/ui.lm2#L11165)
 
-  **Call shape:**
+  **Call shape [`vterm_screen_reset`](../../docs/core_catalog/bindings/ui.lm2#L11165):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_reset(screen := input_screen; hard := input_hard)
+  ui\terminal\libvterm\vterm_screen_reset(input_screen input_hard)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2763,10 +2811,10 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
 
 - [`ui\terminal\vterm_state_reset`](../../docs/core_catalog/bindings/ui.lm2#L11269)
 
-  **Call shape:**
+  **Call shape [`vterm_state_reset`](../../docs/core_catalog/bindings/ui.lm2#L11269):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_reset(state := input_state; hard := input_hard)
+  ui\terminal\libvterm\vterm_state_reset(input_state input_hard)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

@@ -106,7 +106,7 @@
 
 | Источник | Без пробельных | Все символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX — процедурный | 348 | 554 | 19 |
+| LMX — процедурный | 347 | 553 | 19 |
 | LMX — функциональный | 226 | 304 | 9 |
 | Common Lisp / SBCL | 188 | 241 | 5 |
 
@@ -125,7 +125,7 @@ Example:
         if: length(prices) < count
             count := length(prices)
         []int: totals []
-        sys\resize(totals; count)
+        sys\resize(totals count)
         int: total 0
         int: i 0
         while: i < count
@@ -136,7 +136,7 @@ Example:
         return: (totals; total; length(quantities) - count; length(prices) - count)
 ```
 
-[Полный исходник](source/lmx/procedural/S04.lm3). 348 непробельных символов; 19 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/S04.lm3). 347 непробельных символов; 19 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 

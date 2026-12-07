@@ -28,8 +28,8 @@ The selected driver is part of the fixture, not a special entry point. The root 
 
 | Style | Ordinary call after startup |
 | --- | --- |
-| Procedural | `BreadthFirst\run(graph; start; BfsProcedural\run)` |
-| Functional | `BreadthFirst\run(graph; start; BfsFunctional\run)` |
+| Procedural | `BreadthFirst\run(graph start BfsProcedural\run)` |
+| Functional | `BreadthFirst\run(graph start BfsFunctional\run)` |
 
 [Shared AlgorithmArray — complete body](README.md#общая-подготовка-массива), [source](examples/lmx/common/array.lm3), allocates an array and explicitly fills it using [core fill](../LMX_Fn_Receivers/src/fill.lmx). Its body is included once in the complete boundary of each style. It does not assume a zero-valued resize result and does not hide the task algorithm.
 
@@ -56,13 +56,13 @@ BreadthFirst:
         int: n length(graph)
         @: state (@: graph 0; @: distance 0; @: queue 0; int: head 0; int: tail 1; int: nextDistance 0)
         state\graph := graph
-        state\distance := AlgorithmArray\make([]int; n; (-1 record))
+        state\distance := AlgorithmArray\make([]int, n, (-1 record))
         if: n = 0
             return: state\distance
-        state\queue := FxSeqAllocate\make([]int; n)
+        state\queue := FxSeqAllocate\make([]int, n)
         state\queue[0] := start
         state\distance[start] := 0
-        FxApply\apply(traverse; FxOne\make(state))
+        FxApply\apply(traverse, FxOne\make(state))
         return: state\distance
 
 BfsDiscover:
@@ -96,7 +96,7 @@ BfsProcedural:
             @: row state\graph[vertex]
             int: i 0
             while: i < length(row)
-                state\tail := BfsDiscover\run(state; state\tail; row[i])
+                state\tail := BfsDiscover\run(state, state\tail, row[i])
                 i += 1
         ---
         return: 0
@@ -117,7 +117,7 @@ BfsVisit:
         int: vertex state\queue[state\head]
         state\head += 1
         state\nextDistance := state\distance[vertex] + 1
-        state\tail := \foldl(state\graph[vertex]; (state\tail record); partial(@BfsDiscover\run; (state)))
+        state\tail := \foldl(state\graph[vertex], (state\tail record), partial(@BfsDiscover\run, (state)))
         return: vertex
 
 BfsFunctional:
@@ -125,7 +125,7 @@ BfsFunctional:
     return: int
     run:
         throws: copy(@collect\throws) copy(@partial\throws)
-        collect(partial(@BfsVisit\next; (state)))
+        collect(partial(@BfsVisit\next, (state)))
         return: 0
 ```
 
@@ -202,8 +202,8 @@ The programs in other languages were checked with a [reproducible runner](tests/
 
 | Form | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX — procedural | 1259 | 62 |
-| LMX — functional | 1413 | 65 |
+| LMX — procedural | 1257 | 62 |
+| LMX — functional | 1411 | 65 |
 | Python | <span style="color:#176233"><u>293</u></span> | 15 |
 | Java | 447 | 22 |
 

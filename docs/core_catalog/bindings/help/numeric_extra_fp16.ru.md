@@ -4,14 +4,16 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_787b339a01eaeb12"></a>
 ## `fp16_alt_from_fp32_value`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `float` | Параметр исходного C-объявления. |
+| `f` | `float` | — |
 
 ```c
 static inline uint16_t fp16_alt_from_fp32_value ( float f )
@@ -23,10 +25,10 @@ static inline uint16_t fp16_alt_from_fp32_value ( float f )
 
 Примечание. Реализация основана на операциях с плавающей запятой, подобных IEEE (без предположений о режиме округления и без операций с денормализованными числами), и битовых преобразованиях между integer переменными и переменными с плавающей запятой.
 
-**Форма вызова:**
+**Форма вызова [`fp16_alt_from_fp32_value`](../number.lm2#L11629):**
 
 ```lm2
-number\float\fp16\fp16_alt_from_fp32_value(f := input_f)
+number\float\fp16\fp16_alt_from_fp32_value(input_f)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -39,9 +41,9 @@ number\float\fp16\fp16_alt_from_fp32_value(f := input_f)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `uint16_t` | Параметр исходного C-объявления. |
+| `h` | `c.uint16_t` | — |
 
 ```c
 static inline uint32_t fp16_alt_to_fp32_bits ( uint16_t h )
@@ -53,10 +55,10 @@ static inline uint32_t fp16_alt_to_fp32_bits ( uint16_t h )
 
 примечание: реализация не использует никаких операций с плавающей запятой.
 
-**Форма вызова:**
+**Форма вызова [`fp16_alt_to_fp32_bits`](../number.lm2#L11592):**
 
 ```lm2
-number\float\fp16\fp16_alt_to_fp32_bits(h := input_h)
+number\float\fp16\fp16_alt_to_fp32_bits(input_h)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -69,9 +71,9 @@ number\float\fp16\fp16_alt_to_fp32_bits(h := input_h)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `uint16_t` | Параметр исходного C-объявления. |
+| `h` | `c.uint16_t` | — |
 
 ```c
 static inline float fp16_alt_to_fp32_value ( uint16_t h )
@@ -83,10 +85,10 @@ static inline float fp16_alt_to_fp32_value ( uint16_t h )
 
 Примечание. Реализация основана на операциях с плавающей запятой, подобных IEEE (без предположений о режиме округления и без операций с денормализованными числами), и битовых преобразованиях между integer переменными и переменными с плавающей запятой.
 
-**Форма вызова:**
+**Форма вызова [`fp16_alt_to_fp32_value`](../number.lm2#L11610):**
 
 ```lm2
-number\float\fp16\fp16_alt_to_fp32_value(h := input_h)
+number\float\fp16\fp16_alt_to_fp32_value(input_h)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -99,9 +101,9 @@ number\float\fp16\fp16_alt_to_fp32_value(h := input_h)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `float` | Параметр исходного C-объявления. |
+| `f` | `float` | — |
 
 ```c
 static inline uint16_t fp16_ieee_from_fp32_value ( float f )
@@ -113,10 +115,10 @@ static inline uint16_t fp16_ieee_from_fp32_value ( float f )
 
 Примечание. Реализация основана на операциях с плавающей запятой, подобных IEEE (без предположений о режиме округления и без операций с денормализованными числами), и битовых преобразованиях между integer переменными и переменными с плавающей запятой.
 
-**Форма вызова:**
+**Форма вызова [`fp16_ieee_from_fp32_value`](../number.lm2#L11636):**
 
 ```lm2
-number\float\fp16\fp16_ieee_from_fp32_value(f := input_f)
+number\float\fp16\fp16_ieee_from_fp32_value(input_f)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -129,9 +131,9 @@ number\float\fp16\fp16_ieee_from_fp32_value(f := input_f)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `uint16_t` | Параметр исходного C-объявления. |
+| `h` | `c.uint16_t` | — |
 
 ```c
 static inline uint32_t fp16_ieee_to_fp32_bits ( uint16_t h )
@@ -143,10 +145,10 @@ static inline uint32_t fp16_ieee_to_fp32_bits ( uint16_t h )
 
 примечание: реализация не использует никаких операций с плавающей запятой.
 
-**Форма вызова:**
+**Форма вызова [`fp16_ieee_to_fp32_bits`](../number.lm2#L11599):**
 
 ```lm2
-number\float\fp16\fp16_ieee_to_fp32_bits(h := input_h)
+number\float\fp16\fp16_ieee_to_fp32_bits(input_h)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -159,9 +161,9 @@ number\float\fp16\fp16_ieee_to_fp32_bits(h := input_h)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `uint16_t` | Параметр исходного C-объявления. |
+| `h` | `c.uint16_t` | — |
 
 ```c
 static inline float fp16_ieee_to_fp32_value ( uint16_t h )
@@ -173,10 +175,10 @@ static inline float fp16_ieee_to_fp32_value ( uint16_t h )
 
 Примечание. Реализация основана на операциях с плавающей запятой, подобных IEEE (без предположений о режиме округления и без операций с денормализованными числами), и битовых преобразованиях между integer переменными и переменными с плавающей запятой.
 
-**Форма вызова:**
+**Форма вызова [`fp16_ieee_to_fp32_value`](../number.lm2#L11617):**
 
 ```lm2
-number\float\fp16\fp16_ieee_to_fp32_value(h := input_h)
+number\float\fp16\fp16_ieee_to_fp32_value(input_h)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -189,9 +191,9 @@ number\float\fp16\fp16_ieee_to_fp32_value(h := input_h)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `float` | Параметр исходного C-объявления. |
+| `value` | `float` | — |
 
 ```c
 uint16_t lmx_fp16_alt_from_float ( float value )
@@ -199,10 +201,10 @@ uint16_t lmx_fp16_alt_from_float ( float value )
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_fp16_alt_from_float`](../number.lm2#L11645):**
 
 ```lm2
-number\float\fp16\lmx_fp16_alt_from_float(value := input_value)
+number\float\fp16\lmx_fp16_alt_from_float(input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -217,9 +219,9 @@ number\float\fp16\lmx_fp16_alt_from_float(value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoded` | `uint16_t` | Параметр исходного C-объявления. |
+| `encoded` | `c.uint16_t` | — |
 
 ```c
 float lmx_fp16_alt_to_float ( uint16_t encoded )
@@ -227,10 +229,10 @@ float lmx_fp16_alt_to_float ( uint16_t encoded )
 
 **Native result:** `float`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_fp16_alt_to_float`](../number.lm2#L11575):**
 
 ```lm2
-number\float\fp16\lmx_fp16_alt_to_float(encoded := input_encoded)
+number\float\fp16\lmx_fp16_alt_to_float(input_encoded)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -245,9 +247,9 @@ number\float\fp16\lmx_fp16_alt_to_float(encoded := input_encoded)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `float` | Параметр исходного C-объявления. |
+| `value` | `float` | — |
 
 ```c
 uint16_t lmx_fp16_ieee_from_float ( float value )
@@ -255,10 +257,10 @@ uint16_t lmx_fp16_ieee_from_float ( float value )
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_fp16_ieee_from_float`](../number.lm2#L11650):**
 
 ```lm2
-number\float\fp16\lmx_fp16_ieee_from_float(value := input_value)
+number\float\fp16\lmx_fp16_ieee_from_float(input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -273,9 +275,9 @@ number\float\fp16\lmx_fp16_ieee_from_float(value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoded` | `uint16_t` | Параметр исходного C-объявления. |
+| `encoded` | `c.uint16_t` | — |
 
 ```c
 float lmx_fp16_ieee_to_float ( uint16_t encoded )
@@ -285,10 +287,10 @@ float lmx_fp16_ieee_to_float ( uint16_t encoded )
 
 **Native result:** `float`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_fp16_ieee_to_float`](../number.lm2#L11581):**
 
 ```lm2
-number\float\fp16\lmx_fp16_ieee_to_float(encoded := input_encoded)
+number\float\fp16\lmx_fp16_ieee_to_float(input_encoded)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

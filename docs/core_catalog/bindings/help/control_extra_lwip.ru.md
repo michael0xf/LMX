@@ -4,16 +4,18 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_907798970a2bc82c"></a>
 ## `acd_add`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | сетевой интерфейс, на котором запускается клиент acd |
-| `acd` | `struct acd *` | модуль acd, который нужно добавить в список |
-| `acd_conflict_callback` | `acd_conflict_callback_t` | callback, который будет вызван, когда доступна информация о конфликте |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс, на котором запускается клиент acd |
+| `acd` | `c.lmx_control_extra_lwip_struct_acd_4a40634902` | модуль acd, который нужно добавить в список |
+| `acd_conflict_callback` | `c.acd_conflict_callback_t` | callback, который будет вызван, когда доступна информация о конфликте |
 
 ```c
 err_t acd_add ( struct netif * netif , struct acd * acd , acd_conflict_callback_t acd_conflict_callback )
@@ -21,10 +23,10 @@ err_t acd_add ( struct netif * netif , struct acd * acd , acd_conflict_callback_
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`acd_add`](../net.lm2#L17722):**
 
 ```lm2
-net\lwip\acd_add(netif := input_netif; acd := input_acd; acd_conflict_callback := input_acd_conflict_callback)
+net\lwip\acd_add(input_netif input_acd input_acd_conflict_callback)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -37,10 +39,10 @@ net\lwip\acd_add(netif := input_netif; acd := input_acd; acd_conflict_callback :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | сетевой интерфейс для обработки переменного тока |
-| `hdr` | `struct etharp_hdr *` | Входящий packet ARP |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс для обработки переменного тока |
+| `hdr` | `c.lmx_control_extra_lwip_struct_etharp_hdr_098fa58d91` | Входящий packet ARP |
 
 ```c
 void acd_arp_reply ( struct netif * netif , struct etharp_hdr * hdr )
@@ -50,10 +52,10 @@ void acd_arp_reply ( struct netif * netif , struct etharp_hdr * hdr )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`acd_arp_reply`](../net.lm2#L18047):**
 
 ```lm2
-net\lwip\acd_arp_reply(netif := input_netif; hdr := input_hdr)
+net\lwip\acd_arp_reply(input_netif input_hdr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -66,11 +68,11 @@ net\lwip\acd_arp_reply(netif := input_netif; hdr := input_hdr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | сетевой интерфейс, на котором меняется адрес |
-| `old_addr` | `const ip_addr_t *` | старый IP-адрес |
-| `new_addr` | `const ip_addr_t *` | новый IP-адрес |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс, на котором меняется адрес |
+| `old_addr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | старый IP-адрес |
+| `new_addr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | новый IP-адрес |
 
 ```c
 void acd_netif_ip_addr_changed ( struct netif * netif , const ip_addr_t * old_addr , const ip_addr_t * new_addr )
@@ -78,10 +80,10 @@ void acd_netif_ip_addr_changed ( struct netif * netif , const ip_addr_t * old_ad
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`acd_netif_ip_addr_changed`](../net.lm2#L17694):**
 
 ```lm2
-net\lwip\acd_netif_ip_addr_changed(netif := input_netif; old_addr := input_old_addr; new_addr := input_new_addr)
+net\lwip\acd_netif_ip_addr_changed(input_netif input_old_addr input_new_addr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -94,9 +96,9 @@ net\lwip\acd_netif_ip_addr_changed(netif := input_netif; old_addr := input_old_a
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | сетевой интерфейс для информирования клиентов ACD |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс для информирования клиентов ACD |
 
 ```c
 void acd_network_changed_link_down ( struct netif * netif )
@@ -104,10 +106,10 @@ void acd_network_changed_link_down ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`acd_network_changed_link_down`](../net.lm2#L15797):**
 
 ```lm2
-net\lwip\acd_network_changed_link_down(netif := input_netif)
+net\lwip\acd_network_changed_link_down(input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -120,10 +122,10 @@ net\lwip\acd_network_changed_link_down(netif := input_netif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | сетевой интерфейс, из которого нужно удалить клиент acd |
-| `acd` | `struct acd *` | модуль acd нужно удалить из списка |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс, из которого нужно удалить клиент acd |
+| `acd` | `c.lmx_control_extra_lwip_struct_acd_4a40634902` | модуль acd нужно удалить из списка |
 
 ```c
 void acd_remove ( struct netif * netif , struct acd * acd )
@@ -131,10 +133,10 @@ void acd_remove ( struct netif * netif , struct acd * acd )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`acd_remove`](../net.lm2#L17883):**
 
 ```lm2
-net\lwip\acd_remove(netif := input_netif; acd := input_acd)
+net\lwip\acd_remove(input_netif input_acd)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -147,11 +149,11 @@ net\lwip\acd_remove(netif := input_netif; acd := input_acd)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | сетевой интерфейс, на котором запускается клиент acd |
-| `acd` | `struct acd *` | модуль acd для начала |
-| `ipaddr` | `ip4_addr_t` | IP-адрес для выполнения acd |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс, на котором запускается клиент acd |
+| `acd` | `c.lmx_control_extra_lwip_struct_acd_4a40634902` | модуль acd для начала |
+| `ipaddr` | `c.ip4_addr_t` | IP-адрес для выполнения acd |
 
 ```c
 err_t acd_start ( struct netif * netif , struct acd * acd , ip4_addr_t ipaddr )
@@ -159,10 +161,10 @@ err_t acd_start ( struct netif * netif , struct acd * acd , ip4_addr_t ipaddr )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`acd_start`](../net.lm2#L17708):**
 
 ```lm2
-net\lwip\acd_start(netif := input_netif; acd := input_acd; ipaddr := input_ipaddr)
+net\lwip\acd_start(input_netif input_acd input_ipaddr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -175,9 +177,9 @@ net\lwip\acd_start(netif := input_netif; acd := input_acd; ipaddr := input_ipadd
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acd` | `struct acd *` | модуль acd для остановки |
+| `acd` | `c.lmx_control_extra_lwip_struct_acd_4a40634902` | модуль acd для остановки |
 
 ```c
 err_t acd_stop ( struct acd * acd )
@@ -185,10 +187,10 @@ err_t acd_stop ( struct acd * acd )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`acd_stop`](../net.lm2#L15527):**
 
 ```lm2
-net\lwip\acd_stop(acd := input_acd)
+net\lwip\acd_stop(input_acd)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -211,7 +213,7 @@ void acd_tmr ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`acd_tmr`](../net.lm2#L20716):**
 
 ```lm2
 net\lwip\acd_tmr()
@@ -227,9 +229,9 @@ net\lwip\acd_tmr()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
 
 ```c
 void altcp_abort ( struct altcp_pcb * conn )
@@ -237,10 +239,10 @@ void altcp_abort ( struct altcp_pcb * conn )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_abort`](../net.lm2#L15605):**
 
 ```lm2
-net\lwip\altcp_abort(conn := input_conn)
+net\lwip\altcp_abort(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -255,10 +257,10 @@ net\lwip\altcp_abort(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Параметр исходного C-объявления. |
-| `accept` | `altcp_accept_fn` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `accept` | `c.altcp_accept_fn` | — |
 
 ```c
 void altcp_accept ( struct altcp_pcb * conn , altcp_accept_fn accept )
@@ -266,10 +268,10 @@ void altcp_accept ( struct altcp_pcb * conn , altcp_accept_fn accept )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_accept`](../net.lm2#L17038):**
 
 ```lm2
-net\lwip\altcp_accept(conn := input_conn; accept := input_accept)
+net\lwip\altcp_accept(input_conn input_accept)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -284,10 +286,10 @@ net\lwip\altcp_accept(conn := input_conn; accept := input_accept)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Параметр исходного C-объявления. |
-| `arg` | `void *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `arg` | `@` | — |
 
 ```c
 void altcp_arg ( struct altcp_pcb * conn , void * arg )
@@ -295,10 +297,10 @@ void altcp_arg ( struct altcp_pcb * conn , void * arg )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_arg`](../net.lm2#L17269):**
 
 ```lm2
-net\lwip\altcp_arg(conn := input_conn; arg := input_arg)
+net\lwip\altcp_arg(input_conn input_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -313,11 +315,11 @@ net\lwip\altcp_arg(conn := input_conn; arg := input_arg)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Параметр исходного C-объявления. |
-| `ipaddr` | `const ip_addr_t *` | Параметр исходного C-объявления. |
-| `port` | `u16_t` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
+| `port` | `c.u16_t` | — |
 
 ```c
 err_t altcp_bind ( struct altcp_pcb * conn , const ip_addr_t * ipaddr , u16_t port )
@@ -325,10 +327,10 @@ err_t altcp_bind ( struct altcp_pcb * conn , const ip_addr_t * ipaddr , u16_t po
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_bind`](../net.lm2#L17137):**
 
 ```lm2
-net\lwip\altcp_bind(conn := input_conn; ipaddr := input_ipaddr; port := input_port)
+net\lwip\altcp_bind(input_conn input_ipaddr input_port)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -343,9 +345,9 @@ net\lwip\altcp_bind(conn := input_conn; ipaddr := input_ipaddr; port := input_po
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
 
 ```c
 err_t altcp_close ( struct altcp_pcb * conn )
@@ -353,10 +355,10 @@ err_t altcp_close ( struct altcp_pcb * conn )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_close`](../net.lm2#L15546):**
 
 ```lm2
-net\lwip\altcp_close(conn := input_conn)
+net\lwip\altcp_close(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -371,12 +373,12 @@ net\lwip\altcp_close(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Параметр исходного C-объявления. |
-| `ipaddr` | `const ip_addr_t *` | Параметр исходного C-объявления. |
-| `port` | `u16_t` | Параметр исходного C-объявления. |
-| `connected` | `altcp_connected_fn` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
+| `port` | `c.u16_t` | — |
+| `connected` | `c.altcp_connected_fn` | — |
 
 ```c
 err_t altcp_connect ( struct altcp_pcb * conn , const ip_addr_t * ipaddr , u16_t port , altcp_connected_fn connected )
@@ -384,10 +386,10 @@ err_t altcp_connect ( struct altcp_pcb * conn , const ip_addr_t * ipaddr , u16_t
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_connect`](../net.lm2#L17123):**
 
 ```lm2
-net\lwip\altcp_connect(conn := input_conn; ipaddr := input_ipaddr; port := input_port; connected := input_connected)
+net\lwip\altcp_connect(input_conn input_ipaddr input_port input_connected)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -402,9 +404,9 @@ net\lwip\altcp_connect(conn := input_conn; ipaddr := input_ipaddr; port := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
 
 ```c
 enum tcp_state altcp_dbg_get_tcp_state ( struct altcp_pcb * conn )
@@ -412,10 +414,10 @@ enum tcp_state altcp_dbg_get_tcp_state ( struct altcp_pcb * conn )
 
 **Native result:** `enum tcp_state`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_dbg_get_tcp_state`](../net.lm2#L15560):**
 
 ```lm2
-net\lwip\altcp_dbg_get_tcp_state(conn := input_conn)
+net\lwip\altcp_dbg_get_tcp_state(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -430,10 +432,10 @@ net\lwip\altcp_dbg_get_tcp_state(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Параметр исходного C-объявления. |
-| `err` | `altcp_err_fn` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `err` | `c.altcp_err_fn` | — |
 
 ```c
 void altcp_err ( struct altcp_pcb * conn , altcp_err_fn err )
@@ -441,10 +443,10 @@ void altcp_err ( struct altcp_pcb * conn , altcp_err_fn err )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_err`](../net.lm2#L17049):**
 
 ```lm2
-net\lwip\altcp_err(conn := input_conn; err := input_err)
+net\lwip\altcp_err(input_conn input_err)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -459,10 +461,10 @@ net\lwip\altcp_err(conn := input_conn; err := input_err)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Параметр исходного C-объявления. |
-| `local` | `int` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `local` | `int` | — |
 
 ```c
 ip_addr_t * altcp_get_ip ( struct altcp_pcb * conn , int local )
@@ -470,10 +472,10 @@ ip_addr_t * altcp_get_ip ( struct altcp_pcb * conn , int local )
 
 **Native result:** `ip_addr_t *`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_get_ip`](../net.lm2#L17228):**
 
 ```lm2
-net\lwip\altcp_get_ip(conn := input_conn; local := input_local)
+net\lwip\altcp_get_ip(input_conn input_local)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -488,10 +490,10 @@ net\lwip\altcp_get_ip(conn := input_conn; local := input_local)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Параметр исходного C-объявления. |
-| `local` | `int` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `local` | `int` | — |
 
 ```c
 u16_t altcp_get_port ( struct altcp_pcb * conn , int local )
@@ -499,10 +501,10 @@ u16_t altcp_get_port ( struct altcp_pcb * conn , int local )
 
 **Native result:** `u16_t`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_get_port`](../net.lm2#L17217):**
 
 ```lm2
-net\lwip\altcp_get_port(conn := input_conn; local := input_local)
+net\lwip\altcp_get_port(input_conn input_local)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -517,12 +519,12 @@ net\lwip\altcp_get_port(conn := input_conn; local := input_local)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Параметр исходного C-объявления. |
-| `local` | `int` | Параметр исходного C-объявления. |
-| `addr` | `ip_addr_t *` | Параметр исходного C-объявления. |
-| `port` | `u16_t *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `local` | `int` | — |
+| `addr` | `@c.ip_addr_t` | — |
+| `port` | `@c.u16_t` | — |
 
 ```c
 err_t altcp_get_tcp_addrinfo ( struct altcp_pcb * conn , int local , ip_addr_t * addr , u16_t * port )
@@ -530,10 +532,10 @@ err_t altcp_get_tcp_addrinfo ( struct altcp_pcb * conn , int local , ip_addr_t *
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_get_tcp_addrinfo`](../net.lm2#L17258):**
 
 ```lm2
-net\lwip\altcp_get_tcp_addrinfo(conn := input_conn; local := input_local; addr := input_addr; port := input_port)
+net\lwip\altcp_get_tcp_addrinfo(input_conn input_local input_addr input_port)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -548,9 +550,9 @@ net\lwip\altcp_get_tcp_addrinfo(conn := input_conn; local := input_local; addr :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
 
 ```c
 void altcp_keepalive_disable ( struct altcp_pcb * conn )
@@ -558,10 +560,10 @@ void altcp_keepalive_disable ( struct altcp_pcb * conn )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_keepalive_disable`](../net.lm2#L15610):**
 
 ```lm2
-net\lwip\altcp_keepalive_disable(conn := input_conn)
+net\lwip\altcp_keepalive_disable(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -576,12 +578,12 @@ net\lwip\altcp_keepalive_disable(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Параметр исходного C-объявления. |
-| `idle` | `u32_t` | Параметр исходного C-объявления. |
-| `intvl` | `u32_t` | Параметр исходного C-объявления. |
-| `count` | `u32_t` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `idle` | `c.u32_t` | — |
+| `intvl` | `c.u32_t` | — |
+| `count` | `c.u32_t` | — |
 
 ```c
 void altcp_keepalive_enable ( struct altcp_pcb * conn , u32_t idle , u32_t intvl , u32_t count )
@@ -589,10 +591,10 @@ void altcp_keepalive_enable ( struct altcp_pcb * conn , u32_t idle , u32_t intvl
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_keepalive_enable`](../net.lm2#L17179):**
 
 ```lm2
-net\lwip\altcp_keepalive_enable(conn := input_conn; idle := input_idle; intvl := input_intvl; count := input_count)
+net\lwip\altcp_keepalive_enable(input_conn input_idle input_intvl input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -607,11 +609,11 @@ net\lwip\altcp_keepalive_enable(conn := input_conn; idle := input_idle; intvl :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Параметр исходного C-объявления. |
-| `backlog` | `u8_t` | Параметр исходного C-объявления. |
-| `err` | `err_t *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `backlog` | `c.u8_t` | — |
+| `err` | `@c.err_t` | — |
 
 ```c
 struct altcp_pcb * altcp_listen_with_backlog_and_err ( struct altcp_pcb * conn , u8_t backlog , err_t * err )
@@ -621,10 +623,10 @@ struct altcp_pcb * altcp_listen_with_backlog_and_err ( struct altcp_pcb * conn ,
 
 **Native result:** `struct altcp_pcb *`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_listen_with_backlog_and_err`](../net.lm2#L17205):**
 
 ```lm2
-net\lwip\altcp_listen_with_backlog_and_err(conn := input_conn; backlog := input_backlog; err := input_err)
+net\lwip\altcp_listen_with_backlog_and_err(input_conn input_backlog input_err)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -637,9 +639,9 @@ net\lwip\altcp_listen_with_backlog_and_err(conn := input_conn; backlog := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
 
 ```c
 u16_t altcp_mss ( struct altcp_pcb * conn )
@@ -647,10 +649,10 @@ u16_t altcp_mss ( struct altcp_pcb * conn )
 
 **Native result:** `u16_t`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_mss`](../net.lm2#L15569):**
 
 ```lm2
-net\lwip\altcp_mss(conn := input_conn)
+net\lwip\altcp_mss(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -665,9 +667,9 @@ net\lwip\altcp_mss(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
 
 ```c
 void altcp_nagle_disable ( struct altcp_pcb * conn )
@@ -675,10 +677,10 @@ void altcp_nagle_disable ( struct altcp_pcb * conn )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_nagle_disable`](../net.lm2#L15615):**
 
 ```lm2
-net\lwip\altcp_nagle_disable(conn := input_conn)
+net\lwip\altcp_nagle_disable(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -693,9 +695,9 @@ net\lwip\altcp_nagle_disable(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
 
 ```c
 int altcp_nagle_disabled ( struct altcp_pcb * conn )
@@ -703,10 +705,10 @@ int altcp_nagle_disabled ( struct altcp_pcb * conn )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_nagle_disabled`](../net.lm2#L15588):**
 
 ```lm2
-net\lwip\altcp_nagle_disabled(conn := input_conn)
+net\lwip\altcp_nagle_disabled(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -721,9 +723,9 @@ net\lwip\altcp_nagle_disabled(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
 
 ```c
 void altcp_nagle_enable ( struct altcp_pcb * conn )
@@ -731,10 +733,10 @@ void altcp_nagle_enable ( struct altcp_pcb * conn )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_nagle_enable`](../net.lm2#L15620):**
 
 ```lm2
-net\lwip\altcp_nagle_enable(conn := input_conn)
+net\lwip\altcp_nagle_enable(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -749,9 +751,9 @@ net\lwip\altcp_nagle_enable(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `allocator` | `altcp_allocator_t *` | Параметр исходного C-объявления. |
+| `allocator` | `@c.altcp_allocator_t` | — |
 
 ```c
 struct altcp_pcb * altcp_new ( altcp_allocator_t * allocator )
@@ -759,10 +761,10 @@ struct altcp_pcb * altcp_new ( altcp_allocator_t * allocator )
 
 **Native result:** `struct altcp_pcb *`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_new`](../net.lm2#L20935):**
 
 ```lm2
-net\lwip\altcp_new(allocator := input_allocator)
+net\lwip\altcp_new(input_allocator)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -777,9 +779,9 @@ net\lwip\altcp_new(allocator := input_allocator)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `allocator` | `altcp_allocator_t *` | Параметр исходного C-объявления. |
+| `allocator` | `@c.altcp_allocator_t` | — |
 
 ```c
 struct altcp_pcb * altcp_new_ip6 ( altcp_allocator_t * allocator )
@@ -787,10 +789,10 @@ struct altcp_pcb * altcp_new_ip6 ( altcp_allocator_t * allocator )
 
 **Native result:** `struct altcp_pcb *`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_new_ip6`](../net.lm2#L20940):**
 
 ```lm2
-net\lwip\altcp_new_ip6(allocator := input_allocator)
+net\lwip\altcp_new_ip6(input_allocator)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -805,10 +807,10 @@ net\lwip\altcp_new_ip6(allocator := input_allocator)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `allocator` | `altcp_allocator_t *` | function распределения и argument |
-| `ip_type` | `u8_t` | IP версия печатной платы (`lwip_ip_addr_type`) |
+| `allocator` | `@c.altcp_allocator_t` | function распределения и argument |
+| `ip_type` | `c.u8_t` | IP версия печатной платы (`lwip_ip_addr_type`) |
 
 ```c
 struct altcp_pcb * altcp_new_ip_type ( altcp_allocator_t * allocator , u8_t ip_type )
@@ -816,10 +818,10 @@ struct altcp_pcb * altcp_new_ip_type ( altcp_allocator_t * allocator , u8_t ip_t
 
 **Результат:** новый altcp_pcb или NULL при ошибке
 
-**Форма вызова:**
+**Форма вызова [`altcp_new_ip_type`](../net.lm2#L20461):**
 
 ```lm2
-net\lwip\altcp_new_ip_type(allocator := input_allocator; ip_type := input_ip_type)
+net\lwip\altcp_new_ip_type(input_allocator input_ip_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -832,9 +834,9 @@ net\lwip\altcp_new_ip_type(allocator := input_allocator; ip_type := input_ip_typ
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
 
 ```c
 err_t altcp_output ( struct altcp_pcb * conn )
@@ -842,10 +844,10 @@ err_t altcp_output ( struct altcp_pcb * conn )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_output`](../net.lm2#L15551):**
 
 ```lm2
-net\lwip\altcp_output(conn := input_conn)
+net\lwip\altcp_output(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -860,11 +862,11 @@ net\lwip\altcp_output(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Параметр исходного C-объявления. |
-| `poll` | `altcp_poll_fn` | Параметр исходного C-объявления. |
-| `interval` | `u8_t` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `poll` | `c.altcp_poll_fn` | — |
+| `interval` | `c.u8_t` | — |
 
 ```c
 void altcp_poll ( struct altcp_pcb * conn , altcp_poll_fn poll , u8_t interval )
@@ -872,10 +874,10 @@ void altcp_poll ( struct altcp_pcb * conn , altcp_poll_fn poll , u8_t interval )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_poll`](../net.lm2#L17062):**
 
 ```lm2
-net\lwip\altcp_poll(conn := input_conn; poll := input_poll; interval := input_interval)
+net\lwip\altcp_poll(input_conn input_poll input_interval)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -890,10 +892,10 @@ net\lwip\altcp_poll(conn := input_conn; poll := input_poll; interval := input_in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Параметр исходного C-объявления. |
-| `recv` | `altcp_recv_fn` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `recv` | `c.altcp_recv_fn` | — |
 
 ```c
 void altcp_recv ( struct altcp_pcb * conn , altcp_recv_fn recv )
@@ -901,10 +903,10 @@ void altcp_recv ( struct altcp_pcb * conn , altcp_recv_fn recv )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_recv`](../net.lm2#L17073):**
 
 ```lm2
-net\lwip\altcp_recv(conn := input_conn; recv := input_recv)
+net\lwip\altcp_recv(input_conn input_recv)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -919,10 +921,10 @@ net\lwip\altcp_recv(conn := input_conn; recv := input_recv)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Параметр исходного C-объявления. |
-| `len` | `u16_t` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `len` | `c.u16_t` | — |
 
 ```c
 void altcp_recved ( struct altcp_pcb * conn , u16_t len )
@@ -930,10 +932,10 @@ void altcp_recved ( struct altcp_pcb * conn , u16_t len )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_recved`](../net.lm2#L17164):**
 
 ```lm2
-net\lwip\altcp_recved(conn := input_conn; len := input_len)
+net\lwip\altcp_recved(input_conn input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -948,10 +950,10 @@ net\lwip\altcp_recved(conn := input_conn; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Параметр исходного C-объявления. |
-| `sent` | `altcp_sent_fn` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `sent` | `c.altcp_sent_fn` | — |
 
 ```c
 void altcp_sent ( struct altcp_pcb * conn , altcp_sent_fn sent )
@@ -959,10 +961,10 @@ void altcp_sent ( struct altcp_pcb * conn , altcp_sent_fn sent )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_sent`](../net.lm2#L17084):**
 
 ```lm2
-net\lwip\altcp_sent(conn := input_conn; sent := input_sent)
+net\lwip\altcp_sent(input_conn input_sent)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -977,10 +979,10 @@ net\lwip\altcp_sent(conn := input_conn; sent := input_sent)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Параметр исходного C-объявления. |
-| `prio` | `u8_t` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `prio` | `c.u8_t` | — |
 
 ```c
 void altcp_setprio ( struct altcp_pcb * conn , u8_t prio )
@@ -988,10 +990,10 @@ void altcp_setprio ( struct altcp_pcb * conn , u8_t prio )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_setprio`](../net.lm2#L17190):**
 
 ```lm2
-net\lwip\altcp_setprio(conn := input_conn; prio := input_prio)
+net\lwip\altcp_setprio(input_conn input_prio)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1006,11 +1008,11 @@ net\lwip\altcp_setprio(conn := input_conn; prio := input_prio)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Параметр исходного C-объявления. |
-| `shut_rx` | `int` | Параметр исходного C-объявления. |
-| `shut_tx` | `int` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `shut_rx` | `int` | — |
+| `shut_tx` | `int` | — |
 
 ```c
 err_t altcp_shutdown ( struct altcp_pcb * conn , int shut_rx , int shut_tx )
@@ -1018,10 +1020,10 @@ err_t altcp_shutdown ( struct altcp_pcb * conn , int shut_rx , int shut_tx )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_shutdown`](../net.lm2#L17242):**
 
 ```lm2
-net\lwip\altcp_shutdown(conn := input_conn; shut_rx := input_shut_rx; shut_tx := input_shut_tx)
+net\lwip\altcp_shutdown(input_conn input_shut_rx input_shut_tx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1036,9 +1038,9 @@ net\lwip\altcp_shutdown(conn := input_conn; shut_rx := input_shut_rx; shut_tx :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
 
 ```c
 u16_t altcp_sndbuf ( struct altcp_pcb * conn )
@@ -1046,10 +1048,10 @@ u16_t altcp_sndbuf ( struct altcp_pcb * conn )
 
 **Native result:** `u16_t`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_sndbuf`](../net.lm2#L15574):**
 
 ```lm2
-net\lwip\altcp_sndbuf(conn := input_conn)
+net\lwip\altcp_sndbuf(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1064,9 +1066,9 @@ net\lwip\altcp_sndbuf(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
 
 ```c
 u16_t altcp_sndqueuelen ( struct altcp_pcb * conn )
@@ -1074,10 +1076,10 @@ u16_t altcp_sndqueuelen ( struct altcp_pcb * conn )
 
 **Native result:** `u16_t`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_sndqueuelen`](../net.lm2#L15579):**
 
 ```lm2
-net\lwip\altcp_sndqueuelen(conn := input_conn)
+net\lwip\altcp_sndqueuelen(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1092,10 +1094,10 @@ net\lwip\altcp_sndqueuelen(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg` | `void *` | Параметр исходного C-объявления. |
-| `ip_type` | `u8_t` | Параметр исходного C-объявления. |
+| `arg` | `@` | — |
+| `ip_type` | `c.u8_t` | — |
 
 ```c
 struct altcp_pcb * altcp_tcp_alloc ( void * arg , u8_t ip_type )
@@ -1107,10 +1109,10 @@ pointer arg не используется для TCP.
 
 **Native result:** `struct altcp_pcb *`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_tcp_alloc`](../net.lm2#L20441):**
 
 ```lm2
-net\lwip\altcp_tcp_alloc(arg := input_arg; ip_type := input_ip_type)
+net\lwip\altcp_tcp_alloc(input_arg input_ip_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1123,9 +1125,9 @@ net\lwip\altcp_tcp_alloc(arg := input_arg; ip_type := input_ip_type)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ip_type` | `u8_t` | Параметр исходного C-объявления. |
+| `ip_type` | `c.u8_t` | — |
 
 ```c
 struct altcp_pcb * altcp_tcp_new_ip_type ( u8_t ip_type )
@@ -1133,10 +1135,10 @@ struct altcp_pcb * altcp_tcp_new_ip_type ( u8_t ip_type )
 
 **Native result:** `struct altcp_pcb *`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_tcp_new_ip_type`](../net.lm2#L16315):**
 
 ```lm2
-net\lwip\altcp_tcp_new_ip_type(ip_type := input_ip_type)
+net\lwip\altcp_tcp_new_ip_type(input_ip_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1151,9 +1153,9 @@ net\lwip\altcp_tcp_new_ip_type(ip_type := input_ip_type)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tpcb` | `struct tcp_pcb *` | Параметр исходного C-объявления. |
+| `tpcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | — |
 
 ```c
 struct altcp_pcb * altcp_tcp_wrap ( struct tcp_pcb * tpcb )
@@ -1161,10 +1163,10 @@ struct altcp_pcb * altcp_tcp_wrap ( struct tcp_pcb * tpcb )
 
 **Native result:** `struct altcp_pcb *`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_tcp_wrap`](../net.lm2#L16109):**
 
 ```lm2
-net\lwip\altcp_tcp_wrap(tpcb := input_tpcb)
+net\lwip\altcp_tcp_wrap(input_tpcb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1179,10 +1181,10 @@ net\lwip\altcp_tcp_wrap(tpcb := input_tpcb)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg` | `void *` | Параметр исходного C-объявления. |
-| `ip_type` | `u8_t` | Параметр исходного C-объявления. |
+| `arg` | `@` | — |
+| `ip_type` | `c.u8_t` | — |
 
 ```c
 struct altcp_pcb * altcp_tls_alloc ( void * arg , u8_t ip_type )
@@ -1194,10 +1196,10 @@ altcp_allocator_t / `altcp_new`. 'arg'  должен содержать стру
 
 **Native result:** `struct altcp_pcb *`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_tls_alloc`](../net.lm2#L20448):**
 
 ```lm2
-net\lwip\altcp_tls_alloc(arg := input_arg; ip_type := input_ip_type)
+net\lwip\altcp_tls_alloc(input_arg input_ip_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1210,15 +1212,15 @@ net\lwip\altcp_tls_alloc(arg := input_arg; ip_type := input_ip_type)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `struct altcp_tls_config *` | Параметр исходного C-объявления. |
-| `privkey` | `const u8_t *` | Параметр исходного C-объявления. |
-| `privkey_len` | `size_t` | Параметр исходного C-объявления. |
-| `privkey_pass` | `const u8_t *` | Параметр исходного C-объявления. |
-| `privkey_pass_len` | `size_t` | Параметр исходного C-объявления. |
-| `cert` | `const u8_t *` | Параметр исходного C-объявления. |
-| `cert_len` | `size_t` | Параметр исходного C-объявления. |
+| `config` | `c.lmx_control_extra_lwip_struct_altcp_tls_config_ac87abd3d4` | — |
+| `privkey` | `c.lmx_control_extra_lwip_readonly_u8_t_dc1425488c` | — |
+| `privkey_len` | `size_t` | — |
+| `privkey_pass` | `c.lmx_control_extra_lwip_readonly_u8_t_dc1425488c` | — |
+| `privkey_pass_len` | `size_t` | — |
+| `cert` | `c.lmx_control_extra_lwip_readonly_u8_t_dc1425488c` | — |
+| `cert_len` | `size_t` | — |
 
 ```c
 err_t altcp_tls_config_server_add_privkey_cert ( struct altcp_tls_config * config , const u8_t * privkey , size_t privkey_len , const u8_t * privkey_pass , size_t privkey_pass_len , const u8_t * cert , size_t cert_len )
@@ -1226,10 +1228,10 @@ err_t altcp_tls_config_server_add_privkey_cert ( struct altcp_tls_config * confi
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_tls_config_server_add_privkey_cert`](../net.lm2#L17315):**
 
 ```lm2
-net\lwip\altcp_tls_config_server_add_privkey_cert(config := input_config; privkey := input_privkey; privkey_len := input_privkey_len; privkey_pass := input_privkey_pass; privkey_pass_len := input_privkey_pass_len; cert := input_cert; cert_len := input_cert_len)
+net\lwip\altcp_tls_config_server_add_privkey_cert(input_config input_privkey input_privkey_len input_privkey_pass input_privkey_pass_len input_cert input_cert_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1244,10 +1246,10 @@ net\lwip\altcp_tls_config_server_add_privkey_cert(config := input_config; privke
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conf` | `struct altcp_tls_config *` | Параметр исходного C-объявления. |
-| `protos` | `const char * *` | Параметр исходного C-объявления. |
+| `conf` | `c.lmx_control_extra_lwip_struct_altcp_tls_config_ac87abd3d4` | — |
+| `protos` | `c.lmx_control_extra_lwip_readonly_char_1ab4ebc1a5` | — |
 
 ```c
 int altcp_tls_configure_alpn_protocols ( struct altcp_tls_config * conf , const char * * protos )
@@ -1255,10 +1257,10 @@ int altcp_tls_configure_alpn_protocols ( struct altcp_tls_config * conf , const 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_tls_configure_alpn_protocols`](../net.lm2#L17293):**
 
 ```lm2
-net\lwip\altcp_tls_configure_alpn_protocols(conf := input_conf; protos := input_protos)
+net\lwip\altcp_tls_configure_alpn_protocols(input_conf input_protos)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1273,9 +1275,9 @@ net\lwip\altcp_tls_configure_alpn_protocols(conf := input_conf; protos := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
 
 ```c
 void * altcp_tls_context ( struct altcp_pcb * conn )
@@ -1283,10 +1285,10 @@ void * altcp_tls_context ( struct altcp_pcb * conn )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_tls_context`](../net.lm2#L15597):**
 
 ```lm2
-net\lwip\altcp_tls_context(conn := input_conn)
+net\lwip\altcp_tls_context(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1301,10 +1303,10 @@ net\lwip\altcp_tls_context(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cert` | `const u8_t *` | Параметр исходного C-объявления. |
-| `cert_len` | `size_t` | Параметр исходного C-объявления. |
+| `cert` | `c.lmx_control_extra_lwip_readonly_u8_t_dc1425488c` | — |
+| `cert_len` | `size_t` | — |
 
 ```c
 struct altcp_tls_config * altcp_tls_create_config_client ( const u8_t * cert , size_t cert_len )
@@ -1312,10 +1314,10 @@ struct altcp_tls_config * altcp_tls_create_config_client ( const u8_t * cert , s
 
 **Native result:** `struct altcp_tls_config *`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_tls_create_config_client`](../net.lm2#L16951):**
 
 ```lm2
-net\lwip\altcp_tls_create_config_client(cert := input_cert; cert_len := input_cert_len)
+net\lwip\altcp_tls_create_config_client(input_cert input_cert_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1330,16 +1332,16 @@ net\lwip\altcp_tls_create_config_client(cert := input_cert; cert_len := input_ce
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ca` | `const u8_t *` | Параметр исходного C-объявления. |
-| `ca_len` | `size_t` | Параметр исходного C-объявления. |
-| `privkey` | `const u8_t *` | Параметр исходного C-объявления. |
-| `privkey_len` | `size_t` | Параметр исходного C-объявления. |
-| `privkey_pass` | `const u8_t *` | Параметр исходного C-объявления. |
-| `privkey_pass_len` | `size_t` | Параметр исходного C-объявления. |
-| `cert` | `const u8_t *` | Параметр исходного C-объявления. |
-| `cert_len` | `size_t` | Параметр исходного C-объявления. |
+| `ca` | `c.lmx_control_extra_lwip_readonly_u8_t_dc1425488c` | — |
+| `ca_len` | `size_t` | — |
+| `privkey` | `c.lmx_control_extra_lwip_readonly_u8_t_dc1425488c` | — |
+| `privkey_len` | `size_t` | — |
+| `privkey_pass` | `c.lmx_control_extra_lwip_readonly_u8_t_dc1425488c` | — |
+| `privkey_pass_len` | `size_t` | — |
+| `cert` | `c.lmx_control_extra_lwip_readonly_u8_t_dc1425488c` | — |
+| `cert_len` | `size_t` | — |
 
 ```c
 struct altcp_tls_config * altcp_tls_create_config_client_2wayauth ( const u8_t * ca , size_t ca_len , const u8_t * privkey , size_t privkey_len , const u8_t * privkey_pass , size_t privkey_pass_len , const u8_t * cert , size_t cert_len )
@@ -1347,10 +1349,10 @@ struct altcp_tls_config * altcp_tls_create_config_client_2wayauth ( const u8_t *
 
 **Native result:** `struct altcp_tls_config *`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_tls_create_config_client_2wayauth`](../net.lm2#L16975):**
 
 ```lm2
-net\lwip\altcp_tls_create_config_client_2wayauth(ca := input_ca; ca_len := input_ca_len; privkey := input_privkey; privkey_len := input_privkey_len; privkey_pass := input_privkey_pass; privkey_pass_len := input_privkey_pass_len; cert := input_cert; cert_len := input_cert_len)
+net\lwip\altcp_tls_create_config_client_2wayauth(input_ca input_ca_len input_privkey input_privkey_len input_privkey_pass input_privkey_pass_len input_cert input_cert_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1365,9 +1367,9 @@ net\lwip\altcp_tls_create_config_client_2wayauth(ca := input_ca; ca_len := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cert_count` | `u8_t` | Параметр исходного C-объявления. |
+| `cert_count` | `c.u8_t` | — |
 
 ```c
 struct altcp_tls_config * altcp_tls_create_config_server ( u8_t cert_count )
@@ -1375,10 +1377,10 @@ struct altcp_tls_config * altcp_tls_create_config_server ( u8_t cert_count )
 
 **Native result:** `struct altcp_tls_config *`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_tls_create_config_server`](../net.lm2#L16286):**
 
 ```lm2
-net\lwip\altcp_tls_create_config_server(cert_count := input_cert_count)
+net\lwip\altcp_tls_create_config_server(input_cert_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1393,14 +1395,14 @@ net\lwip\altcp_tls_create_config_server(cert_count := input_cert_count)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privkey` | `const u8_t *` | Параметр исходного C-объявления. |
-| `privkey_len` | `size_t` | Параметр исходного C-объявления. |
-| `privkey_pass` | `const u8_t *` | Параметр исходного C-объявления. |
-| `privkey_pass_len` | `size_t` | Параметр исходного C-объявления. |
-| `cert` | `const u8_t *` | Параметр исходного C-объявления. |
-| `cert_len` | `size_t` | Параметр исходного C-объявления. |
+| `privkey` | `c.lmx_control_extra_lwip_readonly_u8_t_dc1425488c` | — |
+| `privkey_len` | `size_t` | — |
+| `privkey_pass` | `c.lmx_control_extra_lwip_readonly_u8_t_dc1425488c` | — |
+| `privkey_pass_len` | `size_t` | — |
+| `cert` | `c.lmx_control_extra_lwip_readonly_u8_t_dc1425488c` | — |
+| `cert_len` | `size_t` | — |
 
 ```c
 struct altcp_tls_config * altcp_tls_create_config_server_privkey_cert ( const u8_t * privkey , size_t privkey_len , const u8_t * privkey_pass , size_t privkey_pass_len , const u8_t * cert , size_t cert_len )
@@ -1410,10 +1412,10 @@ altcp_tls_config_server_add_privkey_cert)
 
 **Native result:** `struct altcp_tls_config *`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_tls_create_config_server_privkey_cert`](../net.lm2#L16996):**
 
 ```lm2
-net\lwip\altcp_tls_create_config_server_privkey_cert(privkey := input_privkey; privkey_len := input_privkey_len; privkey_pass := input_privkey_pass; privkey_pass_len := input_privkey_pass_len; cert := input_cert; cert_len := input_cert_len)
+net\lwip\altcp_tls_create_config_server_privkey_cert(input_privkey input_privkey_len input_privkey_pass input_privkey_pass_len input_cert input_cert_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1426,9 +1428,9 @@ net\lwip\altcp_tls_create_config_server_privkey_cert(privkey := input_privkey; p
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conf` | `struct altcp_tls_config *` | Параметр исходного C-объявления. |
+| `conf` | `c.lmx_control_extra_lwip_struct_altcp_tls_config_ac87abd3d4` | — |
 
 ```c
 void altcp_tls_free_config ( struct altcp_tls_config * conf )
@@ -1436,10 +1438,10 @@ void altcp_tls_free_config ( struct altcp_tls_config * conf )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_tls_free_config`](../net.lm2#L15629):**
 
 ```lm2
-net\lwip\altcp_tls_free_config(conf := input_conf)
+net\lwip\altcp_tls_free_config(input_conf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1462,7 +1464,7 @@ void altcp_tls_free_entropy ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_tls_free_entropy`](../net.lm2#L20721):**
 
 ```lm2
 net\lwip\altcp_tls_free_entropy()
@@ -1480,9 +1482,9 @@ net\lwip\altcp_tls_free_entropy()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `struct altcp_tls_session *` | Параметр исходного C-объявления. |
+| `dest` | `c.lmx_control_extra_lwip_struct_altcp_tls_session_62f9c12de9` | — |
 
 ```c
 void altcp_tls_free_session ( struct altcp_tls_session * dest )
@@ -1490,10 +1492,10 @@ void altcp_tls_free_session ( struct altcp_tls_session * dest )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_tls_free_session`](../net.lm2#L15638):**
 
 ```lm2
-net\lwip\altcp_tls_free_session(dest := input_dest)
+net\lwip\altcp_tls_free_session(input_dest)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1508,10 +1510,10 @@ net\lwip\altcp_tls_free_session(dest := input_dest)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Параметр исходного C-объявления. |
-| `dest` | `struct altcp_tls_session *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `dest` | `c.lmx_control_extra_lwip_struct_altcp_tls_session_62f9c12de9` | — |
 
 ```c
 err_t altcp_tls_get_session ( struct altcp_pcb * conn , struct altcp_tls_session * dest )
@@ -1519,10 +1521,10 @@ err_t altcp_tls_get_session ( struct altcp_pcb * conn , struct altcp_tls_session
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_tls_get_session`](../net.lm2#L17096):**
 
 ```lm2
-net\lwip\altcp_tls_get_session(conn := input_conn; dest := input_dest)
+net\lwip\altcp_tls_get_session(input_conn input_dest)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1537,9 +1539,9 @@ net\lwip\altcp_tls_get_session(conn := input_conn; dest := input_dest)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `struct altcp_tls_session *` | Параметр исходного C-объявления. |
+| `dest` | `c.lmx_control_extra_lwip_struct_altcp_tls_session_62f9c12de9` | — |
 
 ```c
 void altcp_tls_init_session ( struct altcp_tls_session * dest )
@@ -1547,10 +1549,10 @@ void altcp_tls_init_session ( struct altcp_tls_session * dest )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_tls_init_session`](../net.lm2#L15643):**
 
 ```lm2
-net\lwip\altcp_tls_init_session(dest := input_dest)
+net\lwip\altcp_tls_init_session(input_dest)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1565,10 +1567,10 @@ net\lwip\altcp_tls_init_session(dest := input_dest)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `struct altcp_tls_config *` | Параметр исходного C-объявления. |
-| `ip_type` | `u8_t` | Параметр исходного C-объявления. |
+| `config` | `c.lmx_control_extra_lwip_struct_altcp_tls_config_ac87abd3d4` | — |
+| `ip_type` | `c.u8_t` | — |
 
 ```c
 struct altcp_pcb * altcp_tls_new ( struct altcp_tls_config * config , u8_t ip_type )
@@ -1578,10 +1580,10 @@ struct altcp_pcb * altcp_tls_new ( struct altcp_tls_config * config , u8_t ip_ty
 
 **Native result:** `struct altcp_pcb *`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_tls_new`](../net.lm2#L17328):**
 
 ```lm2
-net\lwip\altcp_tls_new(config := input_config; ip_type := input_ip_type)
+net\lwip\altcp_tls_new(input_config input_ip_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1594,10 +1596,10 @@ net\lwip\altcp_tls_new(config := input_config; ip_type := input_ip_type)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Параметр исходного C-объявления. |
-| `from` | `struct altcp_tls_session *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `from` | `c.lmx_control_extra_lwip_struct_altcp_tls_session_62f9c12de9` | — |
 
 ```c
 err_t altcp_tls_set_session ( struct altcp_pcb * conn , struct altcp_tls_session * from )
@@ -1605,10 +1607,10 @@ err_t altcp_tls_set_session ( struct altcp_pcb * conn , struct altcp_tls_session
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_tls_set_session`](../net.lm2#L17107):**
 
 ```lm2
-net\lwip\altcp_tls_set_session(conn := input_conn; from := input_from)
+net\lwip\altcp_tls_set_session(input_conn input_from)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1623,10 +1625,10 @@ net\lwip\altcp_tls_set_session(conn := input_conn; from := input_from)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `struct altcp_tls_config *` | Параметр исходного C-объявления. |
-| `inner_pcb` | `struct altcp_pcb *` | Параметр исходного C-объявления. |
+| `config` | `c.lmx_control_extra_lwip_struct_altcp_tls_config_ac87abd3d4` | — |
+| `inner_pcb` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
 
 ```c
 struct altcp_pcb * altcp_tls_wrap ( struct altcp_tls_config * config , struct altcp_pcb * inner_pcb )
@@ -1634,10 +1636,10 @@ struct altcp_pcb * altcp_tls_wrap ( struct altcp_tls_config * config , struct al
 
 **Native result:** `struct altcp_pcb *`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_tls_wrap`](../net.lm2#L17281):**
 
 ```lm2
-net\lwip\altcp_tls_wrap(config := input_config; inner_pcb := input_inner_pcb)
+net\lwip\altcp_tls_wrap(input_config input_inner_pcb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1652,12 +1654,12 @@ net\lwip\altcp_tls_wrap(config := input_config; inner_pcb := input_inner_pcb)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Параметр исходного C-объявления. |
-| `dataptr` | `const void *` | Параметр исходного C-объявления. |
-| `len` | `u16_t` | Параметр исходного C-объявления. |
-| `apiflags` | `u8_t` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `dataptr` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | — |
+| `len` | `c.u16_t` | — |
+| `apiflags` | `c.u8_t` | — |
 
 ```c
 err_t altcp_write ( struct altcp_pcb * conn , const void * dataptr , u16_t len , u8_t apiflags )
@@ -1665,10 +1667,10 @@ err_t altcp_write ( struct altcp_pcb * conn , const void * dataptr , u16_t len ,
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`altcp_write`](../net.lm2#L17153):**
 
 ```lm2
-net\lwip\altcp_write(conn := input_conn; dataptr := input_dataptr; len := input_len; apiflags := input_apiflags)
+net\lwip\altcp_write(input_conn input_dataptr input_len input_apiflags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1683,10 +1685,10 @@ net\lwip\altcp_write(conn := input_conn; dataptr := input_dataptr; len := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | Параметр исходного C-объявления. |
-| `addr` | `const ip4_addr_t *` | Параметр исходного C-объявления. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `addr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
 
 ```c
 u8_t autoip_accept_packet ( struct netif * netif , const ip4_addr_t * addr )
@@ -1696,10 +1698,10 @@ u8_t autoip_accept_packet ( struct netif * netif , const ip4_addr_t * addr )
 
 **Native result:** `u8_t`.
 
-**Форма вызова:**
+**Форма вызова [`autoip_accept_packet`](../net.lm2#L17943):**
 
 ```lm2
-net\lwip\autoip_accept_packet(netif := input_netif; addr := input_addr)
+net\lwip\autoip_accept_packet(input_netif input_addr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1712,9 +1714,9 @@ net\lwip\autoip_accept_packet(netif := input_netif; addr := input_addr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | Параметр исходного C-объявления. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 void autoip_network_changed_link_down ( struct netif * netif )
@@ -1726,10 +1728,10 @@ void autoip_network_changed_link_down ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`autoip_network_changed_link_down`](../net.lm2#L15803):**
 
 ```lm2
-net\lwip\autoip_network_changed_link_down(netif := input_netif)
+net\lwip\autoip_network_changed_link_down(input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1742,9 +1744,9 @@ net\lwip\autoip_network_changed_link_down(netif := input_netif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | Параметр исходного C-объявления. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 void autoip_network_changed_link_up ( struct netif * netif )
@@ -1756,10 +1758,10 @@ void autoip_network_changed_link_up ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`autoip_network_changed_link_up`](../net.lm2#L15809):**
 
 ```lm2
-net\lwip\autoip_network_changed_link_up(netif := input_netif)
+net\lwip\autoip_network_changed_link_up(input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1772,9 +1774,9 @@ net\lwip\autoip_network_changed_link_up(netif := input_netif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | netif, для которого нужно установить структуру autoip |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | netif, для которого нужно установить структуру autoip |
 
 ```c
 void autoip_remove_struct ( struct netif * netif )
@@ -1782,10 +1784,10 @@ void autoip_remove_struct ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`autoip_remove_struct`](../net.lm2#L15814):**
 
 ```lm2
-net\lwip\autoip_remove_struct(netif := input_netif)
+net\lwip\autoip_remove_struct(input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1798,10 +1800,10 @@ net\lwip\autoip_remove_struct(netif := input_netif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | netif, для которого нужно установить структуру autoip |
-| `autoip` | `struct autoip *` | (неинициализированная) структура autoip, выделенная приложением |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | netif, для которого нужно установить структуру autoip |
+| `autoip` | `c.lmx_control_extra_lwip_struct_autoip_ea37578df2` | (неинициализированная) структура autoip, выделенная приложением |
 
 ```c
 void autoip_set_struct ( struct netif * netif , struct autoip * autoip )
@@ -1809,10 +1811,10 @@ void autoip_set_struct ( struct netif * netif , struct autoip * autoip )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`autoip_set_struct`](../net.lm2#L17894):**
 
 ```lm2
-net\lwip\autoip_set_struct(netif := input_netif; autoip := input_autoip)
+net\lwip\autoip_set_struct(input_netif input_autoip)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1825,9 +1827,9 @@ net\lwip\autoip_set_struct(netif := input_netif; autoip := input_autoip)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | сетевой интерфейс, на котором запускается клиент AutoIP |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс, на котором запускается клиент AutoIP |
 
 ```c
 err_t autoip_start ( struct netif * netif )
@@ -1835,10 +1837,10 @@ err_t autoip_start ( struct netif * netif )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`autoip_start`](../net.lm2#L15729):**
 
 ```lm2
-net\lwip\autoip_start(netif := input_netif)
+net\lwip\autoip_start(input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1851,9 +1853,9 @@ net\lwip\autoip_start(netif := input_netif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | сетевой интерфейс, на котором останавливается клиент AutoIP |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс, на котором останавливается клиент AutoIP |
 
 ```c
 err_t autoip_stop ( struct netif * netif )
@@ -1861,10 +1863,10 @@ err_t autoip_stop ( struct netif * netif )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`autoip_stop`](../net.lm2#L15734):**
 
 ```lm2
-net\lwip\autoip_stop(netif := input_netif)
+net\lwip\autoip_stop(input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1877,9 +1879,9 @@ net\lwip\autoip_stop(netif := input_netif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | нетиф для проверки |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | нетиф для проверки |
 
 ```c
 u8_t autoip_supplied_address ( struct netif * netif )
@@ -1890,10 +1892,10 @@ u8_t autoip_supplied_address ( struct netif * netif )
 **Результат:** 1, если AutoIP предоставил netif->ip_addr (в противном случае укажите BOUND),
 0
 
-**Форма вызова:**
+**Форма вызова [`autoip_supplied_address`](../net.lm2#L15789):**
 
 ```lm2
-net\lwip\autoip_supplied_address(netif := input_netif)
+net\lwip\autoip_supplied_address(input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1906,9 +1908,9 @@ net\lwip\autoip_supplied_address(netif := input_netif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | netif, из которого нужно удалить структуру DHCP |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | netif, из которого нужно удалить структуру DHCP |
 
 ```c
 void dhcp6_cleanup ( struct netif * netif )
@@ -1918,10 +1920,10 @@ void dhcp6_cleanup ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`dhcp6_cleanup`](../net.lm2#L15820):**
 
 ```lm2
-net\lwip\dhcp6_cleanup(netif := input_netif)
+net\lwip\dhcp6_cleanup(input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1934,9 +1936,9 @@ net\lwip\dhcp6_cleanup(netif := input_netif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | Параметр исходного C-объявления. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 void dhcp6_disable ( struct netif * netif )
@@ -1944,10 +1946,10 @@ void dhcp6_disable ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`dhcp6_disable`](../net.lm2#L15825):**
 
 ```lm2
-net\lwip\dhcp6_disable(netif := input_netif)
+net\lwip\dhcp6_disable(input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1962,9 +1964,9 @@ net\lwip\dhcp6_disable(netif := input_netif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | Параметр исходного C-объявления. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 err_t dhcp6_enable_stateful ( struct netif * netif )
@@ -1972,10 +1974,10 @@ err_t dhcp6_enable_stateful ( struct netif * netif )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`dhcp6_enable_stateful`](../net.lm2#L15739):**
 
 ```lm2
-net\lwip\dhcp6_enable_stateful(netif := input_netif)
+net\lwip\dhcp6_enable_stateful(input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1988,9 +1990,9 @@ net\lwip\dhcp6_enable_stateful(netif := input_netif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | Параметр исходного C-объявления. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 err_t dhcp6_enable_stateless ( struct netif * netif )
@@ -1998,10 +2000,10 @@ err_t dhcp6_enable_stateless ( struct netif * netif )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`dhcp6_enable_stateless`](../net.lm2#L15744):**
 
 ```lm2
-net\lwip\dhcp6_enable_stateless(netif := input_netif)
+net\lwip\dhcp6_enable_stateless(input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2016,11 +2018,11 @@ net\lwip\dhcp6_enable_stateless(netif := input_netif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | Параметр исходного C-объявления. |
-| `managed_addr_config` | `u8_t` | Параметр исходного C-объявления. |
-| `other_config` | `u8_t` | Параметр исходного C-объявления. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `managed_addr_config` | `c.u8_t` | — |
+| `other_config` | `c.u8_t` | — |
 
 ```c
 void dhcp6_nd6_ra_trigger ( struct netif * netif , u8_t managed_addr_config , u8_t other_config )
@@ -2030,10 +2032,10 @@ void dhcp6_nd6_ra_trigger ( struct netif * netif , u8_t managed_addr_config , u8
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`dhcp6_nd6_ra_trigger`](../net.lm2#L18224):**
 
 ```lm2
-net\lwip\dhcp6_nd6_ra_trigger(netif := input_netif; managed_addr_config := input_managed_addr_config; other_config := input_other_config)
+net\lwip\dhcp6_nd6_ra_trigger(input_netif input_managed_addr_config input_other_config)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2046,10 +2048,10 @@ net\lwip\dhcp6_nd6_ra_trigger(netif := input_netif; managed_addr_config := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `num_ntp_servers` | `u8_t` | Параметр исходного C-объявления. |
-| `ntp_server_addrs` | `const ip_addr_t *` | Параметр исходного C-объявления. |
+| `num_ntp_servers` | `c.u8_t` | — |
+| `ntp_server_addrs` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
 
 ```c
 extern void dhcp6_set_ntp_servers ( u8_t num_ntp_servers , const ip_addr_t * ntp_server_addrs )
@@ -2059,10 +2061,10 @@ extern void dhcp6_set_ntp_servers ( u8_t num_ntp_servers , const ip_addr_t * ntp
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`dhcp6_set_ntp_servers`](../net.lm2#L19997):**
 
 ```lm2
-net\lwip\dhcp6_set_ntp_servers(num_ntp_servers := input_num_ntp_servers; ntp_server_addrs := input_ntp_server_addrs)
+net\lwip\dhcp6_set_ntp_servers(input_num_ntp_servers input_ntp_server_addrs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2075,10 +2077,10 @@ net\lwip\dhcp6_set_ntp_servers(num_ntp_servers := input_num_ntp_servers; ntp_ser
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | netif, для которого нужно установить структуру DHCP |
-| `dhcp6` | `struct dhcp6 *` | (неинициализированная) структура dhcp6, выделенная приложением |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | netif, для которого нужно установить структуру DHCP |
+| `dhcp6` | `c.lmx_control_extra_lwip_struct_dhcp6_ba7af96b53` | (неинициализированная) структура dhcp6, выделенная приложением |
 
 ```c
 void dhcp6_set_struct ( struct netif * netif , struct dhcp6 * dhcp6 )
@@ -2086,10 +2088,10 @@ void dhcp6_set_struct ( struct netif * netif , struct dhcp6 * dhcp6 )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`dhcp6_set_struct`](../net.lm2#L18035):**
 
 ```lm2
-net\lwip\dhcp6_set_struct(netif := input_netif; dhcp6 := input_dhcp6)
+net\lwip\dhcp6_set_struct(input_netif input_dhcp6)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2115,7 +2117,7 @@ void dhcp6_tmr ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`dhcp6_tmr`](../net.lm2#L20727):**
 
 ```lm2
 net\lwip\dhcp6_tmr()
@@ -2131,9 +2133,9 @@ net\lwip\dhcp6_tmr()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | netif, из которого нужно удалить структуру DHCP |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | netif, из которого нужно удалить структуру DHCP |
 
 ```c
 void dhcp_cleanup ( struct netif * netif )
@@ -2143,10 +2145,10 @@ void dhcp_cleanup ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`dhcp_cleanup`](../net.lm2#L15831):**
 
 ```lm2
-net\lwip\dhcp_cleanup(netif := input_netif)
+net\lwip\dhcp_cleanup(input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2172,7 +2174,7 @@ void dhcp_coarse_tmr ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`dhcp_coarse_tmr`](../net.lm2#L20733):**
 
 ```lm2
 net\lwip\dhcp_coarse_tmr()
@@ -2203,7 +2205,7 @@ void dhcp_fine_tmr ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`dhcp_fine_tmr`](../net.lm2#L20739):**
 
 ```lm2
 net\lwip\dhcp_fine_tmr()
@@ -2219,9 +2221,9 @@ net\lwip\dhcp_fine_tmr()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | Сетевой интерфейс lwIP |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | Сетевой интерфейс lwIP |
 
 ```c
 void dhcp_inform ( struct netif * netif )
@@ -2229,10 +2231,10 @@ void dhcp_inform ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`dhcp_inform`](../net.lm2#L15836):**
 
 ```lm2
-net\lwip\dhcp_inform(netif := input_netif)
+net\lwip\dhcp_inform(input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2245,9 +2247,9 @@ net\lwip\dhcp_inform(netif := input_netif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | Параметр исходного C-объявления. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 void dhcp_network_changed_link_up ( struct netif * netif )
@@ -2259,10 +2261,10 @@ void dhcp_network_changed_link_up ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`dhcp_network_changed_link_up`](../net.lm2#L15842):**
 
 ```lm2
-net\lwip\dhcp_network_changed_link_up(netif := input_netif)
+net\lwip\dhcp_network_changed_link_up(input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2275,9 +2277,9 @@ net\lwip\dhcp_network_changed_link_up(netif := input_netif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | Параметр исходного C-объявления. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 err_t dhcp_release ( struct netif * netif )
@@ -2285,10 +2287,10 @@ err_t dhcp_release ( struct netif * netif )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`dhcp_release`](../net.lm2#L15749):**
 
 ```lm2
-net\lwip\dhcp_release(netif := input_netif)
+net\lwip\dhcp_release(input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2303,9 +2305,9 @@ net\lwip\dhcp_release(netif := input_netif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | сетевой интерфейс |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс |
 
 ```c
 void dhcp_release_and_stop ( struct netif * netif )
@@ -2313,10 +2315,10 @@ void dhcp_release_and_stop ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`dhcp_release_and_stop`](../net.lm2#L15847):**
 
 ```lm2
-net\lwip\dhcp_release_and_stop(netif := input_netif)
+net\lwip\dhcp_release_and_stop(input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2329,9 +2331,9 @@ net\lwip\dhcp_release_and_stop(netif := input_netif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | сетевой интерфейс, который должен продлить аренду |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс, который должен продлить аренду |
 
 ```c
 err_t dhcp_renew ( struct netif * netif )
@@ -2339,10 +2341,10 @@ err_t dhcp_renew ( struct netif * netif )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`dhcp_renew`](../net.lm2#L15754):**
 
 ```lm2
-net\lwip\dhcp_renew(netif := input_netif)
+net\lwip\dhcp_renew(input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2355,10 +2357,10 @@ net\lwip\dhcp_renew(netif := input_netif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `num_ntp_servers` | `u8_t` | Параметр исходного C-объявления. |
-| `ntp_server_addrs` | `const ip4_addr_t *` | Параметр исходного C-объявления. |
+| `num_ntp_servers` | `c.u8_t` | — |
+| `ntp_server_addrs` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
 
 ```c
 extern void dhcp_set_ntp_servers ( u8_t num_ntp_servers , const ip4_addr_t * ntp_server_addrs )
@@ -2368,10 +2370,10 @@ extern void dhcp_set_ntp_servers ( u8_t num_ntp_servers , const ip4_addr_t * ntp
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`dhcp_set_ntp_servers`](../net.lm2#L19984):**
 
 ```lm2
-net\lwip\dhcp_set_ntp_servers(num_ntp_servers := input_num_ntp_servers; ntp_server_addrs := input_ntp_server_addrs)
+net\lwip\dhcp_set_ntp_servers(input_num_ntp_servers input_ntp_server_addrs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2384,10 +2386,10 @@ net\lwip\dhcp_set_ntp_servers(num_ntp_servers := input_num_ntp_servers; ntp_serv
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | netif, для которого нужно установить структуру DHCP |
-| `dhcp` | `struct dhcp *` | (неинициализированная) структура DHCP, выделенная приложением |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | netif, для которого нужно установить структуру DHCP |
+| `dhcp` | `c.lmx_control_extra_lwip_struct_dhcp_c56bddcd0f` | (неинициализированная) структура DHCP, выделенная приложением |
 
 ```c
 void dhcp_set_struct ( struct netif * netif , struct dhcp * dhcp )
@@ -2395,10 +2397,10 @@ void dhcp_set_struct ( struct netif * netif , struct dhcp * dhcp )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`dhcp_set_struct`](../net.lm2#L17858):**
 
 ```lm2
-net\lwip\dhcp_set_struct(netif := input_netif; dhcp := input_dhcp)
+net\lwip\dhcp_set_struct(input_netif input_dhcp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2411,9 +2413,9 @@ net\lwip\dhcp_set_struct(netif := input_netif; dhcp := input_dhcp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | Сетевой интерфейс lwIP |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | Сетевой интерфейс lwIP |
 
 ```c
 err_t dhcp_start ( struct netif * netif )
@@ -2423,10 +2425,10 @@ err_t dhcp_start ( struct netif * netif )
 - ERR_OK - Нет ошибки
 - ERR_MEM - Недостаточно memory
 
-**Форма вызова:**
+**Форма вызова [`dhcp_start`](../net.lm2#L15760):**
 
 ```lm2
-net\lwip\dhcp_start(netif := input_netif)
+net\lwip\dhcp_start(input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2439,9 +2441,9 @@ net\lwip\dhcp_start(netif := input_netif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | Параметр исходного C-объявления. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс |
 
 ```c
 void dhcp_stop ( struct netif * netif )
@@ -2449,17 +2451,15 @@ void dhcp_stop ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`dhcp_stop`](../net.lm2#L15852):**
 
 ```lm2
-net\lwip\dhcp_stop(netif := input_netif)
+net\lwip\dhcp_stop(input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [dhcp.h:129](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/dhcp.h#L129)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [dhcp.h:129](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/dhcp.h#L129) · [dhcp.c:1413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/ipv4/dhcp.c#L1413) · [dhcp.c:1319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/ipv4/dhcp.c#L1319)
 
 
 <a id="method-capi_93dbb5f406e9aa92"></a>
@@ -2467,9 +2467,9 @@ net\lwip\dhcp_stop(netif := input_netif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `const struct netif *` | нетиф для проверки |
+| `netif` | `c.lmx_control_extra_lwip_readonly_struct_netif_1ccb58d1c3` | нетиф для проверки |
 
 ```c
 u8_t dhcp_supplied_address ( const struct netif * netif )
@@ -2480,10 +2480,10 @@ u8_t dhcp_supplied_address ( const struct netif * netif )
 **Результат:** 1, если DHCP предоставил netif->ip_addr (в противном случае указывается BOUND или RENEWING),
 0
 
-**Форма вызова:**
+**Форма вызова [`dhcp_supplied_address`](../net.lm2#L15505):**
 
 ```lm2
-net\lwip\dhcp_supplied_address(netif := input_netif)
+net\lwip\dhcp_supplied_address(input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2496,12 +2496,12 @@ net\lwip\dhcp_supplied_address(netif := input_netif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hostname` | `const char *` | имя хоста, которое должно быть запрошено |
-| `addr` | `ip_addr_t *` | pointer на ip_addr_t, где хранить адрес, если он уже кэширован в dns_table (действителен только в том случае, если возвращается ERR_OK!) |
-| `found` | `dns_found_callback` | callback, которая будет вызываться в случае успеха, сбоя или timeout (только если возвращается ERR_INPROGRESS!) |
-| `callback_arg` | `void *` | argument для передачи в callback |
+| `hostname` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | имя хоста, которое должно быть запрошено |
+| `addr` | `@c.ip_addr_t` | pointer на ip_addr_t, где хранить адрес, если он уже кэширован в dns_table (действителен только в том случае, если возвращается ERR_OK!) |
+| `found` | `c.dns_found_callback` | callback, которая будет вызываться в случае успеха, сбоя или timeout (только если возвращается ERR_INPROGRESS!) |
+| `callback_arg` | `@` | argument для передачи в callback |
 
 ```c
 err_t dns_gethostbyname ( const char * hostname , ip_addr_t * addr , dns_found_callback found , void * callback_arg )
@@ -2509,10 +2509,10 @@ err_t dns_gethostbyname ( const char * hostname , ip_addr_t * addr , dns_found_c
 
 **Результат:** код возврата err_t.
 
-**Форма вызова:**
+**Форма вызова [`dns_gethostbyname`](../net.lm2#L16620):**
 
 ```lm2
-net\lwip\dns_gethostbyname(hostname := input_hostname; addr := input_addr; found := input_found; callback_arg := input_callback_arg)
+net\lwip\dns_gethostbyname(input_hostname input_addr input_found input_callback_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2525,13 +2525,13 @@ net\lwip\dns_gethostbyname(hostname := input_hostname; addr := input_addr; found
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hostname` | `const char *` | имя хоста, которое должно быть запрошено |
-| `addr` | `ip_addr_t *` | pointer на ip_addr_t, где хранить адрес, если он уже кэширован в dns_table (действителен только в том случае, если возвращается ERR_OK!) |
-| `found` | `dns_found_callback` | callback, которая будет вызываться в случае успеха, сбоя или timeout (только если возвращается ERR_INPROGRESS!) |
-| `callback_arg` | `void *` | argument для передачи в callback |
-| `dns_addrtype` | `u8_t` | - LWIP_DNS_ADDRTYPE_IPV4_IPV6: сначала попробуйте разрешить IPv4, попробуйте IPv6, если не удается только IPv4. - LWIP_DNS_ADDRTYPE_IPV6_IPV4: сначала попробуйте разрешить IPv6, попробуйте IPv4, если не удается, только IPv6. - LWIP_DNS_ADDRTYPE_IPV4: попробуйте разрешить только IPv4. - LWIP_DNS_ADDRTYPE_IPV6: попробуйте разрешить только IPv6. |
+| `hostname` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | имя хоста, которое должно быть запрошено |
+| `addr` | `@c.ip_addr_t` | pointer на ip_addr_t, где хранить адрес, если он уже кэширован в dns_table (действителен только в том случае, если возвращается ERR_OK!) |
+| `found` | `c.dns_found_callback` | callback, которая будет вызываться в случае успеха, сбоя или timeout (только если возвращается ERR_INPROGRESS!) |
+| `callback_arg` | `@` | argument для передачи в callback |
+| `dns_addrtype` | `c.u8_t` | - LWIP_DNS_ADDRTYPE_IPV4_IPV6: сначала попробуйте разрешить IPv4, попробуйте IPv6, если не удается только IPv4. - LWIP_DNS_ADDRTYPE_IPV6_IPV4: сначала попробуйте разрешить IPv6, попробуйте IPv4, если не удается, только IPv6. - LWIP_DNS_ADDRTYPE_IPV4: попробуйте разрешить только IPv4. - LWIP_DNS_ADDRTYPE_IPV6: попробуйте разрешить только IPv6. |
 
 ```c
 err_t dns_gethostbyname_addrtype ( const char * hostname , ip_addr_t * addr , dns_found_callback found , void * callback_arg , u8_t dns_addrtype )
@@ -2539,10 +2539,10 @@ err_t dns_gethostbyname_addrtype ( const char * hostname , ip_addr_t * addr , dn
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`dns_gethostbyname_addrtype`](../net.lm2#L16642):**
 
 ```lm2
-net\lwip\dns_gethostbyname_addrtype(hostname := input_hostname; addr := input_addr; found := input_found; callback_arg := input_callback_arg; dns_addrtype := input_dns_addrtype)
+net\lwip\dns_gethostbyname_addrtype(input_hostname input_addr input_found input_callback_arg input_dns_addrtype)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2555,9 +2555,9 @@ net\lwip\dns_gethostbyname_addrtype(hostname := input_hostname; addr := input_ad
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `numdns` | `u8_t` | index сервера DNS |
+| `numdns` | `c.u8_t` | index сервера DNS |
 
 ```c
 const ip_addr_t * dns_getserver ( u8_t numdns )
@@ -2565,10 +2565,10 @@ const ip_addr_t * dns_getserver ( u8_t numdns )
 
 **Результат:** IP адрес индексируемого сервера DNS или "ip_addr_any", если сервер DNS не настроен.
 
-**Форма вызова:**
+**Форма вызова [`dns_getserver`](../net.lm2#L16325):**
 
 ```lm2
-net\lwip\dns_getserver(numdns := input_numdns)
+net\lwip\dns_getserver(input_numdns)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2591,7 +2591,7 @@ void dns_init ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`dns_init`](../net.lm2#L20745):**
 
 ```lm2
 net\lwip\dns_init()
@@ -2607,10 +2607,10 @@ net\lwip\dns_init()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hostname` | `const char *` | имя хоста новой записи |
-| `addr` | `const ip_addr_t *` | IP адрес новой записи |
+| `hostname` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | имя хоста новой записи |
+| `addr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | IP адрес новой записи |
 
 ```c
 err_t dns_local_addhost ( const char * hostname , const ip_addr_t * addr )
@@ -2618,10 +2618,10 @@ err_t dns_local_addhost ( const char * hostname , const ip_addr_t * addr )
 
 **Результат:** ERR_OK в случае успеха или ERR_MEM в случае ошибки memory.
 
-**Форма вызова:**
+**Форма вызова [`dns_local_addhost`](../net.lm2#L16540):**
 
 ```lm2
-net\lwip\dns_local_addhost(hostname := input_hostname; addr := input_addr)
+net\lwip\dns_local_addhost(input_hostname input_addr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2634,10 +2634,10 @@ net\lwip\dns_local_addhost(hostname := input_hostname; addr := input_addr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iterator_fn` | `dns_found_callback` | function, которая вызывается для каждой записи в локальном списке хостов |
-| `iterator_arg` | `void *` | Третий argument передан в iterator_fn |
+| `iterator_fn` | `c.dns_found_callback` | function, которая вызывается для каждой записи в локальном списке хостов |
+| `iterator_arg` | `@` | Третий argument передан в iterator_fn |
 
 ```c
 size_t dns_local_iterate ( dns_found_callback iterator_fn , void * iterator_arg )
@@ -2645,10 +2645,10 @@ size_t dns_local_iterate ( dns_found_callback iterator_fn , void * iterator_arg 
 
 **Результат:** количество записей в локальном списке хостов
 
-**Форма вызова:**
+**Форма вызова [`dns_local_iterate`](../net.lm2#L16440):**
 
 ```lm2
-net\lwip\dns_local_iterate(iterator_fn := input_iterator_fn; iterator_arg := input_iterator_arg)
+net\lwip\dns_local_iterate(input_iterator_fn input_iterator_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2661,11 +2661,11 @@ net\lwip\dns_local_iterate(iterator_fn := input_iterator_fn; iterator_arg := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hostname` | `const char *` | Имя хоста для поиска в локальном списке хостов |
-| `addr` | `ip_addr_t *` | первый адрес IP для имени хоста в локальном списке хостов или IPADDR_NONE, если он не найден. |
-| `dns_addrtype` | `u8_t` | - LWIP_DNS_ADDRTYPE_IPV4_IPV6: попробуйте разрешить IPv4 (внимание: здесь нет резервного варианта!) - LWIP_DNS_ADDRTYPE_IPV6_IPV4: попробуйте разрешить IPv6 (внимание: здесь нет резервного варианта!) - LWIP_DNS_ADDRTYPE_IPV4: попробуйте разрешить только IPv4. - LWIP_DNS_ADDRTYPE_IPV6: попробуйте разрешить только IPv6. |
+| `hostname` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | Имя хоста для поиска в локальном списке хостов |
+| `addr` | `@c.ip_addr_t` | первый адрес IP для имени хоста в локальном списке хостов или IPADDR_NONE, если он не найден. |
+| `dns_addrtype` | `c.u8_t` | - LWIP_DNS_ADDRTYPE_IPV4_IPV6: попробуйте разрешить IPv4 (внимание: здесь нет резервного варианта!) - LWIP_DNS_ADDRTYPE_IPV6_IPV4: попробуйте разрешить IPv6 (внимание: здесь нет резервного варианта!) - LWIP_DNS_ADDRTYPE_IPV4: попробуйте разрешить только IPv4. - LWIP_DNS_ADDRTYPE_IPV6: попробуйте разрешить только IPv6. |
 
 ```c
 err_t dns_local_lookup ( const char * hostname , ip_addr_t * addr , u8_t dns_addrtype )
@@ -2673,10 +2673,10 @@ err_t dns_local_lookup ( const char * hostname , ip_addr_t * addr , u8_t dns_add
 
 **Результат:** ERR_OK, если найден, ERR_ARG, если не найден.
 
-**Форма вызова:**
+**Форма вызова [`dns_local_lookup`](../net.lm2#L16683):**
 
 ```lm2
-net\lwip\dns_local_lookup(hostname := input_hostname; addr := input_addr; dns_addrtype := input_dns_addrtype)
+net\lwip\dns_local_lookup(input_hostname input_addr input_dns_addrtype)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2689,10 +2689,10 @@ net\lwip\dns_local_lookup(hostname := input_hostname; addr := input_addr; dns_ad
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hostname` | `const char *` | имя хоста, записи которого должны быть удалены из локального списка хостов |
-| `addr` | `const ip_addr_t *` | адрес, для которого записи должны быть удалены из локального списка хостов |
+| `hostname` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | имя хоста, записи которого должны быть удалены из локального списка хостов |
+| `addr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | адрес, для которого записи должны быть удалены из локального списка хостов |
 
 ```c
 int dns_local_removehost ( const char * hostname , const ip_addr_t * addr )
@@ -2700,10 +2700,10 @@ int dns_local_removehost ( const char * hostname , const ip_addr_t * addr )
 
 **Результат:** количество удаленных записей
 
-**Форма вызова:**
+**Форма вызова [`dns_local_removehost`](../net.lm2#L16552):**
 
 ```lm2
-net\lwip\dns_local_removehost(hostname := input_hostname; addr := input_addr)
+net\lwip\dns_local_removehost(input_hostname input_addr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2716,10 +2716,10 @@ net\lwip\dns_local_removehost(hostname := input_hostname; addr := input_addr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `numdns` | `u8_t` | index устанавливаемого сервера DNS должен быть < DNS_MAX_SERVERS |
-| `dnsserver` | `const ip_addr_t *` | IP адрес сервера DNS для установки |
+| `numdns` | `c.u8_t` | index устанавливаемого сервера DNS должен быть < DNS_MAX_SERVERS |
+| `dnsserver` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | IP адрес сервера DNS для установки |
 
 ```c
 void dns_setserver ( u8_t numdns , const ip_addr_t * dnsserver )
@@ -2727,10 +2727,10 @@ void dns_setserver ( u8_t numdns , const ip_addr_t * dnsserver )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`dns_setserver`](../net.lm2#L20007):**
 
 ```lm2
-net\lwip\dns_setserver(numdns := input_numdns; dnsserver := input_dnsserver)
+net\lwip\dns_setserver(input_numdns input_dnsserver)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2753,7 +2753,7 @@ void dns_tmr ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`dns_tmr`](../net.lm2#L20752):**
 
 ```lm2
 net\lwip\dns_tmr()
@@ -2769,9 +2769,9 @@ net\lwip\dns_tmr()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `err` | `err_t` | Параметр исходного C-объявления. |
+| `err` | `c.err_t` | — |
 
 ```c
 int err_to_errno ( err_t err )
@@ -2779,10 +2779,10 @@ int err_to_errno ( err_t err )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`err_to_errno`](../net.lm2#L15257):**
 
 ```lm2
-net\lwip\err_to_errno(err := input_err)
+net\lwip\err_to_errno(input_err)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2797,10 +2797,10 @@ net\lwip\err_to_errno(err := input_err)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | сетевой интерфейс lwip, на который следует отправить запрос |
-| `ipaddr` | `const ip4_addr_t *` | адрес IP для объявления |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс lwip, на который следует отправить запрос |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | адрес IP для объявления |
 
 ```c
 err_t etharp_acd_announce ( struct netif * netif , const ip4_addr_t * ipaddr )
@@ -2810,10 +2810,10 @@ err_t etharp_acd_announce ( struct netif * netif , const ip4_addr_t * ipaddr )
 
 **Результат:** ERR_OK, если запрос отправлен. ERR_MEM, если packet ARP не может быть выделен другим packet err_t в случае сбоя.
 
-**Форма вызова:**
+**Форма вызова [`etharp_acd_announce`](../net.lm2#L17986):**
 
 ```lm2
-net\lwip\etharp_acd_announce(netif := input_netif; ipaddr := input_ipaddr)
+net\lwip\etharp_acd_announce(input_netif input_ipaddr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2826,10 +2826,10 @@ net\lwip\etharp_acd_announce(netif := input_netif; ipaddr := input_ipaddr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | сетевой интерфейс lwip, на который следует отправить запрос |
-| `ipaddr` | `const ip4_addr_t *` | адрес IP для проверки |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс lwip, на который следует отправить запрос |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | адрес IP для проверки |
 
 ```c
 err_t etharp_acd_probe ( struct netif * netif , const ip4_addr_t * ipaddr )
@@ -2839,10 +2839,10 @@ err_t etharp_acd_probe ( struct netif * netif , const ip4_addr_t * ipaddr )
 
 **Результат:** ERR_OK, если запрос отправлен. ERR_MEM, если packet ARP не может быть выделен другим packet err_t в случае сбоя.
 
-**Форма вызова:**
+**Форма вызова [`etharp_acd_probe`](../net.lm2#L17995):**
 
 ```lm2
-net\lwip\etharp_acd_probe(netif := input_netif; ipaddr := input_ipaddr)
+net\lwip\etharp_acd_probe(input_netif input_ipaddr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2855,10 +2855,10 @@ net\lwip\etharp_acd_probe(netif := input_netif; ipaddr := input_ipaddr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ipaddr` | `const ip4_addr_t *` | IP адрес для новой статической записи |
-| `ethaddr` | `struct eth_addr *` | сетевой адрес для новой статической записи |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | IP адрес для новой статической записи |
+| `ethaddr` | `c.lmx_control_extra_lwip_struct_eth_addr_6a92fe8942` | сетевой адрес для новой статической записи |
 
 ```c
 err_t etharp_add_static_entry ( const ip4_addr_t * ipaddr , struct eth_addr * ethaddr )
@@ -2868,10 +2868,10 @@ err_t etharp_add_static_entry ( const ip4_addr_t * ipaddr , struct eth_addr * et
 
 **Результат:** См. return value etharp_add_static_entry.
 
-**Форма вызова:**
+**Форма вызова [`etharp_add_static_entry`](../net.lm2#L16723):**
 
 ```lm2
-net\lwip\etharp_add_static_entry(ipaddr := input_ipaddr; ethaddr := input_ethaddr)
+net\lwip\etharp_add_static_entry(input_ipaddr input_ethaddr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2884,9 +2884,9 @@ net\lwip\etharp_add_static_entry(ipaddr := input_ipaddr; ethaddr := input_ethadd
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | указывает на сетевой интерфейс |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | указывает на сетевой интерфейс |
 
 ```c
 void etharp_cleanup_netif ( struct netif * netif )
@@ -2898,10 +2898,10 @@ void etharp_cleanup_netif ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`etharp_cleanup_netif`](../net.lm2#L15860):**
 
 ```lm2
-net\lwip\etharp_cleanup_netif(netif := input_netif)
+net\lwip\etharp_cleanup_netif(input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2914,12 +2914,12 @@ net\lwip\etharp_cleanup_netif(netif := input_netif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | указывает на index интерфейса |
-| `ipaddr` | `const ip4_addr_t *` | указывает на index адреса (сетевой порядок) IP |
-| `eth_ret` | `struct eth_addr * *` | указывает на возврат pointer |
-| `ip_ret` | `const ip4_addr_t * *` | указывает на возврат pointer |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | указывает на index интерфейса |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | указывает на index адреса (сетевой порядок) IP |
+| `eth_ret` | `c.lmx_control_extra_lwip_struct_eth_addr_cce1fe7b2c` | указывает на возврат pointer |
+| `ip_ret` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_4111a4d9d5` | указывает на возврат pointer |
 
 ```c
 ssize_t etharp_find_addr ( struct netif * netif , const ip4_addr_t * ipaddr , struct eth_addr * * eth_ret , const ip4_addr_t * * ip_ret )
@@ -2931,10 +2931,10 @@ ssize_t etharp_find_addr ( struct netif * netif , const ip4_addr_t * ipaddr , st
 
 обратите внимание: address в таблице ARP указаны в сетевом порядке!
 
-**Форма вызова:**
+**Форма вызова [`etharp_find_addr`](../net.lm2#L18078):**
 
 ```lm2
-net\lwip\etharp_find_addr(netif := input_netif; ipaddr := input_ipaddr; eth_ret := input_eth_ret; ip_ret := input_ip_ret)
+net\lwip\etharp_find_addr(input_netif input_ipaddr input_eth_ret input_ip_ret)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2947,12 +2947,12 @@ net\lwip\etharp_find_addr(netif := input_netif; ipaddr := input_ipaddr; eth_ret 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
 | `i` | `size_t` | номер записи от 0 до ARP_TABLE_SIZE |
-| `ipaddr` | `ip4_addr_t * *` | return value: адрес IP |
-| `netif` | `struct netif * *` | return value: указывает на интерфейс |
-| `eth_ret` | `struct eth_addr * *` | return value: адрес ETH |
+| `ipaddr` | `@@c.ip4_addr_t` | return value: адрес IP |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_0a48b03834` | return value: указывает на интерфейс |
+| `eth_ret` | `c.lmx_control_extra_lwip_struct_eth_addr_cce1fe7b2c` | return value: адрес ETH |
 
 ```c
 int etharp_get_entry ( size_t i , ip4_addr_t * * ipaddr , struct netif * * netif , struct eth_addr * * eth_ret )
@@ -2962,10 +2962,10 @@ int etharp_get_entry ( size_t i , ip4_addr_t * * ipaddr , struct netif * * netif
 
 **Результат:** 1 для действительного index, 0 в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`etharp_get_entry`](../net.lm2#L20600):**
 
 ```lm2
-net\lwip\etharp_get_entry(i := input_i; ipaddr := input_ipaddr; netif := input_netif; eth_ret := input_eth_ret)
+net\lwip\etharp_get_entry(input_i input_ipaddr input_netif input_eth_ret)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2978,10 +2978,10 @@ net\lwip\etharp_get_entry(i := input_i; ipaddr := input_ipaddr; netif := input_n
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | packet ARP, пришедший на netif. Освобождается этой function. |
-| `netif` | `struct netif *` | Сетевой интерфейс lwIP, на который прибыл packet pbuf ARP. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | packet ARP, пришедший на netif. Освобождается этой function. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | Сетевой интерфейс lwIP, на который прибыл packet pbuf ARP. |
 
 ```c
 void etharp_input ( struct pbuf * p , struct netif * netif )
@@ -2995,10 +2995,10 @@ void etharp_input ( struct pbuf * p , struct netif * netif )
 
 см.: pbuf_free()
 
-**Форма вызова:**
+**Форма вызова [`etharp_input`](../net.lm2#L18808):**
 
 ```lm2
-net\lwip\etharp_input(p := input_p; netif := input_netif)
+net\lwip\etharp_input(input_p input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3011,11 +3011,11 @@ net\lwip\etharp_input(p := input_p; netif := input_netif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | Сетевой интерфейс lwIP, на который будет отправлен packet IP. |
-| `q` | `struct pbuf *` | Pbuf(ы), содержащие packet IP для отправки. |
-| `ipaddr` | `const ip4_addr_t *` | IP адрес назначения packet. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | Сетевой интерфейс lwIP, на который будет отправлен packet IP. |
+| `q` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | Pbuf(ы), содержащие packet IP для отправки. |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | IP адрес назначения packet. |
 
 ```c
 err_t etharp_output ( struct netif * netif , struct pbuf * q , const ip4_addr_t * ipaddr )
@@ -3029,10 +3029,10 @@ err_t etharp_output ( struct netif * netif , struct pbuf * q , const ip4_addr_t 
 
 **Результат:** - ERR_RTE Нет маршрута к месту назначения (нет шлюза к внешним сетям) или type возвращаемого значения etharp_query() или ethernet_output().
 
-**Форма вызова:**
+**Форма вызова [`etharp_output`](../net.lm2#L17681):**
 
 ```lm2
-net\lwip\etharp_output(netif := input_netif; q := input_q; ipaddr := input_ipaddr)
+net\lwip\etharp_output(input_netif input_q input_ipaddr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3045,11 +3045,11 @@ net\lwip\etharp_output(netif := input_netif; q := input_q; ipaddr := input_ipadd
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | Сетевой интерфейс lwIP, на котором необходимо запрашивать ipaddr. |
-| `ipaddr` | `const ip4_addr_t *` | Адрес IP, который необходимо разрешить. |
-| `q` | `struct pbuf *` | Если это не NULL, pbuf должен быть доставлен по адресу IP. q не освобождается этой function. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | Сетевой интерфейс lwIP, на котором необходимо запрашивать ipaddr. |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | Адрес IP, который необходимо разрешить. |
+| `q` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | Если это не NULL, pbuf должен быть доставлен по адресу IP. q не освобождается этой function. |
 
 ```c
 err_t etharp_query ( struct netif * netif , const ip4_addr_t * ipaddr , struct pbuf * q )
@@ -3073,10 +3073,10 @@ err_t etharp_query ( struct netif * netif , const ip4_addr_t * ipaddr , struct p
 
 примечание: q должен быть только packet ONE, а не queue packet!
 
-**Форма вызова:**
+**Форма вызова [`etharp_query`](../net.lm2#L17742):**
 
 ```lm2
-net\lwip\etharp_query(netif := input_netif; ipaddr := input_ipaddr; q := input_q)
+net\lwip\etharp_query(input_netif input_ipaddr input_q)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3089,9 +3089,9 @@ net\lwip\etharp_query(netif := input_netif; ipaddr := input_ipaddr; q := input_q
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ipaddr` | `const ip4_addr_t *` | IP адрес статической записи, которую нужно удалить. |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | IP адрес статической записи, которую нужно удалить. |
 
 ```c
 err_t etharp_remove_static_entry ( const ip4_addr_t * ipaddr )
@@ -3101,10 +3101,10 @@ err_t etharp_remove_static_entry ( const ip4_addr_t * ipaddr )
 
 **Результат:** ERR_OK: запись удалена ERR_MEM: запись не найдена ERR_ARG: запись была не статической, а динамической
 
-**Форма вызова:**
+**Форма вызова [`etharp_remove_static_entry`](../net.lm2#L15386):**
 
 ```lm2
-net\lwip\etharp_remove_static_entry(ipaddr := input_ipaddr)
+net\lwip\etharp_remove_static_entry(input_ipaddr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3117,10 +3117,10 @@ net\lwip\etharp_remove_static_entry(ipaddr := input_ipaddr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | сетевой интерфейс lwip, на который следует отправить запрос |
-| `ipaddr` | `const ip4_addr_t *` | адрес IP, по которому можно запросить |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс lwip, на который следует отправить запрос |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | адрес IP, по которому можно запросить |
 
 ```c
 err_t etharp_request ( struct netif * netif , const ip4_addr_t * ipaddr )
@@ -3130,10 +3130,10 @@ err_t etharp_request ( struct netif * netif , const ip4_addr_t * ipaddr )
 
 **Результат:** ERR_OK, если запрос отправлен. ERR_MEM, если packet ARP не может быть выделен другим packet err_t в случае сбоя.
 
-**Форма вызова:**
+**Форма вызова [`etharp_request`](../net.lm2#L18004):**
 
 ```lm2
-net\lwip\etharp_request(netif := input_netif; ipaddr := input_ipaddr)
+net\lwip\etharp_request(input_netif input_ipaddr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3158,7 +3158,7 @@ void etharp_tmr ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`etharp_tmr`](../net.lm2#L20758):**
 
 ```lm2
 net\lwip\etharp_tmr()
@@ -3174,11 +3174,11 @@ net\lwip\etharp_tmr()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | Сетевой интерфейс lwIP, на который будет отправлен packet IP. |
-| `q` | `struct pbuf *` | Pbuf(ы), содержащие packet IP для отправки. |
-| `ip6addr` | `const ip6_addr_t *` | IP адрес назначения packet. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | Сетевой интерфейс lwIP, на который будет отправлен packet IP. |
+| `q` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | Pbuf(ы), содержащие packet IP для отправки. |
+| `ip6addr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | IP адрес назначения packet. |
 
 ```c
 err_t ethip6_output ( struct netif * netif , struct pbuf * q , const ip6_addr_t * ip6addr )
@@ -3194,10 +3194,10 @@ err_t ethip6_output ( struct netif * netif , struct pbuf * q , const ip6_addr_t 
 
 **Результат:** - ERR_OK или return value `nd6_get_next_hop_addr_or_queue`.
 
-**Форма вызова:**
+**Форма вызова [`ethip6_output`](../net.lm2#L17758):**
 
 ```lm2
-net\lwip\ethip6_output(netif := input_netif; q := input_q; ip6addr := input_ip6addr)
+net\lwip\ethip6_output(input_netif input_q input_ip6addr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3210,13 +3210,13 @@ net\lwip\ethip6_output(netif := input_netif; q := input_q; ip6addr := input_ip6a
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | Параметр исходного C-объявления. |
-| `cmd` | `int` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `s` | `int` | — |
+| `cmd` | `int` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 int fcntl ( int s , int cmd , ... )
@@ -3226,7 +3226,7 @@ int fcntl ( int s , int cmd , ... )
 
 **Native result:** `int`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `fcntl`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [sockets.h:552](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L552) · [sockets.h:588](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L588)
 
@@ -3236,10 +3236,10 @@ int fcntl ( int s , int cmd , ... )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | входной packet, для которого должен быть отправлен 'unreachable', p->payload, указывающая на заголовок IPv6 |
-| `c` | `enum icmp6_dur_code` | Код ICMPv6 для недостижимого type |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | входной packet, для которого должен быть отправлен 'unreachable', p->payload, указывающая на заголовок IPv6 |
+| `c` | `c.lmx_control_extra_lwip_enum_icmp6_dur_code_eb66fe9298` | Код ICMPv6 для недостижимого type |
 
 ```c
 void icmp6_dest_unreach ( struct pbuf * p , enum icmp6_dur_code c )
@@ -3251,10 +3251,10 @@ void icmp6_dest_unreach ( struct pbuf * p , enum icmp6_dur_code c )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`icmp6_dest_unreach`](../net.lm2#L18464):**
 
 ```lm2
-net\lwip\icmp6_dest_unreach(p := input_p; c := input_c)
+net\lwip\icmp6_dest_unreach(input_p input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3267,10 +3267,10 @@ net\lwip\icmp6_dest_unreach(p := input_p; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | packet mld, p->payload, указывающая на заголовок icmpv6 |
-| `inp` | `struct netif *` | нетиф, на котором был получен этот packet |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | packet mld, p->payload, указывающая на заголовок icmpv6 |
+| `inp` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | нетиф, на котором был получен этот packet |
 
 ```c
 void icmp6_input ( struct pbuf * p , struct netif * inp )
@@ -3282,10 +3282,10 @@ void icmp6_input ( struct pbuf * p , struct netif * inp )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`icmp6_input`](../net.lm2#L18768):**
 
 ```lm2
-net\lwip\icmp6_input(p := input_p; inp := input_inp)
+net\lwip\icmp6_input(input_p input_inp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3298,10 +3298,10 @@ net\lwip\icmp6_input(p := input_p; inp := input_inp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | входной packet, для которого должен быть отправлен «слишком большой packet», p->payload, указывающая на заголовок IPv6 |
-| `mtu` | `u32_t` | максимальное значение mtu, которое мы можем принять |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | входной packet, для которого должен быть отправлен «слишком большой packet», p->payload, указывающая на заголовок IPv6 |
+| `mtu` | `c.u32_t` | максимальное значение mtu, которое мы можем принять |
 
 ```c
 void icmp6_packet_too_big ( struct pbuf * p , u32_t mtu )
@@ -3313,10 +3313,10 @@ void icmp6_packet_too_big ( struct pbuf * p , u32_t mtu )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`icmp6_packet_too_big`](../net.lm2#L18935):**
 
 ```lm2
-net\lwip\icmp6_packet_too_big(p := input_p; mtu := input_mtu)
+net\lwip\icmp6_packet_too_big(input_p input_mtu)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3329,11 +3329,11 @@ net\lwip\icmp6_packet_too_big(p := input_p; mtu := input_mtu)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | входной packet, для которого должна быть отправлена «проблема с параметрами», p->payload, указывающая на заголовок IP |
-| `c` | `enum icmp6_pp_code` | Код ICMPv6 для type проблемы с параметрами |
-| `pointer` | `const void *` | pointer на byte, в котором находится parameter |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | входной packet, для которого должна быть отправлена «проблема с параметрами», p->payload, указывающая на заголовок IP |
+| `c` | `c.lmx_control_extra_lwip_enum_icmp6_pp_code_d501d9282a` | Код ICMPv6 для type проблемы с параметрами |
+| `pointer` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | pointer на byte, в котором находится parameter |
 
 ```c
 void icmp6_param_problem ( struct pbuf * p , enum icmp6_pp_code c , const void * pointer )
@@ -3345,10 +3345,10 @@ void icmp6_param_problem ( struct pbuf * p , enum icmp6_pp_code c , const void *
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`icmp6_param_problem`](../net.lm2#L18492):**
 
 ```lm2
-net\lwip\icmp6_param_problem(p := input_p; c := input_c; pointer := input_pointer)
+net\lwip\icmp6_param_problem(input_p input_c input_pointer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3361,10 +3361,10 @@ net\lwip\icmp6_param_problem(p := input_p; c := input_c; pointer := input_pointe
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | входной packet, для которого должно быть отправлено «превышение времени», p->payload, указывающая на заголовок IPv6 |
-| `c` | `enum icmp6_te_code` | Код ICMPv6 для type превышения времени |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | входной packet, для которого должно быть отправлено «превышение времени», p->payload, указывающая на заголовок IPv6 |
+| `c` | `c.lmx_control_extra_lwip_enum_icmp6_te_code_df86785602` | Код ICMPv6 для type превышения времени |
 
 ```c
 void icmp6_time_exceeded ( struct pbuf * p , enum icmp6_te_code c )
@@ -3376,10 +3376,10 @@ void icmp6_time_exceeded ( struct pbuf * p , enum icmp6_te_code c )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`icmp6_time_exceeded`](../net.lm2#L18477):**
 
 ```lm2
-net\lwip\icmp6_time_exceeded(p := input_p; c := input_c)
+net\lwip\icmp6_time_exceeded(input_p input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3392,12 +3392,12 @@ net\lwip\icmp6_time_exceeded(p := input_p; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | входной packet, для которого должно быть отправлено «превышение времени», p->payload, указывающая на заголовок IPv6 |
-| `c` | `enum icmp6_te_code` | Код ICMPv6 для type превышения времени |
-| `src_addr` | `const ip6_addr_t *` | исходный адрес исходного packet с информацией о зоне |
-| `dest_addr` | `const ip6_addr_t *` | адрес назначения исходного packet с информацией о зоне |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | входной packet, для которого должно быть отправлено «превышение времени», p->payload, указывающая на заголовок IPv6 |
+| `c` | `c.lmx_control_extra_lwip_enum_icmp6_te_code_df86785602` | Код ICMPv6 для type превышения времени |
+| `src_addr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | исходный адрес исходного packet с информацией о зоне |
+| `dest_addr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | адрес назначения исходного packet с информацией о зоне |
 
 ```c
 void icmp6_time_exceeded_with_addrs ( struct pbuf * p , enum icmp6_te_code c , const ip6_addr_t * src_addr , const ip6_addr_t * dest_addr )
@@ -3409,10 +3409,10 @@ void icmp6_time_exceeded_with_addrs ( struct pbuf * p , enum icmp6_te_code c , c
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`icmp6_time_exceeded_with_addrs`](../net.lm2#L18636):**
 
 ```lm2
-net\lwip\icmp6_time_exceeded_with_addrs(p := input_p; c := input_c; src_addr := input_src_addr; dest_addr := input_dest_addr)
+net\lwip\icmp6_time_exceeded_with_addrs(input_p input_c input_src_addr input_dest_addr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3425,10 +3425,10 @@ net\lwip\icmp6_time_exceeded_with_addrs(p := input_p; c := input_c; src_addr := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | входной packet, для которого должен быть отправлен 'unreachable', p->payload, указывающая на заголовок IP |
-| `t` | `enum icmp_dur_type` | type packet 'unreachable' |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | входной packet, для которого должен быть отправлен 'unreachable', p->payload, указывающая на заголовок IP |
+| `t` | `c.lmx_control_extra_lwip_enum_icmp_dur_type_9674a02ed5` | type packet 'unreachable' |
 
 ```c
 void icmp_dest_unreach ( struct pbuf * p , enum icmp_dur_type t )
@@ -3438,10 +3438,10 @@ void icmp_dest_unreach ( struct pbuf * p , enum icmp_dur_type t )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`icmp_dest_unreach`](../net.lm2#L18506):**
 
 ```lm2
-net\lwip\icmp_dest_unreach(p := input_p; t := input_t)
+net\lwip\icmp_dest_unreach(input_p input_t)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3454,10 +3454,10 @@ net\lwip\icmp_dest_unreach(p := input_p; t := input_t)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | packet эхо-запроса icmp, p->payload, указывающая на заголовок icmp |
-| `inp` | `struct netif *` | нетиф, на котором был получен этот packet |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | packet эхо-запроса icmp, p->payload, указывающая на заголовок icmp |
+| `inp` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | нетиф, на котором был получен этот packet |
 
 ```c
 void icmp_input ( struct pbuf * p , struct netif * inp )
@@ -3469,10 +3469,10 @@ void icmp_input ( struct pbuf * p , struct netif * inp )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`icmp_input`](../net.lm2#L18775):**
 
 ```lm2
-net\lwip\icmp_input(p := input_p; inp := input_inp)
+net\lwip\icmp_input(input_p input_inp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3485,10 +3485,10 @@ net\lwip\icmp_input(p := input_p; inp := input_inp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | входной packet, для которого должно быть отправлено «превышение времени», p->payload, указывающая на заголовок IP |
-| `t` | `enum icmp_te_type` | type packet «превышено время» |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | входной packet, для которого должно быть отправлено «превышение времени», p->payload, указывающая на заголовок IP |
+| `t` | `c.lmx_control_extra_lwip_enum_icmp_te_type_1fbd665388` | type packet «превышено время» |
 
 ```c
 void icmp_time_exceeded ( struct pbuf * p , enum icmp_te_type t )
@@ -3498,10 +3498,10 @@ void icmp_time_exceeded ( struct pbuf * p , enum icmp_te_type t )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`icmp_time_exceeded`](../net.lm2#L18619):**
 
 ```lm2
-net\lwip\icmp_time_exceeded(p := input_p; t := input_t)
+net\lwip\icmp_time_exceeded(input_p input_t)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3526,7 +3526,7 @@ void igmp_init ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`igmp_init`](../net.lm2#L20764):**
 
 ```lm2
 net\lwip\igmp_init()
@@ -3542,11 +3542,11 @@ net\lwip\igmp_init()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | получен packet igmp, p->payload указывает на заголовок igmp |
-| `inp` | `struct netif *` | сетевой интерфейс, на котором был получен packet |
-| `dest` | `const ip4_addr_t *` | IP-адрес назначения packet igmp |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | получен packet igmp, p->payload указывает на заголовок igmp |
+| `inp` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс, на котором был получен packet |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | IP-адрес назначения packet igmp |
 
 ```c
 void igmp_input ( struct pbuf * p , struct netif * inp , const ip4_addr_t * dest )
@@ -3556,10 +3556,10 @@ void igmp_input ( struct pbuf * p , struct netif * inp , const ip4_addr_t * dest
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`igmp_input`](../net.lm2#L18272):**
 
 ```lm2
-net\lwip\igmp_input(p := input_p; inp := input_inp; dest := input_dest)
+net\lwip\igmp_input(input_p input_inp input_dest)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3572,10 +3572,10 @@ net\lwip\igmp_input(p := input_p; inp := input_inp; dest := input_dest)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ifaddr` | `const ip4_addr_t *` | IP-адрес сетевого интерфейса, который должен присоединиться к новой группе |
-| `groupaddr` | `const ip4_addr_t *` | IP-адрес группы, к которой присоединиться |
+| `ifaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | IP-адрес сетевого интерфейса, который должен присоединиться к новой группе |
+| `groupaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | IP-адрес группы, к которой присоединиться |
 
 ```c
 err_t igmp_joingroup ( const ip4_addr_t * ifaddr , const ip4_addr_t * groupaddr )
@@ -3583,10 +3583,10 @@ err_t igmp_joingroup ( const ip4_addr_t * ifaddr , const ip4_addr_t * groupaddr 
 
 **Результат:** ERR_OK, если группа была присоединена к сети, err_t в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`igmp_joingroup`](../net.lm2#L15368):**
 
 ```lm2
-net\lwip\igmp_joingroup(ifaddr := input_ifaddr; groupaddr := input_groupaddr)
+net\lwip\igmp_joingroup(input_ifaddr input_groupaddr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3599,10 +3599,10 @@ net\lwip\igmp_joingroup(ifaddr := input_ifaddr; groupaddr := input_groupaddr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | сетевой интерфейс, который должен присоединиться к новой группе |
-| `groupaddr` | `const ip4_addr_t *` | IP-адрес группы, к которой присоединиться |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс, который должен присоединиться к новой группе |
+| `groupaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | IP-адрес группы, к которой присоединиться |
 
 ```c
 err_t igmp_joingroup_netif ( struct netif * netif , const ip4_addr_t * groupaddr )
@@ -3610,10 +3610,10 @@ err_t igmp_joingroup_netif ( struct netif * netif , const ip4_addr_t * groupaddr
 
 **Результат:** ERR_OK, если группа была присоединена по сети, err_t в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`igmp_joingroup_netif`](../net.lm2#L17955):**
 
 ```lm2
-net\lwip\igmp_joingroup_netif(netif := input_netif; groupaddr := input_groupaddr)
+net\lwip\igmp_joingroup_netif(input_netif input_groupaddr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3626,10 +3626,10 @@ net\lwip\igmp_joingroup_netif(netif := input_netif; groupaddr := input_groupaddr
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ifaddr` | `const ip4_addr_t *` | ip адрес сетевого интерфейса, который должен выйти из группы |
-| `groupaddr` | `const ip4_addr_t *` | ip адрес группы, которую оставить |
+| `ifaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | ip адрес сетевого интерфейса, который должен выйти из группы |
+| `groupaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | ip адрес группы, которую оставить |
 
 ```c
 err_t igmp_leavegroup ( const ip4_addr_t * ifaddr , const ip4_addr_t * groupaddr )
@@ -3637,10 +3637,10 @@ err_t igmp_leavegroup ( const ip4_addr_t * ifaddr , const ip4_addr_t * groupaddr
 
 **Результат:** ERR_OK, если группа осталась в сети, err_t в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`igmp_leavegroup`](../net.lm2#L15375):**
 
 ```lm2
-net\lwip\igmp_leavegroup(ifaddr := input_ifaddr; groupaddr := input_groupaddr)
+net\lwip\igmp_leavegroup(input_ifaddr input_groupaddr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3653,10 +3653,10 @@ net\lwip\igmp_leavegroup(ifaddr := input_ifaddr; groupaddr := input_groupaddr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | сетевой интерфейс, который должен выйти из группы |
-| `groupaddr` | `const ip4_addr_t *` | ip адрес группы, которую оставить |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс, который должен выйти из группы |
+| `groupaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | ip адрес группы, которую оставить |
 
 ```c
 err_t igmp_leavegroup_netif ( struct netif * netif , const ip4_addr_t * groupaddr )
@@ -3664,10 +3664,10 @@ err_t igmp_leavegroup_netif ( struct netif * netif , const ip4_addr_t * groupadd
 
 **Результат:** ERR_OK, если группа осталась в нетифе, err_t в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`igmp_leavegroup_netif`](../net.lm2#L17962):**
 
 ```lm2
-net\lwip\igmp_leavegroup_netif(netif := input_netif; groupaddr := input_groupaddr)
+net\lwip\igmp_leavegroup_netif(input_netif input_groupaddr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3680,10 +3680,10 @@ net\lwip\igmp_leavegroup_netif(netif := input_netif; groupaddr := input_groupadd
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ifp` | `struct netif *` | сетевой интерфейс, который нужно искать |
-| `addr` | `const ip4_addr_t *` | IP-адрес группы для поиска |
+| `ifp` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс, который нужно искать |
+| `addr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | IP-адрес группы для поиска |
 
 ```c
 struct igmp_group * igmp_lookfor_group ( struct netif * ifp , const ip4_addr_t * addr )
@@ -3693,10 +3693,10 @@ struct igmp_group * igmp_lookfor_group ( struct netif * ifp , const ip4_addr_t *
 
 **Результат:** структура igmp_group*, если группа найдена, NULL, если группа не найдена.
 
-**Форма вызова:**
+**Форма вызова [`igmp_lookfor_group`](../net.lm2#L17931):**
 
 ```lm2
-net\lwip\igmp_lookfor_group(ifp := input_ifp; addr := input_addr)
+net\lwip\igmp_lookfor_group(input_ifp input_addr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3709,9 +3709,9 @@ net\lwip\igmp_lookfor_group(ifp := input_ifp; addr := input_addr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | сетевой интерфейс, на котором сообщается о членстве в IGMP |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс, на котором сообщается о членстве в IGMP |
 
 ```c
 void igmp_report_groups ( struct netif * netif )
@@ -3721,10 +3721,10 @@ void igmp_report_groups ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`igmp_report_groups`](../net.lm2#L15866):**
 
 ```lm2
-net\lwip\igmp_report_groups(netif := input_netif)
+net\lwip\igmp_report_groups(input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3737,9 +3737,9 @@ net\lwip\igmp_report_groups(netif := input_netif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | сетевой интерфейс, на котором запускается обработка IGMP |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс, на котором запускается обработка IGMP |
 
 ```c
 err_t igmp_start ( struct netif * netif )
@@ -3749,10 +3749,10 @@ err_t igmp_start ( struct netif * netif )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`igmp_start`](../net.lm2#L15766):**
 
 ```lm2
-net\lwip\igmp_start(netif := input_netif)
+net\lwip\igmp_start(input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3765,9 +3765,9 @@ net\lwip\igmp_start(netif := input_netif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | сетевой интерфейс, на котором останавливается обработка IGMP |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс, на котором останавливается обработка IGMP |
 
 ```c
 err_t igmp_stop ( struct netif * netif )
@@ -3777,10 +3777,10 @@ err_t igmp_stop ( struct netif * netif )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`igmp_stop`](../net.lm2#L15772):**
 
 ```lm2
-net\lwip\igmp_stop(netif := input_netif)
+net\lwip\igmp_stop(input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3803,7 +3803,7 @@ function таймера igmp (как для NO_SYS=1 , так и для =0) до
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`igmp_tmr`](../net.lm2#L20771):**
 
 ```lm2
 net\lwip\igmp_tmr()
@@ -3819,10 +3819,10 @@ net\lwip\igmp_tmr()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dataptr` | `const void *` | начало buffer для расчета контрольной суммы (alignment не требуется) |
-| `len` | `u16_t` | длина buffer для вычисления контрольной суммы |
+| `dataptr` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | начало buffer для расчета контрольной суммы (alignment не требуется) |
+| `len` | `c.u16_t` | длина buffer для вычисления контрольной суммы |
 
 ```c
 u16_t inet_chksum ( const void * dataptr , u16_t len )
@@ -3834,10 +3834,10 @@ inet_chksum:
 
 **Результат:** контрольная сумма (как u16_t) сохраняется непосредственно в заголовке протокола.
 
-**Форма вызова:**
+**Форма вызова [`inet_chksum`](../net.lm2#L17027):**
 
 ```lm2
-net\lwip\inet_chksum(dataptr := input_dataptr; len := input_len)
+net\lwip\inet_chksum(input_dataptr input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3850,9 +3850,9 @@ net\lwip\inet_chksum(dataptr := input_dataptr; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | цепочка pbuf, над которой должна быть рассчитана контрольная сумма |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | цепочка pbuf, над которой должна быть рассчитана контрольная сумма |
 
 ```c
 u16_t inet_chksum_pbuf ( struct pbuf * p )
@@ -3862,10 +3862,10 @@ u16_t inet_chksum_pbuf ( struct pbuf * p )
 
 **Результат:** контрольная сумма (как u16_t) сохраняется непосредственно в заголовке протокола.
 
-**Форма вызова:**
+**Форма вызова [`inet_chksum_pbuf`](../net.lm2#L16010):**
 
 ```lm2
-net\lwip\inet_chksum_pbuf(p := input_p)
+net\lwip\inet_chksum_pbuf(input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3878,13 +3878,13 @@ net\lwip\inet_chksum_pbuf(p := input_p)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | цепочка pbufs, над которой должна быть рассчитана контрольная сумма (часть данных IP) |
-| `proto` | `u8_t` | протокол ip (используется для контрольной суммы псевдозаголовка) |
-| `proto_len` | `u16_t` | длина части данных IP (используется для контрольной суммы псевдозаголовка) |
-| `src` | `const ip4_addr_t *` | IP-адрес источника (используется для контрольной суммы псевдозаголовка) |
-| `dest` | `const ip4_addr_t *` | Параметр исходного C-объявления. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | цепочка pbufs, над которой должна быть рассчитана контрольная сумма (часть данных IP) |
+| `proto` | `c.u8_t` | протокол ip (используется для контрольной суммы псевдозаголовка) |
+| `proto_len` | `c.u16_t` | длина части данных IP (используется для контрольной суммы псевдозаголовка) |
+| `src` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | IP-адрес источника (используется для контрольной суммы псевдозаголовка) |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
 
 ```c
 u16_t inet_chksum_pseudo ( struct pbuf * p , u8_t proto , u16_t proto_len , const ip4_addr_t * src , const ip4_addr_t * dest )
@@ -3897,10 +3897,10 @@ inet_chksum_pseudo:
 
 **Результат:** контрольная сумма (как u16_t) сохраняется непосредственно в заголовке протокола.
 
-**Форма вызова:**
+**Форма вызова [`inet_chksum_pseudo`](../net.lm2#L19018):**
 
 ```lm2
-net\lwip\inet_chksum_pseudo(p := input_p; proto := input_proto; proto_len := input_proto_len; src := input_src; dest := input_dest)
+net\lwip\inet_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3913,14 +3913,14 @@ net\lwip\inet_chksum_pseudo(p := input_p; proto := input_proto; proto_len := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | цепочка pbufs, над которой должна быть рассчитана контрольная сумма (часть данных IP) |
-| `proto` | `u8_t` | протокол ip (используется для контрольной суммы псевдозаголовка) |
-| `proto_len` | `u16_t` | длина части данных IP (используется для контрольной суммы псевдозаголовка) |
-| `chksum_len` | `u16_t` | Параметр исходного C-объявления. |
-| `src` | `const ip4_addr_t *` | IP-адрес источника (используется для контрольной суммы псевдозаголовка) |
-| `dest` | `const ip4_addr_t *` | Параметр исходного C-объявления. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | цепочка pbufs, над которой должна быть рассчитана контрольная сумма (часть данных IP) |
+| `proto` | `c.u8_t` | протокол ip (используется для контрольной суммы псевдозаголовка) |
+| `proto_len` | `c.u16_t` | длина части данных IP (используется для контрольной суммы псевдозаголовка) |
+| `chksum_len` | `c.u16_t` | — |
+| `src` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | IP-адрес источника (используется для контрольной суммы псевдозаголовка) |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
 
 ```c
 u16_t inet_chksum_pseudo_partial ( struct pbuf * p , u8_t proto , u16_t proto_len , u16_t chksum_len , const ip4_addr_t * src , const ip4_addr_t * dest )
@@ -3933,10 +3933,10 @@ inet_chksum_pseudo_partial:
 
 **Результат:** контрольная сумма (как u16_t) сохраняется непосредственно в заголовке протокола.
 
-**Форма вызова:**
+**Форма вызова [`inet_chksum_pseudo_partial`](../net.lm2#L19063):**
 
 ```lm2
-net\lwip\inet_chksum_pseudo_partial(p := input_p; proto := input_proto; proto_len := input_proto_len; chksum_len := input_chksum_len; src := input_src; dest := input_dest)
+net\lwip\inet_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3949,10 +3949,10 @@ net\lwip\inet_chksum_pseudo_partial(p := input_p; proto := input_proto; proto_le
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `addr` | `u32_t` | адрес для проверки |
-| `netif` | `const struct netif *` | сетевой интерфейс, по которому проверяется адрес |
+| `addr` | `c.u32_t` | адрес для проверки |
+| `netif` | `c.lmx_control_extra_lwip_readonly_struct_netif_1ccb58d1c3` | сетевой интерфейс, по которому проверяется адрес |
 
 ```c
 u8_t ip4_addr_isbroadcast_u32 ( u32_t addr , const struct netif * netif )
@@ -3964,10 +3964,10 @@ u8_t ip4_addr_isbroadcast_u32 ( u32_t addr , const struct netif * netif )
 
 устарел: переименован в ip4_addr_eq.
 
-**Форма вызова:**
+**Форма вызова [`ip4_addr_isbroadcast_u32`](../net.lm2#L19930):**
 
 ```lm2
-net\lwip\ip4_addr_isbroadcast_u32(addr := input_addr; netif := input_netif)
+net\lwip\ip4_addr_isbroadcast_u32(input_addr input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3980,9 +3980,9 @@ net\lwip\ip4_addr_isbroadcast_u32(addr := input_addr; netif := input_netif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netmask` | `u32_t` | проверяемая сетевая маска IPv4 (в порядке сетевых byte!) |
+| `netmask` | `c.u32_t` | проверяемая сетевая маска IPv4 (в порядке сетевых byte!) |
 
 ```c
 u8_t ip4_addr_netmask_valid ( u32_t netmask )
@@ -3992,10 +3992,10 @@ u8_t ip4_addr_netmask_valid ( u32_t netmask )
 
 **Результат:** 1, если сетевая маска действительна, 0, если нет.
 
-**Форма вызова:**
+**Форма вызова [`ip4_addr_netmask_valid`](../net.lm2#L16265):**
 
 ```lm2
-net\lwip\ip4_addr_netmask_valid(netmask := input_netmask)
+net\lwip\ip4_addr_netmask_valid(input_netmask)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4008,9 +4008,9 @@ net\lwip\ip4_addr_netmask_valid(netmask := input_netmask)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | packet IP, p->payload, указывающая на заголовок IP |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | packet IP, p->payload, указывающая на заголовок IP |
 
 ```c
 void ip4_debug_print ( struct pbuf * p )
@@ -4020,10 +4020,10 @@ void ip4_debug_print ( struct pbuf * p )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ip4_debug_print`](../net.lm2#L16030):**
 
 ```lm2
-net\lwip\ip4_debug_print(p := input_p)
+net\lwip\ip4_debug_print(input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4036,11 +4036,11 @@ net\lwip\ip4_debug_print(p := input_p)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | ip-packet для отправки |
-| `netif` | `struct netif *` | нетиф, на который отправить |
-| `dest` | `const ip4_addr_t *` | IP-адрес назначения, на который отправить |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | ip-packet для отправки |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | нетиф, на который отправить |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | IP-адрес назначения, на который отправить |
 
 ```c
 err_t ip4_frag ( struct pbuf * p , struct netif * netif , const ip4_addr_t * dest )
@@ -4052,10 +4052,10 @@ err_t ip4_frag ( struct pbuf * p , struct netif * netif , const ip4_addr_t * des
 
 **Результат:** ERR_OK в случае успешной отправки, err_t в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`ip4_frag`](../net.lm2#L18287):**
 
 ```lm2
-net\lwip\ip4_frag(p := input_p; netif := input_netif; dest := input_dest)
+net\lwip\ip4_frag(input_p input_netif input_dest)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4068,10 +4068,10 @@ net\lwip\ip4_frag(p := input_p; netif := input_netif; dest := input_dest)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | полученный packet IP (p->payload указывает на заголовок IP) |
-| `inp` | `struct netif *` | нетиф, на котором был получен этот packet |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | полученный packet IP (p->payload указывает на заголовок IP) |
+| `inp` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | нетиф, на котором был получен этот packet |
 
 ```c
 err_t ip4_input ( struct pbuf * p , struct netif * inp )
@@ -4083,10 +4083,10 @@ err_t ip4_input ( struct pbuf * p , struct netif * inp )
 
 **Результат:** ERR_OK, если packet был обработан (может вернуть ERR_*, если он не был обработан, но в настоящее время всегда возвращает ERR_OK)
 
-**Форма вызова:**
+**Форма вызова [`ip4_input`](../net.lm2#L18728):**
 
 ```lm2
-net\lwip\ip4_input(p := input_p; inp := input_inp)
+net\lwip\ip4_input(input_p input_inp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4099,14 +4099,14 @@ net\lwip\ip4_input(p := input_p; inp := input_inp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | packet для отправки (p->payload указывает на данные, например, заголовок следующего протокола; если dest == LWIP_IP_HDRINCL, p уже включает заголовок IP, а p->payload указывает на этот заголовок IP) |
-| `src` | `const ip4_addr_t *` | адрес источника IP для отправки (если src == IP4_ADDR_ANY, в качестве адреса источника используется адрес IP netif, используемый для отправки) |
-| `dest` | `const ip4_addr_t *` | адрес назначения IP для отправки packet |
-| `ttl` | `u8_t` | значение TTL, которое необходимо установить в заголовке IP. |
-| `tos` | `u8_t` | значение TOS, которое необходимо установить в заголовке IP. |
-| `proto` | `u8_t` | PROTOCOL должен быть установлен в заголовке IP. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | packet для отправки (p->payload указывает на данные, например, заголовок следующего протокола; если dest == LWIP_IP_HDRINCL, p уже включает заголовок IP, а p->payload указывает на этот заголовок IP) |
+| `src` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | адрес источника IP для отправки (если src == IP4_ADDR_ANY, в качестве адреса источника используется адрес IP netif, используемый для отправки) |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | адрес назначения IP для отправки packet |
+| `ttl` | `c.u8_t` | значение TTL, которое необходимо установить в заголовке IP. |
+| `tos` | `c.u8_t` | значение TOS, которое необходимо установить в заголовке IP. |
+| `proto` | `c.u8_t` | PROTOCOL должен быть установлен в заголовке IP. |
 
 ```c
 err_t ip4_output ( struct pbuf * p , const ip4_addr_t * src , const ip4_addr_t * dest , u8_t ttl , u8_t tos , u8_t proto )
@@ -4116,10 +4116,10 @@ err_t ip4_output ( struct pbuf * p , const ip4_addr_t * src , const ip4_addr_t *
 
 **Результат:** ERR_RTE, если маршрут не найден, см. ip_output_if() для получения дополнительных return value.
 
-**Форма вызова:**
+**Форма вызова [`ip4_output`](../net.lm2#L18396):**
 
 ```lm2
-net\lwip\ip4_output(p := input_p; src := input_src; dest := input_dest; ttl := input_ttl; tos := input_tos; proto := input_proto)
+net\lwip\ip4_output(input_p input_src input_dest input_ttl input_tos input_proto)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4132,15 +4132,15 @@ net\lwip\ip4_output(p := input_p; src := input_src; dest := input_dest; ttl := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | packet для отправки (p->payload указывает на данные, например, заголовок следующего протокола; если dest == LWIP_IP_HDRINCL, p уже включает заголовок IP, а p->payload указывает на этот заголовок IP) |
-| `src` | `const ip4_addr_t *` | адрес источника IP для отправки (если src == IP4_ADDR_ANY, в качестве адреса источника используется адрес IP netif, используемый для отправки) |
-| `dest` | `const ip4_addr_t *` | адрес назначения IP для отправки packet |
-| `ttl` | `u8_t` | значение TTL, которое необходимо установить в заголовке IP. |
-| `tos` | `u8_t` | значение TOS, которое необходимо установить в заголовке IP. |
-| `proto` | `u8_t` | PROTOCOL должен быть установлен в заголовке IP. |
-| `netif_hint` | `struct netif_hint *` | pointer подсказки вывода netif установлен в netif->hint перед вызовом ip_output_if() |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | packet для отправки (p->payload указывает на данные, например, заголовок следующего протокола; если dest == LWIP_IP_HDRINCL, p уже включает заголовок IP, а p->payload указывает на этот заголовок IP) |
+| `src` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | адрес источника IP для отправки (если src == IP4_ADDR_ANY, в качестве адреса источника используется адрес IP netif, используемый для отправки) |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | адрес назначения IP для отправки packet |
+| `ttl` | `c.u8_t` | значение TTL, которое необходимо установить в заголовке IP. |
+| `tos` | `c.u8_t` | значение TOS, которое необходимо установить в заголовке IP. |
+| `proto` | `c.u8_t` | PROTOCOL должен быть установлен в заголовке IP. |
+| `netif_hint` | `c.lmx_control_extra_lwip_struct_netif_hint_e503d9e170` | pointer подсказки вывода netif установлен в netif->hint перед вызовом ip_output_if() |
 
 ```c
 err_t ip4_output_hinted ( struct pbuf * p , const ip4_addr_t * src , const ip4_addr_t * dest , u8_t ttl , u8_t tos , u8_t proto , struct netif_hint * netif_hint )
@@ -4150,10 +4150,10 @@ err_t ip4_output_hinted ( struct pbuf * p , const ip4_addr_t * src , const ip4_a
 
 **Результат:** ERR_RTE, если маршрут не найден, см. ip_output_if() для получения дополнительных return value.
 
-**Форма вызова:**
+**Форма вызова [`ip4_output_hinted`](../net.lm2#L18591):**
 
 ```lm2
-net\lwip\ip4_output_hinted(p := input_p; src := input_src; dest := input_dest; ttl := input_ttl; tos := input_tos; proto := input_proto; netif_hint := input_netif_hint)
+net\lwip\ip4_output_hinted(input_p input_src input_dest input_ttl input_tos input_proto input_netif_hint)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4166,15 +4166,15 @@ net\lwip\ip4_output_hinted(p := input_p; src := input_src; dest := input_dest; t
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | packet для отправки (p->payload указывает на данные, например, заголовок следующего протокола; если dest == LWIP_IP_HDRINCL, p уже включает заголовок IP, а p->payload указывает на этот заголовок IP) |
-| `src` | `const ip4_addr_t *` | адрес источника IP для отправки (если src == IP4_ADDR_ANY, в качестве адреса источника используется адрес IP netif, используемый для отправки) |
-| `dest` | `const ip4_addr_t *` | адрес назначения IP для отправки packet |
-| `ttl` | `u8_t` | значение TTL, которое необходимо установить в заголовке IP. |
-| `tos` | `u8_t` | значение TOS, которое необходимо установить в заголовке IP. |
-| `proto` | `u8_t` | PROTOCOL должен быть установлен в заголовке IP. |
-| `netif` | `struct netif *` | netif, на который отправить этот packet |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | packet для отправки (p->payload указывает на данные, например, заголовок следующего протокола; если dest == LWIP_IP_HDRINCL, p уже включает заголовок IP, а p->payload указывает на этот заголовок IP) |
+| `src` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | адрес источника IP для отправки (если src == IP4_ADDR_ANY, в качестве адреса источника используется адрес IP netif, используемый для отправки) |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | адрес назначения IP для отправки packet |
+| `ttl` | `c.u8_t` | значение TTL, которое необходимо установить в заголовке IP. |
+| `tos` | `c.u8_t` | значение TOS, которое необходимо установить в заголовке IP. |
+| `proto` | `c.u8_t` | PROTOCOL должен быть установлен в заголовке IP. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | netif, на который отправить этот packet |
 
 ```c
 err_t ip4_output_if ( struct pbuf * p , const ip4_addr_t * src , const ip4_addr_t * dest , u8_t ttl , u8_t tos , u8_t proto , struct netif * netif )
@@ -4187,10 +4187,10 @@ ERR_BUF if p недостаточно места для IP/LINK headers возв
 
 примечание: ip_id: RFC791  «некоторые хосты могут просто использовать уникальные идентификаторы независимо от места назначения»
 
-**Форма вызова:**
+**Форма вызова [`ip4_output_if`](../net.lm2#L18552):**
 
 ```lm2
-net\lwip\ip4_output_if(p := input_p; src := input_src; dest := input_dest; ttl := input_ttl; tos := input_tos; proto := input_proto; netif := input_netif)
+net\lwip\ip4_output_if(input_p input_src input_dest input_ttl input_tos input_proto input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4203,17 +4203,17 @@ net\lwip\ip4_output_if(p := input_p; src := input_src; dest := input_dest; ttl :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | Параметр исходного C-объявления. |
-| `src` | `const ip4_addr_t *` | Параметр исходного C-объявления. |
-| `dest` | `const ip4_addr_t *` | Параметр исходного C-объявления. |
-| `ttl` | `u8_t` | Параметр исходного C-объявления. |
-| `tos` | `u8_t` | Параметр исходного C-объявления. |
-| `proto` | `u8_t` | Параметр исходного C-объявления. |
-| `netif` | `struct netif *` | Параметр исходного C-объявления. |
-| `ip_options` | `void *` | Параметр исходного C-объявления. |
-| `optlen` | `u16_t` | Параметр исходного C-объявления. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
+| `src` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
+| `ttl` | `c.u8_t` | — |
+| `tos` | `c.u8_t` | — |
+| `proto` | `c.u8_t` | — |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `ip_options` | `@` | — |
+| `optlen` | `c.u16_t` | — |
 
 ```c
 err_t ip4_output_if_opt ( struct pbuf * p , const ip4_addr_t * src , const ip4_addr_t * dest , u8_t ttl , u8_t tos , u8_t proto , struct netif * netif , void * ip_options , u16_t optlen )
@@ -4225,10 +4225,10 @@ err_t ip4_output_if_opt ( struct pbuf * p , const ip4_addr_t * src , const ip4_a
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`ip4_output_if_opt`](../net.lm2#L18332):**
 
 ```lm2
-net\lwip\ip4_output_if_opt(p := input_p; src := input_src; dest := input_dest; ttl := input_ttl; tos := input_tos; proto := input_proto; netif := input_netif; ip_options := input_ip_options; optlen := input_optlen)
+net\lwip\ip4_output_if_opt(input_p input_src input_dest input_ttl input_tos input_proto input_netif input_ip_options input_optlen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4241,17 +4241,17 @@ net\lwip\ip4_output_if_opt(p := input_p; src := input_src; dest := input_dest; t
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | Параметр исходного C-объявления. |
-| `src` | `const ip4_addr_t *` | Параметр исходного C-объявления. |
-| `dest` | `const ip4_addr_t *` | Параметр исходного C-объявления. |
-| `ttl` | `u8_t` | Параметр исходного C-объявления. |
-| `tos` | `u8_t` | Параметр исходного C-объявления. |
-| `proto` | `u8_t` | Параметр исходного C-объявления. |
-| `netif` | `struct netif *` | Параметр исходного C-объявления. |
-| `ip_options` | `void *` | Параметр исходного C-объявления. |
-| `optlen` | `u16_t` | Параметр исходного C-объявления. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
+| `src` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
+| `ttl` | `c.u8_t` | — |
+| `tos` | `c.u8_t` | — |
+| `proto` | `c.u8_t` | — |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `ip_options` | `@` | — |
+| `optlen` | `c.u16_t` | — |
 
 ```c
 err_t ip4_output_if_opt_src ( struct pbuf * p , const ip4_addr_t * src , const ip4_addr_t * dest , u8_t ttl , u8_t tos , u8_t proto , struct netif * netif , void * ip_options , u16_t optlen )
@@ -4261,10 +4261,10 @@ err_t ip4_output_if_opt_src ( struct pbuf * p , const ip4_addr_t * src , const i
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`ip4_output_if_opt_src`](../net.lm2#L18346):**
 
 ```lm2
-net\lwip\ip4_output_if_opt_src(p := input_p; src := input_src; dest := input_dest; ttl := input_ttl; tos := input_tos; proto := input_proto; netif := input_netif; ip_options := input_ip_options; optlen := input_optlen)
+net\lwip\ip4_output_if_opt_src(input_p input_src input_dest input_ttl input_tos input_proto input_netif input_ip_options input_optlen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4277,15 +4277,15 @@ net\lwip\ip4_output_if_opt_src(p := input_p; src := input_src; dest := input_des
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | Параметр исходного C-объявления. |
-| `src` | `const ip4_addr_t *` | Параметр исходного C-объявления. |
-| `dest` | `const ip4_addr_t *` | Параметр исходного C-объявления. |
-| `ttl` | `u8_t` | Параметр исходного C-объявления. |
-| `tos` | `u8_t` | Параметр исходного C-объявления. |
-| `proto` | `u8_t` | Параметр исходного C-объявления. |
-| `netif` | `struct netif *` | Параметр исходного C-объявления. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
+| `src` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
+| `ttl` | `c.u8_t` | — |
+| `tos` | `c.u8_t` | — |
+| `proto` | `c.u8_t` | — |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 err_t ip4_output_if_src ( struct pbuf * p , const ip4_addr_t * src , const ip4_addr_t * dest , u8_t ttl , u8_t tos , u8_t proto , struct netif * netif )
@@ -4295,10 +4295,10 @@ err_t ip4_output_if_src ( struct pbuf * p , const ip4_addr_t * src , const ip4_a
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`ip4_output_if_src`](../net.lm2#L18564):**
 
 ```lm2
-net\lwip\ip4_output_if_src(p := input_p; src := input_src; dest := input_dest; ttl := input_ttl; tos := input_tos; proto := input_proto; netif := input_netif)
+net\lwip\ip4_output_if_src(input_p input_src input_dest input_ttl input_tos input_proto input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4311,9 +4311,9 @@ net\lwip\ip4_output_if_src(p := input_p; src := input_src; dest := input_dest; t
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | указывает на цепочку pbuf фрагмента |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | указывает на цепочку pbuf фрагмента |
 
 ```c
 struct pbuf * ip4_reass ( struct pbuf * p )
@@ -4323,10 +4323,10 @@ struct pbuf * ip4_reass ( struct pbuf * p )
 
 **Результат:** NULL, если сборка неполная, ? иначе
 
-**Форма вызова:**
+**Форма вызова [`ip4_reass`](../net.lm2#L15985):**
 
 ```lm2
-net\lwip\ip4_reass(p := input_p)
+net\lwip\ip4_reass(input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4339,9 +4339,9 @@ net\lwip\ip4_reass(p := input_p)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `const ip4_addr_t *` | адрес назначения IP, по которому найти маршрут |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | адрес назначения IP, по которому найти маршрут |
 
 ```c
 struct netif * ip4_route ( const ip4_addr_t * dest )
@@ -4351,10 +4351,10 @@ struct netif * ip4_route ( const ip4_addr_t * dest )
 
 **Результат:** нетиф, по которому отправить, чтобы достичь места назначения
 
-**Форма вызова:**
+**Форма вызова [`ip4_route`](../net.lm2#L15356):**
 
 ```lm2
-net\lwip\ip4_route(dest := input_dest)
+net\lwip\ip4_route(input_dest)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4367,10 +4367,10 @@ net\lwip\ip4_route(dest := input_dest)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const ip4_addr_t *` | Параметр исходного C-объявления. |
-| `dest` | `const ip4_addr_t *` | Параметр исходного C-объявления. |
+| `src` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
 
 ```c
 struct netif * ip4_route_src ( const ip4_addr_t * src , const ip4_addr_t * dest )
@@ -4380,10 +4380,10 @@ struct netif * ip4_route_src ( const ip4_addr_t * src , const ip4_addr_t * dest 
 
 **Native result:** `struct netif *`.
 
-**Форма вызова:**
+**Форма вызова [`ip4_route_src`](../net.lm2#L15399):**
 
 ```lm2
-net\lwip\ip4_route_src(src := input_src; dest := input_dest)
+net\lwip\ip4_route_src(input_src input_dest)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4396,9 +4396,9 @@ net\lwip\ip4_route_src(src := input_src; dest := input_dest)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `default_multicast_netif` | `struct netif *` | Параметр исходного C-объявления. |
+| `default_multicast_netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 void ip4_set_default_multicast_netif ( struct netif * default_multicast_netif )
@@ -4406,10 +4406,10 @@ void ip4_set_default_multicast_netif ( struct netif * default_multicast_netif )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ip4_set_default_multicast_netif`](../net.lm2#L15720):**
 
 ```lm2
-net\lwip\ip4_set_default_multicast_netif(default_multicast_netif := input_default_multicast_netif)
+net\lwip\ip4_set_default_multicast_netif(input_default_multicast_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4424,10 +4424,10 @@ net\lwip\ip4_set_default_multicast_netif(default_multicast_netif := input_defaul
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cp` | `const char *` | Адрес IP в представлении ascii (например, "127.0.0.1") |
-| `addr` | `ip4_addr_t *` | pointer, для которого следует сохранить IP-адрес в сетевом порядке |
+| `cp` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | Адрес IP в представлении ascii (например, "127.0.0.1") |
+| `addr` | `@c.ip4_addr_t` | pointer, для которого следует сохранить IP-адрес в сетевом порядке |
 
 ```c
 int ip4addr_aton ( const char * cp , ip4_addr_t * addr )
@@ -4437,10 +4437,10 @@ int ip4addr_aton ( const char * cp , ip4_addr_t * addr )
 
 **Результат:** 1, если cp можно преобразовать в addr, 0 в случае ошибки
 
-**Форма вызова:**
+**Форма вызова [`ip4addr_aton`](../net.lm2#L16586):**
 
 ```lm2
-net\lwip\ip4addr_aton(cp := input_cp; addr := input_addr)
+net\lwip\ip4addr_aton(input_cp input_addr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4453,9 +4453,9 @@ net\lwip\ip4addr_aton(cp := input_cp; addr := input_addr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `addr` | `const ip4_addr_t *` | IP-адрес в сети для конвертации |
+| `addr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | IP-адрес в сети для конвертации |
 
 ```c
 char * ip4addr_ntoa ( const ip4_addr_t * addr )
@@ -4468,10 +4468,10 @@ char * ip4addr_ntoa ( const ip4_addr_t * addr )
 
 **Результат:** pointer на глобальный статический (!) buffer, содержащий представление ASCII адреса addr.
 
-**Форма вызова:**
+**Форма вызова [`ip4addr_ntoa`](../net.lm2#L15343):**
 
 ```lm2
-net\lwip\ip4addr_ntoa(addr := input_addr)
+net\lwip\ip4addr_ntoa(input_addr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4484,10 +4484,10 @@ net\lwip\ip4addr_ntoa(addr := input_addr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `addr` | `const ip4_addr_t *` | IP-адрес в сети для конвертации |
-| `buf` | `char *` | целевой buffer, в котором хранится string |
+| `addr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | IP-адрес в сети для конвертации |
+| `buf` | `@char` | целевой buffer, в котором хранится string |
 | `buflen` | `int` | длина буфа |
 
 ```c
@@ -4498,10 +4498,10 @@ char * ip4addr_ntoa_r ( const ip4_addr_t * addr , char * buf , int buflen )
 
 **Результат:** либо pointer на buf, который теперь содержит ASCII-представление addr, либо NULL, если buf был слишком мал.
 
-**Форма вызова:**
+**Форма вызова [`ip4addr_ntoa_r`](../net.lm2#L16765):**
 
 ```lm2
-net\lwip\ip4addr_ntoa_r(addr := input_addr; buf := input_buf; buflen := input_buflen)
+net\lwip\ip4addr_ntoa_r(input_addr input_buf input_buflen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4514,13 +4514,13 @@ net\lwip\ip4addr_ntoa_r(addr := input_addr; buf := input_buf; buflen := input_bu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | цепочка pbufs, над которой должна быть рассчитана контрольная сумма (часть данных IP) |
-| `proto` | `u8_t` | протокол ipv6/следующий заголовок (используется для контрольной суммы псевдозаголовка) |
-| `proto_len` | `u16_t` | длина payload ipv6 (используется для контрольной суммы псевдозаголовка) |
-| `src` | `const ip6_addr_t *` | исходный IPv6-адрес (используется для контрольной суммы псевдозаголовка) |
-| `dest` | `const ip6_addr_t *` | IPv6-адрес назначения (используется для контрольной суммы псевдозаголовка) |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | цепочка pbufs, над которой должна быть рассчитана контрольная сумма (часть данных IP) |
+| `proto` | `c.u8_t` | протокол ipv6/следующий заголовок (используется для контрольной суммы псевдозаголовка) |
+| `proto_len` | `c.u16_t` | длина payload ipv6 (используется для контрольной суммы псевдозаголовка) |
+| `src` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | исходный IPv6-адрес (используется для контрольной суммы псевдозаголовка) |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | IPv6-адрес назначения (используется для контрольной суммы псевдозаголовка) |
 
 ```c
 u16_t ip6_chksum_pseudo ( struct pbuf * p , u8_t proto , u16_t proto_len , const ip6_addr_t * src , const ip6_addr_t * dest )
@@ -4530,10 +4530,10 @@ u16_t ip6_chksum_pseudo ( struct pbuf * p , u8_t proto , u16_t proto_len , const
 
 **Результат:** контрольная сумма (как u16_t) сохраняется непосредственно в заголовке протокола.
 
-**Форма вызова:**
+**Форма вызова [`ip6_chksum_pseudo`](../net.lm2#L18998):**
 
 ```lm2
-net\lwip\ip6_chksum_pseudo(p := input_p; proto := input_proto; proto_len := input_proto_len; src := input_src; dest := input_dest)
+net\lwip\ip6_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4546,14 +4546,14 @@ net\lwip\ip6_chksum_pseudo(p := input_p; proto := input_proto; proto_len := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | цепочка pbufs, над которой должна быть рассчитана контрольная сумма (часть данных IP) |
-| `proto` | `u8_t` | протокол ipv6/следующий заголовок (используется для контрольной суммы псевдозаголовка) |
-| `proto_len` | `u16_t` | длина payload ipv6 (используется для контрольной суммы псевдозаголовка) |
-| `chksum_len` | `u16_t` | количество byte payload, используемых для вычисления контрольной суммы |
-| `src` | `const ip6_addr_t *` | исходный IPv6-адрес (используется для контрольной суммы псевдозаголовка) |
-| `dest` | `const ip6_addr_t *` | IPv6-адрес назначения (используется для контрольной суммы псевдозаголовка) |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | цепочка pbufs, над которой должна быть рассчитана контрольная сумма (часть данных IP) |
+| `proto` | `c.u8_t` | протокол ipv6/следующий заголовок (используется для контрольной суммы псевдозаголовка) |
+| `proto_len` | `c.u16_t` | длина payload ipv6 (используется для контрольной суммы псевдозаголовка) |
+| `chksum_len` | `c.u16_t` | количество byte payload, используемых для вычисления контрольной суммы |
+| `src` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | исходный IPv6-адрес (используется для контрольной суммы псевдозаголовка) |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | IPv6-адрес назначения (используется для контрольной суммы псевдозаголовка) |
 
 ```c
 u16_t ip6_chksum_pseudo_partial ( struct pbuf * p , u8_t proto , u16_t proto_len , u16_t chksum_len , const ip6_addr_t * src , const ip6_addr_t * dest )
@@ -4563,10 +4563,10 @@ u16_t ip6_chksum_pseudo_partial ( struct pbuf * p , u8_t proto , u16_t proto_len
 
 **Результат:** контрольная сумма (как u16_t) сохраняется непосредственно в заголовке протокола.
 
-**Форма вызова:**
+**Форма вызова [`ip6_chksum_pseudo_partial`](../net.lm2#L19041):**
 
 ```lm2
-net\lwip\ip6_chksum_pseudo_partial(p := input_p; proto := input_proto; proto_len := input_proto_len; chksum_len := input_chksum_len; src := input_src; dest := input_dest)
+net\lwip\ip6_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4579,9 +4579,9 @@ net\lwip\ip6_chksum_pseudo_partial(p := input_p; proto := input_proto; proto_len
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | packet IPv6, p->payload, указывающая на заголовок IPv6 |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | packet IPv6, p->payload, указывающая на заголовок IPv6 |
 
 ```c
 void ip6_debug_print ( struct pbuf * p )
@@ -4591,10 +4591,10 @@ void ip6_debug_print ( struct pbuf * p )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ip6_debug_print`](../net.lm2#L16036):**
 
 ```lm2
-net\lwip\ip6_debug_print(p := input_p)
+net\lwip\ip6_debug_print(input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4607,11 +4607,11 @@ net\lwip\ip6_debug_print(p := input_p)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | packet ipv6 для отправки |
-| `netif` | `struct netif *` | нетиф, на который отправить |
-| `dest` | `const ip6_addr_t *` | IPv6-адрес назначения, на который отправлять |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | packet ipv6 для отправки |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | нетиф, на который отправить |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | IPv6-адрес назначения, на который отправлять |
 
 ```c
 err_t ip6_frag ( struct pbuf * p , struct netif * netif , const ip6_addr_t * dest )
@@ -4623,10 +4623,10 @@ err_t ip6_frag ( struct pbuf * p , struct netif * netif , const ip6_addr_t * des
 
 **Результат:** ERR_OK в случае успешной отправки, err_t в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`ip6_frag`](../net.lm2#L18522):**
 
 ```lm2
-net\lwip\ip6_frag(p := input_p; netif := input_netif; dest := input_dest)
+net\lwip\ip6_frag(input_p input_netif input_dest)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4639,10 +4639,10 @@ net\lwip\ip6_frag(p := input_p; netif := input_netif; dest := input_dest)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | полученный packet IPv6 (p->payload указывает на заголовок IPv6) |
-| `inp` | `struct netif *` | нетиф, на котором был получен этот packet |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | полученный packet IPv6 (p->payload указывает на заголовок IPv6) |
+| `inp` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | нетиф, на котором был получен этот packet |
 
 ```c
 err_t ip6_input ( struct pbuf * p , struct netif * inp )
@@ -4654,10 +4654,10 @@ err_t ip6_input ( struct pbuf * p , struct netif * inp )
 
 **Результат:** ERR_OK, если packet был обработан (может вернуть ERR_*, если он не был обработан, но в настоящее время всегда возвращает ERR_OK)
 
-**Форма вызова:**
+**Форма вызова [`ip6_input`](../net.lm2#L18739):**
 
 ```lm2
-net\lwip\ip6_input(p := input_p; inp := input_inp)
+net\lwip\ip6_input(input_p input_inp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4670,11 +4670,11 @@ net\lwip\ip6_input(p := input_p; inp := input_inp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | packet, к которому мы добавим заголовок опций |
-| `nexth` | `u8_t` | следующий номер протокола заголовка (например, IP6_NEXTH_ICMP6) |
-| `value` | `u8_t` | значение данных опции оповещения маршрутизатора (например, IP6_ROUTER_ALERT_VALUE_MLD) |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | packet, к которому мы добавим заголовок опций |
+| `nexth` | `c.u8_t` | следующий номер протокола заголовка (например, IP6_NEXTH_ICMP6) |
+| `value` | `c.u8_t` | значение данных опции оповещения маршрутизатора (например, IP6_ROUTER_ALERT_VALUE_MLD) |
 
 ```c
 err_t ip6_options_add_hbh_ra ( struct pbuf * p , u8_t nexth , u8_t value )
@@ -4686,10 +4686,10 @@ err_t ip6_options_add_hbh_ra ( struct pbuf * p , u8_t nexth , u8_t value )
 
 **Результат:** ERR_OK, если был добавлен пошаговый заголовок, ERR_* в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`ip6_options_add_hbh_ra`](../net.lm2#L19079):**
 
 ```lm2
-net\lwip\ip6_options_add_hbh_ra(p := input_p; nexth := input_nexth; value := input_value)
+net\lwip\ip6_options_add_hbh_ra(input_p input_nexth input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4702,14 +4702,14 @@ net\lwip\ip6_options_add_hbh_ra(p := input_p; nexth := input_nexth; value := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | packet для отправки (p->payload указывает на данные, например, заголовок следующего протокола; если dest == LWIP_IP_HDRINCL, p уже включает заголовок IPv6, а p->payload указывает на этот заголовок IPv6) |
-| `src` | `const ip6_addr_t *` | исходный IPv6-адрес для отправки (если src == IP6_ADDR_ANY, адрес IP netif выбирается и используется в качестве исходного адреса. если в качестве источника используется src == NULL, IP6_ADDR_ANY ) |
-| `dest` | `const ip6_addr_t *` | IPv6-адрес назначения для отправки packet |
-| `hl` | `u8_t` | значение Hop Limit, которое должно быть установлено в заголовке IPv6 |
-| `tc` | `u8_t` | значение class трафика, которое необходимо установить в заголовке IPv6. |
-| `nexth` | `u8_t` | Следующий заголовок должен быть установлен в заголовке IPv6. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | packet для отправки (p->payload указывает на данные, например, заголовок следующего протокола; если dest == LWIP_IP_HDRINCL, p уже включает заголовок IPv6, а p->payload указывает на этот заголовок IPv6) |
+| `src` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | исходный IPv6-адрес для отправки (если src == IP6_ADDR_ANY, адрес IP netif выбирается и используется в качестве исходного адреса. если в качестве источника используется src == NULL, IP6_ADDR_ANY ) |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | IPv6-адрес назначения для отправки packet |
+| `hl` | `c.u8_t` | значение Hop Limit, которое должно быть установлено в заголовке IPv6 |
+| `tc` | `c.u8_t` | значение class трафика, которое необходимо установить в заголовке IPv6. |
+| `nexth` | `c.u8_t` | Следующий заголовок должен быть установлен в заголовке IPv6. |
 
 ```c
 err_t ip6_output ( struct pbuf * p , const ip6_addr_t * src , const ip6_addr_t * dest , u8_t hl , u8_t tc , u8_t nexth )
@@ -4719,10 +4719,10 @@ err_t ip6_output ( struct pbuf * p , const ip6_addr_t * src , const ip6_addr_t *
 
 **Результат:** ERR_RTE, если маршрут не найден, см. ip_output_if() для получения дополнительных return value.
 
-**Форма вызова:**
+**Форма вызова [`ip6_output`](../net.lm2#L18371):**
 
 ```lm2
-net\lwip\ip6_output(p := input_p; src := input_src; dest := input_dest; hl := input_hl; tc := input_tc; nexth := input_nexth)
+net\lwip\ip6_output(input_p input_src input_dest input_hl input_tc input_nexth)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4735,15 +4735,15 @@ net\lwip\ip6_output(p := input_p; src := input_src; dest := input_dest; hl := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | packet для отправки (p->payload указывает на данные, например, заголовок следующего протокола; если dest == LWIP_IP_HDRINCL, p уже включает заголовок IPv6, а p->payload указывает на этот заголовок IPv6) |
-| `src` | `const ip6_addr_t *` | исходный IPv6-адрес для отправки (если src == IP6_ADDR_ANY, адрес IP netif выбирается и используется в качестве исходного адреса. если в качестве источника используется src == NULL, IP6_ADDR_ANY ) |
-| `dest` | `const ip6_addr_t *` | IPv6-адрес назначения для отправки packet |
-| `hl` | `u8_t` | значение Hop Limit, которое должно быть установлено в заголовке IPv6 |
-| `tc` | `u8_t` | значение class трафика, которое необходимо установить в заголовке IPv6. |
-| `nexth` | `u8_t` | Следующий заголовок должен быть установлен в заголовке IPv6. |
-| `netif_hint` | `struct netif_hint *` | pointer подсказки вывода netif установлен в netif->hint перед вызовом ip_output_if() |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | packet для отправки (p->payload указывает на данные, например, заголовок следующего протокола; если dest == LWIP_IP_HDRINCL, p уже включает заголовок IPv6, а p->payload указывает на этот заголовок IPv6) |
+| `src` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | исходный IPv6-адрес для отправки (если src == IP6_ADDR_ANY, адрес IP netif выбирается и используется в качестве исходного адреса. если в качестве источника используется src == NULL, IP6_ADDR_ANY ) |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | IPv6-адрес назначения для отправки packet |
+| `hl` | `c.u8_t` | значение Hop Limit, которое должно быть установлено в заголовке IPv6 |
+| `tc` | `c.u8_t` | значение class трафика, которое необходимо установить в заголовке IPv6. |
+| `nexth` | `c.u8_t` | Следующий заголовок должен быть установлен в заголовке IPv6. |
+| `netif_hint` | `c.lmx_control_extra_lwip_struct_netif_hint_e503d9e170` | pointer подсказки вывода netif установлен в netif->hint перед вызовом ip_output_if() |
 
 ```c
 err_t ip6_output_hinted ( struct pbuf * p , const ip6_addr_t * src , const ip6_addr_t * dest , u8_t hl , u8_t tc , u8_t nexth , struct netif_hint * netif_hint )
@@ -4753,10 +4753,10 @@ err_t ip6_output_hinted ( struct pbuf * p , const ip6_addr_t * src , const ip6_a
 
 **Результат:** ERR_RTE, если маршрут не найден, см. ip_output_if() для получения дополнительных return value.
 
-**Форма вызова:**
+**Форма вызова [`ip6_output_hinted`](../net.lm2#L18423):**
 
 ```lm2
-net\lwip\ip6_output_hinted(p := input_p; src := input_src; dest := input_dest; hl := input_hl; tc := input_tc; nexth := input_nexth; netif_hint := input_netif_hint)
+net\lwip\ip6_output_hinted(input_p input_src input_dest input_hl input_tc input_nexth input_netif_hint)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4769,15 +4769,15 @@ net\lwip\ip6_output_hinted(p := input_p; src := input_src; dest := input_dest; h
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | packet для отправки (p->payload указывает на данные, например, заголовок следующего протокола; если dest == LWIP_IP_HDRINCL, p уже включает заголовок IPv6, а p->payload указывает на этот заголовок IPv6) |
-| `src` | `const ip6_addr_t *` | исходный IPv6-адрес для отправки (если src == IP6_ADDR_ANY, адрес IP netif выбирается и используется в качестве исходного адреса. если в качестве источника используется src == NULL, IP6_ADDR_ANY ) (возможно, src неправильно зонирован) |
-| `dest` | `const ip6_addr_t *` | IPv6-адрес назначения для отправки packet (возможно, неправильно зонирован) |
-| `hl` | `u8_t` | значение Hop Limit, которое должно быть установлено в заголовке IPv6 |
-| `tc` | `u8_t` | значение class трафика, которое необходимо установить в заголовке IPv6. |
-| `nexth` | `u8_t` | Следующий заголовок должен быть установлен в заголовке IPv6. |
-| `netif` | `struct netif *` | netif, на который отправить этот packet |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | packet для отправки (p->payload указывает на данные, например, заголовок следующего протокола; если dest == LWIP_IP_HDRINCL, p уже включает заголовок IPv6, а p->payload указывает на этот заголовок IPv6) |
+| `src` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | исходный IPv6-адрес для отправки (если src == IP6_ADDR_ANY, адрес IP netif выбирается и используется в качестве исходного адреса. если в качестве источника используется src == NULL, IP6_ADDR_ANY ) (возможно, src неправильно зонирован) |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | IPv6-адрес назначения для отправки packet (возможно, неправильно зонирован) |
+| `hl` | `c.u8_t` | значение Hop Limit, которое должно быть установлено в заголовке IPv6 |
+| `tc` | `c.u8_t` | значение class трафика, которое необходимо установить в заголовке IPv6. |
+| `nexth` | `c.u8_t` | Следующий заголовок должен быть установлен в заголовке IPv6. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | netif, на который отправить этот packet |
 
 ```c
 err_t ip6_output_if ( struct pbuf * p , const ip6_addr_t * src , const ip6_addr_t * dest , u8_t hl , u8_t tc , u8_t nexth , struct netif * netif )
@@ -4788,10 +4788,10 @@ err_t ip6_output_if ( struct pbuf * p , const ip6_addr_t * src , const ip6_addr_
 **Результат:** ERR_OK, если packet был отправлен OK
 ERR_BUF if p недостаточно места для заголовков IPv6/LINK, возвращает ошибки, возвращаемые netif->output_ip6
 
-**Форма вызова:**
+**Форма вызова [`ip6_output_if`](../net.lm2#L18682):**
 
 ```lm2
-net\lwip\ip6_output_if(p := input_p; src := input_src; dest := input_dest; hl := input_hl; tc := input_tc; nexth := input_nexth; netif := input_netif)
+net\lwip\ip6_output_if(input_p input_src input_dest input_hl input_tc input_nexth input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4804,15 +4804,15 @@ net\lwip\ip6_output_if(p := input_p; src := input_src; dest := input_dest; hl :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | Параметр исходного C-объявления. |
-| `src` | `const ip6_addr_t *` | Параметр исходного C-объявления. |
-| `dest` | `const ip6_addr_t *` | Параметр исходного C-объявления. |
-| `hl` | `u8_t` | Параметр исходного C-объявления. |
-| `tc` | `u8_t` | Параметр исходного C-объявления. |
-| `nexth` | `u8_t` | Параметр исходного C-объявления. |
-| `netif` | `struct netif *` | Параметр исходного C-объявления. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
+| `src` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | — |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | — |
+| `hl` | `c.u8_t` | — |
+| `tc` | `c.u8_t` | — |
+| `nexth` | `c.u8_t` | — |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 err_t ip6_output_if_src ( struct pbuf * p , const ip6_addr_t * src , const ip6_addr_t * dest , u8_t hl , u8_t tc , u8_t nexth , struct netif * netif )
@@ -4822,10 +4822,10 @@ err_t ip6_output_if_src ( struct pbuf * p , const ip6_addr_t * src , const ip6_a
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`ip6_output_if_src`](../net.lm2#L18694):**
 
 ```lm2
-net\lwip\ip6_output_if_src(p := input_p; src := input_src; dest := input_dest; hl := input_hl; tc := input_tc; nexth := input_nexth; netif := input_netif)
+net\lwip\ip6_output_if_src(input_p input_src input_dest input_hl input_tc input_nexth input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4838,9 +4838,9 @@ net\lwip\ip6_output_if_src(p := input_p; src := input_src; dest := input_dest; h
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | указывает на заголовок фрагмента IPv6. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | указывает на заголовок фрагмента IPv6. |
 
 ```c
 struct pbuf * ip6_reass ( struct pbuf * p )
@@ -4850,10 +4850,10 @@ struct pbuf * ip6_reass ( struct pbuf * p )
 
 **Результат:** NULL, если сборка не завершена, pbuf указывает на заголовок IPv6, если сборка завершена.
 
-**Форма вызова:**
+**Форма вызова [`ip6_reass`](../net.lm2#L15992):**
 
 ```lm2
-net\lwip\ip6_reass(p := input_p)
+net\lwip\ip6_reass(input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4874,7 +4874,7 @@ void ip6_reass_tmr ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ip6_reass_tmr`](../net.lm2#L20776):**
 
 ```lm2
 net\lwip\ip6_reass_tmr()
@@ -4892,10 +4892,10 @@ net\lwip\ip6_reass_tmr()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const ip6_addr_t *` | исходный IPv6-адрес, если известен |
-| `dest` | `const ip6_addr_t *` | IPv6-адрес назначения, для которого нужно найти маршрут |
+| `src` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | исходный IPv6-адрес, если известен |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | IPv6-адрес назначения, для которого нужно найти маршрут |
 
 ```c
 struct netif * ip6_route ( const ip6_addr_t * src , const ip6_addr_t * dest )
@@ -4907,10 +4907,10 @@ struct netif * ip6_route ( const ip6_addr_t * src , const ip6_addr_t * dest )
 
 **Результат:** нетиф, по которому отправить, чтобы достичь места назначения
 
-**Форма вызова:**
+**Форма вызова [`ip6_route`](../net.lm2#L15450):**
 
 ```lm2
-net\lwip\ip6_route(src := input_src; dest := input_dest)
+net\lwip\ip6_route(input_src input_dest)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4923,10 +4923,10 @@ net\lwip\ip6_route(src := input_src; dest := input_dest)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | netif, на который отправить packet |
-| `dest` | `const ip6_addr_t *` | пункт назначения, которого мы пытаемся достичь (возможно, он неправильно зонирован) |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | netif, на который отправить packet |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | пункт назначения, которого мы пытаемся достичь (возможно, он неправильно зонирован) |
 
 ```c
 const ip_addr_t * ip6_select_source_address ( struct netif * netif , const ip6_addr_t * dest )
@@ -4934,10 +4934,10 @@ const ip_addr_t * ip6_select_source_address ( struct netif * netif , const ip6_a
 
 **Результат:** наиболее подходящий адрес источника или NULL, если подходящий адрес источника не найден.
 
-**Форма вызова:**
+**Форма вызова [`ip6_select_source_address`](../net.lm2#L17814):**
 
 ```lm2
-net\lwip\ip6_select_source_address(netif := input_netif; dest := input_dest)
+net\lwip\ip6_select_source_address(input_netif input_dest)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4950,10 +4950,10 @@ net\lwip\ip6_select_source_address(netif := input_netif; dest := input_dest)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cp` | `const char *` | IPv6-адрес в представлении ascii (например, "FF01::1") |
-| `addr` | `ip6_addr_t *` | pointer, для которого следует сохранить IP-адрес в сетевом порядке |
+| `cp` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | IPv6-адрес в представлении ascii (например, "FF01::1") |
+| `addr` | `@c.ip6_addr_t` | pointer, для которого следует сохранить IP-адрес в сетевом порядке |
 
 ```c
 int ip6addr_aton ( const char * cp , ip6_addr_t * addr )
@@ -4963,10 +4963,10 @@ int ip6addr_aton ( const char * cp , ip6_addr_t * addr )
 
 **Результат:** 1, если cp можно преобразовать в addr, 0 в случае ошибки
 
-**Форма вызова:**
+**Форма вызова [`ip6addr_aton`](../net.lm2#L16601):**
 
 ```lm2
-net\lwip\ip6addr_aton(cp := input_cp; addr := input_addr)
+net\lwip\ip6addr_aton(input_cp input_addr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4979,9 +4979,9 @@ net\lwip\ip6addr_aton(cp := input_cp; addr := input_addr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `addr` | `const ip6_addr_t *` | ip6 address в network byte order для преобразования. |
+| `addr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | ip6 address в network byte order для преобразования. |
 
 ```c
 char * ip6addr_ntoa ( const ip6_addr_t * addr )
@@ -4994,10 +4994,10 @@ char * ip6addr_ntoa ( const ip6_addr_t * addr )
 
 **Результат:** pointer на глобальный статический (!) buffer, содержащий представление ASCII адреса addr.
 
-**Форма вызова:**
+**Форма вызова [`ip6addr_ntoa`](../net.lm2#L15411):**
 
 ```lm2
-net\lwip\ip6addr_ntoa(addr := input_addr)
+net\lwip\ip6addr_ntoa(input_addr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5010,10 +5010,10 @@ net\lwip\ip6addr_ntoa(addr := input_addr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `addr` | `const ip6_addr_t *` | ip6 address в network byte order для преобразования. |
-| `buf` | `char *` | целевой buffer, в котором хранится string |
+| `addr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | ip6 address в network byte order для преобразования. |
+| `buf` | `@char` | целевой buffer, в котором хранится string |
 | `buflen` | `int` | длина буфа |
 
 ```c
@@ -5024,10 +5024,10 @@ char * ip6addr_ntoa_r ( const ip6_addr_t * addr , char * buf , int buflen )
 
 **Результат:** либо pointer на buf, который теперь содержит ASCII-представление addr, либо NULL, если buf был слишком мал.
 
-**Форма вызова:**
+**Форма вызова [`ip6addr_ntoa_r`](../net.lm2#L16795):**
 
 ```lm2
-net\lwip\ip6addr_ntoa_r(addr := input_addr; buf := input_buf; buflen := input_buflen)
+net\lwip\ip6addr_ntoa_r(input_addr input_buf input_buflen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5040,13 +5040,13 @@ net\lwip\ip6addr_ntoa_r(addr := input_addr; buf := input_buf; buflen := input_bu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | цепочка pbufs, над которой должна быть рассчитана контрольная сумма (часть данных IP) |
-| `proto` | `u8_t` | протокол ip (используется для контрольной суммы псевдозаголовка) |
-| `proto_len` | `u16_t` | длина части данных IP (используется для контрольной суммы псевдозаголовка) |
-| `src` | `const ip_addr_t *` | IP-адрес источника (используется для контрольной суммы псевдозаголовка) |
-| `dest` | `const ip_addr_t *` | Параметр исходного C-объявления. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | цепочка pbufs, над которой должна быть рассчитана контрольная сумма (часть данных IP) |
+| `proto` | `c.u8_t` | протокол ip (используется для контрольной суммы псевдозаголовка) |
+| `proto_len` | `c.u16_t` | длина части данных IP (используется для контрольной суммы псевдозаголовка) |
+| `src` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | IP-адрес источника (используется для контрольной суммы псевдозаголовка) |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
 
 ```c
 u16_t ip_chksum_pseudo ( struct pbuf * p , u8_t proto , u16_t proto_len , const ip_addr_t * src , const ip_addr_t * dest )
@@ -5059,10 +5059,10 @@ ip_chksum_pseudo:
 
 **Результат:** контрольная сумма (как u16_t) сохраняется непосредственно в заголовке протокола.
 
-**Форма вызова:**
+**Форма вызова [`ip_chksum_pseudo`](../net.lm2#L18977):**
 
 ```lm2
-net\lwip\ip_chksum_pseudo(p := input_p; proto := input_proto; proto_len := input_proto_len; src := input_src; dest := input_dest)
+net\lwip\ip_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5075,14 +5075,14 @@ net\lwip\ip_chksum_pseudo(p := input_p; proto := input_proto; proto_len := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | цепочка pbufs, над которой должна быть рассчитана контрольная сумма (часть данных IP) |
-| `proto` | `u8_t` | протокол ip (используется для контрольной суммы псевдозаголовка) |
-| `proto_len` | `u16_t` | длина части данных IP (используется для контрольной суммы псевдозаголовка) |
-| `chksum_len` | `u16_t` | Параметр исходного C-объявления. |
-| `src` | `const ip_addr_t *` | IP-адрес источника (используется для контрольной суммы псевдозаголовка) |
-| `dest` | `const ip_addr_t *` | Параметр исходного C-объявления. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | цепочка pbufs, над которой должна быть рассчитана контрольная сумма (часть данных IP) |
+| `proto` | `c.u8_t` | протокол ip (используется для контрольной суммы псевдозаголовка) |
+| `proto_len` | `c.u16_t` | длина части данных IP (используется для контрольной суммы псевдозаголовка) |
+| `chksum_len` | `c.u16_t` | — |
+| `src` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | IP-адрес источника (используется для контрольной суммы псевдозаголовка) |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
 
 ```c
 u16_t ip_chksum_pseudo_partial ( struct pbuf * p , u8_t proto , u16_t proto_len , u16_t chksum_len , const ip_addr_t * src , const ip_addr_t * dest )
@@ -5094,10 +5094,10 @@ ip_chksum_pseudo_partial:
 
 **Результат:** контрольная сумма (как u16_t) сохраняется непосредственно в заголовке протокола.
 
-**Форма вызова:**
+**Форма вызова [`ip_chksum_pseudo_partial`](../net.lm2#L18957):**
 
 ```lm2
-net\lwip\ip_chksum_pseudo_partial(p := input_p; proto := input_proto; proto_len := input_proto_len; chksum_len := input_chksum_len; src := input_src; dest := input_dest)
+net\lwip\ip_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5110,10 +5110,10 @@ net\lwip\ip_chksum_pseudo_partial(p := input_p; proto := input_proto; proto_len 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | Параметр исходного C-объявления. |
-| `inp` | `struct netif *` | Параметр исходного C-объявления. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
+| `inp` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 err_t ip_input ( struct pbuf * p , struct netif * inp )
@@ -5121,10 +5121,10 @@ err_t ip_input ( struct pbuf * p , struct netif * inp )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`ip_input`](../net.lm2#L18745):**
 
 ```lm2
-net\lwip\ip_input(p := input_p; inp := input_inp)
+net\lwip\ip_input(input_p input_inp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5147,7 +5147,7 @@ void ip_reass_init ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ip_reass_init`](../net.lm2#L20781):**
 
 ```lm2
 net\lwip\ip_reass_init()
@@ -5177,7 +5177,7 @@ void ip_reass_tmr ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ip_reass_tmr`](../net.lm2#L20787):**
 
 ```lm2
 net\lwip\ip_reass_tmr()
@@ -5193,9 +5193,9 @@ net\lwip\ip_reass_tmr()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cp` | `const char *` | Адрес IP в представлении ascii (например, "127.0.0.1") |
+| `cp` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | Адрес IP в представлении ascii (например, "127.0.0.1") |
 
 ```c
 u32_t ipaddr_addr ( const char * cp )
@@ -5208,10 +5208,10 @@ u32_t ipaddr_addr ( const char * cp )
 
 **Результат:** IP-адрес в порядке сети
 
-**Форма вызова:**
+**Форма вызова [`ipaddr_addr`](../net.lm2#L15280):**
 
 ```lm2
-net\lwip\ipaddr_addr(cp := input_cp)
+net\lwip\ipaddr_addr(input_cp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5224,10 +5224,10 @@ net\lwip\ipaddr_addr(cp := input_cp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cp` | `const char *` | string адреса IP для преобразования |
-| `addr` | `ip_addr_t *` | результат конвертации сохраняется здесь |
+| `cp` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | string адреса IP для преобразования |
+| `addr` | `@c.ip_addr_t` | результат конвертации сохраняется здесь |
 
 ```c
 int ipaddr_aton ( const char * cp , ip_addr_t * addr )
@@ -5235,10 +5235,10 @@ int ipaddr_aton ( const char * cp , ip_addr_t * addr )
 
 **Результат:** 1 в случае успеха, 0 в случае ошибки.
 
-**Форма вызова:**
+**Форма вызова [`ipaddr_aton`](../net.lm2#L16655):**
 
 ```lm2
-net\lwip\ipaddr_aton(cp := input_cp; addr := input_addr)
+net\lwip\ipaddr_aton(input_cp input_addr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5251,9 +5251,9 @@ net\lwip\ipaddr_aton(cp := input_cp; addr := input_addr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `addr` | `const ip_addr_t *` | IP-адрес в сети для конвертации |
+| `addr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | IP-адрес в сети для конвертации |
 
 ```c
 char * ipaddr_ntoa ( const ip_addr_t * addr )
@@ -5261,10 +5261,10 @@ char * ipaddr_ntoa ( const ip_addr_t * addr )
 
 **Результат:** pointer на глобальный статический (!) buffer, содержащий представление ASCII адреса addr.
 
-**Форма вызова:**
+**Форма вызова [`ipaddr_ntoa`](../net.lm2#L15482):**
 
 ```lm2
-net\lwip\ipaddr_ntoa(addr := input_addr)
+net\lwip\ipaddr_ntoa(input_addr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5277,10 +5277,10 @@ net\lwip\ipaddr_ntoa(addr := input_addr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `addr` | `const ip_addr_t *` | IP-адрес в сети для конвертации |
-| `buf` | `char *` | целевой buffer, в котором хранится string |
+| `addr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | IP-адрес в сети для конвертации |
+| `buf` | `@char` | целевой buffer, в котором хранится string |
 | `buflen` | `int` | длина буфа |
 
 ```c
@@ -5289,10 +5289,10 @@ char * ipaddr_ntoa_r ( const ip_addr_t * addr , char * buf , int buflen )
 
 **Результат:** либо pointer на buf, который теперь содержит ASCII-представление addr, либо NULL, если buf был слишком мал.
 
-**Форма вызова:**
+**Форма вызова [`ipaddr_ntoa_r`](../net.lm2#L16810):**
 
 ```lm2
-net\lwip\ipaddr_ntoa_r(addr := input_addr; buf := input_buf; buflen := input_buflen)
+net\lwip\ipaddr_ntoa_r(input_addr input_buf input_buflen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5305,11 +5305,11 @@ net\lwip\ipaddr_ntoa_r(addr := input_addr; buf := input_buf; buflen := input_buf
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | Параметр исходного C-объявления. |
-| `addr` | `struct sockaddr *` | Параметр исходного C-объявления. |
-| `addrlen` | `socklen_t *` | Параметр исходного C-объявления. |
+| `s` | `int` | — |
+| `addr` | `c.lmx_control_extra_lwip_struct_sockaddr_b4fba88d2d` | — |
+| `addrlen` | `@c.socklen_t` | — |
 
 ```c
 int lwip_accept ( int s , struct sockaddr * addr , socklen_t * addrlen )
@@ -5317,10 +5317,10 @@ int lwip_accept ( int s , struct sockaddr * addr , socklen_t * addrlen )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_accept`](../net.lm2#L20223):**
 
 ```lm2
-net\lwip\lwip_accept(s := input_s; addr := input_addr; addrlen := input_addrlen)
+net\lwip\lwip_accept(input_s input_addr input_addrlen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5335,11 +5335,11 @@ net\lwip\lwip_accept(s := input_s; addr := input_addr; addrlen := input_addrlen)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | Параметр исходного C-объявления. |
-| `name` | `const struct sockaddr *` | Параметр исходного C-объявления. |
-| `namelen` | `socklen_t` | Параметр исходного C-объявления. |
+| `s` | `int` | — |
+| `name` | `c.lmx_control_extra_lwip_readonly_struct_sockaddr_bf1bc37abd` | — |
+| `namelen` | `c.socklen_t` | — |
 
 ```c
 int lwip_bind ( int s , const struct sockaddr * name , socklen_t namelen )
@@ -5347,10 +5347,10 @@ int lwip_bind ( int s , const struct sockaddr * name , socklen_t namelen )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_bind`](../net.lm2#L20122):**
 
 ```lm2
-net\lwip\lwip_bind(s := input_s; name := input_name; namelen := input_namelen)
+net\lwip\lwip_bind(input_s input_name input_namelen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5365,11 +5365,11 @@ net\lwip\lwip_bind(s := input_s; name := input_name; namelen := input_namelen)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst` | `void *` | Параметр исходного C-объявления. |
-| `src` | `const void *` | Параметр исходного C-объявления. |
-| `len` | `u16_t` | Параметр исходного C-объявления. |
+| `dst` | `@` | — |
+| `src` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | — |
+| `len` | `c.u16_t` | — |
 
 ```c
 u16_t lwip_chksum_copy ( void * dst , const void * src , u16_t len )
@@ -5379,10 +5379,10 @@ u16_t lwip_chksum_copy ( void * dst , const void * src , u16_t len )
 
 **Native result:** `u16_t`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_chksum_copy`](../net.lm2#L20377):**
 
 ```lm2
-net\lwip\lwip_chksum_copy(dst := input_dst; src := input_src; len := input_len)
+net\lwip\lwip_chksum_copy(input_dst input_src input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5395,9 +5395,9 @@ net\lwip\lwip_chksum_copy(dst := input_dst; src := input_src; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | Параметр исходного C-объявления. |
+| `s` | `int` | — |
 
 ```c
 int lwip_close ( int s )
@@ -5405,10 +5405,10 @@ int lwip_close ( int s )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_close`](../net.lm2#L16392):**
 
 ```lm2
-net\lwip\lwip_close(s := input_s)
+net\lwip\lwip_close(input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5423,11 +5423,11 @@ net\lwip\lwip_close(s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | Параметр исходного C-объявления. |
-| `name` | `const struct sockaddr *` | Параметр исходного C-объявления. |
-| `namelen` | `socklen_t` | Параметр исходного C-объявления. |
+| `s` | `int` | — |
+| `name` | `c.lmx_control_extra_lwip_readonly_struct_sockaddr_bf1bc37abd` | — |
+| `namelen` | `c.socklen_t` | — |
 
 ```c
 int lwip_connect ( int s , const struct sockaddr * name , socklen_t namelen )
@@ -5435,10 +5435,10 @@ int lwip_connect ( int s , const struct sockaddr * name , socklen_t namelen )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_connect`](../net.lm2#L20129):**
 
 ```lm2
-net\lwip\lwip_connect(s := input_s; name := input_name; namelen := input_namelen)
+net\lwip\lwip_connect(input_s input_name input_namelen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5453,9 +5453,9 @@ net\lwip\lwip_connect(s := input_s; name := input_name; namelen := input_namelen
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg` | `void *` | неиспользованный argument |
+| `arg` | `@` | неиспользованный argument |
 
 ```c
 void lwip_cyclic_timer ( void * arg )
@@ -5465,10 +5465,10 @@ callback таймера, которая вызывает cycl->handler() и пе
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_cyclic_timer`](../net.lm2#L20908):**
 
 ```lm2
-net\lwip\lwip_cyclic_timer(arg := input_arg)
+net\lwip\lwip_cyclic_timer(input_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5481,11 +5481,11 @@ net\lwip\lwip_cyclic_timer(arg := input_arg)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | Параметр исходного C-объявления. |
-| `cmd` | `int` | Параметр исходного C-объявления. |
-| `val` | `int` | Параметр исходного C-объявления. |
+| `s` | `int` | — |
+| `cmd` | `int` | — |
+| `val` | `int` | — |
 
 ```c
 int lwip_fcntl ( int s , int cmd , int val )
@@ -5493,10 +5493,10 @@ int lwip_fcntl ( int s , int cmd , int val )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_fcntl`](../net.lm2#L16416):**
 
 ```lm2
-net\lwip\lwip_fcntl(s := input_s; cmd := input_cmd; val := input_val)
+net\lwip\lwip_fcntl(input_s input_cmd input_val)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5511,9 +5511,9 @@ net\lwip\lwip_fcntl(s := input_s; cmd := input_cmd; val := input_val)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ai` | `struct addrinfo *` | Параметр исходного C-объявления. |
+| `ai` | `c.lmx_control_extra_lwip_struct_addrinfo_e9334b949a` | — |
 
 ```c
 void lwip_freeaddrinfo ( struct addrinfo * ai )
@@ -5521,10 +5521,10 @@ void lwip_freeaddrinfo ( struct addrinfo * ai )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_freeaddrinfo`](../net.lm2#L15536):**
 
 ```lm2
-net\lwip\lwip_freeaddrinfo(ai := input_ai)
+net\lwip\lwip_freeaddrinfo(input_ai)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5549,7 +5549,7 @@ u32_t lwip_fuzz_rand ( void )
 
 **Native result:** `u32_t`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_fuzz_rand`](../net.lm2#L20675):**
 
 ```lm2
 net\lwip\lwip_fuzz_rand()
@@ -5565,12 +5565,12 @@ net\lwip\lwip_fuzz_rand()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nodename` | `const char *` | Параметр исходного C-объявления. |
-| `servname` | `const char *` | Параметр исходного C-объявления. |
-| `hints` | `const struct addrinfo *` | Параметр исходного C-объявления. |
-| `res` | `struct addrinfo * *` | Параметр исходного C-объявления. |
+| `nodename` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
+| `servname` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
+| `hints` | `c.lmx_control_extra_lwip_readonly_struct_addrinfo_a5cbe893bc` | — |
+| `res` | `c.lmx_control_extra_lwip_struct_addrinfo_bde75bf4e0` | — |
 
 ```c
 int lwip_getaddrinfo ( const char * nodename , const char * servname , const struct addrinfo * hints , struct addrinfo * * res )
@@ -5578,10 +5578,10 @@ int lwip_getaddrinfo ( const char * nodename , const char * servname , const str
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_getaddrinfo`](../net.lm2#L16470):**
 
 ```lm2
-net\lwip\lwip_getaddrinfo(nodename := input_nodename; servname := input_servname; hints := input_hints; res := input_res)
+net\lwip\lwip_getaddrinfo(input_nodename input_servname input_hints input_res)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5596,9 +5596,9 @@ net\lwip\lwip_getaddrinfo(nodename := input_nodename; servname := input_servname
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `const char *` | Параметр исходного C-объявления. |
+| `name` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
 
 ```c
 struct hostent * lwip_gethostbyname ( const char * name )
@@ -5606,10 +5606,10 @@ struct hostent * lwip_gethostbyname ( const char * name )
 
 **Native result:** `struct hostent *`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_gethostbyname`](../net.lm2#L15298):**
 
 ```lm2
-net\lwip\lwip_gethostbyname(name := input_name)
+net\lwip\lwip_gethostbyname(input_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5624,14 +5624,14 @@ net\lwip\lwip_gethostbyname(name := input_name)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `const char *` | Параметр исходного C-объявления. |
-| `ret` | `struct hostent *` | Параметр исходного C-объявления. |
-| `buf` | `char *` | Параметр исходного C-объявления. |
-| `buflen` | `size_t` | Параметр исходного C-объявления. |
-| `result` | `struct hostent * *` | Параметр исходного C-объявления. |
-| `h_errnop` | `int *` | Параметр исходного C-объявления. |
+| `name` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
+| `ret` | `c.lmx_control_extra_lwip_struct_hostent_76acaa2dc7` | — |
+| `buf` | `@char` | — |
+| `buflen` | `size_t` | — |
+| `result` | `c.lmx_control_extra_lwip_struct_hostent_2a488b3086` | — |
+| `h_errnop` | `@int` | — |
 
 ```c
 int lwip_gethostbyname_r ( const char * name , struct hostent * ret , char * buf , size_t buflen , struct hostent * * result , int * h_errnop )
@@ -5639,10 +5639,10 @@ int lwip_gethostbyname_r ( const char * name , struct hostent * ret , char * buf
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_gethostbyname_r`](../net.lm2#L16527):**
 
 ```lm2
-net\lwip\lwip_gethostbyname_r(name := input_name; ret := input_ret; buf := input_buf; buflen := input_buflen; result := input_result; h_errnop := input_h_errnop)
+net\lwip\lwip_gethostbyname_r(input_name input_ret input_buf input_buflen input_result input_h_errnop)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5657,11 +5657,11 @@ net\lwip\lwip_gethostbyname_r(name := input_name; ret := input_ret; buf := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | Параметр исходного C-объявления. |
-| `name` | `struct sockaddr *` | Параметр исходного C-объявления. |
-| `namelen` | `socklen_t *` | Параметр исходного C-объявления. |
+| `s` | `int` | — |
+| `name` | `c.lmx_control_extra_lwip_struct_sockaddr_b4fba88d2d` | — |
+| `namelen` | `@c.socklen_t` | — |
 
 ```c
 int lwip_getpeername ( int s , struct sockaddr * name , socklen_t * namelen )
@@ -5669,10 +5669,10 @@ int lwip_getpeername ( int s , struct sockaddr * name , socklen_t * namelen )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_getpeername`](../net.lm2#L20236):**
 
 ```lm2
-net\lwip\lwip_getpeername(s := input_s; name := input_name; namelen := input_namelen)
+net\lwip\lwip_getpeername(input_s input_name input_namelen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5687,11 +5687,11 @@ net\lwip\lwip_getpeername(s := input_s; name := input_name; namelen := input_nam
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | Параметр исходного C-объявления. |
-| `name` | `struct sockaddr *` | Параметр исходного C-объявления. |
-| `namelen` | `socklen_t *` | Параметр исходного C-объявления. |
+| `s` | `int` | — |
+| `name` | `c.lmx_control_extra_lwip_struct_sockaddr_b4fba88d2d` | — |
+| `namelen` | `@c.socklen_t` | — |
 
 ```c
 int lwip_getsockname ( int s , struct sockaddr * name , socklen_t * namelen )
@@ -5699,10 +5699,10 @@ int lwip_getsockname ( int s , struct sockaddr * name , socklen_t * namelen )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_getsockname`](../net.lm2#L20243):**
 
 ```lm2
-net\lwip\lwip_getsockname(s := input_s; name := input_name; namelen := input_namelen)
+net\lwip\lwip_getsockname(input_s input_name input_namelen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5717,13 +5717,13 @@ net\lwip\lwip_getsockname(s := input_s; name := input_name; namelen := input_nam
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | Параметр исходного C-объявления. |
-| `level` | `int` | Параметр исходного C-объявления. |
-| `optname` | `int` | Параметр исходного C-объявления. |
-| `optval` | `void *` | Параметр исходного C-объявления. |
-| `optlen` | `socklen_t *` | Параметр исходного C-объявления. |
+| `s` | `int` | — |
+| `level` | `int` | — |
+| `optname` | `int` | — |
+| `optval` | `@` | — |
+| `optlen` | `@c.socklen_t` | — |
 
 ```c
 int lwip_getsockopt ( int s , int level , int optname , void * optval , socklen_t * optlen )
@@ -5731,10 +5731,10 @@ int lwip_getsockopt ( int s , int level , int optname , void * optval , socklen_
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_getsockopt`](../net.lm2#L20293):**
 
 ```lm2
-net\lwip\lwip_getsockopt(s := input_s; level := input_level; optname := input_optname; optval := input_optval; optlen := input_optlen)
+net\lwip\lwip_getsockopt(input_s input_level input_optname input_optval input_optlen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5749,9 +5749,9 @@ net\lwip\lwip_getsockopt(s := input_s; level := input_level; optname := input_op
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `u32_t` | u32_t в byte order хоста |
+| `x` | `c.u32_t` | u32_t в byte order хоста |
 
 ```c
 u32_t lwip_htonl ( u32_t x )
@@ -5761,10 +5761,10 @@ u32_t lwip_htonl ( u32_t x )
 
 **Результат:** n в сетевом byte order
 
-**Форма вызова:**
+**Форма вызова [`lwip_htonl`](../net.lm2#L16276):**
 
 ```lm2
-net\lwip\lwip_htonl(x := input_x)
+net\lwip\lwip_htonl(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5777,9 +5777,9 @@ net\lwip\lwip_htonl(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `u16_t` | u16_t в byte order хоста |
+| `x` | `c.u16_t` | u16_t в byte order хоста |
 
 ```c
 u16_t lwip_htons ( u16_t x )
@@ -5789,10 +5789,10 @@ u16_t lwip_htons ( u16_t x )
 
 **Результат:** n в сетевом byte order
 
-**Форма вызова:**
+**Форма вызова [`lwip_htons`](../net.lm2#L16244):**
 
 ```lm2
-net\lwip\lwip_htons(x := input_x)
+net\lwip\lwip_htons(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5805,10 +5805,10 @@ net\lwip\lwip_htons(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ifindex` | `unsigned int` | Параметр исходного C-объявления. |
-| `ifname` | `char *` | Параметр исходного C-объявления. |
+| `ifindex` | `unsigned` | — |
+| `ifname` | `@char` | — |
 
 ```c
 char * lwip_if_indextoname ( unsigned int ifindex , char * ifname )
@@ -5816,10 +5816,10 @@ char * lwip_if_indextoname ( unsigned int ifindex , char * ifname )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_if_indextoname`](../net.lm2#L20612):**
 
 ```lm2
-net\lwip\lwip_if_indextoname(ifindex := input_ifindex; ifname := input_ifname)
+net\lwip\lwip_if_indextoname(input_ifindex input_ifname)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5834,9 +5834,9 @@ net\lwip\lwip_if_indextoname(ifindex := input_ifindex; ifname := input_ifname)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ifname` | `const char *` | Параметр исходного C-объявления. |
+| `ifname` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
 
 ```c
 unsigned int lwip_if_nametoindex ( const char * ifname )
@@ -5844,10 +5844,10 @@ unsigned int lwip_if_nametoindex ( const char * ifname )
 
 **Native result:** `unsigned int`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_if_nametoindex`](../net.lm2#L15289):**
 
 ```lm2
-net\lwip\lwip_if_nametoindex(ifname := input_ifname)
+net\lwip\lwip_if_nametoindex(input_ifname)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5862,12 +5862,12 @@ net\lwip\lwip_if_nametoindex(ifname := input_ifname)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `af` | `int` | Параметр исходного C-объявления. |
-| `src` | `const void *` | Параметр исходного C-объявления. |
-| `dst` | `char *` | Параметр исходного C-объявления. |
-| `size` | `socklen_t` | Параметр исходного C-объявления. |
+| `af` | `int` | — |
+| `src` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | — |
+| `dst` | `@char` | — |
+| `size` | `c.socklen_t` | — |
 
 ```c
 const char * lwip_inet_ntop ( int af , const void * src , char * dst , socklen_t size )
@@ -5875,10 +5875,10 @@ const char * lwip_inet_ntop ( int af , const void * src , char * dst , socklen_t
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_inet_ntop`](../net.lm2#L20145):**
 
 ```lm2
-net\lwip\lwip_inet_ntop(af := input_af; src := input_src; dst := input_dst; size := input_size)
+net\lwip\lwip_inet_ntop(input_af input_src input_dst input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5893,11 +5893,11 @@ net\lwip\lwip_inet_ntop(af := input_af; src := input_src; dst := input_dst; size
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `af` | `int` | Параметр исходного C-объявления. |
-| `src` | `const char *` | Параметр исходного C-объявления. |
-| `dst` | `void *` | Параметр исходного C-объявления. |
+| `af` | `int` | — |
+| `src` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
+| `dst` | `@` | — |
 
 ```c
 int lwip_inet_pton ( int af , const char * src , void * dst )
@@ -5905,10 +5905,10 @@ int lwip_inet_pton ( int af , const char * src , void * dst )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_inet_pton`](../net.lm2#L20073):**
 
 ```lm2
-net\lwip\lwip_inet_pton(af := input_af; src := input_src; dst := input_dst)
+net\lwip\lwip_inet_pton(input_af input_src input_dst)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5933,7 +5933,7 @@ void lwip_init ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_init`](../net.lm2#L20793):**
 
 ```lm2
 net\lwip\lwip_init()
@@ -5949,11 +5949,11 @@ net\lwip\lwip_init()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | Параметр исходного C-объявления. |
-| `cmd` | `long` | Параметр исходного C-объявления. |
-| `argp` | `void *` | Параметр исходного C-объявления. |
+| `s` | `int` | — |
+| `cmd` | `c.long` | — |
+| `argp` | `@` | — |
 
 ```c
 int lwip_ioctl ( int s , long cmd , void * argp )
@@ -5961,10 +5961,10 @@ int lwip_ioctl ( int s , long cmd , void * argp )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_ioctl`](../net.lm2#L20257):**
 
 ```lm2
-net\lwip\lwip_ioctl(s := input_s; cmd := input_cmd; argp := input_argp)
+net\lwip\lwip_ioctl(input_s input_cmd input_argp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5979,11 +5979,11 @@ net\lwip\lwip_ioctl(s := input_s; cmd := input_cmd; argp := input_argp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `result` | `char *` | Параметр исходного C-объявления. |
-| `bufsize` | `size_t` | Параметр исходного C-объявления. |
-| `number` | `int` | Параметр исходного C-объявления. |
+| `result` | `@char` | — |
+| `bufsize` | `size_t` | — |
+| `number` | `int` | — |
 
 ```c
 void lwip_itoa ( char * result , size_t bufsize , int number )
@@ -5993,10 +5993,10 @@ void lwip_itoa ( char * result , size_t bufsize , int number )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_itoa`](../net.lm2#L20582):**
 
 ```lm2
-net\lwip\lwip_itoa(result := input_result; bufsize := input_bufsize; number := input_number)
+net\lwip\lwip_itoa(input_result input_bufsize input_number)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6009,10 +6009,10 @@ net\lwip\lwip_itoa(result := input_result; bufsize := input_bufsize; number := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | Параметр исходного C-объявления. |
-| `backlog` | `int` | Параметр исходного C-объявления. |
+| `s` | `int` | — |
+| `backlog` | `int` | — |
 
 ```c
 int lwip_listen ( int s , int backlog )
@@ -6020,10 +6020,10 @@ int lwip_listen ( int s , int backlog )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_listen`](../net.lm2#L16403):**
 
 ```lm2
-net\lwip\lwip_listen(s := input_s; backlog := input_backlog)
+net\lwip\lwip_listen(input_s input_backlog)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6038,11 +6038,11 @@ net\lwip\lwip_listen(s := input_s; backlog := input_backlog)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s1` | `const void *` | Параметр исходного C-объявления. |
-| `s2` | `const void *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
+| `s1` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | — |
+| `s2` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | — |
+| `len` | `size_t` | — |
 
 ```c
 int lwip_memcmp_consttime ( const void * s1 , const void * s2 , size_t len )
@@ -6052,10 +6052,10 @@ int lwip_memcmp_consttime ( const void * s1 , const void * s2 , size_t len )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_memcmp_consttime`](../net.lm2#L17013):**
 
 ```lm2
-net\lwip\lwip_memcmp_consttime(s1 := input_s1; s2 := input_s2; len := input_len)
+net\lwip\lwip_memcmp_consttime(input_s1 input_s2 input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6068,11 +6068,11 @@ net\lwip\lwip_memcmp_consttime(s1 := input_s1; s2 := input_s2; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fds` | `struct pollfd *` | Параметр исходного C-объявления. |
-| `nfds` | `nfds_t` | Параметр исходного C-объявления. |
-| `timeout` | `int` | Параметр исходного C-объявления. |
+| `fds` | `c.lmx_control_extra_lwip_struct_pollfd_d9e14947fa` | — |
+| `nfds` | `c.nfds_t` | — |
+| `timeout` | `int` | — |
 
 ```c
 int lwip_poll ( struct pollfd * fds , nfds_t nfds , int timeout )
@@ -6080,10 +6080,10 @@ int lwip_poll ( struct pollfd * fds , nfds_t nfds , int timeout )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_poll`](../net.lm2#L19132):**
 
 ```lm2
-net\lwip\lwip_poll(fds := input_fds; nfds := input_nfds; timeout := input_timeout)
+net\lwip\lwip_poll(input_fds input_nfds input_timeout)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6098,11 +6098,11 @@ net\lwip\lwip_poll(fds := input_fds; nfds := input_nfds; timeout := input_timeou
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | Параметр исходного C-объявления. |
-| `mem` | `void *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
+| `s` | `int` | — |
+| `mem` | `@` | — |
+| `len` | `size_t` | — |
 
 ```c
 ssize_t lwip_read ( int s , void * mem , size_t len )
@@ -6110,10 +6110,10 @@ ssize_t lwip_read ( int s , void * mem , size_t len )
 
 **Native result:** `ssize_t`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_read`](../net.lm2#L20307):**
 
 ```lm2
-net\lwip\lwip_read(s := input_s; mem := input_mem; len := input_len)
+net\lwip\lwip_read(input_s input_mem input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6128,11 +6128,11 @@ net\lwip\lwip_read(s := input_s; mem := input_mem; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | Параметр исходного C-объявления. |
-| `iov` | `const struct iovec *` | Параметр исходного C-объявления. |
-| `iovcnt` | `int` | Параметр исходного C-объявления. |
+| `s` | `int` | — |
+| `iov` | `c.lmx_control_extra_lwip_readonly_struct_iovec_20fbf1d5eb` | — |
+| `iovcnt` | `int` | — |
 
 ```c
 ssize_t lwip_readv ( int s , const struct iovec * iov , int iovcnt )
@@ -6140,10 +6140,10 @@ ssize_t lwip_readv ( int s , const struct iovec * iov , int iovcnt )
 
 **Native result:** `ssize_t`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_readv`](../net.lm2#L20087):**
 
 ```lm2
-net\lwip\lwip_readv(s := input_s; iov := input_iov; iovcnt := input_iovcnt)
+net\lwip\lwip_readv(input_s input_iov input_iovcnt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6158,12 +6158,12 @@ net\lwip\lwip_readv(s := input_s; iov := input_iov; iovcnt := input_iovcnt)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | Параметр исходного C-объявления. |
-| `mem` | `void *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `flags` | `int` | Параметр исходного C-объявления. |
+| `s` | `int` | — |
+| `mem` | `@` | — |
+| `len` | `size_t` | — |
+| `flags` | `int` | — |
 
 ```c
 ssize_t lwip_recv ( int s , void * mem , size_t len , int flags )
@@ -6171,10 +6171,10 @@ ssize_t lwip_recv ( int s , void * mem , size_t len , int flags )
 
 **Native result:** `ssize_t`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_recv`](../net.lm2#L20323):**
 
 ```lm2
-net\lwip\lwip_recv(s := input_s; mem := input_mem; len := input_len; flags := input_flags)
+net\lwip\lwip_recv(input_s input_mem input_len input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6189,14 +6189,14 @@ net\lwip\lwip_recv(s := input_s; mem := input_mem; len := input_len; flags := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | Параметр исходного C-объявления. |
-| `mem` | `void *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `flags` | `int` | Параметр исходного C-объявления. |
-| `from` | `struct sockaddr *` | Параметр исходного C-объявления. |
-| `fromlen` | `socklen_t *` | Параметр исходного C-объявления. |
+| `s` | `int` | — |
+| `mem` | `@` | — |
+| `len` | `size_t` | — |
+| `flags` | `int` | — |
+| `from` | `c.lmx_control_extra_lwip_struct_sockaddr_b4fba88d2d` | — |
+| `fromlen` | `@c.socklen_t` | — |
 
 ```c
 ssize_t lwip_recvfrom ( int s , void * mem , size_t len , int flags , struct sockaddr * from , socklen_t * fromlen )
@@ -6204,10 +6204,10 @@ ssize_t lwip_recvfrom ( int s , void * mem , size_t len , int flags , struct soc
 
 **Native result:** `ssize_t`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_recvfrom`](../net.lm2#L20343):**
 
 ```lm2
-net\lwip\lwip_recvfrom(s := input_s; mem := input_mem; len := input_len; flags := input_flags; from := input_from; fromlen := input_fromlen)
+net\lwip\lwip_recvfrom(input_s input_mem input_len input_flags input_from input_fromlen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6222,11 +6222,11 @@ net\lwip\lwip_recvfrom(s := input_s; mem := input_mem; len := input_len; flags :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | Параметр исходного C-объявления. |
-| `message` | `struct msghdr *` | Параметр исходного C-объявления. |
-| `flags` | `int` | Параметр исходного C-объявления. |
+| `s` | `int` | — |
+| `message` | `c.lmx_control_extra_lwip_struct_msghdr_4427c58ced` | — |
+| `flags` | `int` | — |
 
 ```c
 ssize_t lwip_recvmsg ( int s , struct msghdr * message , int flags )
@@ -6234,10 +6234,10 @@ ssize_t lwip_recvmsg ( int s , struct msghdr * message , int flags )
 
 **Native result:** `ssize_t`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_recvmsg`](../net.lm2#L20209):**
 
 ```lm2
-net\lwip\lwip_recvmsg(s := input_s; message := input_message; flags := input_flags)
+net\lwip\lwip_recvmsg(input_s input_message input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6252,13 +6252,13 @@ net\lwip\lwip_recvmsg(s := input_s; message := input_message; flags := input_fla
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `maxfdp1` | `int` | Параметр исходного C-объявления. |
-| `readset` | `fd_set *` | Параметр исходного C-объявления. |
-| `writeset` | `fd_set *` | Параметр исходного C-объявления. |
-| `exceptset` | `fd_set *` | Параметр исходного C-объявления. |
-| `timeout` | `struct timeval *` | Параметр исходного C-объявления. |
+| `maxfdp1` | `int` | — |
+| `readset` | `@c.fd_set` | — |
+| `writeset` | `@c.fd_set` | — |
+| `exceptset` | `@c.fd_set` | — |
+| `timeout` | `c.lmx_control_extra_lwip_struct_timeval_747ddeb7dd` | — |
 
 ```c
 int lwip_select ( int maxfdp1 , fd_set * readset , fd_set * writeset , fd_set * exceptset , struct timeval * timeout )
@@ -6266,10 +6266,10 @@ int lwip_select ( int maxfdp1 , fd_set * readset , fd_set * writeset , fd_set * 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_select`](../net.lm2#L20361):**
 
 ```lm2
-net\lwip\lwip_select(maxfdp1 := input_maxfdp1; readset := input_readset; writeset := input_writeset; exceptset := input_exceptset; timeout := input_timeout)
+net\lwip\lwip_select(input_maxfdp1 input_readset input_writeset input_exceptset input_timeout)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6284,12 +6284,12 @@ net\lwip\lwip_select(maxfdp1 := input_maxfdp1; readset := input_readset; writese
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | Параметр исходного C-объявления. |
-| `dataptr` | `const void *` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
-| `flags` | `int` | Параметр исходного C-объявления. |
+| `s` | `int` | — |
+| `dataptr` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | — |
+| `size` | `size_t` | — |
+| `flags` | `int` | — |
 
 ```c
 ssize_t lwip_send ( int s , const void * dataptr , size_t size , int flags )
@@ -6297,10 +6297,10 @@ ssize_t lwip_send ( int s , const void * dataptr , size_t size , int flags )
 
 **Native result:** `ssize_t`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_send`](../net.lm2#L20195):**
 
 ```lm2
-net\lwip\lwip_send(s := input_s; dataptr := input_dataptr; size := input_size; flags := input_flags)
+net\lwip\lwip_send(input_s input_dataptr input_size input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6315,11 +6315,11 @@ net\lwip\lwip_send(s := input_s; dataptr := input_dataptr; size := input_size; f
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | Параметр исходного C-объявления. |
-| `message` | `const struct msghdr *` | Параметр исходного C-объявления. |
-| `flags` | `int` | Параметр исходного C-объявления. |
+| `s` | `int` | — |
+| `message` | `c.lmx_control_extra_lwip_readonly_struct_msghdr_2a8606aae2` | — |
+| `flags` | `int` | — |
 
 ```c
 ssize_t lwip_sendmsg ( int s , const struct msghdr * message , int flags )
@@ -6327,10 +6327,10 @@ ssize_t lwip_sendmsg ( int s , const struct msghdr * message , int flags )
 
 **Native result:** `ssize_t`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_sendmsg`](../net.lm2#L20108):**
 
 ```lm2
-net\lwip\lwip_sendmsg(s := input_s; message := input_message; flags := input_flags)
+net\lwip\lwip_sendmsg(input_s input_message input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6345,14 +6345,14 @@ net\lwip\lwip_sendmsg(s := input_s; message := input_message; flags := input_fla
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | Параметр исходного C-объявления. |
-| `dataptr` | `const void *` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
-| `flags` | `int` | Параметр исходного C-объявления. |
-| `to` | `const struct sockaddr *` | Параметр исходного C-объявления. |
-| `tolen` | `socklen_t` | Параметр исходного C-объявления. |
+| `s` | `int` | — |
+| `dataptr` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | — |
+| `size` | `size_t` | — |
+| `flags` | `int` | — |
+| `to` | `c.lmx_control_extra_lwip_readonly_struct_sockaddr_bf1bc37abd` | — |
+| `tolen` | `c.socklen_t` | — |
 
 ```c
 ssize_t lwip_sendto ( int s , const void * dataptr , size_t size , int flags , const struct sockaddr * to , socklen_t tolen )
@@ -6360,10 +6360,10 @@ ssize_t lwip_sendto ( int s , const void * dataptr , size_t size , int flags , c
 
 **Native result:** `ssize_t`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_sendto`](../net.lm2#L20179):**
 
 ```lm2
-net\lwip\lwip_sendto(s := input_s; dataptr := input_dataptr; size := input_size; flags := input_flags; to := input_to; tolen := input_tolen)
+net\lwip\lwip_sendto(input_s input_dataptr input_size input_flags input_to input_tolen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6378,13 +6378,13 @@ net\lwip\lwip_sendto(s := input_s; dataptr := input_dataptr; size := input_size;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | Параметр исходного C-объявления. |
-| `level` | `int` | Параметр исходного C-объявления. |
-| `optname` | `int` | Параметр исходного C-объявления. |
-| `optval` | `const void *` | Параметр исходного C-объявления. |
-| `optlen` | `socklen_t` | Параметр исходного C-объявления. |
+| `s` | `int` | — |
+| `level` | `int` | — |
+| `optname` | `int` | — |
+| `optval` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | — |
+| `optlen` | `c.socklen_t` | — |
 
 ```c
 int lwip_setsockopt ( int s , int level , int optname , const void * optval , socklen_t optlen )
@@ -6392,10 +6392,10 @@ int lwip_setsockopt ( int s , int level , int optname , const void * optval , so
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_setsockopt`](../net.lm2#L20275):**
 
 ```lm2
-net\lwip\lwip_setsockopt(s := input_s; level := input_level; optname := input_optname; optval := input_optval; optlen := input_optlen)
+net\lwip\lwip_setsockopt(input_s input_level input_optname input_optval input_optlen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6410,10 +6410,10 @@ net\lwip\lwip_setsockopt(s := input_s; level := input_level; optname := input_op
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | Параметр исходного C-объявления. |
-| `how` | `int` | Параметр исходного C-объявления. |
+| `s` | `int` | — |
+| `how` | `int` | — |
 
 ```c
 int lwip_shutdown ( int s , int how )
@@ -6421,10 +6421,10 @@ int lwip_shutdown ( int s , int how )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_shutdown`](../net.lm2#L16427):**
 
 ```lm2
-net\lwip\lwip_shutdown(s := input_s; how := input_how)
+net\lwip\lwip_shutdown(input_s input_how)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6439,11 +6439,11 @@ net\lwip\lwip_shutdown(s := input_s; how := input_how)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `domain` | `int` | Параметр исходного C-объявления. |
-| `type` | `int` | Параметр исходного C-объявления. |
-| `protocol` | `int` | Параметр исходного C-объявления. |
+| `domain` | `int` | — |
+| `type` | `int` | — |
+| `protocol` | `int` | — |
 
 ```c
 int lwip_socket ( int domain , int type , int protocol )
@@ -6451,10 +6451,10 @@ int lwip_socket ( int domain , int type , int protocol )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_socket`](../net.lm2#L16383):**
 
 ```lm2
-net\lwip\lwip_socket(domain := input_domain; type := input_type; protocol := input_protocol)
+net\lwip\lwip_socket(input_domain input_type input_protocol)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6479,7 +6479,7 @@ LWIP_NETCONN_SEM_PER_THREAD==1: уничтожить локальный semaphor
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_socket_thread_cleanup`](../net.lm2#L20799):**
 
 ```lm2
 net\lwip\lwip_socket_thread_cleanup()
@@ -6505,7 +6505,7 @@ LWIP_NETCONN_SEM_PER_THREAD==1: Инициализация локального 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_socket_thread_init`](../net.lm2#L20805):**
 
 ```lm2
 net\lwip\lwip_socket_thread_init()
@@ -6521,9 +6521,9 @@ net\lwip\lwip_socket_thread_init()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `err` | `err_t` | Параметр исходного C-объявления. |
+| `err` | `c.err_t` | — |
 
 ```c
 extern const char * lwip_strerr ( err_t err )
@@ -6531,10 +6531,10 @@ extern const char * lwip_strerr ( err_t err )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_strerr`](../net.lm2#L15248):**
 
 ```lm2
-net\lwip\lwip_strerr(err := input_err)
+net\lwip\lwip_strerr(input_err)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6549,10 +6549,10 @@ net\lwip\lwip_strerr(err := input_err)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str1` | `const char *` | Параметр исходного C-объявления. |
-| `str2` | `const char *` | Параметр исходного C-объявления. |
+| `str1` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
+| `str2` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
 
 ```c
 int lwip_stricmp ( const char * str1 , const char * str2 )
@@ -6562,10 +6562,10 @@ int lwip_stricmp ( const char * str1 , const char * str2 )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_stricmp`](../net.lm2#L15331):**
 
 ```lm2
-net\lwip\lwip_stricmp(str1 := input_str1; str2 := input_str2)
+net\lwip\lwip_stricmp(input_str1 input_str2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6578,11 +6578,11 @@ net\lwip\lwip_stricmp(str1 := input_str1; str2 := input_str2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str1` | `const char *` | Параметр исходного C-объявления. |
-| `str2` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
+| `str1` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
+| `str2` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
+| `len` | `size_t` | — |
 
 ```c
 int lwip_strnicmp ( const char * str1 , const char * str2 , size_t len )
@@ -6592,10 +6592,10 @@ int lwip_strnicmp ( const char * str1 , const char * str2 , size_t len )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_strnicmp`](../net.lm2#L16507):**
 
 ```lm2
-net\lwip\lwip_strnicmp(str1 := input_str1; str2 := input_str2; len := input_len)
+net\lwip\lwip_strnicmp(input_str1 input_str2 input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6608,11 +6608,11 @@ net\lwip\lwip_strnicmp(str1 := input_str1; str2 := input_str2; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const char *` | Параметр исходного C-объявления. |
-| `token` | `const char *` | Параметр исходного C-объявления. |
-| `n` | `size_t` | Параметр исходного C-объявления. |
+| `buffer` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
+| `token` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
+| `n` | `size_t` | — |
 
 ```c
 char * lwip_strnistr ( const char * buffer , const char * token , size_t n )
@@ -6622,10 +6622,10 @@ char * lwip_strnistr ( const char * buffer , const char * token , size_t n )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_strnistr`](../net.lm2#L16485):**
 
 ```lm2
-net\lwip\lwip_strnistr(buffer := input_buffer; token := input_token; n := input_n)
+net\lwip\lwip_strnistr(input_buffer input_token input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6638,11 +6638,11 @@ net\lwip\lwip_strnistr(buffer := input_buffer; token := input_token; n := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const char *` | Параметр исходного C-объявления. |
-| `token` | `const char *` | Параметр исходного C-объявления. |
-| `n` | `size_t` | Параметр исходного C-объявления. |
+| `buffer` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
+| `token` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
+| `n` | `size_t` | — |
 
 ```c
 char * lwip_strnstr ( const char * buffer , const char * token , size_t n )
@@ -6652,10 +6652,10 @@ char * lwip_strnstr ( const char * buffer , const char * token , size_t n )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_strnstr`](../net.lm2#L16493):**
 
 ```lm2
-net\lwip\lwip_strnstr(buffer := input_buffer; token := input_token; n := input_n)
+net\lwip\lwip_strnstr(input_buffer input_token input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6668,14 +6668,14 @@ net\lwip\lwip_strnstr(buffer := input_buffer; token := input_token; n := input_n
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg` | `void *` | Параметр исходного C-объявления. |
-| `pcb` | `struct tcp_pcb *` | Параметр исходного C-объявления. |
-| `arg3` | `enum lwip_event` | Параметр исходного C-объявления. |
-| `p` | `struct pbuf *` | Параметр исходного C-объявления. |
-| `size` | `u16_t` | Параметр исходного C-объявления. |
-| `err` | `err_t` | Параметр исходного C-объявления. |
+| `arg` | `@` | — |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | — |
+| `arg3` | `c.lmx_control_extra_lwip_enum_lwip_event_7182bc260b` | — |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
+| `size` | `c.u16_t` | — |
+| `err` | `c.err_t` | — |
 
 ```c
 err_t lwip_tcp_event ( void * arg , struct tcp_pcb * pcb , enum lwip_event , struct pbuf * p , u16_t size , err_t err )
@@ -6683,10 +6683,10 @@ err_t lwip_tcp_event ( void * arg , struct tcp_pcb * pcb , enum lwip_event , str
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_tcp_event`](../net.lm2#L20397):**
 
 ```lm2
-net\lwip\lwip_tcp_event(arg := input_arg; pcb := input_pcb; arg3 := input_arg3; p := input_p; size := input_size; err := input_err)
+net\lwip\lwip_tcp_event(input_arg input_pcb input_arg3 input_p input_size input_err)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6701,11 +6701,11 @@ net\lwip\lwip_tcp_event(arg := input_arg; pcb := input_pcb; arg3 := input_arg3; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | Параметр исходного C-объявления. |
-| `dataptr` | `const void *` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
+| `s` | `int` | — |
+| `dataptr` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | — |
+| `size` | `size_t` | — |
 
 ```c
 ssize_t lwip_write ( int s , const void * dataptr , size_t size )
@@ -6713,10 +6713,10 @@ ssize_t lwip_write ( int s , const void * dataptr , size_t size )
 
 **Native result:** `ssize_t`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_write`](../net.lm2#L20159):**
 
 ```lm2
-net\lwip\lwip_write(s := input_s; dataptr := input_dataptr; size := input_size)
+net\lwip\lwip_write(input_s input_dataptr input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6731,11 +6731,11 @@ net\lwip\lwip_write(s := input_s; dataptr := input_dataptr; size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | Параметр исходного C-объявления. |
-| `iov` | `const struct iovec *` | Параметр исходного C-объявления. |
-| `iovcnt` | `int` | Параметр исходного C-объявления. |
+| `s` | `int` | — |
+| `iov` | `c.lmx_control_extra_lwip_readonly_struct_iovec_20fbf1d5eb` | — |
+| `iovcnt` | `int` | — |
 
 ```c
 ssize_t lwip_writev ( int s , const struct iovec * iov , int iovcnt )
@@ -6743,10 +6743,10 @@ ssize_t lwip_writev ( int s , const struct iovec * iov , int iovcnt )
 
 **Native result:** `ssize_t`.
 
-**Форма вызова:**
+**Форма вызова [`lwip_writev`](../net.lm2#L20094):**
 
 ```lm2
-net\lwip\lwip_writev(s := input_s; iov := input_iov; iovcnt := input_iovcnt)
+net\lwip\lwip_writev(input_s input_iov input_iovcnt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6761,10 +6761,10 @@ net\lwip\lwip_writev(s := input_s; iov := input_iov; iovcnt := input_iovcnt)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `count` | `mem_size_t` | количество object для размещения |
-| `size` | `mem_size_t` | размер object для выделения |
+| `count` | `c.mem_size_t` | количество object для размещения |
+| `size` | `c.mem_size_t` | размер object для выделения |
 
 ```c
 void * mem_calloc ( mem_size_t count , mem_size_t size )
@@ -6776,10 +6776,10 @@ void * mem_calloc ( mem_size_t count , mem_size_t size )
 
 **Результат:** pointer на выделенную memory/pointer NULL в случае ошибки
 
-**Форма вызова:**
+**Форма вызова [`mem_calloc`](../net.lm2#L16183):**
 
 ```lm2
-net\lwip\mem_calloc(count := input_count; size := input_size)
+net\lwip\mem_calloc(input_count input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6792,9 +6792,9 @@ net\lwip\mem_calloc(count := input_count; size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mem` | `void *` | Параметр исходного C-объявления. |
+| `mem` | `@` | Pointer, полученный от предыдущего вызова mem_malloc(). |
 
 ```c
 void mem_free ( void * mem )
@@ -6802,17 +6802,15 @@ void mem_free ( void * mem )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mem_free`](../net.lm2#L20925):**
 
 ```lm2
-net\lwip\mem_free(mem := input_mem)
+net\lwip\mem_free(input_mem)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mem.h:76](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/mem.h#L76)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [mem.h:76](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/mem.h#L76) · [mem.c:212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/mem.c#L212)
 
 
 <a id="method-capi_e4f0f881c014efef"></a>
@@ -6820,9 +6818,9 @@ net\lwip\mem_free(mem := input_mem)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `void *` | Параметр исходного C-объявления. |
+| `m` | `@` | — |
 
 ```c
 err_t mem_free_callback ( void * m )
@@ -6830,10 +6828,10 @@ err_t mem_free_callback ( void * m )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`mem_free_callback`](../net.lm2#L20917):**
 
 ```lm2
-net\lwip\mem_free_callback(m := input_m)
+net\lwip\mem_free_callback(input_m)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6856,7 +6854,7 @@ void mem_init ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mem_init`](../net.lm2#L20810):**
 
 ```lm2
 net\lwip\mem_init()
@@ -6874,9 +6872,9 @@ net\lwip\mem_init()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `size` | `mem_size_t` | Параметр исходного C-объявления. |
+| `size` | `c.mem_size_t` | Минимальный размер запрашиваемого block, в байтах. |
 
 ```c
 void * mem_malloc ( mem_size_t size )
@@ -6884,17 +6882,15 @@ void * mem_malloc ( mem_size_t size )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`mem_malloc`](../net.lm2#L16192):**
 
 ```lm2
-net\lwip\mem_malloc(size := input_size)
+net\lwip\mem_malloc(input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mem.h:74](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/mem.h#L74)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [mem.h:74](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/mem.h#L74) · [mem.c:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/mem.c#L188)
 
 
 <a id="method-capi_1643c0af6b43b612"></a>
@@ -6902,10 +6898,10 @@ net\lwip\mem_malloc(size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mem` | `void *` | Параметр исходного C-объявления. |
-| `size` | `mem_size_t` | Параметр исходного C-объявления. |
+| `mem` | `@` | Pointer на memory, выделенную mem_malloc, размер которой требуется уменьшить. |
+| `size` | `c.mem_size_t` | Требуемый размер после уменьшения; не должен превышать прежний размер. |
 
 ```c
 void * mem_trim ( void * mem , mem_size_t size )
@@ -6913,17 +6909,15 @@ void * mem_trim ( void * mem , mem_size_t size )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`mem_trim`](../net.lm2#L20409):**
 
 ```lm2
-net\lwip\mem_trim(mem := input_mem; size := input_size)
+net\lwip\mem_trim(input_mem input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mem.h:73](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/mem.h#L73)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [mem.h:73](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/mem.h#L73) · [mem.c:678](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/mem.c#L678) · [mem.c:679](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/mem.c#L679)
 
 
 <a id="method-capi_1ee5a71cf5d3ada7"></a>
@@ -6931,10 +6925,10 @@ net\lwip\mem_trim(mem := input_mem; size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `memp_t` | бассейн, куда положить память |
-| `mem` | `void *` | элемент memp для освобождения |
+| `type` | `c.memp_t` | бассейн, куда положить память |
+| `mem` | `@` | элемент memp для освобождения |
 
 ```c
 void memp_free ( memp_t type , void * mem )
@@ -6944,10 +6938,10 @@ void memp_free ( memp_t type , void * mem )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`memp_free`](../net.lm2#L19741):**
 
 ```lm2
-net\lwip\memp_free(type := input_type; mem := input_mem)
+net\lwip\memp_free(input_type input_mem)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6972,7 +6966,7 @@ void memp_init ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`memp_init`](../net.lm2#L20816):**
 
 ```lm2
 net\lwip\memp_init()
@@ -6988,9 +6982,9 @@ net\lwip\memp_init()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `memp_t` | Параметр исходного C-объявления. |
+| `type` | `c.memp_t` | — |
 
 ```c
 void * memp_malloc ( memp_t type )
@@ -6998,10 +6992,10 @@ void * memp_malloc ( memp_t type )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`memp_malloc`](../net.lm2#L16202):**
 
 ```lm2
-net\lwip\memp_malloc(type := input_type)
+net\lwip\memp_malloc(input_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7016,11 +7010,11 @@ net\lwip\memp_malloc(type := input_type)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `memp_t` | Параметр исходного C-объявления. |
-| `file` | `const char *` | Параметр исходного C-объявления. |
-| `line` | `const int` | Параметр исходного C-объявления. |
+| `type` | `c.memp_t` | — |
+| `file` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
+| `line` | `c.lmx_control_extra_lwip_readonly_int_ed3c31773f` | — |
 
 ```c
 void * memp_malloc_fn ( memp_t type , const char * file , const int line )
@@ -7028,10 +7022,10 @@ void * memp_malloc_fn ( memp_t type , const char * file , const int line )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`memp_malloc_fn`](../net.lm2#L19729):**
 
 ```lm2
-net\lwip\memp_malloc_fn(type := input_type; file := input_file; line := input_line)
+net\lwip\memp_malloc_fn(input_type input_file input_line)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7046,10 +7040,10 @@ net\lwip\memp_malloc_fn(type := input_type; file := input_file; line := input_li
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ni` | `struct netif *` | Параметр исходного C-объявления. |
-| `ip` | `ip4_addr_t *` | Параметр исходного C-объявления. |
+| `ni` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `ip` | `@c.ip4_addr_t` | — |
 
 ```c
 void mib2_add_arp_entry ( struct netif * ni , ip4_addr_t * ip )
@@ -7059,10 +7053,10 @@ ARP (для atTable и ipNetToMediaTable)
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mib2_add_arp_entry`](../net.lm2#L18252):**
 
 ```lm2
-net\lwip\mib2_add_arp_entry(ni := input_ni; ip := input_ip)
+net\lwip\mib2_add_arp_entry(input_ni input_ip)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7075,9 +7069,9 @@ net\lwip\mib2_add_arp_entry(ni := input_ni; ip := input_ip)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ni` | `struct netif *` | Параметр исходного C-объявления. |
+| `ni` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 void mib2_add_ip4 ( struct netif * ni )
@@ -7087,10 +7081,10 @@ IP
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mib2_add_ip4`](../net.lm2#L15931):**
 
 ```lm2
-net\lwip\mib2_add_ip4(ni := input_ni)
+net\lwip\mib2_add_ip4(input_ni)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7103,10 +7097,10 @@ net\lwip\mib2_add_ip4(ni := input_ni)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dflt` | `u8_t` | Параметр исходного C-объявления. |
-| `ni` | `struct netif *` | Параметр исходного C-объявления. |
+| `dflt` | `c.u8_t` | — |
+| `ni` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 void mib2_add_route_ip4 ( u8_t dflt , struct netif * ni )
@@ -7114,10 +7108,10 @@ void mib2_add_route_ip4 ( u8_t dflt , struct netif * ni )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mib2_add_route_ip4`](../net.lm2#L20018):**
 
 ```lm2
-net\lwip\mib2_add_route_ip4(dflt := input_dflt; ni := input_ni)
+net\lwip\mib2_add_route_ip4(input_dflt input_ni)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7132,9 +7126,9 @@ net\lwip\mib2_add_route_ip4(dflt := input_dflt; ni := input_ni)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ni` | `struct netif *` | Параметр исходного C-объявления. |
+| `ni` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 void mib2_netif_added ( struct netif * ni )
@@ -7144,10 +7138,10 @@ void mib2_netif_added ( struct netif * ni )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mib2_netif_added`](../net.lm2#L15937):**
 
 ```lm2
-net\lwip\mib2_netif_added(ni := input_ni)
+net\lwip\mib2_netif_added(input_ni)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7160,9 +7154,9 @@ net\lwip\mib2_netif_added(ni := input_ni)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ni` | `struct netif *` | Параметр исходного C-объявления. |
+| `ni` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 void mib2_netif_removed ( struct netif * ni )
@@ -7170,10 +7164,10 @@ void mib2_netif_removed ( struct netif * ni )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mib2_netif_removed`](../net.lm2#L15942):**
 
 ```lm2
-net\lwip\mib2_netif_removed(ni := input_ni)
+net\lwip\mib2_netif_removed(input_ni)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7188,10 +7182,10 @@ net\lwip\mib2_netif_removed(ni := input_ni)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ni` | `struct netif *` | Параметр исходного C-объявления. |
-| `ip` | `ip4_addr_t *` | Параметр исходного C-объявления. |
+| `ni` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `ip` | `@c.ip4_addr_t` | — |
 
 ```c
 void mib2_remove_arp_entry ( struct netif * ni , ip4_addr_t * ip )
@@ -7199,10 +7193,10 @@ void mib2_remove_arp_entry ( struct netif * ni , ip4_addr_t * ip )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mib2_remove_arp_entry`](../net.lm2#L18258):**
 
 ```lm2
-net\lwip\mib2_remove_arp_entry(ni := input_ni; ip := input_ip)
+net\lwip\mib2_remove_arp_entry(input_ni input_ip)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7217,9 +7211,9 @@ net\lwip\mib2_remove_arp_entry(ni := input_ni; ip := input_ip)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ni` | `struct netif *` | Параметр исходного C-объявления. |
+| `ni` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 void mib2_remove_ip4 ( struct netif * ni )
@@ -7227,10 +7221,10 @@ void mib2_remove_ip4 ( struct netif * ni )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mib2_remove_ip4`](../net.lm2#L15947):**
 
 ```lm2
-net\lwip\mib2_remove_ip4(ni := input_ni)
+net\lwip\mib2_remove_ip4(input_ni)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7245,10 +7239,10 @@ net\lwip\mib2_remove_ip4(ni := input_ni)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dflt` | `u8_t` | Параметр исходного C-объявления. |
-| `ni` | `struct netif *` | Параметр исходного C-объявления. |
+| `dflt` | `c.u8_t` | — |
+| `ni` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 void mib2_remove_route_ip4 ( u8_t dflt , struct netif * ni )
@@ -7256,10 +7250,10 @@ void mib2_remove_route_ip4 ( u8_t dflt , struct netif * ni )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mib2_remove_route_ip4`](../net.lm2#L20024):**
 
 ```lm2
-net\lwip\mib2_remove_route_ip4(dflt := input_dflt; ni := input_ni)
+net\lwip\mib2_remove_route_ip4(input_dflt input_ni)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7274,9 +7268,9 @@ net\lwip\mib2_remove_route_ip4(dflt := input_dflt; ni := input_ni)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct udp_pcb *` | Параметр исходного C-объявления. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | — |
 
 ```c
 void mib2_udp_bind ( struct udp_pcb * pcb )
@@ -7286,10 +7280,10 @@ UDP
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mib2_udp_bind`](../net.lm2#L16152):**
 
 ```lm2
-net\lwip\mib2_udp_bind(pcb := input_pcb)
+net\lwip\mib2_udp_bind(input_pcb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7302,9 +7296,9 @@ net\lwip\mib2_udp_bind(pcb := input_pcb)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct udp_pcb *` | Параметр исходного C-объявления. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | — |
 
 ```c
 void mib2_udp_unbind ( struct udp_pcb * pcb )
@@ -7312,10 +7306,10 @@ void mib2_udp_unbind ( struct udp_pcb * pcb )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mib2_udp_unbind`](../net.lm2#L16157):**
 
 ```lm2
-net\lwip\mib2_udp_unbind(pcb := input_pcb)
+net\lwip\mib2_udp_unbind(input_pcb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7330,10 +7324,10 @@ net\lwip\mib2_udp_unbind(pcb := input_pcb)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | packet mld, p->payload, указывающая на заголовок icmpv6 |
-| `inp` | `struct netif *` | нетиф, на котором был получен этот packet |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | packet mld, p->payload, указывающая на заголовок icmpv6 |
+| `inp` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | нетиф, на котором был получен этот packet |
 
 ```c
 void mld6_input ( struct pbuf * p , struct netif * inp )
@@ -7343,10 +7337,10 @@ void mld6_input ( struct pbuf * p , struct netif * inp )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mld6_input`](../net.lm2#L18782):**
 
 ```lm2
-net\lwip\mld6_input(p := input_p; inp := input_inp)
+net\lwip\mld6_input(input_p input_inp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7359,10 +7353,10 @@ net\lwip\mld6_input(p := input_p; inp := input_inp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `srcaddr` | `const ip6_addr_t *` | ipv6-адрес (зонированный) сетевого интерфейса, который должен присоединиться к новой группе. Если IP6_ADDR_ANY6, присоединяйтесь ко всем нетифам. |
-| `groupaddr` | `const ip6_addr_t *` | IPv6-адрес группы, к которой нужно присоединиться (возможно, но не обязательно зонированной) |
+| `srcaddr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | ipv6-адрес (зонированный) сетевого интерфейса, который должен присоединиться к новой группе. Если IP6_ADDR_ANY6, присоединяйтесь ко всем нетифам. |
+| `groupaddr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | IPv6-адрес группы, к которой нужно присоединиться (возможно, но не обязательно зонированной) |
 
 ```c
 err_t mld6_joingroup ( const ip6_addr_t * srcaddr , const ip6_addr_t * groupaddr )
@@ -7370,10 +7364,10 @@ err_t mld6_joingroup ( const ip6_addr_t * srcaddr , const ip6_addr_t * groupaddr
 
 **Результат:** ERR_OK, если группа была присоединена к сети, err_t в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`mld6_joingroup`](../net.lm2#L15463):**
 
 ```lm2
-net\lwip\mld6_joingroup(srcaddr := input_srcaddr; groupaddr := input_groupaddr)
+net\lwip\mld6_joingroup(input_srcaddr input_groupaddr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7386,10 +7380,10 @@ net\lwip\mld6_joingroup(srcaddr := input_srcaddr; groupaddr := input_groupaddr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | сетевой интерфейс, который должен присоединиться к новой группе. |
-| `groupaddr` | `const ip6_addr_t *` | IPv6-адрес группы, к которой нужно присоединиться (возможно, но не обязательно зонированной) |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс, который должен присоединиться к новой группе. |
+| `groupaddr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | IPv6-адрес группы, к которой нужно присоединиться (возможно, но не обязательно зонированной) |
 
 ```c
 err_t mld6_joingroup_netif ( struct netif * netif , const ip6_addr_t * groupaddr )
@@ -7397,10 +7391,10 @@ err_t mld6_joingroup_netif ( struct netif * netif , const ip6_addr_t * groupaddr
 
 **Результат:** ERR_OK, если группа была присоединена по сети, err_t в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`mld6_joingroup_netif`](../net.lm2#L17826):**
 
 ```lm2
-net\lwip\mld6_joingroup_netif(netif := input_netif; groupaddr := input_groupaddr)
+net\lwip\mld6_joingroup_netif(input_netif input_groupaddr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7413,10 +7407,10 @@ net\lwip\mld6_joingroup_netif(netif := input_netif; groupaddr := input_groupaddr
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `srcaddr` | `const ip6_addr_t *` | ipv6-адрес (зонированный) сетевого интерфейса, который должен выйти из группы. Если IP6_ADDR_ANY6, оставить на всех нетифах |
-| `groupaddr` | `const ip6_addr_t *` | ipv6-адрес группы, которую нужно покинуть (возможно, но не обязательно зонированной) |
+| `srcaddr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | ipv6-адрес (зонированный) сетевого интерфейса, который должен выйти из группы. Если IP6_ADDR_ANY6, оставить на всех нетифах |
+| `groupaddr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | ipv6-адрес группы, которую нужно покинуть (возможно, но не обязательно зонированной) |
 
 ```c
 err_t mld6_leavegroup ( const ip6_addr_t * srcaddr , const ip6_addr_t * groupaddr )
@@ -7424,10 +7418,10 @@ err_t mld6_leavegroup ( const ip6_addr_t * srcaddr , const ip6_addr_t * groupadd
 
 **Результат:** ERR_OK, если группа осталась в сети, err_t в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`mld6_leavegroup`](../net.lm2#L15471):**
 
 ```lm2
-net\lwip\mld6_leavegroup(srcaddr := input_srcaddr; groupaddr := input_groupaddr)
+net\lwip\mld6_leavegroup(input_srcaddr input_groupaddr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7440,10 +7434,10 @@ net\lwip\mld6_leavegroup(srcaddr := input_srcaddr; groupaddr := input_groupaddr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | сетевой интерфейс, который должен выйти из группы. |
-| `groupaddr` | `const ip6_addr_t *` | ipv6-адрес группы, которую нужно покинуть (возможно, но не обязательно зонированной) |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс, который должен выйти из группы. |
+| `groupaddr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | ipv6-адрес группы, которую нужно покинуть (возможно, но не обязательно зонированной) |
 
 ```c
 err_t mld6_leavegroup_netif ( struct netif * netif , const ip6_addr_t * groupaddr )
@@ -7451,10 +7445,10 @@ err_t mld6_leavegroup_netif ( struct netif * netif , const ip6_addr_t * groupadd
 
 **Результат:** ERR_OK, если группа осталась в нетифе, err_t в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`mld6_leavegroup_netif`](../net.lm2#L17833):**
 
 ```lm2
-net\lwip\mld6_leavegroup_netif(netif := input_netif; groupaddr := input_groupaddr)
+net\lwip\mld6_leavegroup_netif(input_netif input_groupaddr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7467,10 +7461,10 @@ net\lwip\mld6_leavegroup_netif(netif := input_netif; groupaddr := input_groupadd
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ifp` | `struct netif *` | сетевой интерфейс, который нужно искать |
-| `addr` | `const ip6_addr_t *` | групповой IPv6-адрес для поиска |
+| `ifp` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс, который нужно искать |
+| `addr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | групповой IPv6-адрес для поиска |
 
 ```c
 struct mld_group * mld6_lookfor_group ( struct netif * ifp , const ip6_addr_t * addr )
@@ -7480,10 +7474,10 @@ struct mld_group * mld6_lookfor_group ( struct netif * ifp , const ip6_addr_t * 
 
 **Результат:** структура mld_group*, если группа найдена, NULL, если группа не найдена.
 
-**Форма вызова:**
+**Форма вызова [`mld6_lookfor_group`](../net.lm2#L17802):**
 
 ```lm2
-net\lwip\mld6_lookfor_group(ifp := input_ifp; addr := input_addr)
+net\lwip\mld6_lookfor_group(input_ifp input_addr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7496,9 +7490,9 @@ net\lwip\mld6_lookfor_group(ifp := input_ifp; addr := input_addr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | сетевой интерфейс, на котором сообщается о членстве в MLD |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс, на котором сообщается о членстве в MLD |
 
 ```c
 void mld6_report_groups ( struct netif * netif )
@@ -7508,10 +7502,10 @@ void mld6_report_groups ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mld6_report_groups`](../net.lm2#L15872):**
 
 ```lm2
-net\lwip\mld6_report_groups(netif := input_netif)
+net\lwip\mld6_report_groups(input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7524,9 +7518,9 @@ net\lwip\mld6_report_groups(netif := input_netif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | сетевой интерфейс, на котором останавливается обработка MLD |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс, на котором останавливается обработка MLD |
 
 ```c
 err_t mld6_stop ( struct netif * netif )
@@ -7536,10 +7530,10 @@ err_t mld6_stop ( struct netif * netif )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`mld6_stop`](../net.lm2#L15778):**
 
 ```lm2
-net\lwip\mld6_stop(netif := input_netif)
+net\lwip\mld6_stop(input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7564,7 +7558,7 @@ void mld6_tmr ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mld6_tmr`](../net.lm2#L20822):**
 
 ```lm2
 net\lwip\mld6_tmr()
@@ -7580,11 +7574,11 @@ net\lwip\mld6_tmr()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | Нетиф, которому принадлежит адрес. |
-| `addr_idx` | `s8_t` | index адреса. |
-| `new_state` | `u8_t` | Новое состояние адреса (IP6_ADDR_). |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | Нетиф, которому принадлежит адрес. |
+| `addr_idx` | `c.s8_t` | index адреса. |
+| `new_state` | `c.u8_t` | Новое состояние адреса (IP6_ADDR_). |
 
 ```c
 void nd6_adjust_mld_membership ( struct netif * netif , s8_t addr_idx , u8_t new_state )
@@ -7594,10 +7588,10 @@ void nd6_adjust_mld_membership ( struct netif * netif , s8_t addr_idx , u8_t new
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nd6_adjust_mld_membership`](../net.lm2#L18186):**
 
 ```lm2
-net\lwip\nd6_adjust_mld_membership(netif := input_netif; addr_idx := input_addr_idx; new_state := input_new_state)
+net\lwip\nd6_adjust_mld_membership(input_netif input_addr_idx input_new_state)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7610,9 +7604,9 @@ net\lwip\nd6_adjust_mld_membership(netif := input_netif; addr_idx := input_addr_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | указывает на сетевой интерфейс |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | указывает на сетевой интерфейс |
 
 ```c
 void nd6_cleanup_netif ( struct netif * netif )
@@ -7622,10 +7616,10 @@ void nd6_cleanup_netif ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nd6_cleanup_netif`](../net.lm2#L15878):**
 
 ```lm2
-net\lwip\nd6_cleanup_netif(netif := input_netif)
+net\lwip\nd6_cleanup_netif(input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7650,7 +7644,7 @@ void nd6_clear_destination_cache ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nd6_clear_destination_cache`](../net.lm2#L20828):**
 
 ```lm2
 net\lwip\nd6_clear_destination_cache()
@@ -7666,9 +7660,9 @@ net\lwip\nd6_clear_destination_cache()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ip6addr` | `const ip6_addr_t *` | IPv6-адрес назначения |
+| `ip6addr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | IPv6-адрес назначения |
 
 ```c
 struct netif * nd6_find_route ( const ip6_addr_t * ip6addr )
@@ -7680,10 +7674,10 @@ struct netif * nd6_find_route ( const ip6_addr_t * ip6addr )
 
 **Результат:** netif, который будет использоваться для назначения, или NULL, если ничего не найдено.
 
-**Форма вызова:**
+**Форма вызова [`nd6_find_route`](../net.lm2#L15423):**
 
 ```lm2
-net\lwip\nd6_find_route(ip6addr := input_ip6addr)
+net\lwip\nd6_find_route(input_ip6addr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7696,10 +7690,10 @@ net\lwip\nd6_find_route(ip6addr := input_ip6addr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ip6addr` | `const ip6_addr_t *` | адрес назначения |
-| `netif` | `struct netif *` | netif, на который будет отправлен packet |
+| `ip6addr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | адрес назначения |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | netif, на который будет отправлен packet |
 
 ```c
 u16_t nd6_get_destination_mtu ( const ip6_addr_t * ip6addr , struct netif * netif )
@@ -7709,10 +7703,10 @@ u16_t nd6_get_destination_mtu ( const ip6_addr_t * ip6addr , struct netif * neti
 
 **Результат:** Путь MTU, если он известен, или MTU по умолчанию для netif.
 
-**Форма вызова:**
+**Форма вызова [`nd6_get_destination_mtu`](../net.lm2#L16779):**
 
 ```lm2
-net\lwip\nd6_get_destination_mtu(ip6addr := input_ip6addr; netif := input_netif)
+net\lwip\nd6_get_destination_mtu(input_ip6addr input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7725,12 +7719,12 @@ net\lwip\nd6_get_destination_mtu(ip6addr := input_ip6addr; netif := input_netif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | Сетевой интерфейс lwIP, на который будет отправлен packet IP. |
-| `q` | `struct pbuf *` | Pbuf(ы), содержащие packet IP для отправки. |
-| `ip6addr` | `const ip6_addr_t *` | IPv6-адрес назначения packet. |
-| `hwaddrp` | `const u8_t * *` | В случае успеха заполняется pointer на адрес HW или NULL (это означает, что packet помещен в очередь). |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | Сетевой интерфейс lwIP, на который будет отправлен packet IP. |
+| `q` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | Pbuf(ы), содержащие packet IP для отправки. |
+| `ip6addr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | IPv6-адрес назначения packet. |
+| `hwaddrp` | `c.lmx_control_extra_lwip_readonly_u8_t_f2c9deb8cd` | В случае успеха заполняется pointer на адрес HW или NULL (это означает, что packet помещен в очередь). |
 
 ```c
 err_t nd6_get_next_hop_addr_or_queue ( struct netif * netif , struct pbuf * q , const ip6_addr_t * ip6addr , const u8_t * * hwaddrp )
@@ -7746,10 +7740,10 @@ packet должен быть передан в определенный пунк
 
 **Результат:** - ERR_OK в случае успеха, ERR_RTE, если для packet не найден маршрут, или ERR_MEM, если нехватка memory вообще запрещает отправку packet.
 
-**Форма вызова:**
+**Форма вызова [`nd6_get_next_hop_addr_or_queue`](../net.lm2#L17917):**
 
 ```lm2
-net\lwip\nd6_get_next_hop_addr_or_queue(netif := input_netif; q := input_q; ip6addr := input_ip6addr; hwaddrp := input_hwaddrp)
+net\lwip\nd6_get_next_hop_addr_or_queue(input_netif input_q input_ip6addr input_hwaddrp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7762,10 +7756,10 @@ net\lwip\nd6_get_next_hop_addr_or_queue(netif := input_netif; q := input_q; ip6a
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | nd packet, p->payload, указывающая на заголовок icmpv6 |
-| `inp` | `struct netif *` | нетиф, на котором был получен этот packet |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | nd packet, p->payload, указывающая на заголовок icmpv6 |
+| `inp` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | нетиф, на котором был получен этот packet |
 
 ```c
 void nd6_input ( struct pbuf * p , struct netif * inp )
@@ -7775,10 +7769,10 @@ void nd6_input ( struct pbuf * p , struct netif * inp )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nd6_input`](../net.lm2#L18789):**
 
 ```lm2
-net\lwip\nd6_input(p := input_p; inp := input_inp)
+net\lwip\nd6_input(input_p input_inp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7791,9 +7785,9 @@ net\lwip\nd6_input(p := input_p; inp := input_inp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ip6addr` | `const ip6_addr_t *` | адрес назначения, который, как известно, доступен по протоколу верхнего уровня (TCP) |
+| `ip6addr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | адрес назначения, который, как известно, доступен по протоколу верхнего уровня (TCP) |
 
 ```c
 void nd6_reachability_hint ( const ip6_addr_t * ip6addr )
@@ -7803,10 +7797,10 @@ void nd6_reachability_hint ( const ip6_addr_t * ip6addr )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nd6_reachability_hint`](../net.lm2#L15434):**
 
 ```lm2
-net\lwip\nd6_reachability_hint(ip6addr := input_ip6addr)
+net\lwip\nd6_reachability_hint(input_ip6addr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7819,9 +7813,9 @@ net\lwip\nd6_reachability_hint(ip6addr := input_ip6addr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | Параметр исходного C-объявления. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 void nd6_restart_netif ( struct netif * netif )
@@ -7831,10 +7825,10 @@ Netif был добавлен, настроен или повторно подк
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nd6_restart_netif`](../net.lm2#L15884):**
 
 ```lm2
-net\lwip\nd6_restart_netif(netif := input_netif)
+net\lwip\nd6_restart_netif(input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7864,7 +7858,7 @@ void nd6_tmr ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nd6_tmr`](../net.lm2#L20834):**
 
 ```lm2
 net\lwip\nd6_tmr()
@@ -7880,10 +7874,10 @@ net\lwip\nd6_tmr()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `struct netbuf *` | Параметр исходного C-объявления. |
-| `size` | `u16_t` | Параметр исходного C-объявления. |
+| `buf` | `c.lmx_control_extra_lwip_struct_netbuf_6c32b79baf` | — |
+| `size` | `c.u16_t` | — |
 
 ```c
 void * netbuf_alloc ( struct netbuf * buf , u16_t size )
@@ -7891,10 +7885,10 @@ void * netbuf_alloc ( struct netbuf * buf , u16_t size )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`netbuf_alloc`](../net.lm2#L17354):**
 
 ```lm2
-net\lwip\netbuf_alloc(buf := input_buf; size := input_size)
+net\lwip\netbuf_alloc(input_buf input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7909,10 +7903,10 @@ net\lwip\netbuf_alloc(buf := input_buf; size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `head` | `struct netbuf *` | Параметр исходного C-объявления. |
-| `tail` | `struct netbuf *` | Параметр исходного C-объявления. |
+| `head` | `c.lmx_control_extra_lwip_struct_netbuf_6c32b79baf` | — |
+| `tail` | `c.lmx_control_extra_lwip_struct_netbuf_6c32b79baf` | — |
 
 ```c
 void netbuf_chain ( struct netbuf * head , struct netbuf * tail )
@@ -7920,10 +7914,10 @@ void netbuf_chain ( struct netbuf * head , struct netbuf * tail )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`netbuf_chain`](../net.lm2#L15681):**
 
 ```lm2
-net\lwip\netbuf_chain(head := input_head; tail := input_tail)
+net\lwip\netbuf_chain(input_head input_tail)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7938,11 +7932,11 @@ net\lwip\netbuf_chain(head := input_head; tail := input_tail)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `struct netbuf *` | Параметр исходного C-объявления. |
-| `dataptr` | `void * *` | Параметр исходного C-объявления. |
-| `len` | `u16_t *` | Параметр исходного C-объявления. |
+| `buf` | `c.lmx_control_extra_lwip_struct_netbuf_6c32b79baf` | — |
+| `dataptr` | `@@` | — |
+| `len` | `@c.u16_t` | — |
 
 ```c
 err_t netbuf_data ( struct netbuf * buf , void * * dataptr , u16_t * len )
@@ -7950,10 +7944,10 @@ err_t netbuf_data ( struct netbuf * buf , void * * dataptr , u16_t * len )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`netbuf_data`](../net.lm2#L17368):**
 
 ```lm2
-net\lwip\netbuf_data(buf := input_buf; dataptr := input_dataptr; len := input_len)
+net\lwip\netbuf_data(input_buf input_dataptr input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7968,9 +7962,9 @@ net\lwip\netbuf_data(buf := input_buf; dataptr := input_dataptr; len := input_le
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `struct netbuf *` | Параметр исходного C-объявления. |
+| `buf` | `c.lmx_control_extra_lwip_struct_netbuf_6c32b79baf` | — |
 
 ```c
 void netbuf_delete ( struct netbuf * buf )
@@ -7978,10 +7972,10 @@ void netbuf_delete ( struct netbuf * buf )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`netbuf_delete`](../net.lm2#L15661):**
 
 ```lm2
-net\lwip\netbuf_delete(buf := input_buf)
+net\lwip\netbuf_delete(input_buf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7996,9 +7990,9 @@ net\lwip\netbuf_delete(buf := input_buf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `struct netbuf *` | Параметр исходного C-объявления. |
+| `buf` | `c.lmx_control_extra_lwip_struct_netbuf_6c32b79baf` | — |
 
 ```c
 void netbuf_first ( struct netbuf * buf )
@@ -8006,10 +8000,10 @@ void netbuf_first ( struct netbuf * buf )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`netbuf_first`](../net.lm2#L15666):**
 
 ```lm2
-net\lwip\netbuf_first(buf := input_buf)
+net\lwip\netbuf_first(input_buf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8024,9 +8018,9 @@ net\lwip\netbuf_first(buf := input_buf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `struct netbuf *` | Параметр исходного C-объявления. |
+| `buf` | `c.lmx_control_extra_lwip_struct_netbuf_6c32b79baf` | — |
 
 ```c
 void netbuf_free ( struct netbuf * buf )
@@ -8034,10 +8028,10 @@ void netbuf_free ( struct netbuf * buf )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`netbuf_free`](../net.lm2#L15671):**
 
 ```lm2
-net\lwip\netbuf_free(buf := input_buf)
+net\lwip\netbuf_free(input_buf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8062,7 +8056,7 @@ function сетевого buffer:
 
 **Native result:** `struct netbuf *`.
 
-**Форма вызова:**
+**Форма вызова [`netbuf_new`](../net.lm2#L20622):**
 
 ```lm2
 net\lwip\netbuf_new()
@@ -8078,9 +8072,9 @@ net\lwip\netbuf_new()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `struct netbuf *` | Параметр исходного C-объявления. |
+| `buf` | `c.lmx_control_extra_lwip_struct_netbuf_6c32b79baf` | — |
 
 ```c
 s8_t netbuf_next ( struct netbuf * buf )
@@ -8088,10 +8082,10 @@ s8_t netbuf_next ( struct netbuf * buf )
 
 **Native result:** `s8_t`.
 
-**Форма вызова:**
+**Форма вызова [`netbuf_next`](../net.lm2#L15653):**
 
 ```lm2
-net\lwip\netbuf_next(buf := input_buf)
+net\lwip\netbuf_next(input_buf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8106,11 +8100,11 @@ net\lwip\netbuf_next(buf := input_buf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `struct netbuf *` | Параметр исходного C-объявления. |
-| `dataptr` | `const void *` | Параметр исходного C-объявления. |
-| `size` | `u16_t` | Параметр исходного C-объявления. |
+| `buf` | `c.lmx_control_extra_lwip_struct_netbuf_6c32b79baf` | — |
+| `dataptr` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | — |
+| `size` | `c.u16_t` | — |
 
 ```c
 err_t netbuf_ref ( struct netbuf * buf , const void * dataptr , u16_t size )
@@ -8118,10 +8112,10 @@ err_t netbuf_ref ( struct netbuf * buf , const void * dataptr , u16_t size )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`netbuf_ref`](../net.lm2#L17342):**
 
 ```lm2
-net\lwip\netbuf_ref(buf := input_buf; dataptr := input_dataptr; size := input_size)
+net\lwip\netbuf_ref(input_buf input_dataptr input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8136,10 +8130,10 @@ net\lwip\netbuf_ref(buf := input_buf; dataptr := input_dataptr; size := input_si
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct netconn *` | Параметр исходного C-объявления. |
-| `new_conn` | `struct netconn * *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `new_conn` | `c.lmx_control_extra_lwip_struct_netconn_2f1762334e` | — |
 
 ```c
 err_t netconn_accept ( struct netconn * conn , struct netconn * * new_conn )
@@ -8147,10 +8141,10 @@ err_t netconn_accept ( struct netconn * conn , struct netconn * * new_conn )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`netconn_accept`](../net.lm2#L17430):**
 
 ```lm2
-net\lwip\netconn_accept(conn := input_conn; new_conn := input_new_conn)
+net\lwip\netconn_accept(input_conn input_new_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8165,11 +8159,11 @@ net\lwip\netconn_accept(conn := input_conn; new_conn := input_new_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct netconn *` | Параметр исходного C-объявления. |
-| `addr` | `const ip_addr_t *` | Параметр исходного C-объявления. |
-| `port` | `u16_t` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `addr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
+| `port` | `c.u16_t` | — |
 
 ```c
 err_t netconn_bind ( struct netconn * conn , const ip_addr_t * addr , u16_t port )
@@ -8177,10 +8171,10 @@ err_t netconn_bind ( struct netconn * conn , const ip_addr_t * addr , u16_t port
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`netconn_bind`](../net.lm2#L17490):**
 
 ```lm2
-net\lwip\netconn_bind(conn := input_conn; addr := input_addr; port := input_port)
+net\lwip\netconn_bind(input_conn input_addr input_port)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8195,10 +8189,10 @@ net\lwip\netconn_bind(conn := input_conn; addr := input_addr; port := input_port
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct netconn *` | Параметр исходного C-объявления. |
-| `if_idx` | `u8_t` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `if_idx` | `c.u8_t` | — |
 
 ```c
 err_t netconn_bind_if ( struct netconn * conn , u8_t if_idx )
@@ -8206,10 +8200,10 @@ err_t netconn_bind_if ( struct netconn * conn , u8_t if_idx )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`netconn_bind_if`](../net.lm2#L17578):**
 
 ```lm2
-net\lwip\netconn_bind_if(conn := input_conn; if_idx := input_if_idx)
+net\lwip\netconn_bind_if(input_conn input_if_idx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8224,9 +8218,9 @@ net\lwip\netconn_bind_if(conn := input_conn; if_idx := input_if_idx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct netconn *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
 
 ```c
 err_t netconn_close ( struct netconn * conn )
@@ -8234,10 +8228,10 @@ err_t netconn_close ( struct netconn * conn )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`netconn_close`](../net.lm2#L15691):**
 
 ```lm2
-net\lwip\netconn_close(conn := input_conn)
+net\lwip\netconn_close(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8252,11 +8246,11 @@ net\lwip\netconn_close(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct netconn *` | Параметр исходного C-объявления. |
-| `addr` | `const ip_addr_t *` | Параметр исходного C-объявления. |
-| `port` | `u16_t` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `addr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
+| `port` | `c.u16_t` | — |
 
 ```c
 err_t netconn_connect ( struct netconn * conn , const ip_addr_t * addr , u16_t port )
@@ -8264,10 +8258,10 @@ err_t netconn_connect ( struct netconn * conn , const ip_addr_t * addr , u16_t p
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`netconn_connect`](../net.lm2#L17497):**
 
 ```lm2
-net\lwip\netconn_connect(conn := input_conn; addr := input_addr; port := input_port)
+net\lwip\netconn_connect(input_conn input_addr input_port)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8282,9 +8276,9 @@ net\lwip\netconn_connect(conn := input_conn; addr := input_addr; port := input_p
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct netconn *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
 
 ```c
 err_t netconn_delete ( struct netconn * conn )
@@ -8292,10 +8286,10 @@ err_t netconn_delete ( struct netconn * conn )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`netconn_delete`](../net.lm2#L15696):**
 
 ```lm2
-net\lwip\netconn_delete(conn := input_conn)
+net\lwip\netconn_delete(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8310,9 +8304,9 @@ net\lwip\netconn_delete(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct netconn *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
 
 ```c
 err_t netconn_disconnect ( struct netconn * conn )
@@ -8320,10 +8314,10 @@ err_t netconn_disconnect ( struct netconn * conn )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`netconn_disconnect`](../net.lm2#L15701):**
 
 ```lm2
-net\lwip\netconn_disconnect(conn := input_conn)
+net\lwip\netconn_disconnect(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8338,9 +8332,9 @@ net\lwip\netconn_disconnect(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct netconn *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
 
 ```c
 err_t netconn_err ( struct netconn * conn )
@@ -8348,10 +8342,10 @@ err_t netconn_err ( struct netconn * conn )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`netconn_err`](../net.lm2#L15706):**
 
 ```lm2
-net\lwip\netconn_err(conn := input_conn)
+net\lwip\netconn_err(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8366,12 +8360,12 @@ net\lwip\netconn_err(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct netconn *` | Параметр исходного C-объявления. |
-| `addr` | `ip_addr_t *` | Параметр исходного C-объявления. |
-| `port` | `u16_t *` | Параметр исходного C-объявления. |
-| `local` | `u8_t` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `addr` | `@c.ip_addr_t` | — |
+| `port` | `@c.u16_t` | — |
+| `local` | `c.u8_t` | — |
 
 ```c
 err_t netconn_getaddr ( struct netconn * conn , ip_addr_t * addr , u16_t * port , u8_t local )
@@ -8381,10 +8375,10 @@ err_t netconn_getaddr ( struct netconn * conn , ip_addr_t * addr , u16_t * port 
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`netconn_getaddr`](../net.lm2#L17609):**
 
 ```lm2
-net\lwip\netconn_getaddr(conn := input_conn; addr := input_addr; port := input_port; local := input_local)
+net\lwip\netconn_getaddr(input_conn input_addr input_port input_local)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8397,10 +8391,10 @@ net\lwip\netconn_getaddr(conn := input_conn; addr := input_addr; port := input_p
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `const char *` | Параметр исходного C-объявления. |
-| `addr` | `ip_addr_t *` | Параметр исходного C-объявления. |
+| `name` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
+| `addr` | `@c.ip_addr_t` | — |
 
 ```c
 err_t netconn_gethostbyname ( const char * name , ip_addr_t * addr )
@@ -8408,10 +8402,10 @@ err_t netconn_gethostbyname ( const char * name , ip_addr_t * addr )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`netconn_gethostbyname`](../net.lm2#L16666):**
 
 ```lm2
-net\lwip\netconn_gethostbyname(name := input_name; addr := input_addr)
+net\lwip\netconn_gethostbyname(input_name input_addr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8426,11 +8420,11 @@ net\lwip\netconn_gethostbyname(name := input_name; addr := input_addr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `const char *` | Параметр исходного C-объявления. |
-| `addr` | `ip_addr_t *` | Параметр исходного C-объявления. |
-| `dns_addrtype` | `u8_t` | Параметр исходного C-объявления. |
+| `name` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
+| `addr` | `@c.ip_addr_t` | — |
+| `dns_addrtype` | `c.u8_t` | — |
 
 ```c
 err_t netconn_gethostbyname_addrtype ( const char * name , ip_addr_t * addr , u8_t dns_addrtype )
@@ -8438,10 +8432,10 @@ err_t netconn_gethostbyname_addrtype ( const char * name , ip_addr_t * addr , u8
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`netconn_gethostbyname_addrtype`](../net.lm2#L16696):**
 
 ```lm2
-net\lwip\netconn_gethostbyname_addrtype(name := input_name; addr := input_addr; dns_addrtype := input_dns_addrtype)
+net\lwip\netconn_gethostbyname_addrtype(input_name input_addr input_dns_addrtype)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8456,12 +8450,12 @@ net\lwip\netconn_gethostbyname_addrtype(name := input_name; addr := input_addr; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct netconn *` | Параметр исходного C-объявления. |
-| `multiaddr` | `const ip_addr_t *` | Параметр исходного C-объявления. |
-| `netif_addr` | `const ip_addr_t *` | Параметр исходного C-объявления. |
-| `join_or_leave` | `enum netconn_igmp` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `multiaddr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
+| `netif_addr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
+| `join_or_leave` | `c.lmx_control_extra_lwip_enum_netconn_igmp_f9ec4105d6` | — |
 
 ```c
 err_t netconn_join_leave_group ( struct netconn * conn , const ip_addr_t * multiaddr , const ip_addr_t * netif_addr , enum netconn_igmp join_or_leave )
@@ -8469,10 +8463,10 @@ err_t netconn_join_leave_group ( struct netconn * conn , const ip_addr_t * multi
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`netconn_join_leave_group`](../net.lm2#L17460):**
 
 ```lm2
-net\lwip\netconn_join_leave_group(conn := input_conn; multiaddr := input_multiaddr; netif_addr := input_netif_addr; join_or_leave := input_join_or_leave)
+net\lwip\netconn_join_leave_group(input_conn input_multiaddr input_netif_addr input_join_or_leave)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8487,12 +8481,12 @@ net\lwip\netconn_join_leave_group(conn := input_conn; multiaddr := input_multiad
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct netconn *` | Параметр исходного C-объявления. |
-| `multiaddr` | `const ip_addr_t *` | Параметр исходного C-объявления. |
-| `if_idx` | `u8_t` | Параметр исходного C-объявления. |
-| `join_or_leave` | `enum netconn_igmp` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `multiaddr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
+| `if_idx` | `c.u8_t` | — |
+| `join_or_leave` | `c.lmx_control_extra_lwip_enum_netconn_igmp_f9ec4105d6` | — |
 
 ```c
 err_t netconn_join_leave_group_netif ( struct netconn * conn , const ip_addr_t * multiaddr , u8_t if_idx , enum netconn_igmp join_or_leave )
@@ -8500,10 +8494,10 @@ err_t netconn_join_leave_group_netif ( struct netconn * conn , const ip_addr_t *
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`netconn_join_leave_group_netif`](../net.lm2#L17543):**
 
 ```lm2
-net\lwip\netconn_join_leave_group_netif(conn := input_conn; multiaddr := input_multiaddr; if_idx := input_if_idx; join_or_leave := input_join_or_leave)
+net\lwip\netconn_join_leave_group_netif(input_conn input_multiaddr input_if_idx input_join_or_leave)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8518,10 +8512,10 @@ net\lwip\netconn_join_leave_group_netif(conn := input_conn; multiaddr := input_m
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct netconn *` | Параметр исходного C-объявления. |
-| `backlog` | `u8_t` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `backlog` | `c.u8_t` | — |
 
 ```c
 err_t netconn_listen_with_backlog ( struct netconn * conn , u8_t backlog )
@@ -8529,10 +8523,10 @@ err_t netconn_listen_with_backlog ( struct netconn * conn , u8_t backlog )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`netconn_listen_with_backlog`](../net.lm2#L17567):**
 
 ```lm2
-net\lwip\netconn_listen_with_backlog(conn := input_conn; backlog := input_backlog)
+net\lwip\netconn_listen_with_backlog(input_conn input_backlog)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8547,11 +8541,11 @@ net\lwip\netconn_listen_with_backlog(conn := input_conn; backlog := input_backlo
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `enum netconn_type` | `netconn_type` |
-| `proto` | `u8_t` | Параметр исходного C-объявления. |
-| `callback` | `netconn_callback` | Параметр исходного C-объявления. |
+| `t` | `c.lmx_control_extra_lwip_enum_netconn_type_81c6f1a97c` | `netconn_type` |
+| `proto` | `c.u8_t` | — |
+| `callback` | `c.netconn_callback` | — |
 
 ```c
 struct netconn * netconn_new_with_proto_and_callback ( enum netconn_type t , u8_t proto , netconn_callback callback )
@@ -8559,10 +8553,10 @@ struct netconn * netconn_new_with_proto_and_callback ( enum netconn_type t , u8_
 
 **Native result:** `struct netconn *`.
 
-**Форма вызова:**
+**Форма вызова [`netconn_new_with_proto_and_callback`](../net.lm2#L16454):**
 
 ```lm2
-net\lwip\netconn_new_with_proto_and_callback(t := input_t; proto := input_proto; callback := input_callback)
+net\lwip\netconn_new_with_proto_and_callback(input_t input_proto input_callback)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8575,9 +8569,9 @@ net\lwip\netconn_new_with_proto_and_callback(t := input_t; proto := input_proto;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct netconn *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
 
 ```c
 err_t netconn_prepare_delete ( struct netconn * conn )
@@ -8585,10 +8579,10 @@ err_t netconn_prepare_delete ( struct netconn * conn )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`netconn_prepare_delete`](../net.lm2#L15711):**
 
 ```lm2
-net\lwip\netconn_prepare_delete(conn := input_conn)
+net\lwip\netconn_prepare_delete(input_conn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8603,10 +8597,10 @@ net\lwip\netconn_prepare_delete(conn := input_conn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct netconn *` | Параметр исходного C-объявления. |
-| `new_buf` | `struct netbuf * *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `new_buf` | `c.lmx_control_extra_lwip_struct_netbuf_f26a702609` | — |
 
 ```c
 err_t netconn_recv ( struct netconn * conn , struct netbuf * * new_buf )
@@ -8614,10 +8608,10 @@ err_t netconn_recv ( struct netconn * conn , struct netbuf * * new_buf )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`netconn_recv`](../net.lm2#L17412):**
 
 ```lm2
-net\lwip\netconn_recv(conn := input_conn; new_buf := input_new_buf)
+net\lwip\netconn_recv(input_conn input_new_buf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8632,10 +8626,10 @@ net\lwip\netconn_recv(conn := input_conn; new_buf := input_new_buf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct netconn *` | Параметр исходного C-объявления. |
-| `new_buf` | `struct pbuf * *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `new_buf` | `c.lmx_control_extra_lwip_struct_pbuf_998ee02286` | — |
 
 ```c
 err_t netconn_recv_tcp_pbuf ( struct netconn * conn , struct pbuf * * new_buf )
@@ -8643,10 +8637,10 @@ err_t netconn_recv_tcp_pbuf ( struct netconn * conn , struct pbuf * * new_buf )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`netconn_recv_tcp_pbuf`](../net.lm2#L17555):**
 
 ```lm2
-net\lwip\netconn_recv_tcp_pbuf(conn := input_conn; new_buf := input_new_buf)
+net\lwip\netconn_recv_tcp_pbuf(input_conn input_new_buf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8661,11 +8655,11 @@ net\lwip\netconn_recv_tcp_pbuf(conn := input_conn; new_buf := input_new_buf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct netconn *` | Параметр исходного C-объявления. |
-| `new_buf` | `struct pbuf * *` | Параметр исходного C-объявления. |
-| `apiflags` | `u8_t` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `new_buf` | `c.lmx_control_extra_lwip_struct_pbuf_998ee02286` | — |
+| `apiflags` | `c.u8_t` | — |
 
 ```c
 err_t netconn_recv_tcp_pbuf_flags ( struct netconn * conn , struct pbuf * * new_buf , u8_t apiflags )
@@ -8673,10 +8667,10 @@ err_t netconn_recv_tcp_pbuf_flags ( struct netconn * conn , struct pbuf * * new_
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`netconn_recv_tcp_pbuf_flags`](../net.lm2#L17444):**
 
 ```lm2
-net\lwip\netconn_recv_tcp_pbuf_flags(conn := input_conn; new_buf := input_new_buf; apiflags := input_apiflags)
+net\lwip\netconn_recv_tcp_pbuf_flags(input_conn input_new_buf input_apiflags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8691,10 +8685,10 @@ net\lwip\netconn_recv_tcp_pbuf_flags(conn := input_conn; new_buf := input_new_bu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct netconn *` | Параметр исходного C-объявления. |
-| `new_buf` | `struct netbuf * *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `new_buf` | `c.lmx_control_extra_lwip_struct_netbuf_f26a702609` | — |
 
 ```c
 err_t netconn_recv_udp_raw_netbuf ( struct netconn * conn , struct netbuf * * new_buf )
@@ -8702,10 +8696,10 @@ err_t netconn_recv_udp_raw_netbuf ( struct netconn * conn , struct netbuf * * ne
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`netconn_recv_udp_raw_netbuf`](../net.lm2#L17418):**
 
 ```lm2
-net\lwip\netconn_recv_udp_raw_netbuf(conn := input_conn; new_buf := input_new_buf)
+net\lwip\netconn_recv_udp_raw_netbuf(input_conn input_new_buf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8720,11 +8714,11 @@ net\lwip\netconn_recv_udp_raw_netbuf(conn := input_conn; new_buf := input_new_bu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct netconn *` | Параметр исходного C-объявления. |
-| `new_buf` | `struct netbuf * *` | Параметр исходного C-объявления. |
-| `apiflags` | `u8_t` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `new_buf` | `c.lmx_control_extra_lwip_struct_netbuf_f26a702609` | — |
+| `apiflags` | `c.u8_t` | — |
 
 ```c
 err_t netconn_recv_udp_raw_netbuf_flags ( struct netconn * conn , struct netbuf * * new_buf , u8_t apiflags )
@@ -8732,10 +8726,10 @@ err_t netconn_recv_udp_raw_netbuf_flags ( struct netconn * conn , struct netbuf 
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`netconn_recv_udp_raw_netbuf_flags`](../net.lm2#L17382):**
 
 ```lm2
-net\lwip\netconn_recv_udp_raw_netbuf_flags(conn := input_conn; new_buf := input_new_buf; apiflags := input_apiflags)
+net\lwip\netconn_recv_udp_raw_netbuf_flags(input_conn input_new_buf input_apiflags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8750,10 +8744,10 @@ net\lwip\netconn_recv_udp_raw_netbuf_flags(conn := input_conn; new_buf := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct netconn *` | Параметр исходного C-объявления. |
-| `buf` | `struct netbuf *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `buf` | `c.lmx_control_extra_lwip_struct_netbuf_6c32b79baf` | — |
 
 ```c
 err_t netconn_send ( struct netconn * conn , struct netbuf * buf )
@@ -8761,10 +8755,10 @@ err_t netconn_send ( struct netconn * conn , struct netbuf * buf )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`netconn_send`](../net.lm2#L17509):**
 
 ```lm2
-net\lwip\netconn_send(conn := input_conn; buf := input_buf)
+net\lwip\netconn_send(input_conn input_buf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8779,12 +8773,12 @@ net\lwip\netconn_send(conn := input_conn; buf := input_buf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct netconn *` | Параметр исходного C-объявления. |
-| `buf` | `struct netbuf *` | Параметр исходного C-объявления. |
-| `addr` | `const ip_addr_t *` | Параметр исходного C-объявления. |
-| `port` | `u16_t` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `buf` | `c.lmx_control_extra_lwip_struct_netbuf_6c32b79baf` | — |
+| `addr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
+| `port` | `c.u16_t` | — |
 
 ```c
 err_t netconn_sendto ( struct netconn * conn , struct netbuf * buf , const ip_addr_t * addr , u16_t port )
@@ -8792,10 +8786,10 @@ err_t netconn_sendto ( struct netconn * conn , struct netbuf * buf , const ip_ad
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`netconn_sendto`](../net.lm2#L17476):**
 
 ```lm2
-net\lwip\netconn_sendto(conn := input_conn; buf := input_buf; addr := input_addr; port := input_port)
+net\lwip\netconn_sendto(input_conn input_buf input_addr input_port)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8810,11 +8804,11 @@ net\lwip\netconn_sendto(conn := input_conn; buf := input_buf; addr := input_addr
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct netconn *` | Параметр исходного C-объявления. |
-| `shut_rx` | `u8_t` | Параметр исходного C-объявления. |
-| `shut_tx` | `u8_t` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `shut_rx` | `c.u8_t` | — |
+| `shut_tx` | `c.u8_t` | — |
 
 ```c
 err_t netconn_shutdown ( struct netconn * conn , u8_t shut_rx , u8_t shut_tx )
@@ -8822,10 +8816,10 @@ err_t netconn_shutdown ( struct netconn * conn , u8_t shut_rx , u8_t shut_tx )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`netconn_shutdown`](../net.lm2#L17592):**
 
 ```lm2
-net\lwip\netconn_shutdown(conn := input_conn; shut_rx := input_shut_rx; shut_tx := input_shut_tx)
+net\lwip\netconn_shutdown(input_conn input_shut_rx input_shut_tx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8840,10 +8834,10 @@ net\lwip\netconn_shutdown(conn := input_conn; shut_rx := input_shut_rx; shut_tx 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct netconn *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `len` | `size_t` | — |
 
 ```c
 err_t netconn_tcp_recvd ( struct netconn * conn , size_t len )
@@ -8851,10 +8845,10 @@ err_t netconn_tcp_recvd ( struct netconn * conn , size_t len )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`netconn_tcp_recvd`](../net.lm2#L17621):**
 
 ```lm2
-net\lwip\netconn_tcp_recvd(conn := input_conn; len := input_len)
+net\lwip\netconn_tcp_recvd(input_conn input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8877,7 +8871,7 @@ void netconn_thread_cleanup ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`netconn_thread_cleanup`](../net.lm2#L20839):**
 
 ```lm2
 net\lwip\netconn_thread_cleanup()
@@ -8903,7 +8897,7 @@ void netconn_thread_init ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`netconn_thread_init`](../net.lm2#L20844):**
 
 ```lm2
 net\lwip\netconn_thread_init()
@@ -8921,13 +8915,13 @@ net\lwip\netconn_thread_init()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct netconn *` | Параметр исходного C-объявления. |
-| `dataptr` | `const void *` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
-| `apiflags` | `u8_t` | Параметр исходного C-объявления. |
-| `bytes_written` | `size_t *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `dataptr` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | — |
+| `size` | `size_t` | — |
+| `apiflags` | `c.u8_t` | — |
+| `bytes_written` | `@size_t` | — |
 
 ```c
 err_t netconn_write_partly ( struct netconn * conn , const void * dataptr , size_t size , u8_t apiflags , size_t * bytes_written )
@@ -8935,10 +8929,10 @@ err_t netconn_write_partly ( struct netconn * conn , const void * dataptr , size
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`netconn_write_partly`](../net.lm2#L17527):**
 
 ```lm2
-net\lwip\netconn_write_partly(conn := input_conn; dataptr := input_dataptr; size := input_size; apiflags := input_apiflags; bytes_written := input_bytes_written)
+net\lwip\netconn_write_partly(input_conn input_dataptr input_size input_apiflags input_bytes_written)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8953,13 +8947,13 @@ net\lwip\netconn_write_partly(conn := input_conn; dataptr := input_dataptr; size
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `struct netconn *` | Параметр исходного C-объявления. |
-| `vectors` | `struct netvector *` | Параметр исходного C-объявления. |
-| `vectorcnt` | `u16_t` | Параметр исходного C-объявления. |
-| `apiflags` | `u8_t` | Параметр исходного C-объявления. |
-| `bytes_written` | `size_t *` | Параметр исходного C-объявления. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `vectors` | `c.lmx_control_extra_lwip_struct_netvector_38c30637f6` | — |
+| `vectorcnt` | `c.u16_t` | — |
+| `apiflags` | `c.u8_t` | — |
+| `bytes_written` | `@size_t` | — |
 
 ```c
 err_t netconn_write_vectors_partly ( struct netconn * conn , struct netvector * vectors , u16_t vectorcnt , u8_t apiflags , size_t * bytes_written )
@@ -8967,10 +8961,10 @@ err_t netconn_write_vectors_partly ( struct netconn * conn , struct netvector * 
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`netconn_write_vectors_partly`](../net.lm2#L17400):**
 
 ```lm2
-net\lwip\netconn_write_vectors_partly(conn := input_conn; vectors := input_vectors; vectorcnt := input_vectorcnt; apiflags := input_apiflags; bytes_written := input_bytes_written)
+net\lwip\netconn_write_vectors_partly(input_conn input_vectors input_vectorcnt input_apiflags input_bytes_written)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8985,15 +8979,15 @@ net\lwip\netconn_write_vectors_partly(conn := input_conn; vectors := input_vecto
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | Параметр исходного C-объявления. |
-| `ipaddr` | `const ip4_addr_t *` | Параметр исходного C-объявления. |
-| `netmask` | `const ip4_addr_t *` | Параметр исходного C-объявления. |
-| `gw` | `const ip4_addr_t *` | Параметр исходного C-объявления. |
-| `state` | `void *` | Параметр исходного C-объявления. |
-| `init` | `netif_init_fn` | Параметр исходного C-объявления. |
-| `input` | `netif_input_fn` | Параметр исходного C-объявления. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
+| `netmask` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
+| `gw` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
+| `state` | `@` | — |
+| `init` | `c.netif_init_fn` | — |
+| `input` | `c.netif_input_fn` | — |
 
 ```c
 struct netif * netif_add ( struct netif * netif , const ip4_addr_t * ipaddr , const ip4_addr_t * netmask , const ip4_addr_t * gw , void * state , netif_init_fn init , netif_input_fn input )
@@ -9001,10 +8995,10 @@ struct netif * netif_add ( struct netif * netif , const ip4_addr_t * ipaddr , co
 
 **Native result:** `struct netif *`.
 
-**Форма вызова:**
+**Форма вызова [`netif_add`](../net.lm2#L17664):**
 
 ```lm2
-net\lwip\netif_add(netif := input_netif; ipaddr := input_ipaddr; netmask := input_netmask; gw := input_gw; state := input_state; init := input_init; input := input_input)
+net\lwip\netif_add(input_netif input_ipaddr input_netmask input_gw input_state input_init input_input)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9019,10 +9013,10 @@ net\lwip\netif_add(netif := input_netif; ipaddr := input_ipaddr; netmask := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `callback` | `netif_ext_callback_t *` | pointer на structure прослушивателя |
-| `fn` | `netif_ext_callback_fn` | callback |
+| `callback` | `@c.netif_ext_callback_t` | pointer на structure прослушивателя |
+| `fn` | `c.netif_ext_callback_fn` | callback |
 
 ```c
 void netif_add_ext_callback ( netif_ext_callback_t * callback , netif_ext_callback_fn fn )
@@ -9030,10 +9024,10 @@ void netif_add_ext_callback ( netif_ext_callback_t * callback , netif_ext_callba
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`netif_add_ext_callback`](../net.lm2#L20472):**
 
 ```lm2
-net\lwip\netif_add_ext_callback(callback := input_callback; fn := input_fn)
+net\lwip\netif_add_ext_callback(input_callback input_fn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9046,11 +9040,11 @@ net\lwip\netif_add_ext_callback(callback := input_callback; fn := input_fn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | netif, чтобы добавить адрес |
-| `ip6addr` | `const ip6_addr_t *` | адрес для добавления |
-| `chosen_idx` | `s8_t *` | если != NULL, здесь будет сохранен выбранный index IPv6-адреса. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | netif, чтобы добавить адрес |
+| `ip6addr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | адрес для добавления |
+| `chosen_idx` | `@c.s8_t` | если != NULL, здесь будет сохранен выбранный index IPv6-адреса. |
 
 ```c
 err_t netif_add_ip6_address ( struct netif * netif , const ip6_addr_t * ip6addr , s8_t * chosen_idx )
@@ -9058,10 +9052,10 @@ err_t netif_add_ip6_address ( struct netif * netif , const ip6_addr_t * ip6addr 
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`netif_add_ip6_address`](../net.lm2#L17872):**
 
 ```lm2
-net\lwip\netif_add_ip6_address(netif := input_netif; ip6addr := input_ip6addr; chosen_idx := input_chosen_idx)
+net\lwip\netif_add_ip6_address(input_netif input_ip6addr input_chosen_idx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9074,12 +9068,12 @@ net\lwip\netif_add_ip6_address(netif := input_netif; ip6addr := input_ip6addr; c
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | Параметр исходного C-объявления. |
-| `state` | `void *` | Параметр исходного C-объявления. |
-| `init` | `netif_init_fn` | Параметр исходного C-объявления. |
-| `input` | `netif_input_fn` | Параметр исходного C-объявления. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `state` | `@` | — |
+| `init` | `c.netif_init_fn` | — |
+| `input` | `c.netif_input_fn` | — |
 
 ```c
 struct netif * netif_add_noaddr ( struct netif * netif , void * state , netif_init_fn init , netif_input_fn input )
@@ -9087,10 +9081,10 @@ struct netif * netif_add_noaddr ( struct netif * netif , void * state , netif_in
 
 **Native result:** `struct netif *`.
 
-**Форма вызова:**
+**Форма вызова [`netif_add_noaddr`](../net.lm2#L18240):**
 
 ```lm2
-net\lwip\netif_add_noaddr(netif := input_netif; state := input_state; init := input_init; input := input_input)
+net\lwip\netif_add_noaddr(input_netif input_state input_init input_input)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9113,7 +9107,7 @@ u8_t netif_alloc_client_data_id ( void )
 
 **Native result:** `u8_t`.
 
-**Форма вызова:**
+**Форма вызова [`netif_alloc_client_data_id`](../net.lm2#L20694):**
 
 ```lm2
 net\lwip\netif_alloc_client_data_id()
@@ -9131,10 +9125,10 @@ net\lwip\netif_alloc_client_data_id()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | netif для создания адреса |
-| `from_mac_48bit` | `u8_t` | if != 0, предположим, что hwadr представляет собой 48-битный адрес MAC (стандартное преобразование). if == 0, используйте hwaddr непосредственно как интерфейс ID. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | netif для создания адреса |
+| `from_mac_48bit` | `c.u8_t` | if != 0, предположим, что hwadr представляет собой 48-битный адрес MAC (стандартное преобразование). if == 0, используйте hwaddr непосредственно как интерфейс ID. |
 
 ```c
 void netif_create_ip6_linklocal_address ( struct netif * netif , u8_t from_mac_48bit )
@@ -9142,10 +9136,10 @@ void netif_create_ip6_linklocal_address ( struct netif * netif , u8_t from_mac_4
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`netif_create_ip6_linklocal_address`](../net.lm2#L18210):**
 
 ```lm2
-net\lwip\netif_create_ip6_linklocal_address(netif := input_netif; from_mac_48bit := input_from_mac_48bit)
+net\lwip\netif_create_ip6_linklocal_address(input_netif input_from_mac_48bit)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9158,9 +9152,9 @@ net\lwip\netif_create_ip6_linklocal_address(netif := input_netif; from_mac_48bit
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `const char *` | имя netif (например, netif->name) плюс объединенное число в представлении ascii (например, 'en0') |
+| `name` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | имя netif (например, netif->name) плюс объединенное число в представлении ascii (например, 'en0') |
 
 ```c
 struct netif * netif_find ( const char * name )
@@ -9170,10 +9164,10 @@ struct netif * netif_find ( const char * name )
 
 **Native result:** `struct netif *`.
 
-**Форма вызова:**
+**Форма вызова [`netif_find`](../net.lm2#L15310):**
 
 ```lm2
-net\lwip\netif_find(name := input_name)
+net\lwip\netif_find(input_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9186,9 +9180,9 @@ net\lwip\netif_find(name := input_name)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `idx` | `u8_t` | index netif, чтобы найти |
+| `idx` | `c.u8_t` | index netif, чтобы найти |
 
 ```c
 struct netif * netif_get_by_index ( u8_t idx )
@@ -9196,10 +9190,10 @@ struct netif * netif_get_by_index ( u8_t idx )
 
 **Native result:** `struct netif *`.
 
-**Форма вызова:**
+**Форма вызова [`netif_get_by_index`](../net.lm2#L16306):**
 
 ```lm2
-net\lwip\netif_get_by_index(idx := input_idx)
+net\lwip\netif_get_by_index(input_idx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9212,10 +9206,10 @@ net\lwip\netif_get_by_index(idx := input_idx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | нетиф для проверки |
-| `ip6addr` | `const ip6_addr_t *` | IPv6-адрес, чтобы найти |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | нетиф для проверки |
+| `ip6addr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | IPv6-адрес, чтобы найти |
 
 ```c
 s8_t netif_get_ip6_addr_match ( struct netif * netif , const ip6_addr_t * ip6addr )
@@ -9227,10 +9221,10 @@ s8_t netif_get_ip6_addr_match ( struct netif * netif , const ip6_addr_t * ip6add
 
 **Результат:** >= 0: адрес найден, это его index -1: адрес не найден в этом нетифе
 
-**Форма вызова:**
+**Форма вызова [`netif_get_ip6_addr_match`](../net.lm2#L17847):**
 
 ```lm2
-net\lwip\netif_get_ip6_addr_match(netif := input_netif; ip6addr := input_ip6addr)
+net\lwip\netif_get_ip6_addr_match(input_netif input_ip6addr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9251,7 +9245,7 @@ struct netif * netif_get_loopif ( void )
 
 **Native result:** `struct netif *`.
 
-**Форма вызова:**
+**Форма вызова [`netif_get_loopif`](../net.lm2#L20630):**
 
 ```lm2
 net\lwip\netif_get_loopif()
@@ -9269,10 +9263,10 @@ net\lwip\netif_get_loopif()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `idx` | `u8_t` | index интерфейса netif |
-| `name` | `char *` | buffer char размером не менее NETIF_NAMESIZE byte. |
+| `idx` | `c.u8_t` | index интерфейса netif |
+| `name` | `@char` | buffer char размером не менее NETIF_NAMESIZE byte. |
 
 ```c
 char * netif_index_to_name ( u8_t idx , char * name )
@@ -9280,10 +9274,10 @@ char * netif_index_to_name ( u8_t idx , char * name )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`netif_index_to_name`](../net.lm2#L20048):**
 
 ```lm2
-net\lwip\netif_index_to_name(idx := input_idx; name := input_name)
+net\lwip\netif_index_to_name(input_idx input_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9304,7 +9298,7 @@ void netif_init ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`netif_init`](../net.lm2#L20849):**
 
 ```lm2
 net\lwip\netif_init()
@@ -9322,10 +9316,10 @@ net\lwip\netif_init()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | Параметр исходного C-объявления. |
-| `inp` | `struct netif *` | Параметр исходного C-объявления. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
+| `inp` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 err_t netif_input ( struct pbuf * p , struct netif * inp )
@@ -9333,10 +9327,10 @@ err_t netif_input ( struct pbuf * p , struct netif * inp )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`netif_input`](../net.lm2#L18751):**
 
 ```lm2
-net\lwip\netif_input(p := input_p; inp := input_inp)
+net\lwip\netif_input(input_p input_inp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9351,11 +9345,11 @@ net\lwip\netif_input(p := input_p; inp := input_inp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | netif, на который влияют изменения |
-| `reason` | `netif_nsc_reason_t` | изменить причину |
-| `args` | `const netif_ext_callback_args_t *` | зависит от причины, см. описание причины |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | netif, на который влияют изменения |
+| `reason` | `c.netif_nsc_reason_t` | изменить причину |
+| `args` | `c.lmx_control_extra_lwip_readonly_netif_ext_callback_args_t_7e2e536255` | зависит от причины, см. описание причины |
 
 ```c
 void netif_invoke_ext_callback ( struct netif * netif , netif_nsc_reason_t reason , const netif_ext_callback_args_t * args )
@@ -9365,10 +9359,10 @@ void netif_invoke_ext_callback ( struct netif * netif , netif_nsc_reason_t reaso
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`netif_invoke_ext_callback`](../net.lm2#L18092):**
 
 ```lm2
-net\lwip\netif_invoke_ext_callback(netif := input_netif; reason := input_reason; args := input_args)
+net\lwip\netif_invoke_ext_callback(input_netif input_reason input_args)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9381,11 +9375,11 @@ net\lwip\netif_invoke_ext_callback(netif := input_netif; reason := input_reason;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | сетевой интерфейс изменить |
-| `addr_idx` | `s8_t` | index IPv6-адреса |
-| `addr6` | `const ip6_addr_t *` | новый IPv6-адрес |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс изменить |
+| `addr_idx` | `c.s8_t` | index IPv6-адреса |
+| `addr6` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | новый IPv6-адрес |
 
 ```c
 void netif_ip6_addr_set ( struct netif * netif , s8_t addr_idx , const ip6_addr_t * addr6 )
@@ -9395,10 +9389,10 @@ void netif_ip6_addr_set ( struct netif * netif , s8_t addr_idx , const ip6_addr_
 
 примечание: вызовите netif_ip6_addr_set_state(), чтобы установить действительный/желательный адрес.
 
-**Форма вызова:**
+**Форма вызова [`netif_ip6_addr_set`](../net.lm2#L18151):**
 
 ```lm2
-net\lwip\netif_ip6_addr_set(netif := input_netif; addr_idx := input_addr_idx; addr6 := input_addr6)
+net\lwip\netif_ip6_addr_set(input_netif input_addr_idx input_addr6)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9411,14 +9405,14 @@ net\lwip\netif_ip6_addr_set(netif := input_netif; addr_idx := input_addr_idx; ad
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | сетевой интерфейс изменить |
-| `addr_idx` | `s8_t` | index IPv6-адреса |
-| `i0` | `u32_t` | word0 нового IPv6-адреса |
-| `i1` | `u32_t` | word1 нового IPv6-адреса |
-| `i2` | `u32_t` | word2 нового IPv6-адреса |
-| `i3` | `u32_t` | word3 нового IPv6-адреса |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс изменить |
+| `addr_idx` | `c.s8_t` | index IPv6-адреса |
+| `i0` | `c.u32_t` | word0 нового IPv6-адреса |
+| `i1` | `c.u32_t` | word1 нового IPv6-адреса |
+| `i2` | `c.u32_t` | word2 нового IPv6-адреса |
+| `i3` | `c.u32_t` | word3 нового IPv6-адреса |
 
 ```c
 void netif_ip6_addr_set_parts ( struct netif * netif , s8_t addr_idx , u32_t i0 , u32_t i1 , u32_t i2 , u32_t i3 )
@@ -9428,10 +9422,10 @@ void netif_ip6_addr_set_parts ( struct netif * netif , s8_t addr_idx , u32_t i0 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`netif_ip6_addr_set_parts`](../net.lm2#L18171):**
 
 ```lm2
-net\lwip\netif_ip6_addr_set_parts(netif := input_netif; addr_idx := input_addr_idx; i0 := input_i0; i1 := input_i1; i2 := input_i2; i3 := input_i3)
+net\lwip\netif_ip6_addr_set_parts(input_netif input_addr_idx input_i0 input_i1 input_i2 input_i3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9444,11 +9438,11 @@ net\lwip\netif_ip6_addr_set_parts(netif := input_netif; addr_idx := input_addr_i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | сетевой интерфейс изменить |
-| `addr_idx` | `s8_t` | index IPv6-адреса |
-| `state` | `u8_t` | новое состояние адреса IPv6 |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс изменить |
+| `addr_idx` | `c.s8_t` | index IPv6-адреса |
+| `state` | `c.u8_t` | новое состояние адреса IPv6 |
 
 ```c
 void netif_ip6_addr_set_state ( struct netif * netif , s8_t addr_idx , u8_t state )
@@ -9456,10 +9450,10 @@ void netif_ip6_addr_set_state ( struct netif * netif , s8_t addr_idx , u8_t stat
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`netif_ip6_addr_set_state`](../net.lm2#L18198):**
 
 ```lm2
-net\lwip\netif_ip6_addr_set_state(netif := input_netif; addr_idx := input_addr_idx; state := input_state)
+net\lwip\netif_ip6_addr_set_state(input_netif input_addr_idx input_state)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9472,10 +9466,10 @@ net\lwip\netif_ip6_addr_set_state(netif := input_netif; addr_idx := input_addr_i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | structure сетевого интерфейса lwip |
-| `p` | `struct pbuf *` | packet (IP) на 'send' |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | structure сетевого интерфейса lwip |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | packet (IP) на 'send' |
 
 ```c
 err_t netif_loop_output ( struct netif * netif , struct pbuf * p )
@@ -9483,10 +9477,10 @@ err_t netif_loop_output ( struct netif * netif , struct pbuf * p )
 
 **Результат:** ERR_OK, если packet отправлен. ERR_MEM, если не удалось выделить pbuf, используемый для копирования packet.
 
-**Форма вызова:**
+**Форма вызова [`netif_loop_output`](../net.lm2#L18060):**
 
 ```lm2
-net\lwip\netif_loop_output(netif := input_netif; p := input_p)
+net\lwip\netif_loop_output(input_netif input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9499,9 +9493,9 @@ net\lwip\netif_loop_output(netif := input_netif; p := input_p)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `const char *` | имя нетифа |
+| `name` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | имя нетифа |
 
 ```c
 u8_t netif_name_to_index ( const char * name )
@@ -9509,10 +9503,10 @@ u8_t netif_name_to_index ( const char * name )
 
 **Native result:** `u8_t`.
 
-**Форма вызова:**
+**Форма вызова [`netif_name_to_index`](../net.lm2#L15319):**
 
 ```lm2
-net\lwip\netif_name_to_index(name := input_name)
+net\lwip\netif_name_to_index(input_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9525,9 +9519,9 @@ net\lwip\netif_name_to_index(name := input_name)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | Параметр исходного C-объявления. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 void netif_poll ( struct netif * netif )
@@ -9537,10 +9531,10 @@ void netif_poll ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`netif_poll`](../net.lm2#L15892):**
 
 ```lm2
-net\lwip\netif_poll(netif := input_netif)
+net\lwip\netif_poll(input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9563,7 +9557,7 @@ void netif_poll_all ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`netif_poll_all`](../net.lm2#L20855):**
 
 ```lm2
 net\lwip\netif_poll_all()
@@ -9579,9 +9573,9 @@ net\lwip\netif_poll_all()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | сетевой интерфейс, который нужно удалить |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс, который нужно удалить |
 
 ```c
 void netif_remove ( struct netif * netif )
@@ -9589,10 +9583,10 @@ void netif_remove ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`netif_remove`](../net.lm2#L15897):**
 
 ```lm2
-net\lwip\netif_remove(netif := input_netif)
+net\lwip\netif_remove(input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9605,9 +9599,9 @@ net\lwip\netif_remove(netif := input_netif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `callback` | `netif_ext_callback_t *` | pointer на structure прослушивателя |
+| `callback` | `@c.netif_ext_callback_t` | pointer на structure прослушивателя |
 
 ```c
 void netif_remove_ext_callback ( netif_ext_callback_t * callback )
@@ -9615,10 +9609,10 @@ void netif_remove_ext_callback ( netif_ext_callback_t * callback )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`netif_remove_ext_callback`](../net.lm2#L20949):**
 
 ```lm2
-net\lwip\netif_remove_ext_callback(callback := input_callback)
+net\lwip\netif_remove_ext_callback(input_callback)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9631,12 +9625,12 @@ net\lwip\netif_remove_ext_callback(callback := input_callback)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | сетевой интерфейс изменить |
-| `ipaddr` | `const ip4_addr_t *` | новый адрес IP |
-| `netmask` | `const ip4_addr_t *` | новая сетевая маска |
-| `gw` | `const ip4_addr_t *` | новый шлюз по умолчанию |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс изменить |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | новый адрес IP |
+| `netmask` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | новая сетевая маска |
+| `gw` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | новый шлюз по умолчанию |
 
 ```c
 void netif_set_addr ( struct netif * netif , const ip4_addr_t * ipaddr , const ip4_addr_t * netmask , const ip4_addr_t * gw )
@@ -9644,10 +9638,10 @@ void netif_set_addr ( struct netif * netif , const ip4_addr_t * ipaddr , const i
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`netif_set_addr`](../net.lm2#L17788):**
 
 ```lm2
-net\lwip\netif_set_addr(netif := input_netif; ipaddr := input_ipaddr; netmask := input_netmask; gw := input_gw)
+net\lwip\netif_set_addr(input_netif input_ipaddr input_netmask input_gw)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9660,9 +9654,9 @@ net\lwip\netif_set_addr(netif := input_netif; ipaddr := input_ipaddr; netmask :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | сетевой интерфейс по умолчанию |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс по умолчанию |
 
 ```c
 void netif_set_default ( struct netif * netif )
@@ -9670,10 +9664,10 @@ void netif_set_default ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`netif_set_default`](../net.lm2#L15902):**
 
 ```lm2
-net\lwip\netif_set_default(netif := input_netif)
+net\lwip\netif_set_default(input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9686,9 +9680,9 @@ net\lwip\netif_set_default(netif := input_netif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | Параметр исходного C-объявления. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 void netif_set_down ( struct netif * netif )
@@ -9696,10 +9690,10 @@ void netif_set_down ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`netif_set_down`](../net.lm2#L15907):**
 
 ```lm2
-net\lwip\netif_set_down(netif := input_netif)
+net\lwip\netif_set_down(input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9714,10 +9708,10 @@ net\lwip\netif_set_down(netif := input_netif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | сетевой интерфейс изменить |
-| `gw` | `const ip4_addr_t *` | новый шлюз по умолчанию |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс изменить |
+| `gw` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | новый шлюз по умолчанию |
 
 ```c
 void netif_set_gw ( struct netif * netif , const ip4_addr_t * gw )
@@ -9727,10 +9721,10 @@ void netif_set_gw ( struct netif * netif , const ip4_addr_t * gw )
 
 примечание: вызовите netif_set_addr(), если вы также хотите изменить IP-адрес и маску сети.
 
-**Форма вызова:**
+**Форма вызова [`netif_set_gw`](../net.lm2#L17972):**
 
 ```lm2
-net\lwip\netif_set_gw(netif := input_netif; gw := input_gw)
+net\lwip\netif_set_gw(input_netif input_gw)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9743,10 +9737,10 @@ net\lwip\netif_set_gw(netif := input_netif; gw := input_gw)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | сетевой интерфейс изменить |
-| `ipaddr` | `const ip4_addr_t *` | новый адрес IP |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс изменить |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | новый адрес IP |
 
 ```c
 void netif_set_ipaddr ( struct netif * netif , const ip4_addr_t * ipaddr )
@@ -9756,10 +9750,10 @@ void netif_set_ipaddr ( struct netif * netif , const ip4_addr_t * ipaddr )
 
 примечание: вызовите netif_set_addr(), если вы также хотите изменить маску сети и шлюз по умолчанию.
 
-**Форма вызова:**
+**Форма вызова [`netif_set_ipaddr`](../net.lm2#L18014):**
 
 ```lm2
-net\lwip\netif_set_ipaddr(netif := input_netif; ipaddr := input_ipaddr)
+net\lwip\netif_set_ipaddr(input_netif input_ipaddr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9772,10 +9766,10 @@ net\lwip\netif_set_ipaddr(netif := input_netif; ipaddr := input_ipaddr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | Параметр исходного C-объявления. |
-| `link_callback` | `netif_status_callback_fn` | Параметр исходного C-объявления. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `link_callback` | `c.netif_status_callback_fn` | — |
 
 ```c
 void netif_set_link_callback ( struct netif * netif , netif_status_callback_fn link_callback )
@@ -9785,10 +9779,10 @@ void netif_set_link_callback ( struct netif * netif , netif_status_callback_fn l
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`netif_set_link_callback`](../net.lm2#L18104):**
 
 ```lm2
-net\lwip\netif_set_link_callback(netif := input_netif; link_callback := input_link_callback)
+net\lwip\netif_set_link_callback(input_netif input_link_callback)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9801,9 +9795,9 @@ net\lwip\netif_set_link_callback(netif := input_netif; link_callback := input_li
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | Параметр исходного C-объявления. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 void netif_set_link_down ( struct netif * netif )
@@ -9811,10 +9805,10 @@ void netif_set_link_down ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`netif_set_link_down`](../net.lm2#L15912):**
 
 ```lm2
-net\lwip\netif_set_link_down(netif := input_netif)
+net\lwip\netif_set_link_down(input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9829,9 +9823,9 @@ net\lwip\netif_set_link_down(netif := input_netif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | Параметр исходного C-объявления. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 void netif_set_link_up ( struct netif * netif )
@@ -9839,10 +9833,10 @@ void netif_set_link_up ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`netif_set_link_up`](../net.lm2#L15917):**
 
 ```lm2
-net\lwip\netif_set_link_up(netif := input_netif)
+net\lwip\netif_set_link_up(input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9857,10 +9851,10 @@ net\lwip\netif_set_link_up(netif := input_netif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | сетевой интерфейс изменить |
-| `netmask` | `const ip4_addr_t *` | новая сетевая маска |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс изменить |
+| `netmask` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | новая сетевая маска |
 
 ```c
 void netif_set_netmask ( struct netif * netif , const ip4_addr_t * netmask )
@@ -9870,10 +9864,10 @@ void netif_set_netmask ( struct netif * netif , const ip4_addr_t * netmask )
 
 примечание: вызовите netif_set_addr(), если вы также хотите изменить IP-адрес и шлюз по умолчанию.
 
-**Форма вызова:**
+**Форма вызова [`netif_set_netmask`](../net.lm2#L18024):**
 
 ```lm2
-net\lwip\netif_set_netmask(netif := input_netif; netmask := input_netmask)
+net\lwip\netif_set_netmask(input_netif input_netmask)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9886,10 +9880,10 @@ net\lwip\netif_set_netmask(netif := input_netif; netmask := input_netmask)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | Параметр исходного C-объявления. |
-| `remove_callback` | `netif_status_callback_fn` | Параметр исходного C-объявления. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `remove_callback` | `c.netif_status_callback_fn` | — |
 
 ```c
 void netif_set_remove_callback ( struct netif * netif , netif_status_callback_fn remove_callback )
@@ -9897,10 +9891,10 @@ void netif_set_remove_callback ( struct netif * netif , netif_status_callback_fn
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`netif_set_remove_callback`](../net.lm2#L18114):**
 
 ```lm2
-net\lwip\netif_set_remove_callback(netif := input_netif; remove_callback := input_remove_callback)
+net\lwip\netif_set_remove_callback(input_netif input_remove_callback)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9915,10 +9909,10 @@ net\lwip\netif_set_remove_callback(netif := input_netif; remove_callback := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | Параметр исходного C-объявления. |
-| `status_callback` | `netif_status_callback_fn` | Параметр исходного C-объявления. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `status_callback` | `c.netif_status_callback_fn` | — |
 
 ```c
 void netif_set_status_callback ( struct netif * netif , netif_status_callback_fn status_callback )
@@ -9926,10 +9920,10 @@ void netif_set_status_callback ( struct netif * netif , netif_status_callback_fn
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`netif_set_status_callback`](../net.lm2#L18124):**
 
 ```lm2
-net\lwip\netif_set_status_callback(netif := input_netif; status_callback := input_status_callback)
+net\lwip\netif_set_status_callback(input_netif input_status_callback)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9944,9 +9938,9 @@ net\lwip\netif_set_status_callback(netif := input_netif; status_callback := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | Параметр исходного C-объявления. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 void netif_set_up ( struct netif * netif )
@@ -9954,10 +9948,10 @@ void netif_set_up ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`netif_set_up`](../net.lm2#L15922):**
 
 ```lm2
-net\lwip\netif_set_up(netif := input_netif)
+net\lwip\netif_set_up(input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9972,11 +9966,11 @@ net\lwip\netif_set_up(netif := input_netif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ipaddr` | `const ip4_addr_t *` | Параметр исходного C-объявления. |
-| `ethaddr` | `struct eth_addr *` | Параметр исходного C-объявления. |
-| `type` | `enum netifapi_arp_entry` | Параметр исходного C-объявления. |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
+| `ethaddr` | `c.lmx_control_extra_lwip_struct_eth_addr_6a92fe8942` | — |
+| `type` | `c.lmx_control_extra_lwip_enum_netifapi_arp_entry_61c46e3ea9` | — |
 
 ```c
 err_t netifapi_arp_add ( const ip4_addr_t * ipaddr , struct eth_addr * ethaddr , enum netifapi_arp_entry type )
@@ -9984,10 +9978,10 @@ err_t netifapi_arp_add ( const ip4_addr_t * ipaddr , struct eth_addr * ethaddr ,
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`netifapi_arp_add`](../net.lm2#L16749):**
 
 ```lm2
-net\lwip\netifapi_arp_add(ipaddr := input_ipaddr; ethaddr := input_ethaddr; type := input_type)
+net\lwip\netifapi_arp_add(input_ipaddr input_ethaddr input_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10002,10 +9996,10 @@ net\lwip\netifapi_arp_add(ipaddr := input_ipaddr; ethaddr := input_ethaddr; type
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ipaddr` | `const ip4_addr_t *` | Параметр исходного C-объявления. |
-| `type` | `enum netifapi_arp_entry` | Параметр исходного C-объявления. |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
+| `type` | `c.lmx_control_extra_lwip_enum_netifapi_arp_entry_61c46e3ea9` | — |
 
 ```c
 err_t netifapi_arp_remove ( const ip4_addr_t * ipaddr , enum netifapi_arp_entry type )
@@ -10013,10 +10007,10 @@ err_t netifapi_arp_remove ( const ip4_addr_t * ipaddr , enum netifapi_arp_entry 
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`netifapi_arp_remove`](../net.lm2#L16735):**
 
 ```lm2
-net\lwip\netifapi_arp_remove(ipaddr := input_ipaddr; type := input_type)
+net\lwip\netifapi_arp_remove(input_ipaddr input_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10031,15 +10025,15 @@ net\lwip\netifapi_arp_remove(ipaddr := input_ipaddr; type := input_type)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | Параметр исходного C-объявления. |
-| `ipaddr` | `const ip4_addr_t *` | Параметр исходного C-объявления. |
-| `netmask` | `const ip4_addr_t *` | Параметр исходного C-объявления. |
-| `gw` | `const ip4_addr_t *` | Параметр исходного C-объявления. |
-| `state` | `void *` | Параметр исходного C-объявления. |
-| `init` | `netif_init_fn` | Параметр исходного C-объявления. |
-| `input` | `netif_input_fn` | Параметр исходного C-объявления. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
+| `netmask` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
+| `gw` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
+| `state` | `@` | — |
+| `init` | `c.netif_init_fn` | — |
+| `input` | `c.netif_input_fn` | — |
 
 ```c
 err_t netifapi_netif_add ( struct netif * netif , const ip4_addr_t * ipaddr , const ip4_addr_t * netmask , const ip4_addr_t * gw , void * state , netif_init_fn init , netif_input_fn input )
@@ -10047,10 +10041,10 @@ err_t netifapi_netif_add ( struct netif * netif , const ip4_addr_t * ipaddr , co
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`netifapi_netif_add`](../net.lm2#L17643):**
 
 ```lm2
-net\lwip\netifapi_netif_add(netif := input_netif; ipaddr := input_ipaddr; netmask := input_netmask; gw := input_gw; state := input_state; init := input_init; input := input_input)
+net\lwip\netifapi_netif_add(input_netif input_ipaddr input_netmask input_gw input_state input_init input_input)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10065,11 +10059,11 @@ net\lwip\netifapi_netif_add(netif := input_netif; ipaddr := input_ipaddr; netmas
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | Параметр исходного C-объявления. |
-| `voidfunc` | `netifapi_void_fn` | Параметр исходного C-объявления. |
-| `errtfunc` | `netifapi_errt_fn` | Параметр исходного C-объявления. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `voidfunc` | `c.netifapi_void_fn` | — |
+| `errtfunc` | `c.netifapi_errt_fn` | — |
 
 ```c
 err_t netifapi_netif_common ( struct netif * netif , netifapi_void_fn voidfunc , netifapi_errt_fn errtfunc )
@@ -10077,10 +10071,10 @@ err_t netifapi_netif_common ( struct netif * netif , netifapi_void_fn voidfunc ,
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`netifapi_netif_common`](../net.lm2#L18138):**
 
 ```lm2
-net\lwip\netifapi_netif_common(netif := input_netif; voidfunc := input_voidfunc; errtfunc := input_errtfunc)
+net\lwip\netifapi_netif_common(input_netif input_voidfunc input_errtfunc)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10095,10 +10089,10 @@ net\lwip\netifapi_netif_common(netif := input_netif; voidfunc := input_voidfunc;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `index` | `u8_t` | Параметр исходного C-объявления. |
-| `name` | `char *` | Параметр исходного C-объявления. |
+| `index` | `c.u8_t` | — |
+| `name` | `@char` | — |
 
 ```c
 err_t netifapi_netif_index_to_name ( u8_t index , char * name )
@@ -10106,10 +10100,10 @@ err_t netifapi_netif_index_to_name ( u8_t index , char * name )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`netifapi_netif_index_to_name`](../net.lm2#L20059):**
 
 ```lm2
-net\lwip\netifapi_netif_index_to_name(index := input_index; name := input_name)
+net\lwip\netifapi_netif_index_to_name(input_index input_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10124,10 +10118,10 @@ net\lwip\netifapi_netif_index_to_name(index := input_index; name := input_name)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `const char *` | Параметр исходного C-объявления. |
-| `index` | `u8_t *` | Параметр исходного C-объявления. |
+| `name` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
+| `index` | `@c.u8_t` | — |
 
 ```c
 err_t netifapi_netif_name_to_index ( const char * name , u8_t * index )
@@ -10135,10 +10129,10 @@ err_t netifapi_netif_name_to_index ( const char * name , u8_t * index )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`netifapi_netif_name_to_index`](../net.lm2#L16708):**
 
 ```lm2
-net\lwip\netifapi_netif_name_to_index(name := input_name; index := input_index)
+net\lwip\netifapi_netif_name_to_index(input_name input_index)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10153,12 +10147,12 @@ net\lwip\netifapi_netif_name_to_index(name := input_name; index := input_index)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `struct netif *` | Параметр исходного C-объявления. |
-| `ipaddr` | `const ip4_addr_t *` | Параметр исходного C-объявления. |
-| `netmask` | `const ip4_addr_t *` | Параметр исходного C-объявления. |
-| `gw` | `const ip4_addr_t *` | Параметр исходного C-объявления. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
+| `netmask` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
+| `gw` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
 
 ```c
 err_t netifapi_netif_set_addr ( struct netif * netif , const ip4_addr_t * ipaddr , const ip4_addr_t * netmask , const ip4_addr_t * gw )
@@ -10166,10 +10160,10 @@ err_t netifapi_netif_set_addr ( struct netif * netif , const ip4_addr_t * ipaddr
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`netifapi_netif_set_addr`](../net.lm2#L17774):**
 
 ```lm2
-net\lwip\netifapi_netif_set_addr(netif := input_netif; ipaddr := input_ipaddr; netmask := input_netmask; gw := input_gw)
+net\lwip\netifapi_netif_set_addr(input_netif input_ipaddr input_netmask input_gw)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10184,9 +10178,9 @@ net\lwip\netifapi_netif_set_addr(netif := input_netif; ipaddr := input_ipaddr; n
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | pbuf, чтобы изменить размер заголовка. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbuf, чтобы изменить размер заголовка. |
 | `header_size_increment` | `size_t` | Количество byte для увеличения размера заголовка, что увеличивает размер pbuf. Новое пространство находится спереди. Если header_size_increment равен 0, эта function ничего не делает и возвращает успешный результат.  Размер buffer type PBUF_ROM и PBUF_REF не может быть увеличен, поэтому вызов завершится неудачно. Выполняется проверка того, что увеличение размера заголовка не перемещает pointer payload перед началом buffer. |
 
 ```c
@@ -10201,10 +10195,10 @@ field ->payload, ->tot_len и ->len настроены.
 
 **Результат:** ненулевое значение в случае неудачи, ноль в случае успеха.
 
-**Форма вызова:**
+**Форма вызова [`pbuf_add_header`](../net.lm2#L19096):**
 
 ```lm2
-net\lwip\pbuf_add_header(p := input_p; header_size_increment := input_header_size_increment)
+net\lwip\pbuf_add_header(input_p input_header_size_increment)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10217,10 +10211,10 @@ net\lwip\pbuf_add_header(p := input_p; header_size_increment := input_header_siz
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | Параметр исходного C-объявления. |
-| `header_size_increment` | `size_t` | Параметр исходного C-объявления. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
+| `header_size_increment` | `size_t` | — |
 
 ```c
 u8_t pbuf_add_header_force ( struct pbuf * p , size_t header_size_increment )
@@ -10230,10 +10224,10 @@ u8_t pbuf_add_header_force ( struct pbuf * p , size_t header_size_increment )
 
 **Native result:** `u8_t`.
 
-**Форма вызова:**
+**Форма вызова [`pbuf_add_header_force`](../net.lm2#L19104):**
 
 ```lm2
-net\lwip\pbuf_add_header_force(p := input_p; header_size_increment := input_header_size_increment)
+net\lwip\pbuf_add_header_force(input_p input_header_size_increment)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10246,11 +10240,11 @@ net\lwip\pbuf_add_header_force(p := input_p; header_size_increment := input_head
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `pbuf_layer` | размер заголовка |
-| `length` | `u16_t` | размер payload pbuf |
-| `type` | `pbuf_type` | этот parameter определяет, как и где должен быть выделен pbuf следующим образом:  - PBUF_RAM: буферная memory для pbuf выделяется как один большой фрагмент. Сюда также входят заголовки протоколов. - PBUF_ROM: для pbuf не выделяется буферная memory, даже для заголовков протоколов. Дополнительные заголовки должны быть добавлены путем выделения еще одного pbuf и цепочки в начале pbuf ROM. Предполагается, что используемая memory действительно аналогична ROM в том смысле, что она неизменна и не будет изменена. Динамическую memory обычно не следует подключать к pbufs PBUF_ROM. Вместо этого используйте PBUF_REF. - PBUF_REF: для pbuf не выделяется буферная memory, даже для заголовков протоколов. Предполагается, что pbuf используется только в одном thread. Если pbuf попадает в очередь, необходимо вызвать pbuf_take для копирования buffer. - PBUF_POOL: pbuf выделяется как цепочка pbuf, причем pbufs из пула pbuf выделяется во время pbuf_init(). |
+| `l` | `c.pbuf_layer` | размер заголовка |
+| `length` | `c.u16_t` | размер payload pbuf |
+| `type` | `c.pbuf_type` | этот parameter определяет, как и где должен быть выделен pbuf следующим образом:  - PBUF_RAM: буферная memory для pbuf выделяется как один большой фрагмент. Сюда также входят заголовки протоколов. - PBUF_ROM: для pbuf не выделяется буферная memory, даже для заголовков протоколов. Дополнительные заголовки должны быть добавлены путем выделения еще одного pbuf и цепочки в начале pbuf ROM. Предполагается, что используемая memory действительно аналогична ROM в том смысле, что она неизменна и не будет изменена. Динамическую memory обычно не следует подключать к pbufs PBUF_ROM. Вместо этого используйте PBUF_REF. - PBUF_REF: для pbuf не выделяется буферная memory, даже для заголовков протоколов. Предполагается, что pbuf используется только в одном thread. Если pbuf попадает в очередь, необходимо вызвать pbuf_take для копирования buffer. - PBUF_POOL: pbuf выделяется как цепочка pbuf, причем pbufs из пула pbuf выделяется во время pbuf_init(). |
 
 ```c
 struct pbuf * pbuf_alloc ( pbuf_layer l , u16_t length , pbuf_type type )
@@ -10260,10 +10254,10 @@ struct pbuf * pbuf_alloc ( pbuf_layer l , u16_t length , pbuf_type type )
 
 **Результат:** выделенный pbuf. Если выделено несколько pbuf, это первый pbuf в цепочке pbuf.
 
-**Форма вызова:**
+**Форма вызова [`pbuf_alloc`](../net.lm2#L19780):**
 
 ```lm2
-net\lwip\pbuf_alloc(l := input_l; length := input_length; type := input_type)
+net\lwip\pbuf_alloc(input_l input_length input_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10276,11 +10270,11 @@ net\lwip\pbuf_alloc(l := input_l; length := input_length; type := input_type)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `payload` | `void *` | упомянутая payload |
-| `length` | `u16_t` | размер payload pbuf |
-| `type` | `pbuf_type` | этот parameter определяет, как и где должен быть выделен pbuf следующим образом:  - PBUF_ROM: Предполагается, что используемая memory действительно аналогична ROM в том смысле, что она неизменна и не будет изменена. Динамическую memory обычно не следует подключать к pbufs PBUF_ROM. Вместо этого используйте PBUF_REF. - PBUF_REF: Предполагается, что pbuf используется только в одном thread. Если pbuf попадает в очередь, то следует вызвать pbuf_take для копирования buffer. |
+| `payload` | `@` | упомянутая payload |
+| `length` | `c.u16_t` | размер payload pbuf |
+| `type` | `c.pbuf_type` | этот parameter определяет, как и где должен быть выделен pbuf следующим образом:  - PBUF_ROM: Предполагается, что используемая memory действительно аналогична ROM в том смысле, что она неизменна и не будет изменена. Динамическую memory обычно не следует подключать к pbufs PBUF_ROM. Вместо этого используйте PBUF_REF. - PBUF_REF: Предполагается, что pbuf используется только в одном thread. Если pbuf попадает в очередь, то следует вызвать pbuf_take для копирования buffer. |
 
 ```c
 struct pbuf * pbuf_alloc_reference ( void * payload , u16_t length , pbuf_type type )
@@ -10288,10 +10282,10 @@ struct pbuf * pbuf_alloc_reference ( void * payload , u16_t length , pbuf_type t
 
 **Результат:** выделенный pbuf.
 
-**Форма вызова:**
+**Форма вызова [`pbuf_alloc_reference`](../net.lm2#L20428):**
 
 ```lm2
-net\lwip\pbuf_alloc_reference(payload := input_payload; length := input_length; type := input_type)
+net\lwip\pbuf_alloc_reference(input_payload input_length input_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10304,14 +10298,14 @@ net\lwip\pbuf_alloc_reference(payload := input_payload; length := input_length; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `pbuf_layer` | размер заголовка |
-| `length` | `u16_t` | размер payload pbuf |
-| `type` | `pbuf_type` | type pbuf (используется только для соответствующей обработки pbuf, поскольку эта function не выделяет memory) |
-| `p` | `struct pbuf_custom *` | pointer на пользовательский pbuf для инициализации (уже выделен) |
-| `payload_mem` | `void *` | pointer на buffer, который используется для payload и заголовков, должен быть как минимум достаточно большим, чтобы вместить 'length' плюс размер заголовка; может быть NULL, если он будет установлен позже. внимание: за правильное alignment этого buffer отвечает вызывающая сторона!! |
-| `payload_mem_len` | `u16_t` | размер buffer 'payload_mem' должен быть как минимум достаточно большим, чтобы вместить 'length' плюс размер заголовка |
+| `l` | `c.pbuf_layer` | размер заголовка |
+| `length` | `c.u16_t` | размер payload pbuf |
+| `type` | `c.pbuf_type` | type pbuf (используется только для соответствующей обработки pbuf, поскольку эта function не выделяет memory) |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_custom_baaa6968bb` | pointer на пользовательский pbuf для инициализации (уже выделен) |
+| `payload_mem` | `@` | pointer на buffer, который используется для payload и заголовков, должен быть как минимум достаточно большим, чтобы вместить 'length' плюс размер заголовка; может быть NULL, если он будет установлен позже. внимание: за правильное alignment этого buffer отвечает вызывающая сторона!! |
+| `payload_mem_len` | `c.u16_t` | размер buffer 'payload_mem' должен быть как минимум достаточно большим, чтобы вместить 'length' плюс размер заголовка |
 
 ```c
 struct pbuf * pbuf_alloced_custom ( pbuf_layer l , u16_t length , pbuf_type type , struct pbuf_custom * p , void * payload_mem , u16_t payload_mem_len )
@@ -10319,10 +10313,10 @@ struct pbuf * pbuf_alloced_custom ( pbuf_layer l , u16_t length , pbuf_type type
 
 **Native result:** `struct pbuf *`.
 
-**Форма вызова:**
+**Форма вызова [`pbuf_alloced_custom`](../net.lm2#L19804):**
 
 ```lm2
-net\lwip\pbuf_alloced_custom(l := input_l; length := input_length; type := input_type; p := input_p; payload_mem := input_payload_mem; payload_mem_len := input_payload_mem_len)
+net\lwip\pbuf_alloced_custom(input_l input_length input_type input_p input_payload_mem input_payload_mem_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10335,10 +10329,10 @@ net\lwip\pbuf_alloced_custom(l := input_l; length := input_length; type := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `head` | `struct pbuf *` | Параметр исходного C-объявления. |
-| `tail` | `struct pbuf *` | Параметр исходного C-объявления. |
+| `head` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
+| `tail` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
 
 ```c
 void pbuf_cat ( struct pbuf * head , struct pbuf * tail )
@@ -10346,10 +10340,10 @@ void pbuf_cat ( struct pbuf * head , struct pbuf * tail )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pbuf_cat`](../net.lm2#L15958):**
 
 ```lm2
-net\lwip\pbuf_cat(head := input_head; tail := input_tail)
+net\lwip\pbuf_cat(input_head input_tail)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10364,10 +10358,10 @@ net\lwip\pbuf_cat(head := input_head; tail := input_tail)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `head` | `struct pbuf *` | голова pbuf (цепочка) |
-| `tail` | `struct pbuf *` | хвост pbuf (цепочка) |
+| `head` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | голова pbuf (цепочка) |
+| `tail` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | хвост pbuf (цепочка) |
 
 ```c
 void pbuf_chain ( struct pbuf * head , struct pbuf * tail )
@@ -10382,10 +10376,10 @@ field ->tot_len всех pbufs головной цепочки скоррект�
 field ->next последнего pbuf головной цепочки корректируется.
 field ->ref первого pbuf хвостовой цепочки настраивается.
 
-**Форма вызова:**
+**Форма вызова [`pbuf_chain`](../net.lm2#L15964):**
 
 ```lm2
-net\lwip\pbuf_chain(head := input_head; tail := input_tail)
+net\lwip\pbuf_chain(input_head input_tail)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10398,9 +10392,9 @@ net\lwip\pbuf_chain(head := input_head; tail := input_tail)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `const struct pbuf *` | первый pbuf цепочки |
+| `p` | `c.lmx_control_extra_lwip_readonly_struct_pbuf_0959970c9b` | первый pbuf цепочки |
 
 ```c
 u16_t pbuf_clen ( const struct pbuf * p )
@@ -10410,10 +10404,10 @@ u16_t pbuf_clen ( const struct pbuf * p )
 
 **Результат:** количество pbuf в цепочке
 
-**Форма вызова:**
+**Форма вызова [`pbuf_clen`](../net.lm2#L15517):**
 
 ```lm2
-net\lwip\pbuf_clen(p := input_p)
+net\lwip\pbuf_clen(input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10426,11 +10420,11 @@ net\lwip\pbuf_clen(p := input_p)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `pbuf_layer` | pbuf_layer нового pbuf |
-| `type` | `pbuf_type` | этот parameter определяет, как и где должен быть выделен pbuf (@see pbuf_alloc()) |
-| `p` | `struct pbuf *` | исходный файл pbuf |
+| `l` | `c.pbuf_layer` | pbuf_layer нового pbuf |
+| `type` | `c.pbuf_type` | этот parameter определяет, как и где должен быть выделен pbuf (@see pbuf_alloc()) |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | исходный файл pbuf |
 
 ```c
 struct pbuf * pbuf_clone ( pbuf_layer l , pbuf_type type , struct pbuf * p )
@@ -10438,10 +10432,10 @@ struct pbuf * pbuf_clone ( pbuf_layer l , pbuf_type type , struct pbuf * p )
 
 **Результат:** новый pbuf или NULL, если выделение не удалось
 
-**Форма вызова:**
+**Форма вызова [`pbuf_clone`](../net.lm2#L19756):**
 
 ```lm2
-net\lwip\pbuf_clone(l := input_l; type := input_type; p := input_p)
+net\lwip\pbuf_clone(input_l input_type input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10454,10 +10448,10 @@ net\lwip\pbuf_clone(l := input_l; type := input_type; p := input_p)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | исходный файл pbuf |
-| `layer` | `pbuf_layer` | pbuf_layer нового pbuf |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | исходный файл pbuf |
+| `layer` | `c.pbuf_layer` | pbuf_layer нового pbuf |
 
 ```c
 struct pbuf * pbuf_coalesce ( struct pbuf * p , pbuf_layer layer )
@@ -10465,10 +10459,10 @@ struct pbuf * pbuf_coalesce ( struct pbuf * p , pbuf_layer layer )
 
 **Результат:** новый одиночный pbuf (p->следующий — NULL) или старый pbuf, если выделение не удалось
 
-**Форма вызова:**
+**Форма вызова [`pbuf_coalesce`](../net.lm2#L18821):**
 
 ```lm2
-net\lwip\pbuf_coalesce(p := input_p; layer := input_layer)
+net\lwip\pbuf_coalesce(input_p input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10481,10 +10475,10 @@ net\lwip\pbuf_coalesce(p := input_p; layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p_to` | `struct pbuf *` | pbuf назначение копии |
-| `p_from` | `const struct pbuf *` | pbuf источник копии |
+| `p_to` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbuf назначение копии |
+| `p_from` | `c.lmx_control_extra_lwip_readonly_struct_pbuf_0959970c9b` | pbuf источник копии |
 
 ```c
 err_t pbuf_copy ( struct pbuf * p_to , const struct pbuf * p_from )
@@ -10493,10 +10487,10 @@ err_t pbuf_copy ( struct pbuf * p_to , const struct pbuf * p_from )
 **Результат:** ERR_OK, если pbuf был скопирован. ERR_ARG, если один из pbufs — NULL или p_to недостаточно велик, чтобы вместить p_from
 ERR_VAL , если какой-либо из pbufs является частью queue.
 
-**Форма вызова:**
+**Форма вызова [`pbuf_copy`](../net.lm2#L18437):**
 
 ```lm2
-net\lwip\pbuf_copy(p_to := input_p_to; p_from := input_p_from)
+net\lwip\pbuf_copy(input_p_to input_p_from)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10509,12 +10503,12 @@ net\lwip\pbuf_copy(p_to := input_p_to; p_from := input_p_from)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `const struct pbuf *` | pbuf, из которого копировать данные |
-| `dataptr` | `void *` | buffer, предоставленный приложением |
-| `len` | `u16_t` | длина копируемых данных (dataptr должен быть достаточно большим). Будет скопировано не более buf->tot_len, независимо от длины. |
-| `offset` | `u16_t` | offset в buffer packet, откуда начать копирование len byte |
+| `p` | `c.lmx_control_extra_lwip_readonly_struct_pbuf_0959970c9b` | pbuf, из которого копировать данные |
+| `dataptr` | `@` | buffer, предоставленный приложением |
+| `len` | `c.u16_t` | длина копируемых данных (dataptr должен быть достаточно большим). Будет скопировано не более buf->tot_len, независимо от длины. |
+| `offset` | `c.u16_t` | offset в buffer packet, откуда начать копирование len byte |
 
 ```c
 u16_t pbuf_copy_partial ( const struct pbuf * p , void * dataptr , u16_t len , u16_t offset )
@@ -10522,10 +10516,10 @@ u16_t pbuf_copy_partial ( const struct pbuf * p , void * dataptr , u16_t len , u
 
 **Результат:** количество скопированных byte или 0 в случае сбоя
 
-**Форма вызова:**
+**Форма вызова [`pbuf_copy_partial`](../net.lm2#L16926):**
 
 ```lm2
-net\lwip\pbuf_copy_partial(p := input_p; dataptr := input_dataptr; len := input_len; offset := input_offset)
+net\lwip\pbuf_copy_partial(input_p input_dataptr input_len input_offset)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10538,12 +10532,12 @@ net\lwip\pbuf_copy_partial(p := input_p; dataptr := input_dataptr; len := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p_to` | `struct pbuf *` | pbuf назначение копии |
-| `p_from` | `const struct pbuf *` | pbuf источник копии |
-| `copy_len` | `u16_t` | количество byte для копирования |
-| `offset` | `u16_t` | offset в целевом pbuf, куда копировать |
+| `p_to` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbuf назначение копии |
+| `p_from` | `c.lmx_control_extra_lwip_readonly_struct_pbuf_0959970c9b` | pbuf источник копии |
+| `copy_len` | `c.u16_t` | количество byte для копирования |
+| `offset` | `c.u16_t` | offset в целевом pbuf, куда копировать |
 
 ```c
 err_t pbuf_copy_partial_pbuf ( struct pbuf * p_to , const struct pbuf * p_from , u16_t copy_len , u16_t offset )
@@ -10551,10 +10545,10 @@ err_t pbuf_copy_partial_pbuf ( struct pbuf * p_to , const struct pbuf * p_from ,
 
 **Результат:** ERR_OK, если были скопированы byte copy_len. ERR_ARG, если один из pbufs — NULL или p_from короче, чем copy_len, или p_to недостаточно велик, чтобы хранить copy_len по offset. ERR_VAL, если какой-либо из pbufs является частью queue.
 
-**Форма вызова:**
+**Форма вызова [`pbuf_copy_partial_pbuf`](../net.lm2#L18305):**
 
 ```lm2
-net\lwip\pbuf_copy_partial_pbuf(p_to := input_p_to; p_from := input_p_from; copy_len := input_copy_len; offset := input_offset)
+net\lwip\pbuf_copy_partial_pbuf(input_p_to input_p_from input_copy_len input_offset)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10567,9 +10561,9 @@ net\lwip\pbuf_copy_partial_pbuf(p_to := input_p_to; p_from := input_p_from; copy
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | pbuf для расцепления |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbuf для расцепления |
 
 ```c
 struct pbuf * pbuf_dechain ( struct pbuf * p )
@@ -10583,10 +10577,10 @@ struct pbuf * pbuf_dechain ( struct pbuf * p )
 
 Примечание. Не может быть вызван в queue packet.
 
-**Форма вызова:**
+**Форма вызова [`pbuf_dechain`](../net.lm2#L15999):**
 
 ```lm2
-net\lwip\pbuf_dechain(p := input_p)
+net\lwip\pbuf_dechain(input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10599,13 +10593,13 @@ net\lwip\pbuf_dechain(p := input_p)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | pbuf для копирования данных в |
-| `start_offset` | `u16_t` | offset p->payload, куда копировать данные |
-| `dataptr` | `const void *` | данные для копирования в pbuf |
-| `len` | `u16_t` | длина данных для копирования в pbuf |
-| `chksum` | `u16_t *` | pointer на контрольную сумму, которая обновляется |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbuf для копирования данных в |
+| `start_offset` | `c.u16_t` | offset p->payload, куда копировать данные |
+| `dataptr` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | данные для копирования в pbuf |
+| `len` | `c.u16_t` | длина данных для копирования в pbuf |
+| `chksum` | `@c.u16_t` | pointer на контрольную сумму, которая обновляется |
 
 ```c
 err_t pbuf_fill_chksum ( struct pbuf * p , u16_t start_offset , const void * dataptr , u16_t len , u16_t * chksum )
@@ -10615,10 +10609,10 @@ err_t pbuf_fill_chksum ( struct pbuf * p , u16_t start_offset , const void * dat
 
 **Результат:** ERR_OK в случае успеха, еще одна ошибка, если данные не помещаются в (первый) pbuf (queue pbuf нет!)
 
-**Форма вызова:**
+**Форма вызова [`pbuf_fill_chksum`](../net.lm2#L18894):**
 
 ```lm2
-net\lwip\pbuf_fill_chksum(p := input_p; start_offset := input_start_offset; dataptr := input_dataptr; len := input_len; chksum := input_chksum)
+net\lwip\pbuf_fill_chksum(input_p input_start_offset input_dataptr input_len input_chksum)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10631,9 +10625,9 @@ net\lwip\pbuf_fill_chksum(p := input_p; start_offset := input_start_offset; data
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | pbuf (цепочка), которую нужно разыменовать. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbuf (цепочка), которую нужно разыменовать. |
 
 ```c
 u8_t pbuf_free ( struct pbuf * p )
@@ -10653,10 +10647,10 @@ u8_t pbuf_free ( struct pbuf * p )
 
 примечание: счетчик ссылок pbuf равен количеству pointer, ссылающихся на pbuf (или на pbuf).
 
-**Форма вызова:**
+**Форма вызова [`pbuf_free`](../net.lm2#L16021):**
 
 ```lm2
-net\lwip\pbuf_free(p := input_p)
+net\lwip\pbuf_free(input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10669,9 +10663,9 @@ net\lwip\pbuf_free(p := input_p)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | Параметр исходного C-объявления. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
 
 ```c
 err_t pbuf_free_callback ( struct pbuf * p )
@@ -10681,10 +10675,10 @@ err_t pbuf_free_callback ( struct pbuf * p )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`pbuf_free_callback`](../net.lm2#L15974):**
 
 ```lm2
-net\lwip\pbuf_free_callback(p := input_p)
+net\lwip\pbuf_free_callback(input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10697,10 +10691,10 @@ net\lwip\pbuf_free_callback(p := input_p)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `struct pbuf *` | pbufs для работы |
-| `size` | `u16_t` | Количество byte, которые нужно удалить из начала списка pbuf. Пока размер >= p->len, pbufs освобождается. внимание: это противоположное направление `pbuf_header`, но принимает u16_t, а не s16_t! |
+| `q` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbufs для работы |
+| `size` | `c.u16_t` | Количество byte, которые нужно удалить из начала списка pbuf. Пока размер >= p->len, pbufs освобождается. внимание: это противоположное направление `pbuf_header`, но принимает u16_t, а не s16_t! |
 
 ```c
 struct pbuf * pbuf_free_header ( struct pbuf * q , u16_t size )
@@ -10710,10 +10704,10 @@ struct pbuf * pbuf_free_header ( struct pbuf * q , u16_t size )
 
 **Результат:** новая голова, пбуф
 
-**Форма вызова:**
+**Форма вызова [`pbuf_free_header`](../net.lm2#L18874):**
 
 ```lm2
-net\lwip\pbuf_free_header(q := input_q; size := input_size)
+net\lwip\pbuf_free_header(input_q input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10738,7 +10732,7 @@ void pbuf_free_ooseq ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pbuf_free_ooseq`](../net.lm2#L20862):**
 
 ```lm2
 net\lwip\pbuf_free_ooseq()
@@ -10754,10 +10748,10 @@ net\lwip\pbuf_free_ooseq()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `const struct pbuf *` | pbuf для анализа |
-| `offset` | `u16_t` | offset в p byte, который нужно вернуть |
+| `p` | `c.lmx_control_extra_lwip_readonly_struct_pbuf_0959970c9b` | pbuf для анализа |
+| `offset` | `c.u16_t` | offset в p byte, который нужно вернуть |
 
 ```c
 u8_t pbuf_get_at ( const struct pbuf * p , u16_t offset )
@@ -10765,10 +10759,10 @@ u8_t pbuf_get_at ( const struct pbuf * p , u16_t offset )
 
 **Результат:** byte по offset в p OR ZERO IF 'offset' >= p->tot_len
 
-**Форма вызова:**
+**Форма вызова [`pbuf_get_at`](../net.lm2#L16874):**
 
 ```lm2
-net\lwip\pbuf_get_at(p := input_p; offset := input_offset)
+net\lwip\pbuf_get_at(input_p input_offset)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10781,13 +10775,13 @@ net\lwip\pbuf_get_at(p := input_p; offset := input_offset)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `const struct pbuf *` | pbuf, из которого копировать данные |
-| `buffer` | `void *` | buffer, предоставленный приложением. Может быть NULL, если вызывающий абонент не хочет копировать. В этом случае offset + len должно быть проверено на соответствие p->tot_len, поскольку вызывающая сторона не может узнать, почему возвращается NULL. |
+| `p` | `c.lmx_control_extra_lwip_readonly_struct_pbuf_0959970c9b` | pbuf, из которого копировать данные |
+| `buffer` | `@` | buffer, предоставленный приложением. Может быть NULL, если вызывающий абонент не хочет копировать. В этом случае offset + len должно быть проверено на соответствие p->tot_len, поскольку вызывающая сторона не может узнать, почему возвращается NULL. |
 | `bufsize` | `size_t` | размер buffer, предоставляемого приложением (когда buffer равен != NULL) |
-| `len` | `u16_t` | длина данных для копирования (p и buffer должны быть достаточно большими) |
-| `offset` | `u16_t` | offset в buffer packet, откуда начать копирование len byte |
+| `len` | `c.u16_t` | длина данных для копирования (p и buffer должны быть достаточно большими) |
+| `offset` | `c.u16_t` | offset в buffer packet, откуда начать копирование len byte |
 
 ```c
 void * pbuf_get_contiguous ( const struct pbuf * p , void * buffer , size_t bufsize , u16_t len , u16_t offset )
@@ -10797,10 +10791,10 @@ void * pbuf_get_contiguous ( const struct pbuf * p , void * buffer , size_t bufs
 — pointer на 'buffer', если данные не были смежными и их нужно было скопировать
 - NULL при ошибке
 
-**Форма вызова:**
+**Форма вызова [`pbuf_get_contiguous`](../net.lm2#L16908):**
 
 ```lm2
-net\lwip\pbuf_get_contiguous(p := input_p; buffer := input_buffer; bufsize := input_bufsize; len := input_len; offset := input_offset)
+net\lwip\pbuf_get_contiguous(input_p input_buffer input_bufsize input_len input_offset)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10813,10 +10807,10 @@ net\lwip\pbuf_get_contiguous(p := input_p; buffer := input_buffer; bufsize := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | pbuf, чтобы изменить размер заголовка. |
-| `header_size` | `s16_t` | Количество byte для увеличения размера заголовка, что увеличивает размер pbuf. Новое пространство находится спереди. (Использование отрицательного значения уменьшает размер заголовка.) Если header_size_increment равен 0, эта function ничего не делает и возвращает успешный результат.  Размер buffer type PBUF_ROM и PBUF_REF не может быть увеличен, поэтому вызов завершится неудачно. Выполняется проверка того, что увеличение размера заголовка не перемещает pointer payload перед началом buffer. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbuf, чтобы изменить размер заголовка. |
+| `header_size` | `c.s16_t` | Количество byte для увеличения размера заголовка, что увеличивает размер pbuf. Новое пространство находится спереди. (Использование отрицательного значения уменьшает размер заголовка.) Если header_size_increment равен 0, эта function ничего не делает и возвращает успешный результат.  Размер buffer type PBUF_ROM и PBUF_REF не может быть увеличен, поэтому вызов завершится неудачно. Выполняется проверка того, что увеличение размера заголовка не перемещает pointer payload перед началом buffer. |
 
 ```c
 u8_t pbuf_header ( struct pbuf * p , s16_t header_size )
@@ -10830,10 +10824,10 @@ field ->payload, ->tot_len и ->len настроены.
 
 **Результат:** ненулевое значение в случае неудачи, ноль в случае успеха.
 
-**Форма вызова:**
+**Форма вызова [`pbuf_header`](../net.lm2#L18839):**
 
 ```lm2
-net\lwip\pbuf_header(p := input_p; header_size := input_header_size)
+net\lwip\pbuf_header(input_p input_header_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10846,10 +10840,10 @@ net\lwip\pbuf_header(p := input_p; header_size := input_header_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | Параметр исходного C-объявления. |
-| `header_size` | `s16_t` | Параметр исходного C-объявления. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
+| `header_size` | `c.s16_t` | — |
 
 ```c
 u8_t pbuf_header_force ( struct pbuf * p , s16_t header_size )
@@ -10859,10 +10853,10 @@ u8_t pbuf_header_force ( struct pbuf * p , s16_t header_size )
 
 **Native result:** `u8_t`.
 
-**Форма вызова:**
+**Форма вызова [`pbuf_header_force`](../net.lm2#L18847):**
 
 ```lm2
-net\lwip\pbuf_header_force(p := input_p; header_size := input_header_size)
+net\lwip\pbuf_header_force(input_p input_header_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10875,12 +10869,12 @@ net\lwip\pbuf_header_force(p := input_p; header_size := input_header_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `const struct pbuf *` | пбуф для сравнения |
-| `offset` | `u16_t` | offset в p, с которого можно начать сравнение |
-| `s2` | `const void *` | buffer для сравнения |
-| `n` | `u16_t` | длина buffer для сравнения |
+| `p` | `c.lmx_control_extra_lwip_readonly_struct_pbuf_0959970c9b` | пбуф для сравнения |
+| `offset` | `c.u16_t` | offset в p, с которого можно начать сравнение |
+| `s2` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | buffer для сравнения |
+| `n` | `c.u16_t` | длина buffer для сравнения |
 
 ```c
 u16_t pbuf_memcmp ( const struct pbuf * p , u16_t offset , const void * s2 , u16_t n )
@@ -10888,10 +10882,10 @@ u16_t pbuf_memcmp ( const struct pbuf * p , u16_t offset , const void * s2 , u16
 
 **Результат:** ноль, если равно, и ненулевое в противном случае (0xffff, если p слишком короткое, diffoffset+1 в противном случае)
 
-**Форма вызова:**
+**Форма вызова [`pbuf_memcmp`](../net.lm2#L16861):**
 
 ```lm2
-net\lwip\pbuf_memcmp(p := input_p; offset := input_offset; s2 := input_s2; n := input_n)
+net\lwip\pbuf_memcmp(input_p input_offset input_s2 input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10904,12 +10898,12 @@ net\lwip\pbuf_memcmp(p := input_p; offset := input_offset; s2 := input_s2; n := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `const struct pbuf *` | pbuf для поиска, максимальная длина — 0xFFFE, поскольку 0xFFFF используется как return value «не найдено». |
-| `mem` | `const void *` | найти содержимое этого buffer |
-| `mem_len` | `u16_t` | длина 'mem' |
-| `start_offset` | `u16_t` | offset в p, с которого следует начать поиск |
+| `p` | `c.lmx_control_extra_lwip_readonly_struct_pbuf_0959970c9b` | pbuf для поиска, максимальная длина — 0xFFFE, поскольку 0xFFFF используется как return value «не найдено». |
+| `mem` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | найти содержимое этого buffer |
+| `mem_len` | `c.u16_t` | длина 'mem' |
+| `start_offset` | `c.u16_t` | offset в p, с которого следует начать поиск |
 
 ```c
 u16_t pbuf_memfind ( const struct pbuf * p , const void * mem , u16_t mem_len , u16_t start_offset )
@@ -10917,10 +10911,10 @@ u16_t pbuf_memfind ( const struct pbuf * p , const void * mem , u16_t mem_len , 
 
 **Результат:** 0xFFFF, если substr не найден в p или index, где он был найден
 
-**Форма вызова:**
+**Форма вызова [`pbuf_memfind`](../net.lm2#L16844):**
 
 ```lm2
-net\lwip\pbuf_memfind(p := input_p; mem := input_mem; mem_len := input_mem_len; start_offset := input_start_offset)
+net\lwip\pbuf_memfind(input_p input_mem input_mem_len input_start_offset)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10933,11 +10927,11 @@ net\lwip\pbuf_memfind(p := input_p; mem := input_mem; mem_len := input_mem_len; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | pbuf для заполнения |
-| `offset` | `u16_t` | offset в p byte для записи |
-| `data` | `u8_t` | byte для записи со offset в p |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbuf для заполнения |
+| `offset` | `c.u16_t` | offset в p byte для записи |
+| `data` | `c.u8_t` | byte для записи со offset в p |
 
 ```c
 void pbuf_put_at ( struct pbuf * p , u16_t offset , u8_t data )
@@ -10945,10 +10939,10 @@ void pbuf_put_at ( struct pbuf * p , u16_t offset , u8_t data )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pbuf_put_at`](../net.lm2#L18907):**
 
 ```lm2
-net\lwip\pbuf_put_at(p := input_p; offset := input_offset; data := input_data)
+net\lwip\pbuf_put_at(input_p input_offset input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10961,10 +10955,10 @@ net\lwip\pbuf_put_at(p := input_p; offset := input_offset; data := input_data)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | pbuf для сжатия. |
-| `size` | `u16_t` | желаемая новая длина цепочки pbuf  В зависимости от желаемой длины первые несколько pbufs в цепочке могут быть пропущены и оставлены без изменений. Размер нового последнего pbuf в цепочке будет изменен, а все оставшиеся pbuf будут освобождены. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbuf для сжатия. |
+| `size` | `c.u16_t` | желаемая новая длина цепочки pbuf  В зависимости от желаемой длины первые несколько pbufs в цепочке могут быть пропущены и оставлены без изменений. Размер нового последнего pbuf в цепочке будет изменен, а все оставшиеся pbuf будут освобождены. |
 
 ```c
 void pbuf_realloc ( struct pbuf * p , u16_t size )
@@ -10977,10 +10971,10 @@ void pbuf_realloc ( struct pbuf * p , u16_t size )
 
 Примечание. Несмотря на свое название, pbuf_realloc не может увеличивать размер pbuf (цепочки).
 
-**Форма вызова:**
+**Форма вызова [`pbuf_realloc`](../net.lm2#L18860):**
 
 ```lm2
-net\lwip\pbuf_realloc(p := input_p; size := input_size)
+net\lwip\pbuf_realloc(input_p input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10993,9 +10987,9 @@ net\lwip\pbuf_realloc(p := input_p; size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | pbuf для увеличения счетчика ссылок |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbuf для увеличения счетчика ссылок |
 
 ```c
 void pbuf_ref ( struct pbuf * p )
@@ -11003,10 +10997,10 @@ void pbuf_ref ( struct pbuf * p )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pbuf_ref`](../net.lm2#L16041):**
 
 ```lm2
-net\lwip\pbuf_ref(p := input_p)
+net\lwip\pbuf_ref(input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11019,9 +11013,9 @@ net\lwip\pbuf_ref(p := input_p)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | pbuf, чтобы изменить размер заголовка. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbuf, чтобы изменить размер заголовка. |
 | `header_size` | `size_t` | Количество byte для уменьшения размера заголовка, что уменьшает размер pbuf. Если header_size_decrement равен 0, эта function ничего не делает и возвращает успешный результат. |
 
 ```c
@@ -11036,10 +11030,10 @@ field ->payload, ->tot_len и ->len настроены.
 
 **Результат:** ненулевое значение в случае неудачи, ноль в случае успеха.
 
-**Форма вызова:**
+**Форма вызова [`pbuf_remove_header`](../net.lm2#L19118):**
 
 ```lm2
-net\lwip\pbuf_remove_header(p := input_p; header_size := input_header_size)
+net\lwip\pbuf_remove_header(input_p input_header_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11052,11 +11046,11 @@ net\lwip\pbuf_remove_header(p := input_p; header_size := input_header_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `in` | `struct pbuf *` | входной pbuf |
-| `in_offset` | `u16_t` | offset для пропуска |
-| `out_offset` | `u16_t *` | результирующее offset в возвращенном pbuf |
+| `in` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | входной pbuf |
+| `in_offset` | `c.u16_t` | offset для пропуска |
+| `out_offset` | `@c.u16_t` | результирующее offset в возвращенном pbuf |
 
 ```c
 struct pbuf * pbuf_skip ( struct pbuf * in , u16_t in_offset , u16_t * out_offset )
@@ -11064,10 +11058,10 @@ struct pbuf * pbuf_skip ( struct pbuf * in , u16_t in_offset , u16_t * out_offse
 
 **Результат:** pbuf в queue со offset или NULL, если offset слишком велико
 
-**Форма вызова:**
+**Форма вызова [`pbuf_skip`](../net.lm2#L18922):**
 
 ```lm2
-net\lwip\pbuf_skip(in := input_in; in_offset := input_in_offset; out_offset := input_out_offset)
+net\lwip\pbuf_skip(input_in input_in_offset input_out_offset)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11080,10 +11074,10 @@ net\lwip\pbuf_skip(in := input_in; in_offset := input_in_offset; out_offset := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | queue pbuf, которую нужно разделить |
-| `rest` | `struct pbuf * *` | pointer для хранения остатка (после первых 64 КБ) |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | queue pbuf, которую нужно разделить |
+| `rest` | `c.lmx_control_extra_lwip_struct_pbuf_998ee02286` | pointer для хранения остатка (после первых 64 КБ) |
 
 ```c
 void pbuf_split_64k ( struct pbuf * p , struct pbuf * * rest )
@@ -11093,10 +11087,10 @@ void pbuf_split_64k ( struct pbuf * p , struct pbuf * * rest )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pbuf_split_64k`](../net.lm2#L18651):**
 
 ```lm2
-net\lwip\pbuf_split_64k(p := input_p; rest := input_rest)
+net\lwip\pbuf_split_64k(input_p input_rest)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11109,10 +11103,10 @@ net\lwip\pbuf_split_64k(p := input_p; rest := input_rest)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `const struct pbuf *` | pbuf для поиска, максимальная длина — 0xFFFE, поскольку 0xFFFF используется как return value «не найдено». |
-| `substr` | `const char *` | string для поиска в p, максимальная длина — 0xFFFE |
+| `p` | `c.lmx_control_extra_lwip_readonly_struct_pbuf_0959970c9b` | pbuf для поиска, максимальная длина — 0xFFFE, поскольку 0xFFFF используется как return value «не найдено». |
+| `substr` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | string для поиска в p, максимальная длина — 0xFFFE |
 
 ```c
 u16_t pbuf_strstr ( const struct pbuf * p , const char * substr )
@@ -11122,10 +11116,10 @@ u16_t pbuf_strstr ( const struct pbuf * p , const char * substr )
 
 **Результат:** 0xFFFF, если substr не найден в p или index, где он был найден
 
-**Форма вызова:**
+**Форма вызова [`pbuf_strstr`](../net.lm2#L16826):**
 
 ```lm2
-net\lwip\pbuf_strstr(p := input_p; substr := input_substr)
+net\lwip\pbuf_strstr(input_p input_substr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11138,11 +11132,11 @@ net\lwip\pbuf_strstr(p := input_p; substr := input_substr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `struct pbuf *` | pbuf для заполнения данными |
-| `dataptr` | `const void *` | buffer данных, предоставляемый приложением |
-| `len` | `u16_t` | длина buffer данных, предоставленного приложением |
+| `buf` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbuf для заполнения данными |
+| `dataptr` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | buffer данных, предоставляемый приложением |
+| `len` | `c.u16_t` | длина buffer данных, предоставленного приложением |
 
 ```c
 err_t pbuf_take ( struct pbuf * buf , const void * dataptr , u16_t len )
@@ -11150,10 +11144,10 @@ err_t pbuf_take ( struct pbuf * buf , const void * dataptr , u16_t len )
 
 **Результат:** ERR_OK в случае успеха, ERR_MEM, если pbuf недостаточно велик.
 
-**Форма вызова:**
+**Форма вызова [`pbuf_take`](../net.lm2#L18606):**
 
 ```lm2
-net\lwip\pbuf_take(buf := input_buf; dataptr := input_dataptr; len := input_len)
+net\lwip\pbuf_take(input_buf input_dataptr input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11166,12 +11160,12 @@ net\lwip\pbuf_take(buf := input_buf; dataptr := input_dataptr; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `struct pbuf *` | pbuf для заполнения данными |
-| `dataptr` | `const void *` | buffer данных, предоставляемый приложением |
-| `len` | `u16_t` | длина buffer данных, предоставленного приложением |
-| `offset` | `u16_t` | offset в pbuf, куда копировать dataptr |
+| `buf` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbuf для заполнения данными |
+| `dataptr` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | buffer данных, предоставляемый приложением |
+| `len` | `c.u16_t` | длина buffer данных, предоставленного приложением |
+| `offset` | `c.u16_t` | offset в pbuf, куда копировать dataptr |
 
 ```c
 err_t pbuf_take_at ( struct pbuf * buf , const void * dataptr , u16_t len , u16_t offset )
@@ -11179,10 +11173,10 @@ err_t pbuf_take_at ( struct pbuf * buf , const void * dataptr , u16_t len , u16_
 
 **Результат:** ERR_OK в случае успеха, ERR_MEM, если pbuf недостаточно велик.
 
-**Форма вызова:**
+**Форма вызова [`pbuf_take_at`](../net.lm2#L18711):**
 
 ```lm2
-net\lwip\pbuf_take_at(buf := input_buf; dataptr := input_dataptr; len := input_len; offset := input_offset)
+net\lwip\pbuf_take_at(input_buf input_dataptr input_len input_offset)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11195,10 +11189,10 @@ net\lwip\pbuf_take_at(buf := input_buf; dataptr := input_dataptr; len := input_l
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `const struct pbuf *` | pbuf для анализа |
-| `offset` | `u16_t` | offset в p byte, который нужно вернуть |
+| `p` | `c.lmx_control_extra_lwip_readonly_struct_pbuf_0959970c9b` | pbuf для анализа |
+| `offset` | `c.u16_t` | offset в p byte, который нужно вернуть |
 
 ```c
 int pbuf_try_get_at ( const struct pbuf * p , u16_t offset )
@@ -11206,10 +11200,10 @@ int pbuf_try_get_at ( const struct pbuf * p , u16_t offset )
 
 **Результат:** byte со offset в p [0..0xFF] OR отрицательный, если 'offset' >= p->tot_len
 
-**Форма вызова:**
+**Форма вызова [`pbuf_try_get_at`](../net.lm2#L16886):**
 
 ```lm2
-net\lwip\pbuf_try_get_at(p := input_p; offset := input_offset)
+net\lwip\pbuf_try_get_at(input_p input_offset)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11222,10 +11216,10 @@ net\lwip\pbuf_try_get_at(p := input_p; offset := input_offset)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct raw_pcb *` | RAW PCB  для привязки к локальному адресу ipaddr. |
-| `ipaddr` | `const ip_addr_t *` | локальный адрес IP для привязки. Используйте IP4_ADDR_ANY для привязки ко всем локальным интерфейсам. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_raw_pcb_2f30cf969b` | RAW PCB  для привязки к локальному адресу ipaddr. |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | локальный адрес IP для привязки. Используйте IP4_ADDR_ANY для привязки ко всем локальным интерфейсам. |
 
 ```c
 err_t raw_bind ( struct raw_pcb * pcb , const ip_addr_t * ipaddr )
@@ -11237,10 +11231,10 @@ err_t raw_bind ( struct raw_pcb * pcb , const ip_addr_t * ipaddr )
 
 см.: raw_disconnect()
 
-**Форма вызова:**
+**Форма вызова [`raw_bind`](../net.lm2#L19178):**
 
 ```lm2
-net\lwip\raw_bind(pcb := input_pcb; ipaddr := input_ipaddr)
+net\lwip\raw_bind(input_pcb input_ipaddr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11253,10 +11247,10 @@ net\lwip\raw_bind(pcb := input_pcb; ipaddr := input_ipaddr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct raw_pcb *` | RAW PCB  для привязки к netif. |
-| `netif` | `const struct netif *` | netif для привязки. Может быть NULL. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_raw_pcb_2f30cf969b` | RAW PCB  для привязки к netif. |
+| `netif` | `c.lmx_control_extra_lwip_readonly_struct_netif_1ccb58d1c3` | netif для привязки. Может быть NULL. |
 
 ```c
 void raw_bind_netif ( struct raw_pcb * pcb , const struct netif * netif )
@@ -11266,10 +11260,10 @@ void raw_bind_netif ( struct raw_pcb * pcb , const struct netif * netif )
 
 см.: raw_disconnect()
 
-**Форма вызова:**
+**Форма вызова [`raw_bind_netif`](../net.lm2#L19196):**
 
 ```lm2
-net\lwip\raw_bind_netif(pcb := input_pcb; netif := input_netif)
+net\lwip\raw_bind_netif(input_pcb input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11282,10 +11276,10 @@ net\lwip\raw_bind_netif(pcb := input_pcb; netif := input_netif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct raw_pcb *` | RAW PCB  для подключения по IP-адресу и порту удаленного доступа. |
-| `ipaddr` | `const ip_addr_t *` | удаленный адрес IP для подключения. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_raw_pcb_2f30cf969b` | RAW PCB  для подключения по IP-адресу и порту удаленного доступа. |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | удаленный адрес IP для подключения. |
 
 ```c
 err_t raw_connect ( struct raw_pcb * pcb , const ip_addr_t * ipaddr )
@@ -11295,10 +11289,10 @@ err_t raw_connect ( struct raw_pcb * pcb , const ip_addr_t * ipaddr )
 
 см.: raw_disconnect() и raw_sendto().
 
-**Форма вызова:**
+**Форма вызова [`raw_connect`](../net.lm2#L19185):**
 
 ```lm2
-net\lwip\raw_connect(pcb := input_pcb; ipaddr := input_ipaddr)
+net\lwip\raw_connect(input_pcb input_ipaddr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11311,9 +11305,9 @@ net\lwip\raw_connect(pcb := input_pcb; ipaddr := input_ipaddr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct raw_pcb *` | необработанную печатную плату, которую нужно отсоединить. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_raw_pcb_2f30cf969b` | необработанную печатную плату, которую нужно отсоединить. |
 
 ```c
 void raw_disconnect ( struct raw_pcb * pcb )
@@ -11321,10 +11315,10 @@ void raw_disconnect ( struct raw_pcb * pcb )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`raw_disconnect`](../net.lm2#L16050):**
 
 ```lm2
-net\lwip\raw_disconnect(pcb := input_pcb)
+net\lwip\raw_disconnect(input_pcb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11337,9 +11331,9 @@ net\lwip\raw_disconnect(pcb := input_pcb)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `proto` | `u8_t` | номер протокола payload IP-адресов (например, IP_PROTO_ICMP) |
+| `proto` | `c.u8_t` | номер протокола payload IP-адресов (например, IP_PROTO_ICMP) |
 
 ```c
 struct raw_pcb * raw_new ( u8_t proto )
@@ -11351,10 +11345,10 @@ struct raw_pcb * raw_new ( u8_t proto )
 
 см.: raw_remove()
 
-**Форма вызова:**
+**Форма вызова [`raw_new`](../net.lm2#L16335):**
 
 ```lm2
-net\lwip\raw_new(proto := input_proto)
+net\lwip\raw_new(input_proto)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11367,10 +11361,10 @@ net\lwip\raw_new(proto := input_proto)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `u8_t` | type адреса IP, см. определения `lwip_ip_addr_type`. Если вы хотите прослушивать packet IPv4 и IPv6 (двойной stack), укажите `IPADDR_TYPE_ANY` в качестве argument и привяжите его к `IP_ANY_TYPE`. |
-| `proto` | `u8_t` | номер протокола (следующий заголовок) payload packet IPv6 (например, IP6_NEXTH_ICMP6) |
+| `type` | `c.u8_t` | type адреса IP, см. определения `lwip_ip_addr_type`. Если вы хотите прослушивать packet IPv4 и IPv6 (двойной stack), укажите `IPADDR_TYPE_ANY` в качестве argument и привяжите его к `IP_ANY_TYPE`. |
+| `proto` | `c.u8_t` | номер протокола (следующий заголовок) payload packet IPv6 (например, IP6_NEXTH_ICMP6) |
 
 ```c
 struct raw_pcb * raw_new_ip_type ( u8_t type , u8_t proto )
@@ -11380,10 +11374,10 @@ struct raw_pcb * raw_new_ip_type ( u8_t type , u8_t proto )
 
 см.: raw_remove()
 
-**Форма вызова:**
+**Форма вызова [`raw_new_ip_type`](../net.lm2#L16347):**
 
 ```lm2
-net\lwip\raw_new_ip_type(type := input_type; proto := input_proto)
+net\lwip\raw_new_ip_type(input_type input_proto)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11396,11 +11390,11 @@ net\lwip\raw_new_ip_type(type := input_type; proto := input_proto)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct raw_pcb *` | Параметр исходного C-объявления. |
-| `recv` | `raw_recv_fn` | Параметр исходного C-объявления. |
-| `recv_arg` | `void *` | Параметр исходного C-объявления. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_raw_pcb_2f30cf969b` | — |
+| `recv` | `c.raw_recv_fn` | — |
+| `recv_arg` | `@` | — |
 
 ```c
 void raw_recv ( struct raw_pcb * pcb , raw_recv_fn recv , void * recv_arg )
@@ -11408,10 +11402,10 @@ void raw_recv ( struct raw_pcb * pcb , raw_recv_fn recv , void * recv_arg )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`raw_recv`](../net.lm2#L19221):**
 
 ```lm2
-net\lwip\raw_recv(pcb := input_pcb; recv := input_recv; recv_arg := input_recv_arg)
+net\lwip\raw_recv(input_pcb input_recv input_recv_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11426,9 +11420,9 @@ net\lwip\raw_recv(pcb := input_pcb; recv := input_recv; recv_arg := input_recv_a
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct raw_pcb *` | RAW PCB  следует удалить. PCB удаляется из списка RAW PCB, а structure данных освобождается из memory. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_raw_pcb_2f30cf969b` | RAW PCB  следует удалить. PCB удаляется из списка RAW PCB, а structure данных освобождается из memory. |
 
 ```c
 void raw_remove ( struct raw_pcb * pcb )
@@ -11438,10 +11432,10 @@ void raw_remove ( struct raw_pcb * pcb )
 
 см.: raw_new()
 
-**Форма вызова:**
+**Форма вызова [`raw_remove`](../net.lm2#L16056):**
 
 ```lm2
-net\lwip\raw_remove(pcb := input_pcb)
+net\lwip\raw_remove(input_pcb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11454,10 +11448,10 @@ net\lwip\raw_remove(pcb := input_pcb)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct raw_pcb *` | необработанная печатная плата, которую нужно отправить |
-| `p` | `struct pbuf *` | payload IP для отправки |
+| `pcb` | `c.lmx_control_extra_lwip_struct_raw_pcb_2f30cf969b` | необработанная печатная плата, которую нужно отправить |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | payload IP для отправки |
 
 ```c
 err_t raw_send ( struct raw_pcb * pcb , struct pbuf * p )
@@ -11465,10 +11459,10 @@ err_t raw_send ( struct raw_pcb * pcb , struct pbuf * p )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`raw_send`](../net.lm2#L19208):**
 
 ```lm2
-net\lwip\raw_send(pcb := input_pcb; p := input_p)
+net\lwip\raw_send(input_pcb input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11481,11 +11475,11 @@ net\lwip\raw_send(pcb := input_pcb; p := input_p)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct raw_pcb *` | необработанная печатная плата, которую нужно отправить |
-| `p` | `struct pbuf *` | payload IP для отправки |
-| `ipaddr` | `const ip_addr_t *` | адрес назначения packet IP |
+| `pcb` | `c.lmx_control_extra_lwip_struct_raw_pcb_2f30cf969b` | необработанная печатная плата, которую нужно отправить |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | payload IP для отправки |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | адрес назначения packet IP |
 
 ```c
 err_t raw_sendto ( struct raw_pcb * pcb , struct pbuf * p , const ip_addr_t * ipaddr )
@@ -11493,10 +11487,10 @@ err_t raw_sendto ( struct raw_pcb * pcb , struct pbuf * p , const ip_addr_t * ip
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`raw_sendto`](../net.lm2#L19164):**
 
 ```lm2
-net\lwip\raw_sendto(pcb := input_pcb; p := input_p; ipaddr := input_ipaddr)
+net\lwip\raw_sendto(input_pcb input_p input_ipaddr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11509,13 +11503,13 @@ net\lwip\raw_sendto(pcb := input_pcb; p := input_p; ipaddr := input_ipaddr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct raw_pcb *` | RAW PCB используется для отправки данных |
-| `p` | `struct pbuf *` | цепочка pbufs для отправки |
-| `dst_ip` | `const ip_addr_t *` | адрес назначения IP |
-| `netif` | `struct netif *` | netif, используемый для отправки |
-| `src_ip` | `const ip_addr_t *` | исходный адрес IP |
+| `pcb` | `c.lmx_control_extra_lwip_struct_raw_pcb_2f30cf969b` | RAW PCB используется для отправки данных |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | цепочка pbufs для отправки |
+| `dst_ip` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | адрес назначения IP |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | netif, используемый для отправки |
+| `src_ip` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | исходный адрес IP |
 
 ```c
 err_t raw_sendto_if_src ( struct raw_pcb * pcb , struct pbuf * p , const ip_addr_t * dst_ip , struct netif * netif , const ip_addr_t * src_ip )
@@ -11523,10 +11517,10 @@ err_t raw_sendto_if_src ( struct raw_pcb * pcb , struct pbuf * p , const ip_addr
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`raw_sendto_if_src`](../net.lm2#L19150):**
 
 ```lm2
-net\lwip\raw_sendto_if_src(pcb := input_pcb; p := input_p; dst_ip := input_dst_ip; netif := input_netif; src_ip := input_src_ip)
+net\lwip\raw_sendto_if_src(input_pcb input_p input_dst_ip input_netif input_src_ip)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11539,9 +11533,9 @@ net\lwip\raw_sendto_if_src(pcb := input_pcb; p := input_p; dst_ip := input_dst_i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `devnum` | `u8_t` | номер устройства |
+| `devnum` | `c.u8_t` | номер устройства |
 
 ```c
 sio_fd_t sio_open ( u8_t devnum )
@@ -11551,10 +11545,10 @@ sio_fd_t sio_open ( u8_t devnum )
 
 **Результат:** handle последовательного устройства в случае успеха, NULL в противном случае
 
-**Форма вызова:**
+**Форма вызова [`sio_open`](../net.lm2#L16297):**
 
 ```lm2
-net\lwip\sio_open(devnum := input_devnum)
+net\lwip\sio_open(input_devnum)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11567,11 +11561,11 @@ net\lwip\sio_open(devnum := input_devnum)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fd` | `sio_fd_t` | handle последовательного устройства |
-| `data` | `u8_t *` | pointer на buffer данных для приема |
-| `len` | `u32_t` | максимальная длина (в byte) данных для получения |
+| `fd` | `c.sio_fd_t` | handle последовательного устройства |
+| `data` | `@c.u8_t` | pointer на buffer данных для приема |
+| `len` | `c.u32_t` | максимальная длина (в byte) данных для получения |
 
 ```c
 u32_t sio_read ( sio_fd_t fd , u8_t * data , u32_t len )
@@ -11583,10 +11577,10 @@ u32_t sio_read ( sio_fd_t fd , u8_t * data , u32_t len )
 
 Примечание. Эта function будет заблокирована до тех пор, пока не будут получены данные. Блокировку можно отменить вызовом sio_read_abort().
 
-**Форма вызова:**
+**Форма вызова [`sio_read`](../net.lm2#L19836):**
 
 ```lm2
-net\lwip\sio_read(fd := input_fd; data := input_data; len := input_len)
+net\lwip\sio_read(input_fd input_data input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11599,9 +11593,9 @@ net\lwip\sio_read(fd := input_fd; data := input_data; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fd` | `sio_fd_t` | handle последовательного устройства |
+| `fd` | `c.sio_fd_t` | handle последовательного устройства |
 
 ```c
 void sio_read_abort ( sio_fd_t fd )
@@ -11611,10 +11605,10 @@ void sio_read_abort ( sio_fd_t fd )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sio_read_abort`](../net.lm2#L16222):**
 
 ```lm2
-net\lwip\sio_read_abort(fd := input_fd)
+net\lwip\sio_read_abort(input_fd)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11627,9 +11621,9 @@ net\lwip\sio_read_abort(fd := input_fd)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fd` | `sio_fd_t` | handle последовательного устройства |
+| `fd` | `c.sio_fd_t` | handle последовательного устройства |
 
 ```c
 u8_t sio_recv ( sio_fd_t fd )
@@ -11641,10 +11635,10 @@ u8_t sio_recv ( sio_fd_t fd )
 
 Примечание. Эта function будет блокироваться до тех пор, пока не будет получен символ.
 
-**Форма вызова:**
+**Форма вызова [`sio_recv`](../net.lm2#L16213):**
 
 ```lm2
-net\lwip\sio_recv(fd := input_fd)
+net\lwip\sio_recv(input_fd)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11657,10 +11651,10 @@ net\lwip\sio_recv(fd := input_fd)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `u8_t` | персонаж для отправки |
-| `fd` | `sio_fd_t` | handle последовательного устройства |
+| `c` | `c.u8_t` | персонаж для отправки |
+| `fd` | `c.sio_fd_t` | handle последовательного устройства |
 
 ```c
 void sio_send ( u8_t c , sio_fd_t fd )
@@ -11672,10 +11666,10 @@ void sio_send ( u8_t c , sio_fd_t fd )
 
 Примечание. Эта function будет заблокирована до тех пор, пока персонаж не будет отправлен.
 
-**Форма вызова:**
+**Форма вызова [`sio_send`](../net.lm2#L20036):**
 
 ```lm2
-net\lwip\sio_send(c := input_c; fd := input_fd)
+net\lwip\sio_send(input_c input_fd)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11688,11 +11682,11 @@ net\lwip\sio_send(c := input_c; fd := input_fd)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fd` | `sio_fd_t` | handle последовательного устройства |
-| `data` | `u8_t *` | pointer на buffer данных для приема |
-| `len` | `u32_t` | максимальная длина (в byte) данных для получения |
+| `fd` | `c.sio_fd_t` | handle последовательного устройства |
+| `data` | `@c.u8_t` | pointer на buffer данных для приема |
+| `len` | `c.u32_t` | максимальная длина (в byte) данных для получения |
 
 ```c
 u32_t sio_tryread ( sio_fd_t fd , u8_t * data , u32_t len )
@@ -11702,10 +11696,10 @@ u32_t sio_tryread ( sio_fd_t fd , u8_t * data , u32_t len )
 
 **Результат:** количество фактически полученных byte
 
-**Форма вызова:**
+**Форма вызова [`sio_tryread`](../net.lm2#L19846):**
 
 ```lm2
-net\lwip\sio_tryread(fd := input_fd; data := input_data; len := input_len)
+net\lwip\sio_tryread(input_fd input_data input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11718,11 +11712,11 @@ net\lwip\sio_tryread(fd := input_fd; data := input_data; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fd` | `sio_fd_t` | handle последовательного устройства |
-| `data` | `const u8_t *` | pointer на данные для отправки |
-| `len` | `u32_t` | длина (в byte) данных для отправки |
+| `fd` | `c.sio_fd_t` | handle последовательного устройства |
+| `data` | `c.lmx_control_extra_lwip_readonly_u8_t_dc1425488c` | pointer на данные для отправки |
+| `len` | `c.u32_t` | длина (в byte) данных для отправки |
 
 ```c
 u32_t sio_write ( sio_fd_t fd , const u8_t * data , u32_t len )
@@ -11734,10 +11728,10 @@ u32_t sio_write ( sio_fd_t fd , const u8_t * data , u32_t len )
 
 Примечание. Эта function будет заблокирована до тех пор, пока не будут отправлены все данные.
 
-**Форма вызова:**
+**Форма вызова [`sio_write`](../net.lm2#L19820):**
 
 ```lm2
-net\lwip\sio_write(fd := input_fd; data := input_data; len := input_len)
+net\lwip\sio_write(input_fd input_data input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11760,7 +11754,7 @@ void stats_display ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stats_display`](../net.lm2#L20868):**
 
 ```lm2
 net\lwip\stats_display()
@@ -11776,10 +11770,10 @@ net\lwip\stats_display()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `igmp` | `struct stats_igmp *` | Параметр исходного C-объявления. |
-| `name` | `const char *` | Параметр исходного C-объявления. |
+| `igmp` | `c.lmx_control_extra_lwip_struct_stats_igmp_95da4d77bd` | — |
+| `name` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
 
 ```c
 void stats_display_igmp ( struct stats_igmp * igmp , const char * name )
@@ -11787,10 +11781,10 @@ void stats_display_igmp ( struct stats_igmp * igmp , const char * name )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stats_display_igmp`](../net.lm2#L19232):**
 
 ```lm2
-net\lwip\stats_display_igmp(igmp := input_igmp; name := input_name)
+net\lwip\stats_display_igmp(input_igmp input_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11805,10 +11799,10 @@ net\lwip\stats_display_igmp(igmp := input_igmp; name := input_name)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mem` | `struct stats_mem *` | Параметр исходного C-объявления. |
-| `name` | `const char *` | Параметр исходного C-объявления. |
+| `mem` | `c.lmx_control_extra_lwip_struct_stats_mem_bf7b5ee08d` | — |
+| `name` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
 
 ```c
 void stats_display_mem ( struct stats_mem * mem , const char * name )
@@ -11816,10 +11810,10 @@ void stats_display_mem ( struct stats_mem * mem , const char * name )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stats_display_mem`](../net.lm2#L19243):**
 
 ```lm2
-net\lwip\stats_display_mem(mem := input_mem; name := input_name)
+net\lwip\stats_display_mem(input_mem input_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11834,10 +11828,10 @@ net\lwip\stats_display_mem(mem := input_mem; name := input_name)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mem` | `struct stats_mem *` | Параметр исходного C-объявления. |
-| `index` | `int` | Параметр исходного C-объявления. |
+| `mem` | `c.lmx_control_extra_lwip_struct_stats_mem_bf7b5ee08d` | — |
+| `index` | `int` | — |
 
 ```c
 void stats_display_memp ( struct stats_mem * mem , int index )
@@ -11845,10 +11839,10 @@ void stats_display_memp ( struct stats_mem * mem , int index )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stats_display_memp`](../net.lm2#L19254):**
 
 ```lm2
-net\lwip\stats_display_memp(mem := input_mem; index := input_index)
+net\lwip\stats_display_memp(input_mem input_index)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11863,10 +11857,10 @@ net\lwip\stats_display_memp(mem := input_mem; index := input_index)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `proto` | `struct stats_proto *` | Параметр исходного C-объявления. |
-| `name` | `const char *` | Параметр исходного C-объявления. |
+| `proto` | `c.lmx_control_extra_lwip_struct_stats_proto_373c0baddf` | — |
+| `name` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
 
 ```c
 void stats_display_proto ( struct stats_proto * proto , const char * name )
@@ -11874,10 +11868,10 @@ void stats_display_proto ( struct stats_proto * proto , const char * name )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stats_display_proto`](../net.lm2#L19265):**
 
 ```lm2
-net\lwip\stats_display_proto(proto := input_proto; name := input_name)
+net\lwip\stats_display_proto(input_proto input_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11892,9 +11886,9 @@ net\lwip\stats_display_proto(proto := input_proto; name := input_name)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sys` | `struct stats_sys *` | Параметр исходного C-объявления. |
+| `sys` | `c.lmx_control_extra_lwip_struct_stats_sys_31e1739809` | — |
 
 ```c
 void stats_display_sys ( struct stats_sys * sys )
@@ -11902,10 +11896,10 @@ void stats_display_sys ( struct stats_sys * sys )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stats_display_sys`](../net.lm2#L16065):**
 
 ```lm2
-net\lwip\stats_display_sys(sys := input_sys)
+net\lwip\stats_display_sys(input_sys)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11930,7 +11924,7 @@ void stats_init ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stats_init`](../net.lm2#L20874):**
 
 ```lm2
 net\lwip\stats_init()
@@ -11946,11 +11940,11 @@ net\lwip\stats_init()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mbox` | `sys_mbox_t *` | mbox, чтобы получить сообщение от |
-| `msg` | `void * *` | pointer, где хранится сообщение |
-| `timeout` | `u32_t` | максимальное время (в миллисекундах) ожидания сообщения (0 = ждать вечно) |
+| `mbox` | `@c.sys_mbox_t` | mbox, чтобы получить сообщение от |
+| `msg` | `@@` | pointer, где хранится сообщение |
+| `timeout` | `c.u32_t` | максимальное время (в миллисекундах) ожидания сообщения (0 = ждать вечно) |
 
 ```c
 u32_t sys_arch_mbox_fetch ( sys_mbox_t * mbox , void * * msg , u32_t timeout )
@@ -11958,10 +11952,10 @@ u32_t sys_arch_mbox_fetch ( sys_mbox_t * mbox , void * * msg , u32_t timeout )
 
 **Результат:** SYS_ARCH_TIMEOUT по timeout, любое другое значение, если сообщение было получено
 
-**Форма вызова:**
+**Форма вызова [`sys_arch_mbox_fetch`](../net.lm2#L20541):**
 
 ```lm2
-net\lwip\sys_arch_mbox_fetch(mbox := input_mbox; msg := input_msg; timeout := input_timeout)
+net\lwip\sys_arch_mbox_fetch(input_mbox input_msg input_timeout)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11974,10 +11968,10 @@ net\lwip\sys_arch_mbox_fetch(mbox := input_mbox; msg := input_msg; timeout := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mbox` | `sys_mbox_t *` | mbox, чтобы получить сообщение от |
-| `msg` | `void * *` | pointer, где хранится сообщение |
+| `mbox` | `@c.sys_mbox_t` | mbox, чтобы получить сообщение от |
+| `msg` | `@@` | pointer, где хранится сообщение |
 
 ```c
 u32_t sys_arch_mbox_tryfetch ( sys_mbox_t * mbox , void * * msg )
@@ -11985,10 +11979,10 @@ u32_t sys_arch_mbox_tryfetch ( sys_mbox_t * mbox , void * * msg )
 
 **Результат:** 0 (миллисекунды), если сообщение получено, или SYS_MBOX_EMPTY, если почтовый ящик пуст.
 
-**Форма вызова:**
+**Форма вызова [`sys_arch_mbox_tryfetch`](../net.lm2#L20526):**
 
 ```lm2
-net\lwip\sys_arch_mbox_tryfetch(mbox := input_mbox; msg := input_msg)
+net\lwip\sys_arch_mbox_tryfetch(input_mbox input_msg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12015,7 +12009,7 @@ sys_arch_protect() требуется только в том случае, ес�
 
 **Native result:** `sys_prot_t`.
 
-**Форма вызова:**
+**Форма вызова [`sys_arch_protect`](../net.lm2#L20666):**
 
 ```lm2
 net\lwip\sys_arch_protect()
@@ -12031,10 +12025,10 @@ net\lwip\sys_arch_protect()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sem` | `sys_sem_t *` | semaphore, которого нужно ждать |
-| `timeout` | `u32_t` | timeout ожидания в миллисекундах (0 = ждать вечно) |
+| `sem` | `@c.sys_sem_t` | semaphore, которого нужно ждать |
+| `timeout` | `c.u32_t` | timeout ожидания в миллисекундах (0 = ждать вечно) |
 
 ```c
 u32_t sys_arch_sem_wait ( sys_sem_t * sem , u32_t timeout )
@@ -12044,10 +12038,10 @@ semaphore основаны на 1, поскольку RAM инициализир
 
 **Результат:** SYS_ARCH_TIMEOUT при timeout, любое другое значение при успехе
 
-**Форма вызова:**
+**Форма вызова [`sys_arch_sem_wait`](../net.lm2#L20555):**
 
 ```lm2
-net\lwip\sys_arch_sem_wait(sem := input_sem; timeout := input_timeout)
+net\lwip\sys_arch_sem_wait(input_sem input_timeout)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12060,9 +12054,9 @@ net\lwip\sys_arch_sem_wait(sem := input_sem; timeout := input_timeout)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pval` | `sys_prot_t` | Параметр исходного C-объявления. |
+| `pval` | `c.sys_prot_t` | — |
 
 ```c
 void sys_arch_unprotect ( sys_prot_t pval )
@@ -12074,10 +12068,10 @@ void sys_arch_unprotect(sys_prot_t pval)
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sys_arch_unprotect`](../net.lm2#L16232):**
 
 ```lm2
-net\lwip\sys_arch_unprotect(pval := input_pval)
+net\lwip\sys_arch_unprotect(input_pval)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12098,7 +12092,7 @@ u32_t sys_check_timeouts ( void )
 
 **Native result:** `u32_t`.
 
-**Форма вызова:**
+**Форма вызова [`sys_check_timeouts`](../net.lm2#L20680):**
 
 ```lm2
 net\lwip\sys_check_timeouts()
@@ -12124,7 +12118,7 @@ void sys_init ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sys_init`](../net.lm2#L20879):**
 
 ```lm2
 net\lwip\sys_init()
@@ -12152,7 +12146,7 @@ u32_t sys_jiffies ( void )
 
 **Native result:** `u32_t`.
 
-**Форма вызова:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
+**Форма вызова `sys_jiffies`:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
 
 Источник: [sys.h:442](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L442) · [sys.h:445](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L445)
 
@@ -12162,9 +12156,9 @@ u32_t sys_jiffies ( void )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mbox` | `sys_mbox_t *` | mbox удалить |
+| `mbox` | `@c.sys_mbox_t` | mbox удалить |
 
 ```c
 void sys_mbox_free ( sys_mbox_t * mbox )
@@ -12172,10 +12166,10 @@ void sys_mbox_free ( sys_mbox_t * mbox )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sys_mbox_free`](../net.lm2#L20967):**
 
 ```lm2
-net\lwip\sys_mbox_free(mbox := input_mbox)
+net\lwip\sys_mbox_free(input_mbox)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12188,9 +12182,9 @@ net\lwip\sys_mbox_free(mbox := input_mbox)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mbox` | `sys_mbox_t *` | pointer на mbox для создания |
+| `mbox` | `@c.sys_mbox_t` | pointer на mbox для создания |
 | `size` | `int` | (минимальное) количество сообщений в этом ящике |
 
 ```c
@@ -12199,10 +12193,10 @@ err_t sys_mbox_new ( sys_mbox_t * mbox , int size )
 
 **Результат:** ERR_OK в случае успеха, в противном случае еще один err_t.
 
-**Форма вызова:**
+**Форма вызова [`sys_mbox_new`](../net.lm2#L20485):**
 
 ```lm2
-net\lwip\sys_mbox_new(mbox := input_mbox; size := input_size)
+net\lwip\sys_mbox_new(input_mbox input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12215,10 +12209,10 @@ net\lwip\sys_mbox_new(mbox := input_mbox; size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mbox` | `sys_mbox_t *` | mbox, чтобы опубликовать сообщение |
-| `msg` | `void *` | сообщение для публикации (внимание: может быть NULL) |
+| `mbox` | `@c.sys_mbox_t` | mbox, чтобы опубликовать сообщение |
+| `msg` | `@` | сообщение для публикации (внимание: может быть NULL) |
 
 ```c
 void sys_mbox_post ( sys_mbox_t * mbox , void * msg )
@@ -12226,10 +12220,10 @@ void sys_mbox_post ( sys_mbox_t * mbox , void * msg )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sys_mbox_post`](../net.lm2#L20513):**
 
 ```lm2
-net\lwip\sys_mbox_post(mbox := input_mbox; msg := input_msg)
+net\lwip\sys_mbox_post(input_mbox input_msg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12242,9 +12236,9 @@ net\lwip\sys_mbox_post(mbox := input_mbox; msg := input_msg)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mbox` | `sys_mbox_t *` | Параметр исходного C-объявления. |
+| `mbox` | `@c.sys_mbox_t` | — |
 
 ```c
 void sys_mbox_set_invalid ( sys_mbox_t * mbox )
@@ -12252,10 +12246,10 @@ void sys_mbox_set_invalid ( sys_mbox_t * mbox )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sys_mbox_set_invalid`](../net.lm2#L20972):**
 
 ```lm2
-net\lwip\sys_mbox_set_invalid(mbox := input_mbox)
+net\lwip\sys_mbox_set_invalid(input_mbox)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12270,10 +12264,10 @@ net\lwip\sys_mbox_set_invalid(mbox := input_mbox)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mbox` | `sys_mbox_t *` | mbox, чтобы опубликовать сообщение |
-| `msg` | `void *` | сообщение для публикации (внимание: может быть NULL) |
+| `mbox` | `@c.sys_mbox_t` | mbox, чтобы опубликовать сообщение |
+| `msg` | `@` | сообщение для публикации (внимание: может быть NULL) |
 
 ```c
 err_t sys_mbox_trypost ( sys_mbox_t * mbox , void * msg )
@@ -12281,10 +12275,10 @@ err_t sys_mbox_trypost ( sys_mbox_t * mbox , void * msg )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`sys_mbox_trypost`](../net.lm2#L20497):**
 
 ```lm2
-net\lwip\sys_mbox_trypost(mbox := input_mbox; msg := input_msg)
+net\lwip\sys_mbox_trypost(input_mbox input_msg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12297,10 +12291,10 @@ net\lwip\sys_mbox_trypost(mbox := input_mbox; msg := input_msg)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mbox` | `sys_mbox_t *` | mbox, чтобы опубликовать сообщение |
-| `msg` | `void *` | сообщение для публикации (внимание: может быть NULL) |
+| `mbox` | `@c.sys_mbox_t` | mbox, чтобы опубликовать сообщение |
+| `msg` | `@` | сообщение для публикации (внимание: может быть NULL) |
 
 ```c
 err_t sys_mbox_trypost_fromisr ( sys_mbox_t * mbox , void * msg )
@@ -12308,10 +12302,10 @@ err_t sys_mbox_trypost_fromisr ( sys_mbox_t * mbox , void * msg )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`sys_mbox_trypost_fromisr`](../net.lm2#L20503):**
 
 ```lm2
-net\lwip\sys_mbox_trypost_fromisr(mbox := input_mbox; msg := input_msg)
+net\lwip\sys_mbox_trypost_fromisr(input_mbox input_msg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12324,9 +12318,9 @@ net\lwip\sys_mbox_trypost_fromisr(mbox := input_mbox; msg := input_msg)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mbox` | `sys_mbox_t *` | Параметр исходного C-объявления. |
+| `mbox` | `@c.sys_mbox_t` | — |
 
 ```c
 int sys_mbox_valid ( sys_mbox_t * mbox )
@@ -12334,10 +12328,10 @@ int sys_mbox_valid ( sys_mbox_t * mbox )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sys_mbox_valid`](../net.lm2#L20959):**
 
 ```lm2
-net\lwip\sys_mbox_valid(mbox := input_mbox)
+net\lwip\sys_mbox_valid(input_mbox)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12352,9 +12346,9 @@ net\lwip\sys_mbox_valid(mbox := input_mbox)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ms` | `u32_t` | количество миллисекунд до сна |
+| `ms` | `c.u32_t` | количество миллисекунд до сна |
 
 ```c
 void sys_msleep ( u32_t ms )
@@ -12364,10 +12358,10 @@ void sys_msleep ( u32_t ms )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sys_msleep`](../net.lm2#L16254):**
 
 ```lm2
-net\lwip\sys_msleep(ms := input_ms)
+net\lwip\sys_msleep(input_ms)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12380,9 +12374,9 @@ net\lwip\sys_msleep(ms := input_ms)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mutex` | `sys_mutex_t *` | mutex, который нужно удалить |
+| `mutex` | `@c.sys_mutex_t` | mutex, который нужно удалить |
 
 ```c
 void sys_mutex_free ( sys_mutex_t * mutex )
@@ -12390,10 +12384,10 @@ void sys_mutex_free ( sys_mutex_t * mutex )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sys_mutex_free`](../net.lm2#L21001):**
 
 ```lm2
-net\lwip\sys_mutex_free(mutex := input_mutex)
+net\lwip\sys_mutex_free(input_mutex)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12406,9 +12400,9 @@ net\lwip\sys_mutex_free(mutex := input_mutex)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mutex` | `sys_mutex_t *` | mutex для lock |
+| `mutex` | `@c.sys_mutex_t` | mutex для lock |
 
 ```c
 void sys_mutex_lock ( sys_mutex_t * mutex )
@@ -12416,10 +12410,10 @@ void sys_mutex_lock ( sys_mutex_t * mutex )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sys_mutex_lock`](../net.lm2#L21006):**
 
 ```lm2
-net\lwip\sys_mutex_lock(mutex := input_mutex)
+net\lwip\sys_mutex_lock(input_mutex)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12432,9 +12426,9 @@ net\lwip\sys_mutex_lock(mutex := input_mutex)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mutex` | `sys_mutex_t *` | pointer на mutex, который нужно создать |
+| `mutex` | `@c.sys_mutex_t` | pointer на mutex, который нужно создать |
 
 ```c
 err_t sys_mutex_new ( sys_mutex_t * mutex )
@@ -12444,10 +12438,10 @@ err_t sys_mutex_new ( sys_mutex_t * mutex )
 
 **Результат:** ERR_OK в случае успеха, в противном случае еще один err_t.
 
-**Форма вызова:**
+**Форма вызова [`sys_mutex_new`](../net.lm2#L20984):**
 
 ```lm2
-net\lwip\sys_mutex_new(mutex := input_mutex)
+net\lwip\sys_mutex_new(input_mutex)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12460,9 +12454,9 @@ net\lwip\sys_mutex_new(mutex := input_mutex)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mutex` | `sys_mutex_t *` | Параметр исходного C-объявления. |
+| `mutex` | `@c.sys_mutex_t` | — |
 
 ```c
 void sys_mutex_set_invalid ( sys_mutex_t * mutex )
@@ -12470,10 +12464,10 @@ void sys_mutex_set_invalid ( sys_mutex_t * mutex )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sys_mutex_set_invalid`](../net.lm2#L21011):**
 
 ```lm2
-net\lwip\sys_mutex_set_invalid(mutex := input_mutex)
+net\lwip\sys_mutex_set_invalid(input_mutex)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12488,9 +12482,9 @@ net\lwip\sys_mutex_set_invalid(mutex := input_mutex)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mutex` | `sys_mutex_t *` | mutex для разблокировки |
+| `mutex` | `@c.sys_mutex_t` | mutex для разблокировки |
 
 ```c
 void sys_mutex_unlock ( sys_mutex_t * mutex )
@@ -12498,10 +12492,10 @@ void sys_mutex_unlock ( sys_mutex_t * mutex )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sys_mutex_unlock`](../net.lm2#L21016):**
 
 ```lm2
-net\lwip\sys_mutex_unlock(mutex := input_mutex)
+net\lwip\sys_mutex_unlock(input_mutex)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12514,9 +12508,9 @@ net\lwip\sys_mutex_unlock(mutex := input_mutex)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mutex` | `sys_mutex_t *` | Параметр исходного C-объявления. |
+| `mutex` | `@c.sys_mutex_t` | — |
 
 ```c
 int sys_mutex_valid ( sys_mutex_t * mutex )
@@ -12524,10 +12518,10 @@ int sys_mutex_valid ( sys_mutex_t * mutex )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sys_mutex_valid`](../net.lm2#L20993):**
 
 ```lm2
-net\lwip\sys_mutex_valid(mutex := input_mutex)
+net\lwip\sys_mutex_valid(input_mutex)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12552,7 +12546,7 @@ u32_t sys_now ( void )
 
 **Native result:** `u32_t`.
 
-**Форма вызова:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
+**Форма вызова `sys_now`:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
 
 Источник: [sys_arch.c:734](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/contrib/ports/unix/port/sys_arch.c#L734) · [sys.h:453](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L453) · [sys.h:461](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L461)
 
@@ -12572,7 +12566,7 @@ void sys_restart_timeouts ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sys_restart_timeouts`](../net.lm2#L20886):**
 
 ```lm2
 net\lwip\sys_restart_timeouts()
@@ -12588,9 +12582,9 @@ net\lwip\sys_restart_timeouts()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sem` | `sys_sem_t *` | semaphore для удаления |
+| `sem` | `@c.sys_sem_t` | semaphore для удаления |
 
 ```c
 void sys_sem_free ( sys_sem_t * sem )
@@ -12598,10 +12592,10 @@ void sys_sem_free ( sys_sem_t * sem )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sys_sem_free`](../net.lm2#L21034):**
 
 ```lm2
-net\lwip\sys_sem_free(sem := input_sem)
+net\lwip\sys_sem_free(input_sem)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12614,10 +12608,10 @@ net\lwip\sys_sem_free(sem := input_sem)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sem` | `sys_sem_t *` | pointer на semaphore для создания |
-| `count` | `u8_t` | начальный счет semaphore |
+| `sem` | `@c.sys_sem_t` | pointer на semaphore для создания |
+| `count` | `c.u8_t` | начальный счет semaphore |
 
 ```c
 err_t sys_sem_new ( sys_sem_t * sem , u8_t count )
@@ -12625,10 +12619,10 @@ err_t sys_sem_new ( sys_sem_t * sem , u8_t count )
 
 **Результат:** ERR_OK в случае успеха, в противном случае еще один err_t.
 
-**Форма вызова:**
+**Форма вызова [`sys_sem_new`](../net.lm2#L20568):**
 
 ```lm2
-net\lwip\sys_sem_new(sem := input_sem; count := input_count)
+net\lwip\sys_sem_new(input_sem input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12641,9 +12635,9 @@ net\lwip\sys_sem_new(sem := input_sem; count := input_count)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sem` | `sys_sem_t *` | Параметр исходного C-объявления. |
+| `sem` | `@c.sys_sem_t` | — |
 
 ```c
 void sys_sem_set_invalid ( sys_sem_t * sem )
@@ -12651,10 +12645,10 @@ void sys_sem_set_invalid ( sys_sem_t * sem )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sys_sem_set_invalid`](../net.lm2#L21039):**
 
 ```lm2
-net\lwip\sys_sem_set_invalid(sem := input_sem)
+net\lwip\sys_sem_set_invalid(input_sem)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12669,9 +12663,9 @@ net\lwip\sys_sem_set_invalid(sem := input_sem)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sem` | `sys_sem_t *` | semaphore для подачи сигнала |
+| `sem` | `@c.sys_sem_t` | semaphore для подачи сигнала |
 
 ```c
 void sys_sem_signal ( sys_sem_t * sem )
@@ -12679,10 +12673,10 @@ void sys_sem_signal ( sys_sem_t * sem )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sys_sem_signal`](../net.lm2#L21044):**
 
 ```lm2
-net\lwip\sys_sem_signal(sem := input_sem)
+net\lwip\sys_sem_signal(input_sem)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12695,9 +12689,9 @@ net\lwip\sys_sem_signal(sem := input_sem)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sem` | `sys_sem_t *` | Параметр исходного C-объявления. |
+| `sem` | `@c.sys_sem_t` | — |
 
 ```c
 int sys_sem_valid ( sys_sem_t * sem )
@@ -12705,10 +12699,10 @@ int sys_sem_valid ( sys_sem_t * sem )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sys_sem_valid`](../net.lm2#L21026):**
 
 ```lm2
-net\lwip\sys_sem_valid(sem := input_sem)
+net\lwip\sys_sem_valid(input_sem)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12723,11 +12717,11 @@ net\lwip\sys_sem_valid(sem := input_sem)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `const char *` | удобочитаемое имя thread (используется в целях отладки) |
-| `thread` | `lwip_thread_fn` | function thread |
-| `arg` | `void *` | parameter передан в 'thread' |
+| `name` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | удобочитаемое имя thread (используется в целях отладки) |
+| `thread` | `c.lwip_thread_fn` | function thread |
+| `arg` | `@` | parameter передан в 'thread' |
 | `stacksize` | `int` | размер stack в byte для нового thread (может игнорироваться портами) |
 | `prio` | `int` | приоритет нового thread (может игнорироваться портами) |
 
@@ -12737,10 +12731,10 @@ sys_thread_t sys_thread_new ( const char * name , lwip_thread_fn thread , void *
 
 **Native result:** `sys_thread_t`.
 
-**Форма вызова:**
+**Форма вызова [`sys_thread_new`](../net.lm2#L16570):**
 
 ```lm2
-net\lwip\sys_thread_new(name := input_name; thread := input_thread; arg := input_arg; stacksize := input_stacksize; prio := input_prio)
+net\lwip\sys_thread_new(input_name input_thread input_arg input_stacksize input_prio)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12753,11 +12747,11 @@ net\lwip\sys_thread_new(name := input_name; thread := input_thread; arg := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `msecs` | `u32_t` | Параметр исходного C-объявления. |
-| `handler` | `sys_timeout_handler` | Параметр исходного C-объявления. |
-| `arg` | `void *` | Параметр исходного C-объявления. |
+| `msecs` | `c.u32_t` | — |
+| `handler` | `c.sys_timeout_handler` | — |
+| `arg` | `@` | — |
 
 ```c
 void sys_timeout ( u32_t msecs , sys_timeout_handler handler , void * arg )
@@ -12765,10 +12759,10 @@ void sys_timeout ( u32_t msecs , sys_timeout_handler handler , void * arg )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sys_timeout`](../net.lm2#L19956):**
 
 ```lm2
-net\lwip\sys_timeout(msecs := input_msecs; handler := input_handler; arg := input_arg)
+net\lwip\sys_timeout(input_msecs input_handler input_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12783,12 +12777,12 @@ net\lwip\sys_timeout(msecs := input_msecs; handler := input_handler; arg := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `msecs` | `u32_t` | Параметр исходного C-объявления. |
-| `handler` | `sys_timeout_handler` | Параметр исходного C-объявления. |
-| `arg` | `void *` | Параметр исходного C-объявления. |
-| `handler_name` | `const char *` | Параметр исходного C-объявления. |
+| `msecs` | `c.u32_t` | — |
+| `handler` | `c.sys_timeout_handler` | — |
+| `arg` | `@` | — |
+| `handler_name` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
 
 ```c
 void sys_timeout_debug ( u32_t msecs , sys_timeout_handler handler , void * arg , const char * handler_name )
@@ -12796,10 +12790,10 @@ void sys_timeout_debug ( u32_t msecs , sys_timeout_handler handler , void * arg 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sys_timeout_debug`](../net.lm2#L19971):**
 
 ```lm2
-net\lwip\sys_timeout_debug(msecs := input_msecs; handler := input_handler; arg := input_arg; handler_name := input_handler_name)
+net\lwip\sys_timeout_debug(input_msecs input_handler input_arg input_handler_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12822,7 +12816,7 @@ struct sys_timeo * * sys_timeouts_get_next_timeout ( void )
 
 **Native result:** `struct sys_timeo * *`.
 
-**Форма вызова:**
+**Форма вызова [`sys_timeouts_get_next_timeout`](../net.lm2#L20638):**
 
 ```lm2
 net\lwip\sys_timeouts_get_next_timeout()
@@ -12850,7 +12844,7 @@ void sys_timeouts_init ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sys_timeouts_init`](../net.lm2#L20892):**
 
 ```lm2
 net\lwip\sys_timeouts_init()
@@ -12876,7 +12870,7 @@ u32_t sys_timeouts_sleeptime ( void )
 
 **Native result:** `u32_t`.
 
-**Форма вызова:**
+**Форма вызова [`sys_timeouts_sleeptime`](../net.lm2#L20686):**
 
 ```lm2
 net\lwip\sys_timeouts_sleeptime()
@@ -12892,10 +12886,10 @@ net\lwip\sys_timeouts_sleeptime()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handler` | `sys_timeout_handler` | callback, которая будет вызываться по timeout |
-| `arg` | `void *` | argument callback, который будет передан обработчику |
+| `handler` | `c.sys_timeout_handler` | callback, которая будет вызываться по timeout |
+| `arg` | `@` | argument callback, который будет передан обработчику |
 
 ```c
 void sys_untimeout ( sys_timeout_handler handler , void * arg )
@@ -12905,10 +12899,10 @@ void sys_untimeout ( sys_timeout_handler handler , void * arg )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sys_untimeout`](../net.lm2#L19870):**
 
 ```lm2
-net\lwip\sys_untimeout(handler := input_handler; arg := input_arg)
+net\lwip\sys_untimeout(input_handler input_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12921,9 +12915,9 @@ net\lwip\sys_untimeout(handler := input_handler; arg := input_arg)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | плата TCP для прерывания |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | плата TCP для прерывания |
 
 ```c
 void tcp_abort ( struct tcp_pcb * pcb )
@@ -12931,10 +12925,10 @@ void tcp_abort ( struct tcp_pcb * pcb )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`tcp_abort`](../net.lm2#L16090):**
 
 ```lm2
-net\lwip\tcp_abort(pcb := input_pcb)
+net\lwip\tcp_abort(input_pcb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12947,10 +12941,10 @@ net\lwip\tcp_abort(pcb := input_pcb)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | tcp_pcb, чтобы установить callback принятия |
-| `accept` | `tcp_accept_fn` | callback для вызова этой платы, когда соединение LISTENing было подключено к другому хосту |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | tcp_pcb, чтобы установить callback принятия |
+| `accept` | `c.tcp_accept_fn` | callback для вызова этой платы, когда соединение LISTENing было подключено к другому хосту |
 
 ```c
 void tcp_accept ( struct tcp_pcb * pcb , tcp_accept_fn accept )
@@ -12958,10 +12952,10 @@ void tcp_accept ( struct tcp_pcb * pcb , tcp_accept_fn accept )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`tcp_accept`](../net.lm2#L19342):**
 
 ```lm2
-net\lwip\tcp_accept(pcb := input_pcb; accept := input_accept)
+net\lwip\tcp_accept(input_pcb input_accept)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12974,10 +12968,10 @@ net\lwip\tcp_accept(pcb := input_pcb; accept := input_accept)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | tcp_pcb для установки argument callback |
-| `arg` | `void *` | void argument-pointer для передачи в callback |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | tcp_pcb для установки argument callback |
+| `arg` | `@` | void argument-pointer для передачи в callback |
 
 ```c
 void tcp_arg ( struct tcp_pcb * pcb , void * arg )
@@ -12985,10 +12979,10 @@ void tcp_arg ( struct tcp_pcb * pcb , void * arg )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`tcp_arg`](../net.lm2#L19506):**
 
 ```lm2
-net\lwip\tcp_arg(pcb := input_pcb; arg := input_arg)
+net\lwip\tcp_arg(input_pcb input_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13001,9 +12995,9 @@ net\lwip\tcp_arg(pcb := input_pcb; arg := input_arg)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | плата подключения, которая теперь полностью принята (или закрыта/прервана) |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | плата подключения, которая теперь полностью принята (или закрыта/прервана) |
 
 ```c
 void tcp_backlog_accepted ( struct tcp_pcb * pcb )
@@ -13011,10 +13005,10 @@ void tcp_backlog_accepted ( struct tcp_pcb * pcb )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`tcp_backlog_accepted`](../net.lm2#L16095):**
 
 ```lm2
-net\lwip\tcp_backlog_accepted(pcb := input_pcb)
+net\lwip\tcp_backlog_accepted(input_pcb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13027,9 +13021,9 @@ net\lwip\tcp_backlog_accepted(pcb := input_pcb)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | соединительная плата, которая еще не полностью принята |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | соединительная плата, которая еще не полностью принята |
 
 ```c
 void tcp_backlog_delayed ( struct tcp_pcb * pcb )
@@ -13037,10 +13031,10 @@ void tcp_backlog_delayed ( struct tcp_pcb * pcb )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`tcp_backlog_delayed`](../net.lm2#L16100):**
 
 ```lm2
-net\lwip\tcp_backlog_delayed(pcb := input_pcb)
+net\lwip\tcp_backlog_delayed(input_pcb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13053,11 +13047,11 @@ net\lwip\tcp_backlog_delayed(pcb := input_pcb)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | tcp_pcb для привязки (проверка не выполняется, привязана ли уже эта плата!) |
-| `ipaddr` | `const ip_addr_t *` | локальный IP-адрес для привязки (используйте IPx_ADDR_ANY для привязки к любому локальному адресу |
-| `port` | `u16_t` | локальный порт для привязки |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | tcp_pcb для привязки (проверка не выполняется, привязана ли уже эта плата!) |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | локальный IP-адрес для привязки (используйте IPx_ADDR_ANY для привязки к любому локальному адресу |
+| `port` | `c.u16_t` | локальный порт для привязки |
 
 ```c
 err_t tcp_bind ( struct tcp_pcb * pcb , const ip_addr_t * ipaddr , u16_t port )
@@ -13065,10 +13059,10 @@ err_t tcp_bind ( struct tcp_pcb * pcb , const ip_addr_t * ipaddr , u16_t port )
 
 **Результат:** ERR_USE, если порт уже используется. ERR_VAL, если привязка не удалась, поскольку PCB не находится в допустимом состоянии. ERR_OK, если привязка.
 
-**Форма вызова:**
+**Форма вызова [`tcp_bind`](../net.lm2#L19292):**
 
 ```lm2
-net\lwip\tcp_bind(pcb := input_pcb; ipaddr := input_ipaddr; port := input_port)
+net\lwip\tcp_bind(input_pcb input_ipaddr input_port)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13081,10 +13075,10 @@ net\lwip\tcp_bind(pcb := input_pcb; ipaddr := input_ipaddr; port := input_port)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | tcp_pcb для привязки. |
-| `netif` | `const struct netif *` | нетиф для привязки. Может быть NULL. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | tcp_pcb для привязки. |
+| `netif` | `c.lmx_control_extra_lwip_readonly_struct_netif_1ccb58d1c3` | нетиф для привязки. Может быть NULL. |
 
 ```c
 void tcp_bind_netif ( struct tcp_pcb * pcb , const struct netif * netif )
@@ -13092,10 +13086,10 @@ void tcp_bind_netif ( struct tcp_pcb * pcb , const struct netif * netif )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`tcp_bind_netif`](../net.lm2#L19276):**
 
 ```lm2
-net\lwip\tcp_bind_netif(pcb := input_pcb; netif := input_netif)
+net\lwip\tcp_bind_netif(input_pcb input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13108,9 +13102,9 @@ net\lwip\tcp_bind_netif(pcb := input_pcb; netif := input_netif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | tcp_pcb, чтобы закрыть |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | tcp_pcb, чтобы закрыть |
 
 ```c
 err_t tcp_close ( struct tcp_pcb * pcb )
@@ -13118,10 +13112,10 @@ err_t tcp_close ( struct tcp_pcb * pcb )
 
 **Результат:** ERR_OK, если соединение было закрыто, другой err_t, если закрытие не удалось и плата не освобождена
 
-**Форма вызова:**
+**Форма вызова [`tcp_close`](../net.lm2#L16076):**
 
 ```lm2
-net\lwip\tcp_close(pcb := input_pcb)
+net\lwip\tcp_close(input_pcb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13134,12 +13128,12 @@ net\lwip\tcp_close(pcb := input_pcb)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | tcp_pcb, используемый для установления соединения |
-| `ipaddr` | `const ip_addr_t *` | удаленный IP-адрес для подключения |
-| `port` | `u16_t` | удаленный TCP-порт для подключения |
-| `connected` | `tcp_connected_fn` | callback для вызова при подключении (в случае ошибки будет вызван callback по ошибке) |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | tcp_pcb, используемый для установления соединения |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | удаленный IP-адрес для подключения |
+| `port` | `c.u16_t` | удаленный TCP-порт для подключения |
+| `connected` | `c.tcp_connected_fn` | callback для вызова при подключении (в случае ошибки будет вызван callback по ошибке) |
 
 ```c
 err_t tcp_connect ( struct tcp_pcb * pcb , const ip_addr_t * ipaddr , u16_t port , tcp_connected_fn connected )
@@ -13147,10 +13141,10 @@ err_t tcp_connect ( struct tcp_pcb * pcb , const ip_addr_t * ipaddr , u16_t port
 
 **Результат:** ERR_VAL, если указаны недопустимые argument. ERR_OK, если запрос на соединение отправлен. Другие значения err_t, если запрос на соединение не может быть отправлен.
 
-**Форма вызова:**
+**Форма вызова [`tcp_connect`](../net.lm2#L19330):**
 
 ```lm2
-net\lwip\tcp_connect(pcb := input_pcb; ipaddr := input_ipaddr; port := input_port; connected := input_connected)
+net\lwip\tcp_connect(input_pcb input_ipaddr input_port input_connected)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13163,9 +13157,9 @@ net\lwip\tcp_connect(pcb := input_pcb; ipaddr := input_ipaddr; port := input_por
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `enum tcp_state` | Параметр исходного C-объявления. |
+| `s` | `c.lmx_control_extra_lwip_enum_tcp_state_51134f189a` | — |
 
 ```c
 const char * tcp_debug_state_str ( enum tcp_state s )
@@ -13175,10 +13169,10 @@ flag для parameter "apiflags" в tcp_write
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`tcp_debug_state_str`](../net.lm2#L15268):**
 
 ```lm2
-net\lwip\tcp_debug_state_str(s := input_s)
+net\lwip\tcp_debug_state_str(input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13191,10 +13185,10 @@ net\lwip\tcp_debug_state_str(s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | tcp_pcb, чтобы установить callback при ошибке |
-| `err` | `tcp_err_fn` | callback для вызова этой платы, когда в соединении произошла фатальная ошибка |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | tcp_pcb, чтобы установить callback при ошибке |
+| `err` | `c.tcp_err_fn` | callback для вызова этой платы, когда в соединении произошла фатальная ошибка |
 
 ```c
 void tcp_err ( struct tcp_pcb * pcb , tcp_err_fn err )
@@ -13202,10 +13196,10 @@ void tcp_err ( struct tcp_pcb * pcb , tcp_err_fn err )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`tcp_err`](../net.lm2#L19353):**
 
 ```lm2
-net\lwip\tcp_err(pcb := input_pcb; err := input_err)
+net\lwip\tcp_err(input_pcb input_err)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13228,7 +13222,7 @@ u8_t tcp_ext_arg_alloc_id ( void )
 
 **Native result:** `u8_t`.
 
-**Форма вызова:**
+**Форма вызова [`tcp_ext_arg_alloc_id`](../net.lm2#L20700):**
 
 ```lm2
 net\lwip\tcp_ext_arg_alloc_id()
@@ -13244,10 +13238,10 @@ net\lwip\tcp_ext_arg_alloc_id()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `const struct tcp_pcb *` | tcp_pcb для которого задать данные |
-| `id` | `u8_t` | index ext_args для установки (выделен через `tcp_ext_arg_alloc_id`) |
+| `pcb` | `c.lmx_control_extra_lwip_readonly_struct_tcp_pcb_bea54ac58a` | tcp_pcb для которого задать данные |
+| `id` | `c.u8_t` | index ext_args для установки (выделен через `tcp_ext_arg_alloc_id`) |
 
 ```c
 void * tcp_ext_arg_get ( const struct tcp_pcb * pcb , u8_t id )
@@ -13255,10 +13249,10 @@ void * tcp_ext_arg_get ( const struct tcp_pcb * pcb , u8_t id )
 
 **Результат:** pointer данных по данному index
 
-**Форма вызова:**
+**Форма вызова [`tcp_ext_arg_get`](../net.lm2#L16939):**
 
 ```lm2
-net\lwip\tcp_ext_arg_get(pcb := input_pcb; id := input_id)
+net\lwip\tcp_ext_arg_get(input_pcb input_id)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13271,11 +13265,11 @@ net\lwip\tcp_ext_arg_get(pcb := input_pcb; id := input_id)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | tcp_pcb для которого задать данные |
-| `id` | `u8_t` | index ext_args для установки (выделен через `tcp_ext_arg_alloc_id`) |
-| `arg` | `void *` | pointer данных для установки |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | tcp_pcb для которого задать данные |
+| `id` | `c.u8_t` | index ext_args для установки (выделен через `tcp_ext_arg_alloc_id`) |
+| `arg` | `@` | pointer данных для установки |
 
 ```c
 void tcp_ext_arg_set ( struct tcp_pcb * pcb , u8_t id , void * arg )
@@ -13283,10 +13277,10 @@ void tcp_ext_arg_set ( struct tcp_pcb * pcb , u8_t id , void * arg )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`tcp_ext_arg_set`](../net.lm2#L19449):**
 
 ```lm2
-net\lwip\tcp_ext_arg_set(pcb := input_pcb; id := input_id; arg := input_arg)
+net\lwip\tcp_ext_arg_set(input_pcb input_id input_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13299,11 +13293,11 @@ net\lwip\tcp_ext_arg_set(pcb := input_pcb; id := input_id; arg := input_arg)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | tcp_pcb, для которого установить callback |
-| `id` | `u8_t` | index ext_args для установки (выделен через `tcp_ext_arg_alloc_id`) |
-| `callbacks` | `const struct tcp_ext_arg_callbacks * const` | таблица callback (константная, поскольку на нее ссылаются, а не копируют!) |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | tcp_pcb, для которого установить callback |
+| `id` | `c.u8_t` | index ext_args для установки (выделен через `tcp_ext_arg_alloc_id`) |
+| `callbacks` | `c.lmx_control_extra_lwip_readonly_struct_tcp_ext_arg_callbacks_const_db260cd863` | таблица callback (константная, поскольку на нее ссылаются, а не копируют!) |
 
 ```c
 void tcp_ext_arg_set_callbacks ( struct tcp_pcb * pcb , u8_t id , const struct tcp_ext_arg_callbacks * const callbacks )
@@ -13311,10 +13305,10 @@ void tcp_ext_arg_set_callbacks ( struct tcp_pcb * pcb , u8_t id , const struct t
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`tcp_ext_arg_set_callbacks`](../net.lm2#L19436):**
 
 ```lm2
-net\lwip\tcp_ext_arg_set_callbacks(pcb := input_pcb; id := input_id; callbacks := input_callbacks)
+net\lwip\tcp_ext_arg_set_callbacks(input_pcb input_id input_callbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13327,10 +13321,10 @@ net\lwip\tcp_ext_arg_set_callbacks(pcb := input_pcb; id := input_id; callbacks :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | оригинальный tcp_pcb |
-| `backlog` | `u8_t` | лимит queue входящих соединений |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | оригинальный tcp_pcb |
+| `backlog` | `c.u8_t` | лимит queue входящих соединений |
 
 ```c
 struct tcp_pcb * tcp_listen_with_backlog ( struct tcp_pcb * pcb , u8_t backlog )
@@ -13341,10 +13335,10 @@ struct tcp_pcb * tcp_listen_with_backlog ( struct tcp_pcb * pcb , u8_t backlog )
 примечание: исходный tcp_pcb освобожден. Поэтому эту function следует вызывать следующим образом:
 tpcb = tcp_listen_with_backlog(tpcb, отставание);
 
-**Форма вызова:**
+**Форма вызова [`tcp_listen_with_backlog`](../net.lm2#L19412):**
 
 ```lm2
-net\lwip\tcp_listen_with_backlog(pcb := input_pcb; backlog := input_backlog)
+net\lwip\tcp_listen_with_backlog(input_pcb input_backlog)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13357,11 +13351,11 @@ net\lwip\tcp_listen_with_backlog(pcb := input_pcb; backlog := input_backlog)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | оригинальный tcp_pcb |
-| `backlog` | `u8_t` | лимит queue входящих соединений |
-| `err` | `err_t *` | когда возвращается NULL, он содержит причину ошибки |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | оригинальный tcp_pcb |
+| `backlog` | `c.u8_t` | лимит queue входящих соединений |
+| `err` | `@c.err_t` | когда возвращается NULL, он содержит причину ошибки |
 
 ```c
 struct tcp_pcb * tcp_listen_with_backlog_and_err ( struct tcp_pcb * pcb , u8_t backlog , err_t * err )
@@ -13372,10 +13366,10 @@ struct tcp_pcb * tcp_listen_with_backlog_and_err ( struct tcp_pcb * pcb , u8_t b
 примечание: исходный tcp_pcb освобожден. Поэтому эту function следует вызывать следующим образом:
 tpcb = tcp_listen_with_backlog_and_err(tpcb, отставание, &err);
 
-**Форма вызова:**
+**Форма вызова [`tcp_listen_with_backlog_and_err`](../net.lm2#L19464):**
 
 ```lm2
-net\lwip\tcp_listen_with_backlog_and_err(pcb := input_pcb; backlog := input_backlog; err := input_err)
+net\lwip\tcp_listen_with_backlog_and_err(input_pcb input_backlog input_err)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13398,7 +13392,7 @@ struct tcp_pcb * tcp_new ( void )
 
 **Результат:** новый tcp_pcb, который изначально находится в состоянии CLOSED
 
-**Форма вызова:**
+**Форма вызова [`tcp_new`](../net.lm2#L20648):**
 
 ```lm2
 net\lwip\tcp_new()
@@ -13414,9 +13408,9 @@ net\lwip\tcp_new()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `u8_t` | type адреса IP, см. определения `lwip_ip_addr_type`. Если вы хотите прослушивать соединения IPv4 и IPv6 (двойной stack), укажите `IPADDR_TYPE_ANY` в качестве argument и привяжите его к `IP_ANY_TYPE`. |
+| `type` | `c.u8_t` | type адреса IP, см. определения `lwip_ip_addr_type`. Если вы хотите прослушивать соединения IPv4 и IPv6 (двойной stack), укажите `IPADDR_TYPE_ANY` в качестве argument и привяжите его к `IP_ANY_TYPE`. |
 
 ```c
 struct tcp_pcb * tcp_new_ip_type ( u8_t type )
@@ -13424,10 +13418,10 @@ struct tcp_pcb * tcp_new_ip_type ( u8_t type )
 
 **Результат:** новый tcp_pcb, который изначально находится в состоянии CLOSED
 
-**Форма вызова:**
+**Форма вызова [`tcp_new_ip_type`](../net.lm2#L16358):**
 
 ```lm2
-net\lwip\tcp_new_ip_type(type := input_type)
+net\lwip\tcp_new_ip_type(input_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13440,9 +13434,9 @@ net\lwip\tcp_new_ip_type(type := input_type)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | Блок управления протоколом для соединения TCP для отправки данных |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | Блок управления протоколом для соединения TCP для отправки данных |
 
 ```c
 err_t tcp_output ( struct tcp_pcb * pcb )
@@ -13450,10 +13444,10 @@ err_t tcp_output ( struct tcp_pcb * pcb )
 
 **Результат:** ERR_OK, если данные были отправлены или нечего отправить другой err_t при ошибке
 
-**Форма вызова:**
+**Форма вызова [`tcp_output`](../net.lm2#L16082):**
 
 ```lm2
-net\lwip\tcp_output(pcb := input_pcb)
+net\lwip\tcp_output(input_pcb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13466,11 +13460,11 @@ net\lwip\tcp_output(pcb := input_pcb)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | Параметр исходного C-объявления. |
-| `poll` | `tcp_poll_fn` | Параметр исходного C-объявления. |
-| `interval` | `u8_t` | Параметр исходного C-объявления. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | — |
+| `poll` | `c.tcp_poll_fn` | — |
+| `interval` | `c.u8_t` | — |
 
 ```c
 void tcp_poll ( struct tcp_pcb * pcb , tcp_poll_fn poll , u8_t interval )
@@ -13478,10 +13472,10 @@ void tcp_poll ( struct tcp_pcb * pcb , tcp_poll_fn poll , u8_t interval )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`tcp_poll`](../net.lm2#L19366):**
 
 ```lm2
-net\lwip\tcp_poll(pcb := input_pcb; poll := input_poll; interval := input_interval)
+net\lwip\tcp_poll(input_pcb input_poll input_interval)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13496,10 +13490,10 @@ net\lwip\tcp_poll(pcb := input_pcb; poll := input_poll; interval := input_interv
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | tcp_pcb для установки callback при получении |
-| `recv` | `tcp_recv_fn` | callback для вызова этой платы при получении данных |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | tcp_pcb для установки callback при получении |
+| `recv` | `c.tcp_recv_fn` | callback для вызова этой платы при получении данных |
 
 ```c
 void tcp_recv ( struct tcp_pcb * pcb , tcp_recv_fn recv )
@@ -13507,10 +13501,10 @@ void tcp_recv ( struct tcp_pcb * pcb , tcp_recv_fn recv )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`tcp_recv`](../net.lm2#L19377):**
 
 ```lm2
-net\lwip\tcp_recv(pcb := input_pcb; recv := input_recv)
+net\lwip\tcp_recv(input_pcb input_recv)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13523,10 +13517,10 @@ net\lwip\tcp_recv(pcb := input_pcb; recv := input_recv)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | tcp_pcb, для которого считываются данные |
-| `len` | `u16_t` | количество byte, прочитанных приложением |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | tcp_pcb, для которого считываются данные |
+| `len` | `c.u16_t` | количество byte, прочитанных приложением |
 
 ```c
 void tcp_recved ( struct tcp_pcb * pcb , u16_t len )
@@ -13534,10 +13528,10 @@ void tcp_recved ( struct tcp_pcb * pcb , u16_t len )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`tcp_recved`](../net.lm2#L19399):**
 
 ```lm2
-net\lwip\tcp_recved(pcb := input_pcb; len := input_len)
+net\lwip\tcp_recved(input_pcb input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13550,10 +13544,10 @@ net\lwip\tcp_recved(pcb := input_pcb; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | tcp_pcb для установки отправленного callback |
-| `sent` | `tcp_sent_fn` | callback для вызова этой платы при успешной отправке данных |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | tcp_pcb для установки отправленного callback |
+| `sent` | `c.tcp_sent_fn` | callback для вызова этой платы при успешной отправке данных |
 
 ```c
 void tcp_sent ( struct tcp_pcb * pcb , tcp_sent_fn sent )
@@ -13561,10 +13555,10 @@ void tcp_sent ( struct tcp_pcb * pcb , tcp_sent_fn sent )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`tcp_sent`](../net.lm2#L19388):**
 
 ```lm2
-net\lwip\tcp_sent(pcb := input_pcb; sent := input_sent)
+net\lwip\tcp_sent(input_pcb input_sent)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13577,10 +13571,10 @@ net\lwip\tcp_sent(pcb := input_pcb; sent := input_sent)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | tcp_pcb для манипулирования |
-| `prio` | `u8_t` | новый приоритет |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | tcp_pcb для манипулирования |
+| `prio` | `c.u8_t` | новый приоритет |
 
 ```c
 void tcp_setprio ( struct tcp_pcb * pcb , u8_t prio )
@@ -13588,10 +13582,10 @@ void tcp_setprio ( struct tcp_pcb * pcb , u8_t prio )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`tcp_setprio`](../net.lm2#L19422):**
 
 ```lm2
-net\lwip\tcp_setprio(pcb := input_pcb; prio := input_prio)
+net\lwip\tcp_setprio(input_pcb input_prio)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13604,9 +13598,9 @@ net\lwip\tcp_setprio(pcb := input_pcb; prio := input_prio)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | PCB для выключения |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | PCB для выключения |
 | `shut_rx` | `int` | выключите приемную сторону, если это != 0 |
 | `shut_tx` | `int` | выключите сторону отправки, если это != 0 |
 
@@ -13616,10 +13610,10 @@ err_t tcp_shutdown ( struct tcp_pcb * pcb , int shut_rx , int shut_tx )
 
 **Результат:** ERR_OK, если завершение работы прошло успешно (или PCB уже выключен), еще один err_t при ошибке.
 
-**Форма вызова:**
+**Форма вызова [`tcp_shutdown`](../net.lm2#L19479):**
 
 ```lm2
-net\lwip\tcp_shutdown(pcb := input_pcb; shut_rx := input_shut_rx; shut_tx := input_shut_tx)
+net\lwip\tcp_shutdown(input_pcb input_shut_rx input_shut_tx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13632,12 +13626,12 @@ net\lwip\tcp_shutdown(pcb := input_pcb; shut_rx := input_shut_rx; shut_tx := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | Параметр исходного C-объявления. |
-| `local` | `int` | Параметр исходного C-объявления. |
-| `addr` | `ip_addr_t *` | Параметр исходного C-объявления. |
-| `port` | `u16_t *` | Параметр исходного C-объявления. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | — |
+| `local` | `int` | — |
+| `addr` | `@c.ip_addr_t` | — |
+| `port` | `@c.u16_t` | — |
 
 ```c
 err_t tcp_tcp_get_tcp_addrinfo ( struct tcp_pcb * pcb , int local , ip_addr_t * addr , u16_t * port )
@@ -13645,10 +13639,10 @@ err_t tcp_tcp_get_tcp_addrinfo ( struct tcp_pcb * pcb , int local , ip_addr_t * 
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`tcp_tcp_get_tcp_addrinfo`](../net.lm2#L19495):**
 
 ```lm2
-net\lwip\tcp_tcp_get_tcp_addrinfo(pcb := input_pcb; local := input_local; addr := input_addr; port := input_port)
+net\lwip\tcp_tcp_get_tcp_addrinfo(input_pcb input_local input_addr input_port)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13663,12 +13657,12 @@ net\lwip\tcp_tcp_get_tcp_addrinfo(pcb := input_pcb; local := input_local; addr :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | Блок управления протоколом для соединения TCP, для которого необходимо поставить данные в очередь. |
-| `dataptr` | `const void *` | pointer на данные, которые необходимо поставить в очередь для отправки. |
-| `len` | `u16_t` | Длина данных в byte |
-| `apiflags` | `u8_t` | комбинация следующих flag: - Данные TCP_WRITE_FLAG_COPY (0x01) будут скопированы в memory, принадлежащую stack. - TCP_WRITE_FLAG_MORE (0x02) для соединения TCP, flag PSH не будет установлен в последнем отправленном сегменте, |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | Блок управления протоколом для соединения TCP, для которого необходимо поставить данные в очередь. |
+| `dataptr` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | pointer на данные, которые необходимо поставить в очередь для отправки. |
+| `len` | `c.u16_t` | Длина данных в byte |
+| `apiflags` | `c.u8_t` | комбинация следующих flag: - Данные TCP_WRITE_FLAG_COPY (0x01) будут скопированы в memory, принадлежащую stack. - TCP_WRITE_FLAG_MORE (0x02) для соединения TCP, flag PSH не будет установлен в последнем отправленном сегменте, |
 
 ```c
 err_t tcp_write ( struct tcp_pcb * pcb , const void * dataptr , u16_t len , u8_t apiflags )
@@ -13676,10 +13670,10 @@ err_t tcp_write ( struct tcp_pcb * pcb , const void * dataptr , u16_t len , u8_t
 
 **Результат:** ERR_OK, если поставлен в очередь, другой err_t при ошибке
 
-**Форма вызова:**
+**Форма вызова [`tcp_write`](../net.lm2#L19311):**
 
 ```lm2
-net\lwip\tcp_write(pcb := input_pcb; dataptr := input_dataptr; len := input_len; apiflags := input_apiflags)
+net\lwip\tcp_write(input_pcb input_dataptr input_len input_apiflags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13692,10 +13686,10 @@ net\lwip\tcp_write(pcb := input_pcb; dataptr := input_dataptr; len := input_len;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `function` | `tcpip_callback_fn` | Параметр исходного C-объявления. |
-| `ctx` | `void *` | Параметр исходного C-объявления. |
+| `function` | `c.tcpip_callback_fn` | — |
+| `ctx` | `@` | — |
 
 ```c
 err_t tcpip_callback ( tcpip_callback_fn function , void * ctx )
@@ -13703,10 +13697,10 @@ err_t tcpip_callback ( tcpip_callback_fn function , void * ctx )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`tcpip_callback`](../net.lm2#L19882):**
 
 ```lm2
-net\lwip\tcpip_callback(function := input_function; ctx := input_ctx)
+net\lwip\tcpip_callback(input_function input_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13721,10 +13715,10 @@ net\lwip\tcpip_callback(function := input_function; ctx := input_ctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `function` | `tcpip_callback_fn` | Параметр исходного C-объявления. |
-| `ctx` | `void *` | Параметр исходного C-объявления. |
+| `function` | `c.tcpip_callback_fn` | — |
+| `ctx` | `@` | — |
 
 ```c
 err_t tcpip_callback_wait ( tcpip_callback_fn function , void * ctx )
@@ -13732,10 +13726,10 @@ err_t tcpip_callback_wait ( tcpip_callback_fn function , void * ctx )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`tcpip_callback_wait`](../net.lm2#L19888):**
 
 ```lm2
-net\lwip\tcpip_callback_wait(function := input_function; ctx := input_ctx)
+net\lwip\tcpip_callback_wait(input_function input_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13750,9 +13744,9 @@ net\lwip\tcpip_callback_wait(function := input_function; ctx := input_ctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `msg` | `struct tcpip_callback_msg *` | Параметр исходного C-объявления. |
+| `msg` | `c.lmx_control_extra_lwip_struct_tcpip_callback_msg_652e3c8110` | — |
 
 ```c
 void tcpip_callbackmsg_delete ( struct tcpip_callback_msg * msg )
@@ -13760,10 +13754,10 @@ void tcpip_callbackmsg_delete ( struct tcpip_callback_msg * msg )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`tcpip_callbackmsg_delete`](../net.lm2#L16132):**
 
 ```lm2
-net\lwip\tcpip_callbackmsg_delete(msg := input_msg)
+net\lwip\tcpip_callbackmsg_delete(input_msg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13778,10 +13772,10 @@ net\lwip\tcpip_callbackmsg_delete(msg := input_msg)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `function` | `tcpip_callback_fn` | Параметр исходного C-объявления. |
-| `ctx` | `void *` | Параметр исходного C-объявления. |
+| `function` | `c.tcpip_callback_fn` | — |
+| `ctx` | `@` | — |
 
 ```c
 struct tcpip_callback_msg * tcpip_callbackmsg_new ( tcpip_callback_fn function , void * ctx )
@@ -13789,10 +13783,10 @@ struct tcpip_callback_msg * tcpip_callbackmsg_new ( tcpip_callback_fn function ,
 
 **Native result:** `struct tcpip_callback_msg *`.
 
-**Форма вызова:**
+**Форма вызова [`tcpip_callbackmsg_new`](../net.lm2#L19905):**
 
 ```lm2
-net\lwip\tcpip_callbackmsg_new(function := input_function; ctx := input_ctx)
+net\lwip\tcpip_callbackmsg_new(input_function input_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13807,9 +13801,9 @@ net\lwip\tcpip_callbackmsg_new(function := input_function; ctx := input_ctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `msg` | `struct tcpip_callback_msg *` | Параметр исходного C-объявления. |
+| `msg` | `c.lmx_control_extra_lwip_struct_tcpip_callback_msg_652e3c8110` | — |
 
 ```c
 err_t tcpip_callbackmsg_trycallback ( struct tcpip_callback_msg * msg )
@@ -13817,10 +13811,10 @@ err_t tcpip_callbackmsg_trycallback ( struct tcpip_callback_msg * msg )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`tcpip_callbackmsg_trycallback`](../net.lm2#L16119):**
 
 ```lm2
-net\lwip\tcpip_callbackmsg_trycallback(msg := input_msg)
+net\lwip\tcpip_callbackmsg_trycallback(input_msg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13835,9 +13829,9 @@ net\lwip\tcpip_callbackmsg_trycallback(msg := input_msg)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `msg` | `struct tcpip_callback_msg *` | Параметр исходного C-объявления. |
+| `msg` | `c.lmx_control_extra_lwip_struct_tcpip_callback_msg_652e3c8110` | — |
 
 ```c
 err_t tcpip_callbackmsg_trycallback_fromisr ( struct tcpip_callback_msg * msg )
@@ -13845,10 +13839,10 @@ err_t tcpip_callbackmsg_trycallback_fromisr ( struct tcpip_callback_msg * msg )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`tcpip_callbackmsg_trycallback_fromisr`](../net.lm2#L16124):**
 
 ```lm2
-net\lwip\tcpip_callbackmsg_trycallback_fromisr(msg := input_msg)
+net\lwip\tcpip_callbackmsg_trycallback_fromisr(input_msg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13863,10 +13857,10 @@ net\lwip\tcpip_callbackmsg_trycallback_fromisr(msg := input_msg)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tcpip_init_done` | `tcpip_init_done_fn` | Параметр исходного C-объявления. |
-| `arg` | `void *` | Параметр исходного C-объявления. |
+| `tcpip_init_done` | `c.tcpip_init_done_fn` | — |
+| `arg` | `@` | — |
 
 ```c
 void tcpip_init ( tcpip_init_done_fn tcpip_init_done , void * arg )
@@ -13874,10 +13868,10 @@ void tcpip_init ( tcpip_init_done_fn tcpip_init_done , void * arg )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`tcpip_init`](../net.lm2#L19916):**
 
 ```lm2
-net\lwip\tcpip_init(tcpip_init_done := input_tcpip_init_done; arg := input_arg)
+net\lwip\tcpip_init(input_tcpip_init_done input_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13892,11 +13886,11 @@ net\lwip\tcpip_init(tcpip_init_done := input_tcpip_init_done; arg := input_arg)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | Параметр исходного C-объявления. |
-| `inp` | `struct netif *` | Параметр исходного C-объявления. |
-| `input_fn` | `netif_input_fn` | Параметр исходного C-объявления. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
+| `inp` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `input_fn` | `c.netif_input_fn` | — |
 
 ```c
 err_t tcpip_inpkt ( struct pbuf * p , struct netif * inp , netif_input_fn input_fn )
@@ -13904,10 +13898,10 @@ err_t tcpip_inpkt ( struct pbuf * p , struct netif * inp , netif_input_fn input_
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`tcpip_inpkt`](../net.lm2#L18451):**
 
 ```lm2
-net\lwip\tcpip_inpkt(p := input_p; inp := input_inp; input_fn := input_input_fn)
+net\lwip\tcpip_inpkt(input_p input_inp input_input_fn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13922,10 +13916,10 @@ net\lwip\tcpip_inpkt(p := input_p; inp := input_inp; input_fn := input_input_fn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | Параметр исходного C-объявления. |
-| `inp` | `struct netif *` | Параметр исходного C-объявления. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
+| `inp` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 err_t tcpip_input ( struct pbuf * p , struct netif * inp )
@@ -13933,10 +13927,10 @@ err_t tcpip_input ( struct pbuf * p , struct netif * inp )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`tcpip_input`](../net.lm2#L18757):**
 
 ```lm2
-net\lwip\tcpip_input(p := input_p; inp := input_inp)
+net\lwip\tcpip_input(input_p input_inp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13959,7 +13953,7 @@ int tcpip_thread_poll_one ( void )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`tcpip_thread_poll_one`](../net.lm2#L20708):**
 
 ```lm2
 net\lwip\tcpip_thread_poll_one()
@@ -13977,11 +13971,11 @@ net\lwip\tcpip_thread_poll_one()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `msecs` | `u32_t` | Параметр исходного C-объявления. |
-| `h` | `sys_timeout_handler` | Параметр исходного C-объявления. |
-| `arg` | `void *` | Параметр исходного C-объявления. |
+| `msecs` | `c.u32_t` | — |
+| `h` | `c.sys_timeout_handler` | — |
+| `arg` | `@` | — |
 
 ```c
 err_t tcpip_timeout ( u32_t msecs , sys_timeout_handler h , void * arg )
@@ -13989,10 +13983,10 @@ err_t tcpip_timeout ( u32_t msecs , sys_timeout_handler h , void * arg )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`tcpip_timeout`](../net.lm2#L19944):**
 
 ```lm2
-net\lwip\tcpip_timeout(msecs := input_msecs; h := input_h; arg := input_arg)
+net\lwip\tcpip_timeout(input_msecs input_h input_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14007,10 +14001,10 @@ net\lwip\tcpip_timeout(msecs := input_msecs; h := input_h; arg := input_arg)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `function` | `tcpip_callback_fn` | Параметр исходного C-объявления. |
-| `ctx` | `void *` | Параметр исходного C-объявления. |
+| `function` | `c.tcpip_callback_fn` | — |
+| `ctx` | `@` | — |
 
 ```c
 err_t tcpip_try_callback ( tcpip_callback_fn function , void * ctx )
@@ -14018,10 +14012,10 @@ err_t tcpip_try_callback ( tcpip_callback_fn function , void * ctx )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`tcpip_try_callback`](../net.lm2#L19894):**
 
 ```lm2
-net\lwip\tcpip_try_callback(function := input_function; ctx := input_ctx)
+net\lwip\tcpip_try_callback(input_function input_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14036,10 +14030,10 @@ net\lwip\tcpip_try_callback(function := input_function; ctx := input_ctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `sys_timeout_handler` | Параметр исходного C-объявления. |
-| `arg` | `void *` | Параметр исходного C-объявления. |
+| `h` | `c.sys_timeout_handler` | — |
+| `arg` | `@` | — |
 
 ```c
 err_t tcpip_untimeout ( sys_timeout_handler h , void * arg )
@@ -14047,10 +14041,10 @@ err_t tcpip_untimeout ( sys_timeout_handler h , void * arg )
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`tcpip_untimeout`](../net.lm2#L19858):**
 
 ```lm2
-net\lwip\tcpip_untimeout(h := input_h; arg := input_arg)
+net\lwip\tcpip_untimeout(input_h input_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14065,11 +14059,11 @@ net\lwip\tcpip_untimeout(h := input_h; arg := input_arg)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct udp_pcb *` | UDP PCB  для привязки к локальному адресу ipaddr и порту. |
-| `ipaddr` | `const ip_addr_t *` | локальный адрес IP для привязки. Используйте IP_ANY_TYPE для привязки ко всем локальным интерфейсам. |
-| `port` | `u16_t` | локальный порт UDP для привязки. Используйте 0 для автоматической привязки к случайному порту между UDP_LOCAL_PORT_RANGE_START и UDP_LOCAL_PORT_RANGE_END.  Ожидается, что ipaddr и порт будут иметь тот же byte order, что и в печатной плате. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | UDP PCB  для привязки к локальному адресу ipaddr и порту. |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | локальный адрес IP для привязки. Используйте IP_ANY_TYPE для привязки ко всем локальным интерфейсам. |
+| `port` | `c.u16_t` | локальный порт UDP для привязки. Используйте 0 для автоматической привязки к случайному порту между UDP_LOCAL_PORT_RANGE_START и UDP_LOCAL_PORT_RANGE_END.  Ожидается, что ipaddr и порт будут иметь тот же byte order, что и в печатной плате. |
 
 ```c
 err_t udp_bind ( struct udp_pcb * pcb , const ip_addr_t * ipaddr , u16_t port )
@@ -14081,10 +14075,10 @@ err_t udp_bind ( struct udp_pcb * pcb , const ip_addr_t * ipaddr , u16_t port )
 
 см.: udp_disconnect()
 
-**Форма вызова:**
+**Форма вызова [`udp_bind`](../net.lm2#L19524):**
 
 ```lm2
-net\lwip\udp_bind(pcb := input_pcb; ipaddr := input_ipaddr; port := input_port)
+net\lwip\udp_bind(input_pcb input_ipaddr input_port)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14097,10 +14091,10 @@ net\lwip\udp_bind(pcb := input_pcb; ipaddr := input_ipaddr; port := input_port)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct udp_pcb *` | UDP PCB быть связанным. |
-| `netif` | `const struct netif *` | netif для привязки платы udp. Может быть NULL. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | UDP PCB быть связанным. |
+| `netif` | `c.lmx_control_extra_lwip_readonly_struct_netif_1ccb58d1c3` | netif для привязки платы udp. Может быть NULL. |
 
 ```c
 void udp_bind_netif ( struct udp_pcb * pcb , const struct netif * netif )
@@ -14110,10 +14104,10 @@ void udp_bind_netif ( struct udp_pcb * pcb , const struct netif * netif )
 
 см.: udp_disconnect()
 
-**Форма вызова:**
+**Форма вызова [`udp_bind_netif`](../net.lm2#L19614):**
 
 ```lm2
-net\lwip\udp_bind_netif(pcb := input_pcb; netif := input_netif)
+net\lwip\udp_bind_netif(input_pcb input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14126,11 +14120,11 @@ net\lwip\udp_bind_netif(pcb := input_pcb; netif := input_netif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct udp_pcb *` | UDP PCB  для подключения по IP-адресу и порту удаленного доступа. |
-| `ipaddr` | `const ip_addr_t *` | удаленный адрес IP для подключения. |
-| `port` | `u16_t` | удаленный порт UDP для подключения. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | UDP PCB  для подключения по IP-адресу и порту удаленного доступа. |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | удаленный адрес IP для подключения. |
+| `port` | `c.u16_t` | удаленный порт UDP для подключения. |
 
 ```c
 err_t udp_connect ( struct udp_pcb * pcb , const ip_addr_t * ipaddr , u16_t port )
@@ -14144,10 +14138,10 @@ err_t udp_connect ( struct udp_pcb * pcb , const ip_addr_t * ipaddr , u16_t port
 
 см.: udp_disconnect()
 
-**Форма вызова:**
+**Форма вызова [`udp_connect`](../net.lm2#L19533):**
 
 ```lm2
-net\lwip\udp_connect(pcb := input_pcb; ipaddr := input_ipaddr; port := input_port)
+net\lwip\udp_connect(input_pcb input_ipaddr input_port)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14160,9 +14154,9 @@ net\lwip\udp_connect(pcb := input_pcb; ipaddr := input_ipaddr; port := input_por
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `udphdr` | `struct udp_hdr *` | pointer на заголовок udp в memory. |
+| `udphdr` | `c.lmx_control_extra_lwip_struct_udp_hdr_9d3e1f66b8` | pointer на заголовок udp в memory. |
 
 ```c
 void udp_debug_print ( struct udp_hdr * udphdr )
@@ -14172,10 +14166,10 @@ void udp_debug_print ( struct udp_hdr * udphdr )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`udp_debug_print`](../net.lm2#L16142):**
 
 ```lm2
-net\lwip\udp_debug_print(udphdr := input_udphdr)
+net\lwip\udp_debug_print(input_udphdr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14188,9 +14182,9 @@ net\lwip\udp_debug_print(udphdr := input_udphdr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct udp_pcb *` | плату udp, которую нужно отключить. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | плату udp, которую нужно отключить. |
 
 ```c
 void udp_disconnect ( struct udp_pcb * pcb )
@@ -14198,10 +14192,10 @@ void udp_disconnect ( struct udp_pcb * pcb )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`udp_disconnect`](../net.lm2#L16162):**
 
 ```lm2
-net\lwip\udp_disconnect(pcb := input_pcb)
+net\lwip\udp_disconnect(input_pcb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14224,7 +14218,7 @@ void udp_init ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`udp_init`](../net.lm2#L20898):**
 
 ```lm2
 net\lwip\udp_init()
@@ -14240,10 +14234,10 @@ net\lwip\udp_init()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct pbuf *` | pbuf для демультиплексирования в payload UDP PCB (p->, указывающую на заголовок UDP) |
-| `inp` | `struct netif *` | сетевой интерфейс, на котором была получена датаграмма. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbuf для демультиплексирования в payload UDP PCB (p->, указывающую на заголовок UDP) |
+| `inp` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс, на котором была получена датаграмма. |
 
 ```c
 void udp_input ( struct pbuf * p , struct netif * inp )
@@ -14257,10 +14251,10 @@ void udp_input ( struct pbuf * p , struct netif * inp )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`udp_input`](../net.lm2#L18796):**
 
 ```lm2
-net\lwip\udp_input(p := input_p; inp := input_inp)
+net\lwip\udp_input(input_p input_inp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14273,10 +14267,10 @@ net\lwip\udp_input(p := input_p; inp := input_inp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `old_addr` | `const ip_addr_t *` | IP адрес нетифа до изменения |
-| `new_addr` | `const ip_addr_t *` | IP адрес нетифа после изменения |
+| `old_addr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | IP адрес нетифа до изменения |
+| `new_addr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | IP адрес нетифа после изменения |
 
 ```c
 void udp_netif_ip_addr_changed ( const ip_addr_t * old_addr , const ip_addr_t * new_addr )
@@ -14286,10 +14280,10 @@ void udp_netif_ip_addr_changed ( const ip_addr_t * old_addr , const ip_addr_t * 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`udp_netif_ip_addr_changed`](../net.lm2#L15493):**
 
 ```lm2
-net\lwip\udp_netif_ip_addr_changed(old_addr := input_old_addr; new_addr := input_new_addr)
+net\lwip\udp_netif_ip_addr_changed(input_old_addr input_new_addr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14312,7 +14306,7 @@ struct udp_pcb * udp_new ( void )
 
 **Native result:** `struct udp_pcb *`.
 
-**Форма вызова:**
+**Форма вызова [`udp_new`](../net.lm2#L20657):**
 
 ```lm2
 net\lwip\udp_new()
@@ -14328,9 +14322,9 @@ net\lwip\udp_new()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `u8_t` | type адреса IP, см. определения `lwip_ip_addr_type`. Если вы хотите прослушивать packet IPv4 и IPv6 (двойной stack), укажите `IPADDR_TYPE_ANY` в качестве argument и привяжите его к `IP_ANY_TYPE`. |
+| `type` | `c.u8_t` | type адреса IP, см. определения `lwip_ip_addr_type`. Если вы хотите прослушивать packet IPv4 и IPv6 (двойной stack), укажите `IPADDR_TYPE_ANY` в качестве argument и привяжите его к `IP_ANY_TYPE`. |
 
 ```c
 struct udp_pcb * udp_new_ip_type ( u8_t type )
@@ -14340,10 +14334,10 @@ struct udp_pcb * udp_new_ip_type ( u8_t type )
 
 см.: udp_remove()
 
-**Форма вызова:**
+**Форма вызова [`udp_new_ip_type`](../net.lm2#L16369):**
 
 ```lm2
-net\lwip\udp_new_ip_type(type := input_type)
+net\lwip\udp_new_ip_type(input_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14356,11 +14350,11 @@ net\lwip\udp_new_ip_type(type := input_type)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct udp_pcb *` | плата, для которой нужно установить callback Recv |
-| `recv` | `udp_recv_fn` | pointer function callback |
-| `recv_arg` | `void *` | дополнительный argument для передачи в callback |
+| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | плата, для которой нужно установить callback Recv |
+| `recv` | `c.udp_recv_fn` | pointer function callback |
+| `recv_arg` | `@` | дополнительный argument для передачи в callback |
 
 ```c
 void udp_recv ( struct udp_pcb * pcb , udp_recv_fn recv , void * recv_arg )
@@ -14368,10 +14362,10 @@ void udp_recv ( struct udp_pcb * pcb , udp_recv_fn recv , void * recv_arg )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`udp_recv`](../net.lm2#L19715):**
 
 ```lm2
-net\lwip\udp_recv(pcb := input_pcb; recv := input_recv; recv_arg := input_recv_arg)
+net\lwip\udp_recv(input_pcb input_recv input_recv_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14384,9 +14378,9 @@ net\lwip\udp_recv(pcb := input_pcb; recv := input_recv; recv_arg := input_recv_a
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct udp_pcb *` | UDP PCB  следует удалить. PCB удаляется из списка UDP PCB, а structure данных освобождается из memory. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | UDP PCB  следует удалить. PCB удаляется из списка UDP PCB, а structure данных освобождается из memory. |
 
 ```c
 void udp_remove ( struct udp_pcb * pcb )
@@ -14396,10 +14390,10 @@ void udp_remove ( struct udp_pcb * pcb )
 
 см.: udp_new()
 
-**Форма вызова:**
+**Форма вызова [`udp_remove`](../net.lm2#L16168):**
 
 ```lm2
-net\lwip\udp_remove(pcb := input_pcb)
+net\lwip\udp_remove(input_pcb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14412,10 +14406,10 @@ net\lwip\udp_remove(pcb := input_pcb)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct udp_pcb *` | UDP PCB  используется для отправки данных. |
-| `p` | `struct pbuf *` | цепочка pbuf для отправки.  datagram будет отправлена ​​на текущие remote_ip и remote_port, хранящиеся на плате. Если плата не привязана к порту, она автоматически будет привязана к произвольному порту. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | UDP PCB  используется для отправки данных. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | цепочка pbuf для отправки.  datagram будет отправлена ​​на текущие remote_ip и remote_port, хранящиеся на плате. Если плата не привязана к порту, она автоматически будет привязана к произвольному порту. |
 
 ```c
 err_t udp_send ( struct udp_pcb * pcb , struct pbuf * p )
@@ -14430,10 +14424,10 @@ err_t udp_send ( struct udp_pcb * pcb , struct pbuf * p )
 
 см.: udp_disconnect() udp_sendto()
 
-**Форма вызова:**
+**Форма вызова [`udp_send`](../net.lm2#L19603):**
 
 ```lm2
-net\lwip\udp_send(pcb := input_pcb; p := input_p)
+net\lwip\udp_send(input_pcb input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14446,12 +14440,12 @@ net\lwip\udp_send(pcb := input_pcb; p := input_p)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct udp_pcb *` | Параметр исходного C-объявления. |
-| `p` | `struct pbuf *` | Параметр исходного C-объявления. |
-| `have_chksum` | `u8_t` | Параметр исходного C-объявления. |
-| `chksum` | `u16_t` | Параметр исходного C-объявления. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | — |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
+| `have_chksum` | `c.u8_t` | — |
+| `chksum` | `c.u16_t` | — |
 
 ```c
 err_t udp_send_chksum ( struct udp_pcb * pcb , struct pbuf * p , u8_t have_chksum , u16_t chksum )
@@ -14459,10 +14453,10 @@ err_t udp_send_chksum ( struct udp_pcb * pcb , struct pbuf * p , u8_t have_chksu
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`udp_send_chksum`](../net.lm2#L19587):**
 
 ```lm2
-net\lwip\udp_send_chksum(pcb := input_pcb; p := input_p; have_chksum := input_have_chksum; chksum := input_chksum)
+net\lwip\udp_send_chksum(input_pcb input_p input_have_chksum input_chksum)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14477,12 +14471,12 @@ net\lwip\udp_send_chksum(pcb := input_pcb; p := input_p; have_chksum := input_ha
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct udp_pcb *` | UDP PCB  используется для отправки данных. |
-| `p` | `struct pbuf *` | цепочка pbuf для отправки. |
-| `dst_ip` | `const ip_addr_t *` | Адрес назначения IP. |
-| `dst_port` | `u16_t` | Порт назначения UDP.  Ожидается, что dst_ip и dst_port будут иметь тот же byte order, что и в печатной плате.  Если у PCB уже есть связь с удаленным адресом, она будет восстановлена после отправки данных. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | UDP PCB  используется для отправки данных. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | цепочка pbuf для отправки. |
+| `dst_ip` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | Адрес назначения IP. |
+| `dst_port` | `c.u16_t` | Порт назначения UDP.  Ожидается, что dst_ip и dst_port будут иметь тот же byte order, что и в печатной плате.  Если у PCB уже есть связь с удаленным адресом, она будет восстановлена после отправки данных. |
 
 ```c
 err_t udp_sendto ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr_t * dst_ip , u16_t dst_port )
@@ -14492,10 +14486,10 @@ err_t udp_sendto ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr_t * ds
 
 см.: udp_disconnect() udp_send()
 
-**Форма вызова:**
+**Форма вызова [`udp_sendto`](../net.lm2#L19571):**
 
 ```lm2
-net\lwip\udp_sendto(pcb := input_pcb; p := input_p; dst_ip := input_dst_ip; dst_port := input_dst_port)
+net\lwip\udp_sendto(input_pcb input_p input_dst_ip input_dst_port)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14508,14 +14502,14 @@ net\lwip\udp_sendto(pcb := input_pcb; p := input_p; dst_ip := input_dst_ip; dst_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct udp_pcb *` | Параметр исходного C-объявления. |
-| `p` | `struct pbuf *` | Параметр исходного C-объявления. |
-| `dst_ip` | `const ip_addr_t *` | Параметр исходного C-объявления. |
-| `dst_port` | `u16_t` | Параметр исходного C-объявления. |
-| `have_chksum` | `u8_t` | Параметр исходного C-объявления. |
-| `chksum` | `u16_t` | Параметр исходного C-объявления. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | — |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
+| `dst_ip` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
+| `dst_port` | `c.u16_t` | — |
+| `have_chksum` | `c.u8_t` | — |
+| `chksum` | `c.u16_t` | — |
 
 ```c
 err_t udp_sendto_chksum ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr_t * dst_ip , u16_t dst_port , u8_t have_chksum , u16_t chksum )
@@ -14523,10 +14517,10 @@ err_t udp_sendto_chksum ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`udp_sendto_chksum`](../net.lm2#L19634):**
 
 ```lm2
-net\lwip\udp_sendto_chksum(pcb := input_pcb; p := input_p; dst_ip := input_dst_ip; dst_port := input_dst_port; have_chksum := input_have_chksum; chksum := input_chksum)
+net\lwip\udp_sendto_chksum(input_pcb input_p input_dst_ip input_dst_port input_have_chksum input_chksum)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14541,13 +14535,13 @@ net\lwip\udp_sendto_chksum(pcb := input_pcb; p := input_p; dst_ip := input_dst_i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct udp_pcb *` | UDP PCB  используется для отправки данных. |
-| `p` | `struct pbuf *` | цепочка pbuf для отправки. |
-| `dst_ip` | `const ip_addr_t *` | Адрес назначения IP. |
-| `dst_port` | `u16_t` | Порт назначения UDP. |
-| `netif` | `struct netif *` | netif, используемый для отправки.  Ожидается, что dst_ip и dst_port будут иметь тот же byte order, что и в печатной плате. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | UDP PCB  используется для отправки данных. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | цепочка pbuf для отправки. |
+| `dst_ip` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | Адрес назначения IP. |
+| `dst_port` | `c.u16_t` | Порт назначения UDP. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | netif, используемый для отправки.  Ожидается, что dst_ip и dst_port будут иметь тот же byte order, что и в печатной плате. |
 
 ```c
 err_t udp_sendto_if ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr_t * dst_ip , u16_t dst_port , struct netif * netif )
@@ -14557,10 +14551,10 @@ err_t udp_sendto_if ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr_t *
 
 см.: udp_disconnect() udp_send()
 
-**Форма вызова:**
+**Форма вызова [`udp_sendto_if`](../net.lm2#L19553):**
 
 ```lm2
-net\lwip\udp_sendto_if(pcb := input_pcb; p := input_p; dst_ip := input_dst_ip; dst_port := input_dst_port; netif := input_netif)
+net\lwip\udp_sendto_if(input_pcb input_p input_dst_ip input_dst_port input_netif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14573,15 +14567,15 @@ net\lwip\udp_sendto_if(pcb := input_pcb; p := input_p; dst_ip := input_dst_ip; d
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct udp_pcb *` | Параметр исходного C-объявления. |
-| `p` | `struct pbuf *` | Параметр исходного C-объявления. |
-| `dst_ip` | `const ip_addr_t *` | Параметр исходного C-объявления. |
-| `dst_port` | `u16_t` | Параметр исходного C-объявления. |
-| `netif` | `struct netif *` | Параметр исходного C-объявления. |
-| `have_chksum` | `u8_t` | Параметр исходного C-объявления. |
-| `chksum` | `u16_t` | Параметр исходного C-объявления. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | — |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
+| `dst_ip` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
+| `dst_port` | `c.u16_t` | — |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `have_chksum` | `c.u8_t` | — |
+| `chksum` | `c.u16_t` | — |
 
 ```c
 err_t udp_sendto_if_chksum ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr_t * dst_ip , u16_t dst_port , struct netif * netif , u8_t have_chksum , u16_t chksum )
@@ -14591,10 +14585,10 @@ err_t udp_sendto_if_chksum ( struct udp_pcb * pcb , struct pbuf * p , const ip_a
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`udp_sendto_if_chksum`](../net.lm2#L19657):**
 
 ```lm2
-net\lwip\udp_sendto_if_chksum(pcb := input_pcb; p := input_p; dst_ip := input_dst_ip; dst_port := input_dst_port; netif := input_netif; have_chksum := input_have_chksum; chksum := input_chksum)
+net\lwip\udp_sendto_if_chksum(input_pcb input_p input_dst_ip input_dst_port input_netif input_have_chksum input_chksum)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14607,14 +14601,14 @@ net\lwip\udp_sendto_if_chksum(pcb := input_pcb; p := input_p; dst_ip := input_ds
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct udp_pcb *` | Параметр исходного C-объявления. |
-| `p` | `struct pbuf *` | Параметр исходного C-объявления. |
-| `dst_ip` | `const ip_addr_t *` | Параметр исходного C-объявления. |
-| `dst_port` | `u16_t` | Параметр исходного C-объявления. |
-| `netif` | `struct netif *` | Параметр исходного C-объявления. |
-| `src_ip` | `const ip_addr_t *` | Параметр исходного C-объявления. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | — |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
+| `dst_ip` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
+| `dst_port` | `c.u16_t` | — |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `src_ip` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
 
 ```c
 err_t udp_sendto_if_src ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr_t * dst_ip , u16_t dst_port , struct netif * netif , const ip_addr_t * src_ip )
@@ -14622,10 +14616,10 @@ err_t udp_sendto_if_src ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`udp_sendto_if_src`](../net.lm2#L19677):**
 
 ```lm2
-net\lwip\udp_sendto_if_src(pcb := input_pcb; p := input_p; dst_ip := input_dst_ip; dst_port := input_dst_port; netif := input_netif; src_ip := input_src_ip)
+net\lwip\udp_sendto_if_src(input_pcb input_p input_dst_ip input_dst_port input_netif input_src_ip)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14640,16 +14634,16 @@ net\lwip\udp_sendto_if_src(pcb := input_pcb; p := input_p; dst_ip := input_dst_i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `struct udp_pcb *` | Параметр исходного C-объявления. |
-| `p` | `struct pbuf *` | Параметр исходного C-объявления. |
-| `dst_ip` | `const ip_addr_t *` | Параметр исходного C-объявления. |
-| `dst_port` | `u16_t` | Параметр исходного C-объявления. |
-| `netif` | `struct netif *` | Параметр исходного C-объявления. |
-| `have_chksum` | `u8_t` | Параметр исходного C-объявления. |
-| `chksum` | `u16_t` | Параметр исходного C-объявления. |
-| `src_ip` | `const ip_addr_t *` | Параметр исходного C-объявления. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | — |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
+| `dst_ip` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
+| `dst_port` | `c.u16_t` | — |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `have_chksum` | `c.u8_t` | — |
+| `chksum` | `c.u16_t` | — |
+| `src_ip` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
 
 ```c
 err_t udp_sendto_if_src_chksum ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr_t * dst_ip , u16_t dst_port , struct netif * netif , u8_t have_chksum , u16_t chksum , const ip_addr_t * src_ip )
@@ -14659,10 +14653,10 @@ err_t udp_sendto_if_src_chksum ( struct udp_pcb * pcb , struct pbuf * p , const 
 
 **Native result:** `err_t`.
 
-**Форма вызова:**
+**Форма вызова [`udp_sendto_if_src_chksum`](../net.lm2#L19702):**
 
 ```lm2
-net\lwip\udp_sendto_if_src_chksum(pcb := input_pcb; p := input_p; dst_ip := input_dst_ip; dst_port := input_dst_port; netif := input_netif; have_chksum := input_have_chksum; chksum := input_chksum; src_ip := input_src_ip)
+net\lwip\udp_sendto_if_src_chksum(input_pcb input_p input_dst_ip input_dst_port input_netif input_have_chksum input_chksum input_src_ip)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

@@ -4,16 +4,18 @@ Pinned source version: `0.8.4`. License: BSD-2-Clause.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_7da40c924800d3bd"></a>
 ## `XXH128`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `XXH_NOESCAPE const void *` | The block of data to be hashed, at least `len` bytes in size. |
+| `data` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | The block of data to be hashed, at least `len` bytes in size. |
 | `len` | `size_t` | The length of `data`, in bytes. |
-| `seed` | `XXH64_hash_t` | The 64-bit seed to alter the hash's output predictably. |
+| `seed` | `c.XXH64_hash_t` | The 64-bit seed to alter the hash's output predictably. |
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH128 ( XXH_NOESCAPE const void * data , size_t len , XXH64_hash_t seed )
@@ -30,10 +32,10 @@ readable, contiguous memory. However, if `len` is `0`, `data` may be
 
 see: `single_shot_example` "Single Shot Example" for an example.
 
-**Call shape:**
+**Call shape [`XXH128`](../hash.lm2#L1186):**
 
 ```lm2
-hash\xxhash_modern\XXH128(data := input_data; len := input_len; seed := input_seed)
+hash\xxhash_modern\XXH128(input_data input_len input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -46,10 +48,10 @@ Source: [xxhash.h:1815](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dst` | `XXH_NOESCAPE XXH128_canonical_t *` | The `XXH128_canonical_t` pointer to be stored to. |
-| `hash` | `XXH128_hash_t` | The `XXH128_hash_t` to be converted. |
+| `dst` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH128_canonical_t_1b52ffc280` | The `XXH128_canonical_t` pointer to be stored to. |
+| `hash` | `c.XXH128_hash_t` | The `XXH128_hash_t` to be converted. |
 
 ```c
 XXH_PUBLIC_API void XXH128_canonicalFromHash ( XXH_NOESCAPE XXH128_canonical_t * dst , XXH128_hash_t hash )
@@ -64,10 +66,10 @@ dst must not be `NULL`.
 pre:
 see: `canonical_representation_example` "Canonical Representation Example"
 
-**Call shape:**
+**Call shape [`XXH128_canonicalFromHash`](../hash.lm2#L892):**
 
 ```lm2
-hash\xxhash_modern\XXH128_canonicalFromHash(dst := input_dst; hash := input_hash)
+hash\xxhash_modern\XXH128_canonicalFromHash(input_dst input_hash)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -80,10 +82,10 @@ Source: [xxhash.h:1601](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `h128_1` | `XXH_NOESCAPE const void *` | Left-hand side value |
-| `h128_2` | `XXH_NOESCAPE const void *` | Right-hand side value |
+| `h128_1` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Left-hand side value |
+| `h128_2` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Right-hand side value |
 
 ```c
 XXH_PUBLIC_API XXH_PUREF int XXH128_cmp ( XXH_NOESCAPE const void * h128_1 , XXH_NOESCAPE const void * h128_2 )
@@ -97,10 +99,10 @@ This comparator is compatible with stdlib's `qsort()`/`bsearch()`.
 =0 if `h128_1` == `h128_2`
 <0 if `h128_1`  < `h128_2`
 
-**Call shape:**
+**Call shape [`XXH128_cmp`](../hash.lm2#L683):**
 
 ```lm2
-hash\xxhash_modern\XXH128_cmp(h128_1 := input_h128_1; h128_2 := input_h128_2)
+hash\xxhash_modern\XXH128_cmp(input_h128_1 input_h128_2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -113,9 +115,9 @@ Source: [xxhash.h:1582](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `XXH_NOESCAPE const XXH128_canonical_t *` | The `XXH128_canonical_t` to convert. |
+| `src` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_XXH128_canonical_t_e5ecab91e8` | The `XXH128_canonical_t` to convert. |
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH128_hashFromCanonical ( XXH_NOESCAPE const XXH128_canonical_t * src )
@@ -130,10 +132,10 @@ src must not be `NULL`.
 pre:
 see: `canonical_representation_example` "Canonical Representation Example"
 
-**Call shape:**
+**Call shape [`XXH128_hashFromCanonical`](../hash.lm2#L622):**
 
 ```lm2
-hash\xxhash_modern\XXH128_hashFromCanonical(src := input_src)
+hash\xxhash_modern\XXH128_hashFromCanonical(input_src)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -146,10 +148,10 @@ Source: [xxhash.h:1613](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `h1` | `XXH128_hash_t` | The 128-bit hash value. |
-| `h2` | `XXH128_hash_t` | Another 128-bit hash value. |
+| `h1` | `c.XXH128_hash_t` | The 128-bit hash value. |
+| `h2` | `c.XXH128_hash_t` | Another 128-bit hash value. |
 
 ```c
 XXH_PUBLIC_API XXH_PUREF int XXH128_isEqual ( XXH128_hash_t h1 , XXH128_hash_t h2 )
@@ -160,10 +162,10 @@ Check equality of two XXH128_hash_t values
 **Result:** `1` if `h1` and `h2` are equal.
 `0` if they are not.
 
-**Call shape:**
+**Call shape [`XXH128_isEqual`](../hash.lm2#L591):**
 
 ```lm2
-hash\xxhash_modern\XXH128_isEqual(h1 := input_h1; h2 := input_h2)
+hash\xxhash_modern\XXH128_isEqual(input_h1 input_h2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -176,13 +178,13 @@ Source: [xxhash.h:1571](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `XXH128_hash_t` | Parameter of the source C declaration. |
-| `input_1` | `const xxh_u8 *` | Parameter of the source C declaration. |
-| `input_2` | `const xxh_u8 *` | Parameter of the source C declaration. |
-| `secret` | `const xxh_u8 *` | Parameter of the source C declaration. |
-| `seed` | `XXH64_hash_t` | Parameter of the source C declaration. |
+| `acc` | `c.XXH128_hash_t` | — |
+| `input_1` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `input_2` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `seed` | `c.XXH64_hash_t` | — |
 
 ```c
 XXH_FORCE_INLINE XXH128_hash_t XXH128_mix32B ( XXH128_hash_t acc , const xxh_u8 * input_1 , const xxh_u8 * input_2 , const xxh_u8 * secret , XXH64_hash_t seed )
@@ -192,10 +194,10 @@ A bit slower than XXH3_mix16B, but handles multiply by zero better.
 
 **Native result:** `XXH_FORCE_INLINE XXH128_hash_t`.
 
-**Call shape:**
+**Call shape [`XXH128_mix32B`](../hash.lm2#L859):**
 
 ```lm2
-hash\xxhash_modern\XXH128_mix32B(acc := input_acc; input_1 := input_input_1; input_2 := input_input_2; secret := input_secret; seed := input_seed)
+hash\xxhash_modern\XXH128_mix32B(input_acc input_input_1 input_input_2 input_secret input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -208,11 +210,11 @@ Source: [xxhash.h:7060](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const void *` | The block of data to be hashed, at least `length` bytes in size. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | The block of data to be hashed, at least `length` bytes in size. |
 | `length` | `size_t` | The length of `input`, in bytes. |
-| `seed` | `XXH32_hash_t` | The 32-bit seed to alter the hash's output predictably. |
+| `seed` | `c.XXH32_hash_t` | The 32-bit seed to alter the hash's output predictably. |
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH32_hash_t XXH32 ( const void * input , size_t length , XXH32_hash_t seed )
@@ -229,10 +231,10 @@ readable, contiguous memory. However, if `length` is `0`, `input` may be
 
 see: `single_shot_example` "Single Shot Example" for an example.
 
-**Call shape:**
+**Call shape [`XXH32`](../hash.lm2#L1563):**
 
 ```lm2
-hash\xxhash_modern\XXH32(input := input_input; length := input_length; seed := input_seed)
+hash\xxhash_modern\XXH32(input_input input_length input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -245,10 +247,10 @@ Source: [xxhash.h:628](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dst` | `XXH32_canonical_t *` | The `XXH32_canonical_t` pointer to be stored to. |
-| `hash` | `XXH32_hash_t` | The `XXH32_hash_t` to be converted. |
+| `dst` | `@c.XXH32_canonical_t` | The `XXH32_canonical_t` pointer to be stored to. |
+| `hash` | `c.XXH32_hash_t` | The `XXH32_hash_t` to be converted. |
 
 ```c
 XXH_PUBLIC_API void XXH32_canonicalFromHash ( XXH32_canonical_t * dst , XXH32_hash_t hash )
@@ -263,10 +265,10 @@ dst must not be `NULL`.
 pre:
 see: `canonical_representation_example` "Canonical Representation Example"
 
-**Call shape:**
+**Call shape [`XXH32_canonicalFromHash`](../hash.lm2#L2140):**
 
 ```lm2
-hash\xxhash_modern\XXH32_canonicalFromHash(dst := input_dst; hash := input_hash)
+hash\xxhash_modern\XXH32_canonicalFromHash(input_dst input_hash)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -279,12 +281,12 @@ Source: [xxhash.h:759](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `xxh_u32 * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `input` | `xxh_u8 const * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `align` | `XXH_alignment` | Parameter of the source C declaration. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_xxh_u32_XXH_RESTRICT_7bbe9339e4` | — |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_xxh_u8_readonly_XXH_RESTRICT_525552151e` | — |
+| `len` | `size_t` | — |
+| `align` | `c.XXH_alignment` | — |
 
 ```c
 XXH_FORCE_INLINE const xxh_u8 * XXH32_consumeLong ( xxh_u32 * XXH_RESTRICT acc , xxh_u8 const * XXH_RESTRICT input , size_t len , XXH_alignment align )
@@ -294,10 +296,10 @@ Consumes a block of data for XXH32().
 
 **Result:** the end input pointer.
 
-**Call shape:**
+**Call shape [`XXH32_consumeLong`](../hash.lm2#L1970):**
 
 ```lm2
-hash\xxhash_modern\XXH32_consumeLong(acc := input_acc; input := input_input; len := input_len; align := input_align)
+hash\xxhash_modern\XXH32_consumeLong(input_acc input_input input_len input_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -310,10 +312,10 @@ Source: [xxhash.h:3030](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dst_state` | `XXH32_state_t *` | The state to copy to. |
-| `src_state` | `const XXH32_state_t *` | The state to copy from. |
+| `dst_state` | `@c.XXH32_state_t` | The state to copy to. |
+| `src_state` | `c.lmx_text_hash_extra_xxhash_modern_readonly_XXH32_state_t_6c4eefc4cf` | The state to copy from. |
 
 ```c
 XXH_PUBLIC_API void XXH32_copyState ( XXH32_state_t * dst_state , const XXH32_state_t * src_state )
@@ -327,10 +329,10 @@ dst_state and `src_state` must not be `NULL` and must not overlap.
 
 pre:
 
-**Call shape:**
+**Call shape [`XXH32_copyState`](../hash.lm2#L2182):**
 
 ```lm2
-hash\xxhash_modern\XXH32_copyState(dst_state := input_dst_state; src_state := input_src_state)
+hash\xxhash_modern\XXH32_copyState(input_dst_state input_src_state)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -358,7 +360,7 @@ note: Must be freed with XXH32_freeState().
 
 see: `streaming_example` "Streaming Example"
 
-**Call shape:**
+**Call shape [`XXH32_createState`](../hash.lm2#L2240):**
 
 ```lm2
 hash\xxhash_modern\XXH32_createState()
@@ -374,9 +376,9 @@ Source: [xxhash.h:656](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `const XXH32_state_t *` | The state struct to calculate the hash from. |
+| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_readonly_XXH32_state_t_6c4eefc4cf` | The state struct to calculate the hash from. |
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH32_hash_t XXH32_digest ( const XXH32_state_t * statePtr )
@@ -395,10 +397,10 @@ digest, and update again.
 
 see: `streaming_example` "Streaming Example"
 
-**Call shape:**
+**Call shape [`XXH32_digest`](../hash.lm2#L707):**
 
 ```lm2
-hash\xxhash_modern\XXH32_digest(statePtr := input_statePtr)
+hash\xxhash_modern\XXH32_digest(input_statePtr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -411,12 +413,12 @@ Source: [xxhash.h:731](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const xxh_u8 *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `seed` | `xxh_u32` | Parameter of the source C declaration. |
-| `align` | `XXH_alignment` | Parameter of the source C declaration. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `len` | `size_t` | — |
+| `seed` | `c.xxh_u32` | — |
+| `align` | `c.XXH_alignment` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF xxh_u32 XXH32_endian_align ( const xxh_u8 * input , size_t len , xxh_u32 seed , XXH_alignment align )
@@ -424,10 +426,10 @@ XXH_FORCE_INLINE XXH_PUREF xxh_u32 XXH32_endian_align ( const xxh_u8 * input , s
 
 **Native result:** `XXH_FORCE_INLINE XXH_PUREF xxh_u32`.
 
-**Call shape:**
+**Call shape [`XXH32_endian_align`](../hash.lm2#L1681):**
 
 ```lm2
-hash\xxhash_modern\XXH32_endian_align(input := input_input; len := input_len; seed := input_seed; align := input_align)
+hash\xxhash_modern\XXH32_endian_align(input_input input_len input_seed input_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -442,9 +444,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `XXH32_state_t *` | A pointer to an `XXH32_state_t` allocated with `XXH32_createState`(). |
+| `statePtr` | `@c.XXH32_state_t` | A pointer to an `XXH32_state_t` allocated with `XXH32_createState`(). |
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH32_freeState ( XXH32_state_t * statePtr )
@@ -458,10 +460,10 @@ note: `statePtr` must be allocated with XXH32_createState().
 
 see: `streaming_example` "Streaming Example"
 
-**Call shape:**
+**Call shape [`XXH32_freeState`](../hash.lm2#L2270):**
 
 ```lm2
-hash\xxhash_modern\XXH32_freeState(statePtr := input_statePtr)
+hash\xxhash_modern\XXH32_freeState(input_statePtr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -474,9 +476,9 @@ Source: [xxhash.h:667](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const XXH32_canonical_t *` | The `XXH32_canonical_t` to convert. |
+| `src` | `c.lmx_text_hash_extra_xxhash_modern_readonly_XXH32_canonical_t_eb204a1660` | The `XXH32_canonical_t` to convert. |
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH32_hash_t XXH32_hashFromCanonical ( const XXH32_canonical_t * src )
@@ -491,10 +493,10 @@ src must not be `NULL`.
 pre:
 see: `canonical_representation_example` "Canonical Representation Example"
 
-**Call shape:**
+**Call shape [`XXH32_hashFromCanonical`](../hash.lm2#L695):**
 
 ```lm2
-hash\xxhash_modern\XXH32_hashFromCanonical(src := input_src)
+hash\xxhash_modern\XXH32_hashFromCanonical(input_src)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -507,10 +509,10 @@ Source: [xxhash.h:772](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `xxh_u32 *` | Parameter of the source C declaration. |
-| `seed` | `xxh_u32` | Parameter of the source C declaration. |
+| `acc` | `@c.xxh_u32` | — |
+| `seed` | `c.xxh_u32` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH32_initAccs ( xxh_u32 * acc , xxh_u32 seed )
@@ -520,10 +522,10 @@ Sets up the initial accumulator state for XXH32().
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Call shape:**
+**Call shape [`XXH32_initAccs`](../hash.lm2#L2207):**
 
 ```lm2
-hash\xxhash_modern\XXH32_initAccs(acc := input_acc; seed := input_seed)
+hash\xxhash_modern\XXH32_initAccs(input_acc input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -536,9 +538,9 @@ Source: [xxhash.h:3016](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `const xxh_u32 *` | Parameter of the source C declaration. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u32_a178787333` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF xxh_u32 XXH32_mergeAccs ( const xxh_u32 * acc )
@@ -548,10 +550,10 @@ Merges the accumulator lanes together for XXH32()
 
 **Native result:** `XXH_FORCE_INLINE XXH_PUREF xxh_u32`.
 
-**Call shape:**
+**Call shape [`XXH32_mergeAccs`](../hash.lm2#L759):**
 
 ```lm2
-hash\xxhash_modern\XXH32_mergeAccs(acc := input_acc)
+hash\xxhash_modern\XXH32_mergeAccs(input_acc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -564,10 +566,10 @@ Source: [xxhash.h:3059](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `XXH32_state_t *` | The state struct to reset. |
-| `seed` | `XXH32_hash_t` | The 32-bit seed to alter the hash result predictably. |
+| `statePtr` | `@c.XXH32_state_t` | The state struct to reset. |
+| `seed` | `c.XXH32_hash_t` | The 32-bit seed to alter the hash result predictably. |
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH32_reset ( XXH32_state_t * statePtr , XXH32_hash_t seed )
@@ -585,10 +587,10 @@ note: This function resets and seeds a state. Call it before `XXH32_update`().
 
 see: `streaming_example` "Streaming Example"
 
-**Call shape:**
+**Call shape [`XXH32_reset`](../hash.lm2#L2154):**
 
 ```lm2
-hash\xxhash_modern\XXH32_reset(statePtr := input_statePtr; seed := input_seed)
+hash\xxhash_modern\XXH32_reset(input_statePtr input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -601,10 +603,10 @@ Source: [xxhash.h:690](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `XXH32_state_t *` | The state struct to update. |
-| `input` | `const void *` | The block of data to be hashed, at least `length` bytes in size. |
+| `statePtr` | `@c.XXH32_state_t` | The state struct to update. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | The block of data to be hashed, at least `length` bytes in size. |
 | `length` | `size_t` | The length of `input`, in bytes. |
 
 ```c
@@ -628,10 +630,10 @@ note: Call this to incrementally consume blocks of data.
 
 see: `streaming_example` "Streaming Example"
 
-**Call shape:**
+**Call shape [`XXH32_update`](../hash.lm2#L2170):**
 
 ```lm2
-hash\xxhash_modern\XXH32_update(statePtr := input_statePtr; input := input_input; length := input_length)
+hash\xxhash_modern\XXH32_update(input_statePtr input_input input_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -644,9 +646,9 @@ Source: [xxhash.h:708](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `XXH_NOESCAPE const void *` | The block of data to be hashed, at least `length` bytes in size. |
+| `data` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | The block of data to be hashed, at least `length` bytes in size. |
 | `len` | `size_t` | The length of `data`, in bytes. |
 
 ```c
@@ -667,10 +669,10 @@ defaults.
 see: XXH3_128bits_withSeed(), XXH3_128bits_withSecret(): other seeding variants
 see: `single_shot_example` "Single Shot Example" for an example.
 
-**Call shape:**
+**Call shape [`XXH3_128bits`](../hash.lm2#L1235):**
 
 ```lm2
-hash\xxhash_modern\XXH3_128bits(data := input_data; len := input_len)
+hash\xxhash_modern\XXH3_128bits(input_data input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -683,9 +685,9 @@ Source: [xxhash.h:1380](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `XXH_NOESCAPE const XXH3_state_t *` | The state struct to calculate the hash from. |
+| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_XXH3_state_t_e8b68b75df` | The state struct to calculate the hash from. |
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH3_128bits_digest ( XXH_NOESCAPE const XXH3_state_t * statePtr )
@@ -702,10 +704,10 @@ note:
 Calling XXH3_128bits_digest() will not affect `statePtr`, so you can update,
 digest, and update again.
 
-**Call shape:**
+**Call shape [`XXH3_128bits_digest`](../hash.lm2#L634):**
 
 ```lm2
-hash\xxhash_modern\XXH3_128bits_digest(statePtr := input_statePtr)
+hash\xxhash_modern\XXH3_128bits_digest(input_statePtr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -718,14 +720,14 @@ Source: [xxhash.h:1549](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const void *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `seed64` | `XXH64_hash_t` | Parameter of the source C declaration. |
-| `secret` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `secretLen` | `size_t` | Parameter of the source C declaration. |
-| `f_hl128` | `XXH3_hashLong128_f` | Parameter of the source C declaration. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | — |
+| `len` | `size_t` | — |
+| `seed64` | `c.XXH64_hash_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `secretLen` | `size_t` | — |
+| `f_hl128` | `c.XXH3_hashLong128_f` | — |
 
 ```c
 XXH_FORCE_INLINE XXH128_hash_t XXH3_128bits_internal ( const void * input , size_t len , XXH64_hash_t seed64 , const void * XXH_RESTRICT secret , size_t secretLen , XXH3_hashLong128_f f_hl128 )
@@ -733,10 +735,10 @@ XXH_FORCE_INLINE XXH128_hash_t XXH3_128bits_internal ( const void * input , size
 
 **Native result:** `XXH_FORCE_INLINE XXH128_hash_t`.
 
-**Call shape:**
+**Call shape [`XXH3_128bits_internal`](../hash.lm2#L1547):**
 
 ```lm2
-hash\xxhash_modern\XXH3_128bits_internal(input := input_input; len := input_len; seed64 := input_seed64; secret := input_secret; secretLen := input_secretLen; f_hl128 := input_f_hl128)
+hash\xxhash_modern\XXH3_128bits_internal(input_input input_len input_seed64 input_secret input_secretLen input_f_hl128)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -751,9 +753,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `XXH_NOESCAPE XXH3_state_t *` | The state struct to reset. |
+| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | The state struct to reset. |
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH3_128bits_reset ( XXH_NOESCAPE XXH3_state_t * statePtr )
@@ -774,10 +776,10 @@ note:
 
 see: `streaming_example` "Streaming Example"
 
-**Call shape:**
+**Call shape [`XXH3_128bits_reset`](../hash.lm2#L603):**
 
 ```lm2
-hash\xxhash_modern\XXH3_128bits_reset(statePtr := input_statePtr)
+hash\xxhash_modern\XXH3_128bits_reset(input_statePtr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -790,10 +792,10 @@ Source: [xxhash.h:1462](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `XXH_NOESCAPE XXH3_state_t *` | The state struct to reset. |
-| `secret` | `XXH_NOESCAPE const void *` | The secret data. |
+| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | The state struct to reset. |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | The secret data. |
 | `secretSize` | `size_t` | The length of `secret`, in bytes. |
 
 ```c
@@ -817,10 +819,10 @@ consider employing `XXH3_generateSecret()` instead (see below).
 pre:
 see: `streaming_example` "Streaming Example"
 
-**Call shape:**
+**Call shape [`XXH3_128bits_reset_withSecret`](../hash.lm2#L998):**
 
 ```lm2
-hash\xxhash_modern\XXH3_128bits_reset_withSecret(statePtr := input_statePtr; secret := input_secret; secretSize := input_secretSize)
+hash\xxhash_modern\XXH3_128bits_reset_withSecret(input_statePtr input_secret input_secretSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -833,12 +835,12 @@ Source: [xxhash.h:1502](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `XXH_NOESCAPE XXH3_state_t *` | A pointer to an `XXH3_state_t` allocated with `XXH3_createState`(). |
-| `secret` | `XXH_NOESCAPE const void *` | The secret data. |
+| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | A pointer to an `XXH3_state_t` allocated with `XXH3_createState`(). |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | The secret data. |
 | `secretSize` | `size_t` | The length of `secret`, in bytes. |
-| `seed64` | `XXH64_hash_t` | The 64-bit seed to alter the hash result predictably. |
+| `seed64` | `c.XXH64_hash_t` | The 64-bit seed to alter the hash result predictably. |
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH3_128bits_reset_withSecretandSeed ( XXH_NOESCAPE XXH3_state_t * statePtr , XXH_NOESCAPE const void * secret , size_t secretSize , XXH64_hash_t seed64 )
@@ -859,10 +861,10 @@ As stated in the contract, the correct hash result must be
 the same as XXH3_128bits_withSeed() when `length` <= XXH3_MIDSIZE_MAX.
 Results generated by this older version are wrong, hence not comparable.
 
-**Call shape:**
+**Call shape [`XXH3_128bits_reset_withSecretandSeed`](../hash.lm2#L922):**
 
 ```lm2
-hash\xxhash_modern\XXH3_128bits_reset_withSecretandSeed(statePtr := input_statePtr; secret := input_secret; secretSize := input_secretSize; seed64 := input_seed64)
+hash\xxhash_modern\XXH3_128bits_reset_withSecretandSeed(input_statePtr input_secret input_secretSize input_seed64)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -875,10 +877,10 @@ Source: [xxhash.h:2019](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `XXH_NOESCAPE XXH3_state_t *` | The state struct to reset. |
-| `seed` | `XXH64_hash_t` | The 64-bit seed to alter the hash result predictably. |
+| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | The state struct to reset. |
+| `seed` | `c.XXH64_hash_t` | The 64-bit seed to alter the hash result predictably. |
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH3_128bits_reset_withSeed ( XXH_NOESCAPE XXH3_state_t * statePtr , XXH64_hash_t seed )
@@ -899,10 +901,10 @@ note:
 
 see: `streaming_example` "Streaming Example"
 
-**Call shape:**
+**Call shape [`XXH3_128bits_reset_withSeed`](../hash.lm2#L946):**
 
 ```lm2
-hash\xxhash_modern\XXH3_128bits_reset_withSeed(statePtr := input_statePtr; seed := input_seed)
+hash\xxhash_modern\XXH3_128bits_reset_withSeed(input_statePtr input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -915,10 +917,10 @@ Source: [xxhash.h:1482](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `XXH_NOESCAPE XXH3_state_t *` | The state struct to update. |
-| `input` | `XXH_NOESCAPE const void *` | The block of data to be hashed, at least `length` bytes in size. |
+| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | The state struct to update. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | The block of data to be hashed, at least `length` bytes in size. |
 | `length` | `size_t` | The length of `input`, in bytes. |
 
 ```c
@@ -940,10 +942,10 @@ The memory between `input` and `input` + `length` must be valid,
 readable, contiguous memory. However, if `length` is `0`, `input` may be
 `NULL`. In C++, this also must be *TriviallyCopyable*.
 
-**Call shape:**
+**Call shape [`XXH3_128bits_update`](../hash.lm2#L970):**
 
 ```lm2
-hash\xxhash_modern\XXH3_128bits_update(statePtr := input_statePtr; input := input_input; length := input_length)
+hash\xxhash_modern\XXH3_128bits_update(input_statePtr input_input input_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -956,11 +958,11 @@ Source: [xxhash.h:1526](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `XXH_NOESCAPE const void *` | The block of data to be hashed, at least `len` bytes in size. |
+| `data` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | The block of data to be hashed, at least `len` bytes in size. |
 | `len` | `size_t` | The length of `data`, in bytes. |
-| `secret` | `XXH_NOESCAPE const void *` | The secret data. |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | The secret data. |
 | `secretSize` | `size_t` | The length of `secret`, in bytes. |
 
 ```c
@@ -988,10 +990,10 @@ because, when hashing _small_ inputs, only a portion of the secret is employed.
 
 see: `single_shot_example` "Single Shot Example" for an example.
 
-**Call shape:**
+**Call shape [`XXH3_128bits_withSecret`](../hash.lm2#L1170):**
 
 ```lm2
-hash\xxhash_modern\XXH3_128bits_withSecret(data := input_data; len := input_len; secret := input_secret; secretSize := input_secretSize)
+hash\xxhash_modern\XXH3_128bits_withSecret(input_data input_len input_secret input_secretSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1004,13 +1006,13 @@ Source: [xxhash.h:1419](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `XXH_NOESCAPE const void *` | The memory segment to be hashed, at least `len` bytes in size. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | The memory segment to be hashed, at least `len` bytes in size. |
 | `length` | `size_t` | The length of `data`, in bytes. |
-| `secret` | `XXH_NOESCAPE const void *` | The secret used to alter hash result predictably. |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | The secret used to alter hash result predictably. |
 | `secretSize` | `size_t` | The length of `secret`, in bytes (must be >= XXH3_SECRET_SIZE_MIN) |
-| `seed64` | `XXH64_hash_t` | The 64-bit seed to alter the hash result predictably. |
+| `seed64` | `c.XXH64_hash_t` | The 64-bit seed to alter the hash result predictably. |
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH3_128bits_withSecretandSeed ( XXH_NOESCAPE const void * input , size_t length , XXH_NOESCAPE const void * secret , size_t secretSize , XXH64_hash_t seed64 )
@@ -1023,10 +1025,10 @@ Calculates 128-bit seeded variant of XXH3 hash of `data.`
 
 see: XXH3_64bits_withSecretandSeed(): contract is the same.
 
-**Call shape:**
+**Call shape [`XXH3_128bits_withSecretandSeed`](../hash.lm2#L1126):**
 
 ```lm2
-hash\xxhash_modern\XXH3_128bits_withSecretandSeed(input := input_input; length := input_length; secret := input_secret; secretSize := input_secretSize; seed64 := input_seed64)
+hash\xxhash_modern\XXH3_128bits_withSecretandSeed(input_input input_length input_secret input_secretSize input_seed64)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1039,11 +1041,11 @@ Source: [xxhash.h:1981](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `XXH_NOESCAPE const void *` | The block of data to be hashed, at least `length` bytes in size. |
+| `data` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | The block of data to be hashed, at least `length` bytes in size. |
 | `len` | `size_t` | The length of `data`, in bytes. |
-| `seed` | `XXH64_hash_t` | The 64-bit seed to alter the hash result predictably. |
+| `seed` | `c.XXH64_hash_t` | The 64-bit seed to alter the hash result predictably. |
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH3_128bits_withSeed ( XXH_NOESCAPE const void * data , size_t len , XXH64_hash_t seed )
@@ -1064,10 +1066,10 @@ While this operation is decently fast, note that it's not completely free.
 see: XXH3_128bits(), XXH3_128bits_withSecret(): other seeding variants
 see: `single_shot_example` "Single Shot Example" for an example.
 
-**Call shape:**
+**Call shape [`XXH3_128bits_withSeed`](../hash.lm2#L1195):**
 
 ```lm2
-hash\xxhash_modern\XXH3_128bits_withSeed(data := input_data; len := input_len; seed := input_seed)
+hash\xxhash_modern\XXH3_128bits_withSeed(input_data input_len input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1080,9 +1082,9 @@ Source: [xxhash.h:1399](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `XXH_NOESCAPE const void *` | The block of data to be hashed, at least `length` bytes in size. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | The block of data to be hashed, at least `length` bytes in size. |
 | `length` | `size_t` | The length of `input`, in bytes. |
 
 ```c
@@ -1107,10 +1109,10 @@ see:
 XXH3_64bits_withSeed(), XXH3_64bits_withSecret(): other seeding variants
 see: `single_shot_example` "Single Shot Example" for an example.
 
-**Call shape:**
+**Call shape [`XXH3_64bits`](../hash.lm2#L1248):**
 
 ```lm2
-hash\xxhash_modern\XXH3_64bits(input := input_input; length := input_length)
+hash\xxhash_modern\XXH3_64bits(input_input input_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1123,9 +1125,9 @@ Source: [xxhash.h:1127](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `XXH_NOESCAPE const XXH3_state_t *` | The state struct to calculate the hash from. |
+| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_XXH3_state_t_e8b68b75df` | The state struct to calculate the hash from. |
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH3_64bits_digest ( XXH_NOESCAPE const XXH3_state_t * statePtr )
@@ -1144,10 +1146,10 @@ digest, and update again.
 
 see: `streaming_example` "Streaming Example"
 
-**Call shape:**
+**Call shape [`XXH3_64bits_digest`](../hash.lm2#L645):**
 
 ```lm2
-hash\xxhash_modern\XXH3_64bits_digest(statePtr := input_statePtr)
+hash\xxhash_modern\XXH3_64bits_digest(input_statePtr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1160,14 +1162,14 @@ Source: [xxhash.h:1342](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `seed64` | `XXH64_hash_t` | Parameter of the source C declaration. |
-| `secret` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `secretLen` | `size_t` | Parameter of the source C declaration. |
-| `f_hashLong` | `XXH3_hashLong64_f` | Parameter of the source C declaration. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `len` | `size_t` | — |
+| `seed64` | `c.XXH64_hash_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `secretLen` | `size_t` | — |
+| `f_hashLong` | `c.XXH3_hashLong64_f` | — |
 
 ```c
 XXH_FORCE_INLINE XXH64_hash_t XXH3_64bits_internal ( const void * XXH_RESTRICT input , size_t len , XXH64_hash_t seed64 , const void * XXH_RESTRICT secret , size_t secretLen , XXH3_hashLong64_f f_hashLong )
@@ -1175,10 +1177,10 @@ XXH_FORCE_INLINE XXH64_hash_t XXH3_64bits_internal ( const void * XXH_RESTRICT i
 
 **Native result:** `XXH_FORCE_INLINE XXH64_hash_t`.
 
-**Call shape:**
+**Call shape [`XXH3_64bits_internal`](../hash.lm2#L1305):**
 
 ```lm2
-hash\xxhash_modern\XXH3_64bits_internal(input := input_input; len := input_len; seed64 := input_seed64; secret := input_secret; secretLen := input_secretLen; f_hashLong := input_f_hashLong)
+hash\xxhash_modern\XXH3_64bits_internal(input_input input_len input_seed64 input_secret input_secretLen input_f_hashLong)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1193,9 +1195,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `XXH_NOESCAPE XXH3_state_t *` | The state struct to reset. |
+| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | The state struct to reset. |
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH3_64bits_reset ( XXH_NOESCAPE XXH3_state_t * statePtr )
@@ -1216,10 +1218,10 @@ note:
 
 see: `streaming_example` "Streaming Example"
 
-**Call shape:**
+**Call shape [`XXH3_64bits_reset`](../hash.lm2#L610):**
 
 ```lm2
-hash\xxhash_modern\XXH3_64bits_reset(statePtr := input_statePtr)
+hash\xxhash_modern\XXH3_64bits_reset(input_statePtr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1232,10 +1234,10 @@ Source: [xxhash.h:1250](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `XXH_NOESCAPE XXH3_state_t *` | The state struct to reset. |
-| `secret` | `XXH_NOESCAPE const void *` | The secret data. |
+| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | The state struct to reset. |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | The secret data. |
 | `secretSize` | `size_t` | The length of `secret`, in bytes. |
 
 ```c
@@ -1261,10 +1263,10 @@ consider employing `XXH3_generateSecret()` instead (see below).
 
 see: `streaming_example` "Streaming Example"
 
-**Call shape:**
+**Call shape [`XXH3_64bits_reset_withSecret`](../hash.lm2#L1007):**
 
 ```lm2
-hash\xxhash_modern\XXH3_64bits_reset_withSecret(statePtr := input_statePtr; secret := input_secret; secretSize := input_secretSize)
+hash\xxhash_modern\XXH3_64bits_reset_withSecret(input_statePtr input_secret input_secretSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1277,12 +1279,12 @@ Source: [xxhash.h:1293](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `XXH_NOESCAPE XXH3_state_t *` | A pointer to an `XXH3_state_t` allocated with `XXH3_createState`(). |
-| `secret` | `XXH_NOESCAPE const void *` | The secret data. |
+| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | A pointer to an `XXH3_state_t` allocated with `XXH3_createState`(). |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | The secret data. |
 | `secretSize` | `size_t` | The length of `secret`, in bytes. |
-| `seed64` | `XXH64_hash_t` | The 64-bit seed to alter the hash result predictably. |
+| `seed64` | `c.XXH64_hash_t` | The 64-bit seed to alter the hash result predictably. |
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH3_64bits_reset_withSecretandSeed ( XXH_NOESCAPE XXH3_state_t * statePtr , XXH_NOESCAPE const void * secret , size_t secretSize , XXH64_hash_t seed64 )
@@ -1295,10 +1297,10 @@ Resets an `XXH3_state_t` with secret data to begin a new hash.
 
 see: XXH3_64bits_withSecretandSeed(). Contract is identical.
 
-**Call shape:**
+**Call shape [`XXH3_64bits_reset_withSecretandSeed`](../hash.lm2#L932):**
 
 ```lm2
-hash\xxhash_modern\XXH3_64bits_reset_withSecretandSeed(statePtr := input_statePtr; secret := input_secret; secretSize := input_secretSize; seed64 := input_seed64)
+hash\xxhash_modern\XXH3_64bits_reset_withSecretandSeed(input_statePtr input_secret input_secretSize input_seed64)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1311,10 +1313,10 @@ Source: [xxhash.h:2001](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `XXH_NOESCAPE XXH3_state_t *` | The state struct to reset. |
-| `seed` | `XXH64_hash_t` | The 64-bit seed to alter the hash result predictably. |
+| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | The state struct to reset. |
+| `seed` | `c.XXH64_hash_t` | The 64-bit seed to alter the hash result predictably. |
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH3_64bits_reset_withSeed ( XXH_NOESCAPE XXH3_state_t * statePtr , XXH64_hash_t seed )
@@ -1335,10 +1337,10 @@ note:
 
 see: `streaming_example` "Streaming Example"
 
-**Call shape:**
+**Call shape [`XXH3_64bits_reset_withSeed`](../hash.lm2#L954):**
 
 ```lm2
-hash\xxhash_modern\XXH3_64bits_reset_withSeed(statePtr := input_statePtr; seed := input_seed)
+hash\xxhash_modern\XXH3_64bits_reset_withSeed(input_statePtr input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1351,10 +1353,10 @@ Source: [xxhash.h:1271](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `XXH_NOESCAPE XXH3_state_t *` | The state struct to update. |
-| `input` | `XXH_NOESCAPE const void *` | The block of data to be hashed, at least `length` bytes in size. |
+| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | The state struct to update. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | The block of data to be hashed, at least `length` bytes in size. |
 | `length` | `size_t` | The length of `input`, in bytes. |
 
 ```c
@@ -1378,10 +1380,10 @@ note: Call this to incrementally consume blocks of data.
 
 see: `streaming_example` "Streaming Example"
 
-**Call shape:**
+**Call shape [`XXH3_64bits_update`](../hash.lm2#L979):**
 
 ```lm2
-hash\xxhash_modern\XXH3_64bits_update(statePtr := input_statePtr; input := input_input; length := input_length)
+hash\xxhash_modern\XXH3_64bits_update(input_statePtr input_input input_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1394,11 +1396,11 @@ Source: [xxhash.h:1319](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `XXH_NOESCAPE const void *` | The block of data to be hashed, at least `len` bytes in size. |
+| `data` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | The block of data to be hashed, at least `len` bytes in size. |
 | `len` | `size_t` | The length of `data`, in bytes. |
-| `secret` | `XXH_NOESCAPE const void *` | The secret data. |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | The secret data. |
 | `secretSize` | `size_t` | The length of `secret`, in bytes. |
 
 ```c
@@ -1431,10 +1433,10 @@ because, when hashing _small_ inputs, only a portion of the secret is employed.
 
 see: `single_shot_example` "Single Shot Example" for an example.
 
-**Call shape:**
+**Call shape [`XXH3_64bits_withSecret`](../hash.lm2#L1144):**
 
 ```lm2
-hash\xxhash_modern\XXH3_64bits_withSecret(data := input_data; len := input_len; secret := input_secret; secretSize := input_secretSize)
+hash\xxhash_modern\XXH3_64bits_withSecret(input_data input_len input_secret input_secretSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1447,13 +1449,13 @@ Source: [xxhash.h:1186](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `XXH_NOESCAPE const void *` | The block of data to be hashed, at least `len` bytes in size. |
+| `data` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | The block of data to be hashed, at least `len` bytes in size. |
 | `len` | `size_t` | The length of `data`, in bytes. |
-| `secret` | `XXH_NOESCAPE const void *` | The secret data. |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | The secret data. |
 | `secretSize` | `size_t` | The length of `secret`, in bytes. |
-| `seed` | `XXH64_hash_t` | The 64-bit seed to alter the hash result predictably.  These variants generate hash values using either: - `seed` for "short" keys (< `XXH3_MIDSIZE_MAX` = 240 bytes) - `secret` for "large" keys (>= `XXH3_MIDSIZE_MAX`).  This generally benefits speed, compared to `_withSeed()` or `_withSecret()`. `_withSeed()` has to generate the secret on the fly for "large" keys. It's fast, but can be perceptible for "not so large" keys (< 1 KB). `_withSecret()` has to generate the masks on the fly for "small" keys, which requires more instructions than _withSeed() variants. Therefore, _withSecretandSeed variant combines the best of both worlds.  When `secret` has been generated by XXH3_generateSecret_fromSeed(), this variant produces *exactly* the same results as `_withSeed()` variant, hence offering only a pure speed benefit on "large" input, by skipping the need to regenerate the secret for every large input.  Another usage scenario is to hash the secret to a 64-bit hash value, for example with XXH3_64bits(), which then becomes the seed, and then employ both the seed and the secret in _withSecretandSeed(). On top of speed, an added benefit is that each bit in the secret has a 50% chance to swap each bit in the output, via its impact to the seed.  This is not guaranteed when using the secret directly in "small data" scenarios, because only portions of the secret are employed for small data. |
+| `seed` | `c.XXH64_hash_t` | The 64-bit seed to alter the hash result predictably.  These variants generate hash values using either: - `seed` for "short" keys (< `XXH3_MIDSIZE_MAX` = 240 bytes) - `secret` for "large" keys (>= `XXH3_MIDSIZE_MAX`).  This generally benefits speed, compared to `_withSeed()` or `_withSecret()`. `_withSeed()` has to generate the secret on the fly for "large" keys. It's fast, but can be perceptible for "not so large" keys (< 1 KB). `_withSecret()` has to generate the masks on the fly for "small" keys, which requires more instructions than _withSeed() variants. Therefore, _withSecretandSeed variant combines the best of both worlds.  When `secret` has been generated by XXH3_generateSecret_fromSeed(), this variant produces *exactly* the same results as `_withSeed()` variant, hence offering only a pure speed benefit on "large" input, by skipping the need to regenerate the secret for every large input.  Another usage scenario is to hash the secret to a 64-bit hash value, for example with XXH3_64bits(), which then becomes the seed, and then employ both the seed and the secret in _withSecretandSeed(). On top of speed, an added benefit is that each bit in the secret has a 50% chance to swap each bit in the output, via its impact to the seed.  This is not guaranteed when using the secret directly in "small data" scenarios, because only portions of the secret are employed for small data. |
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH3_64bits_withSecretandSeed ( XXH_NOESCAPE const void * data , size_t len , XXH_NOESCAPE const void * secret , size_t secretSize , XXH64_hash_t seed )
@@ -1463,10 +1465,10 @@ Calculates 64/128-bit seeded variant of XXH3 hash of `data.`
 
 **Native result:** `XXH_PUREF XXH64_hash_t`.
 
-**Call shape:**
+**Call shape [`XXH3_64bits_withSecretandSeed`](../hash.lm2#L1107):**
 
 ```lm2
-hash\xxhash_modern\XXH3_64bits_withSecretandSeed(data := input_data; len := input_len; secret := input_secret; secretSize := input_secretSize; seed := input_seed)
+hash\xxhash_modern\XXH3_64bits_withSecretandSeed(input_data input_len input_secret input_secretSize input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1479,11 +1481,11 @@ Source: [xxhash.h:1942](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `XXH_NOESCAPE const void *` | The block of data to be hashed, at least `length` bytes in size. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | The block of data to be hashed, at least `length` bytes in size. |
 | `length` | `size_t` | The length of `input`, in bytes. |
-| `seed` | `XXH64_hash_t` | The 64-bit seed to alter the hash result predictably. |
+| `seed` | `c.XXH64_hash_t` | The 64-bit seed to alter the hash result predictably. |
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH3_64bits_withSeed ( XXH_NOESCAPE const void * input , size_t length , XXH64_hash_t seed )
@@ -1508,10 +1510,10 @@ While this operation is decently fast, note that it's not completely free.
 
 see: `single_shot_example` "Single Shot Example" for an example.
 
-**Call shape:**
+**Call shape [`XXH3_64bits_withSeed`](../hash.lm2#L1210):**
 
 ```lm2
-hash\xxhash_modern\XXH3_64bits_withSeed(input := input_input; length := input_length; seed := input_seed)
+hash\xxhash_modern\XXH3_64bits_withSeed(input_input input_length input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1524,11 +1526,11 @@ Source: [xxhash.h:1151](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `input` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `secret` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_TARGET_AVX2 void XXH3_accumulate_512_avx2 ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1536,10 +1538,10 @@ XXH_FORCE_INLINE XXH_TARGET_AVX2 void XXH3_accumulate_512_avx2 ( void * XXH_REST
 
 **Native result:** `XXH_FORCE_INLINE XXH_TARGET_AVX2 void`.
 
-**Call shape:**
+**Call shape [`XXH3_accumulate_512_avx2`](../hash.lm2#L1858):**
 
 ```lm2
-hash\xxhash_modern\XXH3_accumulate_512_avx2(acc := input_acc; input := input_input; secret := input_secret)
+hash\xxhash_modern\XXH3_accumulate_512_avx2(input_acc input_input input_secret)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1554,11 +1556,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `input` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `secret` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_TARGET_AVX512 void XXH3_accumulate_512_avx512 ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1566,10 +1568,10 @@ XXH_FORCE_INLINE XXH_TARGET_AVX512 void XXH3_accumulate_512_avx512 ( void * XXH_
 
 **Native result:** `XXH_FORCE_INLINE XXH_TARGET_AVX512 void`.
 
-**Call shape:**
+**Call shape [`XXH3_accumulate_512_avx512`](../hash.lm2#L1871):**
 
 ```lm2
-hash\xxhash_modern\XXH3_accumulate_512_avx512(acc := input_acc; input := input_input; secret := input_secret)
+hash\xxhash_modern\XXH3_accumulate_512_avx512(input_acc input_input input_secret)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1584,11 +1586,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `input` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `secret` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_512_lasx ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1596,10 +1598,10 @@ XXH_FORCE_INLINE void XXH3_accumulate_512_lasx ( void * XXH_RESTRICT acc , const
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Call shape:**
+**Call shape [`XXH3_accumulate_512_lasx`](../hash.lm2#L1896):**
 
 ```lm2
-hash\xxhash_modern\XXH3_accumulate_512_lasx(acc := input_acc; input := input_input; secret := input_secret)
+hash\xxhash_modern\XXH3_accumulate_512_lasx(input_acc input_input input_secret)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1614,11 +1616,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `input` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `secret` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_512_lsx ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1626,10 +1628,10 @@ XXH_FORCE_INLINE void XXH3_accumulate_512_lsx ( void * XXH_RESTRICT acc , const 
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Call shape:**
+**Call shape [`XXH3_accumulate_512_lsx`](../hash.lm2#L1903):**
 
 ```lm2
-hash\xxhash_modern\XXH3_accumulate_512_lsx(acc := input_acc; input := input_input; secret := input_secret)
+hash\xxhash_modern\XXH3_accumulate_512_lsx(input_acc input_input input_secret)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1644,11 +1646,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `input` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `secret` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_512_neon ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1677,10 +1679,10 @@ for the remaining 2 lanes.
 WASM's SIMD128 uses SIMDe's arm_neon.h polyfill because the intrinsics overlap
 nearly perfectly.
 
-**Call shape:**
+**Call shape [`XXH3_accumulate_512_neon`](../hash.lm2#L1911):**
 
 ```lm2
-hash\xxhash_modern\XXH3_accumulate_512_neon(acc := input_acc; input := input_input; secret := input_secret)
+hash\xxhash_modern\XXH3_accumulate_512_neon(input_acc input_input input_secret)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1693,11 +1695,11 @@ Source: [xxhash.h:5366](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `input` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `secret` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_512_rvv ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1705,10 +1707,10 @@ XXH_FORCE_INLINE void XXH3_accumulate_512_rvv ( void * XXH_RESTRICT acc , const 
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Call shape:**
+**Call shape [`XXH3_accumulate_512_rvv`](../hash.lm2#L1918):**
 
 ```lm2
-hash\xxhash_modern\XXH3_accumulate_512_rvv(acc := input_acc; input := input_input; secret := input_secret)
+hash\xxhash_modern\XXH3_accumulate_512_rvv(input_acc input_input input_secret)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1723,11 +1725,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `input` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `secret` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_512_scalar ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1737,10 +1739,10 @@ Processes a 64 byte block of data using the scalar path.
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Call shape:**
+**Call shape [`XXH3_accumulate_512_scalar`](../hash.lm2#L1926):**
 
 ```lm2
-hash\xxhash_modern\XXH3_accumulate_512_scalar(acc := input_acc; input := input_input; secret := input_secret)
+hash\xxhash_modern\XXH3_accumulate_512_scalar(input_acc input_input input_secret)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1753,11 +1755,11 @@ Source: [xxhash.h:6068](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `input` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `secret` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_TARGET_SSE2 void XXH3_accumulate_512_sse2 ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1765,10 +1767,10 @@ XXH_FORCE_INLINE XXH_TARGET_SSE2 void XXH3_accumulate_512_sse2 ( void * XXH_REST
 
 **Native result:** `XXH_FORCE_INLINE XXH_TARGET_SSE2 void`.
 
-**Call shape:**
+**Call shape [`XXH3_accumulate_512_sse2`](../hash.lm2#L1884):**
 
 ```lm2
-hash\xxhash_modern\XXH3_accumulate_512_sse2(acc := input_acc; input := input_input; secret := input_secret)
+hash\xxhash_modern\XXH3_accumulate_512_sse2(input_acc input_input input_secret)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1783,11 +1785,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `input` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `secret` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_512_sve ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1795,10 +1797,10 @@ XXH_FORCE_INLINE void XXH3_accumulate_512_sve ( void * XXH_RESTRICT acc , const 
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Call shape:**
+**Call shape [`XXH3_accumulate_512_sve`](../hash.lm2#L1933):**
 
 ```lm2
-hash\xxhash_modern\XXH3_accumulate_512_sve(acc := input_acc; input := input_input; secret := input_secret)
+hash\xxhash_modern\XXH3_accumulate_512_sve(input_acc input_input input_secret)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1813,11 +1815,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `input` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `secret` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_512_vsx ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1825,10 +1827,10 @@ XXH_FORCE_INLINE void XXH3_accumulate_512_vsx ( void * XXH_RESTRICT acc , const 
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Call shape:**
+**Call shape [`XXH3_accumulate_512_vsx`](../hash.lm2#L1940):**
 
 ```lm2
-hash\xxhash_modern\XXH3_accumulate_512_vsx(acc := input_acc; input := input_input; secret := input_secret)
+hash\xxhash_modern\XXH3_accumulate_512_vsx(input_acc input_input input_secret)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1843,12 +1845,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `xxh_u64 * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `input` | `const xxh_u8 * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `secret` | `const xxh_u8 * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `nbStripes` | `size_t` | Parameter of the source C declaration. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_xxh_u64_XXH_RESTRICT_83034c43be` | — |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `nbStripes` | `size_t` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_sve ( xxh_u64 * XXH_RESTRICT acc , const xxh_u8 * XXH_RESTRICT input , const xxh_u8 * XXH_RESTRICT secret , size_t nbStripes )
@@ -1856,10 +1858,10 @@ XXH_FORCE_INLINE void XXH3_accumulate_sve ( xxh_u64 * XXH_RESTRICT acc , const x
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Call shape:**
+**Call shape [`XXH3_accumulate_sve`](../hash.lm2#L2031):**
 
 ```lm2
-hash\xxhash_modern\XXH3_accumulate_sve(acc := input_acc; input := input_input; secret := input_secret; nbStripes := input_nbStripes)
+hash\xxhash_modern\XXH3_accumulate_sve(input_acc input_input input_secret input_nbStripes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1874,10 +1876,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dst` | `void *` | Parameter of the source C declaration. |
-| `h128` | `XXH128_hash_t` | Parameter of the source C declaration. |
+| `dst` | `@` | — |
+| `h128` | `c.XXH128_hash_t` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_combine16 ( void * dst , XXH128_hash_t h128 )
@@ -1885,10 +1887,10 @@ XXH_FORCE_INLINE void XXH3_combine16 ( void * dst , XXH128_hash_t h128 )
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Call shape:**
+**Call shape [`XXH3_combine16`](../hash.lm2#L2117):**
 
 ```lm2
-hash\xxhash_modern\XXH3_combine16(dst := input_dst; h128 := input_h128)
+hash\xxhash_modern\XXH3_combine16(input_dst input_h128)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1903,17 +1905,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `xxh_u64 * XXH_RESTRICT` | Pointer to the 8 accumulator lanes |
-| `nbStripesSoFarPtr` | `size_t * XXH_RESTRICT` | In/out pointer to the number of leftover stripes in the block* |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_xxh_u64_XXH_RESTRICT_83034c43be` | Pointer to the 8 accumulator lanes |
+| `nbStripesSoFarPtr` | `c.lmx_text_hash_extra_xxhash_modern_size_t_XXH_RESTRICT_863a72fae1` | In/out pointer to the number of leftover stripes in the block* |
 | `nbStripesPerBlock` | `size_t` | Number of stripes in a block |
-| `input` | `const xxh_u8 * XXH_RESTRICT` | Input pointer |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | Input pointer |
 | `nbStripes` | `size_t` | Number of stripes to process |
-| `secret` | `const xxh_u8 * XXH_RESTRICT` | Secret pointer |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | Secret pointer |
 | `secretLimit` | `size_t` | Offset of the last block in `secret` |
-| `f_acc` | `XXH3_f_accumulate` | Pointer to an XXH3_accumulate implementation |
-| `f_scramble` | `XXH3_f_scrambleAcc` | Pointer to an XXH3_scrambleAcc implementation |
+| `f_acc` | `c.XXH3_f_accumulate` | Pointer to an XXH3_accumulate implementation |
+| `f_scramble` | `c.XXH3_f_scrambleAcc` | Pointer to an XXH3_scrambleAcc implementation |
 
 ```c
 XXH_FORCE_INLINE const xxh_u8 * XXH3_consumeStripes ( xxh_u64 * XXH_RESTRICT acc , size_t * XXH_RESTRICT nbStripesSoFarPtr , size_t nbStripesPerBlock , const xxh_u8 * XXH_RESTRICT input , size_t nbStripes , const xxh_u8 * XXH_RESTRICT secret , size_t secretLimit , XXH3_f_accumulate f_acc , XXH3_f_scrambleAcc f_scramble )
@@ -1925,10 +1927,10 @@ Unlike XXH3_hashLong_internal_loop(), this can process data that overlaps a bloc
 
 **Result:** Pointer past the end of `input` after processing
 
-**Call shape:**
+**Call shape [`XXH3_consumeStripes`](../hash.lm2#L2016):**
 
 ```lm2
-hash\xxhash_modern\XXH3_consumeStripes(acc := input_acc; nbStripesSoFarPtr := input_nbStripesSoFarPtr; nbStripesPerBlock := input_nbStripesPerBlock; input := input_input; nbStripes := input_nbStripes; secret := input_secret; secretLimit := input_secretLimit; f_acc := input_f_acc; f_scramble := input_f_scramble)
+hash\xxhash_modern\XXH3_consumeStripes(input_acc input_nbStripesSoFarPtr input_nbStripesPerBlock input_input input_nbStripes input_secret input_secretLimit input_f_acc input_f_scramble)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1941,10 +1943,10 @@ Source: [xxhash.h:6679](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dst_state` | `XXH_NOESCAPE XXH3_state_t *` | The state to copy to. |
-| `src_state` | `XXH_NOESCAPE const XXH3_state_t *` | The state to copy from. |
+| `dst_state` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | The state to copy to. |
+| `src_state` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_XXH3_state_t_e8b68b75df` | The state to copy from. |
 
 ```c
 XXH_PUBLIC_API void XXH3_copyState ( XXH_NOESCAPE XXH3_state_t * dst_state , XXH_NOESCAPE const XXH3_state_t * src_state )
@@ -1958,10 +1960,10 @@ dst_state and `src_state` must not be `NULL` and must not overlap.
 
 pre:
 
-**Call shape:**
+**Call shape [`XXH3_copyState`](../hash.lm2#L904):**
 
 ```lm2
-hash\xxhash_modern\XXH3_copyState(dst_state := input_dst_state; src_state := input_src_state)
+hash\xxhash_modern\XXH3_copyState(input_dst_state input_src_state)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1982,7 +1984,7 @@ XXH_PUBLIC_API XXH_MALLOCF XXH3_state_t * XXH3_createState ( void )
 
 **Native result:** `XXH_MALLOCF XXH3_state_t *`.
 
-**Call shape:**
+**Call shape [`XXH3_createState`](../hash.lm2#L2248):**
 
 ```lm2
 hash\xxhash_modern\XXH3_createState()
@@ -2000,11 +2002,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `XXH64_hash_t *` | Parameter of the source C declaration. |
-| `state` | `const XXH3_state_t *` | Parameter of the source C declaration. |
-| `secret` | `const unsigned char *` | Parameter of the source C declaration. |
+| `acc` | `@c.XXH64_hash_t` | — |
+| `state` | `c.lmx_text_hash_extra_xxhash_modern_readonly_XXH3_state_t_198776a194` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_unsigned_char_96da4e3411` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_digest_long ( XXH64_hash_t * acc , const XXH3_state_t * state , const unsigned char * secret )
@@ -2012,10 +2014,10 @@ XXH_FORCE_INLINE void XXH3_digest_long ( XXH64_hash_t * acc , const XXH3_state_t
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Call shape:**
+**Call shape [`XXH3_digest_long`](../hash.lm2#L2195):**
 
 ```lm2
-hash\xxhash_modern\XXH3_digest_long(acc := input_acc; state := input_state; secret := input_secret)
+hash\xxhash_modern\XXH3_digest_long(input_acc input_state input_secret)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2030,9 +2032,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `XXH3_state_t *` | Parameter of the source C declaration. |
+| `statePtr` | `@c.XXH3_state_t` | A pointer to an `XXH3_state_t` allocated with `XXH3_createState`(). |
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH3_freeState ( XXH3_state_t * statePtr )
@@ -2040,17 +2042,15 @@ XXH_PUBLIC_API XXH_errorcode XXH3_freeState ( XXH3_state_t * statePtr )
 
 **Native result:** `XXH_errorcode`.
 
-**Call shape:**
+**Call shape [`XXH3_freeState`](../hash.lm2#L2280):**
 
 ```lm2
-hash\xxhash_modern\XXH3_freeState(statePtr := input_statePtr)
+hash\xxhash_modern\XXH3_freeState(input_statePtr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [xxhash.h:1238](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1238)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [xxhash.h:1238](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1238) · [xxhash.h:6587](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xxhash/xxhash.h#L6587)
 
 
 <a id="method-capi_8cc758caf46133f6"></a>
@@ -2058,11 +2058,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `secretBuffer` | `XXH_NOESCAPE void *` | A writable buffer for derived high-entropy secret data. |
+| `secretBuffer` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_void_1dd09539a9` | A writable buffer for derived high-entropy secret data. |
 | `secretSize` | `size_t` | Size of secretBuffer, in bytes.  Must be >= XXH3_SECRET_SIZE_MIN. |
-| `customSeed` | `XXH_NOESCAPE const void *` | A user-defined content. |
+| `customSeed` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | A user-defined content. |
 | `customSeedSize` | `size_t` | Size of customSeed, in bytes. |
 
 ```c
@@ -2127,10 +2127,10 @@ Example code:
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape:**
+**Call shape [`XXH3_generateSecret`](../hash.lm2#L1272):**
 
 ```lm2
-hash\xxhash_modern\XXH3_generateSecret(secretBuffer := input_secretBuffer; secretSize := input_secretSize; customSeed := input_customSeed; customSeedSize := input_customSeedSize)
+hash\xxhash_modern\XXH3_generateSecret(input_secretBuffer input_secretSize input_customSeed input_customSeedSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2143,10 +2143,10 @@ Source: [xxhash.h:1837](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `secretBuffer` | `XXH_NOESCAPE void *` | A writable buffer of `XXH3_SECRET_DEFAULT_SIZE` bytes |
-| `seed` | `XXH64_hash_t` | The 64-bit seed to alter the hash result predictably.  The generated secret can be used in combination with `*_withSecret()` and `_withSecretandSeed()` variants.  Example C++ `std::string` hash class: |
+| `secretBuffer` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_void_1dd09539a9` | A writable buffer of `XXH3_SECRET_DEFAULT_SIZE` bytes |
+| `seed` | `c.XXH64_hash_t` | The 64-bit seed to alter the hash result predictably.  The generated secret can be used in combination with `*_withSecret()` and `_withSecretandSeed()` variants.  Example C++ `std::string` hash class: |
 
 ```c
 XXH_PUBLIC_API void XXH3_generateSecret_fromSeed ( XXH_NOESCAPE void * secretBuffer , XXH64_hash_t seed )
@@ -2188,10 +2188,10 @@ Generate the same secret as the _withSeed() variants.
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape:**
+**Call shape [`XXH3_generateSecret_fromSeed`](../hash.lm2#L1285):**
 
 ```lm2
-hash\xxhash_modern\XXH3_generateSecret_fromSeed(secretBuffer := input_secretBuffer; seed := input_seed)
+hash\xxhash_modern\XXH3_generateSecret_fromSeed(input_secretBuffer input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2204,13 +2204,13 @@ Source: [xxhash.h:1897](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `seed64` | `XXH64_hash_t` | Parameter of the source C declaration. |
-| `secret` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `secretLen` | `size_t` | Parameter of the source C declaration. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `len` | `size_t` | — |
+| `seed64` | `c.XXH64_hash_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `secretLen` | `size_t` | — |
 
 ```c
 XXH_NO_INLINE XXH_PUREF XXH128_hash_t XXH3_hashLong_128b_default ( const void * XXH_RESTRICT input , size_t len , XXH64_hash_t seed64 , const void * XXH_RESTRICT secret , size_t secretLen )
@@ -2220,10 +2220,10 @@ It's important for performance that XXH3_hashLong() is not inlined.
 
 **Native result:** `XXH_NO_INLINE XXH_PUREF XXH128_hash_t`.
 
-**Call shape:**
+**Call shape [`XXH3_hashLong_128b_default`](../hash.lm2#L1343):**
 
 ```lm2
-hash\xxhash_modern\XXH3_hashLong_128b_default(input := input_input; len := input_len; seed64 := input_seed64; secret := input_secret; secretLen := input_secretLen)
+hash\xxhash_modern\XXH3_hashLong_128b_default(input_input input_len input_seed64 input_secret input_secretLen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2236,14 +2236,14 @@ Source: [xxhash.h:7204](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `secret` | `const xxh_u8 * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `secretSize` | `size_t` | Parameter of the source C declaration. |
-| `f_acc` | `XXH3_f_accumulate` | Parameter of the source C declaration. |
-| `f_scramble` | `XXH3_f_scrambleAcc` | Parameter of the source C declaration. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `len` | `size_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `secretSize` | `size_t` | — |
+| `f_acc` | `c.XXH3_f_accumulate` | — |
+| `f_scramble` | `c.XXH3_f_scrambleAcc` | — |
 
 ```c
 XXH_FORCE_INLINE XXH128_hash_t XXH3_hashLong_128b_internal ( const void * XXH_RESTRICT input , size_t len , const xxh_u8 * XXH_RESTRICT secret , size_t secretSize , XXH3_f_accumulate f_acc , XXH3_f_scrambleAcc f_scramble )
@@ -2251,10 +2251,10 @@ XXH_FORCE_INLINE XXH128_hash_t XXH3_hashLong_128b_internal ( const void * XXH_RE
 
 **Native result:** `XXH_FORCE_INLINE XXH128_hash_t`.
 
-**Call shape:**
+**Call shape [`XXH3_hashLong_128b_internal`](../hash.lm2#L1443):**
 
 ```lm2
-hash\xxhash_modern\XXH3_hashLong_128b_internal(input := input_input; len := input_len; secret := input_secret; secretSize := input_secretSize; f_acc := input_f_acc; f_scramble := input_f_scramble)
+hash\xxhash_modern\XXH3_hashLong_128b_internal(input_input input_len input_secret input_secretSize input_f_acc input_f_scramble)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2269,13 +2269,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `seed64` | `XXH64_hash_t` | Parameter of the source C declaration. |
-| `secret` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `secretLen` | `size_t` | Parameter of the source C declaration. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `len` | `size_t` | — |
+| `seed64` | `c.XXH64_hash_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `secretLen` | `size_t` | — |
 
 ```c
 XXH3_WITH_SECRET_INLINE XXH128_hash_t XXH3_hashLong_128b_withSecret ( const void * XXH_RESTRICT input , size_t len , XXH64_hash_t seed64 , const void * XXH_RESTRICT secret , size_t secretLen )
@@ -2288,10 +2288,10 @@ breaks -Og, this is XXH_NO_INLINE.
 
 **Native result:** `XXH3_WITH_SECRET_INLINE XXH128_hash_t`.
 
-**Call shape:**
+**Call shape [`XXH3_hashLong_128b_withSecret`](../hash.lm2#L1325):**
 
 ```lm2
-hash\xxhash_modern\XXH3_hashLong_128b_withSecret(input := input_input; len := input_len; seed64 := input_seed64; secret := input_secret; secretLen := input_secretLen)
+hash\xxhash_modern\XXH3_hashLong_128b_withSecret(input_input input_len input_seed64 input_secret input_secretLen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2304,13 +2304,13 @@ Source: [xxhash.h:7217](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const void *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `seed64` | `XXH64_hash_t` | Parameter of the source C declaration. |
-| `secret` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `secretLen` | `size_t` | Parameter of the source C declaration. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | — |
+| `len` | `size_t` | — |
+| `seed64` | `c.XXH64_hash_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `secretLen` | `size_t` | — |
 
 ```c
 XXH_NO_INLINE XXH128_hash_t XXH3_hashLong_128b_withSeed ( const void * input , size_t len , XXH64_hash_t seed64 , const void * XXH_RESTRICT secret , size_t secretLen )
@@ -2320,10 +2320,10 @@ It's important for performance that XXH3_hashLong is not inlined.
 
 **Native result:** `XXH_NO_INLINE XXH128_hash_t`.
 
-**Call shape:**
+**Call shape [`XXH3_hashLong_128b_withSeed`](../hash.lm2#L1505):**
 
 ```lm2
-hash\xxhash_modern\XXH3_hashLong_128b_withSeed(input := input_input; len := input_len; seed64 := input_seed64; secret := input_secret; secretLen := input_secretLen)
+hash\xxhash_modern\XXH3_hashLong_128b_withSeed(input_input input_len input_seed64 input_secret input_secretLen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2336,14 +2336,14 @@ Source: [xxhash.h:7252](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `seed64` | `XXH64_hash_t` | Parameter of the source C declaration. |
-| `f_acc` | `XXH3_f_accumulate` | Parameter of the source C declaration. |
-| `f_scramble` | `XXH3_f_scrambleAcc` | Parameter of the source C declaration. |
-| `f_initSec` | `XXH3_f_initCustomSecret` | Parameter of the source C declaration. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `len` | `size_t` | — |
+| `seed64` | `c.XXH64_hash_t` | — |
+| `f_acc` | `c.XXH3_f_accumulate` | — |
+| `f_scramble` | `c.XXH3_f_scrambleAcc` | — |
+| `f_initSec` | `c.XXH3_f_initCustomSecret` | — |
 
 ```c
 XXH_FORCE_INLINE XXH128_hash_t XXH3_hashLong_128b_withSeed_internal ( const void * XXH_RESTRICT input , size_t len , XXH64_hash_t seed64 , XXH3_f_accumulate f_acc , XXH3_f_scrambleAcc f_scramble , XXH3_f_initCustomSecret f_initSec )
@@ -2351,10 +2351,10 @@ XXH_FORCE_INLINE XXH128_hash_t XXH3_hashLong_128b_withSeed_internal ( const void
 
 **Native result:** `XXH_FORCE_INLINE XXH128_hash_t`.
 
-**Call shape:**
+**Call shape [`XXH3_hashLong_128b_withSeed_internal`](../hash.lm2#L1463):**
 
 ```lm2
-hash\xxhash_modern\XXH3_hashLong_128b_withSeed_internal(input := input_input; len := input_len; seed64 := input_seed64; f_acc := input_f_acc; f_scramble := input_f_scramble; f_initSec := input_f_initSec)
+hash\xxhash_modern\XXH3_hashLong_128b_withSeed_internal(input_input input_len input_seed64 input_f_acc input_f_scramble input_f_initSec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2369,13 +2369,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `seed64` | `XXH64_hash_t` | Parameter of the source C declaration. |
-| `secret` | `const xxh_u8 * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `secretLen` | `size_t` | Parameter of the source C declaration. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `len` | `size_t` | — |
+| `seed64` | `c.XXH64_hash_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `secretLen` | `size_t` | — |
 
 ```c
 XXH_NO_INLINE XXH_PUREF XXH64_hash_t XXH3_hashLong_64b_default ( const void * XXH_RESTRICT input , size_t len , XXH64_hash_t seed64 , const xxh_u8 * XXH_RESTRICT secret , size_t secretLen )
@@ -2385,10 +2385,10 @@ It's preferable for performance that XXH3_hashLong is not inlined, as it results
 
 **Native result:** `XXH_NO_INLINE XXH_PUREF XXH64_hash_t`.
 
-**Call shape:**
+**Call shape [`XXH3_hashLong_64b_default`](../hash.lm2#L1385):**
 
 ```lm2
-hash\xxhash_modern\XXH3_hashLong_64b_default(input := input_input; len := input_len; seed64 := input_seed64; secret := input_secret; secretLen := input_secretLen)
+hash\xxhash_modern\XXH3_hashLong_64b_default(input_input input_len input_seed64 input_secret input_secretLen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2401,14 +2401,14 @@ Source: [xxhash.h:6382](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `secret` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `secretSize` | `size_t` | Parameter of the source C declaration. |
-| `f_acc` | `XXH3_f_accumulate` | Parameter of the source C declaration. |
-| `f_scramble` | `XXH3_f_scrambleAcc` | Parameter of the source C declaration. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `len` | `size_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `secretSize` | `size_t` | — |
+| `f_acc` | `c.XXH3_f_accumulate` | — |
+| `f_scramble` | `c.XXH3_f_scrambleAcc` | — |
 
 ```c
 XXH_FORCE_INLINE XXH64_hash_t XXH3_hashLong_64b_internal ( const void * XXH_RESTRICT input , size_t len , const void * XXH_RESTRICT secret , size_t secretSize , XXH3_f_accumulate f_acc , XXH3_f_scrambleAcc f_scramble )
@@ -2416,10 +2416,10 @@ XXH_FORCE_INLINE XXH64_hash_t XXH3_hashLong_64b_internal ( const void * XXH_REST
 
 **Native result:** `XXH_FORCE_INLINE XXH64_hash_t`.
 
-**Call shape:**
+**Call shape [`XXH3_hashLong_64b_internal`](../hash.lm2#L1423):**
 
 ```lm2
-hash\xxhash_modern\XXH3_hashLong_64b_internal(input := input_input; len := input_len; secret := input_secret; secretSize := input_secretSize; f_acc := input_f_acc; f_scramble := input_f_scramble)
+hash\xxhash_modern\XXH3_hashLong_64b_internal(input_input input_len input_secret input_secretSize input_f_acc input_f_scramble)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2434,13 +2434,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `seed64` | `XXH64_hash_t` | Parameter of the source C declaration. |
-| `secret` | `const xxh_u8 * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `secretLen` | `size_t` | Parameter of the source C declaration. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `len` | `size_t` | — |
+| `seed64` | `c.XXH64_hash_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `secretLen` | `size_t` | — |
 
 ```c
 XXH3_WITH_SECRET_INLINE XXH64_hash_t XXH3_hashLong_64b_withSecret ( const void * XXH_RESTRICT input , size_t len , XXH64_hash_t seed64 , const xxh_u8 * XXH_RESTRICT secret , size_t secretLen )
@@ -2450,10 +2450,10 @@ It's important for performance to transmit secret's size (when it's static) so t
 
 **Native result:** `XXH3_WITH_SECRET_INLINE XXH64_hash_t`.
 
-**Call shape:**
+**Call shape [`XXH3_hashLong_64b_withSecret`](../hash.lm2#L1365):**
 
 ```lm2
-hash\xxhash_modern\XXH3_hashLong_64b_withSecret(input := input_input; len := input_len; seed64 := input_seed64; secret := input_secret; secretLen := input_secretLen)
+hash\xxhash_modern\XXH3_hashLong_64b_withSecret(input_input input_len input_seed64 input_secret input_secretLen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2466,13 +2466,13 @@ Source: [xxhash.h:6367](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `seed` | `XXH64_hash_t` | Parameter of the source C declaration. |
-| `secret` | `const xxh_u8 * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `secretLen` | `size_t` | Parameter of the source C declaration. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `len` | `size_t` | — |
+| `seed` | `c.XXH64_hash_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `secretLen` | `size_t` | — |
 
 ```c
 XXH_NO_INLINE XXH64_hash_t XXH3_hashLong_64b_withSeed ( const void * XXH_RESTRICT input , size_t len , XXH64_hash_t seed , const xxh_u8 * XXH_RESTRICT secret , size_t secretLen )
@@ -2482,10 +2482,10 @@ It's important for performance that XXH3_hashLong is not inlined.
 
 **Native result:** `XXH_NO_INLINE XXH64_hash_t`.
 
-**Call shape:**
+**Call shape [`XXH3_hashLong_64b_withSeed`](../hash.lm2#L1403):**
 
 ```lm2
-hash\xxhash_modern\XXH3_hashLong_64b_withSeed(input := input_input; len := input_len; seed := input_seed; secret := input_secret; secretLen := input_secretLen)
+hash\xxhash_modern\XXH3_hashLong_64b_withSeed(input_input input_len input_seed input_secret input_secretLen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2498,14 +2498,14 @@ Source: [xxhash.h:6427](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const void *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `seed` | `XXH64_hash_t` | Parameter of the source C declaration. |
-| `f_acc` | `XXH3_f_accumulate` | Parameter of the source C declaration. |
-| `f_scramble` | `XXH3_f_scrambleAcc` | Parameter of the source C declaration. |
-| `f_initSec` | `XXH3_f_initCustomSecret` | Parameter of the source C declaration. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | — |
+| `len` | `size_t` | — |
+| `seed` | `c.XXH64_hash_t` | — |
+| `f_acc` | `c.XXH3_f_accumulate` | — |
+| `f_scramble` | `c.XXH3_f_scrambleAcc` | — |
+| `f_initSec` | `c.XXH3_f_initCustomSecret` | — |
 
 ```c
 XXH_FORCE_INLINE XXH64_hash_t XXH3_hashLong_64b_withSeed_internal ( const void * input , size_t len , XXH64_hash_t seed , XXH3_f_accumulate f_acc , XXH3_f_scrambleAcc f_scramble , XXH3_f_initCustomSecret f_initSec )
@@ -2521,10 +2521,10 @@ why (uop cache maybe?), but the difference is large and easily measurable.
 
 **Native result:** `XXH_FORCE_INLINE XXH64_hash_t`.
 
-**Call shape:**
+**Call shape [`XXH3_hashLong_64b_withSeed_internal`](../hash.lm2#L1527):**
 
 ```lm2
-hash\xxhash_modern\XXH3_hashLong_64b_withSeed_internal(input := input_input; len := input_len; seed := input_seed; f_acc := input_f_acc; f_scramble := input_f_scramble; f_initSec := input_f_initSec)
+hash\xxhash_modern\XXH3_hashLong_64b_withSeed_internal(input_input input_len input_seed input_f_acc input_f_scramble input_f_initSec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2537,15 +2537,15 @@ Source: [xxhash.h:6396](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `xxh_u64 * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `input` | `const xxh_u8 * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `secret` | `const xxh_u8 * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `secretSize` | `size_t` | Parameter of the source C declaration. |
-| `f_acc` | `XXH3_f_accumulate` | Parameter of the source C declaration. |
-| `f_scramble` | `XXH3_f_scrambleAcc` | Parameter of the source C declaration. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_xxh_u64_XXH_RESTRICT_83034c43be` | — |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `len` | `size_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `secretSize` | `size_t` | — |
+| `f_acc` | `c.XXH3_f_accumulate` | — |
+| `f_scramble` | `c.XXH3_f_scrambleAcc` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_hashLong_internal_loop ( xxh_u64 * XXH_RESTRICT acc , const xxh_u8 * XXH_RESTRICT input , size_t len , const xxh_u8 * XXH_RESTRICT secret , size_t secretSize , XXH3_f_accumulate f_acc , XXH3_f_scrambleAcc f_scramble )
@@ -2553,10 +2553,10 @@ XXH_FORCE_INLINE void XXH3_hashLong_internal_loop ( xxh_u64 * XXH_RESTRICT acc ,
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Call shape:**
+**Call shape [`XXH3_hashLong_internal_loop`](../hash.lm2#L2052):**
 
 ```lm2
-hash\xxhash_modern\XXH3_hashLong_internal_loop(acc := input_acc; input := input_input; len := input_len; secret := input_secret; secretSize := input_secretSize; f_acc := input_f_acc; f_scramble := input_f_scramble)
+hash\xxhash_modern\XXH3_hashLong_internal_loop(input_acc input_input input_len input_secret input_secretSize input_f_acc input_f_scramble)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2571,10 +2571,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `customSecret` | `void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `seed64` | `xxh_u64` | Parameter of the source C declaration. |
+| `customSecret` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `seed64` | `c.xxh_u64` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_TARGET_AVX2 void XXH3_initCustomSecret_avx2 ( void * XXH_RESTRICT customSecret , xxh_u64 seed64 )
@@ -2582,10 +2582,10 @@ XXH_FORCE_INLINE XXH_TARGET_AVX2 void XXH3_initCustomSecret_avx2 ( void * XXH_RE
 
 **Native result:** `XXH_FORCE_INLINE XXH_TARGET_AVX2 void`.
 
-**Call shape:**
+**Call shape [`XXH3_initCustomSecret_avx2`](../hash.lm2#L1788):**
 
 ```lm2
-hash\xxhash_modern\XXH3_initCustomSecret_avx2(customSecret := input_customSecret; seed64 := input_seed64)
+hash\xxhash_modern\XXH3_initCustomSecret_avx2(input_customSecret input_seed64)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2600,10 +2600,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `customSecret` | `void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `seed64` | `xxh_u64` | Parameter of the source C declaration. |
+| `customSecret` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `seed64` | `c.xxh_u64` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_TARGET_AVX512 void XXH3_initCustomSecret_avx512 ( void * XXH_RESTRICT customSecret , xxh_u64 seed64 )
@@ -2611,10 +2611,10 @@ XXH_FORCE_INLINE XXH_TARGET_AVX512 void XXH3_initCustomSecret_avx512 ( void * XX
 
 **Native result:** `XXH_FORCE_INLINE XXH_TARGET_AVX512 void`.
 
-**Call shape:**
+**Call shape [`XXH3_initCustomSecret_avx512`](../hash.lm2#L1799):**
 
 ```lm2
-hash\xxhash_modern\XXH3_initCustomSecret_avx512(customSecret := input_customSecret; seed64 := input_seed64)
+hash\xxhash_modern\XXH3_initCustomSecret_avx512(input_customSecret input_seed64)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2629,10 +2629,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `customSecret` | `void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `seed64` | `xxh_u64` | Parameter of the source C declaration. |
+| `customSecret` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `seed64` | `c.xxh_u64` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_initCustomSecret_rvv ( void * XXH_RESTRICT customSecret , xxh_u64 seed64 )
@@ -2640,10 +2640,10 @@ XXH_FORCE_INLINE void XXH3_initCustomSecret_rvv ( void * XXH_RESTRICT customSecr
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Call shape:**
+**Call shape [`XXH3_initCustomSecret_rvv`](../hash.lm2#L1809):**
 
 ```lm2
-hash\xxhash_modern\XXH3_initCustomSecret_rvv(customSecret := input_customSecret; seed64 := input_seed64)
+hash\xxhash_modern\XXH3_initCustomSecret_rvv(input_customSecret input_seed64)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2658,10 +2658,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `customSecret` | `void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `seed64` | `xxh_u64` | Parameter of the source C declaration. |
+| `customSecret` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `seed64` | `c.xxh_u64` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_initCustomSecret_scalar ( void * XXH_RESTRICT customSecret , xxh_u64 seed64 )
@@ -2669,10 +2669,10 @@ XXH_FORCE_INLINE void XXH3_initCustomSecret_scalar ( void * XXH_RESTRICT customS
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Call shape:**
+**Call shape [`XXH3_initCustomSecret_scalar`](../hash.lm2#L1815):**
 
 ```lm2
-hash\xxhash_modern\XXH3_initCustomSecret_scalar(customSecret := input_customSecret; seed64 := input_seed64)
+hash\xxhash_modern\XXH3_initCustomSecret_scalar(input_customSecret input_seed64)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2687,10 +2687,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `customSecret` | `void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `seed64` | `xxh_u64` | Parameter of the source C declaration. |
+| `customSecret` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `seed64` | `c.xxh_u64` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_TARGET_SSE2 void XXH3_initCustomSecret_sse2 ( void * XXH_RESTRICT customSecret , xxh_u64 seed64 )
@@ -2698,10 +2698,10 @@ XXH_FORCE_INLINE XXH_TARGET_SSE2 void XXH3_initCustomSecret_sse2 ( void * XXH_RE
 
 **Native result:** `XXH_FORCE_INLINE XXH_TARGET_SSE2 void`.
 
-**Call shape:**
+**Call shape [`XXH3_initCustomSecret_sse2`](../hash.lm2#L1777):**
 
 ```lm2
-hash\xxhash_modern\XXH3_initCustomSecret_sse2(customSecret := input_customSecret; seed64 := input_seed64)
+hash\xxhash_modern\XXH3_initCustomSecret_sse2(input_customSecret input_seed64)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2716,12 +2716,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const xxh_u8 *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `secret` | `const xxh_u8 *` | Parameter of the source C declaration. |
-| `seed` | `XXH64_hash_t` | Parameter of the source C declaration. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `len` | `size_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `seed` | `c.XXH64_hash_t` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t XXH3_len_0to16_128b ( const xxh_u8 * input , size_t len , const xxh_u8 * secret , XXH64_hash_t seed )
@@ -2731,10 +2731,10 @@ Assumption: `secret` size is >= XXH3_SECRET_SIZE_MIN
 
 **Native result:** `XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t`.
 
-**Call shape:**
+**Call shape [`XXH3_len_0to16_128b`](../hash.lm2#L1698):**
 
 ```lm2
-hash\xxhash_modern\XXH3_len_0to16_128b(input := input_input; len := input_len; secret := input_secret; seed := input_seed)
+hash\xxhash_modern\XXH3_len_0to16_128b(input_input input_len input_secret input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2747,12 +2747,12 @@ Source: [xxhash.h:7041](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const xxh_u8 *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `secret` | `const xxh_u8 *` | Parameter of the source C declaration. |
-| `seed` | `XXH64_hash_t` | Parameter of the source C declaration. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `len` | `size_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `seed` | `c.XXH64_hash_t` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t XXH3_len_0to16_64b ( const xxh_u8 * input , size_t len , const xxh_u8 * secret , XXH64_hash_t seed )
@@ -2760,10 +2760,10 @@ XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t XXH3_len_0to16_64b ( const xxh_u8 * inpu
 
 **Native result:** `XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t`.
 
-**Call shape:**
+**Call shape [`XXH3_len_0to16_64b`](../hash.lm2#L1740):**
 
 ```lm2
-hash\xxhash_modern\XXH3_len_0to16_64b(input := input_input; len := input_len; secret := input_secret; seed := input_seed)
+hash\xxhash_modern\XXH3_len_0to16_64b(input_input input_len input_secret input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2778,13 +2778,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const xxh_u8 * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `secret` | `const xxh_u8 * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `secretSize` | `size_t` | Parameter of the source C declaration. |
-| `seed` | `XXH64_hash_t` | Parameter of the source C declaration. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `len` | `size_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `secretSize` | `size_t` | — |
+| `seed` | `c.XXH64_hash_t` | — |
 
 ```c
 XXH_NO_INLINE XXH_PUREF XXH128_hash_t XXH3_len_129to240_128b ( const xxh_u8 * XXH_RESTRICT input , size_t len , const xxh_u8 * XXH_RESTRICT secret , size_t secretSize , XXH64_hash_t seed )
@@ -2792,10 +2792,10 @@ XXH_NO_INLINE XXH_PUREF XXH128_hash_t XXH3_len_129to240_128b ( const xxh_u8 * XX
 
 **Native result:** `XXH_NO_INLINE XXH_PUREF XXH128_hash_t`.
 
-**Call shape:**
+**Call shape [`XXH3_len_129to240_128b`](../hash.lm2#L1638):**
 
 ```lm2
-hash\xxhash_modern\XXH3_len_129to240_128b(input := input_input; len := input_len; secret := input_secret; secretSize := input_secretSize; seed := input_seed)
+hash\xxhash_modern\XXH3_len_129to240_128b(input_input input_len input_secret input_secretSize input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2810,13 +2810,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const xxh_u8 * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `secret` | `const xxh_u8 * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `secretSize` | `size_t` | Parameter of the source C declaration. |
-| `seed` | `XXH64_hash_t` | Parameter of the source C declaration. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `len` | `size_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `secretSize` | `size_t` | — |
+| `seed` | `c.XXH64_hash_t` | — |
 
 ```c
 XXH_NO_INLINE XXH_PUREF XXH64_hash_t XXH3_len_129to240_64b ( const xxh_u8 * XXH_RESTRICT input , size_t len , const xxh_u8 * XXH_RESTRICT secret , size_t secretSize , XXH64_hash_t seed )
@@ -2824,10 +2824,10 @@ XXH_NO_INLINE XXH_PUREF XXH64_hash_t XXH3_len_129to240_64b ( const xxh_u8 * XXH_
 
 **Native result:** `XXH_NO_INLINE XXH_PUREF XXH64_hash_t`.
 
-**Call shape:**
+**Call shape [`XXH3_len_129to240_64b`](../hash.lm2#L1611):**
 
 ```lm2
-hash\xxhash_modern\XXH3_len_129to240_64b(input := input_input; len := input_len; secret := input_secret; secretSize := input_secretSize; seed := input_seed)
+hash\xxhash_modern\XXH3_len_129to240_64b(input_input input_len input_secret input_secretSize input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2842,13 +2842,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const xxh_u8 * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `secret` | `const xxh_u8 * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `secretSize` | `size_t` | Parameter of the source C declaration. |
-| `seed` | `XXH64_hash_t` | Parameter of the source C declaration. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `len` | `size_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `secretSize` | `size_t` | — |
+| `seed` | `c.XXH64_hash_t` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t XXH3_len_17to128_128b ( const xxh_u8 * XXH_RESTRICT input , size_t len , const xxh_u8 * XXH_RESTRICT secret , size_t secretSize , XXH64_hash_t seed )
@@ -2856,10 +2856,10 @@ XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t XXH3_len_17to128_128b ( const xxh_u8 * 
 
 **Native result:** `XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t`.
 
-**Call shape:**
+**Call shape [`XXH3_len_17to128_128b`](../hash.lm2#L1647):**
 
 ```lm2
-hash\xxhash_modern\XXH3_len_17to128_128b(input := input_input; len := input_len; secret := input_secret; secretSize := input_secretSize; seed := input_seed)
+hash\xxhash_modern\XXH3_len_17to128_128b(input_input input_len input_secret input_secretSize input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2874,13 +2874,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const xxh_u8 * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `secret` | `const xxh_u8 * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `secretSize` | `size_t` | Parameter of the source C declaration. |
-| `seed` | `XXH64_hash_t` | Parameter of the source C declaration. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `len` | `size_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `secretSize` | `size_t` | — |
+| `seed` | `c.XXH64_hash_t` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t XXH3_len_17to128_64b ( const xxh_u8 * XXH_RESTRICT input , size_t len , const xxh_u8 * XXH_RESTRICT secret , size_t secretSize , XXH64_hash_t seed )
@@ -2890,10 +2890,10 @@ For mid range keys, XXH3 uses a Mum-hash variant.
 
 **Native result:** `XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t`.
 
-**Call shape:**
+**Call shape [`XXH3_len_17to128_64b`](../hash.lm2#L1621):**
 
 ```lm2
-hash\xxhash_modern\XXH3_len_17to128_64b(input := input_input; len := input_len; secret := input_secret; secretSize := input_secretSize; seed := input_seed)
+hash\xxhash_modern\XXH3_len_17to128_64b(input_input input_len input_secret input_secretSize input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2906,12 +2906,12 @@ Source: [xxhash.h:4838](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const xxh_u8 *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `secret` | `const xxh_u8 *` | Parameter of the source C declaration. |
-| `seed` | `XXH64_hash_t` | Parameter of the source C declaration. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `len` | `size_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `seed` | `c.XXH64_hash_t` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t XXH3_len_1to3_128b ( const xxh_u8 * input , size_t len , const xxh_u8 * secret , XXH64_hash_t seed )
@@ -2933,10 +2933,10 @@ fast for a _128-bit_ hash on 32-bit (it usually clears XXH64).
 
 **Native result:** `XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t`.
 
-**Call shape:**
+**Call shape [`XXH3_len_1to3_128b`](../hash.lm2#L1709):**
 
 ```lm2
-hash\xxhash_modern\XXH3_len_1to3_128b(input := input_input; len := input_len; secret := input_secret; seed := input_seed)
+hash\xxhash_modern\XXH3_len_1to3_128b(input_input input_len input_secret input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2949,12 +2949,12 @@ Source: [xxhash.h:6894](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const xxh_u8 *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `secret` | `const xxh_u8 *` | Parameter of the source C declaration. |
-| `seed` | `XXH64_hash_t` | Parameter of the source C declaration. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `len` | `size_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `seed` | `c.XXH64_hash_t` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t XXH3_len_1to3_64b ( const xxh_u8 * input , size_t len , const xxh_u8 * secret , XXH64_hash_t seed )
@@ -2976,10 +2976,10 @@ This adds an extra layer of strength for custom secrets.
 
 **Native result:** `XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t`.
 
-**Call shape:**
+**Call shape [`XXH3_len_1to3_64b`](../hash.lm2#L1749):**
 
 ```lm2
-hash\xxhash_modern\XXH3_len_1to3_64b(input := input_input; len := input_len; secret := input_secret; seed := input_seed)
+hash\xxhash_modern\XXH3_len_1to3_64b(input_input input_len input_secret input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2992,12 +2992,12 @@ Source: [xxhash.h:4669](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const xxh_u8 *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `secret` | `const xxh_u8 *` | Parameter of the source C declaration. |
-| `seed` | `XXH64_hash_t` | Parameter of the source C declaration. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `len` | `size_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `seed` | `c.XXH64_hash_t` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t XXH3_len_4to8_128b ( const xxh_u8 * input , size_t len , const xxh_u8 * secret , XXH64_hash_t seed )
@@ -3005,10 +3005,10 @@ XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t XXH3_len_4to8_128b ( const xxh_u8 * inp
 
 **Native result:** `XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t`.
 
-**Call shape:**
+**Call shape [`XXH3_len_4to8_128b`](../hash.lm2#L1717):**
 
 ```lm2
-hash\xxhash_modern\XXH3_len_4to8_128b(input := input_input; len := input_len; secret := input_secret; seed := input_seed)
+hash\xxhash_modern\XXH3_len_4to8_128b(input_input input_len input_secret input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3023,12 +3023,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const xxh_u8 *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `secret` | `const xxh_u8 *` | Parameter of the source C declaration. |
-| `seed` | `XXH64_hash_t` | Parameter of the source C declaration. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `len` | `size_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `seed` | `c.XXH64_hash_t` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t XXH3_len_4to8_64b ( const xxh_u8 * input , size_t len , const xxh_u8 * secret , XXH64_hash_t seed )
@@ -3036,10 +3036,10 @@ XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t XXH3_len_4to8_64b ( const xxh_u8 * input
 
 **Native result:** `XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t`.
 
-**Call shape:**
+**Call shape [`XXH3_len_4to8_64b`](../hash.lm2#L1757):**
 
 ```lm2
-hash\xxhash_modern\XXH3_len_4to8_64b(input := input_input; len := input_len; secret := input_secret; seed := input_seed)
+hash\xxhash_modern\XXH3_len_4to8_64b(input_input input_len input_secret input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3054,12 +3054,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const xxh_u8 *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `secret` | `const xxh_u8 *` | Parameter of the source C declaration. |
-| `seed` | `XXH64_hash_t` | Parameter of the source C declaration. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `len` | `size_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `seed` | `c.XXH64_hash_t` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t XXH3_len_9to16_128b ( const xxh_u8 * input , size_t len , const xxh_u8 * secret , XXH64_hash_t seed )
@@ -3067,10 +3067,10 @@ XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t XXH3_len_9to16_128b ( const xxh_u8 * in
 
 **Native result:** `XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t`.
 
-**Call shape:**
+**Call shape [`XXH3_len_9to16_128b`](../hash.lm2#L1725):**
 
 ```lm2
-hash\xxhash_modern\XXH3_len_9to16_128b(input := input_input; len := input_len; secret := input_secret; seed := input_seed)
+hash\xxhash_modern\XXH3_len_9to16_128b(input_input input_len input_secret input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3085,12 +3085,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const xxh_u8 *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `secret` | `const xxh_u8 *` | Parameter of the source C declaration. |
-| `seed` | `XXH64_hash_t` | Parameter of the source C declaration. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `len` | `size_t` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `seed` | `c.XXH64_hash_t` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t XXH3_len_9to16_64b ( const xxh_u8 * input , size_t len , const xxh_u8 * secret , XXH64_hash_t seed )
@@ -3098,10 +3098,10 @@ XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t XXH3_len_9to16_64b ( const xxh_u8 * inpu
 
 **Native result:** `XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t`.
 
-**Call shape:**
+**Call shape [`XXH3_len_9to16_64b`](../hash.lm2#L1765):**
 
 ```lm2
-hash\xxhash_modern\XXH3_len_9to16_64b(input := input_input; len := input_len; secret := input_secret; seed := input_seed)
+hash\xxhash_modern\XXH3_len_9to16_64b(input_input input_len input_secret input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3116,11 +3116,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const xxh_u8 * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `secret` | `const xxh_u8 * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `seed64` | `xxh_u64` | Parameter of the source C declaration. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `seed64` | `c.xxh_u64` | — |
 
 ```c
 XXH_FORCE_INLINE xxh_u64 XXH3_mix16B ( const xxh_u8 * XXH_RESTRICT input , const xxh_u8 * XXH_RESTRICT secret , xxh_u64 seed64 )
@@ -3177,10 +3177,10 @@ use case, use a cryptographic hash or a MAC instead.
 
 **Native result:** `XXH_FORCE_INLINE xxh_u64`.
 
-**Call shape:**
+**Call shape [`XXH3_mix16B`](../hash.lm2#L1593):**
 
 ```lm2
-hash\xxhash_modern\XXH3_mix16B(input := input_input; secret := input_secret; seed64 := input_seed64)
+hash\xxhash_modern\XXH3_mix16B(input_input input_secret input_seed64)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3193,10 +3193,10 @@ Source: [xxhash.h:4751](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `const xxh_u64 * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `secret` | `const xxh_u8 * XXH_RESTRICT` | Parameter of the source C declaration. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u64_XXH_RESTRICT_53363e2673` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
 
 ```c
 XXH_FORCE_INLINE xxh_u64 XXH3_mix2Accs ( const xxh_u64 * XXH_RESTRICT acc , const xxh_u8 * XXH_RESTRICT secret )
@@ -3204,10 +3204,10 @@ XXH_FORCE_INLINE xxh_u64 XXH3_mix2Accs ( const xxh_u64 * XXH_RESTRICT acc , cons
 
 **Native result:** `XXH_FORCE_INLINE xxh_u64`.
 
-**Call shape:**
+**Call shape [`XXH3_mix2Accs`](../hash.lm2#L1575):**
 
 ```lm2
-hash\xxhash_modern\XXH3_mix2Accs(acc := input_acc; secret := input_secret)
+hash\xxhash_modern\XXH3_mix2Accs(input_acc input_secret)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3222,12 +3222,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `input` | `void const * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `secret` | `void const * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `lane` | `size_t` | Parameter of the source C declaration. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_void_readonly_XXH_RESTRICT_0bae068627` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_void_readonly_XXH_RESTRICT_0bae068627` | — |
+| `lane` | `size_t` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_scalarRound ( void * XXH_RESTRICT acc , void const * XXH_RESTRICT input , void const * XXH_RESTRICT secret , size_t lane )
@@ -3240,10 +3240,10 @@ of NEON and scalar.
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Call shape:**
+**Call shape [`XXH3_scalarRound`](../hash.lm2#L1844):**
 
 ```lm2
-hash\xxhash_modern\XXH3_scalarRound(acc := input_acc; input := input_input; secret := input_secret; lane := input_lane)
+hash\xxhash_modern\XXH3_scalarRound(input_acc input_input input_secret input_lane)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3256,11 +3256,11 @@ Source: [xxhash.h:6042](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `secret` | `void const * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `lane` | `size_t` | Parameter of the source C declaration. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_void_readonly_XXH_RESTRICT_0bae068627` | — |
+| `lane` | `size_t` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_scalarScrambleRound ( void * XXH_RESTRICT acc , void const * XXH_RESTRICT secret , size_t lane )
@@ -3268,10 +3268,10 @@ XXH_FORCE_INLINE void XXH3_scalarScrambleRound ( void * XXH_RESTRICT acc , void 
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Call shape:**
+**Call shape [`XXH3_scalarScrambleRound`](../hash.lm2#L1828):**
 
 ```lm2
-hash\xxhash_modern\XXH3_scalarScrambleRound(acc := input_acc; secret := input_secret; lane := input_lane)
+hash\xxhash_modern\XXH3_scalarScrambleRound(input_acc input_secret input_lane)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3286,10 +3286,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `secret` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_TARGET_AVX2 XXH3_ACCUMULATE_TEMPLATE ( avx2 ) XXH_FORCE_INLINE XXH_TARGET_AVX2 void XXH3_scrambleAcc_avx2 ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3297,7 +3297,7 @@ XXH_FORCE_INLINE XXH_TARGET_AVX2 XXH3_ACCUMULATE_TEMPLATE ( avx2 ) XXH_FORCE_INL
 
 **Native result:** `XXH_FORCE_INLINE XXH_TARGET_AVX2 XXH3_ACCUMULATE_TEMPLATE ( avx2 ) XXH_FORCE_INLINE XXH_TARGET_AVX2 void`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `XXH3_scrambleAcc_avx2`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [xxhash.h:5177](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5177)
 
@@ -3309,10 +3309,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `secret` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_TARGET_AVX512 XXH3_ACCUMULATE_TEMPLATE ( avx512 ) XXH_FORCE_INLINE XXH_TARGET_AVX512 void XXH3_scrambleAcc_avx512 ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3339,7 +3339,7 @@ Both XXH3_64bits and XXH3_128bits use this subroutine.
 
 **Native result:** `XXH_FORCE_INLINE XXH_TARGET_AVX512 XXH3_ACCUMULATE_TEMPLATE ( avx512 ) XXH_FORCE_INLINE XXH_TARGET_AVX512 void`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `XXH3_scrambleAcc_avx512`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [xxhash.h:5067](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5067) · [xxhash.h:5089](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5089)
 
@@ -3349,10 +3349,10 @@ Source: [xxhash.h:5067](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `secret` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
 
 ```c
 XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( lasx ) XXH_FORCE_INLINE void XXH3_scrambleAcc_lasx ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3360,7 +3360,7 @@ XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( lasx ) XXH_FORCE_INLINE void XXH3_sc
 
 **Native result:** `XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( lasx ) XXH_FORCE_INLINE void`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `XXH3_scrambleAcc_lasx`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [xxhash.h:5856](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5856)
 
@@ -3372,10 +3372,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `secret` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
 
 ```c
 XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( lsx ) XXH_FORCE_INLINE void XXH3_scrambleAcc_lsx ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3383,7 +3383,7 @@ XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( lsx ) XXH_FORCE_INLINE void XXH3_scr
 
 **Native result:** `XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( lsx ) XXH_FORCE_INLINE void`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `XXH3_scrambleAcc_lsx`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [xxhash.h:5792](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5792)
 
@@ -3395,10 +3395,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `secret` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
 
 ```c
 XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( neon ) XXH_FORCE_INLINE void XXH3_scrambleAcc_neon ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3406,7 +3406,7 @@ XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( neon ) XXH_FORCE_INLINE void XXH3_sc
 
 **Native result:** `XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( neon ) XXH_FORCE_INLINE void`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `XXH3_scrambleAcc_neon`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [xxhash.h:5519](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5519)
 
@@ -3418,10 +3418,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `secret` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
 
 ```c
 XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( rvv ) XXH_FORCE_INLINE void XXH3_scrambleAcc_rvv ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3429,7 +3429,7 @@ XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( rvv ) XXH_FORCE_INLINE void XXH3_scr
 
 **Native result:** `XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( rvv ) XXH_FORCE_INLINE void`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `XXH3_scrambleAcc_rvv`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [xxhash.h:5939](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5939)
 
@@ -3441,10 +3441,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `secret` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_scrambleAcc_scalar ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3454,10 +3454,10 @@ Scrambles the accumulators after a large chunk has been read
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Call shape:**
+**Call shape [`XXH3_scrambleAcc_scalar`](../hash.lm2#L1952):**
 
 ```lm2
-hash\xxhash_modern\XXH3_scrambleAcc_scalar(acc := input_acc; secret := input_secret)
+hash\xxhash_modern\XXH3_scrambleAcc_scalar(input_acc input_secret)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3470,10 +3470,10 @@ Source: [xxhash.h:6117](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `secret` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_TARGET_SSE2 XXH3_ACCUMULATE_TEMPLATE ( sse2 ) XXH_FORCE_INLINE XXH_TARGET_SSE2 void XXH3_scrambleAcc_sse2 ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3481,7 +3481,7 @@ XXH_FORCE_INLINE XXH_TARGET_SSE2 XXH3_ACCUMULATE_TEMPLATE ( sse2 ) XXH_FORCE_INL
 
 **Native result:** `XXH_FORCE_INLINE XXH_TARGET_SSE2 XXH3_ACCUMULATE_TEMPLATE ( sse2 ) XXH_FORCE_INLINE XXH_TARGET_SSE2 void`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `XXH3_scrambleAcc_sse2`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [xxhash.h:5284](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5284)
 
@@ -3493,10 +3493,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `void * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `secret` | `const void * XXH_RESTRICT` | Parameter of the source C declaration. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
+| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
 
 ```c
 XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( vsx ) XXH_FORCE_INLINE void XXH3_scrambleAcc_vsx ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3504,7 +3504,7 @@ XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( vsx ) XXH_FORCE_INLINE void XXH3_scr
 
 **Native result:** `XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( vsx ) XXH_FORCE_INLINE void`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `XXH3_scrambleAcc_vsx`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [xxhash.h:5614](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5614)
 
@@ -3516,13 +3516,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `XXH3_state_t * XXH_RESTRICT const` | Parameter of the source C declaration. |
-| `input` | `const xxh_u8 * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `f_acc` | `XXH3_f_accumulate` | Parameter of the source C declaration. |
-| `f_scramble` | `XXH3_f_scrambleAcc` | Parameter of the source C declaration. |
+| `state` | `c.lmx_text_hash_extra_xxhash_modern_XXH3_state_t_XXH_RESTRICT_const_73b90bd9f1` | — |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `len` | `size_t` | — |
+| `f_acc` | `c.XXH3_f_accumulate` | — |
+| `f_scramble` | `c.XXH3_f_scrambleAcc` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_errorcode XXH3_update ( XXH3_state_t * XXH_RESTRICT const state , const xxh_u8 * XXH_RESTRICT input , size_t len , XXH3_f_accumulate f_acc , XXH3_f_scrambleAcc f_scramble )
@@ -3532,10 +3532,10 @@ This function accepts f_acc and f_scramble as function pointers, making it possi
 
 **Native result:** `XXH_FORCE_INLINE XXH_errorcode`.
 
-**Call shape:**
+**Call shape [`XXH3_update`](../hash.lm2#L880):**
 
 ```lm2
-hash\xxhash_modern\XXH3_update(state := input_state; input := input_input; len := input_len; f_acc := input_f_acc; f_scramble := input_f_scramble)
+hash\xxhash_modern\XXH3_update(input_state input_input input_len input_f_acc input_f_scramble)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3548,11 +3548,11 @@ Source: [xxhash.h:6737](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `XXH_NOESCAPE XXH3_state_t *` | Parameter of the source C declaration. |
-| `input` | `XXH_NOESCAPE const void *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
+| `state` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | — |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | — |
+| `len` | `size_t` | — |
 
 ```c
 XXH_NO_INLINE XXH_errorcode XXH3_update_regular ( XXH_NOESCAPE XXH3_state_t * state , XXH_NOESCAPE const void * input , size_t len )
@@ -3562,10 +3562,10 @@ Both XXH3_64bits_update and XXH3_128bits_update use this routine.
 
 **Native result:** `XXH_NO_INLINE XXH_errorcode`.
 
-**Call shape:**
+**Call shape [`XXH3_update_regular`](../hash.lm2#L1021):**
 
 ```lm2
-hash\xxhash_modern\XXH3_update_regular(state := input_state; input := input_input; len := input_len)
+hash\xxhash_modern\XXH3_update_regular(input_state input_input input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3578,11 +3578,11 @@ Source: [xxhash.h:6821](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `XXH_NOESCAPE const void *` | The block of data to be hashed, at least `length` bytes in size. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | The block of data to be hashed, at least `length` bytes in size. |
 | `length` | `size_t` | The length of `input`, in bytes. |
-| `seed` | `XXH64_hash_t` | The 64-bit seed to alter the hash's output predictably. |
+| `seed` | `c.XXH64_hash_t` | The 64-bit seed to alter the hash's output predictably. |
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH64 ( XXH_NOESCAPE const void * input , size_t length , XXH64_hash_t seed )
@@ -3599,10 +3599,10 @@ readable, contiguous memory. However, if `length` is `0`, `input` may be
 
 see: `single_shot_example` "Single Shot Example" for an example.
 
-**Call shape:**
+**Call shape [`XXH64`](../hash.lm2#L1219):**
 
 ```lm2
-hash\xxhash_modern\XXH64(input := input_input; length := input_length; seed := input_seed)
+hash\xxhash_modern\XXH64(input_input input_length input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3615,10 +3615,10 @@ Source: [xxhash.h:893](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dst` | `XXH_NOESCAPE XXH64_canonical_t *` | The `XXH64_canonical_t` pointer to be stored to. |
-| `hash` | `XXH64_hash_t` | The `XXH64_hash_t` to be converted. |
+| `dst` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH64_canonical_t_1127ca4a77` | The `XXH64_canonical_t` pointer to be stored to. |
+| `hash` | `c.XXH64_hash_t` | The `XXH64_hash_t` to be converted. |
 
 ```c
 XXH_PUBLIC_API void XXH64_canonicalFromHash ( XXH_NOESCAPE XXH64_canonical_t * dst , XXH64_hash_t hash )
@@ -3633,10 +3633,10 @@ dst must not be `NULL`.
 pre:
 see: `canonical_representation_example` "Canonical Representation Example"
 
-**Call shape:**
+**Call shape [`XXH64_canonicalFromHash`](../hash.lm2#L1033):**
 
 ```lm2
-hash\xxhash_modern\XXH64_canonicalFromHash(dst := input_dst; hash := input_hash)
+hash\xxhash_modern\XXH64_canonicalFromHash(input_dst input_hash)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3649,12 +3649,12 @@ Source: [xxhash.h:1022](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `xxh_u64 * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `input` | `xxh_u8 const * XXH_RESTRICT` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `align` | `XXH_alignment` | Parameter of the source C declaration. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_xxh_u64_XXH_RESTRICT_83034c43be` | — |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_xxh_u8_readonly_XXH_RESTRICT_525552151e` | — |
+| `len` | `size_t` | — |
+| `align` | `c.XXH_alignment` | — |
 
 ```c
 XXH_FORCE_INLINE const xxh_u8 * XXH64_consumeLong ( xxh_u64 * XXH_RESTRICT acc , xxh_u8 const * XXH_RESTRICT input , size_t len , XXH_alignment align )
@@ -3664,10 +3664,10 @@ Consumes a block of data for XXH64().
 
 **Result:** the end input pointer.
 
-**Call shape:**
+**Call shape [`XXH64_consumeLong`](../hash.lm2#L1988):**
 
 ```lm2
-hash\xxhash_modern\XXH64_consumeLong(acc := input_acc; input := input_input; len := input_len; align := input_align)
+hash\xxhash_modern\XXH64_consumeLong(input_acc input_input input_len input_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3680,10 +3680,10 @@ Source: [xxhash.h:3557](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dst_state` | `XXH_NOESCAPE XXH64_state_t *` | The state to copy to. |
-| `src_state` | `const XXH64_state_t *` | The state to copy from. |
+| `dst_state` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH64_state_t_eadc7d48f4` | The state to copy to. |
+| `src_state` | `c.lmx_text_hash_extra_xxhash_modern_readonly_XXH64_state_t_0a8cf01f33` | The state to copy from. |
 
 ```c
 XXH_PUBLIC_API void XXH64_copyState ( XXH_NOESCAPE XXH64_state_t * dst_state , const XXH64_state_t * src_state )
@@ -3697,10 +3697,10 @@ dst_state and `src_state` must not be `NULL` and must not overlap.
 
 pre:
 
-**Call shape:**
+**Call shape [`XXH64_copyState`](../hash.lm2#L1075):**
 
 ```lm2
-hash\xxhash_modern\XXH64_copyState(dst_state := input_dst_state; src_state := input_src_state)
+hash\xxhash_modern\XXH64_copyState(input_dst_state input_src_state)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3728,7 +3728,7 @@ note: Must be freed with XXH64_freeState().
 
 see: `streaming_example` "Streaming Example"
 
-**Call shape:**
+**Call shape [`XXH64_createState`](../hash.lm2#L2258):**
 
 ```lm2
 hash\xxhash_modern\XXH64_createState()
@@ -3744,9 +3744,9 @@ Source: [xxhash.h:921](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `XXH_NOESCAPE const XXH64_state_t *` | The state struct to calculate the hash from. |
+| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_XXH64_state_t_eebc905978` | The state struct to calculate the hash from. |
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH64_digest ( XXH_NOESCAPE const XXH64_state_t * statePtr )
@@ -3765,10 +3765,10 @@ digest, and update again.
 
 see: `streaming_example` "Streaming Example"
 
-**Call shape:**
+**Call shape [`XXH64_digest`](../hash.lm2#L669):**
 
 ```lm2
-hash\xxhash_modern\XXH64_digest(statePtr := input_statePtr)
+hash\xxhash_modern\XXH64_digest(input_statePtr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3781,12 +3781,12 @@ Source: [xxhash.h:997](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const xxh_u8 *` | , len , seed Directly passed from `XXH64`(). |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `seed` | `xxh_u64` | Parameter of the source C declaration. |
-| `align` | `XXH_alignment` | Whether `input` is aligned. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | , len , seed Directly passed from `XXH64`(). |
+| `len` | `size_t` | Directly passed from `XXH64`(). (argument 2 of the source group `input, len, seed`). |
+| `seed` | `c.xxh_u64` | Directly passed from `XXH64`(). (argument 3 of the source group `input, len, seed`). |
+| `align` | `c.XXH_alignment` | Whether `input` is aligned. |
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF xxh_u64 XXH64_endian_align ( const xxh_u8 * input , size_t len , xxh_u64 seed , XXH_alignment align )
@@ -3796,15 +3796,15 @@ The implementation for `XXH64`().
 
 **Result:** The calculated hash.
 
-**Call shape:**
+**Call shape [`XXH64_endian_align`](../hash.lm2#L1665):**
 
 ```lm2
-hash\xxhash_modern\XXH64_endian_align(input := input_input; len := input_len; seed := input_seed; align := input_align)
+hash\xxhash_modern\XXH64_endian_align(input_input input_len input_seed input_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [xxhash.h:3673](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3673) · [xxhash.h:3682](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3682)
+Source: [xxhash.h:3673](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3673) · [xxhash.h:3682](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3682) · [xxhash.h:3677](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xxhash/xxhash.h#L3677)
 
 
 <a id="method-capi_6466829dba2afc95"></a>
@@ -3812,12 +3812,12 @@ Source: [xxhash.h:3673](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `hash` | `xxh_u64` | The hash to finalize. |
-| `ptr` | `const xxh_u8 *` | The pointer to the remaining input. |
+| `hash` | `c.xxh_u64` | The hash to finalize. |
+| `ptr` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | The pointer to the remaining input. |
 | `len` | `size_t` | The remaining length, modulo 32. |
-| `align` | `XXH_alignment` | Whether `ptr` is aligned. |
+| `align` | `c.XXH_alignment` | Whether `ptr` is aligned. |
 
 ```c
 XXH_STATIC XXH_PUREF xxh_u64 XXH64_finalize ( xxh_u64 hash , const xxh_u8 * ptr , size_t len , XXH_alignment align )
@@ -3833,10 +3833,10 @@ in the final mix.
 
 see: XXH32_finalize().
 
-**Call shape:**
+**Call shape [`XXH64_finalize`](../hash.lm2#L2093):**
 
 ```lm2
-hash\xxhash_modern\XXH64_finalize(hash := input_hash; ptr := input_ptr; len := input_len; align := input_align)
+hash\xxhash_modern\XXH64_finalize(input_hash input_ptr input_len input_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3849,9 +3849,9 @@ Source: [xxhash.h:3622](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `XXH64_state_t *` | A pointer to an `XXH64_state_t` allocated with `XXH64_createState`(). |
+| `statePtr` | `@c.XXH64_state_t` | A pointer to an `XXH64_state_t` allocated with `XXH64_createState`(). |
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH64_freeState ( XXH64_state_t * statePtr )
@@ -3865,10 +3865,10 @@ note: `statePtr` must be allocated with XXH64_createState().
 
 see: `streaming_example` "Streaming Example"
 
-**Call shape:**
+**Call shape [`XXH64_freeState`](../hash.lm2#L2292):**
 
 ```lm2
-hash\xxhash_modern\XXH64_freeState(statePtr := input_statePtr)
+hash\xxhash_modern\XXH64_freeState(input_statePtr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3881,9 +3881,9 @@ Source: [xxhash.h:933](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `XXH_NOESCAPE const XXH64_canonical_t *` | The `XXH64_canonical_t` to convert. |
+| `src` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_XXH64_canonical_t_7293e8857c` | The `XXH64_canonical_t` to convert. |
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH64_hashFromCanonical ( XXH_NOESCAPE const XXH64_canonical_t * src )
@@ -3898,10 +3898,10 @@ src must not be `NULL`.
 pre:
 see: `canonical_representation_example` "Canonical Representation Example"
 
-**Call shape:**
+**Call shape [`XXH64_hashFromCanonical`](../hash.lm2#L657):**
 
 ```lm2
-hash\xxhash_modern\XXH64_hashFromCanonical(src := input_src)
+hash\xxhash_modern\XXH64_hashFromCanonical(input_src)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3914,10 +3914,10 @@ Source: [xxhash.h:1035](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `xxh_u64 *` | Parameter of the source C declaration. |
-| `seed` | `xxh_u64` | Parameter of the source C declaration. |
+| `acc` | `@c.xxh_u64` | — |
+| `seed` | `c.xxh_u64` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH64_initAccs ( xxh_u64 * acc , xxh_u64 seed )
@@ -3927,10 +3927,10 @@ Sets up the initial accumulator state for XXH64().
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Call shape:**
+**Call shape [`XXH64_initAccs`](../hash.lm2#L2219):**
 
 ```lm2
-hash\xxhash_modern\XXH64_initAccs(acc := input_acc; seed := input_seed)
+hash\xxhash_modern\XXH64_initAccs(input_acc input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3943,9 +3943,9 @@ Source: [xxhash.h:3543](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `const xxh_u64 *` | Parameter of the source C declaration. |
+| `acc` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u64_40217537e2` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF xxh_u64 XXH64_mergeAccs ( const xxh_u64 * acc )
@@ -3955,10 +3955,10 @@ Merges the accumulator lanes together for XXH64()
 
 **Native result:** `XXH_FORCE_INLINE XXH_PUREF xxh_u64`.
 
-**Call shape:**
+**Call shape [`XXH64_mergeAccs`](../hash.lm2#L770):**
 
 ```lm2
-hash\xxhash_modern\XXH64_mergeAccs(acc := input_acc)
+hash\xxhash_modern\XXH64_mergeAccs(input_acc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3971,10 +3971,10 @@ Source: [xxhash.h:3595](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `XXH_NOESCAPE XXH64_state_t *` | The state struct to reset. |
-| `seed` | `XXH64_hash_t` | The 64-bit seed to alter the hash result predictably. |
+| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH64_state_t_eadc7d48f4` | The state struct to reset. |
+| `seed` | `c.XXH64_hash_t` | The 64-bit seed to alter the hash result predictably. |
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH64_reset ( XXH_NOESCAPE XXH64_state_t * statePtr , XXH64_hash_t seed )
@@ -3992,10 +3992,10 @@ note: This function resets and seeds a state. Call it before `XXH64_update`().
 
 see: `streaming_example` "Streaming Example"
 
-**Call shape:**
+**Call shape [`XXH64_reset`](../hash.lm2#L1047):**
 
 ```lm2
-hash\xxhash_modern\XXH64_reset(statePtr := input_statePtr; seed := input_seed)
+hash\xxhash_modern\XXH64_reset(input_statePtr input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4008,10 +4008,10 @@ Source: [xxhash.h:956](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `XXH_NOESCAPE XXH64_state_t *` | The state struct to update. |
-| `input` | `XXH_NOESCAPE const void *` | The block of data to be hashed, at least `length` bytes in size. |
+| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH64_state_t_eadc7d48f4` | The state struct to update. |
+| `input` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | The block of data to be hashed, at least `length` bytes in size. |
 | `length` | `size_t` | The length of `input`, in bytes. |
 
 ```c
@@ -4035,10 +4035,10 @@ note: Call this to incrementally consume blocks of data.
 
 see: `streaming_example` "Streaming Example"
 
-**Call shape:**
+**Call shape [`XXH64_update`](../hash.lm2#L1063):**
 
 ```lm2
-hash\xxhash_modern\XXH64_update(statePtr := input_statePtr; input := input_input; length := input_length)
+hash\xxhash_modern\XXH64_update(input_statePtr input_input input_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4051,10 +4051,10 @@ Source: [xxhash.h:974](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `xxh_u64` | , y Numbers to be multiplied |
-| `y` | `xxh_u64` | Parameter of the source C declaration. |
+| `x` | `c.xxh_u64` | , y Numbers to be multiplied |
+| `y` | `c.xxh_u64` | Numbers to be multiplied (argument 2 of the source group `x, y`). |
 
 ```c
 XXH_FORCE_INLINE xxh_u64 XXH_mult32to64 ( xxh_u64 x , xxh_u64 y )
@@ -4074,15 +4074,15 @@ you may also want to write your own long multiply routine here.
 
 **Result:** 64-bit product of the low 32 bits of `x` and `y.`
 
-**Call shape:**
+**Call shape [`XXH_mult32to64`](../hash.lm2#L829):**
 
 ```lm2
-hash\xxhash_modern\XXH_mult32to64(x := input_x; y := input_y)
+hash\xxhash_modern\XXH_mult32to64(input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [xxhash.h:4433](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4433) · [xxhash.h:4450](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4450)
+Source: [xxhash.h:4433](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4433) · [xxhash.h:4450](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4450) · [xxhash.h:4446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xxhash/xxhash.h#L4446)
 
 
 <a id="method-capi_afa73e02fa14ab14"></a>
@@ -4090,11 +4090,11 @@ Source: [xxhash.h:4433](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lhs` | `xxh_u64` | Parameter of the source C declaration. |
-| `rhs` | `xxh_u64` | Parameter of the source C declaration. |
-| `acc` | `xxh_u64` | Parameter of the source C declaration. |
+| `lhs` | `c.xxh_u64` | — |
+| `rhs` | `c.xxh_u64` | — |
+| `acc` | `c.xxh_u64` | — |
 
 ```c
 XXH_FORCE_INLINE xxh_u64 XXH_mult32to64_add64 ( xxh_u64 lhs , xxh_u64 rhs , xxh_u64 acc )
@@ -4114,10 +4114,10 @@ not have this penalty and does the mask automatically.
 
 **Native result:** `XXH_FORCE_INLINE xxh_u64`.
 
-**Call shape:**
+**Call shape [`XXH_mult32to64_add64`](../hash.lm2#L816):**
 
 ```lm2
-hash\xxhash_modern\XXH_mult32to64_add64(lhs := input_lhs; rhs := input_rhs; acc := input_acc)
+hash\xxhash_modern\XXH_mult32to64_add64(input_lhs input_rhs input_acc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4130,9 +4130,9 @@ Source: [xxhash.h:6012](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `memPtr` | `const void *` | Parameter of the source C declaration. |
+| `memPtr` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | — |
 
 ```c
 XXH_FORCE_INLINE xxh_u32 XXH_readBE32 ( const void * memPtr )
@@ -4140,10 +4140,10 @@ XXH_FORCE_INLINE xxh_u32 XXH_readBE32 ( const void * memPtr )
 
 **Native result:** `XXH_FORCE_INLINE xxh_u32`.
 
-**Call shape:**
+**Call shape [`XXH_readBE32`](../hash.lm2#L717):**
 
 ```lm2
-hash\xxhash_modern\XXH_readBE32(memPtr := input_memPtr)
+hash\xxhash_modern\XXH_readBE32(input_memPtr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4158,9 +4158,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `memPtr` | `const void *` | Parameter of the source C declaration. |
+| `memPtr` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | — |
 
 ```c
 XXH_FORCE_INLINE xxh_u64 XXH_readBE64 ( const void * memPtr )
@@ -4168,10 +4168,10 @@ XXH_FORCE_INLINE xxh_u64 XXH_readBE64 ( const void * memPtr )
 
 **Native result:** `XXH_FORCE_INLINE xxh_u64`.
 
-**Call shape:**
+**Call shape [`XXH_readBE64`](../hash.lm2#L732):**
 
 ```lm2
-hash\xxhash_modern\XXH_readBE64(memPtr := input_memPtr)
+hash\xxhash_modern\XXH_readBE64(input_memPtr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4186,9 +4186,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `memPtr` | `const void *` | Parameter of the source C declaration. |
+| `memPtr` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | — |
 
 ```c
 XXH_FORCE_INLINE xxh_u32 XXH_readLE32 ( const void * memPtr )
@@ -4200,10 +4200,10 @@ This is ideal for older compilers which don't inline memcpy.
 
 **Native result:** `XXH_FORCE_INLINE xxh_u32`.
 
-**Call shape:**
+**Call shape [`XXH_readLE32`](../hash.lm2#L723):**
 
 ```lm2
-hash\xxhash_modern\XXH_readLE32(memPtr := input_memPtr)
+hash\xxhash_modern\XXH_readLE32(input_memPtr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4216,10 +4216,10 @@ Source: [xxhash.h:2855](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ptr` | `const void *` | Parameter of the source C declaration. |
-| `align` | `XXH_alignment` | Parameter of the source C declaration. |
+| `ptr` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | — |
+| `align` | `c.XXH_alignment` | — |
 
 ```c
 XXH_FORCE_INLINE xxh_u32 XXH_readLE32_align ( const void * ptr , XXH_alignment align )
@@ -4227,10 +4227,10 @@ XXH_FORCE_INLINE xxh_u32 XXH_readLE32_align ( const void * ptr , XXH_alignment a
 
 **Native result:** `XXH_FORCE_INLINE xxh_u32`.
 
-**Call shape:**
+**Call shape [`XXH_readLE32_align`](../hash.lm2#L1475):**
 
 ```lm2
-hash\xxhash_modern\XXH_readLE32_align(ptr := input_ptr; align := input_align)
+hash\xxhash_modern\XXH_readLE32_align(input_ptr input_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4245,9 +4245,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `memPtr` | `const void *` | Parameter of the source C declaration. |
+| `memPtr` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | — |
 
 ```c
 XXH_FORCE_INLINE xxh_u64 XXH_readLE64 ( const void * memPtr )
@@ -4257,10 +4257,10 @@ XXH_FORCE_MEMORY_ACCESS==3 is an endian-independent byteshift load.
 
 **Native result:** `XXH_FORCE_INLINE xxh_u64`.
 
-**Call shape:**
+**Call shape [`XXH_readLE64`](../hash.lm2#L738):**
 
 ```lm2
-hash\xxhash_modern\XXH_readLE64(memPtr := input_memPtr)
+hash\xxhash_modern\XXH_readLE64(input_memPtr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4273,10 +4273,10 @@ Source: [xxhash.h:3420](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ptr` | `const void *` | Parameter of the source C declaration. |
-| `align` | `XXH_alignment` | Parameter of the source C declaration. |
+| `ptr` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | — |
+| `align` | `c.XXH_alignment` | — |
 
 ```c
 XXH_FORCE_INLINE xxh_u64 XXH_readLE64_align ( const void * ptr , XXH_alignment align )
@@ -4284,10 +4284,10 @@ XXH_FORCE_INLINE xxh_u64 XXH_readLE64_align ( const void * ptr , XXH_alignment a
 
 **Native result:** `XXH_FORCE_INLINE xxh_u64`.
 
-**Call shape:**
+**Call shape [`XXH_readLE64_align`](../hash.lm2#L1486):**
 
 ```lm2
-hash\xxhash_modern\XXH_readLE64_align(ptr := input_ptr; align := input_align)
+hash\xxhash_modern\XXH_readLE64_align(input_ptr input_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4302,9 +4302,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ptr` | `const void *` | Parameter of the source C declaration. |
+| `ptr` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | — |
 
 ```c
 XXH_FORCE_INLINE xxh_u64x2 XXH_vec_loadu ( const void * ptr )
@@ -4314,10 +4314,10 @@ Performs an unaligned vector load and byte swaps it on big endian.
 
 **Native result:** `XXH_FORCE_INLINE xxh_u64x2`.
 
-**Call shape:**
+**Call shape [`XXH_vec_loadu`](../hash.lm2#L748):**
 
 ```lm2
-hash\xxhash_modern\XXH_vec_loadu(ptr := input_ptr)
+hash\xxhash_modern\XXH_vec_loadu(input_ptr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4330,10 +4330,10 @@ Source: [xxhash.h:4318](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `xxh_u32x4` | Parameter of the source C declaration. |
-| `b` | `xxh_u32x4` | Parameter of the source C declaration. |
+| `a` | `c.xxh_u32x4` | — |
+| `b` | `c.xxh_u32x4` | — |
 
 ```c
 XXH_FORCE_INLINE xxh_u64x2 XXH_vec_mule ( xxh_u32x4 a , xxh_u32x4 b )
@@ -4341,10 +4341,10 @@ XXH_FORCE_INLINE xxh_u64x2 XXH_vec_mule ( xxh_u32x4 a , xxh_u32x4 b )
 
 **Native result:** `XXH_FORCE_INLINE xxh_u64x2`.
 
-**Call shape:**
+**Call shape [`XXH_vec_mule`](../hash.lm2#L793):**
 
 ```lm2
-hash\xxhash_modern\XXH_vec_mule(a := input_a; b := input_b)
+hash\xxhash_modern\XXH_vec_mule(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4359,10 +4359,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `xxh_u32x4` | Parameter of the source C declaration. |
-| `b` | `xxh_u32x4` | Parameter of the source C declaration. |
+| `a` | `c.xxh_u32x4` | — |
+| `b` | `c.xxh_u32x4` | — |
 
 ```c
 XXH_FORCE_INLINE xxh_u64x2 XXH_vec_mulo ( xxh_u32x4 a , xxh_u32x4 b )
@@ -4372,10 +4372,10 @@ Adapted from https://github.com/google/highwayhash/blob/master/highwayhash/hh_vs
 
 **Native result:** `XXH_FORCE_INLINE xxh_u64x2`.
 
-**Call shape:**
+**Call shape [`XXH_vec_mulo`](../hash.lm2#L800):**
 
 ```lm2
-hash\xxhash_modern\XXH_vec_mulo(a := input_a; b := input_b)
+hash\xxhash_modern\XXH_vec_mulo(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4388,9 +4388,9 @@ Source: [xxhash.h:4348](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `val` | `xxh_u64x2` | Parameter of the source C declaration. |
+| `val` | `c.xxh_u64x2` | — |
 
 ```c
 XXH_FORCE_INLINE xxh_u64x2 XXH_vec_revb ( xxh_u64x2 val )
@@ -4400,10 +4400,10 @@ A polyfill for POWER9's vec_revb().
 
 **Native result:** `XXH_FORCE_INLINE xxh_u64x2`.
 
-**Call shape:**
+**Call shape [`XXH_vec_revb`](../hash.lm2#L840):**
 
 ```lm2
-hash\xxhash_modern\XXH_vec_revb(val := input_val)
+hash\xxhash_modern\XXH_vec_revb(input_val)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4429,7 +4429,7 @@ since the returned value comes from the library, as opposed to header file.
 
 **Result:** `XXH_VERSION_NUMBER` of the invoked library.
 
-**Call shape:**
+**Call shape [`XXH_versionNumber`](../hash.lm2#L2230):**
 
 ```lm2
 hash\xxhash_modern\XXH_versionNumber()
@@ -4445,9 +4445,9 @@ Source: [xxhash.h:555](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ptr` | `void const *` | Parameter of the source C declaration. |
+| `ptr` | `c.lmx_text_hash_extra_xxhash_modern_void_const_e6a0983c88` | — |
 
 ```c
 XXH_FORCE_INLINE uint64x2_t XXH_vld1q_u64 ( void const * ptr )
@@ -4466,10 +4466,10 @@ unaligned load.
 
 **Native result:** `XXH_FORCE_INLINE uint64x2_t`.
 
-**Call shape:**
+**Call shape [`XXH_vld1q_u64`](../hash.lm2#L781):**
 
 ```lm2
-hash\xxhash_modern\XXH_vld1q_u64(ptr := input_ptr)
+hash\xxhash_modern\XXH_vld1q_u64(input_ptr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4482,11 +4482,11 @@ Source: [xxhash.h:4134](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `uint64x2_t` | Parameter of the source C declaration. |
-| `lhs` | `uint32x4_t` | Parameter of the source C declaration. |
-| `rhs` | `uint32x4_t` | Parameter of the source C declaration. |
+| `acc` | `c.uint64x2_t` | — |
+| `lhs` | `c.uint32x4_t` | — |
+| `rhs` | `c.uint32x4_t` | — |
 
 ```c
 XXH_FORCE_INLINE uint64x2_t XXH_vmlal_high_u32 ( uint64x2_t acc , uint32x4_t lhs , uint32x4_t rhs )
@@ -4496,10 +4496,10 @@ XXH_vmlal_low_u32 Assume the compiler converts this to vmlal_high_u32 on aarch64
 
 **Native result:** `XXH_FORCE_INLINE uint64x2_t`.
 
-**Call shape:**
+**Call shape [`XXH_vmlal_high_u32`](../hash.lm2#L2067):**
 
 ```lm2
-hash\xxhash_modern\XXH_vmlal_high_u32(acc := input_acc; lhs := input_lhs; rhs := input_rhs)
+hash\xxhash_modern\XXH_vmlal_high_u32(input_acc input_lhs input_rhs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4512,11 +4512,11 @@ Source: [xxhash.h:4188](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `uint64x2_t` | Parameter of the source C declaration. |
-| `lhs` | `uint32x4_t` | Parameter of the source C declaration. |
-| `rhs` | `uint32x4_t` | Parameter of the source C declaration. |
+| `acc` | `c.uint64x2_t` | — |
+| `lhs` | `c.uint32x4_t` | — |
+| `rhs` | `c.uint32x4_t` | — |
 
 ```c
 XXH_FORCE_INLINE uint64x2_t XXH_vmlal_low_u32 ( uint64x2_t acc , uint32x4_t lhs , uint32x4_t rhs )
@@ -4530,10 +4530,10 @@ with `vmlal_u32`.
 
 **Native result:** `XXH_FORCE_INLINE uint64x2_t`.
 
-**Call shape:**
+**Call shape [`XXH_vmlal_low_u32`](../hash.lm2#L2075):**
 
 ```lm2
-hash\xxhash_modern\XXH_vmlal_low_u32(acc := input_acc; lhs := input_lhs; rhs := input_rhs)
+hash\xxhash_modern\XXH_vmlal_low_u32(input_acc input_lhs input_rhs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4546,10 +4546,10 @@ Source: [xxhash.h:4159](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dst` | `void *` | Parameter of the source C declaration. |
-| `v64` | `xxh_u64` | Parameter of the source C declaration. |
+| `dst` | `@` | — |
+| `v64` | `c.xxh_u64` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH_writeLE64 ( void * dst , xxh_u64 v64 )
@@ -4557,10 +4557,10 @@ XXH_FORCE_INLINE void XXH_writeLE64 ( void * dst , xxh_u64 v64 )
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Call shape:**
+**Call shape [`XXH_writeLE64`](../hash.lm2#L2128):**
 
 ```lm2
-hash\xxhash_modern\XXH_writeLE64(dst := input_dst; v64 := input_v64)
+hash\xxhash_modern\XXH_writeLE64(input_dst input_v64)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4575,10 +4575,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `v64` | `xxh_u64` | Parameter of the source C declaration. |
-| `shift` | `int` | Parameter of the source C declaration. |
+| `v64` | `c.xxh_u64` | — |
+| `shift` | `int` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_CONSTF xxh_u64 XXH_xorshift64 ( xxh_u64 v64 , int shift )
@@ -4588,10 +4588,10 @@ Seems to produce slightly better code on GCC for some reason.
 
 **Native result:** `XXH_FORCE_INLINE XXH_CONSTF xxh_u64`.
 
-**Call shape:**
+**Call shape [`XXH_xorshift64`](../hash.lm2#L2106):**
 
 ```lm2
-hash\xxhash_modern\XXH_xorshift64(v64 := input_v64; shift := input_shift)
+hash\xxhash_modern\XXH_xorshift64(input_v64 input_shift)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

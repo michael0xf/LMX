@@ -9,7 +9,7 @@ C99CallbackAdapters_bundles_extra_cute_sound:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_bundles_extra_cute_sound\Callbacks\cs_on_music_finished_callback__arg_on_finish; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_bundles_extra_cute_sound\capi_a66f3012e1470771_arg0; sourceId := "capi_a66f3012e1470771"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_bundles_extra_cute_sound\Callbacks\cs_on_music_finished_callback__arg_on_finish, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_bundles_extra_cute_sound\capi_a66f3012e1470771_arg0, sourceId := "capi_a66f3012e1470771", context := context, owner := owner, lifetime := lifetime)
         ---
         cs_on_sound_finished_callback__arg_on_finish:
             @C99Signatures_bundles_extra_cute_sound\Callbacks\cs_on_sound_finished_callback__arg_on_finish: target
@@ -20,7 +20,7 @@ C99CallbackAdapters_bundles_extra_cute_sound:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_bundles_extra_cute_sound\Callbacks\cs_on_sound_finished_callback__arg_on_finish; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_bundles_extra_cute_sound\capi_4a6010a2557833bc_arg0; sourceId := "capi_4a6010a2557833bc"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_bundles_extra_cute_sound\Callbacks\cs_on_sound_finished_callback__arg_on_finish, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_bundles_extra_cute_sound\capi_4a6010a2557833bc_arg0, sourceId := "capi_4a6010a2557833bc", context := context, owner := owner, lifetime := lifetime)
         ---
         cs_sample_fn:
             @C99Signatures_bundles_extra_cute_sound\Callbacks\cs_sample_fn: target
@@ -31,7 +31,7 @@ C99CallbackAdapters_bundles_extra_cute_sound:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_bundles_extra_cute_sound\Callbacks\cs_sample_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_bundles_extra_cute_sound\capi_0002f253e9328bca; sourceId := "capi_0002f253e9328bca"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_bundles_extra_cute_sound\Callbacks\cs_sample_fn, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_bundles_extra_cute_sound\capi_0002f253e9328bca, sourceId := "capi_0002f253e9328bca", context := context, owner := owner, lifetime := lifetime)
         ---
         on_finish:
             @C99Signatures_bundles_extra_cute_sound\Callbacks\on_finish: target
@@ -42,7 +42,7 @@ C99CallbackAdapters_bundles_extra_cute_sound:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_bundles_extra_cute_sound\Callbacks\on_finish; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_bundles_extra_cute_sound\capi_4055cb507ae20861; sourceId := "capi_4055cb507ae20861"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_bundles_extra_cute_sound\Callbacks\on_finish, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_bundles_extra_cute_sound\capi_4055cb507ae20861, sourceId := "capi_4055cb507ae20861", context := context, owner := owner, lifetime := lifetime)
         ---
         on_music_finish:
             @C99Signatures_bundles_extra_cute_sound\Callbacks\on_music_finish: target
@@ -53,7 +53,7 @@ C99CallbackAdapters_bundles_extra_cute_sound:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_bundles_extra_cute_sound\Callbacks\on_music_finish; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_bundles_extra_cute_sound\capi_f44e35e3871c5583; sourceId := "capi_f44e35e3871c5583"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_bundles_extra_cute_sound\Callbacks\on_music_finish, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_bundles_extra_cute_sound\capi_f44e35e3871c5583, sourceId := "capi_f44e35e3871c5583", context := context, owner := owner, lifetime := lifetime)
 
 C99CallbackBuilderSignatures_bundles_extra_cute_sound:
     Callbacks:

@@ -4,14 +4,16 @@ Pinned source version: `snapshot 782eea126dc5`. License: MIT.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_787b339a01eaeb12"></a>
 ## `fp16_alt_from_fp32_value`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `float` | Parameter of the source C declaration. |
+| `f` | `float` | — |
 
 ```c
 static inline uint16_t fp16_alt_from_fp32_value ( float f )
@@ -24,10 +26,10 @@ Convert a 32-bit floating-point number in IEEE single-precision format to a 16-b
 note: The implementation relies on IEEE-like (no assumption about rounding mode and no operations on denormals)
 floating-point operations and bitcasts between integer and floating-point variables.
 
-**Call shape:**
+**Call shape [`fp16_alt_from_fp32_value`](../number.lm2#L11629):**
 
 ```lm2
-number\float\fp16\fp16_alt_from_fp32_value(f := input_f)
+number\float\fp16\fp16_alt_from_fp32_value(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -40,9 +42,9 @@ Source: [fp16.h:487](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c75582
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `uint16_t` | Parameter of the source C declaration. |
+| `h` | `c.uint16_t` | — |
 
 ```c
 static inline uint32_t fp16_alt_to_fp32_bits ( uint16_t h )
@@ -54,10 +56,10 @@ Convert a 16-bit floating-point number in ARM alternative half-precision format,
 
 note: The implementation doesn't use any floating-point operations.
 
-**Call shape:**
+**Call shape [`fp16_alt_to_fp32_bits`](../number.lm2#L11592):**
 
 ```lm2
-number\float\fp16\fp16_alt_to_fp32_bits(h := input_h)
+number\float\fp16\fp16_alt_to_fp32_bits(input_h)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -70,9 +72,9 @@ Source: [fp16.h:313](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c75582
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `uint16_t` | Parameter of the source C declaration. |
+| `h` | `c.uint16_t` | — |
 
 ```c
 static inline float fp16_alt_to_fp32_value ( uint16_t h )
@@ -85,10 +87,10 @@ Convert a 16-bit floating-point number in ARM alternative half-precision format,
 note: The implementation relies on IEEE-like (no assumption about rounding mode and no operations on denormals)
 floating-point operations and bitcasts between integer and floating-point variables.
 
-**Call shape:**
+**Call shape [`fp16_alt_to_fp32_value`](../number.lm2#L11610):**
 
 ```lm2
-number\float\fp16\fp16_alt_to_fp32_value(h := input_h)
+number\float\fp16\fp16_alt_to_fp32_value(input_h)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -101,9 +103,9 @@ Source: [fp16.h:385](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c75582
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `float` | Parameter of the source C declaration. |
+| `f` | `float` | — |
 
 ```c
 static inline uint16_t fp16_ieee_from_fp32_value ( float f )
@@ -116,10 +118,10 @@ Convert a 32-bit floating-point number in IEEE single-precision format to a 16-b
 note: The implementation relies on IEEE-like (no assumption about rounding mode and no operations on denormals)
 floating-point operations and bitcasts between integer and floating-point variables.
 
-**Call shape:**
+**Call shape [`fp16_ieee_from_fp32_value`](../number.lm2#L11636):**
 
 ```lm2
-number\float\fp16\fp16_ieee_from_fp32_value(f := input_f)
+number\float\fp16\fp16_ieee_from_fp32_value(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -132,9 +134,9 @@ Source: [fp16.h:249](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c75582
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `uint16_t` | Parameter of the source C declaration. |
+| `h` | `c.uint16_t` | — |
 
 ```c
 static inline uint32_t fp16_ieee_to_fp32_bits ( uint16_t h )
@@ -146,10 +148,10 @@ Convert a 16-bit floating-point number in IEEE half-precision format, in bit rep
 
 note: The implementation doesn't use any floating-point operations.
 
-**Call shape:**
+**Call shape [`fp16_ieee_to_fp32_bits`](../number.lm2#L11599):**
 
 ```lm2
-number\float\fp16\fp16_ieee_to_fp32_bits(h := input_h)
+number\float\fp16\fp16_ieee_to_fp32_bits(input_h)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -162,9 +164,9 @@ Source: [fp16.h:27](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c755827
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `uint16_t` | Parameter of the source C declaration. |
+| `h` | `c.uint16_t` | — |
 
 ```c
 static inline float fp16_ieee_to_fp32_value ( uint16_t h )
@@ -177,10 +179,10 @@ Convert a 16-bit floating-point number in IEEE half-precision format, in bit rep
 note: The implementation relies on IEEE-like (no assumption about rounding mode and no operations on denormals)
 floating-point operations and bitcasts between integer and floating-point variables.
 
-**Call shape:**
+**Call shape [`fp16_ieee_to_fp32_value`](../number.lm2#L11617):**
 
 ```lm2
-number\float\fp16\fp16_ieee_to_fp32_value(h := input_h)
+number\float\fp16\fp16_ieee_to_fp32_value(input_h)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -193,9 +195,9 @@ Source: [fp16.h:108](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c75582
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `float` | Parameter of the source C declaration. |
+| `value` | `float` | — |
 
 ```c
 uint16_t lmx_fp16_alt_from_float ( float value )
@@ -203,10 +205,10 @@ uint16_t lmx_fp16_alt_from_float ( float value )
 
 **Native result:** `uint16_t`.
 
-**Call shape:**
+**Call shape [`lmx_fp16_alt_from_float`](../number.lm2#L11645):**
 
 ```lm2
-number\float\fp16\lmx_fp16_alt_from_float(value := input_value)
+number\float\fp16\lmx_fp16_alt_from_float(input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -221,9 +223,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `encoded` | `uint16_t` | Parameter of the source C declaration. |
+| `encoded` | `c.uint16_t` | — |
 
 ```c
 float lmx_fp16_alt_to_float ( uint16_t encoded )
@@ -231,10 +233,10 @@ float lmx_fp16_alt_to_float ( uint16_t encoded )
 
 **Native result:** `float`.
 
-**Call shape:**
+**Call shape [`lmx_fp16_alt_to_float`](../number.lm2#L11575):**
 
 ```lm2
-number\float\fp16\lmx_fp16_alt_to_float(encoded := input_encoded)
+number\float\fp16\lmx_fp16_alt_to_float(input_encoded)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -249,9 +251,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `float` | Parameter of the source C declaration. |
+| `value` | `float` | — |
 
 ```c
 uint16_t lmx_fp16_ieee_from_float ( float value )
@@ -259,10 +261,10 @@ uint16_t lmx_fp16_ieee_from_float ( float value )
 
 **Native result:** `uint16_t`.
 
-**Call shape:**
+**Call shape [`lmx_fp16_ieee_from_float`](../number.lm2#L11650):**
 
 ```lm2
-number\float\fp16\lmx_fp16_ieee_from_float(value := input_value)
+number\float\fp16\lmx_fp16_ieee_from_float(input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -277,9 +279,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `encoded` | `uint16_t` | Parameter of the source C declaration. |
+| `encoded` | `c.uint16_t` | — |
 
 ```c
 float lmx_fp16_ieee_to_float ( uint16_t encoded )
@@ -289,10 +291,10 @@ Explicit scalar C entries for header-only FP16; no native half ABI needed.
 
 **Native result:** `float`.
 
-**Call shape:**
+**Call shape [`lmx_fp16_ieee_to_float`](../number.lm2#L11581):**
 
 ```lm2
-number\float\fp16\lmx_fp16_ieee_to_float(encoded := input_encoded)
+number\float\fp16\lmx_fp16_ieee_to_float(input_encoded)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

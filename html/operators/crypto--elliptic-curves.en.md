@@ -30,10 +30,10 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
 - [`crypto\crypto_core_ristretto255_add`](../../docs/core_catalog/bindings/crypto.lm2#L3275)
 
-  **Call shape:**
+  **Call shape [`crypto_core_ristretto255_add`](../../docs/core_catalog/bindings/crypto.lm2#L3275):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_add(r := input_r; p := input_p; q := input_q)
+  crypto\libsodium\crypto_core_ristretto255_add(input_r input_p input_q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -44,7 +44,7 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
 - [`crypto\crypto_core_ristretto255_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6655)
 
-  **Call shape:**
+  **Call shape [`crypto_core_ristretto255_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6655):**
 
   ```lm2
   crypto\libsodium\crypto_core_ristretto255_bytes()
@@ -58,10 +58,10 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
 - [`crypto\crypto_core_ristretto255_is_valid_point`](../../docs/core_catalog/bindings/crypto.lm2#L1776)
 
-  **Call shape:**
+  **Call shape [`crypto_core_ristretto255_is_valid_point`](../../docs/core_catalog/bindings/crypto.lm2#L1776):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_is_valid_point(p := input_p)
+  crypto\libsodium\crypto_core_ristretto255_is_valid_point(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -72,7 +72,7 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
 - [`crypto\crypto_core_ristretto255_nonreducedscalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6665)
 
-  **Call shape:**
+  **Call shape [`crypto_core_ristretto255_nonreducedscalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6665):**
 
   ```lm2
   crypto\libsodium\crypto_core_ristretto255_nonreducedscalarbytes()
@@ -86,10 +86,10 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
 - [`crypto\crypto_core_ristretto255_random`](../../docs/core_catalog/bindings/crypto.lm2#L1814)
 
-  **Call shape:**
+  **Call shape [`crypto_core_ristretto255_random`](../../docs/core_catalog/bindings/crypto.lm2#L1814):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_random(p := input_p)
+  crypto\libsodium\crypto_core_ristretto255_random(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -100,10 +100,10 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
 - [`crypto\crypto_core_ristretto255_scalar_add`](../../docs/core_catalog/bindings/crypto.lm2#L3328)
 
-  **Call shape:**
+  **Call shape [`crypto_core_ristretto255_scalar_add`](../../docs/core_catalog/bindings/crypto.lm2#L3328):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_scalar_add(z := input_z; x := input_x; y := input_y)
+  crypto\libsodium\crypto_core_ristretto255_scalar_add(input_z input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -114,10 +114,10 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
 - [`crypto\crypto_core_ristretto255_scalar_complement`](../../docs/core_catalog/bindings/crypto.lm2#L3466)
 
-  **Call shape:**
+  **Call shape [`crypto_core_ristretto255_scalar_complement`](../../docs/core_catalog/bindings/crypto.lm2#L3466):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_scalar_complement(comp := input_comp; s := input_s)
+  crypto\libsodium\crypto_core_ristretto255_scalar_complement(input_comp input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -128,10 +128,10 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
 - [`crypto\crypto_core_ristretto255_scalar_invert`](../../docs/core_catalog/bindings/crypto.lm2#L3598)
 
-  **Call shape:**
+  **Call shape [`crypto_core_ristretto255_scalar_invert`](../../docs/core_catalog/bindings/crypto.lm2#L3598):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_scalar_invert(recip := input_recip; s := input_s)
+  crypto\libsodium\crypto_core_ristretto255_scalar_invert(input_recip input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -142,10 +142,10 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
 - [`crypto\crypto_core_ristretto255_scalar_mul`](../../docs/core_catalog/bindings/crypto.lm2#L3335)
 
-  **Call shape:**
+  **Call shape [`crypto_core_ristretto255_scalar_mul`](../../docs/core_catalog/bindings/crypto.lm2#L3335):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_scalar_mul(z := input_z; x := input_x; y := input_y)
+  crypto\libsodium\crypto_core_ristretto255_scalar_mul(input_z input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -156,10 +156,10 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
 - [`crypto\crypto_core_ristretto255_scalar_negate`](../../docs/core_catalog/bindings/crypto.lm2#L3504)
 
-  **Call shape:**
+  **Call shape [`crypto_core_ristretto255_scalar_negate`](../../docs/core_catalog/bindings/crypto.lm2#L3504):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_scalar_negate(neg := input_neg; s := input_s)
+  crypto\libsodium\crypto_core_ristretto255_scalar_negate(input_neg input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -170,10 +170,10 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
 - [`crypto\crypto_core_ristretto255_scalar_random`](../../docs/core_catalog/bindings/crypto.lm2#L1875)
 
-  **Call shape:**
+  **Call shape [`crypto_core_ristretto255_scalar_random`](../../docs/core_catalog/bindings/crypto.lm2#L1875):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_scalar_random(r := input_r)
+  crypto\libsodium\crypto_core_ristretto255_scalar_random(input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -186,10 +186,10 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
   The interval `s` is sampled from should be at least 317 bits to ensure almost uniformity of `r` over `L`.
 
-  **Call shape:**
+  **Call shape [`crypto_core_ristretto255_scalar_reduce`](../../docs/core_catalog/bindings/crypto.lm2#L3616):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_scalar_reduce(r := input_r; s := input_s)
+  crypto\libsodium\crypto_core_ristretto255_scalar_reduce(input_r input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -200,10 +200,10 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
 - [`crypto\crypto_core_ristretto255_scalar_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3342)
 
-  **Call shape:**
+  **Call shape [`crypto_core_ristretto255_scalar_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3342):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_scalar_sub(z := input_z; x := input_x; y := input_y)
+  crypto\libsodium\crypto_core_ristretto255_scalar_sub(input_z input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -214,7 +214,7 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
 - [`crypto\crypto_core_ristretto255_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6670)
 
-  **Call shape:**
+  **Call shape [`crypto_core_ristretto255_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6670):**
 
   ```lm2
   crypto\libsodium\crypto_core_ristretto255_scalarbytes()
@@ -228,10 +228,10 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
 - [`crypto\crypto_core_ristretto255_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3282)
 
-  **Call shape:**
+  **Call shape [`crypto_core_ristretto255_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3282):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_sub(r := input_r; p := input_p; q := input_q)
+  crypto\libsodium\crypto_core_ristretto255_sub(input_r input_p input_q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -242,10 +242,10 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
 - [`crypto\crypto_core_ristretto255_from_hash`](../../docs/core_catalog/bindings/crypto.lm2#L3546)
 
-  **Call shape:**
+  **Call shape [`crypto_core_ristretto255_from_hash`](../../docs/core_catalog/bindings/crypto.lm2#L3546):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_from_hash(p := input_p; r := input_r)
+  crypto\libsodium\crypto_core_ristretto255_from_hash(input_p input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -256,7 +256,7 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
 - [`crypto\crypto_core_ristretto255_hashbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6660)
 
-  **Call shape:**
+  **Call shape [`crypto_core_ristretto255_hashbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6660):**
 
   ```lm2
   crypto\libsodium\crypto_core_ristretto255_hashbytes()
@@ -287,10 +287,10 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   Easy to use key pair generation
 
-  **Call shape:**
+  **Call shape [`crypto_elligator_key_pair`](../../docs/core_catalog/bindings/crypto.lm2#L23441):**
 
   ```lm2
-  crypto\monocypher\crypto_elligator_key_pair(hidden := input_hidden; secret_key := input_secret_key; seed := input_seed)
+  crypto\monocypher\crypto_elligator_key_pair(input_hidden input_secret_key input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -301,10 +301,10 @@ Load group parameters, prepare a point or key and use the matching representatio
 
 - [`crypto\crypto_elligator_map`](../../docs/core_catalog/bindings/crypto.lm2#L23534)
 
-  **Call shape:**
+  **Call shape [`crypto_elligator_map`](../../docs/core_catalog/bindings/crypto.lm2#L23534):**
 
   ```lm2
-  crypto\monocypher\crypto_elligator_map(curve := input_curve; hidden := input_hidden)
+  crypto\monocypher\crypto_elligator_map(input_curve input_hidden)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -315,10 +315,10 @@ Load group parameters, prepare a point or key and use the matching representatio
 
 - [`crypto\crypto_elligator_rev`](../../docs/core_catalog/bindings/crypto.lm2#L23523)
 
-  **Call shape:**
+  **Call shape [`crypto_elligator_rev`](../../docs/core_catalog/bindings/crypto.lm2#L23523):**
 
   ```lm2
-  crypto\monocypher\crypto_elligator_rev(hidden := input_hidden; curve := input_curve; tweak := input_tweak)
+  crypto\monocypher\crypto_elligator_rev(input_hidden input_curve input_tweak)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -337,10 +337,10 @@ Load group parameters, prepare a point or key and use the matching representatio
   #MBEDTLS_ECP_DP_NONE if the combination of `curve`
   and `bits` is not supported.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecc_group_from_psa`](../../docs/core_catalog/bindings/crypto.lm2#L13774):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecc_group_from_psa(family := input_family; bits := input_bits)
+  crypto\mbedtls\mbedtls_ecc_group_from_psa(input_family input_bits)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -359,10 +359,10 @@ Load group parameters, prepare a point or key and use the matching representatio
   not supported by the ECP module.
   `0` if the curve is not supported in the PSA API.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecc_group_to_psa`](../../docs/core_catalog/bindings/crypto.lm2#L12939):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecc_group_to_psa(grpid := input_grpid; bits := input_bits)
+  crypto\mbedtls\mbedtls_ecc_group_to_psa(input_grpid input_bits)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -378,10 +378,10 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Result:** `0` if doing `ops` basic ops is still allowed,
   #MBEDTLS_ERR_ECP_IN_PROGRESS otherwise.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_check_budget`](../../docs/core_catalog/bindings/crypto.lm2#L10786):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_check_budget(grp := input_grp; rs_ctx := input_rs_ctx; ops := input_ops)
+  crypto\mbedtls\mbedtls_ecp_check_budget(input_grp input_rs_ctx input_ops)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -399,10 +399,10 @@ Load group parameters, prepare a point or key and use the matching representatio
   private key for the given curve.
   Another negative error code on other kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_check_privkey`](../../docs/core_catalog/bindings/crypto.lm2#L10682):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_check_privkey(grp := input_grp; d := input_d)
+  crypto\mbedtls\mbedtls_ecp_check_privkey(input_grp input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -420,10 +420,10 @@ Load group parameters, prepare a point or key and use the matching representatio
   An `MBEDTLS_ERR_ECP_XXX` or an `MBEDTLS_ERR_MPI_XXX`
   error code on calculation failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_check_pub_priv`](../../docs/core_catalog/bindings/crypto.lm2#L10869):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_check_pub_priv(pub := input_pub; prv := input_prv; f_rng := input_f_rng; p_rng := input_p_rng)
+  crypto\mbedtls\mbedtls_ecp_check_pub_priv(input_pub input_prv input_f_rng input_p_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -441,10 +441,10 @@ Load group parameters, prepare a point or key and use the matching representatio
   a valid public key for the given curve.
   Another negative error code on other kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_check_pubkey`](../../docs/core_catalog/bindings/crypto.lm2#L10750):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_check_pubkey(grp := input_grp; pt := input_pt)
+  crypto\mbedtls\mbedtls_ecp_check_pubkey(input_grp input_pt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -461,10 +461,10 @@ Load group parameters, prepare a point or key and use the matching representatio
   #MBEDTLS_ERR_MPI_ALLOC_FAILED on memory-allocation failure.
   Another negative error code for other kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_copy`](../../docs/core_catalog/bindings/crypto.lm2#L16759):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_copy(P := input_P; Q := input_Q)
+  crypto\mbedtls\mbedtls_ecp_copy(input_P input_Q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -500,6 +500,14 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`mbedtls_ecp_curve_info_from_grp_id`](../../docs/core_catalog/bindings/crypto.lm2#L9870):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_ecp_curve_info_from_grp_id(input_grp_id)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [ecp.c:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L427) · [ecp.h:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L556)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d99abb5ae782f855).
@@ -511,10 +519,10 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Result:** The associated curve information on success.
   NULL on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_curve_info_from_name`](../../docs/core_catalog/bindings/crypto.lm2#L9119):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_curve_info_from_name(name := input_name)
+  crypto\mbedtls\mbedtls_ecp_curve_info_from_name(input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -530,10 +538,10 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Result:** The associated curve information on success.
   NULL on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_curve_info_from_tls_id`](../../docs/core_catalog/bindings/crypto.lm2#L10060):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_curve_info_from_tls_id(tls_id := input_tls_id)
+  crypto\mbedtls\mbedtls_ecp_curve_info_from_tls_id(input_tls_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -548,7 +556,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   **Result:** A statically allocated array. The last entry is 0.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_curve_list`](../../docs/core_catalog/bindings/crypto.lm2#L20629):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_curve_list()
@@ -590,6 +598,14 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`mbedtls_ecp_export`](../../docs/core_catalog/bindings/crypto.lm2#L10936):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_ecp_export(input_key input_grp input_d input_Q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [ecp.c:3410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L3410) · [ecp.h:1474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1474)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_37548579c5b2134c).
@@ -602,10 +618,10 @@ Load group parameters, prepare a point or key and use the matching representatio
   An `MBEDTLS_ERR_ECP_XXX` or `MBEDTLS_MPI_XXX` error code
   on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_gen_key`](../../docs/core_catalog/bindings/crypto.lm2#L12923):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_gen_key(grp_id := input_grp_id; key := input_key; f_rng := input_f_rng; p_rng := input_p_rng)
+  crypto\mbedtls\mbedtls_ecp_gen_key(input_grp_id input_key input_f_rng input_p_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -622,10 +638,10 @@ Load group parameters, prepare a point or key and use the matching representatio
   An `MBEDTLS_ERR_ECP_XXX` or `MBEDTLS_MPI_XXX` error code
   on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_gen_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L16566):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_gen_keypair(grp := input_grp; d := input_d; Q := input_Q; f_rng := input_f_rng; p_rng := input_p_rng)
+  crypto\mbedtls\mbedtls_ecp_gen_keypair(input_grp input_d input_Q input_f_rng input_p_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -642,10 +658,10 @@ Load group parameters, prepare a point or key and use the matching representatio
   An `MBEDTLS_ERR_ECP_XXX` or `MBEDTLS_MPI_XXX` error code
   on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_gen_keypair_base`](../../docs/core_catalog/bindings/crypto.lm2#L16279):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_gen_keypair_base(grp := input_grp; G := input_G; d := input_d; Q := input_Q; f_rng := input_f_rng; p_rng := input_p_rng)
+  crypto\mbedtls\mbedtls_ecp_gen_keypair_base(input_grp input_G input_d input_Q input_f_rng input_p_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -662,10 +678,10 @@ Load group parameters, prepare a point or key and use the matching representatio
   An `MBEDTLS_ERR_ECP_XXX` or `MBEDTLS_MPI_XXX` error code
   on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_gen_privkey`](../../docs/core_catalog/bindings/crypto.lm2#L10805):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_gen_privkey(grp := input_grp; d := input_d; f_rng := input_f_rng; p_rng := input_p_rng)
+  crypto\mbedtls\mbedtls_ecp_gen_privkey(input_grp input_d input_f_rng input_p_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -678,10 +694,10 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   Get the type of a curve
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L9330):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_get_type(grp := input_grp)
+  crypto\mbedtls\mbedtls_ecp_get_type(input_grp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -697,10 +713,10 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Result:** `1` if  A = -3 .
   `0` Otherwise.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_group_a_is_minus_3`](../../docs/core_catalog/bindings/crypto.lm2#L9342):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_group_a_is_minus_3(grp := input_grp)
+  crypto\mbedtls\mbedtls_ecp_group_a_is_minus_3(input_grp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -717,10 +733,10 @@ Load group parameters, prepare a point or key and use the matching representatio
   #MBEDTLS_ERR_MPI_ALLOC_FAILED on memory-allocation failure.
   Another negative error code on other kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_group_copy`](../../docs/core_catalog/bindings/crypto.lm2#L16294):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_group_copy(dst := input_dst; src := input_src)
+  crypto\mbedtls\mbedtls_ecp_group_copy(input_dst input_src)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -733,10 +749,10 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   This function frees the components of an ECP group.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_group_free`](../../docs/core_catalog/bindings/crypto.lm2#L21215):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_group_free(grp := input_grp)
+  crypto\mbedtls\mbedtls_ecp_group_free(input_grp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -749,10 +765,10 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   This function initializes an ECP group context without loading any domain parameters.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_group_init`](../../docs/core_catalog/bindings/crypto.lm2#L21221):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_group_init(grp := input_grp)
+  crypto\mbedtls\mbedtls_ecp_group_init(input_grp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -770,10 +786,10 @@ Load group parameters, prepare a point or key and use the matching representatio
   correspond to a known group.
   Another negative error code on other kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_group_load`](../../docs/core_catalog/bindings/crypto.lm2#L16379):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_group_load(grp := input_grp; id := input_id)
+  crypto\mbedtls\mbedtls_ecp_group_load(input_grp input_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -789,7 +805,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Result:** A statically allocated array,
   terminated with MBEDTLS_ECP_DP_NONE.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_grp_id_list`](../../docs/core_catalog/bindings/crypto.lm2#L20640):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_grp_id_list()
@@ -809,10 +825,10 @@ Load group parameters, prepare a point or key and use the matching representatio
   `0` if the point is non-zero.
   A negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_is_zero`](../../docs/core_catalog/bindings/crypto.lm2#L21250):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_is_zero(pt := input_pt)
+  crypto\mbedtls\mbedtls_ecp_is_zero(input_pt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -830,10 +846,10 @@ Load group parameters, prepare a point or key and use the matching representatio
   An `MBEDTLS_ERR_ECP_XXX` or an `MBEDTLS_ERR_MPI_XXX`
   error code on calculation failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_keypair_calc_public`](../../docs/core_catalog/bindings/crypto.lm2#L16744):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_keypair_calc_public(key := input_key; f_rng := input_f_rng; p_rng := input_p_rng)
+  crypto\mbedtls\mbedtls_ecp_keypair_calc_public(input_key input_f_rng input_p_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -846,10 +862,10 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   This function frees the components of a key pair.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_keypair_free`](../../docs/core_catalog/bindings/crypto.lm2#L21232):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_keypair_free(key := input_key)
+  crypto\mbedtls\mbedtls_ecp_keypair_free(input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -887,6 +903,14 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`mbedtls_ecp_keypair_get_group_id`](../../docs/core_catalog/bindings/crypto.lm2#L9355):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_ecp_keypair_get_group_id(input_key)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [ecp.h:1462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1462) · [ecp.h:1471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1471)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_65d78ebfddb67f57).
@@ -895,10 +919,10 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   This function initializes a key pair as an invalid one.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_keypair_init`](../../docs/core_catalog/bindings/crypto.lm2#L21238):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_keypair_init(key := input_key)
+  crypto\mbedtls\mbedtls_ecp_keypair_init(input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -917,10 +941,10 @@ Load group parameters, prepare a point or key and use the matching representatio
   #MBEDTLS_ERR_MPI_ALLOC_FAILED on memory-allocation failure.
   Another negative error code on other kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_mul`](../../docs/core_catalog/bindings/crypto.lm2#L16479):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_mul(grp := input_grp; R := input_R; m := input_m; P := input_P; f_rng := input_f_rng; p_rng := input_p_rng)
+  crypto\mbedtls\mbedtls_ecp_mul(input_grp input_R input_m input_P input_f_rng input_p_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -941,10 +965,10 @@ Load group parameters, prepare a point or key and use the matching representatio
   operations was reached: see `mbedtls_ecp_set_max_ops`().
   Another negative error code on other kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_mul_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16453):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_mul_restartable(grp := input_grp; R := input_R; m := input_m; P := input_P; f_rng := input_f_rng; p_rng := input_p_rng; rs_ctx := input_rs_ctx)
+  crypto\mbedtls\mbedtls_ecp_mul_restartable(input_grp input_R input_m input_P input_f_rng input_p_rng input_rs_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -966,10 +990,10 @@ Load group parameters, prepare a point or key and use the matching representatio
   designate a short Weierstrass curve.
   Another negative error code on other kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_muladd`](../../docs/core_catalog/bindings/crypto.lm2#L16424):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_muladd(grp := input_grp; R := input_R; m := input_m; P := input_P; n := input_n; Q := input_Q)
+  crypto\mbedtls\mbedtls_ecp_muladd(input_grp input_R input_m input_P input_n input_Q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -993,10 +1017,10 @@ Load group parameters, prepare a point or key and use the matching representatio
   operations was reached: see `mbedtls_ecp_set_max_ops`().
   Another negative error code on other kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_muladd_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16509):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_muladd_restartable(grp := input_grp; R := input_R; m := input_m; P := input_P; n := input_n; Q := input_Q; rs_ctx := input_rs_ctx)
+  crypto\mbedtls\mbedtls_ecp_muladd_restartable(input_grp input_R input_m input_P input_n input_Q input_rs_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1012,10 +1036,10 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Result:** `0` if the points are equal.
   #MBEDTLS_ERR_ECP_BAD_INPUT_DATA if the points are not equal.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_point_cmp`](../../docs/core_catalog/bindings/crypto.lm2#L9369):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_point_cmp(P := input_P; Q := input_Q)
+  crypto\mbedtls\mbedtls_ecp_point_cmp(input_P input_Q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1048,6 +1072,14 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`mbedtls_ecp_point_free`](../../docs/core_catalog/bindings/crypto.lm2#L21267):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_ecp_point_free(input_pt)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [ecp.c:543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L543) · [ecp.h:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L614)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2946f2d8f35d5a62).
@@ -1076,6 +1108,14 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`mbedtls_ecp_point_init`](../../docs/core_catalog/bindings/crypto.lm2#L21273):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_ecp_point_init(input_pt)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [ecp.c:501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L501) · [ecp.h:589](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L589)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f888b1fdf3054141).
@@ -1090,10 +1130,10 @@ Load group parameters, prepare a point or key and use the matching representatio
   #MBEDTLS_ERR_ECP_FEATURE_UNAVAILABLE if the import for the
   given group is not implemented.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_point_read_binary`](../../docs/core_catalog/bindings/crypto.lm2#L10826):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_point_read_binary(grp := input_grp; P := input_P; buf := input_buf; ilen := input_ilen)
+  crypto\mbedtls\mbedtls_ecp_point_read_binary(input_grp input_P input_buf input_ilen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1109,10 +1149,10 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Result:** `0` on success.
   An `MBEDTLS_ERR_MPI_XXX` error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_point_read_string`](../../docs/core_catalog/bindings/crypto.lm2#L16777):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_point_read_string(P := input_P; radix := input_radix; x := input_x; y := input_y)
+  crypto\mbedtls\mbedtls_ecp_point_read_string(input_P input_radix input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1132,10 +1172,10 @@ Load group parameters, prepare a point or key and use the matching representatio
   or the export for the given group is not implemented.
   Another negative error code on other kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_point_write_binary`](../../docs/core_catalog/bindings/crypto.lm2#L10709):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_point_write_binary(grp := input_grp; P := input_P; format := input_format; olen := input_olen; buf := input_buf; buflen := input_buflen)
+  crypto\mbedtls\mbedtls_ecp_point_write_binary(input_grp input_P input_format input_olen input_buf input_buflen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1156,10 +1196,10 @@ Load group parameters, prepare a point or key and use the matching representatio
   the group is not implemented.
   Another negative error code on different kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_read_key`](../../docs/core_catalog/bindings/crypto.lm2#L12882):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_read_key(grp_id := input_grp_id; key := input_key; buf := input_buf; buflen := input_buflen)
+  crypto\mbedtls\mbedtls_ecp_read_key(input_grp_id input_key input_buf input_buflen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1172,10 +1212,10 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   Free the components of a restart context.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L21284):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_restart_free(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_ecp_restart_free(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1188,10 +1228,10 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   Initialize a restart context.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L21290):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_restart_init(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_ecp_restart_init(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1207,7 +1247,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Result:** `0` if `max_ops` == 0 (restart disabled)
   `1` otherwise (restart enabled)
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_restart_is_enabled`](../../docs/core_catalog/bindings/crypto.lm2#L20791):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_restart_is_enabled()
@@ -1226,10 +1266,10 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Result:** `0` on success.
   `1` on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10182):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_self_test(verbose := input_verbose)
+  crypto\mbedtls\mbedtls_ecp_self_test(input_verbose)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1242,10 +1282,10 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   Set the maximum number of basic operations done in a row.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_set_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L21979):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_set_max_ops(max_ops := input_max_ops)
+  crypto\mbedtls\mbedtls_ecp_set_max_ops(input_max_ops)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1286,6 +1326,14 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`mbedtls_ecp_set_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L12904):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_ecp_set_public_key(input_grp_id input_key input_Q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [ecp.h:1252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1252) · [ecp.h:1280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1280)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b09d0dae692de071).
@@ -1298,10 +1346,10 @@ Load group parameters, prepare a point or key and use the matching representatio
   #MBEDTLS_ERR_MPI_ALLOC_FAILED on memory-allocation failure.
   Another negative error code on other kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_set_zero`](../../docs/core_catalog/bindings/crypto.lm2#L21258):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_set_zero(pt := input_pt)
+  crypto\mbedtls\mbedtls_ecp_set_zero(input_pt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1320,10 +1368,10 @@ Load group parameters, prepare a point or key and use the matching representatio
   recognized.
   Another negative error code on other kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_tls_read_group`](../../docs/core_catalog/bindings/crypto.lm2#L16364):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_tls_read_group(grp := input_grp; buf := input_buf; len := input_len)
+  crypto\mbedtls\mbedtls_ecp_tls_read_group(input_grp input_buf input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1342,10 +1390,10 @@ Load group parameters, prepare a point or key and use the matching representatio
   recognized.
   Another negative error code on other kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_tls_read_group_id`](../../docs/core_catalog/bindings/crypto.lm2#L16398):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_tls_read_group_id(grp := input_grp; buf := input_buf; len := input_len)
+  crypto\mbedtls\mbedtls_ecp_tls_read_group_id(input_grp input_buf input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1363,10 +1411,10 @@ Load group parameters, prepare a point or key and use the matching representatio
   failure.
   #MBEDTLS_ERR_ECP_BAD_INPUT_DATA if input is invalid.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_tls_read_point`](../../docs/core_catalog/bindings/crypto.lm2#L10770):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_tls_read_point(grp := input_grp; pt := input_pt; buf := input_buf; len := input_len)
+  crypto\mbedtls\mbedtls_ecp_tls_read_point(input_grp input_pt input_buf input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1384,10 +1432,10 @@ Load group parameters, prepare a point or key and use the matching representatio
   buffer is too small to hold the exported group.
   Another negative error code on other kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_tls_write_group`](../../docs/core_catalog/bindings/crypto.lm2#L10846):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_tls_write_group(grp := input_grp; olen := input_olen; buf := input_buf; blen := input_blen)
+  crypto\mbedtls\mbedtls_ecp_tls_write_group(input_grp input_olen input_buf input_blen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1406,10 +1454,10 @@ Load group parameters, prepare a point or key and use the matching representatio
   is too small to hold the exported point.
   Another negative error code on other kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_tls_write_point`](../../docs/core_catalog/bindings/crypto.lm2#L10734):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_tls_write_point(grp := input_grp; pt := input_pt; format := input_format; olen := input_olen; buf := input_buf; blen := input_blen)
+  crypto\mbedtls\mbedtls_ecp_tls_write_point(input_grp input_pt input_format input_olen input_buf input_blen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1428,10 +1476,10 @@ Load group parameters, prepare a point or key and use the matching representatio
   representation is larger than the available space in `buf.`
   Another negative error code on different kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_write_key`](../../docs/core_catalog/bindings/crypto.lm2#L16725):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_write_key(key := input_key; buf := input_buf; buflen := input_buflen)
+  crypto\mbedtls\mbedtls_ecp_write_key(input_key input_buf input_buflen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1451,10 +1499,10 @@ Load group parameters, prepare a point or key and use the matching representatio
   set in `key.`
   Another negative error code on different kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecp_write_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L10914):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_write_key_ext(key := input_key; olen := input_olen; buf := input_buf; buflen := input_buflen)
+  crypto\mbedtls\mbedtls_ecp_write_key_ext(input_key input_olen input_buf input_buflen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1493,6 +1541,14 @@ Load group parameters, prepare a point or key and use the matching representatio
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+
+  **Call shape [`mbedtls_ecp_write_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L10893):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_ecp_write_public_key(input_key input_format input_olen input_buf input_buflen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [ecp.c:3341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L3341) · [ecp.h:1391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1391)
 

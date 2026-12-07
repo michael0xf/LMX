@@ -48,7 +48,7 @@ C99Help_media_minimp3:
             size_t: buf_size
             return: int
             run:
-                return: audio\mp3dec_detect_buf(buf := buf; buf_size := buf_size)
+                return: audio\mp3dec_detect_buf(buf buf_size)
     ---
     Tests:
         []char: file "media_minimp3.help.lm2"
@@ -64,7 +64,7 @@ C99Help_media_minimp3:
             check:
                 c.lmx_media_minimp3_readonly_uint8_t_1a2725103c: input00_00 buf
                 size_t: input00_01 buf_size
-                int: actual00 C99Help_media_minimp3\Examples\usage\run(buf := input00_00; buf_size := input00_01)
+                int: actual00 C99Help_media_minimp3\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (-4)
                     return: 0
                 return: 1

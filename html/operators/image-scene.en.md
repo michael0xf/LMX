@@ -37,10 +37,10 @@ Parsing creates a scene description; external buffers and geometry data are load
 
 - [`image\scene\cgltf_accessor_read_float`](../../docs/core_catalog/bindings/image.lm2#L65492)
 
-  **Call shape:**
+  **Call shape [`cgltf_accessor_read_float`](../../docs/core_catalog/bindings/image.lm2#L65492):**
 
   ```lm2
-  image\scene\cgltf\cgltf_accessor_read_float(accessor := input_accessor; index := input_index; out := input_out; element_size := input_element_size)
+  image\scene\cgltf\cgltf_accessor_read_float(input_accessor input_index input_out input_element_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -51,10 +51,10 @@ Parsing creates a scene description; external buffers and geometry data are load
 
 - [`image\scene\cgltf_accessor_read_index`](../../docs/core_catalog/bindings/image.lm2#L65504)
 
-  **Call shape:**
+  **Call shape [`cgltf_accessor_read_index`](../../docs/core_catalog/bindings/image.lm2#L65504):**
 
   ```lm2
-  image\scene\cgltf\cgltf_accessor_read_index(accessor := input_accessor; index := input_index)
+  image\scene\cgltf\cgltf_accessor_read_index(input_accessor input_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -65,10 +65,10 @@ Parsing creates a scene description; external buffers and geometry data are load
 
 - [`image\scene\cgltf_accessor_read_uint`](../../docs/core_catalog/bindings/image.lm2#L65476)
 
-  **Call shape:**
+  **Call shape [`cgltf_accessor_read_uint`](../../docs/core_catalog/bindings/image.lm2#L65476):**
 
   ```lm2
-  image\scene\cgltf\cgltf_accessor_read_uint(accessor := input_accessor; index := input_index; out := input_out; element_size := input_element_size)
+  image\scene\cgltf\cgltf_accessor_read_uint(input_accessor input_index input_out input_element_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -79,10 +79,10 @@ Parsing creates a scene description; external buffers and geometry data are load
 
 - [`image\scene\cgltf_load_buffer_base64`](../../docs/core_catalog/bindings/image.lm2#L65776)
 
-  **Call shape:**
+  **Call shape [`cgltf_load_buffer_base64`](../../docs/core_catalog/bindings/image.lm2#L65776):**
 
   ```lm2
-  image\scene\cgltf\cgltf_load_buffer_base64(options := input_options; size := input_size; base64 := input_base64; out_data := input_out_data)
+  image\scene\cgltf\cgltf_load_buffer_base64(input_options input_size input_base64 input_out_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -93,10 +93,10 @@ Parsing creates a scene description; external buffers and geometry data are load
 
 - [`image\scene\cgltf_load_buffers`](../../docs/core_catalog/bindings/image.lm2#L65834)
 
-  **Call shape:**
+  **Call shape [`cgltf_load_buffers`](../../docs/core_catalog/bindings/image.lm2#L65834):**
 
   ```lm2
-  image\scene\cgltf\cgltf_load_buffers(options := input_options; data := input_data; gltf_path := input_gltf_path)
+  image\scene\cgltf\cgltf_load_buffers(input_options input_data input_gltf_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -107,10 +107,10 @@ Parsing creates a scene description; external buffers and geometry data are load
 
 - [`image\scene\cgltf_parse`](../../docs/core_catalog/bindings/image.lm2#L65792)
 
-  **Call shape:**
+  **Call shape [`cgltf_parse`](../../docs/core_catalog/bindings/image.lm2#L65792):**
 
   ```lm2
-  image\scene\cgltf\cgltf_parse(options := input_options; data := input_data; size := input_size; out_data := input_out_data)
+  image\scene\cgltf\cgltf_parse(input_options input_data input_size input_out_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -121,10 +121,10 @@ Parsing creates a scene description; external buffers and geometry data are load
 
 - [`image\scene\cgltf_parse_file`](../../docs/core_catalog/bindings/image.lm2#L65806)
 
-  **Call shape:**
+  **Call shape [`cgltf_parse_file`](../../docs/core_catalog/bindings/image.lm2#L65806):**
 
   ```lm2
-  image\scene\cgltf\cgltf_parse_file(options := input_options; path := input_path; out_data := input_out_data)
+  image\scene\cgltf\cgltf_parse_file(input_options input_path input_out_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -135,10 +135,10 @@ Parsing creates a scene description; external buffers and geometry data are load
 
 - [`image\scene\fast_obj_read`](../../docs/core_catalog/bindings/image.lm2#L65989)
 
-  **Call shape:**
+  **Call shape [`fast_obj_read`](../../docs/core_catalog/bindings/image.lm2#L65989):**
 
   ```lm2
-  image\scene\fast_obj\fast_obj_read(path := input_path)
+  image\scene\fast_obj\fast_obj_read(input_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -149,10 +149,10 @@ Parsing creates a scene description; external buffers and geometry data are load
 
 - [`image\scene\fast_obj_read_with_callbacks`](../../docs/core_catalog/bindings/image.lm2#L66003)
 
-  **Call shape:**
+  **Call shape [`fast_obj_read_with_callbacks`](../../docs/core_catalog/bindings/image.lm2#L66003):**
 
   ```lm2
-  image\scene\fast_obj\fast_obj_read_with_callbacks(path := input_path; callbacks := input_callbacks; user_data := input_user_data)
+  image\scene\fast_obj\fast_obj_read_with_callbacks(input_path input_callbacks input_user_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -176,7 +176,7 @@ Examples:
         @: user_data
         return: @c.fastObjMesh
         run:
-            return: image\scene\fast_obj_read_with_callbacks(path := path; callbacks := callbacks; user_data := user_data)
+            return: image\scene\fast_obj_read_with_callbacks(path callbacks user_data)
 ```
 
 Native inputs of this example:
@@ -208,10 +208,10 @@ Nodes define hierarchy and transforms, meshes define geometry, and materials def
 
 - [`image\scene\cgltf_animation_channel_index`](../../docs/core_catalog/bindings/image.lm2#L65546)
 
-  **Call shape:**
+  **Call shape [`cgltf_animation_channel_index`](../../docs/core_catalog/bindings/image.lm2#L65546):**
 
   ```lm2
-  image\scene\cgltf\cgltf_animation_channel_index(animation := input_animation; object := input_object)
+  image\scene\cgltf\cgltf_animation_channel_index(input_animation input_object)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -222,10 +222,10 @@ Nodes define hierarchy and transforms, meshes define geometry, and materials def
 
 - [`image\scene\cgltf_animation_index`](../../docs/core_catalog/bindings/image.lm2#L65719)
 
-  **Call shape:**
+  **Call shape [`cgltf_animation_index`](../../docs/core_catalog/bindings/image.lm2#L65719):**
 
   ```lm2
-  image\scene\cgltf\cgltf_animation_index(data := input_data; object := input_object)
+  image\scene\cgltf\cgltf_animation_index(input_data input_object)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -236,10 +236,10 @@ Nodes define hierarchy and transforms, meshes define geometry, and materials def
 
 - [`image\scene\cgltf_animation_sampler_index`](../../docs/core_catalog/bindings/image.lm2#L65558)
 
-  **Call shape:**
+  **Call shape [`cgltf_animation_sampler_index`](../../docs/core_catalog/bindings/image.lm2#L65558):**
 
   ```lm2
-  image\scene\cgltf\cgltf_animation_sampler_index(animation := input_animation; object := input_object)
+  image\scene\cgltf\cgltf_animation_sampler_index(input_animation input_object)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -250,10 +250,10 @@ Nodes define hierarchy and transforms, meshes define geometry, and materials def
 
 - [`image\scene\cgltf_material_index`](../../docs/core_catalog/bindings/image.lm2#L65671)
 
-  **Call shape:**
+  **Call shape [`cgltf_material_index`](../../docs/core_catalog/bindings/image.lm2#L65671):**
 
   ```lm2
-  image\scene\cgltf\cgltf_material_index(data := input_data; object := input_object)
+  image\scene\cgltf\cgltf_material_index(input_data input_object)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -264,10 +264,10 @@ Nodes define hierarchy and transforms, meshes define geometry, and materials def
 
 - [`image\scene\cgltf_mesh_index`](../../docs/core_catalog/bindings/image.lm2#L65582)
 
-  **Call shape:**
+  **Call shape [`cgltf_mesh_index`](../../docs/core_catalog/bindings/image.lm2#L65582):**
 
   ```lm2
-  image\scene\cgltf\cgltf_mesh_index(data := input_data; object := input_object)
+  image\scene\cgltf\cgltf_mesh_index(input_data input_object)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -278,10 +278,10 @@ Nodes define hierarchy and transforms, meshes define geometry, and materials def
 
 - [`image\scene\cgltf_node_index`](../../docs/core_catalog/bindings/image.lm2#L65623)
 
-  **Call shape:**
+  **Call shape [`cgltf_node_index`](../../docs/core_catalog/bindings/image.lm2#L65623):**
 
   ```lm2
-  image\scene\cgltf\cgltf_node_index(data := input_data; object := input_object)
+  image\scene\cgltf\cgltf_node_index(input_data input_object)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -292,10 +292,10 @@ Nodes define hierarchy and transforms, meshes define geometry, and materials def
 
 - [`image\scene\cgltf_node_transform_local`](../../docs/core_catalog/bindings/image.lm2#L65754)
 
-  **Call shape:**
+  **Call shape [`cgltf_node_transform_local`](../../docs/core_catalog/bindings/image.lm2#L65754):**
 
   ```lm2
-  image\scene\cgltf\cgltf_node_transform_local(node := input_node; out_matrix := input_out_matrix)
+  image\scene\cgltf\cgltf_node_transform_local(input_node input_out_matrix)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -306,10 +306,10 @@ Nodes define hierarchy and transforms, meshes define geometry, and materials def
 
 - [`image\scene\cgltf_node_transform_world`](../../docs/core_catalog/bindings/image.lm2#L65760)
 
-  **Call shape:**
+  **Call shape [`cgltf_node_transform_world`](../../docs/core_catalog/bindings/image.lm2#L65760):**
 
   ```lm2
-  image\scene\cgltf\cgltf_node_transform_world(node := input_node; out_matrix := input_out_matrix)
+  image\scene\cgltf\cgltf_node_transform_world(input_node input_out_matrix)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -320,10 +320,10 @@ Nodes define hierarchy and transforms, meshes define geometry, and materials def
 
 - [`image\scene\cgltf_skin_index`](../../docs/core_catalog/bindings/image.lm2#L65647)
 
-  **Call shape:**
+  **Call shape [`cgltf_skin_index`](../../docs/core_catalog/bindings/image.lm2#L65647):**
 
   ```lm2
-  image\scene\cgltf\cgltf_skin_index(data := input_data; object := input_object)
+  image\scene\cgltf\cgltf_skin_index(input_data input_object)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -334,10 +334,10 @@ Nodes define hierarchy and transforms, meshes define geometry, and materials def
 
 - [`image\scene\cgltf_texture_index`](../../docs/core_catalog/bindings/image.lm2#L65611)
 
-  **Call shape:**
+  **Call shape [`cgltf_texture_index`](../../docs/core_catalog/bindings/image.lm2#L65611):**
 
   ```lm2
-  image\scene\cgltf\cgltf_texture_index(data := input_data; object := input_object)
+  image\scene\cgltf\cgltf_texture_index(input_data input_object)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -364,10 +364,10 @@ An accessor defines element type, component count and data layout. Reading helpe
 
 - [`image\scene\cgltf_accessor_index`](../../docs/core_catalog/bindings/image.lm2#L65731)
 
-  **Call shape:**
+  **Call shape [`cgltf_accessor_index`](../../docs/core_catalog/bindings/image.lm2#L65731):**
 
   ```lm2
-  image\scene\cgltf\cgltf_accessor_index(data := input_data; object := input_object)
+  image\scene\cgltf\cgltf_accessor_index(input_data input_object)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -378,10 +378,10 @@ An accessor defines element type, component count and data layout. Reading helpe
 
 - [`image\scene\cgltf_accessor_unpack_floats`](../../docs/core_catalog/bindings/image.lm2#L65534)
 
-  **Call shape:**
+  **Call shape [`cgltf_accessor_unpack_floats`](../../docs/core_catalog/bindings/image.lm2#L65534):**
 
   ```lm2
-  image\scene\cgltf\cgltf_accessor_unpack_floats(accessor := input_accessor; out := input_out; float_count := input_float_count)
+  image\scene\cgltf\cgltf_accessor_unpack_floats(input_accessor input_out input_float_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -392,10 +392,10 @@ An accessor defines element type, component count and data layout. Reading helpe
 
 - [`image\scene\cgltf_accessor_unpack_indices`](../../docs/core_catalog/bindings/image.lm2#L65520)
 
-  **Call shape:**
+  **Call shape [`cgltf_accessor_unpack_indices`](../../docs/core_catalog/bindings/image.lm2#L65520):**
 
   ```lm2
-  image\scene\cgltf\cgltf_accessor_unpack_indices(accessor := input_accessor; out := input_out; out_component_size := input_out_component_size; index_count := input_index_count)
+  image\scene\cgltf\cgltf_accessor_unpack_indices(input_accessor input_out input_out_component_size input_index_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -406,10 +406,10 @@ An accessor defines element type, component count and data layout. Reading helpe
 
 - [`image\scene\cgltf_buffer_index`](../../docs/core_catalog/bindings/image.lm2#L65683)
 
-  **Call shape:**
+  **Call shape [`cgltf_buffer_index`](../../docs/core_catalog/bindings/image.lm2#L65683):**
 
   ```lm2
-  image\scene\cgltf\cgltf_buffer_index(data := input_data; object := input_object)
+  image\scene\cgltf\cgltf_buffer_index(input_data input_object)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -420,10 +420,10 @@ An accessor defines element type, component count and data layout. Reading helpe
 
 - [`image\scene\cgltf_buffer_view_data`](../../docs/core_catalog/bindings/image.lm2#L65448)
 
-  **Call shape:**
+  **Call shape [`cgltf_buffer_view_data`](../../docs/core_catalog/bindings/image.lm2#L65448):**
 
   ```lm2
-  image\scene\cgltf\cgltf_buffer_view_data(view := input_view)
+  image\scene\cgltf\cgltf_buffer_view_data(input_view)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -434,10 +434,10 @@ An accessor defines element type, component count and data layout. Reading helpe
 
 - [`image\scene\cgltf_buffer_view_index`](../../docs/core_catalog/bindings/image.lm2#L65659)
 
-  **Call shape:**
+  **Call shape [`cgltf_buffer_view_index`](../../docs/core_catalog/bindings/image.lm2#L65659):**
 
   ```lm2
-  image\scene\cgltf\cgltf_buffer_view_index(data := input_data; object := input_object)
+  image\scene\cgltf\cgltf_buffer_view_index(input_data input_object)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -448,10 +448,10 @@ An accessor defines element type, component count and data layout. Reading helpe
 
 - [`image\scene\cgltf_calc_size`](../../docs/core_catalog/bindings/image.lm2#L65460)
 
-  **Call shape:**
+  **Call shape [`cgltf_calc_size`](../../docs/core_catalog/bindings/image.lm2#L65460):**
 
   ```lm2
-  image\scene\cgltf\cgltf_calc_size(type := input_type; component_type := input_component_type)
+  image\scene\cgltf\cgltf_calc_size(input_type input_component_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -462,10 +462,10 @@ An accessor defines element type, component count and data layout. Reading helpe
 
 - [`image\scene\cgltf_camera_index`](../../docs/core_catalog/bindings/image.lm2#L65695)
 
-  **Call shape:**
+  **Call shape [`cgltf_camera_index`](../../docs/core_catalog/bindings/image.lm2#L65695):**
 
   ```lm2
-  image\scene\cgltf\cgltf_camera_index(data := input_data; object := input_object)
+  image\scene\cgltf\cgltf_camera_index(input_data input_object)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -476,10 +476,10 @@ An accessor defines element type, component count and data layout. Reading helpe
 
 - [`image\scene\cgltf_component_size`](../../docs/core_catalog/bindings/image.lm2#L65428)
 
-  **Call shape:**
+  **Call shape [`cgltf_component_size`](../../docs/core_catalog/bindings/image.lm2#L65428):**
 
   ```lm2
-  image\scene\cgltf\cgltf_component_size(component_type := input_component_type)
+  image\scene\cgltf\cgltf_component_size(input_component_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -492,10 +492,10 @@ An accessor defines element type, component count and data layout. Reading helpe
 
   this function is deprecated and will be removed in the future; use cgltf_extras::data instead
 
-  **Call shape:**
+  **Call shape [`cgltf_copy_extras_json`](../../docs/core_catalog/bindings/image.lm2#L65599):**
 
   ```lm2
-  image\scene\cgltf\cgltf_copy_extras_json(data := input_data; extras := input_extras; dest := input_dest; dest_size := input_dest_size)
+  image\scene\cgltf\cgltf_copy_extras_json(input_data input_extras input_dest input_dest_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -506,10 +506,10 @@ An accessor defines element type, component count and data layout. Reading helpe
 
 - [`image\scene\cgltf_decode_string`](../../docs/core_catalog/bindings/image.lm2#L65892)
 
-  **Call shape:**
+  **Call shape [`cgltf_decode_string`](../../docs/core_catalog/bindings/image.lm2#L65892):**
 
   ```lm2
-  image\scene\cgltf\cgltf_decode_string(string := input_string)
+  image\scene\cgltf\cgltf_decode_string(input_string)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -520,10 +520,10 @@ An accessor defines element type, component count and data layout. Reading helpe
 
 - [`image\scene\cgltf_decode_uri`](../../docs/core_catalog/bindings/image.lm2#L65901)
 
-  **Call shape:**
+  **Call shape [`cgltf_decode_uri`](../../docs/core_catalog/bindings/image.lm2#L65901):**
 
   ```lm2
-  image\scene\cgltf\cgltf_decode_uri(uri := input_uri)
+  image\scene\cgltf\cgltf_decode_uri(input_uri)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -534,10 +534,10 @@ An accessor defines element type, component count and data layout. Reading helpe
 
 - [`image\scene\cgltf_find_accessor`](../../docs/core_catalog/bindings/image.lm2#L65864)
 
-  **Call shape:**
+  **Call shape [`cgltf_find_accessor`](../../docs/core_catalog/bindings/image.lm2#L65864):**
 
   ```lm2
-  image\scene\cgltf\cgltf_find_accessor(prim := input_prim; type := input_type; index := input_index)
+  image\scene\cgltf\cgltf_find_accessor(input_prim input_type input_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -548,10 +548,10 @@ An accessor defines element type, component count and data layout. Reading helpe
 
 - [`image\scene\cgltf_free`](../../docs/core_catalog/bindings/image.lm2#L65882)
 
-  **Call shape:**
+  **Call shape [`cgltf_free`](../../docs/core_catalog/bindings/image.lm2#L65882):**
 
   ```lm2
-  image\scene\cgltf\cgltf_free(data := input_data)
+  image\scene\cgltf\cgltf_free(input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -562,10 +562,10 @@ An accessor defines element type, component count and data layout. Reading helpe
 
 - [`image\scene\cgltf_image_index`](../../docs/core_catalog/bindings/image.lm2#L65635)
 
-  **Call shape:**
+  **Call shape [`cgltf_image_index`](../../docs/core_catalog/bindings/image.lm2#L65635):**
 
   ```lm2
-  image\scene\cgltf\cgltf_image_index(data := input_data; object := input_object)
+  image\scene\cgltf\cgltf_image_index(input_data input_object)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -576,10 +576,10 @@ An accessor defines element type, component count and data layout. Reading helpe
 
 - [`image\scene\cgltf_light_index`](../../docs/core_catalog/bindings/image.lm2#L65707)
 
-  **Call shape:**
+  **Call shape [`cgltf_light_index`](../../docs/core_catalog/bindings/image.lm2#L65707):**
 
   ```lm2
-  image\scene\cgltf\cgltf_light_index(data := input_data; object := input_object)
+  image\scene\cgltf\cgltf_light_index(input_data input_object)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -590,10 +590,10 @@ An accessor defines element type, component count and data layout. Reading helpe
 
 - [`image\scene\cgltf_num_components`](../../docs/core_catalog/bindings/image.lm2#L65438)
 
-  **Call shape:**
+  **Call shape [`cgltf_num_components`](../../docs/core_catalog/bindings/image.lm2#L65438):**
 
   ```lm2
-  image\scene\cgltf\cgltf_num_components(type := input_type)
+  image\scene\cgltf\cgltf_num_components(input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -604,10 +604,10 @@ An accessor defines element type, component count and data layout. Reading helpe
 
 - [`image\scene\cgltf_sampler_index`](../../docs/core_catalog/bindings/image.lm2#L65570)
 
-  **Call shape:**
+  **Call shape [`cgltf_sampler_index`](../../docs/core_catalog/bindings/image.lm2#L65570):**
 
   ```lm2
-  image\scene\cgltf\cgltf_sampler_index(data := input_data; object := input_object)
+  image\scene\cgltf\cgltf_sampler_index(input_data input_object)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -618,10 +618,10 @@ An accessor defines element type, component count and data layout. Reading helpe
 
 - [`image\scene\cgltf_scene_index`](../../docs/core_catalog/bindings/image.lm2#L65743)
 
-  **Call shape:**
+  **Call shape [`cgltf_scene_index`](../../docs/core_catalog/bindings/image.lm2#L65743):**
 
   ```lm2
-  image\scene\cgltf\cgltf_scene_index(data := input_data; object := input_object)
+  image\scene\cgltf\cgltf_scene_index(input_data input_object)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -632,10 +632,10 @@ An accessor defines element type, component count and data layout. Reading helpe
 
 - [`image\scene\cgltf_validate`](../../docs/core_catalog/bindings/image.lm2#L65874)
 
-  **Call shape:**
+  **Call shape [`cgltf_validate`](../../docs/core_catalog/bindings/image.lm2#L65874):**
 
   ```lm2
-  image\scene\cgltf\cgltf_validate(data := input_data)
+  image\scene\cgltf\cgltf_validate(input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -646,10 +646,10 @@ An accessor defines element type, component count and data layout. Reading helpe
 
 - [`image\scene\cgltf_write`](../../docs/core_catalog/bindings/image.lm2#L65850)
 
-  **Call shape:**
+  **Call shape [`cgltf_write`](../../docs/core_catalog/bindings/image.lm2#L65850):**
 
   ```lm2
-  image\scene\cgltf\cgltf_write(options := input_options; buffer := input_buffer; size := input_size; data := input_data)
+  image\scene\cgltf\cgltf_write(input_options input_buffer input_size input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -660,10 +660,10 @@ An accessor defines element type, component count and data layout. Reading helpe
 
 - [`image\scene\cgltf_write_file`](../../docs/core_catalog/bindings/image.lm2#L65820)
 
-  **Call shape:**
+  **Call shape [`cgltf_write_file`](../../docs/core_catalog/bindings/image.lm2#L65820):**
 
   ```lm2
-  image\scene\cgltf\cgltf_write_file(options := input_options; path := input_path; data := input_data)
+  image\scene\cgltf\cgltf_write_file(input_options input_path input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -674,10 +674,10 @@ An accessor defines element type, component count and data layout. Reading helpe
 
 - [`image\scene\fast_obj_destroy`](../../docs/core_catalog/bindings/image.lm2#L66012)
 
-  **Call shape:**
+  **Call shape [`fast_obj_destroy`](../../docs/core_catalog/bindings/image.lm2#L66012):**
 
   ```lm2
-  image\scene\fast_obj\fast_obj_destroy(mesh := input_mesh)
+  image\scene\fast_obj\fast_obj_destroy(input_mesh)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -699,7 +699,7 @@ Examples:
         c.cgltf_type: type
         return: c.cgltf_size
         run:
-            return: image\scene\cgltf_num_components(type := type)
+            return: image\scene\cgltf_num_components(type)
 ```
 
 Native inputs of this example:

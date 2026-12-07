@@ -4,14 +4,16 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_3b81ddd5a532c191"></a>
 ## `PIDController_Init`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pid` | `PIDController *` | Параметр исходного C-объявления. |
+| `pid` | `@c.PIDController` | — |
 
 ```c
 void PIDController_Init ( PIDController * pid )
@@ -19,10 +21,10 @@ void PIDController_Init ( PIDController * pid )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`PIDController_Init`](../control.lm2#L25):**
 
 ```lm2
-control\pid\PIDController_Init(pid := input_pid)
+control\pid\PIDController_Init(input_pid)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -37,11 +39,11 @@ control\pid\PIDController_Init(pid := input_pid)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pid` | `PIDController *` | Параметр исходного C-объявления. |
-| `setpoint` | `float` | Параметр исходного C-объявления. |
-| `measurement` | `float` | Параметр исходного C-объявления. |
+| `pid` | `@c.PIDController` | — |
+| `setpoint` | `float` | — |
+| `measurement` | `float` | — |
 
 ```c
 float PIDController_Update ( PIDController * pid , float setpoint , float measurement )
@@ -49,10 +51,10 @@ float PIDController_Update ( PIDController * pid , float setpoint , float measur
 
 **Native result:** `float`.
 
-**Форма вызова:**
+**Форма вызова [`PIDController_Update`](../control.lm2#L16):**
 
 ```lm2
-control\pid\PIDController_Update(pid := input_pid; setpoint := input_setpoint; measurement := input_measurement)
+control\pid\PIDController_Update(input_pid input_setpoint input_measurement)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

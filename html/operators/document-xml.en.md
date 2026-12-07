@@ -10,7 +10,7 @@ Group: `document\xml`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L96313) | XML parsing, creation and editing, XPath queries and document validation. |
+| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L96317) | XML parsing, creation and editing, XPath queries and document validation. |
 
 ## Operations by purpose
 
@@ -43,14 +43,14 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 | `reader`, `node` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `comp`, `stream`, `pattern`, `namespaces`, `name`, `ns`, `dict`, `flags` | Path-pattern text/compiled pattern and namespace environment; stream retains the current-path stack, and name/ns/nodeType describes the next node. |
 
-- [`document\xml\xmlFreePattern`](../../docs/core_catalog/bindings/document.lm2#L108368)
+- [`document\xml\xmlFreePattern`](../../docs/core_catalog/bindings/document.lm2#L108372)
 
   Free up the memory allocated by `comp`
 
-  **Call shape:**
+  **Call shape [`xmlFreePattern`](../../docs/core_catalog/bindings/document.lm2#L108372):**
 
   ```lm2
-  document\xml\libxml2\xmlFreePattern(comp := input_comp)
+  document\xml\libxml2\xmlFreePattern(input_comp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -59,14 +59,14 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b4104191c4ee0c99).
 
-- [`document\xml\xmlFreePatternList`](../../docs/core_catalog/bindings/document.lm2#L108374)
+- [`document\xml\xmlFreePatternList`](../../docs/core_catalog/bindings/document.lm2#L108378)
 
   Free up the memory allocated by all the elements of `comp`
 
-  **Call shape:**
+  **Call shape [`xmlFreePatternList`](../../docs/core_catalog/bindings/document.lm2#L108378):**
 
   ```lm2
-  document\xml\libxml2\xmlFreePatternList(comp := input_comp)
+  document\xml\libxml2\xmlFreePatternList(input_comp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -75,14 +75,14 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f8c1573992f99c54).
 
-- [`document\xml\xmlFreeStreamCtxt`](../../docs/core_catalog/bindings/document.lm2#L108509)
+- [`document\xml\xmlFreeStreamCtxt`](../../docs/core_catalog/bindings/document.lm2#L108513)
 
   Free the stream context
 
-  **Call shape:**
+  **Call shape [`xmlFreeStreamCtxt`](../../docs/core_catalog/bindings/document.lm2#L108513):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeStreamCtxt(stream := input_stream)
+  document\xml\libxml2\xmlFreeStreamCtxt(input_stream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -91,16 +91,16 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5990d4940586f60c).
 
-- [`document\xml\xmlPatternCompileSafe`](../../docs/core_catalog/bindings/document.lm2#L98619)
+- [`document\xml\xmlPatternCompileSafe`](../../docs/core_catalog/bindings/document.lm2#L98623)
 
   Compile a pattern.
 
   **Result:** 0 on success, 1 on error, -1 if a memory allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlPatternCompileSafe`](../../docs/core_catalog/bindings/document.lm2#L98623):**
 
   ```lm2
-  document\xml\libxml2\xmlPatternCompileSafe(pattern := input_pattern; dict := input_dict; flags := input_flags; namespaces := input_namespaces; patternOut := input_patternOut)
+  document\xml\libxml2\xmlPatternCompileSafe(input_pattern input_dict input_flags input_namespaces input_patternOut)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -109,16 +109,16 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_11a959fa37667ee0).
 
-- [`document\xml\xmlPatternFromRoot`](../../docs/core_catalog/bindings/document.lm2#L108327)
+- [`document\xml\xmlPatternFromRoot`](../../docs/core_catalog/bindings/document.lm2#L108331)
 
   Check if the pattern must be looked at from the root.
 
   **Result:** 1 if true, 0 if false and -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlPatternFromRoot`](../../docs/core_catalog/bindings/document.lm2#L108331):**
 
   ```lm2
-  document\xml\libxml2\xmlPatternFromRoot(comp := input_comp)
+  document\xml\libxml2\xmlPatternFromRoot(input_comp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -127,16 +127,16 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c19eb807171847ae).
 
-- [`document\xml\xmlPatternGetStreamCtxt`](../../docs/core_catalog/bindings/document.lm2#L108359)
+- [`document\xml\xmlPatternGetStreamCtxt`](../../docs/core_catalog/bindings/document.lm2#L108363)
 
   Get a streaming context for that pattern Use #xmlFreeStreamCtxt to free the context.
 
   **Result:** a pointer to the context or NULL in case of failure
 
-  **Call shape:**
+  **Call shape [`xmlPatternGetStreamCtxt`](../../docs/core_catalog/bindings/document.lm2#L108363):**
 
   ```lm2
-  document\xml\libxml2\xmlPatternGetStreamCtxt(comp := input_comp)
+  document\xml\libxml2\xmlPatternGetStreamCtxt(input_comp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -145,16 +145,16 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1bb57b191ff8cd26).
 
-- [`document\xml\xmlPatternMatch`](../../docs/core_catalog/bindings/document.lm2#L104115)
+- [`document\xml\xmlPatternMatch`](../../docs/core_catalog/bindings/document.lm2#L104119)
 
   Test whether the node matches the pattern
 
   **Result:** 1 if it matches, 0 if it doesn't and -1 in case of failure
 
-  **Call shape:**
+  **Call shape [`xmlPatternMatch`](../../docs/core_catalog/bindings/document.lm2#L104119):**
 
   ```lm2
-  document\xml\libxml2\xmlPatternMatch(comp := input_comp; node := input_node)
+  document\xml\libxml2\xmlPatternMatch(input_comp input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -163,17 +163,17 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_504adcf6dcf62f37).
 
-- [`document\xml\xmlPatternMaxDepth`](../../docs/core_catalog/bindings/document.lm2#L108334)
+- [`document\xml\xmlPatternMaxDepth`](../../docs/core_catalog/bindings/document.lm2#L108338)
 
   Check the maximum depth reachable by a pattern
 
   **Result:** -2 if no limit (using //), otherwise the depth,
   and -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlPatternMaxDepth`](../../docs/core_catalog/bindings/document.lm2#L108338):**
 
   ```lm2
-  document\xml\libxml2\xmlPatternMaxDepth(comp := input_comp)
+  document\xml\libxml2\xmlPatternMaxDepth(input_comp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -182,16 +182,16 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_39c96492762a0ae4).
 
-- [`document\xml\xmlPatternMinDepth`](../../docs/core_catalog/bindings/document.lm2#L108341)
+- [`document\xml\xmlPatternMinDepth`](../../docs/core_catalog/bindings/document.lm2#L108345)
 
   Check the minimum depth reachable by a pattern, 0 mean the / or . are part of the set.
 
   **Result:** -1 in case of error otherwise the depth,
 
-  **Call shape:**
+  **Call shape [`xmlPatternMinDepth`](../../docs/core_catalog/bindings/document.lm2#L108345):**
 
   ```lm2
-  document\xml\libxml2\xmlPatternMinDepth(comp := input_comp)
+  document\xml\libxml2\xmlPatternMinDepth(input_comp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -200,16 +200,16 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_fff975d22ba69cf6).
 
-- [`document\xml\xmlPatternStreamable`](../../docs/core_catalog/bindings/document.lm2#L108348)
+- [`document\xml\xmlPatternStreamable`](../../docs/core_catalog/bindings/document.lm2#L108352)
 
   Check if the pattern is streamable i.e. #xmlPatternGetStreamCtxt should work.
 
   **Result:** 1 if streamable, 0 if not and -1 in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlPatternStreamable`](../../docs/core_catalog/bindings/document.lm2#L108352):**
 
   ```lm2
-  document\xml\libxml2\xmlPatternStreamable(comp := input_comp)
+  document\xml\libxml2\xmlPatternStreamable(input_comp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -218,16 +218,16 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a2945aa41b65f53f).
 
-- [`document\xml\xmlPatterncompile`](../../docs/core_catalog/bindings/document.lm2#L98637)
+- [`document\xml\xmlPatterncompile`](../../docs/core_catalog/bindings/document.lm2#L98641)
 
   Compile a pattern.
 
   **Result:** the compiled form of the pattern or NULL in case of error
 
-  **Call shape:**
+  **Call shape [`xmlPatterncompile`](../../docs/core_catalog/bindings/document.lm2#L98641):**
 
   ```lm2
-  document\xml\libxml2\xmlPatterncompile(pattern := input_pattern; dict := input_dict; flags := input_flags; namespaces := input_namespaces)
+  document\xml\libxml2\xmlPatterncompile(input_pattern input_dict input_flags input_namespaces)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -236,16 +236,16 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f04d436c85b1fcb3).
 
-- [`document\xml\xmlStreamPop`](../../docs/core_catalog/bindings/document.lm2#L108492)
+- [`document\xml\xmlStreamPop`](../../docs/core_catalog/bindings/document.lm2#L108496)
 
   push one level from the stream.
 
   **Result:** -1 in case of error, 0 otherwise.
 
-  **Call shape:**
+  **Call shape [`xmlStreamPop`](../../docs/core_catalog/bindings/document.lm2#L108496):**
 
   ```lm2
-  document\xml\libxml2\xmlStreamPop(stream := input_stream)
+  document\xml\libxml2\xmlStreamPop(input_stream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -254,17 +254,17 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a510e8c2c6d1e8c1).
 
-- [`document\xml\xmlStreamPush`](../../docs/core_catalog/bindings/document.lm2#L104581)
+- [`document\xml\xmlStreamPush`](../../docs/core_catalog/bindings/document.lm2#L104585)
 
   Push new data onto the stream. NOTE: if the call #xmlPatterncompile indicated a dictionary, then strings for name and ns will be expected to come from the dictionary. Both `name` and `ns` being NULL means the / i.e. the root of the document. This can also act as a reset. Otherwise the function will act as if it has been given an element-node.
 
   **Result:** -1 in case of error, 1 if the current state in the stream is a
   match and 0 otherwise.
 
-  **Call shape:**
+  **Call shape [`xmlStreamPush`](../../docs/core_catalog/bindings/document.lm2#L104585):**
 
   ```lm2
-  document\xml\libxml2\xmlStreamPush(stream := input_stream; name := input_name; ns := input_ns)
+  document\xml\libxml2\xmlStreamPush(input_stream input_name input_ns)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -273,17 +273,17 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_14727a8fbe2a029f).
 
-- [`document\xml\xmlStreamPushAttr`](../../docs/core_catalog/bindings/document.lm2#L104590)
+- [`document\xml\xmlStreamPushAttr`](../../docs/core_catalog/bindings/document.lm2#L104594)
 
   Push new attribute data onto the stream.
 
   **Result:** -1 in case of error, 1 if the current state in the stream
   is a match and 0 otherwise.
 
-  **Call shape:**
+  **Call shape [`xmlStreamPushAttr`](../../docs/core_catalog/bindings/document.lm2#L104594):**
 
   ```lm2
-  document\xml\libxml2\xmlStreamPushAttr(stream := input_stream; name := input_name; ns := input_ns)
+  document\xml\libxml2\xmlStreamPushAttr(input_stream input_name input_ns)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -292,17 +292,17 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b6787248c3e97fb9).
 
-- [`document\xml\xmlStreamPushNode`](../../docs/core_catalog/bindings/document.lm2#L104611)
+- [`document\xml\xmlStreamPushNode`](../../docs/core_catalog/bindings/document.lm2#L104615)
 
   Push new data onto the stream. NOTE: if the call #xmlPatterncompile indicated a dictionary, then strings for name and ns will be expected to come from the dictionary. Both `name` and `ns` being NULL means the / i.e. the root of the document. This can also act as a reset. Different from #xmlStreamPush this function can be fed with nodes of type: element-, attribute-, text-, cdata-section-, comment- and processing-instruction-node.
 
   **Result:** -1 in case of error, 1 if the current state in the stream is a
   match and 0 otherwise.
 
-  **Call shape:**
+  **Call shape [`xmlStreamPushNode`](../../docs/core_catalog/bindings/document.lm2#L104615):**
 
   ```lm2
-  document\xml\libxml2\xmlStreamPushNode(stream := input_stream; name := input_name; ns := input_ns; nodeType := input_nodeType)
+  document\xml\libxml2\xmlStreamPushNode(input_stream input_name input_ns input_nodeType)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -311,17 +311,17 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9b9f862e4e5fa34a).
 
-- [`document\xml\xmlStreamWantsAnyNode`](../../docs/core_catalog/bindings/document.lm2#L108500)
+- [`document\xml\xmlStreamWantsAnyNode`](../../docs/core_catalog/bindings/document.lm2#L108504)
 
   Query if the streaming pattern additionally needs to be fed with text-, cdata-section-, comment- and processing-instruction-nodes. If the result is 0 then only element-nodes and attribute-nodes need to be pushed.
 
   **Result:** 1 in case of need of nodes of the above described types,
   0 otherwise. -1 on API errors.
 
-  **Call shape:**
+  **Call shape [`xmlStreamWantsAnyNode`](../../docs/core_catalog/bindings/document.lm2#L108504):**
 
   ```lm2
-  document\xml\libxml2\xmlStreamWantsAnyNode(stream := input_stream)
+  document\xml\libxml2\xmlStreamWantsAnyNode(input_stream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -330,16 +330,16 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_cd7c181271118f53).
 
-- [`document\xml\xmlTextReaderPreservePattern`](../../docs/core_catalog/bindings/document.lm2#L104733)
+- [`document\xml\xmlTextReaderPreservePattern`](../../docs/core_catalog/bindings/document.lm2#L104737)
 
   This tells the XML Reader to preserve all nodes matched by the pattern. The caller must also use #xmlTextReaderCurrentDoc to keep an handle on the resulting document once parsing has finished
 
   **Result:** a non-negative number in case of success and -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderPreservePattern`](../../docs/core_catalog/bindings/document.lm2#L104737):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderPreservePattern(reader := input_reader; pattern := input_pattern; namespaces := input_namespaces)
+  document\xml\libxml2\xmlTextReaderPreservePattern(input_reader input_pattern input_namespaces)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -354,16 +354,16 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 | --- | --- |
 | `am`, `from`, `to`, `token`, `data`, `min`, `max`, `token2` | An automaton, source/destination states and transition label. Min/max/counter bounds repetition; data is passed to the transition handler. |
 
-- [`document\xml\xmlAutomataCompile`](../../docs/core_catalog/bindings/document.lm2#L106920)
+- [`document\xml\xmlAutomataCompile`](../../docs/core_catalog/bindings/document.lm2#L106924)
 
   Compile the automata into a Reg Exp ready for being executed. The automata should be free after this point.
 
   **Result:** the compiled regexp or NULL in case of error
 
-  **Call shape:**
+  **Call shape [`xmlAutomataCompile`](../../docs/core_catalog/bindings/document.lm2#L106924):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataCompile(am := input_am)
+  document\xml\libxml2\xmlAutomataCompile(input_am)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -372,16 +372,16 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_73c1265e67b2cbc2).
 
-- [`document\xml\xmlAutomataGetInitState`](../../docs/core_catalog/bindings/document.lm2#L106941)
+- [`document\xml\xmlAutomataGetInitState`](../../docs/core_catalog/bindings/document.lm2#L106945)
 
   Initial state lookup
 
   **Result:** the initial state of the automata
 
-  **Call shape:**
+  **Call shape [`xmlAutomataGetInitState`](../../docs/core_catalog/bindings/document.lm2#L106945):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataGetInitState(am := input_am)
+  document\xml\libxml2\xmlAutomataGetInitState(input_am)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -390,16 +390,16 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_07df8119261b24cb).
 
-- [`document\xml\xmlAutomataIsDeterminist`](../../docs/core_catalog/bindings/document.lm2#L106909)
+- [`document\xml\xmlAutomataIsDeterminist`](../../docs/core_catalog/bindings/document.lm2#L106913)
 
   Checks if an automata is determinist.
 
   **Result:** 1 if true, 0 if not, and -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlAutomataIsDeterminist`](../../docs/core_catalog/bindings/document.lm2#L106913):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataIsDeterminist(am := input_am)
+  document\xml\libxml2\xmlAutomataIsDeterminist(input_am)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -408,16 +408,16 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2374d5b61f79312d).
 
-- [`document\xml\xmlAutomataNewAllTrans`](../../docs/core_catalog/bindings/document.lm2#L100323)
+- [`document\xml\xmlAutomataNewAllTrans`](../../docs/core_catalog/bindings/document.lm2#L100327)
 
   If `to` is NULL, this creates first a new target state in the automata and then adds a an ALL transition from the `from` state to the target state. That transition is an epsilon transition allowed only when all transitions from the `from` node have been activated.
 
   **Result:** the target state or NULL in case of error
 
-  **Call shape:**
+  **Call shape [`xmlAutomataNewAllTrans`](../../docs/core_catalog/bindings/document.lm2#L100327):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewAllTrans(am := input_am; from := input_from; to := input_to; lax := input_lax)
+  document\xml\libxml2\xmlAutomataNewAllTrans(input_am input_from input_to input_lax)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -426,16 +426,16 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e2dc667c7bbeae5e).
 
-- [`document\xml\xmlAutomataNewCountTrans`](../../docs/core_catalog/bindings/document.lm2#L100141)
+- [`document\xml\xmlAutomataNewCountTrans`](../../docs/core_catalog/bindings/document.lm2#L100145)
 
   If `to` is NULL, this creates first a new target state in the automata and then adds a transition from the `from` state to the target state activated by a succession of input of value `token` and whose number is between `min` and `max`
 
   **Result:** the target state or NULL in case of error
 
-  **Call shape:**
+  **Call shape [`xmlAutomataNewCountTrans`](../../docs/core_catalog/bindings/document.lm2#L100145):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewCountTrans(am := input_am; from := input_from; to := input_to; token := input_token; min := input_min; max := input_max; data := input_data)
+  document\xml\libxml2\xmlAutomataNewCountTrans(input_am input_from input_to input_token input_min input_max input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -444,16 +444,16 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_73d72b15e254bb0a).
 
-- [`document\xml\xmlAutomataNewCountTrans2`](../../docs/core_catalog/bindings/document.lm2#L100221)
+- [`document\xml\xmlAutomataNewCountTrans2`](../../docs/core_catalog/bindings/document.lm2#L100225)
 
   If `to` is NULL, this creates first a new target state in the automata and then adds a transition from the `from` state to the target state activated by a succession of input of value `token` and `token2` and whose number is between `min` and `max`
 
   **Result:** the target state or NULL in case of error
 
-  **Call shape:**
+  **Call shape [`xmlAutomataNewCountTrans2`](../../docs/core_catalog/bindings/document.lm2#L100225):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewCountTrans2(am := input_am; from := input_from; to := input_to; token := input_token; token2 := input_token2; min := input_min; max := input_max; data := input_data)
+  document\xml\libxml2\xmlAutomataNewCountTrans2(input_am input_from input_to input_token input_token2 input_min input_max input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -462,16 +462,16 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_de0a705aabe03bd0).
 
-- [`document\xml\xmlAutomataNewCountedTrans`](../../docs/core_catalog/bindings/document.lm2#L100293)
+- [`document\xml\xmlAutomataNewCountedTrans`](../../docs/core_catalog/bindings/document.lm2#L100297)
 
   If `to` is NULL, this creates first a new target state in the automata and then adds an epsilon transition from the `from` state to the target state which will increment the counter provided
 
   **Result:** the target state or NULL in case of error
 
-  **Call shape:**
+  **Call shape [`xmlAutomataNewCountedTrans`](../../docs/core_catalog/bindings/document.lm2#L100297):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewCountedTrans(am := input_am; from := input_from; to := input_to; counter := input_counter)
+  document\xml\libxml2\xmlAutomataNewCountedTrans(input_am input_from input_to input_counter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -480,16 +480,16 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c90fdcbc5703584f).
 
-- [`document\xml\xmlAutomataNewCounter`](../../docs/core_catalog/bindings/document.lm2#L100101)
+- [`document\xml\xmlAutomataNewCounter`](../../docs/core_catalog/bindings/document.lm2#L100105)
 
   Create a new counter
 
   **Result:** the counter number or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlAutomataNewCounter`](../../docs/core_catalog/bindings/document.lm2#L100105):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewCounter(am := input_am; min := input_min; max := input_max)
+  document\xml\libxml2\xmlAutomataNewCounter(input_am input_min input_max)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -498,16 +498,16 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8c58b7861cf116e2).
 
-- [`document\xml\xmlAutomataNewCounterTrans`](../../docs/core_catalog/bindings/document.lm2#L100304)
+- [`document\xml\xmlAutomataNewCounterTrans`](../../docs/core_catalog/bindings/document.lm2#L100308)
 
   If `to` is NULL, this creates first a new target state in the automata and then adds an epsilon transition from the `from` state to the target state which will be allowed only if the counter is within the right range.
 
   **Result:** the target state or NULL in case of error
 
-  **Call shape:**
+  **Call shape [`xmlAutomataNewCounterTrans`](../../docs/core_catalog/bindings/document.lm2#L100308):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewCounterTrans(am := input_am; from := input_from; to := input_to; counter := input_counter)
+  document\xml\libxml2\xmlAutomataNewCounterTrans(input_am input_from input_to input_counter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -516,16 +516,16 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_62ead8ceac0608b0).
 
-- [`document\xml\xmlAutomataNewEpsilon`](../../docs/core_catalog/bindings/document.lm2#L100274)
+- [`document\xml\xmlAutomataNewEpsilon`](../../docs/core_catalog/bindings/document.lm2#L100278)
 
   If `to` is NULL, this creates first a new target state in the automata and then adds an epsilon transition from the `from` state to the target state
 
   **Result:** the target state or NULL in case of error
 
-  **Call shape:**
+  **Call shape [`xmlAutomataNewEpsilon`](../../docs/core_catalog/bindings/document.lm2#L100278):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewEpsilon(am := input_am; from := input_from; to := input_to)
+  document\xml\libxml2\xmlAutomataNewEpsilon(input_am input_from input_to)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -534,16 +534,16 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c5328f496a6c28ae).
 
-- [`document\xml\xmlAutomataNewNegTrans`](../../docs/core_catalog/bindings/document.lm2#L100180)
+- [`document\xml\xmlAutomataNewNegTrans`](../../docs/core_catalog/bindings/document.lm2#L100184)
 
   If `to` is NULL, this creates first a new target state in the automata and then adds a transition from the `from` state to the target state activated by any value except (`token`,`token2`) Note that if `token2` is not NULL, then (X, NULL) won't match to follow the semantic of XSD \#\#other
 
   **Result:** the target state or NULL in case of error
 
-  **Call shape:**
+  **Call shape [`xmlAutomataNewNegTrans`](../../docs/core_catalog/bindings/document.lm2#L100184):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewNegTrans(am := input_am; from := input_from; to := input_to; token := input_token; token2 := input_token2; data := input_data)
+  document\xml\libxml2\xmlAutomataNewNegTrans(input_am input_from input_to input_token input_token2 input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -552,16 +552,16 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e3794d415376009d).
 
-- [`document\xml\xmlAutomataNewOnceTrans`](../../docs/core_catalog/bindings/document.lm2#L100156)
+- [`document\xml\xmlAutomataNewOnceTrans`](../../docs/core_catalog/bindings/document.lm2#L100160)
 
   If `to` is NULL, this creates first a new target state in the automata and then adds a transition from the `from` state to the target state activated by a succession of input of value `token` and whose number is between `min` and `max`, moreover that transition can only be crossed once.
 
   **Result:** the target state or NULL in case of error
 
-  **Call shape:**
+  **Call shape [`xmlAutomataNewOnceTrans`](../../docs/core_catalog/bindings/document.lm2#L100160):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewOnceTrans(am := input_am; from := input_from; to := input_to; token := input_token; min := input_min; max := input_max; data := input_data)
+  document\xml\libxml2\xmlAutomataNewOnceTrans(input_am input_from input_to input_token input_min input_max input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -570,16 +570,16 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9543f77ca350f07d).
 
-- [`document\xml\xmlAutomataNewOnceTrans2`](../../docs/core_catalog/bindings/document.lm2#L100237)
+- [`document\xml\xmlAutomataNewOnceTrans2`](../../docs/core_catalog/bindings/document.lm2#L100241)
 
   If `to` is NULL, this creates first a new target state in the automata and then adds a transition from the `from` state to the target state activated by a succession of input of value `token` and `token2` and whose number is between `min` and `max`, moreover that transition can only be crossed once.
 
   **Result:** the target state or NULL in case of error
 
-  **Call shape:**
+  **Call shape [`xmlAutomataNewOnceTrans2`](../../docs/core_catalog/bindings/document.lm2#L100241):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewOnceTrans2(am := input_am; from := input_from; to := input_to; token := input_token; token2 := input_token2; min := input_min; max := input_max; data := input_data)
+  document\xml\libxml2\xmlAutomataNewOnceTrans2(input_am input_from input_to input_token input_token2 input_min input_max input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -588,16 +588,16 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7fa71123c535976e).
 
-- [`document\xml\xmlAutomataNewState`](../../docs/core_catalog/bindings/document.lm2#L106948)
+- [`document\xml\xmlAutomataNewState`](../../docs/core_catalog/bindings/document.lm2#L106952)
 
   Create a new disconnected state in the automata
 
   **Result:** the new state or NULL in case of error
 
-  **Call shape:**
+  **Call shape [`xmlAutomataNewState`](../../docs/core_catalog/bindings/document.lm2#L106952):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewState(am := input_am)
+  document\xml\libxml2\xmlAutomataNewState(input_am)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -606,16 +606,16 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_04f3d747cc7b6e5d).
 
-- [`document\xml\xmlAutomataNewTransition`](../../docs/core_catalog/bindings/document.lm2#L100257)
+- [`document\xml\xmlAutomataNewTransition`](../../docs/core_catalog/bindings/document.lm2#L100261)
 
   Add a transition.
 
   **Result:** the target state or NULL in case of error
 
-  **Call shape:**
+  **Call shape [`xmlAutomataNewTransition`](../../docs/core_catalog/bindings/document.lm2#L100261):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewTransition(am := input_am; from := input_from; to := input_to; token := input_token; data := input_data)
+  document\xml\libxml2\xmlAutomataNewTransition(input_am input_from input_to input_token input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -624,16 +624,16 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_76eb637c9ec92c89).
 
-- [`document\xml\xmlAutomataNewTransition2`](../../docs/core_catalog/bindings/document.lm2#L100193)
+- [`document\xml\xmlAutomataNewTransition2`](../../docs/core_catalog/bindings/document.lm2#L100197)
 
   If `to` is NULL, this creates first a new target state in the automata and then adds a transition from the `from` state to the target state activated by the value of `token`
 
   **Result:** the target state or NULL in case of error
 
-  **Call shape:**
+  **Call shape [`xmlAutomataNewTransition2`](../../docs/core_catalog/bindings/document.lm2#L100197):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewTransition2(am := input_am; from := input_from; to := input_to; token := input_token; token2 := input_token2; data := input_data)
+  document\xml\libxml2\xmlAutomataNewTransition2(input_am input_from input_to input_token input_token2 input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -642,16 +642,16 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_dbc3e2c06b908f86).
 
-- [`document\xml\xmlAutomataSetFinalState`](../../docs/core_catalog/bindings/document.lm2#L100115)
+- [`document\xml\xmlAutomataSetFinalState`](../../docs/core_catalog/bindings/document.lm2#L100119)
 
   Makes that state a final state
 
   **Result:** 0 or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlAutomataSetFinalState`](../../docs/core_catalog/bindings/document.lm2#L100119):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataSetFinalState(am := input_am; state := input_state)
+  document\xml\libxml2\xmlAutomataSetFinalState(input_am input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -660,14 +660,14 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a0faf7226d723b19).
 
-- [`document\xml\xmlFreeAutomata`](../../docs/core_catalog/bindings/document.lm2#L106930)
+- [`document\xml\xmlFreeAutomata`](../../docs/core_catalog/bindings/document.lm2#L106934)
 
   Free an automata
 
-  **Call shape:**
+  **Call shape [`xmlFreeAutomata`](../../docs/core_catalog/bindings/document.lm2#L106934):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeAutomata(am := input_am)
+  document\xml\libxml2\xmlFreeAutomata(input_am)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -676,13 +676,13 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ef5d71770a668b87).
 
-- [`document\xml\xmlNewAutomata`](../../docs/core_catalog/bindings/document.lm2#L106391)
+- [`document\xml\xmlNewAutomata`](../../docs/core_catalog/bindings/document.lm2#L106395)
 
   Building API
 
   **Result:** the new object or NULL in case of failure
 
-  **Call shape:**
+  **Call shape [`xmlNewAutomata`](../../docs/core_catalog/bindings/document.lm2#L106395):**
 
   ```lm2
   document\xml\libxml2\xmlNewAutomata()
@@ -700,16 +700,16 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 | --- | --- |
 | `exec`, `regexp`, `comp`, `value`, `data`, `nbval`, `nbneg`, `values` | A compiled regex, execution context and next token. Callback/data handles events, while values/nbval returns permissible next values. |
 
-- [`document\xml\xmlRegExecErrInfo`](../../docs/core_catalog/bindings/document.lm2#L104140)
+- [`document\xml\xmlRegExecErrInfo`](../../docs/core_catalog/bindings/document.lm2#L104144)
 
   Extract error information from the regexp execution. The parameter `string` will be updated with the value pushed and not accepted, the parameter `values` must point to an array of `nbval` string pointers on return nbval will contain the number of possible strings in that state and the `values` array will be updated with them. The string values returned will be freed with the `exec` context and don't need to be deallocated.
 
   **Result:** 0 in case of success or -1 in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlRegExecErrInfo`](../../docs/core_catalog/bindings/document.lm2#L104144):**
 
   ```lm2
-  document\xml\libxml2\xmlRegExecErrInfo(exec := input_exec; string := input_string; nbval := input_nbval; nbneg := input_nbneg; values := input_values; terminal := input_terminal)
+  document\xml\libxml2\xmlRegExecErrInfo(input_exec input_string input_nbval input_nbneg input_values input_terminal)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -718,16 +718,16 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_37d497b18f16a3b1).
 
-- [`document\xml\xmlRegExecNextValues`](../../docs/core_catalog/bindings/document.lm2#L104196)
+- [`document\xml\xmlRegExecNextValues`](../../docs/core_catalog/bindings/document.lm2#L104200)
 
   Extract information from the regexp execution. The parameter `values` must point to an array of `nbval` string pointers on return nbval will contain the number of possible strings in that state and the `values` array will be updated with them. The string values returned will be freed with the `exec` context and don't need to be deallocated.
 
   **Result:** 0 in case of success or -1 in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlRegExecNextValues`](../../docs/core_catalog/bindings/document.lm2#L104200):**
 
   ```lm2
-  document\xml\libxml2\xmlRegExecNextValues(exec := input_exec; nbval := input_nbval; nbneg := input_nbneg; values := input_values; terminal := input_terminal)
+  document\xml\libxml2\xmlRegExecNextValues(input_exec input_nbval input_nbneg input_values input_terminal)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -736,17 +736,17 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b6c1f11ec205426d).
 
-- [`document\xml\xmlRegExecPushString`](../../docs/core_catalog/bindings/document.lm2#L104174)
+- [`document\xml\xmlRegExecPushString`](../../docs/core_catalog/bindings/document.lm2#L104178)
 
   Push one input token in the execution context
 
   **Result:** 1 if the regexp reached a final state, 0 if non-final, and
   a negative value in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlRegExecPushString`](../../docs/core_catalog/bindings/document.lm2#L104178):**
 
   ```lm2
-  document\xml\libxml2\xmlRegExecPushString(exec := input_exec; value := input_value; data := input_data)
+  document\xml\libxml2\xmlRegExecPushString(input_exec input_value input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -755,17 +755,17 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b3dd04b21d789d73).
 
-- [`document\xml\xmlRegExecPushString2`](../../docs/core_catalog/bindings/document.lm2#L104158)
+- [`document\xml\xmlRegExecPushString2`](../../docs/core_catalog/bindings/document.lm2#L104162)
 
   Push one input token in the execution context
 
   **Result:** 1 if the regexp reached a final state, 0 if non-final, and
   a negative value in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlRegExecPushString2`](../../docs/core_catalog/bindings/document.lm2#L104162):**
 
   ```lm2
-  document\xml\libxml2\xmlRegExecPushString2(exec := input_exec; value := input_value; value2 := input_value2; data := input_data)
+  document\xml\libxml2\xmlRegExecPushString2(input_exec input_value input_value2 input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -774,14 +774,14 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_cb4af7b2e00350f7).
 
-- [`document\xml\xmlRegFreeExecCtxt`](../../docs/core_catalog/bindings/document.lm2#L108417)
+- [`document\xml\xmlRegFreeExecCtxt`](../../docs/core_catalog/bindings/document.lm2#L108421)
 
   Free the structures associated to a regular expression evaluation context.
 
-  **Call shape:**
+  **Call shape [`xmlRegFreeExecCtxt`](../../docs/core_catalog/bindings/document.lm2#L108421):**
 
   ```lm2
-  document\xml\libxml2\xmlRegFreeExecCtxt(exec := input_exec)
+  document\xml\libxml2\xmlRegFreeExecCtxt(input_exec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -790,14 +790,14 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_22a11015eb53cdb2).
 
-- [`document\xml\xmlRegFreeRegexp`](../../docs/core_catalog/bindings/document.lm2#L108438)
+- [`document\xml\xmlRegFreeRegexp`](../../docs/core_catalog/bindings/document.lm2#L108442)
 
   Free a regexp.
 
-  **Call shape:**
+  **Call shape [`xmlRegFreeRegexp`](../../docs/core_catalog/bindings/document.lm2#L108442):**
 
   ```lm2
-  document\xml\libxml2\xmlRegFreeRegexp(regexp := input_regexp)
+  document\xml\libxml2\xmlRegFreeRegexp(input_regexp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -806,16 +806,16 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_901c4a0771c995a7).
 
-- [`document\xml\xmlRegNewExecCtxt`](../../docs/core_catalog/bindings/document.lm2#L104227)
+- [`document\xml\xmlRegNewExecCtxt`](../../docs/core_catalog/bindings/document.lm2#L104231)
 
   The progressive API
 
   **Result:** the new context
 
-  **Call shape:**
+  **Call shape [`xmlRegNewExecCtxt`](../../docs/core_catalog/bindings/document.lm2#L104231):**
 
   ```lm2
-  document\xml\libxml2\xmlRegNewExecCtxt(comp := input_comp; callback := input_callback; data := input_data)
+  document\xml\libxml2\xmlRegNewExecCtxt(input_comp input_callback input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -824,16 +824,16 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_cbd561e9ff74475c).
 
-- [`document\xml\xmlRegexpCompile`](../../docs/core_catalog/bindings/document.lm2#L96892)
+- [`document\xml\xmlRegexpCompile`](../../docs/core_catalog/bindings/document.lm2#L96896)
 
   The POSIX like API
 
   **Result:** the compiled expression or NULL in case of error
 
-  **Call shape:**
+  **Call shape [`xmlRegexpCompile`](../../docs/core_catalog/bindings/document.lm2#L96896):**
 
   ```lm2
-  document\xml\libxml2\xmlRegexpCompile(regexp := input_regexp)
+  document\xml\libxml2\xmlRegexpCompile(input_regexp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -842,16 +842,16 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_cfa196f97efa8598).
 
-- [`document\xml\xmlRegexpExec`](../../docs/core_catalog/bindings/document.lm2#L104210)
+- [`document\xml\xmlRegexpExec`](../../docs/core_catalog/bindings/document.lm2#L104214)
 
   Check if the regular expression matches a string.
 
   **Result:** 1 if it matches, 0 if not and a negative value in case of error
 
-  **Call shape:**
+  **Call shape [`xmlRegexpExec`](../../docs/core_catalog/bindings/document.lm2#L104214):**
 
   ```lm2
-  document\xml\libxml2\xmlRegexpExec(comp := input_comp; value := input_value)
+  document\xml\libxml2\xmlRegexpExec(input_comp input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -860,17 +860,17 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b83ad0672e4d4a19).
 
-- [`document\xml\xmlRegexpIsDeterminist`](../../docs/core_catalog/bindings/document.lm2#L108429)
+- [`document\xml\xmlRegexpIsDeterminist`](../../docs/core_catalog/bindings/document.lm2#L108433)
 
   Check if the regular expression is deterministic.
 
   **Result:** 1 if it yes, 0 if not and a negative value in case
   of error
 
-  **Call shape:**
+  **Call shape [`xmlRegexpIsDeterminist`](../../docs/core_catalog/bindings/document.lm2#L108433):**
 
   ```lm2
-  document\xml\libxml2\xmlRegexpIsDeterminist(comp := input_comp)
+  document\xml\libxml2\xmlRegexpIsDeterminist(input_comp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -879,12 +879,12 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_72e43d2b92ba2845).
 
-- [`document\xml\xmlRegexpPrint`](../../docs/core_catalog/bindings/document.lm2#L100059)
+- [`document\xml\xmlRegexpPrint`](../../docs/core_catalog/bindings/document.lm2#L100063)
 
-  **Call shape:**
+  **Call shape [`xmlRegexpPrint`](../../docs/core_catalog/bindings/document.lm2#L100063):**
 
   ```lm2
-  document\xml\libxml2\xmlRegexpPrint(output := input_output; regexp := input_regexp)
+  document\xml\libxml2\xmlRegexpPrint(input_output input_regexp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -900,17 +900,17 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 | `ctx`, `doc` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `str`, `here`, `origin` | Expression text/compiled form and result storage. Node/here/origin selects XPath/XPointer context nodes. |
 
-- [`document\xml\xmlXPtrEval`](../../docs/core_catalog/bindings/document.lm2#L98651)
+- [`document\xml\xmlXPtrEval`](../../docs/core_catalog/bindings/document.lm2#L98655)
 
   Evaluate an XPointer expression.
 
   **Result:** the xmlXPathObject resulting from the evaluation or NULL
   in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlXPtrEval`](../../docs/core_catalog/bindings/document.lm2#L98655):**
 
   ```lm2
-  document\xml\libxml2\xmlXPtrEval(str := input_str; ctx := input_ctx)
+  document\xml\libxml2\xmlXPtrEval(input_str input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -919,16 +919,16 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_25050b49d133e7b1).
 
-- [`document\xml\xmlXPtrNewContext`](../../docs/core_catalog/bindings/document.lm2#L101717)
+- [`document\xml\xmlXPtrNewContext`](../../docs/core_catalog/bindings/document.lm2#L101721)
 
   Functions.
 
   **Result:** the xmlXPathContext just allocated.
 
-  **Call shape:**
+  **Call shape [`xmlXPtrNewContext`](../../docs/core_catalog/bindings/document.lm2#L101721):**
 
   ```lm2
-  document\xml\libxml2\xmlXPtrNewContext(doc := input_doc; here := input_here; origin := input_origin)
+  document\xml\libxml2\xmlXPtrNewContext(input_doc input_here input_origin)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -947,12 +947,12 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 | `ctx`, `ctxt` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `URL`, `contentType`, `filename`, `method`, `input`, `ilen`, `headers`, `redir` | Address, HTTP method, body/length and headers. ContentType/redir receives response metadata; dest/len supplies body-read storage. |
 
-- [`document\xml\xmlNanoHTTPAuthHeader`](../../docs/core_catalog/bindings/document.lm2#L106687)
+- [`document\xml\xmlNanoHTTPAuthHeader`](../../docs/core_catalog/bindings/document.lm2#L106691)
 
-  **Call shape:**
+  **Call shape [`xmlNanoHTTPAuthHeader`](../../docs/core_catalog/bindings/document.lm2#L106691):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPAuthHeader(ctx := input_ctx)
+  document\xml\libxml2\xmlNanoHTTPAuthHeader(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -961,9 +961,9 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e159a90b65314056).
 
-- [`document\xml\xmlNanoHTTPCleanup`](../../docs/core_catalog/bindings/document.lm2#L106351)
+- [`document\xml\xmlNanoHTTPCleanup`](../../docs/core_catalog/bindings/document.lm2#L106355)
 
-  **Call shape:**
+  **Call shape [`xmlNanoHTTPCleanup`](../../docs/core_catalog/bindings/document.lm2#L106355):**
 
   ```lm2
   document\xml\libxml2\xmlNanoHTTPCleanup()
@@ -975,12 +975,12 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a6ed54e84f47c364).
 
-- [`document\xml\xmlNanoHTTPClose`](../../docs/core_catalog/bindings/document.lm2#L106711)
+- [`document\xml\xmlNanoHTTPClose`](../../docs/core_catalog/bindings/document.lm2#L106715)
 
-  **Call shape:**
+  **Call shape [`xmlNanoHTTPClose`](../../docs/core_catalog/bindings/document.lm2#L106715):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPClose(ctx := input_ctx)
+  document\xml\libxml2\xmlNanoHTTPClose(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -989,12 +989,12 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_204366aa37c4d91e).
 
-- [`document\xml\xmlNanoHTTPContentLength`](../../docs/core_catalog/bindings/document.lm2#L106673)
+- [`document\xml\xmlNanoHTTPContentLength`](../../docs/core_catalog/bindings/document.lm2#L106677)
 
-  **Call shape:**
+  **Call shape [`xmlNanoHTTPContentLength`](../../docs/core_catalog/bindings/document.lm2#L106677):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPContentLength(ctx := input_ctx)
+  document\xml\libxml2\xmlNanoHTTPContentLength(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1003,12 +1003,12 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_60f7fa9c1e6274db).
 
-- [`document\xml\xmlNanoHTTPEncoding`](../../docs/core_catalog/bindings/document.lm2#L106692)
+- [`document\xml\xmlNanoHTTPEncoding`](../../docs/core_catalog/bindings/document.lm2#L106696)
 
-  **Call shape:**
+  **Call shape [`xmlNanoHTTPEncoding`](../../docs/core_catalog/bindings/document.lm2#L106696):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPEncoding(ctx := input_ctx)
+  document\xml\libxml2\xmlNanoHTTPEncoding(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1017,12 +1017,12 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b6aca7df5bc60724).
 
-- [`document\xml\xmlNanoHTTPFetch`](../../docs/core_catalog/bindings/document.lm2#L97686)
+- [`document\xml\xmlNanoHTTPFetch`](../../docs/core_catalog/bindings/document.lm2#L97690)
 
-  **Call shape:**
+  **Call shape [`xmlNanoHTTPFetch`](../../docs/core_catalog/bindings/document.lm2#L97690):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPFetch(URL := input_URL; filename := input_filename; contentType := input_contentType)
+  document\xml\libxml2\xmlNanoHTTPFetch(input_URL input_filename input_contentType)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1031,9 +1031,9 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_77d761177be086e3).
 
-- [`document\xml\xmlNanoHTTPInit`](../../docs/core_catalog/bindings/document.lm2#L106356)
+- [`document\xml\xmlNanoHTTPInit`](../../docs/core_catalog/bindings/document.lm2#L106360)
 
-  **Call shape:**
+  **Call shape [`xmlNanoHTTPInit`](../../docs/core_catalog/bindings/document.lm2#L106360):**
 
   ```lm2
   document\xml\libxml2\xmlNanoHTTPInit()
@@ -1045,12 +1045,12 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6d0bbe59924a0ce3).
 
-- [`document\xml\xmlNanoHTTPMethod`](../../docs/core_catalog/bindings/document.lm2#L97724)
+- [`document\xml\xmlNanoHTTPMethod`](../../docs/core_catalog/bindings/document.lm2#L97728)
 
-  **Call shape:**
+  **Call shape [`xmlNanoHTTPMethod`](../../docs/core_catalog/bindings/document.lm2#L97728):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPMethod(URL := input_URL; method := input_method; input := input_input; contentType := input_contentType; headers := input_headers; ilen := input_ilen)
+  document\xml\libxml2\xmlNanoHTTPMethod(input_URL input_method input_input input_contentType input_headers input_ilen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1059,12 +1059,12 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d1f84c87560d1a19).
 
-- [`document\xml\xmlNanoHTTPMethodRedir`](../../docs/core_catalog/bindings/document.lm2#L97762)
+- [`document\xml\xmlNanoHTTPMethodRedir`](../../docs/core_catalog/bindings/document.lm2#L97766)
 
-  **Call shape:**
+  **Call shape [`xmlNanoHTTPMethodRedir`](../../docs/core_catalog/bindings/document.lm2#L97766):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPMethodRedir(URL := input_URL; method := input_method; input := input_input; contentType := input_contentType; redir := input_redir; headers := input_headers; ilen := input_ilen)
+  document\xml\libxml2\xmlNanoHTTPMethodRedir(input_URL input_method input_input input_contentType input_redir input_headers input_ilen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1073,12 +1073,12 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_77c85085ee6a470a).
 
-- [`document\xml\xmlNanoHTTPMimeType`](../../docs/core_catalog/bindings/document.lm2#L106697)
+- [`document\xml\xmlNanoHTTPMimeType`](../../docs/core_catalog/bindings/document.lm2#L106701)
 
-  **Call shape:**
+  **Call shape [`xmlNanoHTTPMimeType`](../../docs/core_catalog/bindings/document.lm2#L106701):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPMimeType(ctx := input_ctx)
+  document\xml\libxml2\xmlNanoHTTPMimeType(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1087,12 +1087,12 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a3b54dc6c65785f8).
 
-- [`document\xml\xmlNanoHTTPOpen`](../../docs/core_catalog/bindings/document.lm2#L98283)
+- [`document\xml\xmlNanoHTTPOpen`](../../docs/core_catalog/bindings/document.lm2#L98287)
 
-  **Call shape:**
+  **Call shape [`xmlNanoHTTPOpen`](../../docs/core_catalog/bindings/document.lm2#L98287):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPOpen(URL := input_URL; contentType := input_contentType)
+  document\xml\libxml2\xmlNanoHTTPOpen(input_URL input_contentType)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1101,12 +1101,12 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_edaedf2106f7b7bf).
 
-- [`document\xml\xmlNanoHTTPOpenRedir`](../../docs/core_catalog/bindings/document.lm2#L98192)
+- [`document\xml\xmlNanoHTTPOpenRedir`](../../docs/core_catalog/bindings/document.lm2#L98196)
 
-  **Call shape:**
+  **Call shape [`xmlNanoHTTPOpenRedir`](../../docs/core_catalog/bindings/document.lm2#L98196):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPOpenRedir(URL := input_URL; contentType := input_contentType; redir := input_redir)
+  document\xml\libxml2\xmlNanoHTTPOpenRedir(input_URL input_contentType input_redir)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1115,12 +1115,12 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2386403e898a9971).
 
-- [`document\xml\xmlNanoHTTPRead`](../../docs/core_catalog/bindings/document.lm2#L99746)
+- [`document\xml\xmlNanoHTTPRead`](../../docs/core_catalog/bindings/document.lm2#L99750)
 
-  **Call shape:**
+  **Call shape [`xmlNanoHTTPRead`](../../docs/core_catalog/bindings/document.lm2#L99750):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPRead(ctx := input_ctx; dest := input_dest; len := input_len)
+  document\xml\libxml2\xmlNanoHTTPRead(input_ctx input_dest input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1129,12 +1129,12 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_cdb46916e59747b5).
 
-- [`document\xml\xmlNanoHTTPRedir`](../../docs/core_catalog/bindings/document.lm2#L106702)
+- [`document\xml\xmlNanoHTTPRedir`](../../docs/core_catalog/bindings/document.lm2#L106706)
 
-  **Call shape:**
+  **Call shape [`xmlNanoHTTPRedir`](../../docs/core_catalog/bindings/document.lm2#L106706):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPRedir(ctx := input_ctx)
+  document\xml\libxml2\xmlNanoHTTPRedir(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1143,12 +1143,12 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_047b67719597c85a).
 
-- [`document\xml\xmlNanoHTTPReturnCode`](../../docs/core_catalog/bindings/document.lm2#L106678)
+- [`document\xml\xmlNanoHTTPReturnCode`](../../docs/core_catalog/bindings/document.lm2#L106682)
 
-  **Call shape:**
+  **Call shape [`xmlNanoHTTPReturnCode`](../../docs/core_catalog/bindings/document.lm2#L106682):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPReturnCode(ctx := input_ctx)
+  document\xml\libxml2\xmlNanoHTTPReturnCode(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1157,12 +1157,12 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_35ab21dfb551961c).
 
-- [`document\xml\xmlNanoHTTPSave`](../../docs/core_catalog/bindings/document.lm2#L99335)
+- [`document\xml\xmlNanoHTTPSave`](../../docs/core_catalog/bindings/document.lm2#L99339)
 
-  **Call shape:**
+  **Call shape [`xmlNanoHTTPSave`](../../docs/core_catalog/bindings/document.lm2#L99339):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPSave(ctxt := input_ctxt; filename := input_filename)
+  document\xml\libxml2\xmlNanoHTTPSave(input_ctxt input_filename)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1171,12 +1171,12 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c0bc5011f5e2f645).
 
-- [`document\xml\xmlNanoHTTPScanProxy`](../../docs/core_catalog/bindings/document.lm2#L96332)
+- [`document\xml\xmlNanoHTTPScanProxy`](../../docs/core_catalog/bindings/document.lm2#L96336)
 
-  **Call shape:**
+  **Call shape [`xmlNanoHTTPScanProxy`](../../docs/core_catalog/bindings/document.lm2#L96336):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPScanProxy(URL := input_URL)
+  document\xml\libxml2\xmlNanoHTTPScanProxy(input_URL)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1195,17 +1195,17 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
 | `ctxt` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `context`, `filename`, `buffer`, `len`, `path`, `matchFunc`, `openFunc`, `readFunc` | An I/O resource and callbacks to open, read/write and close it. A buffer has a length; context/ioctx links calls for the same resource. |
 
-- [`document\xml\xmlCheckFilename`](../../docs/core_catalog/bindings/document.lm2#L96536)
+- [`document\xml\xmlCheckFilename`](../../docs/core_catalog/bindings/document.lm2#L96540)
 
   if stat is not available on the target machine,
 
   **Result:** 0 if stat fails, 2 if stat succeeds and the file is
   a directory, 1 otherwise.
 
-  **Call shape:**
+  **Call shape [`xmlCheckFilename`](../../docs/core_catalog/bindings/document.lm2#L96540):**
 
   ```lm2
-  document\xml\libxml2\xmlCheckFilename(path := input_path)
+  document\xml\libxml2\xmlCheckFilename(input_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1214,12 +1214,12 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bb182d0fdc95d7f7).
 
-- [`document\xml\xmlCheckHTTPInput`](../../docs/core_catalog/bindings/document.lm2#L103805)
+- [`document\xml\xmlCheckHTTPInput`](../../docs/core_catalog/bindings/document.lm2#L103809)
 
-  **Call shape:**
+  **Call shape [`xmlCheckHTTPInput`](../../docs/core_catalog/bindings/document.lm2#L103809):**
 
   ```lm2
-  document\xml\libxml2\xmlCheckHTTPInput(ctxt := input_ctxt; ret := input_ret)
+  document\xml\libxml2\xmlCheckHTTPInput(input_ctxt input_ret)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1228,14 +1228,14 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ddaab9a35233f1b4).
 
-- [`document\xml\xmlCheckVersion`](../../docs/core_catalog/bindings/document.lm2#L97639)
+- [`document\xml\xmlCheckVersion`](../../docs/core_catalog/bindings/document.lm2#L97643)
 
   check the compiled lib version against the include one.
 
-  **Call shape:**
+  **Call shape [`xmlCheckVersion`](../../docs/core_catalog/bindings/document.lm2#L97643):**
 
   ```lm2
-  document\xml\libxml2\xmlCheckVersion(version := input_version)
+  document\xml\libxml2\xmlCheckVersion(input_version)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1244,11 +1244,11 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_865b38068cd7cbfc).
 
-- [`document\xml\xmlCleanupInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106585)
+- [`document\xml\xmlCleanupInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106589)
 
   Interfaces for input
 
-  **Call shape:**
+  **Call shape [`xmlCleanupInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106589):**
 
   ```lm2
   document\xml\libxml2\xmlCleanupInputCallbacks()
@@ -1260,14 +1260,14 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0c74599ac68e6961).
 
-- [`document\xml\xmlFileClose`](../../docs/core_catalog/bindings/document.lm2#L106659)
+- [`document\xml\xmlFileClose`](../../docs/core_catalog/bindings/document.lm2#L106663)
 
   **Result:** 0 or -1 an error code case of error
 
-  **Call shape:**
+  **Call shape [`xmlFileClose`](../../docs/core_catalog/bindings/document.lm2#L106663):**
 
   ```lm2
-  document\xml\libxml2\xmlFileClose(context := input_context)
+  document\xml\libxml2\xmlFileClose(input_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1276,12 +1276,12 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f8a10795fee2c6ce).
 
-- [`document\xml\xmlFileMatch`](../../docs/core_catalog/bindings/document.lm2#L96374)
+- [`document\xml\xmlFileMatch`](../../docs/core_catalog/bindings/document.lm2#L96378)
 
-  **Call shape:**
+  **Call shape [`xmlFileMatch`](../../docs/core_catalog/bindings/document.lm2#L96378):**
 
   ```lm2
-  document\xml\libxml2\xmlFileMatch(filename := input_filename)
+  document\xml\libxml2\xmlFileMatch(input_filename)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1290,14 +1290,14 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_fa54c07bff3fac4c).
 
-- [`document\xml\xmlFileOpen`](../../docs/core_catalog/bindings/document.lm2#L96390)
+- [`document\xml\xmlFileOpen`](../../docs/core_catalog/bindings/document.lm2#L96394)
 
   **Result:** an IO context or NULL in case or failure
 
-  **Call shape:**
+  **Call shape [`xmlFileOpen`](../../docs/core_catalog/bindings/document.lm2#L96394):**
 
   ```lm2
-  document\xml\libxml2\xmlFileOpen(filename := input_filename)
+  document\xml\libxml2\xmlFileOpen(input_filename)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1306,14 +1306,14 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7b7547100b950b8e).
 
-- [`document\xml\xmlFileRead`](../../docs/core_catalog/bindings/document.lm2#L99772)
+- [`document\xml\xmlFileRead`](../../docs/core_catalog/bindings/document.lm2#L99776)
 
   **Result:** the number of bytes read or < 0 in case of failure
 
-  **Call shape:**
+  **Call shape [`xmlFileRead`](../../docs/core_catalog/bindings/document.lm2#L99776):**
 
   ```lm2
-  document\xml\libxml2\xmlFileRead(context := input_context; buffer := input_buffer; len := input_len)
+  document\xml\libxml2\xmlFileRead(input_context input_buffer input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1322,12 +1322,12 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_168eaf0500a016b1).
 
-- [`document\xml\xmlIOHTTPClose`](../../docs/core_catalog/bindings/document.lm2#L106664)
+- [`document\xml\xmlIOHTTPClose`](../../docs/core_catalog/bindings/document.lm2#L106668)
 
-  **Call shape:**
+  **Call shape [`xmlIOHTTPClose`](../../docs/core_catalog/bindings/document.lm2#L106668):**
 
   ```lm2
-  document\xml\libxml2\xmlIOHTTPClose(context := input_context)
+  document\xml\libxml2\xmlIOHTTPClose(input_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1336,14 +1336,14 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b612567c44953abb).
 
-- [`document\xml\xmlIOHTTPMatch`](../../docs/core_catalog/bindings/document.lm2#L96380)
+- [`document\xml\xmlIOHTTPMatch`](../../docs/core_catalog/bindings/document.lm2#L96384)
 
   IGNORE
 
-  **Call shape:**
+  **Call shape [`xmlIOHTTPMatch`](../../docs/core_catalog/bindings/document.lm2#L96384):**
 
   ```lm2
-  document\xml\libxml2\xmlIOHTTPMatch(filename := input_filename)
+  document\xml\libxml2\xmlIOHTTPMatch(input_filename)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1352,12 +1352,12 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5332422e4e9a7761).
 
-- [`document\xml\xmlIOHTTPOpen`](../../docs/core_catalog/bindings/document.lm2#L96395)
+- [`document\xml\xmlIOHTTPOpen`](../../docs/core_catalog/bindings/document.lm2#L96399)
 
-  **Call shape:**
+  **Call shape [`xmlIOHTTPOpen`](../../docs/core_catalog/bindings/document.lm2#L96399):**
 
   ```lm2
-  document\xml\libxml2\xmlIOHTTPOpen(filename := input_filename)
+  document\xml\libxml2\xmlIOHTTPOpen(input_filename)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1366,12 +1366,12 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_58addad0b88a4272).
 
-- [`document\xml\xmlIOHTTPOpenW`](../../docs/core_catalog/bindings/document.lm2#L98023)
+- [`document\xml\xmlIOHTTPOpenW`](../../docs/core_catalog/bindings/document.lm2#L98027)
 
-  **Call shape:**
+  **Call shape [`xmlIOHTTPOpenW`](../../docs/core_catalog/bindings/document.lm2#L98027):**
 
   ```lm2
-  document\xml\libxml2\xmlIOHTTPOpenW(post_uri := input_post_uri; compression := input_compression)
+  document\xml\libxml2\xmlIOHTTPOpenW(input_post_uri input_compression)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1380,12 +1380,12 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_79f5dce2dd025752).
 
-- [`document\xml\xmlIOHTTPRead`](../../docs/core_catalog/bindings/document.lm2#L99779)
+- [`document\xml\xmlIOHTTPRead`](../../docs/core_catalog/bindings/document.lm2#L99783)
 
-  **Call shape:**
+  **Call shape [`xmlIOHTTPRead`](../../docs/core_catalog/bindings/document.lm2#L99783):**
 
   ```lm2
-  document\xml\libxml2\xmlIOHTTPRead(context := input_context; buffer := input_buffer; len := input_len)
+  document\xml\libxml2\xmlIOHTTPRead(input_context input_buffer input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1394,13 +1394,13 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6aab0cf2d6f129bb).
 
-- [`document\xml\xmlPopInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106483)
+- [`document\xml\xmlPopInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106487)
 
   Clear the top input callback from the input stack. this includes the compiled-in I/O.
 
   **Result:** the number of input callback registered or -1 in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlPopInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106487):**
 
   ```lm2
   document\xml\libxml2\xmlPopInputCallbacks()
@@ -1412,11 +1412,11 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bd1c5757646c61a3).
 
-- [`document\xml\xmlRegisterDefaultInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106621)
+- [`document\xml\xmlRegisterDefaultInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106625)
 
   Registers the default compiled-in I/O handlers.
 
-  **Call shape:**
+  **Call shape [`xmlRegisterDefaultInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106625):**
 
   ```lm2
   document\xml\libxml2\xmlRegisterDefaultInputCallbacks()
@@ -1428,9 +1428,9 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f5a0e0edaa5a7138).
 
-- [`document\xml\xmlRegisterHTTPPostCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106361)
+- [`document\xml\xmlRegisterHTTPPostCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106365)
 
-  **Call shape:**
+  **Call shape [`xmlRegisterHTTPPostCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106365):**
 
   ```lm2
   document\xml\libxml2\xmlRegisterHTTPPostCallbacks()
@@ -1442,16 +1442,16 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_cd66fbe6e088b682).
 
-- [`document\xml\xmlRegisterInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L99082)
+- [`document\xml\xmlRegisterInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L99086)
 
   Register a new set of I/O callback for handling parser input.
 
   **Result:** the registered handler number or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlRegisterInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L99086):**
 
   ```lm2
-  document\xml\libxml2\xmlRegisterInputCallbacks(matchFunc := input_matchFunc; openFunc := input_openFunc; readFunc := input_readFunc; closeFunc := input_closeFunc)
+  document\xml\libxml2\xmlRegisterInputCallbacks(input_matchFunc input_openFunc input_readFunc input_closeFunc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

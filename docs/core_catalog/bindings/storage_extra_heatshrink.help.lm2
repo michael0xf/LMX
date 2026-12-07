@@ -52,7 +52,7 @@ C99Help_storage_extra_heatshrink:
             @c.heatshrink_decoder: hsd
             return: c.HSD_finish_res
             run:
-                return: archive\heatshrink_decoder_finish(hsd := hsd)
+                return: archive\heatshrink_decoder_finish(hsd)
     ---
     Tests:
         []char: file "storage_extra_heatshrink.help.lm2"
@@ -81,15 +81,15 @@ C99Help_storage_extra_heatshrink:
                 @C99Help_storage_extra_heatshrink\Contracts\ObserveLaterDrainedOutput: savedLaterDrainedOutput observeLaterDrainedOutput
                 @C99Help_storage_extra_heatshrink\Contracts\ObserveDrainedFinishStatus: savedDrainedFinishStatus observeDrainedFinishStatus
                 @c.heatshrink_decoder: input00_00 hsd
-                c.HSD_finish_res: actual00 C99Help_storage_extra_heatshrink\Examples\usage\run(hsd := input00_00)
+                c.HSD_finish_res: actual00 C99Help_storage_extra_heatshrink\Examples\usage\run(input00_00)
                 if: actual00 != (1)
                     return: 0
-                []u8: observed0LaterDrainedOutput savedLaterDrainedOutput(input0 := input00_00; nativeResult := actual00)
+                []u8: observed0LaterDrainedOutput savedLaterDrainedOutput(input00_00 actual00)
                 if: length(observed0LaterDrainedOutput) != 1
                     return: 0
                 if: observed0LaterDrainedOutput[0] != 65
                     return: 0
-                int: observed0DrainedFinishStatus savedDrainedFinishStatus(input0 := input00_00; nativeResult := actual00)
+                int: observed0DrainedFinishStatus savedDrainedFinishStatus(input00_00 actual00)
                 if: observed0DrainedFinishStatus != (0)
                     return: 0
                 return: 1

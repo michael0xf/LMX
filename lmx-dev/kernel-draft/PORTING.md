@@ -168,11 +168,11 @@ Thread начинается ровно с этого Message-префикса. �
 Она не заменяется полем «мой почтовый сервис». Роль сервиса доступна обычному Thread;
 R0 не является обязательным центральным маршрутизатором.
 
-У `Deliver\arena_limit\create(arena; limit)` собственный пустой graph с `parent=0`.
+У `Deliver\arena_limit\create(arena limit)` собственный пустой graph с `parent=0`.
 Зарегистрированный body берёт `Thread\ref_lmx\current()` и вызывает
 `Deliver\postman\turn(postman)`. Шаг маршрутизации зависит от физического пути
 Thread, а registry/API не захватываются в graph ребёнка. Отдельная связка
-`Deliver\arena_postman_registry\create(caller_arena; postman; registry)` принадлежит вызывающему,
+`Deliver\arena_postman_registry\create(caller_arena postman registry)` принадлежит вызывающему,
 как и её registry; `service_call\turn(binding)` лишь передаёт выбранного postman
 общему шагу. Проверка переноса чужих изменяемых DATA остаётся строгой.
 
@@ -191,7 +191,7 @@ TYPE, graph, три флага и физические адреса сохран
 
 ### Checkpoint, collector и корни исполнения
 
-`Checkpoint\scratch_arena\mark(scratch; arena)` записывает обычную Structure в другой арене:
+`Checkpoint\scratch_arena\mark(scratch arena)` записывает обычную Structure в другой арене:
 последний чанк, использованный хвост, корень и локальные головы таблиц, owner/thread,
 retention и execution roots. `Checkpoint\arena_point\revert` сначала проверяет принадлежность
 снимка и цепочку. Новая retained-публикация или изменённая голова execution roots вызывает
@@ -202,7 +202,7 @@ retention и execution roots. `Checkpoint\arena_point\revert` сначала п�
 и необратимое изменение уже опубликованного старого графа. Каноническая арена не откатывается;
 имя, интернированное после mark, остаётся каноническим именем процесса.
 
-`Collection\arena_thread\collect(arena; thread)` сохраняет адреса живых записей и освобождает
+`Collection\arena_thread\collect(arena thread)` сохраняет адреса живых записей и освобождает
 только целые недостижимые чанки. Очередь, множество посещённых значений и отметки чанков —
 обычные типизированные Structure/Array в отдельной scratch-арене. Сканируются parent,
 слоты Structure, поддержанные плотные Arrays и их raw storage. Корни включают владельца,
@@ -264,15 +264,15 @@ slot, другой отправитель и другой тип code не пр�
 же правилу. Достаточное время жизни внешних ссылок проверяется до публикации переноса.
 
 `independent` — Structure чистого графа с `parent = 0`, `immutable` — второе написанное слово; вечная ветвь — только оба слова
-в любом порядке ([Б4](../../design/plan-first-item/CONTRACTS-B.md#b4-eternal)). Слова читает `Retention\arena_record_passed\words(arena;
-record; passed)`: подъём по `parent` до `independent`, имена через `Names\arena_structure\find`, слова вне `independent` несёт
+в любом порядке ([Б4](../../design/plan-first-item/CONTRACTS-B.md#b4-eternal)). Слова читает `Retention\arena_record_passed\words(arena
+record passed)`: подъём по `parent` до `independent`, имена через `Names\arena_structure\find`, слова вне `independent` несёт
 аргумент `passed`. Таблицы модификаторов, описи интервалов и поля «вечности» в дескрипторе типа в ядре нет.
 
 Вечная цепочка. Арена держит вторую цепочку чанков (`eternal_first`, `eternal_last`); пока открыт прогон
 (`Retention\arena_to_int\open/close`, счётчик `arena\run`), память берётся из неё. Сборщик обходит только свою цепочку:
 `Collection\arena_address_count\find` и `Collection\state_address\swept` решают, что значение судится, остальное не судится и не читается.
 `Arena\arena_address_count\owns` покрывает обе цепочки (`Arena\head_address_count\holds`); присоединение арены переносит обе. Изменяющие методы
-ядра не проверяют неизменяемость ([9.3.2](../../html/LMX_semantics.en.md#qualification)); `Retention\arena_branch\check(arena;
+ядра не проверяют неизменяемость ([9.3.2](../../html/LMX_semantics.en.md#qualification)); `Retention\arena_branch\check(arena
 branch)` — обход замыкания ветви, который доказывает, что ни одна достижимая запись не лежит в сметаемой цепочке (отсутствующие
 записи освобождены), и нужен тестам, а не защите.
 

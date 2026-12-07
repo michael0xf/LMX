@@ -48,7 +48,7 @@ C99Help_media_nestegg:
             size_t: length
             return: int
             run:
-                return: video\nestegg_sniff_webm(buffer := buffer; length := length)
+                return: video\nestegg_sniff_webm(buffer length)
     ---
     Tests:
         []char: file "media_nestegg.help.lm2"
@@ -64,7 +64,7 @@ C99Help_media_nestegg:
             check:
                 c.lmx_media_nestegg_unsigned_char_const_8f1b2a25b8: input00_00 buffer
                 size_t: input00_01 length
-                int: actual00 C99Help_media_nestegg\Examples\usage\run(buffer := input00_00; length := input00_01)
+                int: actual00 C99Help_media_nestegg\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (0)
                     return: 0
                 return: 1

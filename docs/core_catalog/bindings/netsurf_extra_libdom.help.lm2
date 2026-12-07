@@ -44,7 +44,7 @@ C99Help_netsurf_extra_libdom:
             c.lmx_netsurf_extra_libdom_readonly_dom_string_b2e6601607: str
             return: size_t
             run:
-                return: document\dom\dom_string_byte_length(str := str)
+                return: document\dom\dom_string_byte_length(str)
     ---
     Tests:
         []char: file "netsurf_extra_libdom.help.lm2"
@@ -58,7 +58,7 @@ C99Help_netsurf_extra_libdom:
             return: int
             check:
                 c.lmx_netsurf_extra_libdom_readonly_dom_string_b2e6601607: input00_00 str
-                size_t: actual00 C99Help_netsurf_extra_libdom\Examples\usage\run(str := input00_00)
+                size_t: actual00 C99Help_netsurf_extra_libdom\Examples\usage\run(input00_00)
                 if: actual00 != (3)
                     return: 0
                 return: 1

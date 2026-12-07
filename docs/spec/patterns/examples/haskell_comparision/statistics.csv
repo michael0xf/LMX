@@ -1,7 +1,7 @@
 ﻿id,title,comparison_status,LMX_procedural_characters,LMX_functional_characters,Haskell_characters,LMX_procedural_nonblank_lines,LMX_functional_nonblank_lines,Haskell_nonblank_lines
 H01,Replace and invoke a first-class callable,complete_pair,193,193,256,14,14,10
 H02,Named signature positions versus candidate names,related_analogy,246,216,332,14,12,10
-H03,Independent bound prefixes and residual callable admission,complete_pair,504,242,137,31,14,7
+H03,Independent bound prefixes and residual callable admission,complete_pair,503,242,137,31,14,7
 H04,Overrideable copied default,complete_pair,266,206,162,17,13,5
 H05,Dynamic and lexical binding after a graph copy,related_analogy,269,257,362,19,17,14
 H06,Order of two composed computations,complete_pair,223,167,67,15,11,3
@@ -17,7 +17,7 @@ R06b,Graph copy preserving a cycle,related_analogy,146,146,911,10,10,31
 R07,User operand and preserved computation,related_analogy,156,156,217,12,12,10
 R09,Uninitialized payload and local versus graph write,related_analogy,189,189,454,13,13,17
 A01,Shared structural slots and replacement field identity,related_analogy,128,128,486,11,11,14
-V02,Whole ASCII ticket-code predicate,complete_pair,226,161,146,19,6,7
+V02,Whole ASCII ticket-code predicate,complete_pair,226,160,146,19,6,7
 V03,Inject a read dependency and check interaction counts,complete_pair,309,299,459,24,22,14
 V04,Distinguish a named failure from a numeric result,complete_pair,159,159,257,16,16,9
 V05,Command/read integration check and fault modes,complete_pair,596,596,885,39,39,31

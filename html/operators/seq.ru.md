@@ -188,10 +188,10 @@
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_ClearProperty`](../../docs/core_catalog/bindings/seq.lm2#L4350):**
 
   ```lm2
-  seq\sdl\ClearProperty(props := input_props; name := input_name)
+  seq\sdl\ClearProperty(input_props input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -206,10 +206,10 @@
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_CopyProperties`](../../docs/core_catalog/bindings/seq.lm2#L4307):**
 
   ```lm2
-  seq\sdl\CopyProperties(src := input_src; dst := input_dst)
+  seq\sdl\CopyProperties(input_src input_dst)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -224,7 +224,7 @@
 
   **Результат:** ID для новой группы свойств или 0 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_CreateProperties`](../../docs/core_catalog/bindings/seq.lm2#L4622):**
 
   ```lm2
   seq\sdl\CreateProperties()
@@ -240,10 +240,10 @@
 
   Уничтожить группу объектов.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_DestroyProperties`](../../docs/core_catalog/bindings/seq.lm2#L4288):**
 
   ```lm2
-  seq\sdl\DestroyProperties(props := input_props)
+  seq\sdl\DestroyProperties(input_props)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -258,10 +258,10 @@
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_EnumerateProperties`](../../docs/core_catalog/bindings/seq.lm2#L4323):**
 
   ```lm2
-  seq\sdl\EnumerateProperties(props := input_props; callback := input_callback; userdata := input_userdata)
+  seq\sdl\EnumerateProperties(input_props input_callback input_userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -276,10 +276,10 @@
 
   **Результат:** значение свойства или `default_value`, если оно не установлено или не является boolean свойством.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetBooleanProperty`](../../docs/core_catalog/bindings/seq.lm2#L4405):**
 
   ```lm2
-  seq\sdl\GetBooleanProperty(props := input_props; name := input_name; default_value := input_default_value)
+  seq\sdl\GetBooleanProperty(input_props input_name input_default_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -294,10 +294,10 @@
 
   **Результат:** значение свойства или `default_value`, если оно не установлено или не является свойством float.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetFloatProperty`](../../docs/core_catalog/bindings/seq.lm2#L4436):**
 
   ```lm2
-  seq\sdl\GetFloatProperty(props := input_props; name := input_name; default_value := input_default_value)
+  seq\sdl\GetFloatProperty(input_props input_name input_default_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -312,7 +312,7 @@
 
   **Результат:** допустимое свойство ID в случае успеха или 0 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGlobalProperties`](../../docs/core_catalog/bindings/seq.lm2#L4629):**
 
   ```lm2
   seq\sdl\GetGlobalProperties()
@@ -330,10 +330,10 @@
 
   **Результат:** значение свойства или `default_value`, если оно не установлено или не является числовым свойством.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetNumberProperty`](../../docs/core_catalog/bindings/seq.lm2#L4374):**
 
   ```lm2
-  seq\sdl\GetNumberProperty(props := input_props; name := input_name; default_value := input_default_value)
+  seq\sdl\GetNumberProperty(input_props input_name input_default_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -348,10 +348,10 @@
 
   **Результат:** значение свойства или `default_value`, если оно не установлено или не является свойством pointer.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetPointerProperty`](../../docs/core_catalog/bindings/seq.lm2#L4467):**
 
   ```lm2
-  seq\sdl\GetPointerProperty(props := input_props; name := input_name; default_value := input_default_value)
+  seq\sdl\GetPointerProperty(input_props input_name input_default_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -366,10 +366,10 @@
 
   **Результат:** type свойства или SDL_PROPERTY_TYPE_INVALID, если оно не установлено.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetPropertyType`](../../docs/core_catalog/bindings/seq.lm2#L4337):**
 
   ```lm2
-  seq\sdl\GetPropertyType(props := input_props; name := input_name)
+  seq\sdl\GetPropertyType(input_props input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -384,10 +384,10 @@
 
   **Результат:** true, если свойство существует, или false, если его нет.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_HasProperty`](../../docs/core_catalog/bindings/seq.lm2#L4358):**
 
   ```lm2
-  seq\sdl\HasProperty(props := input_props; name := input_name)
+  seq\sdl\HasProperty(input_props input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -402,10 +402,10 @@
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_LockProperties`](../../docs/core_catalog/bindings/seq.lm2#L4279):**
 
   ```lm2
-  seq\sdl\LockProperties(props := input_props)
+  seq\sdl\LockProperties(input_props)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -418,10 +418,10 @@
 
   Разблокируйте группу свойств.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_UnlockProperties`](../../docs/core_catalog/bindings/seq.lm2#L4294):**
 
   ```lm2
-  seq\sdl\UnlockProperties(props := input_props)
+  seq\sdl\UnlockProperties(input_props)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -436,10 +436,10 @@
 
   **Результат:** Новый array, содержащий данные из двух переданных array.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_array_append`](../../docs/core_catalog/bindings/seq.lm2#L181):**
 
   ```lm2
-  seq\apr\array_append(p := input_p; first := input_first; second := input_second)
+  seq\apr\array_append(input_p input_first input_second)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -452,10 +452,10 @@
 
   Объедините два array вместе.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_array_cat`](../../docs/core_catalog/bindings/seq.lm2#L84):**
 
   ```lm2
-  seq\apr\array_cat(dst := input_dst; src := input_src)
+  seq\apr\array_cat(input_dst input_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -468,10 +468,10 @@
 
   Удалить все элементы из array. Поскольку базовое storage выделяется из пула, эта операция не освобождает memory, но доступна для повторного использования.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_array_clear`](../../docs/core_catalog/bindings/seq.lm2#L535):**
 
   ```lm2
-  seq\apr\array_clear(arr := input_arr)
+  seq\apr\array_clear(input_arr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -486,10 +486,10 @@
 
   **Результат:** Точная копия переданного array
 
-  **Форма вызова:**
+  **Форма вызова [`apr_array_copy`](../../docs/core_catalog/bindings/seq.lm2#L214):**
 
   ```lm2
-  seq\apr\array_copy(p := input_p; arr := input_arr)
+  seq\apr\array_copy(input_p input_arr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -504,10 +504,10 @@
 
   **Результат:** Точная копия переданного array
 
-  **Форма вызова:**
+  **Форма вызова [`apr_array_copy_hdr`](../../docs/core_catalog/bindings/seq.lm2#L223):**
 
   ```lm2
-  seq\apr\array_copy_hdr(p := input_p; arr := input_arr)
+  seq\apr\array_copy_hdr(input_p input_arr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -522,10 +522,10 @@
 
   **Результат:** Новый array
 
-  **Форма вызова:**
+  **Форма вызова [`apr_array_make`](../../docs/core_catalog/bindings/seq.lm2#L364):**
 
   ```lm2
-  seq\apr\array_make(p := input_p; nelts := input_nelts; elt_size := input_elt_size)
+  seq\apr\array_make(input_p input_nelts input_elt_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -540,10 +540,10 @@
 
   **Результат:** Расположение элемента в array.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_array_pop`](../../docs/core_catalog/bindings/seq.lm2#L517):**
 
   ```lm2
-  seq\apr\array_pop(arr := input_arr)
+  seq\apr\array_pop(input_arr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -558,10 +558,10 @@
 
   **Результат:** Местоположение нового элемента array.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_array_push`](../../docs/core_catalog/bindings/seq.lm2#L525):**
 
   ```lm2
-  seq\apr\array_push(arr := input_arr)
+  seq\apr\array_push(input_arr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -576,10 +576,10 @@
 
   **Результат:** True, если пусто, False в противном случае
 
-  **Форма вызова:**
+  **Форма вызова [`apr_is_empty_array`](../../docs/core_catalog/bindings/seq.lm2#L22):**
 
   ```lm2
-  seq\apr\is_empty_array(a := input_a)
+  seq\apr\is_empty_array(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -594,10 +594,10 @@
 
   **Результат:** True, если пусто, False в противном случае
 
-  **Форма вызова:**
+  **Форма вызова [`apr_is_empty_table`](../../docs/core_catalog/bindings/seq.lm2#L45):**
 
   ```lm2
-  seq\apr\is_empty_table(t := input_t)
+  seq\apr\is_empty_table(input_t)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -610,10 +610,10 @@
 
   Добавляйте данные в таблицу независимо от того, существует ли другой элемент с тем же ключом. При добавлении данных эта function создает копию ключа и значения.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_table_add`](../../docs/core_catalog/bindings/seq.lm2#L443):**
 
   ```lm2
-  seq\apr\table_add(t := input_t; key := input_key; val := input_val)
+  seq\apr\table_add(input_t input_key input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -626,10 +626,10 @@
 
   Добавляйте данные в таблицу независимо от того, существует ли другой элемент с тем же ключом. При добавлении данных эта function не создает копию ключа или значения, поэтому следует позаботиться о том, чтобы значения не изменились после их добавления.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_table_addn`](../../docs/core_catalog/bindings/seq.lm2#L453):**
 
   ```lm2
-  seq\apr\table_addn(t := input_t; key := input_key; val := input_val)
+  seq\apr\table_addn(input_t input_key input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -642,10 +642,10 @@
 
   Удалить все элементы из таблицы.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_table_clear`](../../docs/core_catalog/bindings/seq.lm2#L623):**
 
   ```lm2
-  seq\apr\table_clear(t := input_t)
+  seq\apr\table_clear(input_t)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -660,10 +660,10 @@
 
   **Результат:** Передана глубокая копия таблицы
 
-  **Форма вызова:**
+  **Форма вызова [`apr_table_clone`](../../docs/core_catalog/bindings/seq.lm2#L293):**
 
   ```lm2
-  seq\apr\table_clone(p := input_p; t := input_t)
+  seq\apr\table_clone(input_p input_t)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -676,10 +676,10 @@
 
   Удалите избыточные записи в таблице, перезаписав или объединив дубликаты.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_table_compress`](../../docs/core_catalog/bindings/seq.lm2#L504):**
 
   ```lm2
-  seq\apr\table_compress(t := input_t; flags := input_flags)
+  seq\apr\table_compress(input_t input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -694,10 +694,10 @@
 
   **Результат:** Копия таблицы передана
 
-  **Форма вызова:**
+  **Форма вызова [`apr_table_copy`](../../docs/core_catalog/bindings/seq.lm2#L301):**
 
   ```lm2
-  seq\apr\table_copy(p := input_p; t := input_t)
+  seq\apr\table_copy(input_p input_t)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -712,7 +712,7 @@
 
   **Результат:** FALSE, если одна из итераций comp() вернула ноль; TRUE, если все итерации вернули ненулевое значение.
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `apr_table_do`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [apr_tables.h:388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L388) · [apr_tables.h:407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L407)
 
@@ -724,10 +724,10 @@
 
   **Результат:** array, содержащий содержимое таблицы
 
-  **Форма вызова:**
+  **Форма вызова [`apr_table_elts`](../../docs/core_catalog/bindings/seq.lm2#L34):**
 
   ```lm2
-  seq\apr\table_elts(t := input_t)
+  seq\apr\table_elts(input_t)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -742,10 +742,10 @@
 
   **Результат:** Значение, связанное с ключом, или NULL, если ключ не существует.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_table_get`](../../docs/core_catalog/bindings/seq.lm2#L59):**
 
   ```lm2
-  seq\apr\table_get(t := input_t; key := input_key)
+  seq\apr\table_get(input_t input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -760,10 +760,10 @@
 
   **Результат:** Значение, связанное с ключом, или NULL, если ключ не существует.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_table_getm`](../../docs/core_catalog/bindings/seq.lm2#L318):**
 
   ```lm2
-  seq\apr\table_getm(p := input_p; t := input_t; key := input_key)
+  seq\apr\table_getm(input_p input_t input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -778,10 +778,10 @@
 
   **Результат:** Новый стол.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_table_make`](../../docs/core_catalog/bindings/seq.lm2#L348):**
 
   ```lm2
-  seq\apr\table_make(p := input_p; nelts := input_nelts)
+  seq\apr\table_make(input_p input_nelts)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -794,10 +794,10 @@
 
   Добавьте данные в таблицу, объединив значение с уже сохраненными данными. Слияние осуществляется путем объединения двух значений, разделенных string ", ". Если ключ не найден, то эта function действует как apr_table_add().
 
-  **Форма вызова:**
+  **Форма вызова [`apr_table_merge`](../../docs/core_catalog/bindings/seq.lm2#L463):**
 
   ```lm2
-  seq\apr\table_merge(t := input_t; key := input_key; val := input_val)
+  seq\apr\table_merge(input_t input_key input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -810,10 +810,10 @@
 
   Добавьте данные в таблицу, объединив значение с уже сохраненными данными. Слияние осуществляется путем объединения двух значений, разделенных string ", ". Если ключ не найден, то эта function действует как apr_table_addn().
 
-  **Форма вызова:**
+  **Форма вызова [`apr_table_mergen`](../../docs/core_catalog/bindings/seq.lm2#L473):**
 
   ```lm2
-  seq\apr\table_mergen(t := input_t; key := input_key; val := input_val)
+  seq\apr\table_mergen(input_t input_key input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -826,10 +826,10 @@
 
   Концептуально apr_table_overlap делает это:
 
-  **Форма вызова:**
+  **Форма вызова [`apr_table_overlap`](../../docs/core_catalog/bindings/seq.lm2#L416):**
 
   ```lm2
-  seq\apr\table_overlap(a := input_a; b := input_b; flags := input_flags)
+  seq\apr\table_overlap(input_a input_b input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -844,10 +844,10 @@
 
   **Результат:** Новая таблица, содержащая все данные из двух переданных
 
-  **Форма вызова:**
+  **Форма вызова [`apr_table_overlay`](../../docs/core_catalog/bindings/seq.lm2#L334):**
 
   ```lm2
-  seq\apr\table_overlay(p := input_p; overlay := input_overlay; base := input_base)
+  seq\apr\table_overlay(input_p input_overlay input_base)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -860,10 +860,10 @@
 
   Добавьте пару ключ/значение в таблицу. Если другой элемент с таким же ключом уже существует, старые данные будут перезаписаны. При добавлении данных эта function создает копию ключа и значения.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_table_set`](../../docs/core_catalog/bindings/seq.lm2#L482):**
 
   ```lm2
-  seq\apr\table_set(t := input_t; key := input_key; val := input_val)
+  seq\apr\table_set(input_t input_key input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -876,10 +876,10 @@
 
   Добавьте пару ключ/значение в таблицу. Если другой элемент с таким же ключом уже существует, старые данные будут перезаписаны.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_table_setn`](../../docs/core_catalog/bindings/seq.lm2#L491):**
 
   ```lm2
-  seq\apr\table_setn(t := input_t; key := input_key; val := input_val)
+  seq\apr\table_setn(input_t input_key input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -892,10 +892,10 @@
 
   Удалить данные из таблицы.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_table_unset`](../../docs/core_catalog/bindings/seq.lm2#L428):**
 
   ```lm2
-  seq\apr\table_unset(t := input_t; key := input_key)
+  seq\apr\table_unset(input_t input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -910,10 +910,10 @@
 
   **Результат:** FALSE, если одна из итераций comp() вернула ноль; TRUE, если все итерации вернули ненулевое значение.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_table_vdo`](../../docs/core_catalog/bindings/seq.lm2#L402):**
 
   ```lm2
-  seq\apr\table_vdo(comp := input_comp; rec := input_rec; t := input_t; vp := input_vp)
+  seq\apr\table_vdo(input_comp input_rec input_t input_vp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -939,10 +939,10 @@
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetBooleanProperty`](../../docs/core_catalog/bindings/seq.lm2#L4420):**
 
   ```lm2
-  seq\sdl\SetBooleanProperty(props := input_props; name := input_name; value := input_value)
+  seq\sdl\SetBooleanProperty(input_props input_name input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -957,10 +957,10 @@
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetFloatProperty`](../../docs/core_catalog/bindings/seq.lm2#L4451):**
 
   ```lm2
-  seq\sdl\SetFloatProperty(props := input_props; name := input_name; value := input_value)
+  seq\sdl\SetFloatProperty(input_props input_name input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -975,10 +975,10 @@
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetNumberProperty`](../../docs/core_catalog/bindings/seq.lm2#L4389):**
 
   ```lm2
-  seq\sdl\SetNumberProperty(props := input_props; name := input_name; value := input_value)
+  seq\sdl\SetNumberProperty(input_props input_name input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -993,10 +993,10 @@
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetPointerProperty`](../../docs/core_catalog/bindings/seq.lm2#L4482):**
 
   ```lm2
-  seq\sdl\SetPointerProperty(props := input_props; name := input_name; value := input_value)
+  seq\sdl\SetPointerProperty(input_props input_name input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1011,10 +1011,10 @@
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetPointerPropertyWithCleanup`](../../docs/core_catalog/bindings/seq.lm2#L4504):**
 
   ```lm2
-  seq\sdl\SetPointerPropertyWithCleanup(props := input_props; name := input_name; value := input_value; cleanup := input_cleanup; userdata := input_userdata)
+  seq\sdl\SetPointerPropertyWithCleanup(input_props input_name input_value input_cleanup input_userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1029,10 +1029,10 @@
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetStringProperty`](../../docs/core_catalog/bindings/seq.lm2#L4535):**
 
   ```lm2
-  seq\sdl\SetStringProperty(props := input_props; name := input_name; value := input_value)
+  seq\sdl\SetStringProperty(input_props input_name input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1047,10 +1047,10 @@
 
   **Результат:** APR_SUCCESS в обычном режиме или error code, если операция не удалась.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_bucket_file_set_buf_size`](../../docs/core_catalog/bindings/seq.lm2#L1112):**
 
   ```lm2
-  seq\apr_util\bucket_file_set_buf_size(b := input_b; size := input_size)
+  seq\apr_util\bucket_file_set_buf_size(input_b input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1063,10 +1063,10 @@
 
   Очистите все пары ключ/значение в hash table.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_hash_clear`](../../docs/core_catalog/bindings/seq.lm2#L601):**
 
   ```lm2
-  seq\apr\hash_clear(ht := input_ht)
+  seq\apr\hash_clear(input_ht)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1081,10 +1081,10 @@
 
   **Результат:** Только что созданная hash table
 
-  **Форма вызова:**
+  **Форма вызова [`apr_hash_copy`](../../docs/core_catalog/bindings/seq.lm2#L237):**
 
   ```lm2
-  seq\apr\hash_copy(pool := input_pool; h := input_h)
+  seq\apr\hash_copy(input_pool input_h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1099,10 +1099,10 @@
 
   **Результат:** Количество пар ключ/значение в hash table.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_hash_count`](../../docs/core_catalog/bindings/seq.lm2#L592):**
 
   ```lm2
-  seq\apr\hash_count(ht := input_ht)
+  seq\apr\hash_count(input_ht)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1117,10 +1117,10 @@
 
   **Результат:** FALSE, если одна из итераций comp() вернула ноль; TRUE, если все итерации вернули ненулевое значение.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_hash_do`](../../docs/core_catalog/bindings/seq.lm2#L101):**
 
   ```lm2
-  seq\apr\hash_do(comp := input_comp; rec := input_rec; ht := input_ht)
+  seq\apr\hash_do(input_comp input_rec input_ht)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1153,6 +1153,14 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
+  **Форма вызова [`apr_hash_first`](../../docs/core_catalog/bindings/seq.lm2#L381):**
+
+  ```lm2
+  seq\apr\hash_first(input_p input_ht)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [apr_hash.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_hash.h#L121) · [apr_hash.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_hash.h#L148)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_4d92d2fd83c6a60e).
@@ -1163,10 +1171,10 @@
 
   **Результат:** Возвращает NULL, если ключ отсутствует.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_hash_get`](../../docs/core_catalog/bindings/seq.lm2#L134):**
 
   ```lm2
-  seq\apr\hash_get(ht := input_ht; key := input_key; klen := input_klen)
+  seq\apr\hash_get(input_ht input_key input_klen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1181,10 +1189,10 @@
 
   **Результат:** Только что созданная hash table
 
-  **Форма вызова:**
+  **Форма вызова [`apr_hash_make`](../../docs/core_catalog/bindings/seq.lm2#L613):**
 
   ```lm2
-  seq\apr\hash_make(pool := input_pool)
+  seq\apr\hash_make(input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1199,10 +1207,10 @@
 
   **Результат:** Только что созданная hash table
 
-  **Форма вызова:**
+  **Форма вызова [`apr_hash_make_custom`](../../docs/core_catalog/bindings/seq.lm2#L165):**
 
   ```lm2
-  seq\apr\hash_make_custom(pool := input_pool; hash_func := input_hash_func)
+  seq\apr\hash_make_custom(input_pool input_hash_func)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1217,10 +1225,10 @@
 
   **Результат:** Новая hash table, содержащая все данные из двух переданных
 
-  **Форма вызова:**
+  **Форма вызова [`apr_hash_merge`](../../docs/core_catalog/bindings/seq.lm2#L261):**
 
   ```lm2
-  seq\apr\hash_merge(p := input_p; h1 := input_h1; h2 := input_h2; merger := input_merger; data := input_data)
+  seq\apr\hash_merge(input_p input_h1 input_h2 input_merger input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1235,10 +1243,10 @@
 
   **Результат:** pointer на обновленное состояние итерации.  NULL, если записей больше нет.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_hash_next`](../../docs/core_catalog/bindings/seq.lm2#L547):**
 
   ```lm2
-  seq\apr\hash_next(hi := input_hi)
+  seq\apr\hash_next(input_hi)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1253,10 +1261,10 @@
 
   **Результат:** Новая hash table, содержащая все данные из двух переданных
 
-  **Форма вызова:**
+  **Форма вызова [`apr_hash_overlay`](../../docs/core_catalog/bindings/seq.lm2#L278):**
 
   ```lm2
-  seq\apr\hash_overlay(p := input_p; overlay := input_overlay; base := input_base)
+  seq\apr\hash_overlay(input_p input_overlay input_base)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1269,10 +1277,10 @@
 
   Свяжите значение с ключом в hash table. Если значение равно NULL, запись хеша удаляется. Ключ хранится как есть, поэтому срок его действия должен быть не меньше срока действия пула hash table.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_hash_set`](../../docs/core_catalog/bindings/seq.lm2#L151):**
 
   ```lm2
-  seq\apr\hash_set(ht := input_ht; key := input_key; klen := input_klen; val := input_val)
+  seq\apr\hash_set(input_ht input_key input_klen input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1285,10 +1293,10 @@
 
   Получите сведения о текущей записи из состояния итерации. pointer возврата должны указывать на переменную, которой будут присвоены соответствующие данные, или они могут иметь вид NULL, если данные не представляют интереса.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_hash_this`](../../docs/core_catalog/bindings/seq.lm2#L118):**
 
   ```lm2
-  seq\apr\hash_this(hi := input_hi; key := input_key; klen := input_klen; val := input_val)
+  seq\apr\hash_this(input_hi input_key input_klen input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1303,10 +1311,10 @@
 
   **Результат:** pointer на ключ
 
-  **Форма вызова:**
+  **Форма вызова [`apr_hash_this_key`](../../docs/core_catalog/bindings/seq.lm2#L569):**
 
   ```lm2
-  seq\apr\hash_this_key(hi := input_hi)
+  seq\apr\hash_this_key(input_hi)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1321,10 +1329,10 @@
 
   **Результат:** Длина ключа
 
-  **Форма вызова:**
+  **Форма вызова [`apr_hash_this_key_len`](../../docs/core_catalog/bindings/seq.lm2#L558):**
 
   ```lm2
-  seq\apr\hash_this_key_len(hi := input_hi)
+  seq\apr\hash_this_key_len(input_hi)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1339,10 +1347,10 @@
 
   **Результат:** pointer на значение
 
-  **Форма вызова:**
+  **Форма вызова [`apr_hash_this_val`](../../docs/core_catalog/bindings/seq.lm2#L580):**
 
   ```lm2
-  seq\apr\hash_this_val(hi := input_hi)
+  seq\apr\hash_this_val(input_hi)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1355,10 +1363,10 @@
 
   Хэш-function по умолчанию.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_hashfunc_default`](../../docs/core_catalog/bindings/seq.lm2#L72):**
 
   ```lm2
-  seq\apr\hashfunc_default(key := input_key; klen := input_klen)
+  seq\apr\hashfunc_default(input_key input_klen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1371,10 +1379,10 @@
 
   Установите размер cache. Эффективен только при компиляции с -DBGZF_CACHE.
 
-  **Форма вызова:**
+  **Форма вызова [`bgzf_set_cache_size`](../../docs/core_catalog/bindings/seq.lm2#L3214):**
 
   ```lm2
-  seq\klib\bgzf_set_cache_size(fp := input_fp; size := input_size)
+  seq\klib\bgzf_set_cache_size(input_fp input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1387,10 +1395,10 @@
 
   Общие function
 
-  **Форма вызова:**
+  **Форма вызова [`c_basehash_n`](../../docs/core_catalog/bindings/seq.lm2#L5778):**
 
   ```lm2
-  seq\stc\c_basehash_n(key := input_key; len := input_len)
+  seq\stc\c_basehash_n(input_key input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1401,10 +1409,10 @@
 
 - [`seq\c_hash_n`](../../docs/core_catalog/bindings/seq.lm2#L5784)
 
-  **Форма вызова:**
+  **Форма вызова [`c_hash_n`](../../docs/core_catalog/bindings/seq.lm2#L5784):**
 
   ```lm2
-  seq\stc\c_hash_n(key := input_key; len := input_len)
+  seq\stc\c_hash_n(input_key input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1415,10 +1423,10 @@
 
 - [`seq\c_hash_str`](../../docs/core_catalog/bindings/seq.lm2#L5091)
 
-  **Форма вызова:**
+  **Форма вызова [`c_hash_str`](../../docs/core_catalog/bindings/seq.lm2#L5091):**
 
   ```lm2
-  seq\stc\c_hash_str(str := input_str)
+  seq\stc\c_hash_str(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1429,10 +1437,10 @@
 
 - [`seq\cbits_set_all`](../../docs/core_catalog/bindings/seq.lm2#L5963)
 
-  **Форма вызова:**
+  **Форма вызова [`cbits_set_all`](../../docs/core_catalog/bindings/seq.lm2#L5963):**
 
   ```lm2
-  seq\stc\cbits_set_all(self := input_self; value := input_value)
+  seq\stc\cbits_set_all(input_self input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1443,10 +1451,10 @@
 
 - [`seq\cbits_set_pattern`](../../docs/core_catalog/bindings/seq.lm2#L6000)
 
-  **Форма вызова:**
+  **Форма вызова [`cbits_set_pattern`](../../docs/core_catalog/bindings/seq.lm2#L6000):**
 
   ```lm2
-  seq\stc\cbits_set_pattern(self := input_self; pattern := input_pattern)
+  seq\stc\cbits_set_pattern(input_self input_pattern)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1457,10 +1465,10 @@
 
 - [`seq\csview_hash`](../../docs/core_catalog/bindings/seq.lm2#L5127)
 
-  **Форма вызова:**
+  **Форма вызова [`csview_hash`](../../docs/core_catalog/bindings/seq.lm2#L5127):**
 
   ```lm2
-  seq\stc\csview_hash(self := input_self)
+  seq\stc\csview_hash(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1473,10 +1481,10 @@
 
   установить математические function по умолчанию
 
-  **Форма вызова:**
+  **Форма вызова [`ke_set_default_func`](../../docs/core_catalog/bindings/seq.lm2#L3711):**
 
   ```lm2
-  seq\klib\ke_set_default_func(ke := input_ke)
+  seq\klib\ke_set_default_func(input_ke)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1489,10 +1497,10 @@
 
   установите для переменной integer значение и верните вхождение переменной
 
-  **Форма вызова:**
+  **Форма вызова [`ke_set_int`](../../docs/core_catalog/bindings/seq.lm2#L3284):**
 
   ```lm2
-  seq\klib\ke_set_int(ke := input_ke; var := input_var; x := input_x)
+  seq\klib\ke_set_int(input_ke input_var input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1505,10 +1513,10 @@
 
   установите для переменной реальное значение и верните вхождение переменной
 
-  **Форма вызова:**
+  **Форма вызова [`ke_set_real`](../../docs/core_catalog/bindings/seq.lm2#L3343):**
 
   ```lm2
-  seq\klib\ke_set_real(ke := input_ke; var := input_var; x := input_x)
+  seq\klib\ke_set_real(input_ke input_var input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1521,10 +1529,10 @@
 
   установить пользовательскую function
 
-  **Форма вызова:**
+  **Форма вызова [`ke_set_real_func1`](../../docs/core_catalog/bindings/seq.lm2#L3314):**
 
   ```lm2
-  seq\klib\ke_set_real_func1(ke := input_ke; name := input_name; func := input_func)
+  seq\klib\ke_set_real_func1(input_ke input_name input_func)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1535,10 +1543,10 @@
 
 - [`seq\ke_set_real_func2`](../../docs/core_catalog/bindings/seq.lm2#L3328)
 
-  **Форма вызова:**
+  **Форма вызова [`ke_set_real_func2`](../../docs/core_catalog/bindings/seq.lm2#L3328):**
 
   ```lm2
-  seq\klib\ke_set_real_func2(ke := input_ke; name := input_name; func := input_func)
+  seq\klib\ke_set_real_func2(input_ke input_name input_func)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1551,10 +1559,10 @@
 
   установите переменную в строковое значение и верните вхождение переменной
 
-  **Форма вызова:**
+  **Форма вызова [`ke_set_str`](../../docs/core_catalog/bindings/seq.lm2#L3299):**
 
   ```lm2
-  seq\klib\ke_set_str(ke := input_ke; var := input_var; x := input_x)
+  seq\klib\ke_set_str(input_ke input_var input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1565,10 +1573,10 @@
 
 - [`seq\kh_hash_bytes`](../../docs/core_catalog/bindings/seq.lm2#L2946)
 
-  **Форма вызова:**
+  **Форма вызова [`kh_hash_bytes`](../../docs/core_catalog/bindings/seq.lm2#L2946):**
 
   ```lm2
-  seq\klib\kh_hash_bytes(len := input_len; s := input_s)
+  seq\klib\kh_hash_bytes(input_len input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1579,10 +1587,10 @@
 
 - [`seq\kh_hash_str`](../../docs/core_catalog/bindings/seq.lm2#L2109)
 
-  **Форма вызова:**
+  **Форма вызова [`kh_hash_str`](../../docs/core_catalog/bindings/seq.lm2#L2109):**
 
   ```lm2
-  seq\klib\kh_hash_str(s := input_s)
+  seq\klib\kh_hash_str(input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1595,10 +1603,10 @@
 
   *********************************** Общие function хеширования и равенства * *************************************
 
-  **Форма вызова:**
+  **Форма вызова [`kh_hash_uint32`](../../docs/core_catalog/bindings/seq.lm2#L2130):**
 
   ```lm2
-  seq\klib\kh_hash_uint32(x := input_x)
+  seq\klib\kh_hash_uint32(input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1609,10 +1617,10 @@
 
 - [`seq\kh_hash_uint64`](../../docs/core_catalog/bindings/seq.lm2#L2119)
 
-  **Форма вызова:**
+  **Форма вызова [`kh_hash_uint64`](../../docs/core_catalog/bindings/seq.lm2#L2119):**
 
   ```lm2
-  seq\klib\kh_hash_uint64(x := input_x)
+  seq\klib\kh_hash_uint64(input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1625,10 +1633,10 @@
 
   это хеш-function, используемые внутри, если вы хотите их протестировать или использовать для других целей.
 
-  **Форма вызова:**
+  **Форма вызова [`stbds_hash_bytes`](../../docs/core_catalog/bindings/seq.lm2#L4787):**
 
   ```lm2
-  seq\stb\stbds_hash_bytes(p := input_p; len := input_len; seed := input_seed)
+  seq\stb\stbds_hash_bytes(input_p input_len input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1639,10 +1647,10 @@
 
 - [`seq\stbds_hash_string`](../../docs/core_catalog/bindings/seq.lm2#L4828)
 
-  **Форма вызова:**
+  **Форма вызова [`stbds_hash_string`](../../docs/core_catalog/bindings/seq.lm2#L4828):**
 
   ```lm2
-  seq\stb\stbds_hash_string(str := input_str; seed := input_seed)
+  seq\stb\stbds_hash_string(input_str input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1655,10 +1663,10 @@
 
   ---- Вспомогательные function контейнера ----
 
-  **Форма вызова:**
+  **Форма вызова [`zsview_hash`](../../docs/core_catalog/bindings/seq.lm2#L5188):**
 
   ```lm2
-  seq\stc\zsview_hash(self := input_self)
+  seq\stc\zsview_hash(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1680,7 +1688,7 @@ Examples:
         @c.apr_hash_t: ht
         return: unsigned
         run:
-            return: seq\hash_count(ht := ht)
+            return: seq\hash_count(ht)
 ```
 
 Нативные входы этого примера:
@@ -1717,10 +1725,10 @@ Examples:
 
   **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_bucket_heap_create`](../../docs/core_catalog/bindings/seq.lm2#L742):**
 
   ```lm2
-  seq\apr_util\bucket_heap_create(buf := input_buf; nbyte := input_nbyte; free_func := input_free_func; list := input_list)
+  seq\apr_util\bucket_heap_create(input_buf input_nbyte input_free_func input_list)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1735,10 +1743,10 @@ Examples:
 
   **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_bucket_heap_make`](../../docs/core_catalog/bindings/seq.lm2#L1144):**
 
   ```lm2
-  seq\apr_util\bucket_heap_make(b := input_b; buf := input_buf; nbyte := input_nbyte; free_func := input_free_func)
+  seq\apr_util\bucket_heap_make(input_b input_buf input_nbyte input_free_func)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1753,10 +1761,10 @@ Examples:
 
   **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_bucket_pool_create`](../../docs/core_catalog/bindings/seq.lm2#L760):**
 
   ```lm2
-  seq\apr_util\bucket_pool_create(buf := input_buf; length := input_length; pool := input_pool; list := input_list)
+  seq\apr_util\bucket_pool_create(input_buf input_length input_pool input_list)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1771,10 +1779,10 @@ Examples:
 
   **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_bucket_pool_make`](../../docs/core_catalog/bindings/seq.lm2#L1162):**
 
   ```lm2
-  seq\apr_util\bucket_pool_make(b := input_b; buf := input_buf; length := input_length; pool := input_pool)
+  seq\apr_util\bucket_pool_make(input_b input_buf input_length input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1787,10 +1795,10 @@ Examples:
 
   создать queue FIFO
 
-  **Форма вызова:**
+  **Форма вызова [`apr_queue_create`](../../docs/core_catalog/bindings/seq.lm2#L1560):**
 
   ```lm2
-  seq\apr_util\queue_create(queue := input_queue; queue_capacity := input_queue_capacity; a := input_a)
+  seq\apr_util\queue_create(input_queue input_queue_capacity input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1803,10 +1811,10 @@ Examples:
 
   прервать все thread, блокирующиеся в этой queue.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_queue_interrupt_all`](../../docs/core_catalog/bindings/seq.lm2#L1742):**
 
   ```lm2
-  seq\apr_util\queue_interrupt_all(queue := input_queue)
+  seq\apr_util\queue_interrupt_all(input_queue)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1821,10 +1829,10 @@ Examples:
 
   **Результат:** APR_EINTR блокировка была прервана (повторите попытку) APR_EOF, если queue была завершена APR_SUCCESS при успешном извлечении
 
-  **Форма вызова:**
+  **Форма вызова [`apr_queue_pop`](../../docs/core_catalog/bindings/seq.lm2#L1460):**
 
   ```lm2
-  seq\apr_util\queue_pop(queue := input_queue; data := input_data)
+  seq\apr_util\queue_pop(input_queue input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1839,10 +1847,10 @@ Examples:
 
   **Результат:** APR_EINTR блокировка прервана (попробуйте еще раз) APR_EOF queue прекращена APR_SUCCESS при успешной отправке
 
-  **Форма вызова:**
+  **Форма вызова [`apr_queue_push`](../../docs/core_catalog/bindings/seq.lm2#L1436):**
 
   ```lm2
-  seq\apr_util\queue_push(queue := input_queue; data := input_data)
+  seq\apr_util\queue_push(input_queue input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1857,10 +1865,10 @@ Examples:
 
   **Результат:** размер queue
 
-  **Форма вызова:**
+  **Форма вызова [`apr_queue_size`](../../docs/core_catalog/bindings/seq.lm2#L1759):**
 
   ```lm2
-  seq\apr_util\queue_size(queue := input_queue)
+  seq\apr_util\queue_size(input_queue)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1873,10 +1881,10 @@ Examples:
 
   завершить queue, отправив прерывание всем блокирующим thread
 
-  **Форма вызова:**
+  **Форма вызова [`apr_queue_term`](../../docs/core_catalog/bindings/seq.lm2#L1748):**
 
   ```lm2
-  seq\apr_util\queue_term(queue := input_queue)
+  seq\apr_util\queue_term(input_queue)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1891,10 +1899,10 @@ Examples:
 
   **Результат:** APR_EINTR операция блокировки была прервана (попробуйте еще раз) APR_EAGAIN queue пуста APR_EOF queue завершена APR_SUCCESS при успешном извлечении
 
-  **Форма вызова:**
+  **Форма вызова [`apr_queue_trypop`](../../docs/core_catalog/bindings/seq.lm2#L1469):**
 
   ```lm2
-  seq\apr_util\queue_trypop(queue := input_queue; data := input_data)
+  seq\apr_util\queue_trypop(input_queue input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1909,10 +1917,10 @@ Examples:
 
   **Результат:** APR_EINTR операция блокировки была прервана (попробуйте еще раз) APR_EAGAIN queue заполнена APR_EOF queue завершена APR_SUCCESS при успешном нажатии
 
-  **Форма вызова:**
+  **Форма вызова [`apr_queue_trypush`](../../docs/core_catalog/bindings/seq.lm2#L1445):**
 
   ```lm2
-  seq\apr_util\queue_trypush(queue := input_queue; data := input_data)
+  seq\apr_util\queue_trypush(input_queue input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1925,10 +1933,10 @@ Examples:
 
   Извлеките ресурс из списка, при необходимости создав новый. Если мы достигли максимального количества ресурсов, мы заблокируем их до тех пор, пока один из них не станет доступным.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_reslist_acquire`](../../docs/core_catalog/bindings/seq.lm2#L1531):**
 
   ```lm2
-  seq\apr_util\reslist_acquire(reslist := input_reslist; resource := input_resource)
+  seq\apr_util\reslist_acquire(input_reslist input_resource)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1941,10 +1949,10 @@ Examples:
 
   Возвращает количество невыплаченных ресурсов.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_reslist_acquired_count`](../../docs/core_catalog/bindings/seq.lm2#L1790):**
 
   ```lm2
-  seq\apr_util\reslist_acquired_count(reslist := input_reslist)
+  seq\apr_util\reslist_acquired_count(input_reslist)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1957,10 +1965,10 @@ Examples:
 
   Установите порядок очистки списка переписок. Если используется APR_RESLIST_CLEANUP_FIRST, деструкторы будут вызываться перед уничтожением дочерних пулов пула, использованного для создания списка ресурсов. Это позволяет явно уничтожать дочерние пулы внутри деструкторов reslist.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_reslist_cleanup_order_set`](../../docs/core_catalog/bindings/seq.lm2#L1496):**
 
   ```lm2
-  seq\apr_util\reslist_cleanup_order_set(reslist := input_reslist; mode := input_mode)
+  seq\apr_util\reslist_cleanup_order_set(input_reslist input_mode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1973,10 +1981,10 @@ Examples:
 
   Создайте новый список ресурсов со следующими parameter: Если APR был скомпилирован без поддержки thread, hmax будет автоматически установлен на 1, а значения min и smax будут принудительно установлены на 1 для любого ненулевого значения.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_reslist_create`](../../docs/core_catalog/bindings/seq.lm2#L1592):**
 
   ```lm2
-  seq\apr_util\reslist_create(reslist := input_reslist; min := input_min; smax := input_smax; hmax := input_hmax; ttl := input_ttl; con := input_con; de := input_de; params := input_params; pool := input_pool)
+  seq\apr_util\reslist_create(input_reslist input_min input_smax input_hmax input_ttl input_con input_de input_params input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1989,10 +1997,10 @@ Examples:
 
   Уничтожить данный список ресурсов и все ресурсы, контролируемые этим списком. FIXME: Следует ли блокировать до тех пор, пока не станут доступны все ресурсы, или, может быть, просто уничтожить все свободные, или, может быть, уничтожить их, даже если они могут использоваться чем-то другим? В настоящее время она будет прервана, если есть ресурсы, которые не были освобождены, поэтому предполагается, что все ресурсы были добавлены в список до вызова этой function.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_reslist_destroy`](../../docs/core_catalog/bindings/seq.lm2#L1773):**
 
   ```lm2
-  seq\apr_util\reslist_destroy(reslist := input_reslist)
+  seq\apr_util\reslist_destroy(input_reslist)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2005,10 +2013,10 @@ Examples:
 
   Сделайте недействительным ресурс в пуле – например. соединение с базой данных, которое возвращает ошибку "lost connection" и не может быть восстановлено. Используйте это вместо apr_reslist_release, если ресурс плохой.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_reslist_invalidate`](../../docs/core_catalog/bindings/seq.lm2#L1510):**
 
   ```lm2
-  seq\apr_util\reslist_invalidate(reslist := input_reslist; resource := input_resource)
+  seq\apr_util\reslist_invalidate(input_reslist input_resource)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2021,10 +2029,10 @@ Examples:
 
   Выполните плановое обслуживание списка ресурсов. Этот вызов может создать экземпляр новых ресурсов или истечь срок действия старых ресурсов.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_reslist_maintain`](../../docs/core_catalog/bindings/seq.lm2#L1780):**
 
   ```lm2
-  seq\apr_util\reslist_maintain(reslist := input_reslist)
+  seq\apr_util\reslist_maintain(input_reslist)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2037,10 +2045,10 @@ Examples:
 
   Верните ресурс обратно в список доступных ресурсов.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_reslist_release`](../../docs/core_catalog/bindings/seq.lm2#L1517):**
 
   ```lm2
-  seq\apr_util\reslist_release(reslist := input_reslist; resource := input_resource)
+  seq\apr_util\reslist_release(input_reslist input_resource)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2053,10 +2061,10 @@ Examples:
 
   Установите timeout, в течение которого сбор будет ждать свободного ресурса при превышении максимального количества ресурсов.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_reslist_timeout_set`](../../docs/core_catalog/bindings/seq.lm2#L1481):**
 
   ```lm2
-  seq\apr_util\reslist_timeout_set(reslist := input_reslist; timeout := input_timeout)
+  seq\apr_util\reslist_timeout_set(input_reslist input_timeout)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2067,10 +2075,10 @@ Examples:
 
 - [`seq\kmp_alloc`](../../docs/core_catalog/bindings/seq.lm2#L3602)
 
-  **Форма вызова:**
+  **Форма вызова [`kmp_alloc`](../../docs/core_catalog/bindings/seq.lm2#L3602):**
 
   ```lm2
-  seq\klib\kmp_alloc(mp := input_mp)
+  seq\klib\kmp_alloc(input_mp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2081,10 +2089,10 @@ Examples:
 
 - [`seq\kmp_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3620)
 
-  **Форма вызова:**
+  **Форма вызова [`kmp_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3620):**
 
   ```lm2
-  seq\klib\kmp_destroy(mp := input_mp)
+  seq\klib\kmp_destroy(input_mp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2095,10 +2103,10 @@ Examples:
 
 - [`seq\kmp_free`](../../docs/core_catalog/bindings/seq.lm2#L3612)
 
-  **Форма вызова:**
+  **Форма вызова [`kmp_free`](../../docs/core_catalog/bindings/seq.lm2#L3612):**
 
   ```lm2
-  seq\klib\kmp_free(mp := input_mp; p := input_p)
+  seq\klib\kmp_free(input_mp input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2109,10 +2117,10 @@ Examples:
 
 - [`seq\kmp_init`](../../docs/core_catalog/bindings/seq.lm2#L3824)
 
-  **Форма вызова:**
+  **Форма вызова [`kmp_init`](../../docs/core_catalog/bindings/seq.lm2#L3824):**
 
   ```lm2
-  seq\klib\kmp_init(sz := input_sz)
+  seq\klib\kmp_init(input_sz)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2123,10 +2131,10 @@ Examples:
 
 - [`seq\kt_forpool`](../../docs/core_catalog/bindings/seq.lm2#L3077)
 
-  **Форма вызова:**
+  **Форма вызова [`kt_forpool`](../../docs/core_catalog/bindings/seq.lm2#L3077):**
 
   ```lm2
-  seq\klib\kt_forpool(_fp := input__fp; func := input_func; data := input_data; n := input_n)
+  seq\klib\kt_forpool(input__fp input_func input_data input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2137,10 +2145,10 @@ Examples:
 
 - [`seq\kt_forpool_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3541)
 
-  **Форма вызова:**
+  **Форма вызова [`kt_forpool_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3541):**
 
   ```lm2
-  seq\klib\kt_forpool_destroy(_fp := input__fp)
+  seq\klib\kt_forpool_destroy(input__fp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2151,10 +2159,10 @@ Examples:
 
 - [`seq\kt_forpool_init`](../../docs/core_catalog/bindings/seq.lm2#L2390)
 
-  **Форма вызова:**
+  **Форма вызова [`kt_forpool_init`](../../docs/core_catalog/bindings/seq.lm2#L2390):**
 
   ```lm2
-  seq\klib\kt_forpool_init(n_threads := input_n_threads)
+  seq\klib\kt_forpool_init(input_n_threads)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2169,10 +2177,10 @@ Examples:
 
   **Результат:** >= 0 в случае успеха, < 0 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`ncproplistadd`](../../docs/core_catalog/bindings/seq.lm2#L4225):**
 
   ```lm2
-  seq\netcdf\ncproplistadd(plist := input_plist; key := input_key; value := input_value)
+  seq\netcdf\ncproplistadd(input_plist input_key input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2187,10 +2195,10 @@ Examples:
 
   **Результат:** >= 0 в случае успеха, < 0 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`ncproplistaddbytes`](../../docs/core_catalog/bindings/seq.lm2#L4171):**
 
   ```lm2
-  seq\netcdf\ncproplistaddbytes(plist := input_plist; key := input_key; value := input_value; size := input_size)
+  seq\netcdf\ncproplistaddbytes(input_plist input_key input_value input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2205,10 +2213,10 @@ Examples:
 
   **Результат:** >= 0 в случае успеха, < 0 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`ncproplistaddx`](../../docs/core_catalog/bindings/seq.lm2#L4193):**
 
   ```lm2
-  seq\netcdf\ncproplistaddx(plist := input_plist; key := input_key; value := input_value; size := input_size; userdata := input_userdata; typefcn := input_typefcn)
+  seq\netcdf\ncproplistaddx(input_plist input_key input_value input_size input_userdata input_typefcn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2221,10 +2229,10 @@ Examples:
 
   клон; ключи являются копиями, а значения копируются с использованием NCPtypefcn.
 
-  **Форма вызова:**
+  **Форма вызова [`ncproplistclone`](../../docs/core_catalog/bindings/seq.lm2#L4153):**
 
   ```lm2
-  seq\netcdf\ncproplistclone(src := input_src; clone := input_clone)
+  seq\netcdf\ncproplistclone(input_src input_clone)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2239,10 +2247,10 @@ Examples:
 
   **Результат:** >= 0 в случае успеха, < 0 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`ncproplistfree`](../../docs/core_catalog/bindings/seq.lm2#L4248):**
 
   ```lm2
-  seq\netcdf\ncproplistfree(arg1 := input_arg1)
+  seq\netcdf\ncproplistfree(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2259,10 +2267,10 @@ Examples:
 
   NC_NOERR, если ключ найден, NC_ENOOBJECT, если ключ не найден; NC_EXXX иначе
 
-  **Форма вызова:**
+  **Форма вызова [`ncproplistget`](../../docs/core_catalog/bindings/seq.lm2#L4120):**
 
   ```lm2
-  seq\netcdf\ncproplistget(arg1 := input_arg1; key := input_key; datap := input_datap; sizep := input_sizep)
+  seq\netcdf\ncproplistget(input_arg1 input_key input_datap input_sizep)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2277,10 +2285,10 @@ Examples:
 
   **Результат:** NC_NOERR в случае успеха, NC_EINVAL в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`ncproplistith`](../../docs/core_catalog/bindings/seq.lm2#L4140):**
 
   ```lm2
-  seq\netcdf\ncproplistith(arg1 := input_arg1; i := input_i; keyp := input_keyp; valuep := input_valuep; sizep := input_sizep)
+  seq\netcdf\ncproplistith(input_arg1 input_i input_keyp input_valuep input_sizep)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2295,7 +2303,7 @@ Examples:
 
   **Результат:** pointer на созданный список свойств.
 
-  **Форма вызова:**
+  **Форма вызова [`ncproplistnew`](../../docs/core_catalog/bindings/seq.lm2#L4236):**
 
   ```lm2
   seq\netcdf\ncproplistnew()
@@ -2322,10 +2330,10 @@ Examples:
 
   **Результат:** pointer на соответствующий элемент array или NULL, если он не найден.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_bsearch`](../../docs/core_catalog/bindings/seq.lm2#L4555):**
 
   ```lm2
-  seq\sdl\bsearch(key := input_key; base := input_base; nmemb := input_nmemb; size := input_size; compare := input_compare)
+  seq\sdl\bsearch(input_key input_base input_nmemb input_size input_compare)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2340,10 +2348,10 @@ Examples:
 
   **Результат:** pointer на соответствующий элемент array или NULL, если он не найден.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_bsearch_r`](../../docs/core_catalog/bindings/seq.lm2#L4577):**
 
   ```lm2
-  seq\sdl\bsearch_r(key := input_key; base := input_base; nmemb := input_nmemb; size := input_size; compare := input_compare; userdata := input_userdata)
+  seq\sdl\bsearch_r(input_key input_base input_nmemb input_size input_compare input_userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2356,10 +2364,10 @@ Examples:
 
   Сортировка array.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_qsort`](../../docs/core_catalog/bindings/seq.lm2#L4593):**
 
   ```lm2
-  seq\sdl\qsort(base := input_base; nmemb := input_nmemb; size := input_size; compare := input_compare)
+  seq\sdl\qsort(input_base input_nmemb input_size input_compare)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2372,10 +2380,10 @@ Examples:
 
   Отсортируйте array, передав pointer пользовательских данных в function сравнения.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_qsort_r`](../../docs/core_catalog/bindings/seq.lm2#L4611):**
 
   ```lm2
-  seq\sdl\qsort_r(base := input_base; nmemb := input_nmemb; size := input_size; compare := input_compare; userdata := input_userdata)
+  seq\sdl\qsort_r(input_base input_nmemb input_size input_compare input_userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2386,10 +2394,10 @@ Examples:
 
 - [`seq\radix_sort_u16`](../../docs/core_catalog/bindings/seq.lm2#L2049)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_radix_sort_u16`](../../docs/core_catalog/bindings/seq.lm2#L2049):**
 
   ```lm2
-  seq\gb\radix_sort_u16(items := input_items; temp := input_temp; count := input_count)
+  seq\gb\radix_sort_u16(input_items input_temp input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2400,10 +2408,10 @@ Examples:
 
 - [`seq\radix_sort_u32`](../../docs/core_catalog/bindings/seq.lm2#L2062)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_radix_sort_u32`](../../docs/core_catalog/bindings/seq.lm2#L2062):**
 
   ```lm2
-  seq\gb\radix_sort_u32(items := input_items; temp := input_temp; count := input_count)
+  seq\gb\radix_sort_u32(input_items input_temp input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2414,10 +2422,10 @@ Examples:
 
 - [`seq\radix_sort_u64`](../../docs/core_catalog/bindings/seq.lm2#L2075)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_radix_sort_u64`](../../docs/core_catalog/bindings/seq.lm2#L2075):**
 
   ```lm2
-  seq\gb\radix_sort_u64(items := input_items; temp := input_temp; count := input_count)
+  seq\gb\radix_sort_u64(input_items input_temp input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2428,10 +2436,10 @@ Examples:
 
 - [`seq\radix_sort_u8`](../../docs/core_catalog/bindings/seq.lm2#L2088)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_radix_sort_u8`](../../docs/core_catalog/bindings/seq.lm2#L2088):**
 
   ```lm2
-  seq\gb\radix_sort_u8(items := input_items; temp := input_temp; count := input_count)
+  seq\gb\radix_sort_u8(input_items input_temp input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2444,10 +2452,10 @@ Examples:
 
   Примечание к лучшим алгоритмам сортировки (счет): используется быстрая сортировка для больших array, а сортировка вставками для небольших.
 
-  **Форма вызова:**
+  **Форма вызова [`gb_sort`](../../docs/core_catalog/bindings/seq.lm2#L2036):**
 
   ```lm2
-  seq\gb\sort(base := input_base; count := input_count; size := input_size; compare_proc := input_compare_proc)
+  seq\gb\sort(input_base input_count input_size input_compare_proc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2458,10 +2466,10 @@ Examples:
 
 - [`seq\kson_by_index`](../../docs/core_catalog/bindings/seq.lm2#L2765)
 
-  **Форма вызова:**
+  **Форма вызова [`kson_by_index`](../../docs/core_catalog/bindings/seq.lm2#L2765):**
 
   ```lm2
-  seq\klib\kson_by_index(p := input_p; i := input_i)
+  seq\klib\kson_by_index(input_p input_i)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2472,10 +2480,10 @@ Examples:
 
 - [`seq\kson_by_key`](../../docs/core_catalog/bindings/seq.lm2#L2753)
 
-  **Форма вызова:**
+  **Форма вызова [`kson_by_key`](../../docs/core_catalog/bindings/seq.lm2#L2753):**
 
   ```lm2
-  seq\klib\kson_by_key(p := input_p; key := input_key)
+  seq\klib\kson_by_key(input_p input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2486,7 +2494,7 @@ Examples:
 
 - [`seq\kson_by_path`](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_6a6994a7b0ac0713)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `kson_by_path`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [kson.h:37](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kson.h#L37)
 
@@ -2494,10 +2502,10 @@ Examples:
 
 - [`seq\kson_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3766)
 
-  **Форма вызова:**
+  **Форма вызова [`kson_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3766):**
 
   ```lm2
-  seq\klib\kson_destroy(kson := input_kson)
+  seq\klib\kson_destroy(input_kson)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2508,10 +2516,10 @@ Examples:
 
 - [`seq\kson_format`](../../docs/core_catalog/bindings/seq.lm2#L2227)
 
-  **Форма вызова:**
+  **Форма вызова [`kson_format`](../../docs/core_catalog/bindings/seq.lm2#L2227):**
 
   ```lm2
-  seq\klib\kson_format(root := input_root)
+  seq\klib\kson_format(input_root)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2522,10 +2530,10 @@ Examples:
 
 - [`seq\kson_parse`](../../docs/core_catalog/bindings/seq.lm2#L2163)
 
-  **Форма вызова:**
+  **Форма вызова [`kson_parse`](../../docs/core_catalog/bindings/seq.lm2#L2163):**
 
   ```lm2
-  seq\klib\kson_parse(json := input_json)
+  seq\klib\kson_parse(input_json)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2536,10 +2544,10 @@ Examples:
 
 - [`seq\lmx_ea_bsearch`](../../docs/core_catalog/bindings/seq.lm2#L1945)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_bsearch`](../../docs/core_catalog/bindings/seq.lm2#L1945):**
 
   ```lm2
-  seq\ea_libc\lmx_ea_bsearch(key := input_key; base := input_base; count := input_count; size := input_size; compare := input_compare)
+  seq\ea_libc\lmx_ea_bsearch(input_key input_base input_count input_size input_compare)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2550,10 +2558,10 @@ Examples:
 
 - [`seq\lmx_ea_heapsort`](../../docs/core_catalog/bindings/seq.lm2#L1961)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_heapsort`](../../docs/core_catalog/bindings/seq.lm2#L1961):**
 
   ```lm2
-  seq\ea_libc\lmx_ea_heapsort(base := input_base; count := input_count; size := input_size; compare := input_compare)
+  seq\ea_libc\lmx_ea_heapsort(input_base input_count input_size input_compare)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2564,10 +2572,10 @@ Examples:
 
 - [`seq\lmx_ea_heapsort_r`](../../docs/core_catalog/bindings/seq.lm2#L1993)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_heapsort_r`](../../docs/core_catalog/bindings/seq.lm2#L1993):**
 
   ```lm2
-  seq\ea_libc\lmx_ea_heapsort_r(base := input_base; count := input_count; size := input_size; context := input_context; compare := input_compare)
+  seq\ea_libc\lmx_ea_heapsort_r(input_base input_count input_size input_context input_compare)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2578,10 +2586,10 @@ Examples:
 
 - [`seq\lmx_ea_qsort`](../../docs/core_catalog/bindings/seq.lm2#L1975)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_qsort`](../../docs/core_catalog/bindings/seq.lm2#L1975):**
 
   ```lm2
-  seq\ea_libc\lmx_ea_qsort(base := input_base; count := input_count; size := input_size; compare := input_compare)
+  seq\ea_libc\lmx_ea_qsort(input_base input_count input_size input_compare)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2592,10 +2600,10 @@ Examples:
 
 - [`seq\lmx_ea_qsort_r`](../../docs/core_catalog/bindings/seq.lm2#L2009)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_qsort_r`](../../docs/core_catalog/bindings/seq.lm2#L2009):**
 
   ```lm2
-  seq\ea_libc\lmx_ea_qsort_r(base := input_base; count := input_count; size := input_size; context := input_context; compare := input_compare)
+  seq\ea_libc\lmx_ea_qsort_r(input_base input_count input_size input_context input_compare)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2617,10 +2625,10 @@ Examples:
 
 - [`seq\cco_make_timer_sec`](../../docs/core_catalog/bindings/seq.lm2#L5347)
 
-  **Форма вызова:**
+  **Форма вызова [`cco_make_timer_sec`](../../docs/core_catalog/bindings/seq.lm2#L5347):**
 
   ```lm2
-  seq\stc\cco_make_timer_sec(sec := input_sec)
+  seq\stc\cco_make_timer_sec(input_sec)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2631,10 +2639,10 @@ Examples:
 
 - [`seq\kbi_DNAcount64`](../../docs/core_catalog/bindings/seq.lm2#L2892)
 
-  **Форма вызова:**
+  **Форма вызова [`kbi_DNAcount64`](../../docs/core_catalog/bindings/seq.lm2#L2892):**
 
   ```lm2
-  seq\klib\kbi_DNAcount64(y := input_y; c := input_c)
+  seq\klib\kbi_DNAcount64(input_y input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2645,10 +2653,10 @@ Examples:
 
 - [`seq\kbi_popcount64`](../../docs/core_catalog/bindings/seq.lm2#L2294)
 
-  **Форма вызова:**
+  **Форма вызова [`kbi_popcount64`](../../docs/core_catalog/bindings/seq.lm2#L2294):**
 
   ```lm2
-  seq\klib\kbi_popcount64(y := input_y)
+  seq\klib\kbi_popcount64(input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2663,10 +2671,10 @@ Examples:
 
   **Результат:** 0 об успехе; KE_EXCESS_ITER, если слишком много итераций
 
-  **Форма вызова:**
+  **Форма вызова [`ke_core_sstq`](../../docs/core_catalog/bindings/seq.lm2#L3062):**
 
   ```lm2
-  seq\klib\ke_core_sstq(n := input_n; b := input_b; c := input_c; q := input_q; cal_ev := input_cal_ev; eps := input_eps; l := input_l)
+  seq\klib\ke_core_sstq(input_n input_b input_c input_q input_cal_ev input_eps input_l)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2679,10 +2687,10 @@ Examples:
 
   Преобразуйте действительную симметричную матрицу в трехдиагональную матрицу
 
-  **Форма вызова:**
+  **Форма вызова [`ke_core_strq`](../../docs/core_catalog/bindings/seq.lm2#L3038):**
 
   ```lm2
-  seq\klib\ke_core_strq(n := input_n; q := input_q; b := input_b; c := input_c)
+  seq\klib\ke_core_strq(input_n input_q input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2695,10 +2703,10 @@ Examples:
 
   свободная memory, выделяемая во время синтаксического анализа
 
-  **Форма вызова:**
+  **Форма вызова [`ke_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3720):**
 
   ```lm2
-  seq\klib\ke_destroy(ke := input_ke)
+  seq\klib\ke_destroy(input_ke)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2713,10 +2721,10 @@ Examples:
 
   **Результат:** 0 об успехе; KE_EXCESS_ITER, если слишком много итераций
 
-  **Форма вызова:**
+  **Форма вызова [`ke_eigen_sd`](../../docs/core_catalog/bindings/seq.lm2#L3022):**
 
   ```lm2
-  seq\klib\ke_eigen_sd(n := input_n; a := input_a; v := input_v; cal_ev := input_cal_ev; eps := input_eps; max_iter := input_max_iter)
+  seq\klib\ke_eigen_sd(input_n input_a input_v input_cal_ev input_eps input_max_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2729,10 +2737,10 @@ Examples:
 
   оценить выражение; вернуть error code; окончательное значение возвращается через pointer
 
-  **Форма вызова:**
+  **Форма вызова [`ke_eval`](../../docs/core_catalog/bindings/seq.lm2#L2705):**
 
   ```lm2
-  seq\klib\ke_eval(ke := input_ke; _i := input__i; _r := input__r; _s := input__s; ret_type := input_ret_type)
+  seq\klib\ke_eval(input_ke input__i input__r input__s input_ret_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2743,10 +2751,10 @@ Examples:
 
 - [`seq\ke_eval_int`](../../docs/core_catalog/bindings/seq.lm2#L2717)
 
-  **Форма вызова:**
+  **Форма вызова [`ke_eval_int`](../../docs/core_catalog/bindings/seq.lm2#L2717):**
 
   ```lm2
-  seq\klib\ke_eval_int(ke := input_ke; err := input_err)
+  seq\klib\ke_eval_int(input_ke input_err)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2757,10 +2765,10 @@ Examples:
 
 - [`seq\ke_eval_real`](../../docs/core_catalog/bindings/seq.lm2#L2728)
 
-  **Форма вызова:**
+  **Форма вызова [`ke_eval_real`](../../docs/core_catalog/bindings/seq.lm2#L2728):**
 
   ```lm2
-  seq\klib\ke_eval_real(ke := input_ke; err := input_err)
+  seq\klib\ke_eval_real(input_ke input_err)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2773,10 +2781,10 @@ Examples:
 
   проанализировать выражение и вернуть ошибки в $err
 
-  **Форма вызова:**
+  **Форма вызова [`ke_parse`](../../docs/core_catalog/bindings/seq.lm2#L2543):**
 
   ```lm2
-  seq\klib\ke_parse(_s := input__s; err := input_err)
+  seq\klib\ke_parse(input__s input_err)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2789,10 +2797,10 @@ Examples:
 
   напечатайте выражение в обратной польской записи (RPN)
 
-  **Форма вызова:**
+  **Форма вызова [`ke_print`](../../docs/core_catalog/bindings/seq.lm2#L2218):**
 
   ```lm2
-  seq\klib\ke_print(ke := input_ke)
+  seq\klib\ke_print(input_ke)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2805,10 +2813,10 @@ Examples:
 
   отметить все переменные как неустановленные
 
-  **Форма вызова:**
+  **Форма вызова [`ke_unset`](../../docs/core_catalog/bindings/seq.lm2#L3701):**
 
   ```lm2
-  seq\klib\ke_unset(e := input_e)
+  seq\klib\ke_unset(input_e)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2819,10 +2827,10 @@ Examples:
 
 - [`seq\kurl_buflen`](../../docs/core_catalog/bindings/seq.lm2#L3465)
 
-  **Форма вызова:**
+  **Форма вызова [`kurl_buflen`](../../docs/core_catalog/bindings/seq.lm2#L3465):**
 
   ```lm2
-  seq\klib\kurl_buflen(ku := input_ku; len := input_len)
+  seq\klib\kurl_buflen(input_ku input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2833,10 +2841,10 @@ Examples:
 
 - [`seq\kurl_close`](../../docs/core_catalog/bindings/seq.lm2#L3803)
 
-  **Форма вызова:**
+  **Форма вызова [`kurl_close`](../../docs/core_catalog/bindings/seq.lm2#L3803):**
 
   ```lm2
-  seq\klib\kurl_close(ku := input_ku)
+  seq\klib\kurl_close(input_ku)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2847,7 +2855,7 @@ Examples:
 
 - [`seq\kurl_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3532)
 
-  **Форма вызова:**
+  **Форма вызова [`kurl_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3532):**
 
   ```lm2
   seq\klib\kurl_destroy()
@@ -2861,10 +2869,10 @@ Examples:
 
 - [`seq\kurl_dopen`](../../docs/core_catalog/bindings/seq.lm2#L2356)
 
-  **Форма вызова:**
+  **Форма вызова [`kurl_dopen`](../../docs/core_catalog/bindings/seq.lm2#L2356):**
 
   ```lm2
-  seq\klib\kurl_dopen(fd := input_fd)
+  seq\klib\kurl_dopen(input_fd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2875,10 +2883,10 @@ Examples:
 
 - [`seq\kurl_eof`](../../docs/core_catalog/bindings/seq.lm2#L2246)
 
-  **Форма вызова:**
+  **Форма вызова [`kurl_eof`](../../docs/core_catalog/bindings/seq.lm2#L2246):**
 
   ```lm2
-  seq\klib\kurl_eof(ku := input_ku)
+  seq\klib\kurl_eof(input_ku)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2889,10 +2897,10 @@ Examples:
 
 - [`seq\kurl_error`](../../docs/core_catalog/bindings/seq.lm2#L2251)
 
-  **Форма вызова:**
+  **Форма вызова [`kurl_error`](../../docs/core_catalog/bindings/seq.lm2#L2251):**
 
   ```lm2
-  seq\klib\kurl_error(ku := input_ku)
+  seq\klib\kurl_error(input_ku)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2903,10 +2911,10 @@ Examples:
 
 - [`seq\kurl_fileno`](../../docs/core_catalog/bindings/seq.lm2#L2256)
 
-  **Форма вызова:**
+  **Форма вызова [`kurl_fileno`](../../docs/core_catalog/bindings/seq.lm2#L2256):**
 
   ```lm2
-  seq\klib\kurl_fileno(ku := input_ku)
+  seq\klib\kurl_fileno(input_ku)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2917,7 +2925,7 @@ Examples:
 
 - [`seq\kurl_init`](../../docs/core_catalog/bindings/seq.lm2#L3517)
 
-  **Форма вызова:**
+  **Форма вызова [`kurl_init`](../../docs/core_catalog/bindings/seq.lm2#L3517):**
 
   ```lm2
   seq\klib\kurl_init()
@@ -2931,10 +2939,10 @@ Examples:
 
 - [`seq\kurl_open`](../../docs/core_catalog/bindings/seq.lm2#L2530)
 
-  **Форма вызова:**
+  **Форма вызова [`kurl_open`](../../docs/core_catalog/bindings/seq.lm2#L2530):**
 
   ```lm2
-  seq\klib\kurl_open(url := input_url; opt := input_opt)
+  seq\klib\kurl_open(input_url input_opt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2945,10 +2953,10 @@ Examples:
 
 - [`seq\kurl_read`](../../docs/core_catalog/bindings/seq.lm2#L3479)
 
-  **Форма вызова:**
+  **Форма вызова [`kurl_read`](../../docs/core_catalog/bindings/seq.lm2#L3479):**
 
   ```lm2
-  seq\klib\kurl_read(ku := input_ku; buf := input_buf; nbytes := input_nbytes)
+  seq\klib\kurl_read(input_ku input_buf input_nbytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2959,10 +2967,10 @@ Examples:
 
 - [`seq\kurl_seek`](../../docs/core_catalog/bindings/seq.lm2#L3453)
 
-  **Форма вызова:**
+  **Форма вызова [`kurl_seek`](../../docs/core_catalog/bindings/seq.lm2#L3453):**
 
   ```lm2
-  seq\klib\kurl_seek(ku := input_ku; offset := input_offset; whence := input_whence)
+  seq\klib\kurl_seek(input_ku input_offset input_whence)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2973,10 +2981,10 @@ Examples:
 
 - [`seq\kurl_tell`](../../docs/core_catalog/bindings/seq.lm2#L2237)
 
-  **Форма вызова:**
+  **Форма вызова [`kurl_tell`](../../docs/core_catalog/bindings/seq.lm2#L2237):**
 
   ```lm2
-  seq\klib\kurl_tell(ku := input_ku)
+  seq\klib\kurl_tell(input_ku)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2996,10 +3004,10 @@ Examples:
 
 - [`seq\calloc2`](../../docs/core_catalog/bindings/seq.lm2#L2381)
 
-  **Форма вызова:**
+  **Форма вызова [`calloc2`](../../docs/core_catalog/bindings/seq.lm2#L2381):**
 
   ```lm2
-  seq\klib\calloc2(n_row := input_n_row; n_col := input_n_col; size := input_size)
+  seq\klib\calloc2(input_n_row input_n_col input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3010,10 +3018,10 @@ Examples:
 
 - [`seq\crand32_from`](../../docs/core_catalog/bindings/seq.lm2#L5262)
 
-  **Форма вызова:**
+  **Форма вызова [`crand32_from`](../../docs/core_catalog/bindings/seq.lm2#L5262):**
 
   ```lm2
-  seq\stc\crand32_from(seed := input_seed)
+  seq\stc\crand32_from(input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3024,10 +3032,10 @@ Examples:
 
 - [`seq\crand32_make_uniform`](../../docs/core_catalog/bindings/seq.lm2#L5007)
 
-  **Форма вызова:**
+  **Форма вызова [`crand32_make_uniform`](../../docs/core_catalog/bindings/seq.lm2#L5007):**
 
   ```lm2
-  seq\stc\crand32_make_uniform(low := input_low; high := input_high)
+  seq\stc\crand32_make_uniform(input_low input_high)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3038,7 +3046,7 @@ Examples:
 
 - [`seq\crand32_real`](../../docs/core_catalog/bindings/seq.lm2#L6207)
 
-  **Форма вызова:**
+  **Форма вызова [`crand32_real`](../../docs/core_catalog/bindings/seq.lm2#L6207):**
 
   ```lm2
   seq\stc\crand32_real()
@@ -3052,10 +3060,10 @@ Examples:
 
 - [`seq\crand32_real_r`](../../docs/core_catalog/bindings/seq.lm2#L6065)
 
-  **Форма вызова:**
+  **Форма вызова [`crand32_real_r`](../../docs/core_catalog/bindings/seq.lm2#L6065):**
 
   ```lm2
-  seq\stc\crand32_real_r(rng := input_rng; stream := input_stream)
+  seq\stc\crand32_real_r(input_rng input_stream)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3066,10 +3074,10 @@ Examples:
 
 - [`seq\crand32_seed`](../../docs/core_catalog/bindings/seq.lm2#L5270)
 
-  **Форма вызова:**
+  **Форма вызова [`crand32_seed`](../../docs/core_catalog/bindings/seq.lm2#L5270):**
 
   ```lm2
-  seq\stc\crand32_seed(seed := input_seed)
+  seq\stc\crand32_seed(input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3080,10 +3088,10 @@ Examples:
 
 - [`seq\crand32_seed_r`](../../docs/core_catalog/bindings/seq.lm2#L6042)
 
-  **Форма вызова:**
+  **Форма вызова [`crand32_seed_r`](../../docs/core_catalog/bindings/seq.lm2#L6042):**
 
   ```lm2
-  seq\stc\crand32_seed_r(rng := input_rng; seed := input_seed)
+  seq\stc\crand32_seed_r(input_rng input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3094,7 +3102,7 @@ Examples:
 
 - [`seq\crand32_uint`](../../docs/core_catalog/bindings/seq.lm2#L6185)
 
-  **Форма вызова:**
+  **Форма вызова [`crand32_uint`](../../docs/core_catalog/bindings/seq.lm2#L6185):**
 
   ```lm2
   seq\stc\crand32_uint()
@@ -3110,10 +3118,10 @@ Examples:
 
   Минимальная длина периода 2^32 для каждого stream. 2^31 stream (только нечетные числа)
 
-  **Форма вызова:**
+  **Форма вызова [`crand32_uint_r`](../../docs/core_catalog/bindings/seq.lm2#L6054):**
 
   ```lm2
-  seq\stc\crand32_uint_r(rng := input_rng; stream := input_stream)
+  seq\stc\crand32_uint_r(input_rng input_stream)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3124,10 +3132,10 @@ Examples:
 
 - [`seq\crand32_uniform`](../../docs/core_catalog/bindings/seq.lm2#L6272)
 
-  **Форма вызова:**
+  **Форма вызова [`crand32_uniform`](../../docs/core_catalog/bindings/seq.lm2#L6272):**
 
   ```lm2
-  seq\stc\crand32_uniform(d := input_d)
+  seq\stc\crand32_uniform(input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3138,10 +3146,10 @@ Examples:
 
 - [`seq\crand32_uniform_r`](../../docs/core_catalog/bindings/seq.lm2#L6079)
 
-  **Форма вызова:**
+  **Форма вызова [`crand32_uniform_r`](../../docs/core_catalog/bindings/seq.lm2#L6079):**
 
   ```lm2
-  seq\stc\crand32_uniform_r(rng := input_rng; stream := input_stream; d := input_d)
+  seq\stc\crand32_uniform_r(input_rng input_stream input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3152,10 +3160,10 @@ Examples:
 
 - [`seq\crand64_from`](../../docs/core_catalog/bindings/seq.lm2#L5280)
 
-  **Форма вызова:**
+  **Форма вызова [`crand64_from`](../../docs/core_catalog/bindings/seq.lm2#L5280):**
 
   ```lm2
-  seq\stc\crand64_from(seed := input_seed)
+  seq\stc\crand64_from(input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3166,10 +3174,10 @@ Examples:
 
 - [`seq\crand64_make_uniform`](../../docs/core_catalog/bindings/seq.lm2#L5019)
 
-  **Форма вызова:**
+  **Форма вызова [`crand64_make_uniform`](../../docs/core_catalog/bindings/seq.lm2#L5019):**
 
   ```lm2
-  seq\stc\crand64_make_uniform(low := input_low; high := input_high)
+  seq\stc\crand64_make_uniform(input_low input_high)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3180,10 +3188,10 @@ Examples:
 
 - [`seq\crand64_normal`](../../docs/core_catalog/bindings/seq.lm2#L6282)
 
-  **Форма вызова:**
+  **Форма вызова [`crand64_normal`](../../docs/core_catalog/bindings/seq.lm2#L6282):**
 
   ```lm2
-  seq\stc\crand64_normal(d := input_d)
+  seq\stc\crand64_normal(input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3194,10 +3202,10 @@ Examples:
 
 - [`seq\crand64_normal_r`](../../docs/core_catalog/bindings/seq.lm2#L6127)
 
-  **Форма вызова:**
+  **Форма вызова [`crand64_normal_r`](../../docs/core_catalog/bindings/seq.lm2#L6127):**
 
   ```lm2
-  seq\stc\crand64_normal_r(rng := input_rng; stream := input_stream; d := input_d)
+  seq\stc\crand64_normal_r(input_rng input_stream input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3208,7 +3216,7 @@ Examples:
 
 - [`seq\crand64_real`](../../docs/core_catalog/bindings/seq.lm2#L6212)
 
-  **Форма вызова:**
+  **Форма вызова [`crand64_real`](../../docs/core_catalog/bindings/seq.lm2#L6212):**
 
   ```lm2
   seq\stc\crand64_real()
@@ -3222,10 +3230,10 @@ Examples:
 
 - [`seq\crand64_real_r`](../../docs/core_catalog/bindings/seq.lm2#L6113)
 
-  **Форма вызова:**
+  **Форма вызова [`crand64_real_r`](../../docs/core_catalog/bindings/seq.lm2#L6113):**
 
   ```lm2
-  seq\stc\crand64_real_r(rng := input_rng; stream := input_stream)
+  seq\stc\crand64_real_r(input_rng input_stream)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3236,10 +3244,10 @@ Examples:
 
 - [`seq\crand64_seed`](../../docs/core_catalog/bindings/seq.lm2#L5288)
 
-  **Форма вызова:**
+  **Форма вызова [`crand64_seed`](../../docs/core_catalog/bindings/seq.lm2#L5288):**
 
   ```lm2
-  seq\stc\crand64_seed(seed := input_seed)
+  seq\stc\crand64_seed(input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3250,10 +3258,10 @@ Examples:
 
 - [`seq\crand64_seed_r`](../../docs/core_catalog/bindings/seq.lm2#L6090)
 
-  **Форма вызова:**
+  **Форма вызова [`crand64_seed_r`](../../docs/core_catalog/bindings/seq.lm2#L6090):**
 
   ```lm2
-  seq\stc\crand64_seed_r(rng := input_rng; seed := input_seed)
+  seq\stc\crand64_seed_r(input_rng input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3264,7 +3272,7 @@ Examples:
 
 - [`seq\crand64_uint`](../../docs/core_catalog/bindings/seq.lm2#L6193)
 
-  **Форма вызова:**
+  **Форма вызова [`crand64_uint`](../../docs/core_catalog/bindings/seq.lm2#L6193):**
 
   ```lm2
   seq\stc\crand64_uint()
@@ -3280,10 +3288,10 @@ Examples:
 
   Минимальная длина периода 2^64 для каждого stream. 2^63 stream (только нечетные числа)
 
-  **Форма вызова:**
+  **Форма вызова [`crand64_uint_r`](../../docs/core_catalog/bindings/seq.lm2#L6102):**
 
   ```lm2
-  seq\stc\crand64_uint_r(rng := input_rng; stream := input_stream)
+  seq\stc\crand64_uint_r(input_rng input_stream)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3294,10 +3302,10 @@ Examples:
 
 - [`seq\crand64_uniform`](../../docs/core_catalog/bindings/seq.lm2#L6292)
 
-  **Форма вызова:**
+  **Форма вызова [`crand64_uniform`](../../docs/core_catalog/bindings/seq.lm2#L6292):**
 
   ```lm2
-  seq\stc\crand64_uniform(d := input_d)
+  seq\stc\crand64_uniform(input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3308,10 +3316,10 @@ Examples:
 
 - [`seq\crand64_uniform_r`](../../docs/core_catalog/bindings/seq.lm2#L6141)
 
-  **Форма вызова:**
+  **Форма вызова [`crand64_uniform_r`](../../docs/core_catalog/bindings/seq.lm2#L6141):**
 
   ```lm2
-  seq\stc\crand64_uniform_r(rng := input_rng; stream := input_stream; d := input_d)
+  seq\stc\crand64_uniform_r(input_rng input_stream input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3324,10 +3332,10 @@ Examples:
 
   function Q, которая должна быть максимизирована в EM
 
-  **Форма вызова:**
+  **Форма вызова [`hmm_Q`](../../docs/core_catalog/bindings/seq.lm2#L2623):**
 
   ```lm2
-  seq\klib\hmm_Q(hp := input_hp; he := input_he)
+  seq\klib\hmm_Q(input_hp input_he)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3338,10 +3346,10 @@ Examples:
 
 - [`seq\hmm_Q0`](../../docs/core_catalog/bindings/seq.lm2#L2686)
 
-  **Форма вызова:**
+  **Форма вызова [`hmm_Q0`](../../docs/core_catalog/bindings/seq.lm2#L2686):**
 
   ```lm2
-  seq\klib\hmm_Q0(hp := input_hp; he := input_he)
+  seq\klib\hmm_Q0(input_hp input_he)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3354,10 +3362,10 @@ Examples:
 
   Витерби, прямые и обратные алгоритмы
 
-  **Форма вызова:**
+  **Форма вызова [`hmm_Viterbi`](../../docs/core_catalog/bindings/seq.lm2#L2649):**
 
   ```lm2
-  seq\klib\hmm_Viterbi(hp := input_hp; hd := input_hd)
+  seq\klib\hmm_Viterbi(input_hp input_hd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3370,10 +3378,10 @@ Examples:
 
   добавить счетчики he0 к счетчикам he1
 
-  **Форма вызова:**
+  **Форма вызова [`hmm_add_expect`](../../docs/core_catalog/bindings/seq.lm2#L2580):**
 
   ```lm2
-  seq\klib\hmm_add_expect(he0 := input_he0; he1 := input_he1)
+  seq\klib\hmm_add_expect(input_he0 input_he1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3386,10 +3394,10 @@ Examples:
 
   обратный алгоритм
 
-  **Форма вызова:**
+  **Форма вызова [`hmm_backward`](../../docs/core_catalog/bindings/seq.lm2#L2660):**
 
   ```lm2
-  seq\klib\hmm_backward(hp := input_hp; hd := input_hd)
+  seq\klib\hmm_backward(input_hp input_hd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3400,10 +3408,10 @@ Examples:
 
 - [`seq\hmm_delete_data`](../../docs/core_catalog/bindings/seq.lm2#L3667)
 
-  **Форма вызова:**
+  **Форма вызова [`hmm_delete_data`](../../docs/core_catalog/bindings/seq.lm2#L3667):**
 
   ```lm2
-  seq\klib\hmm_delete_data(hd := input_hd)
+  seq\klib\hmm_delete_data(input_hd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3414,10 +3422,10 @@ Examples:
 
 - [`seq\hmm_delete_exp`](../../docs/core_catalog/bindings/seq.lm2#L3676)
 
-  **Форма вызова:**
+  **Форма вызова [`hmm_delete_exp`](../../docs/core_catalog/bindings/seq.lm2#L3676):**
 
   ```lm2
-  seq\klib\hmm_delete_exp(he := input_he)
+  seq\klib\hmm_delete_exp(input_he)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3428,10 +3436,10 @@ Examples:
 
 - [`seq\hmm_delete_par`](../../docs/core_catalog/bindings/seq.lm2#L3685)
 
-  **Форма вызова:**
+  **Форма вызова [`hmm_delete_par`](../../docs/core_catalog/bindings/seq.lm2#L3685):**
 
   ```lm2
-  seq\klib\hmm_delete_par(hp := input_hp)
+  seq\klib\hmm_delete_par(input_hp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3444,10 +3452,10 @@ Examples:
 
   ожидаемое количество переходов и выбросов
 
-  **Форма вызова:**
+  **Форма вызова [`hmm_expect`](../../docs/core_catalog/bindings/seq.lm2#L2610):**
 
   ```lm2
-  seq\klib\hmm_expect(hp := input_hp; hd := input_hd)
+  seq\klib\hmm_expect(input_hp input_hd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3460,10 +3468,10 @@ Examples:
 
   прямой алгоритм
 
-  **Форма вызова:**
+  **Форма вызова [`hmm_forward`](../../docs/core_catalog/bindings/seq.lm2#L2667):**
 
   ```lm2
-  seq\klib\hmm_forward(hp := input_hp; hd := input_hd)
+  seq\klib\hmm_forward(input_hp input_hd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3476,10 +3484,10 @@ Examples:
 
   логарифмическое правдоподобие наблюдений (естественное)
 
-  **Форма вызова:**
+  **Форма вызова [`hmm_lk`](../../docs/core_catalog/bindings/seq.lm2#L2197):**
 
   ```lm2
-  seq\klib\hmm_lk(hd := input_hd)
+  seq\klib\hmm_lk(input_hd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3492,10 +3500,10 @@ Examples:
 
   инициализировать и уничтожить hmm_data_t
 
-  **Форма вызова:**
+  **Форма вызова [`hmm_new_data`](../../docs/core_catalog/bindings/seq.lm2#L2934):**
 
   ```lm2
-  seq\klib\hmm_new_data(L := input_L; seq := input_seq; hp := input_hp)
+  seq\klib\hmm_new_data(input_L input_seq input_hp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3508,10 +3516,10 @@ Examples:
 
   инициализировать и уничтожить hmm_exp_t
 
-  **Форма вызова:**
+  **Форма вызова [`hmm_new_exp`](../../docs/core_catalog/bindings/seq.lm2#L2208):**
 
   ```lm2
-  seq\klib\hmm_new_exp(hp := input_hp)
+  seq\klib\hmm_new_exp(input_hp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3524,10 +3532,10 @@ Examples:
 
   инициализировать и уничтожить hmm_par_t
 
-  **Форма вызова:**
+  **Форма вызова [`hmm_new_par`](../../docs/core_catalog/bindings/seq.lm2#L2368):**
 
   ```lm2
-  seq\klib\hmm_new_par(m := input_m; n := input_n)
+  seq\klib\hmm_new_par(input_m input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3540,10 +3548,10 @@ Examples:
 
   апостериорное декодирование
 
-  **Форма вызова:**
+  **Форма вызова [`hmm_post_decode`](../../docs/core_catalog/bindings/seq.lm2#L2674):**
 
   ```lm2
-  seq\klib\hmm_post_decode(hp := input_hp; hd := input_hd)
+  seq\klib\hmm_post_decode(input_hp input_hd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3556,10 +3564,10 @@ Examples:
 
   апостериорная вероятность в позиции последовательности
 
-  **Форма вызова:**
+  **Форма вызова [`hmm_post_state`](../../docs/core_catalog/bindings/seq.lm2#L2597):**
 
   ```lm2
-  seq\klib\hmm_post_state(hp := input_hp; hd := input_hd; u := input_u; prob := input_prob)
+  seq\klib\hmm_post_state(input_hp input_hd input_u input_prob)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3572,10 +3580,10 @@ Examples:
 
   предварительно рассчитать hp->ae
 
-  **Форма вызова:**
+  **Форма вызова [`hmm_pre_backward`](../../docs/core_catalog/bindings/seq.lm2#L3691):**
 
   ```lm2
-  seq\klib\hmm_pre_backward(hp := input_hp)
+  seq\klib\hmm_pre_backward(input_hp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3588,10 +3596,10 @@ Examples:
 
   моделировать последовательности
 
-  **Форма вызова:**
+  **Форма вызова [`hmm_simulate`](../../docs/core_catalog/bindings/seq.lm2#L2636):**
 
   ```lm2
-  seq\klib\hmm_simulate(hp := input_hp; L := input_L)
+  seq\klib\hmm_simulate(input_hp input_L)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3602,10 +3610,10 @@ Examples:
 
 - [`seq\kr_drand_r`](../../docs/core_catalog/bindings/seq.lm2#L3749)
 
-  **Форма вызова:**
+  **Форма вызова [`kr_drand_r`](../../docs/core_catalog/bindings/seq.lm2#L3749):**
 
   ```lm2
-  seq\klib\kr_drand_r(r := input_r)
+  seq\klib\kr_drand_r(input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3616,10 +3624,10 @@ Examples:
 
 - [`seq\kr_rand_r`](../../docs/core_catalog/bindings/seq.lm2#L3740)
 
-  **Форма вызова:**
+  **Форма вызова [`kr_rand_r`](../../docs/core_catalog/bindings/seq.lm2#L3740):**
 
   ```lm2
-  seq\klib\kr_rand_r(r := input_r)
+  seq\klib\kr_rand_r(input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3630,10 +3638,10 @@ Examples:
 
 - [`seq\kr_srand_r`](../../docs/core_catalog/bindings/seq.lm2#L3384)
 
-  **Форма вызова:**
+  **Форма вызова [`kr_srand_r`](../../docs/core_catalog/bindings/seq.lm2#L3384):**
 
   ```lm2
-  seq\klib\kr_srand_r(r := input_r; seed := input_seed)
+  seq\klib\kr_srand_r(input_r input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3646,10 +3654,10 @@ Examples:
 
   для защиты от злоумышленников задайте в библиотеке случайное число, хотя бы time(), но лучше чем сильнее
 
-  **Форма вызова:**
+  **Форма вызова [`stbds_rand_seed`](../../docs/core_catalog/bindings/seq.lm2#L4877):**
 
   ```lm2
-  seq\stb\stbds_rand_seed(seed := input_seed)
+  seq\stb\stbds_rand_seed(input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

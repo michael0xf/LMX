@@ -30,10 +30,10 @@
 
   Считывает начало карты, возвращая количество ее элементов.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_expect_map`](../../docs/core_catalog/bindings/document.lm2#L6095):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_map(reader := input_reader)
+  document\binary\mpack\mpack_expect_map(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -46,10 +46,10 @@
 
   Считывает начало карты точного заданного размера.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_expect_map_match`](../../docs/core_catalog/bindings/document.lm2#L4184):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_map_match(reader := input_reader; count := input_count)
+  document\binary\mpack\mpack_expect_map_match(input_reader input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -62,10 +62,10 @@
 
   Считывает начало карты с количеством элементов не более `max_count`, возвращая количество элементов.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_expect_map_max`](../../docs/core_catalog/bindings/document.lm2#L4211):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_map_max(reader := input_reader; max_count := input_max_count)
+  document\binary\mpack\mpack_expect_map_max(input_reader input_max_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -80,10 +80,10 @@
 
   **Результат:** `true`, если карта была прочитана успешно; `false`, если было прочитано ноль или произошла ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_expect_map_max_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4307):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_map_max_or_nil(reader := input_reader; max_count := input_max_count; count := input_count)
+  document\binary\mpack\mpack_expect_map_max_or_nil(input_reader input_max_count input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -98,10 +98,10 @@
 
   **Результат:** `true`, если карта была прочитана успешно; `false`, если было прочитано ноль или произошла ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_expect_map_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4564):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_map_or_nil(reader := input_reader; count := input_count)
+  document\binary\mpack\mpack_expect_map_or_nil(input_reader input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -114,10 +114,10 @@
 
   Считывает начало карты с количеством элементов в заданном диапазоне, возвращая количество элементов.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_expect_map_range`](../../docs/core_catalog/bindings/document.lm2#L4266):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_map_range(reader := input_reader; min_count := input_min_count; max_count := input_max_count)
+  document\binary\mpack\mpack_expect_map_range(input_reader input_min_count input_max_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -128,10 +128,10 @@
 
 - [`document\binary\pb_close_string_substream`](../../docs/core_catalog/bindings/document.lm2#L7734)
 
-  **Форма вызова:**
+  **Форма вызова [`pb_close_string_substream`](../../docs/core_catalog/bindings/document.lm2#L7734):**
 
   ```lm2
-  document\binary\nanopb\pb_close_string_substream(stream := input_stream; substream := input_substream)
+  document\binary\nanopb\pb_close_string_substream(input_stream input_substream)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -153,10 +153,10 @@
 
   Читает подписанный int.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_expect_int`](../../docs/core_catalog/bindings/document.lm2#L6185):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_int(reader := input_reader)
+  document\binary\mpack\mpack_expect_int(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -169,10 +169,10 @@
 
   Считывает integer со знаком, гарантируя, что оно точно соответствует заданному значению.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_expect_int_match`](../../docs/core_catalog/bindings/document.lm2#L3850):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_int_match(reader := input_reader; value := input_value)
+  document\binary\mpack\mpack_expect_int_match(input_reader input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -185,10 +185,10 @@
 
   Считывает int, гарантируя, что оно равно как минимум нулю и максимум `max_value.`.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_expect_int_max`](../../docs/core_catalog/bindings/document.lm2#L4419):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_int_max(reader := input_reader; max_value := input_max_value)
+  document\binary\mpack\mpack_expect_int_max(input_reader input_max_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -201,10 +201,10 @@
 
   Считывает integer со знаком, гарантируя, что оно попадает в заданный диапазон.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_expect_int_range`](../../docs/core_catalog/bindings/document.lm2#L4434):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_int_range(reader := input_reader; min_value := input_min_value; max_value := input_max_value)
+  document\binary\mpack\mpack_expect_int_range(input_reader input_min_value input_max_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -217,10 +217,10 @@
 
   Ожидает unsigned integer ключ сопоставления между 0 и count-1, помечая его как найденный в заданном array bool и возвращая его.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_expect_key_uint`](../../docs/core_catalog/bindings/document.lm2#L3909):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_key_uint(reader := input_reader; found := input_found; count := input_count)
+  document\binary\mpack\mpack_expect_key_uint(input_reader input_found input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -233,10 +233,10 @@
 
   Считывает double как необработанный uint64_t. Базовое значение должно быть double, а не float или integer.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_expect_raw_double`](../../docs/core_catalog/bindings/document.lm2#L6123):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_raw_double(reader := input_reader)
+  document\binary\mpack\mpack_expect_raw_double(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -249,10 +249,10 @@
 
   Считывает float как необработанный uint32_t. Базовое значение должно быть float, а не double или integer.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_expect_raw_float`](../../docs/core_catalog/bindings/document.lm2#L6101):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_raw_float(reader := input_reader)
+  document\binary\mpack\mpack_expect_raw_float(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -265,10 +265,10 @@
 
   Считывает 16-битное integer без знака.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_expect_u16`](../../docs/core_catalog/bindings/document.lm2#L6073):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_u16(reader := input_reader)
+  document\binary\mpack\mpack_expect_u16(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -281,10 +281,10 @@
 
   Считывает 16-битное unsigned integer, гарантируя, что оно не превышает `max_value.`.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_expect_u16_max`](../../docs/core_catalog/bindings/document.lm2#L4143):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_u16_max(reader := input_reader; max_value := input_max_value)
+  document\binary\mpack\mpack_expect_u16_max(input_reader input_max_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -297,10 +297,10 @@
 
   Считывает 16-битное unsigned integer, гарантируя, что оно попадает в заданный диапазон.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_expect_u16_range`](../../docs/core_catalog/bindings/document.lm2#L4158):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_u16_range(reader := input_reader; min_value := input_min_value; max_value := input_max_value)
+  document\binary\mpack\mpack_expect_u16_range(input_reader input_min_value input_max_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -313,10 +313,10 @@
 
   Считывает 32-битное integer без знака.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_expect_u32`](../../docs/core_catalog/bindings/document.lm2#L6113):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_u32(reader := input_reader)
+  document\binary\mpack\mpack_expect_u32(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -329,10 +329,10 @@
 
   Считывает 32-битное unsigned integer, гарантируя, что оно не превышает `max_value.`.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_expect_u32_max`](../../docs/core_catalog/bindings/document.lm2#L4223):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_u32_max(reader := input_reader; max_value := input_max_value)
+  document\binary\mpack\mpack_expect_u32_max(input_reader input_max_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -345,10 +345,10 @@
 
   Считывает 32-битное unsigned integer, гарантируя, что оно попадает в заданный диапазон.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_expect_u32_range`](../../docs/core_catalog/bindings/document.lm2#L4280):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_u32_range(reader := input_reader; min_value := input_min_value; max_value := input_max_value)
+  document\binary\mpack\mpack_expect_u32_range(input_reader input_min_value input_max_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -361,10 +361,10 @@
 
   Считывает 64-битное integer без знака.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_expect_u64`](../../docs/core_catalog/bindings/document.lm2#L6129):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_u64(reader := input_reader)
+  document\binary\mpack\mpack_expect_u64(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -377,10 +377,10 @@
 
   Считывает 64-битное unsigned integer, гарантируя, что оно не превышает `max_value.`.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_expect_u64_max`](../../docs/core_catalog/bindings/document.lm2#L4320):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_u64_max(reader := input_reader; max_value := input_max_value)
+  document\binary\mpack\mpack_expect_u64_max(input_reader input_max_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -393,10 +393,10 @@
 
   Считывает 64-битное unsigned integer, гарантируя, что оно попадает в заданный диапазон.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_expect_u64_range`](../../docs/core_catalog/bindings/document.lm2#L4346):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_u64_range(reader := input_reader; min_value := input_min_value; max_value := input_max_value)
+  document\binary\mpack\mpack_expect_u64_range(input_reader input_min_value input_max_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -409,10 +409,10 @@
 
   Считывает 8-битное unsigned integer.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_expect_u8`](../../docs/core_catalog/bindings/document.lm2#L6139):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_u8(reader := input_reader)
+  document\binary\mpack\mpack_expect_u8(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -425,10 +425,10 @@
 
   Считывает 8-битное unsigned integer, гарантируя, что оно не превышает `max_value.`.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_expect_u8_max`](../../docs/core_catalog/bindings/document.lm2#L4359):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_u8_max(reader := input_reader; max_value := input_max_value)
+  document\binary\mpack\mpack_expect_u8_max(input_reader input_max_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -441,10 +441,10 @@
 
   Считывает 8-битное unsigned integer, гарантируя, что оно попадает в заданный диапазон.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_expect_u8_range`](../../docs/core_catalog/bindings/document.lm2#L4374):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_u8_range(reader := input_reader; min_value := input_min_value; max_value := input_max_value)
+  document\binary\mpack\mpack_expect_u8_range(input_reader input_min_value input_max_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -457,10 +457,10 @@
 
   Считывает unsigned int.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_expect_uint`](../../docs/core_catalog/bindings/document.lm2#L6205):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_uint(reader := input_reader)
+  document\binary\mpack\mpack_expect_uint(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -473,10 +473,10 @@
 
   Считывает integer без знака, гарантируя, что оно точно соответствует заданному значению.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_expect_uint_match`](../../docs/core_catalog/bindings/document.lm2#L4331):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_uint_match(reader := input_reader; value := input_value)
+  document\binary\mpack\mpack_expect_uint_match(input_reader input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -489,10 +489,10 @@
 
   Считывает unsigned integer, гарантируя, что оно не превышает `max_value.`.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_expect_uint_max`](../../docs/core_catalog/bindings/document.lm2#L4910):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_uint_max(reader := input_reader; max_value := input_max_value)
+  document\binary\mpack\mpack_expect_uint_max(input_reader input_max_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -505,10 +505,10 @@
 
   Считывает integer без знака, гарантируя, что оно попадает в заданный диапазон.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_expect_uint_range`](../../docs/core_catalog/bindings/document.lm2#L4925):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_uint_range(reader := input_reader; min_value := input_min_value; max_value := input_max_value)
+  document\binary\mpack\mpack_expect_uint_range(input_reader input_min_value input_max_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -519,10 +519,10 @@
 
 - [`document\binary\mpack_load_double`](../../docs/core_catalog/bindings/document.lm2#L2625)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_load_double`](../../docs/core_catalog/bindings/document.lm2#L2625):**
 
   ```lm2
-  document\binary\mpack\mpack_load_double(p := input_p)
+  document\binary\mpack\mpack_load_double(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -533,10 +533,10 @@
 
 - [`document\binary\mpack_load_float`](../../docs/core_catalog/bindings/document.lm2#L2634)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_load_float`](../../docs/core_catalog/bindings/document.lm2#L2634):**
 
   ```lm2
-  document\binary\mpack\mpack_load_float(p := input_p)
+  document\binary\mpack\mpack_load_float(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -547,10 +547,10 @@
 
 - [`document\binary\mpack_load_u16`](../../docs/core_catalog/bindings/document.lm2#L2587)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_load_u16`](../../docs/core_catalog/bindings/document.lm2#L2587):**
 
   ```lm2
-  document\binary\mpack\mpack_load_u16(p := input_p)
+  document\binary\mpack\mpack_load_u16(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -561,10 +561,10 @@
 
 - [`document\binary\mpack_load_u32`](../../docs/core_catalog/bindings/document.lm2#L2596)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_load_u32`](../../docs/core_catalog/bindings/document.lm2#L2596):**
 
   ```lm2
-  document\binary\mpack\mpack_load_u32(p := input_p)
+  document\binary\mpack\mpack_load_u32(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -575,10 +575,10 @@
 
 - [`document\binary\mpack_load_u64`](../../docs/core_catalog/bindings/document.lm2#L2605)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_load_u64`](../../docs/core_catalog/bindings/document.lm2#L2605):**
 
   ```lm2
-  document\binary\mpack\mpack_load_u64(p := input_p)
+  document\binary\mpack\mpack_load_u64(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -591,10 +591,10 @@
 
   Помощники для выполнения невыровненных сетевых загрузок и сохранений по произвольным address. Встроенные функции подкачки byte используются, если они доступны и повышают производительность.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_load_u8`](../../docs/core_catalog/bindings/document.lm2#L2616):**
 
   ```lm2
-  document\binary\mpack\mpack_load_u8(p := input_p)
+  document\binary\mpack\mpack_load_u8(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -607,10 +607,10 @@
 
   Устарело.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_print`](../../docs/core_catalog/bindings/document.lm2#L3187):**
 
   ```lm2
-  document\binary\mpack\mpack_print(data := input_data; len := input_len)
+  document\binary\mpack\mpack_print(input_data input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -623,10 +623,10 @@
 
   Преобразует большой двоичный объект MessagePack в string псевдо-JSON для целей отладки, помещая результат в заданный buffer с нулевым завершающим элементом.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_print_data_to_buffer`](../../docs/core_catalog/bindings/document.lm2#L3268):**
 
   ```lm2
-  document\binary\mpack\mpack_print_data_to_buffer(data := input_data; data_size := input_data_size; buffer := input_buffer; buffer_size := input_buffer_size)
+  document\binary\mpack\mpack_print_data_to_buffer(input_data input_data_size input_buffer input_buffer_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -639,10 +639,10 @@
 
   Преобразует узел в псевдо-JSON в целях отладки, вызывая заданный callback столько раз, сколько необходимо для вывода символьных данных.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_print_data_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3237):**
 
   ```lm2
-  document\binary\mpack\mpack_print_data_to_callback(data := input_data; size := input_size; callback := input_callback; context := input_context)
+  document\binary\mpack\mpack_print_data_to_callback(input_data input_size input_callback input_context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -655,10 +655,10 @@
 
   Преобразует большой объект MessagePack в псевдо-JSON для целей отладки и аккуратно печатает его в заданный файл.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_print_data_to_file`](../../docs/core_catalog/bindings/document.lm2#L3251):**
 
   ```lm2
-  document\binary\mpack\mpack_print_data_to_file(data := input_data; len := input_len; file := input_file)
+  document\binary\mpack\mpack_print_data_to_file(input_data input_len input_file)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -671,10 +671,10 @@
 
   Преобразует большой объект MessagePack в псевдо-JSON для целей отладки и аккуратно выводит его на стандартный вывод.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_print_data_to_stdout`](../../docs/core_catalog/bindings/document.lm2#L3194):**
 
   ```lm2
-  document\binary\mpack\mpack_print_data_to_stdout(data := input_data; len := input_len)
+  document\binary\mpack\mpack_print_data_to_stdout(input_data input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -687,10 +687,10 @@
 
   Преобразует MessagePack, содержащийся в заданном `FILE*`, в псевдо-JSON в целях отладки, вызывая заданный callback столько раз, сколько необходимо для вывода символьных данных.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_print_stdfile_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3746):**
 
   ```lm2
-  document\binary\mpack\mpack_print_stdfile_to_callback(file := input_file; callback := input_callback; context := input_context)
+  document\binary\mpack\mpack_print_stdfile_to_callback(input_file input_callback input_context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -703,10 +703,10 @@
 
   Декодируйте значение bool в format varint.
 
-  **Форма вызова:**
+  **Форма вызова [`pb_decode_bool`](../../docs/core_catalog/bindings/document.lm2#L7426):**
 
   ```lm2
-  document\binary\nanopb\pb_decode_bool(stream := input_stream; dest := input_dest)
+  document\binary\nanopb\pb_decode_bool(input_stream input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -719,10 +719,10 @@
 
   Декодируйте значение double в переменную float.
 
-  **Форма вызова:**
+  **Форма вызова [`pb_decode_double_as_float`](../../docs/core_catalog/bindings/document.lm2#L7526):**
 
   ```lm2
-  document\binary\nanopb\pb_decode_double_as_float(stream := input_stream; dest := input_dest)
+  document\binary\nanopb\pb_decode_double_as_float(input_stream input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -735,10 +735,10 @@
 
   Декодируйте integer в format зигзагообразного сваринта. Это работает для sint32 и sint64.
 
-  **Форма вызова:**
+  **Форма вызова [`pb_decode_svarint`](../../docs/core_catalog/bindings/document.lm2#L7439):**
 
   ```lm2
-  document\binary\nanopb\pb_decode_svarint(stream := input_stream; dest := input_dest)
+  document\binary\nanopb\pb_decode_svarint(input_stream input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -751,10 +751,10 @@
 
   Декодируйте integer в format varint. Это работает для type field enum, int32, int64, uint32 и uint64.
 
-  **Форма вызова:**
+  **Форма вызова [`pb_decode_varint`](../../docs/core_catalog/bindings/document.lm2#L7513):**
 
   ```lm2
-  document\binary\nanopb\pb_decode_varint(stream := input_stream; dest := input_dest)
+  document\binary\nanopb\pb_decode_varint(input_stream input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -767,10 +767,10 @@
 
   Декодируйте integer в format varint. Это работает для type field enum, int32 и uint32.
 
-  **Форма вызова:**
+  **Форма вызова [`pb_decode_varint32`](../../docs/core_catalog/bindings/document.lm2#L7500):**
 
   ```lm2
-  document\binary\nanopb\pb_decode_varint32(stream := input_stream; dest := input_dest)
+  document\binary\nanopb\pb_decode_varint32(input_stream input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -792,10 +792,10 @@
 
   Ожидает ключ сопоставления string, соответствующий одной из string в заданном списке ключей, помечая его как найденный в заданном array bool и возвращая его index.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_expect_key_cstr`](../../docs/core_catalog/bindings/document.lm2#L3999):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_key_cstr(reader := input_reader; keys := input_keys; found := input_found; count := input_count)
+  document\binary\mpack\mpack_expect_key_cstr(input_reader input_keys input_found input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -808,10 +808,10 @@
 
   Считывает ноль, повышая `mpack_error_type`, если значение не равно нулю.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_expect_nil`](../../docs/core_catalog/bindings/document.lm2#L6257):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_nil(reader := input_reader)
+  document\binary\mpack\mpack_expect_nil(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -824,10 +824,10 @@
 
   Считывает начало string, возвращая ее размер в byte.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_expect_str`](../../docs/core_catalog/bindings/document.lm2#L6107):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_str(reader := input_reader)
+  document\binary\mpack\mpack_expect_str(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -840,10 +840,10 @@
 
   Считывает string не более заданного размера, записывает ее в заданный buffer и возвращает ее размер в byte.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_expect_str_buf`](../../docs/core_catalog/bindings/document.lm2#L4593):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_str_buf(reader := input_reader; buf := input_buf; bufsize := input_bufsize)
+  document\binary\mpack\mpack_expect_str_buf(input_reader input_buf input_bufsize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -856,10 +856,10 @@
 
   Считывает начало string, вызывая ошибку, если ее длина не равна точно заданному количеству byte (без учета null terminator-терминатора).
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_expect_str_length`](../../docs/core_catalog/bindings/document.lm2#L4192):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_str_length(reader := input_reader; count := input_count)
+  document\binary\mpack\mpack_expect_str_length(input_reader input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -872,10 +872,10 @@
 
   Считывает string, гарантируя, что она точно соответствует заданной string.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_expect_str_match`](../../docs/core_catalog/bindings/document.lm2#L3981):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_str_match(reader := input_reader; str := input_str; length := input_length)
+  document\binary\mpack\mpack_expect_str_match(input_reader input_str input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -888,10 +888,10 @@
 
   Считывает начало string, вызывая ошибку, если ее длина не превышает заданного количества byte (не включая нуль-терминатор).
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_expect_str_max`](../../docs/core_catalog/bindings/document.lm2#L4243):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_str_max(reader := input_reader; maxsize := input_maxsize)
+  document\binary\mpack\mpack_expect_str_max(input_reader input_maxsize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -904,10 +904,10 @@
 
   Считывает заголовок object MessagePack (тег MPack), ожидая, что он точно соответствует данному тегу.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_expect_tag`](../../docs/core_catalog/bindings/document.lm2#L4118):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_tag(reader := input_reader; tag := input_tag)
+  document\binary\mpack\mpack_expect_tag(input_reader input_tag)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -920,10 +920,10 @@
 
   Считывает string в заданный buffer, проверяет, является ли она допустимой string UTF-8  без символов NUL, и добавляет в конец нулевой знак завершения.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_expect_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4637):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_utf8_cstr(reader := input_reader; buf := input_buf; size := input_size)
+  document\binary\mpack\mpack_expect_utf8_cstr(input_reader input_buf input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -936,10 +936,10 @@
 
   Считывает string с заданным общим максимальным размером (включая место для нулевого терминатора), выделяет для нее память, проверяет ее правильность UTF-8  без null terminator и добавляет нулевой терминатор в конец. Вы принимаете на себя владение возвращенным pointer, если чтение прошло успешно.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_expect_utf8_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L4836):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_utf8_cstr_alloc(reader := input_reader; maxsize := input_maxsize)
+  document\binary\mpack\mpack_expect_utf8_cstr_alloc(input_reader input_maxsize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -952,10 +952,10 @@
 
   Анализирует следующий заголовок object MessagePack (тег MPack), не перемещая средство чтения.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_peek_tag`](../../docs/core_catalog/bindings/document.lm2#L6047):**
 
   ```lm2
-  document\binary\mpack\mpack_peek_tag(reader := input_reader)
+  document\binary\mpack\mpack_peek_tag(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -968,10 +968,10 @@
 
   Считывает byte из string, двоичного object или object расширения, копируя их в заданный buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_read_bytes`](../../docs/core_catalog/bindings/document.lm2#L4663):**
 
   ```lm2
-  document\binary\mpack\mpack_read_bytes(reader := input_reader; p := input_p; count := input_count)
+  document\binary\mpack\mpack_read_bytes(input_reader input_p input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -984,10 +984,10 @@
 
   Считывает byte из string, двоичного object большого двоичного object или object расширения, выделяя для них память и возвращая выделенный pointer.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_read_bytes_alloc`](../../docs/core_catalog/bindings/document.lm2#L4801):**
 
   ```lm2
-  document\binary\mpack\mpack_read_bytes_alloc(reader := input_reader; count := input_count)
+  document\binary\mpack\mpack_read_bytes_alloc(input_reader input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1000,10 +1000,10 @@
 
   При этом можно дополнительно добавить нулевой терминатор, но при этом не проверяется, содержат ли данные null terminator. Это необходимо сделать отдельно в function чтения cstring (возможно, как часть проверки UTF-8 ).
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_read_bytes_alloc_impl`](../../docs/core_catalog/bindings/document.lm2#L4864):**
 
   ```lm2
-  document\binary\mpack\mpack_read_bytes_alloc_impl(reader := input_reader; count := input_count; null_terminated := input_null_terminated)
+  document\binary\mpack\mpack_read_bytes_alloc_impl(input_reader input_count input_null_terminated)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1016,10 +1016,10 @@
 
   Считывает byte из string, двоичного object или object расширения прямо в buffer. Это можно использовать, чтобы избежать копирования данных.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4763):**
 
   ```lm2
-  document\binary\mpack\mpack_read_bytes_inplace(reader := input_reader; count := input_count)
+  document\binary\mpack\mpack_read_bytes_inplace(input_reader input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1032,10 +1032,10 @@
 
   Считывает byte из string, проверяет, что string не содержит byte NUL, копирует byte в заданный buffer и добавляет нулевой терминатор.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_read_cstr`](../../docs/core_catalog/bindings/document.lm2#L4697):**
 
   ```lm2
-  document\binary\mpack\mpack_read_cstr(reader := input_reader; buf := input_buf; buffer_size := input_buffer_size; byte_count := input_byte_count)
+  document\binary\mpack\mpack_read_cstr(input_reader input_buf input_buffer_size input_byte_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1048,10 +1048,10 @@
 
   Считывает счетчик byte в p. Используется, когда в buffer осталось недостаточно byte для чтения.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_read_native_straddle`](../../docs/core_catalog/bindings/document.lm2#L4680):**
 
   ```lm2
-  document\binary\mpack\mpack_read_native_straddle(reader := input_reader; p := input_p; count := input_count)
+  document\binary\mpack\mpack_read_native_straddle(input_reader input_p input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1064,10 +1064,10 @@
 
   Считывает заголовок object MessagePack (тег MPack).
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_read_tag`](../../docs/core_catalog/bindings/document.lm2#L6053):**
 
   ```lm2
-  document\binary\mpack\mpack_read_tag(reader := input_reader)
+  document\binary\mpack\mpack_read_tag(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1080,10 +1080,10 @@
 
   Считывает byte из string, проверяет, что string действительна UTF-8  без byte NUL, копирует byte в заданный buffer и добавляет нулевой терминатор.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_read_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4707):**
 
   ```lm2
-  document\binary\mpack\mpack_read_utf8_cstr(reader := input_reader; buf := input_buf; buffer_size := input_buffer_size; byte_count := input_byte_count)
+  document\binary\mpack\mpack_read_utf8_cstr(input_reader input_buf input_buffer_size input_byte_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1096,10 +1096,10 @@
 
   Возвращает пользовательский context для callback чтения.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_reader_context`](../../docs/core_catalog/bindings/document.lm2#L6195):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_context(reader := input_reader)
+  document\binary\mpack\mpack_reader_context(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1112,10 +1112,10 @@
 
   Очищает программу чтения MPack, гарантируя, что все составные элементы будут полностью прочитаны. Возвращает окончательное состояние ошибки считывателя.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L6021):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_destroy(reader := input_reader)
+  document\binary\mpack\mpack_reader_destroy(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1126,10 +1126,10 @@
 
 - [`document\binary\mpack_reader_ensure_straddle`](../../docs/core_catalog/bindings/document.lm2#L4743)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_reader_ensure_straddle`](../../docs/core_catalog/bindings/document.lm2#L4743):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_ensure_straddle(reader := input_reader; count := input_count)
+  document\binary\mpack\mpack_reader_ensure_straddle(input_reader input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1142,10 +1142,10 @@
 
   Устанавливает пользовательский pointer для передачи в callback средства чтения, такие как заполнение или удаление.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_reader_set_context`](../../docs/core_catalog/bindings/document.lm2#L4446):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_set_context(reader := input_reader; context := input_context)
+  document\binary\mpack\mpack_reader_set_context(input_reader input_context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1156,10 +1156,10 @@
 
 - [`document\binary\mpack_reader_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L4782)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_reader_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L4782):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_track_bytes(reader := input_reader; count := input_count)
+  document\binary\mpack\mpack_reader_track_bytes(input_reader input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1170,10 +1170,10 @@
 
 - [`document\binary\mpack_reader_track_str_bytes_all`](../../docs/core_catalog/bindings/document.lm2#L4788)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_reader_track_str_bytes_all`](../../docs/core_catalog/bindings/document.lm2#L4788):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_track_str_bytes_all(reader := input_reader; count := input_count)
+  document\binary\mpack\mpack_reader_track_str_bytes_all(input_reader input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1186,10 +1186,10 @@
 
   Возвращает true, если прочитать заданное количество byte на месте — хорошая идея.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_should_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4750):**
 
   ```lm2
-  document\binary\mpack\mpack_should_read_bytes_inplace(reader := input_reader; count := input_count)
+  document\binary\mpack\mpack_should_read_bytes_inplace(input_reader input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1202,10 +1202,10 @@
 
   Пропускает byte из базового stream. Используется только для пропуска содержимого string, двоичного object или object расширения.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_skip_bytes`](../../docs/core_catalog/bindings/document.lm2#L4813):**
 
   ```lm2
-  document\binary\mpack\mpack_skip_bytes(reader := input_reader; count := input_count)
+  document\binary\mpack\mpack_skip_bytes(input_reader input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1218,10 +1218,10 @@
 
   Раскодируйте тег для следующего field в stream. Указывает type провода и тег field. В конце сообщения возвращает false и присваивает eof значение true.
 
-  **Форма вызова:**
+  **Форма вызова [`pb_decode_tag`](../../docs/core_catalog/bindings/document.lm2#L7487):**
 
   ```lm2
-  document\binary\nanopb\pb_decode_tag(stream := input_stream; wire_type := input_wire_type; tag := input_tag; eof := input_eof)
+  document\binary\nanopb\pb_decode_tag(input_stream input_wire_type input_tag input_eof)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1234,10 +1234,10 @@
 
   Создайте input stream для чтения из buffer memory.
 
-  **Форма вызова:**
+  **Форма вызова [`pb_istream_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L7249):**
 
   ```lm2
-  document\binary\nanopb\pb_istream_from_buffer(buf := input_buf; msglen := input_msglen)
+  document\binary\nanopb\pb_istream_from_buffer(input_buf input_msglen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1250,10 +1250,10 @@
 
   Создайте подпоток ограниченной длины для чтения field PB_WT_STRING.
 
-  **Форма вызова:**
+  **Форма вызова [`pb_make_string_substream`](../../docs/core_catalog/bindings/document.lm2#L7741):**
 
   ```lm2
-  document\binary\nanopb\pb_make_string_substream(stream := input_stream; substream := input_substream)
+  document\binary\nanopb\pb_make_string_substream(input_stream input_substream)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1275,10 +1275,10 @@
 
   Считывает метку времени.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_expect_timestamp`](../../docs/core_catalog/bindings/document.lm2#L6063):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_timestamp(reader := input_reader)
+  document\binary\mpack\mpack_expect_timestamp(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1291,10 +1291,10 @@
 
   Считывает метку времени в секундах, усекая наносекунды (если есть).
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_expect_timestamp_truncate`](../../docs/core_catalog/bindings/document.lm2#L6000):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_timestamp_truncate(reader := input_reader)
+  document\binary\mpack\mpack_expect_timestamp_truncate(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1307,10 +1307,10 @@
 
   Считывает boolean значение, повышая `mpack_error_type`, если его значение не `true.`.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_expect_true`](../../docs/core_catalog/bindings/document.lm2#L6263):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_true(reader := input_reader)
+  document\binary\mpack\mpack_expect_true(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1323,10 +1323,10 @@
 
   Считывает string в заданный buffer, проверяя, что она является допустимой string UTF-8 , и возвращает ее размер в byte.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_expect_utf8`](../../docs/core_catalog/bindings/document.lm2#L4601):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_utf8(reader := input_reader; buf := input_buf; bufsize := input_bufsize)
+  document\binary\mpack\mpack_expect_utf8(input_reader input_buf input_bufsize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1337,10 +1337,10 @@
 
 - [`document\binary\mpack_load_i16`](../../docs/core_catalog/bindings/document.lm2#L2551)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_load_i16`](../../docs/core_catalog/bindings/document.lm2#L2551):**
 
   ```lm2
-  document\binary\mpack\mpack_load_i16(p := input_p)
+  document\binary\mpack\mpack_load_i16(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1351,10 +1351,10 @@
 
 - [`document\binary\mpack_load_i32`](../../docs/core_catalog/bindings/document.lm2#L2560)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_load_i32`](../../docs/core_catalog/bindings/document.lm2#L2560):**
 
   ```lm2
-  document\binary\mpack\mpack_load_i32(p := input_p)
+  document\binary\mpack\mpack_load_i32(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1365,10 +1365,10 @@
 
 - [`document\binary\mpack_load_i64`](../../docs/core_catalog/bindings/document.lm2#L2569)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_load_i64`](../../docs/core_catalog/bindings/document.lm2#L2569):**
 
   ```lm2
-  document\binary\mpack\mpack_load_i64(p := input_p)
+  document\binary\mpack\mpack_load_i64(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1379,10 +1379,10 @@
 
 - [`document\binary\mpack_load_i8`](../../docs/core_catalog/bindings/document.lm2#L2578)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_load_i8`](../../docs/core_catalog/bindings/document.lm2#L2578):**
 
   ```lm2
-  document\binary\mpack\mpack_load_i8(p := input_p)
+  document\binary\mpack\mpack_load_i8(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1395,10 +1395,10 @@
 
   Считывает счетчик byte в p, откладывая выполнение mpack_read_native_straddle(), если требуется больше byte, чем доступно в buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_read_native`](../../docs/core_catalog/bindings/document.lm2#L4672):**
 
   ```lm2
-  document\binary\mpack\mpack_read_native(reader := input_reader; p := input_p; count := input_count)
+  document\binary\mpack\mpack_read_native(input_reader input_p input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1411,10 +1411,10 @@
 
   Считывает метку времени, содержащуюся в object ext заданного размера, закрывая type ext.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_read_timestamp`](../../docs/core_catalog/bindings/document.lm2#L4848):**
 
   ```lm2
-  document\binary\mpack\mpack_read_timestamp(reader := input_reader; size := input_size)
+  document\binary\mpack\mpack_read_timestamp(input_reader input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1427,10 +1427,10 @@
 
   Считывает byte из string, проверяет правильность string UTF-8,  и копирует byte в заданный buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_read_utf8`](../../docs/core_catalog/bindings/document.lm2#L4650):**
 
   ```lm2
-  document\binary\mpack\mpack_read_utf8(reader := input_reader; p := input_p; byte_count := input_byte_count)
+  document\binary\mpack\mpack_read_utf8(input_reader input_p input_byte_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1443,10 +1443,10 @@
 
   Считывает byte из string в buffer и проверяет их корректность. UTF-8. Это можно использовать, чтобы избежать копирования данных.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_read_utf8_inplace`](../../docs/core_catalog/bindings/document.lm2#L4771):**
 
   ```lm2
-  document\binary\mpack\mpack_read_utf8_inplace(reader := input_reader; count := input_count)
+  document\binary\mpack\mpack_read_utf8_inplace(input_reader input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1459,10 +1459,10 @@
 
   Гарантирует, что в данных осталось не менее `count` byte, выдает ошибку и возвращает false, если дополнительные данные не могут быть доступны.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_reader_ensure`](../../docs/core_catalog/bindings/document.lm2#L4737):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_ensure(reader := input_reader; count := input_count)
+  document\binary\mpack\mpack_reader_ensure(input_reader input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1475,10 +1475,10 @@
 
   Запрашивает состояние ошибки устройства чтения MPack.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_reader_error`](../../docs/core_catalog/bindings/document.lm2#L6027):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_error(reader := input_reader)
+  document\binary\mpack\mpack_reader_error(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1491,10 +1491,10 @@
 
   Переводит считыватель в заданное состояние ошибки, вызывая callback ошибки, если он установлен.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_reader_flag_error`](../../docs/core_catalog/bindings/document.lm2#L4050):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_flag_error(reader := input_reader; error := input_error)
+  document\binary\mpack\mpack_reader_flag_error(input_reader input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1507,10 +1507,10 @@
 
   Переводит устройство чтения в заданное состояние ошибки, если данная ошибка не mpack_ok, возвращая результирующее состояние ошибки устройства чтения.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_reader_flag_if_error`](../../docs/core_catalog/bindings/document.lm2#L4039):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_flag_if_error(reader := input_reader; error := input_error)
+  document\binary\mpack\mpack_reader_flag_if_error(input_reader input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1523,10 +1523,10 @@
 
   Инициализирует программу чтения MPack с заданным buffer. Считыватель не принимает на себя владение buffer, но buffer должен быть доступен для записи, если для его пополнения будет использоваться function заполнения.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_reader_init`](../../docs/core_catalog/bindings/document.lm2#L4723):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_init(reader := input_reader; buffer := input_buffer; size := input_size; count := input_count)
+  document\binary\mpack\mpack_reader_init(input_reader input_buffer input_size input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1539,10 +1539,10 @@
 
   Инициализирует средство чтения MPack для анализа предварительно загруженного непрерывного фрагмента данных. Читатель не берет на себя ответственность за данные.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_reader_init_data`](../../docs/core_catalog/bindings/document.lm2#L3968):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_init_data(reader := input_reader; data := input_data; count := input_count)
+  document\binary\mpack\mpack_reader_init_data(input_reader input_data input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1555,10 +1555,10 @@
 
   Инициализирует устройство чтения MPack непосредственно в состоянии ошибки. Используйте это, если вы пишете оболочку для mpack_reader_init(), которая может привести к сбою при настройке.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_reader_init_error`](../../docs/core_catalog/bindings/document.lm2#L4058):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_init_error(reader := input_reader; error := input_error)
+  document\binary\mpack\mpack_reader_init_error(input_reader input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1571,10 +1571,10 @@
 
   Устарело.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_reader_init_file`](../../docs/core_catalog/bindings/document.lm2#L3946):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_init_file(reader := input_reader; filename := input_filename)
+  document\binary\mpack\mpack_reader_init_file(input_reader input_filename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1587,10 +1587,10 @@
 
   Инициализирует программу чтения MPack, которая читает из файла.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_reader_init_filename`](../../docs/core_catalog/bindings/document.lm2#L3953):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_init_filename(reader := input_reader; filename := input_filename)
+  document\binary\mpack\mpack_reader_init_filename(input_reader input_filename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1603,10 +1603,10 @@
 
   Инициализирует программу чтения MPack, которая читает из библиотеки libc FILE. Это можно использовать для чтения со стандартного ввода или из файла, открытого отдельно.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_reader_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L4462):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_init_stdfile(reader := input_reader; stdfile := input_stdfile; close_when_done := input_close_when_done)
+  document\binary\mpack\mpack_reader_init_stdfile(input_reader input_stdfile input_close_when_done)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1621,10 +1621,10 @@
 
   **Результат:** Количество byte, оставшихся в buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_reader_remaining`](../../docs/core_catalog/bindings/document.lm2#L3923):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_remaining(reader := input_reader; data := input_data)
+  document\binary\mpack\mpack_reader_remaining(input_reader input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1637,10 +1637,10 @@
 
   Устанавливает function ошибки, которая будет вызываться при обнаружении ошибки на считывателе.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_reader_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L4070):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_set_error_handler(reader := input_reader; error_fn := input_error_fn)
+  document\binary\mpack\mpack_reader_set_error_handler(input_reader input_error_fn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1653,10 +1653,10 @@
 
   Устанавливает function заполнения для пополнения buffer данных, когда в нем заканчиваются данные.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_reader_set_fill`](../../docs/core_catalog/bindings/document.lm2#L4082):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_set_fill(reader := input_reader; fill := input_fill)
+  document\binary\mpack\mpack_reader_set_fill(input_reader input_fill)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1669,10 +1669,10 @@
 
   Устанавливает function пропуска для удаления byte из исходного stream.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_reader_set_skip`](../../docs/core_catalog/bindings/document.lm2#L4094):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_set_skip(reader := input_reader; skip := input_skip)
+  document\binary\mpack\mpack_reader_set_skip(input_reader input_skip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1685,10 +1685,10 @@
 
   Устанавливает function удаления, которая будет вызываться при уничтожении устройства чтения.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_reader_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L4106):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_set_teardown(reader := input_reader; teardown := input_teardown)
+  document\binary\mpack\mpack_reader_set_teardown(input_reader input_teardown)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1699,10 +1699,10 @@
 
 - [`document\binary\mpack_reader_track_element`](../../docs/core_catalog/bindings/document.lm2#L6032)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_reader_track_element`](../../docs/core_catalog/bindings/document.lm2#L6032):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_track_element(reader := input_reader)
+  document\binary\mpack\mpack_reader_track_element(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1713,10 +1713,10 @@
 
 - [`document\binary\mpack_reader_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L6037)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_reader_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L6037):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_track_peek_element(reader := input_reader)
+  document\binary\mpack\mpack_reader_track_peek_element(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1729,10 +1729,10 @@
 
   Декодируйте сообщение buffer одного протокола из input stream в structure C. Возвращает true в случае успеха и false в случае неудачи. Фактическая structure, на которую указывает dest, должна соответствовать описанию в field. field callback целевой structure должны быть инициализированы вызывающей стороной. Все остальные field будут инициализированы этой function.
 
-  **Форма вызова:**
+  **Форма вызова [`pb_decode`](../../docs/core_catalog/bindings/document.lm2#L7380):**
 
   ```lm2
-  document\binary\nanopb\pb_decode(stream := input_stream; fields := input_fields; dest_struct := input_dest_struct)
+  document\binary\nanopb\pb_decode(input_stream input_fields input_dest_struct)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1745,10 +1745,10 @@
 
   Расширенная версия pb_decode, с несколькими опциями управления процессом декодирования:
 
-  **Форма вызова:**
+  **Форма вызова [`pb_decode_ex`](../../docs/core_catalog/bindings/document.lm2#L7363):**
 
   ```lm2
-  document\binary\nanopb\pb_decode_ex(stream := input_stream; fields := input_fields; dest_struct := input_dest_struct; flags := input_flags)
+  document\binary\nanopb\pb_decode_ex(input_stream input_fields input_dest_struct input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1761,10 +1761,10 @@
 
   Декодировать значение fixed32, sfixed32 или float. Нужно передать pointer на C variable размером 4 byte.
 
-  **Форма вызова:**
+  **Форма вызова [`pb_decode_fixed32`](../../docs/core_catalog/bindings/document.lm2#L7406):**
 
   ```lm2
-  document\binary\nanopb\pb_decode_fixed32(stream := input_stream; dest := input_dest)
+  document\binary\nanopb\pb_decode_fixed32(input_stream input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1777,10 +1777,10 @@
 
   Декодируйте значение fixed64, sfixed64 или double. Вам нужно передать pointer на переменную C размером 8 bytes.
 
-  **Форма вызова:**
+  **Форма вызова [`pb_decode_fixed64`](../../docs/core_catalog/bindings/document.lm2#L7413):**
 
   ```lm2
-  document\binary\nanopb\pb_decode_fixed64(stream := input_stream; dest := input_dest)
+  document\binary\nanopb\pb_decode_fixed64(input_stream input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1793,10 +1793,10 @@
 
   function для чтения из pb_istream_t. Вы можете использовать это, если вам нужно прочитать некоторые данные пользовательского заголовка или прочитать данные в callback field.
 
-  **Форма вызова:**
+  **Форма вызова [`pb_read`](../../docs/core_catalog/bindings/document.lm2#L7455):**
 
   ```lm2
-  document\binary\nanopb\pb_read(stream := input_stream; buf := input_buf; count := input_count)
+  document\binary\nanopb\pb_read(input_stream input_buf input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1809,10 +1809,10 @@
 
   Освободите все выделенные field pointer. Если вы используете динамическое размещение, вам следует вызывать это для любого успешно декодированного сообщения, когда вы закончите с ним. Если pb_decode() возвращает ошибку, сообщение уже выпущено.
 
-  **Форма вызова:**
+  **Форма вызова [`pb_release`](../../docs/core_catalog/bindings/document.lm2#L7263):**
 
   ```lm2
-  document\binary\nanopb\pb_release(fields := input_fields; dest_struct := input_dest_struct)
+  document\binary\nanopb\pb_release(input_fields input_dest_struct)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1825,10 +1825,10 @@
 
   Пропустите данные payload field, учитывая type провода.
 
-  **Форма вызова:**
+  **Форма вызова [`pb_skip_field`](../../docs/core_catalog/bindings/document.lm2#L7393):**
 
   ```lm2
-  document\binary\nanopb\pb_skip_field(stream := input_stream; wire_type := input_wire_type)
+  document\binary\nanopb\pb_skip_field(input_stream input_wire_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

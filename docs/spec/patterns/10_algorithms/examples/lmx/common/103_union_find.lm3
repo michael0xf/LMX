@@ -15,10 +15,10 @@ UnionFind:
         @: state (int: n 0; @: pairs 0; @: parent 0; @: size 0; @: labels 0)
         state\n := n
         state\pairs := pairs
-        state\parent := FxSeqAllocate\make([]int; n)
-        state\size := AlgorithmArray\make([]int; n; (1 record))
-        state\labels := FxSeqAllocate\make([]int; n)
-        FxApply\apply(traverse; FxOne\make(state))
+        state\parent := FxSeqAllocate\make([]int, n)
+        state\size := AlgorithmArray\make([]int, n, (1 record))
+        state\labels := FxSeqAllocate\make([]int, n)
+        FxApply\apply(traverse, FxOne\make(state))
         return: state\labels
 
 DsuInitialize:
@@ -48,8 +48,8 @@ DsuJoin:
     return: int
     run:
         throws: copy(@DsuRoot\run\throws)
-        int: a DsuRoot\run(state; pair[0])
-        int: b DsuRoot\run(state; pair[1])
+        int: a DsuRoot\run(state, pair[0])
+        int: b DsuRoot\run(state, pair[1])
         if: a = b
             return: count
         if: state\size[a] < state\size[b]
@@ -64,5 +64,5 @@ DsuEmit:
     return: int
     run:
         throws: copy(@DsuRoot\run\throws)
-        state\labels[vertex] := DsuRoot\run(state; vertex)
+        state\labels[vertex] := DsuRoot\run(state vertex)
         return: state\labels[vertex]

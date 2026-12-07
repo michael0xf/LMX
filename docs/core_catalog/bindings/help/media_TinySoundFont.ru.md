@@ -4,14 +4,16 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_5afbbd2e0744d75a"></a>
 ## `tml_free`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `tml_message *` | Параметр исходного C-объявления. |
+| `f` | `@c.tml_message` | — |
 
 ```c
 TMLDEF void tml_free ( tml_message * f )
@@ -21,10 +23,10 @@ TMLDEF void tml_free ( tml_message * f )
 
 **Native result:** `TMLDEF void`.
 
-**Форма вызова:**
+**Форма вызова [`tml_free`](../audio.lm2#L584):**
 
 ```lm2
-audio\TinySoundFont\tml_free(f := input_f)
+audio\TinySoundFont\tml_free(input_f)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -37,14 +39,14 @@ audio\TinySoundFont\tml_free(f := input_f)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `first_message` | `tml_message *` | Параметр исходного C-объявления. |
-| `used_channels` | `int *` | Будет установлено количество каналов, воспроизводящих ноты. |
-| `used_programs` | `int *` | Будет установлено количество используемых различных программ. |
-| `total_notes` | `int *` | Будет установлено общее количество примечаний к сообщениям. |
-| `time_first_note` | `unsigned int *` | Будет установлено время первой заметки в сообщении. |
-| `time_length` | `unsigned int *` | Будет установлено общее время в миллисекундах. |
+| `first_message` | `@c.tml_message` | — |
+| `used_channels` | `@int` | Будет установлено количество каналов, воспроизводящих ноты. |
+| `used_programs` | `@int` | Будет установлено количество используемых различных программ. |
+| `total_notes` | `@int` | Будет установлено общее количество примечаний к сообщениям. |
+| `time_first_note` | `c.lmx_media_TinySoundFont_unsigned_int_ec4353e6cf` | Будет установлено время первой заметки в сообщении. |
+| `time_length` | `c.lmx_media_TinySoundFont_unsigned_int_ec4353e6cf` | Будет установлено общее время в миллисекундах. |
 
 ```c
 TMLDEF int tml_get_info ( tml_message * first_message , int * used_channels , int * used_programs , int * total_notes , unsigned int * time_first_note , unsigned int * time_length )
@@ -54,10 +56,10 @@ TMLDEF int tml_get_info ( tml_message * first_message , int * used_channels , in
 
 **Native result:** `TMLDEF int`.
 
-**Форма вызова:**
+**Форма вызова [`tml_get_info`](../audio.lm2#L164):**
 
 ```lm2
-audio\TinySoundFont\tml_get_info(first_message := input_first_message; used_channels := input_used_channels; used_programs := input_used_programs; total_notes := input_total_notes; time_first_note := input_time_first_note; time_length := input_time_length)
+audio\TinySoundFont\tml_get_info(input_first_message input_used_channels input_used_programs input_total_notes input_time_first_note input_time_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -70,9 +72,9 @@ audio\TinySoundFont\tml_get_info(first_message := input_first_message; used_chan
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `set_tempo_message` | `tml_message *` | Параметр исходного C-объявления. |
+| `set_tempo_message` | `@c.tml_message` | — |
 
 ```c
 TMLDEF int tml_get_tempo_value ( tml_message * set_tempo_message )
@@ -82,10 +84,10 @@ TMLDEF int tml_get_tempo_value ( tml_message * set_tempo_message )
 
 **Native result:** `TMLDEF int`.
 
-**Форма вызова:**
+**Форма вызова [`tml_get_tempo_value`](../audio.lm2#L594):**
 
 ```lm2
-audio\TinySoundFont\tml_get_tempo_value(set_tempo_message := input_set_tempo_message)
+audio\TinySoundFont\tml_get_tempo_value(input_set_tempo_message)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -98,9 +100,9 @@ audio\TinySoundFont\tml_get_tempo_value(set_tempo_message := input_set_tempo_mes
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `struct tml_stream *` | Параметр исходного C-объявления. |
+| `stream` | `c.lmx_media_TinySoundFont_struct_tml_stream_28ccfc756f` | — |
 
 ```c
 TMLDEF tml_message * tml_load ( struct tml_stream * stream )
@@ -110,10 +112,10 @@ TMLDEF tml_message * tml_load ( struct tml_stream * stream )
 
 **Native result:** `TMLDEF tml_message *`.
 
-**Форма вызова:**
+**Форма вызова [`tml_load`](../audio.lm2#L55):**
 
 ```lm2
-audio\TinySoundFont\tml_load(stream := input_stream)
+audio\TinySoundFont\tml_load(input_stream)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -126,9 +128,9 @@ audio\TinySoundFont\tml_load(stream := input_stream)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const char *` | Параметр исходного C-объявления. |
+| `filename` | `c.lmx_media_TinySoundFont_readonly_char_2f58266bc3` | — |
 
 ```c
 TMLDEF tml_message * tml_load_filename ( const char * filename )
@@ -138,10 +140,10 @@ TMLDEF tml_message * tml_load_filename ( const char * filename )
 
 **Native result:** `TMLDEF tml_message *`.
 
-**Форма вызова:**
+**Форма вызова [`tml_load_filename`](../audio.lm2#L23):**
 
 ```lm2
-audio\TinySoundFont\tml_load_filename(filename := input_filename)
+audio\TinySoundFont\tml_load_filename(input_filename)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -154,10 +156,10 @@ audio\TinySoundFont\tml_load_filename(filename := input_filename)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const void *` | Параметр исходного C-объявления. |
-| `size` | `int` | Параметр исходного C-объявления. |
+| `buffer` | `c.lmx_media_TinySoundFont_readonly_void_9ac8cb098f` | — |
+| `size` | `int` | — |
 
 ```c
 TMLDEF tml_message * tml_load_memory ( const void * buffer , int size )
@@ -167,10 +169,10 @@ TMLDEF tml_message * tml_load_memory ( const void * buffer , int size )
 
 **Native result:** `TMLDEF tml_message *`.
 
-**Форма вызова:**
+**Форма вызова [`tml_load_memory`](../audio.lm2#L130):**
 
 ```lm2
-audio\TinySoundFont\tml_load_memory(buffer := input_buffer; size := input_size)
+audio\TinySoundFont\tml_load_memory(input_buffer input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -183,9 +185,9 @@ audio\TinySoundFont\tml_load_memory(buffer := input_buffer; size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `struct tsf_stream *` | Параметр исходного C-объявления. |
+| `stream` | `c.lmx_media_TinySoundFont_struct_tsf_stream_618f15c657` | — |
 
 ```c
 TMLDEF tml_message * tml_load_tsf_stream ( struct tsf_stream * stream )
@@ -193,10 +195,10 @@ TMLDEF tml_message * tml_load_tsf_stream ( struct tsf_stream * stream )
 
 **Native result:** `TMLDEF tml_message *`.
 
-**Форма вызова:**
+**Форма вызова [`tml_load_tsf_stream`](../audio.lm2#L65):**
 
 ```lm2
-audio\TinySoundFont\tml_load_tsf_stream(stream := input_stream)
+audio\TinySoundFont\tml_load_tsf_stream(input_stream)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -211,9 +213,9 @@ audio\TinySoundFont\tml_load_tsf_stream(stream := input_stream)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `tsf *` | Параметр исходного C-объявления. |
+| `f` | `@c.tsf` | — |
 
 ```c
 TSFDEF int tsf_active_voice_count ( tsf * f )
@@ -223,10 +225,10 @@ TSFDEF int tsf_active_voice_count ( tsf * f )
 
 **Native result:** `TSFDEF int`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_active_voice_count`](../audio.lm2#L605):**
 
 ```lm2
-audio\TinySoundFont\tsf_active_voice_count(f := input_f)
+audio\TinySoundFont\tsf_active_voice_count(input_f)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -239,11 +241,11 @@ audio\TinySoundFont\tsf_active_voice_count(f := input_f)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `const tsf *` | Параметр исходного C-объявления. |
-| `bank` | `int` | Параметр исходного C-объявления. |
-| `preset_number` | `int` | Параметр исходного C-объявления. |
+| `f` | `c.lmx_media_TinySoundFont_readonly_tsf_21c1b0021f` | — |
+| `bank` | `int` | — |
+| `preset_number` | `int` | — |
 
 ```c
 TSFDEF const char * tsf_bank_get_presetname ( const tsf * f , int bank , int preset_number )
@@ -253,10 +255,10 @@ TSFDEF const char * tsf_bank_get_presetname ( const tsf * f , int bank , int pre
 
 **Native result:** `TSFDEF const char *`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_bank_get_presetname`](../audio.lm2#L117):**
 
 ```lm2
-audio\TinySoundFont\tsf_bank_get_presetname(f := input_f; bank := input_bank; preset_number := input_preset_number)
+audio\TinySoundFont\tsf_bank_get_presetname(input_f input_bank input_preset_number)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -269,12 +271,12 @@ audio\TinySoundFont\tsf_bank_get_presetname(f := input_f; bank := input_bank; pr
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `tsf *` | Параметр исходного C-объявления. |
-| `bank` | `int` | Параметр исходного C-объявления. |
-| `preset_number` | `int` | Параметр исходного C-объявления. |
-| `key` | `int` | Параметр исходного C-объявления. |
+| `f` | `@c.tsf` | — |
+| `bank` | `int` | — |
+| `preset_number` | `int` | — |
+| `key` | `int` | — |
 
 ```c
 TSFDEF int tsf_bank_note_off ( tsf * f , int bank , int preset_number , int key )
@@ -282,10 +284,10 @@ TSFDEF int tsf_bank_note_off ( tsf * f , int bank , int preset_number , int key 
 
 **Native result:** `TSFDEF int`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_bank_note_off`](../audio.lm2#L490):**
 
 ```lm2
-audio\TinySoundFont\tsf_bank_note_off(f := input_f; bank := input_bank; preset_number := input_preset_number; key := input_key)
+audio\TinySoundFont\tsf_bank_note_off(input_f input_bank input_preset_number input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -300,13 +302,13 @@ audio\TinySoundFont\tsf_bank_note_off(f := input_f; bank := input_bank; preset_n
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `tsf *` | Параметр исходного C-объявления. |
-| `bank` | `int` | Параметр исходного C-объявления. |
-| `preset_number` | `int` | Параметр исходного C-объявления. |
-| `key` | `int` | Параметр исходного C-объявления. |
-| `vel` | `float` | Параметр исходного C-объявления. |
+| `f` | `@c.tsf` | — |
+| `bank` | `int` | — |
+| `preset_number` | `int` | — |
+| `key` | `int` | — |
+| `vel` | `float` | — |
 
 ```c
 TSFDEF int tsf_bank_note_on ( tsf * f , int bank , int preset_number , int key , float vel )
@@ -314,10 +316,10 @@ TSFDEF int tsf_bank_note_on ( tsf * f , int bank , int preset_number , int key ,
 
 **Native result:** `TSFDEF int`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_bank_note_on`](../audio.lm2#L538):**
 
 ```lm2
-audio\TinySoundFont\tsf_bank_note_on(f := input_f; bank := input_bank; preset_number := input_preset_number; key := input_key; vel := input_vel)
+audio\TinySoundFont\tsf_bank_note_on(input_f input_bank input_preset_number input_key input_vel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -332,10 +334,10 @@ audio\TinySoundFont\tsf_bank_note_on(f := input_f; bank := input_bank; preset_nu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `tsf *` | Параметр исходного C-объявления. |
-| `channel` | `int` | Параметр исходного C-объявления. |
+| `f` | `@c.tsf` | — |
+| `channel` | `int` | — |
 
 ```c
 TSFDEF float tsf_channel_get_pan ( tsf * f , int channel )
@@ -343,10 +345,10 @@ TSFDEF float tsf_channel_get_pan ( tsf * f , int channel )
 
 **Native result:** `TSFDEF float`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_channel_get_pan`](../audio.lm2#L206):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_get_pan(f := input_f; channel := input_channel)
+audio\TinySoundFont\tsf_channel_get_pan(input_f input_channel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -361,10 +363,10 @@ audio\TinySoundFont\tsf_channel_get_pan(f := input_f; channel := input_channel)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `tsf *` | Параметр исходного C-объявления. |
-| `channel` | `int` | Параметр исходного C-объявления. |
+| `f` | `@c.tsf` | — |
+| `channel` | `int` | — |
 
 ```c
 TSFDEF float tsf_channel_get_pitchrange ( tsf * f , int channel )
@@ -372,10 +374,10 @@ TSFDEF float tsf_channel_get_pitchrange ( tsf * f , int channel )
 
 **Native result:** `TSFDEF float`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_channel_get_pitchrange`](../audio.lm2#L212):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_get_pitchrange(f := input_f; channel := input_channel)
+audio\TinySoundFont\tsf_channel_get_pitchrange(input_f input_channel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -390,10 +392,10 @@ audio\TinySoundFont\tsf_channel_get_pitchrange(f := input_f; channel := input_ch
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `tsf *` | Параметр исходного C-объявления. |
-| `channel` | `int` | Параметр исходного C-объявления. |
+| `f` | `@c.tsf` | — |
+| `channel` | `int` | — |
 
 ```c
 TSFDEF int tsf_channel_get_pitchwheel ( tsf * f , int channel )
@@ -401,10 +403,10 @@ TSFDEF int tsf_channel_get_pitchwheel ( tsf * f , int channel )
 
 **Native result:** `TSFDEF int`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_channel_get_pitchwheel`](../audio.lm2#L235):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_get_pitchwheel(f := input_f; channel := input_channel)
+audio\TinySoundFont\tsf_channel_get_pitchwheel(input_f input_channel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -419,10 +421,10 @@ audio\TinySoundFont\tsf_channel_get_pitchwheel(f := input_f; channel := input_ch
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `tsf *` | Параметр исходного C-объявления. |
-| `channel` | `int` | Параметр исходного C-объявления. |
+| `f` | `@c.tsf` | — |
+| `channel` | `int` | — |
 
 ```c
 TSFDEF int tsf_channel_get_preset_bank ( tsf * f , int channel )
@@ -430,10 +432,10 @@ TSFDEF int tsf_channel_get_preset_bank ( tsf * f , int channel )
 
 **Native result:** `TSFDEF int`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_channel_get_preset_bank`](../audio.lm2#L241):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_get_preset_bank(f := input_f; channel := input_channel)
+audio\TinySoundFont\tsf_channel_get_preset_bank(input_f input_channel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -448,10 +450,10 @@ audio\TinySoundFont\tsf_channel_get_preset_bank(f := input_f; channel := input_c
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `tsf *` | Параметр исходного C-объявления. |
-| `channel` | `int` | Параметр исходного C-объявления. |
+| `f` | `@c.tsf` | — |
+| `channel` | `int` | — |
 
 ```c
 TSFDEF int tsf_channel_get_preset_index ( tsf * f , int channel )
@@ -461,10 +463,10 @@ TSFDEF int tsf_channel_get_preset_index ( tsf * f , int channel )
 
 **Native result:** `TSFDEF int`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_channel_get_preset_index`](../audio.lm2#L248):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_get_preset_index(f := input_f; channel := input_channel)
+audio\TinySoundFont\tsf_channel_get_preset_index(input_f input_channel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -477,10 +479,10 @@ audio\TinySoundFont\tsf_channel_get_preset_index(f := input_f; channel := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `tsf *` | Параметр исходного C-объявления. |
-| `channel` | `int` | Параметр исходного C-объявления. |
+| `f` | `@c.tsf` | — |
+| `channel` | `int` | — |
 
 ```c
 TSFDEF int tsf_channel_get_preset_number ( tsf * f , int channel )
@@ -488,10 +490,10 @@ TSFDEF int tsf_channel_get_preset_number ( tsf * f , int channel )
 
 **Native result:** `TSFDEF int`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_channel_get_preset_number`](../audio.lm2#L254):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_get_preset_number(f := input_f; channel := input_channel)
+audio\TinySoundFont\tsf_channel_get_preset_number(input_f input_channel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -506,10 +508,10 @@ audio\TinySoundFont\tsf_channel_get_preset_number(f := input_f; channel := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `tsf *` | Параметр исходного C-объявления. |
-| `channel` | `int` | Параметр исходного C-объявления. |
+| `f` | `@c.tsf` | — |
+| `channel` | `int` | — |
 
 ```c
 TSFDEF float tsf_channel_get_tuning ( tsf * f , int channel )
@@ -517,10 +519,10 @@ TSFDEF float tsf_channel_get_tuning ( tsf * f , int channel )
 
 **Native result:** `TSFDEF float`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_channel_get_tuning`](../audio.lm2#L218):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_get_tuning(f := input_f; channel := input_channel)
+audio\TinySoundFont\tsf_channel_get_tuning(input_f input_channel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -535,10 +537,10 @@ audio\TinySoundFont\tsf_channel_get_tuning(f := input_f; channel := input_channe
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `tsf *` | Параметр исходного C-объявления. |
-| `channel` | `int` | Параметр исходного C-объявления. |
+| `f` | `@c.tsf` | — |
+| `channel` | `int` | — |
 
 ```c
 TSFDEF float tsf_channel_get_volume ( tsf * f , int channel )
@@ -546,10 +548,10 @@ TSFDEF float tsf_channel_get_volume ( tsf * f , int channel )
 
 **Native result:** `TSFDEF float`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_channel_get_volume`](../audio.lm2#L224):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_get_volume(f := input_f; channel := input_channel)
+audio\TinySoundFont\tsf_channel_get_volume(input_f input_channel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -564,12 +566,12 @@ audio\TinySoundFont\tsf_channel_get_volume(f := input_f; channel := input_channe
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `tsf *` | Параметр исходного C-объявления. |
-| `channel` | `int` | Параметр исходного C-объявления. |
-| `controller` | `int` | Параметр исходного C-объявления. |
-| `control_value` | `int` | Параметр исходного C-объявления. |
+| `f` | `@c.tsf` | — |
+| `channel` | `int` | — |
+| `controller` | `int` | — |
+| `control_value` | `int` | — |
 
 ```c
 TSFDEF int tsf_channel_midi_control ( tsf * f , int channel , int controller , int control_value )
@@ -577,10 +579,10 @@ TSFDEF int tsf_channel_midi_control ( tsf * f , int channel , int controller , i
 
 **Native result:** `TSFDEF int`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_channel_midi_control`](../audio.lm2#L520):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_midi_control(f := input_f; channel := input_channel; controller := input_controller; control_value := input_control_value)
+audio\TinySoundFont\tsf_channel_midi_control(input_f input_channel input_controller input_control_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -595,11 +597,11 @@ audio\TinySoundFont\tsf_channel_midi_control(f := input_f; channel := input_chan
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `tsf *` | Параметр исходного C-объявления. |
-| `channel` | `int` | Параметр исходного C-объявления. |
-| `key` | `int` | Параметр исходного C-объявления. |
+| `f` | `@c.tsf` | — |
+| `channel` | `int` | — |
+| `key` | `int` | — |
 
 ```c
 TSFDEF void tsf_channel_note_off ( tsf * f , int channel , int key )
@@ -607,10 +609,10 @@ TSFDEF void tsf_channel_note_off ( tsf * f , int channel , int key )
 
 **Native result:** `TSFDEF void`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_channel_note_off`](../audio.lm2#L378):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_note_off(f := input_f; channel := input_channel; key := input_key)
+audio\TinySoundFont\tsf_channel_note_off(input_f input_channel input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -625,10 +627,10 @@ audio\TinySoundFont\tsf_channel_note_off(f := input_f; channel := input_channel;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `tsf *` | Параметр исходного C-объявления. |
-| `channel` | `int` | Параметр исходного C-объявления. |
+| `f` | `@c.tsf` | — |
+| `channel` | `int` | — |
 
 ```c
 TSFDEF void tsf_channel_note_off_all ( tsf * f , int channel )
@@ -636,10 +638,10 @@ TSFDEF void tsf_channel_note_off_all ( tsf * f , int channel )
 
 **Native result:** `TSFDEF void`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_channel_note_off_all`](../audio.lm2#L265):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_note_off_all(f := input_f; channel := input_channel)
+audio\TinySoundFont\tsf_channel_note_off_all(input_f input_channel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -654,9 +656,9 @@ audio\TinySoundFont\tsf_channel_note_off_all(f := input_f; channel := input_chan
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `tsf *` | Параметр исходного C-объявления. |
+| `f` | `@c.tsf` | — |
 | `channel` | `int` | номер канала |
 | `key` | `int` | обратите внимание, что значение между 0 и 127 (60  находится в середине C) |
 | `vel` | `float` | скорость как float между 0.0 (равна отметке) и 1.0 (полная) |
@@ -669,10 +671,10 @@ TSFDEF int tsf_channel_note_on ( tsf * f , int channel , int key , float vel )
 
 **Native result:** `TSFDEF int`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_channel_note_on`](../audio.lm2#L456):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_note_on(f := input_f; channel := input_channel; key := input_key; vel := input_vel)
+audio\TinySoundFont\tsf_channel_note_on(input_f input_channel input_key input_vel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -685,11 +687,11 @@ audio\TinySoundFont\tsf_channel_note_on(f := input_f; channel := input_channel; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `tsf *` | Параметр исходного C-объявления. |
-| `channel` | `int` | Параметр исходного C-объявления. |
-| `bank` | `int` | Параметр исходного C-объявления. |
+| `f` | `@c.tsf` | — |
+| `channel` | `int` | — |
+| `bank` | `int` | — |
 
 ```c
 TSFDEF int tsf_channel_set_bank ( tsf * f , int channel , int bank )
@@ -697,10 +699,10 @@ TSFDEF int tsf_channel_set_bank ( tsf * f , int channel , int bank )
 
 **Native result:** `TSFDEF int`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_channel_set_bank`](../audio.lm2#L352):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_set_bank(f := input_f; channel := input_channel; bank := input_bank)
+audio\TinySoundFont\tsf_channel_set_bank(input_f input_channel input_bank)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -715,12 +717,12 @@ audio\TinySoundFont\tsf_channel_set_bank(f := input_f; channel := input_channel;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `tsf *` | Параметр исходного C-объявления. |
-| `channel` | `int` | Параметр исходного C-объявления. |
-| `bank` | `int` | Параметр исходного C-объявления. |
-| `preset_number` | `int` | Параметр исходного C-объявления. |
+| `f` | `@c.tsf` | — |
+| `channel` | `int` | — |
+| `bank` | `int` | — |
+| `preset_number` | `int` | — |
 
 ```c
 TSFDEF int tsf_channel_set_bank_preset ( tsf * f , int channel , int bank , int preset_number )
@@ -728,10 +730,10 @@ TSFDEF int tsf_channel_set_bank_preset ( tsf * f , int channel , int bank , int 
 
 **Native result:** `TSFDEF int`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_channel_set_bank_preset`](../audio.lm2#L505):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_set_bank_preset(f := input_f; channel := input_channel; bank := input_bank; preset_number := input_preset_number)
+audio\TinySoundFont\tsf_channel_set_bank_preset(input_f input_channel input_bank input_preset_number)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -746,11 +748,11 @@ audio\TinySoundFont\tsf_channel_set_bank_preset(f := input_f; channel := input_c
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `tsf *` | Параметр исходного C-объявления. |
-| `channel` | `int` | Параметр исходного C-объявления. |
-| `pan` | `float` | Параметр исходного C-объявления. |
+| `f` | `@c.tsf` | — |
+| `channel` | `int` | — |
+| `pan` | `float` | — |
 
 ```c
 TSFDEF int tsf_channel_set_pan ( tsf * f , int channel , float pan )
@@ -758,10 +760,10 @@ TSFDEF int tsf_channel_set_pan ( tsf * f , int channel , float pan )
 
 **Native result:** `TSFDEF int`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_channel_set_pan`](../audio.lm2#L299):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_set_pan(f := input_f; channel := input_channel; pan := input_pan)
+audio\TinySoundFont\tsf_channel_set_pan(input_f input_channel input_pan)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -776,11 +778,11 @@ audio\TinySoundFont\tsf_channel_set_pan(f := input_f; channel := input_channel; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `tsf *` | Параметр исходного C-объявления. |
-| `channel` | `int` | Параметр исходного C-объявления. |
-| `pitch_range` | `float` | Параметр исходного C-объявления. |
+| `f` | `@c.tsf` | — |
+| `channel` | `int` | — |
+| `pitch_range` | `float` | — |
 
 ```c
 TSFDEF int tsf_channel_set_pitchrange ( tsf * f , int channel , float pitch_range )
@@ -788,10 +790,10 @@ TSFDEF int tsf_channel_set_pitchrange ( tsf * f , int channel , float pitch_rang
 
 **Native result:** `TSFDEF int`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_channel_set_pitchrange`](../audio.lm2#L312):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_set_pitchrange(f := input_f; channel := input_channel; pitch_range := input_pitch_range)
+audio\TinySoundFont\tsf_channel_set_pitchrange(input_f input_channel input_pitch_range)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -806,11 +808,11 @@ audio\TinySoundFont\tsf_channel_set_pitchrange(f := input_f; channel := input_ch
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `tsf *` | Параметр исходного C-объявления. |
-| `channel` | `int` | Параметр исходного C-объявления. |
-| `pitch_wheel` | `int` | Параметр исходного C-объявления. |
+| `f` | `@c.tsf` | — |
+| `channel` | `int` | — |
+| `pitch_wheel` | `int` | — |
 
 ```c
 TSFDEF int tsf_channel_set_pitchwheel ( tsf * f , int channel , int pitch_wheel )
@@ -818,10 +820,10 @@ TSFDEF int tsf_channel_set_pitchwheel ( tsf * f , int channel , int pitch_wheel 
 
 **Native result:** `TSFDEF int`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_channel_set_pitchwheel`](../audio.lm2#L391):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_set_pitchwheel(f := input_f; channel := input_channel; pitch_wheel := input_pitch_wheel)
+audio\TinySoundFont\tsf_channel_set_pitchwheel(input_f input_channel input_pitch_wheel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -836,9 +838,9 @@ audio\TinySoundFont\tsf_channel_set_pitchwheel(f := input_f; channel := input_ch
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `tsf *` | Параметр исходного C-объявления. |
+| `f` | `@c.tsf` | — |
 | `channel` | `int` | номер канала |
 | `preset_index` | `int` | index предустановки >= 0 и < tsf_get_presetcount() |
 
@@ -850,10 +852,10 @@ function канала более высокого уровня, настройк
 
 **Native result:** `TSFDEF int`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_channel_set_presetindex`](../audio.lm2#L408):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_set_presetindex(f := input_f; channel := input_channel; preset_index := input_preset_index)
+audio\TinySoundFont\tsf_channel_set_presetindex(input_f input_channel input_preset_index)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -866,12 +868,12 @@ audio\TinySoundFont\tsf_channel_set_presetindex(f := input_f; channel := input_c
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `tsf *` | Параметр исходного C-объявления. |
-| `channel` | `int` | Параметр исходного C-объявления. |
-| `preset_number` | `int` | Параметр исходного C-объявления. |
-| `CPP_DEFAULT0` | `int flag_mididrums` | Параметр исходного C-объявления. |
+| `f` | `@c.tsf` | — |
+| `channel` | `int` | — |
+| `preset_number` | `int` | — |
+| `CPP_DEFAULT0` | `c.lmx_media_TinySoundFont_int_flag_mididrums_d967a8c1f2` | — |
 
 ```c
 TSFDEF int tsf_channel_set_presetnumber ( tsf * f , int channel , int preset_number , int flag_mididrums CPP_DEFAULT0 )
@@ -879,10 +881,10 @@ TSFDEF int tsf_channel_set_presetnumber ( tsf * f , int channel , int preset_num
 
 **Native result:** `TSFDEF int`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_channel_set_presetnumber`](../audio.lm2#L438):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_set_presetnumber(f := input_f; channel := input_channel; preset_number := input_preset_number; CPP_DEFAULT0 := input_CPP_DEFAULT0)
+audio\TinySoundFont\tsf_channel_set_presetnumber(input_f input_channel input_preset_number input_CPP_DEFAULT0)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -897,11 +899,11 @@ audio\TinySoundFont\tsf_channel_set_presetnumber(f := input_f; channel := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `tsf *` | Параметр исходного C-объявления. |
-| `channel` | `int` | Параметр исходного C-объявления. |
-| `flag_sustain` | `int` | Параметр исходного C-объявления. |
+| `f` | `@c.tsf` | — |
+| `channel` | `int` | — |
+| `flag_sustain` | `int` | — |
 
 ```c
 TSFDEF int tsf_channel_set_sustain ( tsf * f , int channel , int flag_sustain )
@@ -909,10 +911,10 @@ TSFDEF int tsf_channel_set_sustain ( tsf * f , int channel , int flag_sustain )
 
 **Native result:** `TSFDEF int`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_channel_set_sustain`](../audio.lm2#L365):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_set_sustain(f := input_f; channel := input_channel; flag_sustain := input_flag_sustain)
+audio\TinySoundFont\tsf_channel_set_sustain(input_f input_channel input_flag_sustain)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -927,11 +929,11 @@ audio\TinySoundFont\tsf_channel_set_sustain(f := input_f; channel := input_chann
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `tsf *` | Параметр исходного C-объявления. |
-| `channel` | `int` | Параметр исходного C-объявления. |
-| `tuning` | `float` | Параметр исходного C-объявления. |
+| `f` | `@c.tsf` | — |
+| `channel` | `int` | — |
+| `tuning` | `float` | — |
 
 ```c
 TSFDEF int tsf_channel_set_tuning ( tsf * f , int channel , float tuning )
@@ -939,10 +941,10 @@ TSFDEF int tsf_channel_set_tuning ( tsf * f , int channel , float tuning )
 
 **Native result:** `TSFDEF int`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_channel_set_tuning`](../audio.lm2#L325):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_set_tuning(f := input_f; channel := input_channel; tuning := input_tuning)
+audio\TinySoundFont\tsf_channel_set_tuning(input_f input_channel input_tuning)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -957,11 +959,11 @@ audio\TinySoundFont\tsf_channel_set_tuning(f := input_f; channel := input_channe
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `tsf *` | Параметр исходного C-объявления. |
-| `channel` | `int` | Параметр исходного C-объявления. |
-| `volume` | `float` | Параметр исходного C-объявления. |
+| `f` | `@c.tsf` | — |
+| `channel` | `int` | — |
+| `volume` | `float` | — |
 
 ```c
 TSFDEF int tsf_channel_set_volume ( tsf * f , int channel , float volume )
@@ -969,10 +971,10 @@ TSFDEF int tsf_channel_set_volume ( tsf * f , int channel , float volume )
 
 **Native result:** `TSFDEF int`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_channel_set_volume`](../audio.lm2#L338):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_set_volume(f := input_f; channel := input_channel; volume := input_volume)
+audio\TinySoundFont\tsf_channel_set_volume(input_f input_channel input_volume)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -987,10 +989,10 @@ audio\TinySoundFont\tsf_channel_set_volume(f := input_f; channel := input_channe
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `tsf *` | Параметр исходного C-объявления. |
-| `channel` | `int` | Параметр исходного C-объявления. |
+| `f` | `@c.tsf` | — |
+| `channel` | `int` | — |
 
 ```c
 TSFDEF void tsf_channel_sounds_off_all ( tsf * f , int channel )
@@ -998,10 +1000,10 @@ TSFDEF void tsf_channel_sounds_off_all ( tsf * f , int channel )
 
 **Native result:** `TSFDEF void`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_channel_sounds_off_all`](../audio.lm2#L271):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_sounds_off_all(f := input_f; channel := input_channel)
+audio\TinySoundFont\tsf_channel_sounds_off_all(input_f input_channel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1016,9 +1018,9 @@ audio\TinySoundFont\tsf_channel_sounds_off_all(f := input_f; channel := input_ch
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `tsf *` | Параметр исходного C-объявления. |
+| `f` | `@c.tsf` | — |
 
 ```c
 TSFDEF void tsf_close ( tsf * f )
@@ -1028,10 +1030,10 @@ TSFDEF void tsf_close ( tsf * f )
 
 **Native result:** `TSFDEF void`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_close`](../audio.lm2#L627):**
 
 ```lm2
-audio\TinySoundFont\tsf_close(f := input_f)
+audio\TinySoundFont\tsf_close(input_f)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1044,9 +1046,9 @@ audio\TinySoundFont\tsf_close(f := input_f)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `tsf *` | Параметр исходного C-объявления. |
+| `f` | `@c.tsf` | — |
 
 ```c
 TSFDEF tsf * tsf_copy ( tsf * f )
@@ -1056,10 +1058,10 @@ TSFDEF tsf * tsf_copy ( tsf * f )
 
 **Native result:** `TSFDEF tsf *`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_copy`](../audio.lm2#L617):**
 
 ```lm2
-audio\TinySoundFont\tsf_copy(f := input_f)
+audio\TinySoundFont\tsf_copy(input_f)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1072,9 +1074,9 @@ audio\TinySoundFont\tsf_copy(f := input_f)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `const tsf *` | Параметр исходного C-объявления. |
+| `f` | `c.lmx_media_TinySoundFont_readonly_tsf_21c1b0021f` | — |
 
 ```c
 TSFDEF int tsf_get_presetcount ( const tsf * f )
@@ -1084,10 +1086,10 @@ TSFDEF int tsf_get_presetcount ( const tsf * f )
 
 **Native result:** `TSFDEF int`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_get_presetcount`](../audio.lm2#L44):**
 
 ```lm2
-audio\TinySoundFont\tsf_get_presetcount(f := input_f)
+audio\TinySoundFont\tsf_get_presetcount(input_f)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1100,11 +1102,11 @@ audio\TinySoundFont\tsf_get_presetcount(f := input_f)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `const tsf *` | Параметр исходного C-объявления. |
-| `bank` | `int` | Параметр исходного C-объявления. |
-| `preset_number` | `int` | Параметр исходного C-объявления. |
+| `f` | `c.lmx_media_TinySoundFont_readonly_tsf_21c1b0021f` | — |
+| `bank` | `int` | — |
+| `preset_number` | `int` | — |
 
 ```c
 TSFDEF int tsf_get_presetindex ( const tsf * f , int bank , int preset_number )
@@ -1114,10 +1116,10 @@ TSFDEF int tsf_get_presetindex ( const tsf * f , int bank , int preset_number )
 
 **Native result:** `TSFDEF int`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_get_presetindex`](../audio.lm2#L103):**
 
 ```lm2
-audio\TinySoundFont\tsf_get_presetindex(f := input_f; bank := input_bank; preset_number := input_preset_number)
+audio\TinySoundFont\tsf_get_presetindex(input_f input_bank input_preset_number)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1130,10 +1132,10 @@ audio\TinySoundFont\tsf_get_presetindex(f := input_f; bank := input_bank; preset
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `const tsf *` | Параметр исходного C-объявления. |
-| `preset_index` | `int` | Параметр исходного C-объявления. |
+| `f` | `c.lmx_media_TinySoundFont_readonly_tsf_21c1b0021f` | — |
+| `preset_index` | `int` | — |
 
 ```c
 TSFDEF const char * tsf_get_presetname ( const tsf * f , int preset_index )
@@ -1143,10 +1145,10 @@ TSFDEF const char * tsf_get_presetname ( const tsf * f , int preset_index )
 
 **Native result:** `TSFDEF const char *`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_get_presetname`](../audio.lm2#L88):**
 
 ```lm2
-audio\TinySoundFont\tsf_get_presetname(f := input_f; preset_index := input_preset_index)
+audio\TinySoundFont\tsf_get_presetname(input_f input_preset_index)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1159,9 +1161,9 @@ audio\TinySoundFont\tsf_get_presetname(f := input_f; preset_index := input_prese
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `struct tsf_stream *` | Параметр исходного C-объявления. |
+| `stream` | `c.lmx_media_TinySoundFont_struct_tsf_stream_618f15c657` | — |
 
 ```c
 TSFDEF tsf * tsf_load ( struct tsf_stream * stream )
@@ -1171,10 +1173,10 @@ TSFDEF tsf * tsf_load ( struct tsf_stream * stream )
 
 **Native result:** `TSFDEF tsf *`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_load`](../audio.lm2#L75):**
 
 ```lm2
-audio\TinySoundFont\tsf_load(stream := input_stream)
+audio\TinySoundFont\tsf_load(input_stream)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1187,9 +1189,9 @@ audio\TinySoundFont\tsf_load(stream := input_stream)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const char *` | Параметр исходного C-объявления. |
+| `filename` | `c.lmx_media_TinySoundFont_readonly_char_2f58266bc3` | — |
 
 ```c
 TSFDEF tsf * tsf_load_filename ( const char * filename )
@@ -1199,10 +1201,10 @@ TSFDEF tsf * tsf_load_filename ( const char * filename )
 
 **Native result:** `TSFDEF tsf *`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_load_filename`](../audio.lm2#L33):**
 
 ```lm2
-audio\TinySoundFont\tsf_load_filename(filename := input_filename)
+audio\TinySoundFont\tsf_load_filename(input_filename)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1215,10 +1217,10 @@ audio\TinySoundFont\tsf_load_filename(filename := input_filename)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const void *` | Параметр исходного C-объявления. |
-| `size` | `int` | Параметр исходного C-объявления. |
+| `buffer` | `c.lmx_media_TinySoundFont_readonly_void_9ac8cb098f` | — |
+| `size` | `int` | — |
 
 ```c
 TSFDEF tsf * tsf_load_memory ( const void * buffer , int size )
@@ -1228,10 +1230,10 @@ TSFDEF tsf * tsf_load_memory ( const void * buffer , int size )
 
 **Native result:** `TSFDEF tsf *`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_load_memory`](../audio.lm2#L142):**
 
 ```lm2
-audio\TinySoundFont\tsf_load_memory(buffer := input_buffer; size := input_size)
+audio\TinySoundFont\tsf_load_memory(input_buffer input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1244,11 +1246,11 @@ audio\TinySoundFont\tsf_load_memory(buffer := input_buffer; size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `tsf *` | Параметр исходного C-объявления. |
-| `preset_index` | `int` | Параметр исходного C-объявления. |
-| `key` | `int` | Параметр исходного C-объявления. |
+| `f` | `@c.tsf` | — |
+| `preset_index` | `int` | — |
+| `key` | `int` | — |
 
 ```c
 TSFDEF void tsf_note_off ( tsf * f , int preset_index , int key )
@@ -1258,10 +1260,10 @@ TSFDEF void tsf_note_off ( tsf * f , int preset_index , int key )
 
 **Native result:** `TSFDEF void`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_note_off`](../audio.lm2#L422):**
 
 ```lm2
-audio\TinySoundFont\tsf_note_off(f := input_f; preset_index := input_preset_index; key := input_key)
+audio\TinySoundFont\tsf_note_off(input_f input_preset_index input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1274,9 +1276,9 @@ audio\TinySoundFont\tsf_note_off(f := input_f; preset_index := input_preset_inde
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `tsf *` | Параметр исходного C-объявления. |
+| `f` | `@c.tsf` | — |
 
 ```c
 TSFDEF void tsf_note_off_all ( tsf * f )
@@ -1286,10 +1288,10 @@ TSFDEF void tsf_note_off_all ( tsf * f )
 
 **Native result:** `TSFDEF void`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_note_off_all`](../audio.lm2#L633):**
 
 ```lm2
-audio\TinySoundFont\tsf_note_off_all(f := input_f)
+audio\TinySoundFont\tsf_note_off_all(input_f)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1302,9 +1304,9 @@ audio\TinySoundFont\tsf_note_off_all(f := input_f)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `tsf *` | Параметр исходного C-объявления. |
+| `f` | `@c.tsf` | — |
 | `preset_index` | `int` | index предустановки >= 0 и < tsf_get_presetcount() |
 | `key` | `int` | обратите внимание, что значение между 0 и 127 (60  находится в середине C) |
 | `vel` | `float` | скорость как float между 0.0 (равна отметке) и 1.0 (полная) |
@@ -1317,10 +1319,10 @@ TSFDEF int tsf_note_on ( tsf * f , int preset_index , int key , float vel )
 
 **Native result:** `TSFDEF int`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_note_on`](../audio.lm2#L474):**
 
 ```lm2
-audio\TinySoundFont\tsf_note_on(f := input_f; preset_index := input_preset_index; key := input_key; vel := input_vel)
+audio\TinySoundFont\tsf_note_on(input_f input_preset_index input_key input_vel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1333,12 +1335,12 @@ audio\TinySoundFont\tsf_note_on(f := input_f; preset_index := input_preset_index
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `tsf *` | Параметр исходного C-объявления. |
-| `buffer` | `float *` | Параметр исходного C-объявления. |
-| `samples` | `int` | Параметр исходного C-объявления. |
-| `CPP_DEFAULT0` | `int flag_mixing` | Параметр исходного C-объявления. |
+| `f` | `@c.tsf` | — |
+| `buffer` | `@float` | — |
+| `samples` | `int` | — |
+| `CPP_DEFAULT0` | `c.lmx_media_TinySoundFont_int_flag_mixing_f8d8997570` | — |
 
 ```c
 TSFDEF void tsf_render_float ( tsf * f , float * buffer , int samples , int flag_mixing CPP_DEFAULT0 )
@@ -1346,10 +1348,10 @@ TSFDEF void tsf_render_float ( tsf * f , float * buffer , int samples , int flag
 
 **Native result:** `TSFDEF void`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_render_float`](../audio.lm2#L573):**
 
 ```lm2
-audio\TinySoundFont\tsf_render_float(f := input_f; buffer := input_buffer; samples := input_samples; CPP_DEFAULT0 := input_CPP_DEFAULT0)
+audio\TinySoundFont\tsf_render_float(input_f input_buffer input_samples input_CPP_DEFAULT0)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1364,12 +1366,12 @@ audio\TinySoundFont\tsf_render_float(f := input_f; buffer := input_buffer; sampl
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `tsf *` | Параметр исходного C-объявления. |
-| `buffer` | `short *` | целевой buffer выборок размера * output_channels * sizeof(type) |
+| `f` | `@c.tsf` | — |
+| `buffer` | `@c.short` | целевой buffer выборок размера * output_channels * sizeof(type) |
 | `samples` | `int` | количество образцов для рендеринга |
-| `CPP_DEFAULT0` | `int flag_mixing` | Параметр исходного C-объявления. |
+| `CPP_DEFAULT0` | `c.lmx_media_TinySoundFont_int_flag_mixing_f8d8997570` | — |
 
 ```c
 TSFDEF void tsf_render_short ( tsf * f , short * buffer , int samples , int flag_mixing CPP_DEFAULT0 )
@@ -1379,10 +1381,10 @@ TSFDEF void tsf_render_short ( tsf * f , short * buffer , int samples , int flag
 
 **Native result:** `TSFDEF void`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_render_short`](../audio.lm2#L557):**
 
 ```lm2
-audio\TinySoundFont\tsf_render_short(f := input_f; buffer := input_buffer; samples := input_samples; CPP_DEFAULT0 := input_CPP_DEFAULT0)
+audio\TinySoundFont\tsf_render_short(input_f input_buffer input_samples input_CPP_DEFAULT0)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1395,9 +1397,9 @@ audio\TinySoundFont\tsf_render_short(f := input_f; buffer := input_buffer; sampl
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `tsf *` | Параметр исходного C-объявления. |
+| `f` | `@c.tsf` | — |
 
 ```c
 TSFDEF void tsf_reset ( tsf * f )
@@ -1407,10 +1409,10 @@ TSFDEF void tsf_reset ( tsf * f )
 
 **Native result:** `TSFDEF void`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_reset`](../audio.lm2#L639):**
 
 ```lm2
-audio\TinySoundFont\tsf_reset(f := input_f)
+audio\TinySoundFont\tsf_reset(input_f)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1423,9 +1425,9 @@ audio\TinySoundFont\tsf_reset(f := input_f)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `tsf *` | Параметр исходного C-объявления. |
+| `f` | `@c.tsf` | — |
 | `max_voices` | `int` | максимальное число для предварительного выделения и установки ограничения на |
 
 ```c
@@ -1436,10 +1438,10 @@ TSFDEF int tsf_set_max_voices ( tsf * f , int max_voices )
 
 **Native result:** `TSFDEF int`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_set_max_voices`](../audio.lm2#L285):**
 
 ```lm2
-audio\TinySoundFont\tsf_set_max_voices(f := input_f; max_voices := input_max_voices)
+audio\TinySoundFont\tsf_set_max_voices(input_f input_max_voices)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1452,12 +1454,12 @@ audio\TinySoundFont\tsf_set_max_voices(f := input_f; max_voices := input_max_voi
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `tsf *` | Параметр исходного C-объявления. |
-| `outputmode` | `enum TSFOutputMode` | моно или стерео и как упорядочиваются данные стереоканала |
+| `f` | `@c.tsf` | — |
+| `outputmode` | `c.lmx_media_TinySoundFont_enum_TSFOutputMode_cac129003d` | моно или стерео и как упорядочиваются данные стереоканала |
 | `samplerate` | `int` | количество выборок в секунду (выходная частота) |
-| `CPP_DEFAULT0` | `float global_gain_db` | Параметр исходного C-объявления. |
+| `CPP_DEFAULT0` | `c.lmx_media_TinySoundFont_float_global_gain_db_6f0d0ad842` | — |
 
 ```c
 TSFDEF void tsf_set_output ( tsf * f , enum TSFOutputMode outputmode , int samplerate , float global_gain_db CPP_DEFAULT0 )
@@ -1481,10 +1483,10 @@ TSFDEF void tsf_set_output ( tsf * f , enum TSFOutputMode outputmode , int sampl
 
 **Native result:** `TSFDEF void`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_set_output`](../audio.lm2#L181):**
 
 ```lm2
-audio\TinySoundFont\tsf_set_output(f := input_f; outputmode := input_outputmode; samplerate := input_samplerate; CPP_DEFAULT0 := input_CPP_DEFAULT0)
+audio\TinySoundFont\tsf_set_output(input_f input_outputmode input_samplerate input_CPP_DEFAULT0)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1497,9 +1499,9 @@ audio\TinySoundFont\tsf_set_output(f := input_f; outputmode := input_outputmode;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `tsf *` | Параметр исходного C-объявления. |
+| `f` | `@c.tsf` | — |
 | `global_gain` | `float` | желаемый объем, где 1.0 равен 100% |
 
 ```c
@@ -1510,10 +1512,10 @@ TSFDEF void tsf_set_volume ( tsf * f , float global_gain )
 
 **Native result:** `TSFDEF void`.
 
-**Форма вызова:**
+**Форма вызова [`tsf_set_volume`](../audio.lm2#L194):**
 
 ```lm2
-audio\TinySoundFont\tsf_set_volume(f := input_f; global_gain := input_global_gain)
+audio\TinySoundFont\tsf_set_volume(input_f input_global_gain)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

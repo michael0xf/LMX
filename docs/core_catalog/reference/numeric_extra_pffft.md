@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/numeric_extra_pffft.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [math\transform](../bindings/math.lm2#L37607).
+Адаптеры: [math\transform](../bindings/math.lm2#L37653).
 
 Версия: `snapshot bffd965c3b07`.
 Записей: **46**; кандидатов вызова: **46**; scalar prototypes: **3**.

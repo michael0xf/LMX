@@ -93,7 +93,7 @@ LanguageFormRoles:
         []char: status "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0016:
         []char: forms "`required`, `dynamic`"
-        []char: contract "Проверка инициализации и разрешение динамического связывания на принимающем объявлении; сохранить DATA/CODE-контекст. `dynamic: x` — полное объявление с вычисляемым типом, в DATA — позиция аргумента; отдельной нединамической формы такого объявления нет. У источника модификатор не требуется для чтения/заполнения; непосредственную динамическую запись в его место разрешает исходный dynamic вместе с обычными правилами лексической записи."
+        []char: contract "Требование явного actual при каждом вызове и разрешение динамического связывания на принимающем объявлении; сохранить DATA/CODE-контекст. `dynamic: x` — полное объявление с вычисляемым типом, в DATA — позиция аргумента; отдельной нединамической формы такого объявления нет. У источника модификатор не требуется для чтения/заполнения; непосредственную динамическую запись в его место разрешает исходный dynamic вместе с обычными правилами лексической записи."
         []char: source "docs/spec/OPERATION_FORMS.md"
         int: sourceLine 180
         []char: status "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
@@ -123,7 +123,7 @@ LanguageFormRoles:
         []char: status "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0021:
         []char: forms "`call`, `C(args)`, `C: args`"
-        []char: contract "Один resolver, W/E, actual mapping; настоящий `parent(C)`."
+        []char: contract "Один resolver и заполнение известного DATA единым массивом actual; настоящий parent(C), без W/E."
         []char: source "docs/spec/OPERATION_FORMS.md"
         int: sourceLine 185
         []char: status "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
@@ -164,7 +164,7 @@ LanguageFormRoles:
         int: sourceLine 191
         []char: status "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0028:
-        []char: forms "`sys\\changeParent`, `sys\\moveStruct`"
+        []char: forms "`sys\\changeParent`, `moveField`"
         []char: contract "Настоящая Structure по её адресу: меняются поле `parent` заголовка и элементы владельцев. Без копии; имя и native остаются при адресе."
         []char: source "docs/spec/OPERATION_FORMS.md"
         int: sourceLine 192

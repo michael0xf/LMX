@@ -30,10 +30,10 @@
 
   Записывает карту в бэкэнд.
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_map`](../../docs/core_catalog/bindings/document.lm2#L1428):**
 
   ```lm2
-  document\binary\cmp\cmp_write_map(ctx := input_ctx; size := input_size)
+  document\binary\cmp\cmp_write_map(input_ctx input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -44,10 +44,10 @@
 
 - [`document\binary\cmp_write_map16`](../../docs/core_catalog/bindings/document.lm2#L1371)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_map16`](../../docs/core_catalog/bindings/document.lm2#L1371):**
 
   ```lm2
-  document\binary\cmp\cmp_write_map16(ctx := input_ctx; size := input_size)
+  document\binary\cmp\cmp_write_map16(input_ctx input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -58,10 +58,10 @@
 
 - [`document\binary\cmp_write_map32`](../../docs/core_catalog/bindings/document.lm2#L1434)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_map32`](../../docs/core_catalog/bindings/document.lm2#L1434):**
 
   ```lm2
-  document\binary\cmp\cmp_write_map32(ctx := input_ctx; size := input_size)
+  document\binary\cmp\cmp_write_map32(input_ctx input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -74,10 +74,10 @@
 
   Завершает запись array.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_finish_array`](../../docs/core_catalog/bindings/document.lm2#L6524):**
 
   ```lm2
-  document\binary\mpack\mpack_finish_array(writer := input_writer)
+  document\binary\mpack\mpack_finish_array(input_writer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -90,10 +90,10 @@
 
   Заканчивает писать карту.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_finish_map`](../../docs/core_catalog/bindings/document.lm2#L6542):**
 
   ```lm2
-  document\binary\mpack\mpack_finish_map(writer := input_writer)
+  document\binary\mpack\mpack_finish_map(input_writer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -106,10 +106,10 @@
 
   Открывает array.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_start_array`](../../docs/core_catalog/bindings/document.lm2#L5619):**
 
   ```lm2
-  document\binary\mpack\mpack_start_array(writer := input_writer; count := input_count)
+  document\binary\mpack\mpack_start_array(input_writer input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -122,10 +122,10 @@
 
   Открывает карту.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_start_map`](../../docs/core_catalog/bindings/document.lm2#L5634):**
 
   ```lm2
-  document\binary\mpack\mpack_start_map(writer := input_writer; count := input_count)
+  document\binary\mpack\mpack_start_map(input_writer input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -144,10 +144,10 @@
 
 - [`document\binary\cmp_write_float`](../../docs/core_catalog/bindings/document.lm2#L1584)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_float`](../../docs/core_catalog/bindings/document.lm2#L1584):**
 
   ```lm2
-  document\binary\cmp\cmp_write_float(ctx := input_ctx; f := input_f)
+  document\binary\cmp\cmp_write_float(input_ctx input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -160,10 +160,10 @@
 
   Записывает integer со знаком в серверную часть
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_integer`](../../docs/core_catalog/bindings/document.lm2#L945):**
 
   ```lm2
-  document\binary\cmp\cmp_write_integer(ctx := input_ctx; d := input_d)
+  document\binary\cmp\cmp_write_integer(input_ctx input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -174,10 +174,10 @@
 
 - [`document\binary\cmp_write_s16`](../../docs/core_catalog/bindings/document.lm2#L920)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_s16`](../../docs/core_catalog/bindings/document.lm2#L920):**
 
   ```lm2
-  document\binary\cmp\cmp_write_s16(ctx := input_ctx; s := input_s)
+  document\binary\cmp\cmp_write_s16(input_ctx input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -188,10 +188,10 @@
 
 - [`document\binary\cmp_write_s32`](../../docs/core_catalog/bindings/document.lm2#L932)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_s32`](../../docs/core_catalog/bindings/document.lm2#L932):**
 
   ```lm2
-  document\binary\cmp\cmp_write_s32(ctx := input_ctx; i := input_i)
+  document\binary\cmp\cmp_write_s32(input_ctx input_i)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -202,10 +202,10 @@
 
 - [`document\binary\cmp_write_s64`](../../docs/core_catalog/bindings/document.lm2#L956)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_s64`](../../docs/core_catalog/bindings/document.lm2#L956):**
 
   ```lm2
-  document\binary\cmp\cmp_write_s64(ctx := input_ctx; l := input_l)
+  document\binary\cmp\cmp_write_s64(input_ctx input_l)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -216,10 +216,10 @@
 
 - [`document\binary\cmp_write_s8`](../../docs/core_catalog/bindings/document.lm2#L974)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_s8`](../../docs/core_catalog/bindings/document.lm2#L974):**
 
   ```lm2
-  document\binary\cmp\cmp_write_s8(ctx := input_ctx; c := input_c)
+  document\binary\cmp\cmp_write_s8(input_ctx input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -230,10 +230,10 @@
 
 - [`document\binary\cmp_write_u16`](../../docs/core_catalog/bindings/document.lm2#L1348)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_u16`](../../docs/core_catalog/bindings/document.lm2#L1348):**
 
   ```lm2
-  document\binary\cmp\cmp_write_u16(ctx := input_ctx; s := input_s)
+  document\binary\cmp\cmp_write_u16(input_ctx input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -244,10 +244,10 @@
 
 - [`document\binary\cmp_write_u32`](../../docs/core_catalog/bindings/document.lm2#L1389)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_u32`](../../docs/core_catalog/bindings/document.lm2#L1389):**
 
   ```lm2
-  document\binary\cmp\cmp_write_u32(ctx := input_ctx; i := input_i)
+  document\binary\cmp\cmp_write_u32(input_ctx input_i)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -258,10 +258,10 @@
 
 - [`document\binary\cmp_write_u64`](../../docs/core_catalog/bindings/document.lm2#L1469)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_u64`](../../docs/core_catalog/bindings/document.lm2#L1469):**
 
   ```lm2
-  document\binary\cmp\cmp_write_u64(ctx := input_ctx; l := input_l)
+  document\binary\cmp\cmp_write_u64(input_ctx input_l)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -272,10 +272,10 @@
 
 - [`document\binary\cmp_write_u8`](../../docs/core_catalog/bindings/document.lm2#L1512)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_u8`](../../docs/core_catalog/bindings/document.lm2#L1512):**
 
   ```lm2
-  document\binary\cmp\cmp_write_u8(ctx := input_ctx; c := input_c)
+  document\binary\cmp\cmp_write_u8(input_ctx input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -288,10 +288,10 @@
 
   Записывает unsigned значение char на серверную часть как boolean значение. Это полезно, если вы используете в своем приложении другой boolean type.
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_u8_as_bool`](../../docs/core_catalog/bindings/document.lm2#L1495):**
 
   ```lm2
-  document\binary\cmp\cmp_write_u8_as_bool(ctx := input_ctx; b := input_b)
+  document\binary\cmp\cmp_write_u8_as_bool(input_ctx input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -304,10 +304,10 @@
 
   Записывает integer без знака на серверную часть
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_uinteger`](../../docs/core_catalog/bindings/document.lm2#L1481):**
 
   ```lm2
-  document\binary\cmp\cmp_write_uinteger(ctx := input_ctx; u := input_u)
+  document\binary\cmp\cmp_write_uinteger(input_ctx input_u)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -318,10 +318,10 @@
 
 - [`document\binary\mpack_print_append`](../../docs/core_catalog/bindings/document.lm2#L3770)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_print_append`](../../docs/core_catalog/bindings/document.lm2#L3770):**
 
   ```lm2
-  document\binary\mpack\mpack_print_append(print := input_print; data := input_data; count := input_count)
+  document\binary\mpack\mpack_print_append(input_print input_data input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -332,10 +332,10 @@
 
 - [`document\binary\mpack_print_append_cstr`](../../docs/core_catalog/bindings/document.lm2#L3757)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_print_append_cstr`](../../docs/core_catalog/bindings/document.lm2#L3757):**
 
   ```lm2
-  document\binary\mpack\mpack_print_append_cstr(print := input_print; cstr := input_cstr)
+  document\binary\mpack\mpack_print_append_cstr(input_print input_cstr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -346,10 +346,10 @@
 
 - [`document\binary\mpack_store_double`](../../docs/core_catalog/bindings/document.lm2#L5896)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_store_double`](../../docs/core_catalog/bindings/document.lm2#L5896):**
 
   ```lm2
-  document\binary\mpack\mpack_store_double(p := input_p; value := input_value)
+  document\binary\mpack\mpack_store_double(input_p input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -360,10 +360,10 @@
 
 - [`document\binary\mpack_store_float`](../../docs/core_catalog/bindings/document.lm2#L5907)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_store_float`](../../docs/core_catalog/bindings/document.lm2#L5907):**
 
   ```lm2
-  document\binary\mpack\mpack_store_float(p := input_p; value := input_value)
+  document\binary\mpack\mpack_store_float(input_p input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -374,10 +374,10 @@
 
 - [`document\binary\mpack_store_u16`](../../docs/core_catalog/bindings/document.lm2#L5852)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_store_u16`](../../docs/core_catalog/bindings/document.lm2#L5852):**
 
   ```lm2
-  document\binary\mpack\mpack_store_u16(p := input_p; val := input_val)
+  document\binary\mpack\mpack_store_u16(input_p input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -388,10 +388,10 @@
 
 - [`document\binary\mpack_store_u32`](../../docs/core_catalog/bindings/document.lm2#L5863)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_store_u32`](../../docs/core_catalog/bindings/document.lm2#L5863):**
 
   ```lm2
-  document\binary\mpack\mpack_store_u32(p := input_p; val := input_val)
+  document\binary\mpack\mpack_store_u32(input_p input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -402,10 +402,10 @@
 
 - [`document\binary\mpack_store_u64`](../../docs/core_catalog/bindings/document.lm2#L5874)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_store_u64`](../../docs/core_catalog/bindings/document.lm2#L5874):**
 
   ```lm2
-  document\binary\mpack\mpack_store_u64(p := input_p; val := input_val)
+  document\binary\mpack\mpack_store_u64(input_p input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -416,10 +416,10 @@
 
 - [`document\binary\mpack_store_u8`](../../docs/core_catalog/bindings/document.lm2#L5885)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_store_u8`](../../docs/core_catalog/bindings/document.lm2#L5885):**
 
   ```lm2
-  document\binary\mpack\mpack_store_u8(p := input_p; val := input_val)
+  document\binary\mpack\mpack_store_u8(input_p input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -432,10 +432,10 @@
 
   Записывает boolean значение.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_write_bool`](../../docs/core_catalog/bindings/document.lm2#L5207):**
 
   ```lm2
-  document\binary\mpack\mpack_write_bool(writer := input_writer; value := input_value)
+  document\binary\mpack\mpack_write_bool(input_writer input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -448,10 +448,10 @@
 
   Пишет double.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_write_double`](../../docs/core_catalog/bindings/document.lm2#L5718):**
 
   ```lm2
-  document\binary\mpack\mpack_write_double(writer := input_writer; value := input_value)
+  document\binary\mpack\mpack_write_double(input_writer input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -464,10 +464,10 @@
 
   Пишет float.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_write_float`](../../docs/core_catalog/bindings/document.lm2#L5730):**
 
   ```lm2
-  document\binary\mpack\mpack_write_float(writer := input_writer; value := input_value)
+  document\binary\mpack\mpack_write_float(input_writer input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -480,10 +480,10 @@
 
   Записывает integer в наиболее эффективной доступной упаковке.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_write_int`](../../docs/core_catalog/bindings/document.lm2#L5261):**
 
   ```lm2
-  document\binary\mpack\mpack_write_int(writer := input_writer; value := input_value)
+  document\binary\mpack\mpack_write_int(input_writer input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -496,10 +496,10 @@
 
   Записывает double из необработанного uint64_t.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_write_raw_double`](../../docs/core_catalog/bindings/document.lm2#L5676):**
 
   ```lm2
-  document\binary\mpack\mpack_write_raw_double(writer := input_writer; raw_value := input_raw_value)
+  document\binary\mpack\mpack_write_raw_double(input_writer input_raw_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -512,10 +512,10 @@
 
   Записывает float из необработанного uint32_t.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_write_raw_float`](../../docs/core_catalog/bindings/document.lm2#L5653):**
 
   ```lm2
-  document\binary\mpack\mpack_write_raw_float(writer := input_writer; raw_value := input_raw_value)
+  document\binary\mpack\mpack_write_raw_float(input_writer input_raw_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -528,10 +528,10 @@
 
   Записывает 16-битное integer без знака в наиболее эффективной доступной упаковке.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_write_u16`](../../docs/core_catalog/bindings/document.lm2#L5607):**
 
   ```lm2
-  document\binary\mpack\mpack_write_u16(writer := input_writer; value := input_value)
+  document\binary\mpack\mpack_write_u16(input_writer input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -544,10 +544,10 @@
 
   Записывает 32-битное integer без знака в наиболее эффективной доступной упаковке.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_write_u32`](../../docs/core_catalog/bindings/document.lm2#L5664):**
 
   ```lm2
-  document\binary\mpack\mpack_write_u32(writer := input_writer; value := input_value)
+  document\binary\mpack\mpack_write_u32(input_writer input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -560,10 +560,10 @@
 
   Записывает 64-битное integer без знака в наиболее эффективной доступной упаковке.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_write_u64`](../../docs/core_catalog/bindings/document.lm2#L5687):**
 
   ```lm2
-  document\binary\mpack\mpack_write_u64(writer := input_writer; value := input_value)
+  document\binary\mpack\mpack_write_u64(input_writer input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -576,10 +576,10 @@
 
   Записывает 8-битное integer без знака в наиболее эффективной доступной упаковке.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_write_u8`](../../docs/core_catalog/bindings/document.lm2#L5706):**
 
   ```lm2
-  document\binary\mpack\mpack_write_u8(writer := input_writer; value := input_value)
+  document\binary\mpack\mpack_write_u8(input_writer input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -592,10 +592,10 @@
 
   Записывает integer без знака в наиболее эффективной доступной упаковке.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_write_uint`](../../docs/core_catalog/bindings/document.lm2#L5694):**
 
   ```lm2
-  document\binary\mpack\mpack_write_uint(writer := input_writer; value := input_value)
+  document\binary\mpack\mpack_write_uint(input_writer input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -608,10 +608,10 @@
 
   Закодируйте значение float, чтобы оно выглядело в закодированном сообщении как double.
 
-  **Форма вызова:**
+  **Форма вызова [`pb_encode_float_as_double`](../../docs/core_catalog/bindings/document.lm2#L7689):**
 
   ```lm2
-  document\binary\nanopb\pb_encode_float_as_double(stream := input_stream; value := input_value)
+  document\binary\nanopb\pb_encode_float_as_double(input_stream input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -624,10 +624,10 @@
 
   Закодируйте integer в зигзагообразном format сварта. Это работает для sint32 и sint64.
 
-  **Форма вызова:**
+  **Форма вызова [`pb_encode_svarint`](../../docs/core_catalog/bindings/document.lm2#L7539):**
 
   ```lm2
-  document\binary\nanopb\pb_encode_svarint(stream := input_stream; value := input_value)
+  document\binary\nanopb\pb_encode_svarint(input_stream input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -640,10 +640,10 @@
 
   Закодируйте integer в format varint. Это работает для type field bool, enum, int32, int64, uint32 и uint64.
 
-  **Форма вызова:**
+  **Форма вызова [`pb_encode_varint`](../../docs/core_catalog/bindings/document.lm2#L7676):**
 
   ```lm2
-  document\binary\nanopb\pb_encode_varint(stream := input_stream; value := input_value)
+  document\binary\nanopb\pb_encode_varint(input_stream input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -666,7 +666,7 @@ Examples:
         c.uint64_t: value
         return: c.bool
         run:
-            return: document\binary\pb_encode_varint(stream := stream; value := value)
+            return: document\binary\pb_encode_varint(stream value)
 ```
 
 Нативные входы этого примера:
@@ -705,10 +705,10 @@ Examples:
 
 - [`document\binary\cmp_write_fixext16_marker`](../../docs/core_catalog/bindings/document.lm2#L991)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_fixext16_marker`](../../docs/core_catalog/bindings/document.lm2#L991):**
 
   ```lm2
-  document\binary\cmp\cmp_write_fixext16_marker(ctx := input_ctx; type := input_type)
+  document\binary\cmp\cmp_write_fixext16_marker(input_ctx input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -719,10 +719,10 @@ Examples:
 
 - [`document\binary\cmp_write_fixext1_marker`](../../docs/core_catalog/bindings/document.lm2#L997)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_fixext1_marker`](../../docs/core_catalog/bindings/document.lm2#L997):**
 
   ```lm2
-  document\binary\cmp\cmp_write_fixext1_marker(ctx := input_ctx; type := input_type)
+  document\binary\cmp\cmp_write_fixext1_marker(input_ctx input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -733,10 +733,10 @@ Examples:
 
 - [`document\binary\cmp_write_fixext2`](../../docs/core_catalog/bindings/document.lm2#L1043)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_fixext2`](../../docs/core_catalog/bindings/document.lm2#L1043):**
 
   ```lm2
-  document\binary\cmp\cmp_write_fixext2(ctx := input_ctx; type := input_type; data := input_data)
+  document\binary\cmp\cmp_write_fixext2(input_ctx input_type input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -747,10 +747,10 @@ Examples:
 
 - [`document\binary\cmp_write_fixext2_marker`](../../docs/core_catalog/bindings/document.lm2#L1003)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_fixext2_marker`](../../docs/core_catalog/bindings/document.lm2#L1003):**
 
   ```lm2
-  document\binary\cmp\cmp_write_fixext2_marker(ctx := input_ctx; type := input_type)
+  document\binary\cmp\cmp_write_fixext2_marker(input_ctx input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -761,10 +761,10 @@ Examples:
 
 - [`document\binary\cmp_write_fixext4`](../../docs/core_catalog/bindings/document.lm2#L1050)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_fixext4`](../../docs/core_catalog/bindings/document.lm2#L1050):**
 
   ```lm2
-  document\binary\cmp\cmp_write_fixext4(ctx := input_ctx; type := input_type; data := input_data)
+  document\binary\cmp\cmp_write_fixext4(input_ctx input_type input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -775,10 +775,10 @@ Examples:
 
 - [`document\binary\cmp_write_fixext4_marker`](../../docs/core_catalog/bindings/document.lm2#L1009)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_fixext4_marker`](../../docs/core_catalog/bindings/document.lm2#L1009):**
 
   ```lm2
-  document\binary\cmp\cmp_write_fixext4_marker(ctx := input_ctx; type := input_type)
+  document\binary\cmp\cmp_write_fixext4_marker(input_ctx input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -789,10 +789,10 @@ Examples:
 
 - [`document\binary\cmp_write_fixext8`](../../docs/core_catalog/bindings/document.lm2#L1057)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_fixext8`](../../docs/core_catalog/bindings/document.lm2#L1057):**
 
   ```lm2
-  document\binary\cmp\cmp_write_fixext8(ctx := input_ctx; type := input_type; data := input_data)
+  document\binary\cmp\cmp_write_fixext8(input_ctx input_type input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -803,10 +803,10 @@ Examples:
 
 - [`document\binary\cmp_write_fixext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1015)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_fixext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1015):**
 
   ```lm2
-  document\binary\cmp\cmp_write_fixext8_marker(ctx := input_ctx; type := input_type)
+  document\binary\cmp\cmp_write_fixext8_marker(input_ctx input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -817,10 +817,10 @@ Examples:
 
 - [`document\binary\cmp_write_fixstr`](../../docs/core_catalog/bindings/document.lm2#L1226)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_fixstr`](../../docs/core_catalog/bindings/document.lm2#L1226):**
 
   ```lm2
-  document\binary\cmp\cmp_write_fixstr(ctx := input_ctx; data := input_data; size := input_size)
+  document\binary\cmp\cmp_write_fixstr(input_ctx input_data input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -831,10 +831,10 @@ Examples:
 
 - [`document\binary\cmp_write_fixstr_marker`](../../docs/core_catalog/bindings/document.lm2#L1547)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_fixstr_marker`](../../docs/core_catalog/bindings/document.lm2#L1547):**
 
   ```lm2
-  document\binary\cmp\cmp_write_fixstr_marker(ctx := input_ctx; size := input_size)
+  document\binary\cmp\cmp_write_fixstr_marker(input_ctx input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -847,10 +847,10 @@ Examples:
 
   Записывает NULL на серверную часть.
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_nil`](../../docs/core_catalog/bindings/document.lm2#L2198):**
 
   ```lm2
-  document\binary\cmp\cmp_write_nil(ctx := input_ctx)
+  document\binary\cmp\cmp_write_nil(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -863,10 +863,10 @@ Examples:
 
   Записывает string в серверную часть; согласно спецификации MessagePack, это должно быть закодировано с использованием UTF-8, , но CMP оставляет эту работу программисту.
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_str`](../../docs/core_catalog/bindings/document.lm2#L1195):**
 
   ```lm2
-  document\binary\cmp\cmp_write_str(ctx := input_ctx; data := input_data; size := input_size)
+  document\binary\cmp\cmp_write_str(input_ctx input_data input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -877,10 +877,10 @@ Examples:
 
 - [`document\binary\cmp_write_str16`](../../docs/core_catalog/bindings/document.lm2#L1179)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_str16`](../../docs/core_catalog/bindings/document.lm2#L1179):**
 
   ```lm2
-  document\binary\cmp\cmp_write_str16(ctx := input_ctx; data := input_data; size := input_size)
+  document\binary\cmp\cmp_write_str16(input_ctx input_data input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -891,10 +891,10 @@ Examples:
 
 - [`document\binary\cmp_write_str16_marker`](../../docs/core_catalog/bindings/document.lm2#L1377)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_str16_marker`](../../docs/core_catalog/bindings/document.lm2#L1377):**
 
   ```lm2
-  document\binary\cmp\cmp_write_str16_marker(ctx := input_ctx; size := input_size)
+  document\binary\cmp\cmp_write_str16_marker(input_ctx input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -905,10 +905,10 @@ Examples:
 
 - [`document\binary\cmp_write_str32`](../../docs/core_catalog/bindings/document.lm2#L1202)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_str32`](../../docs/core_catalog/bindings/document.lm2#L1202):**
 
   ```lm2
-  document\binary\cmp\cmp_write_str32(ctx := input_ctx; data := input_data; size := input_size)
+  document\binary\cmp\cmp_write_str32(input_ctx input_data input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -919,10 +919,10 @@ Examples:
 
 - [`document\binary\cmp_write_str32_marker`](../../docs/core_catalog/bindings/document.lm2#L1440)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_str32_marker`](../../docs/core_catalog/bindings/document.lm2#L1440):**
 
   ```lm2
-  document\binary\cmp\cmp_write_str32_marker(ctx := input_ctx; size := input_size)
+  document\binary\cmp\cmp_write_str32_marker(input_ctx input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -933,10 +933,10 @@ Examples:
 
 - [`document\binary\cmp_write_str8`](../../docs/core_catalog/bindings/document.lm2#L1233)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_str8`](../../docs/core_catalog/bindings/document.lm2#L1233):**
 
   ```lm2
-  document\binary\cmp\cmp_write_str8(ctx := input_ctx; data := input_data; size := input_size)
+  document\binary\cmp\cmp_write_str8(input_ctx input_data input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -947,10 +947,10 @@ Examples:
 
 - [`document\binary\cmp_write_str8_marker`](../../docs/core_catalog/bindings/document.lm2#L1553)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_str8_marker`](../../docs/core_catalog/bindings/document.lm2#L1553):**
 
   ```lm2
-  document\binary\cmp\cmp_write_str8_marker(ctx := input_ctx; size := input_size)
+  document\binary\cmp\cmp_write_str8_marker(input_ctx input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -963,10 +963,10 @@ Examples:
 
   Записывает строковый маркер в серверную часть. Это полезно, если вы записываете данные порциями, а не по одному.
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_str_marker`](../../docs/core_catalog/bindings/document.lm2#L1448):**
 
   ```lm2
-  document\binary\cmp\cmp_write_str_marker(ctx := input_ctx; size := input_size)
+  document\binary\cmp\cmp_write_str_marker(input_ctx input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -979,10 +979,10 @@ Examples:
 
   Записывает строковый маркер в серверную часть. Это полезно, если вы записываете данные порциями, а не по одному. Это позволяет избежать использования маркера STR8, который не поддерживается MessagePack v4, версией, реализованной многими другими библиотеками MessagePack. В этом случае не предполагается никакого кодирования, но это не имеет значения.
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_str_marker_v4`](../../docs/core_catalog/bindings/document.lm2#L1457):**
 
   ```lm2
-  document\binary\cmp\cmp_write_str_marker_v4(ctx := input_ctx; size := input_size)
+  document\binary\cmp\cmp_write_str_marker_v4(input_ctx input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -995,10 +995,10 @@ Examples:
 
   Записывает string в серверную часть. Это позволяет избежать использования маркера STR8, который не поддерживается MessagePack v4, версией, реализованной многими другими библиотеками MessagePack. В этом случае не предполагается никакого кодирования, но это не имеет значения.
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_str_v4`](../../docs/core_catalog/bindings/document.lm2#L1212):**
 
   ```lm2
-  document\binary\cmp\cmp_write_str_v4(ctx := input_ctx; data := input_data; size := input_size)
+  document\binary\cmp\cmp_write_str_v4(input_ctx input_data input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1011,10 +1011,10 @@ Examples:
 
   Завершает запись двоичного объекта.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_finish_bin`](../../docs/core_catalog/bindings/document.lm2#L6530):**
 
   ```lm2
-  document\binary\mpack\mpack_finish_bin(writer := input_writer)
+  document\binary\mpack\mpack_finish_bin(input_writer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1027,10 +1027,10 @@ Examples:
 
   Завершает запись двоичного объекта расширенного type.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_finish_ext`](../../docs/core_catalog/bindings/document.lm2#L6536):**
 
   ```lm2
-  document\binary\mpack\mpack_finish_ext(writer := input_writer)
+  document\binary\mpack\mpack_finish_ext(input_writer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1043,10 +1043,10 @@ Examples:
 
   Завершает запись string.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_finish_str`](../../docs/core_catalog/bindings/document.lm2#L6548):**
 
   ```lm2
-  document\binary\mpack\mpack_finish_str(writer := input_writer)
+  document\binary\mpack\mpack_finish_str(input_writer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1059,10 +1059,10 @@ Examples:
 
   Открывает двоичный объект. byte `count` следует записывать с помощью вызовов mpack_write_bytes(), а после завершения следует вызывать mpack_finish_bin().
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_start_bin`](../../docs/core_catalog/bindings/document.lm2#L5627):**
 
   ```lm2
-  document\binary\mpack\mpack_start_bin(writer := input_writer; count := input_count)
+  document\binary\mpack\mpack_start_bin(input_writer input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1075,10 +1075,10 @@ Examples:
 
   Открывает type расширения. byte `count` следует записывать с помощью вызовов mpack_write_bytes(), а после завершения следует вызывать mpack_finish_ext().
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_start_ext`](../../docs/core_catalog/bindings/document.lm2#L5330):**
 
   ```lm2
-  document\binary\mpack\mpack_start_ext(writer := input_writer; exttype := input_exttype; count := input_count)
+  document\binary\mpack\mpack_start_ext(input_writer input_exttype input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1091,10 +1091,10 @@ Examples:
 
   Открывает string. byte `count` следует записывать с помощью вызовов mpack_write_bytes(), а после завершения следует вызывать mpack_finish_str().
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_start_str`](../../docs/core_catalog/bindings/document.lm2#L5642):**
 
   ```lm2
-  document\binary\mpack\mpack_start_str(writer := input_writer; count := input_count)
+  document\binary\mpack\mpack_start_str(input_writer input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1107,10 +1107,10 @@ Examples:
 
   Записывает двоичный объект.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_write_bin`](../../docs/core_catalog/bindings/document.lm2#L5411):**
 
   ```lm2
-  document\binary\mpack\mpack_write_bin(writer := input_writer; data := input_data; count := input_count)
+  document\binary\mpack\mpack_write_bin(input_writer input_data input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1123,10 +1123,10 @@ Examples:
 
   Записывает часть byte для string, двоичного объекта или type расширения, который был открыт mpack_write_tag() или одной из function mpack_start_*().
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_write_bytes`](../../docs/core_catalog/bindings/document.lm2#L5460):**
 
   ```lm2
-  document\binary\mpack\mpack_write_bytes(writer := input_writer; data := input_data; count := input_count)
+  document\binary\mpack\mpack_write_bytes(input_writer input_data input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1139,10 +1139,10 @@ Examples:
 
   Записывает string, завершающуюся нулем. (Нулевой терминатор не записывается.)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_write_cstr`](../../docs/core_catalog/bindings/document.lm2#L5342):**
 
   ```lm2
-  document\binary\mpack\mpack_write_cstr(writer := input_writer; cstr := input_cstr)
+  document\binary\mpack\mpack_write_cstr(input_writer input_cstr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1155,10 +1155,10 @@ Examples:
 
   Записывает string с нулевым завершением или нулевой узел, если данный pointer cstr равен NULL. (Нулевой терминатор не записывается.)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_write_cstr_or_nil`](../../docs/core_catalog/bindings/document.lm2#L5350):**
 
   ```lm2
-  document\binary\mpack\mpack_write_cstr_or_nil(writer := input_writer; cstr := input_cstr)
+  document\binary\mpack\mpack_write_cstr_or_nil(input_writer input_cstr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1171,10 +1171,10 @@ Examples:
 
   Записывает type расширения.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_write_ext`](../../docs/core_catalog/bindings/document.lm2#L5315):**
 
   ```lm2
-  document\binary\mpack\mpack_write_ext(writer := input_writer; exttype := input_exttype; data := input_data; count := input_count)
+  document\binary\mpack\mpack_write_ext(input_writer input_exttype input_data input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1187,10 +1187,10 @@ Examples:
 
   Пишет ноль.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_write_nil`](../../docs/core_catalog/bindings/document.lm2#L6560):**
 
   ```lm2
-  document\binary\mpack\mpack_write_nil(writer := input_writer)
+  document\binary\mpack\mpack_write_nil(input_writer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1203,10 +1203,10 @@ Examples:
 
   Напишите предварительно закодированный object пакета сообщений.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_write_object_bytes`](../../docs/core_catalog/bindings/document.lm2#L5446):**
 
   ```lm2
-  document\binary\mpack\mpack_write_object_bytes(writer := input_writer; data := input_data; bytes := input_bytes)
+  document\binary\mpack\mpack_write_object_bytes(input_writer input_data input_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1219,10 +1219,10 @@ Examples:
 
   Пишет string.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_write_str`](../../docs/core_catalog/bindings/document.lm2#L5424):**
 
   ```lm2
-  document\binary\mpack\mpack_write_str(writer := input_writer; str := input_str; length := input_length)
+  document\binary\mpack\mpack_write_str(input_writer input_str input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1235,10 +1235,10 @@ Examples:
 
   Записывает заголовок object MessagePack (тег MPack).
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_write_tag`](../../docs/core_catalog/bindings/document.lm2#L5492):**
 
   ```lm2
-  document\binary\mpack\mpack_write_tag(writer := input_writer; tag := input_tag)
+  document\binary\mpack\mpack_write_tag(input_writer input_tag)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1251,10 +1251,10 @@ Examples:
 
   Записывает timestamp.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_write_timestamp_struct`](../../docs/core_catalog/bindings/document.lm2#L5504):**
 
   ```lm2
-  document\binary\mpack\mpack_write_timestamp_struct(writer := input_writer; timestamp := input_timestamp)
+  document\binary\mpack\mpack_write_timestamp_struct(input_writer input_timestamp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1267,10 +1267,10 @@ Examples:
 
   Записывает string с нулевым завершением, гарантируя, что она действительна. UTF-8. (Нулевой терминатор не записывается.)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_write_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L5357):**
 
   ```lm2
-  document\binary\mpack\mpack_write_utf8_cstr(writer := input_writer; cstr := input_cstr)
+  document\binary\mpack\mpack_write_utf8_cstr(input_writer input_cstr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1283,10 +1283,10 @@ Examples:
 
   Записывает string с нулевым завершением, гарантируя, что она действительна UTF-8, или записывает ноль, если данный pointer cstr равен NULL. (Нулевой терминатор не записывается.)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_write_utf8_cstr_or_nil`](../../docs/core_catalog/bindings/document.lm2#L5365):**
 
   ```lm2
-  document\binary\mpack\mpack_write_utf8_cstr_or_nil(writer := input_writer; cstr := input_cstr)
+  document\binary\mpack\mpack_write_utf8_cstr_or_nil(input_writer input_cstr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1299,10 +1299,10 @@ Examples:
 
   Возвращает пользовательский context для callback записи.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_writer_context`](../../docs/core_catalog/bindings/document.lm2#L6480):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_context(writer := input_writer)
+  document\binary\mpack\mpack_writer_context(input_writer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1315,10 +1315,10 @@ Examples:
 
   Очищает модуль записи MPack, очищая и закрывая базовый stream, если таковой имеется. Возвращает окончательное состояние ошибки средства записи.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_writer_destroy`](../../docs/core_catalog/bindings/document.lm2#L6464):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_destroy(writer := input_writer)
+  document\binary\mpack\mpack_writer_destroy(input_writer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1331,10 +1331,10 @@ Examples:
 
   Устанавливает пользовательский pointer для передачи в callback средства записи, такие как сброс или удаление.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_writer_set_context`](../../docs/core_catalog/bindings/document.lm2#L5742):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_set_context(writer := input_writer; context := input_context)
+  document\binary\mpack\mpack_writer_set_context(input_writer input_context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1345,10 +1345,10 @@ Examples:
 
 - [`document\binary\mpack_writer_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L5797)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_writer_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L5797):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_track_bytes(writer := input_writer; count := input_count)
+  document\binary\mpack\mpack_writer_track_bytes(input_writer input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1361,10 +1361,10 @@ Examples:
 
   Закодируйте field type string или byte. Для string передайте strlen(s) в качестве размера.
 
-  **Форма вызова:**
+  **Форма вызова [`pb_encode_string`](../../docs/core_catalog/bindings/document.lm2#L7569):**
 
   ```lm2
-  document\binary\nanopb\pb_encode_string(stream := input_stream; buffer := input_buffer; size := input_size)
+  document\binary\nanopb\pb_encode_string(input_stream input_buffer input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1377,10 +1377,10 @@ Examples:
 
   Закодируйте заголовок field, указав type провода вручную. Вам нужно использовать это, если вы хотите записать упакованные array из field callback.
 
-  **Форма вызова:**
+  **Форма вызова [`pb_encode_tag`](../../docs/core_catalog/bindings/document.lm2#L7663):**
 
   ```lm2
-  document\binary\nanopb\pb_encode_tag(stream := input_stream; wiretype := input_wiretype; field_number := input_field_number)
+  document\binary\nanopb\pb_encode_tag(input_stream input_wiretype input_field_number)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1393,10 +1393,10 @@ Examples:
 
   Кодируйте заголовок field на основе type и номера field, определенных в structure field. Вызовите это из callback перед записью содержимого field.
 
-  **Форма вызова:**
+  **Форма вызова [`pb_encode_tag_for_field`](../../docs/core_catalog/bindings/document.lm2#L7583):**
 
   ```lm2
-  document\binary\nanopb\pb_encode_tag_for_field(stream := input_stream; field := input_field)
+  document\binary\nanopb\pb_encode_tag_for_field(input_stream input_field)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1409,10 +1409,10 @@ Examples:
 
   Создайте output stream для записи в buffer memory. Количество записанных byte можно узнать в потокеstream.bytes_written после кодирования сообщения.
 
-  **Форма вызова:**
+  **Форма вызова [`pb_ostream_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L7277):**
 
   ```lm2
-  document\binary\nanopb\pb_ostream_from_buffer(buf := input_buf; bufsize := input_bufsize)
+  document\binary\nanopb\pb_ostream_from_buffer(input_buf input_bufsize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1433,10 +1433,10 @@ Examples:
 
 - [`document\binary\cmp_write_fixmap`](../../docs/core_catalog/bindings/document.lm2#L1541)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_fixmap`](../../docs/core_catalog/bindings/document.lm2#L1541):**
 
   ```lm2
-  document\binary\cmp\cmp_write_fixmap(ctx := input_ctx; size := input_size)
+  document\binary\cmp\cmp_write_fixmap(input_ctx input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1447,10 +1447,10 @@ Examples:
 
 - [`document\binary\cmp_write_nfix`](../../docs/core_catalog/bindings/document.lm2#L968)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_nfix`](../../docs/core_catalog/bindings/document.lm2#L968):**
 
   ```lm2
-  document\binary\cmp\cmp_write_nfix(ctx := input_ctx; c := input_c)
+  document\binary\cmp\cmp_write_nfix(input_ctx input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1463,10 +1463,10 @@ Examples:
 
   Записывает object в бэкэнд
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_object`](../../docs/core_catalog/bindings/document.lm2#L1246):**
 
   ```lm2
-  document\binary\cmp\cmp_write_object(ctx := input_ctx; obj := input_obj)
+  document\binary\cmp\cmp_write_object(input_ctx input_obj)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1479,10 +1479,10 @@ Examples:
 
   Записывает object на серверную часть. Это позволяет избежать использования маркера STR8, который не поддерживается MessagePack v4, версией, реализованной многими другими библиотеками MessagePack.
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_object_v4`](../../docs/core_catalog/bindings/document.lm2#L1254):**
 
   ```lm2
-  document\binary\cmp\cmp_write_object_v4(ctx := input_ctx; obj := input_obj)
+  document\binary\cmp\cmp_write_object_v4(input_ctx input_obj)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1493,10 +1493,10 @@ Examples:
 
 - [`document\binary\cmp_write_pfix`](../../docs/core_catalog/bindings/document.lm2#L1506)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_pfix`](../../docs/core_catalog/bindings/document.lm2#L1506):**
 
   ```lm2
-  document\binary\cmp\cmp_write_pfix(ctx := input_ctx; c := input_c)
+  document\binary\cmp\cmp_write_pfix(input_ctx input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1507,10 +1507,10 @@ Examples:
 
 - [`document\binary\cmp_write_sfix`](../../docs/core_catalog/bindings/document.lm2#L980)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_sfix`](../../docs/core_catalog/bindings/document.lm2#L980):**
 
   ```lm2
-  document\binary\cmp\cmp_write_sfix(ctx := input_ctx; c := input_c)
+  document\binary\cmp\cmp_write_sfix(input_ctx input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1523,10 +1523,10 @@ Examples:
 
   Пишет правду на серверную часть
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_true`](../../docs/core_catalog/bindings/document.lm2#L2204):**
 
   ```lm2
-  document\binary\cmp\cmp_write_true(ctx := input_ctx)
+  document\binary\cmp\cmp_write_true(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1537,10 +1537,10 @@ Examples:
 
 - [`document\binary\cmp_write_ufix`](../../docs/core_catalog/bindings/document.lm2#L1518)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_ufix`](../../docs/core_catalog/bindings/document.lm2#L1518):**
 
   ```lm2
-  document\binary\cmp\cmp_write_ufix(ctx := input_ctx; c := input_c)
+  document\binary\cmp\cmp_write_ufix(input_ctx input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1553,10 +1553,10 @@ Examples:
 
   Начинает создавать array.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_build_array`](../../docs/core_catalog/bindings/document.lm2#L2653):**
 
   ```lm2
-  document\binary\mpack\mpack_build_array(writer := input_writer)
+  document\binary\mpack\mpack_build_array(input_writer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1569,10 +1569,10 @@ Examples:
 
   Начинает строить карту.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_build_map`](../../docs/core_catalog/bindings/document.lm2#L2659):**
 
   ```lm2
-  document\binary\mpack\mpack_build_map(writer := input_writer)
+  document\binary\mpack\mpack_build_map(input_writer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1583,10 +1583,10 @@ Examples:
 
 - [`document\binary\mpack_builder_compound_pop`](../../docs/core_catalog/bindings/document.lm2#L6513)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_builder_compound_pop`](../../docs/core_catalog/bindings/document.lm2#L6513):**
 
   ```lm2
-  document\binary\mpack\mpack_builder_compound_pop(writer := input_writer)
+  document\binary\mpack\mpack_builder_compound_pop(input_writer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1597,10 +1597,10 @@ Examples:
 
 - [`document\binary\mpack_builder_compound_push`](../../docs/core_catalog/bindings/document.lm2#L6518)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_builder_compound_push`](../../docs/core_catalog/bindings/document.lm2#L6518):**
 
   ```lm2
-  document\binary\mpack\mpack_builder_compound_push(writer := input_writer)
+  document\binary\mpack\mpack_builder_compound_push(input_writer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1613,10 +1613,10 @@ Examples:
 
   Завершает строящийся array.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_complete_array`](../../docs/core_catalog/bindings/document.lm2#L2665):**
 
   ```lm2
-  document\binary\mpack\mpack_complete_array(writer := input_writer)
+  document\binary\mpack\mpack_complete_array(input_writer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1629,10 +1629,10 @@ Examples:
 
   Завершает построение карты.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_complete_map`](../../docs/core_catalog/bindings/document.lm2#L2671):**
 
   ```lm2
-  document\binary\mpack\mpack_complete_map(writer := input_writer)
+  document\binary\mpack\mpack_complete_map(input_writer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1645,10 +1645,10 @@ Examples:
 
   Завершает запись данного составного type.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_finish_type`](../../docs/core_catalog/bindings/document.lm2#L5516):**
 
   ```lm2
-  document\binary\mpack\mpack_finish_type(writer := input_writer; type := input_type)
+  document\binary\mpack\mpack_finish_type(input_writer input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1659,10 +1659,10 @@ Examples:
 
 - [`document\binary\mpack_store_i16`](../../docs/core_catalog/bindings/document.lm2#L5808)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_store_i16`](../../docs/core_catalog/bindings/document.lm2#L5808):**
 
   ```lm2
-  document\binary\mpack\mpack_store_i16(p := input_p; val := input_val)
+  document\binary\mpack\mpack_store_i16(input_p input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1673,10 +1673,10 @@ Examples:
 
 - [`document\binary\mpack_store_i32`](../../docs/core_catalog/bindings/document.lm2#L5819)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_store_i32`](../../docs/core_catalog/bindings/document.lm2#L5819):**
 
   ```lm2
-  document\binary\mpack\mpack_store_i32(p := input_p; val := input_val)
+  document\binary\mpack\mpack_store_i32(input_p input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1687,10 +1687,10 @@ Examples:
 
 - [`document\binary\mpack_store_i64`](../../docs/core_catalog/bindings/document.lm2#L5830)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_store_i64`](../../docs/core_catalog/bindings/document.lm2#L5830):**
 
   ```lm2
-  document\binary\mpack\mpack_store_i64(p := input_p; val := input_val)
+  document\binary\mpack\mpack_store_i64(input_p input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1701,10 +1701,10 @@ Examples:
 
 - [`document\binary\mpack_store_i8`](../../docs/core_catalog/bindings/document.lm2#L5841)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_store_i8`](../../docs/core_catalog/bindings/document.lm2#L5841):**
 
   ```lm2
-  document\binary\mpack\mpack_store_i8(p := input_p; val := input_val)
+  document\binary\mpack\mpack_store_i8(input_p input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1717,10 +1717,10 @@ Examples:
 
   Универсальные средства записи C++ для примитивных значений
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_write`](../../docs/core_catalog/bindings/document.lm2#L5288):**
 
   ```lm2
-  document\binary\mpack\mpack_write(writer := input_writer; value := input_value)
+  document\binary\mpack\mpack_write(input_writer input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1733,10 +1733,10 @@ Examples:
 
   Записывает boolean значение со значением false.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_write_false`](../../docs/core_catalog/bindings/document.lm2#L6554):**
 
   ```lm2
-  document\binary\mpack\mpack_write_false(writer := input_writer)
+  document\binary\mpack\mpack_write_false(input_writer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1749,10 +1749,10 @@ Examples:
 
   Записывает 16-битное integer в наиболее эффективной доступной упаковке.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_write_i16`](../../docs/core_catalog/bindings/document.lm2#L5219):**
 
   ```lm2
-  document\binary\mpack\mpack_write_i16(writer := input_writer; value := input_value)
+  document\binary\mpack\mpack_write_i16(input_writer input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1765,10 +1765,10 @@ Examples:
 
   Записывает 32-битное integer в наиболее эффективной доступной упаковке.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_write_i32`](../../docs/core_catalog/bindings/document.lm2#L5231):**
 
   ```lm2
-  document\binary\mpack\mpack_write_i32(writer := input_writer; value := input_value)
+  document\binary\mpack\mpack_write_i32(input_writer input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1781,10 +1781,10 @@ Examples:
 
   Записывает 64-битное integer в наиболее эффективной доступной упаковке.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_write_i64`](../../docs/core_catalog/bindings/document.lm2#L5254):**
 
   ```lm2
-  document\binary\mpack\mpack_write_i64(writer := input_writer; value := input_value)
+  document\binary\mpack\mpack_write_i64(input_writer input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1797,10 +1797,10 @@ Examples:
 
   Записывает 8-битное integer в наиболее эффективной доступной упаковке.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_write_i8`](../../docs/core_catalog/bindings/document.lm2#L5299):**
 
   ```lm2
-  document\binary\mpack\mpack_write_i8(writer := input_writer; value := input_value)
+  document\binary\mpack\mpack_write_i8(input_writer input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1813,10 +1813,10 @@ Examples:
 
   Универсальная запись C++ для пар ключ-значение
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_write_kv`](../../docs/core_catalog/bindings/document.lm2#L5397):**
 
   ```lm2
-  document\binary\mpack\mpack_write_kv(writer := input_writer; key := input_key; value := input_value)
+  document\binary\mpack\mpack_write_kv(input_writer input_key input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1829,10 +1829,10 @@ Examples:
 
   Записывает timestamp.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_write_timestamp`](../../docs/core_catalog/bindings/document.lm2#L5275):**
 
   ```lm2
-  document\binary\mpack\mpack_write_timestamp(writer := input_writer; seconds := input_seconds; nanoseconds := input_nanoseconds)
+  document\binary\mpack\mpack_write_timestamp(input_writer input_seconds input_nanoseconds)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1845,10 +1845,10 @@ Examples:
 
   Записывает метку времени с заданным количеством секунд (и нулевыми наносекундами).
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_write_timestamp_seconds`](../../docs/core_catalog/bindings/document.lm2#L5243):**
 
   ```lm2
-  document\binary\mpack\mpack_write_timestamp_seconds(writer := input_writer; seconds := input_seconds)
+  document\binary\mpack\mpack_write_timestamp_seconds(input_writer input_seconds)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1861,10 +1861,10 @@ Examples:
 
   Записывает boolean значение со значением true.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_write_true`](../../docs/core_catalog/bindings/document.lm2#L6566):**
 
   ```lm2
-  document\binary\mpack\mpack_write_true(writer := input_writer)
+  document\binary\mpack\mpack_write_true(input_writer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1877,10 +1877,10 @@ Examples:
 
   Записывает string, проверяя ее корректность UTF-8..
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_write_utf8`](../../docs/core_catalog/bindings/document.lm2#L5432):**
 
   ```lm2
-  document\binary\mpack\mpack_write_utf8(writer := input_writer; str := input_str; length := input_length)
+  document\binary\mpack\mpack_write_utf8(input_writer input_str input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1893,10 +1893,10 @@ Examples:
 
   Возвращает объем оставшегося места в buffer. Это значение может быть сброшено после записи, если byte сбрасываются в базовый stream.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_writer_buffer_left`](../../docs/core_catalog/bindings/document.lm2#L6491):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_buffer_left(writer := input_writer)
+  document\binary\mpack\mpack_writer_buffer_left(input_writer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1909,10 +1909,10 @@ Examples:
 
   Возвращает (текущий) размер buffer. Это может измениться после записи, если callback сброса изменит buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_writer_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L6498):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_buffer_size(writer := input_writer)
+  document\binary\mpack\mpack_writer_buffer_size(input_writer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1925,10 +1925,10 @@ Examples:
 
   Возвращает количество byte, хранящихся в данный момент в buffer. Это может быть меньше общего количества записанных byte, если byte были сброшены в базовый stream.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_writer_buffer_used`](../../docs/core_catalog/bindings/document.lm2#L6505):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_buffer_used(writer := input_writer)
+  document\binary\mpack\mpack_writer_buffer_used(input_writer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1941,10 +1941,10 @@ Examples:
 
   Запрашивает состояние ошибки средства записи MPack.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_writer_error`](../../docs/core_catalog/bindings/document.lm2#L6470):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_error(writer := input_writer)
+  document\binary\mpack\mpack_writer_error(input_writer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1957,10 +1957,10 @@ Examples:
 
   Помещает средство записи в заданное состояние ошибки, вызывая callback ошибки, если он установлен.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_writer_flag_error`](../../docs/core_catalog/bindings/document.lm2#L5472):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_flag_error(writer := input_writer; error := input_error)
+  document\binary\mpack\mpack_writer_flag_error(input_writer input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1973,10 +1973,10 @@ Examples:
 
   Сбрасывает любые буферизованные данные в базовый stream.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_writer_flush_message`](../../docs/core_catalog/bindings/document.lm2#L6572):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_flush_message(writer := input_writer)
+  document\binary\mpack\mpack_writer_flush_message(input_writer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1989,10 +1989,10 @@ Examples:
 
   Инициализирует модуль записи MPack с заданным buffer. Средство записи не принимает на себя владение buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_writer_init`](../../docs/core_catalog/bindings/document.lm2#L5772):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_init(writer := input_writer; buffer := input_buffer; size := input_size)
+  document\binary\mpack\mpack_writer_init(input_writer input_buffer input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2005,10 +2005,10 @@ Examples:
 
   Инициализирует модуль записи MPack непосредственно в состояние ошибки. Используйте это, если вы пишете оболочку для mpack_writer_init(), которая может привести к сбою при настройке.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_writer_init_error`](../../docs/core_catalog/bindings/document.lm2#L5480):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_init_error(writer := input_writer; error := input_error)
+  document\binary\mpack\mpack_writer_init_error(input_writer input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2021,10 +2021,10 @@ Examples:
 
   Устарело.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_writer_init_file`](../../docs/core_catalog/bindings/document.lm2#L5376):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_init_file(writer := input_writer; filename := input_filename)
+  document\binary\mpack\mpack_writer_init_file(input_writer input_filename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2037,10 +2037,10 @@ Examples:
 
   Инициализирует модуль записи MPack, который записывает в файл.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_writer_init_filename`](../../docs/core_catalog/bindings/document.lm2#L5383):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_init_filename(writer := input_writer; filename := input_filename)
+  document\binary\mpack\mpack_writer_init_filename(input_writer input_filename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2053,10 +2053,10 @@ Examples:
 
   Инициализирует модуль записи MPack, используя расширяемый buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_writer_init_growable`](../../docs/core_catalog/bindings/document.lm2#L5786):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_init_growable(writer := input_writer; data := input_data; size := input_size)
+  document\binary\mpack\mpack_writer_init_growable(input_writer input_data input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2069,10 +2069,10 @@ Examples:
 
   Инициализирует модуль записи MPack, который записывает в libc FILE. Это можно использовать для записи в стандартный вывод или стандартный поток ошибок или в файл, открытый отдельно.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_writer_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L5758):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_init_stdfile(writer := input_writer; stdfile := input_stdfile; close_when_done := input_close_when_done)
+  document\binary\mpack\mpack_writer_init_stdfile(input_writer input_stdfile input_close_when_done)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2085,10 +2085,10 @@ Examples:
 
   Устанавливает function ошибки, которая будет вызываться, когда на записывающем устройстве отмечена ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_writer_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L5571):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_set_error_handler(writer := input_writer; error_fn := input_error_fn)
+  document\binary\mpack\mpack_writer_set_error_handler(input_writer input_error_fn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2101,10 +2101,10 @@ Examples:
 
   Устанавливает function сброса для записи данных, когда buffer заполнен.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_writer_set_flush`](../../docs/core_catalog/bindings/document.lm2#L5583):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_set_flush(writer := input_writer; flush := input_flush)
+  document\binary\mpack\mpack_writer_set_flush(input_writer input_flush)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2117,10 +2117,10 @@ Examples:
 
   Устанавливает function удаления, которая будет вызываться при уничтожении средства записи.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_writer_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L5595):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_set_teardown(writer := input_writer; teardown := input_teardown)
+  document\binary\mpack\mpack_writer_set_teardown(input_writer input_teardown)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2133,10 +2133,10 @@ Examples:
 
   Устанавливает версию спецификации MessagePack, которая будет создана.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_writer_set_version`](../../docs/core_catalog/bindings/document.lm2#L5559):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_set_version(writer := input_writer; version := input_version)
+  document\binary\mpack\mpack_writer_set_version(input_writer input_version)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2147,10 +2147,10 @@ Examples:
 
 - [`document\binary\mpack_writer_track_pop`](../../docs/core_catalog/bindings/document.lm2#L5522)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_writer_track_pop`](../../docs/core_catalog/bindings/document.lm2#L5522):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_track_pop(writer := input_writer; type := input_type)
+  document\binary\mpack\mpack_writer_track_pop(input_writer input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2161,10 +2161,10 @@ Examples:
 
 - [`document\binary\mpack_writer_track_pop_builder`](../../docs/core_catalog/bindings/document.lm2#L5528)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_writer_track_pop_builder`](../../docs/core_catalog/bindings/document.lm2#L5528):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_track_pop_builder(writer := input_writer; type := input_type)
+  document\binary\mpack\mpack_writer_track_pop_builder(input_writer input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2175,10 +2175,10 @@ Examples:
 
 - [`document\binary\mpack_writer_track_push`](../../docs/core_catalog/bindings/document.lm2#L5547)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_writer_track_push`](../../docs/core_catalog/bindings/document.lm2#L5547):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_track_push(writer := input_writer; type := input_type; count := input_count)
+  document\binary\mpack\mpack_writer_track_push(input_writer input_type input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2189,10 +2189,10 @@ Examples:
 
 - [`document\binary\mpack_writer_track_push_builder`](../../docs/core_catalog/bindings/document.lm2#L5534)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_writer_track_push_builder`](../../docs/core_catalog/bindings/document.lm2#L5534):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_track_push_builder(writer := input_writer; type := input_type)
+  document\binary\mpack\mpack_writer_track_push_builder(input_writer input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2205,10 +2205,10 @@ Examples:
 
   Закодируйте сообщение buffer одного протокола из structure C в stream. Возвращает true в случае успеха и false в случае неудачи. Фактическая structure, на которую указывает src_struct, должна соответствовать описанию в field. Предполагается, что все обязательные field в structure заполнены.
 
-  **Форма вызова:**
+  **Форма вызова [`pb_encode`](../../docs/core_catalog/bindings/document.lm2#L7617):**
 
   ```lm2
-  document\binary\nanopb\pb_encode(stream := input_stream; fields := input_fields; src_struct := input_src_struct)
+  document\binary\nanopb\pb_encode(input_stream input_fields input_src_struct)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2221,10 +2221,10 @@ Examples:
 
   Расширенная версия pb_encode с несколькими опциями управления процессом кодирования:
 
-  **Форма вызова:**
+  **Форма вызова [`pb_encode_ex`](../../docs/core_catalog/bindings/document.lm2#L7600):**
 
   ```lm2
-  document\binary\nanopb\pb_encode_ex(stream := input_stream; fields := input_fields; src_struct := input_src_struct; flags := input_flags)
+  document\binary\nanopb\pb_encode_ex(input_stream input_fields input_src_struct input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2237,10 +2237,10 @@ Examples:
 
   Закодируйте значение fixed32, sfixed32 или float. Вам нужно передать pointer на C-переменную размером 4 bytes.
 
-  **Форма вызова:**
+  **Форма вызова [`pb_encode_fixed32`](../../docs/core_catalog/bindings/document.lm2#L7640):**
 
   ```lm2
-  document\binary\nanopb\pb_encode_fixed32(stream := input_stream; value := input_value)
+  document\binary\nanopb\pb_encode_fixed32(input_stream input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2253,10 +2253,10 @@ Examples:
 
   Закодируйте значение fixed64, sfixed64 или double. Вам нужно передать pointer на C-переменную размером 8 bytes.
 
-  **Форма вызова:**
+  **Форма вызова [`pb_encode_fixed64`](../../docs/core_catalog/bindings/document.lm2#L7647):**
 
   ```lm2
-  document\binary\nanopb\pb_encode_fixed64(stream := input_stream; value := input_value)
+  document\binary\nanopb\pb_encode_fixed64(input_stream input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2269,10 +2269,10 @@ Examples:
 
   Закодируйте field подсообщения. Вам нужно передать array pb_field_t и pointer на структуру, как и в случае с pb_encode(). При этом подсообщение кодируется дважды: сначала для расчета размера сообщения, а затем для его фактической записи.
 
-  **Форма вызова:**
+  **Форма вызова [`pb_encode_submessage`](../../docs/core_catalog/bindings/document.lm2#L7627):**
 
   ```lm2
-  document\binary\nanopb\pb_encode_submessage(stream := input_stream; fields := input_fields; src_struct := input_src_struct)
+  document\binary\nanopb\pb_encode_submessage(input_stream input_fields input_src_struct)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2285,10 +2285,10 @@ Examples:
 
   Закодируйте сообщение, чтобы получить размер закодированных данных, но не сохраняйте данные.
 
-  **Форма вызова:**
+  **Форма вызова [`pb_get_encoded_size`](../../docs/core_catalog/bindings/document.lm2#L7704):**
 
   ```lm2
-  document\binary\nanopb\pb_get_encoded_size(size := input_size; fields := input_fields; src_struct := input_src_struct)
+  document\binary\nanopb\pb_get_encoded_size(input_size input_fields input_src_struct)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2301,10 +2301,10 @@ Examples:
 
   function для записи в stream pb_ostream_t. Вы можете использовать это, если вам нужно добавить к сообщению некоторые пользовательские заголовки.
 
-  **Форма вызова:**
+  **Форма вызова [`pb_write`](../../docs/core_catalog/bindings/document.lm2#L7555):**
 
   ```lm2
-  document\binary\nanopb\pb_write(stream := input_stream; buf := input_buf; count := input_count)
+  document\binary\nanopb\pb_write(input_stream input_buf input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

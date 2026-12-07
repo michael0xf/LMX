@@ -9,4 +9,4 @@ probe:
     Seen:
         int: value 0
     run:
-        Seen\value := pair\combine(a := 1; 2)
+        Seen\value := pair\combine(a := 1, 2)

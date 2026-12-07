@@ -160,7 +160,8 @@ def bridge_rows(project):
 def system_rows(project):
     rel = Path('docs/spec/LMX_semantics.en.md')
     lines = (project/rel).read_text().splitlines()
-    start = next(i for i, line in enumerate(lines) if line == '### Auxiliary sys receivers')
+    # Stable section anchors survive editorial heading changes (methods/receivers).
+    start = next(i for i, line in enumerate(lines) if line == '<a id="system-receivers"></a>')
     end = next(i for i in range(start + 1, len(lines)) if lines[i].startswith('`length` stays'))
     text = '\n'.join(lines[start:end])
     names = list(dict.fromkeys(re.findall(r'sys\\([A-Za-z][A-Za-z0-9]*)', text)))
@@ -169,10 +170,10 @@ def system_rows(project):
         'check': 'check(S)', 'checkL3': 'checkL3(S)', 'translate': 'translate(S)',
         'compile': 'compile(S)', 'endturn': 'endturn()', 'native': 'native(S=current DATA)',
         'storage': 'storage(S=current DATA)', 'descriptor': 'descriptor(S=current DATA)',
-        'capacity': 'capacity(S=current DATA)', 'resize': 'resize(S; length)',
-        'reserve': 'reserve(S; capacity)', 'typeof': 'typeof(value)', 'toLmx': 'toLmx(S)',
+        'capacity': 'capacity(S=current DATA)', 'resize': 'resize(S length)',
+        'reserve': 'reserve(S capacity)', 'typeof': 'typeof(value)', 'toLmx': 'toLmx(S)',
         'fromLmx': 'fromLmx(text)', 'assert': 'assert(condition)',
-        'indexof': 'indexof(field; parent) / indexof(field; occurrence; parent)',
+        'indexof': 'indexof(field parent) / indexof(field occurrence parent)',
         'name': 'name(NAME)', 'priority': 'priority(nameText)', 'eval': 'eval(rawOccurrence)'
     }
     for name in names:
@@ -181,13 +182,14 @@ def system_rows(project):
                          signature=signatures.get(name,'see governing source'), source=str(rel), sourceLine=first,
                          status='NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED', cSymbol='', executed=False))
     for name, sig, anchor, package in [
-        ('parent','parent(S=current DATA)', '### Receivers parent,', 'graph'),
-        ('length','length(S=current DATA)', '### Receivers parent,', 'graph'),
+        ('parent','parent(S=current DATA)', '<a id="parent-receiver"></a>', 'graph'),
+        ('length','length(S=current DATA)', '<a id="parent-receiver"></a>', 'graph'),
+        ('moveField','see governing source', 'The `moveField` method moves', 'graph'),
         ('copy','copy(source)', '## 20. Composition', 'graph'),
-        ('merge','merge(first; second; ...)', '## 20. Composition', 'graph'),
-        ('import','import(source; ...)', '### `import`:', 'graph'),
-        ('call','call(code) / call(args; code)', '## 11. Callable', 'call'),
-        ('satisfies','satisfies(candidate; requirement; consumer?)', '## 7. Used interface', 'graph'),
+        ('merge','merge(first second ...)', '## 20. Composition', 'graph'),
+        ('import','import(source ...)', '### `import`:', 'graph'),
+        ('call','call(code) / call(args code)', '## 11. Callable', 'call'),
+        ('satisfies','satisfies(candidate, requirement, consumer?)', '## 7. Used interface', 'graph'),
         ('post','post(exchangeDescription)', '## 28. Ordinary', 'message'),
         ('send','send(public transport form)', '## 28. Ordinary', 'message'),
         ('receive','receive(public transport form)', '## 28. Ordinary', 'message'),

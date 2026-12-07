@@ -10,8 +10,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| netCDF | [Справка](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L63547) | Чтение и запись научных массивов, размерностей, переменных и метаданных. |
-| PnetCDF | [Справка](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L72604) | Параллельный NetCDF предоставляет метаданные научных массивов и ввод-вывод через файловые дескрипторы с поддержкой MPI. |
+| netCDF | [Справка](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L63551) | Чтение и запись научных массивов, размерностей, переменных и метаданных. |
+| PnetCDF | [Справка](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L72608) | Параллельный NetCDF предоставляет метаданные научных массивов и ввод-вывод через файловые дескрипторы с поддержкой MPI. |
 
 <a id="purpose-variables"></a>
 ## Описание переменных
@@ -28,16 +28,16 @@
 | `dimidsp`, `ndims`, `ndimsp`, `dimids` | Измерение и его длина; переменная получает массив dimids из ndims элементов. Include_parents включает измерения родительских групп в запрос. |
 | `varidp`, `dimidsp`, `xtypep`, `ndimsp`, `nattsp`, `nvars`, `varids` | Результаты поиска/описания переменной: ID, тип, размерности и число атрибутов; varids/nvars возвращают перечень переменных. |
 
-- [`document\netcdf\NC_NOTNC4_inq_varids`](../../docs/core_catalog/bindings/document.lm2#L70831)
+- [`document\netcdf\NC_NOTNC4_inq_varids`](../../docs/core_catalog/bindings/document.lm2#L70835)
 
   Не реализовано для таблицы отправки.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-  **Форма вызова:**
+  **Форма вызова [`NC_NOTNC4_inq_varids`](../../docs/core_catalog/bindings/document.lm2#L70835):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_varids(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  document\netcdf\netcdf\NC_NOTNC4_inq_varids(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -46,16 +46,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_869a5ee4046bb2bc).
 
-- [`document\netcdf\NC_RO_def_var`](../../docs/core_catalog/bindings/document.lm2#L64744)
+- [`document\netcdf\NC_RO_def_var`](../../docs/core_catalog/bindings/document.lm2#L64748)
 
   Запрещен доступ read-only.
 
   **Результат:** ::NC_EPERM Не разрешено.
 
-  **Форма вызова:**
+  **Форма вызова [`NC_RO_def_var`](../../docs/core_catalog/bindings/document.lm2#L64748):**
 
   ```lm2
-  document\netcdf\netcdf\NC_RO_def_var(ncid := input_ncid; name := input_name; xtype := input_xtype; ndims := input_ndims; dimidsp := input_dimidsp; varidp := input_varidp)
+  document\netcdf\netcdf\NC_RO_def_var(input_ncid input_name input_xtype input_ndims input_dimidsp input_varidp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -64,16 +64,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_a9ce9e32baddc26f).
 
-- [`document\netcdf\NC_RO_rename_var`](../../docs/core_catalog/bindings/document.lm2#L66510)
+- [`document\netcdf\NC_RO_rename_var`](../../docs/core_catalog/bindings/document.lm2#L66514)
 
   Запрещен доступ read-only.
 
   **Результат:** ::NC_EPERM Не разрешено.
 
-  **Форма вызова:**
+  **Форма вызова [`NC_RO_rename_var`](../../docs/core_catalog/bindings/document.lm2#L66514):**
 
   ```lm2
-  document\netcdf\netcdf\NC_RO_rename_var(ncid := input_ncid; varid := input_varid; name := input_name)
+  document\netcdf\netcdf\NC_RO_rename_var(input_ncid input_varid input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -82,14 +82,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_7eb0ebe92b787783).
 
-- [`document\netcdf\cdl_hdr_inq_var`](../../docs/core_catalog/bindings/document.lm2#L86268)
+- [`document\netcdf\cdl_hdr_inq_var`](../../docs/core_catalog/bindings/document.lm2#L86272)
 
   Возвращает метаданные переменной, заданные ее ID, 'varid'. . Возвращенные метаданные включают имя переменной, внешний datatype netCDF, количество измерений и pointer на array, хранящие все идентификаторы измерений. Примечание. Пользователи не должны изменять содержимое, указанное argument 'name' и 'dimids'.
 
-  **Форма вызова:**
+  **Форма вызова [`cdl_hdr_inq_var`](../../docs/core_catalog/bindings/document.lm2#L86272):**
 
   ```lm2
-  document\netcdf\pnetcdf\cdl_hdr_inq_var(hid := input_hid; varid := input_varid; name := input_name; xtype := input_xtype; ndims := input_ndims; dimids := input_dimids)
+  document\netcdf\pnetcdf\cdl_hdr_inq_var(input_hid input_varid input_name input_xtype input_ndims input_dimids)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -98,7 +98,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_470e3e63720d5a08).
 
-- [`document\netcdf\nc_def_var`](../../docs/core_catalog/bindings/document.lm2#L64766)
+- [`document\netcdf\nc_def_var`](../../docs/core_catalog/bindings/document.lm2#L64770)
 
   Начать _var
 
@@ -144,11 +144,19 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
+  **Форма вызова [`nc_def_var`](../../docs/core_catalog/bindings/document.lm2#L64770):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_def_var(input_ncid input_name input_xtype input_ndims input_dimidsp input_varidp)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [dvar.c:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L141) · [netcdf.h:1239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1239)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_d37cf70c99e74823).
 
-- [`document\netcdf\nc_inq_var`](../../docs/core_catalog/bindings/document.lm2#L69946)
+- [`document\netcdf\nc_inq_var`](../../docs/core_catalog/bindings/document.lm2#L69950)
 
   Пример nc_inq_var_example_id_query_2 (найти ID переменной)
 
@@ -181,11 +189,19 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
+  **Форма вызова [`nc_inq_var`](../../docs/core_catalog/bindings/document.lm2#L69950):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_inq_var(input_ncid input_varid input_name input_xtypep input_ndimsp input_dimidsp input_nattsp)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [dvarinq.c:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarinq.c#L68) · [netcdf.h:1246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1246)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_a3cc35a377878e4b).
 
-- [`document\netcdf\nc_inq_varid`](../../docs/core_catalog/bindings/document.lm2#L64983)
+- [`document\netcdf\nc_inq_varid`](../../docs/core_catalog/bindings/document.lm2#L64987)
 
   Пример nc_inq_varid_example_id_query (найти ID переменной)
 
@@ -209,21 +225,29 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
+  **Форма вызова [`nc_inq_varid`](../../docs/core_catalog/bindings/document.lm2#L64987):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_inq_varid(input_ncid input_name input_varidp)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [dvarinq.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarinq.c#L22) · [netcdf.h:1250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1250)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_f5aee3a7923cf9c6).
 
-- [`document\netcdf\nc_inq_varids`](../../docs/core_catalog/bindings/document.lm2#L70914)
+- [`document\netcdf\nc_inq_varids`](../../docs/core_catalog/bindings/document.lm2#L70918)
 
   Получите список идентификаторов для всех переменных в группе.
 
   **Результат:** ::NC_NOERR Нет ошибок.
   ::NC_EBADID Неверный NCID.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_inq_varids`](../../docs/core_catalog/bindings/document.lm2#L70918):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_varids(ncid := input_ncid; nvars := input_nvars; varids := input_varids)
+  document\netcdf\netcdf\nc_inq_varids(input_ncid input_nvars input_varids)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -232,16 +256,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_e6386adb2874c50f).
 
-- [`document\netcdf\nc_inq_varname`](../../docs/core_catalog/bindings/document.lm2#L69904)
+- [`document\netcdf\nc_inq_varname`](../../docs/core_catalog/bindings/document.lm2#L69908)
 
   **Результат:** ::NC_NOERR Нет ошибок.
   ::NC_EBADID Неверный NCID.
   ::NC_ENOTVAR Недопустимая переменная ID.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_inq_varname`](../../docs/core_catalog/bindings/document.lm2#L69908):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_varname(ncid := input_ncid; varid := input_varid; name := input_name)
+  document\netcdf\netcdf\nc_inq_varname(input_ncid input_varid input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -250,7 +274,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_5c55614b1020eda2).
 
-- [`document\netcdf\nc_inq_varnatts`](../../docs/core_catalog/bindings/document.lm2#L70120)
+- [`document\netcdf\nc_inq_varnatts`](../../docs/core_catalog/bindings/document.lm2#L70124)
 
   Узнайте, сколько атрибутов связано с переменной.
 
@@ -258,10 +282,10 @@
   ::NC_EBADID Неверный NCID.
   ::NC_ENOTVAR Недопустимая переменная ID.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_inq_varnatts`](../../docs/core_catalog/bindings/document.lm2#L70124):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_varnatts(ncid := input_ncid; varid := input_varid; nattsp := input_nattsp)
+  document\netcdf\netcdf\nc_inq_varnatts(input_ncid input_varid input_nattsp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -270,7 +294,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_1990d8bde4ea7808).
 
-- [`document\netcdf\nc_inq_varndims`](../../docs/core_catalog/bindings/document.lm2#L70136)
+- [`document\netcdf\nc_inq_varndims`](../../docs/core_catalog/bindings/document.lm2#L70140)
 
   Узнайте, сколько измерений связано с переменной.
 
@@ -278,10 +302,10 @@
   ::NC_EBADID Неверный NCID.
   ::NC_ENOTVAR Недопустимая переменная ID.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_inq_varndims`](../../docs/core_catalog/bindings/document.lm2#L70140):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_varndims(ncid := input_ncid; varid := input_varid; ndimsp := input_ndimsp)
+  document\netcdf\netcdf\nc_inq_varndims(input_ncid input_varid input_ndimsp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -290,7 +314,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_04ab56fc199fc37d).
 
-- [`document\netcdf\nc_inq_vartype`](../../docs/core_catalog/bindings/document.lm2#L69841)
+- [`document\netcdf\nc_inq_vartype`](../../docs/core_catalog/bindings/document.lm2#L69845)
 
   Узнайте type переменной.
 
@@ -298,10 +322,10 @@
   ::NC_EBADID Неверный NCID.
   ::NC_ENOTVAR Недопустимая переменная ID.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_inq_vartype`](../../docs/core_catalog/bindings/document.lm2#L69845):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_vartype(ncid := input_ncid; varid := input_varid; xtypep := input_xtypep)
+  document\netcdf\netcdf\nc_inq_vartype(input_ncid input_varid input_xtypep)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -310,7 +334,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_0e95e65422892144).
 
-- [`document\netcdf\nc_rename_var`](../../docs/core_catalog/bindings/document.lm2#L66534)
+- [`document\netcdf\nc_rename_var`](../../docs/core_catalog/bindings/document.lm2#L66538)
 
   Переименуйте переменную.
 
@@ -346,119 +370,127 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
+  **Форма вызова [`nc_rename_var`](../../docs/core_catalog/bindings/document.lm2#L66538):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_rename_var(input_ncid input_varid input_name)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [dvar.c:890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L890) · [netcdf.h:1268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1268)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_8ed84bddddd0cca2).
 
-- [`document\netcdf\ncmpi_def_var`](../../docs/core_catalog/bindings/document.lm2#L72819)
+- [`document\netcdf\ncmpi_def_var`](../../docs/core_catalog/bindings/document.lm2#L72823)
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_def_var`](../../docs/core_catalog/bindings/document.lm2#L72823):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_def_var(ncid := input_ncid; name := input_name; xtype := input_xtype; ndims := input_ndims; dimidsp := input_dimidsp; varidp := input_varidp)
+  document\netcdf\pnetcdf\ncmpi_def_var(input_ncid input_name input_xtype input_ndims input_dimidsp input_varidp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [pnetcdf.h.in:814](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L814)
+  Источник: [pnetcdf.h.in:814](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L814) · [pnetcdf.m4:1130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1130)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_ddb1e0d510fe79c9).
 
-- [`document\netcdf\ncmpi_inq_var`](../../docs/core_catalog/bindings/document.lm2#L82042)
+- [`document\netcdf\ncmpi_inq_var`](../../docs/core_catalog/bindings/document.lm2#L82046)
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_inq_var`](../../docs/core_catalog/bindings/document.lm2#L82046):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_var(ncid := input_ncid; varid := input_varid; name := input_name; xtypep := input_xtypep; ndimsp := input_ndimsp; dimidsp := input_dimidsp; nattsp := input_nattsp)
+  document\netcdf\pnetcdf\ncmpi_inq_var(input_ncid input_varid input_name input_xtypep input_ndimsp input_dimidsp input_nattsp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [pnetcdf.h.in:875](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L875)
+  Источник: [pnetcdf.h.in:875](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L875) · [variable.c:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/variable.c#L308)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_85dd51e689f17e90).
 
-- [`document\netcdf\ncmpi_inq_varid`](../../docs/core_catalog/bindings/document.lm2#L72863)
+- [`document\netcdf\ncmpi_inq_varid`](../../docs/core_catalog/bindings/document.lm2#L72867)
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_inq_varid`](../../docs/core_catalog/bindings/document.lm2#L72867):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_varid(ncid := input_ncid; name := input_name; varidp := input_varidp)
+  document\netcdf\pnetcdf\ncmpi_inq_varid(input_ncid input_name input_varidp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [pnetcdf.h.in:879](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L879)
+  Источник: [pnetcdf.h.in:879](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L879) · [variable.c:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/variable.c#L286)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_8896a1fa5c62cfff).
 
-- [`document\netcdf\ncmpi_inq_varname`](../../docs/core_catalog/bindings/document.lm2#L82004)
+- [`document\netcdf\ncmpi_inq_varname`](../../docs/core_catalog/bindings/document.lm2#L82008)
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_inq_varname`](../../docs/core_catalog/bindings/document.lm2#L82008):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_varname(ncid := input_ncid; varid := input_varid; name := input_name)
+  document\netcdf\pnetcdf\ncmpi_inq_varname(input_ncid input_varid input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [pnetcdf.h.in:882](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L882)
+  Источник: [pnetcdf.h.in:882](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L882) · [variable.c:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/variable.c#L342)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_98a0a6e0c507d8c0).
 
-- [`document\netcdf\ncmpi_inq_varnatts`](../../docs/core_catalog/bindings/document.lm2#L82206)
+- [`document\netcdf\ncmpi_inq_varnatts`](../../docs/core_catalog/bindings/document.lm2#L82210)
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_inq_varnatts`](../../docs/core_catalog/bindings/document.lm2#L82210):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_varnatts(ncid := input_ncid; varid := input_varid; nattsp := input_nattsp)
+  document\netcdf\pnetcdf\ncmpi_inq_varnatts(input_ncid input_varid input_nattsp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [pnetcdf.h.in:894](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L894)
+  Источник: [pnetcdf.h.in:894](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L894) · [variable.c:460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/variable.c#L460)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_a6567e217ce48677).
 
-- [`document\netcdf\ncmpi_inq_varndims`](../../docs/core_catalog/bindings/document.lm2#L82219)
+- [`document\netcdf\ncmpi_inq_varndims`](../../docs/core_catalog/bindings/document.lm2#L82223)
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_inq_varndims`](../../docs/core_catalog/bindings/document.lm2#L82223):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_varndims(ncid := input_ncid; varid := input_varid; ndimsp := input_ndimsp)
+  document\netcdf\pnetcdf\ncmpi_inq_varndims(input_ncid input_varid input_ndimsp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [pnetcdf.h.in:888](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L888)
+  Источник: [pnetcdf.h.in:888](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L888) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_0fbac260f3f9b604).
 
-- [`document\netcdf\ncmpi_inq_vartype`](../../docs/core_catalog/bindings/document.lm2#L81920)
+- [`document\netcdf\ncmpi_inq_vartype`](../../docs/core_catalog/bindings/document.lm2#L81924)
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_inq_vartype`](../../docs/core_catalog/bindings/document.lm2#L81924):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_vartype(ncid := input_ncid; varid := input_varid; xtypep := input_xtypep)
+  document\netcdf\pnetcdf\ncmpi_inq_vartype(input_ncid input_varid input_xtypep)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [pnetcdf.h.in:885](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L885)
+  Источник: [pnetcdf.h.in:885](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L885) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_12b108fcce8b74a9).
 
-- [`document\netcdf\ncmpi_rename_var`](../../docs/core_catalog/bindings/document.lm2#L79244)
+- [`document\netcdf\ncmpi_rename_var`](../../docs/core_catalog/bindings/document.lm2#L79248)
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_rename_var`](../../docs/core_catalog/bindings/document.lm2#L79248):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_rename_var(ncid := input_ncid; varid := input_varid; name := input_name)
+  document\netcdf\pnetcdf\ncmpi_rename_var(input_ncid input_varid input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [pnetcdf.h.in:821](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L821)
+  Источник: [pnetcdf.h.in:821](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L821) · [variable.c:600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/variable.c#L600)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_00f17b2dec580ede).
 
@@ -477,7 +509,7 @@ Examples:
         @int: varidp
         return: int
         run:
-            return: document\netcdf\nc_inq_varid(ncid := ncid; name := name; varidp := varidp)
+            return: document\netcdf\nc_inq_varid(ncid name varidp)
 ```
 
 Нативные входы этого примера:
@@ -514,7 +546,7 @@ Examples:
         @int: varidp
         return: int
         run:
-            return: document\netcdf\ncmpi_inq_varid(ncid := ncid; name := name; varidp := varidp)
+            return: document\netcdf\ncmpi_inq_varid(ncid name varidp)
 ```
 
 Нативные входы этого примера:
@@ -547,16 +579,16 @@ Examples:
 | `nparams`, `id`, `params`, `filterids`, `nfilters`, `size`, `nelems`, `preemption` | Ёмкость и число элементов chunk cache, политика вытеснения, выравнивание или фильтр с массивом параметров. Inq получает текущие настройки, set/def задаёт новые. |
 | `no_fill`, `fill_value`, `chunksizesp`, `storage`, `shuffle`, `deflate`, `deflate_level`, `endian` | Способ размещения и размеры chunk, заполнение, фильтры, порядок байтов и квантование. Fill_value имеет тип переменной. |
 
-- [`document\netcdf\NC_NOOP_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L70381)
+- [`document\netcdf\NC_NOOP_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L70385)
 
   Нет операции для запроса фильтра. Сообщает об отсутствии фильтров.
 
   **Результат:** ::NC_NOERR Нет ошибок.
 
-  **Форма вызова:**
+  **Форма вызова [`NC_NOOP_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L70385):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOOP_inq_var_filter_ids(ncid := input_ncid; varid := input_varid; nfilters := input_nfilters; filterids := input_filterids)
+  document\netcdf\netcdf\NC_NOOP_inq_var_filter_ids(input_ncid input_varid input_nfilters input_filterids)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -565,16 +597,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_855542a0a7d4e68e).
 
-- [`document\netcdf\NC_NOOP_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L70513)
+- [`document\netcdf\NC_NOOP_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L70517)
 
   Нет операций для запроса информации о фильтре. Всегда возвращает NC_ENOFILTER.
 
   **Результат:** ::NC_ENOFILTER Фильтр не определен.
 
-  **Форма вызова:**
+  **Форма вызова [`NC_NOOP_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L70517):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOOP_inq_var_filter_info(ncid := input_ncid; varid := input_varid; id := input_id; nparams := input_nparams; params := input_params)
+  document\netcdf\netcdf\NC_NOOP_inq_var_filter_info(input_ncid input_varid input_id input_nparams input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -583,16 +615,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_1b166bce154036a1).
 
-- [`document\netcdf\NC_NOTNC4_def_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L69619)
+- [`document\netcdf\NC_NOTNC4_def_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L69623)
 
   Не реализовано для таблицы отправки.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-  **Форма вызова:**
+  **Форма вызова [`NC_NOTNC4_def_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L69623):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_def_var_chunking(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  document\netcdf\netcdf\NC_NOTNC4_def_var_chunking(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -601,16 +633,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_f6e0e3f51e5678df).
 
-- [`document\netcdf\NC_NOTNC4_def_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L63693)
+- [`document\netcdf\NC_NOTNC4_def_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L63697)
 
   Не реализовано для таблицы отправки.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-  **Форма вызова:**
+  **Форма вызова [`NC_NOTNC4_def_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L63697):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_def_var_deflate(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+  document\netcdf\netcdf\NC_NOTNC4_def_var_deflate(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -619,16 +651,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_72097f93d3f1d6c9).
 
-- [`document\netcdf\NC_NOTNC4_def_var_endian`](../../docs/core_catalog/bindings/document.lm2#L63639)
+- [`document\netcdf\NC_NOTNC4_def_var_endian`](../../docs/core_catalog/bindings/document.lm2#L63643)
 
   Не реализовано для таблицы отправки.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-  **Форма вызова:**
+  **Форма вызова [`NC_NOTNC4_def_var_endian`](../../docs/core_catalog/bindings/document.lm2#L63643):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_def_var_endian(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  document\netcdf\netcdf\NC_NOTNC4_def_var_endian(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -637,16 +669,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_53ac984006016a4b).
 
-- [`document\netcdf\NC_NOTNC4_def_var_filter`](../../docs/core_catalog/bindings/document.lm2#L70558)
+- [`document\netcdf\NC_NOTNC4_def_var_filter`](../../docs/core_catalog/bindings/document.lm2#L70562)
 
   Эти function предназначены для уровней диспетчеризации, которые не реализуют расширенную модель. Они возвращают NC_ENOTNC4.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки
 
-  **Форма вызова:**
+  **Форма вызова [`NC_NOTNC4_def_var_filter`](../../docs/core_catalog/bindings/document.lm2#L70562):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_def_var_filter(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+  document\netcdf\netcdf\NC_NOTNC4_def_var_filter(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -655,16 +687,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_b7ad7bba2cd8b6f9).
 
-- [`document\netcdf\NC_NOTNC4_def_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L63648)
+- [`document\netcdf\NC_NOTNC4_def_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L63652)
 
   Не реализовано для таблицы отправки.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-  **Форма вызова:**
+  **Форма вызова [`NC_NOTNC4_def_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L63652):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_def_var_fletcher32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  document\netcdf\netcdf\NC_NOTNC4_def_var_fletcher32(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -673,16 +705,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_72b8729ee81e3a99).
 
-- [`document\netcdf\NC_NOTNC4_def_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L63674)
+- [`document\netcdf\NC_NOTNC4_def_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L63678)
 
   Не реализовано в некоторых таблицах диспетчеризации.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки
 
-  **Форма вызова:**
+  **Форма вызова [`NC_NOTNC4_def_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L63678):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_def_var_quantize(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  document\netcdf\netcdf\NC_NOTNC4_def_var_quantize(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -691,16 +723,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_4c844d6239b7445c).
 
-- [`document\netcdf\NC_NOTNC4_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L70391)
+- [`document\netcdf\NC_NOTNC4_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L70395)
 
   Не реализовано для таблицы отправки.
 
   **Результат:** ::NC_ENOTNC4 Не файл netCDF-4 .
 
-  **Форма вызова:**
+  **Форма вызова [`NC_NOTNC4_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L70395):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_var_filter_ids(ncid := input_ncid; varid := input_varid; nfilters := input_nfilters; filterids := input_filterids)
+  document\netcdf\netcdf\NC_NOTNC4_inq_var_filter_ids(input_ncid input_varid input_nfilters input_filterids)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -709,16 +741,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_f0a90662feade137).
 
-- [`document\netcdf\NC_NOTNC4_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L70524)
+- [`document\netcdf\NC_NOTNC4_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L70528)
 
   Не реализовано для таблицы отправки.
 
   **Результат:** ::NC_ENOTNC4 Не файл netCDF-4 .
 
-  **Форма вызова:**
+  **Форма вызова [`NC_NOTNC4_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L70528):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_var_filter_info(ncid := input_ncid; varid := input_varid; id := input_id; nparams := input_nparams; params := input_params)
+  document\netcdf\netcdf\NC_NOTNC4_inq_var_filter_info(input_ncid input_varid input_id input_nparams input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -727,16 +759,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_7121ac3c167f796c).
 
-- [`document\netcdf\NC_NOTNC4_inq_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L70174)
+- [`document\netcdf\NC_NOTNC4_inq_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L70178)
 
   Не реализовано в некоторых таблицах диспетчеризации.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки
 
-  **Форма вызова:**
+  **Форма вызова [`NC_NOTNC4_inq_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L70178):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_var_quantize(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  document\netcdf\netcdf\NC_NOTNC4_inq_var_quantize(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -745,16 +777,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_44e006f847da6eb3).
 
-- [`document\netcdf\NC_NOTNC4_set_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L70469)
+- [`document\netcdf\NC_NOTNC4_set_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L70473)
 
   Не реализовано для таблицы отправки.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-  **Форма вызова:**
+  **Форма вызова [`NC_NOTNC4_set_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L70473):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_set_var_chunk_cache(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+  document\netcdf\netcdf\NC_NOTNC4_set_var_chunk_cache(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -763,16 +795,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_653cf386f607aa5f).
 
-- [`document\netcdf\NC_NOTNC4_var_par_access`](../../docs/core_catalog/bindings/document.lm2#L63657)
+- [`document\netcdf\NC_NOTNC4_var_par_access`](../../docs/core_catalog/bindings/document.lm2#L63661)
 
   Не реализовано для таблицы отправки.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-  **Форма вызова:**
+  **Форма вызова [`NC_NOTNC4_var_par_access`](../../docs/core_catalog/bindings/document.lm2#L63661):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_var_par_access(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  document\netcdf\netcdf\NC_NOTNC4_var_par_access(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -781,16 +813,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_1239948be6926fa9).
 
-- [`document\netcdf\NC_RO_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L69668)
+- [`document\netcdf\NC_RO_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L69672)
 
   Доступ к классической модели запрещен.
 
   **Результат:** ::NC_EPERM Не разрешено.
 
-  **Форма вызова:**
+  **Форма вызова [`NC_RO_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L69672):**
 
   ```lm2
-  document\netcdf\netcdf\NC_RO_def_var_fill(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  document\netcdf\netcdf\NC_RO_def_var_fill(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -799,16 +831,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_349173e1120e5b38).
 
-- [`document\netcdf\nc_copy_var`](../../docs/core_catalog/bindings/document.lm2#L63829)
+- [`document\netcdf\nc_copy_var`](../../docs/core_catalog/bindings/document.lm2#L63833)
 
   Это скопирует переменную, которая представляет собой array примитивного type, и ее атрибуты из одного файла в другой, при условии, что измерения в выходном файле уже определены и имеют одинаковые dimension IDs и длину. Однако это не работает для копирования переменных netCDF-4  строкового type или пользовательского type.
 
   **Результат:** ::NC_NOERR Нет ошибок.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_copy_var`](../../docs/core_catalog/bindings/document.lm2#L63833):**
 
   ```lm2
-  document\netcdf\netcdf\nc_copy_var(ncid_in := input_ncid_in; varid := input_varid; ncid_out := input_ncid_out)
+  document\netcdf\netcdf\nc_copy_var(input_ncid_in input_varid input_ncid_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -817,16 +849,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_d82a0b4864b355a5).
 
-- [`document\netcdf\nc_def_var_blosc`](../../docs/core_catalog/bindings/document.lm2#L70599)
+- [`document\netcdf\nc_def_var_blosc`](../../docs/core_catalog/bindings/document.lm2#L70603)
 
   Включите blosc для переменной.
 
   **Результат:** 0 в случае успеха, в противном случае — error code.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_def_var_blosc`](../../docs/core_catalog/bindings/document.lm2#L70603):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_var_blosc(ncid := input_ncid; varid := input_varid; subcompressor := input_subcompressor; level := input_level; blocksize := input_blocksize; addshuffle := input_addshuffle)
+  document\netcdf\netcdf\nc_def_var_blosc(input_ncid input_varid input_subcompressor input_level input_blocksize input_addshuffle)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -835,16 +867,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_b09f7ce46d6e96a3).
 
-- [`document\netcdf\nc_def_var_bzip2`](../../docs/core_catalog/bindings/document.lm2#L63897)
+- [`document\netcdf\nc_def_var_bzip2`](../../docs/core_catalog/bindings/document.lm2#L63901)
 
   function доступа к стандартизированным фильтрам
 
   **Результат:** 0 в случае успеха, в противном случае — error code.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_def_var_bzip2`](../../docs/core_catalog/bindings/document.lm2#L63901):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_var_bzip2(ncid := input_ncid; varid := input_varid; level := input_level)
+  document\netcdf\netcdf\nc_def_var_bzip2(input_ncid input_varid input_level)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -853,7 +885,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_9ead0530927b2205).
 
-- [`document\netcdf\nc_def_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L69650)
+- [`document\netcdf\nc_def_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L69654)
 
   Определите фрагментацию для переменной. Это необходимо сделать после nc_def_var и до nc_enddef.
 
@@ -905,11 +937,19 @@ Examples:
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
+  **Форма вызова [`nc_def_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L69654):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_def_var_chunking(input_ncid input_varid input_storage input_chunksizesp)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [dvar.c:620](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L620) · [netcdf.h:987](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L987)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_00e531642dc6ec99).
 
-- [`document\netcdf\nc_def_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L64004)
+- [`document\netcdf\nc_def_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L64008)
 
   Установите параметры сжатия для переменной. Ниже – быстрее, выше – лучше. Должен вызываться после nc_def_var и перед nc_enddef.
 
@@ -968,11 +1008,19 @@ Examples:
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
+  **Форма вызова [`nc_def_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L64008):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_def_var_deflate(input_ncid input_varid input_shuffle input_deflate input_deflate_level)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [dvar.c:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L326) · [netcdf.h:959](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L959)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_4c58eea15c9cc8d5).
 
-- [`document\netcdf\nc_def_var_endian`](../../docs/core_catalog/bindings/document.lm2#L63863)
+- [`document\netcdf\nc_def_var_endian`](../../docs/core_catalog/bindings/document.lm2#L63867)
 
   Определите byte order переменной.
 
@@ -1012,11 +1060,19 @@ Examples:
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
+  **Форма вызова [`nc_def_var_endian`](../../docs/core_catalog/bindings/document.lm2#L63867):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_def_var_endian(input_ncid input_varid input_endian)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [dvar.c:741](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L741) · [netcdf.h:1005](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1005)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_8c239c93b87a15a8).
 
-- [`document\netcdf\nc_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L69692)
+- [`document\netcdf\nc_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L69696)
 
   Определите поведение значения заполнения для переменной. Это необходимо сделать после nc_def_var и до nc_enddef.
 
@@ -1062,11 +1118,19 @@ Examples:
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
+  **Форма вызова [`nc_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L69696):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_def_var_fill(input_ncid input_varid input_no_fill input_fill_value)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [dvar.c:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L229) · [netcdf.h:996](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L996)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_362115b1a5bbb586).
 
-- [`document\netcdf\nc_def_var_filter`](../../docs/core_catalog/bindings/document.lm2#L70577)
+- [`document\netcdf\nc_def_var_filter`](../../docs/core_catalog/bindings/document.lm2#L70581)
 
   Определить фильтр для переменной
 
@@ -1074,10 +1138,10 @@ Examples:
   ::NC_EINVAL Переменная должна быть разбита на фрагменты.
   ::NC_EBADID Плохой ID.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_def_var_filter`](../../docs/core_catalog/bindings/document.lm2#L70581):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_var_filter(ncid := input_ncid; varid := input_varid; id := input_id; nparams := input_nparams; parms := input_parms)
+  document\netcdf\netcdf\nc_def_var_filter(input_ncid input_varid input_id input_nparams input_parms)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1086,7 +1150,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_c1bf7a7826c9acf8).
 
-- [`document\netcdf\nc_def_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L63881)
+- [`document\netcdf\nc_def_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L63885)
 
   Установите контрольную сумму fletcher32 для переменной. Это необходимо сделать после nc_def_var и до nc_enddef.
 
@@ -1098,10 +1162,10 @@ Examples:
   ::NC_ELATEDEF Слишком поздно менять настройки этой переменной.
   ::NC_EINVAL Неверный ввод
 
-  **Форма вызова:**
+  **Форма вызова [`nc_def_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L63885):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_var_fletcher32(ncid := input_ncid; varid := input_varid; fletcher32 := input_fletcher32)
+  document\netcdf\netcdf\nc_def_var_fletcher32(input_ncid input_varid input_fletcher32)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1110,7 +1174,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_e621a9a185d11660).
 
-- [`document\netcdf\nc_def_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L63976)
+- [`document\netcdf\nc_def_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L63980)
 
   Установите настройки квантования для переменной. Квантование данных улучшает последующее сжатие. Должен вызываться после nc_def_var и перед nc_enddef.
 
@@ -1123,10 +1187,10 @@ Examples:
   ::NC_ELATEDEF — менять настройки этой переменной уже слишком поздно.
   ::NC_EINVAL — недопустимые входные данные.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_def_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L63980):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_var_quantize(ncid := input_ncid; varid := input_varid; quantize_mode := input_quantize_mode; nsd := input_nsd)
+  document\netcdf\netcdf\nc_def_var_quantize(input_ncid input_varid input_quantize_mode input_nsd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1135,7 +1199,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_161b8e5f04a4fa21).
 
-- [`document\netcdf\nc_def_var_szip`](../../docs/core_catalog/bindings/document.lm2#L63932)
+- [`document\netcdf\nc_def_var_szip`](../../docs/core_catalog/bindings/document.lm2#L63936)
 
   Установите сжатие szip для переменной.
 
@@ -1147,10 +1211,10 @@ Examples:
   ::NC_ENOTINDEFINE Не в режиме определения.
   ::NC_EINVAL Неверный ввод или фильтр zlib уже применен к этой переменной.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_def_var_szip`](../../docs/core_catalog/bindings/document.lm2#L63936):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_var_szip(ncid := input_ncid; varid := input_varid; options_mask := input_options_mask; pixels_per_block := input_pixels_per_block)
+  document\netcdf\netcdf\nc_def_var_szip(input_ncid input_varid input_options_mask input_pixels_per_block)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1159,16 +1223,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_40c8e1c80552f50c).
 
-- [`document\netcdf\nc_def_var_zstandard`](../../docs/core_catalog/bindings/document.lm2#L63909)
+- [`document\netcdf\nc_def_var_zstandard`](../../docs/core_catalog/bindings/document.lm2#L63913)
 
   Обратите внимание на использование 'zstandard' вместо 'zstd'.
 
   **Результат:** 0 в случае успеха, в противном случае — error code.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_def_var_zstandard`](../../docs/core_catalog/bindings/document.lm2#L63913):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_var_zstandard(ncid := input_ncid; varid := input_varid; level := input_level)
+  document\netcdf\netcdf\nc_def_var_zstandard(input_ncid input_varid input_level)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1177,7 +1241,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_eb7561ffadab822d).
 
-- [`document\netcdf\nc_inq_type_equal`](../../docs/core_catalog/bindings/document.lm2#L65367)
+- [`document\netcdf\nc_inq_type_equal`](../../docs/core_catalog/bindings/document.lm2#L65371)
 
   Два type равны?
 
@@ -1187,10 +1251,10 @@ Examples:
   ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
   ::NC_EHDFERR Об ошибке сообщил слой HDF5. Это произойдет, если какой-либо из type не был зафиксирован в файле (с помощью nc_enddef()).
 
-  **Форма вызова:**
+  **Форма вызова [`nc_inq_type_equal`](../../docs/core_catalog/bindings/document.lm2#L65371):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_type_equal(ncid1 := input_ncid1; typeid1 := input_typeid1; ncid2 := input_ncid2; typeid2 := input_typeid2; equal := input_equal)
+  document\netcdf\netcdf\nc_inq_type_equal(input_ncid1 input_typeid1 input_ncid2 input_typeid2 input_equal)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1199,16 +1263,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_1eb69ffc8bc03653).
 
-- [`document\netcdf\nc_inq_var_blosc`](../../docs/core_catalog/bindings/document.lm2#L70318)
+- [`document\netcdf\nc_inq_var_blosc`](../../docs/core_catalog/bindings/document.lm2#L70322)
 
   Узнайте, включено ли сжатие Blosc для переменной, и если да, то какие настройки.
 
   **Результат:** 0 в случае успеха, в противном случае — error code.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_inq_var_blosc`](../../docs/core_catalog/bindings/document.lm2#L70322):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_blosc(ncid := input_ncid; varid := input_varid; hasfilterp := input_hasfilterp; subcompressorp := input_subcompressorp; levelp := input_levelp; blocksizep := input_blocksizep; addshufflep := input_addshufflep)
+  document\netcdf\netcdf\nc_inq_var_blosc(input_ncid input_varid input_hasfilterp input_subcompressorp input_levelp input_blocksizep input_addshufflep)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1217,16 +1281,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_2f6269c497998aeb).
 
-- [`document\netcdf\nc_inq_var_bzip2`](../../docs/core_catalog/bindings/document.lm2#L70192)
+- [`document\netcdf\nc_inq_var_bzip2`](../../docs/core_catalog/bindings/document.lm2#L70196)
 
   Узнайте, включено ли сжатие bzip2 для переменной, и, если да, настройку уровня.
 
   **Результат:** 0 в случае успеха, в противном случае — error code.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_inq_var_bzip2`](../../docs/core_catalog/bindings/document.lm2#L70196):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_bzip2(ncid := input_ncid; varid := input_varid; hasfilterp := input_hasfilterp; levelp := input_levelp)
+  document\netcdf\netcdf\nc_inq_var_bzip2(input_ncid input_varid input_hasfilterp input_levelp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1235,7 +1299,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_5483fdcc1e1f077c).
 
-- [`document\netcdf\nc_inq_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L70292)
+- [`document\netcdf\nc_inq_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L70296)
 
   Inq фрагментирование данных для var.
 
@@ -1282,11 +1346,19 @@ Examples:
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
+  **Форма вызова [`nc_inq_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L70296):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_inq_var_chunking(input_ncid input_varid input_storagep input_chunksizesp)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [dvarinq.c:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarinq.c#L404) · [netcdf.h:992](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L992)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_7ab8a83265040399).
 
-- [`document\netcdf\nc_inq_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L70270)
+- [`document\netcdf\nc_inq_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L70274)
 
   Узнайте настройки сжатия var.
 
@@ -1294,10 +1366,10 @@ Examples:
   ::NC_EBADID Неверный NCID.
   ::NC_ENOTVAR Недопустимая переменная ID.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_inq_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L70274):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_deflate(ncid := input_ncid; varid := input_varid; shufflep := input_shufflep; deflatep := input_deflatep; deflate_levelp := input_deflate_levelp)
+  document\netcdf\netcdf\nc_inq_var_deflate(input_ncid input_varid input_shufflep input_deflatep input_deflate_levelp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1306,7 +1378,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_4962ac6426ecf82f).
 
-- [`document\netcdf\nc_inq_var_endian`](../../docs/core_catalog/bindings/document.lm2#L70073)
+- [`document\netcdf\nc_inq_var_endian`](../../docs/core_catalog/bindings/document.lm2#L70077)
 
   Узнайте о byte order переменной.
 
@@ -1315,10 +1387,10 @@ Examples:
   ::NC_EBADID Неверный NCID.
   ::NC_ENOTVAR Недопустимая переменная ID.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_inq_var_endian`](../../docs/core_catalog/bindings/document.lm2#L70077):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_endian(ncid := input_ncid; varid := input_varid; endianp := input_endianp)
+  document\netcdf\netcdf\nc_inq_var_endian(input_ncid input_varid input_endianp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1327,7 +1399,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_b3efe86c7cca5d43).
 
-- [`document\netcdf\nc_inq_var_fill`](../../docs/core_catalog/bindings/document.lm2#L70156)
+- [`document\netcdf\nc_inq_var_fill`](../../docs/core_catalog/bindings/document.lm2#L70160)
 
   Настройка значения заполнения Inq для переменной.
 
@@ -1335,10 +1407,10 @@ Examples:
   ::NC_EBADID Неверный NCID.
   ::NC_ENOTVAR Недопустимая переменная ID.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_inq_var_fill`](../../docs/core_catalog/bindings/document.lm2#L70160):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_fill(ncid := input_ncid; varid := input_varid; no_fill := input_no_fill; fill_valuep := input_fill_valuep)
+  document\netcdf\netcdf\nc_inq_var_fill(input_ncid input_varid input_no_fill input_fill_valuep)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1347,7 +1419,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_e0465e3ca14fbd46).
 
-- [`document\netcdf\nc_inq_var_filter`](../../docs/core_catalog/bindings/document.lm2#L69573)
+- [`document\netcdf\nc_inq_var_filter`](../../docs/core_catalog/bindings/document.lm2#L69577)
 
   Узнайте о первом фильтре по переменной.
 
@@ -1356,10 +1428,10 @@ Examples:
   ::NC_EBADID Неверный NCID.
   ::NC_ENOTVAR Недопустимая переменная ID.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_inq_var_filter`](../../docs/core_catalog/bindings/document.lm2#L69577):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_filter(ncid := input_ncid; varid := input_varid; idp := input_idp; nparams := input_nparams; params := input_params)
+  document\netcdf\netcdf\nc_inq_var_filter(input_ncid input_varid input_idp input_nparams input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1368,7 +1440,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_7d52961a8446bde3).
 
-- [`document\netcdf\nc_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L70404)
+- [`document\netcdf\nc_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L70408)
 
   Как обычно, ожидается, что это будет вызвано дважды: один раз для получения количества фильтров, а затем второй раз для чтения идентификаторов.
 
@@ -1377,10 +1449,10 @@ Examples:
   ::NC_EBADID Неверный ncid ::NC_ENOTVAR Недопустимая переменная ID.
   ::NC_EINVAL Недопустимые argument
 
-  **Форма вызова:**
+  **Форма вызова [`nc_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L70408):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_filter_ids(ncid := input_ncid; varid := input_varid; nfilters := input_nfilters; filterids := input_filterids)
+  document\netcdf\netcdf\nc_inq_var_filter_ids(input_ncid input_varid input_nfilters input_filterids)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1389,7 +1461,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_98525674d546605c).
 
-- [`document\netcdf\nc_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L70538)
+- [`document\netcdf\nc_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L70542)
 
   Узнайте о фильтре с указанным идентификатором по переменной.
 
@@ -1399,10 +1471,10 @@ Examples:
   ::NC_ENOTVAR Недопустимая переменная. ID.
   ::NC_ENOFILTER Для этой переменной не определен фильтр.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L70542):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_filter_info(ncid := input_ncid; varid := input_varid; id := input_id; nparams := input_nparams; params := input_params)
+  document\netcdf\netcdf\nc_inq_var_filter_info(input_ncid input_varid input_id input_nparams input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1411,7 +1483,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_e797dd2c9b42b6b6).
 
-- [`document\netcdf\nc_inq_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L70091)
+- [`document\netcdf\nc_inq_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L70095)
 
   Запросите контрольную сумму fletcher32 для переменной.
 
@@ -1420,10 +1492,10 @@ Examples:
   ::NC_ENOTNC4 — файл не имеет формата netCDF-4.
   ::NC_ENOTVAR — недопустимый идентификатор переменной.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_inq_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L70095):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_fletcher32(ncid := input_ncid; varid := input_varid; fletcher32p := input_fletcher32p)
+  document\netcdf\netcdf\nc_inq_var_fletcher32(input_ncid input_varid input_fletcher32p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1432,16 +1504,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_25fcc724a31ca07e).
 
-- [`document\netcdf\nc_inq_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L70245)
+- [`document\netcdf\nc_inq_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L70249)
 
   Узнайте настройки квантования переменной.
 
   **Результат:** 0 в случае успеха, в противном случае — error code.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_inq_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L70249):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_quantize(ncid := input_ncid; varid := input_varid; quantize_modep := input_quantize_modep; nsdp := input_nsdp)
+  document\netcdf\netcdf\nc_inq_var_quantize(input_ncid input_varid input_quantize_modep input_nsdp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1450,7 +1522,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_0e1e778d135fb414).
 
-- [`document\netcdf\nc_inq_var_szip`](../../docs/core_catalog/bindings/document.lm2#L70227)
+- [`document\netcdf\nc_inq_var_szip`](../../docs/core_catalog/bindings/document.lm2#L70231)
 
   Узнайте настройки szip var.
 
@@ -1459,10 +1531,10 @@ Examples:
   ::NC_ENOTVAR Недопустимая переменная ID.
   ::NC_EFILTER Filter, ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_inq_var_szip`](../../docs/core_catalog/bindings/document.lm2#L70231):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_szip(ncid := input_ncid; varid := input_varid; options_maskp := input_options_maskp; pixels_per_blockp := input_pixels_per_blockp)
+  document\netcdf\netcdf\nc_inq_var_szip(input_ncid input_varid input_options_maskp input_pixels_per_blockp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1471,16 +1543,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_4ef6730158b17e47).
 
-- [`document\netcdf\nc_inq_var_zstandard`](../../docs/core_catalog/bindings/document.lm2#L70204)
+- [`document\netcdf\nc_inq_var_zstandard`](../../docs/core_catalog/bindings/document.lm2#L70208)
 
   Узнайте, включено ли сжатие Zstandard для переменной, и, если да, настройку уровня.
 
   **Результат:** 0 в случае успеха, в противном случае — error code.
 
-  **Форма вызова:**
+  **Форма вызова [`nc_inq_var_zstandard`](../../docs/core_catalog/bindings/document.lm2#L70208):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_zstandard(ncid := input_ncid; varid := input_varid; hasfilterp := input_hasfilterp; levelp := input_levelp)
+  document\netcdf\netcdf\nc_inq_var_zstandard(input_ncid input_varid input_hasfilterp input_levelp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1489,7 +1561,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_33e3755842542838).
 
-- [`document\netcdf\nc_set_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L70493)
+- [`document\netcdf\nc_set_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L70497)
 
   Установите размер cache для каждой переменной, нелемы и политику вытеснения.
 
@@ -1526,11 +1598,19 @@ Examples:
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
+  **Форма вызова [`nc_set_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L70497):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_set_var_chunk_cache(input_ncid input_varid input_size input_nelems input_preemption)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [dvar.c:1335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L1335) · [netcdf.h:1038](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1038)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_da8bfe0e26c036f7).
 
-- [`document\netcdf\nc_var_par_access`](../../docs/core_catalog/bindings/document.lm2#L63950)
+- [`document\netcdf\nc_var_par_access`](../../docs/core_catalog/bindings/document.lm2#L63954)
 
   Измените переменную с независимого (по умолчанию) на коллективный доступ.
 
@@ -1580,32 +1660,40 @@ Examples:
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
-  Источник: [dparallel.c:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dparallel.c#L292) · [netcdf_par.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_par.h#L44)
-
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_611929f078aaa144).
-
-- [`document\netcdf\ncmpi_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L81752)
-
-  **Форма вызова:**
+  **Форма вызова [`nc_var_par_access`](../../docs/core_catalog/bindings/document.lm2#L63954):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_def_var_fill(ncid := input_ncid; varid := input_varid; no_fill := input_no_fill; fill_value := input_fill_value)
+  document\netcdf\netcdf\nc_var_par_access(input_ncid input_varid input_par_access)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [pnetcdf.h.in:801](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L801)
+  Источник: [dparallel.c:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dparallel.c#L292) · [netcdf_par.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_par.h#L44)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_611929f078aaa144).
+
+- [`document\netcdf\ncmpi_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L81756)
+
+  **Форма вызова [`ncmpi_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L81756):**
+
+  ```lm2
+  document\netcdf\pnetcdf\ncmpi_def_var_fill(input_ncid input_varid input_no_fill input_fill_value)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+  Источник: [pnetcdf.h.in:801](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L801) · [variable.c:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/variable.c#L238)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_98ad0ab0d042adb2).
 
-- [`document\netcdf\ncmpi_fill_var_rec`](../../docs/core_catalog/bindings/document.lm2#L72939)
+- [`document\netcdf\ncmpi_fill_var_rec`](../../docs/core_catalog/bindings/document.lm2#L72943)
 
   этот API является коллективным и может вызываться только в режиме коллективных данных.
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_fill_var_rec`](../../docs/core_catalog/bindings/document.lm2#L72943):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_fill_var_rec(ncid := input_ncid; varid := input_varid; recno := input_recno)
+  document\netcdf\pnetcdf\ncmpi_fill_var_rec(input_ncid input_varid input_recno)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1614,14 +1702,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_2135a21b4726326f).
 
-- [`document\netcdf\ncmpi_inq_num_fix_vars`](../../docs/core_catalog/bindings/document.lm2#L86485)
+- [`document\netcdf\ncmpi_inq_num_fix_vars`](../../docs/core_catalog/bindings/document.lm2#L86489)
 
   Это независимая подпрограмма.
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_inq_num_fix_vars`](../../docs/core_catalog/bindings/document.lm2#L86489):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_num_fix_vars(ncid := input_ncid; nvarsp := input_nvarsp)
+  document\netcdf\pnetcdf\ncmpi_inq_num_fix_vars(input_ncid input_nvarsp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1630,14 +1718,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_9390036dd809a723).
 
-- [`document\netcdf\ncmpi_inq_num_rec_vars`](../../docs/core_catalog/bindings/document.lm2#L86492)
+- [`document\netcdf\ncmpi_inq_num_rec_vars`](../../docs/core_catalog/bindings/document.lm2#L86496)
 
   Это независимая подпрограмма.
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_inq_num_rec_vars`](../../docs/core_catalog/bindings/document.lm2#L86496):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_num_rec_vars(ncid := input_ncid; nvarsp := input_nvarsp)
+  document\netcdf\pnetcdf\ncmpi_inq_num_rec_vars(input_ncid input_nvarsp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1646,42 +1734,42 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_4c81b34e7c4b67b2).
 
-- [`document\netcdf\ncmpi_inq_var_fill`](../../docs/core_catalog/bindings/document.lm2#L86196)
+- [`document\netcdf\ncmpi_inq_var_fill`](../../docs/core_catalog/bindings/document.lm2#L86200)
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_inq_var_fill`](../../docs/core_catalog/bindings/document.lm2#L86200):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_var_fill(ncid := input_ncid; varid := input_varid; no_fill := input_no_fill; fill_value := input_fill_value)
+  document\netcdf\pnetcdf\ncmpi_inq_var_fill(input_ncid input_varid input_no_fill input_fill_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [pnetcdf.h.in:927](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L927)
+  Источник: [pnetcdf.h.in:927](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L927) · [variable.c:510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/variable.c#L510)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_2bce5e1237e23352).
 
-- [`document\netcdf\ncmpi_inq_varoffset`](../../docs/core_catalog/bindings/document.lm2#L81869)
+- [`document\netcdf\ncmpi_inq_varoffset`](../../docs/core_catalog/bindings/document.lm2#L81873)
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_inq_varoffset`](../../docs/core_catalog/bindings/document.lm2#L81873):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_varoffset(ncid := input_ncid; varid := input_varid; offset := input_offset)
+  document\netcdf\pnetcdf\ncmpi_inq_varoffset(input_ncid input_varid input_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [pnetcdf.h.in:897](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L897)
+  Источник: [pnetcdf.h.in:897](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L897) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_58cbecb9e00a8ee3).
 
-- [`document\netcdf\ncvardef`](../../docs/core_catalog/bindings/document.lm2#L64722)
+- [`document\netcdf\ncvardef`](../../docs/core_catalog/bindings/document.lm2#L64726)
 
   **Результат:** varid или -1 в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`ncvardef`](../../docs/core_catalog/bindings/document.lm2#L64726):**
 
   ```lm2
-  document\netcdf\netcdf\ncvardef(ncid := input_ncid; name := input_name; xtype := input_xtype; ndims := input_ndims; dimidsp := input_dimidsp)
+  document\netcdf\netcdf\ncvardef(input_ncid input_name input_xtype input_ndims input_dimidsp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1690,14 +1778,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_ecce0d206bc512e6).
 
-- [`document\netcdf\ncvarid`](../../docs/core_catalog/bindings/document.lm2#L64689)
+- [`document\netcdf\ncvarid`](../../docs/core_catalog/bindings/document.lm2#L64693)
 
   **Результат:** varid или -1 в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`ncvarid`](../../docs/core_catalog/bindings/document.lm2#L64693):**
 
   ```lm2
-  document\netcdf\netcdf\ncvarid(ncid := input_ncid; name := input_name)
+  document\netcdf\netcdf\ncvarid(input_ncid input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

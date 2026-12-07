@@ -9,7 +9,7 @@ C99CallbackAdapters_postgresql_postgresql_libpq:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_postgresql_postgresql_libpq\Callbacks\PGEventProc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_postgresql_postgresql_libpq\capi_877f3a8f3186cfe0; sourceId := "capi_877f3a8f3186cfe0"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_postgresql_postgresql_libpq\Callbacks\PGEventProc, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_postgresql_postgresql_libpq\capi_877f3a8f3186cfe0, sourceId := "capi_877f3a8f3186cfe0", context := context, owner := owner, lifetime := lifetime)
         ---
         PQauthDataHook_type:
             @C99Signatures_postgresql_postgresql_libpq\Callbacks\PQauthDataHook_type: target
@@ -20,7 +20,7 @@ C99CallbackAdapters_postgresql_postgresql_libpq:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_postgresql_postgresql_libpq\Callbacks\PQauthDataHook_type; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_postgresql_postgresql_libpq\capi_8326d3064aeb6728; sourceId := "capi_8326d3064aeb6728"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_postgresql_postgresql_libpq\Callbacks\PQauthDataHook_type, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_postgresql_postgresql_libpq\capi_8326d3064aeb6728, sourceId := "capi_8326d3064aeb6728", context := context, owner := owner, lifetime := lifetime)
         ---
         PQnoticeProcessor:
             @C99Signatures_postgresql_postgresql_libpq\Callbacks\PQnoticeProcessor: target
@@ -31,7 +31,7 @@ C99CallbackAdapters_postgresql_postgresql_libpq:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_postgresql_postgresql_libpq\Callbacks\PQnoticeProcessor; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_postgresql_postgresql_libpq\capi_8f0d019f4d84f78b; sourceId := "capi_8f0d019f4d84f78b"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_postgresql_postgresql_libpq\Callbacks\PQnoticeProcessor, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_postgresql_postgresql_libpq\capi_8f0d019f4d84f78b, sourceId := "capi_8f0d019f4d84f78b", context := context, owner := owner, lifetime := lifetime)
         ---
         PQnoticeReceiver:
             @C99Signatures_postgresql_postgresql_libpq\Callbacks\PQnoticeReceiver: target
@@ -42,7 +42,7 @@ C99CallbackAdapters_postgresql_postgresql_libpq:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_postgresql_postgresql_libpq\Callbacks\PQnoticeReceiver; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_postgresql_postgresql_libpq\capi_fefd8983d2fa581e; sourceId := "capi_fefd8983d2fa581e"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_postgresql_postgresql_libpq\Callbacks\PQnoticeReceiver, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_postgresql_postgresql_libpq\capi_fefd8983d2fa581e, sourceId := "capi_fefd8983d2fa581e", context := context, owner := owner, lifetime := lifetime)
         ---
         PQsslKeyPassHook_OpenSSL_type:
             @C99Signatures_postgresql_postgresql_libpq\Callbacks\PQsslKeyPassHook_OpenSSL_type: target
@@ -53,7 +53,7 @@ C99CallbackAdapters_postgresql_postgresql_libpq:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_postgresql_postgresql_libpq\Callbacks\PQsslKeyPassHook_OpenSSL_type; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_postgresql_postgresql_libpq\capi_b9a5215b23ed5a40; sourceId := "capi_b9a5215b23ed5a40"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_postgresql_postgresql_libpq\Callbacks\PQsslKeyPassHook_OpenSSL_type, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_postgresql_postgresql_libpq\capi_b9a5215b23ed5a40, sourceId := "capi_b9a5215b23ed5a40", context := context, owner := owner, lifetime := lifetime)
         ---
         async:
             @C99Signatures_postgresql_postgresql_libpq\Callbacks\async: target
@@ -64,7 +64,7 @@ C99CallbackAdapters_postgresql_postgresql_libpq:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_postgresql_postgresql_libpq\Callbacks\async; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_postgresql_postgresql_libpq\capi_4895de08be0c2dcc; sourceId := "capi_4895de08be0c2dcc"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_postgresql_postgresql_libpq\Callbacks\async, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_postgresql_postgresql_libpq\capi_4895de08be0c2dcc, sourceId := "capi_4895de08be0c2dcc", context := context, owner := owner, lifetime := lifetime)
         ---
         cleanup:
             @C99Signatures_postgresql_postgresql_libpq\Callbacks\cleanup: target
@@ -75,7 +75,7 @@ C99CallbackAdapters_postgresql_postgresql_libpq:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_postgresql_postgresql_libpq\Callbacks\cleanup; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_postgresql_postgresql_libpq\capi_02db1bc87e1a16ff; sourceId := "capi_02db1bc87e1a16ff"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_postgresql_postgresql_libpq\Callbacks\cleanup, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_postgresql_postgresql_libpq\capi_02db1bc87e1a16ff, sourceId := "capi_02db1bc87e1a16ff", context := context, owner := owner, lifetime := lifetime)
         ---
         pgthreadlock_t:
             @C99Signatures_postgresql_postgresql_libpq\Callbacks\pgthreadlock_t: target
@@ -86,7 +86,7 @@ C99CallbackAdapters_postgresql_postgresql_libpq:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_postgresql_postgresql_libpq\Callbacks\pgthreadlock_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_postgresql_postgresql_libpq\capi_46c2ef5338c72af4; sourceId := "capi_46c2ef5338c72af4"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_postgresql_postgresql_libpq\Callbacks\pgthreadlock_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_postgresql_postgresql_libpq\capi_46c2ef5338c72af4, sourceId := "capi_46c2ef5338c72af4", context := context, owner := owner, lifetime := lifetime)
 
 C99CallbackBuilderSignatures_postgresql_postgresql_libpq:
     Callbacks:

@@ -20,7 +20,7 @@ SharedPair:
 SharingProbe:
     return: int
     run:
-        @: copied (merge(@SharedPair; ()))
+        @: copied (merge(@SharedPair, ()))
         copied\left\value := 21
         return: copied\right\value * 100 + SharedValue\value
 ```

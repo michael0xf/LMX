@@ -53,7 +53,7 @@ Example:
         int: i 0
         while: 1
             if: balance < 0
-                FxSeqPush\append(out; (balance record))
+                FxSeqPush\append(out, (balance record))
             if: i = length(xs)
                 break
             balance += xs[i]
@@ -78,7 +78,7 @@ Example:
     return: @
     run:
         throws: copy(@scanl\throws) copy(@record\throws) copy(@filter\throws)
-        return: filter(scanl(xs; (seed record); `+`); @Negative\accepts)
+        return: filter(scanl(xs, (seed record), `+`), @Negative\accepts)
 ```
 
 [Полный исходник](source/lmx/J08.lm3). 211 непробельных символов; 12 непустых строк. Все объявления и Throws включены.

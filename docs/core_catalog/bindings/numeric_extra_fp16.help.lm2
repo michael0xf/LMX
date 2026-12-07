@@ -44,7 +44,7 @@ C99Help_numeric_extra_fp16:
             c.uint16_t: encoded
             return: float
             run:
-                return: number\float\lmx_fp16_ieee_to_float(encoded := encoded)
+                return: number\float\lmx_fp16_ieee_to_float(encoded)
     ---
     Tests:
         []char: file "numeric_extra_fp16.help.lm2"
@@ -58,7 +58,7 @@ C99Help_numeric_extra_fp16:
             return: int
             check:
                 c.uint16_t: input00_00 encoded
-                float: actual00 C99Help_numeric_extra_fp16\Examples\usage\run(encoded := input00_00)
+                float: actual00 C99Help_numeric_extra_fp16\Examples\usage\run(input00_00)
                 if: actual00 != (1.5)
                     return: 0
                 return: 1

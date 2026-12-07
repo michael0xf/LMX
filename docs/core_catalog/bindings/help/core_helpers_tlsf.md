@@ -4,16 +4,18 @@ Pinned source version: `3.1 header API; pinned snapshot 2020-03-29`. License: BS
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_a4a44249e1e80267"></a>
 ## `tlsf_add_pool`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tlsf` | `tlsf_t` | Parameter of the source C declaration. |
-| `mem` | `void *` | Parameter of the source C declaration. |
-| `bytes` | `size_t` | Parameter of the source C declaration. |
+| `tlsf` | `c.tlsf_t` | — |
+| `mem` | `@` | — |
+| `bytes` | `size_t` | — |
 
 ```c
 pool_t tlsf_add_pool ( tlsf_t tlsf , void * mem , size_t bytes )
@@ -23,10 +25,10 @@ Add/remove memory pools.
 
 **Native result:** `pool_t`.
 
-**Call shape:**
+**Call shape [`tlsf_add_pool`](../os.lm2#L4513):**
 
 ```lm2
-os\memory\tlsf\tlsf_add_pool(tlsf := input_tlsf; mem := input_mem; bytes := input_bytes)
+os\memory\tlsf\tlsf_add_pool(input_tlsf input_mem input_bytes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -55,7 +57,7 @@ os\memory\tlsf\tlsf_align_size()
 
 Source-grounded example from the component help. Expected result: 8. Execution: NOT_RUN.
 
-**Call shape:**
+**Call shape [`tlsf_align_size`](../os.lm2#L4578):**
 
 ```lm2
 os\memory\tlsf\tlsf_align_size()
@@ -81,7 +83,7 @@ size_t tlsf_alloc_overhead ( void )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`tlsf_alloc_overhead`](../os.lm2#L4583):**
 
 ```lm2
 os\memory\tlsf\tlsf_alloc_overhead()
@@ -99,9 +101,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ptr` | `void *` | Parameter of the source C declaration. |
+| `ptr` | `@` | — |
 
 ```c
 size_t tlsf_block_size ( void * ptr )
@@ -111,10 +113,10 @@ Returns internal block size, not original request size
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`tlsf_block_size`](../os.lm2#L4627):**
 
 ```lm2
-os\memory\tlsf\tlsf_block_size(ptr := input_ptr)
+os\memory\tlsf\tlsf_block_size(input_ptr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -135,7 +137,7 @@ size_t tlsf_block_size_max ( void )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`tlsf_block_size_max`](../os.lm2#L4588):**
 
 ```lm2
 os\memory\tlsf\tlsf_block_size_max()
@@ -161,7 +163,7 @@ size_t tlsf_block_size_min ( void )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`tlsf_block_size_min`](../os.lm2#L4593):**
 
 ```lm2
 os\memory\tlsf\tlsf_block_size_min()
@@ -179,9 +181,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tlsf` | `tlsf_t` | Parameter of the source C declaration. |
+| `tlsf` | `c.tlsf_t` | — |
 
 ```c
 int tlsf_check ( tlsf_t tlsf )
@@ -191,10 +193,10 @@ Returns nonzero if any internal consistency check fails.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`tlsf_check`](../os.lm2#L4455):**
 
 ```lm2
-os\memory\tlsf\tlsf_check(tlsf := input_tlsf)
+os\memory\tlsf\tlsf_check(input_tlsf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -207,9 +209,9 @@ Source: [tlsf.h:82](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `pool_t` | Parameter of the source C declaration. |
+| `pool` | `c.pool_t` | — |
 
 ```c
 int tlsf_check_pool ( pool_t pool )
@@ -217,10 +219,10 @@ int tlsf_check_pool ( pool_t pool )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`tlsf_check_pool`](../os.lm2#L4435):**
 
 ```lm2
-os\memory\tlsf\tlsf_check_pool(pool := input_pool)
+os\memory\tlsf\tlsf_check_pool(input_pool)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -235,9 +237,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mem` | `void *` | Parameter of the source C declaration. |
+| `mem` | `@` | — |
 
 ```c
 tlsf_t tlsf_create ( void * mem )
@@ -247,10 +249,10 @@ Create/destroy a memory pool.
 
 **Native result:** `tlsf_t`.
 
-**Call shape:**
+**Call shape [`tlsf_create`](../os.lm2#L4617):**
 
 ```lm2
-os\memory\tlsf\tlsf_create(mem := input_mem)
+os\memory\tlsf\tlsf_create(input_mem)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -263,10 +265,10 @@ Source: [tlsf.h:52](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mem` | `void *` | Parameter of the source C declaration. |
-| `bytes` | `size_t` | Parameter of the source C declaration. |
+| `mem` | `@` | — |
+| `bytes` | `size_t` | — |
 
 ```c
 tlsf_t tlsf_create_with_pool ( void * mem , size_t bytes )
@@ -274,10 +276,10 @@ tlsf_t tlsf_create_with_pool ( void * mem , size_t bytes )
 
 **Native result:** `tlsf_t`.
 
-**Call shape:**
+**Call shape [`tlsf_create_with_pool`](../os.lm2#L4569):**
 
 ```lm2
-os\memory\tlsf\tlsf_create_with_pool(mem := input_mem; bytes := input_bytes)
+os\memory\tlsf\tlsf_create_with_pool(input_mem input_bytes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -292,9 +294,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tlsf` | `tlsf_t` | Parameter of the source C declaration. |
+| `tlsf` | `c.tlsf_t` | — |
 
 ```c
 void tlsf_destroy ( tlsf_t tlsf )
@@ -302,10 +304,10 @@ void tlsf_destroy ( tlsf_t tlsf )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`tlsf_destroy`](../os.lm2#L4463):**
 
 ```lm2
-os\memory\tlsf\tlsf_destroy(tlsf := input_tlsf)
+os\memory\tlsf\tlsf_destroy(input_tlsf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -320,10 +322,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tlsf` | `tlsf_t` | Parameter of the source C declaration. |
-| `ptr` | `void *` | Parameter of the source C declaration. |
+| `tlsf` | `c.tlsf_t` | — |
+| `ptr` | `@` | — |
 
 ```c
 void tlsf_free ( tlsf_t tlsf , void * ptr )
@@ -331,10 +333,10 @@ void tlsf_free ( tlsf_t tlsf , void * ptr )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`tlsf_free`](../os.lm2#L4498):**
 
 ```lm2
-os\memory\tlsf\tlsf_free(tlsf := input_tlsf; ptr := input_ptr)
+os\memory\tlsf\tlsf_free(input_tlsf input_ptr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -349,9 +351,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tlsf` | `tlsf_t` | Parameter of the source C declaration. |
+| `tlsf` | `c.tlsf_t` | — |
 
 ```c
 pool_t tlsf_get_pool ( tlsf_t tlsf )
@@ -359,10 +361,10 @@ pool_t tlsf_get_pool ( tlsf_t tlsf )
 
 **Native result:** `pool_t`.
 
-**Call shape:**
+**Call shape [`tlsf_get_pool`](../os.lm2#L4445):**
 
 ```lm2
-os\memory\tlsf\tlsf_get_pool(tlsf := input_tlsf)
+os\memory\tlsf\tlsf_get_pool(input_tlsf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -377,10 +379,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tlsf` | `tlsf_t` | Parameter of the source C declaration. |
-| `bytes` | `size_t` | Parameter of the source C declaration. |
+| `tlsf` | `c.tlsf_t` | — |
+| `bytes` | `size_t` | — |
 
 ```c
 void * tlsf_malloc ( tlsf_t tlsf , size_t bytes )
@@ -390,10 +392,10 @@ malloc/memalign/realloc/free replacements.
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`tlsf_malloc`](../os.lm2#L4543):**
 
 ```lm2
-os\memory\tlsf\tlsf_malloc(tlsf := input_tlsf; bytes := input_bytes)
+os\memory\tlsf\tlsf_malloc(input_tlsf input_bytes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -406,11 +408,11 @@ Source: [tlsf.h:62](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tlsf` | `tlsf_t` | Parameter of the source C declaration. |
-| `align` | `size_t` | Parameter of the source C declaration. |
-| `bytes` | `size_t` | Parameter of the source C declaration. |
+| `tlsf` | `c.tlsf_t` | — |
+| `align` | `size_t` | — |
+| `bytes` | `size_t` | — |
 
 ```c
 void * tlsf_memalign ( tlsf_t tlsf , size_t align , size_t bytes )
@@ -418,10 +420,10 @@ void * tlsf_memalign ( tlsf_t tlsf , size_t align , size_t bytes )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`tlsf_memalign`](../os.lm2#L4557):**
 
 ```lm2
-os\memory\tlsf\tlsf_memalign(tlsf := input_tlsf; align := input_align; bytes := input_bytes)
+os\memory\tlsf\tlsf_memalign(input_tlsf input_align input_bytes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -446,7 +448,7 @@ size_t tlsf_pool_overhead ( void )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`tlsf_pool_overhead`](../os.lm2#L4600):**
 
 ```lm2
 os\memory\tlsf\tlsf_pool_overhead()
@@ -462,11 +464,11 @@ Source: [tlsf.c:965](https://github.com/mattconte/tlsf/blob/deff9ab509341f264add
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tlsf` | `tlsf_t` | Parameter of the source C declaration. |
-| `ptr` | `void *` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
+| `tlsf` | `c.tlsf_t` | — |
+| `ptr` | `@` | — |
+| `size` | `size_t` | — |
 
 ```c
 void * tlsf_realloc ( tlsf_t tlsf , void * ptr , size_t size )
@@ -476,10 +478,10 @@ void * tlsf_realloc ( tlsf_t tlsf , void * ptr , size_t size )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`tlsf_realloc`](../os.lm2#L4530):**
 
 ```lm2
-os\memory\tlsf\tlsf_realloc(tlsf := input_tlsf; ptr := input_ptr; size := input_size)
+os\memory\tlsf\tlsf_realloc(input_tlsf input_ptr input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -492,10 +494,10 @@ Source: [tlsf.c:1195](https://github.com/mattconte/tlsf/blob/deff9ab509341f264ad
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tlsf` | `tlsf_t` | Parameter of the source C declaration. |
-| `pool` | `pool_t` | Parameter of the source C declaration. |
+| `tlsf` | `c.tlsf_t` | — |
+| `pool` | `c.pool_t` | — |
 
 ```c
 void tlsf_remove_pool ( tlsf_t tlsf , pool_t pool )
@@ -503,10 +505,10 @@ void tlsf_remove_pool ( tlsf_t tlsf , pool_t pool )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`tlsf_remove_pool`](../os.lm2#L4487):**
 
 ```lm2
-os\memory\tlsf\tlsf_remove_pool(tlsf := input_tlsf; pool := input_pool)
+os\memory\tlsf\tlsf_remove_pool(input_tlsf input_pool)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -534,7 +536,7 @@ Overheads/limits of internal structures.
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`tlsf_size`](../os.lm2#L4606):**
 
 ```lm2
 os\memory\tlsf\tlsf_size()
@@ -550,11 +552,11 @@ Source: [tlsf.c:941](https://github.com/mattconte/tlsf/blob/deff9ab509341f264add
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `pool_t` | Parameter of the source C declaration. |
-| `walker` | `tlsf_walker` | Parameter of the source C declaration. |
-| `user` | `void *` | Parameter of the source C declaration. |
+| `pool` | `c.pool_t` | — |
+| `walker` | `c.tlsf_walker` | — |
+| `user` | `@` | — |
 
 ```c
 void tlsf_walk_pool ( pool_t pool , tlsf_walker walker , void * user )
@@ -562,10 +564,10 @@ void tlsf_walk_pool ( pool_t pool , tlsf_walker walker , void * user )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`tlsf_walk_pool`](../os.lm2#L4476):**
 
 ```lm2
-os\memory\tlsf\tlsf_walk_pool(pool := input_pool; walker := input_walker; user := input_user)
+os\memory\tlsf\tlsf_walk_pool(input_pool input_walker input_user)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

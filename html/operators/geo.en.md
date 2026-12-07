@@ -67,6 +67,14 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`radsToDegs`](../../docs/core_catalog/bindings/geo.lm2#L2400):**
+
+  ```lm2
+  geo\h3\radsToDegs(input_radians)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [h3api.h.in:364](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L364) · [edge.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/edge.c#L37)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_18a4a69943cea89d).
@@ -93,6 +101,14 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`degsToRads`](../../docs/core_catalog/bindings/geo.lm2#L2391):**
+
+  ```lm2
+  geo\h3\degsToRads(input_degrees)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [h3api.h.in:356](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L356) · [index.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/index.c#L28)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_3932e2695b69a859).
@@ -118,6 +134,14 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`cellToLatLng`](../../docs/core_catalog/bindings/geo.lm2#L2766):**
+
+  ```lm2
+  geo\h3\cellToLatLng(input_h3 input_g)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [h3api.h.in:243](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L243) · [index.c:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/index.c#L54)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_a55975fb79c71cfe).
@@ -138,6 +162,14 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`geod_direct`](../../docs/core_catalog/bindings/geo.lm2#L1831):**
+
+  ```lm2
+  geo\geodesic\geod_direct(input_g input_lat1 input_lon1 input_azi1 input_s12 input_plat2 input_plon2 input_pazi2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [geodesic.h:147](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L147) · [geodesic.h:183](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L183)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_0c21c2a7b33f129b).
@@ -146,10 +178,10 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   Initialize a geod_geodesicline object in terms of the direct geodesic problem.
 
-  **Call shape:**
+  **Call shape [`geod_directline`](../../docs/core_catalog/bindings/geo.lm2#L2117):**
 
   ```lm2
-  geo\geodesic\geod_directline(l := input_l; g := input_g; lat1 := input_lat1; lon1 := input_lon1; azi1 := input_azi1; s12 := input_s12; caps := input_caps)
+  geo\geodesic\geod_directline(input_l input_g input_lat1 input_lon1 input_azi1 input_s12 input_caps)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -164,10 +196,10 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   **Result:** `a12` arc length from point 1 to point 2 (degrees).
 
-  **Call shape:**
+  **Call shape [`geod_gendirect`](../../docs/core_catalog/bindings/geo.lm2#L1991):**
 
   ```lm2
-  geo\geodesic\geod_gendirect(g := input_g; lat1 := input_lat1; lon1 := input_lon1; azi1 := input_azi1; flags := input_flags; s12_a12 := input_s12_a12; plat2 := input_plat2; plon2 := input_plon2; pazi2 := input_pazi2; ps12 := input_ps12; pm12 := input_pm12; pM12 := input_pM12; pM21 := input_pM21; pS12 := input_pS12)
+  geo\geodesic\geod_gendirect(input_g input_lat1 input_lon1 input_azi1 input_flags input_s12_a12 input_plat2 input_plon2 input_pazi2 input_ps12 input_pm12 input_pM12 input_pM21 input_pS12)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -180,10 +212,10 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   Initialize a geod_geodesicline object in terms of the direct geodesic problem specified in terms of either distance or arc length.
 
-  **Call shape:**
+  **Call shape [`geod_gendirectline`](../../docs/core_catalog/bindings/geo.lm2#L2197):**
 
   ```lm2
-  geo\geodesic\geod_gendirectline(l := input_l; g := input_g; lat1 := input_lat1; lon1 := input_lon1; azi1 := input_azi1; flags := input_flags; s12_a12 := input_s12_a12; caps := input_caps)
+  geo\geodesic\geod_gendirectline(input_l input_g input_lat1 input_lon1 input_azi1 input_flags input_s12_a12 input_caps)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -198,10 +230,10 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   **Result:** `a12` arc length from point 1 to point 2 (degrees).
 
-  **Call shape:**
+  **Call shape [`geod_geninverse`](../../docs/core_catalog/bindings/geo.lm2#L1951):**
 
   ```lm2
-  geo\geodesic\geod_geninverse(g := input_g; lat1 := input_lat1; lon1 := input_lon1; lat2 := input_lat2; lon2 := input_lon2; ps12 := input_ps12; pazi1 := input_pazi1; pazi2 := input_pazi2; pm12 := input_pm12; pM12 := input_pM12; pM21 := input_pM21; pS12 := input_pS12)
+  geo\geodesic\geod_geninverse(input_g input_lat1 input_lon1 input_lat2 input_lon2 input_ps12 input_pazi1 input_pazi2 input_pm12 input_pM12 input_pM21 input_pS12)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -235,6 +267,14 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`geod_genposition`](../../docs/core_catalog/bindings/geo.lm2#L2054):**
+
+  ```lm2
+  geo\geodesic\geod_genposition(input_l input_flags input_s12_a12 input_plat2 input_plon2 input_pazi2 input_ps12 input_pm12 input_pM12 input_pM21 input_pS12)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [geodesic.h:486](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L486) · [geodesic.h:550](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L550)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_d523970b980f6516).
@@ -243,10 +283,10 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   Specify position of point 3 in terms of either distance or arc length.
 
-  **Call shape:**
+  **Call shape [`geod_gensetdistance`](../../docs/core_catalog/bindings/geo.lm2#L2231):**
 
   ```lm2
-  geo\geodesic\geod_gensetdistance(l := input_l; flags := input_flags; s13_a13 := input_s13_a13)
+  geo\geodesic\geod_gensetdistance(input_l input_flags input_s13_a13)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -278,6 +318,14 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Числовые строки stdin; форматы аргументов описаны в комментарии исходника.
 
+  **Call shape [`geod_init`](../../docs/core_catalog/bindings/geo.lm2#L2090):**
+
+  ```lm2
+  geo\geodesic\geod_init(input_g input_a input_f)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [geodesic.h:138](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L138) · [geodesic.h:145](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L145)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_aa25a8704ef3bb24).
@@ -298,6 +346,14 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`geod_inverse`](../../docs/core_catalog/bindings/geo.lm2#L1855):**
+
+  ```lm2
+  geo\geodesic\geod_inverse(input_g input_lat1 input_lon1 input_lat2 input_lon2 input_ps12 input_pazi1 input_pazi2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [geodesic.h:233](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L233) · [geodesic.h:271](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L271)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_1ddf2392ac9cac68).
@@ -306,10 +362,10 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   Initialize a geod_geodesicline object in terms of the inverse geodesic problem.
 
-  **Call shape:**
+  **Call shape [`geod_inverseline`](../../docs/core_catalog/bindings/geo.lm2#L2143):**
 
   ```lm2
-  geo\geodesic\geod_inverseline(l := input_l; g := input_g; lat1 := input_lat1; lon1 := input_lon1; lat2 := input_lat2; lon2 := input_lon2; caps := input_caps)
+  geo\geodesic\geod_inverseline(input_l input_g input_lat1 input_lon1 input_lat2 input_lon2 input_caps)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -322,10 +378,10 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   Initialize a geod_geodesicline object.
 
-  **Call shape:**
+  **Call shape [`geod_lineinit`](../../docs/core_catalog/bindings/geo.lm2#L2166):**
 
   ```lm2
-  geo\geodesic\geod_lineinit(l := input_l; g := input_g; lat1 := input_lat1; lon1 := input_lon1; azi1 := input_azi1; caps := input_caps)
+  geo\geodesic\geod_lineinit(input_l input_g input_lat1 input_lon1 input_azi1 input_caps)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -338,10 +394,10 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   Add an edge to the polygon or polyline.
 
-  **Call shape:**
+  **Call shape [`geod_polygon_addedge`](../../docs/core_catalog/bindings/geo.lm2#L1872):**
 
   ```lm2
-  geo\geodesic\geod_polygon_addedge(g := input_g; p := input_p; azi := input_azi; s := input_s)
+  geo\geodesic\geod_polygon_addedge(input_g input_p input_azi input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -371,6 +427,14 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Числовые строки stdin; форматы аргументов описаны в комментарии исходника.
 
+  **Call shape [`geod_polygon_addpoint`](../../docs/core_catalog/bindings/geo.lm2#L1888):**
+
+  ```lm2
+  geo\geodesic\geod_polygon_addpoint(input_g input_p input_lat input_lon)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [geodesic.h:615](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L615) · [geodesic.h:633](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L633)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_80429e3911b491b0).
@@ -379,10 +443,10 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   Clear the polygon, allowing a new polygon to be started.
 
-  **Call shape:**
+  **Call shape [`geod_polygon_clear`](../../docs/core_catalog/bindings/geo.lm2#L1744):**
 
   ```lm2
-  geo\geodesic\geod_polygon_clear(p := input_p)
+  geo\geodesic\geod_polygon_clear(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -423,6 +487,14 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`geod_polygon_compute`](../../docs/core_catalog/bindings/geo.lm2#L1917):**
+
+  ```lm2
+  geo\geodesic\geod_polygon_compute(input_g input_p input_reverse input_sign input_pA input_pP)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [geodesic.h:657](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L657) · [geodesic.h:702](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L702)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_3b3aaeb3065dffda).
@@ -451,6 +523,14 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Числовые строки stdin; форматы аргументов описаны в комментарии исходника.
 
+  **Call shape [`geod_polygon_init`](../../docs/core_catalog/bindings/geo.lm2#L2251):**
+
+  ```lm2
+  geo\geodesic\geod_polygon_init(input_p input_polylinep)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [geodesic.h:587](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L587) · [geodesic.h:606](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L606)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_8080e962e56ab2a9).
@@ -462,10 +542,10 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   **Result:** the number of points.
   ********************************************************************
 
-  **Call shape:**
+  **Call shape [`geod_polygon_testedge`](../../docs/core_catalog/bindings/geo.lm2#L1775):**
 
   ```lm2
-  geo\geodesic\geod_polygon_testedge(g := input_g; p := input_p; azi := input_azi; s := input_s; reverse := input_reverse; sign := input_sign; pA := input_pA; pP := input_pP)
+  geo\geodesic\geod_polygon_testedge(input_g input_p input_azi input_s input_reverse input_sign input_pA input_pP)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -480,10 +560,10 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   **Result:** the number of points.
 
-  **Call shape:**
+  **Call shape [`geod_polygon_testpoint`](../../docs/core_catalog/bindings/geo.lm2#L1806):**
 
   ```lm2
-  geo\geodesic\geod_polygon_testpoint(g := input_g; p := input_p; lat := input_lat; lon := input_lon; reverse := input_reverse; sign := input_sign; pA := input_pA; pP := input_pP)
+  geo\geodesic\geod_polygon_testpoint(input_g input_p input_lat input_lon input_reverse input_sign input_pA input_pP)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -513,6 +593,14 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`geod_polygonarea`](../../docs/core_catalog/bindings/geo.lm2#L2012):**
+
+  ```lm2
+  geo\geodesic\geod_polygonarea(input_g input_lats input_lons input_n input_pA input_pP)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [geodesic.h:770](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L770) · [geodesic.h:803](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L803)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_5d48fa951877e053).
@@ -537,6 +625,14 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`geod_position`](../../docs/core_catalog/bindings/geo.lm2#L2075):**
+
+  ```lm2
+  geo\geodesic\geod_position(input_l input_s12 input_plat2 input_plon2 input_pazi2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [geodesic.h:438](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L438) · [geodesic.h:483](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L483)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_d166686d72f355ea).
@@ -545,10 +641,10 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   Specify position of point 3 in terms of distance.
 
-  **Call shape:**
+  **Call shape [`geod_setdistance`](../../docs/core_catalog/bindings/geo.lm2#L2212):**
 
   ```lm2
-  geo\geodesic\geod_setdistance(l := input_l; s13 := input_s13)
+  geo\geodesic\geod_setdistance(input_l input_s13)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -579,6 +675,14 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`latLngToCell`](../../docs/core_catalog/bindings/geo.lm2#L3013):**
+
+  ```lm2
+  geo\h3\latLngToCell(input_g input_res input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [h3api.h.in:234](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L234) · [index.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/index.c#L32)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_d81ed50642d3e02d).
@@ -607,16 +711,24 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Текст NMEA в stdin; GPS-устройство не требуется.
 
+  **Call shape [`minmea_tocoord`](../../docs/core_catalog/bindings/geo.lm2#L3331):**
+
+  ```lm2
+  geo\minmea\minmea_tocoord(input_f)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [minmea.h:289](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L289) · [minmea.h:293](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L293)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_d7ad54cddeb8a504).
 
 - [`geo\vertexToLatLng`](../../docs/core_catalog/bindings/geo.lm2#L2777)
 
-  **Call shape:**
+  **Call shape [`vertexToLatLng`](../../docs/core_catalog/bindings/geo.lm2#L2777):**
 
   ```lm2
-  geo\h3\vertexToLatLng(vertex := input_vertex; point := input_point)
+  geo\h3\vertexToLatLng(input_vertex input_point)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -638,7 +750,7 @@ Examples:
         double: degrees
         return: double
         run:
-            return: geo\degsToRads(degrees := degrees)
+            return: geo\degsToRads(degrees)
 ```
 
 Native inputs of this example:
@@ -677,7 +789,7 @@ Examples:
         @double: pS12
         return: c.lmx_geospatial_geodesic_double_GEOD_DLL_6f5ede81f3
         run:
-            return: geo\geod_geninverse(g := g; lat1 := lat1; lon1 := lon1; lat2 := lat2; lon2 := lon2; ps12 := ps12; pazi1 := pazi1; pazi2 := pazi2; pm12 := pm12; pM12 := pM12; pM21 := pM21; pS12 := pS12)
+            return: geo\geod_geninverse(g lat1 lon1 lat2 lon2 ps12 pazi1 pazi2 pm12 pM12 pM21 pS12)
 ```
 
 Native inputs of this example:
@@ -723,7 +835,7 @@ An R-tree selects objects by intersection of their bounding rectangles. Applicat
 
 - [`geo\SHPTreeFindLikelyShapes`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_d3c56df7173035f8)
 
-  **Call form:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
+  **Call form `SHPTreeFindLikelyShapes`:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
 
   Source: [shapefil.h:372](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L372)
 
@@ -731,7 +843,7 @@ An R-tree selects objects by intersection of their bounding rectangles. Applicat
 
 - [`geo\SHPSearchDiskTreeEx`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_1e152f7c09b5ebbe)
 
-  **Call form:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
+  **Call form `SHPSearchDiskTreeEx`:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
 
   Source: [shapefil.h:389](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L389)
 
@@ -739,7 +851,7 @@ An R-tree selects objects by intersection of their bounding rectangles. Applicat
 
 - [`geo\SHPSearchDiskTree`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_f0a5bf44ffab8850)
 
-  **Call form:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
+  **Call form `SHPSearchDiskTree`:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
 
   Source: [shapefil.h:378](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L378)
 
@@ -747,7 +859,7 @@ An R-tree selects objects by intersection of their bounding rectangles. Applicat
 
 - [`geo\SBNSearchDiskTreeInteger`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_791a9652eb0b7669)
 
-  **Call form:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
+  **Call form `SBNSearchDiskTreeInteger`:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
 
   Source: [shapefil.h:413](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L413)
 
@@ -755,7 +867,7 @@ An R-tree selects objects by intersection of their bounding rectangles. Applicat
 
 - [`geo\SBNSearchDiskTree`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_f530265a350a0308)
 
-  **Call form:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
+  **Call form `SBNSearchDiskTree`:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
 
   Source: [shapefil.h:408](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L408)
 
@@ -765,10 +877,10 @@ An R-tree selects objects by intersection of their bounding rectangles. Applicat
 
   rtree_search searches the rtree and iterates over each item that intersect the provided rectangle.
 
-  **Call shape:**
+  **Call shape [`rtree_search`](../../docs/core_catalog/bindings/geo.lm2#L3633):**
 
   ```lm2
-  geo\rtree\rtree_search(tr := input_tr; min := input_min; max := input_max; iter := input_iter; udata := input_udata)
+  geo\rtree\rtree_search(input_tr input_min input_max input_iter input_udata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -779,10 +891,10 @@ An R-tree selects objects by intersection of their bounding rectangles. Applicat
 
 - [`geo\SHPCheckBoundsOverlap`](../../docs/core_catalog/bindings/geo.lm2#L4436)
 
-  **Call shape:**
+  **Call shape [`SHPCheckBoundsOverlap`](../../docs/core_catalog/bindings/geo.lm2#L4436):**
 
   ```lm2
-  geo\shapelib\SHPCheckBoundsOverlap(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+  geo\shapelib\SHPCheckBoundsOverlap(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -825,6 +937,14 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`cellToBoundary`](../../docs/core_catalog/bindings/geo.lm2#L2683):**
+
+  ```lm2
+  geo\h3\cellToBoundary(input_h3 input_gp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [h3api.h.in:251](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L251) · [index.c:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/index.c#L40)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_8a2a8688257b6f2e).
@@ -851,16 +971,24 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`cellsToDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L2430):**
+
+  ```lm2
+  geo\h3\cellsToDirectedEdge(input_origin input_destination input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [h3api.h.in:709](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L709) · [edge.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/edge.c#L30)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_bba38623cb312db4).
 
 - [`geo\cellsToLinkedMultiPolygon`](../../docs/core_catalog/bindings/geo.lm2#L2967)
 
-  **Call shape:**
+  **Call shape [`cellsToLinkedMultiPolygon`](../../docs/core_catalog/bindings/geo.lm2#L2967):**
 
   ```lm2
-  geo\h3\cellsToLinkedMultiPolygon(h3Set := input_h3Set; numHexes := input_numHexes; out := input_out)
+  geo\h3\cellsToLinkedMultiPolygon(input_h3Set input_numHexes input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -871,10 +999,10 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
 - [`geo\destroyLinkedMultiPolygon`](../../docs/core_catalog/bindings/geo.lm2#L3161)
 
-  **Call shape:**
+  **Call shape [`destroyLinkedMultiPolygon`](../../docs/core_catalog/bindings/geo.lm2#L3161):**
 
   ```lm2
-  geo\h3\destroyLinkedMultiPolygon(polygon := input_polygon)
+  geo\h3\destroyLinkedMultiPolygon(input_polygon)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -905,16 +1033,24 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`directedEdgeToBoundary`](../../docs/core_catalog/bindings/geo.lm2#L2672):**
+
+  ```lm2
+  geo\h3\directedEdgeToBoundary(input_edge input_gb)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [h3api.h.in:770](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L770) · [edge.c:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/edge.c#L34)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_39b7c8592f8646ad).
 
 - [`geo\directedEdgeToCells`](../../docs/core_catalog/bindings/geo.lm2#L2695)
 
-  **Call shape:**
+  **Call shape [`directedEdgeToCells`](../../docs/core_catalog/bindings/geo.lm2#L2695):**
 
   ```lm2
-  geo\h3\directedEdgeToCells(edge := input_edge; originDestination := input_originDestination)
+  geo\h3\directedEdgeToCells(input_edge input_originDestination)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -925,10 +1061,10 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
 - [`geo\getDirectedEdgeDestination`](../../docs/core_catalog/bindings/geo.lm2#L2706)
 
-  **Call shape:**
+  **Call shape [`getDirectedEdgeDestination`](../../docs/core_catalog/bindings/geo.lm2#L2706):**
 
   ```lm2
-  geo\h3\getDirectedEdgeDestination(edge := input_edge; out := input_out)
+  geo\h3\getDirectedEdgeDestination(input_edge input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -939,10 +1075,10 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
 - [`geo\getDirectedEdgeOrigin`](../../docs/core_catalog/bindings/geo.lm2#L2712)
 
-  **Call shape:**
+  **Call shape [`getDirectedEdgeOrigin`](../../docs/core_catalog/bindings/geo.lm2#L2712):**
 
   ```lm2
-  geo\h3\getDirectedEdgeOrigin(edge := input_edge; out := input_out)
+  geo\h3\getDirectedEdgeOrigin(input_edge input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -953,10 +1089,10 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
 - [`geo\greatCircleDistanceKm`](../../docs/core_catalog/bindings/geo.lm2#L2369)
 
-  **Call shape:**
+  **Call shape [`greatCircleDistanceKm`](../../docs/core_catalog/bindings/geo.lm2#L2369):**
 
   ```lm2
-  geo\h3\greatCircleDistanceKm(a := input_a; b := input_b)
+  geo\h3\greatCircleDistanceKm(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -967,10 +1103,10 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
 - [`geo\greatCircleDistanceM`](../../docs/core_catalog/bindings/geo.lm2#L2375)
 
-  **Call shape:**
+  **Call shape [`greatCircleDistanceM`](../../docs/core_catalog/bindings/geo.lm2#L2375):**
 
   ```lm2
-  geo\h3\greatCircleDistanceM(a := input_a; b := input_b)
+  geo\h3\greatCircleDistanceM(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -981,10 +1117,10 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
 - [`geo\greatCircleDistanceRads`](../../docs/core_catalog/bindings/geo.lm2#L2381)
 
-  **Call shape:**
+  **Call shape [`greatCircleDistanceRads`](../../docs/core_catalog/bindings/geo.lm2#L2381):**
 
   ```lm2
-  geo\h3\greatCircleDistanceRads(a := input_a; b := input_b)
+  geo\h3\greatCircleDistanceRads(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -995,10 +1131,10 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
 - [`geo\isValidDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L2314)
 
-  **Call shape:**
+  **Call shape [`isValidDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L2314):**
 
   ```lm2
-  geo\h3\isValidDirectedEdge(edge := input_edge)
+  geo\h3\isValidDirectedEdge(input_edge)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1009,10 +1145,10 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
 - [`geo\maxPolygonToCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L2904)
 
-  **Call shape:**
+  **Call shape [`maxPolygonToCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L2904):**
 
   ```lm2
-  geo\h3\maxPolygonToCellsSize(geoPolygon := input_geoPolygon; res := input_res; flags := input_flags; out := input_out)
+  geo\h3\maxPolygonToCellsSize(input_geoPolygon input_res input_flags input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1023,10 +1159,10 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
 - [`geo\maxPolygonToCellsSizeExperimental`](../../docs/core_catalog/bindings/geo.lm2#L2919)
 
-  **Call shape:**
+  **Call shape [`maxPolygonToCellsSizeExperimental`](../../docs/core_catalog/bindings/geo.lm2#L2919):**
 
   ```lm2
-  geo\h3\maxPolygonToCellsSizeExperimental(polygon := input_polygon; res := input_res; flags := input_flags; out := input_out)
+  geo\h3\maxPolygonToCellsSizeExperimental(input_polygon input_res input_flags input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1037,10 +1173,10 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
 - [`geo\originToDirectedEdges`](../../docs/core_catalog/bindings/geo.lm2#L2729)
 
-  **Call shape:**
+  **Call shape [`originToDirectedEdges`](../../docs/core_catalog/bindings/geo.lm2#L2729):**
 
   ```lm2
-  geo\h3\originToDirectedEdges(origin := input_origin; edges := input_edges)
+  geo\h3\originToDirectedEdges(input_origin input_edges)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1051,10 +1187,10 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
 - [`geo\polygonToCells`](../../docs/core_catalog/bindings/geo.lm2#L2888)
 
-  **Call shape:**
+  **Call shape [`polygonToCells`](../../docs/core_catalog/bindings/geo.lm2#L2888):**
 
   ```lm2
-  geo\h3\polygonToCells(geoPolygon := input_geoPolygon; res := input_res; flags := input_flags; out := input_out)
+  geo\h3\polygonToCells(input_geoPolygon input_res input_flags input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1065,10 +1201,10 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
 - [`geo\polygonToCellsExperimental`](../../docs/core_catalog/bindings/geo.lm2#L2937)
 
-  **Call shape:**
+  **Call shape [`polygonToCellsExperimental`](../../docs/core_catalog/bindings/geo.lm2#L2937):**
 
   ```lm2
-  geo\h3\polygonToCellsExperimental(polygon := input_polygon; res := input_res; flags := input_flags; size := input_size; out := input_out)
+  geo\h3\polygonToCellsExperimental(input_polygon input_res input_flags input_size input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1079,10 +1215,10 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
 - [`geo\reverseDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L2718)
 
-  **Call shape:**
+  **Call shape [`reverseDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L2718):**
 
   ```lm2
-  geo\h3\reverseDirectedEdge(edge := input_edge; out := input_out)
+  geo\h3\reverseDirectedEdge(input_edge input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1095,10 +1231,10 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   rtree_rect returns the MBR.
 
-  **Call shape:**
+  **Call shape [`rtree_rect`](../../docs/core_catalog/bindings/geo.lm2#L3737):**
 
   ```lm2
-  geo\rtree\rtree_rect(tr := input_tr; min := input_min; max := input_max)
+  geo\rtree\rtree_rect(input_tr input_min input_max)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1118,10 +1254,10 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
 - [`geo\cellToVertex`](../../docs/core_catalog/bindings/geo.lm2#L2587)
 
-  **Call shape:**
+  **Call shape [`cellToVertex`](../../docs/core_catalog/bindings/geo.lm2#L2587):**
 
   ```lm2
-  geo\h3\cellToVertex(origin := input_origin; vertexNum := input_vertexNum; out := input_out)
+  geo\h3\cellToVertex(input_origin input_vertexNum input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1132,10 +1268,10 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
 - [`geo\cellToVertexes`](../../docs/core_catalog/bindings/geo.lm2#L2740)
 
-  **Call shape:**
+  **Call shape [`cellToVertexes`](../../docs/core_catalog/bindings/geo.lm2#L2740):**
 
   ```lm2
-  geo\h3\cellToVertexes(origin := input_origin; vertexes := input_vertexes)
+  geo\h3\cellToVertexes(input_origin input_vertexes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1146,10 +1282,10 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
 - [`geo\edgeToVertexes`](../../docs/core_catalog/bindings/geo.lm2#L2754)
 
-  **Call shape:**
+  **Call shape [`edgeToVertexes`](../../docs/core_catalog/bindings/geo.lm2#L2754):**
 
   ```lm2
-  geo\h3\edgeToVertexes(edge := input_edge; v1 := input_v1; v2 := input_v2)
+  geo\h3\edgeToVertexes(input_edge input_v1 input_v2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1160,10 +1296,10 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
 - [`geo\isValidVertex`](../../docs/core_catalog/bindings/geo.lm2#L2357)
 
-  **Call shape:**
+  **Call shape [`isValidVertex`](../../docs/core_catalog/bindings/geo.lm2#L2357):**
 
   ```lm2
-  geo\h3\isValidVertex(vertex := input_vertex)
+  geo\h3\isValidVertex(input_vertex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1186,10 +1322,10 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
 - [`geo\getHexagonEdgeLengthAvgM`](../../docs/core_catalog/bindings/geo.lm2#L3112)
 
-  **Call shape:**
+  **Call shape [`getHexagonEdgeLengthAvgM`](../../docs/core_catalog/bindings/geo.lm2#L3112):**
 
   ```lm2
-  geo\h3\getHexagonEdgeLengthAvgM(res := input_res; out := input_out)
+  geo\h3\getHexagonEdgeLengthAvgM(input_res input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1200,10 +1336,10 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
 - [`geo\getHexagonEdgeLengthAvgKm`](../../docs/core_catalog/bindings/geo.lm2#L3106)
 
-  **Call shape:**
+  **Call shape [`getHexagonEdgeLengthAvgKm`](../../docs/core_catalog/bindings/geo.lm2#L3106):**
 
   ```lm2
-  geo\h3\getHexagonEdgeLengthAvgKm(res := input_res; out := input_out)
+  geo\h3\getHexagonEdgeLengthAvgKm(input_res input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1214,10 +1350,10 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
 - [`geo\edgeLengthRads`](../../docs/core_catalog/bindings/geo.lm2#L2815)
 
-  **Call shape:**
+  **Call shape [`edgeLengthRads`](../../docs/core_catalog/bindings/geo.lm2#L2815):**
 
   ```lm2
-  geo\h3\edgeLengthRads(edge := input_edge; length := input_length)
+  geo\h3\edgeLengthRads(input_edge input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1228,10 +1364,10 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
 - [`geo\edgeLengthM`](../../docs/core_catalog/bindings/geo.lm2#L2809)
 
-  **Call shape:**
+  **Call shape [`edgeLengthM`](../../docs/core_catalog/bindings/geo.lm2#L2809):**
 
   ```lm2
-  geo\h3\edgeLengthM(edge := input_edge; length := input_length)
+  geo\h3\edgeLengthM(input_edge input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1242,10 +1378,10 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
 - [`geo\edgeLengthKm`](../../docs/core_catalog/bindings/geo.lm2#L2803)
 
-  **Call shape:**
+  **Call shape [`edgeLengthKm`](../../docs/core_catalog/bindings/geo.lm2#L2803):**
 
   ```lm2
-  geo\h3\edgeLengthKm(edge := input_edge; length := input_length)
+  geo\h3\edgeLengthKm(input_edge input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1256,10 +1392,10 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
 - [`geo\cellAreaKm2`](../../docs/core_catalog/bindings/geo.lm2#L2826)
 
-  **Call shape:**
+  **Call shape [`cellAreaKm2`](../../docs/core_catalog/bindings/geo.lm2#L2826):**
 
   ```lm2
-  geo\h3\cellAreaKm2(h := input_h; out := input_out)
+  geo\h3\cellAreaKm2(input_h input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1270,10 +1406,10 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
 - [`geo\cellAreaM2`](../../docs/core_catalog/bindings/geo.lm2#L2832)
 
-  **Call shape:**
+  **Call shape [`cellAreaM2`](../../docs/core_catalog/bindings/geo.lm2#L2832):**
 
   ```lm2
-  geo\h3\cellAreaM2(h := input_h; out := input_out)
+  geo\h3\cellAreaM2(input_h input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1284,10 +1420,10 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
 - [`geo\cellAreaRads2`](../../docs/core_catalog/bindings/geo.lm2#L2838)
 
-  **Call shape:**
+  **Call shape [`cellAreaRads2`](../../docs/core_catalog/bindings/geo.lm2#L2838):**
 
   ```lm2
-  geo\h3\cellAreaRads2(h := input_h; out := input_out)
+  geo\h3\cellAreaRads2(input_h input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1298,10 +1434,10 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
 - [`geo\getHexagonAreaAvgKm2`](../../docs/core_catalog/bindings/geo.lm2#L3094)
 
-  **Call shape:**
+  **Call shape [`getHexagonAreaAvgKm2`](../../docs/core_catalog/bindings/geo.lm2#L3094):**
 
   ```lm2
-  geo\h3\getHexagonAreaAvgKm2(res := input_res; out := input_out)
+  geo\h3\getHexagonAreaAvgKm2(input_res input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1312,10 +1448,10 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
 - [`geo\getHexagonAreaAvgM2`](../../docs/core_catalog/bindings/geo.lm2#L3100)
 
-  **Call shape:**
+  **Call shape [`getHexagonAreaAvgM2`](../../docs/core_catalog/bindings/geo.lm2#L3100):**
 
   ```lm2
-  geo\h3\getHexagonAreaAvgM2(res := input_res; out := input_out)
+  geo\h3\getHexagonAreaAvgM2(input_res input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1326,10 +1462,10 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
 - [`geo\gridDiskDistances`](../../docs/core_catalog/bindings/geo.lm2#L2603)
 
-  **Call shape:**
+  **Call shape [`gridDiskDistances`](../../docs/core_catalog/bindings/geo.lm2#L2603):**
 
   ```lm2
-  geo\h3\gridDiskDistances(origin := input_origin; k := input_k; out := input_out; distances := input_distances)
+  geo\h3\gridDiskDistances(input_origin input_k input_out input_distances)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1340,10 +1476,10 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
 - [`geo\gridDiskDistancesSafe`](../../docs/core_catalog/bindings/geo.lm2#L2611)
 
-  **Call shape:**
+  **Call shape [`gridDiskDistancesSafe`](../../docs/core_catalog/bindings/geo.lm2#L2611):**
 
   ```lm2
-  geo\h3\gridDiskDistancesSafe(origin := input_origin; k := input_k; out := input_out; distances := input_distances)
+  geo\h3\gridDiskDistancesSafe(input_origin input_k input_out input_distances)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1354,10 +1490,10 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
 - [`geo\gridDiskDistancesUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2619)
 
-  **Call shape:**
+  **Call shape [`gridDiskDistancesUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2619):**
 
   ```lm2
-  geo\h3\gridDiskDistancesUnsafe(origin := input_origin; k := input_k; out := input_out; distances := input_distances)
+  geo\h3\gridDiskDistancesUnsafe(input_origin input_k input_out input_distances)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1388,6 +1524,14 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`gridDistance`](../../docs/core_catalog/bindings/geo.lm2#L2457):**
+
+  ```lm2
+  geo\h3\gridDistance(input_origin input_h3 input_distance)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [h3api.h.in:831](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L831) · [distance.c:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/distance.c#L65)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_5baf05c450c4bb59).
@@ -1410,10 +1554,10 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   rtree_clone makes an instant copy of the btree.
 
-  **Call shape:**
+  **Call shape [`rtree_clone`](../../docs/core_catalog/bindings/geo.lm2#L3600):**
 
   ```lm2
-  geo\rtree\rtree_clone(tr := input_tr)
+  geo\rtree\rtree_clone(input_tr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1426,10 +1570,10 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   rtree_count returns the number of items in the rtree.
 
-  **Call shape:**
+  **Call shape [`rtree_count`](../../docs/core_catalog/bindings/geo.lm2#L3589):**
 
   ```lm2
-  geo\rtree\rtree_count(tr := input_tr)
+  geo\rtree\rtree_count(input_tr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1442,10 +1586,10 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   rtree_delete deletes an item from the rtree.
 
-  **Call shape:**
+  **Call shape [`rtree_delete`](../../docs/core_catalog/bindings/geo.lm2#L3679):**
 
   ```lm2
-  geo\rtree\rtree_delete(tr := input_tr; min := input_min; max := input_max; data := input_data)
+  geo\rtree\rtree_delete(input_tr input_min input_max input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1458,10 +1602,10 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   rtree_delete_with_comparator deletes an item from the rtree. This searches the tree for an item that is contained within the provided rectangle, and perform a comparison of its data to the provided data using a compare function. The first item that is found is deleted.
 
-  **Call shape:**
+  **Call shape [`rtree_delete_with_comparator`](../../docs/core_catalog/bindings/geo.lm2#L3711):**
 
   ```lm2
-  geo\rtree\rtree_delete_with_comparator(tr := input_tr; min := input_min; max := input_max; data := input_data; compare := input_compare; udata := input_udata)
+  geo\rtree\rtree_delete_with_comparator(input_tr input_min input_max input_data input_compare input_udata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1474,10 +1618,10 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   rtree_free frees an rtree
 
-  **Call shape:**
+  **Call shape [`rtree_free`](../../docs/core_catalog/bindings/geo.lm2#L3609):**
 
   ```lm2
-  geo\rtree\rtree_free(tr := input_tr)
+  geo\rtree\rtree_free(input_tr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1490,10 +1634,10 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   rtree_insert inserts an item into the rtree.
 
-  **Call shape:**
+  **Call shape [`rtree_insert`](../../docs/core_catalog/bindings/geo.lm2#L3688):**
 
   ```lm2
-  geo\rtree\rtree_insert(tr := input_tr; min := input_min; max := input_max; data := input_data)
+  geo\rtree\rtree_insert(input_tr input_min input_max input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1506,7 +1650,7 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   rtree_new returns a new rtree
 
-  **Call shape:**
+  **Call shape [`rtree_new`](../../docs/core_catalog/bindings/geo.lm2#L3760):**
 
   ```lm2
   geo\rtree\rtree_new()
@@ -1522,10 +1666,10 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   rtree_new returns a new rtree using a custom allocator
 
-  **Call shape:**
+  **Call shape [`rtree_new_with_allocator`](../../docs/core_catalog/bindings/geo.lm2#L3750):**
 
   ```lm2
-  geo\rtree\rtree_new_with_allocator(malloc := input_malloc; free := input_free)
+  geo\rtree\rtree_new_with_allocator(input_malloc input_free)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1538,10 +1682,10 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   deprecated
 
-  **Call shape:**
+  **Call shape [`rtree_opt_relaxed_atomics`](../../docs/core_catalog/bindings/geo.lm2#L3615):**
 
   ```lm2
-  geo\rtree\rtree_opt_relaxed_atomics(tr := input_tr)
+  geo\rtree\rtree_opt_relaxed_atomics(input_tr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1554,10 +1698,10 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   rtree_scan iterates over every item in the rtree.
 
-  **Call shape:**
+  **Call shape [`rtree_scan`](../../docs/core_catalog/bindings/geo.lm2#L3647):**
 
   ```lm2
-  geo\rtree\rtree_scan(tr := input_tr; iter := input_iter; udata := input_udata)
+  geo\rtree\rtree_scan(input_tr input_iter input_udata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1570,10 +1714,10 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   rtree_set_item_callbacks sets the item clone and free callbacks that will be called internally by the rtree when items are inserted and removed.
 
-  **Call shape:**
+  **Call shape [`rtree_set_item_callbacks`](../../docs/core_catalog/bindings/geo.lm2#L3662):**
 
   ```lm2
-  geo\rtree\rtree_set_item_callbacks(tr := input_tr; clone := input_clone; free := input_free)
+  geo\rtree\rtree_set_item_callbacks(input_tr input_clone input_free)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1586,10 +1730,10 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   rtree_set_udata sets the user-defined data.
 
-  **Call shape:**
+  **Call shape [`rtree_set_udata`](../../docs/core_catalog/bindings/geo.lm2#L3723):**
 
   ```lm2
-  geo\rtree\rtree_set_udata(tr := input_tr; udata := input_udata)
+  geo\rtree\rtree_set_udata(input_tr input_udata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1611,7 +1755,7 @@ Examples:
         c.lmx_geospatial_rtree_readonly_struct_rtree_c69fbb9ff6: tr
         return: size_t
         run:
-            return: geo\rtree_count(tr := tr)
+            return: geo\rtree_count(tr)
 ```
 
 Native inputs of this example:
@@ -1644,10 +1788,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\DBFWriteAttributeDirectly`](../../docs/core_catalog/bindings/geo.lm2#L4121)
 
-  **Call shape:**
+  **Call shape [`DBFWriteAttributeDirectly`](../../docs/core_catalog/bindings/geo.lm2#L4121):**
 
   ```lm2
-  geo\shapelib\DBFWriteAttributeDirectly(psDBF := input_psDBF; hEntity := input_hEntity; iField := input_iField; pValue := input_pValue)
+  geo\shapelib\DBFWriteAttributeDirectly(input_psDBF input_hEntity input_iField input_pValue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1658,10 +1802,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\DBFCloneEmpty`](../../docs/core_catalog/bindings/geo.lm2#L4216)
 
-  **Call shape:**
+  **Call shape [`DBFCloneEmpty`](../../docs/core_catalog/bindings/geo.lm2#L4216):**
 
   ```lm2
-  geo\shapelib\DBFCloneEmpty(psDBF := input_psDBF; pszFilename := input_pszFilename)
+  geo\shapelib\DBFCloneEmpty(input_psDBF input_pszFilename)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1692,16 +1836,24 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
+  **Call shape [`DBFAddField`](../../docs/core_catalog/bindings/geo.lm2#L3911):**
+
+  ```lm2
+  geo\shapelib\DBFAddField(input_hDBF input_pszFieldName input_eType input_nWidth input_nDecimals)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [shapefil.h:505](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L505) · [dbfcreate.c:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfcreate.c#L48)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_e62ed04d199d72a8).
 
 - [`geo\DBFAddNativeFieldType`](../../docs/core_catalog/bindings/geo.lm2#L3929)
 
-  **Call shape:**
+  **Call shape [`DBFAddNativeFieldType`](../../docs/core_catalog/bindings/geo.lm2#L3929):**
 
   ```lm2
-  geo\shapelib\DBFAddNativeFieldType(hDBF := input_hDBF; pszFieldName := input_pszFieldName; chType := input_chType; nWidth := input_nWidth; nDecimals := input_nDecimals)
+  geo\shapelib\DBFAddNativeFieldType(input_hDBF input_pszFieldName input_chType input_nWidth input_nDecimals)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1712,10 +1864,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\DBFAlterFieldDefn`](../../docs/core_catalog/bindings/geo.lm2#L3983)
 
-  **Call shape:**
+  **Call shape [`DBFAlterFieldDefn`](../../docs/core_catalog/bindings/geo.lm2#L3983):**
 
   ```lm2
-  geo\shapelib\DBFAlterFieldDefn(psDBF := input_psDBF; iField := input_iField; pszFieldName := input_pszFieldName; chType := input_chType; nWidth := input_nWidth; nDecimals := input_nDecimals)
+  geo\shapelib\DBFAlterFieldDefn(input_psDBF input_iField input_pszFieldName input_chType input_nWidth input_nDecimals)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1746,6 +1898,14 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
+  **Call shape [`DBFClose`](../../docs/core_catalog/bindings/geo.lm2#L3796):**
+
+  ```lm2
+  geo\shapelib\DBFClose(input_hDBF)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [shapefil.h:569](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L569) · [dbfadd.c:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfadd.c#L41)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_69b74a21db160888).
@@ -1772,16 +1932,24 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
+  **Call shape [`DBFCreate`](../../docs/core_catalog/bindings/geo.lm2#L3881):**
+
+  ```lm2
+  geo\shapelib\DBFCreate(input_pszDBFFile)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [shapefil.h:496](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L496) · [dbfcreate.c:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfcreate.c#L33)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_43432f4ea6b843f3).
 
 - [`geo\DBFCreateEx`](../../docs/core_catalog/bindings/geo.lm2#L3872)
 
-  **Call shape:**
+  **Call shape [`DBFCreateEx`](../../docs/core_catalog/bindings/geo.lm2#L3872):**
 
   ```lm2
-  geo\shapelib\DBFCreateEx(pszDBFFile := input_pszDBFFile; pszCodePage := input_pszCodePage)
+  geo\shapelib\DBFCreateEx(input_pszDBFFile input_pszCodePage)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1792,10 +1960,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\DBFCreateLL`](../../docs/core_catalog/bindings/geo.lm2#L4366)
 
-  **Call shape:**
+  **Call shape [`DBFCreateLL`](../../docs/core_catalog/bindings/geo.lm2#L4366):**
 
   ```lm2
-  geo\shapelib\DBFCreateLL(pszDBFFile := input_pszDBFFile; pszCodePage := input_pszCodePage; psHooks := input_psHooks)
+  geo\shapelib\DBFCreateLL(input_pszDBFFile input_pszCodePage input_psHooks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1806,10 +1974,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\DBFDeleteField`](../../docs/core_catalog/bindings/geo.lm2#L3953)
 
-  **Call shape:**
+  **Call shape [`DBFDeleteField`](../../docs/core_catalog/bindings/geo.lm2#L3953):**
 
   ```lm2
-  geo\shapelib\DBFDeleteField(hDBF := input_hDBF; iField := input_iField)
+  geo\shapelib\DBFDeleteField(input_hDBF input_iField)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1820,7 +1988,7 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\DBFGetCodePage`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_9ad92e988e9cfd97)
 
-  **Call form:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
+  **Call form `DBFGetCodePage`:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
 
   Source: [shapefil.h:573](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L573)
 
@@ -1848,16 +2016,24 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
+  **Call shape [`DBFGetFieldCount`](../../docs/core_catalog/bindings/geo.lm2#L3843):**
+
+  ```lm2
+  geo\shapelib\DBFGetFieldCount(input_psDBF)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [shapefil.h:503](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L503) · [dbfadd.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfadd.c#L37)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_cf7b23ed3f7790a9).
 
 - [`geo\DBFGetFieldIndex`](../../docs/core_catalog/bindings/geo.lm2#L4205)
 
-  **Call shape:**
+  **Call shape [`DBFGetFieldIndex`](../../docs/core_catalog/bindings/geo.lm2#L4205):**
 
   ```lm2
-  geo\shapelib\DBFGetFieldIndex(psDBF := input_psDBF; pszFieldName := input_pszFieldName)
+  geo\shapelib\DBFGetFieldIndex(input_psDBF input_pszFieldName)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1888,6 +2064,14 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
+  **Call shape [`DBFGetFieldInfo`](../../docs/core_catalog/bindings/geo.lm2#L4271):**
+
+  ```lm2
+  geo\shapelib\DBFGetFieldInfo(input_psDBF input_iField input_pszFieldName input_pnWidth input_pnDecimals)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [shapefil.h:520](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L520) · [dbfadd.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfadd.c#L55)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_dd4e9e59dd08320b).
@@ -1913,6 +2097,14 @@ Test execution status: `NOT_RUN`.
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
+
+  **Call shape [`DBFGetNativeFieldType`](../../docs/core_catalog/bindings/geo.lm2#L4228):**
+
+  ```lm2
+  geo\shapelib\DBFGetNativeFieldType(input_hDBF input_iField)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [shapefil.h:571](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L571) · [dbfdump.c:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfdump.c#L87)
 
@@ -1940,6 +2132,14 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
+  **Call shape [`DBFGetRecordCount`](../../docs/core_catalog/bindings/geo.lm2#L3848):**
+
+  ```lm2
+  geo\shapelib\DBFGetRecordCount(input_psDBF)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [shapefil.h:504](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L504) · [dbfadd.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfadd.c#L45)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_f8c7fffdff3fb2f1).
@@ -1965,6 +2165,14 @@ Test execution status: `NOT_RUN`.
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
+
+  **Call shape [`DBFIsAttributeNULL`](../../docs/core_catalog/bindings/geo.lm2#L4253):**
+
+  ```lm2
+  geo\shapelib\DBFIsAttributeNULL(input_hDBF input_iShape input_iField)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [shapefil.h:537](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L537) · [dbfdump.c:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfdump.c#L160)
 
@@ -1992,16 +2200,24 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
+  **Call shape [`DBFIsRecordDeleted`](../../docs/core_catalog/bindings/geo.lm2#L4239):**
+
+  ```lm2
+  geo\shapelib\DBFIsRecordDeleted(input_psDBF input_iShape)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [shapefil.h:562](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L562) · [dbfdump.c:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfdump.c#L230)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_19f0b0ac9cd76dc8).
 
 - [`geo\DBFMarkRecordDeleted`](../../docs/core_catalog/bindings/geo.lm2#L4057)
 
-  **Call shape:**
+  **Call shape [`DBFMarkRecordDeleted`](../../docs/core_catalog/bindings/geo.lm2#L4057):**
 
   ```lm2
-  geo\shapelib\DBFMarkRecordDeleted(psDBF := input_psDBF; iShape := input_iShape; bIsDeleted := input_bIsDeleted)
+  geo\shapelib\DBFMarkRecordDeleted(input_psDBF input_iShape input_bIsDeleted)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2034,16 +2250,24 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
+  **Call shape [`DBFOpen`](../../docs/core_catalog/bindings/geo.lm2#L3861):**
+
+  ```lm2
+  geo\shapelib\DBFOpen(input_pszDBFFile input_pszAccess)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [shapefil.h:488](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L488) · [shapefil.h:491](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L491)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_5bac70c4629dca64).
 
 - [`geo\DBFOpenLL`](../../docs/core_catalog/bindings/geo.lm2#L4353)
 
-  **Call shape:**
+  **Call shape [`DBFOpenLL`](../../docs/core_catalog/bindings/geo.lm2#L4353):**
 
   ```lm2
-  geo\shapelib\DBFOpenLL(pszDBFFile := input_pszDBFFile; pszAccess := input_pszAccess; psHooks := input_psHooks)
+  geo\shapelib\DBFOpenLL(input_pszDBFFile input_pszAccess input_psHooks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2054,10 +2278,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\DBFReadDateAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4011)
 
-  **Call shape:**
+  **Call shape [`DBFReadDateAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4011):**
 
   ```lm2
-  geo\shapelib\DBFReadDateAttribute(hDBF := input_hDBF; iShape := input_iShape; iField := input_iField)
+  geo\shapelib\DBFReadDateAttribute(input_hDBF input_iShape input_iField)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2088,6 +2312,14 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
+  **Call shape [`DBFReadDoubleAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4024):**
+
+  ```lm2
+  geo\shapelib\DBFReadDoubleAttribute(input_hDBF input_iShape input_iField)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [shapefil.h:529](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L529) · [dbfdump.c:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfdump.c#L189)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_3510e59544563123).
@@ -2114,13 +2346,21 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
+  **Call shape [`DBFReadIntegerAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4037):**
+
+  ```lm2
+  geo\shapelib\DBFReadIntegerAttribute(input_hDBF input_iShape input_iField)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [shapefil.h:527](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L527) · [dbfdump.c:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfdump.c#L183)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_716cc2a20e8c852a).
 
 - [`geo\DBFReadLogicalAttribute`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_e6eb346035c2fa30)
 
-  **Call form:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
+  **Call form `DBFReadLogicalAttribute`:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
 
   **Upstream usage excerpt:**
 
@@ -2148,7 +2388,7 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\DBFReadStringAttribute`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_bbb4707e8936138d)
 
-  **Call form:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
+  **Call form `DBFReadStringAttribute`:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
 
   **Upstream usage excerpt:**
 
@@ -2176,7 +2416,7 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\DBFReadTuple`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_a6f5a02774453f3e)
 
-  **Call form:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
+  **Call form `DBFReadTuple`:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
 
   Source: [shapefil.h:558](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L558)
 
@@ -2184,10 +2424,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\DBFReorderFields`](../../docs/core_catalog/bindings/geo.lm2#L3941)
 
-  **Call shape:**
+  **Call shape [`DBFReorderFields`](../../docs/core_catalog/bindings/geo.lm2#L3941):**
 
   ```lm2
-  geo\shapelib\DBFReorderFields(psDBF := input_psDBF; panMap := input_panMap)
+  geo\shapelib\DBFReorderFields(input_psDBF input_panMap)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2198,10 +2438,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\DBFSetLastModifiedDate`](../../docs/core_catalog/bindings/geo.lm2#L4167)
 
-  **Call shape:**
+  **Call shape [`DBFSetLastModifiedDate`](../../docs/core_catalog/bindings/geo.lm2#L4167):**
 
   ```lm2
-  geo\shapelib\DBFSetLastModifiedDate(psDBF := input_psDBF; nYYSince1900 := input_nYYSince1900; nMM := input_nMM; nDD := input_nDD)
+  geo\shapelib\DBFSetLastModifiedDate(input_psDBF input_nYYSince1900 input_nMM input_nDD)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2212,10 +2452,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\DBFSetWriteEndOfFileChar`](../../docs/core_catalog/bindings/geo.lm2#L3963)
 
-  **Call shape:**
+  **Call shape [`DBFSetWriteEndOfFileChar`](../../docs/core_catalog/bindings/geo.lm2#L3963):**
 
   ```lm2
-  geo\shapelib\DBFSetWriteEndOfFileChar(psDBF := input_psDBF; bWriteFlag := input_bWriteFlag)
+  geo\shapelib\DBFSetWriteEndOfFileChar(input_psDBF input_bWriteFlag)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2226,10 +2466,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\DBFUpdateHeader`](../../docs/core_catalog/bindings/geo.lm2#L3801)
 
-  **Call shape:**
+  **Call shape [`DBFUpdateHeader`](../../docs/core_catalog/bindings/geo.lm2#L3801):**
 
   ```lm2
-  geo\shapelib\DBFUpdateHeader(hDBF := input_hDBF)
+  geo\shapelib\DBFUpdateHeader(input_hDBF)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2260,6 +2500,14 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
+  **Call shape [`DBFWriteDateAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4073):**
+
+  ```lm2
+  geo\shapelib\DBFWriteDateAttribute(input_hDBF input_iShape input_iField input_dateFieldValue)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [shapefil.h:553](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L553) · [dbfadd.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfadd.c#L62)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_b580c8c6eb4a9194).
@@ -2285,16 +2533,24 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
+  **Call shape [`DBFWriteDoubleAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4137):**
+
+  ```lm2
+  geo\shapelib\DBFWriteDoubleAttribute(input_hDBF input_iShape input_iField input_dFieldValue)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [shapefil.h:542](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L542) · [dbfadd.c:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfadd.c#L74)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_e5c0acacfee7701e).
 
 - [`geo\DBFWriteIntegerAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4153)
 
-  **Call shape:**
+  **Call shape [`DBFWriteIntegerAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4153):**
 
   ```lm2
-  geo\shapelib\DBFWriteIntegerAttribute(hDBF := input_hDBF; iShape := input_iShape; iField := input_iField; nFieldValue := input_nFieldValue)
+  geo\shapelib\DBFWriteIntegerAttribute(input_hDBF input_iShape input_iField input_nFieldValue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2325,6 +2581,14 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
+  **Call shape [`DBFWriteLogicalAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4089):**
+
+  ```lm2
+  geo\shapelib\DBFWriteLogicalAttribute(input_hDBF input_iShape input_iField input_lFieldValue)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [shapefil.h:550](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L550) · [dbfadd.c:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfadd.c#L69)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_a1fb3a21a8baaaf0).
@@ -2350,6 +2614,14 @@ Test execution status: `NOT_RUN`.
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
+
+  **Call shape [`DBFWriteNULLAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4044):**
+
+  ```lm2
+  geo\shapelib\DBFWriteNULLAttribute(input_hDBF input_iShape input_iField)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [shapefil.h:547](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L547) · [dbfadd.c:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfadd.c#L54)
 
@@ -2377,16 +2649,24 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
+  **Call shape [`DBFWriteStringAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4105):**
+
+  ```lm2
+  geo\shapelib\DBFWriteStringAttribute(input_hDBF input_iShape input_iField input_pszFieldValue)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [shapefil.h:544](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L544) · [dbfadd.c:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfadd.c#L56)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_3a6e4069fc0c46fe).
 
 - [`geo\DBFWriteTuple`](../../docs/core_catalog/bindings/geo.lm2#L3997)
 
-  **Call shape:**
+  **Call shape [`DBFWriteTuple`](../../docs/core_catalog/bindings/geo.lm2#L3997):**
 
   ```lm2
-  geo\shapelib\DBFWriteTuple(psDBF := input_psDBF; hEntity := input_hEntity; pRawTuple := input_pRawTuple)
+  geo\shapelib\DBFWriteTuple(input_psDBF input_hEntity input_pRawTuple)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2408,7 +2688,7 @@ Examples:
         c.lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026: psDBF
         return: int
         run:
-            return: geo\DBFGetFieldCount(psDBF := psDBF)
+            return: geo\DBFGetFieldCount(psDBF)
 ```
 
 Native inputs of this example:
@@ -2440,10 +2720,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\SASetupDefaultHooks`](../../docs/core_catalog/bindings/geo.lm2#L4483)
 
-  **Call shape:**
+  **Call shape [`SASetupDefaultHooks`](../../docs/core_catalog/bindings/geo.lm2#L4483):**
 
   ```lm2
-  geo\shapelib\SASetupDefaultHooks(psHooks := input_psHooks)
+  geo\shapelib\SASetupDefaultHooks(input_psHooks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2454,10 +2734,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\SASetupUtf8Hooks`](../../docs/core_catalog/bindings/geo.lm2#L4488)
 
-  **Call shape:**
+  **Call shape [`SASetupUtf8Hooks`](../../docs/core_catalog/bindings/geo.lm2#L4488):**
 
   ```lm2
-  geo\shapelib\SASetupUtf8Hooks(psHooks := input_psHooks)
+  geo\shapelib\SASetupUtf8Hooks(input_psHooks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2468,10 +2748,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\SBNCloseDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L3810)
 
-  **Call shape:**
+  **Call shape [`SBNCloseDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L3810):**
 
   ```lm2
-  geo\shapelib\SBNCloseDiskTree(hSBN := input_hSBN)
+  geo\shapelib\SBNCloseDiskTree(input_hSBN)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2482,10 +2762,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\SBNOpenDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L4339)
 
-  **Call shape:**
+  **Call shape [`SBNOpenDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L4339):**
 
   ```lm2
-  geo\shapelib\SBNOpenDiskTree(pszSBNFilename := input_pszSBNFilename; psHooks := input_psHooks)
+  geo\shapelib\SBNOpenDiskTree(input_pszSBNFilename input_psHooks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2496,10 +2776,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\SBNSearchFreeIds`](../../docs/core_catalog/bindings/geo.lm2#L4525)
 
-  **Call shape:**
+  **Call shape [`SBNSearchFreeIds`](../../docs/core_catalog/bindings/geo.lm2#L4525):**
 
   ```lm2
-  geo\shapelib\SBNSearchFreeIds(panShapeId := input_panShapeId)
+  geo\shapelib\SBNSearchFreeIds(input_panShapeId)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2530,16 +2810,24 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
+  **Call shape [`SHPClose`](../../docs/core_catalog/bindings/geo.lm2#L3819):**
+
+  ```lm2
+  geo\shapelib\SHPClose(input_hSHP)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [shapefil.h:316](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L316) · [shprewind.c:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/shprewind.c#L56)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_68ee366bec06b40a).
 
 - [`geo\SHPCloseDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L3833)
 
-  **Call shape:**
+  **Call shape [`SHPCloseDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L3833):**
 
   ```lm2
-  geo\shapelib\SHPCloseDiskTree(hDiskTree := input_hDiskTree)
+  geo\shapelib\SHPCloseDiskTree(input_hDiskTree)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2550,10 +2838,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\SHPComputeExtents`](../../docs/core_catalog/bindings/geo.lm2#L4497)
 
-  **Call shape:**
+  **Call shape [`SHPComputeExtents`](../../docs/core_catalog/bindings/geo.lm2#L4497):**
 
   ```lm2
-  geo\shapelib\SHPComputeExtents(psObject := input_psObject)
+  geo\shapelib\SHPComputeExtents(input_psObject)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2584,16 +2872,24 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
+  **Call shape [`SHPCreate`](../../docs/core_catalog/bindings/geo.lm2#L4404):**
+
+  ```lm2
+  geo\shapelib\SHPCreate(input_pszShapeFile input_nShapeType)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [shapefil.h:292](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L292) · [shprewind.c:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/shprewind.c#L52)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_11a4e0339e3e6710).
 
 - [`geo\SHPCreateLL`](../../docs/core_catalog/bindings/geo.lm2#L4418)
 
-  **Call shape:**
+  **Call shape [`SHPCreateLL`](../../docs/core_catalog/bindings/geo.lm2#L4418):**
 
   ```lm2
-  geo\shapelib\SHPCreateLL(pszShapeFile := input_pszShapeFile; nShapeType := input_nShapeType; psHooks := input_psHooks)
+  geo\shapelib\SHPCreateLL(input_pszShapeFile input_nShapeType input_psHooks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2604,7 +2900,7 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\SHPCreateObject`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_b3659026b8636f48)
 
-  **Call form:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
+  **Call form `SHPCreateObject`:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
 
   **Upstream usage excerpt:**
 
@@ -2632,7 +2928,7 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\SHPCreateSimpleObject`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_0566945f89c56218)
 
-  **Call form:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
+  **Call form `SHPCreateSimpleObject`:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
 
   Source: [shapefil.h:311](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L311)
 
@@ -2640,7 +2936,7 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\SHPCreateTree`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_31ecc794d54302bf)
 
-  **Call form:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
+  **Call form `SHPCreateTree`:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
 
   Source: [shapefil.h:361](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L361)
 
@@ -2668,16 +2964,24 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
+  **Call shape [`SHPDestroyObject`](../../docs/core_catalog/bindings/geo.lm2#L4502):**
+
+  ```lm2
+  geo\shapelib\SHPDestroyObject(input_psObject)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [shapefil.h:303](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L303) · [shprewind.c:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/shprewind.c#L72)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_7a08f69b99bbac8d).
 
 - [`geo\SHPDestroyTree`](../../docs/core_catalog/bindings/geo.lm2#L4511)
 
-  **Call shape:**
+  **Call shape [`SHPDestroyTree`](../../docs/core_catalog/bindings/geo.lm2#L4511):**
 
   ```lm2
-  geo\shapelib\SHPDestroyTree(hTree := input_hTree)
+  geo\shapelib\SHPDestroyTree(input_hTree)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2708,6 +3012,14 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
+  **Call shape [`SHPGetInfo`](../../docs/core_catalog/bindings/geo.lm2#L4300):**
+
+  ```lm2
+  geo\shapelib\SHPGetInfo(input_hSHP input_pnEntities input_pnShapeType input_padfMinBound input_padfMaxBound)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [shapefil.h:295](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L295) · [shprewind.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/shprewind.c#L47)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_9b7c26a8f172ed1b).
@@ -2736,16 +3048,24 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
+  **Call shape [`SHPOpen`](../../docs/core_catalog/bindings/geo.lm2#L3893):**
+
+  ```lm2
+  geo\shapelib\SHPOpen(input_pszShapeFile input_pszAccess)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [shapefil.h:272](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L272) · [shapefil.h:273](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L273)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_b18d30bf83dba872).
 
 - [`geo\SHPOpenDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L4328)
 
-  **Call shape:**
+  **Call shape [`SHPOpenDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L4328):**
 
   ```lm2
-  geo\shapelib\SHPOpenDiskTree(pszQIXFilename := input_pszQIXFilename; psHooks := input_psHooks)
+  geo\shapelib\SHPOpenDiskTree(input_pszQIXFilename input_psHooks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2756,10 +3076,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\SHPOpenLL`](../../docs/core_catalog/bindings/geo.lm2#L4379)
 
-  **Call shape:**
+  **Call shape [`SHPOpenLL`](../../docs/core_catalog/bindings/geo.lm2#L4379):**
 
   ```lm2
-  geo\shapelib\SHPOpenLL(pszShapeFile := input_pszShapeFile; pszAccess := input_pszAccess; psHooks := input_psHooks)
+  geo\shapelib\SHPOpenLL(input_pszShapeFile input_pszAccess input_psHooks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2770,10 +3090,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\SHPOpenLLEx`](../../docs/core_catalog/bindings/geo.lm2#L4316)
 
-  **Call shape:**
+  **Call shape [`SHPOpenLLEx`](../../docs/core_catalog/bindings/geo.lm2#L4316):**
 
   ```lm2
-  geo\shapelib\SHPOpenLLEx(pszShapeFile := input_pszShapeFile; pszAccess := input_pszAccess; psHooks := input_psHooks; bRestoreSHX := input_bRestoreSHX)
+  geo\shapelib\SHPOpenLLEx(input_pszShapeFile input_pszAccess input_psHooks input_bRestoreSHX)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2784,7 +3104,7 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\SHPPartTypeName`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_991d29616347106a)
 
-  **Call form:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
+  **Call form `SHPPartTypeName`:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
 
   **Upstream usage excerpt:**
 
@@ -2812,7 +3132,7 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\SHPReadObject`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_2fe98898c5771bee)
 
-  **Call form:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
+  **Call form `SHPReadObject`:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
 
   **Upstream usage excerpt:**
 
@@ -2840,10 +3160,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\SHPRestoreSHX`](../../docs/core_catalog/bindings/geo.lm2#L4392)
 
-  **Call shape:**
+  **Call shape [`SHPRestoreSHX`](../../docs/core_catalog/bindings/geo.lm2#L4392):**
 
   ```lm2
-  geo\shapelib\SHPRestoreSHX(pszShapeFile := input_pszShapeFile; pszAccess := input_pszAccess; psHooks := input_psHooks)
+  geo\shapelib\SHPRestoreSHX(input_pszShapeFile input_pszAccess input_psHooks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2874,6 +3194,14 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
+  **Call shape [`SHPRewindObject`](../../docs/core_catalog/bindings/geo.lm2#L4283):**
+
+  ```lm2
+  geo\shapelib\SHPRewindObject(input_hSHP input_psObject)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [shapefil.h:314](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L314) · [shprewind.c:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/shprewind.c#L69)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_25914c3275f012fe).
@@ -2882,10 +3210,10 @@ Test execution status: `NOT_RUN`.
 
   type. It is illegal to free at hand any of the pointer members of the SHPObject structure
 
-  **Call shape:**
+  **Call shape [`SHPSetFastModeReadObject`](../../docs/core_catalog/bindings/geo.lm2#L4179):**
 
   ```lm2
-  geo\shapelib\SHPSetFastModeReadObject(hSHP := input_hSHP; bFastMode := input_bFastMode)
+  geo\shapelib\SHPSetFastModeReadObject(input_hSHP input_bFastMode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2896,10 +3224,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\SHPTreeAddShapeId`](../../docs/core_catalog/bindings/geo.lm2#L4474)
 
-  **Call shape:**
+  **Call shape [`SHPTreeAddShapeId`](../../docs/core_catalog/bindings/geo.lm2#L4474):**
 
   ```lm2
-  geo\shapelib\SHPTreeAddShapeId(hTree := input_hTree; psObject := input_psObject)
+  geo\shapelib\SHPTreeAddShapeId(input_hTree input_psObject)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2910,10 +3238,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\SHPTreeTrimExtraNodes`](../../docs/core_catalog/bindings/geo.lm2#L4516)
 
-  **Call shape:**
+  **Call shape [`SHPTreeTrimExtraNodes`](../../docs/core_catalog/bindings/geo.lm2#L4516):**
 
   ```lm2
-  geo\shapelib\SHPTreeTrimExtraNodes(hTree := input_hTree)
+  geo\shapelib\SHPTreeTrimExtraNodes(input_hTree)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2924,7 +3252,7 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\SHPTypeName`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_613f2e10d654faa4)
 
-  **Call form:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
+  **Call form `SHPTypeName`:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
 
   **Upstream usage excerpt:**
 
@@ -2952,10 +3280,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\SHPWriteHeader`](../../docs/core_catalog/bindings/geo.lm2#L3824)
 
-  **Call shape:**
+  **Call shape [`SHPWriteHeader`](../../docs/core_catalog/bindings/geo.lm2#L3824):**
 
   ```lm2
-  geo\shapelib\SHPWriteHeader(hSHP := input_hSHP)
+  geo\shapelib\SHPWriteHeader(input_hSHP)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2986,16 +3314,24 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
+  **Call shape [`SHPWriteObject`](../../docs/core_catalog/bindings/geo.lm2#L4193):**
+
+  ```lm2
+  geo\shapelib\SHPWriteObject(input_hSHP input_iShape input_psObject)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [shapefil.h:300](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L300) · [shprewind.c:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/shprewind.c#L71)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_230f57fb958e9660).
 
 - [`geo\SHPWriteTree`](../../docs/core_catalog/bindings/geo.lm2#L4448)
 
-  **Call shape:**
+  **Call shape [`SHPWriteTree`](../../docs/core_catalog/bindings/geo.lm2#L4448):**
 
   ```lm2
-  geo\shapelib\SHPWriteTree(hTree := input_hTree; pszFilename := input_pszFilename)
+  geo\shapelib\SHPWriteTree(input_hTree input_pszFilename)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3006,10 +3342,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\SHPWriteTreeLL`](../../docs/core_catalog/bindings/geo.lm2#L4462)
 
-  **Call shape:**
+  **Call shape [`SHPWriteTreeLL`](../../docs/core_catalog/bindings/geo.lm2#L4462):**
 
   ```lm2
-  geo\shapelib\SHPWriteTreeLL(hTree := input_hTree; pszFilename := input_pszFilename; psHooks := input_psHooks)
+  geo\shapelib\SHPWriteTreeLL(input_hTree input_pszFilename input_psHooks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3031,10 +3367,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\areNeighborCells`](../../docs/core_catalog/bindings/geo.lm2#L2484)
 
-  **Call shape:**
+  **Call shape [`areNeighborCells`](../../docs/core_catalog/bindings/geo.lm2#L2484):**
 
   ```lm2
-  geo\h3\areNeighborCells(origin := input_origin; destination := input_destination; out := input_out)
+  geo\h3\areNeighborCells(input_origin input_destination input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3045,10 +3381,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\cellToCenterChild`](../../docs/core_catalog/bindings/geo.lm2#L2514)
 
-  **Call shape:**
+  **Call shape [`cellToCenterChild`](../../docs/core_catalog/bindings/geo.lm2#L2514):**
 
   ```lm2
-  geo\h3\cellToCenterChild(h := input_h; childRes := input_childRes; child := input_child)
+  geo\h3\cellToCenterChild(input_h input_childRes input_child)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3059,10 +3395,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\cellToChildPos`](../../docs/core_catalog/bindings/geo.lm2#L2633)
 
-  **Call shape:**
+  **Call shape [`cellToChildPos`](../../docs/core_catalog/bindings/geo.lm2#L2633):**
 
   ```lm2
-  geo\h3\cellToChildPos(child := input_child; parentRes := input_parentRes; out := input_out)
+  geo\h3\cellToChildPos(input_child input_parentRes input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3073,10 +3409,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\cellToChildren`](../../docs/core_catalog/bindings/geo.lm2#L2527)
 
-  **Call shape:**
+  **Call shape [`cellToChildren`](../../docs/core_catalog/bindings/geo.lm2#L2527):**
 
   ```lm2
-  geo\h3\cellToChildren(h := input_h; childRes := input_childRes; children := input_children)
+  geo\h3\cellToChildren(input_h input_childRes input_children)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3087,10 +3423,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\cellToChildrenSize`](../../docs/core_catalog/bindings/geo.lm2#L2646)
 
-  **Call shape:**
+  **Call shape [`cellToChildrenSize`](../../docs/core_catalog/bindings/geo.lm2#L2646):**
 
   ```lm2
-  geo\h3\cellToChildrenSize(h := input_h; childRes := input_childRes; out := input_out)
+  geo\h3\cellToChildrenSize(input_h input_childRes input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3101,10 +3437,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\cellToLocalIj`](../../docs/core_catalog/bindings/geo.lm2#L2416)
 
-  **Call shape:**
+  **Call shape [`cellToLocalIj`](../../docs/core_catalog/bindings/geo.lm2#L2416):**
 
   ```lm2
-  geo\h3\cellToLocalIj(origin := input_origin; h3 := input_h3; mode := input_mode; out := input_out)
+  geo\h3\cellToLocalIj(input_origin input_h3 input_mode input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3115,10 +3451,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\cellToParent`](../../docs/core_catalog/bindings/geo.lm2#L2540)
 
-  **Call shape:**
+  **Call shape [`cellToParent`](../../docs/core_catalog/bindings/geo.lm2#L2540):**
 
   ```lm2
-  geo\h3\cellToParent(h := input_h; parentRes := input_parentRes; parent := input_parent)
+  geo\h3\cellToParent(input_h input_parentRes input_parent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3129,10 +3465,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\childPosToCell`](../../docs/core_catalog/bindings/geo.lm2#L2872)
 
-  **Call shape:**
+  **Call shape [`childPosToCell`](../../docs/core_catalog/bindings/geo.lm2#L2872):**
 
   ```lm2
-  geo\h3\childPosToCell(childPos := input_childPos; parent := input_parent; childRes := input_childRes; child := input_child)
+  geo\h3\childPosToCell(input_childPos input_parent input_childRes input_child)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3163,16 +3499,24 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`compactCells`](../../docs/core_catalog/bindings/geo.lm2#L2999):**
+
+  ```lm2
+  geo\h3\compactCells(input_h3Set input_compactedSet input_numHexes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [h3api.h.in:645](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L645) · [compactCells.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/compactCells.c#L38)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_f6eeb618b6eec915).
 
 - [`geo\constructCell`](../../docs/core_catalog/bindings/geo.lm2#L3041)
 
-  **Call shape:**
+  **Call shape [`constructCell`](../../docs/core_catalog/bindings/geo.lm2#L3041):**
 
   ```lm2
-  geo\h3\constructCell(res := input_res; baseCellNumber := input_baseCellNumber; digits := input_digits; out := input_out)
+  geo\h3\constructCell(input_res input_baseCellNumber input_digits input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3183,10 +3527,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\describeH3Error`](../../docs/core_catalog/bindings/geo.lm2#L2304)
 
-  **Call shape:**
+  **Call shape [`describeH3Error`](../../docs/core_catalog/bindings/geo.lm2#L2304):**
 
   ```lm2
-  geo\h3\describeH3Error(err := input_err)
+  geo\h3\describeH3Error(input_err)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3197,10 +3541,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\getBaseCellNumber`](../../docs/core_catalog/bindings/geo.lm2#L2323)
 
-  **Call shape:**
+  **Call shape [`getBaseCellNumber`](../../docs/core_catalog/bindings/geo.lm2#L2323):**
 
   ```lm2
-  geo\h3\getBaseCellNumber(h := input_h)
+  geo\h3\getBaseCellNumber(input_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3211,10 +3555,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\getIcosahedronFaces`](../../docs/core_catalog/bindings/geo.lm2#L2850)
 
-  **Call shape:**
+  **Call shape [`getIcosahedronFaces`](../../docs/core_catalog/bindings/geo.lm2#L2850):**
 
   ```lm2
-  geo\h3\getIcosahedronFaces(h3 := input_h3; out := input_out)
+  geo\h3\getIcosahedronFaces(input_h3 input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3225,10 +3569,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\getIndexDigit`](../../docs/core_catalog/bindings/geo.lm2#L2660)
 
-  **Call shape:**
+  **Call shape [`getIndexDigit`](../../docs/core_catalog/bindings/geo.lm2#L2660):**
 
   ```lm2
-  geo\h3\getIndexDigit(h := input_h; res := input_res; out := input_out)
+  geo\h3\getIndexDigit(input_h input_res input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3239,10 +3583,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\getNumCells`](../../docs/core_catalog/bindings/geo.lm2#L3082)
 
-  **Call shape:**
+  **Call shape [`getNumCells`](../../docs/core_catalog/bindings/geo.lm2#L3082):**
 
   ```lm2
-  geo\h3\getNumCells(res := input_res; out := input_out)
+  geo\h3\getNumCells(input_res input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3253,10 +3597,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\getPentagons`](../../docs/core_catalog/bindings/geo.lm2#L3053)
 
-  **Call shape:**
+  **Call shape [`getPentagons`](../../docs/core_catalog/bindings/geo.lm2#L3053):**
 
   ```lm2
-  geo\h3\getPentagons(res := input_res; out := input_out)
+  geo\h3\getPentagons(input_res input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3267,10 +3611,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\getRes0Cells`](../../docs/core_catalog/bindings/geo.lm2#L3152)
 
-  **Call shape:**
+  **Call shape [`getRes0Cells`](../../docs/core_catalog/bindings/geo.lm2#L3152):**
 
   ```lm2
-  geo\h3\getRes0Cells(out := input_out)
+  geo\h3\getRes0Cells(input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3281,10 +3625,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\getResolution`](../../docs/core_catalog/bindings/geo.lm2#L2328)
 
-  **Call shape:**
+  **Call shape [`getResolution`](../../docs/core_catalog/bindings/geo.lm2#L2328):**
 
   ```lm2
-  geo\h3\getResolution(h := input_h)
+  geo\h3\getResolution(input_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3315,16 +3659,24 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`gridDisk`](../../docs/core_catalog/bindings/geo.lm2#L2553):**
+
+  ```lm2
+  geo\h3\gridDisk(input_origin input_k input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [h3api.h.in:281](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L281) · [neighbors.c:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/neighbors.c#L33)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_fc3c954075692378).
 
 - [`geo\gridDiskUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2560)
 
-  **Call shape:**
+  **Call shape [`gridDiskUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2560):**
 
   ```lm2
-  geo\h3\gridDiskUnsafe(origin := input_origin; k := input_k; out := input_out)
+  geo\h3\gridDiskUnsafe(input_origin input_k input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3335,10 +3687,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\gridDisksUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L3128)
 
-  **Call shape:**
+  **Call shape [`gridDisksUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L3128):**
 
   ```lm2
-  geo\h3\gridDisksUnsafe(h3Set := input_h3Set; length := input_length; k := input_k; out := input_out)
+  geo\h3\gridDisksUnsafe(input_h3Set input_length input_k input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3349,10 +3701,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\gridPathCells`](../../docs/core_catalog/bindings/geo.lm2#L2443)
 
-  **Call shape:**
+  **Call shape [`gridPathCells`](../../docs/core_catalog/bindings/geo.lm2#L2443):**
 
   ```lm2
-  geo\h3\gridPathCells(start := input_start; end := input_end; out := input_out)
+  geo\h3\gridPathCells(input_start input_end input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3363,10 +3715,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\gridPathCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L2470)
 
-  **Call shape:**
+  **Call shape [`gridPathCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L2470):**
 
   ```lm2
-  geo\h3\gridPathCellsSize(start := input_start; end := input_end; size := input_size)
+  geo\h3\gridPathCellsSize(input_start input_end input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3377,10 +3729,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\gridRing`](../../docs/core_catalog/bindings/geo.lm2#L2567)
 
-  **Call shape:**
+  **Call shape [`gridRing`](../../docs/core_catalog/bindings/geo.lm2#L2567):**
 
   ```lm2
-  geo\h3\gridRing(origin := input_origin; k := input_k; out := input_out)
+  geo\h3\gridRing(input_origin input_k input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3391,10 +3743,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\gridRingUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2574)
 
-  **Call shape:**
+  **Call shape [`gridRingUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2574):**
 
   ```lm2
-  geo\h3\gridRingUnsafe(origin := input_origin; k := input_k; out := input_out)
+  geo\h3\gridRingUnsafe(input_origin input_k input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3405,10 +3757,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\h3ToString`](../../docs/core_catalog/bindings/geo.lm2#L2791)
 
-  **Call shape:**
+  **Call shape [`h3ToString`](../../docs/core_catalog/bindings/geo.lm2#L2791):**
 
   ```lm2
-  geo\h3\h3ToString(h := input_h; str := input_str; sz := input_sz)
+  geo\h3\h3ToString(input_h input_str input_sz)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3419,10 +3771,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\isPentagon`](../../docs/core_catalog/bindings/geo.lm2#L2333)
 
-  **Call shape:**
+  **Call shape [`isPentagon`](../../docs/core_catalog/bindings/geo.lm2#L2333):**
 
   ```lm2
-  geo\h3\isPentagon(h := input_h)
+  geo\h3\isPentagon(input_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3433,10 +3785,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\isResClassIII`](../../docs/core_catalog/bindings/geo.lm2#L2338)
 
-  **Call shape:**
+  **Call shape [`isResClassIII`](../../docs/core_catalog/bindings/geo.lm2#L2338):**
 
   ```lm2
-  geo\h3\isResClassIII(h := input_h)
+  geo\h3\isResClassIII(input_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3447,10 +3799,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\isValidCell`](../../docs/core_catalog/bindings/geo.lm2#L2343)
 
-  **Call shape:**
+  **Call shape [`isValidCell`](../../docs/core_catalog/bindings/geo.lm2#L2343):**
 
   ```lm2
-  geo\h3\isValidCell(h := input_h)
+  geo\h3\isValidCell(input_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3461,10 +3813,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\isValidIndex`](../../docs/core_catalog/bindings/geo.lm2#L2348)
 
-  **Call shape:**
+  **Call shape [`isValidIndex`](../../docs/core_catalog/bindings/geo.lm2#L2348):**
 
   ```lm2
-  geo\h3\isValidIndex(h := input_h)
+  geo\h3\isValidIndex(input_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3475,10 +3827,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\localIjToCell`](../../docs/core_catalog/bindings/geo.lm2#L2500)
 
-  **Call shape:**
+  **Call shape [`localIjToCell`](../../docs/core_catalog/bindings/geo.lm2#L2500):**
 
   ```lm2
-  geo\h3\localIjToCell(origin := input_origin; ij := input_ij; mode := input_mode; out := input_out)
+  geo\h3\localIjToCell(input_origin input_ij input_mode input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3489,10 +3841,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\maxFaceCount`](../../docs/core_catalog/bindings/geo.lm2#L2856)
 
-  **Call shape:**
+  **Call shape [`maxFaceCount`](../../docs/core_catalog/bindings/geo.lm2#L2856):**
 
   ```lm2
-  geo\h3\maxFaceCount(h3 := input_h3; out := input_out)
+  geo\h3\maxFaceCount(input_h3 input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3523,16 +3875,24 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`maxGridDiskSize`](../../docs/core_catalog/bindings/geo.lm2#L3065):**
+
+  ```lm2
+  geo\h3\maxGridDiskSize(input_k input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [h3api.h.in:259](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L259) · [neighbors.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/neighbors.c#L31)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_cd976581dc68084a).
 
 - [`geo\maxGridRingSize`](../../docs/core_catalog/bindings/geo.lm2#L3071)
 
-  **Call shape:**
+  **Call shape [`maxGridRingSize`](../../docs/core_catalog/bindings/geo.lm2#L3071):**
 
   ```lm2
-  geo\h3\maxGridRingSize(k := input_k; out := input_out)
+  geo\h3\maxGridRingSize(input_k input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3543,7 +3903,7 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\pentagonCount`](../../docs/core_catalog/bindings/geo.lm2#L3137)
 
-  **Call shape:**
+  **Call shape [`pentagonCount`](../../docs/core_catalog/bindings/geo.lm2#L3137):**
 
   ```lm2
   geo\h3\pentagonCount()
@@ -3557,7 +3917,7 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\res0CellCount`](../../docs/core_catalog/bindings/geo.lm2#L3142)
 
-  **Call shape:**
+  **Call shape [`res0CellCount`](../../docs/core_catalog/bindings/geo.lm2#L3142):**
 
   ```lm2
   geo\h3\res0CellCount()
@@ -3591,6 +3951,14 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`stringToH3`](../../docs/core_catalog/bindings/geo.lm2#L3025):**
+
+  ```lm2
+  geo\h3\stringToH3(input_str input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [h3api.h.in:554](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L554) · [distance.c:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/distance.c#L54)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_1e0c6888c45e6c9a).
@@ -3616,6 +3984,14 @@ Test execution status: `NOT_RUN`.
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+
+  **Call shape [`uncompactCells`](../../docs/core_catalog/bindings/geo.lm2#L2985):**
+
+  ```lm2
+  geo\h3\uncompactCells(input_compactedSet input_numCompacted input_outSet input_numOut input_res)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [h3api.h.in:661](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L661) · [compactCells.c:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/compactCells.c#L58)
 
@@ -3643,6 +4019,14 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`uncompactCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L2953):**
+
+  ```lm2
+  geo\h3\uncompactCellsSize(input_compactedSet input_numCompacted input_res input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [h3api.h.in:656](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L656) · [compactCells.c:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/compactCells.c#L54)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_24aa6b1d4314f7e9).
@@ -3662,10 +4046,10 @@ Test execution status: `NOT_RUN`.
 
   Check sentence validity and checksum. Returns true for valid sentences.
 
-  **Call shape:**
+  **Call shape [`minmea_check`](../../docs/core_catalog/bindings/geo.lm2#L3374):**
 
   ```lm2
-  geo\minmea\minmea_check(sentence := input_sentence; strict := input_strict)
+  geo\minmea\minmea_check(input_sentence input_strict)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3678,10 +4062,10 @@ Test execution status: `NOT_RUN`.
 
   Calculate raw sentence checksum. Does not check sentence integrity.
 
-  **Call shape:**
+  **Call shape [`minmea_checksum`](../../docs/core_catalog/bindings/geo.lm2#L3320):**
 
   ```lm2
-  geo\minmea\minmea_checksum(sentence := input_sentence)
+  geo\minmea\minmea_checksum(input_sentence)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3694,10 +4078,10 @@ Test execution status: `NOT_RUN`.
 
   Convert GPS UTC date/time representation to a UNIX calendar time.
 
-  **Call shape:**
+  **Call shape [`minmea_getdatetime`](../../docs/core_catalog/bindings/geo.lm2#L3538):**
 
   ```lm2
-  geo\minmea\minmea_getdatetime(tm := input_tm; date := input_date; time_ := input_time_)
+  geo\minmea\minmea_getdatetime(input_tm input_date input_time_)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3710,10 +4094,10 @@ Test execution status: `NOT_RUN`.
 
   Convert GPS UTC date/time representation to a UNIX timestamp.
 
-  **Call shape:**
+  **Call shape [`minmea_gettime`](../../docs/core_catalog/bindings/geo.lm2#L3523):**
 
   ```lm2
-  geo\minmea\minmea_gettime(ts := input_ts; date := input_date; time_ := input_time_)
+  geo\minmea\minmea_gettime(input_ts input_date input_time_)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3726,10 +4110,10 @@ Test execution status: `NOT_RUN`.
 
   Check whether a character belongs to the set of characters allowed in a sentence data field.
 
-  **Call shape:**
+  **Call shape [`minmea_isfield`](../../docs/core_catalog/bindings/geo.lm2#L3348):**
 
   ```lm2
-  geo\minmea\minmea_isfield(c := input_c)
+  geo\minmea\minmea_isfield(input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3742,10 +4126,10 @@ Test execution status: `NOT_RUN`.
 
   Parse a specific type of sentence. Return true on success.
 
-  **Call shape:**
+  **Call shape [`minmea_parse_gbs`](../../docs/core_catalog/bindings/geo.lm2#L3412):**
 
   ```lm2
-  geo\minmea\minmea_parse_gbs(frame := input_frame; sentence := input_sentence)
+  geo\minmea\minmea_parse_gbs(input_frame input_sentence)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3776,16 +4160,24 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Текст NMEA в stdin; GPS-устройство не требуется.
 
+  **Call shape [`minmea_parse_gga`](../../docs/core_catalog/bindings/geo.lm2#L3424):**
+
+  ```lm2
+  geo\minmea\minmea_parse_gga(input_frame input_sentence)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [minmea.h:245](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L245) · [example.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L45)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_c3d5f3b2f957ecaa).
 
 - [`geo\minmea_parse_gll`](../../docs/core_catalog/bindings/geo.lm2#L3436)
 
-  **Call shape:**
+  **Call shape [`minmea_parse_gll`](../../docs/core_catalog/bindings/geo.lm2#L3436):**
 
   ```lm2
-  geo\minmea\minmea_parse_gll(frame := input_frame; sentence := input_sentence)
+  geo\minmea\minmea_parse_gll(input_frame input_sentence)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3796,10 +4188,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\minmea_parse_gsa`](../../docs/core_catalog/bindings/geo.lm2#L3448)
 
-  **Call shape:**
+  **Call shape [`minmea_parse_gsa`](../../docs/core_catalog/bindings/geo.lm2#L3448):**
 
   ```lm2
-  geo\minmea\minmea_parse_gsa(frame := input_frame; sentence := input_sentence)
+  geo\minmea\minmea_parse_gsa(input_frame input_sentence)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3830,6 +4222,14 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Текст NMEA в stdin; GPS-устройство не требуется.
 
+  **Call shape [`minmea_parse_gst`](../../docs/core_catalog/bindings/geo.lm2#L3460):**
+
+  ```lm2
+  geo\minmea\minmea_parse_gst(input_frame input_sentence)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [minmea.h:248](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L248) · [example.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L55)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_7adef0d696e6d37a).
@@ -3855,6 +4255,14 @@ Test execution status: `NOT_RUN`.
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Текст NMEA в stdin; GPS-устройство не требуется.
+
+  **Call shape [`minmea_parse_gsv`](../../docs/core_catalog/bindings/geo.lm2#L3472):**
+
+  ```lm2
+  geo\minmea\minmea_parse_gsv(input_frame input_sentence)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [minmea.h:249](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L249) · [example.c:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L77)
 
@@ -3882,6 +4290,14 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Текст NMEA в stdin; GPS-устройство не требуется.
 
+  **Call shape [`minmea_parse_rmc`](../../docs/core_catalog/bindings/geo.lm2#L3484):**
+
+  ```lm2
+  geo\minmea\minmea_parse_rmc(input_frame input_sentence)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [minmea.h:244](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L244) · [example.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L24)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_22ea8328bbc6c294).
@@ -3908,6 +4324,14 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Текст NMEA в stdin; GPS-устройство не требуется.
 
+  **Call shape [`minmea_parse_vtg`](../../docs/core_catalog/bindings/geo.lm2#L3496):**
+
+  ```lm2
+  geo\minmea\minmea_parse_vtg(input_frame input_sentence)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [minmea.h:250](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L250) · [example.c:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L94)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_802f6638a71ed755).
@@ -3933,6 +4357,14 @@ Test execution status: `NOT_RUN`.
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Текст NMEA в stdin; GPS-устройство не требуется.
+
+  **Call shape [`minmea_parse_zda`](../../docs/core_catalog/bindings/geo.lm2#L3508):**
+
+  ```lm2
+  geo\minmea\minmea_parse_zda(input_frame input_sentence)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [minmea.h:251](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L251) · [example.c:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L111)
 
@@ -3962,6 +4394,14 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Текст NMEA в stdin; GPS-устройство не требуется.
 
+  **Call shape [`minmea_rescale`](../../docs/core_catalog/bindings/geo.lm2#L3399):**
+
+  ```lm2
+  geo\minmea\minmea_rescale(input_f input_new_scale)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [minmea.h:263](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L263) · [minmea.h:266](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L266)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_2c74ad8341cd0418).
@@ -3970,7 +4410,7 @@ Test execution status: `NOT_RUN`.
 
   Scanf-like processor for NMEA sentences. Supports the following formats: c - single character (char *) d - direction, returned as 1/-1, default 0 (int *) f - fractional, returned as value + scale (struct minmea_float *) i - decimal, default zero (int *) s - string (char *) t - talker identifier and type (union minmea_type *) D - date (struct minmea_date *) T - time stamp (struct minmea_time *) _ - ignore this field ; - following fields are optional Returns true on success. See library source code for details.
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `minmea_scan`:** variadic arguments require a finite typed specialization
 
   Source: [minmea.h:224](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L224) · [minmea.h:238](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L238)
 
@@ -3980,10 +4420,10 @@ Test execution status: `NOT_RUN`.
 
   Get sentence id as string.
 
-  **Call shape:**
+  **Call shape [`minmea_sentence`](../../docs/core_catalog/bindings/geo.lm2#L3309):**
 
   ```lm2
-  geo\minmea\minmea_sentence(id := input_id)
+  geo\minmea\minmea_sentence(input_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4016,6 +4456,14 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Текст NMEA в stdin; GPS-устройство не требуется.
 
+  **Call shape [`minmea_sentence_id`](../../docs/core_catalog/bindings/geo.lm2#L3386):**
+
+  ```lm2
+  geo\minmea\minmea_sentence_id(input_sentence input_strict)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [minmea.h:219](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L219) · [minmea.h:222](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L222)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_a933f08abb88d77f).
@@ -4024,10 +4472,10 @@ Test execution status: `NOT_RUN`.
 
   Determine talker identifier.
 
-  **Call shape:**
+  **Call shape [`minmea_talker_id`](../../docs/core_catalog/bindings/geo.lm2#L3361):**
 
   ```lm2
-  geo\minmea\minmea_talker_id(talker := input_talker; sentence := input_sentence)
+  geo\minmea\minmea_talker_id(input_talker input_sentence)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4060,6 +4508,14 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Текст NMEA в stdin; GPS-устройство не требуется.
 
+  **Call shape [`minmea_tofloat`](../../docs/core_catalog/bindings/geo.lm2#L3337):**
+
+  ```lm2
+  geo\minmea\minmea_tofloat(input_f)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [minmea.h:278](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L278) · [minmea.h:282](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L282)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_5c12e8e371fabc52).
@@ -4077,7 +4533,7 @@ Examples:
         c.lmx_geospatial_minmea_readonly_struct_minmea_float_c55a78bc0a: f
         return: float
         run:
-            return: geo\minmea_tofloat(f := f)
+            return: geo\minmea_tofloat(f)
 ```
 
 Native inputs of this example:

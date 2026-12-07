@@ -4,15 +4,17 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_3b197b4c8378747a"></a>
 ## `cute_atomic_add`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `atomic` | `cute_atomic_int_t *` | Параметр исходного C-объявления. |
-| `addend` | `int` | Параметр исходного C-объявления. |
+| `atomic` | `@c.cute_atomic_int_t` | — |
+| `addend` | `int` | — |
 
 ```c
 int cute_atomic_add ( cute_atomic_int_t * atomic , int addend )
@@ -22,10 +24,10 @@ int cute_atomic_add ( cute_atomic_int_t * atomic , int addend )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`cute_atomic_add`](../os.lm2#L8672):**
 
 ```lm2
-os\thread\cute_sync\cute_atomic_add(atomic := input_atomic; addend := input_addend)
+os\thread\cute_sync\cute_atomic_add(input_atomic input_addend)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -38,11 +40,11 @@ os\thread\cute_sync\cute_atomic_add(atomic := input_atomic; addend := input_adde
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `atomic` | `cute_atomic_int_t *` | Параметр исходного C-объявления. |
-| `expected` | `int` | Параметр исходного C-объявления. |
-| `value` | `int` | Параметр исходного C-объявления. |
+| `atomic` | `@c.cute_atomic_int_t` | — |
+| `expected` | `int` | — |
+| `value` | `int` | — |
 
 ```c
 int cute_atomic_cas ( cute_atomic_int_t * atomic , int expected , int value )
@@ -52,10 +54,10 @@ atomic устанавливает `atomic` в `value`, если `expected` ра�
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`cute_atomic_cas`](../os.lm2#L8699):**
 
 ```lm2
-os\thread\cute_sync\cute_atomic_cas(atomic := input_atomic; expected := input_expected; value := input_value)
+os\thread\cute_sync\cute_atomic_cas(input_atomic input_expected input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -68,9 +70,9 @@ os\thread\cute_sync\cute_atomic_cas(atomic := input_atomic; expected := input_ex
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `atomic` | `cute_atomic_int_t *` | Параметр исходного C-объявления. |
+| `atomic` | `@c.cute_atomic_int_t` | — |
 
 ```c
 int cute_atomic_get ( cute_atomic_int_t * atomic )
@@ -80,10 +82,10 @@ atomic извлекает значение по адресу `atomic`.
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`cute_atomic_get`](../os.lm2#L8766):**
 
 ```lm2
-os\thread\cute_sync\cute_atomic_get(atomic := input_atomic)
+os\thread\cute_sync\cute_atomic_get(input_atomic)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -96,11 +98,11 @@ os\thread\cute_sync\cute_atomic_get(atomic := input_atomic)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `atomic` | `void * *` | Параметр исходного C-объявления. |
-| `expected` | `void *` | Параметр исходного C-объявления. |
-| `value` | `void *` | Параметр исходного C-объявления. |
+| `atomic` | `@@` | — |
+| `expected` | `@` | — |
+| `value` | `@` | — |
 
 ```c
 int cute_atomic_ptr_cas ( void * * atomic , void * expected , void * value )
@@ -110,10 +112,10 @@ atomic устанавливает `atomic` в `value`, если `expected` ра�
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`cute_atomic_ptr_cas`](../os.lm2#L8755):**
 
 ```lm2
-os\thread\cute_sync\cute_atomic_ptr_cas(atomic := input_atomic; expected := input_expected; value := input_value)
+os\thread\cute_sync\cute_atomic_ptr_cas(input_atomic input_expected input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -126,9 +128,9 @@ os\thread\cute_sync\cute_atomic_ptr_cas(atomic := input_atomic; expected := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `atomic` | `void * *` | Параметр исходного C-объявления. |
+| `atomic` | `@@` | — |
 
 ```c
 void * cute_atomic_ptr_get ( void * * atomic )
@@ -138,10 +140,10 @@ atomic извлекает значение по адресу `atomic`.
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`cute_atomic_ptr_get`](../os.lm2#L8963):**
 
 ```lm2
-os\thread\cute_sync\cute_atomic_ptr_get(atomic := input_atomic)
+os\thread\cute_sync\cute_atomic_ptr_get(input_atomic)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -154,10 +156,10 @@ os\thread\cute_sync\cute_atomic_ptr_get(atomic := input_atomic)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `atomic` | `void * *` | Параметр исходного C-объявления. |
-| `value` | `void *` | Параметр исходного C-объявления. |
+| `atomic` | `@@` | — |
+| `value` | `@` | — |
 
 ```c
 void * cute_atomic_ptr_set ( void * * atomic , void * value )
@@ -167,10 +169,10 @@ atomic устанавливает `value` в `atomic` и возвращает с
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`cute_atomic_ptr_set`](../os.lm2#L8740):**
 
 ```lm2
-os\thread\cute_sync\cute_atomic_ptr_set(atomic := input_atomic; value := input_value)
+os\thread\cute_sync\cute_atomic_ptr_set(input_atomic input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -183,10 +185,10 @@ os\thread\cute_sync\cute_atomic_ptr_set(atomic := input_atomic; value := input_v
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `atomic` | `cute_atomic_int_t *` | Параметр исходного C-объявления. |
-| `value` | `int` | Параметр исходного C-объявления. |
+| `atomic` | `@c.cute_atomic_int_t` | — |
+| `value` | `int` | — |
 
 ```c
 int cute_atomic_set ( cute_atomic_int_t * atomic , int value )
@@ -196,10 +198,10 @@ atomic устанавливает `value` в `atomic` и возвращает с
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`cute_atomic_set`](../os.lm2#L8684):**
 
 ```lm2
-os\thread\cute_sync\cute_atomic_set(atomic := input_atomic; value := input_value)
+os\thread\cute_sync\cute_atomic_set(input_atomic input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -222,7 +224,7 @@ int cute_cacheline_size ( )
 
 **Native result:** `int`.
 
-**Форма вызова:** Объявление f() в C99 не задаёт требования к argument
+**Форма вызова `cute_cacheline_size`:** Объявление f() в C99 не задаёт требования к argument
 
 Источник: [cute_sync.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L177) · [cute_sync.h:180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L180)
 
@@ -242,7 +244,7 @@ int cute_core_count ( )
 
 **Native result:** `int`.
 
-**Форма вызова:** Объявление f() в C99 не задаёт требования к argument
+**Форма вызова `cute_core_count`:** Объявление f() в C99 не задаёт требования к argument
 
 Источник: [cute_sync.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L171) · [cute_sync.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L175)
 
@@ -262,7 +264,7 @@ cute_cv_t cute_cv_create ( )
 
 **Native result:** `cute_cv_t`.
 
-**Форма вызова:** Объявление f() в C99 не задаёт требования к argument
+**Форма вызова `cute_cv_create`:** Объявление f() в C99 не задаёт требования к argument
 
 Источник: [cute_sync.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L99) · [cute_sync.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L102)
 
@@ -272,9 +274,9 @@ cute_cv_t cute_cv_create ( )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cv` | `cute_cv_t *` | Параметр исходного C-объявления. |
+| `cv` | `@c.cute_cv_t` | — |
 
 ```c
 void cute_cv_destroy ( cute_cv_t * cv )
@@ -282,10 +284,10 @@ void cute_cv_destroy ( cute_cv_t * cv )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cute_cv_destroy`](../os.lm2#L8793):**
 
 ```lm2
-os\thread\cute_sync\cute_cv_destroy(cv := input_cv)
+os\thread\cute_sync\cute_cv_destroy(input_cv)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -300,10 +302,10 @@ os\thread\cute_sync\cute_cv_destroy(cv := input_cv)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cv` | `cute_cv_t *` | Параметр исходного C-объявления. |
-| `mutex` | `cute_mutex_t *` | Параметр исходного C-объявления. |
+| `cv` | `@c.cute_cv_t` | — |
+| `mutex` | `@c.cute_mutex_t` | — |
 
 ```c
 int cute_cv_wait ( cute_cv_t * cv , cute_mutex_t * mutex )
@@ -313,10 +315,10 @@ int cute_cv_wait ( cute_cv_t * cv , cute_mutex_t * mutex )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`cute_cv_wait`](../os.lm2#L8712):**
 
 ```lm2
-os\thread\cute_sync\cute_cv_wait(cv := input_cv; mutex := input_mutex)
+os\thread\cute_sync\cute_cv_wait(input_cv input_mutex)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -329,9 +331,9 @@ os\thread\cute_sync\cute_cv_wait(cv := input_cv; mutex := input_mutex)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cv` | `cute_cv_t *` | Параметр исходного C-объявления. |
+| `cv` | `@c.cute_cv_t` | — |
 
 ```c
 int cute_cv_wake_all ( cute_cv_t * cv )
@@ -341,10 +343,10 @@ int cute_cv_wake_all ( cute_cv_t * cv )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`cute_cv_wake_all`](../os.lm2#L8778):**
 
 ```lm2
-os\thread\cute_sync\cute_cv_wake_all(cv := input_cv)
+os\thread\cute_sync\cute_cv_wake_all(input_cv)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -357,9 +359,9 @@ os\thread\cute_sync\cute_cv_wake_all(cv := input_cv)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cv` | `cute_cv_t *` | Параметр исходного C-объявления. |
+| `cv` | `@c.cute_cv_t` | — |
 
 ```c
 int cute_cv_wake_one ( cute_cv_t * cv )
@@ -369,10 +371,10 @@ int cute_cv_wake_one ( cute_cv_t * cv )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`cute_cv_wake_one`](../os.lm2#L8785):**
 
 ```lm2
-os\thread\cute_sync\cute_cv_wake_one(cv := input_cv)
+os\thread\cute_sync\cute_cv_wake_one(input_cv)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -385,9 +387,9 @@ os\thread\cute_sync\cute_cv_wake_one(cv := input_cv)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mutex` | `cute_mutex_t *` | Параметр исходного C-объявления. |
+| `mutex` | `@c.cute_mutex_t` | — |
 
 ```c
 int cute_lock ( cute_mutex_t * mutex )
@@ -397,10 +399,10 @@ int cute_lock ( cute_mutex_t * mutex )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`cute_lock`](../os.lm2#L8804):**
 
 ```lm2
-os\thread\cute_sync\cute_lock(mutex := input_mutex)
+os\thread\cute_sync\cute_lock(input_mutex)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -423,7 +425,7 @@ cute_mutex_t cute_mutex_create ( )
 
 **Native result:** `cute_mutex_t`.
 
-**Форма вызова:** Объявление f() в C99 не задаёт требования к argument
+**Форма вызова `cute_mutex_create`:** Объявление f() в C99 не задаёт требования к argument
 
 Источник: [cute_sync.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L77) · [cute_sync.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L80)
 
@@ -433,9 +435,9 @@ cute_mutex_t cute_mutex_create ( )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mutex` | `cute_mutex_t *` | Параметр исходного C-объявления. |
+| `mutex` | `@c.cute_mutex_t` | — |
 
 ```c
 void cute_mutex_destroy ( cute_mutex_t * mutex )
@@ -443,10 +445,10 @@ void cute_mutex_destroy ( cute_mutex_t * mutex )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cute_mutex_destroy`](../os.lm2#L8824):**
 
 ```lm2
-os\thread\cute_sync\cute_mutex_destroy(mutex := input_mutex)
+os\thread\cute_sync\cute_mutex_destroy(input_mutex)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -471,7 +473,7 @@ int cute_ram_size ( )
 
 **Native result:** `int`.
 
-**Форма вызова:** Объявление f() в C99 не задаёт требования к argument
+**Форма вызова `cute_ram_size`:** Объявление f() в C99 не задаёт требования к argument
 
 Источник: [cute_sync.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L182) · [cute_sync.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L185)
 
@@ -481,9 +483,9 @@ int cute_ram_size ( )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rw` | `cute_rw_lock_t *` | Параметр исходного C-объявления. |
+| `rw` | `@c.cute_rw_lock_t` | — |
 
 ```c
 void cute_read_lock ( cute_rw_lock_t * rw )
@@ -493,10 +495,10 @@ lock для чтения. Допускается одновременное ис
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cute_read_lock`](../os.lm2#L8834):**
 
 ```lm2
-os\thread\cute_sync\cute_read_lock(rw := input_rw)
+os\thread\cute_sync\cute_read_lock(input_rw)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -509,9 +511,9 @@ os\thread\cute_sync\cute_read_lock(rw := input_rw)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rw` | `cute_rw_lock_t *` | Параметр исходного C-объявления. |
+| `rw` | `@c.cute_rw_lock_t` | — |
 
 ```c
 void cute_read_unlock ( cute_rw_lock_t * rw )
@@ -521,10 +523,10 @@ void cute_read_unlock ( cute_rw_lock_t * rw )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cute_read_unlock`](../os.lm2#L8840):**
 
 ```lm2
-os\thread\cute_sync\cute_read_unlock(rw := input_rw)
+os\thread\cute_sync\cute_read_unlock(input_rw)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -547,7 +549,7 @@ cute_rw_lock_t cute_rw_lock_create ( )
 
 **Native result:** `cute_rw_lock_t`.
 
-**Форма вызова:** Объявление f() в C99 не задаёт требования к argument
+**Форма вызова `cute_rw_lock_create`:** Объявление f() в C99 не задаёт требования к argument
 
 Источник: [cute_sync.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L233) · [cute_sync.h:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L237)
 
@@ -557,9 +559,9 @@ cute_rw_lock_t cute_rw_lock_create ( )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rw` | `cute_rw_lock_t *` | Параметр исходного C-объявления. |
+| `rw` | `@c.cute_rw_lock_t` | — |
 
 ```c
 void cute_rw_lock_destroy ( cute_rw_lock_t * rw )
@@ -569,10 +571,10 @@ void cute_rw_lock_destroy ( cute_rw_lock_t * rw )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cute_rw_lock_destroy`](../os.lm2#L8846):**
 
 ```lm2
-os\thread\cute_sync\cute_rw_lock_destroy(rw := input_rw)
+os\thread\cute_sync\cute_rw_lock_destroy(input_rw)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -585,9 +587,9 @@ os\thread\cute_sync\cute_rw_lock_destroy(rw := input_rw)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `initial_count` | `int` | Параметр исходного C-объявления. |
+| `initial_count` | `int` | — |
 
 ```c
 cute_semaphore_t cute_semaphore_create ( int initial_count )
@@ -597,10 +599,10 @@ cute_semaphore_t cute_semaphore_create ( int initial_count )
 
 **Native result:** `cute_semaphore_t`.
 
-**Форма вызова:**
+**Форма вызова [`cute_semaphore_create`](../os.lm2#L8630):**
 
 ```lm2
-os\thread\cute_sync\cute_semaphore_create(initial_count := input_initial_count)
+os\thread\cute_sync\cute_semaphore_create(input_initial_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -613,9 +615,9 @@ os\thread\cute_sync\cute_semaphore_create(initial_count := input_initial_count)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `semaphore` | `cute_semaphore_t *` | Параметр исходного C-объявления. |
+| `semaphore` | `@c.cute_semaphore_t` | — |
 
 ```c
 void cute_semaphore_destroy ( cute_semaphore_t * semaphore )
@@ -623,10 +625,10 @@ void cute_semaphore_destroy ( cute_semaphore_t * semaphore )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cute_semaphore_destroy`](../os.lm2#L8896):**
 
 ```lm2
-os\thread\cute_sync\cute_semaphore_destroy(semaphore := input_semaphore)
+os\thread\cute_sync\cute_semaphore_destroy(input_semaphore)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -641,9 +643,9 @@ os\thread\cute_sync\cute_semaphore_destroy(semaphore := input_semaphore)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `semaphore` | `cute_semaphore_t *` | Параметр исходного C-объявления. |
+| `semaphore` | `@c.cute_semaphore_t` | — |
 
 ```c
 int cute_semaphore_post ( cute_semaphore_t * semaphore )
@@ -653,10 +655,10 @@ int cute_semaphore_post ( cute_semaphore_t * semaphore )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`cute_semaphore_post`](../os.lm2#L8870):**
 
 ```lm2
-os\thread\cute_sync\cute_semaphore_post(semaphore := input_semaphore)
+os\thread\cute_sync\cute_semaphore_post(input_semaphore)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -669,9 +671,9 @@ os\thread\cute_sync\cute_semaphore_post(semaphore := input_semaphore)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `semaphore` | `cute_semaphore_t *` | Параметр исходного C-объявления. |
+| `semaphore` | `@c.cute_semaphore_t` | — |
 
 ```c
 int cute_semaphore_try ( cute_semaphore_t * semaphore )
@@ -681,10 +683,10 @@ int cute_semaphore_try ( cute_semaphore_t * semaphore )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`cute_semaphore_try`](../os.lm2#L8876):**
 
 ```lm2
-os\thread\cute_sync\cute_semaphore_try(semaphore := input_semaphore)
+os\thread\cute_sync\cute_semaphore_try(input_semaphore)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -697,9 +699,9 @@ os\thread\cute_sync\cute_semaphore_try(semaphore := input_semaphore)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `semaphore` | `cute_semaphore_t *` | Параметр исходного C-объявления. |
+| `semaphore` | `@c.cute_semaphore_t` | — |
 
 ```c
 int cute_semaphore_value ( cute_semaphore_t * semaphore )
@@ -707,10 +709,10 @@ int cute_semaphore_value ( cute_semaphore_t * semaphore )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`cute_semaphore_value`](../os.lm2#L8881):**
 
 ```lm2
-os\thread\cute_sync\cute_semaphore_value(semaphore := input_semaphore)
+os\thread\cute_sync\cute_semaphore_value(input_semaphore)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -725,9 +727,9 @@ os\thread\cute_sync\cute_semaphore_value(semaphore := input_semaphore)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `semaphore` | `cute_semaphore_t *` | Параметр исходного C-объявления. |
+| `semaphore` | `@c.cute_semaphore_t` | — |
 
 ```c
 int cute_semaphore_wait ( cute_semaphore_t * semaphore )
@@ -737,10 +739,10 @@ int cute_semaphore_wait ( cute_semaphore_t * semaphore )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`cute_semaphore_wait`](../os.lm2#L8888):**
 
 ```lm2
-os\thread\cute_sync\cute_semaphore_wait(semaphore := input_semaphore)
+os\thread\cute_sync\cute_semaphore_wait(input_semaphore)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -753,11 +755,11 @@ os\thread\cute_sync\cute_semaphore_wait(semaphore := input_semaphore)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `cute_thread_fn` | Параметр исходного C-объявления. |
-| `name` | `const char *` | Параметр исходного C-объявления. |
-| `udata` | `void *` | Параметр исходного C-объявления. |
+| `func` | `c.cute_thread_fn` | — |
+| `name` | `c.lmx_bundles_extra_cute_sync_readonly_char_232e6cf982` | — |
+| `udata` | `@` | — |
 
 ```c
 cute_thread_t * cute_thread_create ( cute_thread_fn func , const char * name , void * udata )
@@ -765,10 +767,10 @@ cute_thread_t * cute_thread_create ( cute_thread_fn func , const char * name , v
 
 **Native result:** `cute_thread_t *`.
 
-**Форма вызова:**
+**Форма вызова [`cute_thread_create`](../os.lm2#L8644):**
 
 ```lm2
-os\thread\cute_sync\cute_thread_create(func := input_func; name := input_name; udata := input_udata)
+os\thread\cute_sync\cute_thread_create(input_func input_name input_udata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -783,9 +785,9 @@ os\thread\cute_sync\cute_thread_create(func := input_func; name := input_name; u
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `thread` | `cute_thread_t *` | Параметр исходного C-объявления. |
+| `thread` | `@c.cute_thread_t` | — |
 
 ```c
 void cute_thread_detach ( cute_thread_t * thread )
@@ -795,10 +797,10 @@ void cute_thread_detach ( cute_thread_t * thread )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cute_thread_detach`](../os.lm2#L8929):**
 
 ```lm2
-os\thread\cute_sync\cute_thread_detach(thread := input_thread)
+os\thread\cute_sync\cute_thread_detach(input_thread)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -811,9 +813,9 @@ os\thread\cute_sync\cute_thread_detach(thread := input_thread)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `thread` | `cute_thread_t *` | Параметр исходного C-объявления. |
+| `thread` | `@c.cute_thread_t` | — |
 
 ```c
 cute_thread_id_t cute_thread_get_id ( cute_thread_t * thread )
@@ -821,10 +823,10 @@ cute_thread_id_t cute_thread_get_id ( cute_thread_t * thread )
 
 **Native result:** `cute_thread_id_t`.
 
-**Форма вызова:**
+**Форма вызова [`cute_thread_get_id`](../os.lm2#L8906):**
 
 ```lm2
-os\thread\cute_sync\cute_thread_get_id(thread := input_thread)
+os\thread\cute_sync\cute_thread_get_id(input_thread)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -847,7 +849,7 @@ cute_thread_id_t cute_thread_id ( )
 
 **Native result:** `cute_thread_id_t`.
 
-**Форма вызова:** Объявление f() в C99 не задаёт требования к argument
+**Форма вызова `cute_thread_id`:** Объявление f() в C99 не задаёт требования к argument
 
 Источник: [cute_sync.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L161)
 
@@ -859,9 +861,9 @@ cute_thread_id_t cute_thread_id ( )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `thread` | `cute_thread_t *` | Параметр исходного C-объявления. |
+| `thread` | `@c.cute_thread_t` | — |
 
 ```c
 int cute_thread_wait ( cute_thread_t * thread )
@@ -871,10 +873,10 @@ int cute_thread_wait ( cute_thread_t * thread )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`cute_thread_wait`](../os.lm2#L8918):**
 
 ```lm2
-os\thread\cute_sync\cute_thread_wait(thread := input_thread)
+os\thread\cute_sync\cute_thread_wait(input_thread)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -887,11 +889,11 @@ os\thread\cute_sync\cute_thread_wait(thread := input_thread)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `cute_threadpool_t *` | Параметр исходного C-объявления. |
-| `func` | `void ( * ) ( void * )` | Параметр исходного C-объявления. |
-| `param` | `void *` | Параметр исходного C-объявления. |
+| `pool` | `@c.cute_threadpool_t` | — |
+| `func` | `c.lmx_bundles_extra_cute_sync_void_void_de52bd7e9a` | — |
+| `param` | `@` | — |
 
 ```c
 void cute_threadpool_add_task ( cute_threadpool_t * pool , void ( * func ) ( void * ) , void * param )
@@ -901,10 +903,10 @@ void cute_threadpool_add_task ( cute_threadpool_t * pool , void ( * func ) ( voi
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cute_threadpool_add_task`](../os.lm2#L8727):**
 
 ```lm2
-os\thread\cute_sync\cute_threadpool_add_task(pool := input_pool; func := input_func; param := input_param)
+os\thread\cute_sync\cute_threadpool_add_task(input_pool input_func input_param)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -917,10 +919,10 @@ os\thread\cute_sync\cute_threadpool_add_task(pool := input_pool; func := input_f
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `thread_count` | `int` | Параметр исходного C-объявления. |
-| `mem_ctx` | `void *` | Параметр исходного C-объявления. |
+| `thread_count` | `int` | — |
+| `mem_ctx` | `@` | — |
 
 ```c
 cute_threadpool_t * cute_threadpool_create ( int thread_count , void * mem_ctx )
@@ -934,10 +936,10 @@ cute_threadpool_t * cute_threadpool_create ( int thread_count , void * mem_ctx )
 
 **Native result:** `cute_threadpool_t *`.
 
-**Форма вызова:**
+**Форма вызова [`cute_threadpool_create`](../os.lm2#L8658):**
 
 ```lm2
-os\thread\cute_sync\cute_threadpool_create(thread_count := input_thread_count; mem_ctx := input_mem_ctx)
+os\thread\cute_sync\cute_threadpool_create(input_thread_count input_mem_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -950,9 +952,9 @@ os\thread\cute_sync\cute_threadpool_create(thread_count := input_thread_count; m
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `cute_threadpool_t *` | Параметр исходного C-объявления. |
+| `pool` | `@c.cute_threadpool_t` | — |
 
 ```c
 void cute_threadpool_destroy ( cute_threadpool_t * pool )
@@ -962,10 +964,10 @@ void cute_threadpool_destroy ( cute_threadpool_t * pool )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cute_threadpool_destroy`](../os.lm2#L8939):**
 
 ```lm2
-os\thread\cute_sync\cute_threadpool_destroy(pool := input_pool)
+os\thread\cute_sync\cute_threadpool_destroy(input_pool)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -978,9 +980,9 @@ os\thread\cute_sync\cute_threadpool_destroy(pool := input_pool)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `cute_threadpool_t *` | Параметр исходного C-объявления. |
+| `pool` | `@c.cute_threadpool_t` | — |
 
 ```c
 void cute_threadpool_kick ( cute_threadpool_t * pool )
@@ -990,10 +992,10 @@ void cute_threadpool_kick ( cute_threadpool_t * pool )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cute_threadpool_kick`](../os.lm2#L8945):**
 
 ```lm2
-os\thread\cute_sync\cute_threadpool_kick(pool := input_pool)
+os\thread\cute_sync\cute_threadpool_kick(input_pool)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1006,9 +1008,9 @@ os\thread\cute_sync\cute_threadpool_kick(pool := input_pool)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `cute_threadpool_t *` | Параметр исходного C-объявления. |
+| `pool` | `@c.cute_threadpool_t` | — |
 
 ```c
 void cute_threadpool_kick_and_wait ( cute_threadpool_t * pool )
@@ -1018,10 +1020,10 @@ void cute_threadpool_kick_and_wait ( cute_threadpool_t * pool )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cute_threadpool_kick_and_wait`](../os.lm2#L8952):**
 
 ```lm2
-os\thread\cute_sync\cute_threadpool_kick_and_wait(pool := input_pool)
+os\thread\cute_sync\cute_threadpool_kick_and_wait(input_pool)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1034,9 +1036,9 @@ os\thread\cute_sync\cute_threadpool_kick_and_wait(pool := input_pool)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mutex` | `cute_mutex_t *` | Параметр исходного C-объявления. |
+| `mutex` | `@c.cute_mutex_t` | — |
 
 ```c
 int cute_trylock ( cute_mutex_t * mutex )
@@ -1046,10 +1048,10 @@ int cute_trylock ( cute_mutex_t * mutex )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`cute_trylock`](../os.lm2#L8810):**
 
 ```lm2
-os\thread\cute_sync\cute_trylock(mutex := input_mutex)
+os\thread\cute_sync\cute_trylock(input_mutex)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1062,9 +1064,9 @@ os\thread\cute_sync\cute_trylock(mutex := input_mutex)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mutex` | `cute_mutex_t *` | Параметр исходного C-объявления. |
+| `mutex` | `@c.cute_mutex_t` | — |
 
 ```c
 int cute_unlock ( cute_mutex_t * mutex )
@@ -1074,10 +1076,10 @@ int cute_unlock ( cute_mutex_t * mutex )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`cute_unlock`](../os.lm2#L8816):**
 
 ```lm2
-os\thread\cute_sync\cute_unlock(mutex := input_mutex)
+os\thread\cute_sync\cute_unlock(input_mutex)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1090,9 +1092,9 @@ os\thread\cute_sync\cute_unlock(mutex := input_mutex)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rw` | `cute_rw_lock_t *` | Параметр исходного C-объявления. |
+| `rw` | `@c.cute_rw_lock_t` | — |
 
 ```c
 void cute_write_lock ( cute_rw_lock_t * rw )
@@ -1104,10 +1106,10 @@ void cute_write_lock ( cute_rw_lock_t * rw )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cute_write_lock`](../os.lm2#L8852):**
 
 ```lm2
-os\thread\cute_sync\cute_write_lock(rw := input_rw)
+os\thread\cute_sync\cute_write_lock(input_rw)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1120,9 +1122,9 @@ os\thread\cute_sync\cute_write_lock(rw := input_rw)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rw` | `cute_rw_lock_t *` | Параметр исходного C-объявления. |
+| `rw` | `@c.cute_rw_lock_t` | — |
 
 ```c
 void cute_write_unlock ( cute_rw_lock_t * rw )
@@ -1132,10 +1134,10 @@ void cute_write_unlock ( cute_rw_lock_t * rw )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cute_write_unlock`](../os.lm2#L8858):**
 
 ```lm2
-os\thread\cute_sync\cute_write_unlock(rw := input_rw)
+os\thread\cute_sync\cute_write_unlock(input_rw)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

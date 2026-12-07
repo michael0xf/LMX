@@ -39,7 +39,7 @@ C99Help_base_kissfft:
             int: n 17
             return: int
             run:
-                return: math\transform\kiss_fft_next_fast_size(n := n)
+                return: math\transform\kiss_fft_next_fast_size(n)
     ---
     Tests:
         []char: file "base_kissfft.help.lm2"
@@ -52,11 +52,11 @@ C99Help_base_kissfft:
             return: int
             check:
                 int: input00_00 17
-                int: actual00 C99Help_base_kissfft\Examples\usage\run(n := input00_00)
+                int: actual00 C99Help_base_kissfft\Examples\usage\run(input00_00)
                 if: actual00 != (18)
                     return: 0
                 int: input01_00 30
-                int: actual01 C99Help_base_kissfft\Examples\usage\run(n := input01_00)
+                int: actual01 C99Help_base_kissfft\Examples\usage\run(input01_00)
                 if: actual01 != (30)
                     return: 0
                 return: 1

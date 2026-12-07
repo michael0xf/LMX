@@ -46,9 +46,9 @@ return: some(x) bind @half bind @half
 | Построение | Полученный callable |
 | --- | --- |
 | `FxRecordAdapter\make(T)` | Принимает одно значение `T`, возвращает ссылку на его типизированную запись. |
-| `FxRecordAdapter\make(T; @FxSome\some)` | Принимает одно значение `T`, возвращает Some с этим значением. |
-| `FxRecordAdapter\make(T; @FxOk\ok)` | Принимает одно значение `T`, возвращает успешный Result. |
-| `FxRecordAdapter\make(T; @FxErr\err)` | Принимает одну причину типа `T`, возвращает ошибочный Result. |
+| `FxRecordAdapter\make(T, @FxSome\some)` | Принимает одно значение `T`, возвращает Some с этим значением. |
+| `FxRecordAdapter\make(T, @FxOk\ok)` | Принимает одно значение `T`, возвращает успешный Result. |
+| `FxRecordAdapter\make(T, @FxErr\err)` | Принимает одну причину типа `T`, возвращает ошибочный Result. |
 
 `T` включает полное фактическое требование: квалификации, форму массива и ссылки. Он не заменяется на `int` или общий физический код Structure. Захват исполняется ровно один раз, включая `T = @`: `some(null)` означает присутствующее ссылочное значение, а не отсутствие Maybe.
 
@@ -72,8 +72,8 @@ FxRecordAdapter:
         @: inputType FxKernel\normalizeType(typeToken)
         @: noResult FxKernel\normalizeType(void)
         @: inputs FxKernel\signatureData(
-            FxOne\make(inputType);
-            noResult;
+            FxOne\make(inputType),
+            noResult,
             FxLabels\labels(1)
         )
         @: state (@: record 0; @FxRecordConstructor: constructor 0)
@@ -87,14 +87,14 @@ FxRecordAdapter:
             state\constructor := constructor
             @: shape FxKernel\signature(constructor)
             resultType := shape\resultType
-            failures := FxFailures\union(failures; shape\throws)
+            failures := FxFailures\union(failures shape\throws)
             body := @constructorBody
-        @: outputs FxKernel\signatureData((); resultType; ())
+        @: outputs FxKernel\signatureData((), resultType, ())
         Captured :: (
             copy(inputs)
             copy(outputs)
         )
-        return: FxBuild\make(Captured; \body; state; failures)
+        return: FxBuild\make(Captured, \body, state, failures)
 
 FxCaptureOne:
     @: requirement
@@ -127,7 +127,7 @@ FxCaptureOne:
 | `err` | `FxErr\err` |
 | `done` | `FxDone\done` |
 
-Для публичного вызова контекст получает один логический аргумент, выбирает его полный фактический `T` и обычный конструктор `FxRecordAdapter\make(T; target)`. Подготовленное значение передаётся в полученный узел как `p0 := readyValue`. Это именованное внутреннее связывание не открывает контейнер повторно.
+Для публичного вызова контекст получает один логический аргумент, выбирает его полный фактический `T` и обычный конструктор `FxRecordAdapter\make(T target)`. Подготовленное значение передаётся в полученный узел как `p0 := readyValue`. Это именованное внутреннее связывание не открывает контейнер повторно.
 
 **Подключение этой таблицы к существующему адаптивному входу актора — обязательная часть реализации.** Одна фабрика без подключения не обеспечивает написание `some(x)`. Пользователь не должен выбирать `T`, вызывать фабрику или отдельно импортировать конструктор для каждой разновидности значения. Конкретный путь до контекста следует взять из текущей реализации; в доступной редакции его устройство описано семантически, без единого фиксированного имени поля. Новое глобальное хранилище конвертеров не вводится.
 
@@ -162,7 +162,7 @@ FxCaptureOne:
 return: some(x) bind @half bind @half
 ```
 
-Это два бинарных применения. right каждого — один явный указатель на метод half. Голое half является lmx-link; для передачи метода целиком используется @half. Обычная форма bind(m; @f) использует тот же алгоритм выбранного определения. Запись m bind f g не объявляет вариадическое связывание; дополнительные данные требуют собственного явного группового договора или обычного вызова.
+Это два бинарных применения. right каждого — один явный указатель на метод half. Голое half является lmx-link; для передачи метода целиком используется @half. Обычная форма `bind(m, @f)` использует тот же алгоритм выбранного определения. Запись m bind f g не объявляет вариадическое связывание; дополнительные данные требуют собственного явного группового договора или обычного вызова.
 
 ### 4.3. Метод выбран до заполнения DATA
 

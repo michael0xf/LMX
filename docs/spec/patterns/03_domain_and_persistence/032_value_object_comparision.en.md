@@ -45,7 +45,7 @@ Demo:
         @: first (copy(money))
         @: second (copy(money))
         @: third (merge(money; immutable: (int: currency 978)))
-        return: equals(first; second; @MoneyFields\select) * 10 + equals(first; third; @MoneyFields\select)
+        return: equals(first, second, @MoneyFields\select) * 10 + equals(first, third, @MoneyFields\select)
 ```
 
 equals uses the single shared equality selection and an explicitly supplied MoneyFields projection. The projection selects only cents/currency, is evaluated once for each reached value, and returns integer fields. The shared equalFields is not applied to the entire Money structure in place of the domain relation. run returns 10 as before; copy/merge copy stored addresses; independent mutable fields must be created explicitly, while immutable values can be shared. The Money profile belongs to the client; the equality algorithm belongs to the core.

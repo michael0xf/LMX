@@ -36,10 +36,10 @@
 
   correct_convolutional_encode использует данный instance conv для кодирования блока данных и записи его в закодированный. Длина закодированного значения должна быть достаточно длинной, чтобы вместить результирующую закодированную длину, которую можно вычислить, вызвав correct_convolutional_encode_len. Однако эту длину сначала следует преобразовать в byte, поскольку эта function возвращает длину в bit.
 
-  **Форма вызова:**
+  **Форма вызова [`correct_convolutional_encode`](../../docs/core_catalog/bindings/code.lm2#L244):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_encode(conv := input_conv; msg := input_msg; msg_len := input_msg_len; encoded := input_encoded)
+  code\channel\libcorrect\correct_convolutional_encode(input_conv input_msg input_msg_len input_encoded)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -52,10 +52,10 @@
 
   correct_convolutional_encode_len возвращает количество *bit* в msg_len заданного размера в *byte*. Чтобы преобразовать полученную длину в byte, сохраните результат длины по модулю 8. Если оно не равно нулю, то длина в byte равна длине/8 + 1. . Если оно равно нулю, то длина равна просто длине/8.
 
-  **Форма вызова:**
+  **Форма вызова [`correct_convolutional_encode_len`](../../docs/core_catalog/bindings/code.lm2#L278):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_encode_len(conv := input_conv; msg_len := input_msg_len)
+  code\channel\libcorrect\correct_convolutional_encode_len(input_conv input_msg_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -66,10 +66,10 @@
 
 - [`code\channel\correct_convolutional_sse_encode`](../../docs/core_catalog/bindings/code.lm2#L325)
 
-  **Форма вызова:**
+  **Форма вызова [`correct_convolutional_sse_encode`](../../docs/core_catalog/bindings/code.lm2#L325):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_sse_encode(conv := input_conv; msg := input_msg; msg_len := input_msg_len; encoded := input_encoded)
+  code\channel\libcorrect\correct_convolutional_sse_encode(input_conv input_msg input_msg_len input_encoded)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -80,10 +80,10 @@
 
 - [`code\channel\correct_convolutional_sse_encode_len`](../../docs/core_catalog/bindings/code.lm2#L337)
 
-  **Форма вызова:**
+  **Форма вызова [`correct_convolutional_sse_encode_len`](../../docs/core_catalog/bindings/code.lm2#L337):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_sse_encode_len(conv := input_conv; msg_len := input_msg_len)
+  code\channel\libcorrect\correct_convolutional_sse_encode_len(input_conv input_msg_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -96,10 +96,10 @@
 
   correct_reed_solomon_encode использует instance rs для кодирования информации о четности в блок данных. msg_length не должен превышать размер payload для одного блока, например не более 223 для (255, 223) code. Более короткие блоки будут закодированы с виртуальным заполнением, где дополнение не создается.
 
-  **Форма вызова:**
+  **Форма вызова [`correct_reed_solomon_encode`](../../docs/core_catalog/bindings/code.lm2#L373):**
 
   ```lm2
-  code\channel\libcorrect\correct_reed_solomon_encode(rs := input_rs; msg := input_msg; msg_length := input_msg_length; encoded := input_encoded)
+  code\channel\libcorrect\correct_reed_solomon_encode(input_rs input_msg input_msg_length input_encoded)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -110,10 +110,10 @@
 
 - [`code\channel\encode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L86)
 
-  **Форма вызова:**
+  **Форма вызова [`encode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L86):**
 
   ```lm2
-  code\channel\libcorrect\encode_rs_char(rs := input_rs; msg := input_msg; parity := input_parity)
+  code\channel\libcorrect\encode_rs_char(input_rs input_msg input_parity)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -134,6 +134,14 @@
 
   Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 1. Пример не запускался (NOT_RUN).
 
+  **Форма вызова [`parity`](../../docs/core_catalog/bindings/code.lm2#L503):**
+
+  ```lm2
+  code\channel\libcorrect\parity(input_x)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [fec_shim.h:64](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L64) · [fec_shim.h:65](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L65)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_3a3fdd65c233230c).
@@ -149,7 +157,7 @@ Examples:
         unsigned: x 7
         return: int
         run:
-            return: code\channel\parity(x := x)
+            return: code\channel\parity(x)
 ```
 
 С этими начальными значениями вызов в CODE:
@@ -168,8 +176,8 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
 | Аргументы | Результат |
 | --- | --- |
-| `x := 7` | `1` |
-| `x := 3` | `0` |
+| `7` | `1` |
+| `3` | `0` |
 
 <a id="purpose-decoding"></a>
 ## Декодирование и исправление ошибок
@@ -189,10 +197,10 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   correct_convolutional_decode использует данный instance conv для декодирования блока, закодированного correct_convolutional_encode. Этот вызов может справиться с повреждением некоторых bit. Однако эта function не может обнаружить, если повреждено слишком много bit, и все равно запишет сообщение, даже если оно не будет восстановлено правильно. Пользователь должен выполнить контрольные суммы или CRC, чтобы гарантировать целостность декодированного сообщения.
 
-  **Форма вызова:**
+  **Форма вызова [`correct_convolutional_decode`](../../docs/core_catalog/bindings/code.lm2#L226):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_decode(conv := input_conv; encoded := input_encoded; num_encoded_bits := input_num_encoded_bits; msg := input_msg)
+  code\channel\libcorrect\correct_convolutional_decode(input_conv input_encoded input_num_encoded_bits input_msg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -205,10 +213,10 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   correct_convolutional_decode_soft использует данный instance conv для декодирования блока, закодированного correct_convolutional_encode, а затем модулированного/демодулированного в битовые символы 8. Эта function ожидает, что 1 сопоставлен с 255, а 0 — с 0. Стертый символ должен быть установлен на 128. Декодированное сообщение может содержать ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`correct_convolutional_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L263):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_decode_soft(conv := input_conv; encoded := input_encoded; num_encoded_bits := input_num_encoded_bits; msg := input_msg)
+  code\channel\libcorrect\correct_convolutional_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -219,10 +227,10 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
 - [`code\channel\correct_convolutional_sse_decode`](../../docs/core_catalog/bindings/code.lm2#L310)
 
-  **Форма вызова:**
+  **Форма вызова [`correct_convolutional_sse_decode`](../../docs/core_catalog/bindings/code.lm2#L310):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_sse_decode(conv := input_conv; encoded := input_encoded; num_encoded_bits := input_num_encoded_bits; msg := input_msg)
+  code\channel\libcorrect\correct_convolutional_sse_decode(input_conv input_encoded input_num_encoded_bits input_msg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -233,10 +241,10 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
 - [`code\channel\correct_convolutional_sse_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L294)
 
-  **Форма вызова:**
+  **Форма вызова [`correct_convolutional_sse_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L294):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_sse_decode_soft(conv := input_conv; encoded := input_encoded; num_encoded_bits := input_num_encoded_bits; msg := input_msg)
+  code\channel\libcorrect\correct_convolutional_sse_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -249,10 +257,10 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   correct_reed_solomon_decode использует instance rs для декодирования payload из блока, содержащего byte payload и четности. Эта function может восстановиться, несмотря на повреждение некоторых byte.
 
-  **Форма вызова:**
+  **Форма вызова [`correct_reed_solomon_decode`](../../docs/core_catalog/bindings/code.lm2#L355):**
 
   ```lm2
-  code\channel\libcorrect\correct_reed_solomon_decode(rs := input_rs; encoded := input_encoded; encoded_length := input_encoded_length; msg := input_msg)
+  code\channel\libcorrect\correct_reed_solomon_decode(input_rs input_encoded input_encoded_length input_msg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -265,10 +273,10 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   correct_reed_solomon_decode_with_erasures использует instance rs для декодирования payload из блока, содержащего byte payload и четности. Кроме того, пользователь может предоставить index byte, которые предположительно повреждены. Эта информация об удалении обычно предоставляется демодулирующим или приемным устройством. Эта function может восстанавливаться с некоторыми дополнительными ошибками помимо стираний.
 
-  **Форма вызова:**
+  **Форма вызова [`correct_reed_solomon_decode_with_erasures`](../../docs/core_catalog/bindings/code.lm2#L397):**
 
   ```lm2
-  code\channel\libcorrect\correct_reed_solomon_decode_with_erasures(rs := input_rs; encoded := input_encoded; encoded_length := input_encoded_length; erasure_locations := input_erasure_locations; erasure_length := input_erasure_length; msg := input_msg)
+  code\channel\libcorrect\correct_reed_solomon_decode_with_erasures(input_rs input_encoded input_encoded_length input_erasure_locations input_erasure_length input_msg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -279,10 +287,10 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
 - [`code\channel\decode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L136)
 
-  **Форма вызова:**
+  **Форма вызова [`decode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L136):**
 
   ```lm2
-  code\channel\libcorrect\decode_rs_char(rs := input_rs; block := input_block; erasure_locations := input_erasure_locations; num_erasures := input_num_erasures)
+  code\channel\libcorrect\decode_rs_char(input_rs input_block input_erasure_locations input_num_erasures)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -309,10 +317,10 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
 - [`code\channel\chainback_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L152)
 
-  **Форма вызова:**
+  **Форма вызова [`chainback_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L152):**
 
   ```lm2
-  code\channel\libcorrect\chainback_viterbi27(vit := input_vit; decoded := input_decoded; n_decoded_bits := input_n_decoded_bits; _mystery := input__mystery)
+  code\channel\libcorrect\chainback_viterbi27(input_vit input_decoded input_n_decoded_bits input__mystery)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -323,10 +331,10 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
 - [`code\channel\chainback_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L160)
 
-  **Форма вызова:**
+  **Форма вызова [`chainback_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L160):**
 
   ```lm2
-  code\channel\libcorrect\chainback_viterbi29(vit := input_vit; decoded := input_decoded; n_decoded_bits := input_n_decoded_bits; _mystery := input__mystery)
+  code\channel\libcorrect\chainback_viterbi29(input_vit input_decoded input_n_decoded_bits input__mystery)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -337,10 +345,10 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
 - [`code\channel\chainback_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L168)
 
-  **Форма вызова:**
+  **Форма вызова [`chainback_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L168):**
 
   ```lm2
-  code\channel\libcorrect\chainback_viterbi39(vit := input_vit; decoded := input_decoded; n_decoded_bits := input_n_decoded_bits; _mystery := input__mystery)
+  code\channel\libcorrect\chainback_viterbi39(input_vit input_decoded input_n_decoded_bits input__mystery)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -351,10 +359,10 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
 - [`code\channel\chainback_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L176)
 
-  **Форма вызова:**
+  **Форма вызова [`chainback_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L176):**
 
   ```lm2
-  code\channel\libcorrect\chainback_viterbi615(vit := input_vit; decoded := input_decoded; n_decoded_bits := input_n_decoded_bits; _mystery := input__mystery)
+  code\channel\libcorrect\chainback_viterbi615(input_vit input_decoded input_n_decoded_bits input__mystery)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -365,10 +373,10 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
 - [`code\channel\delete_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L446)
 
-  **Форма вызова:**
+  **Форма вызова [`delete_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L446):**
 
   ```lm2
-  code\channel\libcorrect\delete_viterbi27(vit := input_vit)
+  code\channel\libcorrect\delete_viterbi27(input_vit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -379,10 +387,10 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
 - [`code\channel\delete_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L451)
 
-  **Форма вызова:**
+  **Форма вызова [`delete_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L451):**
 
   ```lm2
-  code\channel\libcorrect\delete_viterbi29(vit := input_vit)
+  code\channel\libcorrect\delete_viterbi29(input_vit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -393,10 +401,10 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
 - [`code\channel\delete_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L456)
 
-  **Форма вызова:**
+  **Форма вызова [`delete_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L456):**
 
   ```lm2
-  code\channel\libcorrect\delete_viterbi39(vit := input_vit)
+  code\channel\libcorrect\delete_viterbi39(input_vit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -407,10 +415,10 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
 - [`code\channel\delete_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L461)
 
-  **Форма вызова:**
+  **Форма вызова [`delete_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L461):**
 
   ```lm2
-  code\channel\libcorrect\delete_viterbi615(vit := input_vit)
+  code\channel\libcorrect\delete_viterbi615(input_vit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -421,10 +429,10 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
 - [`code\channel\update_viterbi27_blk`](../../docs/core_catalog/bindings/code.lm2#L100)
 
-  **Форма вызова:**
+  **Форма вызова [`update_viterbi27_blk`](../../docs/core_catalog/bindings/code.lm2#L100):**
 
   ```lm2
-  code\channel\libcorrect\update_viterbi27_blk(vit := input_vit; encoded_soft := input_encoded_soft; n_encoded_groups := input_n_encoded_groups)
+  code\channel\libcorrect\update_viterbi27_blk(input_vit input_encoded_soft input_n_encoded_groups)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -435,10 +443,10 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
 - [`code\channel\update_viterbi29_blk`](../../docs/core_catalog/bindings/code.lm2#L107)
 
-  **Форма вызова:**
+  **Форма вызова [`update_viterbi29_blk`](../../docs/core_catalog/bindings/code.lm2#L107):**
 
   ```lm2
-  code\channel\libcorrect\update_viterbi29_blk(vit := input_vit; encoded_soft := input_encoded_soft; n_encoded_groups := input_n_encoded_groups)
+  code\channel\libcorrect\update_viterbi29_blk(input_vit input_encoded_soft input_n_encoded_groups)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -449,10 +457,10 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
 - [`code\channel\update_viterbi39_blk`](../../docs/core_catalog/bindings/code.lm2#L114)
 
-  **Форма вызова:**
+  **Форма вызова [`update_viterbi39_blk`](../../docs/core_catalog/bindings/code.lm2#L114):**
 
   ```lm2
-  code\channel\libcorrect\update_viterbi39_blk(vit := input_vit; encoded_soft := input_encoded_soft; n_encoded_groups := input_n_encoded_groups)
+  code\channel\libcorrect\update_viterbi39_blk(input_vit input_encoded_soft input_n_encoded_groups)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -463,10 +471,10 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
 - [`code\channel\update_viterbi615_blk`](../../docs/core_catalog/bindings/code.lm2#L121)
 
-  **Форма вызова:**
+  **Форма вызова [`update_viterbi615_blk`](../../docs/core_catalog/bindings/code.lm2#L121):**
 
   ```lm2
-  code\channel\libcorrect\update_viterbi615_blk(vit := input_vit; encoded_soft := input_encoded_soft; n_encoded_groups := input_n_encoded_groups)
+  code\channel\libcorrect\update_viterbi615_blk(input_vit input_encoded_soft input_n_encoded_groups)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -490,10 +498,10 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   Сверточные method
 
-  **Форма вызова:**
+  **Форма вызова [`create_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L16):**
 
   ```lm2
-  code\channel\libcorrect\create_viterbi27(num_decoded_bits := input_num_decoded_bits)
+  code\channel\libcorrect\create_viterbi27(input_num_decoded_bits)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -506,10 +514,10 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   Курс 1/2, k = 9
 
-  **Форма вызова:**
+  **Форма вызова [`create_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L22):**
 
   ```lm2
-  code\channel\libcorrect\create_viterbi29(num_decoded_bits := input_num_decoded_bits)
+  code\channel\libcorrect\create_viterbi29(input_num_decoded_bits)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -522,10 +530,10 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   Курс 1/3, k = 9
 
-  **Форма вызова:**
+  **Форма вызова [`create_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L28):**
 
   ```lm2
-  code\channel\libcorrect\create_viterbi39(num_decoded_bits := input_num_decoded_bits)
+  code\channel\libcorrect\create_viterbi39(input_num_decoded_bits)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -538,10 +546,10 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   Курс 1/6, k = 15
 
-  **Форма вызова:**
+  **Форма вызова [`create_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L34):**
 
   ```lm2
-  code\channel\libcorrect\create_viterbi615(num_decoded_bits := input_num_decoded_bits)
+  code\channel\libcorrect\create_viterbi615(input_num_decoded_bits)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -554,10 +562,10 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   Рид-Соломон
 
-  **Форма вызова:**
+  **Форма вызова [`init_rs_char`](../../docs/core_catalog/bindings/code.lm2#L73):**
 
   ```lm2
-  code\channel\libcorrect\init_rs_char(symbol_size := input_symbol_size; primitive_polynomial := input_primitive_polynomial; first_consecutive_root := input_first_consecutive_root; root_gap := input_root_gap; number_roots := input_number_roots; pad := input_pad)
+  code\channel\libcorrect\init_rs_char(input_symbol_size input_primitive_polynomial input_first_consecutive_root input_root_gap input_number_roots input_pad)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -568,10 +576,10 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
 - [`code\channel\init_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L188)
 
-  **Форма вызова:**
+  **Форма вызова [`init_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L188):**
 
   ```lm2
-  code\channel\libcorrect\init_viterbi27(vit := input_vit; _mystery := input__mystery)
+  code\channel\libcorrect\init_viterbi27(input_vit input__mystery)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -582,10 +590,10 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
 - [`code\channel\init_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L194)
 
-  **Форма вызова:**
+  **Форма вызова [`init_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L194):**
 
   ```lm2
-  code\channel\libcorrect\init_viterbi29(vit := input_vit; _mystery := input__mystery)
+  code\channel\libcorrect\init_viterbi29(input_vit input__mystery)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -596,10 +604,10 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
 - [`code\channel\init_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L200)
 
-  **Форма вызова:**
+  **Форма вызова [`init_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L200):**
 
   ```lm2
-  code\channel\libcorrect\init_viterbi39(vit := input_vit; _mystery := input__mystery)
+  code\channel\libcorrect\init_viterbi39(input_vit input__mystery)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -610,10 +618,10 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
 - [`code\channel\init_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L206)
 
-  **Форма вызова:**
+  **Форма вызова [`init_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L206):**
 
   ```lm2
-  code\channel\libcorrect\init_viterbi615(vit := input_vit; _mystery := input__mystery)
+  code\channel\libcorrect\init_viterbi615(input_vit input__mystery)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -626,10 +634,10 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   correct_convolutional_create выделяет и инициализирует кодер/декодер для сверточного кода с заданными parameter. Эта function ожидает, что поли будет содержать элементы inv_rate. Например, чтобы создать конв. instance кода со скоростью 1/2, order 7 и полиномами 0161, 0127, call correct_convolutional_create(2, 7, []correct_convolutional_polynomial_t{0161, 0127});
 
-  **Форма вызова:**
+  **Форма вызова [`correct_convolutional_create`](../../docs/core_catalog/bindings/code.lm2#L414):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_create(inv_rate := input_inv_rate; order := input_order; poly := input_poly)
+  code\channel\libcorrect\correct_convolutional_create(input_inv_rate input_order input_poly)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -642,10 +650,10 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   SSE версии сверточного кодера/декодера libcorrect. Эти instance не следует использовать с function, отличными от sse, а instance, отличные от sse, не следует использовать с function sse.
 
-  **Форма вызова:**
+  **Форма вызова [`correct_convolutional_sse_create`](../../docs/core_catalog/bindings/code.lm2#L429):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_sse_create(rate := input_rate; order := input_order; poly := input_poly)
+  code\channel\libcorrect\correct_convolutional_sse_create(input_rate input_order input_poly)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -658,10 +666,10 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   correct_reed_solomon_create выделяет и инициализирует кодер/декодер для данного кода коррекции ошибок Рида-Соломона. Размер блока должен составлять 255 byte с 8-битовыми символами.
 
-  **Форма вызова:**
+  **Форма вызова [`correct_reed_solomon_create`](../../docs/core_catalog/bindings/code.lm2#L52):**
 
   ```lm2
-  code\channel\libcorrect\correct_reed_solomon_create(primitive_polynomial := input_primitive_polynomial; first_consecutive_root := input_first_consecutive_root; generator_root_gap := input_generator_root_gap; num_roots := input_num_roots)
+  code\channel\libcorrect\correct_reed_solomon_create(input_primitive_polynomial input_first_consecutive_root input_generator_root_gap input_num_roots)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -678,10 +686,10 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
 - [`code\channel\free_rs_char`](../../docs/core_catalog/bindings/code.lm2#L438)
 
-  **Форма вызова:**
+  **Форма вызова [`free_rs_char`](../../docs/core_catalog/bindings/code.lm2#L438):**
 
   ```lm2
-  code\channel\libcorrect\free_rs_char(rs := input_rs)
+  code\channel\libcorrect\free_rs_char(input_rs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -694,10 +702,10 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   correct_convolutional_destroy освобождает все ресурсы, связанные с конв. Этот pointer не следует использовать для дальнейших вызовов после вызова уничтожения.
 
-  **Форма вызова:**
+  **Форма вызова [`correct_convolutional_destroy`](../../docs/core_catalog/bindings/code.lm2#L472):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_destroy(conv := input_conv)
+  code\channel\libcorrect\correct_convolutional_destroy(input_conv)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -708,10 +716,10 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
 - [`code\channel\correct_convolutional_sse_destroy`](../../docs/core_catalog/bindings/code.lm2#L481)
 
-  **Форма вызова:**
+  **Форма вызова [`correct_convolutional_sse_destroy`](../../docs/core_catalog/bindings/code.lm2#L481):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_sse_destroy(conv := input_conv)
+  code\channel\libcorrect\correct_convolutional_sse_destroy(input_conv)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -724,10 +732,10 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   correct_reed_solomon_destroy освобождает ресурсы, связанные с rs. Этот pointer не следует использовать ни для каких function после этого вызова.
 
-  **Форма вызова:**
+  **Форма вызова [`correct_reed_solomon_destroy`](../../docs/core_catalog/bindings/code.lm2#L492):**
 
   ```lm2
-  code\channel\libcorrect\correct_reed_solomon_destroy(rs := input_rs)
+  code\channel\libcorrect\correct_reed_solomon_destroy(input_rs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

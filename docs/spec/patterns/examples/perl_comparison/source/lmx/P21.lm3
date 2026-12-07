@@ -3,4 +3,4 @@ Example:
     return: []char
     run:
         throws: copy(@translate\throws) copy(@reverse\throws)
-        return: \reverse(translate(text; "ACGT"; "TGCA"))
+        return: \reverse(translate(text "ACGT" "TGCA"))

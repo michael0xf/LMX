@@ -30,10 +30,10 @@
 
 - [`audio\dsp\awgn`](../../docs/core_catalog/bindings/audio.lm2#L25981)
 
-  **Форма вызова:**
+  **Форма вызова [`awgn`](../../docs/core_catalog/bindings/audio.lm2#L25981):**
 
   ```lm2
-  audio\dsp\liquid_dsp\awgn(_x := input__x; _nstd := input__nstd)
+  audio\dsp\liquid_dsp\awgn(input__x input__nstd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -44,10 +44,10 @@
 
 - [`audio\dsp\cawgn`](../../docs/core_catalog/bindings/audio.lm2#L24229)
 
-  **Форма вызова:**
+  **Форма вызова [`cawgn`](../../docs/core_catalog/bindings/audio.lm2#L24229):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cawgn(_x := input__x; _nstd := input__nstd)
+  audio\dsp\liquid_dsp\cawgn(input__x input__nstd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -58,10 +58,10 @@
 
 - [`audio\dsp\crandnf`](../../docs/core_catalog/bindings/audio.lm2#L29725)
 
-  **Форма вызова:**
+  **Форма вызова [`crandnf`](../../docs/core_catalog/bindings/audio.lm2#L29725):**
 
   ```lm2
-  audio\dsp\liquid_dsp\crandnf(_y := input__y)
+  audio\dsp\liquid_dsp\crandnf(input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -74,10 +74,10 @@
 
   Экспонента f(x) = лямбда exp{ -lambda x } где лямбда = parameter распространения, лямбда > 0 x >= 0
 
-  **Форма вызова:**
+  **Форма вызова [`randexpf`](../../docs/core_catalog/bindings/audio.lm2#L11566):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randexpf(_lambda := input__lambda)
+  audio\dsp\liquid_dsp\randexpf(input__lambda)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -90,10 +90,10 @@
 
   Кумулятивная function распределения экспоненциальных случайных чисел
 
-  **Форма вызова:**
+  **Форма вызова [`randexpf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11873):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randexpf_cdf(_x := input__x; _lambda := input__lambda)
+  audio\dsp\liquid_dsp\randexpf_cdf(input__x input__lambda)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -106,10 +106,10 @@
 
   Экспоненциальная function распределения вероятностей случайных чисел
 
-  **Форма вызова:**
+  **Форма вызова [`randexpf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11880):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randexpf_pdf(_x := input__x; _lambda := input__lambda)
+  audio\dsp\liquid_dsp\randexpf_pdf(input__x input__lambda)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -122,7 +122,7 @@
 
   MODULE : случайный (генератор чисел)
 
-  **Форма вызова:** Объявление f() в C99 не задаёт требования к argument
+  **Форма вызова `randf`:** Объявление f() в C99 не задаёт требования к argument
 
   Источник: [liquid.h:10476](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10476) · [liquid.h:10482](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10482)
 
@@ -132,10 +132,10 @@
 
   кумулятивная function распределения равномерного случайного числа
 
-  **Форма вызова:**
+  **Форма вызова [`randf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11732):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randf_cdf(_x := input__x)
+  audio\dsp\liquid_dsp\randf_cdf(input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -148,10 +148,10 @@
 
   function распределения вероятностей равномерного случайного числа
 
-  **Форма вызова:**
+  **Форма вызова [`randf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11738):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randf_pdf(_x := input__x)
+  audio\dsp\liquid_dsp\randf_pdf(input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -164,10 +164,10 @@
 
   Гамма x^(a-1) exp(-x/b) f(x) = ------------------- Гамма(a) b^a где a = альфа: parameter формы, a > 0 b = бета: parameter масштаба, b > 0 Гамма(z) = обычная гамма-function x >= 0
 
-  **Форма вызова:**
+  **Форма вызова [`randgammaf`](../../docs/core_catalog/bindings/audio.lm2#L11466):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randgammaf(_alpha := input__alpha; _beta := input__beta)
+  audio\dsp\liquid_dsp\randgammaf(input__alpha input__beta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -180,10 +180,10 @@
 
   Кумулятивная function распределения гамма-распределения F(x) = гамма(a,x/b) / Gamma(a), где a = альфа, альфа > 0 b = бета, бета > 0 gamma(a,z) = нижняя неполная гамма-function Gamma(z) = обычная гамма-function
 
-  **Форма вызова:**
+  **Форма вызова [`randgammaf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11830):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randgammaf_cdf(_x := input__x; _alpha := input__alpha; _beta := input__beta)
+  audio\dsp\liquid_dsp\randgammaf_cdf(input__x input__alpha input__beta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -196,10 +196,10 @@
 
   Кумулятивная function распределения гамма-распределения x^(a-1) exp{-x/b) f(x) = ------------------- Gamma(a) b^a где a = альфа, a > 0 b = бета, b > 0 Гамма(z) = обычная гамма-function x >= 0
 
-  **Форма вызова:**
+  **Форма вызова [`randgammaf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11839):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randgammaf_pdf(_x := input__x; _alpha := input__alpha; _beta := input__beta)
+  audio\dsp\liquid_dsp\randgammaf_pdf(input__x input__alpha input__beta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -212,10 +212,10 @@
 
   Nakagami-m f(x) = (2/Gamma(m)) (m/omega)^m x^(2m-1) exp{-(m/omega)x^2} где m : parameter формы, m >= 0.5 omega : parameter распространения, omega > 0 Gamma(z): обычная полная гамма-function x >= 0
 
-  **Форма вызова:**
+  **Форма вызова [`randnakmf`](../../docs/core_catalog/bindings/audio.lm2#L11579):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randnakmf(_m := input__m; _omega := input__omega)
+  audio\dsp\liquid_dsp\randnakmf(input__m input__omega)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -228,10 +228,10 @@
 
   Кумулятивная function распределения распределения Накагами-м F(x) = гамма(m, x^2 m / omega) / Gamma(m), где gamma(z,a) = нижняя неполная гамма-function Gamma(z) = обычная гамма-function
 
-  **Форма вызова:**
+  **Форма вызова [`randnakmf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11895):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randnakmf_cdf(_x := input__x; _m := input__m; _omega := input__omega)
+  audio\dsp\liquid_dsp\randnakmf_cdf(input__x input__m input__omega)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -244,10 +244,10 @@
 
   function распределения вероятностей распределения Накагами-м Накагами-м f(x) = (2/Gamma(m)) (m/omega)^m x^(2m-1) exp{-(m/omega)x^2} где m : parameter формы, m >= 0.5 omega : parameter распространения, omega > 0 Gamma(z): обычная полная гамма-function x >= 0
 
-  **Форма вызова:**
+  **Форма вызова [`randnakmf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11905):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randnakmf_pdf(_x := input__x; _m := input__m; _omega := input__omega)
+  audio\dsp\liquid_dsp\randnakmf_pdf(input__x input__m input__omega)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -260,7 +260,7 @@
 
   Генератор случайных чисел Гаусса, N(0,1) f(x) = 1/sqrt(2*pi*sigma^2) * exp{-(x-eta)^2/(2*sigma^2)}
 
-  **Форма вызова:** Объявление f() в C99 не задаёт требования к argument
+  **Форма вызова `randnf`:** Объявление f() в C99 не задаёт требования к argument
 
   Источник: [liquid.h:10491](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10491) · [liquid.h:10498](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10498)
 
@@ -270,10 +270,10 @@
 
   Кумулятивная function распределения случайных чисел Гаусса
 
-  **Форма вызова:**
+  **Форма вызова [`randnf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11853):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randnf_cdf(_x := input__x; _eta := input__eta; _sig := input__sig)
+  audio\dsp\liquid_dsp\randnf_cdf(input__x input__eta input__sig)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -286,10 +286,10 @@
 
   function распределения вероятностей случайных чисел Гаусса
 
-  **Форма вызова:**
+  **Форма вызова [`randnf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11861):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randnf_pdf(_x := input__x; _eta := input__eta; _sig := input__sig)
+  audio\dsp\liquid_dsp\randnf_pdf(input__x input__eta input__sig)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -302,10 +302,10 @@
 
   Рис-K f(x) = (x/sigma^2) exp{ -(x^2+s^2)/(2sigma^2) } I0( x s / sigma^2 ) где s = sqrt( omega*K/(K+1) ) sigma = sqrt(0.5 omega/(K+1)) и K = parameter формы omega = parameter распространения I0 = модифицированная function Бесселя первого рода x >= 0
 
-  **Форма вызова:**
+  **Форма вызова [`randricekf`](../../docs/core_catalog/bindings/audio.lm2#L11434):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randricekf(_K := input__K; _omega := input__omega)
+  audio\dsp\liquid_dsp\randricekf(input__K input__omega)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -318,10 +318,10 @@
 
   Кумулятивная function распределения случайных чисел Райса-К
 
-  **Форма вызова:**
+  **Форма вызова [`randricekf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11758):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randricekf_cdf(_x := input__x; _K := input__K; _omega := input__omega)
+  audio\dsp\liquid_dsp\randricekf_cdf(input__x input__K input__omega)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -334,10 +334,10 @@
 
   function распределения вероятностей случайных чисел Rice-K f(x) = (x/sigma^2) exp{ -(x^2+s^2)/(2sigma^2) } I0( x s / sigma^2 ) где s = sqrt( omega*K/(K+1) ) sigma = sqrt(0.5 omega/(K+1)) и K = parameter формы omega = parameter распространения I0 = модифицированная function Бесселя первого рода x >= 0
 
-  **Форма вызова:**
+  **Форма вызова [`randricekf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11768):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randricekf_pdf(_x := input__x; _K := input__K; _omega := input__omega)
+  audio\dsp\liquid_dsp\randricekf_pdf(input__x input__K input__omega)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -350,10 +350,10 @@
 
   Равномерный генератор случайных чисел с произвольными границами, [a,b)
 
-  **Форма вызова:**
+  **Форма вызова [`randuf`](../../docs/core_catalog/bindings/audio.lm2#L11446):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randuf(_a := input__a; _b := input__b)
+  audio\dsp\liquid_dsp\randuf(input__a input__b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -366,10 +366,10 @@
 
   кумулятивная function распределения равномерного случайного числа
 
-  **Форма вызова:**
+  **Форма вызова [`randuf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11782):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randuf_cdf(_x := input__x; _a := input__a; _b := input__b)
+  audio\dsp\liquid_dsp\randuf_cdf(input__x input__a input__b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -382,10 +382,10 @@
 
   function распределения вероятностей равномерного случайного числа
 
-  **Форма вызова:**
+  **Форма вызова [`randuf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11790):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randuf_pdf(_x := input__x; _a := input__a; _b := input__b)
+  audio\dsp\liquid_dsp\randuf_pdf(input__x input__a input__b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -398,10 +398,10 @@
 
   Weibull f(x) = (a/b) (x/b)^(a-1) exp{ -(x/b)^a } где a = альфа: parameter формы b = бета: parameter масштабирования g = гамма: parameter местоположения (порога)
 
-  **Форма вызова:**
+  **Форма вызова [`randweibf`](../../docs/core_catalog/bindings/audio.lm2#L11481):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randweibf(_alpha := input__alpha; _beta := input__beta; _gamma := input__gamma)
+  audio\dsp\liquid_dsp\randweibf(input__alpha input__beta input__gamma)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -414,10 +414,10 @@
 
   Кумулятивная function распределения случайных чисел Вейбулла
 
-  **Форма вызова:**
+  **Форма вызова [`randweibf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11806):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randweibf_cdf(_x := input__x; _a := input__a; _b := input__b; _g := input__g)
+  audio\dsp\liquid_dsp\randweibf_cdf(input__x input__a input__b input__g)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -430,10 +430,10 @@
 
   function распределения вероятностей случайных чисел Вейбулла
 
-  **Форма вызова:**
+  **Форма вызова [`randweibf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11815):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randweibf_pdf(_x := input__x; _a := input__a; _b := input__b; _g := input__g)
+  audio\dsp\liquid_dsp\randweibf_pdf(input__x input__a input__b input__g)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -454,10 +454,10 @@
 
   Включить аддитивное ухудшение белого гауссовского шума
 
-  **Форма вызова:**
+  **Форма вызова [`channel_cccf_add_awgn`](../../docs/core_catalog/bindings/audio.lm2#L13005):**
 
   ```lm2
-  audio\dsp\liquid_dsp\channel_cccf_add_awgn(_q := input__q; _noise_floor := input__noise_floor; _snr := input__snr)
+  audio\dsp\liquid_dsp\channel_cccf_add_awgn(input__q input__noise_floor input__snr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -480,10 +480,10 @@
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`dds_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L4943):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dds_cccf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\dds_cccf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -496,10 +496,10 @@
 
   Создайте object цифрового синтезатора
 
-  **Форма вызова:**
+  **Форма вызова [`dds_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L27703):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dds_cccf_create(_num_stages := input__num_stages; _fc := input__fc; _bw := input__bw; _as := input__as)
+  audio\dsp\liquid_dsp\dds_cccf_create(input__num_stages input__fc input__bw input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -512,10 +512,10 @@
 
   Уничтожить object цифрового синтезатора
 
-  **Форма вызова:**
+  **Форма вызова [`dds_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4963):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dds_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\dds_cccf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -528,10 +528,10 @@
 
   Получить количество состояний полузоны в object DDS.
 
-  **Форма вызова:**
+  **Форма вызова [`dds_cccf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L4991):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dds_cccf_get_num_stages(_q := input__q)
+  audio\dsp\liquid_dsp\dds_cccf_get_num_stages(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -544,10 +544,10 @@
 
   Получите выходное масштабирование для синтезатора
 
-  **Форма вызова:**
+  **Форма вызова [`dds_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L13311):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dds_cccf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\dds_cccf_get_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -560,10 +560,10 @@
 
   Распечатать внутренние данные object синтезатора
 
-  **Форма вызова:**
+  **Форма вызова [`dds_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L4969):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dds_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\dds_cccf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -576,10 +576,10 @@
 
   Сбросить внутренние параметры object синтезатора
 
-  **Форма вызова:**
+  **Форма вызова [`dds_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L4975):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dds_cccf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\dds_cccf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -592,10 +592,10 @@
 
   Установить масштабирование вывода для синтезатора
 
-  **Форма вызова:**
+  **Форма вызова [`dds_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L13283):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dds_cccf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\dds_cccf_set_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -613,10 +613,10 @@
 
   Сгенерируйте случайный символ для модуляции
 
-  **Форма вызова:**
+  **Форма вызова [`modem_gen_rand_sym`](../../docs/core_catalog/bindings/audio.lm2#L8067):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_gen_rand_sym(_q := input__q)
+  audio\dsp\liquid_dsp\modem_gen_rand_sym(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -629,10 +629,10 @@
 
   Сгенерируйте случайный символ для модуляции
 
-  **Форма вызова:**
+  **Форма вызова [`modemcf_gen_rand_sym`](../../docs/core_catalog/bindings/audio.lm2#L8143):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_gen_rand_sym(_q := input__q)
+  audio\dsp\liquid_dsp\modemcf_gen_rand_sym(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -657,10 +657,10 @@
 
   Добавить чириканье в генератор сигналов, возвращающее идентификатор сигнала _single: запустить одиночный чириканье? или неоднократно
 
-  **Форма вызова:**
+  **Форма вызова [`msourcecf_add_chirp`](../../docs/core_catalog/bindings/audio.lm2#L18903):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_add_chirp(_q := input__q; _fc := input__fc; _bw := input__bw; _gain := input__gain; _duration := input__duration; _negate := input__negate; _repeat := input__repeat)
+  audio\dsp\liquid_dsp\msourcecf_add_chirp(input__q input__fc input__bw input__gain input__duration input__negate input__repeat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -673,10 +673,10 @@
 
   Добавить источник сигнала модема с частотной манипуляцией, возвращающий идентификатор сигнала
 
-  **Форма вызова:**
+  **Форма вызова [`msourcecf_add_fsk`](../../docs/core_catalog/bindings/audio.lm2#L18989):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_add_fsk(_q := input__q; _fc := input__fc; _bw := input__bw; _gain := input__gain; _m := input__m; _k := input__k)
+  audio\dsp\liquid_dsp\msourcecf_add_fsk(input__q input__fc input__bw input__gain input__m input__k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -689,10 +689,10 @@
 
   Добавьте источник сигнала модема GMSK, возвращающий идентификатор сигнала.
 
-  **Форма вызова:**
+  **Форма вызова [`msourcecf_add_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L18968):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_add_gmsk(_q := input__q; _fc := input__fc; _bw := input__bw; _gain := input__gain; _m := input__m; _bt := input__bt)
+  audio\dsp\liquid_dsp\msourcecf_add_gmsk(input__q input__fc input__bw input__gain input__m input__bt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -705,10 +705,10 @@
 
   Добавить источник сигнала модема, возвращая идентификатор сигнала
 
-  **Форма вызова:**
+  **Форма вызова [`msourcecf_add_modem`](../../docs/core_catalog/bindings/audio.lm2#L18926):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_add_modem(_q := input__q; _fc := input__fc; _bw := input__bw; _gain := input__gain; _ms := input__ms; _m := input__m; _beta := input__beta)
+  audio\dsp\liquid_dsp\msourcecf_add_modem(input__q input__fc input__bw input__gain input__ms input__m input__beta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -721,10 +721,10 @@
 
   Добавьте источник шума в генератор сигналов, возвращая идентификатор сигнала _nstd: ...
 
-  **Форма вызова:**
+  **Форма вызова [`msourcecf_add_noise`](../../docs/core_catalog/bindings/audio.lm2#L18871):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_add_noise(_q := input__q; _fc := input__fc; _bw := input__bw; _gain := input__gain)
+  audio\dsp\liquid_dsp\msourcecf_add_noise(input__q input__fc input__bw input__gain)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -737,10 +737,10 @@
 
   Добавить тон в генератор сигналов, возвращая идентификатор сигнала
 
-  **Форма вызова:**
+  **Форма вызова [`msourcecf_add_tone`](../../docs/core_catalog/bindings/audio.lm2#L18880):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_add_tone(_q := input__q; _fc := input__fc; _bw := input__bw; _gain := input__gain)
+  audio\dsp\liquid_dsp\msourcecf_add_tone(input__q input__fc input__bw input__gain)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -753,10 +753,10 @@
 
   Добавить пользовательский генератор сигналов
 
-  **Форма вызова:**
+  **Форма вызова [`msourcecf_add_user`](../../docs/core_catalog/bindings/audio.lm2#L18947):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_add_user(_q := input__q; _fc := input__fc; _bw := input__bw; _gain := input__gain; _userdata := input__userdata; _callback := input__callback)
+  audio\dsp\liquid_dsp\msourcecf_add_user(input__q input__fc input__bw input__gain input__userdata input__callback)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -769,10 +769,10 @@
 
   Рекурсивно копировать object, включая все внутренние object и состояние.
 
-  **Форма вызова:**
+  **Форма вызова [`msourcecf_copy`](../../docs/core_catalog/bindings/audio.lm2#L8290):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\msourcecf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -785,10 +785,10 @@
 
   Создайте object msource, указав parameter канализатора.
 
-  **Форма вызова:**
+  **Форма вызова [`msourcecf_create`](../../docs/core_catalog/bindings/audio.lm2#L28606):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_create(_M := input__M; _m := input__m; _as := input__as)
+  audio\dsp\liquid_dsp\msourcecf_create(input__M input__m input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -801,7 +801,7 @@
 
   Создайте object msource по умолчанию с parameter по умолчанию: M = 1200, m = 4, as = 60.
 
-  **Форма вызова:**
+  **Форма вызова [`msourcecf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L29578):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_create_default()
@@ -817,10 +817,10 @@
 
   Уничтожить object msource
 
-  **Форма вызова:**
+  **Форма вызова [`msourcecf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8310):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\msourcecf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -833,10 +833,10 @@
 
   Отключить источник сигнала с определенным идентификатором
 
-  **Форма вызова:**
+  **Форма вызова [`msourcecf_disable`](../../docs/core_catalog/bindings/audio.lm2#L19002):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_disable(_q := input__q; _id := input__id)
+  audio\dsp\liquid_dsp\msourcecf_disable(input__q input__id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -849,10 +849,10 @@
 
   Включить источник сигнала с определенным идентификатором
 
-  **Форма вызова:**
+  **Форма вызова [`msourcecf_enable`](../../docs/core_catalog/bindings/audio.lm2#L19009):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_enable(_q := input__q; _id := input__id)
+  audio\dsp\liquid_dsp\msourcecf_enable(input__q input__id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -865,10 +865,10 @@
 
   Получить offset несущей для сигнала _fc: нормализованное offset несущей частоты.
 
-  **Форма вызова:**
+  **Форма вызова [`msourcecf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L19075):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_get_frequency(_q := input__q; _id := input__id; _dphi := input__dphi)
+  audio\dsp\liquid_dsp\msourcecf_get_frequency(input__q input__id input__dphi)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -881,10 +881,10 @@
 
   Получить усиление в децибелах по сигналу
 
-  **Форма вызова:**
+  **Форма вызова [`msourcecf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L19089):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_get_gain(_q := input__q; _id := input__id; _gain := input__gain)
+  audio\dsp\liquid_dsp\msourcecf_get_gain(input__q input__id input__gain)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -897,10 +897,10 @@
 
   Получить количество сэмплов, сгенерированных object на данный момент. _return: количество сгенерированных сэмплов во временной области.
 
-  **Форма вызова:**
+  **Форма вызова [`msourcecf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L8300):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_get_num_samples(_q := input__q)
+  audio\dsp\liquid_dsp\msourcecf_get_num_samples(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -913,10 +913,10 @@
 
   Получить количество образцов, сгенерированных конкретным источником на данный момент
 
-  **Форма вызова:**
+  **Форма вызова [`msourcecf_get_num_samples_source`](../../docs/core_catalog/bindings/audio.lm2#L19031):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_get_num_samples_source(_q := input__q; _id := input__id; _num_samples := input__num_samples)
+  audio\dsp\liquid_dsp\msourcecf_get_num_samples_source(input__q input__id input__num_samples)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -929,10 +929,10 @@
 
   Распечатать object msource
 
-  **Форма вызова:**
+  **Форма вызова [`msourcecf_print`](../../docs/core_catalog/bindings/audio.lm2#L8316):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_print(_q := input__q)
+  audio\dsp\liquid_dsp\msourcecf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -945,10 +945,10 @@
 
   Удалить сигнал с определенным идентификатором, вернув 0 в случае успеха.
 
-  **Форма вызова:**
+  **Форма вызова [`msourcecf_remove`](../../docs/core_catalog/bindings/audio.lm2#L19016):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_remove(_q := input__q; _id := input__id)
+  audio\dsp\liquid_dsp\msourcecf_remove(input__q input__id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -961,10 +961,10 @@
 
   Сбросить object msource
 
-  **Форма вызова:**
+  **Форма вызова [`msourcecf_reset`](../../docs/core_catalog/bindings/audio.lm2#L8322):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\msourcecf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -977,10 +977,10 @@
 
   Установите offset несущей для сигнала _fc : нормализованное offset несущей частоты, -0.5 <= _fc <= 0.5
 
-  **Форма вызова:**
+  **Форма вызова [`msourcecf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L19046):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_set_frequency(_q := input__q; _id := input__id; _dphi := input__dphi)
+  audio\dsp\liquid_dsp\msourcecf_set_frequency(input__q input__id input__dphi)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -993,10 +993,10 @@
 
   Установить усиление сигнала в децибелах
 
-  **Форма вызова:**
+  **Форма вызова [`msourcecf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L19060):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_set_gain(_q := input__q; _id := input__id; _gain := input__gain)
+  audio\dsp\liquid_dsp\msourcecf_set_gain(input__q input__id input__gain)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1009,10 +1009,10 @@
 
   Записать блок выборок в output buffer
 
-  **Форма вызова:**
+  **Форма вызова [`msourcecf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L19104):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_write_samples(_q := input__q; _buf := input__buf; _buf_len := input__buf_len)
+  audio\dsp\liquid_dsp\msourcecf_write_samples(input__q input__buf input__buf_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1037,10 +1037,10 @@
 
   Отрегулируйте частоту object nco с помощью размера шага в радианах на выборку.
 
-  **Форма вызова:**
+  **Форма вызова [`nco_crcf_adjust_frequency`](../../docs/core_catalog/bindings/audio.lm2#L19346):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_adjust_frequency(_q := input__q; _step := input__step)
+  audio\dsp\liquid_dsp\nco_crcf_adjust_frequency(input__q input__step)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1053,10 +1053,10 @@
 
   Отрегулируйте фазу object nco на шаг \(\Delta \phi\) радиан.
 
-  **Форма вызова:**
+  **Форма вызова [`nco_crcf_adjust_phase`](../../docs/core_catalog/bindings/audio.lm2#L19302):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_adjust_phase(_q := input__q; _dphi := input__dphi)
+  audio\dsp\liquid_dsp\nco_crcf_adjust_phase(input__q input__dphi)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1069,10 +1069,10 @@
 
   Вычислите комплексный экспоненциальный выходной сигнал с учетом внутренней фазы
 
-  **Форма вызова:**
+  **Форма вызова [`nco_crcf_cexpf`](../../docs/core_catalog/bindings/audio.lm2#L19373):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_cexpf(_q := input__q; _y := input__y)
+  audio\dsp\liquid_dsp\nco_crcf_cexpf(input__q input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1085,10 +1085,10 @@
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`nco_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L8675):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\nco_crcf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1101,10 +1101,10 @@
 
   Вычислите выходной косинус, учитывая внутреннюю фазу
 
-  **Форма вызова:**
+  **Форма вызова [`nco_crcf_cos`](../../docs/core_catalog/bindings/audio.lm2#L8685):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_cos(_q := input__q)
+  audio\dsp\liquid_dsp\nco_crcf_cos(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1117,10 +1117,10 @@
 
   Создайте object nco с фазой с фиксированной или с плавающей запятой.
 
-  **Форма вызова:**
+  **Форма вызова [`nco_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L7861):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_create(_type := input__type)
+  audio\dsp\liquid_dsp\nco_crcf_create(input__type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1133,10 +1133,10 @@
 
   Уничтожить object nco, освободив всю внутренне выделенную memory.
 
-  **Форма вызова:**
+  **Форма вызова [`nco_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8713):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\nco_crcf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1149,10 +1149,10 @@
 
   Получить частоту object nco в радианах на выборку
 
-  **Форма вызова:**
+  **Форма вызова [`nco_crcf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L8691):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_get_frequency(_q := input__q)
+  audio\dsp\liquid_dsp\nco_crcf_get_frequency(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1165,10 +1165,10 @@
 
   Получить фазу object nco в радианах
 
-  **Форма вызова:**
+  **Форма вызова [`nco_crcf_get_phase`](../../docs/core_catalog/bindings/audio.lm2#L8697):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_get_phase(_q := input__q)
+  audio\dsp\liquid_dsp\nco_crcf_get_phase(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1181,10 +1181,10 @@
 
   Получить частоту object nco как долю частоты дискретизации (n/m)
 
-  **Форма вызова:**
+  **Форма вызова [`nco_crcf_get_vcodirect_frequency`](../../docs/core_catalog/bindings/audio.lm2#L19430):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_get_vcodirect_frequency(_q := input__q; _n := input__n; _m := input__m)
+  audio\dsp\liquid_dsp\nco_crcf_get_vcodirect_frequency(input__q input__n input__m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1197,10 +1197,10 @@
 
   Поворот входного вектора вниз на угол NCO (шаг). Обратите внимание, что это *действительно* регулирует внутреннюю фазу по мере того, как сигнал проходит через каждую входную выборку.
 
-  **Форма вызова:**
+  **Форма вызова [`nco_crcf_mix_block_down`](../../docs/core_catalog/bindings/audio.lm2#L19391):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_mix_block_down(_q := input__q; _x := input__x; _y := input__y; _n := input__n)
+  audio\dsp\liquid_dsp\nco_crcf_mix_block_down(input__q input__x input__y input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1213,10 +1213,10 @@
 
   Поворот входного вектора вверх на угол NCO (шаг). Обратите внимание, что это *действительно* регулирует внутреннюю фазу по мере того, как сигнал проходит через каждую входную выборку.
 
-  **Форма вызова:**
+  **Форма вызова [`nco_crcf_mix_block_up`](../../docs/core_catalog/bindings/audio.lm2#L19401):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_mix_block_up(_q := input__q; _x := input__x; _y := input__y; _n := input__n)
+  audio\dsp\liquid_dsp\nco_crcf_mix_block_up(input__q input__x input__y input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1229,10 +1229,10 @@
 
   Поверните входной образец вниз на угол nco. Обратите внимание, что это не регулирует внутреннюю фазу или частоту.
 
-  **Форма вызова:**
+  **Форма вызова [`nco_crcf_mix_down`](../../docs/core_catalog/bindings/audio.lm2#L19269):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_mix_down(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\nco_crcf_mix_down(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1245,10 +1245,10 @@
 
   Поверните входной образец вверх на угол nco. Обратите внимание, что это не регулирует внутреннюю фазу или частоту.
 
-  **Форма вызова:**
+  **Форма вызова [`nco_crcf_mix_up`](../../docs/core_catalog/bindings/audio.lm2#L19277):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_mix_up(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\nco_crcf_mix_up(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1261,10 +1261,10 @@
 
   Установите полосу пропускания внутренней системы фазовой автоподстройки частоты
 
-  **Форма вызова:**
+  **Форма вызова [`nco_crcf_pll_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L19290):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_pll_set_bandwidth(_q := input__q; _bw := input__bw)
+  audio\dsp\liquid_dsp\nco_crcf_pll_set_bandwidth(input__q input__bw)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1277,10 +1277,10 @@
 
   Шаг внутренней фазовой автоподстройки частоты с учетом входной фазовой ошибки, регулировка внутренней фазы и частоты пропорциональны коэффициентам, определяемым внутренней полосой пропускания PLL
 
-  **Форма вызова:**
+  **Форма вызова [`nco_crcf_pll_step`](../../docs/core_catalog/bindings/audio.lm2#L19310):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_pll_step(_q := input__q; _dphi := input__dphi)
+  audio\dsp\liquid_dsp\nco_crcf_pll_step(input__q input__dphi)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1293,10 +1293,10 @@
 
   Распечатать внутренние данные object nco на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`nco_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L8719):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\nco_crcf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1309,10 +1309,10 @@
 
   Установите фазу/частоту на ноль и сбросьте состояние фильтра фазовой автоподстройки частоты.
 
-  **Форма вызова:**
+  **Форма вызова [`nco_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L8725):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\nco_crcf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1325,10 +1325,10 @@
 
   Установить частоту object nco в радианах на выборку
 
-  **Форма вызова:**
+  **Форма вызова [`nco_crcf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L19322):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_set_frequency(_q := input__q; _dtheta := input__dtheta)
+  audio\dsp\liquid_dsp\nco_crcf_set_frequency(input__q input__dtheta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1341,10 +1341,10 @@
 
   Установить фазу object nco в радианах
 
-  **Форма вызова:**
+  **Форма вызова [`nco_crcf_set_phase`](../../docs/core_catalog/bindings/audio.lm2#L19334):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_set_phase(_q := input__q; _phi := input__phi)
+  audio\dsp\liquid_dsp\nco_crcf_set_phase(input__q input__phi)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1357,10 +1357,10 @@
 
   Установите частоту object nco как долю частоты дискретизации (n/m)
 
-  **Форма вызова:**
+  **Форма вызова [`nco_crcf_set_vcodirect_frequency`](../../docs/core_catalog/bindings/audio.lm2#L19360):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_set_vcodirect_frequency(_q := input__q; _n := input__n; _m := input__m)
+  audio\dsp\liquid_dsp\nco_crcf_set_vcodirect_frequency(input__q input__n input__m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1373,10 +1373,10 @@
 
   Вычислите синусоидальный выход, учитывая внутреннюю фазу
 
-  **Форма вызова:**
+  **Форма вызова [`nco_crcf_sin`](../../docs/core_catalog/bindings/audio.lm2#L8703):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_sin(_q := input__q)
+  audio\dsp\liquid_dsp\nco_crcf_sin(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1389,10 +1389,10 @@
 
   Вычислите синусоидальные и косинусоидальные выходные данные, учитывая внутреннюю фазу
 
-  **Форма вызова:**
+  **Форма вызова [`nco_crcf_sincos`](../../docs/core_catalog/bindings/audio.lm2#L19416):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_sincos(_q := input__q; _s := input__s; _c := input__c)
+  audio\dsp\liquid_dsp\nco_crcf_sincos(input__q input__s input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1405,10 +1405,10 @@
 
   Увеличение фазы на внутренний шаг фазы (частота)
 
-  **Форма вызова:**
+  **Форма вызова [`nco_crcf_step`](../../docs/core_catalog/bindings/audio.lm2#L8731):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_step(_q := input__q)
+  audio\dsp\liquid_dsp\nco_crcf_step(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1429,7 +1429,7 @@
 
   Найдите комплексные корни многочлена, используя method Дюрана-Кернера.
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `poly_findroots_durandkerner`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [liquid.h:8122](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8122) · [liquid.h:8156](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8156)
 
@@ -1439,7 +1439,7 @@
 
   Найдите комплексные корни многочлена, используя method Дюрана-Кернера.
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `polyc_findroots_durandkerner`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [liquid.h:8122](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8122) · [liquid.h:8164](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8164)
 
@@ -1449,7 +1449,7 @@
 
   Найдите комплексные корни многочлена, используя method Дюрана-Кернера.
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `polycf_findroots_durandkerner`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [liquid.h:8122](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8122) · [liquid.h:8168](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8168)
 
@@ -1459,7 +1459,7 @@
 
   Найдите комплексные корни многочлена, используя method Дюрана-Кернера.
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `polyf_findroots_durandkerner`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [liquid.h:8122](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8122) · [liquid.h:8160](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8160)
 
@@ -1481,10 +1481,10 @@
 
   Копировать object рекурсивно, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`symstreamcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10711):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamcf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1497,7 +1497,7 @@
 
   Создайте object symstream с parameter по умолчанию. Это эквивалентно вызову method create_linear() с _ftype=LIQUID_FIRFILT_ARKAISER, _k=2, _m=7, _beta=0.3 и _ms=LIQUID_MODEM_QPSK.
 
-  **Форма вызова:**
+  **Форма вызова [`symstreamcf_create`](../../docs/core_catalog/bindings/audio.lm2#L29588):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_create()
@@ -1513,10 +1513,10 @@
 
   Создайте object symstream с линейной модуляцией
 
-  **Форма вызова:**
+  **Форма вызова [`symstreamcf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L23249):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_create_linear(_ftype := input__ftype; _k := input__k; _m := input__m; _beta := input__beta; _ms := input__ms)
+  audio\dsp\liquid_dsp\symstreamcf_create_linear(input__ftype input__k input__m input__beta input__ms)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1529,10 +1529,10 @@
 
   Уничтожить object symstream, освободив всю внутреннюю memory
 
-  **Форма вызова:**
+  **Форма вызова [`symstreamcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10753):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamcf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1545,10 +1545,10 @@
 
   Получить коэффициент избыточной полосы пропускания внутреннего фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`symstreamcf_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L10731):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_get_beta(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamcf_get_beta(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1561,10 +1561,10 @@
 
   Получить задержку в образцах
 
-  **Форма вызова:**
+  **Форма вызова [`symstreamcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L10787):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_get_delay(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamcf_get_delay(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1577,10 +1577,10 @@
 
   Получить type внутреннего фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`symstreamcf_get_ftype`](../../docs/core_catalog/bindings/audio.lm2#L10759):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_get_ftype(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamcf_get_ftype(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1593,10 +1593,10 @@
 
   Получите внутреннее линейное усиление (до интерполяции)
 
-  **Форма вызова:**
+  **Форма вызова [`symstreamcf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L10737):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_get_gain(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamcf_get_gain(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1609,10 +1609,10 @@
 
   Получите внутренние выборки для каждого символа
 
-  **Форма вызова:**
+  **Форма вызова [`symstreamcf_get_k`](../../docs/core_catalog/bindings/audio.lm2#L10743):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_get_k(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamcf_get_k(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1625,10 +1625,10 @@
 
   Получить полудлину внутреннего фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`symstreamcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L10793):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_get_m(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamcf_get_m(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1641,10 +1641,10 @@
 
   Получить количество сэмплов, сгенерированных object на данный момент. _return: количество сгенерированных сэмплов во временной области.
 
-  **Форма вызова:**
+  **Форма вызова [`symstreamcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L10721):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_get_num_samples_total(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamcf_get_num_samples_total(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1657,10 +1657,10 @@
 
   Получите внутреннюю схему линейной модуляции
 
-  **Форма вызова:**
+  **Форма вызова [`symstreamcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L10765):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_get_scheme(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamcf_get_scheme(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1673,10 +1673,10 @@
 
   Распечатать parameter object symstream
 
-  **Форма вызова:**
+  **Форма вызова [`symstreamcf_print`](../../docs/core_catalog/bindings/audio.lm2#L10771):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamcf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1689,10 +1689,10 @@
 
   Сброс внутреннего состояния симстрима
 
-  **Форма вызова:**
+  **Форма вызова [`symstreamcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10777):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamcf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1705,10 +1705,10 @@
 
   Установите внутреннее линейное усиление (до интерполяции)
 
-  **Форма вызова:**
+  **Форма вызова [`symstreamcf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L21970):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_set_gain(_q := input__q; _gain := input__gain)
+  audio\dsp\liquid_dsp\symstreamcf_set_gain(input__q input__gain)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1721,10 +1721,10 @@
 
   Установите внутреннюю схему линейной модуляции, оставив parameter фильтра (интерполятор) неизмененными.
 
-  **Форма вызова:**
+  **Форма вызова [`symstreamcf_set_scheme`](../../docs/core_catalog/bindings/audio.lm2#L21983):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_set_scheme(_q := input__q; _ms := input__ms)
+  audio\dsp\liquid_dsp\symstreamcf_set_scheme(input__q input__ms)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1737,10 +1737,10 @@
 
   Записать блок выборок в output buffer
 
-  **Форма вызова:**
+  **Форма вызова [`symstreamcf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L21998):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_write_samples(_q := input__q; _buf := input__buf; _buf_len := input__buf_len)
+  audio\dsp\liquid_dsp\symstreamcf_write_samples(input__q input__buf input__buf_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1753,10 +1753,10 @@
 
   Копировать object рекурсивно, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`symstreamrcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10804):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamrcf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1769,7 +1769,7 @@
 
   Создайте object symstream с parameter по умолчанию. Это эквивалентно вызову method create_linear() с _ftype=LIQUID_FIRFILT_ARKAISER, _k=2, _m=7, _beta=0.3 и _ms=LIQUID_MODEM_QPSK.
 
-  **Форма вызова:**
+  **Форма вызова [`symstreamrcf_create`](../../docs/core_catalog/bindings/audio.lm2#L29598):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamrcf_create()
@@ -1785,10 +1785,10 @@
 
   Создайте object symstream с линейной модуляцией
 
-  **Форма вызова:**
+  **Форма вызова [`symstreamrcf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L22901):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_create_linear(_ftype := input__ftype; _bw := input__bw; _m := input__m; _beta := input__beta; _ms := input__ms)
+  audio\dsp\liquid_dsp\symstreamrcf_create_linear(input__ftype input__bw input__m input__beta input__ms)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1801,10 +1801,10 @@
 
   Уничтожить object symstream, освободив всю внутреннюю memory
 
-  **Форма вызова:**
+  **Форма вызова [`symstreamrcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10842):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamrcf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1817,10 +1817,10 @@
 
   Получить коэффициент избыточной полосы пропускания внутреннего фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`symstreamrcf_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L10814):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_get_beta(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamrcf_get_beta(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1833,10 +1833,10 @@
 
   Получить внутреннюю полосу пропускания сигнала (скорость передачи символов)
 
-  **Форма вызова:**
+  **Форма вызова [`symstreamrcf_get_bw`](../../docs/core_catalog/bindings/audio.lm2#L10820):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_get_bw(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamrcf_get_bw(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1849,10 +1849,10 @@
 
   Получить задержку в образцах
 
-  **Форма вызова:**
+  **Форма вызова [`symstreamrcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L10826):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_get_delay(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamrcf_get_delay(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1865,10 +1865,10 @@
 
   Получить type внутреннего фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`symstreamrcf_get_ftype`](../../docs/core_catalog/bindings/audio.lm2#L10848):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_get_ftype(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamrcf_get_ftype(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1881,10 +1881,10 @@
 
   Получите внутреннее линейное усиление (до интерполяции)
 
-  **Форма вызова:**
+  **Форма вызова [`symstreamrcf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L10832):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_get_gain(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamrcf_get_gain(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1897,10 +1897,10 @@
 
   Получить полудлину внутреннего фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`symstreamrcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L10876):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_get_m(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamrcf_get_m(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1913,10 +1913,10 @@
 
   Получите внутреннюю схему линейной модуляции
 
-  **Форма вызова:**
+  **Форма вызова [`symstreamrcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L10854):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_get_scheme(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamrcf_get_scheme(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1929,10 +1929,10 @@
 
   Распечатать parameter object symstream
 
-  **Форма вызова:**
+  **Форма вызова [`symstreamrcf_print`](../../docs/core_catalog/bindings/audio.lm2#L10860):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamrcf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1945,10 +1945,10 @@
 
   Сброс внутреннего состояния симстрима
 
-  **Форма вызова:**
+  **Форма вызова [`symstreamrcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10866):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamrcf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1961,10 +1961,10 @@
 
   Установите внутреннее линейное усиление (до интерполяции)
 
-  **Форма вызова:**
+  **Форма вызова [`symstreamrcf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L22011):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_set_gain(_q := input__q; _gain := input__gain)
+  audio\dsp\liquid_dsp\symstreamrcf_set_gain(input__q input__gain)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1977,10 +1977,10 @@
 
   Установите внутреннюю схему линейной модуляции, оставив parameter фильтра (интерполятор) неизмененными.
 
-  **Форма вызова:**
+  **Форма вызова [`symstreamrcf_set_scheme`](../../docs/core_catalog/bindings/audio.lm2#L22024):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_set_scheme(_q := input__q; _ms := input__ms)
+  audio\dsp\liquid_dsp\symstreamrcf_set_scheme(input__q input__ms)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1993,10 +1993,10 @@
 
   Записать блок выборок в output buffer
 
-  **Форма вызова:**
+  **Форма вызова [`symstreamrcf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L22039):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_write_samples(_q := input__q; _buf := input__buf; _buf_len := input__buf_len)
+  audio\dsp\liquid_dsp\symstreamrcf_write_samples(input__q input__buf input__buf_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2019,10 +2019,10 @@
 
 - [`audio\dsp\synth_crcf_adjust_frequency`](../../docs/core_catalog/bindings/audio.lm2#L22314)
 
-  **Форма вызова:**
+  **Форма вызова [`synth_crcf_adjust_frequency`](../../docs/core_catalog/bindings/audio.lm2#L22314):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_adjust_frequency(_q := input__q; _df := input__df)
+  audio\dsp\liquid_dsp\synth_crcf_adjust_frequency(input__q input__df)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2033,10 +2033,10 @@
 
 - [`audio\dsp\synth_crcf_adjust_phase`](../../docs/core_catalog/bindings/audio.lm2#L22324)
 
-  **Форма вызова:**
+  **Форма вызова [`synth_crcf_adjust_phase`](../../docs/core_catalog/bindings/audio.lm2#L22324):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_adjust_phase(_q := input__q; _dphi := input__dphi)
+  audio\dsp\liquid_dsp\synth_crcf_adjust_phase(input__q input__dphi)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2047,10 +2047,10 @@
 
 - [`audio\dsp\synth_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L18311)
 
-  **Форма вызова:**
+  **Форма вызова [`synth_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L18311):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_create(_table := input__table; _length := input__length)
+  audio\dsp\liquid_dsp\synth_crcf_create(input__table input__length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2061,10 +2061,10 @@
 
 - [`audio\dsp\synth_crcf_despread`](../../docs/core_catalog/bindings/audio.lm2#L22380)
 
-  **Форма вызова:**
+  **Форма вызова [`synth_crcf_despread`](../../docs/core_catalog/bindings/audio.lm2#L22380):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_despread(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\synth_crcf_despread(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2075,10 +2075,10 @@
 
 - [`audio\dsp\synth_crcf_despread_triple`](../../docs/core_catalog/bindings/audio.lm2#L22367)
 
-  **Форма вызова:**
+  **Форма вызова [`synth_crcf_despread_triple`](../../docs/core_catalog/bindings/audio.lm2#L22367):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_despread_triple(_q := input__q; _x := input__x; _early := input__early; _punctual := input__punctual; _late := input__late)
+  audio\dsp\liquid_dsp\synth_crcf_despread_triple(input__q input__x input__early input__punctual input__late)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2089,10 +2089,10 @@
 
 - [`audio\dsp\synth_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L11161)
 
-  **Форма вызова:**
+  **Форма вызова [`synth_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L11161):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\synth_crcf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2103,10 +2103,10 @@
 
 - [`audio\dsp\synth_crcf_get_current`](../../docs/core_catalog/bindings/audio.lm2#L11119)
 
-  **Форма вызова:**
+  **Форма вызова [`synth_crcf_get_current`](../../docs/core_catalog/bindings/audio.lm2#L11119):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_get_current(_q := input__q)
+  audio\dsp\liquid_dsp\synth_crcf_get_current(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2119,10 +2119,10 @@
 
   получить/установить/отрегулировать внутреннюю частоту/фазу
 
-  **Форма вызова:**
+  **Форма вызова [`synth_crcf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L11139):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_get_frequency(_q := input__q)
+  audio\dsp\liquid_dsp\synth_crcf_get_frequency(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2133,10 +2133,10 @@
 
 - [`audio\dsp\synth_crcf_get_half_next`](../../docs/core_catalog/bindings/audio.lm2#L11124)
 
-  **Форма вызова:**
+  **Форма вызова [`synth_crcf_get_half_next`](../../docs/core_catalog/bindings/audio.lm2#L11124):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_get_half_next(_q := input__q)
+  audio\dsp\liquid_dsp\synth_crcf_get_half_next(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2147,10 +2147,10 @@
 
 - [`audio\dsp\synth_crcf_get_half_previous`](../../docs/core_catalog/bindings/audio.lm2#L11129)
 
-  **Форма вызова:**
+  **Форма вызова [`synth_crcf_get_half_previous`](../../docs/core_catalog/bindings/audio.lm2#L11129):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_get_half_previous(_q := input__q)
+  audio\dsp\liquid_dsp\synth_crcf_get_half_previous(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2161,10 +2161,10 @@
 
 - [`audio\dsp\synth_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L11153)
 
-  **Форма вызова:**
+  **Форма вызова [`synth_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L11153):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_get_length(_q := input__q)
+  audio\dsp\liquid_dsp\synth_crcf_get_length(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2175,10 +2175,10 @@
 
 - [`audio\dsp\synth_crcf_get_phase`](../../docs/core_catalog/bindings/audio.lm2#L11144)
 
-  **Форма вызова:**
+  **Форма вызова [`synth_crcf_get_phase`](../../docs/core_catalog/bindings/audio.lm2#L11144):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_get_phase(_q := input__q)
+  audio\dsp\liquid_dsp\synth_crcf_get_phase(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2191,10 +2191,10 @@
 
   Поворот входного вектора вниз на угол SYNTH (шаговый ход)
 
-  **Форма вызова:**
+  **Форма вызова [`synth_crcf_mix_block_down`](../../docs/core_catalog/bindings/audio.lm2#L22396):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_mix_block_down(_q := input__q; _x := input__x; _y := input__y; _n := input__n)
+  audio\dsp\liquid_dsp\synth_crcf_mix_block_down(input__q input__x input__y input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2207,10 +2207,10 @@
 
   Поворот входного вектора вверх на угол SYNTH (шаговый переход)
 
-  **Форма вызова:**
+  **Форма вызова [`synth_crcf_mix_block_up`](../../docs/core_catalog/bindings/audio.lm2#L22405):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_mix_block_up(_q := input__q; _x := input__x; _y := input__y; _n := input__n)
+  audio\dsp\liquid_dsp\synth_crcf_mix_block_up(input__q input__x input__y input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2223,10 +2223,10 @@
 
   Повернуть входной образец вниз на угол SYNTH (без шага)
 
-  **Форма вызова:**
+  **Форма вызова [`synth_crcf_mix_down`](../../docs/core_catalog/bindings/audio.lm2#L22277):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_mix_down(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\synth_crcf_mix_down(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2239,10 +2239,10 @@
 
   Поворот входного образца вверх на угол SYNTH (без шага)
 
-  **Форма вызова:**
+  **Форма вызова [`synth_crcf_mix_up`](../../docs/core_catalog/bindings/audio.lm2#L22285):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_mix_up(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\synth_crcf_mix_up(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2255,10 +2255,10 @@
 
   pll: петля фазовой автоподстройки частоты
 
-  **Форма вызова:**
+  **Форма вызова [`synth_crcf_pll_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L22304):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_pll_set_bandwidth(_q := input__q; _bandwidth := input__bandwidth)
+  audio\dsp\liquid_dsp\synth_crcf_pll_set_bandwidth(input__q input__bandwidth)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2269,10 +2269,10 @@
 
 - [`audio\dsp\synth_crcf_pll_step`](../../docs/core_catalog/bindings/audio.lm2#L22330)
 
-  **Форма вызова:**
+  **Форма вызова [`synth_crcf_pll_step`](../../docs/core_catalog/bindings/audio.lm2#L22330):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_pll_step(_q := input__q; _dphi := input__dphi)
+  audio\dsp\liquid_dsp\synth_crcf_pll_step(input__q input__dphi)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2283,10 +2283,10 @@
 
 - [`audio\dsp\synth_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L11166)
 
-  **Форма вызова:**
+  **Форма вызова [`synth_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L11166):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\synth_crcf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2297,10 +2297,10 @@
 
 - [`audio\dsp\synth_crcf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L22340)
 
-  **Форма вызова:**
+  **Форма вызова [`synth_crcf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L22340):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_set_frequency(_q := input__q; _f := input__f)
+  audio\dsp\liquid_dsp\synth_crcf_set_frequency(input__q input__f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2311,10 +2311,10 @@
 
 - [`audio\dsp\synth_crcf_set_phase`](../../docs/core_catalog/bindings/audio.lm2#L22350)
 
-  **Форма вызова:**
+  **Форма вызова [`synth_crcf_set_phase`](../../docs/core_catalog/bindings/audio.lm2#L22350):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_set_phase(_q := input__q; _phi := input__phi)
+  audio\dsp\liquid_dsp\synth_crcf_set_phase(input__q input__phi)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2325,10 +2325,10 @@
 
 - [`audio\dsp\synth_crcf_spread`](../../docs/core_catalog/bindings/audio.lm2#L22292)
 
-  **Форма вызова:**
+  **Форма вызова [`synth_crcf_spread`](../../docs/core_catalog/bindings/audio.lm2#L22292):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_spread(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\synth_crcf_spread(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2339,10 +2339,10 @@
 
 - [`audio\dsp\synth_crcf_step`](../../docs/core_catalog/bindings/audio.lm2#L11171)
 
-  **Форма вызова:**
+  **Форма вызова [`synth_crcf_step`](../../docs/core_catalog/bindings/audio.lm2#L11171):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_step(_q := input__q)
+  audio\dsp\liquid_dsp\synth_crcf_step(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

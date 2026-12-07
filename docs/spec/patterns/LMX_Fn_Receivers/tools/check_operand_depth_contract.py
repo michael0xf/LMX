@@ -56,16 +56,16 @@ def main():
                                            'depthIndex := 1', 'rightIndex := 2']),
             'Prefix indexes 0/1; infix indexes 0/1/2')
     require('right is one occurrence, consumed by arity',
-            'FxFrameRead\\read(heldFrame; rightIndex)' in engine and
+            'FxFrameRead\\read(heldFrame rightIndex)' in engine and
             '@: tail \\right' in engine and 'heldState\\count = 2' in engine,
             'Only the selected adapter consumes a group for a multi-input source')
     require('ordinary source never receives depth',
-            'RxLogicalArguments\\collect(left := left; right := right)' in engine and
-            'FxApply\\apply(heldState\\target; args)' in engine,
+            'RxLogicalArguments\\collect(left := left, right := right)' in engine and
+            'FxApply\\apply(heldState\\target args)' in engine,
             'Only logical args reach the original callable')
     require('explicit depth including zero shares Array executor',
-            'FxKernel\\operandDepthContext(heldFrame; args)' in engine and
-            'FxArrayDepth\\apply(context; depth; args)' in engine,
+            'FxKernel\\operandDepthContext(heldFrame args)' in engine and
+            'FxArrayDepth\\apply(context depth args)' in engine,
             'One lifting body, no per-dot aliases')
     require('suffix capture has no right field',
             '@: left' in body('FxRecordOperands') and
@@ -115,7 +115,7 @@ def main():
             'lmx-link, its target pointer and direct typed array payloads retain distinct roles')
     require('optional depth tested before demand',
             'depthSlot\\supplied = 0' in engine and
-            engine.index('depthSlot\\supplied = 0') < engine.index('int: depth \\FxFrameRead\\read(heldFrame; depthIndex)') and
+            engine.index('depthSlot\\supplied = 0') < engine.index('int: depth \\FxFrameRead\\read(heldFrame depthIndex)') and
             'required: depth right' not in builder,
             'Missing modifier is not unconditional zero or dynamic autofill')
     require('zero depth has no whole-call bypass',

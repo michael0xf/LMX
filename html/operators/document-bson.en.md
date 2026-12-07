@@ -38,10 +38,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_array_builder_append_array`](../../docs/core_catalog/bindings/document.lm2#L18445)
 
-  **Call shape:**
+  **Call shape [`bson_array_builder_append_array`](../../docs/core_catalog/bindings/document.lm2#L18445):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_array(bab := input_bab; array := input_array)
+  document\bson\mongo_c_driver\bson_array_builder_append_array(input_bab input_array)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -52,10 +52,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_array_builder_append_array_builder_begin`](../../docs/core_catalog/bindings/document.lm2#L18610)
 
-  **Call shape:**
+  **Call shape [`bson_array_builder_append_array_builder_begin`](../../docs/core_catalog/bindings/document.lm2#L18610):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_array_builder_begin(bab := input_bab; child := input_child)
+  document\bson\mongo_c_driver\bson_array_builder_append_array_builder_begin(input_bab input_child)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -66,10 +66,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_array_builder_append_array_builder_end`](../../docs/core_catalog/bindings/document.lm2#L19987)
 
-  **Call shape:**
+  **Call shape [`bson_array_builder_append_array_builder_end`](../../docs/core_catalog/bindings/document.lm2#L19987):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_array_builder_end(bab := input_bab; child := input_child)
+  document\bson\mongo_c_driver\bson_array_builder_append_array_builder_end(input_bab input_child)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -80,10 +80,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_array_builder_append_array_from_vector`](../../docs/core_catalog/bindings/document.lm2#L18468)
 
-  **Call shape:**
+  **Call shape [`bson_array_builder_append_array_from_vector`](../../docs/core_catalog/bindings/document.lm2#L18468):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_array_from_vector(bab := input_bab; iter := input_iter)
+  document\bson\mongo_c_driver\bson_array_builder_append_array_from_vector(input_bab input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -94,10 +94,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_array_builder_append_binary`](../../docs/core_catalog/bindings/document.lm2#L18305)
 
-  **Call shape:**
+  **Call shape [`bson_array_builder_append_binary`](../../docs/core_catalog/bindings/document.lm2#L18305):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_binary(bab := input_bab; subtype := input_subtype; binary := input_binary; length := input_length)
+  document\bson\mongo_c_driver\bson_array_builder_append_binary(input_bab input_subtype input_binary input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -108,10 +108,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_array_builder_append_binary_uninit`](../../docs/core_catalog/bindings/document.lm2#L18321)
 
-  **Call shape:**
+  **Call shape [`bson_array_builder_append_binary_uninit`](../../docs/core_catalog/bindings/document.lm2#L18321):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_binary_uninit(bab := input_bab; subtype := input_subtype; binary := input_binary; length := input_length)
+  document\bson\mongo_c_driver\bson_array_builder_append_binary_uninit(input_bab input_subtype input_binary input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -122,10 +122,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_array_builder_append_bool`](../../docs/core_catalog/bindings/document.lm2#L18289)
 
-  **Call shape:**
+  **Call shape [`bson_array_builder_append_bool`](../../docs/core_catalog/bindings/document.lm2#L18289):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_bool(bab := input_bab; value := input_value)
+  document\bson\mongo_c_driver\bson_array_builder_append_bool(input_bab input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -136,10 +136,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_array_builder_append_code`](../../docs/core_catalog/bindings/document.lm2#L18519)
 
-  **Call shape:**
+  **Call shape [`bson_array_builder_append_code`](../../docs/core_catalog/bindings/document.lm2#L18519):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_code(bab := input_bab; javascript := input_javascript)
+  document\bson\mongo_c_driver\bson_array_builder_append_code(input_bab input_javascript)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -150,10 +150,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_array_builder_append_code_with_scope`](../../docs/core_catalog/bindings/document.lm2#L18381)
 
-  **Call shape:**
+  **Call shape [`bson_array_builder_append_code_with_scope`](../../docs/core_catalog/bindings/document.lm2#L18381):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_code_with_scope(bab := input_bab; javascript := input_javascript; scope := input_scope)
+  document\bson\mongo_c_driver\bson_array_builder_append_code_with_scope(input_bab input_javascript input_scope)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -164,10 +164,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_array_builder_append_date_time`](../../docs/core_catalog/bindings/document.lm2#L18345)
 
-  **Call shape:**
+  **Call shape [`bson_array_builder_append_date_time`](../../docs/core_catalog/bindings/document.lm2#L18345):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_date_time(bab := input_bab; value := input_value)
+  document\bson\mongo_c_driver\bson_array_builder_append_date_time(input_bab input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -178,10 +178,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_array_builder_append_dbpointer`](../../docs/core_catalog/bindings/document.lm2#L18421)
 
-  **Call shape:**
+  **Call shape [`bson_array_builder_append_dbpointer`](../../docs/core_catalog/bindings/document.lm2#L18421):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_dbpointer(bab := input_bab; collection := input_collection; oid := input_oid)
+  document\bson\mongo_c_driver\bson_array_builder_append_dbpointer(input_bab input_collection input_oid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -192,10 +192,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_array_builder_append_decimal128`](../../docs/core_catalog/bindings/document.lm2#L18486)
 
-  **Call shape:**
+  **Call shape [`bson_array_builder_append_decimal128`](../../docs/core_catalog/bindings/document.lm2#L18486):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_decimal128(bab := input_bab; value := input_value)
+  document\bson\mongo_c_driver\bson_array_builder_append_decimal128(input_bab input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -206,10 +206,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_array_builder_append_document`](../../docs/core_catalog/bindings/document.lm2#L18456)
 
-  **Call shape:**
+  **Call shape [`bson_array_builder_append_document`](../../docs/core_catalog/bindings/document.lm2#L18456):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_document(bab := input_bab; value := input_value)
+  document\bson\mongo_c_driver\bson_array_builder_append_document(input_bab input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -220,10 +220,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_array_builder_append_document_begin`](../../docs/core_catalog/bindings/document.lm2#L18581)
 
-  **Call shape:**
+  **Call shape [`bson_array_builder_append_document_begin`](../../docs/core_catalog/bindings/document.lm2#L18581):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_document_begin(bab := input_bab; child := input_child)
+  document\bson\mongo_c_driver\bson_array_builder_append_document_begin(input_bab input_child)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -234,10 +234,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_array_builder_append_document_end`](../../docs/core_catalog/bindings/document.lm2#L18587)
 
-  **Call shape:**
+  **Call shape [`bson_array_builder_append_document_end`](../../docs/core_catalog/bindings/document.lm2#L18587):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_document_end(bab := input_bab; child := input_child)
+  document\bson\mongo_c_driver\bson_array_builder_append_document_end(input_bab input_child)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -248,10 +248,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_array_builder_append_double`](../../docs/core_catalog/bindings/document.lm2#L18569)
 
-  **Call shape:**
+  **Call shape [`bson_array_builder_append_double`](../../docs/core_catalog/bindings/document.lm2#L18569):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_double(bab := input_bab; value := input_value)
+  document\bson\mongo_c_driver\bson_array_builder_append_double(input_bab input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -282,16 +282,24 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN.
 
+  **Call shape [`bson_array_builder_append_int32`](../../docs/core_catalog/bindings/document.lm2#L18333):**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_append_int32(input_bab input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [bson.h:885](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L885) · [creating.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libbson/examples/creating.c#L46)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7313b4768635e3aa).
 
 - [`document\bson\bson_array_builder_append_int64`](../../docs/core_catalog/bindings/document.lm2#L18351)
 
-  **Call shape:**
+  **Call shape [`bson_array_builder_append_int64`](../../docs/core_catalog/bindings/document.lm2#L18351):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_int64(bab := input_bab; value := input_value)
+  document\bson\mongo_c_driver\bson_array_builder_append_int64(input_bab input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -302,10 +310,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_array_builder_append_iter`](../../docs/core_catalog/bindings/document.lm2#L18474)
 
-  **Call shape:**
+  **Call shape [`bson_array_builder_append_iter`](../../docs/core_catalog/bindings/document.lm2#L18474):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_iter(bab := input_bab; iter := input_iter)
+  document\bson\mongo_c_driver\bson_array_builder_append_iter(input_bab input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -316,10 +324,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_array_builder_append_maxkey`](../../docs/core_catalog/bindings/document.lm2#L19996)
 
-  **Call shape:**
+  **Call shape [`bson_array_builder_append_maxkey`](../../docs/core_catalog/bindings/document.lm2#L19996):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_maxkey(bab := input_bab)
+  document\bson\mongo_c_driver\bson_array_builder_append_maxkey(input_bab)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -330,10 +338,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_array_builder_append_minkey`](../../docs/core_catalog/bindings/document.lm2#L20001)
 
-  **Call shape:**
+  **Call shape [`bson_array_builder_append_minkey`](../../docs/core_catalog/bindings/document.lm2#L20001):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_minkey(bab := input_bab)
+  document\bson\mongo_c_driver\bson_array_builder_append_minkey(input_bab)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -344,10 +352,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_array_builder_append_now_utc`](../../docs/core_catalog/bindings/document.lm2#L20006)
 
-  **Call shape:**
+  **Call shape [`bson_array_builder_append_now_utc`](../../docs/core_catalog/bindings/document.lm2#L20006):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_now_utc(bab := input_bab)
+  document\bson\mongo_c_driver\bson_array_builder_append_now_utc(input_bab)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -358,10 +366,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_array_builder_append_null`](../../docs/core_catalog/bindings/document.lm2#L20011)
 
-  **Call shape:**
+  **Call shape [`bson_array_builder_append_null`](../../docs/core_catalog/bindings/document.lm2#L20011):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_null(bab := input_bab)
+  document\bson\mongo_c_driver\bson_array_builder_append_null(input_bab)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -372,10 +380,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_array_builder_append_oid`](../../docs/core_catalog/bindings/document.lm2#L18393)
 
-  **Call shape:**
+  **Call shape [`bson_array_builder_append_oid`](../../docs/core_catalog/bindings/document.lm2#L18393):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_oid(bab := input_bab; oid := input_oid)
+  document\bson\mongo_c_driver\bson_array_builder_append_oid(input_bab input_oid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -386,10 +394,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_array_builder_append_regex`](../../docs/core_catalog/bindings/document.lm2#L18407)
 
-  **Call shape:**
+  **Call shape [`bson_array_builder_append_regex`](../../docs/core_catalog/bindings/document.lm2#L18407):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_regex(bab := input_bab; regex := input_regex; options := input_options)
+  document\bson\mongo_c_driver\bson_array_builder_append_regex(input_bab input_regex input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -400,10 +408,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_array_builder_append_regex_w_len`](../../docs/core_catalog/bindings/document.lm2#L18367)
 
-  **Call shape:**
+  **Call shape [`bson_array_builder_append_regex_w_len`](../../docs/core_catalog/bindings/document.lm2#L18367):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_regex_w_len(bab := input_bab; regex := input_regex; regex_length := input_regex_length; options := input_options)
+  document\bson\mongo_c_driver\bson_array_builder_append_regex_w_len(input_bab input_regex input_regex_length input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -414,10 +422,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_array_builder_append_symbol`](../../docs/core_catalog/bindings/document.lm2#L18500)
 
-  **Call shape:**
+  **Call shape [`bson_array_builder_append_symbol`](../../docs/core_catalog/bindings/document.lm2#L18500):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_symbol(bab := input_bab; value := input_value; length := input_length)
+  document\bson\mongo_c_driver\bson_array_builder_append_symbol(input_bab input_value input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -428,10 +436,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_array_builder_append_time_t`](../../docs/core_catalog/bindings/document.lm2#L18543)
 
-  **Call shape:**
+  **Call shape [`bson_array_builder_append_time_t`](../../docs/core_catalog/bindings/document.lm2#L18543):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_time_t(bab := input_bab; value := input_value)
+  document\bson\mongo_c_driver\bson_array_builder_append_time_t(input_bab input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -442,10 +450,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_array_builder_append_timestamp`](../../docs/core_catalog/bindings/document.lm2#L18557)
 
-  **Call shape:**
+  **Call shape [`bson_array_builder_append_timestamp`](../../docs/core_catalog/bindings/document.lm2#L18557):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_timestamp(bab := input_bab; timestamp := input_timestamp; increment := input_increment)
+  document\bson\mongo_c_driver\bson_array_builder_append_timestamp(input_bab input_timestamp input_increment)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -456,10 +464,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_array_builder_append_timeval`](../../docs/core_catalog/bindings/document.lm2#L18531)
 
-  **Call shape:**
+  **Call shape [`bson_array_builder_append_timeval`](../../docs/core_catalog/bindings/document.lm2#L18531):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_timeval(bab := input_bab; value := input_value)
+  document\bson\mongo_c_driver\bson_array_builder_append_timeval(input_bab input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -470,10 +478,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_array_builder_append_undefined`](../../docs/core_catalog/bindings/document.lm2#L20016)
 
-  **Call shape:**
+  **Call shape [`bson_array_builder_append_undefined`](../../docs/core_catalog/bindings/document.lm2#L20016):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_undefined(bab := input_bab)
+  document\bson\mongo_c_driver\bson_array_builder_append_undefined(input_bab)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -484,10 +492,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_array_builder_append_utf8`](../../docs/core_catalog/bindings/document.lm2#L18507)
 
-  **Call shape:**
+  **Call shape [`bson_array_builder_append_utf8`](../../docs/core_catalog/bindings/document.lm2#L18507):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_utf8(bab := input_bab; value := input_value; length := input_length)
+  document\bson\mongo_c_driver\bson_array_builder_append_utf8(input_bab input_value input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -498,10 +506,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_array_builder_append_value`](../../docs/core_catalog/bindings/document.lm2#L18433)
 
-  **Call shape:**
+  **Call shape [`bson_array_builder_append_value`](../../docs/core_catalog/bindings/document.lm2#L18433):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_value(bab := input_bab; value := input_value)
+  document\bson\mongo_c_driver\bson_array_builder_append_value(input_bab input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -512,10 +520,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_array_builder_append_vector_elements`](../../docs/core_catalog/bindings/document.lm2#L18152)
 
-  **Call shape:**
+  **Call shape [`bson_array_builder_append_vector_elements`](../../docs/core_catalog/bindings/document.lm2#L18152):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_vector_elements(builder := input_builder; iter := input_iter)
+  document\bson\mongo_c_driver\bson_array_builder_append_vector_elements(input_builder input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -526,10 +534,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_array_builder_append_vector_float32_elements`](../../docs/core_catalog/bindings/document.lm2#L18116)
 
-  **Call shape:**
+  **Call shape [`bson_array_builder_append_vector_float32_elements`](../../docs/core_catalog/bindings/document.lm2#L18116):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_vector_float32_elements(builder := input_builder; view := input_view)
+  document\bson\mongo_c_driver\bson_array_builder_append_vector_float32_elements(input_builder input_view)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -540,10 +548,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_array_builder_append_vector_int8_elements`](../../docs/core_catalog/bindings/document.lm2#L18128)
 
-  **Call shape:**
+  **Call shape [`bson_array_builder_append_vector_int8_elements`](../../docs/core_catalog/bindings/document.lm2#L18128):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_vector_int8_elements(builder := input_builder; view := input_view)
+  document\bson\mongo_c_driver\bson_array_builder_append_vector_int8_elements(input_builder input_view)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -554,10 +562,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_array_builder_append_vector_packed_bit_elements`](../../docs/core_catalog/bindings/document.lm2#L18140)
 
-  **Call shape:**
+  **Call shape [`bson_array_builder_append_vector_packed_bit_elements`](../../docs/core_catalog/bindings/document.lm2#L18140):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_vector_packed_bit_elements(builder := input_builder; view := input_view)
+  document\bson\mongo_c_driver\bson_array_builder_append_vector_packed_bit_elements(input_builder input_view)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -588,6 +596,14 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN.
 
+  **Call shape [`bson_array_builder_build`](../../docs/core_catalog/bindings/document.lm2#L18598):**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_build(input_bab input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [bson.h:566](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L566) · [creating.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libbson/examples/creating.c#L67)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_cde2fb8373c7681f).
@@ -611,6 +627,14 @@ An array builder appends elements in call order and supplies the numeric keys of
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN.
+
+  **Call shape [`bson_array_builder_destroy`](../../docs/core_catalog/bindings/document.lm2#L20024):**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_destroy(input_bab)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [bson.h:569](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L569) · [creating.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libbson/examples/creating.c#L73)
 
@@ -640,6 +664,14 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN.
 
+  **Call shape [`bson_array_builder_new`](../../docs/core_catalog/bindings/document.lm2#L19941):**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_new()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
   Source: [bson.h:557](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L557) · [bson.h:561](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L561)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c4b770e8779e3486).
@@ -655,24 +687,24 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_append_array_from_vector`](../../docs/core_catalog/bindings/document.lm2#L19118)
 
-  **Call shape:**
+  **Call shape [`bson_append_array_from_vector`](../../docs/core_catalog/bindings/document.lm2#L19118):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_array_from_vector(bson := input_bson; key := input_key; key_length := input_key_length; iter := input_iter)
+  document\bson\mongo_c_driver\bson_append_array_from_vector(input_bson input_key input_key_length input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:611](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L611)
+  Source: [bson.h:611](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L611) · [bson.h:601](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L601)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_288d72de02d1e680).
 
 - [`document\bson\bson_append_array_from_vector_float32`](../../docs/core_catalog/bindings/document.lm2#L19480)
 
-  **Call shape:**
+  **Call shape [`bson_append_array_from_vector_float32`](../../docs/core_catalog/bindings/document.lm2#L19480):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_array_from_vector_float32(bson := input_bson; key := input_key; key_length := input_key_length; view := input_view)
+  document\bson\mongo_c_driver\bson_append_array_from_vector_float32(input_bson input_key input_key_length input_view)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -683,10 +715,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_append_array_from_vector_int8`](../../docs/core_catalog/bindings/document.lm2#L19448)
 
-  **Call shape:**
+  **Call shape [`bson_append_array_from_vector_int8`](../../docs/core_catalog/bindings/document.lm2#L19448):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_array_from_vector_int8(bson := input_bson; key := input_key; key_length := input_key_length; view := input_view)
+  document\bson\mongo_c_driver\bson_append_array_from_vector_int8(input_bson input_key input_key_length input_view)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -697,10 +729,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_append_array_from_vector_packed_bit`](../../docs/core_catalog/bindings/document.lm2#L19464)
 
-  **Call shape:**
+  **Call shape [`bson_append_array_from_vector_packed_bit`](../../docs/core_catalog/bindings/document.lm2#L19464):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_array_from_vector_packed_bit(bson := input_bson; key := input_key; key_length := input_key_length; view := input_view)
+  document\bson\mongo_c_driver\bson_append_array_from_vector_packed_bit(input_bson input_key input_key_length input_view)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -711,10 +743,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_append_vector_float32_from_array`](../../docs/core_catalog/bindings/document.lm2#L19299)
 
-  **Call shape:**
+  **Call shape [`bson_append_vector_float32_from_array`](../../docs/core_catalog/bindings/document.lm2#L19299):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_vector_float32_from_array(bson := input_bson; key := input_key; key_length := input_key_length; iter := input_iter; error := input_error)
+  document\bson\mongo_c_driver\bson_append_vector_float32_from_array(input_bson input_key input_key_length input_iter input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -725,10 +757,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_append_vector_float32_uninit`](../../docs/core_catalog/bindings/document.lm2#L19162)
 
-  **Call shape:**
+  **Call shape [`bson_append_vector_float32_uninit`](../../docs/core_catalog/bindings/document.lm2#L19162):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_vector_float32_uninit(bson := input_bson; key := input_key; key_length := input_key_length; element_count := input_element_count; view_out := input_view_out)
+  document\bson\mongo_c_driver\bson_append_vector_float32_uninit(input_bson input_key input_key_length input_element_count input_view_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -739,10 +771,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_append_vector_int8_from_array`](../../docs/core_catalog/bindings/document.lm2#L19308)
 
-  **Call shape:**
+  **Call shape [`bson_append_vector_int8_from_array`](../../docs/core_catalog/bindings/document.lm2#L19308):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_vector_int8_from_array(bson := input_bson; key := input_key; key_length := input_key_length; iter := input_iter; error := input_error)
+  document\bson\mongo_c_driver\bson_append_vector_int8_from_array(input_bson input_key input_key_length input_iter input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -753,10 +785,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_append_vector_int8_uninit`](../../docs/core_catalog/bindings/document.lm2#L19335)
 
-  **Call shape:**
+  **Call shape [`bson_append_vector_int8_uninit`](../../docs/core_catalog/bindings/document.lm2#L19335):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_vector_int8_uninit(bson := input_bson; key := input_key; key_length := input_key_length; element_count := input_element_count; view_out := input_view_out)
+  document\bson\mongo_c_driver\bson_append_vector_int8_uninit(input_bson input_key input_key_length input_element_count input_view_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -767,10 +799,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_append_vector_packed_bit_from_array`](../../docs/core_catalog/bindings/document.lm2#L19317)
 
-  **Call shape:**
+  **Call shape [`bson_append_vector_packed_bit_from_array`](../../docs/core_catalog/bindings/document.lm2#L19317):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_vector_packed_bit_from_array(bson := input_bson; key := input_key; key_length := input_key_length; iter := input_iter; error := input_error)
+  document\bson\mongo_c_driver\bson_append_vector_packed_bit_from_array(input_bson input_key input_key_length input_iter input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -781,10 +813,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_append_vector_packed_bit_uninit`](../../docs/core_catalog/bindings/document.lm2#L19369)
 
-  **Call shape:**
+  **Call shape [`bson_append_vector_packed_bit_uninit`](../../docs/core_catalog/bindings/document.lm2#L19369):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_vector_packed_bit_uninit(bson := input_bson; key := input_key; key_length := input_key_length; element_count := input_element_count; view_out := input_view_out)
+  document\bson\mongo_c_driver\bson_append_vector_packed_bit_uninit(input_bson input_key input_key_length input_element_count input_view_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -795,10 +827,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_vector_float32_const_view_init`](../../docs/core_catalog/bindings/document.lm2#L19662)
 
-  **Call shape:**
+  **Call shape [`bson_vector_float32_const_view_init`](../../docs/core_catalog/bindings/document.lm2#L19662):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_const_view_init(view_out := input_view_out; binary_data := input_binary_data; binary_data_len := input_binary_data_len)
+  document\bson\mongo_c_driver\bson_vector_float32_const_view_init(input_view_out input_binary_data input_binary_data_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -809,10 +841,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_vector_float32_view_init`](../../docs/core_catalog/bindings/document.lm2#L19700)
 
-  **Call shape:**
+  **Call shape [`bson_vector_float32_view_init`](../../docs/core_catalog/bindings/document.lm2#L19700):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_view_init(view_out := input_view_out; binary_data := input_binary_data; binary_data_len := input_binary_data_len)
+  document\bson\mongo_c_driver\bson_vector_float32_view_init(input_view_out input_binary_data input_binary_data_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -823,10 +855,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_vector_int8_const_view_init`](../../docs/core_catalog/bindings/document.lm2#L19714)
 
-  **Call shape:**
+  **Call shape [`bson_vector_int8_const_view_init`](../../docs/core_catalog/bindings/document.lm2#L19714):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_const_view_init(view_out := input_view_out; binary_data := input_binary_data; binary_data_len := input_binary_data_len)
+  document\bson\mongo_c_driver\bson_vector_int8_const_view_init(input_view_out input_binary_data input_binary_data_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -837,10 +869,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_vector_int8_view_init`](../../docs/core_catalog/bindings/document.lm2#L19752)
 
-  **Call shape:**
+  **Call shape [`bson_vector_int8_view_init`](../../docs/core_catalog/bindings/document.lm2#L19752):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_view_init(view_out := input_view_out; binary_data := input_binary_data; binary_data_len := input_binary_data_len)
+  document\bson\mongo_c_driver\bson_vector_int8_view_init(input_view_out input_binary_data input_binary_data_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -851,10 +883,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_vector_packed_bit_const_view_init`](../../docs/core_catalog/bindings/document.lm2#L19766)
 
-  **Call shape:**
+  **Call shape [`bson_vector_packed_bit_const_view_init`](../../docs/core_catalog/bindings/document.lm2#L19766):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_init(view_out := input_view_out; binary_data := input_binary_data; binary_data_len := input_binary_data_len)
+  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_init(input_view_out input_binary_data input_binary_data_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -865,10 +897,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_vector_packed_bit_view_init`](../../docs/core_catalog/bindings/document.lm2#L19804)
 
-  **Call shape:**
+  **Call shape [`bson_vector_packed_bit_view_init`](../../docs/core_catalog/bindings/document.lm2#L19804):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_view_init(view_out := input_view_out; binary_data := input_binary_data; binary_data_len := input_binary_data_len)
+  document\bson\mongo_c_driver\bson_vector_packed_bit_view_init(input_view_out input_binary_data input_binary_data_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -887,23 +919,23 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_append_array`](../../docs/core_catalog/bindings/document.lm2#L19198)
 
-  **Call shape:**
+  **Call shape [`bson_append_array`](../../docs/core_catalog/bindings/document.lm2#L19198):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_array(bson := input_bson; key := input_key; key_length := input_key_length; array := input_array)
+  document\bson\mongo_c_driver\bson_append_array(input_bson input_key input_key_length input_array)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:592](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L592)
+  Source: [bson.h:592](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L592) · [bson.h:583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L583)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c23578a4abd3540b).
 
 - [`document\bson\bson_append_array_begin`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_86d8096c51438810)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `bson_append_array_begin`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
-  Source: [bson.h:846](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L846)
+  Source: [bson.h:846](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L846) · [bson.h:825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L825)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_86d8096c51438810).
 
@@ -928,6 +960,14 @@ An array builder appends elements in call order and supplies the numeric keys of
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN.
+
+  **Call shape [`bson_append_array_builder_begin`](../../docs/core_catalog/bindings/document.lm2#L19062):**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_array_builder_begin(input_bson input_key input_key_length input_child)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [bson.h:1257](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1257) · [creating.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libbson/examples/creating.c#L45)
 
@@ -955,30 +995,38 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN.
 
+  **Call shape [`bson_append_array_builder_end`](../../docs/core_catalog/bindings/document.lm2#L19648):**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_array_builder_end(input_bson input_child)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [bson.h:1265](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1265) · [creating.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libbson/examples/creating.c#L49)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_fad70e7a6561a1c0).
 
 - [`document\bson\bson_append_array_end`](../../docs/core_catalog/bindings/document.lm2#L20139)
 
-  **Call shape:**
+  **Call shape [`bson_append_array_end`](../../docs/core_catalog/bindings/document.lm2#L20139):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_array_end(bson := input_bson; child := input_child)
+  document\bson\mongo_c_driver\bson_append_array_end(input_bson input_child)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:866](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L866)
+  Source: [bson.h:866](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L866) · [bson.h:857](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L857)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_cee4358a3d95c185).
 
 - [`document\bson\bson_append_array_unsafe_begin`](../../docs/core_catalog/bindings/document.lm2#L19078)
 
-  **Call shape:**
+  **Call shape [`bson_append_array_unsafe_begin`](../../docs/core_catalog/bindings/document.lm2#L19078):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_array_unsafe_begin(bson := input_bson; key := input_key; key_length := input_key_length; child := input_child)
+  document\bson\mongo_c_driver\bson_append_array_unsafe_begin(input_bson input_key input_key_length input_child)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -989,15 +1037,15 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_append_document`](../../docs/core_catalog/bindings/document.lm2#L19213)
 
-  **Call shape:**
+  **Call shape [`bson_append_document`](../../docs/core_catalog/bindings/document.lm2#L19213):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_document(bson := input_bson; key := input_key; key_length := input_key_length; value := input_value)
+  document\bson\mongo_c_driver\bson_append_document(input_bson input_key input_key_length input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:774](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L774)
+  Source: [bson.h:774](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L774) · [bson.h:764](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L764)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_aa3cdd1915db9347).
 
@@ -1022,6 +1070,14 @@ An array builder appends elements in call order and supplies the numeric keys of
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN.
+
+  **Call shape [`bson_append_document_begin`](../../docs/core_catalog/bindings/document.lm2#L19086):**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_document_begin(input_bson input_key input_key_length input_child)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [bson.h:799](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L799) · [creating.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libbson/examples/creating.c#L28)
 
@@ -1049,6 +1105,14 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN.
 
+  **Call shape [`bson_append_document_end`](../../docs/core_catalog/bindings/document.lm2#L20145):**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_document_end(input_bson input_child)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [bson.h:817](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L817) · [creating.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libbson/examples/creating.c#L30)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_47cb74e6dc38adfb).
@@ -1064,127 +1128,127 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_append_binary`](../../docs/core_catalog/bindings/document.lm2#L19030)
 
-  **Call shape:**
+  **Call shape [`bson_append_binary`](../../docs/core_catalog/bindings/document.lm2#L19030):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_binary(bson := input_bson; key := input_key; key_length := input_key_length; subtype := input_subtype; binary := input_binary; length := input_length)
+  document\bson\mongo_c_driver\bson_append_binary(input_bson input_key input_key_length input_subtype input_binary input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:632](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L632)
+  Source: [bson.h:632](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L632) · [bson.c:791](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.c#L791)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3ad0c947acc27329).
 
 - [`document\bson\bson_append_binary_uninit`](../../docs/core_catalog/bindings/document.lm2#L19249)
 
-  **Call shape:**
+  **Call shape [`bson_append_binary_uninit`](../../docs/core_catalog/bindings/document.lm2#L19249):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_binary_uninit(bson := input_bson; key := input_key; key_length := input_key_length; subtype := input_subtype; binary := input_binary; length := input_length)
+  document\bson\mongo_c_driver\bson_append_binary_uninit(input_bson input_key input_key_length input_subtype input_binary input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:655](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L655)
+  Source: [bson.h:655](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L655) · [bson.c:831](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.c#L831)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_330949e13a7a6b60).
 
 - [`document\bson\bson_append_bool`](../../docs/core_catalog/bindings/document.lm2#L19538)
 
-  **Call shape:**
+  **Call shape [`bson_append_bool`](../../docs/core_catalog/bindings/document.lm2#L19538):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_bool(bson := input_bson; key := input_key; key_length := input_key_length; value := input_value)
+  document\bson\mongo_c_driver\bson_append_bool(input_bson input_key input_key_length input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:678](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L678)
+  Source: [bson.h:678](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L678) · [bson.h:669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L669)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8da70cb5a688286d).
 
 - [`document\bson\bson_append_code`](../../docs/core_catalog/bindings/document.lm2#L19046)
 
-  **Call shape:**
+  **Call shape [`bson_append_code`](../../docs/core_catalog/bindings/document.lm2#L19046):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_code(bson := input_bson; key := input_key; key_length := input_key_length; javascript := input_javascript)
+  document\bson\mongo_c_driver\bson_append_code(input_bson input_key input_key_length input_javascript)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:697](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L697)
+  Source: [bson.h:697](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L697) · [bson.h:687](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L687)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f7c39bdd1c4a3bcd).
 
 - [`document\bson\bson_append_code_with_scope`](../../docs/core_catalog/bindings/document.lm2#L19405)
 
-  **Call shape:**
+  **Call shape [`bson_append_code_with_scope`](../../docs/core_catalog/bindings/document.lm2#L19405):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_code_with_scope(bson := input_bson; key := input_key; key_length := input_key_length; javascript := input_javascript; scope := input_scope)
+  document\bson\mongo_c_driver\bson_append_code_with_scope(input_bson input_key input_key_length input_javascript input_scope)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:717](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L717)
+  Source: [bson.h:717](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L717) · [bson.h:706](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L706)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f634c5b11530df6e).
 
 - [`document\bson\bson_append_date_time`](../../docs/core_catalog/bindings/document.lm2#L19570)
 
-  **Call shape:**
+  **Call shape [`bson_append_date_time`](../../docs/core_catalog/bindings/document.lm2#L19570):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_date_time(bson := input_bson; key := input_key; key_length := input_key_length; value := input_value)
+  document\bson\mongo_c_driver\bson_append_date_time(input_bson input_key input_key_length input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:1184](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1184)
+  Source: [bson.h:1184](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1184) · [bson.h:1174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1174)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c58e7c8009ab340e).
 
 - [`document\bson\bson_append_dbpointer`](../../docs/core_catalog/bindings/document.lm2#L19010)
 
-  **Call shape:**
+  **Call shape [`bson_append_dbpointer`](../../docs/core_catalog/bindings/document.lm2#L19010):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_dbpointer(bson := input_bson; key := input_key; key_length := input_key_length; collection := input_collection; oid := input_oid)
+  document\bson\mongo_c_driver\bson_append_dbpointer(input_bson input_key input_key_length input_collection input_oid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:738](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L738)
+  Source: [bson.h:738](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L738) · [bson.h:727](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L727)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_300a3ab9d1679118).
 
 - [`document\bson\bson_append_decimal128`](../../docs/core_catalog/bindings/document.lm2#L19265)
 
-  **Call shape:**
+  **Call shape [`bson_append_decimal128`](../../docs/core_catalog/bindings/document.lm2#L19265):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_decimal128(bson := input_bson; key := input_key; key_length := input_key_length; value := input_value)
+  document\bson\mongo_c_driver\bson_append_decimal128(input_bson input_key input_key_length input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:916](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L916)
+  Source: [bson.h:916](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L916) · [bson.h:907](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L907)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_df6791738468562c).
 
 - [`document\bson\bson_append_double`](../../docs/core_catalog/bindings/document.lm2#L19610)
 
-  **Call shape:**
+  **Call shape [`bson_append_double`](../../docs/core_catalog/bindings/document.lm2#L19610):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_double(bson := input_bson; key := input_key; key_length := input_key_length; value := input_value)
+  document\bson\mongo_c_driver\bson_append_double(input_bson input_key input_key_length input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:755](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L755)
+  Source: [bson.h:755](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L755) · [bson.h:747](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L747)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8edbaaff940637db).
 
@@ -1210,226 +1274,234 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN.
 
+  **Call shape [`bson_append_int32`](../../docs/core_catalog/bindings/document.lm2#L19554):**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_int32(input_bson input_key input_key_length input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [bson.h:880](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L880) · [creating.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libbson/examples/creating.c#L29)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b7d22fef2ff1eebb).
 
 - [`document\bson\bson_append_int64`](../../docs/core_catalog/bindings/document.lm2#L19578)
 
-  **Call shape:**
+  **Call shape [`bson_append_int64`](../../docs/core_catalog/bindings/document.lm2#L19578):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_int64(bson := input_bson; key := input_key; key_length := input_key_length; value := input_value)
+  document\bson\mongo_c_driver\bson_append_int64(input_bson input_key input_key_length input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:898](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L898)
+  Source: [bson.h:898](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L898) · [bson.h:889](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L889)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_27de59c4bff59954).
 
 - [`document\bson\bson_append_iter`](../../docs/core_catalog/bindings/document.lm2#L19126)
 
-  **Call shape:**
+  **Call shape [`bson_append_iter`](../../docs/core_catalog/bindings/document.lm2#L19126):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_iter(bson := input_bson; key := input_key; key_length := input_key_length; iter := input_iter)
+  document\bson\mongo_c_driver\bson_append_iter(input_bson input_key input_key_length input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:936](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L936)
+  Source: [bson.h:936](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L936) · [bson.h:925](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L925)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a954e29acf323b17).
 
 - [`document\bson\bson_append_maxkey`](../../docs/core_catalog/bindings/document.lm2#L19494)
 
-  **Call shape:**
+  **Call shape [`bson_append_maxkey`](../../docs/core_catalog/bindings/document.lm2#L19494):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_maxkey(bson := input_bson; key := input_key; key_length := input_key_length)
+  document\bson\mongo_c_driver\bson_append_maxkey(input_bson input_key input_key_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:976](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L976)
+  Source: [bson.h:976](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L976) · [bson.h:965](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L965)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c67e5c8b5e90430d).
 
 - [`document\bson\bson_append_minkey`](../../docs/core_catalog/bindings/document.lm2#L19501)
 
-  **Call shape:**
+  **Call shape [`bson_append_minkey`](../../docs/core_catalog/bindings/document.lm2#L19501):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_minkey(bson := input_bson; key := input_key; key_length := input_key_length)
+  document\bson\mongo_c_driver\bson_append_minkey(input_bson input_key input_key_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:956](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L956)
+  Source: [bson.h:956](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L956) · [bson.h:945](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L945)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_bc2917a06b1044d1).
 
 - [`document\bson\bson_append_now_utc`](../../docs/core_catalog/bindings/document.lm2#L19508)
 
-  **Call shape:**
+  **Call shape [`bson_append_now_utc`](../../docs/core_catalog/bindings/document.lm2#L19508):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_now_utc(bson := input_bson; key := input_key; key_length := input_key_length)
+  document\bson\mongo_c_driver\bson_append_now_utc(input_bson input_key input_key_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:1203](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1203)
+  Source: [bson.h:1203](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1203) · [bson.h:1193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1193)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5bcd1805661d4baf).
 
 - [`document\bson\bson_append_null`](../../docs/core_catalog/bindings/document.lm2#L19515)
 
-  **Call shape:**
+  **Call shape [`bson_append_null`](../../docs/core_catalog/bindings/document.lm2#L19515):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_null(bson := input_bson; key := input_key; key_length := input_key_length)
+  document\bson\mongo_c_driver\bson_append_null(input_bson input_key input_key_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:993](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L993)
+  Source: [bson.h:993](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L993) · [bson.h:985](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L985)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_63bbe01d450d0ecc).
 
 - [`document\bson\bson_append_oid`](../../docs/core_catalog/bindings/document.lm2#L19281)
 
-  **Call shape:**
+  **Call shape [`bson_append_oid`](../../docs/core_catalog/bindings/document.lm2#L19281):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_oid(bson := input_bson; key := input_key; key_length := input_key_length; oid := input_oid)
+  document\bson\mongo_c_driver\bson_append_oid(input_bson input_key input_key_length input_oid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:1012](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1012)
+  Source: [bson.h:1012](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1012) · [bson.h:1002](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1002)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_61e61fba4f988619).
 
 - [`document\bson\bson_append_regex`](../../docs/core_catalog/bindings/document.lm2#L19144)
 
-  **Call shape:**
+  **Call shape [`bson_append_regex`](../../docs/core_catalog/bindings/document.lm2#L19144):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_regex(bson := input_bson; key := input_key; key_length := input_key_length; regex := input_regex; options := input_options)
+  document\bson\mongo_c_driver\bson_append_regex(input_bson input_key input_key_length input_regex input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:1043](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1043)
+  Source: [bson.h:1043](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1043) · [bson.h:1021](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1021)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_105d417e6d8b9917).
 
 - [`document\bson\bson_append_regex_w_len`](../../docs/core_catalog/bindings/document.lm2#L19182)
 
-  **Call shape:**
+  **Call shape [`bson_append_regex_w_len`](../../docs/core_catalog/bindings/document.lm2#L19182):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_regex_w_len(bson := input_bson; key := input_key; key_length := input_key_length; regex := input_regex; regex_length := input_regex_length; options := input_options)
+  document\bson\mongo_c_driver\bson_append_regex_w_len(input_bson input_key input_key_length input_regex input_regex_length input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:1076](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1076)
+  Source: [bson.h:1076](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1076) · [bson.h:1052](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1052)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_89d7d417518eb74e).
 
 - [`document\bson\bson_append_symbol`](../../docs/core_catalog/bindings/document.lm2#L19423)
 
-  **Call shape:**
+  **Call shape [`bson_append_symbol`](../../docs/core_catalog/bindings/document.lm2#L19423):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_symbol(bson := input_bson; key := input_key; key_length := input_key_length; value := input_value; length := input_length)
+  document\bson\mongo_c_driver\bson_append_symbol(input_bson input_key input_key_length input_value input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:1125](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1125)
+  Source: [bson.h:1125](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1125) · [bson.h:1112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1112)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_6b7cf28c01b0c486).
 
 - [`document\bson\bson_append_time_t`](../../docs/core_catalog/bindings/document.lm2#L19594)
 
-  **Call shape:**
+  **Call shape [`bson_append_time_t`](../../docs/core_catalog/bindings/document.lm2#L19594):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_time_t(bson := input_bson; key := input_key; key_length := input_key_length; value := input_value)
+  document\bson\mongo_c_driver\bson_append_time_t(input_bson input_key input_key_length input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:1146](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1146)
+  Source: [bson.h:1146](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1146) · [bson.h:1136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1136)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_1101fa6c2b752813).
 
 - [`document\bson\bson_append_timestamp`](../../docs/core_catalog/bindings/document.lm2#L19387)
 
-  **Call shape:**
+  **Call shape [`bson_append_timestamp`](../../docs/core_catalog/bindings/document.lm2#L19387):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_timestamp(bson := input_bson; key := input_key; key_length := input_key_length; timestamp := input_timestamp; increment := input_increment)
+  document\bson\mongo_c_driver\bson_append_timestamp(input_bson input_key input_key_length input_timestamp input_increment)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:1227](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1227)
+  Source: [bson.h:1227](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1227) · [bson.h:1212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1212)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b7350d493cb882df).
 
 - [`document\bson\bson_append_timeval`](../../docs/core_catalog/bindings/document.lm2#L19102)
 
-  **Call shape:**
+  **Call shape [`bson_append_timeval`](../../docs/core_catalog/bindings/document.lm2#L19102):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_timeval(bson := input_bson; key := input_key; key_length := input_key_length; value := input_value)
+  document\bson\mongo_c_driver\bson_append_timeval(input_bson input_key input_key_length input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:1165](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1165)
+  Source: [bson.h:1165](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1165) · [bson.h:1155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1155)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f6491ebf4d5df973).
 
 - [`document\bson\bson_append_undefined`](../../docs/core_catalog/bindings/document.lm2#L19522)
 
-  **Call shape:**
+  **Call shape [`bson_append_undefined`](../../docs/core_catalog/bindings/document.lm2#L19522):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_undefined(bson := input_bson; key := input_key; key_length := input_key_length)
+  document\bson\mongo_c_driver\bson_append_undefined(input_bson input_key input_key_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:1246](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1246)
+  Source: [bson.h:1246](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1246) · [bson.h:1236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1236)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_1396984c546e9f83).
 
 - [`document\bson\bson_append_utf8`](../../docs/core_catalog/bindings/document.lm2#L19432)
 
-  **Call shape:**
+  **Call shape [`bson_append_utf8`](../../docs/core_catalog/bindings/document.lm2#L19432):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_utf8(bson := input_bson; key := input_key; key_length := input_key_length; value := input_value; length := input_length)
+  document\bson\mongo_c_driver\bson_append_utf8(input_bson input_key input_key_length input_value input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:1101](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1101)
+  Source: [bson.h:1101](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1101) · [bson.h:1087](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1087)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3c3e48fd6b2411ba).
 
 - [`document\bson\bson_append_value`](../../docs/core_catalog/bindings/document.lm2#L19229)
 
-  **Call shape:**
+  **Call shape [`bson_append_value`](../../docs/core_catalog/bindings/document.lm2#L19229):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_value(bson := input_bson; key := input_key; key_length := input_key_length; value := input_value)
+  document\bson\mongo_c_driver\bson_append_value(input_bson input_key input_key_length input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1449,10 +1521,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_concat`](../../docs/core_catalog/bindings/document.lm2#L18992)
 
-  **Call shape:**
+  **Call shape [`bson_concat`](../../docs/core_catalog/bindings/document.lm2#L18992):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_concat(dst := input_dst; src := input_src)
+  document\bson\mongo_c_driver\bson_concat(input_dst input_src)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1463,49 +1535,49 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_context_new`](../../docs/core_catalog/bindings/document.lm2#L16729)
 
-  **Call shape:**
+  **Call shape [`bson_context_new`](../../docs/core_catalog/bindings/document.lm2#L16729):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_context_new(flags := input_flags)
+  document\bson\mongo_c_driver\bson_context_new(input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson-context.h:44](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-context.h#L44)
+  Source: [bson-context.h:44](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-context.h#L44) · [bson-context.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-context.h#L34)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_15b47c35928adc47).
 
 - [`document\bson\bson_copy`](../../docs/core_catalog/bindings/document.lm2#L17192)
 
-  **Call shape:**
+  **Call shape [`bson_copy`](../../docs/core_catalog/bindings/document.lm2#L17192):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_copy(bson := input_bson)
+  document\bson\mongo_c_driver\bson_copy(input_bson)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:277](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L277)
+  Source: [bson.h:277](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L277) · [bson.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L269)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_6d6edaad2cc5578a).
 
 - [`document\bson\bson_copy_to`](../../docs/core_catalog/bindings/document.lm2#L17862)
 
-  **Call shape:**
+  **Call shape [`bson_copy_to`](../../docs/core_catalog/bindings/document.lm2#L17862):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_copy_to(src := input_src; dst := input_dst)
+  document\bson\mongo_c_driver\bson_copy_to(input_src input_dst)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:288](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L288)
+  Source: [bson.h:288](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L288) · [bson.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L283)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_02d546972639ecc3).
 
 - [`document\bson\bson_copy_to_excluding_noinit`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_41cb49475db49c0b)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `bson_copy_to_excluding_noinit`:** variadic arguments require a finite typed specialization
 
   Source: [bson.h:299](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L299)
 
@@ -1513,10 +1585,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_copy_to_excluding_noinit_va`](../../docs/core_catalog/bindings/document.lm2#L17851)
 
-  **Call shape:**
+  **Call shape [`bson_copy_to_excluding_noinit_va`](../../docs/core_catalog/bindings/document.lm2#L17851):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_copy_to_excluding_noinit_va(src := input_src; dst := input_dst; first_exclude := input_first_exclude; args := input_args)
+  document\bson\mongo_c_driver\bson_copy_to_excluding_noinit_va(input_src input_dst input_first_exclude input_args)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1547,16 +1619,24 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN. Source prerequisites: Локальный/тестовый MongoDB без обязательного TLS и SCRAM; URI/host/port задаётся argv.
 
+  **Call shape [`bson_init`](../../docs/core_catalog/bindings/document.lm2#L20123):**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_init(input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [bson.h:205](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L205) · [example-client.c:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libmongoc/examples/example-client.c#L50)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ae4425d06b4845ff).
 
 - [`document\bson\bson_init_from_json`](../../docs/core_catalog/bindings/document.lm2#L19351)
 
-  **Call shape:**
+  **Call shape [`bson_init_from_json`](../../docs/core_catalog/bindings/document.lm2#L19351):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_init_from_json(bson := input_bson; data := input_data; len := input_len; error := input_error)
+  document\bson\mongo_c_driver\bson_init_from_json(input_bson input_data input_len input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1567,24 +1647,24 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_init_static`](../../docs/core_catalog/bindings/document.lm2#L19624)
 
-  **Call shape:**
+  **Call shape [`bson_init_static`](../../docs/core_catalog/bindings/document.lm2#L19624):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_init_static(b := input_b; data := input_data; length := input_length)
+  document\bson\mongo_c_driver\bson_init_static(input_b input_data input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:188](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L188)
+  Source: [bson.h:188](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L188) · [bson.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L177)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_589e61fe26ab993e).
 
 - [`document\bson\bson_iter_init`](../../docs/core_catalog/bindings/document.lm2#L18749)
 
-  **Call shape:**
+  **Call shape [`bson_iter_init`](../../docs/core_catalog/bindings/document.lm2#L18749):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_init(iter := input_iter; bson := input_bson)
+  document\bson\mongo_c_driver\bson_iter_init(input_iter input_bson)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1595,52 +1675,52 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_iter_init_find`](../../docs/core_catalog/bindings/document.lm2#L18692)
 
-  **Call shape:**
+  **Call shape [`bson_iter_init_find`](../../docs/core_catalog/bindings/document.lm2#L18692):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_init_find(iter := input_iter; bson := input_bson; key := input_key)
+  document\bson\mongo_c_driver\bson_iter_init_find(input_iter input_bson input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson-iter.h:206](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L206)
+  Source: [bson-iter.h:206](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L206) · [bson-iter.c:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.c#L206)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_dfabb47221468d98).
 
 - [`document\bson\bson_iter_init_find_case`](../../docs/core_catalog/bindings/document.lm2#L18699)
 
-  **Call shape:**
+  **Call shape [`bson_iter_init_find_case`](../../docs/core_catalog/bindings/document.lm2#L18699):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_init_find_case(iter := input_iter; bson := input_bson; key := input_key)
+  document\bson\mongo_c_driver\bson_iter_init_find_case(input_iter input_bson input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson-iter.h:214](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L214)
+  Source: [bson-iter.h:214](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L214) · [bson-iter.c:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.c#L266)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a3393611f1c77b20).
 
 - [`document\bson\bson_iter_init_find_w_len`](../../docs/core_catalog/bindings/document.lm2#L18715)
 
-  **Call shape:**
+  **Call shape [`bson_iter_init_find_w_len`](../../docs/core_catalog/bindings/document.lm2#L18715):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_init_find_w_len(iter := input_iter; bson := input_bson; key := input_key; keylen := input_keylen)
+  document\bson\mongo_c_driver\bson_iter_init_find_w_len(input_iter input_bson input_key input_keylen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson-iter.h:210](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L210)
+  Source: [bson-iter.h:210](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L210) · [bson-iter.c:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.c#L236)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e6b6c17efdea6aa4).
 
 - [`document\bson\bson_iter_init_from_data`](../../docs/core_catalog/bindings/document.lm2#L18809)
 
-  **Call shape:**
+  **Call shape [`bson_iter_init_from_data`](../../docs/core_catalog/bindings/document.lm2#L18809):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_init_from_data(iter := input_iter; data := input_data; length := input_length)
+  document\bson\mongo_c_driver\bson_iter_init_from_data(input_iter input_data input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1651,10 +1731,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_iter_init_from_data_at_offset`](../../docs/core_catalog/bindings/document.lm2#L18827)
 
-  **Call shape:**
+  **Call shape [`bson_iter_init_from_data_at_offset`](../../docs/core_catalog/bindings/document.lm2#L18827):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_init_from_data_at_offset(iter := input_iter; data := input_data; length := input_length; offset := input_offset; keylen := input_keylen)
+  document\bson\mongo_c_driver\bson_iter_init_from_data_at_offset(input_iter input_data input_length input_offset input_keylen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1665,10 +1745,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_json_data_reader_new`](../../docs/core_catalog/bindings/document.lm2#L17312)
 
-  **Call shape:**
+  **Call shape [`bson_json_data_reader_new`](../../docs/core_catalog/bindings/document.lm2#L17312):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_json_data_reader_new(allow_multiple := input_allow_multiple; size := input_size)
+  document\bson\mongo_c_driver\bson_json_data_reader_new(input_allow_multiple input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1679,10 +1759,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_json_opts_new`](../../docs/core_catalog/bindings/document.lm2#L17324)
 
-  **Call shape:**
+  **Call shape [`bson_json_opts_new`](../../docs/core_catalog/bindings/document.lm2#L17324):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_json_opts_new(mode := input_mode; max_len := input_max_len)
+  document\bson\mongo_c_driver\bson_json_opts_new(input_mode input_max_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1693,24 +1773,24 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_json_reader_new`](../../docs/core_catalog/bindings/document.lm2#L18223)
 
-  **Call shape:**
+  **Call shape [`bson_json_reader_new`](../../docs/core_catalog/bindings/document.lm2#L18223):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_json_reader_new(data := input_data; cb := input_cb; dcb := input_dcb; allow_multiple := input_allow_multiple; buf_size := input_buf_size)
+  document\bson\mongo_c_driver\bson_json_reader_new(input_data input_cb input_dcb input_allow_multiple input_buf_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson-json.h:72](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-json.h#L72)
+  Source: [bson-json.h:72](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-json.h#L72) · [bson-json.c:2136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-json.c#L2136)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a3b19f2dcdbc3344).
 
 - [`document\bson\bson_json_reader_new_from_fd`](../../docs/core_catalog/bindings/document.lm2#L18180)
 
-  **Call shape:**
+  **Call shape [`bson_json_reader_new_from_fd`](../../docs/core_catalog/bindings/document.lm2#L18180):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_json_reader_new_from_fd(fd := input_fd; close_on_destroy := input_close_on_destroy)
+  document\bson\mongo_c_driver\bson_json_reader_new_from_fd(input_fd input_close_on_destroy)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1721,10 +1801,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_json_reader_new_from_file`](../../docs/core_catalog/bindings/document.lm2#L17991)
 
-  **Call shape:**
+  **Call shape [`bson_json_reader_new_from_file`](../../docs/core_catalog/bindings/document.lm2#L17991):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_json_reader_new_from_file(filename := input_filename; error := input_error)
+  document\bson\mongo_c_driver\bson_json_reader_new_from_file(input_filename input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1739,7 +1819,7 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   **Result:** A newly allocated bson_t that should be freed with bson_destroy().
 
-  **Call shape:**
+  **Call shape [`bson_new`](../../docs/core_catalog/bindings/document.lm2#L19959):**
 
   ```lm2
   document\bson\mongo_c_driver\bson_new()
@@ -1753,38 +1833,38 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_new_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L19861)
 
-  **Call shape:**
+  **Call shape [`bson_new_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L19861):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_new_from_buffer(buf := input_buf; buf_len := input_buf_len; realloc_func := input_realloc_func; realloc_func_ctx := input_realloc_func_ctx)
+  document\bson\mongo_c_driver\bson_new_from_buffer(input_buf input_buf_len input_realloc_func input_realloc_func_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:251](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L251)
+  Source: [bson.h:251](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L251) · [bson.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L239)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d3d4812aa711dd62).
 
 - [`document\bson\bson_new_from_data`](../../docs/core_catalog/bindings/document.lm2#L18104)
 
-  **Call shape:**
+  **Call shape [`bson_new_from_data`](../../docs/core_catalog/bindings/document.lm2#L18104):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_new_from_data(data := input_data; length := input_length)
+  document\bson\mongo_c_driver\bson_new_from_data(input_data input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:234](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L234)
+  Source: [bson.h:234](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L234) · [bson.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L223)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f3e1e2a499113a02).
 
 - [`document\bson\bson_new_from_json`](../../docs/core_catalog/bindings/document.lm2#L18081)
 
-  **Call shape:**
+  **Call shape [`bson_new_from_json`](../../docs/core_catalog/bindings/document.lm2#L18081):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_new_from_json(data := input_data; len := input_len; error := input_error)
+  document\bson\mongo_c_driver\bson_new_from_json(input_data input_len input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1795,10 +1875,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_oid_copy`](../../docs/core_catalog/bindings/document.lm2#L17771)
 
-  **Call shape:**
+  **Call shape [`bson_oid_copy`](../../docs/core_catalog/bindings/document.lm2#L17771):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_copy(src := input_src; dst := input_dst)
+  document\bson\mongo_c_driver\bson_oid_copy(input_src input_dst)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1811,10 +1891,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   bson_oid_copy_unsafe:
 
-  **Call shape:**
+  **Call shape [`bson_oid_copy_unsafe`](../../docs/core_catalog/bindings/document.lm2#L17780):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_copy_unsafe(src := input_src; dst := input_dst)
+  document\bson\mongo_c_driver\bson_oid_copy_unsafe(input_src input_dst)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1825,10 +1905,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_oid_init`](../../docs/core_catalog/bindings/document.lm2#L18932)
 
-  **Call shape:**
+  **Call shape [`bson_oid_init`](../../docs/core_catalog/bindings/document.lm2#L18932):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_init(oid := input_oid; context := input_context)
+  document\bson\mongo_c_driver\bson_oid_init(input_oid input_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1839,10 +1919,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_oid_init_from_data`](../../docs/core_catalog/bindings/document.lm2#L18921)
 
-  **Call shape:**
+  **Call shape [`bson_oid_init_from_data`](../../docs/core_catalog/bindings/document.lm2#L18921):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_init_from_data(oid := input_oid; data := input_data)
+  document\bson\mongo_c_driver\bson_oid_init_from_data(input_oid input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1853,10 +1933,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_oid_init_from_string`](../../docs/core_catalog/bindings/document.lm2#L18900)
 
-  **Call shape:**
+  **Call shape [`bson_oid_init_from_string`](../../docs/core_catalog/bindings/document.lm2#L18900):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_init_from_string(oid := input_oid; str := input_str)
+  document\bson\mongo_c_driver\bson_oid_init_from_string(input_oid input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1869,10 +1949,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   bson_oid_init_from_string_unsafe:
 
-  **Call shape:**
+  **Call shape [`bson_oid_init_from_string_unsafe`](../../docs/core_catalog/bindings/document.lm2#L18910):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_init_from_string_unsafe(oid := input_oid; str := input_str)
+  document\bson\mongo_c_driver\bson_oid_init_from_string_unsafe(input_oid input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1883,38 +1963,38 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_reader_new_from_data`](../../docs/core_catalog/bindings/document.lm2#L18093)
 
-  **Call shape:**
+  **Call shape [`bson_reader_new_from_data`](../../docs/core_catalog/bindings/document.lm2#L18093):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reader_new_from_data(data := input_data; length := input_length)
+  document\bson\mongo_c_driver\bson_reader_new_from_data(input_data input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson-reader.h:97](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-reader.h#L97)
+  Source: [bson-reader.h:97](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-reader.h#L97) · [bson-reader.c:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-reader.c#L507)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c379ca0372ff8292).
 
 - [`document\bson\bson_reader_new_from_fd`](../../docs/core_catalog/bindings/document.lm2#L18191)
 
-  **Call shape:**
+  **Call shape [`bson_reader_new_from_fd`](../../docs/core_catalog/bindings/document.lm2#L18191):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reader_new_from_fd(fd := input_fd; close_on_destroy := input_close_on_destroy)
+  document\bson\mongo_c_driver\bson_reader_new_from_fd(input_fd input_close_on_destroy)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson-reader.h:93](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-reader.h#L93)
+  Source: [bson-reader.h:93](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-reader.h#L93) · [bson-reader.c:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-reader.c#L279)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ea83eae1a7083409).
 
 - [`document\bson\bson_reader_new_from_file`](../../docs/core_catalog/bindings/document.lm2#L18002)
 
-  **Call shape:**
+  **Call shape [`bson_reader_new_from_file`](../../docs/core_catalog/bindings/document.lm2#L18002):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reader_new_from_file(path := input_path; error := input_error)
+  document\bson\mongo_c_driver\bson_reader_new_from_file(input_path input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1935,10 +2015,10 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`bson_reader_new_from_handle`](../../docs/core_catalog/bindings/document.lm2#L18241):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reader_new_from_handle(handle := input_handle; rf := input_rf; df := input_df)
+  document\bson\mongo_c_driver\bson_reader_new_from_handle(input_handle input_rf input_df)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1949,38 +2029,38 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_reinit`](../../docs/core_catalog/bindings/document.lm2#L20128)
 
-  **Call shape:**
+  **Call shape [`bson_reinit`](../../docs/core_catalog/bindings/document.lm2#L20128):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reinit(b := input_b)
+  document\bson\mongo_c_driver\bson_reinit(input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:218](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L218)
+  Source: [bson.h:218](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L218) · [bson.h:210](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L210)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_dac63a2d3e95552e).
 
 - [`document\bson\bson_sized_new`](../../docs/core_catalog/bindings/document.lm2#L20287)
 
-  **Call shape:**
+  **Call shape [`bson_sized_new`](../../docs/core_catalog/bindings/document.lm2#L20287):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_sized_new(size := input_size)
+  document\bson\mongo_c_driver\bson_sized_new(input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:264](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L264)
+  Source: [bson.h:264](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L264) · [bson.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L256)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3e2380ee66efd6c6).
 
 - [`document\bson\bson_value_copy`](../../docs/core_catalog/bindings/document.lm2#L17929)
 
-  **Call shape:**
+  **Call shape [`bson_value_copy`](../../docs/core_catalog/bindings/document.lm2#L17929):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_value_copy(src := input_src; dst := input_dst)
+  document\bson\mongo_c_driver\bson_value_copy(input_src input_dst)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1991,15 +2071,15 @@ An array builder appends elements in call order and supplies the numeric keys of
 
 - [`document\bson\bson_writer_new`](../../docs/core_catalog/bindings/document.lm2#L19879)
 
-  **Call shape:**
+  **Call shape [`bson_writer_new`](../../docs/core_catalog/bindings/document.lm2#L19879):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_writer_new(buf := input_buf; buflen := input_buflen; offset := input_offset; realloc_func := input_realloc_func; realloc_func_ctx := input_realloc_func_ctx)
+  document\bson\mongo_c_driver\bson_writer_new(input_buf input_buflen input_offset input_realloc_func input_realloc_func_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson-writer.h:43](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-writer.h#L43)
+  Source: [bson-writer.h:43](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-writer.h#L43) · [bson-writer.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-writer.c#L46)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_bc74c9a6aa814cf5).
 
@@ -2018,10 +2098,10 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
 - [`document\bson\bson_array_as_canonical_extended_json`](../../docs/core_catalog/bindings/document.lm2#L17888)
 
-  **Call shape:**
+  **Call shape [`bson_array_as_canonical_extended_json`](../../docs/core_catalog/bindings/document.lm2#L17888):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_as_canonical_extended_json(bson := input_bson; length := input_length)
+  document\bson\mongo_c_driver\bson_array_as_canonical_extended_json(input_bson input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2032,10 +2112,10 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
 - [`document\bson\bson_array_as_legacy_extended_json`](../../docs/core_catalog/bindings/document.lm2#L17894)
 
-  **Call shape:**
+  **Call shape [`bson_array_as_legacy_extended_json`](../../docs/core_catalog/bindings/document.lm2#L17894):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_as_legacy_extended_json(bson := input_bson; length := input_length)
+  document\bson\mongo_c_driver\bson_array_as_legacy_extended_json(input_bson input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2066,6 +2146,14 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN.
 
+  **Call shape [`bson_array_as_relaxed_extended_json`](../../docs/core_catalog/bindings/document.lm2#L17900):**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_as_relaxed_extended_json(input_bson input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [bson.h:546](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L546) · [creating.c:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libbson/examples/creating.c#L69)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_46846cb1066ea3a4).
@@ -2092,35 +2180,43 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN.
 
+  **Call shape [`bson_as_canonical_extended_json`](../../docs/core_catalog/bindings/document.lm2#L17906):**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_as_canonical_extended_json(input_bson input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [bson.h:496](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L496) · [hello_bson.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libbson/examples/hello_bson.c#L28)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_25d289b90608df01).
 
 - [`document\bson\bson_as_json_with_opts`](../../docs/core_catalog/bindings/document.lm2#L17876)
 
-  **Call shape:**
+  **Call shape [`bson_as_json_with_opts`](../../docs/core_catalog/bindings/document.lm2#L17876):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_as_json_with_opts(bson := input_bson; length := input_length; opts := input_opts)
+  document\bson\mongo_c_driver\bson_as_json_with_opts(input_bson input_length input_opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:474](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L474)
+  Source: [bson.h:474](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L474) · [bson.h:456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L456)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a7a3d7dfe32787d9).
 
 - [`document\bson\bson_as_legacy_extended_json`](../../docs/core_catalog/bindings/document.lm2#L17912)
 
-  **Call shape:**
+  **Call shape [`bson_as_legacy_extended_json`](../../docs/core_catalog/bindings/document.lm2#L17912):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_as_legacy_extended_json(bson := input_bson; length := input_length)
+  document\bson\mongo_c_driver\bson_as_legacy_extended_json(input_bson input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:514](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L514)
+  Source: [bson.h:514](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L514) · [bson.h:501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L501)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_fcd89a35c82a6e88).
 
@@ -2146,16 +2242,24 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN.
 
+  **Call shape [`bson_as_relaxed_extended_json`](../../docs/core_catalog/bindings/document.lm2#L17918):**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_as_relaxed_extended_json(input_bson input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [bson.h:536](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L536) · [creating.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libbson/examples/creating.c#L32)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_052eae64cf706020).
 
 - [`document\bson\bson_json_data_reader_ingest`](../../docs/core_catalog/bindings/document.lm2#L18875)
 
-  **Call shape:**
+  **Call shape [`bson_json_data_reader_ingest`](../../docs/core_catalog/bindings/document.lm2#L18875):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_json_data_reader_ingest(reader := input_reader; data := input_data; len := input_len)
+  document\bson\mongo_c_driver\bson_json_data_reader_ingest(input_reader input_data input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2166,24 +2270,24 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
 - [`document\bson\bson_json_opts_destroy`](../../docs/core_catalog/bindings/document.lm2#L20081)
 
-  **Call shape:**
+  **Call shape [`bson_json_opts_destroy`](../../docs/core_catalog/bindings/document.lm2#L20081):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_json_opts_destroy(opts := input_opts)
+  document\bson\mongo_c_driver\bson_json_opts_destroy(input_opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson-json.h:63](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-json.h#L63)
+  Source: [bson-json.h:63](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-json.h#L63) · [bson-json.c:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-json.c#L419)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c8b46c5b442327f1).
 
 - [`document\bson\bson_json_opts_set_outermost_array`](../../docs/core_catalog/bindings/document.lm2#L18862)
 
-  **Call shape:**
+  **Call shape [`bson_json_opts_set_outermost_array`](../../docs/core_catalog/bindings/document.lm2#L18862):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_json_opts_set_outermost_array(opts := input_opts; is_outermost_array := input_is_outermost_array)
+  document\bson\mongo_c_driver\bson_json_opts_set_outermost_array(input_opts input_is_outermost_array)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2194,10 +2298,10 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
 - [`document\bson\bson_json_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L20090)
 
-  **Call shape:**
+  **Call shape [`bson_json_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L20090):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_json_reader_destroy(reader := input_reader)
+  document\bson\mongo_c_driver\bson_json_reader_destroy(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2208,10 +2312,10 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
 - [`document\bson\bson_json_reader_read`](../../docs/core_catalog/bindings/document.lm2#L18889)
 
-  **Call shape:**
+  **Call shape [`bson_json_reader_read`](../../docs/core_catalog/bindings/document.lm2#L18889):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_json_reader_read(reader := input_reader; bson := input_bson; error := input_error)
+  document\bson\mongo_c_driver\bson_json_reader_read(input_reader input_bson input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2222,10 +2326,10 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
 - [`document\bson\bson_reader_set_destroy_func`](../../docs/core_catalog/bindings/document.lm2#L18943)
 
-  **Call shape:**
+  **Call shape [`bson_reader_set_destroy_func`](../../docs/core_catalog/bindings/document.lm2#L18943):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reader_set_destroy_func(reader := input_reader; func := input_func)
+  document\bson\mongo_c_driver\bson_reader_set_destroy_func(input_reader input_func)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2236,29 +2340,29 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
 - [`document\bson\bson_reader_set_read_func`](../../docs/core_catalog/bindings/document.lm2#L18954)
 
-  **Call shape:**
+  **Call shape [`bson_reader_set_read_func`](../../docs/core_catalog/bindings/document.lm2#L18954):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reader_set_read_func(reader := input_reader; func := input_func)
+  document\bson\mongo_c_driver\bson_reader_set_read_func(input_reader input_func)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson-reader.h:101](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-reader.h#L101)
+  Source: [bson-reader.h:101](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-reader.h#L101) · [bson-reader.c:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-reader.c#L309)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_0d5471d36c1c330a).
 
 - [`document\bson\bson_utf8_escape_for_json`](../../docs/core_catalog/bindings/document.lm2#L17941)
 
-  **Call shape:**
+  **Call shape [`bson_utf8_escape_for_json`](../../docs/core_catalog/bindings/document.lm2#L17941):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_utf8_escape_for_json(utf8 := input_utf8; utf8_len := input_utf8_len)
+  document\bson\mongo_c_driver\bson_utf8_escape_for_json(input_utf8 input_utf8_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson-utf8.h:34](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-utf8.h#L34)
+  Source: [bson-utf8.h:34](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-utf8.h#L34) · [bson-utf8.c:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-utf8.c#L204)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_938bc0703f6911dc).
 
@@ -2270,10 +2374,10 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
 - [`document\bson\bson_decimal128_from_string`](../../docs/core_catalog/bindings/document.lm2#L17979)
 
-  **Call shape:**
+  **Call shape [`bson_decimal128_from_string`](../../docs/core_catalog/bindings/document.lm2#L17979):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_decimal128_from_string(string := input_string; dec := input_dec)
+  document\bson\mongo_c_driver\bson_decimal128_from_string(input_string input_dec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2284,10 +2388,10 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
 - [`document\bson\bson_decimal128_from_string_w_len`](../../docs/core_catalog/bindings/document.lm2#L17967)
 
-  **Call shape:**
+  **Call shape [`bson_decimal128_from_string_w_len`](../../docs/core_catalog/bindings/document.lm2#L17967):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_decimal128_from_string_w_len(string := input_string; len := input_len; dec := input_dec)
+  document\bson\mongo_c_driver\bson_decimal128_from_string_w_len(input_string input_len input_dec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2298,10 +2402,10 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
 - [`document\bson\bson_decimal128_to_string`](../../docs/core_catalog/bindings/document.lm2#L17540)
 
-  **Call shape:**
+  **Call shape [`bson_decimal128_to_string`](../../docs/core_catalog/bindings/document.lm2#L17540):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_decimal128_to_string(dec := input_dec; str := input_str)
+  document\bson\mongo_c_driver\bson_decimal128_to_string(input_dec input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2312,10 +2416,10 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
 - [`document\bson\bson_oid_compare`](../../docs/core_catalog/bindings/document.lm2#L17096)
 
-  **Call shape:**
+  **Call shape [`bson_oid_compare`](../../docs/core_catalog/bindings/document.lm2#L17096):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_compare(oid1 := input_oid1; oid2 := input_oid2)
+  document\bson\mongo_c_driver\bson_oid_compare(input_oid1 input_oid2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2331,10 +2435,10 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
   **Result:** An integer < 0 if @oid1 is less than @oid2. Zero if they are equal.
   An integer > 0 if @oid1 is greater than @oid2.
 
-  **Call shape:**
+  **Call shape [`bson_oid_compare_unsafe`](../../docs/core_catalog/bindings/document.lm2#L17107):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_compare_unsafe(oid1 := input_oid1; oid2 := input_oid2)
+  document\bson\mongo_c_driver\bson_oid_compare_unsafe(input_oid1 input_oid2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2345,10 +2449,10 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
 - [`document\bson\bson_oid_equal`](../../docs/core_catalog/bindings/document.lm2#L17075)
 
-  **Call shape:**
+  **Call shape [`bson_oid_equal`](../../docs/core_catalog/bindings/document.lm2#L17075):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_equal(oid1 := input_oid1; oid2 := input_oid2)
+  document\bson\mongo_c_driver\bson_oid_equal(input_oid1 input_oid2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2363,10 +2467,10 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   **Result:** true if @oid1 and @oid2 are equal; otherwise false.
 
-  **Call shape:**
+  **Call shape [`bson_oid_equal_unsafe`](../../docs/core_catalog/bindings/document.lm2#L17085):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_equal_unsafe(oid1 := input_oid1; oid2 := input_oid2)
+  document\bson\mongo_c_driver\bson_oid_equal_unsafe(input_oid1 input_oid2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2377,10 +2481,10 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
 - [`document\bson\bson_oid_get_time_t`](../../docs/core_catalog/bindings/document.lm2#L17116)
 
-  **Call shape:**
+  **Call shape [`bson_oid_get_time_t`](../../docs/core_catalog/bindings/document.lm2#L17116):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_get_time_t(oid := input_oid)
+  document\bson\mongo_c_driver\bson_oid_get_time_t(input_oid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2395,10 +2499,10 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   **Result:** A time_t containing the UNIX timestamp of generation.
 
-  **Call shape:**
+  **Call shape [`bson_oid_get_time_t_unsafe`](../../docs/core_catalog/bindings/document.lm2#L17123):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_get_time_t_unsafe(oid := input_oid)
+  document\bson\mongo_c_driver\bson_oid_get_time_t_unsafe(input_oid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2409,10 +2513,10 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
 - [`document\bson\bson_oid_hash`](../../docs/core_catalog/bindings/document.lm2#L17132)
 
-  **Call shape:**
+  **Call shape [`bson_oid_hash`](../../docs/core_catalog/bindings/document.lm2#L17132):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_hash(oid := input_oid)
+  document\bson\mongo_c_driver\bson_oid_hash(input_oid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2427,10 +2531,10 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   **Result:** A uint32_t containing a hash code.
 
-  **Call shape:**
+  **Call shape [`bson_oid_hash_unsafe`](../../docs/core_catalog/bindings/document.lm2#L17142):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_hash_unsafe(oid := input_oid)
+  document\bson\mongo_c_driver\bson_oid_hash_unsafe(input_oid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2441,10 +2545,10 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
 - [`document\bson\bson_oid_is_valid`](../../docs/core_catalog/bindings/document.lm2#L18042)
 
-  **Call shape:**
+  **Call shape [`bson_oid_is_valid`](../../docs/core_catalog/bindings/document.lm2#L18042):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_is_valid(str := input_str; length := input_length)
+  document\bson\mongo_c_driver\bson_oid_is_valid(input_str input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2459,10 +2563,10 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   **Result:** An integer between 0 and 15.
 
-  **Call shape:**
+  **Call shape [`bson_oid_parse_hex_char`](../../docs/core_catalog/bindings/document.lm2#L17276):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_parse_hex_char(hex := input_hex)
+  document\bson\mongo_c_driver\bson_oid_parse_hex_char(input_hex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2473,10 +2577,10 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
 - [`document\bson\bson_oid_to_string`](../../docs/core_catalog/bindings/document.lm2#L17760)
 
-  **Call shape:**
+  **Call shape [`bson_oid_to_string`](../../docs/core_catalog/bindings/document.lm2#L17760):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_to_string(oid := input_oid; str := input_str)
+  document\bson\mongo_c_driver\bson_oid_to_string(input_oid input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2493,10 +2597,10 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
 - [`document\bson\bson_utf8_from_unichar`](../../docs/core_catalog/bindings/document.lm2#L17337)
 
-  **Call shape:**
+  **Call shape [`bson_utf8_from_unichar`](../../docs/core_catalog/bindings/document.lm2#L17337):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_utf8_from_unichar(unichar := input_unichar; utf8 := input_utf8; len := input_len)
+  document\bson\mongo_c_driver\bson_utf8_from_unichar(input_unichar input_utf8 input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2507,43 +2611,43 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
 - [`document\bson\bson_utf8_get_char`](../../docs/core_catalog/bindings/document.lm2#L17222)
 
-  **Call shape:**
+  **Call shape [`bson_utf8_get_char`](../../docs/core_catalog/bindings/document.lm2#L17222):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_utf8_get_char(utf8 := input_utf8)
+  document\bson\mongo_c_driver\bson_utf8_get_char(input_utf8)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson-utf8.h:36](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-utf8.h#L36)
+  Source: [bson-utf8.h:36](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-utf8.h#L36) · [bson-utf8.c:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-utf8.c#L268)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_53681e44c21d31fa).
 
 - [`document\bson\bson_utf8_next_char`](../../docs/core_catalog/bindings/document.lm2#L17231)
 
-  **Call shape:**
+  **Call shape [`bson_utf8_next_char`](../../docs/core_catalog/bindings/document.lm2#L17231):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_utf8_next_char(utf8 := input_utf8)
+  document\bson\mongo_c_driver\bson_utf8_next_char(input_utf8)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson-utf8.h:38](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-utf8.h#L38)
+  Source: [bson-utf8.h:38](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-utf8.h#L38) · [bson-utf8.c:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-utf8.c#L309)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_73a2bbd8935ee33b).
 
 - [`document\bson\bson_utf8_validate`](../../docs/core_catalog/bindings/document.lm2#L18067)
 
-  **Call shape:**
+  **Call shape [`bson_utf8_validate`](../../docs/core_catalog/bindings/document.lm2#L18067):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_utf8_validate(utf8 := input_utf8; utf8_len := input_utf8_len; allow_null := input_allow_null)
+  document\bson\mongo_c_driver\bson_utf8_validate(input_utf8 input_utf8_len input_allow_null)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson-utf8.h:32](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-utf8.h#L32)
+  Source: [bson-utf8.h:32](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-utf8.h#L32) · [bson-utf8.c:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-utf8.c#L54)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8d00c5b16d2bf8be).
 
@@ -2556,7 +2660,7 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
 - [`document\bson\bson_context_get_default`](../../docs/core_catalog/bindings/document.lm2#L19949)
 
-  **Call shape:**
+  **Call shape [`bson_context_get_default`](../../docs/core_catalog/bindings/document.lm2#L19949):**
 
   ```lm2
   document\bson\mongo_c_driver\bson_context_get_default()
@@ -2570,15 +2674,15 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
 - [`document\bson\bson_get_data`](../../docs/core_catalog/bindings/document.lm2#L17174)
 
-  **Call shape:**
+  **Call shape [`bson_get_data`](../../docs/core_catalog/bindings/document.lm2#L17174):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_get_data(bson := input_bson)
+  document\bson\mongo_c_driver\bson_get_data(input_bson)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:353](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L353)
+  Source: [bson.h:353](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L353) · [bson.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L346)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_81c1dccd6b0d0fd2).
 
@@ -2586,7 +2690,7 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   bson_get_major_version:
 
-  **Call shape:**
+  **Call shape [`bson_get_major_version`](../../docs/core_catalog/bindings/document.lm2#L19919):**
 
   ```lm2
   document\bson\mongo_c_driver\bson_get_major_version()
@@ -2602,7 +2706,7 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   bson_get_micro_version:
 
-  **Call shape:**
+  **Call shape [`bson_get_micro_version`](../../docs/core_catalog/bindings/document.lm2#L19925):**
 
   ```lm2
   document\bson\mongo_c_driver\bson_get_micro_version()
@@ -2618,7 +2722,7 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   bson_get_minor_version:
 
-  **Call shape:**
+  **Call shape [`bson_get_minor_version`](../../docs/core_catalog/bindings/document.lm2#L19931):**
 
   ```lm2
   document\bson\mongo_c_driver\bson_get_minor_version()
@@ -2641,7 +2745,7 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`bson_get_monotonic_time`](../../docs/core_catalog/bindings/document.lm2#L19891):**
 
   ```lm2
   document\bson\mongo_c_driver\bson_get_monotonic_time()
@@ -2657,7 +2761,7 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   bson_get_version:
 
-  **Call shape:**
+  **Call shape [`bson_get_version`](../../docs/core_catalog/bindings/document.lm2#L19910):**
 
   ```lm2
   document\bson\mongo_c_driver\bson_get_version()
@@ -2671,24 +2775,24 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
 - [`document\bson\bson_has_field`](../../docs/core_catalog/bindings/document.lm2#L17836)
 
-  **Call shape:**
+  **Call shape [`bson_has_field`](../../docs/core_catalog/bindings/document.lm2#L17836):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_has_field(bson := input_bson; key := input_key)
+  document\bson\mongo_c_driver\bson_has_field(input_bson input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:378](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L378)
+  Source: [bson.h:378](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L378) · [bson.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L368)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5f44bfe8a2946141).
 
 - [`document\bson\bson_is_power_of_two`](../../docs/core_catalog/bindings/document.lm2#L17251)
 
-  **Call shape:**
+  **Call shape [`bson_is_power_of_two`](../../docs/core_catalog/bindings/document.lm2#L17251):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_is_power_of_two(v := input_v)
+  document\bson\mongo_c_driver\bson_is_power_of_two(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2708,10 +2812,10 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`bson_mem_set_vtable`](../../docs/core_catalog/bindings/document.lm2#L17063):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_mem_set_vtable(vtable := input_vtable)
+  document\bson\mongo_c_driver\bson_mem_set_vtable(input_vtable)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2726,10 +2830,10 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   **Result:** The next power of 2 from @v.
 
-  **Call shape:**
+  **Call shape [`bson_next_power_of_two`](../../docs/core_catalog/bindings/document.lm2#L20299):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_next_power_of_two(v := input_v)
+  document\bson\mongo_c_driver\bson_next_power_of_two(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2740,18 +2844,18 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
 - [`document\bson\bson_set_error`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a2e8e6ae5474efe1)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `bson_set_error`:** variadic arguments require a finite typed specialization
 
-  Source: [error.h:45](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/error.h#L45)
+  Source: [error.h:45](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/error.h#L45) · [error.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.c#L55)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a2e8e6ae5474efe1).
 
 - [`document\bson\bson_value_destroy`](../../docs/core_catalog/bindings/document.lm2#L20173)
 
-  **Call shape:**
+  **Call shape [`bson_value_destroy`](../../docs/core_catalog/bindings/document.lm2#L20173):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_value_destroy(value := input_value)
+  document\bson\mongo_c_driver\bson_value_destroy(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2764,10 +2868,10 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   Implementation detail. Obtain a const reference from a non-const reference without re-validating.
 
-  **Call shape:**
+  **Call shape [`bson_vector_binary_view_impl_as_const`](../../docs/core_catalog/bindings/document.lm2#L16740):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_binary_view_impl_as_const(view := input_view)
+  document\bson\mongo_c_driver\bson_vector_binary_view_impl_as_const(input_view)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2778,10 +2882,10 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
 - [`document\bson\bson_vector_float32_view_as_const`](../../docs/core_catalog/bindings/document.lm2#L16760)
 
-  **Call shape:**
+  **Call shape [`bson_vector_float32_view_as_const`](../../docs/core_catalog/bindings/document.lm2#L16760):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_view_as_const(view := input_view)
+  document\bson\mongo_c_driver\bson_vector_float32_view_as_const(input_view)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2792,10 +2896,10 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
 - [`document\bson\bson_vector_int8_view_as_const`](../../docs/core_catalog/bindings/document.lm2#L16798)
 
-  **Call shape:**
+  **Call shape [`bson_vector_int8_view_as_const`](../../docs/core_catalog/bindings/document.lm2#L16798):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_view_as_const(view := input_view)
+  document\bson\mongo_c_driver\bson_vector_int8_view_as_const(input_view)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2806,10 +2910,10 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
 - [`document\bson\bson_vector_packed_bit_view_as_const`](../../docs/core_catalog/bindings/document.lm2#L16846)
 
-  **Call shape:**
+  **Call shape [`bson_vector_packed_bit_view_as_const`](../../docs/core_catalog/bindings/document.lm2#L16846):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_view_as_const(view := input_view)
+  document\bson\mongo_c_driver\bson_vector_packed_bit_view_as_const(input_view)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2858,66 +2962,66 @@ An iterator points to one document field. Initialize it and move to a field befo
 
 - [`document\bson\bson_iter_find`](../../docs/core_catalog/bindings/document.lm2#L18761)
 
-  **Call shape:**
+  **Call shape [`bson_iter_find`](../../docs/core_catalog/bindings/document.lm2#L18761):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_find(iter := input_iter; key := input_key)
+  document\bson\mongo_c_driver\bson_iter_find(input_iter input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson-iter.h:281](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L281)
+  Source: [bson-iter.h:281](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L281) · [bson-iter.c:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.c#L338)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_60720ea7833f6ad3).
 
 - [`document\bson\bson_iter_find_case`](../../docs/core_catalog/bindings/document.lm2#L18767)
 
-  **Call shape:**
+  **Call shape [`bson_iter_find_case`](../../docs/core_catalog/bindings/document.lm2#L18767):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_find_case(iter := input_iter; key := input_key)
+  document\bson\mongo_c_driver\bson_iter_find_case(input_iter input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson-iter.h:289](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L289)
+  Source: [bson-iter.h:289](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L289) · [bson-iter.c:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.c#L367)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5ed59baac22c2e70).
 
 - [`document\bson\bson_iter_find_descendant`](../../docs/core_catalog/bindings/document.lm2#L18795)
 
-  **Call shape:**
+  **Call shape [`bson_iter_find_descendant`](../../docs/core_catalog/bindings/document.lm2#L18795):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_find_descendant(iter := input_iter; dotkey := input_dotkey; descendant := input_descendant)
+  document\bson\mongo_c_driver\bson_iter_find_descendant(input_iter input_dotkey input_descendant)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson-iter.h:293](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L293)
+  Source: [bson-iter.h:293](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L293) · [bson-iter.c:402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.c#L402)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_42b1efdee2c467bb).
 
 - [`document\bson\bson_iter_find_w_len`](../../docs/core_catalog/bindings/document.lm2#L18781)
 
-  **Call shape:**
+  **Call shape [`bson_iter_find_w_len`](../../docs/core_catalog/bindings/document.lm2#L18781):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_find_w_len(iter := input_iter; key := input_key; keylen := input_keylen)
+  document\bson\mongo_c_driver\bson_iter_find_w_len(input_iter input_key input_keylen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson-iter.h:285](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L285)
+  Source: [bson-iter.h:285](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L285) · [bson-iter.c:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.c#L297)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b9ecd3bd881d1b44).
 
 - [`document\bson\bson_iter_key`](../../docs/core_catalog/bindings/document.lm2#L16990)
 
-  **Call shape:**
+  **Call shape [`bson_iter_key`](../../docs/core_catalog/bindings/document.lm2#L16990):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_key(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_key(input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2928,10 +3032,10 @@ An iterator points to one document field. Initialize it and move to a field befo
 
 - [`document\bson\bson_iter_key_len`](../../docs/core_catalog/bindings/document.lm2#L17022)
 
-  **Call shape:**
+  **Call shape [`bson_iter_key_len`](../../docs/core_catalog/bindings/document.lm2#L17022):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_key_len(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_key_len(input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2946,10 +3050,10 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   **Result:** A string that should not be modified or freed.
 
-  **Call shape:**
+  **Call shape [`bson_iter_key_unsafe`](../../docs/core_catalog/bindings/document.lm2#L16997):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_key_unsafe(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_key_unsafe(input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2960,10 +3064,10 @@ An iterator points to one document field. Initialize it and move to a field befo
 
 - [`document\bson\bson_iter_next`](../../docs/core_catalog/bindings/document.lm2#L20054)
 
-  **Call shape:**
+  **Call shape [`bson_iter_next`](../../docs/core_catalog/bindings/document.lm2#L20054):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_next(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_next(input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2974,10 +3078,10 @@ An iterator points to one document field. Initialize it and move to a field befo
 
 - [`document\bson\bson_iter_offset`](../../docs/core_catalog/bindings/document.lm2#L20072)
 
-  **Call shape:**
+  **Call shape [`bson_iter_offset`](../../docs/core_catalog/bindings/document.lm2#L20072):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_offset(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_offset(input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2988,24 +3092,24 @@ An iterator points to one document field. Initialize it and move to a field befo
 
 - [`document\bson\bson_iter_overwrite_binary`](../../docs/core_catalog/bindings/document.lm2#L18636)
 
-  **Call shape:**
+  **Call shape [`bson_iter_overwrite_binary`](../../docs/core_catalog/bindings/document.lm2#L18636):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_overwrite_binary(iter := input_iter; subtype := input_subtype; binary_len := input_binary_len; binary := input_binary)
+  document\bson\mongo_c_driver\bson_iter_overwrite_binary(input_iter input_subtype input_binary_len input_binary)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson-iter.h:128](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L128)
+  Source: [bson-iter.h:128](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L128) · [bson-iter.c:949](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.c#L949)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_378ef0171070989e).
 
 - [`document\bson\bson_iter_overwrite_bool`](../../docs/core_catalog/bindings/document.lm2#L18621)
 
-  **Call shape:**
+  **Call shape [`bson_iter_overwrite_bool`](../../docs/core_catalog/bindings/document.lm2#L18621):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_overwrite_bool(iter := input_iter; value := input_value)
+  document\bson\mongo_c_driver\bson_iter_overwrite_bool(input_iter input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3016,10 +3120,10 @@ An iterator points to one document field. Initialize it and move to a field befo
 
 - [`document\bson\bson_iter_overwrite_date_time`](../../docs/core_catalog/bindings/document.lm2#L18658)
 
-  **Call shape:**
+  **Call shape [`bson_iter_overwrite_date_time`](../../docs/core_catalog/bindings/document.lm2#L18658):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_overwrite_date_time(iter := input_iter; value := input_value)
+  document\bson\mongo_c_driver\bson_iter_overwrite_date_time(input_iter input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3030,10 +3134,10 @@ An iterator points to one document field. Initialize it and move to a field befo
 
 - [`document\bson\bson_iter_overwrite_decimal128`](../../docs/core_catalog/bindings/document.lm2#L18726)
 
-  **Call shape:**
+  **Call shape [`bson_iter_overwrite_decimal128`](../../docs/core_catalog/bindings/document.lm2#L18726):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_overwrite_decimal128(iter := input_iter; value := input_value)
+  document\bson\mongo_c_driver\bson_iter_overwrite_decimal128(input_iter input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3044,10 +3148,10 @@ An iterator points to one document field. Initialize it and move to a field befo
 
 - [`document\bson\bson_iter_overwrite_double`](../../docs/core_catalog/bindings/document.lm2#L18851)
 
-  **Call shape:**
+  **Call shape [`bson_iter_overwrite_double`](../../docs/core_catalog/bindings/document.lm2#L18851):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_overwrite_double(iter := input_iter; value := input_value)
+  document\bson\mongo_c_driver\bson_iter_overwrite_double(input_iter input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3058,10 +3162,10 @@ An iterator points to one document field. Initialize it and move to a field befo
 
 - [`document\bson\bson_iter_overwrite_int32`](../../docs/core_catalog/bindings/document.lm2#L18647)
 
-  **Call shape:**
+  **Call shape [`bson_iter_overwrite_int32`](../../docs/core_catalog/bindings/document.lm2#L18647):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_overwrite_int32(iter := input_iter; value := input_value)
+  document\bson\mongo_c_driver\bson_iter_overwrite_int32(input_iter input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3072,10 +3176,10 @@ An iterator points to one document field. Initialize it and move to a field befo
 
 - [`document\bson\bson_iter_overwrite_int64`](../../docs/core_catalog/bindings/document.lm2#L18664)
 
-  **Call shape:**
+  **Call shape [`bson_iter_overwrite_int64`](../../docs/core_catalog/bindings/document.lm2#L18664):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_overwrite_int64(iter := input_iter; value := input_value)
+  document\bson\mongo_c_driver\bson_iter_overwrite_int64(input_iter input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3086,10 +3190,10 @@ An iterator points to one document field. Initialize it and move to a field befo
 
 - [`document\bson\bson_iter_overwrite_oid`](../../docs/core_catalog/bindings/document.lm2#L18737)
 
-  **Call shape:**
+  **Call shape [`bson_iter_overwrite_oid`](../../docs/core_catalog/bindings/document.lm2#L18737):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_overwrite_oid(iter := input_iter; value := input_value)
+  document\bson\mongo_c_driver\bson_iter_overwrite_oid(input_iter input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3100,10 +3204,10 @@ An iterator points to one document field. Initialize it and move to a field befo
 
 - [`document\bson\bson_iter_overwrite_timestamp`](../../docs/core_catalog/bindings/document.lm2#L18840)
 
-  **Call shape:**
+  **Call shape [`bson_iter_overwrite_timestamp`](../../docs/core_catalog/bindings/document.lm2#L18840):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_overwrite_timestamp(iter := input_iter; timestamp := input_timestamp; increment := input_increment)
+  document\bson\mongo_c_driver\bson_iter_overwrite_timestamp(input_iter input_timestamp input_increment)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3114,10 +3218,10 @@ An iterator points to one document field. Initialize it and move to a field befo
 
 - [`document\bson\bson_iter_recurse`](../../docs/core_catalog/bindings/document.lm2#L17691)
 
-  **Call shape:**
+  **Call shape [`bson_iter_recurse`](../../docs/core_catalog/bindings/document.lm2#L17691):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_recurse(iter := input_iter; child := input_child)
+  document\bson\mongo_c_driver\bson_iter_recurse(input_iter input_child)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3128,10 +3232,10 @@ An iterator points to one document field. Initialize it and move to a field befo
 
 - [`document\bson\bson_iter_type`](../../docs/core_catalog/bindings/document.lm2#L16916)
 
-  **Call shape:**
+  **Call shape [`bson_iter_type`](../../docs/core_catalog/bindings/document.lm2#L16916):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_type(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_type(input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3146,10 +3250,10 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   **Result:** A bson_type_t.
 
-  **Call shape:**
+  **Call shape [`bson_iter_type_unsafe`](../../docs/core_catalog/bindings/document.lm2#L16923):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_type_unsafe(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_type_unsafe(input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3160,10 +3264,10 @@ An iterator points to one document field. Initialize it and move to a field befo
 
 - [`document\bson\bson_iter_visit_all`](../../docs/core_catalog/bindings/document.lm2#L18678)
 
-  **Call shape:**
+  **Call shape [`bson_iter_visit_all`](../../docs/core_catalog/bindings/document.lm2#L18678):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_visit_all(iter := input_iter; visitor := input_visitor; data := input_data)
+  document\bson\mongo_c_driver\bson_iter_visit_all(input_iter input_visitor input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3182,24 +3286,24 @@ An iterator points to one document field. Initialize it and move to a field befo
 
 - [`document\bson\bson_iter_array`](../../docs/core_catalog/bindings/document.lm2#L17667)
 
-  **Call shape:**
+  **Call shape [`bson_iter_array`](../../docs/core_catalog/bindings/document.lm2#L17667):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_array(iter := input_iter; array_len := input_array_len; array := input_array)
+  document\bson\mongo_c_driver\bson_iter_array(input_iter input_array_len input_array)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson-iter.h:121](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L121)
+  Source: [bson-iter.h:121](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L121) · [bson-iter.c:1929](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.c#L1929)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7fc1997b6e04254d).
 
 - [`document\bson\bson_iter_as_bool`](../../docs/core_catalog/bindings/document.lm2#L16886)
 
-  **Call shape:**
+  **Call shape [`bson_iter_as_bool`](../../docs/core_catalog/bindings/document.lm2#L16886):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_as_bool(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_as_bool(input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3210,10 +3314,10 @@ An iterator points to one document field. Initialize it and move to a field befo
 
 - [`document\bson\bson_iter_as_double`](../../docs/core_catalog/bindings/document.lm2#L17039)
 
-  **Call shape:**
+  **Call shape [`bson_iter_as_double`](../../docs/core_catalog/bindings/document.lm2#L17039):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_as_double(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_as_double(input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3224,10 +3328,10 @@ An iterator points to one document field. Initialize it and move to a field befo
 
 - [`document\bson\bson_iter_as_int64`](../../docs/core_catalog/bindings/document.lm2#L16948)
 
-  **Call shape:**
+  **Call shape [`bson_iter_as_int64`](../../docs/core_catalog/bindings/document.lm2#L16948):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_as_int64(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_as_int64(input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3238,52 +3342,52 @@ An iterator points to one document field. Initialize it and move to a field befo
 
 - [`document\bson\bson_iter_binary`](../../docs/core_catalog/bindings/document.lm2#L17623)
 
-  **Call shape:**
+  **Call shape [`bson_iter_binary`](../../docs/core_catalog/bindings/document.lm2#L17623):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_binary(iter := input_iter; subtype := input_subtype; binary_len := input_binary_len; binary := input_binary)
+  document\bson\mongo_c_driver\bson_iter_binary(input_iter input_subtype input_binary_len input_binary)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson-iter.h:125](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L125)
+  Source: [bson-iter.h:125](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L125) · [bson-iter.c:874](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.c#L874)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_231af2806ceba699).
 
 - [`document\bson\bson_iter_binary_equal`](../../docs/core_catalog/bindings/document.lm2#L16877)
 
-  **Call shape:**
+  **Call shape [`bson_iter_binary_equal`](../../docs/core_catalog/bindings/document.lm2#L16877):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_binary_equal(iter_a := input_iter_a; iter_b := input_iter_b)
+  document\bson\mongo_c_driver\bson_iter_binary_equal(input_iter_a input_iter_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson-iter.h:134](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L134)
+  Source: [bson-iter.h:134](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L134) · [bson-iter.c:1041](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.c#L1041)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_cfc8f8a00dd45d1f).
 
 - [`document\bson\bson_iter_binary_subtype`](../../docs/core_catalog/bindings/document.lm2#L16907)
 
-  **Call shape:**
+  **Call shape [`bson_iter_binary_subtype`](../../docs/core_catalog/bindings/document.lm2#L16907):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_binary_subtype(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_binary_subtype(input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson-iter.h:131](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L131)
+  Source: [bson-iter.h:131](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L131) · [bson-iter.c:1011](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.c#L1011)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_db5c235298410eb4).
 
 - [`document\bson\bson_iter_bool`](../../docs/core_catalog/bindings/document.lm2#L16891)
 
-  **Call shape:**
+  **Call shape [`bson_iter_bool`](../../docs/core_catalog/bindings/document.lm2#L16891):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_bool(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_bool(input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3298,10 +3402,10 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   **Result:** true or false.
 
-  **Call shape:**
+  **Call shape [`bson_iter_bool_unsafe`](../../docs/core_catalog/bindings/document.lm2#L16898):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_bool_unsafe(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_bool_unsafe(input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3312,15 +3416,15 @@ An iterator points to one document field. Initialize it and move to a field befo
 
 - [`document\bson\bson_iter_code`](../../docs/core_catalog/bindings/document.lm2#L17703)
 
-  **Call shape:**
+  **Call shape [`bson_iter_code`](../../docs/core_catalog/bindings/document.lm2#L17703):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_code(iter := input_iter; length := input_length)
+  document\bson\mongo_c_driver\bson_iter_code(input_iter input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson-iter.h:138](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L138)
+  Source: [bson-iter.h:138](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L138) · [bson-iter.c:1511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.c#L1511)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ea092c5ff93272a5).
 
@@ -3330,10 +3434,10 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   **Result:** A string that should not be modified or freed.
 
-  **Call shape:**
+  **Call shape [`bson_iter_code_unsafe`](../../docs/core_catalog/bindings/document.lm2#L17712):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_code_unsafe(iter := input_iter; length := input_length)
+  document\bson\mongo_c_driver\bson_iter_code_unsafe(input_iter input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3344,24 +3448,24 @@ An iterator points to one document field. Initialize it and move to a field befo
 
 - [`document\bson\bson_iter_codewscope`](../../docs/core_catalog/bindings/document.lm2#L17556)
 
-  **Call shape:**
+  **Call shape [`bson_iter_codewscope`](../../docs/core_catalog/bindings/document.lm2#L17556):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_codewscope(iter := input_iter; length := input_length; scope_len := input_scope_len; scope := input_scope)
+  document\bson\mongo_c_driver\bson_iter_codewscope(input_iter input_length input_scope_len input_scope)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson-iter.h:161](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L161)
+  Source: [bson-iter.h:161](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L161) · [bson-iter.c:1556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.c#L1556)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_161596caa78aa80d).
 
 - [`document\bson\bson_iter_date_time`](../../docs/core_catalog/bindings/document.lm2#L16953)
 
-  **Call shape:**
+  **Call shape [`bson_iter_date_time`](../../docs/core_catalog/bindings/document.lm2#L16953):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_date_time(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_date_time(input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3372,24 +3476,24 @@ An iterator points to one document field. Initialize it and move to a field befo
 
 - [`document\bson\bson_iter_dbpointer`](../../docs/core_catalog/bindings/document.lm2#L17596)
 
-  **Call shape:**
+  **Call shape [`bson_iter_dbpointer`](../../docs/core_catalog/bindings/document.lm2#L17596):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_dbpointer(iter := input_iter; collection_len := input_collection_len; collection := input_collection; oid := input_oid)
+  document\bson\mongo_c_driver\bson_iter_dbpointer(input_iter input_collection_len input_collection input_oid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson-iter.h:165](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L165)
+  Source: [bson-iter.h:165](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L165) · [bson-iter.c:1624](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.c#L1624)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7e172cf3a97caab2).
 
 - [`document\bson\bson_iter_decimal128`](../../docs/core_catalog/bindings/document.lm2#L17568)
 
-  **Call shape:**
+  **Call shape [`bson_iter_decimal128`](../../docs/core_catalog/bindings/document.lm2#L17568):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_decimal128(iter := input_iter; dec := input_dec)
+  document\bson\mongo_c_driver\bson_iter_decimal128(input_iter input_dec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3404,10 +3508,10 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   **Result:** A #bson_decimal128_t.
 
-  **Call shape:**
+  **Call shape [`bson_iter_decimal128_unsafe`](../../docs/core_catalog/bindings/document.lm2#L17581):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_decimal128_unsafe(iter := input_iter; dec := input_dec)
+  document\bson\mongo_c_driver\bson_iter_decimal128_unsafe(input_iter input_dec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3418,24 +3522,24 @@ An iterator points to one document field. Initialize it and move to a field befo
 
 - [`document\bson\bson_iter_document`](../../docs/core_catalog/bindings/document.lm2#L17679)
 
-  **Call shape:**
+  **Call shape [`bson_iter_document`](../../docs/core_catalog/bindings/document.lm2#L17679):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_document(iter := input_iter; document_len := input_document_len; document := input_document)
+  document\bson\mongo_c_driver\bson_iter_document(input_iter input_document_len input_document)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson-iter.h:169](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L169)
+  Source: [bson-iter.h:169](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L169) · [bson-iter.c:1867](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.c#L1867)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_4a139b12bf88197b).
 
 - [`document\bson\bson_iter_double`](../../docs/core_catalog/bindings/document.lm2#L17044)
 
-  **Call shape:**
+  **Call shape [`bson_iter_double`](../../docs/core_catalog/bindings/document.lm2#L17044):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_double(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_double(input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3450,10 +3554,10 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   **Result:** A double.
 
-  **Call shape:**
+  **Call shape [`bson_iter_double_unsafe`](../../docs/core_catalog/bindings/document.lm2#L17052):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_double_unsafe(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_double_unsafe(input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3464,10 +3568,10 @@ An iterator points to one document field. Initialize it and move to a field befo
 
 - [`document\bson\bson_iter_dup_utf8`](../../docs/core_catalog/bindings/document.lm2#L17735)
 
-  **Call shape:**
+  **Call shape [`bson_iter_dup_utf8`](../../docs/core_catalog/bindings/document.lm2#L17735):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_dup_utf8(iter := input_iter; length := input_length)
+  document\bson\mongo_c_driver\bson_iter_dup_utf8(input_iter input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3478,10 +3582,10 @@ An iterator points to one document field. Initialize it and move to a field befo
 
 - [`document\bson\bson_iter_int32`](../../docs/core_catalog/bindings/document.lm2#L16932)
 
-  **Call shape:**
+  **Call shape [`bson_iter_int32`](../../docs/core_catalog/bindings/document.lm2#L16932):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_int32(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_int32(input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3496,10 +3600,10 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   **Result:** A 32-bit signed integer.
 
-  **Call shape:**
+  **Call shape [`bson_iter_int32_unsafe`](../../docs/core_catalog/bindings/document.lm2#L16939):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_int32_unsafe(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_int32_unsafe(input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3510,10 +3614,10 @@ An iterator points to one document field. Initialize it and move to a field befo
 
 - [`document\bson\bson_iter_int64`](../../docs/core_catalog/bindings/document.lm2#L16958)
 
-  **Call shape:**
+  **Call shape [`bson_iter_int64`](../../docs/core_catalog/bindings/document.lm2#L16958):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_int64(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_int64(input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3528,10 +3632,10 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   **Result:** A 64-bit signed integer.
 
-  **Call shape:**
+  **Call shape [`bson_iter_int64_unsafe`](../../docs/core_catalog/bindings/document.lm2#L16965):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_int64_unsafe(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_int64_unsafe(input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3542,10 +3646,10 @@ An iterator points to one document field. Initialize it and move to a field befo
 
 - [`document\bson\bson_iter_oid`](../../docs/core_catalog/bindings/document.lm2#L16974)
 
-  **Call shape:**
+  **Call shape [`bson_iter_oid`](../../docs/core_catalog/bindings/document.lm2#L16974):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_oid(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_oid(input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3560,10 +3664,10 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   **Result:** A #bson_oid_t that should not be modified or freed.
 
-  **Call shape:**
+  **Call shape [`bson_iter_oid_unsafe`](../../docs/core_catalog/bindings/document.lm2#L16981):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_oid_unsafe(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_oid_unsafe(input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3574,10 +3678,10 @@ An iterator points to one document field. Initialize it and move to a field befo
 
 - [`document\bson\bson_iter_regex`](../../docs/core_catalog/bindings/document.lm2#L17608)
 
-  **Call shape:**
+  **Call shape [`bson_iter_regex`](../../docs/core_catalog/bindings/document.lm2#L17608):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_regex(iter := input_iter; options := input_options)
+  document\bson\mongo_c_driver\bson_iter_regex(input_iter input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3588,24 +3692,24 @@ An iterator points to one document field. Initialize it and move to a field befo
 
 - [`document\bson\bson_iter_symbol`](../../docs/core_catalog/bindings/document.lm2#L17718)
 
-  **Call shape:**
+  **Call shape [`bson_iter_symbol`](../../docs/core_catalog/bindings/document.lm2#L17718):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_symbol(iter := input_iter; length := input_length)
+  document\bson\mongo_c_driver\bson_iter_symbol(input_iter input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson-iter.h:484](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L484)
+  Source: [bson-iter.h:484](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L484) · [bson-iter.c:1684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.c#L1684)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5c122c1d25eb062c).
 
 - [`document\bson\bson_iter_time_t`](../../docs/core_catalog/bindings/document.lm2#L17006)
 
-  **Call shape:**
+  **Call shape [`bson_iter_time_t`](../../docs/core_catalog/bindings/document.lm2#L17006):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_time_t(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_time_t(input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3621,10 +3725,10 @@ An iterator points to one document field. Initialize it and move to a field befo
   **Result:** A time_t containing the number of seconds since UNIX epoch
   in UTC.
 
-  **Call shape:**
+  **Call shape [`bson_iter_time_t_unsafe`](../../docs/core_catalog/bindings/document.lm2#L17013):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_time_t_unsafe(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_time_t_unsafe(input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3635,24 +3739,24 @@ An iterator points to one document field. Initialize it and move to a field befo
 
 - [`document\bson\bson_iter_timestamp`](../../docs/core_catalog/bindings/document.lm2#L17654)
 
-  **Call shape:**
+  **Call shape [`bson_iter_timestamp`](../../docs/core_catalog/bindings/document.lm2#L17654):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_timestamp(iter := input_iter; timestamp := input_timestamp; increment := input_increment)
+  document\bson\mongo_c_driver\bson_iter_timestamp(input_iter input_timestamp input_increment)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson-iter.h:448](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L448)
+  Source: [bson-iter.h:448](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L448) · [bson-iter.c:1790](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.c#L1790)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a11dbe54a4e44afd).
 
 - [`document\bson\bson_iter_timeval`](../../docs/core_catalog/bindings/document.lm2#L17634)
 
-  **Call shape:**
+  **Call shape [`bson_iter_timeval`](../../docs/core_catalog/bindings/document.lm2#L17634):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_timeval(iter := input_iter; tv := input_tv)
+  document\bson\mongo_c_driver\bson_iter_timeval(input_iter input_tv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3665,10 +3769,10 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   bson_iter_timeval_unsafe:
 
-  **Call shape:**
+  **Call shape [`bson_iter_timeval_unsafe`](../../docs/core_catalog/bindings/document.lm2#L17641):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_timeval_unsafe(iter := input_iter; tv := input_tv)
+  document\bson\mongo_c_driver\bson_iter_timeval_unsafe(input_iter input_tv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3679,15 +3783,15 @@ An iterator points to one document field. Initialize it and move to a field befo
 
 - [`document\bson\bson_iter_utf8`](../../docs/core_catalog/bindings/document.lm2#L17724)
 
-  **Call shape:**
+  **Call shape [`bson_iter_utf8`](../../docs/core_catalog/bindings/document.lm2#L17724):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_utf8(iter := input_iter; length := input_length)
+  document\bson\mongo_c_driver\bson_iter_utf8(input_iter input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson-iter.h:374](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L374)
+  Source: [bson-iter.h:374](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L374) · [bson-iter.c:1426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.c#L1426)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_73c32af600cde95b).
 
@@ -3695,10 +3799,10 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   bson_iter_utf8_len_unsafe:
 
-  **Call shape:**
+  **Call shape [`bson_iter_utf8_len_unsafe`](../../docs/core_catalog/bindings/document.lm2#L17030):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_utf8_len_unsafe(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_utf8_len_unsafe(input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3713,10 +3817,10 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   **Result:** A string that should not be modified or freed.
 
-  **Call shape:**
+  **Call shape [`bson_iter_utf8_unsafe`](../../docs/core_catalog/bindings/document.lm2#L17749):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_utf8_unsafe(iter := input_iter; length := input_length)
+  document\bson\mongo_c_driver\bson_iter_utf8_unsafe(input_iter input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3727,10 +3831,10 @@ An iterator points to one document field. Initialize it and move to a field befo
 
 - [`document\bson\bson_iter_value`](../../docs/core_catalog/bindings/document.lm2#L20063)
 
-  **Call shape:**
+  **Call shape [`bson_iter_value`](../../docs/core_catalog/bindings/document.lm2#L20063):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_value(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_value(input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3741,10 +3845,10 @@ An iterator points to one document field. Initialize it and move to a field befo
 
 - [`document\bson\bson_vector_float32_const_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L19674)
 
-  **Call shape:**
+  **Call shape [`bson_vector_float32_const_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L19674):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_const_view_from_iter(view_out := input_view_out; iter := input_iter)
+  document\bson\mongo_c_driver\bson_vector_float32_const_view_from_iter(input_view_out input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3755,10 +3859,10 @@ An iterator points to one document field. Initialize it and move to a field befo
 
 - [`document\bson\bson_vector_float32_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L19686)
 
-  **Call shape:**
+  **Call shape [`bson_vector_float32_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L19686):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_view_from_iter(view_out := input_view_out; iter := input_iter)
+  document\bson\mongo_c_driver\bson_vector_float32_view_from_iter(input_view_out input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3769,10 +3873,10 @@ An iterator points to one document field. Initialize it and move to a field befo
 
 - [`document\bson\bson_vector_int8_const_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L19726)
 
-  **Call shape:**
+  **Call shape [`bson_vector_int8_const_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L19726):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_const_view_from_iter(view_out := input_view_out; iter := input_iter)
+  document\bson\mongo_c_driver\bson_vector_int8_const_view_from_iter(input_view_out input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3783,10 +3887,10 @@ An iterator points to one document field. Initialize it and move to a field befo
 
 - [`document\bson\bson_vector_int8_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L19738)
 
-  **Call shape:**
+  **Call shape [`bson_vector_int8_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L19738):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_view_from_iter(view_out := input_view_out; iter := input_iter)
+  document\bson\mongo_c_driver\bson_vector_int8_view_from_iter(input_view_out input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3797,10 +3901,10 @@ An iterator points to one document field. Initialize it and move to a field befo
 
 - [`document\bson\bson_vector_packed_bit_const_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L19778)
 
-  **Call shape:**
+  **Call shape [`bson_vector_packed_bit_const_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L19778):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_from_iter(view_out := input_view_out; iter := input_iter)
+  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_from_iter(input_view_out input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3811,10 +3915,10 @@ An iterator points to one document field. Initialize it and move to a field befo
 
 - [`document\bson\bson_vector_packed_bit_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L19790)
 
-  **Call shape:**
+  **Call shape [`bson_vector_packed_bit_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L19790):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_view_from_iter(view_out := input_view_out; iter := input_iter)
+  document\bson\mongo_c_driver\bson_vector_packed_bit_view_from_iter(input_view_out input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3825,38 +3929,38 @@ An iterator points to one document field. Initialize it and move to a field befo
 
 - [`document\bson\bson_writer_begin`](../../docs/core_catalog/bindings/document.lm2#L19816)
 
-  **Call shape:**
+  **Call shape [`bson_writer_begin`](../../docs/core_catalog/bindings/document.lm2#L19816):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_writer_begin(writer := input_writer; bson := input_bson)
+  document\bson\mongo_c_driver\bson_writer_begin(input_writer input_bson)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson-writer.h:49](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-writer.h#L49)
+  Source: [bson-writer.h:49](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-writer.h#L49) · [bson-writer.c:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-writer.c#L148)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f61df43bfd84a702).
 
 - [`document\bson\bson_writer_destroy`](../../docs/core_catalog/bindings/document.lm2#L20191)
 
-  **Call shape:**
+  **Call shape [`bson_writer_destroy`](../../docs/core_catalog/bindings/document.lm2#L20191):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_writer_destroy(writer := input_writer)
+  document\bson\mongo_c_driver\bson_writer_destroy(input_writer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson-writer.h:45](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-writer.h#L45)
+  Source: [bson-writer.h:45](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-writer.h#L45) · [bson-writer.c:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-writer.c#L101)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_96b092e589d3e14a).
 
 - [`document\bson\bson_writer_end`](../../docs/core_catalog/bindings/document.lm2#L20196)
 
-  **Call shape:**
+  **Call shape [`bson_writer_end`](../../docs/core_catalog/bindings/document.lm2#L20196):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_writer_end(writer := input_writer)
+  document\bson\mongo_c_driver\bson_writer_end(input_writer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3867,10 +3971,10 @@ An iterator points to one document field. Initialize it and move to a field befo
 
 - [`document\bson\bson_writer_get_length`](../../docs/core_catalog/bindings/document.lm2#L20183)
 
-  **Call shape:**
+  **Call shape [`bson_writer_get_length`](../../docs/core_catalog/bindings/document.lm2#L20183):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_writer_get_length(writer := input_writer)
+  document\bson\mongo_c_driver\bson_writer_get_length(input_writer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3881,10 +3985,10 @@ An iterator points to one document field. Initialize it and move to a field befo
 
 - [`document\bson\bson_writer_rollback`](../../docs/core_catalog/bindings/document.lm2#L20201)
 
-  **Call shape:**
+  **Call shape [`bson_writer_rollback`](../../docs/core_catalog/bindings/document.lm2#L20201):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_writer_rollback(writer := input_writer)
+  document\bson\mongo_c_driver\bson_writer_rollback(input_writer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3907,10 +4011,10 @@ BSON validation detects format violations and can report an error position. Docu
 
   bson_check_version:
 
-  **Call shape:**
+  **Call shape [`bson_check_version`](../../docs/core_catalog/bindings/document.lm2#L17300):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_check_version(required_major := input_required_major; required_minor := input_required_minor; required_micro := input_required_micro)
+  document\bson\mongo_c_driver\bson_check_version(input_required_major input_required_minor input_required_micro)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3921,85 +4025,85 @@ BSON validation detects format violations and can report an error position. Docu
 
 - [`document\bson\bson_compare`](../../docs/core_catalog/bindings/document.lm2#L17165)
 
-  **Call shape:**
+  **Call shape [`bson_compare`](../../docs/core_catalog/bindings/document.lm2#L17165):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_compare(bson := input_bson; other := input_other)
+  document\bson\mongo_c_driver\bson_compare(input_bson input_other)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:392](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L392)
+  Source: [bson.h:392](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L392) · [bson.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L383)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d9543cd59bfd5bb8).
 
 - [`document\bson\bson_count_keys`](../../docs/core_catalog/bindings/document.lm2#L17183)
 
-  **Call shape:**
+  **Call shape [`bson_count_keys`](../../docs/core_catalog/bindings/document.lm2#L17183):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_count_keys(bson := input_bson)
+  document\bson\mongo_c_driver\bson_count_keys(input_bson)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:363](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L363)
+  Source: [bson.h:363](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L363) · [bson.h:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L358)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_38a53c6d47b65faa).
 
 - [`document\bson\bson_equal`](../../docs/core_catalog/bindings/document.lm2#L17154)
 
-  **Call shape:**
+  **Call shape [`bson_equal`](../../docs/core_catalog/bindings/document.lm2#L17154):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_equal(bson := input_bson; other := input_other)
+  document\bson\mongo_c_driver\bson_equal(input_bson input_other)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:404](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L404)
+  Source: [bson.h:404](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L404) · [bson.h:396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L396)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a5c0b524c7263fa1).
 
 - [`document\bson\bson_validate`](../../docs/core_catalog/bindings/document.lm2#L17794)
 
-  **Call shape:**
+  **Call shape [`bson_validate`](../../docs/core_catalog/bindings/document.lm2#L17794):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_validate(bson := input_bson; flags := input_flags; offset := input_offset)
+  document\bson\mongo_c_driver\bson_validate(input_bson input_flags input_offset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:418](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L418)
+  Source: [bson.h:418](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L418) · [bson.h:409](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L409)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f7eba4bbe6a5ce0c).
 
 - [`document\bson\bson_validate_with_error`](../../docs/core_catalog/bindings/document.lm2#L17824)
 
-  **Call shape:**
+  **Call shape [`bson_validate_with_error`](../../docs/core_catalog/bindings/document.lm2#L17824):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_validate_with_error(bson := input_bson; flags := input_flags; error := input_error)
+  document\bson\mongo_c_driver\bson_validate_with_error(input_bson input_flags input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:432](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L432)
+  Source: [bson.h:432](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L432) · [bson.h:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L423)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a91a6e7c6643e407).
 
 - [`document\bson\bson_validate_with_error_and_offset`](../../docs/core_catalog/bindings/document.lm2#L17810)
 
-  **Call shape:**
+  **Call shape [`bson_validate_with_error_and_offset`](../../docs/core_catalog/bindings/document.lm2#L17810):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_validate_with_error_and_offset(bson := input_bson; flags := input_flags; offset := input_offset; error := input_error)
+  document\bson\mongo_c_driver\bson_validate_with_error_and_offset(input_bson input_flags input_offset input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:448](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L448)
+  Source: [bson.h:448](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L448) · [bson.h:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L437)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_893399d2ad94433b).
 
@@ -4017,10 +4121,10 @@ A reader consumes BSON documents sequentially from its source. Vector views sepa
 
 - [`document\bson\bson_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L20108)
 
-  **Call shape:**
+  **Call shape [`bson_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L20108):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reader_destroy(reader := input_reader)
+  document\bson\mongo_c_driver\bson_reader_destroy(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4031,10 +4135,10 @@ A reader consumes BSON documents sequentially from its source. Vector views sepa
 
 - [`document\bson\bson_reader_read`](../../docs/core_catalog/bindings/document.lm2#L18966)
 
-  **Call shape:**
+  **Call shape [`bson_reader_read`](../../docs/core_catalog/bindings/document.lm2#L18966):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reader_read(reader := input_reader; reached_eof := input_reached_eof)
+  document\bson\mongo_c_driver\bson_reader_read(input_reader input_reached_eof)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4047,10 +4151,10 @@ A reader consumes BSON documents sequentially from its source. Vector views sepa
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`bson_reader_reset`](../../docs/core_catalog/bindings/document.lm2#L20114):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reader_reset(reader := input_reader)
+  document\bson\mongo_c_driver\bson_reader_reset(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4061,10 +4165,10 @@ A reader consumes BSON documents sequentially from its source. Vector views sepa
 
 - [`document\bson\bson_reader_tell`](../../docs/core_catalog/bindings/document.lm2#L20100)
 
-  **Call shape:**
+  **Call shape [`bson_reader_tell`](../../docs/core_catalog/bindings/document.lm2#L20100):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reader_tell(reader := input_reader)
+  document\bson\mongo_c_driver\bson_reader_tell(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4075,10 +4179,10 @@ A reader consumes BSON documents sequentially from its source. Vector views sepa
 
 - [`document\bson\bson_vector_float32_const_view_read`](../../docs/core_catalog/bindings/document.lm2#L17353)
 
-  **Call shape:**
+  **Call shape [`bson_vector_float32_const_view_read`](../../docs/core_catalog/bindings/document.lm2#L17353):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_const_view_read(view := input_view; values_out := input_values_out; element_count := input_element_count; vector_offset_elements := input_vector_offset_elements)
+  document\bson\mongo_c_driver\bson_vector_float32_const_view_read(input_view input_values_out input_element_count input_vector_offset_elements)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4089,10 +4193,10 @@ A reader consumes BSON documents sequentially from its source. Vector views sepa
 
 - [`document\bson\bson_vector_float32_view_read`](../../docs/core_catalog/bindings/document.lm2#L17369)
 
-  **Call shape:**
+  **Call shape [`bson_vector_float32_view_read`](../../docs/core_catalog/bindings/document.lm2#L17369):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_view_read(view := input_view; values_out := input_values_out; element_count := input_element_count; vector_offset_elements := input_vector_offset_elements)
+  document\bson\mongo_c_driver\bson_vector_float32_view_read(input_view input_values_out input_element_count input_vector_offset_elements)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4103,10 +4207,10 @@ A reader consumes BSON documents sequentially from its source. Vector views sepa
 
 - [`document\bson\bson_vector_float32_view_write`](../../docs/core_catalog/bindings/document.lm2#L17385)
 
-  **Call shape:**
+  **Call shape [`bson_vector_float32_view_write`](../../docs/core_catalog/bindings/document.lm2#L17385):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_view_write(view := input_view; values := input_values; element_count := input_element_count; vector_offset_elements := input_vector_offset_elements)
+  document\bson\mongo_c_driver\bson_vector_float32_view_write(input_view input_values input_element_count input_vector_offset_elements)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4117,10 +4221,10 @@ A reader consumes BSON documents sequentially from its source. Vector views sepa
 
 - [`document\bson\bson_vector_int8_const_view_read`](../../docs/core_catalog/bindings/document.lm2#L17401)
 
-  **Call shape:**
+  **Call shape [`bson_vector_int8_const_view_read`](../../docs/core_catalog/bindings/document.lm2#L17401):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_const_view_read(view := input_view; values_out := input_values_out; element_count := input_element_count; vector_offset_elements := input_vector_offset_elements)
+  document\bson\mongo_c_driver\bson_vector_int8_const_view_read(input_view input_values_out input_element_count input_vector_offset_elements)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4131,10 +4235,10 @@ A reader consumes BSON documents sequentially from its source. Vector views sepa
 
 - [`document\bson\bson_vector_int8_view_read`](../../docs/core_catalog/bindings/document.lm2#L17417)
 
-  **Call shape:**
+  **Call shape [`bson_vector_int8_view_read`](../../docs/core_catalog/bindings/document.lm2#L17417):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_view_read(view := input_view; values_out := input_values_out; element_count := input_element_count; vector_offset_elements := input_vector_offset_elements)
+  document\bson\mongo_c_driver\bson_vector_int8_view_read(input_view input_values_out input_element_count input_vector_offset_elements)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4145,10 +4249,10 @@ A reader consumes BSON documents sequentially from its source. Vector views sepa
 
 - [`document\bson\bson_vector_int8_view_write`](../../docs/core_catalog/bindings/document.lm2#L17433)
 
-  **Call shape:**
+  **Call shape [`bson_vector_int8_view_write`](../../docs/core_catalog/bindings/document.lm2#L17433):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_view_write(view := input_view; values := input_values; element_count := input_element_count; vector_offset_elements := input_vector_offset_elements)
+  document\bson\mongo_c_driver\bson_vector_int8_view_write(input_view input_values input_element_count input_vector_offset_elements)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4159,10 +4263,10 @@ A reader consumes BSON documents sequentially from its source. Vector views sepa
 
 - [`document\bson\bson_vector_packed_bit_const_view_read_packed`](../../docs/core_catalog/bindings/document.lm2#L17449)
 
-  **Call shape:**
+  **Call shape [`bson_vector_packed_bit_const_view_read_packed`](../../docs/core_catalog/bindings/document.lm2#L17449):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_read_packed(view := input_view; packed_values_out := input_packed_values_out; byte_count := input_byte_count; vector_offset_bytes := input_vector_offset_bytes)
+  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_read_packed(input_view input_packed_values_out input_byte_count input_vector_offset_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4173,10 +4277,10 @@ A reader consumes BSON documents sequentially from its source. Vector views sepa
 
 - [`document\bson\bson_vector_packed_bit_view_read_packed`](../../docs/core_catalog/bindings/document.lm2#L17513)
 
-  **Call shape:**
+  **Call shape [`bson_vector_packed_bit_view_read_packed`](../../docs/core_catalog/bindings/document.lm2#L17513):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_view_read_packed(view := input_view; packed_values_out := input_packed_values_out; byte_count := input_byte_count; vector_offset_bytes := input_vector_offset_bytes)
+  document\bson\mongo_c_driver\bson_vector_packed_bit_view_read_packed(input_view input_packed_values_out input_byte_count input_vector_offset_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4187,10 +4291,10 @@ A reader consumes BSON documents sequentially from its source. Vector views sepa
 
 - [`document\bson\bson_vector_packed_bit_view_write_packed`](../../docs/core_catalog/bindings/document.lm2#L17481)
 
-  **Call shape:**
+  **Call shape [`bson_vector_packed_bit_view_write_packed`](../../docs/core_catalog/bindings/document.lm2#L17481):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_view_write_packed(view := input_view; packed_values := input_packed_values; byte_count := input_byte_count; vector_offset_bytes := input_vector_offset_bytes)
+  document\bson\mongo_c_driver\bson_vector_packed_bit_view_write_packed(input_view input_packed_values input_byte_count input_vector_offset_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4213,7 +4317,7 @@ Creation, copying and destruction determine ownership of a document and its memo
 
 - [`document\bson\bson_bcon_magic`](../../docs/core_catalog/bindings/document.lm2#L19899)
 
-  **Call shape:**
+  **Call shape [`bson_bcon_magic`](../../docs/core_catalog/bindings/document.lm2#L19899):**
 
   ```lm2
   document\bson\mongo_c_driver\bson_bcon_magic()
@@ -4227,7 +4331,7 @@ Creation, copying and destruction determine ownership of a document and its memo
 
 - [`document\bson\bson_bcone_magic`](../../docs/core_catalog/bindings/document.lm2#L19904)
 
-  **Call shape:**
+  **Call shape [`bson_bcone_magic`](../../docs/core_catalog/bindings/document.lm2#L19904):**
 
   ```lm2
   document\bson\mongo_c_driver\bson_bcone_magic()
@@ -4241,15 +4345,15 @@ Creation, copying and destruction determine ownership of a document and its memo
 
 - [`document\bson\bson_context_destroy`](../../docs/core_catalog/bindings/document.lm2#L20033)
 
-  **Call shape:**
+  **Call shape [`bson_context_destroy`](../../docs/core_catalog/bindings/document.lm2#L20033):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_context_destroy(context := input_context)
+  document\bson\mongo_c_driver\bson_context_destroy(input_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson-context.h:50](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-context.h#L50)
+  Source: [bson-context.h:50](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-context.h#L50) · [bson-context.c:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-context.c#L324)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_28f9bee9cd4b332f).
 
@@ -4271,58 +4375,66 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN.
 
+  **Call shape [`bson_destroy`](../../docs/core_catalog/bindings/document.lm2#L20153):**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_destroy(input_bson)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [bson.h:312](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L312) · [hello_bson.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libbson/examples/hello_bson.c#L32)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a6e2a3766da26d22).
 
 - [`document\bson\bson_destroy_with_steal`](../../docs/core_catalog/bindings/document.lm2#L18980)
 
-  **Call shape:**
+  **Call shape [`bson_destroy_with_steal`](../../docs/core_catalog/bindings/document.lm2#L18980):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_destroy_with_steal(bson := input_bson; steal := input_steal; length := input_length)
+  document\bson\mongo_c_driver\bson_destroy_with_steal(input_bson input_steal input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson.h:341](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L341)
+  Source: [bson.h:341](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L341) · [bson.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L323)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_19f51a373b833db6).
 
 - [`document\bson\bson_realloc`](../../docs/core_catalog/bindings/document.lm2#L18253)
 
-  **Call shape:**
+  **Call shape [`bson_realloc`](../../docs/core_catalog/bindings/document.lm2#L18253):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_realloc(mem := input_mem; num_bytes := input_num_bytes)
+  document\bson\mongo_c_driver\bson_realloc(input_mem input_num_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [memory.h:55](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L55)
+  Source: [memory.h:55](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L55) · [memory.c:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/memory.c#L317)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_dca9b99ba2bc004e).
 
 - [`document\bson\bson_realloc_ctx`](../../docs/core_catalog/bindings/document.lm2#L18277)
 
-  **Call shape:**
+  **Call shape [`bson_realloc_ctx`](../../docs/core_catalog/bindings/document.lm2#L18277):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_realloc_ctx(mem := input_mem; num_bytes := input_num_bytes; ctx := input_ctx)
+  document\bson\mongo_c_driver\bson_realloc_ctx(input_mem input_num_bytes input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [memory.h:57](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L57)
+  Source: [memory.h:57](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L57) · [memory.c:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/memory.c#L366)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_546760db6d4ab1b2).
 
 - [`document\bson\bson_reserve_buffer`](../../docs/core_catalog/bindings/document.lm2#L19636)
 
-  **Call shape:**
+  **Call shape [`bson_reserve_buffer`](../../docs/core_catalog/bindings/document.lm2#L19636):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reserve_buffer(bson := input_bson; total_size := input_total_size)
+  document\bson\mongo_c_driver\bson_reserve_buffer(input_bson input_total_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4333,10 +4445,10 @@ Creation, copying and destruction determine ownership of a document and its memo
 
 - [`document\bson\bson_steal`](../../docs/core_catalog/bindings/document.lm2#L20164)
 
-  **Call shape:**
+  **Call shape [`bson_steal`](../../docs/core_catalog/bindings/document.lm2#L20164):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_steal(dst := input_dst; src := input_src)
+  document\bson\mongo_c_driver\bson_steal(input_dst input_src)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4354,10 +4466,10 @@ Creation, copying and destruction determine ownership of a document and its memo
 
 - [`document\bson\bson_vector_float32_binary_data_length`](../../docs/core_catalog/bindings/document.lm2#L20237)
 
-  **Call shape:**
+  **Call shape [`bson_vector_float32_binary_data_length`](../../docs/core_catalog/bindings/document.lm2#L20237):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_binary_data_length(element_count := input_element_count)
+  document\bson\mongo_c_driver\bson_vector_float32_binary_data_length(input_element_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4368,10 +4480,10 @@ Creation, copying and destruction determine ownership of a document and its memo
 
 - [`document\bson\bson_vector_float32_const_view_length`](../../docs/core_catalog/bindings/document.lm2#L16750)
 
-  **Call shape:**
+  **Call shape [`bson_vector_float32_const_view_length`](../../docs/core_catalog/bindings/document.lm2#L16750):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_const_view_length(view := input_view)
+  document\bson\mongo_c_driver\bson_vector_float32_const_view_length(input_view)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4382,10 +4494,10 @@ Creation, copying and destruction determine ownership of a document and its memo
 
 - [`document\bson\bson_vector_float32_view_length`](../../docs/core_catalog/bindings/document.lm2#L16769)
 
-  **Call shape:**
+  **Call shape [`bson_vector_float32_view_length`](../../docs/core_catalog/bindings/document.lm2#L16769):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_view_length(view := input_view)
+  document\bson\mongo_c_driver\bson_vector_float32_view_length(input_view)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4396,10 +4508,10 @@ Creation, copying and destruction determine ownership of a document and its memo
 
 - [`document\bson\bson_vector_int8_binary_data_length`](../../docs/core_catalog/bindings/document.lm2#L20242)
 
-  **Call shape:**
+  **Call shape [`bson_vector_int8_binary_data_length`](../../docs/core_catalog/bindings/document.lm2#L20242):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_binary_data_length(element_count := input_element_count)
+  document\bson\mongo_c_driver\bson_vector_int8_binary_data_length(input_element_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4410,10 +4522,10 @@ Creation, copying and destruction determine ownership of a document and its memo
 
 - [`document\bson\bson_vector_int8_const_view_length`](../../docs/core_catalog/bindings/document.lm2#L16788)
 
-  **Call shape:**
+  **Call shape [`bson_vector_int8_const_view_length`](../../docs/core_catalog/bindings/document.lm2#L16788):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_const_view_length(view := input_view)
+  document\bson\mongo_c_driver\bson_vector_int8_const_view_length(input_view)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4424,10 +4536,10 @@ Creation, copying and destruction determine ownership of a document and its memo
 
 - [`document\bson\bson_vector_int8_const_view_pointer`](../../docs/core_catalog/bindings/document.lm2#L16779)
 
-  **Call shape:**
+  **Call shape [`bson_vector_int8_const_view_pointer`](../../docs/core_catalog/bindings/document.lm2#L16779):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_const_view_pointer(view := input_view)
+  document\bson\mongo_c_driver\bson_vector_int8_const_view_pointer(input_view)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4438,10 +4550,10 @@ Creation, copying and destruction determine ownership of a document and its memo
 
 - [`document\bson\bson_vector_int8_view_length`](../../docs/core_catalog/bindings/document.lm2#L16816)
 
-  **Call shape:**
+  **Call shape [`bson_vector_int8_view_length`](../../docs/core_catalog/bindings/document.lm2#L16816):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_view_length(view := input_view)
+  document\bson\mongo_c_driver\bson_vector_int8_view_length(input_view)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4452,10 +4564,10 @@ Creation, copying and destruction determine ownership of a document and its memo
 
 - [`document\bson\bson_vector_int8_view_pointer`](../../docs/core_catalog/bindings/document.lm2#L16807)
 
-  **Call shape:**
+  **Call shape [`bson_vector_int8_view_pointer`](../../docs/core_catalog/bindings/document.lm2#L16807):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_view_pointer(view := input_view)
+  document\bson\mongo_c_driver\bson_vector_int8_view_pointer(input_view)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4466,10 +4578,10 @@ Creation, copying and destruction determine ownership of a document and its memo
 
 - [`document\bson\bson_vector_packed_bit_binary_data_length`](../../docs/core_catalog/bindings/document.lm2#L20247)
 
-  **Call shape:**
+  **Call shape [`bson_vector_packed_bit_binary_data_length`](../../docs/core_catalog/bindings/document.lm2#L20247):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_binary_data_length(element_count := input_element_count)
+  document\bson\mongo_c_driver\bson_vector_packed_bit_binary_data_length(input_element_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4480,10 +4592,10 @@ Creation, copying and destruction determine ownership of a document and its memo
 
 - [`document\bson\bson_vector_packed_bit_const_view_length`](../../docs/core_catalog/bindings/document.lm2#L16826)
 
-  **Call shape:**
+  **Call shape [`bson_vector_packed_bit_const_view_length`](../../docs/core_catalog/bindings/document.lm2#L16826):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_length(view := input_view)
+  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_length(input_view)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4494,10 +4606,10 @@ Creation, copying and destruction determine ownership of a document and its memo
 
 - [`document\bson\bson_vector_packed_bit_const_view_length_bytes`](../../docs/core_catalog/bindings/document.lm2#L16831)
 
-  **Call shape:**
+  **Call shape [`bson_vector_packed_bit_const_view_length_bytes`](../../docs/core_catalog/bindings/document.lm2#L16831):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_length_bytes(view := input_view)
+  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_length_bytes(input_view)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4508,10 +4620,10 @@ Creation, copying and destruction determine ownership of a document and its memo
 
 - [`document\bson\bson_vector_packed_bit_const_view_padding`](../../docs/core_catalog/bindings/document.lm2#L16836)
 
-  **Call shape:**
+  **Call shape [`bson_vector_packed_bit_const_view_padding`](../../docs/core_catalog/bindings/document.lm2#L16836):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_padding(view := input_view)
+  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_padding(input_view)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4522,10 +4634,10 @@ Creation, copying and destruction determine ownership of a document and its memo
 
 - [`document\bson\bson_vector_packed_bit_const_view_unpack_bool`](../../docs/core_catalog/bindings/document.lm2#L17465)
 
-  **Call shape:**
+  **Call shape [`bson_vector_packed_bit_const_view_unpack_bool`](../../docs/core_catalog/bindings/document.lm2#L17465):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_unpack_bool(view := input_view; unpacked_values_out := input_unpacked_values_out; element_count := input_element_count; vector_offset_elements := input_vector_offset_elements)
+  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_unpack_bool(input_view input_unpacked_values_out input_element_count input_vector_offset_elements)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4536,10 +4648,10 @@ Creation, copying and destruction determine ownership of a document and its memo
 
 - [`document\bson\bson_vector_packed_bit_view_length`](../../docs/core_catalog/bindings/document.lm2#L16855)
 
-  **Call shape:**
+  **Call shape [`bson_vector_packed_bit_view_length`](../../docs/core_catalog/bindings/document.lm2#L16855):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_view_length(view := input_view)
+  document\bson\mongo_c_driver\bson_vector_packed_bit_view_length(input_view)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4550,10 +4662,10 @@ Creation, copying and destruction determine ownership of a document and its memo
 
 - [`document\bson\bson_vector_packed_bit_view_length_bytes`](../../docs/core_catalog/bindings/document.lm2#L16860)
 
-  **Call shape:**
+  **Call shape [`bson_vector_packed_bit_view_length_bytes`](../../docs/core_catalog/bindings/document.lm2#L16860):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_view_length_bytes(view := input_view)
+  document\bson\mongo_c_driver\bson_vector_packed_bit_view_length_bytes(input_view)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4564,10 +4676,10 @@ Creation, copying and destruction determine ownership of a document and its memo
 
 - [`document\bson\bson_vector_packed_bit_view_pack_bool`](../../docs/core_catalog/bindings/document.lm2#L17497)
 
-  **Call shape:**
+  **Call shape [`bson_vector_packed_bit_view_pack_bool`](../../docs/core_catalog/bindings/document.lm2#L17497):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_view_pack_bool(view := input_view; unpacked_values := input_unpacked_values; element_count := input_element_count; vector_offset_elements := input_vector_offset_elements)
+  document\bson\mongo_c_driver\bson_vector_packed_bit_view_pack_bool(input_view input_unpacked_values input_element_count input_vector_offset_elements)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4578,10 +4690,10 @@ Creation, copying and destruction determine ownership of a document and its memo
 
 - [`document\bson\bson_vector_packed_bit_view_padding`](../../docs/core_catalog/bindings/document.lm2#L16865)
 
-  **Call shape:**
+  **Call shape [`bson_vector_packed_bit_view_padding`](../../docs/core_catalog/bindings/document.lm2#L16865):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_view_padding(view := input_view)
+  document\bson\mongo_c_driver\bson_vector_packed_bit_view_padding(input_view)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4592,10 +4704,10 @@ Creation, copying and destruction determine ownership of a document and its memo
 
 - [`document\bson\bson_vector_packed_bit_view_unpack_bool`](../../docs/core_catalog/bindings/document.lm2#L17529)
 
-  **Call shape:**
+  **Call shape [`bson_vector_packed_bit_view_unpack_bool`](../../docs/core_catalog/bindings/document.lm2#L17529):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_view_unpack_bool(view := input_view; unpacked_values_out := input_unpacked_values_out; element_count := input_element_count; vector_offset_elements := input_vector_offset_elements)
+  document\bson\mongo_c_driver\bson_vector_packed_bit_view_unpack_bool(input_view input_unpacked_values_out input_element_count input_vector_offset_elements)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4608,10 +4720,10 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   Implementation detail, not part of documented API.
 
-  **Call shape:**
+  **Call shape [`bson_vector_padding_from_header_byte_1`](../../docs/core_catalog/bindings/document.lm2#L17262):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_padding_from_header_byte_1(byte_1 := input_byte_1)
+  document\bson\mongo_c_driver\bson_vector_padding_from_header_byte_1(input_byte_1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4629,57 +4741,57 @@ Creation, copying and destruction determine ownership of a document and its memo
 
 - [`document\bson\bson_aligned_alloc`](../../docs/core_catalog/bindings/document.lm2#L20222)
 
-  **Call shape:**
+  **Call shape [`bson_aligned_alloc`](../../docs/core_catalog/bindings/document.lm2#L20222):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_aligned_alloc(alignment := input_alignment; num_bytes := input_num_bytes)
+  document\bson\mongo_c_driver\bson_aligned_alloc(input_alignment input_num_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [memory.h:47](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L47)
+  Source: [memory.h:47](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L47) · [memory.c:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/memory.c#L167)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_0dc0ec9621f3915e).
 
 - [`document\bson\bson_aligned_alloc0`](../../docs/core_catalog/bindings/document.lm2#L20228)
 
-  **Call shape:**
+  **Call shape [`bson_aligned_alloc0`](../../docs/core_catalog/bindings/document.lm2#L20228):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_aligned_alloc0(alignment := input_alignment; num_bytes := input_num_bytes)
+  document\bson\mongo_c_driver\bson_aligned_alloc0(input_alignment input_num_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [memory.h:49](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L49)
+  Source: [memory.h:49](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L49) · [memory.c:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/memory.c#L205)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8523a42aa2053927).
 
 - [`document\bson\bson_array_alloc`](../../docs/core_catalog/bindings/document.lm2#L20272)
 
-  **Call shape:**
+  **Call shape [`bson_array_alloc`](../../docs/core_catalog/bindings/document.lm2#L20272):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_alloc(num_elems := input_num_elems; elem_size := input_elem_size)
+  document\bson\mongo_c_driver\bson_array_alloc(input_num_elems input_elem_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [memory.h:51](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L51)
+  Source: [memory.h:51](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L51) · [memory.c:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/memory.c#L247)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e6cf5a9def3d52b8).
 
 - [`document\bson\bson_array_alloc0`](../../docs/core_catalog/bindings/document.lm2#L20278)
 
-  **Call shape:**
+  **Call shape [`bson_array_alloc0`](../../docs/core_catalog/bindings/document.lm2#L20278):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_alloc0(num_elems := input_num_elems; elem_size := input_elem_size)
+  document\bson\mongo_c_driver\bson_array_alloc0(input_num_elems input_elem_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [memory.h:53](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L53)
+  Source: [memory.h:53](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L53) · [memory.c:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/memory.c#L279)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_de5be01d1056143a).
 
@@ -4694,10 +4806,10 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`bson_ascii_strtoll`](../../docs/core_catalog/bindings/document.lm2#L18019):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_ascii_strtoll(str := input_str; endptr := input_endptr; base := input_base)
+  document\bson\mongo_c_driver\bson_ascii_strtoll(input_str input_endptr input_base)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4710,10 +4822,10 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   Reset the content of a bson_error_t to indicate no error.
 
-  **Call shape:**
+  **Call shape [`bson_error_clear`](../../docs/core_catalog/bindings/document.lm2#L20044):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_error_clear(error := input_error)
+  document\bson\mongo_c_driver\bson_error_clear(input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4741,16 +4853,24 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN.
 
+  **Call shape [`bson_free`](../../docs/core_catalog/bindings/document.lm2#L19975):**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_free(input_mem)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [memory.h:59](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L59) · [hello_bson.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libbson/examples/hello_bson.c#L31)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ce721265f77302ba).
 
 - [`document\bson\bson_gettimeofday`](../../docs/core_catalog/bindings/document.lm2#L17241)
 
-  **Call shape:**
+  **Call shape [`bson_gettimeofday`](../../docs/core_catalog/bindings/document.lm2#L17241):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_gettimeofday(tv := input_tv)
+  document\bson\mongo_c_driver\bson_gettimeofday(input_tv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4761,10 +4881,10 @@ Creation, copying and destruction determine ownership of a document and its memo
 
 - [`document\bson\bson_isspace`](../../docs/core_catalog/bindings/document.lm2#L17286)
 
-  **Call shape:**
+  **Call shape [`bson_isspace`](../../docs/core_catalog/bindings/document.lm2#L17286):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_isspace(c := input_c)
+  document\bson\mongo_c_driver\bson_isspace(input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4775,35 +4895,35 @@ Creation, copying and destruction determine ownership of a document and its memo
 
 - [`document\bson\bson_malloc`](../../docs/core_catalog/bindings/document.lm2#L20256)
 
-  **Call shape:**
+  **Call shape [`bson_malloc`](../../docs/core_catalog/bindings/document.lm2#L20256):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_malloc(num_bytes := input_num_bytes)
+  document\bson\mongo_c_driver\bson_malloc(input_num_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [memory.h:43](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L43)
+  Source: [memory.h:43](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L43) · [memory.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/memory.c#L88)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_321d694deec0d88f).
 
 - [`document\bson\bson_malloc0`](../../docs/core_catalog/bindings/document.lm2#L20261)
 
-  **Call shape:**
+  **Call shape [`bson_malloc0`](../../docs/core_catalog/bindings/document.lm2#L20261):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_malloc0(num_bytes := input_num_bytes)
+  document\bson\mongo_c_driver\bson_malloc0(input_num_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [memory.h:45](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L45)
+  Source: [memory.h:45](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L45) · [memory.c:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/memory.c#L126)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_fc2459ffeddf997d).
 
 - [`document\bson\bson_mem_restore_vtable`](../../docs/core_catalog/bindings/document.lm2#L19966)
 
-  **Call shape:**
+  **Call shape [`bson_mem_restore_vtable`](../../docs/core_catalog/bindings/document.lm2#L19966):**
 
   ```lm2
   document\bson\mongo_c_driver\bson_mem_restore_vtable()
@@ -4817,7 +4937,7 @@ Creation, copying and destruction determine ownership of a document and its memo
 
 - [`document\bson\bson_snprintf`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_778040cac0392684)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `bson_snprintf`:** variadic arguments require a finite typed specialization
 
   Source: [bson-string.h:51](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-string.h#L51)
 
@@ -4825,10 +4945,10 @@ Creation, copying and destruction determine ownership of a document and its memo
 
 - [`document\bson\bson_strcasecmp`](../../docs/core_catalog/bindings/document.lm2#L17204)
 
-  **Call shape:**
+  **Call shape [`bson_strcasecmp`](../../docs/core_catalog/bindings/document.lm2#L17204):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_strcasecmp(s1 := input_s1; s2 := input_s2)
+  document\bson\mongo_c_driver\bson_strcasecmp(input_s1 input_s2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4859,13 +4979,21 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN. Source prerequisites: Локальный/тестовый MongoDB без обязательного TLS и SCRAM; URI/host/port задаётся argv.
 
+  **Call shape [`bson_strdup`](../../docs/core_catalog/bindings/document.lm2#L17213):**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_strdup(input_str)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [bson-string.h:33](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-string.h#L33) · [mongoc-ping.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libmongoc/examples/mongoc-ping.c#L47)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b8d3f61ecb807f09).
 
 - [`document\bson\bson_strdup_printf`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5d22b1f93b2295e8)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `bson_strdup_printf`:** variadic arguments require a finite typed specialization
 
   **Upstream usage excerpt:**
 
@@ -4893,10 +5021,10 @@ Creation, copying and destruction determine ownership of a document and its memo
 
 - [`document\bson\bson_strdupv_printf`](../../docs/core_catalog/bindings/document.lm2#L17953)
 
-  **Call shape:**
+  **Call shape [`bson_strdupv_printf`](../../docs/core_catalog/bindings/document.lm2#L17953):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_strdupv_printf(format := input_format; args := input_args)
+  document\bson\mongo_c_driver\bson_strdupv_printf(input_format input_args)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4907,10 +5035,10 @@ Creation, copying and destruction determine ownership of a document and its memo
 
 - [`document\bson\bson_strerror_r`](../../docs/core_catalog/bindings/document.lm2#L18205)
 
-  **Call shape:**
+  **Call shape [`bson_strerror_r`](../../docs/core_catalog/bindings/document.lm2#L18205):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_strerror_r(err_code := input_err_code; buf := input_buf; buflen := input_buflen)
+  document\bson\mongo_c_driver\bson_strerror_r(input_err_code input_buf input_buflen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4921,10 +5049,10 @@ Creation, copying and destruction determine ownership of a document and its memo
 
 - [`document\bson\bson_strfreev`](../../docs/core_catalog/bindings/document.lm2#L20210)
 
-  **Call shape:**
+  **Call shape [`bson_strfreev`](../../docs/core_catalog/bindings/document.lm2#L20210):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_strfreev(strv := input_strv)
+  document\bson\mongo_c_driver\bson_strfreev(input_strv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4935,10 +5063,10 @@ Creation, copying and destruction determine ownership of a document and its memo
 
 - [`document\bson\bson_strncpy`](../../docs/core_catalog/bindings/document.lm2#L19829)
 
-  **Call shape:**
+  **Call shape [`bson_strncpy`](../../docs/core_catalog/bindings/document.lm2#L19829):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_strncpy(dst := input_dst; src := input_src; size := input_size)
+  document\bson\mongo_c_driver\bson_strncpy(input_dst input_src input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4949,10 +5077,10 @@ Creation, copying and destruction determine ownership of a document and its memo
 
 - [`document\bson\bson_strndup`](../../docs/core_catalog/bindings/document.lm2#L18053)
 
-  **Call shape:**
+  **Call shape [`bson_strndup`](../../docs/core_catalog/bindings/document.lm2#L18053):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_strndup(str := input_str; n_bytes := input_n_bytes)
+  document\bson\mongo_c_driver\bson_strndup(input_str input_n_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4963,10 +5091,10 @@ Creation, copying and destruction determine ownership of a document and its memo
 
 - [`document\bson\bson_strnlen`](../../docs/core_catalog/bindings/document.lm2#L18031)
 
-  **Call shape:**
+  **Call shape [`bson_strnlen`](../../docs/core_catalog/bindings/document.lm2#L18031):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_strnlen(s := input_s; maxlen := input_maxlen)
+  document\bson\mongo_c_driver\bson_strnlen(input_s input_maxlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4977,24 +5105,24 @@ Creation, copying and destruction determine ownership of a document and its memo
 
 - [`document\bson\bson_uint32_to_string`](../../docs/core_catalog/bindings/document.lm2#L18168)
 
-  **Call shape:**
+  **Call shape [`bson_uint32_to_string`](../../docs/core_catalog/bindings/document.lm2#L18168):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_uint32_to_string(value := input_value; strptr := input_strptr; str := input_str; size := input_size)
+  document\bson\mongo_c_driver\bson_uint32_to_string(input_value input_strptr input_str input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson-keys.h:32](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-keys.h#L32)
+  Source: [bson-keys.h:32](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-keys.h#L32) · [bson-keys.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-keys.c#L113)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_2ca1bf6dc6048906).
 
 - [`document\bson\bson_vsnprintf`](../../docs/core_catalog/bindings/document.lm2#L19845)
 
-  **Call shape:**
+  **Call shape [`bson_vsnprintf`](../../docs/core_catalog/bindings/document.lm2#L19845):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vsnprintf(str := input_str; size := input_size; format := input_format; ap := input_ap)
+  document\bson\mongo_c_driver\bson_vsnprintf(input_str input_size input_format input_ap)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5005,15 +5133,15 @@ Creation, copying and destruction determine ownership of a document and its memo
 
 - [`document\bson\bson_zero_free`](../../docs/core_catalog/bindings/document.lm2#L18263)
 
-  **Call shape:**
+  **Call shape [`bson_zero_free`](../../docs/core_catalog/bindings/document.lm2#L18263):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_zero_free(mem := input_mem; size := input_size)
+  document\bson\mongo_c_driver\bson_zero_free(input_mem input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [memory.h:61](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L61)
+  Source: [memory.h:61](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L61) · [memory.c:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/memory.c#L429)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_2ca7242b6effe33b).
 

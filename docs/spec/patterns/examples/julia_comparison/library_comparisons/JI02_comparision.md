@@ -20,7 +20,7 @@ FxSeqRange:
         throws: FxKernelFailure FxTypeToken SequenceSize SequenceStep
         if: step = 0
             throw: SequenceStep()
-        @: out FxSeqAllocate\make([]int; 0)
+        @: out FxSeqAllocate\make([]int, 0)
         if: step > 0 && start >= stop
             return: out
         if: step < 0 && start <= stop
@@ -40,7 +40,7 @@ FxSeqRange:
         if: wideCount > info\maxLength
             throw: SequenceSize()
         int: count wideCount
-        sys\resize(out; count)
+        sys\resize(out count)
         int: current start
         int: i 0
         while: i < count
@@ -59,13 +59,13 @@ FxSeqSlice:
     return: @
     slice:
         throws: copy(@FxThrows\sequence)
-        int: count FxSeqBounds\count(source; begin; end)
+        int: count FxSeqBounds\count(source begin end)
         @: info FxSeqInfo\get(source)
-        @: out FxSeqAllocate\make(info\arrayType; count)
+        @: out FxSeqAllocate\make(info\arrayType count)
         int: i 0
         while: i < count
-            @: value FxSeqRead\read(source; begin + i)
-            FxKernel\arrayWrite(target := out; index := i; value := value)
+            @: value FxSeqRead\read(source, begin + i)
+            FxKernel\arrayWrite(target := out, index := i, value := value)
             i += 1
         return: out
 
@@ -76,11 +76,11 @@ FxSeqReverse:
         throws: copy(@FxThrows\sequence)
         @: info FxSeqInfo\get(source)
         int: count length(source)
-        @: out FxSeqAllocate\make(info\arrayType; count)
+        @: out FxSeqAllocate\make(info\arrayType count)
         int: i 0
         while: i < count
-            @: value FxSeqRead\read(source; count - 1 - i)
-            FxKernel\arrayWrite(target := out; index := i; value := value)
+            @: value FxSeqRead\read(source, count - 1 - i)
+            FxKernel\arrayWrite(target := out, index := i, value := value)
             i += 1
         return: out
 
@@ -95,24 +95,24 @@ FxSeqCompress:
         int: count length(source)
         if: length(mask) != count
             throw: FxShape()
-        @: flags FxSeqAllocate\make([]int; count)
+        @: flags FxSeqAllocate\make([]int, count)
         int: accepted 0
         int: i 0
         # Validate every mask value before constructing the selected result.
         while: i < count
-            @: value FxSeqRead\read(mask; i)
+            @: value FxSeqRead\read(mask i)
             int: flag FxSeqInteger\read(value)
             flags[i] := flag
             if: flag != 0
                 accepted += 1
             i += 1
-        @: out FxSeqAllocate\make(info\arrayType; accepted)
+        @: out FxSeqAllocate\make(info\arrayType accepted)
         int: written 0
         i := 0
         while: i < count
             if: flags[i] != 0
-                @: value FxSeqRead\read(source; i)
-                FxKernel\arrayWrite(target := out; index := written; value := value)
+                @: value FxSeqRead\read(source i)
+                FxKernel\arrayWrite(target := out, index := written, value := value)
                 written += 1
             i += 1
         return: out
@@ -131,7 +131,7 @@ FxSeqConcat:
         # Inspect all parts, including empty dense parts. Comparison uses
         # canonical full element TypeRef references from the common type resolver.
         while: i < count
-            @: part FxSeqRead\read(parts; i)
+            @: part FxSeqRead\read(parts i)
             @: info FxSeqInfo\get(part)
             if: i = 0
                 arrayType := info\arrayType
@@ -141,24 +141,24 @@ FxSeqConcat:
             i += 1
         if: count = 0 || allDense = 0
             arrayType := []@
-        @: out FxSeqAllocate\make(arrayType; 0)
+        @: out FxSeqAllocate\make(arrayType 0)
         @: outInfo FxSeqInfo\get(out)
         int: total 0
         i := 0
         while: i < count
-            @: part FxSeqRead\read(parts; i)
-            total := FxSeqSize\sum(total; length(part); outInfo\maxLength)
+            @: part FxSeqRead\read(parts i)
+            total := FxSeqSize\sum(total, length(part), outInfo\maxLength)
             i += 1
-        sys\resize(out; total)
+        sys\resize(out total)
         int: at 0
         i := 0
         while: i < count
-            @: part FxSeqRead\read(parts; i)
+            @: part FxSeqRead\read(parts i)
             int: partSize length(part)
             int: j 0
             while: j < partSize
-                @: value FxSeqRead\read(part; j)
-                FxKernel\arrayWrite(target := out; index := at; value := value)
+                @: value FxSeqRead\read(part j)
+                FxKernel\arrayWrite(target := out, index := at, value := value)
                 at += 1
                 j += 1
             i += 1
@@ -171,29 +171,29 @@ FxTranspose:
         throws: FxKernelFailure FxShape FxTypeToken ReceiverIndex SequenceSize
         FxSeqInfo\get(rows)
         int: height length(rows)
-        @: result FxSeqAllocate\make([]@; 0)
+        @: result FxSeqAllocate\make([]@, 0)
         if: height = 0
             return: result
-        @: first FxSeqRead\read(rows; 0)
+        @: first FxSeqRead\read(rows 0)
         FxSeqInfo\get(first)
         int: width length(first)
         int: i 0
         while: i < height
-            @: row FxSeqRead\read(rows; i)
+            @: row FxSeqRead\read(rows i)
             FxSeqInfo\get(row)
             if: length(row) != width
                 throw: FxShape()
             i += 1
         @: resultInfo FxSeqInfo\get(result)
-        FxSeqSize\sum(0; width; resultInfo\maxLength)
-        sys\resize(result; width)
+        FxSeqSize\sum(0 width resultInfo\maxLength)
+        sys\resize(result width)
         int: j 0
         while: j < width
-            @: column FxSeqAllocate\make([]@; height)
+            @: column FxSeqAllocate\make([]@, height)
             i := 0
             while: i < height
-                @: row FxSeqRead\read(rows; i)
-                column[i] := FxSeqRead\read(row; j)
+                @: row FxSeqRead\read(rows i)
+                column[i] := FxSeqRead\read(row j)
                 i += 1
             result[j] := column
             j += 1
@@ -324,7 +324,7 @@ end
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 3645 | 5927 | 182 |
+| LMX | 3624 | 5906 | 182 |
 | Julia | <span style="color:#176233"><u>2529</u></span> | 3417 | 114 |
 
 Общие зависимости считаются один раз; отдельные style-копии библиотечных тел не создаются. Runtime execution: NOT_RUN.

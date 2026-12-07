@@ -52,15 +52,15 @@ adapter:
     int: right
     return: int
     subtract:
-        return: legacy\subtract(right; left)
+        return: legacy\subtract(right left)
     demo:
-        return: subtract(8; 3)
+        return: subtract(8 3)
 ```
 External invocation: `adapter\demo()`. It is excluded from the measurement.
 
-The two DATA scopes describe two different input orders. subtract(8;3) in adapter receives left=8,right=3. The call legacy\subtract(right;left) sends 3 to the first legacy input, right, and 8 to the second, left. The result is 8 − 3 = 5. The result and argument declarations are used by the group's methods, including demo. A separate signature description, import, and an additional Demo are unnecessary. Without adaptation, a direct legacy\subtract(8;3) would produce 3 − 8 = −5.
+The two DATA scopes describe two different input orders. subtract(8 3) in adapter receives left=8,right=3. The call legacy\subtract(right left) sends 3 to the first legacy input, right, and 8 to the second, left. The result is 8 − 3 = 5. The result and argument declarations are used by the group's methods, including demo. A separate signature description, import, and an additional Demo are unnecessary. Without adaptation, a direct legacy\subtract(8 3) would produce 3 − 8 = −5.
 
-adapter.subtract receives left = 8 and right = 3, then passes the values to legacy in reverse order: right = 3, left = 8. The result is 5. A direct legacy.subtract(8; 3) would produce −5.
+adapter.subtract receives left = 8 and right = 3, then passes the values to legacy in reverse order: right = 3, left = 8. The result is 5. A direct legacy.subtract(8 3) would produce −5.
 
 ## 2. Python
 

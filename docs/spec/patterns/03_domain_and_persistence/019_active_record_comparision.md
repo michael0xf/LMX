@@ -24,7 +24,7 @@ Account:
             throw: Funds()
         node\cents -= amount
     save:
-        node\db\upsert(node\id; node\cents)
+        node\db\upsert(node\id node\cents)
 ```
 
 Состояние обновляется через node\cents. db — явно заданный порт upsert(id,cents). Debit и Save принадлежат одному фактическому DATA.
@@ -79,7 +79,7 @@ Active Record соединяет правила списания и сохран
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 159 | 12 |
+| LMX | 158 | 12 |
 | Python | 229 | 8 |
 | C# | 300 | 10 |
 

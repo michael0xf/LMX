@@ -1,6 +1,6 @@
 # 099. General partial-application implementation
 
-Общая реализация partial(F;prefix): произвольная смешанная сигнатура, 0≤k≤N, точный остаточный контракт и исходный return.
+Общая реализация partial(F prefix): произвольная смешанная сигнатура, 0≤k≤N, точный остаточный контракт и исходный return.
 
 ## Общий сценарий
 
@@ -25,12 +25,12 @@ FxPartial:
         int: k length(prefix)
         if: k > n
             throw: FxArity()
-        @: captured FxCapturePrefix\capture(info\inputTypes; prefix)
-        @: remaining FxSlice\slice(info\inputTypes; k; n - k)
-        @: contract FxSignatures\make(remaining; info\resultType)
-        @: policy FxPrefixPolicy\make(target; captured)
+        @: captured FxCapturePrefix\capture(info\inputTypes prefix)
+        @: remaining FxSlice\slice(info\inputTypes, k, n - k)
+        @: contract FxSignatures\make(remaining info\resultType)
+        @: policy FxPrefixPolicy\make(target captured)
         @: emptyPayload ()
-        return: FxWrap\make(contract; @FxForwardEngine\run; emptyPayload; info\throws; policy)
+        return: FxWrap\make(contract, @FxForwardEngine\run, emptyPayload, info\throws, policy)
 ```
 
 [Исходник](examples/lmx/099_integer_partial_application_implementation.lm3)
@@ -89,7 +89,7 @@ object Partial {
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — общая реализация | 500 | 18 |
+| LMX — общая реализация | 497 | 18 |
 | Haskell | 699 | 17 |
 | Scala | <span style="color:#176233"><u>263</u></span> | 7 |
 
@@ -105,7 +105,7 @@ object Partial {
 
 ## English explanation
 
-General partial(F;prefix): an arbitrary heterogeneous signature, 0≤k≤N, exact residual contract and original return.
+General partial(F prefix): an arbitrary heterogeneous signature, 0≤k≤N, exact residual contract and original return.
 
 **Scenario.** Implement arbitrary typed prefix binding with no int-only values or fixed binary arity. Capture k of N inputs in order and return an ordinary callable for N-k inputs without calling the target. Haskell Args/Callable and Scala Tuple/Callable encode input vectors explicitly; LMX reflects existing callable DATA and preserves its richer defaults/binding contract.
 

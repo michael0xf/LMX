@@ -12,7 +12,7 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 3405 | 5079 | 137 |
+| LMX | 3380 | 5054 | 137 |
 | Perl | <span style="color:#176233"><u>1168</u></span> | 1532 | 50 |
 
 ## LMX
@@ -30,10 +30,10 @@ FxSeqIndices:
         FxSeqInfo\get(indices)
         int: total length(source)
         int: count length(indices)
-        @: checked FxSeqAllocate\make([]int; count)
+        @: checked FxSeqAllocate\make([]int, count)
         int: i 0
         while: i < count
-            @: value FxSeqRead\read(indices; i)
+            @: value FxSeqRead\read(indices i)
             int: at \value
             if: at < 0 || at >= total
                 throw: ReceiverIndex()
@@ -49,11 +49,11 @@ FxSeqSelection:
         throws: copy(@FxThrows\sequence)
         @: info FxSeqInfo\get(source)
         int: count length(positions)
-        @: out FxSeqAllocate\make(info\arrayType; count)
+        @: out FxSeqAllocate\make(info\arrayType count)
         int: i 0
         while: i < count
-            @: value FxSeqRead\read(source; positions[i])
-            FxKernel\arrayWrite(target := out; index := i; value := value)
+            @: value FxSeqRead\read(source, positions[i])
+            FxKernel\arrayWrite(target := out, index := i, value := value)
             i += 1
         return: out
 
@@ -63,8 +63,8 @@ FxSeqSelect:
     return: @
     select:
         throws: copy(@FxThrows\sequence)
-        @: positions FxSeqIndices\check(source; indices)
-        return: FxSeqSelection\copySelected(source; positions)
+        @: positions FxSeqIndices\check(source indices)
+        return: FxSeqSelection\copySelected(source positions)
 
 FxSeqSlice:
     @: source
@@ -73,13 +73,13 @@ FxSeqSlice:
     return: @
     slice:
         throws: copy(@FxThrows\sequence)
-        int: count FxSeqBounds\count(source; begin; end)
+        int: count FxSeqBounds\count(source begin end)
         @: info FxSeqInfo\get(source)
-        @: out FxSeqAllocate\make(info\arrayType; count)
+        @: out FxSeqAllocate\make(info\arrayType count)
         int: i 0
         while: i < count
-            @: value FxSeqRead\read(source; begin + i)
-            FxKernel\arrayWrite(target := out; index := i; value := value)
+            @: value FxSeqRead\read(source, begin + i)
+            FxKernel\arrayWrite(target := out, index := i, value := value)
             i += 1
         return: out
 
@@ -93,37 +93,37 @@ FxSeqReplaceRange:
         throws: copy(@FxThrows\mutation)
         @: info FxSeqInfo\get(target)
         FxSeqInfo\get(values)
-        int: removed FxSeqBounds\count(target; begin; end)
+        int: removed FxSeqBounds\count(target begin end)
         int: oldSize length(target)
         int: added length(values)
         int: retained oldSize - removed
-        int: newSize FxSeqSize\sum(retained; added; info\maxLength)
-        @: stage FxSeqAllocate\make(info\arrayType; added)
+        int: newSize FxSeqSize\sum(retained added info\maxLength)
+        @: stage FxSeqAllocate\make(info\arrayType added)
         int: i 0
         # This conservative overlap-safe path buffers only the inserted range.
         # Dense preparation keeps dense T storage; []@ keeps direct references.
         # No hidden user converter or initializer is called by arrayAdmit.
         # Full ordinary admission belongs here, never in the commit loop.
         while: i < added
-            @: sourceValue FxSeqRead\read(values; i)
-            @: ready FxSeqAdmit\admit(target; sourceValue)
-            FxKernel\arrayWrite(target := stage; index := i; value := ready)
+            @: sourceValue FxSeqRead\read(values i)
+            @: ready FxSeqAdmit\admit(target sourceValue)
+            FxKernel\arrayWrite(target := stage, index := i, value := ready)
             i += 1
         # Equal-size replacement needs no capacity operation, including for a
         # fixed Array. A size-changing fixed target rejects reserve before any
         # target write. Dynamic reserve retains the same descriptor.
         # Resource failure is ordinary; this is not a general transaction.
         if: newSize != oldSize
-            sys\reserve(target; newSize)
+            sys\reserve(target newSize)
         if: newSize > oldSize
             int: shift newSize - oldSize
-            sys\resize(target; newSize)
+            sys\resize(target newSize)
             i := oldSize
             # Move the tail backwards before inserting, like a typed memmove.
             while: i > end
                 i -= 1
-                @: value FxSeqRead\read(target; i)
-                FxKernel\arrayWrite(target := target; index := i + shift; value := value)
+                @: value FxSeqRead\read(target i)
+                FxKernel\arrayWrite(target := target, index := i + shift, value := value)
         ---
         else:
             int: destination begin + added
@@ -131,17 +131,17 @@ FxSeqReplaceRange:
             # For shrink/equal length the forward order does not overwrite a
             # source tail element that has not yet been read.
             while: i < oldSize
-                @: value FxSeqRead\read(target; i)
-                FxKernel\arrayWrite(target := target; index := destination; value := value)
+                @: value FxSeqRead\read(target i)
+                FxKernel\arrayWrite(target := target, index := destination, value := value)
                 destination += 1
                 i += 1
             if: newSize < oldSize
-                sys\resize(target; newSize)
+                sys\resize(target newSize)
         ---
         i := 0
         while: i < added
-            @: value FxSeqRead\read(stage; i)
-            FxKernel\arrayWrite(target := target; index := begin + i; value := value)
+            @: value FxSeqRead\read(stage i)
+            FxKernel\arrayWrite(target := target, index := begin + i, value := value)
             i += 1
         return: target
 
@@ -156,11 +156,11 @@ FxSeqSplice:
         # Snapshot the removed range before reserve, resize, or any target
         # write. Slice preserves the complete physical element profile and
         # copies outer slots only: referenced targets remain shared.
-        @: removed FxSeqSlice\slice(target; begin; end)
+        @: removed FxSeqSlice\slice(target begin end)
         # The common replacement path prepares all inserted values before
         # commit, including values = target and other overlapping sources.
         # Failure during preparation leaves target's contents unchanged.
-        FxSeqReplaceRange\replaceRange(target; begin; end; values)
+        FxSeqReplaceRange\replaceRange(target begin end values)
         return: removed
 ```
 

@@ -24,7 +24,7 @@ Front:
             return: 200
         return: 404
     demo:
-        return: handle(1; 1)
+        return: handle(1 1)
 ```
 
 Call Front\demo(). This is the receiving core of the HTTP profile: the provider decodes application/lmx into a Message, normalizes endpoint/route, and performs admission before calling handle. The numbers are results of the selected test response-mapping.
@@ -79,7 +79,7 @@ Positional arguments can be written as named arguments, and a Boolean return can
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 120 | 12 |
+| LMX | 119 | 12 |
 | TypeScript | 147 | 6 |
 | C# | 153 | 8 |
 

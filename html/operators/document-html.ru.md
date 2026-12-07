@@ -10,8 +10,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| Hubbub | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libhubbub.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L56743) | Пошаговая токенизация и построение HTML-дерева с настройками парсера и синхронными обработчиками. |
-| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L56861) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
+| Hubbub | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libhubbub.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L56747) | Пошаговая токенизация и построение HTML-дерева с настройками парсера и синхронными обработчиками. |
+| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L56865) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
 
 ## Содержание
 
@@ -32,16 +32,16 @@ HTML разбирают целиком или порциями через кон
 | `filename`, `size`, `enc`, `options`, `buffer`, `chunk`, `encoding` | Файл/URI, дескриптор или порция исходных байтов с длиной. Encoding задаёт кодировку, options — режим разбора; terminate завершает push-поток. |
 | `sax`, `user_data`, `userData` | SAX и I/O-обработчики с пользовательским состоянием. Err/warn/serror получают диагностику; ioread/ioclose обслуживают открытый источник. |
 
-- [`document\html\htmlCreateFileParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L56873)
+- [`document\html\htmlCreateFileParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L56877)
 
   Создайте context синтаксического анализатора для чтения из файла.
 
   **Результат:** новый context синтаксического анализатора или NULL, если memory allocation не удалось.
 
-  **Форма вызова:**
+  **Форма вызова [`htmlCreateFileParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L56877):**
 
   ```lm2
-  document\html\libxml2\htmlCreateFileParserCtxt(filename := input_filename; encoding := input_encoding)
+  document\html\libxml2\htmlCreateFileParserCtxt(input_filename input_encoding)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -50,16 +50,16 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8393bec132e885e2).
 
-- [`document\html\htmlCreateMemoryParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L57024)
+- [`document\html\htmlCreateMemoryParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L57028)
 
   Создайте context синтаксического анализатора для документа HTML, находящегося в memory. input buffer не должен содержать null terminator.
 
   **Результат:** новый context parser или NULL
 
-  **Форма вызова:**
+  **Форма вызова [`htmlCreateMemoryParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L57028):**
 
   ```lm2
-  document\html\libxml2\htmlCreateMemoryParserCtxt(buffer := input_buffer; size := input_size)
+  document\html\libxml2\htmlCreateMemoryParserCtxt(input_buffer input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -68,16 +68,16 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5c226153d6de3468).
 
-- [`document\html\htmlCreatePushParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L57403)
+- [`document\html\htmlCreatePushParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L57407)
 
   Интерфейсы для режима Push.
 
   **Результат:** новый context синтаксического анализатора или NULL, если memory allocation не удалось.
 
-  **Форма вызова:**
+  **Форма вызова [`htmlCreatePushParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L57407):**
 
   ```lm2
-  document\html\libxml2\htmlCreatePushParserCtxt(sax := input_sax; user_data := input_user_data; chunk := input_chunk; size := input_size; filename := input_filename; enc := input_enc)
+  document\html\libxml2\htmlCreatePushParserCtxt(input_sax input_user_data input_chunk input_size input_filename input_enc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -86,14 +86,14 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d8af7ab2f6a3d1dd).
 
-- [`document\html\htmlCtxtReset`](../../docs/core_catalog/bindings/document.lm2#L57740)
+- [`document\html\htmlCtxtReset`](../../docs/core_catalog/bindings/document.lm2#L57744)
 
   Сбросить context parser
 
-  **Форма вызова:**
+  **Форма вызова [`htmlCtxtReset`](../../docs/core_catalog/bindings/document.lm2#L57744):**
 
   ```lm2
-  document\html\libxml2\htmlCtxtReset(ctxt := input_ctxt)
+  document\html\libxml2\htmlCtxtReset(input_ctxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -102,16 +102,16 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b9a749a3cfdd86f8).
 
-- [`document\html\htmlCtxtSetOptions`](../../docs/core_catalog/bindings/document.lm2#L57359)
+- [`document\html\htmlCtxtSetOptions`](../../docs/core_catalog/bindings/document.lm2#L57363)
 
   Применяет параметры к context синтаксического анализатора. Неустановленные параметры удаляются.
 
   **Результат:** 0 в случае успеха, набор неизвестных или нереализованных опций в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`htmlCtxtSetOptions`](../../docs/core_catalog/bindings/document.lm2#L57363):**
 
   ```lm2
-  document\html\libxml2\htmlCtxtSetOptions(ctxt := input_ctxt; options := input_options)
+  document\html\libxml2\htmlCtxtSetOptions(input_ctxt input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -120,16 +120,16 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_54666ed822a6148a).
 
-- [`document\html\htmlCtxtUseOptions`](../../docs/core_catalog/bindings/document.lm2#L57367)
+- [`document\html\htmlCtxtUseOptions`](../../docs/core_catalog/bindings/document.lm2#L57371)
 
   Применяет параметры к context синтаксического анализатора. Следующие параметры никогда не сбрасываются и могут быть только включены:
 
   **Результат:** 0 в случае успеха, набор неизвестных или нереализованных опций в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`htmlCtxtUseOptions`](../../docs/core_catalog/bindings/document.lm2#L57371):**
 
   ```lm2
-  document\html\libxml2\htmlCtxtUseOptions(ctxt := input_ctxt; options := input_options)
+  document\html\libxml2\htmlCtxtUseOptions(input_ctxt input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -138,14 +138,14 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fc747a640127d44a).
 
-- [`document\html\htmlFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L57746)
+- [`document\html\htmlFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L57750)
 
   Освободите всю memory, используемую context анализатора. Однако проанализированный документ в `ctxt->myDoc` не освобождается.
 
-  **Форма вызова:**
+  **Форма вызова [`htmlFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L57750):**
 
   ```lm2
-  document\html\libxml2\htmlFreeParserCtxt(ctxt := input_ctxt)
+  document\html\libxml2\htmlFreeParserCtxt(input_ctxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -154,13 +154,13 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9ad7ae0db4d717ae).
 
-- [`document\html\htmlNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L57699)
+- [`document\html\htmlNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L57703)
 
   Выделите и инициализируйте новый context анализатора HTML.
 
   **Результат:** htmlParserCtxt или NULL в случае ошибки распределения
 
-  **Форма вызова:**
+  **Форма вызова [`htmlNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L57703):**
 
   ```lm2
   document\html\libxml2\htmlNewParserCtxt()
@@ -172,16 +172,16 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9d8fb9ada012a8a9).
 
-- [`document\html\htmlNewSAXParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L57135)
+- [`document\html\htmlNewSAXParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L57139)
 
   Выделите и инициализируйте новый context анализатора HTML SAX . Если `userData` — NULL, context анализатора будет передан как пользовательские данные.
 
   **Результат:** htmlParserCtxt или NULL в случае ошибки распределения
 
-  **Форма вызова:**
+  **Форма вызова [`htmlNewSAXParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L57139):**
 
   ```lm2
-  document\html\libxml2\htmlNewSAXParserCtxt(sax := input_sax; userData := input_userData)
+  document\html\libxml2\htmlNewSAXParserCtxt(input_sax input_userData)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -190,16 +190,16 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_59fef8f394eab9e5).
 
-- [`document\html\hubbub_parser_create`](../../docs/core_catalog/bindings/document.lm2#L56770)
+- [`document\html\hubbub_parser_create`](../../docs/core_catalog/bindings/document.lm2#L56774)
 
   Создать анализатор шума
 
   **Результат:** HUBBUB_OK в случае успеха, HUBBUB_BADPARM в случае неверных parameter, HUBBUB_NOMEM в случае нехватки memory, HUBBUB_BADENCODING, если `enc` не поддерживается.
 
-  **Форма вызова:**
+  **Форма вызова [`hubbub_parser_create`](../../docs/core_catalog/bindings/document.lm2#L56774):**
 
   ```lm2
-  document\html\libhubbub\hubbub_parser_create(enc := input_enc; fix_enc := input_fix_enc; parser := input_parser)
+  document\html\libhubbub\hubbub_parser_create(input_enc input_fix_enc input_parser)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -208,16 +208,16 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.ru.md#method-capi_86a323297ca71ae4).
 
-- [`document\html\hubbub_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L56844)
+- [`document\html\hubbub_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L56848)
 
   Уничтожить parser гомона
 
   **Результат:** HUBBUB_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`hubbub_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L56848):**
 
   ```lm2
-  document\html\libhubbub\hubbub_parser_destroy(parser := input_parser)
+  document\html\libhubbub\hubbub_parser_destroy(input_parser)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -226,16 +226,16 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.ru.md#method-capi_8d1840bcbefef2a3).
 
-- [`document\html\hubbub_parser_read_charset`](../../docs/core_catalog/bindings/document.lm2#L56825)
+- [`document\html\hubbub_parser_read_charset`](../../docs/core_catalog/bindings/document.lm2#L56829)
 
   Прочитать кодировку документа
 
   **Результат:** pointer на имя набора символов (постоянный; не освобождать) или NULL, если неизвестно.
 
-  **Форма вызова:**
+  **Форма вызова [`hubbub_parser_read_charset`](../../docs/core_catalog/bindings/document.lm2#L56829):**
 
   ```lm2
-  document\html\libhubbub\hubbub_parser_read_charset(parser := input_parser; source := input_source)
+  document\html\libhubbub\hubbub_parser_read_charset(input_parser input_source)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -244,16 +244,16 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.ru.md#method-capi_e2784a553a9c62f1).
 
-- [`document\html\hubbub_parser_setopt`](../../docs/core_catalog/bindings/document.lm2#L56786)
+- [`document\html\hubbub_parser_setopt`](../../docs/core_catalog/bindings/document.lm2#L56790)
 
   Настройка parser хаба
 
   **Результат:** HUBBUB_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`hubbub_parser_setopt`](../../docs/core_catalog/bindings/document.lm2#L56790):**
 
   ```lm2
-  document\html\libhubbub\hubbub_parser_setopt(parser := input_parser; type := input_type; params := input_params)
+  document\html\libhubbub\hubbub_parser_setopt(input_parser input_type input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -270,16 +270,16 @@ HTML разбирают целиком или порциями через кон
 | `encoding`, `options`, `URL`, `filename`, `size`, `fd`, `buffer`, `len` | Файл/URI, дескриптор или порция исходных байтов с длиной. Encoding задаёт кодировку, options — режим разбора; terminate завершает push-поток. |
 | `sax`, `ioread`, `ioclose`, `ioctx`, `userData` | SAX и I/O-обработчики с пользовательским состоянием. Err/warn/serror получают диагностику; ioread/ioclose обслуживают открытый источник. |
 
-- [`document\html\htmlCtxtParseDocument`](../../docs/core_catalog/bindings/document.lm2#L57381)
+- [`document\html\htmlCtxtParseDocument`](../../docs/core_catalog/bindings/document.lm2#L57385)
 
   Разберите документ HTML и верните результирующее дерево документа.
 
   **Результат:** результирующее дерево документов или NULL
 
-  **Форма вызова:**
+  **Форма вызова [`htmlCtxtParseDocument`](../../docs/core_catalog/bindings/document.lm2#L57385):**
 
   ```lm2
-  document\html\libxml2\htmlCtxtParseDocument(ctxt := input_ctxt; input := input_input)
+  document\html\libxml2\htmlCtxtParseDocument(input_ctxt input_input)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -288,16 +288,16 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_11f1ae941b26a5e2).
 
-- [`document\html\htmlCtxtReadDoc`](../../docs/core_catalog/bindings/document.lm2#L57612)
+- [`document\html\htmlCtxtReadDoc`](../../docs/core_catalog/bindings/document.lm2#L57616)
 
   Разберите документ HTML в memory и постройте дерево.
 
   **Результат:** Полученное дерево документа.
 
-  **Форма вызова:**
+  **Форма вызова [`htmlCtxtReadDoc`](../../docs/core_catalog/bindings/document.lm2#L57616):**
 
   ```lm2
-  document\html\libxml2\htmlCtxtReadDoc(ctxt := input_ctxt; cur := input_cur; URL := input_URL; encoding := input_encoding; options := input_options)
+  document\html\libxml2\htmlCtxtReadDoc(input_ctxt input_cur input_URL input_encoding input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -306,16 +306,16 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ed04e8707b462b55).
 
-- [`document\html\htmlCtxtReadFd`](../../docs/core_catalog/bindings/document.lm2#L57674)
+- [`document\html\htmlCtxtReadFd`](../../docs/core_catalog/bindings/document.lm2#L57678)
 
   Проанализируйте HTML из file descriptor и постройте дерево.
 
   **Результат:** Полученное дерево документа.
 
-  **Форма вызова:**
+  **Форма вызова [`htmlCtxtReadFd`](../../docs/core_catalog/bindings/document.lm2#L57678):**
 
   ```lm2
-  document\html\libxml2\htmlCtxtReadFd(ctxt := input_ctxt; fd := input_fd; URL := input_URL; encoding := input_encoding; options := input_options)
+  document\html\libxml2\htmlCtxtReadFd(input_ctxt input_fd input_URL input_encoding input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -324,16 +324,16 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bb909daa38e0818c).
 
-- [`document\html\htmlCtxtReadFile`](../../docs/core_catalog/bindings/document.lm2#L57630)
+- [`document\html\htmlCtxtReadFile`](../../docs/core_catalog/bindings/document.lm2#L57634)
 
   Анализируйте файл HTML из файловой системы, сети или пользовательского loader ресурсов.
 
   **Результат:** Полученное дерево документа.
 
-  **Форма вызова:**
+  **Форма вызова [`htmlCtxtReadFile`](../../docs/core_catalog/bindings/document.lm2#L57634):**
 
   ```lm2
-  document\html\libxml2\htmlCtxtReadFile(ctxt := input_ctxt; filename := input_filename; encoding := input_encoding; options := input_options)
+  document\html\libxml2\htmlCtxtReadFile(input_ctxt input_filename input_encoding input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -342,16 +342,16 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1b903145c34b1de2).
 
-- [`document\html\htmlCtxtReadIO`](../../docs/core_catalog/bindings/document.lm2#L57654)
+- [`document\html\htmlCtxtReadIO`](../../docs/core_catalog/bindings/document.lm2#L57658)
 
   Разберите документ HTML на основе function ввода-вывода, исходного кода и постройте дерево.
 
   **Результат:** Полученное дерево документа.
 
-  **Форма вызова:**
+  **Форма вызова [`htmlCtxtReadIO`](../../docs/core_catalog/bindings/document.lm2#L57658):**
 
   ```lm2
-  document\html\libxml2\htmlCtxtReadIO(ctxt := input_ctxt; ioread := input_ioread; ioclose := input_ioclose; ioctx := input_ioctx; URL := input_URL; encoding := input_encoding; options := input_options)
+  document\html\libxml2\htmlCtxtReadIO(input_ctxt input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -360,16 +360,16 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_31f4aada4be6f0d2).
 
-- [`document\html\htmlCtxtReadMemory`](../../docs/core_catalog/bindings/document.lm2#L57592)
+- [`document\html\htmlCtxtReadMemory`](../../docs/core_catalog/bindings/document.lm2#L57596)
 
   Разберите документ HTML в memory и постройте дерево. input buffer не должен содержать null terminator.
 
   **Результат:** Полученное дерево документа.
 
-  **Форма вызова:**
+  **Форма вызова [`htmlCtxtReadMemory`](../../docs/core_catalog/bindings/document.lm2#L57596):**
 
   ```lm2
-  document\html\libxml2\htmlCtxtReadMemory(ctxt := input_ctxt; buffer := input_buffer; size := input_size; URL := input_URL; encoding := input_encoding; options := input_options)
+  document\html\libxml2\htmlCtxtReadMemory(input_ctxt input_buffer input_size input_URL input_encoding input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -378,16 +378,16 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e8940987c859ecda).
 
-- [`document\html\htmlParseChunk`](../../docs/core_catalog/bindings/document.lm2#L57333)
+- [`document\html\htmlParseChunk`](../../docs/core_catalog/bindings/document.lm2#L57337)
 
   Разобрать фрагмент memory в режиме push-parser.
 
   **Результат:** код xmlParserErrors (0 в случае успеха).
 
-  **Форма вызова:**
+  **Форма вызова [`htmlParseChunk`](../../docs/core_catalog/bindings/document.lm2#L57337):**
 
   ```lm2
-  document\html\libxml2\htmlParseChunk(ctxt := input_ctxt; chunk := input_chunk; size := input_size; terminate := input_terminate)
+  document\html\libxml2\htmlParseChunk(input_ctxt input_chunk input_size input_terminate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -396,16 +396,16 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_672df058f269aa56).
 
-- [`document\html\htmlParseDoc`](../../docs/core_catalog/bindings/document.lm2#L57149)
+- [`document\html\htmlParseDoc`](../../docs/core_catalog/bindings/document.lm2#L57153)
 
   Разберите документ HTML в memory и постройте дерево.
 
   **Результат:** Полученное дерево документа.
 
-  **Форма вызова:**
+  **Форма вызова [`htmlParseDoc`](../../docs/core_catalog/bindings/document.lm2#L57153):**
 
   ```lm2
-  document\html\libxml2\htmlParseDoc(cur := input_cur; encoding := input_encoding)
+  document\html\libxml2\htmlParseDoc(input_cur input_encoding)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -414,16 +414,16 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_81286061657f6dc4).
 
-- [`document\html\htmlParseDocument`](../../docs/core_catalog/bindings/document.lm2#L57731)
+- [`document\html\htmlParseDocument`](../../docs/core_catalog/bindings/document.lm2#L57735)
 
   Разберите документ HTML и вызовите обработчики SAX. Это полезно, если вас интересуют только пользовательские callback SAX. Если вам нужно дерево документов, используйте #htmlCtxtParseDocument.
 
   **Результат:** 0, -1  в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`htmlParseDocument`](../../docs/core_catalog/bindings/document.lm2#L57735):**
 
   ```lm2
-  document\html\libxml2\htmlParseDocument(ctxt := input_ctxt)
+  document\html\libxml2\htmlParseDocument(input_ctxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -432,14 +432,14 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ad5b75884791da72).
 
-- [`document\html\htmlParseElement`](../../docs/core_catalog/bindings/document.lm2#L57719)
+- [`document\html\htmlParseElement`](../../docs/core_catalog/bindings/document.lm2#L57723)
 
   Это сохранено для совместимости с предыдущими версиями кода.
 
-  **Форма вызова:**
+  **Форма вызова [`htmlParseElement`](../../docs/core_catalog/bindings/document.lm2#L57723):**
 
   ```lm2
-  document\html\libxml2\htmlParseElement(ctxt := input_ctxt)
+  document\html\libxml2\htmlParseElement(input_ctxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -448,16 +448,16 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1dd78901faf0e1aa).
 
-- [`document\html\htmlParseFile`](../../docs/core_catalog/bindings/document.lm2#L56886)
+- [`document\html\htmlParseFile`](../../docs/core_catalog/bindings/document.lm2#L56890)
 
   Разберите файл HTML и постройте дерево.
 
   **Результат:** Полученное дерево документа.
 
-  **Форма вызова:**
+  **Форма вызова [`htmlParseFile`](../../docs/core_catalog/bindings/document.lm2#L56890):**
 
   ```lm2
-  document\html\libxml2\htmlParseFile(filename := input_filename; encoding := input_encoding)
+  document\html\libxml2\htmlParseFile(input_filename input_encoding)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -466,16 +466,16 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_63fb2f2c9da20a24).
 
-- [`document\html\htmlReadDoc`](../../docs/core_catalog/bindings/document.lm2#L57186)
+- [`document\html\htmlReadDoc`](../../docs/core_catalog/bindings/document.lm2#L57190)
 
   Удобная function для анализа документа HTML из string с нулевым завершением.
 
   **Результат:** полученное дерево документов.
 
-  **Форма вызова:**
+  **Форма вызова [`htmlReadDoc`](../../docs/core_catalog/bindings/document.lm2#L57190):**
 
   ```lm2
-  document\html\libxml2\htmlReadDoc(cur := input_cur; URL := input_URL; encoding := input_encoding; options := input_options)
+  document\html\libxml2\htmlReadDoc(input_cur input_URL input_encoding input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -484,16 +484,16 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_87eccb35e77d2c9f).
 
-- [`document\html\htmlReadFd`](../../docs/core_catalog/bindings/document.lm2#L57268)
+- [`document\html\htmlReadFd`](../../docs/core_catalog/bindings/document.lm2#L57272)
 
   Удобная function для анализа документа HTML по file descriptor.
 
   **Результат:** Полученное дерево документа.
 
-  **Форма вызова:**
+  **Форма вызова [`htmlReadFd`](../../docs/core_catalog/bindings/document.lm2#L57272):**
 
   ```lm2
-  document\html\libxml2\htmlReadFd(fd := input_fd; URL := input_URL; encoding := input_encoding; options := input_options)
+  document\html\libxml2\htmlReadFd(input_fd input_URL input_encoding input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -502,16 +502,16 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c3bd21c478838235).
 
-- [`document\html\htmlReadFile`](../../docs/core_catalog/bindings/document.lm2#L57009)
+- [`document\html\htmlReadFile`](../../docs/core_catalog/bindings/document.lm2#L57013)
 
   Удобная function для анализа файла HTML из файловой системы, сети или глобального loader ресурсов, определяемых пользователем.
 
   **Результат:** полученное дерево документов.
 
-  **Форма вызова:**
+  **Форма вызова [`htmlReadFile`](../../docs/core_catalog/bindings/document.lm2#L57013):**
 
   ```lm2
-  document\html\libxml2\htmlReadFile(URL := input_URL; encoding := input_encoding; options := input_options)
+  document\html\libxml2\htmlReadFile(input_URL input_encoding input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -520,16 +520,16 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_34acf63c3ecc1941).
 
-- [`document\html\htmlReadIO`](../../docs/core_catalog/bindings/document.lm2#L57250)
+- [`document\html\htmlReadIO`](../../docs/core_catalog/bindings/document.lm2#L57254)
 
   Удобная function для анализа документа HTML на основе function ввода-вывода и context.
 
   **Результат:** Полученное дерево документа.
 
-  **Форма вызова:**
+  **Форма вызова [`htmlReadIO`](../../docs/core_catalog/bindings/document.lm2#L57254):**
 
   ```lm2
-  document\html\libxml2\htmlReadIO(ioread := input_ioread; ioclose := input_ioclose; ioctx := input_ioctx; URL := input_URL; encoding := input_encoding; options := input_options)
+  document\html\libxml2\htmlReadIO(input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -538,16 +538,16 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e7a3144acdb46a0d).
 
-- [`document\html\htmlReadMemory`](../../docs/core_catalog/bindings/document.lm2#L57045)
+- [`document\html\htmlReadMemory`](../../docs/core_catalog/bindings/document.lm2#L57049)
 
   Удобная function анализа документа HTML из memory. input buffer не должен содержать null terminator.
 
   **Результат:** Полученное дерево документа.
 
-  **Форма вызова:**
+  **Форма вызова [`htmlReadMemory`](../../docs/core_catalog/bindings/document.lm2#L57049):**
 
   ```lm2
-  document\html\libxml2\htmlReadMemory(buffer := input_buffer; size := input_size; URL := input_URL; encoding := input_encoding; options := input_options)
+  document\html\libxml2\htmlReadMemory(input_buffer input_size input_URL input_encoding input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -556,16 +556,16 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8de8fd71e53ca73c).
 
-- [`document\html\htmlSAXParseDoc`](../../docs/core_catalog/bindings/document.lm2#L57168)
+- [`document\html\htmlSAXParseDoc`](../../docs/core_catalog/bindings/document.lm2#L57172)
 
   Разберите документ HTML в memory. Если sax не NULL, используйте callback SAX для обработки событий синтаксического анализа. Если sax равен NULL, вернитесь к поведению DOM по умолчанию и верните дерево.
 
   **Результат:** результирующее дерево документа, если только SAX не является NULL или документ неправильно сформирован.
 
-  **Форма вызова:**
+  **Форма вызова [`htmlSAXParseDoc`](../../docs/core_catalog/bindings/document.lm2#L57172):**
 
   ```lm2
-  document\html\libxml2\htmlSAXParseDoc(cur := input_cur; encoding := input_encoding; sax := input_sax; userData := input_userData)
+  document\html\libxml2\htmlSAXParseDoc(input_cur input_encoding input_sax input_userData)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -574,16 +574,16 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4bb4b6c3b7f9c1d9).
 
-- [`document\html\htmlSAXParseFile`](../../docs/core_catalog/bindings/document.lm2#L56992)
+- [`document\html\htmlSAXParseFile`](../../docs/core_catalog/bindings/document.lm2#L56996)
 
   проанализировать файл HTML и построить дерево. Автоматическая поддержка сжатых документов ZLIB/Compress предоставляется по умолчанию, если они обнаружены во время компиляции. Он использует данный функциональный блок SAX для обработки callback синтаксического анализа. Если sax — NULL, вернитесь к процедурам построения дерева по умолчанию DOM.
 
   **Результат:** результирующее дерево документа, если только SAX не является NULL или документ неправильно сформирован.
 
-  **Форма вызова:**
+  **Форма вызова [`htmlSAXParseFile`](../../docs/core_catalog/bindings/document.lm2#L56996):**
 
   ```lm2
-  document\html\libxml2\htmlSAXParseFile(filename := input_filename; encoding := input_encoding; sax := input_sax; userData := input_userData)
+  document\html\libxml2\htmlSAXParseFile(input_filename input_encoding input_sax input_userData)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -592,16 +592,16 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a7c7622ba7fcaac8).
 
-- [`document\html\hubbub_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L56837)
+- [`document\html\hubbub_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L56841)
 
   Сообщите parser, что последний фрагмент данных был проанализирован.
 
   **Результат:** HUBBUB_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`hubbub_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L56841):**
 
   ```lm2
-  document\html\libhubbub\hubbub_parser_completed(parser := input_parser)
+  document\html\libhubbub\hubbub_parser_completed(input_parser)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -610,16 +610,16 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.ru.md#method-capi_4cd886a8d69706ad).
 
-- [`document\html\hubbub_parser_insert_chunk`](../../docs/core_catalog/bindings/document.lm2#L56802)
+- [`document\html\hubbub_parser_insert_chunk`](../../docs/core_catalog/bindings/document.lm2#L56806)
 
   Вставьте фрагмент данных во input stream parser шума.
 
   **Результат:** HUBBUB_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`hubbub_parser_insert_chunk`](../../docs/core_catalog/bindings/document.lm2#L56806):**
 
   ```lm2
-  document\html\libhubbub\hubbub_parser_insert_chunk(parser := input_parser; data := input_data; len := input_len)
+  document\html\libhubbub\hubbub_parser_insert_chunk(input_parser input_data input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -628,16 +628,16 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.ru.md#method-capi_08a5921e4bfab31c).
 
-- [`document\html\hubbub_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L56811)
+- [`document\html\hubbub_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L56815)
 
   Эти данные закодированы во входной кодировке
 
   **Результат:** HUBBUB_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`hubbub_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L56815):**
 
   ```lm2
-  document\html\libhubbub\hubbub_parser_parse_chunk(parser := input_parser; data := input_data; len := input_len)
+  document\html\libhubbub\hubbub_parser_parse_chunk(input_parser input_data input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -659,7 +659,7 @@ Examples:
         @c.hubbub_parser: parser
         return: c.hubbub_error
         run:
-            return: document\html\hubbub_parser_completed(parser := parser)
+            return: document\html\hubbub_parser_completed(parser)
 ```
 
 Нативные входы этого примера:
@@ -693,14 +693,14 @@ Examples:
 | `ctxt`, `doc`, `elem` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `arg1`, `arg2`, `name`, `elem`, `doc`, `out`, `outlen`, `in` | Имена элемента/атрибута для проверки HTML-модели либо текст для преобразования сущностей. Inlen/outlen ограничивают вход/выход и возвращают обработанные размеры в конвертерах. |
 
-- [`document\html\htmlAttrAllowed`](../../docs/core_catalog/bindings/document.lm2#L57108)
+- [`document\html\htmlAttrAllowed`](../../docs/core_catalog/bindings/document.lm2#L57112)
 
   Здесь используется htmlElemDesc вместо имени, чтобы подчеркнуть тот факт, что в противном случае возникнут накладные расходы на поиск.
 
-  **Форма вызова:**
+  **Форма вызова [`htmlAttrAllowed`](../../docs/core_catalog/bindings/document.lm2#L57112):**
 
   ```lm2
-  document\html\libxml2\htmlAttrAllowed(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  document\html\libxml2\htmlAttrAllowed(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -709,16 +709,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d290060082c8b3e9).
 
-- [`document\html\htmlAutoCloseTag`](../../docs/core_catalog/bindings/document.lm2#L57451)
+- [`document\html\htmlAutoCloseTag`](../../docs/core_catalog/bindings/document.lm2#L57455)
 
   HTML DTD  позволяет тегу неявно закрывать другие теги. Список хранится в array htmlStartClose. Эта function проверяет, будет ли элемент или один из его дочерних элементов автоматически закрывать данный тег.
 
   **Результат:** 1, если автозакрытие, 0 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`htmlAutoCloseTag`](../../docs/core_catalog/bindings/document.lm2#L57455):**
 
   ```lm2
-  document\html\libxml2\htmlAutoCloseTag(doc := input_doc; name := input_name; elem := input_elem)
+  document\html\libxml2\htmlAutoCloseTag(input_doc input_name input_elem)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -727,12 +727,12 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f853e8ad985646c8).
 
-- [`document\html\htmlElementAllowedHere`](../../docs/core_catalog/bindings/document.lm2#L57120)
+- [`document\html\htmlElementAllowedHere`](../../docs/core_catalog/bindings/document.lm2#L57124)
 
-  **Форма вызова:**
+  **Форма вызова [`htmlElementAllowedHere`](../../docs/core_catalog/bindings/document.lm2#L57124):**
 
   ```lm2
-  document\html\libxml2\htmlElementAllowedHere(arg1 := input_arg1; arg2 := input_arg2)
+  document\html\libxml2\htmlElementAllowedHere(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -741,12 +741,12 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f28a22cf311da822).
 
-- [`document\html\htmlElementStatusHere`](../../docs/core_catalog/bindings/document.lm2#L56898)
+- [`document\html\htmlElementStatusHere`](../../docs/core_catalog/bindings/document.lm2#L56902)
 
-  **Форма вызова:**
+  **Форма вызова [`htmlElementStatusHere`](../../docs/core_catalog/bindings/document.lm2#L56902):**
 
   ```lm2
-  document\html\libxml2\htmlElementStatusHere(arg1 := input_arg1; arg2 := input_arg2)
+  document\html\libxml2\htmlElementStatusHere(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -755,17 +755,17 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b25acf0a3821f4ab).
 
-- [`document\html\htmlEncodeEntities`](../../docs/core_catalog/bindings/document.lm2#L57208)
+- [`document\html\htmlEncodeEntities`](../../docs/core_catalog/bindings/document.lm2#L57212)
 
   Возьмите блок символов UTF-8  и попытайтесь преобразовать его в блок символов ASCII плюс HTML.
 
   **Результат:** 0 в случае успеха, -2 в случае сбоя перекодирования или -1 в противном случае. Значение `inlen` после возврата представляет собой количество октетов, использованных, поскольку return value положительное, в противном случае оно непредсказуемо.
   Значение `outlen` после возврата — это количество использованных октетов.
 
-  **Форма вызова:**
+  **Форма вызова [`htmlEncodeEntities`](../../docs/core_catalog/bindings/document.lm2#L57212):**
 
   ```lm2
-  document\html\libxml2\htmlEncodeEntities(out := input_out; outlen := input_outlen; in := input_in; inlen := input_inlen; quoteChar := input_quoteChar)
+  document\html\libxml2\htmlEncodeEntities(input_out input_outlen input_in input_inlen input_quoteChar)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -774,16 +774,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0c524fcd50efe970).
 
-- [`document\html\htmlEntityLookup`](../../docs/core_catalog/bindings/document.lm2#L56949)
+- [`document\html\htmlEntityLookup`](../../docs/core_catalog/bindings/document.lm2#L56953)
 
   Найдите данную сущность в EntitiesTable
 
   **Результат:** связанный htmlEntityDesc, если найден, NULL в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`htmlEntityLookup`](../../docs/core_catalog/bindings/document.lm2#L56953):**
 
   ```lm2
-  document\html\libxml2\htmlEntityLookup(name := input_name)
+  document\html\libxml2\htmlEntityLookup(input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -792,16 +792,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_16d58fa24bc5d4dd).
 
-- [`document\html\htmlEntityValueLookup`](../../docs/core_catalog/bindings/document.lm2#L57770)
+- [`document\html\htmlEntityValueLookup`](../../docs/core_catalog/bindings/document.lm2#L57774)
 
   Найдите данную сущность в EntitiesTable
 
   **Результат:** связанный htmlEntityDesc, если найден, NULL в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`htmlEntityValueLookup`](../../docs/core_catalog/bindings/document.lm2#L57774):**
 
   ```lm2
-  document\html\libxml2\htmlEntityValueLookup(value := input_value)
+  document\html\libxml2\htmlEntityValueLookup(input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -810,16 +810,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2e79d9d41fda12bb).
 
-- [`document\html\htmlHandleOmittedElem`](../../docs/core_catalog/bindings/document.lm2#L56972)
+- [`document\html\htmlHandleOmittedElem`](../../docs/core_catalog/bindings/document.lm2#L56976)
 
   Установите и верните предыдущее значение для обработки пропущенных тегов HTML.
 
   **Результат:** последнее значение 0 для отсутствия обработки, 1 для автоматической вставки.
 
-  **Форма вызова:**
+  **Форма вызова [`htmlHandleOmittedElem`](../../docs/core_catalog/bindings/document.lm2#L56976):**
 
   ```lm2
-  document\html\libxml2\htmlHandleOmittedElem(val := input_val)
+  document\html\libxml2\htmlHandleOmittedElem(input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -828,11 +828,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4468d0dba82a2fb5).
 
-- [`document\html\htmlInitAutoClose`](../../docs/core_catalog/bindings/document.lm2#L57689)
+- [`document\html\htmlInitAutoClose`](../../docs/core_catalog/bindings/document.lm2#L57693)
 
   Общественных function всего несколько.
 
-  **Форма вызова:**
+  **Форма вызова [`htmlInitAutoClose`](../../docs/core_catalog/bindings/document.lm2#L57693):**
 
   ```lm2
   document\html\libxml2\htmlInitAutoClose()
@@ -844,16 +844,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_051ff4681a148e3e).
 
-- [`document\html\htmlIsAutoClosed`](../../docs/core_catalog/bindings/document.lm2#L57466)
+- [`document\html\htmlIsAutoClosed`](../../docs/core_catalog/bindings/document.lm2#L57470)
 
   HTML DTD  позволяет тегу неявно закрывать другие теги. Список хранится в array htmlStartClose. Эта function проверяет, закрывается ли тег автоматически одним из его дочерних элементов.
 
   **Результат:** 1, если автозакрытие, 0 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`htmlIsAutoClosed`](../../docs/core_catalog/bindings/document.lm2#L57470):**
 
   ```lm2
-  document\html\libxml2\htmlIsAutoClosed(doc := input_doc; elem := input_elem)
+  document\html\libxml2\htmlIsAutoClosed(input_doc input_elem)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -862,16 +862,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_db9c43b7f028951b).
 
-- [`document\html\htmlIsScriptAttribute`](../../docs/core_catalog/bindings/document.lm2#L56938)
+- [`document\html\htmlIsScriptAttribute`](../../docs/core_catalog/bindings/document.lm2#L56942)
 
   Проверьте, имеет ли атрибут type контента «Скрипт».
 
   **Результат:** 1 — атрибут является скриптом 0, иначе
 
-  **Форма вызова:**
+  **Форма вызова [`htmlIsScriptAttribute`](../../docs/core_catalog/bindings/document.lm2#L56942):**
 
   ```lm2
-  document\html\libxml2\htmlIsScriptAttribute(name := input_name)
+  document\html\libxml2\htmlIsScriptAttribute(input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -880,12 +880,12 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c0b2f5e39c4f7b3b).
 
-- [`document\html\htmlNodeStatus`](../../docs/core_catalog/bindings/document.lm2#L57510)
+- [`document\html\htmlNodeStatus`](../../docs/core_catalog/bindings/document.lm2#L57514)
 
-  **Форма вызова:**
+  **Форма вызова [`htmlNodeStatus`](../../docs/core_catalog/bindings/document.lm2#L57514):**
 
   ```lm2
-  document\html\libxml2\htmlNodeStatus(arg1 := input_arg1; arg2 := input_arg2)
+  document\html\libxml2\htmlNodeStatus(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -894,12 +894,12 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5eb083bf48cb1e56).
 
-- [`document\html\htmlParseCharRef`](../../docs/core_catalog/bindings/document.lm2#L57709)
+- [`document\html\htmlParseCharRef`](../../docs/core_catalog/bindings/document.lm2#L57713)
 
-  **Форма вызова:**
+  **Форма вызова [`htmlParseCharRef`](../../docs/core_catalog/bindings/document.lm2#L57713):**
 
   ```lm2
-  document\html\libxml2\htmlParseCharRef(ctxt := input_ctxt)
+  document\html\libxml2\htmlParseCharRef(input_ctxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -908,12 +908,12 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_eb45d178916ffdae).
 
-- [`document\html\htmlParseEntityRef`](../../docs/core_catalog/bindings/document.lm2#L57345)
+- [`document\html\htmlParseEntityRef`](../../docs/core_catalog/bindings/document.lm2#L57349)
 
-  **Форма вызова:**
+  **Форма вызова [`htmlParseEntityRef`](../../docs/core_catalog/bindings/document.lm2#L57349):**
 
   ```lm2
-  document\html\libxml2\htmlParseEntityRef(ctxt := input_ctxt; str := input_str)
+  document\html\libxml2\htmlParseEntityRef(input_ctxt input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -922,16 +922,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e1b998525c62ee99).
 
-- [`document\html\htmlTagLookup`](../../docs/core_catalog/bindings/document.lm2#L56960)
+- [`document\html\htmlTagLookup`](../../docs/core_catalog/bindings/document.lm2#L56964)
 
   Найдите тег HTML в ElementTable.
 
   **Результат:** соответствующий htmlElemDesc или NULL, если не найден.
 
-  **Форма вызова:**
+  **Форма вызова [`htmlTagLookup`](../../docs/core_catalog/bindings/document.lm2#L56964):**
 
   ```lm2
-  document\html\libxml2\htmlTagLookup(tag := input_tag)
+  document\html\libxml2\htmlTagLookup(input_tag)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -940,17 +940,17 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_34f49b53634b8f84).
 
-- [`document\html\htmlUTF8ToHtml`](../../docs/core_catalog/bindings/document.lm2#L57228)
+- [`document\html\htmlUTF8ToHtml`](../../docs/core_catalog/bindings/document.lm2#L57232)
 
   Возьмите блок символов UTF-8  и попытайтесь преобразовать его в блок символов ASCII плюс HTML.
 
   **Результат:** 0 в случае успеха, -2 в случае сбоя перекодирования или -1 в противном случае. Значение `inlen` после возврата представляет собой количество октетов, использованных, поскольку return value положительное, в противном случае оно непредсказуемо.
   Значение `outlen` после возврата — это количество использованных октетов.
 
-  **Форма вызова:**
+  **Форма вызова [`htmlUTF8ToHtml`](../../docs/core_catalog/bindings/document.lm2#L57232):**
 
   ```lm2
-  document\html\libxml2\htmlUTF8ToHtml(out := input_out; outlen := input_outlen; in := input_in; inlen := input_inlen)
+  document\html\libxml2\htmlUTF8ToHtml(input_out input_outlen input_in input_inlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -969,12 +969,12 @@ Examples:
 | `cur`, `doc` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `encoding`, `buf`, `format`, `filename`, `mem`, `size`, `f` | Назначение сериализации: файл, поток или получаемый буфер с длиной. Encoding/format/options задают запись, depth — начальный уровень вывода узла. |
 
-- [`document\html\htmlDocContentDumpFormatOutput`](../../docs/core_catalog/bindings/document.lm2#L57525)
+- [`document\html\htmlDocContentDumpFormatOutput`](../../docs/core_catalog/bindings/document.lm2#L57529)
 
-  **Форма вызова:**
+  **Форма вызова [`htmlDocContentDumpFormatOutput`](../../docs/core_catalog/bindings/document.lm2#L57529):**
 
   ```lm2
-  document\html\libxml2\htmlDocContentDumpFormatOutput(buf := input_buf; cur := input_cur; encoding := input_encoding; format := input_format)
+  document\html\libxml2\htmlDocContentDumpFormatOutput(input_buf input_cur input_encoding input_format)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -983,12 +983,12 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c731cf166741cf73).
 
-- [`document\html\htmlDocContentDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L57538)
+- [`document\html\htmlDocContentDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L57542)
 
-  **Форма вызова:**
+  **Форма вызова [`htmlDocContentDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L57542):**
 
   ```lm2
-  document\html\libxml2\htmlDocContentDumpOutput(buf := input_buf; cur := input_cur; encoding := input_encoding)
+  document\html\libxml2\htmlDocContentDumpOutput(input_buf input_cur input_encoding)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -997,16 +997,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_efccc1b94bd67996).
 
-- [`document\html\htmlDocDump`](../../docs/core_catalog/bindings/document.lm2#L57282)
+- [`document\html\htmlDocDump`](../../docs/core_catalog/bindings/document.lm2#L57286)
 
   Сериализуйте документ HTML в открытый документ `FILE`.
 
   **Результат:** количество записанных byte или -1 в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`htmlDocDump`](../../docs/core_catalog/bindings/document.lm2#L57286):**
 
   ```lm2
-  document\html\libxml2\htmlDocDump(f := input_f; cur := input_cur)
+  document\html\libxml2\htmlDocDump(input_f input_cur)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1015,14 +1015,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3a5bf4c89e476eb2).
 
-- [`document\html\htmlDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L57481)
+- [`document\html\htmlDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L57485)
 
   То же, что #htmlDocDumpMemoryFormat с `format`, установленным на 1, что обычно нежелательно. Также посмотрите предупреждения там. Использование этой function — DISCOURAGED в пользу #htmlDocContentDumpFormatOutput.
 
-  **Форма вызова:**
+  **Форма вызова [`htmlDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L57485):**
 
   ```lm2
-  document\html\libxml2\htmlDocDumpMemory(cur := input_cur; mem := input_mem; size := input_size)
+  document\html\libxml2\htmlDocDumpMemory(input_cur input_mem input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1031,14 +1031,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_32961f78c865db65).
 
-- [`document\html\htmlDocDumpMemoryFormat`](../../docs/core_catalog/bindings/document.lm2#L57498)
+- [`document\html\htmlDocDumpMemoryFormat`](../../docs/core_catalog/bindings/document.lm2#L57502)
 
   Сериализуйте узел HTML в memory, также возвращая размер результата. Освобождение memory зависит от вызывающего абонента.
 
-  **Форма вызова:**
+  **Форма вызова [`htmlDocDumpMemoryFormat`](../../docs/core_catalog/bindings/document.lm2#L57502):**
 
   ```lm2
-  document\html\libxml2\htmlDocDumpMemoryFormat(cur := input_cur; mem := input_mem; size := input_size; format := input_format)
+  document\html\libxml2\htmlDocDumpMemoryFormat(input_cur input_mem input_size input_format)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1047,16 +1047,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_12cfd49e6d4a9b15).
 
-- [`document\html\htmlNodeDump`](../../docs/core_catalog/bindings/document.lm2#L57419)
+- [`document\html\htmlNodeDump`](../../docs/core_catalog/bindings/document.lm2#L57423)
 
   Сериализуйте узел HTML в узел xmlBuffer. Всегда использует UTF-8.
 
   **Результат:** количество записанных byte или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`htmlNodeDump`](../../docs/core_catalog/bindings/document.lm2#L57423):**
 
   ```lm2
-  document\html\libxml2\htmlNodeDump(buf := input_buf; doc := input_doc; cur := input_cur)
+  document\html\libxml2\htmlNodeDump(input_buf input_doc input_cur)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1065,14 +1065,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3af4115cfda5bbee).
 
-- [`document\html\htmlNodeDumpFile`](../../docs/core_catalog/bindings/document.lm2#L57297)
+- [`document\html\htmlNodeDumpFile`](../../docs/core_catalog/bindings/document.lm2#L57301)
 
   То же, что #htmlNodeDumpFileFormat с `format`, установленным на 1, что обычно нежелательно. Использование этой function — DISCOURAGED в пользу #htmlNodeDumpFileFormat.
 
-  **Форма вызова:**
+  **Форма вызова [`htmlNodeDumpFile`](../../docs/core_catalog/bindings/document.lm2#L57301):**
 
   ```lm2
-  document\html\libxml2\htmlNodeDumpFile(out := input_out; doc := input_doc; cur := input_cur)
+  document\html\libxml2\htmlNodeDumpFile(input_out input_doc input_cur)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1081,12 +1081,12 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_14ee6c5bfc4105f4).
 
-- [`document\html\htmlNodeDumpFileFormat`](../../docs/core_catalog/bindings/document.lm2#L57315)
+- [`document\html\htmlNodeDumpFileFormat`](../../docs/core_catalog/bindings/document.lm2#L57319)
 
-  **Форма вызова:**
+  **Форма вызова [`htmlNodeDumpFileFormat`](../../docs/core_catalog/bindings/document.lm2#L57319):**
 
   ```lm2
-  document\html\libxml2\htmlNodeDumpFileFormat(out := input_out; doc := input_doc; cur := input_cur; encoding := input_encoding; format := input_format)
+  document\html\libxml2\htmlNodeDumpFileFormat(input_out input_doc input_cur input_encoding input_format)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1095,12 +1095,12 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c3d54f6a39afe1df).
 
-- [`document\html\htmlNodeDumpFormatOutput`](../../docs/core_catalog/bindings/document.lm2#L57570)
+- [`document\html\htmlNodeDumpFormatOutput`](../../docs/core_catalog/bindings/document.lm2#L57574)
 
-  **Форма вызова:**
+  **Форма вызова [`htmlNodeDumpFormatOutput`](../../docs/core_catalog/bindings/document.lm2#L57574):**
 
   ```lm2
-  document\html\libxml2\htmlNodeDumpFormatOutput(buf := input_buf; doc := input_doc; cur := input_cur; encoding := input_encoding; format := input_format)
+  document\html\libxml2\htmlNodeDumpFormatOutput(input_buf input_doc input_cur input_encoding input_format)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1109,12 +1109,12 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bca5c497b46a5686).
 
-- [`document\html\htmlNodeDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L57553)
+- [`document\html\htmlNodeDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L57557)
 
-  **Форма вызова:**
+  **Форма вызова [`htmlNodeDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L57557):**
 
   ```lm2
-  document\html\libxml2\htmlNodeDumpOutput(buf := input_buf; doc := input_doc; cur := input_cur; encoding := input_encoding)
+  document\html\libxml2\htmlNodeDumpOutput(input_buf input_doc input_cur input_encoding)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1123,16 +1123,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8b4eb78c9f6bff90).
 
-- [`document\html\htmlSaveFile`](../../docs/core_catalog/bindings/document.lm2#L57077)
+- [`document\html\htmlSaveFile`](../../docs/core_catalog/bindings/document.lm2#L57081)
 
   Сериализуйте документ HTML в файл.
 
   **Результат:** количество записанных byte или -1 в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`htmlSaveFile`](../../docs/core_catalog/bindings/document.lm2#L57081):**
 
   ```lm2
-  document\html\libxml2\htmlSaveFile(filename := input_filename; cur := input_cur)
+  document\html\libxml2\htmlSaveFile(input_filename input_cur)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1141,16 +1141,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ed6778065df8e8b0).
 
-- [`document\html\htmlSaveFileEnc`](../../docs/core_catalog/bindings/document.lm2#L57093)
+- [`document\html\htmlSaveFileEnc`](../../docs/core_catalog/bindings/document.lm2#L57097)
 
   Сериализуйте документ HTML в файл.
 
   **Результат:** количество записанных byte или -1 в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`htmlSaveFileEnc`](../../docs/core_catalog/bindings/document.lm2#L57097):**
 
   ```lm2
-  document\html\libxml2\htmlSaveFileEnc(filename := input_filename; cur := input_cur; encoding := input_encoding)
+  document\html\libxml2\htmlSaveFileEnc(input_filename input_cur input_encoding)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1159,16 +1159,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d0119b3a4c861ae0).
 
-- [`document\html\htmlSaveFileFormat`](../../docs/core_catalog/bindings/document.lm2#L57063)
+- [`document\html\htmlSaveFileFormat`](../../docs/core_catalog/bindings/document.lm2#L57067)
 
   Сериализуйте документ HTML в файл, используя заданную кодировку.
 
   **Результат:** количество записанных byte или -1 в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`htmlSaveFileFormat`](../../docs/core_catalog/bindings/document.lm2#L57067):**
 
   ```lm2
-  document\html\libxml2\htmlSaveFileFormat(filename := input_filename; cur := input_cur; encoding := input_encoding; format := input_format)
+  document\html\libxml2\htmlSaveFileFormat(input_filename input_cur input_encoding input_format)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1187,9 +1187,9 @@ Examples:
 | `doc` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `URI`, `ExternalID`, `name`, `encoding`, `error` | Идентификаторы документа/DTD, кодировка и код HTML-ошибки для диагностического текста. |
 
-- [`document\html\htmlDefaultSAXHandlerInit`](../../docs/core_catalog/bindings/document.lm2#L57683)
+- [`document\html\htmlDefaultSAXHandlerInit`](../../docs/core_catalog/bindings/document.lm2#L57687)
 
-  **Форма вызова:**
+  **Форма вызова [`htmlDefaultSAXHandlerInit`](../../docs/core_catalog/bindings/document.lm2#L57687):**
 
   ```lm2
   document\html\libxml2\htmlDefaultSAXHandlerInit()
@@ -1201,16 +1201,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3037e19b85c044a6).
 
-- [`document\html\htmlGetMetaEncoding`](../../docs/core_catalog/bindings/document.lm2#L57758)
+- [`document\html\htmlGetMetaEncoding`](../../docs/core_catalog/bindings/document.lm2#L57762)
 
   Найдите объявление и кодировку в метатегах.
 
   **Результат:** кодировка NULL, если не найдена.
 
-  **Форма вызова:**
+  **Форма вызова [`htmlGetMetaEncoding`](../../docs/core_catalog/bindings/document.lm2#L57762):**
 
   ```lm2
-  document\html\libxml2\htmlGetMetaEncoding(doc := input_doc)
+  document\html\libxml2\htmlGetMetaEncoding(input_doc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1219,16 +1219,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_988e44ca2edb0836).
 
-- [`document\html\htmlIsBooleanAttr`](../../docs/core_catalog/bindings/document.lm2#L56931)
+- [`document\html\htmlIsBooleanAttr`](../../docs/core_catalog/bindings/document.lm2#L56935)
 
   Определите, является ли данный атрибут boolean атрибутом. Это не обрабатывает HTML5.
 
   **Результат:** false, если атрибут не является boolean, в противном случае — true.
 
-  **Форма вызова:**
+  **Форма вызова [`htmlIsBooleanAttr`](../../docs/core_catalog/bindings/document.lm2#L56935):**
 
   ```lm2
-  document\html\libxml2\htmlIsBooleanAttr(name := input_name)
+  document\html\libxml2\htmlIsBooleanAttr(input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1237,16 +1237,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_30d6fec7ef74dd90).
 
-- [`document\html\htmlNewDoc`](../../docs/core_catalog/bindings/document.lm2#L56912)
+- [`document\html\htmlNewDoc`](../../docs/core_catalog/bindings/document.lm2#L56916)
 
   Создает новый документ HTML.
 
   **Результат:** новый документ
 
-  **Форма вызова:**
+  **Форма вызова [`htmlNewDoc`](../../docs/core_catalog/bindings/document.lm2#L56916):**
 
   ```lm2
-  document\html\libxml2\htmlNewDoc(URI := input_URI; ExternalID := input_ExternalID)
+  document\html\libxml2\htmlNewDoc(input_URI input_ExternalID)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1255,16 +1255,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ae9c41d03439067e).
 
-- [`document\html\htmlNewDocNoDtD`](../../docs/core_catalog/bindings/document.lm2#L56920)
+- [`document\html\htmlNewDocNoDtD`](../../docs/core_catalog/bindings/document.lm2#L56924)
 
   Создает новый документ HTML без узла DTD, если `URI` и `publicId` — это NULL.
 
   **Результат:** новый документ, не инициализируйте DTD, если он не указан.
 
-  **Форма вызова:**
+  **Форма вызова [`htmlNewDocNoDtD`](../../docs/core_catalog/bindings/document.lm2#L56924):**
 
   ```lm2
-  document\html\libxml2\htmlNewDocNoDtD(URI := input_URI; ExternalID := input_ExternalID)
+  document\html\libxml2\htmlNewDocNoDtD(input_URI input_ExternalID)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1273,16 +1273,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_768c5290e505c981).
 
-- [`document\html\htmlSetMetaEncoding`](../../docs/core_catalog/bindings/document.lm2#L57434)
+- [`document\html\htmlSetMetaEncoding`](../../docs/core_catalog/bindings/document.lm2#L57438)
 
   Создает или обновляет метатег с объявлением кодировки.
 
   **Результат:** 0 в случае успеха, 1, если головной элемент не найден или argument недействительны, и -1, если memory allocation не удалось.
 
-  **Форма вызова:**
+  **Форма вызова [`htmlSetMetaEncoding`](../../docs/core_catalog/bindings/document.lm2#L57438):**
 
   ```lm2
-  document\html\libxml2\htmlSetMetaEncoding(doc := input_doc; encoding := input_encoding)
+  document\html\libxml2\htmlSetMetaEncoding(input_doc input_encoding)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1291,16 +1291,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1889663e66243c7c).
 
-- [`document\html\hubbub_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L56753)
+- [`document\html\hubbub_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L56757)
 
   Преобразование значения ошибки гомона в string
 
   **Результат:** pointer на строковое представление ошибки или NULL, если неизвестно.
 
-  **Форма вызова:**
+  **Форма вызова [`hubbub_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L56757):**
 
   ```lm2
-  document\html\libhubbub\hubbub_error_to_string(error := input_error)
+  document\html\libhubbub\hubbub_error_to_string(input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

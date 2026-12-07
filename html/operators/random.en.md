@@ -63,10 +63,10 @@ HighestBitExample:
 
   Seeds the pseudo-random number generator.
 
-  **Call shape:**
+  **Call shape [`SDL_srand`](../../docs/core_catalog/bindings/random.lm2#L2822):**
 
   ```lm2
-  random\sdl\srand(seed := input_seed)
+  random\sdl\srand(input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -79,10 +79,10 @@ HighestBitExample:
 
   Generates from numerous sources to produce a decent pseudo-random seed
 
-  **Call shape:**
+  **Call shape [`gb_random_init`](../../docs/core_catalog/bindings/random.lm2#L307):**
 
   ```lm2
-  random\gb\random_init(r := input_r)
+  random\gb\random_init(input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -93,10 +93,10 @@ HighestBitExample:
 
 - [`random\lmx_ea_srand`](../../docs/core_catalog/bindings/random.lm2#L216)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_srand`](../../docs/core_catalog/bindings/random.lm2#L216):**
 
   ```lm2
-  random\ea_libc\lmx_ea_srand(seed := input_seed)
+  random\ea_libc\lmx_ea_srand(input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -109,10 +109,10 @@ HighestBitExample:
 
   Seed before first use; SplitMix64 expands any 64-bit seed to a valid state.
 
-  **Call shape:**
+  **Call shape [`lmx_rng_seed`](../../docs/core_catalog/bindings/random.lm2#L3142):**
 
   ```lm2
-  random\xoshiro\lmx_rng_seed(rng := input_rng; seed := input_seed)
+  random\xoshiro\lmx_rng_seed(input_rng input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -123,10 +123,10 @@ HighestBitExample:
 
 - [`random\pcg32_srandom`](../../docs/core_catalog/bindings/random.lm2#L1393)
 
-  **Call shape:**
+  **Call shape [`pcg32_srandom`](../../docs/core_catalog/bindings/random.lm2#L1393):**
 
   ```lm2
-  random\pcg_c\pcg32_srandom(seed := input_seed; seq := input_seq)
+  random\pcg_c\pcg32_srandom(input_seed input_seq)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -137,10 +137,10 @@ HighestBitExample:
 
 - [`random\pcg64_srandom`](../../docs/core_catalog/bindings/random.lm2#L1210)
 
-  **Call shape:**
+  **Call shape [`pcg64_srandom`](../../docs/core_catalog/bindings/random.lm2#L1210):**
 
   ```lm2
-  random\pcg_c\pcg64_srandom(seed := input_seed; seq := input_seq)
+  random\pcg_c\pcg64_srandom(input_seed input_seq)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -151,10 +151,10 @@ HighestBitExample:
 
 - [`random\pcg_mcg_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1538)
 
-  **Call shape:**
+  **Call shape [`pcg_mcg_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1538):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_128_srandom_r(rng := input_rng; initstate := input_initstate)
+  random\pcg_c\pcg_mcg_128_srandom_r(input_rng input_initstate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -165,10 +165,10 @@ HighestBitExample:
 
 - [`random\pcg_mcg_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1678)
 
-  **Call shape:**
+  **Call shape [`pcg_mcg_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1678):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_16_srandom_r(rng := input_rng; initstate := input_initstate)
+  random\pcg_c\pcg_mcg_16_srandom_r(input_rng input_initstate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -179,10 +179,10 @@ HighestBitExample:
 
 - [`random\pcg_mcg_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1860)
 
-  **Call shape:**
+  **Call shape [`pcg_mcg_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1860):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_32_srandom_r(rng := input_rng; initstate := input_initstate)
+  random\pcg_c\pcg_mcg_32_srandom_r(input_rng input_initstate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -193,10 +193,10 @@ HighestBitExample:
 
 - [`random\pcg_mcg_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2012)
 
-  **Call shape:**
+  **Call shape [`pcg_mcg_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2012):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_64_srandom_r(rng := input_rng; initstate := input_initstate)
+  random\pcg_c\pcg_mcg_64_srandom_r(input_rng input_initstate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -207,10 +207,10 @@ HighestBitExample:
 
 - [`random\pcg_mcg_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2068)
 
-  **Call shape:**
+  **Call shape [`pcg_mcg_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2068):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_8_srandom_r(rng := input_rng; initstate := input_initstate)
+  random\pcg_c\pcg_mcg_8_srandom_r(input_rng input_initstate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -221,10 +221,10 @@ HighestBitExample:
 
 - [`random\pcg_oneseq_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1544)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1544):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_srandom_r(rng := input_rng; initstate := input_initstate)
+  random\pcg_c\pcg_oneseq_128_srandom_r(input_rng input_initstate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -235,10 +235,10 @@ HighestBitExample:
 
 - [`random\pcg_oneseq_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1684)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1684):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_16_srandom_r(rng := input_rng; initstate := input_initstate)
+  random\pcg_c\pcg_oneseq_16_srandom_r(input_rng input_initstate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -249,10 +249,10 @@ HighestBitExample:
 
 - [`random\pcg_oneseq_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1866)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1866):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_32_srandom_r(rng := input_rng; initstate := input_initstate)
+  random\pcg_c\pcg_oneseq_32_srandom_r(input_rng input_initstate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -263,10 +263,10 @@ HighestBitExample:
 
 - [`random\pcg_oneseq_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2018)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2018):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_srandom_r(rng := input_rng; initstate := input_initstate)
+  random\pcg_c\pcg_oneseq_64_srandom_r(input_rng input_initstate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -279,10 +279,10 @@ HighestBitExample:
 
   Functions to seed the RNG state, one version for each size and each style. Unlike the step functions, regular users can and should call these functions.
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2076):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_8_srandom_r(rng := input_rng; initstate := input_initstate)
+  random\pcg_c\pcg_oneseq_8_srandom_r(input_rng input_initstate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -293,10 +293,10 @@ HighestBitExample:
 
 - [`random\pcg_setseq_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2153)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2153):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_srandom_r(rng := input_rng; initstate := input_initstate; initseq := input_initseq)
+  random\pcg_c\pcg_setseq_128_srandom_r(input_rng input_initstate input_initseq)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -307,10 +307,10 @@ HighestBitExample:
 
 - [`random\pcg_setseq_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2166)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2166):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_16_srandom_r(rng := input_rng; initstate := input_initstate; initseq := input_initseq)
+  random\pcg_c\pcg_setseq_16_srandom_r(input_rng input_initstate input_initseq)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -321,10 +321,10 @@ HighestBitExample:
 
 - [`random\pcg_setseq_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2271)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2271):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_32_srandom_r(rng := input_rng; initstate := input_initstate; initseq := input_initseq)
+  random\pcg_c\pcg_setseq_32_srandom_r(input_rng input_initstate input_initseq)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -335,10 +335,10 @@ HighestBitExample:
 
 - [`random\pcg_setseq_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2342)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2342):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_srandom_r(rng := input_rng; initstate := input_initstate; initseq := input_initseq)
+  random\pcg_c\pcg_setseq_64_srandom_r(input_rng input_initstate input_initseq)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -349,10 +349,10 @@ HighestBitExample:
 
 - [`random\pcg_setseq_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2377)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2377):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_8_srandom_r(rng := input_rng; initstate := input_initstate; initseq := input_initseq)
+  random\pcg_c\pcg_setseq_8_srandom_r(input_rng input_initstate input_initseq)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -363,10 +363,10 @@ HighestBitExample:
 
 - [`random\pcg_unique_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1550)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1550):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_srandom_r(rng := input_rng; initstate := input_initstate)
+  random\pcg_c\pcg_unique_128_srandom_r(input_rng input_initstate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -377,10 +377,10 @@ HighestBitExample:
 
 - [`random\pcg_unique_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1690)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1690):**
 
   ```lm2
-  random\pcg_c\pcg_unique_16_srandom_r(rng := input_rng; initstate := input_initstate)
+  random\pcg_c\pcg_unique_16_srandom_r(input_rng input_initstate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -391,10 +391,10 @@ HighestBitExample:
 
 - [`random\pcg_unique_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1872)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1872):**
 
   ```lm2
-  random\pcg_c\pcg_unique_32_srandom_r(rng := input_rng; initstate := input_initstate)
+  random\pcg_c\pcg_unique_32_srandom_r(input_rng input_initstate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -405,10 +405,10 @@ HighestBitExample:
 
 - [`random\pcg_unique_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2024)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2024):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_srandom_r(rng := input_rng; initstate := input_initstate)
+  random\pcg_c\pcg_unique_64_srandom_r(input_rng input_initstate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -419,10 +419,10 @@ HighestBitExample:
 
 - [`random\pcg_unique_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2082)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2082):**
 
   ```lm2
-  random\pcg_c\pcg_unique_8_srandom_r(rng := input_rng; initstate := input_initstate)
+  random\pcg_c\pcg_unique_8_srandom_r(input_rng input_initstate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -450,10 +450,10 @@ HighestBitExample:
 
   **Result:** a random value in the range of [0 .. n-1].
 
-  **Call shape:**
+  **Call shape [`SDL_rand`](../../docs/core_catalog/bindings/random.lm2#L2812):**
 
   ```lm2
-  random\sdl\rand(n := input_n)
+  random\sdl\rand(input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -468,7 +468,7 @@ HighestBitExample:
 
   **Result:** a random value in the range of [0-SDL_MAX_UINT32].
 
-  **Call shape:**
+  **Call shape [`SDL_rand_bits`](../../docs/core_catalog/bindings/random.lm2#L2847):**
 
   ```lm2
   random\sdl\rand_bits()
@@ -486,10 +486,10 @@ HighestBitExample:
 
   **Result:** a random value in the range of [0-SDL_MAX_UINT32].
 
-  **Call shape:**
+  **Call shape [`SDL_rand_bits_r`](../../docs/core_catalog/bindings/random.lm2#L2869):**
 
   ```lm2
-  random\sdl\rand_bits_r(state := input_state)
+  random\sdl\rand_bits_r(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -504,10 +504,10 @@ HighestBitExample:
 
   **Result:** a random value in the range of [0 .. n-1].
 
-  **Call shape:**
+  **Call shape [`SDL_rand_r`](../../docs/core_catalog/bindings/random.lm2#L2836):**
 
   ```lm2
-  random\sdl\rand_r(state := input_state; n := input_n)
+  random\sdl\rand_r(input_state input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -520,10 +520,10 @@ HighestBitExample:
 
   Format a UUID into a string, following the standard format
 
-  **Call shape:**
+  **Call shape [`apr_uuid_format`](../../docs/core_catalog/bindings/random.lm2#L171):**
 
   ```lm2
-  random\apr_util\uuid_format(buffer := input_buffer; uuid := input_uuid)
+  random\apr_util\uuid_format(input_buffer input_uuid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -536,10 +536,10 @@ HighestBitExample:
 
   Generate and return a (new) UUID
 
-  **Call shape:**
+  **Call shape [`apr_uuid_get`](../../docs/core_catalog/bindings/random.lm2#L181):**
 
   ```lm2
-  random\apr_util\uuid_get(uuid := input_uuid)
+  random\apr_util\uuid_get(input_uuid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -552,10 +552,10 @@ HighestBitExample:
 
   Parse a standard-format string into a UUID
 
-  **Call shape:**
+  **Call shape [`apr_uuid_parse`](../../docs/core_catalog/bindings/random.lm2#L158):**
 
   ```lm2
-  random\apr_util\uuid_parse(uuid := input_uuid; uuid_str := input_uuid_str)
+  random\apr_util\uuid_parse(input_uuid input_uuid_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -566,10 +566,10 @@ HighestBitExample:
 
 - [`random\random_gen_isize`](../../docs/core_catalog/bindings/random.lm2#L275)
 
-  **Call shape:**
+  **Call shape [`gb_random_gen_isize`](../../docs/core_catalog/bindings/random.lm2#L275):**
 
   ```lm2
-  random\gb\random_gen_isize(r := input_r)
+  random\gb\random_gen_isize(input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -580,10 +580,10 @@ HighestBitExample:
 
 - [`random\random_gen_u32`](../../docs/core_catalog/bindings/random.lm2#L284)
 
-  **Call shape:**
+  **Call shape [`gb_random_gen_u32`](../../docs/core_catalog/bindings/random.lm2#L284):**
 
   ```lm2
-  random\gb\random_gen_u32(r := input_r)
+  random\gb\random_gen_u32(input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -594,10 +594,10 @@ HighestBitExample:
 
 - [`random\random_gen_u32_unique`](../../docs/core_catalog/bindings/random.lm2#L289)
 
-  **Call shape:**
+  **Call shape [`gb_random_gen_u32_unique`](../../docs/core_catalog/bindings/random.lm2#L289):**
 
   ```lm2
-  random\gb\random_gen_u32_unique(r := input_r)
+  random\gb\random_gen_u32_unique(input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -608,10 +608,10 @@ HighestBitExample:
 
 - [`random\random_gen_u64`](../../docs/core_catalog/bindings/random.lm2#L298)
 
-  **Call shape:**
+  **Call shape [`gb_random_gen_u64`](../../docs/core_catalog/bindings/random.lm2#L298):**
 
   ```lm2
-  random\gb\random_gen_u64(r := input_r)
+  random\gb\random_gen_u64(input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -622,7 +622,7 @@ HighestBitExample:
 
 - [`random\lmx_ea_rand`](../../docs/core_catalog/bindings/random.lm2#L207)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_rand`](../../docs/core_catalog/bindings/random.lm2#L207):**
 
   ```lm2
   random\ea_libc\lmx_ea_rand()
@@ -636,10 +636,10 @@ HighestBitExample:
 
 - [`random\lmx_ea_rand_r`](../../docs/core_catalog/bindings/random.lm2#L198)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_rand_r`](../../docs/core_catalog/bindings/random.lm2#L198):**
 
   ```lm2
-  random\ea_libc\lmx_ea_rand_r(state := input_state)
+  random\ea_libc\lmx_ea_rand_r(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -650,10 +650,10 @@ HighestBitExample:
 
 - [`random\lmx_rng_next`](../../docs/core_catalog/bindings/random.lm2#L3165)
 
-  **Call shape:**
+  **Call shape [`lmx_rng_next`](../../docs/core_catalog/bindings/random.lm2#L3165):**
 
   ```lm2
-  random\xoshiro\lmx_rng_next(rng := input_rng)
+  random\xoshiro\lmx_rng_next(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -675,7 +675,7 @@ Examples:
         @c.lmx_rng: rng
         return: c.uint64_t
         run:
-            return: random\lmx_rng_next(rng := rng)
+            return: random\lmx_rng_next(rng)
 ```
 
 Native inputs of this example:
@@ -701,7 +701,7 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg32_random`](../../docs/core_catalog/bindings/random.lm2#L2447)
 
-  **Call shape:**
+  **Call shape [`pcg32_random`](../../docs/core_catalog/bindings/random.lm2#L2447):**
 
   ```lm2
   random\pcg_c\pcg32_random()
@@ -715,7 +715,7 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg64_random`](../../docs/core_catalog/bindings/random.lm2#L2455)
 
-  **Call shape:**
+  **Call shape [`pcg64_random`](../../docs/core_catalog/bindings/random.lm2#L2455):**
 
   ```lm2
   random\pcg_c\pcg64_random()
@@ -734,10 +734,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_mcg_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L624)
 
-  **Call shape:**
+  **Call shape [`pcg_mcg_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L624):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_128_rxs_m_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_mcg_128_rxs_m_64_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -748,10 +748,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_mcg_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L629)
 
-  **Call shape:**
+  **Call shape [`pcg_mcg_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L629):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_128_xsh_rr_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_mcg_128_xsh_rr_64_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -762,10 +762,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_mcg_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L634)
 
-  **Call shape:**
+  **Call shape [`pcg_mcg_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L634):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_128_xsh_rs_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_mcg_128_xsh_rs_64_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -776,10 +776,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_mcg_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L639)
 
-  **Call shape:**
+  **Call shape [`pcg_mcg_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L639):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_128_xsl_rr_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_mcg_128_xsl_rr_64_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -790,10 +790,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_mcg_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L721)
 
-  **Call shape:**
+  **Call shape [`pcg_mcg_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L721):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_16_rxs_m_8_random_r(rng := input_rng)
+  random\pcg_c\pcg_mcg_16_rxs_m_8_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -804,10 +804,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_mcg_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L726)
 
-  **Call shape:**
+  **Call shape [`pcg_mcg_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L726):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_16_xsh_rr_8_random_r(rng := input_rng)
+  random\pcg_c\pcg_mcg_16_xsh_rr_8_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -818,10 +818,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_mcg_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L731)
 
-  **Call shape:**
+  **Call shape [`pcg_mcg_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L731):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_16_xsh_rs_8_random_r(rng := input_rng)
+  random\pcg_c\pcg_mcg_16_xsh_rs_8_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -832,10 +832,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_mcg_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L792)
 
-  **Call shape:**
+  **Call shape [`pcg_mcg_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L792):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_32_rxs_m_16_random_r(rng := input_rng)
+  random\pcg_c\pcg_mcg_32_rxs_m_16_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -846,10 +846,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_mcg_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L797)
 
-  **Call shape:**
+  **Call shape [`pcg_mcg_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L797):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_32_xsh_rr_16_random_r(rng := input_rng)
+  random\pcg_c\pcg_mcg_32_xsh_rr_16_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -860,10 +860,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_mcg_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L802)
 
-  **Call shape:**
+  **Call shape [`pcg_mcg_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L802):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_32_xsh_rs_16_random_r(rng := input_rng)
+  random\pcg_c\pcg_mcg_32_xsh_rs_16_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -874,10 +874,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_mcg_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L874)
 
-  **Call shape:**
+  **Call shape [`pcg_mcg_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L874):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_64_rxs_m_32_random_r(rng := input_rng)
+  random\pcg_c\pcg_mcg_64_rxs_m_32_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -888,10 +888,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_mcg_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L879)
 
-  **Call shape:**
+  **Call shape [`pcg_mcg_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L879):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_64_xsh_rr_32_random_r(rng := input_rng)
+  random\pcg_c\pcg_mcg_64_xsh_rr_32_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -902,10 +902,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_mcg_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L884)
 
-  **Call shape:**
+  **Call shape [`pcg_mcg_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L884):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_64_xsh_rs_32_random_r(rng := input_rng)
+  random\pcg_c\pcg_mcg_64_xsh_rs_32_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -916,10 +916,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_mcg_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L889)
 
-  **Call shape:**
+  **Call shape [`pcg_mcg_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L889):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_64_xsl_rr_32_random_r(rng := input_rng)
+  random\pcg_c\pcg_mcg_64_xsl_rr_32_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -935,10 +935,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_oneseq_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L644)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L644):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_rxs_m_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_128_rxs_m_64_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -949,10 +949,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_oneseq_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L600)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L600):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_rxs_m_xs_128_random_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_128_rxs_m_xs_128_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -963,10 +963,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_oneseq_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L649)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L649):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_xsh_rr_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_128_xsh_rr_64_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -977,10 +977,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_oneseq_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L654)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L654):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_xsh_rs_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_128_xsh_rs_64_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -991,10 +991,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_oneseq_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L659)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L659):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_xsl_rr_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_128_xsl_rr_64_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1005,10 +1005,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_oneseq_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L605)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L605):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_xsl_rr_rr_128_random_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_128_xsl_rr_rr_128_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1021,10 +1021,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   Generation functions for RXS M
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L737):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_16_rxs_m_8_random_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_16_rxs_m_8_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1035,10 +1035,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_oneseq_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L707)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L707):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_16_rxs_m_xs_16_random_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_16_rxs_m_xs_16_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1051,10 +1051,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   Generation functions for XSH RR
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L743):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_16_xsh_rr_8_random_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_16_xsh_rr_8_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1067,10 +1067,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   Generation functions for XSH RS
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L749):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_16_xsh_rs_8_random_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_16_xsh_rs_8_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1081,10 +1081,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_oneseq_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L807)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L807):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_32_rxs_m_16_random_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_32_rxs_m_16_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1095,10 +1095,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_oneseq_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L841)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L841):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_32_rxs_m_xs_32_random_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_32_rxs_m_xs_32_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1109,10 +1109,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_oneseq_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L812)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L812):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_32_xsh_rr_16_random_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_32_xsh_rr_16_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1123,10 +1123,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_oneseq_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L817)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L817):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_32_xsh_rs_16_random_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_32_xsh_rs_16_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1137,10 +1137,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_oneseq_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L894)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L894):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_rxs_m_32_random_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_64_rxs_m_32_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1151,10 +1151,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_oneseq_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L939)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L939):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_rxs_m_xs_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_64_rxs_m_xs_64_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1165,10 +1165,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_oneseq_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L899)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L899):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_xsh_rr_32_random_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_64_xsh_rr_32_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1179,10 +1179,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_oneseq_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L904)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L904):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_xsh_rs_32_random_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_64_xsh_rs_32_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1195,10 +1195,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   Generation functions for XSL RR (only defined for "large" types)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L910):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_xsl_rr_32_random_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_64_xsl_rr_32_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1211,10 +1211,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   Generation functions for XSL RR RR (only defined for "large" types)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L945):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_xsl_rr_rr_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_64_xsl_rr_rr_64_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1227,10 +1227,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   Generation functions for RXS M XS (no MCG versions because they don't make sense when you want to use the entire state)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_8_rxs_m_xs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L985):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_8_rxs_m_xs_8_random_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_8_rxs_m_xs_8_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1246,10 +1246,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_setseq_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1029)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1029):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_rxs_m_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_128_rxs_m_64_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1260,10 +1260,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_setseq_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1015)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1015):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_rxs_m_xs_128_random_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_128_rxs_m_xs_128_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1274,10 +1274,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_setseq_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1034)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1034):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_xsh_rr_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_128_xsh_rr_64_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1288,10 +1288,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_setseq_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1039)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1039):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_xsh_rs_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_128_xsh_rs_64_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1302,10 +1302,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_setseq_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1044)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1044):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_xsl_rr_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_128_xsl_rr_64_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1316,10 +1316,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_setseq_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1020)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1020):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_xsl_rr_rr_128_random_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_128_xsl_rr_rr_128_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1330,10 +1330,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_setseq_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1071)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1071):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_16_rxs_m_8_random_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_16_rxs_m_8_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1344,10 +1344,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_setseq_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1062)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1062):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_16_rxs_m_xs_16_random_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_16_rxs_m_xs_16_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1358,10 +1358,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_setseq_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1076)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1076):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_16_xsh_rr_8_random_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_16_xsh_rr_8_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1372,10 +1372,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_setseq_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1081)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1081):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_16_xsh_rs_8_random_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_16_xsh_rs_8_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1386,10 +1386,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_setseq_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1099)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1099):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_32_rxs_m_16_random_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_32_rxs_m_16_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1400,10 +1400,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_setseq_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L1118)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L1118):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_32_rxs_m_xs_32_random_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_32_rxs_m_xs_32_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1414,10 +1414,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_setseq_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1104)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1104):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_32_xsh_rr_16_random_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_32_xsh_rr_16_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1428,10 +1428,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_setseq_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1109)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1109):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_32_xsh_rs_16_random_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_32_xsh_rs_16_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1442,10 +1442,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_setseq_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L1136)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L1136):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_rxs_m_32_random_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_64_rxs_m_32_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1456,10 +1456,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_setseq_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1160)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1160):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_rxs_m_xs_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_64_rxs_m_xs_64_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1470,10 +1470,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_setseq_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L1141)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L1141):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_xsh_rr_32_random_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_64_xsh_rr_32_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1484,10 +1484,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_setseq_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L1146)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L1146):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_xsh_rs_32_random_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_64_xsh_rs_32_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1498,10 +1498,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_setseq_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L1151)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L1151):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_xsl_rr_32_random_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_64_xsl_rr_32_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1512,10 +1512,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_setseq_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1165)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1165):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_xsl_rr_rr_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_64_xsl_rr_rr_64_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1526,10 +1526,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_setseq_8_rxs_m_xs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1183)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_8_rxs_m_xs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1183):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_8_rxs_m_xs_8_random_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_8_rxs_m_xs_8_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1545,10 +1545,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_unique_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L664)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L664):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_rxs_m_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_unique_128_rxs_m_64_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1559,10 +1559,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_unique_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L610)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L610):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_rxs_m_xs_128_random_r(rng := input_rng)
+  random\pcg_c\pcg_unique_128_rxs_m_xs_128_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1573,10 +1573,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_unique_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L669)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L669):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_xsh_rr_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_unique_128_xsh_rr_64_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1587,10 +1587,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_unique_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L674)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L674):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_xsh_rs_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_unique_128_xsh_rs_64_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1601,10 +1601,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_unique_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L679)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L679):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_xsl_rr_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_unique_128_xsl_rr_64_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1615,10 +1615,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_unique_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L615)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L615):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_xsl_rr_rr_128_random_r(rng := input_rng)
+  random\pcg_c\pcg_unique_128_xsl_rr_rr_128_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1629,10 +1629,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_unique_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L754)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L754):**
 
   ```lm2
-  random\pcg_c\pcg_unique_16_rxs_m_8_random_r(rng := input_rng)
+  random\pcg_c\pcg_unique_16_rxs_m_8_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1643,10 +1643,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_unique_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L712)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L712):**
 
   ```lm2
-  random\pcg_c\pcg_unique_16_rxs_m_xs_16_random_r(rng := input_rng)
+  random\pcg_c\pcg_unique_16_rxs_m_xs_16_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1657,10 +1657,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_unique_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L759)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L759):**
 
   ```lm2
-  random\pcg_c\pcg_unique_16_xsh_rr_8_random_r(rng := input_rng)
+  random\pcg_c\pcg_unique_16_xsh_rr_8_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1671,10 +1671,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_unique_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L764)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L764):**
 
   ```lm2
-  random\pcg_c\pcg_unique_16_xsh_rs_8_random_r(rng := input_rng)
+  random\pcg_c\pcg_unique_16_xsh_rs_8_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1685,10 +1685,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_unique_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L822)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L822):**
 
   ```lm2
-  random\pcg_c\pcg_unique_32_rxs_m_16_random_r(rng := input_rng)
+  random\pcg_c\pcg_unique_32_rxs_m_16_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1699,10 +1699,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_unique_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L846)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L846):**
 
   ```lm2
-  random\pcg_c\pcg_unique_32_rxs_m_xs_32_random_r(rng := input_rng)
+  random\pcg_c\pcg_unique_32_rxs_m_xs_32_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1713,10 +1713,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_unique_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L827)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L827):**
 
   ```lm2
-  random\pcg_c\pcg_unique_32_xsh_rr_16_random_r(rng := input_rng)
+  random\pcg_c\pcg_unique_32_xsh_rr_16_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1727,10 +1727,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_unique_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L832)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L832):**
 
   ```lm2
-  random\pcg_c\pcg_unique_32_xsh_rs_16_random_r(rng := input_rng)
+  random\pcg_c\pcg_unique_32_xsh_rs_16_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1741,10 +1741,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_unique_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L915)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L915):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_rxs_m_32_random_r(rng := input_rng)
+  random\pcg_c\pcg_unique_64_rxs_m_32_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1755,10 +1755,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_unique_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L950)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L950):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_rxs_m_xs_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_unique_64_rxs_m_xs_64_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1769,10 +1769,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_unique_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L920)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L920):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_xsh_rr_32_random_r(rng := input_rng)
+  random\pcg_c\pcg_unique_64_xsh_rr_32_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1783,10 +1783,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_unique_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L925)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L925):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_xsh_rs_32_random_r(rng := input_rng)
+  random\pcg_c\pcg_unique_64_xsh_rs_32_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1797,10 +1797,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_unique_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L930)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L930):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_xsl_rr_32_random_r(rng := input_rng)
+  random\pcg_c\pcg_unique_64_xsl_rr_32_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1811,10 +1811,10 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 - [`random\pcg_unique_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L955)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L955):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_xsl_rr_rr_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_unique_64_xsl_rr_rr_64_random_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1843,7 +1843,7 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   **Result:** a random value in the range of [0.0, 1.0).
 
-  **Call shape:**
+  **Call shape [`SDL_randf`](../../docs/core_catalog/bindings/random.lm2#L2857):**
 
   ```lm2
   random\sdl\randf()
@@ -1861,10 +1861,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   **Result:** a random value in the range of [0.0, 1.0).
 
-  **Call shape:**
+  **Call shape [`SDL_randf_r`](../../docs/core_catalog/bindings/random.lm2#L2880):**
 
   ```lm2
-  random\sdl\randf_r(state := input_state)
+  random\sdl\randf_r(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1877,10 +1877,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   Enabled by default in the complete mathematical target. This uses the current permissive implementations selected instead of GPL Cubature.
 
-  **Call shape:**
+  **Call shape [`c99_gsl_rng_uniform`](../../docs/core_catalog/bindings/random.lm2#L3176):**
 
   ```lm2
-  random\xoshiro\c99_gsl_rng_uniform(rng := input_rng)
+  random\xoshiro\c99_gsl_rng_uniform(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1891,10 +1891,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\random_range_f64`](../../docs/core_catalog/bindings/random.lm2#L237)
 
-  **Call shape:**
+  **Call shape [`gb_random_range_f64`](../../docs/core_catalog/bindings/random.lm2#L237):**
 
   ```lm2
-  random\gb\random_range_f64(r := input_r; lower_inc := input_lower_inc; higher_inc := input_higher_inc)
+  random\gb\random_range_f64(input_r input_lower_inc input_higher_inc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1905,10 +1905,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\random_range_i64`](../../docs/core_catalog/bindings/random.lm2#L251)
 
-  **Call shape:**
+  **Call shape [`gb_random_range_i64`](../../docs/core_catalog/bindings/random.lm2#L251):**
 
   ```lm2
-  random\gb\random_range_i64(r := input_r; lower_inc := input_lower_inc; higher_inc := input_higher_inc)
+  random\gb\random_range_i64(input_r input_lower_inc input_higher_inc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1919,10 +1919,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\random_range_isize`](../../docs/core_catalog/bindings/random.lm2#L265)
 
-  **Call shape:**
+  **Call shape [`gb_random_range_isize`](../../docs/core_catalog/bindings/random.lm2#L265):**
 
   ```lm2
-  random\gb\random_range_isize(r := input_r; lower_inc := input_lower_inc; higher_inc := input_higher_inc)
+  random\gb\random_range_isize(input_r input_lower_inc input_higher_inc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1935,10 +1935,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   Uniform dyadic double in [0, 1), using the high 53 bits.
 
-  **Call shape:**
+  **Call shape [`lmx_rng_uniform`](../../docs/core_catalog/bindings/random.lm2#L3182):**
 
   ```lm2
-  random\xoshiro\lmx_rng_uniform(rng := input_rng)
+  random\xoshiro\lmx_rng_uniform(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1954,10 +1954,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg32_boundedrand`](../../docs/core_catalog/bindings/random.lm2#L1321)
 
-  **Call shape:**
+  **Call shape [`pcg32_boundedrand`](../../docs/core_catalog/bindings/random.lm2#L1321):**
 
   ```lm2
-  random\pcg_c\pcg32_boundedrand(bound := input_bound)
+  random\pcg_c\pcg32_boundedrand(input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1968,10 +1968,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg64_boundedrand`](../../docs/core_catalog/bindings/random.lm2#L1375)
 
-  **Call shape:**
+  **Call shape [`pcg64_boundedrand`](../../docs/core_catalog/bindings/random.lm2#L1375):**
 
   ```lm2
-  random\pcg_c\pcg64_boundedrand(bound := input_bound)
+  random\pcg_c\pcg64_boundedrand(input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1990,10 +1990,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_mcg_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1562)
 
-  **Call shape:**
+  **Call shape [`pcg_mcg_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1562):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_128_rxs_m_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_mcg_128_rxs_m_64_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2004,10 +2004,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_mcg_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1568)
 
-  **Call shape:**
+  **Call shape [`pcg_mcg_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1568):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_128_xsh_rr_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_mcg_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2018,10 +2018,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_mcg_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1574)
 
-  **Call shape:**
+  **Call shape [`pcg_mcg_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1574):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_128_xsh_rs_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_mcg_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2032,10 +2032,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_mcg_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1580)
 
-  **Call shape:**
+  **Call shape [`pcg_mcg_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1580):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_128_xsl_rr_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_mcg_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2046,10 +2046,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_mcg_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1702)
 
-  **Call shape:**
+  **Call shape [`pcg_mcg_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1702):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_16_rxs_m_8_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_mcg_16_rxs_m_8_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2060,10 +2060,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_mcg_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1708)
 
-  **Call shape:**
+  **Call shape [`pcg_mcg_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1708):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_16_xsh_rr_8_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_mcg_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2074,10 +2074,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_mcg_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1714)
 
-  **Call shape:**
+  **Call shape [`pcg_mcg_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1714):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_16_xsh_rs_8_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_mcg_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2088,10 +2088,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_mcg_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1762)
 
-  **Call shape:**
+  **Call shape [`pcg_mcg_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1762):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_32_rxs_m_16_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_mcg_32_rxs_m_16_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2102,10 +2102,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_mcg_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1768)
 
-  **Call shape:**
+  **Call shape [`pcg_mcg_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1768):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_32_xsh_rr_16_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_mcg_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2116,10 +2116,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_mcg_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1774)
 
-  **Call shape:**
+  **Call shape [`pcg_mcg_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1774):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_32_xsh_rs_16_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_mcg_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2130,10 +2130,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_mcg_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1884)
 
-  **Call shape:**
+  **Call shape [`pcg_mcg_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1884):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_64_rxs_m_32_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_mcg_64_rxs_m_32_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2144,10 +2144,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_mcg_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1890)
 
-  **Call shape:**
+  **Call shape [`pcg_mcg_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1890):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_64_xsh_rr_32_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_mcg_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2158,10 +2158,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_mcg_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1896)
 
-  **Call shape:**
+  **Call shape [`pcg_mcg_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1896):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_64_xsh_rs_32_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_mcg_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2172,10 +2172,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_mcg_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1902)
 
-  **Call shape:**
+  **Call shape [`pcg_mcg_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1902):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_64_xsl_rr_32_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_mcg_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2194,10 +2194,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_oneseq_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1586)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1586):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_rxs_m_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_oneseq_128_rxs_m_64_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2208,10 +2208,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_oneseq_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1488)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1488):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_rxs_m_xs_128_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_oneseq_128_rxs_m_xs_128_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2222,10 +2222,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_oneseq_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1592)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1592):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_xsh_rr_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_oneseq_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2236,10 +2236,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_oneseq_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1598)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1598):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_xsh_rs_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_oneseq_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2250,10 +2250,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_oneseq_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1604)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1604):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_xsl_rr_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_oneseq_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2264,10 +2264,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1494)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1494):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2278,10 +2278,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_oneseq_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1720)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1720):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_16_rxs_m_8_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_oneseq_16_rxs_m_8_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2292,10 +2292,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_oneseq_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1640)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1640):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_16_rxs_m_xs_16_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_oneseq_16_rxs_m_xs_16_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2306,10 +2306,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_oneseq_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1726)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1726):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_16_xsh_rr_8_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_oneseq_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2320,10 +2320,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_oneseq_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1732)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1732):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_16_xsh_rs_8_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_oneseq_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2334,10 +2334,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_oneseq_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1780)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1780):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_32_rxs_m_16_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_oneseq_32_rxs_m_16_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2348,10 +2348,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_oneseq_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1822)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1822):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_32_rxs_m_xs_32_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_oneseq_32_rxs_m_xs_32_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2362,10 +2362,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_oneseq_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1786)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1786):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_32_xsh_rr_16_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_oneseq_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2376,10 +2376,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_oneseq_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1792)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1792):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_32_xsh_rs_16_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_oneseq_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2390,10 +2390,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_oneseq_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1908)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1908):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_rxs_m_32_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_oneseq_64_rxs_m_32_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2404,10 +2404,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_oneseq_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1962)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1962):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_rxs_m_xs_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_oneseq_64_rxs_m_xs_64_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2418,10 +2418,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_oneseq_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1914)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1914):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_xsh_rr_32_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_oneseq_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2432,10 +2432,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_oneseq_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1920)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1920):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_xsh_rs_32_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_oneseq_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2446,10 +2446,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_oneseq_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1926)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1926):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_xsl_rr_32_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_oneseq_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2460,10 +2460,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1968)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1968):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2474,10 +2474,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_oneseq_8_rxs_m_xs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2036)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_8_rxs_m_xs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2036):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_8_rxs_m_xs_8_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_oneseq_8_rxs_m_xs_8_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2496,10 +2496,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_setseq_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2122)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2122):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_rxs_m_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_setseq_128_rxs_m_64_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2510,10 +2510,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_setseq_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2094)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2094):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_rxs_m_xs_128_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_setseq_128_rxs_m_xs_128_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2524,10 +2524,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_setseq_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2128)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2128):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_xsh_rr_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_setseq_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2538,10 +2538,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_setseq_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2134)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2134):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_xsh_rs_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_setseq_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2552,10 +2552,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_setseq_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2140)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2140):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_xsl_rr_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_setseq_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2566,10 +2566,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_setseq_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2100)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2100):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_xsl_rr_rr_128_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_setseq_128_xsl_rr_rr_128_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2580,10 +2580,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_setseq_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2200)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2200):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_16_rxs_m_8_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_setseq_16_rxs_m_8_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2594,10 +2594,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_setseq_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2178)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2178):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_16_rxs_m_xs_16_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_setseq_16_rxs_m_xs_16_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2608,10 +2608,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_setseq_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2206)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2206):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_16_xsh_rr_8_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_setseq_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2622,10 +2622,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_setseq_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2212)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2212):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_16_xsh_rs_8_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_setseq_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2636,10 +2636,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_setseq_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2224)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2224):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_32_rxs_m_16_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_setseq_32_rxs_m_16_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2650,10 +2650,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_setseq_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2248)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2248):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_32_rxs_m_xs_32_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_setseq_32_rxs_m_xs_32_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2664,10 +2664,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_setseq_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2230)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2230):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_32_xsh_rr_16_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_setseq_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2678,10 +2678,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_setseq_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2236)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2236):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_32_xsh_rs_16_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_setseq_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2692,10 +2692,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_setseq_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2283)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2283):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_rxs_m_32_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_setseq_64_rxs_m_32_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2706,10 +2706,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_setseq_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2313)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2313):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_rxs_m_xs_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_setseq_64_rxs_m_xs_64_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2720,10 +2720,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_setseq_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2289)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2289):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_xsh_rr_32_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_setseq_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2734,10 +2734,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_setseq_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2295)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2295):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_xsh_rs_32_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_setseq_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2748,10 +2748,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_setseq_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2301)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2301):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_xsl_rr_32_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_setseq_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2762,10 +2762,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_setseq_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2319)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2319):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_xsl_rr_rr_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_setseq_64_xsl_rr_rr_64_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2776,10 +2776,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_setseq_8_rxs_m_xs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2354)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_8_rxs_m_xs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2354):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_8_rxs_m_xs_8_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_setseq_8_rxs_m_xs_8_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2798,10 +2798,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_unique_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1610)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1610):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_rxs_m_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_unique_128_rxs_m_64_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2812,10 +2812,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_unique_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1500)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1500):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_rxs_m_xs_128_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_unique_128_rxs_m_xs_128_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2826,10 +2826,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_unique_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1616)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1616):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_xsh_rr_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_unique_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2840,10 +2840,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_unique_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1622)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1622):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_xsh_rs_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_unique_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2854,10 +2854,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_unique_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1628)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1628):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_xsl_rr_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_unique_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2868,10 +2868,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_unique_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1506)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1506):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_xsl_rr_rr_128_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_unique_128_xsl_rr_rr_128_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2882,10 +2882,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_unique_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1738)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1738):**
 
   ```lm2
-  random\pcg_c\pcg_unique_16_rxs_m_8_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_unique_16_rxs_m_8_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2896,10 +2896,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_unique_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1646)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1646):**
 
   ```lm2
-  random\pcg_c\pcg_unique_16_rxs_m_xs_16_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_unique_16_rxs_m_xs_16_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2910,10 +2910,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_unique_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1744)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1744):**
 
   ```lm2
-  random\pcg_c\pcg_unique_16_xsh_rr_8_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_unique_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2924,10 +2924,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_unique_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1750)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1750):**
 
   ```lm2
-  random\pcg_c\pcg_unique_16_xsh_rs_8_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_unique_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2938,10 +2938,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_unique_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1798)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1798):**
 
   ```lm2
-  random\pcg_c\pcg_unique_32_rxs_m_16_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_unique_32_rxs_m_16_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2952,10 +2952,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_unique_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1828)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1828):**
 
   ```lm2
-  random\pcg_c\pcg_unique_32_rxs_m_xs_32_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_unique_32_rxs_m_xs_32_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2966,10 +2966,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_unique_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1804)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1804):**
 
   ```lm2
-  random\pcg_c\pcg_unique_32_xsh_rr_16_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_unique_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2980,10 +2980,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_unique_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1810)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1810):**
 
   ```lm2
-  random\pcg_c\pcg_unique_32_xsh_rs_16_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_unique_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2994,10 +2994,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_unique_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1932)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1932):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_rxs_m_32_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_unique_64_rxs_m_32_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3008,10 +3008,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_unique_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1974)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1974):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_rxs_m_xs_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_unique_64_rxs_m_xs_64_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3022,10 +3022,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_unique_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1938)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1938):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_xsh_rr_32_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_unique_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3036,10 +3036,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_unique_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1944)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1944):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_xsh_rs_32_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_unique_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3050,10 +3050,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_unique_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1950)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1950):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_xsl_rr_32_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_unique_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3064,10 +3064,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_unique_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1980)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1980):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_xsl_rr_rr_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_unique_64_xsl_rr_rr_64_boundedrand_r(input_rng input_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3088,10 +3088,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\lmx_rng_jump`](../../docs/core_catalog/bindings/random.lm2#L3190)
 
-  **Call shape:**
+  **Call shape [`lmx_rng_jump`](../../docs/core_catalog/bindings/random.lm2#L3190):**
 
   ```lm2
-  random\xoshiro\lmx_rng_jump(rng := input_rng)
+  random\xoshiro\lmx_rng_jump(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3102,10 +3102,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\lmx_rng_jump_ce`](../../docs/core_catalog/bindings/random.lm2#L3155)
 
-  **Call shape:**
+  **Call shape [`lmx_rng_jump_ce`](../../docs/core_catalog/bindings/random.lm2#L3155):**
 
   ```lm2
-  random\xoshiro\lmx_rng_jump_ce(rng := input_rng; c := input_c; e := input_e)
+  random\xoshiro\lmx_rng_jump_ce(input_rng input_c input_e)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3116,10 +3116,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\lmx_rng_jump_n`](../../docs/core_catalog/bindings/random.lm2#L3130)
 
-  **Call shape:**
+  **Call shape [`lmx_rng_jump_n`](../../docs/core_catalog/bindings/random.lm2#L3130):**
 
   ```lm2
-  random\xoshiro\lmx_rng_jump_n(rng := input_rng; jump := input_jump)
+  random\xoshiro\lmx_rng_jump_n(input_rng input_jump)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3130,10 +3130,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\lmx_rng_long_jump`](../../docs/core_catalog/bindings/random.lm2#L3195)
 
-  **Call shape:**
+  **Call shape [`lmx_rng_long_jump`](../../docs/core_catalog/bindings/random.lm2#L3195):**
 
   ```lm2
-  random\xoshiro\lmx_rng_long_jump(rng := input_rng)
+  random\xoshiro\lmx_rng_long_jump(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3144,10 +3144,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg32_advance`](../../docs/core_catalog/bindings/random.lm2#L1383)
 
-  **Call shape:**
+  **Call shape [`pcg32_advance`](../../docs/core_catalog/bindings/random.lm2#L1383):**
 
   ```lm2
-  random\pcg_c\pcg32_advance(delta := input_delta)
+  random\pcg_c\pcg32_advance(input_delta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3158,10 +3158,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg64_advance`](../../docs/core_catalog/bindings/random.lm2#L1200)
 
-  **Call shape:**
+  **Call shape [`pcg64_advance`](../../docs/core_catalog/bindings/random.lm2#L1200):**
 
   ```lm2
-  random\pcg_c\pcg64_advance(delta := input_delta)
+  random\pcg_c\pcg64_advance(input_delta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3172,10 +3172,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_advance_lcg_128`](../../docs/core_catalog/bindings/random.lm2#L1239)
 
-  **Call shape:**
+  **Call shape [`pcg_advance_lcg_128`](../../docs/core_catalog/bindings/random.lm2#L1239):**
 
   ```lm2
-  random\pcg_c\pcg_advance_lcg_128(state := input_state; delta := input_delta; cur_mult := input_cur_mult; cur_plus := input_cur_plus)
+  random\pcg_c\pcg_advance_lcg_128(input_state input_delta input_cur_mult input_cur_plus)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3188,10 +3188,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   Multi-step advance functions (jump-ahead, jump-back)
 
-  **Call shape:**
+  **Call shape [`pcg_advance_lcg_16`](../../docs/core_catalog/bindings/random.lm2#L1289):**
 
   ```lm2
-  random\pcg_c\pcg_advance_lcg_16(state := input_state; delta := input_delta; cur_mult := input_cur_mult; cur_plus := input_cur_plus)
+  random\pcg_c\pcg_advance_lcg_16(input_state input_delta input_cur_mult input_cur_plus)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3204,10 +3204,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   Multi-step advance functions (jump-ahead, jump-back)
 
-  **Call shape:**
+  **Call shape [`pcg_advance_lcg_32`](../../docs/core_catalog/bindings/random.lm2#L1346):**
 
   ```lm2
-  random\pcg_c\pcg_advance_lcg_32(state := input_state; delta := input_delta; cur_mult := input_cur_mult; cur_plus := input_cur_plus)
+  random\pcg_c\pcg_advance_lcg_32(input_state input_delta input_cur_mult input_cur_plus)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3220,10 +3220,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   Multi-step advance functions (jump-ahead, jump-back)
 
-  **Call shape:**
+  **Call shape [`pcg_advance_lcg_64`](../../docs/core_catalog/bindings/random.lm2#L1424):**
 
   ```lm2
-  random\pcg_c\pcg_advance_lcg_64(state := input_state; delta := input_delta; cur_mult := input_cur_mult; cur_plus := input_cur_plus)
+  random\pcg_c\pcg_advance_lcg_64(input_state input_delta input_cur_mult input_cur_plus)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3236,10 +3236,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   Multi-step advance functions (jump-ahead, jump-back)
 
-  **Call shape:**
+  **Call shape [`pcg_advance_lcg_8`](../../docs/core_catalog/bindings/random.lm2#L1476):**
 
   ```lm2
-  random\pcg_c\pcg_advance_lcg_8(state := input_state; delta := input_delta; cur_mult := input_cur_mult; cur_plus := input_cur_plus)
+  random\pcg_c\pcg_advance_lcg_8(input_state input_delta input_cur_mult input_cur_plus)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3250,10 +3250,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_mcg_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1516)
 
-  **Call shape:**
+  **Call shape [`pcg_mcg_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1516):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_128_advance_r(rng := input_rng; delta := input_delta)
+  random\pcg_c\pcg_mcg_128_advance_r(input_rng input_delta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3264,10 +3264,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_mcg_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1656)
 
-  **Call shape:**
+  **Call shape [`pcg_mcg_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1656):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_16_advance_r(rng := input_rng; delta := input_delta)
+  random\pcg_c\pcg_mcg_16_advance_r(input_rng input_delta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3278,10 +3278,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_mcg_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1838)
 
-  **Call shape:**
+  **Call shape [`pcg_mcg_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1838):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_32_advance_r(rng := input_rng; delta := input_delta)
+  random\pcg_c\pcg_mcg_32_advance_r(input_rng input_delta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3292,10 +3292,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_mcg_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1990)
 
-  **Call shape:**
+  **Call shape [`pcg_mcg_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1990):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_64_advance_r(rng := input_rng; delta := input_delta)
+  random\pcg_c\pcg_mcg_64_advance_r(input_rng input_delta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3306,10 +3306,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_mcg_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2046)
 
-  **Call shape:**
+  **Call shape [`pcg_mcg_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2046):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_8_advance_r(rng := input_rng; delta := input_delta)
+  random\pcg_c\pcg_mcg_8_advance_r(input_rng input_delta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3320,10 +3320,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_oneseq_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1522)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1522):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_advance_r(rng := input_rng; delta := input_delta)
+  random\pcg_c\pcg_oneseq_128_advance_r(input_rng input_delta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3334,10 +3334,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_oneseq_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1662)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1662):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_16_advance_r(rng := input_rng; delta := input_delta)
+  random\pcg_c\pcg_oneseq_16_advance_r(input_rng input_delta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3348,10 +3348,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_oneseq_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1844)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1844):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_32_advance_r(rng := input_rng; delta := input_delta)
+  random\pcg_c\pcg_oneseq_32_advance_r(input_rng input_delta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3362,10 +3362,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_oneseq_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1996)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1996):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_advance_r(rng := input_rng; delta := input_delta)
+  random\pcg_c\pcg_oneseq_64_advance_r(input_rng input_delta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3376,10 +3376,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_oneseq_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2052)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2052):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_8_advance_r(rng := input_rng; delta := input_delta)
+  random\pcg_c\pcg_oneseq_8_advance_r(input_rng input_delta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3390,10 +3390,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_setseq_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2110)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2110):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_advance_r(rng := input_rng; delta := input_delta)
+  random\pcg_c\pcg_setseq_128_advance_r(input_rng input_delta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3404,10 +3404,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_setseq_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2188)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2188):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_16_advance_r(rng := input_rng; delta := input_delta)
+  random\pcg_c\pcg_setseq_16_advance_r(input_rng input_delta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3418,10 +3418,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_setseq_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2258)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2258):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_32_advance_r(rng := input_rng; delta := input_delta)
+  random\pcg_c\pcg_setseq_32_advance_r(input_rng input_delta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3432,10 +3432,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_setseq_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2329)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2329):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_advance_r(rng := input_rng; delta := input_delta)
+  random\pcg_c\pcg_setseq_64_advance_r(input_rng input_delta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3446,10 +3446,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_setseq_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2364)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2364):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_8_advance_r(rng := input_rng; delta := input_delta)
+  random\pcg_c\pcg_setseq_8_advance_r(input_rng input_delta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3460,10 +3460,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_unique_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1528)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1528):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_advance_r(rng := input_rng; delta := input_delta)
+  random\pcg_c\pcg_unique_128_advance_r(input_rng input_delta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3474,10 +3474,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_unique_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1668)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1668):**
 
   ```lm2
-  random\pcg_c\pcg_unique_16_advance_r(rng := input_rng; delta := input_delta)
+  random\pcg_c\pcg_unique_16_advance_r(input_rng input_delta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3488,10 +3488,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_unique_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1850)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1850):**
 
   ```lm2
-  random\pcg_c\pcg_unique_32_advance_r(rng := input_rng; delta := input_delta)
+  random\pcg_c\pcg_unique_32_advance_r(input_rng input_delta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3502,10 +3502,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_unique_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2002)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2002):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_advance_r(rng := input_rng; delta := input_delta)
+  random\pcg_c\pcg_unique_64_advance_r(input_rng input_delta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3516,10 +3516,10 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 - [`random\pcg_unique_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2058)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2058):**
 
   ```lm2
-  random\pcg_c\pcg_unique_8_advance_r(rng := input_rng; delta := input_delta)
+  random\pcg_c\pcg_unique_8_advance_r(input_rng input_delta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3550,30 +3550,38 @@ A Sobol sequence provides low-discrepancy coverage of a multidimensional region.
 
   Source-grounded example from the component help. Expected result: 11. Execution: NOT_RUN.
 
-  Source: [lmx_sobol.h:8](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L8)
+  **Call shape [`lmx_sobol_i4_bit_hi1`](../../docs/core_catalog/bindings/random.lm2#L2992):**
+
+  ```lm2
+  random\sobol\lmx_sobol_i4_bit_hi1(input_n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lmx_sobol.h:8](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L8) · [sobol_c99.c:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L84)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sobol.md#method-capi_e2f2b23ce8df5e52).
 
 - [`random\lmx_sobol_i4_bit_lo0`](../../docs/core_catalog/bindings/random.lm2#L2997)
 
-  **Call shape:**
+  **Call shape [`lmx_sobol_i4_bit_lo0`](../../docs/core_catalog/bindings/random.lm2#L2997):**
 
   ```lm2
-  random\sobol\lmx_sobol_i4_bit_lo0(n := input_n)
+  random\sobol\lmx_sobol_i4_bit_lo0(input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [lmx_sobol.h:9](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L9)
+  Source: [lmx_sobol.h:9](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L9) · [sobol_c99.c:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L153)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sobol.md#method-capi_4293619bb2990ed0).
 
 - [`random\lmx_sobol_i4_sobol`](../../docs/core_catalog/bindings/random.lm2#L3066)
 
-  **Call shape:**
+  **Call shape [`lmx_sobol_i4_sobol`](../../docs/core_catalog/bindings/random.lm2#L3066):**
 
   ```lm2
-  random\sobol\lmx_sobol_i4_sobol(dim_num := input_dim_num; seed := input_seed; quasi := input_quasi)
+  random\sobol\lmx_sobol_i4_sobol(input_dim_num input_seed input_quasi)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3584,10 +3592,10 @@ A Sobol sequence provides low-discrepancy coverage of a multidimensional region.
 
 - [`random\lmx_sobol_i4_sobol_generate`](../../docs/core_catalog/bindings/random.lm2#L2983)
 
-  **Call shape:**
+  **Call shape [`lmx_sobol_i4_sobol_generate`](../../docs/core_catalog/bindings/random.lm2#L2983):**
 
   ```lm2
-  random\sobol\lmx_sobol_i4_sobol_generate(m := input_m; n := input_n; skip := input_skip)
+  random\sobol\lmx_sobol_i4_sobol_generate(input_m input_n input_skip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3598,24 +3606,24 @@ A Sobol sequence provides low-discrepancy coverage of a multidimensional region.
 
 - [`random\lmx_sobol_i4_uniform`](../../docs/core_catalog/bindings/random.lm2#L3053)
 
-  **Call shape:**
+  **Call shape [`lmx_sobol_i4_uniform`](../../docs/core_catalog/bindings/random.lm2#L3053):**
 
   ```lm2
-  random\sobol\lmx_sobol_i4_uniform(b := input_b; c := input_c; seed := input_seed)
+  random\sobol\lmx_sobol_i4_uniform(input_b input_c input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [lmx_sobol.h:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L12)
+  Source: [lmx_sobol.h:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L12) · [sobol_c99.c:13944](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L13944)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sobol.md#method-capi_1bb9e7eb8ef21eb4).
 
 - [`random\lmx_sobol_i8_bit_hi1`](../../docs/core_catalog/bindings/random.lm2#L2922)
 
-  **Call shape:**
+  **Call shape [`lmx_sobol_i8_bit_hi1`](../../docs/core_catalog/bindings/random.lm2#L2922):**
 
   ```lm2
-  random\sobol\lmx_sobol_i8_bit_hi1(n := input_n)
+  random\sobol\lmx_sobol_i8_bit_hi1(input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3626,10 +3634,10 @@ A Sobol sequence provides low-discrepancy coverage of a multidimensional region.
 
 - [`random\lmx_sobol_i8_bit_lo0`](../../docs/core_catalog/bindings/random.lm2#L2927)
 
-  **Call shape:**
+  **Call shape [`lmx_sobol_i8_bit_lo0`](../../docs/core_catalog/bindings/random.lm2#L2927):**
 
   ```lm2
-  random\sobol\lmx_sobol_i8_bit_lo0(n := input_n)
+  random\sobol\lmx_sobol_i8_bit_lo0(input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3640,10 +3648,10 @@ A Sobol sequence provides low-discrepancy coverage of a multidimensional region.
 
 - [`random\lmx_sobol_i8_max`](../../docs/core_catalog/bindings/random.lm2#L2907)
 
-  **Call shape:**
+  **Call shape [`lmx_sobol_i8_max`](../../docs/core_catalog/bindings/random.lm2#L2907):**
 
   ```lm2
-  random\sobol\lmx_sobol_i8_max(i1 := input_i1; i2 := input_i2)
+  random\sobol\lmx_sobol_i8_max(input_i1 input_i2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3654,10 +3662,10 @@ A Sobol sequence provides low-discrepancy coverage of a multidimensional region.
 
 - [`random\lmx_sobol_i8_min`](../../docs/core_catalog/bindings/random.lm2#L2913)
 
-  **Call shape:**
+  **Call shape [`lmx_sobol_i8_min`](../../docs/core_catalog/bindings/random.lm2#L2913):**
 
   ```lm2
-  random\sobol\lmx_sobol_i8_min(i1 := input_i1; i2 := input_i2)
+  random\sobol\lmx_sobol_i8_min(input_i1 input_i2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3668,10 +3676,10 @@ A Sobol sequence provides low-discrepancy coverage of a multidimensional region.
 
 - [`random\lmx_sobol_i8_sobol`](../../docs/core_catalog/bindings/random.lm2#L3039)
 
-  **Call shape:**
+  **Call shape [`lmx_sobol_i8_sobol`](../../docs/core_catalog/bindings/random.lm2#L3039):**
 
   ```lm2
-  random\sobol\lmx_sobol_i8_sobol(dim_num := input_dim_num; seed := input_seed; quasi := input_quasi)
+  random\sobol\lmx_sobol_i8_sobol(input_dim_num input_seed input_quasi)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3682,10 +3690,10 @@ A Sobol sequence provides low-discrepancy coverage of a multidimensional region.
 
 - [`random\lmx_sobol_i8_sobol_generate`](../../docs/core_catalog/bindings/random.lm2#L2970)
 
-  **Call shape:**
+  **Call shape [`lmx_sobol_i8_sobol_generate`](../../docs/core_catalog/bindings/random.lm2#L2970):**
 
   ```lm2
-  random\sobol\lmx_sobol_i8_sobol_generate(m := input_m; n := input_n; skip := input_skip)
+  random\sobol\lmx_sobol_i8_sobol_generate(input_m input_n input_skip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3696,99 +3704,99 @@ A Sobol sequence provides low-discrepancy coverage of a multidimensional region.
 
 - [`random\lmx_sobol_i8_uniform`](../../docs/core_catalog/bindings/random.lm2#L3011)
 
-  **Call shape:**
+  **Call shape [`lmx_sobol_i8_uniform`](../../docs/core_catalog/bindings/random.lm2#L3011):**
 
   ```lm2
-  random\sobol\lmx_sobol_i8_uniform(b := input_b; c := input_c; seed := input_seed)
+  random\sobol\lmx_sobol_i8_uniform(input_b input_c input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [lmx_sobol.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L20)
+  Source: [lmx_sobol.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L20) · [sobol_c99.c:27989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L27989)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sobol.md#method-capi_1fb22e8da2737599).
 
 - [`random\lmx_sobol_r4_nint`](../../docs/core_catalog/bindings/random.lm2#L2947)
 
-  **Call shape:**
+  **Call shape [`lmx_sobol_r4_nint`](../../docs/core_catalog/bindings/random.lm2#L2947):**
 
   ```lm2
-  random\sobol\lmx_sobol_r4_nint(x := input_x)
+  random\sobol\lmx_sobol_r4_nint(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [lmx_sobol.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L22)
+  Source: [lmx_sobol.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L22) · [sobol_c99.c:28069](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L28069)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sobol.md#method-capi_ee6516435c4caafb).
 
 - [`random\lmx_sobol_r4_uniform_01`](../../docs/core_catalog/bindings/random.lm2#L3085)
 
-  **Call shape:**
+  **Call shape [`lmx_sobol_r4_uniform_01`](../../docs/core_catalog/bindings/random.lm2#L3085):**
 
   ```lm2
-  random\sobol\lmx_sobol_r4_uniform_01(seed := input_seed)
+  random\sobol\lmx_sobol_r4_uniform_01(input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [lmx_sobol.h:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L23)
+  Source: [lmx_sobol.h:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L23) · [sobol_c99.c:28154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L28154)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sobol.md#method-capi_7b372a982e3c3a3b).
 
 - [`random\lmx_sobol_r8_nint`](../../docs/core_catalog/bindings/random.lm2#L2937)
 
-  **Call shape:**
+  **Call shape [`lmx_sobol_r8_nint`](../../docs/core_catalog/bindings/random.lm2#L2937):**
 
   ```lm2
-  random\sobol\lmx_sobol_r8_nint(x := input_x)
+  random\sobol\lmx_sobol_r8_nint(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [lmx_sobol.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L25)
+  Source: [lmx_sobol.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L25) · [sobol_c99.c:28225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L28225)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sobol.md#method-capi_9703ea58babe1d68).
 
 - [`random\lmx_sobol_r8_uniform_01`](../../docs/core_catalog/bindings/random.lm2#L3076)
 
-  **Call shape:**
+  **Call shape [`lmx_sobol_r8_uniform_01`](../../docs/core_catalog/bindings/random.lm2#L3076):**
 
   ```lm2
-  random\sobol\lmx_sobol_r8_uniform_01(seed := input_seed)
+  random\sobol\lmx_sobol_r8_uniform_01(input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [lmx_sobol.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L26)
+  Source: [lmx_sobol.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L26) · [sobol_c99.c:28310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L28310)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sobol.md#method-capi_0de5ce3d6c26ad63).
 
 - [`random\lmx_sobol_r8mat_write`](../../docs/core_catalog/bindings/random.lm2#L3026)
 
-  **Call shape:**
+  **Call shape [`lmx_sobol_r8mat_write`](../../docs/core_catalog/bindings/random.lm2#L3026):**
 
   ```lm2
-  random\sobol\lmx_sobol_r8mat_write(output_filename := input_output_filename; m := input_m; n := input_n; table := input_table)
+  random\sobol\lmx_sobol_r8mat_write(input_output_filename input_m input_n input_table)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [lmx_sobol.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L28)
+  Source: [lmx_sobol.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L28) · [sobol_c99.c:28374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L28374)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sobol.md#method-capi_31fbb99a05d7ccf8).
 
 - [`random\lmx_sobol_tau_sobol`](../../docs/core_catalog/bindings/random.lm2#L2957)
 
-  **Call shape:**
+  **Call shape [`lmx_sobol_tau_sobol`](../../docs/core_catalog/bindings/random.lm2#L2957):**
 
   ```lm2
-  random\sobol\lmx_sobol_tau_sobol(dim_num := input_dim_num)
+  random\sobol\lmx_sobol_tau_sobol(input_dim_num)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [lmx_sobol.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L30)
+  Source: [lmx_sobol.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L30) · [sobol_c99.c:28468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L28468)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sobol.md#method-capi_336debb95638c716).
 
@@ -3803,7 +3811,7 @@ Examples:
         int: n 1024
         return: int
         run:
-            return: random\lmx_sobol_i4_bit_hi1(n := n)
+            return: random\lmx_sobol_i4_bit_hi1(n)
 ```
 
 With these initialized values, the call in CODE is:
@@ -3822,8 +3830,8 @@ The source checks cover these cases:
 
 | Arguments | Result |
 | --- | --- |
-| `n := 1024` | `11` |
-| `n := 0` | `0` |
+| `1024` | `11` |
+| `0` | `0` |
 
 <a id="purpose-entropy"></a>
 ## Entropy and secure random bytes
@@ -3839,10 +3847,10 @@ The source checks cover these cases:
 
   Allocate and initialize the SHA-256 context
 
-  **Call shape:**
+  **Call shape [`apr_crypto_sha256_new`](../../docs/core_catalog/bindings/random.lm2#L77):**
 
   ```lm2
-  random\apr\crypto_sha256_new(p := input_p)
+  random\apr\crypto_sha256_new(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3855,10 +3863,10 @@ The source checks cover these cases:
 
   Mix the randomness pools.
 
-  **Call shape:**
+  **Call shape [`apr_random_add_entropy`](../../docs/core_catalog/bindings/random.lm2#L25):**
 
   ```lm2
-  random\apr\random_add_entropy(g := input_g; entropy_ := input_entropy_; bytes := input_bytes)
+  random\apr\random_add_entropy(input_g input_entropy_ input_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3871,10 +3879,10 @@ The source checks cover these cases:
 
   Mix the randomness pools after forking. Call this in the child after forking to mix the randomness pools. Note that its generally a bad idea to fork a process with a real PRNG in it - better to have the PRNG externally and get the randomness from there. However, if you really must do it, then you should supply all your entropy to all the PRNGs - don't worry, they won't produce the same output. Note that apr_proc_fork() calls this for you, so only weird applications need ever call it themselves.
 
-  **Call shape:**
+  **Call shape [`apr_random_after_fork`](../../docs/core_catalog/bindings/random.lm2#L100):**
 
   ```lm2
-  random\apr\random_after_fork(proc := input_proc)
+  random\apr\random_after_fork(input_proc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3887,10 +3895,10 @@ The source checks cover these cases:
 
   Ensures that E bits of conditional entropy are mixed into the PRNG before any further randomness is extracted.
 
-  **Call shape:**
+  **Call shape [`apr_random_barrier`](../../docs/core_catalog/bindings/random.lm2#L110):**
 
   ```lm2
-  random\apr\random_barrier(g := input_g)
+  random\apr\random_barrier(input_g)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3903,10 +3911,10 @@ The source checks cover these cases:
 
   Initialize a PRNG state
 
-  **Call shape:**
+  **Call shape [`apr_random_init`](../../docs/core_catalog/bindings/random.lm2#L66):**
 
   ```lm2
-  random\apr\random_init(g := input_g; p := input_p; pool_hash := input_pool_hash; key_hash := input_key_hash; prng_hash := input_prng_hash)
+  random\apr\random_init(input_g input_p input_pool_hash input_key_hash input_prng_hash)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3919,10 +3927,10 @@ The source checks cover these cases:
 
   Generate cryptographically insecure random bytes.
 
-  **Call shape:**
+  **Call shape [`apr_random_insecure_bytes`](../../docs/core_catalog/bindings/random.lm2#L40):**
 
   ```lm2
-  random\apr\random_insecure_bytes(g := input_g; random := input_random; bytes := input_bytes)
+  random\apr\random_insecure_bytes(input_g input_random input_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3935,10 +3943,10 @@ The source checks cover these cases:
 
   Return APR_SUCCESS if the PRNG has been seeded with enough data, APR_ENOTENOUGHENTROPY otherwise.
 
-  **Call shape:**
+  **Call shape [`apr_random_insecure_ready`](../../docs/core_catalog/bindings/random.lm2#L120):**
 
   ```lm2
-  random\apr\random_insecure_ready(r := input_r)
+  random\apr\random_insecure_ready(input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3951,10 +3959,10 @@ The source checks cover these cases:
 
   Generate cryptographically secure random bytes.
 
-  **Call shape:**
+  **Call shape [`apr_random_secure_bytes`](../../docs/core_catalog/bindings/random.lm2#L48):**
 
   ```lm2
-  random\apr\random_secure_bytes(g := input_g; random := input_random; bytes := input_bytes)
+  random\apr\random_secure_bytes(input_g input_random input_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3967,10 +3975,10 @@ The source checks cover these cases:
 
   Return APR_SUCCESS if the cryptographic PRNG has been seeded with enough data, APR_ENOTENOUGHENTROPY otherwise.
 
-  **Call shape:**
+  **Call shape [`apr_random_secure_ready`](../../docs/core_catalog/bindings/random.lm2#L126):**
 
   ```lm2
-  random\apr\random_secure_ready(r := input_r)
+  random\apr\random_secure_ready(input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3983,10 +3991,10 @@ The source checks cover these cases:
 
   Allocate and initialize (apr_crypto_sha256_new) a new PRNG state.
 
-  **Call shape:**
+  **Call shape [`apr_random_standard_new`](../../docs/core_catalog/bindings/random.lm2#L87):**
 
   ```lm2
-  random\apr\random_standard_new(p := input_p)
+  random\apr\random_standard_new(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4001,10 +4009,10 @@ The source checks cover these cases:
 
   **Result:** 0 if successful or MBEDTLS_ERR_ENTROPY_MAX_SOURCES
 
-  **Call shape:**
+  **Call shape [`mbedtls_entropy_add_source`](../../docs/core_catalog/bindings/random.lm2#L537):**
 
   ```lm2
-  random\mbedtls\mbedtls_entropy_add_source(ctx := input_ctx; f_source := input_f_source; p_source := input_p_source; threshold := input_threshold; strong := input_strong)
+  random\mbedtls\mbedtls_entropy_add_source(input_ctx input_f_source input_p_source input_threshold input_strong)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4034,6 +4042,14 @@ The source checks cover these cases:
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN. Source prerequisites: Путь выходного файла первым аргументом; файл будет создан или перезаписан.
 
+  **Call shape [`mbedtls_entropy_free`](../../docs/core_catalog/bindings/random.lm2#L565):**
+
+  ```lm2
+  random\mbedtls\mbedtls_entropy_free(input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [entropy.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/entropy.h#L137) · [entropy.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/entropy.h#L142)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ec8c19fe5c92e88d).
@@ -4044,10 +4060,10 @@ The source checks cover these cases:
 
   **Result:** 0 if successful, or MBEDTLS_ERR_ENTROPY_SOURCE_FAILED
 
-  **Call shape:**
+  **Call shape [`mbedtls_entropy_func`](../../docs/core_catalog/bindings/random.lm2#L476):**
 
   ```lm2
-  random\mbedtls\mbedtls_entropy_func(data := input_data; output := input_output; len := input_len)
+  random\mbedtls\mbedtls_entropy_func(input_data input_output input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4062,10 +4078,10 @@ The source checks cover these cases:
 
   **Result:** 0 if successful, or MBEDTLS_ERR_ENTROPY_SOURCE_FAILED
 
-  **Call shape:**
+  **Call shape [`mbedtls_entropy_gather`](../../docs/core_catalog/bindings/random.lm2#L549):**
 
   ```lm2
-  random\mbedtls\mbedtls_entropy_gather(ctx := input_ctx)
+  random\mbedtls\mbedtls_entropy_gather(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4098,6 +4114,14 @@ The source checks cover these cases:
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN. Source prerequisites: Путь выходного файла первым аргументом; файл будет создан или перезаписан.
 
+  **Call shape [`mbedtls_entropy_init`](../../docs/core_catalog/bindings/random.lm2#L571):**
+
+  ```lm2
+  random\mbedtls\mbedtls_entropy_init(input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [entropy.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/entropy.h#L130) · [entropy.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/entropy.h#L135)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_966a304ceb121f16).
@@ -4108,10 +4132,10 @@ The source checks cover these cases:
 
   **Result:** 0 if successful, or 1 if a test failed
 
-  **Call shape:**
+  **Call shape [`mbedtls_entropy_self_test`](../../docs/core_catalog/bindings/random.lm2#L452):**
 
   ```lm2
-  random\mbedtls\mbedtls_entropy_self_test(verbose := input_verbose)
+  random\mbedtls\mbedtls_entropy_self_test(input_verbose)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4126,10 +4150,10 @@ The source checks cover these cases:
 
   **Result:** 0 if successful, or 1 if a test failed
 
-  **Call shape:**
+  **Call shape [`mbedtls_entropy_source_self_test`](../../docs/core_catalog/bindings/random.lm2#L459):**
 
   ```lm2
-  random\mbedtls\mbedtls_entropy_source_self_test(verbose := input_verbose)
+  random\mbedtls\mbedtls_entropy_source_self_test(input_verbose)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4144,10 +4168,10 @@ The source checks cover these cases:
 
   **Result:** 0 if successful
 
-  **Call shape:**
+  **Call shape [`mbedtls_entropy_update_manual`](../../docs/core_catalog/bindings/random.lm2#L515):**
 
   ```lm2
-  random\mbedtls\mbedtls_entropy_update_manual(ctx := input_ctx; data := input_data; len := input_len)
+  random\mbedtls\mbedtls_entropy_update_manual(input_ctx input_data input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4162,10 +4186,10 @@ The source checks cover these cases:
 
   **Result:** 0 if successful
 
-  **Call shape:**
+  **Call shape [`mbedtls_entropy_update_nv_seed`](../../docs/core_catalog/bindings/random.lm2#L556):**
 
   ```lm2
-  random\mbedtls\mbedtls_entropy_update_nv_seed(ctx := input_ctx)
+  random\mbedtls\mbedtls_entropy_update_nv_seed(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4182,10 +4206,10 @@ The source checks cover these cases:
   MBEDTLS_ERR_ENTROPY_FILE_IO_ERROR on file error,
   MBEDTLS_ERR_ENTROPY_SOURCE_FAILED
 
-  **Call shape:**
+  **Call shape [`mbedtls_entropy_update_seed_file`](../../docs/core_catalog/bindings/random.lm2#L491):**
 
   ```lm2
-  random\mbedtls\mbedtls_entropy_update_seed_file(ctx := input_ctx; path := input_path)
+  random\mbedtls\mbedtls_entropy_update_seed_file(input_ctx input_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4202,10 +4226,10 @@ The source checks cover these cases:
   MBEDTLS_ERR_ENTROPY_FILE_IO_ERROR on file error, or
   MBEDTLS_ERR_ENTROPY_SOURCE_FAILED
 
-  **Call shape:**
+  **Call shape [`mbedtls_entropy_write_seed_file`](../../docs/core_catalog/bindings/random.lm2#L499):**
 
   ```lm2
-  random\mbedtls\mbedtls_entropy_write_seed_file(ctx := input_ctx; path := input_path)
+  random\mbedtls\mbedtls_entropy_write_seed_file(input_ctx input_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4218,10 +4242,10 @@ The source checks cover these cases:
 
   -- NaCl compatibility interface --
 
-  **Call shape:**
+  **Call shape [`randombytes`](../../docs/core_catalog/bindings/random.lm2#L355):**
 
   ```lm2
-  random\libsodium\randombytes(buf := input_buf; buf_len := input_buf_len)
+  random\libsodium\randombytes(input_buf input_buf_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4232,10 +4256,10 @@ The source checks cover these cases:
 
 - [`random\randombytes_buf`](../../docs/core_catalog/bindings/random.lm2#L366)
 
-  **Call shape:**
+  **Call shape [`randombytes_buf`](../../docs/core_catalog/bindings/random.lm2#L366):**
 
   ```lm2
-  random\libsodium\randombytes_buf(buf := input_buf; size := input_size)
+  random\libsodium\randombytes_buf(input_buf input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4246,10 +4270,10 @@ The source checks cover these cases:
 
 - [`random\randombytes_buf_deterministic`](../../docs/core_catalog/bindings/random.lm2#L379)
 
-  **Call shape:**
+  **Call shape [`randombytes_buf_deterministic`](../../docs/core_catalog/bindings/random.lm2#L379):**
 
   ```lm2
-  random\libsodium\randombytes_buf_deterministic(buf := input_buf; size := input_size; seed := input_seed)
+  random\libsodium\randombytes_buf_deterministic(input_buf input_size input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4260,7 +4284,7 @@ The source checks cover these cases:
 
 - [`random\randombytes_close`](../../docs/core_catalog/bindings/random.lm2#L404)
 
-  **Call shape:**
+  **Call shape [`randombytes_close`](../../docs/core_catalog/bindings/random.lm2#L404):**
 
   ```lm2
   random\libsodium\randombytes_close()
@@ -4274,7 +4298,7 @@ The source checks cover these cases:
 
 - [`random\randombytes_implementation_name`](../../docs/core_catalog/bindings/random.lm2#L388)
 
-  **Call shape:**
+  **Call shape [`randombytes_implementation_name`](../../docs/core_catalog/bindings/random.lm2#L388):**
 
   ```lm2
   random\libsodium\randombytes_implementation_name()
@@ -4288,7 +4312,7 @@ The source checks cover these cases:
 
 - [`random\randombytes_random`](../../docs/core_catalog/bindings/random.lm2#L396)
 
-  **Call shape:**
+  **Call shape [`randombytes_random`](../../docs/core_catalog/bindings/random.lm2#L396):**
 
   ```lm2
   random\libsodium\randombytes_random()
@@ -4302,7 +4326,7 @@ The source checks cover these cases:
 
 - [`random\randombytes_seedbytes`](../../docs/core_catalog/bindings/random.lm2#L412)
 
-  **Call shape:**
+  **Call shape [`randombytes_seedbytes`](../../docs/core_catalog/bindings/random.lm2#L412):**
 
   ```lm2
   random\libsodium\randombytes_seedbytes()
@@ -4316,10 +4340,10 @@ The source checks cover these cases:
 
 - [`random\randombytes_set_implementation`](../../docs/core_catalog/bindings/random.lm2#L333)
 
-  **Call shape:**
+  **Call shape [`randombytes_set_implementation`](../../docs/core_catalog/bindings/random.lm2#L333):**
 
   ```lm2
-  random\libsodium\randombytes_set_implementation(impl := input_impl)
+  random\libsodium\randombytes_set_implementation(input_impl)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4330,7 +4354,7 @@ The source checks cover these cases:
 
 - [`random\randombytes_stir`](../../docs/core_catalog/bindings/random.lm2#L419)
 
-  **Call shape:**
+  **Call shape [`randombytes_stir`](../../docs/core_catalog/bindings/random.lm2#L419):**
 
   ```lm2
   random\libsodium\randombytes_stir()
@@ -4344,10 +4368,10 @@ The source checks cover these cases:
 
 - [`random\randombytes_uniform`](../../docs/core_catalog/bindings/random.lm2#L343)
 
-  **Call shape:**
+  **Call shape [`randombytes_uniform`](../../docs/core_catalog/bindings/random.lm2#L343):**
 
   ```lm2
-  random\libsodium\randombytes_uniform(upper_bound := input_upper_bound)
+  random\libsodium\randombytes_uniform(input_upper_bound)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4369,10 +4393,10 @@ These operations transform a generator's state encoding or output word. A pure o
 
 - [`random\pcg_mcg_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L687)
 
-  **Call shape:**
+  **Call shape [`pcg_mcg_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L687):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_128_step_r(rng := input_rng)
+  random\pcg_c\pcg_mcg_128_step_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4383,10 +4407,10 @@ These operations transform a generator's state encoding or output word. A pure o
 
 - [`random\pcg_mcg_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L772)
 
-  **Call shape:**
+  **Call shape [`pcg_mcg_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L772):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_16_step_r(rng := input_rng)
+  random\pcg_c\pcg_mcg_16_step_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4397,10 +4421,10 @@ These operations transform a generator's state encoding or output word. A pure o
 
 - [`random\pcg_mcg_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L854)
 
-  **Call shape:**
+  **Call shape [`pcg_mcg_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L854):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_32_step_r(rng := input_rng)
+  random\pcg_c\pcg_mcg_32_step_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4411,10 +4435,10 @@ These operations transform a generator's state encoding or output word. A pure o
 
 - [`random\pcg_mcg_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L963)
 
-  **Call shape:**
+  **Call shape [`pcg_mcg_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L963):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_64_step_r(rng := input_rng)
+  random\pcg_c\pcg_mcg_64_step_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4425,10 +4449,10 @@ These operations transform a generator's state encoding or output word. A pure o
 
 - [`random\pcg_mcg_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L993)
 
-  **Call shape:**
+  **Call shape [`pcg_mcg_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L993):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_8_step_r(rng := input_rng)
+  random\pcg_c\pcg_mcg_8_step_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4444,10 +4468,10 @@ These operations transform a generator's state encoding or output word. A pure o
 
 - [`random\pcg_oneseq_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L692)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L692):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_step_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_128_step_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4458,10 +4482,10 @@ These operations transform a generator's state encoding or output word. A pure o
 
 - [`random\pcg_oneseq_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L777)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L777):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_16_step_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_16_step_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4472,10 +4496,10 @@ These operations transform a generator's state encoding or output word. A pure o
 
 - [`random\pcg_oneseq_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L859)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L859):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_32_step_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_32_step_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4486,10 +4510,10 @@ These operations transform a generator's state encoding or output word. A pure o
 
 - [`random\pcg_oneseq_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L968)
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L968):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_step_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_64_step_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4502,10 +4526,10 @@ These operations transform a generator's state encoding or output word. A pure o
 
   Functions to advance the underlying LCG, one version for each size and each style. These functions are considered semi-private. There is rarely a good reason to call them directly.
 
-  **Call shape:**
+  **Call shape [`pcg_oneseq_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L1000):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_8_step_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_8_step_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4524,10 +4548,10 @@ These operations transform a generator's state encoding or output word. A pure o
 
 - [`random\pcg_output_rxs_m_128_64`](../../docs/core_catalog/bindings/random.lm2#L1248)
 
-  **Call shape:**
+  **Call shape [`pcg_output_rxs_m_128_64`](../../docs/core_catalog/bindings/random.lm2#L1248):**
 
   ```lm2
-  random\pcg_c\pcg_output_rxs_m_128_64(state := input_state)
+  random\pcg_c\pcg_output_rxs_m_128_64(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4540,10 +4564,10 @@ These operations transform a generator's state encoding or output word. A pure o
 
   RXS M
 
-  **Call shape:**
+  **Call shape [`pcg_output_rxs_m_16_8`](../../docs/core_catalog/bindings/random.lm2#L1299):**
 
   ```lm2
-  random\pcg_c\pcg_output_rxs_m_16_8(state := input_state)
+  random\pcg_c\pcg_output_rxs_m_16_8(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4554,10 +4578,10 @@ These operations transform a generator's state encoding or output word. A pure o
 
 - [`random\pcg_output_rxs_m_32_16`](../../docs/core_catalog/bindings/random.lm2#L1355)
 
-  **Call shape:**
+  **Call shape [`pcg_output_rxs_m_32_16`](../../docs/core_catalog/bindings/random.lm2#L1355):**
 
   ```lm2
-  random\pcg_c\pcg_output_rxs_m_32_16(state := input_state)
+  random\pcg_c\pcg_output_rxs_m_32_16(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4568,10 +4592,10 @@ These operations transform a generator's state encoding or output word. A pure o
 
 - [`random\pcg_output_rxs_m_64_32`](../../docs/core_catalog/bindings/random.lm2#L1433)
 
-  **Call shape:**
+  **Call shape [`pcg_output_rxs_m_64_32`](../../docs/core_catalog/bindings/random.lm2#L1433):**
 
   ```lm2
-  random\pcg_c\pcg_output_rxs_m_64_32(state := input_state)
+  random\pcg_c\pcg_output_rxs_m_64_32(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4582,10 +4606,10 @@ These operations transform a generator's state encoding or output word. A pure o
 
 - [`random\pcg_output_rxs_m_xs_128_128`](../../docs/core_catalog/bindings/random.lm2#L1219)
 
-  **Call shape:**
+  **Call shape [`pcg_output_rxs_m_xs_128_128`](../../docs/core_catalog/bindings/random.lm2#L1219):**
 
   ```lm2
-  random\pcg_c\pcg_output_rxs_m_xs_128_128(state := input_state)
+  random\pcg_c\pcg_output_rxs_m_xs_128_128(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4596,10 +4620,10 @@ These operations transform a generator's state encoding or output word. A pure o
 
 - [`random\pcg_output_rxs_m_xs_16_16`](../../docs/core_catalog/bindings/random.lm2#L1273)
 
-  **Call shape:**
+  **Call shape [`pcg_output_rxs_m_xs_16_16`](../../docs/core_catalog/bindings/random.lm2#L1273):**
 
   ```lm2
-  random\pcg_c\pcg_output_rxs_m_xs_16_16(state := input_state)
+  random\pcg_c\pcg_output_rxs_m_xs_16_16(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4610,10 +4634,10 @@ These operations transform a generator's state encoding or output word. A pure o
 
 - [`random\pcg_output_rxs_m_xs_32_32`](../../docs/core_catalog/bindings/random.lm2#L1330)
 
-  **Call shape:**
+  **Call shape [`pcg_output_rxs_m_xs_32_32`](../../docs/core_catalog/bindings/random.lm2#L1330):**
 
   ```lm2
-  random\pcg_c\pcg_output_rxs_m_xs_32_32(state := input_state)
+  random\pcg_c\pcg_output_rxs_m_xs_32_32(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4624,10 +4648,10 @@ These operations transform a generator's state encoding or output word. A pure o
 
 - [`random\pcg_output_rxs_m_xs_64_64`](../../docs/core_catalog/bindings/random.lm2#L1402)
 
-  **Call shape:**
+  **Call shape [`pcg_output_rxs_m_xs_64_64`](../../docs/core_catalog/bindings/random.lm2#L1402):**
 
   ```lm2
-  random\pcg_c\pcg_output_rxs_m_xs_64_64(state := input_state)
+  random\pcg_c\pcg_output_rxs_m_xs_64_64(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4640,10 +4664,10 @@ These operations transform a generator's state encoding or output word. A pure o
 
   RXS M XS
 
-  **Call shape:**
+  **Call shape [`pcg_output_rxs_m_xs_8_8`](../../docs/core_catalog/bindings/random.lm2#L1460):**
 
   ```lm2
-  random\pcg_c\pcg_output_rxs_m_xs_8_8(state := input_state)
+  random\pcg_c\pcg_output_rxs_m_xs_8_8(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4654,10 +4678,10 @@ These operations transform a generator's state encoding or output word. A pure o
 
 - [`random\pcg_output_xsh_rr_128_64`](../../docs/core_catalog/bindings/random.lm2#L1253)
 
-  **Call shape:**
+  **Call shape [`pcg_output_xsh_rr_128_64`](../../docs/core_catalog/bindings/random.lm2#L1253):**
 
   ```lm2
-  random\pcg_c\pcg_output_xsh_rr_128_64(state := input_state)
+  random\pcg_c\pcg_output_xsh_rr_128_64(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4670,10 +4694,10 @@ These operations transform a generator's state encoding or output word. A pure o
 
   XSH RR
 
-  **Call shape:**
+  **Call shape [`pcg_output_xsh_rr_16_8`](../../docs/core_catalog/bindings/random.lm2#L1305):**
 
   ```lm2
-  random\pcg_c\pcg_output_xsh_rr_16_8(state := input_state)
+  random\pcg_c\pcg_output_xsh_rr_16_8(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4684,10 +4708,10 @@ These operations transform a generator's state encoding or output word. A pure o
 
 - [`random\pcg_output_xsh_rr_32_16`](../../docs/core_catalog/bindings/random.lm2#L1360)
 
-  **Call shape:**
+  **Call shape [`pcg_output_xsh_rr_32_16`](../../docs/core_catalog/bindings/random.lm2#L1360):**
 
   ```lm2
-  random\pcg_c\pcg_output_xsh_rr_32_16(state := input_state)
+  random\pcg_c\pcg_output_xsh_rr_32_16(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4698,10 +4722,10 @@ These operations transform a generator's state encoding or output word. A pure o
 
 - [`random\pcg_output_xsh_rr_64_32`](../../docs/core_catalog/bindings/random.lm2#L1438)
 
-  **Call shape:**
+  **Call shape [`pcg_output_xsh_rr_64_32`](../../docs/core_catalog/bindings/random.lm2#L1438):**
 
   ```lm2
-  random\pcg_c\pcg_output_xsh_rr_64_32(state := input_state)
+  random\pcg_c\pcg_output_xsh_rr_64_32(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4712,10 +4736,10 @@ These operations transform a generator's state encoding or output word. A pure o
 
 - [`random\pcg_output_xsh_rs_128_64`](../../docs/core_catalog/bindings/random.lm2#L1258)
 
-  **Call shape:**
+  **Call shape [`pcg_output_xsh_rs_128_64`](../../docs/core_catalog/bindings/random.lm2#L1258):**
 
   ```lm2
-  random\pcg_c\pcg_output_xsh_rs_128_64(state := input_state)
+  random\pcg_c\pcg_output_xsh_rs_128_64(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4728,10 +4752,10 @@ These operations transform a generator's state encoding or output word. A pure o
 
   XSH RS
 
-  **Call shape:**
+  **Call shape [`pcg_output_xsh_rs_16_8`](../../docs/core_catalog/bindings/random.lm2#L1311):**
 
   ```lm2
-  random\pcg_c\pcg_output_xsh_rs_16_8(state := input_state)
+  random\pcg_c\pcg_output_xsh_rs_16_8(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4742,10 +4766,10 @@ These operations transform a generator's state encoding or output word. A pure o
 
 - [`random\pcg_output_xsh_rs_32_16`](../../docs/core_catalog/bindings/random.lm2#L1365)
 
-  **Call shape:**
+  **Call shape [`pcg_output_xsh_rs_32_16`](../../docs/core_catalog/bindings/random.lm2#L1365):**
 
   ```lm2
-  random\pcg_c\pcg_output_xsh_rs_32_16(state := input_state)
+  random\pcg_c\pcg_output_xsh_rs_32_16(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4756,10 +4780,10 @@ These operations transform a generator's state encoding or output word. A pure o
 
 - [`random\pcg_output_xsh_rs_64_32`](../../docs/core_catalog/bindings/random.lm2#L1443)
 
-  **Call shape:**
+  **Call shape [`pcg_output_xsh_rs_64_32`](../../docs/core_catalog/bindings/random.lm2#L1443):**
 
   ```lm2
-  random\pcg_c\pcg_output_xsh_rs_64_32(state := input_state)
+  random\pcg_c\pcg_output_xsh_rs_64_32(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4770,10 +4794,10 @@ These operations transform a generator's state encoding or output word. A pure o
 
 - [`random\pcg_output_xsl_rr_128_64`](../../docs/core_catalog/bindings/random.lm2#L1263)
 
-  **Call shape:**
+  **Call shape [`pcg_output_xsl_rr_128_64`](../../docs/core_catalog/bindings/random.lm2#L1263):**
 
   ```lm2
-  random\pcg_c\pcg_output_xsl_rr_128_64(state := input_state)
+  random\pcg_c\pcg_output_xsl_rr_128_64(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4786,10 +4810,10 @@ These operations transform a generator's state encoding or output word. A pure o
 
   XSL RR (only defined for >= 64 bits)
 
-  **Call shape:**
+  **Call shape [`pcg_output_xsl_rr_64_32`](../../docs/core_catalog/bindings/random.lm2#L1449):**
 
   ```lm2
-  random\pcg_c\pcg_output_xsl_rr_64_32(state := input_state)
+  random\pcg_c\pcg_output_xsl_rr_64_32(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4800,10 +4824,10 @@ These operations transform a generator's state encoding or output word. A pure o
 
 - [`random\pcg_output_xsl_rr_rr_128_128`](../../docs/core_catalog/bindings/random.lm2#L1224)
 
-  **Call shape:**
+  **Call shape [`pcg_output_xsl_rr_rr_128_128`](../../docs/core_catalog/bindings/random.lm2#L1224):**
 
   ```lm2
-  random\pcg_c\pcg_output_xsl_rr_rr_128_128(state := input_state)
+  random\pcg_c\pcg_output_xsl_rr_rr_128_128(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4816,10 +4840,10 @@ These operations transform a generator's state encoding or output word. A pure o
 
   XSL RR RR (only defined for >= 64 bits)
 
-  **Call shape:**
+  **Call shape [`pcg_output_xsl_rr_rr_64_64`](../../docs/core_catalog/bindings/random.lm2#L1408):**
 
   ```lm2
-  random\pcg_c\pcg_output_xsl_rr_rr_64_64(state := input_state)
+  random\pcg_c\pcg_output_xsl_rr_rr_64_64(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4830,10 +4854,10 @@ These operations transform a generator's state encoding or output word. A pure o
 
 - [`random\pcg_rotr_128`](../../docs/core_catalog/bindings/random.lm2#L2389)
 
-  **Call shape:**
+  **Call shape [`pcg_rotr_128`](../../docs/core_catalog/bindings/random.lm2#L2389):**
 
   ```lm2
-  random\pcg_c\pcg_rotr_128(value := input_value; rot := input_rot)
+  random\pcg_c\pcg_rotr_128(input_value input_rot)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4844,10 +4868,10 @@ These operations transform a generator's state encoding or output word. A pure o
 
 - [`random\pcg_rotr_16`](../../docs/core_catalog/bindings/random.lm2#L2401)
 
-  **Call shape:**
+  **Call shape [`pcg_rotr_16`](../../docs/core_catalog/bindings/random.lm2#L2401):**
 
   ```lm2
-  random\pcg_c\pcg_rotr_16(value := input_value; rot := input_rot)
+  random\pcg_c\pcg_rotr_16(input_value input_rot)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4858,10 +4882,10 @@ These operations transform a generator's state encoding or output word. A pure o
 
 - [`random\pcg_rotr_32`](../../docs/core_catalog/bindings/random.lm2#L2413)
 
-  **Call shape:**
+  **Call shape [`pcg_rotr_32`](../../docs/core_catalog/bindings/random.lm2#L2413):**
 
   ```lm2
-  random\pcg_c\pcg_rotr_32(value := input_value; rot := input_rot)
+  random\pcg_c\pcg_rotr_32(input_value input_rot)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4872,10 +4896,10 @@ These operations transform a generator's state encoding or output word. A pure o
 
 - [`random\pcg_rotr_64`](../../docs/core_catalog/bindings/random.lm2#L2425)
 
-  **Call shape:**
+  **Call shape [`pcg_rotr_64`](../../docs/core_catalog/bindings/random.lm2#L2425):**
 
   ```lm2
-  random\pcg_c\pcg_rotr_64(value := input_value; rot := input_rot)
+  random\pcg_c\pcg_rotr_64(input_value input_rot)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4888,10 +4912,10 @@ These operations transform a generator's state encoding or output word. A pure o
 
   Rotate helper functions.
 
-  **Call shape:**
+  **Call shape [`pcg_rotr_8`](../../docs/core_catalog/bindings/random.lm2#L2438):**
 
   ```lm2
-  random\pcg_c\pcg_rotr_8(value := input_value; rot := input_rot)
+  random\pcg_c\pcg_rotr_8(input_value input_rot)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4913,7 +4937,7 @@ Examples:
         c.uint32_t: state
         return: c.uint32_t
         run:
-            return: random\pcg_output_rxs_m_xs_32_32(state := state)
+            return: random\pcg_output_rxs_m_xs_32_32(state)
 ```
 
 Native inputs of this example:
@@ -4935,10 +4959,10 @@ Test execution status: `NOT_RUN`.
 
 - [`random\pcg_setseq_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L1052)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L1052):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_step_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_128_step_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4949,10 +4973,10 @@ Test execution status: `NOT_RUN`.
 
 - [`random\pcg_setseq_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L1089)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L1089):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_16_step_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_16_step_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4963,10 +4987,10 @@ Test execution status: `NOT_RUN`.
 
 - [`random\pcg_setseq_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L1126)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L1126):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_32_step_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_32_step_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4977,10 +5001,10 @@ Test execution status: `NOT_RUN`.
 
 - [`random\pcg_setseq_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L1173)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L1173):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_step_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_64_step_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4991,10 +5015,10 @@ Test execution status: `NOT_RUN`.
 
 - [`random\pcg_setseq_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L1191)
 
-  **Call shape:**
+  **Call shape [`pcg_setseq_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L1191):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_8_step_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_8_step_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5010,10 +5034,10 @@ Test execution status: `NOT_RUN`.
 
 - [`random\pcg_unique_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L697)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L697):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_step_r(rng := input_rng)
+  random\pcg_c\pcg_unique_128_step_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5024,10 +5048,10 @@ Test execution status: `NOT_RUN`.
 
 - [`random\pcg_unique_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L782)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L782):**
 
   ```lm2
-  random\pcg_c\pcg_unique_16_step_r(rng := input_rng)
+  random\pcg_c\pcg_unique_16_step_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5038,10 +5062,10 @@ Test execution status: `NOT_RUN`.
 
 - [`random\pcg_unique_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L864)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L864):**
 
   ```lm2
-  random\pcg_c\pcg_unique_32_step_r(rng := input_rng)
+  random\pcg_c\pcg_unique_32_step_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5052,10 +5076,10 @@ Test execution status: `NOT_RUN`.
 
 - [`random\pcg_unique_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L973)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L973):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_step_r(rng := input_rng)
+  random\pcg_c\pcg_unique_64_step_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5066,10 +5090,10 @@ Test execution status: `NOT_RUN`.
 
 - [`random\pcg_unique_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L1005)
 
-  **Call shape:**
+  **Call shape [`pcg_unique_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L1005):**
 
   ```lm2
-  random\pcg_c\pcg_unique_8_step_r(rng := input_rng)
+  random\pcg_c\pcg_unique_8_step_r(input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

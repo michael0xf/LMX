@@ -4,14 +4,16 @@ Pinned source version: `0.6.1`. License: MIT.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_e17f29fd21dfb122"></a>
 ## `rtree_clone`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tr` | `struct rtree *` | Parameter of the source C declaration. |
+| `tr` | `c.lmx_geospatial_rtree_struct_rtree_db2b581403` | — |
 
 ```c
 struct rtree * rtree_clone ( struct rtree * tr )
@@ -23,10 +25,10 @@ This operation uses shadowing / copy-on-write.
 
 **Native result:** `struct rtree *`.
 
-**Call shape:**
+**Call shape [`rtree_clone`](../geo.lm2#L3600):**
 
 ```lm2
-geo\rtree\rtree_clone(tr := input_tr)
+geo\rtree\rtree_clone(input_tr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -39,9 +41,9 @@ Source: [rtree.h:25](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tr` | `const struct rtree *` | Parameter of the source C declaration. |
+| `tr` | `c.lmx_geospatial_rtree_readonly_struct_rtree_c69fbb9ff6` | — |
 
 ```c
 size_t rtree_count ( const struct rtree * tr )
@@ -51,10 +53,10 @@ rtree_count returns the number of items in the rtree.
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`rtree_count`](../geo.lm2#L3589):**
 
 ```lm2
-geo\rtree\rtree_count(tr := input_tr)
+geo\rtree\rtree_count(input_tr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -67,12 +69,12 @@ Source: [rtree.h:77](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tr` | `struct rtree *` | Parameter of the source C declaration. |
-| `min` | `const double *` | Parameter of the source C declaration. |
-| `max` | `const double *` | Parameter of the source C declaration. |
-| `data` | `const void *` | Parameter of the source C declaration. |
+| `tr` | `c.lmx_geospatial_rtree_struct_rtree_db2b581403` | — |
+| `min` | `c.lmx_geospatial_rtree_readonly_double_be7ce79cfa` | — |
+| `max` | `c.lmx_geospatial_rtree_readonly_double_be7ce79cfa` | — |
+| `data` | `c.lmx_geospatial_rtree_readonly_void_596d4c53fd` | — |
 
 ```c
 bool rtree_delete ( struct rtree * tr , const double * min , const double * max , const void * data )
@@ -88,10 +90,10 @@ Returns false if the system is out of memory.
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`rtree_delete`](../geo.lm2#L3679):**
 
 ```lm2
-geo\rtree\rtree_delete(tr := input_tr; min := input_min; max := input_max; data := input_data)
+geo\rtree\rtree_delete(input_tr input_min input_max input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -104,14 +106,14 @@ Source: [rtree.h:80](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tr` | `struct rtree *` | Parameter of the source C declaration. |
-| `min` | `const double *` | Parameter of the source C declaration. |
-| `max` | `const double *` | Parameter of the source C declaration. |
-| `data` | `const void *` | Parameter of the source C declaration. |
-| `compare` | `int ( * ) ( const void * a , const void * b , void * udata )` | Parameter of the source C declaration. |
-| `udata` | `void *` | Parameter of the source C declaration. |
+| `tr` | `c.lmx_geospatial_rtree_struct_rtree_db2b581403` | — |
+| `min` | `c.lmx_geospatial_rtree_readonly_double_be7ce79cfa` | — |
+| `max` | `c.lmx_geospatial_rtree_readonly_double_be7ce79cfa` | — |
+| `data` | `c.lmx_geospatial_rtree_readonly_void_596d4c53fd` | — |
+| `compare` | `c.lmx_geospatial_rtree_int_readonly_void_a_readonly_void_b_void_udata_3df584d686` | — |
+| `udata` | `@` | — |
 
 ```c
 bool rtree_delete_with_comparator ( struct rtree * tr , const double * min , const double * max , const void * data , int ( * compare ) ( const void * a , const void * b , void * udata ) , void * udata )
@@ -123,10 +125,10 @@ Returns false if the system is out of memory.
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`rtree_delete_with_comparator`](../geo.lm2#L3711):**
 
 ```lm2
-geo\rtree\rtree_delete_with_comparator(tr := input_tr; min := input_min; max := input_max; data := input_data; compare := input_compare; udata := input_udata)
+geo\rtree\rtree_delete_with_comparator(input_tr input_min input_max input_data input_compare input_udata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -139,9 +141,9 @@ Source: [rtree.h:89](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tr` | `struct rtree *` | Parameter of the source C declaration. |
+| `tr` | `c.lmx_geospatial_rtree_struct_rtree_db2b581403` | — |
 
 ```c
 void rtree_free ( struct rtree * tr )
@@ -151,10 +153,10 @@ rtree_free frees an rtree
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`rtree_free`](../geo.lm2#L3609):**
 
 ```lm2
-geo\rtree\rtree_free(tr := input_tr)
+geo\rtree\rtree_free(input_tr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -167,12 +169,12 @@ Source: [rtree.h:22](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tr` | `struct rtree *` | Parameter of the source C declaration. |
-| `min` | `const double *` | Parameter of the source C declaration. |
-| `max` | `const double *` | Parameter of the source C declaration. |
-| `data` | `const void *` | Parameter of the source C declaration. |
+| `tr` | `c.lmx_geospatial_rtree_struct_rtree_db2b581403` | — |
+| `min` | `c.lmx_geospatial_rtree_readonly_double_be7ce79cfa` | — |
+| `max` | `c.lmx_geospatial_rtree_readonly_double_be7ce79cfa` | — |
+| `data` | `c.lmx_geospatial_rtree_readonly_void_596d4c53fd` | — |
 
 ```c
 bool rtree_insert ( struct rtree * tr , const double * min , const double * max , const void * data )
@@ -192,10 +194,10 @@ Returns false if the system is out of memory.
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`rtree_insert`](../geo.lm2#L3688):**
 
 ```lm2
-geo\rtree\rtree_insert(tr := input_tr; min := input_min; max := input_max; data := input_data)
+geo\rtree\rtree_insert(input_tr input_min input_max input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -220,7 +222,7 @@ Returns NULL if the system is out of memory.
 
 **Native result:** `struct rtree *`.
 
-**Call shape:**
+**Call shape [`rtree_new`](../geo.lm2#L3760):**
 
 ```lm2
 geo\rtree\rtree_new()
@@ -236,10 +238,10 @@ Source: [rtree.h:11](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `malloc` | `void * ( * ) ( size_t )` | Parameter of the source C declaration. |
-| `free` | `void ( * ) ( void * )` | Parameter of the source C declaration. |
+| `malloc` | `c.lmx_geospatial_rtree_void_size_t_13154702a6` | — |
+| `free` | `c.lmx_geospatial_rtree_void_void_8990912009` | — |
 
 ```c
 struct rtree * rtree_new_with_allocator ( void * ( * malloc ) ( size_t ) , void ( * free ) ( void * ) )
@@ -251,10 +253,10 @@ Returns NULL if the system is out of memory.
 
 **Native result:** `struct rtree *`.
 
-**Call shape:**
+**Call shape [`rtree_new_with_allocator`](../geo.lm2#L3750):**
 
 ```lm2
-geo\rtree\rtree_new_with_allocator(malloc := input_malloc; free := input_free)
+geo\rtree\rtree_new_with_allocator(input_malloc input_free)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -267,9 +269,9 @@ Source: [rtree.h:17](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tr` | `struct rtree *` | Parameter of the source C declaration. |
+| `tr` | `c.lmx_geospatial_rtree_struct_rtree_db2b581403` | — |
 
 ```c
 void rtree_opt_relaxed_atomics ( struct rtree * tr )
@@ -279,10 +281,10 @@ deprecated
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`rtree_opt_relaxed_atomics`](../geo.lm2#L3615):**
 
 ```lm2
-geo\rtree\rtree_opt_relaxed_atomics(tr := input_tr)
+geo\rtree\rtree_opt_relaxed_atomics(input_tr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -295,11 +297,11 @@ Source: [rtree.c:808](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tr` | `struct rtree *` | Parameter of the source C declaration. |
-| `min` | `double *` | Parameter of the source C declaration. |
-| `max` | `double *` | Parameter of the source C declaration. |
+| `tr` | `c.lmx_geospatial_rtree_struct_rtree_db2b581403` | — |
+| `min` | `@double` | — |
+| `max` | `@double` | — |
 
 ```c
 void rtree_rect ( struct rtree * tr , double * min , double * max )
@@ -309,10 +311,10 @@ rtree_rect returns the MBR.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`rtree_rect`](../geo.lm2#L3737):**
 
 ```lm2
-geo\rtree\rtree_rect(tr := input_tr; min := input_min; max := input_max)
+geo\rtree\rtree_rect(input_tr input_min input_max)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -325,11 +327,11 @@ Source: [rtree.h:101](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tr` | `const struct rtree *` | Parameter of the source C declaration. |
-| `iter` | `bool ( * ) ( const double * min , const double * max , const void * data , void * udata )` | Parameter of the source C declaration. |
-| `udata` | `void *` | Parameter of the source C declaration. |
+| `tr` | `c.lmx_geospatial_rtree_readonly_struct_rtree_c69fbb9ff6` | — |
+| `iter` | `c.lmx_geospatial_rtree_bool_readonly_double_min_readonly_double_max_rea_37dd447ab2` | — |
+| `udata` | `@` | — |
 
 ```c
 void rtree_scan ( const struct rtree * tr , bool ( * iter ) ( const double * min , const double * max , const void * data , void * udata ) , void * udata )
@@ -341,10 +343,10 @@ Returning false from the iter will stop the scan.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`rtree_scan`](../geo.lm2#L3647):**
 
 ```lm2
-geo\rtree\rtree_scan(tr := input_tr; iter := input_iter; udata := input_udata)
+geo\rtree\rtree_scan(input_tr input_iter input_udata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -357,13 +359,13 @@ Source: [rtree.h:70](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tr` | `const struct rtree *` | Parameter of the source C declaration. |
-| `min` | `const double *` | Parameter of the source C declaration. |
-| `max` | `const double *` | Parameter of the source C declaration. |
-| `iter` | `bool ( * ) ( const double * min , const double * max , const void * data , void * udata )` | Parameter of the source C declaration. |
-| `udata` | `void *` | Parameter of the source C declaration. |
+| `tr` | `c.lmx_geospatial_rtree_readonly_struct_rtree_c69fbb9ff6` | — |
+| `min` | `c.lmx_geospatial_rtree_readonly_double_be7ce79cfa` | — |
+| `max` | `c.lmx_geospatial_rtree_readonly_double_be7ce79cfa` | — |
+| `iter` | `c.lmx_geospatial_rtree_bool_readonly_double_min_readonly_double_max_rea_37dd447ab2` | — |
+| `udata` | `@` | — |
 
 ```c
 void rtree_search ( const struct rtree * tr , const double * min , const double * max , bool ( * iter ) ( const double * min , const double * max , const void * data , void * udata ) , void * udata )
@@ -375,10 +377,10 @@ Returning false from the iter will stop the search.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`rtree_search`](../geo.lm2#L3633):**
 
 ```lm2
-geo\rtree\rtree_search(tr := input_tr; min := input_min; max := input_max; iter := input_iter; udata := input_udata)
+geo\rtree\rtree_search(input_tr input_min input_max input_iter input_udata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -391,11 +393,11 @@ Source: [rtree.h:62](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tr` | `struct rtree *` | Parameter of the source C declaration. |
-| `clone` | `bool ( * ) ( const void * item , void * * into , void * udata )` | Parameter of the source C declaration. |
-| `free` | `void ( * ) ( const void * item , void * udata )` | Parameter of the source C declaration. |
+| `tr` | `c.lmx_geospatial_rtree_struct_rtree_db2b581403` | — |
+| `clone` | `c.lmx_geospatial_rtree_bool_readonly_void_item_void_into_void_udata_7b7b6d0d4a` | — |
+| `free` | `c.lmx_geospatial_rtree_void_readonly_void_item_void_udata_36acc7ee37` | — |
 
 ```c
 void rtree_set_item_callbacks ( struct rtree * tr , bool ( * clone ) ( const void * item , void * * into , void * udata ) , void ( * free ) ( const void * item , void * udata ) )
@@ -411,10 +413,10 @@ system is out of memory.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`rtree_set_item_callbacks`](../geo.lm2#L3662):**
 
 ```lm2
-geo\rtree\rtree_set_item_callbacks(tr := input_tr; clone := input_clone; free := input_free)
+geo\rtree\rtree_set_item_callbacks(input_tr input_clone input_free)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -427,10 +429,10 @@ Source: [rtree.h:30](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tr` | `struct rtree *` | Parameter of the source C declaration. |
-| `udata` | `void *` | Parameter of the source C declaration. |
+| `tr` | `c.lmx_geospatial_rtree_struct_rtree_db2b581403` | — |
+| `udata` | `@` | — |
 
 ```c
 void rtree_set_udata ( struct rtree * tr , void * udata )
@@ -443,10 +445,10 @@ the item callbacks as defined in rtree_set_item_callbacks().
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`rtree_set_udata`](../geo.lm2#L3723):**
 
 ```lm2
-geo\rtree\rtree_set_udata(tr := input_tr; udata := input_udata)
+geo\rtree\rtree_set_udata(input_tr input_udata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

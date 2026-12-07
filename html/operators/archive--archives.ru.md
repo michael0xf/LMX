@@ -37,10 +37,10 @@
 
 - [`archive\mtar_find`](../../docs/core_catalog/bindings/archive.lm2#L6637)
 
-  **Форма вызова:**
+  **Форма вызова [`mtar_find`](../../docs/core_catalog/bindings/archive.lm2#L6637):**
 
   ```lm2
-  archive\microtar\mtar_find(tar := input_tar; name := input_name; h := input_h)
+  archive\microtar\mtar_find(input_tar input_name input_h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -51,10 +51,10 @@
 
 - [`archive\mtar_next`](../../docs/core_catalog/bindings/archive.lm2#L6735)
 
-  **Форма вызова:**
+  **Форма вызова [`mtar_next`](../../docs/core_catalog/bindings/archive.lm2#L6735):**
 
   ```lm2
-  archive\microtar\mtar_next(tar := input_tar)
+  archive\microtar\mtar_next(input_tar)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -65,10 +65,10 @@
 
 - [`archive\mtar_read_data`](../../docs/core_catalog/bindings/archive.lm2#L6691)
 
-  **Форма вызова:**
+  **Форма вызова [`mtar_read_data`](../../docs/core_catalog/bindings/archive.lm2#L6691):**
 
   ```lm2
-  archive\microtar\mtar_read_data(tar := input_tar; ptr := input_ptr; size := input_size)
+  archive\microtar\mtar_read_data(input_tar input_ptr input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -79,10 +79,10 @@
 
 - [`archive\mtar_read_header`](../../docs/core_catalog/bindings/archive.lm2#L6703)
 
-  **Форма вызова:**
+  **Форма вызова [`mtar_read_header`](../../docs/core_catalog/bindings/archive.lm2#L6703):**
 
   ```lm2
-  archive\microtar\mtar_read_header(tar := input_tar; h := input_h)
+  archive\microtar\mtar_read_header(input_tar input_h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -93,10 +93,10 @@
 
 - [`archive\mtar_write_data`](../../docs/core_catalog/bindings/archive.lm2#L6677)
 
-  **Форма вызова:**
+  **Форма вызова [`mtar_write_data`](../../docs/core_catalog/bindings/archive.lm2#L6677):**
 
   ```lm2
-  archive\microtar\mtar_write_data(tar := input_tar; data := input_data; size := input_size)
+  archive\microtar\mtar_write_data(input_tar input_data input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -107,10 +107,10 @@
 
 - [`archive\mtar_write_dir_header`](../../docs/core_catalog/bindings/archive.lm2#L6609)
 
-  **Форма вызова:**
+  **Форма вызова [`mtar_write_dir_header`](../../docs/core_catalog/bindings/archive.lm2#L6609):**
 
   ```lm2
-  archive\microtar\mtar_write_dir_header(tar := input_tar; name := input_name)
+  archive\microtar\mtar_write_dir_header(input_tar input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -121,10 +121,10 @@
 
 - [`archive\mtar_write_file_header`](../../docs/core_catalog/bindings/archive.lm2#L6651)
 
-  **Форма вызова:**
+  **Форма вызова [`mtar_write_file_header`](../../docs/core_catalog/bindings/archive.lm2#L6651):**
 
   ```lm2
-  archive\microtar\mtar_write_file_header(tar := input_tar; name := input_name; size := input_size)
+  archive\microtar\mtar_write_file_header(input_tar input_name input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -135,10 +135,10 @@
 
 - [`archive\mtar_write_header`](../../docs/core_catalog/bindings/archive.lm2#L6663)
 
-  **Форма вызова:**
+  **Форма вызова [`mtar_write_header`](../../docs/core_catalog/bindings/archive.lm2#L6663):**
 
   ```lm2
-  archive\microtar\mtar_write_header(tar := input_tar; h := input_h)
+  archive\microtar\mtar_write_header(input_tar input_h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -149,10 +149,10 @@
 
 - [`archive\mz_zip_reader_extract_file_iter_new`](../../docs/core_catalog/bindings/archive.lm2#L7466)
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_reader_extract_file_iter_new`](../../docs/core_catalog/bindings/archive.lm2#L7466):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_file_iter_new(pZip := input_pZip; pFilename := input_pFilename; flags := input_flags)
+  archive\miniz\mz_zip_reader_extract_file_iter_new(input_pZip input_pFilename input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -163,10 +163,10 @@
 
 - [`archive\mz_zip_reader_extract_file_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L7718)
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_reader_extract_file_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L7718):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_file_to_callback(pZip := input_pZip; pFilename := input_pFilename; pCallback := input_pCallback; pOpaque := input_pOpaque; flags := input_flags)
+  archive\miniz\mz_zip_reader_extract_file_to_callback(input_pZip input_pFilename input_pCallback input_pOpaque input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -177,10 +177,10 @@
 
 - [`archive\mz_zip_reader_extract_file_to_cfile`](../../docs/core_catalog/bindings/archive.lm2#L7528)
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_reader_extract_file_to_cfile`](../../docs/core_catalog/bindings/archive.lm2#L7528):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_file_to_cfile(pZip := input_pZip; pArchive_filename := input_pArchive_filename; pFile := input_pFile; flags := input_flags)
+  archive\miniz\mz_zip_reader_extract_file_to_cfile(input_pZip input_pArchive_filename input_pFile input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -191,10 +191,10 @@
 
 - [`archive\mz_zip_reader_extract_file_to_file`](../../docs/core_catalog/bindings/archive.lm2#L7622)
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_reader_extract_file_to_file`](../../docs/core_catalog/bindings/archive.lm2#L7622):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_file_to_file(pZip := input_pZip; pArchive_filename := input_pArchive_filename; pDst_filename := input_pDst_filename; flags := input_flags)
+  archive\miniz\mz_zip_reader_extract_file_to_file(input_pZip input_pArchive_filename input_pDst_filename input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -205,10 +205,10 @@
 
 - [`archive\mz_zip_reader_extract_file_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L7512)
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_reader_extract_file_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L7512):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_file_to_heap(pZip := input_pZip; pFilename := input_pFilename; pSize := input_pSize; flags := input_flags)
+  archive\miniz\mz_zip_reader_extract_file_to_heap(input_pZip input_pFilename input_pSize input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -219,10 +219,10 @@
 
 - [`archive\mz_zip_reader_extract_file_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L7787)
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_reader_extract_file_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L7787):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_file_to_mem(pZip := input_pZip; pFilename := input_pFilename; pBuf := input_pBuf; buf_size := input_buf_size; flags := input_flags)
+  archive\miniz\mz_zip_reader_extract_file_to_mem(input_pZip input_pFilename input_pBuf input_buf_size input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -233,10 +233,10 @@
 
 - [`archive\mz_zip_reader_extract_file_to_mem_no_alloc`](../../docs/core_catalog/bindings/archive.lm2#L7568)
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_reader_extract_file_to_mem_no_alloc`](../../docs/core_catalog/bindings/archive.lm2#L7568):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_file_to_mem_no_alloc(pZip := input_pZip; pFilename := input_pFilename; pBuf := input_pBuf; buf_size := input_buf_size; flags := input_flags; pUser_read_buf := input_pUser_read_buf; user_read_buf_size := input_user_read_buf_size)
+  archive\miniz\mz_zip_reader_extract_file_to_mem_no_alloc(input_pZip input_pFilename input_pBuf input_buf_size input_flags input_pUser_read_buf input_user_read_buf_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -247,10 +247,10 @@
 
 - [`archive\mz_zip_reader_extract_iter_free`](../../docs/core_catalog/bindings/archive.lm2#L8518)
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_reader_extract_iter_free`](../../docs/core_catalog/bindings/archive.lm2#L8518):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_iter_free(pState := input_pState)
+  archive\miniz\mz_zip_reader_extract_iter_free(input_pState)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -263,10 +263,10 @@
 
   Итерационное извлечение файла
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_reader_extract_iter_new`](../../docs/core_catalog/bindings/archive.lm2#L8023):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_iter_new(pZip := input_pZip; file_index := input_file_index; flags := input_flags)
+  archive\miniz\mz_zip_reader_extract_iter_new(input_pZip input_file_index input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -277,10 +277,10 @@
 
 - [`archive\mz_zip_reader_extract_iter_read`](../../docs/core_catalog/bindings/archive.lm2#L8252)
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_reader_extract_iter_read`](../../docs/core_catalog/bindings/archive.lm2#L8252):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_iter_read(pState := input_pState; pvBuf := input_pvBuf; buf_size := input_buf_size)
+  archive\miniz\mz_zip_reader_extract_iter_read(input_pState input_pvBuf input_buf_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -293,10 +293,10 @@
 
   Извлекает архивный файл, используя callback для вывода данных файла.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_reader_extract_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L7993):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_to_callback(pZip := input_pZip; file_index := input_file_index; pCallback := input_pCallback; pOpaque := input_pOpaque; flags := input_flags)
+  archive\miniz\mz_zip_reader_extract_to_callback(input_pZip input_file_index input_pCallback input_pOpaque input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -309,10 +309,10 @@
 
   Извлекает архивный файл, начиная с текущей позиции в целевом stream FILE.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_reader_extract_to_cfile`](../../docs/core_catalog/bindings/archive.lm2#L8082):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_to_cfile(pZip := input_pZip; file_index := input_file_index; File := input_File; flags := input_flags)
+  archive\miniz\mz_zip_reader_extract_to_cfile(input_pZip input_file_index input_File input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -325,10 +325,10 @@
 
   Эта function извлекает только файлы, а не record каталога архива.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_reader_extract_to_file`](../../docs/core_catalog/bindings/archive.lm2#L7974):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_to_file(pZip := input_pZip; file_index := input_file_index; pDst_filename := input_pDst_filename; flags := input_flags)
+  archive\miniz\mz_zip_reader_extract_to_file(input_pZip input_file_index input_pDst_filename input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -341,10 +341,10 @@
 
   Возвращает NULL и устанавливает последнюю ошибку в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_reader_extract_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L8132):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_to_heap(pZip := input_pZip; file_index := input_file_index; pSize := input_pSize; flags := input_flags)
+  archive\miniz\mz_zip_reader_extract_to_heap(input_pZip input_file_index input_pSize input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -357,10 +357,10 @@
 
   Извлекает архивный файл в buffer memory.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_reader_extract_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L8042):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_to_mem(pZip := input_pZip; file_index := input_file_index; pBuf := input_pBuf; buf_size := input_buf_size; flags := input_flags)
+  archive\miniz\mz_zip_reader_extract_to_mem(input_pZip input_file_index input_pBuf input_buf_size input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -373,10 +373,10 @@
 
   В stack должно быть как минимум достаточно места для хранения состояния инфлятора (~34 КБ или около того).
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_reader_extract_to_mem_no_alloc`](../../docs/core_catalog/bindings/archive.lm2#L8065):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_to_mem_no_alloc(pZip := input_pZip; file_index := input_file_index; pBuf := input_pBuf; buf_size := input_buf_size; flags := input_flags; pUser_read_buf := input_pUser_read_buf; user_read_buf_size := input_user_read_buf_size)
+  archive\miniz\mz_zip_reader_extract_to_mem_no_alloc(input_pZip input_file_index input_pBuf input_buf_size input_flags input_pUser_read_buf input_user_read_buf_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -389,10 +389,10 @@
 
   Аналогично mz_zip_writer_add_file(), за исключением того, что данные файла считываются из указанного stream FILE.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_writer_add_cfile`](../../docs/core_catalog/bindings/archive.lm2#L7751):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_add_cfile(pZip := input_pZip; pArchive_name := input_pArchive_name; pSrc_file := input_pSrc_file; max_size := input_max_size; pFile_time := input_pFile_time; pComment := input_pComment; comment_size := input_comment_size; level_and_flags := input_level_and_flags; user_extra_data_local := input_user_extra_data_local; user_extra_data_local_len := input_user_extra_data_local_len; user_extra_data_central := input_user_extra_data_central; user_extra_data_central_len := input_user_extra_data_central_len)
+  archive\miniz\mz_zip_writer_add_cfile(input_pZip input_pArchive_name input_pSrc_file input_max_size input_pFile_time input_pComment input_comment_size input_level_and_flags input_user_extra_data_local input_user_extra_data_local_len input_user_extra_data_central input_user_extra_data_central_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -405,10 +405,10 @@
 
   level_and_flags — уровень сжатия (0-10, см. MZ_BEST_SPEED, MZ_BEST_COMPRESSION, etc.) логически OR с нулевым или более mz_zip_flags или просто установленным на MZ_DEFAULT_COMPRESSION.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_writer_add_file`](../../docs/core_catalog/bindings/archive.lm2#L7590):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_add_file(pZip := input_pZip; pArchive_name := input_pArchive_name; pSrc_filename := input_pSrc_filename; pComment := input_pComment; comment_size := input_comment_size; level_and_flags := input_level_and_flags)
+  archive\miniz\mz_zip_writer_add_file(input_pZip input_pArchive_name input_pSrc_filename input_pComment input_comment_size input_level_and_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -421,10 +421,10 @@
 
   Эта function полностью клонирует сжатые данные исходного файла (без повторного сжатия), а также его полное имя файла, дополнительные данные (она может добавлять или изменять field дополнительных данных локального заголовка zip64) и необязательный descriptor, следующий за сжатыми данными.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_writer_add_from_zip_reader`](../../docs/core_catalog/bindings/archive.lm2#L8193):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_add_from_zip_reader(pZip := input_pZip; pSource_zip := input_pSource_zip; src_file_index := input_src_file_index)
+  archive\miniz\mz_zip_writer_add_from_zip_reader(input_pZip input_pSource_zip input_src_file_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -437,10 +437,10 @@
 
   level_and_flags — уровень сжатия (0-10, см. MZ_BEST_SPEED, MZ_BEST_COMPRESSION, etc.) логически OR с нулевым или более mz_zip_flags или просто установленным на MZ_DEFAULT_COMPRESSION.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_writer_add_mem`](../../docs/core_catalog/bindings/archive.lm2#L7807):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_add_mem(pZip := input_pZip; pArchive_name := input_pArchive_name; pBuf := input_pBuf; buf_size := input_buf_size; level_and_flags := input_level_and_flags)
+  archive\miniz\mz_zip_writer_add_mem(input_pZip input_pArchive_name input_pBuf input_buf_size input_level_and_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -453,10 +453,10 @@
 
   uncomp_size/uncomp_crc32 ar используется только в том случае, если указан flag MZ_ZIP_FLAG_COMPRESSED_DATA.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_writer_add_mem_ex`](../../docs/core_catalog/bindings/archive.lm2#L7665):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_add_mem_ex(pZip := input_pZip; pArchive_name := input_pArchive_name; pBuf := input_pBuf; buf_size := input_buf_size; pComment := input_pComment; comment_size := input_comment_size; level_and_flags := input_level_and_flags; uncomp_size := input_uncomp_size; uncomp_crc32 := input_uncomp_crc32)
+  archive\miniz\mz_zip_writer_add_mem_ex(input_pZip input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags input_uncomp_size input_uncomp_crc32)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -467,10 +467,10 @@
 
 - [`archive\mz_zip_writer_add_mem_ex_v2`](../../docs/core_catalog/bindings/archive.lm2#L7843)
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_writer_add_mem_ex_v2`](../../docs/core_catalog/bindings/archive.lm2#L7843):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_add_mem_ex_v2(pZip := input_pZip; pArchive_name := input_pArchive_name; pBuf := input_pBuf; buf_size := input_buf_size; pComment := input_pComment; comment_size := input_comment_size; level_and_flags := input_level_and_flags; uncomp_size := input_uncomp_size; uncomp_crc32 := input_uncomp_crc32; last_modified := input_last_modified; user_extra_data_local := input_user_extra_data_local; user_extra_data_local_len := input_user_extra_data_local_len; user_extra_data_central := input_user_extra_data_central; user_extra_data_central_len := input_user_extra_data_central_len)
+  archive\miniz\mz_zip_writer_add_mem_ex_v2(input_pZip input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags input_uncomp_size input_uncomp_crc32 input_last_modified input_user_extra_data_local input_user_extra_data_local_len input_user_extra_data_central input_user_extra_data_central_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -483,10 +483,10 @@
 
   Данные файла передаются через callback чтения. Пользователь mz_zip_writer_add_(c)file для непосредственного добавления файла.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_writer_add_read_buf_callback`](../../docs/core_catalog/bindings/archive.lm2#L7700):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_add_read_buf_callback(pZip := input_pZip; pArchive_name := input_pArchive_name; read_callback := input_read_callback; callback_opaque := input_callback_opaque; max_size := input_max_size; pFile_time := input_pFile_time; pComment := input_pComment; comment_size := input_comment_size; level_and_flags := input_level_and_flags; user_extra_data_local := input_user_extra_data_local; user_extra_data_local_len := input_user_extra_data_local_len; user_extra_data_central := input_user_extra_data_central; user_extra_data_central_len := input_user_extra_data_central_len)
+  archive\miniz\mz_zip_writer_add_read_buf_callback(input_pZip input_pArchive_name input_read_callback input_callback_opaque input_max_size input_pFile_time input_pComment input_comment_size input_level_and_flags input_user_extra_data_local input_user_extra_data_local_len input_user_extra_data_central input_user_extra_data_central_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -499,10 +499,10 @@
 
   То же, что и unzOpenCurrentFile, но открыть файл для чтения в необработанном виде (не распаковать). Если method raw==1 получит method сжатия, *level получит уровень сжатия. Примечание: вы можете установить parameter уровня как NULL (если вам не нужен известный уровень, но вы CANNOT установите parameter method как NULL
 
-  **Форма вызова:**
+  **Форма вызова [`unzCloseCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L8871):**
 
   ```lm2
-  archive\minizip\unzCloseCurrentFile(file := input_file)
+  archive\minizip\unzCloseCurrentFile(input_file)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -515,10 +515,10 @@
 
   для чтения содержимого текущего zip-файла вы можете открыть его, прочитать из него данные и закрыть (вы можете закрыть его перед чтением всего файла)
 
-  **Форма вызова:**
+  **Форма вызова [`unzOpenCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L8890):**
 
   ```lm2
-  archive\minizip\unzOpenCurrentFile(file := input_file)
+  archive\minizip\unzOpenCurrentFile(input_file)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -531,10 +531,10 @@
 
   Открыть для чтения данных текущий файл в zip-архиве. пароль — это зашифрованный пароль. Если ошибок нет, return value — UNZ_OK.
 
-  **Форма вызова:**
+  **Форма вызова [`unzOpenCurrentFile2`](../../docs/core_catalog/bindings/archive.lm2#L9327):**
 
   ```lm2
-  archive\minizip\unzOpenCurrentFile2(file := input_file; method := input_method; level := input_level; raw := input_raw)
+  archive\minizip\unzOpenCurrentFile2(input_file input_method input_level input_raw)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -547,10 +547,10 @@
 
   То же, что и unzOpenCurrentFile, но открыть файл для чтения в необработанном виде (не распаковать). Если method raw==1 получит method сжатия, *level получит уровень сжатия. Примечание: вы можете установить parameter уровня как NULL (если вам не нужен известный уровень, но вы CANNOT установите parameter method как NULL
 
-  **Форма вызова:**
+  **Форма вызова [`unzOpenCurrentFile3`](../../docs/core_catalog/bindings/archive.lm2#L9348):**
 
   ```lm2
-  archive\minizip\unzOpenCurrentFile3(file := input_file; method := input_method; level := input_level; raw := input_raw; password := input_password)
+  archive\minizip\unzOpenCurrentFile3(input_file input_method input_level input_raw input_password)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -563,10 +563,10 @@
 
   Открыть для чтения данных текущий файл в zip-архиве. Если ошибок нет, return value — UNZ_OK.
 
-  **Форма вызова:**
+  **Форма вызова [`unzOpenCurrentFilePassword`](../../docs/core_catalog/bindings/archive.lm2#L9116):**
 
   ```lm2
-  archive\minizip\unzOpenCurrentFilePassword(file := input_file; password := input_password)
+  archive\minizip\unzOpenCurrentFilePassword(input_file input_password)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -579,10 +579,10 @@
 
   Закройте файл в zip-архиве, открытый с помощью unzOpenCurrentFile. Верните UNZ_CRCERROR, если весь файл был прочитан, но CRC не подходит.
 
-  **Форма вызова:**
+  **Форма вызова [`unzReadCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L9182):**
 
   ```lm2
-  archive\minizip\unzReadCurrentFile(file := input_file; buf := input_buf; len := input_len)
+  archive\minizip\unzReadCurrentFile(input_file input_buf input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -593,10 +593,10 @@
 
 - [`archive\zipOpenNewFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L9501)
 
-  **Форма вызова:**
+  **Форма вызова [`zipOpenNewFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L9501):**
 
   ```lm2
-  archive\minizip\zipOpenNewFileInZip(file := input_file; filename := input_filename; zipfi := input_zipfi; extrafield_local := input_extrafield_local; size_extrafield_local := input_size_extrafield_local; extrafield_global := input_extrafield_global; size_extrafield_global := input_size_extrafield_global; comment := input_comment; method := input_method; level := input_level)
+  archive\minizip\zipOpenNewFileInZip(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -609,10 +609,10 @@
 
   Откройте файл в ZIP для записи. zipfi содержат дополнительную информацию, если extrafield_local!=NULL и size_extrafield_local>0, extrafield_local содержит данные дополнительных полей для локального заголовка, если extrafield_global!=NULL и size_extrafield_global>0, extrafield_global содержит данные дополнительных полей для глобального заголовка size_extrafield_local и size_extrafield_global ограничены 65535 по format или меньше, в зависимости от наличия подполей Zip64 - size_extrafield_local необходимо оставить место для 20-байтового подполя Zip64, если zip64 истинно, и size_extrafield_global необходимо оставить место для байтового подполя 12 - 28 Zip64 на случай, если offset или длина превышает 2^32-1 if comment != NULL, комментарий содержит method string комментария, содержащий method сжатия (0 для хранилища, Уровень Z_DEFLATED для дефляции) содержит уровень сжатия (может быть Z_DEFAULT_COMPRESSION). Для zip64 устанавливается значение 1, если в заголовок локального файла необходимо добавить блок расширенной информации zip64. это должен быть '1', если несжатый размер >= 0xffffffff.
 
-  **Форма вызова:**
+  **Форма вызова [`zipOpenNewFileInZip2`](../../docs/core_catalog/bindings/archive.lm2#L9660):**
 
   ```lm2
-  archive\minizip\zipOpenNewFileInZip2(file := input_file; filename := input_filename; zipfi := input_zipfi; extrafield_local := input_extrafield_local; size_extrafield_local := input_size_extrafield_local; extrafield_global := input_extrafield_global; size_extrafield_global := input_size_extrafield_global; comment := input_comment; method := input_method; level := input_level; raw := input_raw)
+  archive\minizip\zipOpenNewFileInZip2(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -623,10 +623,10 @@
 
 - [`archive\zipOpenNewFileInZip2_64`](../../docs/core_catalog/bindings/archive.lm2#L9533)
 
-  **Форма вызова:**
+  **Форма вызова [`zipOpenNewFileInZip2_64`](../../docs/core_catalog/bindings/archive.lm2#L9533):**
 
   ```lm2
-  archive\minizip\zipOpenNewFileInZip2_64(file := input_file; filename := input_filename; zipfi := input_zipfi; extrafield_local := input_extrafield_local; size_extrafield_local := input_size_extrafield_local; extrafield_global := input_extrafield_global; size_extrafield_global := input_size_extrafield_global; comment := input_comment; method := input_method; level := input_level; raw := input_raw; zip64 := input_zip64)
+  archive\minizip\zipOpenNewFileInZip2_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_zip64)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -639,10 +639,10 @@
 
   То же, что и zipOpenNewFileInZip, за исключением того, что если raw=1, мы записываем необработанный файл.
 
-  **Форма вызова:**
+  **Форма вызова [`zipOpenNewFileInZip3`](../../docs/core_catalog/bindings/archive.lm2#L9431):**
 
   ```lm2
-  archive\minizip\zipOpenNewFileInZip3(file := input_file; filename := input_filename; zipfi := input_zipfi; extrafield_local := input_extrafield_local; size_extrafield_local := input_size_extrafield_local; extrafield_global := input_extrafield_global; size_extrafield_global := input_size_extrafield_global; comment := input_comment; method := input_method; level := input_level; raw := input_raw; windowBits := input_windowBits; memLevel := input_memLevel; strategy := input_strategy; password := input_password; crcForCrypting := input_crcForCrypting)
+  archive\minizip\zipOpenNewFileInZip3(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -653,10 +653,10 @@
 
 - [`archive\zipOpenNewFileInZip3_64`](../../docs/core_catalog/bindings/archive.lm2#L9473)
 
-  **Форма вызова:**
+  **Форма вызова [`zipOpenNewFileInZip3_64`](../../docs/core_catalog/bindings/archive.lm2#L9473):**
 
   ```lm2
-  archive\minizip\zipOpenNewFileInZip3_64(file := input_file; filename := input_filename; zipfi := input_zipfi; extrafield_local := input_extrafield_local; size_extrafield_local := input_size_extrafield_local; extrafield_global := input_extrafield_global; size_extrafield_global := input_size_extrafield_global; comment := input_comment; method := input_method; level := input_level; raw := input_raw; windowBits := input_windowBits; memLevel := input_memLevel; strategy := input_strategy; password := input_password; crcForCrypting := input_crcForCrypting; zip64 := input_zip64)
+  archive\minizip\zipOpenNewFileInZip3_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_zip64)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -669,10 +669,10 @@
 
   То же, что zipOpenNewFileInZip2, за исключением windowBits,memLevel,,strategy: см. стратегию parameter в deflateInit2.
 
-  **Форма вызова:**
+  **Форма вызова [`zipOpenNewFileInZip4`](../../docs/core_catalog/bindings/archive.lm2#L9578):**
 
   ```lm2
-  archive\minizip\zipOpenNewFileInZip4(file := input_file; filename := input_filename; zipfi := input_zipfi; extrafield_local := input_extrafield_local; size_extrafield_local := input_size_extrafield_local; extrafield_global := input_extrafield_global; size_extrafield_global := input_size_extrafield_global; comment := input_comment; method := input_method; level := input_level; raw := input_raw; windowBits := input_windowBits; memLevel := input_memLevel; strategy := input_strategy; password := input_password; crcForCrypting := input_crcForCrypting; versionMadeBy := input_versionMadeBy; flagBase := input_flagBase)
+  archive\minizip\zipOpenNewFileInZip4(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_versionMadeBy input_flagBase)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -685,10 +685,10 @@
 
   Примечание. При записи RAW расширенную информацию ZIP64 в extrafield_local и extrafield_global необходимо удалить перед вызовом этой function, это можно сделать с помощью zipRemoveExtraInfoBlock.
 
-  **Форма вызова:**
+  **Форма вызова [`zipOpenNewFileInZip4_64`](../../docs/core_catalog/bindings/archive.lm2#L9626):**
 
   ```lm2
-  archive\minizip\zipOpenNewFileInZip4_64(file := input_file; filename := input_filename; zipfi := input_zipfi; extrafield_local := input_extrafield_local; size_extrafield_local := input_size_extrafield_local; extrafield_global := input_extrafield_global; size_extrafield_global := input_size_extrafield_global; comment := input_comment; method := input_method; level := input_level; raw := input_raw; windowBits := input_windowBits; memLevel := input_memLevel; strategy := input_strategy; password := input_password; crcForCrypting := input_crcForCrypting; versionMadeBy := input_versionMadeBy; flagBase := input_flagBase; zip64 := input_zip64)
+  archive\minizip\zipOpenNewFileInZip4_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_versionMadeBy input_flagBase input_zip64)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -699,10 +699,10 @@
 
 - [`archive\zipOpenNewFileInZip64`](../../docs/core_catalog/bindings/archive.lm2#L9689)
 
-  **Форма вызова:**
+  **Форма вызова [`zipOpenNewFileInZip64`](../../docs/core_catalog/bindings/archive.lm2#L9689):**
 
   ```lm2
-  archive\minizip\zipOpenNewFileInZip64(file := input_file; filename := input_filename; zipfi := input_zipfi; extrafield_local := input_extrafield_local; size_extrafield_local := input_size_extrafield_local; extrafield_global := input_extrafield_global; size_extrafield_global := input_size_extrafield_global; comment := input_comment; method := input_method; level := input_level; zip64 := input_zip64)
+  archive\minizip\zipOpenNewFileInZip64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_zip64)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -737,6 +737,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
+  **Форма вызова [`zip_entry_close`](../../docs/core_catalog/bindings/archive.lm2#L268):**
+
+  ```lm2
+  archive\kuba_zip\zip_entry_close(input_zip)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [zip.h:280](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L280) · [zip.h:287](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L287)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_a9d9a36d16d6e7df).
@@ -747,10 +755,10 @@
 
   **Результат:** код возврата — 0 в случае успеха, отрицательное число (< 0) в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`zip_entry_extract`](../../docs/core_catalog/bindings/archive.lm2#L601):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_extract(zip := input_zip; on_extract := input_on_extract; arg := input_arg)
+  archive\kuba_zip\zip_entry_extract(input_zip input_on_extract input_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -785,6 +793,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
+  **Форма вызова [`zip_entry_fread`](../../docs/core_catalog/bindings/archive.lm2#L576):**
+
+  ```lm2
+  archive\kuba_zip\zip_entry_fread(input_zip input_filename)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [zip.h:477](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L477) · [zip.h:485](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L485)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_a5c7a6280c53f37b).
@@ -815,6 +831,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
+  **Форма вызова [`zip_entry_fwrite`](../../docs/core_catalog/bindings/archive.lm2#L584):**
+
+  ```lm2
+  archive\kuba_zip\zip_entry_fwrite(input_zip input_filename)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [zip.h:404](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L404) · [zip.h:412](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L412)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_53802a76bc6d0a84).
@@ -826,10 +850,10 @@
   **Результат:** код возврата — количество byte, фактически прочитанных в случае успеха.
   В противном случае отрицательное число (< 0) в случае ошибки (например, размер буфера недостаточно велик).
 
-  **Форма вызова:**
+  **Форма вызова [`zip_entry_noallocread`](../../docs/core_catalog/bindings/archive.lm2#L650):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_noallocread(zip := input_zip; buf := input_buf; bufsize := input_bufsize)
+  archive\kuba_zip\zip_entry_noallocread(input_zip input_buf input_bufsize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -845,10 +869,10 @@
   **Результат:** код возврата — количество byte, фактически прочитанных в случае успеха.
   В противном случае отрицательное число (< 0) в случае ошибки (например, offset слишком велико).
 
-  **Форма вызова:**
+  **Форма вызова [`zip_entry_noallocreadwithoffset`](../../docs/core_catalog/bindings/archive.lm2#L723):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_noallocreadwithoffset(zip := input_zip; offset := input_offset; size := input_size; buf := input_buf)
+  archive\kuba_zip\zip_entry_noallocreadwithoffset(input_zip input_offset input_size input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -883,6 +907,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
+  **Форма вызова [`zip_entry_open`](../../docs/core_catalog/bindings/archive.lm2#L555):**
+
+  ```lm2
+  archive\kuba_zip\zip_entry_open(input_zip input_entryname)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [zip.h:238](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L238) · [zip.h:250](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L250)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_6b944e7fb95e80e3).
@@ -913,6 +945,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
+  **Форма вызова [`zip_entry_openbyindex`](../../docs/core_catalog/bindings/archive.lm2#L704):**
+
+  ```lm2
+  archive\kuba_zip\zip_entry_openbyindex(input_zip input_index)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [zip.h:267](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L267) · [zip.h:278](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L278)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_2395e31527190e2f).
@@ -923,10 +963,10 @@
 
   **Результат:** код возврата — 0 в случае успеха, отрицательное число (< 0) в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`zip_entry_opencasesensitive`](../../docs/core_catalog/bindings/archive.lm2#L563):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_opencasesensitive(zip := input_zip; entryname := input_entryname)
+  archive\kuba_zip\zip_entry_opencasesensitive(input_zip input_entryname)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -962,6 +1002,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
+  **Форма вызова [`zip_entry_read`](../../docs/core_catalog/bindings/archive.lm2#L681):**
+
+  ```lm2
+  archive\kuba_zip\zip_entry_read(input_zip input_buf input_bufsize)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [zip.h:418](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L418) · [zip.h:433](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L433)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_4f17861b68c605b4).
@@ -972,10 +1020,10 @@
 
   **Результат:** код возврата — 0 в случае успеха, отрицательное число (< 0) в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`zip_entry_write`](../../docs/core_catalog/bindings/archive.lm2#L617):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_write(zip := input_zip; buf := input_buf; bufsize := input_bufsize)
+  archive\kuba_zip\zip_entry_write(input_zip input_buf input_bufsize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -998,7 +1046,7 @@ Examples:
         @c.mtar_header_t: h
         return: int
         run:
-            return: archive\mtar_read_header(tar := tar; h := h)
+            return: archive\mtar_read_header(tar h)
 ```
 
 Нативные входы этого примера:
@@ -1033,10 +1081,10 @@ Examples:
 
   если dest == NULL, return value указывает требуемый размер buffer в битовых символах 16, включая символ, завершающийся нулем. если dest != NULL, return value определяет количество битовых символов 16, записываемых в dest, включая символ, заканчивающийся нулем.
 
-  **Форма вызова:**
+  **Форма вызова [`SzArEx_GetFileNameUtf16`](../../docs/core_catalog/bindings/archive.lm2#L3561):**
 
   ```lm2
-  archive\lzma_sdk\SzArEx_GetFileNameUtf16(p := input_p; fileIndex := input_fileIndex; dest := input_dest)
+  archive\lzma_sdk\SzArEx_GetFileNameUtf16(input_p input_fileIndex input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1047,7 +1095,7 @@ Examples:
 
 - [`archive\SzArEx_GetFolderFullPackSize`](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_891e9f66a39807ee)
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `SzArEx_GetFolderFullPackSize`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [7z.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L138)
 
@@ -1055,7 +1103,7 @@ Examples:
 
 - [`archive\SzArEx_GetFolderStreamPos`](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_402528a16b0f02bc)
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `SzArEx_GetFolderStreamPos`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [7z.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L137)
 
@@ -1063,10 +1111,10 @@ Examples:
 
 - [`archive\mz_zip_get_archive_file_start_offset`](../../docs/core_catalog/bindings/archive.lm2#L8437)
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_get_archive_file_start_offset`](../../docs/core_catalog/bindings/archive.lm2#L8437):**
 
   ```lm2
-  archive\miniz\mz_zip_get_archive_file_start_offset(pZip := input_pZip)
+  archive\miniz\mz_zip_get_archive_file_start_offset(input_pZip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1079,10 +1127,10 @@ Examples:
 
   Возвращает подробную информацию о записи архивного файла.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_reader_file_stat`](../../docs/core_catalog/bindings/archive.lm2#L8097):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_file_stat(pZip := input_pZip; file_index := input_file_index; pStat := input_pStat)
+  archive\miniz\mz_zip_reader_file_stat(input_pZip input_file_index input_pStat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1095,10 +1143,10 @@ Examples:
 
   Возвращает количество byte, записанных в pFilename, или, если filename_buf_size равно 0, эта function возвращает количество byte, необходимое для полного сохранения имени файла.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_reader_get_filename`](../../docs/core_catalog/bindings/archive.lm2#L8115):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_get_filename(pZip := input_pZip; file_index := input_file_index; pFilename := input_pFilename; filename_buf_size := input_filename_buf_size)
+  archive\miniz\mz_zip_reader_get_filename(input_pZip input_file_index input_pFilename input_filename_buf_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1111,10 +1159,10 @@ Examples:
 
   Возвращает общее количество файлов в архиве.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_reader_get_num_files`](../../docs/core_catalog/bindings/archive.lm2#L8428):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_get_num_files(pZip := input_pZip)
+  archive\miniz\mz_zip_reader_get_num_files(input_pZip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1127,10 +1175,10 @@ Examples:
 
   MZ_TRUE, если запись архивного файла является записью каталога.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_reader_is_file_a_directory`](../../docs/core_catalog/bindings/archive.lm2#L7872):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_is_file_a_directory(pZip := input_pZip; file_index := input_file_index)
+  archive\miniz\mz_zip_reader_is_file_a_directory(input_pZip input_file_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1143,10 +1191,10 @@ Examples:
 
   MZ_TRUE, если файл зашифрован/надежно зашифрован.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_reader_is_file_encrypted`](../../docs/core_catalog/bindings/archive.lm2#L7879):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_is_file_encrypted(pZip := input_pZip; file_index := input_file_index)
+  archive\miniz\mz_zip_reader_is_file_encrypted(input_pZip input_file_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1159,10 +1207,10 @@ Examples:
 
   MZ_TRUE, если method сжатия поддерживается, файл не зашифрован и не является сжатым файлом исправления.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_reader_is_file_supported`](../../docs/core_catalog/bindings/archive.lm2#L7887):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_is_file_supported(pZip := input_pZip; file_index := input_file_index)
+  archive\miniz\mz_zip_reader_is_file_supported(input_pZip input_file_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1175,10 +1223,10 @@ Examples:
 
   Проверяет весь архив, вызывая mz_zip_validate_file() для каждого файла.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_validate_archive`](../../docs/core_catalog/bindings/archive.lm2#L7899):**
 
   ```lm2
-  archive\miniz\mz_zip_validate_archive(pZip := input_pZip; flags := input_flags)
+  archive\miniz\mz_zip_validate_archive(input_pZip input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1191,10 +1239,10 @@ Examples:
 
   Он также проверяет, что каждый файл может быть успешно распакован, если не указан MZ_ZIP_FLAG_VALIDATE_HEADERS_ONLY.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_validate_file`](../../docs/core_catalog/bindings/archive.lm2#L8009):**
 
   ```lm2
-  archive\miniz\mz_zip_validate_file(pZip := input_pZip; file_index := input_file_index; flags := input_flags)
+  archive\miniz\mz_zip_validate_file(input_pZip input_file_index input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1205,10 +1253,10 @@ Examples:
 
 - [`archive\mz_zip_validate_file_archive`](../../docs/core_catalog/bindings/archive.lm2#L6985)
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_validate_file_archive`](../../docs/core_catalog/bindings/archive.lm2#L6985):**
 
   ```lm2
-  archive\miniz\mz_zip_validate_file_archive(pFilename := input_pFilename; flags := input_flags; pErr := input_pErr)
+  archive\miniz\mz_zip_validate_file_archive(input_pFilename input_flags input_pErr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1221,10 +1269,10 @@ Examples:
 
   Разные утилиты/помощники, действительны для чтения или записи ZIP.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_validate_mem_archive`](../../docs/core_catalog/bindings/archive.lm2#L7062):**
 
   ```lm2
-  archive\miniz\mz_zip_validate_mem_archive(pMem := input_pMem; size := input_size; flags := input_flags; pErr := input_pErr)
+  archive\miniz\mz_zip_validate_mem_archive(input_pMem input_size input_flags input_pErr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1235,10 +1283,10 @@ Examples:
 
 - [`archive\unzGetCurrentFileInfo`](../../docs/core_catalog/bindings/archive.lm2#L9246)
 
-  **Форма вызова:**
+  **Форма вызова [`unzGetCurrentFileInfo`](../../docs/core_catalog/bindings/archive.lm2#L9246):**
 
   ```lm2
-  archive\minizip\unzGetCurrentFileInfo(file := input_file; pfile_info := input_pfile_info; szFileName := input_szFileName; fileNameBufferSize := input_fileNameBufferSize; extraField := input_extraField; extraFieldBufferSize := input_extraFieldBufferSize; szComment := input_szComment; commentBufferSize := input_commentBufferSize)
+  archive\minizip\unzGetCurrentFileInfo(input_file input_pfile_info input_szFileName input_fileNameBufferSize input_extraField input_extraFieldBufferSize input_szComment input_commentBufferSize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1251,10 +1299,10 @@ Examples:
 
   Запишите информацию о ZipFile в structure *pglobal_info. Никакой подготовки конструкции не требуется, верните UNZ_OK, если проблем нет.
 
-  **Форма вызова:**
+  **Форма вызова [`unzGetCurrentFileInfo64`](../../docs/core_catalog/bindings/archive.lm2#L9222):**
 
   ```lm2
-  archive\minizip\unzGetCurrentFileInfo64(file := input_file; pfile_info := input_pfile_info; szFileName := input_szFileName; fileNameBufferSize := input_fileNameBufferSize; extraField := input_extraField; extraFieldBufferSize := input_extraFieldBufferSize; szComment := input_szComment; commentBufferSize := input_commentBufferSize)
+  archive\minizip\unzGetCurrentFileInfo64(input_file input_pfile_info input_szFileName input_fileNameBufferSize input_extraField input_extraFieldBufferSize input_szComment input_commentBufferSize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1265,10 +1313,10 @@ Examples:
 
 - [`archive\unzGetFilePos`](../../docs/core_catalog/bindings/archive.lm2#L9258)
 
-  **Форма вызова:**
+  **Форма вызова [`unzGetFilePos`](../../docs/core_catalog/bindings/archive.lm2#L9258):**
 
   ```lm2
-  archive\minizip\unzGetFilePos(file := input_file; file_pos := input_file_pos)
+  archive\minizip\unzGetFilePos(input_file input_file_pos)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1281,10 +1329,10 @@ Examples:
 
   typedef struct unz_file_pos_s { ZPOS64_T pos_in_zip_directory; // offset в файле ZPOS64_T num_of_file; // # файла } unz_file_pos;
 
-  **Форма вызова:**
+  **Форма вызова [`unzGetFilePos64`](../../docs/core_catalog/bindings/archive.lm2#L9196):**
 
   ```lm2
-  archive\minizip\unzGetFilePos64(file := input_file; file_pos := input_file_pos)
+  archive\minizip\unzGetFilePos64(input_file input_file_pos)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1297,10 +1345,10 @@ Examples:
 
   Закройте ZipFile, открытый с помощью unzOpen. Если внутри .Zip есть файлы, открытые с помощью unzOpenCurrentFile (см. ниже), эти файлы необходимо закрыть с помощью unzCloseCurrentFile перед вызовом unzClose. верните UNZ_OK, если проблем нет.
 
-  **Форма вызова:**
+  **Форма вызова [`unzGetGlobalInfo`](../../docs/core_catalog/bindings/archive.lm2#L9279):**
 
   ```lm2
-  archive\minizip\unzGetGlobalInfo(file := input_file; pglobal_info := input_pglobal_info)
+  archive\minizip\unzGetGlobalInfo(input_file input_pglobal_info)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1313,10 +1361,10 @@ Examples:
 
   Запишите информацию о ZipFile в structure *pglobal_info. Никакой подготовки конструкции не требуется, верните UNZ_OK, если проблем нет.
 
-  **Форма вызова:**
+  **Форма вызова [`unzGetGlobalInfo64`](../../docs/core_catalog/bindings/archive.lm2#L9293):**
 
   ```lm2
-  archive\minizip\unzGetGlobalInfo64(file := input_file; pglobal_info := input_pglobal_info)
+  archive\minizip\unzGetGlobalInfo64(input_file input_pglobal_info)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1327,10 +1375,10 @@ Examples:
 
 - [`archive\unzGetOffset`](../../docs/core_catalog/bindings/archive.lm2#L8841)
 
-  **Форма вызова:**
+  **Форма вызова [`unzGetOffset`](../../docs/core_catalog/bindings/archive.lm2#L8841):**
 
   ```lm2
-  archive\minizip\unzGetOffset(file := input_file)
+  archive\minizip\unzGetOffset(input_file)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1343,10 +1391,10 @@ Examples:
 
   Получить текущее offset файла
 
-  **Форма вызова:**
+  **Форма вызова [`unzGetOffset64`](../../docs/core_catalog/bindings/archive.lm2#L8827):**
 
   ```lm2
-  archive\minizip\unzGetOffset64(file := input_file)
+  archive\minizip\unzGetOffset64(input_file)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1357,10 +1405,10 @@ Examples:
 
 - [`archive\unzGoToFilePos`](../../docs/core_catalog/bindings/archive.lm2#L9264)
 
-  **Форма вызова:**
+  **Форма вызова [`unzGoToFilePos`](../../docs/core_catalog/bindings/archive.lm2#L9264):**
 
   ```lm2
-  archive\minizip\unzGoToFilePos(file := input_file; file_pos := input_file_pos)
+  archive\minizip\unzGoToFilePos(input_file input_file_pos)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1371,10 +1419,10 @@ Examples:
 
 - [`archive\unzGoToFilePos64`](../../docs/core_catalog/bindings/archive.lm2#L9146)
 
-  **Форма вызова:**
+  **Форма вызова [`unzGoToFilePos64`](../../docs/core_catalog/bindings/archive.lm2#L9146):**
 
   ```lm2
-  archive\minizip\unzGoToFilePos64(file := input_file; file_pos := input_file_pos)
+  archive\minizip\unzGoToFilePos64(input_file input_file_pos)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1387,10 +1435,10 @@ Examples:
 
   Пакет распаковки позволяет просматривать каталог zip-файла.
 
-  **Форма вызова:**
+  **Форма вызова [`unzGoToFirstFile`](../../docs/core_catalog/bindings/archive.lm2#L8877):**
 
   ```lm2
-  archive\minizip\unzGoToFirstFile(file := input_file)
+  archive\minizip\unzGoToFirstFile(input_file)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1403,10 +1451,10 @@ Examples:
 
   Установите текущий файл zip-файла в качестве первого файла. верните UNZ_OK, если проблем нет.
 
-  **Форма вызова:**
+  **Форма вызова [`unzGoToNextFile`](../../docs/core_catalog/bindings/archive.lm2#L8883):**
 
   ```lm2
-  archive\minizip\unzGoToNextFile(file := input_file)
+  archive\minizip\unzGoToNextFile(input_file)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1422,10 +1470,10 @@ Examples:
   **Результат:** UNZ_OK, если файл найден. Он становится текущим файлом.
   UNZ_END_OF_LIST_OF_FILE, если файл не найден
 
-  **Форма вызова:**
+  **Форма вызова [`unzLocateFile`](../../docs/core_catalog/bindings/archive.lm2#L9134):**
 
   ```lm2
-  archive\minizip\unzLocateFile(file := input_file; szFileName := input_szFileName; iCaseSensitivity := input_iCaseSensitivity)
+  archive\minizip\unzLocateFile(input_file input_szFileName input_iCaseSensitivity)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1436,10 +1484,10 @@ Examples:
 
 - [`archive\unzSetOffset`](../../docs/core_catalog/bindings/archive.lm2#L9158)
 
-  **Форма вызова:**
+  **Форма вызова [`unzSetOffset`](../../docs/core_catalog/bindings/archive.lm2#L9158):**
 
   ```lm2
-  archive\minizip\unzSetOffset(file := input_file; pos := input_pos)
+  archive\minizip\unzSetOffset(input_file input_pos)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1452,10 +1500,10 @@ Examples:
 
   Установить текущее offset файла
 
-  **Форма вызова:**
+  **Форма вызова [`unzSetOffset64`](../../docs/core_catalog/bindings/archive.lm2#L9103):**
 
   ```lm2
-  archive\minizip\unzSetOffset64(file := input_file; pos := input_pos)
+  archive\minizip\unzSetOffset64(input_file input_pos)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1468,10 +1516,10 @@ Examples:
 
   Сравните два имени файла (fileName1,fileName2). Если iCaseSensitivity = 1, comparison чувствителен к регистру (например, strcmp) Если iCaseSensitivity = 2, comparison не чувствителен к регистру (например, strcmpi или strcasecmp) Если iCaseSensitivity = 0, чувствительность к регистру используется по умолчанию в вашей операционной системе (например, 1 в Unix, 2 в Windows)
 
-  **Форма вызова:**
+  **Форма вызова [`unzStringFileNameCompare`](../../docs/core_catalog/bindings/archive.lm2#L8943):**
 
   ```lm2
-  archive\minizip\unzStringFileNameCompare(fileName1 := input_fileName1; fileName2 := input_fileName2; iCaseSensitivity := input_iCaseSensitivity)
+  archive\minizip\unzStringFileNameCompare(input_fileName1 input_fileName2 input_iCaseSensitivity)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1506,6 +1554,14 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
+  **Форма вызова [`zip_entry_comp_size`](../../docs/core_catalog/bindings/archive.lm2#L210):**
+
+  ```lm2
+  archive\kuba_zip\zip_entry_comp_size(input_zip)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [zip.h:353](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L353) · [zip.h:360](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L360)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_00c60ebb8e58b467).
@@ -1516,10 +1572,10 @@ Examples:
 
   **Результат:** offset в byte.
 
-  **Форма вызова:**
+  **Форма вызова [`zip_entry_dir_offset`](../../docs/core_catalog/bindings/archive.lm2#L217):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_dir_offset(zip := input_zip)
+  archive\kuba_zip\zip_entry_dir_offset(input_zip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1534,10 +1590,10 @@ Examples:
 
   **Результат:** offset локального файла заголовка записи в byte.
 
-  **Форма вызова:**
+  **Форма вызова [`zip_entry_header_offset`](../../docs/core_catalog/bindings/archive.lm2#L224):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_header_offset(zip := input_zip)
+  archive\kuba_zip\zip_entry_header_offset(input_zip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1552,10 +1608,10 @@ Examples:
 
   **Результат:** index успеха, отрицательное число (< 0) — ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`zip_entry_index`](../../docs/core_catalog/bindings/archive.lm2#L257):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_index(zip := input_zip)
+  archive\kuba_zip\zip_entry_index(input_zip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1590,6 +1646,14 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
+  **Форма вызова [`zip_entry_isdir`](../../docs/core_catalog/bindings/archive.lm2#L275):**
+
+  ```lm2
+  archive\kuba_zip\zip_entry_isdir(input_zip)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [zip.h:314](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L314) · [zip.h:322](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L322)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_912de4f45cdab70e).
@@ -1600,10 +1664,10 @@ Examples:
 
   **Результат:** код возврата - 1 (истина), 0 (ложь), отрицательное число (< 0) при ошибке.
 
-  **Форма вызова:**
+  **Форма вызова [`zip_entry_issymlink`](../../docs/core_catalog/bindings/archive.lm2#L282):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_issymlink(zip := input_zip)
+  archive\kuba_zip\zip_entry_issymlink(input_zip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1638,6 +1702,14 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
+  **Форма вызова [`zip_entry_name`](../../docs/core_catalog/bindings/archive.lm2#L199):**
+
+  ```lm2
+  archive\kuba_zip\zip_entry_name(input_zip)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [zip.h:289](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L289) · [zip.h:303](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L303)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_3b5826a9745bb4f1).
@@ -1668,6 +1740,14 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
+  **Форма вызова [`zip_entry_size`](../../docs/core_catalog/bindings/archive.lm2#L232):**
+
+  ```lm2
+  archive\kuba_zip\zip_entry_size(input_zip)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [zip.h:334](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L334) · [zip.h:342](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L342)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_f65ca532064869ff).
@@ -1678,10 +1758,10 @@ Examples:
 
   **Результат:** несжатый размер в byte.
 
-  **Форма вызова:**
+  **Форма вызова [`zip_entry_uncomp_size`](../../docs/core_catalog/bindings/archive.lm2#L239):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_uncomp_size(zip := input_zip)
+  archive\kuba_zip\zip_entry_uncomp_size(input_zip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1696,10 +1776,10 @@ Examples:
 
   **Результат:** код возврата — 0 в случае успеха, отрицательное число (< 0) в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`zip_offset`](../../docs/core_catalog/bindings/archive.lm2#L664):**
 
   ```lm2
-  archive\kuba_zip\zip_offset(zip := input_zip; offset := input_offset)
+  archive\kuba_zip\zip_offset(input_zip input_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1723,7 +1803,7 @@ Examples:
         int: iCaseSensitivity
         return: int
         run:
-            return: archive\unzStringFileNameCompare(fileName1 := fileName1; fileName2 := fileName2; iCaseSensitivity := iCaseSensitivity)
+            return: archive\unzStringFileNameCompare(fileName1 fileName2 iCaseSensitivity)
 ```
 
 Нативные входы этого примера:
@@ -1757,7 +1837,7 @@ Examples:
         c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338: zip
         return: c.lmx_archives_kuba_zip_unsigned_long_long_defbd7650f
         run:
-            return: archive\zip_entry_size(zip := zip)
+            return: archive\zip_entry_size(zip)
 ```
 
 Нативные входы этого примера:
@@ -1790,10 +1870,10 @@ Examples:
 
   То же, что и gzclose(), но gzclose_r() используется только при чтении, а gzclose_w() — только при записи или добавлении. Преимущество использования их вместо gzclose() заключается в том, что они позволяют избежать связывания кода сжатия или распаковки zlib, который не используется только при чтении или только записи соответственно. Если используется gzclose(), то код сжатия и распаковки будет включен в приложение при связывании со статической библиотекой zlib.
 
-  **Форма вызова:**
+  **Форма вызова [`gzerror`](../../docs/core_catalog/bindings/archive.lm2#L10367):**
 
   ```lm2
-  archive\zlib\gzerror(file := input_file; errnum := input_errnum)
+  archive\zlib\gzerror(input_file input_errnum)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1804,10 +1884,10 @@ Examples:
 
 - [`archive\mtar_strerror`](../../docs/core_catalog/bindings/archive.lm2#L6597)
 
-  **Форма вызова:**
+  **Форма вызова [`mtar_strerror`](../../docs/core_catalog/bindings/archive.lm2#L6597):**
 
   ```lm2
-  archive\microtar\mtar_strerror(err := input_err)
+  archive\microtar\mtar_strerror(input_err)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1818,10 +1898,10 @@ Examples:
 
 - [`archive\mz_zip_clear_last_error`](../../docs/core_catalog/bindings/archive.lm2#L8451)
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_clear_last_error`](../../docs/core_catalog/bindings/archive.lm2#L8451):**
 
   ```lm2
-  archive\miniz\mz_zip_clear_last_error(pZip := input_pZip)
+  archive\miniz\mz_zip_clear_last_error(input_pZip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1832,10 +1912,10 @@ Examples:
 
 - [`archive\mz_zip_get_archive_size`](../../docs/core_catalog/bindings/archive.lm2#L8442)
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_get_archive_size`](../../docs/core_catalog/bindings/archive.lm2#L8442):**
 
   ```lm2
-  archive\miniz\mz_zip_get_archive_size(pZip := input_pZip)
+  archive\miniz\mz_zip_get_archive_size(input_pZip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1848,10 +1928,10 @@ Examples:
 
   Текущий максимальный поддерживаемый размер: <= MZ_UINT32_MAX.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_get_central_dir_size`](../../docs/core_catalog/bindings/archive.lm2#L8499):**
 
   ```lm2
-  archive\miniz\mz_zip_get_central_dir_size(pZip := input_pZip)
+  archive\miniz\mz_zip_get_central_dir_size(input_pZip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1862,10 +1942,10 @@ Examples:
 
 - [`archive\mz_zip_get_cfile`](../../docs/core_catalog/bindings/archive.lm2#L8489)
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_get_cfile`](../../docs/core_catalog/bindings/archive.lm2#L8489):**
 
   ```lm2
-  archive\miniz\mz_zip_get_cfile(pZip := input_pZip)
+  archive\miniz\mz_zip_get_cfile(input_pZip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1876,10 +1956,10 @@ Examples:
 
 - [`archive\mz_zip_get_error_string`](../../docs/core_catalog/bindings/archive.lm2#L6856)
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_get_error_string`](../../docs/core_catalog/bindings/archive.lm2#L6856):**
 
   ```lm2
-  archive\miniz\mz_zip_get_error_string(mz_err := input_mz_err)
+  archive\miniz\mz_zip_get_error_string(input_mz_err)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1890,10 +1970,10 @@ Examples:
 
 - [`archive\mz_zip_get_last_error`](../../docs/core_catalog/bindings/archive.lm2#L8456)
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_get_last_error`](../../docs/core_catalog/bindings/archive.lm2#L8456):**
 
   ```lm2
-  archive\miniz\mz_zip_get_last_error(pZip := input_pZip)
+  archive\miniz\mz_zip_get_last_error(input_pZip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1906,10 +1986,10 @@ Examples:
 
   ------------------- Разные утилиты
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_get_mode`](../../docs/core_catalog/bindings/archive.lm2#L8471):**
 
   ```lm2
-  archive\miniz\mz_zip_get_mode(pZip := input_pZip)
+  archive\miniz\mz_zip_get_mode(input_pZip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1920,10 +2000,10 @@ Examples:
 
 - [`archive\mz_zip_get_type`](../../docs/core_catalog/bindings/archive.lm2#L8480)
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_get_type`](../../docs/core_catalog/bindings/archive.lm2#L8480):**
 
   ```lm2
-  archive\miniz\mz_zip_get_type(pZip := input_pZip)
+  archive\miniz\mz_zip_get_type(input_pZip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1936,10 +2016,10 @@ Examples:
 
   Файл считается zip64, если он содержит маркер конца центрального каталога zip64 или если он содержит какие-либо field расширенной информации о файле zip64 в центральном каталоге.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_is_zip64`](../../docs/core_catalog/bindings/archive.lm2#L8398):**
 
   ```lm2
-  archive\miniz\mz_zip_is_zip64(pZip := input_pZip)
+  archive\miniz\mz_zip_is_zip64(input_pZip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1950,10 +2030,10 @@ Examples:
 
 - [`archive\mz_zip_peek_last_error`](../../docs/core_catalog/bindings/archive.lm2#L8461)
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_peek_last_error`](../../docs/core_catalog/bindings/archive.lm2#L8461):**
 
   ```lm2
-  archive\miniz\mz_zip_peek_last_error(pZip := input_pZip)
+  archive\miniz\mz_zip_peek_last_error(input_pZip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1966,10 +2046,10 @@ Examples:
 
   Обратите внимание, что функция m_last_error не является thread-safe.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_set_last_error`](../../docs/core_catalog/bindings/archive.lm2#L8145):**
 
   ```lm2
-  archive\miniz\mz_zip_set_last_error(pZip := input_pZip; err_num := input_err_num)
+  archive\miniz\mz_zip_set_last_error(input_pZip input_err_num)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1982,10 +2062,10 @@ Examples:
 
   Дополнение для GDAL : START
 
-  **Форма вызова:**
+  **Форма вызова [`unzGetCurrentFileZStreamPos64`](../../docs/core_catalog/bindings/archive.lm2#L8821):**
 
   ```lm2
-  archive\minizip\unzGetCurrentFileZStreamPos64(file := input_file)
+  archive\minizip\unzGetCurrentFileZStreamPos64(input_file)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1998,10 +2078,10 @@ Examples:
 
   Запишите информацию о ZipFile в structure *pglobal_info. Никакой подготовки конструкции не требуется, верните UNZ_OK, если проблем нет.
 
-  **Форма вызова:**
+  **Форма вызова [`unzGetGlobalComment`](../../docs/core_catalog/bindings/archive.lm2#L9309):**
 
   ```lm2
-  archive\minizip\unzGetGlobalComment(file := input_file; szComment := input_szComment; uSizeBuf := input_uSizeBuf)
+  archive\minizip\unzGetGlobalComment(input_file input_szComment input_uSizeBuf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2014,10 +2094,10 @@ Examples:
 
   вернуть 1, если был достигнут конец файла, 0 в другом месте
 
-  **Форма вызова:**
+  **Форма вызова [`unzGetLocalExtrafield`](../../docs/core_catalog/bindings/archive.lm2#L9173):**
 
   ```lm2
-  archive\minizip\unzGetLocalExtrafield(file := input_file; buf := input_buf; len := input_len)
+  archive\minizip\unzGetLocalExtrafield(input_file input_buf input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2030,10 +2110,10 @@ Examples:
 
   Укажите текущую позицию в несжатых данных
 
-  **Форма вызова:**
+  **Форма вызова [`unzeof`](../../docs/core_catalog/bindings/archive.lm2#L8896):**
 
   ```lm2
-  archive\minizip\unzeof(file := input_file)
+  archive\minizip\unzeof(input_file)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2046,10 +2126,10 @@ Examples:
 
   Чтение byte из текущего файла (открытого unzOpenCurrentFile), buf содержит buffer, куда необходимо скопировать данные, размером len.
 
-  **Форма вызова:**
+  **Форма вызова [`unztell`](../../docs/core_catalog/bindings/archive.lm2#L8852):**
 
   ```lm2
-  archive\minizip\unztell(file := input_file)
+  archive\minizip\unztell(input_file)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2060,10 +2140,10 @@ Examples:
 
 - [`archive\unztell64`](../../docs/core_catalog/bindings/archive.lm2#L8832)
 
-  **Форма вызова:**
+  **Форма вызова [`unztell64`](../../docs/core_catalog/bindings/archive.lm2#L8832):**
 
   ```lm2
-  archive\minizip\unztell64(file := input_file)
+  archive\minizip\unztell64(input_file)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2078,10 +2158,10 @@ Examples:
 
   **Результат:** обработчик zip-архива или NULL при ошибке
 
-  **Форма вызова:**
+  **Форма вызова [`zip_cstream_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L762):**
 
   ```lm2
-  archive\kuba_zip\zip_cstream_openwitherror(stream := input_stream; level := input_level; mode := input_mode; errnum := input_errnum)
+  archive\kuba_zip\zip_cstream_openwitherror(input_stream input_level input_mode input_errnum)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2116,6 +2196,14 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
+  **Форма вызова [`zip_entries_total`](../../docs/core_catalog/bindings/archive.lm2#L250):**
+
+  ```lm2
+  archive\kuba_zip\zip_entries_total(input_zip)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [zip.h:505](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L505) · [zip.h:514](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L514)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_cafd60720e1ee524).
@@ -2126,10 +2214,10 @@ Examples:
 
   **Результат:** код возврата - 1 (истина), 0 (ложь), отрицательное число (< 0) при ошибке.
 
-  **Форма вызова:**
+  **Форма вызова [`zip_is64`](../../docs/core_catalog/bindings/archive.lm2#L289):**
 
   ```lm2
-  archive\kuba_zip\zip_is64(zip := input_zip)
+  archive\kuba_zip\zip_is64(input_zip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2164,6 +2252,14 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
+  **Форма вызова [`zip_open_with_password_and_error`](../../docs/core_catalog/bindings/archive.lm2#L405):**
+
+  ```lm2
+  archive\kuba_zip\zip_open_with_password_and_error(input_zipname input_level input_mode input_password input_errnum)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [zip.h:195](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L195) · [zip.h:208](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L208)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_4c9bd5bcf68436db).
@@ -2194,6 +2290,14 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
+  **Форма вызова [`zip_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L443):**
+
+  ```lm2
+  archive\kuba_zip\zip_openwitherror(input_zipname input_level input_mode input_errnum)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [zip.h:162](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L162) · [zip.h:177](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L177)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_91d8527519970d95).
@@ -2204,10 +2308,10 @@ Examples:
 
   **Результат:** обработчик zip-архива или NULL при ошибке
 
-  **Форма вызова:**
+  **Форма вызова [`zip_stream_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L525):**
 
   ```lm2
-  archive\kuba_zip\zip_stream_openwitherror(stream := input_stream; size := input_size; level := input_level; mode := input_mode; errnum := input_errnum)
+  archive\kuba_zip\zip_stream_openwitherror(input_stream input_size input_level input_mode input_errnum)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2242,6 +2346,14 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
+  **Форма вызова [`zip_strerror`](../../docs/core_catalog/bindings/archive.lm2#L333):**
+
+  ```lm2
+  archive\kuba_zip\zip_strerror(input_errnum)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [zip.h:131](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L131) · [zip.h:137](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L137)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_28d1d364fc475166).
@@ -2262,10 +2374,10 @@ Examples:
 
   SzArEx_Extract извлекает файл из архива
 
-  **Форма вызова:**
+  **Форма вызова [`SzArEx_Extract`](../../docs/core_catalog/bindings/archive.lm2#L3544):**
 
   ```lm2
-  archive\lzma_sdk\SzArEx_Extract(db := input_db; inStream := input_inStream; fileIndex := input_fileIndex; blockIndex := input_blockIndex; outBuffer := input_outBuffer; outBufferSize := input_outBufferSize; offset := input_offset; outSizeProcessed := input_outSizeProcessed; allocMain := input_allocMain; allocTemp := input_allocTemp)
+  archive\lzma_sdk\SzArEx_Extract(input_db input_inStream input_fileIndex input_blockIndex input_outBuffer input_outBufferSize input_offset input_outSizeProcessed input_allocMain input_allocTemp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2278,10 +2390,10 @@ Examples:
 
   TODO: Возможно, добавить возможность оставить существующий центральный каталог на месте на случай, если дополнение закроется? Затем мы могли бы обрезать файл (чтобы старый центральный каталог был в конце), если что-то пойдет не так.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_add_mem_to_archive_file_in_place`](../../docs/core_catalog/bindings/archive.lm2#L6927):**
 
   ```lm2
-  archive\miniz\mz_zip_add_mem_to_archive_file_in_place(pZip_filename := input_pZip_filename; pArchive_name := input_pArchive_name; pBuf := input_pBuf; buf_size := input_buf_size; pComment := input_pComment; comment_size := input_comment_size; level_and_flags := input_level_and_flags)
+  archive\miniz\mz_zip_add_mem_to_archive_file_in_place(input_pZip_filename input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2292,10 +2404,10 @@ Examples:
 
 - [`archive\mz_zip_add_mem_to_archive_file_in_place_v2`](../../docs/core_catalog/bindings/archive.lm2#L6951)
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_add_mem_to_archive_file_in_place_v2`](../../docs/core_catalog/bindings/archive.lm2#L6951):**
 
   ```lm2
-  archive\miniz\mz_zip_add_mem_to_archive_file_in_place_v2(pZip_filename := input_pZip_filename; pArchive_name := input_pArchive_name; pBuf := input_pBuf; buf_size := input_buf_size; pComment := input_pComment; comment_size := input_comment_size; level_and_flags := input_level_and_flags; pErr := input_pErr)
+  archive\miniz\mz_zip_add_mem_to_archive_file_in_place_v2(input_pZip_filename input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags input_pErr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2308,10 +2420,10 @@ Examples:
 
   Возвращает NULL в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_extract_archive_file_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L6903):**
 
   ```lm2
-  archive\miniz\mz_zip_extract_archive_file_to_heap(pZip_filename := input_pZip_filename; pArchive_name := input_pArchive_name; pSize := input_pSize; flags := input_flags)
+  archive\miniz\mz_zip_extract_archive_file_to_heap(input_pZip_filename input_pArchive_name input_pSize input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2322,10 +2434,10 @@ Examples:
 
 - [`archive\mz_zip_extract_archive_file_to_heap_v2`](../../docs/core_catalog/bindings/archive.lm2#L6971)
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_extract_archive_file_to_heap_v2`](../../docs/core_catalog/bindings/archive.lm2#L6971):**
 
   ```lm2
-  archive\miniz\mz_zip_extract_archive_file_to_heap_v2(pZip_filename := input_pZip_filename; pArchive_name := input_pArchive_name; pComment := input_pComment; pSize := input_pSize; flags := input_flags; pErr := input_pErr)
+  archive\miniz\mz_zip_extract_archive_file_to_heap_v2(input_pZip_filename input_pArchive_name input_pComment input_pSize input_flags input_pErr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2340,10 +2452,10 @@ Examples:
 
   **Результат:** количество удаленных записей или отрицательное число (< 0) в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`zip_entries_delete`](../../docs/core_catalog/bindings/archive.lm2#L541):**
 
   ```lm2
-  archive\kuba_zip\zip_entries_delete(zip := input_zip; entries := input_entries; len := input_len)
+  archive\kuba_zip\zip_entries_delete(input_zip input_entries input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2358,10 +2470,10 @@ Examples:
 
   **Результат:** количество удаленных записей или отрицательное число (< 0) в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`zip_entries_deletebyindex`](../../docs/core_catalog/bindings/archive.lm2#L633):**
 
   ```lm2
-  archive\kuba_zip\zip_entries_deletebyindex(zip := input_zip; entries := input_entries; len := input_len)
+  archive\kuba_zip\zip_entries_deletebyindex(input_zip input_entries input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2376,10 +2488,10 @@ Examples:
 
   **Результат:** код возврата — 0 в случае успеха, отрицательное число (< 0) в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`zip_extract`](../../docs/core_catalog/bindings/archive.lm2#L367):**
 
   ```lm2
-  archive\kuba_zip\zip_extract(zipname := input_zipname; dir := input_dir; on_extract_entry := input_on_extract_entry; arg := input_arg)
+  archive\kuba_zip\zip_extract(input_zipname input_dir input_on_extract_entry input_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2394,10 +2506,10 @@ Examples:
 
   **Результат:** код возврата — 0 в случае успеха, отрицательное число (< 0) в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`zip_stream_extract`](../../docs/core_catalog/bindings/archive.lm2#L463):**
 
   ```lm2
-  archive\kuba_zip\zip_stream_extract(stream := input_stream; size := input_size; dir := input_dir; on_extract := input_on_extract; arg := input_arg)
+  archive\kuba_zip\zip_stream_extract(input_stream input_size input_dir input_on_extract input_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2419,10 +2531,10 @@ Examples:
 
 - [`archive\SzArEx_Free`](../../docs/core_catalog/bindings/archive.lm2#L4616)
 
-  **Форма вызова:**
+  **Форма вызова [`SzArEx_Free`](../../docs/core_catalog/bindings/archive.lm2#L4616):**
 
   ```lm2
-  archive\lzma_sdk\SzArEx_Free(p := input_p; alloc := input_alloc)
+  archive\lzma_sdk\SzArEx_Free(input_p input_alloc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2433,10 +2545,10 @@ Examples:
 
 - [`archive\SzArEx_Init`](../../docs/core_catalog/bindings/archive.lm2#L5896)
 
-  **Форма вызова:**
+  **Форма вызова [`SzArEx_Init`](../../docs/core_catalog/bindings/archive.lm2#L5896):**
 
   ```lm2
-  archive\lzma_sdk\SzArEx_Init(p := input_p)
+  archive\lzma_sdk\SzArEx_Init(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2449,10 +2561,10 @@ Examples:
 
   SzArEx_Open Ошибки: SZ_ERROR_NO_ARCHIVE SZ_ERROR_ARCHIVE SZ_ERROR_UNSUPPORTED SZ_ERROR_MEM SZ_ERROR_CRC SZ_ERROR_INPUT_EOF SZ_ERROR_FAIL
 
-  **Форма вызова:**
+  **Форма вызова [`SzArEx_Open`](../../docs/core_catalog/bindings/archive.lm2#L4605):**
 
   ```lm2
-  archive\lzma_sdk\SzArEx_Open(p := input_p; inStream := input_inStream; allocMain := input_allocMain; allocTemp := input_allocTemp)
+  archive\lzma_sdk\SzArEx_Open(input_p input_inStream input_allocMain input_allocTemp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2463,10 +2575,10 @@ Examples:
 
 - [`archive\mtar_close`](../../docs/core_catalog/bindings/archive.lm2#L6725)
 
-  **Форма вызова:**
+  **Форма вызова [`mtar_close`](../../docs/core_catalog/bindings/archive.lm2#L6725):**
 
   ```lm2
-  archive\microtar\mtar_close(tar := input_tar)
+  archive\microtar\mtar_close(input_tar)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2477,10 +2589,10 @@ Examples:
 
 - [`archive\mtar_finalize`](../../docs/core_catalog/bindings/archive.lm2#L6730)
 
-  **Форма вызова:**
+  **Форма вызова [`mtar_finalize`](../../docs/core_catalog/bindings/archive.lm2#L6730):**
 
   ```lm2
-  archive\microtar\mtar_finalize(tar := input_tar)
+  archive\microtar\mtar_finalize(input_tar)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2491,10 +2603,10 @@ Examples:
 
 - [`archive\mtar_open`](../../docs/core_catalog/bindings/archive.lm2#L6623)
 
-  **Форма вызова:**
+  **Форма вызова [`mtar_open`](../../docs/core_catalog/bindings/archive.lm2#L6623):**
 
   ```lm2
-  archive\microtar\mtar_open(tar := input_tar; filename := input_filename; mode := input_mode)
+  archive\microtar\mtar_open(input_tar input_filename input_mode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2505,10 +2617,10 @@ Examples:
 
 - [`archive\mtar_rewind`](../../docs/core_catalog/bindings/archive.lm2#L6740)
 
-  **Форма вызова:**
+  **Форма вызова [`mtar_rewind`](../../docs/core_catalog/bindings/archive.lm2#L6740):**
 
   ```lm2
-  archive\microtar\mtar_rewind(tar := input_tar)
+  archive\microtar\mtar_rewind(input_tar)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2519,10 +2631,10 @@ Examples:
 
 - [`archive\mtar_seek`](../../docs/core_catalog/bindings/archive.lm2#L6715)
 
-  **Форма вызова:**
+  **Форма вызова [`mtar_seek`](../../docs/core_catalog/bindings/archive.lm2#L6715):**
 
   ```lm2
-  archive\microtar\mtar_seek(tar := input_tar; pos := input_pos)
+  archive\microtar\mtar_seek(input_tar input_pos)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2535,10 +2647,10 @@ Examples:
 
   Универсальная завершающая function — вызывает либо mz_zip_reader_end(), либо mz_zip_writer_end().
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_end`](../../docs/core_catalog/bindings/archive.lm2#L8391):**
 
   ```lm2
-  archive\miniz\mz_zip_end(pZip := input_pZip)
+  archive\miniz\mz_zip_end(input_pZip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2551,10 +2663,10 @@ Examples:
 
   Считывает n byte необработанных архивных данных, начиная со offset файла file_ofs до pBuf.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_read_archive_data`](../../docs/core_catalog/bindings/archive.lm2#L7957):**
 
   ```lm2
-  archive\miniz\mz_zip_read_archive_data(pZip := input_pZip; file_ofs := input_file_ofs; pBuf := input_pBuf; n := input_n)
+  archive\miniz\mz_zip_read_archive_data(input_pZip input_file_ofs input_pBuf input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2567,10 +2679,10 @@ Examples:
 
   Завершает чтение архива, освобождает все выделения и закрывает входной файл архива, если использовался mz_zip_reader_init_file().
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_reader_end`](../../docs/core_catalog/bindings/archive.lm2#L8405):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_end(pZip := input_pZip)
+  archive\miniz\mz_zip_reader_end(input_pZip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2583,10 +2695,10 @@ Examples:
 
   Эти function читают и проверяют центральный каталог архива.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_reader_init`](../../docs/core_catalog/bindings/archive.lm2#L7940):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_init(pZip := input_pZip; size := input_size; flags := input_flags)
+  archive\miniz\mz_zip_reader_init(input_pZip input_size input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2599,10 +2711,10 @@ Examples:
 
   FILE не будет закрыт при вызове mz_zip_reader_end().
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_reader_init_cfile`](../../docs/core_catalog/bindings/archive.lm2#L8176):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_init_cfile(pZip := input_pZip; pFile := input_pFile; archive_size := input_archive_size; flags := input_flags)
+  archive\miniz\mz_zip_reader_init_cfile(input_pZip input_pFile input_archive_size input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2615,10 +2727,10 @@ Examples:
 
   actual_archive_size — это истинный общий размер архива, который может быть меньше фактического размера файла на диске. Если ноль, весь файл рассматривается как архив.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_reader_init_file`](../../docs/core_catalog/bindings/archive.lm2#L7482):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_init_file(pZip := input_pZip; pFilename := input_pFilename; flags := input_flags)
+  archive\miniz\mz_zip_reader_init_file(input_pZip input_pFilename input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2629,10 +2741,10 @@ Examples:
 
 - [`archive\mz_zip_reader_init_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L7546)
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_reader_init_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L7546):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_init_file_v2(pZip := input_pZip; pFilename := input_pFilename; flags := input_flags; file_start_ofs := input_file_start_ofs; archive_size := input_archive_size)
+  archive\miniz\mz_zip_reader_init_file_v2(input_pZip input_pFilename input_flags input_file_start_ofs input_archive_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2643,10 +2755,10 @@ Examples:
 
 - [`archive\mz_zip_reader_init_mem`](../../docs/core_catalog/bindings/archive.lm2#L7859)
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_reader_init_mem`](../../docs/core_catalog/bindings/archive.lm2#L7859):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_init_mem(pZip := input_pZip; pMem := input_pMem; size := input_size; flags := input_flags)
+  archive\miniz\mz_zip_reader_init_mem(input_pZip input_pMem input_size input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2659,10 +2771,10 @@ Examples:
 
   Возвращает -1, если файл не найден.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_reader_locate_file`](../../docs/core_catalog/bindings/archive.lm2#L7638):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_locate_file(pZip := input_pZip; pName := input_pName; pComment := input_pComment; flags := input_flags)
+  archive\miniz\mz_zip_reader_locate_file(input_pZip input_pName input_pComment input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2673,10 +2785,10 @@ Examples:
 
 - [`archive\mz_zip_reader_locate_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L7769)
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_reader_locate_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L7769):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_locate_file_v2(pZip := input_pZip; pName := input_pName; pComment := input_pComment; flags := input_flags; file_index := input_file_index)
+  archive\miniz\mz_zip_reader_locate_file_v2(input_pZip input_pName input_pComment input_flags input_file_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2689,10 +2801,10 @@ Examples:
 
   Обратите внимание, что для того, чтобы архив был действительным, он *должен* быть финализирован перед завершением (эта function не сделает это за вас).
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_writer_end`](../../docs/core_catalog/bindings/archive.lm2#L8412):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_end(pZip := input_pZip)
+  archive\miniz\mz_zip_writer_end(input_pZip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2705,10 +2817,10 @@ Examples:
 
   Архив должен быть финализирован вручную путем вызова этой function, чтобы он был действительным.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_writer_finalize_archive`](../../docs/core_catalog/bindings/archive.lm2#L8418):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_finalize_archive(pZip := input_pZip)
+  archive\miniz\mz_zip_writer_finalize_archive(input_pZip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2721,10 +2833,10 @@ Examples:
 
   Блок heap будет выделен с использованием callback alloc/realloc mz_zip_archive.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_writer_finalize_heap_archive`](../../docs/core_catalog/bindings/archive.lm2#L8208):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_finalize_heap_archive(pZip := input_pZip; ppBuf := input_ppBuf; pSize := input_pSize)
+  archive\miniz\mz_zip_writer_finalize_heap_archive(input_pZip input_ppBuf input_pSize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2737,10 +2849,10 @@ Examples:
 
   Вывод является потоковым, т. е. file_ofs в mz_file_write_func всегда увеличивается только на n.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_writer_init`](../../docs/core_catalog/bindings/archive.lm2#L7912):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_init(pZip := input_pZip; existing_size := input_existing_size)
+  archive\miniz\mz_zip_writer_init(input_pZip input_existing_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2751,10 +2863,10 @@ Examples:
 
 - [`archive\mz_zip_writer_init_cfile`](../../docs/core_catalog/bindings/archive.lm2#L8159)
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_writer_init_cfile`](../../docs/core_catalog/bindings/archive.lm2#L8159):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_init_cfile(pZip := input_pZip; pFile := input_pFile; flags := input_flags)
+  archive\miniz\mz_zip_writer_init_cfile(input_pZip input_pFile input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2765,10 +2877,10 @@ Examples:
 
 - [`archive\mz_zip_writer_init_file`](../../docs/core_catalog/bindings/archive.lm2#L7496)
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_writer_init_file`](../../docs/core_catalog/bindings/archive.lm2#L7496):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_init_file(pZip := input_pZip; pFilename := input_pFilename; size_to_reserve_at_beginning := input_size_to_reserve_at_beginning)
+  archive\miniz\mz_zip_writer_init_file(input_pZip input_pFilename input_size_to_reserve_at_beginning)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2779,10 +2891,10 @@ Examples:
 
 - [`archive\mz_zip_writer_init_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L7606)
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_writer_init_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L7606):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_init_file_v2(pZip := input_pZip; pFilename := input_pFilename; size_to_reserve_at_beginning := input_size_to_reserve_at_beginning; flags := input_flags)
+  archive\miniz\mz_zip_writer_init_file_v2(input_pZip input_pFilename input_size_to_reserve_at_beginning input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2795,10 +2907,10 @@ Examples:
 
   архив завершен, центральный каталог файла будет удален.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_writer_init_from_reader`](../../docs/core_catalog/bindings/archive.lm2#L7439):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_init_from_reader(pZip := input_pZip; pFilename := input_pFilename)
+  archive\miniz\mz_zip_writer_init_from_reader(input_pZip input_pFilename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2809,10 +2921,10 @@ Examples:
 
 - [`archive\mz_zip_writer_init_from_reader_v2`](../../docs/core_catalog/bindings/archive.lm2#L7453)
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_writer_init_from_reader_v2`](../../docs/core_catalog/bindings/archive.lm2#L7453):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_init_from_reader_v2(pZip := input_pZip; pFilename := input_pFilename; flags := input_flags)
+  archive\miniz\mz_zip_writer_init_from_reader_v2(input_pZip input_pFilename input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2823,10 +2935,10 @@ Examples:
 
 - [`archive\mz_zip_writer_init_heap`](../../docs/core_catalog/bindings/archive.lm2#L8222)
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_writer_init_heap`](../../docs/core_catalog/bindings/archive.lm2#L8222):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_init_heap(pZip := input_pZip; size_to_reserve_at_beginning := input_size_to_reserve_at_beginning; initial_allocation_size := input_initial_allocation_size)
+  archive\miniz\mz_zip_writer_init_heap(input_pZip input_size_to_reserve_at_beginning input_initial_allocation_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2837,10 +2949,10 @@ Examples:
 
 - [`archive\mz_zip_writer_init_heap_v2`](../../docs/core_catalog/bindings/archive.lm2#L8238)
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_writer_init_heap_v2`](../../docs/core_catalog/bindings/archive.lm2#L8238):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_init_heap_v2(pZip := input_pZip; size_to_reserve_at_beginning := input_size_to_reserve_at_beginning; initial_allocation_size := input_initial_allocation_size; flags := input_flags)
+  archive\miniz\mz_zip_writer_init_heap_v2(input_pZip input_size_to_reserve_at_beginning input_initial_allocation_size input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2851,10 +2963,10 @@ Examples:
 
 - [`archive\mz_zip_writer_init_v2`](../../docs/core_catalog/bindings/archive.lm2#L7926)
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_writer_init_v2`](../../docs/core_catalog/bindings/archive.lm2#L7926):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_init_v2(pZip := input_pZip; existing_size := input_existing_size; flags := input_flags)
+  archive\miniz\mz_zip_writer_init_v2(input_pZip input_existing_size input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2867,10 +2979,10 @@ Examples:
 
   Важно: это необходимо сделать перед передачей структуры в любую function mz_zip.
 
-  **Форма вызова:**
+  **Форма вызова [`mz_zip_zero_struct`](../../docs/core_catalog/bindings/archive.lm2#L8508):**
 
   ```lm2
-  archive\miniz\mz_zip_zero_struct(pZip := input_pZip)
+  archive\miniz\mz_zip_zero_struct(input_pZip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2883,10 +2995,10 @@ Examples:
 
   Откройте Zip-файл, например unz64Open, но предоставьте набор файлов низкого уровня API для чтения/записи zip-файла (см. ioapi.h).
 
-  **Форма вызова:**
+  **Форма вызова [`unzClose`](../../docs/core_catalog/bindings/archive.lm2#L8863):**
 
   ```lm2
-  archive\minizip\unzClose(file := input_file)
+  archive\minizip\unzClose(input_file)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2899,10 +3011,10 @@ Examples:
 
   Сравните два имени файла (fileName1,fileName2). Если iCaseSensitivity = 1, comparison чувствителен к регистру (например, strcmp) Если iCaseSensitivity = 2, comparison не чувствителен к регистру (например, strcmpi или strcasecmp) Если iCaseSensitivity = 0, чувствительность к регистру используется по умолчанию в вашей операционной системе (например, 1 в Unix, 2 в Windows)
 
-  **Форма вызова:**
+  **Форма вызова [`unzOpen`](../../docs/core_catalog/bindings/archive.lm2#L8800):**
 
   ```lm2
-  archive\minizip\unzOpen(path := input_path)
+  archive\minizip\unzOpen(input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2915,10 +3027,10 @@ Examples:
 
   Откройте ZIP-файл. путь содержит полное имя пути (например, на компьютере Windows XP "c:\\zlib\\zlib113.zip" или на компьютере Unix "zlib/zlib113.zip". Если zip-файл не может быть открыт (файл не существует или недействителен), return value является NULL. В противном случае return value является handle unzFile, который можно использовать с другой function этот пакет распаковки "64" принимает константный pointer void*, поскольку путь — это просто значение, передаваемое callback open64_file_func. В Windows, если UNICODE определен с использованием fill_fopen64_filefunc, путь представляет собой pointer на широкую string в Юникоде (LPCTSTR). LPCWSTR), поэтому const char* не описывает реальность
 
-  **Форма вызова:**
+  **Форма вызова [`unzOpen2`](../../docs/core_catalog/bindings/archive.lm2#L8989):**
 
   ```lm2
-  archive\minizip\unzOpen2(path := input_path; pzlib_filefunc_def := input_pzlib_filefunc_def)
+  archive\minizip\unzOpen2(input_path input_pzlib_filefunc_def)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2931,10 +3043,10 @@ Examples:
 
   Откройте zip-файл, например unzOpen, но предоставьте набор файлов низкого уровня API для чтения/записи zip-файла (см. ioapi.h).
 
-  **Форма вызова:**
+  **Форма вызова [`unzOpen2_64`](../../docs/core_catalog/bindings/archive.lm2#L9046):**
 
   ```lm2
-  archive\minizip\unzOpen2_64(path := input_path; pzlib_filefunc_def := input_pzlib_filefunc_def)
+  archive\minizip\unzOpen2_64(input_path input_pzlib_filefunc_def)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2945,10 +3057,10 @@ Examples:
 
 - [`archive\unzOpen64`](../../docs/core_catalog/bindings/archive.lm2#L8810)
 
-  **Форма вызова:**
+  **Форма вызова [`unzOpen64`](../../docs/core_catalog/bindings/archive.lm2#L8810):**
 
   ```lm2
-  archive\minizip\unzOpen64(path := input_path)
+  archive\minizip\unzOpen64(input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2961,10 +3073,10 @@ Examples:
 
   Восстановить файл ZIP (отсутствует центральный каталог)
 
-  **Форма вызова:**
+  **Форма вызова [`unzRepair`](../../docs/core_catalog/bindings/archive.lm2#L8926):**
 
   ```lm2
-  archive\minizip\unzRepair(file := input_file; fileOut := input_fileOut; fileOutTmp := input_fileOutTmp; nRecovered := input_nRecovered; bytesRecovered := input_bytesRecovered)
+  archive\minizip\unzRepair(input_file input_fileOut input_fileOutTmp input_nRecovered input_bytesRecovered)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2997,6 +3109,14 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
+  **Форма вызова [`zip_close`](../../docs/core_catalog/bindings/archive.lm2#L309):**
+
+  ```lm2
+  archive\kuba_zip\zip_close(input_zip)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [zip.h:211](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L211) · [zip.h:216](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L216)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_8ac385023df4bdf0).
@@ -3007,10 +3127,10 @@ Examples:
 
   **Результат:** код возврата — 0 в случае успеха, отрицательное число (< 0) в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`zip_create`](../../docs/core_catalog/bindings/archive.lm2#L349):**
 
   ```lm2
-  archive\kuba_zip\zip_create(zipname := input_zipname; filenames := input_filenames; len := input_len)
+  archive\kuba_zip\zip_create(input_zipname input_filenames input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3023,10 +3143,10 @@ Examples:
 
   Закрывает zip-архив, освобождает ресурсы — всегда финализируйте. Эта function является псевдонимом function zip_close.
 
-  **Форма вызова:**
+  **Форма вызова [`zip_cstream_close`](../../docs/core_catalog/bindings/archive.lm2#L315):**
 
   ```lm2
-  archive\kuba_zip\zip_cstream_close(zip := input_zip)
+  archive\kuba_zip\zip_cstream_close(input_zip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3041,10 +3161,10 @@ Examples:
 
   **Результат:** обработчик zip-архива или NULL при ошибке
 
-  **Форма вызова:**
+  **Форма вызова [`zip_cstream_open`](../../docs/core_catalog/bindings/archive.lm2#L742):**
 
   ```lm2
-  archive\kuba_zip\zip_cstream_open(stream := input_stream; level := input_level; mode := input_mode)
+  archive\kuba_zip\zip_cstream_open(input_stream input_level input_mode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3079,6 +3199,14 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
+  **Форма вызова [`zip_open`](../../docs/core_catalog/bindings/archive.lm2#L384):**
+
+  ```lm2
+  archive\kuba_zip\zip_open(input_zipname input_level input_mode)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [zip.h:147](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L147) · [zip.h:159](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L159)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_04eb4cc70b84b6f0).
@@ -3109,6 +3237,14 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
+  **Форма вызова [`zip_open_with_password`](../../docs/core_catalog/bindings/archive.lm2#L424):**
+
+  ```lm2
+  archive\kuba_zip\zip_open_with_password(input_zipname input_level input_mode input_password)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [zip.h:179](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L179) · [zip.h:191](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_91cecfc8b91873e3).
@@ -3117,10 +3253,10 @@ Examples:
 
   Закрытие zip-архива освобождает ресурсы.
 
-  **Форма вызова:**
+  **Форма вызова [`zip_stream_close`](../../docs/core_catalog/bindings/archive.lm2#L321):**
 
   ```lm2
-  archive\kuba_zip\zip_stream_close(zip := input_zip)
+  archive\kuba_zip\zip_stream_close(input_zip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3135,10 +3271,10 @@ Examples:
 
   **Результат:** размер копии
 
-  **Форма вызова:**
+  **Форма вызова [`zip_stream_copy`](../../docs/core_catalog/bindings/archive.lm2#L690):**
 
   ```lm2
-  archive\kuba_zip\zip_stream_copy(zip := input_zip; buf := input_buf; bufsize := input_bufsize)
+  archive\kuba_zip\zip_stream_copy(input_zip input_buf input_bufsize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3153,10 +3289,10 @@ Examples:
 
   **Результат:** обработчик zip-архива или NULL при ошибке
 
-  **Форма вызова:**
+  **Форма вызова [`zip_stream_open`](../../docs/core_catalog/bindings/archive.lm2#L503):**
 
   ```lm2
-  archive\kuba_zip\zip_stream_open(stream := input_stream; size := input_size; level := input_level; mode := input_mode)
+  archive\kuba_zip\zip_stream_open(input_stream input_size input_level input_mode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3171,10 +3307,10 @@ Examples:
 
   **Результат:** обработчик zip-архива или NULL при ошибке
 
-  **Форма вызова:**
+  **Форма вызова [`zip_stream_open_with_password`](../../docs/core_catalog/bindings/archive.lm2#L483):**
 
   ```lm2
-  archive\kuba_zip\zip_stream_open_with_password(stream := input_stream; size := input_size; level := input_level; mode := input_mode; password := input_password)
+  archive\kuba_zip\zip_stream_open_with_password(input_stream input_size input_level input_mode input_password)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3194,10 +3330,10 @@ Examples:
 
 - [`archive\FileInStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5513)
 
-  **Форма вызова:**
+  **Форма вызова [`FileInStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5513):**
 
   ```lm2
-  archive\lzma_sdk\FileInStream_CreateVTable(p := input_p)
+  archive\lzma_sdk\FileInStream_CreateVTable(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3208,10 +3344,10 @@ Examples:
 
 - [`archive\FileOutStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5522)
 
-  **Форма вызова:**
+  **Форма вызова [`FileOutStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5522):**
 
   ```lm2
-  archive\lzma_sdk\FileOutStream_CreateVTable(p := input_p)
+  archive\lzma_sdk\FileOutStream_CreateVTable(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3222,10 +3358,10 @@ Examples:
 
 - [`archive\FileSeqInStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5531)
 
-  **Форма вызова:**
+  **Форма вызова [`FileSeqInStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5531):**
 
   ```lm2
-  archive\lzma_sdk\FileSeqInStream_CreateVTable(p := input_p)
+  archive\lzma_sdk\FileSeqInStream_CreateVTable(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3236,10 +3372,10 @@ Examples:
 
 - [`archive\File_Close`](../../docs/core_catalog/bindings/archive.lm2#L5906)
 
-  **Форма вызова:**
+  **Форма вызова [`File_Close`](../../docs/core_catalog/bindings/archive.lm2#L5906):**
 
   ```lm2
-  archive\lzma_sdk\File_Close(p := input_p)
+  archive\lzma_sdk\File_Close(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3252,10 +3388,10 @@ Examples:
 
   function ReadFile и WriteFile в Windows имеют BUG: если вы читаете или записываете 64 МБ или более (вероятно, min_failure_size = 64 МБ - 32 КБ + 1) из/в сетевой файл, он возвращает ERROR_NO_SYSTEM_RESOURCES (недостаточно системных ресурсов для завершения запрошенной службы). Вероятно в какой-то версии Windows проблемы с другими размерами: для 32 MB (, возможно, и для 16 MB). , а сообщение может быть "Network connection was lost".
 
-  **Форма вызова:**
+  **Форма вызова [`File_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5918):**
 
   ```lm2
-  archive\lzma_sdk\File_Construct(p := input_p)
+  archive\lzma_sdk\File_Construct(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3266,10 +3402,10 @@ Examples:
 
 - [`archive\File_GetLength`](../../docs/core_catalog/bindings/archive.lm2#L4708)
 
-  **Форма вызова:**
+  **Форма вызова [`File_GetLength`](../../docs/core_catalog/bindings/archive.lm2#L4708):**
 
   ```lm2
-  archive\lzma_sdk\File_GetLength(p := input_p; length := input_length)
+  archive\lzma_sdk\File_GetLength(input_p input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3282,10 +3418,10 @@ Examples:
 
   читает max(*size, оставшийся размер файла) byte
 
-  **Форма вызова:**
+  **Форма вызова [`File_Read`](../../docs/core_catalog/bindings/archive.lm2#L4682):**
 
   ```lm2
-  archive\lzma_sdk\File_Read(p := input_p; data := input_data; size := input_size)
+  archive\lzma_sdk\File_Read(input_p input_data input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3296,10 +3432,10 @@ Examples:
 
 - [`archive\File_Seek`](../../docs/core_catalog/bindings/archive.lm2#L4696)
 
-  **Форма вызова:**
+  **Форма вызова [`File_Seek`](../../docs/core_catalog/bindings/archive.lm2#L4696):**
 
   ```lm2
-  archive\lzma_sdk\File_Seek(p := input_p; pos := input_pos; origin := input_origin)
+  archive\lzma_sdk\File_Seek(input_p input_pos input_origin)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3312,10 +3448,10 @@ Examples:
 
   записывает *размер в byte
 
-  **Форма вызова:**
+  **Форма вызова [`File_Write`](../../docs/core_catalog/bindings/archive.lm2#L4667):**
 
   ```lm2
-  archive\lzma_sdk\File_Write(p := input_p; data := input_data; size := input_size)
+  archive\lzma_sdk\File_Write(input_p input_data input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3326,10 +3462,10 @@ Examples:
 
 - [`archive\InFile_Open`](../../docs/core_catalog/bindings/archive.lm2#L4646)
 
-  **Форма вызова:**
+  **Форма вызова [`InFile_Open`](../../docs/core_catalog/bindings/archive.lm2#L4646):**
 
   ```lm2
-  archive\lzma_sdk\InFile_Open(p := input_p; name := input_name)
+  archive\lzma_sdk\InFile_Open(input_p input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3340,10 +3476,10 @@ Examples:
 
 - [`archive\InFile_OpenW`](../../docs/core_catalog/bindings/archive.lm2#L4628)
 
-  **Форма вызова:**
+  **Форма вызова [`InFile_OpenW`](../../docs/core_catalog/bindings/archive.lm2#L4628):**
 
   ```lm2
-  archive\lzma_sdk\InFile_OpenW(p := input_p; name := input_name)
+  archive\lzma_sdk\InFile_OpenW(input_p input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3354,10 +3490,10 @@ Examples:
 
 - [`archive\LookInStream_LookRead`](../../docs/core_catalog/bindings/archive.lm2#L3272)
 
-  **Форма вызова:**
+  **Форма вызова [`LookInStream_LookRead`](../../docs/core_catalog/bindings/archive.lm2#L3272):**
 
   ```lm2
-  archive\lzma_sdk\LookInStream_LookRead(stream := input_stream; buf := input_buf; size := input_size)
+  archive\lzma_sdk\LookInStream_LookRead(input_stream input_buf input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3368,10 +3504,10 @@ Examples:
 
 - [`archive\LookInStream_Read`](../../docs/core_catalog/bindings/archive.lm2#L3286)
 
-  **Форма вызова:**
+  **Форма вызова [`LookInStream_Read`](../../docs/core_catalog/bindings/archive.lm2#L3286):**
 
   ```lm2
-  archive\lzma_sdk\LookInStream_Read(stream := input_stream; buf := input_buf; size := input_size)
+  archive\lzma_sdk\LookInStream_Read(input_stream input_buf input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3384,10 +3520,10 @@ Examples:
 
   читает через ILookInStream::Read
 
-  **Форма вызова:**
+  **Форма вызова [`LookInStream_Read2`](../../docs/core_catalog/bindings/archive.lm2#L3303):**
 
   ```lm2
-  archive\lzma_sdk\LookInStream_Read2(stream := input_stream; buf := input_buf; size := input_size; errorType := input_errorType)
+  archive\lzma_sdk\LookInStream_Read2(input_stream input_buf input_size input_errorType)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3398,10 +3534,10 @@ Examples:
 
 - [`archive\LookInStream_SeekTo`](../../docs/core_catalog/bindings/archive.lm2#L3258)
 
-  **Форма вызова:**
+  **Форма вызова [`LookInStream_SeekTo`](../../docs/core_catalog/bindings/archive.lm2#L3258):**
 
   ```lm2
-  archive\lzma_sdk\LookInStream_SeekTo(stream := input_stream; offset := input_offset)
+  archive\lzma_sdk\LookInStream_SeekTo(input_stream input_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3412,10 +3548,10 @@ Examples:
 
 - [`archive\OutFile_Open`](../../docs/core_catalog/bindings/archive.lm2#L4652)
 
-  **Форма вызова:**
+  **Форма вызова [`OutFile_Open`](../../docs/core_catalog/bindings/archive.lm2#L4652):**
 
   ```lm2
-  archive\lzma_sdk\OutFile_Open(p := input_p; name := input_name)
+  archive\lzma_sdk\OutFile_Open(input_p input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3426,10 +3562,10 @@ Examples:
 
 - [`archive\OutFile_OpenW`](../../docs/core_catalog/bindings/archive.lm2#L4634)
 
-  **Форма вызова:**
+  **Форма вызова [`OutFile_OpenW`](../../docs/core_catalog/bindings/archive.lm2#L4634):**
 
   ```lm2
-  archive\lzma_sdk\OutFile_OpenW(p := input_p; name := input_name)
+  archive\lzma_sdk\OutFile_OpenW(input_p input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3442,10 +3578,10 @@ Examples:
 
   SRes SeqInStream_Read (stream ISeqInStreamPtr, void *buf, размер size_t); SRes SeqInStream_Read2 (stream ISeqInStreamPtr, void *buf, размер size_t, SRes errorType);
 
-  **Форма вызова:**
+  **Форма вызова [`SeqInStream_ReadByte`](../../docs/core_catalog/bindings/archive.lm2#L3332):**
 
   ```lm2
-  archive\lzma_sdk\SeqInStream_ReadByte(stream := input_stream; buf := input_buf)
+  archive\lzma_sdk\SeqInStream_ReadByte(input_stream input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3458,10 +3594,10 @@ Examples:
 
   попробуйте прочитать столько, сколько доступно в stream и ограничено (*processedSize)
 
-  **Форма вызова:**
+  **Форма вызова [`SeqInStream_ReadMax`](../../docs/core_catalog/bindings/archive.lm2#L3318):**
 
   ```lm2
-  archive\lzma_sdk\SeqInStream_ReadMax(stream := input_stream; buf := input_buf; processedSize := input_processedSize)
+  archive\lzma_sdk\SeqInStream_ReadMax(input_stream input_buf input_processedSize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3474,10 +3610,10 @@ Examples:
 
   Возвращает сообщение об ошибке для последней ошибки, произошедшей в файле. Если errnum не NULL, *errnum задается как номер ошибки zlib. Если ошибка произошла в файловой системе, а не в библиотеке сжатия, для *errnum устанавливается значение Z_ERRNO, и приложение может обратиться к errno, чтобы получить точный error code. Об ошибке сообщает gzerror() сразу после ее обнаружения, что может произойти до того, как будут возвращены все данные, прочитанные до ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`gzclearerr`](../../docs/core_catalog/bindings/archive.lm2#L9980):**
 
   ```lm2
-  archive\zlib\gzclearerr(file := input_file)
+  archive\zlib\gzclearerr(input_file)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3490,10 +3626,10 @@ Examples:
 
   Возвращайте true (1), если файл копируется непосредственно во время чтения, или false (0), если файл представляет собой распаковываемый stream gzip.
 
-  **Форма вызова:**
+  **Форма вызова [`gzclose`](../../docs/core_catalog/bindings/archive.lm2#L9920):**
 
   ```lm2
-  archive\zlib\gzclose(file := input_file)
+  archive\zlib\gzclose(input_file)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3506,10 +3642,10 @@ Examples:
 
   Очистите весь ожидающий вывод для файла, при необходимости закройте файл и освободите состояние (де) сжатия. Обратите внимание, что после закрытия файла вы не можете вызвать gzerror с файлом, поскольку его structure были освобождены. gzclose не должен вызываться более одного раза для одного и того же файла, так же как free не должен вызываться более одного раза в одном и том же месте.
 
-  **Форма вызова:**
+  **Форма вызова [`gzclose_r`](../../docs/core_catalog/bindings/archive.lm2#L9928):**
 
   ```lm2
-  archive\zlib\gzclose_r(file := input_file)
+  archive\zlib\gzclose_r(input_file)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3522,10 +3658,10 @@ Examples:
 
   -- см. zlib.h --
 
-  **Форма вызова:**
+  **Форма вызова [`gzclose_w`](../../docs/core_catalog/bindings/archive.lm2#L9934):**
 
   ```lm2
-  archive\zlib\gzclose_w(file := input_file)
+  archive\zlib\gzclose_w(input_file)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3538,10 +3674,10 @@ Examples:
 
   ZEXTERN z_off_t ZEXPORT gzoffset (файл gzFile);
 
-  **Форма вызова:**
+  **Форма вызова [`gzeof`](../../docs/core_catalog/bindings/archive.lm2#L9949):**
 
   ```lm2
-  archive\zlib\gzeof(file := input_file)
+  archive\zlib\gzeof(input_file)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3554,10 +3690,10 @@ Examples:
 
   Нажмите c обратно в stream, чтобы файл был прочитан как первый символ при следующем чтении. Всегда разрешен хотя бы один символ возврата. gzungetc() возвращает введенный символ или -1 в случае ошибки. gzungetc() завершится ошибкой, если c равен -1, и может завершиться ошибкой, если символ был отправлен, но еще не прочитан. Если gzungetc используется сразу после gzopen или gzdopen, допускается, по крайней мере, размер output buffer для передаваемых символов. (См. gzbuffer выше.) Вставленный символ будет отброшен, если положение stream будет изменено с помощью gzseek() или gzrewind().
 
-  **Форма вызова:**
+  **Форма вызова [`gzflush`](../../docs/core_catalog/bindings/archive.lm2#L10318):**
 
   ```lm2
-  archive\zlib\gzflush(file := input_file; flush := input_flush)
+  archive\zlib\gzflush(input_file input_flush)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3570,10 +3706,10 @@ Examples:
 
   Сожмите и запишите c, преобразованный в unsigned char, в файл. gzputc возвращает записанное значение или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`gzgetc`](../../docs/core_catalog/bindings/archive.lm2#L9956):**
 
   ```lm2
-  archive\zlib\gzgetc(file := input_file)
+  archive\zlib\gzgetc(input_file)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3586,10 +3722,10 @@ Examples:
 
   обратная совместимость
 
-  **Форма вызова:**
+  **Форма вызова [`gzgetc_`](../../docs/core_catalog/bindings/archive.lm2#L9962):**
 
   ```lm2
-  archive\zlib\gzgetc_(file := input_file)
+  archive\zlib\gzgetc_(input_file)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3602,10 +3738,10 @@ Examples:
 
   -- см. zlib.h --
 
-  **Форма вызова:**
+  **Форма вызова [`gzopen`](../../docs/core_catalog/bindings/archive.lm2#L9993):**
 
   ```lm2
-  archive\zlib\gzopen(arg1 := input_arg1; arg2 := input_arg2)
+  archive\zlib\gzopen(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3618,10 +3754,10 @@ Examples:
 
   предоставить function offset bit 64, если определен _LARGEFILE64_SOURCE, и/или изменить обычные function на bit 64, если _FILE_OFFSET_BITS равно 64 (если оба значения верны, приложение получает function *64, а обычные function изменяются на 64 bit) — если они установлены в системах без поддержки больших файлов, _LFS64_LARGEFILE также должно быть истинным, за исключением родной Windows, где всегда доступны offset bit 64.
 
-  **Форма вызова:**
+  **Форма вызова [`gzopen64`](../../docs/core_catalog/bindings/archive.lm2#L10002):**
 
   ```lm2
-  archive\zlib\gzopen64(arg1 := input_arg1; arg2 := input_arg2)
+  archive\zlib\gzopen64(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3634,10 +3770,10 @@ Examples:
 
   -- см. zlib.h --
 
-  **Форма вызова:**
+  **Форма вызова [`gzopen_w`](../../docs/core_catalog/bindings/archive.lm2#L10396):**
 
   ```lm2
-  archive\zlib\gzopen_w(path := input_path; mode := input_mode)
+  archive\zlib\gzopen_w(input_path input_mode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3650,7 +3786,7 @@ Examples:
 
   Сжимайте и записывайте элементы данных размером size из buf в файл, дублируя интерфейс fwrite() stdio, с type запроса и возврата size_t. Если библиотека определяет size_t, то z_size_t идентичен size_t. Если нет, то z_size_t — это integer type без знака, который может содержать pointer.
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `gzprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [zlib.h:1538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1538) · [zlib.h:1556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1556)
 
@@ -3660,10 +3796,10 @@ Examples:
 
   Чтение и распаковка byte из файла в buf до тех пор, пока не будут прочитаны символы len-1, или пока символ новой string не будет прочитан и передан в buf, или пока не встретится условие конца файла. Если читаются какие-либо символы или если len равен единице, string завершается нулевым символом. Если символы не считываются из-за конца файла или len меньше единицы, то buffer остается нетронутым.
 
-  **Форма вызова:**
+  **Форма вызова [`gzputc`](../../docs/core_catalog/bindings/archive.lm2#L10303):**
 
   ```lm2
-  archive\zlib\gzputc(file := input_file; c := input_c)
+  archive\zlib\gzputc(input_file input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3676,10 +3812,10 @@ Examples:
 
   Преобразование, форматирование, сжатие и запись argument (...) в файл под управлением строкового format, как в fprintf. gzprintf возвращает количество фактически записанных несжатых byte или отрицательный error code zlib в случае ошибки. Количество записываемых несжатых byte ограничено 8191 или на единицу меньше размера buffer, заданного gzbuffer(). Вызывающий абонент должен убедиться, что этот предел не превышен. Если оно превышено, то gzprintf() вернет ошибку (0), в которой ничего не будет записано.
 
-  **Форма вызова:**
+  **Форма вызова [`gzputs`](../../docs/core_catalog/bindings/archive.lm2#L10208):**
 
   ```lm2
-  archive\zlib\gzputs(file := input_file; s := input_s)
+  archive\zlib\gzputs(input_file input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3692,10 +3828,10 @@ Examples:
 
   Динамически обновляйте уровень сжатия и стратегию для файла. Значение этих parameter см. в описании deflateInit2. Ранее предоставленные данные сбрасываются перед применением изменений parameter.
 
-  **Форма вызова:**
+  **Форма вызова [`gzread`](../../docs/core_catalog/bindings/archive.lm2#L10239):**
 
   ```lm2
-  archive\zlib\gzread(file := input_file; buf := input_buf; len := input_len)
+  archive\zlib\gzread(input_file input_buf input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3708,10 +3844,10 @@ Examples:
 
   -- см. zlib.h --
 
-  **Форма вызова:**
+  **Форма вызова [`gzseek`](../../docs/core_catalog/bindings/archive.lm2#L10287):**
 
   ```lm2
-  archive\zlib\gzseek(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  archive\zlib\gzseek(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3724,10 +3860,10 @@ Examples:
 
   -- см. zlib.h --
 
-  **Форма вызова:**
+  **Форма вызова [`gzseek64`](../../docs/core_catalog/bindings/archive.lm2#L10272):**
 
   ```lm2
-  archive\zlib\gzseek64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  archive\zlib\gzseek64(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3740,10 +3876,10 @@ Examples:
 
   -- см. zlib.h --
 
-  **Форма вызова:**
+  **Форма вызова [`gztell`](../../docs/core_catalog/bindings/archive.lm2#L9909):**
 
   ```lm2
-  archive\zlib\gztell(arg1 := input_arg1)
+  archive\zlib\gztell(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3756,10 +3892,10 @@ Examples:
 
   -- см. zlib.h --
 
-  **Форма вызова:**
+  **Форма вызова [`gztell64`](../../docs/core_catalog/bindings/archive.lm2#L9893):**
 
   ```lm2
-  archive\zlib\gztell64(arg1 := input_arg1)
+  archive\zlib\gztell64(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3772,10 +3908,10 @@ Examples:
 
   Считайте и распакуйте элементы размером до нескольких элементов из файла в buf, в противном случае действуйте так же, как это делает gzread(). Это дублирует интерфейс stdio fread() с type запроса и возврата size_t. Если библиотека определяет size_t, то z_size_t идентичен size_t. Если нет, то z_size_t — это integer type без знака, который может содержать pointer.
 
-  **Форма вызова:**
+  **Форма вызова [`gzwrite`](../../docs/core_catalog/bindings/archive.lm2#L10257):**
 
   ```lm2
-  archive\zlib\gzwrite(file := input_file; buf := input_buf; len := input_len)
+  archive\zlib\gzwrite(input_file input_buf input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3788,10 +3924,10 @@ Examples:
 
   То же, что zipOpenNewFileInZip4, за исключением versionMadeBy: значение для версии, созданной по field flag: значение для field flag (будет добавлена информация об уровне сжатия)
 
-  **Форма вызова:**
+  **Форма вызова [`zipWriteInFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L9705):**
 
   ```lm2
-  archive\minizip\zipWriteInFileInZip(file := input_file; buf := input_buf; len := input_len)
+  archive\minizip\zipWriteInFileInZip(input_file input_buf input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3812,10 +3948,10 @@ Examples:
 
 - [`archive\Bt3Zip_MatchFinder_GetMatches`](../../docs/core_catalog/bindings/archive.lm2#L4397)
 
-  **Форма вызова:**
+  **Форма вызова [`Bt3Zip_MatchFinder_GetMatches`](../../docs/core_catalog/bindings/archive.lm2#L4397):**
 
   ```lm2
-  archive\lzma_sdk\Bt3Zip_MatchFinder_GetMatches(p := input_p; distances := input_distances)
+  archive\lzma_sdk\Bt3Zip_MatchFinder_GetMatches(input_p input_distances)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3826,10 +3962,10 @@ Examples:
 
 - [`archive\Bt3Zip_MatchFinder_Skip`](../../docs/core_catalog/bindings/archive.lm2#L4348)
 
-  **Форма вызова:**
+  **Форма вызова [`Bt3Zip_MatchFinder_Skip`](../../docs/core_catalog/bindings/archive.lm2#L4348):**
 
   ```lm2
-  archive\lzma_sdk\Bt3Zip_MatchFinder_Skip(p := input_p; num := input_num)
+  archive\lzma_sdk\Bt3Zip_MatchFinder_Skip(input_p input_num)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3840,10 +3976,10 @@ Examples:
 
 - [`archive\Buf_Create`](../../docs/core_catalog/bindings/archive.lm2#L4040)
 
-  **Форма вызова:**
+  **Форма вызова [`Buf_Create`](../../docs/core_catalog/bindings/archive.lm2#L4040):**
 
   ```lm2
-  archive\lzma_sdk\Buf_Create(p := input_p; size := input_size; alloc := input_alloc)
+  archive\lzma_sdk\Buf_Create(input_p input_size input_alloc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3854,10 +3990,10 @@ Examples:
 
 - [`archive\Buf_Free`](../../docs/core_catalog/bindings/archive.lm2#L4026)
 
-  **Форма вызова:**
+  **Форма вызова [`Buf_Free`](../../docs/core_catalog/bindings/archive.lm2#L4026):**
 
   ```lm2
-  archive\lzma_sdk\Buf_Free(p := input_p; alloc := input_alloc)
+  archive\lzma_sdk\Buf_Free(input_p input_alloc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3870,10 +4006,10 @@ Examples:
 
   7zBuf.c — Байтовый buffer 2017-04-03 : Игорь Павлов: Общественное достояние
 
-  **Форма вызова:**
+  **Форма вызова [`Buf_Init`](../../docs/core_catalog/bindings/archive.lm2#L5436):**
 
   ```lm2
-  archive\lzma_sdk\Buf_Init(p := input_p)
+  archive\lzma_sdk\Buf_Init(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3886,10 +4022,10 @@ Examples:
 
   7zBuf2.c -- Байтовый buffer 2017-04-03 : Игорь Павлов : Общественное достояние
 
-  **Форма вызова:**
+  **Форма вызова [`DynBuf_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5474):**
 
   ```lm2
-  archive\lzma_sdk\DynBuf_Construct(p := input_p)
+  archive\lzma_sdk\DynBuf_Construct(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3900,10 +4036,10 @@ Examples:
 
 - [`archive\DynBuf_Free`](../../docs/core_catalog/bindings/archive.lm2#L4051)
 
-  **Форма вызова:**
+  **Форма вызова [`DynBuf_Free`](../../docs/core_catalog/bindings/archive.lm2#L4051):**
 
   ```lm2
-  archive\lzma_sdk\DynBuf_Free(p := input_p; alloc := input_alloc)
+  archive\lzma_sdk\DynBuf_Free(input_p input_alloc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3914,10 +4050,10 @@ Examples:
 
 - [`archive\DynBuf_SeekToBeg`](../../docs/core_catalog/bindings/archive.lm2#L5479)
 
-  **Форма вызова:**
+  **Форма вызова [`DynBuf_SeekToBeg`](../../docs/core_catalog/bindings/archive.lm2#L5479):**
 
   ```lm2
-  archive\lzma_sdk\DynBuf_SeekToBeg(p := input_p)
+  archive\lzma_sdk\DynBuf_SeekToBeg(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3928,10 +4064,10 @@ Examples:
 
 - [`archive\DynBuf_Write`](../../docs/core_catalog/bindings/archive.lm2#L4067)
 
-  **Форма вызова:**
+  **Форма вызова [`DynBuf_Write`](../../docs/core_catalog/bindings/archive.lm2#L4067):**
 
   ```lm2
-  archive\lzma_sdk\DynBuf_Write(p := input_p; buf := input_buf; size := input_size; alloc := input_alloc)
+  archive\lzma_sdk\DynBuf_Write(input_p input_buf input_size input_alloc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3942,10 +4078,10 @@ Examples:
 
 - [`archive\Hc3Zip_MatchFinder_GetMatches`](../../docs/core_catalog/bindings/archive.lm2#L4403)
 
-  **Форма вызова:**
+  **Форма вызова [`Hc3Zip_MatchFinder_GetMatches`](../../docs/core_catalog/bindings/archive.lm2#L4403):**
 
   ```lm2
-  archive\lzma_sdk\Hc3Zip_MatchFinder_GetMatches(p := input_p; distances := input_distances)
+  archive\lzma_sdk\Hc3Zip_MatchFinder_GetMatches(input_p input_distances)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3956,10 +4092,10 @@ Examples:
 
 - [`archive\Hc3Zip_MatchFinder_Skip`](../../docs/core_catalog/bindings/archive.lm2#L4354)
 
-  **Форма вызова:**
+  **Форма вызова [`Hc3Zip_MatchFinder_Skip`](../../docs/core_catalog/bindings/archive.lm2#L4354):**
 
   ```lm2
-  archive\lzma_sdk\Hc3Zip_MatchFinder_Skip(p := input_p; num := input_num)
+  archive\lzma_sdk\Hc3Zip_MatchFinder_Skip(input_p input_num)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3976,10 +4112,10 @@ Examples:
   Файл, заканчивающийся внутри фрейма (усеченный), считается ошибкой (ERROR_io_read).
   После ошибки декодирования (поврежденные данные) он продолжает возвращать эту ошибку до тех пор, пока не будет выполнен обратный вызов LZ4F_seek().
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4F_read`](../../docs/core_catalog/bindings/archive.lm2#L1761):**
 
   ```lm2
-  archive\lz4\LZ4F_read(lz4fRead := input_lz4fRead; buf := input_buf; size := input_size)
+  archive\lz4\LZ4F_read(input_lz4fRead input_buf input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3992,10 +4128,10 @@ Examples:
 
   Закройте handle lz4file. `lz4f` должен использовать LZ4_readOpen для установки первым.
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4F_readClose`](../../docs/core_catalog/bindings/archive.lm2#L2455):**
 
   ```lm2
-  archive\lz4\LZ4F_readClose(lz4fRead := input_lz4fRead)
+  archive\lz4\LZ4F_readClose(input_lz4fRead)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4011,10 +4147,10 @@ Examples:
   **Результат:** LZ4F_OK_NoError в случае успеха или error code в случае неудачи.
   Можно протестировать с помощью LZ4F_isError().
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4F_readOpen`](../../docs/core_catalog/bindings/archive.lm2#L2201):**
 
   ```lm2
-  archive\lz4\LZ4F_readOpen(lz4fRead := input_lz4fRead; fp := input_fp)
+  archive\lz4\LZ4F_readOpen(input_lz4fRead input_fp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4027,10 +4163,10 @@ Examples:
 
   v1.11.0+ То же, что и LZ4F_readOpen(), со всеми выделениями, выполняемыми @customMem : handle, его buffer и context распаковки, вплоть до LZ4F_readClose().
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4F_readOpen_advanced`](../../docs/core_catalog/bindings/archive.lm2#L2217):**
 
   ```lm2
-  archive\lz4\LZ4F_readOpen_advanced(lz4fRead := input_lz4fRead; fp := input_fp; customMem := input_customMem)
+  archive\lz4\LZ4F_readOpen_advanced(input_lz4fRead input_fp input_customMem)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4046,10 +4182,10 @@ Examples:
   **Результат:** : 0 в случае успеха или error code (можно проверить с помощью LZ4F_isError()).
   Поиск за пределами декодированных данных останавливается в конце и возвращает ошибку.
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4F_seek`](../../docs/core_catalog/bindings/archive.lm2#L1742):**
 
   ```lm2
-  archive\lz4\LZ4F_seek(lz4fRead := input_lz4fRead; offset := input_offset; origin := input_origin)
+  archive\lz4\LZ4F_seek(input_lz4fRead input_offset input_origin)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4064,10 +4200,10 @@ Examples:
 
   **Результат:** : текущая позиция чтения в декодированных данных.
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4F_tell`](../../docs/core_catalog/bindings/archive.lm2#L902):**
 
   ```lm2
-  archive\lz4\LZ4F_tell(lz4fRead := input_lz4fRead)
+  archive\lz4\LZ4F_tell(input_lz4fRead)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4080,10 +4216,10 @@ Examples:
 
   buffer записи в lz4file. `lz4f` должен использовать LZ4F_writeOpen для установки первым. `buf` buffer записи данных. `size` Размер buffer данных записи.
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4F_write`](../../docs/core_catalog/bindings/archive.lm2#L2052):**
 
   ```lm2
-  archive\lz4\LZ4F_write(lz4fWrite := input_lz4fWrite; buf := input_buf; size := input_size)
+  archive\lz4\LZ4F_write(input_lz4fWrite input_buf input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4099,10 +4235,10 @@ Examples:
   **Результат:** LZ4F_OK_NoError в случае успеха или error code в случае сбоя, включая код из предыдущего LZ4F_write() : тогда frame будет неполным.
   Ресурсы освобождаются во всех случаях.
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4F_writeClose`](../../docs/core_catalog/bindings/archive.lm2#L2508):**
 
   ```lm2
-  archive\lz4\LZ4F_writeClose(lz4fWrite := input_lz4fWrite)
+  archive\lz4\LZ4F_writeClose(input_lz4fWrite)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4118,10 +4254,10 @@ Examples:
   **Результат:** LZ4F_OK_NoError в случае успеха или error code в случае неудачи.
   Можно протестировать с помощью LZ4F_isError().
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4F_writeOpen`](../../docs/core_catalog/bindings/archive.lm2#L2235):**
 
   ```lm2
-  archive\lz4\LZ4F_writeOpen(lz4fWrite := input_lz4fWrite; fp := input_fp; prefsPtr := input_prefsPtr)
+  archive\lz4\LZ4F_writeOpen(input_lz4fWrite input_fp input_prefsPtr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4134,10 +4270,10 @@ Examples:
 
   v1.11.0+ То же, что и LZ4F_writeOpen(), со всеми выделениями, выполняемыми @customMem : handle, его buffer и context сжатия, вплоть до LZ4F_writeClose().
 
-  **Форма вызова:**
+  **Форма вызова [`LZ4F_writeOpen_advanced`](../../docs/core_catalog/bindings/archive.lm2#L2253):**
 
   ```lm2
-  archive\lz4\LZ4F_writeOpen_advanced(lz4fWrite := input_lz4fWrite; fp := input_fp; prefsPtr := input_prefsPtr; customMem := input_customMem)
+  archive\lz4\LZ4F_writeOpen_advanced(input_lz4fWrite input_fp input_prefsPtr input_customMem)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4148,10 +4284,10 @@ Examples:
 
 - [`archive\LookToRead2_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L4078)
 
-  **Форма вызова:**
+  **Форма вызова [`LookToRead2_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L4078):**
 
   ```lm2
-  archive\lzma_sdk\LookToRead2_CreateVTable(p := input_p; lookahead := input_lookahead)
+  archive\lzma_sdk\LookToRead2_CreateVTable(input_p input_lookahead)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4164,10 +4300,10 @@ Examples:
 
   void Ppmd7z_EncodeSymbol(CPpmd7 *p, int symbol);
 
-  **Форма вызова:**
+  **Форма вызова [`Ppmd7z_EncodeSymbols`](../../docs/core_catalog/bindings/archive.lm2#L4490):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7z_EncodeSymbols(p := input_p; buf := input_buf; lim := input_lim)
+  archive\lzma_sdk\Ppmd7z_EncodeSymbols(input_p input_buf input_lim)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4178,10 +4314,10 @@ Examples:
 
 - [`archive\Ppmd7z_Flush_RangeEnc`](../../docs/core_catalog/bindings/archive.lm2#L5813)
 
-  **Форма вызова:**
+  **Форма вызова [`Ppmd7z_Flush_RangeEnc`](../../docs/core_catalog/bindings/archive.lm2#L5813):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7z_Flush_RangeEnc(p := input_p)
+  archive\lzma_sdk\Ppmd7z_Flush_RangeEnc(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4192,10 +4328,10 @@ Examples:
 
 - [`archive\Ppmd7z_Init_RangeEnc`](../../docs/core_catalog/bindings/archive.lm2#L5818)
 
-  **Форма вызова:**
+  **Форма вызова [`Ppmd7z_Init_RangeEnc`](../../docs/core_catalog/bindings/archive.lm2#L5818):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7z_Init_RangeEnc(p := input_p)
+  archive\lzma_sdk\Ppmd7z_Init_RangeEnc(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4206,10 +4342,10 @@ Examples:
 
 - [`archive\SecToLook_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5844)
 
-  **Форма вызова:**
+  **Форма вызова [`SecToLook_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5844):**
 
   ```lm2
-  archive\lzma_sdk\SecToLook_CreateVTable(p := input_p)
+  archive\lzma_sdk\SecToLook_CreateVTable(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4220,10 +4356,10 @@ Examples:
 
 - [`archive\SecToRead_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5853)
 
-  **Форма вызова:**
+  **Форма вызова [`SecToRead_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5853):**
 
   ```lm2
-  archive\lzma_sdk\SecToRead_CreateVTable(p := input_p)
+  archive\lzma_sdk\SecToRead_CreateVTable(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4236,10 +4372,10 @@ Examples:
 
   7zAlloc.h -- function распределения 2023-03-04 : Игорь Павлов : Общественное достояние
 
-  **Форма вызова:**
+  **Форма вызова [`SzAlloc`](../../docs/core_catalog/bindings/archive.lm2#L3378):**
 
   ```lm2
-  archive\lzma_sdk\SzAlloc(p := input_p; size := input_size)
+  archive\lzma_sdk\SzAlloc(input_p input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4250,10 +4386,10 @@ Examples:
 
 - [`archive\SzAllocTemp`](../../docs/core_catalog/bindings/archive.lm2#L3389)
 
-  **Форма вызова:**
+  **Форма вызова [`SzAllocTemp`](../../docs/core_catalog/bindings/archive.lm2#L3389):**
 
   ```lm2
-  archive\lzma_sdk\SzAllocTemp(p := input_p; size := input_size)
+  archive\lzma_sdk\SzAllocTemp(input_p input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4264,10 +4400,10 @@ Examples:
 
 - [`archive\SzFree`](../../docs/core_catalog/bindings/archive.lm2#L3359)
 
-  **Форма вызова:**
+  **Форма вызова [`SzFree`](../../docs/core_catalog/bindings/archive.lm2#L3359):**
 
   ```lm2
-  archive\lzma_sdk\SzFree(p := input_p; address := input_address)
+  archive\lzma_sdk\SzFree(input_p input_address)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4278,10 +4414,10 @@ Examples:
 
 - [`archive\SzFreeTemp`](../../docs/core_catalog/bindings/archive.lm2#L3365)
 
-  **Форма вызова:**
+  **Форма вызова [`SzFreeTemp`](../../docs/core_catalog/bindings/archive.lm2#L3365):**
 
   ```lm2
-  archive\lzma_sdk\SzFreeTemp(p := input_p; address := input_address)
+  archive\lzma_sdk\SzFreeTemp(input_p input_address)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4292,10 +4428,10 @@ Examples:
 
 - [`archive\SzGetNextFolderItem`](../../docs/core_catalog/bindings/archive.lm2#L4720)
 
-  **Форма вызова:**
+  **Форма вызова [`SzGetNextFolderItem`](../../docs/core_catalog/bindings/archive.lm2#L4720):**
 
   ```lm2
-  archive\lzma_sdk\SzGetNextFolderItem(f := input_f; sd := input_sd)
+  archive\lzma_sdk\SzGetNextFolderItem(input_f input_sd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4306,10 +4442,10 @@ Examples:
 
 - [`archive\fill_fopen64_filefunc`](../../docs/core_catalog/bindings/archive.lm2#L9755)
 
-  **Форма вызова:**
+  **Форма вызова [`fill_fopen64_filefunc`](../../docs/core_catalog/bindings/archive.lm2#L9755):**
 
   ```lm2
-  archive\minizip\fill_fopen64_filefunc(pzlib_filefunc_def := input_pzlib_filefunc_def)
+  archive\minizip\fill_fopen64_filefunc(input_pzlib_filefunc_def)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4320,10 +4456,10 @@ Examples:
 
 - [`archive\fill_fopen_filefunc`](../../docs/core_catalog/bindings/archive.lm2#L9764)
 
-  **Форма вызова:**
+  **Форма вызова [`fill_fopen_filefunc`](../../docs/core_catalog/bindings/archive.lm2#L9764):**
 
   ```lm2
-  archive\minizip\fill_fopen_filefunc(pzlib_filefunc_def := input_pzlib_filefunc_def)
+  archive\minizip\fill_fopen_filefunc(input_pzlib_filefunc_def)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4334,10 +4470,10 @@ Examples:
 
 - [`archive\fill_zlib_filefunc64_32_def_from_filefunc32`](../../docs/core_catalog/bindings/archive.lm2#L9731)
 
-  **Форма вызова:**
+  **Форма вызова [`fill_zlib_filefunc64_32_def_from_filefunc32`](../../docs/core_catalog/bindings/archive.lm2#L9731):**
 
   ```lm2
-  archive\minizip\fill_zlib_filefunc64_32_def_from_filefunc32(p_filefunc64_32 := input_p_filefunc64_32; p_filefunc32 := input_p_filefunc32)
+  archive\minizip\fill_zlib_filefunc64_32_def_from_filefunc32(input_p_filefunc64_32 input_p_filefunc32)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4350,10 +4486,10 @@ Examples:
 
   стратегия может быть либо MZ_DEFAULT_STRATEGY, MZ_FILTERED, MZ_HUFFMAN_ONLY, MZ_RLE, , либо MZ_FIXED.
 
-  **Форма вызова:**
+  **Форма вызова [`tdefl_create_comp_flags_from_zip_params`](../../docs/core_catalog/bindings/archive.lm2#L6886):**
 
   ```lm2
-  archive\miniz\tdefl_create_comp_flags_from_zip_params(level := input_level; window_bits := input_window_bits; strategy := input_strategy)
+  archive\miniz\tdefl_create_comp_flags_from_zip_params(input_level input_window_bits input_strategy)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4364,10 +4500,10 @@ Examples:
 
 - [`archive\tdefl_write_image_to_png_file_in_memory`](../../docs/core_catalog/bindings/archive.lm2#L7027)
 
-  **Форма вызова:**
+  **Форма вызова [`tdefl_write_image_to_png_file_in_memory`](../../docs/core_catalog/bindings/archive.lm2#L7027):**
 
   ```lm2
-  archive\miniz\tdefl_write_image_to_png_file_in_memory(pImage := input_pImage; w := input_w; h := input_h; num_chans := input_num_chans; pLen_out := input_pLen_out)
+  archive\miniz\tdefl_write_image_to_png_file_in_memory(input_pImage input_w input_h input_num_chans input_pLen_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4380,10 +4516,10 @@ Examples:
 
   Вызывающий должен mz_free() вернуть блок heap (который обычно больше *pLen_out), когда он больше не нужен.
 
-  **Форма вызова:**
+  **Форма вызова [`tdefl_write_image_to_png_file_in_memory_ex`](../../docs/core_catalog/bindings/archive.lm2#L7009):**
 
   ```lm2
-  archive\miniz\tdefl_write_image_to_png_file_in_memory_ex(pImage := input_pImage; w := input_w; h := input_h; num_chans := input_num_chans; pLen_out := input_pLen_out; level := input_level; flip := input_flip)
+  archive\miniz\tdefl_write_image_to_png_file_in_memory_ex(input_pImage input_w input_h input_num_chans input_pLen_out input_level input_flip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4396,10 +4532,10 @@ Examples:
 
   Верните 0, если имя еще не находится в центральном каталоге, 1, если оно есть, -1, если центральный каталог недействителен, -2, если недостаточно memory, или ZIP_PARAMERROR, если файл NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`zipAlreadyThere`](../../docs/core_catalog/bindings/archive.lm2#L9376):**
 
   ```lm2
-  archive\minizip\zipAlreadyThere(file := input_file; name := input_name)
+  archive\minizip\zipAlreadyThere(input_file input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4412,10 +4548,10 @@ Examples:
 
   Закройте текущий файл в zip-файле, для файла, открытого с parameter raw=1 в zipOpenNewFileInZip2 uncompressed_size  и crc32 являются значениями для несжатого размера.
 
-  **Форма вызова:**
+  **Форма вызова [`zipClose`](../../docs/core_catalog/bindings/archive.lm2#L9390):**
 
   ```lm2
-  archive\minizip\zipClose(file := input_file; global_comment := input_global_comment)
+  archive\minizip\zipClose(input_file input_global_comment)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4428,10 +4564,10 @@ Examples:
 
   Записать данные в zip-файл
 
-  **Форма вызова:**
+  **Форма вызова [`zipCloseFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L8907):**
 
   ```lm2
-  archive\minizip\zipCloseFileInZip(file := input_file)
+  archive\minizip\zipCloseFileInZip(input_file)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4444,10 +4580,10 @@ Examples:
 
   Закройте текущий файл в zip-файле
 
-  **Форма вызова:**
+  **Форма вызова [`zipCloseFileInZipRaw`](../../docs/core_catalog/bindings/archive.lm2#L9720):**
 
   ```lm2
-  archive\minizip\zipCloseFileInZipRaw(file := input_file; uncompressed_size := input_uncompressed_size; crc32 := input_crc32)
+  archive\minizip\zipCloseFileInZipRaw(input_file input_uncompressed_size input_crc32)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4458,10 +4594,10 @@ Examples:
 
 - [`archive\zipCloseFileInZipRaw64`](../../docs/core_catalog/bindings/archive.lm2#L9362)
 
-  **Форма вызова:**
+  **Форма вызова [`zipCloseFileInZipRaw64`](../../docs/core_catalog/bindings/archive.lm2#L9362):**
 
   ```lm2
-  archive\minizip\zipCloseFileInZipRaw64(file := input_file; uncompressed_size := input_uncompressed_size; crc32 := input_crc32)
+  archive\minizip\zipCloseFileInZipRaw64(input_file input_uncompressed_size input_crc32)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4472,10 +4608,10 @@ Examples:
 
 - [`archive\zipOpen`](../../docs/core_catalog/bindings/archive.lm2#L8955)
 
-  **Форма вызова:**
+  **Форма вызова [`zipOpen`](../../docs/core_catalog/bindings/archive.lm2#L8955):**
 
   ```lm2
-  archive\minizip\zipOpen(pathname := input_pathname; append := input_append)
+  archive\minizip\zipOpen(input_pathname input_append)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4488,10 +4624,10 @@ Examples:
 
   Примечание. В zip-файле нет function удаления. Если вы хотите удалить файл в zip-файл, вы должны открыть zip-файл и создать другой. Конечно, вы можете использовать чтение и запись RAW, чтобы скопировать файл, который вы не хотели удалять.
 
-  **Форма вызова:**
+  **Форма вызова [`zipOpen2`](../../docs/core_catalog/bindings/archive.lm2#L8974):**
 
   ```lm2
-  archive\minizip\zipOpen2(pathname := input_pathname; append := input_append; globalcomment := input_globalcomment; pzlib_filefunc_def := input_pzlib_filefunc_def)
+  archive\minizip\zipOpen2(input_pathname input_append input_globalcomment input_pzlib_filefunc_def)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4502,10 +4638,10 @@ Examples:
 
 - [`archive\zipOpen2_64`](../../docs/core_catalog/bindings/archive.lm2#L9033)
 
-  **Форма вызова:**
+  **Форма вызова [`zipOpen2_64`](../../docs/core_catalog/bindings/archive.lm2#L9033):**
 
   ```lm2
-  archive\minizip\zipOpen2_64(pathname := input_pathname; append := input_append; globalcomment := input_globalcomment; pzlib_filefunc_def := input_pzlib_filefunc_def)
+  archive\minizip\zipOpen2_64(input_pathname input_append input_globalcomment input_pzlib_filefunc_def)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4516,10 +4652,10 @@ Examples:
 
 - [`archive\zipOpen3`](../../docs/core_catalog/bindings/archive.lm2#L9017)
 
-  **Форма вызова:**
+  **Форма вызова [`zipOpen3`](../../docs/core_catalog/bindings/archive.lm2#L9017):**
 
   ```lm2
-  archive\minizip\zipOpen3(pathname := input_pathname; append := input_append; globalcomment := input_globalcomment; pzlib_filefunc64_32_def := input_pzlib_filefunc64_32_def)
+  archive\minizip\zipOpen3(input_pathname input_append input_globalcomment input_pzlib_filefunc64_32_def)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4530,10 +4666,10 @@ Examples:
 
 - [`archive\zipOpen64`](../../docs/core_catalog/bindings/archive.lm2#L9001)
 
-  **Форма вызова:**
+  **Форма вызова [`zipOpen64`](../../docs/core_catalog/bindings/archive.lm2#L9001):**
 
   ```lm2
-  archive\minizip\zipOpen64(pathname := input_pathname; append := input_append)
+  archive\minizip\zipOpen64(input_pathname input_append)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4546,10 +4682,10 @@ Examples:
 
   Закройте zip-файл
 
-  **Форма вызова:**
+  **Форма вызова [`zipRemoveExtraInfoBlock`](../../docs/core_catalog/bindings/archive.lm2#L9746):**
 
   ```lm2
-  archive\minizip\zipRemoveExtraInfoBlock(pData := input_pData; dataLen := input_dataLen; sHeader := input_sHeader)
+  archive\minizip\zipRemoveExtraInfoBlock(input_pData input_dataLen input_sHeader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

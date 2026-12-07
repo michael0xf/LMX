@@ -9,7 +9,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\_erased_constructor_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_6cc74954b74b41b8; sourceId := "capi_6cc74954b74b41b8"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\_erased_constructor_fn, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_6cc74954b74b41b8, sourceId := "capi_6cc74954b74b41b8", context := context, owner := owner, lifetime := lifetime)
         ---
         _erased_destructor_fn:
             @C99Signatures_databases_mongo_c_driver\Callbacks\_erased_destructor_fn: target
@@ -20,7 +20,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\_erased_destructor_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_efdf4c4aa175289a; sourceId := "capi_efdf4c4aa175289a"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\_erased_destructor_fn, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_efdf4c4aa175289a, sourceId := "capi_efdf4c4aa175289a", context := context, owner := owner, lifetime := lifetime)
         ---
         _erased_prune_predicate:
             @C99Signatures_databases_mongo_c_driver\Callbacks\_erased_prune_predicate: target
@@ -31,7 +31,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\_erased_prune_predicate; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_5b80869831324170; sourceId := "capi_5b80869831324170"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\_erased_prune_predicate, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_5b80869831324170, sourceId := "capi_5b80869831324170", context := context, owner := owner, lifetime := lifetime)
         ---
         _erased_visit_fn:
             @C99Signatures_databases_mongo_c_driver\Callbacks\_erased_visit_fn: target
@@ -42,7 +42,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\_erased_visit_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_786da79649a03679; sourceId := "capi_786da79649a03679"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\_erased_visit_fn, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_786da79649a03679, sourceId := "capi_786da79649a03679", context := context, owner := owner, lifetime := lifetime)
         ---
         _mongoc_cursor_impl_transition_t:
             @C99Signatures_databases_mongo_c_driver\Callbacks\_mongoc_cursor_impl_transition_t: target
@@ -53,7 +53,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\_mongoc_cursor_impl_transition_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_1230fd7fa19bcdb7; sourceId := "capi_1230fd7fa19bcdb7"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\_mongoc_cursor_impl_transition_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_1230fd7fa19bcdb7, sourceId := "capi_1230fd7fa19bcdb7", context := context, owner := owner, lifetime := lifetime)
         ---
         _mongoc_list_foreach__arg_func:
             @C99Signatures_databases_mongo_c_driver\Callbacks\_mongoc_list_foreach__arg_func: target
@@ -64,7 +64,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\_mongoc_list_foreach__arg_func; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_f8505eb1eece7c3f_arg1; sourceId := "capi_f8505eb1eece7c3f"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\_mongoc_list_foreach__arg_func, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_f8505eb1eece7c3f_arg1, sourceId := "capi_f8505eb1eece7c3f", context := context, owner := owner, lifetime := lifetime)
         ---
         _mongoc_rand_uint32_t__arg_rand:
             @C99Signatures_databases_mongo_c_driver\Callbacks\_mongoc_rand_uint32_t__arg_rand: target
@@ -75,7 +75,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\_mongoc_rand_uint32_t__arg_rand; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_803b0f12185c3d10_arg2; sourceId := "capi_803b0f12185c3d10"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\_mongoc_rand_uint32_t__arg_rand, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_803b0f12185c3d10_arg2, sourceId := "capi_803b0f12185c3d10", context := context, owner := owner, lifetime := lifetime)
         ---
         _mongoc_rand_uint64_t__arg_rand:
             @C99Signatures_databases_mongo_c_driver\Callbacks\_mongoc_rand_uint64_t__arg_rand: target
@@ -86,7 +86,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\_mongoc_rand_uint64_t__arg_rand; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_c786eebc62034b2c_arg2; sourceId := "capi_c786eebc62034b2c"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\_mongoc_rand_uint64_t__arg_rand, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_c786eebc62034b2c_arg2, sourceId := "capi_c786eebc62034b2c", context := context, owner := owner, lifetime := lifetime)
         ---
         _mongoc_rr_resolver_fn:
             @C99Signatures_databases_mongo_c_driver\Callbacks\_mongoc_rr_resolver_fn: target
@@ -97,7 +97,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\_mongoc_rr_resolver_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_32405ad756dfc3e1; sourceId := "capi_32405ad756dfc3e1"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\_mongoc_rr_resolver_fn, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_32405ad756dfc3e1, sourceId := "capi_32405ad756dfc3e1", context := context, owner := owner, lifetime := lifetime)
         ---
         aligned_alloc:
             @C99Signatures_databases_mongo_c_driver\Callbacks\aligned_alloc: target
@@ -108,7 +108,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\aligned_alloc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_6a4adb4dea84260c; sourceId := "capi_6a4adb4dea84260c"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\aligned_alloc, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_6a4adb4dea84260c, sourceId := "capi_6a4adb4dea84260c", context := context, owner := owner, lifetime := lifetime)
         ---
         auto_datakey_factory:
             @C99Signatures_databases_mongo_c_driver\Callbacks\auto_datakey_factory: target
@@ -119,7 +119,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\auto_datakey_factory; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_1e1f6b83b8291ccc; sourceId := "capi_1e1f6b83b8291ccc"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\auto_datakey_factory, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_1e1f6b83b8291ccc, sourceId := "capi_1e1f6b83b8291ccc", context := context, owner := owner, lifetime := lifetime)
         ---
         bson_json_destroy_cb:
             @C99Signatures_databases_mongo_c_driver\Callbacks\bson_json_destroy_cb: target
@@ -130,7 +130,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\bson_json_destroy_cb; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_7ed46356c61451d7; sourceId := "capi_7ed46356c61451d7"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\bson_json_destroy_cb, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_7ed46356c61451d7, sourceId := "capi_7ed46356c61451d7", context := context, owner := owner, lifetime := lifetime)
         ---
         bson_json_reader_cb:
             @C99Signatures_databases_mongo_c_driver\Callbacks\bson_json_reader_cb: target
@@ -141,7 +141,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\bson_json_reader_cb; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_b35ea23924aa04bc; sourceId := "capi_b35ea23924aa04bc"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\bson_json_reader_cb, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_b35ea23924aa04bc, sourceId := "capi_b35ea23924aa04bc", context := context, owner := owner, lifetime := lifetime)
         ---
         bson_reader_destroy_func_t:
             @C99Signatures_databases_mongo_c_driver\Callbacks\bson_reader_destroy_func_t: target
@@ -152,7 +152,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\bson_reader_destroy_func_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_2acd07adc90f25c0; sourceId := "capi_2acd07adc90f25c0"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\bson_reader_destroy_func_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_2acd07adc90f25c0, sourceId := "capi_2acd07adc90f25c0", context := context, owner := owner, lifetime := lifetime)
         ---
         bson_reader_read_func_t:
             @C99Signatures_databases_mongo_c_driver\Callbacks\bson_reader_read_func_t: target
@@ -163,7 +163,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\bson_reader_read_func_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_d07ba09bc1323286; sourceId := "capi_d07ba09bc1323286"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\bson_reader_read_func_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_d07ba09bc1323286, sourceId := "capi_d07ba09bc1323286", context := context, owner := owner, lifetime := lifetime)
         ---
         bson_realloc_func:
             @C99Signatures_databases_mongo_c_driver\Callbacks\bson_realloc_func: target
@@ -174,7 +174,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\bson_realloc_func; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_d0a032e4aff3f04f; sourceId := "capi_d0a032e4aff3f04f"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\bson_realloc_func, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_d0a032e4aff3f04f, sourceId := "capi_d0a032e4aff3f04f", context := context, owner := owner, lifetime := lifetime)
         ---
         calloc:
             @C99Signatures_databases_mongo_c_driver\Callbacks\calloc: target
@@ -185,7 +185,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\calloc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_4178e1fcaa83bf9f; sourceId := "capi_4178e1fcaa83bf9f"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\calloc, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_4178e1fcaa83bf9f, sourceId := "capi_4178e1fcaa83bf9f", context := context, owner := owner, lifetime := lifetime)
         ---
         check_closed:
             @C99Signatures_databases_mongo_c_driver\Callbacks\check_closed: target
@@ -196,7 +196,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\check_closed; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_548538333af4e26c; sourceId := "capi_548538333af4e26c"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\check_closed, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_548538333af4e26c, sourceId := "capi_548538333af4e26c", context := context, owner := owner, lifetime := lifetime)
         ---
         clone:
             @C99Signatures_databases_mongo_c_driver\Callbacks\clone: target
@@ -207,7 +207,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\clone; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_5339eb6e0b485660; sourceId := "capi_5339eb6e0b485660"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\clone, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_5339eb6e0b485660, sourceId := "capi_5339eb6e0b485660", context := context, owner := owner, lifetime := lifetime)
         ---
         close:
             @C99Signatures_databases_mongo_c_driver\Callbacks\close: target
@@ -218,7 +218,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\close; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_15385e587796ee33; sourceId := "capi_15385e587796ee33"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\close, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_15385e587796ee33, sourceId := "capi_15385e587796ee33", context := context, owner := owner, lifetime := lifetime)
         ---
         destroy_15cc745b5f461473:
             @C99Signatures_databases_mongo_c_driver\Callbacks\destroy_15cc745b5f461473: target
@@ -229,7 +229,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\destroy_15cc745b5f461473; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_15cc745b5f461473; sourceId := "capi_15cc745b5f461473"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\destroy_15cc745b5f461473, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_15cc745b5f461473, sourceId := "capi_15cc745b5f461473", context := context, owner := owner, lifetime := lifetime)
         ---
         destroy_663b0244fbadaf9e:
             @C99Signatures_databases_mongo_c_driver\Callbacks\destroy_663b0244fbadaf9e: target
@@ -240,7 +240,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\destroy_663b0244fbadaf9e; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_663b0244fbadaf9e; sourceId := "capi_663b0244fbadaf9e"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\destroy_663b0244fbadaf9e, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_663b0244fbadaf9e, sourceId := "capi_663b0244fbadaf9e", context := context, owner := owner, lifetime := lifetime)
         ---
         failed:
             @C99Signatures_databases_mongo_c_driver\Callbacks\failed: target
@@ -251,7 +251,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\failed; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_7ad72bb4e76e893d; sourceId := "capi_7ad72bb4e76e893d"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\failed, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_7ad72bb4e76e893d, sourceId := "capi_7ad72bb4e76e893d", context := context, owner := owner, lifetime := lifetime)
         ---
         flush:
             @C99Signatures_databases_mongo_c_driver\Callbacks\flush: target
@@ -262,7 +262,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\flush; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_2b72cd1a9aa6639f; sourceId := "capi_2b72cd1a9aa6639f"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\flush, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_2b72cd1a9aa6639f, sourceId := "capi_2b72cd1a9aa6639f", context := context, owner := owner, lifetime := lifetime)
         ---
         free:
             @C99Signatures_databases_mongo_c_driver\Callbacks\free: target
@@ -273,7 +273,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\free; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_5b77ab5fc3b68801; sourceId := "capi_5b77ab5fc3b68801"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\free, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_5b77ab5fc3b68801, sourceId := "capi_5b77ab5fc3b68801", context := context, owner := owner, lifetime := lifetime)
         ---
         get_base_stream:
             @C99Signatures_databases_mongo_c_driver\Callbacks\get_base_stream: target
@@ -284,7 +284,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\get_base_stream; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_2624ca49347e2302; sourceId := "capi_2624ca49347e2302"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\get_base_stream, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_2624ca49347e2302, sourceId := "capi_2624ca49347e2302", context := context, owner := owner, lifetime := lifetime)
         ---
         handshake:
             @C99Signatures_databases_mongo_c_driver\Callbacks\handshake: target
@@ -295,7 +295,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\handshake; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_fb2df8cbecb085b3; sourceId := "capi_fb2df8cbecb085b3"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\handshake, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_fb2df8cbecb085b3, sourceId := "capi_fb2df8cbecb085b3", context := context, owner := owner, lifetime := lifetime)
         ---
         hash:
             @C99Signatures_databases_mongo_c_driver\Callbacks\hash: target
@@ -306,7 +306,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\hash; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_92d2502602276dcb; sourceId := "capi_92d2502602276dcb"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\hash, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_92d2502602276dcb, sourceId := "capi_92d2502602276dcb", context := context, owner := owner, lifetime := lifetime)
         ---
         hmac:
             @C99Signatures_databases_mongo_c_driver\Callbacks\hmac: target
@@ -317,7 +317,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\hmac; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_1571c24ea55cc07e; sourceId := "capi_1571c24ea55cc07e"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\hmac, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_1571c24ea55cc07e, sourceId := "capi_1571c24ea55cc07e", context := context, owner := owner, lifetime := lifetime)
         ---
         malloc:
             @C99Signatures_databases_mongo_c_driver\Callbacks\malloc: target
@@ -328,7 +328,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\malloc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_7406aad22f4d178b; sourceId := "capi_7406aad22f4d178b"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\malloc, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_7406aad22f4d178b, sourceId := "capi_7406aad22f4d178b", context := context, owner := owner, lifetime := lifetime)
         ---
         mongoc_apm_command_failed_cb_t:
             @C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_apm_command_failed_cb_t: target
@@ -339,7 +339,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_apm_command_failed_cb_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_7a69e51872b13864; sourceId := "capi_7a69e51872b13864"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_apm_command_failed_cb_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_7a69e51872b13864, sourceId := "capi_7a69e51872b13864", context := context, owner := owner, lifetime := lifetime)
         ---
         mongoc_apm_command_started_cb_t:
             @C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_apm_command_started_cb_t: target
@@ -350,7 +350,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_apm_command_started_cb_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_d300c85c54da282e; sourceId := "capi_d300c85c54da282e"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_apm_command_started_cb_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_d300c85c54da282e, sourceId := "capi_d300c85c54da282e", context := context, owner := owner, lifetime := lifetime)
         ---
         mongoc_apm_command_succeeded_cb_t:
             @C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_apm_command_succeeded_cb_t: target
@@ -361,7 +361,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_apm_command_succeeded_cb_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_4defd7c4cf6c8a5a; sourceId := "capi_4defd7c4cf6c8a5a"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_apm_command_succeeded_cb_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_4defd7c4cf6c8a5a, sourceId := "capi_4defd7c4cf6c8a5a", context := context, owner := owner, lifetime := lifetime)
         ---
         mongoc_apm_server_changed_cb_t:
             @C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_apm_server_changed_cb_t: target
@@ -372,7 +372,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_apm_server_changed_cb_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_40b8202819e2093c; sourceId := "capi_40b8202819e2093c"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_apm_server_changed_cb_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_40b8202819e2093c, sourceId := "capi_40b8202819e2093c", context := context, owner := owner, lifetime := lifetime)
         ---
         mongoc_apm_server_closed_cb_t:
             @C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_apm_server_closed_cb_t: target
@@ -383,7 +383,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_apm_server_closed_cb_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_8b8e0140102940d0; sourceId := "capi_8b8e0140102940d0"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_apm_server_closed_cb_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_8b8e0140102940d0, sourceId := "capi_8b8e0140102940d0", context := context, owner := owner, lifetime := lifetime)
         ---
         mongoc_apm_server_heartbeat_failed_cb_t:
             @C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_apm_server_heartbeat_failed_cb_t: target
@@ -394,7 +394,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_apm_server_heartbeat_failed_cb_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_b8de8a2dd2bd54eb; sourceId := "capi_b8de8a2dd2bd54eb"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_apm_server_heartbeat_failed_cb_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_b8de8a2dd2bd54eb, sourceId := "capi_b8de8a2dd2bd54eb", context := context, owner := owner, lifetime := lifetime)
         ---
         mongoc_apm_server_heartbeat_started_cb_t:
             @C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_apm_server_heartbeat_started_cb_t: target
@@ -405,7 +405,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_apm_server_heartbeat_started_cb_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_beb9c1649fdb765b; sourceId := "capi_beb9c1649fdb765b"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_apm_server_heartbeat_started_cb_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_beb9c1649fdb765b, sourceId := "capi_beb9c1649fdb765b", context := context, owner := owner, lifetime := lifetime)
         ---
         mongoc_apm_server_heartbeat_succeeded_cb_t:
             @C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_apm_server_heartbeat_succeeded_cb_t: target
@@ -416,7 +416,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_apm_server_heartbeat_succeeded_cb_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_beba4065791d1f7c; sourceId := "capi_beba4065791d1f7c"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_apm_server_heartbeat_succeeded_cb_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_beba4065791d1f7c, sourceId := "capi_beba4065791d1f7c", context := context, owner := owner, lifetime := lifetime)
         ---
         mongoc_apm_server_opening_cb_t:
             @C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_apm_server_opening_cb_t: target
@@ -427,7 +427,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_apm_server_opening_cb_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_15019aaef015608d; sourceId := "capi_15019aaef015608d"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_apm_server_opening_cb_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_15019aaef015608d, sourceId := "capi_15019aaef015608d", context := context, owner := owner, lifetime := lifetime)
         ---
         mongoc_apm_topology_changed_cb_t:
             @C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_apm_topology_changed_cb_t: target
@@ -438,7 +438,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_apm_topology_changed_cb_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_a8b3186f01c92c48; sourceId := "capi_a8b3186f01c92c48"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_apm_topology_changed_cb_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_a8b3186f01c92c48, sourceId := "capi_a8b3186f01c92c48", context := context, owner := owner, lifetime := lifetime)
         ---
         mongoc_apm_topology_closed_cb_t:
             @C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_apm_topology_closed_cb_t: target
@@ -449,7 +449,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_apm_topology_closed_cb_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_60f9c3238d78c5ed; sourceId := "capi_60f9c3238d78c5ed"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_apm_topology_closed_cb_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_60f9c3238d78c5ed, sourceId := "capi_60f9c3238d78c5ed", context := context, owner := owner, lifetime := lifetime)
         ---
         mongoc_apm_topology_opening_cb_t:
             @C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_apm_topology_opening_cb_t: target
@@ -460,7 +460,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_apm_topology_opening_cb_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_4f3d3e417948996b; sourceId := "capi_4f3d3e417948996b"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_apm_topology_opening_cb_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_4f3d3e417948996b, sourceId := "capi_4f3d3e417948996b", context := context, owner := owner, lifetime := lifetime)
         ---
         mongoc_async_cmd_connect_cb:
             @C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_async_cmd_connect_cb: target
@@ -471,7 +471,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_async_cmd_connect_cb; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_25392fdf8d666936; sourceId := "capi_25392fdf8d666936"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_async_cmd_connect_cb, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_25392fdf8d666936, sourceId := "capi_25392fdf8d666936", context := context, owner := owner, lifetime := lifetime)
         ---
         mongoc_async_cmd_event_cb:
             @C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_async_cmd_event_cb: target
@@ -482,7 +482,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_async_cmd_event_cb; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_df201f8c0495100c; sourceId := "capi_df201f8c0495100c"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_async_cmd_event_cb, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_df201f8c0495100c, sourceId := "capi_df201f8c0495100c", context := context, owner := owner, lifetime := lifetime)
         ---
         mongoc_async_cmd_stream_setup_cb:
             @C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_async_cmd_stream_setup_cb: target
@@ -493,7 +493,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_async_cmd_stream_setup_cb; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_60d349b4bd7c82eb; sourceId := "capi_60d349b4bd7c82eb"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_async_cmd_stream_setup_cb, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_60d349b4bd7c82eb, sourceId := "capi_60d349b4bd7c82eb", context := context, owner := owner, lifetime := lifetime)
         ---
         mongoc_client_session_with_transaction_cb_t:
             @C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_client_session_with_transaction_cb_t: target
@@ -504,7 +504,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_client_session_with_transaction_cb_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_3e12dc14d8d01b0f; sourceId := "capi_3e12dc14d8d01b0f"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_client_session_with_transaction_cb_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_3e12dc14d8d01b0f, sourceId := "capi_3e12dc14d8d01b0f", context := context, owner := owner, lifetime := lifetime)
         ---
         mongoc_jitter_source_generate_fn_t:
             @C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_jitter_source_generate_fn_t: target
@@ -515,7 +515,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_jitter_source_generate_fn_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_c9e7fe557d3894db; sourceId := "capi_c9e7fe557d3894db"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_jitter_source_generate_fn_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_c9e7fe557d3894db, sourceId := "capi_c9e7fe557d3894db", context := context, owner := owner, lifetime := lifetime)
         ---
         mongoc_kms_credentials_provider_callback_fn:
             @C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_kms_credentials_provider_callback_fn: target
@@ -526,7 +526,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_kms_credentials_provider_callback_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_25f19ba05cfe9ad5; sourceId := "capi_25f19ba05cfe9ad5"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_kms_credentials_provider_callback_fn, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_25f19ba05cfe9ad5, sourceId := "capi_25f19ba05cfe9ad5", context := context, owner := owner, lifetime := lifetime)
         ---
         mongoc_log_func_t:
             @C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_log_func_t: target
@@ -537,7 +537,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_log_func_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_d3d4b58a18499206; sourceId := "capi_d3d4b58a18499206"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_log_func_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_d3d4b58a18499206, sourceId := "capi_d3d4b58a18499206", context := context, owner := owner, lifetime := lifetime)
         ---
         mongoc_oidc_callback_fn_t:
             @C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_oidc_callback_fn_t: target
@@ -548,7 +548,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_oidc_callback_fn_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_d8cccf41f790226e; sourceId := "capi_d8cccf41f790226e"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_oidc_callback_fn_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_d8cccf41f790226e, sourceId := "capi_d8cccf41f790226e", context := context, owner := owner, lifetime := lifetime)
         ---
         mongoc_retryable_cmd_execute_cb_t:
             @C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_retryable_cmd_execute_cb_t: target
@@ -559,7 +559,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_retryable_cmd_execute_cb_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_50cef7196c45a8ff; sourceId := "capi_50cef7196c45a8ff"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_retryable_cmd_execute_cb_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_50cef7196c45a8ff, sourceId := "capi_50cef7196c45a8ff", context := context, owner := owner, lifetime := lifetime)
         ---
         mongoc_retryable_cmd_select_retry_server_cb_t:
             @C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_retryable_cmd_select_retry_server_cb_t: target
@@ -570,7 +570,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_retryable_cmd_select_retry_server_cb_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_5ebd465c9a4e28d3; sourceId := "capi_5ebd465c9a4e28d3"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_retryable_cmd_select_retry_server_cb_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_5ebd465c9a4e28d3, sourceId := "capi_5ebd465c9a4e28d3", context := context, owner := owner, lifetime := lifetime)
         ---
         mongoc_set_for_each_cb_t:
             @C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_set_for_each_cb_t: target
@@ -581,7 +581,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_set_for_each_cb_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_7336d867e48e0506; sourceId := "capi_7336d867e48e0506"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_set_for_each_cb_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_7336d867e48e0506, sourceId := "capi_7336d867e48e0506", context := context, owner := owner, lifetime := lifetime)
         ---
         mongoc_set_for_each_const_cb_t:
             @C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_set_for_each_const_cb_t: target
@@ -592,7 +592,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_set_for_each_const_cb_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_3f3a1a78de4de873; sourceId := "capi_3f3a1a78de4de873"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_set_for_each_const_cb_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_3f3a1a78de4de873, sourceId := "capi_3f3a1a78de4de873", context := context, owner := owner, lifetime := lifetime)
         ---
         mongoc_set_for_each_with_id_cb_t:
             @C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_set_for_each_with_id_cb_t: target
@@ -603,7 +603,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_set_for_each_with_id_cb_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_25210537e8288382; sourceId := "capi_25210537e8288382"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_set_for_each_with_id_cb_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_25210537e8288382, sourceId := "capi_25210537e8288382", context := context, owner := owner, lifetime := lifetime)
         ---
         mongoc_set_for_each_with_id_const_cb_t:
             @C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_set_for_each_with_id_const_cb_t: target
@@ -614,7 +614,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_set_for_each_with_id_const_cb_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_7cdd6fc2608ff71e; sourceId := "capi_7cdd6fc2608ff71e"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_set_for_each_with_id_const_cb_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_7cdd6fc2608ff71e, sourceId := "capi_7cdd6fc2608ff71e", context := context, owner := owner, lifetime := lifetime)
         ---
         mongoc_set_item_dtor:
             @C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_set_item_dtor: target
@@ -625,7 +625,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_set_item_dtor; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_216c3789eea375a0; sourceId := "capi_216c3789eea375a0"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_set_item_dtor, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_216c3789eea375a0, sourceId := "capi_216c3789eea375a0", context := context, owner := owner, lifetime := lifetime)
         ---
         mongoc_shared_ptr_create__arg_deleter:
             @C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_shared_ptr_create__arg_deleter: target
@@ -636,7 +636,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_shared_ptr_create__arg_deleter; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_7b152c0286381d15_arg1; sourceId := "capi_7b152c0286381d15"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_shared_ptr_create__arg_deleter, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_7b152c0286381d15_arg1, sourceId := "capi_7b152c0286381d15", context := context, owner := owner, lifetime := lifetime)
         ---
         mongoc_shared_ptr_reset__arg_deleter:
             @C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_shared_ptr_reset__arg_deleter: target
@@ -647,7 +647,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_shared_ptr_reset__arg_deleter; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_b8040cfcccf5c1a0_arg2; sourceId := "capi_b8040cfcccf5c1a0"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_shared_ptr_reset__arg_deleter, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_b8040cfcccf5c1a0_arg2, sourceId := "capi_b8040cfcccf5c1a0", context := context, owner := owner, lifetime := lifetime)
         ---
         mongoc_stream_initiator_t:
             @C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_stream_initiator_t: target
@@ -658,7 +658,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_stream_initiator_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_2495082fe1525e8d; sourceId := "capi_2495082fe1525e8d"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_stream_initiator_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_2495082fe1525e8d, sourceId := "capi_2495082fe1525e8d", context := context, owner := owner, lifetime := lifetime)
         ---
         mongoc_structured_log_builder_func_t:
             @C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_structured_log_builder_func_t: target
@@ -669,7 +669,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_structured_log_builder_func_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_064c63520f4ef213; sourceId := "capi_064c63520f4ef213"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_structured_log_builder_func_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_064c63520f4ef213, sourceId := "capi_064c63520f4ef213", context := context, owner := owner, lifetime := lifetime)
         ---
         mongoc_structured_log_func_t:
             @C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_structured_log_func_t: target
@@ -680,7 +680,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_structured_log_func_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_2adc93da48c4e823; sourceId := "capi_2adc93da48c4e823"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_structured_log_func_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_2adc93da48c4e823, sourceId := "capi_2adc93da48c4e823", context := context, owner := owner, lifetime := lifetime)
         ---
         mongoc_topology_scanner_cb_t:
             @C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_topology_scanner_cb_t: target
@@ -691,7 +691,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_topology_scanner_cb_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_707ab4aae902c529; sourceId := "capi_707ab4aae902c529"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_topology_scanner_cb_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_707ab4aae902c529, sourceId := "capi_707ab4aae902c529", context := context, owner := owner, lifetime := lifetime)
         ---
         mongoc_topology_scanner_setup_err_cb_t:
             @C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_topology_scanner_setup_err_cb_t: target
@@ -702,7 +702,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_topology_scanner_setup_err_cb_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_0f4481f4b91a8e68; sourceId := "capi_0f4481f4b91a8e68"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_topology_scanner_setup_err_cb_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_0f4481f4b91a8e68, sourceId := "capi_0f4481f4b91a8e68", context := context, owner := owner, lifetime := lifetime)
         ---
         mongoc_usleep_func_t:
             @C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_usleep_func_t: target
@@ -713,7 +713,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_usleep_func_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_ceee640822c8a506; sourceId := "capi_ceee640822c8a506"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\mongoc_usleep_func_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_ceee640822c8a506, sourceId := "capi_ceee640822c8a506", context := context, owner := owner, lifetime := lifetime)
         ---
         pbkdf:
             @C99Signatures_databases_mongo_c_driver\Callbacks\pbkdf: target
@@ -724,7 +724,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\pbkdf; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_03b6a6c80c3bb35c; sourceId := "capi_03b6a6c80c3bb35c"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\pbkdf, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_03b6a6c80c3bb35c, sourceId := "capi_03b6a6c80c3bb35c", context := context, owner := owner, lifetime := lifetime)
         ---
         poll:
             @C99Signatures_databases_mongo_c_driver\Callbacks\poll: target
@@ -735,7 +735,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\poll; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_a38d2f96b9de0686; sourceId := "capi_a38d2f96b9de0686"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\poll, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_a38d2f96b9de0686, sourceId := "capi_a38d2f96b9de0686", context := context, owner := owner, lifetime := lifetime)
         ---
         readv:
             @C99Signatures_databases_mongo_c_driver\Callbacks\readv: target
@@ -746,7 +746,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\readv; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_8b8b4a8a87e06b3f; sourceId := "capi_8b8b4a8a87e06b3f"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\readv, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_8b8b4a8a87e06b3f, sourceId := "capi_8b8b4a8a87e06b3f", context := context, owner := owner, lifetime := lifetime)
         ---
         realloc:
             @C99Signatures_databases_mongo_c_driver\Callbacks\realloc: target
@@ -757,7 +757,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\realloc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_f830bc3c41198ce0; sourceId := "capi_f830bc3c41198ce0"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\realloc, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_f830bc3c41198ce0, sourceId := "capi_f830bc3c41198ce0", context := context, owner := owner, lifetime := lifetime)
         ---
         setsockopt:
             @C99Signatures_databases_mongo_c_driver\Callbacks\setsockopt: target
@@ -768,7 +768,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\setsockopt; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_322468c688068350; sourceId := "capi_322468c688068350"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\setsockopt, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_322468c688068350, sourceId := "capi_322468c688068350", context := context, owner := owner, lifetime := lifetime)
         ---
         should_retry:
             @C99Signatures_databases_mongo_c_driver\Callbacks\should_retry: target
@@ -779,7 +779,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\should_retry; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_1f32c04ece391cbb; sourceId := "capi_1f32c04ece391cbb"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\should_retry, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_1f32c04ece391cbb, sourceId := "capi_1f32c04ece391cbb", context := context, owner := owner, lifetime := lifetime)
         ---
         timed_out:
             @C99Signatures_databases_mongo_c_driver\Callbacks\timed_out: target
@@ -790,7 +790,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\timed_out; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_b0472d2eb857c309; sourceId := "capi_b0472d2eb857c309"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\timed_out, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_b0472d2eb857c309, sourceId := "capi_b0472d2eb857c309", context := context, owner := owner, lifetime := lifetime)
         ---
         utf8proc_custom_func:
             @C99Signatures_databases_mongo_c_driver\Callbacks\utf8proc_custom_func: target
@@ -801,7 +801,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\utf8proc_custom_func; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_ed0fef746638b852; sourceId := "capi_ed0fef746638b852"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\utf8proc_custom_func, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_ed0fef746638b852, sourceId := "capi_ed0fef746638b852", context := context, owner := owner, lifetime := lifetime)
         ---
         visit_after:
             @C99Signatures_databases_mongo_c_driver\Callbacks\visit_after: target
@@ -812,7 +812,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_after; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_707610d804fc0bf9; sourceId := "capi_707610d804fc0bf9"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_after, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_707610d804fc0bf9, sourceId := "capi_707610d804fc0bf9", context := context, owner := owner, lifetime := lifetime)
         ---
         visit_array:
             @C99Signatures_databases_mongo_c_driver\Callbacks\visit_array: target
@@ -823,7 +823,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_array; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_245576065f260ac6; sourceId := "capi_245576065f260ac6"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_array, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_245576065f260ac6, sourceId := "capi_245576065f260ac6", context := context, owner := owner, lifetime := lifetime)
         ---
         visit_before:
             @C99Signatures_databases_mongo_c_driver\Callbacks\visit_before: target
@@ -834,7 +834,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_before; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_83f0a42245e2d3e7; sourceId := "capi_83f0a42245e2d3e7"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_before, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_83f0a42245e2d3e7, sourceId := "capi_83f0a42245e2d3e7", context := context, owner := owner, lifetime := lifetime)
         ---
         visit_binary:
             @C99Signatures_databases_mongo_c_driver\Callbacks\visit_binary: target
@@ -845,7 +845,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_binary; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_12c2d7416d9a22bf; sourceId := "capi_12c2d7416d9a22bf"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_binary, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_12c2d7416d9a22bf, sourceId := "capi_12c2d7416d9a22bf", context := context, owner := owner, lifetime := lifetime)
         ---
         visit_bool:
             @C99Signatures_databases_mongo_c_driver\Callbacks\visit_bool: target
@@ -856,7 +856,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_bool; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_6e2598830724aa3b; sourceId := "capi_6e2598830724aa3b"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_bool, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_6e2598830724aa3b, sourceId := "capi_6e2598830724aa3b", context := context, owner := owner, lifetime := lifetime)
         ---
         visit_code:
             @C99Signatures_databases_mongo_c_driver\Callbacks\visit_code: target
@@ -867,7 +867,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_code; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_f1b68308829dbf76; sourceId := "capi_f1b68308829dbf76"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_code, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_f1b68308829dbf76, sourceId := "capi_f1b68308829dbf76", context := context, owner := owner, lifetime := lifetime)
         ---
         visit_codewscope:
             @C99Signatures_databases_mongo_c_driver\Callbacks\visit_codewscope: target
@@ -878,7 +878,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_codewscope; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_117c70958bddc699; sourceId := "capi_117c70958bddc699"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_codewscope, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_117c70958bddc699, sourceId := "capi_117c70958bddc699", context := context, owner := owner, lifetime := lifetime)
         ---
         visit_corrupt:
             @C99Signatures_databases_mongo_c_driver\Callbacks\visit_corrupt: target
@@ -889,7 +889,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_corrupt; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_3caf70934d546902; sourceId := "capi_3caf70934d546902"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_corrupt, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_3caf70934d546902, sourceId := "capi_3caf70934d546902", context := context, owner := owner, lifetime := lifetime)
         ---
         visit_date_time:
             @C99Signatures_databases_mongo_c_driver\Callbacks\visit_date_time: target
@@ -900,7 +900,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_date_time; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_ed26b99c8ab6d114; sourceId := "capi_ed26b99c8ab6d114"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_date_time, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_ed26b99c8ab6d114, sourceId := "capi_ed26b99c8ab6d114", context := context, owner := owner, lifetime := lifetime)
         ---
         visit_dbpointer:
             @C99Signatures_databases_mongo_c_driver\Callbacks\visit_dbpointer: target
@@ -911,7 +911,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_dbpointer; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_0c185236c0015d09; sourceId := "capi_0c185236c0015d09"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_dbpointer, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_0c185236c0015d09, sourceId := "capi_0c185236c0015d09", context := context, owner := owner, lifetime := lifetime)
         ---
         visit_decimal128:
             @C99Signatures_databases_mongo_c_driver\Callbacks\visit_decimal128: target
@@ -922,7 +922,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_decimal128; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_af8d17b064432d9c; sourceId := "capi_af8d17b064432d9c"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_decimal128, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_af8d17b064432d9c, sourceId := "capi_af8d17b064432d9c", context := context, owner := owner, lifetime := lifetime)
         ---
         visit_document:
             @C99Signatures_databases_mongo_c_driver\Callbacks\visit_document: target
@@ -933,7 +933,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_document; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_4c256a9905168970; sourceId := "capi_4c256a9905168970"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_document, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_4c256a9905168970, sourceId := "capi_4c256a9905168970", context := context, owner := owner, lifetime := lifetime)
         ---
         visit_double:
             @C99Signatures_databases_mongo_c_driver\Callbacks\visit_double: target
@@ -944,7 +944,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_double; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_acc183c466596b18; sourceId := "capi_acc183c466596b18"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_double, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_acc183c466596b18, sourceId := "capi_acc183c466596b18", context := context, owner := owner, lifetime := lifetime)
         ---
         visit_int32:
             @C99Signatures_databases_mongo_c_driver\Callbacks\visit_int32: target
@@ -955,7 +955,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_int32; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_82b07810e785da09; sourceId := "capi_82b07810e785da09"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_int32, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_82b07810e785da09, sourceId := "capi_82b07810e785da09", context := context, owner := owner, lifetime := lifetime)
         ---
         visit_int64:
             @C99Signatures_databases_mongo_c_driver\Callbacks\visit_int64: target
@@ -966,7 +966,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_int64; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_c67e9b0e9bdddbbd; sourceId := "capi_c67e9b0e9bdddbbd"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_int64, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_c67e9b0e9bdddbbd, sourceId := "capi_c67e9b0e9bdddbbd", context := context, owner := owner, lifetime := lifetime)
         ---
         visit_maxkey:
             @C99Signatures_databases_mongo_c_driver\Callbacks\visit_maxkey: target
@@ -977,7 +977,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_maxkey; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_25b979c36a0092d5; sourceId := "capi_25b979c36a0092d5"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_maxkey, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_25b979c36a0092d5, sourceId := "capi_25b979c36a0092d5", context := context, owner := owner, lifetime := lifetime)
         ---
         visit_minkey:
             @C99Signatures_databases_mongo_c_driver\Callbacks\visit_minkey: target
@@ -988,7 +988,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_minkey; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_eef6a2f3bd92c9c8; sourceId := "capi_eef6a2f3bd92c9c8"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_minkey, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_eef6a2f3bd92c9c8, sourceId := "capi_eef6a2f3bd92c9c8", context := context, owner := owner, lifetime := lifetime)
         ---
         visit_null:
             @C99Signatures_databases_mongo_c_driver\Callbacks\visit_null: target
@@ -999,7 +999,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_null; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_3ddecad4f7ddbc67; sourceId := "capi_3ddecad4f7ddbc67"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_null, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_3ddecad4f7ddbc67, sourceId := "capi_3ddecad4f7ddbc67", context := context, owner := owner, lifetime := lifetime)
         ---
         visit_oid:
             @C99Signatures_databases_mongo_c_driver\Callbacks\visit_oid: target
@@ -1010,7 +1010,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_oid; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_e7e2a411f73a70ea; sourceId := "capi_e7e2a411f73a70ea"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_oid, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_e7e2a411f73a70ea, sourceId := "capi_e7e2a411f73a70ea", context := context, owner := owner, lifetime := lifetime)
         ---
         visit_regex:
             @C99Signatures_databases_mongo_c_driver\Callbacks\visit_regex: target
@@ -1021,7 +1021,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_regex; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_39255efd11493ef6; sourceId := "capi_39255efd11493ef6"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_regex, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_39255efd11493ef6, sourceId := "capi_39255efd11493ef6", context := context, owner := owner, lifetime := lifetime)
         ---
         visit_symbol:
             @C99Signatures_databases_mongo_c_driver\Callbacks\visit_symbol: target
@@ -1032,7 +1032,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_symbol; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_3e67061fa005a0d7; sourceId := "capi_3e67061fa005a0d7"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_symbol, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_3e67061fa005a0d7, sourceId := "capi_3e67061fa005a0d7", context := context, owner := owner, lifetime := lifetime)
         ---
         visit_timestamp:
             @C99Signatures_databases_mongo_c_driver\Callbacks\visit_timestamp: target
@@ -1043,7 +1043,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_timestamp; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_3db132eca7e081e4; sourceId := "capi_3db132eca7e081e4"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_timestamp, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_3db132eca7e081e4, sourceId := "capi_3db132eca7e081e4", context := context, owner := owner, lifetime := lifetime)
         ---
         visit_undefined:
             @C99Signatures_databases_mongo_c_driver\Callbacks\visit_undefined: target
@@ -1054,7 +1054,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_undefined; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_5a67560a2fcc80ac; sourceId := "capi_5a67560a2fcc80ac"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_undefined, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_5a67560a2fcc80ac, sourceId := "capi_5a67560a2fcc80ac", context := context, owner := owner, lifetime := lifetime)
         ---
         visit_unsupported_type:
             @C99Signatures_databases_mongo_c_driver\Callbacks\visit_unsupported_type: target
@@ -1065,7 +1065,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_unsupported_type; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_e7e7c9285cebe99b; sourceId := "capi_e7e7c9285cebe99b"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_unsupported_type, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_e7e7c9285cebe99b, sourceId := "capi_e7e7c9285cebe99b", context := context, owner := owner, lifetime := lifetime)
         ---
         visit_utf8:
             @C99Signatures_databases_mongo_c_driver\Callbacks\visit_utf8: target
@@ -1076,7 +1076,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_utf8; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_0da77da08682c123; sourceId := "capi_0da77da08682c123"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\visit_utf8, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_0da77da08682c123, sourceId := "capi_0da77da08682c123", context := context, owner := owner, lifetime := lifetime)
         ---
         writev:
             @C99Signatures_databases_mongo_c_driver\Callbacks\writev: target
@@ -1087,7 +1087,7 @@ C99CallbackAdapters_databases_mongo_c_driver:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\writev; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_aff50ee32ebaa3ef; sourceId := "capi_aff50ee32ebaa3ef"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_databases_mongo_c_driver\Callbacks\writev, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_databases_mongo_c_driver\capi_aff50ee32ebaa3ef, sourceId := "capi_aff50ee32ebaa3ef", context := context, owner := owner, lifetime := lifetime)
 
 C99CallbackBuilderSignatures_databases_mongo_c_driver:
     Callbacks:

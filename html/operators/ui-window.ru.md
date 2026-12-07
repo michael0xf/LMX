@@ -43,10 +43,10 @@
 
   **Результат:** Созданное окно или NULL при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_CreatePopupWindow`](../../docs/core_catalog/bindings/ui.lm2#L12904):**
 
   ```lm2
-  ui\window\sdl\CreatePopupWindow(parent := input_parent; offset_x := input_offset_x; offset_y := input_offset_y; w := input_w; h := input_h; flags := input_flags)
+  ui\window\sdl\CreatePopupWindow(input_parent input_offset_x input_offset_y input_w input_h input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -61,10 +61,10 @@
 
   **Результат:** Созданное окно или NULL при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_CreateWindow`](../../docs/core_catalog/bindings/ui.lm2#L12520):**
 
   ```lm2
-  ui\window\sdl\CreateWindow(title := input_title; w := input_w; h := input_h; flags := input_flags)
+  ui\window\sdl\CreateWindow(input_title input_w input_h input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -79,10 +79,10 @@
 
   **Результат:** Созданное окно или NULL при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_CreateWindowWithProperties`](../../docs/core_catalog/bindings/ui.lm2#L12290):**
 
   ```lm2
-  ui\window\sdl\CreateWindowWithProperties(props := input_props)
+  ui\window\sdl\CreateWindowWithProperties(input_props)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -97,10 +97,10 @@
 
   **Результат:** context OpenGL, связанный с `window` или NULL, в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GL_CreateContext`](../../docs/core_catalog/bindings/ui.lm2#L13257):**
 
   ```lm2
-  ui\window\sdl\GL_CreateContext(window := input_window)
+  ui\window\sdl\GL_CreateContext(input_window)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -122,10 +122,10 @@
 
   Уничтожить окно.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_DestroyWindow`](../../docs/core_catalog/bindings/ui.lm2#L13496):**
 
   ```lm2
-  ui\window\sdl\DestroyWindow(window := input_window)
+  ui\window\sdl\DestroyWindow(input_window)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -140,10 +140,10 @@
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_DestroyWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L13325):**
 
   ```lm2
-  ui\window\sdl\DestroyWindowSurface(window := input_window)
+  ui\window\sdl\DestroyWindowSurface(input_window)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -158,10 +158,10 @@
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GL_DestroyContext`](../../docs/core_catalog/bindings/ui.lm2#L12278):**
 
   ```lm2
-  ui\window\sdl\GL_DestroyContext(context := input_context)
+  ui\window\sdl\GL_DestroyContext(input_context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -176,10 +176,10 @@
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetClosestFullscreenDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L12418):**
 
   ```lm2
-  ui\window\sdl\GetClosestFullscreenDisplayMode(displayID := input_displayID; w := input_w; h := input_h; refresh_rate := input_refresh_rate; include_high_density_modes := input_include_high_density_modes; closest := input_closest)
+  ui\window\sdl\GetClosestFullscreenDisplayMode(input_displayID input_w input_h input_refresh_rate input_include_high_density_modes input_closest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -200,7 +200,7 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** окно, если ввод захвачен, или NULL в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGrabbedWindow`](../../docs/core_catalog/bindings/ui.lm2#L13183):**
 
   ```lm2
   ui\window\sdl\GetGrabbedWindow()
@@ -218,10 +218,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** true, если клавиатура схвачена, и false в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetWindowKeyboardGrab`](../../docs/core_catalog/bindings/ui.lm2#L13339):**
 
   ```lm2
-  ui\window\sdl\GetWindowKeyboardGrab(window := input_window)
+  ui\window\sdl\GetWindowKeyboardGrab(input_window)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -236,10 +236,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** true, если мышь схвачена, и false в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetWindowMouseGrab`](../../docs/core_catalog/bindings/ui.lm2#L13346):**
 
   ```lm2
-  ui\window\sdl\GetWindowMouseGrab(window := input_window)
+  ui\window\sdl\GetWindowMouseGrab(input_window)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -254,10 +254,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** родительский элемент окна в случае успеха или NULL, если у окна нет родительского элемента.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetWindowParent`](../../docs/core_catalog/bindings/ui.lm2#L13209):**
 
   ```lm2
-  ui\window\sdl\GetWindowParent(window := input_window)
+  ui\window\sdl\GetWindowParent(input_window)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -281,10 +281,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_HideWindow`](../../docs/core_catalog/bindings/ui.lm2#L13353):**
 
   ```lm2
-  ui\window\sdl\HideWindow(window := input_window)
+  ui\window\sdl\HideWindow(input_window)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -299,10 +299,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_MaximizeWindow`](../../docs/core_catalog/bindings/ui.lm2#L13360):**
 
   ```lm2
-  ui\window\sdl\MaximizeWindow(window := input_window)
+  ui\window\sdl\MaximizeWindow(input_window)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -317,10 +317,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_MinimizeWindow`](../../docs/core_catalog/bindings/ui.lm2#L13367):**
 
   ```lm2
-  ui\window\sdl\MinimizeWindow(window := input_window)
+  ui\window\sdl\MinimizeWindow(input_window)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -335,10 +335,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_RaiseWindow`](../../docs/core_catalog/bindings/ui.lm2#L13374):**
 
   ```lm2
-  ui\window\sdl\RaiseWindow(window := input_window)
+  ui\window\sdl\RaiseWindow(input_window)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -353,10 +353,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_RestoreWindow`](../../docs/core_catalog/bindings/ui.lm2#L13381):**
 
   ```lm2
-  ui\window\sdl\RestoreWindow(window := input_window)
+  ui\window\sdl\RestoreWindow(input_window)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -371,10 +371,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_ShowWindow`](../../docs/core_catalog/bindings/ui.lm2#L13388):**
 
   ```lm2
-  ui\window\sdl\ShowWindow(window := input_window)
+  ui\window\sdl\ShowWindow(input_window)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -389,10 +389,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_ShowWindowSystemMenu`](../../docs/core_catalog/bindings/ui.lm2#L12881):**
 
   ```lm2
-  ui\window\sdl\ShowWindowSystemMenu(window := input_window; x := input_x; y := input_y)
+  ui\window\sdl\ShowWindowSystemMenu(input_window input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -417,10 +417,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetWindowFocusable`](../../docs/core_catalog/bindings/ui.lm2#L12618):**
 
   ```lm2
-  ui\window\sdl\SetWindowFocusable(window := input_window; focusable := input_focusable)
+  ui\window\sdl\SetWindowFocusable(input_window input_focusable)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -435,10 +435,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetWindowKeyboardGrab`](../../docs/core_catalog/bindings/ui.lm2#L12644):**
 
   ```lm2
-  ui\window\sdl\SetWindowKeyboardGrab(window := input_window; grabbed := input_grabbed)
+  ui\window\sdl\SetWindowKeyboardGrab(input_window input_grabbed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -453,10 +453,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetWindowModal`](../../docs/core_catalog/bindings/ui.lm2#L12665):**
 
   ```lm2
-  ui\window\sdl\SetWindowModal(window := input_window; modal := input_modal)
+  ui\window\sdl\SetWindowModal(input_window input_modal)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -471,10 +471,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetWindowMouseGrab`](../../docs/core_catalog/bindings/ui.lm2#L12652):**
 
   ```lm2
-  ui\window\sdl\SetWindowMouseGrab(window := input_window; grabbed := input_grabbed)
+  ui\window\sdl\SetWindowMouseGrab(input_window input_grabbed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -489,10 +489,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetWindowParent`](../../docs/core_catalog/bindings/ui.lm2#L13222):**
 
   ```lm2
-  ui\window\sdl\SetWindowParent(window := input_window; parent := input_parent)
+  ui\window\sdl\SetWindowParent(input_window input_parent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -525,7 +525,7 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** текущий активный дисплей EGL или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_EGL_GetCurrentDisplay`](../../docs/core_catalog/bindings/ui.lm2#L13101):**
 
   ```lm2
   ui\window\sdl\EGL_GetCurrentDisplay()
@@ -543,10 +543,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** pointer на режим отображения рабочего стола или NULL при сбое; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetCurrentDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L12237):**
 
   ```lm2
-  ui\window\sdl\GetCurrentDisplayMode(displayID := input_displayID)
+  ui\window\sdl\GetCurrentDisplayMode(input_displayID)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -561,10 +561,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** значение перечисления SDL_DisplayOrientation для отображения или `SDL_ORIENTATION_UNKNOWN`, если оно недоступно.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetCurrentDisplayOrientation`](../../docs/core_catalog/bindings/ui.lm2#L12207):**
 
   ```lm2
-  ui\window\sdl\GetCurrentDisplayOrientation(displayID := input_displayID)
+  ui\window\sdl\GetCurrentDisplayOrientation(input_displayID)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -579,10 +579,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** pointer на режим отображения рабочего стола или NULL при сбое; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetDesktopDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L12244):**
 
   ```lm2
-  ui\window\sdl\GetDesktopDisplayMode(displayID := input_displayID)
+  ui\window\sdl\GetDesktopDisplayMode(input_displayID)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -597,10 +597,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetDisplayBounds`](../../docs/core_catalog/bindings/ui.lm2#L12432):**
 
   ```lm2
-  ui\window\sdl\GetDisplayBounds(displayID := input_displayID; rect := input_rect)
+  ui\window\sdl\GetDisplayBounds(input_displayID input_rect)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -615,10 +615,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** масштаб содержимого дисплея или 0.0f в случае неисправности; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetDisplayContentScale`](../../docs/core_catalog/bindings/ui.lm2#L12266):**
 
   ```lm2
-  ui\window\sdl\GetDisplayContentScale(displayID := input_displayID)
+  ui\window\sdl\GetDisplayContentScale(input_displayID)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -633,10 +633,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** instance ID отображения, содержащего точку, или 0 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetDisplayForPoint`](../../docs/core_catalog/bindings/ui.lm2#L12315):**
 
   ```lm2
-  ui\window\sdl\GetDisplayForPoint(point := input_point)
+  ui\window\sdl\GetDisplayForPoint(input_point)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -651,10 +651,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** instance ID отображения, полностью содержащий прямоугольник или ближайший к центру прямоугольника в случае успеха или 0 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetDisplayForRect`](../../docs/core_catalog/bindings/ui.lm2#L12328):**
 
   ```lm2
-  ui\window\sdl\GetDisplayForRect(rect := input_rect)
+  ui\window\sdl\GetDisplayForRect(input_rect)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -669,10 +669,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** instance ID дисплея, содержащий центр окна в случае успеха или 0 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetDisplayForWindow`](../../docs/core_catalog/bindings/ui.lm2#L13234):**
 
   ```lm2
-  ui\window\sdl\GetDisplayForWindow(window := input_window)
+  ui\window\sdl\GetDisplayForWindow(input_window)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -687,10 +687,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** имя дисплея или NULL в случае неисправности; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetDisplayName`](../../docs/core_catalog/bindings/ui.lm2#L12255):**
 
   ```lm2
-  ui\window\sdl\GetDisplayName(displayID := input_displayID)
+  ui\window\sdl\GetDisplayName(input_displayID)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -705,10 +705,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** допустимое свойство ID в случае успеха или 0 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetDisplayProperties`](../../docs/core_catalog/bindings/ui.lm2#L12226):**
 
   ```lm2
-  ui\window\sdl\GetDisplayProperties(displayID := input_displayID)
+  ui\window\sdl\GetDisplayProperties(input_displayID)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -723,10 +723,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetDisplayUsableBounds`](../../docs/core_catalog/bindings/ui.lm2#L12440):**
 
   ```lm2
-  ui\window\sdl\GetDisplayUsableBounds(displayID := input_displayID; rect := input_rect)
+  ui\window\sdl\GetDisplayUsableBounds(input_displayID input_rect)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -741,10 +741,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** array display instance IDs, завершающийся 0, либо NULL при ошибке; подробности даёт SDL_GetError(). Когда array больше не нужен, его следует освободить вызовом SDL_free().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetDisplays`](../../docs/core_catalog/bindings/ui.lm2#L13509):**
 
   ```lm2
-  ui\window\sdl\GetDisplays(count := input_count)
+  ui\window\sdl\GetDisplays(input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -759,10 +759,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** завершенный array pointer режима отображения NULL или NULL в случае сбоя; вызовите SDL_GetError() для получения дополнительной информации. Это единственное выделение, которое следует освободить с помощью SDL_free(), когда оно больше не нужно.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetFullscreenDisplayModes`](../../docs/core_catalog/bindings/ui.lm2#L12455):**
 
   ```lm2
-  ui\window\sdl\GetFullscreenDisplayModes(displayID := input_displayID; count := input_count)
+  ui\window\sdl\GetFullscreenDisplayModes(input_displayID input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -777,10 +777,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** значение перечисления SDL_DisplayOrientation для отображения или `SDL_ORIENTATION_UNKNOWN`, если оно недоступно.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetNaturalDisplayOrientation`](../../docs/core_catalog/bindings/ui.lm2#L12215):**
 
   ```lm2
-  ui\window\sdl\GetNaturalDisplayOrientation(displayID := input_displayID)
+  ui\window\sdl\GetNaturalDisplayOrientation(input_displayID)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -795,7 +795,7 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** instance ID основного дисплея в случае успеха или 0 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetPrimaryDisplay`](../../docs/core_catalog/bindings/ui.lm2#L13081):**
 
   ```lm2
   ui\window\sdl\GetPrimaryDisplay()
@@ -813,10 +813,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetWindowAspectRatio`](../../docs/core_catalog/bindings/ui.lm2#L12961):**
 
   ```lm2
-  ui\window\sdl\GetWindowAspectRatio(window := input_window; min_aspect := input_min_aspect; max_aspect := input_max_aspect)
+  ui\window\sdl\GetWindowAspectRatio(input_window input_min_aspect input_max_aspect)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -831,10 +831,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetWindowBordersSize`](../../docs/core_catalog/bindings/ui.lm2#L13054):**
 
   ```lm2
-  ui\window\sdl\GetWindowBordersSize(window := input_window; top := input_top; left := input_left; bottom := input_bottom; right := input_right)
+  ui\window\sdl\GetWindowBordersSize(input_window input_top input_left input_bottom input_right)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -849,10 +849,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** масштаб дисплея или 0.0f в случае неисправности; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetWindowDisplayScale`](../../docs/core_catalog/bindings/ui.lm2#L13453):**
 
   ```lm2
-  ui\window\sdl\GetWindowDisplayScale(window := input_window)
+  ui\window\sdl\GetWindowDisplayScale(input_window)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -867,10 +867,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** pointer на эксклюзивный полноэкранный режим для использования или NULL для полноэкранного режима рабочего стола без полей.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetWindowFullscreenMode`](../../docs/core_catalog/bindings/ui.lm2#L13420):**
 
   ```lm2
-  ui\window\sdl\GetWindowFullscreenMode(window := input_window)
+  ui\window\sdl\GetWindowFullscreenMode(input_window)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -885,10 +885,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetWindowMaximumSize`](../../docs/core_catalog/bindings/ui.lm2#L12992):**
 
   ```lm2
-  ui\window\sdl\GetWindowMaximumSize(window := input_window; w := input_w; h := input_h)
+  ui\window\sdl\GetWindowMaximumSize(input_window input_w input_h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -903,10 +903,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetWindowMinimumSize`](../../docs/core_catalog/bindings/ui.lm2#L13001):**
 
   ```lm2
-  ui\window\sdl\GetWindowMinimumSize(window := input_window; w := input_w; h := input_h)
+  ui\window\sdl\GetWindowMinimumSize(input_window input_w input_h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -921,10 +921,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** плотность пикселей или 0.0f в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetWindowPixelDensity`](../../docs/core_catalog/bindings/ui.lm2#L13468):**
 
   ```lm2
-  ui\window\sdl\GetWindowPixelDensity(window := input_window)
+  ui\window\sdl\GetWindowPixelDensity(input_window)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -939,10 +939,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** format пикселей окна в случае успеха или SDL_PIXELFORMAT_UNKNOWN в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetWindowPixelFormat`](../../docs/core_catalog/bindings/ui.lm2#L13269):**
 
   ```lm2
-  ui\window\sdl\GetWindowPixelFormat(window := input_window)
+  ui\window\sdl\GetWindowPixelFormat(input_window)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -957,10 +957,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetWindowPosition`](../../docs/core_catalog/bindings/ui.lm2#L13034):**
 
   ```lm2
-  ui\window\sdl\GetWindowPosition(window := input_window; x := input_x; y := input_y)
+  ui\window\sdl\GetWindowPosition(input_window input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -975,10 +975,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetWindowSize`](../../docs/core_catalog/bindings/ui.lm2#L13010):**
 
   ```lm2
-  ui\window\sdl\GetWindowSize(window := input_window; w := input_w; h := input_h)
+  ui\window\sdl\GetWindowSize(input_window input_w input_h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -993,10 +993,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetWindowSizeInPixels`](../../docs/core_catalog/bindings/ui.lm2#L13019):**
 
   ```lm2
-  ui\window\sdl\GetWindowSizeInPixels(window := input_window; w := input_w; h := input_h)
+  ui\window\sdl\GetWindowSizeInPixels(input_window input_w input_h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1022,10 +1022,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetWindowAspectRatio`](../../docs/core_catalog/bindings/ui.lm2#L12797):**
 
   ```lm2
-  ui\window\sdl\SetWindowAspectRatio(window := input_window; min_aspect := input_min_aspect; max_aspect := input_max_aspect)
+  ui\window\sdl\SetWindowAspectRatio(input_window input_min_aspect input_max_aspect)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1040,10 +1040,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetWindowBordered`](../../docs/core_catalog/bindings/ui.lm2#L12592):**
 
   ```lm2
-  ui\window\sdl\SetWindowBordered(window := input_window; bordered := input_bordered)
+  ui\window\sdl\SetWindowBordered(input_window input_bordered)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1058,10 +1058,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetWindowFullscreen`](../../docs/core_catalog/bindings/ui.lm2#L12631):**
 
   ```lm2
-  ui\window\sdl\SetWindowFullscreen(window := input_window; fullscreen := input_fullscreen)
+  ui\window\sdl\SetWindowFullscreen(input_window input_fullscreen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1076,10 +1076,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetWindowFullscreenMode`](../../docs/core_catalog/bindings/ui.lm2#L12707):**
 
   ```lm2
-  ui\window\sdl\SetWindowFullscreenMode(window := input_window; mode := input_mode)
+  ui\window\sdl\SetWindowFullscreenMode(input_window input_mode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1094,10 +1094,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetWindowMaximumSize`](../../docs/core_catalog/bindings/ui.lm2#L12827):**
 
   ```lm2
-  ui\window\sdl\SetWindowMaximumSize(window := input_window; max_w := input_max_w; max_h := input_max_h)
+  ui\window\sdl\SetWindowMaximumSize(input_window input_max_w input_max_h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1112,10 +1112,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetWindowMinimumSize`](../../docs/core_catalog/bindings/ui.lm2#L12842):**
 
   ```lm2
-  ui\window\sdl\SetWindowMinimumSize(window := input_window; min_w := input_min_w; min_h := input_min_h)
+  ui\window\sdl\SetWindowMinimumSize(input_window input_min_w input_min_h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1130,10 +1130,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetWindowPosition`](../../docs/core_catalog/bindings/ui.lm2#L12872):**
 
   ```lm2
-  ui\window\sdl\SetWindowPosition(window := input_window; x := input_x; y := input_y)
+  ui\window\sdl\SetWindowPosition(input_window input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1148,10 +1148,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetWindowResizable`](../../docs/core_catalog/bindings/ui.lm2#L12691):**
 
   ```lm2
-  ui\window\sdl\SetWindowResizable(window := input_window; resizable := input_resizable)
+  ui\window\sdl\SetWindowResizable(input_window input_resizable)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1166,10 +1166,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetWindowSize`](../../docs/core_catalog/bindings/ui.lm2#L12857):**
 
   ```lm2
-  ui\window\sdl\SetWindowSize(window := input_window; w := input_w; h := input_h)
+  ui\window\sdl\SetWindowSize(input_window input_w input_h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1198,10 +1198,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** pointer EGLSurface, связанный с окном, или NULL в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_EGL_GetWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L13245):**
 
   ```lm2
-  ui\window\sdl\EGL_GetWindowSurface(window := input_window)
+  ui\window\sdl\EGL_GetWindowSurface(input_window)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1216,7 +1216,7 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** текущая системная тема: светлая, темная или неизвестная.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetSystemTheme`](../../docs/core_catalog/bindings/ui.lm2#L13121):**
 
   ```lm2
   ui\window\sdl\GetSystemTheme()
@@ -1234,10 +1234,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** mask SDL_WindowFlags, связанная с `window`.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetWindowFlags`](../../docs/core_catalog/bindings/ui.lm2#L13303):**
 
   ```lm2
-  ui\window\sdl\GetWindowFlags(window := input_window)
+  ui\window\sdl\GetWindowFlags(input_window)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1252,10 +1252,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** непрозрачность (0.0f — прозрачный, 1.0f — непрозрачный) или -1.0f в случае сбоя; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetWindowOpacity`](../../docs/core_catalog/bindings/ui.lm2#L13461):**
 
   ```lm2
-  ui\window\sdl\GetWindowOpacity(window := input_window)
+  ui\window\sdl\GetWindowOpacity(input_window)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1270,10 +1270,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** состояние прогресса или `SDL_PROGRESS_STATE_INVALID` в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetWindowProgressState`](../../docs/core_catalog/bindings/ui.lm2#L13281):**
 
   ```lm2
-  ui\window\sdl\GetWindowProgressState(window := input_window)
+  ui\window\sdl\GetWindowProgressState(input_window)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1288,10 +1288,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** значение прогресса в диапазоне [0.0f - 1.0f], или -1.0f в случае сбоя; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetWindowProgressValue`](../../docs/core_catalog/bindings/ui.lm2#L13476):**
 
   ```lm2
-  ui\window\sdl\GetWindowProgressValue(window := input_window)
+  ui\window\sdl\GetWindowProgressValue(input_window)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1306,10 +1306,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** допустимое свойство ID в случае успеха или 0 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetWindowProperties`](../../docs/core_catalog/bindings/ui.lm2#L13292):**
 
   ```lm2
-  ui\window\sdl\GetWindowProperties(window := input_window)
+  ui\window\sdl\GetWindowProperties(input_window)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1324,10 +1324,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** поверхность, связанная с окном, или NULL в случае неисправности; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L13487):**
 
   ```lm2
-  ui\window\sdl\GetWindowSurface(window := input_window)
+  ui\window\sdl\GetWindowSurface(input_window)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1342,10 +1342,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetWindowSurfaceVSync`](../../docs/core_catalog/bindings/ui.lm2#L12976):**
 
   ```lm2
-  ui\window\sdl\GetWindowSurfaceVSync(window := input_window; vsync := input_vsync)
+  ui\window\sdl\GetWindowSurfaceVSync(input_window input_vsync)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1360,10 +1360,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** заголовок окна в format UTF-8  или "", если заголовка нет.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetWindowTitle`](../../docs/core_catalog/bindings/ui.lm2#L13442):**
 
   ```lm2
-  ui\window\sdl\GetWindowTitle(window := input_window)
+  ui\window\sdl\GetWindowTitle(input_window)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1389,10 +1389,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetWindowIcon`](../../docs/core_catalog/bindings/ui.lm2#L12932):**
 
   ```lm2
-  ui\window\sdl\SetWindowIcon(window := input_window; icon := input_icon)
+  ui\window\sdl\SetWindowIcon(input_window input_icon)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1407,10 +1407,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetWindowOpacity`](../../docs/core_catalog/bindings/ui.lm2#L12767):**
 
   ```lm2
-  ui\window\sdl\SetWindowOpacity(window := input_window; opacity := input_opacity)
+  ui\window\sdl\SetWindowOpacity(input_window input_opacity)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1425,10 +1425,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetWindowProgressState`](../../docs/core_catalog/bindings/ui.lm2#L12578):**
 
   ```lm2
-  ui\window\sdl\SetWindowProgressState(window := input_window; state := input_state)
+  ui\window\sdl\SetWindowProgressState(input_window input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1443,10 +1443,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetWindowProgressValue`](../../docs/core_catalog/bindings/ui.lm2#L12781):**
 
   ```lm2
-  ui\window\sdl\SetWindowProgressValue(window := input_window; value := input_value)
+  ui\window\sdl\SetWindowProgressValue(input_window input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1461,10 +1461,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetWindowShape`](../../docs/core_catalog/bindings/ui.lm2#L12945):**
 
   ```lm2
-  ui\window\sdl\SetWindowShape(window := input_window; shape := input_shape)
+  ui\window\sdl\SetWindowShape(input_window input_shape)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1479,10 +1479,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetWindowSurfaceVSync`](../../docs/core_catalog/bindings/ui.lm2#L12811):**
 
   ```lm2
-  ui\window\sdl\SetWindowSurfaceVSync(window := input_window; vsync := input_vsync)
+  ui\window\sdl\SetWindowSurfaceVSync(input_window input_vsync)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1497,10 +1497,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetWindowTitle`](../../docs/core_catalog/bindings/ui.lm2#L12753):**
 
   ```lm2
-  ui\window\sdl\SetWindowTitle(window := input_window; title := input_title)
+  ui\window\sdl\SetWindowTitle(input_window input_title)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1524,10 +1524,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_UpdateWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L13402):**
 
   ```lm2
-  ui\window\sdl\UpdateWindowSurface(window := input_window)
+  ui\window\sdl\UpdateWindowSurface(input_window)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1542,10 +1542,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_UpdateWindowSurfaceRects`](../../docs/core_catalog/bindings/ui.lm2#L12739):**
 
   ```lm2
-  ui\window\sdl\UpdateWindowSurfaceRects(window := input_window; rects := input_rects; numrects := input_numrects)
+  ui\window\sdl\UpdateWindowSurfaceRects(input_window input_rects input_numrects)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1560,10 +1560,10 @@ Window выбирает окно для запроса захвата клави
 
   **Результат:** true, если с окном связана поверхность, или false в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_WindowHasSurface`](../../docs/core_catalog/bindings/ui.lm2#L13409):**
 
   ```lm2
-  ui\window\sdl\WindowHasSurface(window := input_window)
+  ui\window\sdl\WindowHasSurface(input_window)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1597,7 +1597,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_DisableScreenSaver`](../../docs/core_catalog/bindings/ui.lm2#L13131):**
 
   ```lm2
   ui\window\sdl\DisableScreenSaver()
@@ -1613,10 +1613,10 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   Устанавливает callback для определения пользовательских array EGLAttrib для инициализации EGL.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_EGL_SetAttributeCallbacks`](../../docs/core_catalog/bindings/ui.lm2#L12474):**
 
   ```lm2
-  ui\window\sdl\EGL_SetAttributeCallbacks(platformAttribCallback := input_platformAttribCallback; surfaceAttribCallback := input_surfaceAttribCallback; contextAttribCallback := input_contextAttribCallback; userdata := input_userdata)
+  ui\window\sdl\EGL_SetAttributeCallbacks(input_platformAttribCallback input_surfaceAttribCallback input_contextAttribCallback input_userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1631,7 +1631,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_EnableScreenSaver`](../../docs/core_catalog/bindings/ui.lm2#L13138):**
 
   ```lm2
   ui\window\sdl\EnableScreenSaver()
@@ -1649,10 +1649,10 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GL_SetAttribute`](../../docs/core_catalog/bindings/ui.lm2#L12488):**
 
   ```lm2
-  ui\window\sdl\GL_SetAttribute(attr := input_attr; value := input_value)
+  ui\window\sdl\GL_SetAttribute(input_attr input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1667,10 +1667,10 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GL_SetSwapInterval`](../../docs/core_catalog/bindings/ui.lm2#L12395):**
 
   ```lm2
-  ui\window\sdl\GL_SetSwapInterval(interval := input_interval)
+  ui\window\sdl\GL_SetSwapInterval(input_interval)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1685,7 +1685,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   **Результат:** true, если заставка включена, false, если она отключена.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_ScreenSaverEnabled`](../../docs/core_catalog/bindings/ui.lm2#L13145):**
 
   ```lm2
   ui\window\sdl\ScreenSaverEnabled()
@@ -1703,10 +1703,10 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetWindowAlwaysOnTop`](../../docs/core_catalog/bindings/ui.lm2#L12678):**
 
   ```lm2
-  ui\window\sdl\SetWindowAlwaysOnTop(window := input_window; on_top := input_on_top)
+  ui\window\sdl\SetWindowAlwaysOnTop(input_window input_on_top)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1721,10 +1721,10 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetWindowFillDocument`](../../docs/core_catalog/bindings/ui.lm2#L12605):**
 
   ```lm2
-  ui\window\sdl\SetWindowFillDocument(window := input_window; fill := input_fill)
+  ui\window\sdl\SetWindowFillDocument(input_window input_fill)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1739,10 +1739,10 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetWindowHitTest`](../../docs/core_catalog/bindings/ui.lm2#L12564):**
 
   ```lm2
-  ui\window\sdl\SetWindowHitTest(window := input_window; callback := input_callback; callback_data := input_callback_data)
+  ui\window\sdl\SetWindowHitTest(input_window input_callback input_callback_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1757,10 +1757,10 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetWindowMouseRect`](../../docs/core_catalog/bindings/ui.lm2#L12722):**
 
   ```lm2
-  ui\window\sdl\SetWindowMouseRect(window := input_window; rect := input_rect)
+  ui\window\sdl\SetWindowMouseRect(input_window input_rect)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1786,7 +1786,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   **Результат:** текущая активная конфигурация EGL или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_EGL_GetCurrentConfig`](../../docs/core_catalog/bindings/ui.lm2#L13091):**
 
   ```lm2
   ui\window\sdl\EGL_GetCurrentConfig()
@@ -1804,10 +1804,10 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   **Результат:** pointer на именованную function EGL. Возвращенный pointer должен быть приведен к соответствующей signature function.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_EGL_GetProcAddress`](../../docs/core_catalog/bindings/ui.lm2#L12363):**
 
   ```lm2
-  ui\window\sdl\EGL_GetProcAddress(proc := input_proc)
+  ui\window\sdl\EGL_GetProcAddress(input_proc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1822,10 +1822,10 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GL_GetAttribute`](../../docs/core_catalog/bindings/ui.lm2#L12502):**
 
   ```lm2
-  ui\window\sdl\GL_GetAttribute(attr := input_attr; value := input_value)
+  ui\window\sdl\GL_GetAttribute(input_attr input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1840,7 +1840,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   **Результат:** текущий активный context OpenGL или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GL_GetCurrentContext`](../../docs/core_catalog/bindings/ui.lm2#L13111):**
 
   ```lm2
   ui\window\sdl\GL_GetCurrentContext()
@@ -1858,7 +1858,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   **Результат:** текущее активное окно OpenGL в случае успеха или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GL_GetCurrentWindow`](../../docs/core_catalog/bindings/ui.lm2#L13176):**
 
   ```lm2
   ui\window\sdl\GL_GetCurrentWindow()
@@ -1876,10 +1876,10 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   **Результат:** pointer на именованную function OpenGL. Возвращенный pointer должен быть приведен к соответствующей signature function.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GL_GetProcAddress`](../../docs/core_catalog/bindings/ui.lm2#L12371):**
 
   ```lm2
-  ui\window\sdl\GL_GetProcAddress(proc := input_proc)
+  ui\window\sdl\GL_GetProcAddress(input_proc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1894,10 +1894,10 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GL_GetSwapInterval`](../../docs/core_catalog/bindings/ui.lm2#L13534):**
 
   ```lm2
-  ui\window\sdl\GL_GetSwapInterval(interval := input_interval)
+  ui\window\sdl\GL_GetSwapInterval(input_interval)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1912,7 +1912,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   **Результат:** имя текущего видеодрайвера или NULL, если драйвер не был инициализирован.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetCurrentVideoDriver`](../../docs/core_catalog/bindings/ui.lm2#L13155):**
 
   ```lm2
   ui\window\sdl\GetCurrentVideoDriver()
@@ -1930,7 +1930,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   **Результат:** количество встроенных видеодрайверов.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetNumVideoDrivers`](../../docs/core_catalog/bindings/ui.lm2#L13165):**
 
   ```lm2
   ui\window\sdl\GetNumVideoDrivers()
@@ -1948,10 +1948,10 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   **Результат:** имя видеодрайвера с заданным **index** или NULL, если index выходит за пределы.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetVideoDriver`](../../docs/core_catalog/bindings/ui.lm2#L12383):**
 
   ```lm2
-  ui\window\sdl\GetVideoDriver(index := input_index)
+  ui\window\sdl\GetVideoDriver(input_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1966,10 +1966,10 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   **Результат:** окно, связанное с `id` или NULL, если оно не существует; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetWindowFromID`](../../docs/core_catalog/bindings/ui.lm2#L12302):**
 
   ```lm2
-  ui\window\sdl\GetWindowFromID(id := input_id)
+  ui\window\sdl\GetWindowFromID(input_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1984,10 +1984,10 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   **Результат:** необработанные данные профиля ICC в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации. Его следует освободить с помощью SDL_free(), когда он больше не нужен.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetWindowICCProfile`](../../docs/core_catalog/bindings/ui.lm2#L13069):**
 
   ```lm2
-  ui\window\sdl\GetWindowICCProfile(window := input_window; size := input_size)
+  ui\window\sdl\GetWindowICCProfile(input_window input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2002,10 +2002,10 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   **Результат:** ID окна в случае успеха или 0 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetWindowID`](../../docs/core_catalog/bindings/ui.lm2#L13314):**
 
   ```lm2
-  ui\window\sdl\GetWindowID(window := input_window)
+  ui\window\sdl\GetWindowID(input_window)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2020,10 +2020,10 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   **Результат:** pointer на прямоугольник ограничения мыши окна или NULL, если его нет.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetWindowMouseRect`](../../docs/core_catalog/bindings/ui.lm2#L13431):**
 
   ```lm2
-  ui\window\sdl\GetWindowMouseRect(window := input_window)
+  ui\window\sdl\GetWindowMouseRect(input_window)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2038,10 +2038,10 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetWindowSafeArea`](../../docs/core_catalog/bindings/ui.lm2#L12918):**
 
   ```lm2
-  ui\window\sdl\GetWindowSafeArea(window := input_window; rect := input_rect)
+  ui\window\sdl\GetWindowSafeArea(input_window input_rect)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2056,10 +2056,10 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   **Результат:** завершенный array pointer NULL SDL_Window или NULL в случае сбоя; вызовите SDL_GetError() для получения дополнительной информации. Это единственное выделение, которое следует освободить с помощью SDL_free(), когда оно больше не нужно.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetWindows`](../../docs/core_catalog/bindings/ui.lm2#L13521):**
 
   ```lm2
-  ui\window\sdl\GetWindows(count := input_count)
+  ui\window\sdl\GetWindows(input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2084,10 +2084,10 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_FlashWindow`](../../docs/core_catalog/bindings/ui.lm2#L12534):**
 
   ```lm2
-  ui\window\sdl\FlashWindow(window := input_window; operation := input_operation)
+  ui\window\sdl\FlashWindow(input_window input_operation)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2102,10 +2102,10 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   **Результат:** true, если расширение поддерживается, в противном случае — false.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GL_ExtensionSupported`](../../docs/core_catalog/bindings/ui.lm2#L12340):**
 
   ```lm2
-  ui\window\sdl\GL_ExtensionSupported(extension := input_extension)
+  ui\window\sdl\GL_ExtensionSupported(input_extension)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2120,10 +2120,10 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GL_LoadLibrary`](../../docs/core_catalog/bindings/ui.lm2#L12351):**
 
   ```lm2
-  ui\window\sdl\GL_LoadLibrary(path := input_path)
+  ui\window\sdl\GL_LoadLibrary(input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2138,10 +2138,10 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GL_MakeCurrent`](../../docs/core_catalog/bindings/ui.lm2#L12548):**
 
   ```lm2
-  ui\window\sdl\GL_MakeCurrent(window := input_window; context := input_context)
+  ui\window\sdl\GL_MakeCurrent(input_window input_context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2156,10 +2156,10 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GL_SwapWindow`](../../docs/core_catalog/bindings/ui.lm2#L13332):**
 
   ```lm2
-  ui\window\sdl\GL_SwapWindow(window := input_window)
+  ui\window\sdl\GL_SwapWindow(input_window)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2174,10 +2174,10 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   **Результат:** true в случае успеха или false, если время ожидания операции истекло до того, как окно перешло в запрошенное состояние.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SyncWindow`](../../docs/core_catalog/bindings/ui.lm2#L13395):**
 
   ```lm2
-  ui\window\sdl\SyncWindow(window := input_window)
+  ui\window\sdl\SyncWindow(input_window)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2196,7 +2196,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   Сбросьте все ранее установленные атрибуты context OpenGL к значениям по умолчанию.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GL_ResetAttributes`](../../docs/core_catalog/bindings/ui.lm2#L13191):**
 
   ```lm2
   ui\window\sdl\GL_ResetAttributes()
@@ -2218,7 +2218,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   Выгрузите библиотеку OpenGL, ранее загруженную функцией SDL_GL_LoadLibrary().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GL_UnloadLibrary`](../../docs/core_catalog/bindings/ui.lm2#L13197):**
 
   ```lm2
   ui\window\sdl\GL_UnloadLibrary()

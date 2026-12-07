@@ -18,13 +18,13 @@ FxProfileRange:
         throws: copy(@FxThrows\traversal) FxPredicate SequenceElement SequenceStep
         if: profile\direction != 1 && profile\direction != -1
             throw: SequenceStep()
-        FxApply\apply(profile\validate; (start; stop; step))
-        @: out FxSeqAllocate\make(profile\arrayType; 0)
+        FxApply\apply(profile\validate, (start; stop; step))
+        @: out FxSeqAllocate\make(profile\arrayType 0)
         @: current start
-        while: FxValueOrder\compare(current; stop; profile\order) * profile\direction < 0
-            FxSeqPush\append(out; current)
-            @: following FxApply\apply(profile\advance; FxTwo\make(current; step))
-            if: FxValueOrder\compare(following; current; profile\order) != profile\direction
+        while: FxValueOrder\compare(current stop profile\order) * profile\direction < 0
+            FxSeqPush\append(out current)
+            @: following FxApply\apply(profile\advance, FxTwo\make(current step))
+            if: FxValueOrder\compare(following current profile\order) != profile\direction
                 throw: SequenceStep()
             current := following
         return: out
@@ -40,7 +40,7 @@ FxCodecApply:
     return: @
     apply:
         throws: copy(@FxThrows\traversal)
-        return: FxApply\apply(operation; FxSeqConcat\concat((FxOne\make(value); arguments)))
+        return: FxApply\apply(operation, FxSeqConcat\concat((FxOne\make(value); arguments)))
 
 FxProfileFormat:
     @: value
@@ -49,7 +49,7 @@ FxProfileFormat:
     return: @
     format:
         throws: copy(@FxThrows\traversal)
-        return: FxCodecApply\apply(value; profile; arguments)
+        return: FxCodecApply\apply(value profile arguments)
 
 FxProfileParse:
     @: source
@@ -58,7 +58,7 @@ FxProfileParse:
     return: @
     parse:
         throws: copy(@FxThrows\traversal)
-        return: FxCodecApply\apply(source; profile; arguments)
+        return: FxCodecApply\apply(source profile arguments)
 
 # These exact public text representations supply defaults only for text. They
 # delegate to the single generic algorithm and preserve the actual []char R.
@@ -70,13 +70,13 @@ FxTextTrim:
     return: []char
     trim:
         throws: copy(@FxThrows\predicate) FxShape SequenceSize
-        return: \FxSequenceTrim\trim(text; chars; 0; predicate; same)
+        return: \FxSequenceTrim\trim(text chars 0 predicate same)
     trimStart:
         throws: copy(@FxThrows\predicate) FxShape SequenceSize
-        return: \FxSequenceTrim\trim(text; chars; 1; predicate; same)
+        return: \FxSequenceTrim\trim(text chars 1 predicate same)
     trimEnd:
         throws: copy(@FxThrows\predicate) FxShape SequenceSize
-        return: \FxSequenceTrim\trim(text; chars; 2; predicate; same)
+        return: \FxSequenceTrim\trim(text chars 2 predicate same)
 
 FxTextPad:
     []char: text
@@ -85,10 +85,10 @@ FxTextPad:
     return: []char
     padLeft:
         throws: copy(@FxThrows\sequence)
-        return: \FxSequencePad\pad(text; width; fill; 0)
+        return: \FxSequencePad\pad(text width fill 0)
     padRight:
         throws: copy(@FxThrows\sequence)
-        return: \FxSequencePad\pad(text; width; fill; 1)
+        return: \FxSequencePad\pad(text width fill 1)
 
 FxTextJoin:
     @: parts
@@ -96,7 +96,7 @@ FxTextJoin:
     return: []char
     join:
         throws: copy(@FxThrows\mutation)
-        return: \FxStdJoin\join(parts; separator)
+        return: \FxStdJoin\join(parts separator)
 
 FxTextCycle:
     []char: items
@@ -105,4 +105,4 @@ FxTextCycle:
     return: []char
     cycle:
         throws: copy(@FxThrows\sequence)
-        return: \FxStdCycle\cycle(items; count; rejectNegative)
+        return: \FxStdCycle\cycle(items count rejectNegative)

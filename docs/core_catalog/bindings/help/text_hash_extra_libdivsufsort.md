@@ -4,18 +4,20 @@ Pinned source version: `2.0.2-1; pinned upstream commit`. License: MIT.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_af48fd6d7626511a"></a>
 ## `bw_transform`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `T` | `const sauchar_t *` | [0..n-1] The input string. |
-| `U` | `sauchar_t *` | [0..n-1] The output string. (can be T) |
-| `SA` | `saidx_t *` | [0..n-1] The suffix array. (can be NULL) |
-| `n` | `saidx_t` | The length of the given string. |
-| `idx` | `saidx_t *` | The output primary index. |
+| `T` | `c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a` | [0..n-1] The input string. |
+| `U` | `@c.sauchar_t` | [0..n-1] The output string. (can be T) |
+| `SA` | `@c.saidx_t` | [0..n-1] The suffix array. (can be NULL) |
+| `n` | `c.saidx_t` | The length of the given string. |
+| `idx` | `@c.saidx_t` | The output primary index. |
 
 ```c
 DIVSUFSORT_API saint_t bw_transform ( const sauchar_t * T , sauchar_t * U , saidx_t * SA , saidx_t n , saidx_t * idx )
@@ -27,10 +29,10 @@ Burrows-Wheeler transform.
 
 **Result:** 0 if no error occurred, -1 or -2 otherwise.
 
-**Call shape:**
+**Call shape [`bw_transform`](../text.lm2#L8146):**
 
 ```lm2
-text\search\libdivsufsort\bw_transform(T := input_T; U := input_U; SA := input_SA; n := input_n; idx := input_idx)
+text\search\libdivsufsort\bw_transform(input_T input_U input_SA input_n input_idx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -43,13 +45,13 @@ Source: [utils.c:51](https://github.com/y-256/libdivsufsort/blob/5f60d6f026c30fb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `T` | `const sauchar_t *` | [0..n-1] The input string. |
-| `U` | `sauchar_t *` | [0..n-1] The output string. (can be T) |
-| `SA` | `saidx64_t *` | [0..n-1] The suffix array. (can be NULL) |
-| `n` | `saidx64_t` | The length of the given string. |
-| `idx` | `saidx64_t *` | The output primary index. |
+| `T` | `c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a` | [0..n-1] The input string. |
+| `U` | `@c.sauchar_t` | [0..n-1] The output string. (can be T) |
+| `SA` | `@c.saidx64_t` | [0..n-1] The suffix array. (can be NULL) |
+| `n` | `c.saidx64_t` | The length of the given string. |
+| `idx` | `@c.saidx64_t` | The output primary index. |
 
 ```c
 DIVSUFSORT_API saint_t bw_transform64 ( const sauchar_t * T , sauchar_t * U , saidx64_t * SA , saidx64_t n , saidx64_t * idx )
@@ -59,10 +61,10 @@ Constructs the burrows-wheeler transformed string of a given string and suffix a
 
 **Result:** 0 if no error occurred, -1 or -2 otherwise.
 
-**Call shape:**
+**Call shape [`bw_transform64`](../text.lm2#L8166):**
 
 ```lm2
-text\search\libdivsufsort\bw_transform64(T := input_T; U := input_U; SA := input_SA; n := input_n; idx := input_idx)
+text\search\libdivsufsort\bw_transform64(input_T input_U input_SA input_n input_idx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -75,12 +77,12 @@ Source: [divsufsort64.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `T` | `const sauchar_t *` | [0..n-1] The input string. |
-| `U` | `sauchar_t *` | [0..n-1] The output string. (can be T) |
-| `A` | `saidx_t *` | [0..n-1] The temporary array. (can be NULL) |
-| `n` | `saidx_t` | The length of the given string. |
+| `T` | `c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a` | [0..n-1] The input string. |
+| `U` | `@c.sauchar_t` | [0..n-1] The output string. (can be T) |
+| `A` | `@c.saidx_t` | [0..n-1] The temporary array. (can be NULL) |
+| `n` | `c.saidx_t` | The length of the given string. |
 
 ```c
 DIVSUFSORT_API saidx_t divbwt ( const sauchar_t * T , sauchar_t * U , saidx_t * A , saidx_t n )
@@ -90,10 +92,10 @@ Constructs the burrows-wheeler transformed string of a given string.
 
 **Result:** The primary index if no error occurred, -1 or -2 otherwise.
 
-**Call shape:**
+**Call shape [`divbwt`](../text.lm2#L8048):**
 
 ```lm2
-text\search\libdivsufsort\divbwt(T := input_T; U := input_U; A := input_A; n := input_n)
+text\search\libdivsufsort\divbwt(input_T input_U input_A input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -106,12 +108,12 @@ Source: [divsufsort.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `T` | `const sauchar_t *` | [0..n-1] The input string. |
-| `U` | `sauchar_t *` | [0..n-1] The output string. (can be T) |
-| `A` | `saidx64_t *` | [0..n-1] The temporary array. (can be NULL) |
-| `n` | `saidx64_t` | The length of the given string. |
+| `T` | `c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a` | [0..n-1] The input string. |
+| `U` | `@c.sauchar_t` | [0..n-1] The output string. (can be T) |
+| `A` | `@c.saidx64_t` | [0..n-1] The temporary array. (can be NULL) |
+| `n` | `c.saidx64_t` | The length of the given string. |
 
 ```c
 DIVSUFSORT_API saidx64_t divbwt64 ( const sauchar_t * T , sauchar_t * U , saidx64_t * A , saidx64_t n )
@@ -121,10 +123,10 @@ Constructs the burrows-wheeler transformed string of a given string.
 
 **Result:** The primary index if no error occurred, -1 or -2 otherwise.
 
-**Call shape:**
+**Call shape [`divbwt64`](../text.lm2#L7928):**
 
 ```lm2
-text\search\libdivsufsort\divbwt64(T := input_T; U := input_U; A := input_A; n := input_n)
+text\search\libdivsufsort\divbwt64(input_T input_U input_A input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -137,11 +139,11 @@ Source: [divsufsort64.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `T` | `const sauchar_t *` | [0..n-1] The input string. |
-| `SA` | `saidx_t *` | [0..n-1] The output array of suffixes. |
-| `n` | `saidx_t` | The length of the given string. |
+| `T` | `c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a` | [0..n-1] The input string. |
+| `SA` | `@c.saidx_t` | [0..n-1] The output array of suffixes. |
+| `n` | `c.saidx_t` | The length of the given string. |
 
 ```c
 DIVSUFSORT_API saint_t divsufsort ( const sauchar_t * T , saidx_t * SA , saidx_t n )
@@ -153,10 +155,10 @@ Constructs the suffix array of a given string.
 
 **Result:** 0 if no error occurred, -1 or -2 otherwise.
 
-**Call shape:**
+**Call shape [`divsufsort`](../text.lm2#L8030):**
 
 ```lm2
-text\search\libdivsufsort\divsufsort(T := input_T; SA := input_SA; n := input_n)
+text\search\libdivsufsort\divsufsort(input_T input_SA input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -169,11 +171,11 @@ Source: [divsufsort.c:329](https://github.com/y-256/libdivsufsort/blob/5f60d6f02
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `T` | `const sauchar_t *` | [0..n-1] The input string. |
-| `SA` | `saidx64_t *` | [0..n-1] The output array of suffixes. |
-| `n` | `saidx64_t` | The length of the given string. |
+| `T` | `c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a` | [0..n-1] The input string. |
+| `SA` | `@c.saidx64_t` | [0..n-1] The output array of suffixes. |
+| `n` | `c.saidx64_t` | The length of the given string. |
 
 ```c
 DIVSUFSORT_API saint_t divsufsort64 ( const sauchar_t * T , saidx64_t * SA , saidx64_t n )
@@ -183,10 +185,10 @@ Constructs the suffix array of a given string.
 
 **Result:** 0 if no error occurred, -1 or -2 otherwise.
 
-**Call shape:**
+**Call shape [`divsufsort64`](../text.lm2#L8106):**
 
 ```lm2
-text\search\libdivsufsort\divsufsort64(T := input_T; SA := input_SA; n := input_n)
+text\search\libdivsufsort\divsufsort64(input_T input_SA input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -209,7 +211,7 @@ Returns the version of the divsufsort library.
 
 **Result:** The version number string.
 
-**Call shape:**
+**Call shape [`divsufsort64_version`](../text.lm2#L8177):**
 
 ```lm2
 text\search\libdivsufsort\divsufsort64_version()
@@ -235,7 +237,7 @@ Returns the version of the divsufsort library.
 
 **Result:** The version number string.
 
-**Call shape:**
+**Call shape [`divsufsort_version`](../text.lm2#L8184):**
 
 ```lm2
 text\search\libdivsufsort\divsufsort_version()
@@ -251,13 +253,13 @@ Source: [divsufsort.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `T` | `const sauchar_t *` | [0..n-1] The input string. |
-| `U` | `sauchar_t *` | [0..n-1] The output string. (can be T) |
-| `A` | `saidx_t *` | [0..n-1] The temporary array. (can be NULL) |
-| `n` | `saidx_t` | The length of the given string. |
-| `idx` | `saidx_t` | The primary index. |
+| `T` | `c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a` | [0..n-1] The input string. |
+| `U` | `@c.sauchar_t` | [0..n-1] The output string. (can be T) |
+| `A` | `@c.saidx_t` | [0..n-1] The temporary array. (can be NULL) |
+| `n` | `c.saidx_t` | The length of the given string. |
+| `idx` | `c.saidx_t` | The primary index. |
 
 ```c
 DIVSUFSORT_API saint_t inverse_bw_transform ( const sauchar_t * T , sauchar_t * U , saidx_t * A , saidx_t n , saidx_t idx )
@@ -269,10 +271,10 @@ Inverse Burrows-Wheeler transform.
 
 **Result:** 0 if no error occurred, -1 or -2 otherwise.
 
-**Call shape:**
+**Call shape [`inverse_bw_transform`](../text.lm2#L7910):**
 
 ```lm2
-text\search\libdivsufsort\inverse_bw_transform(T := input_T; U := input_U; A := input_A; n := input_n; idx := input_idx)
+text\search\libdivsufsort\inverse_bw_transform(input_T input_U input_A input_n input_idx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -285,13 +287,13 @@ Source: [utils.c:110](https://github.com/y-256/libdivsufsort/blob/5f60d6f026c30f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `T` | `const sauchar_t *` | [0..n-1] The input string. |
-| `U` | `sauchar_t *` | [0..n-1] The output string. (can be T) |
-| `A` | `saidx64_t *` | [0..n-1] The temporary array. (can be NULL) |
-| `n` | `saidx64_t` | The length of the given string. |
-| `idx` | `saidx64_t` | The primary index. |
+| `T` | `c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a` | [0..n-1] The input string. |
+| `U` | `@c.sauchar_t` | [0..n-1] The output string. (can be T) |
+| `A` | `@c.saidx64_t` | [0..n-1] The temporary array. (can be NULL) |
+| `n` | `c.saidx64_t` | The length of the given string. |
+| `idx` | `c.saidx64_t` | The primary index. |
 
 ```c
 DIVSUFSORT_API saint_t inverse_bw_transform64 ( const sauchar_t * T , sauchar_t * U , saidx64_t * A , saidx64_t n , saidx64_t idx )
@@ -301,10 +303,10 @@ Inverse BW-transforms a given BWTed string.
 
 **Result:** 0 if no error occurred, -1 or -2 otherwise.
 
-**Call shape:**
+**Call shape [`inverse_bw_transform64`](../text.lm2#L8126):**
 
 ```lm2
-text\search\libdivsufsort\inverse_bw_transform64(T := input_T; U := input_U; A := input_A; n := input_n; idx := input_idx)
+text\search\libdivsufsort\inverse_bw_transform64(input_T input_U input_A input_n input_idx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -317,15 +319,15 @@ Source: [divsufsort64.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `T` | `const sauchar_t *` | [0..Tsize-1] The input string. |
-| `Tsize` | `saidx_t` | The length of the given string. |
-| `P` | `const sauchar_t *` | [0..Psize-1] The input pattern string. |
-| `Psize` | `saidx_t` | The length of the given pattern string. |
-| `SA` | `const saidx_t *` | [0..SAsize-1] The input suffix array. |
-| `SAsize` | `saidx_t` | The length of the given suffix array. |
-| `left` | `saidx_t *` | Parameter of the source C declaration. |
+| `T` | `c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a` | [0..Tsize-1] The input string. |
+| `Tsize` | `c.saidx_t` | The length of the given string. |
+| `P` | `c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a` | [0..Psize-1] The input pattern string. |
+| `Psize` | `c.saidx_t` | The length of the given pattern string. |
+| `SA` | `c.lmx_text_hash_extra_libdivsufsort_readonly_saidx_t_c23691767d` | [0..SAsize-1] The input suffix array. |
+| `SAsize` | `c.saidx_t` | The length of the given suffix array. |
+| `left` | `@c.saidx_t` | — |
 
 ```c
 DIVSUFSORT_API saidx_t sa_search ( const sauchar_t * T , saidx_t Tsize , const sauchar_t * P , saidx_t Psize , const saidx_t * SA , saidx_t SAsize , saidx_t * left )
@@ -335,10 +337,10 @@ Search for the pattern P in the string T.
 
 **Result:** The count of matches if no error occurred, -1 otherwise.
 
-**Call shape:**
+**Call shape [`sa_search`](../text.lm2#L8014):**
 
 ```lm2
-text\search\libdivsufsort\sa_search(T := input_T; Tsize := input_Tsize; P := input_P; Psize := input_Psize; SA := input_SA; SAsize := input_SAsize; left := input_left)
+text\search\libdivsufsort\sa_search(input_T input_Tsize input_P input_Psize input_SA input_SAsize input_left)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -351,15 +353,15 @@ Source: [utils.c:257](https://github.com/y-256/libdivsufsort/blob/5f60d6f026c30f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `T` | `const sauchar_t *` | [0..Tsize-1] The input string. |
-| `Tsize` | `saidx64_t` | The length of the given string. |
-| `P` | `const sauchar_t *` | [0..Psize-1] The input pattern string. |
-| `Psize` | `saidx64_t` | The length of the given pattern string. |
-| `SA` | `const saidx64_t *` | [0..SAsize-1] The input suffix array. |
-| `SAsize` | `saidx64_t` | The length of the given suffix array. |
-| `left` | `saidx64_t *` | Parameter of the source C declaration. |
+| `T` | `c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a` | [0..Tsize-1] The input string. |
+| `Tsize` | `c.saidx64_t` | The length of the given string. |
+| `P` | `c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a` | [0..Psize-1] The input pattern string. |
+| `Psize` | `c.saidx64_t` | The length of the given pattern string. |
+| `SA` | `c.lmx_text_hash_extra_libdivsufsort_readonly_saidx64_t_43688129e6` | [0..SAsize-1] The input suffix array. |
+| `SAsize` | `c.saidx64_t` | The length of the given suffix array. |
+| `left` | `@c.saidx64_t` | — |
 
 ```c
 DIVSUFSORT_API saidx64_t sa_search64 ( const sauchar_t * T , saidx64_t Tsize , const sauchar_t * P , saidx64_t Psize , const saidx64_t * SA , saidx64_t SAsize , saidx64_t * left )
@@ -369,10 +371,10 @@ Search for the pattern P in the string T.
 
 **Result:** The count of matches if no error occurred, -1 otherwise.
 
-**Call shape:**
+**Call shape [`sa_search64`](../text.lm2#L8090):**
 
 ```lm2
-text\search\libdivsufsort\sa_search64(T := input_T; Tsize := input_Tsize; P := input_P; Psize := input_Psize; SA := input_SA; SAsize := input_SAsize; left := input_left)
+text\search\libdivsufsort\sa_search64(input_T input_Tsize input_P input_Psize input_SA input_SAsize input_left)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -385,14 +387,14 @@ Source: [divsufsort64.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `T` | `const sauchar_t *` | [0..Tsize-1] The input string. |
-| `Tsize` | `saidx_t` | The length of the given string. |
-| `SA` | `const saidx_t *` | [0..SAsize-1] The input suffix array. |
-| `SAsize` | `saidx_t` | The length of the given suffix array. |
-| `c` | `saint_t` | The input character. |
-| `left` | `saidx_t *` | Parameter of the source C declaration. |
+| `T` | `c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a` | [0..Tsize-1] The input string. |
+| `Tsize` | `c.saidx_t` | The length of the given string. |
+| `SA` | `c.lmx_text_hash_extra_libdivsufsort_readonly_saidx_t_c23691767d` | [0..SAsize-1] The input suffix array. |
+| `SAsize` | `c.saidx_t` | The length of the given suffix array. |
+| `c` | `c.saint_t` | The input character. |
+| `left` | `@c.saidx_t` | — |
 
 ```c
 DIVSUFSORT_API saidx_t sa_simplesearch ( const sauchar_t * T , saidx_t Tsize , const saidx_t * SA , saidx_t SAsize , saint_t c , saidx_t * left )
@@ -402,10 +404,10 @@ Search for the character c in the string T.
 
 **Result:** The count of matches if no error occurred, -1 otherwise.
 
-**Call shape:**
+**Call shape [`sa_simplesearch`](../text.lm2#L7972):**
 
 ```lm2
-text\search\libdivsufsort\sa_simplesearch(T := input_T; Tsize := input_Tsize; SA := input_SA; SAsize := input_SAsize; c := input_c; left := input_left)
+text\search\libdivsufsort\sa_simplesearch(input_T input_Tsize input_SA input_SAsize input_c input_left)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -418,14 +420,14 @@ Source: [utils.c:327](https://github.com/y-256/libdivsufsort/blob/5f60d6f026c30f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `T` | `const sauchar_t *` | [0..Tsize-1] The input string. |
-| `Tsize` | `saidx64_t` | The length of the given string. |
-| `SA` | `const saidx64_t *` | [0..SAsize-1] The input suffix array. |
-| `SAsize` | `saidx64_t` | The length of the given suffix array. |
-| `c` | `saint_t` | The input character. |
-| `left` | `saidx64_t *` | Parameter of the source C declaration. |
+| `T` | `c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a` | [0..Tsize-1] The input string. |
+| `Tsize` | `c.saidx64_t` | The length of the given string. |
+| `SA` | `c.lmx_text_hash_extra_libdivsufsort_readonly_saidx64_t_43688129e6` | [0..SAsize-1] The input suffix array. |
+| `SAsize` | `c.saidx64_t` | The length of the given suffix array. |
+| `c` | `c.saint_t` | The input character. |
+| `left` | `@c.saidx64_t` | — |
 
 ```c
 DIVSUFSORT_API saidx64_t sa_simplesearch64 ( const sauchar_t * T , saidx64_t Tsize , const saidx64_t * SA , saidx64_t SAsize , saint_t c , saidx64_t * left )
@@ -435,10 +437,10 @@ Search for the character c in the string T.
 
 **Result:** The count of matches if no error occurred, -1 otherwise.
 
-**Call shape:**
+**Call shape [`sa_simplesearch64`](../text.lm2#L7950):**
 
 ```lm2
-text\search\libdivsufsort\sa_simplesearch64(T := input_T; Tsize := input_Tsize; SA := input_SA; SAsize := input_SAsize; c := input_c; left := input_left)
+text\search\libdivsufsort\sa_simplesearch64(input_T input_Tsize input_SA input_SAsize input_c input_left)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -451,12 +453,12 @@ Source: [divsufsort64.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `T` | `const sauchar_t *` | [0..n-1] The input string. |
-| `SA` | `const saidx_t *` | [0..n-1] The input suffix array. |
-| `n` | `saidx_t` | The length of the given string. |
-| `verbose` | `saint_t` | The verbose mode. |
+| `T` | `c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a` | [0..n-1] The input string. |
+| `SA` | `c.lmx_text_hash_extra_libdivsufsort_readonly_saidx_t_c23691767d` | [0..n-1] The input suffix array. |
+| `n` | `c.saidx_t` | The length of the given string. |
+| `verbose` | `c.saint_t` | The verbose mode. |
 
 ```c
 DIVSUFSORT_API saint_t sufcheck ( const sauchar_t * T , const saidx_t * SA , saidx_t n , saint_t verbose )
@@ -468,10 +470,10 @@ Checks the suffix array SA of the string T.
 
 **Result:** 0 if no error occurred.
 
-**Call shape:**
+**Call shape [`sufcheck`](../text.lm2#L7990):**
 
 ```lm2
-text\search\libdivsufsort\sufcheck(T := input_T; SA := input_SA; n := input_n; verbose := input_verbose)
+text\search\libdivsufsort\sufcheck(input_T input_SA input_n input_verbose)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -484,12 +486,12 @@ Source: [utils.c:159](https://github.com/y-256/libdivsufsort/blob/5f60d6f026c30f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `T` | `const sauchar_t *` | [0..n-1] The input string. |
-| `SA` | `const saidx64_t *` | [0..n-1] The input suffix array. |
-| `n` | `saidx64_t` | The length of the given string. |
-| `verbose` | `saint_t` | The verbose mode. |
+| `T` | `c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a` | [0..n-1] The input string. |
+| `SA` | `c.lmx_text_hash_extra_libdivsufsort_readonly_saidx64_t_43688129e6` | [0..n-1] The input suffix array. |
+| `n` | `c.saidx64_t` | The length of the given string. |
+| `verbose` | `c.saint_t` | The verbose mode. |
 
 ```c
 DIVSUFSORT_API saint_t sufcheck64 ( const sauchar_t * T , const saidx64_t * SA , saidx64_t n , saint_t verbose )
@@ -499,10 +501,10 @@ Checks the correctness of a given suffix array.
 
 **Result:** 0 if no error occurred.
 
-**Call shape:**
+**Call shape [`sufcheck64`](../text.lm2#L8066):**
 
 ```lm2
-text\search\libdivsufsort\sufcheck64(T := input_T; SA := input_SA; n := input_n; verbose := input_verbose)
+text\search\libdivsufsort\sufcheck64(input_T input_SA input_n input_verbose)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

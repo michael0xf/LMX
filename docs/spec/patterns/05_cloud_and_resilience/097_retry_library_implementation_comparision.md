@@ -38,14 +38,14 @@ FxRetryValue:
             heldDelay := delay
         int: attempt 1
         while: 1
-            @: result FxApply\apply(heldOperation; heldArguments)
+            @: result FxApply\apply(heldOperation heldArguments)
             if: attempt = heldLimit
                 return: result
-            @: retryArgs FxTwo\make(result; (attempt FxRecordOperands\record))
-            if: FxSeqPredicate\truth(FxApply\apply(heldRetryOn; retryArgs)) = 0
+            @: retryArgs FxTwo\make(result, (attempt FxRecordOperands\record))
+            if: FxSeqPredicate\truth(FxApply\apply(heldRetryOn retryArgs)) = 0
                 return: result
             if: heldDelay != 0
-                FxApply\apply(heldDelay; FxOne\make((attempt FxRecordOperands\record)))
+                FxApply\apply(heldDelay, FxOne\make((attempt FxRecordOperands\record)))
             attempt += 1
 
 Http503:
@@ -56,7 +56,7 @@ Http503:
         return: status = 503
 ```
 
-Точное текущее определение FxRetryValue извлечено из общего ядра. Клиенты используют его каноническое имя и явные доменные аргументы; второго алгоритма в локальном модуле нет. Общие зависимости перечислены и считаются один раз в [реестре](../COMMON_OPERATION_DEPENDENCIES.md). Изменённый исходник LMX не исполнялся. Http503 — только профиль retryOn(status; attempt), а не второй цикл повторения.
+Точное текущее определение FxRetryValue извлечено из общего ядра. Клиенты используют его каноническое имя и явные доменные аргументы; второго алгоритма в локальном модуле нет. Общие зависимости перечислены и считаются один раз в [реестре](../COMMON_OPERATION_DEPENDENCIES.md). Изменённый исходник LMX не исполнялся. Http503 — только профиль retryOn(status attempt), а не второй цикл повторения.
 
 [Отдельный листинг](examples/lmx/097_retry_library_implementation.lm3)
 
@@ -114,7 +114,7 @@ namespace PatternHelpers {
 
 ## Разбор LMX
 
-Точное текущее определение FxRetryValue извлечено из общего ядра. Клиенты используют его каноническое имя и явные доменные аргументы; второго алгоритма в локальном модуле нет. Общие зависимости перечислены и считаются один раз в [реестре](../COMMON_OPERATION_DEPENDENCIES.md). Изменённый исходник LMX не исполнялся. Http503 — только профиль retryOn(status; attempt), а не второй цикл повторения.
+Точное текущее определение FxRetryValue извлечено из общего ядра. Клиенты используют его каноническое имя и явные доменные аргументы; второго алгоритма в локальном модуле нет. Общие зависимости перечислены и считаются один раз в [реестре](../COMMON_OPERATION_DEPENDENCIES.md). Изменённый исходник LMX не исполнялся. Http503 — только профиль retryOn(status attempt), а не второй цикл повторения.
 
 ## Сопоставление
 
@@ -128,7 +128,7 @@ namespace PatternHelpers {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 717 | 36 |
+| LMX | 715 | 36 |
 | Go | 276 | 14 |
 | C# | 420 | 20 |
 
@@ -146,7 +146,7 @@ Generic retry preserves the actual result and uses explicit retryOn/delay/limit 
 
 **Expected observation.** The first client receives 200 after 3 calls and delays [1,2]. The second receives 200 after 2 calls without delays. A 400 returns after one call; limit 1 returns 503 without delay. An invalid attempt limit is rejected before request.
 
-**LMX.** The exact current FxRetryValue definitions are extracted from the common core. Clients use canonical names and explicit domain arguments. The dependency ledger accounts for shared definitions once; no local duplicate algorithm is introduced. The revised LMX source has not been executed. Http503 is only the retryOn(status; attempt) profile, not a second retry loop.
+**LMX.** The exact current FxRetryValue definitions are extracted from the common core. Clients use canonical names and explicit domain arguments. The dependency ledger accounts for shared definitions once; no local duplicate algorithm is introduced. The revised LMX source has not been executed. Http503 is only the retryOn(status attempt) profile, not a second retry loop.
 
 **Comparison.** These are complete application implementations of the same API, not an imported retry on one side versus a handwritten loop on another. LMX uses an ordinary operand, Go an exported package function, and C# a static method. The two clients share one library implementation. Client and implementation sizes are reported separately; their sum is not claimed to be smaller than the original standalone listings. The wider 23-Nov contract remains in a separate comparison and does not replace this finite task.
 
@@ -154,7 +154,7 @@ Generic retry preserves the actual result and uses explicit retryOn/delay/limit 
 
 ### Dependencies and execution boundaries
 
-- **LMX:** The exact current FxRetryValue definitions are extracted from the common core. Clients use canonical names and explicit domain arguments. The dependency ledger accounts for shared definitions once; no local duplicate algorithm is introduced. The revised LMX source has not been executed. Http503 is only the retryOn(status; attempt) profile, not a second retry loop.
+- **LMX:** The exact current FxRetryValue definitions are extracted from the common core. Clients use canonical names and explicit domain arguments. The dependency ledger accounts for shared definitions once; no local duplicate algorithm is introduced. The revised LMX source has not been executed. Http503 is only the retryOn(status attempt) profile, not a second retry loop.
 - **Go:** The application-library policy is fully implemented: 1..31 attempts are admitted; only 503 is retried; other statuses return immediately; delay is optional and runs only between retried attempts with intervals 1,2,4. The limit of 31 keeps intermediate pause within int32. request():int and delay(int):void are supplied synchronous callbacks; the library implements neither networking nor a timer. Neither callback may wait for a reply that requires the busy Message to run another turn. All attempt/pause/status values are invocation locals, not shared mutable library state. The code has not been executed by an LMX runtime or control-language compilers.
 - **C#:** The application-library policy is fully implemented: 1..31 attempts are admitted; only 503 is retried; other statuses return immediately; delay is optional and runs only between retried attempts with intervals 1,2,4. The limit of 31 keeps intermediate pause within int32. request():int and delay(int):void are supplied synchronous callbacks; the library implements neither networking nor a timer. Neither callback may wait for a reply that requires the busy Message to run another turn. All attempt/pause/status values are invocation locals, not shared mutable library state. The code has not been executed by an LMX runtime or control-language compilers.
 

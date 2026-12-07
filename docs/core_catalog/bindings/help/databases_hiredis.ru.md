@@ -4,19 +4,21 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_cafc2c3b84540eff"></a>
 ## `c99_snprintf`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `char *` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
-| `format` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `str` | `@char` | — |
+| `size` | `size_t` | — |
+| `format` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 __inline int c99_snprintf ( char * str , size_t size , const char * format , ... )
@@ -24,7 +26,7 @@ __inline int c99_snprintf ( char * str , size_t size , const char * format , ...
 
 **Native result:** `int`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `c99_snprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [win32.h:38](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/win32.h#L38)
 
@@ -36,12 +38,12 @@ __inline int c99_snprintf ( char * str , size_t size , const char * format , ...
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `char *` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
-| `format` | `const char *` | Параметр исходного C-объявления. |
-| `ap` | `va_list` | Параметр исходного C-объявления. |
+| `str` | `@char` | — |
+| `size` | `size_t` | — |
+| `format` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `ap` | `c.va_list` | — |
 
 ```c
 __inline int c99_vsnprintf ( char * str , size_t size , const char * format , va_list ap )
@@ -49,10 +51,10 @@ __inline int c99_vsnprintf ( char * str , size_t size , const char * format , va
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`c99_vsnprintf`](../db.lm2#L15901):**
 
 ```lm2
-db\redis\hiredis\c99_vsnprintf(str := input_str; size := input_size; format := input_format; ap := input_ap)
+db\redis\hiredis\c99_vsnprintf(input_str input_size input_format input_ap)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -67,11 +69,11 @@ db\redis\hiredis\c99_vsnprintf(str := input_str; size := input_size; format := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ht` | `dict *` | Параметр исходного C-объявления. |
-| `key` | `void *` | Параметр исходного C-объявления. |
-| `val` | `void *` | Параметр исходного C-объявления. |
+| `ht` | `@c.dict` | — |
+| `key` | `@` | — |
+| `val` | `@` | — |
 
 ```c
 static int dictAdd ( dict * ht , void * key , void * val )
@@ -81,10 +83,10 @@ static int dictAdd ( dict * ht , void * key , void * val )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`dictAdd`](../db.lm2#L15248):**
 
 ```lm2
-db\redis\hiredis\dictAdd(ht := input_ht; key := input_key; val := input_val)
+db\redis\hiredis\dictAdd(input_ht input_key input_val)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -97,10 +99,10 @@ db\redis\hiredis\dictAdd(ht := input_ht; key := input_key; val := input_val)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `dictType *` | Параметр исходного C-объявления. |
-| `privDataPtr` | `void *` | Параметр исходного C-объявления. |
+| `type` | `@c.dictType` | — |
+| `privDataPtr` | `@` | — |
 
 ```c
 static dict * dictCreate ( dictType * type , void * privDataPtr )
@@ -110,10 +112,10 @@ static dict * dictCreate ( dictType * type , void * privDataPtr )
 
 **Native result:** `dict *`.
 
-**Форма вызова:**
+**Форма вызова [`dictCreate`](../db.lm2#L15196):**
 
 ```lm2
-db\redis\hiredis\dictCreate(type := input_type; privDataPtr := input_privDataPtr)
+db\redis\hiredis\dictCreate(input_type input_privDataPtr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -126,10 +128,10 @@ db\redis\hiredis\dictCreate(type := input_type; privDataPtr := input_privDataPtr
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ht` | `dict *` | Параметр исходного C-объявления. |
-| `key` | `const void *` | Параметр исходного C-объявления. |
+| `ht` | `@c.dict` | — |
+| `key` | `c.lmx_databases_hiredis_readonly_void_546c227e1e` | — |
 
 ```c
 static int dictDelete ( dict * ht , const void * key )
@@ -139,10 +141,10 @@ static int dictDelete ( dict * ht , const void * key )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`dictDelete`](../db.lm2#L15209):**
 
 ```lm2
-db\redis\hiredis\dictDelete(ht := input_ht; key := input_key)
+db\redis\hiredis\dictDelete(input_ht input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -155,10 +157,10 @@ db\redis\hiredis\dictDelete(ht := input_ht; key := input_key)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ht` | `dict *` | Параметр исходного C-объявления. |
-| `size` | `unsigned long` | Параметр исходного C-объявления. |
+| `ht` | `@c.dict` | — |
+| `size` | `c.lmx_databases_hiredis_unsigned_long_982b1b0038` | — |
 
 ```c
 static int dictExpand ( dict * ht , unsigned long size )
@@ -168,10 +170,10 @@ static int dictExpand ( dict * ht , unsigned long size )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`dictExpand`](../db.lm2#L15233):**
 
 ```lm2
-db\redis\hiredis\dictExpand(ht := input_ht; size := input_size)
+db\redis\hiredis\dictExpand(input_ht input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -184,10 +186,10 @@ db\redis\hiredis\dictExpand(ht := input_ht; size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ht` | `dict *` | Параметр исходного C-объявления. |
-| `key` | `const void *` | Параметр исходного C-объявления. |
+| `ht` | `@c.dict` | — |
+| `key` | `c.lmx_databases_hiredis_readonly_void_546c227e1e` | — |
 
 ```c
 static dictEntry * dictFind ( dict * ht , const void * key )
@@ -195,10 +197,10 @@ static dictEntry * dictFind ( dict * ht , const void * key )
 
 **Native result:** `dictEntry *`.
 
-**Форма вызова:**
+**Форма вызова [`dictFind`](../db.lm2#L15220):**
 
 ```lm2
-db\redis\hiredis\dictFind(ht := input_ht; key := input_key)
+db\redis\hiredis\dictFind(input_ht input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -213,10 +215,10 @@ db\redis\hiredis\dictFind(ht := input_ht; key := input_key)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
+| `buf` | `c.lmx_databases_hiredis_readonly_unsigned_char_3fa485b21f` | — |
+| `len` | `int` | — |
 
 ```c
 static unsigned int dictGenHashFunction ( const unsigned char * buf , int len )
@@ -229,10 +231,10 @@ API
 
 **Native result:** `unsigned int`.
 
-**Форма вызова:**
+**Форма вызова [`dictGenHashFunction`](../db.lm2#L14744):**
 
 ```lm2
-db\redis\hiredis\dictGenHashFunction(buf := input_buf; len := input_len)
+db\redis\hiredis\dictGenHashFunction(input_buf input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -245,10 +247,10 @@ db\redis\hiredis\dictGenHashFunction(buf := input_buf; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `dictIterator *` | Параметр исходного C-объявления. |
-| `ht` | `dict *` | Параметр исходного C-объявления. |
+| `iter` | `@c.dictIterator` | — |
+| `ht` | `@c.dict` | — |
 
 ```c
 static void dictInitIterator ( dictIterator * iter , dict * ht )
@@ -256,10 +258,10 @@ static void dictInitIterator ( dictIterator * iter , dict * ht )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`dictInitIterator`](../db.lm2#L15183):**
 
 ```lm2
-db\redis\hiredis\dictInitIterator(iter := input_iter; ht := input_ht)
+db\redis\hiredis\dictInitIterator(input_iter input_ht)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -274,9 +276,9 @@ db\redis\hiredis\dictInitIterator(iter := input_iter; ht := input_ht)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `dictIterator *` | Параметр исходного C-объявления. |
+| `iter` | `@c.dictIterator` | — |
 
 ```c
 static dictEntry * dictNext ( dictIterator * iter )
@@ -284,10 +286,10 @@ static dictEntry * dictNext ( dictIterator * iter )
 
 **Native result:** `dictEntry *`.
 
-**Форма вызова:**
+**Форма вызова [`dictNext`](../db.lm2#L16547):**
 
 ```lm2
-db\redis\hiredis\dictNext(iter := input_iter)
+db\redis\hiredis\dictNext(input_iter)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -302,9 +304,9 @@ db\redis\hiredis\dictNext(iter := input_iter)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ht` | `dict *` | Параметр исходного C-объявления. |
+| `ht` | `@c.dict` | — |
 
 ```c
 static void dictRelease ( dict * ht )
@@ -314,10 +316,10 @@ static void dictRelease ( dict * ht )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`dictRelease`](../db.lm2#L16537):**
 
 ```lm2
-db\redis\hiredis\dictRelease(ht := input_ht)
+db\redis\hiredis\dictRelease(input_ht)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -330,11 +332,11 @@ db\redis\hiredis\dictRelease(ht := input_ht)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ht` | `dict *` | Параметр исходного C-объявления. |
-| `key` | `void *` | Параметр исходного C-объявления. |
-| `val` | `void *` | Параметр исходного C-объявления. |
+| `ht` | `@c.dict` | — |
+| `key` | `@` | — |
+| `val` | `@` | — |
 
 ```c
 static int dictReplace ( dict * ht , void * key , void * val )
@@ -344,10 +346,10 @@ static int dictReplace ( dict * ht , void * key , void * val )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`dictReplace`](../db.lm2#L15257):**
 
 ```lm2
-db\redis\hiredis\dictReplace(ht := input_ht; key := input_key; val := input_val)
+db\redis\hiredis\dictReplace(input_ht input_key input_val)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -360,11 +362,11 @@ db\redis\hiredis\dictReplace(ht := input_ht; key := input_key; val := input_val)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `start` | `const char *` | Параметр исходного C-объявления. |
-| `end` | `const char *` | Параметр исходного C-объявления. |
-| `out` | `double *` | Параметр исходного C-объявления. |
+| `start` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `end` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `out` | `@double` | — |
 
 ```c
 ffc_result ffc_from_chars_double ( const char * start , const char * end , double * out )
@@ -374,10 +376,10 @@ ffc_result ffc_from_chars_double ( const char * start , const char * end , doubl
 
 **Native result:** `ffc_result`.
 
-**Форма вызова:**
+**Форма вызова [`ffc_from_chars_double`](../db.lm2#L14549):**
 
 ```lm2
-db\redis\hiredis\ffc_from_chars_double(start := input_start; end := input_end; out := input_out)
+db\redis\hiredis\ffc_from_chars_double(input_start input_end input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -390,12 +392,12 @@ db\redis\hiredis\ffc_from_chars_double(start := input_start; end := input_end; o
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `start` | `const char *` | Параметр исходного C-объявления. |
-| `end` | `const char *` | Параметр исходного C-объявления. |
-| `out` | `double *` | Параметр исходного C-объявления. |
-| `options` | `ffc_parse_options` | Параметр исходного C-объявления. |
+| `start` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `end` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `out` | `@double` | — |
+| `options` | `c.ffc_parse_options` | — |
 
 ```c
 ffc_result ffc_from_chars_double_options ( const char * start , const char * end , double * out , ffc_parse_options options )
@@ -403,10 +405,10 @@ ffc_result ffc_from_chars_double_options ( const char * start , const char * end
 
 **Native result:** `ffc_result`.
 
-**Форма вызова:**
+**Форма вызова [`ffc_from_chars_double_options`](../db.lm2#L14519):**
 
 ```lm2
-db\redis\hiredis\ffc_from_chars_double_options(start := input_start; end := input_end; out := input_out; options := input_options)
+db\redis\hiredis\ffc_from_chars_double_options(input_start input_end input_out input_options)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -421,11 +423,11 @@ db\redis\hiredis\ffc_from_chars_double_options(start := input_start; end := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `start` | `const char *` | Параметр исходного C-объявления. |
-| `end` | `const char *` | Параметр исходного C-объявления. |
-| `out` | `float *` | Параметр исходного C-объявления. |
+| `start` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `end` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `out` | `@float` | — |
 
 ```c
 ffc_result ffc_from_chars_float ( const char * start , const char * end , float * out )
@@ -433,10 +435,10 @@ ffc_result ffc_from_chars_float ( const char * start , const char * end , float 
 
 **Native result:** `ffc_result`.
 
-**Форма вызова:**
+**Форма вызова [`ffc_from_chars_float`](../db.lm2#L14533):**
 
 ```lm2
-db\redis\hiredis\ffc_from_chars_float(start := input_start; end := input_end; out := input_out)
+db\redis\hiredis\ffc_from_chars_float(input_start input_end input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -451,12 +453,12 @@ db\redis\hiredis\ffc_from_chars_float(start := input_start; end := input_end; ou
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `start` | `const char *` | Параметр исходного C-объявления. |
-| `end` | `const char *` | Параметр исходного C-объявления. |
-| `out` | `float *` | Параметр исходного C-объявления. |
-| `options` | `ffc_parse_options` | Параметр исходного C-объявления. |
+| `start` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `end` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `out` | `@float` | — |
+| `options` | `c.ffc_parse_options` | — |
 
 ```c
 ffc_result ffc_from_chars_float_options ( const char * start , const char * end , float * out , ffc_parse_options options )
@@ -464,10 +466,10 @@ ffc_result ffc_from_chars_float_options ( const char * start , const char * end 
 
 **Native result:** `ffc_result`.
 
-**Форма вызова:**
+**Форма вызова [`ffc_from_chars_float_options`](../db.lm2#L14600):**
 
 ```lm2
-db\redis\hiredis\ffc_from_chars_float_options(start := input_start; end := input_end; out := input_out; options := input_options)
+db\redis\hiredis\ffc_from_chars_float_options(input_start input_end input_out input_options)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -482,11 +484,11 @@ db\redis\hiredis\ffc_from_chars_float_options(start := input_start; end := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `input` | `const char *` | Параметр исходного C-объявления. |
-| `out` | `double *` | Параметр исходного C-объявления. |
+| `len` | `size_t` | — |
+| `input` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `out` | `@double` | — |
 
 ```c
 ffc_result ffc_parse_double ( size_t len , const char * input , double * out )
@@ -494,10 +496,10 @@ ffc_result ffc_parse_double ( size_t len , const char * input , double * out )
 
 **Native result:** `ffc_result`.
 
-**Форма вызова:**
+**Форма вызова [`ffc_parse_double`](../db.lm2#L16122):**
 
 ```lm2
-db\redis\hiredis\ffc_parse_double(len := input_len; input := input_input; out := input_out)
+db\redis\hiredis\ffc_parse_double(input_len input_input input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -512,11 +514,11 @@ db\redis\hiredis\ffc_parse_double(len := input_len; input := input_input; out :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `input` | `const char *` | Параметр исходного C-объявления. |
-| `outcome` | `ffc_outcome *` | Параметр исходного C-объявления. |
+| `len` | `size_t` | — |
+| `input` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `outcome` | `@c.ffc_outcome` | — |
 
 ```c
 double ffc_parse_double_simple ( size_t len , const char * input , ffc_outcome * outcome )
@@ -526,10 +528,10 @@ double ffc_parse_double_simple ( size_t len , const char * input , ffc_outcome *
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`ffc_parse_double_simple`](../db.lm2#L16093):**
 
 ```lm2
-db\redis\hiredis\ffc_parse_double_simple(len := input_len; input := input_input; outcome := input_outcome)
+db\redis\hiredis\ffc_parse_double_simple(input_len input_input input_outcome)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -542,11 +544,11 @@ db\redis\hiredis\ffc_parse_double_simple(len := input_len; input := input_input;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `s` | `const char *` | Параметр исходного C-объявления. |
-| `out` | `float *` | Параметр исходного C-объявления. |
+| `len` | `size_t` | — |
+| `s` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `out` | `@float` | — |
 
 ```c
 ffc_result ffc_parse_float ( size_t len , const char * s , float * out )
@@ -554,10 +556,10 @@ ffc_result ffc_parse_float ( size_t len , const char * s , float * out )
 
 **Native result:** `ffc_result`.
 
-**Форма вызова:**
+**Форма вызова [`ffc_parse_float`](../db.lm2#L16136):**
 
 ```lm2
-db\redis\hiredis\ffc_parse_float(len := input_len; s := input_s; out := input_out)
+db\redis\hiredis\ffc_parse_float(input_len input_s input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -572,11 +574,11 @@ db\redis\hiredis\ffc_parse_float(len := input_len; s := input_s; out := input_ou
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `s` | `const char *` | Параметр исходного C-объявления. |
-| `outcome` | `ffc_outcome *` | Параметр исходного C-объявления. |
+| `len` | `size_t` | — |
+| `s` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `outcome` | `@c.ffc_outcome` | — |
 
 ```c
 float ffc_parse_float_simple ( size_t len , const char * s , ffc_outcome * outcome )
@@ -586,10 +588,10 @@ float ffc_parse_float_simple ( size_t len , const char * s , ffc_outcome * outco
 
 **Native result:** `float`.
 
-**Форма вызова:**
+**Форма вызова [`ffc_parse_float_simple`](../db.lm2#L16108):**
 
 ```lm2
-db\redis\hiredis\ffc_parse_float_simple(len := input_len; s := input_s; outcome := input_outcome)
+db\redis\hiredis\ffc_parse_float_simple(input_len input_s input_outcome)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -602,12 +604,12 @@ db\redis\hiredis\ffc_parse_float_simple(len := input_len; s := input_s; outcome 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `input` | `const char *` | Параметр исходного C-объявления. |
-| `base` | `int` | Параметр исходного C-объявления. |
-| `out` | `int32_t *` | Параметр исходного C-объявления. |
+| `len` | `size_t` | — |
+| `input` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `base` | `int` | — |
+| `out` | `@c.int32_t` | — |
 
 ```c
 ffc_result ffc_parse_i32 ( size_t len , const char * input , int base , int32_t * out )
@@ -615,10 +617,10 @@ ffc_result ffc_parse_i32 ( size_t len , const char * input , int base , int32_t 
 
 **Native result:** `ffc_result`.
 
-**Форма вызова:**
+**Форма вызова [`ffc_parse_i32`](../db.lm2#L16029):**
 
 ```lm2
-db\redis\hiredis\ffc_parse_i32(len := input_len; input := input_input; base := input_base; out := input_out)
+db\redis\hiredis\ffc_parse_i32(input_len input_input input_base input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -633,12 +635,12 @@ db\redis\hiredis\ffc_parse_i32(len := input_len; input := input_input; base := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `input` | `const char *` | Параметр исходного C-объявления. |
-| `base` | `int` | Параметр исходного C-объявления. |
-| `outcome` | `ffc_outcome *` | Параметр исходного C-объявления. |
+| `len` | `size_t` | — |
+| `input` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `base` | `int` | — |
+| `outcome` | `@c.ffc_outcome` | — |
 
 ```c
 int32_t ffc_parse_i32_simple ( size_t len , const char * input , int base , ffc_outcome * outcome )
@@ -646,10 +648,10 @@ int32_t ffc_parse_i32_simple ( size_t len , const char * input , int base , ffc_
 
 **Native result:** `int32_t`.
 
-**Форма вызова:**
+**Форма вызова [`ffc_parse_i32_simple`](../db.lm2#L15966):**
 
 ```lm2
-db\redis\hiredis\ffc_parse_i32_simple(len := input_len; input := input_input; base := input_base; outcome := input_outcome)
+db\redis\hiredis\ffc_parse_i32_simple(input_len input_input input_base input_outcome)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -664,12 +666,12 @@ db\redis\hiredis\ffc_parse_i32_simple(len := input_len; input := input_input; ba
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `input` | `const char *` | Параметр исходного C-объявления. |
-| `base` | `int` | Параметр исходного C-объявления. |
-| `out` | `int64_t *` | Параметр исходного C-объявления. |
+| `len` | `size_t` | — |
+| `input` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `base` | `int` | — |
+| `out` | `@c.int64_t` | — |
 
 ```c
 ffc_result ffc_parse_i64 ( size_t len , const char * input , int base , int64_t * out )
@@ -677,10 +679,10 @@ ffc_result ffc_parse_i64 ( size_t len , const char * input , int base , int64_t 
 
 **Native result:** `ffc_result`.
 
-**Форма вызова:**
+**Форма вызова [`ffc_parse_i64`](../db.lm2#L16045):**
 
 ```lm2
-db\redis\hiredis\ffc_parse_i64(len := input_len; input := input_input; base := input_base; out := input_out)
+db\redis\hiredis\ffc_parse_i64(input_len input_input input_base input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -695,12 +697,12 @@ db\redis\hiredis\ffc_parse_i64(len := input_len; input := input_input; base := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `input` | `const char *` | Параметр исходного C-объявления. |
-| `base` | `int` | Параметр исходного C-объявления. |
-| `outcome` | `ffc_outcome *` | Параметр исходного C-объявления. |
+| `len` | `size_t` | — |
+| `input` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `base` | `int` | — |
+| `outcome` | `@c.ffc_outcome` | — |
 
 ```c
 int64_t ffc_parse_i64_simple ( size_t len , const char * input , int base , ffc_outcome * outcome )
@@ -710,10 +712,10 @@ int64_t ffc_parse_i64_simple ( size_t len , const char * input , int base , ffc_
 
 **Native result:** `int64_t`.
 
-**Форма вызова:**
+**Форма вызова [`ffc_parse_i64_simple`](../db.lm2#L15983):**
 
 ```lm2
-db\redis\hiredis\ffc_parse_i64_simple(len := input_len; input := input_input; base := input_base; outcome := input_outcome)
+db\redis\hiredis\ffc_parse_i64_simple(input_len input_input input_base input_outcome)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -726,11 +728,11 @@ db\redis\hiredis\ffc_parse_i64_simple(len := input_len; input := input_input; ba
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `start` | `const char *` | Параметр исходного C-объявления. |
-| `end` | `const char *` | Параметр исходного C-объявления. |
-| `out` | `ffc_json_number *` | Параметр исходного C-объявления. |
+| `start` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `end` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `out` | `@c.ffc_json_number` | — |
 
 ```c
 ffc_result ffc_parse_json_number ( const char * start , const char * end , ffc_json_number * out )
@@ -738,10 +740,10 @@ ffc_result ffc_parse_json_number ( const char * start , const char * end , ffc_j
 
 **Native result:** `ffc_result`.
 
-**Форма вызова:**
+**Форма вызова [`ffc_parse_json_number`](../db.lm2#L14584):**
 
 ```lm2
-db\redis\hiredis\ffc_parse_json_number(start := input_start; end := input_end; out := input_out)
+db\redis\hiredis\ffc_parse_json_number(input_start input_end input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -766,7 +768,7 @@ ffc_parse_options ffc_parse_options_default ( void )
 
 **Native result:** `ffc_parse_options`.
 
-**Форма вызова:**
+**Форма вызова [`ffc_parse_options_default`](../db.lm2#L16146):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_options_default()
@@ -782,12 +784,12 @@ db\redis\hiredis\ffc_parse_options_default()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `input` | `const char *` | Параметр исходного C-объявления. |
-| `base` | `int` | Параметр исходного C-объявления. |
-| `out` | `uint32_t *` | Параметр исходного C-объявления. |
+| `len` | `size_t` | — |
+| `input` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `base` | `int` | — |
+| `out` | `@c.uint32_t` | — |
 
 ```c
 ffc_result ffc_parse_u32 ( size_t len , const char * input , int base , uint32_t * out )
@@ -795,10 +797,10 @@ ffc_result ffc_parse_u32 ( size_t len , const char * input , int base , uint32_t
 
 **Native result:** `ffc_result`.
 
-**Форма вызова:**
+**Форма вызова [`ffc_parse_u32`](../db.lm2#L16061):**
 
 ```lm2
-db\redis\hiredis\ffc_parse_u32(len := input_len; input := input_input; base := input_base; out := input_out)
+db\redis\hiredis\ffc_parse_u32(input_len input_input input_base input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -813,12 +815,12 @@ db\redis\hiredis\ffc_parse_u32(len := input_len; input := input_input; base := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `input` | `const char *` | Параметр исходного C-объявления. |
-| `base` | `int` | Параметр исходного C-объявления. |
-| `outcome` | `ffc_outcome *` | Параметр исходного C-объявления. |
+| `len` | `size_t` | — |
+| `input` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `base` | `int` | — |
+| `outcome` | `@c.ffc_outcome` | — |
 
 ```c
 uint32_t ffc_parse_u32_simple ( size_t len , const char * input , int base , ffc_outcome * outcome )
@@ -826,10 +828,10 @@ uint32_t ffc_parse_u32_simple ( size_t len , const char * input , int base , ffc
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`ffc_parse_u32_simple`](../db.lm2#L15998):**
 
 ```lm2
-db\redis\hiredis\ffc_parse_u32_simple(len := input_len; input := input_input; base := input_base; outcome := input_outcome)
+db\redis\hiredis\ffc_parse_u32_simple(input_len input_input input_base input_outcome)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -844,12 +846,12 @@ db\redis\hiredis\ffc_parse_u32_simple(len := input_len; input := input_input; ba
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `input` | `const char *` | Параметр исходного C-объявления. |
-| `base` | `int` | Параметр исходного C-объявления. |
-| `out` | `uint64_t *` | Параметр исходного C-объявления. |
+| `len` | `size_t` | — |
+| `input` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `base` | `int` | — |
+| `out` | `@c.uint64_t` | — |
 
 ```c
 ffc_result ffc_parse_u64 ( size_t len , const char * input , int base , uint64_t * out )
@@ -857,10 +859,10 @@ ffc_result ffc_parse_u64 ( size_t len , const char * input , int base , uint64_t
 
 **Native result:** `ffc_result`.
 
-**Форма вызова:**
+**Форма вызова [`ffc_parse_u64`](../db.lm2#L16077):**
 
 ```lm2
-db\redis\hiredis\ffc_parse_u64(len := input_len; input := input_input; base := input_base; out := input_out)
+db\redis\hiredis\ffc_parse_u64(input_len input_input input_base input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -875,12 +877,12 @@ db\redis\hiredis\ffc_parse_u64(len := input_len; input := input_input; base := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `input` | `const char *` | Параметр исходного C-объявления. |
-| `base` | `int` | Параметр исходного C-объявления. |
-| `outcome` | `ffc_outcome *` | Параметр исходного C-объявления. |
+| `len` | `size_t` | — |
+| `input` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `base` | `int` | — |
+| `outcome` | `@c.ffc_outcome` | — |
 
 ```c
 uint64_t ffc_parse_u64_simple ( size_t len , const char * input , int base , ffc_outcome * outcome )
@@ -888,10 +890,10 @@ uint64_t ffc_parse_u64_simple ( size_t len , const char * input , int base , ffc
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`ffc_parse_u64_simple`](../db.lm2#L16013):**
 
 ```lm2
-db\redis\hiredis\ffc_parse_u64_simple(len := input_len; input := input_input; base := input_base; outcome := input_outcome)
+db\redis\hiredis\ffc_parse_u64_simple(input_len input_input input_base input_outcome)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -906,9 +908,9 @@ db\redis\hiredis\ffc_parse_u64_simple(len := input_len; input := input_input; ba
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `redisRunLoop` | `RedisRunLoop *` | Параметр исходного C-объявления. |
+| `redisRunLoop` | `@c.RedisRunLoop` | — |
 
 ```c
 static int freeRedisRunLoop ( RedisRunLoop * redisRunLoop )
@@ -916,10 +918,10 @@ static int freeRedisRunLoop ( RedisRunLoop * redisRunLoop )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`freeRedisRunLoop`](../db.lm2#L16527):**
 
 ```lm2
-db\redis\hiredis\freeRedisRunLoop(redisRunLoop := input_redisRunLoop)
+db\redis\hiredis\freeRedisRunLoop(input_redisRunLoop)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -934,9 +936,9 @@ db\redis\hiredis\freeRedisRunLoop(redisRunLoop := input_redisRunLoop)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reply` | `void *` | Параметр исходного C-объявления. |
+| `reply` | `@` | — |
 
 ```c
 void freeReplyObject ( void * reply )
@@ -968,10 +970,10 @@ free(argv);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis по host/port либо через socket Unix; по умолчанию 127.0.0.1:6379.
 
-**Форма вызова:**
+**Форма вызова [`freeReplyObject`](../db.lm2#L16471):**
 
 ```lm2
-db\redis\hiredis\freeReplyObject(reply := input_reply)
+db\redis\hiredis\freeReplyObject(input_reply)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -984,10 +986,10 @@ db\redis\hiredis\freeReplyObject(reply := input_reply)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmemb` | `size_t` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
+| `nmemb` | `size_t` | — |
+| `size` | `size_t` | — |
 
 ```c
 void * hi_calloc ( size_t nmemb , size_t size )
@@ -995,10 +997,10 @@ void * hi_calloc ( size_t nmemb , size_t size )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`hi_calloc`](../db.lm2#L16794):**
 
 ```lm2
-db\redis\hiredis\hi_calloc(nmemb := input_nmemb; size := input_size)
+db\redis\hiredis\hi_calloc(input_nmemb input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1013,9 +1015,9 @@ db\redis\hiredis\hi_calloc(nmemb := input_nmemb; size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ptr` | `void *` | Параметр исходного C-объявления. |
+| `ptr` | `@` | — |
 
 ```c
 void hi_free ( void * ptr )
@@ -1023,10 +1025,10 @@ void hi_free ( void * ptr )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`hi_free`](../db.lm2#L16457):**
 
 ```lm2
-db\redis\hiredis\hi_free(ptr := input_ptr)
+db\redis\hiredis\hi_free(input_ptr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1041,9 +1043,9 @@ db\redis\hiredis\hi_free(ptr := input_ptr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `size` | `size_t` | Параметр исходного C-объявления. |
+| `size` | `size_t` | — |
 
 ```c
 void * hi_malloc ( size_t size )
@@ -1051,10 +1053,10 @@ void * hi_malloc ( size_t size )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`hi_malloc`](../db.lm2#L16803):**
 
 ```lm2
-db\redis\hiredis\hi_malloc(size := input_size)
+db\redis\hiredis\hi_malloc(input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1069,10 +1071,10 @@ db\redis\hiredis\hi_malloc(size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ptr` | `void *` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
+| `ptr` | `@` | — |
+| `size` | `size_t` | — |
 
 ```c
 void * hi_realloc ( void * ptr , size_t size )
@@ -1080,10 +1082,10 @@ void * hi_realloc ( void * ptr , size_t size )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`hi_realloc`](../db.lm2#L15094):**
 
 ```lm2
-db\redis\hiredis\hi_realloc(ptr := input_ptr; size := input_size)
+db\redis\hiredis\hi_realloc(input_ptr input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1098,9 +1100,9 @@ db\redis\hiredis\hi_realloc(ptr := input_ptr; size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const char *` | Параметр исходного C-объявления. |
+| `str` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
 
 ```c
 char * hi_strdup ( const char * str )
@@ -1108,10 +1110,10 @@ char * hi_strdup ( const char * str )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`hi_strdup`](../db.lm2#L14106):**
 
 ```lm2
-db\redis\hiredis\hi_strdup(str := input_str)
+db\redis\hiredis\hi_strdup(input_str)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1136,7 +1138,7 @@ void hiredisResetAllocators ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`hiredisResetAllocators`](../db.lm2#L16194):**
 
 ```lm2
 db\redis\hiredis\hiredisResetAllocators()
@@ -1152,9 +1154,9 @@ db\redis\hiredis\hiredisResetAllocators()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ha` | `hiredisAllocFuncs *` | Параметр исходного C-объявления. |
+| `ha` | `@c.hiredisAllocFuncs` | — |
 
 ```c
 hiredisAllocFuncs hiredisSetAllocators ( hiredisAllocFuncs * ha )
@@ -1164,10 +1166,10 @@ hiredisAllocFuncs hiredisSetAllocators ( hiredisAllocFuncs * ha )
 
 **Native result:** `hiredisAllocFuncs`.
 
-**Форма вызова:**
+**Форма вызова [`hiredisSetAllocators`](../db.lm2#L16567):**
 
 ```lm2
-db\redis\hiredis\hiredisSetAllocators(ha := input_ha)
+db\redis\hiredis\hiredisSetAllocators(input_ha)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1180,9 +1182,9 @@ db\redis\hiredis\hiredisSetAllocators(ha := input_ha)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `uv_handle_t *` | Параметр исходного C-объявления. |
+| `handle` | `@c.uv_handle_t` | — |
 
 ```c
 static void on_handle_close ( uv_handle_t * handle )
@@ -1190,10 +1192,10 @@ static void on_handle_close ( uv_handle_t * handle )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`on_handle_close`](../db.lm2#L16768):**
 
 ```lm2
-db\redis\hiredis\on_handle_close(handle := input_handle)
+db\redis\hiredis\on_handle_close(input_handle)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1208,9 +1210,9 @@ db\redis\hiredis\on_handle_close(handle := input_handle)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `uv_handle_t *` | Параметр исходного C-объявления. |
+| `handle` | `@c.uv_handle_t` | — |
 
 ```c
 static void on_timer_close ( uv_handle_t * handle )
@@ -1218,10 +1220,10 @@ static void on_timer_close ( uv_handle_t * handle )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`on_timer_close`](../db.lm2#L16773):**
 
 ```lm2
-db\redis\hiredis\on_timer_close(handle := input_handle)
+db\redis\hiredis\on_timer_close(input_handle)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1236,9 +1238,9 @@ db\redis\hiredis\on_timer_close(handle := input_handle)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisAeAddRead ( void * privdata )
@@ -1246,10 +1248,10 @@ static void redisAeAddRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisAeAddRead`](../db.lm2#L16244):**
 
 ```lm2
-db\redis\hiredis\redisAeAddRead(privdata := input_privdata)
+db\redis\hiredis\redisAeAddRead(input_privdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1264,9 +1266,9 @@ db\redis\hiredis\redisAeAddRead(privdata := input_privdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisAeAddWrite ( void * privdata )
@@ -1274,10 +1276,10 @@ static void redisAeAddWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisAeAddWrite`](../db.lm2#L16249):**
 
 ```lm2
-db\redis\hiredis\redisAeAddWrite(privdata := input_privdata)
+db\redis\hiredis\redisAeAddWrite(input_privdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1292,10 +1294,10 @@ db\redis\hiredis\redisAeAddWrite(privdata := input_privdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `loop` | `aeEventLoop *` | Параметр исходного C-объявления. |
-| `ac` | `redisAsyncContext *` | Параметр исходного C-объявления. |
+| `loop` | `@c.aeEventLoop` | — |
+| `ac` | `@c.redisAsyncContext` | — |
 
 ```c
 static int redisAeAttach ( aeEventLoop * loop , redisAsyncContext * ac )
@@ -1303,10 +1305,10 @@ static int redisAeAttach ( aeEventLoop * loop , redisAsyncContext * ac )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisAeAttach`](../db.lm2#L15172):**
 
 ```lm2
-db\redis\hiredis\redisAeAttach(loop := input_loop; ac := input_ac)
+db\redis\hiredis\redisAeAttach(input_loop input_ac)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1321,9 +1323,9 @@ db\redis\hiredis\redisAeAttach(loop := input_loop; ac := input_ac)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisAeCleanup ( void * privdata )
@@ -1331,10 +1333,10 @@ static void redisAeCleanup ( void * privdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisAeCleanup`](../db.lm2#L16254):**
 
 ```lm2
-db\redis\hiredis\redisAeCleanup(privdata := input_privdata)
+db\redis\hiredis\redisAeCleanup(input_privdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1349,9 +1351,9 @@ db\redis\hiredis\redisAeCleanup(privdata := input_privdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisAeDelRead ( void * privdata )
@@ -1359,10 +1361,10 @@ static void redisAeDelRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisAeDelRead`](../db.lm2#L16259):**
 
 ```lm2
-db\redis\hiredis\redisAeDelRead(privdata := input_privdata)
+db\redis\hiredis\redisAeDelRead(input_privdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1377,9 +1379,9 @@ db\redis\hiredis\redisAeDelRead(privdata := input_privdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisAeDelWrite ( void * privdata )
@@ -1387,10 +1389,10 @@ static void redisAeDelWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisAeDelWrite`](../db.lm2#L16264):**
 
 ```lm2
-db\redis\hiredis\redisAeDelWrite(privdata := input_privdata)
+db\redis\hiredis\redisAeDelWrite(input_privdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1405,12 +1407,12 @@ db\redis\hiredis\redisAeDelWrite(privdata := input_privdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `el` | `aeEventLoop *` | Параметр исходного C-объявления. |
-| `fd` | `int` | Параметр исходного C-объявления. |
-| `privdata` | `void *` | Параметр исходного C-объявления. |
-| `mask` | `int` | Параметр исходного C-объявления. |
+| `el` | `@c.aeEventLoop` | — |
+| `fd` | `int` | — |
+| `privdata` | `@` | — |
+| `mask` | `int` | — |
 
 ```c
 static void redisAeReadEvent ( aeEventLoop * el , int fd , void * privdata , int mask )
@@ -1418,10 +1420,10 @@ static void redisAeReadEvent ( aeEventLoop * el , int fd , void * privdata , int
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisAeReadEvent`](../db.lm2#L15152):**
 
 ```lm2
-db\redis\hiredis\redisAeReadEvent(el := input_el; fd := input_fd; privdata := input_privdata; mask := input_mask)
+db\redis\hiredis\redisAeReadEvent(input_el input_fd input_privdata input_mask)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1436,12 +1438,12 @@ db\redis\hiredis\redisAeReadEvent(el := input_el; fd := input_fd; privdata := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `el` | `aeEventLoop *` | Параметр исходного C-объявления. |
-| `fd` | `int` | Параметр исходного C-объявления. |
-| `privdata` | `void *` | Параметр исходного C-объявления. |
-| `mask` | `int` | Параметр исходного C-объявления. |
+| `el` | `@c.aeEventLoop` | — |
+| `fd` | `int` | — |
+| `privdata` | `@` | — |
+| `mask` | `int` | — |
 
 ```c
 static void redisAeWriteEvent ( aeEventLoop * el , int fd , void * privdata , int mask )
@@ -1449,10 +1451,10 @@ static void redisAeWriteEvent ( aeEventLoop * el , int fd , void * privdata , in
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisAeWriteEvent`](../db.lm2#L15160):**
 
 ```lm2
-db\redis\hiredis\redisAeWriteEvent(el := input_el; fd := input_fd; privdata := input_privdata; mask := input_mask)
+db\redis\hiredis\redisAeWriteEvent(input_el input_fd input_privdata input_mask)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1467,13 +1469,13 @@ db\redis\hiredis\redisAeWriteEvent(el := input_el; fd := input_fd; privdata := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `redisContext *` | Параметр исходного C-объявления. |
-| `format` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `c` | `@c.redisContext` | — |
+| `format` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 int redisAppendCommand ( redisContext * c , const char * format , ... )
@@ -1481,7 +1483,7 @@ int redisAppendCommand ( redisContext * c , const char * format , ... )
 
 **Native result:** `int`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `redisAppendCommand`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [hiredis.h:347](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L347)
 
@@ -1493,12 +1495,12 @@ int redisAppendCommand ( redisContext * c , const char * format , ... )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `redisContext *` | Параметр исходного C-объявления. |
-| `argc` | `int` | Параметр исходного C-объявления. |
-| `argv` | `const char * *` | Параметр исходного C-объявления. |
-| `argvlen` | `const size_t *` | Параметр исходного C-объявления. |
+| `c` | `@c.redisContext` | — |
+| `argc` | `int` | — |
+| `argv` | `c.lmx_databases_hiredis_readonly_char_5cf187b9a7` | — |
+| `argvlen` | `c.lmx_databases_hiredis_readonly_size_t_13549e12b0` | — |
 
 ```c
 int redisAppendCommandArgv ( redisContext * c , int argc , const char * * argv , const size_t * argvlen )
@@ -1506,10 +1508,10 @@ int redisAppendCommandArgv ( redisContext * c , int argc , const char * * argv ,
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisAppendCommandArgv`](../db.lm2#L15623):**
 
 ```lm2
-db\redis\hiredis\redisAppendCommandArgv(c := input_c; argc := input_argc; argv := input_argv; argvlen := input_argvlen)
+db\redis\hiredis\redisAppendCommandArgv(input_c input_argc input_argv input_argvlen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1524,11 +1526,11 @@ db\redis\hiredis\redisAppendCommandArgv(c := input_c; argc := input_argc; argv :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `redisContext *` | Параметр исходного C-объявления. |
-| `cmd` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
+| `c` | `@c.redisContext` | — |
+| `cmd` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `len` | `size_t` | — |
 
 ```c
 int redisAppendFormattedCommand ( redisContext * c , const char * cmd , size_t len )
@@ -1538,10 +1540,10 @@ int redisAppendFormattedCommand ( redisContext * c , const char * cmd , size_t l
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisAppendFormattedCommand`](../db.lm2#L15509):**
 
 ```lm2
-db\redis\hiredis\redisAppendFormattedCommand(c := input_c; cmd := input_cmd; len := input_len)
+db\redis\hiredis\redisAppendFormattedCommand(input_c input_cmd input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1554,15 +1556,15 @@ db\redis\hiredis\redisAppendFormattedCommand(c := input_c; cmd := input_cmd; len
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Параметр исходного C-объявления. |
-| `fn` | `redisCallbackFn *` | Параметр исходного C-объявления. |
-| `privdata` | `void *` | Параметр исходного C-объявления. |
-| `format` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `ac` | `@c.redisAsyncContext` | — |
+| `fn` | `@c.redisCallbackFn` | — |
+| `privdata` | `@` | — |
+| `format` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 int redisAsyncCommand ( redisAsyncContext * ac , redisCallbackFn * fn , void * privdata , const char * format , ... )
@@ -1570,7 +1572,7 @@ int redisAsyncCommand ( redisAsyncContext * ac , redisCallbackFn * fn , void * p
 
 **Native result:** `int`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `redisAsyncCommand`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 **Фрагмент исходного примера:**
 
@@ -1602,14 +1604,14 @@ int redisAsyncCommand ( redisAsyncContext * ac , redisCallbackFn * fn , void * p
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Параметр исходного C-объявления. |
-| `fn` | `redisCallbackFn *` | Параметр исходного C-объявления. |
-| `privdata` | `void *` | Параметр исходного C-объявления. |
-| `argc` | `int` | Параметр исходного C-объявления. |
-| `argv` | `const char * *` | Параметр исходного C-объявления. |
-| `argvlen` | `const size_t *` | Параметр исходного C-объявления. |
+| `ac` | `@c.redisAsyncContext` | — |
+| `fn` | `@c.redisCallbackFn` | — |
+| `privdata` | `@` | — |
+| `argc` | `int` | — |
+| `argv` | `c.lmx_databases_hiredis_readonly_char_5cf187b9a7` | — |
+| `argvlen` | `c.lmx_databases_hiredis_readonly_size_t_13549e12b0` | — |
 
 ```c
 int redisAsyncCommandArgv ( redisAsyncContext * ac , redisCallbackFn * fn , void * privdata , int argc , const char * * argv , const size_t * argvlen )
@@ -1617,10 +1619,10 @@ int redisAsyncCommandArgv ( redisAsyncContext * ac , redisCallbackFn * fn , void
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisAsyncCommandArgv`](../db.lm2#L15413):**
 
 ```lm2
-db\redis\hiredis\redisAsyncCommandArgv(ac := input_ac; fn := input_fn; privdata := input_privdata; argc := input_argc; argv := input_argv; argvlen := input_argvlen)
+db\redis\hiredis\redisAsyncCommandArgv(input_ac input_fn input_privdata input_argc input_argv input_argvlen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1635,10 +1637,10 @@ db\redis\hiredis\redisAsyncCommandArgv(ac := input_ac; fn := input_fn; privdata 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ip` | `const char *` | Параметр исходного C-объявления. |
-| `port` | `int` | Параметр исходного C-объявления. |
+| `ip` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `port` | `int` | — |
 
 ```c
 redisAsyncContext * redisAsyncConnect ( const char * ip , int port )
@@ -1666,10 +1668,10 @@ int main (int argc, char **argv) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
-**Форма вызова:**
+**Форма вызова [`redisAsyncConnect`](../db.lm2#L14624):**
 
 ```lm2
-db\redis\hiredis\redisAsyncConnect(ip := input_ip; port := input_port)
+db\redis\hiredis\redisAsyncConnect(input_ip input_port)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1684,11 +1686,11 @@ db\redis\hiredis\redisAsyncConnect(ip := input_ip; port := input_port)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ip` | `const char *` | Параметр исходного C-объявления. |
-| `port` | `int` | Параметр исходного C-объявления. |
-| `source_addr` | `const char *` | Параметр исходного C-объявления. |
+| `ip` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `port` | `int` | — |
+| `source_addr` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
 
 ```c
 redisAsyncContext * redisAsyncConnectBind ( const char * ip , int port , const char * source_addr )
@@ -1696,10 +1698,10 @@ redisAsyncContext * redisAsyncConnectBind ( const char * ip , int port , const c
 
 **Native result:** `redisAsyncContext *`.
 
-**Форма вызова:**
+**Форма вызова [`redisAsyncConnectBind`](../db.lm2#L14657):**
 
 ```lm2
-db\redis\hiredis\redisAsyncConnectBind(ip := input_ip; port := input_port; source_addr := input_source_addr)
+db\redis\hiredis\redisAsyncConnectBind(input_ip input_port input_source_addr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1714,11 +1716,11 @@ db\redis\hiredis\redisAsyncConnectBind(ip := input_ip; port := input_port; sourc
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ip` | `const char *` | Параметр исходного C-объявления. |
-| `port` | `int` | Параметр исходного C-объявления. |
-| `source_addr` | `const char *` | Параметр исходного C-объявления. |
+| `ip` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `port` | `int` | — |
+| `source_addr` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
 
 ```c
 redisAsyncContext * redisAsyncConnectBindWithReuse ( const char * ip , int port , const char * source_addr )
@@ -1726,10 +1728,10 @@ redisAsyncContext * redisAsyncConnectBindWithReuse ( const char * ip , int port 
 
 **Native result:** `redisAsyncContext *`.
 
-**Форма вызова:**
+**Форма вызова [`redisAsyncConnectBindWithReuse`](../db.lm2#L14664):**
 
 ```lm2
-db\redis\hiredis\redisAsyncConnectBindWithReuse(ip := input_ip; port := input_port; source_addr := input_source_addr)
+db\redis\hiredis\redisAsyncConnectBindWithReuse(input_ip input_port input_source_addr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1744,9 +1746,9 @@ db\redis\hiredis\redisAsyncConnectBindWithReuse(ip := input_ip; port := input_po
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `const char *` | Параметр исходного C-объявления. |
+| `path` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
 
 ```c
 redisAsyncContext * redisAsyncConnectUnix ( const char * path )
@@ -1754,10 +1756,10 @@ redisAsyncContext * redisAsyncConnectUnix ( const char * path )
 
 **Native result:** `redisAsyncContext *`.
 
-**Форма вызова:**
+**Форма вызова [`redisAsyncConnectUnix`](../db.lm2#L14083):**
 
 ```lm2
-db\redis\hiredis\redisAsyncConnectUnix(path := input_path)
+db\redis\hiredis\redisAsyncConnectUnix(input_path)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1772,9 +1774,9 @@ db\redis\hiredis\redisAsyncConnectUnix(path := input_path)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `options` | `const redisOptions *` | Параметр исходного C-объявления. |
+| `options` | `c.lmx_databases_hiredis_readonly_redisOptions_399ceaa51e` | — |
 
 ```c
 redisAsyncContext * redisAsyncConnectWithOptions ( const redisOptions * options )
@@ -1784,10 +1786,10 @@ function, прокси-сервер для Hiredis
 
 **Native result:** `redisAsyncContext *`.
 
-**Форма вызова:**
+**Форма вызова [`redisAsyncConnectWithOptions`](../db.lm2#L14117):**
 
 ```lm2
-db\redis\hiredis\redisAsyncConnectWithOptions(options := input_options)
+db\redis\hiredis\redisAsyncConnectWithOptions(input_options)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1800,9 +1802,9 @@ db\redis\hiredis\redisAsyncConnectWithOptions(options := input_options)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Параметр исходного C-объявления. |
+| `ac` | `@c.redisAsyncContext` | — |
 
 ```c
 void redisAsyncDisconnect ( redisAsyncContext * ac )
@@ -1832,10 +1834,10 @@ void connectCallback(const redisAsyncContext *c, int status) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
-**Форма вызова:**
+**Форма вызова [`redisAsyncDisconnect`](../db.lm2#L16612):**
 
 ```lm2
-db\redis\hiredis\redisAsyncDisconnect(ac := input_ac)
+db\redis\hiredis\redisAsyncDisconnect(input_ac)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1848,13 +1850,13 @@ db\redis\hiredis\redisAsyncDisconnect(ac := input_ac)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Параметр исходного C-объявления. |
-| `fn` | `redisCallbackFn *` | Параметр исходного C-объявления. |
-| `privdata` | `void *` | Параметр исходного C-объявления. |
-| `cmd` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
+| `ac` | `@c.redisAsyncContext` | — |
+| `fn` | `@c.redisCallbackFn` | — |
+| `privdata` | `@` | — |
+| `cmd` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `len` | `size_t` | — |
 
 ```c
 int redisAsyncFormattedCommand ( redisAsyncContext * ac , redisCallbackFn * fn , void * privdata , const char * cmd , size_t len )
@@ -1862,10 +1864,10 @@ int redisAsyncFormattedCommand ( redisAsyncContext * ac , redisCallbackFn * fn ,
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisAsyncFormattedCommand`](../db.lm2#L15373):**
 
 ```lm2
-db\redis\hiredis\redisAsyncFormattedCommand(ac := input_ac; fn := input_fn; privdata := input_privdata; cmd := input_cmd; len := input_len)
+db\redis\hiredis\redisAsyncFormattedCommand(input_ac input_fn input_privdata input_cmd input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1880,9 +1882,9 @@ db\redis\hiredis\redisAsyncFormattedCommand(ac := input_ac; fn := input_fn; priv
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Параметр исходного C-объявления. |
+| `ac` | `@c.redisAsyncContext` | — |
 
 ```c
 void redisAsyncFree ( redisAsyncContext * ac )
@@ -1892,10 +1894,10 @@ void redisAsyncFree ( redisAsyncContext * ac )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisAsyncFree`](../db.lm2#L16620):**
 
 ```lm2
-db\redis\hiredis\redisAsyncFree(ac := input_ac)
+db\redis\hiredis\redisAsyncFree(input_ac)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1908,9 +1910,9 @@ db\redis\hiredis\redisAsyncFree(ac := input_ac)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Параметр исходного C-объявления. |
+| `ac` | `@c.redisAsyncContext` | — |
 
 ```c
 void redisAsyncHandleRead ( redisAsyncContext * ac )
@@ -1923,10 +1925,10 @@ void redisAsyncHandleRead ( redisAsyncContext * ac )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisAsyncHandleRead`](../db.lm2#L16626):**
 
 ```lm2
-db\redis\hiredis\redisAsyncHandleRead(ac := input_ac)
+db\redis\hiredis\redisAsyncHandleRead(input_ac)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1939,9 +1941,9 @@ db\redis\hiredis\redisAsyncHandleRead(ac := input_ac)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Параметр исходного C-объявления. |
+| `ac` | `@c.redisAsyncContext` | — |
 
 ```c
 void redisAsyncHandleTimeout ( redisAsyncContext * ac )
@@ -1949,10 +1951,10 @@ void redisAsyncHandleTimeout ( redisAsyncContext * ac )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisAsyncHandleTimeout`](../db.lm2#L16631):**
 
 ```lm2
-db\redis\hiredis\redisAsyncHandleTimeout(ac := input_ac)
+db\redis\hiredis\redisAsyncHandleTimeout(input_ac)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1967,9 +1969,9 @@ db\redis\hiredis\redisAsyncHandleTimeout(ac := input_ac)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Параметр исходного C-объявления. |
+| `ac` | `@c.redisAsyncContext` | — |
 
 ```c
 void redisAsyncHandleWrite ( redisAsyncContext * ac )
@@ -1977,10 +1979,10 @@ void redisAsyncHandleWrite ( redisAsyncContext * ac )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisAsyncHandleWrite`](../db.lm2#L16636):**
 
 ```lm2
-db\redis\hiredis\redisAsyncHandleWrite(ac := input_ac)
+db\redis\hiredis\redisAsyncHandleWrite(input_ac)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1995,9 +1997,9 @@ db\redis\hiredis\redisAsyncHandleWrite(ac := input_ac)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Параметр исходного C-объявления. |
+| `ac` | `@c.redisAsyncContext` | — |
 
 ```c
 void redisAsyncRead ( redisAsyncContext * ac )
@@ -2005,10 +2007,10 @@ void redisAsyncRead ( redisAsyncContext * ac )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisAsyncRead`](../db.lm2#L16641):**
 
 ```lm2
-db\redis\hiredis\redisAsyncRead(ac := input_ac)
+db\redis\hiredis\redisAsyncRead(input_ac)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2023,10 +2025,10 @@ db\redis\hiredis\redisAsyncRead(ac := input_ac)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Параметр исходного C-объявления. |
-| `fn` | `redisConnectCallback *` | Параметр исходного C-объявления. |
+| `ac` | `@c.redisAsyncContext` | — |
+| `fn` | `@c.redisConnectCallback` | — |
 
 ```c
 int redisAsyncSetConnectCallback ( redisAsyncContext * ac , redisConnectCallback * fn )
@@ -2054,10 +2056,10 @@ while (!exit_loop)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
-**Форма вызова:**
+**Форма вызова [`redisAsyncSetConnectCallback`](../db.lm2#L15425):**
 
 ```lm2
-db\redis\hiredis\redisAsyncSetConnectCallback(ac := input_ac; fn := input_fn)
+db\redis\hiredis\redisAsyncSetConnectCallback(input_ac input_fn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2072,10 +2074,10 @@ db\redis\hiredis\redisAsyncSetConnectCallback(ac := input_ac; fn := input_fn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Параметр исходного C-объявления. |
-| `fn` | `redisConnectCallbackNC *` | Параметр исходного C-объявления. |
+| `ac` | `@c.redisAsyncContext` | — |
+| `fn` | `@c.redisConnectCallbackNC` | — |
 
 ```c
 int redisAsyncSetConnectCallbackNC ( redisAsyncContext * ac , redisConnectCallbackNC * fn )
@@ -2083,10 +2085,10 @@ int redisAsyncSetConnectCallbackNC ( redisAsyncContext * ac , redisConnectCallba
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisAsyncSetConnectCallbackNC`](../db.lm2#L15437):**
 
 ```lm2
-db\redis\hiredis\redisAsyncSetConnectCallbackNC(ac := input_ac; fn := input_fn)
+db\redis\hiredis\redisAsyncSetConnectCallbackNC(input_ac input_fn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2101,10 +2103,10 @@ db\redis\hiredis\redisAsyncSetConnectCallbackNC(ac := input_ac; fn := input_fn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Параметр исходного C-объявления. |
-| `fn` | `redisDisconnectCallback *` | Параметр исходного C-объявления. |
+| `ac` | `@c.redisAsyncContext` | — |
+| `fn` | `@c.redisDisconnectCallback` | — |
 
 ```c
 int redisAsyncSetDisconnectCallback ( redisAsyncContext * ac , redisDisconnectCallback * fn )
@@ -2132,10 +2134,10 @@ return 0;
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
-**Форма вызова:**
+**Форма вызова [`redisAsyncSetDisconnectCallback`](../db.lm2#L15449):**
 
 ```lm2
-db\redis\hiredis\redisAsyncSetDisconnectCallback(ac := input_ac; fn := input_fn)
+db\redis\hiredis\redisAsyncSetDisconnectCallback(input_ac input_fn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2150,10 +2152,10 @@ db\redis\hiredis\redisAsyncSetDisconnectCallback(ac := input_ac; fn := input_fn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Параметр исходного C-объявления. |
-| `fn` | `redisAsyncPushFn *` | Параметр исходного C-объявления. |
+| `ac` | `@c.redisAsyncContext` | — |
+| `fn` | `@c.redisAsyncPushFn` | — |
 
 ```c
 redisAsyncPushFn * redisAsyncSetPushCallback ( redisAsyncContext * ac , redisAsyncPushFn * fn )
@@ -2161,10 +2163,10 @@ redisAsyncPushFn * redisAsyncSetPushCallback ( redisAsyncContext * ac , redisAsy
 
 **Native result:** `redisAsyncPushFn *`.
 
-**Форма вызова:**
+**Форма вызова [`redisAsyncSetPushCallback`](../db.lm2#L15355):**
 
 ```lm2
-db\redis\hiredis\redisAsyncSetPushCallback(ac := input_ac; fn := input_fn)
+db\redis\hiredis\redisAsyncSetPushCallback(input_ac input_fn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2179,10 +2181,10 @@ db\redis\hiredis\redisAsyncSetPushCallback(ac := input_ac; fn := input_fn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Параметр исходного C-объявления. |
-| `tv` | `struct timeval` | Параметр исходного C-объявления. |
+| `ac` | `@c.redisAsyncContext` | — |
+| `tv` | `c.lmx_databases_hiredis_struct_timeval_ed7b4392ff` | — |
 
 ```c
 int redisAsyncSetTimeout ( redisAsyncContext * ac , struct timeval tv )
@@ -2190,10 +2192,10 @@ int redisAsyncSetTimeout ( redisAsyncContext * ac , struct timeval tv )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisAsyncSetTimeout`](../db.lm2#L15305):**
 
 ```lm2
-db\redis\hiredis\redisAsyncSetTimeout(ac := input_ac; tv := input_tv)
+db\redis\hiredis\redisAsyncSetTimeout(input_ac input_tv)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2208,9 +2210,9 @@ db\redis\hiredis\redisAsyncSetTimeout(ac := input_ac; tv := input_tv)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Параметр исходного C-объявления. |
+| `ac` | `@c.redisAsyncContext` | — |
 
 ```c
 void redisAsyncWrite ( redisAsyncContext * ac )
@@ -2218,10 +2220,10 @@ void redisAsyncWrite ( redisAsyncContext * ac )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisAsyncWrite`](../db.lm2#L16646):**
 
 ```lm2
-db\redis\hiredis\redisAsyncWrite(ac := input_ac)
+db\redis\hiredis\redisAsyncWrite(input_ac)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2236,9 +2238,9 @@ db\redis\hiredis\redisAsyncWrite(ac := input_ac)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `redisContext *` | Параметр исходного C-объявления. |
+| `c` | `@c.redisContext` | — |
 
 ```c
 int redisBufferRead ( redisContext * c )
@@ -2250,10 +2252,10 @@ int redisBufferRead ( redisContext * c )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisBufferRead`](../db.lm2#L16676):**
 
 ```lm2
-db\redis\hiredis\redisBufferRead(c := input_c)
+db\redis\hiredis\redisBufferRead(input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2266,10 +2268,10 @@ db\redis\hiredis\redisBufferRead(c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `redisContext *` | Параметр исходного C-объявления. |
-| `done` | `int *` | Параметр исходного C-объявления. |
+| `c` | `@c.redisContext` | — |
+| `done` | `@int` | — |
 
 ```c
 int redisBufferWrite ( redisContext * c , int * done )
@@ -2283,10 +2285,10 @@ int redisBufferWrite ( redisContext * c , int * done )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisBufferWrite`](../db.lm2#L15702):**
 
 ```lm2
-db\redis\hiredis\redisBufferWrite(c := input_c; done := input_done)
+db\redis\hiredis\redisBufferWrite(input_c input_done)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2299,10 +2301,10 @@ db\redis\hiredis\redisBufferWrite(c := input_c; done := input_done)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `redisContext *` | Параметр исходного C-объявления. |
-| `completed` | `int *` | Параметр исходного C-объявления. |
+| `c` | `@c.redisContext` | — |
+| `completed` | `@int` | — |
 
 ```c
 int redisCheckConnectDone ( redisContext * c , int * completed )
@@ -2310,10 +2312,10 @@ int redisCheckConnectDone ( redisContext * c , int * completed )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisCheckConnectDone`](../db.lm2#L15690):**
 
 ```lm2
-db\redis\hiredis\redisCheckConnectDone(c := input_c; completed := input_completed)
+db\redis\hiredis\redisCheckConnectDone(input_c input_completed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2328,9 +2330,9 @@ db\redis\hiredis\redisCheckConnectDone(c := input_c; completed := input_complete
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `redisContext *` | Параметр исходного C-объявления. |
+| `c` | `@c.redisContext` | — |
 
 ```c
 int redisCheckSocketError ( redisContext * c )
@@ -2338,10 +2340,10 @@ int redisCheckSocketError ( redisContext * c )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisCheckSocketError`](../db.lm2#L16681):**
 
 ```lm2
-db\redis\hiredis\redisCheckSocketError(c := input_c)
+db\redis\hiredis\redisCheckSocketError(input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2356,13 +2358,13 @@ db\redis\hiredis\redisCheckSocketError(c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `redisContext *` | Параметр исходного C-объявления. |
-| `format` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `c` | `@c.redisContext` | — |
+| `format` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 void * redisCommand ( redisContext * c , const char * format , ... )
@@ -2370,7 +2372,7 @@ void * redisCommand ( redisContext * c , const char * format , ... )
 
 **Native result:** `void *`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `redisCommand`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 **Фрагмент исходного примера:**
 
@@ -2402,12 +2404,12 @@ freeReplyObject(reply);
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `redisContext *` | Параметр исходного C-объявления. |
-| `argc` | `int` | Параметр исходного C-объявления. |
-| `argv` | `const char * *` | Параметр исходного C-объявления. |
-| `argvlen` | `const size_t *` | Параметр исходного C-объявления. |
+| `c` | `@c.redisContext` | — |
+| `argc` | `int` | — |
+| `argv` | `c.lmx_databases_hiredis_readonly_char_5cf187b9a7` | — |
+| `argvlen` | `c.lmx_databases_hiredis_readonly_size_t_13549e12b0` | — |
 
 ```c
 void * redisCommandArgv ( redisContext * c , int argc , const char * * argv , const size_t * argvlen )
@@ -2435,10 +2437,10 @@ if (reply->type == REDIS_REPLY_INTEGER) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis по host/port либо через socket Unix; по умолчанию 127.0.0.1:6379.
 
-**Форма вызова:**
+**Форма вызова [`redisCommandArgv`](../db.lm2#L15638):**
 
 ```lm2
-db\redis\hiredis\redisCommandArgv(c := input_c; argc := input_argc; argv := input_argv; argvlen := input_argvlen)
+db\redis\hiredis\redisCommandArgv(input_c input_argc input_argv input_argvlen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2453,10 +2455,10 @@ db\redis\hiredis\redisCommandArgv(c := input_c; argc := input_argc; argv := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ip` | `const char *` | Параметр исходного C-объявления. |
-| `port` | `int` | Параметр исходного C-объявления. |
+| `ip` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `port` | `int` | — |
 
 ```c
 redisContext * redisConnect ( const char * ip , int port )
@@ -2466,10 +2468,10 @@ redisContext * redisConnect ( const char * ip , int port )
 
 **Native result:** `redisContext *`.
 
-**Форма вызова:**
+**Форма вызова [`redisConnect`](../db.lm2#L14637):**
 
 ```lm2
-db\redis\hiredis\redisConnect(ip := input_ip; port := input_port)
+db\redis\hiredis\redisConnect(input_ip input_port)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2482,11 +2484,11 @@ db\redis\hiredis\redisConnect(ip := input_ip; port := input_port)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ip` | `const char *` | Параметр исходного C-объявления. |
-| `port` | `int` | Параметр исходного C-объявления. |
-| `source_addr` | `const char *` | Параметр исходного C-объявления. |
+| `ip` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `port` | `int` | — |
+| `source_addr` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
 
 ```c
 redisContext * redisConnectBindNonBlock ( const char * ip , int port , const char * source_addr )
@@ -2494,10 +2496,10 @@ redisContext * redisConnectBindNonBlock ( const char * ip , int port , const cha
 
 **Native result:** `redisContext *`.
 
-**Форма вызова:**
+**Форма вызова [`redisConnectBindNonBlock`](../db.lm2#L14677):**
 
 ```lm2
-db\redis\hiredis\redisConnectBindNonBlock(ip := input_ip; port := input_port; source_addr := input_source_addr)
+db\redis\hiredis\redisConnectBindNonBlock(input_ip input_port input_source_addr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2512,11 +2514,11 @@ db\redis\hiredis\redisConnectBindNonBlock(ip := input_ip; port := input_port; so
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ip` | `const char *` | Параметр исходного C-объявления. |
-| `port` | `int` | Параметр исходного C-объявления. |
-| `source_addr` | `const char *` | Параметр исходного C-объявления. |
+| `ip` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `port` | `int` | — |
+| `source_addr` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
 
 ```c
 redisContext * redisConnectBindNonBlockWithReuse ( const char * ip , int port , const char * source_addr )
@@ -2524,10 +2526,10 @@ redisContext * redisConnectBindNonBlockWithReuse ( const char * ip , int port , 
 
 **Native result:** `redisContext *`.
 
-**Форма вызова:**
+**Форма вызова [`redisConnectBindNonBlockWithReuse`](../db.lm2#L14684):**
 
 ```lm2
-db\redis\hiredis\redisConnectBindNonBlockWithReuse(ip := input_ip; port := input_port; source_addr := input_source_addr)
+db\redis\hiredis\redisConnectBindNonBlockWithReuse(input_ip input_port input_source_addr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2542,9 +2544,9 @@ db\redis\hiredis\redisConnectBindNonBlockWithReuse(ip := input_ip; port := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fd` | `redisFD` | Параметр исходного C-объявления. |
+| `fd` | `c.redisFD` | — |
 
 ```c
 redisContext * redisConnectFd ( redisFD fd )
@@ -2552,10 +2554,10 @@ redisContext * redisConnectFd ( redisFD fd )
 
 **Native result:** `redisContext *`.
 
-**Форма вызова:**
+**Форма вызова [`redisConnectFd`](../db.lm2#L14201):**
 
 ```lm2
-db\redis\hiredis\redisConnectFd(fd := input_fd)
+db\redis\hiredis\redisConnectFd(input_fd)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2570,10 +2572,10 @@ db\redis\hiredis\redisConnectFd(fd := input_fd)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ip` | `const char *` | Параметр исходного C-объявления. |
-| `port` | `int` | Параметр исходного C-объявления. |
+| `ip` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `port` | `int` | — |
 
 ```c
 redisContext * redisConnectNonBlock ( const char * ip , int port )
@@ -2581,10 +2583,10 @@ redisContext * redisConnectNonBlock ( const char * ip , int port )
 
 **Native result:** `redisContext *`.
 
-**Форма вызова:**
+**Форма вызова [`redisConnectNonBlock`](../db.lm2#L14643):**
 
 ```lm2
-db\redis\hiredis\redisConnectNonBlock(ip := input_ip; port := input_port)
+db\redis\hiredis\redisConnectNonBlock(input_ip input_port)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2599,9 +2601,9 @@ db\redis\hiredis\redisConnectNonBlock(ip := input_ip; port := input_port)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `const char *` | Параметр исходного C-объявления. |
+| `path` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
 
 ```c
 redisContext * redisConnectUnix ( const char * path )
@@ -2609,10 +2611,10 @@ redisContext * redisConnectUnix ( const char * path )
 
 **Native result:** `redisContext *`.
 
-**Форма вызова:**
+**Форма вызова [`redisConnectUnix`](../db.lm2#L14092):**
 
 ```lm2
-db\redis\hiredis\redisConnectUnix(path := input_path)
+db\redis\hiredis\redisConnectUnix(input_path)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2627,9 +2629,9 @@ db\redis\hiredis\redisConnectUnix(path := input_path)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `const char *` | Параметр исходного C-объявления. |
+| `path` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
 
 ```c
 redisContext * redisConnectUnixNonBlock ( const char * path )
@@ -2637,10 +2639,10 @@ redisContext * redisConnectUnixNonBlock ( const char * path )
 
 **Native result:** `redisContext *`.
 
-**Форма вызова:**
+**Форма вызова [`redisConnectUnixNonBlock`](../db.lm2#L14097):**
 
 ```lm2
-db\redis\hiredis\redisConnectUnixNonBlock(path := input_path)
+db\redis\hiredis\redisConnectUnixNonBlock(input_path)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2655,10 +2657,10 @@ db\redis\hiredis\redisConnectUnixNonBlock(path := input_path)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `const char *` | Параметр исходного C-объявления. |
-| `tv` | `const struct timeval` | Параметр исходного C-объявления. |
+| `path` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `tv` | `c.lmx_databases_hiredis_readonly_struct_timeval_9bad232db7` | — |
 
 ```c
 redisContext * redisConnectUnixWithTimeout ( const char * path , const struct timeval tv )
@@ -2686,10 +2688,10 @@ if (c == NULL || c->err) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis по host/port либо через socket Unix; по умолчанию 127.0.0.1:6379.
 
-**Форма вызова:**
+**Форма вызова [`redisConnectUnixWithTimeout`](../db.lm2#L14612):**
 
 ```lm2
-db\redis\hiredis\redisConnectUnixWithTimeout(path := input_path; tv := input_tv)
+db\redis\hiredis\redisConnectUnixWithTimeout(input_path input_tv)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2704,9 +2706,9 @@ db\redis\hiredis\redisConnectUnixWithTimeout(path := input_path; tv := input_tv)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `options` | `const redisOptions *` | Параметр исходного C-объявления. |
+| `options` | `c.lmx_databases_hiredis_readonly_redisOptions_399ceaa51e` | — |
 
 ```c
 redisContext * redisConnectWithOptions ( const redisOptions * options )
@@ -2734,10 +2736,10 @@ enableClientTracking(c);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis 6+ с RESP3, без обязательных TLS и аутентификации; тестовые key:* будут изменены.
 
-**Форма вызова:**
+**Форма вызова [`redisConnectWithOptions`](../db.lm2#L14126):**
 
 ```lm2
-db\redis\hiredis\redisConnectWithOptions(options := input_options)
+db\redis\hiredis\redisConnectWithOptions(input_options)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2752,11 +2754,11 @@ db\redis\hiredis\redisConnectWithOptions(options := input_options)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ip` | `const char *` | Параметр исходного C-объявления. |
-| `port` | `int` | Параметр исходного C-объявления. |
-| `tv` | `const struct timeval` | Параметр исходного C-объявления. |
+| `ip` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `port` | `int` | — |
+| `tv` | `c.lmx_databases_hiredis_readonly_struct_timeval_9bad232db7` | — |
 
 ```c
 redisContext * redisConnectWithTimeout ( const char * ip , int port , const struct timeval tv )
@@ -2784,10 +2786,10 @@ if (c == NULL || c->err) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis по host/port либо через socket Unix; по умолчанию 127.0.0.1:6379.
 
-**Форма вызова:**
+**Форма вызова [`redisConnectWithTimeout`](../db.lm2#L14698):**
 
 ```lm2
-db\redis\hiredis\redisConnectWithTimeout(ip := input_ip; port := input_port; tv := input_tv)
+db\redis\hiredis\redisConnectWithTimeout(input_ip input_port input_tv)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2802,13 +2804,13 @@ db\redis\hiredis\redisConnectWithTimeout(ip := input_ip; port := input_port; tv 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `redisContext *` | Параметр исходного C-объявления. |
-| `addr` | `const char *` | Параметр исходного C-объявления. |
-| `port` | `int` | Параметр исходного C-объявления. |
-| `timeout` | `const struct timeval *` | Параметр исходного C-объявления. |
-| `source_addr` | `const char *` | Параметр исходного C-объявления. |
+| `c` | `@c.redisContext` | — |
+| `addr` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `port` | `int` | — |
+| `timeout` | `c.lmx_databases_hiredis_readonly_struct_timeval_3f06c64acc` | — |
+| `source_addr` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
 
 ```c
 int redisContextConnectBindTcp ( redisContext * c , const char * addr , int port , const struct timeval * timeout , const char * source_addr )
@@ -2816,10 +2818,10 @@ int redisContextConnectBindTcp ( redisContext * c , const char * addr , int port
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisContextConnectBindTcp`](../db.lm2#L15543):**
 
 ```lm2
-db\redis\hiredis\redisContextConnectBindTcp(c := input_c; addr := input_addr; port := input_port; timeout := input_timeout; source_addr := input_source_addr)
+db\redis\hiredis\redisContextConnectBindTcp(input_c input_addr input_port input_timeout input_source_addr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2834,12 +2836,12 @@ db\redis\hiredis\redisContextConnectBindTcp(c := input_c; addr := input_addr; po
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `redisContext *` | Параметр исходного C-объявления. |
-| `addr` | `const char *` | Параметр исходного C-объявления. |
-| `port` | `int` | Параметр исходного C-объявления. |
-| `timeout` | `const struct timeval *` | Параметр исходного C-объявления. |
+| `c` | `@c.redisContext` | — |
+| `addr` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `port` | `int` | — |
+| `timeout` | `c.lmx_databases_hiredis_readonly_struct_timeval_3f06c64acc` | — |
 
 ```c
 int redisContextConnectTcp ( redisContext * c , const char * addr , int port , const struct timeval * timeout )
@@ -2847,10 +2849,10 @@ int redisContextConnectTcp ( redisContext * c , const char * addr , int port , c
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisContextConnectTcp`](../db.lm2#L15525):**
 
 ```lm2
-db\redis\hiredis\redisContextConnectTcp(c := input_c; addr := input_addr; port := input_port; timeout := input_timeout)
+db\redis\hiredis\redisContextConnectTcp(input_c input_addr input_port input_timeout)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2865,11 +2867,11 @@ db\redis\hiredis\redisContextConnectTcp(c := input_c; addr := input_addr; port :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `redisContext *` | Параметр исходного C-объявления. |
-| `path` | `const char *` | Параметр исходного C-объявления. |
-| `timeout` | `const struct timeval *` | Параметр исходного C-объявления. |
+| `c` | `@c.redisContext` | — |
+| `path` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `timeout` | `c.lmx_databases_hiredis_readonly_struct_timeval_3f06c64acc` | — |
 
 ```c
 int redisContextConnectUnix ( redisContext * c , const char * path , const struct timeval * timeout )
@@ -2877,10 +2879,10 @@ int redisContextConnectUnix ( redisContext * c , const char * path , const struc
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisContextConnectUnix`](../db.lm2#L15557):**
 
 ```lm2
-db\redis\hiredis\redisContextConnectUnix(c := input_c; path := input_path; timeout := input_timeout)
+db\redis\hiredis\redisContextConnectUnix(input_c input_path input_timeout)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2895,10 +2897,10 @@ db\redis\hiredis\redisContextConnectUnix(c := input_c; path := input_path; timeo
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `redisContext *` | Параметр исходного C-объявления. |
-| `timeout` | `unsigned int` | Параметр исходного C-объявления. |
+| `c` | `@c.redisContext` | — |
+| `timeout` | `unsigned` | — |
 
 ```c
 int redisContextSetTcpUserTimeout ( redisContext * c , unsigned int timeout )
@@ -2906,10 +2908,10 @@ int redisContextSetTcpUserTimeout ( redisContext * c , unsigned int timeout )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisContextSetTcpUserTimeout`](../db.lm2#L15736):**
 
 ```lm2
-db\redis\hiredis\redisContextSetTcpUserTimeout(c := input_c; timeout := input_timeout)
+db\redis\hiredis\redisContextSetTcpUserTimeout(input_c input_timeout)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2924,10 +2926,10 @@ db\redis\hiredis\redisContextSetTcpUserTimeout(c := input_c; timeout := input_ti
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `redisContext *` | Параметр исходного C-объявления. |
-| `tv` | `const struct timeval` | Параметр исходного C-объявления. |
+| `c` | `@c.redisContext` | — |
+| `tv` | `c.lmx_databases_hiredis_readonly_struct_timeval_9bad232db7` | — |
 
 ```c
 int redisContextSetTimeout ( redisContext * c , const struct timeval tv )
@@ -2935,10 +2937,10 @@ int redisContextSetTimeout ( redisContext * c , const struct timeval tv )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisContextSetTimeout`](../db.lm2#L15569):**
 
 ```lm2
-db\redis\hiredis\redisContextSetTimeout(c := input_c; tv := input_tv)
+db\redis\hiredis\redisContextSetTimeout(input_c input_tv)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2953,14 +2955,14 @@ db\redis\hiredis\redisContextSetTimeout(c := input_c; tv := input_tv)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cacert_filename` | `const char *` | Параметр исходного C-объявления. |
-| `capath` | `const char *` | Параметр исходного C-объявления. |
-| `cert_filename` | `const char *` | Параметр исходного C-объявления. |
-| `private_key_filename` | `const char *` | Параметр исходного C-объявления. |
-| `server_name` | `const char *` | Параметр исходного C-объявления. |
-| `error` | `redisSSLContextError *` | Параметр исходного C-объявления. |
+| `cacert_filename` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `capath` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `cert_filename` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `private_key_filename` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `server_name` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `error` | `@c.redisSSLContextError` | — |
 
 ```c
 redisSSLContext * redisCreateSSLContext ( const char * cacert_filename , const char * capath , const char * cert_filename , const char * private_key_filename , const char * server_name , redisSSLContextError * error )
@@ -2982,10 +2984,10 @@ redisSSLContext helper.
 
 **Native result:** `redisSSLContext *`.
 
-**Форма вызова:**
+**Форма вызова [`redisCreateSSLContext`](../db.lm2#L14570):**
 
 ```lm2
-db\redis\hiredis\redisCreateSSLContext(cacert_filename := input_cacert_filename; capath := input_capath; cert_filename := input_cert_filename; private_key_filename := input_private_key_filename; server_name := input_server_name; error := input_error)
+db\redis\hiredis\redisCreateSSLContext(input_cacert_filename input_capath input_cert_filename input_private_key_filename input_server_name input_error)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2998,10 +3000,10 @@ db\redis\hiredis\redisCreateSSLContext(cacert_filename := input_cacert_filename;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `options` | `redisSSLOptions *` | Параметр исходного C-объявления. |
-| `error` | `redisSSLContextError *` | Параметр исходного C-объявления. |
+| `options` | `@c.redisSSLOptions` | — |
+| `error` | `@c.redisSSLContextError` | — |
 
 ```c
 redisSSLContext * redisCreateSSLContextWithOptions ( redisSSLOptions * options , redisSSLContextError * error )
@@ -3015,10 +3017,10 @@ options содержит structure используемых опций SSL.
 
 **Native result:** `redisSSLContext *`.
 
-**Форма вызова:**
+**Форма вызова [`redisCreateSSLContextWithOptions`](../db.lm2#L15783):**
 
 ```lm2
-db\redis\hiredis\redisCreateSSLContextWithOptions(options := input_options; error := input_error)
+db\redis\hiredis\redisCreateSSLContextWithOptions(input_options input_error)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3031,9 +3033,9 @@ db\redis\hiredis\redisCreateSSLContextWithOptions(options := input_options; erro
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `redisContext *` | Параметр исходного C-объявления. |
+| `c` | `@c.redisContext` | — |
 
 ```c
 int redisEnableKeepAlive ( redisContext * c )
@@ -3043,10 +3045,10 @@ int redisEnableKeepAlive ( redisContext * c )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisEnableKeepAlive`](../db.lm2#L16687):**
 
 ```lm2
-db\redis\hiredis\redisEnableKeepAlive(c := input_c)
+db\redis\hiredis\redisEnableKeepAlive(input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3059,10 +3061,10 @@ db\redis\hiredis\redisEnableKeepAlive(c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `redisContext *` | Параметр исходного C-объявления. |
-| `interval` | `int` | Параметр исходного C-объявления. |
+| `c` | `@c.redisContext` | — |
+| `interval` | `int` | — |
 
 ```c
 int redisEnableKeepAliveWithInterval ( redisContext * c , int interval )
@@ -3070,10 +3072,10 @@ int redisEnableKeepAliveWithInterval ( redisContext * c , int interval )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisEnableKeepAliveWithInterval`](../db.lm2#L15601):**
 
 ```lm2
-db\redis\hiredis\redisEnableKeepAliveWithInterval(c := input_c; interval := input_interval)
+db\redis\hiredis\redisEnableKeepAliveWithInterval(input_c input_interval)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3088,13 +3090,13 @@ db\redis\hiredis\redisEnableKeepAliveWithInterval(c := input_c; interval := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `target` | `char * *` | Параметр исходного C-объявления. |
-| `format` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `target` | `@@char` | — |
+| `format` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 int redisFormatCommand ( char * * target , const char * format , ... )
@@ -3102,7 +3104,7 @@ int redisFormatCommand ( char * * target , const char * format , ... )
 
 **Native result:** `int`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `redisFormatCommand`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [hiredis.h:141](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L141)
 
@@ -3114,12 +3116,12 @@ int redisFormatCommand ( char * * target , const char * format , ... )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `target` | `char * *` | Параметр исходного C-объявления. |
-| `argc` | `int` | Параметр исходного C-объявления. |
-| `argv` | `const char * *` | Параметр исходного C-объявления. |
-| `argvlen` | `const size_t *` | Параметр исходного C-объявления. |
+| `target` | `@@char` | — |
+| `argc` | `int` | — |
+| `argv` | `c.lmx_databases_hiredis_readonly_char_5cf187b9a7` | — |
+| `argvlen` | `c.lmx_databases_hiredis_readonly_size_t_13549e12b0` | — |
 
 ```c
 long long redisFormatCommandArgv ( char * * target , int argc , const char * * argv , const size_t * argvlen )
@@ -3129,10 +3131,10 @@ long long redisFormatCommandArgv ( char * * target , int argc , const char * * a
 
 **Native result:** `long long`.
 
-**Форма вызова:**
+**Форма вызова [`redisFormatCommandArgv`](../db.lm2#L15935):**
 
 ```lm2
-db\redis\hiredis\redisFormatCommandArgv(target := input_target; argc := input_argc; argv := input_argv; argvlen := input_argvlen)
+db\redis\hiredis\redisFormatCommandArgv(input_target input_argc input_argv input_argvlen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3145,12 +3147,12 @@ db\redis\hiredis\redisFormatCommandArgv(target := input_target; argc := input_ar
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `target` | `sds *` | Параметр исходного C-объявления. |
-| `argc` | `int` | Параметр исходного C-объявления. |
-| `argv` | `const char * *` | Параметр исходного C-объявления. |
-| `argvlen` | `const size_t *` | Параметр исходного C-объявления. |
+| `target` | `@c.sds` | — |
+| `argc` | `int` | — |
+| `argv` | `c.lmx_databases_hiredis_readonly_char_5cf187b9a7` | — |
+| `argvlen` | `c.lmx_databases_hiredis_readonly_size_t_13549e12b0` | — |
 
 ```c
 long long redisFormatSdsCommandArgv ( sds * target , int argc , const char * * argv , const size_t * argvlen )
@@ -3160,10 +3162,10 @@ long long redisFormatSdsCommandArgv ( sds * target , int argc , const char * * a
 
 **Native result:** `long long`.
 
-**Форма вызова:**
+**Форма вызова [`redisFormatSdsCommandArgv`](../db.lm2#L15844):**
 
 ```lm2
-db\redis\hiredis\redisFormatSdsCommandArgv(target := input_target; argc := input_argc; argv := input_argv; argvlen := input_argvlen)
+db\redis\hiredis\redisFormatSdsCommandArgv(input_target input_argc input_argv input_argvlen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3176,9 +3178,9 @@ db\redis\hiredis\redisFormatSdsCommandArgv(target := input_target; argc := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `redisContext *` | Параметр исходного C-объявления. |
+| `c` | `@c.redisContext` | — |
 
 ```c
 void redisFree ( redisContext * c )
@@ -3206,10 +3208,10 @@ if (c == NULL || c->err) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis по host/port либо через socket Unix; по умолчанию 127.0.0.1:6379.
 
-**Форма вызова:**
+**Форма вызова [`redisFree`](../db.lm2#L16706):**
 
 ```lm2
-db\redis\hiredis\redisFree(c := input_c)
+db\redis\hiredis\redisFree(input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3224,9 +3226,9 @@ db\redis\hiredis\redisFree(c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cmd` | `char *` | Параметр исходного C-объявления. |
+| `cmd` | `@char` | — |
 
 ```c
 void redisFreeCommand ( char * cmd )
@@ -3234,10 +3236,10 @@ void redisFreeCommand ( char * cmd )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisFreeCommand`](../db.lm2#L16782):**
 
 ```lm2
-db\redis\hiredis\redisFreeCommand(cmd := input_cmd)
+db\redis\hiredis\redisFreeCommand(input_cmd)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3252,9 +3254,9 @@ db\redis\hiredis\redisFreeCommand(cmd := input_cmd)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `redisContext *` | Параметр исходного C-объявления. |
+| `c` | `@c.redisContext` | — |
 
 ```c
 redisFD redisFreeKeepFd ( redisContext * c )
@@ -3262,10 +3264,10 @@ redisFD redisFreeKeepFd ( redisContext * c )
 
 **Native result:** `redisFD`.
 
-**Форма вызова:**
+**Форма вызова [`redisFreeKeepFd`](../db.lm2#L16656):**
 
 ```lm2
-db\redis\hiredis\redisFreeKeepFd(c := input_c)
+db\redis\hiredis\redisFreeKeepFd(input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3280,9 +3282,9 @@ db\redis\hiredis\redisFreeKeepFd(c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `redis_ssl_ctx` | `redisSSLContext *` | Параметр исходного C-объявления. |
+| `redis_ssl_ctx` | `@c.redisSSLContext` | — |
 
 ```c
 void redisFreeSSLContext ( redisSSLContext * redis_ssl_ctx )
@@ -3292,10 +3294,10 @@ void redisFreeSSLContext ( redisSSLContext * redis_ssl_ctx )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisFreeSSLContext`](../db.lm2#L16759):**
 
 ```lm2
-db\redis\hiredis\redisFreeSSLContext(redis_ssl_ctx := input_redis_ssl_ctx)
+db\redis\hiredis\redisFreeSSLContext(input_redis_ssl_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3308,9 +3310,9 @@ db\redis\hiredis\redisFreeSSLContext(redis_ssl_ctx := input_redis_ssl_ctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cmd` | `sds` | Параметр исходного C-объявления. |
+| `cmd` | `c.sds` | — |
 
 ```c
 void redisFreeSdsCommand ( sds cmd )
@@ -3318,10 +3320,10 @@ void redisFreeSdsCommand ( sds cmd )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisFreeSdsCommand`](../db.lm2#L14221):**
 
 ```lm2
-db\redis\hiredis\redisFreeSdsCommand(cmd := input_cmd)
+db\redis\hiredis\redisFreeSdsCommand(input_cmd)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3336,10 +3338,10 @@ db\redis\hiredis\redisFreeSdsCommand(cmd := input_cmd)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `redisContext *` | Параметр исходного C-объявления. |
-| `reply` | `void * *` | Параметр исходного C-объявления. |
+| `c` | `@c.redisContext` | — |
+| `reply` | `@@` | — |
 
 ```c
 int redisGetReply ( redisContext * c , void * * reply )
@@ -3349,10 +3351,10 @@ int redisGetReply ( redisContext * c , void * * reply )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisGetReply`](../db.lm2#L15717):**
 
 ```lm2
-db\redis\hiredis\redisGetReply(c := input_c; reply := input_reply)
+db\redis\hiredis\redisGetReply(input_c input_reply)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3365,10 +3367,10 @@ db\redis\hiredis\redisGetReply(c := input_c; reply := input_reply)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `redisContext *` | Параметр исходного C-объявления. |
-| `reply` | `void * *` | Параметр исходного C-объявления. |
+| `c` | `@c.redisContext` | — |
+| `reply` | `@@` | — |
 
 ```c
 int redisGetReplyFromReader ( redisContext * c , void * * reply )
@@ -3378,10 +3380,10 @@ int redisGetReplyFromReader ( redisContext * c , void * * reply )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisGetReplyFromReader`](../db.lm2#L15724):**
 
 ```lm2
-db\redis\hiredis\redisGetReplyFromReader(c := input_c; reply := input_reply)
+db\redis\hiredis\redisGetReplyFromReader(input_c input_reply)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3406,7 +3408,7 @@ OpenSSL требует однократной инициализации, пре
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisInitOpenSSL`](../db.lm2#L16172):**
 
 ```lm2
 db\redis\hiredis\redisInitOpenSSL()
@@ -3422,10 +3424,10 @@ db\redis\hiredis\redisInitOpenSSL()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `redisContext *` | Параметр исходного C-объявления. |
-| `ssl` | `struct ssl_st *` | Параметр исходного C-объявления. |
+| `c` | `@c.redisContext` | — |
+| `ssl` | `c.lmx_databases_hiredis_struct_ssl_st_a49444bfcb` | — |
 
 ```c
 int redisInitiateSSL ( redisContext * c , struct ssl_st * ssl )
@@ -3435,10 +3437,10 @@ int redisInitiateSSL ( redisContext * c , struct ssl_st * ssl )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisInitiateSSL`](../db.lm2#L15589):**
 
 ```lm2
-db\redis\hiredis\redisInitiateSSL(c := input_c; ssl := input_ssl)
+db\redis\hiredis\redisInitiateSSL(input_c input_ssl)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3451,10 +3453,10 @@ db\redis\hiredis\redisInitiateSSL(c := input_c; ssl := input_ssl)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `redisContext *` | Параметр исходного C-объявления. |
-| `redis_ssl_ctx` | `redisSSLContext *` | Параметр исходного C-объявления. |
+| `c` | `@c.redisContext` | — |
+| `redis_ssl_ctx` | `@c.redisSSLContext` | — |
 
 ```c
 int redisInitiateSSLWithContext ( redisContext * c , redisSSLContext * redis_ssl_ctx )
@@ -3468,10 +3470,10 @@ int redisInitiateSSLWithContext ( redisContext * c , redisSSLContext * redis_ssl
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisInitiateSSLWithContext`](../db.lm2#L15664):**
 
 ```lm2
-db\redis\hiredis\redisInitiateSSLWithContext(c := input_c; redis_ssl_ctx := input_redis_ssl_ctx)
+db\redis\hiredis\redisInitiateSSLWithContext(input_c input_redis_ssl_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3484,9 +3486,9 @@ db\redis\hiredis\redisInitiateSSLWithContext(c := input_c; redis_ssl_ctx := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisIvykisAddRead ( void * privdata )
@@ -3494,10 +3496,10 @@ static void redisIvykisAddRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisIvykisAddRead`](../db.lm2#L16269):**
 
 ```lm2
-db\redis\hiredis\redisIvykisAddRead(privdata := input_privdata)
+db\redis\hiredis\redisIvykisAddRead(input_privdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3512,9 +3514,9 @@ db\redis\hiredis\redisIvykisAddRead(privdata := input_privdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisIvykisAddWrite ( void * privdata )
@@ -3522,10 +3524,10 @@ static void redisIvykisAddWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisIvykisAddWrite`](../db.lm2#L16274):**
 
 ```lm2
-db\redis\hiredis\redisIvykisAddWrite(privdata := input_privdata)
+db\redis\hiredis\redisIvykisAddWrite(input_privdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3540,9 +3542,9 @@ db\redis\hiredis\redisIvykisAddWrite(privdata := input_privdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Параметр исходного C-объявления. |
+| `ac` | `@c.redisAsyncContext` | — |
 
 ```c
 static int redisIvykisAttach ( redisAsyncContext * ac )
@@ -3550,10 +3552,10 @@ static int redisIvykisAttach ( redisAsyncContext * ac )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisIvykisAttach`](../db.lm2#L16586):**
 
 ```lm2
-db\redis\hiredis\redisIvykisAttach(ac := input_ac)
+db\redis\hiredis\redisIvykisAttach(input_ac)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3568,9 +3570,9 @@ db\redis\hiredis\redisIvykisAttach(ac := input_ac)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisIvykisCleanup ( void * privdata )
@@ -3578,10 +3580,10 @@ static void redisIvykisCleanup ( void * privdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisIvykisCleanup`](../db.lm2#L16279):**
 
 ```lm2
-db\redis\hiredis\redisIvykisCleanup(privdata := input_privdata)
+db\redis\hiredis\redisIvykisCleanup(input_privdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3596,9 +3598,9 @@ db\redis\hiredis\redisIvykisCleanup(privdata := input_privdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisIvykisDelRead ( void * privdata )
@@ -3606,10 +3608,10 @@ static void redisIvykisDelRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisIvykisDelRead`](../db.lm2#L16284):**
 
 ```lm2
-db\redis\hiredis\redisIvykisDelRead(privdata := input_privdata)
+db\redis\hiredis\redisIvykisDelRead(input_privdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3624,9 +3626,9 @@ db\redis\hiredis\redisIvykisDelRead(privdata := input_privdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisIvykisDelWrite ( void * privdata )
@@ -3634,10 +3636,10 @@ static void redisIvykisDelWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisIvykisDelWrite`](../db.lm2#L16289):**
 
 ```lm2
-db\redis\hiredis\redisIvykisDelWrite(privdata := input_privdata)
+db\redis\hiredis\redisIvykisDelWrite(input_privdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3652,9 +3654,9 @@ db\redis\hiredis\redisIvykisDelWrite(privdata := input_privdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg` | `void *` | Параметр исходного C-объявления. |
+| `arg` | `@` | — |
 
 ```c
 static void redisIvykisReadEvent ( void * arg )
@@ -3662,10 +3664,10 @@ static void redisIvykisReadEvent ( void * arg )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisIvykisReadEvent`](../db.lm2#L16203):**
 
 ```lm2
-db\redis\hiredis\redisIvykisReadEvent(arg := input_arg)
+db\redis\hiredis\redisIvykisReadEvent(input_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3680,9 +3682,9 @@ db\redis\hiredis\redisIvykisReadEvent(arg := input_arg)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg` | `void *` | Параметр исходного C-объявления. |
+| `arg` | `@` | — |
 
 ```c
 static void redisIvykisWriteEvent ( void * arg )
@@ -3690,10 +3692,10 @@ static void redisIvykisWriteEvent ( void * arg )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisIvykisWriteEvent`](../db.lm2#L16208):**
 
 ```lm2
-db\redis\hiredis\redisIvykisWriteEvent(arg := input_arg)
+db\redis\hiredis\redisIvykisWriteEvent(input_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3708,10 +3710,10 @@ db\redis\hiredis\redisIvykisWriteEvent(arg := input_arg)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `redisContext *` | Параметр исходного C-объявления. |
-| `interval` | `int` | Параметр исходного C-объявления. |
+| `c` | `@c.redisContext` | — |
+| `interval` | `int` | — |
 
 ```c
 int redisKeepAlive ( redisContext * c , int interval )
@@ -3719,10 +3721,10 @@ int redisKeepAlive ( redisContext * c , int interval )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisKeepAlive`](../db.lm2#L15607):**
 
 ```lm2
-db\redis\hiredis\redisKeepAlive(c := input_c; interval := input_interval)
+db\redis\hiredis\redisKeepAlive(input_c input_interval)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3737,9 +3739,9 @@ db\redis\hiredis\redisKeepAlive(c := input_c; interval := input_interval)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisLibevAddRead ( void * privdata )
@@ -3747,10 +3749,10 @@ static void redisLibevAddRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibevAddRead`](../db.lm2#L16294):**
 
 ```lm2
-db\redis\hiredis\redisLibevAddRead(privdata := input_privdata)
+db\redis\hiredis\redisLibevAddRead(input_privdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3765,9 +3767,9 @@ db\redis\hiredis\redisLibevAddRead(privdata := input_privdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisLibevAddWrite ( void * privdata )
@@ -3775,10 +3777,10 @@ static void redisLibevAddWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibevAddWrite`](../db.lm2#L16299):**
 
 ```lm2
-db\redis\hiredis\redisLibevAddWrite(privdata := input_privdata)
+db\redis\hiredis\redisLibevAddWrite(input_privdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3793,9 +3795,9 @@ db\redis\hiredis\redisLibevAddWrite(privdata := input_privdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `EV_P_ redisAsyncContext *` | Параметр исходного C-объявления. |
+| `ac` | `c.lmx_databases_hiredis_EV_P__redisAsyncContext_4cab6ea435` | — |
 
 ```c
 static int redisLibevAttach ( EV_P_ redisAsyncContext * ac )
@@ -3803,10 +3805,10 @@ static int redisLibevAttach ( EV_P_ redisAsyncContext * ac )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibevAttach`](../db.lm2#L14052):**
 
 ```lm2
-db\redis\hiredis\redisLibevAttach(ac := input_ac)
+db\redis\hiredis\redisLibevAttach(input_ac)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3821,9 +3823,9 @@ db\redis\hiredis\redisLibevAttach(ac := input_ac)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisLibevCleanup ( void * privdata )
@@ -3831,10 +3833,10 @@ static void redisLibevCleanup ( void * privdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibevCleanup`](../db.lm2#L16304):**
 
 ```lm2
-db\redis\hiredis\redisLibevCleanup(privdata := input_privdata)
+db\redis\hiredis\redisLibevCleanup(input_privdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3849,9 +3851,9 @@ db\redis\hiredis\redisLibevCleanup(privdata := input_privdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisLibevDelRead ( void * privdata )
@@ -3859,10 +3861,10 @@ static void redisLibevDelRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibevDelRead`](../db.lm2#L16309):**
 
 ```lm2
-db\redis\hiredis\redisLibevDelRead(privdata := input_privdata)
+db\redis\hiredis\redisLibevDelRead(input_privdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3877,9 +3879,9 @@ db\redis\hiredis\redisLibevDelRead(privdata := input_privdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisLibevDelWrite ( void * privdata )
@@ -3887,10 +3889,10 @@ static void redisLibevDelWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibevDelWrite`](../db.lm2#L16314):**
 
 ```lm2
-db\redis\hiredis\redisLibevDelWrite(privdata := input_privdata)
+db\redis\hiredis\redisLibevDelWrite(input_privdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3905,10 +3907,10 @@ db\redis\hiredis\redisLibevDelWrite(privdata := input_privdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `watcher` | `EV_P_ ev_io *` | Параметр исходного C-объявления. |
-| `revents` | `int` | Параметр исходного C-объявления. |
+| `watcher` | `c.lmx_databases_hiredis_EV_P__ev_io_34d16f40d3` | — |
+| `revents` | `int` | — |
 
 ```c
 static void redisLibevReadEvent ( EV_P_ ev_io * watcher , int revents )
@@ -3916,10 +3918,10 @@ static void redisLibevReadEvent ( EV_P_ ev_io * watcher , int revents )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibevReadEvent`](../db.lm2#L14469):**
 
 ```lm2
-db\redis\hiredis\redisLibevReadEvent(watcher := input_watcher; revents := input_revents)
+db\redis\hiredis\redisLibevReadEvent(input_watcher input_revents)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3934,10 +3936,10 @@ db\redis\hiredis\redisLibevReadEvent(watcher := input_watcher; revents := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
-| `tv` | `struct timeval` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
+| `tv` | `c.lmx_databases_hiredis_struct_timeval_ed7b4392ff` | — |
 
 ```c
 static void redisLibevSetTimeout ( void * privdata , struct timeval tv )
@@ -3945,10 +3947,10 @@ static void redisLibevSetTimeout ( void * privdata , struct timeval tv )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibevSetTimeout`](../db.lm2#L15035):**
 
 ```lm2
-db\redis\hiredis\redisLibevSetTimeout(privdata := input_privdata; tv := input_tv)
+db\redis\hiredis\redisLibevSetTimeout(input_privdata input_tv)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3963,9 +3965,9 @@ db\redis\hiredis\redisLibevSetTimeout(privdata := input_privdata; tv := input_tv
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisLibevStopTimer ( void * privdata )
@@ -3973,10 +3975,10 @@ static void redisLibevStopTimer ( void * privdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibevStopTimer`](../db.lm2#L16319):**
 
 ```lm2
-db\redis\hiredis\redisLibevStopTimer(privdata := input_privdata)
+db\redis\hiredis\redisLibevStopTimer(input_privdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3991,10 +3993,10 @@ db\redis\hiredis\redisLibevStopTimer(privdata := input_privdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `timer` | `EV_P_ ev_timer *` | Параметр исходного C-объявления. |
-| `revents` | `int` | Параметр исходного C-объявления. |
+| `timer` | `c.lmx_databases_hiredis_EV_P__ev_timer_74f9202fac` | — |
+| `revents` | `int` | — |
 
 ```c
 static void redisLibevTimeout ( EV_P_ ev_timer * timer , int revents )
@@ -4002,10 +4004,10 @@ static void redisLibevTimeout ( EV_P_ ev_timer * timer , int revents )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibevTimeout`](../db.lm2#L14486):**
 
 ```lm2
-db\redis\hiredis\redisLibevTimeout(timer := input_timer; revents := input_revents)
+db\redis\hiredis\redisLibevTimeout(input_timer input_revents)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4020,10 +4022,10 @@ db\redis\hiredis\redisLibevTimeout(timer := input_timer; revents := input_revent
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `watcher` | `EV_P_ ev_io *` | Параметр исходного C-объявления. |
-| `revents` | `int` | Параметр исходного C-объявления. |
+| `watcher` | `c.lmx_databases_hiredis_EV_P__ev_io_34d16f40d3` | — |
+| `revents` | `int` | — |
 
 ```c
 static void redisLibevWriteEvent ( EV_P_ ev_io * watcher , int revents )
@@ -4031,10 +4033,10 @@ static void redisLibevWriteEvent ( EV_P_ ev_io * watcher , int revents )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibevWriteEvent`](../db.lm2#L14475):**
 
 ```lm2
-db\redis\hiredis\redisLibevWriteEvent(watcher := input_watcher; revents := input_revents)
+db\redis\hiredis\redisLibevWriteEvent(input_watcher input_revents)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4049,9 +4051,9 @@ db\redis\hiredis\redisLibevWriteEvent(watcher := input_watcher; revents := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisLibeventAddRead ( void * privdata )
@@ -4059,10 +4061,10 @@ static void redisLibeventAddRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibeventAddRead`](../db.lm2#L16324):**
 
 ```lm2
-db\redis\hiredis\redisLibeventAddRead(privdata := input_privdata)
+db\redis\hiredis\redisLibeventAddRead(input_privdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4077,9 +4079,9 @@ db\redis\hiredis\redisLibeventAddRead(privdata := input_privdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisLibeventAddWrite ( void * privdata )
@@ -4087,10 +4089,10 @@ static void redisLibeventAddWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibeventAddWrite`](../db.lm2#L16329):**
 
 ```lm2
-db\redis\hiredis\redisLibeventAddWrite(privdata := input_privdata)
+db\redis\hiredis\redisLibeventAddWrite(input_privdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4105,10 +4107,10 @@ db\redis\hiredis\redisLibeventAddWrite(privdata := input_privdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Параметр исходного C-объявления. |
-| `base` | `struct event_base *` | Параметр исходного C-объявления. |
+| `ac` | `@c.redisAsyncContext` | — |
+| `base` | `c.lmx_databases_hiredis_struct_event_base_4a0ab717c6` | — |
 
 ```c
 static int redisLibeventAttach ( redisAsyncContext * ac , struct event_base * base )
@@ -4116,10 +4118,10 @@ static int redisLibeventAttach ( redisAsyncContext * ac , struct event_base * ba
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibeventAttach`](../db.lm2#L15281):**
 
 ```lm2
-db\redis\hiredis\redisLibeventAttach(ac := input_ac; base := input_base)
+db\redis\hiredis\redisLibeventAttach(input_ac input_base)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4134,9 +4136,9 @@ db\redis\hiredis\redisLibeventAttach(ac := input_ac; base := input_base)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisLibeventCleanup ( void * privdata )
@@ -4144,10 +4146,10 @@ static void redisLibeventCleanup ( void * privdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibeventCleanup`](../db.lm2#L16334):**
 
 ```lm2
-db\redis\hiredis\redisLibeventCleanup(privdata := input_privdata)
+db\redis\hiredis\redisLibeventCleanup(input_privdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4162,9 +4164,9 @@ db\redis\hiredis\redisLibeventCleanup(privdata := input_privdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisLibeventDelRead ( void * privdata )
@@ -4172,10 +4174,10 @@ static void redisLibeventDelRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibeventDelRead`](../db.lm2#L16339):**
 
 ```lm2
-db\redis\hiredis\redisLibeventDelRead(privdata := input_privdata)
+db\redis\hiredis\redisLibeventDelRead(input_privdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4190,9 +4192,9 @@ db\redis\hiredis\redisLibeventDelRead(privdata := input_privdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisLibeventDelWrite ( void * privdata )
@@ -4200,10 +4202,10 @@ static void redisLibeventDelWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibeventDelWrite`](../db.lm2#L16344):**
 
 ```lm2
-db\redis\hiredis\redisLibeventDelWrite(privdata := input_privdata)
+db\redis\hiredis\redisLibeventDelWrite(input_privdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4218,9 +4220,9 @@ db\redis\hiredis\redisLibeventDelWrite(privdata := input_privdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `e` | `redisLibeventEvents *` | Параметр исходного C-объявления. |
+| `e` | `@c.redisLibeventEvents` | — |
 
 ```c
 static void redisLibeventDestroy ( redisLibeventEvents * e )
@@ -4228,10 +4230,10 @@ static void redisLibeventDestroy ( redisLibeventEvents * e )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibeventDestroy`](../db.lm2#L16720):**
 
 ```lm2
-db\redis\hiredis\redisLibeventDestroy(e := input_e)
+db\redis\hiredis\redisLibeventDestroy(input_e)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4246,11 +4248,11 @@ db\redis\hiredis\redisLibeventDestroy(e := input_e)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fd` | `evutil_socket_t` | Параметр исходного C-объявления. |
-| `event` | `short` | Параметр исходного C-объявления. |
-| `arg` | `void *` | Параметр исходного C-объявления. |
+| `fd` | `c.evutil_socket_t` | — |
+| `event` | `c.short` | — |
+| `arg` | `@` | — |
 
 ```c
 static void redisLibeventHandler ( evutil_socket_t fd , short event , void * arg )
@@ -4258,10 +4260,10 @@ static void redisLibeventHandler ( evutil_socket_t fd , short event , void * arg
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibeventHandler`](../db.lm2#L14441):**
 
 ```lm2
-db\redis\hiredis\redisLibeventHandler(fd := input_fd; event := input_event; arg := input_arg)
+db\redis\hiredis\redisLibeventHandler(input_fd input_event input_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4276,10 +4278,10 @@ db\redis\hiredis\redisLibeventHandler(fd := input_fd; event := input_event; arg 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
-| `tv` | `struct timeval` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
+| `tv` | `c.lmx_databases_hiredis_struct_timeval_ed7b4392ff` | — |
 
 ```c
 static void redisLibeventSetTimeout ( void * privdata , struct timeval tv )
@@ -4287,10 +4289,10 @@ static void redisLibeventSetTimeout ( void * privdata , struct timeval tv )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibeventSetTimeout`](../db.lm2#L15041):**
 
 ```lm2
-db\redis\hiredis\redisLibeventSetTimeout(privdata := input_privdata; tv := input_tv)
+db\redis\hiredis\redisLibeventSetTimeout(input_privdata input_tv)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4305,11 +4307,11 @@ db\redis\hiredis\redisLibeventSetTimeout(privdata := input_privdata; tv := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
-| `flag` | `short` | Параметр исходного C-объявления. |
-| `isRemove` | `int` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
+| `flag` | `c.short` | — |
+| `isRemove` | `int` | — |
 
 ```c
 static void redisLibeventUpdate ( void * privdata , short flag , int isRemove )
@@ -4317,10 +4319,10 @@ static void redisLibeventUpdate ( void * privdata , short flag , int isRemove )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibeventUpdate`](../db.lm2#L15082):**
 
 ```lm2
-db\redis\hiredis\redisLibeventUpdate(privdata := input_privdata; flag := input_flag; isRemove := input_isRemove)
+db\redis\hiredis\redisLibeventUpdate(input_privdata input_flag input_isRemove)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4335,9 +4337,9 @@ db\redis\hiredis\redisLibeventUpdate(privdata := input_privdata; flag := input_f
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisLibhvAddRead ( void * privdata )
@@ -4345,10 +4347,10 @@ static void redisLibhvAddRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibhvAddRead`](../db.lm2#L16349):**
 
 ```lm2
-db\redis\hiredis\redisLibhvAddRead(privdata := input_privdata)
+db\redis\hiredis\redisLibhvAddRead(input_privdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4363,9 +4365,9 @@ db\redis\hiredis\redisLibhvAddRead(privdata := input_privdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisLibhvAddWrite ( void * privdata )
@@ -4373,10 +4375,10 @@ static void redisLibhvAddWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibhvAddWrite`](../db.lm2#L16354):**
 
 ```lm2
-db\redis\hiredis\redisLibhvAddWrite(privdata := input_privdata)
+db\redis\hiredis\redisLibhvAddWrite(input_privdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4391,10 +4393,10 @@ db\redis\hiredis\redisLibhvAddWrite(privdata := input_privdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Параметр исходного C-объявления. |
-| `loop` | `hloop_t *` | Параметр исходного C-объявления. |
+| `ac` | `@c.redisAsyncContext` | — |
+| `loop` | `@c.hloop_t` | — |
 
 ```c
 static int redisLibhvAttach ( redisAsyncContext * ac , hloop_t * loop )
@@ -4402,10 +4404,10 @@ static int redisLibhvAttach ( redisAsyncContext * ac , hloop_t * loop )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibhvAttach`](../db.lm2#L15343):**
 
 ```lm2
-db\redis\hiredis\redisLibhvAttach(ac := input_ac; loop := input_loop)
+db\redis\hiredis\redisLibhvAttach(input_ac input_loop)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4420,9 +4422,9 @@ db\redis\hiredis\redisLibhvAttach(ac := input_ac; loop := input_loop)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisLibhvCleanup ( void * privdata )
@@ -4430,10 +4432,10 @@ static void redisLibhvCleanup ( void * privdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibhvCleanup`](../db.lm2#L16359):**
 
 ```lm2
-db\redis\hiredis\redisLibhvCleanup(privdata := input_privdata)
+db\redis\hiredis\redisLibhvCleanup(input_privdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4448,9 +4450,9 @@ db\redis\hiredis\redisLibhvCleanup(privdata := input_privdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisLibhvDelRead ( void * privdata )
@@ -4458,10 +4460,10 @@ static void redisLibhvDelRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibhvDelRead`](../db.lm2#L16364):**
 
 ```lm2
-db\redis\hiredis\redisLibhvDelRead(privdata := input_privdata)
+db\redis\hiredis\redisLibhvDelRead(input_privdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4476,9 +4478,9 @@ db\redis\hiredis\redisLibhvDelRead(privdata := input_privdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisLibhvDelWrite ( void * privdata )
@@ -4486,10 +4488,10 @@ static void redisLibhvDelWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibhvDelWrite`](../db.lm2#L16369):**
 
 ```lm2
-db\redis\hiredis\redisLibhvDelWrite(privdata := input_privdata)
+db\redis\hiredis\redisLibhvDelWrite(input_privdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4504,9 +4506,9 @@ db\redis\hiredis\redisLibhvDelWrite(privdata := input_privdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `io` | `hio_t *` | Параметр исходного C-объявления. |
+| `io` | `@c.hio_t` | — |
 
 ```c
 static void redisLibhvHandleEvents ( hio_t * io )
@@ -4514,10 +4516,10 @@ static void redisLibhvHandleEvents ( hio_t * io )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibhvHandleEvents`](../db.lm2#L16556):**
 
 ```lm2
-db\redis\hiredis\redisLibhvHandleEvents(io := input_io)
+db\redis\hiredis\redisLibhvHandleEvents(input_io)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4532,10 +4534,10 @@ db\redis\hiredis\redisLibhvHandleEvents(io := input_io)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
-| `tv` | `struct timeval` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
+| `tv` | `c.lmx_databases_hiredis_struct_timeval_ed7b4392ff` | — |
 
 ```c
 static void redisLibhvSetTimeout ( void * privdata , struct timeval tv )
@@ -4543,10 +4545,10 @@ static void redisLibhvSetTimeout ( void * privdata , struct timeval tv )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibhvSetTimeout`](../db.lm2#L15047):**
 
 ```lm2
-db\redis\hiredis\redisLibhvSetTimeout(privdata := input_privdata; tv := input_tv)
+db\redis\hiredis\redisLibhvSetTimeout(input_privdata input_tv)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4561,9 +4563,9 @@ db\redis\hiredis\redisLibhvSetTimeout(privdata := input_privdata; tv := input_tv
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `timer` | `htimer_t *` | Параметр исходного C-объявления. |
+| `timer` | `@c.htimer_t` | — |
 
 ```c
 static void redisLibhvTimeout ( htimer_t * timer )
@@ -4571,10 +4573,10 @@ static void redisLibhvTimeout ( htimer_t * timer )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibhvTimeout`](../db.lm2#L16576):**
 
 ```lm2
-db\redis\hiredis\redisLibhvTimeout(timer := input_timer)
+db\redis\hiredis\redisLibhvTimeout(input_timer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4589,9 +4591,9 @@ db\redis\hiredis\redisLibhvTimeout(timer := input_timer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `userdata` | `void *` | Параметр исходного C-объявления. |
+| `userdata` | `@` | — |
 
 ```c
 static void redisLibsdeventAddRead ( void * userdata )
@@ -4599,10 +4601,10 @@ static void redisLibsdeventAddRead ( void * userdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibsdeventAddRead`](../db.lm2#L16479):**
 
 ```lm2
-db\redis\hiredis\redisLibsdeventAddRead(userdata := input_userdata)
+db\redis\hiredis\redisLibsdeventAddRead(input_userdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4617,9 +4619,9 @@ db\redis\hiredis\redisLibsdeventAddRead(userdata := input_userdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `userdata` | `void *` | Параметр исходного C-объявления. |
+| `userdata` | `@` | — |
 
 ```c
 static void redisLibsdeventAddWrite ( void * userdata )
@@ -4627,10 +4629,10 @@ static void redisLibsdeventAddWrite ( void * userdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibsdeventAddWrite`](../db.lm2#L16484):**
 
 ```lm2
-db\redis\hiredis\redisLibsdeventAddWrite(userdata := input_userdata)
+db\redis\hiredis\redisLibsdeventAddWrite(input_userdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4645,10 +4647,10 @@ db\redis\hiredis\redisLibsdeventAddWrite(userdata := input_userdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Параметр исходного C-объявления. |
-| `event` | `struct sd_event *` | Параметр исходного C-объявления. |
+| `ac` | `@c.redisAsyncContext` | — |
+| `event` | `c.lmx_databases_hiredis_struct_sd_event_6be00ce5a6` | — |
 
 ```c
 static int redisLibsdeventAttach ( redisAsyncContext * ac , struct sd_event * event )
@@ -4656,10 +4658,10 @@ static int redisLibsdeventAttach ( redisAsyncContext * ac , struct sd_event * ev
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibsdeventAttach`](../db.lm2#L15293):**
 
 ```lm2
-db\redis\hiredis\redisLibsdeventAttach(ac := input_ac; event := input_event)
+db\redis\hiredis\redisLibsdeventAttach(input_ac input_event)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4674,9 +4676,9 @@ db\redis\hiredis\redisLibsdeventAttach(ac := input_ac; event := input_event)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `userdata` | `void *` | Параметр исходного C-объявления. |
+| `userdata` | `@` | — |
 
 ```c
 static void redisLibsdeventCleanup ( void * userdata )
@@ -4684,10 +4686,10 @@ static void redisLibsdeventCleanup ( void * userdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibsdeventCleanup`](../db.lm2#L16489):**
 
 ```lm2
-db\redis\hiredis\redisLibsdeventCleanup(userdata := input_userdata)
+db\redis\hiredis\redisLibsdeventCleanup(input_userdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4702,9 +4704,9 @@ db\redis\hiredis\redisLibsdeventCleanup(userdata := input_userdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `userdata` | `void *` | Параметр исходного C-объявления. |
+| `userdata` | `@` | — |
 
 ```c
 static void redisLibsdeventDelRead ( void * userdata )
@@ -4712,10 +4714,10 @@ static void redisLibsdeventDelRead ( void * userdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibsdeventDelRead`](../db.lm2#L16494):**
 
 ```lm2
-db\redis\hiredis\redisLibsdeventDelRead(userdata := input_userdata)
+db\redis\hiredis\redisLibsdeventDelRead(input_userdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4730,9 +4732,9 @@ db\redis\hiredis\redisLibsdeventDelRead(userdata := input_userdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `userdata` | `void *` | Параметр исходного C-объявления. |
+| `userdata` | `@` | — |
 
 ```c
 static void redisLibsdeventDelWrite ( void * userdata )
@@ -4740,10 +4742,10 @@ static void redisLibsdeventDelWrite ( void * userdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibsdeventDelWrite`](../db.lm2#L16499):**
 
 ```lm2
-db\redis\hiredis\redisLibsdeventDelWrite(userdata := input_userdata)
+db\redis\hiredis\redisLibsdeventDelWrite(input_userdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4758,9 +4760,9 @@ db\redis\hiredis\redisLibsdeventDelWrite(userdata := input_userdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `e` | `redisLibsdeventEvents *` | Параметр исходного C-объявления. |
+| `e` | `@c.redisLibsdeventEvents` | — |
 
 ```c
 static void redisLibsdeventDestroy ( redisLibsdeventEvents * e )
@@ -4768,10 +4770,10 @@ static void redisLibsdeventDestroy ( redisLibsdeventEvents * e )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibsdeventDestroy`](../db.lm2#L16729):**
 
 ```lm2
-db\redis\hiredis\redisLibsdeventDestroy(e := input_e)
+db\redis\hiredis\redisLibsdeventDestroy(input_e)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4786,12 +4788,12 @@ db\redis\hiredis\redisLibsdeventDestroy(e := input_e)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `sd_event_source *` | Параметр исходного C-объявления. |
-| `fd` | `int` | Параметр исходного C-объявления. |
-| `event` | `uint32_t` | Параметр исходного C-объявления. |
-| `userdata` | `void *` | Параметр исходного C-объявления. |
+| `s` | `@c.sd_event_source` | — |
+| `fd` | `int` | — |
+| `event` | `c.uint32_t` | — |
+| `userdata` | `@` | — |
 
 ```c
 static int redisLibsdeventHandler ( sd_event_source * s , int fd , uint32_t event , void * userdata )
@@ -4799,10 +4801,10 @@ static int redisLibsdeventHandler ( sd_event_source * s , int fd , uint32_t even
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibsdeventHandler`](../db.lm2#L15813):**
 
 ```lm2
-db\redis\hiredis\redisLibsdeventHandler(s := input_s; fd := input_fd; event := input_event; userdata := input_userdata)
+db\redis\hiredis\redisLibsdeventHandler(input_s input_fd input_event input_userdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4817,10 +4819,10 @@ db\redis\hiredis\redisLibsdeventHandler(s := input_s; fd := input_fd; event := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `userdata` | `void *` | Параметр исходного C-объявления. |
-| `tv` | `struct timeval` | Параметр исходного C-объявления. |
+| `userdata` | `@` | — |
+| `tv` | `c.lmx_databases_hiredis_struct_timeval_ed7b4392ff` | — |
 
 ```c
 static void redisLibsdeventSetTimeout ( void * userdata , struct timeval tv )
@@ -4828,10 +4830,10 @@ static void redisLibsdeventSetTimeout ( void * userdata , struct timeval tv )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibsdeventSetTimeout`](../db.lm2#L15069):**
 
 ```lm2
-db\redis\hiredis\redisLibsdeventSetTimeout(userdata := input_userdata; tv := input_tv)
+db\redis\hiredis\redisLibsdeventSetTimeout(input_userdata input_tv)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4846,11 +4848,11 @@ db\redis\hiredis\redisLibsdeventSetTimeout(userdata := input_userdata; tv := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `sd_event_source *` | Параметр исходного C-объявления. |
-| `usec` | `uint64_t` | Параметр исходного C-объявления. |
-| `userdata` | `void *` | Параметр исходного C-объявления. |
+| `s` | `@c.sd_event_source` | — |
+| `usec` | `c.uint64_t` | — |
+| `userdata` | `@` | — |
 
 ```c
 static int redisLibsdeventTimeoutHandler ( sd_event_source * s , uint64_t usec , void * userdata )
@@ -4858,10 +4860,10 @@ static int redisLibsdeventTimeoutHandler ( sd_event_source * s , uint64_t usec ,
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibsdeventTimeoutHandler`](../db.lm2#L15797):**
 
 ```lm2
-db\redis\hiredis\redisLibsdeventTimeoutHandler(s := input_s; usec := input_usec; userdata := input_userdata)
+db\redis\hiredis\redisLibsdeventTimeoutHandler(input_s input_usec input_userdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4876,9 +4878,9 @@ db\redis\hiredis\redisLibsdeventTimeoutHandler(s := input_s; usec := input_usec;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisLibuvAddRead ( void * privdata )
@@ -4886,10 +4888,10 @@ static void redisLibuvAddRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibuvAddRead`](../db.lm2#L16374):**
 
 ```lm2
-db\redis\hiredis\redisLibuvAddRead(privdata := input_privdata)
+db\redis\hiredis\redisLibuvAddRead(input_privdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4904,9 +4906,9 @@ db\redis\hiredis\redisLibuvAddRead(privdata := input_privdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisLibuvAddWrite ( void * privdata )
@@ -4914,10 +4916,10 @@ static void redisLibuvAddWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibuvAddWrite`](../db.lm2#L16379):**
 
 ```lm2
-db\redis\hiredis\redisLibuvAddWrite(privdata := input_privdata)
+db\redis\hiredis\redisLibuvAddWrite(input_privdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4932,10 +4934,10 @@ db\redis\hiredis\redisLibuvAddWrite(privdata := input_privdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Параметр исходного C-объявления. |
-| `loop` | `uv_loop_t *` | Параметр исходного C-объявления. |
+| `ac` | `@c.redisAsyncContext` | — |
+| `loop` | `@c.uv_loop_t` | — |
 
 ```c
 static int redisLibuvAttach ( redisAsyncContext * ac , uv_loop_t * loop )
@@ -4943,10 +4945,10 @@ static int redisLibuvAttach ( redisAsyncContext * ac , uv_loop_t * loop )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibuvAttach`](../db.lm2#L15461):**
 
 ```lm2
-db\redis\hiredis\redisLibuvAttach(ac := input_ac; loop := input_loop)
+db\redis\hiredis\redisLibuvAttach(input_ac input_loop)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4961,9 +4963,9 @@ db\redis\hiredis\redisLibuvAttach(ac := input_ac; loop := input_loop)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisLibuvCleanup ( void * privdata )
@@ -4971,10 +4973,10 @@ static void redisLibuvCleanup ( void * privdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibuvCleanup`](../db.lm2#L16384):**
 
 ```lm2
-db\redis\hiredis\redisLibuvCleanup(privdata := input_privdata)
+db\redis\hiredis\redisLibuvCleanup(input_privdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4989,9 +4991,9 @@ db\redis\hiredis\redisLibuvCleanup(privdata := input_privdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisLibuvDelRead ( void * privdata )
@@ -4999,10 +5001,10 @@ static void redisLibuvDelRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibuvDelRead`](../db.lm2#L16389):**
 
 ```lm2
-db\redis\hiredis\redisLibuvDelRead(privdata := input_privdata)
+db\redis\hiredis\redisLibuvDelRead(input_privdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5017,9 +5019,9 @@ db\redis\hiredis\redisLibuvDelRead(privdata := input_privdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisLibuvDelWrite ( void * privdata )
@@ -5027,10 +5029,10 @@ static void redisLibuvDelWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibuvDelWrite`](../db.lm2#L16394):**
 
 ```lm2
-db\redis\hiredis\redisLibuvDelWrite(privdata := input_privdata)
+db\redis\hiredis\redisLibuvDelWrite(input_privdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5045,11 +5047,11 @@ db\redis\hiredis\redisLibuvDelWrite(privdata := input_privdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `uv_poll_t *` | Параметр исходного C-объявления. |
-| `status` | `int` | Параметр исходного C-объявления. |
-| `events` | `int` | Параметр исходного C-объявления. |
+| `handle` | `@c.uv_poll_t` | — |
+| `status` | `int` | — |
+| `events` | `int` | — |
 
 ```c
 static void redisLibuvPoll ( uv_poll_t * handle , int status , int events )
@@ -5057,10 +5059,10 @@ static void redisLibuvPoll ( uv_poll_t * handle , int status , int events )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibuvPoll`](../db.lm2#L15874):**
 
 ```lm2
-db\redis\hiredis\redisLibuvPoll(handle := input_handle; status := input_status; events := input_events)
+db\redis\hiredis\redisLibuvPoll(input_handle input_status input_events)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5075,10 +5077,10 @@ db\redis\hiredis\redisLibuvPoll(handle := input_handle; status := input_status; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
-| `tv` | `struct timeval` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
+| `tv` | `c.lmx_databases_hiredis_struct_timeval_ed7b4392ff` | — |
 
 ```c
 static void redisLibuvSetTimeout ( void * privdata , struct timeval tv )
@@ -5086,10 +5088,10 @@ static void redisLibuvSetTimeout ( void * privdata , struct timeval tv )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibuvSetTimeout`](../db.lm2#L15053):**
 
 ```lm2
-db\redis\hiredis\redisLibuvSetTimeout(privdata := input_privdata; tv := input_tv)
+db\redis\hiredis\redisLibuvSetTimeout(input_privdata input_tv)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5104,10 +5106,10 @@ db\redis\hiredis\redisLibuvSetTimeout(privdata := input_privdata; tv := input_tv
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `timer` | `uv_timer_t *` | Параметр исходного C-объявления. |
-| `status` | `int` | Параметр исходного C-объявления. |
+| `timer` | `@c.uv_timer_t` | — |
+| `status` | `int` | — |
 
 ```c
 static void redisLibuvTimeout ( uv_timer_t * timer , int status )
@@ -5115,10 +5117,10 @@ static void redisLibuvTimeout ( uv_timer_t * timer , int status )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisLibuvTimeout`](../db.lm2#L15885):**
 
 ```lm2
-db\redis\hiredis\redisLibuvTimeout(timer := input_timer; status := input_status)
+db\redis\hiredis\redisLibuvTimeout(input_timer input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5133,9 +5135,9 @@ db\redis\hiredis\redisLibuvTimeout(timer := input_timer; status := input_status)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisMacOSAddRead ( void * privdata )
@@ -5143,10 +5145,10 @@ static void redisMacOSAddRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisMacOSAddRead`](../db.lm2#L16399):**
 
 ```lm2
-db\redis\hiredis\redisMacOSAddRead(privdata := input_privdata)
+db\redis\hiredis\redisMacOSAddRead(input_privdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5161,9 +5163,9 @@ db\redis\hiredis\redisMacOSAddRead(privdata := input_privdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisMacOSAddWrite ( void * privdata )
@@ -5171,10 +5173,10 @@ static void redisMacOSAddWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisMacOSAddWrite`](../db.lm2#L16404):**
 
 ```lm2
-db\redis\hiredis\redisMacOSAddWrite(privdata := input_privdata)
+db\redis\hiredis\redisMacOSAddWrite(input_privdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5189,13 +5191,13 @@ db\redis\hiredis\redisMacOSAddWrite(privdata := input_privdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `CFSocketRef __unused` | Параметр исходного C-объявления. |
-| `callbackType` | `CFSocketCallBackType` | Параметр исходного C-объявления. |
-| `address` | `CFDataRef __unused` | Параметр исходного C-объявления. |
-| `data` | `const void __unused *` | Параметр исходного C-объявления. |
-| `info` | `void *` | Параметр исходного C-объявления. |
+| `s` | `c.lmx_databases_hiredis_CFSocketRef___unused_4c1f3bd1e9` | — |
+| `callbackType` | `c.CFSocketCallBackType` | — |
+| `address` | `c.lmx_databases_hiredis_CFDataRef___unused_d44cbcbf7c` | — |
+| `data` | `c.lmx_databases_hiredis_readonly_void___unused_2cccf48244` | — |
+| `info` | `@` | — |
 
 ```c
 static void redisMacOSAsyncCallback ( CFSocketRef __unused s , CFSocketCallBackType callbackType , CFDataRef __unused address , const void __unused * data , void * info )
@@ -5203,10 +5205,10 @@ static void redisMacOSAsyncCallback ( CFSocketRef __unused s , CFSocketCallBackT
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisMacOSAsyncCallback`](../db.lm2#L14458):**
 
 ```lm2
-db\redis\hiredis\redisMacOSAsyncCallback(s := input_s; callbackType := input_callbackType; address := input_address; data := input_data; info := input_info)
+db\redis\hiredis\redisMacOSAsyncCallback(input_s input_callbackType input_address input_data input_info)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5221,10 +5223,10 @@ db\redis\hiredis\redisMacOSAsyncCallback(s := input_s; callbackType := input_cal
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `redisAsyncCtx` | `redisAsyncContext *` | Параметр исходного C-объявления. |
-| `runLoop` | `CFRunLoopRef` | Параметр исходного C-объявления. |
+| `redisAsyncCtx` | `@c.redisAsyncContext` | — |
+| `runLoop` | `c.CFRunLoopRef` | — |
 
 ```c
 static int redisMacOSAttach ( redisAsyncContext * redisAsyncCtx , CFRunLoopRef runLoop )
@@ -5232,10 +5234,10 @@ static int redisMacOSAttach ( redisAsyncContext * redisAsyncCtx , CFRunLoopRef r
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisMacOSAttach`](../db.lm2#L15269):**
 
 ```lm2
-db\redis\hiredis\redisMacOSAttach(redisAsyncCtx := input_redisAsyncCtx; runLoop := input_runLoop)
+db\redis\hiredis\redisMacOSAttach(input_redisAsyncCtx input_runLoop)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5250,9 +5252,9 @@ db\redis\hiredis\redisMacOSAttach(redisAsyncCtx := input_redisAsyncCtx; runLoop 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisMacOSCleanup ( void * privdata )
@@ -5260,10 +5262,10 @@ static void redisMacOSCleanup ( void * privdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisMacOSCleanup`](../db.lm2#L16409):**
 
 ```lm2
-db\redis\hiredis\redisMacOSCleanup(privdata := input_privdata)
+db\redis\hiredis\redisMacOSCleanup(input_privdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5278,9 +5280,9 @@ db\redis\hiredis\redisMacOSCleanup(privdata := input_privdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisMacOSDelRead ( void * privdata )
@@ -5288,10 +5290,10 @@ static void redisMacOSDelRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisMacOSDelRead`](../db.lm2#L16414):**
 
 ```lm2
-db\redis\hiredis\redisMacOSDelRead(privdata := input_privdata)
+db\redis\hiredis\redisMacOSDelRead(input_privdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5306,9 +5308,9 @@ db\redis\hiredis\redisMacOSDelRead(privdata := input_privdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisMacOSDelWrite ( void * privdata )
@@ -5316,10 +5318,10 @@ static void redisMacOSDelWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisMacOSDelWrite`](../db.lm2#L16419):**
 
 ```lm2
-db\redis\hiredis\redisMacOSDelWrite(privdata := input_privdata)
+db\redis\hiredis\redisMacOSDelWrite(input_privdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5334,9 +5336,9 @@ db\redis\hiredis\redisMacOSDelWrite(privdata := input_privdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
 
 ```c
 static inline void redisModuleAddRead ( void * privdata )
@@ -5344,10 +5346,10 @@ static inline void redisModuleAddRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisModuleAddRead`](../db.lm2#L16424):**
 
 ```lm2
-db\redis\hiredis\redisModuleAddRead(privdata := input_privdata)
+db\redis\hiredis\redisModuleAddRead(input_privdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5362,9 +5364,9 @@ db\redis\hiredis\redisModuleAddRead(privdata := input_privdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
 
 ```c
 static inline void redisModuleAddWrite ( void * privdata )
@@ -5372,10 +5374,10 @@ static inline void redisModuleAddWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisModuleAddWrite`](../db.lm2#L16429):**
 
 ```lm2
-db\redis\hiredis\redisModuleAddWrite(privdata := input_privdata)
+db\redis\hiredis\redisModuleAddWrite(input_privdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5390,10 +5392,10 @@ db\redis\hiredis\redisModuleAddWrite(privdata := input_privdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Параметр исходного C-объявления. |
-| `module_ctx` | `RedisModuleCtx *` | Параметр исходного C-объявления. |
+| `ac` | `@c.redisAsyncContext` | — |
+| `module_ctx` | `@c.RedisModuleCtx` | — |
 
 ```c
 static inline int redisModuleAttach ( redisAsyncContext * ac , RedisModuleCtx * module_ctx )
@@ -5401,10 +5403,10 @@ static inline int redisModuleAttach ( redisAsyncContext * ac , RedisModuleCtx * 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisModuleAttach`](../db.lm2#L15331):**
 
 ```lm2
-db\redis\hiredis\redisModuleAttach(ac := input_ac; module_ctx := input_module_ctx)
+db\redis\hiredis\redisModuleAttach(input_ac input_module_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5419,9 +5421,9 @@ db\redis\hiredis\redisModuleAttach(ac := input_ac; module_ctx := input_module_ct
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
 
 ```c
 static inline void redisModuleCleanup ( void * privdata )
@@ -5429,10 +5431,10 @@ static inline void redisModuleCleanup ( void * privdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisModuleCleanup`](../db.lm2#L16434):**
 
 ```lm2
-db\redis\hiredis\redisModuleCleanup(privdata := input_privdata)
+db\redis\hiredis\redisModuleCleanup(input_privdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5457,7 +5459,7 @@ static inline int redisModuleCompatibilityCheck ( void )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisModuleCompatibilityCheck`](../db.lm2#L16178):**
 
 ```lm2
 db\redis\hiredis\redisModuleCompatibilityCheck()
@@ -5473,9 +5475,9 @@ db\redis\hiredis\redisModuleCompatibilityCheck()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
 
 ```c
 static inline void redisModuleDelRead ( void * privdata )
@@ -5483,10 +5485,10 @@ static inline void redisModuleDelRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisModuleDelRead`](../db.lm2#L16439):**
 
 ```lm2
-db\redis\hiredis\redisModuleDelRead(privdata := input_privdata)
+db\redis\hiredis\redisModuleDelRead(input_privdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5501,9 +5503,9 @@ db\redis\hiredis\redisModuleDelRead(privdata := input_privdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
 
 ```c
 static inline void redisModuleDelWrite ( void * privdata )
@@ -5511,10 +5513,10 @@ static inline void redisModuleDelWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisModuleDelWrite`](../db.lm2#L16444):**
 
 ```lm2
-db\redis\hiredis\redisModuleDelWrite(privdata := input_privdata)
+db\redis\hiredis\redisModuleDelWrite(input_privdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5529,11 +5531,11 @@ db\redis\hiredis\redisModuleDelWrite(privdata := input_privdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fd` | `int` | Параметр исходного C-объявления. |
-| `privdata` | `void *` | Параметр исходного C-объявления. |
-| `mask` | `int` | Параметр исходного C-объявления. |
+| `fd` | `int` | — |
+| `privdata` | `@` | — |
+| `mask` | `int` | — |
 
 ```c
 static inline void redisModuleReadEvent ( int fd , void * privdata , int mask )
@@ -5541,10 +5543,10 @@ static inline void redisModuleReadEvent ( int fd , void * privdata , int mask )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisModuleReadEvent`](../db.lm2#L15007):**
 
 ```lm2
-db\redis\hiredis\redisModuleReadEvent(fd := input_fd; privdata := input_privdata; mask := input_mask)
+db\redis\hiredis\redisModuleReadEvent(input_fd input_privdata input_mask)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5559,10 +5561,10 @@ db\redis\hiredis\redisModuleReadEvent(fd := input_fd; privdata := input_privdata
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
-| `tv` | `struct timeval` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
+| `tv` | `c.lmx_databases_hiredis_struct_timeval_ed7b4392ff` | — |
 
 ```c
 static inline void redisModuleSetTimeout ( void * privdata , struct timeval tv )
@@ -5570,10 +5572,10 @@ static inline void redisModuleSetTimeout ( void * privdata , struct timeval tv )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisModuleSetTimeout`](../db.lm2#L15059):**
 
 ```lm2
-db\redis\hiredis\redisModuleSetTimeout(privdata := input_privdata; tv := input_tv)
+db\redis\hiredis\redisModuleSetTimeout(input_privdata input_tv)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5588,9 +5590,9 @@ db\redis\hiredis\redisModuleSetTimeout(privdata := input_privdata; tv := input_t
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privdata` | `void *` | Параметр исходного C-объявления. |
+| `privdata` | `@` | — |
 
 ```c
 static inline void redisModuleStopTimer ( void * privdata )
@@ -5598,10 +5600,10 @@ static inline void redisModuleStopTimer ( void * privdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisModuleStopTimer`](../db.lm2#L16449):**
 
 ```lm2
-db\redis\hiredis\redisModuleStopTimer(privdata := input_privdata)
+db\redis\hiredis\redisModuleStopTimer(input_privdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5616,10 +5618,10 @@ db\redis\hiredis\redisModuleStopTimer(privdata := input_privdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `RedisModuleCtx *` | Параметр исходного C-объявления. |
-| `privdata` | `void *` | Параметр исходного C-объявления. |
+| `ctx` | `@c.RedisModuleCtx` | — |
+| `privdata` | `@` | — |
 
 ```c
 static inline void redisModuleTimeout ( RedisModuleCtx * ctx , void * privdata )
@@ -5627,10 +5629,10 @@ static inline void redisModuleTimeout ( RedisModuleCtx * ctx , void * privdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisModuleTimeout`](../db.lm2#L15137):**
 
 ```lm2
-db\redis\hiredis\redisModuleTimeout(ctx := input_ctx; privdata := input_privdata)
+db\redis\hiredis\redisModuleTimeout(input_ctx input_privdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5645,11 +5647,11 @@ db\redis\hiredis\redisModuleTimeout(ctx := input_ctx; privdata := input_privdata
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fd` | `int` | Параметр исходного C-объявления. |
-| `privdata` | `void *` | Параметр исходного C-объявления. |
-| `mask` | `int` | Параметр исходного C-объявления. |
+| `fd` | `int` | — |
+| `privdata` | `@` | — |
+| `mask` | `int` | — |
 
 ```c
 static inline void redisModuleWriteEvent ( int fd , void * privdata , int mask )
@@ -5657,10 +5659,10 @@ static inline void redisModuleWriteEvent ( int fd , void * privdata , int mask )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisModuleWriteEvent`](../db.lm2#L15014):**
 
 ```lm2
-db\redis\hiredis\redisModuleWriteEvent(fd := input_fd; privdata := input_privdata; mask := input_mask)
+db\redis\hiredis\redisModuleWriteEvent(input_fd input_privdata input_mask)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5675,9 +5677,9 @@ db\redis\hiredis\redisModuleWriteEvent(fd := input_fd; privdata := input_privdat
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `redisContext *` | Параметр исходного C-объявления. |
+| `c` | `@c.redisContext` | — |
 
 ```c
 void redisNetClose ( redisContext * c )
@@ -5685,10 +5687,10 @@ void redisNetClose ( redisContext * c )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisNetClose`](../db.lm2#L16711):**
 
 ```lm2
-db\redis\hiredis\redisNetClose(c := input_c)
+db\redis\hiredis\redisNetClose(input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5703,11 +5705,11 @@ db\redis\hiredis\redisNetClose(c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `redisContext *` | Параметр исходного C-объявления. |
-| `buf` | `char *` | Параметр исходного C-объявления. |
-| `bufcap` | `size_t` | Параметр исходного C-объявления. |
+| `c` | `@c.redisContext` | — |
+| `buf` | `@char` | — |
+| `bufcap` | `size_t` | — |
 
 ```c
 ssize_t redisNetRead ( redisContext * c , char * buf , size_t bufcap )
@@ -5715,10 +5717,10 @@ ssize_t redisNetRead ( redisContext * c , char * buf , size_t bufcap )
 
 **Native result:** `ssize_t`.
 
-**Форма вызова:**
+**Форма вызова [`redisNetRead`](../db.lm2#L15678):**
 
 ```lm2
-db\redis\hiredis\redisNetRead(c := input_c; buf := input_buf; bufcap := input_bufcap)
+db\redis\hiredis\redisNetRead(input_c input_buf input_bufcap)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5733,9 +5735,9 @@ db\redis\hiredis\redisNetRead(c := input_c; buf := input_buf; bufcap := input_bu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `redisContext *` | Параметр исходного C-объявления. |
+| `c` | `@c.redisContext` | — |
 
 ```c
 ssize_t redisNetWrite ( redisContext * c )
@@ -5743,10 +5745,10 @@ ssize_t redisNetWrite ( redisContext * c )
 
 **Native result:** `ssize_t`.
 
-**Форма вызова:**
+**Форма вызова [`redisNetWrite`](../db.lm2#L16665):**
 
 ```lm2
-db\redis\hiredis\redisNetWrite(c := input_c)
+db\redis\hiredis\redisNetWrite(input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5761,9 +5763,9 @@ db\redis\hiredis\redisNetWrite(c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `void *` | Параметр исходного C-объявления. |
+| `data` | `@` | — |
 
 ```c
 static void redisPollAddRead ( void * data )
@@ -5771,10 +5773,10 @@ static void redisPollAddRead ( void * data )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisPollAddRead`](../db.lm2#L16216):**
 
 ```lm2
-db\redis\hiredis\redisPollAddRead(data := input_data)
+db\redis\hiredis\redisPollAddRead(input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5789,9 +5791,9 @@ db\redis\hiredis\redisPollAddRead(data := input_data)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `void *` | Параметр исходного C-объявления. |
+| `data` | `@` | — |
 
 ```c
 static void redisPollAddWrite ( void * data )
@@ -5799,10 +5801,10 @@ static void redisPollAddWrite ( void * data )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisPollAddWrite`](../db.lm2#L16221):**
 
 ```lm2
-db\redis\hiredis\redisPollAddWrite(data := input_data)
+db\redis\hiredis\redisPollAddWrite(input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5817,9 +5819,9 @@ db\redis\hiredis\redisPollAddWrite(data := input_data)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Параметр исходного C-объявления. |
+| `ac` | `@c.redisAsyncContext` | — |
 
 ```c
 static int redisPollAttach ( redisAsyncContext * ac )
@@ -5847,10 +5849,10 @@ while (!exit_loop)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
-**Форма вызова:**
+**Форма вызова [`redisPollAttach`](../db.lm2#L16591):**
 
 ```lm2
-db\redis\hiredis\redisPollAttach(ac := input_ac)
+db\redis\hiredis\redisPollAttach(input_ac)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5865,9 +5867,9 @@ db\redis\hiredis\redisPollAttach(ac := input_ac)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `void *` | Параметр исходного C-объявления. |
+| `data` | `@` | — |
 
 ```c
 static void redisPollCleanup ( void * data )
@@ -5875,10 +5877,10 @@ static void redisPollCleanup ( void * data )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisPollCleanup`](../db.lm2#L16226):**
 
 ```lm2
-db\redis\hiredis\redisPollCleanup(data := input_data)
+db\redis\hiredis\redisPollCleanup(input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5893,9 +5895,9 @@ db\redis\hiredis\redisPollCleanup(data := input_data)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `void *` | Параметр исходного C-объявления. |
+| `data` | `@` | — |
 
 ```c
 static void redisPollDelRead ( void * data )
@@ -5903,10 +5905,10 @@ static void redisPollDelRead ( void * data )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisPollDelRead`](../db.lm2#L16231):**
 
 ```lm2
-db\redis\hiredis\redisPollDelRead(data := input_data)
+db\redis\hiredis\redisPollDelRead(input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5921,9 +5923,9 @@ db\redis\hiredis\redisPollDelRead(data := input_data)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `void *` | Параметр исходного C-объявления. |
+| `data` | `@` | — |
 
 ```c
 static void redisPollDelWrite ( void * data )
@@ -5931,10 +5933,10 @@ static void redisPollDelWrite ( void * data )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisPollDelWrite`](../db.lm2#L16236):**
 
 ```lm2
-db\redis\hiredis\redisPollDelWrite(data := input_data)
+db\redis\hiredis\redisPollDelWrite(input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5957,7 +5959,7 @@ static double redisPollGetNow ( void )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`redisPollGetNow`](../db.lm2#L16163):**
 
 ```lm2
 db\redis\hiredis\redisPollGetNow()
@@ -5975,10 +5977,10 @@ db\redis\hiredis\redisPollGetNow()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `void *` | Параметр исходного C-объявления. |
-| `tv` | `struct timeval` | Параметр исходного C-объявления. |
+| `data` | `@` | — |
+| `tv` | `c.lmx_databases_hiredis_struct_timeval_ed7b4392ff` | — |
 
 ```c
 static void redisPollScheduleTimer ( void * data , struct timeval tv )
@@ -5986,10 +5988,10 @@ static void redisPollScheduleTimer ( void * data , struct timeval tv )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisPollScheduleTimer`](../db.lm2#L15025):**
 
 ```lm2
-db\redis\hiredis\redisPollScheduleTimer(data := input_data; tv := input_tv)
+db\redis\hiredis\redisPollScheduleTimer(input_data input_tv)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6004,10 +6006,10 @@ db\redis\hiredis\redisPollScheduleTimer(data := input_data; tv := input_tv)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Параметр исходного C-объявления. |
-| `timeout` | `double` | Параметр исходного C-объявления. |
+| `ac` | `@c.redisAsyncContext` | — |
+| `timeout` | `double` | — |
 
 ```c
 static int redisPollTick ( redisAsyncContext * ac , double timeout )
@@ -6033,10 +6035,10 @@ static int redisPollTick ( redisAsyncContext * ac , double timeout )
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
-**Форма вызова:**
+**Форма вызова [`redisPollTick`](../db.lm2#L15319):**
 
 ```lm2
-db\redis\hiredis\redisPollTick(ac := input_ac; timeout := input_timeout)
+db\redis\hiredis\redisPollTick(input_ac input_timeout)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6049,9 +6051,9 @@ db\redis\hiredis\redisPollTick(ac := input_ac; timeout := input_timeout)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tv` | `struct timeval *` | Параметр исходного C-объявления. |
+| `tv` | `c.lmx_databases_hiredis_struct_timeval_9070f75e66` | — |
 
 ```c
 static double redisPollTimevalToDouble ( struct timeval * tv )
@@ -6059,10 +6061,10 @@ static double redisPollTimevalToDouble ( struct timeval * tv )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`redisPollTimevalToDouble`](../db.lm2#L14191):**
 
 ```lm2
-db\redis\hiredis\redisPollTimevalToDouble(tv := input_tv)
+db\redis\hiredis\redisPollTimevalToDouble(input_tv)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6085,7 +6087,7 @@ redisReader * redisReaderCreate ( void )
 
 **Native result:** `redisReader *`.
 
-**Форма вызова:**
+**Форма вызова [`redisReaderCreate`](../db.lm2#L16186):**
 
 ```lm2
 db\redis\hiredis\redisReaderCreate()
@@ -6103,9 +6105,9 @@ db\redis\hiredis\redisReaderCreate()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fn` | `redisReplyObjectFunctions *` | Параметр исходного C-объявления. |
+| `fn` | `@c.redisReplyObjectFunctions` | — |
 
 ```c
 redisReader * redisReaderCreateWithFunctions ( redisReplyObjectFunctions * fn )
@@ -6115,10 +6117,10 @@ redisReader * redisReaderCreateWithFunctions ( redisReplyObjectFunctions * fn )
 
 **Native result:** `redisReader *`.
 
-**Форма вызова:**
+**Форма вызова [`redisReaderCreateWithFunctions`](../db.lm2#L16749):**
 
 ```lm2
-db\redis\hiredis\redisReaderCreateWithFunctions(fn := input_fn)
+db\redis\hiredis\redisReaderCreateWithFunctions(input_fn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6131,11 +6133,11 @@ db\redis\hiredis\redisReaderCreateWithFunctions(fn := input_fn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `redisReader *` | Параметр исходного C-объявления. |
-| `buf` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
+| `r` | `@c.redisReader` | — |
+| `buf` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `len` | `size_t` | — |
 
 ```c
 int redisReaderFeed ( redisReader * r , const char * buf , size_t len )
@@ -6143,10 +6145,10 @@ int redisReaderFeed ( redisReader * r , const char * buf , size_t len )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisReaderFeed`](../db.lm2#L15757):**
 
 ```lm2
-db\redis\hiredis\redisReaderFeed(r := input_r; buf := input_buf; len := input_len)
+db\redis\hiredis\redisReaderFeed(input_r input_buf input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6161,9 +6163,9 @@ db\redis\hiredis\redisReaderFeed(r := input_r; buf := input_buf; len := input_le
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `redisReader *` | Параметр исходного C-объявления. |
+| `r` | `@c.redisReader` | — |
 
 ```c
 void redisReaderFree ( redisReader * r )
@@ -6171,10 +6173,10 @@ void redisReaderFree ( redisReader * r )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redisReaderFree`](../db.lm2#L16738):**
 
 ```lm2
-db\redis\hiredis\redisReaderFree(r := input_r)
+db\redis\hiredis\redisReaderFree(input_r)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6189,10 +6191,10 @@ db\redis\hiredis\redisReaderFree(r := input_r)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `redisReader *` | Параметр исходного C-объявления. |
-| `reply` | `void * *` | Параметр исходного C-объявления. |
+| `r` | `@c.redisReader` | — |
+| `reply` | `@@` | — |
 
 ```c
 int redisReaderGetReply ( redisReader * r , void * * reply )
@@ -6200,10 +6202,10 @@ int redisReaderGetReply ( redisReader * r , void * * reply )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisReaderGetReply`](../db.lm2#L15769):**
 
 ```lm2
-db\redis\hiredis\redisReaderGetReply(r := input_r; reply := input_reply)
+db\redis\hiredis\redisReaderGetReply(input_r input_reply)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6218,9 +6220,9 @@ db\redis\hiredis\redisReaderGetReply(r := input_r; reply := input_reply)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `redisContext *` | Параметр исходного C-объявления. |
+| `c` | `@c.redisContext` | — |
 
 ```c
 int redisReconnect ( redisContext * c )
@@ -6235,10 +6237,10 @@ int redisReconnect ( redisContext * c )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisReconnect`](../db.lm2#L16693):**
 
 ```lm2
-db\redis\hiredis\redisReconnect(c := input_c)
+db\redis\hiredis\redisReconnect(input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6251,9 +6253,9 @@ db\redis\hiredis\redisReconnect(c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `error` | `redisSSLContextError` | Параметр исходного C-объявления. |
+| `error` | `c.redisSSLContextError` | — |
 
 ```c
 const char * redisSSLContextGetError ( redisSSLContextError error )
@@ -6265,10 +6267,10 @@ redisSSLContext Уничтожение вспомогательного context.
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`redisSSLContextGetError`](../db.lm2#L14212):**
 
 ```lm2
-db\redis\hiredis\redisSSLContextGetError(error := input_error)
+db\redis\hiredis\redisSSLContextGetError(input_error)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6281,10 +6283,10 @@ db\redis\hiredis\redisSSLContextGetError(error := input_error)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `redisContext *` | Параметр исходного C-объявления. |
-| `fn` | `redisPushFn *` | Параметр исходного C-объявления. |
+| `c` | `@c.redisContext` | — |
+| `fn` | `@c.redisPushFn` | — |
 
 ```c
 redisPushFn * redisSetPushCallback ( redisContext * c , redisPushFn * fn )
@@ -6294,10 +6296,10 @@ redisPushFn * redisSetPushCallback ( redisContext * c , redisPushFn * fn )
 
 **Native result:** `redisPushFn *`.
 
-**Форма вызова:**
+**Форма вызова [`redisSetPushCallback`](../db.lm2#L15651):**
 
 ```lm2
-db\redis\hiredis\redisSetPushCallback(c := input_c; fn := input_fn)
+db\redis\hiredis\redisSetPushCallback(input_c input_fn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6310,9 +6312,9 @@ db\redis\hiredis\redisSetPushCallback(c := input_c; fn := input_fn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `redisContext *` | Параметр исходного C-объявления. |
+| `c` | `@c.redisContext` | — |
 
 ```c
 int redisSetTcpNoDelay ( redisContext * c )
@@ -6320,10 +6322,10 @@ int redisSetTcpNoDelay ( redisContext * c )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisSetTcpNoDelay`](../db.lm2#L16698):**
 
 ```lm2
-db\redis\hiredis\redisSetTcpNoDelay(c := input_c)
+db\redis\hiredis\redisSetTcpNoDelay(input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6338,10 +6340,10 @@ db\redis\hiredis\redisSetTcpNoDelay(c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `redisContext *` | Параметр исходного C-объявления. |
-| `timeout` | `unsigned int` | Параметр исходного C-объявления. |
+| `c` | `@c.redisContext` | — |
+| `timeout` | `unsigned` | — |
 
 ```c
 int redisSetTcpUserTimeout ( redisContext * c , unsigned int timeout )
@@ -6351,10 +6353,10 @@ int redisSetTcpUserTimeout ( redisContext * c , unsigned int timeout )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisSetTcpUserTimeout`](../db.lm2#L15743):**
 
 ```lm2
-db\redis\hiredis\redisSetTcpUserTimeout(c := input_c; timeout := input_timeout)
+db\redis\hiredis\redisSetTcpUserTimeout(input_c input_timeout)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6367,10 +6369,10 @@ db\redis\hiredis\redisSetTcpUserTimeout(c := input_c; timeout := input_timeout)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `redisContext *` | Параметр исходного C-объявления. |
-| `tv` | `const struct timeval` | Параметр исходного C-объявления. |
+| `c` | `@c.redisContext` | — |
+| `tv` | `c.lmx_databases_hiredis_readonly_struct_timeval_9bad232db7` | — |
 
 ```c
 int redisSetTimeout ( redisContext * c , const struct timeval tv )
@@ -6380,10 +6382,10 @@ int redisSetTimeout ( redisContext * c , const struct timeval tv )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisSetTimeout`](../db.lm2#L15576):**
 
 ```lm2
-db\redis\hiredis\redisSetTimeout(c := input_c; tv := input_tv)
+db\redis\hiredis\redisSetTimeout(input_c input_tv)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6396,9 +6398,9 @@ db\redis\hiredis\redisSetTimeout(c := input_c; tv := input_tv)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `gpointer` | Параметр исходного C-объявления. |
+| `data` | `c.gpointer` | — |
 
 ```c
 static void redis_source_add_read ( gpointer data )
@@ -6406,10 +6408,10 @@ static void redis_source_add_read ( gpointer data )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redis_source_add_read`](../db.lm2#L14022):**
 
 ```lm2
-db\redis\hiredis\redis_source_add_read(data := input_data)
+db\redis\hiredis\redis_source_add_read(input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6424,9 +6426,9 @@ db\redis\hiredis\redis_source_add_read(data := input_data)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `gpointer` | Параметр исходного C-объявления. |
+| `data` | `c.gpointer` | — |
 
 ```c
 static void redis_source_add_write ( gpointer data )
@@ -6434,10 +6436,10 @@ static void redis_source_add_write ( gpointer data )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redis_source_add_write`](../db.lm2#L14027):**
 
 ```lm2
-db\redis\hiredis\redis_source_add_write(data := input_data)
+db\redis\hiredis\redis_source_add_write(input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6452,9 +6454,9 @@ db\redis\hiredis\redis_source_add_write(data := input_data)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `source` | `GSource *` | Параметр исходного C-объявления. |
+| `source` | `@c.GSource` | — |
 
 ```c
 static gboolean redis_source_check ( GSource * source )
@@ -6462,10 +6464,10 @@ static gboolean redis_source_check ( GSource * source )
 
 **Native result:** `gboolean`.
 
-**Форма вызова:**
+**Форма вызова [`redis_source_check`](../db.lm2#L16509):**
 
 ```lm2
-db\redis\hiredis\redis_source_check(source := input_source)
+db\redis\hiredis\redis_source_check(input_source)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6480,9 +6482,9 @@ db\redis\hiredis\redis_source_check(source := input_source)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `gpointer` | Параметр исходного C-объявления. |
+| `data` | `c.gpointer` | — |
 
 ```c
 static void redis_source_cleanup ( gpointer data )
@@ -6490,10 +6492,10 @@ static void redis_source_cleanup ( gpointer data )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redis_source_cleanup`](../db.lm2#L14032):**
 
 ```lm2
-db\redis\hiredis\redis_source_cleanup(data := input_data)
+db\redis\hiredis\redis_source_cleanup(input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6508,9 +6510,9 @@ db\redis\hiredis\redis_source_cleanup(data := input_data)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `gpointer` | Параметр исходного C-объявления. |
+| `data` | `c.gpointer` | — |
 
 ```c
 static void redis_source_del_read ( gpointer data )
@@ -6518,10 +6520,10 @@ static void redis_source_del_read ( gpointer data )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redis_source_del_read`](../db.lm2#L14037):**
 
 ```lm2
-db\redis\hiredis\redis_source_del_read(data := input_data)
+db\redis\hiredis\redis_source_del_read(input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6536,9 +6538,9 @@ db\redis\hiredis\redis_source_del_read(data := input_data)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `gpointer` | Параметр исходного C-объявления. |
+| `data` | `c.gpointer` | — |
 
 ```c
 static void redis_source_del_write ( gpointer data )
@@ -6546,10 +6548,10 @@ static void redis_source_del_write ( gpointer data )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redis_source_del_write`](../db.lm2#L14042):**
 
 ```lm2
-db\redis\hiredis\redis_source_del_write(data := input_data)
+db\redis\hiredis\redis_source_del_write(input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6564,11 +6566,11 @@ db\redis\hiredis\redis_source_del_write(data := input_data)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `source` | `GSource *` | Параметр исходного C-объявления. |
-| `callback` | `GSourceFunc` | Параметр исходного C-объявления. |
-| `user_data` | `gpointer` | Параметр исходного C-объявления. |
+| `source` | `@c.GSource` | — |
+| `callback` | `c.GSourceFunc` | — |
+| `user_data` | `c.gpointer` | — |
 
 ```c
 static gboolean redis_source_dispatch ( GSource * source , GSourceFunc callback , gpointer user_data )
@@ -6576,10 +6578,10 @@ static gboolean redis_source_dispatch ( GSource * source , GSourceFunc callback 
 
 **Native result:** `gboolean`.
 
-**Форма вызова:**
+**Форма вызова [`redis_source_dispatch`](../db.lm2#L15114):**
 
 ```lm2
-db\redis\hiredis\redis_source_dispatch(source := input_source; callback := input_callback; user_data := input_user_data)
+db\redis\hiredis\redis_source_dispatch(input_source input_callback input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6594,9 +6596,9 @@ db\redis\hiredis\redis_source_dispatch(source := input_source; callback := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `source` | `GSource *` | Параметр исходного C-объявления. |
+| `source` | `@c.GSource` | — |
 
 ```c
 static void redis_source_finalize ( GSource * source )
@@ -6604,10 +6606,10 @@ static void redis_source_finalize ( GSource * source )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`redis_source_finalize`](../db.lm2#L16517):**
 
 ```lm2
-db\redis\hiredis\redis_source_finalize(source := input_source)
+db\redis\hiredis\redis_source_finalize(input_source)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6622,9 +6624,9 @@ db\redis\hiredis\redis_source_finalize(source := input_source)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Параметр исходного C-объявления. |
+| `ac` | `@c.redisAsyncContext` | — |
 
 ```c
 static GSource * redis_source_new ( redisAsyncContext * ac )
@@ -6632,10 +6634,10 @@ static GSource * redis_source_new ( redisAsyncContext * ac )
 
 **Native result:** `GSource *`.
 
-**Форма вызова:**
+**Форма вызова [`redis_source_new`](../db.lm2#L16600):**
 
 ```lm2
-db\redis\hiredis\redis_source_new(ac := input_ac)
+db\redis\hiredis\redis_source_new(input_ac)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6650,10 +6652,10 @@ db\redis\hiredis\redis_source_new(ac := input_ac)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `source` | `GSource *` | Параметр исходного C-объявления. |
-| `timeout_` | `gint *` | Параметр исходного C-объявления. |
+| `source` | `@c.GSource` | — |
+| `timeout_` | `@c.gint` | — |
 
 ```c
 static gboolean redis_source_prepare ( GSource * source , gint * timeout_ )
@@ -6661,10 +6663,10 @@ static gboolean redis_source_prepare ( GSource * source , gint * timeout_ )
 
 **Native result:** `gboolean`.
 
-**Форма вызова:**
+**Форма вызова [`redis_source_prepare`](../db.lm2#L15126):**
 
 ```lm2
-db\redis\hiredis\redis_source_prepare(source := input_source; timeout_ := input_timeout_)
+db\redis\hiredis\redis_source_prepare(input_source input_timeout_)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6679,11 +6681,11 @@ db\redis\hiredis\redis_source_prepare(source := input_source; timeout_ := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `redisContext *` | Параметр исходного C-объявления. |
-| `format` | `const char *` | Параметр исходного C-объявления. |
-| `ap` | `va_list` | Параметр исходного C-объявления. |
+| `c` | `@c.redisContext` | — |
+| `format` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `ap` | `c.va_list` | — |
 
 ```c
 int redisvAppendCommand ( redisContext * c , const char * format , va_list ap )
@@ -6693,10 +6695,10 @@ int redisvAppendCommand ( redisContext * c , const char * format , va_list ap )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisvAppendCommand`](../db.lm2#L15476):**
 
 ```lm2
-db\redis\hiredis\redisvAppendCommand(c := input_c; format := input_format; ap := input_ap)
+db\redis\hiredis\redisvAppendCommand(input_c input_format input_ap)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6709,13 +6711,13 @@ db\redis\hiredis\redisvAppendCommand(c := input_c; format := input_format; ap :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Параметр исходного C-объявления. |
-| `fn` | `redisCallbackFn *` | Параметр исходного C-объявления. |
-| `privdata` | `void *` | Параметр исходного C-объявления. |
-| `format` | `const char *` | Параметр исходного C-объявления. |
-| `ap` | `va_list` | Параметр исходного C-объявления. |
+| `ac` | `@c.redisAsyncContext` | — |
+| `fn` | `@c.redisCallbackFn` | — |
+| `privdata` | `@` | — |
+| `format` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `ap` | `c.va_list` | — |
 
 ```c
 int redisvAsyncCommand ( redisAsyncContext * ac , redisCallbackFn * fn , void * privdata , const char * format , va_list ap )
@@ -6725,10 +6727,10 @@ int redisvAsyncCommand ( redisAsyncContext * ac , redisCallbackFn * fn , void * 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisvAsyncCommand`](../db.lm2#L15393):**
 
 ```lm2
-db\redis\hiredis\redisvAsyncCommand(ac := input_ac; fn := input_fn; privdata := input_privdata; format := input_format; ap := input_ap)
+db\redis\hiredis\redisvAsyncCommand(input_ac input_fn input_privdata input_format input_ap)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6741,11 +6743,11 @@ db\redis\hiredis\redisvAsyncCommand(ac := input_ac; fn := input_fn; privdata := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `redisContext *` | Параметр исходного C-объявления. |
-| `format` | `const char *` | Параметр исходного C-объявления. |
-| `ap` | `va_list` | Параметр исходного C-объявления. |
+| `c` | `@c.redisContext` | — |
+| `format` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `ap` | `c.va_list` | — |
 
 ```c
 void * redisvCommand ( redisContext * c , const char * format , va_list ap )
@@ -6755,10 +6757,10 @@ void * redisvCommand ( redisContext * c , const char * format , va_list ap )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`redisvCommand`](../db.lm2#L15493):**
 
 ```lm2
-db\redis\hiredis\redisvCommand(c := input_c; format := input_format; ap := input_ap)
+db\redis\hiredis\redisvCommand(input_c input_format input_ap)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6771,11 +6773,11 @@ db\redis\hiredis\redisvCommand(c := input_c; format := input_format; ap := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `target` | `char * *` | Параметр исходного C-объявления. |
-| `format` | `const char *` | Параметр исходного C-объявления. |
-| `ap` | `va_list` | Параметр исходного C-объявления. |
+| `target` | `@@char` | — |
+| `format` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `ap` | `c.va_list` | — |
 
 ```c
 int redisvFormatCommand ( char * * target , const char * format , va_list ap )
@@ -6785,10 +6787,10 @@ function форматирования команды согласно прото
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`redisvFormatCommand`](../db.lm2#L15916):**
 
 ```lm2
-db\redis\hiredis\redisvFormatCommand(target := input_target; format := input_format; ap := input_ap)
+db\redis\hiredis\redisvFormatCommand(input_target input_format input_ap)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6801,9 +6803,9 @@ db\redis\hiredis\redisvFormatCommand(target := input_target; format := input_for
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `sds` | Параметр исходного C-объявления. |
+| `s` | `c.sds` | — |
 
 ```c
 void * sdsAllocPtr ( sds s )
@@ -6813,10 +6815,10 @@ void * sdsAllocPtr ( sds s )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`sdsAllocPtr`](../db.lm2#L14243):**
 
 ```lm2
-db\redis\hiredis\sdsAllocPtr(s := input_s)
+db\redis\hiredis\sdsAllocPtr(input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6829,9 +6831,9 @@ db\redis\hiredis\sdsAllocPtr(s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `sds` | Параметр исходного C-объявления. |
+| `s` | `c.sds` | — |
 
 ```c
 size_t sdsAllocSize ( sds s )
@@ -6841,10 +6843,10 @@ size_t sdsAllocSize ( sds s )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`sdsAllocSize`](../db.lm2#L14254):**
 
 ```lm2
-db\redis\hiredis\sdsAllocSize(s := input_s)
+db\redis\hiredis\sdsAllocSize(input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6857,10 +6859,10 @@ db\redis\hiredis\sdsAllocSize(s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `sds` | Параметр исходного C-объявления. |
-| `incr` | `int` | Параметр исходного C-объявления. |
+| `s` | `c.sds` | — |
+| `incr` | `int` | — |
 
 ```c
 void sdsIncrLen ( sds s , int incr )
@@ -6881,10 +6883,10 @@ sdsIncrLen(s, nread);
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sdsIncrLen`](../db.lm2#L14930):**
 
 ```lm2
-db\redis\hiredis\sdsIncrLen(s := input_s; incr := input_incr)
+db\redis\hiredis\sdsIncrLen(input_s input_incr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6897,10 +6899,10 @@ db\redis\hiredis\sdsIncrLen(s := input_s; incr := input_incr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `sds` | Параметр исходного C-объявления. |
-| `addlen` | `size_t` | Параметр исходного C-объявления. |
+| `s` | `c.sds` | — |
+| `addlen` | `size_t` | — |
 
 ```c
 sds sdsMakeRoomFor ( sds s , size_t addlen )
@@ -6914,10 +6916,10 @@ function низкого уровня, доступные пользовател�
 
 **Native result:** `sds`.
 
-**Форма вызова:**
+**Форма вызова [`sdsMakeRoomFor`](../db.lm2#L14943):**
 
 ```lm2
-db\redis\hiredis\sdsMakeRoomFor(s := input_s; addlen := input_addlen)
+db\redis\hiredis\sdsMakeRoomFor(input_s input_addlen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6930,9 +6932,9 @@ db\redis\hiredis\sdsMakeRoomFor(s := input_s; addlen := input_addlen)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `sds` | Параметр исходного C-объявления. |
+| `s` | `c.sds` | — |
 
 ```c
 sds sdsRemoveFreeSpace ( sds s )
@@ -6944,10 +6946,10 @@ sds sdsRemoveFreeSpace ( sds s )
 
 **Native result:** `sds`.
 
-**Форма вызова:**
+**Форма вызова [`sdsRemoveFreeSpace`](../db.lm2#L14232):**
 
 ```lm2
-db\redis\hiredis\sdsRemoveFreeSpace(s := input_s)
+db\redis\hiredis\sdsRemoveFreeSpace(input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6960,10 +6962,10 @@ db\redis\hiredis\sdsRemoveFreeSpace(s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `argc` | `int` | Параметр исходного C-объявления. |
-| `argv` | `char * [ ]` | Параметр исходного C-объявления. |
+| `argc` | `int` | — |
+| `argv` | `c.lmx_databases_hiredis_char_3511b58cd7` | — |
 
 ```c
 int sdsTest ( int argc , char * argv [ ] )
@@ -6971,10 +6973,10 @@ int sdsTest ( int argc , char * argv [ ] )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sdsTest`](../db.lm2#L14994):**
 
 ```lm2
-db\redis\hiredis\sdsTest(argc := input_argc; argv := input_argv)
+db\redis\hiredis\sdsTest(input_argc input_argv)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6989,9 +6991,9 @@ db\redis\hiredis\sdsTest(argc := input_argc; argv := input_argv)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ptr` | `void *` | Параметр исходного C-объявления. |
+| `ptr` | `@` | — |
 
 ```c
 void sds_free ( void * ptr )
@@ -6999,10 +7001,10 @@ void sds_free ( void * ptr )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sds_free`](../db.lm2#L16462):**
 
 ```lm2
-db\redis\hiredis\sds_free(ptr := input_ptr)
+db\redis\hiredis\sds_free(input_ptr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7017,9 +7019,9 @@ db\redis\hiredis\sds_free(ptr := input_ptr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `size` | `size_t` | Параметр исходного C-объявления. |
+| `size` | `size_t` | — |
 
 ```c
 void * sds_malloc ( size_t size )
@@ -7031,10 +7033,10 @@ void * sds_malloc ( size_t size )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`sds_malloc`](../db.lm2#L16811):**
 
 ```lm2
-db\redis\hiredis\sds_malloc(size := input_size)
+db\redis\hiredis\sds_malloc(input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7047,10 +7049,10 @@ db\redis\hiredis\sds_malloc(size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ptr` | `void *` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
+| `ptr` | `@` | — |
+| `size` | `size_t` | — |
 
 ```c
 void * sds_realloc ( void * ptr , size_t size )
@@ -7058,10 +7060,10 @@ void * sds_realloc ( void * ptr , size_t size )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`sds_realloc`](../db.lm2#L15100):**
 
 ```lm2
-db\redis\hiredis\sds_realloc(ptr := input_ptr; size := input_size)
+db\redis\hiredis\sds_realloc(input_ptr input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7076,9 +7078,9 @@ db\redis\hiredis\sds_realloc(ptr := input_ptr; size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const sds` | Параметр исходного C-объявления. |
+| `s` | `c.lmx_databases_hiredis_readonly_sds_61324fdbf2` | — |
 
 ```c
 static inline size_t sdsalloc ( const sds s )
@@ -7088,10 +7090,10 @@ sdsalloc() = sdsavail() + sdslen()
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`sdsalloc`](../db.lm2#L14162):**
 
 ```lm2
-db\redis\hiredis\sdsalloc(s := input_s)
+db\redis\hiredis\sdsalloc(input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7104,9 +7106,9 @@ db\redis\hiredis\sdsalloc(s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const sds` | Параметр исходного C-объявления. |
+| `s` | `c.lmx_databases_hiredis_readonly_sds_61324fdbf2` | — |
 
 ```c
 static inline size_t sdsavail ( const sds s )
@@ -7114,10 +7116,10 @@ static inline size_t sdsavail ( const sds s )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`sdsavail`](../db.lm2#L14167):**
 
 ```lm2
-db\redis\hiredis\sdsavail(s := input_s)
+db\redis\hiredis\sdsavail(input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7132,10 +7134,10 @@ db\redis\hiredis\sdsavail(s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `sds` | Параметр исходного C-объявления. |
-| `t` | `const char *` | Параметр исходного C-объявления. |
+| `s` | `c.sds` | — |
+| `t` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
 
 ```c
 sds sdscat ( sds s , const char * t )
@@ -7147,10 +7149,10 @@ sds sdscat ( sds s , const char * t )
 
 **Native result:** `sds`.
 
-**Форма вызова:**
+**Форма вызова [`sdscat`](../db.lm2#L14798):**
 
 ```lm2
-db\redis\hiredis\sdscat(s := input_s; t := input_t)
+db\redis\hiredis\sdscat(input_s input_t)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7163,13 +7165,13 @@ db\redis\hiredis\sdscat(s := input_s; t := input_t)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `sds` | Параметр исходного C-объявления. |
-| `fmt` | `char const *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `s` | `c.sds` | — |
+| `fmt` | `c.lmx_databases_hiredis_char_const_9a66d2d31e` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 sds sdscatfmt ( sds s , char const * fmt , ... )
@@ -7177,7 +7179,7 @@ sds sdscatfmt ( sds s , char const * fmt , ... )
 
 **Native result:** `sds`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `sdscatfmt`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [sds.h:248](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L248)
 
@@ -7189,11 +7191,11 @@ sds sdscatfmt ( sds s , char const * fmt , ... )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `sds` | Параметр исходного C-объявления. |
-| `t` | `const void *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
+| `s` | `c.sds` | — |
+| `t` | `c.lmx_databases_hiredis_readonly_void_546c227e1e` | — |
+| `len` | `size_t` | — |
 
 ```c
 sds sdscatlen ( sds s , const void * t , size_t len )
@@ -7205,10 +7207,10 @@ sds sdscatlen ( sds s , const void * t , size_t len )
 
 **Native result:** `sds`.
 
-**Форма вызова:**
+**Форма вызова [`sdscatlen`](../db.lm2#L14899):**
 
 ```lm2
-db\redis\hiredis\sdscatlen(s := input_s; t := input_t; len := input_len)
+db\redis\hiredis\sdscatlen(input_s input_t input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7221,13 +7223,13 @@ db\redis\hiredis\sdscatlen(s := input_s; t := input_t; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `sds` | Параметр исходного C-объявления. |
-| `fmt` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `s` | `c.sds` | — |
+| `fmt` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 sds sdscatprintf ( sds s , const char * fmt , ... ) __attribute__ ( ( format ( printf , 2 , 3 ) ) )
@@ -7235,7 +7237,7 @@ sds sdscatprintf ( sds s , const char * fmt , ... ) __attribute__ ( ( format ( p
 
 **Native result:** `sds`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `sdscatprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [sds.h:242](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L242)
 
@@ -7247,11 +7249,11 @@ sds sdscatprintf ( sds s , const char * fmt , ... ) __attribute__ ( ( format ( p
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `sds` | Параметр исходного C-объявления. |
-| `p` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
+| `s` | `c.sds` | — |
+| `p` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `len` | `size_t` | — |
 
 ```c
 sds sdscatrepr ( sds s , const char * p , size_t len )
@@ -7263,10 +7265,10 @@ sds sdscatrepr ( sds s , const char * p , size_t len )
 
 **Native result:** `sds`.
 
-**Форма вызова:**
+**Форма вызова [`sdscatrepr`](../db.lm2#L14855):**
 
 ```lm2
-db\redis\hiredis\sdscatrepr(s := input_s; p := input_p; len := input_len)
+db\redis\hiredis\sdscatrepr(input_s input_p input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7279,10 +7281,10 @@ db\redis\hiredis\sdscatrepr(s := input_s; p := input_p; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `sds` | Параметр исходного C-объявления. |
-| `t` | `const sds` | Параметр исходного C-объявления. |
+| `s` | `c.sds` | — |
+| `t` | `c.lmx_databases_hiredis_readonly_sds_61324fdbf2` | — |
 
 ```c
 sds sdscatsds ( sds s , const sds t )
@@ -7294,10 +7296,10 @@ sds sdscatsds ( sds s , const sds t )
 
 **Native result:** `sds`.
 
-**Форма вызова:**
+**Форма вызова [`sdscatsds`](../db.lm2#L14883):**
 
 ```lm2
-db\redis\hiredis\sdscatsds(s := input_s; t := input_t)
+db\redis\hiredis\sdscatsds(input_s input_t)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7310,11 +7312,11 @@ db\redis\hiredis\sdscatsds(s := input_s; t := input_t)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `sds` | Параметр исходного C-объявления. |
-| `fmt` | `const char *` | Параметр исходного C-объявления. |
-| `ap` | `va_list` | Параметр исходного C-объявления. |
+| `s` | `c.sds` | — |
+| `fmt` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `ap` | `c.va_list` | — |
 
 ```c
 sds sdscatvprintf ( sds s , const char * fmt , va_list ap )
@@ -7324,10 +7326,10 @@ sds sdscatvprintf ( sds s , const char * fmt , va_list ap )
 
 **Native result:** `sds`.
 
-**Форма вызова:**
+**Форма вызова [`sdscatvprintf`](../db.lm2#L14839):**
 
 ```lm2
-db\redis\hiredis\sdscatvprintf(s := input_s; fmt := input_fmt; ap := input_ap)
+db\redis\hiredis\sdscatvprintf(input_s input_fmt input_ap)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7340,9 +7342,9 @@ db\redis\hiredis\sdscatvprintf(s := input_s; fmt := input_fmt; ap := input_ap)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `sds` | Параметр исходного C-объявления. |
+| `s` | `c.sds` | — |
 
 ```c
 void sdsclear ( sds s )
@@ -7352,10 +7354,10 @@ void sdsclear ( sds s )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sdsclear`](../db.lm2#L14265):**
 
 ```lm2
-db\redis\hiredis\sdsclear(s := input_s)
+db\redis\hiredis\sdsclear(input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7368,10 +7370,10 @@ db\redis\hiredis\sdsclear(s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s1` | `const sds` | Параметр исходного C-объявления. |
-| `s2` | `const sds` | Параметр исходного C-объявления. |
+| `s1` | `c.lmx_databases_hiredis_readonly_sds_61324fdbf2` | — |
+| `s2` | `c.lmx_databases_hiredis_readonly_sds_61324fdbf2` | — |
 
 ```c
 int sdscmp ( const sds s1 , const sds s2 )
@@ -7385,10 +7387,10 @@ int sdscmp ( const sds s1 , const sds s2 )
 
 Если две string имеют один и тот же префикс, но одна из двух содержит дополнительные символы, считается, что более длинная string больше, чем меньшая.
 
-**Форма вызова:**
+**Форма вызова [`sdscmp`](../db.lm2#L14142):**
 
 ```lm2
-db\redis\hiredis\sdscmp(s1 := input_s1; s2 := input_s2)
+db\redis\hiredis\sdscmp(input_s1 input_s2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7401,10 +7403,10 @@ db\redis\hiredis\sdscmp(s1 := input_s1; s2 := input_s2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `sds` | Параметр исходного C-объявления. |
-| `t` | `const char *` | Параметр исходного C-объявления. |
+| `s` | `c.sds` | — |
+| `t` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
 
 ```c
 sds sdscpy ( sds s , const char * t )
@@ -7414,10 +7416,10 @@ sds sdscpy ( sds s , const char * t )
 
 **Native result:** `sds`.
 
-**Форма вызова:**
+**Форма вызова [`sdscpy`](../db.lm2#L14806):**
 
 ```lm2
-db\redis\hiredis\sdscpy(s := input_s; t := input_t)
+db\redis\hiredis\sdscpy(input_s input_t)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7430,11 +7432,11 @@ db\redis\hiredis\sdscpy(s := input_s; t := input_t)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `sds` | Параметр исходного C-объявления. |
-| `t` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
+| `s` | `c.sds` | — |
+| `t` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `len` | `size_t` | — |
 
 ```c
 sds sdscpylen ( sds s , const char * t , size_t len )
@@ -7444,10 +7446,10 @@ sds sdscpylen ( sds s , const char * t , size_t len )
 
 **Native result:** `sds`.
 
-**Форма вызова:**
+**Форма вызова [`sdscpylen`](../db.lm2#L14870):**
 
 ```lm2
-db\redis\hiredis\sdscpylen(s := input_s; t := input_t; len := input_len)
+db\redis\hiredis\sdscpylen(input_s input_t input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7460,9 +7462,9 @@ db\redis\hiredis\sdscpylen(s := input_s; t := input_t; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const sds` | Параметр исходного C-объявления. |
+| `s` | `c.lmx_databases_hiredis_readonly_sds_61324fdbf2` | — |
 
 ```c
 sds sdsdup ( const sds s )
@@ -7472,10 +7474,10 @@ sds sdsdup ( const sds s )
 
 **Native result:** `sds`.
 
-**Форма вызова:**
+**Форма вызова [`sdsdup`](../db.lm2#L14152):**
 
 ```lm2
-db\redis\hiredis\sdsdup(s := input_s)
+db\redis\hiredis\sdsdup(input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7498,7 +7500,7 @@ sds sdsempty ( void )
 
 **Native result:** `sds`.
 
-**Форма вызова:**
+**Форма вызова [`sdsempty`](../db.lm2#L16155):**
 
 ```lm2
 db\redis\hiredis\sdsempty()
@@ -7514,9 +7516,9 @@ db\redis\hiredis\sdsempty()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `sds` | Параметр исходного C-объявления. |
+| `s` | `c.sds` | — |
 
 ```c
 void sdsfree ( sds s )
@@ -7526,10 +7528,10 @@ void sdsfree ( sds s )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sdsfree`](../db.lm2#L14271):**
 
 ```lm2
-db\redis\hiredis\sdsfree(s := input_s)
+db\redis\hiredis\sdsfree(input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7542,10 +7544,10 @@ db\redis\hiredis\sdsfree(s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tokens` | `sds *` | Параметр исходного C-объявления. |
-| `count` | `int` | Параметр исходного C-объявления. |
+| `tokens` | `@c.sds` | — |
+| `count` | `int` | — |
 
 ```c
 void sdsfreesplitres ( sds * tokens , int count )
@@ -7555,10 +7557,10 @@ void sdsfreesplitres ( sds * tokens , int count )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sdsfreesplitres`](../db.lm2#L15825):**
 
 ```lm2
-db\redis\hiredis\sdsfreesplitres(tokens := input_tokens; count := input_count)
+db\redis\hiredis\sdsfreesplitres(input_tokens input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7571,9 +7573,9 @@ db\redis\hiredis\sdsfreesplitres(tokens := input_tokens; count := input_count)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `long long` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_databases_hiredis_long_long_a2f21382fd` | — |
 
 ```c
 sds sdsfromlonglong ( long long value )
@@ -7585,10 +7587,10 @@ sdscatprintf(sdsempty(),"%lld\n", значение);
 
 **Native result:** `sds`.
 
-**Форма вызова:**
+**Форма вызова [`sdsfromlonglong`](../db.lm2#L14063):**
 
 ```lm2
-db\redis\hiredis\sdsfromlonglong(value := input_value)
+db\redis\hiredis\sdsfromlonglong(input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7601,10 +7603,10 @@ db\redis\hiredis\sdsfromlonglong(value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `sds` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
+| `s` | `c.sds` | — |
+| `len` | `size_t` | — |
 
 ```c
 sds sdsgrowzero ( sds s , size_t len )
@@ -7616,10 +7618,10 @@ sds sdsgrowzero ( sds s , size_t len )
 
 **Native result:** `sds`.
 
-**Форма вызова:**
+**Форма вызова [`sdsgrowzero`](../db.lm2#L14966):**
 
 ```lm2
-db\redis\hiredis\sdsgrowzero(s := input_s; len := input_len)
+db\redis\hiredis\sdsgrowzero(input_s input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7632,10 +7634,10 @@ db\redis\hiredis\sdsgrowzero(s := input_s; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `sds` | Параметр исходного C-объявления. |
-| `inc` | `size_t` | Параметр исходного C-объявления. |
+| `s` | `c.sds` | — |
+| `inc` | `size_t` | — |
 
 ```c
 static inline void sdsinclen ( sds s , size_t inc )
@@ -7643,10 +7645,10 @@ static inline void sdsinclen ( sds s , size_t inc )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sdsinclen`](../db.lm2#L14953):**
 
 ```lm2
-db\redis\hiredis\sdsinclen(s := input_s; inc := input_inc)
+db\redis\hiredis\sdsinclen(input_s input_inc)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7661,11 +7663,11 @@ db\redis\hiredis\sdsinclen(s := input_s; inc := input_inc)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `argv` | `char * *` | Параметр исходного C-объявления. |
-| `argc` | `int` | Параметр исходного C-объявления. |
-| `sep` | `char *` | Параметр исходного C-объявления. |
+| `argv` | `@@char` | — |
+| `argc` | `int` | — |
+| `sep` | `@char` | — |
 
 ```c
 sds sdsjoin ( char * * argv , int argc , char * sep )
@@ -7675,10 +7677,10 @@ sds sdsjoin ( char * * argv , int argc , char * sep )
 
 **Native result:** `sds`.
 
-**Форма вызова:**
+**Форма вызова [`sdsjoin`](../db.lm2#L15950):**
 
 ```lm2
-db\redis\hiredis\sdsjoin(argv := input_argv; argc := input_argc; sep := input_sep)
+db\redis\hiredis\sdsjoin(input_argv input_argc input_sep)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7691,12 +7693,12 @@ db\redis\hiredis\sdsjoin(argv := input_argv; argc := input_argc; sep := input_se
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `argv` | `sds *` | Параметр исходного C-объявления. |
-| `argc` | `int` | Параметр исходного C-объявления. |
-| `sep` | `const char *` | Параметр исходного C-объявления. |
-| `seplen` | `size_t` | Параметр исходного C-объявления. |
+| `argv` | `@c.sds` | — |
+| `argc` | `int` | — |
+| `sep` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `seplen` | `size_t` | — |
 
 ```c
 sds sdsjoinsds ( sds * argv , int argc , const char * sep , size_t seplen )
@@ -7706,10 +7708,10 @@ sds sdsjoinsds ( sds * argv , int argc , const char * sep , size_t seplen )
 
 **Native result:** `sds`.
 
-**Форма вызова:**
+**Форма вызова [`sdsjoinsds`](../db.lm2#L15861):**
 
 ```lm2
-db\redis\hiredis\sdsjoinsds(argv := input_argv; argc := input_argc; sep := input_sep; seplen := input_seplen)
+db\redis\hiredis\sdsjoinsds(input_argv input_argc input_sep input_seplen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7722,9 +7724,9 @@ db\redis\hiredis\sdsjoinsds(argv := input_argv; argc := input_argc; sep := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const sds` | Параметр исходного C-объявления. |
+| `s` | `c.lmx_databases_hiredis_readonly_sds_61324fdbf2` | — |
 
 ```c
 static inline size_t sdslen ( const sds s )
@@ -7732,10 +7734,10 @@ static inline size_t sdslen ( const sds s )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`sdslen`](../db.lm2#L14172):**
 
 ```lm2
-db\redis\hiredis\sdslen(s := input_s)
+db\redis\hiredis\sdslen(input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7750,12 +7752,12 @@ db\redis\hiredis\sdslen(s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `sds` | Параметр исходного C-объявления. |
-| `from` | `const char *` | Параметр исходного C-объявления. |
-| `to` | `const char *` | Параметр исходного C-объявления. |
-| `setlen` | `size_t` | Параметр исходного C-объявления. |
+| `s` | `c.sds` | — |
+| `from` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `to` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `setlen` | `size_t` | — |
 
 ```c
 sds sdsmapchars ( sds s , const char * from , const char * to , size_t setlen )
@@ -7770,10 +7772,10 @@ function возвращает pointer string sds, который всегда с
 
 **Native result:** `sds`.
 
-**Форма вызова:**
+**Форма вызова [`sdsmapchars`](../db.lm2#L14824):**
 
 ```lm2
-db\redis\hiredis\sdsmapchars(s := input_s; from := input_from; to := input_to; setlen := input_setlen)
+db\redis\hiredis\sdsmapchars(input_s input_from input_to input_setlen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7786,9 +7788,9 @@ db\redis\hiredis\sdsmapchars(s := input_s; from := input_from; to := input_to; s
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `init` | `const char *` | Параметр исходного C-объявления. |
+| `init` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
 
 ```c
 sds sdsnew ( const char * init )
@@ -7798,10 +7800,10 @@ sds sdsnew ( const char * init )
 
 **Native result:** `sds`.
 
-**Форма вызова:**
+**Форма вызова [`sdsnew`](../db.lm2#L14074):**
 
 ```lm2
-db\redis\hiredis\sdsnew(init := input_init)
+db\redis\hiredis\sdsnew(input_init)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7814,10 +7816,10 @@ db\redis\hiredis\sdsnew(init := input_init)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `init` | `const void *` | Параметр исходного C-объявления. |
-| `initlen` | `size_t` | Параметр исходного C-объявления. |
+| `init` | `c.lmx_databases_hiredis_readonly_void_546c227e1e` | — |
+| `initlen` | `size_t` | — |
 
 ```c
 sds sdsnewlen ( const void * init , size_t initlen )
@@ -7833,10 +7835,10 @@ mystring = sdsnewlen("abc",3);
 
 **Native result:** `sds`.
 
-**Форма вызова:**
+**Форма вызова [`sdsnewlen`](../db.lm2#L14758):**
 
 ```lm2
-db\redis\hiredis\sdsnewlen(init := input_init; initlen := input_initlen)
+db\redis\hiredis\sdsnewlen(input_init input_initlen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7849,11 +7851,11 @@ db\redis\hiredis\sdsnewlen(init := input_init; initlen := input_initlen)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `sds` | Параметр исходного C-объявления. |
-| `start` | `ssize_t` | Параметр исходного C-объявления. |
-| `end` | `ssize_t` | Параметр исходного C-объявления. |
+| `s` | `c.sds` | — |
+| `start` | `c.ssize_t` | — |
+| `end` | `c.ssize_t` | — |
 
 ```c
 int sdsrange ( sds s , ssize_t start , ssize_t end )
@@ -7874,10 +7876,10 @@ string изменяется на месте.
 
 s = sdsnew("Hello World"); sdsrange(s,1,-1); => "ello World"
 
-**Форма вызова:**
+**Форма вызова [`sdsrange`](../db.lm2#L14917):**
 
 ```lm2
-db\redis\hiredis\sdsrange(s := input_s; start := input_start; end := input_end)
+db\redis\hiredis\sdsrange(input_s input_start input_end)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7890,10 +7892,10 @@ db\redis\hiredis\sdsrange(s := input_s; start := input_start; end := input_end)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `sds` | Параметр исходного C-объявления. |
-| `newlen` | `size_t` | Параметр исходного C-объявления. |
+| `s` | `c.sds` | — |
+| `newlen` | `size_t` | — |
 
 ```c
 static inline void sdssetalloc ( sds s , size_t newlen )
@@ -7901,10 +7903,10 @@ static inline void sdssetalloc ( sds s , size_t newlen )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sdssetalloc`](../db.lm2#L14976):**
 
 ```lm2
-db\redis\hiredis\sdssetalloc(s := input_s; newlen := input_newlen)
+db\redis\hiredis\sdssetalloc(input_s input_newlen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7919,10 +7921,10 @@ db\redis\hiredis\sdssetalloc(s := input_s; newlen := input_newlen)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `sds` | Параметр исходного C-объявления. |
-| `newlen` | `size_t` | Параметр исходного C-объявления. |
+| `s` | `c.sds` | — |
+| `newlen` | `size_t` | — |
 
 ```c
 static inline void sdssetlen ( sds s , size_t newlen )
@@ -7930,10 +7932,10 @@ static inline void sdssetlen ( sds s , size_t newlen )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sdssetlen`](../db.lm2#L14982):**
 
 ```lm2
-db\redis\hiredis\sdssetlen(s := input_s; newlen := input_newlen)
+db\redis\hiredis\sdssetlen(input_s input_newlen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7948,10 +7950,10 @@ db\redis\hiredis\sdssetlen(s := input_s; newlen := input_newlen)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `line` | `const char *` | Параметр исходного C-объявления. |
-| `argc` | `int *` | Параметр исходного C-объявления. |
+| `line` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `argc` | `@int` | — |
 
 ```c
 sds * sdssplitargs ( const char * line , int * argc )
@@ -7971,10 +7973,10 @@ function возвращает выделенные token в случае усп�
 
 **Native result:** `sds *`.
 
-**Форма вызова:**
+**Форма вызова [`sdssplitargs`](../db.lm2#L14731):**
 
 ```lm2
-db\redis\hiredis\sdssplitargs(line := input_line; argc := input_argc)
+db\redis\hiredis\sdssplitargs(input_line input_argc)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7987,13 +7989,13 @@ db\redis\hiredis\sdssplitargs(line := input_line; argc := input_argc)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
-| `sep` | `const char *` | Параметр исходного C-объявления. |
-| `seplen` | `int` | Параметр исходного C-объявления. |
-| `count` | `int *` | Параметр исходного C-объявления. |
+| `s` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `len` | `int` | — |
+| `sep` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `seplen` | `int` | — |
+| `count` | `@int` | — |
 
 ```c
 sds * sdssplitlen ( const char * s , int len , const char * sep , int seplen , int * count )
@@ -8009,10 +8011,10 @@ sds * sdssplitlen ( const char * s , int len , const char * sep , int seplen , i
 
 **Native result:** `sds *`.
 
-**Форма вызова:**
+**Форма вызова [`sdssplitlen`](../db.lm2#L14718):**
 
 ```lm2
-db\redis\hiredis\sdssplitlen(s := input_s; len := input_len; sep := input_sep; seplen := input_seplen; count := input_count)
+db\redis\hiredis\sdssplitlen(input_s input_len input_sep input_seplen input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8025,9 +8027,9 @@ db\redis\hiredis\sdssplitlen(s := input_s; len := input_len; sep := input_sep; s
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `sds` | Параметр исходного C-объявления. |
+| `s` | `c.sds` | — |
 
 ```c
 void sdstolower ( sds s )
@@ -8037,10 +8039,10 @@ void sdstolower ( sds s )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sdstolower`](../db.lm2#L14277):**
 
 ```lm2
-db\redis\hiredis\sdstolower(s := input_s)
+db\redis\hiredis\sdstolower(input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8053,9 +8055,9 @@ db\redis\hiredis\sdstolower(s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `sds` | Параметр исходного C-объявления. |
+| `s` | `c.sds` | — |
 
 ```c
 void sdstoupper ( sds s )
@@ -8065,10 +8067,10 @@ void sdstoupper ( sds s )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sdstoupper`](../db.lm2#L14283):**
 
 ```lm2
-db\redis\hiredis\sdstoupper(s := input_s)
+db\redis\hiredis\sdstoupper(input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8081,10 +8083,10 @@ db\redis\hiredis\sdstoupper(s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `sds` | Параметр исходного C-объявления. |
-| `cset` | `const char *` | Параметр исходного C-объявления. |
+| `s` | `c.sds` | — |
+| `cset` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
 
 ```c
 sds sdstrim ( sds s , const char * cset )
@@ -8102,10 +8104,10 @@ s = sdsnew("AA...AA.a.aa.aHelloWorld     :::"); s = sdstrim(s,"Aa. :"); printf("
 
 **Native result:** `sds`.
 
-**Форма вызова:**
+**Форма вызова [`sdstrim`](../db.lm2#L14786):**
 
 ```lm2
-db\redis\hiredis\sdstrim(s := input_s; cset := input_cset)
+db\redis\hiredis\sdstrim(input_s input_cset)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8118,9 +8120,9 @@ db\redis\hiredis\sdstrim(s := input_s; cset := input_cset)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `sds` | Параметр исходного C-объявления. |
+| `s` | `c.sds` | — |
 
 ```c
 void sdsupdatelen ( sds s )
@@ -8137,10 +8139,10 @@ sdsupdatelen(s); printf("%d\n", sdslen(s));
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`sdsupdatelen`](../db.lm2#L14290):**
 
 ```lm2
-db\redis\hiredis\sdsupdatelen(s := input_s)
+db\redis\hiredis\sdsupdatelen(input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8153,11 +8155,11 @@ db\redis\hiredis\sdsupdatelen(s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sockfd` | `SOCKET` | Параметр исходного C-объявления. |
-| `addr` | `const struct sockaddr *` | Параметр исходного C-объявления. |
-| `addrlen` | `socklen_t` | Параметр исходного C-объявления. |
+| `sockfd` | `c.SOCKET` | — |
+| `addr` | `c.lmx_databases_hiredis_readonly_struct_sockaddr_5add3f83e1` | — |
+| `addrlen` | `c.socklen_t` | — |
 
 ```c
 int win32_bind ( SOCKET sockfd , const struct sockaddr * addr , socklen_t addrlen )
@@ -8165,10 +8167,10 @@ int win32_bind ( SOCKET sockfd , const struct sockaddr * addr , socklen_t addrle
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`win32_bind`](../db.lm2#L14327):**
 
 ```lm2
-db\redis\hiredis\win32_bind(sockfd := input_sockfd; addr := input_addr; addrlen := input_addrlen)
+db\redis\hiredis\win32_bind(input_sockfd input_addr input_addrlen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8183,9 +8185,9 @@ db\redis\hiredis\win32_bind(sockfd := input_sockfd; addr := input_addr; addrlen 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fd` | `SOCKET` | Параметр исходного C-объявления. |
+| `fd` | `c.SOCKET` | — |
 
 ```c
 int win32_close ( SOCKET fd )
@@ -8193,10 +8195,10 @@ int win32_close ( SOCKET fd )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`win32_close`](../db.lm2#L14013):**
 
 ```lm2
-db\redis\hiredis\win32_close(fd := input_fd)
+db\redis\hiredis\win32_close(input_fd)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8211,11 +8213,11 @@ db\redis\hiredis\win32_close(fd := input_fd)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sockfd` | `SOCKET` | Параметр исходного C-объявления. |
-| `addr` | `const struct sockaddr *` | Параметр исходного C-объявления. |
-| `addrlen` | `socklen_t` | Параметр исходного C-объявления. |
+| `sockfd` | `c.SOCKET` | — |
+| `addr` | `c.lmx_databases_hiredis_readonly_struct_sockaddr_5add3f83e1` | — |
+| `addrlen` | `c.socklen_t` | — |
 
 ```c
 int win32_connect ( SOCKET sockfd , const struct sockaddr * addr , socklen_t addrlen )
@@ -8223,10 +8225,10 @@ int win32_connect ( SOCKET sockfd , const struct sockaddr * addr , socklen_t add
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`win32_connect`](../db.lm2#L14334):**
 
 ```lm2
-db\redis\hiredis\win32_connect(sockfd := input_sockfd; addr := input_addr; addrlen := input_addrlen)
+db\redis\hiredis\win32_connect(input_sockfd input_addr input_addrlen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8241,9 +8243,9 @@ db\redis\hiredis\win32_connect(sockfd := input_sockfd; addr := input_addr; addrl
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `struct addrinfo *` | Параметр исходного C-объявления. |
+| `res` | `c.lmx_databases_hiredis_struct_addrinfo_36063784cc` | — |
 
 ```c
 void win32_freeaddrinfo ( struct addrinfo * res )
@@ -8251,10 +8253,10 @@ void win32_freeaddrinfo ( struct addrinfo * res )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`win32_freeaddrinfo`](../db.lm2#L14181):**
 
 ```lm2
-db\redis\hiredis\win32_freeaddrinfo(res := input_res)
+db\redis\hiredis\win32_freeaddrinfo(input_res)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8269,9 +8271,9 @@ db\redis\hiredis\win32_freeaddrinfo(res := input_res)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `errcode` | `int` | Параметр исходного C-объявления. |
+| `errcode` | `int` | — |
 
 ```c
 const char * win32_gai_strerror ( int errcode )
@@ -8279,10 +8281,10 @@ const char * win32_gai_strerror ( int errcode )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`win32_gai_strerror`](../db.lm2#L14313):**
 
 ```lm2
-db\redis\hiredis\win32_gai_strerror(errcode := input_errcode)
+db\redis\hiredis\win32_gai_strerror(input_errcode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8297,12 +8299,12 @@ db\redis\hiredis\win32_gai_strerror(errcode := input_errcode)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `const char *` | Параметр исходного C-объявления. |
-| `service` | `const char *` | Параметр исходного C-объявления. |
-| `hints` | `const struct addrinfo *` | Параметр исходного C-объявления. |
-| `res` | `struct addrinfo * *` | Параметр исходного C-объявления. |
+| `node` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `service` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `hints` | `c.lmx_databases_hiredis_readonly_struct_addrinfo_a8c9393617` | — |
+| `res` | `c.lmx_databases_hiredis_struct_addrinfo_0f4060689a` | — |
 
 ```c
 int win32_getaddrinfo ( const char * node , const char * service , const struct addrinfo * hints , struct addrinfo * * res )
@@ -8312,10 +8314,10 @@ int win32_getaddrinfo ( const char * node , const char * service , const struct 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`win32_getaddrinfo`](../db.lm2#L14503):**
 
 ```lm2
-db\redis\hiredis\win32_getaddrinfo(node := input_node; service := input_service; hints := input_hints; res := input_res)
+db\redis\hiredis\win32_getaddrinfo(input_node input_service input_hints input_res)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8328,13 +8330,13 @@ db\redis\hiredis\win32_getaddrinfo(node := input_node; service := input_service;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sockfd` | `SOCKET` | Параметр исходного C-объявления. |
-| `level` | `int` | Параметр исходного C-объявления. |
-| `optname` | `int` | Параметр исходного C-объявления. |
-| `optval` | `void *` | Параметр исходного C-объявления. |
-| `optlen` | `socklen_t *` | Параметр исходного C-объявления. |
+| `sockfd` | `c.SOCKET` | — |
+| `level` | `int` | — |
+| `optname` | `int` | — |
+| `optval` | `@` | — |
+| `optlen` | `@c.socklen_t` | — |
 
 ```c
 int win32_getsockopt ( SOCKET sockfd , int level , int optname , void * optval , socklen_t * optlen )
@@ -8342,10 +8344,10 @@ int win32_getsockopt ( SOCKET sockfd , int level , int optname , void * optval ,
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`win32_getsockopt`](../db.lm2#L14412):**
 
 ```lm2
-db\redis\hiredis\win32_getsockopt(sockfd := input_sockfd; level := input_level; optname := input_optname; optval := input_optval; optlen := input_optlen)
+db\redis\hiredis\win32_getsockopt(input_sockfd input_level input_optname input_optval input_optlen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8360,11 +8362,11 @@ db\redis\hiredis\win32_getsockopt(sockfd := input_sockfd; level := input_level; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fd` | `SOCKET` | Параметр исходного C-объявления. |
-| `request` | `unsigned long` | Параметр исходного C-объявления. |
-| `argp` | `unsigned long *` | Параметр исходного C-объявления. |
+| `fd` | `c.SOCKET` | — |
+| `request` | `c.lmx_databases_hiredis_unsigned_long_982b1b0038` | — |
+| `argp` | `c.lmx_databases_hiredis_unsigned_long_9454ea456f` | — |
 
 ```c
 int win32_ioctl ( SOCKET fd , unsigned long request , unsigned long * argp )
@@ -8372,10 +8374,10 @@ int win32_ioctl ( SOCKET fd , unsigned long request , unsigned long * argp )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`win32_ioctl`](../db.lm2#L14364):**
 
 ```lm2
-db\redis\hiredis\win32_ioctl(fd := input_fd; request := input_request; argp := input_argp)
+db\redis\hiredis\win32_ioctl(input_fd input_request input_argp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8390,11 +8392,11 @@ db\redis\hiredis\win32_ioctl(fd := input_fd; request := input_request; argp := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fds` | `struct pollfd *` | Параметр исходного C-объявления. |
-| `nfds` | `nfds_t` | Параметр исходного C-объявления. |
-| `timeout` | `int` | Параметр исходного C-объявления. |
+| `fds` | `c.lmx_databases_hiredis_struct_pollfd_c54012f786` | — |
+| `nfds` | `c.nfds_t` | — |
+| `timeout` | `int` | — |
 
 ```c
 int win32_poll ( struct pollfd * fds , nfds_t nfds , int timeout )
@@ -8402,10 +8404,10 @@ int win32_poll ( struct pollfd * fds , nfds_t nfds , int timeout )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`win32_poll`](../db.lm2#L14772):**
 
 ```lm2
-db\redis\hiredis\win32_poll(fds := input_fds; nfds := input_nfds; timeout := input_timeout)
+db\redis\hiredis\win32_poll(input_fds input_nfds input_timeout)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8420,12 +8422,12 @@ db\redis\hiredis\win32_poll(fds := input_fds; nfds := input_nfds; timeout := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sockfd` | `SOCKET` | Параметр исходного C-объявления. |
-| `buf` | `void *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `flags` | `int` | Параметр исходного C-объявления. |
+| `sockfd` | `c.SOCKET` | — |
+| `buf` | `@` | — |
+| `len` | `size_t` | — |
+| `flags` | `int` | — |
 
 ```c
 ssize_t win32_recv ( SOCKET sockfd , void * buf , size_t len , int flags )
@@ -8433,10 +8435,10 @@ ssize_t win32_recv ( SOCKET sockfd , void * buf , size_t len , int flags )
 
 **Native result:** `ssize_t`.
 
-**Форма вызова:**
+**Форма вызова [`win32_recv`](../db.lm2#L14428):**
 
 ```lm2
-db\redis\hiredis\win32_recv(sockfd := input_sockfd; buf := input_buf; len := input_len; flags := input_flags)
+db\redis\hiredis\win32_recv(input_sockfd input_buf input_len input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8451,10 +8453,10 @@ db\redis\hiredis\win32_recv(sockfd := input_sockfd; buf := input_buf; len := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sockfd` | `SOCKET` | Параметр исходного C-объявления. |
-| `interval_ms` | `int` | Параметр исходного C-объявления. |
+| `sockfd` | `c.SOCKET` | — |
+| `interval_ms` | `int` | — |
 
 ```c
 int win32_redisKeepAlive ( SOCKET sockfd , int interval_ms )
@@ -8462,10 +8464,10 @@ int win32_redisKeepAlive ( SOCKET sockfd , int interval_ms )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`win32_redisKeepAlive`](../db.lm2#L14376):**
 
 ```lm2
-db\redis\hiredis\win32_redisKeepAlive(sockfd := input_sockfd; interval_ms := input_interval_ms)
+db\redis\hiredis\win32_redisKeepAlive(input_sockfd input_interval_ms)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8480,12 +8482,12 @@ db\redis\hiredis\win32_redisKeepAlive(sockfd := input_sockfd; interval_ms := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sockfd` | `SOCKET` | Параметр исходного C-объявления. |
-| `buf` | `const void *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `flags` | `int` | Параметр исходного C-объявления. |
+| `sockfd` | `c.SOCKET` | — |
+| `buf` | `c.lmx_databases_hiredis_readonly_void_546c227e1e` | — |
+| `len` | `size_t` | — |
+| `flags` | `int` | — |
 
 ```c
 ssize_t win32_send ( SOCKET sockfd , const void * buf , size_t len , int flags )
@@ -8493,10 +8495,10 @@ ssize_t win32_send ( SOCKET sockfd , const void * buf , size_t len , int flags )
 
 **Native result:** `ssize_t`.
 
-**Форма вызова:**
+**Форма вызова [`win32_send`](../db.lm2#L14350):**
 
 ```lm2
-db\redis\hiredis\win32_send(sockfd := input_sockfd; buf := input_buf; len := input_len; flags := input_flags)
+db\redis\hiredis\win32_send(input_sockfd input_buf input_len input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8511,13 +8513,13 @@ db\redis\hiredis\win32_send(sockfd := input_sockfd; buf := input_buf; len := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sockfd` | `SOCKET` | Параметр исходного C-объявления. |
-| `level` | `int` | Параметр исходного C-объявления. |
-| `optname` | `int` | Параметр исходного C-объявления. |
-| `optval` | `const void *` | Параметр исходного C-объявления. |
-| `optlen` | `socklen_t` | Параметр исходного C-объявления. |
+| `sockfd` | `c.SOCKET` | — |
+| `level` | `int` | — |
+| `optname` | `int` | — |
+| `optval` | `c.lmx_databases_hiredis_readonly_void_546c227e1e` | — |
+| `optlen` | `c.socklen_t` | — |
 
 ```c
 int win32_setsockopt ( SOCKET sockfd , int level , int optname , const void * optval , socklen_t optlen )
@@ -8525,10 +8527,10 @@ int win32_setsockopt ( SOCKET sockfd , int level , int optname , const void * op
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`win32_setsockopt`](../db.lm2#L14394):**
 
 ```lm2
-db\redis\hiredis\win32_setsockopt(sockfd := input_sockfd; level := input_level; optname := input_optname; optval := input_optval; optlen := input_optlen)
+db\redis\hiredis\win32_setsockopt(input_sockfd input_level input_optname input_optval input_optlen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8543,11 +8545,11 @@ db\redis\hiredis\win32_setsockopt(sockfd := input_sockfd; level := input_level; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `domain` | `int` | Параметр исходного C-объявления. |
-| `type` | `int` | Параметр исходного C-объявления. |
-| `protocol` | `int` | Параметр исходного C-объявления. |
+| `domain` | `int` | — |
+| `type` | `int` | — |
+| `protocol` | `int` | — |
 
 ```c
 SOCKET win32_socket ( int domain , int type , int protocol )
@@ -8555,10 +8557,10 @@ SOCKET win32_socket ( int domain , int type , int protocol )
 
 **Native result:** `SOCKET`.
 
-**Форма вызова:**
+**Форма вызова [`win32_socket`](../db.lm2#L14304):**
 
 ```lm2
-db\redis\hiredis\win32_socket(domain := input_domain; type := input_type; protocol := input_protocol)
+db\redis\hiredis\win32_socket(input_domain input_type input_protocol)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

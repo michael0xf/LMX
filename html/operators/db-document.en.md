@@ -50,10 +50,10 @@ An authentication callback receives request parameters and supplies credentials.
 
   Destroy and zero-fill GCP service account token
 
-  **Call shape:**
+  **Call shape [`gcp_access_token_destroy`](../../docs/core_catalog/bindings/db.lm2#L9623):**
 
   ```lm2
-  db\document\mongo_c_driver\gcp_access_token_destroy(token := input_token)
+  db\document\mongo_c_driver\gcp_access_token_destroy(input_token)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -69,10 +69,10 @@ An authentication callback receives request parameters and supplies credentials.
   **Result:** true Upon success
   false Otherwise. Sets an error via `error`
 
-  **Call shape:**
+  **Call shape [`gcp_access_token_from_gcp_server`](../../docs/core_catalog/bindings/db.lm2#L4179):**
 
   ```lm2
-  db\document\mongo_c_driver\gcp_access_token_from_gcp_server(out := input_out; opt_host := input_opt_host; opt_port := input_opt_port; opt_extra_headers := input_opt_extra_headers; error := input_error)
+  db\document\mongo_c_driver\gcp_access_token_from_gcp_server(input_out input_opt_host input_opt_port input_opt_extra_headers input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -88,10 +88,10 @@ An authentication callback receives request parameters and supplies credentials.
   **Result:** true If 'out' was successfully initialized to a token.
   false Otherwise
 
-  **Call shape:**
+  **Call shape [`gcp_access_token_try_parse_from_json`](../../docs/core_catalog/bindings/db.lm2#L4197):**
 
   ```lm2
-  db\document\mongo_c_driver\gcp_access_token_try_parse_from_json(out := input_out; json := input_json; len := input_len; error := input_error)
+  db\document\mongo_c_driver\gcp_access_token_try_parse_from_json(input_out input_json input_len input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -104,10 +104,10 @@ An authentication callback receives request parameters and supplies credentials.
 
   Destroy an GCP request created with gcp_request_init()
 
-  **Call shape:**
+  **Call shape [`gcp_request_destroy`](../../docs/core_catalog/bindings/db.lm2#L9613):**
 
   ```lm2
-  db\document\mongo_c_driver\gcp_request_destroy(req := input_req)
+  db\document\mongo_c_driver\gcp_request_destroy(input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -123,10 +123,10 @@ An authentication callback receives request parameters and supplies credentials.
   **Result:** true Upon success
   false Otherwise. Sets an error via `error`
 
-  **Call shape:**
+  **Call shape [`gcp_request_init`](../../docs/core_catalog/bindings/db.lm2#L4141):**
 
   ```lm2
-  db\document\mongo_c_driver\gcp_request_init(req := input_req; metadata_path := input_metadata_path; opt_audience := input_opt_audience; opt_host := input_opt_host; opt_port := input_opt_port; opt_extra_headers := input_opt_extra_headers)
+  db\document\mongo_c_driver\gcp_request_init(input_req input_metadata_path input_opt_audience input_opt_host input_opt_port input_opt_extra_headers)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -139,10 +139,10 @@ An authentication callback receives request parameters and supplies credentials.
 
   Destroy and zero-fill an access token object
 
-  **Call shape:**
+  **Call shape [`mcd_azure_access_token_destroy`](../../docs/core_catalog/bindings/db.lm2#L9653):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_azure_access_token_destroy(token := input_token)
+  db\document\mongo_c_driver\mcd_azure_access_token_destroy(input_token)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -158,10 +158,10 @@ An authentication callback receives request parameters and supplies credentials.
   **Result:** true Upon success
   false Otherwise. Sets an error via `error`
 
-  **Call shape:**
+  **Call shape [`mcd_azure_access_token_from_imds`](../../docs/core_catalog/bindings/db.lm2#L3202):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_azure_access_token_from_imds(out := input_out; token_resource := input_token_resource; opt_imds_host := input_opt_imds_host; opt_port := input_opt_port; opt_extra_headers := input_opt_extra_headers; opt_timer := input_opt_timer; opt_client_id := input_opt_client_id; error := input_error)
+  db\document\mongo_c_driver\mcd_azure_access_token_from_imds(input_out input_token_resource input_opt_imds_host input_opt_port input_opt_extra_headers input_opt_timer input_opt_client_id input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -177,10 +177,10 @@ An authentication callback receives request parameters and supplies credentials.
   **Result:** true If 'out' was successfully initialized to a token.
   false Otherwise
 
-  **Call shape:**
+  **Call shape [`mcd_azure_access_token_try_init_from_json_str`](../../docs/core_catalog/bindings/db.lm2#L4215):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_azure_access_token_try_init_from_json_str(out := input_out; json := input_json; len := input_len; error := input_error)
+  db\document\mongo_c_driver\mcd_azure_access_token_try_init_from_json_str(input_out input_json input_len input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -193,10 +193,10 @@ An authentication callback receives request parameters and supplies credentials.
 
   Destroy an IMDS request created with mcd_azure_imds_request_init()
 
-  **Call shape:**
+  **Call shape [`mcd_azure_imds_request_destroy`](../../docs/core_catalog/bindings/db.lm2#L9663):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_azure_imds_request_destroy(req := input_req)
+  db\document\mongo_c_driver\mcd_azure_imds_request_destroy(input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -212,10 +212,10 @@ An authentication callback receives request parameters and supplies credentials.
   **Result:** true Upon success.
   false Otherwise.
 
-  **Call shape:**
+  **Call shape [`mcd_azure_imds_request_init`](../../docs/core_catalog/bindings/db.lm2#L4237):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_azure_imds_request_init(req := input_req; token_resource := input_token_resource; opt_imds_host := input_opt_imds_host; opt_port := input_opt_port; opt_extra_headers := input_opt_extra_headers; opt_client_id := input_opt_client_id)
+  db\document\mongo_c_driver\mcd_azure_imds_request_init(input_req input_token_resource input_opt_imds_host input_opt_port input_opt_extra_headers input_opt_client_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -226,10 +226,10 @@ An authentication callback receives request parameters and supplies credentials.
 
 - [`db\document\mongoc_auto_encryption_opts_set_kms_credential_provider_callback`](../../docs/core_catalog/bindings/db.lm2#L5018)
 
-  **Call shape:**
+  **Call shape [`mongoc_auto_encryption_opts_set_kms_credential_provider_callback`](../../docs/core_catalog/bindings/db.lm2#L5018):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_kms_credential_provider_callback(opts := input_opts; fn := input_fn; userdata := input_userdata)
+  db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_kms_credential_provider_callback(input_opts input_fn input_userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -240,10 +240,10 @@ An authentication callback receives request parameters and supplies credentials.
 
 - [`db\document\mongoc_client_encryption_opts_set_kms_credential_provider_callback`](../../docs/core_catalog/bindings/db.lm2#L6060)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_encryption_opts_set_kms_credential_provider_callback`](../../docs/core_catalog/bindings/db.lm2#L6060):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_opts_set_kms_credential_provider_callback(opts := input_opts; fn := input_fn; userdata := input_userdata)
+  db\document\mongo_c_driver\mongoc_client_encryption_opts_set_kms_credential_provider_callback(input_opts input_fn input_userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -254,10 +254,10 @@ An authentication callback receives request parameters and supplies credentials.
 
 - [`db\document\mongoc_client_pool_set_oidc_callback`](../../docs/core_catalog/bindings/db.lm2#L6346)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_pool_set_oidc_callback`](../../docs/core_catalog/bindings/db.lm2#L6346):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_set_oidc_callback(pool := input_pool; callback := input_callback)
+  db\document\mongo_c_driver\mongoc_client_pool_set_oidc_callback(input_pool input_callback)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -268,10 +268,10 @@ An authentication callback receives request parameters and supplies credentials.
 
 - [`db\document\mongoc_client_set_oidc_callback`](../../docs/core_catalog/bindings/db.lm2#L6630)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_set_oidc_callback`](../../docs/core_catalog/bindings/db.lm2#L6630):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_set_oidc_callback(client := input_client; callback := input_callback)
+  db\document\mongo_c_driver\mongoc_client_set_oidc_callback(input_client input_callback)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -282,10 +282,10 @@ An authentication callback receives request parameters and supplies credentials.
 
 - [`db\document\mongoc_oidc_callback_destroy`](../../docs/core_catalog/bindings/db.lm2#L10256)
 
-  **Call shape:**
+  **Call shape [`mongoc_oidc_callback_destroy`](../../docs/core_catalog/bindings/db.lm2#L10256):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_callback_destroy(callback := input_callback)
+  db\document\mongo_c_driver\mongoc_oidc_callback_destroy(input_callback)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -296,10 +296,10 @@ An authentication callback receives request parameters and supplies credentials.
 
 - [`db\document\mongoc_oidc_callback_get_fn`](../../docs/core_catalog/bindings/db.lm2#L2232)
 
-  **Call shape:**
+  **Call shape [`mongoc_oidc_callback_get_fn`](../../docs/core_catalog/bindings/db.lm2#L2232):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_callback_get_fn(callback := input_callback)
+  db\document\mongo_c_driver\mongoc_oidc_callback_get_fn(input_callback)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -310,10 +310,10 @@ An authentication callback receives request parameters and supplies credentials.
 
 - [`db\document\mongoc_oidc_callback_get_user_data`](../../docs/core_catalog/bindings/db.lm2#L2241)
 
-  **Call shape:**
+  **Call shape [`mongoc_oidc_callback_get_user_data`](../../docs/core_catalog/bindings/db.lm2#L2241):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_callback_get_user_data(callback := input_callback)
+  db\document\mongo_c_driver\mongoc_oidc_callback_get_user_data(input_callback)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -324,10 +324,10 @@ An authentication callback receives request parameters and supplies credentials.
 
 - [`db\document\mongoc_oidc_callback_new`](../../docs/core_catalog/bindings/db.lm2#L2932)
 
-  **Call shape:**
+  **Call shape [`mongoc_oidc_callback_new`](../../docs/core_catalog/bindings/db.lm2#L2932):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_callback_new(fn := input_fn)
+  db\document\mongo_c_driver\mongoc_oidc_callback_new(input_fn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -338,10 +338,10 @@ An authentication callback receives request parameters and supplies credentials.
 
 - [`db\document\mongoc_oidc_callback_new_with_user_data`](../../docs/core_catalog/bindings/db.lm2#L4020)
 
-  **Call shape:**
+  **Call shape [`mongoc_oidc_callback_new_with_user_data`](../../docs/core_catalog/bindings/db.lm2#L4020):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_callback_new_with_user_data(fn := input_fn; user_data := input_user_data)
+  db\document\mongo_c_driver\mongoc_oidc_callback_new_with_user_data(input_fn input_user_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -352,10 +352,10 @@ An authentication callback receives request parameters and supplies credentials.
 
 - [`db\document\mongoc_oidc_callback_params_cancel_with_timeout`](../../docs/core_catalog/bindings/db.lm2#L10247)
 
-  **Call shape:**
+  **Call shape [`mongoc_oidc_callback_params_cancel_with_timeout`](../../docs/core_catalog/bindings/db.lm2#L10247):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_callback_params_cancel_with_timeout(params := input_params)
+  db\document\mongo_c_driver\mongoc_oidc_callback_params_cancel_with_timeout(input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -366,10 +366,10 @@ An authentication callback receives request parameters and supplies credentials.
 
 - [`db\document\mongoc_oidc_callback_params_get_timeout`](../../docs/core_catalog/bindings/db.lm2#L2213)
 
-  **Call shape:**
+  **Call shape [`mongoc_oidc_callback_params_get_timeout`](../../docs/core_catalog/bindings/db.lm2#L2213):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_callback_params_get_timeout(params := input_params)
+  db\document\mongo_c_driver\mongoc_oidc_callback_params_get_timeout(input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -380,10 +380,10 @@ An authentication callback receives request parameters and supplies credentials.
 
 - [`db\document\mongoc_oidc_callback_params_get_user_data`](../../docs/core_catalog/bindings/db.lm2#L2222)
 
-  **Call shape:**
+  **Call shape [`mongoc_oidc_callback_params_get_user_data`](../../docs/core_catalog/bindings/db.lm2#L2222):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_callback_params_get_user_data(params := input_params)
+  db\document\mongo_c_driver\mongoc_oidc_callback_params_get_user_data(input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -394,10 +394,10 @@ An authentication callback receives request parameters and supplies credentials.
 
 - [`db\document\mongoc_oidc_callback_params_get_username`](../../docs/core_catalog/bindings/db.lm2#L2204)
 
-  **Call shape:**
+  **Call shape [`mongoc_oidc_callback_params_get_username`](../../docs/core_catalog/bindings/db.lm2#L2204):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_callback_params_get_username(params := input_params)
+  db\document\mongo_c_driver\mongoc_oidc_callback_params_get_username(input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -408,10 +408,10 @@ An authentication callback receives request parameters and supplies credentials.
 
 - [`db\document\mongoc_oidc_callback_params_get_version`](../../docs/core_catalog/bindings/db.lm2#L2195)
 
-  **Call shape:**
+  **Call shape [`mongoc_oidc_callback_params_get_version`](../../docs/core_catalog/bindings/db.lm2#L2195):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_callback_params_get_version(params := input_params)
+  db\document\mongo_c_driver\mongoc_oidc_callback_params_get_version(input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -422,10 +422,10 @@ An authentication callback receives request parameters and supplies credentials.
 
 - [`db\document\mongoc_oidc_callback_set_user_data`](../../docs/core_catalog/bindings/db.lm2#L8359)
 
-  **Call shape:**
+  **Call shape [`mongoc_oidc_callback_set_user_data`](../../docs/core_catalog/bindings/db.lm2#L8359):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_callback_set_user_data(callback := input_callback; user_data := input_user_data)
+  db\document\mongo_c_driver\mongoc_oidc_callback_set_user_data(input_callback input_user_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -436,10 +436,10 @@ An authentication callback receives request parameters and supplies credentials.
 
 - [`db\document\mongoc_oidc_credential_destroy`](../../docs/core_catalog/bindings/db.lm2#L10265)
 
-  **Call shape:**
+  **Call shape [`mongoc_oidc_credential_destroy`](../../docs/core_catalog/bindings/db.lm2#L10265):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_credential_destroy(cred := input_cred)
+  db\document\mongo_c_driver\mongoc_oidc_credential_destroy(input_cred)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -450,10 +450,10 @@ An authentication callback receives request parameters and supplies credentials.
 
 - [`db\document\mongoc_oidc_credential_get_access_token`](../../docs/core_catalog/bindings/db.lm2#L2251)
 
-  **Call shape:**
+  **Call shape [`mongoc_oidc_credential_get_access_token`](../../docs/core_catalog/bindings/db.lm2#L2251):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_credential_get_access_token(cred := input_cred)
+  db\document\mongo_c_driver\mongoc_oidc_credential_get_access_token(input_cred)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -464,10 +464,10 @@ An authentication callback receives request parameters and supplies credentials.
 
 - [`db\document\mongoc_oidc_credential_get_expires_in`](../../docs/core_catalog/bindings/db.lm2#L2260)
 
-  **Call shape:**
+  **Call shape [`mongoc_oidc_credential_get_expires_in`](../../docs/core_catalog/bindings/db.lm2#L2260):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_credential_get_expires_in(cred := input_cred)
+  db\document\mongo_c_driver\mongoc_oidc_credential_get_expires_in(input_cred)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -478,10 +478,10 @@ An authentication callback receives request parameters and supplies credentials.
 
 - [`db\document\mongoc_oidc_credential_new`](../../docs/core_catalog/bindings/db.lm2#L937)
 
-  **Call shape:**
+  **Call shape [`mongoc_oidc_credential_new`](../../docs/core_catalog/bindings/db.lm2#L937):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_credential_new(access_token := input_access_token)
+  db\document\mongo_c_driver\mongoc_oidc_credential_new(input_access_token)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -492,10 +492,10 @@ An authentication callback receives request parameters and supplies credentials.
 
 - [`db\document\mongoc_oidc_credential_new_with_expires_in`](../../docs/core_catalog/bindings/db.lm2#L3249)
 
-  **Call shape:**
+  **Call shape [`mongoc_oidc_credential_new_with_expires_in`](../../docs/core_catalog/bindings/db.lm2#L3249):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_credential_new_with_expires_in(access_token := input_access_token; expires_in := input_expires_in)
+  db\document\mongo_c_driver\mongoc_oidc_credential_new_with_expires_in(input_access_token input_expires_in)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -506,10 +506,10 @@ An authentication callback receives request parameters and supplies credentials.
 
 - [`db\document\mongoc_uri_get_credentials`](../../docs/core_catalog/bindings/db.lm2#L2646)
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_get_credentials`](../../docs/core_catalog/bindings/db.lm2#L2646):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_credentials(uri := input_uri)
+  db\document\mongo_c_driver\mongoc_uri_get_credentials(input_uri)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -533,7 +533,7 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
 - [`db\document\mongoc_client_find_databases`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e31ef7b9bb0807ff)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mongoc_client_find_databases`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [mongoc-client.h:205](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L205)
 
@@ -541,10 +541,10 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
 - [`db\document\mongoc_client_find_databases_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6768)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_find_databases_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6768):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_find_databases_with_opts(client := input_client; opts := input_opts)
+  db\document\mongo_c_driver\mongoc_client_find_databases_with_opts(input_client input_opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -584,13 +584,21 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN. Source prerequisites: Локальный/тестовый MongoDB без обязательного TLS и SCRAM; URI/host/port задаётся argv.
 
+  **Call shape [`mongoc_client_get_database`](../../docs/core_catalog/bindings/db.lm2#L6808):**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_client_get_database(input_client input_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [mongoc-client.c:1336](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.c#L1336) · [mongoc-client.h:183](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L183)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_62a64e8fced6fc86).
 
 - [`db\document\mongoc_client_get_database_names`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_cc35e4c18bdadda5)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mongoc_client_get_database_names`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [mongoc-client.h:197](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L197)
 
@@ -598,10 +606,10 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
 - [`db\document\mongoc_client_get_database_names_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6782)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_get_database_names_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6782):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_get_database_names_with_opts(client := input_client; opts := input_opts; error := input_error)
+  db\document\mongo_c_driver\mongoc_client_get_database_names_with_opts(input_client input_opts input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -621,10 +629,10 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`mongoc_client_get_default_database`](../../docs/core_catalog/bindings/db.lm2#L9976):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_get_default_database(client := input_client)
+  db\document\mongo_c_driver\mongoc_client_get_default_database(input_client)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -640,10 +648,10 @@ Obtain a database object from a client by name. Use it for commands, collection 
   **Result:** None.
   Side effects: None.
 
-  **Call shape:**
+  **Call shape [`mongoc_database_add_user`](../../docs/core_catalog/bindings/db.lm2#L7754):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_add_user(database := input_database; username := input_username; password := input_password; roles := input_roles; custom_data := input_custom_data; error := input_error)
+  db\document\mongo_c_driver\mongoc_database_add_user(input_database input_username input_password input_roles input_custom_data input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -654,10 +662,10 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
 - [`db\document\mongoc_database_command_simple`](../../docs/core_catalog/bindings/db.lm2#L7731)
 
-  **Call shape:**
+  **Call shape [`mongoc_database_command_simple`](../../docs/core_catalog/bindings/db.lm2#L7731):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_command_simple(database := input_database; command := input_command; read_prefs := input_read_prefs; reply := input_reply; error := input_error)
+  db\document\mongo_c_driver\mongoc_database_command_simple(input_database input_command input_read_prefs input_reply input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -688,6 +696,14 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN. Source prerequisites: Локальный/тестовый MongoDB без обязательного TLS и SCRAM; URI/host/port задаётся argv.
 
+  **Call shape [`mongoc_database_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7803):**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_database_command_with_opts(input_database input_command input_read_prefs input_opts input_reply input_error)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [mongoc-database.h:89](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L89) · [mongoc-ping.c:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libmongoc/examples/mongoc-ping.c#L72)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_2e8917531b6840d1).
@@ -703,10 +719,10 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`mongoc_database_copy`](../../docs/core_catalog/bindings/db.lm2#L10062):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_copy(database := input_database)
+  db\document\mongo_c_driver\mongoc_database_copy(input_database)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -744,6 +760,14 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN. Source prerequisites: Локальный/тестовый MongoDB без обязательного TLS и SCRAM; URI/host/port задаётся argv.
 
+  **Call shape [`mongoc_database_destroy`](../../docs/core_catalog/bindings/db.lm2#L10082):**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_database_destroy(input_database)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [mongoc-database.c:86](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.c#L86) · [mongoc-database.h:57](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L57)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_2a3491a3c9cfa3ee).
@@ -756,10 +780,10 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   Side effects:
 
-  **Call shape:**
+  **Call shape [`mongoc_database_drop`](../../docs/core_catalog/bindings/db.lm2#L7888):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_drop(database := input_database; error := input_error)
+  db\document\mongo_c_driver\mongoc_database_drop(input_database input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -770,10 +794,10 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
 - [`db\document\mongoc_database_drop_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7837)
 
-  **Call shape:**
+  **Call shape [`mongoc_database_drop_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7837):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_drop_with_opts(database := input_database; opts := input_opts; error := input_error)
+  db\document\mongo_c_driver\mongoc_database_drop_with_opts(input_database input_opts input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -784,10 +808,10 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
 - [`db\document\mongoc_database_get_name`](../../docs/core_catalog/bindings/db.lm2#L10071)
 
-  **Call shape:**
+  **Call shape [`mongoc_database_get_name`](../../docs/core_catalog/bindings/db.lm2#L10071):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_get_name(database := input_database)
+  db\document\mongo_c_driver\mongoc_database_get_name(input_database)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -798,10 +822,10 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
 - [`db\document\mongoc_database_read_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7813)
 
-  **Call shape:**
+  **Call shape [`mongoc_database_read_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7813):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_read_command_with_opts(database := input_database; command := input_command; read_prefs := input_read_prefs; opts := input_opts; reply := input_reply; error := input_error)
+  db\document\mongo_c_driver\mongoc_database_read_command_with_opts(input_database input_command input_read_prefs input_opts input_reply input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -812,24 +836,24 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
 - [`db\document\mongoc_database_read_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7823)
 
-  **Call shape:**
+  **Call shape [`mongoc_database_read_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7823):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_read_write_command_with_opts(database := input_database; command := input_command; read_prefs := input_read_prefs; opts := input_opts; reply := input_reply; error := input_error)
+  db\document\mongo_c_driver\mongoc_database_read_write_command_with_opts(input_database input_command input_read_prefs input_opts input_reply input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-database.h:81](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L81)
+  Source: [mongoc-database.h:81](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L81) · [mongoc-database.c:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-database.c#L257)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d7c7368204cd5863).
 
 - [`db\document\mongoc_database_remove_all_users`](../../docs/core_catalog/bindings/db.lm2#L7894)
 
-  **Call shape:**
+  **Call shape [`mongoc_database_remove_all_users`](../../docs/core_catalog/bindings/db.lm2#L7894):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_remove_all_users(database := input_database; error := input_error)
+  db\document\mongo_c_driver\mongoc_database_remove_all_users(input_database input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -840,10 +864,10 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
 - [`db\document\mongoc_database_remove_user`](../../docs/core_catalog/bindings/db.lm2#L7650)
 
-  **Call shape:**
+  **Call shape [`mongoc_database_remove_user`](../../docs/core_catalog/bindings/db.lm2#L7650):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_remove_user(database := input_database; username := input_username; error := input_error)
+  db\document\mongo_c_driver\mongoc_database_remove_user(input_database input_username input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -854,10 +878,10 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
 - [`db\document\mongoc_database_watch`](../../docs/core_catalog/bindings/db.lm2#L3606)
 
-  **Call shape:**
+  **Call shape [`mongoc_database_watch`](../../docs/core_catalog/bindings/db.lm2#L3606):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_watch(db := input_db; pipeline := input_pipeline; opts := input_opts)
+  db\document\mongo_c_driver\mongoc_database_watch(input_db input_pipeline input_opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -868,10 +892,10 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
 - [`db\document\mongoc_database_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7684)
 
-  **Call shape:**
+  **Call shape [`mongoc_database_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7684):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_write_command_with_opts(database := input_database; command := input_command; opts := input_opts; reply := input_reply; error := input_error)
+  db\document\mongo_c_driver\mongoc_database_write_command_with_opts(input_database input_command input_opts input_reply input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -882,10 +906,10 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
 - [`db\document\mongoc_uri_get_database`](../../docs/core_catalog/bindings/db.lm2#L2675)
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_get_database`](../../docs/core_catalog/bindings/db.lm2#L2675):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_database(uri := input_uri)
+  db\document\mongo_c_driver\mongoc_uri_get_database(input_uri)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -896,10 +920,10 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
 - [`db\document\mongoc_uri_set_database`](../../docs/core_catalog/bindings/db.lm2#L9005)
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_set_database`](../../docs/core_catalog/bindings/db.lm2#L9005):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_database(uri := input_uri; database := input_database)
+  db\document\mongo_c_driver\mongoc_uri_set_database(input_uri input_database)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -919,7 +943,7 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
 - [`db\document\bcon_append`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7ecf1043a04a5c44)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `bcon_append`:** variadic arguments require a finite typed specialization
 
   Source: [bson-bcon.h:197](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L197)
 
@@ -927,7 +951,7 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
 - [`db\document\bcon_append_ctx`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e9b28f4e23744b63)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `bcon_append_ctx`:** variadic arguments require a finite typed specialization
 
   Source: [bson-bcon.h:199](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L199)
 
@@ -935,10 +959,10 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
 - [`db\document\bcon_append_ctx_init`](../../docs/core_catalog/bindings/db.lm2#L9554)
 
-  **Call shape:**
+  **Call shape [`bcon_append_ctx_init`](../../docs/core_catalog/bindings/db.lm2#L9554):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_append_ctx_init(ctx := input_ctx)
+  db\document\mongo_c_driver\bcon_append_ctx_init(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -951,10 +975,10 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   Append_ctx_va consumes the va_list until NULL is found, appending into bson as tokens are found. It can receive or return an in-progress bson object via the ctx param. It can also operate on the middle of a va_list, and so can be wrapped inside of another varargs function.
 
-  **Call shape:**
+  **Call shape [`bcon_append_ctx_va`](../../docs/core_catalog/bindings/db.lm2#L4101):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_append_ctx_va(bson := input_bson; ctx := input_ctx; va := input_va)
+  db\document\mongo_c_driver\bcon_append_ctx_va(input_bson input_ctx input_va)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -965,10 +989,10 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
 - [`db\document\bcon_ensure_bool`](../../docs/core_catalog/bindings/db.lm2#L777)
 
-  **Call shape:**
+  **Call shape [`bcon_ensure_bool`](../../docs/core_catalog/bindings/db.lm2#L777):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_bool(_t := input__t)
+  db\document\mongo_c_driver\bcon_ensure_bool(input__t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -979,10 +1003,10 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
 - [`db\document\bcon_ensure_bool_ptr`](../../docs/core_catalog/bindings/db.lm2#L9573)
 
-  **Call shape:**
+  **Call shape [`bcon_ensure_bool_ptr`](../../docs/core_catalog/bindings/db.lm2#L9573):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_bool_ptr(_t := input__t)
+  db\document\mongo_c_driver\bcon_ensure_bool_ptr(input__t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -993,10 +1017,10 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
 - [`db\document\bcon_ensure_bson_iter_ptr`](../../docs/core_catalog/bindings/db.lm2#L9583)
 
-  **Call shape:**
+  **Call shape [`bcon_ensure_bson_iter_ptr`](../../docs/core_catalog/bindings/db.lm2#L9583):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_bson_iter_ptr(_t := input__t)
+  db\document\mongo_c_driver\bcon_ensure_bson_iter_ptr(input__t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1007,10 +1031,10 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
 - [`db\document\bcon_ensure_bson_ptr`](../../docs/core_catalog/bindings/db.lm2#L9603)
 
-  **Call shape:**
+  **Call shape [`bcon_ensure_bson_ptr`](../../docs/core_catalog/bindings/db.lm2#L9603):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_bson_ptr(_t := input__t)
+  db\document\mongo_c_driver\bcon_ensure_bson_ptr(input__t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1021,10 +1045,10 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
 - [`db\document\bcon_ensure_bson_type`](../../docs/core_catalog/bindings/db.lm2#L808)
 
-  **Call shape:**
+  **Call shape [`bcon_ensure_bson_type`](../../docs/core_catalog/bindings/db.lm2#L808):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_bson_type(_t := input__t)
+  db\document\mongo_c_driver\bcon_ensure_bson_type(input__t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1035,10 +1059,10 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
 - [`db\document\bcon_ensure_const_bson_iter_ptr`](../../docs/core_catalog/bindings/db.lm2#L858)
 
-  **Call shape:**
+  **Call shape [`bcon_ensure_const_bson_iter_ptr`](../../docs/core_catalog/bindings/db.lm2#L858):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_const_bson_iter_ptr(_t := input__t)
+  db\document\mongo_c_driver\bcon_ensure_const_bson_iter_ptr(input__t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1049,10 +1073,10 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
 - [`db\document\bcon_ensure_const_bson_ptr`](../../docs/core_catalog/bindings/db.lm2#L888)
 
-  **Call shape:**
+  **Call shape [`bcon_ensure_const_bson_ptr`](../../docs/core_catalog/bindings/db.lm2#L888):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_const_bson_ptr(_t := input__t)
+  db\document\mongo_c_driver\bcon_ensure_const_bson_ptr(input__t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1063,10 +1087,10 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
 - [`db\document\bcon_ensure_const_char_ptr`](../../docs/core_catalog/bindings/db.lm2#L928)
 
-  **Call shape:**
+  **Call shape [`bcon_ensure_const_char_ptr`](../../docs/core_catalog/bindings/db.lm2#L928):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_const_char_ptr(_t := input__t)
+  db\document\mongo_c_driver\bcon_ensure_const_char_ptr(input__t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1077,10 +1101,10 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
 - [`db\document\bcon_ensure_const_char_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L918)
 
-  **Call shape:**
+  **Call shape [`bcon_ensure_const_char_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L918):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_const_char_ptr_ptr(_t := input__t)
+  db\document\mongo_c_driver\bcon_ensure_const_char_ptr_ptr(input__t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1091,10 +1115,10 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
 - [`db\document\bcon_ensure_const_decimal128_ptr`](../../docs/core_catalog/bindings/db.lm2#L848)
 
-  **Call shape:**
+  **Call shape [`bcon_ensure_const_decimal128_ptr`](../../docs/core_catalog/bindings/db.lm2#L848):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_const_decimal128_ptr(_t := input__t)
+  db\document\mongo_c_driver\bcon_ensure_const_decimal128_ptr(input__t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1105,10 +1129,10 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
 - [`db\document\bcon_ensure_const_oid_ptr`](../../docs/core_catalog/bindings/db.lm2#L868)
 
-  **Call shape:**
+  **Call shape [`bcon_ensure_const_oid_ptr`](../../docs/core_catalog/bindings/db.lm2#L868):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_const_oid_ptr(_t := input__t)
+  db\document\mongo_c_driver\bcon_ensure_const_oid_ptr(input__t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1119,10 +1143,10 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
 - [`db\document\bcon_ensure_const_oid_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L878)
 
-  **Call shape:**
+  **Call shape [`bcon_ensure_const_oid_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L878):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_const_oid_ptr_ptr(_t := input__t)
+  db\document\mongo_c_driver\bcon_ensure_const_oid_ptr_ptr(input__t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1133,10 +1157,10 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
 - [`db\document\bcon_ensure_const_uint8_ptr`](../../docs/core_catalog/bindings/db.lm2#L2866)
 
-  **Call shape:**
+  **Call shape [`bcon_ensure_const_uint8_ptr`](../../docs/core_catalog/bindings/db.lm2#L2866):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_const_uint8_ptr(_t := input__t)
+  db\document\mongo_c_driver\bcon_ensure_const_uint8_ptr(input__t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1147,10 +1171,10 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
 - [`db\document\bcon_ensure_const_uint8_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L2876)
 
-  **Call shape:**
+  **Call shape [`bcon_ensure_const_uint8_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L2876):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_const_uint8_ptr_ptr(_t := input__t)
+  db\document\mongo_c_driver\bcon_ensure_const_uint8_ptr_ptr(input__t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1161,10 +1185,10 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
 - [`db\document\bcon_ensure_double`](../../docs/core_catalog/bindings/db.lm2#L3128)
 
-  **Call shape:**
+  **Call shape [`bcon_ensure_double`](../../docs/core_catalog/bindings/db.lm2#L3128):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_double(_t := input__t)
+  db\document\mongo_c_driver\bcon_ensure_double(input__t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1175,10 +1199,10 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
 - [`db\document\bcon_ensure_double_ptr`](../../docs/core_catalog/bindings/db.lm2#L10564)
 
-  **Call shape:**
+  **Call shape [`bcon_ensure_double_ptr`](../../docs/core_catalog/bindings/db.lm2#L10564):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_double_ptr(_t := input__t)
+  db\document\mongo_c_driver\bcon_ensure_double_ptr(input__t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1189,10 +1213,10 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
 - [`db\document\bcon_ensure_int32`](../../docs/core_catalog/bindings/db.lm2#L818)
 
-  **Call shape:**
+  **Call shape [`bcon_ensure_int32`](../../docs/core_catalog/bindings/db.lm2#L818):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_int32(_t := input__t)
+  db\document\mongo_c_driver\bcon_ensure_int32(input__t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1203,10 +1227,10 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
 - [`db\document\bcon_ensure_int32_ptr`](../../docs/core_catalog/bindings/db.lm2#L9633)
 
-  **Call shape:**
+  **Call shape [`bcon_ensure_int32_ptr`](../../docs/core_catalog/bindings/db.lm2#L9633):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_int32_ptr(_t := input__t)
+  db\document\mongo_c_driver\bcon_ensure_int32_ptr(input__t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1217,10 +1241,10 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
 - [`db\document\bcon_ensure_int64`](../../docs/core_catalog/bindings/db.lm2#L828)
 
-  **Call shape:**
+  **Call shape [`bcon_ensure_int64`](../../docs/core_catalog/bindings/db.lm2#L828):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_int64(_t := input__t)
+  db\document\mongo_c_driver\bcon_ensure_int64(input__t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1231,10 +1255,10 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
 - [`db\document\bcon_ensure_int64_ptr`](../../docs/core_catalog/bindings/db.lm2#L9643)
 
-  **Call shape:**
+  **Call shape [`bcon_ensure_int64_ptr`](../../docs/core_catalog/bindings/db.lm2#L9643):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_int64_ptr(_t := input__t)
+  db\document\mongo_c_driver\bcon_ensure_int64_ptr(input__t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1245,10 +1269,10 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
 - [`db\document\bcon_ensure_subtype`](../../docs/core_catalog/bindings/db.lm2#L798)
 
-  **Call shape:**
+  **Call shape [`bcon_ensure_subtype`](../../docs/core_catalog/bindings/db.lm2#L798):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_subtype(_t := input__t)
+  db\document\mongo_c_driver\bcon_ensure_subtype(input__t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1259,10 +1283,10 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
 - [`db\document\bcon_ensure_subtype_ptr`](../../docs/core_catalog/bindings/db.lm2#L9593)
 
-  **Call shape:**
+  **Call shape [`bcon_ensure_subtype_ptr`](../../docs/core_catalog/bindings/db.lm2#L9593):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_subtype_ptr(_t := input__t)
+  db\document\mongo_c_driver\bcon_ensure_subtype_ptr(input__t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1273,10 +1297,10 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
 - [`db\document\bcon_ensure_uint32`](../../docs/core_catalog/bindings/db.lm2#L2991)
 
-  **Call shape:**
+  **Call shape [`bcon_ensure_uint32`](../../docs/core_catalog/bindings/db.lm2#L2991):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_uint32(_t := input__t)
+  db\document\mongo_c_driver\bcon_ensure_uint32(input__t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1287,10 +1311,10 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
 - [`db\document\bcon_ensure_uint32_ptr`](../../docs/core_catalog/bindings/db.lm2#L10554)
 
-  **Call shape:**
+  **Call shape [`bcon_ensure_uint32_ptr`](../../docs/core_catalog/bindings/db.lm2#L10554):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_uint32_ptr(_t := input__t)
+  db\document\mongo_c_driver\bcon_ensure_uint32_ptr(input__t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1301,7 +1325,7 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
 - [`db\document\bcon_extract`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_6f3c47706d0bf320)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `bcon_extract`:** variadic arguments require a finite typed specialization
 
   Source: [bson-bcon.h:215](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L215)
 
@@ -1309,7 +1333,7 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
 - [`db\document\bcon_extract_ctx`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ac7180dff8ede5ab)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `bcon_extract_ctx`:** variadic arguments require a finite typed specialization
 
   Source: [bson-bcon.h:209](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L209)
 
@@ -1317,10 +1341,10 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
 - [`db\document\bcon_extract_ctx_init`](../../docs/core_catalog/bindings/db.lm2#L9563)
 
-  **Call shape:**
+  **Call shape [`bcon_extract_ctx_init`](../../docs/core_catalog/bindings/db.lm2#L9563):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_extract_ctx_init(ctx := input_ctx)
+  db\document\mongo_c_driver\bcon_extract_ctx_init(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1333,10 +1357,10 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   extract_ctx_va consumes the va_list until NULL is found, extracting values as tokens are found. It can receive or return an in-progress bson object via the ctx param. It can also operate on the middle of a va_list, and so can be wrapped inside of another varargs function.
 
-  **Call shape:**
+  **Call shape [`bcon_extract_ctx_va`](../../docs/core_catalog/bindings/db.lm2#L4118):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_extract_ctx_va(bson := input_bson; ctx := input_ctx; ap := input_ap)
+  db\document\mongo_c_driver\bcon_extract_ctx_va(input_bson input_ctx input_ap)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1347,7 +1371,7 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
 - [`db\document\bcon_extract_va`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_44605e1b2053e5b7)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `bcon_extract_va`:** variadic arguments require a finite typed specialization
 
   Source: [bson-bcon.h:218](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L218)
 
@@ -1355,7 +1379,7 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
 - [`db\document\bcon_new`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5705ab69213b10d3)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `bcon_new`:** variadic arguments require a finite typed specialization
 
   Source: [bson-bcon.h:221](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L221)
 
@@ -1363,10 +1387,10 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
 - [`db\document\mongoc_optional_set_value`](../../docs/core_catalog/bindings/db.lm2#L8370)
 
-  **Call shape:**
+  **Call shape [`mongoc_optional_set_value`](../../docs/core_catalog/bindings/db.lm2#L8370):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_optional_set_value(opt := input_opt; val := input_val)
+  db\document\mongo_c_driver\mongoc_optional_set_value(input_opt input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1377,10 +1401,10 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
 - [`db\document\mongoc_optional_value`](../../docs/core_catalog/bindings/db.lm2#L2275)
 
-  **Call shape:**
+  **Call shape [`mongoc_optional_value`](../../docs/core_catalog/bindings/db.lm2#L2275):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_optional_value(opt := input_opt)
+  db\document\mongo_c_driver\mongoc_optional_value(input_opt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1405,10 +1429,10 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   Get the OP_GET_MORE cursorID field.
 
-  **Call shape:**
+  **Call shape [`mcd_rpc_op_get_more_get_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L1128):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_get_more_get_cursor_id(rpc := input_rpc)
+  db\document\mongo_c_driver\mcd_rpc_op_get_more_get_cursor_id(input_rpc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1421,10 +1445,10 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   Set the OP_GET_MORE cursorID field.
 
-  **Call shape:**
+  **Call shape [`mcd_rpc_op_get_more_set_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L4452):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_get_more_set_cursor_id(rpc := input_rpc; cursor_id := input_cursor_id)
+  db\document\mongo_c_driver\mcd_rpc_op_get_more_set_cursor_id(input_rpc input_cursor_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1437,10 +1461,10 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   Get the OP_KILL_CURSORS cursorIDs field.
 
-  **Call shape:**
+  **Call shape [`mcd_rpc_op_kill_cursors_get_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L1178):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_cursor_ids(rpc := input_rpc)
+  db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_cursor_ids(input_rpc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1453,10 +1477,10 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   Get the OP_KILL_CURSORS numberOfCursorIDs field.
 
-  **Call shape:**
+  **Call shape [`mcd_rpc_op_kill_cursors_get_number_of_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L1076):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_number_of_cursor_ids(rpc := input_rpc)
+  db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_number_of_cursor_ids(input_rpc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1469,10 +1493,10 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   Set the OP_KILL_CURSORS cursorIDs field.
 
-  **Call shape:**
+  **Call shape [`mcd_rpc_op_kill_cursors_set_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L4491):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_set_cursor_ids(rpc := input_rpc; cursor_ids := input_cursor_ids; number_of_cursor_ids := input_number_of_cursor_ids)
+  db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_set_cursor_ids(input_rpc input_cursor_ids input_number_of_cursor_ids)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1485,10 +1509,10 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   Get the OP_REPLY cursorID field.
 
-  **Call shape:**
+  **Call shape [`mcd_rpc_op_reply_get_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L1134):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_reply_get_cursor_id(rpc := input_rpc)
+  db\document\mongo_c_driver\mcd_rpc_op_reply_get_cursor_id(input_rpc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1501,10 +1525,10 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   Set the OP_REPLY cursorID field.
 
-  **Call shape:**
+  **Call shape [`mcd_rpc_op_reply_set_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L4459):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_reply_set_cursor_id(rpc := input_rpc; cursor_id := input_cursor_id)
+  db\document\mongo_c_driver\mcd_rpc_op_reply_set_cursor_id(input_rpc input_cursor_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1515,10 +1539,10 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
 - [`db\document\mongoc_change_stream_destroy`](../../docs/core_catalog/bindings/db.lm2#L9823)
 
-  **Call shape:**
+  **Call shape [`mongoc_change_stream_destroy`](../../docs/core_catalog/bindings/db.lm2#L9823):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_change_stream_destroy(arg1 := input_arg1)
+  db\document\mongo_c_driver\mongoc_change_stream_destroy(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1529,10 +1553,10 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
 - [`db\document\mongoc_change_stream_get_resume_token`](../../docs/core_catalog/bindings/db.lm2#L9815)
 
-  **Call shape:**
+  **Call shape [`mongoc_change_stream_get_resume_token`](../../docs/core_catalog/bindings/db.lm2#L9815):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_change_stream_get_resume_token(arg1 := input_arg1)
+  db\document\mongo_c_driver\mongoc_change_stream_get_resume_token(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1543,10 +1567,10 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
 - [`db\document\mongoc_change_stream_next`](../../docs/core_catalog/bindings/db.lm2#L5707)
 
-  **Call shape:**
+  **Call shape [`mongoc_change_stream_next`](../../docs/core_catalog/bindings/db.lm2#L5707):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_change_stream_next(arg1 := input_arg1; arg2 := input_arg2)
+  db\document\mongo_c_driver\mongoc_change_stream_next(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1557,10 +1581,10 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
 - [`db\document\mongoc_cursor_clone`](../../docs/core_catalog/bindings/db.lm2#L2123)
 
-  **Call shape:**
+  **Call shape [`mongoc_cursor_clone`](../../docs/core_catalog/bindings/db.lm2#L2123):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_clone(cursor := input_cursor)
+  db\document\mongo_c_driver\mongoc_cursor_clone(input_cursor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1571,10 +1595,10 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
 - [`db\document\mongoc_cursor_current`](../../docs/core_catalog/bindings/db.lm2#L2095)
 
-  **Call shape:**
+  **Call shape [`mongoc_cursor_current`](../../docs/core_catalog/bindings/db.lm2#L2095):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_current(cursor := input_cursor)
+  db\document\mongo_c_driver\mongoc_cursor_current(input_cursor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1605,16 +1629,24 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN. Source prerequisites: Локальный/тестовый MongoDB без обязательного TLS и SCRAM; URI/host/port задаётся argv.
 
+  **Call shape [`mongoc_cursor_destroy`](../../docs/core_catalog/bindings/db.lm2#L10049):**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_cursor_destroy(input_cursor)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [mongoc-cursor.h:41](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L41) · [example-client.c:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libmongoc/examples/example-client.c#L69)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7dc1af70a8fa6e64).
 
 - [`db\document\mongoc_cursor_get_batch_size`](../../docs/core_catalog/bindings/db.lm2#L2104)
 
-  **Call shape:**
+  **Call shape [`mongoc_cursor_get_batch_size`](../../docs/core_catalog/bindings/db.lm2#L2104):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_get_batch_size(cursor := input_cursor)
+  db\document\mongo_c_driver\mongoc_cursor_get_batch_size(input_cursor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1625,7 +1657,7 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
 - [`db\document\mongoc_cursor_get_hint`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c61fab15c8dff43d)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mongoc_cursor_get_hint`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [mongoc-cursor.h:82](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L82)
 
@@ -1633,10 +1665,10 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
 - [`db\document\mongoc_cursor_get_host`](../../docs/core_catalog/bindings/db.lm2#L7605)
 
-  **Call shape:**
+  **Call shape [`mongoc_cursor_get_host`](../../docs/core_catalog/bindings/db.lm2#L7605):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_get_host(cursor := input_cursor; host := input_host)
+  db\document\mongo_c_driver\mongoc_cursor_get_host(input_cursor input_host)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1647,10 +1679,10 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
 - [`db\document\mongoc_cursor_get_id`](../../docs/core_catalog/bindings/db.lm2#L2081)
 
-  **Call shape:**
+  **Call shape [`mongoc_cursor_get_id`](../../docs/core_catalog/bindings/db.lm2#L2081):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_get_id(cursor := input_cursor)
+  db\document\mongo_c_driver\mongoc_cursor_get_id(input_cursor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1661,10 +1693,10 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
 - [`db\document\mongoc_cursor_get_limit`](../../docs/core_catalog/bindings/db.lm2#L2086)
 
-  **Call shape:**
+  **Call shape [`mongoc_cursor_get_limit`](../../docs/core_catalog/bindings/db.lm2#L2086):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_get_limit(cursor := input_cursor)
+  db\document\mongo_c_driver\mongoc_cursor_get_limit(input_cursor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1675,10 +1707,10 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
 - [`db\document\mongoc_cursor_get_max_await_time_ms`](../../docs/core_catalog/bindings/db.lm2#L2109)
 
-  **Call shape:**
+  **Call shape [`mongoc_cursor_get_max_await_time_ms`](../../docs/core_catalog/bindings/db.lm2#L2109):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_get_max_await_time_ms(cursor := input_cursor)
+  db\document\mongo_c_driver\mongoc_cursor_get_max_await_time_ms(input_cursor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1689,10 +1721,10 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
 - [`db\document\mongoc_cursor_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L2114)
 
-  **Call shape:**
+  **Call shape [`mongoc_cursor_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L2114):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_get_server_id(cursor := input_cursor)
+  db\document\mongo_c_driver\mongoc_cursor_get_server_id(input_cursor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1703,10 +1735,10 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
 - [`db\document\mongoc_cursor_more`](../../docs/core_catalog/bindings/db.lm2#L10041)
 
-  **Call shape:**
+  **Call shape [`mongoc_cursor_more`](../../docs/core_catalog/bindings/db.lm2#L10041):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_more(cursor := input_cursor)
+  db\document\mongo_c_driver\mongoc_cursor_more(input_cursor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1717,10 +1749,10 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
 - [`db\document\mongoc_cursor_new_from_command_reply_with_opts`](../../docs/core_catalog/bindings/db.lm2#L3969)
 
-  **Call shape:**
+  **Call shape [`mongoc_cursor_new_from_command_reply_with_opts`](../../docs/core_catalog/bindings/db.lm2#L3969):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_new_from_command_reply_with_opts(client := input_client; reply := input_reply; opts := input_opts)
+  db\document\mongo_c_driver\mongoc_cursor_new_from_command_reply_with_opts(input_client input_reply input_opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1751,16 +1783,24 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN. Source prerequisites: Локальный/тестовый MongoDB без обязательного TLS и SCRAM; URI/host/port задаётся argv.
 
+  **Call shape [`mongoc_cursor_next`](../../docs/core_catalog/bindings/db.lm2#L7536):**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_cursor_next(input_cursor input_bson)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [mongoc-cursor.h:47](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L47) · [example-client.c:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libmongoc/examples/example-client.c#L57)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a57a185d111ebbbc).
 
 - [`db\document\mongoc_cursor_set_batch_size`](../../docs/core_catalog/bindings/db.lm2#L7547)
 
-  **Call shape:**
+  **Call shape [`mongoc_cursor_set_batch_size`](../../docs/core_catalog/bindings/db.lm2#L7547):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_set_batch_size(cursor := input_cursor; batch_size := input_batch_size)
+  db\document\mongo_c_driver\mongoc_cursor_set_batch_size(input_cursor input_batch_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1771,7 +1811,7 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
 - [`db\document\mongoc_cursor_set_hint`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_2b3a0ea05905e46c)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mongoc_cursor_set_hint`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [mongoc-cursor.h:75](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L75)
 
@@ -1779,10 +1819,10 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
 - [`db\document\mongoc_cursor_set_limit`](../../docs/core_catalog/bindings/db.lm2#L7524)
 
-  **Call shape:**
+  **Call shape [`mongoc_cursor_set_limit`](../../docs/core_catalog/bindings/db.lm2#L7524):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_set_limit(cursor := input_cursor; limit := input_limit)
+  db\document\mongo_c_driver\mongoc_cursor_set_limit(input_cursor input_limit)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1793,10 +1833,10 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
 - [`db\document\mongoc_cursor_set_max_await_time_ms`](../../docs/core_catalog/bindings/db.lm2#L7557)
 
-  **Call shape:**
+  **Call shape [`mongoc_cursor_set_max_await_time_ms`](../../docs/core_catalog/bindings/db.lm2#L7557):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_set_max_await_time_ms(cursor := input_cursor; max_await_time_ms := input_max_await_time_ms)
+  db\document\mongo_c_driver\mongoc_cursor_set_max_await_time_ms(input_cursor input_max_await_time_ms)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1807,10 +1847,10 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
 - [`db\document\mongoc_cursor_set_server_id`](../../docs/core_catalog/bindings/db.lm2#L7568)
 
-  **Call shape:**
+  **Call shape [`mongoc_cursor_set_server_id`](../../docs/core_catalog/bindings/db.lm2#L7568):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_set_server_id(cursor := input_cursor; server_id := input_server_id)
+  db\document\mongo_c_driver\mongoc_cursor_set_server_id(input_cursor input_server_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1843,10 +1883,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`mongoc_client_get_gridfs`](../../docs/core_catalog/bindings/db.lm2#L6707):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_get_gridfs(client := input_client; db := input_db; prefix := input_prefix; error := input_error)
+  db\document\mongo_c_driver\mongoc_client_get_gridfs(input_client input_db input_prefix input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1857,10 +1897,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
 - [`db\document\mongoc_gridfs_bucket_abort_upload`](../../docs/core_catalog/bindings/db.lm2#L10421)
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_bucket_abort_upload`](../../docs/core_catalog/bindings/db.lm2#L10421):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_bucket_abort_upload(stream := input_stream)
+  db\document\mongo_c_driver\mongoc_gridfs_bucket_abort_upload(input_stream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1871,10 +1911,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
 - [`db\document\mongoc_gridfs_bucket_delete_by_id`](../../docs/core_catalog/bindings/db.lm2#L8041)
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_bucket_delete_by_id`](../../docs/core_catalog/bindings/db.lm2#L8041):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_bucket_delete_by_id(bucket := input_bucket; file_id := input_file_id; error := input_error)
+  db\document\mongo_c_driver\mongoc_gridfs_bucket_delete_by_id(input_bucket input_file_id input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1885,10 +1925,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
 - [`db\document\mongoc_gridfs_bucket_destroy`](../../docs/core_catalog/bindings/db.lm2#L10102)
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_bucket_destroy`](../../docs/core_catalog/bindings/db.lm2#L10102):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_bucket_destroy(bucket := input_bucket)
+  db\document\mongo_c_driver\mongoc_gridfs_bucket_destroy(input_bucket)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1899,10 +1939,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
 - [`db\document\mongoc_gridfs_bucket_download_to_stream`](../../docs/core_catalog/bindings/db.lm2#L8108)
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_bucket_download_to_stream`](../../docs/core_catalog/bindings/db.lm2#L8108):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_bucket_download_to_stream(bucket := input_bucket; file_id := input_file_id; destination := input_destination; error := input_error)
+  db\document\mongo_c_driver\mongoc_gridfs_bucket_download_to_stream(input_bucket input_file_id input_destination input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1913,10 +1953,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
 - [`db\document\mongoc_gridfs_bucket_find`](../../docs/core_catalog/bindings/db.lm2#L8027)
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_bucket_find`](../../docs/core_catalog/bindings/db.lm2#L8027):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_bucket_find(bucket := input_bucket; filter := input_filter; opts := input_opts)
+  db\document\mongo_c_driver\mongoc_gridfs_bucket_find(input_bucket input_filter input_opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1927,10 +1967,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
 - [`db\document\mongoc_gridfs_bucket_new`](../../docs/core_catalog/bindings/db.lm2#L7666)
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_bucket_new`](../../docs/core_catalog/bindings/db.lm2#L7666):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_bucket_new(db := input_db; opts := input_opts; read_prefs := input_read_prefs; error := input_error)
+  db\document\mongo_c_driver\mongoc_gridfs_bucket_new(input_db input_opts input_read_prefs input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1941,10 +1981,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
 - [`db\document\mongoc_gridfs_bucket_open_download_stream`](../../docs/core_catalog/bindings/db.lm2#L8054)
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_bucket_open_download_stream`](../../docs/core_catalog/bindings/db.lm2#L8054):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_bucket_open_download_stream(bucket := input_bucket; file_id := input_file_id; error := input_error)
+  db\document\mongo_c_driver\mongoc_gridfs_bucket_open_download_stream(input_bucket input_file_id input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1955,10 +1995,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
 - [`db\document\mongoc_gridfs_bucket_open_upload_stream`](../../docs/core_catalog/bindings/db.lm2#L8092)
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_bucket_open_upload_stream`](../../docs/core_catalog/bindings/db.lm2#L8092):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_bucket_open_upload_stream(bucket := input_bucket; filename := input_filename; opts := input_opts; file_id := input_file_id; error := input_error)
+  db\document\mongo_c_driver\mongoc_gridfs_bucket_open_upload_stream(input_bucket input_filename input_opts input_file_id input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1969,10 +2009,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
 - [`db\document\mongoc_gridfs_bucket_open_upload_stream_with_id`](../../docs/core_catalog/bindings/db.lm2#L7993)
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_bucket_open_upload_stream_with_id`](../../docs/core_catalog/bindings/db.lm2#L7993):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_bucket_open_upload_stream_with_id(bucket := input_bucket; file_id := input_file_id; filename := input_filename; opts := input_opts; error := input_error)
+  db\document\mongo_c_driver\mongoc_gridfs_bucket_open_upload_stream_with_id(input_bucket input_file_id input_filename input_opts input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1983,10 +2023,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
 - [`db\document\mongoc_gridfs_bucket_upload_from_stream`](../../docs/core_catalog/bindings/db.lm2#L8074)
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_bucket_upload_from_stream`](../../docs/core_catalog/bindings/db.lm2#L8074):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_bucket_upload_from_stream(bucket := input_bucket; filename := input_filename; source := input_source; opts := input_opts; file_id := input_file_id; error := input_error)
+  db\document\mongo_c_driver\mongoc_gridfs_bucket_upload_from_stream(input_bucket input_filename input_source input_opts input_file_id input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1997,10 +2037,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
 - [`db\document\mongoc_gridfs_bucket_upload_from_stream_with_id`](../../docs/core_catalog/bindings/db.lm2#L8013)
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_bucket_upload_from_stream_with_id`](../../docs/core_catalog/bindings/db.lm2#L8013):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_bucket_upload_from_stream_with_id(bucket := input_bucket; file_id := input_file_id; filename := input_filename; source := input_source; opts := input_opts; error := input_error)
+  db\document\mongo_c_driver\mongoc_gridfs_bucket_upload_from_stream_with_id(input_bucket input_file_id input_filename input_source input_opts input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2013,10 +2053,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   create an empty gridfs file
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_create_file`](../../docs/core_catalog/bindings/db.lm2#L8333):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_create_file(gridfs := input_gridfs; opt := input_opt)
+  db\document\mongo_c_driver\mongoc_gridfs_create_file(input_gridfs input_opt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2029,10 +2069,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   create a gridfs file from a stream
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_create_file_from_stream`](../../docs/core_catalog/bindings/db.lm2#L8348):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_create_file_from_stream(gridfs := input_gridfs; stream := input_stream; opt := input_opt)
+  db\document\mongo_c_driver\mongoc_gridfs_create_file_from_stream(input_gridfs input_stream input_opt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2043,10 +2083,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
 - [`db\document\mongoc_gridfs_destroy`](../../docs/core_catalog/bindings/db.lm2#L10228)
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_destroy`](../../docs/core_catalog/bindings/db.lm2#L10228):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_destroy(gridfs := input_gridfs)
+  db\document\mongo_c_driver\mongoc_gridfs_destroy(input_gridfs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2057,10 +2097,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
 - [`db\document\mongoc_gridfs_drop`](../../docs/core_catalog/bindings/db.lm2#L8320)
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_drop`](../../docs/core_catalog/bindings/db.lm2#L8320):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_drop(gridfs := input_gridfs; error := input_error)
+  db\document\mongo_c_driver\mongoc_gridfs_drop(input_gridfs input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2071,10 +2111,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
 - [`db\document\mongoc_gridfs_file_destroy`](../../docs/core_catalog/bindings/db.lm2#L10204)
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_file_destroy`](../../docs/core_catalog/bindings/db.lm2#L10204):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_destroy(file := input_file)
+  db\document\mongo_c_driver\mongoc_gridfs_file_destroy(input_file)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2085,10 +2125,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
 - [`db\document\mongoc_gridfs_file_get_aliases`](../../docs/core_catalog/bindings/db.lm2#L10163)
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_file_get_aliases`](../../docs/core_catalog/bindings/db.lm2#L10163):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_get_aliases(file := input_file)
+  db\document\mongo_c_driver\mongoc_gridfs_file_get_aliases(input_file)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2099,10 +2139,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
 - [`db\document\mongoc_gridfs_file_get_chunk_size`](../../docs/core_catalog/bindings/db.lm2#L10140)
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_file_get_chunk_size`](../../docs/core_catalog/bindings/db.lm2#L10140):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_get_chunk_size(file := input_file)
+  db\document\mongo_c_driver\mongoc_gridfs_file_get_chunk_size(input_file)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2113,10 +2153,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
 - [`db\document\mongoc_gridfs_file_get_content_type`](../../docs/core_catalog/bindings/db.lm2#L10177)
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_file_get_content_type`](../../docs/core_catalog/bindings/db.lm2#L10177):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_get_content_type(file := input_file)
+  db\document\mongo_c_driver\mongoc_gridfs_file_get_content_type(input_file)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2127,10 +2167,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
 - [`db\document\mongoc_gridfs_file_get_filename`](../../docs/core_catalog/bindings/db.lm2#L10182)
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_file_get_filename`](../../docs/core_catalog/bindings/db.lm2#L10182):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_get_filename(file := input_file)
+  db\document\mongo_c_driver\mongoc_gridfs_file_get_filename(input_file)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2141,7 +2181,7 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
 - [`db\document\mongoc_gridfs_file_get_id`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e9c30f564c89aaac)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `mongoc_gridfs_file_get_id`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [mongoc-gridfs-file.h:60](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.h#L60)
 
@@ -2149,10 +2189,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
 - [`db\document\mongoc_gridfs_file_get_length`](../../docs/core_catalog/bindings/db.lm2#L10149)
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_file_get_length`](../../docs/core_catalog/bindings/db.lm2#L10149):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_get_length(file := input_file)
+  db\document\mongo_c_driver\mongoc_gridfs_file_get_length(input_file)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2163,10 +2203,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
 - [`db\document\mongoc_gridfs_file_get_md5`](../../docs/core_catalog/bindings/db.lm2#L10187)
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_file_get_md5`](../../docs/core_catalog/bindings/db.lm2#L10187):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_get_md5(file := input_file)
+  db\document\mongo_c_driver\mongoc_gridfs_file_get_md5(input_file)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2177,10 +2217,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
 - [`db\document\mongoc_gridfs_file_get_metadata`](../../docs/core_catalog/bindings/db.lm2#L10168)
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_file_get_metadata`](../../docs/core_catalog/bindings/db.lm2#L10168):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_get_metadata(file := input_file)
+  db\document\mongo_c_driver\mongoc_gridfs_file_get_metadata(input_file)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2191,10 +2231,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
 - [`db\document\mongoc_gridfs_file_get_upload_date`](../../docs/core_catalog/bindings/db.lm2#L10154)
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_file_get_upload_date`](../../docs/core_catalog/bindings/db.lm2#L10154):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_get_upload_date(file := input_file)
+  db\document\mongo_c_driver\mongoc_gridfs_file_get_upload_date(input_file)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2205,10 +2245,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
 - [`db\document\mongoc_gridfs_file_list_destroy`](../../docs/core_catalog/bindings/db.lm2#L10120)
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_file_list_destroy`](../../docs/core_catalog/bindings/db.lm2#L10120):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_list_destroy(list := input_list)
+  db\document\mongo_c_driver\mongoc_gridfs_file_list_destroy(input_list)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2219,10 +2259,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
 - [`db\document\mongoc_gridfs_file_list_next`](../../docs/core_catalog/bindings/db.lm2#L10112)
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_file_list_next`](../../docs/core_catalog/bindings/db.lm2#L10112):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_list_next(list := input_list)
+  db\document\mongo_c_driver\mongoc_gridfs_file_list_next(input_list)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2235,10 +2275,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   readv against a gridfs file timeout_msec is unused
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_file_readv`](../../docs/core_catalog/bindings/db.lm2#L8248):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_readv(file := input_file; iov := input_iov; iovcnt := input_iovcnt; min_bytes := input_min_bytes; timeout_msec := input_timeout_msec)
+  db\document\mongo_c_driver\mongoc_gridfs_file_readv(input_file input_iov input_iovcnt input_min_bytes input_timeout_msec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2249,10 +2289,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
 - [`db\document\mongoc_gridfs_file_remove`](../../docs/core_catalog/bindings/db.lm2#L8229)
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_file_remove`](../../docs/core_catalog/bindings/db.lm2#L8229):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_remove(file := input_file; error := input_error)
+  db\document\mongo_c_driver\mongoc_gridfs_file_remove(input_file input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2265,10 +2305,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   save a gridfs file
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_file_save`](../../docs/core_catalog/bindings/db.lm2#L10131):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_save(file := input_file)
+  db\document\mongo_c_driver\mongoc_gridfs_file_save(input_file)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2284,10 +2324,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   **Result:** 0 on success.
   -1 on error, and errno set to indicate the error.
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_file_seek`](../../docs/core_catalog/bindings/db.lm2#L8139):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_seek(file := input_file; delta := input_delta; whence := input_whence)
+  db\document\mongo_c_driver\mongoc_gridfs_file_seek(input_file input_delta input_whence)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2298,10 +2338,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
 - [`db\document\mongoc_gridfs_file_set_aliases`](../../docs/core_catalog/bindings/db.lm2#L8150)
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_file_set_aliases`](../../docs/core_catalog/bindings/db.lm2#L8150):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_set_aliases(file := input_file; bson := input_bson)
+  db\document\mongo_c_driver\mongoc_gridfs_file_set_aliases(input_file input_bson)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2312,10 +2352,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
 - [`db\document\mongoc_gridfs_file_set_content_type`](../../docs/core_catalog/bindings/db.lm2#L8199)
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_file_set_content_type`](../../docs/core_catalog/bindings/db.lm2#L8199):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_set_content_type(file := input_file; str := input_str)
+  db\document\mongo_c_driver\mongoc_gridfs_file_set_content_type(input_file input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2326,10 +2366,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
 - [`db\document\mongoc_gridfs_file_set_filename`](../../docs/core_catalog/bindings/db.lm2#L8205)
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_file_set_filename`](../../docs/core_catalog/bindings/db.lm2#L8205):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_set_filename(file := input_file; str := input_str)
+  db\document\mongo_c_driver\mongoc_gridfs_file_set_filename(input_file input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2342,10 +2382,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   mongoc_gridfs_file_set_id:
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_file_set_id`](../../docs/core_catalog/bindings/db.lm2#L8171):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_set_id(file := input_file; id := input_id; error := input_error)
+  db\document\mongo_c_driver\mongoc_gridfs_file_set_id(input_file input_id input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2356,10 +2396,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
 - [`db\document\mongoc_gridfs_file_set_md5`](../../docs/core_catalog/bindings/db.lm2#L8211)
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_file_set_md5`](../../docs/core_catalog/bindings/db.lm2#L8211):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_set_md5(file := input_file; str := input_str)
+  db\document\mongo_c_driver\mongoc_gridfs_file_set_md5(input_file input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2370,10 +2410,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
 - [`db\document\mongoc_gridfs_file_set_metadata`](../../docs/core_catalog/bindings/db.lm2#L8156)
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_file_set_metadata`](../../docs/core_catalog/bindings/db.lm2#L8156):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_set_metadata(file := input_file; bson := input_bson)
+  db\document\mongo_c_driver\mongoc_gridfs_file_set_metadata(input_file input_bson)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2384,10 +2424,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
 - [`db\document\mongoc_gridfs_file_tell`](../../docs/core_catalog/bindings/db.lm2#L10196)
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_file_tell`](../../docs/core_catalog/bindings/db.lm2#L10196):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_tell(file := input_file)
+  db\document\mongo_c_driver\mongoc_gridfs_file_tell(input_file)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2400,10 +2440,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   writev against a gridfs file timeout_msec is unused
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_file_writev`](../../docs/core_catalog/bindings/db.lm2#L8188):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_writev(file := input_file; iov := input_iov; iovcnt := input_iovcnt; timeout_msec := input_timeout_msec)
+  db\document\mongo_c_driver\mongoc_gridfs_file_writev(input_file input_iov input_iovcnt input_timeout_msec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2416,10 +2456,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   find a single gridfs file by filename
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_find_one_by_filename`](../../docs/core_catalog/bindings/db.lm2#L8276):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_find_one_by_filename(gridfs := input_gridfs; filename := input_filename; error := input_error)
+  db\document\mongo_c_driver\mongoc_gridfs_find_one_by_filename(input_gridfs input_filename input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2432,10 +2472,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   find a single gridfs file
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_find_one_with_opts`](../../docs/core_catalog/bindings/db.lm2#L8293):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_find_one_with_opts(gridfs := input_gridfs; filter := input_filter; opts := input_opts; error := input_error)
+  db\document\mongo_c_driver\mongoc_gridfs_find_one_with_opts(input_gridfs input_filter input_opts input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2448,10 +2488,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   find all matching gridfs files
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_find_with_opts`](../../docs/core_catalog/bindings/db.lm2#L8308):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_find_with_opts(gridfs := input_gridfs; filter := input_filter; opts := input_opts)
+  db\document\mongo_c_driver\mongoc_gridfs_find_with_opts(input_gridfs input_filter input_opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2462,10 +2502,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
 - [`db\document\mongoc_gridfs_get_chunks`](../../docs/core_catalog/bindings/db.lm2#L10214)
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_get_chunks`](../../docs/core_catalog/bindings/db.lm2#L10214):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_get_chunks(gridfs := input_gridfs)
+  db\document\mongo_c_driver\mongoc_gridfs_get_chunks(input_gridfs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2478,10 +2518,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   accessor functions for collections
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_get_files`](../../docs/core_catalog/bindings/db.lm2#L10220):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_get_files(gridfs := input_gridfs)
+  db\document\mongo_c_driver\mongoc_gridfs_get_files(input_gridfs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2492,10 +2532,10 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
 - [`db\document\mongoc_gridfs_remove_by_filename`](../../docs/core_catalog/bindings/db.lm2#L8262)
 
-  **Call shape:**
+  **Call shape [`mongoc_gridfs_remove_by_filename`](../../docs/core_catalog/bindings/db.lm2#L8262):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_remove_by_filename(gridfs := input_gridfs; filename := input_filename; error := input_error)
+  db\document\mongo_c_driver\mongoc_gridfs_remove_by_filename(input_gridfs input_filename input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2506,7 +2546,7 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
 - [`db\document\mongoc_stream_gridfs_new`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_64f41dce47923f0a)
 
-  **Call form:** the extracted source declaration is unresolved
+  **Call form `mongoc_stream_gridfs_new`:** the extracted source declaration is unresolved
 
   Source: [mongoc-stream-gridfs.h:33](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-gridfs.h#L33)
 
@@ -2526,10 +2566,10 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   NFC normalization (`UTF8PROC_COMPOSE`).
 
-  **Call shape:**
+  **Call shape [`utf8proc_NFC`](../../docs/core_catalog/bindings/db.lm2#L2887):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_NFC(str := input_str)
+  db\document\mongo_c_driver\utf8proc_NFC(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2542,10 +2582,10 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   NFD normalization (`UTF8PROC_DECOMPOSE`).
 
-  **Call shape:**
+  **Call shape [`utf8proc_NFD`](../../docs/core_catalog/bindings/db.lm2#L2893):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_NFD(str := input_str)
+  db\document\mongo_c_driver\utf8proc_NFD(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2558,10 +2598,10 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   NFKC normalization (`UTF8PROC_COMPOSE` and `UTF8PROC_COMPAT`).
 
-  **Call shape:**
+  **Call shape [`utf8proc_NFKC`](../../docs/core_catalog/bindings/db.lm2#L2899):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_NFKC(str := input_str)
+  db\document\mongo_c_driver\utf8proc_NFKC(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2574,10 +2614,10 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   NFKC_Casefold normalization (`UTF8PROC_COMPOSE` and `UTF8PROC_COMPAT` and `UTF8PROC_CASEFOLD` and `UTF8PROC_IGNORE`).
 
-  **Call shape:**
+  **Call shape [`utf8proc_NFKC_Casefold`](../../docs/core_catalog/bindings/db.lm2#L2906):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_NFKC_Casefold(str := input_str)
+  db\document\mongo_c_driver\utf8proc_NFKC_Casefold(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2590,10 +2630,10 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   NFKD normalization (`UTF8PROC_DECOMPOSE` and `UTF8PROC_COMPAT`).
 
-  **Call shape:**
+  **Call shape [`utf8proc_NFKD`](../../docs/core_catalog/bindings/db.lm2#L2912):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_NFKD(str := input_str)
+  db\document\mongo_c_driver\utf8proc_NFKD(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2606,10 +2646,10 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   Return the Unicode category for the codepoint (one of the utf8proc_category_t constants.)
 
-  **Call shape:**
+  **Call shape [`utf8proc_category`](../../docs/core_catalog/bindings/db.lm2#L3088):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_category(codepoint := input_codepoint)
+  db\document\mongo_c_driver\utf8proc_category(input_codepoint)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2622,10 +2662,10 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   Return the two-letter (nul-terminated) Unicode category string for the codepoint (e.g. `"Lu"` or `"Co"`).
 
-  **Call shape:**
+  **Call shape [`utf8proc_category_string`](../../docs/core_catalog/bindings/db.lm2#L3078):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_category_string(codepoint := input_codepoint)
+  db\document\mongo_c_driver\utf8proc_category_string(input_codepoint)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2638,10 +2678,10 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   Given a codepoint, return a character width analogous to `wcwidth(codepoint)`, except that a width of 0 is returned for non-printable codepoints instead of -1 as in `wcwidth`.
 
-  **Call shape:**
+  **Call shape [`utf8proc_charwidth`](../../docs/core_catalog/bindings/db.lm2#L3057):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_charwidth(codepoint := input_codepoint)
+  db\document\mongo_c_driver\utf8proc_charwidth(input_codepoint)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2654,10 +2694,10 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   Given a codepoint, return whether it has East Asian width class A (Ambiguous)
 
-  **Call shape:**
+  **Call shape [`utf8proc_charwidth_ambiguous`](../../docs/core_catalog/bindings/db.lm2#L3098):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_charwidth_ambiguous(codepoint := input_codepoint)
+  db\document\mongo_c_driver\utf8proc_charwidth_ambiguous(input_codepoint)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2672,10 +2712,10 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   **Result:** 1 if the given `codepoint` is valid and otherwise return 0.
 
-  **Call shape:**
+  **Call shape [`utf8proc_codepoint_valid`](../../docs/core_catalog/bindings/db.lm2#L3106):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_codepoint_valid(codepoint := input_codepoint)
+  db\document\mongo_c_driver\utf8proc_codepoint_valid(input_codepoint)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2688,10 +2728,10 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   The same as utf8proc_decompose_char(), but acts on a whole UTF-8 string and orders the decomposed sequences correctly.
 
-  **Call shape:**
+  **Call shape [`utf8proc_decompose`](../../docs/core_catalog/bindings/db.lm2#L3844):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_decompose(str := input_str; strlen := input_strlen; buffer := input_buffer; bufsize := input_bufsize; options := input_options)
+  db\document\mongo_c_driver\utf8proc_decompose(input_str input_strlen input_buffer input_bufsize input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2707,10 +2747,10 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   **Result:** In case of success, the number of codepoints written is returned; in case
   of an error, a negative error code is returned (utf8proc_errmsg()).
 
-  **Call shape:**
+  **Call shape [`utf8proc_decompose_char`](../../docs/core_catalog/bindings/db.lm2#L4071):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_decompose_char(codepoint := input_codepoint; dst := input_dst; bufsize := input_bufsize; options := input_options; last_boundclass := input_last_boundclass)
+  db\document\mongo_c_driver\utf8proc_decompose_char(input_codepoint input_dst input_bufsize input_options input_last_boundclass)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2723,10 +2763,10 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   The same as utf8proc_decompose(), but also takes a `custom_func` mapping function that is called on each codepoint in `str` before any other transformations (along with a `custom_data` pointer that is passed through to `custom_func`). The `custom_func` argument is ignored if it is `NULL`. See also utf8proc_map_custom().
 
-  **Call shape:**
+  **Call shape [`utf8proc_decompose_custom`](../../docs/core_catalog/bindings/db.lm2#L3869):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_decompose_custom(str := input_str; strlen := input_strlen; buffer := input_buffer; bufsize := input_bufsize; options := input_options; custom_func := input_custom_func; custom_data := input_custom_data)
+  db\document\mongo_c_driver\utf8proc_decompose_custom(input_str input_strlen input_buffer input_bufsize input_options input_custom_func input_custom_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2739,10 +2779,10 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   Encodes the codepoint as an UTF-8 string in the byte array pointed to by `dst`. This array must be at least 4 bytes long.
 
-  **Call shape:**
+  **Call shape [`utf8proc_encode_char`](../../docs/core_catalog/bindings/db.lm2#L4085):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_encode_char(codepoint := input_codepoint; dst := input_dst)
+  db\document\mongo_c_driver\utf8proc_encode_char(input_codepoint input_dst)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2755,10 +2795,10 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   Returns an informative error string for the given utf8proc error code (e.g. the error codes returned by utf8proc_map()).
 
-  **Call shape:**
+  **Call shape [`utf8proc_errmsg`](../../docs/core_catalog/bindings/db.lm2#L3118):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_errmsg(errcode := input_errcode)
+  db\document\mongo_c_driver\utf8proc_errmsg(input_errcode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2774,10 +2814,10 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   **Result:** A pointer to a (constant) struct containing information about
   the codepoint.
 
-  **Call shape:**
+  **Call shape [`utf8proc_get_property`](../../docs/core_catalog/bindings/db.lm2#L3068):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_get_property(codepoint := input_codepoint)
+  db\document\mongo_c_driver\utf8proc_get_property(input_codepoint)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2790,10 +2830,10 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   Same as utf8proc_grapheme_break_stateful(), except without support for the Unicode 9 additions to the algorithm. Supported for legacy reasons.
 
-  **Call shape:**
+  **Call shape [`utf8proc_grapheme_break`](../../docs/core_catalog/bindings/db.lm2#L3046):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_grapheme_break(codepoint1 := input_codepoint1; codepoint2 := input_codepoint2)
+  db\document\mongo_c_driver\utf8proc_grapheme_break(input_codepoint1 input_codepoint2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2806,10 +2846,10 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   Given a pair of consecutive codepoints, return whether a grapheme break is permitted between them (as defined by the extended grapheme clusters in UAX#29).
 
-  **Call shape:**
+  **Call shape [`utf8proc_grapheme_break_stateful`](../../docs/core_catalog/bindings/db.lm2#L4039):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_grapheme_break_stateful(codepoint1 := input_codepoint1; codepoint2 := input_codepoint2; state := input_state)
+  db\document\mongo_c_driver\utf8proc_grapheme_break_stateful(input_codepoint1 input_codepoint2 input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2822,10 +2862,10 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   Given a codepoint `c`, return `1` if the codepoint corresponds to a lower-case character and `0` otherwise.
 
-  **Call shape:**
+  **Call shape [`utf8proc_islower`](../../docs/core_catalog/bindings/db.lm2#L3002):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_islower(c := input_c)
+  db\document\mongo_c_driver\utf8proc_islower(input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2838,10 +2878,10 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   Given a codepoint `c`, return `1` if the codepoint corresponds to an upper-case character and `0` otherwise.
 
-  **Call shape:**
+  **Call shape [`utf8proc_isupper`](../../docs/core_catalog/bindings/db.lm2#L3008):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_isupper(c := input_c)
+  db\document\mongo_c_driver\utf8proc_isupper(input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2854,10 +2894,10 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   Reads a single codepoint from the UTF-8 sequence being pointed to by `str`. The maximum number of bytes read is `strlen`, unless `strlen` is negative (in which case up to 4 bytes are read).
 
-  **Call shape:**
+  **Call shape [`utf8proc_iterate`](../../docs/core_catalog/bindings/db.lm2#L3885):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_iterate(str := input_str; strlen := input_strlen; codepoint_ref := input_codepoint_ref)
+  db\document\mongo_c_driver\utf8proc_iterate(input_str input_strlen input_codepoint_ref)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2870,10 +2910,10 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   Maps the given UTF-8 string pointed to by `str` to a new UTF-8 string, allocated dynamically by `malloc` and returned via `dstptr`.
 
-  **Call shape:**
+  **Call shape [`utf8proc_map`](../../docs/core_catalog/bindings/db.lm2#L3903):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_map(str := input_str; strlen := input_strlen; dstptr := input_dstptr; options := input_options)
+  db\document\mongo_c_driver\utf8proc_map(input_str input_strlen input_dstptr input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2886,10 +2926,10 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   Like utf8proc_map(), but also takes a `custom_func` mapping function that is called on each codepoint in `str` before any other transformations (along with a `custom_data` pointer that is passed through to `custom_func`). The `custom_func` argument is ignored if it is `NULL`.
 
-  **Call shape:**
+  **Call shape [`utf8proc_map_custom`](../../docs/core_catalog/bindings/db.lm2#L3926):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_map_custom(str := input_str; strlen := input_strlen; dstptr := input_dstptr; options := input_options; custom_func := input_custom_func; custom_data := input_custom_data)
+  db\document\mongo_c_driver\utf8proc_map_custom(input_str input_strlen input_dstptr input_options input_custom_func input_custom_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2905,10 +2945,10 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   **Result:** In case of success, the length (in codepoints) of the normalized UTF-32 string is
   returned; otherwise, a negative error code is returned (utf8proc_errmsg()).
 
-  **Call shape:**
+  **Call shape [`utf8proc_normalize_utf32`](../../docs/core_catalog/bindings/db.lm2#L9218):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_normalize_utf32(buffer := input_buffer; length := input_length; options := input_options)
+  db\document\mongo_c_driver\utf8proc_normalize_utf32(input_buffer input_length input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2925,10 +2965,10 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   UTF-8 string is returned; otherwise, a negative error code is returned
   (utf8proc_errmsg()).
 
-  **Call shape:**
+  **Call shape [`utf8proc_reencode`](../../docs/core_catalog/bindings/db.lm2#L9234):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_reencode(buffer := input_buffer; length := input_length; options := input_options)
+  db\document\mongo_c_driver\utf8proc_reencode(input_buffer input_length input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2941,10 +2981,10 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   Given a codepoint `c`, return the codepoint of the corresponding lower-case character, if any; otherwise (if there is no lower-case variant, or if `c` is not a valid codepoint) return `c`.
 
-  **Call shape:**
+  **Call shape [`utf8proc_tolower`](../../docs/core_catalog/bindings/db.lm2#L3019):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_tolower(c := input_c)
+  db\document\mongo_c_driver\utf8proc_tolower(input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2957,10 +2997,10 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   Given a codepoint `c`, return the codepoint of the corresponding title-case character, if any; otherwise (if there is no title-case variant, or if `c` is not a valid codepoint) return `c`.
 
-  **Call shape:**
+  **Call shape [`utf8proc_totitle`](../../docs/core_catalog/bindings/db.lm2#L3026):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_totitle(c := input_c)
+  db\document\mongo_c_driver\utf8proc_totitle(input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2973,10 +3013,10 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   Given a codepoint `c`, return the codepoint of the corresponding upper-case character, if any; otherwise (if there is no upper-case variant, or if `c` is not a valid codepoint) return `c`.
 
-  **Call shape:**
+  **Call shape [`utf8proc_toupper`](../../docs/core_catalog/bindings/db.lm2#L3033):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_toupper(c := input_c)
+  db\document\mongo_c_driver\utf8proc_toupper(input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2989,7 +3029,7 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   Returns the utf8proc supported Unicode version as a string MAJOR.MINOR.PATCH.
 
-  **Call shape:**
+  **Call shape [`utf8proc_unicode_version`](../../docs/core_catalog/bindings/db.lm2#L9255):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_unicode_version()
@@ -3005,7 +3045,7 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   Returns the utf8proc API version as a string MAJOR.MINOR.PATCH (http://semver.org format), possibly with a "-dev" suffix for development versions.
 
-  **Call shape:**
+  **Call shape [`utf8proc_version`](../../docs/core_catalog/bindings/db.lm2#L9262):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_version()
@@ -3030,10 +3070,10 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
 
   mongoc_check_version:
 
-  **Call shape:**
+  **Call shape [`mongoc_check_version`](../../docs/core_catalog/bindings/db.lm2#L3165):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_check_version(required_major := input_required_major; required_minor := input_required_minor; required_micro := input_required_micro)
+  db\document\mongo_c_driver\mongoc_check_version(input_required_major input_required_minor input_required_micro)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3060,6 +3100,14 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN. Source prerequisites: Локальный/тестовый MongoDB без обязательного TLS и SCRAM; URI/host/port задаётся argv.
 
+  **Call shape [`mongoc_cleanup`](../../docs/core_catalog/bindings/db.lm2#L9535):**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_cleanup()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
   Source: [mongoc-init.h:32](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-init.h#L32) · [example-client.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libmongoc/examples/example-client.c#L73)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_85aafcdd359a0f5b).
@@ -3068,7 +3116,7 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
 
   mongoc_get_major_version:
 
-  **Call form:** the extracted source declaration is unresolved
+  **Call form `mongoc_get_major_version`:** the extracted source declaration is unresolved
 
   Source: [mongoc-version-functions.c:22](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-version-functions.c#L22) · [mongoc-version-functions.h:30](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-version-functions.h#L30)
 
@@ -3078,7 +3126,7 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
 
   mongoc_get_micro_version:
 
-  **Call shape:**
+  **Call shape [`mongoc_get_micro_version`](../../docs/core_catalog/bindings/db.lm2#L9288):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_get_micro_version()
@@ -3094,7 +3142,7 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
 
   mongoc_get_minor_version:
 
-  **Call shape:**
+  **Call shape [`mongoc_get_minor_version`](../../docs/core_catalog/bindings/db.lm2#L9294):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_get_minor_version()
@@ -3110,7 +3158,7 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
 
   mongoc_get_version:
 
-  **Call shape:**
+  **Call shape [`mongoc_get_version`](../../docs/core_catalog/bindings/db.lm2#L9271):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_get_version()
@@ -3124,7 +3172,7 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
 
 - [`db\document\mongoc_init`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5efa5b1f4dc30017)
 
-  **Call form:** the extracted source declaration is unresolved
+  **Call form `mongoc_init`:** the extracted source declaration is unresolved
 
   **Upstream usage excerpt:**
 
@@ -3152,10 +3200,10 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
 
 - [`db\document\mongoc_optional_copy`](../../docs/core_catalog/bindings/db.lm2#L3658)
 
-  **Call shape:**
+  **Call shape [`mongoc_optional_copy`](../../docs/core_catalog/bindings/db.lm2#L3658):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_optional_copy(source := input_source; copy := input_copy)
+  db\document\mongo_c_driver\mongoc_optional_copy(input_source input_copy)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3166,10 +3214,10 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
 
 - [`db\document\mongoc_optional_init`](../../docs/core_catalog/bindings/db.lm2#L10274)
 
-  **Call shape:**
+  **Call shape [`mongoc_optional_init`](../../docs/core_catalog/bindings/db.lm2#L10274):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_optional_init(opt := input_opt)
+  db\document\mongo_c_driver\mongoc_optional_init(input_opt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3180,10 +3228,10 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
 
 - [`db\document\mongoc_optional_is_set`](../../docs/core_catalog/bindings/db.lm2#L2270)
 
-  **Call shape:**
+  **Call shape [`mongoc_optional_is_set`](../../docs/core_catalog/bindings/db.lm2#L2270):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_optional_is_set(opt := input_opt)
+  db\document\mongo_c_driver\mongoc_optional_is_set(input_opt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3194,10 +3242,10 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
 
 - [`db\document\mongoc_rand_add`](../../docs/core_catalog/bindings/db.lm2#L3939)
 
-  **Call shape:**
+  **Call shape [`mongoc_rand_add`](../../docs/core_catalog/bindings/db.lm2#L3939):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_rand_add(buf := input_buf; num := input_num; entropy := input_entropy)
+  db\document\mongo_c_driver\mongoc_rand_add(input_buf input_num input_entropy)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3208,7 +3256,7 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
 
 - [`db\document\mongoc_rand_seed`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_cc410caa12d965e2)
 
-  **Call form:** the extracted source declaration is unresolved
+  **Call form `mongoc_rand_seed`:** the extracted source declaration is unresolved
 
   Source: [mongoc-rand.h:31](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-rand.h#L31)
 
@@ -3216,10 +3264,10 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
 
 - [`db\document\mongoc_usleep_default_impl`](../../docs/core_catalog/bindings/db.lm2#L3176)
 
-  **Call shape:**
+  **Call shape [`mongoc_usleep_default_impl`](../../docs/core_catalog/bindings/db.lm2#L3176):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_usleep_default_impl(usec := input_usec; user_data := input_user_data)
+  db\document\mongo_c_driver\mongoc_usleep_default_impl(input_usec input_user_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

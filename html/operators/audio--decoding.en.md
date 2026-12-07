@@ -37,10 +37,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
 - [`audio\ma_decoding_backend_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40698)
 
-  **Call shape:**
+  **Call shape [`ma_decoding_backend_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40698):**
 
   ```lm2
-  audio\miniaudio\ma_decoding_backend_config_init(preferredFormat := input_preferredFormat; seekPointCount := input_seekPointCount)
+  audio\miniaudio\ma_decoding_backend_config_init(input_preferredFormat input_seekPointCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -51,10 +51,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
 - [`audio\ma_decode_file`](../../docs/core_catalog/bindings/audio.lm2#L38439)
 
-  **Call shape:**
+  **Call shape [`ma_decode_file`](../../docs/core_catalog/bindings/audio.lm2#L38439):**
 
   ```lm2
-  audio\miniaudio\ma_decode_file(pFilePath := input_pFilePath; pConfig := input_pConfig; pFrameCountOut := input_pFrameCountOut; ppPCMFramesOut := input_ppPCMFramesOut)
+  audio\miniaudio\ma_decode_file(input_pFilePath input_pConfig input_pFrameCountOut input_ppPCMFramesOut)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -67,10 +67,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Helper for opening and decoding a file into a heap allocated block of memory. Free the returned pointer with ma_free(). On input, pConfig should be set to what you want. On output it will be set to what you got.
 
-  **Call shape:**
+  **Call shape [`ma_decode_from_vfs`](../../docs/core_catalog/bindings/audio.lm2#L46713):**
 
   ```lm2
-  audio\miniaudio\ma_decode_from_vfs(pVFS := input_pVFS; pFilePath := input_pFilePath; pConfig := input_pConfig; pFrameCountOut := input_pFrameCountOut; ppPCMFramesOut := input_ppPCMFramesOut)
+  audio\miniaudio\ma_decode_from_vfs(input_pVFS input_pFilePath input_pConfig input_pFrameCountOut input_ppPCMFramesOut)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -81,10 +81,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
 - [`audio\ma_decode_memory`](../../docs/core_catalog/bindings/audio.lm2#L40564)
 
-  **Call shape:**
+  **Call shape [`ma_decode_memory`](../../docs/core_catalog/bindings/audio.lm2#L40564):**
 
   ```lm2
-  audio\miniaudio\ma_decode_memory(pData := input_pData; dataSize := input_dataSize; pConfig := input_pConfig; pFrameCountOut := input_pFrameCountOut; ppPCMFramesOut := input_ppPCMFramesOut)
+  audio\miniaudio\ma_decode_memory(input_pData input_dataSize input_pConfig input_pFrameCountOut input_ppPCMFramesOut)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -115,13 +115,21 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Указанные пользователем звуковые файлы и устройство вывода.; Интерактивный запуск; аудиоустройства при отборе не открывались.
 
+  **Call shape [`ma_decoder_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40781):**
+
+  ```lm2
+  audio\miniaudio\ma_decoder_config_init(input_outputFormat input_outputChannels input_outputSampleRate)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [miniaudio.h:10049](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10049) · [simple_mixing.c:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/miniaudio/examples/simple_mixing.c#L129)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_20b67e7955ddb3b7).
 
 - [`audio\ma_decoder_config_init_default`](../../docs/core_catalog/bindings/audio.lm2#L47196)
 
-  **Call shape:**
+  **Call shape [`ma_decoder_config_init_default`](../../docs/core_catalog/bindings/audio.lm2#L47196):**
 
   ```lm2
   audio\miniaudio\ma_decoder_config_init_default()
@@ -137,10 +145,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Retrieves the number of frames that can be read before reaching the end.
 
-  **Call shape:**
+  **Call shape [`ma_decoder_get_available_frames`](../../docs/core_catalog/bindings/audio.lm2#L42641):**
 
   ```lm2
-  audio\miniaudio\ma_decoder_get_available_frames(pDecoder := input_pDecoder; pAvailableFrames := input_pAvailableFrames)
+  audio\miniaudio\ma_decoder_get_available_frames(input_pDecoder input_pAvailableFrames)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -153,10 +161,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Retrieves the current position of the read cursor in PCM frames.
 
-  **Call shape:**
+  **Call shape [`ma_decoder_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L42653):**
 
   ```lm2
-  audio\miniaudio\ma_decoder_get_cursor_in_pcm_frames(pDecoder := input_pDecoder; pCursor := input_pCursor)
+  audio\miniaudio\ma_decoder_get_cursor_in_pcm_frames(input_pDecoder input_pCursor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -169,10 +177,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Retrieves the decoder's output data format.
 
-  **Call shape:**
+  **Call shape [`ma_decoder_get_data_format`](../../docs/core_catalog/bindings/audio.lm2#L42628):**
 
   ```lm2
-  audio\miniaudio\ma_decoder_get_data_format(pDecoder := input_pDecoder; pFormat := input_pFormat; pChannels := input_pChannels; pSampleRate := input_pSampleRate; pChannelMap := input_pChannelMap; channelMapCap := input_channelMapCap)
+  audio\miniaudio\ma_decoder_get_data_format(input_pDecoder input_pFormat input_pChannels input_pSampleRate input_pChannelMap input_channelMapCap)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -185,10 +193,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Retrieves the length of the decoder in PCM frames.
 
-  **Call shape:**
+  **Call shape [`ma_decoder_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L42665):**
 
   ```lm2
-  audio\miniaudio\ma_decoder_get_length_in_pcm_frames(pDecoder := input_pDecoder; pLength := input_pLength)
+  audio\miniaudio\ma_decoder_get_length_in_pcm_frames(input_pDecoder input_pLength)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -199,10 +207,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
 - [`audio\ma_decoder_init`](../../docs/core_catalog/bindings/audio.lm2#L40610)
 
-  **Call shape:**
+  **Call shape [`ma_decoder_init`](../../docs/core_catalog/bindings/audio.lm2#L40610):**
 
   ```lm2
-  audio\miniaudio\ma_decoder_init(onRead := input_onRead; onSeek := input_onSeek; pUserData := input_pUserData; pConfig := input_pConfig; pDecoder := input_pDecoder)
+  audio\miniaudio\ma_decoder_init(input_onRead input_onSeek input_pUserData input_pConfig input_pDecoder)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -233,16 +241,24 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Аудиофайл пользователя и аудиоустройство воспроизведения.; Интерактивный запуск; аудиоустройства при отборе не открывались.
 
+  **Call shape [`ma_decoder_init_file`](../../docs/core_catalog/bindings/audio.lm2#L38410):**
+
+  ```lm2
+  audio\miniaudio\ma_decoder_init_file(input_pFilePath input_pConfig input_pDecoder)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [miniaudio.h:10056](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10056) · [simple_playback.c:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/miniaudio/examples/simple_playback.c#L41)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_1cecd47770daf344).
 
 - [`audio\ma_decoder_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L40592)
 
-  **Call shape:**
+  **Call shape [`ma_decoder_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L40592):**
 
   ```lm2
-  audio\miniaudio\ma_decoder_init_file_w(pFilePath := input_pFilePath; pConfig := input_pConfig; pDecoder := input_pDecoder)
+  audio\miniaudio\ma_decoder_init_file_w(input_pFilePath input_pConfig input_pDecoder)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -253,10 +269,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
 - [`audio\ma_decoder_init_memory`](../../docs/core_catalog/bindings/audio.lm2#L40546)
 
-  **Call shape:**
+  **Call shape [`ma_decoder_init_memory`](../../docs/core_catalog/bindings/audio.lm2#L40546):**
 
   ```lm2
-  audio\miniaudio\ma_decoder_init_memory(pData := input_pData; dataSize := input_dataSize; pConfig := input_pConfig; pDecoder := input_pDecoder)
+  audio\miniaudio\ma_decoder_init_memory(input_pData input_dataSize input_pConfig input_pDecoder)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -267,10 +283,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
 - [`audio\ma_decoder_init_vfs`](../../docs/core_catalog/bindings/audio.lm2#L46659)
 
-  **Call shape:**
+  **Call shape [`ma_decoder_init_vfs`](../../docs/core_catalog/bindings/audio.lm2#L46659):**
 
   ```lm2
-  audio\miniaudio\ma_decoder_init_vfs(pVFS := input_pVFS; pFilePath := input_pFilePath; pConfig := input_pConfig; pDecoder := input_pDecoder)
+  audio\miniaudio\ma_decoder_init_vfs(input_pVFS input_pFilePath input_pConfig input_pDecoder)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -281,10 +297,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
 - [`audio\ma_decoder_init_vfs_w`](../../docs/core_catalog/bindings/audio.lm2#L46761)
 
-  **Call shape:**
+  **Call shape [`ma_decoder_init_vfs_w`](../../docs/core_catalog/bindings/audio.lm2#L46761):**
 
   ```lm2
-  audio\miniaudio\ma_decoder_init_vfs_w(pVFS := input_pVFS; pFilePath := input_pFilePath; pConfig := input_pConfig; pDecoder := input_pDecoder)
+  audio\miniaudio\ma_decoder_init_vfs_w(input_pVFS input_pFilePath input_pConfig input_pDecoder)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -317,6 +333,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Аудиофайл пользователя и аудиоустройство воспроизведения.; Интерактивный запуск; аудиоустройства при отборе не открывались.
 
+  **Call shape [`ma_decoder_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L42607):**
+
+  ```lm2
+  audio\miniaudio\ma_decoder_read_pcm_frames(input_pDecoder input_pFramesOut input_frameCount input_pFramesRead)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [miniaudio.h:10064](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10064) · [miniaudio.h:10069](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10069)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_b17b92db3bb2d1d9).
@@ -325,10 +349,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Seeks to a PCM frame based on its absolute index.
 
-  **Call shape:**
+  **Call shape [`ma_decoder_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L42590):**
 
   ```lm2
-  audio\miniaudio\ma_decoder_seek_to_pcm_frame(pDecoder := input_pDecoder; frameIndex := input_frameIndex)
+  audio\miniaudio\ma_decoder_seek_to_pcm_frame(input_pDecoder input_frameIndex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -361,6 +385,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Аудиофайл пользователя и аудиоустройство воспроизведения.; Интерактивный запуск; аудиоустройства при отборе не открывались.
 
+  **Call shape [`ma_decoder_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47451):**
+
+  ```lm2
+  audio\miniaudio\ma_decoder_uninit(input_pDecoder)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [miniaudio.h:10059](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10059) · [miniaudio.h:10062](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10062)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_b8ccdd0c02ce05d8).
@@ -391,10 +423,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   When the application is done with the data returned in
   `audio_buf`, it should call SDL_free() to dispose of it.
 
-  **Call shape:**
+  **Call shape [`SDL_LoadWAV`](../../docs/core_catalog/bindings/audio.lm2#L51754):**
 
   ```lm2
-  audio\sdl\LoadWAV(path := input_path; spec := input_spec; audio_buf := input_audio_buf; audio_len := input_audio_len)
+  audio\sdl\LoadWAV(input_path input_spec input_audio_buf input_audio_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -418,10 +450,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   When the application is done with the data returned in
   `audio_buf`, it should call SDL_free() to dispose of it.
 
-  **Call shape:**
+  **Call shape [`SDL_LoadWAV_IO`](../../docs/core_catalog/bindings/audio.lm2#L51985):**
 
   ```lm2
-  audio\sdl\LoadWAV_IO(src := input_src; closeio := input_closeio; spec := input_spec; audio_buf := input_audio_buf; audio_len := input_audio_len)
+  audio\sdl\LoadWAV_IO(input_src input_closeio input_spec input_audio_buf input_audio_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -434,10 +466,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Load a WAV file from disk or memory.
 
-  **Call shape:**
+  **Call shape [`cs_load_wav`](../../docs/core_catalog/bindings/audio.lm2#L982):**
 
   ```lm2
-  audio\cute_sound\cs_load_wav(path := input_path; err := input_err)
+  audio\cute_sound\cs_load_wav(input_path input_err)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -450,10 +482,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Provides the ability to use cs_load_wav with an SDL_RWops object.
 
-  **Call shape:**
+  **Call shape [`cs_load_wav_rw`](../../docs/core_catalog/bindings/audio.lm2#L1043):**
 
   ```lm2
-  audio\cute_sound\cs_load_wav_rw(context := input_context; err := input_err)
+  audio\cute_sound\cs_load_wav_rw(input_context input_err)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -464,10 +496,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
 - [`audio\cs_read_mem_wav`](../../docs/core_catalog/bindings/audio.lm2#L1004)
 
-  **Call shape:**
+  **Call shape [`cs_read_mem_wav`](../../docs/core_catalog/bindings/audio.lm2#L1004):**
 
   ```lm2
-  audio\cute_sound\cs_read_mem_wav(memory := input_memory; size := input_size; err := input_err)
+  audio\cute_sound\cs_read_mem_wav(input_memory input_size input_err)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -478,10 +510,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
 - [`audio\drwav_open_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2435)
 
-  **Call shape:**
+  **Call shape [`drwav_open_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2435):**
 
   ```lm2
-  audio\dr_wav\drwav_open_and_read_pcm_frames_f32(onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; pUserData := input_pUserData; channelsOut := input_channelsOut; sampleRateOut := input_sampleRateOut; totalFrameCountOut := input_totalFrameCountOut; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_onTell input_pUserData input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -494,10 +526,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Opens and reads an entire wav file in a single operation.
 
-  **Call shape:**
+  **Call shape [`drwav_open_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2482):**
 
   ```lm2
-  audio\dr_wav\drwav_open_and_read_pcm_frames_s16(onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; pUserData := input_pUserData; channelsOut := input_channelsOut; sampleRateOut := input_sampleRateOut; totalFrameCountOut := input_totalFrameCountOut; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_open_and_read_pcm_frames_s16(input_onRead input_onSeek input_onTell input_pUserData input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -508,10 +540,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
 - [`audio\drwav_open_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L2458)
 
-  **Call shape:**
+  **Call shape [`drwav_open_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L2458):**
 
   ```lm2
-  audio\dr_wav\drwav_open_and_read_pcm_frames_s32(onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; pUserData := input_pUserData; channelsOut := input_channelsOut; sampleRateOut := input_sampleRateOut; totalFrameCountOut := input_totalFrameCountOut; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_open_and_read_pcm_frames_s32(input_onRead input_onSeek input_onTell input_pUserData input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -522,10 +554,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
 - [`audio\drwav_open_file_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2535)
 
-  **Call shape:**
+  **Call shape [`drwav_open_file_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2535):**
 
   ```lm2
-  audio\dr_wav\drwav_open_file_and_read_pcm_frames_f32(filename := input_filename; channelsOut := input_channelsOut; sampleRateOut := input_sampleRateOut; totalFrameCountOut := input_totalFrameCountOut; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_open_file_and_read_pcm_frames_f32(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -536,10 +568,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
 - [`audio\drwav_open_file_and_read_pcm_frames_f32_w`](../../docs/core_catalog/bindings/audio.lm2#L2677)
 
-  **Call shape:**
+  **Call shape [`drwav_open_file_and_read_pcm_frames_f32_w`](../../docs/core_catalog/bindings/audio.lm2#L2677):**
 
   ```lm2
-  audio\dr_wav\drwav_open_file_and_read_pcm_frames_f32_w(filename := input_filename; channelsOut := input_channelsOut; sampleRateOut := input_sampleRateOut; totalFrameCountOut := input_totalFrameCountOut; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_open_file_and_read_pcm_frames_f32_w(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -552,10 +584,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Opens and decodes an entire wav file in a single operation.
 
-  **Call shape:**
+  **Call shape [`drwav_open_file_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2501):**
 
   ```lm2
-  audio\dr_wav\drwav_open_file_and_read_pcm_frames_s16(filename := input_filename; channelsOut := input_channelsOut; sampleRateOut := input_sampleRateOut; totalFrameCountOut := input_totalFrameCountOut; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_open_file_and_read_pcm_frames_s16(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -566,10 +598,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
 - [`audio\drwav_open_file_and_read_pcm_frames_s16_w`](../../docs/core_catalog/bindings/audio.lm2#L2643)
 
-  **Call shape:**
+  **Call shape [`drwav_open_file_and_read_pcm_frames_s16_w`](../../docs/core_catalog/bindings/audio.lm2#L2643):**
 
   ```lm2
-  audio\dr_wav\drwav_open_file_and_read_pcm_frames_s16_w(filename := input_filename; channelsOut := input_channelsOut; sampleRateOut := input_sampleRateOut; totalFrameCountOut := input_totalFrameCountOut; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_open_file_and_read_pcm_frames_s16_w(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -580,10 +612,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
 - [`audio\drwav_open_file_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L2518)
 
-  **Call shape:**
+  **Call shape [`drwav_open_file_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L2518):**
 
   ```lm2
-  audio\dr_wav\drwav_open_file_and_read_pcm_frames_s32(filename := input_filename; channelsOut := input_channelsOut; sampleRateOut := input_sampleRateOut; totalFrameCountOut := input_totalFrameCountOut; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_open_file_and_read_pcm_frames_s32(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -594,10 +626,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
 - [`audio\drwav_open_file_and_read_pcm_frames_s32_w`](../../docs/core_catalog/bindings/audio.lm2#L2660)
 
-  **Call shape:**
+  **Call shape [`drwav_open_file_and_read_pcm_frames_s32_w`](../../docs/core_catalog/bindings/audio.lm2#L2660):**
 
   ```lm2
-  audio\dr_wav\drwav_open_file_and_read_pcm_frames_s32_w(filename := input_filename; channelsOut := input_channelsOut; sampleRateOut := input_sampleRateOut; totalFrameCountOut := input_totalFrameCountOut; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_open_file_and_read_pcm_frames_s32_w(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -608,10 +640,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
 - [`audio\drwav_open_memory_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2605)
 
-  **Call shape:**
+  **Call shape [`drwav_open_memory_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2605):**
 
   ```lm2
-  audio\dr_wav\drwav_open_memory_and_read_pcm_frames_f32(data := input_data; dataSize := input_dataSize; channelsOut := input_channelsOut; sampleRateOut := input_sampleRateOut; totalFrameCountOut := input_totalFrameCountOut; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_open_memory_and_read_pcm_frames_f32(input_data input_dataSize input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -624,10 +656,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Opens and decodes an entire wav file from a block of memory in a single operation.
 
-  **Call shape:**
+  **Call shape [`drwav_open_memory_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2625):**
 
   ```lm2
-  audio\dr_wav\drwav_open_memory_and_read_pcm_frames_s16(data := input_data; dataSize := input_dataSize; channelsOut := input_channelsOut; sampleRateOut := input_sampleRateOut; totalFrameCountOut := input_totalFrameCountOut; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_open_memory_and_read_pcm_frames_s16(input_data input_dataSize input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -638,10 +670,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
 - [`audio\drwav_open_memory_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L2586)
 
-  **Call shape:**
+  **Call shape [`drwav_open_memory_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L2586):**
 
   ```lm2
-  audio\dr_wav\drwav_open_memory_and_read_pcm_frames_s32(data := input_data; dataSize := input_dataSize; channelsOut := input_channelsOut; sampleRateOut := input_sampleRateOut; totalFrameCountOut := input_totalFrameCountOut; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_open_memory_and_read_pcm_frames_s32(input_data input_dataSize input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -654,10 +686,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Reads up to the specified number of PCM frames from the WAV file.
 
-  **Call shape:**
+  **Call shape [`drwav_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L2815):**
 
   ```lm2
-  audio\dr_wav\drwav_read_pcm_frames(pWav := input_pWav; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+  audio\dr_wav\drwav_read_pcm_frames(input_pWav input_framesToRead input_pBufferOut)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -668,10 +700,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
 - [`audio\drwav_read_pcm_frames_be`](../../docs/core_catalog/bindings/audio.lm2#L2822)
 
-  **Call shape:**
+  **Call shape [`drwav_read_pcm_frames_be`](../../docs/core_catalog/bindings/audio.lm2#L2822):**
 
   ```lm2
-  audio\dr_wav\drwav_read_pcm_frames_be(pWav := input_pWav; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+  audio\dr_wav\drwav_read_pcm_frames_be(input_pWav input_framesToRead input_pBufferOut)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -684,10 +716,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Reads a chunk of audio data and converts it to IEEE 32-bit floating point samples.
 
-  **Call shape:**
+  **Call shape [`drwav_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2902):**
 
   ```lm2
-  audio\dr_wav\drwav_read_pcm_frames_f32(pWav := input_pWav; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+  audio\dr_wav\drwav_read_pcm_frames_f32(input_pWav input_framesToRead input_pBufferOut)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -698,10 +730,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
 - [`audio\drwav_read_pcm_frames_f32be`](../../docs/core_catalog/bindings/audio.lm2#L2909)
 
-  **Call shape:**
+  **Call shape [`drwav_read_pcm_frames_f32be`](../../docs/core_catalog/bindings/audio.lm2#L2909):**
 
   ```lm2
-  audio\dr_wav\drwav_read_pcm_frames_f32be(pWav := input_pWav; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+  audio\dr_wav\drwav_read_pcm_frames_f32be(input_pWav input_framesToRead input_pBufferOut)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -712,10 +744,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
 - [`audio\drwav_read_pcm_frames_f32le`](../../docs/core_catalog/bindings/audio.lm2#L2916)
 
-  **Call shape:**
+  **Call shape [`drwav_read_pcm_frames_f32le`](../../docs/core_catalog/bindings/audio.lm2#L2916):**
 
   ```lm2
-  audio\dr_wav\drwav_read_pcm_frames_f32le(pWav := input_pWav; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+  audio\dr_wav\drwav_read_pcm_frames_f32le(input_pWav input_framesToRead input_pBufferOut)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -726,10 +758,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
 - [`audio\drwav_read_pcm_frames_le`](../../docs/core_catalog/bindings/audio.lm2#L2829)
 
-  **Call shape:**
+  **Call shape [`drwav_read_pcm_frames_le`](../../docs/core_catalog/bindings/audio.lm2#L2829):**
 
   ```lm2
-  audio\dr_wav\drwav_read_pcm_frames_le(pWav := input_pWav; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+  audio\dr_wav\drwav_read_pcm_frames_le(input_pWav input_framesToRead input_pBufferOut)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -742,10 +774,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Reads a chunk of audio data and converts it to signed 16-bit PCM samples.
 
-  **Call shape:**
+  **Call shape [`drwav_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2844):**
 
   ```lm2
-  audio\dr_wav\drwav_read_pcm_frames_s16(pWav := input_pWav; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+  audio\dr_wav\drwav_read_pcm_frames_s16(input_pWav input_framesToRead input_pBufferOut)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -756,10 +788,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
 - [`audio\drwav_read_pcm_frames_s16be`](../../docs/core_catalog/bindings/audio.lm2#L2851)
 
-  **Call shape:**
+  **Call shape [`drwav_read_pcm_frames_s16be`](../../docs/core_catalog/bindings/audio.lm2#L2851):**
 
   ```lm2
-  audio\dr_wav\drwav_read_pcm_frames_s16be(pWav := input_pWav; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+  audio\dr_wav\drwav_read_pcm_frames_s16be(input_pWav input_framesToRead input_pBufferOut)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -770,10 +802,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
 - [`audio\drwav_read_pcm_frames_s16le`](../../docs/core_catalog/bindings/audio.lm2#L2858)
 
-  **Call shape:**
+  **Call shape [`drwav_read_pcm_frames_s16le`](../../docs/core_catalog/bindings/audio.lm2#L2858):**
 
   ```lm2
-  audio\dr_wav\drwav_read_pcm_frames_s16le(pWav := input_pWav; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+  audio\dr_wav\drwav_read_pcm_frames_s16le(input_pWav input_framesToRead input_pBufferOut)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -786,10 +818,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Reads a chunk of audio data and converts it to signed 32-bit PCM samples.
 
-  **Call shape:**
+  **Call shape [`drwav_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L2873):**
 
   ```lm2
-  audio\dr_wav\drwav_read_pcm_frames_s32(pWav := input_pWav; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+  audio\dr_wav\drwav_read_pcm_frames_s32(input_pWav input_framesToRead input_pBufferOut)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -800,10 +832,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
 - [`audio\drwav_read_pcm_frames_s32be`](../../docs/core_catalog/bindings/audio.lm2#L2880)
 
-  **Call shape:**
+  **Call shape [`drwav_read_pcm_frames_s32be`](../../docs/core_catalog/bindings/audio.lm2#L2880):**
 
   ```lm2
-  audio\dr_wav\drwav_read_pcm_frames_s32be(pWav := input_pWav; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+  audio\dr_wav\drwav_read_pcm_frames_s32be(input_pWav input_framesToRead input_pBufferOut)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -814,10 +846,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
 - [`audio\drwav_read_pcm_frames_s32le`](../../docs/core_catalog/bindings/audio.lm2#L2887)
 
-  **Call shape:**
+  **Call shape [`drwav_read_pcm_frames_s32le`](../../docs/core_catalog/bindings/audio.lm2#L2887):**
 
   ```lm2
-  audio\dr_wav\drwav_read_pcm_frames_s32le(pWav := input_pWav; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+  audio\dr_wav\drwav_read_pcm_frames_s32le(input_pWav input_framesToRead input_pBufferOut)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -830,10 +862,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Reads raw audio data.
 
-  **Call shape:**
+  **Call shape [`drwav_read_raw`](../../docs/core_catalog/bindings/audio.lm2#L3536):**
 
   ```lm2
-  audio\dr_wav\drwav_read_raw(pWav := input_pWav; bytesToRead := input_bytesToRead; pBufferOut := input_pBufferOut)
+  audio\dr_wav\drwav_read_raw(input_pWav input_bytesToRead input_pBufferOut)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -854,10 +886,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   If stb_vorbis was included *before* cute_sound go ahead and create some functions for dealing with OGG files.
 
-  **Call shape:**
+  **Call shape [`cs_load_ogg`](../../docs/core_catalog/bindings/audio.lm2#L975):**
 
   ```lm2
-  audio\cute_sound\cs_load_ogg(path := input_path; err := input_err)
+  audio\cute_sound\cs_load_ogg(input_path input_err)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -870,10 +902,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Provides the ability to use cs_load_ogg with an SDL_RWops object.
 
-  **Call shape:**
+  **Call shape [`cs_load_ogg_rw`](../../docs/core_catalog/bindings/audio.lm2#L1055):**
 
   ```lm2
-  audio\cute_sound\cs_load_ogg_rw(rw := input_rw; err := input_err)
+  audio\cute_sound\cs_load_ogg_rw(input_rw input_err)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -886,10 +918,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   If stb_vorbis was included *before* cute_sound go ahead and create some functions for dealing with OGG files.
 
-  **Call shape:**
+  **Call shape [`cs_read_mem_ogg`](../../docs/core_catalog/bindings/audio.lm2#L997):**
 
   ```lm2
-  audio\cute_sound\cs_read_mem_ogg(memory := input_memory; size := input_size; err := input_err)
+  audio\cute_sound\cs_read_mem_ogg(input_memory input_size input_err)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -914,10 +946,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Closes the given FLAC decoder.
 
-  **Call shape:**
+  **Call shape [`drflac_close`](../../docs/core_catalog/bindings/audio.lm2#L1745):**
 
   ```lm2
-  audio\dr_flac\drflac_close(pFlac := input_pFlac)
+  audio\dr_flac\drflac_close(input_pFlac)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -930,10 +962,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Frees memory that was allocated internally by dr_flac.
 
-  **Call shape:**
+  **Call shape [`drflac_free`](../../docs/core_catalog/bindings/audio.lm2#L1610):**
 
   ```lm2
-  audio\dr_flac\drflac_free(p := input_p; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_flac\drflac_free(input_p input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -946,10 +978,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Initializes a cuesheet track iterator. This can be used for iterating over the cuesheet tracks in a CUESHEET metadata block.
 
-  **Call shape:**
+  **Call shape [`drflac_init_cuesheet_track_iterator`](../../docs/core_catalog/bindings/audio.lm2#L1683):**
 
   ```lm2
-  audio\dr_flac\drflac_init_cuesheet_track_iterator(pIter := input_pIter; trackCount := input_trackCount; pTrackData := input_pTrackData)
+  audio\dr_flac\drflac_init_cuesheet_track_iterator(input_pIter input_trackCount input_pTrackData)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -962,10 +994,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Initializes a vorbis comment iterator. This can be used for iterating over the vorbis comments in a VORBIS_COMMENT metadata block.
 
-  **Call shape:**
+  **Call shape [`drflac_init_vorbis_comment_iterator`](../../docs/core_catalog/bindings/audio.lm2#L1712):**
 
   ```lm2
-  audio\dr_flac\drflac_init_vorbis_comment_iterator(pIter := input_pIter; commentCount := input_commentCount; pComments := input_pComments)
+  audio\dr_flac\drflac_init_vorbis_comment_iterator(input_pIter input_commentCount input_pComments)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -978,10 +1010,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Goes to the next cuesheet track in the given iterator. If DRFLAC_FALSE is returned it means there are no more comments.
 
-  **Call shape:**
+  **Call shape [`drflac_next_cuesheet_track`](../../docs/core_catalog/bindings/audio.lm2#L1697):**
 
   ```lm2
-  audio\dr_flac\drflac_next_cuesheet_track(pIter := input_pIter; pCuesheetTrack := input_pCuesheetTrack)
+  audio\dr_flac\drflac_next_cuesheet_track(input_pIter input_pCuesheetTrack)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -994,10 +1026,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Goes to the next vorbis comment in the given iterator. If null is returned it means there are no more comments. The returned string is NOT null terminated.
 
-  **Call shape:**
+  **Call shape [`drflac_next_vorbis_comment`](../../docs/core_catalog/bindings/audio.lm2#L1726):**
 
   ```lm2
-  audio\dr_flac\drflac_next_vorbis_comment(pIter := input_pIter; pCommentLengthOut := input_pCommentLengthOut)
+  audio\dr_flac\drflac_next_vorbis_comment(input_pIter input_pCommentLengthOut)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1010,10 +1042,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Opens a FLAC decoder.
 
-  **Call shape:**
+  **Call shape [`drflac_open`](../../docs/core_catalog/bindings/audio.lm2#L1314):**
 
   ```lm2
-  audio\dr_flac\drflac_open(onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; pUserData := input_pUserData; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_flac\drflac_open(input_onRead input_onSeek input_onTell input_pUserData input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1026,10 +1058,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Same as drflac_open_and_read_pcm_frames_s32(), except returns 32-bit floating-point samples.
 
-  **Call shape:**
+  **Call shape [`drflac_open_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1388):**
 
   ```lm2
-  audio\dr_flac\drflac_open_and_read_pcm_frames_f32(onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; pUserData := input_pUserData; channels := input_channels; sampleRate := input_sampleRate; totalPCMFrameCount := input_totalPCMFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_flac\drflac_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_onTell input_pUserData input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1042,10 +1074,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Same as drflac_open_and_read_pcm_frames_s32(), except returns signed 16-bit integer samples.
 
-  **Call shape:**
+  **Call shape [`drflac_open_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1364):**
 
   ```lm2
-  audio\dr_flac\drflac_open_and_read_pcm_frames_s16(onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; pUserData := input_pUserData; channels := input_channels; sampleRate := input_sampleRate; totalPCMFrameCount := input_totalPCMFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_flac\drflac_open_and_read_pcm_frames_s16(input_onRead input_onSeek input_onTell input_pUserData input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1058,10 +1090,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Opens a FLAC stream from the given callbacks and fully decodes it in a single operation. The return value is a pointer to the sample data as interleaved signed 32-bit PCM. The returned data must be freed with drflac_free().
 
-  **Call shape:**
+  **Call shape [`drflac_open_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L1340):**
 
   ```lm2
-  audio\dr_flac\drflac_open_and_read_pcm_frames_s32(onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; pUserData := input_pUserData; channels := input_channels; sampleRate := input_sampleRate; totalPCMFrameCount := input_totalPCMFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_flac\drflac_open_and_read_pcm_frames_s32(input_onRead input_onSeek input_onTell input_pUserData input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1074,10 +1106,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Opens a FLAC decoder from the file at the given path.
 
-  **Call shape:**
+  **Call shape [`drflac_open_file`](../../docs/core_catalog/bindings/audio.lm2#L1419):**
 
   ```lm2
-  audio\dr_flac\drflac_open_file(pFileName := input_pFileName; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_flac\drflac_open_file(input_pFileName input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1090,10 +1122,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Same as drflac_open_file_and_read_pcm_frames_s32(), except returns 32-bit floating-point samples.
 
-  **Call shape:**
+  **Call shape [`drflac_open_file_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1474):**
 
   ```lm2
-  audio\dr_flac\drflac_open_file_and_read_pcm_frames_f32(filename := input_filename; channels := input_channels; sampleRate := input_sampleRate; totalPCMFrameCount := input_totalPCMFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_flac\drflac_open_file_and_read_pcm_frames_f32(input_filename input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1106,10 +1138,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Same as drflac_open_file_and_read_pcm_frames_s32(), except returns signed 16-bit integer samples.
 
-  **Call shape:**
+  **Call shape [`drflac_open_file_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1438):**
 
   ```lm2
-  audio\dr_flac\drflac_open_file_and_read_pcm_frames_s16(filename := input_filename; channels := input_channels; sampleRate := input_sampleRate; totalPCMFrameCount := input_totalPCMFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_flac\drflac_open_file_and_read_pcm_frames_s16(input_filename input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1122,10 +1154,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Same as drflac_open_and_read_pcm_frames_s32() except opens the decoder from a file.
 
-  **Call shape:**
+  **Call shape [`drflac_open_file_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L1456):**
 
   ```lm2
-  audio\dr_flac\drflac_open_file_and_read_pcm_frames_s32(filename := input_filename; channels := input_channels; sampleRate := input_sampleRate; totalPCMFrameCount := input_totalPCMFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_flac\drflac_open_file_and_read_pcm_frames_s32(input_filename input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1136,10 +1168,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
 - [`audio\drflac_open_file_w`](../../docs/core_catalog/bindings/audio.lm2#L1598)
 
-  **Call shape:**
+  **Call shape [`drflac_open_file_w`](../../docs/core_catalog/bindings/audio.lm2#L1598):**
 
   ```lm2
-  audio\dr_flac\drflac_open_file_w(pFileName := input_pFileName; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_flac\drflac_open_file_w(input_pFileName input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1152,10 +1184,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Opens a FLAC decoder from the file at the given path and notifies the caller of the metadata chunks (album art, etc.)
 
-  **Call shape:**
+  **Call shape [`drflac_open_file_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L1406):**
 
   ```lm2
-  audio\dr_flac\drflac_open_file_with_metadata(pFileName := input_pFileName; onMeta := input_onMeta; pUserData := input_pUserData; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_flac\drflac_open_file_with_metadata(input_pFileName input_onMeta input_pUserData input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1166,10 +1198,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
 - [`audio\drflac_open_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L1586)
 
-  **Call shape:**
+  **Call shape [`drflac_open_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L1586):**
 
   ```lm2
-  audio\dr_flac\drflac_open_file_with_metadata_w(pFileName := input_pFileName; onMeta := input_onMeta; pUserData := input_pUserData; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_flac\drflac_open_file_with_metadata_w(input_pFileName input_onMeta input_pUserData input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1182,10 +1214,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Opens a FLAC decoder from a pre-allocated block of memory
 
-  **Call shape:**
+  **Call shape [`drflac_open_memory`](../../docs/core_catalog/bindings/audio.lm2#L1509):**
 
   ```lm2
-  audio\dr_flac\drflac_open_memory(pData := input_pData; dataSize := input_dataSize; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_flac\drflac_open_memory(input_pData input_dataSize input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1198,10 +1230,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Same as drflac_open_memory_and_read_pcm_frames_s32(), except returns 32-bit floating-point samples.
 
-  **Call shape:**
+  **Call shape [`drflac_open_memory_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1570):**
 
   ```lm2
-  audio\dr_flac\drflac_open_memory_and_read_pcm_frames_f32(data := input_data; dataSize := input_dataSize; channels := input_channels; sampleRate := input_sampleRate; totalPCMFrameCount := input_totalPCMFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_flac\drflac_open_memory_and_read_pcm_frames_f32(input_data input_dataSize input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1214,10 +1246,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Same as drflac_open_memory_and_read_pcm_frames_s32(), except returns signed 16-bit integer samples.
 
-  **Call shape:**
+  **Call shape [`drflac_open_memory_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1530):**
 
   ```lm2
-  audio\dr_flac\drflac_open_memory_and_read_pcm_frames_s16(data := input_data; dataSize := input_dataSize; channels := input_channels; sampleRate := input_sampleRate; totalPCMFrameCount := input_totalPCMFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_flac\drflac_open_memory_and_read_pcm_frames_s16(input_data input_dataSize input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1230,10 +1262,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Same as drflac_open_and_read_pcm_frames_s32() except opens the decoder from a block of memory.
 
-  **Call shape:**
+  **Call shape [`drflac_open_memory_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L1550):**
 
   ```lm2
-  audio\dr_flac\drflac_open_memory_and_read_pcm_frames_s32(data := input_data; dataSize := input_dataSize; channels := input_channels; sampleRate := input_sampleRate; totalPCMFrameCount := input_totalPCMFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_flac\drflac_open_memory_and_read_pcm_frames_s32(input_data input_dataSize input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1246,10 +1278,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Opens a FLAC decoder from a pre-allocated block of memory and notifies the caller of the metadata chunks (album art, etc.)
 
-  **Call shape:**
+  **Call shape [`drflac_open_memory_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L1494):**
 
   ```lm2
-  audio\dr_flac\drflac_open_memory_with_metadata(pData := input_pData; dataSize := input_dataSize; onMeta := input_onMeta; pUserData := input_pUserData; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_flac\drflac_open_memory_with_metadata(input_pData input_dataSize input_onMeta input_pUserData input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1262,10 +1294,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Opens a FLAC stream with relaxed validation of the header block.
 
-  **Call shape:**
+  **Call shape [`drflac_open_relaxed`](../../docs/core_catalog/bindings/audio.lm2#L1295):**
 
   ```lm2
-  audio\dr_flac\drflac_open_relaxed(onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; container := input_container; pUserData := input_pUserData; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_flac\drflac_open_relaxed(input_onRead input_onSeek input_onTell input_container input_pUserData input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1278,10 +1310,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Opens a FLAC decoder and notifies the caller of the metadata chunks (album art, etc.).
 
-  **Call shape:**
+  **Call shape [`drflac_open_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L1274):**
 
   ```lm2
-  audio\dr_flac\drflac_open_with_metadata(onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; onMeta := input_onMeta; pUserData := input_pUserData; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_flac\drflac_open_with_metadata(input_onRead input_onSeek input_onTell input_onMeta input_pUserData input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1294,10 +1326,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   The same as drflac_open_with_metadata(), except attempts to open the stream even when a header block is not present.
 
-  **Call shape:**
+  **Call shape [`drflac_open_with_metadata_relaxed`](../../docs/core_catalog/bindings/audio.lm2#L1253):**
 
   ```lm2
-  audio\dr_flac\drflac_open_with_metadata_relaxed(onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; onMeta := input_onMeta; container := input_container; pUserData := input_pUserData; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_flac\drflac_open_with_metadata_relaxed(input_onRead input_onSeek input_onTell input_onMeta input_container input_pUserData input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1310,10 +1342,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Reads sample data from the given FLAC decoder, output as interleaved 32-bit floating point PCM.
 
-  **Call shape:**
+  **Call shape [`drflac_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1668):**
 
   ```lm2
-  audio\dr_flac\drflac_read_pcm_frames_f32(pFlac := input_pFlac; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+  audio\dr_flac\drflac_read_pcm_frames_f32(input_pFlac input_framesToRead input_pBufferOut)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1326,10 +1358,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Reads sample data from the given FLAC decoder, output as interleaved signed 16-bit PCM.
 
-  **Call shape:**
+  **Call shape [`drflac_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1638):**
 
   ```lm2
-  audio\dr_flac\drflac_read_pcm_frames_s16(pFlac := input_pFlac; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+  audio\dr_flac\drflac_read_pcm_frames_s16(input_pFlac input_framesToRead input_pBufferOut)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1342,10 +1374,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Reads sample data from the given FLAC decoder, output as interleaved signed 32-bit PCM.
 
-  **Call shape:**
+  **Call shape [`drflac_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L1653):**
 
   ```lm2
-  audio\dr_flac\drflac_read_pcm_frames_s32(pFlac := input_pFlac; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+  audio\dr_flac\drflac_read_pcm_frames_s32(input_pFlac input_framesToRead input_pBufferOut)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1358,10 +1390,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Seeks to the PCM frame at the given index.
 
-  **Call shape:**
+  **Call shape [`drflac_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L1623):**
 
   ```lm2
-  audio\dr_flac\drflac_seek_to_pcm_frame(pFlac := input_pFlac; pcmFrameIndex := input_pcmFrameIndex)
+  audio\dr_flac\drflac_seek_to_pcm_frame(input_pFlac input_pcmFrameIndex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1372,10 +1404,10 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
 - [`audio\drflac_version`](../../docs/core_catalog/bindings/audio.lm2#L1758)
 
-  **Call shape:**
+  **Call shape [`drflac_version`](../../docs/core_catalog/bindings/audio.lm2#L1758):**
 
   ```lm2
-  audio\dr_flac\drflac_version(pMajor := input_pMajor; pMinor := input_pMinor; pRevision := input_pRevision)
+  audio\dr_flac\drflac_version(input_pMajor input_pMinor input_pRevision)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1386,7 +1418,7 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
 - [`audio\drflac_version_string`](../../docs/core_catalog/bindings/audio.lm2#L1735)
 
-  **Call shape:**
+  **Call shape [`drflac_version_string`](../../docs/core_catalog/bindings/audio.lm2#L1735):**
 
   ```lm2
   audio\dr_flac\drflac_version_string()
@@ -1412,7 +1444,7 @@ Examples:
         c.drflac_uint64: pcmFrameIndex
         return: c.drflac_bool32
         run:
-            return: audio\drflac_seek_to_pcm_frame(pFlac := pFlac; pcmFrameIndex := pcmFrameIndex)
+            return: audio\drflac_seek_to_pcm_frame(pFlac pcmFrameIndex)
 ```
 
 Native inputs of this example:
@@ -1454,10 +1486,10 @@ Test execution status: `NOT_RUN`.
 
   Binds a seek table to the decoder.
 
-  **Call shape:**
+  **Call shape [`drmp3_bind_seek_table`](../../docs/core_catalog/bindings/audio.lm2#L1995):**
 
   ```lm2
-  audio\dr_mp3\drmp3_bind_seek_table(pMP3 := input_pMP3; seekPointCount := input_seekPointCount; pSeekPoints := input_pSeekPoints)
+  audio\dr_mp3\drmp3_bind_seek_table(input_pMP3 input_seekPointCount input_pSeekPoints)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1470,10 +1502,10 @@ Test execution status: `NOT_RUN`.
 
   Calculates the seekpoints based on PCM frames. This is slow.
 
-  **Call shape:**
+  **Call shape [`drmp3_calculate_seek_points`](../../docs/core_catalog/bindings/audio.lm2#L2155):**
 
   ```lm2
-  audio\dr_mp3\drmp3_calculate_seek_points(pMP3 := input_pMP3; pSeekPointCount := input_pSeekPointCount; pSeekPoints := input_pSeekPoints)
+  audio\dr_mp3\drmp3_calculate_seek_points(input_pMP3 input_pSeekPointCount input_pSeekPoints)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1486,10 +1518,10 @@ Test execution status: `NOT_RUN`.
 
   Frees any memory that was allocated by a public drmp3 API.
 
-  **Call shape:**
+  **Call shape [`drmp3_free`](../../docs/core_catalog/bindings/audio.lm2#L1957):**
 
   ```lm2
-  audio\dr_mp3\drmp3_free(p := input_p; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_mp3\drmp3_free(input_p input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1502,10 +1534,10 @@ Test execution status: `NOT_RUN`.
 
   Calculates the total number of MP3 and PCM frames in the MP3 stream. Cannot be used for infinite streams such as internet radio. Runs in linear time. Returns 0 on error.
 
-  **Call shape:**
+  **Call shape [`drmp3_get_mp3_and_pcm_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L2171):**
 
   ```lm2
-  audio\dr_mp3\drmp3_get_mp3_and_pcm_frame_count(pMP3 := input_pMP3; pMP3FrameCount := input_pMP3FrameCount; pPCMFrameCount := input_pPCMFrameCount)
+  audio\dr_mp3\drmp3_get_mp3_and_pcm_frame_count(input_pMP3 input_pMP3FrameCount input_pPCMFrameCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1518,10 +1550,10 @@ Test execution status: `NOT_RUN`.
 
   Calculates the total number of MP3 frames in the MP3 stream. Cannot be used for infinite streams such as internet radio. Runs in linear time. Returns 0 on error.
 
-  **Call shape:**
+  **Call shape [`drmp3_get_mp3_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L2224):**
 
   ```lm2
-  audio\dr_mp3\drmp3_get_mp3_frame_count(pMP3 := input_pMP3)
+  audio\dr_mp3\drmp3_get_mp3_frame_count(input_pMP3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1534,10 +1566,10 @@ Test execution status: `NOT_RUN`.
 
   Calculates the total number of PCM frames in the MP3 stream. Cannot be used for infinite streams such as internet radio. Should be considered a hint. Unreliable for malformed streams. Runs in linear time. Returns 0 on error.
 
-  **Call shape:**
+  **Call shape [`drmp3_get_pcm_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L2232):**
 
   ```lm2
-  audio\dr_mp3\drmp3_get_pcm_frame_count(pMP3 := input_pMP3)
+  audio\dr_mp3\drmp3_get_pcm_frame_count(input_pMP3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1550,10 +1582,10 @@ Test execution status: `NOT_RUN`.
 
   Initializes an MP3 decoder.
 
-  **Call shape:**
+  **Call shape [`drmp3_init`](../../docs/core_catalog/bindings/audio.lm2#L1980):**
 
   ```lm2
-  audio\dr_mp3\drmp3_init(pMP3 := input_pMP3; onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; onMeta := input_onMeta; pUserData := input_pUserData; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_mp3\drmp3_init(input_pMP3 input_onRead input_onSeek input_onTell input_onMeta input_pUserData input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1564,10 +1596,10 @@ Test execution status: `NOT_RUN`.
 
 - [`audio\drmp3_init_file`](../../docs/core_catalog/bindings/audio.lm2#L2071)
 
-  **Call shape:**
+  **Call shape [`drmp3_init_file`](../../docs/core_catalog/bindings/audio.lm2#L2071):**
 
   ```lm2
-  audio\dr_mp3\drmp3_init_file(pMP3 := input_pMP3; pFilePath := input_pFilePath; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_mp3\drmp3_init_file(input_pMP3 input_pFilePath input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1578,10 +1610,10 @@ Test execution status: `NOT_RUN`.
 
 - [`audio\drmp3_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L2140)
 
-  **Call shape:**
+  **Call shape [`drmp3_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L2140):**
 
   ```lm2
-  audio\dr_mp3\drmp3_init_file_w(pMP3 := input_pMP3; pFilePath := input_pFilePath; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_mp3\drmp3_init_file_w(input_pMP3 input_pFilePath input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1594,10 +1626,10 @@ Test execution status: `NOT_RUN`.
 
   Initializes an MP3 decoder from a file.
 
-  **Call shape:**
+  **Call shape [`drmp3_init_file_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L2057):**
 
   ```lm2
-  audio\dr_mp3\drmp3_init_file_with_metadata(pMP3 := input_pMP3; pFilePath := input_pFilePath; onMeta := input_onMeta; pUserDataMeta := input_pUserDataMeta; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_mp3\drmp3_init_file_with_metadata(input_pMP3 input_pFilePath input_onMeta input_pUserDataMeta input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1608,10 +1640,10 @@ Test execution status: `NOT_RUN`.
 
 - [`audio\drmp3_init_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L2126)
 
-  **Call shape:**
+  **Call shape [`drmp3_init_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L2126):**
 
   ```lm2
-  audio\dr_mp3\drmp3_init_file_with_metadata_w(pMP3 := input_pMP3; pFilePath := input_pFilePath; onMeta := input_onMeta; pUserDataMeta := input_pUserDataMeta; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_mp3\drmp3_init_file_with_metadata_w(input_pMP3 input_pFilePath input_onMeta input_pUserDataMeta input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1622,10 +1654,10 @@ Test execution status: `NOT_RUN`.
 
 - [`audio\drmp3_init_memory`](../../docs/core_catalog/bindings/audio.lm2#L2108)
 
-  **Call shape:**
+  **Call shape [`drmp3_init_memory`](../../docs/core_catalog/bindings/audio.lm2#L2108):**
 
   ```lm2
-  audio\dr_mp3\drmp3_init_memory(pMP3 := input_pMP3; pData := input_pData; dataSize := input_dataSize; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_mp3\drmp3_init_memory(input_pMP3 input_pData input_dataSize input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1638,10 +1670,10 @@ Test execution status: `NOT_RUN`.
 
   Initializes an MP3 decoder from a block of memory.
 
-  **Call shape:**
+  **Call shape [`drmp3_init_memory_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L2092):**
 
   ```lm2
-  audio\dr_mp3\drmp3_init_memory_with_metadata(pMP3 := input_pMP3; pData := input_pData; dataSize := input_dataSize; onMeta := input_onMeta; pUserDataMeta := input_pUserDataMeta; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_mp3\drmp3_init_memory_with_metadata(input_pMP3 input_pData input_dataSize input_onMeta input_pUserDataMeta input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1654,10 +1686,10 @@ Test execution status: `NOT_RUN`.
 
   Allocates a block of memory on the heap.
 
-  **Call shape:**
+  **Call shape [`drmp3_malloc`](../../docs/core_catalog/bindings/audio.lm2#L2203):**
 
   ```lm2
-  audio\dr_mp3\drmp3_malloc(sz := input_sz; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_mp3\drmp3_malloc(input_sz input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1670,10 +1702,10 @@ Test execution status: `NOT_RUN`.
 
   Opens an decodes an entire MP3 stream as a single operation.
 
-  **Call shape:**
+  **Call shape [`drmp3_open_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1865):**
 
   ```lm2
-  audio\dr_mp3\drmp3_open_and_read_pcm_frames_f32(onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; pUserData := input_pUserData; pConfig := input_pConfig; pTotalFrameCount := input_pTotalFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_mp3\drmp3_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_onTell input_pUserData input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1684,10 +1716,10 @@ Test execution status: `NOT_RUN`.
 
 - [`audio\drmp3_open_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1843)
 
-  **Call shape:**
+  **Call shape [`drmp3_open_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1843):**
 
   ```lm2
-  audio\dr_mp3\drmp3_open_and_read_pcm_frames_s16(onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; pUserData := input_pUserData; pConfig := input_pConfig; pTotalFrameCount := input_pTotalFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_mp3\drmp3_open_and_read_pcm_frames_s16(input_onRead input_onSeek input_onTell input_pUserData input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1698,10 +1730,10 @@ Test execution status: `NOT_RUN`.
 
 - [`audio\drmp3_open_file_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1896)
 
-  **Call shape:**
+  **Call shape [`drmp3_open_file_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1896):**
 
   ```lm2
-  audio\dr_mp3\drmp3_open_file_and_read_pcm_frames_f32(filePath := input_filePath; pConfig := input_pConfig; pTotalFrameCount := input_pTotalFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_mp3\drmp3_open_file_and_read_pcm_frames_f32(input_filePath input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1712,10 +1744,10 @@ Test execution status: `NOT_RUN`.
 
 - [`audio\drmp3_open_file_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1881)
 
-  **Call shape:**
+  **Call shape [`drmp3_open_file_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1881):**
 
   ```lm2
-  audio\dr_mp3\drmp3_open_file_and_read_pcm_frames_s16(filePath := input_filePath; pConfig := input_pConfig; pTotalFrameCount := input_pTotalFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_mp3\drmp3_open_file_and_read_pcm_frames_s16(input_filePath input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1726,10 +1758,10 @@ Test execution status: `NOT_RUN`.
 
 - [`audio\drmp3_open_memory_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1945)
 
-  **Call shape:**
+  **Call shape [`drmp3_open_memory_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1945):**
 
   ```lm2
-  audio\dr_mp3\drmp3_open_memory_and_read_pcm_frames_f32(pData := input_pData; dataSize := input_dataSize; pConfig := input_pConfig; pTotalFrameCount := input_pTotalFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_mp3\drmp3_open_memory_and_read_pcm_frames_f32(input_pData input_dataSize input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1740,10 +1772,10 @@ Test execution status: `NOT_RUN`.
 
 - [`audio\drmp3_open_memory_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1928)
 
-  **Call shape:**
+  **Call shape [`drmp3_open_memory_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1928):**
 
   ```lm2
-  audio\dr_mp3\drmp3_open_memory_and_read_pcm_frames_s16(pData := input_pData; dataSize := input_dataSize; pConfig := input_pConfig; pTotalFrameCount := input_pTotalFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_mp3\drmp3_open_memory_and_read_pcm_frames_s16(input_pData input_dataSize input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1756,10 +1788,10 @@ Test execution status: `NOT_RUN`.
 
   Reads PCM frames as interleaved 32-bit IEEE floating point PCM.
 
-  **Call shape:**
+  **Call shape [`drmp3_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2038):**
 
   ```lm2
-  audio\dr_mp3\drmp3_read_pcm_frames_f32(pMP3 := input_pMP3; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+  audio\dr_mp3\drmp3_read_pcm_frames_f32(input_pMP3 input_framesToRead input_pBufferOut)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1772,10 +1804,10 @@ Test execution status: `NOT_RUN`.
 
   Reads PCM frames as interleaved signed 16-bit integer PCM.
 
-  **Call shape:**
+  **Call shape [`drmp3_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2023):**
 
   ```lm2
-  audio\dr_mp3\drmp3_read_pcm_frames_s16(pMP3 := input_pMP3; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+  audio\dr_mp3\drmp3_read_pcm_frames_s16(input_pMP3 input_framesToRead input_pBufferOut)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1788,10 +1820,10 @@ Test execution status: `NOT_RUN`.
 
   Seeks to a specific frame.
 
-  **Call shape:**
+  **Call shape [`drmp3_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L2008):**
 
   ```lm2
-  audio\dr_mp3\drmp3_seek_to_pcm_frame(pMP3 := input_pMP3; frameIndex := input_frameIndex)
+  audio\dr_mp3\drmp3_seek_to_pcm_frame(input_pMP3 input_frameIndex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1804,10 +1836,10 @@ Test execution status: `NOT_RUN`.
 
   Uninitializes an MP3 decoder.
 
-  **Call shape:**
+  **Call shape [`drmp3_uninit`](../../docs/core_catalog/bindings/audio.lm2#L2241):**
 
   ```lm2
-  audio\dr_mp3\drmp3_uninit(pMP3 := input_pMP3)
+  audio\dr_mp3\drmp3_uninit(input_pMP3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1820,10 +1852,10 @@ Test execution status: `NOT_RUN`.
 
   End Inline
 
-  **Call shape:**
+  **Call shape [`drmp3_version`](../../docs/core_catalog/bindings/audio.lm2#L2255):**
 
   ```lm2
-  audio\dr_mp3\drmp3_version(pMajor := input_pMajor; pMinor := input_pMinor; pRevision := input_pRevision)
+  audio\dr_mp3\drmp3_version(input_pMajor input_pMinor input_pRevision)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1834,7 +1866,7 @@ Test execution status: `NOT_RUN`.
 
 - [`audio\drmp3_version_string`](../../docs/core_catalog/bindings/audio.lm2#L2212)
 
-  **Call shape:**
+  **Call shape [`drmp3_version_string`](../../docs/core_catalog/bindings/audio.lm2#L2212):**
 
   ```lm2
   audio\dr_mp3\drmp3_version_string()
@@ -1850,10 +1882,10 @@ Test execution status: `NOT_RUN`.
 
   Reads a frame from a low level decoder.
 
-  **Call shape:**
+  **Call shape [`drmp3dec_decode_frame`](../../docs/core_catalog/bindings/audio.lm2#L2190):**
 
   ```lm2
-  audio\dr_mp3\drmp3dec_decode_frame(dec := input_dec; mp3 := input_mp3; mp3_bytes := input_mp3_bytes; pcm := input_pcm; info := input_info)
+  audio\dr_mp3\drmp3dec_decode_frame(input_dec input_mp3 input_mp3_bytes input_pcm input_info)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1866,10 +1898,10 @@ Test execution status: `NOT_RUN`.
 
   Helper for converting between f32 and s16.
 
-  **Call shape:**
+  **Call shape [`drmp3dec_f32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L1910):**
 
   ```lm2
-  audio\dr_mp3\drmp3dec_f32_to_s16(in := input_in; out := input_out; num_samples := input_num_samples)
+  audio\dr_mp3\drmp3dec_f32_to_s16(input_in input_out input_num_samples)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1882,10 +1914,10 @@ Test execution status: `NOT_RUN`.
 
   Initializes a low level decoder.
 
-  **Call shape:**
+  **Call shape [`drmp3dec_init`](../../docs/core_catalog/bindings/audio.lm2#L2265):**
 
   ```lm2
-  audio\dr_mp3\drmp3dec_init(dec := input_dec)
+  audio\dr_mp3\drmp3dec_init(input_dec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1900,10 +1932,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** number of PCM samples per channel, or 0 on error/EOF
 
-  **Call shape:**
+  **Call shape [`mp3dec_decode_frame`](../../docs/core_catalog/bindings/audio.lm2#L50149):**
 
   ```lm2
-  audio\minimp3\mp3dec_decode_frame(dec := input_dec; mp3 := input_mp3; mp3_bytes := input_mp3_bytes; pcm := input_pcm; info := input_info)
+  audio\minimp3\mp3dec_decode_frame(input_dec input_mp3 input_mp3_bytes input_pcm input_info)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1916,10 +1948,10 @@ Test execution status: `NOT_RUN`.
 
   stdio versions of file detect, load, iterate and stream
 
-  **Call shape:**
+  **Call shape [`mp3dec_detect`](../../docs/core_catalog/bindings/audio.lm2#L49875):**
 
   ```lm2
-  audio\minimp3\mp3dec_detect(file_name := input_file_name)
+  audio\minimp3\mp3dec_detect(input_file_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1932,10 +1964,10 @@ Test execution status: `NOT_RUN`.
 
   detect mp3/mpa format
 
-  **Call shape:**
+  **Call shape [`mp3dec_detect_buf`](../../docs/core_catalog/bindings/audio.lm2#L49925):**
 
   ```lm2
-  audio\minimp3\mp3dec_detect_buf(buf := input_buf; buf_size := input_buf_size)
+  audio\minimp3\mp3dec_detect_buf(input_buf input_buf_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1946,10 +1978,10 @@ Test execution status: `NOT_RUN`.
 
 - [`audio\mp3dec_detect_cb`](../../docs/core_catalog/bindings/audio.lm2#L50071)
 
-  **Call shape:**
+  **Call shape [`mp3dec_detect_cb`](../../docs/core_catalog/bindings/audio.lm2#L50071):**
 
   ```lm2
-  audio\minimp3\mp3dec_detect_cb(io := input_io; buf := input_buf; buf_size := input_buf_size)
+  audio\minimp3\mp3dec_detect_cb(input_io input_buf input_buf_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1960,10 +1992,10 @@ Test execution status: `NOT_RUN`.
 
 - [`audio\mp3dec_detect_w`](../../docs/core_catalog/bindings/audio.lm2#L49885)
 
-  **Call shape:**
+  **Call shape [`mp3dec_detect_w`](../../docs/core_catalog/bindings/audio.lm2#L49885):**
 
   ```lm2
-  audio\minimp3\mp3dec_detect_w(file_name := input_file_name)
+  audio\minimp3\mp3dec_detect_w(input_file_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1974,10 +2006,10 @@ Test execution status: `NOT_RUN`.
 
 - [`audio\mp3dec_ex_close`](../../docs/core_catalog/bindings/audio.lm2#L50198)
 
-  **Call shape:**
+  **Call shape [`mp3dec_ex_close`](../../docs/core_catalog/bindings/audio.lm2#L50198):**
 
   ```lm2
-  audio\minimp3\mp3dec_ex_close(dec := input_dec)
+  audio\minimp3\mp3dec_ex_close(input_dec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1988,10 +2020,10 @@ Test execution status: `NOT_RUN`.
 
 - [`audio\mp3dec_ex_open`](../../docs/core_catalog/bindings/audio.lm2#L49970)
 
-  **Call shape:**
+  **Call shape [`mp3dec_ex_open`](../../docs/core_catalog/bindings/audio.lm2#L49970):**
 
   ```lm2
-  audio\minimp3\mp3dec_ex_open(dec := input_dec; file_name := input_file_name; flags := input_flags)
+  audio\minimp3\mp3dec_ex_open(input_dec input_file_name input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2004,10 +2036,10 @@ Test execution status: `NOT_RUN`.
 
   streaming decoder with seeking capability
 
-  **Call shape:**
+  **Call shape [`mp3dec_ex_open_buf`](../../docs/core_catalog/bindings/audio.lm2#L49987):**
 
   ```lm2
-  audio\minimp3\mp3dec_ex_open_buf(dec := input_dec; buf := input_buf; buf_size := input_buf_size; flags := input_flags)
+  audio\minimp3\mp3dec_ex_open_buf(input_dec input_buf input_buf_size input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2018,10 +2050,10 @@ Test execution status: `NOT_RUN`.
 
 - [`audio\mp3dec_ex_open_cb`](../../docs/core_catalog/bindings/audio.lm2#L50041)
 
-  **Call shape:**
+  **Call shape [`mp3dec_ex_open_cb`](../../docs/core_catalog/bindings/audio.lm2#L50041):**
 
   ```lm2
-  audio\minimp3\mp3dec_ex_open_cb(dec := input_dec; io := input_io; flags := input_flags)
+  audio\minimp3\mp3dec_ex_open_cb(input_dec input_io input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2032,10 +2064,10 @@ Test execution status: `NOT_RUN`.
 
 - [`audio\mp3dec_ex_open_w`](../../docs/core_catalog/bindings/audio.lm2#L50001)
 
-  **Call shape:**
+  **Call shape [`mp3dec_ex_open_w`](../../docs/core_catalog/bindings/audio.lm2#L50001):**
 
   ```lm2
-  audio\minimp3\mp3dec_ex_open_w(dec := input_dec; file_name := input_file_name; flags := input_flags)
+  audio\minimp3\mp3dec_ex_open_w(input_dec input_file_name input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2046,10 +2078,10 @@ Test execution status: `NOT_RUN`.
 
 - [`audio\mp3dec_ex_read`](../../docs/core_catalog/bindings/audio.lm2#L50027)
 
-  **Call shape:**
+  **Call shape [`mp3dec_ex_read`](../../docs/core_catalog/bindings/audio.lm2#L50027):**
 
   ```lm2
-  audio\minimp3\mp3dec_ex_read(dec := input_dec; buf := input_buf; samples := input_samples)
+  audio\minimp3\mp3dec_ex_read(input_dec input_buf input_samples)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2060,10 +2092,10 @@ Test execution status: `NOT_RUN`.
 
 - [`audio\mp3dec_ex_read_frame`](../../docs/core_catalog/bindings/audio.lm2#L50057)
 
-  **Call shape:**
+  **Call shape [`mp3dec_ex_read_frame`](../../docs/core_catalog/bindings/audio.lm2#L50057):**
 
   ```lm2
-  audio\minimp3\mp3dec_ex_read_frame(dec := input_dec; buf := input_buf; frame_info := input_frame_info; max_samples := input_max_samples)
+  audio\minimp3\mp3dec_ex_read_frame(input_dec input_buf input_frame_info input_max_samples)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2074,10 +2106,10 @@ Test execution status: `NOT_RUN`.
 
 - [`audio\mp3dec_ex_seek`](../../docs/core_catalog/bindings/audio.lm2#L50013)
 
-  **Call shape:**
+  **Call shape [`mp3dec_ex_seek`](../../docs/core_catalog/bindings/audio.lm2#L50013):**
 
   ```lm2
-  audio\minimp3\mp3dec_ex_seek(dec := input_dec; position := input_position)
+  audio\minimp3\mp3dec_ex_seek(input_dec input_position)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2088,10 +2120,10 @@ Test execution status: `NOT_RUN`.
 
 - [`audio\mp3dec_f32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L49912)
 
-  **Call shape:**
+  **Call shape [`mp3dec_f32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L49912):**
 
   ```lm2
-  audio\minimp3\mp3dec_f32_to_s16(in := input_in; out := input_out; num_samples := input_num_samples)
+  audio\minimp3\mp3dec_f32_to_s16(input_in input_out input_num_samples)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2102,10 +2134,10 @@ Test execution status: `NOT_RUN`.
 
 - [`audio\mp3dec_init`](../../docs/core_catalog/bindings/audio.lm2#L50207)
 
-  **Call shape:**
+  **Call shape [`mp3dec_init`](../../docs/core_catalog/bindings/audio.lm2#L50207):**
 
   ```lm2
-  audio\minimp3\mp3dec_init(dec := input_dec)
+  audio\minimp3\mp3dec_init(input_dec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2116,10 +2148,10 @@ Test execution status: `NOT_RUN`.
 
 - [`audio\mp3dec_iterate`](../../docs/core_catalog/bindings/audio.lm2#L49899)
 
-  **Call shape:**
+  **Call shape [`mp3dec_iterate`](../../docs/core_catalog/bindings/audio.lm2#L49899):**
 
   ```lm2
-  audio\minimp3\mp3dec_iterate(file_name := input_file_name; callback := input_callback; user_data := input_user_data)
+  audio\minimp3\mp3dec_iterate(input_file_name input_callback input_user_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2132,10 +2164,10 @@ Test execution status: `NOT_RUN`.
 
   iterate through frames
 
-  **Call shape:**
+  **Call shape [`mp3dec_iterate_buf`](../../docs/core_catalog/bindings/audio.lm2#L49942):**
 
   ```lm2
-  audio\minimp3\mp3dec_iterate_buf(buf := input_buf; buf_size := input_buf_size; callback := input_callback; user_data := input_user_data)
+  audio\minimp3\mp3dec_iterate_buf(input_buf input_buf_size input_callback input_user_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2146,10 +2178,10 @@ Test execution status: `NOT_RUN`.
 
 - [`audio\mp3dec_iterate_cb`](../../docs/core_catalog/bindings/audio.lm2#L50089)
 
-  **Call shape:**
+  **Call shape [`mp3dec_iterate_cb`](../../docs/core_catalog/bindings/audio.lm2#L50089):**
 
   ```lm2
-  audio\minimp3\mp3dec_iterate_cb(io := input_io; buf := input_buf; buf_size := input_buf_size; callback := input_callback; user_data := input_user_data)
+  audio\minimp3\mp3dec_iterate_cb(input_io input_buf input_buf_size input_callback input_user_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2160,10 +2192,10 @@ Test execution status: `NOT_RUN`.
 
 - [`audio\mp3dec_iterate_w`](../../docs/core_catalog/bindings/audio.lm2#L49956)
 
-  **Call shape:**
+  **Call shape [`mp3dec_iterate_w`](../../docs/core_catalog/bindings/audio.lm2#L49956):**
 
   ```lm2
-  audio\minimp3\mp3dec_iterate_w(file_name := input_file_name; callback := input_callback; user_data := input_user_data)
+  audio\minimp3\mp3dec_iterate_w(input_file_name input_callback input_user_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2174,10 +2206,10 @@ Test execution status: `NOT_RUN`.
 
 - [`audio\mp3dec_load`](../../docs/core_catalog/bindings/audio.lm2#L50107)
 
-  **Call shape:**
+  **Call shape [`mp3dec_load`](../../docs/core_catalog/bindings/audio.lm2#L50107):**
 
   ```lm2
-  audio\minimp3\mp3dec_load(dec := input_dec; file_name := input_file_name; info := input_info; progress_cb := input_progress_cb; user_data := input_user_data)
+  audio\minimp3\mp3dec_load(input_dec input_file_name input_info input_progress_cb input_user_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2190,10 +2222,10 @@ Test execution status: `NOT_RUN`.
 
   decode whole buffer block
 
-  **Call shape:**
+  **Call shape [`mp3dec_load_buf`](../../docs/core_catalog/bindings/audio.lm2#L50128):**
 
   ```lm2
-  audio\minimp3\mp3dec_load_buf(dec := input_dec; buf := input_buf; buf_size := input_buf_size; info := input_info; progress_cb := input_progress_cb; user_data := input_user_data)
+  audio\minimp3\mp3dec_load_buf(input_dec input_buf input_buf_size input_info input_progress_cb input_user_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2204,10 +2236,10 @@ Test execution status: `NOT_RUN`.
 
 - [`audio\mp3dec_load_cb`](../../docs/core_catalog/bindings/audio.lm2#L50189)
 
-  **Call shape:**
+  **Call shape [`mp3dec_load_cb`](../../docs/core_catalog/bindings/audio.lm2#L50189):**
 
   ```lm2
-  audio\minimp3\mp3dec_load_cb(dec := input_dec; io := input_io; buf := input_buf; buf_size := input_buf_size; info := input_info; progress_cb := input_progress_cb; user_data := input_user_data)
+  audio\minimp3\mp3dec_load_cb(input_dec input_io input_buf input_buf_size input_info input_progress_cb input_user_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2218,10 +2250,10 @@ Test execution status: `NOT_RUN`.
 
 - [`audio\mp3dec_load_w`](../../docs/core_catalog/bindings/audio.lm2#L50167)
 
-  **Call shape:**
+  **Call shape [`mp3dec_load_w`](../../docs/core_catalog/bindings/audio.lm2#L50167):**
 
   ```lm2
-  audio\minimp3\mp3dec_load_w(dec := input_dec; file_name := input_file_name; info := input_info; progress_cb := input_progress_cb; user_data := input_user_data)
+  audio\minimp3\mp3dec_load_w(input_dec input_file_name input_info input_progress_cb input_user_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2247,7 +2279,7 @@ Examples:
         @c.drmp3dec_frame_info: info
         return: int
         run:
-            return: audio\drmp3dec_decode_frame(dec := dec; mp3 := mp3; mp3_bytes := mp3_bytes; pcm := pcm; info := info)
+            return: audio\drmp3dec_decode_frame(dec mp3 mp3_bytes pcm info)
 ```
 
 Native inputs of this example:
@@ -2286,7 +2318,7 @@ Examples:
         size_t: buf_size
         return: int
         run:
-            return: audio\mp3dec_detect_buf(buf := buf; buf_size := buf_size)
+            return: audio\mp3dec_detect_buf(buf buf_size)
 ```
 
 Native inputs of this example:
@@ -2313,10 +2345,10 @@ Test execution status: `NOT_RUN`.
 
 - [`audio\ma_audio_buffer_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41974)
 
-  **Call shape:**
+  **Call shape [`ma_audio_buffer_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41974):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_read_pcm_frames(pAudioBuffer := input_pAudioBuffer; pFramesOut := input_pFramesOut; frameCount := input_frameCount; loop := input_loop)
+  audio\miniaudio\ma_audio_buffer_read_pcm_frames(input_pAudioBuffer input_pFramesOut input_frameCount input_loop)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2327,10 +2359,10 @@ Test execution status: `NOT_RUN`.
 
 - [`audio\ma_audio_buffer_ref_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L42028)
 
-  **Call shape:**
+  **Call shape [`ma_audio_buffer_ref_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L42028):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_ref_read_pcm_frames(pAudioBufferRef := input_pAudioBufferRef; pFramesOut := input_pFramesOut; frameCount := input_frameCount; loop := input_loop)
+  audio\miniaudio\ma_audio_buffer_ref_read_pcm_frames(input_pAudioBufferRef input_pFramesOut input_frameCount input_loop)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2351,10 +2383,10 @@ Test execution status: `NOT_RUN`.
 
   Must support pFramesOut = NULL in which case a forward seek should be performed.
 
-  **Call shape:**
+  **Call shape [`ma_data_source_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L42510):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_read_pcm_frames(pDataSource := input_pDataSource; pFramesOut := input_pFramesOut; frameCount := input_frameCount; pFramesRead := input_pFramesRead)
+  audio\miniaudio\ma_data_source_read_pcm_frames(input_pDataSource input_pFramesOut input_frameCount input_pFramesRead)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2374,10 +2406,10 @@ Test execution status: `NOT_RUN`.
 
 - [`audio\ma_resource_manager_data_buffer_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45285)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_data_buffer_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45285):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_buffer_read_pcm_frames(pDataBuffer := input_pDataBuffer; pFramesOut := input_pFramesOut; frameCount := input_frameCount; pFramesRead := input_pFramesRead)
+  audio\miniaudio\ma_resource_manager_data_buffer_read_pcm_frames(input_pDataBuffer input_pFramesOut input_frameCount input_pFramesRead)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2388,10 +2420,10 @@ Test execution status: `NOT_RUN`.
 
 - [`audio\ma_resource_manager_data_source_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45379)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_data_source_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45379):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_source_read_pcm_frames(pDataSource := input_pDataSource; pFramesOut := input_pFramesOut; frameCount := input_frameCount; pFramesRead := input_pFramesRead)
+  audio\miniaudio\ma_resource_manager_data_source_read_pcm_frames(input_pDataSource input_pFramesOut input_frameCount input_pFramesRead)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2402,10 +2434,10 @@ Test execution status: `NOT_RUN`.
 
 - [`audio\ma_resource_manager_data_stream_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45473)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_data_stream_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45473):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_stream_read_pcm_frames(pDataStream := input_pDataStream; pFramesOut := input_pFramesOut; frameCount := input_frameCount; pFramesRead := input_pFramesRead)
+  audio\miniaudio\ma_resource_manager_data_stream_read_pcm_frames(input_pDataStream input_pFramesOut input_frameCount input_pFramesRead)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2418,10 +2450,10 @@ Test execution status: `NOT_RUN`.
 
   Does not copy. Increments the reference count if already exists and returns MA_SUCCESS.
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_register_decoded_data`](../../docs/core_catalog/bindings/audio.lm2#L44994):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_register_decoded_data(pResourceManager := input_pResourceManager; pName := input_pName; pData := input_pData; frameCount := input_frameCount; format := input_format; channels := input_channels; sampleRate := input_sampleRate)
+  audio\miniaudio\ma_resource_manager_register_decoded_data(input_pResourceManager input_pName input_pData input_frameCount input_format input_channels input_sampleRate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2432,10 +2464,10 @@ Test execution status: `NOT_RUN`.
 
 - [`audio\ma_resource_manager_register_decoded_data_w`](../../docs/core_catalog/bindings/audio.lm2#L45138)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_register_decoded_data_w`](../../docs/core_catalog/bindings/audio.lm2#L45138):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_register_decoded_data_w(pResourceManager := input_pResourceManager; pName := input_pName; pData := input_pData; frameCount := input_frameCount; format := input_format; channels := input_channels; sampleRate := input_sampleRate)
+  audio\miniaudio\ma_resource_manager_register_decoded_data_w(input_pResourceManager input_pName input_pData input_frameCount input_format input_channels input_sampleRate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

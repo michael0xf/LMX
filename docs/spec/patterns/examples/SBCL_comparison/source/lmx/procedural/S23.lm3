@@ -16,7 +16,7 @@ Memo:
             i += 1
         int: square value * value
         state\calls += 1
-        sys\resize(state\cache; i + 1)
+        sys\resize(state\cache, i + 1)
         state\cache[i] := (value; square)
         return: square
 
@@ -27,9 +27,9 @@ Example:
         throws: copy(@sys\resize\throws) copy(@Memo\get\throws)
         @: state ([]@: cache []; int: calls 0)
         []int: result []
-        sys\resize(result; length(items))
+        sys\resize(result, length(items))
         int: i 0
         while: i < length(items)
-            result[i] := Memo\get(state; items[i])
+            result[i] := Memo\get(state, items[i])
             i += 1
         return: (result; state\calls)

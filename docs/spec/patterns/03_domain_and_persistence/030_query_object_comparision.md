@@ -22,7 +22,7 @@ RangeQuery:
         throws: Range
         if: minimum > maximum
             throw: Range()
-        return: db\query("SELECT id,cents FROM account WHERE cents BETWEEN ? AND ?"; minimum; maximum)
+        return: db\query("SELECT id,cents FROM account WHERE cents BETWEEN ? AND ?" minimum maximum)
 ```
 
 Поля query обычные данные; execute выполняет их интерпретацию. db.query(sql,min,max) — явный адаптер, результат — массив строк.
@@ -75,7 +75,7 @@ public sealed record RangeQuery(int Minimum,int Maximum) {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 178 | 10 |
+| LMX | 176 | 10 |
 | Python | 254 | 8 |
 | C# | 294 | 8 |
 

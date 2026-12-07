@@ -50,10 +50,10 @@
 
   В callback завершения (обычно из ic_complete_word()) используйте эту function, чтобы добавить завершение. (string завершения копируется по изоклине, ее не нужно сохранять или выделять).
 
-  **Форма вызова:**
+  **Форма вызова [`ic_add_completion`](../../docs/core_catalog/bindings/ui.lm2#L10415):**
 
   ```lm2
-  ui\terminal\isocline\ic_add_completion(cenv := input_cenv; completion := input_completion)
+  ui\terminal\isocline\ic_add_completion(input_cenv input_completion)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -66,10 +66,10 @@
 
   В callback завершения (обычно из ic_complete_word()) используйте эту function, чтобы добавить завершение. `display` используется для отображения завершения в меню завершения, а `help` отображается, например, для подсказок. По умолчанию оба могут быть `NULL`. (все копируются по изоклине и их не нужно сохранять или выделять).
 
-  **Форма вызова:**
+  **Форма вызова [`ic_add_completion_ex`](../../docs/core_catalog/bindings/ui.lm2#L10350):**
 
   ```lm2
-  ui\terminal\isocline\ic_add_completion_ex(cenv := input_cenv; completion := input_completion; display := input_display; help := input_help)
+  ui\terminal\isocline\ic_add_completion_ex(input_cenv input_completion input_display input_help)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -82,10 +82,10 @@
 
   Примитивное завершение, не может использоваться с большинством трансформаторов (таких как `ic_complete_word` и `ic_complete_qword`). По завершении `delete_before` _bytes_  удаляется перед позицией курсора, `delete_after` _bytes_  удаляется после курсора и, наконец, `completion` вставляется. `display` используется для отображения завершения в меню завершения, а `help` отображается с подсказкой. И `display`, и `help` могут быть NULL. (все копируются по изоклине и их не нужно сохранять или выделять).
 
-  **Форма вызова:**
+  **Форма вызова [`ic_add_completion_prim`](../../docs/core_catalog/bindings/ui.lm2#L10291):**
 
   ```lm2
-  ui\terminal\isocline\ic_add_completion_prim(cenv := input_cenv; completion := input_completion; display := input_display; help := input_help; delete_before := input_delete_before; delete_after := input_delete_after)
+  ui\terminal\isocline\ic_add_completion_prim(input_cenv input_completion input_display input_help input_delete_before input_delete_after)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -98,10 +98,10 @@
 
   В callback завершения (обычно из ic_complete_word()) используйте эту function для добавления дополнений. array `completions` должен завершаться элементом NULL, и все элементы добавляются как дополнения, если они начинаются с `prefix`.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_add_completions`](../../docs/core_catalog/bindings/ui.lm2#L10308):**
 
   ```lm2
-  ui\terminal\isocline\ic_add_completions(cenv := input_cenv; prefix := input_prefix; completions := input_completions)
+  ui\terminal\isocline\ic_add_completions(input_cenv input_prefix input_completions)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -114,10 +114,10 @@
 
   Заполните имя файла. Заполните имя файла, указав список корневых каталогов, разделенных точкой с запятой, `roots` и список возможных расширений, разделенных точкой с запятой (исключая каталоги). Если `roots` — NULL, текущий каталог является корневым ("."). Если `extensions` — это NULL, любое расширение будет соответствовать. Каждый корневой каталог должен заканчиваться разделителем каталогов _not_. Если каталог завершен, в конец добавляется `dir_separator`, если это не `0`. Обычно `dir_separator` — это `/`, но в системах Windows его можно установить на `\\`. Например: ``` /ho --> /home/ /home/.ba --> /home/.bashrc ``` (здесь уже используется ic_complete_quoted_word(), поэтому не вызывайте его из обработчика слов).
 
-  **Форма вызова:**
+  **Форма вызова [`ic_complete_filename`](../../docs/core_catalog/bindings/ui.lm2#L10401):**
 
   ```lm2
-  ui\terminal\isocline\ic_complete_filename(cenv := input_cenv; prefix := input_prefix; dir_separator := input_dir_separator; roots := input_roots; extensions := input_extensions)
+  ui\terminal\isocline\ic_complete_filename(input_cenv input_prefix input_dir_separator input_roots input_extensions)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -130,10 +130,10 @@
 
   Заполните указанный _word_. Вызывает предоставленную пользователем function `fun` для завершения с учетом кавычек и escape-символов. Эту function должны использовать почти все средства завершения, предоставленные пользователем. `prefix`, передаваемый в `fun`, модифицируется так, чтобы его не заключали в кавычки и не экранировали, а любые результаты из `ic_add_completion` автоматически заключаются в кавычки и снова экранируются. Например, завершая `hello world`, `fun` всегда просто завершает `hel` или `hello w` до `hello world`, но в зависимости от ввода пользователя он будет завершен как: ``` hel --> hello\ world hello\ w --> hello\ world hello w --> # no completion, the word is just 'w'> "hel --> "hello world" "hello w --> "hello world" ``` с соответствующими кавычками и escape-символами. Если `is_word_char` — NULL, используется `&ic_char_is_nonseparator` по умолчанию.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_complete_qword`](../../docs/core_catalog/bindings/ui.lm2#L10368):**
 
   ```lm2
-  ui\terminal\isocline\ic_complete_qword(cenv := input_cenv; prefix := input_prefix; fun := input_fun; is_word_char := input_is_word_char)
+  ui\terminal\isocline\ic_complete_qword(input_cenv input_prefix input_fun input_is_word_char)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -146,10 +146,10 @@
 
   Заполните _word_. Вызывает предоставленную пользователем function `fun` для завершения с учетом кавычек и escape-символов. Эту function должны использовать почти все средства завершения, предоставленные пользователем. `is_word_char` — это набор символов, которые являются частью "word". Используйте NULL по умолчанию (`&ic_char_is_nonseparator`). `escape_char` — это escape-символ, обычно `\`, но используйте 0, чтобы не было escape-символов. `quote_chars` определяет котировки, используйте NULL для котировок `"\'\""` по умолчанию.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_complete_qword_ex`](../../docs/core_catalog/bindings/ui.lm2#L10331):**
 
   ```lm2
-  ui\terminal\isocline\ic_complete_qword_ex(cenv := input_cenv; prefix := input_prefix; fun := input_fun; is_word_char := input_is_word_char; escape_char := input_escape_char; quote_chars := input_quote_chars)
+  ui\terminal\isocline\ic_complete_qword_ex(input_cenv input_prefix input_fun input_is_word_char input_escape_char input_quote_chars)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -162,10 +162,10 @@
 
   Заполните _word_ (т. е. _token_). Вызывает предоставленную пользователем function `fun` для завершения на текущем _word_. Эту function должны использовать почти все средства завершения, предоставленные пользователем. Если `is_word_char` — NULL, используется значение по умолчанию `&ic_char_is_nonseparator`. `prefix`, переданный в `fun`, модифицируется так, чтобы содержать только текущее слово, а любые результаты из `ic_add_completion` автоматически корректируются для замены этой части. Например, при вводе "hello w" пользователь `fun` получает только `w` и может просто завершить "world", в результате чего получится "hello world" без необходимости учитывать `delete_before` и т. д.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_complete_word`](../../docs/core_catalog/bindings/ui.lm2#L10380):**
 
   ```lm2
-  ui\terminal\isocline\ic_complete_word(cenv := input_cenv; prefix := input_prefix; fun := input_fun; is_word_char := input_is_word_char)
+  ui\terminal\isocline\ic_complete_word(input_cenv input_prefix input_fun input_is_word_char)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -178,10 +178,10 @@
 
   Получите argument завершения, переданный в `ic_set_completer`.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_completion_arg`](../../docs/core_catalog/bindings/ui.lm2#L10012):**
 
   ```lm2
-  ui\terminal\isocline\ic_completion_arg(cenv := input_cenv)
+  ui\terminal\isocline\ic_completion_arg(input_cenv)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -192,7 +192,7 @@
 
 - [`ui\terminal\ic_completion_input`](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_2ba5b3b835203e44)
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `ic_completion_input`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [isocline.h:415](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L415)
 
@@ -202,10 +202,10 @@
 
   Добавить запись в историю
 
-  **Форма вызова:**
+  **Форма вызова [`ic_history_add`](../../docs/core_catalog/bindings/ui.lm2#L9874):**
 
   ```lm2
-  ui\terminal\isocline\ic_history_add(entry := input_entry)
+  ui\terminal\isocline\ic_history_add(input_entry)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -218,7 +218,7 @@
 
   Очистите историю.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_history_clear`](../../docs/core_catalog/bindings/ui.lm2#L10503):**
 
   ```lm2
   ui\terminal\isocline\ic_history_clear()
@@ -234,7 +234,7 @@
 
   Удалить последнюю запись в истории. Последний возвращенный ввод из ic_readline() автоматически добавляется в историю; эта function удаляет его.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_history_remove_last`](../../docs/core_catalog/bindings/ui.lm2#L10510):**
 
   ```lm2
   ui\terminal\isocline\ic_history_remove_last()
@@ -250,10 +250,10 @@
 
   Удобство: совпадают ли какие-либо из указанных token? Гарантирует отсутствие совпадения префиксов или суффиксов и возвращает длину совпадения (в byte). Например. `ic_match_any_token("function",0,&ic_char_is_letter,{"fun","func",NULL})` возвращает 0. а `ic_match_any_token("func x",0,&ic_char_is_letter,{"fun","func",NULL})` возвращает 4.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_match_any_token`](../../docs/core_catalog/bindings/ui.lm2#L10215):**
 
   ```lm2
-  ui\terminal\isocline\ic_match_any_token(s := input_s; pos := input_pos; is_token_char := input_is_token_char; tokens := input_tokens)
+  ui\terminal\isocline\ic_match_any_token(input_s input_pos input_is_token_char input_tokens)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -272,10 +272,10 @@
   Если стандартный ввод (`stdin`) не имеет возможности редактирования (например, тупой терминал (например, `TERM`=`dumb`), , работающий в отладочной программе, канале или перенаправленном файле и т. д.), ввод считывается непосредственно из input stream до следующей строки без возможности редактирования.
   См. также `ic_set_prompt_marker`(), `ic_style_def`().
 
-  **Форма вызова:**
+  **Форма вызова [`ic_readline`](../../docs/core_catalog/bindings/ui.lm2#L9909):**
 
   ```lm2
-  ui\terminal\isocline\ic_readline(prompt_text := input_prompt_text)
+  ui\terminal\isocline\ic_readline(input_prompt_text)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -288,10 +288,10 @@
 
   ------------------------------------------------------------ Линия чтения с временным заполнителем и маркером -------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`ic_readline_ex`](../../docs/core_catalog/bindings/ui.lm2#L10254):**
 
   ```lm2
-  ui\terminal\isocline\ic_readline_ex(prompt_text := input_prompt_text; completer := input_completer; completer_arg := input_completer_arg; highlighter := input_highlighter; highlighter_arg := input_highlighter_arg)
+  ui\terminal\isocline\ic_readline_ex(input_prompt_text input_completer input_completer_arg input_highlighter input_highlighter_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -314,10 +314,10 @@
 
   Отключить или включить дублирование записей в истории (по умолчанию отключено). Возвращает предыдущую настройку.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_enable_history_duplicates`](../../docs/core_catalog/bindings/ui.lm2#L9801):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_history_duplicates(enable := input_enable)
+  ui\terminal\isocline\ic_enable_history_duplicates(input_enable)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -330,10 +330,10 @@
 
   Установите задержку в миллисекундах перед отображением подсказки. Может быть нулевым. (500 мс по умолчанию).
 
-  **Форма вызова:**
+  **Форма вызова [`ic_set_hint_delay`](../../docs/core_catalog/bindings/ui.lm2#L10023):**
 
   ```lm2
-  ui\terminal\isocline\ic_set_hint_delay(delay_ms := input_delay_ms)
+  ui\terminal\isocline\ic_set_hint_delay(input_delay_ms)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -344,10 +344,10 @@
 
 - [`ui\terminal\ic_set_history`](../../docs/core_catalog/bindings/ui.lm2#L10072)
 
-  **Форма вызова:**
+  **Форма вызова [`ic_set_history`](../../docs/core_catalog/bindings/ui.lm2#L10072):**
 
   ```lm2
-  ui\terminal\isocline\ic_set_history(fname := input_fname; max_entries := input_max_entries)
+  ui\terminal\isocline\ic_set_history(input_fname input_max_entries)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -375,10 +375,10 @@
 
   Отключите или включите цветной вывод (включено по умолчанию). Возвращает предыдущую настройку.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_enable_color`](../../docs/core_catalog/bindings/ui.lm2#L9775):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_color(enable := input_enable)
+  ui\terminal\isocline\ic_enable_color(input_enable)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -391,10 +391,10 @@
 
   Аналогично vterm_state_set_default_colors(), но также сбрасывает цвета в экранном buffer(ах).
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_screen_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L11117):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_set_default_colors(screen := input_screen; default_fg := input_default_fg; default_bg := input_default_bg)
+  ui\terminal\libvterm\vterm_screen_set_default_colors(input_screen input_default_fg input_default_bg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -405,10 +405,10 @@
 
 - [`ui\terminal\vterm_state_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L11205)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_state_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L11205):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_set_default_colors(state := input_state; default_fg := input_default_fg; default_bg := input_default_bg)
+  ui\terminal\libvterm\vterm_state_set_default_colors(input_state input_default_fg input_default_bg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -419,10 +419,10 @@
 
 - [`ui\terminal\vterm_state_set_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L11282)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_state_set_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L11282):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_set_palette_color(state := input_state; index := input_index; col := input_col)
+  ui\terminal\libvterm\vterm_state_set_palette_color(input_state input_index input_col)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -441,7 +441,7 @@
 
   Покончить с глобальным стилем.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_style_close`](../../docs/core_catalog/bindings/ui.lm2#L10516):**
 
   ```lm2
   ui\terminal\isocline\ic_style_close()
@@ -468,10 +468,10 @@
 
   Определите или переопределите стиль.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_style_def`](../../docs/core_catalog/bindings/ui.lm2#L9976):**
 
   ```lm2
-  ui\terminal\isocline\ic_style_def(style_name := input_style_name; fmt := input_fmt)
+  ui\terminal\isocline\ic_style_def(input_style_name input_fmt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -484,10 +484,10 @@
 
   Запустите глобальный стиль, который сбрасывается только при вызове соответствующего ic_style_close().
 
-  **Форма вызова:**
+  **Форма вызова [`ic_style_open`](../../docs/core_catalog/bindings/ui.lm2#L9883):**
 
   ```lm2
-  ui\terminal\isocline\ic_style_open(fmt := input_fmt)
+  ui\terminal\isocline\ic_style_open(input_fmt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -500,10 +500,10 @@
 
   Установите для атрибута текста index цветовой палитры ansi между 0 и 255 (или 256 для цвета ANSI "default" ). (автоматическое сопоставление с меньшей палитрой, если не поддерживается)
 
-  **Форма вызова:**
+  **Форма вызова [`ic_term_color_ansi`](../../docs/core_catalog/bindings/ui.lm2#L10061):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_color_ansi(foreground := input_foreground; color := input_color)
+  ui\terminal\isocline\ic_term_color_ansi(input_foreground input_color)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -516,10 +516,10 @@
 
   Установите текстовый атрибут на цвет 24-bit RGB (между `0x000000` и `0xFFFFFF`). (автоматическое сопоставление с меньшей палитрой, если не поддерживается)
 
-  **Форма вызова:**
+  **Форма вызова [`ic_term_color_rgb`](../../docs/core_catalog/bindings/ui.lm2#L10048):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_color_rgb(foreground := input_foreground; color := input_color)
+  ui\terminal\isocline\ic_term_color_rgb(input_foreground input_color)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -532,10 +532,10 @@
 
   Установите атрибуты текста из стиля.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_term_style`](../../docs/core_catalog/bindings/ui.lm2#L9985):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_style(style := input_style)
+  ui\terminal\isocline\ic_term_style(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -548,10 +548,10 @@
 
   Создайте новый instance VTermColor, представляющий индексированный цвет с заданным index.
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_color_indexed`](../../docs/core_catalog/bindings/ui.lm2#L11051):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_color_indexed(col := input_col; idx := input_idx)
+  ui\terminal\libvterm\vterm_color_indexed(input_col input_idx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -564,10 +564,10 @@
 
   Создает новый instance VTermColor, представляющий заданные значения RGB.
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_color_rgb`](../../docs/core_catalog/bindings/ui.lm2#L11067):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_color_rgb(col := input_col; red := input_red; green := input_green; blue := input_blue)
+  ui\terminal\libvterm\vterm_color_rgb(input_col input_red input_green input_blue)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -580,10 +580,10 @@
 
   То же, что vterm_state_convert_color_to_rgb(), но вместо instance `state` принимает instance `screen`.
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_screen_convert_color_to_rgb`](../../docs/core_catalog/bindings/ui.lm2#L10884):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_convert_color_to_rgb(screen := input_screen; col := input_col)
+  ui\terminal\libvterm\vterm_screen_convert_color_to_rgb(input_screen input_col)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -596,10 +596,10 @@
 
   Проверяет, что данный цвет `col` действительно является цветом RGB. После завершения этой function VTERM_COLOR_IS_RGB(col) вернет true, а все остальные flag, хранящиеся в `col->type`, будут сброшены.
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_state_convert_color_to_rgb`](../../docs/core_catalog/bindings/ui.lm2#L10998):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_convert_color_to_rgb(state := input_state; col := input_col)
+  ui\terminal\libvterm\vterm_state_convert_color_to_rgb(input_state input_col)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -624,7 +624,7 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   Получите палитру, используемую терминалом: обычно она инициализируется из переменной среды COLORTERM. Возможные значения COLORTERM для каждой палитры указаны в скобках.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_term_get_color_bits`](../../docs/core_catalog/bindings/ui.lm2#L10495):**
 
   ```lm2
   ui\terminal\isocline\ic_term_get_color_bits()
@@ -640,10 +640,10 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   Сравнивает два цвета. Возвращает true, если цвета равны, и false в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_color_is_equal`](../../docs/core_catalog/bindings/ui.lm2#L10733):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_color_is_equal(a := input_a; b := input_b)
+  ui\terminal\libvterm\vterm_color_is_equal(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -654,10 +654,10 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
 - [`ui\terminal\vterm_get_attr_type`](../../docs/core_catalog/bindings/ui.lm2#L10697)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_get_attr_type`](../../docs/core_catalog/bindings/ui.lm2#L10697):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_get_attr_type(attr := input_attr)
+  ui\terminal\libvterm\vterm_get_attr_type(input_attr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -668,10 +668,10 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
 - [`ui\terminal\vterm_screen_get_attrs_extent`](../../docs/core_catalog/bindings/ui.lm2#L10900)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_screen_get_attrs_extent`](../../docs/core_catalog/bindings/ui.lm2#L10900):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_get_attrs_extent(screen := input_screen; extent := input_extent; pos := input_pos; attrs := input_attrs)
+  ui\terminal\libvterm\vterm_screen_get_attrs_extent(input_screen input_extent input_pos input_attrs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -682,10 +682,10 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
 - [`ui\terminal\vterm_state_get_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L10985)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_state_get_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L10985):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_get_default_colors(state := input_state; default_fg := input_default_fg; default_bg := input_default_bg)
+  ui\terminal\libvterm\vterm_state_get_default_colors(input_state input_default_fg input_default_bg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -696,10 +696,10 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
 - [`ui\terminal\vterm_state_get_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L10972)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_state_get_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L10972):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_get_palette_color(state := input_state; index := input_index; col := input_col)
+  ui\terminal\libvterm\vterm_state_get_palette_color(input_state input_index input_col)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -710,10 +710,10 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
 - [`ui\terminal\vterm_state_get_penattr`](../../docs/core_catalog/bindings/ui.lm2#L10947)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_state_get_penattr`](../../docs/core_catalog/bindings/ui.lm2#L10947):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_get_penattr(state := input_state; attr := input_attr; val := input_val)
+  ui\terminal\libvterm\vterm_state_get_penattr(input_state input_attr input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -742,10 +742,10 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   Удобство: class символов для цифр (`[0-9]`).
 
-  **Форма вызова:**
+  **Форма вызова [`ic_char_is_digit`](../../docs/core_catalog/bindings/ui.lm2#L10084):**
 
   ```lm2
-  ui\terminal\isocline\ic_char_is_digit(s := input_s; len := input_len)
+  ui\terminal\isocline\ic_char_is_digit(input_s input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -758,10 +758,10 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   Удобство: class символов для букв имени файла (_not in_ " \t\r\n`@$><=;|&\{\}\(\)\[\]]").
 
-  **Форма вызова:**
+  **Форма вызова [`ic_char_is_filename_letter`](../../docs/core_catalog/bindings/ui.lm2#L10091):**
 
   ```lm2
-  ui\terminal\isocline\ic_char_is_filename_letter(s := input_s; len := input_len)
+  ui\terminal\isocline\ic_char_is_filename_letter(input_s input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -774,10 +774,10 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   Удобство: class символов для шестнадцатеричных цифр (`[A-Fa-f0-9]`).
 
-  **Форма вызова:**
+  **Форма вызова [`ic_char_is_hexdigit`](../../docs/core_catalog/bindings/ui.lm2#L10098):**
 
   ```lm2
-  ui\terminal\isocline\ic_char_is_hexdigit(s := input_s; len := input_len)
+  ui\terminal\isocline\ic_char_is_hexdigit(input_s input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -790,10 +790,10 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   Удобство: class символов для букв-идентификаторов (`[A-Za-z0-9_-]` и любой юникод > 0x80).
 
-  **Форма вызова:**
+  **Форма вызова [`ic_char_is_idletter`](../../docs/core_catalog/bindings/ui.lm2#L10105):**
 
   ```lm2
-  ui\terminal\isocline\ic_char_is_idletter(s := input_s; len := input_len)
+  ui\terminal\isocline\ic_char_is_idletter(input_s input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -806,10 +806,10 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   Удобство: class символов для букв (`[A-Za-z]` и любой юникод >0x80).
 
-  **Форма вызова:**
+  **Форма вызова [`ic_char_is_letter`](../../docs/core_catalog/bindings/ui.lm2#L10112):**
 
   ```lm2
-  ui\terminal\isocline\ic_char_is_letter(s := input_s; len := input_len)
+  ui\terminal\isocline\ic_char_is_letter(input_s input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -822,10 +822,10 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   Удобство: class символов для неразделителей.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_char_is_nonseparator`](../../docs/core_catalog/bindings/ui.lm2#L10119):**
 
   ```lm2
-  ui\terminal\isocline\ic_char_is_nonseparator(s := input_s; len := input_len)
+  ui\terminal\isocline\ic_char_is_nonseparator(input_s input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -838,10 +838,10 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   Удобство: class символов для непробельных `[^ \t\r\n]`.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_char_is_nonwhite`](../../docs/core_catalog/bindings/ui.lm2#L10126):**
 
   ```lm2
-  ui\terminal\isocline\ic_char_is_nonwhite(s := input_s; len := input_len)
+  ui\terminal\isocline\ic_char_is_nonwhite(input_s input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -854,10 +854,10 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   Удобство: class символов для разделителей. (``[ \t\r\n,.;:/\\(){}\[\]]``.) Используется для границ слов на изоклине.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_char_is_separator`](../../docs/core_catalog/bindings/ui.lm2#L10134):**
 
   ```lm2
-  ui\terminal\isocline\ic_char_is_separator(s := input_s; len := input_len)
+  ui\terminal\isocline\ic_char_is_separator(input_s input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -870,10 +870,10 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   Удобство: class символов для пробелов `[ \t\r\n]`.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_char_is_white`](../../docs/core_catalog/bindings/ui.lm2#L10141):**
 
   ```lm2
-  ui\terminal\isocline\ic_char_is_white(s := input_s; len := input_len)
+  ui\terminal\isocline\ic_char_is_white(input_s input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -886,10 +886,10 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   Удобство: если это начало token, верните длину. В противном случае верните 0.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_is_token`](../../docs/core_catalog/bindings/ui.lm2#L10177):**
 
   ```lm2
-  ui\terminal\isocline\ic_is_token(s := input_s; pos := input_pos; is_token_char := input_is_token_char)
+  ui\terminal\isocline\ic_is_token(input_s input_pos input_is_token_char)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -900,10 +900,10 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
 - [`ui\terminal\vterm_get_utf8`](../../docs/core_catalog/bindings/ui.lm2#L10743)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_get_utf8`](../../docs/core_catalog/bindings/ui.lm2#L10743):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_get_utf8(vt := input_vt)
+  ui\terminal\libvterm\vterm_get_utf8(input_vt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -916,10 +916,10 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   Ни одна из этих function NUL-завершает buffer
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_screen_get_chars`](../../docs/core_catalog/bindings/ui.lm2#L10917):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_get_chars(screen := input_screen; chars := input_chars; len := input_len; rect := input_rect)
+  ui\terminal\libvterm\vterm_screen_get_chars(input_screen input_chars input_len input_rect)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -930,10 +930,10 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
 - [`ui\terminal\vterm_screen_get_text`](../../docs/core_catalog/bindings/ui.lm2#L10933)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_screen_get_text`](../../docs/core_catalog/bindings/ui.lm2#L10933):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_get_text(screen := input_screen; str := input_str; len := input_len; rect := input_rect)
+  ui\terminal\libvterm\vterm_screen_get_text(input_screen input_str input_len input_rect)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -956,7 +956,7 @@ Examples:
         c.long: len
         return: c.bool
         run:
-            return: ui\terminal\ic_char_is_digit(s := s; len := len)
+            return: ui\terminal\ic_char_is_digit(s len)
 ```
 
 Нативные входы этого примера:
@@ -991,10 +991,10 @@ Examples:
 
   Удобство: соответствует ли это указанному token? Гарантирует несовпадение префиксов или суффиксов и возвращает длину совпадения (в byte). Например. `ic_match_token("function",0,&ic_char_is_letter,"fun")` возвращает 0. а `ic_match_token("fun x",0,&ic_char_is_letter,"fun"})` возвращает 3.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_match_token`](../../docs/core_catalog/bindings/ui.lm2#L10196):**
 
   ```lm2
-  ui\terminal\isocline\ic_match_token(s := input_s; pos := input_pos; is_token_char := input_is_token_char; token := input_token)
+  ui\terminal\isocline\ic_match_token(input_s input_pos input_is_token_char input_token)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1007,10 +1007,10 @@ Examples:
 
   Удобство: возвращает позицию следующей code point в string UTF-8  `s` из позиции `pos`. Возвращает `-1`, если `pos < 0` или `pos >= strlen(s)` (или другие ошибки).
 
-  **Форма вызова:**
+  **Форма вызова [`ic_next_char`](../../docs/core_catalog/bindings/ui.lm2#L10154):**
 
   ```lm2
-  ui\terminal\isocline\ic_next_char(s := input_s; pos := input_pos)
+  ui\terminal\isocline\ic_next_char(input_s input_pos)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1023,10 +1023,10 @@ Examples:
 
   ------------------------------------------------------------- Строковые помощники -------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`ic_prev_char`](../../docs/core_catalog/bindings/ui.lm2#L10162):**
 
   ```lm2
-  ui\terminal\isocline\ic_prev_char(s := input_s; pos := input_pos)
+  ui\terminal\isocline\ic_prev_char(input_s input_pos)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1037,10 +1037,10 @@ Examples:
 
 - [`ui\terminal\vterm_keyboard_unichar`](../../docs/core_catalog/bindings/ui.lm2#L11348)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_keyboard_unichar`](../../docs/core_catalog/bindings/ui.lm2#L11348):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_keyboard_unichar(vt := input_vt; c := input_c; mod := input_mod)
+  ui\terminal\libvterm\vterm_keyboard_unichar(input_vt input_c input_mod)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1077,6 +1077,14 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Файл с текстом и экранированными последовательностями либо stdin; тестовые двоичные и медиафайлы не требуются.
 
+  **Форма вызова [`vterm_set_utf8`](../../docs/core_catalog/bindings/ui.lm2#L11359):**
+
+  ```lm2
+  ui\terminal\libvterm\vterm_set_utf8(input_vt input_is_utf8)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [vterm.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L351) · [vterm-dump.c:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libvterm/bin/vterm-dump.c#L229)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_ca8bfde612dab884).
@@ -1099,10 +1107,10 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
 - [`ui\terminal\ic_print`](../../docs/core_catalog/bindings/ui.lm2#L9946)
 
-  **Форма вызова:**
+  **Форма вызова [`ic_print`](../../docs/core_catalog/bindings/ui.lm2#L9946):**
 
   ```lm2
-  ui\terminal\isocline\ic_print(s := input_s)
+  ui\terminal\isocline\ic_print(input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1115,7 +1123,7 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   Печать в формате с разметкой bbcode.
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `ic_printf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [isocline.h:98](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L98) · [isocline.h:100](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L100)
 
@@ -1125,10 +1133,10 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   Печать с разметкой bbcode, заканчивающейся новой строкой.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_println`](../../docs/core_catalog/bindings/ui.lm2#L9952):**
 
   ```lm2
-  ui\terminal\isocline\ic_println(s := input_s)
+  ui\terminal\isocline\ic_println(input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1141,7 +1149,7 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   Промойте выход терминала. (также происходит автоматически с символами новой строки ('\n')).
 
-  **Форма вызова:**
+  **Форма вызова [`ic_term_flush`](../../docs/core_catalog/bindings/ui.lm2#L10528):**
 
   ```lm2
   ui\terminal\isocline\ic_term_flush()
@@ -1157,10 +1165,10 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   Запишите форматированную string в консоль.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_term_vwritef`](../../docs/core_catalog/bindings/ui.lm2#L10227):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_vwritef(fmt := input_fmt; args := input_args)
+  ui\terminal\isocline\ic_term_vwritef(input_fmt input_args)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1173,10 +1181,10 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   Запишите string в консоль (и обработайте escape-последовательности CSI).
 
-  **Форма вызова:**
+  **Форма вызова [`ic_term_write`](../../docs/core_catalog/bindings/ui.lm2#L9958):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_write(s := input_s)
+  ui\terminal\isocline\ic_term_write(input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1189,7 +1197,7 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   Запишите форматированную string в консоль. (и обрабатывать escape-последовательности CSI)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `ic_term_writef`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [isocline.h:538](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L538) · [isocline.h:540](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L540)
 
@@ -1199,10 +1207,10 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   Напишите string в консоль и завершите ее новой string (и обработайте escape-последовательности CSI).
 
-  **Форма вызова:**
+  **Форма вызова [`ic_term_writeln`](../../docs/core_catalog/bindings/ui.lm2#L9964):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_writeln(s := input_s)
+  ui\terminal\isocline\ic_term_writeln(input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1215,10 +1223,10 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   Печать в формате с разметкой bbcode.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_vprintf`](../../docs/core_catalog/bindings/ui.lm2#L10234):**
 
   ```lm2
-  ui\terminal\isocline\ic_vprintf(fmt := input_fmt; args := input_args)
+  ui\terminal\isocline\ic_vprintf(input_fmt input_args)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1229,10 +1237,10 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
 - [`ui\terminal\vterm_copy_cells`](../../docs/core_catalog/bindings/ui.lm2#L10826)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_copy_cells`](../../docs/core_catalog/bindings/ui.lm2#L10826):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_copy_cells(dest := input_dest; src := input_src; copycell := input_copycell; user := input_user)
+  ui\terminal\libvterm\vterm_copy_cells(input_dest input_src input_copycell input_user)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1263,6 +1271,14 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Файл с текстом и экранированными последовательностями либо stdin; тестовые двоичные и медиафайлы не требуются.
 
+  **Форма вызова [`vterm_input_write`](../../docs/core_catalog/bindings/ui.lm2#L11335):**
+
+  ```lm2
+  ui\terminal\libvterm\vterm_input_write(input_vt input_bytes input_len)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [vterm.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L353) · [vterm-dump.c:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libvterm/bin/vterm-dump.c#L236)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_1c04d5e5b12cc7e6).
@@ -1271,10 +1287,10 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   Это тоже
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_output_read`](../../docs/core_catalog/bindings/ui.lm2#L11430):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_output_read(vt := input_vt; buffer := input_buffer; len := input_len)
+  ui\terminal\libvterm\vterm_output_read(input_vt input_buffer input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1285,10 +1301,10 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
 - [`ui\terminal\vterm_screen_flush_damage`](../../docs/core_catalog/bindings/ui.lm2#L11499)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_screen_flush_damage`](../../docs/core_catalog/bindings/ui.lm2#L11499):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_flush_damage(screen := input_screen)
+  ui\terminal\libvterm\vterm_screen_flush_damage(input_screen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1312,7 +1328,7 @@ Examples:
         size_t: len
         return: size_t
         run:
-            return: ui\terminal\vterm_input_write(vt := vt; bytes := bytes; len := len)
+            return: ui\terminal\vterm_input_write(vt bytes len)
 ```
 
 Нативные входы этого примера:
@@ -1352,10 +1368,10 @@ Examples:
 
 - [`ui\terminal\vterm_output_get_buffer_current`](../../docs/core_catalog/bindings/ui.lm2#L10752)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_output_get_buffer_current`](../../docs/core_catalog/bindings/ui.lm2#L10752):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_output_get_buffer_current(vt := input_vt)
+  ui\terminal\libvterm\vterm_output_get_buffer_current(input_vt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1366,10 +1382,10 @@ Examples:
 
 - [`ui\terminal\vterm_output_get_buffer_remaining`](../../docs/core_catalog/bindings/ui.lm2#L10757)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_output_get_buffer_remaining`](../../docs/core_catalog/bindings/ui.lm2#L10757):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_output_get_buffer_remaining(vt := input_vt)
+  ui\terminal\libvterm\vterm_output_get_buffer_remaining(input_vt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1382,10 +1398,10 @@ Examples:
 
   Эти буферные function работают только в том случае, если не установлен выходной callback. Они устарели и будут удалены в более поздней версии.
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_output_get_buffer_size`](../../docs/core_catalog/bindings/ui.lm2#L10764):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_output_get_buffer_size(vt := input_vt)
+  ui\terminal\libvterm\vterm_output_get_buffer_size(input_vt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1398,10 +1414,10 @@ Examples:
 
   Копирование внутреннего представления ячейки экрана во внешнее
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_screen_get_cell`](../../docs/core_catalog/bindings/ui.lm2#L10872):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_get_cell(screen := input_screen; pos := input_pos; cell := input_cell)
+  ui\terminal\libvterm\vterm_screen_get_cell(input_screen input_pos input_cell)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1421,10 +1437,10 @@ Examples:
 
 - [`ui\terminal\vterm_output_set_callback`](../../docs/core_catalog/bindings/ui.lm2#L11415)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_output_set_callback`](../../docs/core_catalog/bindings/ui.lm2#L11415):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_output_set_callback(vt := input_vt; func := input_func; user := input_user)
+  ui\terminal\libvterm\vterm_output_set_callback(input_vt input_func input_user)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1447,10 +1463,10 @@ Examples:
 
 - [`ui\terminal\vterm_keyboard_end_paste`](../../docs/core_catalog/bindings/ui.lm2#L11471)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_keyboard_end_paste`](../../docs/core_catalog/bindings/ui.lm2#L11471):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_keyboard_end_paste(vt := input_vt)
+  ui\terminal\libvterm\vterm_keyboard_end_paste(input_vt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1461,10 +1477,10 @@ Examples:
 
 - [`ui\terminal\vterm_keyboard_key`](../../docs/core_catalog/bindings/ui.lm2#L11295)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_keyboard_key`](../../docs/core_catalog/bindings/ui.lm2#L11295):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_keyboard_key(vt := input_vt; key := input_key; mod := input_mod)
+  ui\terminal\libvterm\vterm_keyboard_key(input_vt input_key input_mod)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1475,10 +1491,10 @@ Examples:
 
 - [`ui\terminal\vterm_keyboard_start_paste`](../../docs/core_catalog/bindings/ui.lm2#L11476)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_keyboard_start_paste`](../../docs/core_catalog/bindings/ui.lm2#L11476):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_keyboard_start_paste(vt := input_vt)
+  ui\terminal\libvterm\vterm_keyboard_start_paste(input_vt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1489,10 +1505,10 @@ Examples:
 
 - [`ui\terminal\vterm_mouse_button`](../../docs/core_catalog/bindings/ui.lm2#L11374)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_mouse_button`](../../docs/core_catalog/bindings/ui.lm2#L11374):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_mouse_button(vt := input_vt; button := input_button; pressed := input_pressed; mod := input_mod)
+  ui\terminal\libvterm\vterm_mouse_button(input_vt input_button input_pressed input_mod)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1503,10 +1519,10 @@ Examples:
 
 - [`ui\terminal\vterm_mouse_move`](../../docs/core_catalog/bindings/ui.lm2#L11402)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_mouse_move`](../../docs/core_catalog/bindings/ui.lm2#L11402):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_mouse_move(vt := input_vt; row := input_row; col := input_col; mod := input_mod)
+  ui\terminal\libvterm\vterm_mouse_move(input_vt input_row input_col input_mod)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1530,10 +1546,10 @@ Examples:
 
   переместить прямоугольник
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_rect_move`](../../docs/core_catalog/bindings/ui.lm2#L11081):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_rect_move(rect := input_rect; row_delta := input_row_delta; col_delta := input_col_delta)
+  ui\terminal\libvterm\vterm_rect_move(input_rect input_row_delta input_col_delta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1544,10 +1560,10 @@ Examples:
 
 - [`ui\terminal\vterm_scroll_rect`](../../docs/core_catalog/bindings/ui.lm2#L10845)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_scroll_rect`](../../docs/core_catalog/bindings/ui.lm2#L10845):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_scroll_rect(rect := input_rect; downward := input_downward; rightward := input_rightward; moverect := input_moverect; eraserect := input_eraserect; user := input_user)
+  ui\terminal\libvterm\vterm_scroll_rect(input_rect input_downward input_rightward input_moverect input_eraserect input_user)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1558,10 +1574,10 @@ Examples:
 
 - [`ui\terminal\vterm_state_get_cursorpos`](../../docs/core_catalog/bindings/ui.lm2#L11009)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_state_get_cursorpos`](../../docs/core_catalog/bindings/ui.lm2#L11009):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_get_cursorpos(state := input_state; cursorpos := input_cursorpos)
+  ui\terminal\libvterm\vterm_state_get_cursorpos(input_state input_cursorpos)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1594,7 +1610,7 @@ Examples:
 
   ------------------------------------------------------------ Интерфейс -------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`ic_async_stop`](../../docs/core_catalog/bindings/ui.lm2#L10470):**
 
   ```lm2
   ui\terminal\isocline\ic_async_stop()
@@ -1610,10 +1626,10 @@ Examples:
 
   Установите стиль символов, начиная с позиции `pos`.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_highlight`](../../docs/core_catalog/bindings/ui.lm2#L10447):**
 
   ```lm2
-  ui\terminal\isocline\ic_highlight(henv := input_henv; pos := input_pos; count := input_count; style := input_style)
+  ui\terminal\isocline\ic_highlight(input_henv input_pos input_count input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1626,10 +1642,10 @@ Examples:
 
   Экспериментально: Удобная function выделения с помощью bb-кодов. Может быть вызван в callback `ic_highlight_fun_t` для раскрашивания `input` с использованием предоставленного ввода `formatted`, который представляет собой стиль `input` с bb-кодами. Содержимое `formatted` без тегов bbcode должно точно соответствовать `input`.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_highlight_formatted`](../../docs/core_catalog/bindings/ui.lm2#L10431):**
 
   ```lm2
-  ui\terminal\isocline\ic_highlight_formatted(henv := input_henv; input := input_input; formatted := input_formatted)
+  ui\terminal\isocline\ic_highlight_formatted(input_henv input_input input_formatted)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1642,10 +1658,10 @@ Examples:
 
   Удобство: начинается ли string `s` с заданного `prefix`, игнорируя регистр (ascii)?
 
-  **Форма вызова:**
+  **Форма вызова [`ic_istarts_with`](../../docs/core_catalog/bindings/ui.lm2#L9921):**
 
   ```lm2
-  ui\terminal\isocline\ic_istarts_with(s := input_s; prefix := input_prefix)
+  ui\terminal\isocline\ic_istarts_with(input_s input_prefix)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1658,10 +1674,10 @@ Examples:
 
   Удобство: string `s` начинается с заданного `prefix`?
 
-  **Форма вызова:**
+  **Форма вызова [`ic_starts_with`](../../docs/core_catalog/bindings/ui.lm2#L9928):**
 
   ```lm2
-  ui\terminal\isocline\ic_starts_with(s := input_s; prefix := input_prefix)
+  ui\terminal\isocline\ic_starts_with(input_s input_prefix)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1674,10 +1690,10 @@ Examples:
 
   Достаточно ли у нас уже завершенных проектов и стоит ли нам возвращаться, если это возможно? (для улучшения задержки)
 
-  **Форма вызова:**
+  **Форма вызова [`ic_stop_completing`](../../docs/core_catalog/bindings/ui.lm2#L10002):**
 
   ```lm2
-  ui\terminal\isocline\ic_stop_completing(cenv := input_cenv)
+  ui\terminal\isocline\ic_stop_completing(input_cenv)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1690,10 +1706,10 @@ Examples:
 
   Дублируйте string, используя текущий memory allocator.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_strdup`](../../docs/core_catalog/bindings/ui.lm2#L9938):**
 
   ```lm2
-  ui\terminal\isocline\ic_strdup(s := input_s)
+  ui\terminal\isocline\ic_strdup(input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1706,10 +1722,10 @@ Examples:
 
   Установите атрибут текста полужирным шрифтом.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_term_bold`](../../docs/core_catalog/bindings/ui.lm2#L9831):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_bold(enable := input_enable)
+  ui\terminal\isocline\ic_term_bold(input_enable)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1722,7 +1738,7 @@ Examples:
 
   Вызовите это, когда закончите с function терминала.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_term_done`](../../docs/core_catalog/bindings/ui.lm2#L10522):**
 
   ```lm2
   ui\terminal\isocline\ic_term_done()
@@ -1738,10 +1754,10 @@ Examples:
 
   Установите для атрибута текста курсив.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_term_italic`](../../docs/core_catalog/bindings/ui.lm2#L9837):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_italic(enable := input_enable)
+  ui\terminal\isocline\ic_term_italic(input_enable)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1754,10 +1770,10 @@ Examples:
 
   Установите текстовый атрибут для обратного видео.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_term_reverse`](../../docs/core_catalog/bindings/ui.lm2#L9843):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_reverse(enable := input_enable)
+  ui\terminal\isocline\ic_term_reverse(input_enable)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1770,10 +1786,10 @@ Examples:
 
   Установите для атрибута текста значение подчеркивания.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_term_underline`](../../docs/core_catalog/bindings/ui.lm2#L9849):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_underline(enable := input_enable)
+  ui\terminal\isocline\ic_term_underline(input_enable)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1786,10 +1802,10 @@ Examples:
 
   Удобный макрос для значений по умолчанию из field компоновщика.
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_build`](../../docs/core_catalog/bindings/ui.lm2#L10775):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_build(builder := input_builder)
+  ui\terminal\libvterm\vterm_build(input_builder)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1800,10 +1816,10 @@ Examples:
 
 - [`ui\terminal\vterm_obtain_screen`](../../docs/core_catalog/bindings/ui.lm2#L11449)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_obtain_screen`](../../docs/core_catalog/bindings/ui.lm2#L11449):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_obtain_screen(vt := input_vt)
+  ui\terminal\libvterm\vterm_obtain_screen(input_vt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1814,10 +1830,10 @@ Examples:
 
 - [`ui\terminal\vterm_obtain_state`](../../docs/core_catalog/bindings/ui.lm2#L11458)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_obtain_state`](../../docs/core_catalog/bindings/ui.lm2#L11458):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_obtain_state(vt := input_vt)
+  ui\terminal\libvterm\vterm_obtain_state(input_vt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1830,10 +1846,10 @@ Examples:
 
   упорядочить точки по порядку потока на экране
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_pos_cmp`](../../docs/core_catalog/bindings/ui.lm2#L10710):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_pos_cmp(a := input_a; b := input_b)
+  ui\terminal\libvterm\vterm_pos_cmp(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1846,10 +1862,10 @@ Examples:
 
   true, если прямоугольник содержит точку
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_rect_contains`](../../docs/core_catalog/bindings/ui.lm2#L10811):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_rect_contains(r := input_r; p := input_p)
+  ui\terminal\libvterm\vterm_rect_contains(input_r input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1860,10 +1876,10 @@ Examples:
 
 - [`ui\terminal\vterm_state_focus_in`](../../docs/core_catalog/bindings/ui.lm2#L11522)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_state_focus_in`](../../docs/core_catalog/bindings/ui.lm2#L11522):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_focus_in(state := input_state)
+  ui\terminal\libvterm\vterm_state_focus_in(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1874,10 +1890,10 @@ Examples:
 
 - [`ui\terminal\vterm_state_focus_out`](../../docs/core_catalog/bindings/ui.lm2#L11527)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_state_focus_out`](../../docs/core_catalog/bindings/ui.lm2#L11527):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_focus_out(state := input_state)
+  ui\terminal\libvterm\vterm_state_focus_out(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1888,10 +1904,10 @@ Examples:
 
 - [`ui\terminal\vterm_state_send_selection`](../../docs/core_catalog/bindings/ui.lm2#L11192)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_state_send_selection`](../../docs/core_catalog/bindings/ui.lm2#L11192):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_send_selection(state := input_state; mask := input_mask; frag := input_frag)
+  ui\terminal\libvterm\vterm_state_send_selection(input_state input_mask input_frag)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1920,10 +1936,10 @@ Examples:
 
   Отключите или включите автоматическое завершение табуляции после завершения, чтобы максимально расширить его, если завершения уникальны. (отключено по умолчанию). Возвращает предыдущую настройку.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_enable_auto_tab`](../../docs/core_catalog/bindings/ui.lm2#L9750):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_auto_tab(enable := input_enable)
+  ui\terminal\isocline\ic_enable_auto_tab(input_enable)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1936,10 +1952,10 @@ Examples:
 
   Отключить или включить звук (включено по умолчанию). Звуковой сигнал используется, например, когда вкладка не может найти завершение. Возвращает предыдущую настройку.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_enable_beep`](../../docs/core_catalog/bindings/ui.lm2#L9757):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_beep(enable := input_enable)
+  ui\terminal\isocline\ic_enable_beep(input_enable)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1952,10 +1968,10 @@ Examples:
 
   Включить автоматическую вставку скобок (включено по умолчанию).
 
-  **Форма вызова:**
+  **Форма вызова [`ic_enable_brace_insertion`](../../docs/core_catalog/bindings/ui.lm2#L9763):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_brace_insertion(enable := input_enable)
+  ui\terminal\isocline\ic_enable_brace_insertion(input_enable)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1968,10 +1984,10 @@ Examples:
 
   Включить подсветку совпадающих фигурных скобок (и выделение несовпадающих фигурных скобок при ошибке).`
 
-  **Форма вызова:**
+  **Форма вызова [`ic_enable_brace_matching`](../../docs/core_catalog/bindings/ui.lm2#L9769):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_brace_matching(enable := input_enable)
+  ui\terminal\isocline\ic_enable_brace_matching(input_enable)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1984,10 +2000,10 @@ Examples:
 
   Отключить или включить предварительный просмотр выбора завершения (включено по умолчанию). Возвращает предыдущий параметр.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_enable_completion_preview`](../../docs/core_catalog/bindings/ui.lm2#L9781):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_completion_preview(enable := input_enable)
+  ui\terminal\isocline\ic_enable_completion_preview(input_enable)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2000,10 +2016,10 @@ Examples:
 
   Отключите или включите подсветку синтаксиса (включено по умолчанию). Это применяется независимо от того, был ли установлен callback подсветки синтаксиса (`ic_set_highlighter`). Возвращает предыдущую настройку.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_enable_highlight`](../../docs/core_catalog/bindings/ui.lm2#L9788):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_highlight(enable := input_enable)
+  ui\terminal\isocline\ic_enable_highlight(input_enable)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2018,10 +2034,10 @@ Examples:
 
   **Результат:** предыдущую настройку.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_enable_hint`](../../docs/core_catalog/bindings/ui.lm2#L9795):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_hint(enable := input_enable)
+  ui\terminal\isocline\ic_enable_hint(input_enable)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2036,10 +2052,10 @@ Examples:
 
   **Результат:** предыдущую настройку.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_enable_inline_help`](../../docs/core_catalog/bindings/ui.lm2#L9809):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_inline_help(enable := input_enable)
+  ui\terminal\isocline\ic_enable_inline_help(input_enable)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2052,10 +2068,10 @@ Examples:
 
   Отключите или включите многострочный ввод (включено по умолчанию). Возвращает предыдущую настройку.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_enable_multiline`](../../docs/core_catalog/bindings/ui.lm2#L9815):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_multiline(enable := input_enable)
+  ui\terminal\isocline\ic_enable_multiline(input_enable)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2068,10 +2084,10 @@ Examples:
 
   Отключите или включите автоматическое определение строк продолжения при многострочном вводе, чтобы оно соответствовало первоначальному запросу. Возвращает предыдущую настройку.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_enable_multiline_indent`](../../docs/core_catalog/bindings/ui.lm2#L9822):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_multiline_indent(enable := input_enable)
+  ui\terminal\isocline\ic_enable_multiline_indent(input_enable)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2084,10 +2100,10 @@ Examples:
 
   Установите обработчик завершения по умолчанию.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_set_default_completer`](../../docs/core_catalog/bindings/ui.lm2#L10267):**
 
   ```lm2
-  ui\terminal\isocline\ic_set_default_completer(completer := input_completer; arg := input_arg)
+  ui\terminal\isocline\ic_set_default_completer(input_completer input_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2100,10 +2116,10 @@ Examples:
 
   Установите подсветку синтаксиса. Может быть только одна function выделения, повторная установка которой отключает предыдущую.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_set_default_highlighter`](../../docs/core_catalog/bindings/ui.lm2#L10459):**
 
   ```lm2
-  ui\terminal\isocline\ic_set_default_highlighter(highlighter := input_highlighter; arg := input_arg)
+  ui\terminal\isocline\ic_set_default_highlighter(input_highlighter input_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2116,10 +2132,10 @@ Examples:
 
   Установите соответствующие пары скобок для автоматической вставки. Передайте `NULL` для `()[]{}\"\"''` по умолчанию.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_set_insertion_braces`](../../docs/core_catalog/bindings/ui.lm2#L9859):**
 
   ```lm2
-  ui\terminal\isocline\ic_set_insertion_braces(brace_pairs := input_brace_pairs)
+  ui\terminal\isocline\ic_set_insertion_braces(input_brace_pairs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2132,10 +2148,10 @@ Examples:
 
   Установите соответствующие пары скобок. Передайте `NULL` для `"()[]{}"` по умолчанию.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_set_matching_braces`](../../docs/core_catalog/bindings/ui.lm2#L9865):**
 
   ```lm2
-  ui\terminal\isocline\ic_set_matching_braces(brace_pairs := input_brace_pairs)
+  ui\terminal\isocline\ic_set_matching_braces(input_brace_pairs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2146,10 +2162,10 @@ Examples:
 
 - [`ui\terminal\ic_set_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L9893)
 
-  **Форма вызова:**
+  **Форма вызова [`ic_set_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L9893):**
 
   ```lm2
-  ui\terminal\isocline\ic_set_prompt_marker(prompt_marker := input_prompt_marker; continuation_prompt_marker := input_continuation_prompt_marker)
+  ui\terminal\isocline\ic_set_prompt_marker(input_prompt_marker input_continuation_prompt_marker)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2162,10 +2178,10 @@ Examples:
 
   Установите задержку в миллисекундах для чтения escape-последовательностей, чтобы отличить одиночный ESC от начала escape-последовательности. По умолчанию установлено значение 100 мс и 10 мс, но оно может быть увеличено при работе с очень медленными терминалами.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_set_tty_esc_delay`](../../docs/core_catalog/bindings/ui.lm2#L10035):**
 
   ```lm2
-  ui\terminal\isocline\ic_set_tty_esc_delay(initial_delay_ms := input_initial_delay_ms; followup_delay_ms := input_followup_delay_ms)
+  ui\terminal\isocline\ic_set_tty_esc_delay(input_initial_delay_ms input_followup_delay_ms)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2196,6 +2212,14 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Файл с текстом и экранированными последовательностями либо stdin; тестовые двоичные и медиафайлы не требуются.
 
+  **Форма вызова [`vterm_parser_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L11321):**
+
+  ```lm2
+  ui\terminal\libvterm\vterm_parser_set_callbacks(input_vt input_callbacks input_user)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [vterm.h:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L415) · [vterm-dump.c:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libvterm/bin/vterm-dump.c#L230)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_73924eec648e5832).
@@ -2224,6 +2248,14 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Файл с текстом и экранированными последовательностями либо stdin; тестовые двоичные и медиафайлы не требуются.
 
+  **Форма вызова [`vterm_parser_set_emit_nul`](../../docs/core_catalog/bindings/ui.lm2#L11308):**
+
+  ```lm2
+  ui\terminal\libvterm\vterm_parser_set_emit_nul(input_vt input_emit)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [vterm.h:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L418) · [vterm.h:421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L421)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_4452c67a1ff86acb).
@@ -2232,10 +2264,10 @@ Examples:
 
   Псевдоним обратной совместимости на короткое время, когда он был в 0.3-RC1.
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_screen_enable_altscreen`](../../docs/core_catalog/bindings/ui.lm2#L11155):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_enable_altscreen(screen := input_screen; altscreen := input_altscreen)
+  ui\terminal\libvterm\vterm_screen_enable_altscreen(input_screen input_altscreen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2246,10 +2278,10 @@ Examples:
 
 - [`ui\terminal\vterm_screen_enable_reflow`](../../docs/core_catalog/bindings/ui.lm2#L11103)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_screen_enable_reflow`](../../docs/core_catalog/bindings/ui.lm2#L11103):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_enable_reflow(screen := input_screen; reflow := input_reflow)
+  ui\terminal\libvterm\vterm_screen_enable_reflow(input_screen input_reflow)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2260,10 +2292,10 @@ Examples:
 
 - [`ui\terminal\vterm_screen_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L11130)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_screen_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L11130):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_set_callbacks(screen := input_screen; callbacks := input_callbacks; user := input_user)
+  ui\terminal\libvterm\vterm_screen_set_callbacks(input_screen input_callbacks input_user)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2274,10 +2306,10 @@ Examples:
 
 - [`ui\terminal\vterm_screen_set_damage_merge`](../../docs/core_catalog/bindings/ui.lm2#L11092)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_screen_set_damage_merge`](../../docs/core_catalog/bindings/ui.lm2#L11092):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_set_damage_merge(screen := input_screen; size := input_size)
+  ui\terminal\libvterm\vterm_screen_set_damage_merge(input_screen input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2288,10 +2320,10 @@ Examples:
 
 - [`ui\terminal\vterm_screen_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L11143)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_screen_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L11143):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_set_unrecognised_fallbacks(screen := input_screen; fallbacks := input_fallbacks; user := input_user)
+  ui\terminal\libvterm\vterm_screen_set_unrecognised_fallbacks(input_screen input_fallbacks input_user)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2302,10 +2334,10 @@ Examples:
 
 - [`ui\terminal\vterm_state_set_bold_highbright`](../../docs/core_catalog/bindings/ui.lm2#L11259)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_state_set_bold_highbright`](../../docs/core_catalog/bindings/ui.lm2#L11259):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_set_bold_highbright(state := input_state; bold_is_highbright := input_bold_is_highbright)
+  ui\terminal\libvterm\vterm_state_set_bold_highbright(input_state input_bold_is_highbright)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2316,10 +2348,10 @@ Examples:
 
 - [`ui\terminal\vterm_state_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L11235)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_state_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L11235):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_set_callbacks(state := input_state; callbacks := input_callbacks; user := input_user)
+  ui\terminal\libvterm\vterm_state_set_callbacks(input_state input_callbacks input_user)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2330,10 +2362,10 @@ Examples:
 
 - [`ui\terminal\vterm_state_set_selection_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L11222)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_state_set_selection_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L11222):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_set_selection_callbacks(state := input_state; callbacks := input_callbacks; user := input_user; buffer := input_buffer; buflen := input_buflen)
+  ui\terminal\libvterm\vterm_state_set_selection_callbacks(input_state input_callbacks input_user input_buffer input_buflen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2344,10 +2376,10 @@ Examples:
 
 - [`ui\terminal\vterm_state_set_termprop`](../../docs/core_catalog/bindings/ui.lm2#L11179)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_state_set_termprop`](../../docs/core_catalog/bindings/ui.lm2#L11179):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_set_termprop(state := input_state; prop := input_prop; val := input_val)
+  ui\terminal\libvterm\vterm_state_set_termprop(input_state input_prop input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2358,10 +2390,10 @@ Examples:
 
 - [`ui\terminal\vterm_state_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L11248)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_state_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L11248):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_set_unrecognised_fallbacks(state := input_state; fallbacks := input_fallbacks; user := input_user)
+  ui\terminal\libvterm\vterm_state_set_unrecognised_fallbacks(input_state input_fallbacks input_user)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2380,10 +2412,10 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   Освободите потенциально пользовательский pointer выделения (в частности, результат, возвращаемый из `ic_readline`)
 
-  **Форма вызова:**
+  **Форма вызова [`ic_free`](../../docs/core_catalog/bindings/ui.lm2#L10551):**
 
   ```lm2
-  ui\terminal\isocline\ic_free(p := input_p)
+  ui\terminal\isocline\ic_free(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2410,6 +2442,14 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Файл с текстом и экранированными последовательностями либо stdin; тестовые двоичные и медиафайлы не требуются.
 
+  **Форма вызова [`vterm_free`](../../docs/core_catalog/bindings/ui.lm2#L11466):**
+
+  ```lm2
+  ui\terminal\libvterm\vterm_free(input_vt)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [vterm.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L345) · [vterm-dump.c:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libvterm/bin/vterm-dump.c#L242)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_07121186a227ba91).
@@ -2431,7 +2471,7 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   Получите текущий маркер приглашения продолжения.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_get_continuation_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L10479):**
 
   ```lm2
   ui\terminal\isocline\ic_get_continuation_prompt_marker()
@@ -2447,7 +2487,7 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   Получите текущий маркер подсказки.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_get_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L10485):**
 
   ```lm2
   ui\terminal\isocline\ic_get_prompt_marker()
@@ -2463,10 +2503,10 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   Есть ли у нас уже какие-то доработки?
 
-  **Форма вызова:**
+  **Форма вызова [`ic_has_completions`](../../docs/core_catalog/bindings/ui.lm2#L9996):**
 
   ```lm2
-  ui\terminal\isocline\ic_has_completions(cenv := input_cenv)
+  ui\terminal\isocline\ic_has_completions(input_cenv)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2477,10 +2517,10 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
 - [`ui\terminal\vterm_check_version`](../../docs/core_catalog/bindings/ui.lm2#L10786)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_check_version`](../../docs/core_catalog/bindings/ui.lm2#L10786):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_check_version(major := input_major; minor := input_minor)
+  ui\terminal\libvterm\vterm_check_version(input_major input_minor)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2491,10 +2531,10 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
 - [`ui\terminal\vterm_get_prop_type`](../../docs/core_catalog/bindings/ui.lm2#L10720)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_get_prop_type`](../../docs/core_catalog/bindings/ui.lm2#L10720):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_get_prop_type(prop := input_prop)
+  ui\terminal\libvterm\vterm_get_prop_type(input_prop)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2505,10 +2545,10 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
 - [`ui\terminal\vterm_get_size`](../../docs/core_catalog/bindings/ui.lm2#L11022)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_get_size`](../../docs/core_catalog/bindings/ui.lm2#L11022):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_get_size(vt := input_vt; rowsp := input_rowsp; colsp := input_colsp)
+  ui\terminal\libvterm\vterm_get_size(input_vt input_rowsp input_colsp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2519,10 +2559,10 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
 - [`ui\terminal\vterm_parser_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L11440)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_parser_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L11440):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_parser_get_cbdata(vt := input_vt)
+  ui\terminal\libvterm\vterm_parser_get_cbdata(input_vt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2533,10 +2573,10 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
 - [`ui\terminal\vterm_screen_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L11486)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_screen_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L11486):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_get_cbdata(screen := input_screen)
+  ui\terminal\libvterm\vterm_screen_get_cbdata(input_screen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2547,10 +2587,10 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
 - [`ui\terminal\vterm_screen_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L11491)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_screen_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L11491):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_get_unrecognised_fbdata(screen := input_screen)
+  ui\terminal\libvterm\vterm_screen_get_unrecognised_fbdata(input_screen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2561,10 +2601,10 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
 - [`ui\terminal\vterm_screen_is_eol`](../../docs/core_catalog/bindings/ui.lm2#L10857)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_screen_is_eol`](../../docs/core_catalog/bindings/ui.lm2#L10857):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_is_eol(screen := input_screen; pos := input_pos)
+  ui\terminal\libvterm\vterm_screen_is_eol(input_screen input_pos)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2575,10 +2615,10 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
 - [`ui\terminal\vterm_set_size`](../../docs/core_catalog/bindings/ui.lm2#L11387)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_set_size`](../../docs/core_catalog/bindings/ui.lm2#L11387):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_set_size(vt := input_vt; rows := input_rows; cols := input_cols)
+  ui\terminal\libvterm\vterm_set_size(input_vt input_rows input_cols)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2589,10 +2629,10 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
 - [`ui\terminal\vterm_state_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L11509)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_state_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L11509):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_get_cbdata(state := input_state)
+  ui\terminal\libvterm\vterm_state_get_cbdata(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2603,10 +2643,10 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
 - [`ui\terminal\vterm_state_get_lineinfo`](../../docs/core_catalog/bindings/ui.lm2#L10959)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_state_get_lineinfo`](../../docs/core_catalog/bindings/ui.lm2#L10959):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_get_lineinfo(state := input_state; row := input_row)
+  ui\terminal\libvterm\vterm_state_get_lineinfo(input_state input_row)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2617,10 +2657,10 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
 - [`ui\terminal\vterm_state_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L11514)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_state_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L11514):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_get_unrecognised_fbdata(state := input_state)
+  ui\terminal\libvterm\vterm_state_get_unrecognised_fbdata(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2646,7 +2686,7 @@ Ic_term_init/reset вызываются без аргументов и подг�
 
   Инициализируйте с помощью пользовательских function распределения. Эту function следует вызывать как первую function в программе!
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `ic_init_custom_alloc`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [isocline.h:608](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L608) · [isocline.h:610](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L610)
 
@@ -2656,10 +2696,10 @@ Ic_term_init/reset вызываются без аргументов и подг�
 
   Выделить с помощью текущего memory allocator.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_malloc`](../../docs/core_catalog/bindings/ui.lm2#L10562):**
 
   ```lm2
-  ui\terminal\isocline\ic_malloc(sz := input_sz)
+  ui\terminal\isocline\ic_malloc(input_sz)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2672,7 +2712,7 @@ Ic_term_init/reset вызываются без аргументов и подг�
 
   ------------------------------------------------------------ Терминал -------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`ic_term_init`](../../docs/core_catalog/bindings/ui.lm2#L10535):**
 
   ```lm2
   ui\terminal\isocline\ic_term_init()
@@ -2688,7 +2728,7 @@ Ic_term_init/reset вызываются без аргументов и подг�
 
   Сбросьте атрибуты текста.
 
-  **Форма вызова:**
+  **Форма вызова [`ic_term_reset`](../../docs/core_catalog/bindings/ui.lm2#L10541):**
 
   ```lm2
   ui\terminal\isocline\ic_term_reset()
@@ -2724,6 +2764,14 @@ Ic_term_init/reset вызываются без аргументов и подг�
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Файл с текстом и экранированными последовательностями либо stdin; тестовые двоичные и медиафайлы не требуются.
 
+  **Форма вызова [`vterm_new`](../../docs/core_catalog/bindings/ui.lm2#L10798):**
+
+  ```lm2
+  ui\terminal\libvterm\vterm_new(input_rows input_cols)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [vterm.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L340) · [vterm.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L341)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_89640449f9e1bbb3).
@@ -2732,10 +2780,10 @@ Ic_term_init/reset вызываются без аргументов и подг�
 
   Эти ярлыки обычно не рекомендуются в пользу простого использования vterm_build().
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_new_with_allocator`](../../docs/core_catalog/bindings/ui.lm2#L11039):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_new_with_allocator(rows := input_rows; cols := input_cols; funcs := input_funcs; allocdata := input_allocdata)
+  ui\terminal\libvterm\vterm_new_with_allocator(input_rows input_cols input_funcs input_allocdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2746,10 +2794,10 @@ Ic_term_init/reset вызываются без аргументов и подг�
 
 - [`ui\terminal\vterm_screen_reset`](../../docs/core_catalog/bindings/ui.lm2#L11165)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_screen_reset`](../../docs/core_catalog/bindings/ui.lm2#L11165):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_reset(screen := input_screen; hard := input_hard)
+  ui\terminal\libvterm\vterm_screen_reset(input_screen input_hard)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2760,10 +2808,10 @@ Ic_term_init/reset вызываются без аргументов и подг�
 
 - [`ui\terminal\vterm_state_reset`](../../docs/core_catalog/bindings/ui.lm2#L11269)
 
-  **Форма вызова:**
+  **Форма вызова [`vterm_state_reset`](../../docs/core_catalog/bindings/ui.lm2#L11269):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_reset(state := input_state; hard := input_hard)
+  ui\terminal\libvterm\vterm_state_reset(input_state input_hard)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

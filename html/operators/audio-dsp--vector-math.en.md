@@ -38,7 +38,7 @@ MatrixProduct:
     unsigned: columns
     return: int
     run:
-        return: audio\dsp\liquid_dsp\matrixf_mul(_x := x; _rx := rows; _cx := inner; _y := y; _ry := inner; _cy := columns; _z := z; _rz := rows; _cz := columns)
+        return: audio\dsp\liquid_dsp\matrixf_mul(_x := x, _rx := rows, _cx := inner, _y := y, _ry := inner, _cy := columns, _z := z, _rz := rows, _cz := columns)
 ```
 
 The template forwards pointers and dimensions directly into the adapter DATA and returns its native `int`; it does not allocate these buffers. Execution status: `NOT_RUN`.
@@ -63,10 +63,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`dotprod_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5024):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\dotprod_cccf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -79,10 +79,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Create vector dot product object
 
-  **Call shape:**
+  **Call shape [`dotprod_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L24619):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_create(_v := input__v; _n := input__n)
+  audio\dsp\liquid_dsp\dotprod_cccf_create(input__v input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -95,10 +95,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Create vector dot product object with time-reversed coefficients
 
-  **Call shape:**
+  **Call shape [`dotprod_cccf_create_rev`](../../docs/core_catalog/bindings/audio.lm2#L24626):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_create_rev(_v := input__v; _n := input__n)
+  audio\dsp\liquid_dsp\dotprod_cccf_create_rev(input__v input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -111,10 +111,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Destroy dotprod object, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`dotprod_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5034):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\dotprod_cccf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -127,10 +127,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Execute dot product on an input array
 
-  **Call shape:**
+  **Call shape [`dotprod_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13374):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\dotprod_cccf_execute(input__q input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -143,10 +143,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Print dotprod object internals to standard output
 
-  **Call shape:**
+  **Call shape [`dotprod_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L5040):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\dotprod_cccf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -159,10 +159,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Re-create dot product object of potentially a different length with different coefficients. If the length of the dot product object does not change, no memory reallocation is invoked.
 
-  **Call shape:**
+  **Call shape [`dotprod_cccf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L13390):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_recreate(_q := input__q; _v := input__v; _n := input__n)
+  audio\dsp\liquid_dsp\dotprod_cccf_recreate(input__q input__v input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -175,10 +175,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Re-create dot product object of potentially a different length with different coefficients. If the length of the dot product object does not change, no memory reallocation is invoked. Filter coefficients are stored in reverse order.
 
-  **Call shape:**
+  **Call shape [`dotprod_cccf_recreate_rev`](../../docs/core_catalog/bindings/audio.lm2#L13400):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_recreate_rev(_q := input__q; _v := input__v; _n := input__n)
+  audio\dsp\liquid_dsp\dotprod_cccf_recreate_rev(input__q input__v input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -191,10 +191,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Run dot product without creating object. This is less efficient than creating the object as it is an unoptimized portable implementation that doesn't take advantage of processor extensions. It is meant to provide a baseline for performance comparison and a convenient way to invoke a dot product operation when fast operation is not necessary.
 
-  **Call shape:**
+  **Call shape [`dotprod_cccf_run`](../../docs/core_catalog/bindings/audio.lm2#L24445):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_run(_v := input__v; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\dotprod_cccf_run(input__v input__x input__n input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -207,10 +207,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   This provides the same unoptimized operation as the 'run()' method above, but with the loop unrolled by a factor of 4. It is marginally faster than 'run()' without unrolling the loop.
 
-  **Call shape:**
+  **Call shape [`dotprod_cccf_run4`](../../docs/core_catalog/bindings/audio.lm2#L24455):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_run4(_v := input__v; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\dotprod_cccf_run4(input__v input__x input__n input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -223,10 +223,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Select runtime execution method. This is set automatically during object creation; however pulling this to a public method allows the user to override automatic selection and simplifies internal testing.
 
-  **Call shape:**
+  **Call shape [`dotprod_cccf_runtime_select`](../../docs/core_catalog/bindings/audio.lm2#L13359):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_runtime_select(_q := input__q; _select := input__select)
+  audio\dsp\liquid_dsp\dotprod_cccf_runtime_select(input__q input__select)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -239,10 +239,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`dotprod_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5051):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\dotprod_crcf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -255,10 +255,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Create vector dot product object
 
-  **Call shape:**
+  **Call shape [`dotprod_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L26349):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_create(_v := input__v; _n := input__n)
+  audio\dsp\liquid_dsp\dotprod_crcf_create(input__v input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -271,10 +271,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Create vector dot product object with time-reversed coefficients
 
-  **Call shape:**
+  **Call shape [`dotprod_crcf_create_rev`](../../docs/core_catalog/bindings/audio.lm2#L26356):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_create_rev(_v := input__v; _n := input__n)
+  audio\dsp\liquid_dsp\dotprod_crcf_create_rev(input__v input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -287,10 +287,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Destroy dotprod object, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`dotprod_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5061):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\dotprod_crcf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -303,10 +303,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Execute dot product on an input array
 
-  **Call shape:**
+  **Call shape [`dotprod_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13429):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\dotprod_crcf_execute(input__q input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -319,10 +319,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Print dotprod object internals to standard output
 
-  **Call shape:**
+  **Call shape [`dotprod_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L5067):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\dotprod_crcf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -335,10 +335,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Re-create dot product object of potentially a different length with different coefficients. If the length of the dot product object does not change, no memory reallocation is invoked.
 
-  **Call shape:**
+  **Call shape [`dotprod_crcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L13445):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_recreate(_q := input__q; _v := input__v; _n := input__n)
+  audio\dsp\liquid_dsp\dotprod_crcf_recreate(input__q input__v input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -351,10 +351,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Re-create dot product object of potentially a different length with different coefficients. If the length of the dot product object does not change, no memory reallocation is invoked. Filter coefficients are stored in reverse order.
 
-  **Call shape:**
+  **Call shape [`dotprod_crcf_recreate_rev`](../../docs/core_catalog/bindings/audio.lm2#L13455):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_recreate_rev(_q := input__q; _v := input__v; _n := input__n)
+  audio\dsp\liquid_dsp\dotprod_crcf_recreate_rev(input__q input__v input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -367,10 +367,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Run dot product without creating object. This is less efficient than creating the object as it is an unoptimized portable implementation that doesn't take advantage of processor extensions. It is meant to provide a baseline for performance comparison and a convenient way to invoke a dot product operation when fast operation is not necessary.
 
-  **Call shape:**
+  **Call shape [`dotprod_crcf_run`](../../docs/core_catalog/bindings/audio.lm2#L26000):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_run(_v := input__v; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\dotprod_crcf_run(input__v input__x input__n input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -383,10 +383,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   This provides the same unoptimized operation as the 'run()' method above, but with the loop unrolled by a factor of 4. It is marginally faster than 'run()' without unrolling the loop.
 
-  **Call shape:**
+  **Call shape [`dotprod_crcf_run4`](../../docs/core_catalog/bindings/audio.lm2#L26010):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_run4(_v := input__v; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\dotprod_crcf_run4(input__v input__x input__n input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -399,10 +399,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Select runtime execution method. This is set automatically during object creation; however pulling this to a public method allows the user to override automatic selection and simplifies internal testing.
 
-  **Call shape:**
+  **Call shape [`dotprod_crcf_runtime_select`](../../docs/core_catalog/bindings/audio.lm2#L13414):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_runtime_select(_q := input__q; _select := input__select)
+  audio\dsp\liquid_dsp\dotprod_crcf_runtime_select(input__q input__select)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -415,10 +415,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`dotprod_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5078):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\dotprod_rrrf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -431,10 +431,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Create vector dot product object
 
-  **Call shape:**
+  **Call shape [`dotprod_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L26368):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_create(_v := input__v; _n := input__n)
+  audio\dsp\liquid_dsp\dotprod_rrrf_create(input__v input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -447,10 +447,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Create vector dot product object with time-reversed coefficients
 
-  **Call shape:**
+  **Call shape [`dotprod_rrrf_create_rev`](../../docs/core_catalog/bindings/audio.lm2#L26375):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_create_rev(_v := input__v; _n := input__n)
+  audio\dsp\liquid_dsp\dotprod_rrrf_create_rev(input__v input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -463,10 +463,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Destroy dotprod object, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`dotprod_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5088):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\dotprod_rrrf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -479,10 +479,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Execute dot product on an input array
 
-  **Call shape:**
+  **Call shape [`dotprod_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13484):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\dotprod_rrrf_execute(input__q input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -495,10 +495,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Print dotprod object internals to standard output
 
-  **Call shape:**
+  **Call shape [`dotprod_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L5094):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_print(_q := input__q)
+  audio\dsp\liquid_dsp\dotprod_rrrf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -511,10 +511,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Re-create dot product object of potentially a different length with different coefficients. If the length of the dot product object does not change, no memory reallocation is invoked.
 
-  **Call shape:**
+  **Call shape [`dotprod_rrrf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L13500):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_recreate(_q := input__q; _v := input__v; _n := input__n)
+  audio\dsp\liquid_dsp\dotprod_rrrf_recreate(input__q input__v input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -527,10 +527,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Re-create dot product object of potentially a different length with different coefficients. If the length of the dot product object does not change, no memory reallocation is invoked. Filter coefficients are stored in reverse order.
 
-  **Call shape:**
+  **Call shape [`dotprod_rrrf_recreate_rev`](../../docs/core_catalog/bindings/audio.lm2#L13510):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_recreate_rev(_q := input__q; _v := input__v; _n := input__n)
+  audio\dsp\liquid_dsp\dotprod_rrrf_recreate_rev(input__q input__v input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -543,10 +543,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Run dot product without creating object. This is less efficient than creating the object as it is an unoptimized portable implementation that doesn't take advantage of processor extensions. It is meant to provide a baseline for performance comparison and a convenient way to invoke a dot product operation when fast operation is not necessary.
 
-  **Call shape:**
+  **Call shape [`dotprod_rrrf_run`](../../docs/core_catalog/bindings/audio.lm2#L26199):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_run(_v := input__v; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\dotprod_rrrf_run(input__v input__x input__n input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -559,10 +559,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   This provides the same unoptimized operation as the 'run()' method above, but with the loop unrolled by a factor of 4. It is marginally faster than 'run()' without unrolling the loop.
 
-  **Call shape:**
+  **Call shape [`dotprod_rrrf_run4`](../../docs/core_catalog/bindings/audio.lm2#L26209):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_run4(_v := input__v; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\dotprod_rrrf_run4(input__v input__x input__n input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -575,10 +575,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Select runtime execution method. This is set automatically during object creation; however pulling this to a public method allows the user to override automatic selection and simplifies internal testing.
 
-  **Call shape:**
+  **Call shape [`dotprod_rrrf_runtime_select`](../../docs/core_catalog/bindings/audio.lm2#L13469):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_runtime_select(_q := input__q; _select := input__select)
+  audio\dsp\liquid_dsp\dotprod_rrrf_runtime_select(input__q input__select)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -591,10 +591,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   compute binary dot-product between two integers
 
-  **Call shape:**
+  **Call shape [`liquid_bdotprod`](../../docs/core_catalog/bindings/audio.lm2#L30803):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_bdotprod(_x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\liquid_bdotprod(input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -607,10 +607,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   compute binary dot products on 16-bit words
 
-  **Call shape:**
+  **Call shape [`liquid_bdotprod_uint16`](../../docs/core_catalog/bindings/audio.lm2#L11217):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_bdotprod_uint16(_x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\liquid_bdotprod_uint16(input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -623,10 +623,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   compute binary dot products on 32-bit words
 
-  **Call shape:**
+  **Call shape [`liquid_bdotprod_uint32`](../../docs/core_catalog/bindings/audio.lm2#L11246):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_bdotprod_uint32(_x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\liquid_bdotprod_uint32(input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -639,10 +639,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   compute binary dot products on 8-bit words
 
-  **Call shape:**
+  **Call shape [`liquid_bdotprod_uint8`](../../docs/core_catalog/bindings/audio.lm2#L11275):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_bdotprod_uint8(_x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\liquid_bdotprod_uint8(input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -653,10 +653,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
 - [`audio\dsp\liquid_sumsqcf`](../../docs/core_catalog/bindings/audio.lm2#L24637)
 
-  **Call shape:**
+  **Call shape [`liquid_sumsqcf`](../../docs/core_catalog/bindings/audio.lm2#L24637):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_sumsqcf(_v := input__v; _n := input__n)
+  audio\dsp\liquid_dsp\liquid_sumsqcf(input__v input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -669,10 +669,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   sum squared methods
 
-  **Call shape:**
+  **Call shape [`liquid_sumsqf`](../../docs/core_catalog/bindings/audio.lm2#L26387):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_sumsqf(_v := input__v; _n := input__n)
+  audio\dsp\liquid_dsp\liquid_sumsqf(input__v input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -695,10 +695,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   compare two values (e.g. qsort), single-precision float
 
-  **Call shape:**
+  **Call shape [`liquid_compare_float`](../../docs/core_catalog/bindings/audio.lm2#L7983):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_compare_float(_a := input__a; _b := input__b)
+  audio\dsp\liquid_dsp\liquid_compare_float(input__a input__b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -711,10 +711,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute absolute value of each element: y[i] = |x[i]|
 
-  **Call shape:**
+  **Call shape [`liquid_vectorcf_abs`](../../docs/core_catalog/bindings/audio.lm2#L25041):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorcf_abs(_x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\liquid_vectorcf_abs(input__x input__n input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -727,10 +727,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Add each element pointwise: z[i] = x[i] + y[i]
 
-  **Call shape:**
+  **Call shape [`liquid_vectorcf_add`](../../docs/core_catalog/bindings/audio.lm2#L24486):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorcf_add(_x := input__x; _y := input__y; _n := input__n; _z := input__z)
+  audio\dsp\liquid_dsp\liquid_vectorcf_add(input__x input__y input__n input__z)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -743,10 +743,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Add scalar to each element: y[i] = x[i] + c
 
-  **Call shape:**
+  **Call shape [`liquid_vectorcf_addscalar`](../../docs/core_catalog/bindings/audio.lm2#L24699):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorcf_addscalar(_x := input__x; _n := input__n; _c := input__c; _y := input__y)
+  audio\dsp\liquid_dsp\liquid_vectorcf_addscalar(input__x input__n input__c input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -759,10 +759,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute angle of each element: theta[i] = arg{ x[i] }
 
-  **Call shape:**
+  **Call shape [`liquid_vectorcf_carg`](../../docs/core_catalog/bindings/audio.lm2#L25028):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorcf_carg(_x := input__x; _n := input__n; _theta := input__theta)
+  audio\dsp\liquid_dsp\liquid_vectorcf_carg(input__x input__n input__theta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -775,10 +775,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute complex phase rotation: x[i] = exp{j theta[i]}
 
-  **Call shape:**
+  **Call shape [`liquid_vectorcf_cexpj`](../../docs/core_catalog/bindings/audio.lm2#L26542):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorcf_cexpj(_theta := input__theta; _n := input__n; _x := input__x)
+  audio\dsp\liquid_dsp\liquid_vectorcf_cexpj(input__theta input__n input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -791,7 +791,7 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Initialize vector with scalar: x[i] = c (scalar)
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `liquid_vectorcf_init`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [liquid.h:11030](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11030) · [liquid.h:11093](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11093)
 
@@ -801,10 +801,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Multiply each element pointwise: z[i] = x[i] * y[i]
 
-  **Call shape:**
+  **Call shape [`liquid_vectorcf_mul`](../../docs/core_catalog/bindings/audio.lm2#L24495):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorcf_mul(_x := input__x; _y := input__y; _n := input__n; _z := input__z)
+  audio\dsp\liquid_dsp\liquid_vectorcf_mul(input__x input__y input__n input__z)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -817,10 +817,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Multiply each element with scalar: y[i] = x[i] * c
 
-  **Call shape:**
+  **Call shape [`liquid_vectorcf_mulscalar`](../../docs/core_catalog/bindings/audio.lm2#L24708):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorcf_mulscalar(_x := input__x; _n := input__n; _c := input__c; _y := input__y)
+  audio\dsp\liquid_dsp\liquid_vectorcf_mulscalar(input__x input__n input__c input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -833,10 +833,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute l-2 norm: sqrt{ sum{ |x|^2 } }
 
-  **Call shape:**
+  **Call shape [`liquid_vectorcf_norm`](../../docs/core_catalog/bindings/audio.lm2#L24649):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorcf_norm(_x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\liquid_vectorcf_norm(input__x input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -849,10 +849,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Scale vector elements by l-2 norm: y[i] = x[i]/norm(x)
 
-  **Call shape:**
+  **Call shape [`liquid_vectorcf_normalize`](../../docs/core_catalog/bindings/audio.lm2#L24894):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorcf_normalize(_x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\liquid_vectorcf_normalize(input__x input__n input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -865,7 +865,7 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute l-p norm: { sum{ |x|^p } }^(1/p)
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `liquid_vectorcf_pnorm`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [liquid.h:11082](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11082) · [liquid.h:11093](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11093)
 
@@ -875,7 +875,7 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute sum of squares: sum{ |x|^2 }
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `liquid_vectorcf_sumsq`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [liquid.h:11074](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11074) · [liquid.h:11093](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11093)
 
@@ -885,10 +885,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute absolute value of each element: y[i] = |x[i]|
 
-  **Call shape:**
+  **Call shape [`liquid_vectorf_abs`](../../docs/core_catalog/bindings/audio.lm2#L26627):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorf_abs(_x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\liquid_vectorf_abs(input__x input__n input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -901,10 +901,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Add each element pointwise: z[i] = x[i] + y[i]
 
-  **Call shape:**
+  **Call shape [`liquid_vectorf_add`](../../docs/core_catalog/bindings/audio.lm2#L26240):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorf_add(_x := input__x; _y := input__y; _n := input__n; _z := input__z)
+  audio\dsp\liquid_dsp\liquid_vectorf_add(input__x input__y input__n input__z)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -917,10 +917,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Add scalar to each element: y[i] = x[i] + c
 
-  **Call shape:**
+  **Call shape [`liquid_vectorf_addscalar`](../../docs/core_catalog/bindings/audio.lm2#L26473):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorf_addscalar(_x := input__x; _n := input__n; _c := input__c; _y := input__y)
+  audio\dsp\liquid_dsp\liquid_vectorf_addscalar(input__x input__n input__c input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -933,10 +933,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute angle of each element: theta[i] = arg{ x[i] }
 
-  **Call shape:**
+  **Call shape [`liquid_vectorf_carg`](../../docs/core_catalog/bindings/audio.lm2#L26600):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorf_carg(_x := input__x; _n := input__n; _theta := input__theta)
+  audio\dsp\liquid_dsp\liquid_vectorf_carg(input__x input__n input__theta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -949,10 +949,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute complex phase rotation: x[i] = exp{j theta[i]}
 
-  **Call shape:**
+  **Call shape [`liquid_vectorf_cexpj`](../../docs/core_catalog/bindings/audio.lm2#L26587):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorf_cexpj(_theta := input__theta; _n := input__n; _x := input__x)
+  audio\dsp\liquid_dsp\liquid_vectorf_cexpj(input__theta input__n input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -965,7 +965,7 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Initialize vector with scalar: x[i] = c (scalar)
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `liquid_vectorf_init`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [liquid.h:11030](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11030) · [liquid.h:11092](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11092)
 
@@ -975,10 +975,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Multiply each element pointwise: z[i] = x[i] * y[i]
 
-  **Call shape:**
+  **Call shape [`liquid_vectorf_mul`](../../docs/core_catalog/bindings/audio.lm2#L26249):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorf_mul(_x := input__x; _y := input__y; _n := input__n; _z := input__z)
+  audio\dsp\liquid_dsp\liquid_vectorf_mul(input__x input__y input__n input__z)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -991,10 +991,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Multiply each element with scalar: y[i] = x[i] * c
 
-  **Call shape:**
+  **Call shape [`liquid_vectorf_mulscalar`](../../docs/core_catalog/bindings/audio.lm2#L26482):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorf_mulscalar(_x := input__x; _n := input__n; _c := input__c; _y := input__y)
+  audio\dsp\liquid_dsp\liquid_vectorf_mulscalar(input__x input__n input__c input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1007,10 +1007,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute l-2 norm: sqrt{ sum{ |x|^2 } }
 
-  **Call shape:**
+  **Call shape [`liquid_vectorf_norm`](../../docs/core_catalog/bindings/audio.lm2#L26399):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorf_norm(_x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\liquid_vectorf_norm(input__x input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1023,10 +1023,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Scale vector elements by l-2 norm: y[i] = x[i]/norm(x)
 
-  **Call shape:**
+  **Call shape [`liquid_vectorf_normalize`](../../docs/core_catalog/bindings/audio.lm2#L26635):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorf_normalize(_x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\liquid_vectorf_normalize(input__x input__n input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1039,7 +1039,7 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute l-p norm: { sum{ |x|^p } }^(1/p)
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `liquid_vectorf_pnorm`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [liquid.h:11082](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11082) · [liquid.h:11092](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11092)
 
@@ -1049,7 +1049,7 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute sum of squares: sum{ |x|^2 }
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `liquid_vectorf_sumsq`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [liquid.h:11074](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11074) · [liquid.h:11092](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11092)
 
@@ -1067,10 +1067,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   append a log message to the logger with variable arguments
 
-  **Call shape:**
+  **Call shape [`liquid_vlog`](../../docs/core_catalog/bindings/audio.lm2#L18239):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vlog(_q := input__q; _level := input__level; _file := input__file; _line := input__line; _format := input__format; _ap := input__ap)
+  audio\dsp\liquid_dsp\liquid_vlog(input__q input__level input__file input__line input__format input__ap)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1093,10 +1093,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform point-wise addition between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\). That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}+\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
 
-  **Call shape:**
+  **Call shape [`matrix_add`](../../docs/core_catalog/bindings/audio.lm2#L25418):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_add(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrix_add(input__x input__y input__z input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1109,10 +1109,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Augment two matrices \(\vec{X}\) and \(\vec{Y}\), storing the result in \(\vec{Z}\) NOTE: _rz = _rx = _ry, _rx = _ry, and _cz = _cx + _cy
 
-  **Call shape:**
+  **Call shape [`matrix_aug`](../../docs/core_catalog/bindings/audio.lm2#L25902):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_aug(_x := input__x; _rx := input__rx; _cx := input__cx; _y := input__y; _ry := input__ry; _cy := input__cy; _z := input__z; _rz := input__rz; _cz := input__cz)
+  audio\dsp\liquid_dsp\matrix_aug(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1125,10 +1125,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Solve linear system of equations using conjugate gradient method.
 
-  **Call shape:**
+  **Call shape [`matrix_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L25632):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_cgsolve(_A := input__A; _n := input__n; _b := input__b; _x := input__x; _opts := input__opts)
+  audio\dsp\liquid_dsp\matrix_cgsolve(input__A input__n input__b input__x input__opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1141,10 +1141,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute Cholesky decomposition of a symmetric/Hermitian positive-definite matrix as \( \vec{A} = \vec{L}\vec{L}^T \)
 
-  **Call shape:**
+  **Call shape [`matrix_chol`](../../docs/core_catalog/bindings/audio.lm2#L25583):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_chol(_a := input__a; _n := input__n; _l := input__l)
+  audio\dsp\liquid_dsp\matrix_chol(input__a input__n input__l)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1157,10 +1157,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute the determinant of a square matrix \(\vec{X}\)
 
-  **Call shape:**
+  **Call shape [`matrix_det`](../../docs/core_catalog/bindings/audio.lm2#L25678):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_det(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrix_det(input__x input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1173,10 +1173,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Solve \(\vec{X} = \vec{Y} \vec{Z}\) for \(\vec{Z}\) for square matrices of size \(n\)
 
-  **Call shape:**
+  **Call shape [`matrix_div`](../../docs/core_catalog/bindings/audio.lm2#L25397):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_div(_x := input__x; _y := input__y; _z := input__z; _n := input__n)
+  audio\dsp\liquid_dsp\matrix_div(input__x input__y input__z input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1189,10 +1189,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Generate the identity square matrix of size \(n\)
 
-  **Call shape:**
+  **Call shape [`matrix_eye`](../../docs/core_catalog/bindings/audio.lm2#L25537):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_eye(_x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\matrix_eye(input__x input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1205,10 +1205,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform Gauss-Jordan elimination on matrix \(\vec{X}\)
 
-  **Call shape:**
+  **Call shape [`matrix_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L25692):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_gjelim(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrix_gjelim(input__x input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1221,10 +1221,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform orthonormalization using the Gram-Schmidt algorithm
 
-  **Call shape:**
+  **Call shape [`matrix_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L25757):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_gramschmidt(_A := input__A; _r := input__r; _c := input__c; _v := input__v)
+  audio\dsp\liquid_dsp\matrix_gramschmidt(input__A input__r input__c input__v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1237,10 +1237,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute the in-place Hermitian transpose of the matrix \(\vec{X}\)
 
-  **Call shape:**
+  **Call shape [`matrix_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L25700):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_hermitian(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrix_hermitian(input__x input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1253,10 +1253,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute \(\vec{X}^H\vec{X}\) on a \(m \times n\) matrix. The result is a \(n \times n\) matrix.
 
-  **Call shape:**
+  **Call shape [`matrix_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L25773):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_hermitian_mul(_x := input__x; _m := input__m; _n := input__n; _xHx := input__xHx)
+  audio\dsp\liquid_dsp\matrix_hermitian_mul(input__x input__m input__n input__xHx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1269,10 +1269,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute the inverse of a square matrix \(\vec{X}\)
 
-  **Call shape:**
+  **Call shape [`matrix_inv`](../../docs/core_catalog/bindings/audio.lm2#L25708):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_inv(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrix_inv(input__x input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1285,10 +1285,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Solve linear system of \(n\) equations: \(\vec{A}\vec{x} = \vec{b}\)
 
-  **Call shape:**
+  **Call shape [`matrix_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L25642):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_linsolve(_A := input__A; _n := input__n; _b := input__b; _x := input__x; _opts := input__opts)
+  audio\dsp\liquid_dsp\matrix_linsolve(input__A input__n input__b input__x input__opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1301,10 +1301,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform L/U/P decomposition using Crout's method
 
-  **Call shape:**
+  **Call shape [`matrix_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L25863):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_ludecomp_crout(_x := input__x; _rx := input__rx; _cx := input__cx; _l := input__l; _u := input__u; _p := input__p)
+  audio\dsp\liquid_dsp\matrix_ludecomp_crout(input__x input__rx input__cx input__l input__u input__p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1317,10 +1317,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform L/U/P decomposition, Doolittle's method
 
-  **Call shape:**
+  **Call shape [`matrix_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L25874):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_ludecomp_doolittle(_x := input__x; _rx := input__rx; _cx := input__cx; _l := input__l; _u := input__u; _p := input__p)
+  audio\dsp\liquid_dsp\matrix_ludecomp_doolittle(input__x input__rx input__cx input__l input__u input__p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1333,10 +1333,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Multiply two matrices \(\vec{X}\) and \(\vec{Y}\), storing the result in \(\vec{Z}\). NOTE: _rz = _rx, _cz = _cy, and _cx = _ry
 
-  **Call shape:**
+  **Call shape [`matrix_mul`](../../docs/core_catalog/bindings/audio.lm2#L25917):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_mul(_x := input__x; _rx := input__rx; _cx := input__cx; _y := input__y; _ry := input__ry; _cy := input__cy; _z := input__z; _rz := input__rz; _cz := input__cz)
+  audio\dsp\liquid_dsp\matrix_mul(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1349,10 +1349,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute \(\vec{X}\vec{X}^H\) on a \(m \times n\) matrix. The result is a \(m \times m\) matrix.
 
-  **Call shape:**
+  **Call shape [`matrix_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L25805):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_mul_hermitian(_x := input__x; _m := input__m; _n := input__n; _xxH := input__xxH)
+  audio\dsp\liquid_dsp\matrix_mul_hermitian(input__x input__m input__n input__xxH)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1365,10 +1365,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute \(\vec{X}\vec{X}^T\) on a \(m \times n\) matrix. The result is a \(m \times m\) matrix.
 
-  **Call shape:**
+  **Call shape [`matrix_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L25821):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_mul_transpose(_x := input__x; _m := input__m; _n := input__n; _xxT := input__xxT)
+  audio\dsp\liquid_dsp\matrix_mul_transpose(input__x input__m input__n input__xxT)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1381,10 +1381,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Generate the all-ones matrix of size \(n\)
 
-  **Call shape:**
+  **Call shape [`matrix_ones`](../../docs/core_catalog/bindings/audio.lm2#L25716):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_ones(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrix_ones(input__x input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1397,10 +1397,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform point-wise division between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}/\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
 
-  **Call shape:**
+  **Call shape [`matrix_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L25430):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_pdiv(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrix_pdiv(input__x input__y input__z input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1413,10 +1413,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Pivot on element \(\vec{X}_{i,j}\)
 
-  **Call shape:**
+  **Call shape [`matrix_pivot`](../../docs/core_catalog/bindings/audio.lm2#L25936):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_pivot(_x := input__x; _r := input__r; _c := input__c; _i := input__i; _j := input__j)
+  audio\dsp\liquid_dsp\matrix_pivot(input__x input__r input__c input__i input__j)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1429,10 +1429,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform point-wise multiplication between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j} \vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
 
-  **Call shape:**
+  **Call shape [`matrix_pmul`](../../docs/core_catalog/bindings/audio.lm2#L25442):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_pmul(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrix_pmul(input__x input__y input__z input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1445,10 +1445,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Print array as matrix to stdout
 
-  **Call shape:**
+  **Call shape [`matrix_print`](../../docs/core_catalog/bindings/audio.lm2#L25724):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_print(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrix_print(input__x input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1461,10 +1461,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform Q/R decomposition using the Gram-Schmidt algorithm such that \( \vec{A} = \vec{Q} \vec{R} \) and \( \vec{Q}^T \vec{Q} = \vec{I}_n \) and \(\vec{R\}\) is a diagonal \(m \times m\) matrix NOTE: all matrices are square
 
-  **Call shape:**
+  **Call shape [`matrix_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L25842):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_qrdecomp_gramschmidt(_a := input__a; _m := input__m; _n := input__n; _q := input__q; _r := input__r)
+  audio\dsp\liquid_dsp\matrix_qrdecomp_gramschmidt(input__a input__m input__n input__q input__r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1477,10 +1477,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform point-wise subtraction between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}-\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
 
-  **Call shape:**
+  **Call shape [`matrix_sub`](../../docs/core_catalog/bindings/audio.lm2#L25454):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_sub(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrix_sub(input__x input__y input__z input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1493,10 +1493,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Swap rows _r1 and _r2 of matrix \(\vec{X}\)
 
-  **Call shape:**
+  **Call shape [`matrix_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L25954):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_swaprows(_x := input__x; _r := input__r; _c := input__c; _r1 := input__r1; _r2 := input__r2)
+  audio\dsp\liquid_dsp\matrix_swaprows(input__x input__r input__c input__r1 input__r2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1509,10 +1509,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute the in-place transpose of the matrix \(\vec{X}\)
 
-  **Call shape:**
+  **Call shape [`matrix_trans`](../../docs/core_catalog/bindings/audio.lm2#L25732):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_trans(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrix_trans(input__x input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1525,10 +1525,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute \(\vec{X}^T\vec{X}\) on a \(m \times n\) matrix. The result is a \(n \times n\) matrix.
 
-  **Call shape:**
+  **Call shape [`matrix_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L25789):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_transpose_mul(_x := input__x; _m := input__m; _n := input__n; _xTx := input__xTx)
+  audio\dsp\liquid_dsp\matrix_transpose_mul(input__x input__m input__n input__xTx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1541,10 +1541,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Generate the all-zeros matrix of size \(n\)
 
-  **Call shape:**
+  **Call shape [`matrix_zeros`](../../docs/core_catalog/bindings/audio.lm2#L25740):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_zeros(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrix_zeros(input__x input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1557,10 +1557,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform point-wise addition between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\). That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}+\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
 
-  **Call shape:**
+  **Call shape [`matrixc_add`](../../docs/core_catalog/bindings/audio.lm2#L23666):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_add(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixc_add(input__x input__y input__z input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1573,10 +1573,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Augment two matrices \(\vec{X}\) and \(\vec{Y}\), storing the result in \(\vec{Z}\) NOTE: _rz = _rx = _ry, _rx = _ry, and _cz = _cx + _cy
 
-  **Call shape:**
+  **Call shape [`matrixc_aug`](../../docs/core_catalog/bindings/audio.lm2#L24032):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_aug(_x := input__x; _rx := input__rx; _cx := input__cx; _y := input__y; _ry := input__ry; _cy := input__cy; _z := input__z; _rz := input__rz; _cz := input__cz)
+  audio\dsp\liquid_dsp\matrixc_aug(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1589,10 +1589,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Solve linear system of equations using conjugate gradient method.
 
-  **Call shape:**
+  **Call shape [`matrixc_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L23857):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_cgsolve(_A := input__A; _n := input__n; _b := input__b; _x := input__x; _opts := input__opts)
+  audio\dsp\liquid_dsp\matrixc_cgsolve(input__A input__n input__b input__x input__opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1605,10 +1605,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute Cholesky decomposition of a symmetric/Hermitian positive-definite matrix as \( \vec{A} = \vec{L}\vec{L}^T \)
 
-  **Call shape:**
+  **Call shape [`matrixc_chol`](../../docs/core_catalog/bindings/audio.lm2#L23883):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_chol(_a := input__a; _n := input__n; _l := input__l)
+  audio\dsp\liquid_dsp\matrixc_chol(input__a input__n input__l)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1621,10 +1621,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute the determinant of a square matrix \(\vec{X}\)
 
-  **Call shape:**
+  **Call shape [`matrixc_det`](../../docs/core_catalog/bindings/audio.lm2#L23942):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_det(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixc_det(input__x input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1637,10 +1637,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Solve \(\vec{X} = \vec{Y} \vec{Z}\) for \(\vec{Z}\) for square matrices of size \(n\)
 
-  **Call shape:**
+  **Call shape [`matrixc_div`](../../docs/core_catalog/bindings/audio.lm2#L23719):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_div(_x := input__x; _y := input__y; _z := input__z; _n := input__n)
+  audio\dsp\liquid_dsp\matrixc_div(input__x input__y input__z input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1653,10 +1653,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Generate the identity square matrix of size \(n\)
 
-  **Call shape:**
+  **Call shape [`matrixc_eye`](../../docs/core_catalog/bindings/audio.lm2#L23802):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_eye(_x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\matrixc_eye(input__x input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1669,10 +1669,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform Gauss-Jordan elimination on matrix \(\vec{X}\)
 
-  **Call shape:**
+  **Call shape [`matrixc_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L23956):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_gjelim(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixc_gjelim(input__x input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1685,10 +1685,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform orthonormalization using the Gram-Schmidt algorithm
 
-  **Call shape:**
+  **Call shape [`matrixc_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L24117):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_gramschmidt(_A := input__A; _r := input__r; _c := input__c; _v := input__v)
+  audio\dsp\liquid_dsp\matrixc_gramschmidt(input__A input__r input__c input__v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1701,10 +1701,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute the in-place Hermitian transpose of the matrix \(\vec{X}\)
 
-  **Call shape:**
+  **Call shape [`matrixc_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L23964):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_hermitian(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixc_hermitian(input__x input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1717,10 +1717,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute \(\vec{X}^H\vec{X}\) on a \(m \times n\) matrix. The result is a \(n \times n\) matrix.
 
-  **Call shape:**
+  **Call shape [`matrixc_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L24133):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_hermitian_mul(_x := input__x; _m := input__m; _n := input__n; _xHx := input__xHx)
+  audio\dsp\liquid_dsp\matrixc_hermitian_mul(input__x input__m input__n input__xHx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1733,10 +1733,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute the inverse of a square matrix \(\vec{X}\)
 
-  **Call shape:**
+  **Call shape [`matrixc_inv`](../../docs/core_catalog/bindings/audio.lm2#L23972):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_inv(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixc_inv(input__x input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1749,10 +1749,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Solve linear system of \(n\) equations: \(\vec{A}\vec{x} = \vec{b}\)
 
-  **Call shape:**
+  **Call shape [`matrixc_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L23867):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_linsolve(_A := input__A; _n := input__n; _b := input__b; _x := input__x; _opts := input__opts)
+  audio\dsp\liquid_dsp\matrixc_linsolve(input__A input__n input__b input__x input__opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1765,10 +1765,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform L/U/P decomposition using Crout's method
 
-  **Call shape:**
+  **Call shape [`matrixc_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L24068):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_ludecomp_crout(_x := input__x; _rx := input__rx; _cx := input__cx; _l := input__l; _u := input__u; _p := input__p)
+  audio\dsp\liquid_dsp\matrixc_ludecomp_crout(input__x input__rx input__cx input__l input__u input__p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1781,10 +1781,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform L/U/P decomposition, Doolittle's method
 
-  **Call shape:**
+  **Call shape [`matrixc_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L24079):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_ludecomp_doolittle(_x := input__x; _rx := input__rx; _cx := input__cx; _l := input__l; _u := input__u; _p := input__p)
+  audio\dsp\liquid_dsp\matrixc_ludecomp_doolittle(input__x input__rx input__cx input__l input__u input__p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1797,10 +1797,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Multiply two matrices \(\vec{X}\) and \(\vec{Y}\), storing the result in \(\vec{Z}\). NOTE: _rz = _rx, _cz = _cy, and _cx = _ry
 
-  **Call shape:**
+  **Call shape [`matrixc_mul`](../../docs/core_catalog/bindings/audio.lm2#L24047):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_mul(_x := input__x; _rx := input__rx; _cx := input__cx; _y := input__y; _ry := input__ry; _cy := input__cy; _z := input__z; _rz := input__rz; _cz := input__cz)
+  audio\dsp\liquid_dsp\matrixc_mul(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1813,10 +1813,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute \(\vec{X}\vec{X}^H\) on a \(m \times n\) matrix. The result is a \(m \times m\) matrix.
 
-  **Call shape:**
+  **Call shape [`matrixc_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L24165):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_mul_hermitian(_x := input__x; _m := input__m; _n := input__n; _xxH := input__xxH)
+  audio\dsp\liquid_dsp\matrixc_mul_hermitian(input__x input__m input__n input__xxH)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1829,10 +1829,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute \(\vec{X}\vec{X}^T\) on a \(m \times n\) matrix. The result is a \(m \times m\) matrix.
 
-  **Call shape:**
+  **Call shape [`matrixc_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L24181):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_mul_transpose(_x := input__x; _m := input__m; _n := input__n; _xxT := input__xxT)
+  audio\dsp\liquid_dsp\matrixc_mul_transpose(input__x input__m input__n input__xxT)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1845,10 +1845,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Generate the all-ones matrix of size \(n\)
 
-  **Call shape:**
+  **Call shape [`matrixc_ones`](../../docs/core_catalog/bindings/audio.lm2#L23980):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_ones(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixc_ones(input__x input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1861,10 +1861,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform point-wise division between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}/\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
 
-  **Call shape:**
+  **Call shape [`matrixc_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L23678):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_pdiv(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixc_pdiv(input__x input__y input__z input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1877,10 +1877,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Pivot on element \(\vec{X}_{i,j}\)
 
-  **Call shape:**
+  **Call shape [`matrixc_pivot`](../../docs/core_catalog/bindings/audio.lm2#L24200):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_pivot(_x := input__x; _r := input__r; _c := input__c; _i := input__i; _j := input__j)
+  audio\dsp\liquid_dsp\matrixc_pivot(input__x input__r input__c input__i input__j)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1893,10 +1893,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform point-wise multiplication between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j} \vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
 
-  **Call shape:**
+  **Call shape [`matrixc_pmul`](../../docs/core_catalog/bindings/audio.lm2#L23690):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_pmul(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixc_pmul(input__x input__y input__z input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1909,10 +1909,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Print array as matrix to stdout
 
-  **Call shape:**
+  **Call shape [`matrixc_print`](../../docs/core_catalog/bindings/audio.lm2#L23988):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_print(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixc_print(input__x input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1925,10 +1925,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform Q/R decomposition using the Gram-Schmidt algorithm such that \( \vec{A} = \vec{Q} \vec{R} \) and \( \vec{Q}^T \vec{Q} = \vec{I}_n \) and \(\vec{R\}\) is a diagonal \(m \times m\) matrix NOTE: all matrices are square
 
-  **Call shape:**
+  **Call shape [`matrixc_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L24100):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_qrdecomp_gramschmidt(_a := input__a; _m := input__m; _n := input__n; _q := input__q; _r := input__r)
+  audio\dsp\liquid_dsp\matrixc_qrdecomp_gramschmidt(input__a input__m input__n input__q input__r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1941,10 +1941,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform point-wise subtraction between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}-\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
 
-  **Call shape:**
+  **Call shape [`matrixc_sub`](../../docs/core_catalog/bindings/audio.lm2#L23702):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_sub(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixc_sub(input__x input__y input__z input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1957,10 +1957,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Swap rows _r1 and _r2 of matrix \(\vec{X}\)
 
-  **Call shape:**
+  **Call shape [`matrixc_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L24218):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_swaprows(_x := input__x; _r := input__r; _c := input__c; _r1 := input__r1; _r2 := input__r2)
+  audio\dsp\liquid_dsp\matrixc_swaprows(input__x input__r input__c input__r1 input__r2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1973,10 +1973,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute the in-place transpose of the matrix \(\vec{X}\)
 
-  **Call shape:**
+  **Call shape [`matrixc_trans`](../../docs/core_catalog/bindings/audio.lm2#L23996):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_trans(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixc_trans(input__x input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1989,10 +1989,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute \(\vec{X}^T\vec{X}\) on a \(m \times n\) matrix. The result is a \(n \times n\) matrix.
 
-  **Call shape:**
+  **Call shape [`matrixc_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L24149):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_transpose_mul(_x := input__x; _m := input__m; _n := input__n; _xTx := input__xTx)
+  audio\dsp\liquid_dsp\matrixc_transpose_mul(input__x input__m input__n input__xTx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2005,10 +2005,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Generate the all-zeros matrix of size \(n\)
 
-  **Call shape:**
+  **Call shape [`matrixc_zeros`](../../docs/core_catalog/bindings/audio.lm2#L24004):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_zeros(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixc_zeros(input__x input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2021,10 +2021,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform point-wise addition between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\). That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}+\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
 
-  **Call shape:**
+  **Call shape [`matrixf_add`](../../docs/core_catalog/bindings/audio.lm2#L26067):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_add(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixf_add(input__x input__y input__z input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2037,10 +2037,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Augment two matrices \(\vec{X}\) and \(\vec{Y}\), storing the result in \(\vec{Z}\) NOTE: _rz = _rx = _ry, _rx = _ry, and _cz = _cx + _cy
 
-  **Call shape:**
+  **Call shape [`matrixf_aug`](../../docs/core_catalog/bindings/audio.lm2#L27093):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_aug(_x := input__x; _rx := input__rx; _cx := input__cx; _y := input__y; _ry := input__ry; _cy := input__cy; _z := input__z; _rz := input__rz; _cz := input__cz)
+  audio\dsp\liquid_dsp\matrixf_aug(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2053,10 +2053,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Solve linear system of equations using conjugate gradient method.
 
-  **Call shape:**
+  **Call shape [`matrixf_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L26670):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_cgsolve(_A := input__A; _n := input__n; _b := input__b; _x := input__x; _opts := input__opts)
+  audio\dsp\liquid_dsp\matrixf_cgsolve(input__A input__n input__b input__x input__opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2069,10 +2069,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute Cholesky decomposition of a symmetric/Hermitian positive-definite matrix as \( \vec{A} = \vec{L}\vec{L}^T \)
 
-  **Call shape:**
+  **Call shape [`matrixf_chol`](../../docs/core_catalog/bindings/audio.lm2#L26558):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_chol(_a := input__a; _n := input__n; _l := input__l)
+  audio\dsp\liquid_dsp\matrixf_chol(input__a input__n input__l)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2085,10 +2085,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute the determinant of a square matrix \(\vec{X}\)
 
-  **Call shape:**
+  **Call shape [`matrixf_det`](../../docs/core_catalog/bindings/audio.lm2#L26835):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_det(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixf_det(input__x input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2101,10 +2101,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Solve \(\vec{X} = \vec{Y} \vec{Z}\) for \(\vec{Z}\) for square matrices of size \(n\)
 
-  **Call shape:**
+  **Call shape [`matrixf_div`](../../docs/core_catalog/bindings/audio.lm2#L26046):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_div(_x := input__x; _y := input__y; _z := input__z; _n := input__n)
+  audio\dsp\liquid_dsp\matrixf_div(input__x input__y input__z input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2117,10 +2117,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Generate the identity square matrix of size \(n\)
 
-  **Call shape:**
+  **Call shape [`matrixf_eye`](../../docs/core_catalog/bindings/audio.lm2#L26411):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_eye(_x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\matrixf_eye(input__x input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2133,10 +2133,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform Gauss-Jordan elimination on matrix \(\vec{X}\)
 
-  **Call shape:**
+  **Call shape [`matrixf_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L26849):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_gjelim(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixf_gjelim(input__x input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2149,10 +2149,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform orthonormalization using the Gram-Schmidt algorithm
 
-  **Call shape:**
+  **Call shape [`matrixf_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L26914):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_gramschmidt(_A := input__A; _r := input__r; _c := input__c; _v := input__v)
+  audio\dsp\liquid_dsp\matrixf_gramschmidt(input__A input__r input__c input__v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2165,10 +2165,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute the in-place Hermitian transpose of the matrix \(\vec{X}\)
 
-  **Call shape:**
+  **Call shape [`matrixf_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L26857):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_hermitian(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixf_hermitian(input__x input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2181,10 +2181,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute \(\vec{X}^H\vec{X}\) on a \(m \times n\) matrix. The result is a \(n \times n\) matrix.
 
-  **Call shape:**
+  **Call shape [`matrixf_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L26930):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_hermitian_mul(_x := input__x; _m := input__m; _n := input__n; _xHx := input__xHx)
+  audio\dsp\liquid_dsp\matrixf_hermitian_mul(input__x input__m input__n input__xHx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2197,10 +2197,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute the inverse of a square matrix \(\vec{X}\)
 
-  **Call shape:**
+  **Call shape [`matrixf_inv`](../../docs/core_catalog/bindings/audio.lm2#L26865):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_inv(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixf_inv(input__x input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2213,10 +2213,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Solve linear system of \(n\) equations: \(\vec{A}\vec{x} = \vec{b}\)
 
-  **Call shape:**
+  **Call shape [`matrixf_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L26680):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_linsolve(_A := input__A; _n := input__n; _b := input__b; _x := input__x; _opts := input__opts)
+  audio\dsp\liquid_dsp\matrixf_linsolve(input__A input__n input__b input__x input__opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2229,10 +2229,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform L/U/P decomposition using Crout's method
 
-  **Call shape:**
+  **Call shape [`matrixf_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L27054):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_ludecomp_crout(_x := input__x; _rx := input__rx; _cx := input__cx; _l := input__l; _u := input__u; _p := input__p)
+  audio\dsp\liquid_dsp\matrixf_ludecomp_crout(input__x input__rx input__cx input__l input__u input__p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2245,10 +2245,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform L/U/P decomposition, Doolittle's method
 
-  **Call shape:**
+  **Call shape [`matrixf_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L27065):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_ludecomp_doolittle(_x := input__x; _rx := input__rx; _cx := input__cx; _l := input__l; _u := input__u; _p := input__p)
+  audio\dsp\liquid_dsp\matrixf_ludecomp_doolittle(input__x input__rx input__cx input__l input__u input__p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2261,10 +2261,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Multiply two matrices \(\vec{X}\) and \(\vec{Y}\), storing the result in \(\vec{Z}\). NOTE: _rz = _rx, _cz = _cy, and _cx = _ry
 
-  **Call shape:**
+  **Call shape [`matrixf_mul`](../../docs/core_catalog/bindings/audio.lm2#L27108):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_mul(_x := input__x; _rx := input__rx; _cx := input__cx; _y := input__y; _ry := input__ry; _cy := input__cy; _z := input__z; _rz := input__rz; _cz := input__cz)
+  audio\dsp\liquid_dsp\matrixf_mul(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2277,10 +2277,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute \(\vec{X}\vec{X}^H\) on a \(m \times n\) matrix. The result is a \(m \times m\) matrix.
 
-  **Call shape:**
+  **Call shape [`matrixf_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L26962):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_mul_hermitian(_x := input__x; _m := input__m; _n := input__n; _xxH := input__xxH)
+  audio\dsp\liquid_dsp\matrixf_mul_hermitian(input__x input__m input__n input__xxH)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2293,10 +2293,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute \(\vec{X}\vec{X}^T\) on a \(m \times n\) matrix. The result is a \(m \times m\) matrix.
 
-  **Call shape:**
+  **Call shape [`matrixf_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L26978):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_mul_transpose(_x := input__x; _m := input__m; _n := input__n; _xxT := input__xxT)
+  audio\dsp\liquid_dsp\matrixf_mul_transpose(input__x input__m input__n input__xxT)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2309,10 +2309,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Generate the all-ones matrix of size \(n\)
 
-  **Call shape:**
+  **Call shape [`matrixf_ones`](../../docs/core_catalog/bindings/audio.lm2#L26873):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_ones(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixf_ones(input__x input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2325,10 +2325,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform point-wise division between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}/\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
 
-  **Call shape:**
+  **Call shape [`matrixf_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L26079):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_pdiv(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixf_pdiv(input__x input__y input__z input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2341,10 +2341,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Pivot on element \(\vec{X}_{i,j}\)
 
-  **Call shape:**
+  **Call shape [`matrixf_pivot`](../../docs/core_catalog/bindings/audio.lm2#L27127):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_pivot(_x := input__x; _r := input__r; _c := input__c; _i := input__i; _j := input__j)
+  audio\dsp\liquid_dsp\matrixf_pivot(input__x input__r input__c input__i input__j)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2357,10 +2357,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform point-wise multiplication between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j} \vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
 
-  **Call shape:**
+  **Call shape [`matrixf_pmul`](../../docs/core_catalog/bindings/audio.lm2#L26091):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_pmul(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixf_pmul(input__x input__y input__z input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2373,10 +2373,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Print array as matrix to stdout
 
-  **Call shape:**
+  **Call shape [`matrixf_print`](../../docs/core_catalog/bindings/audio.lm2#L26881):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_print(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixf_print(input__x input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2389,10 +2389,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform Q/R decomposition using the Gram-Schmidt algorithm such that \( \vec{A} = \vec{Q} \vec{R} \) and \( \vec{Q}^T \vec{Q} = \vec{I}_n \) and \(\vec{R\}\) is a diagonal \(m \times m\) matrix NOTE: all matrices are square
 
-  **Call shape:**
+  **Call shape [`matrixf_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L26999):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_qrdecomp_gramschmidt(_a := input__a; _m := input__m; _n := input__n; _q := input__q; _r := input__r)
+  audio\dsp\liquid_dsp\matrixf_qrdecomp_gramschmidt(input__a input__m input__n input__q input__r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2405,10 +2405,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform point-wise subtraction between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}-\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
 
-  **Call shape:**
+  **Call shape [`matrixf_sub`](../../docs/core_catalog/bindings/audio.lm2#L26103):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_sub(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixf_sub(input__x input__y input__z input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2421,10 +2421,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Swap rows _r1 and _r2 of matrix \(\vec{X}\)
 
-  **Call shape:**
+  **Call shape [`matrixf_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L27145):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_swaprows(_x := input__x; _r := input__r; _c := input__c; _r1 := input__r1; _r2 := input__r2)
+  audio\dsp\liquid_dsp\matrixf_swaprows(input__x input__r input__c input__r1 input__r2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2437,10 +2437,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute the in-place transpose of the matrix \(\vec{X}\)
 
-  **Call shape:**
+  **Call shape [`matrixf_trans`](../../docs/core_catalog/bindings/audio.lm2#L26889):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_trans(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixf_trans(input__x input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2453,10 +2453,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute \(\vec{X}^T\vec{X}\) on a \(m \times n\) matrix. The result is a \(n \times n\) matrix.
 
-  **Call shape:**
+  **Call shape [`matrixf_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L26946):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_transpose_mul(_x := input__x; _m := input__m; _n := input__n; _xTx := input__xTx)
+  audio\dsp\liquid_dsp\matrixf_transpose_mul(input__x input__m input__n input__xTx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2469,10 +2469,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Generate the all-zeros matrix of size \(n\)
 
-  **Call shape:**
+  **Call shape [`matrixf_zeros`](../../docs/core_catalog/bindings/audio.lm2#L26897):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_zeros(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixf_zeros(input__x input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2495,10 +2495,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform point-wise addition between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\). That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}+\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
 
-  **Call shape:**
+  **Call shape [`matrixcf_add`](../../docs/core_catalog/bindings/audio.lm2#L24286):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_add(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixcf_add(input__x input__y input__z input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2511,10 +2511,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Augment two matrices \(\vec{X}\) and \(\vec{Y}\), storing the result in \(\vec{Z}\) NOTE: _rz = _rx = _ry, _rx = _ry, and _cz = _cx + _cy
 
-  **Call shape:**
+  **Call shape [`matrixcf_aug`](../../docs/core_catalog/bindings/audio.lm2#L25160):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_aug(_x := input__x; _rx := input__rx; _cx := input__cx; _y := input__y; _ry := input__ry; _cy := input__cy; _z := input__z; _rz := input__rz; _cz := input__cz)
+  audio\dsp\liquid_dsp\matrixcf_aug(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2527,10 +2527,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Solve linear system of equations using conjugate gradient method.
 
-  **Call shape:**
+  **Call shape [`matrixcf_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L24913):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_cgsolve(_A := input__A; _n := input__n; _b := input__b; _x := input__x; _opts := input__opts)
+  audio\dsp\liquid_dsp\matrixcf_cgsolve(input__A input__n input__b input__x input__opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2543,10 +2543,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute Cholesky decomposition of a symmetric/Hermitian positive-definite matrix as \( \vec{A} = \vec{L}\vec{L}^T \)
 
-  **Call shape:**
+  **Call shape [`matrixcf_chol`](../../docs/core_catalog/bindings/audio.lm2#L24837):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_chol(_a := input__a; _n := input__n; _l := input__l)
+  audio\dsp\liquid_dsp\matrixcf_chol(input__a input__n input__l)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2559,10 +2559,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute the determinant of a square matrix \(\vec{X}\)
 
-  **Call shape:**
+  **Call shape [`matrixcf_det`](../../docs/core_catalog/bindings/audio.lm2#L25070):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_det(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixcf_det(input__x input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2575,10 +2575,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Solve \(\vec{X} = \vec{Y} \vec{Z}\) for \(\vec{Z}\) for square matrices of size \(n\)
 
-  **Call shape:**
+  **Call shape [`matrixcf_div`](../../docs/core_catalog/bindings/audio.lm2#L24246):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_div(_x := input__x; _y := input__y; _z := input__z; _n := input__n)
+  audio\dsp\liquid_dsp\matrixcf_div(input__x input__y input__z input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2591,10 +2591,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Generate the identity square matrix of size \(n\)
 
-  **Call shape:**
+  **Call shape [`matrixcf_eye`](../../docs/core_catalog/bindings/audio.lm2#L24668):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_eye(_x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\matrixcf_eye(input__x input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2607,10 +2607,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform Gauss-Jordan elimination on matrix \(\vec{X}\)
 
-  **Call shape:**
+  **Call shape [`matrixcf_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L25084):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_gjelim(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixcf_gjelim(input__x input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2623,10 +2623,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform orthonormalization using the Gram-Schmidt algorithm
 
-  **Call shape:**
+  **Call shape [`matrixcf_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L25245):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_gramschmidt(_A := input__A; _r := input__r; _c := input__c; _v := input__v)
+  audio\dsp\liquid_dsp\matrixcf_gramschmidt(input__A input__r input__c input__v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2639,10 +2639,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute the in-place Hermitian transpose of the matrix \(\vec{X}\)
 
-  **Call shape:**
+  **Call shape [`matrixcf_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L25092):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_hermitian(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixcf_hermitian(input__x input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2655,10 +2655,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute \(\vec{X}^H\vec{X}\) on a \(m \times n\) matrix. The result is a \(n \times n\) matrix.
 
-  **Call shape:**
+  **Call shape [`matrixcf_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L25261):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_hermitian_mul(_x := input__x; _m := input__m; _n := input__n; _xHx := input__xHx)
+  audio\dsp\liquid_dsp\matrixcf_hermitian_mul(input__x input__m input__n input__xHx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2671,10 +2671,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute the inverse of a square matrix \(\vec{X}\)
 
-  **Call shape:**
+  **Call shape [`matrixcf_inv`](../../docs/core_catalog/bindings/audio.lm2#L25100):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_inv(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixcf_inv(input__x input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2687,10 +2687,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Solve linear system of \(n\) equations: \(\vec{A}\vec{x} = \vec{b}\)
 
-  **Call shape:**
+  **Call shape [`matrixcf_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L24923):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_linsolve(_A := input__A; _n := input__n; _b := input__b; _x := input__x; _opts := input__opts)
+  audio\dsp\liquid_dsp\matrixcf_linsolve(input__A input__n input__b input__x input__opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2703,10 +2703,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform L/U/P decomposition using Crout's method
 
-  **Call shape:**
+  **Call shape [`matrixcf_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L25217):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_ludecomp_crout(_x := input__x; _rx := input__rx; _cx := input__cx; _l := input__l; _u := input__u; _p := input__p)
+  audio\dsp\liquid_dsp\matrixcf_ludecomp_crout(input__x input__rx input__cx input__l input__u input__p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2719,10 +2719,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform L/U/P decomposition, Doolittle's method
 
-  **Call shape:**
+  **Call shape [`matrixcf_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L25228):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_ludecomp_doolittle(_x := input__x; _rx := input__rx; _cx := input__cx; _l := input__l; _u := input__u; _p := input__p)
+  audio\dsp\liquid_dsp\matrixcf_ludecomp_doolittle(input__x input__rx input__cx input__l input__u input__p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2735,10 +2735,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Multiply two matrices \(\vec{X}\) and \(\vec{Y}\), storing the result in \(\vec{Z}\). NOTE: _rz = _rx, _cz = _cy, and _cx = _ry
 
-  **Call shape:**
+  **Call shape [`matrixcf_mul`](../../docs/core_catalog/bindings/audio.lm2#L25175):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_mul(_x := input__x; _rx := input__rx; _cx := input__cx; _y := input__y; _ry := input__ry; _cy := input__cy; _z := input__z; _rz := input__rz; _cz := input__cz)
+  audio\dsp\liquid_dsp\matrixcf_mul(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2751,10 +2751,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute \(\vec{X}\vec{X}^H\) on a \(m \times n\) matrix. The result is a \(m \times m\) matrix.
 
-  **Call shape:**
+  **Call shape [`matrixcf_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L25293):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_mul_hermitian(_x := input__x; _m := input__m; _n := input__n; _xxH := input__xxH)
+  audio\dsp\liquid_dsp\matrixcf_mul_hermitian(input__x input__m input__n input__xxH)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2767,10 +2767,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute \(\vec{X}\vec{X}^T\) on a \(m \times n\) matrix. The result is a \(m \times m\) matrix.
 
-  **Call shape:**
+  **Call shape [`matrixcf_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L25309):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_mul_transpose(_x := input__x; _m := input__m; _n := input__n; _xxT := input__xxT)
+  audio\dsp\liquid_dsp\matrixcf_mul_transpose(input__x input__m input__n input__xxT)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2783,10 +2783,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Generate the all-ones matrix of size \(n\)
 
-  **Call shape:**
+  **Call shape [`matrixcf_ones`](../../docs/core_catalog/bindings/audio.lm2#L25108):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_ones(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixcf_ones(input__x input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2799,10 +2799,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform point-wise division between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}/\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
 
-  **Call shape:**
+  **Call shape [`matrixcf_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L24298):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_pdiv(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixcf_pdiv(input__x input__y input__z input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2815,10 +2815,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Pivot on element \(\vec{X}_{i,j}\)
 
-  **Call shape:**
+  **Call shape [`matrixcf_pivot`](../../docs/core_catalog/bindings/audio.lm2#L25328):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_pivot(_x := input__x; _r := input__r; _c := input__c; _i := input__i; _j := input__j)
+  audio\dsp\liquid_dsp\matrixcf_pivot(input__x input__r input__c input__i input__j)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2831,10 +2831,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform point-wise multiplication between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j} \vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
 
-  **Call shape:**
+  **Call shape [`matrixcf_pmul`](../../docs/core_catalog/bindings/audio.lm2#L24310):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_pmul(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixcf_pmul(input__x input__y input__z input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2847,10 +2847,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Print array as matrix to stdout
 
-  **Call shape:**
+  **Call shape [`matrixcf_print`](../../docs/core_catalog/bindings/audio.lm2#L25116):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_print(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixcf_print(input__x input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2863,10 +2863,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform Q/R decomposition using the Gram-Schmidt algorithm such that \( \vec{A} = \vec{Q} \vec{R} \) and \( \vec{Q}^T \vec{Q} = \vec{I}_n \) and \(\vec{R\}\) is a diagonal \(m \times m\) matrix NOTE: all matrices are square
 
-  **Call shape:**
+  **Call shape [`matrixcf_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L25196):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_qrdecomp_gramschmidt(_a := input__a; _m := input__m; _n := input__n; _q := input__q; _r := input__r)
+  audio\dsp\liquid_dsp\matrixcf_qrdecomp_gramschmidt(input__a input__m input__n input__q input__r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2879,10 +2879,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform point-wise subtraction between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}-\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
 
-  **Call shape:**
+  **Call shape [`matrixcf_sub`](../../docs/core_catalog/bindings/audio.lm2#L24322):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_sub(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixcf_sub(input__x input__y input__z input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2895,10 +2895,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Swap rows _r1 and _r2 of matrix \(\vec{X}\)
 
-  **Call shape:**
+  **Call shape [`matrixcf_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L25346):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_swaprows(_x := input__x; _r := input__r; _c := input__c; _r1 := input__r1; _r2 := input__r2)
+  audio\dsp\liquid_dsp\matrixcf_swaprows(input__x input__r input__c input__r1 input__r2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2911,10 +2911,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute the in-place transpose of the matrix \(\vec{X}\)
 
-  **Call shape:**
+  **Call shape [`matrixcf_trans`](../../docs/core_catalog/bindings/audio.lm2#L25124):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_trans(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixcf_trans(input__x input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2927,10 +2927,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute \(\vec{X}^T\vec{X}\) on a \(m \times n\) matrix. The result is a \(n \times n\) matrix.
 
-  **Call shape:**
+  **Call shape [`matrixcf_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L25277):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_transpose_mul(_x := input__x; _m := input__m; _n := input__n; _xTx := input__xTx)
+  audio\dsp\liquid_dsp\matrixcf_transpose_mul(input__x input__m input__n input__xTx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2943,10 +2943,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Generate the all-zeros matrix of size \(n\)
 
-  **Call shape:**
+  **Call shape [`matrixcf_zeros`](../../docs/core_catalog/bindings/audio.lm2#L25132):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_zeros(_x := input__x; _r := input__r; _c := input__c)
+  audio\dsp\liquid_dsp\matrixcf_zeros(input__x input__r input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2969,10 +2969,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Find the complex roots of a polynomial. _p : polynomial coefficients, [size: _n x 1] _k : polynomial length
 
-  **Call shape:**
+  **Call shape [`poly_findroots`](../../docs/core_catalog/bindings/audio.lm2#L25567):**
 
   ```lm2
-  audio\dsp\liquid_dsp\poly_findroots(_poly := input__poly; _n := input__n; _roots := input__roots)
+  audio\dsp\liquid_dsp\poly_findroots(input__poly input__n input__roots)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2985,7 +2985,7 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Find the complex roots of the polynomial using Bairstow's method.
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `poly_findroots_bairstow`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [liquid.h:8131](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8131) · [liquid.h:8156](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8156)
 
@@ -2995,10 +2995,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform least-squares polynomial fit on data set
 
-  **Call shape:**
+  **Call shape [`poly_fit`](../../docs/core_catalog/bindings/audio.lm2#L25524):**
 
   ```lm2
-  audio\dsp\liquid_dsp\poly_fit(_x := input__x; _y := input__y; _n := input__n; _p := input__p; _k := input__k)
+  audio\dsp\liquid_dsp\poly_fit(input__x input__y input__n input__p input__k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3011,10 +3011,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform Lagrange polynomial exact fit on data set
 
-  **Call shape:**
+  **Call shape [`poly_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L25505):**
 
   ```lm2
-  audio\dsp\liquid_dsp\poly_fit_lagrange(_x := input__x; _y := input__y; _n := input__n; _p := input__p)
+  audio\dsp\liquid_dsp\poly_fit_lagrange(input__x input__y input__n input__p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3027,10 +3027,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute Lagrange polynomial fit in the barycentric form.
 
-  **Call shape:**
+  **Call shape [`poly_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L25613):**
 
   ```lm2
-  audio\dsp\liquid_dsp\poly_fit_lagrange_barycentric(_x := input__x; _n := input__n; _w := input__w)
+  audio\dsp\liquid_dsp\poly_fit_lagrange_barycentric(input__x input__n input__w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3043,10 +3043,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Expand the multiplication of two polynomials \( (a[0] + a[1]x + a[2]x^2 + ...) (b[0] + b[1]x + b[2]x^2 + ...) \) as \( c[0] + c[1]x + c[2]x^2 + ... + c[n]x^n \) where order(c) = order(a) + order(b) + 1 and therefore length(c) = length(a) + length(b) - 1
 
-  **Call shape:**
+  **Call shape [`poly_mul`](../../docs/core_catalog/bindings/audio.lm2#L25663):**
 
   ```lm2
-  audio\dsp\liquid_dsp\poly_mul(_a := input__a; _order_a := input__order_a; _b := input__b; _order_b := input__order_b; _c := input__c)
+  audio\dsp\liquid_dsp\poly_mul(input__a input__order_a input__b input__order_b input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3059,10 +3059,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Evaluate polynomial _p at value _x
 
-  **Call shape:**
+  **Call shape [`poly_val`](../../docs/core_catalog/bindings/audio.lm2#L25552):**
 
   ```lm2
-  audio\dsp\liquid_dsp\poly_val(_p := input__p; _k := input__k; _x := input__x)
+  audio\dsp\liquid_dsp\poly_val(input__p input__k input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3075,10 +3075,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform Lagrange polynomial interpolation using the barycentric form of the weights.
 
-  **Call shape:**
+  **Call shape [`poly_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L25380):**
 
   ```lm2
-  audio\dsp\liquid_dsp\poly_val_lagrange_barycentric(_x := input__x; _y := input__y; _w := input__w; _x0 := input__x0; _n := input__n)
+  audio\dsp\liquid_dsp\poly_val_lagrange_barycentric(input__x input__y input__w input__x0 input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3091,10 +3091,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Find the complex roots of a polynomial. _p : polynomial coefficients, [size: _n x 1] _k : polynomial length
 
-  **Call shape:**
+  **Call shape [`polyc_findroots`](../../docs/core_catalog/bindings/audio.lm2#L23897):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyc_findroots(_poly := input__poly; _n := input__n; _roots := input__roots)
+  audio\dsp\liquid_dsp\polyc_findroots(input__poly input__n input__roots)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3107,7 +3107,7 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Find the complex roots of the polynomial using Bairstow's method.
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `polyc_findroots_bairstow`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [liquid.h:8131](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8131) · [liquid.h:8164](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8164)
 
@@ -3117,10 +3117,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform least-squares polynomial fit on data set
 
-  **Call shape:**
+  **Call shape [`polyc_fit`](../../docs/core_catalog/bindings/audio.lm2#L23789):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyc_fit(_x := input__x; _y := input__y; _n := input__n; _p := input__p; _k := input__k)
+  audio\dsp\liquid_dsp\polyc_fit(input__x input__y input__n input__p input__k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3133,10 +3133,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform Lagrange polynomial exact fit on data set
 
-  **Call shape:**
+  **Call shape [`polyc_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L23753):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyc_fit_lagrange(_x := input__x; _y := input__y; _n := input__n; _p := input__p)
+  audio\dsp\liquid_dsp\polyc_fit_lagrange(input__x input__y input__n input__p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3149,10 +3149,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute Lagrange polynomial fit in the barycentric form.
 
-  **Call shape:**
+  **Call shape [`polyc_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L23927):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyc_fit_lagrange_barycentric(_x := input__x; _n := input__n; _w := input__w)
+  audio\dsp\liquid_dsp\polyc_fit_lagrange_barycentric(input__x input__n input__w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3165,10 +3165,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Expand the multiplication of two polynomials \( (a[0] + a[1]x + a[2]x^2 + ...) (b[0] + b[1]x + b[2]x^2 + ...) \) as \( c[0] + c[1]x + c[2]x^2 + ... + c[n]x^n \) where order(c) = order(a) + order(b) + 1 and therefore length(c) = length(a) + length(b) - 1
 
-  **Call shape:**
+  **Call shape [`polyc_mul`](../../docs/core_catalog/bindings/audio.lm2#L23838):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyc_mul(_a := input__a; _order_a := input__order_a; _b := input__b; _order_b := input__order_b; _c := input__c)
+  audio\dsp\liquid_dsp\polyc_mul(input__a input__order_a input__b input__order_b input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3181,10 +3181,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Evaluate polynomial _p at value _x
 
-  **Call shape:**
+  **Call shape [`polyc_val`](../../docs/core_catalog/bindings/audio.lm2#L23817):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyc_val(_p := input__p; _k := input__k; _x := input__x)
+  audio\dsp\liquid_dsp\polyc_val(input__p input__k input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3197,10 +3197,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform Lagrange polynomial interpolation using the barycentric form of the weights.
 
-  **Call shape:**
+  **Call shape [`polyc_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L23645):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyc_val_lagrange_barycentric(_x := input__x; _y := input__y; _w := input__w; _x0 := input__x0; _n := input__n)
+  audio\dsp\liquid_dsp\polyc_val_lagrange_barycentric(input__x input__y input__w input__x0 input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3213,10 +3213,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Find the complex roots of a polynomial. _p : polynomial coefficients, [size: _n x 1] _k : polynomial length
 
-  **Call shape:**
+  **Call shape [`polycf_findroots`](../../docs/core_catalog/bindings/audio.lm2#L24851):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polycf_findroots(_poly := input__poly; _n := input__n; _roots := input__roots)
+  audio\dsp\liquid_dsp\polycf_findroots(input__poly input__n input__roots)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3229,7 +3229,7 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Find the complex roots of the polynomial using Bairstow's method.
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `polycf_findroots_bairstow`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [liquid.h:8131](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8131) · [liquid.h:8168](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8168)
 
@@ -3239,10 +3239,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform least-squares polynomial fit on data set
 
-  **Call shape:**
+  **Call shape [`polycf_fit`](../../docs/core_catalog/bindings/audio.lm2#L24388):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polycf_fit(_x := input__x; _y := input__y; _n := input__n; _p := input__p; _k := input__k)
+  audio\dsp\liquid_dsp\polycf_fit(input__x input__y input__n input__p input__k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3255,10 +3255,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform Lagrange polynomial exact fit on data set
 
-  **Call shape:**
+  **Call shape [`polycf_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L24471):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polycf_fit_lagrange(_x := input__x; _y := input__y; _n := input__n; _p := input__p)
+  audio\dsp\liquid_dsp\polycf_fit_lagrange(input__x input__y input__n input__p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3271,10 +3271,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute Lagrange polynomial fit in the barycentric form.
 
-  **Call shape:**
+  **Call shape [`polycf_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L24881):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polycf_fit_lagrange_barycentric(_x := input__x; _n := input__n; _w := input__w)
+  audio\dsp\liquid_dsp\polycf_fit_lagrange_barycentric(input__x input__n input__w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3287,10 +3287,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Expand the multiplication of two polynomials \( (a[0] + a[1]x + a[2]x^2 + ...) (b[0] + b[1]x + b[2]x^2 + ...) \) as \( c[0] + c[1]x + c[2]x^2 + ... + c[n]x^n \) where order(c) = order(a) + order(b) + 1 and therefore length(c) = length(a) + length(b) - 1
 
-  **Call shape:**
+  **Call shape [`polycf_mul`](../../docs/core_catalog/bindings/audio.lm2#L24944):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polycf_mul(_a := input__a; _order_a := input__order_a; _b := input__b; _order_b := input__order_b; _c := input__c)
+  audio\dsp\liquid_dsp\polycf_mul(input__a input__order_a input__b input__order_b input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3303,10 +3303,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Evaluate polynomial _p at value _x
 
-  **Call shape:**
+  **Call shape [`polycf_val`](../../docs/core_catalog/bindings/audio.lm2#L24683):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polycf_val(_p := input__p; _k := input__k; _x := input__x)
+  audio\dsp\liquid_dsp\polycf_val(input__p input__k input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3319,10 +3319,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform Lagrange polynomial interpolation using the barycentric form of the weights.
 
-  **Call shape:**
+  **Call shape [`polycf_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L24265):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polycf_val_lagrange_barycentric(_x := input__x; _y := input__y; _w := input__w; _x0 := input__x0; _n := input__n)
+  audio\dsp\liquid_dsp\polycf_val_lagrange_barycentric(input__x input__y input__w input__x0 input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3335,10 +3335,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Find the complex roots of a polynomial. _p : polynomial coefficients, [size: _n x 1] _k : polynomial length
 
-  **Call shape:**
+  **Call shape [`polyf_findroots`](../../docs/core_catalog/bindings/audio.lm2#L26529):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyf_findroots(_poly := input__poly; _n := input__n; _roots := input__roots)
+  audio\dsp\liquid_dsp\polyf_findroots(input__poly input__n input__roots)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3351,7 +3351,7 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Find the complex roots of the polynomial using Bairstow's method.
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `polyf_findroots_bairstow`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [liquid.h:8131](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8131) · [liquid.h:8160](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8160)
 
@@ -3361,10 +3361,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform least-squares polynomial fit on data set
 
-  **Call shape:**
+  **Call shape [`polyf_fit`](../../docs/core_catalog/bindings/audio.lm2#L26268):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyf_fit(_x := input__x; _y := input__y; _n := input__n; _p := input__p; _k := input__k)
+  audio\dsp\liquid_dsp\polyf_fit(input__x input__y input__n input__p input__k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3377,10 +3377,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform Lagrange polynomial exact fit on data set
 
-  **Call shape:**
+  **Call shape [`polyf_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L26225):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyf_fit_lagrange(_x := input__x; _y := input__y; _n := input__n; _p := input__p)
+  audio\dsp\liquid_dsp\polyf_fit_lagrange(input__x input__y input__n input__p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3393,10 +3393,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Compute Lagrange polynomial fit in the barycentric form.
 
-  **Call shape:**
+  **Call shape [`polyf_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L26614):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyf_fit_lagrange_barycentric(_x := input__x; _n := input__n; _w := input__w)
+  audio\dsp\liquid_dsp\polyf_fit_lagrange_barycentric(input__x input__n input__w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3409,10 +3409,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Expand the multiplication of two polynomials \( (a[0] + a[1]x + a[2]x^2 + ...) (b[0] + b[1]x + b[2]x^2 + ...) \) as \( c[0] + c[1]x + c[2]x^2 + ... + c[n]x^n \) where order(c) = order(a) + order(b) + 1 and therefore length(c) = length(a) + length(b) - 1
 
-  **Call shape:**
+  **Call shape [`polyf_mul`](../../docs/core_catalog/bindings/audio.lm2#L26778):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyf_mul(_a := input__a; _order_a := input__order_a; _b := input__b; _order_b := input__order_b; _c := input__c)
+  audio\dsp\liquid_dsp\polyf_mul(input__a input__order_a input__b input__order_b input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3425,10 +3425,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Evaluate polynomial _p at value _x
 
-  **Call shape:**
+  **Call shape [`polyf_val`](../../docs/core_catalog/bindings/audio.lm2#L26440):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyf_val(_p := input__p; _k := input__k; _x := input__x)
+  audio\dsp\liquid_dsp\polyf_val(input__p input__k input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3441,10 +3441,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Perform Lagrange polynomial interpolation using the barycentric form of the weights.
 
-  **Call shape:**
+  **Call shape [`polyf_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L26029):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyf_val_lagrange_barycentric(_x := input__x; _y := input__y; _w := input__w; _x0 := input__x0; _n := input__n)
+  audio\dsp\liquid_dsp\polyf_val_lagrange_barycentric(input__x input__y input__w input__x0 input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3467,10 +3467,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Zero all elements and retain allocated memory
 
-  **Call shape:**
+  **Call shape [`smatrixb_clear`](../../docs/core_catalog/bindings/audio.lm2#L10143):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_clear(_q := input__q)
+  audio\dsp\liquid_dsp\smatrixb_clear(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3483,10 +3483,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Create \(M \times N\) sparse matrix, initialized with zeros
 
-  **Call shape:**
+  **Call shape [`smatrixb_create`](../../docs/core_catalog/bindings/audio.lm2#L30216):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_create(_m := input__m; _n := input__n)
+  audio\dsp\liquid_dsp\smatrixb_create(input__m input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3499,10 +3499,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Create \(M \times N\) sparse matrix, initialized on array
 
-  **Call shape:**
+  **Call shape [`smatrixb_create_array`](../../docs/core_catalog/bindings/audio.lm2#L18662):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_create_array(_x := input__x; _m := input__m; _n := input__n)
+  audio\dsp\liquid_dsp\smatrixb_create_array(input__x input__m input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3515,10 +3515,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Delete an element at index, freeing memory
 
-  **Call shape:**
+  **Call shape [`smatrixb_delete`](../../docs/core_catalog/bindings/audio.lm2#L21341):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_delete(_q := input__q; _m := input__m; _n := input__n)
+  audio\dsp\liquid_dsp\smatrixb_delete(input__q input__m input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3531,10 +3531,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Destroy object, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`smatrixb_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10149):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\smatrixb_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3547,10 +3547,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Initialize to identity matrix; set all diagonal elements to 1, all others to 0. This is done with both square and non-square matrices.
 
-  **Call shape:**
+  **Call shape [`smatrixb_eye`](../../docs/core_catalog/bindings/audio.lm2#L10156):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_eye(_q := input__q)
+  audio\dsp\liquid_dsp\smatrixb_eye(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3563,10 +3563,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Get the value from matrix at specified row and column
 
-  **Call shape:**
+  **Call shape [`smatrixb_get`](../../docs/core_catalog/bindings/audio.lm2#L21327):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_get(_q := input__q; _m := input__m; _n := input__n)
+  audio\dsp\liquid_dsp\smatrixb_get(input__q input__m input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3579,10 +3579,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Insert an element at index, allocating memory as necessary
 
-  **Call shape:**
+  **Call shape [`smatrixb_insert`](../../docs/core_catalog/bindings/audio.lm2#L21366):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_insert(_q := input__q; _m := input__m; _n := input__n; _v := input__v)
+  audio\dsp\liquid_dsp\smatrixb_insert(input__q input__m input__n input__v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3595,10 +3595,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Determine if value has been set (allocated memory)
 
-  **Call shape:**
+  **Call shape [`smatrixb_isset`](../../docs/core_catalog/bindings/audio.lm2#L21349):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_isset(_q := input__q; _m := input__m; _n := input__n)
+  audio\dsp\liquid_dsp\smatrixb_isset(input__q input__m input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3611,10 +3611,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Multiply two sparse matrices, \( \vec{Z} = \vec{X} \vec{Y} \)
 
-  **Call shape:**
+  **Call shape [`smatrixb_mul`](../../docs/core_catalog/bindings/audio.lm2#L10188):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_mul(_x := input__x; _y := input__y; _z := input__z)
+  audio\dsp\liquid_dsp\smatrixb_mul(input__x input__y input__z)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3627,10 +3627,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   smatrix cross methods
 
-  **Call shape:**
+  **Call shape [`smatrixb_mulf`](../../docs/core_catalog/bindings/audio.lm2#L21312):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_mulf(_A := input__A; _x := input__x; _mx := input__mx; _nx := input__nx; _y := input__y; _my := input__my; _ny := input__ny)
+  audio\dsp\liquid_dsp\smatrixb_mulf(input__A input__x input__mx input__nx input__y input__my input__ny)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3643,10 +3643,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Print sparse matrix in compact form to stdout
 
-  **Call shape:**
+  **Call shape [`smatrixb_print`](../../docs/core_catalog/bindings/audio.lm2#L10162):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_print(_q := input__q)
+  audio\dsp\liquid_dsp\smatrixb_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3659,10 +3659,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Zero all elements and clear memory
 
-  **Call shape:**
+  **Call shape [`smatrixb_reset`](../../docs/core_catalog/bindings/audio.lm2#L10174):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_reset(_q := input__q)
+  audio\dsp\liquid_dsp\smatrixb_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3675,10 +3675,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Set the value in matrix at specified row and column, allocating memory if needed
 
-  **Call shape:**
+  **Call shape [`smatrixb_set`](../../docs/core_catalog/bindings/audio.lm2#L21375):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_set(_q := input__q; _m := input__m; _n := input__n; _v := input__v)
+  audio\dsp\liquid_dsp\smatrixb_set(input__q input__m input__n input__v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3691,10 +3691,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Get size of sparse matrix (number of rows and columns)
 
-  **Call shape:**
+  **Call shape [`smatrixb_size`](../../docs/core_catalog/bindings/audio.lm2#L21274):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_size(_q := input__q; _m := input__m; _n := input__n)
+  audio\dsp\liquid_dsp\smatrixb_size(input__q input__m input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3707,10 +3707,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Multiply sparse matrix by vector
 
-  **Call shape:**
+  **Call shape [`smatrixb_vmul`](../../docs/core_catalog/bindings/audio.lm2#L21259):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_vmul(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\smatrixb_vmul(input__q input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3723,10 +3723,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   multiply sparse binary matrix by floating-point vector
 
-  **Call shape:**
+  **Call shape [`smatrixb_vmulf`](../../docs/core_catalog/bindings/audio.lm2#L21289):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_vmulf(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\smatrixb_vmulf(input__q input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3739,10 +3739,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Zero all elements and retain allocated memory
 
-  **Call shape:**
+  **Call shape [`smatrixf_clear`](../../docs/core_catalog/bindings/audio.lm2#L10199):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_clear(_q := input__q)
+  audio\dsp\liquid_dsp\smatrixf_clear(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3755,10 +3755,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Create \(M \times N\) sparse matrix, initialized with zeros
 
-  **Call shape:**
+  **Call shape [`smatrixf_create`](../../docs/core_catalog/bindings/audio.lm2#L30228):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_create(_m := input__m; _n := input__n)
+  audio\dsp\liquid_dsp\smatrixf_create(input__m input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3771,10 +3771,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Create \(M \times N\) sparse matrix, initialized on array
 
-  **Call shape:**
+  **Call shape [`smatrixf_create_array`](../../docs/core_catalog/bindings/audio.lm2#L26821):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_create_array(_x := input__x; _m := input__m; _n := input__n)
+  audio\dsp\liquid_dsp\smatrixf_create_array(input__x input__m input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3787,10 +3787,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Delete an element at index, freeing memory
 
-  **Call shape:**
+  **Call shape [`smatrixf_delete`](../../docs/core_catalog/bindings/audio.lm2#L21434):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_delete(_q := input__q; _m := input__m; _n := input__n)
+  audio\dsp\liquid_dsp\smatrixf_delete(input__q input__m input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3803,10 +3803,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Destroy object, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`smatrixf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10205):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\smatrixf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3819,10 +3819,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Initialize to identity matrix; set all diagonal elements to 1, all others to 0. This is done with both square and non-square matrices.
 
-  **Call shape:**
+  **Call shape [`smatrixf_eye`](../../docs/core_catalog/bindings/audio.lm2#L10212):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_eye(_q := input__q)
+  audio\dsp\liquid_dsp\smatrixf_eye(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3835,10 +3835,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Get the value from matrix at specified row and column
 
-  **Call shape:**
+  **Call shape [`smatrixf_get`](../../docs/core_catalog/bindings/audio.lm2#L21420):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_get(_q := input__q; _m := input__m; _n := input__n)
+  audio\dsp\liquid_dsp\smatrixf_get(input__q input__m input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3851,10 +3851,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Insert an element at index, allocating memory as necessary
 
-  **Call shape:**
+  **Call shape [`smatrixf_insert`](../../docs/core_catalog/bindings/audio.lm2#L21459):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_insert(_q := input__q; _m := input__m; _n := input__n; _v := input__v)
+  audio\dsp\liquid_dsp\smatrixf_insert(input__q input__m input__n input__v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3867,10 +3867,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Determine if value has been set (allocated memory)
 
-  **Call shape:**
+  **Call shape [`smatrixf_isset`](../../docs/core_catalog/bindings/audio.lm2#L21442):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_isset(_q := input__q; _m := input__m; _n := input__n)
+  audio\dsp\liquid_dsp\smatrixf_isset(input__q input__m input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3883,10 +3883,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Multiply two sparse matrices, \( \vec{Z} = \vec{X} \vec{Y} \)
 
-  **Call shape:**
+  **Call shape [`smatrixf_mul`](../../docs/core_catalog/bindings/audio.lm2#L10244):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_mul(_x := input__x; _y := input__y; _z := input__z)
+  audio\dsp\liquid_dsp\smatrixf_mul(input__x input__y input__z)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3899,10 +3899,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Print sparse matrix in compact form to stdout
 
-  **Call shape:**
+  **Call shape [`smatrixf_print`](../../docs/core_catalog/bindings/audio.lm2#L10218):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_print(_q := input__q)
+  audio\dsp\liquid_dsp\smatrixf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3915,10 +3915,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Zero all elements and clear memory
 
-  **Call shape:**
+  **Call shape [`smatrixf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10230):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\smatrixf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3931,10 +3931,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Set the value in matrix at specified row and column, allocating memory if needed
 
-  **Call shape:**
+  **Call shape [`smatrixf_set`](../../docs/core_catalog/bindings/audio.lm2#L21468):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_set(_q := input__q; _m := input__m; _n := input__n; _v := input__v)
+  audio\dsp\liquid_dsp\smatrixf_set(input__q input__m input__n input__v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3947,10 +3947,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Get size of sparse matrix (number of rows and columns)
 
-  **Call shape:**
+  **Call shape [`smatrixf_size`](../../docs/core_catalog/bindings/audio.lm2#L21390):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_size(_q := input__q; _m := input__m; _n := input__n)
+  audio\dsp\liquid_dsp\smatrixf_size(input__q input__m input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3963,10 +3963,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Multiply sparse matrix by vector
 
-  **Call shape:**
+  **Call shape [`smatrixf_vmul`](../../docs/core_catalog/bindings/audio.lm2#L21405):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_vmul(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\smatrixf_vmul(input__q input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3979,10 +3979,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Zero all elements and retain allocated memory
 
-  **Call shape:**
+  **Call shape [`smatrixi_clear`](../../docs/core_catalog/bindings/audio.lm2#L10255):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_clear(_q := input__q)
+  audio\dsp\liquid_dsp\smatrixi_clear(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3995,10 +3995,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Create \(M \times N\) sparse matrix, initialized with zeros
 
-  **Call shape:**
+  **Call shape [`smatrixi_create`](../../docs/core_catalog/bindings/audio.lm2#L30240):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_create(_m := input__m; _n := input__n)
+  audio\dsp\liquid_dsp\smatrixi_create(input__m input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4011,10 +4011,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Create \(M \times N\) sparse matrix, initialized on array
 
-  **Call shape:**
+  **Call shape [`smatrixi_create_array`](../../docs/core_catalog/bindings/audio.lm2#L18326):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_create_array(_x := input__x; _m := input__m; _n := input__n)
+  audio\dsp\liquid_dsp\smatrixi_create_array(input__x input__m input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4027,10 +4027,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Delete an element at index, freeing memory
 
-  **Call shape:**
+  **Call shape [`smatrixi_delete`](../../docs/core_catalog/bindings/audio.lm2#L21527):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_delete(_q := input__q; _m := input__m; _n := input__n)
+  audio\dsp\liquid_dsp\smatrixi_delete(input__q input__m input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4043,10 +4043,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Destroy object, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`smatrixi_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10261):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\smatrixi_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4059,10 +4059,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Initialize to identity matrix; set all diagonal elements to 1, all others to 0. This is done with both square and non-square matrices.
 
-  **Call shape:**
+  **Call shape [`smatrixi_eye`](../../docs/core_catalog/bindings/audio.lm2#L10268):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_eye(_q := input__q)
+  audio\dsp\liquid_dsp\smatrixi_eye(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4075,10 +4075,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Get the value from matrix at specified row and column
 
-  **Call shape:**
+  **Call shape [`smatrixi_get`](../../docs/core_catalog/bindings/audio.lm2#L21513):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_get(_q := input__q; _m := input__m; _n := input__n)
+  audio\dsp\liquid_dsp\smatrixi_get(input__q input__m input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4091,10 +4091,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Insert an element at index, allocating memory as necessary
 
-  **Call shape:**
+  **Call shape [`smatrixi_insert`](../../docs/core_catalog/bindings/audio.lm2#L21552):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_insert(_q := input__q; _m := input__m; _n := input__n; _v := input__v)
+  audio\dsp\liquid_dsp\smatrixi_insert(input__q input__m input__n input__v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4107,10 +4107,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Determine if value has been set (allocated memory)
 
-  **Call shape:**
+  **Call shape [`smatrixi_isset`](../../docs/core_catalog/bindings/audio.lm2#L21535):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_isset(_q := input__q; _m := input__m; _n := input__n)
+  audio\dsp\liquid_dsp\smatrixi_isset(input__q input__m input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4123,10 +4123,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Multiply two sparse matrices, \( \vec{Z} = \vec{X} \vec{Y} \)
 
-  **Call shape:**
+  **Call shape [`smatrixi_mul`](../../docs/core_catalog/bindings/audio.lm2#L10300):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_mul(_x := input__x; _y := input__y; _z := input__z)
+  audio\dsp\liquid_dsp\smatrixi_mul(input__x input__y input__z)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4139,10 +4139,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Print sparse matrix in compact form to stdout
 
-  **Call shape:**
+  **Call shape [`smatrixi_print`](../../docs/core_catalog/bindings/audio.lm2#L10274):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_print(_q := input__q)
+  audio\dsp\liquid_dsp\smatrixi_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4155,10 +4155,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Zero all elements and clear memory
 
-  **Call shape:**
+  **Call shape [`smatrixi_reset`](../../docs/core_catalog/bindings/audio.lm2#L10286):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_reset(_q := input__q)
+  audio\dsp\liquid_dsp\smatrixi_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4171,10 +4171,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Set the value in matrix at specified row and column, allocating memory if needed
 
-  **Call shape:**
+  **Call shape [`smatrixi_set`](../../docs/core_catalog/bindings/audio.lm2#L21561):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_set(_q := input__q; _m := input__m; _n := input__n; _v := input__v)
+  audio\dsp\liquid_dsp\smatrixi_set(input__q input__m input__n input__v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4187,10 +4187,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Get size of sparse matrix (number of rows and columns)
 
-  **Call shape:**
+  **Call shape [`smatrixi_size`](../../docs/core_catalog/bindings/audio.lm2#L21498):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_size(_q := input__q; _m := input__m; _n := input__n)
+  audio\dsp\liquid_dsp\smatrixi_size(input__q input__m input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4203,10 +4203,10 @@ The template forwards pointers and dimensions directly into the adapter DATA and
 
   Multiply sparse matrix by vector
 
-  **Call shape:**
+  **Call shape [`smatrixi_vmul`](../../docs/core_catalog/bindings/audio.lm2#L21483):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_vmul(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\smatrixi_vmul(input__q input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

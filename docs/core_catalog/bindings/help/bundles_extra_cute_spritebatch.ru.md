@@ -4,14 +4,16 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_4ed153e8708e1d06"></a>
 ## `spritebatch_clear`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sb` | `spritebatch_t *` | Параметр исходного C-объявления. |
+| `sb` | `@c.spritebatch_t` | — |
 
 ```c
 void spritebatch_clear ( spritebatch_t * sb )
@@ -21,10 +23,10 @@ void spritebatch_clear ( spritebatch_t * sb )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`spritebatch_clear`](../image.lm2#L67882):**
 
 ```lm2
-image\sprite\cute_spritebatch\spritebatch_clear(sb := input_sb)
+image\sprite\cute_spritebatch\spritebatch_clear(input_sb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -37,9 +39,9 @@ image\sprite\cute_spritebatch\spritebatch_clear(sb := input_sb)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sb` | `spritebatch_t *` | Параметр исходного C-объявления. |
+| `sb` | `@c.spritebatch_t` | — |
 
 ```c
 int spritebatch_defrag ( spritebatch_t * sb )
@@ -49,10 +51,10 @@ int spritebatch_defrag ( spritebatch_t * sb )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`spritebatch_defrag`](../image.lm2#L67863):**
 
 ```lm2
-image\sprite\cute_spritebatch\spritebatch_defrag(sb := input_sb)
+image\sprite\cute_spritebatch\spritebatch_defrag(input_sb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -65,12 +67,12 @@ image\sprite\cute_spritebatch\spritebatch_defrag(sb := input_sb)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sb` | `spritebatch_t *` | Параметр исходного C-объявления. |
-| `image_id` | `SPRITEBATCH_U64` | Параметр исходного C-объявления. |
-| `w` | `int` | Параметр исходного C-объявления. |
-| `h` | `int` | Параметр исходного C-объявления. |
+| `sb` | `@c.spritebatch_t` | — |
+| `image_id` | `c.SPRITEBATCH_U64` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
 
 ```c
 spritebatch_sprite_t spritebatch_fetch ( spritebatch_t * sb , SPRITEBATCH_U64 image_id , int w , int h )
@@ -80,10 +82,10 @@ spritebatch_sprite_t spritebatch_fetch ( spritebatch_t * sb , SPRITEBATCH_U64 im
 
 **Native result:** `spritebatch_sprite_t`.
 
-**Форма вызова:**
+**Форма вызова [`spritebatch_fetch`](../image.lm2#L67753):**
 
 ```lm2
-image\sprite\cute_spritebatch\spritebatch_fetch(sb := input_sb; image_id := input_image_id; w := input_w; h := input_h)
+image\sprite\cute_spritebatch\spritebatch_fetch(input_sb input_image_id input_w input_h)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -96,9 +98,9 @@ image\sprite\cute_spritebatch\spritebatch_fetch(sb := input_sb; image_id := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sb` | `spritebatch_t *` | Параметр исходного C-объявления. |
+| `sb` | `@c.spritebatch_t` | — |
 
 ```c
 int spritebatch_flush ( spritebatch_t * sb )
@@ -108,10 +110,10 @@ int spritebatch_flush ( spritebatch_t * sb )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`spritebatch_flush`](../image.lm2#L67872):**
 
 ```lm2
-image\sprite\cute_spritebatch\spritebatch_flush(sb := input_sb)
+image\sprite\cute_spritebatch\spritebatch_flush(input_sb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -124,11 +126,11 @@ image\sprite\cute_spritebatch\spritebatch_flush(sb := input_sb)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sb` | `spritebatch_t *` | Параметр исходного C-объявления. |
-| `config` | `spritebatch_config_t *` | Параметр исходного C-объявления. |
-| `udata` | `void *` | Параметр исходного C-объявления. |
+| `sb` | `@c.spritebatch_t` | — |
+| `config` | `@c.spritebatch_config_t` | — |
+| `udata` | `@` | — |
 
 ```c
 int spritebatch_init ( spritebatch_t * sb , spritebatch_config_t * config , void * udata )
@@ -136,10 +138,10 @@ int spritebatch_init ( spritebatch_t * sb , spritebatch_config_t * config , void
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`spritebatch_init`](../image.lm2#L67819):**
 
 ```lm2
-image\sprite\cute_spritebatch\spritebatch_init(sb := input_sb; config := input_config; udata := input_udata)
+image\sprite\cute_spritebatch\spritebatch_init(input_sb input_config input_udata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -154,10 +156,10 @@ image\sprite\cute_spritebatch\spritebatch_init(sb := input_sb; config := input_c
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sb` | `spritebatch_t *` | Параметр исходного C-объявления. |
-| `image_id` | `SPRITEBATCH_U64` | Параметр исходного C-объявления. |
+| `sb` | `@c.spritebatch_t` | — |
+| `image_id` | `c.SPRITEBATCH_U64` | — |
 
 ```c
 void spritebatch_invalidate ( spritebatch_t * sb , SPRITEBATCH_U64 image_id )
@@ -167,10 +169,10 @@ void spritebatch_invalidate ( spritebatch_t * sb , SPRITEBATCH_U64 image_id )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`spritebatch_invalidate`](../image.lm2#L67734):**
 
 ```lm2
-image\sprite\cute_spritebatch\spritebatch_invalidate(sb := input_sb; image_id := input_image_id)
+image\sprite\cute_spritebatch\spritebatch_invalidate(input_sb input_image_id)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -183,12 +185,12 @@ image\sprite\cute_spritebatch\spritebatch_invalidate(sb := input_sb; image_id :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sb` | `spritebatch_t *` | Параметр исходного C-объявления. |
-| `image_id` | `SPRITEBATCH_U64` | Параметр исходного C-объявления. |
-| `w` | `int` | Параметр исходного C-объявления. |
-| `h` | `int` | Параметр исходного C-объявления. |
+| `sb` | `@c.spritebatch_t` | — |
+| `image_id` | `c.SPRITEBATCH_U64` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
 
 ```c
 void spritebatch_prefetch ( spritebatch_t * sb , SPRITEBATCH_U64 image_id , int w , int h )
@@ -198,10 +200,10 @@ void spritebatch_prefetch ( spritebatch_t * sb , SPRITEBATCH_U64 image_id , int 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`spritebatch_prefetch`](../image.lm2#L67771):**
 
 ```lm2
-image\sprite\cute_spritebatch\spritebatch_prefetch(sb := input_sb; image_id := input_image_id; w := input_w; h := input_h)
+image\sprite\cute_spritebatch\spritebatch_prefetch(input_sb input_image_id input_w input_h)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -214,10 +216,10 @@ image\sprite\cute_spritebatch\spritebatch_prefetch(sb := input_sb; image_id := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sb` | `spritebatch_t *` | Параметр исходного C-объявления. |
-| `sprite` | `spritebatch_sprite_t` | Параметр исходного C-объявления. |
+| `sb` | `@c.spritebatch_t` | — |
+| `sprite` | `c.spritebatch_sprite_t` | — |
 
 ```c
 void spritebatch_push ( spritebatch_t * sb , spritebatch_sprite_t sprite )
@@ -227,10 +229,10 @@ void spritebatch_push ( spritebatch_t * sb , spritebatch_sprite_t sprite )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`spritebatch_push`](../image.lm2#L67805):**
 
 ```lm2
-image\sprite\cute_spritebatch\spritebatch_push(sb := input_sb; sprite := input_sprite)
+image\sprite\cute_spritebatch\spritebatch_push(input_sb input_sprite)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -243,14 +245,14 @@ image\sprite\cute_spritebatch\spritebatch_push(sb := input_sb; sprite := input_s
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sb` | `spritebatch_t *` | Параметр исходного C-объявления. |
-| `texture_id` | `SPRITEBATCH_U64` | Параметр исходного C-объявления. |
-| `w` | `int` | Параметр исходного C-объявления. |
-| `h` | `int` | Параметр исходного C-объявления. |
-| `sprite_count` | `int` | Параметр исходного C-объявления. |
-| `sprites` | `spritebatch_premade_sprite_t *` | Параметр исходного C-объявления. |
+| `sb` | `@c.spritebatch_t` | — |
+| `texture_id` | `c.SPRITEBATCH_U64` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
+| `sprite_count` | `int` | — |
+| `sprites` | `@c.spritebatch_premade_sprite_t` | — |
 
 ```c
 void spritebatch_register_premade_atlas ( spritebatch_t * sb , SPRITEBATCH_U64 texture_id , int w , int h , int sprite_count , spritebatch_premade_sprite_t * sprites )
@@ -263,10 +265,10 @@ void spritebatch_register_premade_atlas ( spritebatch_t * sb , SPRITEBATCH_U64 t
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`spritebatch_register_premade_atlas`](../image.lm2#L67793):**
 
 ```lm2
-image\sprite\cute_spritebatch\spritebatch_register_premade_atlas(sb := input_sb; texture_id := input_texture_id; w := input_w; h := input_h; sprite_count := input_sprite_count; sprites := input_sprites)
+image\sprite\cute_spritebatch\spritebatch_register_premade_atlas(input_sb input_texture_id input_w input_h input_sprite_count input_sprites)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -279,14 +281,14 @@ image\sprite\cute_spritebatch\spritebatch_register_premade_atlas(sb := input_sb;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sb` | `spritebatch_t *` | Параметр исходного C-объявления. |
-| `batch_callback` | `submit_batch_fn *` | Параметр исходного C-объявления. |
-| `get_pixels_callback` | `get_pixels_fn *` | Параметр исходного C-объявления. |
-| `generate_texture_callback` | `generate_texture_handle_fn *` | Параметр исходного C-объявления. |
-| `delete_texture_callback` | `destroy_texture_handle_fn *` | Параметр исходного C-объявления. |
-| `sprites_sorter_callback` | `sprites_sorter_fn *` | Параметр исходного C-объявления. |
+| `sb` | `@c.spritebatch_t` | — |
+| `batch_callback` | `@c.submit_batch_fn` | — |
+| `get_pixels_callback` | `@c.get_pixels_fn` | — |
+| `generate_texture_callback` | `@c.generate_texture_handle_fn` | — |
+| `delete_texture_callback` | `@c.destroy_texture_handle_fn` | — |
+| `sprites_sorter_callback` | `@c.sprites_sorter_fn` | — |
 
 ```c
 void spritebatch_reset_function_ptrs ( spritebatch_t * sb , submit_batch_fn * batch_callback , get_pixels_fn * get_pixels_callback , generate_texture_handle_fn * generate_texture_callback , destroy_texture_handle_fn * delete_texture_callback , sprites_sorter_fn * sprites_sorter_callback )
@@ -296,10 +298,10 @@ void spritebatch_reset_function_ptrs ( spritebatch_t * sb , submit_batch_fn * ba
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`spritebatch_reset_function_ptrs`](../image.lm2#L67840):**
 
 ```lm2
-image\sprite\cute_spritebatch\spritebatch_reset_function_ptrs(sb := input_sb; batch_callback := input_batch_callback; get_pixels_callback := input_get_pixels_callback; generate_texture_callback := input_generate_texture_callback; delete_texture_callback := input_delete_texture_callback; sprites_sorter_callback := input_sprites_sorter_callback)
+image\sprite\cute_spritebatch\spritebatch_reset_function_ptrs(input_sb input_batch_callback input_get_pixels_callback input_generate_texture_callback input_delete_texture_callback input_sprites_sorter_callback)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -312,9 +314,9 @@ image\sprite\cute_spritebatch\spritebatch_reset_function_ptrs(sb := input_sb; ba
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `spritebatch_config_t *` | Параметр исходного C-объявления. |
+| `config` | `@c.spritebatch_config_t` | — |
 
 ```c
 void spritebatch_set_default_config ( spritebatch_config_t * config )
@@ -324,10 +326,10 @@ void spritebatch_set_default_config ( spritebatch_config_t * config )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`spritebatch_set_default_config`](../image.lm2#L67850):**
 
 ```lm2
-image\sprite\cute_spritebatch\spritebatch_set_default_config(config := input_config)
+image\sprite\cute_spritebatch\spritebatch_set_default_config(input_config)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -340,9 +342,9 @@ image\sprite\cute_spritebatch\spritebatch_set_default_config(config := input_con
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sb` | `spritebatch_t *` | Параметр исходного C-объявления. |
+| `sb` | `@c.spritebatch_t` | — |
 
 ```c
 void spritebatch_term ( spritebatch_t * sb )
@@ -350,10 +352,10 @@ void spritebatch_term ( spritebatch_t * sb )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`spritebatch_term`](../image.lm2#L67887):**
 
 ```lm2
-image\sprite\cute_spritebatch\spritebatch_term(sb := input_sb)
+image\sprite\cute_spritebatch\spritebatch_term(input_sb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -368,9 +370,9 @@ image\sprite\cute_spritebatch\spritebatch_term(sb := input_sb)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sb` | `spritebatch_t *` | Параметр исходного C-объявления. |
+| `sb` | `@c.spritebatch_t` | — |
 
 ```c
 void spritebatch_tick ( spritebatch_t * sb )
@@ -380,10 +382,10 @@ void spritebatch_tick ( spritebatch_t * sb )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`spritebatch_tick`](../image.lm2#L67893):**
 
 ```lm2
-image\sprite\cute_spritebatch\spritebatch_tick(sb := input_sb)
+image\sprite\cute_spritebatch\spritebatch_tick(input_sb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

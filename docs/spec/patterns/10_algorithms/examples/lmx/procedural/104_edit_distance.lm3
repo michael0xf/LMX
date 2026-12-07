@@ -5,20 +5,20 @@ EditDistance:
     return: int
     run:
         throws: copy(@FxSeqAllocate\make\throws) copy(@EditCell\value\throws)
-        @: state EditPrepare\make(left; right; same)
+        @: state EditPrepare\make(left right same)
         int: m length(right)
-        state\previous := FxSeqAllocate\make([]int; m + 1)
+        state\previous := FxSeqAllocate\make([]int, m + 1)
         int: j 0
         while: j <= m
             state\previous[j] := j
             j += 1
         state\i := 1
         while: state\i <= length(left)
-            state\current := FxSeqAllocate\make([]int; m + 1)
+            state\current := FxSeqAllocate\make([]int, m + 1)
             state\current[0] := state\i
             j := 1
             while: j <= m
-                state\current[j] := EditCell\value(state; state\current[j - 1]; j)
+                state\current[j] := EditCell\value(state, state\current[j - 1], j)
                 j += 1
             state\previous := state\current
             state\i += 1

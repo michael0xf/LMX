@@ -4,16 +4,18 @@ Pinned source version: `0.14.7`. License: Unlicense OR MIT-0.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_50ba181697b2e286"></a>
 ## `drwav_alaw_to_f32`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `float *` | Parameter of the source C declaration. |
-| `pIn` | `const drwav_uint8 *` | Parameter of the source C declaration. |
-| `sampleCount` | `size_t` | Parameter of the source C declaration. |
+| `pOut` | `@float` | — |
+| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `sampleCount` | `size_t` | — |
 
 ```c
 DRWAV_API void drwav_alaw_to_f32 ( float * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -23,10 +25,10 @@ Low-level function for converting A-law samples to IEEE 32-bit floating point sa
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`drwav_alaw_to_f32`](../audio.lm2#L3592):**
 
 ```lm2
-audio\dr_wav\drwav_alaw_to_f32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+audio\dr_wav\drwav_alaw_to_f32(input_pOut input_pIn input_sampleCount)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -39,11 +41,11 @@ Source: [dr_wav.h:1193](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `drwav_int16 *` | Parameter of the source C declaration. |
-| `pIn` | `const drwav_uint8 *` | Parameter of the source C declaration. |
-| `sampleCount` | `size_t` | Parameter of the source C declaration. |
+| `pOut` | `@c.drwav_int16` | — |
+| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `sampleCount` | `size_t` | — |
 
 ```c
 DRWAV_API void drwav_alaw_to_s16 ( drwav_int16 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -53,10 +55,10 @@ Low-level function for converting A-law samples to signed 16-bit PCM samples.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`drwav_alaw_to_s16`](../audio.lm2#L3303):**
 
 ```lm2
-audio\dr_wav\drwav_alaw_to_s16(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+audio\dr_wav\drwav_alaw_to_s16(input_pOut input_pIn input_sampleCount)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -69,11 +71,11 @@ Source: [dr_wav.h:1158](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `drwav_int32 *` | Parameter of the source C declaration. |
-| `pIn` | `const drwav_uint8 *` | Parameter of the source C declaration. |
-| `sampleCount` | `size_t` | Parameter of the source C declaration. |
+| `pOut` | `@c.drwav_int32` | — |
+| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `sampleCount` | `size_t` | — |
 
 ```c
 DRWAV_API void drwav_alaw_to_s32 ( drwav_int32 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -83,10 +85,10 @@ Low-level function for converting A-law samples to signed 32-bit PCM samples.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`drwav_alaw_to_s32`](../audio.lm2#L3384):**
 
 ```lm2
-audio\dr_wav\drwav_alaw_to_s32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+audio\dr_wav\drwav_alaw_to_s32(input_pOut input_pIn input_sampleCount)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -99,9 +101,9 @@ Source: [dr_wav.h:1228](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const drwav_uint8 *` | Parameter of the source C declaration. |
+| `data` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
 
 ```c
 DRWAV_API float drwav_bytes_to_f32 ( const drwav_uint8 * data )
@@ -109,10 +111,10 @@ DRWAV_API float drwav_bytes_to_f32 ( const drwav_uint8 * data )
 
 **Native result:** `float`.
 
-**Call shape:**
+**Call shape [`drwav_bytes_to_f32`](../audio.lm2#L2411):**
 
 ```lm2
-audio\dr_wav\drwav_bytes_to_f32(data := input_data)
+audio\dr_wav\drwav_bytes_to_f32(input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -127,9 +129,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const drwav_uint8 *` | Parameter of the source C declaration. |
+| `data` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
 
 ```c
 DRWAV_API drwav_int16 drwav_bytes_to_s16 ( const drwav_uint8 * data )
@@ -137,10 +139,10 @@ DRWAV_API drwav_int16 drwav_bytes_to_s16 ( const drwav_uint8 * data )
 
 **Native result:** `drwav_int16`.
 
-**Call shape:**
+**Call shape [`drwav_bytes_to_s16`](../audio.lm2#L2356):**
 
 ```lm2
-audio\dr_wav\drwav_bytes_to_s16(data := input_data)
+audio\dr_wav\drwav_bytes_to_s16(input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -155,9 +157,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const drwav_uint8 *` | Parameter of the source C declaration. |
+| `data` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
 
 ```c
 DRWAV_API drwav_int32 drwav_bytes_to_s32 ( const drwav_uint8 * data )
@@ -165,10 +167,10 @@ DRWAV_API drwav_int32 drwav_bytes_to_s32 ( const drwav_uint8 * data )
 
 **Native result:** `drwav_int32`.
 
-**Call shape:**
+**Call shape [`drwav_bytes_to_s32`](../audio.lm2#L2365):**
 
 ```lm2
-audio\dr_wav\drwav_bytes_to_s32(data := input_data)
+audio\dr_wav\drwav_bytes_to_s32(input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -183,9 +185,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const drwav_uint8 *` | Parameter of the source C declaration. |
+| `data` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
 
 ```c
 DRWAV_API drwav_int64 drwav_bytes_to_s64 ( const drwav_uint8 * data )
@@ -193,10 +195,10 @@ DRWAV_API drwav_int64 drwav_bytes_to_s64 ( const drwav_uint8 * data )
 
 **Native result:** `drwav_int64`.
 
-**Call shape:**
+**Call shape [`drwav_bytes_to_s64`](../audio.lm2#L2374):**
 
 ```lm2
-audio\dr_wav\drwav_bytes_to_s64(data := input_data)
+audio\dr_wav\drwav_bytes_to_s64(input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -211,9 +213,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const drwav_uint8 *` | Parameter of the source C declaration. |
+| `data` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
 
 ```c
 DRWAV_API drwav_uint16 drwav_bytes_to_u16 ( const drwav_uint8 * data )
@@ -223,10 +225,10 @@ Converts bytes from a wav stream to a sized type of native endian.
 
 **Native result:** `drwav_uint16`.
 
-**Call shape:**
+**Call shape [`drwav_bytes_to_u16`](../audio.lm2#L2384):**
 
 ```lm2
-audio\dr_wav\drwav_bytes_to_u16(data := input_data)
+audio\dr_wav\drwav_bytes_to_u16(input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -239,9 +241,9 @@ Source: [dr_wav.h:1330](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const drwav_uint8 *` | Parameter of the source C declaration. |
+| `data` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
 
 ```c
 DRWAV_API drwav_uint32 drwav_bytes_to_u32 ( const drwav_uint8 * data )
@@ -249,10 +251,10 @@ DRWAV_API drwav_uint32 drwav_bytes_to_u32 ( const drwav_uint8 * data )
 
 **Native result:** `drwav_uint32`.
 
-**Call shape:**
+**Call shape [`drwav_bytes_to_u32`](../audio.lm2#L2393):**
 
 ```lm2
-audio\dr_wav\drwav_bytes_to_u32(data := input_data)
+audio\dr_wav\drwav_bytes_to_u32(input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -267,9 +269,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const drwav_uint8 *` | Parameter of the source C declaration. |
+| `data` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
 
 ```c
 DRWAV_API drwav_uint64 drwav_bytes_to_u64 ( const drwav_uint8 * data )
@@ -277,10 +279,10 @@ DRWAV_API drwav_uint64 drwav_bytes_to_u64 ( const drwav_uint8 * data )
 
 **Native result:** `drwav_uint64`.
 
-**Call shape:**
+**Call shape [`drwav_bytes_to_u64`](../audio.lm2#L2402):**
 
 ```lm2
-audio\dr_wav\drwav_bytes_to_u64(data := input_data)
+audio\dr_wav\drwav_bytes_to_u64(input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -295,11 +297,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `drwav_int16 *` | Parameter of the source C declaration. |
-| `pIn` | `const float *` | Parameter of the source C declaration. |
-| `sampleCount` | `size_t` | Parameter of the source C declaration. |
+| `pOut` | `@c.drwav_int16` | — |
+| `pIn` | `c.lmx_media_dr_wav_readonly_float_965ace7e6a` | — |
+| `sampleCount` | `size_t` | — |
 
 ```c
 DRWAV_API void drwav_f32_to_s16 ( drwav_int16 * pOut , const float * pIn , size_t sampleCount )
@@ -309,10 +311,10 @@ Low-level function for converting IEEE 32-bit floating point samples to signed 1
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`drwav_f32_to_s16`](../audio.lm2#L3342):**
 
 ```lm2
-audio\dr_wav\drwav_f32_to_s16(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+audio\dr_wav\drwav_f32_to_s16(input_pOut input_pIn input_sampleCount)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -325,11 +327,11 @@ Source: [dr_wav.h:1152](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `drwav_int32 *` | Parameter of the source C declaration. |
-| `pIn` | `const float *` | Parameter of the source C declaration. |
-| `sampleCount` | `size_t` | Parameter of the source C declaration. |
+| `pOut` | `@c.drwav_int32` | — |
+| `pIn` | `c.lmx_media_dr_wav_readonly_float_965ace7e6a` | — |
+| `sampleCount` | `size_t` | — |
 
 ```c
 DRWAV_API void drwav_f32_to_s32 ( drwav_int32 * pOut , const float * pIn , size_t sampleCount )
@@ -339,10 +341,10 @@ Low-level function for converting IEEE 32-bit floating point samples to signed 3
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`drwav_f32_to_s32`](../audio.lm2#L3423):**
 
 ```lm2
-audio\dr_wav\drwav_f32_to_s32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+audio\dr_wav\drwav_f32_to_s32(input_pOut input_pIn input_sampleCount)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -355,11 +357,11 @@ Source: [dr_wav.h:1222](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `float *` | Parameter of the source C declaration. |
-| `pIn` | `const double *` | Parameter of the source C declaration. |
-| `sampleCount` | `size_t` | Parameter of the source C declaration. |
+| `pOut` | `@float` | — |
+| `pIn` | `c.lmx_media_dr_wav_readonly_double_229eb338aa` | — |
+| `sampleCount` | `size_t` | — |
 
 ```c
 DRWAV_API void drwav_f64_to_f32 ( float * pOut , const double * pIn , size_t sampleCount )
@@ -369,10 +371,10 @@ Low-level function for converting IEEE 64-bit floating point samples to IEEE 32-
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`drwav_f64_to_f32`](../audio.lm2#L3550):**
 
 ```lm2
-audio\dr_wav\drwav_f64_to_f32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+audio\dr_wav\drwav_f64_to_f32(input_pOut input_pIn input_sampleCount)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -385,11 +387,11 @@ Source: [dr_wav.h:1190](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `drwav_int16 *` | Parameter of the source C declaration. |
-| `pIn` | `const double *` | Parameter of the source C declaration. |
-| `sampleCount` | `size_t` | Parameter of the source C declaration. |
+| `pOut` | `@c.drwav_int16` | — |
+| `pIn` | `c.lmx_media_dr_wav_readonly_double_229eb338aa` | — |
+| `sampleCount` | `size_t` | — |
 
 ```c
 DRWAV_API void drwav_f64_to_s16 ( drwav_int16 * pOut , const double * pIn , size_t sampleCount )
@@ -399,10 +401,10 @@ Low-level function for converting IEEE 64-bit floating point samples to signed 1
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`drwav_f64_to_s16`](../audio.lm2#L3275):**
 
 ```lm2
-audio\dr_wav\drwav_f64_to_s16(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+audio\dr_wav\drwav_f64_to_s16(input_pOut input_pIn input_sampleCount)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -415,11 +417,11 @@ Source: [dr_wav.h:1155](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `drwav_int32 *` | Parameter of the source C declaration. |
-| `pIn` | `const double *` | Parameter of the source C declaration. |
-| `sampleCount` | `size_t` | Parameter of the source C declaration. |
+| `pOut` | `@c.drwav_int32` | — |
+| `pIn` | `c.lmx_media_dr_wav_readonly_double_229eb338aa` | — |
+| `sampleCount` | `size_t` | — |
 
 ```c
 DRWAV_API void drwav_f64_to_s32 ( drwav_int32 * pOut , const double * pIn , size_t sampleCount )
@@ -429,10 +431,10 @@ Low-level function for converting IEEE 64-bit floating point samples to signed 3
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`drwav_f64_to_s32`](../audio.lm2#L3356):**
 
 ```lm2
-audio\dr_wav\drwav_f64_to_s32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+audio\dr_wav\drwav_f64_to_s32(input_pOut input_pIn input_sampleCount)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -445,9 +447,9 @@ Source: [dr_wav.h:1225](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pFMT` | `const drwav_fmt *` | Parameter of the source C declaration. |
+| `pFMT` | `c.lmx_media_dr_wav_readonly_drwav_fmt_02574b1a9e` | — |
 
 ```c
 DRWAV_API drwav_uint16 drwav_fmt_get_format ( const drwav_fmt * pFMT )
@@ -455,10 +457,10 @@ DRWAV_API drwav_uint16 drwav_fmt_get_format ( const drwav_fmt * pFMT )
 
 **Native result:** `drwav_uint16`.
 
-**Call shape:**
+**Call shape [`drwav_fmt_get_format`](../audio.lm2#L2333):**
 
 ```lm2
-audio\dr_wav\drwav_fmt_get_format(pFMT := input_pFMT)
+audio\dr_wav\drwav_fmt_get_format(input_pFMT)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -473,10 +475,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const drwav_uint8 *` | Parameter of the source C declaration. |
-| `b` | `const char *` | Parameter of the source C declaration. |
+| `a` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `b` | `c.lmx_media_dr_wav_readonly_char_3a716e89db` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_fourcc_equal ( const drwav_uint8 * a , const char * b )
@@ -486,10 +488,10 @@ Compares a four-character-code for the purpose of checking the type of a RIFF ch
 
 **Native result:** `drwav_bool32`.
 
-**Call shape:**
+**Call shape [`drwav_fourcc_equal`](../audio.lm2#L2566):**
 
 ```lm2
-audio\dr_wav\drwav_fourcc_equal(a := input_a; b := input_b)
+audio\dr_wav\drwav_fourcc_equal(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -502,10 +504,10 @@ Source: [dr_wav.h:1342](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `void *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Parameter of the source C declaration. |
+| `p` | `@` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API void drwav_free ( void * p , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -515,10 +517,10 @@ Frees data that was allocated internally by dr_wav.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`drwav_free`](../audio.lm2#L2689):**
 
 ```lm2
-audio\dr_wav\drwav_free(p := input_p; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_free(input_p input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -531,10 +533,10 @@ Source: [dr_wav.h:1327](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `pCursor` | `drwav_uint64 *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `pCursor` | `@c.drwav_uint64` | — |
 
 ```c
 DRWAV_API drwav_result drwav_get_cursor_in_pcm_frames ( drwav * pWav , drwav_uint64 * pCursor )
@@ -544,10 +546,10 @@ Retrieves the current read position in pcm frames.
 
 **Native result:** `drwav_result`.
 
-**Call shape:**
+**Call shape [`drwav_get_cursor_in_pcm_frames`](../audio.lm2#L3436):**
 
 ```lm2
-audio\dr_wav\drwav_get_cursor_in_pcm_frames(pWav := input_pWav; pCursor := input_pCursor)
+audio\dr_wav\drwav_get_cursor_in_pcm_frames(input_pWav input_pCursor)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -560,10 +562,10 @@ Source: [dr_wav.h:1097](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `pLength` | `drwav_uint64 *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `pLength` | `@c.drwav_uint64` | — |
 
 ```c
 DRWAV_API drwav_result drwav_get_length_in_pcm_frames ( drwav * pWav , drwav_uint64 * pLength )
@@ -573,10 +575,10 @@ Retrieves the length of the file.
 
 **Native result:** `drwav_result`.
 
-**Call shape:**
+**Call shape [`drwav_get_length_in_pcm_frames`](../audio.lm2#L3448):**
 
 ```lm2
-audio\dr_wav\drwav_get_length_in_pcm_frames(pWav := input_pWav; pLength := input_pLength)
+audio\dr_wav\drwav_get_length_in_pcm_frames(input_pWav input_pLength)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -589,10 +591,10 @@ Source: [dr_wav.h:1102](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const drwav_uint8 [ 16 ]` | Parameter of the source C declaration. |
-| `b` | `const drwav_uint8 [ 16 ]` | Parameter of the source C declaration. |
+| `a` | `c.lmx_media_dr_wav_readonly_drwav_uint8_16_cc7e42d058` | — |
+| `b` | `c.lmx_media_dr_wav_readonly_drwav_uint8_16_cc7e42d058` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_guid_equal ( const drwav_uint8 a [ 16 ] , const drwav_uint8 b [ 16 ] )
@@ -602,10 +604,10 @@ Compares a GUID for the purpose of checking the type of a Wave64 chunk.
 
 **Native result:** `drwav_bool32`.
 
-**Call shape:**
+**Call shape [`drwav_guid_equal`](../audio.lm2#L2346):**
 
 ```lm2
-audio\dr_wav\drwav_guid_equal(a := input_a; b := input_b)
+audio\dr_wav\drwav_guid_equal(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -618,14 +620,14 @@ Source: [dr_wav.h:1339](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `onRead` | `drwav_read_proc` | Parameter of the source C declaration. |
-| `onSeek` | `drwav_seek_proc` | Parameter of the source C declaration. |
-| `onTell` | `drwav_tell_proc` | Parameter of the source C declaration. |
-| `pUserData` | `void *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `onRead` | `c.drwav_read_proc` | — |
+| `onSeek` | `c.drwav_seek_proc` | — |
+| `onTell` | `c.drwav_tell_proc` | — |
+| `pUserData` | `@` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init ( drwav * pWav , drwav_read_proc onRead , drwav_seek_proc onSeek , drwav_tell_proc onTell , void * pUserData , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -661,10 +663,10 @@ See also: drwav_init_file(), drwav_init_memory(), drwav_uninit()
 
 **Native result:** `drwav_bool32`.
 
-**Call shape:**
+**Call shape [`drwav_init`](../audio.lm2#L2736):**
 
 ```lm2
-audio\dr_wav\drwav_init(pWav := input_pWav; onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; pUserData := input_pUserData; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init(input_pWav input_onRead input_onSeek input_onTell input_pUserData input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -677,17 +679,17 @@ Source: [dr_wav.h:967](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `onRead` | `drwav_read_proc` | Parameter of the source C declaration. |
-| `onSeek` | `drwav_seek_proc` | Parameter of the source C declaration. |
-| `onTell` | `drwav_tell_proc` | Parameter of the source C declaration. |
-| `onChunk` | `drwav_chunk_proc` | Parameter of the source C declaration. |
-| `pReadSeekTellUserData` | `void *` | Parameter of the source C declaration. |
-| `pChunkUserData` | `void *` | Parameter of the source C declaration. |
-| `flags` | `drwav_uint32` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `onRead` | `c.drwav_read_proc` | — |
+| `onSeek` | `c.drwav_seek_proc` | — |
+| `onTell` | `c.drwav_tell_proc` | — |
+| `onChunk` | `c.drwav_chunk_proc` | — |
+| `pReadSeekTellUserData` | `@` | — |
+| `pChunkUserData` | `@` | — |
+| `flags` | `c.drwav_uint32` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_ex ( drwav * pWav , drwav_read_proc onRead , drwav_seek_proc onSeek , drwav_tell_proc onTell , drwav_chunk_proc onChunk , void * pReadSeekTellUserData , void * pChunkUserData , drwav_uint32 flags , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -695,10 +697,10 @@ DRWAV_API drwav_bool32 drwav_init_ex ( drwav * pWav , drwav_read_proc onRead , d
 
 **Native result:** `drwav_bool32`.
 
-**Call shape:**
+**Call shape [`drwav_init_ex`](../audio.lm2#L2715):**
 
 ```lm2
-audio\dr_wav\drwav_init_ex(pWav := input_pWav; onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; onChunk := input_onChunk; pReadSeekTellUserData := input_pReadSeekTellUserData; pChunkUserData := input_pChunkUserData; flags := input_flags; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_ex(input_pWav input_onRead input_onSeek input_onTell input_onChunk input_pReadSeekTellUserData input_pChunkUserData input_flags input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -713,11 +715,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `filename` | `const char *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `filename` | `c.lmx_media_dr_wav_readonly_char_3a716e89db` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file ( drwav * pWav , const char * filename , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -731,10 +733,10 @@ any given time.
 
 **Native result:** `drwav_bool32`.
 
-**Call shape:**
+**Call shape [`drwav_init_file`](../audio.lm2#L2967):**
 
 ```lm2
-audio\dr_wav\drwav_init_file(pWav := input_pWav; filename := input_filename; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_file(input_pWav input_filename input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -747,14 +749,14 @@ Source: [dr_wav.h:1240](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `filename` | `const char *` | Parameter of the source C declaration. |
-| `onChunk` | `drwav_chunk_proc` | Parameter of the source C declaration. |
-| `pChunkUserData` | `void *` | Parameter of the source C declaration. |
-| `flags` | `drwav_uint32` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `filename` | `c.lmx_media_dr_wav_readonly_char_3a716e89db` | — |
+| `onChunk` | `c.drwav_chunk_proc` | — |
+| `pChunkUserData` | `@` | — |
+| `flags` | `c.drwav_uint32` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_ex ( drwav * pWav , const char * filename , drwav_chunk_proc onChunk , void * pChunkUserData , drwav_uint32 flags , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -762,10 +764,10 @@ DRWAV_API drwav_bool32 drwav_init_file_ex ( drwav * pWav , const char * filename
 
 **Native result:** `drwav_bool32`.
 
-**Call shape:**
+**Call shape [`drwav_init_file_ex`](../audio.lm2#L2952):**
 
 ```lm2
-audio\dr_wav\drwav_init_file_ex(pWav := input_pWav; filename := input_filename; onChunk := input_onChunk; pChunkUserData := input_pChunkUserData; flags := input_flags; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_file_ex(input_pWav input_filename input_onChunk input_pChunkUserData input_flags input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -780,14 +782,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `filename` | `const wchar_t *` | Parameter of the source C declaration. |
-| `onChunk` | `drwav_chunk_proc` | Parameter of the source C declaration. |
-| `pChunkUserData` | `void *` | Parameter of the source C declaration. |
-| `flags` | `drwav_uint32` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `filename` | `c.lmx_media_dr_wav_readonly_wchar_t_e58d349567` | — |
+| `onChunk` | `c.drwav_chunk_proc` | — |
+| `pChunkUserData` | `@` | — |
+| `flags` | `c.drwav_uint32` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_ex_w ( drwav * pWav , const wchar_t * filename , drwav_chunk_proc onChunk , void * pChunkUserData , drwav_uint32 flags , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -795,10 +797,10 @@ DRWAV_API drwav_bool32 drwav_init_file_ex_w ( drwav * pWav , const wchar_t * fil
 
 **Native result:** `drwav_bool32`.
 
-**Call shape:**
+**Call shape [`drwav_init_file_ex_w`](../audio.lm2#L3180):**
 
 ```lm2
-audio\dr_wav\drwav_init_file_ex_w(pWav := input_pWav; filename := input_filename; onChunk := input_onChunk; pChunkUserData := input_pChunkUserData; flags := input_flags; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_file_ex_w(input_pWav input_filename input_onChunk input_pChunkUserData input_flags input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -813,11 +815,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `filename` | `const wchar_t *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `filename` | `c.lmx_media_dr_wav_readonly_wchar_t_e58d349567` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_w ( drwav * pWav , const wchar_t * filename , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -825,10 +827,10 @@ DRWAV_API drwav_bool32 drwav_init_file_w ( drwav * pWav , const wchar_t * filena
 
 **Native result:** `drwav_bool32`.
 
-**Call shape:**
+**Call shape [`drwav_init_file_w`](../audio.lm2#L3210):**
 
 ```lm2
-audio\dr_wav\drwav_init_file_w(pWav := input_pWav; filename := input_filename; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_file_w(input_pWav input_filename input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -843,12 +845,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `filename` | `const char *` | Parameter of the source C declaration. |
-| `flags` | `drwav_uint32` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `filename` | `c.lmx_media_dr_wav_readonly_char_3a716e89db` | — |
+| `flags` | `c.drwav_uint32` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_with_metadata ( drwav * pWav , const char * filename , drwav_uint32 flags , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -856,10 +858,10 @@ DRWAV_API drwav_bool32 drwav_init_file_with_metadata ( drwav * pWav , const char
 
 **Native result:** `drwav_bool32`.
 
-**Call shape:**
+**Call shape [`drwav_init_file_with_metadata`](../audio.lm2#L2932):**
 
 ```lm2
-audio\dr_wav\drwav_init_file_with_metadata(pWav := input_pWav; filename := input_filename; flags := input_flags; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_file_with_metadata(input_pWav input_filename input_flags input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -874,12 +876,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `filename` | `const wchar_t *` | Parameter of the source C declaration. |
-| `flags` | `drwav_uint32` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `filename` | `c.lmx_media_dr_wav_readonly_wchar_t_e58d349567` | — |
+| `flags` | `c.drwav_uint32` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_with_metadata_w ( drwav * pWav , const wchar_t * filename , drwav_uint32 flags , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -887,10 +889,10 @@ DRWAV_API drwav_bool32 drwav_init_file_with_metadata_w ( drwav * pWav , const wc
 
 **Native result:** `drwav_bool32`.
 
-**Call shape:**
+**Call shape [`drwav_init_file_with_metadata_w`](../audio.lm2#L3196):**
 
 ```lm2
-audio\dr_wav\drwav_init_file_with_metadata_w(pWav := input_pWav; filename := input_filename; flags := input_flags; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_file_with_metadata_w(input_pWav input_filename input_flags input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -905,12 +907,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `filename` | `const char *` | Parameter of the source C declaration. |
-| `pFormat` | `const drwav_data_format *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `filename` | `c.lmx_media_dr_wav_readonly_char_3a716e89db` | — |
+| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_write ( drwav * pWav , const char * filename , const drwav_data_format * pFormat , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -924,10 +926,10 @@ any given time.
 
 **Native result:** `drwav_bool32`.
 
-**Call shape:**
+**Call shape [`drwav_init_file_write`](../audio.lm2#L3019):**
 
 ```lm2
-audio\dr_wav\drwav_init_file_write(pWav := input_pWav; filename := input_filename; pFormat := input_pFormat; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_file_write(input_pWav input_filename input_pFormat input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -940,13 +942,13 @@ Source: [dr_wav.h:1255](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `filename` | `const char *` | Parameter of the source C declaration. |
-| `pFormat` | `const drwav_data_format *` | Parameter of the source C declaration. |
-| `totalSampleCount` | `drwav_uint64` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `filename` | `c.lmx_media_dr_wav_readonly_char_3a716e89db` | — |
+| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
+| `totalSampleCount` | `c.drwav_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_write_sequential ( drwav * pWav , const char * filename , const drwav_data_format * pFormat , drwav_uint64 totalSampleCount , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -954,10 +956,10 @@ DRWAV_API drwav_bool32 drwav_init_file_write_sequential ( drwav * pWav , const c
 
 **Native result:** `drwav_bool32`.
 
-**Call shape:**
+**Call shape [`drwav_init_file_write_sequential`](../audio.lm2#L3002):**
 
 ```lm2
-audio\dr_wav\drwav_init_file_write_sequential(pWav := input_pWav; filename := input_filename; pFormat := input_pFormat; totalSampleCount := input_totalSampleCount; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_file_write_sequential(input_pWav input_filename input_pFormat input_totalSampleCount input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -972,13 +974,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `filename` | `const char *` | Parameter of the source C declaration. |
-| `pFormat` | `const drwav_data_format *` | Parameter of the source C declaration. |
-| `totalPCMFrameCount` | `drwav_uint64` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `filename` | `c.lmx_media_dr_wav_readonly_char_3a716e89db` | — |
+| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
+| `totalPCMFrameCount` | `c.drwav_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_write_sequential_pcm_frames ( drwav * pWav , const char * filename , const drwav_data_format * pFormat , drwav_uint64 totalPCMFrameCount , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -986,10 +988,10 @@ DRWAV_API drwav_bool32 drwav_init_file_write_sequential_pcm_frames ( drwav * pWa
 
 **Native result:** `drwav_bool32`.
 
-**Call shape:**
+**Call shape [`drwav_init_file_write_sequential_pcm_frames`](../audio.lm2#L2985):**
 
 ```lm2
-audio\dr_wav\drwav_init_file_write_sequential_pcm_frames(pWav := input_pWav; filename := input_filename; pFormat := input_pFormat; totalPCMFrameCount := input_totalPCMFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_file_write_sequential_pcm_frames(input_pWav input_filename input_pFormat input_totalPCMFrameCount input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1004,13 +1006,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `filename` | `const wchar_t *` | Parameter of the source C declaration. |
-| `pFormat` | `const drwav_data_format *` | Parameter of the source C declaration. |
-| `totalPCMFrameCount` | `drwav_uint64` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `filename` | `c.lmx_media_dr_wav_readonly_wchar_t_e58d349567` | — |
+| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
+| `totalPCMFrameCount` | `c.drwav_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_write_sequential_pcm_frames_w ( drwav * pWav , const wchar_t * filename , const drwav_data_format * pFormat , drwav_uint64 totalPCMFrameCount , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1018,10 +1020,10 @@ DRWAV_API drwav_bool32 drwav_init_file_write_sequential_pcm_frames_w ( drwav * p
 
 **Native result:** `drwav_bool32`.
 
-**Call shape:**
+**Call shape [`drwav_init_file_write_sequential_pcm_frames_w`](../audio.lm2#L3228):**
 
 ```lm2
-audio\dr_wav\drwav_init_file_write_sequential_pcm_frames_w(pWav := input_pWav; filename := input_filename; pFormat := input_pFormat; totalPCMFrameCount := input_totalPCMFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_file_write_sequential_pcm_frames_w(input_pWav input_filename input_pFormat input_totalPCMFrameCount input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1036,13 +1038,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `filename` | `const wchar_t *` | Parameter of the source C declaration. |
-| `pFormat` | `const drwav_data_format *` | Parameter of the source C declaration. |
-| `totalSampleCount` | `drwav_uint64` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `filename` | `c.lmx_media_dr_wav_readonly_wchar_t_e58d349567` | — |
+| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
+| `totalSampleCount` | `c.drwav_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_write_sequential_w ( drwav * pWav , const wchar_t * filename , const drwav_data_format * pFormat , drwav_uint64 totalSampleCount , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1050,10 +1052,10 @@ DRWAV_API drwav_bool32 drwav_init_file_write_sequential_w ( drwav * pWav , const
 
 **Native result:** `drwav_bool32`.
 
-**Call shape:**
+**Call shape [`drwav_init_file_write_sequential_w`](../audio.lm2#L3245):**
 
 ```lm2
-audio\dr_wav\drwav_init_file_write_sequential_w(pWav := input_pWav; filename := input_filename; pFormat := input_pFormat; totalSampleCount := input_totalSampleCount; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_file_write_sequential_w(input_pWav input_filename input_pFormat input_totalSampleCount input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1068,12 +1070,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `filename` | `const wchar_t *` | Parameter of the source C declaration. |
-| `pFormat` | `const drwav_data_format *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `filename` | `c.lmx_media_dr_wav_readonly_wchar_t_e58d349567` | — |
+| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_write_w ( drwav * pWav , const wchar_t * filename , const drwav_data_format * pFormat , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1081,10 +1083,10 @@ DRWAV_API drwav_bool32 drwav_init_file_write_w ( drwav * pWav , const wchar_t * 
 
 **Native result:** `drwav_bool32`.
 
-**Call shape:**
+**Call shape [`drwav_init_file_write_w`](../audio.lm2#L3261):**
 
 ```lm2
-audio\dr_wav\drwav_init_file_write_w(pWav := input_pWav; filename := input_filename; pFormat := input_pFormat; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_file_write_w(input_pWav input_filename input_pFormat input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1099,12 +1101,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `data` | `const void *` | Parameter of the source C declaration. |
-| `dataSize` | `size_t` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `data` | `c.lmx_media_dr_wav_readonly_void_6a23e8ab77` | — |
+| `dataSize` | `size_t` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_memory ( drwav * pWav , const void * data , size_t dataSize , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1119,10 +1121,10 @@ The buffer should contain the contents of the entire wave file, not just the sam
 
 **Native result:** `drwav_bool32`.
 
-**Call shape:**
+**Call shape [`drwav_init_memory`](../audio.lm2#L3120):**
 
 ```lm2
-audio\dr_wav\drwav_init_memory(pWav := input_pWav; data := input_data; dataSize := input_dataSize; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_memory(input_pWav input_data input_dataSize input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1135,15 +1137,15 @@ Source: [dr_wav.h:1270](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `data` | `const void *` | Parameter of the source C declaration. |
-| `dataSize` | `size_t` | Parameter of the source C declaration. |
-| `onChunk` | `drwav_chunk_proc` | Parameter of the source C declaration. |
-| `pChunkUserData` | `void *` | Parameter of the source C declaration. |
-| `flags` | `drwav_uint32` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `data` | `c.lmx_media_dr_wav_readonly_void_6a23e8ab77` | — |
+| `dataSize` | `size_t` | — |
+| `onChunk` | `c.drwav_chunk_proc` | — |
+| `pChunkUserData` | `@` | — |
+| `flags` | `c.drwav_uint32` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_memory_ex ( drwav * pWav , const void * data , size_t dataSize , drwav_chunk_proc onChunk , void * pChunkUserData , drwav_uint32 flags , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1151,10 +1153,10 @@ DRWAV_API drwav_bool32 drwav_init_memory_ex ( drwav * pWav , const void * data ,
 
 **Native result:** `drwav_bool32`.
 
-**Call shape:**
+**Call shape [`drwav_init_memory_ex`](../audio.lm2#L3160):**
 
 ```lm2
-audio\dr_wav\drwav_init_memory_ex(pWav := input_pWav; data := input_data; dataSize := input_dataSize; onChunk := input_onChunk; pChunkUserData := input_pChunkUserData; flags := input_flags; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_memory_ex(input_pWav input_data input_dataSize input_onChunk input_pChunkUserData input_flags input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1169,13 +1171,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `data` | `const void *` | Parameter of the source C declaration. |
-| `dataSize` | `size_t` | Parameter of the source C declaration. |
-| `flags` | `drwav_uint32` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `data` | `c.lmx_media_dr_wav_readonly_void_6a23e8ab77` | — |
+| `dataSize` | `size_t` | — |
+| `flags` | `c.drwav_uint32` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_memory_with_metadata ( drwav * pWav , const void * data , size_t dataSize , drwav_uint32 flags , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1183,10 +1185,10 @@ DRWAV_API drwav_bool32 drwav_init_memory_with_metadata ( drwav * pWav , const vo
 
 **Native result:** `drwav_bool32`.
 
-**Call shape:**
+**Call shape [`drwav_init_memory_with_metadata`](../audio.lm2#L3138):**
 
 ```lm2
-audio\dr_wav\drwav_init_memory_with_metadata(pWav := input_pWav; data := input_data; dataSize := input_dataSize; flags := input_flags; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_memory_with_metadata(input_pWav input_data input_dataSize input_flags input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1201,13 +1203,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `ppData` | `void * *` | Parameter of the source C declaration. |
-| `pDataSize` | `size_t *` | Parameter of the source C declaration. |
-| `pFormat` | `const drwav_data_format *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `ppData` | `@@` | — |
+| `pDataSize` | `@size_t` | — |
+| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_memory_write ( drwav * pWav , void * * ppData , size_t * pDataSize , const drwav_data_format * pFormat , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1222,10 +1224,10 @@ until after drwav_uninit() has been called.
 
 **Native result:** `drwav_bool32`.
 
-**Call shape:**
+**Call shape [`drwav_init_memory_write`](../audio.lm2#L3467):**
 
 ```lm2
-audio\dr_wav\drwav_init_memory_write(pWav := input_pWav; ppData := input_ppData; pDataSize := input_pDataSize; pFormat := input_pFormat; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_memory_write(input_pWav input_ppData input_pDataSize input_pFormat input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1238,14 +1240,14 @@ Source: [dr_wav.h:1282](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `ppData` | `void * *` | Parameter of the source C declaration. |
-| `pDataSize` | `size_t *` | Parameter of the source C declaration. |
-| `pFormat` | `const drwav_data_format *` | Parameter of the source C declaration. |
-| `totalSampleCount` | `drwav_uint64` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `ppData` | `@@` | — |
+| `pDataSize` | `@size_t` | — |
+| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
+| `totalSampleCount` | `c.drwav_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_memory_write_sequential ( drwav * pWav , void * * ppData , size_t * pDataSize , const drwav_data_format * pFormat , drwav_uint64 totalSampleCount , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1253,10 +1255,10 @@ DRWAV_API drwav_bool32 drwav_init_memory_write_sequential ( drwav * pWav , void 
 
 **Native result:** `drwav_bool32`.
 
-**Call shape:**
+**Call shape [`drwav_init_memory_write_sequential`](../audio.lm2#L3506):**
 
 ```lm2
-audio\dr_wav\drwav_init_memory_write_sequential(pWav := input_pWav; ppData := input_ppData; pDataSize := input_pDataSize; pFormat := input_pFormat; totalSampleCount := input_totalSampleCount; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_memory_write_sequential(input_pWav input_ppData input_pDataSize input_pFormat input_totalSampleCount input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1271,14 +1273,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `ppData` | `void * *` | Parameter of the source C declaration. |
-| `pDataSize` | `size_t *` | Parameter of the source C declaration. |
-| `pFormat` | `const drwav_data_format *` | Parameter of the source C declaration. |
-| `totalPCMFrameCount` | `drwav_uint64` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `ppData` | `@@` | — |
+| `pDataSize` | `@size_t` | — |
+| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
+| `totalPCMFrameCount` | `c.drwav_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_memory_write_sequential_pcm_frames ( drwav * pWav , void * * ppData , size_t * pDataSize , const drwav_data_format * pFormat , drwav_uint64 totalPCMFrameCount , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1286,10 +1288,10 @@ DRWAV_API drwav_bool32 drwav_init_memory_write_sequential_pcm_frames ( drwav * p
 
 **Native result:** `drwav_bool32`.
 
-**Call shape:**
+**Call shape [`drwav_init_memory_write_sequential_pcm_frames`](../audio.lm2#L3487):**
 
 ```lm2
-audio\dr_wav\drwav_init_memory_write_sequential_pcm_frames(pWav := input_pWav; ppData := input_ppData; pDataSize := input_pDataSize; pFormat := input_pFormat; totalPCMFrameCount := input_totalPCMFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_memory_write_sequential_pcm_frames(input_pWav input_ppData input_pDataSize input_pFormat input_totalPCMFrameCount input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1304,15 +1306,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `onRead` | `drwav_read_proc` | Parameter of the source C declaration. |
-| `onSeek` | `drwav_seek_proc` | Parameter of the source C declaration. |
-| `onTell` | `drwav_tell_proc` | Parameter of the source C declaration. |
-| `pUserData` | `void *` | Parameter of the source C declaration. |
-| `flags` | `drwav_uint32` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `onRead` | `c.drwav_read_proc` | — |
+| `onSeek` | `c.drwav_seek_proc` | — |
+| `onTell` | `c.drwav_tell_proc` | — |
+| `pUserData` | `@` | — |
+| `flags` | `c.drwav_uint32` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_with_metadata ( drwav * pWav , drwav_read_proc onRead , drwav_seek_proc onSeek , drwav_tell_proc onTell , void * pUserData , drwav_uint32 flags , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1320,10 +1322,10 @@ DRWAV_API drwav_bool32 drwav_init_with_metadata ( drwav * pWav , drwav_read_proc
 
 **Native result:** `drwav_bool32`.
 
-**Call shape:**
+**Call shape [`drwav_init_with_metadata`](../audio.lm2#L2758):**
 
 ```lm2
-audio\dr_wav\drwav_init_with_metadata(pWav := input_pWav; onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; pUserData := input_pUserData; flags := input_flags; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_with_metadata(input_pWav input_onRead input_onSeek input_onTell input_pUserData input_flags input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1338,14 +1340,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `pFormat` | `const drwav_data_format *` | Parameter of the source C declaration. |
-| `onWrite` | `drwav_write_proc` | Parameter of the source C declaration. |
-| `onSeek` | `drwav_seek_proc` | Parameter of the source C declaration. |
-| `pUserData` | `void *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
+| `onWrite` | `c.drwav_write_proc` | — |
+| `onSeek` | `c.drwav_seek_proc` | — |
+| `pUserData` | `@` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_write ( drwav * pWav , const drwav_data_format * pFormat , drwav_write_proc onWrite , drwav_seek_proc onSeek , void * pUserData , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1372,10 +1374,10 @@ See also: drwav_init_file_write(), drwav_init_memory_write(), drwav_uninit()
 
 **Native result:** `drwav_bool32`.
 
-**Call shape:**
+**Call shape [`drwav_init_write`](../audio.lm2#L3103):**
 
 ```lm2
-audio\dr_wav\drwav_init_write(pWav := input_pWav; pFormat := input_pFormat; onWrite := input_onWrite; onSeek := input_onSeek; pUserData := input_pUserData; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_write(input_pWav input_pFormat input_onWrite input_onSeek input_pUserData input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1388,14 +1390,14 @@ Source: [dr_wav.h:1000](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `pFormat` | `const drwav_data_format *` | Parameter of the source C declaration. |
-| `totalSampleCount` | `drwav_uint64` | Parameter of the source C declaration. |
-| `onWrite` | `drwav_write_proc` | Parameter of the source C declaration. |
-| `pUserData` | `void *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
+| `totalSampleCount` | `c.drwav_uint64` | — |
+| `onWrite` | `c.drwav_write_proc` | — |
+| `pUserData` | `@` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_write_sequential ( drwav * pWav , const drwav_data_format * pFormat , drwav_uint64 totalSampleCount , drwav_write_proc onWrite , void * pUserData , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1403,10 +1405,10 @@ DRWAV_API drwav_bool32 drwav_init_write_sequential ( drwav * pWav , const drwav_
 
 **Native result:** `drwav_bool32`.
 
-**Call shape:**
+**Call shape [`drwav_init_write_sequential`](../audio.lm2#L3082):**
 
 ```lm2
-audio\dr_wav\drwav_init_write_sequential(pWav := input_pWav; pFormat := input_pFormat; totalSampleCount := input_totalSampleCount; onWrite := input_onWrite; pUserData := input_pUserData; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_write_sequential(input_pWav input_pFormat input_totalSampleCount input_onWrite input_pUserData input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1421,14 +1423,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `pFormat` | `const drwav_data_format *` | Parameter of the source C declaration. |
-| `totalPCMFrameCount` | `drwav_uint64` | Parameter of the source C declaration. |
-| `onWrite` | `drwav_write_proc` | Parameter of the source C declaration. |
-| `pUserData` | `void *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
+| `totalPCMFrameCount` | `c.drwav_uint64` | — |
+| `onWrite` | `c.drwav_write_proc` | — |
+| `pUserData` | `@` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_write_sequential_pcm_frames ( drwav * pWav , const drwav_data_format * pFormat , drwav_uint64 totalPCMFrameCount , drwav_write_proc onWrite , void * pUserData , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1436,10 +1438,10 @@ DRWAV_API drwav_bool32 drwav_init_write_sequential_pcm_frames ( drwav * pWav , c
 
 **Native result:** `drwav_bool32`.
 
-**Call shape:**
+**Call shape [`drwav_init_write_sequential_pcm_frames`](../audio.lm2#L3063):**
 
 ```lm2
-audio\dr_wav\drwav_init_write_sequential_pcm_frames(pWav := input_pWav; pFormat := input_pFormat; totalPCMFrameCount := input_totalPCMFrameCount; onWrite := input_onWrite; pUserData := input_pUserData; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_write_sequential_pcm_frames(input_pWav input_pFormat input_totalPCMFrameCount input_onWrite input_pUserData input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1454,16 +1456,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `pFormat` | `const drwav_data_format *` | Parameter of the source C declaration. |
-| `onWrite` | `drwav_write_proc` | Parameter of the source C declaration. |
-| `onSeek` | `drwav_seek_proc` | Parameter of the source C declaration. |
-| `pUserData` | `void *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Parameter of the source C declaration. |
-| `pMetadata` | `drwav_metadata *` | Parameter of the source C declaration. |
-| `metadataCount` | `drwav_uint32` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
+| `onWrite` | `c.drwav_write_proc` | — |
+| `onSeek` | `c.drwav_seek_proc` | — |
+| `pUserData` | `@` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `pMetadata` | `@c.drwav_metadata` | — |
+| `metadataCount` | `c.drwav_uint32` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_write_with_metadata ( drwav * pWav , const drwav_data_format * pFormat , drwav_write_proc onWrite , drwav_seek_proc onSeek , void * pUserData , const drwav_allocation_callbacks * pAllocationCallbacks , drwav_metadata * pMetadata , drwav_uint32 metadataCount )
@@ -1471,10 +1473,10 @@ DRWAV_API drwav_bool32 drwav_init_write_with_metadata ( drwav * pWav , const drw
 
 **Native result:** `drwav_bool32`.
 
-**Call shape:**
+**Call shape [`drwav_init_write_with_metadata`](../audio.lm2#L3043):**
 
 ```lm2
-audio\dr_wav\drwav_init_write_with_metadata(pWav := input_pWav; pFormat := input_pFormat; onWrite := input_onWrite; onSeek := input_onSeek; pUserData := input_pUserData; pAllocationCallbacks := input_pAllocationCallbacks; pMetadata := input_pMetadata; metadataCount := input_metadataCount)
+audio\dr_wav\drwav_init_write_with_metadata(input_pWav input_pFormat input_onWrite input_onSeek input_pUserData input_pAllocationCallbacks input_pMetadata input_metadataCount)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1489,11 +1491,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `float *` | Parameter of the source C declaration. |
-| `pIn` | `const drwav_uint8 *` | Parameter of the source C declaration. |
-| `sampleCount` | `size_t` | Parameter of the source C declaration. |
+| `pOut` | `@float` | — |
+| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `sampleCount` | `size_t` | — |
 
 ```c
 DRWAV_API void drwav_mulaw_to_f32 ( float * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -1503,10 +1505,10 @@ Low-level function for converting u-law samples to IEEE 32-bit floating point sa
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`drwav_mulaw_to_f32`](../audio.lm2#L3600):**
 
 ```lm2
-audio\dr_wav\drwav_mulaw_to_f32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+audio\dr_wav\drwav_mulaw_to_f32(input_pOut input_pIn input_sampleCount)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1519,11 +1521,11 @@ Source: [dr_wav.h:1196](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `drwav_int16 *` | Parameter of the source C declaration. |
-| `pIn` | `const drwav_uint8 *` | Parameter of the source C declaration. |
-| `sampleCount` | `size_t` | Parameter of the source C declaration. |
+| `pOut` | `@c.drwav_int16` | — |
+| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `sampleCount` | `size_t` | — |
 
 ```c
 DRWAV_API void drwav_mulaw_to_s16 ( drwav_int16 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -1533,10 +1535,10 @@ Low-level function for converting u-law samples to signed 16-bit PCM samples.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`drwav_mulaw_to_s16`](../audio.lm2#L3311):**
 
 ```lm2
-audio\dr_wav\drwav_mulaw_to_s16(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+audio\dr_wav\drwav_mulaw_to_s16(input_pOut input_pIn input_sampleCount)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1549,11 +1551,11 @@ Source: [dr_wav.h:1161](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `drwav_int32 *` | Parameter of the source C declaration. |
-| `pIn` | `const drwav_uint8 *` | Parameter of the source C declaration. |
-| `sampleCount` | `size_t` | Parameter of the source C declaration. |
+| `pOut` | `@c.drwav_int32` | — |
+| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `sampleCount` | `size_t` | — |
 
 ```c
 DRWAV_API void drwav_mulaw_to_s32 ( drwav_int32 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -1563,10 +1565,10 @@ Low-level function for converting u-law samples to signed 32-bit PCM samples.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`drwav_mulaw_to_s32`](../audio.lm2#L3392):**
 
 ```lm2
-audio\dr_wav\drwav_mulaw_to_s32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+audio\dr_wav\drwav_mulaw_to_s32(input_pOut input_pIn input_sampleCount)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1579,16 +1581,16 @@ Source: [dr_wav.h:1231](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `onRead` | `drwav_read_proc` | Parameter of the source C declaration. |
-| `onSeek` | `drwav_seek_proc` | Parameter of the source C declaration. |
-| `onTell` | `drwav_tell_proc` | Parameter of the source C declaration. |
-| `pUserData` | `void *` | Parameter of the source C declaration. |
-| `channelsOut` | `unsigned int *` | Parameter of the source C declaration. |
-| `sampleRateOut` | `unsigned int *` | Parameter of the source C declaration. |
-| `totalFrameCountOut` | `drwav_uint64 *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Parameter of the source C declaration. |
+| `onRead` | `c.drwav_read_proc` | — |
+| `onSeek` | `c.drwav_seek_proc` | — |
+| `onTell` | `c.drwav_tell_proc` | — |
+| `pUserData` | `@` | — |
+| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `totalFrameCountOut` | `@c.drwav_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API float * drwav_open_and_read_pcm_frames_f32 ( drwav_read_proc onRead , drwav_seek_proc onSeek , drwav_tell_proc onTell , void * pUserData , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1596,10 +1598,10 @@ DRWAV_API float * drwav_open_and_read_pcm_frames_f32 ( drwav_read_proc onRead , 
 
 **Native result:** `float *`.
 
-**Call shape:**
+**Call shape [`drwav_open_and_read_pcm_frames_f32`](../audio.lm2#L2435):**
 
 ```lm2
-audio\dr_wav\drwav_open_and_read_pcm_frames_f32(onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; pUserData := input_pUserData; channelsOut := input_channelsOut; sampleRateOut := input_sampleRateOut; totalFrameCountOut := input_totalFrameCountOut; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_onTell input_pUserData input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1614,16 +1616,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `onRead` | `drwav_read_proc` | Parameter of the source C declaration. |
-| `onSeek` | `drwav_seek_proc` | Parameter of the source C declaration. |
-| `onTell` | `drwav_tell_proc` | Parameter of the source C declaration. |
-| `pUserData` | `void *` | Parameter of the source C declaration. |
-| `channelsOut` | `unsigned int *` | Parameter of the source C declaration. |
-| `sampleRateOut` | `unsigned int *` | Parameter of the source C declaration. |
-| `totalFrameCountOut` | `drwav_uint64 *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Parameter of the source C declaration. |
+| `onRead` | `c.drwav_read_proc` | — |
+| `onSeek` | `c.drwav_seek_proc` | — |
+| `onTell` | `c.drwav_tell_proc` | — |
+| `pUserData` | `@` | — |
+| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `totalFrameCountOut` | `@c.drwav_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_int16 * drwav_open_and_read_pcm_frames_s16 ( drwav_read_proc onRead , drwav_seek_proc onSeek , drwav_tell_proc onTell , void * pUserData , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1635,10 +1637,10 @@ The return value is a heap-allocated buffer containing the audio data. Use drwav
 
 **Native result:** `drwav_int16 *`.
 
-**Call shape:**
+**Call shape [`drwav_open_and_read_pcm_frames_s16`](../audio.lm2#L2482):**
 
 ```lm2
-audio\dr_wav\drwav_open_and_read_pcm_frames_s16(onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; pUserData := input_pUserData; channelsOut := input_channelsOut; sampleRateOut := input_sampleRateOut; totalFrameCountOut := input_totalFrameCountOut; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_open_and_read_pcm_frames_s16(input_onRead input_onSeek input_onTell input_pUserData input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1651,16 +1653,16 @@ Source: [dr_wav.h:1296](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `onRead` | `drwav_read_proc` | Parameter of the source C declaration. |
-| `onSeek` | `drwav_seek_proc` | Parameter of the source C declaration. |
-| `onTell` | `drwav_tell_proc` | Parameter of the source C declaration. |
-| `pUserData` | `void *` | Parameter of the source C declaration. |
-| `channelsOut` | `unsigned int *` | Parameter of the source C declaration. |
-| `sampleRateOut` | `unsigned int *` | Parameter of the source C declaration. |
-| `totalFrameCountOut` | `drwav_uint64 *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Parameter of the source C declaration. |
+| `onRead` | `c.drwav_read_proc` | — |
+| `onSeek` | `c.drwav_seek_proc` | — |
+| `onTell` | `c.drwav_tell_proc` | — |
+| `pUserData` | `@` | — |
+| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `totalFrameCountOut` | `@c.drwav_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_int32 * drwav_open_and_read_pcm_frames_s32 ( drwav_read_proc onRead , drwav_seek_proc onSeek , drwav_tell_proc onTell , void * pUserData , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1668,10 +1670,10 @@ DRWAV_API drwav_int32 * drwav_open_and_read_pcm_frames_s32 ( drwav_read_proc onR
 
 **Native result:** `drwav_int32 *`.
 
-**Call shape:**
+**Call shape [`drwav_open_and_read_pcm_frames_s32`](../audio.lm2#L2458):**
 
 ```lm2
-audio\dr_wav\drwav_open_and_read_pcm_frames_s32(onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; pUserData := input_pUserData; channelsOut := input_channelsOut; sampleRateOut := input_sampleRateOut; totalFrameCountOut := input_totalFrameCountOut; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_open_and_read_pcm_frames_s32(input_onRead input_onSeek input_onTell input_pUserData input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1686,13 +1688,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const char *` | Parameter of the source C declaration. |
-| `channelsOut` | `unsigned int *` | Parameter of the source C declaration. |
-| `sampleRateOut` | `unsigned int *` | Parameter of the source C declaration. |
-| `totalFrameCountOut` | `drwav_uint64 *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Parameter of the source C declaration. |
+| `filename` | `c.lmx_media_dr_wav_readonly_char_3a716e89db` | — |
+| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `totalFrameCountOut` | `@c.drwav_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API float * drwav_open_file_and_read_pcm_frames_f32 ( const char * filename , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1700,10 +1702,10 @@ DRWAV_API float * drwav_open_file_and_read_pcm_frames_f32 ( const char * filenam
 
 **Native result:** `float *`.
 
-**Call shape:**
+**Call shape [`drwav_open_file_and_read_pcm_frames_f32`](../audio.lm2#L2535):**
 
 ```lm2
-audio\dr_wav\drwav_open_file_and_read_pcm_frames_f32(filename := input_filename; channelsOut := input_channelsOut; sampleRateOut := input_sampleRateOut; totalFrameCountOut := input_totalFrameCountOut; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_open_file_and_read_pcm_frames_f32(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1718,13 +1720,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const wchar_t *` | Parameter of the source C declaration. |
-| `channelsOut` | `unsigned int *` | Parameter of the source C declaration. |
-| `sampleRateOut` | `unsigned int *` | Parameter of the source C declaration. |
-| `totalFrameCountOut` | `drwav_uint64 *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Parameter of the source C declaration. |
+| `filename` | `c.lmx_media_dr_wav_readonly_wchar_t_e58d349567` | — |
+| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `totalFrameCountOut` | `@c.drwav_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API float * drwav_open_file_and_read_pcm_frames_f32_w ( const wchar_t * filename , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1732,10 +1734,10 @@ DRWAV_API float * drwav_open_file_and_read_pcm_frames_f32_w ( const wchar_t * fi
 
 **Native result:** `float *`.
 
-**Call shape:**
+**Call shape [`drwav_open_file_and_read_pcm_frames_f32_w`](../audio.lm2#L2677):**
 
 ```lm2
-audio\dr_wav\drwav_open_file_and_read_pcm_frames_f32_w(filename := input_filename; channelsOut := input_channelsOut; sampleRateOut := input_sampleRateOut; totalFrameCountOut := input_totalFrameCountOut; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_open_file_and_read_pcm_frames_f32_w(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1750,13 +1752,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const char *` | Parameter of the source C declaration. |
-| `channelsOut` | `unsigned int *` | Parameter of the source C declaration. |
-| `sampleRateOut` | `unsigned int *` | Parameter of the source C declaration. |
-| `totalFrameCountOut` | `drwav_uint64 *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Parameter of the source C declaration. |
+| `filename` | `c.lmx_media_dr_wav_readonly_char_3a716e89db` | — |
+| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `totalFrameCountOut` | `@c.drwav_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_int16 * drwav_open_file_and_read_pcm_frames_s16 ( const char * filename , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1768,10 +1770,10 @@ The return value is a heap-allocated buffer containing the audio data. Use drwav
 
 **Native result:** `drwav_int16 *`.
 
-**Call shape:**
+**Call shape [`drwav_open_file_and_read_pcm_frames_s16`](../audio.lm2#L2501):**
 
 ```lm2
-audio\dr_wav\drwav_open_file_and_read_pcm_frames_s16(filename := input_filename; channelsOut := input_channelsOut; sampleRateOut := input_sampleRateOut; totalFrameCountOut := input_totalFrameCountOut; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_open_file_and_read_pcm_frames_s16(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1784,13 +1786,13 @@ Source: [dr_wav.h:1305](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const wchar_t *` | Parameter of the source C declaration. |
-| `channelsOut` | `unsigned int *` | Parameter of the source C declaration. |
-| `sampleRateOut` | `unsigned int *` | Parameter of the source C declaration. |
-| `totalFrameCountOut` | `drwav_uint64 *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Parameter of the source C declaration. |
+| `filename` | `c.lmx_media_dr_wav_readonly_wchar_t_e58d349567` | — |
+| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `totalFrameCountOut` | `@c.drwav_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_int16 * drwav_open_file_and_read_pcm_frames_s16_w ( const wchar_t * filename , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1798,10 +1800,10 @@ DRWAV_API drwav_int16 * drwav_open_file_and_read_pcm_frames_s16_w ( const wchar_
 
 **Native result:** `drwav_int16 *`.
 
-**Call shape:**
+**Call shape [`drwav_open_file_and_read_pcm_frames_s16_w`](../audio.lm2#L2643):**
 
 ```lm2
-audio\dr_wav\drwav_open_file_and_read_pcm_frames_s16_w(filename := input_filename; channelsOut := input_channelsOut; sampleRateOut := input_sampleRateOut; totalFrameCountOut := input_totalFrameCountOut; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_open_file_and_read_pcm_frames_s16_w(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1816,13 +1818,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const char *` | Parameter of the source C declaration. |
-| `channelsOut` | `unsigned int *` | Parameter of the source C declaration. |
-| `sampleRateOut` | `unsigned int *` | Parameter of the source C declaration. |
-| `totalFrameCountOut` | `drwav_uint64 *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Parameter of the source C declaration. |
+| `filename` | `c.lmx_media_dr_wav_readonly_char_3a716e89db` | — |
+| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `totalFrameCountOut` | `@c.drwav_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_int32 * drwav_open_file_and_read_pcm_frames_s32 ( const char * filename , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1830,10 +1832,10 @@ DRWAV_API drwav_int32 * drwav_open_file_and_read_pcm_frames_s32 ( const char * f
 
 **Native result:** `drwav_int32 *`.
 
-**Call shape:**
+**Call shape [`drwav_open_file_and_read_pcm_frames_s32`](../audio.lm2#L2518):**
 
 ```lm2
-audio\dr_wav\drwav_open_file_and_read_pcm_frames_s32(filename := input_filename; channelsOut := input_channelsOut; sampleRateOut := input_sampleRateOut; totalFrameCountOut := input_totalFrameCountOut; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_open_file_and_read_pcm_frames_s32(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1848,13 +1850,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const wchar_t *` | Parameter of the source C declaration. |
-| `channelsOut` | `unsigned int *` | Parameter of the source C declaration. |
-| `sampleRateOut` | `unsigned int *` | Parameter of the source C declaration. |
-| `totalFrameCountOut` | `drwav_uint64 *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Parameter of the source C declaration. |
+| `filename` | `c.lmx_media_dr_wav_readonly_wchar_t_e58d349567` | — |
+| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `totalFrameCountOut` | `@c.drwav_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_int32 * drwav_open_file_and_read_pcm_frames_s32_w ( const wchar_t * filename , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1862,10 +1864,10 @@ DRWAV_API drwav_int32 * drwav_open_file_and_read_pcm_frames_s32_w ( const wchar_
 
 **Native result:** `drwav_int32 *`.
 
-**Call shape:**
+**Call shape [`drwav_open_file_and_read_pcm_frames_s32_w`](../audio.lm2#L2660):**
 
 ```lm2
-audio\dr_wav\drwav_open_file_and_read_pcm_frames_s32_w(filename := input_filename; channelsOut := input_channelsOut; sampleRateOut := input_sampleRateOut; totalFrameCountOut := input_totalFrameCountOut; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_open_file_and_read_pcm_frames_s32_w(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1880,14 +1882,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const void *` | Parameter of the source C declaration. |
-| `dataSize` | `size_t` | Parameter of the source C declaration. |
-| `channelsOut` | `unsigned int *` | Parameter of the source C declaration. |
-| `sampleRateOut` | `unsigned int *` | Parameter of the source C declaration. |
-| `totalFrameCountOut` | `drwav_uint64 *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Parameter of the source C declaration. |
+| `data` | `c.lmx_media_dr_wav_readonly_void_6a23e8ab77` | — |
+| `dataSize` | `size_t` | — |
+| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `totalFrameCountOut` | `@c.drwav_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API float * drwav_open_memory_and_read_pcm_frames_f32 ( const void * data , size_t dataSize , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1895,10 +1897,10 @@ DRWAV_API float * drwav_open_memory_and_read_pcm_frames_f32 ( const void * data 
 
 **Native result:** `float *`.
 
-**Call shape:**
+**Call shape [`drwav_open_memory_and_read_pcm_frames_f32`](../audio.lm2#L2605):**
 
 ```lm2
-audio\dr_wav\drwav_open_memory_and_read_pcm_frames_f32(data := input_data; dataSize := input_dataSize; channelsOut := input_channelsOut; sampleRateOut := input_sampleRateOut; totalFrameCountOut := input_totalFrameCountOut; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_open_memory_and_read_pcm_frames_f32(input_data input_dataSize input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1913,14 +1915,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const void *` | Parameter of the source C declaration. |
-| `dataSize` | `size_t` | Parameter of the source C declaration. |
-| `channelsOut` | `unsigned int *` | Parameter of the source C declaration. |
-| `sampleRateOut` | `unsigned int *` | Parameter of the source C declaration. |
-| `totalFrameCountOut` | `drwav_uint64 *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Parameter of the source C declaration. |
+| `data` | `c.lmx_media_dr_wav_readonly_void_6a23e8ab77` | — |
+| `dataSize` | `size_t` | — |
+| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `totalFrameCountOut` | `@c.drwav_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_int16 * drwav_open_memory_and_read_pcm_frames_s16 ( const void * data , size_t dataSize , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1932,10 +1934,10 @@ The return value is a heap-allocated buffer containing the audio data. Use drwav
 
 **Native result:** `drwav_int16 *`.
 
-**Call shape:**
+**Call shape [`drwav_open_memory_and_read_pcm_frames_s16`](../audio.lm2#L2625):**
 
 ```lm2
-audio\dr_wav\drwav_open_memory_and_read_pcm_frames_s16(data := input_data; dataSize := input_dataSize; channelsOut := input_channelsOut; sampleRateOut := input_sampleRateOut; totalFrameCountOut := input_totalFrameCountOut; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_open_memory_and_read_pcm_frames_s16(input_data input_dataSize input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1948,14 +1950,14 @@ Source: [dr_wav.h:1317](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const void *` | Parameter of the source C declaration. |
-| `dataSize` | `size_t` | Parameter of the source C declaration. |
-| `channelsOut` | `unsigned int *` | Parameter of the source C declaration. |
-| `sampleRateOut` | `unsigned int *` | Parameter of the source C declaration. |
-| `totalFrameCountOut` | `drwav_uint64 *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Parameter of the source C declaration. |
+| `data` | `c.lmx_media_dr_wav_readonly_void_6a23e8ab77` | — |
+| `dataSize` | `size_t` | — |
+| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `totalFrameCountOut` | `@c.drwav_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_int32 * drwav_open_memory_and_read_pcm_frames_s32 ( const void * data , size_t dataSize , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1963,10 +1965,10 @@ DRWAV_API drwav_int32 * drwav_open_memory_and_read_pcm_frames_s32 ( const void *
 
 **Native result:** `drwav_int32 *`.
 
-**Call shape:**
+**Call shape [`drwav_open_memory_and_read_pcm_frames_s32`](../audio.lm2#L2586):**
 
 ```lm2
-audio\dr_wav\drwav_open_memory_and_read_pcm_frames_s32(data := input_data; dataSize := input_dataSize; channelsOut := input_channelsOut; sampleRateOut := input_sampleRateOut; totalFrameCountOut := input_totalFrameCountOut; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_open_memory_and_read_pcm_frames_s32(input_data input_dataSize input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1981,11 +1983,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `framesToRead` | `drwav_uint64` | Parameter of the source C declaration. |
-| `pBufferOut` | `void *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `framesToRead` | `c.drwav_uint64` | — |
+| `pBufferOut` | `@` | — |
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames ( drwav * pWav , drwav_uint64 framesToRead , void * pBufferOut )
@@ -2006,10 +2008,10 @@ pBufferOut can be NULL in which case a seek will be performed.
 
 **Native result:** `drwav_uint64`.
 
-**Call shape:**
+**Call shape [`drwav_read_pcm_frames`](../audio.lm2#L2815):**
 
 ```lm2
-audio\dr_wav\drwav_read_pcm_frames(pWav := input_pWav; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+audio\dr_wav\drwav_read_pcm_frames(input_pWav input_framesToRead input_pBufferOut)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2022,11 +2024,11 @@ Source: [dr_wav.h:1072](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `framesToRead` | `drwav_uint64` | Parameter of the source C declaration. |
-| `pBufferOut` | `void *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `framesToRead` | `c.drwav_uint64` | — |
+| `pBufferOut` | `@` | — |
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_be ( drwav * pWav , drwav_uint64 framesToRead , void * pBufferOut )
@@ -2034,10 +2036,10 @@ DRWAV_API drwav_uint64 drwav_read_pcm_frames_be ( drwav * pWav , drwav_uint64 fr
 
 **Native result:** `drwav_uint64`.
 
-**Call shape:**
+**Call shape [`drwav_read_pcm_frames_be`](../audio.lm2#L2822):**
 
 ```lm2
-audio\dr_wav\drwav_read_pcm_frames_be(pWav := input_pWav; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+audio\dr_wav\drwav_read_pcm_frames_be(input_pWav input_framesToRead input_pBufferOut)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2052,11 +2054,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `framesToRead` | `drwav_uint64` | Parameter of the source C declaration. |
-| `pBufferOut` | `float *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `framesToRead` | `c.drwav_uint64` | — |
+| `pBufferOut` | `@float` | — |
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_f32 ( drwav * pWav , drwav_uint64 framesToRead , float * pBufferOut )
@@ -2072,10 +2074,10 @@ If the return value is less than <framesToRead> it means the end of the file has
 
 **Native result:** `drwav_uint64`.
 
-**Call shape:**
+**Call shape [`drwav_read_pcm_frames_f32`](../audio.lm2#L2902):**
 
 ```lm2
-audio\dr_wav\drwav_read_pcm_frames_f32(pWav := input_pWav; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+audio\dr_wav\drwav_read_pcm_frames_f32(input_pWav input_framesToRead input_pBufferOut)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2088,11 +2090,11 @@ Source: [dr_wav.h:1165](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `framesToRead` | `drwav_uint64` | Parameter of the source C declaration. |
-| `pBufferOut` | `float *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `framesToRead` | `c.drwav_uint64` | — |
+| `pBufferOut` | `@float` | — |
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_f32be ( drwav * pWav , drwav_uint64 framesToRead , float * pBufferOut )
@@ -2100,10 +2102,10 @@ DRWAV_API drwav_uint64 drwav_read_pcm_frames_f32be ( drwav * pWav , drwav_uint64
 
 **Native result:** `drwav_uint64`.
 
-**Call shape:**
+**Call shape [`drwav_read_pcm_frames_f32be`](../audio.lm2#L2909):**
 
 ```lm2
-audio\dr_wav\drwav_read_pcm_frames_f32be(pWav := input_pWav; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+audio\dr_wav\drwav_read_pcm_frames_f32be(input_pWav input_framesToRead input_pBufferOut)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2118,11 +2120,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `framesToRead` | `drwav_uint64` | Parameter of the source C declaration. |
-| `pBufferOut` | `float *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `framesToRead` | `c.drwav_uint64` | — |
+| `pBufferOut` | `@float` | — |
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_f32le ( drwav * pWav , drwav_uint64 framesToRead , float * pBufferOut )
@@ -2130,10 +2132,10 @@ DRWAV_API drwav_uint64 drwav_read_pcm_frames_f32le ( drwav * pWav , drwav_uint64
 
 **Native result:** `drwav_uint64`.
 
-**Call shape:**
+**Call shape [`drwav_read_pcm_frames_f32le`](../audio.lm2#L2916):**
 
 ```lm2
-audio\dr_wav\drwav_read_pcm_frames_f32le(pWav := input_pWav; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+audio\dr_wav\drwav_read_pcm_frames_f32le(input_pWav input_framesToRead input_pBufferOut)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2148,11 +2150,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `framesToRead` | `drwav_uint64` | Parameter of the source C declaration. |
-| `pBufferOut` | `void *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `framesToRead` | `c.drwav_uint64` | — |
+| `pBufferOut` | `@` | — |
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_le ( drwav * pWav , drwav_uint64 framesToRead , void * pBufferOut )
@@ -2160,10 +2162,10 @@ DRWAV_API drwav_uint64 drwav_read_pcm_frames_le ( drwav * pWav , drwav_uint64 fr
 
 **Native result:** `drwav_uint64`.
 
-**Call shape:**
+**Call shape [`drwav_read_pcm_frames_le`](../audio.lm2#L2829):**
 
 ```lm2
-audio\dr_wav\drwav_read_pcm_frames_le(pWav := input_pWav; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+audio\dr_wav\drwav_read_pcm_frames_le(input_pWav input_framesToRead input_pBufferOut)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2178,11 +2180,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `framesToRead` | `drwav_uint64` | Parameter of the source C declaration. |
-| `pBufferOut` | `drwav_int16 *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `framesToRead` | `c.drwav_uint64` | — |
+| `pBufferOut` | `@c.drwav_int16` | — |
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_s16 ( drwav * pWav , drwav_uint64 framesToRead , drwav_int16 * pBufferOut )
@@ -2198,10 +2200,10 @@ If the return value is less than <framesToRead> it means the end of the file has
 
 **Native result:** `drwav_uint64`.
 
-**Call shape:**
+**Call shape [`drwav_read_pcm_frames_s16`](../audio.lm2#L2844):**
 
 ```lm2
-audio\dr_wav\drwav_read_pcm_frames_s16(pWav := input_pWav; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+audio\dr_wav\drwav_read_pcm_frames_s16(input_pWav input_framesToRead input_pBufferOut)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2214,11 +2216,11 @@ Source: [dr_wav.h:1130](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `framesToRead` | `drwav_uint64` | Parameter of the source C declaration. |
-| `pBufferOut` | `drwav_int16 *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `framesToRead` | `c.drwav_uint64` | — |
+| `pBufferOut` | `@c.drwav_int16` | — |
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_s16be ( drwav * pWav , drwav_uint64 framesToRead , drwav_int16 * pBufferOut )
@@ -2226,10 +2228,10 @@ DRWAV_API drwav_uint64 drwav_read_pcm_frames_s16be ( drwav * pWav , drwav_uint64
 
 **Native result:** `drwav_uint64`.
 
-**Call shape:**
+**Call shape [`drwav_read_pcm_frames_s16be`](../audio.lm2#L2851):**
 
 ```lm2
-audio\dr_wav\drwav_read_pcm_frames_s16be(pWav := input_pWav; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+audio\dr_wav\drwav_read_pcm_frames_s16be(input_pWav input_framesToRead input_pBufferOut)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2244,11 +2246,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `framesToRead` | `drwav_uint64` | Parameter of the source C declaration. |
-| `pBufferOut` | `drwav_int16 *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `framesToRead` | `c.drwav_uint64` | — |
+| `pBufferOut` | `@c.drwav_int16` | — |
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_s16le ( drwav * pWav , drwav_uint64 framesToRead , drwav_int16 * pBufferOut )
@@ -2256,10 +2258,10 @@ DRWAV_API drwav_uint64 drwav_read_pcm_frames_s16le ( drwav * pWav , drwav_uint64
 
 **Native result:** `drwav_uint64`.
 
-**Call shape:**
+**Call shape [`drwav_read_pcm_frames_s16le`](../audio.lm2#L2858):**
 
 ```lm2
-audio\dr_wav\drwav_read_pcm_frames_s16le(pWav := input_pWav; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+audio\dr_wav\drwav_read_pcm_frames_s16le(input_pWav input_framesToRead input_pBufferOut)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2274,11 +2276,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `framesToRead` | `drwav_uint64` | Parameter of the source C declaration. |
-| `pBufferOut` | `drwav_int32 *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `framesToRead` | `c.drwav_uint64` | — |
+| `pBufferOut` | `@c.drwav_int32` | — |
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_s32 ( drwav * pWav , drwav_uint64 framesToRead , drwav_int32 * pBufferOut )
@@ -2294,10 +2296,10 @@ If the return value is less than <framesToRead> it means the end of the file has
 
 **Native result:** `drwav_uint64`.
 
-**Call shape:**
+**Call shape [`drwav_read_pcm_frames_s32`](../audio.lm2#L2873):**
 
 ```lm2
-audio\dr_wav\drwav_read_pcm_frames_s32(pWav := input_pWav; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+audio\dr_wav\drwav_read_pcm_frames_s32(input_pWav input_framesToRead input_pBufferOut)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2310,11 +2312,11 @@ Source: [dr_wav.h:1200](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `framesToRead` | `drwav_uint64` | Parameter of the source C declaration. |
-| `pBufferOut` | `drwav_int32 *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `framesToRead` | `c.drwav_uint64` | — |
+| `pBufferOut` | `@c.drwav_int32` | — |
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_s32be ( drwav * pWav , drwav_uint64 framesToRead , drwav_int32 * pBufferOut )
@@ -2322,10 +2324,10 @@ DRWAV_API drwav_uint64 drwav_read_pcm_frames_s32be ( drwav * pWav , drwav_uint64
 
 **Native result:** `drwav_uint64`.
 
-**Call shape:**
+**Call shape [`drwav_read_pcm_frames_s32be`](../audio.lm2#L2880):**
 
 ```lm2
-audio\dr_wav\drwav_read_pcm_frames_s32be(pWav := input_pWav; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+audio\dr_wav\drwav_read_pcm_frames_s32be(input_pWav input_framesToRead input_pBufferOut)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2340,11 +2342,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `framesToRead` | `drwav_uint64` | Parameter of the source C declaration. |
-| `pBufferOut` | `drwav_int32 *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `framesToRead` | `c.drwav_uint64` | — |
+| `pBufferOut` | `@c.drwav_int32` | — |
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_s32le ( drwav * pWav , drwav_uint64 framesToRead , drwav_int32 * pBufferOut )
@@ -2352,10 +2354,10 @@ DRWAV_API drwav_uint64 drwav_read_pcm_frames_s32le ( drwav * pWav , drwav_uint64
 
 **Native result:** `drwav_uint64`.
 
-**Call shape:**
+**Call shape [`drwav_read_pcm_frames_s32le`](../audio.lm2#L2887):**
 
 ```lm2
-audio\dr_wav\drwav_read_pcm_frames_s32le(pWav := input_pWav; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+audio\dr_wav\drwav_read_pcm_frames_s32le(input_pWav input_framesToRead input_pBufferOut)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2370,11 +2372,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `bytesToRead` | `size_t` | Parameter of the source C declaration. |
-| `pBufferOut` | `void *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `bytesToRead` | `size_t` | — |
+| `pBufferOut` | `@` | — |
 
 ```c
 DRWAV_API size_t drwav_read_raw ( drwav * pWav , size_t bytesToRead , void * pBufferOut )
@@ -2394,10 +2396,10 @@ Returns the number of bytes actually read.
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`drwav_read_raw`](../audio.lm2#L3536):**
 
 ```lm2
-audio\dr_wav\drwav_read_raw(pWav := input_pWav; bytesToRead := input_bytesToRead; pBufferOut := input_pBufferOut)
+audio\dr_wav\drwav_read_raw(input_pWav input_bytesToRead input_pBufferOut)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2410,11 +2412,11 @@ Source: [dr_wav.h:1057](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `float *` | Parameter of the source C declaration. |
-| `pIn` | `const drwav_int16 *` | Parameter of the source C declaration. |
-| `sampleCount` | `size_t` | Parameter of the source C declaration. |
+| `pOut` | `@float` | — |
+| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_int16_9250b515d7` | — |
+| `sampleCount` | `size_t` | — |
 
 ```c
 DRWAV_API void drwav_s16_to_f32 ( float * pOut , const drwav_int16 * pIn , size_t sampleCount )
@@ -2424,10 +2426,10 @@ Low-level function for converting signed 16-bit PCM samples to IEEE 32-bit float
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`drwav_s16_to_f32`](../audio.lm2#L3564):**
 
 ```lm2
-audio\dr_wav\drwav_s16_to_f32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+audio\dr_wav\drwav_s16_to_f32(input_pOut input_pIn input_sampleCount)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2440,11 +2442,11 @@ Source: [dr_wav.h:1181](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `drwav_int32 *` | Parameter of the source C declaration. |
-| `pIn` | `const drwav_int16 *` | Parameter of the source C declaration. |
-| `sampleCount` | `size_t` | Parameter of the source C declaration. |
+| `pOut` | `@c.drwav_int32` | — |
+| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_int16_9250b515d7` | — |
+| `sampleCount` | `size_t` | — |
 
 ```c
 DRWAV_API void drwav_s16_to_s32 ( drwav_int32 * pOut , const drwav_int16 * pIn , size_t sampleCount )
@@ -2454,10 +2456,10 @@ Low-level function for converting signed 16-bit PCM samples to signed 32-bit PCM
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`drwav_s16_to_s32`](../audio.lm2#L3370):**
 
 ```lm2
-audio\dr_wav\drwav_s16_to_s32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+audio\dr_wav\drwav_s16_to_s32(input_pOut input_pIn input_sampleCount)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2470,11 +2472,11 @@ Source: [dr_wav.h:1216](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `float *` | Parameter of the source C declaration. |
-| `pIn` | `const drwav_uint8 *` | Parameter of the source C declaration. |
-| `sampleCount` | `size_t` | Parameter of the source C declaration. |
+| `pOut` | `@float` | — |
+| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `sampleCount` | `size_t` | — |
 
 ```c
 DRWAV_API void drwav_s24_to_f32 ( float * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -2484,10 +2486,10 @@ Low-level function for converting packed signed 24-bit PCM samples in native byt
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`drwav_s24_to_f32`](../audio.lm2#L3609):**
 
 ```lm2
-audio\dr_wav\drwav_s24_to_f32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+audio\dr_wav\drwav_s24_to_f32(input_pOut input_pIn input_sampleCount)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2500,11 +2502,11 @@ Source: [dr_wav.h:1184](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `drwav_int16 *` | Parameter of the source C declaration. |
-| `pIn` | `const drwav_uint8 *` | Parameter of the source C declaration. |
-| `sampleCount` | `size_t` | Parameter of the source C declaration. |
+| `pOut` | `@c.drwav_int16` | — |
+| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `sampleCount` | `size_t` | — |
 
 ```c
 DRWAV_API void drwav_s24_to_s16 ( drwav_int16 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -2514,10 +2516,10 @@ Low-level function for converting packed signed 24-bit PCM samples in native byt
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`drwav_s24_to_s16`](../audio.lm2#L3320):**
 
 ```lm2
-audio\dr_wav\drwav_s24_to_s16(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+audio\dr_wav\drwav_s24_to_s16(input_pOut input_pIn input_sampleCount)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2530,11 +2532,11 @@ Source: [dr_wav.h:1146](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `drwav_int32 *` | Parameter of the source C declaration. |
-| `pIn` | `const drwav_uint8 *` | Parameter of the source C declaration. |
-| `sampleCount` | `size_t` | Parameter of the source C declaration. |
+| `pOut` | `@c.drwav_int32` | — |
+| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `sampleCount` | `size_t` | — |
 
 ```c
 DRWAV_API void drwav_s24_to_s32 ( drwav_int32 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -2544,10 +2546,10 @@ Low-level function for converting packed signed 24-bit PCM samples in native byt
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`drwav_s24_to_s32`](../audio.lm2#L3401):**
 
 ```lm2
-audio\dr_wav\drwav_s24_to_s32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+audio\dr_wav\drwav_s24_to_s32(input_pOut input_pIn input_sampleCount)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2560,11 +2562,11 @@ Source: [dr_wav.h:1219](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `float *` | Parameter of the source C declaration. |
-| `pIn` | `const drwav_int32 *` | Parameter of the source C declaration. |
-| `sampleCount` | `size_t` | Parameter of the source C declaration. |
+| `pOut` | `@float` | — |
+| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_int32_c8f796e693` | — |
+| `sampleCount` | `size_t` | — |
 
 ```c
 DRWAV_API void drwav_s32_to_f32 ( float * pOut , const drwav_int32 * pIn , size_t sampleCount )
@@ -2574,10 +2576,10 @@ Low-level function for converting signed 32-bit PCM samples to IEEE 32-bit float
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`drwav_s32_to_f32`](../audio.lm2#L3578):**
 
 ```lm2
-audio\dr_wav\drwav_s32_to_f32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+audio\dr_wav\drwav_s32_to_f32(input_pOut input_pIn input_sampleCount)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2590,11 +2592,11 @@ Source: [dr_wav.h:1187](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `drwav_int16 *` | Parameter of the source C declaration. |
-| `pIn` | `const drwav_int32 *` | Parameter of the source C declaration. |
-| `sampleCount` | `size_t` | Parameter of the source C declaration. |
+| `pOut` | `@c.drwav_int16` | — |
+| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_int32_c8f796e693` | — |
+| `sampleCount` | `size_t` | — |
 
 ```c
 DRWAV_API void drwav_s32_to_s16 ( drwav_int16 * pOut , const drwav_int32 * pIn , size_t sampleCount )
@@ -2604,10 +2606,10 @@ Low-level function for converting signed 32-bit PCM samples to signed 16-bit PCM
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`drwav_s32_to_s16`](../audio.lm2#L3289):**
 
 ```lm2
-audio\dr_wav\drwav_s32_to_s16(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+audio\dr_wav\drwav_s32_to_s16(input_pOut input_pIn input_sampleCount)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2620,10 +2622,10 @@ Source: [dr_wav.h:1149](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `targetFrameIndex` | `drwav_uint64` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `targetFrameIndex` | `c.drwav_uint64` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_seek_to_pcm_frame ( drwav * pWav , drwav_uint64 targetFrameIndex )
@@ -2635,10 +2637,10 @@ Returns true if successful; false otherwise.
 
 **Native result:** `drwav_bool32`.
 
-**Call shape:**
+**Call shape [`drwav_seek_to_pcm_frame`](../audio.lm2#L2771):**
 
 ```lm2
-audio\dr_wav\drwav_seek_to_pcm_frame(pWav := input_pWav; targetFrameIndex := input_targetFrameIndex)
+audio\dr_wav\drwav_seek_to_pcm_frame(input_pWav input_targetFrameIndex)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2651,9 +2653,9 @@ Source: [dr_wav.h:1090](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
 
 ```c
 DRWAV_API drwav_metadata * drwav_take_ownership_of_metadata ( drwav * pWav )
@@ -2667,10 +2669,10 @@ You must free the data returned from this function using drwav_free().
 
 **Native result:** `drwav_metadata *`.
 
-**Call shape:**
+**Call shape [`drwav_take_ownership_of_metadata`](../audio.lm2#L3648):**
 
 ```lm2
-audio\dr_wav\drwav_take_ownership_of_metadata(pWav := input_pWav)
+audio\dr_wav\drwav_take_ownership_of_metadata(input_pWav)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2683,12 +2685,12 @@ Source: [dr_wav.h:1040](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pFormat` | `const drwav_data_format *` | Parameter of the source C declaration. |
-| `totalFrameCount` | `drwav_uint64` | Parameter of the source C declaration. |
-| `pMetadata` | `drwav_metadata *` | Parameter of the source C declaration. |
-| `metadataCount` | `drwav_uint32` | Parameter of the source C declaration. |
+| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
+| `totalFrameCount` | `c.drwav_uint64` | — |
+| `pMetadata` | `@c.drwav_metadata` | — |
+| `metadataCount` | `c.drwav_uint32` | — |
 
 ```c
 DRWAV_API drwav_uint64 drwav_target_write_size_bytes ( const drwav_data_format * pFormat , drwav_uint64 totalFrameCount , drwav_metadata * pMetadata , drwav_uint32 metadataCount )
@@ -2708,10 +2710,10 @@ See also: drwav_init_write(), drwav_init_file_write(), drwav_init_memory_write()
 
 **Native result:** `drwav_uint64`.
 
-**Call shape:**
+**Call shape [`drwav_target_write_size_bytes`](../audio.lm2#L2553):**
 
 ```lm2
-audio\dr_wav\drwav_target_write_size_bytes(pFormat := input_pFormat; totalFrameCount := input_totalFrameCount; pMetadata := input_pMetadata; metadataCount := input_metadataCount)
+audio\dr_wav\drwav_target_write_size_bytes(input_pFormat input_totalFrameCount input_pMetadata input_metadataCount)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2724,11 +2726,11 @@ Source: [dr_wav.h:1025](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `float *` | Parameter of the source C declaration. |
-| `pIn` | `const drwav_uint8 *` | Parameter of the source C declaration. |
-| `sampleCount` | `size_t` | Parameter of the source C declaration. |
+| `pOut` | `@float` | — |
+| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `sampleCount` | `size_t` | — |
 
 ```c
 DRWAV_API void drwav_u8_to_f32 ( float * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -2738,10 +2740,10 @@ Low-level function for converting unsigned 8-bit PCM samples to IEEE 32-bit floa
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`drwav_u8_to_f32`](../audio.lm2#L3617):**
 
 ```lm2
-audio\dr_wav\drwav_u8_to_f32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+audio\dr_wav\drwav_u8_to_f32(input_pOut input_pIn input_sampleCount)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2754,11 +2756,11 @@ Source: [dr_wav.h:1178](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `drwav_int16 *` | Parameter of the source C declaration. |
-| `pIn` | `const drwav_uint8 *` | Parameter of the source C declaration. |
-| `sampleCount` | `size_t` | Parameter of the source C declaration. |
+| `pOut` | `@c.drwav_int16` | — |
+| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `sampleCount` | `size_t` | — |
 
 ```c
 DRWAV_API void drwav_u8_to_s16 ( drwav_int16 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -2768,10 +2770,10 @@ Low-level function for converting unsigned 8-bit PCM samples to signed 16-bit PC
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`drwav_u8_to_s16`](../audio.lm2#L3328):**
 
 ```lm2
-audio\dr_wav\drwav_u8_to_s16(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+audio\dr_wav\drwav_u8_to_s16(input_pOut input_pIn input_sampleCount)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2784,11 +2786,11 @@ Source: [dr_wav.h:1143](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `drwav_int32 *` | Parameter of the source C declaration. |
-| `pIn` | `const drwav_uint8 *` | Parameter of the source C declaration. |
-| `sampleCount` | `size_t` | Parameter of the source C declaration. |
+| `pOut` | `@c.drwav_int32` | — |
+| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `sampleCount` | `size_t` | — |
 
 ```c
 DRWAV_API void drwav_u8_to_s32 ( drwav_int32 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -2798,10 +2800,10 @@ Low-level function for converting unsigned 8-bit PCM samples to signed 32-bit PC
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`drwav_u8_to_s32`](../audio.lm2#L3409):**
 
 ```lm2
-audio\dr_wav\drwav_u8_to_s32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+audio\dr_wav\drwav_u8_to_s32(input_pOut input_pIn input_sampleCount)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2814,9 +2816,9 @@ Source: [dr_wav.h:1213](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
 
 ```c
 DRWAV_API drwav_result drwav_uninit ( drwav * pWav )
@@ -2828,10 +2830,10 @@ Use this only for objects initialized with drwav_init*() functions (drwav_init()
 
 **Native result:** `drwav_result`.
 
-**Call shape:**
+**Call shape [`drwav_uninit`](../audio.lm2#L3637):**
 
 ```lm2
-audio\dr_wav\drwav_uninit(pWav := input_pWav)
+audio\dr_wav\drwav_uninit(input_pWav)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2844,11 +2846,11 @@ Source: [dr_wav.h:1049](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pMajor` | `drwav_uint32 *` | Parameter of the source C declaration. |
-| `pMinor` | `drwav_uint32 *` | Parameter of the source C declaration. |
-| `pRevision` | `drwav_uint32 *` | Parameter of the source C declaration. |
+| `pMajor` | `@c.drwav_uint32` | — |
+| `pMinor` | `@c.drwav_uint32` | — |
+| `pRevision` | `@c.drwav_uint32` | — |
 
 ```c
 DRWAV_API void drwav_version ( drwav_uint32 * pMajor , drwav_uint32 * pMinor , drwav_uint32 * pRevision )
@@ -2858,10 +2860,10 @@ Flags to pass into drwav_init_ex(), etc.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`drwav_version`](../audio.lm2#L3662):**
 
 ```lm2
-audio\dr_wav\drwav_version(pMajor := input_pMajor; pMinor := input_pMinor; pRevision := input_pRevision)
+audio\dr_wav\drwav_version(input_pMajor input_pMinor input_pRevision)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2882,7 +2884,7 @@ DRWAV_API const char * drwav_version_string ( void )
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`drwav_version_string`](../audio.lm2#L3626):**
 
 ```lm2
 audio\dr_wav\drwav_version_string()
@@ -2900,11 +2902,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `framesToWrite` | `drwav_uint64` | Parameter of the source C declaration. |
-| `pData` | `const void *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `framesToWrite` | `c.drwav_uint64` | — |
+| `pData` | `c.lmx_media_dr_wav_readonly_void_6a23e8ab77` | — |
 
 ```c
 DRWAV_API drwav_uint64 drwav_write_pcm_frames ( drwav * pWav , drwav_uint64 framesToWrite , const void * pData )
@@ -2919,10 +2921,10 @@ little-endian. Use drwav_write_raw() to write raw audio data without performing 
 
 **Native result:** `drwav_uint64`.
 
-**Call shape:**
+**Call shape [`drwav_write_pcm_frames`](../audio.lm2#L2786):**
 
 ```lm2
-audio\dr_wav\drwav_write_pcm_frames(pWav := input_pWav; framesToWrite := input_framesToWrite; pData := input_pData)
+audio\dr_wav\drwav_write_pcm_frames(input_pWav input_framesToWrite input_pData)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2935,11 +2937,11 @@ Source: [dr_wav.h:1115](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `framesToWrite` | `drwav_uint64` | Parameter of the source C declaration. |
-| `pData` | `const void *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `framesToWrite` | `c.drwav_uint64` | — |
+| `pData` | `c.lmx_media_dr_wav_readonly_void_6a23e8ab77` | — |
 
 ```c
 DRWAV_API drwav_uint64 drwav_write_pcm_frames_be ( drwav * pWav , drwav_uint64 framesToWrite , const void * pData )
@@ -2947,10 +2949,10 @@ DRWAV_API drwav_uint64 drwav_write_pcm_frames_be ( drwav * pWav , drwav_uint64 f
 
 **Native result:** `drwav_uint64`.
 
-**Call shape:**
+**Call shape [`drwav_write_pcm_frames_be`](../audio.lm2#L2793):**
 
 ```lm2
-audio\dr_wav\drwav_write_pcm_frames_be(pWav := input_pWav; framesToWrite := input_framesToWrite; pData := input_pData)
+audio\dr_wav\drwav_write_pcm_frames_be(input_pWav input_framesToWrite input_pData)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2965,11 +2967,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `framesToWrite` | `drwav_uint64` | Parameter of the source C declaration. |
-| `pData` | `const void *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `framesToWrite` | `c.drwav_uint64` | — |
+| `pData` | `c.lmx_media_dr_wav_readonly_void_6a23e8ab77` | — |
 
 ```c
 DRWAV_API drwav_uint64 drwav_write_pcm_frames_le ( drwav * pWav , drwav_uint64 framesToWrite , const void * pData )
@@ -2977,10 +2979,10 @@ DRWAV_API drwav_uint64 drwav_write_pcm_frames_le ( drwav * pWav , drwav_uint64 f
 
 **Native result:** `drwav_uint64`.
 
-**Call shape:**
+**Call shape [`drwav_write_pcm_frames_le`](../audio.lm2#L2800):**
 
 ```lm2
-audio\dr_wav\drwav_write_pcm_frames_le(pWav := input_pWav; framesToWrite := input_framesToWrite; pData := input_pData)
+audio\dr_wav\drwav_write_pcm_frames_le(input_pWav input_framesToWrite input_pData)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2995,11 +2997,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `drwav *` | Parameter of the source C declaration. |
-| `bytesToWrite` | `size_t` | Parameter of the source C declaration. |
-| `pData` | `const void *` | Parameter of the source C declaration. |
+| `pWav` | `@c.drwav` | — |
+| `bytesToWrite` | `size_t` | — |
+| `pData` | `c.lmx_media_dr_wav_readonly_void_6a23e8ab77` | — |
 
 ```c
 DRWAV_API size_t drwav_write_raw ( drwav * pWav , size_t bytesToWrite , const void * pData )
@@ -3011,10 +3013,10 @@ Returns the number of bytes actually written. If this differs from bytesToWrite,
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`drwav_write_raw`](../audio.lm2#L3521):**
 
 ```lm2
-audio\dr_wav\drwav_write_raw(pWav := input_pWav; bytesToWrite := input_bytesToWrite; pData := input_pData)
+audio\dr_wav\drwav_write_raw(input_pWav input_bytesToWrite input_pData)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

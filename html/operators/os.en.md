@@ -15,7 +15,7 @@ System operations expose processes, environment settings, platform information a
 | gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L1564) | Memory, strings, containers, files and system services. |
 | Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L14) | Apache Portable Runtime provides pools, collections and operating-system abstractions. |
 | Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L1377) | Additional APR services: encoding, containers, XML and data access. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L5428) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L5430) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 ## Related groups
 
@@ -58,7 +58,7 @@ Entry points and notifications connect application startup, event handling and s
   **Result:** SDL_APP_FAILURE to terminate with an error, SDL_APP_SUCCESS to
   terminate with success, SDL_APP_CONTINUE to continue.
 
-  **Call form:** application/port-owned hook requires an explicit owner implementation
+  **Call form `SDL_AppEvent`:** application/port-owned hook requires an explicit owner implementation
 
   Source: [load-bitmaps.c:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/examples/asyncio/01-load-bitmaps/load-bitmaps.c#L60) · [SDL_main.h:398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L398)
 
@@ -71,7 +71,7 @@ Entry points and notifications connect application startup, event handling and s
   **Result:** SDL_APP_FAILURE to terminate with an error, SDL_APP_SUCCESS to
   terminate with success, SDL_APP_CONTINUE to continue.
 
-  **Call form:** application/port-owned hook requires an explicit owner implementation
+  **Call form `SDL_AppInit`:** application/port-owned hook requires an explicit owner implementation
 
   Source: [load-bitmaps.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/examples/asyncio/01-load-bitmaps/load-bitmaps.c#L26) · [SDL_main.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L298)
 
@@ -84,7 +84,7 @@ Entry points and notifications connect application startup, event handling and s
   **Result:** SDL_APP_FAILURE to terminate with an error, SDL_APP_SUCCESS to
   terminate with success, SDL_APP_CONTINUE to continue.
 
-  **Call form:** application/port-owned hook requires an explicit owner implementation
+  **Call form `SDL_AppIterate`:** application/port-owned hook requires an explicit owner implementation
 
   Source: [load-bitmaps.c:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/examples/asyncio/01-load-bitmaps/load-bitmaps.c#L70) · [SDL_main.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L347)
 
@@ -94,22 +94,22 @@ Entry points and notifications connect application startup, event handling and s
 
   App-implemented deinit entry point for SDL_MAIN_USE_CALLBACKS apps.
 
-  **Call form:** application/port-owned hook requires an explicit owner implementation
+  **Call form `SDL_AppQuit`:** application/port-owned hook requires an explicit owner implementation
 
   Source: [load-bitmaps.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/examples/asyncio/01-load-bitmaps/load-bitmaps.c#L113) · [SDL_main.h:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L447)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ebd2fb37871bcc9c).
 
-- [`os\EnterAppMainCallbacks`](../../docs/core_catalog/bindings/os.lm2#L5945)
+- [`os\EnterAppMainCallbacks`](../../docs/core_catalog/bindings/os.lm2#L5947)
 
   An entry point for SDL's use in SDL_MAIN_USE_CALLBACKS.
 
   **Result:** standard Unix main return value.
 
-  **Call shape:**
+  **Call shape [`SDL_EnterAppMainCallbacks`](../../docs/core_catalog/bindings/os.lm2#L5947):**
 
   ```lm2
-  os\sdl\EnterAppMainCallbacks(argc := input_argc; argv := input_argv; appinit := input_appinit; appiter := input_appiter; appevent := input_appevent; appquit := input_appquit)
+  os\sdl\EnterAppMainCallbacks(input_argc input_argv input_appinit input_appiter input_appevent input_appquit)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -118,13 +118,13 @@ Entry points and notifications connect application startup, event handling and s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d2a983008b88633a).
 
-- [`os\IsMainThread`](../../docs/core_catalog/bindings/os.lm2#L6220)
+- [`os\IsMainThread`](../../docs/core_catalog/bindings/os.lm2#L6222)
 
   Return whether this is the main thread.
 
   **Result:** true if this thread is the main thread, or false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_IsMainThread`](../../docs/core_catalog/bindings/os.lm2#L6222):**
 
   ```lm2
   os\sdl\IsMainThread()
@@ -136,17 +136,17 @@ Entry points and notifications connect application startup, event handling and s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d101cc35c238a113).
 
-- [`os\RegisterApp`](../../docs/core_catalog/bindings/os.lm2#L5828)
+- [`os\RegisterApp`](../../docs/core_catalog/bindings/os.lm2#L5830)
 
   Register a win32 window class for SDL's use.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_RegisterApp`](../../docs/core_catalog/bindings/os.lm2#L5830):**
 
   ```lm2
-  os\sdl\RegisterApp(name := input_name; style := input_style; hInst := input_hInst)
+  os\sdl\RegisterApp(input_name input_style input_hInst)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -155,7 +155,7 @@ Entry points and notifications connect application startup, event handling and s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f2c3d41a0b2497a3).
 
-- [`os\RunApp`](../../docs/core_catalog/bindings/os.lm2#L5969)
+- [`os\RunApp`](../../docs/core_catalog/bindings/os.lm2#L5971)
 
   Initializes and launches an SDL application, by doing platform-specific initialization before calling your mainFunction and cleanups after it returns, if that is needed for a specific platform, otherwise it just calls mainFunction.
 
@@ -163,10 +163,10 @@ Entry points and notifications connect application startup, event handling and s
   failure; SDL_GetError() might have more information on the
   failure.
 
-  **Call shape:**
+  **Call shape [`SDL_RunApp`](../../docs/core_catalog/bindings/os.lm2#L5971):**
 
   ```lm2
-  os\sdl\RunApp(argc := input_argc; argv := input_argv; mainFunction := input_mainFunction; reserved := input_reserved)
+  os\sdl\RunApp(input_argc input_argv input_mainFunction input_reserved)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -175,17 +175,17 @@ Entry points and notifications connect application startup, event handling and s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_58b8860345fb186f).
 
-- [`os\RunOnMainThread`](../../docs/core_catalog/bindings/os.lm2#L5682)
+- [`os\RunOnMainThread`](../../docs/core_catalog/bindings/os.lm2#L5684)
 
   Call a function on the main thread during event processing.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_RunOnMainThread`](../../docs/core_catalog/bindings/os.lm2#L5684):**
 
   ```lm2
-  os\sdl\RunOnMainThread(callback := input_callback; userdata := input_userdata; wait_complete := input_wait_complete)
+  os\sdl\RunOnMainThread(input_callback input_userdata input_wait_complete)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -194,11 +194,11 @@ Entry points and notifications connect application startup, event handling and s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_47a3c881b263302a).
 
-- [`os\SetMainReady`](../../docs/core_catalog/bindings/os.lm2#L6448)
+- [`os\SetMainReady`](../../docs/core_catalog/bindings/os.lm2#L6450)
 
   Circumvent failure of SDL_Init() when not using SDL_main() as an entry point.
 
-  **Call shape:**
+  **Call shape [`SDL_SetMainReady`](../../docs/core_catalog/bindings/os.lm2#L6450):**
 
   ```lm2
   os\sdl\SetMainReady()
@@ -210,11 +210,11 @@ Entry points and notifications connect application startup, event handling and s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3e399e4afaaea0e0).
 
-- [`os\UnregisterApp`](../../docs/core_catalog/bindings/os.lm2#L6454)
+- [`os\UnregisterApp`](../../docs/core_catalog/bindings/os.lm2#L6456)
 
   Deregister the win32 window class from an SDL_RegisterApp call.
 
-  **Call shape:**
+  **Call shape [`SDL_UnregisterApp`](../../docs/core_catalog/bindings/os.lm2#L6456):**
 
   ```lm2
   os\sdl\UnregisterApp()
@@ -234,7 +234,7 @@ Entry points and notifications connect application startup, event handling and s
   program completion, and small non-zero values are considered
   errors.
 
-  **Call form:** application/port-owned hook requires an explicit owner implementation
+  **Call form `SDL_main`:** application/port-owned hook requires an explicit owner implementation
 
   Source: [SDL_main.h:501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L501) · [SDL_main.h:532](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L532)
 
@@ -250,17 +250,17 @@ Named parameters store environment values, settings and application properties.
 | `name`, `envvar`, `value`, `overwrite` | A name selects a variable; a setter stores value, and overwrite permits replacement. APR env_get writes the found value through output value. |
 | `pool` | The APR pool owns a returned string-value copy. |
 
-- [`os\CreateEnvironment`](../../docs/core_catalog/bindings/os.lm2#L5509)
+- [`os\CreateEnvironment`](../../docs/core_catalog/bindings/os.lm2#L5511)
 
   Create a set of environment variables
 
   **Result:** a pointer to the new environment or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_CreateEnvironment`](../../docs/core_catalog/bindings/os.lm2#L5511):**
 
   ```lm2
-  os\sdl\CreateEnvironment(populated := input_populated)
+  os\sdl\CreateEnvironment(input_populated)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -269,14 +269,14 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_49e2d8e9e0cf1f7a).
 
-- [`os\DestroyEnvironment`](../../docs/core_catalog/bindings/os.lm2#L6477)
+- [`os\DestroyEnvironment`](../../docs/core_catalog/bindings/os.lm2#L6479)
 
   Destroy a set of environment variables.
 
-  **Call shape:**
+  **Call shape [`SDL_DestroyEnvironment`](../../docs/core_catalog/bindings/os.lm2#L6479):**
 
   ```lm2
-  os\sdl\DestroyEnvironment(env := input_env)
+  os\sdl\DestroyEnvironment(input_env)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -285,14 +285,14 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0b176b03917fb8f2).
 
-- [`os\GetEnvironment`](../../docs/core_catalog/bindings/os.lm2#L6358)
+- [`os\GetEnvironment`](../../docs/core_catalog/bindings/os.lm2#L6360)
 
   Get the process environment.
 
   **Result:** a pointer to the environment for the process or NULL on failure;
   call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetEnvironment`](../../docs/core_catalog/bindings/os.lm2#L6360):**
 
   ```lm2
   os\sdl\GetEnvironment()
@@ -304,17 +304,17 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0dd8ca0d8e317684).
 
-- [`os\GetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L5996)
+- [`os\GetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L5998)
 
   Get the value of a variable in the environment.
 
   **Result:** a pointer to the value of the variable or NULL if it can't be
   found.
 
-  **Call shape:**
+  **Call shape [`SDL_GetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L5998):**
 
   ```lm2
-  os\sdl\GetEnvironmentVariable(env := input_env; name := input_name)
+  os\sdl\GetEnvironmentVariable(input_env input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -323,7 +323,7 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5ac6eab9fd1974fe).
 
-- [`os\GetEnvironmentVariables`](../../docs/core_catalog/bindings/os.lm2#L6468)
+- [`os\GetEnvironmentVariables`](../../docs/core_catalog/bindings/os.lm2#L6470)
 
   Get all variables in the environment.
 
@@ -332,10 +332,10 @@ Named parameters store environment values, settings and application properties.
   for more information. This is a single allocation that should be
   freed with SDL_free() when it is no longer needed.
 
-  **Call shape:**
+  **Call shape [`SDL_GetEnvironmentVariables`](../../docs/core_catalog/bindings/os.lm2#L6470):**
 
   ```lm2
-  os\sdl\GetEnvironmentVariables(env := input_env)
+  os\sdl\GetEnvironmentVariables(input_env)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -344,17 +344,17 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7e2f2a62dfd4e5bf).
 
-- [`os\SetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L6015)
+- [`os\SetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L6017)
 
   Set the value of a variable in the environment.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L6017):**
 
   ```lm2
-  os\sdl\SetEnvironmentVariable(env := input_env; name := input_name; value := input_value; overwrite := input_overwrite)
+  os\sdl\SetEnvironmentVariable(input_env input_name input_value input_overwrite)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -363,17 +363,17 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ae736995ea2c6229).
 
-- [`os\UnsetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L5983)
+- [`os\UnsetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L5985)
 
   Clear a variable from the environment.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_UnsetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L5985):**
 
   ```lm2
-  os\sdl\UnsetEnvironmentVariable(env := input_env; name := input_name)
+  os\sdl\UnsetEnvironmentVariable(input_env input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -382,17 +382,17 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2cd888fe531c9cf6).
 
-- [`os\getenv`](../../docs/core_catalog/bindings/os.lm2#L5564)
+- [`os\getenv`](../../docs/core_catalog/bindings/os.lm2#L5566)
 
   Get the value of a variable in the environment.
 
   **Result:** a pointer to the value of the variable or NULL if it can't be
   found.
 
-  **Call shape:**
+  **Call shape [`SDL_getenv`](../../docs/core_catalog/bindings/os.lm2#L5566):**
 
   ```lm2
-  os\sdl\getenv(name := input_name)
+  os\sdl\getenv(input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -401,17 +401,17 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_da1d10744d2ccfef).
 
-- [`os\getenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L5571)
+- [`os\getenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L5573)
 
   Get the value of a variable in the environment.
 
   **Result:** a pointer to the value of the variable or NULL if it can't be
   found.
 
-  **Call shape:**
+  **Call shape [`SDL_getenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L5573):**
 
   ```lm2
-  os\sdl\getenv_unsafe(name := input_name)
+  os\sdl\getenv_unsafe(input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -420,16 +420,16 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7f72c3a1b39c910a).
 
-- [`os\setenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L5859)
+- [`os\setenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L5861)
 
   Set the value of a variable in the environment.
 
   **Result:** 0 on success, -1 on error.
 
-  **Call shape:**
+  **Call shape [`SDL_setenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L5861):**
 
   ```lm2
-  os\sdl\setenv_unsafe(name := input_name; value := input_value; overwrite := input_overwrite)
+  os\sdl\setenv_unsafe(input_name input_value input_overwrite)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -438,16 +438,16 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e5793bd5f4d36ffd).
 
-- [`os\unsetenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L5582)
+- [`os\unsetenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L5584)
 
   Clear a variable from the environment.
 
   **Result:** 0 on success, -1 on error.
 
-  **Call shape:**
+  **Call shape [`SDL_unsetenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L5584):**
 
   ```lm2
-  os\sdl\unsetenv_unsafe(name := input_name)
+  os\sdl\unsetenv_unsafe(input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -460,10 +460,10 @@ Named parameters store environment values, settings and application properties.
 
   Delete a variable from the environment
 
-  **Call shape:**
+  **Call shape [`apr_env_delete`](../../docs/core_catalog/bindings/os.lm2#L164):**
 
   ```lm2
-  os\apr\env_delete(envvar := input_envvar; pool := input_pool)
+  os\apr\env_delete(input_envvar input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -476,10 +476,10 @@ Named parameters store environment values, settings and application properties.
 
   Get the value of an environment variable
 
-  **Call shape:**
+  **Call shape [`apr_env_get`](../../docs/core_catalog/bindings/os.lm2#L1073):**
 
   ```lm2
-  os\apr\env_get(value := input_value; envvar := input_envvar; pool := input_pool)
+  os\apr\env_get(input_value input_envvar input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -492,10 +492,10 @@ Named parameters store environment values, settings and application properties.
 
   Set the value of an environment variable
 
-  **Call shape:**
+  **Call shape [`apr_env_set`](../../docs/core_catalog/bindings/os.lm2#L137):**
 
   ```lm2
-  os\apr\env_set(envvar := input_envvar; value := input_value; pool := input_pool)
+  os\apr\env_set(input_envvar input_value input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -506,10 +506,10 @@ Named parameters store environment values, settings and application properties.
 
 - [`os\set_env`](../../docs/core_catalog/bindings/os.lm2#L1659)
 
-  **Call shape:**
+  **Call shape [`gb_set_env`](../../docs/core_catalog/bindings/os.lm2#L1659):**
 
   ```lm2
-  os\gb\set_env(name := input_name; value := input_value)
+  os\gb\set_env(input_name input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -520,10 +520,10 @@ Named parameters store environment values, settings and application properties.
 
 - [`os\unset_env`](../../docs/core_catalog/bindings/os.lm2#L1649)
 
-  **Call shape:**
+  **Call shape [`gb_unset_env`](../../docs/core_catalog/bindings/os.lm2#L1649):**
 
   ```lm2
-  os\gb\unset_env(name := input_name)
+  os\gb\unset_env(input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -538,11 +538,11 @@ Queries return properties of the current platform, devices and available instruc
 
 There are no arguments: SDL_GDKSuspendComplete notifies the system that suspend preparation is complete; SDL_GetAndroidJNIEnv returns the current thread’s JNI environment.
 
-- [`os\GDKSuspendComplete`](../../docs/core_catalog/bindings/os.lm2#L6376)
+- [`os\GDKSuspendComplete`](../../docs/core_catalog/bindings/os.lm2#L6378)
 
   Callback from the application to let the suspend continue.
 
-  **Call shape:**
+  **Call shape [`SDL_GDKSuspendComplete`](../../docs/core_catalog/bindings/os.lm2#L6378):**
 
   ```lm2
   os\sdl\GDKSuspendComplete()
@@ -554,7 +554,7 @@ There are no arguments: SDL_GDKSuspendComplete notifies the system that suspend 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2291481e9710e35a).
 
-- [`os\GetAndroidJNIEnv`](../../docs/core_catalog/bindings/os.lm2#L6347)
+- [`os\GetAndroidJNIEnv`](../../docs/core_catalog/bindings/os.lm2#L6349)
 
   Get the Android Java Native Interface Environment of the current thread.
 
@@ -562,7 +562,7 @@ There are no arguments: SDL_GDKSuspendComplete notifies the system that suspend 
   current thread is attached, or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetAndroidJNIEnv`](../../docs/core_catalog/bindings/os.lm2#L6349):**
 
   ```lm2
   os\sdl\GetAndroidJNIEnv()
@@ -587,10 +587,10 @@ Start a process with arguments and an environment; separate methods access its s
 
   Convert the proc mutex from apr type to os specific type
 
-  **Call shape:**
+  **Call shape [`apr_os_proc_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L289):**
 
   ```lm2
-  os\apr\os_proc_mutex_get(ospmutex := input_ospmutex; pmutex := input_pmutex)
+  os\apr\os_proc_mutex_get(input_ospmutex input_pmutex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -603,10 +603,10 @@ Start a process with arguments and an environment; separate methods access its s
 
   Convert the proc mutex from apr type to os specific type, also providing the mechanism used by the apr mutex. Allows for disambiguation for platforms with multiple mechanisms available.
 
-  **Call shape:**
+  **Call shape [`apr_os_proc_mutex_get_ex`](../../docs/core_catalog/bindings/os.lm2#L305):**
 
   ```lm2
-  os\apr\os_proc_mutex_get_ex(ospmutex := input_ospmutex; pmutex := input_pmutex; mech := input_mech)
+  os\apr\os_proc_mutex_get_ex(input_ospmutex input_pmutex input_mech)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -619,10 +619,10 @@ Start a process with arguments and an environment; separate methods access its s
 
   Convert the proc mutex from os specific type to apr type
 
-  **Call shape:**
+  **Call shape [`apr_os_proc_mutex_put`](../../docs/core_catalog/bindings/os.lm2#L918):**
 
   ```lm2
-  os\apr\os_proc_mutex_put(pmutex := input_pmutex; ospmutex := input_ospmutex; cont := input_cont)
+  os\apr\os_proc_mutex_put(input_pmutex input_ospmutex input_cont)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -635,10 +635,10 @@ Start a process with arguments and an environment; separate methods access its s
 
   Convert the proc mutex from os specific type to apr type, using the specified mechanism. Allows for disambiguation for platforms with multiple mechanisms available.
 
-  **Call shape:**
+  **Call shape [`apr_os_proc_mutex_put_ex`](../../docs/core_catalog/bindings/os.lm2#L903):**
 
   ```lm2
-  os\apr\os_proc_mutex_put_ex(pmutex := input_pmutex; ospmutex := input_ospmutex; mech := input_mech; register_cleanup := input_register_cleanup; cont := input_cont)
+  os\apr\os_proc_mutex_put_ex(input_pmutex input_ospmutex input_mech input_register_cleanup input_cont)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -649,10 +649,10 @@ Start a process with arguments and an environment; separate methods access its s
 
 - [`os\dll_proc_address`](../../docs/core_catalog/bindings/os.lm2#L1826)
 
-  **Call shape:**
+  **Call shape [`gb_dll_proc_address`](../../docs/core_catalog/bindings/os.lm2#L1826):**
 
   ```lm2
-  os\gb\dll_proc_address(dll := input_dll; proc_name := input_proc_name)
+  os\gb\dll_proc_address(input_dll input_proc_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -669,10 +669,10 @@ Methods transform values, addresses and memory ranges used by system services.
 
 - [`os\exit`](../../docs/core_catalog/bindings/os.lm2#L1700)
 
-  **Call shape:**
+  **Call shape [`gb_exit`](../../docs/core_catalog/bindings/os.lm2#L1700):**
 
   ```lm2
-  os\gb\exit(code := input_code)
+  os\gb\exit(input_code)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -692,17 +692,17 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 | `dso`, `res_handle`, `ressym`, `symname`, `aprdso`, `thedso` | Outputs receive a module/symbol; get/put converts between APR DSO and native handles. |
 | `buf`, `bufsize` | Dso_error writes error text into a buffer of the specified byte capacity. |
 
-- [`os\LoadFunction`](../../docs/core_catalog/bindings/os.lm2#L6041)
+- [`os\LoadFunction`](../../docs/core_catalog/bindings/os.lm2#L6043)
 
   Look up the address of the named function in a shared object.
 
   **Result:** a pointer to the function or NULL on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_LoadFunction`](../../docs/core_catalog/bindings/os.lm2#L6043):**
 
   ```lm2
-  os\sdl\LoadFunction(handle := input_handle; name := input_name)
+  os\sdl\LoadFunction(input_handle input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -711,17 +711,17 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_aee954a28fa03a60).
 
-- [`os\LoadObject`](../../docs/core_catalog/bindings/os.lm2#L5612)
+- [`os\LoadObject`](../../docs/core_catalog/bindings/os.lm2#L5614)
 
   Dynamically load a shared object.
 
   **Result:** an opaque pointer to the object handle or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_LoadObject`](../../docs/core_catalog/bindings/os.lm2#L5614):**
 
   ```lm2
-  os\sdl\LoadObject(sofile := input_sofile)
+  os\sdl\LoadObject(input_sofile)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -730,14 +730,14 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ab0e88c4c9760931).
 
-- [`os\UnloadObject`](../../docs/core_catalog/bindings/os.lm2#L6487)
+- [`os\UnloadObject`](../../docs/core_catalog/bindings/os.lm2#L6489)
 
   Unload a shared object from memory.
 
-  **Call shape:**
+  **Call shape [`SDL_UnloadObject`](../../docs/core_catalog/bindings/os.lm2#L6489):**
 
   ```lm2
-  os\sdl\UnloadObject(handle := input_handle)
+  os\sdl\UnloadObject(input_handle)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -750,10 +750,10 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   Report more information when a DSO function fails.
 
-  **Call shape:**
+  **Call shape [`apr_dso_error`](../../docs/core_catalog/bindings/os.lm2#L222):**
 
   ```lm2
-  os\apr\dso_error(dso := input_dso; buf := input_buf; bufsize := input_bufsize)
+  os\apr\dso_error(input_dso input_buf input_bufsize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -766,10 +766,10 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   Load a DSO library. We aught to provide an alternative to RTLD_GLOBAL, which is the only supported method of loading DSOs today.
 
-  **Call shape:**
+  **Call shape [`apr_dso_load`](../../docs/core_catalog/bindings/os.lm2#L778):**
 
   ```lm2
-  os\apr\dso_load(res_handle := input_res_handle; path := input_path; ctx := input_ctx)
+  os\apr\dso_load(input_res_handle input_path input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -782,10 +782,10 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   Load a symbol from a DSO handle.
 
-  **Call shape:**
+  **Call shape [`apr_dso_sym`](../../docs/core_catalog/bindings/os.lm2#L207):**
 
   ```lm2
-  os\apr\dso_sym(ressym := input_ressym; handle := input_handle; symname := input_symname)
+  os\apr\dso_sym(input_ressym input_handle input_symname)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -798,10 +798,10 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   Close a DSO library.
 
-  **Call shape:**
+  **Call shape [`apr_dso_unload`](../../docs/core_catalog/bindings/os.lm2#L1134):**
 
   ```lm2
-  os\apr\dso_unload(handle := input_handle)
+  os\apr\dso_unload(input_handle)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -814,10 +814,10 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   convert the apr dso handle into an os specific one
 
-  **Call shape:**
+  **Call shape [`apr_os_dso_handle_get`](../../docs/core_catalog/bindings/os.lm2#L250):**
 
   ```lm2
-  os\apr\os_dso_handle_get(dso := input_dso; aprdso := input_aprdso)
+  os\apr\os_dso_handle_get(input_dso input_aprdso)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -830,10 +830,10 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   convert the dso handle from os specific to apr
 
-  **Call shape:**
+  **Call shape [`apr_os_dso_handle_put`](../../docs/core_catalog/bindings/os.lm2#L762):**
 
   ```lm2
-  os\apr\os_dso_handle_put(dso := input_dso; thedso := input_thedso; pool := input_pool)
+  os\apr\os_dso_handle_put(input_dso input_thedso input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -861,7 +861,7 @@ Queries return properties of the current platform, devices and available instruc
 | `str`, `index`, `left_motor`, `right_motor`, `x`, `y` | Clipboard/title takes a string; controller vibration selects an index and motor strengths, and positioning takes coordinates. |
 | `fullscreen_desktop`, `show`, `varargs` | `fullscreen_desktop` selects desktop fullscreen mode; `show` controls cursor visibility. `varargs` supplies values for the window-title format string. |
 
-- [`os\GetAndroidActivity`](../../docs/core_catalog/bindings/os.lm2#L6339)
+- [`os\GetAndroidActivity`](../../docs/core_catalog/bindings/os.lm2#L6341)
 
   Retrieve the Java instance of the Android activity class.
 
@@ -869,7 +869,7 @@ Queries return properties of the current platform, devices and available instruc
   Android application, or NULL on failure; call SDL_GetError() for
   more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetAndroidActivity`](../../docs/core_catalog/bindings/os.lm2#L6341):**
 
   ```lm2
   os\sdl\GetAndroidActivity()
@@ -881,14 +881,14 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_61c08d1b0022821a).
 
-- [`os\GetAndroidCachePath`](../../docs/core_catalog/bindings/os.lm2#L6252)
+- [`os\GetAndroidCachePath`](../../docs/core_catalog/bindings/os.lm2#L6254)
 
   Get the path used for caching data for this Android application.
 
   **Result:** the path used for caches for this application on success or NULL
   on failure; call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetAndroidCachePath`](../../docs/core_catalog/bindings/os.lm2#L6254):**
 
   ```lm2
   os\sdl\GetAndroidCachePath()
@@ -900,14 +900,14 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_16df6890f201f682).
 
-- [`os\GetAndroidExternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L6260)
+- [`os\GetAndroidExternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L6262)
 
   Get the path used for external storage for this Android application.
 
   **Result:** the path used for external storage for this application on success
   or NULL on failure; call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetAndroidExternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L6262):**
 
   ```lm2
   os\sdl\GetAndroidExternalStoragePath()
@@ -919,14 +919,14 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_56a1ce6be78b67ac).
 
-- [`os\GetAndroidExternalStorageState`](../../docs/core_catalog/bindings/os.lm2#L6091)
+- [`os\GetAndroidExternalStorageState`](../../docs/core_catalog/bindings/os.lm2#L6093)
 
   Get the current state of external storage for this Android application.
 
   **Result:** the current state of external storage, or 0 if external storage is
   currently unavailable.
 
-  **Call shape:**
+  **Call shape [`SDL_GetAndroidExternalStorageState`](../../docs/core_catalog/bindings/os.lm2#L6093):**
 
   ```lm2
   os\sdl\GetAndroidExternalStorageState()
@@ -938,14 +938,14 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f94d0851df334f41).
 
-- [`os\GetAndroidInternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L6267)
+- [`os\GetAndroidInternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L6269)
 
   Get the path used for internal storage for this Android application.
 
   **Result:** the path used for internal storage or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetAndroidInternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L6269):**
 
   ```lm2
   os\sdl\GetAndroidInternalStoragePath()
@@ -957,13 +957,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d605b5595ddb91a5).
 
-- [`os\GetAndroidSDKVersion`](../../docs/core_catalog/bindings/os.lm2#L6292)
+- [`os\GetAndroidSDKVersion`](../../docs/core_catalog/bindings/os.lm2#L6294)
 
   Query Android API level of the current device.
 
   **Result:** the Android API level.
 
-  **Call shape:**
+  **Call shape [`SDL_GetAndroidSDKVersion`](../../docs/core_catalog/bindings/os.lm2#L6294):**
 
   ```lm2
   os\sdl\GetAndroidSDKVersion()
@@ -975,13 +975,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e21c7bd64425c08b).
 
-- [`os\GetCPUCacheLineSize`](../../docs/core_catalog/bindings/os.lm2#L6299)
+- [`os\GetCPUCacheLineSize`](../../docs/core_catalog/bindings/os.lm2#L6301)
 
   Determine the L1 cache line size of the CPU.
 
   **Result:** the L1 cache line size of the CPU, in bytes.
 
-  **Call shape:**
+  **Call shape [`SDL_GetCPUCacheLineSize`](../../docs/core_catalog/bindings/os.lm2#L6301):**
 
   ```lm2
   os\sdl\GetCPUCacheLineSize()
@@ -993,17 +993,17 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_13df3323a48f3c3b).
 
-- [`os\GetDXGIOutputInfo`](../../docs/core_catalog/bindings/os.lm2#L5640)
+- [`os\GetDXGIOutputInfo`](../../docs/core_catalog/bindings/os.lm2#L5642)
 
   Get the DXGI Adapter and Output indices for the specified display.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetDXGIOutputInfo`](../../docs/core_catalog/bindings/os.lm2#L5642):**
 
   ```lm2
-  os\sdl\GetDXGIOutputInfo(displayID := input_displayID; adapterIndex := input_adapterIndex; outputIndex := input_outputIndex)
+  os\sdl\GetDXGIOutputInfo(input_displayID input_adapterIndex input_outputIndex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1012,17 +1012,17 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_766ba448b566e769).
 
-- [`os\GetDirect3D9AdapterIndex`](../../docs/core_catalog/bindings/os.lm2#L5438)
+- [`os\GetDirect3D9AdapterIndex`](../../docs/core_catalog/bindings/os.lm2#L5440)
 
   Get the D3D9 adapter index that matches the specified display.
 
   **Result:** the D3D9 adapter index on success or -1 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetDirect3D9AdapterIndex`](../../docs/core_catalog/bindings/os.lm2#L5440):**
 
   ```lm2
-  os\sdl\GetDirect3D9AdapterIndex(displayID := input_displayID)
+  os\sdl\GetDirect3D9AdapterIndex(input_displayID)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1031,17 +1031,17 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7fee4d8f55ef52d7).
 
-- [`os\GetGDKDefaultUser`](../../docs/core_catalog/bindings/os.lm2#L6511)
+- [`os\GetGDKDefaultUser`](../../docs/core_catalog/bindings/os.lm2#L6513)
 
   Gets a reference to the default user handle for GDK.
 
   **Result:** true if success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGDKDefaultUser`](../../docs/core_catalog/bindings/os.lm2#L6513):**
 
   ```lm2
-  os\sdl\GetGDKDefaultUser(outUserHandle := input_outUserHandle)
+  os\sdl\GetGDKDefaultUser(input_outUserHandle)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1050,17 +1050,17 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6b3390127801f7d6).
 
-- [`os\GetGDKTaskQueue`](../../docs/core_catalog/bindings/os.lm2#L6499)
+- [`os\GetGDKTaskQueue`](../../docs/core_catalog/bindings/os.lm2#L6501)
 
   Gets a reference to the global async task queue handle for GDK, initializing if needed.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGDKTaskQueue`](../../docs/core_catalog/bindings/os.lm2#L6501):**
 
   ```lm2
-  os\sdl\GetGDKTaskQueue(outTaskQueue := input_outTaskQueue)
+  os\sdl\GetGDKTaskQueue(input_outTaskQueue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1069,17 +1069,17 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_872e7e2f3583dcaf).
 
-- [`os\GetPowerInfo`](../../docs/core_catalog/bindings/os.lm2#L6528)
+- [`os\GetPowerInfo`](../../docs/core_catalog/bindings/os.lm2#L6530)
 
   Get the current power supply details.
 
   **Result:** the current battery state or `SDL_POWERSTATE_ERROR` on failure;
   call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetPowerInfo`](../../docs/core_catalog/bindings/os.lm2#L6530):**
 
   ```lm2
-  os\sdl\GetPowerInfo(seconds := input_seconds; percent := input_percent)
+  os\sdl\GetPowerInfo(input_seconds input_percent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1088,14 +1088,14 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4664260aa60f8771).
 
-- [`os\GetRevision`](../../docs/core_catalog/bindings/os.lm2#L6282)
+- [`os\GetRevision`](../../docs/core_catalog/bindings/os.lm2#L6284)
 
   Get the code revision of the SDL library that is linked against your program.
 
   **Result:** an arbitrary string, uniquely identifying the exact revision of
   the SDL library in use.
 
-  **Call shape:**
+  **Call shape [`SDL_GetRevision`](../../docs/core_catalog/bindings/os.lm2#L6284):**
 
   ```lm2
   os\sdl\GetRevision()
@@ -1107,14 +1107,14 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f6a0b123543054c1).
 
-- [`os\GetSIMDAlignment`](../../docs/core_catalog/bindings/os.lm2#L6368)
+- [`os\GetSIMDAlignment`](../../docs/core_catalog/bindings/os.lm2#L6370)
 
   Report the alignment this system needs for SIMD allocations.
 
   **Result:** the alignment in bytes needed for available, known SIMD
   instructions.
 
-  **Call shape:**
+  **Call shape [`SDL_GetSIMDAlignment`](../../docs/core_catalog/bindings/os.lm2#L6370):**
 
   ```lm2
   os\sdl\GetSIMDAlignment()
@@ -1126,14 +1126,14 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_748e7ae9415dcbdb).
 
-- [`os\GetSystemPageSize`](../../docs/core_catalog/bindings/os.lm2#L6314)
+- [`os\GetSystemPageSize`](../../docs/core_catalog/bindings/os.lm2#L6316)
 
   Report the size of a page of memory.
 
   **Result:** the size of a single page of memory, in bytes, or 0 if SDL can't
   determine this information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetSystemPageSize`](../../docs/core_catalog/bindings/os.lm2#L6316):**
 
   ```lm2
   os\sdl\GetSystemPageSize()
@@ -1145,13 +1145,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_da41d10165d3f622).
 
-- [`os\GetSystemRAM`](../../docs/core_catalog/bindings/os.lm2#L6321)
+- [`os\GetSystemRAM`](../../docs/core_catalog/bindings/os.lm2#L6323)
 
   Get the amount of RAM configured in the system.
 
   **Result:** the amount of RAM configured in the system in MiB.
 
-  **Call shape:**
+  **Call shape [`SDL_GetSystemRAM`](../../docs/core_catalog/bindings/os.lm2#L6323):**
 
   ```lm2
   os\sdl\GetSystemRAM()
@@ -1163,13 +1163,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_622efd5d67b10966).
 
-- [`os\GetVersion`](../../docs/core_catalog/bindings/os.lm2#L6328)
+- [`os\GetVersion`](../../docs/core_catalog/bindings/os.lm2#L6330)
 
   Get the version of SDL that is linked against your program.
 
   **Result:** the version of the linked library.
 
-  **Call shape:**
+  **Call shape [`SDL_GetVersion`](../../docs/core_catalog/bindings/os.lm2#L6330):**
 
   ```lm2
   os\sdl\GetVersion()
@@ -1181,13 +1181,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a394e04aaf5c17f8).
 
-- [`os\HasARMSIMD`](../../docs/core_catalog/bindings/os.lm2#L6108)
+- [`os\HasARMSIMD`](../../docs/core_catalog/bindings/os.lm2#L6110)
 
   Determine whether the CPU has ARM SIMD (ARMv6) features.
 
   **Result:** true if the CPU has ARM SIMD features or false if not.
 
-  **Call shape:**
+  **Call shape [`SDL_HasARMSIMD`](../../docs/core_catalog/bindings/os.lm2#L6110):**
 
   ```lm2
   os\sdl\HasARMSIMD()
@@ -1199,13 +1199,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d8288bd332e40020).
 
-- [`os\HasAVX`](../../docs/core_catalog/bindings/os.lm2#L6115)
+- [`os\HasAVX`](../../docs/core_catalog/bindings/os.lm2#L6117)
 
   Determine whether the CPU has AVX features.
 
   **Result:** true if the CPU has AVX features or false if not.
 
-  **Call shape:**
+  **Call shape [`SDL_HasAVX`](../../docs/core_catalog/bindings/os.lm2#L6117):**
 
   ```lm2
   os\sdl\HasAVX()
@@ -1217,13 +1217,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0ce97b6961d18ee4).
 
-- [`os\HasAVX2`](../../docs/core_catalog/bindings/os.lm2#L6122)
+- [`os\HasAVX2`](../../docs/core_catalog/bindings/os.lm2#L6124)
 
   Determine whether the CPU has AVX2 features.
 
   **Result:** true if the CPU has AVX2 features or false if not.
 
-  **Call shape:**
+  **Call shape [`SDL_HasAVX2`](../../docs/core_catalog/bindings/os.lm2#L6124):**
 
   ```lm2
   os\sdl\HasAVX2()
@@ -1235,13 +1235,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c4cd3c9c99491684).
 
-- [`os\HasAVX512F`](../../docs/core_catalog/bindings/os.lm2#L6129)
+- [`os\HasAVX512F`](../../docs/core_catalog/bindings/os.lm2#L6131)
 
   Determine whether the CPU has AVX-512F (foundation) features.
 
   **Result:** true if the CPU has AVX-512F features or false if not.
 
-  **Call shape:**
+  **Call shape [`SDL_HasAVX512F`](../../docs/core_catalog/bindings/os.lm2#L6131):**
 
   ```lm2
   os\sdl\HasAVX512F()
@@ -1253,13 +1253,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f31c629140eaff62).
 
-- [`os\HasAltiVec`](../../docs/core_catalog/bindings/os.lm2#L6136)
+- [`os\HasAltiVec`](../../docs/core_catalog/bindings/os.lm2#L6138)
 
   Determine whether the CPU has AltiVec features.
 
   **Result:** true if the CPU has AltiVec features or false if not.
 
-  **Call shape:**
+  **Call shape [`SDL_HasAltiVec`](../../docs/core_catalog/bindings/os.lm2#L6138):**
 
   ```lm2
   os\sdl\HasAltiVec()
@@ -1271,13 +1271,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_06308db5aacdc075).
 
-- [`os\HasLASX`](../../docs/core_catalog/bindings/os.lm2#L6143)
+- [`os\HasLASX`](../../docs/core_catalog/bindings/os.lm2#L6145)
 
   Determine whether the CPU has LASX (LOONGARCH SIMD) features.
 
   **Result:** true if the CPU has LOONGARCH LASX features or false if not.
 
-  **Call shape:**
+  **Call shape [`SDL_HasLASX`](../../docs/core_catalog/bindings/os.lm2#L6145):**
 
   ```lm2
   os\sdl\HasLASX()
@@ -1289,13 +1289,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_81b9c5c9f3911665).
 
-- [`os\HasLSX`](../../docs/core_catalog/bindings/os.lm2#L6150)
+- [`os\HasLSX`](../../docs/core_catalog/bindings/os.lm2#L6152)
 
   Determine whether the CPU has LSX (LOONGARCH SIMD) features.
 
   **Result:** true if the CPU has LOONGARCH LSX features or false if not.
 
-  **Call shape:**
+  **Call shape [`SDL_HasLSX`](../../docs/core_catalog/bindings/os.lm2#L6152):**
 
   ```lm2
   os\sdl\HasLSX()
@@ -1307,13 +1307,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2f52d67ce6ce55f2).
 
-- [`os\HasMMX`](../../docs/core_catalog/bindings/os.lm2#L6157)
+- [`os\HasMMX`](../../docs/core_catalog/bindings/os.lm2#L6159)
 
   Determine whether the CPU has MMX features.
 
   **Result:** true if the CPU has MMX features or false if not.
 
-  **Call shape:**
+  **Call shape [`SDL_HasMMX`](../../docs/core_catalog/bindings/os.lm2#L6159):**
 
   ```lm2
   os\sdl\HasMMX()
@@ -1325,13 +1325,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_af61232b51f75aec).
 
-- [`os\HasNEON`](../../docs/core_catalog/bindings/os.lm2#L6164)
+- [`os\HasNEON`](../../docs/core_catalog/bindings/os.lm2#L6166)
 
   Determine whether the CPU has NEON (ARM SIMD) features.
 
   **Result:** true if the CPU has ARM NEON features or false if not.
 
-  **Call shape:**
+  **Call shape [`SDL_HasNEON`](../../docs/core_catalog/bindings/os.lm2#L6166):**
 
   ```lm2
   os\sdl\HasNEON()
@@ -1343,13 +1343,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c7a434ef3ee9b3a7).
 
-- [`os\HasSSE`](../../docs/core_catalog/bindings/os.lm2#L6171)
+- [`os\HasSSE`](../../docs/core_catalog/bindings/os.lm2#L6173)
 
   Determine whether the CPU has SSE features.
 
   **Result:** true if the CPU has SSE features or false if not.
 
-  **Call shape:**
+  **Call shape [`SDL_HasSSE`](../../docs/core_catalog/bindings/os.lm2#L6173):**
 
   ```lm2
   os\sdl\HasSSE()
@@ -1361,13 +1361,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_849460993c8712d6).
 
-- [`os\HasSSE2`](../../docs/core_catalog/bindings/os.lm2#L6178)
+- [`os\HasSSE2`](../../docs/core_catalog/bindings/os.lm2#L6180)
 
   Determine whether the CPU has SSE2 features.
 
   **Result:** true if the CPU has SSE2 features or false if not.
 
-  **Call shape:**
+  **Call shape [`SDL_HasSSE2`](../../docs/core_catalog/bindings/os.lm2#L6180):**
 
   ```lm2
   os\sdl\HasSSE2()
@@ -1379,13 +1379,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8dd9654c9a5ba5c0).
 
-- [`os\HasSSE3`](../../docs/core_catalog/bindings/os.lm2#L6185)
+- [`os\HasSSE3`](../../docs/core_catalog/bindings/os.lm2#L6187)
 
   Determine whether the CPU has SSE3 features.
 
   **Result:** true if the CPU has SSE3 features or false if not.
 
-  **Call shape:**
+  **Call shape [`SDL_HasSSE3`](../../docs/core_catalog/bindings/os.lm2#L6187):**
 
   ```lm2
   os\sdl\HasSSE3()
@@ -1397,13 +1397,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e210b56211613350).
 
-- [`os\HasSSE41`](../../docs/core_catalog/bindings/os.lm2#L6192)
+- [`os\HasSSE41`](../../docs/core_catalog/bindings/os.lm2#L6194)
 
   Determine whether the CPU has SSE4.1 features.
 
   **Result:** true if the CPU has SSE4.1 features or false if not.
 
-  **Call shape:**
+  **Call shape [`SDL_HasSSE41`](../../docs/core_catalog/bindings/os.lm2#L6194):**
 
   ```lm2
   os\sdl\HasSSE41()
@@ -1415,13 +1415,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b36cb2a1ebb24604).
 
-- [`os\HasSSE42`](../../docs/core_catalog/bindings/os.lm2#L6199)
+- [`os\HasSSE42`](../../docs/core_catalog/bindings/os.lm2#L6201)
 
   Determine whether the CPU has SSE4.2 features.
 
   **Result:** true if the CPU has SSE4.2 features or false if not.
 
-  **Call shape:**
+  **Call shape [`SDL_HasSSE42`](../../docs/core_catalog/bindings/os.lm2#L6201):**
 
   ```lm2
   os\sdl\HasSSE42()
@@ -1433,7 +1433,7 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b1c9112d034f75dc).
 
-- [`os\RequestAndroidPermission`](../../docs/core_catalog/bindings/os.lm2#L5810)
+- [`os\RequestAndroidPermission`](../../docs/core_catalog/bindings/os.lm2#L5812)
 
   Request permissions at runtime, asynchronously.
 
@@ -1441,10 +1441,10 @@ Queries return properties of the current platform, devices and available instruc
   submitting. The result of the request is only ever reported
   through the callback, not this return value.
 
-  **Call shape:**
+  **Call shape [`SDL_RequestAndroidPermission`](../../docs/core_catalog/bindings/os.lm2#L5812):**
 
   ```lm2
-  os\sdl\RequestAndroidPermission(permission := input_permission; cb := input_cb; userdata := input_userdata)
+  os\sdl\RequestAndroidPermission(input_permission input_cb input_userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1453,11 +1453,11 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e1f257b8e07dad10).
 
-- [`os\SendAndroidBackButton`](../../docs/core_catalog/bindings/os.lm2#L6442)
+- [`os\SendAndroidBackButton`](../../docs/core_catalog/bindings/os.lm2#L6444)
 
   Trigger the Android system back button behavior.
 
-  **Call shape:**
+  **Call shape [`SDL_SendAndroidBackButton`](../../docs/core_catalog/bindings/os.lm2#L6444):**
 
   ```lm2
   os\sdl\SendAndroidBackButton()
@@ -1469,17 +1469,17 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3cf603e2f92d3ea1).
 
-- [`os\SendAndroidMessage`](../../docs/core_catalog/bindings/os.lm2#L5750)
+- [`os\SendAndroidMessage`](../../docs/core_catalog/bindings/os.lm2#L5752)
 
   Send a user command to SDLActivity.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SendAndroidMessage`](../../docs/core_catalog/bindings/os.lm2#L5752):**
 
   ```lm2
-  os\sdl\SendAndroidMessage(command := input_command; param := input_param)
+  os\sdl\SendAndroidMessage(input_command input_param)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1488,17 +1488,17 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_415bdc74e890f9a8).
 
-- [`os\ShowAndroidToast`](../../docs/core_catalog/bindings/os.lm2#L5895)
+- [`os\ShowAndroidToast`](../../docs/core_catalog/bindings/os.lm2#L5897)
 
   Shows an Android toast notification.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_ShowAndroidToast`](../../docs/core_catalog/bindings/os.lm2#L5897):**
 
   ```lm2
-  os\sdl\ShowAndroidToast(message := input_message; duration := input_duration; gravity := input_gravity; xoffset := input_xoffset; yoffset := input_yoffset)
+  os\sdl\ShowAndroidToast(input_message input_duration input_gravity input_xoffset input_yoffset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1509,10 +1509,10 @@ Queries return properties of the current platform, devices and available instruc
 
 - [`os\platform_destroy`](../../docs/core_catalog/bindings/os.lm2#L2323)
 
-  **Call shape:**
+  **Call shape [`gb_platform_destroy`](../../docs/core_catalog/bindings/os.lm2#L2323):**
 
   ```lm2
-  os\gb\platform_destroy(p := input_p)
+  os\gb\platform_destroy(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1523,10 +1523,10 @@ Queries return properties of the current platform, devices and available instruc
 
 - [`os\platform_display`](../../docs/core_catalog/bindings/os.lm2#L2328)
 
-  **Call shape:**
+  **Call shape [`gb_platform_display`](../../docs/core_catalog/bindings/os.lm2#L2328):**
 
   ```lm2
-  os\gb\platform_display(p := input_p)
+  os\gb\platform_display(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1539,10 +1539,10 @@ Queries return properties of the current platform, devices and available instruc
 
   Handle UTF-8
 
-  **Call shape:**
+  **Call shape [`gb_platform_get_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2084):**
 
   ```lm2
-  os\gb\platform_get_clipboard_text(p := input_p; a := input_a)
+  os\gb\platform_get_clipboard_text(input_p input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1553,10 +1553,10 @@ Queries return properties of the current platform, devices and available instruc
 
 - [`os\platform_has_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2315)
 
-  **Call shape:**
+  **Call shape [`gb_platform_has_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2315):**
 
   ```lm2
-  os\gb\platform_has_clipboard_text(p := input_p)
+  os\gb\platform_has_clipboard_text(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1567,10 +1567,10 @@ Queries return properties of the current platform, devices and available instruc
 
 - [`os\platform_hide_window`](../../docs/core_catalog/bindings/os.lm2#L2333)
 
-  **Call shape:**
+  **Call shape [`gb_platform_hide_window`](../../docs/core_catalog/bindings/os.lm2#L2333):**
 
   ```lm2
-  os\gb\platform_hide_window(p := input_p)
+  os\gb\platform_hide_window(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1583,10 +1583,10 @@ Queries return properties of the current platform, devices and available instruc
 
   OpenGL Rendering
 
-  **Call shape:**
+  **Call shape [`gb_platform_init_with_opengl`](../../docs/core_catalog/bindings/os.lm2#L2158):**
 
   ```lm2
-  os\gb\platform_init_with_opengl(p := input_p; window_title := input_window_title; width := input_width; height := input_height; window_flags := input_window_flags; major := input_major; minor := input_minor; core := input_core; compatible := input_compatible)
+  os\gb\platform_init_with_opengl(input_p input_window_title input_width input_height input_window_flags input_major input_minor input_core input_compatible)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1599,10 +1599,10 @@ Queries return properties of the current platform, devices and available instruc
 
   Software rendering
 
-  **Call shape:**
+  **Call shape [`gb_platform_init_with_software`](../../docs/core_catalog/bindings/os.lm2#L2177):**
 
   ```lm2
-  os\gb\platform_init_with_software(p := input_p; window_title := input_window_title; width := input_width; height := input_height; window_flags := input_window_flags)
+  os\gb\platform_init_with_software(input_p input_window_title input_width input_height input_window_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1613,10 +1613,10 @@ Queries return properties of the current platform, devices and available instruc
 
 - [`os\platform_make_opengl_context_current`](../../docs/core_catalog/bindings/os.lm2#L2338)
 
-  **Call shape:**
+  **Call shape [`gb_platform_make_opengl_context_current`](../../docs/core_catalog/bindings/os.lm2#L2338):**
 
   ```lm2
-  os\gb\platform_make_opengl_context_current(p := input_p)
+  os\gb\platform_make_opengl_context_current(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1629,10 +1629,10 @@ Queries return properties of the current platform, devices and available instruc
 
   Handle UTF-8
 
-  **Call shape:**
+  **Call shape [`gb_platform_set_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2131):**
 
   ```lm2
-  os\gb\platform_set_clipboard_text(p := input_p; str := input_str)
+  os\gb\platform_set_clipboard_text(input_p input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1643,10 +1643,10 @@ Queries return properties of the current platform, devices and available instruc
 
 - [`os\platform_set_controller_vibration`](../../docs/core_catalog/bindings/os.lm2#L2119)
 
-  **Call shape:**
+  **Call shape [`gb_platform_set_controller_vibration`](../../docs/core_catalog/bindings/os.lm2#L2119):**
 
   ```lm2
-  os\gb\platform_set_controller_vibration(p := input_p; index := input_index; left_motor := input_left_motor; right_motor := input_right_motor)
+  os\gb\platform_set_controller_vibration(input_p input_index input_left_motor input_right_motor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1657,10 +1657,10 @@ Queries return properties of the current platform, devices and available instruc
 
 - [`os\platform_set_mouse_position`](../../docs/core_catalog/bindings/os.lm2#L2097)
 
-  **Call shape:**
+  **Call shape [`gb_platform_set_mouse_position`](../../docs/core_catalog/bindings/os.lm2#L2097):**
 
   ```lm2
-  os\gb\platform_set_mouse_position(p := input_p; x := input_x; y := input_y)
+  os\gb\platform_set_mouse_position(input_p input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1671,10 +1671,10 @@ Queries return properties of the current platform, devices and available instruc
 
 - [`os\platform_set_window_position`](../../docs/core_catalog/bindings/os.lm2#L2104)
 
-  **Call shape:**
+  **Call shape [`gb_platform_set_window_position`](../../docs/core_catalog/bindings/os.lm2#L2104):**
 
   ```lm2
-  os\gb\platform_set_window_position(p := input_p; x := input_x; y := input_y)
+  os\gb\platform_set_window_position(input_p input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1685,7 +1685,7 @@ Queries return properties of the current platform, devices and available instruc
 
 - [`os\platform_set_window_title`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_29a693d83677efb4)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `gb_platform_set_window_title`:** variadic arguments require a finite typed specialization
 
   Source: [gb.h:2517](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2517)
 
@@ -1693,10 +1693,10 @@ Queries return properties of the current platform, devices and available instruc
 
 - [`os\platform_show_cursor`](../../docs/core_catalog/bindings/os.lm2#L2071)
 
-  **Call shape:**
+  **Call shape [`gb_platform_show_cursor`](../../docs/core_catalog/bindings/os.lm2#L2071):**
 
   ```lm2
-  os\gb\platform_show_cursor(p := input_p; show := input_show)
+  os\gb\platform_show_cursor(input_p input_show)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1707,10 +1707,10 @@ Queries return properties of the current platform, devices and available instruc
 
 - [`os\platform_show_window`](../../docs/core_catalog/bindings/os.lm2#L2343)
 
-  **Call shape:**
+  **Call shape [`gb_platform_show_window`](../../docs/core_catalog/bindings/os.lm2#L2343):**
 
   ```lm2
-  os\gb\platform_show_window(p := input_p)
+  os\gb\platform_show_window(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1721,10 +1721,10 @@ Queries return properties of the current platform, devices and available instruc
 
 - [`os\platform_toggle_borderless`](../../docs/core_catalog/bindings/os.lm2#L2348)
 
-  **Call shape:**
+  **Call shape [`gb_platform_toggle_borderless`](../../docs/core_catalog/bindings/os.lm2#L2348):**
 
   ```lm2
-  os\gb\platform_toggle_borderless(p := input_p)
+  os\gb\platform_toggle_borderless(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1735,10 +1735,10 @@ Queries return properties of the current platform, devices and available instruc
 
 - [`os\platform_toggle_fullscreen`](../../docs/core_catalog/bindings/os.lm2#L2061)
 
-  **Call shape:**
+  **Call shape [`gb_platform_toggle_fullscreen`](../../docs/core_catalog/bindings/os.lm2#L2061):**
 
   ```lm2
-  os\gb\platform_toggle_fullscreen(p := input_p; fullscreen_desktop := input_fullscreen_desktop)
+  os\gb\platform_toggle_fullscreen(input_p input_fullscreen_desktop)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1749,10 +1749,10 @@ Queries return properties of the current platform, devices and available instruc
 
 - [`os\platform_update`](../../docs/core_catalog/bindings/os.lm2#L2353)
 
-  **Call shape:**
+  **Call shape [`gb_platform_update`](../../docs/core_catalog/bindings/os.lm2#L2353):**
 
   ```lm2
-  os\gb\platform_update(p := input_p)
+  os\gb\platform_update(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1771,14 +1771,14 @@ Methods transform values, addresses and memory ranges used by system services.
 | `callback`, `userdata`, `window`, `interval`, `callbackParam`, `enabled` | Platform hooks take a callback and user data; an iOS animation callback is associated with a window and frame interval. Enabled controls the iOS event pump. |
 | `pvsn`, `x` | APR version writes its version into pvsn; gb_is_power_of_two tests integer x. |
 
-- [`os\GetSandbox`](../../docs/core_catalog/bindings/os.lm2#L6081)
+- [`os\GetSandbox`](../../docs/core_catalog/bindings/os.lm2#L6083)
 
   Get the application sandbox environment, if any.
 
   **Result:** the application sandbox environment or SDL_SANDBOX_NONE if the
   application is not running in a sandbox environment.
 
-  **Call shape:**
+  **Call shape [`SDL_GetSandbox`](../../docs/core_catalog/bindings/os.lm2#L6083):**
 
   ```lm2
   os\sdl\GetSandbox()
@@ -1790,13 +1790,13 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b9bbc068ab7ab25c).
 
-- [`os\IsChromebook`](../../docs/core_catalog/bindings/os.lm2#L6206)
+- [`os\IsChromebook`](../../docs/core_catalog/bindings/os.lm2#L6208)
 
   Query if the application is running on a Chromebook.
 
   **Result:** true if this is a Chromebook, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_IsChromebook`](../../docs/core_catalog/bindings/os.lm2#L6208):**
 
   ```lm2
   os\sdl\IsChromebook()
@@ -1808,13 +1808,13 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1f058ab29f4766e2).
 
-- [`os\IsDeXMode`](../../docs/core_catalog/bindings/os.lm2#L6213)
+- [`os\IsDeXMode`](../../docs/core_catalog/bindings/os.lm2#L6215)
 
   Query if the application is running on a Samsung DeX docking station.
 
   **Result:** true if this is a DeX docking station, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_IsDeXMode`](../../docs/core_catalog/bindings/os.lm2#L6215):**
 
   ```lm2
   os\sdl\IsDeXMode()
@@ -1826,13 +1826,13 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_76784b9def00f934).
 
-- [`os\IsTV`](../../docs/core_catalog/bindings/os.lm2#L6227)
+- [`os\IsTV`](../../docs/core_catalog/bindings/os.lm2#L6229)
 
   Query if the current device is a TV.
 
   **Result:** true if the device is a TV, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_IsTV`](../../docs/core_catalog/bindings/os.lm2#L6229):**
 
   ```lm2
   os\sdl\IsTV()
@@ -1844,13 +1844,13 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c68521cf3f51f5a1).
 
-- [`os\IsTablet`](../../docs/core_catalog/bindings/os.lm2#L6234)
+- [`os\IsTablet`](../../docs/core_catalog/bindings/os.lm2#L6236)
 
   Query if the current device is a tablet.
 
   **Result:** true if the device is a tablet, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_IsTablet`](../../docs/core_catalog/bindings/os.lm2#L6236):**
 
   ```lm2
   os\sdl\IsTablet()
@@ -1862,17 +1862,17 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dcee8ef3fee32b93).
 
-- [`os\SetLinuxThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L5720)
+- [`os\SetLinuxThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L5722)
 
   Sets the UNIX nice value for a thread.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetLinuxThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L5722):**
 
   ```lm2
-  os\sdl\SetLinuxThreadPriority(threadID := input_threadID; priority := input_priority)
+  os\sdl\SetLinuxThreadPriority(input_threadID input_priority)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1881,17 +1881,17 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9938693bf1dfef49).
 
-- [`os\SetLinuxThreadPriorityAndPolicy`](../../docs/core_catalog/bindings/os.lm2#L5736)
+- [`os\SetLinuxThreadPriorityAndPolicy`](../../docs/core_catalog/bindings/os.lm2#L5738)
 
   Sets the priority (not nice level) and scheduling policy for a thread.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetLinuxThreadPriorityAndPolicy`](../../docs/core_catalog/bindings/os.lm2#L5738):**
 
   ```lm2
-  os\sdl\SetLinuxThreadPriorityAndPolicy(threadID := input_threadID; sdlPriority := input_sdlPriority; schedPolicy := input_schedPolicy)
+  os\sdl\SetLinuxThreadPriorityAndPolicy(input_threadID input_sdlPriority input_schedPolicy)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1900,14 +1900,14 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1cbfd36e1d121c19).
 
-- [`os\SetWindowsMessageHook`](../../docs/core_catalog/bindings/os.lm2#L5694)
+- [`os\SetWindowsMessageHook`](../../docs/core_catalog/bindings/os.lm2#L5696)
 
   Set a callback for every Windows message, run before TranslateMessage().
 
-  **Call shape:**
+  **Call shape [`SDL_SetWindowsMessageHook`](../../docs/core_catalog/bindings/os.lm2#L5696):**
 
   ```lm2
-  os\sdl\SetWindowsMessageHook(callback := input_callback; userdata := input_userdata)
+  os\sdl\SetWindowsMessageHook(input_callback input_userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1916,14 +1916,14 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_83f66e1603a9542d).
 
-- [`os\SetX11EventHook`](../../docs/core_catalog/bindings/os.lm2#L5706)
+- [`os\SetX11EventHook`](../../docs/core_catalog/bindings/os.lm2#L5708)
 
   Set a callback for every X11 event.
 
-  **Call shape:**
+  **Call shape [`SDL_SetX11EventHook`](../../docs/core_catalog/bindings/os.lm2#L5708):**
 
   ```lm2
-  os\sdl\SetX11EventHook(callback := input_callback; userdata := input_userdata)
+  os\sdl\SetX11EventHook(input_callback input_userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1932,17 +1932,17 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_65fc7bb5ef3d0535).
 
-- [`os\SetiOSAnimationCallback`](../../docs/core_catalog/bindings/os.lm2#L6059)
+- [`os\SetiOSAnimationCallback`](../../docs/core_catalog/bindings/os.lm2#L6061)
 
   Use this function to set the animation callback on Apple iOS.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetiOSAnimationCallback`](../../docs/core_catalog/bindings/os.lm2#L6061):**
 
   ```lm2
-  os\sdl\SetiOSAnimationCallback(window := input_window; interval := input_interval; callback := input_callback; callbackParam := input_callbackParam)
+  os\sdl\SetiOSAnimationCallback(input_window input_interval input_callback input_callbackParam)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1951,14 +1951,14 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a1cc519a8f1a1150).
 
-- [`os\SetiOSEventPump`](../../docs/core_catalog/bindings/os.lm2#L5498)
+- [`os\SetiOSEventPump`](../../docs/core_catalog/bindings/os.lm2#L5500)
 
   Use this function to enable or disable the SDL event pump on Apple iOS.
 
-  **Call shape:**
+  **Call shape [`SDL_SetiOSEventPump`](../../docs/core_catalog/bindings/os.lm2#L5500):**
 
   ```lm2
-  os\sdl\SetiOSEventPump(enabled := input_enabled)
+  os\sdl\SetiOSEventPump(input_enabled)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1971,10 +1971,10 @@ Methods transform values, addresses and memory ranges used by system services.
 
   Return APR's version information information in a numeric form.
 
-  **Call shape:**
+  **Call shape [`apr_version`](../../docs/core_catalog/bindings/os.lm2#L1207):**
 
   ```lm2
-  os\apr\version(pvsn := input_pvsn)
+  os\apr\version(input_pvsn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1987,10 +1987,10 @@ Methods transform values, addresses and memory ranges used by system services.
 
   Return APR-util's version information information in a numeric form.
 
-  **Call shape:**
+  **Call shape [`apu_version`](../../docs/core_catalog/bindings/os.lm2#L1535):**
 
   ```lm2
-  os\apr_util\apu_version(pvsn := input_pvsn)
+  os\apr_util\apu_version(input_pvsn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2003,10 +2003,10 @@ Methods transform values, addresses and memory ranges used by system services.
 
   /////////////////////////////////////////////////////////////
 
-  **Call shape:**
+  **Call shape [`gb_is_power_of_two`](../../docs/core_catalog/bindings/os.lm2#L1630):**
 
   ```lm2
-  os\gb\is_power_of_two(x := input_x)
+  os\gb\is_power_of_two(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2021,17 +2021,17 @@ Creation and initialization prepare working state; reset returns it to the start
 
 `flags` is an SDL_INIT_* bitmask; the selected subsystems are initialized or shut down.
 
-- [`os\InitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L5469)
+- [`os\InitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L5471)
 
   Compatibility function to initialize the SDL library.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_InitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L5471):**
 
   ```lm2
-  os\sdl\InitSubSystem(flags := input_flags)
+  os\sdl\InitSubSystem(input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2040,14 +2040,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_409294002a7c55de).
 
-- [`os\QuitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L5478)
+- [`os\QuitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L5480)
 
   Shut down specific SDL subsystems.
 
-  **Call shape:**
+  **Call shape [`SDL_QuitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L5480):**
 
   ```lm2
-  os\sdl\QuitSubSystem(flags := input_flags)
+  os\sdl\QuitSubSystem(input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2062,11 +2062,11 @@ Entry points and notifications connect application startup, event handling and s
 
 There are no arguments; each function notifies SDL of the application-lifecycle event named by that function.
 
-- [`os\OnApplicationDidChangeStatusBarOrientation`](../../docs/core_catalog/bindings/os.lm2#L6382)
+- [`os\OnApplicationDidChangeStatusBarOrientation`](../../docs/core_catalog/bindings/os.lm2#L6384)
 
   Let iOS apps with external event handling report onApplicationDidChangeStatusBarOrientation.
 
-  **Call shape:**
+  **Call shape [`SDL_OnApplicationDidChangeStatusBarOrientation`](../../docs/core_catalog/bindings/os.lm2#L6384):**
 
   ```lm2
   os\sdl\OnApplicationDidChangeStatusBarOrientation()
@@ -2078,11 +2078,11 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_487aa4fa878cacea).
 
-- [`os\OnApplicationDidEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L6388)
+- [`os\OnApplicationDidEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L6390)
 
   Let iOS apps with external event handling report onApplicationDidEnterBackground.
 
-  **Call shape:**
+  **Call shape [`SDL_OnApplicationDidEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L6390):**
 
   ```lm2
   os\sdl\OnApplicationDidEnterBackground()
@@ -2094,11 +2094,11 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b05faf77ff165a92).
 
-- [`os\OnApplicationDidEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L6394)
+- [`os\OnApplicationDidEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L6396)
 
   Let iOS apps with external event handling report onApplicationDidBecomeActive.
 
-  **Call shape:**
+  **Call shape [`SDL_OnApplicationDidEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L6396):**
 
   ```lm2
   os\sdl\OnApplicationDidEnterForeground()
@@ -2110,11 +2110,11 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_57ce2af1b08dd481).
 
-- [`os\OnApplicationDidReceiveMemoryWarning`](../../docs/core_catalog/bindings/os.lm2#L6400)
+- [`os\OnApplicationDidReceiveMemoryWarning`](../../docs/core_catalog/bindings/os.lm2#L6402)
 
   Let iOS apps with external event handling report onApplicationDidReceiveMemoryWarning.
 
-  **Call shape:**
+  **Call shape [`SDL_OnApplicationDidReceiveMemoryWarning`](../../docs/core_catalog/bindings/os.lm2#L6402):**
 
   ```lm2
   os\sdl\OnApplicationDidReceiveMemoryWarning()
@@ -2126,11 +2126,11 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7d4df74aee44a6ae).
 
-- [`os\OnApplicationWillEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L6406)
+- [`os\OnApplicationWillEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L6408)
 
   Let iOS apps with external event handling report onApplicationWillResignActive.
 
-  **Call shape:**
+  **Call shape [`SDL_OnApplicationWillEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L6408):**
 
   ```lm2
   os\sdl\OnApplicationWillEnterBackground()
@@ -2142,11 +2142,11 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ff0e31513d1acad6).
 
-- [`os\OnApplicationWillEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L6412)
+- [`os\OnApplicationWillEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L6414)
 
   Let iOS apps with external event handling report onApplicationWillEnterForeground.
 
-  **Call shape:**
+  **Call shape [`SDL_OnApplicationWillEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L6414):**
 
   ```lm2
   os\sdl\OnApplicationWillEnterForeground()
@@ -2158,11 +2158,11 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3c2415525a8f0f03).
 
-- [`os\OnApplicationWillTerminate`](../../docs/core_catalog/bindings/os.lm2#L6418)
+- [`os\OnApplicationWillTerminate`](../../docs/core_catalog/bindings/os.lm2#L6420)
 
   Let iOS apps with external event handling report onApplicationWillTerminate.
 
-  **Call shape:**
+  **Call shape [`SDL_OnApplicationWillTerminate`](../../docs/core_catalog/bindings/os.lm2#L6420):**
 
   ```lm2
   os\sdl\OnApplicationWillTerminate()
@@ -2184,7 +2184,7 @@ There are no arguments; the result is the APR or APR-util version string.
 
   Return APR's version information as a string.
 
-  **Call shape:**
+  **Call shape [`apr_version_string`](../../docs/core_catalog/bindings/os.lm2#L1103):**
 
   ```lm2
   os\apr\version_string()
@@ -2200,7 +2200,7 @@ There are no arguments; the result is the APR or APR-util version string.
 
   Return APU's version information as a string.
 
-  **Call shape:**
+  **Call shape [`apu_version_string`](../../docs/core_catalog/bindings/os.lm2#L1511):**
 
   ```lm2
   os\apr_util\apu_version_string()
@@ -2223,17 +2223,17 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 | `ostime`, `aprtime`, `cont` | APR native-time get/put converts between native and APR time; cont owns a created representation. |
 | `ms` | Gb_sleep_ms takes a delay in milliseconds; yield and utc_time_now take no arguments. |
 
-- [`os\SetHintWithPriority`](../../docs/core_catalog/bindings/os.lm2#L5875)
+- [`os\SetHintWithPriority`](../../docs/core_catalog/bindings/os.lm2#L5877)
 
   Set a hint with a specific priority.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetHintWithPriority`](../../docs/core_catalog/bindings/os.lm2#L5877):**
 
   ```lm2
-  os\sdl\SetHintWithPriority(name := input_name; value := input_value; priority := input_priority)
+  os\sdl\SetHintWithPriority(input_name input_value input_priority)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2246,10 +2246,10 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   Get the exploded time in the platforms native format.
 
-  **Call shape:**
+  **Call shape [`apr_os_exp_time_get`](../../docs/core_catalog/bindings/os.lm2#L856):**
 
   ```lm2
-  os\apr\os_exp_time_get(ostime := input_ostime; aprtime := input_aprtime)
+  os\apr\os_exp_time_get(input_ostime input_aprtime)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2262,10 +2262,10 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   Put the exploded time in the APR format.
 
-  **Call shape:**
+  **Call shape [`apr_os_exp_time_put`](../../docs/core_catalog/bindings/os.lm2#L667):**
 
   ```lm2
-  os\apr\os_exp_time_put(aprtime := input_aprtime; ostime := input_ostime; cont := input_cont)
+  os\apr\os_exp_time_put(input_aprtime input_ostime input_cont)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2278,10 +2278,10 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   Get the imploded time in the platforms native format.
 
-  **Call shape:**
+  **Call shape [`apr_os_imp_time_get`](../../docs/core_catalog/bindings/os.lm2#L869):**
 
   ```lm2
-  os\apr\os_imp_time_get(ostime := input_ostime; aprtime := input_aprtime)
+  os\apr\os_imp_time_get(input_ostime input_aprtime)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2294,10 +2294,10 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   Put the imploded time in the APR format.
 
-  **Call shape:**
+  **Call shape [`apr_os_imp_time_put`](../../docs/core_catalog/bindings/os.lm2#L682):**
 
   ```lm2
-  os\apr\os_imp_time_put(aprtime := input_aprtime; ostime := input_ostime; cont := input_cont)
+  os\apr\os_imp_time_put(input_aprtime input_ostime input_cont)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2308,10 +2308,10 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
 - [`os\sleep_ms`](../../docs/core_catalog/bindings/os.lm2#L1717)
 
-  **Call shape:**
+  **Call shape [`gb_sleep_ms`](../../docs/core_catalog/bindings/os.lm2#L1717):**
 
   ```lm2
-  os\gb\sleep_ms(ms := input_ms)
+  os\gb\sleep_ms(input_ms)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2322,7 +2322,7 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
 - [`os\utc_time_now`](../../docs/core_catalog/bindings/os.lm2#L2251)
 
-  **Call shape:**
+  **Call shape [`gb_utc_time_now`](../../docs/core_catalog/bindings/os.lm2#L2251):**
 
   ```lm2
   os\gb\utc_time_now()
@@ -2336,7 +2336,7 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
 - [`os\yield`](../../docs/core_catalog/bindings/os.lm2#L2273)
 
-  **Call shape:**
+  **Call shape [`gb_yield`](../../docs/core_catalog/bindings/os.lm2#L2273):**
 
   ```lm2
   os\gb\yield()
@@ -2352,7 +2352,7 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   Fences
 
-  **Call shape:**
+  **Call shape [`gb_yield_thread`](../../docs/core_catalog/bindings/os.lm2#L2279):**
 
   ```lm2
   os\gb\yield_thread()
@@ -2375,17 +2375,17 @@ Register a handler for an event or parameter change and remove the registration 
 | `fmt`, `varargs`, `ap`, `statcode`, `buf`, `bufsize` | SetError formats error text; apr_strerror converts statcode to a string with explicit byte capacity. |
 | `szName`, `szHookName`, `pfn`, `nOrder`, `aszPre`, `aszSucc`, `aHooks` | APR hooks are registered by name with a function, order and before/after dependencies; aHooks selects the collection to sort. |
 
-- [`os\AddHintCallback`](../../docs/core_catalog/bindings/os.lm2#L5780)
+- [`os\AddHintCallback`](../../docs/core_catalog/bindings/os.lm2#L5782)
 
   Add a function to watch a particular hint.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_AddHintCallback`](../../docs/core_catalog/bindings/os.lm2#L5782):**
 
   ```lm2
-  os\sdl\AddHintCallback(name := input_name; callback := input_callback; userdata := input_userdata)
+  os\sdl\AddHintCallback(input_name input_callback input_userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2394,16 +2394,16 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_22cae20e06e2905e).
 
-- [`os\GetHint`](../../docs/core_catalog/bindings/os.lm2#L5557)
+- [`os\GetHint`](../../docs/core_catalog/bindings/os.lm2#L5559)
 
   Get the value of a hint.
 
   **Result:** the string value of a hint or NULL if the hint isn't set.
 
-  **Call shape:**
+  **Call shape [`SDL_GetHint`](../../docs/core_catalog/bindings/os.lm2#L5559):**
 
   ```lm2
-  os\sdl\GetHint(name := input_name)
+  os\sdl\GetHint(input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2412,17 +2412,17 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_94be8a349b936058).
 
-- [`os\GetHintBoolean`](../../docs/core_catalog/bindings/os.lm2#L5842)
+- [`os\GetHintBoolean`](../../docs/core_catalog/bindings/os.lm2#L5844)
 
   Get the boolean value of a hint variable.
 
   **Result:** the boolean value of a hint or the provided default value if the
   hint does not exist.
 
-  **Call shape:**
+  **Call shape [`SDL_GetHintBoolean`](../../docs/core_catalog/bindings/os.lm2#L5844):**
 
   ```lm2
-  os\sdl\GetHintBoolean(name := input_name; default_value := input_default_value)
+  os\sdl\GetHintBoolean(input_name input_default_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2431,14 +2431,14 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a023738841552e12).
 
-- [`os\RemoveHintCallback`](../../docs/core_catalog/bindings/os.lm2#L5793)
+- [`os\RemoveHintCallback`](../../docs/core_catalog/bindings/os.lm2#L5795)
 
   Remove a function watching a particular hint.
 
-  **Call shape:**
+  **Call shape [`SDL_RemoveHintCallback`](../../docs/core_catalog/bindings/os.lm2#L5795):**
 
   ```lm2
-  os\sdl\RemoveHintCallback(name := input_name; callback := input_callback; userdata := input_userdata)
+  os\sdl\RemoveHintCallback(input_name input_callback input_userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2447,17 +2447,17 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_10db4ea264fc1277).
 
-- [`os\ResetHint`](../../docs/core_catalog/bindings/os.lm2#L5538)
+- [`os\ResetHint`](../../docs/core_catalog/bindings/os.lm2#L5540)
 
   Reset a hint to the default value.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_ResetHint`](../../docs/core_catalog/bindings/os.lm2#L5540):**
 
   ```lm2
-  os\sdl\ResetHint(name := input_name)
+  os\sdl\ResetHint(input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2466,11 +2466,11 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_32657fa205e68ea7).
 
-- [`os\ResetHints`](../../docs/core_catalog/bindings/os.lm2#L6430)
+- [`os\ResetHints`](../../docs/core_catalog/bindings/os.lm2#L6432)
 
   Reset all hints to the default values.
 
-  **Call shape:**
+  **Call shape [`SDL_ResetHints`](../../docs/core_catalog/bindings/os.lm2#L6432):**
 
   ```lm2
   os\sdl\ResetHints()
@@ -2488,22 +2488,22 @@ Register a handler for an event or parameter change and remove the registration 
 
   **Result:** false.
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `SDL_SetError`:** variadic arguments require a finite typed specialization
 
   Source: [SDL_error.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_error.h#L62) · [SDL_error.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_error.h#L89)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4eb1dada236a9155).
 
-- [`os\SetErrorV`](../../docs/core_catalog/bindings/os.lm2#L5764)
+- [`os\SetErrorV`](../../docs/core_catalog/bindings/os.lm2#L5766)
 
   Set the SDL error message for the current thread.
 
   **Result:** false.
 
-  **Call shape:**
+  **Call shape [`SDL_SetErrorV`](../../docs/core_catalog/bindings/os.lm2#L5766):**
 
   ```lm2
-  os\sdl\SetErrorV(fmt := input_fmt; ap := input_ap)
+  os\sdl\SetErrorV(input_fmt input_ap)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2512,17 +2512,17 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1b7b6140197a0c24).
 
-- [`os\SetHint`](../../docs/core_catalog/bindings/os.lm2#L5601)
+- [`os\SetHint`](../../docs/core_catalog/bindings/os.lm2#L5603)
 
   Set a hint with normal priority.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetHint`](../../docs/core_catalog/bindings/os.lm2#L5603):**
 
   ```lm2
-  os\sdl\SetHint(name := input_name; value := input_value)
+  os\sdl\SetHint(input_name input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2535,10 +2535,10 @@ Register a handler for an event or parameter change and remove the registration 
 
   Print all of the information about the current hook. This is used for debugging purposes.
 
-  **Call shape:**
+  **Call shape [`apr_hook_debug_show`](../../docs/core_catalog/bindings/os.lm2#L1452):**
 
   ```lm2
-  os\apr_util\hook_debug_show(szName := input_szName; aszPre := input_aszPre; aszSucc := input_aszSucc)
+  os\apr_util\hook_debug_show(input_szName input_aszPre input_aszSucc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2551,7 +2551,7 @@ Register a handler for an event or parameter change and remove the registration 
 
   Remove all currently registered functions.
 
-  **Call shape:**
+  **Call shape [`apr_hook_deregister_all`](../../docs/core_catalog/bindings/os.lm2#L1519):**
 
   ```lm2
   os\apr_util\hook_deregister_all()
@@ -2567,7 +2567,7 @@ Register a handler for an event or parameter change and remove the registration 
 
   Sort all of the registered functions for a given hook.
 
-  **Call shape:**
+  **Call shape [`apr_hook_sort_all`](../../docs/core_catalog/bindings/os.lm2#L1525):**
 
   ```lm2
   os\apr_util\hook_sort_all()
@@ -2583,10 +2583,10 @@ Register a handler for an event or parameter change and remove the registration 
 
   Register a hook function to be sorted.
 
-  **Call shape:**
+  **Call shape [`apr_hook_sort_register`](../../docs/core_catalog/bindings/os.lm2#L1475):**
 
   ```lm2
-  os\apr_util\hook_sort_register(szHookName := input_szHookName; aHooks := input_aHooks)
+  os\apr_util\hook_sort_register(input_szHookName input_aHooks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2599,10 +2599,10 @@ Register a handler for an event or parameter change and remove the registration 
 
   Function to implement the APR_OPTIONAL_HOOK Macro
 
-  **Call shape:**
+  **Call shape [`apr_optional_hook_add`](../../docs/core_catalog/bindings/os.lm2#L1438):**
 
   ```lm2
-  os\apr_util\optional_hook_add(szName := input_szName; pfn := input_pfn; aszPre := input_aszPre; aszSucc := input_aszSucc; nOrder := input_nOrder)
+  os\apr_util\optional_hook_add(input_szName input_pfn input_aszPre input_aszSucc input_nOrder)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2615,10 +2615,10 @@ Register a handler for an event or parameter change and remove the registration 
 
   **Result:** the hook structure for a given hook
 
-  **Call shape:**
+  **Call shape [`apr_optional_hook_get`](../../docs/core_catalog/bindings/os.lm2#L1386):**
 
   ```lm2
-  os\apr_util\optional_hook_get(szName := input_szName)
+  os\apr_util\optional_hook_get(input_szName)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2631,10 +2631,10 @@ Register a handler for an event or parameter change and remove the registration 
 
   Return a human readable string describing the specified error.
 
-  **Call shape:**
+  **Call shape [`apr_strerror`](../../docs/core_catalog/bindings/os.lm2#L122):**
 
   ```lm2
-  os\apr\strerror(statcode := input_statcode; buf := input_buf; bufsize := input_bufsize)
+  os\apr\strerror(input_statcode input_buf input_bufsize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2654,17 +2654,17 @@ Named parameters store environment values, settings and application properties.
 
 `appname`, `appversion`, `appidentifier` supply basic application metadata. For an individual property, `name` selects the key and `value` supplies its value; the getter returns the stored string.
 
-- [`os\GetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L5550)
+- [`os\GetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L5552)
 
   Get metadata about your app.
 
   **Result:** the current value of the metadata property, or the default if it
   is not set, NULL for properties with no default.
 
-  **Call shape:**
+  **Call shape [`SDL_GetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L5552):**
 
   ```lm2
-  os\sdl\GetAppMetadataProperty(name := input_name)
+  os\sdl\GetAppMetadataProperty(input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2673,17 +2673,17 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7dd0ba0b89583c9f).
 
-- [`os\SetAppMetadata`](../../docs/core_catalog/bindings/os.lm2#L5527)
+- [`os\SetAppMetadata`](../../docs/core_catalog/bindings/os.lm2#L5529)
 
   Specify basic metadata about your app.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetAppMetadata`](../../docs/core_catalog/bindings/os.lm2#L5529):**
 
   ```lm2
-  os\sdl\SetAppMetadata(appname := input_appname; appversion := input_appversion; appidentifier := input_appidentifier)
+  os\sdl\SetAppMetadata(input_appname input_appversion input_appidentifier)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2692,17 +2692,17 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_00cb291fde5be83f).
 
-- [`os\SetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L5593)
+- [`os\SetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L5595)
 
-  **Call shape:**
+  **Call shape [`SDL_SetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L5595):**
 
   ```lm2
-  os\sdl\SetAppMetadataProperty(name := input_name; value := input_value)
+  os\sdl\SetAppMetadataProperty(input_name input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_init.h:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L469)
+  Source: [SDL_init.h:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L469) · [SDL_init.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L457)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_186b0da8a461c7ac).
 
@@ -2715,17 +2715,17 @@ Creation and initialization prepare working state; reset returns it to the start
 | `flags`, `argc`, `argv`, `env` | SDL flags selects subsystems; APR app init takes argv/environment and updates parameters for platform startup. |
 | `a`, `core`, `thread` | GB affinity a holds CPU topology; core/thread selects an available hardware thread for affinity. |
 
-- [`os\Init`](../../docs/core_catalog/bindings/os.lm2#L5462)
+- [`os\Init`](../../docs/core_catalog/bindings/os.lm2#L5464)
 
   Initialize the SDL library.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_Init`](../../docs/core_catalog/bindings/os.lm2#L5464):**
 
   ```lm2
-  os\sdl\Init(flags := input_flags)
+  os\sdl\Init(input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2734,11 +2734,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2aa61475695e0c60).
 
-- [`os\Quit`](../../docs/core_catalog/bindings/os.lm2#L6424)
+- [`os\Quit`](../../docs/core_catalog/bindings/os.lm2#L6426)
 
   Clean up all initialized subsystems.
 
-  **Call shape:**
+  **Call shape [`SDL_Quit`](../../docs/core_catalog/bindings/os.lm2#L6426):**
 
   ```lm2
   os\sdl\Quit()
@@ -2750,17 +2750,17 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_67dc2ab451e17925).
 
-- [`os\WasInit`](../../docs/core_catalog/bindings/os.lm2#L5451)
+- [`os\WasInit`](../../docs/core_catalog/bindings/os.lm2#L5453)
 
   Get a mask of the specified subsystems which are currently initialized.
 
   **Result:** a mask of all initialized subsystems if `flags` is 0, otherwise it
   returns the initialization status of the specified subsystems.
 
-  **Call shape:**
+  **Call shape [`SDL_WasInit`](../../docs/core_catalog/bindings/os.lm2#L5453):**
 
   ```lm2
-  os\sdl\WasInit(flags := input_flags)
+  os\sdl\WasInit(input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2773,10 +2773,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
   Set up an application with normalized argc, argv (and optionally env) in order to deal with platform-specific oddities, such as Win32 services, code pages and signals. This must be the first function called for any APR program. See apr_initialize() if this is a library consumer of apr. Otherwise, this call is identical to apr_initialize(), and must be closed with a call to apr_terminate() at the end of program execution.
 
-  **Call shape:**
+  **Call shape [`apr_app_initialize`](../../docs/core_catalog/bindings/os.lm2#L732):**
 
   ```lm2
-  os\apr\app_initialize(argc := input_argc; argv := input_argv; env := input_env)
+  os\apr\app_initialize(input_argc input_argv input_env)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2789,7 +2789,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   Setup any APR internal data structures. This MUST be the first function called for any APR library. It is safe to call apr_initialize several times as long as apr_terminate() is called the same number of times. See apr_app_initialize() if this is an application, rather than a library consumer of apr.
 
-  **Call shape:**
+  **Call shape [`apr_initialize`](../../docs/core_catalog/bindings/os.lm2#L1094):**
 
   ```lm2
   os\apr\initialize()
@@ -2805,7 +2805,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   Tear down any APR internal data structures which aren't torn down automatically. apr_terminate must be called once for every call to apr_initialize() or apr_app_initialize(). An APR program must call this function at termination once it has stopped using APR services. The APR developers suggest using atexit(apr_terminate) to ensure this is called. When using APR from a language other than C that has problems with the calling convention, use apr_terminate2() instead.
 
-  **Call shape:**
+  **Call shape [`apr_terminate`](../../docs/core_catalog/bindings/os.lm2#L1114):**
 
   ```lm2
   os\apr\terminate()
@@ -2821,7 +2821,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   Tear down any APR internal data structures which aren't torn down automatically, same as apr_terminate() An APR program must call either the apr_terminate() or apr_terminate2 function once it it has finished using APR services. The APR developers suggest using `atexit`(apr_terminate) to ensure this is done. apr_terminate2 exists to allow non-c language apps to tear down apr, while apr_terminate() is recommended from c language applications.
 
-  **Call shape:**
+  **Call shape [`apr_terminate2`](../../docs/core_catalog/bindings/os.lm2#L1123):**
 
   ```lm2
   os\apr\terminate2()
@@ -2837,10 +2837,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
   IMPORTANT TODO(bill): This gbAffinity stuff for linux needs be improved a lot! NOTE(zangent): I have to read /proc/cpuinfo to get the number of threads per core.
 
-  **Call shape:**
+  **Call shape [`gb_affinity_init`](../../docs/core_catalog/bindings/os.lm2#L2295):**
 
   ```lm2
-  os\gb\affinity_init(a := input_a)
+  os\gb\affinity_init(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2851,10 +2851,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
 - [`os\affinity_set`](../../docs/core_catalog/bindings/os.lm2#L2039)
 
-  **Call shape:**
+  **Call shape [`gb_affinity_set`](../../docs/core_catalog/bindings/os.lm2#L2039):**
 
   ```lm2
-  os\gb\affinity_set(a := input_a; core := input_core; thread := input_thread)
+  os\gb\affinity_set(input_a input_core input_thread)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2865,10 +2865,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
 - [`os\affinity_thread_count_for_core`](../../docs/core_catalog/bindings/os.lm2#L2025)
 
-  **Call shape:**
+  **Call shape [`gb_affinity_thread_count_for_core`](../../docs/core_catalog/bindings/os.lm2#L2025):**
 
   ```lm2
-  os\gb\affinity_thread_count_for_core(a := input_a; core := input_core)
+  os\gb\affinity_thread_count_for_core(input_a input_core)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2893,7 +2893,7 @@ LDAP context and options prepare a connection and parse directory-service addres
 
   APR LDAP get option function
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `apr_ldap_get_option`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [apr_ldap_option.h:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_option.h#L205) · [apr_ldap_option.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_option.h#L217)
 
@@ -2903,7 +2903,7 @@ LDAP context and options prepare a connection and parse directory-service addres
 
   APR LDAP info function
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `apr_ldap_info`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [apr_ldap_init.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h#L146) · [apr_ldap_init.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h#L154)
 
@@ -2913,7 +2913,7 @@ LDAP context and options prepare a connection and parse directory-service addres
 
   APR LDAP initialise function
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `apr_ldap_init`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [apr_ldap_init.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h#L105) · [apr_ldap_init.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h#L139)
 
@@ -2923,7 +2923,7 @@ LDAP context and options prepare a connection and parse directory-service addres
 
   APR LDAP initialize rebind lock
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `apr_ldap_rebind_init`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [apr_ldap_rebind.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_rebind.h#L45) · [apr_ldap_rebind.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_rebind.h#L51)
 
@@ -2933,7 +2933,7 @@ LDAP context and options prepare a connection and parse directory-service addres
 
   APR LDAP set option function
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `apr_ldap_set_option`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [apr_ldap_option.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_option.h#L223) · [apr_ldap_option.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_option.h#L239)
 
@@ -2943,7 +2943,7 @@ LDAP context and options prepare a connection and parse directory-service addres
 
   APR LDAP SSL De-Initialise function
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `apr_ldap_ssl_deinit`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [apr_ldap_init.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h#L94) · [apr_ldap_init.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h#L103)
 
@@ -2953,7 +2953,7 @@ LDAP context and options prepare a connection and parse directory-service addres
 
   APR LDAP SSL Initialise function
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `apr_ldap_ssl_init`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [apr_ldap_init.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h#L66) · [apr_ldap_init.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h#L89)
 
@@ -2972,10 +2972,10 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   Remove each element from the skip list.
 
-  **Call shape:**
+  **Call shape [`apr_skiplist_destroy`](../../docs/core_catalog/bindings/os.lm2#L393):**
 
   ```lm2
-  os\apr\skiplist_destroy(sl := input_sl; myfree := input_myfree)
+  os\apr\skiplist_destroy(input_sl input_myfree)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2988,10 +2988,10 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   Allocate a new skip list Unlike most APR functions, a pool is optional. If no pool is provided, the C standard library heap functions will be used instead.
 
-  **Call shape:**
+  **Call shape [`apr_skiplist_init`](../../docs/core_catalog/bindings/os.lm2#L949):**
 
   ```lm2
-  os\apr\skiplist_init(sl := input_sl; p := input_p)
+  os\apr\skiplist_init(input_sl input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3004,10 +3004,10 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   Set the comparison functions to be used for searching the skip list. If existing comparison functions are being replaced, the index will be replaced during this call. That is a potentially expensive operation.
 
-  **Call shape:**
+  **Call shape [`apr_skiplist_set_compare`](../../docs/core_catalog/bindings/os.lm2#L368):**
 
   ```lm2
-  os\apr\skiplist_set_compare(sl := input_sl; XXX1 := input_XXX1; XXX2 := input_XXX2)
+  os\apr\skiplist_set_compare(input_sl input_XXX1 input_XXX2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3020,10 +3020,10 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   Set a predefined maximum height for the skip list. When a preheight is used, the height of each inserted element is computed randomly up to this preheight instead of the current skip list's height plus one used by the default implementation. Using a preheight can probably ensure more fairness with long living elements (since with an adaptative height, former elements may have been created with a low height, hence a longest path to reach them while the skip list grows). On the other hand, the default behaviour (preheight <= 0) with a growing and decreasing maximum height is more adaptative/suitable for short living values.
 
-  **Call shape:**
+  **Call shape [`apr_skiplist_set_preheight`](../../docs/core_catalog/bindings/os.lm2#L414):**
 
   ```lm2
-  os\apr\skiplist_set_preheight(sl := input_sl; to := input_to)
+  os\apr\skiplist_set_preheight(input_sl input_to)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3040,10 +3040,10 @@ Supporting functions compare and convert textual values.
 
 - [`os\affinity_destroy`](../../docs/core_catalog/bindings/os.lm2#L2288)
 
-  **Call shape:**
+  **Call shape [`gb_affinity_destroy`](../../docs/core_catalog/bindings/os.lm2#L2288):**
 
   ```lm2
-  os\gb\affinity_destroy(a := input_a)
+  os\gb\affinity_destroy(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3060,10 +3060,10 @@ Methods transform values, addresses and memory ranges used by system services.
 
 - [`os\count_set_bits`](../../docs/core_catalog/bindings/os.lm2#L1736)
 
-  **Call shape:**
+  **Call shape [`gb_count_set_bits`](../../docs/core_catalog/bindings/os.lm2#L1736):**
 
   ```lm2
-  os\gb\count_set_bits(mask := input_mask)
+  os\gb\count_set_bits(input_mask)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3080,10 +3080,10 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
 - [`os\scratch_memory_init`](../../docs/core_catalog/bindings/os.lm2#L2202)
 
-  **Call shape:**
+  **Call shape [`gb_scratch_memory_init`](../../docs/core_catalog/bindings/os.lm2#L2202):**
 
   ```lm2
-  os\gb\scratch_memory_init(s := input_s; start := input_start; size := input_size)
+  os\gb\scratch_memory_init(input_s input_start input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3100,7 +3100,7 @@ Queries return properties of the current platform, devices and available instruc
 
 - [`os\video_mode_get_desktop`](../../docs/core_catalog/bindings/os.lm2#L2237)
 
-  **Call shape:**
+  **Call shape [`gb_video_mode_get_desktop`](../../docs/core_catalog/bindings/os.lm2#L2237):**
 
   ```lm2
   os\gb\video_mode_get_desktop()
@@ -3114,10 +3114,10 @@ Queries return properties of the current platform, devices and available instruc
 
 - [`os\video_mode_get_fullscreen_modes`](../../docs/core_catalog/bindings/os.lm2#L2214)
 
-  **Call shape:**
+  **Call shape [`gb_video_mode_get_fullscreen_modes`](../../docs/core_catalog/bindings/os.lm2#L2214):**
 
   ```lm2
-  os\gb\video_mode_get_fullscreen_modes(modes := input_modes; max_mode_count := input_max_mode_count)
+  os\gb\video_mode_get_fullscreen_modes(input_modes input_max_mode_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3144,7 +3144,7 @@ A category and priority characterize a log entry; an error message describes the
 
   Log a message with SDL_LOG_CATEGORY_APPLICATION and SDL_LOG_PRIORITY_INFO.
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `SDL_Log`:** variadic arguments require a finite typed specialization
 
   Source: [SDL_log.h:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L227) · [SDL_log.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L248)
 
@@ -3154,7 +3154,7 @@ A category and priority characterize a log entry; an error message describes the
 
   Log a message with SDL_LOG_PRIORITY_CRITICAL.
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `SDL_LogCritical`:** variadic arguments require a finite typed specialization
 
   Source: [SDL_log.h:393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L393) · [SDL_log.h:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L415)
 
@@ -3164,7 +3164,7 @@ A category and priority characterize a log entry; an error message describes the
 
   Log a message with SDL_LOG_PRIORITY_DEBUG.
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `SDL_LogDebug`:** variadic arguments require a finite typed specialization
 
   Source: [SDL_log.h:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L297) · [SDL_log.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L319)
 
@@ -3174,7 +3174,7 @@ A category and priority characterize a log entry; an error message describes the
 
   Log a message with SDL_LOG_PRIORITY_INFO.
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `SDL_LogInfo`:** variadic arguments require a finite typed specialization
 
   Source: [SDL_log.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L321) · [SDL_log.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L343)
 
@@ -3184,20 +3184,20 @@ A category and priority characterize a log entry; an error message describes the
 
   Log a message with the specified category and priority.
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `SDL_LogMessage`:** variadic arguments require a finite typed specialization
 
   Source: [SDL_log.h:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L417) · [SDL_log.h:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L440)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2a2aaec18f6532e8).
 
-- [`os\LogMessageV`](../../docs/core_catalog/bindings/os.lm2#L5923)
+- [`os\LogMessageV`](../../docs/core_catalog/bindings/os.lm2#L5925)
 
   Log a message with the specified category and priority.
 
-  **Call shape:**
+  **Call shape [`SDL_LogMessageV`](../../docs/core_catalog/bindings/os.lm2#L5925):**
 
   ```lm2
-  os\sdl\LogMessageV(category := input_category; priority := input_priority; fmt := input_fmt; ap := input_ap)
+  os\sdl\LogMessageV(input_category input_priority input_fmt input_ap)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3210,7 +3210,7 @@ A category and priority characterize a log entry; an error message describes the
 
   Log a message with SDL_LOG_PRIORITY_TRACE.
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `SDL_LogTrace`:** variadic arguments require a finite typed specialization
 
   Source: [SDL_log.h:250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L250) · [SDL_log.h:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L272)
 
@@ -3220,7 +3220,7 @@ A category and priority characterize a log entry; an error message describes the
 
   Log a message with SDL_LOG_PRIORITY_VERBOSE.
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `SDL_LogVerbose`:** variadic arguments require a finite typed specialization
 
   Source: [SDL_log.h:274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L274) · [SDL_log.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L295)
 
@@ -3230,13 +3230,13 @@ A category and priority characterize a log entry; an error message describes the
 
   Log a message with SDL_LOG_PRIORITY_WARN.
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `SDL_LogWarn`:** variadic arguments require a finite typed specialization
 
   Source: [SDL_log.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L345) · [SDL_log.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L367)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_79b174b0ec5c4b5b).
 
-- [`os\GetNumLogicalCPUCores`](../../docs/core_catalog/bindings/os.lm2#L6307)
+- [`os\GetNumLogicalCPUCores`](../../docs/core_catalog/bindings/os.lm2#L6309)
 
   Get the number of logical CPU cores available.
 
@@ -3244,7 +3244,7 @@ A category and priority characterize a log entry; an error message describes the
   technologies such as hyperthreading, the number of logical cores
   may be more than the number of physical cores.
 
-  **Call shape:**
+  **Call shape [`SDL_GetNumLogicalCPUCores`](../../docs/core_catalog/bindings/os.lm2#L6309):**
 
   ```lm2
   os\sdl\GetNumLogicalCPUCores()
@@ -3256,16 +3256,16 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9d9cdddf02e8d36c).
 
-- [`os\GetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L5624)
+- [`os\GetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L5626)
 
   Get the priority of a particular log category.
 
   **Result:** the SDL_LogPriority for the requested category.
 
-  **Call shape:**
+  **Call shape [`SDL_GetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L5626):**
 
   ```lm2
-  os\sdl\GetLogPriority(category := input_category)
+  os\sdl\GetLogPriority(input_category)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3274,14 +3274,14 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8ab35f1945c1cf10).
 
-- [`os\SetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L5907)
+- [`os\SetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L5909)
 
   Set the priority of a particular log category.
 
-  **Call shape:**
+  **Call shape [`SDL_SetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L5909):**
 
   ```lm2
-  os\sdl\SetLogPriority(category := input_category; priority := input_priority)
+  os\sdl\SetLogPriority(input_category input_priority)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3290,17 +3290,17 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5c9a339abddbdc0d).
 
-- [`os\SetLogPriorityPrefix`](../../docs/core_catalog/bindings/os.lm2#L5666)
+- [`os\SetLogPriorityPrefix`](../../docs/core_catalog/bindings/os.lm2#L5668)
 
   Set the text prepended to log messages of a given priority.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetLogPriorityPrefix`](../../docs/core_catalog/bindings/os.lm2#L5668):**
 
   ```lm2
-  os\sdl\SetLogPriorityPrefix(priority := input_priority; prefix := input_prefix)
+  os\sdl\SetLogPriorityPrefix(input_priority input_prefix)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3309,13 +3309,13 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ae4227a432913277).
 
-- [`os\ClearError`](../../docs/core_catalog/bindings/os.lm2#L6101)
+- [`os\ClearError`](../../docs/core_catalog/bindings/os.lm2#L6103)
 
   Clear any previous error message for this thread.
 
   **Result:** true.
 
-  **Call shape:**
+  **Call shape [`SDL_ClearError`](../../docs/core_catalog/bindings/os.lm2#L6103):**
 
   ```lm2
   os\sdl\ClearError()
@@ -3327,7 +3327,7 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ee181ac0f24ca426).
 
-- [`os\GetError`](../../docs/core_catalog/bindings/os.lm2#L6275)
+- [`os\GetError`](../../docs/core_catalog/bindings/os.lm2#L6277)
 
   Retrieve a message about the last error that occurred on the current thread.
 
@@ -3335,7 +3335,7 @@ A category and priority characterize a log entry; an error message describes the
   or an empty string if there hasn't been an error message set since
   the last call to SDL_ClearError().
 
-  **Call shape:**
+  **Call shape [`SDL_GetError`](../../docs/core_catalog/bindings/os.lm2#L6277):**
 
   ```lm2
   os\sdl\GetError()
@@ -3351,19 +3351,19 @@ A category and priority characterize a log entry; an error message describes the
 
   Log a message with SDL_LOG_PRIORITY_ERROR.
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `SDL_LogError`:** variadic arguments require a finite typed specialization
 
   Source: [SDL_log.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L369) · [SDL_log.h:391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L391)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e03aba7bf5e45f79).
 
-- [`os\OutOfMemory`](../../docs/core_catalog/bindings/os.lm2#L6241)
+- [`os\OutOfMemory`](../../docs/core_catalog/bindings/os.lm2#L6243)
 
   Set an error indicating that memory allocation failed.
 
   **Result:** false.
 
-  **Call shape:**
+  **Call shape [`SDL_OutOfMemory`](../../docs/core_catalog/bindings/os.lm2#L6243):**
 
   ```lm2
   os\sdl\OutOfMemory()
@@ -3375,14 +3375,14 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0751845f66631d7a).
 
-- [`os\GetDefaultLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L6070)
+- [`os\GetDefaultLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L6072)
 
   Get the default log output function.
 
   **Result:** the default log output callback. It should be called with NULL for
   the userdata argument.
 
-  **Call shape:**
+  **Call shape [`SDL_GetDefaultLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L6072):**
 
   ```lm2
   os\sdl\GetDefaultLogOutputFunction()
@@ -3394,14 +3394,14 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_98b82d2ba78262eb).
 
-- [`os\GetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L6027)
+- [`os\GetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L6029)
 
   Get the current log output function.
 
-  **Call shape:**
+  **Call shape [`SDL_GetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L6029):**
 
   ```lm2
-  os\sdl\GetLogOutputFunction(callback := input_callback; userdata := input_userdata)
+  os\sdl\GetLogOutputFunction(input_callback input_userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3410,11 +3410,11 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c49dc98dcd21b67e).
 
-- [`os\ResetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L6436)
+- [`os\ResetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L6438)
 
   Reset all priorities to default.
 
-  **Call shape:**
+  **Call shape [`SDL_ResetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L6438):**
 
   ```lm2
   os\sdl\ResetLogPriorities()
@@ -3426,14 +3426,14 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9d24cc31ddcd3450).
 
-- [`os\SetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L5652)
+- [`os\SetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L5654)
 
   Replace the default log output function with one of your own.
 
-  **Call shape:**
+  **Call shape [`SDL_SetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L5654):**
 
   ```lm2
-  os\sdl\SetLogOutputFunction(callback := input_callback; userdata := input_userdata)
+  os\sdl\SetLogOutputFunction(input_callback input_userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3442,14 +3442,14 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4b05f6f68c14bc14).
 
-- [`os\SetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L5488)
+- [`os\SetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L5490)
 
   Set the priority of all log categories.
 
-  **Call shape:**
+  **Call shape [`SDL_SetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L5490):**
 
   ```lm2
-  os\sdl\SetLogPriorities(priority := input_priority)
+  os\sdl\SetLogPriorities(input_priority)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3473,10 +3473,10 @@ Methods transform values, addresses and memory ranges used by system services.
 
 - [`os\dynamic_fn_register`](../../docs/core_catalog/bindings/os.lm2#L1463)
 
-  **Call shape:**
+  **Call shape [`apr_dynamic_fn_register`](../../docs/core_catalog/bindings/os.lm2#L1463):**
 
   ```lm2
-  os\apr_util\dynamic_fn_register(szName := input_szName; pfn := input_pfn)
+  os\apr_util\dynamic_fn_register(input_szName input_pfn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3489,10 +3489,10 @@ Methods transform values, addresses and memory ranges used by system services.
 
   Private function! DO NOT USE!
 
-  **Call shape:**
+  **Call shape [`apr_dynamic_fn_retrieve`](../../docs/core_catalog/bindings/os.lm2#L1396):**
 
   ```lm2
-  os\apr_util\dynamic_fn_retrieve(szName := input_szName)
+  os\apr_util\dynamic_fn_retrieve(input_szName)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3505,10 +3505,10 @@ Methods transform values, addresses and memory ranges used by system services.
 
   Generate random bytes.
 
-  **Call shape:**
+  **Call shape [`apr_generate_random_bytes`](../../docs/core_catalog/bindings/os.lm2#L192):**
 
   ```lm2
-  os\apr\generate_random_bytes(buf := input_buf; length := input_length)
+  os\apr\generate_random_bytes(input_buf input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3519,10 +3519,10 @@ Methods transform values, addresses and memory ranges used by system services.
 
 - [`os\align_forward`](../../docs/core_catalog/bindings/os.lm2#L1966)
 
-  **Call shape:**
+  **Call shape [`gb_align_forward`](../../docs/core_catalog/bindings/os.lm2#L1966):**
 
   ```lm2
-  os\gb\align_forward(ptr := input_ptr; alignment := input_alignment)
+  os\gb\align_forward(input_ptr input_alignment)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3533,7 +3533,7 @@ Methods transform values, addresses and memory ranges used by system services.
 
 - [`os\assert_handler`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a1413e0e84d174cd)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `gb_assert_handler`:** variadic arguments require a finite typed specialization
 
   Source: [gb.h:788](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L788)
 
@@ -3543,10 +3543,10 @@ Methods transform values, addresses and memory ranges used by system services.
 
   Returns index or -1 if not found
 
-  **Call shape:**
+  **Call shape [`gb_binary_search`](../../docs/core_catalog/bindings/os.lm2#L1908):**
 
   ```lm2
-  os\gb\binary_search(base := input_base; count := input_count; size := input_size; key := input_key; compare_proc := input_compare_proc)
+  os\gb\binary_search(input_base input_count input_size input_key input_compare_proc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3559,10 +3559,10 @@ Methods transform values, addresses and memory ranges used by system services.
 
   Use this if you don't need a "fancy" resize allocation
 
-  **Call shape:**
+  **Call shape [`gb_default_resize_align`](../../docs/core_catalog/bindings/os.lm2#L1814):**
 
   ```lm2
-  os\gb\default_resize_align(a := input_a; ptr := input_ptr; old_size := input_old_size; new_size := input_new_size; alignment := input_alignment)
+  os\gb\default_resize_align(input_a input_ptr input_old_size input_new_size input_alignment)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3575,10 +3575,10 @@ Methods transform values, addresses and memory ranges used by system services.
 
   /////////////////////////////////////////////////////////////
 
-  **Call shape:**
+  **Call shape [`gb_dll_load`](../../docs/core_catalog/bindings/os.lm2#L1641):**
 
   ```lm2
-  os\gb\dll_load(filepath := input_filepath)
+  os\gb\dll_load(input_filepath)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3589,10 +3589,10 @@ Methods transform values, addresses and memory ranges used by system services.
 
 - [`os\dll_unload`](../../docs/core_catalog/bindings/os.lm2#L1571)
 
-  **Call shape:**
+  **Call shape [`gb_dll_unload`](../../docs/core_catalog/bindings/os.lm2#L1571):**
 
   ```lm2
-  os\gb\dll_unload(dll := input_dll)
+  os\gb\dll_unload(input_dll)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3603,10 +3603,10 @@ Methods transform values, addresses and memory ranges used by system services.
 
 - [`os\endian_swap16`](../../docs/core_catalog/bindings/os.lm2#L1691)
 
-  **Call shape:**
+  **Call shape [`gb_endian_swap16`](../../docs/core_catalog/bindings/os.lm2#L1691):**
 
   ```lm2
-  os\gb\endian_swap16(i := input_i)
+  os\gb\endian_swap16(input_i)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3617,10 +3617,10 @@ Methods transform values, addresses and memory ranges used by system services.
 
 - [`os\endian_swap32`](../../docs/core_catalog/bindings/os.lm2#L1709)
 
-  **Call shape:**
+  **Call shape [`gb_endian_swap32`](../../docs/core_catalog/bindings/os.lm2#L1709):**
 
   ```lm2
-  os\gb\endian_swap32(i := input_i)
+  os\gb\endian_swap32(input_i)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3631,10 +3631,10 @@ Methods transform values, addresses and memory ranges used by system services.
 
 - [`os\endian_swap64`](../../docs/core_catalog/bindings/os.lm2#L1727)
 
-  **Call shape:**
+  **Call shape [`gb_endian_swap64`](../../docs/core_catalog/bindings/os.lm2#L1727):**
 
   ```lm2
-  os\gb\endian_swap64(i := input_i)
+  os\gb\endian_swap64(input_i)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3645,10 +3645,10 @@ Methods transform values, addresses and memory ranges used by system services.
 
 - [`os\key_state_update`](../../docs/core_catalog/bindings/os.lm2#L2050)
 
-  **Call shape:**
+  **Call shape [`gb_key_state_update`](../../docs/core_catalog/bindings/os.lm2#L2050):**
 
   ```lm2
-  os\gb\key_state_update(s := input_s; is_down := input_is_down)
+  os\gb\key_state_update(input_s input_is_down)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3659,7 +3659,7 @@ Methods transform values, addresses and memory ranges used by system services.
 
 - [`os\lfence`](../../docs/core_catalog/bindings/os.lm2#L2258)
 
-  **Call shape:**
+  **Call shape [`gb_lfence`](../../docs/core_catalog/bindings/os.lm2#L2258):**
 
   ```lm2
   os\gb\lfence()
@@ -3673,7 +3673,7 @@ Methods transform values, addresses and memory ranges used by system services.
 
 - [`os\mfence`](../../docs/core_catalog/bindings/os.lm2#L2263)
 
-  **Call shape:**
+  **Call shape [`gb_mfence`](../../docs/core_catalog/bindings/os.lm2#L2263):**
 
   ```lm2
   os\gb\mfence()
@@ -3687,10 +3687,10 @@ Methods transform values, addresses and memory ranges used by system services.
 
 - [`os\pointer_add`](../../docs/core_catalog/bindings/os.lm2#L1977)
 
-  **Call shape:**
+  **Call shape [`gb_pointer_add`](../../docs/core_catalog/bindings/os.lm2#L1977):**
 
   ```lm2
-  os\gb\pointer_add(ptr := input_ptr; bytes := input_bytes)
+  os\gb\pointer_add(input_ptr input_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3701,10 +3701,10 @@ Methods transform values, addresses and memory ranges used by system services.
 
 - [`os\pointer_add_const`](../../docs/core_catalog/bindings/os.lm2#L1883)
 
-  **Call shape:**
+  **Call shape [`gb_pointer_add_const`](../../docs/core_catalog/bindings/os.lm2#L1883):**
 
   ```lm2
-  os\gb\pointer_add_const(ptr := input_ptr; bytes := input_bytes)
+  os\gb\pointer_add_const(input_ptr input_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3715,10 +3715,10 @@ Methods transform values, addresses and memory ranges used by system services.
 
 - [`os\pointer_diff`](../../docs/core_catalog/bindings/os.lm2#L1681)
 
-  **Call shape:**
+  **Call shape [`gb_pointer_diff`](../../docs/core_catalog/bindings/os.lm2#L1681):**
 
   ```lm2
-  os\gb\pointer_diff(begin := input_begin; end := input_end)
+  os\gb\pointer_diff(input_begin input_end)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3729,10 +3729,10 @@ Methods transform values, addresses and memory ranges used by system services.
 
 - [`os\pointer_sub`](../../docs/core_catalog/bindings/os.lm2#L1983)
 
-  **Call shape:**
+  **Call shape [`gb_pointer_sub`](../../docs/core_catalog/bindings/os.lm2#L1983):**
 
   ```lm2
-  os\gb\pointer_sub(ptr := input_ptr; bytes := input_bytes)
+  os\gb\pointer_sub(input_ptr input_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3743,10 +3743,10 @@ Methods transform values, addresses and memory ranges used by system services.
 
 - [`os\pointer_sub_const`](../../docs/core_catalog/bindings/os.lm2#L1889)
 
-  **Call shape:**
+  **Call shape [`gb_pointer_sub_const`](../../docs/core_catalog/bindings/os.lm2#L1889):**
 
   ```lm2
-  os\gb\pointer_sub_const(ptr := input_ptr; bytes := input_bytes)
+  os\gb\pointer_sub_const(input_ptr input_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3759,7 +3759,7 @@ Methods transform values, addresses and memory ranges used by system services.
 
   /////////////////////////////////////////////////////////////
 
-  **Call shape:**
+  **Call shape [`gb_rdtsc`](../../docs/core_catalog/bindings/os.lm2#L2246):**
 
   ```lm2
   os\gb\rdtsc()
@@ -3773,10 +3773,10 @@ Methods transform values, addresses and memory ranges used by system services.
 
 - [`os\reverse`](../../docs/core_catalog/bindings/os.lm2#L2006)
 
-  **Call shape:**
+  **Call shape [`gb_reverse`](../../docs/core_catalog/bindings/os.lm2#L2006):**
 
   ```lm2
-  os\gb\reverse(base := input_base; count := input_count; size := input_size)
+  os\gb\reverse(input_base input_count input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3787,7 +3787,7 @@ Methods transform values, addresses and memory ranges used by system services.
 
 - [`os\sfence`](../../docs/core_catalog/bindings/os.lm2#L2268)
 
-  **Call shape:**
+  **Call shape [`gb_sfence`](../../docs/core_catalog/bindings/os.lm2#L2268):**
 
   ```lm2
   os\gb\sfence()
@@ -3801,10 +3801,10 @@ Methods transform values, addresses and memory ranges used by system services.
 
 - [`os\shuffle`](../../docs/core_catalog/bindings/os.lm2#L2013)
 
-  **Call shape:**
+  **Call shape [`gb_shuffle`](../../docs/core_catalog/bindings/os.lm2#L2013):**
 
   ```lm2
-  os\gb\shuffle(base := input_base; count := input_count; size := input_size)
+  os\gb\shuffle(input_base input_count input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3815,10 +3815,10 @@ Methods transform values, addresses and memory ranges used by system services.
 
 - [`os\vm_purge`](../../docs/core_catalog/bindings/os.lm2#L1605)
 
-  **Call shape:**
+  **Call shape [`gb_vm_purge`](../../docs/core_catalog/bindings/os.lm2#L1605):**
 
   ```lm2
-  os\gb\vm_purge(vm := input_vm)
+  os\gb\vm_purge(input_vm)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3829,10 +3829,10 @@ Methods transform values, addresses and memory ranges used by system services.
 
 - [`os\vm_trim`](../../docs/core_catalog/bindings/os.lm2#L1840)
 
-  **Call shape:**
+  **Call shape [`gb_vm_trim`](../../docs/core_catalog/bindings/os.lm2#L1840):**
 
   ```lm2
-  os\gb\vm_trim(vm := input_vm; lead_size := input_lead_size; size := input_size)
+  os\gb\vm_trim(input_vm input_lead_size input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3843,10 +3843,10 @@ Methods transform values, addresses and memory ranges used by system services.
 
 - [`os\zero_size`](../../docs/core_catalog/bindings/os.lm2#L1993)
 
-  **Call shape:**
+  **Call shape [`gb_zero_size`](../../docs/core_catalog/bindings/os.lm2#L1993):**
 
   ```lm2
-  os\gb\zero_size(ptr := input_ptr; size := input_size)
+  os\gb\zero_size(input_ptr input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3859,10 +3859,10 @@ Methods transform values, addresses and memory ranges used by system services.
 
   Helper macro for APR_STRINGIFY
 
-  **Call shape:**
+  **Call shape [`memchr`](../../docs/core_catalog/bindings/os.lm2#L179):**
 
   ```lm2
-  os\apr\memchr(s := input_s; c := input_c; n := input_n)
+  os\apr\memchr(input_s input_c input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3888,10 +3888,10 @@ User or group identifiers and names are converted using operating-system informa
   **Result:** APR_SUCCESS if the apr_gid_t structures identify the same group,
   APR_EMISMATCH if not, APR_BADARG if an apr_gid_t is invalid.
 
-  **Call shape:**
+  **Call shape [`apr_gid_compare`](../../docs/core_catalog/bindings/os.lm2#L27):**
 
   ```lm2
-  os\apr\gid_compare(left := input_left; right := input_right)
+  os\apr\gid_compare(input_left input_right)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3904,10 +3904,10 @@ User or group identifiers and names are converted using operating-system informa
 
   Get the groupid for a specified group name This function is available only if APR_HAS_USER is defined.
 
-  **Call shape:**
+  **Call shape [`apr_gid_get`](../../docs/core_catalog/bindings/os.lm2#L237):**
 
   ```lm2
-  os\apr\gid_get(groupid := input_groupid; groupname := input_groupname; p := input_p)
+  os\apr\gid_get(input_groupid input_groupname input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3920,10 +3920,10 @@ User or group identifiers and names are converted using operating-system informa
 
   Get the group name for a specified groupid This function is available only if APR_HAS_USER is defined.
 
-  **Call shape:**
+  **Call shape [`apr_gid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1029):**
 
   ```lm2
-  os\apr\gid_name_get(groupname := input_groupname; groupid := input_groupid; p := input_p)
+  os\apr\gid_name_get(input_groupname input_groupid input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3939,10 +3939,10 @@ User or group identifiers and names are converted using operating-system informa
   **Result:** APR_SUCCESS if the apr_uid_t structures identify the same user,
   APR_EMISMATCH if not, APR_BADARG if an apr_uid_t is invalid.
 
-  **Call shape:**
+  **Call shape [`apr_uid_compare`](../../docs/core_catalog/bindings/os.lm2#L56):**
 
   ```lm2
-  os\apr\uid_compare(left := input_left; right := input_right)
+  os\apr\uid_compare(input_left input_right)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3955,10 +3955,10 @@ User or group identifiers and names are converted using operating-system informa
 
   Get the userid (and groupid) of the calling process This function is available only if APR_HAS_USER is defined.
 
-  **Call shape:**
+  **Call shape [`apr_uid_current`](../../docs/core_catalog/bindings/os.lm2#L715):**
 
   ```lm2
-  os\apr\uid_current(userid := input_userid; groupid := input_groupid; p := input_p)
+  os\apr\uid_current(input_userid input_groupid input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3971,10 +3971,10 @@ User or group identifiers and names are converted using operating-system informa
 
   Get the userid (and groupid) for the specified username This function is available only if APR_HAS_USER is defined.
 
-  **Call shape:**
+  **Call shape [`apr_uid_get`](../../docs/core_catalog/bindings/os.lm2#L700):**
 
   ```lm2
-  os\apr\uid_get(userid := input_userid; groupid := input_groupid; username := input_username; p := input_p)
+  os\apr\uid_get(input_userid input_groupid input_username input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3987,10 +3987,10 @@ User or group identifiers and names are converted using operating-system informa
 
   Get the home directory for the named user This function is available only if APR_HAS_USER is defined.
 
-  **Call shape:**
+  **Call shape [`apr_uid_homepath_get`](../../docs/core_catalog/bindings/os.lm2#L1059):**
 
   ```lm2
-  os\apr\uid_homepath_get(dirname := input_dirname; username := input_username; p := input_p)
+  os\apr\uid_homepath_get(input_dirname input_username input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4003,10 +4003,10 @@ User or group identifiers and names are converted using operating-system informa
 
   Get the user name for a specified userid This function is available only if APR_HAS_USER is defined.
 
-  **Call shape:**
+  **Call shape [`apr_uid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1044):**
 
   ```lm2
-  os\apr\uid_name_get(username := input_username; userid := input_userid; p := input_p)
+  os\apr\uid_name_get(input_username input_userid input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4029,10 +4029,10 @@ LDAP context and options prepare a connection and parse directory-service addres
 
   Is this URL an ldap url? ldap://
 
-  **Call shape:**
+  **Call shape [`apr_ldap_is_ldap_url`](../../docs/core_catalog/bindings/os.lm2#L1406):**
 
   ```lm2
-  os\apr_util\ldap_is_ldap_url(url := input_url)
+  os\apr_util\ldap_is_ldap_url(input_url)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4045,10 +4045,10 @@ LDAP context and options prepare a connection and parse directory-service addres
 
   Is this URL an ldap socket url? ldapi://
 
-  **Call shape:**
+  **Call shape [`apr_ldap_is_ldapi_url`](../../docs/core_catalog/bindings/os.lm2#L1412):**
 
   ```lm2
-  os\apr_util\ldap_is_ldapi_url(url := input_url)
+  os\apr_util\ldap_is_ldapi_url(input_url)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4061,10 +4061,10 @@ LDAP context and options prepare a connection and parse directory-service addres
 
   Is this URL an SSL ldap url? ldaps://
 
-  **Call shape:**
+  **Call shape [`apr_ldap_is_ldaps_url`](../../docs/core_catalog/bindings/os.lm2#L1418):**
 
   ```lm2
-  os\apr_util\ldap_is_ldaps_url(url := input_url)
+  os\apr_util\ldap_is_ldaps_url(input_url)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4077,7 +4077,7 @@ LDAP context and options prepare a connection and parse directory-service addres
 
   APR LDAP rebind_add function
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `apr_ldap_rebind_add`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [apr_ldap_rebind.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_rebind.h#L54) · [apr_ldap_rebind.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_rebind.h#L75)
 
@@ -4087,7 +4087,7 @@ LDAP context and options prepare a connection and parse directory-service addres
 
   APR LDAP rebind_remove function
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `apr_ldap_rebind_remove`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [apr_ldap_rebind.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_rebind.h#L80) · [apr_ldap_rebind.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_rebind.h#L91)
 
@@ -4097,10 +4097,10 @@ LDAP context and options prepare a connection and parse directory-service addres
 
   Parse an LDAP URL.
 
-  **Call shape:**
+  **Call shape [`apr_ldap_url_parse`](../../docs/core_catalog/bindings/os.lm2#L1492):**
 
   ```lm2
-  os\apr_util\ldap_url_parse(pool := input_pool; url_in := input_url_in; ludpp := input_ludpp; result_err := input_result_err)
+  os\apr_util\ldap_url_parse(input_pool input_url_in input_ludpp input_result_err)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4113,10 +4113,10 @@ LDAP context and options prepare a connection and parse directory-service addres
 
   Parse an LDAP URL.
 
-  **Call shape:**
+  **Call shape [`apr_ldap_url_parse_ext`](../../docs/core_catalog/bindings/os.lm2#L1501):**
 
   ```lm2
-  os\apr_util\ldap_url_parse_ext(pool := input_pool; url_in := input_url_in; ludpp := input_ludpp; result_err := input_result_err)
+  os\apr_util\ldap_url_parse_ext(input_pool input_url_in input_ludpp input_result_err)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4140,10 +4140,10 @@ Conversions associate a portable resource representation with its platform handl
 
   Get the name of the system default character set.
 
-  **Call shape:**
+  **Call shape [`apr_os_default_encoding`](../../docs/core_catalog/bindings/os.lm2#L1145):**
 
   ```lm2
-  os\apr\os_default_encoding(pool := input_pool)
+  os\apr\os_default_encoding(input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4156,10 +4156,10 @@ Conversions associate a portable resource representation with its platform handl
 
   convert the dir from apr type to os specific type.
 
-  **Call shape:**
+  **Call shape [`apr_os_dir_get`](../../docs/core_catalog/bindings/os.lm2#L843):**
 
   ```lm2
-  os\apr\os_dir_get(thedir := input_thedir; dir := input_dir)
+  os\apr\os_dir_get(input_thedir input_dir)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4172,10 +4172,10 @@ Conversions associate a portable resource representation with its platform handl
 
   convert the dir from os specific type to apr type.
 
-  **Call shape:**
+  **Call shape [`apr_os_dir_put`](../../docs/core_catalog/bindings/os.lm2#L747):**
 
   ```lm2
-  os\apr\os_dir_put(dir := input_dir; thedir := input_thedir; cont := input_cont)
+  os\apr\os_dir_put(input_dir input_thedir input_cont)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4188,10 +4188,10 @@ Conversions associate a portable resource representation with its platform handl
 
   convert the file from apr type to os specific type. On Unix, it is only possible to get a file descriptor from an apr file type.
 
-  **Call shape:**
+  **Call shape [`apr_os_file_get`](../../docs/core_catalog/bindings/os.lm2#L264):**
 
   ```lm2
-  os\apr\os_file_get(thefile := input_thefile; file := input_file)
+  os\apr\os_file_get(input_thefile input_file)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4204,10 +4204,10 @@ Conversions associate a portable resource representation with its platform handl
 
   convert the file from os specific type to apr type. On Unix, it is only possible to put a file descriptor into an apr file type.
 
-  **Call shape:**
+  **Call shape [`apr_os_file_put`](../../docs/core_catalog/bindings/os.lm2#L796):**
 
   ```lm2
-  os\apr\os_file_put(file := input_file; thefile := input_thefile; flags := input_flags; cont := input_cont)
+  os\apr\os_file_put(input_file input_thefile input_flags input_cont)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4218,10 +4218,10 @@ Conversions associate a portable resource representation with its platform handl
 
 - [`os\os_global_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L276)
 
-  **Call shape:**
+  **Call shape [`apr_os_global_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L276):**
 
   ```lm2
-  os\apr\os_global_mutex_get(ospmutex := input_ospmutex; pmutex := input_pmutex)
+  os\apr\os_global_mutex_get(input_ospmutex input_pmutex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4234,10 +4234,10 @@ Conversions associate a portable resource representation with its platform handl
 
   Get the name of the current locale character set. Defers to apr_os_default_encoding() if the current locale's data can't be retrieved on this system.
 
-  **Call shape:**
+  **Call shape [`apr_os_locale_encoding`](../../docs/core_catalog/bindings/os.lm2#L1152):**
 
   ```lm2
-  os\apr\os_locale_encoding(pool := input_pool)
+  os\apr\os_locale_encoding(input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4250,10 +4250,10 @@ Conversions associate a portable resource representation with its platform handl
 
   convert the file from os specific type to apr type. On Unix, it is only possible to put a file descriptor into an apr file type.
 
-  **Call shape:**
+  **Call shape [`apr_os_pipe_put`](../../docs/core_catalog/bindings/os.lm2#L830):**
 
   ```lm2
-  os\apr\os_pipe_put(file := input_file; thefile := input_thefile; cont := input_cont)
+  os\apr\os_pipe_put(input_file input_thefile input_cont)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4266,10 +4266,10 @@ Conversions associate a portable resource representation with its platform handl
 
   convert the file from os specific type to apr type. On Unix, it is only possible to put a file descriptor into an apr file type.
 
-  **Call shape:**
+  **Call shape [`apr_os_pipe_put_ex`](../../docs/core_catalog/bindings/os.lm2#L814):**
 
   ```lm2
-  os\apr\os_pipe_put_ex(file := input_file; thefile := input_thefile; register_cleanup := input_register_cleanup; cont := input_cont)
+  os\apr\os_pipe_put_ex(input_file input_thefile input_register_cleanup input_cont)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4282,10 +4282,10 @@ Conversions associate a portable resource representation with its platform handl
 
   convert the shm from apr type to os specific type.
 
-  **Call shape:**
+  **Call shape [`apr_os_shm_get`](../../docs/core_catalog/bindings/os.lm2#L318):**
 
   ```lm2
-  os\apr\os_shm_get(osshm := input_osshm; shm := input_shm)
+  os\apr\os_shm_get(input_osshm input_shm)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4298,10 +4298,10 @@ Conversions associate a portable resource representation with its platform handl
 
   convert the shared memory from os specific type to apr type. On fork()ed architectures, this is typically nothing more than the memory block mapped. On non-fork architectures, this is typically some internal handle to pass the mapping from process to process.
 
-  **Call shape:**
+  **Call shape [`apr_os_shm_put`](../../docs/core_catalog/bindings/os.lm2#L935):**
 
   ```lm2
-  os\apr\os_shm_put(shm := input_shm; osshm := input_osshm; cont := input_cont)
+  os\apr\os_shm_put(input_shm input_osshm input_cont)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4314,10 +4314,10 @@ Conversions associate a portable resource representation with its platform handl
 
   Convert the socket from an apr type to an OS specific socket
 
-  **Call shape:**
+  **Call shape [`apr_os_sock_get`](../../docs/core_catalog/bindings/os.lm2#L331):**
 
   ```lm2
-  os\apr\os_sock_get(thesock := input_thesock; sock := input_sock)
+  os\apr\os_sock_get(input_thesock input_sock)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4330,10 +4330,10 @@ Conversions associate a portable resource representation with its platform handl
 
   Create a socket from an existing descriptor and local and remote socket addresses. If you only know the descriptor/handle or if it isn't really a true socket, use apr_os_sock_put() instead.
 
-  **Call shape:**
+  **Call shape [`apr_os_sock_make`](../../docs/core_catalog/bindings/os.lm2#L966):**
 
   ```lm2
-  os\apr\os_sock_make(apr_sock := input_apr_sock; os_sock_info := input_os_sock_info; cont := input_cont)
+  os\apr\os_sock_make(input_apr_sock input_os_sock_info input_cont)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4346,10 +4346,10 @@ Conversions associate a portable resource representation with its platform handl
 
   Convert a socket from the os specific type to the APR type. If sock points to NULL, a socket will be created from the pool provided. If **sock does not point to NULL, the structure pointed to by sock will be reused and updated with the given socket. If it is a true socket, it is best to call apr_os_sock_make() and provide APR with more information about the socket.
 
-  **Call shape:**
+  **Call shape [`apr_os_sock_put`](../../docs/core_catalog/bindings/os.lm2#L984):**
 
   ```lm2
-  os\apr\os_sock_put(sock := input_sock; thesock := input_thesock; cont := input_cont)
+  os\apr\os_sock_put(input_sock input_thesock input_cont)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4362,7 +4362,7 @@ Conversions associate a portable resource representation with its platform handl
 
   Get the thread ID
 
-  **Call shape:**
+  **Call shape [`apr_os_thread_current`](../../docs/core_catalog/bindings/os.lm2#L1083):**
 
   ```lm2
   os\apr\os_thread_current()
@@ -4380,10 +4380,10 @@ Conversions associate a portable resource representation with its platform handl
 
   **Result:** non-zero if the two threads are equal, zero otherwise
 
-  **Call shape:**
+  **Call shape [`apr_os_thread_equal`](../../docs/core_catalog/bindings/os.lm2#L41):**
 
   ```lm2
-  os\apr\os_thread_equal(tid1 := input_tid1; tid2 := input_tid2)
+  os\apr\os_thread_equal(input_tid1 input_tid2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4396,10 +4396,10 @@ Conversions associate a portable resource representation with its platform handl
 
   convert the thread to os specific type from apr type.
 
-  **Call shape:**
+  **Call shape [`apr_os_thread_get`](../../docs/core_catalog/bindings/os.lm2#L882):**
 
   ```lm2
-  os\apr\os_thread_get(thethd := input_thethd; thd := input_thd)
+  os\apr\os_thread_get(input_thethd input_thd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4412,10 +4412,10 @@ Conversions associate a portable resource representation with its platform handl
 
   convert the thread from os specific type to apr type.
 
-  **Call shape:**
+  **Call shape [`apr_os_thread_put`](../../docs/core_catalog/bindings/os.lm2#L999):**
 
   ```lm2
-  os\apr\os_thread_put(thd := input_thd; thethd := input_thethd; cont := input_cont)
+  os\apr\os_thread_put(input_thd input_thethd input_cont)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4428,10 +4428,10 @@ Conversions associate a portable resource representation with its platform handl
 
   convert the thread private memory key to os specific type from an apr type.
 
-  **Call shape:**
+  **Call shape [`apr_os_threadkey_get`](../../docs/core_catalog/bindings/os.lm2#L344):**
 
   ```lm2
-  os\apr\os_threadkey_get(thekey := input_thekey; key := input_key)
+  os\apr\os_threadkey_get(input_thekey input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4444,10 +4444,10 @@ Conversions associate a portable resource representation with its platform handl
 
   convert the thread private memory key from os specific type to apr type.
 
-  **Call shape:**
+  **Call shape [`apr_os_threadkey_put`](../../docs/core_catalog/bindings/os.lm2#L1014):**
 
   ```lm2
-  os\apr\os_threadkey_put(key := input_key; thekey := input_thekey; cont := input_cont)
+  os\apr\os_threadkey_put(input_key input_thekey input_cont)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4460,10 +4460,10 @@ Conversions associate a portable resource representation with its platform handl
 
   Private: apr-util's apr_uuid module when supported by the platform
 
-  **Call shape:**
+  **Call shape [`apr_os_uuid_get`](../../docs/core_catalog/bindings/os.lm2#L107):**
 
   ```lm2
-  os\apr\os_uuid_get(uuid_data := input_uuid_data)
+  os\apr\os_uuid_get(input_uuid_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4489,10 +4489,10 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   Add an element into the skip list using the existing comparison function allowing for duplicates. If no comparison function has been set for the skip list, the element will not be inserted and NULL will be returned.
 
-  **Call shape:**
+  **Call shape [`apr_skiplist_add`](../../docs/core_catalog/bindings/os.lm2#L428):**
 
   ```lm2
-  os\apr\skiplist_add(sl := input_sl; data := input_data)
+  os\apr\skiplist_add(input_sl input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4505,10 +4505,10 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   Add an element into the skip list using the specified comparison function allowing for duplicates.
 
-  **Call shape:**
+  **Call shape [`apr_skiplist_add_compare`](../../docs/core_catalog/bindings/os.lm2#L465):**
 
   ```lm2
-  os\apr\skiplist_add_compare(sl := input_sl; data := input_data; comp := input_comp)
+  os\apr\skiplist_add_compare(input_sl input_data input_comp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4521,10 +4521,10 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   Set the indexing functions to the specified comparison functions and rebuild the index. If an index already exists, it will not be replaced and the comparison functions will not be changed.
 
-  **Call shape:**
+  **Call shape [`apr_skiplist_add_index`](../../docs/core_catalog/bindings/os.lm2#L359):**
 
   ```lm2
-  os\apr\skiplist_add_index(sl := input_sl; XXX1 := input_XXX1; XXX2 := input_XXX2)
+  os\apr\skiplist_add_index(input_sl input_XXX1 input_XXX2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4537,10 +4537,10 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   Allocate memory using the same mechanism as the skip list. If a pool was provided to apr_skiplist_init(), memory will be allocated from the pool or from a free list maintained with the skip list. Otherwise, memory will be allocated using the C standard library heap functions.
 
-  **Call shape:**
+  **Call shape [`apr_skiplist_alloc`](../../docs/core_catalog/bindings/os.lm2#L652):**
 
   ```lm2
-  os\apr\skiplist_alloc(sl := input_sl; size := input_size)
+  os\apr\skiplist_alloc(input_sl input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4553,10 +4553,10 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   Return the element of the skip list node
 
-  **Call shape:**
+  **Call shape [`apr_skiplist_element`](../../docs/core_catalog/bindings/os.lm2#L1197):**
 
   ```lm2
-  os\apr\skiplist_element(iter := input_iter)
+  os\apr\skiplist_element(input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4569,10 +4569,10 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   Return the next matching element in the skip list using the current comparison function.
 
-  **Call shape:**
+  **Call shape [`apr_skiplist_find`](../../docs/core_catalog/bindings/os.lm2#L559):**
 
   ```lm2
-  os\apr\skiplist_find(sl := input_sl; data := input_data; iter := input_iter)
+  os\apr\skiplist_find(input_sl input_data input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4585,10 +4585,10 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   Return the next matching element in the skip list using the specified comparison function.
 
-  **Call shape:**
+  **Call shape [`apr_skiplist_find_compare`](../../docs/core_catalog/bindings/os.lm2#L600):**
 
   ```lm2
-  os\apr\skiplist_find_compare(sl := input_sl; data := input_data; iter := input_iter; func := input_func)
+  os\apr\skiplist_find_compare(input_sl input_data input_iter input_func)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4601,10 +4601,10 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   Free memory using the same mechanism as the skip list. If a pool was provided to apr_skiplist_init(), memory will be added to a free list maintained with the skip list and be available to operations on the skip list or to other calls to apr_skiplist_alloc(). Otherwise, memory will be freed using the C standard library heap functions.
 
-  **Call shape:**
+  **Call shape [`apr_skiplist_free`](../../docs/core_catalog/bindings/os.lm2#L450):**
 
   ```lm2
-  os\apr\skiplist_free(sl := input_sl; mem := input_mem)
+  os\apr\skiplist_free(input_sl input_mem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4617,10 +4617,10 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   Return the list maintained by the skip list abstraction.
 
-  **Call shape:**
+  **Call shape [`apr_skiplist_getlist`](../../docs/core_catalog/bindings/os.lm2#L1186):**
 
   ```lm2
-  os\apr\skiplist_getlist(sl := input_sl)
+  os\apr\skiplist_getlist(input_sl)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4633,10 +4633,10 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   Return the height of the list (number of skip paths), in O(1).
 
-  **Call shape:**
+  **Call shape [`apr_skiplist_height`](../../docs/core_catalog/bindings/os.lm2#L67):**
 
   ```lm2
-  os\apr\skiplist_height(sl := input_sl)
+  os\apr\skiplist_height(input_sl)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4649,10 +4649,10 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   Insert an element into the skip list using the existing comparison function if it does not already exist. If no comparison function has been set for the skip list, the element will not be inserted and NULL will be returned.
 
-  **Call shape:**
+  **Call shape [`apr_skiplist_insert`](../../docs/core_catalog/bindings/os.lm2#L436):**
 
   ```lm2
-  os\apr\skiplist_insert(sl := input_sl; data := input_data)
+  os\apr\skiplist_insert(input_sl input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4665,10 +4665,10 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   Insert an element into the skip list using the specified comparison function if it does not already exist.
 
-  **Call shape:**
+  **Call shape [`apr_skiplist_insert_compare`](../../docs/core_catalog/bindings/os.lm2#L473):**
 
   ```lm2
-  os\apr\skiplist_insert_compare(sl := input_sl; data := input_data; comp := input_comp)
+  os\apr\skiplist_insert_compare(input_sl input_data input_comp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4681,10 +4681,10 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   Return the last matching element in the skip list using the current comparison function.
 
-  **Call shape:**
+  **Call shape [`apr_skiplist_last`](../../docs/core_catalog/bindings/os.lm2#L567):**
 
   ```lm2
-  os\apr\skiplist_last(sl := input_sl; data := input_data; iter := input_iter)
+  os\apr\skiplist_last(input_sl input_data input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4697,10 +4697,10 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   Return the last matching element in the skip list using the specified comparison function.
 
-  **Call shape:**
+  **Call shape [`apr_skiplist_last_compare`](../../docs/core_catalog/bindings/os.lm2#L584):**
 
   ```lm2
-  os\apr\skiplist_last_compare(sl := input_sl; data := input_data; iter := input_iter; comp := input_comp)
+  os\apr\skiplist_last_compare(input_sl input_data input_iter input_comp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4713,10 +4713,10 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   Merge two skip lists. XXX SEMANTICS
 
-  **Call shape:**
+  **Call shape [`apr_skiplist_merge`](../../docs/core_catalog/bindings/os.lm2#L1165):**
 
   ```lm2
-  os\apr\skiplist_merge(sl1 := input_sl1; sl2 := input_sl2)
+  os\apr\skiplist_merge(input_sl1 input_sl2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4729,10 +4729,10 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   Return the next element in the skip list. If iter points to a NULL value on entry, NULL will be returned.
 
-  **Call shape:**
+  **Call shape [`apr_skiplist_next`](../../docs/core_catalog/bindings/os.lm2#L629):**
 
   ```lm2
-  os\apr\skiplist_next(sl := input_sl; iter := input_iter)
+  os\apr\skiplist_next(input_sl input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4745,10 +4745,10 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   Return the first element in the skip list, leaving the element in the skip list. NULL will be returned if there are no elements
 
-  **Call shape:**
+  **Call shape [`apr_skiplist_peek`](../../docs/core_catalog/bindings/os.lm2#L1176):**
 
   ```lm2
-  os\apr\skiplist_peek(sl := input_sl)
+  os\apr\skiplist_peek(input_sl)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4761,10 +4761,10 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   Return the first element in the skip list, removing the element from the skip list. NULL will be returned if there are no elements
 
-  **Call shape:**
+  **Call shape [`apr_skiplist_pop`](../../docs/core_catalog/bindings/os.lm2#L382):**
 
   ```lm2
-  os\apr\skiplist_pop(sl := input_sl; myfree := input_myfree)
+  os\apr\skiplist_pop(input_sl input_myfree)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4777,10 +4777,10 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   Return the predefined maximum height of the skip list.
 
-  **Call shape:**
+  **Call shape [`apr_skiplist_preheight`](../../docs/core_catalog/bindings/os.lm2#L73):**
 
   ```lm2
-  os\apr\skiplist_preheight(sl := input_sl)
+  os\apr\skiplist_preheight(input_sl)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4793,10 +4793,10 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   Return the previous element in the skip list. If iter points to a NULL value on entry, NULL will be returned.
 
-  **Call shape:**
+  **Call shape [`apr_skiplist_previous`](../../docs/core_catalog/bindings/os.lm2#L637):**
 
   ```lm2
-  os\apr\skiplist_previous(sl := input_sl; iter := input_iter)
+  os\apr\skiplist_previous(input_sl input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4809,10 +4809,10 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   Remove an element from the skip list using the existing comparison function for locating the element. In the case of duplicates, the 1st entry will be removed. If the element is not found, 0 will be returned. Otherwise, the heightXXX will be returned. If no comparison function has been set for the skip list, the element will not be removed and 0 will be returned.
 
-  **Call shape:**
+  **Call shape [`apr_skiplist_remove`](../../docs/core_catalog/bindings/os.lm2#L491):**
 
   ```lm2
-  os\apr\skiplist_remove(sl := input_sl; data := input_data; myfree := input_myfree)
+  os\apr\skiplist_remove(input_sl input_data input_myfree)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4825,10 +4825,10 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   Remove all elements from the skip list.
 
-  **Call shape:**
+  **Call shape [`apr_skiplist_remove_all`](../../docs/core_catalog/bindings/os.lm2#L400):**
 
   ```lm2
-  os\apr\skiplist_remove_all(sl := input_sl; myfree := input_myfree)
+  os\apr\skiplist_remove_all(input_sl input_myfree)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4841,10 +4841,10 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   Remove an element from the skip list using the specified comparison function for locating the element. In the case of duplicates, the 1st entry will be removed. If the element is not found, 0 will be returned. Otherwise, the heightXXX will be returned.
 
-  **Call shape:**
+  **Call shape [`apr_skiplist_remove_compare`](../../docs/core_catalog/bindings/os.lm2#L526):**
 
   ```lm2
-  os\apr\skiplist_remove_compare(sl := input_sl; data := input_data; myfree := input_myfree; comp := input_comp)
+  os\apr\skiplist_remove_compare(input_sl input_data input_myfree input_comp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4857,10 +4857,10 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   Remove a node from the skip list.
 
-  **Call shape:**
+  **Call shape [`apr_skiplist_remove_node`](../../docs/core_catalog/bindings/os.lm2#L615):**
 
   ```lm2
-  os\apr\skiplist_remove_node(sl := input_sl; iter := input_iter; myfree := input_myfree)
+  os\apr\skiplist_remove_node(input_sl input_iter input_myfree)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4873,10 +4873,10 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   Add an element into the skip list using the existing comparison function removing the existing duplicates. If no comparison function has been set for the skip list, the element will not be inserted, none will be replaced, and NULL will be returned.
 
-  **Call shape:**
+  **Call shape [`apr_skiplist_replace`](../../docs/core_catalog/bindings/os.lm2#L507):**
 
   ```lm2
-  os\apr\skiplist_replace(sl := input_sl; data := input_data; myfree := input_myfree)
+  os\apr\skiplist_replace(input_sl input_data input_myfree)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4889,10 +4889,10 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   Add an element into the skip list using the specified comparison function removing the existing duplicates. If no comparison function has been set for the skip list, the element will not be inserted, none will be replaced, and NULL will be returned.
 
-  **Call shape:**
+  **Call shape [`apr_skiplist_replace_compare`](../../docs/core_catalog/bindings/os.lm2#L544):**
 
   ```lm2
-  os\apr\skiplist_replace_compare(sl := input_sl; data := input_data; myfree := input_myfree; comp := input_comp)
+  os\apr\skiplist_replace_compare(input_sl input_data input_myfree input_comp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4905,10 +4905,10 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   Return the size of the list (number of elements), in O(1).
 
-  **Call shape:**
+  **Call shape [`apr_skiplist_size`](../../docs/core_catalog/bindings/os.lm2#L83):**
 
   ```lm2
-  os\apr\skiplist_size(sl := input_sl)
+  os\apr\skiplist_size(input_sl)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4929,10 +4929,10 @@ Supporting functions compare and convert textual values.
 
 - [`os\char_first_occurence`](../../docs/core_catalog/bindings/os.lm2#L1865)
 
-  **Call shape:**
+  **Call shape [`gb_char_first_occurence`](../../docs/core_catalog/bindings/os.lm2#L1865):**
 
   ```lm2
-  os\gb\char_first_occurence(str := input_str; c := input_c)
+  os\gb\char_first_occurence(input_str input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4943,10 +4943,10 @@ Supporting functions compare and convert textual values.
 
 - [`os\char_is_alpha`](../../docs/core_catalog/bindings/os.lm2#L1761)
 
-  **Call shape:**
+  **Call shape [`gb_char_is_alpha`](../../docs/core_catalog/bindings/os.lm2#L1761):**
 
   ```lm2
-  os\gb\char_is_alpha(c := input_c)
+  os\gb\char_is_alpha(input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4957,10 +4957,10 @@ Supporting functions compare and convert textual values.
 
 - [`os\char_is_alphanumeric`](../../docs/core_catalog/bindings/os.lm2#L1766)
 
-  **Call shape:**
+  **Call shape [`gb_char_is_alphanumeric`](../../docs/core_catalog/bindings/os.lm2#L1766):**
 
   ```lm2
-  os\gb\char_is_alphanumeric(c := input_c)
+  os\gb\char_is_alphanumeric(input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4971,10 +4971,10 @@ Supporting functions compare and convert textual values.
 
 - [`os\char_is_digit`](../../docs/core_catalog/bindings/os.lm2#L1771)
 
-  **Call shape:**
+  **Call shape [`gb_char_is_digit`](../../docs/core_catalog/bindings/os.lm2#L1771):**
 
   ```lm2
-  os\gb\char_is_digit(c := input_c)
+  os\gb\char_is_digit(input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4985,10 +4985,10 @@ Supporting functions compare and convert textual values.
 
 - [`os\char_is_hex_digit`](../../docs/core_catalog/bindings/os.lm2#L1776)
 
-  **Call shape:**
+  **Call shape [`gb_char_is_hex_digit`](../../docs/core_catalog/bindings/os.lm2#L1776):**
 
   ```lm2
-  os\gb\char_is_hex_digit(c := input_c)
+  os\gb\char_is_hex_digit(input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4999,10 +4999,10 @@ Supporting functions compare and convert textual values.
 
 - [`os\char_is_space`](../../docs/core_catalog/bindings/os.lm2#L1781)
 
-  **Call shape:**
+  **Call shape [`gb_char_is_space`](../../docs/core_catalog/bindings/os.lm2#L1781):**
 
   ```lm2
-  os\gb\char_is_space(c := input_c)
+  os\gb\char_is_space(input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5013,10 +5013,10 @@ Supporting functions compare and convert textual values.
 
 - [`os\char_last_occurence`](../../docs/core_catalog/bindings/os.lm2#L1871)
 
-  **Call shape:**
+  **Call shape [`gb_char_last_occurence`](../../docs/core_catalog/bindings/os.lm2#L1871):**
 
   ```lm2
-  os\gb\char_last_occurence(str := input_str; c := input_c)
+  os\gb\char_last_occurence(input_str input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5029,10 +5029,10 @@ Supporting functions compare and convert textual values.
 
   /////////////////////////////////////////////////////////////
 
-  **Call shape:**
+  **Call shape [`gb_char_to_lower`](../../docs/core_catalog/bindings/os.lm2#L1747):**
 
   ```lm2
-  os\gb\char_to_lower(c := input_c)
+  os\gb\char_to_lower(input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5043,10 +5043,10 @@ Supporting functions compare and convert textual values.
 
 - [`os\char_to_upper`](../../docs/core_catalog/bindings/os.lm2#L1752)
 
-  **Call shape:**
+  **Call shape [`gb_char_to_upper`](../../docs/core_catalog/bindings/os.lm2#L1752):**
 
   ```lm2
-  os\gb\char_to_upper(c := input_c)
+  os\gb\char_to_upper(input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5057,10 +5057,10 @@ Supporting functions compare and convert textual values.
 
 - [`os\digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L1790)
 
-  **Call shape:**
+  **Call shape [`gb_digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L1790):**
 
   ```lm2
-  os\gb\digit_to_int(c := input_c)
+  os\gb\digit_to_int(input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5071,10 +5071,10 @@ Supporting functions compare and convert textual values.
 
 - [`os\hex_digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L1795)
 
-  **Call shape:**
+  **Call shape [`gb_hex_digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L1795):**
 
   ```lm2
-  os\gb\hex_digit_to_int(c := input_c)
+  os\gb\hex_digit_to_int(input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5085,10 +5085,10 @@ Supporting functions compare and convert textual values.
 
 - [`os\i64_to_str`](../../docs/core_catalog/bindings/os.lm2#L1853)
 
-  **Call shape:**
+  **Call shape [`gb_i64_to_str`](../../docs/core_catalog/bindings/os.lm2#L1853):**
 
   ```lm2
-  os\gb\i64_to_str(value := input_value; string := input_string; base := input_base)
+  os\gb\i64_to_str(input_value input_string input_base)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5099,10 +5099,10 @@ Supporting functions compare and convert textual values.
 
 - [`os\u64_to_str`](../../docs/core_catalog/bindings/os.lm2#L1921)
 
-  **Call shape:**
+  **Call shape [`gb_u64_to_str`](../../docs/core_catalog/bindings/os.lm2#L1921):**
 
   ```lm2
-  os\gb\u64_to_str(value := input_value; string := input_string; base := input_base)
+  os\gb\u64_to_str(input_value input_string input_base)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5113,10 +5113,10 @@ Supporting functions compare and convert textual values.
 
 - [`os\ucs2_to_utf8`](../../docs/core_catalog/bindings/os.lm2#L2228)
 
-  **Call shape:**
+  **Call shape [`gb_ucs2_to_utf8`](../../docs/core_catalog/bindings/os.lm2#L2228):**
 
   ```lm2
-  os\gb\ucs2_to_utf8(buffer := input_buffer; len := input_len; str := input_str)
+  os\gb\ucs2_to_utf8(input_buffer input_len input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5127,10 +5127,10 @@ Supporting functions compare and convert textual values.
 
 - [`os\ucs2_to_utf8_buf`](../../docs/core_catalog/bindings/os.lm2#L1669)
 
-  **Call shape:**
+  **Call shape [`gb_ucs2_to_utf8_buf`](../../docs/core_catalog/bindings/os.lm2#L1669):**
 
   ```lm2
-  os\gb\ucs2_to_utf8_buf(str := input_str)
+  os\gb\ucs2_to_utf8_buf(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5143,10 +5143,10 @@ Supporting functions compare and convert textual values.
 
   A couple of prototypes for functions in case some platform doesn't have it
 
-  **Call shape:**
+  **Call shape [`strcasecmp`](../../docs/core_catalog/bindings/os.lm2#L96):**
 
   ```lm2
-  os\apr\strcasecmp(a := input_a; b := input_b)
+  os\apr\strcasecmp(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5157,10 +5157,10 @@ Supporting functions compare and convert textual values.
 
 - [`os\strncasecmp`](../../docs/core_catalog/bindings/os.lm2#L151)
 
-  **Call shape:**
+  **Call shape [`strncasecmp`](../../docs/core_catalog/bindings/os.lm2#L151):**
 
   ```lm2
-  os\apr\strncasecmp(a := input_a; b := input_b; n := input_n)
+  os\apr\strncasecmp(input_a input_b input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5182,7 +5182,7 @@ Examples:
         char: c
         return: char
         run:
-            return: os\char_to_lower(c := c)
+            return: os\char_to_lower(c)
 ```
 
 Native inputs of this example:
@@ -5215,10 +5215,10 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   Allocation Types: alloc, free, free_all, resize
 
-  **Call shape:**
+  **Call shape [`gb_scratch_allocator`](../../docs/core_catalog/bindings/os.lm2#L2364):**
 
   ```lm2
-  os\gb\scratch_allocator(s := input_s)
+  os\gb\scratch_allocator(input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5229,10 +5229,10 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
 - [`os\scratch_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L1943)
 
-  **Call shape:**
+  **Call shape [`gb_scratch_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L1943):**
 
   ```lm2
-  os\gb\scratch_allocator_proc(allocator_data := input_allocator_data; type := input_type; size := input_size; alignment := input_alignment; old_memory := input_old_memory; old_size := input_old_size; flags := input_flags)
+  os\gb\scratch_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5243,10 +5243,10 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
 - [`os\scratch_memory_is_in_use`](../../docs/core_catalog/bindings/os.lm2#L2189)
 
-  **Call shape:**
+  **Call shape [`gb_scratch_memory_is_in_use`](../../docs/core_catalog/bindings/os.lm2#L2189):**
 
   ```lm2
-  os\gb\scratch_memory_is_in_use(s := input_s; ptr := input_ptr)
+  os\gb\scratch_memory_is_in_use(input_s input_ptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5257,10 +5257,10 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
 - [`os\temp_arena_memory_begin`](../../docs/core_catalog/bindings/os.lm2#L2305)
 
-  **Call shape:**
+  **Call shape [`gb_temp_arena_memory_begin`](../../docs/core_catalog/bindings/os.lm2#L2305):**
 
   ```lm2
-  os\gb\temp_arena_memory_begin(arena := input_arena)
+  os\gb\temp_arena_memory_begin(input_arena)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5271,10 +5271,10 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
 - [`os\temp_arena_memory_end`](../../docs/core_catalog/bindings/os.lm2#L1580)
 
-  **Call shape:**
+  **Call shape [`gb_temp_arena_memory_end`](../../docs/core_catalog/bindings/os.lm2#L1580):**
 
   ```lm2
-  os\gb\temp_arena_memory_end(tmp_mem := input_tmp_mem)
+  os\gb\temp_arena_memory_end(input_tmp_mem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5285,10 +5285,10 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
 - [`os\vm_alloc`](../../docs/core_catalog/bindings/os.lm2#L1955)
 
-  **Call shape:**
+  **Call shape [`gb_vm_alloc`](../../docs/core_catalog/bindings/os.lm2#L1955):**
 
   ```lm2
-  os\gb\vm_alloc(addr := input_addr; size := input_size)
+  os\gb\vm_alloc(input_addr input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5299,10 +5299,10 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
 - [`os\vm_free`](../../docs/core_catalog/bindings/os.lm2#L1600)
 
-  **Call shape:**
+  **Call shape [`gb_vm_free`](../../docs/core_catalog/bindings/os.lm2#L1600):**
 
   ```lm2
-  os\gb\vm_free(vm := input_vm)
+  os\gb\vm_free(input_vm)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5322,10 +5322,10 @@ Queries return properties of the current platform, devices and available instruc
 
 - [`os\video_mode`](../../docs/core_catalog/bindings/os.lm2#L1619)
 
-  **Call shape:**
+  **Call shape [`gb_video_mode`](../../docs/core_catalog/bindings/os.lm2#L1619):**
 
   ```lm2
-  os\gb\video_mode(width := input_width; height := input_height; bits_per_pixel := input_bits_per_pixel)
+  os\gb\video_mode(input_width input_height input_bits_per_pixel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5336,10 +5336,10 @@ Queries return properties of the current platform, devices and available instruc
 
 - [`os\video_mode_is_valid`](../../docs/core_catalog/bindings/os.lm2#L1590)
 
-  **Call shape:**
+  **Call shape [`gb_video_mode_is_valid`](../../docs/core_catalog/bindings/os.lm2#L1590):**
 
   ```lm2
-  os\gb\video_mode_is_valid(mode := input_mode)
+  os\gb\video_mode_is_valid(input_mode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

@@ -10,7 +10,7 @@ Group: `document\xml`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L96313) | XML parsing, creation and editing, XPath queries and document validation. |
+| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L96317) | XML parsing, creation and editing, XPath queries and document validation. |
 
 <a id="purpose-write"></a>
 ## Streaming output and serialization
@@ -24,14 +24,14 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 | `writer`, `doc`, `ctxt`, `node` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `format`, `name`, `content`, `varargs`, `argptr`, `prefix`, `namespaceURI`, `len` | Element/attribute name/namespace, text and length; format receives formatting values. Indent/quotechar/standalone controls XML serialization. |
 
-- [`document\xml\xmlFreeTextWriter`](../../docs/core_catalog/bindings/document.lm2#L109030)
+- [`document\xml\xmlFreeTextWriter`](../../docs/core_catalog/bindings/document.lm2#L109034)
 
   Deallocate all the resources associated to the writer
 
-  **Call shape:**
+  **Call shape [`xmlFreeTextWriter`](../../docs/core_catalog/bindings/document.lm2#L109034):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeTextWriter(writer := input_writer)
+  document\xml\libxml2\xmlFreeTextWriter(input_writer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -40,16 +40,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6f964c6f06adf350).
 
-- [`document\xml\xmlNewTextWriter`](../../docs/core_catalog/bindings/document.lm2#L107756)
+- [`document\xml\xmlNewTextWriter`](../../docs/core_catalog/bindings/document.lm2#L107760)
 
   Constructors & Destructor
 
   **Result:** the new xmlTextWriter or NULL in case of error
 
-  **Call shape:**
+  **Call shape [`xmlNewTextWriter`](../../docs/core_catalog/bindings/document.lm2#L107760):**
 
   ```lm2
-  document\xml\libxml2\xmlNewTextWriter(out := input_out)
+  document\xml\libxml2\xmlNewTextWriter(input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -58,16 +58,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a366f744942abbe8).
 
-- [`document\xml\xmlNewTextWriterDoc`](../../docs/core_catalog/bindings/document.lm2#L106213)
+- [`document\xml\xmlNewTextWriterDoc`](../../docs/core_catalog/bindings/document.lm2#L106217)
 
   Create a new xmlTextWriter structure with `doc` as output
 
   **Result:** the new xmlTextWriter or NULL in case of error
 
-  **Call shape:**
+  **Call shape [`xmlNewTextWriterDoc`](../../docs/core_catalog/bindings/document.lm2#L106217):**
 
   ```lm2
-  document\xml\libxml2\xmlNewTextWriterDoc(doc := input_doc; compression := input_compression)
+  document\xml\libxml2\xmlNewTextWriterDoc(input_doc input_compression)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -76,16 +76,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_322d9762552e0acb).
 
-- [`document\xml\xmlNewTextWriterFilename`](../../docs/core_catalog/bindings/document.lm2#L98049)
+- [`document\xml\xmlNewTextWriterFilename`](../../docs/core_catalog/bindings/document.lm2#L98053)
 
   Create a new xmlTextWriter structure with `uri` as output
 
   **Result:** the new xmlTextWriter or NULL in case of error
 
-  **Call shape:**
+  **Call shape [`xmlNewTextWriterFilename`](../../docs/core_catalog/bindings/document.lm2#L98053):**
 
   ```lm2
-  document\xml\libxml2\xmlNewTextWriterFilename(uri := input_uri; compression := input_compression)
+  document\xml\libxml2\xmlNewTextWriterFilename(input_uri input_compression)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -94,12 +94,12 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f300d6ea54c56519).
 
-- [`document\xml\xmlNewTextWriterMemory`](../../docs/core_catalog/bindings/document.lm2#L100508)
+- [`document\xml\xmlNewTextWriterMemory`](../../docs/core_catalog/bindings/document.lm2#L100512)
 
-  **Call shape:**
+  **Call shape [`xmlNewTextWriterMemory`](../../docs/core_catalog/bindings/document.lm2#L100512):**
 
   ```lm2
-  document\xml\libxml2\xmlNewTextWriterMemory(buf := input_buf; compression := input_compression)
+  document\xml\libxml2\xmlNewTextWriterMemory(input_buf input_compression)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -108,12 +108,12 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f440a3c1dcc377db).
 
-- [`document\xml\xmlNewTextWriterPushParser`](../../docs/core_catalog/bindings/document.lm2#L103541)
+- [`document\xml\xmlNewTextWriterPushParser`](../../docs/core_catalog/bindings/document.lm2#L103545)
 
-  **Call shape:**
+  **Call shape [`xmlNewTextWriterPushParser`](../../docs/core_catalog/bindings/document.lm2#L103545):**
 
   ```lm2
-  document\xml\libxml2\xmlNewTextWriterPushParser(ctxt := input_ctxt; compression := input_compression)
+  document\xml\libxml2\xmlNewTextWriterPushParser(input_ctxt input_compression)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -122,16 +122,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9e86eef5c6dd226d).
 
-- [`document\xml\xmlNewTextWriterTree`](../../docs/core_catalog/bindings/document.lm2#L101668)
+- [`document\xml\xmlNewTextWriterTree`](../../docs/core_catalog/bindings/document.lm2#L101672)
 
   Create a new xmlTextWriter structure with `doc` as output starting at `node`
 
   **Result:** the new xmlTextWriter or NULL in case of error
 
-  **Call shape:**
+  **Call shape [`xmlNewTextWriterTree`](../../docs/core_catalog/bindings/document.lm2#L101672):**
 
   ```lm2
-  document\xml\libxml2\xmlNewTextWriterTree(doc := input_doc; node := input_node; compression := input_compression)
+  document\xml\libxml2\xmlNewTextWriterTree(input_doc input_node input_compression)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -140,16 +140,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_12b9cc3105653c08).
 
-- [`document\xml\xmlTextWriterClose`](../../docs/core_catalog/bindings/document.lm2#L108923)
+- [`document\xml\xmlTextWriterClose`](../../docs/core_catalog/bindings/document.lm2#L108927)
 
   Flushes and closes the output buffer.
 
   **Result:** an xmlParserErrors code.
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterClose`](../../docs/core_catalog/bindings/document.lm2#L108927):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterClose(writer := input_writer)
+  document\xml\libxml2\xmlTextWriterClose(input_writer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -158,16 +158,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bf1b107c2a55d00c).
 
-- [`document\xml\xmlTextWriterEndAttribute`](../../docs/core_catalog/bindings/document.lm2#L108930)
+- [`document\xml\xmlTextWriterEndAttribute`](../../docs/core_catalog/bindings/document.lm2#L108934)
 
   End the current xml element.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterEndAttribute`](../../docs/core_catalog/bindings/document.lm2#L108934):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterEndAttribute(writer := input_writer)
+  document\xml\libxml2\xmlTextWriterEndAttribute(input_writer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -176,16 +176,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a7b219363f4f15c0).
 
-- [`document\xml\xmlTextWriterEndCDATA`](../../docs/core_catalog/bindings/document.lm2#L108937)
+- [`document\xml\xmlTextWriterEndCDATA`](../../docs/core_catalog/bindings/document.lm2#L108941)
 
   End an xml CDATA section.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterEndCDATA`](../../docs/core_catalog/bindings/document.lm2#L108941):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterEndCDATA(writer := input_writer)
+  document\xml\libxml2\xmlTextWriterEndCDATA(input_writer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -194,16 +194,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_efff81943ea33e80).
 
-- [`document\xml\xmlTextWriterEndComment`](../../docs/core_catalog/bindings/document.lm2#L108944)
+- [`document\xml\xmlTextWriterEndComment`](../../docs/core_catalog/bindings/document.lm2#L108948)
 
   End the current xml comment.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterEndComment`](../../docs/core_catalog/bindings/document.lm2#L108948):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterEndComment(writer := input_writer)
+  document\xml\libxml2\xmlTextWriterEndComment(input_writer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -212,16 +212,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4d72d942b01a0c37).
 
-- [`document\xml\xmlTextWriterEndDocument`](../../docs/core_catalog/bindings/document.lm2#L108979)
+- [`document\xml\xmlTextWriterEndDocument`](../../docs/core_catalog/bindings/document.lm2#L108983)
 
   End an xml document. All open elements are closed, and the content is flushed to the output.
 
   **Result:** the bytes written or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterEndDocument`](../../docs/core_catalog/bindings/document.lm2#L108983):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterEndDocument(writer := input_writer)
+  document\xml\libxml2\xmlTextWriterEndDocument(input_writer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -230,16 +230,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c2aa374913e5915f).
 
-- [`document\xml\xmlTextWriterEndElement`](../../docs/core_catalog/bindings/document.lm2#L108986)
+- [`document\xml\xmlTextWriterEndElement`](../../docs/core_catalog/bindings/document.lm2#L108990)
 
   End the current xml element.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterEndElement`](../../docs/core_catalog/bindings/document.lm2#L108990):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterEndElement(writer := input_writer)
+  document\xml\libxml2\xmlTextWriterEndElement(input_writer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -248,16 +248,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_dbcd6bd04f5d285b).
 
-- [`document\xml\xmlTextWriterEndPI`](../../docs/core_catalog/bindings/document.lm2#L108993)
+- [`document\xml\xmlTextWriterEndPI`](../../docs/core_catalog/bindings/document.lm2#L108997)
 
   End the current xml PI.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterEndPI`](../../docs/core_catalog/bindings/document.lm2#L108997):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterEndPI(writer := input_writer)
+  document\xml\libxml2\xmlTextWriterEndPI(input_writer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -266,16 +266,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1c1cfc730847821d).
 
-- [`document\xml\xmlTextWriterFlush`](../../docs/core_catalog/bindings/document.lm2#L109000)
+- [`document\xml\xmlTextWriterFlush`](../../docs/core_catalog/bindings/document.lm2#L109004)
 
   misc
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterFlush`](../../docs/core_catalog/bindings/document.lm2#L109004):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterFlush(writer := input_writer)
+  document\xml\libxml2\xmlTextWriterFlush(input_writer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -284,16 +284,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4dd08a59b906a586).
 
-- [`document\xml\xmlTextWriterFullEndElement`](../../docs/core_catalog/bindings/document.lm2#L109007)
+- [`document\xml\xmlTextWriterFullEndElement`](../../docs/core_catalog/bindings/document.lm2#L109011)
 
   End the current xml element. Writes an end tag even if the element is empty
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterFullEndElement`](../../docs/core_catalog/bindings/document.lm2#L109011):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterFullEndElement(writer := input_writer)
+  document\xml\libxml2\xmlTextWriterFullEndElement(input_writer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -302,16 +302,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_cf5620fb7538f0fd).
 
-- [`document\xml\xmlTextWriterSetIndent`](../../docs/core_catalog/bindings/document.lm2#L105617)
+- [`document\xml\xmlTextWriterSetIndent`](../../docs/core_catalog/bindings/document.lm2#L105621)
 
   Indentation
 
   **Result:** -1 on error or 0 otherwise.
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterSetIndent`](../../docs/core_catalog/bindings/document.lm2#L105621):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterSetIndent(writer := input_writer; indent := input_indent)
+  document\xml\libxml2\xmlTextWriterSetIndent(input_writer input_indent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -320,16 +320,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_dba8415bb8a9a184).
 
-- [`document\xml\xmlTextWriterSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L105576)
+- [`document\xml\xmlTextWriterSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L105580)
 
   Set string indentation.
 
   **Result:** -1 on error or 0 otherwise.
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L105580):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterSetIndentString(writer := input_writer; str := input_str)
+  document\xml\libxml2\xmlTextWriterSetIndentString(input_writer input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -338,16 +338,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e7400c859c4f0b15).
 
-- [`document\xml\xmlTextWriterSetQuoteChar`](../../docs/core_catalog/bindings/document.lm2#L105603)
+- [`document\xml\xmlTextWriterSetQuoteChar`](../../docs/core_catalog/bindings/document.lm2#L105607)
 
   Set the character used for quoting attributes.
 
   **Result:** -1 on error or 0 otherwise.
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterSetQuoteChar`](../../docs/core_catalog/bindings/document.lm2#L105607):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterSetQuoteChar(writer := input_writer; quotechar := input_quotechar)
+  document\xml\libxml2\xmlTextWriterSetQuoteChar(input_writer input_quotechar)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -356,16 +356,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c76b122887941fe7).
 
-- [`document\xml\xmlTextWriterStartAttribute`](../../docs/core_catalog/bindings/document.lm2#L105539)
+- [`document\xml\xmlTextWriterStartAttribute`](../../docs/core_catalog/bindings/document.lm2#L105543)
 
   Attributes
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterStartAttribute`](../../docs/core_catalog/bindings/document.lm2#L105543):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterStartAttribute(writer := input_writer; name := input_name)
+  document\xml\libxml2\xmlTextWriterStartAttribute(input_writer input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -374,16 +374,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c4c1b9751481adc7).
 
-- [`document\xml\xmlTextWriterStartAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L105126)
+- [`document\xml\xmlTextWriterStartAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L105130)
 
   Start an xml attribute with namespace support.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterStartAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L105130):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterStartAttributeNS(writer := input_writer; prefix := input_prefix; name := input_name; namespaceURI := input_namespaceURI)
+  document\xml\libxml2\xmlTextWriterStartAttributeNS(input_writer input_prefix input_name input_namespaceURI)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -392,16 +392,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_51d6c54f1f9dc74c).
 
-- [`document\xml\xmlTextWriterStartCDATA`](../../docs/core_catalog/bindings/document.lm2#L109014)
+- [`document\xml\xmlTextWriterStartCDATA`](../../docs/core_catalog/bindings/document.lm2#L109018)
 
   CDATA
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterStartCDATA`](../../docs/core_catalog/bindings/document.lm2#L109018):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterStartCDATA(writer := input_writer)
+  document\xml\libxml2\xmlTextWriterStartCDATA(input_writer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -410,16 +410,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_445775d7c72902ae).
 
-- [`document\xml\xmlTextWriterStartComment`](../../docs/core_catalog/bindings/document.lm2#L109021)
+- [`document\xml\xmlTextWriterStartComment`](../../docs/core_catalog/bindings/document.lm2#L109025)
 
   Comments
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterStartComment`](../../docs/core_catalog/bindings/document.lm2#L109025):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterStartComment(writer := input_writer)
+  document\xml\libxml2\xmlTextWriterStartComment(input_writer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -428,16 +428,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_42df5c5263484510).
 
-- [`document\xml\xmlTextWriterStartDocument`](../../docs/core_catalog/bindings/document.lm2#L105488)
+- [`document\xml\xmlTextWriterStartDocument`](../../docs/core_catalog/bindings/document.lm2#L105492)
 
   Document
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterStartDocument`](../../docs/core_catalog/bindings/document.lm2#L105492):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterStartDocument(writer := input_writer; version := input_version; encoding := input_encoding; standalone := input_standalone)
+  document\xml\libxml2\xmlTextWriterStartDocument(input_writer input_version input_encoding input_standalone)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -446,16 +446,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6f1ad92701837bd4).
 
-- [`document\xml\xmlTextWriterStartElement`](../../docs/core_catalog/bindings/document.lm2#L105563)
+- [`document\xml\xmlTextWriterStartElement`](../../docs/core_catalog/bindings/document.lm2#L105567)
 
   Elements
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterStartElement`](../../docs/core_catalog/bindings/document.lm2#L105567):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterStartElement(writer := input_writer; name := input_name)
+  document\xml\libxml2\xmlTextWriterStartElement(input_writer input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -464,16 +464,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d70c0ea22e04b775).
 
-- [`document\xml\xmlTextWriterStartElementNS`](../../docs/core_catalog/bindings/document.lm2#L105136)
+- [`document\xml\xmlTextWriterStartElementNS`](../../docs/core_catalog/bindings/document.lm2#L105140)
 
   Start an xml element with namespace support.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterStartElementNS`](../../docs/core_catalog/bindings/document.lm2#L105140):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterStartElementNS(writer := input_writer; prefix := input_prefix; name := input_name; namespaceURI := input_namespaceURI)
+  document\xml\libxml2\xmlTextWriterStartElementNS(input_writer input_prefix input_name input_namespaceURI)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -482,16 +482,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8ec99a7302cd4bec).
 
-- [`document\xml\xmlTextWriterStartPI`](../../docs/core_catalog/bindings/document.lm2#L105589)
+- [`document\xml\xmlTextWriterStartPI`](../../docs/core_catalog/bindings/document.lm2#L105593)
 
   PI's
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterStartPI`](../../docs/core_catalog/bindings/document.lm2#L105593):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterStartPI(writer := input_writer; target := input_target)
+  document\xml\libxml2\xmlTextWriterStartPI(input_writer input_target)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -500,16 +500,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_70f43218b35103d1).
 
-- [`document\xml\xmlTextWriterWriteAttribute`](../../docs/core_catalog/bindings/document.lm2#L105219)
+- [`document\xml\xmlTextWriterWriteAttribute`](../../docs/core_catalog/bindings/document.lm2#L105223)
 
   Write an xml attribute.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterWriteAttribute`](../../docs/core_catalog/bindings/document.lm2#L105223):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteAttribute(writer := input_writer; name := input_name; content := input_content)
+  document\xml\libxml2\xmlTextWriterWriteAttribute(input_writer input_name input_content)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -518,16 +518,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_12394be7de5ff0c8).
 
-- [`document\xml\xmlTextWriterWriteAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L105192)
+- [`document\xml\xmlTextWriterWriteAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L105196)
 
   Write an xml attribute.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterWriteAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L105196):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteAttributeNS(writer := input_writer; prefix := input_prefix; name := input_name; namespaceURI := input_namespaceURI; content := input_content)
+  document\xml\libxml2\xmlTextWriterWriteAttributeNS(input_writer input_prefix input_name input_namespaceURI input_content)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -536,7 +536,7 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bd79abee99e49b98).
 
-- [`document\xml\xmlTextWriterWriteBase64`](../../docs/core_catalog/bindings/document.lm2#L105395)
+- [`document\xml\xmlTextWriterWriteBase64`](../../docs/core_catalog/bindings/document.lm2#L105399)
 
   Write an base64 encoded xml text.
 
@@ -547,10 +547,10 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   should know better the actual data and if it's reaching the end
   of the buffer or not.
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterWriteBase64`](../../docs/core_catalog/bindings/document.lm2#L105399):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteBase64(writer := input_writer; data := input_data; start := input_start; len := input_len)
+  document\xml\libxml2\xmlTextWriterWriteBase64(input_writer input_data input_start input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -559,16 +559,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0409ee84414de91d).
 
-- [`document\xml\xmlTextWriterWriteBinHex`](../../docs/core_catalog/bindings/document.lm2#L105405)
+- [`document\xml\xmlTextWriterWriteBinHex`](../../docs/core_catalog/bindings/document.lm2#L105409)
 
   Write a BinHex encoded xml text.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterWriteBinHex`](../../docs/core_catalog/bindings/document.lm2#L105409):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteBinHex(writer := input_writer; data := input_data; start := input_start; len := input_len)
+  document\xml\libxml2\xmlTextWriterWriteBinHex(input_writer input_data input_start input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -577,16 +577,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_60469bf6ec859a17).
 
-- [`document\xml\xmlTextWriterWriteCDATA`](../../docs/core_catalog/bindings/document.lm2#L105502)
+- [`document\xml\xmlTextWriterWriteCDATA`](../../docs/core_catalog/bindings/document.lm2#L105506)
 
   Write an xml CDATA.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterWriteCDATA`](../../docs/core_catalog/bindings/document.lm2#L105506):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteCDATA(writer := input_writer; content := input_content)
+  document\xml\libxml2\xmlTextWriterWriteCDATA(input_writer input_content)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -595,16 +595,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_08e95ffd135b1431).
 
-- [`document\xml\xmlTextWriterWriteComment`](../../docs/core_catalog/bindings/document.lm2#L105510)
+- [`document\xml\xmlTextWriterWriteComment`](../../docs/core_catalog/bindings/document.lm2#L105514)
 
   Write an xml comment.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterWriteComment`](../../docs/core_catalog/bindings/document.lm2#L105514):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteComment(writer := input_writer; content := input_content)
+  document\xml\libxml2\xmlTextWriterWriteComment(input_writer input_content)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -613,16 +613,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2f4f947d61970eda).
 
-- [`document\xml\xmlTextWriterWriteElement`](../../docs/core_catalog/bindings/document.lm2#L105246)
+- [`document\xml\xmlTextWriterWriteElement`](../../docs/core_catalog/bindings/document.lm2#L105250)
 
   Write an xml element.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterWriteElement`](../../docs/core_catalog/bindings/document.lm2#L105250):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteElement(writer := input_writer; name := input_name; content := input_content)
+  document\xml\libxml2\xmlTextWriterWriteElement(input_writer input_name input_content)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -631,16 +631,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2a47cbc874f0db43).
 
-- [`document\xml\xmlTextWriterWriteElementNS`](../../docs/core_catalog/bindings/document.lm2#L105203)
+- [`document\xml\xmlTextWriterWriteElementNS`](../../docs/core_catalog/bindings/document.lm2#L105207)
 
   Write an xml element with namespace support.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterWriteElementNS`](../../docs/core_catalog/bindings/document.lm2#L105207):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteElementNS(writer := input_writer; prefix := input_prefix; name := input_name; namespaceURI := input_namespaceURI; content := input_content)
+  document\xml\libxml2\xmlTextWriterWriteElementNS(input_writer input_prefix input_name input_namespaceURI input_content)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -653,7 +653,7 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   Attributes conveniency functions
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `xmlTextWriterWriteFormatAttribute`:** variadic arguments require a finite typed specialization
 
   Source: [xmlwriter.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L203) · [xmlwriter.h:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L207)
 
@@ -661,9 +661,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
 - [`document\xml\xmlTextWriterWriteFormatAttributeNS`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f4bb53c15b801076)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `xmlTextWriterWriteFormatAttributeNS`:** variadic arguments require a finite typed specialization
 
-  Source: [xmlwriter.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L223)
+  Source: [xmlwriter.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L223) · [xmlwriter.c:1986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L1986)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f4bb53c15b801076).
 
@@ -671,7 +671,7 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   CDATA conveniency functions
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `xmlTextWriterWriteFormatCDATA`:** variadic arguments require a finite typed specialization
 
   Source: [xmlwriter.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L285) · [xmlwriter.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L289)
 
@@ -679,9 +679,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
 - [`document\xml\xmlTextWriterWriteFormatComment`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c2766b5505befa70)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `xmlTextWriterWriteFormatComment`:** variadic arguments require a finite typed specialization
 
-  Source: [xmlwriter.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L74)
+  Source: [xmlwriter.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L74) · [xmlwriter.c:826](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L826)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c2766b5505befa70).
 
@@ -689,7 +689,7 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   Elements conveniency functions
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `xmlTextWriterWriteFormatElement`:** variadic arguments require a finite typed specialization
 
   Source: [xmlwriter.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L104) · [xmlwriter.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L108)
 
@@ -697,9 +697,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
 - [`document\xml\xmlTextWriterWriteFormatElementNS`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b81ec6489c863e6f)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `xmlTextWriterWriteFormatElementNS`:** variadic arguments require a finite typed specialization
 
-  Source: [xmlwriter.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L124)
+  Source: [xmlwriter.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L124) · [xmlwriter.c:2179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L2179)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b81ec6489c863e6f).
 
@@ -707,7 +707,7 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   PI conveniency functions
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `xmlTextWriterWriteFormatPI`:** variadic arguments require a finite typed specialization
 
   Source: [xmlwriter.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L256) · [xmlwriter.h:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L260)
 
@@ -717,7 +717,7 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   Text
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `xmlTextWriterWriteFormatRaw`:** variadic arguments require a finite typed specialization
 
   Source: [xmlwriter.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L148) · [xmlwriter.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L152)
 
@@ -725,22 +725,22 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
 - [`document\xml\xmlTextWriterWriteFormatString`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d658fc9a698e6d2c)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `xmlTextWriterWriteFormatString`:** variadic arguments require a finite typed specialization
 
-  Source: [xmlwriter.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L165)
+  Source: [xmlwriter.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L165) · [xmlwriter.c:1359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L1359)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d658fc9a698e6d2c).
 
-- [`document\xml\xmlTextWriterWritePI`](../../docs/core_catalog/bindings/document.lm2#L105261)
+- [`document\xml\xmlTextWriterWritePI`](../../docs/core_catalog/bindings/document.lm2#L105265)
 
   Write an xml PI.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterWritePI`](../../docs/core_catalog/bindings/document.lm2#L105265):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWritePI(writer := input_writer; target := input_target; content := input_content)
+  document\xml\libxml2\xmlTextWriterWritePI(input_writer input_target input_content)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -749,16 +749,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ed5c3f84f146df1e).
 
-- [`document\xml\xmlTextWriterWriteRaw`](../../docs/core_catalog/bindings/document.lm2#L105518)
+- [`document\xml\xmlTextWriterWriteRaw`](../../docs/core_catalog/bindings/document.lm2#L105522)
 
   Write a raw xml text.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterWriteRaw`](../../docs/core_catalog/bindings/document.lm2#L105522):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteRaw(writer := input_writer; content := input_content)
+  document\xml\libxml2\xmlTextWriterWriteRaw(input_writer input_content)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -767,16 +767,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_001db19dfc4ffded).
 
-- [`document\xml\xmlTextWriterWriteRawLen`](../../docs/core_catalog/bindings/document.lm2#L105320)
+- [`document\xml\xmlTextWriterWriteRawLen`](../../docs/core_catalog/bindings/document.lm2#L105324)
 
   Write an xml text. TODO: what about entities and special chars??
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterWriteRawLen`](../../docs/core_catalog/bindings/document.lm2#L105324):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteRawLen(writer := input_writer; content := input_content; len := input_len)
+  document\xml\libxml2\xmlTextWriterWriteRawLen(input_writer input_content input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -785,16 +785,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_384f8b7fd1dd37dc).
 
-- [`document\xml\xmlTextWriterWriteString`](../../docs/core_catalog/bindings/document.lm2#L105526)
+- [`document\xml\xmlTextWriterWriteString`](../../docs/core_catalog/bindings/document.lm2#L105530)
 
   Write an xml text.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterWriteString`](../../docs/core_catalog/bindings/document.lm2#L105530):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteString(writer := input_writer; content := input_content)
+  document\xml\libxml2\xmlTextWriterWriteString(input_writer input_content)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -803,16 +803,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_eb5942106a8fce7c).
 
-- [`document\xml\xmlTextWriterWriteVFormatAttribute`](../../docs/core_catalog/bindings/document.lm2#L105423)
+- [`document\xml\xmlTextWriterWriteVFormatAttribute`](../../docs/core_catalog/bindings/document.lm2#L105427)
 
   Write a formatted xml attribute.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterWriteVFormatAttribute`](../../docs/core_catalog/bindings/document.lm2#L105427):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteVFormatAttribute(writer := input_writer; name := input_name; format := input_format; argptr := input_argptr)
+  document\xml\libxml2\xmlTextWriterWriteVFormatAttribute(input_writer input_name input_format input_argptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -821,16 +821,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c0612086db41bb0d).
 
-- [`document\xml\xmlTextWriterWriteVFormatAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L105363)
+- [`document\xml\xmlTextWriterWriteVFormatAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L105367)
 
   Write a formatted xml attribute.with namespace support
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterWriteVFormatAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L105367):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteVFormatAttributeNS(writer := input_writer; prefix := input_prefix; name := input_name; namespaceURI := input_namespaceURI; format := input_format; argptr := input_argptr)
+  document\xml\libxml2\xmlTextWriterWriteVFormatAttributeNS(input_writer input_prefix input_name input_namespaceURI input_format input_argptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -839,16 +839,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_21c51a6288be8c15).
 
-- [`document\xml\xmlTextWriterWriteVFormatCDATA`](../../docs/core_catalog/bindings/document.lm2#L105277)
+- [`document\xml\xmlTextWriterWriteVFormatCDATA`](../../docs/core_catalog/bindings/document.lm2#L105281)
 
   Write a formatted xml CDATA.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterWriteVFormatCDATA`](../../docs/core_catalog/bindings/document.lm2#L105281):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteVFormatCDATA(writer := input_writer; format := input_format; argptr := input_argptr)
+  document\xml\libxml2\xmlTextWriterWriteVFormatCDATA(input_writer input_format input_argptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -857,16 +857,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_34ad78704ab11f1b).
 
-- [`document\xml\xmlTextWriterWriteVFormatComment`](../../docs/core_catalog/bindings/document.lm2#L105286)
+- [`document\xml\xmlTextWriterWriteVFormatComment`](../../docs/core_catalog/bindings/document.lm2#L105290)
 
   Write an xml comment.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterWriteVFormatComment`](../../docs/core_catalog/bindings/document.lm2#L105290):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteVFormatComment(writer := input_writer; format := input_format; argptr := input_argptr)
+  document\xml\libxml2\xmlTextWriterWriteVFormatComment(input_writer input_format input_argptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -875,16 +875,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_154ae328099b0bc9).
 
-- [`document\xml\xmlTextWriterWriteVFormatElement`](../../docs/core_catalog/bindings/document.lm2#L105453)
+- [`document\xml\xmlTextWriterWriteVFormatElement`](../../docs/core_catalog/bindings/document.lm2#L105457)
 
   Write a formatted xml element.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterWriteVFormatElement`](../../docs/core_catalog/bindings/document.lm2#L105457):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteVFormatElement(writer := input_writer; name := input_name; format := input_format; argptr := input_argptr)
+  document\xml\libxml2\xmlTextWriterWriteVFormatElement(input_writer input_name input_format input_argptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -893,16 +893,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f1716460a78ed5bd).
 
-- [`document\xml\xmlTextWriterWriteVFormatElementNS`](../../docs/core_catalog/bindings/document.lm2#L105375)
+- [`document\xml\xmlTextWriterWriteVFormatElementNS`](../../docs/core_catalog/bindings/document.lm2#L105379)
 
   Write a formatted xml element with namespace support.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterWriteVFormatElementNS`](../../docs/core_catalog/bindings/document.lm2#L105379):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteVFormatElementNS(writer := input_writer; prefix := input_prefix; name := input_name; namespaceURI := input_namespaceURI; format := input_format; argptr := input_argptr)
+  document\xml\libxml2\xmlTextWriterWriteVFormatElementNS(input_writer input_prefix input_name input_namespaceURI input_format input_argptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -911,16 +911,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_85f6b6be13e9579e).
 
-- [`document\xml\xmlTextWriterWriteVFormatPI`](../../docs/core_catalog/bindings/document.lm2#L105470)
+- [`document\xml\xmlTextWriterWriteVFormatPI`](../../docs/core_catalog/bindings/document.lm2#L105474)
 
   Write a formatted xml PI.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterWriteVFormatPI`](../../docs/core_catalog/bindings/document.lm2#L105474):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteVFormatPI(writer := input_writer; target := input_target; format := input_format; argptr := input_argptr)
+  document\xml\libxml2\xmlTextWriterWriteVFormatPI(input_writer input_target input_format input_argptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -929,16 +929,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a417bac402a16d81).
 
-- [`document\xml\xmlTextWriterWriteVFormatRaw`](../../docs/core_catalog/bindings/document.lm2#L105295)
+- [`document\xml\xmlTextWriterWriteVFormatRaw`](../../docs/core_catalog/bindings/document.lm2#L105299)
 
   Write a formatted raw xml text.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterWriteVFormatRaw`](../../docs/core_catalog/bindings/document.lm2#L105299):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteVFormatRaw(writer := input_writer; format := input_format; argptr := input_argptr)
+  document\xml\libxml2\xmlTextWriterWriteVFormatRaw(input_writer input_format input_argptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -947,16 +947,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4b35e4024f4f4262).
 
-- [`document\xml\xmlTextWriterWriteVFormatString`](../../docs/core_catalog/bindings/document.lm2#L105304)
+- [`document\xml\xmlTextWriterWriteVFormatString`](../../docs/core_catalog/bindings/document.lm2#L105308)
 
   Write a formatted xml text.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterWriteVFormatString`](../../docs/core_catalog/bindings/document.lm2#L105308):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteVFormatString(writer := input_writer; format := input_format; argptr := input_argptr)
+  document\xml\libxml2\xmlTextWriterWriteVFormatString(input_writer input_format input_argptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -972,16 +972,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 | `doc` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `mode`, `inclusive_ns_prefixes`, `with_comments`, `nodes`, `buf`, `is_visible_callback`, `user_data`, `doc_txt_ptr` | Canonicalization mode, included namespace prefixes and comment flag. Nodes/callback selects visible nodes; buf/doc_txt_ptr receives output. |
 
-- [`document\xml\xmlC14NDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L101605)
+- [`document\xml\xmlC14NDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L101609)
 
   Dumps the canonized image of given XML document into memory. For details see "Canonical XML" (http://www.w3.org/TR/xml-c14n) or "Exclusive XML Canonicalization" (http://www.w3.org/TR/xml-exc-c14n)
 
   **Result:** the number of bytes written on success or a negative value on fail
 
-  **Call shape:**
+  **Call shape [`xmlC14NDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L101609):**
 
   ```lm2
-  document\xml\libxml2\xmlC14NDocDumpMemory(doc := input_doc; nodes := input_nodes; mode := input_mode; inclusive_ns_prefixes := input_inclusive_ns_prefixes; with_comments := input_with_comments; doc_txt_ptr := input_doc_txt_ptr)
+  document\xml\libxml2\xmlC14NDocDumpMemory(input_doc input_nodes input_mode input_inclusive_ns_prefixes input_with_comments input_doc_txt_ptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -990,16 +990,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b99d2abfcb89f538).
 
-- [`document\xml\xmlC14NDocSave`](../../docs/core_catalog/bindings/document.lm2#L101553)
+- [`document\xml\xmlC14NDocSave`](../../docs/core_catalog/bindings/document.lm2#L101557)
 
   Dumps the canonized image of given XML document into the file. For details see "Canonical XML" (http://www.w3.org/TR/xml-c14n) or "Exclusive XML Canonicalization" (http://www.w3.org/TR/xml-exc-c14n)
 
   **Result:** the number of bytes written success or a negative value on fail
 
-  **Call shape:**
+  **Call shape [`xmlC14NDocSave`](../../docs/core_catalog/bindings/document.lm2#L101557):**
 
   ```lm2
-  document\xml\libxml2\xmlC14NDocSave(doc := input_doc; nodes := input_nodes; mode := input_mode; inclusive_ns_prefixes := input_inclusive_ns_prefixes; with_comments := input_with_comments; filename := input_filename; compression := input_compression)
+  document\xml\libxml2\xmlC14NDocSave(input_doc input_nodes input_mode input_inclusive_ns_prefixes input_with_comments input_filename input_compression)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1008,16 +1008,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ef50975a63be125a).
 
-- [`document\xml\xmlC14NDocSaveTo`](../../docs/core_catalog/bindings/document.lm2#L101579)
+- [`document\xml\xmlC14NDocSaveTo`](../../docs/core_catalog/bindings/document.lm2#L101583)
 
   Dumps the canonized image of given XML document into the provided buffer. For details see "Canonical XML" (http://www.w3.org/TR/xml-c14n) or "Exclusive XML Canonicalization" (http://www.w3.org/TR/xml-exc-c14n)
 
   **Result:** non-negative value on success or a negative value on fail
 
-  **Call shape:**
+  **Call shape [`xmlC14NDocSaveTo`](../../docs/core_catalog/bindings/document.lm2#L101583):**
 
   ```lm2
-  document\xml\libxml2\xmlC14NDocSaveTo(doc := input_doc; nodes := input_nodes; mode := input_mode; inclusive_ns_prefixes := input_inclusive_ns_prefixes; with_comments := input_with_comments; buf := input_buf)
+  document\xml\libxml2\xmlC14NDocSaveTo(input_doc input_nodes input_mode input_inclusive_ns_prefixes input_with_comments input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1026,16 +1026,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_dea37c9eaf9b2cb1).
 
-- [`document\xml\xmlC14NExecute`](../../docs/core_catalog/bindings/document.lm2#L101337)
+- [`document\xml\xmlC14NExecute`](../../docs/core_catalog/bindings/document.lm2#L101341)
 
   Dumps the canonized image of given XML document into the provided buffer. For details see "Canonical XML" (http://www.w3.org/TR/xml-c14n) or "Exclusive XML Canonicalization" (http://www.w3.org/TR/xml-exc-c14n)
 
   **Result:** non-negative value on success or a negative value on fail
 
-  **Call shape:**
+  **Call shape [`xmlC14NExecute`](../../docs/core_catalog/bindings/document.lm2#L101341):**
 
   ```lm2
-  document\xml\libxml2\xmlC14NExecute(doc := input_doc; is_visible_callback := input_is_visible_callback; user_data := input_user_data; mode := input_mode; inclusive_ns_prefixes := input_inclusive_ns_prefixes; with_comments := input_with_comments; buf := input_buf)
+  document\xml\libxml2\xmlC14NExecute(input_doc input_is_visible_callback input_user_data input_mode input_inclusive_ns_prefixes input_with_comments input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1051,17 +1051,17 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 | `cur`, `ctxt`, `doc`, `node` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `encoding`, `format`, `output`, `buf`, `filename`, `depth`, `options`, `f` | Serialization destination: a file, stream or returned buffer/length. Encoding/format/options controls representation; depth sets the node’s initial output level. |
 
-- [`document\xml\xmlBufNodeDump`](../../docs/core_catalog/bindings/document.lm2#L100358)
+- [`document\xml\xmlBufNodeDump`](../../docs/core_catalog/bindings/document.lm2#L100362)
 
   Serialize an XML node to an xmlBuf.
 
   **Result:** the number of bytes written to the buffer, in case of error 0
   is returned or `buf` stores the error
 
-  **Call shape:**
+  **Call shape [`xmlBufNodeDump`](../../docs/core_catalog/bindings/document.lm2#L100362):**
 
   ```lm2
-  document\xml\libxml2\xmlBufNodeDump(buf := input_buf; doc := input_doc; cur := input_cur; level := input_level; format := input_format)
+  document\xml\libxml2\xmlBufNodeDump(input_buf input_doc input_cur input_level input_format)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1070,16 +1070,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5a4ac688324c4399).
 
-- [`document\xml\xmlBufferDump`](../../docs/core_catalog/bindings/document.lm2#L99908)
+- [`document\xml\xmlBufferDump`](../../docs/core_catalog/bindings/document.lm2#L99912)
 
   Dump a buffer to a `FILE`.
 
   **Result:** the number of bytes written
 
-  **Call shape:**
+  **Call shape [`xmlBufferDump`](../../docs/core_catalog/bindings/document.lm2#L99912):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferDump(file := input_file; buf := input_buf)
+  document\xml\libxml2\xmlBufferDump(input_file input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1088,14 +1088,14 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_569cdf7d61562147).
 
-- [`document\xml\xmlDebugDumpAttr`](../../docs/core_catalog/bindings/document.lm2#L99886)
+- [`document\xml\xmlDebugDumpAttr`](../../docs/core_catalog/bindings/document.lm2#L99890)
 
   Dumps debug information for the attribute
 
-  **Call shape:**
+  **Call shape [`xmlDebugDumpAttr`](../../docs/core_catalog/bindings/document.lm2#L99890):**
 
   ```lm2
-  document\xml\libxml2\xmlDebugDumpAttr(output := input_output; attr := input_attr; depth := input_depth)
+  document\xml\libxml2\xmlDebugDumpAttr(input_output input_attr input_depth)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1104,14 +1104,14 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_62fe382e38060088).
 
-- [`document\xml\xmlDebugDumpAttrList`](../../docs/core_catalog/bindings/document.lm2#L99894)
+- [`document\xml\xmlDebugDumpAttrList`](../../docs/core_catalog/bindings/document.lm2#L99898)
 
   Dumps debug information for the attribute list
 
-  **Call shape:**
+  **Call shape [`xmlDebugDumpAttrList`](../../docs/core_catalog/bindings/document.lm2#L99898):**
 
   ```lm2
-  document\xml\libxml2\xmlDebugDumpAttrList(output := input_output; attr := input_attr; depth := input_depth)
+  document\xml\libxml2\xmlDebugDumpAttrList(input_output input_attr input_depth)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1120,14 +1120,14 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1281cf3974d1b511).
 
-- [`document\xml\xmlDebugDumpDocument`](../../docs/core_catalog/bindings/document.lm2#L99961)
+- [`document\xml\xmlDebugDumpDocument`](../../docs/core_catalog/bindings/document.lm2#L99965)
 
   Dumps debug information for the document, it's recursive
 
-  **Call shape:**
+  **Call shape [`xmlDebugDumpDocument`](../../docs/core_catalog/bindings/document.lm2#L99965):**
 
   ```lm2
-  document\xml\libxml2\xmlDebugDumpDocument(output := input_output; doc := input_doc)
+  document\xml\libxml2\xmlDebugDumpDocument(input_output input_doc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1136,14 +1136,14 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5804733e2d982c49).
 
-- [`document\xml\xmlDebugDumpDocumentHead`](../../docs/core_catalog/bindings/document.lm2#L99968)
+- [`document\xml\xmlDebugDumpDocumentHead`](../../docs/core_catalog/bindings/document.lm2#L99972)
 
   Dumps debug information concerning the document, not recursive
 
-  **Call shape:**
+  **Call shape [`xmlDebugDumpDocumentHead`](../../docs/core_catalog/bindings/document.lm2#L99972):**
 
   ```lm2
-  document\xml\libxml2\xmlDebugDumpDocumentHead(output := input_output; doc := input_doc)
+  document\xml\libxml2\xmlDebugDumpDocumentHead(input_output input_doc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1152,14 +1152,14 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8499191bfa6a5041).
 
-- [`document\xml\xmlDebugDumpNode`](../../docs/core_catalog/bindings/document.lm2#L100031)
+- [`document\xml\xmlDebugDumpNode`](../../docs/core_catalog/bindings/document.lm2#L100035)
 
   Dumps debug information for the element node, it is recursive
 
-  **Call shape:**
+  **Call shape [`xmlDebugDumpNode`](../../docs/core_catalog/bindings/document.lm2#L100035):**
 
   ```lm2
-  document\xml\libxml2\xmlDebugDumpNode(output := input_output; node := input_node; depth := input_depth)
+  document\xml\libxml2\xmlDebugDumpNode(input_output input_node input_depth)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1168,14 +1168,14 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0ca8cca5ccff6143).
 
-- [`document\xml\xmlDebugDumpNodeList`](../../docs/core_catalog/bindings/document.lm2#L100039)
+- [`document\xml\xmlDebugDumpNodeList`](../../docs/core_catalog/bindings/document.lm2#L100043)
 
   Dumps debug information for the list of element node, it is recursive
 
-  **Call shape:**
+  **Call shape [`xmlDebugDumpNodeList`](../../docs/core_catalog/bindings/document.lm2#L100043):**
 
   ```lm2
-  document\xml\libxml2\xmlDebugDumpNodeList(output := input_output; node := input_node; depth := input_depth)
+  document\xml\libxml2\xmlDebugDumpNodeList(input_output input_node input_depth)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1184,14 +1184,14 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_10fd7f3a7f3b55bb).
 
-- [`document\xml\xmlDebugDumpOneNode`](../../docs/core_catalog/bindings/document.lm2#L100047)
+- [`document\xml\xmlDebugDumpOneNode`](../../docs/core_catalog/bindings/document.lm2#L100051)
 
   Dumps debug information for the element node, it is not recursive
 
-  **Call shape:**
+  **Call shape [`xmlDebugDumpOneNode`](../../docs/core_catalog/bindings/document.lm2#L100051):**
 
   ```lm2
-  document\xml\libxml2\xmlDebugDumpOneNode(output := input_output; node := input_node; depth := input_depth)
+  document\xml\libxml2\xmlDebugDumpOneNode(input_output input_node input_depth)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1200,14 +1200,14 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d326aa55083b7c46).
 
-- [`document\xml\xmlDebugDumpString`](../../docs/core_catalog/bindings/document.lm2#L99834)
+- [`document\xml\xmlDebugDumpString`](../../docs/core_catalog/bindings/document.lm2#L99838)
 
   The standard Dump routines.
 
-  **Call shape:**
+  **Call shape [`xmlDebugDumpString`](../../docs/core_catalog/bindings/document.lm2#L99838):**
 
   ```lm2
-  document\xml\libxml2\xmlDebugDumpString(output := input_output; str := input_str)
+  document\xml\libxml2\xmlDebugDumpString(input_output input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1216,16 +1216,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9278adc48fe1e69e).
 
-- [`document\xml\xmlDocDump`](../../docs/core_catalog/bindings/document.lm2#L99936)
+- [`document\xml\xmlDocDump`](../../docs/core_catalog/bindings/document.lm2#L99940)
 
   Serialize an XML document to a `FILE`.
 
   **Result:** the number of bytes written or -1 in case of failure.
 
-  **Call shape:**
+  **Call shape [`xmlDocDump`](../../docs/core_catalog/bindings/document.lm2#L99940):**
 
   ```lm2
-  document\xml\libxml2\xmlDocDump(f := input_f; cur := input_cur)
+  document\xml\libxml2\xmlDocDump(input_f input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1234,14 +1234,14 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_10457cc8f1ff0594).
 
-- [`document\xml\xmlDocDumpFormatMemory`](../../docs/core_catalog/bindings/document.lm2#L101899)
+- [`document\xml\xmlDocDumpFormatMemory`](../../docs/core_catalog/bindings/document.lm2#L101903)
 
   Saving.
 
-  **Call shape:**
+  **Call shape [`xmlDocDumpFormatMemory`](../../docs/core_catalog/bindings/document.lm2#L101903):**
 
   ```lm2
-  document\xml\libxml2\xmlDocDumpFormatMemory(cur := input_cur; mem := input_mem; size := input_size; format := input_format)
+  document\xml\libxml2\xmlDocDumpFormatMemory(input_cur input_mem input_size input_format)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1250,14 +1250,14 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_55568629a1123f38).
 
-- [`document\xml\xmlDocDumpFormatMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L101867)
+- [`document\xml\xmlDocDumpFormatMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L101871)
 
   Serialize an XML document to memory.
 
-  **Call shape:**
+  **Call shape [`xmlDocDumpFormatMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L101871):**
 
   ```lm2
-  document\xml\libxml2\xmlDocDumpFormatMemoryEnc(out_doc := input_out_doc; doc_txt_ptr := input_doc_txt_ptr; doc_txt_len := input_doc_txt_len; txt_encoding := input_txt_encoding; format := input_format)
+  document\xml\libxml2\xmlDocDumpFormatMemoryEnc(input_out_doc input_doc_txt_ptr input_doc_txt_len input_txt_encoding input_format)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1266,14 +1266,14 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b92e08624b4ddde3).
 
-- [`document\xml\xmlDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L101849)
+- [`document\xml\xmlDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L101853)
 
   Same as #xmlDocDumpFormatMemoryEnc with `encoding` set to NULL and `format` set to 0.
 
-  **Call shape:**
+  **Call shape [`xmlDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L101853):**
 
   ```lm2
-  document\xml\libxml2\xmlDocDumpMemory(cur := input_cur; mem := input_mem; size := input_size)
+  document\xml\libxml2\xmlDocDumpMemory(input_cur input_mem input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1282,14 +1282,14 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_222a2d00e72756f3).
 
-- [`document\xml\xmlDocDumpMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L101883)
+- [`document\xml\xmlDocDumpMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L101887)
 
   Same as #xmlDocDumpFormatMemoryEnc with `format` set to 0.
 
-  **Call shape:**
+  **Call shape [`xmlDocDumpMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L101887):**
 
   ```lm2
-  document\xml\libxml2\xmlDocDumpMemoryEnc(out_doc := input_out_doc; doc_txt_ptr := input_doc_txt_ptr; doc_txt_len := input_doc_txt_len; txt_encoding := input_txt_encoding)
+  document\xml\libxml2\xmlDocDumpMemoryEnc(input_out_doc input_doc_txt_ptr input_doc_txt_len input_txt_encoding)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1298,16 +1298,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b5c48b4fa67bf984).
 
-- [`document\xml\xmlDocFormatDump`](../../docs/core_catalog/bindings/document.lm2#L99991)
+- [`document\xml\xmlDocFormatDump`](../../docs/core_catalog/bindings/document.lm2#L99995)
 
   Serialize an XML document to a `FILE`.
 
   **Result:** the number of bytes written or -1 in case of failure.
 
-  **Call shape:**
+  **Call shape [`xmlDocFormatDump`](../../docs/core_catalog/bindings/document.lm2#L99995):**
 
   ```lm2
-  document\xml\libxml2\xmlDocFormatDump(f := input_f; cur := input_cur; format := input_format)
+  document\xml\libxml2\xmlDocFormatDump(input_f input_cur input_format)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1316,14 +1316,14 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_aa5faef366f0e075).
 
-- [`document\xml\xmlElemDump`](../../docs/core_catalog/bindings/document.lm2#L100005)
+- [`document\xml\xmlElemDump`](../../docs/core_catalog/bindings/document.lm2#L100009)
 
   Serialize an XML node to a `FILE`.
 
-  **Call shape:**
+  **Call shape [`xmlElemDump`](../../docs/core_catalog/bindings/document.lm2#L100009):**
 
   ```lm2
-  document\xml\libxml2\xmlElemDump(f := input_f; doc := input_doc; cur := input_cur)
+  document\xml\libxml2\xmlElemDump(input_f input_doc input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1332,9 +1332,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a9268995096e8c44).
 
-- [`document\xml\xmlMemoryDump`](../../docs/core_catalog/bindings/document.lm2#L106346)
+- [`document\xml\xmlMemoryDump`](../../docs/core_catalog/bindings/document.lm2#L106350)
 
-  **Call shape:**
+  **Call shape [`xmlMemoryDump`](../../docs/core_catalog/bindings/document.lm2#L106350):**
 
   ```lm2
   document\xml\libxml2\xmlMemoryDump()
@@ -1346,16 +1346,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d20656f54fc31940).
 
-- [`document\xml\xmlNodeDump`](../../docs/core_catalog/bindings/document.lm2#L100583)
+- [`document\xml\xmlNodeDump`](../../docs/core_catalog/bindings/document.lm2#L100587)
 
   Serialize an XML node to an xmlBuffer.
 
   **Result:** the number of bytes written to the buffer or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlNodeDump`](../../docs/core_catalog/bindings/document.lm2#L100587):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeDump(buf := input_buf; doc := input_doc; cur := input_cur; level := input_level; format := input_format)
+  document\xml\libxml2\xmlNodeDump(input_buf input_doc input_cur input_level input_format)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1364,14 +1364,14 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f1031107e374fdf2).
 
-- [`document\xml\xmlNodeDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L103126)
+- [`document\xml\xmlNodeDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L103130)
 
   Serialize an XML node to an output buffer.
 
-  **Call shape:**
+  **Call shape [`xmlNodeDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L103130):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeDumpOutput(buf := input_buf; doc := input_doc; cur := input_cur; level := input_level; format := input_format; encoding := input_encoding)
+  document\xml\libxml2\xmlNodeDumpOutput(input_buf input_doc input_cur input_level input_format input_encoding)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1380,16 +1380,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e0753e9d235098bf).
 
-- [`document\xml\xmlSaveClose`](../../docs/core_catalog/bindings/document.lm2#L108473)
+- [`document\xml\xmlSaveClose`](../../docs/core_catalog/bindings/document.lm2#L108477)
 
   Close a document saving context, i.e. make sure that all buffered input has been processed and free the context struct.
 
   **Result:** the number of bytes written or -1 in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlSaveClose`](../../docs/core_catalog/bindings/document.lm2#L108477):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveClose(ctxt := input_ctxt)
+  document\xml\libxml2\xmlSaveClose(input_ctxt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1398,16 +1398,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c841f1c4e5deccbd).
 
-- [`document\xml\xmlSaveDoc`](../../docs/core_catalog/bindings/document.lm2#L104548)
+- [`document\xml\xmlSaveDoc`](../../docs/core_catalog/bindings/document.lm2#L104552)
 
   Serialize a document.
 
   **Result:** 0 on success or -1 in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlSaveDoc`](../../docs/core_catalog/bindings/document.lm2#L104552):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveDoc(ctxt := input_ctxt; doc := input_doc)
+  document\xml\libxml2\xmlSaveDoc(input_ctxt input_doc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1416,16 +1416,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0860dfe99e9ce1f8).
 
-- [`document\xml\xmlSaveFile`](../../docs/core_catalog/bindings/document.lm2#L98225)
+- [`document\xml\xmlSaveFile`](../../docs/core_catalog/bindings/document.lm2#L98229)
 
   Same as #xmlSaveFormatFileEnc with `encoding` set to NULL and `format` set to 0.
 
   **Result:** the number of bytes written or -1 in case of failure.
 
-  **Call shape:**
+  **Call shape [`xmlSaveFile`](../../docs/core_catalog/bindings/document.lm2#L98229):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveFile(filename := input_filename; cur := input_cur)
+  document\xml\libxml2\xmlSaveFile(input_filename input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1434,16 +1434,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e417947c678b84e7).
 
-- [`document\xml\xmlSaveFileEnc`](../../docs/core_catalog/bindings/document.lm2#L98257)
+- [`document\xml\xmlSaveFileEnc`](../../docs/core_catalog/bindings/document.lm2#L98261)
 
   Same as #xmlSaveFormatFileEnc with `format` set to 0.
 
   **Result:** the number of bytes written or -1 in case of failure.
 
-  **Call shape:**
+  **Call shape [`xmlSaveFileEnc`](../../docs/core_catalog/bindings/document.lm2#L98261):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveFileEnc(filename := input_filename; cur := input_cur; encoding := input_encoding)
+  document\xml\libxml2\xmlSaveFileEnc(input_filename input_cur input_encoding)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1452,16 +1452,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1f7221852e4dbe1f).
 
-- [`document\xml\xmlSaveFileTo`](../../docs/core_catalog/bindings/document.lm2#L103106)
+- [`document\xml\xmlSaveFileTo`](../../docs/core_catalog/bindings/document.lm2#L103110)
 
   Same as #xmlSaveFormatFileTo with `format` set to 0.
 
   **Result:** the number of bytes written or -1 in case of failure.
 
-  **Call shape:**
+  **Call shape [`xmlSaveFileTo`](../../docs/core_catalog/bindings/document.lm2#L103110):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveFileTo(buf := input_buf; cur := input_cur; encoding := input_encoding)
+  document\xml\libxml2\xmlSaveFileTo(input_buf input_cur input_encoding)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1470,16 +1470,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b8fcfc7bcf1b268e).
 
-- [`document\xml\xmlSaveFinish`](../../docs/core_catalog/bindings/document.lm2#L108461)
+- [`document\xml\xmlSaveFinish`](../../docs/core_catalog/bindings/document.lm2#L108465)
 
   Close a document saving context, i.e. make sure that all buffered input has been processed and free the context struct.
 
   **Result:** an xmlParserErrors code.
 
-  **Call shape:**
+  **Call shape [`xmlSaveFinish`](../../docs/core_catalog/bindings/document.lm2#L108465):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveFinish(ctxt := input_ctxt)
+  document\xml\libxml2\xmlSaveFinish(input_ctxt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1488,16 +1488,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9cbd0f4e2ef75c21).
 
-- [`document\xml\xmlSaveFlush`](../../docs/core_catalog/bindings/document.lm2#L108480)
+- [`document\xml\xmlSaveFlush`](../../docs/core_catalog/bindings/document.lm2#L108484)
 
   Flush a document saving context, i.e. make sure that all buffered input has been processed.
 
   **Result:** the number of bytes written or -1 in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlSaveFlush`](../../docs/core_catalog/bindings/document.lm2#L108484):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveFlush(ctxt := input_ctxt)
+  document\xml\libxml2\xmlSaveFlush(input_ctxt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1506,16 +1506,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2b2ad0aba5e8f3dd).
 
-- [`document\xml\xmlSaveFormatFile`](../../docs/core_catalog/bindings/document.lm2#L98241)
+- [`document\xml\xmlSaveFormatFile`](../../docs/core_catalog/bindings/document.lm2#L98245)
 
   Same as #xmlSaveFormatFileEnc with `encoding` set to NULL.
 
   **Result:** the number of bytes written or -1 in case of failure.
 
-  **Call shape:**
+  **Call shape [`xmlSaveFormatFile`](../../docs/core_catalog/bindings/document.lm2#L98245):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveFormatFile(filename := input_filename; cur := input_cur; format := input_format)
+  document\xml\libxml2\xmlSaveFormatFile(input_filename input_cur input_format)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1524,16 +1524,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bed783019d5354bf).
 
-- [`document\xml\xmlSaveFormatFileEnc`](../../docs/core_catalog/bindings/document.lm2#L98211)
+- [`document\xml\xmlSaveFormatFileEnc`](../../docs/core_catalog/bindings/document.lm2#L98215)
 
   Serialize an XML document to a file using the given encoding. If `filename` is `"-"`, stdout is used. This is potentially insecure and might be changed in a future version.
 
   **Result:** the number of bytes written or -1 in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlSaveFormatFileEnc`](../../docs/core_catalog/bindings/document.lm2#L98215):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveFormatFileEnc(filename := input_filename; cur := input_cur; encoding := input_encoding; format := input_format)
+  document\xml\libxml2\xmlSaveFormatFileEnc(input_filename input_cur input_encoding input_format)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1542,16 +1542,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a8d941351233f38e).
 
-- [`document\xml\xmlSaveFormatFileTo`](../../docs/core_catalog/bindings/document.lm2#L103090)
+- [`document\xml\xmlSaveFormatFileTo`](../../docs/core_catalog/bindings/document.lm2#L103094)
 
   Serialize an XML document to an output buffer.
 
   **Result:** the number of bytes written or -1 in case of failure.
 
-  **Call shape:**
+  **Call shape [`xmlSaveFormatFileTo`](../../docs/core_catalog/bindings/document.lm2#L103094):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveFormatFileTo(buf := input_buf; cur := input_cur; encoding := input_encoding; format := input_format)
+  document\xml\libxml2\xmlSaveFormatFileTo(input_buf input_cur input_encoding input_format)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1560,12 +1560,12 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f1e1acc8ab5f5dda).
 
-- [`document\xml\xmlSaveSetAttrEscape`](../../docs/core_catalog/bindings/document.lm2#L104526)
+- [`document\xml\xmlSaveSetAttrEscape`](../../docs/core_catalog/bindings/document.lm2#L104530)
 
-  **Call shape:**
+  **Call shape [`xmlSaveSetAttrEscape`](../../docs/core_catalog/bindings/document.lm2#L104530):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveSetAttrEscape(ctxt := input_ctxt; escape := input_escape)
+  document\xml\libxml2\xmlSaveSetAttrEscape(input_ctxt input_escape)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1574,16 +1574,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_415120cae7ab856c).
 
-- [`document\xml\xmlSaveSetEscape`](../../docs/core_catalog/bindings/document.lm2#L104534)
+- [`document\xml\xmlSaveSetEscape`](../../docs/core_catalog/bindings/document.lm2#L104538)
 
   Set a custom escaping function to be used for text in element content.
 
   **Result:** 0 if successful or -1 in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlSaveSetEscape`](../../docs/core_catalog/bindings/document.lm2#L104538):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveSetEscape(ctxt := input_ctxt; escape := input_escape)
+  document\xml\libxml2\xmlSaveSetEscape(input_ctxt input_escape)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1592,16 +1592,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_93d699c67bc6b0e0).
 
-- [`document\xml\xmlSaveSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L104514)
+- [`document\xml\xmlSaveSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L104518)
 
   Sets the indent string.
 
   **Result:** 0 on success, -1 if the string is NULL, empty or too long.
 
-  **Call shape:**
+  **Call shape [`xmlSaveSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L104518):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveSetIndentString(ctxt := input_ctxt; indent := input_indent)
+  document\xml\libxml2\xmlSaveSetIndentString(input_ctxt input_indent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1610,16 +1610,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_180810aff79fbe27).
 
-- [`document\xml\xmlSaveToBuffer`](../../docs/core_catalog/bindings/document.lm2#L100413)
+- [`document\xml\xmlSaveToBuffer`](../../docs/core_catalog/bindings/document.lm2#L100417)
 
   Create a document saving context serializing to a buffer with the encoding and the options given.
 
   **Result:** a new serialization context or NULL in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlSaveToBuffer`](../../docs/core_catalog/bindings/document.lm2#L100417):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveToBuffer(buffer := input_buffer; encoding := input_encoding; options := input_options)
+  document\xml\libxml2\xmlSaveToBuffer(input_buffer input_encoding input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1628,16 +1628,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8b07baa831618539).
 
-- [`document\xml\xmlSaveToFd`](../../docs/core_catalog/bindings/document.lm2#L99266)
+- [`document\xml\xmlSaveToFd`](../../docs/core_catalog/bindings/document.lm2#L99270)
 
   Create a document saving context serializing to a file descriptor with the encoding and the options given.
 
   **Result:** a new serialization context or NULL in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlSaveToFd`](../../docs/core_catalog/bindings/document.lm2#L99270):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveToFd(fd := input_fd; encoding := input_encoding; options := input_options)
+  document\xml\libxml2\xmlSaveToFd(input_fd input_encoding input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1646,16 +1646,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_52656886fb11136a).
 
-- [`document\xml\xmlSaveToFilename`](../../docs/core_catalog/bindings/document.lm2#L97793)
+- [`document\xml\xmlSaveToFilename`](../../docs/core_catalog/bindings/document.lm2#L97797)
 
   Create a document saving context serializing to a filename with the encoding and the options given.
 
   **Result:** a new serialization context or NULL in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlSaveToFilename`](../../docs/core_catalog/bindings/document.lm2#L97797):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveToFilename(filename := input_filename; encoding := input_encoding; options := input_options)
+  document\xml\libxml2\xmlSaveToFilename(input_filename input_encoding input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1664,16 +1664,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a38d72ab1a75df72).
 
-- [`document\xml\xmlSaveToIO`](../../docs/core_catalog/bindings/document.lm2#L99196)
+- [`document\xml\xmlSaveToIO`](../../docs/core_catalog/bindings/document.lm2#L99200)
 
   Create a document saving context serializing to a file descriptor with the encoding and the options given
 
   **Result:** a new serialization context or NULL in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlSaveToIO`](../../docs/core_catalog/bindings/document.lm2#L99200):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveToIO(iowrite := input_iowrite; ioclose := input_ioclose; ioctx := input_ioctx; encoding := input_encoding; options := input_options)
+  document\xml\libxml2\xmlSaveToIO(input_iowrite input_ioclose input_ioctx input_encoding input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1682,16 +1682,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_37b5b089d6a2777c).
 
-- [`document\xml\xmlSaveTree`](../../docs/core_catalog/bindings/document.lm2#L104562)
+- [`document\xml\xmlSaveTree`](../../docs/core_catalog/bindings/document.lm2#L104566)
 
   Serialize a subtree starting.
 
   **Result:** 0 on success or -1 in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlSaveTree`](../../docs/core_catalog/bindings/document.lm2#L104566):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveTree(ctxt := input_ctxt; node := input_node)
+  document\xml\libxml2\xmlSaveTree(input_ctxt input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1700,16 +1700,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_261239023c73e34b).
 
-- [`document\xml\xmlSaveUri`](../../docs/core_catalog/bindings/document.lm2#L109042)
+- [`document\xml\xmlSaveUri`](../../docs/core_catalog/bindings/document.lm2#L109046)
 
   Save the URI as an escaped string
 
   **Result:** a new string (to be deallocated by caller)
 
-  **Call shape:**
+  **Call shape [`xmlSaveUri`](../../docs/core_catalog/bindings/document.lm2#L109046):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveUri(uri := input_uri)
+  document\xml\libxml2\xmlSaveUri(input_uri)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1725,16 +1725,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 | `ioctx`, `URI`, `fd`, `file`, `buffer`, `len`, `matchFunc`, `openFunc` | An I/O resource and callbacks to open, read/write and close it. A buffer has a length; context/ioctx links calls for the same resource. |
 | `out`, `encoder`, `str`, `func`, `buf`, `compression`, `escaping` | An XML output buffer, encoding converter and text; escaping/func controls special-character handling, and compression selects file-output compression level. |
 
-- [`document\xml\xmlAllocOutputBuffer`](../../docs/core_catalog/bindings/document.lm2#L107039)
+- [`document\xml\xmlAllocOutputBuffer`](../../docs/core_catalog/bindings/document.lm2#L107043)
 
   Create a buffered parser output
 
   **Result:** the new parser output or NULL
 
-  **Call shape:**
+  **Call shape [`xmlAllocOutputBuffer`](../../docs/core_catalog/bindings/document.lm2#L107043):**
 
   ```lm2
-  document\xml\libxml2\xmlAllocOutputBuffer(encoder := input_encoder)
+  document\xml\libxml2\xmlAllocOutputBuffer(input_encoder)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1743,11 +1743,11 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_73b04a39def6ae26).
 
-- [`document\xml\xmlCleanupOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106591)
+- [`document\xml\xmlCleanupOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106595)
 
   Interfaces for output
 
-  **Call shape:**
+  **Call shape [`xmlCleanupOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106595):**
 
   ```lm2
   document\xml\libxml2\xmlCleanupOutputCallbacks()
@@ -1759,17 +1759,17 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f4e97c1d4329d480).
 
-- [`document\xml\xmlOutputBufferClose`](../../docs/core_catalog/bindings/document.lm2#L107738)
+- [`document\xml\xmlOutputBufferClose`](../../docs/core_catalog/bindings/document.lm2#L107742)
 
   flushes and close the output I/O channel and free up all the associated resources
 
   **Result:** the number of byte written or a negative xmlParserErrors
   code in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlOutputBufferClose`](../../docs/core_catalog/bindings/document.lm2#L107742):**
 
   ```lm2
-  document\xml\libxml2\xmlOutputBufferClose(out := input_out)
+  document\xml\libxml2\xmlOutputBufferClose(input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1778,16 +1778,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_db934eeb98f96844).
 
-- [`document\xml\xmlOutputBufferCreateBuffer`](../../docs/core_catalog/bindings/document.lm2#L100548)
+- [`document\xml\xmlOutputBufferCreateBuffer`](../../docs/core_catalog/bindings/document.lm2#L100552)
 
   Create a buffered output for the progressive saving to a xmlBuffer
 
   **Result:** the new parser output or NULL
 
-  **Call shape:**
+  **Call shape [`xmlOutputBufferCreateBuffer`](../../docs/core_catalog/bindings/document.lm2#L100552):**
 
   ```lm2
-  document\xml\libxml2\xmlOutputBufferCreateBuffer(buffer := input_buffer; encoder := input_encoder)
+  document\xml\libxml2\xmlOutputBufferCreateBuffer(input_buffer input_encoder)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1796,16 +1796,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7f75335fb3259095).
 
-- [`document\xml\xmlOutputBufferCreateFd`](../../docs/core_catalog/bindings/document.lm2#L99294)
+- [`document\xml\xmlOutputBufferCreateFd`](../../docs/core_catalog/bindings/document.lm2#L99298)
 
   Create a buffered output for the progressive saving to a file descriptor
 
   **Result:** the new parser output or NULL
 
-  **Call shape:**
+  **Call shape [`xmlOutputBufferCreateFd`](../../docs/core_catalog/bindings/document.lm2#L99298):**
 
   ```lm2
-  document\xml\libxml2\xmlOutputBufferCreateFd(fd := input_fd; encoder := input_encoder)
+  document\xml\libxml2\xmlOutputBufferCreateFd(input_fd input_encoder)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1814,16 +1814,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_fded63219b9b0f2c).
 
-- [`document\xml\xmlOutputBufferCreateFile`](../../docs/core_catalog/bindings/document.lm2#L99922)
+- [`document\xml\xmlOutputBufferCreateFile`](../../docs/core_catalog/bindings/document.lm2#L99926)
 
   Create a buffered output for the progressive saving to a `FILE *` buffered C I/O.
 
   **Result:** the new parser output or NULL
 
-  **Call shape:**
+  **Call shape [`xmlOutputBufferCreateFile`](../../docs/core_catalog/bindings/document.lm2#L99926):**
 
   ```lm2
-  document\xml\libxml2\xmlOutputBufferCreateFile(file := input_file; encoder := input_encoder)
+  document\xml\libxml2\xmlOutputBufferCreateFile(input_file input_encoder)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1832,12 +1832,12 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d854bcf78f18bcfe).
 
-- [`document\xml\xmlOutputBufferCreateFilename`](../../docs/core_catalog/bindings/document.lm2#L98178)
+- [`document\xml\xmlOutputBufferCreateFilename`](../../docs/core_catalog/bindings/document.lm2#L98182)
 
-  **Call shape:**
+  **Call shape [`xmlOutputBufferCreateFilename`](../../docs/core_catalog/bindings/document.lm2#L98182):**
 
   ```lm2
-  document\xml\libxml2\xmlOutputBufferCreateFilename(URI := input_URI; encoder := input_encoder; compression := input_compression)
+  document\xml\libxml2\xmlOutputBufferCreateFilename(input_URI input_encoder input_compression)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1846,16 +1846,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_34743bbdecfaf56c).
 
-- [`document\xml\xmlOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L97389)
+- [`document\xml\xmlOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L97393)
 
   Registers a callback for URI output file handling
 
   **Result:** the old value of the registration function
 
-  **Call shape:**
+  **Call shape [`xmlOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L97393):**
 
   ```lm2
-  document\xml\libxml2\xmlOutputBufferCreateFilenameDefault(func := input_func)
+  document\xml\libxml2\xmlOutputBufferCreateFilenameDefault(input_func)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1864,16 +1864,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4ea57ec8c5cc7171).
 
-- [`document\xml\xmlOutputBufferCreateIO`](../../docs/core_catalog/bindings/document.lm2#L99214)
+- [`document\xml\xmlOutputBufferCreateIO`](../../docs/core_catalog/bindings/document.lm2#L99218)
 
   Create a buffered output for the progressive saving to an I/O handler
 
   **Result:** the new parser output or NULL
 
-  **Call shape:**
+  **Call shape [`xmlOutputBufferCreateIO`](../../docs/core_catalog/bindings/document.lm2#L99218):**
 
   ```lm2
-  document\xml\libxml2\xmlOutputBufferCreateIO(iowrite := input_iowrite; ioclose := input_ioclose; ioctx := input_ioctx; encoder := input_encoder)
+  document\xml\libxml2\xmlOutputBufferCreateIO(input_iowrite input_ioclose input_ioctx input_encoder)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1882,16 +1882,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3ca4fc0a24c76870).
 
-- [`document\xml\xmlOutputBufferFlush`](../../docs/core_catalog/bindings/document.lm2#L107745)
+- [`document\xml\xmlOutputBufferFlush`](../../docs/core_catalog/bindings/document.lm2#L107749)
 
   flushes the output I/O channel
 
   **Result:** the number of byte written or -1 in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlOutputBufferFlush`](../../docs/core_catalog/bindings/document.lm2#L107749):**
 
   ```lm2
-  document\xml\libxml2\xmlOutputBufferFlush(out := input_out)
+  document\xml\libxml2\xmlOutputBufferFlush(input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1900,16 +1900,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_13b82fdb17174b15).
 
-- [`document\xml\xmlOutputBufferGetContent`](../../docs/core_catalog/bindings/document.lm2#L107727)
+- [`document\xml\xmlOutputBufferGetContent`](../../docs/core_catalog/bindings/document.lm2#L107731)
 
   Couple of APIs to get the output without digging into the buffers
 
   **Result:** a pointer to the data or NULL in case of error
 
-  **Call shape:**
+  **Call shape [`xmlOutputBufferGetContent`](../../docs/core_catalog/bindings/document.lm2#L107731):**
 
   ```lm2
-  document\xml\libxml2\xmlOutputBufferGetContent(out := input_out)
+  document\xml\libxml2\xmlOutputBufferGetContent(input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1918,16 +1918,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_36fa4478a7f839b4).
 
-- [`document\xml\xmlOutputBufferGetSize`](../../docs/core_catalog/bindings/document.lm2#L107767)
+- [`document\xml\xmlOutputBufferGetSize`](../../docs/core_catalog/bindings/document.lm2#L107771)
 
   Gives the length of the data currently held in the output buffer
 
   **Result:** 0 in case or error or no data is held, the size otherwise
 
-  **Call shape:**
+  **Call shape [`xmlOutputBufferGetSize`](../../docs/core_catalog/bindings/document.lm2#L107771):**
 
   ```lm2
-  document\xml\libxml2\xmlOutputBufferGetSize(out := input_out)
+  document\xml\libxml2\xmlOutputBufferGetSize(input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1936,17 +1936,17 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b0acfb2bbc0c99d1).
 
-- [`document\xml\xmlOutputBufferWrite`](../../docs/core_catalog/bindings/document.lm2#L103072)
+- [`document\xml\xmlOutputBufferWrite`](../../docs/core_catalog/bindings/document.lm2#L103076)
 
   Write the content of the array in the output I/O buffer This routine handle the I18N transcoding from internal UTF-8 The buffer is lossless, i.e. will store in case of partial or delayed writes.
 
   **Result:** the number of chars immediately written, or -1
   in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlOutputBufferWrite`](../../docs/core_catalog/bindings/document.lm2#L103076):**
 
   ```lm2
-  document\xml\libxml2\xmlOutputBufferWrite(out := input_out; len := input_len; buf := input_buf)
+  document\xml\libxml2\xmlOutputBufferWrite(input_out input_len input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1955,17 +1955,17 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2f6d0793594d4e3a).
 
-- [`document\xml\xmlOutputBufferWriteEscape`](../../docs/core_catalog/bindings/document.lm2#L103040)
+- [`document\xml\xmlOutputBufferWriteEscape`](../../docs/core_catalog/bindings/document.lm2#L103044)
 
   Write the content of the string in the output I/O buffer This routine escapes the characters and then handle the I18N transcoding from internal UTF-8 The buffer is lossless, i.e. will store in case of partial or delayed writes.
 
   **Result:** the number of chars immediately written, or -1
   in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlOutputBufferWriteEscape`](../../docs/core_catalog/bindings/document.lm2#L103044):**
 
   ```lm2
-  document\xml\libxml2\xmlOutputBufferWriteEscape(out := input_out; str := input_str; escaping := input_escaping)
+  document\xml\libxml2\xmlOutputBufferWriteEscape(input_out input_str input_escaping)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1974,17 +1974,17 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d4fc24572133ff98).
 
-- [`document\xml\xmlOutputBufferWriteString`](../../docs/core_catalog/bindings/document.lm2#L103055)
+- [`document\xml\xmlOutputBufferWriteString`](../../docs/core_catalog/bindings/document.lm2#L103059)
 
   Write the content of the string in the output I/O buffer This routine handle the I18N transcoding from internal UTF-8 The buffer is lossless, i.e. will store in case of partial or delayed writes.
 
   **Result:** the number of chars immediately written, or -1
   in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlOutputBufferWriteString`](../../docs/core_catalog/bindings/document.lm2#L103059):**
 
   ```lm2
-  document\xml\libxml2\xmlOutputBufferWriteString(out := input_out; str := input_str)
+  document\xml\libxml2\xmlOutputBufferWriteString(input_out input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1993,13 +1993,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8817d99457424eef).
 
-- [`document\xml\xmlPopOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106490)
+- [`document\xml\xmlPopOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106494)
 
   Remove the top output callbacks from the output stack. This includes the compiled-in I/O.
 
   **Result:** the number of output callback registered or -1 in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlPopOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106494):**
 
   ```lm2
   document\xml\libxml2\xmlPopOutputCallbacks()
@@ -2011,11 +2011,11 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_597b58c48751e0e5).
 
-- [`document\xml\xmlRegisterDefaultOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106627)
+- [`document\xml\xmlRegisterDefaultOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106631)
 
   Registers the default compiled-in I/O handlers.
 
-  **Call shape:**
+  **Call shape [`xmlRegisterDefaultOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106631):**
 
   ```lm2
   document\xml\libxml2\xmlRegisterDefaultOutputCallbacks()
@@ -2027,16 +2027,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5c6005aa2e9838ad).
 
-- [`document\xml\xmlRegisterOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L99176)
+- [`document\xml\xmlRegisterOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L99180)
 
   Register a new set of I/O callback for handling output.
 
   **Result:** the registered handler number or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlRegisterOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L99180):**
 
   ```lm2
-  document\xml\libxml2\xmlRegisterOutputCallbacks(matchFunc := input_matchFunc; openFunc := input_openFunc; writeFunc := input_writeFunc; closeFunc := input_closeFunc)
+  document\xml\libxml2\xmlRegisterOutputCallbacks(input_matchFunc input_openFunc input_writeFunc input_closeFunc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2045,16 +2045,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d4f6ddc2648ac69f).
 
-- [`document\xml\xmlThrDefIndentTreeOutput`](../../docs/core_catalog/bindings/document.lm2#L97545)
+- [`document\xml\xmlThrDefIndentTreeOutput`](../../docs/core_catalog/bindings/document.lm2#L97549)
 
   Set per-thread default value.
 
   **Result:** the old value
 
-  **Call shape:**
+  **Call shape [`xmlThrDefIndentTreeOutput`](../../docs/core_catalog/bindings/document.lm2#L97549):**
 
   ```lm2
-  document\xml\libxml2\xmlThrDefIndentTreeOutput(v := input_v)
+  document\xml\libxml2\xmlThrDefIndentTreeOutput(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2063,16 +2063,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0364f717beb39877).
 
-- [`document\xml\xmlThrDefOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L97400)
+- [`document\xml\xmlThrDefOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L97404)
 
   Set per-thread default value.
 
   **Result:** the old value
 
-  **Call shape:**
+  **Call shape [`xmlThrDefOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L97404):**
 
   ```lm2
-  document\xml\libxml2\xmlThrDefOutputBufferCreateFilenameDefault(func := input_func)
+  document\xml\libxml2\xmlThrDefOutputBufferCreateFilenameDefault(input_func)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2081,16 +2081,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c482a96539f60f02).
 
-- [`document\xml\xmlThrDefSaveNoEmptyTags`](../../docs/core_catalog/bindings/document.lm2#L97578)
+- [`document\xml\xmlThrDefSaveNoEmptyTags`](../../docs/core_catalog/bindings/document.lm2#L97582)
 
   Set per-thread default value.
 
   **Result:** the old value
 
-  **Call shape:**
+  **Call shape [`xmlThrDefSaveNoEmptyTags`](../../docs/core_catalog/bindings/document.lm2#L97582):**
 
   ```lm2
-  document\xml\libxml2\xmlThrDefSaveNoEmptyTags(v := input_v)
+  document\xml\libxml2\xmlThrDefSaveNoEmptyTags(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2099,16 +2099,16 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_618b0caaca492424).
 
-- [`document\xml\xmlThrDefTreeIndentString`](../../docs/core_catalog/bindings/document.lm2#L96579)
+- [`document\xml\xmlThrDefTreeIndentString`](../../docs/core_catalog/bindings/document.lm2#L96583)
 
   Set per-thread default value.
 
   **Result:** the old value
 
-  **Call shape:**
+  **Call shape [`xmlThrDefTreeIndentString`](../../docs/core_catalog/bindings/document.lm2#L96583):**
 
   ```lm2
-  document\xml\libxml2\xmlThrDefTreeIndentString(v := input_v)
+  document\xml\libxml2\xmlThrDefTreeIndentString(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

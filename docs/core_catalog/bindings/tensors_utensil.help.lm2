@@ -56,7 +56,7 @@ C99Help_tensors_utensil:
             @c.ut_tensor: grad_in
             return: float
             run:
-                return: tensor\ut_mse(pred := pred; target := target; grad_in := grad_in)
+                return: tensor\ut_mse(pred target grad_in)
     ---
     Tests:
         []char: file "tensors_utensil.help.lm2"
@@ -74,7 +74,7 @@ C99Help_tensors_utensil:
                 @c.ut_tensor: input00_00 pred
                 @c.ut_tensor: input00_01 target
                 @c.ut_tensor: input00_02 grad_in
-                float: actual00 C99Help_tensors_utensil\Examples\usage\run(pred := input00_00; target := input00_01; grad_in := input00_02)
+                float: actual00 C99Help_tensors_utensil\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (2.0)
                     return: 0
                 return: 1

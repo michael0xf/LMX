@@ -36,10 +36,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_add`](../../docs/core_catalog/bindings/math.lm2#L13452)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_add`](../../docs/core_catalog/bindings/math.lm2#L13452):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_add(a := input_a; b := input_b)
+  math\linear\cglm\glms_vec3_add(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -50,10 +50,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_addadd`](../../docs/core_catalog/bindings/math.lm2#L13370)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_addadd`](../../docs/core_catalog/bindings/math.lm2#L13370):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_addadd(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\glms_vec3_addadd(input_a input_b input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -64,10 +64,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_adds`](../../docs/core_catalog/bindings/math.lm2#L25254)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_adds`](../../docs/core_catalog/bindings/math.lm2#L25254):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_adds(a := input_a; s := input_s)
+  math\linear\cglm\glms_vec3_adds(input_a input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -78,10 +78,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_addsub`](../../docs/core_catalog/bindings/math.lm2#L13377)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_addsub`](../../docs/core_catalog/bindings/math.lm2#L13377):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_addsub(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\glms_vec3_addsub(input_a input_b input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -92,10 +92,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_angle`](../../docs/core_catalog/bindings/math.lm2#L13553)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_angle`](../../docs/core_catalog/bindings/math.lm2#L13553):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_angle(a := input_a; b := input_b)
+  math\linear\cglm\glms_vec3_angle(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -106,10 +106,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_broadcast`](../../docs/core_catalog/bindings/math.lm2#L16691)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_broadcast`](../../docs/core_catalog/bindings/math.lm2#L16691):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_broadcast(val := input_val)
+  math\linear\cglm\glms_vec3_broadcast(input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -120,10 +120,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_center`](../../docs/core_catalog/bindings/math.lm2#L13458)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_center`](../../docs/core_catalog/bindings/math.lm2#L13458):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_center(a := input_a; b := input_b)
+  math\linear\cglm\glms_vec3_center(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -134,10 +134,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_clamp`](../../docs/core_catalog/bindings/math.lm2#L25393)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_clamp`](../../docs/core_catalog/bindings/math.lm2#L25393):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_clamp(v := input_v; minVal := input_minVal; maxVal := input_maxVal)
+  math\linear\cglm\glms_vec3_clamp(input_v input_minVal input_maxVal)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -148,10 +148,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_cross`](../../docs/core_catalog/bindings/math.lm2#L13464)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_cross`](../../docs/core_catalog/bindings/math.lm2#L13464):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_cross(a := input_a; b := input_b)
+  math\linear\cglm\glms_vec3_cross(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -162,10 +162,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_crossn`](../../docs/core_catalog/bindings/math.lm2#L13470)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_crossn`](../../docs/core_catalog/bindings/math.lm2#L13470):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_crossn(a := input_a; b := input_b)
+  math\linear\cglm\glms_vec3_crossn(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -176,10 +176,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_distance`](../../docs/core_catalog/bindings/math.lm2#L13559)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_distance`](../../docs/core_catalog/bindings/math.lm2#L13559):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_distance(a := input_a; b := input_b)
+  math\linear\cglm\glms_vec3_distance(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -190,10 +190,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_distance2`](../../docs/core_catalog/bindings/math.lm2#L13565)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_distance2`](../../docs/core_catalog/bindings/math.lm2#L13565):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_distance2(a := input_a; b := input_b)
+  math\linear\cglm\glms_vec3_distance2(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -204,10 +204,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_div`](../../docs/core_catalog/bindings/math.lm2#L13476)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_div`](../../docs/core_catalog/bindings/math.lm2#L13476):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_div(a := input_a; b := input_b)
+  math\linear\cglm\glms_vec3_div(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -218,10 +218,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_divs`](../../docs/core_catalog/bindings/math.lm2#L25260)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_divs`](../../docs/core_catalog/bindings/math.lm2#L25260):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_divs(a := input_a; s := input_s)
+  math\linear\cglm\glms_vec3_divs(input_a input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -232,10 +232,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_dot`](../../docs/core_catalog/bindings/math.lm2#L13571)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_dot`](../../docs/core_catalog/bindings/math.lm2#L13571):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_dot(a := input_a; b := input_b)
+  math\linear\cglm\glms_vec3_dot(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -246,10 +246,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_eq`](../../docs/core_catalog/bindings/math.lm2#L25301)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_eq`](../../docs/core_catalog/bindings/math.lm2#L25301):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_eq(v := input_v; val := input_val)
+  math\linear\cglm\glms_vec3_eq(input_v input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -260,10 +260,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_eq_all`](../../docs/core_catalog/bindings/math.lm2#L14040)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_eq_all`](../../docs/core_catalog/bindings/math.lm2#L14040):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_eq_all(v := input_v)
+  math\linear\cglm\glms_vec3_eq_all(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -274,10 +274,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L25307)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L25307):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_eq_eps(v := input_v; val := input_val)
+  math\linear\cglm\glms_vec3_eq_eps(input_v input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -288,10 +288,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_eqv`](../../docs/core_catalog/bindings/math.lm2#L13517)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_eqv`](../../docs/core_catalog/bindings/math.lm2#L13517):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_eqv(a := input_a; b := input_b)
+  math\linear\cglm\glms_vec3_eqv(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -302,10 +302,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L13523)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L13523):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_eqv_eps(a := input_a; b := input_b)
+  math\linear\cglm\glms_vec3_eqv_eps(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -316,10 +316,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_faceforward`](../../docs/core_catalog/bindings/math.lm2#L13943)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_faceforward`](../../docs/core_catalog/bindings/math.lm2#L13943):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_faceforward(n := input_n; v := input_v; nref := input_nref)
+  math\linear\cglm\glms_vec3_faceforward(input_n input_v input_nref)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -330,10 +330,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_fill`](../../docs/core_catalog/bindings/math.lm2#L16696)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_fill`](../../docs/core_catalog/bindings/math.lm2#L16696):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_fill(val := input_val)
+  math\linear\cglm\glms_vec3_fill(input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -344,10 +344,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_flipsign`](../../docs/core_catalog/bindings/math.lm2#L13985)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_flipsign`](../../docs/core_catalog/bindings/math.lm2#L13985):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_flipsign(v := input_v)
+  math\linear\cglm\glms_vec3_flipsign(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -358,10 +358,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_floor`](../../docs/core_catalog/bindings/math.lm2#L13990)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_floor`](../../docs/core_catalog/bindings/math.lm2#L13990):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_floor(v := input_v)
+  math\linear\cglm\glms_vec3_floor(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -372,10 +372,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_fract`](../../docs/core_catalog/bindings/math.lm2#L13995)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_fract`](../../docs/core_catalog/bindings/math.lm2#L13995):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_fract(v := input_v)
+  math\linear\cglm\glms_vec3_fract(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -386,10 +386,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_hadd`](../../docs/core_catalog/bindings/math.lm2#L14082)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_hadd`](../../docs/core_catalog/bindings/math.lm2#L14082):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_hadd(v := input_v)
+  math\linear\cglm\glms_vec3_hadd(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -400,10 +400,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_isinf`](../../docs/core_catalog/bindings/math.lm2#L14045)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_isinf`](../../docs/core_catalog/bindings/math.lm2#L14045):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_isinf(v := input_v)
+  math\linear\cglm\glms_vec3_isinf(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -414,10 +414,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_isnan`](../../docs/core_catalog/bindings/math.lm2#L14050)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_isnan`](../../docs/core_catalog/bindings/math.lm2#L14050):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_isnan(v := input_v)
+  math\linear\cglm\glms_vec3_isnan(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -428,10 +428,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_isvalid`](../../docs/core_catalog/bindings/math.lm2#L14055)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_isvalid`](../../docs/core_catalog/bindings/math.lm2#L14055):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_isvalid(v := input_v)
+  math\linear\cglm\glms_vec3_isvalid(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -442,10 +442,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_lerp`](../../docs/core_catalog/bindings/math.lm2#L25166)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_lerp`](../../docs/core_catalog/bindings/math.lm2#L25166):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_lerp(from := input_from; to := input_to; t := input_t)
+  math\linear\cglm\glms_vec3_lerp(input_from input_to input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -456,10 +456,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_lerpc`](../../docs/core_catalog/bindings/math.lm2#L25173)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_lerpc`](../../docs/core_catalog/bindings/math.lm2#L25173):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_lerpc(from := input_from; to := input_to; t := input_t)
+  math\linear\cglm\glms_vec3_lerpc(input_from input_to input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -470,10 +470,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_make`](../../docs/core_catalog/bindings/math.lm2#L9640)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_make`](../../docs/core_catalog/bindings/math.lm2#L9640):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_make(src := input_src)
+  math\linear\cglm\glms_vec3_make(input_src)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -484,10 +484,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_max`](../../docs/core_catalog/bindings/math.lm2#L14087)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_max`](../../docs/core_catalog/bindings/math.lm2#L14087):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_max(v := input_v)
+  math\linear\cglm\glms_vec3_max(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -498,10 +498,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_maxadd`](../../docs/core_catalog/bindings/math.lm2#L13384)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_maxadd`](../../docs/core_catalog/bindings/math.lm2#L13384):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_maxadd(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\glms_vec3_maxadd(input_a input_b input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -512,10 +512,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_maxsub`](../../docs/core_catalog/bindings/math.lm2#L13391)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_maxsub`](../../docs/core_catalog/bindings/math.lm2#L13391):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_maxsub(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\glms_vec3_maxsub(input_a input_b input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -526,10 +526,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_maxv`](../../docs/core_catalog/bindings/math.lm2#L13482)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_maxv`](../../docs/core_catalog/bindings/math.lm2#L13482):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_maxv(a := input_a; b := input_b)
+  math\linear\cglm\glms_vec3_maxv(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -540,10 +540,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_min`](../../docs/core_catalog/bindings/math.lm2#L14092)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_min`](../../docs/core_catalog/bindings/math.lm2#L14092):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_min(v := input_v)
+  math\linear\cglm\glms_vec3_min(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -554,10 +554,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_minadd`](../../docs/core_catalog/bindings/math.lm2#L13398)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_minadd`](../../docs/core_catalog/bindings/math.lm2#L13398):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_minadd(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\glms_vec3_minadd(input_a input_b input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -568,10 +568,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_minsub`](../../docs/core_catalog/bindings/math.lm2#L13405)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_minsub`](../../docs/core_catalog/bindings/math.lm2#L13405):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_minsub(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\glms_vec3_minsub(input_a input_b input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -582,10 +582,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_minv`](../../docs/core_catalog/bindings/math.lm2#L13488)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_minv`](../../docs/core_catalog/bindings/math.lm2#L13488):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_minv(a := input_a; b := input_b)
+  math\linear\cglm\glms_vec3_minv(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -596,10 +596,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_mix`](../../docs/core_catalog/bindings/math.lm2#L25180)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_mix`](../../docs/core_catalog/bindings/math.lm2#L25180):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_mix(from := input_from; to := input_to; t := input_t)
+  math\linear\cglm\glms_vec3_mix(input_from input_to input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -610,10 +610,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_mixc`](../../docs/core_catalog/bindings/math.lm2#L25187)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_mixc`](../../docs/core_catalog/bindings/math.lm2#L25187):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_mixc(from := input_from; to := input_to; t := input_t)
+  math\linear\cglm\glms_vec3_mixc(input_from input_to input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -624,10 +624,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_mods`](../../docs/core_catalog/bindings/math.lm2#L25318)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_mods`](../../docs/core_catalog/bindings/math.lm2#L25318):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_mods(v := input_v; s := input_s)
+  math\linear\cglm\glms_vec3_mods(input_v input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -638,10 +638,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_mul`](../../docs/core_catalog/bindings/math.lm2#L13494)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_mul`](../../docs/core_catalog/bindings/math.lm2#L13494):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_mul(a := input_a; b := input_b)
+  math\linear\cglm\glms_vec3_mul(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -652,10 +652,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_muladd`](../../docs/core_catalog/bindings/math.lm2#L13412)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_muladd`](../../docs/core_catalog/bindings/math.lm2#L13412):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_muladd(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\glms_vec3_muladd(input_a input_b input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -666,10 +666,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_muladds`](../../docs/core_catalog/bindings/math.lm2#L25344)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_muladds`](../../docs/core_catalog/bindings/math.lm2#L25344):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_muladds(a := input_a; s := input_s; dest := input_dest)
+  math\linear\cglm\glms_vec3_muladds(input_a input_s input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -680,10 +680,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_mulsub`](../../docs/core_catalog/bindings/math.lm2#L13419)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_mulsub`](../../docs/core_catalog/bindings/math.lm2#L13419):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_mulsub(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\glms_vec3_mulsub(input_a input_b input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -694,10 +694,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L25351)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L25351):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_mulsubs(a := input_a; s := input_s; dest := input_dest)
+  math\linear\cglm\glms_vec3_mulsubs(input_a input_s input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -708,10 +708,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_negate`](../../docs/core_catalog/bindings/math.lm2#L14000)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_negate`](../../docs/core_catalog/bindings/math.lm2#L14000):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_negate(v := input_v)
+  math\linear\cglm\glms_vec3_negate(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -722,10 +722,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_norm`](../../docs/core_catalog/bindings/math.lm2#L14097)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_norm`](../../docs/core_catalog/bindings/math.lm2#L14097):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_norm(v := input_v)
+  math\linear\cglm\glms_vec3_norm(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -736,10 +736,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_norm2`](../../docs/core_catalog/bindings/math.lm2#L14102)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_norm2`](../../docs/core_catalog/bindings/math.lm2#L14102):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_norm2(v := input_v)
+  math\linear\cglm\glms_vec3_norm2(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -750,10 +750,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_norm_inf`](../../docs/core_catalog/bindings/math.lm2#L14107)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_norm_inf`](../../docs/core_catalog/bindings/math.lm2#L14107):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_norm_inf(v := input_v)
+  math\linear\cglm\glms_vec3_norm_inf(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -764,10 +764,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_norm_one`](../../docs/core_catalog/bindings/math.lm2#L14112)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_norm_one`](../../docs/core_catalog/bindings/math.lm2#L14112):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_norm_one(v := input_v)
+  math\linear\cglm\glms_vec3_norm_one(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -778,10 +778,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_normalize`](../../docs/core_catalog/bindings/math.lm2#L14005)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_normalize`](../../docs/core_catalog/bindings/math.lm2#L14005):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_normalize(v := input_v)
+  math\linear\cglm\glms_vec3_normalize(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -792,7 +792,7 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_one`](../../docs/core_catalog/bindings/math.lm2#L27778)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_one`](../../docs/core_catalog/bindings/math.lm2#L27778):**
 
   ```lm2
   math\linear\cglm\glms_vec3_one()
@@ -806,10 +806,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_ortho`](../../docs/core_catalog/bindings/math.lm2#L14010)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_ortho`](../../docs/core_catalog/bindings/math.lm2#L14010):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_ortho(v := input_v)
+  math\linear\cglm\glms_vec3_ortho(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -820,10 +820,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_pack`](../../docs/core_catalog/bindings/math.lm2#L18947)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_pack`](../../docs/core_catalog/bindings/math.lm2#L18947):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_pack(dst := input_dst; src := input_src; len := input_len)
+  math\linear\cglm\glms_vec3_pack(input_dst input_src input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -834,10 +834,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_print`](../../docs/core_catalog/bindings/math.lm2#L24994)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_print`](../../docs/core_catalog/bindings/math.lm2#L24994):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_print(vec := input_vec; ostream := input_ostream)
+  math\linear\cglm\glms_vec3_print(input_vec input_ostream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -848,10 +848,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_proj`](../../docs/core_catalog/bindings/math.lm2#L13500)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_proj`](../../docs/core_catalog/bindings/math.lm2#L13500):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_proj(a := input_a; b := input_b)
+  math\linear\cglm\glms_vec3_proj(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -862,10 +862,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_reflect`](../../docs/core_catalog/bindings/math.lm2#L14123)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_reflect`](../../docs/core_catalog/bindings/math.lm2#L14123):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_reflect(v := input_v; n := input_n)
+  math\linear\cglm\glms_vec3_reflect(input_v input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -876,10 +876,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_refract`](../../docs/core_catalog/bindings/math.lm2#L25230)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_refract`](../../docs/core_catalog/bindings/math.lm2#L25230):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_refract(v := input_v; n := input_n; eta := input_eta; dest := input_dest)
+  math\linear\cglm\glms_vec3_refract(input_v input_n input_eta input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -890,10 +890,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_rotate`](../../docs/core_catalog/bindings/math.lm2#L25379)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_rotate`](../../docs/core_catalog/bindings/math.lm2#L25379):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_rotate(v := input_v; angle := input_angle; axis := input_axis)
+  math\linear\cglm\glms_vec3_rotate(input_v input_angle input_axis)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -904,10 +904,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_rotate_m3`](../../docs/core_catalog/bindings/math.lm2#L19913)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_rotate_m3`](../../docs/core_catalog/bindings/math.lm2#L19913):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_rotate_m3(m := input_m; v := input_v)
+  math\linear\cglm\glms_vec3_rotate_m3(input_m input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -918,10 +918,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_rotate_m4`](../../docs/core_catalog/bindings/math.lm2#L22294)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_rotate_m4`](../../docs/core_catalog/bindings/math.lm2#L22294):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_rotate_m4(m := input_m; v := input_v)
+  math\linear\cglm\glms_vec3_rotate_m4(input_m input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -932,10 +932,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_scale`](../../docs/core_catalog/bindings/math.lm2#L25324)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_scale`](../../docs/core_catalog/bindings/math.lm2#L25324):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_scale(v := input_v; s := input_s)
+  math\linear\cglm\glms_vec3_scale(input_v input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -946,10 +946,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_scale_as`](../../docs/core_catalog/bindings/math.lm2#L25330)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_scale_as`](../../docs/core_catalog/bindings/math.lm2#L25330):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_scale_as(v := input_v; s := input_s)
+  math\linear\cglm\glms_vec3_scale_as(input_v input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -960,10 +960,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_sign`](../../docs/core_catalog/bindings/math.lm2#L14015)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_sign`](../../docs/core_catalog/bindings/math.lm2#L14015):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_sign(v := input_v)
+  math\linear\cglm\glms_vec3_sign(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -974,10 +974,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L25194)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L25194):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_smoothinterp(from := input_from; to := input_to; t := input_t)
+  math\linear\cglm\glms_vec3_smoothinterp(input_from input_to input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -988,10 +988,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L25201)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L25201):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_smoothinterpc(from := input_from; to := input_to; t := input_t)
+  math\linear\cglm\glms_vec3_smoothinterpc(input_from input_to input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1002,10 +1002,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L13759)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L13759):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_smoothstep(edge0 := input_edge0; edge1 := input_edge1; x := input_x)
+  math\linear\cglm\glms_vec3_smoothstep(input_edge0 input_edge1 input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1016,10 +1016,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_smoothstep_uni`](../../docs/core_catalog/bindings/math.lm2#L27122)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_smoothstep_uni`](../../docs/core_catalog/bindings/math.lm2#L27122):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_smoothstep_uni(edge0 := input_edge0; edge1 := input_edge1; x := input_x)
+  math\linear\cglm\glms_vec3_smoothstep_uni(input_edge0 input_edge1 input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1030,10 +1030,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_sqrt`](../../docs/core_catalog/bindings/math.lm2#L14020)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_sqrt`](../../docs/core_catalog/bindings/math.lm2#L14020):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_sqrt(v := input_v)
+  math\linear\cglm\glms_vec3_sqrt(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1044,10 +1044,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_step`](../../docs/core_catalog/bindings/math.lm2#L13770)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_step`](../../docs/core_catalog/bindings/math.lm2#L13770):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_step(edge := input_edge; x := input_x)
+  math\linear\cglm\glms_vec3_step(input_edge input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1058,10 +1058,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_stepr`](../../docs/core_catalog/bindings/math.lm2#L25277)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_stepr`](../../docs/core_catalog/bindings/math.lm2#L25277):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_stepr(edge := input_edge; x := input_x)
+  math\linear\cglm\glms_vec3_stepr(input_edge input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1072,10 +1072,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_steps`](../../docs/core_catalog/bindings/math.lm2#L26931)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_steps`](../../docs/core_catalog/bindings/math.lm2#L26931):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_steps(edge := input_edge; x := input_x)
+  math\linear\cglm\glms_vec3_steps(input_edge input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1086,10 +1086,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_sub`](../../docs/core_catalog/bindings/math.lm2#L13506)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_sub`](../../docs/core_catalog/bindings/math.lm2#L13506):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_sub(a := input_a; b := input_b)
+  math\linear\cglm\glms_vec3_sub(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1100,10 +1100,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L13426)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L13426):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_subadd(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\glms_vec3_subadd(input_a input_b input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1114,10 +1114,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_subs`](../../docs/core_catalog/bindings/math.lm2#L25266)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_subs`](../../docs/core_catalog/bindings/math.lm2#L25266):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_subs(a := input_a; s := input_s)
+  math\linear\cglm\glms_vec3_subs(input_a input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1128,10 +1128,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L13433)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L13433):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_subsub(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\glms_vec3_subsub(input_a input_b input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1142,10 +1142,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_swizzle`](../../docs/core_catalog/bindings/math.lm2#L25405)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_swizzle`](../../docs/core_catalog/bindings/math.lm2#L25405):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_swizzle(v := input_v; mask := input_mask)
+  math\linear\cglm\glms_vec3_swizzle(input_v input_mask)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1156,10 +1156,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_unpack`](../../docs/core_catalog/bindings/math.lm2#L18778)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_unpack`](../../docs/core_catalog/bindings/math.lm2#L18778):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_unpack(dst := input_dst; src := input_src; len := input_len)
+  math\linear\cglm\glms_vec3_unpack(input_dst input_src input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1170,7 +1170,7 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec3_zero`](../../docs/core_catalog/bindings/math.lm2#L27783)
 
-  **Call shape:**
+  **Call shape [`glms_vec3_zero`](../../docs/core_catalog/bindings/math.lm2#L27783):**
 
   ```lm2
   math\linear\cglm\glms_vec3_zero()
@@ -1184,10 +1184,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\linmath\vec3_add`](../../docs/core_catalog/bindings/math.lm2#L32131)
 
-  **Call shape:**
+  **Call shape [`vec3_add`](../../docs/core_catalog/bindings/math.lm2#L32131):**
 
   ```lm2
-  math\linear\linmath\vec3_add(r := input_r; a := input_a; b := input_b)
+  math\linear\linmath\vec3_add(input_r input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1198,10 +1198,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\vec3_dup`](../../docs/core_catalog/bindings/math.lm2#L32108)
 
-  **Call shape:**
+  **Call shape [`vec3_dup`](../../docs/core_catalog/bindings/math.lm2#L32108):**
 
   ```lm2
-  math\linear\linmath\vec3_dup(r := input_r; src := input_src)
+  math\linear\linmath\vec3_dup(input_r input_src)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1212,10 +1212,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\vec3_len`](../../docs/core_catalog/bindings/math.lm2#L31643)
 
-  **Call shape:**
+  **Call shape [`vec3_len`](../../docs/core_catalog/bindings/math.lm2#L31643):**
 
   ```lm2
-  math\linear\linmath\vec3_len(v := input_v)
+  math\linear\linmath\vec3_len(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1226,10 +1226,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\linmath\vec3_max`](../../docs/core_catalog/bindings/math.lm2#L32138)
 
-  **Call shape:**
+  **Call shape [`vec3_max`](../../docs/core_catalog/bindings/math.lm2#L32138):**
 
   ```lm2
-  math\linear\linmath\vec3_max(r := input_r; a := input_a; b := input_b)
+  math\linear\linmath\vec3_max(input_r input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1240,10 +1240,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\linmath\vec3_min`](../../docs/core_catalog/bindings/math.lm2#L32145)
 
-  **Call shape:**
+  **Call shape [`vec3_min`](../../docs/core_catalog/bindings/math.lm2#L32145):**
 
   ```lm2
-  math\linear\linmath\vec3_min(r := input_r; a := input_a; b := input_b)
+  math\linear\linmath\vec3_min(input_r input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1254,10 +1254,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\vec3_mul_cross`](../../docs/core_catalog/bindings/math.lm2#L32152)
 
-  **Call shape:**
+  **Call shape [`vec3_mul_cross`](../../docs/core_catalog/bindings/math.lm2#L32152):**
 
   ```lm2
-  math\linear\linmath\vec3_mul_cross(r := input_r; a := input_a; b := input_b)
+  math\linear\linmath\vec3_mul_cross(input_r input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1268,10 +1268,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\vec3_mul_inner`](../../docs/core_catalog/bindings/math.lm2#L31634)
 
-  **Call shape:**
+  **Call shape [`vec3_mul_inner`](../../docs/core_catalog/bindings/math.lm2#L31634):**
 
   ```lm2
-  math\linear\linmath\vec3_mul_inner(a := input_a; b := input_b)
+  math\linear\linmath\vec3_mul_inner(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1282,10 +1282,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\linmath\vec3_norm`](../../docs/core_catalog/bindings/math.lm2#L32118)
 
-  **Call shape:**
+  **Call shape [`vec3_norm`](../../docs/core_catalog/bindings/math.lm2#L32118):**
 
   ```lm2
-  math\linear\linmath\vec3_norm(r := input_r; v := input_v)
+  math\linear\linmath\vec3_norm(input_r input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1296,10 +1296,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\linmath\vec3_reflect`](../../docs/core_catalog/bindings/math.lm2#L32171)
 
-  **Call shape:**
+  **Call shape [`vec3_reflect`](../../docs/core_catalog/bindings/math.lm2#L32171):**
 
   ```lm2
-  math\linear\linmath\vec3_reflect(r := input_r; v := input_v; n := input_n)
+  math\linear\linmath\vec3_reflect(input_r input_v input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1310,10 +1310,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\linmath\vec3_scale`](../../docs/core_catalog/bindings/math.lm2#L32184)
 
-  **Call shape:**
+  **Call shape [`vec3_scale`](../../docs/core_catalog/bindings/math.lm2#L32184):**
 
   ```lm2
-  math\linear\linmath\vec3_scale(r := input_r; v := input_v; s := input_s)
+  math\linear\linmath\vec3_scale(input_r input_v input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1324,10 +1324,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\linmath\vec3_sub`](../../docs/core_catalog/bindings/math.lm2#L32159)
 
-  **Call shape:**
+  **Call shape [`vec3_sub`](../../docs/core_catalog/bindings/math.lm2#L32159):**
 
   ```lm2
-  math\linear\linmath\vec3_sub(r := input_r; a := input_a; b := input_b)
+  math\linear\linmath\vec3_sub(input_r input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1354,10 +1354,10 @@ Vector components, arithmetic, norms, directions and products.
 
   **Result:** destination
 
-  **Call shape:**
+  **Call shape [`glms_vec4`](../../docs/core_catalog/bindings/math.lm2#L25290):**
 
   ```lm2
-  math\linear\cglm\glms_vec4(v3 := input_v3; last := input_last)
+  math\linear\cglm\glms_vec4(input_v3 input_last)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1368,10 +1368,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_`](../../docs/core_catalog/bindings/math.lm2#L7778)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_`](../../docs/core_catalog/bindings/math.lm2#L7778):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_(arg1 := input_arg1)
+  math\linear\cglm\glms_vec4_(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1382,10 +1382,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_abs`](../../docs/core_catalog/bindings/math.lm2#L15202)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_abs`](../../docs/core_catalog/bindings/math.lm2#L15202):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_abs(v := input_v)
+  math\linear\cglm\glms_vec4_abs(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1396,10 +1396,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_add`](../../docs/core_catalog/bindings/math.lm2#L15042)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_add`](../../docs/core_catalog/bindings/math.lm2#L15042):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_add(a := input_a; b := input_b)
+  math\linear\cglm\glms_vec4_add(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1410,10 +1410,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L14968)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L14968):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_addadd(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\glms_vec4_addadd(input_a input_b input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1424,10 +1424,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_adds`](../../docs/core_catalog/bindings/math.lm2#L26073)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_adds`](../../docs/core_catalog/bindings/math.lm2#L26073):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_adds(v := input_v; s := input_s)
+  math\linear\cglm\glms_vec4_adds(input_v input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1438,10 +1438,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L14975)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L14975):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_addsub(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\glms_vec4_addsub(input_a input_b input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1452,10 +1452,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_broadcast`](../../docs/core_catalog/bindings/math.lm2#L16705)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_broadcast`](../../docs/core_catalog/bindings/math.lm2#L16705):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_broadcast(val := input_val)
+  math\linear\cglm\glms_vec4_broadcast(input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1466,10 +1466,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L26138)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L26138):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_clamp(v := input_v; minVal := input_minVal; maxVal := input_maxVal)
+  math\linear\cglm\glms_vec4_clamp(input_v input_minVal input_maxVal)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1480,10 +1480,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_copy`](../../docs/core_catalog/bindings/math.lm2#L15207)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_copy`](../../docs/core_catalog/bindings/math.lm2#L15207):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_copy(v := input_v)
+  math\linear\cglm\glms_vec4_copy(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1494,10 +1494,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_copy3`](../../docs/core_catalog/bindings/math.lm2#L15286)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_copy3`](../../docs/core_catalog/bindings/math.lm2#L15286):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_copy3(v := input_v)
+  math\linear\cglm\glms_vec4_copy3(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1508,10 +1508,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_cubic`](../../docs/core_catalog/bindings/math.lm2#L16289)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_cubic`](../../docs/core_catalog/bindings/math.lm2#L16289):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_cubic(s := input_s)
+  math\linear\cglm\glms_vec4_cubic(input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1522,10 +1522,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_distance`](../../docs/core_catalog/bindings/math.lm2#L15100)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_distance`](../../docs/core_catalog/bindings/math.lm2#L15100):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_distance(a := input_a; b := input_b)
+  math\linear\cglm\glms_vec4_distance(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1536,10 +1536,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L15106)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L15106):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_distance2(a := input_a; b := input_b)
+  math\linear\cglm\glms_vec4_distance2(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1550,10 +1550,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_div`](../../docs/core_catalog/bindings/math.lm2#L15048)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_div`](../../docs/core_catalog/bindings/math.lm2#L15048):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_div(a := input_a; b := input_b)
+  math\linear\cglm\glms_vec4_div(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1564,10 +1564,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_divs`](../../docs/core_catalog/bindings/math.lm2#L26079)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_divs`](../../docs/core_catalog/bindings/math.lm2#L26079):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_divs(v := input_v; s := input_s)
+  math\linear\cglm\glms_vec4_divs(input_v input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1578,10 +1578,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_dot`](../../docs/core_catalog/bindings/math.lm2#L15112)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_dot`](../../docs/core_catalog/bindings/math.lm2#L15112):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_dot(a := input_a; b := input_b)
+  math\linear\cglm\glms_vec4_dot(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1592,10 +1592,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_eq`](../../docs/core_catalog/bindings/math.lm2#L26056)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_eq`](../../docs/core_catalog/bindings/math.lm2#L26056):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_eq(v := input_v; val := input_val)
+  math\linear\cglm\glms_vec4_eq(input_v input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1606,10 +1606,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_eq_all`](../../docs/core_catalog/bindings/math.lm2#L15262)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_eq_all`](../../docs/core_catalog/bindings/math.lm2#L15262):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_eq_all(v := input_v)
+  math\linear\cglm\glms_vec4_eq_all(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1620,10 +1620,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L26062)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L26062):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_eq_eps(v := input_v; val := input_val)
+  math\linear\cglm\glms_vec4_eq_eps(input_v input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1634,10 +1634,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_eqv`](../../docs/core_catalog/bindings/math.lm2#L15083)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_eqv`](../../docs/core_catalog/bindings/math.lm2#L15083):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_eqv(a := input_a; b := input_b)
+  math\linear\cglm\glms_vec4_eqv(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1648,10 +1648,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L15089)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L15089):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_eqv_eps(a := input_a; b := input_b)
+  math\linear\cglm\glms_vec4_eqv_eps(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1662,10 +1662,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_fill`](../../docs/core_catalog/bindings/math.lm2#L16710)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_fill`](../../docs/core_catalog/bindings/math.lm2#L16710):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_fill(val := input_val)
+  math\linear\cglm\glms_vec4_fill(input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1676,10 +1676,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_floor`](../../docs/core_catalog/bindings/math.lm2#L15212)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_floor`](../../docs/core_catalog/bindings/math.lm2#L15212):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_floor(v := input_v)
+  math\linear\cglm\glms_vec4_floor(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1690,10 +1690,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_fract`](../../docs/core_catalog/bindings/math.lm2#L15217)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_fract`](../../docs/core_catalog/bindings/math.lm2#L15217):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_fract(v := input_v)
+  math\linear\cglm\glms_vec4_fract(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1704,10 +1704,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_hadd`](../../docs/core_catalog/bindings/math.lm2#L15295)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_hadd`](../../docs/core_catalog/bindings/math.lm2#L15295):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_hadd(v := input_v)
+  math\linear\cglm\glms_vec4_hadd(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1718,10 +1718,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_isinf`](../../docs/core_catalog/bindings/math.lm2#L15267)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_isinf`](../../docs/core_catalog/bindings/math.lm2#L15267):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_isinf(v := input_v)
+  math\linear\cglm\glms_vec4_isinf(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1732,10 +1732,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_isnan`](../../docs/core_catalog/bindings/math.lm2#L15272)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_isnan`](../../docs/core_catalog/bindings/math.lm2#L15272):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_isnan(v := input_v)
+  math\linear\cglm\glms_vec4_isnan(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1746,10 +1746,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_isvalid`](../../docs/core_catalog/bindings/math.lm2#L15277)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_isvalid`](../../docs/core_catalog/bindings/math.lm2#L15277):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_isvalid(v := input_v)
+  math\linear\cglm\glms_vec4_isvalid(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1760,10 +1760,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_lerp`](../../docs/core_catalog/bindings/math.lm2#L25982)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_lerp`](../../docs/core_catalog/bindings/math.lm2#L25982):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_lerp(from := input_from; to := input_to; t := input_t)
+  math\linear\cglm\glms_vec4_lerp(input_from input_to input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1774,10 +1774,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_lerpc`](../../docs/core_catalog/bindings/math.lm2#L25989)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_lerpc`](../../docs/core_catalog/bindings/math.lm2#L25989):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_lerpc(from := input_from; to := input_to; t := input_t)
+  math\linear\cglm\glms_vec4_lerpc(input_from input_to input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1788,10 +1788,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_make`](../../docs/core_catalog/bindings/math.lm2#L9649)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_make`](../../docs/core_catalog/bindings/math.lm2#L9649):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_make(src := input_src)
+  math\linear\cglm\glms_vec4_make(input_src)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1802,10 +1802,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_max`](../../docs/core_catalog/bindings/math.lm2#L15300)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_max`](../../docs/core_catalog/bindings/math.lm2#L15300):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_max(v := input_v)
+  math\linear\cglm\glms_vec4_max(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1816,10 +1816,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_maxadd`](../../docs/core_catalog/bindings/math.lm2#L14982)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_maxadd`](../../docs/core_catalog/bindings/math.lm2#L14982):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_maxadd(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\glms_vec4_maxadd(input_a input_b input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1830,10 +1830,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_maxsub`](../../docs/core_catalog/bindings/math.lm2#L14989)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_maxsub`](../../docs/core_catalog/bindings/math.lm2#L14989):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_maxsub(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\glms_vec4_maxsub(input_a input_b input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1844,10 +1844,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_maxv`](../../docs/core_catalog/bindings/math.lm2#L15054)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_maxv`](../../docs/core_catalog/bindings/math.lm2#L15054):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_maxv(a := input_a; b := input_b)
+  math\linear\cglm\glms_vec4_maxv(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1858,10 +1858,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_min`](../../docs/core_catalog/bindings/math.lm2#L15305)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_min`](../../docs/core_catalog/bindings/math.lm2#L15305):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_min(v := input_v)
+  math\linear\cglm\glms_vec4_min(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1872,10 +1872,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_minadd`](../../docs/core_catalog/bindings/math.lm2#L14996)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_minadd`](../../docs/core_catalog/bindings/math.lm2#L14996):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_minadd(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\glms_vec4_minadd(input_a input_b input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1886,10 +1886,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_minsub`](../../docs/core_catalog/bindings/math.lm2#L15003)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_minsub`](../../docs/core_catalog/bindings/math.lm2#L15003):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_minsub(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\glms_vec4_minsub(input_a input_b input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1900,10 +1900,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_minv`](../../docs/core_catalog/bindings/math.lm2#L15060)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_minv`](../../docs/core_catalog/bindings/math.lm2#L15060):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_minv(a := input_a; b := input_b)
+  math\linear\cglm\glms_vec4_minv(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1914,10 +1914,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_mix`](../../docs/core_catalog/bindings/math.lm2#L25996)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_mix`](../../docs/core_catalog/bindings/math.lm2#L25996):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_mix(from := input_from; to := input_to; t := input_t)
+  math\linear\cglm\glms_vec4_mix(input_from input_to input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1928,10 +1928,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_mixc`](../../docs/core_catalog/bindings/math.lm2#L26003)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_mixc`](../../docs/core_catalog/bindings/math.lm2#L26003):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_mixc(from := input_from; to := input_to; t := input_t)
+  math\linear\cglm\glms_vec4_mixc(input_from input_to input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1942,10 +1942,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_mods`](../../docs/core_catalog/bindings/math.lm2#L26085)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_mods`](../../docs/core_catalog/bindings/math.lm2#L26085):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_mods(v := input_v; s := input_s)
+  math\linear\cglm\glms_vec4_mods(input_v input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1956,10 +1956,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_mul`](../../docs/core_catalog/bindings/math.lm2#L15066)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_mul`](../../docs/core_catalog/bindings/math.lm2#L15066):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_mul(a := input_a; b := input_b)
+  math\linear\cglm\glms_vec4_mul(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1970,10 +1970,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_muladd`](../../docs/core_catalog/bindings/math.lm2#L15010)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_muladd`](../../docs/core_catalog/bindings/math.lm2#L15010):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_muladd(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\glms_vec4_muladd(input_a input_b input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1984,10 +1984,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_muladds`](../../docs/core_catalog/bindings/math.lm2#L26117)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_muladds`](../../docs/core_catalog/bindings/math.lm2#L26117):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_muladds(a := input_a; s := input_s; dest := input_dest)
+  math\linear\cglm\glms_vec4_muladds(input_a input_s input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1998,10 +1998,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_mulsub`](../../docs/core_catalog/bindings/math.lm2#L15017)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_mulsub`](../../docs/core_catalog/bindings/math.lm2#L15017):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_mulsub(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\glms_vec4_mulsub(input_a input_b input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2012,10 +2012,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L26124)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L26124):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_mulsubs(a := input_a; s := input_s; dest := input_dest)
+  math\linear\cglm\glms_vec4_mulsubs(input_a input_s input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2026,10 +2026,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_negate`](../../docs/core_catalog/bindings/math.lm2#L15222)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_negate`](../../docs/core_catalog/bindings/math.lm2#L15222):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_negate(v := input_v)
+  math\linear\cglm\glms_vec4_negate(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2040,10 +2040,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_norm`](../../docs/core_catalog/bindings/math.lm2#L15310)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_norm`](../../docs/core_catalog/bindings/math.lm2#L15310):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_norm(v := input_v)
+  math\linear\cglm\glms_vec4_norm(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2054,10 +2054,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_norm2`](../../docs/core_catalog/bindings/math.lm2#L15315)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_norm2`](../../docs/core_catalog/bindings/math.lm2#L15315):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_norm2(v := input_v)
+  math\linear\cglm\glms_vec4_norm2(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2068,10 +2068,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_norm_inf`](../../docs/core_catalog/bindings/math.lm2#L15320)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_norm_inf`](../../docs/core_catalog/bindings/math.lm2#L15320):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_norm_inf(v := input_v)
+  math\linear\cglm\glms_vec4_norm_inf(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2082,10 +2082,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_norm_one`](../../docs/core_catalog/bindings/math.lm2#L15325)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_norm_one`](../../docs/core_catalog/bindings/math.lm2#L15325):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_norm_one(v := input_v)
+  math\linear\cglm\glms_vec4_norm_one(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2096,10 +2096,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_normalize`](../../docs/core_catalog/bindings/math.lm2#L15227)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_normalize`](../../docs/core_catalog/bindings/math.lm2#L15227):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_normalize(v := input_v)
+  math\linear\cglm\glms_vec4_normalize(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2110,7 +2110,7 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_one`](../../docs/core_catalog/bindings/math.lm2#L27791)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_one`](../../docs/core_catalog/bindings/math.lm2#L27791):**
 
   ```lm2
   math\linear\cglm\glms_vec4_one()
@@ -2124,10 +2124,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_pack`](../../docs/core_catalog/bindings/math.lm2#L19036)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_pack`](../../docs/core_catalog/bindings/math.lm2#L19036):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_pack(dst := input_dst; src := input_src; len := input_len)
+  math\linear\cglm\glms_vec4_pack(input_dst input_src input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2138,10 +2138,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_print`](../../docs/core_catalog/bindings/math.lm2#L25927)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_print`](../../docs/core_catalog/bindings/math.lm2#L25927):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_print(vec := input_vec; ostream := input_ostream)
+  math\linear\cglm\glms_vec4_print(input_vec input_ostream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2152,10 +2152,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_reflect`](../../docs/core_catalog/bindings/math.lm2#L15336)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_reflect`](../../docs/core_catalog/bindings/math.lm2#L15336):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_reflect(v := input_v; n := input_n)
+  math\linear\cglm\glms_vec4_reflect(input_v input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2166,10 +2166,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_refract`](../../docs/core_catalog/bindings/math.lm2#L26033)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_refract`](../../docs/core_catalog/bindings/math.lm2#L26033):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_refract(v := input_v; n := input_n; eta := input_eta; dest := input_dest)
+  math\linear\cglm\glms_vec4_refract(input_v input_n input_eta input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2180,10 +2180,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_scale`](../../docs/core_catalog/bindings/math.lm2#L26091)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_scale`](../../docs/core_catalog/bindings/math.lm2#L26091):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_scale(v := input_v; s := input_s)
+  math\linear\cglm\glms_vec4_scale(input_v input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2194,10 +2194,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_scale_as`](../../docs/core_catalog/bindings/math.lm2#L26097)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_scale_as`](../../docs/core_catalog/bindings/math.lm2#L26097):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_scale_as(v := input_v; s := input_s)
+  math\linear\cglm\glms_vec4_scale_as(input_v input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2208,10 +2208,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_sign`](../../docs/core_catalog/bindings/math.lm2#L15232)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_sign`](../../docs/core_catalog/bindings/math.lm2#L15232):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_sign(v := input_v)
+  math\linear\cglm\glms_vec4_sign(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2222,10 +2222,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L26010)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L26010):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_smoothinterp(from := input_from; to := input_to; t := input_t)
+  math\linear\cglm\glms_vec4_smoothinterp(input_from input_to input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2236,10 +2236,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L26017)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L26017):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_smoothinterpc(from := input_from; to := input_to; t := input_t)
+  math\linear\cglm\glms_vec4_smoothinterpc(input_from input_to input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2250,10 +2250,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L15125)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L15125):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_smoothstep(edge0 := input_edge0; edge1 := input_edge1; x := input_x)
+  math\linear\cglm\glms_vec4_smoothstep(input_edge0 input_edge1 input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2264,10 +2264,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_smoothstep_uni`](../../docs/core_catalog/bindings/math.lm2#L27160)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_smoothstep_uni`](../../docs/core_catalog/bindings/math.lm2#L27160):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_smoothstep_uni(edge0 := input_edge0; edge1 := input_edge1; x := input_x)
+  math\linear\cglm\glms_vec4_smoothstep_uni(input_edge0 input_edge1 input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2278,10 +2278,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_sqrt`](../../docs/core_catalog/bindings/math.lm2#L15237)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_sqrt`](../../docs/core_catalog/bindings/math.lm2#L15237):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_sqrt(v := input_v)
+  math\linear\cglm\glms_vec4_sqrt(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2292,10 +2292,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_step`](../../docs/core_catalog/bindings/math.lm2#L15136)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_step`](../../docs/core_catalog/bindings/math.lm2#L15136):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_step(edge := input_edge; x := input_x)
+  math\linear\cglm\glms_vec4_step(input_edge input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2306,10 +2306,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_stepr`](../../docs/core_catalog/bindings/math.lm2#L26045)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_stepr`](../../docs/core_catalog/bindings/math.lm2#L26045):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_stepr(edge := input_edge; x := input_x)
+  math\linear\cglm\glms_vec4_stepr(input_edge input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2320,10 +2320,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_steps`](../../docs/core_catalog/bindings/math.lm2#L26999)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_steps`](../../docs/core_catalog/bindings/math.lm2#L26999):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_steps(edge := input_edge; x := input_x)
+  math\linear\cglm\glms_vec4_steps(input_edge input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2334,10 +2334,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_sub`](../../docs/core_catalog/bindings/math.lm2#L15072)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_sub`](../../docs/core_catalog/bindings/math.lm2#L15072):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_sub(a := input_a; b := input_b)
+  math\linear\cglm\glms_vec4_sub(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2348,10 +2348,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_subadd`](../../docs/core_catalog/bindings/math.lm2#L15024)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_subadd`](../../docs/core_catalog/bindings/math.lm2#L15024):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_subadd(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\glms_vec4_subadd(input_a input_b input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2362,10 +2362,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_subs`](../../docs/core_catalog/bindings/math.lm2#L26103)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_subs`](../../docs/core_catalog/bindings/math.lm2#L26103):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_subs(v := input_v; s := input_s)
+  math\linear\cglm\glms_vec4_subs(input_v input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2376,10 +2376,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_subsub`](../../docs/core_catalog/bindings/math.lm2#L15031)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_subsub`](../../docs/core_catalog/bindings/math.lm2#L15031):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_subsub(a := input_a; b := input_b; dest := input_dest)
+  math\linear\cglm\glms_vec4_subsub(input_a input_b input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2390,10 +2390,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_swizzle`](../../docs/core_catalog/bindings/math.lm2#L26150)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_swizzle`](../../docs/core_catalog/bindings/math.lm2#L26150):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_swizzle(v := input_v; mask := input_mask)
+  math\linear\cglm\glms_vec4_swizzle(input_v input_mask)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2404,10 +2404,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L15242)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L15242):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_ucopy(v := input_v)
+  math\linear\cglm\glms_vec4_ucopy(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2418,10 +2418,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_unpack`](../../docs/core_catalog/bindings/math.lm2#L18960)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_unpack`](../../docs/core_catalog/bindings/math.lm2#L18960):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_unpack(dst := input_dst; src := input_src; len := input_len)
+  math\linear\cglm\glms_vec4_unpack(input_dst input_src input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2432,7 +2432,7 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\glms_vec4_zero`](../../docs/core_catalog/bindings/math.lm2#L27796)
 
-  **Call shape:**
+  **Call shape [`glms_vec4_zero`](../../docs/core_catalog/bindings/math.lm2#L27796):**
 
   ```lm2
   math\linear\cglm\glms_vec4_zero()
@@ -2446,10 +2446,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\linmath\vec4_add`](../../docs/core_catalog/bindings/math.lm2#L32251)
 
-  **Call shape:**
+  **Call shape [`vec4_add`](../../docs/core_catalog/bindings/math.lm2#L32251):**
 
   ```lm2
-  math\linear\linmath\vec4_add(r := input_r; a := input_a; b := input_b)
+  math\linear\linmath\vec4_add(input_r input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2460,10 +2460,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\vec4_dup`](../../docs/core_catalog/bindings/math.lm2#L32228)
 
-  **Call shape:**
+  **Call shape [`vec4_dup`](../../docs/core_catalog/bindings/math.lm2#L32228):**
 
   ```lm2
-  math\linear\linmath\vec4_dup(r := input_r; src := input_src)
+  math\linear\linmath\vec4_dup(input_r input_src)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2474,10 +2474,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\vec4_len`](../../docs/core_catalog/bindings/math.lm2#L31664)
 
-  **Call shape:**
+  **Call shape [`vec4_len`](../../docs/core_catalog/bindings/math.lm2#L31664):**
 
   ```lm2
-  math\linear\linmath\vec4_len(v := input_v)
+  math\linear\linmath\vec4_len(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2488,10 +2488,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\linmath\vec4_max`](../../docs/core_catalog/bindings/math.lm2#L32258)
 
-  **Call shape:**
+  **Call shape [`vec4_max`](../../docs/core_catalog/bindings/math.lm2#L32258):**
 
   ```lm2
-  math\linear\linmath\vec4_max(r := input_r; a := input_a; b := input_b)
+  math\linear\linmath\vec4_max(input_r input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2502,10 +2502,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\linmath\vec4_min`](../../docs/core_catalog/bindings/math.lm2#L32265)
 
-  **Call shape:**
+  **Call shape [`vec4_min`](../../docs/core_catalog/bindings/math.lm2#L32265):**
 
   ```lm2
-  math\linear\linmath\vec4_min(r := input_r; a := input_a; b := input_b)
+  math\linear\linmath\vec4_min(input_r input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2516,10 +2516,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\vec4_mul_cross`](../../docs/core_catalog/bindings/math.lm2#L32272)
 
-  **Call shape:**
+  **Call shape [`vec4_mul_cross`](../../docs/core_catalog/bindings/math.lm2#L32272):**
 
   ```lm2
-  math\linear\linmath\vec4_mul_cross(r := input_r; a := input_a; b := input_b)
+  math\linear\linmath\vec4_mul_cross(input_r input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2530,10 +2530,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\vec4_mul_inner`](../../docs/core_catalog/bindings/math.lm2#L31655)
 
-  **Call shape:**
+  **Call shape [`vec4_mul_inner`](../../docs/core_catalog/bindings/math.lm2#L31655):**
 
   ```lm2
-  math\linear\linmath\vec4_mul_inner(a := input_a; b := input_b)
+  math\linear\linmath\vec4_mul_inner(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2544,10 +2544,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\linmath\vec4_norm`](../../docs/core_catalog/bindings/math.lm2#L32238)
 
-  **Call shape:**
+  **Call shape [`vec4_norm`](../../docs/core_catalog/bindings/math.lm2#L32238):**
 
   ```lm2
-  math\linear\linmath\vec4_norm(r := input_r; v := input_v)
+  math\linear\linmath\vec4_norm(input_r input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2558,10 +2558,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\linmath\vec4_reflect`](../../docs/core_catalog/bindings/math.lm2#L32291)
 
-  **Call shape:**
+  **Call shape [`vec4_reflect`](../../docs/core_catalog/bindings/math.lm2#L32291):**
 
   ```lm2
-  math\linear\linmath\vec4_reflect(r := input_r; v := input_v; n := input_n)
+  math\linear\linmath\vec4_reflect(input_r input_v input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2572,10 +2572,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\linmath\vec4_scale`](../../docs/core_catalog/bindings/math.lm2#L32304)
 
-  **Call shape:**
+  **Call shape [`vec4_scale`](../../docs/core_catalog/bindings/math.lm2#L32304):**
 
   ```lm2
-  math\linear\linmath\vec4_scale(r := input_r; v := input_v; s := input_s)
+  math\linear\linmath\vec4_scale(input_r input_v input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2586,10 +2586,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\linmath\vec4_sub`](../../docs/core_catalog/bindings/math.lm2#L32279)
 
-  **Call shape:**
+  **Call shape [`vec4_sub`](../../docs/core_catalog/bindings/math.lm2#L32279):**
 
   ```lm2
-  math\linear\linmath\vec4_sub(r := input_r; a := input_a; b := input_b)
+  math\linear\linmath\vec4_sub(input_r input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2611,10 +2611,10 @@ Vector components, arithmetic, norms, directions and products.
 
   Basic arithmetic
 
-  **Call shape:**
+  **Call shape [`v2d_add`](../../docs/core_catalog/bindings/math.lm2#L31372):**
 
   ```lm2
-  math\linear\libfixmatrix\v2d_add(dest := input_dest; a := input_a; b := input_b)
+  math\linear\libfixmatrix\v2d_add(input_dest input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2625,10 +2625,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\v2d_div_s`](../../docs/core_catalog/bindings/math.lm2#L31416)
 
-  **Call shape:**
+  **Call shape [`v2d_div_s`](../../docs/core_catalog/bindings/math.lm2#L31416):**
 
   ```lm2
-  math\linear\libfixmatrix\v2d_div_s(dest := input_dest; a := input_a; b := input_b)
+  math\linear\libfixmatrix\v2d_div_s(input_dest input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2641,10 +2641,10 @@ Vector components, arithmetic, norms, directions and products.
 
   Dot product
 
-  **Call shape:**
+  **Call shape [`v2d_dot`](../../docs/core_catalog/bindings/math.lm2#L30934):**
 
   ```lm2
-  math\linear\libfixmatrix\v2d_dot(a := input_a; b := input_b)
+  math\linear\libfixmatrix\v2d_dot(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2655,10 +2655,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\v2d_mul_s`](../../docs/core_catalog/bindings/math.lm2#L31423)
 
-  **Call shape:**
+  **Call shape [`v2d_mul_s`](../../docs/core_catalog/bindings/math.lm2#L31423):**
 
   ```lm2
-  math\linear\libfixmatrix\v2d_mul_s(dest := input_dest; a := input_a; b := input_b)
+  math\linear\libfixmatrix\v2d_mul_s(input_dest input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2671,10 +2671,10 @@ Vector components, arithmetic, norms, directions and products.
 
   Norm
 
-  **Call shape:**
+  **Call shape [`v2d_norm`](../../docs/core_catalog/bindings/math.lm2#L30922):**
 
   ```lm2
-  math\linear\libfixmatrix\v2d_norm(a := input_a)
+  math\linear\libfixmatrix\v2d_norm(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2685,10 +2685,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\v2d_normalize`](../../docs/core_catalog/bindings/math.lm2#L31390)
 
-  **Call shape:**
+  **Call shape [`v2d_normalize`](../../docs/core_catalog/bindings/math.lm2#L31390):**
 
   ```lm2
-  math\linear\libfixmatrix\v2d_normalize(dest := input_dest; a := input_a)
+  math\linear\libfixmatrix\v2d_normalize(input_dest input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2701,10 +2701,10 @@ Vector components, arithmetic, norms, directions and products.
 
   Rotation (positive direction = counter-clockwise, angle in radians)
 
-  **Call shape:**
+  **Call shape [`v2d_rotate`](../../docs/core_catalog/bindings/math.lm2#L31404):**
 
   ```lm2
-  math\linear\libfixmatrix\v2d_rotate(dest := input_dest; a := input_a; angle := input_angle)
+  math\linear\libfixmatrix\v2d_rotate(input_dest input_a input_angle)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2715,10 +2715,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\v2d_sub`](../../docs/core_catalog/bindings/math.lm2#L31379)
 
-  **Call shape:**
+  **Call shape [`v2d_sub`](../../docs/core_catalog/bindings/math.lm2#L31379):**
 
   ```lm2
-  math\linear\libfixmatrix\v2d_sub(dest := input_dest; a := input_a; b := input_b)
+  math\linear\libfixmatrix\v2d_sub(input_dest input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2731,10 +2731,10 @@ Vector components, arithmetic, norms, directions and products.
 
   Basic arithmetic
 
-  **Call shape:**
+  **Call shape [`v3d_add`](../../docs/core_catalog/bindings/math.lm2#L31493):**
 
   ```lm2
-  math\linear\libfixmatrix\v3d_add(dest := input_dest; a := input_a; b := input_b)
+  math\linear\libfixmatrix\v3d_add(input_dest input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2747,10 +2747,10 @@ Vector components, arithmetic, norms, directions and products.
 
   Cross product
 
-  **Call shape:**
+  **Call shape [`v3d_cross`](../../docs/core_catalog/bindings/math.lm2#L31501):**
 
   ```lm2
-  math\linear\libfixmatrix\v3d_cross(dest := input_dest; a := input_a; b := input_b)
+  math\linear\libfixmatrix\v3d_cross(input_dest input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2761,10 +2761,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\v3d_div_s`](../../docs/core_catalog/bindings/math.lm2#L31472)
 
-  **Call shape:**
+  **Call shape [`v3d_div_s`](../../docs/core_catalog/bindings/math.lm2#L31472):**
 
   ```lm2
-  math\linear\libfixmatrix\v3d_div_s(dest := input_dest; a := input_a; b := input_b)
+  math\linear\libfixmatrix\v3d_div_s(input_dest input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2777,10 +2777,10 @@ Vector components, arithmetic, norms, directions and products.
 
   Dot product
 
-  **Call shape:**
+  **Call shape [`v3d_dot`](../../docs/core_catalog/bindings/math.lm2#L30957):**
 
   ```lm2
-  math\linear\libfixmatrix\v3d_dot(a := input_a; b := input_b)
+  math\linear\libfixmatrix\v3d_dot(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2791,10 +2791,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\v3d_mul_s`](../../docs/core_catalog/bindings/math.lm2#L31479)
 
-  **Call shape:**
+  **Call shape [`v3d_mul_s`](../../docs/core_catalog/bindings/math.lm2#L31479):**
 
   ```lm2
-  math\linear\libfixmatrix\v3d_mul_s(dest := input_dest; a := input_a; b := input_b)
+  math\linear\libfixmatrix\v3d_mul_s(input_dest input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2807,10 +2807,10 @@ Vector components, arithmetic, norms, directions and products.
 
   Norm
 
-  **Call shape:**
+  **Call shape [`v3d_norm`](../../docs/core_catalog/bindings/math.lm2#L30945):**
 
   ```lm2
-  math\linear\libfixmatrix\v3d_norm(a := input_a)
+  math\linear\libfixmatrix\v3d_norm(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2821,10 +2821,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\v3d_normalize`](../../docs/core_catalog/bindings/math.lm2#L31459)
 
-  **Call shape:**
+  **Call shape [`v3d_normalize`](../../docs/core_catalog/bindings/math.lm2#L31459):**
 
   ```lm2
-  math\linear\libfixmatrix\v3d_normalize(dest := input_dest; a := input_a)
+  math\linear\libfixmatrix\v3d_normalize(input_dest input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2835,10 +2835,10 @@ Vector components, arithmetic, norms, directions and products.
 
 - [`math\linear\v3d_sub`](../../docs/core_catalog/bindings/math.lm2#L31508)
 
-  **Call shape:**
+  **Call shape [`v3d_sub`](../../docs/core_catalog/bindings/math.lm2#L31508):**
 
   ```lm2
-  math\linear\libfixmatrix\v3d_sub(dest := input_dest; a := input_a; b := input_b)
+  math\linear\libfixmatrix\v3d_sub(input_dest input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2861,7 +2861,7 @@ Examples:
         c.lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11: b
         return: c.fix16_t
         run:
-            return: math\linear\v2d_dot(a := a; b := b)
+            return: math\linear\v2d_dot(a b)
 ```
 
 Native inputs of this example:
@@ -2893,10 +2893,10 @@ Test execution status: `NOT_RUN`.
 
 - [`math\linear\linmath\vec2_add`](../../docs/core_catalog/bindings/math.lm2#L32063)
 
-  **Call shape:**
+  **Call shape [`vec2_add`](../../docs/core_catalog/bindings/math.lm2#L32063):**
 
   ```lm2
-  math\linear\linmath\vec2_add(r := input_r; a := input_a; b := input_b)
+  math\linear\linmath\vec2_add(input_r input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2907,10 +2907,10 @@ Test execution status: `NOT_RUN`.
 
 - [`math\linear\vec2_dup`](../../docs/core_catalog/bindings/math.lm2#L32027)
 
-  **Call shape:**
+  **Call shape [`vec2_dup`](../../docs/core_catalog/bindings/math.lm2#L32027):**
 
   ```lm2
-  math\linear\linmath\vec2_dup(r := input_r; src := input_src)
+  math\linear\linmath\vec2_dup(input_r input_src)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2921,10 +2921,10 @@ Test execution status: `NOT_RUN`.
 
 - [`math\linear\vec2_len`](../../docs/core_catalog/bindings/math.lm2#L31622)
 
-  **Call shape:**
+  **Call shape [`vec2_len`](../../docs/core_catalog/bindings/math.lm2#L31622):**
 
   ```lm2
-  math\linear\linmath\vec2_len(v := input_v)
+  math\linear\linmath\vec2_len(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2935,10 +2935,10 @@ Test execution status: `NOT_RUN`.
 
 - [`math\linear\linmath\vec2_max`](../../docs/core_catalog/bindings/math.lm2#L32070)
 
-  **Call shape:**
+  **Call shape [`vec2_max`](../../docs/core_catalog/bindings/math.lm2#L32070):**
 
   ```lm2
-  math\linear\linmath\vec2_max(r := input_r; a := input_a; b := input_b)
+  math\linear\linmath\vec2_max(input_r input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2949,10 +2949,10 @@ Test execution status: `NOT_RUN`.
 
 - [`math\linear\linmath\vec2_min`](../../docs/core_catalog/bindings/math.lm2#L32077)
 
-  **Call shape:**
+  **Call shape [`vec2_min`](../../docs/core_catalog/bindings/math.lm2#L32077):**
 
   ```lm2
-  math\linear\linmath\vec2_min(r := input_r; a := input_a; b := input_b)
+  math\linear\linmath\vec2_min(input_r input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2963,10 +2963,10 @@ Test execution status: `NOT_RUN`.
 
 - [`math\linear\vec2_mul_inner`](../../docs/core_catalog/bindings/math.lm2#L31613)
 
-  **Call shape:**
+  **Call shape [`vec2_mul_inner`](../../docs/core_catalog/bindings/math.lm2#L31613):**
 
   ```lm2
-  math\linear\linmath\vec2_mul_inner(a := input_a; b := input_b)
+  math\linear\linmath\vec2_mul_inner(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2977,10 +2977,10 @@ Test execution status: `NOT_RUN`.
 
 - [`math\linear\linmath\vec2_norm`](../../docs/core_catalog/bindings/math.lm2#L32037)
 
-  **Call shape:**
+  **Call shape [`vec2_norm`](../../docs/core_catalog/bindings/math.lm2#L32037):**
 
   ```lm2
-  math\linear\linmath\vec2_norm(r := input_r; v := input_v)
+  math\linear\linmath\vec2_norm(input_r input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2991,10 +2991,10 @@ Test execution status: `NOT_RUN`.
 
 - [`math\linear\linmath\vec2_scale`](../../docs/core_catalog/bindings/math.lm2#L32050)
 
-  **Call shape:**
+  **Call shape [`vec2_scale`](../../docs/core_catalog/bindings/math.lm2#L32050):**
 
   ```lm2
-  math\linear\linmath\vec2_scale(r := input_r; v := input_v; s := input_s)
+  math\linear\linmath\vec2_scale(input_r input_v input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3005,10 +3005,10 @@ Test execution status: `NOT_RUN`.
 
 - [`math\linear\linmath\vec2_sub`](../../docs/core_catalog/bindings/math.lm2#L32084)
 
-  **Call shape:**
+  **Call shape [`vec2_sub`](../../docs/core_catalog/bindings/math.lm2#L32084):**
 
   ```lm2
-  math\linear\linmath\vec2_sub(r := input_r; a := input_a; b := input_b)
+  math\linear\linmath\vec2_sub(input_r input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3030,7 +3030,7 @@ Examples:
         c.lmx_base_linmath_vec2_const_ccf9ce96d0: v
         return: float
         run:
-            return: math\linear\vec2_len(v := v)
+            return: math\linear\vec2_len(v)
 ```
 
 Native inputs of this example:

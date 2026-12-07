@@ -5,6 +5,7 @@ from bisect import bisect_left, bisect_right
 from collections import defaultdict
 from fnmatch import fnmatchcase
 import gzip
+import hashlib
 import json
 import posixpath
 from pathlib import Path
@@ -197,7 +198,8 @@ def method_help_sources():
         source = Path("docs/core_catalog") / record["help_file"]
         if source.parent != METHOD_HELP_DIR or source.suffix != ".md":
             raise ValueError(f"Invalid method reference path: {source}")
-        sources[method_help_document(source, "en")].add(record["help_anchor"])
+        sources[method_help_document(source, "en")].update(
+            [record["help_anchor"], *record.get("legacy_help_anchors", [])])
     return sources
 
 
@@ -283,13 +285,29 @@ def check_examples_index(base):
     return check_jekyll_links(base, pages)
 
 
+def canonical_method_id(index, entry_id):
+    """Follow explicit source-identity migrations without inventing an alias."""
+    migrations, seen = index.get("legacy_ids", {}), set()
+    while entry_id in migrations:
+        if entry_id in seen:
+            raise ValueError("Cyclic native method identity migration: " + entry_id)
+        seen.add(entry_id)
+        entry_id = migrations[entry_id]
+        if not isinstance(entry_id, str):
+            raise ValueError("Native method identity migration needs an ID string")
+    return entry_id
+
+
 def adapter_index_routes(index):
     """Map current and retained source paths to one recorded API identity."""
     routes = {}
     records = {**index.get("unavailable", {}), **index["entries"]}
+    for old_id in index.get("legacy_ids", {}):
+        if old_id in records or canonical_method_id(index, old_id) not in records:
+            raise ValueError("Native method identity migration does not name one current record: " + old_id)
     for eid, row in records.items():
         source_names = {row.get("adapter_file"), row.get("old_adapter_file")}
-        paths = {row.get(key) for key in ("public_path", "alias_path", "body_path", "prepared_binding_path")}
+        paths = {row.get(key) for key in ("public_path", "alias_path", "prefixed_path", "body_path", "prepared_binding_path")}
         paths.update(row.get("old_routes", ()))
         for source_name in source_names - {None, ""}:
             source = Path("docs/core_catalog") / source_name
@@ -320,7 +338,9 @@ def adapter_source_links(base, refresh=False):
     catalogue = ROOT / "docs/core_catalog"
     index = json.loads(gzip.decompress((catalogue / "bindings/index.json.gz").read_bytes()))
     records, routes = adapter_index_routes(index)
+    migrated_ids = {canonical_method_id(index, eid) for eid in index.get("legacy_ids", {})}
     named, libraries, source_only_libraries, sources, help_sources = {}, defaultdict(dict), {}, {}, {}
+    native_symbols = defaultdict(list)
     known_sources = {key[0] for key in routes}
     for eid, row in records.items():
         component = re.sub(r"[^A-Za-z0-9_]", "_", row["component"])
@@ -339,6 +359,7 @@ def adapter_source_links(base, refresh=False):
             continue
         source = Path("docs/core_catalog") / row["adapter_file"]
         known_sources.add(source)
+        native_symbols[source, row["symbol"]].append(eid)
         if source not in sources:
             sources[source] = (ROOT / source).read_text(encoding="utf-8").splitlines()
         for field, line_field in (("data_path", "data_line"), ("library_path", "library_line")):
@@ -368,11 +389,11 @@ def adapter_source_links(base, refresh=False):
             source = local_document(href, relative_page, base, reader=True)
             label = label.strip("` ")
             if old_anchor.startswith("method-"):
-                candidate = old_anchor[len("method-"):]
+                candidate = canonical_method_id(index, old_anchor[len("method-"):])
                 row = records.get(candidate)
                 if row is None:
                     continue
-                route_names = {row.get(key) for key in ("public_path", "alias_path", "body_path", "prepared_binding_path")}
+                route_names = {row.get(key) for key in ("public_path", "alias_path", "prefixed_path", "body_path", "prepared_binding_path")}
                 route_names.update(row.get("old_routes", ()))
                 if label not in route_names or source is None or method_help_document(source, "en") != Path("docs/core_catalog") / row["help_file"]:
                     # A full-reference link keeps its documentation target.
@@ -383,6 +404,16 @@ def adapter_source_links(base, refresh=False):
                     continue
                 eid = routes.get((source, label))
                 prefix = "line-" if old_anchor.startswith("line-") else "L"
+                if eid is None and (source, label) in native_symbols:
+                    candidates = native_symbols[source, label]
+                    if len(candidates) > 1:
+                        number = int(old_anchor[len(prefix):])
+                        candidates = [candidate for candidate in candidates
+                                      if records[candidate]["body_line"] == number]
+                    if len(candidates) != 1:
+                        errors.append(f"{relative_page}: ambiguous native method link [{label}]({href}#{old_anchor}); regenerate method help")
+                        continue
+                    eid = candidates[0]
             target, anchor, kind = source, None, "method_links"
             if eid is not None:
                 row = records[eid]
@@ -421,11 +452,14 @@ def adapter_source_links(base, refresh=False):
             result[kind] += 1
             current = href + "#" + old_anchor
             wanted = href + "#" + anchor if target == source and anchor is not None else posixpath.relpath(target.as_posix(), relative_page.parent.as_posix()) + ("#" + anchor if anchor else "")
-            if current != wanted:
+            display_label = match[1]
+            if eid in migrated_ids and label in row.get("old_routes", ()):
+                display_label = "`" + row["public_path"] + "`"
+            if current != wanted or display_label != match[1]:
                 if refresh:
-                    replacements.append((match.start(2), match.end(3), wanted))
+                    replacements.append((match.start(), match.end(), "[" + display_label + "](" + wanted + ")"))
                 else:
-                    errors.append(f"{relative_page}: [{label}]({current}) must use {wanted}")
+                    errors.append(f"{relative_page}: [{label}]({current}) must use [{display_label}]({wanted})")
         if replacements:
             for start, end, replacement in reversed(replacements):
                 text = text[:start] + replacement + text[end:]
@@ -461,6 +495,7 @@ def example_expectation(record):
 def selected_example(topic, level, language, cache):
     """Copy the reviewed component example and its actual source anchors."""
     from build_library_help import native_cases, observations
+    from call_syntax import format_actuals
 
     ru = language == "ru"
     selected = topic["selected_candidate"]
@@ -551,7 +586,7 @@ def selected_example(topic, level, language, cache):
         lines += [("В исходниках проверок заданы следующие варианты:" if ru else "The source checks cover these cases:"), "",
                   ("| Аргументы | Результат |" if ru else "| Arguments | Result |"), "| --- | --- |"]
         for case in cases:
-            values = "; ".join(formal["name"] + " := " + value for formal, value in zip(formals, case["args_lmx"]))
+            values = format_actuals(case["args_lmx"])
             expectation = dict(topic, **case)
             lines.append("| `" + values.replace("|", "\\|") + "` | " + example_expectation(expectation) + " |")
         lines.append("")
@@ -631,13 +666,41 @@ def method_display_record(record, source_cache):
     return dict(record, examples=examples)
 
 
+def current_method_help(catalogue, index, help_index):
+    """Use the same binding and meaning projection as full help generation."""
+    sys.path.insert(0, str(catalogue / "tools"))
+    from method_help import enrich_binding_contracts
+    from argument_help import enrich_argument_meanings, load_argument_help
+    from build_adapter_drafts import source_locations
+
+    records = enrich_binding_contracts(help_index["entries"], index)
+    records = enrich_argument_meanings(records, load_argument_help(catalogue))
+    locations = {}
+    for record in records.values():
+        if not record["available"]:
+            continue
+        source = record["adapter_source"]
+        name = source["path"]
+        if name not in locations:
+            try:
+                content = (catalogue / name).read_bytes()
+            except OSError as error:
+                raise ValueError("Missing adapter source for method help: " + name) from error
+            if index["generated_files"].get(name) != hashlib.sha256(content).hexdigest():
+                raise ValueError("Native adapter differs from its recorded hash: " + name)
+            locations[name] = source_locations(content.decode("utf-8"))
+        if locations[name].get(source["body_path"]) != source["line"]:
+            raise ValueError("Binding index does not locate the first adapter body: " + record["id"])
+    return records
+
+
 def refresh_adapter_help(base):
     """Place sourced method notes under the method lists following Arguments."""
     catalogue = ROOT / "docs/core_catalog"
     index = json.loads(gzip.decompress((catalogue / "bindings/index.json.gz").read_bytes()))
     help_index = json.loads(gzip.decompress((catalogue / "bindings/help/index.json.gz").read_bytes()))
     records, routes = adapter_index_routes(index)
-    sys.path.insert(0, str(catalogue / "tools"))
+    help_records = current_method_help(catalogue, index, help_index)
     from method_help import render_markdown
     topics = json.loads((catalogue / "help/library_topics.json").read_text(encoding="utf-8"))["topics"]
     topics = {topic["selected_candidate"]["id"]: topic for topic in topics}
@@ -660,10 +723,10 @@ def refresh_adapter_help(base):
             if eid is None:
                 anchor = urlsplit(href).fragment
                 if anchor.startswith("method-capi_"):
-                    eid = anchor[len("method-"):]
+                    eid = canonical_method_id(index, anchor[len("method-"):])
             if eid is None or eid not in records:
                 updated.append(lines[i]); i += 1; continue
-            record = help_index["entries"].get(eid)
+            record = help_records.get(eid)
             if record is None:
                 errors.append(f"{path.relative_to(ROOT)}: missing help for {eid}")
                 updated.append(lines[i]); i += 1; continue

@@ -33,10 +33,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_compile_16`](../../docs/core_catalog/bindings/text.lm2#L3714)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_compile_16`](../../docs/core_catalog/bindings/text.lm2#L3714):**
 
   ```lm2
-  text\regex\pcre2\pcre2_compile_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6)
+  text\regex\pcre2\pcre2_compile_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -47,10 +47,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_compile_32`](../../docs/core_catalog/bindings/text.lm2#L3754)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_compile_32`](../../docs/core_catalog/bindings/text.lm2#L3754):**
 
   ```lm2
-  text\regex\pcre2\pcre2_compile_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6)
+  text\regex\pcre2\pcre2_compile_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -61,10 +61,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_compile_8`](../../docs/core_catalog/bindings/text.lm2#L3794)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_compile_8`](../../docs/core_catalog/bindings/text.lm2#L3794):**
 
   ```lm2
-  text\regex\pcre2\pcre2_compile_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6)
+  text\regex\pcre2\pcre2_compile_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -75,10 +75,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_compile_context_copy_16`](../../docs/core_catalog/bindings/text.lm2#L5784)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_compile_context_copy_16`](../../docs/core_catalog/bindings/text.lm2#L5784):**
 
   ```lm2
-  text\regex\pcre2\pcre2_compile_context_copy_16(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_compile_context_copy_16(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -89,10 +89,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_compile_context_copy_32`](../../docs/core_catalog/bindings/text.lm2#L5802)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_compile_context_copy_32`](../../docs/core_catalog/bindings/text.lm2#L5802):**
 
   ```lm2
-  text\regex\pcre2\pcre2_compile_context_copy_32(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_compile_context_copy_32(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -103,10 +103,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_compile_context_copy_8`](../../docs/core_catalog/bindings/text.lm2#L5820)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_compile_context_copy_8`](../../docs/core_catalog/bindings/text.lm2#L5820):**
 
   ```lm2
-  text\regex\pcre2\pcre2_compile_context_copy_8(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_compile_context_copy_8(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -117,10 +117,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_compile_context_create_16`](../../docs/core_catalog/bindings/text.lm2#L5910)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_compile_context_create_16`](../../docs/core_catalog/bindings/text.lm2#L5910):**
 
   ```lm2
-  text\regex\pcre2\pcre2_compile_context_create_16(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_compile_context_create_16(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -131,10 +131,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_compile_context_create_32`](../../docs/core_catalog/bindings/text.lm2#L5969)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_compile_context_create_32`](../../docs/core_catalog/bindings/text.lm2#L5969):**
 
   ```lm2
-  text\regex\pcre2\pcre2_compile_context_create_32(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_compile_context_create_32(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -145,10 +145,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_compile_context_create_8`](../../docs/core_catalog/bindings/text.lm2#L6028)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_compile_context_create_8`](../../docs/core_catalog/bindings/text.lm2#L6028):**
 
   ```lm2
-  text\regex\pcre2\pcre2_compile_context_create_8(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_compile_context_create_8(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -159,10 +159,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_compile_context_free_16`](../../docs/core_catalog/bindings/text.lm2#L5792)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_compile_context_free_16`](../../docs/core_catalog/bindings/text.lm2#L5792):**
 
   ```lm2
-  text\regex\pcre2\pcre2_compile_context_free_16(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_compile_context_free_16(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -173,10 +173,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_compile_context_free_32`](../../docs/core_catalog/bindings/text.lm2#L5810)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_compile_context_free_32`](../../docs/core_catalog/bindings/text.lm2#L5810):**
 
   ```lm2
-  text\regex\pcre2\pcre2_compile_context_free_32(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_compile_context_free_32(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -187,10 +187,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_compile_context_free_8`](../../docs/core_catalog/bindings/text.lm2#L5828)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_compile_context_free_8`](../../docs/core_catalog/bindings/text.lm2#L5828):**
 
   ```lm2
-  text\regex\pcre2\pcre2_compile_context_free_8(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_compile_context_free_8(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -201,10 +201,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_config_16`](../../docs/core_catalog/bindings/text.lm2#L4409)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_config_16`](../../docs/core_catalog/bindings/text.lm2#L4409):**
 
   ```lm2
-  text\regex\pcre2\pcre2_config_16(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_config_16(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -215,10 +215,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_config_32`](../../docs/core_catalog/bindings/text.lm2#L4415)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_config_32`](../../docs/core_catalog/bindings/text.lm2#L4415):**
 
   ```lm2
-  text\regex\pcre2\pcre2_config_32(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_config_32(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -229,10 +229,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_config_8`](../../docs/core_catalog/bindings/text.lm2#L4421)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_config_8`](../../docs/core_catalog/bindings/text.lm2#L4421):**
 
   ```lm2
-  text\regex\pcre2\pcre2_config_8(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_config_8(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -243,10 +243,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_converted_pattern_free_16`](../../docs/core_catalog/bindings/text.lm2#L5714)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_converted_pattern_free_16`](../../docs/core_catalog/bindings/text.lm2#L5714):**
 
   ```lm2
-  text\regex\pcre2\pcre2_converted_pattern_free_16(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_converted_pattern_free_16(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -257,10 +257,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_converted_pattern_free_32`](../../docs/core_catalog/bindings/text.lm2#L5728)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_converted_pattern_free_32`](../../docs/core_catalog/bindings/text.lm2#L5728):**
 
   ```lm2
-  text\regex\pcre2\pcre2_converted_pattern_free_32(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_converted_pattern_free_32(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -271,10 +271,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_converted_pattern_free_8`](../../docs/core_catalog/bindings/text.lm2#L5742)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_converted_pattern_free_8`](../../docs/core_catalog/bindings/text.lm2#L5742):**
 
   ```lm2
-  text\regex\pcre2\pcre2_converted_pattern_free_8(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_converted_pattern_free_8(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -285,10 +285,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_jit_compile_16`](../../docs/core_catalog/bindings/text.lm2#L4529)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_jit_compile_16`](../../docs/core_catalog/bindings/text.lm2#L4529):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_compile_16(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_jit_compile_16(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -299,10 +299,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_jit_compile_32`](../../docs/core_catalog/bindings/text.lm2#L4541)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_jit_compile_32`](../../docs/core_catalog/bindings/text.lm2#L4541):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_compile_32(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_jit_compile_32(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -313,10 +313,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_jit_compile_8`](../../docs/core_catalog/bindings/text.lm2#L4553)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_jit_compile_8`](../../docs/core_catalog/bindings/text.lm2#L4553):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_compile_8(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_jit_compile_8(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -327,10 +327,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_match_data_create_from_pattern_16`](../../docs/core_catalog/bindings/text.lm2#L3971)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_match_data_create_from_pattern_16`](../../docs/core_catalog/bindings/text.lm2#L3971):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_data_create_from_pattern_16(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_match_data_create_from_pattern_16(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -341,10 +341,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_match_data_create_from_pattern_32`](../../docs/core_catalog/bindings/text.lm2#L4052)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_match_data_create_from_pattern_32`](../../docs/core_catalog/bindings/text.lm2#L4052):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_data_create_from_pattern_32(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_match_data_create_from_pattern_32(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -355,10 +355,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_match_data_create_from_pattern_8`](../../docs/core_catalog/bindings/text.lm2#L4339)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_match_data_create_from_pattern_8`](../../docs/core_catalog/bindings/text.lm2#L4339):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_data_create_from_pattern_8(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_match_data_create_from_pattern_8(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -369,10 +369,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_pattern_convert_16`](../../docs/core_catalog/bindings/text.lm2#L3734)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_pattern_convert_16`](../../docs/core_catalog/bindings/text.lm2#L3734):**
 
   ```lm2
-  text\regex\pcre2\pcre2_pattern_convert_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6)
+  text\regex\pcre2\pcre2_pattern_convert_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -383,10 +383,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_pattern_convert_32`](../../docs/core_catalog/bindings/text.lm2#L3774)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_pattern_convert_32`](../../docs/core_catalog/bindings/text.lm2#L3774):**
 
   ```lm2
-  text\regex\pcre2\pcre2_pattern_convert_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6)
+  text\regex\pcre2\pcre2_pattern_convert_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -397,10 +397,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_pattern_convert_8`](../../docs/core_catalog/bindings/text.lm2#L3814)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_pattern_convert_8`](../../docs/core_catalog/bindings/text.lm2#L3814):**
 
   ```lm2
-  text\regex\pcre2\pcre2_pattern_convert_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6)
+  text\regex\pcre2\pcre2_pattern_convert_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -411,10 +411,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_pattern_info_16`](../../docs/core_catalog/bindings/text.lm2#L3929)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_pattern_info_16`](../../docs/core_catalog/bindings/text.lm2#L3929):**
 
   ```lm2
-  text\regex\pcre2\pcre2_pattern_info_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  text\regex\pcre2\pcre2_pattern_info_16(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -425,10 +425,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_pattern_info_32`](../../docs/core_catalog/bindings/text.lm2#L4148)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_pattern_info_32`](../../docs/core_catalog/bindings/text.lm2#L4148):**
 
   ```lm2
-  text\regex\pcre2\pcre2_pattern_info_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  text\regex\pcre2\pcre2_pattern_info_32(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -439,10 +439,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_pattern_info_8`](../../docs/core_catalog/bindings/text.lm2#L4327)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_pattern_info_8`](../../docs/core_catalog/bindings/text.lm2#L4327):**
 
   ```lm2
-  text\regex\pcre2\pcre2_pattern_info_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  text\regex\pcre2\pcre2_pattern_info_8(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -453,10 +453,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_set_compile_extra_options_16`](../../docs/core_catalog/bindings/text.lm2#L4597)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_compile_extra_options_16`](../../docs/core_catalog/bindings/text.lm2#L4597):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_compile_extra_options_16(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_compile_extra_options_16(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -467,10 +467,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_set_compile_extra_options_32`](../../docs/core_catalog/bindings/text.lm2#L4683)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_compile_extra_options_32`](../../docs/core_catalog/bindings/text.lm2#L4683):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_compile_extra_options_32(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_compile_extra_options_32(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -481,10 +481,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_set_compile_extra_options_8`](../../docs/core_catalog/bindings/text.lm2#L4769)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_compile_extra_options_8`](../../docs/core_catalog/bindings/text.lm2#L4769):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_compile_extra_options_8(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_compile_extra_options_8(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -495,10 +495,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_set_compile_recursion_guard_16`](../../docs/core_catalog/bindings/text.lm2#L4567)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_compile_recursion_guard_16`](../../docs/core_catalog/bindings/text.lm2#L4567):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_compile_recursion_guard_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  text\regex\pcre2\pcre2_set_compile_recursion_guard_16(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -509,10 +509,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_set_compile_recursion_guard_32`](../../docs/core_catalog/bindings/text.lm2#L4653)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_compile_recursion_guard_32`](../../docs/core_catalog/bindings/text.lm2#L4653):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_compile_recursion_guard_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  text\regex\pcre2\pcre2_set_compile_recursion_guard_32(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -523,10 +523,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_set_compile_recursion_guard_8`](../../docs/core_catalog/bindings/text.lm2#L4739)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_compile_recursion_guard_8`](../../docs/core_catalog/bindings/text.lm2#L4739):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_compile_recursion_guard_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  text\regex\pcre2\pcre2_set_compile_recursion_guard_8(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -537,10 +537,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_set_max_pattern_compiled_length_16`](../../docs/core_catalog/bindings/text.lm2#L4633)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_max_pattern_compiled_length_16`](../../docs/core_catalog/bindings/text.lm2#L4633):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_max_pattern_compiled_length_16(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_max_pattern_compiled_length_16(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -551,10 +551,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_set_max_pattern_compiled_length_32`](../../docs/core_catalog/bindings/text.lm2#L4719)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_max_pattern_compiled_length_32`](../../docs/core_catalog/bindings/text.lm2#L4719):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_max_pattern_compiled_length_32(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_max_pattern_compiled_length_32(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -565,10 +565,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_set_max_pattern_compiled_length_8`](../../docs/core_catalog/bindings/text.lm2#L4805)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_max_pattern_compiled_length_8`](../../docs/core_catalog/bindings/text.lm2#L4805):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_max_pattern_compiled_length_8(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_max_pattern_compiled_length_8(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -579,10 +579,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_set_max_pattern_length_16`](../../docs/core_catalog/bindings/text.lm2#L4639)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_max_pattern_length_16`](../../docs/core_catalog/bindings/text.lm2#L4639):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_max_pattern_length_16(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_max_pattern_length_16(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -593,10 +593,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_set_max_pattern_length_32`](../../docs/core_catalog/bindings/text.lm2#L4725)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_max_pattern_length_32`](../../docs/core_catalog/bindings/text.lm2#L4725):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_max_pattern_length_32(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_max_pattern_length_32(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -607,10 +607,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_set_max_pattern_length_8`](../../docs/core_catalog/bindings/text.lm2#L4811)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_max_pattern_length_8`](../../docs/core_catalog/bindings/text.lm2#L4811):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_max_pattern_length_8(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_max_pattern_length_8(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -621,10 +621,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_set_newline_16`](../../docs/core_catalog/bindings/text.lm2#L4609)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_newline_16`](../../docs/core_catalog/bindings/text.lm2#L4609):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_newline_16(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_newline_16(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -635,10 +635,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_set_newline_32`](../../docs/core_catalog/bindings/text.lm2#L4695)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_newline_32`](../../docs/core_catalog/bindings/text.lm2#L4695):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_newline_32(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_newline_32(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -649,10 +649,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_set_newline_8`](../../docs/core_catalog/bindings/text.lm2#L4781)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_newline_8`](../../docs/core_catalog/bindings/text.lm2#L4781):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_newline_8(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_newline_8(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -674,10 +674,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_match_context_copy_16`](../../docs/core_catalog/bindings/text.lm2#L6096)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_match_context_copy_16`](../../docs/core_catalog/bindings/text.lm2#L6096):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_context_copy_16(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_match_context_copy_16(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -688,10 +688,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_match_context_copy_32`](../../docs/core_catalog/bindings/text.lm2#L6114)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_match_context_copy_32`](../../docs/core_catalog/bindings/text.lm2#L6114):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_context_copy_32(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_match_context_copy_32(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -702,10 +702,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_match_context_copy_8`](../../docs/core_catalog/bindings/text.lm2#L6132)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_match_context_copy_8`](../../docs/core_catalog/bindings/text.lm2#L6132):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_context_copy_8(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_match_context_copy_8(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -716,10 +716,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_match_context_create_16`](../../docs/core_catalog/bindings/text.lm2#L5928)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_match_context_create_16`](../../docs/core_catalog/bindings/text.lm2#L5928):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_context_create_16(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_match_context_create_16(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -730,10 +730,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_match_context_create_32`](../../docs/core_catalog/bindings/text.lm2#L5987)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_match_context_create_32`](../../docs/core_catalog/bindings/text.lm2#L5987):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_context_create_32(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_match_context_create_32(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -744,10 +744,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_match_context_create_8`](../../docs/core_catalog/bindings/text.lm2#L6046)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_match_context_create_8`](../../docs/core_catalog/bindings/text.lm2#L6046):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_context_create_8(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_match_context_create_8(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -758,10 +758,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_match_context_free_16`](../../docs/core_catalog/bindings/text.lm2#L6104)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_match_context_free_16`](../../docs/core_catalog/bindings/text.lm2#L6104):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_context_free_16(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_match_context_free_16(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -772,10 +772,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_match_context_free_32`](../../docs/core_catalog/bindings/text.lm2#L6122)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_match_context_free_32`](../../docs/core_catalog/bindings/text.lm2#L6122):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_context_free_32(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_match_context_free_32(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -786,10 +786,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_match_context_free_8`](../../docs/core_catalog/bindings/text.lm2#L6140)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_match_context_free_8`](../../docs/core_catalog/bindings/text.lm2#L6140):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_context_free_8(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_match_context_free_8(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -800,10 +800,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_set_match_limit_16`](../../docs/core_catalog/bindings/text.lm2#L4993)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_match_limit_16`](../../docs/core_catalog/bindings/text.lm2#L4993):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_match_limit_16(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_match_limit_16(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -814,10 +814,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_set_match_limit_32`](../../docs/core_catalog/bindings/text.lm2#L5106)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_match_limit_32`](../../docs/core_catalog/bindings/text.lm2#L5106):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_match_limit_32(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_match_limit_32(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -828,10 +828,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_set_match_limit_8`](../../docs/core_catalog/bindings/text.lm2#L5219)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_match_limit_8`](../../docs/core_catalog/bindings/text.lm2#L5219):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_match_limit_8(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_match_limit_8(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -848,10 +848,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_get_match_data_heapframes_size_16`](../../docs/core_catalog/bindings/text.lm2#L6177)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_get_match_data_heapframes_size_16`](../../docs/core_catalog/bindings/text.lm2#L6177):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_match_data_heapframes_size_16(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_get_match_data_heapframes_size_16(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -862,10 +862,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_get_match_data_heapframes_size_32`](../../docs/core_catalog/bindings/text.lm2#L6232)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_get_match_data_heapframes_size_32`](../../docs/core_catalog/bindings/text.lm2#L6232):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_match_data_heapframes_size_32(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_get_match_data_heapframes_size_32(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -876,10 +876,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_get_match_data_heapframes_size_8`](../../docs/core_catalog/bindings/text.lm2#L6287)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_get_match_data_heapframes_size_8`](../../docs/core_catalog/bindings/text.lm2#L6287):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_match_data_heapframes_size_8(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_get_match_data_heapframes_size_8(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -890,10 +890,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_get_match_data_size_16`](../../docs/core_catalog/bindings/text.lm2#L6182)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_get_match_data_size_16`](../../docs/core_catalog/bindings/text.lm2#L6182):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_match_data_size_16(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_get_match_data_size_16(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -904,10 +904,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_get_match_data_size_32`](../../docs/core_catalog/bindings/text.lm2#L6237)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_get_match_data_size_32`](../../docs/core_catalog/bindings/text.lm2#L6237):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_match_data_size_32(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_get_match_data_size_32(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -918,10 +918,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_get_match_data_size_8`](../../docs/core_catalog/bindings/text.lm2#L6292)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_get_match_data_size_8`](../../docs/core_catalog/bindings/text.lm2#L6292):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_match_data_size_8(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_get_match_data_size_8(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -932,10 +932,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_match_data_create_16`](../../docs/core_catalog/bindings/text.lm2#L4433)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_match_data_create_16`](../../docs/core_catalog/bindings/text.lm2#L4433):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_data_create_16(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_match_data_create_16(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -946,10 +946,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_match_data_create_32`](../../docs/core_catalog/bindings/text.lm2#L4445)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_match_data_create_32`](../../docs/core_catalog/bindings/text.lm2#L4445):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_data_create_32(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_match_data_create_32(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -960,10 +960,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_match_data_create_8`](../../docs/core_catalog/bindings/text.lm2#L4457)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_match_data_create_8`](../../docs/core_catalog/bindings/text.lm2#L4457):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_data_create_8(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_match_data_create_8(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -974,10 +974,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_match_data_free_16`](../../docs/core_catalog/bindings/text.lm2#L6195)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_match_data_free_16`](../../docs/core_catalog/bindings/text.lm2#L6195):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_data_free_16(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_match_data_free_16(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -988,10 +988,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_match_data_free_32`](../../docs/core_catalog/bindings/text.lm2#L6250)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_match_data_free_32`](../../docs/core_catalog/bindings/text.lm2#L6250):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_data_free_32(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_match_data_free_32(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1002,10 +1002,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_match_data_free_8`](../../docs/core_catalog/bindings/text.lm2#L6305)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_match_data_free_8`](../../docs/core_catalog/bindings/text.lm2#L6305):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_data_free_8(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_match_data_free_8(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1023,10 +1023,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_dfa_match_16`](../../docs/core_catalog/bindings/text.lm2#L3840)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_dfa_match_16`](../../docs/core_catalog/bindings/text.lm2#L3840):**
 
   ```lm2
-  text\regex\pcre2\pcre2_dfa_match_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7; arg8 := input_arg8; arg9 := input_arg9)
+  text\regex\pcre2\pcre2_dfa_match_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1037,10 +1037,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_dfa_match_32`](../../docs/core_catalog/bindings/text.lm2#L4108)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_dfa_match_32`](../../docs/core_catalog/bindings/text.lm2#L4108):**
 
   ```lm2
-  text\regex\pcre2\pcre2_dfa_match_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7; arg8 := input_arg8; arg9 := input_arg9)
+  text\regex\pcre2\pcre2_dfa_match_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1051,10 +1051,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_dfa_match_8`](../../docs/core_catalog/bindings/text.lm2#L4208)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_dfa_match_8`](../../docs/core_catalog/bindings/text.lm2#L4208):**
 
   ```lm2
-  text\regex\pcre2\pcre2_dfa_match_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7; arg8 := input_arg8; arg9 := input_arg9)
+  text\regex\pcre2\pcre2_dfa_match_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1065,10 +1065,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_jit_match_16`](../../docs/core_catalog/bindings/text.lm2#L3878)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_jit_match_16`](../../docs/core_catalog/bindings/text.lm2#L3878):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_match_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7)
+  text\regex\pcre2\pcre2_jit_match_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1079,10 +1079,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_jit_match_32`](../../docs/core_catalog/bindings/text.lm2#L4029)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_jit_match_32`](../../docs/core_catalog/bindings/text.lm2#L4029):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_match_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7)
+  text\regex\pcre2\pcre2_jit_match_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1093,10 +1093,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_jit_match_8`](../../docs/core_catalog/bindings/text.lm2#L4258)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_jit_match_8`](../../docs/core_catalog/bindings/text.lm2#L4258):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_match_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7)
+  text\regex\pcre2\pcre2_jit_match_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1107,10 +1107,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_match_16`](../../docs/core_catalog/bindings/text.lm2#L3889)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_match_16`](../../docs/core_catalog/bindings/text.lm2#L3889):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7)
+  text\regex\pcre2\pcre2_match_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1121,10 +1121,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_match_32`](../../docs/core_catalog/bindings/text.lm2#L4040)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_match_32`](../../docs/core_catalog/bindings/text.lm2#L4040):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7)
+  text\regex\pcre2\pcre2_match_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1135,10 +1135,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_match_8`](../../docs/core_catalog/bindings/text.lm2#L4269)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_match_8`](../../docs/core_catalog/bindings/text.lm2#L4269):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7)
+  text\regex\pcre2\pcre2_match_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1149,10 +1149,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_next_match_16`](../../docs/core_catalog/bindings/text.lm2#L5357)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_next_match_16`](../../docs/core_catalog/bindings/text.lm2#L5357):**
 
   ```lm2
-  text\regex\pcre2\pcre2_next_match_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  text\regex\pcre2\pcre2_next_match_16(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1163,10 +1163,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_next_match_32`](../../docs/core_catalog/bindings/text.lm2#L5477)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_next_match_32`](../../docs/core_catalog/bindings/text.lm2#L5477):**
 
   ```lm2
-  text\regex\pcre2\pcre2_next_match_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  text\regex\pcre2\pcre2_next_match_32(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1177,10 +1177,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_next_match_8`](../../docs/core_catalog/bindings/text.lm2#L5597)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_next_match_8`](../../docs/core_catalog/bindings/text.lm2#L5597):**
 
   ```lm2
-  text\regex\pcre2\pcre2_next_match_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  text\regex\pcre2\pcre2_next_match_8(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1191,10 +1191,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_regexec`](../../docs/core_catalog/bindings/text.lm2#L4357)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_regexec`](../../docs/core_catalog/bindings/text.lm2#L4357):**
 
   ```lm2
-  text\regex\pcre2\pcre2_regexec(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+  text\regex\pcre2\pcre2_regexec(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1211,10 +1211,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_substring_copy_byname_16`](../../docs/core_catalog/bindings/text.lm2#L5253)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_substring_copy_byname_16`](../../docs/core_catalog/bindings/text.lm2#L5253):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_copy_byname_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  text\regex\pcre2\pcre2_substring_copy_byname_16(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1225,10 +1225,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_substring_copy_byname_32`](../../docs/core_catalog/bindings/text.lm2#L5373)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_substring_copy_byname_32`](../../docs/core_catalog/bindings/text.lm2#L5373):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_copy_byname_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  text\regex\pcre2\pcre2_substring_copy_byname_32(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1239,10 +1239,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_substring_copy_byname_8`](../../docs/core_catalog/bindings/text.lm2#L5493)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_substring_copy_byname_8`](../../docs/core_catalog/bindings/text.lm2#L5493):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_copy_byname_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  text\regex\pcre2\pcre2_substring_copy_byname_8(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1253,10 +1253,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_substring_get_byname_16`](../../docs/core_catalog/bindings/text.lm2#L5269)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_substring_get_byname_16`](../../docs/core_catalog/bindings/text.lm2#L5269):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_get_byname_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  text\regex\pcre2\pcre2_substring_get_byname_16(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1267,10 +1267,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_substring_get_byname_32`](../../docs/core_catalog/bindings/text.lm2#L5389)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_substring_get_byname_32`](../../docs/core_catalog/bindings/text.lm2#L5389):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_get_byname_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  text\regex\pcre2\pcre2_substring_get_byname_32(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1281,10 +1281,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_substring_get_byname_8`](../../docs/core_catalog/bindings/text.lm2#L5509)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_substring_get_byname_8`](../../docs/core_catalog/bindings/text.lm2#L5509):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_get_byname_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  text\regex\pcre2\pcre2_substring_get_byname_8(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1295,10 +1295,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_substring_length_byname_16`](../../docs/core_catalog/bindings/text.lm2#L5283)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_substring_length_byname_16`](../../docs/core_catalog/bindings/text.lm2#L5283):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_length_byname_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  text\regex\pcre2\pcre2_substring_length_byname_16(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1309,10 +1309,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_substring_length_byname_32`](../../docs/core_catalog/bindings/text.lm2#L5403)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_substring_length_byname_32`](../../docs/core_catalog/bindings/text.lm2#L5403):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_length_byname_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  text\regex\pcre2\pcre2_substring_length_byname_32(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1323,10 +1323,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_substring_length_byname_8`](../../docs/core_catalog/bindings/text.lm2#L5523)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_substring_length_byname_8`](../../docs/core_catalog/bindings/text.lm2#L5523):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_length_byname_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  text\regex\pcre2\pcre2_substring_length_byname_8(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1337,10 +1337,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_substring_nametable_scan_16`](../../docs/core_catalog/bindings/text.lm2#L3856)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_substring_nametable_scan_16`](../../docs/core_catalog/bindings/text.lm2#L3856):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_nametable_scan_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  text\regex\pcre2\pcre2_substring_nametable_scan_16(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1351,10 +1351,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_substring_nametable_scan_32`](../../docs/core_catalog/bindings/text.lm2#L4164)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_substring_nametable_scan_32`](../../docs/core_catalog/bindings/text.lm2#L4164):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_nametable_scan_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  text\regex\pcre2\pcre2_substring_nametable_scan_32(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1365,10 +1365,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_substring_nametable_scan_8`](../../docs/core_catalog/bindings/text.lm2#L4224)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_substring_nametable_scan_8`](../../docs/core_catalog/bindings/text.lm2#L4224):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_nametable_scan_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  text\regex\pcre2\pcre2_substring_nametable_scan_8(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1379,10 +1379,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_substring_number_from_name_16`](../../docs/core_catalog/bindings/text.lm2#L3915)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_substring_number_from_name_16`](../../docs/core_catalog/bindings/text.lm2#L3915):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_number_from_name_16(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_substring_number_from_name_16(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1393,10 +1393,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_substring_number_from_name_32`](../../docs/core_catalog/bindings/text.lm2#L4134)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_substring_number_from_name_32`](../../docs/core_catalog/bindings/text.lm2#L4134):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_number_from_name_32(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_substring_number_from_name_32(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1407,10 +1407,10 @@ PCRE2 сначала компилирует шаблон с выбранными
 
 - [`text\regex\pcre2_substring_number_from_name_8`](../../docs/core_catalog/bindings/text.lm2#L4236)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_substring_number_from_name_8`](../../docs/core_catalog/bindings/text.lm2#L4236):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_number_from_name_8(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_substring_number_from_name_8(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1432,10 +1432,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_substitute_callout_16`](../../docs/core_catalog/bindings/text.lm2#L4912)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_substitute_callout_16`](../../docs/core_catalog/bindings/text.lm2#L4912):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_substitute_callout_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  text\regex\pcre2\pcre2_set_substitute_callout_16(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1446,10 +1446,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_substitute_callout_32`](../../docs/core_catalog/bindings/text.lm2#L5039)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_substitute_callout_32`](../../docs/core_catalog/bindings/text.lm2#L5039):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_substitute_callout_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  text\regex\pcre2\pcre2_set_substitute_callout_32(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1460,10 +1460,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_substitute_callout_8`](../../docs/core_catalog/bindings/text.lm2#L5152)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_substitute_callout_8`](../../docs/core_catalog/bindings/text.lm2#L5152):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_substitute_callout_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  text\regex\pcre2\pcre2_set_substitute_callout_8(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1474,10 +1474,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_substitute_case_callout_16`](../../docs/core_catalog/bindings/text.lm2#L4940)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_substitute_case_callout_16`](../../docs/core_catalog/bindings/text.lm2#L4940):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_substitute_case_callout_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  text\regex\pcre2\pcre2_set_substitute_case_callout_16(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1488,10 +1488,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_substitute_case_callout_32`](../../docs/core_catalog/bindings/text.lm2#L5053)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_substitute_case_callout_32`](../../docs/core_catalog/bindings/text.lm2#L5053):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_substitute_case_callout_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  text\regex\pcre2\pcre2_set_substitute_case_callout_32(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1502,10 +1502,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_substitute_case_callout_8`](../../docs/core_catalog/bindings/text.lm2#L5166)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_substitute_case_callout_8`](../../docs/core_catalog/bindings/text.lm2#L5166):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_substitute_case_callout_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  text\regex\pcre2\pcre2_set_substitute_case_callout_8(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1516,10 +1516,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_substitute_16`](../../docs/core_catalog/bindings/text.lm2#L3959)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_substitute_16`](../../docs/core_catalog/bindings/text.lm2#L3959):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substitute_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7; arg8 := input_arg8; arg9 := input_arg9; arg10 := input_arg10; arg11 := input_arg11)
+  text\regex\pcre2\pcre2_substitute_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10 input_arg11)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1530,10 +1530,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_substitute_32`](../../docs/core_catalog/bindings/text.lm2#L4082)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_substitute_32`](../../docs/core_catalog/bindings/text.lm2#L4082):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substitute_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7; arg8 := input_arg8; arg9 := input_arg9; arg10 := input_arg10; arg11 := input_arg11)
+  text\regex\pcre2\pcre2_substitute_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10 input_arg11)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1544,10 +1544,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_substitute_8`](../../docs/core_catalog/bindings/text.lm2#L4313)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_substitute_8`](../../docs/core_catalog/bindings/text.lm2#L4313):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substitute_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7; arg8 := input_arg8; arg9 := input_arg9; arg10 := input_arg10; arg11 := input_arg11)
+  text\regex\pcre2\pcre2_substitute_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10 input_arg11)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1570,10 +1570,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_code_copy_16`](../../docs/core_catalog/bindings/text.lm2#L3639)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_code_copy_16`](../../docs/core_catalog/bindings/text.lm2#L3639):**
 
   ```lm2
-  text\regex\pcre2\pcre2_code_copy_16(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_code_copy_16(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1584,10 +1584,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_code_copy_32`](../../docs/core_catalog/bindings/text.lm2#L3654)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_code_copy_32`](../../docs/core_catalog/bindings/text.lm2#L3654):**
 
   ```lm2
-  text\regex\pcre2\pcre2_code_copy_32(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_code_copy_32(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1598,10 +1598,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_code_copy_8`](../../docs/core_catalog/bindings/text.lm2#L3669)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_code_copy_8`](../../docs/core_catalog/bindings/text.lm2#L3669):**
 
   ```lm2
-  text\regex\pcre2\pcre2_code_copy_8(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_code_copy_8(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1612,10 +1612,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_code_copy_with_tables_16`](../../docs/core_catalog/bindings/text.lm2#L3644)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_code_copy_with_tables_16`](../../docs/core_catalog/bindings/text.lm2#L3644):**
 
   ```lm2
-  text\regex\pcre2\pcre2_code_copy_with_tables_16(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_code_copy_with_tables_16(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1626,10 +1626,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_code_copy_with_tables_32`](../../docs/core_catalog/bindings/text.lm2#L3659)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_code_copy_with_tables_32`](../../docs/core_catalog/bindings/text.lm2#L3659):**
 
   ```lm2
-  text\regex\pcre2\pcre2_code_copy_with_tables_32(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_code_copy_with_tables_32(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1640,10 +1640,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_code_copy_with_tables_8`](../../docs/core_catalog/bindings/text.lm2#L3674)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_code_copy_with_tables_8`](../../docs/core_catalog/bindings/text.lm2#L3674):**
 
   ```lm2
-  text\regex\pcre2\pcre2_code_copy_with_tables_8(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_code_copy_with_tables_8(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1654,10 +1654,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_code_free_16`](../../docs/core_catalog/bindings/text.lm2#L5756)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_code_free_16`](../../docs/core_catalog/bindings/text.lm2#L5756):**
 
   ```lm2
-  text\regex\pcre2\pcre2_code_free_16(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_code_free_16(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1668,10 +1668,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_code_free_32`](../../docs/core_catalog/bindings/text.lm2#L5765)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_code_free_32`](../../docs/core_catalog/bindings/text.lm2#L5765):**
 
   ```lm2
-  text\regex\pcre2\pcre2_code_free_32(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_code_free_32(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1682,10 +1682,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_code_free_8`](../../docs/core_catalog/bindings/text.lm2#L5774)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_code_free_8`](../../docs/core_catalog/bindings/text.lm2#L5774):**
 
   ```lm2
-  text\regex\pcre2\pcre2_code_free_8(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_code_free_8(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1696,10 +1696,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_serialize_decode_16`](../../docs/core_catalog/bindings/text.lm2#L5631)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_serialize_decode_16`](../../docs/core_catalog/bindings/text.lm2#L5631):**
 
   ```lm2
-  text\regex\pcre2\pcre2_serialize_decode_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  text\regex\pcre2\pcre2_serialize_decode_16(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1710,10 +1710,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_serialize_decode_32`](../../docs/core_catalog/bindings/text.lm2#L5647)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_serialize_decode_32`](../../docs/core_catalog/bindings/text.lm2#L5647):**
 
   ```lm2
-  text\regex\pcre2\pcre2_serialize_decode_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  text\regex\pcre2\pcre2_serialize_decode_32(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1724,10 +1724,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_serialize_decode_8`](../../docs/core_catalog/bindings/text.lm2#L5663)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_serialize_decode_8`](../../docs/core_catalog/bindings/text.lm2#L5663):**
 
   ```lm2
-  text\regex\pcre2\pcre2_serialize_decode_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  text\regex\pcre2\pcre2_serialize_decode_8(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1738,10 +1738,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_serialize_encode_16`](../../docs/core_catalog/bindings/text.lm2#L3989)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_serialize_encode_16`](../../docs/core_catalog/bindings/text.lm2#L3989):**
 
   ```lm2
-  text\regex\pcre2\pcre2_serialize_encode_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+  text\regex\pcre2\pcre2_serialize_encode_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1752,10 +1752,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_serialize_encode_32`](../../docs/core_catalog/bindings/text.lm2#L4007)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_serialize_encode_32`](../../docs/core_catalog/bindings/text.lm2#L4007):**
 
   ```lm2
-  text\regex\pcre2\pcre2_serialize_encode_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+  text\regex\pcre2\pcre2_serialize_encode_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1766,10 +1766,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_serialize_encode_8`](../../docs/core_catalog/bindings/text.lm2#L4182)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_serialize_encode_8`](../../docs/core_catalog/bindings/text.lm2#L4182):**
 
   ```lm2
-  text\regex\pcre2\pcre2_serialize_encode_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+  text\regex\pcre2\pcre2_serialize_encode_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1780,10 +1780,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_serialize_free_16`](../../docs/core_catalog/bindings/text.lm2#L6326)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_serialize_free_16`](../../docs/core_catalog/bindings/text.lm2#L6326):**
 
   ```lm2
-  text\regex\pcre2\pcre2_serialize_free_16(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_serialize_free_16(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1794,10 +1794,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_serialize_free_32`](../../docs/core_catalog/bindings/text.lm2#L6331)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_serialize_free_32`](../../docs/core_catalog/bindings/text.lm2#L6331):**
 
   ```lm2
-  text\regex\pcre2\pcre2_serialize_free_32(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_serialize_free_32(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1808,10 +1808,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_serialize_free_8`](../../docs/core_catalog/bindings/text.lm2#L6336)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_serialize_free_8`](../../docs/core_catalog/bindings/text.lm2#L6336):**
 
   ```lm2
-  text\regex\pcre2\pcre2_serialize_free_8(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_serialize_free_8(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1822,10 +1822,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_serialize_get_number_of_codes_16`](../../docs/core_catalog/bindings/text.lm2#L3684)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_serialize_get_number_of_codes_16`](../../docs/core_catalog/bindings/text.lm2#L3684):**
 
   ```lm2
-  text\regex\pcre2\pcre2_serialize_get_number_of_codes_16(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_serialize_get_number_of_codes_16(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1836,10 +1836,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_serialize_get_number_of_codes_32`](../../docs/core_catalog/bindings/text.lm2#L3689)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_serialize_get_number_of_codes_32`](../../docs/core_catalog/bindings/text.lm2#L3689):**
 
   ```lm2
-  text\regex\pcre2\pcre2_serialize_get_number_of_codes_32(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_serialize_get_number_of_codes_32(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1850,10 +1850,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_serialize_get_number_of_codes_8`](../../docs/core_catalog/bindings/text.lm2#L3694)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_serialize_get_number_of_codes_8`](../../docs/core_catalog/bindings/text.lm2#L3694):**
 
   ```lm2
-  text\regex\pcre2\pcre2_serialize_get_number_of_codes_8(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_serialize_get_number_of_codes_8(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1870,10 +1870,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_convert_context_copy_16`](../../docs/core_catalog/bindings/text.lm2#L5838)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_convert_context_copy_16`](../../docs/core_catalog/bindings/text.lm2#L5838):**
 
   ```lm2
-  text\regex\pcre2\pcre2_convert_context_copy_16(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_convert_context_copy_16(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1884,10 +1884,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_convert_context_copy_32`](../../docs/core_catalog/bindings/text.lm2#L5856)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_convert_context_copy_32`](../../docs/core_catalog/bindings/text.lm2#L5856):**
 
   ```lm2
-  text\regex\pcre2\pcre2_convert_context_copy_32(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_convert_context_copy_32(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1898,10 +1898,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_convert_context_copy_8`](../../docs/core_catalog/bindings/text.lm2#L5874)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_convert_context_copy_8`](../../docs/core_catalog/bindings/text.lm2#L5874):**
 
   ```lm2
-  text\regex\pcre2\pcre2_convert_context_copy_8(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_convert_context_copy_8(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1912,10 +1912,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_convert_context_create_16`](../../docs/core_catalog/bindings/text.lm2#L5919)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_convert_context_create_16`](../../docs/core_catalog/bindings/text.lm2#L5919):**
 
   ```lm2
-  text\regex\pcre2\pcre2_convert_context_create_16(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_convert_context_create_16(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1926,10 +1926,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_convert_context_create_32`](../../docs/core_catalog/bindings/text.lm2#L5978)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_convert_context_create_32`](../../docs/core_catalog/bindings/text.lm2#L5978):**
 
   ```lm2
-  text\regex\pcre2\pcre2_convert_context_create_32(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_convert_context_create_32(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1940,10 +1940,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_convert_context_create_8`](../../docs/core_catalog/bindings/text.lm2#L6037)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_convert_context_create_8`](../../docs/core_catalog/bindings/text.lm2#L6037):**
 
   ```lm2
-  text\regex\pcre2\pcre2_convert_context_create_8(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_convert_context_create_8(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1954,10 +1954,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_convert_context_free_16`](../../docs/core_catalog/bindings/text.lm2#L5846)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_convert_context_free_16`](../../docs/core_catalog/bindings/text.lm2#L5846):**
 
   ```lm2
-  text\regex\pcre2\pcre2_convert_context_free_16(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_convert_context_free_16(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1968,10 +1968,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_convert_context_free_32`](../../docs/core_catalog/bindings/text.lm2#L5864)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_convert_context_free_32`](../../docs/core_catalog/bindings/text.lm2#L5864):**
 
   ```lm2
-  text\regex\pcre2\pcre2_convert_context_free_32(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_convert_context_free_32(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1982,10 +1982,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_convert_context_free_8`](../../docs/core_catalog/bindings/text.lm2#L5882)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_convert_context_free_8`](../../docs/core_catalog/bindings/text.lm2#L5882):**
 
   ```lm2
-  text\regex\pcre2\pcre2_convert_context_free_8(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_convert_context_free_8(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1996,10 +1996,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_general_context_copy_16`](../../docs/core_catalog/bindings/text.lm2#L5892)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_general_context_copy_16`](../../docs/core_catalog/bindings/text.lm2#L5892):**
 
   ```lm2
-  text\regex\pcre2\pcre2_general_context_copy_16(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_general_context_copy_16(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2010,10 +2010,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_general_context_copy_32`](../../docs/core_catalog/bindings/text.lm2#L5951)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_general_context_copy_32`](../../docs/core_catalog/bindings/text.lm2#L5951):**
 
   ```lm2
-  text\regex\pcre2\pcre2_general_context_copy_32(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_general_context_copy_32(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2024,10 +2024,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_general_context_copy_8`](../../docs/core_catalog/bindings/text.lm2#L6010)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_general_context_copy_8`](../../docs/core_catalog/bindings/text.lm2#L6010):**
 
   ```lm2
-  text\regex\pcre2\pcre2_general_context_copy_8(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_general_context_copy_8(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2038,10 +2038,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_general_context_create_16`](../../docs/core_catalog/bindings/text.lm2#L4371)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_general_context_create_16`](../../docs/core_catalog/bindings/text.lm2#L4371):**
 
   ```lm2
-  text\regex\pcre2\pcre2_general_context_create_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  text\regex\pcre2\pcre2_general_context_create_16(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2052,10 +2052,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_general_context_create_32`](../../docs/core_catalog/bindings/text.lm2#L4384)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_general_context_create_32`](../../docs/core_catalog/bindings/text.lm2#L4384):**
 
   ```lm2
-  text\regex\pcre2\pcre2_general_context_create_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  text\regex\pcre2\pcre2_general_context_create_32(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2066,10 +2066,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_general_context_create_8`](../../docs/core_catalog/bindings/text.lm2#L4397)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_general_context_create_8`](../../docs/core_catalog/bindings/text.lm2#L4397):**
 
   ```lm2
-  text\regex\pcre2\pcre2_general_context_create_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  text\regex\pcre2\pcre2_general_context_create_8(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2080,10 +2080,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_general_context_free_16`](../../docs/core_catalog/bindings/text.lm2#L5936)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_general_context_free_16`](../../docs/core_catalog/bindings/text.lm2#L5936):**
 
   ```lm2
-  text\regex\pcre2\pcre2_general_context_free_16(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_general_context_free_16(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2094,10 +2094,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_general_context_free_32`](../../docs/core_catalog/bindings/text.lm2#L5995)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_general_context_free_32`](../../docs/core_catalog/bindings/text.lm2#L5995):**
 
   ```lm2
-  text\regex\pcre2\pcre2_general_context_free_32(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_general_context_free_32(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2108,10 +2108,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_general_context_free_8`](../../docs/core_catalog/bindings/text.lm2#L6054)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_general_context_free_8`](../../docs/core_catalog/bindings/text.lm2#L6054):**
 
   ```lm2
-  text\regex\pcre2\pcre2_general_context_free_8(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_general_context_free_8(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2122,10 +2122,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_maketables_16`](../../docs/core_catalog/bindings/text.lm2#L5901)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_maketables_16`](../../docs/core_catalog/bindings/text.lm2#L5901):**
 
   ```lm2
-  text\regex\pcre2\pcre2_maketables_16(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_maketables_16(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2136,10 +2136,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_maketables_32`](../../docs/core_catalog/bindings/text.lm2#L5960)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_maketables_32`](../../docs/core_catalog/bindings/text.lm2#L5960):**
 
   ```lm2
-  text\regex\pcre2\pcre2_maketables_32(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_maketables_32(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2150,10 +2150,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_maketables_8`](../../docs/core_catalog/bindings/text.lm2#L6019)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_maketables_8`](../../docs/core_catalog/bindings/text.lm2#L6019):**
 
   ```lm2
-  text\regex\pcre2\pcre2_maketables_8(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_maketables_8(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2164,10 +2164,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_maketables_free_16`](../../docs/core_catalog/bindings/text.lm2#L4876)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_maketables_free_16`](../../docs/core_catalog/bindings/text.lm2#L4876):**
 
   ```lm2
-  text\regex\pcre2\pcre2_maketables_free_16(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_maketables_free_16(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2178,10 +2178,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_maketables_free_32`](../../docs/core_catalog/bindings/text.lm2#L4887)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_maketables_free_32`](../../docs/core_catalog/bindings/text.lm2#L4887):**
 
   ```lm2
-  text\regex\pcre2\pcre2_maketables_free_32(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_maketables_free_32(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2192,10 +2192,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_maketables_free_8`](../../docs/core_catalog/bindings/text.lm2#L4898)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_maketables_free_8`](../../docs/core_catalog/bindings/text.lm2#L4898):**
 
   ```lm2
-  text\regex\pcre2\pcre2_maketables_free_8(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_maketables_free_8(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2206,10 +2206,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_bsr_16`](../../docs/core_catalog/bindings/text.lm2#L4591)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_bsr_16`](../../docs/core_catalog/bindings/text.lm2#L4591):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_bsr_16(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_bsr_16(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2220,10 +2220,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_bsr_32`](../../docs/core_catalog/bindings/text.lm2#L4677)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_bsr_32`](../../docs/core_catalog/bindings/text.lm2#L4677):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_bsr_32(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_bsr_32(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2234,10 +2234,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_bsr_8`](../../docs/core_catalog/bindings/text.lm2#L4763)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_bsr_8`](../../docs/core_catalog/bindings/text.lm2#L4763):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_bsr_8(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_bsr_8(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2248,10 +2248,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_callout_16`](../../docs/core_catalog/bindings/text.lm2#L4926)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_callout_16`](../../docs/core_catalog/bindings/text.lm2#L4926):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_callout_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  text\regex\pcre2\pcre2_set_callout_16(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2262,10 +2262,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_callout_32`](../../docs/core_catalog/bindings/text.lm2#L5025)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_callout_32`](../../docs/core_catalog/bindings/text.lm2#L5025):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_callout_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  text\regex\pcre2\pcre2_set_callout_32(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2276,10 +2276,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_callout_8`](../../docs/core_catalog/bindings/text.lm2#L5138)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_callout_8`](../../docs/core_catalog/bindings/text.lm2#L5138):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_callout_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  text\regex\pcre2\pcre2_set_callout_8(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2290,10 +2290,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_character_tables_16`](../../docs/core_catalog/bindings/text.lm2#L4579)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_character_tables_16`](../../docs/core_catalog/bindings/text.lm2#L4579):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_character_tables_16(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_character_tables_16(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2304,10 +2304,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_character_tables_32`](../../docs/core_catalog/bindings/text.lm2#L4665)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_character_tables_32`](../../docs/core_catalog/bindings/text.lm2#L4665):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_character_tables_32(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_character_tables_32(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2318,10 +2318,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_character_tables_8`](../../docs/core_catalog/bindings/text.lm2#L4751)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_character_tables_8`](../../docs/core_catalog/bindings/text.lm2#L4751):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_character_tables_8(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_character_tables_8(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2332,10 +2332,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_depth_limit_16`](../../docs/core_catalog/bindings/text.lm2#L4981)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_depth_limit_16`](../../docs/core_catalog/bindings/text.lm2#L4981):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_depth_limit_16(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_depth_limit_16(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2346,10 +2346,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_depth_limit_32`](../../docs/core_catalog/bindings/text.lm2#L5094)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_depth_limit_32`](../../docs/core_catalog/bindings/text.lm2#L5094):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_depth_limit_32(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_depth_limit_32(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2360,10 +2360,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_depth_limit_8`](../../docs/core_catalog/bindings/text.lm2#L5207)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_depth_limit_8`](../../docs/core_catalog/bindings/text.lm2#L5207):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_depth_limit_8(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_depth_limit_8(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2374,10 +2374,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_glob_escape_16`](../../docs/core_catalog/bindings/text.lm2#L4823)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_glob_escape_16`](../../docs/core_catalog/bindings/text.lm2#L4823):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_glob_escape_16(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_glob_escape_16(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2388,10 +2388,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_glob_escape_32`](../../docs/core_catalog/bindings/text.lm2#L4841)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_glob_escape_32`](../../docs/core_catalog/bindings/text.lm2#L4841):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_glob_escape_32(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_glob_escape_32(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2402,10 +2402,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_glob_escape_8`](../../docs/core_catalog/bindings/text.lm2#L4859)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_glob_escape_8`](../../docs/core_catalog/bindings/text.lm2#L4859):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_glob_escape_8(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_glob_escape_8(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2416,10 +2416,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_glob_separator_16`](../../docs/core_catalog/bindings/text.lm2#L4829)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_glob_separator_16`](../../docs/core_catalog/bindings/text.lm2#L4829):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_glob_separator_16(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_glob_separator_16(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2430,10 +2430,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_glob_separator_32`](../../docs/core_catalog/bindings/text.lm2#L4847)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_glob_separator_32`](../../docs/core_catalog/bindings/text.lm2#L4847):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_glob_separator_32(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_glob_separator_32(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2444,10 +2444,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_glob_separator_8`](../../docs/core_catalog/bindings/text.lm2#L4865)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_glob_separator_8`](../../docs/core_catalog/bindings/text.lm2#L4865):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_glob_separator_8(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_glob_separator_8(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2458,10 +2458,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_heap_limit_16`](../../docs/core_catalog/bindings/text.lm2#L4987)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_heap_limit_16`](../../docs/core_catalog/bindings/text.lm2#L4987):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_heap_limit_16(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_heap_limit_16(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2472,10 +2472,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_heap_limit_32`](../../docs/core_catalog/bindings/text.lm2#L5100)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_heap_limit_32`](../../docs/core_catalog/bindings/text.lm2#L5100):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_heap_limit_32(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_heap_limit_32(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2486,10 +2486,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_heap_limit_8`](../../docs/core_catalog/bindings/text.lm2#L5213)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_heap_limit_8`](../../docs/core_catalog/bindings/text.lm2#L5213):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_heap_limit_8(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_heap_limit_8(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2500,10 +2500,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_max_varlookbehind_16`](../../docs/core_catalog/bindings/text.lm2#L4603)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_max_varlookbehind_16`](../../docs/core_catalog/bindings/text.lm2#L4603):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_max_varlookbehind_16(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_max_varlookbehind_16(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2514,10 +2514,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_max_varlookbehind_32`](../../docs/core_catalog/bindings/text.lm2#L4689)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_max_varlookbehind_32`](../../docs/core_catalog/bindings/text.lm2#L4689):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_max_varlookbehind_32(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_max_varlookbehind_32(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2528,10 +2528,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_max_varlookbehind_8`](../../docs/core_catalog/bindings/text.lm2#L4775)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_max_varlookbehind_8`](../../docs/core_catalog/bindings/text.lm2#L4775):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_max_varlookbehind_8(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_max_varlookbehind_8(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2542,10 +2542,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_offset_limit_16`](../../docs/core_catalog/bindings/text.lm2#L5011)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_offset_limit_16`](../../docs/core_catalog/bindings/text.lm2#L5011):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_offset_limit_16(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_offset_limit_16(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2556,10 +2556,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_offset_limit_32`](../../docs/core_catalog/bindings/text.lm2#L5124)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_offset_limit_32`](../../docs/core_catalog/bindings/text.lm2#L5124):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_offset_limit_32(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_offset_limit_32(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2570,10 +2570,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_offset_limit_8`](../../docs/core_catalog/bindings/text.lm2#L5237)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_offset_limit_8`](../../docs/core_catalog/bindings/text.lm2#L5237):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_offset_limit_8(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_offset_limit_8(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2584,10 +2584,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_optimize_16`](../../docs/core_catalog/bindings/text.lm2#L4615)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_optimize_16`](../../docs/core_catalog/bindings/text.lm2#L4615):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_optimize_16(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_optimize_16(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2598,10 +2598,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_optimize_32`](../../docs/core_catalog/bindings/text.lm2#L4701)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_optimize_32`](../../docs/core_catalog/bindings/text.lm2#L4701):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_optimize_32(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_optimize_32(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2612,10 +2612,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_optimize_8`](../../docs/core_catalog/bindings/text.lm2#L4787)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_optimize_8`](../../docs/core_catalog/bindings/text.lm2#L4787):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_optimize_8(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_optimize_8(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2626,10 +2626,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_parens_nest_limit_16`](../../docs/core_catalog/bindings/text.lm2#L4621)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_parens_nest_limit_16`](../../docs/core_catalog/bindings/text.lm2#L4621):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_parens_nest_limit_16(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_parens_nest_limit_16(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2640,10 +2640,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_parens_nest_limit_32`](../../docs/core_catalog/bindings/text.lm2#L4707)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_parens_nest_limit_32`](../../docs/core_catalog/bindings/text.lm2#L4707):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_parens_nest_limit_32(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_parens_nest_limit_32(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2654,10 +2654,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_parens_nest_limit_8`](../../docs/core_catalog/bindings/text.lm2#L4793)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_parens_nest_limit_8`](../../docs/core_catalog/bindings/text.lm2#L4793):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_parens_nest_limit_8(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_parens_nest_limit_8(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2668,10 +2668,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_recursion_limit_16`](../../docs/core_catalog/bindings/text.lm2#L4999)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_recursion_limit_16`](../../docs/core_catalog/bindings/text.lm2#L4999):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_recursion_limit_16(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_recursion_limit_16(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2682,10 +2682,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_recursion_limit_32`](../../docs/core_catalog/bindings/text.lm2#L5112)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_recursion_limit_32`](../../docs/core_catalog/bindings/text.lm2#L5112):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_recursion_limit_32(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_recursion_limit_32(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2696,10 +2696,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_recursion_limit_8`](../../docs/core_catalog/bindings/text.lm2#L5225)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_recursion_limit_8`](../../docs/core_catalog/bindings/text.lm2#L5225):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_recursion_limit_8(arg1 := input_arg1; arg2 := input_arg2)
+  text\regex\pcre2\pcre2_set_recursion_limit_8(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2710,10 +2710,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_recursion_memory_management_16`](../../docs/core_catalog/bindings/text.lm2#L4956)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_recursion_memory_management_16`](../../docs/core_catalog/bindings/text.lm2#L4956):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_recursion_memory_management_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  text\regex\pcre2\pcre2_set_recursion_memory_management_16(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2724,10 +2724,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_recursion_memory_management_32`](../../docs/core_catalog/bindings/text.lm2#L5069)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_recursion_memory_management_32`](../../docs/core_catalog/bindings/text.lm2#L5069):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_recursion_memory_management_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  text\regex\pcre2\pcre2_set_recursion_memory_management_32(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2738,10 +2738,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_set_recursion_memory_management_8`](../../docs/core_catalog/bindings/text.lm2#L5182)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_set_recursion_memory_management_8`](../../docs/core_catalog/bindings/text.lm2#L5182):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_recursion_memory_management_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  text\regex\pcre2\pcre2_set_recursion_memory_management_8(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2758,10 +2758,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_jit_free_unused_memory_16`](../../docs/core_catalog/bindings/text.lm2#L5941)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_jit_free_unused_memory_16`](../../docs/core_catalog/bindings/text.lm2#L5941):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_free_unused_memory_16(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_jit_free_unused_memory_16(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2772,10 +2772,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_jit_free_unused_memory_32`](../../docs/core_catalog/bindings/text.lm2#L6000)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_jit_free_unused_memory_32`](../../docs/core_catalog/bindings/text.lm2#L6000):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_free_unused_memory_32(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_jit_free_unused_memory_32(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2786,10 +2786,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_jit_free_unused_memory_8`](../../docs/core_catalog/bindings/text.lm2#L6059)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_jit_free_unused_memory_8`](../../docs/core_catalog/bindings/text.lm2#L6059):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_free_unused_memory_8(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_jit_free_unused_memory_8(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2800,10 +2800,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_jit_stack_assign_16`](../../docs/core_catalog/bindings/text.lm2#L4969)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_jit_stack_assign_16`](../../docs/core_catalog/bindings/text.lm2#L4969):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_stack_assign_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  text\regex\pcre2\pcre2_jit_stack_assign_16(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2814,10 +2814,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_jit_stack_assign_32`](../../docs/core_catalog/bindings/text.lm2#L5082)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_jit_stack_assign_32`](../../docs/core_catalog/bindings/text.lm2#L5082):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_stack_assign_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  text\regex\pcre2\pcre2_jit_stack_assign_32(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2828,10 +2828,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_jit_stack_assign_8`](../../docs/core_catalog/bindings/text.lm2#L5195)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_jit_stack_assign_8`](../../docs/core_catalog/bindings/text.lm2#L5195):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_stack_assign_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  text\regex\pcre2\pcre2_jit_stack_assign_8(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2842,10 +2842,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_jit_stack_create_16`](../../docs/core_catalog/bindings/text.lm2#L5677)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_jit_stack_create_16`](../../docs/core_catalog/bindings/text.lm2#L5677):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_stack_create_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  text\regex\pcre2\pcre2_jit_stack_create_16(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2856,10 +2856,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_jit_stack_create_32`](../../docs/core_catalog/bindings/text.lm2#L5691)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_jit_stack_create_32`](../../docs/core_catalog/bindings/text.lm2#L5691):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_stack_create_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  text\regex\pcre2\pcre2_jit_stack_create_32(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2870,10 +2870,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_jit_stack_create_8`](../../docs/core_catalog/bindings/text.lm2#L5705)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_jit_stack_create_8`](../../docs/core_catalog/bindings/text.lm2#L5705):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_stack_create_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  text\regex\pcre2\pcre2_jit_stack_create_8(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2884,10 +2884,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_jit_stack_free_16`](../../docs/core_catalog/bindings/text.lm2#L6068)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_jit_stack_free_16`](../../docs/core_catalog/bindings/text.lm2#L6068):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_stack_free_16(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_jit_stack_free_16(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2898,10 +2898,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_jit_stack_free_32`](../../docs/core_catalog/bindings/text.lm2#L6077)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_jit_stack_free_32`](../../docs/core_catalog/bindings/text.lm2#L6077):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_stack_free_32(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_jit_stack_free_32(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2912,10 +2912,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_jit_stack_free_8`](../../docs/core_catalog/bindings/text.lm2#L6086)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_jit_stack_free_8`](../../docs/core_catalog/bindings/text.lm2#L6086):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_stack_free_8(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_jit_stack_free_8(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2932,10 +2932,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_callout_enumerate_16`](../../docs/core_catalog/bindings/text.lm2#L3903)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_callout_enumerate_16`](../../docs/core_catalog/bindings/text.lm2#L3903):**
 
   ```lm2
-  text\regex\pcre2\pcre2_callout_enumerate_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  text\regex\pcre2\pcre2_callout_enumerate_16(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2946,10 +2946,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_callout_enumerate_32`](../../docs/core_catalog/bindings/text.lm2#L4122)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_callout_enumerate_32`](../../docs/core_catalog/bindings/text.lm2#L4122):**
 
   ```lm2
-  text\regex\pcre2\pcre2_callout_enumerate_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  text\regex\pcre2\pcre2_callout_enumerate_32(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2960,10 +2960,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_callout_enumerate_8`](../../docs/core_catalog/bindings/text.lm2#L4283)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_callout_enumerate_8`](../../docs/core_catalog/bindings/text.lm2#L4283):**
 
   ```lm2
-  text\regex\pcre2\pcre2_callout_enumerate_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  text\regex\pcre2\pcre2_callout_enumerate_8(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2974,10 +2974,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_get_error_message_16`](../../docs/core_catalog/bindings/text.lm2#L4489)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_get_error_message_16`](../../docs/core_catalog/bindings/text.lm2#L4489):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_error_message_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  text\regex\pcre2\pcre2_get_error_message_16(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2988,10 +2988,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_get_error_message_32`](../../docs/core_catalog/bindings/text.lm2#L4503)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_get_error_message_32`](../../docs/core_catalog/bindings/text.lm2#L4503):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_error_message_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  text\regex\pcre2\pcre2_get_error_message_32(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3002,10 +3002,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_get_error_message_8`](../../docs/core_catalog/bindings/text.lm2#L4517)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_get_error_message_8`](../../docs/core_catalog/bindings/text.lm2#L4517):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_error_message_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  text\regex\pcre2\pcre2_get_error_message_8(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3016,10 +3016,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_get_mark_16`](../../docs/core_catalog/bindings/text.lm2#L6150)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_get_mark_16`](../../docs/core_catalog/bindings/text.lm2#L6150):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_mark_16(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_get_mark_16(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3030,10 +3030,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_get_mark_32`](../../docs/core_catalog/bindings/text.lm2#L6205)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_get_mark_32`](../../docs/core_catalog/bindings/text.lm2#L6205):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_mark_32(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_get_mark_32(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3044,10 +3044,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_get_mark_8`](../../docs/core_catalog/bindings/text.lm2#L6260)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_get_mark_8`](../../docs/core_catalog/bindings/text.lm2#L6260):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_mark_8(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_get_mark_8(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3058,10 +3058,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_get_ovector_count_16`](../../docs/core_catalog/bindings/text.lm2#L6159)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_get_ovector_count_16`](../../docs/core_catalog/bindings/text.lm2#L6159):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_ovector_count_16(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_get_ovector_count_16(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3072,10 +3072,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_get_ovector_count_32`](../../docs/core_catalog/bindings/text.lm2#L6214)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_get_ovector_count_32`](../../docs/core_catalog/bindings/text.lm2#L6214):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_ovector_count_32(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_get_ovector_count_32(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3086,10 +3086,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_get_ovector_count_8`](../../docs/core_catalog/bindings/text.lm2#L6269)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_get_ovector_count_8`](../../docs/core_catalog/bindings/text.lm2#L6269):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_ovector_count_8(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_get_ovector_count_8(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3100,10 +3100,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_get_ovector_pointer_16`](../../docs/core_catalog/bindings/text.lm2#L6168)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_get_ovector_pointer_16`](../../docs/core_catalog/bindings/text.lm2#L6168):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_ovector_pointer_16(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_get_ovector_pointer_16(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3114,10 +3114,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_get_ovector_pointer_32`](../../docs/core_catalog/bindings/text.lm2#L6223)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_get_ovector_pointer_32`](../../docs/core_catalog/bindings/text.lm2#L6223):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_ovector_pointer_32(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_get_ovector_pointer_32(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3128,10 +3128,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_get_ovector_pointer_8`](../../docs/core_catalog/bindings/text.lm2#L6278)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_get_ovector_pointer_8`](../../docs/core_catalog/bindings/text.lm2#L6278):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_ovector_pointer_8(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_get_ovector_pointer_8(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3142,10 +3142,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_get_startchar_16`](../../docs/core_catalog/bindings/text.lm2#L6187)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_get_startchar_16`](../../docs/core_catalog/bindings/text.lm2#L6187):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_startchar_16(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_get_startchar_16(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3156,10 +3156,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_get_startchar_32`](../../docs/core_catalog/bindings/text.lm2#L6242)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_get_startchar_32`](../../docs/core_catalog/bindings/text.lm2#L6242):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_startchar_32(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_get_startchar_32(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3170,10 +3170,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_get_startchar_8`](../../docs/core_catalog/bindings/text.lm2#L6297)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_get_startchar_8`](../../docs/core_catalog/bindings/text.lm2#L6297):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_startchar_8(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_get_startchar_8(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3188,10 +3188,10 @@ Substitute применяет шаблон и формирует строку з
 
   **Результат:** 0 в случае успеха различные ненулевые коды в случае неудачи
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_regcomp`](../../docs/core_catalog/bindings/text.lm2#L5615):**
 
   ```lm2
-  text\regex\pcre2\pcre2_regcomp(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  text\regex\pcre2\pcre2_regcomp(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3204,10 +3204,10 @@ Substitute применяет шаблон и формирует строку з
 
   ********************************************** Перевести error code в string * ***********************************************
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_regerror`](../../docs/core_catalog/bindings/text.lm2#L4475):**
 
   ```lm2
-  text\regex\pcre2\pcre2_regerror(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  text\regex\pcre2\pcre2_regerror(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3220,10 +3220,10 @@ Substitute применяет шаблон и формирует строку з
 
   ********************************************** Свободное хранилище, хранимое с помощью регулярного выражения * ***********************************************
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_regfree`](../../docs/core_catalog/bindings/text.lm2#L6317):**
 
   ```lm2
-  text\regex\pcre2\pcre2_regfree(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_regfree(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3234,10 +3234,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_substring_copy_bynumber_16`](../../docs/core_catalog/bindings/text.lm2#L5299)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_substring_copy_bynumber_16`](../../docs/core_catalog/bindings/text.lm2#L5299):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_copy_bynumber_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  text\regex\pcre2\pcre2_substring_copy_bynumber_16(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3248,10 +3248,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_substring_copy_bynumber_32`](../../docs/core_catalog/bindings/text.lm2#L5419)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_substring_copy_bynumber_32`](../../docs/core_catalog/bindings/text.lm2#L5419):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_copy_bynumber_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  text\regex\pcre2\pcre2_substring_copy_bynumber_32(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3262,10 +3262,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_substring_copy_bynumber_8`](../../docs/core_catalog/bindings/text.lm2#L5539)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_substring_copy_bynumber_8`](../../docs/core_catalog/bindings/text.lm2#L5539):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_copy_bynumber_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  text\regex\pcre2\pcre2_substring_copy_bynumber_8(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3276,10 +3276,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_substring_free_16`](../../docs/core_catalog/bindings/text.lm2#L5719)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_substring_free_16`](../../docs/core_catalog/bindings/text.lm2#L5719):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_free_16(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_substring_free_16(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3290,10 +3290,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_substring_free_32`](../../docs/core_catalog/bindings/text.lm2#L5733)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_substring_free_32`](../../docs/core_catalog/bindings/text.lm2#L5733):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_free_32(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_substring_free_32(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3304,10 +3304,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_substring_free_8`](../../docs/core_catalog/bindings/text.lm2#L5747)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_substring_free_8`](../../docs/core_catalog/bindings/text.lm2#L5747):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_free_8(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_substring_free_8(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3318,10 +3318,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_substring_get_bynumber_16`](../../docs/core_catalog/bindings/text.lm2#L5315)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_substring_get_bynumber_16`](../../docs/core_catalog/bindings/text.lm2#L5315):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_get_bynumber_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  text\regex\pcre2\pcre2_substring_get_bynumber_16(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3332,10 +3332,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_substring_get_bynumber_32`](../../docs/core_catalog/bindings/text.lm2#L5435)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_substring_get_bynumber_32`](../../docs/core_catalog/bindings/text.lm2#L5435):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_get_bynumber_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  text\regex\pcre2\pcre2_substring_get_bynumber_32(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3346,10 +3346,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_substring_get_bynumber_8`](../../docs/core_catalog/bindings/text.lm2#L5555)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_substring_get_bynumber_8`](../../docs/core_catalog/bindings/text.lm2#L5555):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_get_bynumber_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  text\regex\pcre2\pcre2_substring_get_bynumber_8(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3360,10 +3360,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_substring_length_bynumber_16`](../../docs/core_catalog/bindings/text.lm2#L5329)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_substring_length_bynumber_16`](../../docs/core_catalog/bindings/text.lm2#L5329):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_length_bynumber_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  text\regex\pcre2\pcre2_substring_length_bynumber_16(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3374,10 +3374,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_substring_length_bynumber_32`](../../docs/core_catalog/bindings/text.lm2#L5449)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_substring_length_bynumber_32`](../../docs/core_catalog/bindings/text.lm2#L5449):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_length_bynumber_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  text\regex\pcre2\pcre2_substring_length_bynumber_32(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3388,10 +3388,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_substring_length_bynumber_8`](../../docs/core_catalog/bindings/text.lm2#L5569)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_substring_length_bynumber_8`](../../docs/core_catalog/bindings/text.lm2#L5569):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_length_bynumber_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  text\regex\pcre2\pcre2_substring_length_bynumber_8(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3402,10 +3402,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_substring_list_free_16`](../../docs/core_catalog/bindings/text.lm2#L6345)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_substring_list_free_16`](../../docs/core_catalog/bindings/text.lm2#L6345):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_list_free_16(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_substring_list_free_16(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3416,10 +3416,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_substring_list_free_32`](../../docs/core_catalog/bindings/text.lm2#L6354)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_substring_list_free_32`](../../docs/core_catalog/bindings/text.lm2#L6354):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_list_free_32(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_substring_list_free_32(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3430,10 +3430,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_substring_list_free_8`](../../docs/core_catalog/bindings/text.lm2#L6363)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_substring_list_free_8`](../../docs/core_catalog/bindings/text.lm2#L6363):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_list_free_8(arg1 := input_arg1)
+  text\regex\pcre2\pcre2_substring_list_free_8(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3444,10 +3444,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_substring_list_get_16`](../../docs/core_catalog/bindings/text.lm2#L5343)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_substring_list_get_16`](../../docs/core_catalog/bindings/text.lm2#L5343):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_list_get_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  text\regex\pcre2\pcre2_substring_list_get_16(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3458,10 +3458,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_substring_list_get_32`](../../docs/core_catalog/bindings/text.lm2#L5463)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_substring_list_get_32`](../../docs/core_catalog/bindings/text.lm2#L5463):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_list_get_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  text\regex\pcre2\pcre2_substring_list_get_32(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3472,10 +3472,10 @@ Substitute применяет шаблон и формирует строку з
 
 - [`text\regex\pcre2_substring_list_get_8`](../../docs/core_catalog/bindings/text.lm2#L5583)
 
-  **Форма вызова:**
+  **Форма вызова [`pcre2_substring_list_get_8`](../../docs/core_catalog/bindings/text.lm2#L5583):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_list_get_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  text\regex\pcre2\pcre2_substring_list_get_8(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3497,7 +3497,7 @@ Examples:
         @c.pcre2_match_data_8: arg1
         return: c.uint32_t
         run:
-            return: text\regex\pcre2_get_ovector_count_8(arg1 := arg1)
+            return: text\regex\pcre2_get_ovector_count_8(arg1)
 ```
 
 Нативные входы этого примера:

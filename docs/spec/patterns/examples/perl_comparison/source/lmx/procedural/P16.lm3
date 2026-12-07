@@ -13,8 +13,8 @@ Example:
             return: (0; ""; "")
         []char: key []
         []char: value []
-        sys\resize(key; at)
-        sys\resize(value; length(text) - begin)
+        sys\resize(key at)
+        sys\resize(value, length(text) - begin)
         int: i 0
         while: i < at
             key[i] := text[i]

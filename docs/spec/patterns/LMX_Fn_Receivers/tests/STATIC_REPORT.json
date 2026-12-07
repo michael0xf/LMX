@@ -41,7 +41,7 @@
   "checks": [
     "literal and bracket balance",
     "four-space indentation",
-    "explicit multi-level cutters",
+    "indentation-defined block boundaries",
     "qualified root coverage",
     "single-file assembly equality",
     "complete unique callable/operand catalog coverage and canonical word/symbol names",

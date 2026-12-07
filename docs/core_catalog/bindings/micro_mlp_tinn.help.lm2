@@ -63,7 +63,7 @@ C99Help_micro_mlp_tinn:
             float: rate
             return: float
             run:
-                return: ml\xttrain(arg1 := arg1; in := in; tg := tg; rate := rate)
+                return: ml\xttrain(arg1 in tg rate)
     ---
     Tests:
         []char: file "micro_mlp_tinn.help.lm2"
@@ -91,10 +91,10 @@ C99Help_micro_mlp_tinn:
                 c.lmx_micro_mlp_tinn_readonly_float_0ec95192c8: input00_01 in
                 c.lmx_micro_mlp_tinn_readonly_float_0ec95192c8: input00_02 tg
                 float: input00_03 rate
-                float: actual00 C99Help_micro_mlp_tinn\Examples\usage\run(arg1 := input00_00; in := input00_01; tg := input00_02; rate := input00_03)
+                float: actual00 C99Help_micro_mlp_tinn\Examples\usage\run(input00_00 input00_01 input00_02 input00_03)
                 if: actual00 != (0.0)
                     return: 0
-                float: observed0Prediction savedPrediction(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; nativeResult := actual00)
+                float: observed0Prediction savedPrediction(input00_00 input00_01 input00_02 input00_03 actual00)
                 if: observed0Prediction != (0.5)
                     return: 0
                 return: 1

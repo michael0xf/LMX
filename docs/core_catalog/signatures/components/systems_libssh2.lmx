@@ -2,31 +2,13 @@
 # Callback conversion contracts are optional, separate from direct C calls.
 
 C99SignatureData_systems_libssh2:
-    d_3078156ecaf130615bba:
+    d_5b5896859c029a6972e8:
         @BridgeAbi\Pointer: arg_session
         @BridgeAbi\Pointer: arg_username
-        size_t: arg_username_len
-        @BridgeAbi\Pointer: arg_pubkeydata
-        size_t: arg_pubkeydata_len
-        @BridgeAbi\Pointer: arg_privatekeydata
-        size_t: arg_privatekeydata_len
-        @BridgeAbi\Pointer: arg_passphrase
-        @BridgeAbi\NativeValue: arg_sign_callback
-        @BridgeAbi\Pointer: arg_abstract
-        return: int
-    d_442e70f1271170276977:
-        @BridgeAbi\NativeValue: arg_my_alloc
-        @BridgeAbi\NativeValue: arg_my_free
-        @BridgeAbi\NativeValue: arg_my_realloc
-        @BridgeAbi\Pointer: arg_abstract
-        return: @BridgeAbi\Pointer
-    d_77dfe839dab65a394510:
-        @BridgeAbi\Pointer: arg_session
-        @BridgeAbi\Pointer: arg_username
-        @BridgeAbi\Pointer: arg_pubkeydata
-        size_t: arg_pubkeydata_len
-        @BridgeAbi\NativeValue: arg_sign_callback
-        @BridgeAbi\Pointer: arg_abstract
+        unsigned: arg_username_len
+        @BridgeAbi\Pointer: arg_password
+        unsigned: arg_password_len
+        @BridgeAbi\Callback: arg_passwd_change_cb
         return: int
     d_a620fbf9a2706b42bc75:
         @BridgeAbi\Pointer: arg_session
@@ -40,15 +22,25 @@ C99SignatureData_systems_libssh2:
         size_t: arg_handle_len
         @BridgeAbi\Pointer: arg_abstract
         return: int
-    d_bb5bb1b3a77487eecdeb: ()
-    d_ca8e8c67484f8a525623:
+    d_a980614b08948be6340a:
         @BridgeAbi\Pointer: arg_session
         @BridgeAbi\Pointer: arg_username
         unsigned: arg_username_len
-        @BridgeAbi\Pointer: arg_password
-        unsigned: arg_password_len
-        @BridgeAbi\NativeValue: arg_passwd_change_cb
+        @BridgeAbi\Callback: arg_response_callback
         return: int
+    d_ada454bf4b2004d9f114:
+        @BridgeAbi\Pointer: arg_session
+        @BridgeAbi\Pointer: arg_username
+        size_t: arg_username_len
+        @BridgeAbi\Pointer: arg_pubkeydata
+        size_t: arg_pubkeydata_len
+        @BridgeAbi\Pointer: arg_privatekeydata
+        size_t: arg_privatekeydata_len
+        @BridgeAbi\Pointer: arg_passphrase
+        @BridgeAbi\Callback: arg_sign_callback
+        @BridgeAbi\Pointer: arg_abstract
+        return: int
+    d_bb5bb1b3a77487eecdeb: ()
     d_d18af102a4f923af6a2b:
         @BridgeAbi\Pointer: arg_handle
         @BridgeAbi\Pointer: arg_buffer
@@ -57,11 +49,19 @@ C99SignatureData_systems_libssh2:
         size_t: arg_longentry_maxlen
         @BridgeAbi\Pointer: arg_attrs
         return: int
-    d_d8a1ff3801852b8c07db:
+    d_d20f34dd9b4e0b031bd1:
+        @BridgeAbi\NativeValue: arg_my_alloc
+        @BridgeAbi\Callback: arg_my_free
+        @BridgeAbi\NativeValue: arg_my_realloc
+        @BridgeAbi\Pointer: arg_abstract
+        return: @BridgeAbi\Pointer
+    d_e2745caba0b2c09d225c:
         @BridgeAbi\Pointer: arg_session
         @BridgeAbi\Pointer: arg_username
-        unsigned: arg_username_len
-        @BridgeAbi\NativeValue: arg_response_callback
+        @BridgeAbi\Pointer: arg_pubkeydata
+        size_t: arg_pubkeydata_len
+        @BridgeAbi\Callback: arg_sign_callback
+        @BridgeAbi\Pointer: arg_abstract
         return: int
     d_f281063bd84e60ef9843:
         @BridgeAbi\Pointer: arg_arg1
@@ -281,7 +281,7 @@ C99Signatures_systems_libssh2:
         libssh2_session_get_timeout :: net\ssh\libssh2\ref_c_LIBSSH2_SESSION\session_to_c_long
         libssh2_session_handshake :: net\ssh\libssh2\mixed_ref_c_LIBSSH2_SESSION_c_libssh2_socket_t\session_sock_to_int
         libssh2_session_hostkey :: net\ssh\libssh2\mixed_ref_c_LIBSSH2_SESSION_ref_size_t_ref_int\session_len_type_to_c_lmx_systems_libssh2_readonly_char_af95d105db
-        libssh2_session_init_ex :: C99SignatureData_systems_libssh2\d_442e70f1271170276977
+        libssh2_session_init_ex :: C99SignatureData_systems_libssh2\d_d20f34dd9b4e0b031bd1
         libssh2_session_last_errno :: net\ssh\libssh2\ref_c_LIBSSH2_SESSION\session_to_int
         libssh2_session_last_error :: net\ssh\libssh2\mixed_ref_c_LIBSSH2_SESSION_ref_ref_char_ref_int_int\session_errmsg_errmsg_len_want_buf_to_int
         libssh2_session_method_pref :: net\ssh\libssh2\mixed_ref_c_LIBSSH2_SESSION_int_c_lmx_systems_libssh2_readonly_char_b29abb2139\session_method_type_prefs_to_int
@@ -322,13 +322,13 @@ C99Signatures_systems_libssh2:
         libssh2_userauth_authenticated :: net\ssh\libssh2\ref_c_LIBSSH2_SESSION\session_to_int
         libssh2_userauth_banner :: net\ssh\libssh2\mixed_ref_c_LIBSSH2_SESSION_ref_ref_char\session_banner_to_int
         libssh2_userauth_hostbased_fromfile_ex :: net\ssh\libssh2\mixed_ref_c_LIBSSH2_SESSION_c_lmx_systems_libssh2_readonly_char_b29a_7ebfed64b446\session_username_username_len_publickey_privatekey_passphrase_hostna_46b6edbb6347
-        libssh2_userauth_keyboard_interactive_ex :: C99SignatureData_systems_libssh2\d_d8a1ff3801852b8c07db
+        libssh2_userauth_keyboard_interactive_ex :: C99SignatureData_systems_libssh2\d_a980614b08948be6340a
         libssh2_userauth_list :: net\ssh\libssh2\mixed_ref_c_LIBSSH2_SESSION_c_lmx_systems_libssh2_readonly_char_b29abb2139_unsigned\session_username_username_len_to_ref_char
-        libssh2_userauth_password_ex :: C99SignatureData_systems_libssh2\d_ca8e8c67484f8a525623
-        libssh2_userauth_publickey :: C99SignatureData_systems_libssh2\d_77dfe839dab65a394510
+        libssh2_userauth_password_ex :: C99SignatureData_systems_libssh2\d_5b5896859c029a6972e8
+        libssh2_userauth_publickey :: C99SignatureData_systems_libssh2\d_e2745caba0b2c09d225c
         libssh2_userauth_publickey_fromfile_ex :: net\ssh\libssh2\mixed_ref_c_LIBSSH2_SESSION_c_lmx_systems_libssh2_readonly_char_b29a_0d51fbb10c91\session_username_username_len_publickey_privatekey_passphrase_to_int
         libssh2_userauth_publickey_frommemory :: net\ssh\libssh2\mixed_ref_c_LIBSSH2_SESSION_c_lmx_systems_libssh2_readonly_char_b29a_80c159d19f6e\session_username_username_len_publickeyfiledata_publickeyfiledata_le_5709abc63e6a
-        libssh2_userauth_publickey_sk :: C99SignatureData_systems_libssh2\d_3078156ecaf130615bba
+        libssh2_userauth_publickey_sk :: C99SignatureData_systems_libssh2\d_ada454bf4b2004d9f114
         libssh2_version :: net\ssh\libssh2\int\req_version_num_to_c_lmx_systems_libssh2_readonly_char_af95d105db
     Callbacks:
         libssh2_cb_generic :: C99SignatureData_systems_libssh2\d_bb5bb1b3a77487eecdeb

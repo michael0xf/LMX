@@ -9,9 +9,9 @@ BridgeAbiUintRead:
         @: fields sys\descriptor(text)
         @char: bytes (cast: (@char) \(fields\storage))
         unsigned: value 0
-        int: status c.lmx_abi_read_uint(bytes; length(text); (@value))
+        int: status c.lmx_abi_read_uint(bytes, length(text), (@value))
         if: status != 0
-            throw: BridgeAbiError(status; "Integer does not fit unsigned int")
+            throw: BridgeAbiError(status "Integer does not fit unsigned int")
         return: value
 ---
 BridgeAbiUintWrite:
@@ -21,18 +21,18 @@ BridgeAbiUintWrite:
         throws: BridgeAbiError
         size_t: capacity c.lmx_abi_integer_text_capacity()
         if: capacity = 0
-            throw: BridgeAbiError(3; "Integer text capacity overflow")
+            throw: BridgeAbiError(3 "Integer text capacity overflow")
         @char: bytes (cast: (@char) c.malloc(capacity))
         if: bytes = 0
-            throw: BridgeAbiError(1; "Integer text allocation failed")
+            throw: BridgeAbiError(1 "Integer text allocation failed")
         finally:
             c.free(bytes)
         size_t: written 0
-        int: status c.lmx_abi_write_uint(value; bytes; capacity; (@written))
+        int: status c.lmx_abi_write_uint(value, bytes, capacity, (@written))
         if: status != 0
-            throw: BridgeAbiError(status; "Integer text conversion failed")
+            throw: BridgeAbiError(status "Integer text conversion failed")
         @: text ([]char: [])
-        sys\resize(text; written)
+        sys\resize(text written)
         size_t: i 0
         while: i < written
             text[i] := bytes[i]

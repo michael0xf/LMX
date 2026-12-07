@@ -13,4 +13,4 @@ RetryMessage:
     return: @
     run:
         throws: FxIndex
-        return: retryPost(worker\run; @RetryPolicy\unavailable; 3; clock\elapsed; 1; 2; 1000; sink\complete)
+        return: retryPost(worker\run, @RetryPolicy\unavailable, 3, clock\elapsed, 1, 2, 1000, sink\complete)

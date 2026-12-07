@@ -20,13 +20,13 @@ probe:
         return: int
         after:
             int: value 0
-            branch\read(1; @value)
+            branch\read(1, @value)
             return: value + 1
     end: Caller
     run:
         int: value 0
-        probe\Seen\first_exit := branch\read(0; @value)
+        probe\Seen\first_exit := branch\read(0, @value)
         probe\Seen\first := value
-        probe\Seen\second_exit := branch\read(1; @value)
+        probe\Seen\second_exit := branch\read(1, @value)
         probe\Seen\second := value
         probe\Seen\after_call := Caller\after()

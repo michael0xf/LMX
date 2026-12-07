@@ -38,10 +38,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   Accept a new connection request
 
-  **Call shape:**
+  **Call shape [`apr_socket_accept`](../../docs/core_catalog/bindings/net.lm2#L649):**
 
   ```lm2
-  net\apr\socket_accept(new_sock := input_new_sock; sock := input_sock; connection_pool := input_connection_pool)
+  net\apr\socket_accept(input_new_sock input_sock input_connection_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -54,10 +54,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   Set an OS level accept filter. name and args should have been declared as const char *, as they are in APR 2.0
 
-  **Call shape:**
+  **Call shape [`apr_socket_accept_filter`](../../docs/core_catalog/bindings/net.lm2#L439):**
 
   ```lm2
-  net\apr\socket_accept_filter(sock := input_sock; name := input_name; args := input_args)
+  net\apr\socket_accept_filter(input_sock input_name input_args)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -70,10 +70,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   Bind the socket to its associated port This may be where we will find out if there is any other process using the selected port.
 
-  **Call shape:**
+  **Call shape [`apr_socket_bind`](../../docs/core_catalog/bindings/net.lm2#L347):**
 
   ```lm2
-  net\apr\socket_bind(sock := input_sock; sa := input_sa)
+  net\apr\socket_bind(input_sock input_sa)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -86,10 +86,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   Close a socket.
 
-  **Call shape:**
+  **Call shape [`apr_socket_close`](../../docs/core_catalog/bindings/net.lm2#L712):**
 
   ```lm2
-  net\apr\socket_close(thesocket := input_thesocket)
+  net\apr\socket_close(input_thesocket)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -102,10 +102,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   Issue a connection request to a socket either on the same machine or a different one.
 
-  **Call shape:**
+  **Call shape [`apr_socket_connect`](../../docs/core_catalog/bindings/net.lm2#L354):**
 
   ```lm2
-  net\apr\socket_connect(sock := input_sock; sa := input_sa)
+  net\apr\socket_connect(input_sock input_sa)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -118,10 +118,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   Create a socket.
 
-  **Call shape:**
+  **Call shape [`apr_socket_create`](../../docs/core_catalog/bindings/net.lm2#L633):**
 
   ```lm2
-  net\apr\socket_create(new_sock := input_new_sock; family := input_family; type := input_type; protocol := input_protocol; cont := input_cont)
+  net\apr\socket_create(input_new_sock input_family input_type input_protocol input_cont)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -134,10 +134,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   Listen to a bound socket for connections.
 
-  **Call shape:**
+  **Call shape [`apr_socket_listen`](../../docs/core_catalog/bindings/net.lm2#L162):**
 
   ```lm2
-  net\apr\socket_listen(sock := input_sock; backlog := input_backlog)
+  net\apr\socket_listen(input_sock input_backlog)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -150,10 +150,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   Shutdown either reading, writing, or both sides of a socket. This does not actually close the socket descriptor, it just controls which calls are still valid on the socket.
 
-  **Call shape:**
+  **Call shape [`apr_socket_shutdown`](../../docs/core_catalog/bindings/net.lm2#L234):**
 
   ```lm2
-  net\apr\socket_shutdown(thesocket := input_thesocket; how := input_how)
+  net\apr\socket_shutdown(input_thesocket input_how)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -166,10 +166,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   Generates a connect token, useable by clients to authenticate and securely connect to a server. You can use this function whenever a validated client wants to join your game servers.
 
-  **Call shape:**
+  **Call shape [`cn_generate_connect_token`](../../docs/core_catalog/bindings/net.lm2#L2907):**
 
   ```lm2
-  net\cute_net\cn_generate_connect_token(application_id := input_application_id; creation_timestamp := input_creation_timestamp; client_to_server_key := input_client_to_server_key; server_to_client_key := input_server_to_client_key; expiration_timestamp := input_expiration_timestamp; handshake_timeout := input_handshake_timeout; address_count := input_address_count; address_list := input_address_list; client_id := input_client_id; user_data := input_user_data; shared_secret_key := input_shared_secret_key; token_ptr_out := input_token_ptr_out)
+  net\cute_net\cn_generate_connect_token(input_application_id input_creation_timestamp input_client_to_server_key input_server_to_client_key input_expiration_timestamp input_handshake_timeout input_address_count input_address_list input_client_id input_user_data input_shared_secret_key input_token_ptr_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -180,10 +180,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\dyad_close`](../../docs/core_catalog/bindings/net.lm2#L6378)
 
-  **Call shape:**
+  **Call shape [`dyad_close`](../../docs/core_catalog/bindings/net.lm2#L6378):**
 
   ```lm2
-  net\dyad\dyad_close(stream := input_stream)
+  net\dyad\dyad_close(input_stream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -194,10 +194,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\dyad_connect`](../../docs/core_catalog/bindings/net.lm2#L6182)
 
-  **Call shape:**
+  **Call shape [`dyad_connect`](../../docs/core_catalog/bindings/net.lm2#L6182):**
 
   ```lm2
-  net\dyad\dyad_connect(stream := input_stream; host := input_host; port := input_port)
+  net\dyad\dyad_connect(input_stream input_host input_port)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -228,16 +228,24 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
 
+  **Call shape [`dyad_listen`](../../docs/core_catalog/bindings/net.lm2#L6254):**
+
+  ```lm2
+  net\dyad\dyad_listen(input_stream input_port)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dyad.h:79](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L79) · [echoserv.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/dyad/example/echoserv.c#L28)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_03653648ed0903e6).
 
 - [`net\dyad_listenEx`](../../docs/core_catalog/bindings/net.lm2#L6198)
 
-  **Call shape:**
+  **Call shape [`dyad_listenEx`](../../docs/core_catalog/bindings/net.lm2#L6198):**
 
   ```lm2
-  net\dyad\dyad_listenEx(stream := input_stream; host := input_host; port := input_port; backlog := input_backlog)
+  net\dyad\dyad_listenEx(input_stream input_host input_port input_backlog)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -268,16 +276,24 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
 
+  **Call shape [`dyad_newStream`](../../docs/core_catalog/bindings/net.lm2#L6310):**
+
+  ```lm2
+  net\dyad\dyad_newStream()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
   Source: [dyad.h:78](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L78) · [echoserv.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/dyad/example/echoserv.c#L25)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_82f44c29c13d60b5).
 
 - [`net\dyad_removeAllListeners`](../../docs/core_catalog/bindings/net.lm2#L6233)
 
-  **Call shape:**
+  **Call shape [`dyad_removeAllListeners`](../../docs/core_catalog/bindings/net.lm2#L6233):**
 
   ```lm2
-  net\dyad\dyad_removeAllListeners(stream := input_stream; event := input_event)
+  net\dyad\dyad_removeAllListeners(input_stream input_event)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -288,10 +304,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\dyad_removeListener`](../../docs/core_catalog/bindings/net.lm2#L6277)
 
-  **Call shape:**
+  **Call shape [`dyad_removeListener`](../../docs/core_catalog/bindings/net.lm2#L6277):**
 
   ```lm2
-  net\dyad\dyad_removeListener(stream := input_stream; event := input_event; callback := input_callback; udata := input_udata)
+  net\dyad\dyad_removeListener(input_stream input_event input_callback input_udata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -302,7 +318,7 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\dyad_shutdown`](../../docs/core_catalog/bindings/net.lm2#L6322)
 
-  **Call shape:**
+  **Call shape [`dyad_shutdown`](../../docs/core_catalog/bindings/net.lm2#L6322):**
 
   ```lm2
   net\dyad\dyad_shutdown()
@@ -316,10 +332,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\enet_socket_accept`](../../docs/core_catalog/bindings/net.lm2#L6605)
 
-  **Call shape:**
+  **Call shape [`enet_socket_accept`](../../docs/core_catalog/bindings/net.lm2#L6605):**
 
   ```lm2
-  net\enet\enet_socket_accept(arg1 := input_arg1; arg2 := input_arg2)
+  net\enet\enet_socket_accept(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -330,10 +346,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\enet_socket_bind`](../../docs/core_catalog/bindings/net.lm2#L6559)
 
-  **Call shape:**
+  **Call shape [`enet_socket_bind`](../../docs/core_catalog/bindings/net.lm2#L6559):**
 
   ```lm2
-  net\enet\enet_socket_bind(arg1 := input_arg1; arg2 := input_arg2)
+  net\enet\enet_socket_bind(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -344,10 +360,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\enet_socket_connect`](../../docs/core_catalog/bindings/net.lm2#L6565)
 
-  **Call shape:**
+  **Call shape [`enet_socket_connect`](../../docs/core_catalog/bindings/net.lm2#L6565):**
 
   ```lm2
-  net\enet\enet_socket_connect(arg1 := input_arg1; arg2 := input_arg2)
+  net\enet\enet_socket_connect(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -358,10 +374,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\enet_socket_create`](../../docs/core_catalog/bindings/net.lm2#L6461)
 
-  **Call shape:**
+  **Call shape [`enet_socket_create`](../../docs/core_catalog/bindings/net.lm2#L6461):**
 
   ```lm2
-  net\enet\enet_socket_create(arg1 := input_arg1)
+  net\enet\enet_socket_create(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -372,10 +388,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\enet_socket_listen`](../../docs/core_catalog/bindings/net.lm2#L6593)
 
-  **Call shape:**
+  **Call shape [`enet_socket_listen`](../../docs/core_catalog/bindings/net.lm2#L6593):**
 
   ```lm2
-  net\enet\enet_socket_listen(arg1 := input_arg1; arg2 := input_arg2)
+  net\enet\enet_socket_listen(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -386,10 +402,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\enet_socket_shutdown`](../../docs/core_catalog/bindings/net.lm2#L6547)
 
-  **Call shape:**
+  **Call shape [`enet_socket_shutdown`](../../docs/core_catalog/bindings/net.lm2#L6547):**
 
   ```lm2
-  net\enet\enet_socket_shutdown(arg1 := input_arg1; arg2 := input_arg2)
+  net\enet\enet_socket_shutdown(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -400,10 +416,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\lwip_accept`](../../docs/core_catalog/bindings/net.lm2#L20223)
 
-  **Call shape:**
+  **Call shape [`lwip_accept`](../../docs/core_catalog/bindings/net.lm2#L20223):**
 
   ```lm2
-  net\lwip\lwip_accept(s := input_s; addr := input_addr; addrlen := input_addrlen)
+  net\lwip\lwip_accept(input_s input_addr input_addrlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -414,10 +430,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\lwip_bind`](../../docs/core_catalog/bindings/net.lm2#L20122)
 
-  **Call shape:**
+  **Call shape [`lwip_bind`](../../docs/core_catalog/bindings/net.lm2#L20122):**
 
   ```lm2
-  net\lwip\lwip_bind(s := input_s; name := input_name; namelen := input_namelen)
+  net\lwip\lwip_bind(input_s input_name input_namelen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -428,10 +444,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\lwip_close`](../../docs/core_catalog/bindings/net.lm2#L16392)
 
-  **Call shape:**
+  **Call shape [`lwip_close`](../../docs/core_catalog/bindings/net.lm2#L16392):**
 
   ```lm2
-  net\lwip\lwip_close(s := input_s)
+  net\lwip\lwip_close(input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -442,10 +458,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\lwip_connect`](../../docs/core_catalog/bindings/net.lm2#L20129)
 
-  **Call shape:**
+  **Call shape [`lwip_connect`](../../docs/core_catalog/bindings/net.lm2#L20129):**
 
   ```lm2
-  net\lwip\lwip_connect(s := input_s; name := input_name; namelen := input_namelen)
+  net\lwip\lwip_connect(input_s input_name input_namelen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -456,10 +472,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\lwip_listen`](../../docs/core_catalog/bindings/net.lm2#L16403)
 
-  **Call shape:**
+  **Call shape [`lwip_listen`](../../docs/core_catalog/bindings/net.lm2#L16403):**
 
   ```lm2
-  net\lwip\lwip_listen(s := input_s; backlog := input_backlog)
+  net\lwip\lwip_listen(input_s input_backlog)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -470,10 +486,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\lwip_shutdown`](../../docs/core_catalog/bindings/net.lm2#L16427)
 
-  **Call shape:**
+  **Call shape [`lwip_shutdown`](../../docs/core_catalog/bindings/net.lm2#L16427):**
 
   ```lm2
-  net\lwip\lwip_shutdown(s := input_s; how := input_how)
+  net\lwip\lwip_shutdown(input_s input_how)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -484,10 +500,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\lwip_socket`](../../docs/core_catalog/bindings/net.lm2#L16383)
 
-  **Call shape:**
+  **Call shape [`lwip_socket`](../../docs/core_catalog/bindings/net.lm2#L16383):**
 
   ```lm2
-  net\lwip\lwip_socket(domain := input_domain; type := input_type; protocol := input_protocol)
+  net\lwip\lwip_socket(input_domain input_type input_protocol)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -498,10 +514,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\netconn_accept`](../../docs/core_catalog/bindings/net.lm2#L17430)
 
-  **Call shape:**
+  **Call shape [`netconn_accept`](../../docs/core_catalog/bindings/net.lm2#L17430):**
 
   ```lm2
-  net\lwip\netconn_accept(conn := input_conn; new_conn := input_new_conn)
+  net\lwip\netconn_accept(input_conn input_new_conn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -512,10 +528,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\netconn_bind`](../../docs/core_catalog/bindings/net.lm2#L17490)
 
-  **Call shape:**
+  **Call shape [`netconn_bind`](../../docs/core_catalog/bindings/net.lm2#L17490):**
 
   ```lm2
-  net\lwip\netconn_bind(conn := input_conn; addr := input_addr; port := input_port)
+  net\lwip\netconn_bind(input_conn input_addr input_port)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -526,10 +542,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\netconn_bind_if`](../../docs/core_catalog/bindings/net.lm2#L17578)
 
-  **Call shape:**
+  **Call shape [`netconn_bind_if`](../../docs/core_catalog/bindings/net.lm2#L17578):**
 
   ```lm2
-  net\lwip\netconn_bind_if(conn := input_conn; if_idx := input_if_idx)
+  net\lwip\netconn_bind_if(input_conn input_if_idx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -540,10 +556,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\netconn_close`](../../docs/core_catalog/bindings/net.lm2#L15691)
 
-  **Call shape:**
+  **Call shape [`netconn_close`](../../docs/core_catalog/bindings/net.lm2#L15691):**
 
   ```lm2
-  net\lwip\netconn_close(conn := input_conn)
+  net\lwip\netconn_close(input_conn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -554,10 +570,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\netconn_connect`](../../docs/core_catalog/bindings/net.lm2#L17497)
 
-  **Call shape:**
+  **Call shape [`netconn_connect`](../../docs/core_catalog/bindings/net.lm2#L17497):**
 
   ```lm2
-  net\lwip\netconn_connect(conn := input_conn; addr := input_addr; port := input_port)
+  net\lwip\netconn_connect(input_conn input_addr input_port)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -568,10 +584,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\netconn_delete`](../../docs/core_catalog/bindings/net.lm2#L15696)
 
-  **Call shape:**
+  **Call shape [`netconn_delete`](../../docs/core_catalog/bindings/net.lm2#L15696):**
 
   ```lm2
-  net\lwip\netconn_delete(conn := input_conn)
+  net\lwip\netconn_delete(input_conn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -582,10 +598,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\netconn_disconnect`](../../docs/core_catalog/bindings/net.lm2#L15701)
 
-  **Call shape:**
+  **Call shape [`netconn_disconnect`](../../docs/core_catalog/bindings/net.lm2#L15701):**
 
   ```lm2
-  net\lwip\netconn_disconnect(conn := input_conn)
+  net\lwip\netconn_disconnect(input_conn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -596,10 +612,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\netconn_listen_with_backlog`](../../docs/core_catalog/bindings/net.lm2#L17567)
 
-  **Call shape:**
+  **Call shape [`netconn_listen_with_backlog`](../../docs/core_catalog/bindings/net.lm2#L17567):**
 
   ```lm2
-  net\lwip\netconn_listen_with_backlog(conn := input_conn; backlog := input_backlog)
+  net\lwip\netconn_listen_with_backlog(input_conn input_backlog)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -610,10 +626,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\netconn_new_with_proto_and_callback`](../../docs/core_catalog/bindings/net.lm2#L16454)
 
-  **Call shape:**
+  **Call shape [`netconn_new_with_proto_and_callback`](../../docs/core_catalog/bindings/net.lm2#L16454):**
 
   ```lm2
-  net\lwip\netconn_new_with_proto_and_callback(t := input_t; proto := input_proto; callback := input_callback)
+  net\lwip\netconn_new_with_proto_and_callback(input_t input_proto input_callback)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -624,10 +640,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\netconn_prepare_delete`](../../docs/core_catalog/bindings/net.lm2#L15711)
 
-  **Call shape:**
+  **Call shape [`netconn_prepare_delete`](../../docs/core_catalog/bindings/net.lm2#L15711):**
 
   ```lm2
-  net\lwip\netconn_prepare_delete(conn := input_conn)
+  net\lwip\netconn_prepare_delete(input_conn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -638,10 +654,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\netconn_shutdown`](../../docs/core_catalog/bindings/net.lm2#L17592)
 
-  **Call shape:**
+  **Call shape [`netconn_shutdown`](../../docs/core_catalog/bindings/net.lm2#L17592):**
 
   ```lm2
-  net\lwip\netconn_shutdown(conn := input_conn; shut_rx := input_shut_rx; shut_tx := input_shut_tx)
+  net\lwip\netconn_shutdown(input_conn input_shut_rx input_shut_tx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -657,10 +673,10 @@ Creation, address binding and connect or listen prepare a connection for communi
   - ERR_USE. The specified IP address is already bound to by
   another RAW PCB.
 
-  **Call shape:**
+  **Call shape [`raw_bind`](../../docs/core_catalog/bindings/net.lm2#L19178):**
 
   ```lm2
-  net\lwip\raw_bind(pcb := input_pcb; ipaddr := input_ipaddr)
+  net\lwip\raw_bind(input_pcb input_ipaddr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -673,10 +689,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   **Result:** lwIP error code
 
-  **Call shape:**
+  **Call shape [`raw_connect`](../../docs/core_catalog/bindings/net.lm2#L19185):**
 
   ```lm2
-  net\lwip\raw_connect(pcb := input_pcb; ipaddr := input_ipaddr)
+  net\lwip\raw_connect(input_pcb input_ipaddr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -687,10 +703,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\raw_disconnect`](../../docs/core_catalog/bindings/net.lm2#L16050)
 
-  **Call shape:**
+  **Call shape [`raw_disconnect`](../../docs/core_catalog/bindings/net.lm2#L16050):**
 
   ```lm2
-  net\lwip\raw_disconnect(pcb := input_pcb)
+  net\lwip\raw_disconnect(input_pcb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -703,10 +719,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   The following functions is the application layer interface to the RAW code.
 
-  **Call shape:**
+  **Call shape [`raw_new`](../../docs/core_catalog/bindings/net.lm2#L16335):**
 
   ```lm2
-  net\lwip\raw_new(proto := input_proto)
+  net\lwip\raw_new(input_proto)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -717,10 +733,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\raw_remove`](../../docs/core_catalog/bindings/net.lm2#L16056)
 
-  **Call shape:**
+  **Call shape [`raw_remove`](../../docs/core_catalog/bindings/net.lm2#L16056):**
 
   ```lm2
-  net\lwip\raw_remove(pcb := input_pcb)
+  net\lwip\raw_remove(input_pcb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -735,10 +751,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   **Result:** handle to serial device if successful, NULL otherwise
 
-  **Call shape:**
+  **Call shape [`sio_open`](../../docs/core_catalog/bindings/net.lm2#L16297):**
 
   ```lm2
-  net\lwip\sio_open(devnum := input_devnum)
+  net\lwip\sio_open(input_devnum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -764,10 +780,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   Query the specified socket if at the OOB/Urgent data mark
 
-  **Call shape:**
+  **Call shape [`apr_socket_atmark`](../../docs/core_catalog/bindings/net.lm2#L452):**
 
   ```lm2
-  net\apr\socket_atmark(sock := input_sock; atmark := input_atmark)
+  net\apr\socket_atmark(input_sock input_atmark)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -780,10 +796,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   Return the data associated with the current socket
 
-  **Call shape:**
+  **Call shape [`apr_socket_data_get`](../../docs/core_catalog/bindings/net.lm2#L540):**
 
   ```lm2
-  net\apr\socket_data_get(data := input_data; key := input_key; sock := input_sock)
+  net\apr\socket_data_get(input_data input_key input_sock)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -796,10 +812,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   Set the data associated with the current socket.
 
-  **Call shape:**
+  **Call shape [`apr_socket_data_set`](../../docs/core_catalog/bindings/net.lm2#L283):**
 
   ```lm2
-  net\apr\socket_data_set(sock := input_sock; data := input_data; key := input_key; cleanup := input_cleanup)
+  net\apr\socket_data_set(input_sock input_data input_key input_cleanup)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -812,10 +828,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   Query socket options for the specified socket
 
-  **Call shape:**
+  **Call shape [`apr_socket_opt_get`](../../docs/core_catalog/bindings/net.lm2#L203):**
 
   ```lm2
-  net\apr\socket_opt_get(sock := input_sock; opt := input_opt; on := input_on)
+  net\apr\socket_opt_get(input_sock input_opt input_on)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -828,10 +844,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   Setup socket options for the specified socket
 
-  **Call shape:**
+  **Call shape [`apr_socket_opt_set`](../../docs/core_catalog/bindings/net.lm2#L183):**
 
   ```lm2
-  net\apr\socket_opt_set(sock := input_sock; opt := input_opt; on := input_on)
+  net\apr\socket_opt_set(input_sock input_opt input_on)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -844,10 +860,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   Return the protocol of the socket.
 
-  **Call shape:**
+  **Call shape [`apr_socket_protocol_get`](../../docs/core_catalog/bindings/net.lm2#L481):**
 
   ```lm2
-  net\apr\socket_protocol_get(sock := input_sock; protocol := input_protocol)
+  net\apr\socket_protocol_get(input_sock input_protocol)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -860,10 +876,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   Query socket timeout for the specified socket
 
-  **Call shape:**
+  **Call shape [`apr_socket_timeout_get`](../../docs/core_catalog/bindings/net.lm2#L321):**
 
   ```lm2
-  net\apr\socket_timeout_get(sock := input_sock; t := input_t)
+  net\apr\socket_timeout_get(input_sock input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -876,10 +892,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   Setup socket timeout for the specified socket
 
-  **Call shape:**
+  **Call shape [`apr_socket_timeout_set`](../../docs/core_catalog/bindings/net.lm2#L218):**
 
   ```lm2
-  net\apr\socket_timeout_set(sock := input_sock; t := input_t)
+  net\apr\socket_timeout_set(input_sock input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -892,10 +908,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   Return the type of the socket.
 
-  **Call shape:**
+  **Call shape [`apr_socket_type_get`](../../docs/core_catalog/bindings/net.lm2#L493):**
 
   ```lm2
-  net\apr\socket_type_get(sock := input_sock; type := input_type)
+  net\apr\socket_type_get(input_sock input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -926,16 +942,24 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
 
+  **Call shape [`dyad_addListener`](../../docs/core_catalog/bindings/net.lm2#L6269):**
+
+  ```lm2
+  net\dyad\dyad_addListener(input_stream input_event input_callback input_udata)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dyad.h:83](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L83) · [echoserv.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/dyad/example/echoserv.c#L13)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_68440d9d1f7e342e).
 
 - [`net\dyad_atPanic`](../../docs/core_catalog/bindings/net.lm2#L6141)
 
-  **Call shape:**
+  **Call shape [`dyad_atPanic`](../../docs/core_catalog/bindings/net.lm2#L6141):**
 
   ```lm2
-  net\dyad\dyad_atPanic(func := input_func)
+  net\dyad\dyad_atPanic(input_func)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -966,16 +990,24 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Свободный TCP-порт 8000; запросы к /, /date, /count или /ip.
 
+  **Call shape [`dyad_end`](../../docs/core_catalog/bindings/net.lm2#L6383):**
+
+  ```lm2
+  net\dyad\dyad_end(input_stream)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dyad.h:88](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L88) · [httpserv.c:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/dyad/example/httpserv.c#L42)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_5162133b7573cf20).
 
 - [`net\dyad_getBytesReceived`](../../docs/core_catalog/bindings/net.lm2#L6355)
 
-  **Call shape:**
+  **Call shape [`dyad_getBytesReceived`](../../docs/core_catalog/bindings/net.lm2#L6355):**
 
   ```lm2
-  net\dyad\dyad_getBytesReceived(stream := input_stream)
+  net\dyad\dyad_getBytesReceived(input_stream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -986,10 +1018,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\dyad_getBytesSent`](../../docs/core_catalog/bindings/net.lm2#L6360)
 
-  **Call shape:**
+  **Call shape [`dyad_getBytesSent`](../../docs/core_catalog/bindings/net.lm2#L6360):**
 
   ```lm2
-  net\dyad\dyad_getBytesSent(stream := input_stream)
+  net\dyad\dyad_getBytesSent(input_stream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1020,16 +1052,24 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Свободный TCP-порт 8000; запросы к /, /date, /count или /ip.
 
+  **Call shape [`dyad_getPort`](../../docs/core_catalog/bindings/net.lm2#L6365):**
+
+  ```lm2
+  net\dyad\dyad_getPort(input_stream)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dyad.h:97](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L97) · [httpserv.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/dyad/example/httpserv.c#L51)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_f486148b4b283820).
 
 - [`net\dyad_getSocket`](../../docs/core_catalog/bindings/net.lm2#L6337)
 
-  **Call shape:**
+  **Call shape [`dyad_getSocket`](../../docs/core_catalog/bindings/net.lm2#L6337):**
 
   ```lm2
-  net\dyad\dyad_getSocket(stream := input_stream)
+  net\dyad\dyad_getSocket(input_stream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1040,10 +1080,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\dyad_getState`](../../docs/core_catalog/bindings/net.lm2#L6370)
 
-  **Call shape:**
+  **Call shape [`dyad_getState`](../../docs/core_catalog/bindings/net.lm2#L6370):**
 
   ```lm2
-  net\dyad\dyad_getState(stream := input_stream)
+  net\dyad\dyad_getState(input_stream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1072,13 +1112,21 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
 
+  **Call shape [`dyad_getStreamCount`](../../docs/core_catalog/bindings/net.lm2#L6302):**
+
+  ```lm2
+  net\dyad\dyad_getStreamCount()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
   Source: [dyad.h:73](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L73) · [echoserv.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/dyad/example/echoserv.c#L30)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_c4c65c183a0edbeb).
 
 - [`net\dyad_getTime`](../../docs/core_catalog/bindings/net.lm2#L6294)
 
-  **Call shape:**
+  **Call shape [`dyad_getTime`](../../docs/core_catalog/bindings/net.lm2#L6294):**
 
   ```lm2
   net\dyad\dyad_getTime()
@@ -1092,7 +1140,7 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\dyad_getVersion`](../../docs/core_catalog/bindings/net.lm2#L6286)
 
-  **Call shape:**
+  **Call shape [`dyad_getVersion`](../../docs/core_catalog/bindings/net.lm2#L6286):**
 
   ```lm2
   net\dyad\dyad_getVersion()
@@ -1126,16 +1174,24 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
 
+  **Call shape [`dyad_init`](../../docs/core_catalog/bindings/net.lm2#L6317):**
+
+  ```lm2
+  net\dyad\dyad_init()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
   Source: [dyad.h:68](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L68) · [echoserv.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/dyad/example/echoserv.c#L23)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_f3883e3d797134ff).
 
 - [`net\dyad_setNoDelay`](../../docs/core_catalog/bindings/net.lm2#L6243)
 
-  **Call shape:**
+  **Call shape [`dyad_setNoDelay`](../../docs/core_catalog/bindings/net.lm2#L6243):**
 
   ```lm2
-  net\dyad\dyad_setNoDelay(stream := input_stream; opt := input_opt)
+  net\dyad\dyad_setNoDelay(input_stream input_opt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1146,10 +1202,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\dyad_setTickInterval`](../../docs/core_catalog/bindings/net.lm2#L6150)
 
-  **Call shape:**
+  **Call shape [`dyad_setTickInterval`](../../docs/core_catalog/bindings/net.lm2#L6150):**
 
   ```lm2
-  net\dyad\dyad_setTickInterval(seconds := input_seconds)
+  net\dyad\dyad_setTickInterval(input_seconds)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1160,10 +1216,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\dyad_setTimeout`](../../docs/core_catalog/bindings/net.lm2#L6222)
 
-  **Call shape:**
+  **Call shape [`dyad_setTimeout`](../../docs/core_catalog/bindings/net.lm2#L6222):**
 
   ```lm2
-  net\dyad\dyad_setTimeout(stream := input_stream; seconds := input_seconds)
+  net\dyad\dyad_setTimeout(input_stream input_seconds)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1174,10 +1230,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\dyad_setUpdateTimeout`](../../docs/core_catalog/bindings/net.lm2#L6155)
 
-  **Call shape:**
+  **Call shape [`dyad_setUpdateTimeout`](../../docs/core_catalog/bindings/net.lm2#L6155):**
 
   ```lm2
-  net\dyad\dyad_setUpdateTimeout(seconds := input_seconds)
+  net\dyad\dyad_setUpdateTimeout(input_seconds)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1205,16 +1261,24 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
 
+  **Call shape [`dyad_update`](../../docs/core_catalog/bindings/net.lm2#L6327):**
+
+  ```lm2
+  net\dyad\dyad_update()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
   Source: [dyad.h:69](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L69) · [echoserv.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/dyad/example/echoserv.c#L31)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_3b09078e8b02fff1).
 
 - [`net\enet_socket_destroy`](../../docs/core_catalog/bindings/net.lm2#L6451)
 
-  **Call shape:**
+  **Call shape [`enet_socket_destroy`](../../docs/core_catalog/bindings/net.lm2#L6451):**
 
   ```lm2
-  net\enet\enet_socket_destroy(arg1 := input_arg1)
+  net\enet\enet_socket_destroy(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1225,10 +1289,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\enet_socket_get_option`](../../docs/core_catalog/bindings/net.lm2#L6535)
 
-  **Call shape:**
+  **Call shape [`enet_socket_get_option`](../../docs/core_catalog/bindings/net.lm2#L6535):**
 
   ```lm2
-  net\enet\enet_socket_get_option(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  net\enet\enet_socket_get_option(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1239,10 +1303,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\enet_socket_receive`](../../docs/core_catalog/bindings/net.lm2#L6632)
 
-  **Call shape:**
+  **Call shape [`enet_socket_receive`](../../docs/core_catalog/bindings/net.lm2#L6632):**
 
   ```lm2
-  net\enet\enet_socket_receive(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  net\enet\enet_socket_receive(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1253,10 +1317,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\enet_socket_set_option`](../../docs/core_catalog/bindings/net.lm2#L6521)
 
-  **Call shape:**
+  **Call shape [`enet_socket_set_option`](../../docs/core_catalog/bindings/net.lm2#L6521):**
 
   ```lm2
-  net\enet\enet_socket_set_option(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  net\enet\enet_socket_set_option(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1267,10 +1331,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\enet_socket_wait`](../../docs/core_catalog/bindings/net.lm2#L6662)
 
-  **Call shape:**
+  **Call shape [`enet_socket_wait`](../../docs/core_catalog/bindings/net.lm2#L6662):**
 
   ```lm2
-  net\enet\enet_socket_wait(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  net\enet\enet_socket_wait(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1281,10 +1345,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\enet_socketset_select`](../../docs/core_catalog/bindings/net.lm2#L6648)
 
-  **Call shape:**
+  **Call shape [`enet_socketset_select`](../../docs/core_catalog/bindings/net.lm2#L6648):**
 
   ```lm2
-  net\enet\enet_socketset_select(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  net\enet\enet_socketset_select(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1297,7 +1361,7 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   This helps code parsers/code completion by not having the COMPAT functions as defines
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `fcntl`:** variadic arguments require a finite typed specialization
 
   Source: [sockets.h:552](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L552) · [sockets.h:588](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L588)
 
@@ -1305,10 +1369,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\lwip_fcntl`](../../docs/core_catalog/bindings/net.lm2#L16416)
 
-  **Call shape:**
+  **Call shape [`lwip_fcntl`](../../docs/core_catalog/bindings/net.lm2#L16416):**
 
   ```lm2
-  net\lwip\lwip_fcntl(s := input_s; cmd := input_cmd; val := input_val)
+  net\lwip\lwip_fcntl(input_s input_cmd input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1319,10 +1383,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\lwip_getpeername`](../../docs/core_catalog/bindings/net.lm2#L20236)
 
-  **Call shape:**
+  **Call shape [`lwip_getpeername`](../../docs/core_catalog/bindings/net.lm2#L20236):**
 
   ```lm2
-  net\lwip\lwip_getpeername(s := input_s; name := input_name; namelen := input_namelen)
+  net\lwip\lwip_getpeername(input_s input_name input_namelen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1333,10 +1397,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\lwip_getsockname`](../../docs/core_catalog/bindings/net.lm2#L20243)
 
-  **Call shape:**
+  **Call shape [`lwip_getsockname`](../../docs/core_catalog/bindings/net.lm2#L20243):**
 
   ```lm2
-  net\lwip\lwip_getsockname(s := input_s; name := input_name; namelen := input_namelen)
+  net\lwip\lwip_getsockname(input_s input_name input_namelen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1347,10 +1411,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\lwip_getsockopt`](../../docs/core_catalog/bindings/net.lm2#L20293)
 
-  **Call shape:**
+  **Call shape [`lwip_getsockopt`](../../docs/core_catalog/bindings/net.lm2#L20293):**
 
   ```lm2
-  net\lwip\lwip_getsockopt(s := input_s; level := input_level; optname := input_optname; optval := input_optval; optlen := input_optlen)
+  net\lwip\lwip_getsockopt(input_s input_level input_optname input_optval input_optlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1361,10 +1425,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\lwip_ioctl`](../../docs/core_catalog/bindings/net.lm2#L20257)
 
-  **Call shape:**
+  **Call shape [`lwip_ioctl`](../../docs/core_catalog/bindings/net.lm2#L20257):**
 
   ```lm2
-  net\lwip\lwip_ioctl(s := input_s; cmd := input_cmd; argp := input_argp)
+  net\lwip\lwip_ioctl(input_s input_cmd input_argp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1375,10 +1439,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\lwip_poll`](../../docs/core_catalog/bindings/net.lm2#L19132)
 
-  **Call shape:**
+  **Call shape [`lwip_poll`](../../docs/core_catalog/bindings/net.lm2#L19132):**
 
   ```lm2
-  net\lwip\lwip_poll(fds := input_fds; nfds := input_nfds; timeout := input_timeout)
+  net\lwip\lwip_poll(input_fds input_nfds input_timeout)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1389,10 +1453,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\lwip_select`](../../docs/core_catalog/bindings/net.lm2#L20361)
 
-  **Call shape:**
+  **Call shape [`lwip_select`](../../docs/core_catalog/bindings/net.lm2#L20361):**
 
   ```lm2
-  net\lwip\lwip_select(maxfdp1 := input_maxfdp1; readset := input_readset; writeset := input_writeset; exceptset := input_exceptset; timeout := input_timeout)
+  net\lwip\lwip_select(input_maxfdp1 input_readset input_writeset input_exceptset input_timeout)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1403,10 +1467,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\lwip_setsockopt`](../../docs/core_catalog/bindings/net.lm2#L20275)
 
-  **Call shape:**
+  **Call shape [`lwip_setsockopt`](../../docs/core_catalog/bindings/net.lm2#L20275):**
 
   ```lm2
-  net\lwip\lwip_setsockopt(s := input_s; level := input_level; optname := input_optname; optval := input_optval; optlen := input_optlen)
+  net\lwip\lwip_setsockopt(input_s input_level input_optname input_optval input_optlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1417,10 +1481,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\netconn_err`](../../docs/core_catalog/bindings/net.lm2#L15706)
 
-  **Call shape:**
+  **Call shape [`netconn_err`](../../docs/core_catalog/bindings/net.lm2#L15706):**
 
   ```lm2
-  net\lwip\netconn_err(conn := input_conn)
+  net\lwip\netconn_err(input_conn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1442,7 +1506,7 @@ Examples:
         @c.dyad_Stream: stream
         return: int
         run:
-            return: net\dyad_getBytesSent(stream := stream)
+            return: net\dyad_getBytesSent(stream)
 ```
 
 Native inputs of this example:
@@ -1483,10 +1547,10 @@ Operations transfer the next chunk or report received data; interpret the result
   **Result:** an error is returned if it was not possible to determine the
   status, in which case *atreadeof is not changed.
 
-  **Call shape:**
+  **Call shape [`apr_socket_atreadeof`](../../docs/core_catalog/bindings/net.lm2#L469):**
 
   ```lm2
-  net\apr\socket_atreadeof(sock := input_sock; atreadeof := input_atreadeof)
+  net\apr\socket_atreadeof(input_sock input_atreadeof)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1499,10 +1563,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
   Read data from a network.
 
-  **Call shape:**
+  **Call shape [`apr_socket_recv`](../../docs/core_catalog/bindings/net.lm2#L424):**
 
   ```lm2
-  net\apr\socket_recv(sock := input_sock; buf := input_buf; len := input_len)
+  net\apr\socket_recv(input_sock input_buf input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1515,10 +1579,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
   Read data from a socket. On success, the address of the peer from which the data was sent is copied into the `from` parameter, and the len parameter is updated to give the number of bytes written to buf.
 
-  **Call shape:**
+  **Call shape [`apr_socket_recvfrom`](../../docs/core_catalog/bindings/net.lm2#L122):**
 
   ```lm2
-  net\apr\socket_recvfrom(from := input_from; sock := input_sock; flags := input_flags; buf := input_buf; len := input_len)
+  net\apr\socket_recvfrom(input_from input_sock input_flags input_buf input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1531,10 +1595,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
   Send data over a network.
 
-  **Call shape:**
+  **Call shape [`apr_socket_send`](../../docs/core_catalog/bindings/net.lm2#L249):**
 
   ```lm2
-  net\apr\socket_send(sock := input_sock; buf := input_buf; len := input_len)
+  net\apr\socket_send(input_sock input_buf input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1547,10 +1611,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
   Send a file from an open file descriptor to a socket, along with optional headers and trailers This functions acts like a blocking write by default. To change this behavior, use apr_socket_timeout_set() or the APR_SO_NONBLOCK socket option. The number of bytes actually sent is stored in the len parameter. The offset parameter is passed by reference for no reason; its value will never be modified by the apr_socket_sendfile() function.
 
-  **Call shape:**
+  **Call shape [`apr_socket_sendfile`](../../docs/core_catalog/bindings/net.lm2#L308):**
 
   ```lm2
-  net\apr\socket_sendfile(sock := input_sock; file := input_file; hdtr := input_hdtr; offset := input_offset; len := input_len; flags := input_flags)
+  net\apr\socket_sendfile(input_sock input_file input_hdtr input_offset input_len input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1561,10 +1625,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
 - [`net\socket_sendto`](../../docs/core_catalog/bindings/net.lm2#L372)
 
-  **Call shape:**
+  **Call shape [`apr_socket_sendto`](../../docs/core_catalog/bindings/net.lm2#L372):**
 
   ```lm2
-  net\apr\socket_sendto(sock := input_sock; where := input_where; flags := input_flags; buf := input_buf; len := input_len)
+  net\apr\socket_sendto(input_sock input_where input_flags input_buf input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1577,10 +1641,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
   Send multiple buffers over a network.
 
-  **Call shape:**
+  **Call shape [`apr_socket_sendv`](../../docs/core_catalog/bindings/net.lm2#L266):**
 
   ```lm2
-  net\apr\socket_sendv(sock := input_sock; vec := input_vec; nvec := input_nvec; len := input_len)
+  net\apr\socket_sendv(input_sock input_vec input_nvec input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1591,10 +1655,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
 - [`net\dyad_vwritef`](../../docs/core_catalog/bindings/net.lm2#L6168)
 
-  **Call shape:**
+  **Call shape [`dyad_vwritef`](../../docs/core_catalog/bindings/net.lm2#L6168):**
 
   ```lm2
-  net\dyad\dyad_vwritef(stream := input_stream; fmt := input_fmt; args := input_args)
+  net\dyad\dyad_vwritef(input_stream input_fmt input_args)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1625,13 +1689,21 @@ Operations transfer the next chunk or report received data; interpret the result
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
 
+  **Call shape [`dyad_write`](../../docs/core_catalog/bindings/net.lm2#L6211):**
+
+  ```lm2
+  net\dyad\dyad_write(input_stream input_data input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dyad.h:90](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L90) · [echoserv.c:9](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/dyad/example/echoserv.c#L9)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_f98987410de1e9b6).
 
 - [`net\dyad_writef`](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_0e33c3e6a20bce52)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `dyad_writef`:** variadic arguments require a finite typed specialization
 
   **Upstream usage excerpt:**
 
@@ -1659,10 +1731,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
 - [`net\enet_socket_send`](../../docs/core_catalog/bindings/net.lm2#L6581)
 
-  **Call shape:**
+  **Call shape [`enet_socket_send`](../../docs/core_catalog/bindings/net.lm2#L6581):**
 
   ```lm2
-  net\enet\enet_socket_send(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  net\enet\enet_socket_send(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1673,10 +1745,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
 - [`net\lwip_read`](../../docs/core_catalog/bindings/net.lm2#L20307)
 
-  **Call shape:**
+  **Call shape [`lwip_read`](../../docs/core_catalog/bindings/net.lm2#L20307):**
 
   ```lm2
-  net\lwip\lwip_read(s := input_s; mem := input_mem; len := input_len)
+  net\lwip\lwip_read(input_s input_mem input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1687,10 +1759,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
 - [`net\lwip_readv`](../../docs/core_catalog/bindings/net.lm2#L20087)
 
-  **Call shape:**
+  **Call shape [`lwip_readv`](../../docs/core_catalog/bindings/net.lm2#L20087):**
 
   ```lm2
-  net\lwip\lwip_readv(s := input_s; iov := input_iov; iovcnt := input_iovcnt)
+  net\lwip\lwip_readv(input_s input_iov input_iovcnt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1701,10 +1773,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
 - [`net\lwip_recv`](../../docs/core_catalog/bindings/net.lm2#L20323)
 
-  **Call shape:**
+  **Call shape [`lwip_recv`](../../docs/core_catalog/bindings/net.lm2#L20323):**
 
   ```lm2
-  net\lwip\lwip_recv(s := input_s; mem := input_mem; len := input_len; flags := input_flags)
+  net\lwip\lwip_recv(input_s input_mem input_len input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1715,10 +1787,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
 - [`net\lwip_recvfrom`](../../docs/core_catalog/bindings/net.lm2#L20343)
 
-  **Call shape:**
+  **Call shape [`lwip_recvfrom`](../../docs/core_catalog/bindings/net.lm2#L20343):**
 
   ```lm2
-  net\lwip\lwip_recvfrom(s := input_s; mem := input_mem; len := input_len; flags := input_flags; from := input_from; fromlen := input_fromlen)
+  net\lwip\lwip_recvfrom(input_s input_mem input_len input_flags input_from input_fromlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1729,10 +1801,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
 - [`net\lwip_recvmsg`](../../docs/core_catalog/bindings/net.lm2#L20209)
 
-  **Call shape:**
+  **Call shape [`lwip_recvmsg`](../../docs/core_catalog/bindings/net.lm2#L20209):**
 
   ```lm2
-  net\lwip\lwip_recvmsg(s := input_s; message := input_message; flags := input_flags)
+  net\lwip\lwip_recvmsg(input_s input_message input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1743,10 +1815,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
 - [`net\lwip_send`](../../docs/core_catalog/bindings/net.lm2#L20195)
 
-  **Call shape:**
+  **Call shape [`lwip_send`](../../docs/core_catalog/bindings/net.lm2#L20195):**
 
   ```lm2
-  net\lwip\lwip_send(s := input_s; dataptr := input_dataptr; size := input_size; flags := input_flags)
+  net\lwip\lwip_send(input_s input_dataptr input_size input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1757,10 +1829,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
 - [`net\lwip_sendmsg`](../../docs/core_catalog/bindings/net.lm2#L20108)
 
-  **Call shape:**
+  **Call shape [`lwip_sendmsg`](../../docs/core_catalog/bindings/net.lm2#L20108):**
 
   ```lm2
-  net\lwip\lwip_sendmsg(s := input_s; message := input_message; flags := input_flags)
+  net\lwip\lwip_sendmsg(input_s input_message input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1771,10 +1843,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
 - [`net\lwip_sendto`](../../docs/core_catalog/bindings/net.lm2#L20179)
 
-  **Call shape:**
+  **Call shape [`lwip_sendto`](../../docs/core_catalog/bindings/net.lm2#L20179):**
 
   ```lm2
-  net\lwip\lwip_sendto(s := input_s; dataptr := input_dataptr; size := input_size; flags := input_flags; to := input_to; tolen := input_tolen)
+  net\lwip\lwip_sendto(input_s input_dataptr input_size input_flags input_to input_tolen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1787,7 +1859,7 @@ Operations transfer the next chunk or report received data; interpret the result
 
   LWIP_NETCONN_SEM_PER_THREAD==1: destroy thread-local semaphore
 
-  **Call shape:**
+  **Call shape [`lwip_socket_thread_cleanup`](../../docs/core_catalog/bindings/net.lm2#L20799):**
 
   ```lm2
   net\lwip\lwip_socket_thread_cleanup()
@@ -1803,7 +1875,7 @@ Operations transfer the next chunk or report received data; interpret the result
 
   LWIP_NETCONN_SEM_PER_THREAD==1: initialize thread-local semaphore
 
-  **Call shape:**
+  **Call shape [`lwip_socket_thread_init`](../../docs/core_catalog/bindings/net.lm2#L20805):**
 
   ```lm2
   net\lwip\lwip_socket_thread_init()
@@ -1817,10 +1889,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
 - [`net\lwip_write`](../../docs/core_catalog/bindings/net.lm2#L20159)
 
-  **Call shape:**
+  **Call shape [`lwip_write`](../../docs/core_catalog/bindings/net.lm2#L20159):**
 
   ```lm2
-  net\lwip\lwip_write(s := input_s; dataptr := input_dataptr; size := input_size)
+  net\lwip\lwip_write(input_s input_dataptr input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1831,10 +1903,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
 - [`net\lwip_writev`](../../docs/core_catalog/bindings/net.lm2#L20094)
 
-  **Call shape:**
+  **Call shape [`lwip_writev`](../../docs/core_catalog/bindings/net.lm2#L20094):**
 
   ```lm2
-  net\lwip\lwip_writev(s := input_s; iov := input_iov; iovcnt := input_iovcnt)
+  net\lwip\lwip_writev(input_s input_iov input_iovcnt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1845,10 +1917,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
 - [`net\netconn_recv`](../../docs/core_catalog/bindings/net.lm2#L17412)
 
-  **Call shape:**
+  **Call shape [`netconn_recv`](../../docs/core_catalog/bindings/net.lm2#L17412):**
 
   ```lm2
-  net\lwip\netconn_recv(conn := input_conn; new_buf := input_new_buf)
+  net\lwip\netconn_recv(input_conn input_new_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1859,10 +1931,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
 - [`net\netconn_send`](../../docs/core_catalog/bindings/net.lm2#L17509)
 
-  **Call shape:**
+  **Call shape [`netconn_send`](../../docs/core_catalog/bindings/net.lm2#L17509):**
 
   ```lm2
-  net\lwip\netconn_send(conn := input_conn; buf := input_buf)
+  net\lwip\netconn_send(input_conn input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1873,10 +1945,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
 - [`net\netconn_sendto`](../../docs/core_catalog/bindings/net.lm2#L17476)
 
-  **Call shape:**
+  **Call shape [`netconn_sendto`](../../docs/core_catalog/bindings/net.lm2#L17476):**
 
   ```lm2
-  net\lwip\netconn_sendto(conn := input_conn; buf := input_buf; addr := input_addr; port := input_port)
+  net\lwip\netconn_sendto(input_conn input_buf input_addr input_port)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1887,7 +1959,7 @@ Operations transfer the next chunk or report received data; interpret the result
 
 - [`net\netconn_thread_cleanup`](../../docs/core_catalog/bindings/net.lm2#L20839)
 
-  **Call shape:**
+  **Call shape [`netconn_thread_cleanup`](../../docs/core_catalog/bindings/net.lm2#L20839):**
 
   ```lm2
   net\lwip\netconn_thread_cleanup()
@@ -1901,7 +1973,7 @@ Operations transfer the next chunk or report received data; interpret the result
 
 - [`net\netconn_thread_init`](../../docs/core_catalog/bindings/net.lm2#L20844)
 
-  **Call shape:**
+  **Call shape [`netconn_thread_init`](../../docs/core_catalog/bindings/net.lm2#L20844):**
 
   ```lm2
   net\lwip\netconn_thread_init()
@@ -1915,10 +1987,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
 - [`net\netconn_write_partly`](../../docs/core_catalog/bindings/net.lm2#L17527)
 
-  **Call shape:**
+  **Call shape [`netconn_write_partly`](../../docs/core_catalog/bindings/net.lm2#L17527):**
 
   ```lm2
-  net\lwip\netconn_write_partly(conn := input_conn; dataptr := input_dataptr; size := input_size; apiflags := input_apiflags; bytes_written := input_bytes_written)
+  net\lwip\netconn_write_partly(input_conn input_dataptr input_size input_apiflags input_bytes_written)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1929,10 +2001,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
 - [`net\netconn_write_vectors_partly`](../../docs/core_catalog/bindings/net.lm2#L17400)
 
-  **Call shape:**
+  **Call shape [`netconn_write_vectors_partly`](../../docs/core_catalog/bindings/net.lm2#L17400):**
 
   ```lm2
-  net\lwip\netconn_write_vectors_partly(conn := input_conn; vectors := input_vectors; vectorcnt := input_vectorcnt; apiflags := input_apiflags; bytes_written := input_bytes_written)
+  net\lwip\netconn_write_vectors_partly(input_conn input_vectors input_vectorcnt input_apiflags input_bytes_written)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1943,10 +2015,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
 - [`net\raw_recv`](../../docs/core_catalog/bindings/net.lm2#L19221)
 
-  **Call shape:**
+  **Call shape [`raw_recv`](../../docs/core_catalog/bindings/net.lm2#L19221):**
 
   ```lm2
-  net\lwip\raw_recv(pcb := input_pcb; recv := input_recv; recv_arg := input_recv_arg)
+  net\lwip\raw_recv(input_pcb input_recv input_recv_arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1957,10 +2029,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
 - [`net\raw_send`](../../docs/core_catalog/bindings/net.lm2#L19208)
 
-  **Call shape:**
+  **Call shape [`raw_send`](../../docs/core_catalog/bindings/net.lm2#L19208):**
 
   ```lm2
-  net\lwip\raw_send(pcb := input_pcb; p := input_p)
+  net\lwip\raw_send(input_pcb input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1971,10 +2043,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
 - [`net\raw_sendto`](../../docs/core_catalog/bindings/net.lm2#L19164)
 
-  **Call shape:**
+  **Call shape [`raw_sendto`](../../docs/core_catalog/bindings/net.lm2#L19164):**
 
   ```lm2
-  net\lwip\raw_sendto(pcb := input_pcb; p := input_p; ipaddr := input_ipaddr)
+  net\lwip\raw_sendto(input_pcb input_p input_ipaddr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1985,10 +2057,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
 - [`net\raw_sendto_if_src`](../../docs/core_catalog/bindings/net.lm2#L19150)
 
-  **Call shape:**
+  **Call shape [`raw_sendto_if_src`](../../docs/core_catalog/bindings/net.lm2#L19150):**
 
   ```lm2
-  net\lwip\raw_sendto_if_src(pcb := input_pcb; p := input_p; dst_ip := input_dst_ip; netif := input_netif; src_ip := input_src_ip)
+  net\lwip\raw_sendto_if_src(input_pcb input_p input_dst_ip input_netif input_src_ip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2003,10 +2075,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
   **Result:** number of bytes actually received - may be 0 if aborted by sio_read_abort
 
-  **Call shape:**
+  **Call shape [`sio_read`](../../docs/core_catalog/bindings/net.lm2#L19836):**
 
   ```lm2
-  net\lwip\sio_read(fd := input_fd; data := input_data; len := input_len)
+  net\lwip\sio_read(input_fd input_data input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2019,10 +2091,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
   Aborts a blocking sio_read() call.
 
-  **Call shape:**
+  **Call shape [`sio_read_abort`](../../docs/core_catalog/bindings/net.lm2#L16222):**
 
   ```lm2
-  net\lwip\sio_read_abort(fd := input_fd)
+  net\lwip\sio_read_abort(input_fd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2035,10 +2107,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
   Receives a single character from the serial device.
 
-  **Call shape:**
+  **Call shape [`sio_recv`](../../docs/core_catalog/bindings/net.lm2#L16213):**
 
   ```lm2
-  net\lwip\sio_recv(fd := input_fd)
+  net\lwip\sio_recv(input_fd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2051,10 +2123,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
   Sends a single character to the serial device.
 
-  **Call shape:**
+  **Call shape [`sio_send`](../../docs/core_catalog/bindings/net.lm2#L20036):**
 
   ```lm2
-  net\lwip\sio_send(c := input_c; fd := input_fd)
+  net\lwip\sio_send(input_c input_fd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2069,10 +2141,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
   **Result:** number of bytes actually received
 
-  **Call shape:**
+  **Call shape [`sio_tryread`](../../docs/core_catalog/bindings/net.lm2#L19846):**
 
   ```lm2
-  net\lwip\sio_tryread(fd := input_fd; data := input_data; len := input_len)
+  net\lwip\sio_tryread(input_fd input_data input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2087,10 +2159,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
   **Result:** number of bytes actually sent
 
-  **Call shape:**
+  **Call shape [`sio_write`](../../docs/core_catalog/bindings/net.lm2#L19820):**
 
   ```lm2
-  net\lwip\sio_write(fd := input_fd; data := input_data; len := input_len)
+  net\lwip\sio_write(input_fd input_data input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2101,10 +2173,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
 - [`net\sys_thread_new`](../../docs/core_catalog/bindings/net.lm2#L16570)
 
-  **Call shape:**
+  **Call shape [`sys_thread_new`](../../docs/core_catalog/bindings/net.lm2#L16570):**
 
   ```lm2
-  net\lwip\sys_thread_new(name := input_name; thread := input_thread; arg := input_arg; stacksize := input_stacksize; prio := input_prio)
+  net\lwip\sys_thread_new(input_name input_thread input_arg input_stacksize input_prio)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
